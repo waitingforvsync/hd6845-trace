@@ -87,7 +87,7 @@ B 3042,5012:3071,5049
 # (px.py row 4952 / 4970 / 4976 / 4980 / 4990 2872 2902 2 all). Poly through the 12 px band and the tongue
 # under the box's east outline are not seen as such (as at every tie box: run 6, Ambiguity 1); drawn firm.
 D 2778,4990:2838,5080
-C 2805,5030 s=22x50
+C 2804,5034 s=22x64                   # (run 9: one oval ring y 4998-5068 in both metal shots, specks to y 5068 in the clean shot; drawn 50 tall before)
 D 2830,5012:2892,5048
 P 2843,4995:2879,5064                 # the plate
 P 2858,4972:2884,4998                 # its poly up into the box
@@ -298,8 +298,18 @@ B 2908,4804:2932,4830
 # and the VCC rail R2 under a second thin metal (x 2688-2708).
 M 2625,4590 y5330 w=50
 N M 2625,4800 vss
-M 2698,4940 y5330 w=20                # thin metal W: passes over the load boxes (ends not yet read)
-N M 2698,5100 rcs_thin_w
+# Thin metal W, lower piece. Re-read 2026-11-28 (run 9, R41): about 14 wide (bright x 2691-2703 in both metal shots),
+# one metal from y 4950 on south over rcs_w2's tail (one 11 px bar at the tail's bottom edge), rcs_in2's tie box (dark
+# y 5233-5245 and y 5260-5274 round a bright centre in both metal shots, no pad, no green hole: ?M, as thin E over
+# rcs_in3's box) and the poly rows of the cluster's foot (bars of 8-11 px every 21-23 px, no pad, the clean shot
+# protected throughout) to this file's region edge. Neither end drawn is an end of the metal: north of y 4950 it is dark
+# for 44 px over the east end of tl1's gate row y 4926-4946 (not read: notes, run 9), and it runs on south of y 5640
+# (tl1's notes: to a pad about (2695,6410)).
+M 2697,4950 y5231 w=14
+?M 2697,5231 y5276 w=14
+M 2697,5276 y5640 w=14
+N M 2697,5100 rcs_thin_w
+N M 2697,5500 rcs_thin_w
 
 # ---- in2 = NOR(w2, e4)
 D 2598,5080:2648,5142                 # rail box, VSS contact (review round 6: east edge at the line x 2647-2650, as the channel above; drawn to 2652 before)
@@ -344,14 +354,19 @@ P 3090,2968:3128,3002
 C 3108,2985
 D 2540,5018:2602,5047
 B 2540,5012:2578,5047
+# load. Re-read 2026-11-28 (run 9, R32(c)-(e), R30): the tie is not a box under thin W (drawn so by analogy; under W
+# there is only the tail, tan without a break to y 5091) but a box on the plate's bottom edge east of W, x 2712-2748,
+# y 5074-5099 (heavy outline in four shots, a tie-box centre at x 2724-2736, y 5085-5091), with a tongue of the tail
+# into it from the west at y 5082-5091, where the tail's east edge line is absent: the build of tla_w3505's tie (run 8).
+# Same nets. The strip under the plate is 28 wide (edge-line minima at y 5023 and y 5052 in both metal shots; drawn 18).
 D 2648,5030:2700,5048
 D 2676,5030:2714,5055
-D 2694,5050:2712,5100
-D 2706,5030:2782,5048
+D 2694,5048:2711,5096                 # the tail under thin W
+D 2704,5081:2732,5093                 # its tongue into the box
+D 2706,5023:2782,5051
 P 2722,5003:2775,5068
-P 2700,5075:2745,5098
-P 2722,5062:2745,5080
-B 2690,5072:2716,5100
+P 2722,5062:2746,5092                 # the plate's poly down into the box
+B 2712,5074:2748,5099
 # gate w3 = e4: poly y 5230-5250 from a pad with a contact (2497,5238) under a metal x 2485-2510
 # that comes round from bus line C (above)
 P 2490,5230:2598,5250
@@ -365,12 +380,16 @@ P 2420,5187:2575,5207
 # load: strip east under R1 (y 5193-5207) to a box under thin metal W, strip under the plate
 # x 2722-2775 to the VCC box under R2 (the same box that feeds in3's load from its other
 # side); tail and buried contact at (2695,5250)
+# Re-read 2026-11-28 (run 9, R32(c)-(e), R30): as drawn in its connections; the standard build of the loads west of
+# R3 (run 6) mirrored: tail under W tan down to a cream centre at y 5247-5256 and a heavy line at y 5262-5268, the tab
+# salmon in the clean shot at y 5244-5256 between the box and the plate with green field above and below it. The strip
+# under the plate is 28 wide (edge-line minima at y 5190 and y 5220 in both metal shots; drawn 17).
 D 2570,5193:2700,5207
 D 2676,5196:2714,5218
-D 2692,5214:2708,5260
-D 2706,5197:2782,5214
+D 2690,5214:2706,5260
+D 2706,5191:2782,5219
 P 2722,5176:2775,5264
-P 2690,5240:2730,5262
+P 2688,5244:2726,5258
 B 2684,5237:2708,5262
 
 # ====================================================================

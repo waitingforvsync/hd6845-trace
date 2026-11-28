@@ -65,6 +65,15 @@ plate's bottom edge**, x 2712-2748, y 3250-3277, with a tongue of the tail into 
 was drawn 43/42) and its diffusion is one piece through the gap between R1 and thin W. Thin W is uncertain (`?M`) at
 four places. No connection changed. See "Run 8" at the end.
 
+**Run 9 (2026-11-28): the two south loads east of R1 are read at their own place (R32(c)-(e), R30), with thin metal
+W's lower piece (R41).** `rcs_w2`'s tie is not where it was drawn by analogy (a box under thin W): **it is a box on the
+plate's bottom edge east of W**, x 2712-2748, y 5074-5099, with a tongue of the node's tail into it from under W, the
+build run 8 found at `tla_w3505`'s. Same nets. `rcs_in2`'s tie is as drawn: the standard build of the loads west of
+R3, mirrored. Both loads are 28/53 (were drawn 18/53 and 17/53). Thin W's lower piece is drawn from y 4950 to this
+file's south edge at y 5640 (was y 4940-5330), uncertain (`?M`) over `rcs_in2`'s tie box; **neither drawn end is an
+end of the metal**, and the stretch y 4000-4950 between the two pieces is still not drawn. No connection changed. See
+"Run 9" at the end.
+
 ```
 rc_stepreq_n = NOR(in1, in2, in3)        the row counter's step request (active low)   (2975,5035)
 in2        = NOR(w2, e4)                 west column                                   (2571,5197)
@@ -2038,4 +2047,173 @@ stopped in 2026-11-17, not a port: Not done.)
   chip-2 shots, where W covers them.
 - Seen in passing, not drawn: the top unit's strip under W may be 11 px tall (Ambiguity 4); the inverter's strip
   under the plate is y 3203-3226 (drawn y 3200-3228).
+- The rest of this file's Not done list is unchanged.
+
+## Run 9 (2026-11-28): the two south loads east of R1 (`rcs_w2`'s, `rcs_in2`'s) and thin metal W's lower piece
+
+Tom Seddon's session, on Claude Fable 5.2, from 2026-11-28 19:09 +0000. Three pieces, the next of the re-read list
+after run 8 (R32(c): both ties were drawn firm by analogy; R32(d): each load's gate poly beyond its tie box; R32(e)
+and R30: the box's edges and the load's far side; R41: thin metal W where neither metal shot shows it): piece `w2l`,
+the load of `rcs_w2` (y 5000-5105); piece `in2l`, the load of `rcs_in2` (y 5170-5270); piece `wl`, thin metal W's
+lower piece (`rcs_thin_w`), drawn now from y 4950 to y 5640. Scratch: `cache/scratch/tla/survey.md` ("RUN 9"),
+`draft-w9.txt`; matrices by `cache/scratch/tla/mat.py LAYER CH X0 X1 XS Y0 Y1 YS` (the same numbers as
+`tools/px.py`). Images `w9_m1.png`, `w9_m2.png` (1.75x, metal, every package's trace outlined, the column y 3960-5460),
+`w9_s1_w2.png`, `w9_s2_in2.png` (4.6x, four shots), `w9_s3_wsouth.png` (3x, W y 5265-5655 in three shots),
+`w9_s4_vcc.png` (4.4x, the VCC boxes under R2), overlays `w9_o0.png` (2.4x, before), `w9_o1.png` (4.2x, both stripped
+shots, after).
+
+**Result.** No connection changed (`tools/sameconn.py 9445ad3d`: connections identical, package alone and every
+trace file). One tie redrawn at another place (`rcs_w2`'s), two load strips widened (28/53 each; were 18/53 and
+17/53), one VCC contact lengthened, thin W's lower piece redrawn 14 wide and 310 px longer with one `?M`: 1,243
+uncertain items (was 1,242). Full extraction 2,546 nets, 4,931 transistors, 0 errors, 0 warnings;
+`tools/unsure.py --equations`: 1,005 of 1,464 firm, as before (`rcs_w2` = NOT `rcs_c1` and `rcs_in2` = NOR(`rcs_e4`,
+`rcs_w2`) were firm and stay so). `tools/unsure.py` now lists `rcs_thin_w` as two pieces joined only through an
+uncertain item (Ambiguity 2).
+
+### Piece `w2l`: `rcs_w2`'s tie is a box on the plate's bottom edge, east of thin W (traced; same nets)
+
+This file had the tie as the standard one turned round: a tail under thin W down to a buried contact under W at
+(2690-2716, 5072-5100), reached by a poly from under the plate. Read with `mat.py` (the eight matrices over
+x 2679-2763, y 5040-5106):
+
+- **Under W there is only the tail**: tan in the clean shot (x 2697-2709: 187-208, red minus green 23-43) without a
+  break from the strip (y 5040) to y 5091, a bottom line at y 5094-5100 (80-104), and pink field under W from y 5103
+  (159-193, red minus green 49-72). Its west edge line is at x 2691-2694 (85-136), its east edge line at x 2712-2715
+  (63-80 at y 5058-5076). No box, no cream centre, no heavy line across.
+- **The box** is x 2712-2748, y 5074-5099, below the west part of the plate's lower band and east of W: a heavy
+  outline in four shots (top y 5073-5079: chip 2's metal shot 21-54, chip 1's 22-47, clean 41-98, chip-2 stripped
+  20-58; bottom y 5094-5100; east x 2739-2748). Its centre (x 2724-2736, y 5085-5091) reads as tie-box centres do
+  and not as poly:
+
+  | | chip-2 metal | chip-1 metal | chip-2 stripped | clean |
+  |---|---|---|---|---|
+  | this box's centre | 106-165, blue 44-84 (67-84 at x 2727-2733) | 96-153, green 72-136 | 119-152, red minus green -3 to 20 | 63-126 |
+  | run 6's tie-box centres | 153-169/118-134/71-83 | 120-135/110-130/56-73 | 159-166/139-148/83-102 | 89-100/71-79/59-61 |
+  | the plate's lower band above it (y 5058-5067) | 107-180, blue 39-71 | 111-182, green 58-95 | 135-172 | red-brown |
+
+- **A tongue of the tail enters the box from the west** at y 5082-5091. The tail's east edge line is absent there:
+  the clean shot reads 159-198 at x 2712-2718 (tan, red minus green 29-46) and 95-128 at x 2721-2727, where 6 px
+  higher (y 5073-5076) the same columns read 47-89. In both metal shots the line is half-dark at that height (chip 2
+  52-74, chip 1 51-86 at x 2712-2718) against 22-43 and 26-34 above it; in the chip-2 stripped shot 56-95 against
+  20-32 (W's ghost line lies at x 2709-2712 there, as at `tla_w3505`'s).
+- **The plate's lower band** is y 5056-5068 (to y 5070 at x 2724-2739, where the poly turns down). Between it and the
+  box's centre lie 9 px of dark (y 5072-5080): poly through them is not seen, as at every tie box.
+- **Nothing else leaves the box** (R32(d), (e)): south of it a doubled bottom line (y 5097-5104) and then field
+  (chip 2's metal shot plain at y 5106, 131-148, blue 82-88; chip-2 stripped red minus green -5 to -12); east of it
+  field (x 2751-2763, y 5076-5100: chip 2 plain, 136-169, blue 80-92; clean khaki; chip-2 stripped -16 to 17); the
+  open gap west of W (x 2682) is green in the clean shot at y 5055-5076 (red minus green -15 to -24).
+- **The plate** (`tools/px.py col 2750 4992 5084 3 metal,metal1,acid1b`; a 1 px profile over x 2735-2765 in both
+  metal shots): top edge y ~5004, the strip's edge lines across it with their minima at y 5023 and y 5052 (chip 2;
+  y 5022 and y 5051 in chip 1), lower band to y 5068. So the strip under the plate is y 5023-5051, **28 wide**, as
+  `rcs_c1`'s is (run 6); it was drawn 18, from the clean shot's bright band (y 5031-5046), which shows only the
+  channel's middle. The plate is x 2724-2775 (`px.py row 5040 2706 2800 3 metal,acid1b`).
+- **The far side** (R30): tan under R2 (x 2781-2790: 202-216/173-182/126-144): the VCC box, whose contact is one oval
+  ring y 4998-5068 in both metal shots with pits down to y 5068 in the clean shot (`w9_s4_vcc.png`; drawn 50 tall,
+  now 64).
+- **Thin W over the tail**: `tools/tl3_thin.py` has one bar (y 5089-5099, 11 px: the tail's bottom edge). On W's
+  centre line the metal test fails for 55 px (`tools/tl5_tracks.py v 2697 4850 5700`: y 5047-5101), because W's west
+  half lies on the tail's west edge line; 3 px east it is bright from y 5040 to y 5088 in both shots (chip 2 167-208,
+  chip 1 160-192 at x 2700-2703). Left firm (trap 19).
+
+So this is the build of `tla_w3505`'s tie (run 8), the same way up: a box hanging below the plate, a tongue of the
+tail into it from the side. Redrawn: the tail (`D 2694,5048:2711,5096`), the tongue (`D 2704,5081:2732,5093`), the
+plate's poly down into the box (`P 2722,5062:2746,5092`), the box (`B 2712,5074:2748,5099`), the strip under the plate
+(`D 2706,5023:2782,5051`). Removed: the poly `P 2700,5075:2745,5098` and the box `B 2690,5072:2716,5100` under W.
+`rcs_w2` = NOT `rcs_c1` as before (firm); the load is 28/53.
+
+### Piece `in2l`: `rcs_in2`'s tie (as drawn; the standard build mirrored)
+
+Read with `mat.py` (the eight matrices over x 2673-2742, y 5208-5283). With YT = 5240 it reads as run 6's five
+standard ties do:
+
+- **The tail** under W, x 2691-2703: tan (170-206, red minus green 24-38) from the node's strip down, dips to
+  136-182 at y 5232-5244 (the tab's top edge: two faint lines, at y 5235 and y 5243), a cream centre at y 5247-5256
+  (187-207, red minus green 31-36; no green hole), a heavy line at y 5262-5268 (50-85), and pink field under W from
+  y 5274 (170-193, red minus green 45-68).
+- **The tab** runs west from the plate's lower corner at y 5244-5257. Chip 2's metal shot has poly colour from the
+  plate to x ~2715 (111-175, blue 45-68), then W's own edge line and the box's east outline (dark x 2703-2712). In
+  the clean shot the stretch x 2712-2721 is salmon at the tab (135-180, red minus green 28-55) and **green field
+  above and below it** (y 5226-5238: -19 to -32; y 5259-5268: -24 to -46). The chip-2 stripped shot is red over green
+  by 10-48 along the tab and -7 to 15 twelve px above it.
+- **The box** under W is x 2685-2706, y 5238-5262: in both metal shots dark at y 5235-5241 and y 5262-5271 with a
+  bright centre at y 5247-5259 (chip 2 149-219, chip 1 137-229); W keeps its width, and there is no hole: W passes
+  over (trap 26).
+- **Nothing else leaves the box** (R32(d)): the gap west of it (x 2673-2676) is plain in chip 2's metal shot
+  (144-162, blue 76-83) at every row from y 5220 to y 5260, and olive-grey in the clean shot; south of it field.
+- **The plate** (`px.py col 2750 5164 5276 3`; the 1 px profile): top ~5173, edge-line minima at y 5190 and y 5220
+  (chip 1: y 5189, y 5219), lower band y 5224-5258, bottom y 5262-5266. The strip is y 5191-5219, **28 wide** (drawn
+  17). The plate is x 2724-2772.
+- **The far side** (R30): tan under R2 (`px.py row 5206 2706 2800 3`: 198-205/173-178/129-137 at x 2781-2793): the
+  VCC box, contact (2805,5212), one ring.
+
+Not seen: poly through the box's east outline under W's edge line (run 6, as at every standard tie). As drawn in its
+connections; redrawn, same nets: the tail (`D 2690,5214:2706,5260`), the tab (`P 2688,5244:2726,5258`), the strip
+under the plate (`D 2706,5191:2782,5219`). `rcs_in2` = NOR(`rcs_e4`, `rcs_w2`) as before (firm); the load is 28/53.
+
+### Piece `wl`: thin metal W's lower piece, y 4950-5640 (R41)
+
+This file had `M 2698,4940 y5330 w=20`, "ends not yet read". `w9_m1.png` and `w9_m2.png` show one thin metal at
+x 2690-2704 down the whole column from y 3960 to y 5460, drawn by no package between y 4000 and y 4940 or south of
+y 5330.
+
+`tools/tl3_thin.py 2688 2708 4860 5800 --thr 176 --min 8` (dark across W's whole width in both metal shots):
+
+| stretch | px | what lies under W | drawn |
+|---|---|---|---|
+| y 4907-4924, y 4931-4948 | 18, 18 | the east end of `tl1`'s gate row y 4926-4946 (`tl1_w4937`) and the tie of `tl1`'s wide NOR's load | **not drawn: not read in this run** |
+| y 5089-5099 | 11 | the bottom edge of `rcs_w2`'s tail | firm |
+| y 5186-5194 | 9 | the top edge of `rcs_in2`'s node strip | firm |
+| y 5233-5245, y 5260-5274 | 13, 15 | `rcs_in2`'s tie box, a bright centre between | `?M` y 5231-5276 |
+| y 5312-5320 ... y 5638-5647 | 8-11, every 21-23 px (sixteen bars) | the edges of the poly rows of the cluster's foot | firm |
+
+- **y 4950-5231 and y 5276-5640 are one metal each**: bright x 2691-2703 in both metal shots between the bars, no
+  pad, no widening. Under W's centre the clean shot is protected without a break (`tools/px.py col 2698 4950 5330 4
+  acid1b`: pink y 4950-5018, tan y 5022-5098, pink y 5102-5186, tan and cream y 5190-5274, pink y 5278-5330), and
+  `tools/tl5_tracks.py v 2697 4850 5700` finds no hole south of the box (its six low spots are the stretch not read,
+  at y 4902 and y 4932, and four edge lines). Over the foot (`w9_s3_wsouth.png`) the protected strip alternates pink
+  and cream by the row, and the open gap west of W has a rounded olive pocket between every two rows.
+- **Over `rcs_in2`'s box** the metal is not seen for 13 and 15 px on either side of a bright centre: `?M`, by the
+  rule run 6 applied to thin E over `rcs_in3`'s box (y 5231-5275 there).
+- **The north end as drawn (y 4950) is not an end.** The metal is visible on north of it. From y 4907 to y 4950 it is
+  dark in both shots; under it the clean shot is grey-green at y 4926-4935 (114-122/111-117/77-90) and at
+  y 4908-4911, and chip 1's metal shot is orange on W's centre line (88-130/48-65/40-51 at y 4926-4941): the picture
+  `tl1`'s notes describe at its three `tl1_ub` tie boxes ("the photos and the circuit disagree"). It is left for the
+  piece that reads W from y 3540 to y 4950; the firm metal starts at y 4950, where pink field under W begins.
+- **The south end as drawn (y 5640) is not an end**: this file's region ends there. `tl1`'s notes follow the metal
+  to a pad with a contact at about (2695,6410).
+
+The name `rcs_thin_w` is on both firm pieces (`N M 2697,5100`, `N M 2697,5500`), so that `tools/unsure.py` lists
+the join.
+
+### Ports of run 9
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `rcs_thin_w` | M | (2697,5640) | ? | thin metal W, south out of this file's region; runs on over the foot's rows (`tl1`'s notes: to a pad about (2695,6410), drawn by nobody) |
+
+### Ambiguities of run 9
+
+1. **`rcs_w2`'s tie**: poly through the 9 px of dark between the plate's lower band and the box's centre is not seen
+   (run 6, Ambiguity 1; run 8, Ambiguity 1), and the tongue is read from the clean shot and from the edge line being
+   half-dark in the two metal shots and the chip-2 stripped shot. Drawn firm. If the box were not the plate's, the
+   load would have no tie: field lies south and east of the box, and under W there is no other box.
+2. **Thin metal W over `rcs_in2`'s tie box** (`?M` y 5231-5276; the question of AMB-032 and AMB-033, and of run 8's
+   Ambiguity 3): one metal passing over is believed, not seen. What rests on it: that the part of W south of
+   y 5276 is the same net as the part north of it. No gate or contact of this file is on either part yet.
+3. **Thin W at y 4907-4950** is not drawn and not read (above). Until it is, `rcs_thin_w` is not shown to be
+   `rcs_u3288_n`.
+4. The doubled line at the bottom of `rcs_w2`'s box (y 5097-5104): read as the box's outline and the rim of the
+   open poly; field begins at y 5106. Geometry.
+
+### Not done after run 9
+
+- **R32(c)-(e) and R30 are done for the five loads east of R1; R41 for thin W from y 3020 to y 3540 and from
+  y 4950 to y 5640.**
+- Next, in the order of the re-read list: **thin W from y 3540 to y 4950** (R41, R38; `tl1` draws the units under it
+  from y 3558 and stopped on W after two passes: its notes' Not done), beginning with the stretch y 4907-4950 at the
+  top of this run's piece, then the dark stretches listed in run 8's survey (y 3671-3782, y 3891-3929, y 4005-4040)
+  and those of y 4131-4948 (`tools/tl3_thin.py 2686 2708 3980 4960 --thr 176 --min 8`: among them y 4349-4397,
+  y 4607-4647 (41 px), y 4736-4779); then R32(a) (the gate rows' ends on the bus pads), R29, R38's other ends, R39.
+- Thin W south of y 5640 to its pad at about (2695,6410) lies outside this file's region (`tl1`'s strip to y 6350).
+- R29's third point for the selector, and the two items "seen in passing" of run 8, are unchanged.
 - The rest of this file's Not done list is unchanged.
