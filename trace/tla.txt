@@ -302,9 +302,8 @@ N M 2625,4800 vss
 # one metal from y 4950 on south over rcs_w2's tail (one 11 px bar at the tail's bottom edge), rcs_in2's tie box (dark
 # y 5233-5245 and y 5260-5274 round a bright centre in both metal shots, no pad, no green hole: ?M, as thin E over
 # rcs_in3's box) and the poly rows of the cluster's foot (bars of 8-11 px every 21-23 px, no pad, the clean shot
-# protected throughout) to this file's region edge. Neither end drawn is an end of the metal: north of y 4950 it is dark
-# for 44 px over the east end of tl1's gate row y 4926-4946 (not read: notes, run 9), and it runs on south of y 5640
-# (tl1's notes: to a pad about (2695,6410)).
+# protected throughout) to this file's region edge. North of y 4950 the middle piece (run 10) joins it through a `?M`
+# over the east end of tl1's gate row y 4926-4946; it runs on south of y 5640 (tl1's notes: to a pad about (2695,6410)).
 M 2697,4950 y5231 w=14
 ?M 2697,5231 y5276 w=14
 M 2697,5276 y5640 w=14
@@ -1227,5 +1226,34 @@ M 2696,3396 y3435 w=14
 ?M 2696,3435 y3454 w=14               # over the bulge's bottom edge and gate 3's top edge
 M 2696,3454 y3503 w=14
 ?M 2696,3503 y3527 w=14               # over the end of gate 4 and its bottom edge
-M 2696,3527 y4000 w=14
-N M 2696,3700 rcs_u3288_n
+# Thin metal W, middle piece, y 3527-4950. Read 2026-11-28 (run 10, R41, R38): one metal, bright x 2690-2703, never
+# wider than 15 px in either metal shot, no pad, no side arm, no green hole, down to the lower piece at y 4950; under it
+# are tl1's units. `tools/tl3_thin.py 2686 2708 3530 4960 --thr 176 --min 8`: neither metal shot shows it at ten places
+# (stretches of 14 px or more, some in pairs round a half-bright centre), drawn uncertain (trap 27). At two of them,
+# tl1_ub's tie boxes (y 4005-4040, y 4607-4647), tl1 left open whether W is in contact: the box lies west of W (its
+# centre x 2679-2691 shows in the open in both metal shots, W's west edge is x 2690) and W does not widen over it; no
+# contact is drawn. The 8-13 px bars between are edges underneath; where W lies half on a poly column (y 3944-3985,
+# y 4552-4593) chip 2 is dim for 42 px, chip 1 bright on W's east half, and the clean shot has an unbroken pink strip
+# under W's east half with green field beside it. So rcs_thin_w, the lower piece, is rcs_u3288_n only through `?M`.
+M 2696,3527 y3669 w=14
+?M 2696,3669 y3714 w=14               # over the tie box of tl1's NOR copy (bars of 14 and 15 px round a bright centre)
+M 2696,3714 y3738 w=14
+?M 2696,3738 y3784 w=14               # over the box and column of tl1_ua's inverter (copy)
+M 2696,3784 y3889 w=14
+?M 2696,3889 y3931 w=14               # over tl1_ua's tie box (copy)
+M 2696,3931 y4003 w=14
+?M 2696,4003 y4042 w=14               # beside and over tl1_ub's tie box (copy): tl1's undecided place
+M 2696,4042 y4129 w=14
+?M 2696,4129 y4175 w=14               # on the node strip's west edge, over the third pull-down's band and the VSS strip (copy)
+M 2696,4175 y4347 w=14
+?M 2696,4347 y4399 w=14               # over the box and column of tl1_ua's inverter (master)
+M 2696,4399 y4496 w=14
+?M 2696,4496 y4539 w=14               # over tl1_ua's tie box (master)
+M 2696,4539 y4605 w=14
+?M 2696,4605 y4649 w=14               # beside and over tl1_ub's tie box (master): tl1's undecided place
+M 2696,4649 y4734 w=14
+?M 2696,4734 y4781 w=14               # over the third pull-down's band and the VSS strip (master)
+M 2696,4781 y4905 w=14
+?M 2696,4905 y4950 w=14               # over the bottom edge of the wide NOR's node strip and the east end of tl1's gate row y 4926-4946
+N M 2696,3600 rcs_u3288_n
+@alias rcs_u3288_n rcs_thin_w
