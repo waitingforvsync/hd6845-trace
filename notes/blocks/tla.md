@@ -56,6 +56,15 @@ with a short tongue of the node strip into it, the build run 6 found at `rcs_bc3
 load and `rcs_u3425`'s pad tie are as drawn in their connections (outlines corrected). The step request's exit box
 and gate `in3`'s row, 6-9 px apart, are two separate lines. No connection changed. See "Run 7" at the end.
 
+**Run 8 (2026-11-28): the three north loads east of R1 are read at their own place (R32(c)-(e), R30), with thin
+metal W over them (R41, y 3020-3540).** The two uncertain ties are as drawn in their connections and are firm now:
+the top unit's (a box under thin W at (2685-2710, 3052-3076), open to the node's strip on its south side, the
+plate's band on its north edge), so **`rcs_u3288_n` = NOT `rcs_u3288` is firm**, and the inverter's (**a box on the
+plate's bottom edge**, x 2712-2748, y 3250-3277, with a tongue of the tail into it from the west: the build of runs
+6 and 7 upside down), so **`tla_w3505` = NOT `rcs_thin_e` is firm**. The selector's load is as drawn (it is 35/37,
+was drawn 43/42) and its diffusion is one piece through the gap between R1 and thin W. Thin W is uncertain (`?M`) at
+four places. No connection changed. See "Run 8" at the end.
+
 ```
 rc_stepreq_n = NOR(in1, in2, in3)        the row counter's step request (active low)   (2975,5035)
 in2        = NOR(w2, e4)                 west column                                   (2571,5197)
@@ -269,7 +278,7 @@ VSS (2620,3277) - gate rcs_thin_e (y 3319-3343) - gate tla_w3376 (y 3364-3387) -
                 - gate amr_eq_r3 (y 3451-3473) - gate tla_w3505 (y 3494-3515) - VSS (2612,3550)
 
 tla_w3417 = NOT( rcs_thin_e AND tla_w3376  OR  tla_w3505 AND amr_eq_r3 )      firm
-tla_w3505 = NOT rcs_thin_e                                                    marked (load tie)
+tla_w3505 = NOT rcs_thin_e                                                    firm since run 8 (was marked: load tie)
 ```
 
 So the unit is an inverting **two-way selector**: while `rcs_thin_e` is high the output is
@@ -313,7 +322,8 @@ Gate: poly y 3234-3252 (W/L 57/18) from the pad (2326,3243); below it the VSS bo
 with the selector. Load: strip east under thin W and under a plate (x 2722-2776; channel
 y 3200-3228) to a VCC box of its own under R2 (contact (2805,3230)); tail x 2699-2719 down to
 the tie box (2712-2752, 3248-3282). That the tie's tab is one poly with the plate is not
-resolved (a dark line lies between them in both metal shots), so the tie is drawn `?`.
+resolved (a dark line lies between them in both metal shots), so the tie is drawn `?`. (Superseded by run 8: the
+tie is a box on the plate's bottom edge and is drawn firm.)
 
 **The top unit of the west column (y 3010-3178): `rcs_u3288_n` = NOT `rcs_u3288`, driving thin
 metal W.** (traced 2026-11-17)
@@ -338,7 +348,8 @@ metal W.** (traced 2026-11-17)
   candidates at y 3690, 3786, 3825, 3925, 3949, in units not traced). The band's west end is
   tied to a tail of the node by a buried contact (box 2690-2712, 3056-3080) right under thin
   W's metal: drawn `?`, so "thin W is this inverter's output" is **marked**. The piece of thin
-  W drawn earlier (y 4940-5330, `rcs_thin_w`) is not shown to be the same metal.
+  W drawn earlier (y 4940-5330, `rcs_thin_w`) is not shown to be the same metal. (Run 8: the tie is drawn firm; thin W
+  south of the box is joined to it through `?M` stretches.)
 - Not resolved: a heavy-outlined box west of the rail below the gate (2545-2598, 3128-3150).
   If it is diffusion joined to the VSS box, the gate is twice as wide; the logic is the same.
 
@@ -1774,3 +1785,201 @@ the reviewer's finding, on a line this run had not touched), so the load is 28/5
   its tan is x 2899-2929 at y 3452, its west edge stepping east to x ~2906 by y 3473 (same nets).
 - The rest of this file's Not done list is unchanged.
 
+
+## Run 8 (2026-11-28): the three north loads east of R1 (the top unit's, the inverter's, the selector's) and thin metal W over them
+
+Tom Seddon's session, on Claude Fable 5.2, from 2026-11-28 18:21 +0000. Three pieces, the next of the re-read list
+after run 7 (R32(c): ties drawn uncertain; R32(d): each load's gate poly beyond its tie box; R32(e) and R30: the
+box's edges and the load's far side; R41: thin metal W where neither metal shot shows it): piece `tu`, the load of
+the top unit (`rcs_u3288_n`, y 3010-3145); piece `inv`, the load of the inverter `tla_w3505` (y 3180-3280); piece
+`sel`, the load of the selector `tla_w3417` (y 3335-3455) with the selector's diffusion in the gap between R1 and
+thin W; and thin metal W from its contact (2738,3027) to y 3540. Scratch: `cache/scratch/tla/survey.md` ("RUN 8"),
+`draft-w8.txt`; matrices by `cache/scratch/tla/mat.py LAYER CH X0 X1 XS Y0 Y1 YS` (the same numbers as
+`tools/px.py`). Images `w8_o0.png` (2.7x, the column with the trace), `w8_s1_top.png`, `w8_s2_inv.png`,
+`w8_s3_sel.png` (4.6x, four shots), overlays `w8_o1_tu.png` (4.4x), `w8_o2_inv_sel.png` (4x), both stripped shots.
+
+**Result.** No connection changed (`tools/sameconn.py d88f8505`: connections identical, package alone and every
+trace file). Two ties lost their `?` (five uncertain items fewer), four stretches of thin W are `?M` (four more):
+1,242 uncertain items (was 1,243). Full extraction 2,546 nets, 4,931 transistors, 0 errors, 0 warnings;
+`tools/unsure.py --equations`: **1,005 of 1,464 firm (was 1,003): `rcs_u3288_n` = NOT `rcs_u3288` and `tla_w3505` =
+NOT `rcs_thin_e` are firm**; `tla_w3417`'s equation was firm and stays so. `tools/unsure.py` lists `rcs_u3288_n` as
+two pieces joined only through uncertain items (the inverter's node, and thin W south of y 3527).
+
+### Piece `tu`: the top unit's tie (traced; as drawn, now firm)
+
+This file had the tie as an uncertain poly (the band's west end), an uncertain diffusion (the tail) and an
+uncertain buried contact at (2686-2716, 3052-3080), "right under thin W's metal ... it cannot be told there from
+the metal's own marks". The stripped shots show it under W (`mat.py` for `acid1b r`, `acid1b rg`, `acid r`,
+`acid rg`, `metal r`, `metal b`, `metal1 r`, `metal1 g` over x 2661-2790, y 3031-3103; `tools/px.py col 2696 3010
+3160 3 all`).
+
+- **The pad and W's contact** (2738,3027): salmon in the clean shot (x 2727-2757, y 3031-3052) with a green hole
+  (x 2733-2742, y 3031-3037, red minus green down to -22), a ring with a bright centre in both metal shots. Real.
+- **The band** runs west from the pad. The two metal shots have it at y 3046-3058 (orange: chip 2 88-156 with blue
+  17-62, chip 1 87-153 with green 53-91, at x 2712-2733) under a dark band y 3037-3046, the south edge of W's
+  horizontal run. The clean shot shows it salmon at y 3043-3049 from x 2691 to x 2757 without a break (195-230),
+  that is only its part under the metal's margin (trap 28), with pink field north of it. Its south half reaches
+  x 2700-2715 at y 3052-3058 (chip-2 stripped 97-113, clean 119-142, against 40-62 and 61-115 west of that).
+- **The box** is x 2685-2710, y 3052-3076: a heavy rounded outline in all four shots (top y 3052-3058: clean 71-115,
+  chip-2 stripped 43-62, metal 50-77), with a centre at x 2691-2703, y 3061-3073 that reads cream in the clean shot
+  (196-204/158-177/128-133), as the tie boxes under thin E do (199-213/150-179; run 6), bright in the chip-2
+  stripped shot (160-192) and bright under W in both metal shots (144-199, 146-215) for 10 px. No green hole, W
+  keeps its width (bright x 2691-2703): not a contact of W (trap 26).
+- **The tail**: the box is open to the south onto the node's strip. Under W's centre the clean shot reads 142-154
+  and 136-137 at y 3073 and y 3076 (x 2691-2700) and 184-203 on the strip (y 3079-3085), where on the same two rows
+  the strip's top line reads 34-67 west of W (x 2676-2679) and 39-57 east of it (x 2712-2721). The chip-2 stripped
+  shot: 137-153, 96-103, then 152-192 (its lines read 32-62 here).
+- **Nothing else leaves the box** (R32(d)): the open gap west of it (x 2664-2676) is plain in chip 2's metal shot
+  at every row from y 3031 to y 3067 (142-165, blue 74-88; a row crossing would be orange between two lines) and
+  the chip-2 stripped shot reads red minus green -7 to 0 at x 2676; east of it is green open field (clean shot,
+  x 2715-2724, y 3061-3070, red minus green -62 to -15); north of the band pink field.
+- **The node's strip east of W** is an open strip y 3083-3093 between lines at y 3076-3082 and y 3094-3100
+  (x 2709-2733) to the diffusion west of the plate, as drawn.
+- **The far side** (R30): diffusion under R2 from y ~3076 (clean shot tan at x 2788-2791, 196-197/157-172, against
+  pink field at y 3031-3037): the VCC box with the contact (2805,3110).
+
+What is not seen: poly through the box's top outline (y 3052-3058), the standing of every tie box (run 6,
+Ambiguity 1). Drawn firm: the band's west end onto the box, the tail, the box. `rcs_u3288_n` = NOT `rcs_u3288` is
+firm, and the contact (2738,3027) puts thin W on that net firmly as far as y 3049.
+
+Not decided, geometry: under W and in the gap west of it the band between the lines y 3075 and y 3098 is tan in its
+upper half (y 3079-3086) and greenish below (clean 147-151 with red equal to green; chip-2 stripped red minus green
+about 0 from y 3091), while chip 2's metal shot has no line at y 3090 in the gap. The strip may be 11 px tall
+there and not 17. It is the pull-down's drain either way (reviews 1 and 2 drew the east patch).
+
+### Piece `inv`: the inverter's tie is a box on the plate's bottom edge (traced; now firm)
+
+This file had a tail x 2699-2719 down to an uncertain tab and an uncertain buried contact at (2706-2754, 3246-3282),
+because "a dark line lies between them [tab and plate] in both metal shots". Read with `mat.py` (the eight
+matrices over x 2679-2763, y 3223-3292):
+
+- **The plate** is x 2722-2776, y 3180-3250, with the strip's edge lines across it at y 3197-3203 and y 3226-3232
+  (channel as drawn). Its lower band, y 3233-3248, is poly in chip 2's metal shot (100-176, blue 44-74) from a
+  rounded end at x ~2723 to x 2775.
+- **The box** is x 2712-2748, y 3250-3277, below the west part of that band: a heavy outline in four shots (top
+  y 3249-3258: metal 21-57, clean 45-104, chip-2 stripped 23-83). Its centre (x 2724-2736, y 3262-3268) reads as
+  tie-box centres do and not as poly:
+
+  | | chip-2 metal | chip-1 metal | chip-2 stripped | clean |
+  |---|---|---|---|---|
+  | this box's centre | 120-159, blue 69-84 | 107-150, green 81-131 | 125-155 | 51-120 |
+  | run 6's tie-box centres | 153-169/118-134/71-83 | 120-135/110-130/56-73 | 159-166/139-148/83-102 | 89-100/71-79/59-61 |
+  | the plate's lower band above it | 100-176, blue 44-74 | orange | 135-167 | dark red-brown |
+
+- **The tail** under thin W is x 2696-2710: tan in the clean shot (195-207, red minus green 37-45) without a break
+  from the strip (y 3223) to y 3265, a bottom line at y 3272-3277, pink field below.
+- **A tongue of the tail enters the box from the west** at y 3257-3269. The tail's east edge line (x 2712-2715:
+  clean 47-138 at y 3232-3253) is absent there: 151-168 at x 2709-2712, 174-198 at x 2715, 138-174 at x 2718, 84-120
+  at x 2721-2727, tan (red minus green 23-42). In both metal shots the line is half-dark at that height (chip 2
+  54-73, chip 1 59-85) against 21-51 and 23-61 above it. The chip-2 stripped shot cannot say: x 2709-2712 is W's
+  ghost outline there (26-91 at every row, the field rows y 3283-3292 included).
+- **Nothing else leaves the box** (R32(d), (e)): south of it field (chip-2 stripped red minus green -18 to 0 at
+  y 3283-3292; chip 2's metal shot plain, 155-165, blue 85-91), east of it field (x 2751-2763: -11 to 10; plain
+  121-167, blue 70-90). Between the tail and the band's west end (x 2709-2722, y 3232-3248) the clean shot is green.
+- **The far side** (R30): tan under R2 east of the plate (`tools/px.py row 3215 2706 2800 3 metal,acid1b`:
+  204/177-182/126-139 at x 2781-2790): the VCC box with the contact (2805,3230).
+
+So this is the build of `rcs_bc3460`'s and the step gate's ties (a box on an edge of the plate, a tongue of the
+node's diffusion into it from the side) upside down: the box hangs below the plate. Not seen: poly through the
+10-12 px of dark between the band (to y 3247) and the box's centre (from y 3260). Drawn firm: the tail, the tongue,
+the plate's poly down into the box, the box. `tla_w3505` = NOT `rcs_thin_e` is firm.
+
+### Piece `sel`: the selector's load (as drawn; outlines corrected)
+
+Firm before this run; read at its own place (`mat.py` over x 2703-2766, y 3328-3403; `tools/px.py col 2756 3384
+3466 3 metal,metal1,acid1b`; `row 3420 2706 2800 3 all`).
+
+- **The box** is a heavy frame x 2714-2759, y 3337-3362 in four shots. **The tail** (a narrow diffusion in the
+  open, plain in chip 2's metal shot: 143-150, blue 76-86, x 2716-2729) runs from the strip (y 3403) up to y 3364
+  and on into the box (93-117 at y 3343-3361) with no line across at y 3362; the clean shot has its cream patch
+  inside the box at x 2722-2731 (154-199), the chip-2 stripped shot 107-161 all the way.
+- **The stem** (poly, x 2736-2757; chip 2's metal shot 108-173 with blue 34-76 from y 3366 down) comes up from the
+  plate. Between it and the box's east centre (x 2736-2748, y 3343-3352: 111-152 with blue 54-77) lie a line at
+  y 3355, a half-bright orange row at y 3358-3361 and a line at y 3364: 12 px, the picture of the step gate's and
+  `rcs_bc3460`'s boxes. The chip-2 stripped shot reads 72-87, 75-108, 51-72 there (the box's top outline 36-53).
+- A weak line at x 2731-2734 inside the box, between the tail's top and the east centre (chip 2 70-75, chip 1
+  57-62, chip-2 stripped 55-58; the tail's own edge line below the box 19-63, 26-63, 29-53; a dip to 102-115 in the
+  clean shot): read as the stem poly's west edge on the box's diffusion (Ambiguity 2).
+- **Nothing else leaves the box** (R32(d)): field north of it (chip 2 plain, 152-157, blue 73-83, at y 3328) and
+  east of it; gate 1's row ends under W (x <= 2708) with a line at x 2712-2718 between it and the box.
+- **The plate** is x 2735-2771 at y 3420 (edges at x 2730-2733 and x 2772-2775) and the strip's edge lines cross it
+  at y 3399-3405 and y 3436-3442 in both metal shots: the load is about 35/37 (was drawn 43/42).
+- **The bulge under W** is y 3401-3437: tan in the clean shot (190-209) from x 2685 to x 2709 with no line at
+  x 2691-2694, where at every other row from y 3301 to y 3535 the selector diffusion's east edge shows as a line
+  (50-90). Between the bulge and the ends of gate 2's and gate 3's rows lie 6 px of pink field (y 3391-3394,
+  y 3445-3448): neither gate crosses the load's diffusion.
+- **The far side** (R30): tan under R2 (clean 194-206/176-181/130-138 at x 2778-2787): the VCC box, contact
+  (2805,3440).
+
+**The selector's diffusion in the gap between R1 and thin W** (x 2664-2679; R32(b), trap 38). In the clean shot the
+bands of the gap are red-brown at the node's rows (red minus green 27-66) and olive between the gates of each pair
+(-2 to 10), which reads as field between the gates. Both metal shots say otherwise (`mat.py metal r` and `metal1 r
+2640 2715 3 3301 3541 4`): every band between the gate rows' edge lines is plain and alike (chip 2 134-171 on the
+gate rows, between the gates and on the node), **no edge line crosses any of the four gate rows in the gap**, and
+the diffusion's own top and bottom edges cross the gap (y 3301-3305: 46-76; y 3537: 51-54). The chip-2 stripped
+shot is red over green by 13-59 on every band. One diffusion through the gap, as drawn (135 wide).
+
+Redrawn, same nets: the bulge (2688-2730, 3401-3438), the strip under the plate y 3403-3438, the plate
+x 2735-2772 to y 3452, the tail from y 3340.
+
+### Thin metal W, y 3020-3540 (R41)
+
+`tools/tl3_thin.py 2686 2708 3020 4010 --thr 176 --min 8` lists the stretches where neither metal shot shows metal
+anywhere across W's width; down to y 3540 those of 14 px or more are:
+
+| `?M` | dark in both metal shots | what lies under W |
+|---|---|---|
+| y 3049-3108 | y 3051-3065, y 3074-3088, y 3091-3106 (bright 3066-3073 over the box's centre) | the top unit's tie box, the node's strip, the top edge of the gate row |
+| y 3374-3396 | y 3376-3394 | the end of the selector's gate 2 and its bottom edge |
+| y 3435-3454 | y 3437-3452 | the bulge's bottom edge and gate 3's top edge |
+| y 3503-3527 | y 3505-3525 | the end of gate 4 and its bottom edge |
+
+Only the first lies over a box. At `--thr 150` the other three are bars of 9-13 px (y 3384-3392, 3439-3451,
+3515-3523), each one or two edges, with half-bright metal (150-175) over a gate row's end beside them: weaker
+cases, drawn `?M` by the rule's letter (trap 27: 14 px at threshold 176), as run 6 drew thin E over the step gate's
+row ends. Over the inverter's tail the tool has two bars (y 3245-3257, 13 px; y 3267-3276, 10 px) and chip 1 shows
+the metal bright between them (180-191 at y 3259-3265, x 2700): left firm. Nowhere on the stretch is there a pad,
+a widening (bright x 2694-2703 throughout) or a green hole in the clean shot, and under W the clean shot has
+protected colours without a break from y 3040 to y 3541 (pink over field, salmon over the gate rows' ends, tan over
+the strips, the tail and the bulge). W's corner at (2696,3026-3043) has one 9 px bar over the band's top edge.
+
+The name `rcs_u3288_n` is on the inverter's plate (`N P 2760,3100`) and on W south of the last `?M`
+(`N M 2696,3700`, moved from y 3500), so that `tools/unsure.py` lists the join. W south of y 3540 (to y 4000 as
+drawn, with twelve more stretches of 9-19 px) is not read in this run.
+
+### Ports of run 8
+
+None new: nothing drawn in this run leaves the file. (W's south end at (2696,4000) is where `tools/follow.py`
+stopped in 2026-11-17, not a port: Not done.)
+
+### Ambiguities of run 8
+
+1. **The top unit's and the inverter's ties**: at each, poly through the 6-12 px of dark between the plate's band
+   and the box's centre is not seen (run 6, Ambiguity 1; run 7, Ambiguity 1). At the inverter's the tongue is read
+   from the clean shot and from the edge line being half-dark in the metal shots; the chip-2 stripped shot cannot
+   say (W's ghost outline). Drawn firm. If either box were not its plate's, that load would have no tie: field
+   surrounds each box but for its plate and its node's diffusion.
+2. **The selector's box**: the weak line at x 2731-2734 inside the frame, read as the stem's west edge. If it were
+   a diffusion edge, the tail's top and the stem's end would be two boxes in one frame and the load untied; the
+   frame is one outline in four shots. Drawn firm, as before this run.
+3. **Thin metal W at four places** (`?M`; AMB-032 and AMB-033 are the same question on `tl3`'s thin metals, run 6's
+   Ambiguity 2 on thin E): that W is one metal from the contact (2738,3027) to y 3540 is believed, not seen, at
+   the top unit's tie box (y 3051-3106); the three places along the selector are weaker cases (above). What rests
+   on it: that whatever W reaches south of y 3540 is driven by `rcs_u3288_n`. Nothing more in these photos would
+   settle the first.
+4. The node's strip of the top unit under W: 11 or 17 px tall (above). Geometry.
+
+### Not done after run 8
+
+- **R32(c)-(e) and R30 are done for the three north loads east of R1; R41 for thin W down to y 3540.**
+- Next, in the order of the re-read list: the two south loads east of R1 (`rcs_w2`'s, tie box (2690-2716,
+  5072-5100); `rcs_in2`'s, tie box (2684-2708, 5237-5262); both drawn firm by analogy: R32(c)) with thin metal W's
+  lower piece over them (`rcs_thin_w`, y 4940-5330: R41, and its ends); thin W from y 3540 to y 4000 and where it
+  ends (R38; `tl1` draws the units under it from y 3558); then R32(a) (the gate rows' ends on the bus pads), R29,
+  R38's other ends, R39.
+- R29's third point for the selector (gate rows drawn on past the rail's east edge): the four rows end under W at
+  x ~2706-2708 in the clean shot (drawn to x 2703), past the diffusion's east edge at x 2692; not looked at in the
+  chip-2 shots, where W covers them.
+- Seen in passing, not drawn: the top unit's strip under W may be 11 px tall (Ambiguity 4); the inverter's strip
+  under the plate is y 3203-3226 (drawn y 3200-3228).
+- The rest of this file's Not done list is unchanged.
