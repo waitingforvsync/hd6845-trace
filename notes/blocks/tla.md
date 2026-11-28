@@ -992,6 +992,43 @@ seven lines, `tools/sameconn.py 26c1e5ec`.
 
 Round 13: no findings that change a connection.
 
+### Round 14 (full review of run 12's piece), 2026-11-28
+
+One fresh agent (general-purpose, Claude Fable 5.2), started for this round only, on commit 99605f2b; images in
+`cache/scratch/tla/review-14/` (14). The piece: `st`, everything `git diff 2417026a -- trace/tla.txt` changed (the two
+buried-contact boxes, the node part west of R1, gate `in2`'s corner piece, the row y 4796-4817, the pad (2500,7910)
+and its arm, `rcs_e4`'s diagonal) and three "as drawn" claims (no poly beyond a drawn end, the row y 3452-3470 against
+the stub's cap in particular; nothing undrawn along the first cluster's rails; the middle VSS rail's south end).
+
+- Told to suspect: whether the east box's tab ends at x ~3082 or runs on, and whether another poly reaches the box;
+  whether anything leaves the west box, and whether either box is something else; whether the arm from the west and
+  the trunk reach the pad (2500,7910) (the first test's 30 px without metal); the pad (2497,5238) with chip 2's dark
+  spot; whether gate `in2`'s corner piece crosses a diffusion or touches the node below; the row y 3452-3470 and the
+  stub's cap under R3.
+- Checked, and found as drawn: the east box at 5x and 8x in four shots (the tab is poly at x 3074-3080, chip 2
+  148/106/61, chip 1 150/80/48, closed by an outline at x 3082-3086 with plain ground beyond and pink under the bus
+  metal; north and south plain; the "ring" is the cap's rim round the window, nothing leaves it, no metal over it);
+  the west box at 5.5x in four shots (outer outline closed; west, north and south plain in both chip-2 shots and chip
+  1's metal shot; the band x 2538-2542 dull, not orange; the cut corner as drawn); gate `in2`'s corner at 5.5x
+  (`px.py col 3017`: poly continuous y 4973-5015 in both chips with no edge line across it, ending at y ~5018; the
+  diffusion begins at y ~5035, a field band between them at x 3024); the row y 4796-4817 (poly x 3013-3022, pink
+  under the rail); the pad (2500,7910) at 5.7x (along y 7913 the arm is yellow to x 2478, then a ring of 10-14 px
+  with no orange; the trunk's ring 10-12 px, as on the pad's free north side: both metals on the pad); the pad
+  (2497,5238) at 6x (chip 1 has the north metal bright across its width at y 5212-5220; rings 14-16 px north, 12-14
+  px south); the diagonal at 3.6x; the row y 3452-3470 at 5.5x (`px.py row 3455`: pink at x 2990-3008, no salmon, no
+  edge at x 2978-3002 in either metal shot: it does not reach the stub); the rails on four views at 2x with every
+  trace, and `tools/railprof.py` down R1, R2 and R3 against all drawn poly and diffusion (no undrawn unit; the eight
+  foot rows drawn); the middle VSS rail's rounded end at y ~5298 in both chips. `tools/t.sh tla sameconn.py 2417026a`:
+  connections identical.
+- Not checked, by the reviewer's own account: the general claim that no poly runs on beyond a drawn end (the named
+  row, and a colour test of its own beyond the free ends of 93 long rectangles: no hit; "that test is weak"); under
+  thin metals W and E, where `tools/railprof.py` is unreliable (of its flagged strips only E at y 4956-5039 was looked
+  at: field between two diffusion edges); the long metal of `rcs_e4` beyond the diagonal; `tl1`'s metal north of
+  y 5120. **Not reviewed, outside the brief**: R19's scan and the units in the middle cluster and at `clk_tl`'s driver
+  (run 12 changed nothing there but the pad and its arm, which were reviewed).
+
+Round 14: no findings.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
@@ -2742,7 +2779,7 @@ driver of `clk_tl` and this file's units in the middle cluster), `st_boxA.png`, 
 **Result.** No connection changed (`tools/t.sh tla sameconn.py 2417026a` and `.venv/bin/python tools/sameconn.py
 2417026a`: `connections identical`). Two buried-contact boxes drawn (two `B`, two `P`: no transistor, no net, no name
 added); outlines corrected at five places (below); nine comments of the trace file brought up to date. Full extraction
-2,545 nets, 4,931 transistors, 0 errors, 0 warnings, as before; no uncertain item added or removed.
+2,545 nets, 4,931 transistors, 0 errors, 0 warnings, as before; no uncertain item added or removed. Review round 14 (full, of this piece): no findings.
 
 ### R39: nothing undrawn along the rails, no poly beyond a drawn end
 
