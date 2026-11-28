@@ -1038,6 +1038,47 @@ the stub's cap in particular; nothing undrawn along the first cluster's rails; t
 
 Round 14: no findings.
 
+### Round 15 (full review of run 13's two pieces), 2026-11-28
+
+One fresh agent (general-purpose, Claude Fable 5.2), started for this round only, on commit d5a86876; images in
+`cache/scratch/tla/review-15/` (18). The pieces, reviewed together (two wiring pieces of one build in one strip, no
+transistor): `ws` (thin metal W from y 5640 to its pad (2697,6413), the pad, the row y 6403-6421 east to `ur`'s piece)
+and `w33` (`tla_w3376` south of `tl2`'s piece: pads A, B, C, the row between A and B, the thin metal between B and C,
+the neck onto the carry blob of `ur`'s top counter row); everything `git diff e1d5b99b -- trace/tla.txt` added, as nine
+claims with the two joins they give (`sl_l3` = NOT `rcs_u3288`; `tla_w3376` = `c4l3_co`).
+
+- Told to suspect. `ws`: the row under the VCC metal x 2780-3138, read from the clean shot alone (a break, a contact
+  to the metal, a step onto the row y 6447-6465); the 12 px between the pad and the row south of it; a pad or contact
+  of W at the four `?M` places or on the three poly rows, and whether the firm stretches are seen in both metal shots;
+  the dark speck at (3178,6412). `w33`: whether the neck (3169-3187, 6560-6580) is poly or field; whether the thin
+  metal ends on pad C or runs on through it into the metal south of it; whether that metal has a contact on the blob;
+  whether the blob is where the cell copy puts it; pad A.
+- Checked, and found as drawn. W from y 5640 to y 6392: one metal, no pad, arm or hole (`tools/tl3_thin.py`,
+  `tools/textmap.py` over the four `?M` places and the three rows); the copy under W matches the master and the copy
+  608 px north of it in the metal and clean shots; where the centre-line test fails (y 5897-5937, y 6037-6127) the
+  full-width test leaves only bars of 7-10 px. The pad (2697,6413): a contact; about 10 px of field south of it in all
+  four shots (chip 2 128/127/81, clean shot 111/150/84); ground west; the poly leaves east with no field gap. The row
+  y 6403-6421: cream without a break in the clean shot under the VCC metal, field between it and `ur`'s row (a control
+  rail over field reads the same grey centre), so no step; no green hole anywhere along it (`tools/tl5_tracks.py h` at
+  y 6408, 6412, 6416); poly in three shots through the gap x 3140-3160. The speck (3178,6412): in chip 1's clean shot
+  only; both metal shots full-bright there, no ring, no pad. Pads A, B, C: contacts in three shots, ground round each;
+  the row between A and B orange at every 8 px in three shots. The neck: poly (orange in both metal shots, chip 2
+  141/118/42-58, chip 1 147/92/38, against plain ground in a field gap of the same width; the clean shot salmon with no
+  dip at x 3172; the side outlines run from pad to blob); as a control, the top-row blob of `mra` (the master array,
+  which has no neck) shows a closed top outline with field above, at 6x. The thin metal ends on pad C (35 px without
+  metal in both chips); the metal south of it has no ring, hole or pits on the blob. The extraction: 0 errors, both
+  equations as claimed, `tools/unsure.py` lists `sl_l3` as joined through uncertain items.
+- Findings in this file's items: none. Two remarks on `ur`'s items, geometry only, for the handoff: `ur`'s VCC rail
+  `M 3630,6330 y10920 w=50` is drawn over the row y 6403-6421 where there is no metal (both metal shots bare ground at
+  y 6434 and y 6540 across x 3590-3670; the metal starts at y ~6585: the case re-read item R44 already names; the
+  row is open poly from x 3310 to the pad (3757,6410), no contact is involved); and the cell copy's blob
+  `P 3153,6569:3191,6606` is about 8 px generous at its north-west corner (field at x 3153-3163, y 6567-6576; same net).
+- Not checked, by the reviewer's own account: W's continuity at the four `?M` places (neither metal shot shows it);
+  the row under the VCC metal rests on chip 1's clean shot (chip 2's stripped shot has dirt at x 3010-3033); not
+  followed: `sl_l3`'s metal south of (3757,6410), `tl2`'s metal north of y 6345, the strip south of the blob.
+
+Round 15: no findings.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
