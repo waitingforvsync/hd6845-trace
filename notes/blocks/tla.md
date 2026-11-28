@@ -3008,7 +3008,7 @@ no transistor. Full extraction 2,543 nets (two fewer), 4,931 transistors, 0 erro
 `sl_l3`'s now, in five pieces); `tools/unsure.py --equations`: 1,004 of 1,464 firm (was 1,005: the inverter's own
 equation is unchanged and has no uncertain item, but it carries the name `sl_l3` now, which reaches it only through
 W's `?M`, so the tool lists `sl_l3` = NOT `rcs_u3288` as depending; `tla_w3417` = NOT((`amr_eq_r3` AND `tla_w3505`) OR
-(`c4l3_co` AND `rcs_thin_e`)) is firm).
+(`c4l3_co` AND `rcs_thin_e`)) is firm). Review round 15 (full, of both pieces): no findings.
 
 ### Piece `ws`: thin W from y 5640 to its pad
 
