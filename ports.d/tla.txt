@@ -6,7 +6,7 @@ ra_eq_r9     M  4148,3320        in   north end of the bus piece x 4138-4160 abo
 rcs_mn3852   M  4233,2852        out  top of the bus piece x 4222-4245 from unit B's output pad (4225,3852); tl3's row y 2857 lands on its top pad
 rcs_mv       M  4192,4748        in   south end of the bus piece x 4183-4205 from unit C's gate pad (4195,4112); tl3 draws its pad (4192,4743) and its driver's contact (4193,4420)
 rcs_thin_e   M  2914,5400        ?    thin metal E, south out of this file's drawn length (run 6; review round 8); tl2 draws it on (M 2913,5395 y6334) to the pad (2913,6327). Every end in tla is a gate (the selector and tla_w3505)
-rcs_thin_w   M  2697,5640        out  thin metal W, south out of this file's region (run 9); it runs on over the foot's poly rows (tl1's notes: to a pad with a contact about (2695,6410), not drawn by anyone). Since run 10 it is drawn through to its contact (2738,3027): rcs_u3288_n (alias), an inverter's output, through ?M stretches only
+sl_l3        P  3566,6403-6421   out  run 13: the row from thin metal W's end pad (2697,6413), where ur's piece (P 3560,6400:3760,6420) takes over to the pad (3757,6410) at the top of sl_l3's metal. W is drawn from its contact (2738,3027) to that pad: sl_l3 = rcs_u3288_n (alias), an inverter's output, through ?M stretches only. (The port rcs_thin_w at (2697,5640) of runs 9-12 is gone: W no longer leaves the file there)
 # run 11 (the first bus field and the west bus): where each drawn wire leaves this file; each is picked up by the
 # named piece of another file, which overlaps it
 tl5_w2722    P  3400,3237-3255   in   through row across the bus, from tl2's piece (P 3395,3237:3440,3255); gate of rcs_u3288's NOR
@@ -19,3 +19,6 @@ rcs_bd3330   M  3239,4390        in   south end of bus line D's upper piece; tl2
 amr_eq_r3    P  2300,5622-5642   in   the row east of the pad (2239,5632), drawn only at the pad; amrw draws it on (P 2242,5621:3739,5639)
 tla_w3376    M  2871,5975        in   south end of the metal from the pad (2870,5502); tl2's metal carries on (M 2865,5970:2877,6350)
 tla_w3417    P  4520,4452-4470   out  the selector's output east of the pad (4410,4460); tl4's row carries on (P 4515,4452:4728,4470)
+# run 13 (piece w33): tla_w3376 south of tl2's piece
+tla_w3376    M  2871,6345        in   this file takes over again from tl2's metal (M 2865,5970:2877,6350): pad A (2870,6370), row y 6360-6378, pad B (3173,6368), thin metal x 3175 south, pad C (3175,6542)
+c4l3_co      P  3169-3187,6585   in   the neck south of pad C onto the H1 end blob of ur's top counter row (mra_chain c4l3: P 3153,6569:3191,6606): tla_w3376 is c4l3_co (alias)

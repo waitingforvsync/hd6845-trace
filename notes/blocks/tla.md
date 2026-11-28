@@ -99,6 +99,14 @@ with a poly cap that joins the node to nothing (the east column's has a tab of 1
 image of that unit uses the same box, AMB-030). Outlines corrected at four places. No connection changed. See "Run 12"
 at the end.
 
+**Run 13 (2026-11-28): the two wires that left this file south are followed to their ends.** Thin metal W runs on
+over `tl1`'s third latch (four more uncertain stretches) to a pad with a contact at (2697,6413), whose poly row runs
+860 px east into the piece `ur` draws to the top of the scan line counter's L3 line: **`sl_l3` = NOT `rcs_u3288`,
+through W's uncertain stretches only**. `tla_w3376`'s thin metal ends 20 px south of `tl2`'s piece on a pad, a poly row
+and a second thin metal lead to a pad whose poly lands on the carry blob of the 4-bit counter's top row: **`tla_w3376`
+is `c4l3_co`, with no uncertain item, so the selector is `tla_w3417` = NOT((`rcs_thin_e` AND `c4l3_co`) OR (NOT
+`rcs_thin_e` AND `amr_eq_r3`))**. See "Run 13" at the end.
+
 ```
 rc_stepreq_n = NOR(in1, in2, in3)        the row counter's step request (active low)   (2975,5035)
 in2        = NOR(w2, e4)                 west column                                   (2571,5197)
@@ -511,14 +519,15 @@ for `e4`, and it would arrive up the left bus field, which is where `e4` comes f
 
 ## Not done
 
-The list as it stands after run 12 (2026-11-28) is "Not done after run 12" at the end of this file. In short: thin
-metal W south of y 5640 to its pad at about (2695,6410), a few outlines seen in passing, and how R2 is fed. What this
-list held until then is answered: `rcs_iso2958`'s top end and its connection (run 5: the cap is an overhang, the feed
-is the foot, AMB-022); `rcs_c1`'s poly west of x 2330 (`tl1` draws it on; port); the inputs' sources (found by `tl1`,
-`tl2`, `tl3`, `busl`: `notes/operation.md`); the west column y 3590-4940 (`tl1`'s units; thin W over them in run 10);
-the three boxes (run 12); the far ends of `tla_w3417`, `tla_w3376`, `amr_eq_r3` and thin E (`tl4`, `tl2`, `amrw`:
-ports); `tla_w3505`'s load tie (run 8, firm); y 3700-4590 on the east side (`tl2`'s units); the bus pieces (run 11:
-every piece of lines A-G is drawn, F by `tl2`).
+The list as it stands after run 13 (2026-11-28) is "Not done after run 13" at the end of this file. In short: nothing
+of this file's own is left but the uncertain stretches of thin metal W (not decidable from these photos) and a few
+outlines seen in passing; `ur` has three items from run 13. What this list held until then is answered:
+`rcs_iso2958`'s top end and its connection (run 5: the cap is an overhang, the feed is the foot, AMB-022); `rcs_c1`'s
+poly west of x 2330 (`tl1` draws it on; port); the inputs' sources (found by `tl1`, `tl2`, `tl3`, `busl`:
+`notes/operation.md`); the west column y 3590-4940 (`tl1`'s units; thin W over them in run 10); the three boxes (run
+12); the far ends of `tla_w3417`, `amr_eq_r3` and thin E (`tl4`, `amrw`, `tl2`: ports); `tla_w3376`'s far end and thin
+W's (run 13); `tla_w3505`'s load tie (run 8, firm); y 3700-4590 on the east side (`tl2`'s units); the bus pieces (run
+11: every piece of lines A-G is drawn, F by `tl2`).
 
 ## Review
 
@@ -2933,3 +2942,211 @@ None added or changed (`ports.d/tla.txt` as after run 11).
   the top unit's strip under W may be 11 px tall; the inverter's strip under its plate is y 3203-3226 (drawn
   y 3200-3228).
 - How rail R2 (VCC, top end y 3018) is fed: it runs on south (`tl1` draws it to y 6350); not followed further.
+
+## Run 13 (2026-11-28): thin metal W's south end (it is `sl_l3`), and `tla_w3376`'s (it is `c4l3_co`)
+
+Tom Seddon's session, on Claude Fable 5.2, from 2026-11-28 22:36 +0000. Two pieces, both follow tasks of wires of this
+file that leave it south into the strip between the top-left logic and the left array (`tl1`'s and `tl2`'s strips to
+y 6350, then the 200 px north of `ur`'s rows; nobody claims there): `ws`, thin metal W from this file's edge (y 5640)
+to its end, and `w33`, `tla_w3376` from the end of `tl2`'s piece (y 6350) to its end. Wiring only: pads, poly rows,
+thin metals. Scratch: `cache/scratch/tla/survey.md` ("RUN 13"), `draft-ws.txt`, `draft-w33.txt`; scratch tools `row.py
+YC HALF XA XB` (a poly row along x: a class per shot, and every x where no shot, or only one, says poly), `wm.py`,
+`mat.py`, `rp.py`, `under.py` (as before). Images: `ws_v1.png` (1.25x, metal and clean shot, every package's trace
+outlined, x 2600-3620, y 6330-6545), `ws_v2.png`, `ws_v3.png` (2.5x, three shots, the row), `ws_pad.png` (5x, four
+shots), `ws_col_a.png`, `ws_col_b.png` (2.6x, W's column in three shots), `w33_v1.png`, `w33_v2.png` (2.2x, 3x),
+`w33_padA.png`, `w33_padB.png`, `w33_padC.png` (5x, four shots); overlays `ws_o1.png` .. `ws_o4.png`, `w33_o1.png`
+(3.3x), `w33_o2.png` (6x).
+
+**Result.** Two connections changed, as intended (`tools/t.sh tla sameconn.py e1d5b99b` and `.venv/bin/python
+tools/sameconn.py e1d5b99b`: the two joins and what follows from them, nothing else): **thin metal W is `sl_l3`, the
+L3 line of the 5-bit (scan line) counter, so `sl_l3` = NOT `rcs_u3288`, through W's uncertain stretches only**; and
+**`tla_w3376`, the selector's first data input, is `c4l3_co`, the carry out of the 4-bit counter's top bit, with no
+uncertain item on the wire**. Twenty-two new items (nine metal, four of them `?M`; seven poly; three contacts; labels):
+no transistor. Full extraction 2,543 nets (two fewer), 4,931 transistors, 0 errors, 0 warnings; 1,257 uncertain items
+(was 1,253); `tools/unsure.py`: 119 nets joined only through uncertain items, as before (the entry of `rcs_u3288_n` is
+`sl_l3`'s now, in five pieces); `tools/unsure.py --equations`: 1,004 of 1,464 firm (was 1,005: the inverter's own
+equation is unchanged and has no uncertain item, but it carries the name `sl_l3` now, which reaches it only through
+W's `?M`, so the tool lists `sl_l3` = NOT `rcs_u3288` as depending; `tla_w3417` = NOT((`amr_eq_r3` AND `tla_w3505`) OR
+(`c4l3_co` AND `rcs_thin_e`)) is firm).
+
+### Piece `ws`: thin W from y 5640 to its pad
+
+- **One line, no pad, no arm** (`wm.py 5640 6392 0`; `ws_col_a.png`, `ws_col_b.png`): the bright run at W is never wider
+  than 15 px in chip 2's metal shot and 13 px in chip 1's; at x 2681 and x 2712 neither metal shot is metal-bright for
+  6 px anywhere.
+- **Four places where neither metal shot shows it** (`tools/t.sh tla tl3_thin.py 2686 2708 5630 6460 --thr 176 --min
+  8`; `under.py 2670 5640 2725 6480`). Under W here lies `tl1`'s third copy of `tl1_ua` / `tl1_ub`, 1,345 px south of
+  the master, and the four places are those of the master (run 10's table):
+
+  | `?M` | dark in both metal shots | under W (all `tl1`'s) |
+  |---|---|---|
+  | y 5690-5736 | y 5692-5708, y 5714-5734 | the inverter's box (2688-2720, 5695-5719) and its column |
+  | y 5842-5883 | y 5844-5857, y 5867-5881 | `tl1_ua`'s tie box (2681-2709, 5844-5865) |
+  | y 5951-5995 | y 5953-5976, y 5978-5993 | `tl1_ub`'s tie box (2672-2696, 5965-5995): the third copy of `tl1`'s undecided place |
+  | y 6080-6128 | y 6082-6097, y 6105-6126 | the third pull-down's band (y 6089-6111) and the VSS strip |
+
+  At the third (`wm.py 5943 6003 3`) the picture is the master's (run 10): no bright metal from y 5955 to y 5993 in
+  either chip, the clean shot under W's centre tan (122-191/95-162, red minus green 19-44) with no grey-green patch.
+- **The other dark stretches are bars of 8-10 px** (y 5640, 5783, 5824, 5897, 6138, and six at the edges of the three
+  poly rows y 6186-6289): firm, by trap 27's measure. Three more are dark in one chip only (chip 2 y 6050-6059 and
+  y 6190-6198; chip 1 y 6070-6081).
+- A dark spot of about 10 px in the clean shot beside W at (2692,6205) (77/58/62; `px.py pt`) lies on the field between
+  two rows; both metal shots have W at its width there. Dirt.
+
+### Piece `ws`: the pad (2697,6413)
+
+`ws_pad.png` (5x, four shots); `tools/t.sh tla px.py col 2697 6340 6480 4 metal,metal1,acid1b,acid`.
+
+- W is bright to y 6388. Ring x 2680-2715, y 6392-6432; a full-bright centre (2693-2700, 6410-6418) in both metal
+  shots (185-194/165-189 chip 2, 170-187/158-179 chip 1); the clean shot a salmon box x 2683-2716, y 6400-6425 with a
+  green hole at its centre (130-158/150-163/75-95, red minus green -5 to -20). A contact.
+- **W arrives from the north only, and no metal leaves the pad.** West: plain ground to R1. South: 12 px of plain
+  ground, y 6433-6443, in all four shots (chip 2 111-127/110-120, chip 1 red equal to green, clean shot green
+  117-124/141-161), then `ur`'s row y 6447-6465 (the slave clock `lc_ck_s`), which turns south at its west end. The
+  pad and that row are two polys.
+- **The pad's poly leaves east**: the row y 6403-6421.
+
+### Piece `ws`: the row y 6403-6421 from the pad to `ur`'s piece
+
+`ur` draws `P 3560,6400:3760,6420`, "comes from the west", onto the pad (3757,6410) at the top of `sl_l3`'s metal; the
+master list's rows for `ur` have "the poly from the west of the pad (3757,6410), not followed" as `sl_l3`'s source.
+The row was read from W's pad to x 3745 (`rp.py 6401 6420 2712 3572 10`; `row.py 6412 3 2712 3745`, with the field
+strip y 6433 and `ur`'s row y 6456 as controls; `ws_v2.png`, `ws_v3.png`):
+
+| x | above the row | the row |
+|---|---|---|
+| 2716-2780 | nothing | open poly: orange in both metal shots (154-170/111-125/57-68; chip 1 130-158/72-89), edge lines above and below |
+| 2780-3138 | VCC metal: R2's foot (x 2780-2835) and a horizontal metal y ~6411-6463 from it east to x 3138, where it turns south into `ur`'s VCC rail x 3110 | the metal's north edge lies on the row, so both metal shots are dark on its centre (58-94) and bright on its south half (y 6414-6420); **the clean shot has the row salmon without a break** (y 6405-6418; red 207-228 and red minus green 39-62 for nine tenths of the samples; pink field, 157-178/111-145, between it and `ur`'s row); the chip-2 stripped shot a pale band between its two edge lines |
+| 3140-3166 | nothing | open poly |
+| 3166-3182 | a thin vertical metal (piece `w33`, below) | salmon; the metal keeps its width (bright x 3171-3180 on the row as beside it), dark bars of 9 and 12 px at the row's two edges; no pad, no hole (a dark speck at (3178,6412) in the clean shot: red minus green 20, red 104; a hole reads 133/153) |
+| 3182-3255 | nothing | open poly |
+| 3255-3308 | the VSS rail from R3's foot (`tl2`) to `ur`'s rail x 3274 | salmon (207-223 red, red minus green 40-63) |
+| 3310-3745 | nothing | open poly, orange in three shots |
+
+- **No break**: the only places where no shot says poly are 3 px at x 3189-3191 and 2 px at x 3312-3313, the edge
+  lines of the thin metal and of the rail; `ur`'s row has the same two; the field strip reads field in every shot.
+- **No contact under the VCC metal** (trap 13: 360 px of a supply metal lying on the row): a scan of the clean shot on
+  the row's inner band (y 6407-6416, every x from 2786 to 3134) finds no column with three samples that are not salmon
+  (red minus green under 25, or red under 170); the same on `ur`'s row. Neither metal shot has a ring on the metal.
+- **No step**: two rows (this one and `ur`'s y 6447-6465) enter under the metal at x 2780 and leave it at x 3138 at
+  the same y, and the clean shot shows both straight between (trap 10).
+
+Drawn `P 2706,6403:3566,6421`, labelled `sl_l3`, overlapping `ur`'s piece by 6 px. `ur`'s pad (3757,6410) has its
+contact (clean shot 135/146/78; metal 194/186 and 159/144).
+
+### What piece `ws` says, and what it rests on
+
+**`sl_l3` = NOT `rcs_u3288`** (`@alias sl_l3 rcs_u3288_n`; the name of the counter's line is the canonical one, so
+`ur`'s equations keep their names). With the gates as extracted: `rcs_u3288` = NOR(`rcs_bd3330`, `tl5_w2722`), where
+`rcs_bd3330` = NOT((`clk_tl` AND `rcs_cond_lat`) OR `rcs_n4200`) is one side of the latch of the step condition
+(`tl2`) and `tl5_w2722` = NOT `tl4_w3113`. So the scan line counter's L3 line, which loads every bit's master with 0
+while it is high (`ur`, marked), is `rcs_bd3330` OR NOT `tl4_w3113`. Traced: the wire. Believed: that this is what
+restarts the scan line count when the row counter steps.
+
+It rests on: (1) W being one metal from its contact (2738,3027) to this pad, which is not seen at nineteen places
+(`?M`: fifteen of runs 8-10 and the four above; AMB-032's and AMB-033's question); (2) `ur`'s reading that the metal
+from the pad (3757,6410) is the 5-bit counter's L3 line. That metal was drawn at survey zoom and re-read item R44
+names it (its step west is at y ~6665-6700, not at y 6560 as drawn). Looked at here only as far as: on x 3757 from the
+pad to y ~6650 (`tools/t.sh tla tl5_tracks.py v 3757 6380 6575`: metal between the pad's ring and the rows' bars;
+`px.py row` at y 6600, 6650: bright x 3750-3762), at x 3738-3742 at y 6800, 7300, 8400, and across to x 3780 at
+y 8545. Inside the rows the two-chip test does not see these thin metals (the control, `c4l_l3` at x 3781, reads "no
+metal" for the same stretches), so the line was not followed through the 4-bit rows.
+
+### Piece `w33`: `tla_w3376` from y 6350 to the 4-bit counter
+
+`tl2` draws this file's thin metal x 2865-2877 on south to y 6350 ("thin metal on south", direction not known).
+
+- **Pad A (2870,6370)** (`w33_padA.png`; `px.py col 2871 6326 6398 4`, `px.py row 6367 2838 2906 4`): the metal is
+  bright to y 6346; ring x 2853-2890, y 6350-6390; a full-bright centre (2866-2874, 6366-6374) in both metal shots; a
+  green hole in the clean shot's box (153-169/164-179). West and south plain ground (13 px of field between the ring
+  and the row `sl_l3`). The pad's poly leaves east.
+- **The row y 6360-6378 from pad A to pad B**, 265 px in the open, no metal over it (`row.py 6367 3 2884 3160`: poly in
+  at least two shots at every x from 2892; the field strip y 6388 reads field; `px.py col 2950 / 3100 6346 6392 3`:
+  orange y 6364-6376 between edge lines).
+- **Pad B (3173,6368)** (`w33_padB.png`): ring x 3155-3195, y 6348-6388, bright centre in both metal shots, the clean
+  shot's box with a green centre (`tl5_tracks.py v 3171 6350 6530`: red minus green -13 over 19 px at y 6370). The row
+  arrives from the west; the metal leaves south; plain ground north and east.
+- **The thin metal x 3168-3182 from pad B to pad C** (`tools/t.sh tla tl5_tracks.py v 3171 6350 6530`): no metal in
+  either chip only at the two rings (y 6375-6391, y 6520-6529) and for 8-12 px at the edges of the three rows it
+  crosses (y 6397-6405, 6419-6430, 6441-6450, 6464-6474, 6484-6492, 6505-6515); no hole in the clean shot between the
+  pads. It passes over `sl_l3`'s row and `ur`'s two clock rows without a contact (bright x 3169-3181 at y 6450 in both
+  chips, the same on the rows).
+- **Pad C (3175,6542)** (`w33_padC.png`; `mat.py acid1b rg`, `metal r`, `metal1 r` over x 3150-3198, y 6530-6662):
+  ring x 3157-3197, y 6522-6560; bright centre (3170-3178, 6538-6546) in both chips (chip 2 165-207, chip 1 to 231); green hole
+  there in the clean shot (red minus green -4 to -27). The metal arrives from the north.
+- **The neck: pad C's poly goes on south, x 3169-3187, y 6560-6580, onto the H1 end blob of `ur`'s top counter row**
+  (`mra_chain`, tag `c4l3`: `P 3153,6569:3191,6606`, on the row `c4l3_co`; in the other rows "the chain poly of the row
+  above lands here"). Both metal shots: orange between two dark lines (chip 2 122-168/104-133/48-68 at x 3174-3182,
+  y 6565-6571, against plain ground 160-173/133-141/83-90 at x 3200 and x 3158; chip 1 130-144/79-84/39-44); the dark
+  lines are the ring's (y 6554-6562) and the end of the next metal (y 6577-6580). Clean shot: a salmon neck
+  (207-225/147-168, blue under green) between green flanks at x 3158-3166 and x 3186-3190, one piece with the box
+  above and the blob below. Chip-2 stripped shot: a dark band y 6561-6576 across the neck (55-136), which is what the
+  ring of a pad leaves on a poly that goes on (controls: 13 px at pad A's east side, 12 px at W's pad's east side, where
+  the rows certainly leave).
+- **No metal on the neck, and the metal that begins below it is not this wire's.** From y 6549 to y 6585 neither chip
+  has metal on x 3174 (37 px; a ring is 10-17), and the neck's colour is poly's, not dim metal's (blue 48-59; trap 16).
+  A second thin metal begins on the blob at y ~6584 (bright x 3170-3178, y 6586-6602 in both chips) and runs south
+  (`tools/t.sh tla follow.py 3174 6594 S`: to y 6816). The clean shot has no hole under it on the blob (red minus green
+  32-66 over x 3166-3182, y 6586-6602). It is the chain column's strip: `mra` has the same over its top rows' blobs
+  ("separate strip over r0's H1 blob and H2", `hsw3_mt`; "no contact to it is visible anywhere except in row r3").
+  `ur` does not draw its strips; not drawn here either.
+
+Drawn: `M 2871,6345 y6374`, pads A, B, C with their contacts, the row, `M 3175,6362 y6546`, the neck
+`P 3169,6555:3187,6585`; `@alias c4l3_co tla_w3376`.
+
+### What piece `w33` says
+
+**`tla_w3376` = `c4l3_co`** = NOR(`c4l3_ci_n`, `c4l3_q_n`) (`ur`'s cell, marked there by the cell's items): the carry
+out of the top bit of the 4-bit counter `c4l`. So the selector reads **`tla_w3417` = NOT((`rcs_thin_e` AND `c4l3_co`)
+OR (NOT `rcs_thin_e` AND `amr_eq_r3`))**: by `rcs_thin_e` it passes either the 4-bit counter's carry out or the match of
+the same counter with R3's bits 4-7. Traced: the wire, with no uncertain item from the selector's gate to the blob
+(this file's part to y 5975, `tl2`'s to y 6350, this piece). Believed, not traced: if `c4l` is the vertical sync width
+counter (`amr`'s reading), this is the data sheet's "0 means 16" for the vertical sync width, and `rcs_thin_e` would
+say that R3's high nibble is zero (its driver lies at the foot of R3's comparator slices: `busl`, the queue's row
+`amr`).
+
+### Seen in passing (other files; nothing changed)
+
+- `ur`'s poly column below W's pad (`P 2686,6455 y6580 w=20`, the slave clock's) lies about 14 px east of where it is
+  drawn (`px.py row 6480 / 6530 2664 2730 3 metal,metal1`: poly x 2691-2709). Same ends; R44's kind.
+- Undrawn metal in the strip y 6350-6560, all supply: the VCC link from R2's foot to `ur`'s rail x 3110 (x 2780-3138,
+  y ~6411-6463), and a second horizontal metal at y ~6500-6540 west of x 3040 (`ws_v1.png`; not read).
+- `ur` draws none of the chain column's metal strips (above).
+
+### Ports of run 13
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `sl_l3` | P | (3566, 6403-6421) | out | the row from thin W's pad (2697,6413), where `ur`'s piece `P 3560,6400:3760,6420` takes over; replaces the port `rcs_thin_w` (2697,5640) |
+| `tla_w3376` | M | (2871,6345) | in | this piece takes over from `tl2`'s metal (`M 2865,5970:2877,6350`) |
+| `c4l3_co` | P | (3169-3187, 6585) | in | the neck from pad C onto the H1 end blob of `ur`'s top counter row |
+
+`tools/ports.py --prefix tla`: 4 meetings (was 2), 15 ports without a partner. The two new meetings are at (2871,6345):
+`tl2`'s port `tla_w3376` 5 px away (same name: the metal this piece takes over), and `tl1`'s `vcc` port (2806,6350),
+39 px away with another name: R2's foot, a separate metal (18 px of plain ground between its east edge x 2835 and pad
+A's ring, `px.py row 6367 2838 2906 4`). `ur` has no ports file, so `sl_l3` and `c4l3_co` show no partner.
+
+### Ambiguities of run 13
+
+1. **Thin W at four more places** (`?M`, y 5690-6128): as run 10's Ambiguity 1; nineteen in all now. What rests on it:
+   `sl_l3` = NOT `rcs_u3288`.
+2. **A contact of W on the third copy of `tl1_ub`'s tie box** ((2684,5976)): read as none, as at the two copies in
+   run 10 (Ambiguity 2 there).
+3. **The neck between pad C and the blob** is read as poly from 9 px of orange between two dark lines in the two
+   metal shots and from the clean shot's salmon neck; the chip-2 stripped shot shows only a dark band there, read as
+   the ring's mark by two controls. Drawn firm. If it were field, pad C's poly would join the thin metal to nothing.
+4. **The strip on the blob** is read as having no contact from the clean shot alone (no hole), with `mra`'s strips
+   as the pattern. With a contact the strip would only add metal to the same net (`c4l3_co`).
+5. **That `sl_l3`'s metal is the 5-bit counter's L3 line** is `ur`'s reading, not re-read here (above; R44).
+
+### Not done after run 13
+
+- **This file's Left list is worked off**: every wire of the file is followed to a drawn net or a port another file
+  takes up.
+- Thin W's `?M` stretches (nineteen) and `tl1`'s `?` ties under them: not decidable from these photos (AMB-032,
+  AMB-033).
+- For `ur`: `sl_l3`'s metal from its pad through the 4-bit rows (R44); the chain column's strips; the slave clock's
+  column 14 px east of its drawing.
+- Geometry only, seen in passing in runs 5-8 and not drawn: as listed under "Not done after run 12".
+- How rail R2 (VCC) is fed: its foot is at y ~6465, where a horizontal metal links it to `ur`'s VCC rail x 3110
+  (seen in this run; not drawn).

@@ -310,12 +310,67 @@ N M 2625,4800 vss
 # y 5233-5245 and y 5260-5274 round a bright centre in both metal shots, no pad, no green hole: ?M, as thin E over
 # rcs_in3's box) and the poly rows of the cluster's foot (bars of 8-11 px every 21-23 px, no pad, the clean shot
 # protected throughout) to this file's region edge. North of y 4950 the middle piece (run 10) joins it through a `?M`
-# over the east end of tl1's gate row y 4926-4946; it runs on south of y 5640 (tl1's notes: to a pad about (2695,6410)).
+# over the east end of tl1's gate row y 4926-4946; south of y 5640 it is drawn on to its pad (2697,6413) (run 13, below).
 M 2697,4950 y5231 w=14
 ?M 2697,5231 y5276 w=14
 M 2697,5276 y5640 w=14
 N M 2697,5100 rcs_thin_w
 N M 2697,5500 rcs_thin_w
+# Thin metal W south of this file's region to its end (run 13, piece `ws`; tl1's strip to y 6350, then ur's ground: a
+# follow task). One metal x 2690-2704 with no pad, no arm and no hole from y 5640 to its pad (2697,6413)
+# (tools/tl3_thin.py 2686 2708 5630 6460 --thr 176 --min 8; wm.py 5640 6392 0: never wider than 15 px, neither flank
+# metal-bright for 6 px). It lies over tl1's third copy of tl1_ua / tl1_ub (the master's units 1,345 px south) and is
+# `?M` at the same four places as over the master (run 10), where neither metal shot shows it; firm between them (bars
+# of 8-10 px at edges and at the three poly rows y 6186-6289).
+M 2697,5640 y5690 w=14
+?M 2697,5690 y5736 w=14               # over the inverter's box (tl1: 2688-2720, 5695-5719) and its column: dark y 5692-5708 and y 5714-5734
+M 2697,5736 y5842 w=14
+?M 2697,5842 y5883 w=14               # over tl1_ua's tie box (2681-2709, 5844-5865): dark y 5844-5857 and y 5867-5881
+M 2697,5883 y5951 w=14
+?M 2697,5951 y5995 w=14               # beside and over tl1_ub's tie box (2672-2696, 5965-5995): dark y 5953-5993 (tl1's undecided place, third copy)
+M 2697,5995 y6080 w=14
+?M 2697,6080 y6128 w=14               # over the third pull-down's band (y 6089-6111) and the VSS strip: dark y 6082-6097 and y 6105-6126
+M 2697,6128 y6418 w=14
+# W's end: a pad with a contact, ring x 2680-2715, y 6392-6432, a full-bright centre (2693-2700, 6410-6418) in both
+# metal shots and a green hole at (2697,6412) in the clean shot's salmon box. W arrives from the north only; west and
+# south of the pad is plain ground in all four shots (12 px, y 6433-6443, between the ring and ur's row y 6447-6465,
+# the slave clock lc_ck_s). The pad's poly leaves east.
+P 2681,6394:2716,6430
+C 2697,6413
+# The row y 6403-6421 from the pad east: open poly to x 2780 (orange in both metal shots); under R2's foot and the VCC
+# metal that links R2 to ur's VCC rail x 3110 (x 2780-3138; the metal's north edge lies on the row, which the clean
+# shot shows salmon without a break, pink field between it and ur's row); open x 3140-3160; under a thin vertical
+# metal x 3160-3182 (no pad); open; under the rail x 3255-3308 (ur's VSS); open poly from x 3310 to ur's piece
+# (P 3560,6400:3760,6420), which ends on the pad (3757,6410) at the top of sl_l3's metal. No contact, no branch, no
+# step: two rows (this one and ur's y 6447-6465) enter and leave every metal at the same y. So thin W is sl_l3, the
+# L3 line of the 5-bit counter, and through W's `?M` stretches sl_l3 = rcs_u3288_n = NOT rcs_u3288.
+P 2706,6403:3566,6421
+N P 3400,6412 sl_l3
+
+# tla_w3376 south of tl2's piece (run 13, piece `w33`; a follow task in the strip south of y 6350). tl2 draws the thin
+# metal x 2865-2877 from this file's piece (y 5975) to y 6350. It ends 20 px on, on pad A: ring x 2853-2890,
+# y 6350-6390, a full-bright centre (2866-2874, 6366-6374) in both metal shots, a green hole in the clean shot's box.
+# From pad A a poly row y 6360-6378 runs east in the open (orange in both metal shots without a break) to pad B, ring
+# x 3155-3195, y 6348-6388, with its contact; a thin metal x 3168-3182 runs south from pad B over the three rows
+# y 6403-6510 (bars of 8-12 px at the rows' edges, no pad, no hole: tl5_tracks.py v 3171 6350 6530) and ends on pad C,
+# ring x 3157-3197, y 6522-6560, with its contact (green hole (3170-3178, 6538-6546)). Pad C's poly goes on south as
+# a neck x 3169-3187, y 6560-6580 (orange in both metal shots between the ring's line and the next metal's end line;
+# salmon in the clean shot between green flanks) onto the H1 end blob of ur's top counter row (mra_chain, tag c4l3:
+# P 3153,6569:3191,6606), where in the other rows the chain poly of the row above lands. So tla_w3376 is c4l3_co, the
+# carry out of the 4-bit counter's top bit. The metal that begins on the blob at y ~6584 and runs south is the chain
+# column's strip (mra: "separate strip over r0's H1 blob and H2"; no hole under it in the clean shot): ur's, not drawn.
+M 2871,6345 y6374 w=12
+P 2853,6351:2890,6389
+C 2870,6370
+P 2884,6360:3162,6378
+P 3155,6349:3194,6387
+C 3173,6368
+M 3175,6362 y6546 w=14
+P 3157,6523:3195,6560
+C 3175,6542
+P 3169,6555:3187,6585
+N M 3175,6450 tla_w3376
+N P 3178,6578 c4l3_co
 
 # ---- in2 = NOR(w2, e4)
 D 2598,5080:2648,5142                 # rail box, VSS contact (review round 6: east edge at the line x 2647-2650, as the channel above; drawn to 2652 before)
@@ -1294,3 +1349,5 @@ M 2696,4781 y4905 w=14
 ?M 2696,4905 y4950 w=14               # over the bottom edge of the wide NOR's node strip and the east end of tl1's gate row y 4926-4946
 N M 2696,3600 rcs_u3288_n
 @alias rcs_u3288_n rcs_thin_w
+@alias sl_l3 rcs_u3288_n            # run 13: thin W ends on the pad of the poly row that is the top of ur's sl_l3 (through W's `?M` stretches only)
+@alias c4l3_co tla_w3376              # run 13: tla_w3376's metal ends on pads whose poly lands on the H1 end blob of ur's top counter row
