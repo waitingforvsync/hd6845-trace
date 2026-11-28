@@ -90,6 +90,15 @@ drawn (the four on the middle cluster's tracks that this file lacks are `tl3`'s)
 pad and bus line D's top pad (`clk_tl`) is one plate about 46 px tall, not a row; bus line G lies 6 px east of where it was
 drawn; the row y 5318-5338 was drawn 6 px high. No connection changed. See "Run 11" at the end.
 
+**Run 12 (2026-11-28): the last re-read items that name this file are worked through (R39, R11, R19, R33), and found as
+drawn.** No poly of this file runs on beyond its drawn end (every end measured), nothing lies undrawn under or beside
+its rails (views with every package's trace outlined), no large open diffusion is undrawn in the whole region, both
+pads that two metals of the trace reach are joined as drawn, and the middle cluster's rails end where they are drawn or
+are carried on by `tl3`. **The two "boxes without a poly" are drawn**: each is a buried-contact box on a gate's node
+with a poly cap that joins the node to nothing (the east column's has a tab of 16 px with a closed end; `tl3`'s mirror
+image of that unit uses the same box, AMB-030). Outlines corrected at four places. No connection changed. See "Run 12"
+at the end.
+
 ```
 rc_stepreq_n = NOR(in1, in2, in3)        the row counter's step request (active low)   (2975,5035)
 in2        = NOR(w2, e4)                 west column                                   (2571,5197)
@@ -502,35 +511,14 @@ for `e4`, and it would arrive up the left bus field, which is where `e4` comes f
 
 ## Not done
 
-- `rcs_iso2958`'s top end (2959,3447): its cap abuts `rcs_u3425`'s diffusion with a single
-  edge line between (acid1b column profile; review round 1, 6x); a tie there is not
-  excluded, and would make the gate `rcs_u3425` itself. "No connection found" is not
-  "no connection".
-- The poly y 2977-2996 on `rcs_c1`'s line does not start at x 2330: it runs on west to
-  x 2262, north along x 2258-2272, east along y 2712-2725 beside the y 2727 metal to about
-  x 2415 and north out of the region (review round 1; no contact to the x 2283 / y 2727
-  metal). A port not drawn.
-
-- The inputs' sources (table in Status). Next: `e4` south down the left bus field, and
-  from the other side the R0 match line from bd1's k7/k8.
-- West column (R1's columns) y 3590-4940: its units are `tl1`'s (`notes/blocks/tl1.md`). Thin W over them is
-  drawn since run 10 (one metal to y 5640, ten stretches `?M`; the "contact candidates" at y 3690, 3786, 3825, 3925,
-  3949 are a tie box's centre, an inverter's column and three edge lines: "Run 10").
-- The top unit's box west of the rail (2545-2598, 3128-3150), and the boxes without a poly at
-  (2545-2575, 3062-3092) and (3045-3070, 3415-3440).
-- `tla_w3417`'s poly east of (4520,4461), into the right cluster; `tla_w3376`'s metal south of (2871,5975);
-  `amr_eq_r3`'s poly east of (2300,5632) (to be joined to `amr_eq_r3` when that branch is
-  merged); thin E south of y 5400 (to about y 6036). All lead into the small cluster below
-  (y 5450-6330), which is not traced, or east along the foot.
-- `rcs_iso2958`'s connection (see "The west column"): look for a rail contact on the stub
-  (2950-2968, 3505-3545), e.g. by comparing the rail's metal there with a known rail-to-poly
-  contact.
-- The inverter `tla_w3505`'s load tie (2712-2752, 3248-3282): tab and plate one poly?
-- y 3700-4590 on the east side (the units at y 3420 and y 3895 and the dense part west of the
-  rail at y 3395-3665 are traced: `rcs_u3425`, `rcs_bc3460`, `rcs_b1`'s load and third gate).
-- How rail R2 (VCC, top end y 3018) is fed.
-- Bus pieces not yet drawn: B2 (from (3150,3810) south), C upper, D, F, and everything
-  north of y 2940.
+The list as it stands after run 12 (2026-11-28) is "Not done after run 12" at the end of this file. In short: thin
+metal W south of y 5640 to its pad at about (2695,6410), a few outlines seen in passing, and how R2 is fed. What this
+list held until then is answered: `rcs_iso2958`'s top end and its connection (run 5: the cap is an overhang, the feed
+is the foot, AMB-022); `rcs_c1`'s poly west of x 2330 (`tl1` draws it on; port); the inputs' sources (found by `tl1`,
+`tl2`, `tl3`, `busl`: `notes/operation.md`); the west column y 3590-4940 (`tl1`'s units; thin W over them in run 10);
+the three boxes (run 12); the far ends of `tla_w3417`, `tla_w3376`, `amr_eq_r3` and thin E (`tl4`, `tl2`, `amrw`:
+ports); `tla_w3505`'s load tie (run 8, firm); y 3700-4590 on the east side (`tl2`'s units); the bus pieces (run 11:
+every piece of lines A-G is drawn, F by `tl2`).
 
 ## Review
 
@@ -2735,3 +2723,176 @@ by the named piece of another file, which overlaps it):
   alone), R19 (open areas called field from a green colour) and R11 (`tools/padjoin.py`'s cases in this file).
 - Thin W south of y 5640 to its pad at about (2695,6410): as after run 10.
 - The two items "seen in passing" of run 8, and the rest of this file's Not done list, are unchanged.
+
+## Run 12 (2026-11-28): the last re-read items that name this file (R39, R11, R19, R33), and the two boxes without a poly
+
+Tom Seddon's session, on Claude Fable 5.2, from 2026-11-28 21:48 +0000. One piece, `st`: what was left of the re-read
+list for this file after run 11. R39: every poly stub drawn "not followed" or "seen going on" that ends under or beside
+a rail, and the pass transistors on a `?B`. R11: the contacts that two metal items of the trace reach
+(`tools/padjoin.py`). R19: open areas called field from a green colour. R33: what was taken from a rail profile alone.
+Scratch: `cache/scratch/tla/survey.md` ("RUN 12"), `draft-st.txt`; scratch tools `stub.py` (every end of a poly item of
+this file that no drawn poly continues, with class strings of the three shots from 9 px inside the end to 45 px beyond
+it), `tee2.py` (the flanks of this file's long rows), `od.py` (open areas that read as diffusion or poly in the chip-2
+stripped shot and that no file draws), `under.py` (as before). Images `st_v1.png` .. `st_v4.png` (2x, the clean shot
+with every package's trace outlined, x 2530-3080, y 2940-5640), `st_v5.png` .. `st_v7.png` (2.5x, the same for the
+driver of `clk_tl` and this file's units in the middle cluster), `st_boxA.png`, `st_boxC.png` (6x, four shots),
+`st_pad5238.png`, `st_pad7907.png` (5x, both metal shots), `st_mrail_s.png`, `st_mrail_n.png` (2x), `st_od_a.png`,
+`st_od_b.png`, `st_tee6748.png` (4x), overlays `st_o12.png`, `st_o3_in2.png`, `st_o45.png` (6x), `st_o6_diag.png` (3x).
+
+**Result.** No connection changed (`tools/t.sh tla sameconn.py 2417026a` and `.venv/bin/python tools/sameconn.py
+2417026a`: `connections identical`). Two buried-contact boxes drawn (two `B`, two `P`: no transistor, no net, no name
+added); outlines corrected at five places (below); nine comments of the trace file brought up to date. Full extraction
+2,545 nets, 4,931 transistors, 0 errors, 0 warnings, as before; no uncertain item added or removed.
+
+### R39: nothing undrawn along the rails, no poly beyond a drawn end
+
+- **Views with every package's trace outlined** (the item's method): four of the first cluster at 2x (R1, thin W, R2,
+  thin E, R3 and the columns on both sides, y 2940-5640), one of the driver of `clk_tl` (x 2440-2870, y 7820-8020), two
+  of this file's units in the middle cluster (x 3800-4300, y 3290-3460 and y 3810-4190). Everything visible in them
+  has an outline, of this file or of `tl1`, `tl2`, `tl3`. (At the driver of `clk_tl` a thin metal x ~2685-2710 runs
+  north-south between the two rails with no outline: it is `larr`'s ground, the left column beside the upper rows.)
+- **Every end of a poly item** (`stub.py`; 202 ends of the 101 items at least 1.5 times longer than wide): 102 are
+  continued by drawn poly, 32 end on a contact or a box, 53 end just past a diffusion (gate ends), 15 are free ends
+  (plates' bottoms, corners of the west bus's U, the stub of `rcs_iso2958`, band 1's east end). Beyond each of the 100
+  ends that nothing continues, the three shots were classed for 45 px (poly under metal by the clean shot's salmon;
+  poly in the open by chip 2's blue under 66 and chip 1's green under 96, the classes of run 11). Eight were flagged
+  and measured (`tools/px.py row`):
+
+  | End | What lies beyond | Reading |
+  |---|---|---|
+  | row y 3452-3470 (`rcs_bc3460`), west end x 3012 | the rail's edge line, then under R3 pink and the olive stripe (166-204/119-150/113-129 at y 3452-3458, x 2978-3006) as far as the cap of `rcs_iso2958`'s stub (salmon, x 2950-2968), with the cap's edge line at x 2970-2974 | ends at the rail; **the row does not reach the stub's cap** (36 px of field under the rail between them) |
+  | row y 3886-3905, middle cluster, west end x 4050 | the VSS box under the rail with its contact (tan 196-202/158-168/137-144; chip 2 dark in the hole) | ends at the box's edge (run 2) |
+  | row y 3930-3950 (`rcs_e4`), east end | its own pad | as drawn |
+  | `rcs_n4200`'s plate, north end y 4155 | `tl2`'s uncertain tie of the load above (y 4106-4141), then 14 px of field | as drawn |
+  | band 1's row y 4535-4558, west end x 3018 | 6 px of poly to the rail's edge line, pink under R3 | ends at the rail |
+  | **row y 4796-4817 (gate `in3` of `rcs_cond_n`), west end x 3028** | poly x 3013-3022 west of the column's edge line (x 3025-3028), then the rail's edge line (`px.py row 4806 2998 3036 3 metal,metal1`: 120-169/76-117/42-57; chip 1 green 34-90) | **redrawn to x 3012** (it lay 16 px short of the rail, like no other row of the column; poly over field, same nets) |
+  | **gate `in2`'s band y 5001-5020, east end x 3012** | poly x 3012-3024 at y 4997 and y 5010 in both metal shots (127-163/89-122/43-63; chip 1 87-174/54-100): the piece that joins the row y 4970-4992 to the band | **the piece redrawn x 3000-3025** (was x 3000-3012, on the rail's edge line; run 4 had seen "a curved band"); it lies on field, 10 px above the node's way east |
+  | gate w3's row y 5230-5250, east end x 2598 | R1's edge line; pink and the olive stripe under R1 (run 3) | ends at the rail |
+
+- **The flanks of the long rows** (`tee2.py`: 8 px outside each long edge of the 42 rectangle polys of 120 px or more,
+  25 px in from each end; a hit is 9 px of salmon in the clean shot or of orange in both metal shots where no file
+  draws poly): four hits, each the diffusion of a gate under metal, which reads salmon by that rule (tan,
+  206/170/134): south of the rail gates' rows y 3103-3122, y 3234-3252, y 5057-5075 under R1 and south of gate g3's row
+  y 4230-4250 under the signal metal of `rcs_n4200`'s stack. `tools/eof_teeall.py trace/tla.txt` (the 17 path
+  segments, which are `rcs_e4`'s chase outside this region): two hits, one looked at (`st_tee6748.png`: the gap
+  between `rcs_e4`'s poly column x 6721-6741 and its neighbour x 6765-6785 under two metals, both columns' edge lines
+  unbroken: no branch), the other the gate's own channel at (7317,15435), which `eof` draws. A weak aid here
+  (`tools/eof_tee.py` does not find the corner piece of gate `in2`, 12 px wide): the views are the evidence.
+- **No pass transistor on a `?B` is left in this file**: the one there was (band 1 of `rcs_cond`'s unit) is a pull-down
+  since `tl2`'s run 4 (AMB-009), and the file has no `?B`; its one uncertain poly is the foot of `rcs_iso2958`'s stub
+  (run 5).
+- **The stubs named in the trace file's comments**, each now said there: `rcs_cond_lat`'s poly under R3 (the plate of
+  the load `tl2` drew: the case R39 was written for), `rcs_in1`'s, `rcs_e3`'s, `rcs_a2`'s, `tla_w3376`'s, `amr_eq_r3`'s
+  and `clk_tl`'s ways on (ports, or drawn since), the six "contact candidates" on `clk_tl`'s thin metal (run 11).
+
+### The two boxes without a poly (traced; each a buried contact whose poly goes nowhere)
+
+Both have been in this file's Not done list since 2026-11-17 ("a concentric box to which no poly comes"); `tl3` found
+that the mirror image of the east one carries a poly on to a metal pad in its unit (AMB-030).
+
+- **East column, on `rcs_u3425`'s node: box x 3046-3066, y 3411-3431, with a poly tab east of it that ends at
+  x ~3082** (`st_boxC.png`, `st_o12.png`; `px.py row 3422 3030 3100 3` and `col 3076 3390 3452 3` in four shots, `col
+  3055 3396 3452 3`). Both metal shots: the box's outline at x 3036-3045 and x 3063-3072 (10-12 px), a plain centre
+  x 3048-3060, y 3417-3426 (chip 2 145-155/126-135; chip 1 red equal to green, 132-152/121-132: poly on bare silicon,
+  trap 24), and east of the outline **poly x 3073-3080, y 3411-3426** (chip 2 146-159/97-120/50-71, chip 1
+  147-161/74-100), closed by an outline north (y 3402-3408), south (y 3429-3432) and east (x 3081-3084). Beyond: plain
+  ground (150-165/131-148/82-91) on all three sides, and under bus line A (x 3099-3117) the clean shot is pink
+  (183-196/117-125/119-131). The tab joins the node to nothing. Drawn `B 3046,3411:3066,3431`,
+  `P 3048,3413:3082,3429`.
+- **West column, on the top unit's node west of R1: box x 2549-2568, y 3066-3086, nothing leaves it** (`st_boxA.png`,
+  `st_o12.png`; `px.py row 3077 2522 2606 3`, `col 2542 3040 3105 3`, `col 2558 3050 3104 3` in the two metal shots
+  and the chip-2 stripped shot). Plain centre x 2552-2566, y 3071-3080 (chip 2 138-161/116-141; chip 1 red equal to
+  green) in a heavy outline (x 2546-2551, x 2567-2576; y 3065-3068, y 3083-3089). North (y 3040-3052), west
+  (x 2522-2531) and south (y 3092-3098, the node's strip above the gate row) are plain; east is the node's own part
+  toward the rail. No tab is resolved: the box's west outline and the part's are one dark band x 2534-2549 with no
+  orange in it (a column down x 2542 is dark from y 3055 to y 3088). **The clean shot is displaced here** (its bright
+  centre at x 2567-2576, 12 px east of the box in the three other shots: trap 28) and is not used. Drawn
+  `B 2549,3066:2568,3086`, `P 2551,3068:2566,3084` (the cap only).
+- The node's part west of R1 has its north-east corner cut off: its outline steps down from y 3058 at x ~2580 to
+  y 3082 at x ~2595 (`px.py col 2594 3050 3104 3`: ground to y 3074, edge line y 3080-3083, the part y 3086-3095).
+  Redrawn as two rectangles (was one, x 2538-2602, y 3058-3098).
+- The third box of the old list, "west of the rail below the gate (2545-2598, 3128-3150)", is the top unit's pull-down
+  west of R1, drawn since review round 1 (`D 2550,3098:2602,3148`).
+
+### R11: the two contacts that two metal items reach (joined, as drawn)
+
+`.venv/bin/python tools/padjoin.py --file tla` (every trace file loaded) lists two.
+
+- **(2497,5238), the pad of gate w3's row**: `tl1`'s metal x 2500 from its pad (2500,4894) and this file's metal round
+  to bus line C. `st_pad5238.png` (5x, both metal shots): one metal x 2494-2506 through the pad, bright on both sides
+  of the ring; the dark stretch north of the centre is y 5218-5236 (18 px) and south of it y 5246-5263 (17 px)
+  (`tools/t.sh tla tl5_tracks.py v 2500 5150 5300`; `px.py row 5190 / 5205 / 5215 / 5222 2476 2526 3`). Chip 2 has a
+  dark spot on the metal's east half at y 5215 (54-99 at x 2500-2509); chip 1 is bright there (184-202). Joined.
+- **(2500,7907), the input pad of `clk_tl`'s driver on `ck_out`'s trunk**: the arm from the west and the trunk south.
+  The test along the arm as it was drawn (`tl5_tracks.py h 7907 2380 2500`) gave 30 px without metal in either chip
+  west of the pad, which is trap 16's sign of a metal that stops short. It ran along the arm's north edge: **the arm's
+  centre line is y 7912** (`px.py col 2420 / 2470 7895 7928 3`: bright y 7907-7919 in both chips). On y 7912 the dark
+  stretch is x 2481-2495 (14 px; `tl5_tracks.py h 7912 2376 2500`, `px.py row 7912 2444 2516 3`), against 12 px for
+  the trunk's side (y 7917-7929, `px.py col 2500 7890 7950 3`): a ring on each side, no bare ground. Joined
+  (`st_pad7907.png`). Redrawn: the arm on y 7912 (was y 7907), the contact at (2500,7910).
+
+### R19: no large open diffusion is undrawn
+
+`.venv/bin/python tools/opendiff.py 2440 2940 5060 5640` lists 49 groups, each 150-630 px2 and none drawn as
+diffusion: the gaps between bus metals and between rows (trap 3). **It is blind here**: it does not list the one large
+open diffusion this file has, the VSS section of the east column (x 3030-3063, y 3478-3530), whose clean-shot colour
+(131-156/128-158) fails the tool's green test in two of three samples (`px.py pt 3046,3490 3046,3505 3050,3520`). The
+chip-2 stripped shot separates the two here (the diffusion 164-165/140-141, red minus green 24; open field at six
+places 139-160/130-148, red minus green 2-11), so `od.py` uses that alone: red minus green of 16 or more and red of
+145 or more (the dark strips beside edge lines read 20-30 too, at red 95-133), not within 8 px of metal (chip 2's
+metal test), not within 4 px of a poly, diffusion or contact item of any file, at least 11 px across. Control: the
+rule holds on 98% of the known diffusion and on 0-1% of three field pockets. Over this file's whole region:
+
+- x 2440-3420 (the first cluster, the west bus and the first bus field): **no group** of 150 px2 or more.
+- x 3420-5060: four groups of 12-20 px, at (4127-4139, 4036-4051), (4273-4293, 4213-4228), (3563-3576, 4469-4487)
+  and (4062-4075, 5605-5619): each is plain ground in three shots at 4x (`st_od_a.png`, `st_od_b.png`): beside a pad,
+  in the inner corner of a metal, between a thin metal and a box, between a metal and a pad.
+
+Its limits: nothing under metal, nothing narrower than 11 px (a diffusion wire in the open is not found this way).
+
+### R33: the middle cluster's rails (as drawn)
+
+Neither this file's notes nor its trace cite `tools/railprof.py`. What rested on a profile or an overview alone were
+the extents of the middle cluster's two rails. **The VSS rail (x 3992-4042) ends at y ~5300 as drawn**, just below its
+last contact (4022,5278): no metal in either chip from y 5263 on (`tools/t.sh tla tl5_tracks.py v 4017 5150 5700 --half
+10`), open ground in the clean shot from y 5300 (`st_mrail_s.png`); north of y 3050 `tl3` draws it on. **The VCC rail
+(x 3824-3868) runs on at both ends** and `tl3` draws those pieces (y 2922-3044 to its top end; y 5490-5660 and
+y 5655-6157 over the foot's rows; `st_mrail_n.png`, `st_mrail_s.png`): rows only cross under the stretch south of this
+file's piece, no unit.
+
+### Other outlines corrected
+
+- `rcs_e4`'s diagonal south of its pad (6730,8580), which `busl` (run 17) found 16 px west of its metal: the metal's
+  centre is at x 6722 at y 8680 and x 6573 at y 8830 (x + y = 15402-15403; `px.py row 8680 / 8830 metal`), its corners
+  at (6732,8671) and (6559,8844) (`px.py row 8660 / 8856`). Redrawn `6732,8671 6559,8844` (was `6732,8655 6560,8828`);
+  same ends (`st_o6_diag.png`).
+
+### Ports of run 12
+
+None added or changed (`ports.d/tla.txt` as after run 11).
+
+### Ambiguities of run 12
+
+1. **The east box's tab is read as ending at x ~3082** from the closed outline in both metal shots and the pink under
+   bus line A. The clean shot shows the same loop with a green band and a red spot inside it (not classed). If the tab
+   went on under bus line A it would meet no pad there: piece A2's contacts are at y 3182, 3637 and 3767 (run 11).
+2. **The west box is drawn as a buried contact with a cap** by its likeness to the east one (heavy outline, plain
+   centre with chip 1's red equal to green); a poly on it is not seen as such. It joins nothing either way.
+3. **The pad (2497,5238)**: chip 2's dark spot on the metal at y 5215 (15 px short of the ring) is read as a blemish on
+   chip 1's evidence.
+4. `od.py` and `stub.py` are aids with stated limits; "nothing undrawn" holds for the open ground of the whole region
+   at 11 px or more, for the views named above, and for the ends and flanks of this file's own polys.
+
+### Not done after run 12
+
+- **The re-read items that name this file are all worked through** (R23, R29, R30, R32, R38, R40, R41, R42 in runs
+  2-11; R39, R11, R19, R33 in this run).
+- **Thin W south of y 5640 to its pad at about (2695,6410)** (`tl1`'s strip; in no package's trace): until it is
+  drawn, what `rcs_u3288_n` drives is not known. The master list's row for this file names "thin metal W's contacts
+  and end": the next piece.
+- Geometry only, seen in passing in runs 5-8 and not drawn: the arm of `rcs_b1`'s plate (drawn y 3531-3553, lies at
+  y ~3531-3547); node N's outline (run 5); thin metal E is drawn 20 wide and is about 14; the standard tabs are drawn
+  y YT to YT+22 and lie at about YT+5 to YT+20; `rcs_u3425`'s column under E (drawn x 2900-2940, tan x 2899-2929);
+  the top unit's strip under W may be 11 px tall; the inverter's strip under its plate is y 3203-3226 (drawn
+  y 3200-3228).
+- How rail R2 (VCC, top end y 3018) is fed: it runs on south (`tl1` draws it to y 6350); not followed further.
