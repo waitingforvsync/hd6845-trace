@@ -7,3 +7,15 @@ rcs_mn3852   M  4233,2852        out  top of the bus piece x 4222-4245 from unit
 rcs_mv       M  4192,4748        in   south end of the bus piece x 4183-4205 from unit C's gate pad (4195,4112); tl3 draws its pad (4192,4743) and its driver's contact (4193,4420)
 rcs_thin_e   M  2914,5400        ?    thin metal E, south out of this file's drawn length (run 6; review round 8); tl2 draws it on (M 2913,5395 y6334) to the pad (2913,6327). Every end in tla is a gate (the selector and tla_w3505)
 rcs_thin_w   M  2697,5640        out  thin metal W, south out of this file's region (run 9); it runs on over the foot's poly rows (tl1's notes: to a pad with a contact about (2695,6410), not drawn by anyone). Since run 10 it is drawn through to its contact (2738,3027): rcs_u3288_n (alias), an inverter's output, through ?M stretches only
+# run 11 (the first bus field and the west bus): where each drawn wire leaves this file; each is picked up by the
+# named piece of another file, which overlaps it
+tl5_w2722    P  3400,3237-3255   in   through row across the bus, from tl2's piece (P 3395,3237:3440,3255); gate of rcs_u3288's NOR
+rcs_x1       P  3400,3538-3556   in   through row across the bus, from tl2's piece (P 3395,3539:3470,3557); gate of rcs_b1
+rcs_x1       P  3400,4230-4250   in   through row, from tl2's piece (P 3395,4230:3426,4250); gate g3 of rcs_n4200's unit
+rcs_a2       P  3400,3752-3770   in   row from tl2's piece (P 3395,3755:3540,3773) onto bus line A's piece A2 (pad (3103,3762))
+rcs_c1       P  2330,2977-2995   out  rcs_c1's row west of its pad (2412,2986); tl1 draws it on west and north (P 2258,2977:2335,2995)
+rcs_e3       M  4330,2718-2738   in   the metal east of the pad (4270,2725) on the row from bus line E's top contact; tl4's metal carries on (M 4326,2722 ...)
+rcs_bd3330   M  3239,4390        in   south end of bus line D's upper piece; tl2 draws its bottom contact (3237,4376) and the row y 4365-4383
+amr_eq_r3    P  2300,5622-5642   in   the row east of the pad (2239,5632), drawn only at the pad; amrw draws it on (P 2242,5621:3739,5639)
+tla_w3376    M  2871,5975        in   south end of the metal from the pad (2870,5502); tl2's metal carries on (M 2865,5970:2877,6350)
+tla_w3417    P  4520,4452-4470   out  the selector's output east of the pad (4410,4460); tl4's row carries on (P 4515,4452:4728,4470)

@@ -35,8 +35,8 @@ D 2888,4903:2905,5047
 D 2888,5030:2950,5047
 # in1: poly y 4929-4947 from a pad with a contact (3360,4937) under a vertical metal x 3350-3372
 P 2913,4929:3345,4947                 # west end under thin metal E at x ~2913, past the box's edge (review round 6: chip-2 stripped red over green by 16-42 on the row over x 2912-2924, green between the rows: px.py row 4938 / 4972 2906 2930 2 acid,acid1b; drawn to 2924 before)
-P 3340,4920:3382,4954
-C 3360,4937
+P 3340,4920:3386,4956
+C 3367,4939                           # hole x 3361-3374, y 4930-4950 (run 11; was 3360,4937)
 N P 3200,4938 rcs_in1
 # in2: poly y 4970-4992 from a pad with a contact (3148,4975) under a vertical metal
 # x 3138-3160; at the rail's east edge it turns south (x 3000-3012) into the gate band y 5001-5020
@@ -100,7 +100,7 @@ D 2864,4970:2892,4984                 # the tongue of the U's west arm into the 
 # (3360,4937) (followed at 1.85x in both shots: unbroken, no other contact). At the top a poly
 # runs east along y 2758-2778, one of seven parallel lines, to a pad with a contact
 # (4225,2765) under a vertical metal of the next bus field (x 4140-4420): not followed further.
-M 3363,2754 y4952 w=22
+M 3369,2754 y4952 w=18                # centre x 3369 (run 11: bright x 3361-3377 at y 3600 and y 4500 in both metal shots; was drawn at x 3363)
 P 3350,2752:3386,2786
 C 3368,2768
 P 3375,2768 x4212 w=20
@@ -221,13 +221,15 @@ C 7055,15345
 P 7065,15343 x7191 y15435 x7370 w=18
 C 3197,3958
 P 3176,3944:3216,3976
-C 3192,5325
-P 3172,5308:3212,5341
+C 3192,5329
+P 3172,5312:3212,5346
 # from the lower contact a poly runs west along y 5312-5332, below the cluster, to a pad with
 # a contact (2565,5321); metal west and north at x 2485-2510 to gate w3 of in2's gate.
-P 2575,5322 x3180 w=20
-P 2548,5306:2590,5338
-C 2565,5321
+# Re-read 2026-11-28 (run 11): the row's edge lines are at y 5317 and y 5339 in chip 2's metal shot at every x from
+# 2592 to 3172 (was drawn y 5312-5332); the west pad's outline is x 2550-2582, y 5310-5346, its centre and hole (2565,5329).
+P 2575,5328 x3180 w=20
+P 2548,5310:2590,5346
+C 2565,5329
 N P 3120,5240 rcs_e4
 # output: buried contact, poly east to the pad of bus line A
 B 3042,5181:3068,5214
@@ -346,8 +348,8 @@ M 2415,2972 y5082 w=24                # c1's metal: 2,100 px, no other contact (
 N M 2417,4950 rcs_c1
 # its top end is a contact (2405,2985) on a pad of the horizontal poly y 2977-2995, which runs
 # on west and east; east it ends on the top contact (3108,2985) of bus line A's top piece.
-P 2385,2970:2425,3000
-C 2405,2985
+P 2390,2970:2432,3002
+C 2412,2986                           # centre and hole x 2406-2421, y 2980-2992 (run 11; was 2405,2985)
 P 2330,2977:3100,2995
 P 3090,2968:3128,3002
 C 3108,2985
@@ -371,7 +373,7 @@ B 2712,5074:2748,5099
 P 2490,5230:2598,5250
 P 2478,5222:2516,5254
 C 2497,5238
-M 2580,5321 x2497 y5224 w=22
+M 2580,5329 x2497 y5224 w=22          # the arm is y 5320-5338 (run 11; was drawn 8 px higher)
 # output: buried contact on the node, poly west to the pad under the metal that goes round
 # to the poly y 5400-5422 and so to bus line B
 B 2548,5182:2578,5214
@@ -945,9 +947,13 @@ B 2908,4629:2932,4655
 # (3240,5587); from that pad a poly leaves WEST along y 5576-5598 (seen to x 3175): towards
 # the small cluster below this one (y 5450-6300). Every contact on the net so far is a gate
 # (units at y 3765, 4160, 4410; the band at y 4546 is NOT on it, see band 1): its driver is down there.
-P 3165,4535:3215,4558
-P 3208,4530:3250,4566
-C 3228,4548
+# Re-read 2026-11-28 (run 11, R32(a)): the link is not a row 23 px tall but ONE PLATE with the two pads, x 3141-3254,
+# y 4514-4562 (chip 2's metal shot: one outline, top edge line y 4512-4516 from x 3144 to x 3252, bottom y 4560; the
+# clean shot salmon under B and C, dark red-brown in the open east of C); field at x 3128-3136 between it and the foot
+# of tl2's poly under bus line A (plain 138-161 at x 3132, every row). D's contact is at (3239,4548) (was 3228).
+P 3141,4514:3254,4562
+P 3218,4530:3258,4568
+C 3239,4548
 M 3239,4534 y5600 w=20
 P 3222,5570:3262,5604
 C 3240,5587

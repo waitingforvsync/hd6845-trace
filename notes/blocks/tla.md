@@ -82,6 +82,14 @@ one connection this run changes. No contact of W is found anywhere between its c
 two tie boxes where `tl1` left a contact of W open, the box lies west of W and is seen in the open. See "Run 10" at
 the end.
 
+**Run 11 (2026-11-28): the gate rows' ends on the bus pads, the bus pieces' ends and the tracks are re-read (R32(a),
+R38, R29), and found as drawn.** Each of the sixteen rows that this file draws under a bus metal onto a pad of bus lines
+A-G is poly in every gap it crosses and ends on its pad; so are the rows of the west bus and of the middle cluster's
+bus. Every bus piece ends on pads with contacts where this file has them, with no side arm and no contact that is not
+drawn (the four on the middle cluster's tracks that this file lacks are `tl3`'s). The link between bus line B's bottom
+pad and bus line D's top pad (`clk_tl`) is one plate 48 px tall, not a row; bus line G lies 6 px east of where it was
+drawn; the row y 5318-5338 was drawn 6 px high. No connection changed. See "Run 11" at the end.
+
 ```
 rc_stepreq_n = NOR(in1, in2, in3)        the row counter's step request (active low)   (2975,5035)
 in2        = NOR(w2, e4)                 west column                                   (2571,5197)
@@ -2466,4 +2474,214 @@ None new. The port of run 9 changes its direction and note, in `ports.d/tla.txt`
   from `tools/tla_tracks.py` at x 2457 and x 2500; the VCC boxes under R2 that abut or have three contacts; R29's third
   point for the selector), R38's other ends (the bus-piece ends taken from `tools/follow.py`; the tracks x 4192 and
   x 4233), R39.
+- The two items "seen in passing" of run 8, and the rest of this file's Not done list, are unchanged.
+
+## Run 11 (2026-11-28): the gate rows' ends on the bus pads, the bus pieces' ends, the tracks (R32(a), R38, R29)
+
+Tom Seddon's session, on Claude Fable 5.2, from 2026-11-28 21:01 +0000. One piece, `rp`, the next of the re-read list
+after run 10. R32(a): every poly row drawn onto a pad from the far side of a neighbouring bus metal, its last stretch in
+the gap between two metals (`tl2` found one of this file's rows, y 4535-4558, drawn 18 px too far onto `clk_tl`'s pad).
+R38: the bus-piece ends taken from `tools/follow.py`, the tracks x 4192 and x 4233. R29: the track pieces taken from
+`tools/tla_tracks.py`, the VCC boxes under R2, and its third point for the selector's gates. Scratch:
+`cache/scratch/tla/survey.md` ("RUN 11"); scratch tools `rp.py Y0 Y1 XA XB` (a row's last stretch, per x: both metal
+shots' colour on the centre line, the darkest red at each edge line, the ground 13 px above and below; the two stripped
+shots), `rc.py Y0 Y1 XA XB` (a row's centre line as three class strings, 3 px a character), `arm.py X Y ...` (the rows
+through a pad, 66 px either side, metal test in both chips), `mat.py`, `under.py` (as before). Images `rp_ov1.png` ..
+`rp_ov4.png` (1.9x, chip 2's metal shot and the clean shot with `tla` and `tl2` outlined, x 3070-3400, y 2940-5630),
+`rp_z1_link.png`, `rp_z2_in1.png`, `rp_z3_pad.png`, `rp_z4_2283.png` (4.2-5x, four shots), `rp_r2_1.png` ..
+`rp_r2_4.png` (2.2x, R2 from y 3030 to y 5320), `rp_clk7.png` (2.8x, three shots), overlays `rp_o1_plate.png`,
+`rp_o2_pad.png`, `rp_o3_g.png`, `rp_o4_c1.png` (4.5x).
+
+**Result.** No connection changed (`tools/t.sh tla sameconn.py 26c1e5ec` and `.venv/bin/python tools/sameconn.py
+26c1e5ec`: `connections identical`). Outlines corrected at five places (below). Full extraction 2,545 nets, 4,931
+transistors, 0 errors, 0 warnings, as before; no uncertain item added or removed.
+
+### The measure, and its controls
+
+In a gap between two bus metals (9-23 px here) the clean shot is no witness (a dark bar, trap 2); the two metal shots
+are. Controls, read with `rp.py`:
+
+| | chip 2 metal shot | chip 1 metal shot | clean shot |
+|---|---|---|---|
+| a row certainly there (the through row y 3237-3255 in the gap x 3127-3133) | 150-173/117-130/58-59, an edge line (47-74) above and below | 143-174/65-84/39-44 | salmon where the gap is under 20 px |
+| a gap certainly empty (x 3127-3133 at y 3195-3213; x 3169 at y 3400-3418; x 3258-3264 at y 3900-3918) | 139-167/111-144/77-90, no edge line across the last two (134-165) | 120-150/106-127/68-83 | green, red minus green -51 to -12 |
+
+So poly in a gap is blue under 66 in chip 2 and green under about 104 in chip 1, between two edge lines; empty ground
+is blue 77-90 and green 106-127 without them.
+
+### Piece `rp`: the sixteen rows onto the pads of bus lines A-G (as drawn)
+
+Bus metals: A x 3097-3119, B 3141-3163, C 3186-3206, D 3229-3249, E 3272-3294, F (`tl2`'s) 3317-3335, G 3360-3378.
+`rp.py` over each row's last gap and `rc.py Y0 Y1 3040 3400` over each whole row:
+
+| Row | Onto | Under | Last gap: chip 2 / chip 1 on the centre line | Reading |
+|---|---|---|---|---|
+| y 3066-3082 (`rcs_b1`) | B (3150,3067) | A1 | x 3127-3133: 147-170/112-130/48-62; 141-159/85-94 | poly; clean shot salmon to the pad |
+| y 3278-3298 (`rcs_u3288`) | C (3192,3288) | A2, B1 | x 3169-3175: 132-152/104-114/51-53; 123-169/69-92 | poly |
+| y 3320-3340 (`rcs_bd3330`) | D (3237,3328) | A2, B1 | open x 3169-3220: blue 40-56; green 69-95 | poly, 57 px in the open |
+| y 3452-3470 (`rcs_bc3460`) | C (3192,3462) | A2, B1 | x 3169-3175: 129-161/95-120/39-50; 147-159/83-89 | poly |
+| y 3580-3600 (`rcs_b1`'s node) | B (3150,3590) | A2 | x 3124-3133: 94-164/64-121/25-53; 83-127/53-72 | poly |
+| y 3843-3862 (`rcs_e3`) | E (3283,3852) | B, C, D | x 3256-3262: 119-148/88-109/37-52; 125-145/75-80 (and the gaps x 3169-3181, x 3211-3223) | poly |
+| y 3882-3902 (`rcs_bc3460`) | C (3192,3892) | B | x 3169-3175: 132-156/111-130/57-69; 117-132/70-94 | poly; the hole is y 3891-3905, 6 px south of the row's centre |
+| y 3930-3950 (`rcs_e4`) | C (3197,3958) | B | open x 3169-3202: 128-163/94-122/43-61 | poly; enters the pad from the north-west |
+| y 4145-4167 (g2, `clk_tl`) | B (3150,4160) | A3 | x 3124-3133: 107-164/82-129/40-63; 88-135/55-71 | poly |
+| y 4535-4558 (`clk_tl`) | from B (3152,4548) to D (3239,4548) | C | x 3172-3181: 123-175/94-135/51-63; x 3211-3220: 105-160/77-124/37-57 | poly, **a plate** (below) |
+| y 4929-4947 (`rcs_in1`) | G (3367,4939) | A-F | x 3343-3349: 136-161/101-123/50-57; 118-158/51-86 | poly |
+| y 4970-4992 (`rcs_in2`) | B (3148,4976) | A | x 3124-3133: 106-157/76-118/31-51; 92-166/47-89 | poly |
+| y 5147-5167 (`rcs_e3`) | E (3283,5152) | A-D | x 3256-3265: 116-165/83-124/37-61; 97-141/58-86 | poly |
+| y 5230-5250 (`rcs_e4`) | C (3192,5237) | B | x 3169-3178: 126-155/88-119/42-53; 144-158/73-102 | poly; hole centre y 5243 |
+| y 5318-5338 (`rcs_e4`) | C (3192,5329), from the west pad (2565,5329) | B | x 3169-3175: 113-140/93-112/51-61; 110-133/84-88 | poly; **drawn 6 px high** (below) |
+| y 5576-5598 (`clk_tl`) | D (3240,5587) | C | x 3211-3220: 104-147/69-111/29-51; 114-140/64-80 | poly |
+
+Under each metal on the way the clean shot is salmon without a break (`rc.py`: `S` runs, against `K`, pink, where a
+metal has no row under it), and in every gap both metal shots class the row as poly. Each row ends on its pad: the
+clean shot's hole (red minus green -23 to 2) is at the pad, and east of the pad the ground is open field.
+
+- **In the wider gap between A2 and B1 (x 3119-3141, 22 px) the clean shot has a dark bar across four rows**
+  (y 3320-3340, 3452-3470, 4929-4947, 5147-5167 read `g` at x 3124-3130: red minus green under 8), where both metal
+  shots have the row (`#PPPP#`). Trap 2's bar; the metal shots decide.
+- **`rcs_in1`'s row in the gap between E and F (x 3301-3313) is dark in chip 1's metal shot** (43-128/20-81) and in the
+  clean shot (82-161/60-110), which is the same die; chip 2 has it orange between its two edge lines
+  (146-157/107-117/51-53; `rp_z2_in1.png`). A blot on chip 1.
+- The ten rows that reach a pad of line A, or of B where A has no piece, with no bus metal between (y 3103-3125,
+  3148-3166, 3628-3648, 4101-4123, 4580-4600, 4709-4734, 4796-4817, 5055-5075, 5186-5208, 5400-5422) and the four
+  through rows (y 3237-3255, 3538-3556, 3752-3770, 4230-4250) were looked at on the four overviews only: each outline
+  sits on its row.
+
+**The plate between pad B and pad D** (`rp_z1_link.png`, `mat.py metal r` and `acid1b r` over x 3126-3264,
+y 4500-4576). `rp.py` found no top edge line at y 4535. Chip 2's metal shot has one outline: a top edge line at
+y 4512-4516 from x 3144 to x 3252 (33-109), a bottom one at y 4560, the west edge at x 3138-3144 and the east at
+x 3252-3258, with the two pads' rings inside it. The clean shot is salmon over it under B and C (183-236) and dark
+red-brown where it is in the open east of C (x 3222-3252, y 4512-4524: 77-141; D's metal starts at the pad). So the
+two pads and the link are one plate, x 3141-3254, y 4514-4562. Under C north of it (y 4500-4508) and south of it the
+clean shot is pink: nothing arrives. West of it x 3132 is plain ground at every row (138-161) between the plate's edge
+and the edge of the foot of `tl2`'s poly under bus line A: the field `tl2` found (its run 3), which keeps band 1 off
+`clk_tl`. D's contact is at (3239,4548): bright centre x 3234-3246, hole x 3232-3244 (was drawn at (3228,4548)).
+
+**The row y 5318-5338.** Its edge lines are at y 5316-5318 and y 5338-5340 in chip 2's metal shot at fourteen places
+from x 2592 to x 3172 (a column of red through the row at each): drawn y 5312-5332. Its west pad is x 2550-2582,
+y 5310-5346 with its bright centre at x 2560-2568, y 5324-5332 and the clean shot's hole at x 2564-2572, y 5324-5336;
+the metal's arm onto it is y 5320-5338 (`rp_z3_pad.png`). Redrawn: the row at y 5318-5338, both pads' contacts at
+y 5329, the arm at y 5329.
+
+### Piece `rp`: the rows of the west bus and of the middle cluster's bus (as drawn)
+
+`rc.py` over each row from 20 px west of its pad to the column; `rp.py` where a class was in doubt.
+
+- **West bus** (thin metals x 2199, 2239, 2283, 2326, 2371, 2414, 2457, 2500; pads at the rows' west ends): the rows
+  y 2759-2777, 2977-2995, 3103-3122, 3192-3212, 3234-3252, 3319-3343, 3364-3387, 3406-3430, 3451-3473, 3494-3515,
+  5057-5075, 5187-5207, 5230-5250, 5400-5422, 5492-5508, 5576-5598 and 5622-5642. Each has the hole at its pad, poly in
+  the gap between the pad and the next metal east (`P` in both chips) and salmon under each metal on the way; west of
+  each pad the ground is field (pink under the next metal west, where there is one).
+- **`rcs_c1`'s top pad**: centre and hole at x 2406-2421, y 2980-2992 (`px.py row 2986`, `col 2412`): the contact
+  is at (2412,2986), was drawn at (2405,2985).
+- **The long rows** y 2977-2995 (to bus line A's top pad), y 5318-5338, y 5400-5422, y 5492-5508 and y 5576-5598 are
+  poly without a break from pad to pad under R1, thin W, R2, thin E and R3 (`rc.py` in two halves each).
+- **Middle cluster** (bus pieces x 4148, 4192, 4233, 4277): the rows y 3364-3385, 3408-3428, 3842-3860, 3886-3905,
+  3930-3950, 4102-4124 reach their pads. Two of them pass under a bus metal first: y 3408-3428 under the piece x 4148
+  (gap x 4166-4172: 137-152/93-124/42-56; chip 1 168-184/96-101/51-55, orange at the class's limit; clean shot salmon
+  220-224), y 3842-3860 under the piece x 4192 (gap x 4208-4217: `PP.P`, `PPPP`).
+
+### R38: the bus pieces' ends, and the contacts on them (as drawn)
+
+`tools/t.sh tla tl5_tracks.py v X 2600 5720` on each line (x 3108, 3152, 3196, 3239, 3283, 3368), `arm.py` at each of
+the 34 pads.
+
+| Line | Pieces (metal in at least one chip, both ends on a pad) | Holes in the clean shot on the piece |
+|---|---|---|
+| A | y 2983-3122, 3179-3772, 4111-4597, 4806-5204 | 2988, 3117; 3182, 3637, 3767; 4114, 4593; 4809, 5069, 5200 |
+| B | y 3069-3597, 3807-4552, 4718-5420 | 3074, 3595; 3811, 4159, 4418 (`tl2`'s contact), 4549; 4723, 4983, 5416 |
+| C | y 2723-3265 (from the metal along y 2728), 3458-3900, 3958-5684 (turns east) | 3291; 3464, 3898; 3963, 5243, 5330 |
+| D | y 3331-4381, 4544-5591 | 3335, 4375 (`tl2`'s contact); 4549, 5590 |
+| E | y 2723-5158 | 2727, 3854, 5156 |
+| G | y 2766-4943 | 2771, 4940 |
+
+- Every hole is a contact this file or `tl2` draws; no piece has another. Between two pieces of one line there are 56
+  to 338 px without metal in either chip. No stretch of 20 px or more inside a piece fails in both chips (the rows
+  crossing under give bars of 8-19 px, the longest at a pad's ring).
+- **No side arm at any pad** (`arm.py`): on the three rows through each pad, 6 px apart, the only metal within 40 px is
+  the pad's own centre (9-12 px), and the neighbouring lines 43 px off. The metal along y 5587 east of D's bottom pad
+  starts at x 3281, beyond 36 px without metal in either chip (x 3245-3278): the step request's metal, which turns
+  north on x 3283 (as drawn).
+- **Bus line G lies at x 3361-3377** (`px.py row 3600` and `row 4500`: bright from x 3363 to x 3375 in both chips; the
+  two-chip test passes all along x 3368 and fails all along x 3358): it was drawn centred on x 3363. Its bottom
+  contact's hole is x 3361-3374, y 4930-4950 (`rp_z2_in1.png`). Redrawn at x 3369, the contact at (3367,4939).
+- **The middle cluster's tracks** (`tl5_tracks.py v` on x 4192, 4233, 4148, 4277, 4409): x 4192 is two pieces
+  (y 3416-3952 and y 4098-4748), x 4233 one (y 2852-3866), x 4148 two (to y 3338 and y 3374-3596, `r9m`'s split),
+  `rcs_in1`'s metal x 4277 one, x 4409 one (y 4447-5560). Holes on them that this file does not draw: (4192,3508),
+  (4192,4288), (4192,4419), (4148,3594), each a pad with a contact in `trace/tl3.txt` (`under.py`). No break, no other
+  hole.
+- **`clk_tl`'s thin metal x 2457, y 5573-7836** (the "six contact candidates at y 7041-7416 not looked at" of this
+  file's comment): `tl5_tracks.py v 2457 5560 7850` has no stretch over 12 px without metal in both chips, and holes
+  only at its two ends. The six places (y 7035, 7097, 7146, 7286, 7342, 7411) are where the metal passes over the
+  diffusion bands and gate rows of `ur`'s cells: the clean shot under it is tan there (201-205/176-187/130-134 at
+  y 7135-7147, red minus green 14-29, where a hole reads negative), the metal is 9-12 px wide at each as elsewhere
+  (`arm.py`), and `rp_clk7.png` shows one straight line with no pad. No contact (trap 36).
+
+### R29: the track pieces, the VCC boxes, the selector's gates (as drawn)
+
+- **Track pieces** (`tl5_tracks.py v` on x 2199, 2239, 2283, 2326, 2414, 2457, 2499). This file's pieces: x 2199
+  y 3373-5476, x 2239 y 3462-5608, x 2283 y 2724-3094 and y 3198-3482, x 2326 y 2764-3308 and y 3416-5553, x 2414
+  between its pads (2412,2986) and (2414,5067): each continuous in at least one chip, a hole only at each drawn contact. The two breaks that
+  `tools/tla_tracks.py` reported are `tl1`'s ground now: x 2457, y 4683-4869 is inside `tl1`'s one metal y 4012-5372
+  (`rcs_x1`; chip 2 alone fails at y 4744-4771), and **x 2500, y 5196-5238 is the metal from `tl1`'s pad (2500,4894)
+  down to this file's pad (2497,5238)**, drawn by `tl1` (y 4882-5232), which overlaps this file's metal (from y 5224):
+  one net, `rcs_e4`, from `tl1`'s wide NOR to gate w3 and round to bus line C. Between `tl1`'s upper piece of x 2500
+  (to y 4725) and that pad are 166 px without metal in either chip.
+- **VCC boxes under R2** (`rp_r2_1.png` .. `rp_r2_4.png`): each of this file's eleven boxes (y 3072-3150, 3200-3258,
+  3265-3320, 3400-3470 with two contacts, 3540-3612, 3849-3927, 4190-4262, 4588-4627, 4763-4802, 4990-5080,
+  5193-5237) sits on a tan box of the clean shot with a contact ring in the metal shot. Where a box of this file and
+  one of `tl1` share a tan area (y 3802-3927, 4190-4338, 4525-4648) the two files' boxes overlap and both are VCC: the
+  three-contact box that `tl1` found is y 4188-4338, with this file's contact and `tl1`'s two. Not redrawn.
+- **The selector's four gates in the gap between R1 and thin W** (R29's third point; `rp.py` over x 2661-2685 on each
+  gate and on the bands between): on the gate rows chip 2's blue is 43-66 and chip 1's green 78-111 (gate 1 is dark there at
+  x 2664-2670), on the bands between them 73-84 and 112-133. Poly through the gap on all four, with an edge line above and below; run 8 read
+  the diffusion there. The inverter's gate y 3234-3252 ends at x 2670 with plain ground east of it (122-142/110-141/
+  69-80 at x 2676-2682), the top unit's gate y 3103-3122 ends under W: as drawn.
+
+### Seen in passing
+
+- **A halo in the clean shot under the thin metal x 2283 at y 2775-2815** (`rp_z4_2283.png`; `px.py col 2283`,
+  `row 2795`): green for 41 px under the metal (135-145/171-177/78-85) with a yellow and then a pink ring round it, an
+  ellipse 40 px wide. Both metal shots have the metal there as everywhere (chip 2 172-223, chip 1 167-215, 9-12 px
+  wide, no ring, no widening) and the chip-2 stripped shot has the metal's ghost over field (151-164/116-135). An
+  artefact of chip 1's stripping, not a contact. It is north of this file's region, on the metal of `rcs_u3288`.
+
+### Ports of run 11
+
+The wires of the first bus field and the west bus that leave this file, added to `ports.d/tla.txt` (each is picked up
+by the named piece of another file, which overlaps it):
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `tl5_w2722` | P | (3400, 3237-3255) | in | through row across the bus, from `tl2`'s piece; gate of `rcs_u3288`'s NOR |
+| `rcs_x1` | P | (3400, 3538-3556) | in | through row, from `tl2`'s piece; gate of `rcs_b1` |
+| `rcs_x1` | P | (3400, 4230-4250) | in | through row, from `tl2`'s piece; gate g3 of `rcs_n4200`'s unit |
+| `rcs_a2` | P | (3400, 3752-3770) | in | row from `tl2`'s piece onto bus line A's piece A2 |
+| `rcs_c1` | P | (2330, 2977-2995) | out | `rcs_c1`'s row west of its pad (2412,2986); `tl1` draws it on |
+| `rcs_e3` | M | (4330, 2718-2738) | in | the metal east of the pad (4270,2725); `tl4`'s metal carries on |
+| `rcs_bd3330` | M | (3239, 4390) | in | south end of bus line D's upper piece; `tl2` draws its contact (3237,4376) |
+| `amr_eq_r3` | P | (2300, 5622-5642) | in | the row east of the pad (2239,5632); `amrw` draws it on |
+| `tla_w3376` | M | (2871, 5975) | in | south end of the metal from the pad (2870,5502); `tl2`'s metal carries on |
+| `tla_w3417` | P | (4520, 4452-4470) | out | the selector's output east of the pad (4410,4460); `tl4`'s row carries on |
+
+### Ambiguities of run 11
+
+1. **The clean shot's dark bar in the gap between A2 and B1** across four rows (above): read as trap 2's artefact on
+   the two metal shots. If a row were cut there, `rcs_bd3330`, the row y 3452-3470, `rcs_in1` or `rcs_e3` would lose
+   its bus piece.
+2. **`rcs_in1`'s row in the gap between E and F**: dark in both of chip 1's shots, an ordinary row in chip 2's metal
+   shot. Read as a blot on chip 1.
+3. **The halo under the thin metal x 2283 at y 2775-2815** (above): read as an artefact. A contact there would need
+   something under the metal to land on; nothing is drawn or seen there in chip 2.
+4. The ten direct rows and the four through rows were read on overviews at 1.9x only, not measured.
+
+### Not done after run 11
+
+- **R32(a) is done for this file; R38 for the bus pieces, the tracks x 4192 and x 4233 and `clk_tl`'s thin metal; R29
+  for the track pieces, this file's VCC boxes and the selector's gates.** With runs 2-10 that leaves, of the re-read
+  items that name this file: R39 (every poly stub drawn "not followed" or "seen going on" that ends under or beside a
+  rail; the pass transistors whose far side rests on a `?B`), R33 (what this file took from `tools/railprof.py`
+  alone), R19 (open areas called field from a green colour) and R11 (`tools/padjoin.py`'s cases in this file).
+- Thin W south of y 5640 to its pad at about (2695,6410): as after run 10.
 - The two items "seen in passing" of run 8, and the rest of this file's Not done list, are unchanged.
