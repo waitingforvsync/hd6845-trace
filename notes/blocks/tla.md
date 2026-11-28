@@ -738,6 +738,48 @@ in `cache/scratch/tla/review-8/`; the brief is `cache/scratch/tla/brief-8.txt`).
 
 Round 8: no findings that change a connection.
 
+**Round 9 (full review), 2026-11-28, run 7's three pieces (`sg`, `n4`, `u34`).** One fresh reviewer (Claude Fable
+5.2), commit before the round b85afde5, images in `cache/scratch/tla/review-9/` (10 used). Told to suspect: for
+`sg`, whether the box at (2858-2886, 4962-4986) is a buried contact of the plate's poly at all (12 px of dark between
+its centre and the plate), whether the node's strip opens into it (a tongue of 6-8 px), whether it belongs to
+another poly, anything on the strip where the old uncertain contact was, the plate's and the strip's extents, and
+the exit box against `rcs_in3`'s row (its west 6 px); for `n4`, the neck from the strip under E's east edge, the
+arm through the line at x ~2911, a contact of thin metal E; for `u34`, the arm through the thin line at
+x 2900-2903, the box against the column above it, the box's east side against the link in the gap. It looked at
+8-9x in four shots and measured with `tools/px.py`, `tools/opendiff.py` and `tools/sameconn.py`.
+
+- Finding 1, **geometry only**: the strip of `rcs_u3425`'s load (`D 2836,3422:2946,3446`, not touched by run 7)
+  lies 13 px south of where it was drawn: edge lines at y 3431-3434 and y 3461-3464, green field at x 2837,
+  y 3410-3428. **Confirmed** (`tools/px.py col 2862 3404 3472 3 all`: lines at y 3431-3434 and y 3461-3464 in all
+  four shots; `col 2837` and `col 2900 3404 3472 4 acid1b,metal`: tan y 3436-3456 between them, green above).
+  Fixed: `D 2836,3433:2946,3461`; the load is 28/50 (was 24/50). Same nets (the VCC box, the plate and the column
+  cover both positions).
+- Finding 2, **geometry only**: `rcs_n4200`'s neck is x ~2923-2936, not from x 2914, and the strip east of the
+  plate is y ~4205-4220, not y 4203-4228. **Confirmed** (`px.py row 4198 2908 2942 2 acid1b,acid,metal`: clean shot
+  153-194 at x 2922-2934, dark at x 2914-2918; `col 2916` and `col 2940 4198 4236 3 all`: the strip's edge lines at
+  y ~4203 and y ~4221). Fixed: the neck `D 2921,4186:2936,4212`, the strip in two parts (under the plate y 4203-4228,
+  east of it y 4204-4220). Same nets.
+- Checked and found correct: the step gate's box centre plain in all four shots, not poly, like `rcs_bc3460`'s box
+  (9x); the plate's top edge line interrupted under the box in the chip-2 stripped shot (row 4992: 79-89 at
+  x 2866-2872 against 40-53 west of it); the clean shot's cream patch at x 2881-2888 against the arm, the same
+  patch that the exit box, `n4`'s box and `u34`'s box each show on the side their diffusion enters; the arm plain
+  from y 4952 to y 4990 with nothing on it; field north and west of the box; plate x 2843-2879, y 4995-5064 and
+  strip lines at y 5011 and y 5048 (36/36). The exit box not joined to `rcs_in3`'s row (the two-level dark profile
+  and the row's green rim at x 3051-3066, 8x). `n4`: the strap's contact real (ring and green hole), the arm salmon
+  without a line to x 2908 and orange in both metal shots, the box's interior plain in the gap, the neck tan
+  without a line at x 2926, field north and east of the box, thin E not widened and without a hole. `u34`: the arm
+  passes x 2896-2904 (chip-2 stripped red over green by 33-49 against a heavy 29-44 on the control row), the box's
+  top line at y 3478-3482 under E, the column tan down its east side, no poly in the gap at x 2936-2940, no contact
+  of E. `tools/opendiff.py`: nothing undrawn in the three regions.
+- Could not check: poly through the 12 px band between the step gate's box and its plate, and the tongue, in either
+  metal shot (the same 11 px dark band is there at y 5002, where plate and arm do not touch: the stripped shots are
+  the only evidence; run 7, Ambiguity 1); `n4`'s neck in the metal shots (a line at y 4192-4196 crosses x 2932 in
+  three shots, read as the box's ring; Ambiguity 2); the exit box's west 6 px (Ambiguity 3).
+- After the fixes: `tools/t.sh tla sameconn.py b85afde5`: `connections identical`; `.venv/bin/python
+  tools/sameconn.py b85afde5`: `connections identical`.
+
+Round 9: no findings that change a connection.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
@@ -1589,7 +1631,10 @@ channel of a rectangle as a matrix (the same numbers as `tools/px.py`). Images `
 
 **Result.** No connection changed (`tools/sameconn.py 09bab7d1`: connections identical, package alone and every
 trace file). The step gate's tie is redrawn where it is and without `?` (two uncertain items fewer: 1,243), and its
-load is 36/36 (was 29/30). Full extraction 2,546 nets, 4,931 transistors, 0 errors, 0 warnings;
+load is 36/36 (was 29/30). Review round 9 (full): no finding that changes a connection; two outlines corrected
+(`rcs_u3425`'s load strip, 13 px south of where it was drawn: the load is 28/50, was 24/50; `rcs_n4200`'s neck and
+its strip east of the plate), `tools/sameconn.py b85afde5`: connections identical, package alone and every trace
+file. Full extraction 2,546 nets, 4,931 transistors, 0 errors, 0 warnings;
 `tools/unsure.py --equations`: 1,003 of 1,464 firm (was 1,002): **`rc_stepreq_n` = NOR(`rcs_in1`, `rcs_in2`,
 `rcs_in3`) is firm**, as `rcs_in1`, `rcs_in2`, `rcs_in3`, `rcs_w2`, `rcs_c1` and `rcs_b1` already were. Of the step
 request's cone in this file only `rcs_u3425` = NOR(`rcs_b1`, `rcs_bc3460`) is still marked (the feed of its second
@@ -1674,7 +1719,8 @@ Read at its own place (`mat.py LAYER CH 2878 2950 3 4148 4236 3` for `acid1b r`,
   box.
 
 Redrawn, same nets: the arm y 4172-4192 to x 2924 (was y 4162-4196 to x 2936), the box (2900-2940, 4168-4197) (was
-(2896-2940, 4158-4200)), the diffusion in the box and its neck x 2914-2936 (was x 2898-2938).
+(2896-2940, 4158-4200)), the diffusion in the box and its neck x 2914-2936 (was x 2898-2938). After review round 9:
+the neck is x 2921-2936 below the box, and the strip east of the plate is y 4204-4220 (y 4203-4228 under the plate).
 
 ### Piece `u34`: `rcs_u3425`'s pad tie (as drawn; outlines corrected)
 
@@ -1698,7 +1744,8 @@ Redrawn, same nets: the arm y 4172-4192 to x 2924 (was y 4162-4196 to x 2936), t
   (run 5, firm).
 
 Redrawn, same nets: the box (2898-2935, 3478-3501) (was (2893-2928, 3474-3501)), the arm y 3484-3497 to x 2920 (was
-y 3478-3498 to x 2926).
+y 3478-3498 to x 2926). After review round 9: the load's strip under plate A is y 3433-3461 (was drawn y 3422-3446;
+the reviewer's finding, on a line this run had not touched), so the load is 28/50.
 
 ### Ambiguities of run 7
 

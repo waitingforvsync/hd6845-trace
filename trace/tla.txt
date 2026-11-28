@@ -485,7 +485,7 @@ D 2903,3528:2936,3566
 # to the column by a buried contact (so the load gate is the node) and contacted by the strap.
 D 2785,3400:2842,3470
 C 2805,3440 s=24x30
-D 2836,3422:2946,3446
+D 2836,3433:2946,3461                 # the strip under plate A (review round 9: its edge lines are y 3431-3434 and y 3461-3464 at x 2837, 2862 and 2900, px.py col 2862 3404 3472 3 all; drawn y 3422-3446 before, 13 px north)
 D 2900,3420:2940,3500
 P 2845,3415:2895,3502
 C 2865,3488
@@ -861,8 +861,10 @@ C 2806,4205 s=24x24
 # from the box's cream interior (190-204) down to the strip with two mild dips (103-134 at y 4190, 151-154 at
 # y 4202) where a line reads 35-100 (mat.py acid1b r 2878 2950 3 4148 4236 3). North of the box pink field under
 # E, east of it the gap is plain (no poly leaves the box); the load's far side is node N, not a VSS box.
-D 2836,4203:2956,4228
-D 2914,4176:2936,4230                 # box interior and its neck down to the strip (drawn x 2898-2938 from y 4180 before run 7)
+D 2836,4203:2912,4228                 # the strip under the plate
+D 2906,4204:2956,4220                 # its narrower part east of the plate, to node N (review round 9: edge lines at y ~4203 and y ~4221 at x 2916 and x 2940, px.py col 2916 / 2940 4198 4236 3 all; drawn y 4203-4228 throughout before)
+D 2914,4176:2936,4192                 # the diffusion inside the box (drawn x 2898-2938 from y 4180 before run 7)
+D 2921,4186:2936,4212                 # its neck down to the strip: x 2921-2936 at y 4198 (review round 9: px.py row 4198 2908 2942 2 acid1b,acid,metal; drawn from x 2914 in run 7's first version)
 P 2845,4155:2895,4246
 C 2862,4172
 P 2888,4172:2924,4192                 # the arm (drawn y 4162-4196 to x 2936 before run 7)
