@@ -386,11 +386,11 @@ P 2420,5187:2575,5207
 # under the plate is 28 wide (edge-line minima at y 5190 and y 5220 in both metal shots; drawn 17).
 D 2570,5193:2700,5207
 D 2676,5196:2714,5218
-D 2690,5214:2706,5260
+D 2690,5214:2706,5263                 # (review round 11: the heavy bottom line is y 5262-5271; drawn to 5260 before)
 D 2706,5191:2782,5219
-P 2722,5176:2775,5264
+P 2722,5172:2775,5264                 # (review round 11: top edge line at y 5170-5173 in both metal shots; drawn 5176 before)
 P 2688,5244:2726,5258
-B 2684,5237:2708,5262
+B 2684,5237:2708,5266
 
 # ====================================================================
 # c1 = NOR(b1, a2): east unit at the top of the column (same geometry as in3's unit, 2083 px

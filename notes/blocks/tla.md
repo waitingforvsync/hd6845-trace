@@ -850,6 +850,55 @@ measured with `tools/px.py`, `tools/textmap.py`, `tools/tl3_thin.py`, `tools/ope
 
 Round 10: no findings that change a connection.
 
+### Round 11 (full review of run 9's three pieces), 2026-11-28
+
+A fresh reviewer agent (Claude Fable 5.2), on commit 4fc27368, briefed with the pieces `w2l`, `in2l` and `wl`
+(y 4940-5640 between R1 and R2) and told to suspect: at `rcs_w2`'s load whether the box east of W is the plate's,
+whether the tail opens into it or a field line separates them, whether there is a box or contact under W after all,
+what else leaves the box, whether the pull-down's gate row reaches the tail, the strip's width; at `rcs_in2`'s load
+whether the box under W is a buried contact or a contact of W, whether the tab runs from plate to box, what leaves
+the box west or south, whether gate rows run on east of R1, the strip's width; on thin W any pad, widening, hole or
+arm from y 4950 to y 5640, the stretch over `rcs_w2`'s tail, the two stretches where chip 2 alone fails the metal
+test, the length of the `?M`, the metal's place and width; and anything undrawn between R1 and R2. Nine images at
+5.8-6.5x in four shots (`cache/scratch/tla/review-11/`: `w2_box4.png`, `w2_overlay.png`, `in2_box4.png`,
+`r2_vcc.png` and others); the rest by `tools/px.py`, `tools/textmap.py --acid`, matrices, `tools/tl3_thin.py`,
+`tools/opendiff.py`, the extraction, `tools/unsure.py`, `tools/sameconn.py 9445ad3d`.
+
+- Finding 1, **geometry only**: `rcs_in2`'s plate has its top edge line at y 5170-5173 in both metal shots; drawn
+  from y 5176. **Confirmed** (`tools/px.py col 2750 5164 5276 3 metal,metal1,acid1b`: dark at y 5170-5173, poly from
+  y 5176). Fixed: `P 2722,5172:2775,5264`.
+- Finding 2, **geometry only**: the heavy line at the bottom of `rcs_in2`'s box and tail is y 5262-5271; the box
+  was drawn to y 5262 and the tail to y 5260. **Confirmed** (run 9's matrices: clean shot 50-85 at y 5262-5268 under
+  W, both metal shots dark at y 5262-5271). Fixed: `B 2684,5237:2708,5266`, `D 2690,5214:2706,5263`.
+- Finding 3, **an observation, nothing to change**: over `rcs_w2`'s tail chip 2's metal shot alone is dim for about
+  15 px (y 5085-5099) and reads orange there (151/106/52 at (2700,5086)); chip 1 is yellow to y 5088 and the clean
+  shot is protected throughout. The reviewer's conclusion is that the firm metal stands; so does this run's (one
+  11 px bar at the tail's bottom edge across the width).
+- Checked and found correct. `w2l`: no box under W (the tail unbroken tan to y 5093 in the clean shot and unbroken in
+  the chip-2 stripped shot, 157-180 at y 5065-5089); the box (2712-2748, 5074-5099) with a plain centre in both
+  chip-2 shots and chip 1's first stripped shot; the tongue (the tail's east edge line weaker at y 5083-5089 than
+  above in five shots: clean 158-193 against 51-86, chip 1's metal 69-86 against 34-47, chip-2 stripped 84-97
+  against 41-54; the chip-2 stripped shot's dark line at x 2711 is also there over plain field at y 5107, so it is
+  W's ghost); the poly neck x 2726-2740 below the plate's bottom edge (red-brown to y 5077 in the clean shot); field
+  south and east of the box; the gate row ends at about x 2668 with plain field at x 2676-2682. `in2l`: the box is a
+  pass-over (W bright x 2690-2702 at y 5221 and y 5251 in both chips, no green hole, no pits); the tab orange from
+  the plate to x 2714 at y 5251 in both metal shots, field at y 5230; the gap x 2674 field for y 5218-5296; neither
+  gate row runs on east of R1. The strips: edge lines at y 5022-5024 and y 5052, y 5190 and y 5220, 28 wide. The VCC
+  contacts are single rings. `wl`: W's width row by row in both metal shots from y 4950 to y 5660 never exceeds
+  15 px (no pad, widening or arm); the clean shot protected throughout without a hole; the two stretches dim in
+  chip 2 alone are metal in chip 1; the `?M` covers both bars; x 2697, 14 wide fits; the firm metal rightly starts
+  at y 4950; W runs on south to at least y 5692. The rectangles x 2715-2775 at y 5100-5165 and y 5270-5320, a third
+  at y 4950-4995 and the gaps west of W are field (`tools/opendiff.py`: nothing undrawn).
+- Could not check: the tongue's diffusion and the plate's poly through the box's outlines at `rcs_w2`'s (in chip 1's
+  first stripped shot the box's west outline, x 2717-2723, is as heavy as its other sides: run 9, Ambiguity 1; the
+  reading rests on the clean shot and on there being no other diffusion near the box); W's continuity in chip 2 over
+  `rcs_in2`'s box (`?M`). `tools/ports.py` did not run for the reviewer (the file is not executable; it runs with
+  `.venv/bin/python`). Not reviewed, by the brief: W at y 4907-4950; the node strips between R1 and W (run 4).
+- After the fixes: `tools/t.sh tla sameconn.py 4fc27368`: `connections identical`; `.venv/bin/python
+  tools/sameconn.py 4fc27368`: `connections identical`.
+
+Round 11: no findings that change a connection.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
@@ -2069,6 +2118,9 @@ uncertain items (was 1,242). Full extraction 2,546 nets, 4,931 transistors, 0 er
 `tools/unsure.py --equations`: 1,005 of 1,464 firm, as before (`rcs_w2` = NOT `rcs_c1` and `rcs_in2` = NOR(`rcs_e4`,
 `rcs_w2`) were firm and stay so). `tools/unsure.py` now lists `rcs_thin_w` as two pieces joined only through an
 uncertain item (Ambiguity 2).
+Review round 11 (full): no finding that changes a connection; two outlines corrected at `rcs_in2`'s load (the
+plate's top edge, the bottom of the box and tail; `tools/sameconn.py 4fc27368`: connections identical, package alone
+and every trace file).
 
 ### Piece `w2l`: `rcs_w2`'s tie is a box on the plate's bottom edge, east of thin W (traced; same nets)
 
@@ -2147,8 +2199,8 @@ standard ties do:
   VCC box, contact (2805,5212), one ring.
 
 Not seen: poly through the box's east outline under W's edge line (run 6, as at every standard tie). As drawn in its
-connections; redrawn, same nets: the tail (`D 2690,5214:2706,5260`), the tab (`P 2688,5244:2726,5258`), the strip
-under the plate (`D 2706,5191:2782,5219`). `rcs_in2` = NOR(`rcs_e4`, `rcs_w2`) as before (firm); the load is 28/53.
+connections; redrawn, same nets: the tail (`D 2690,5214:2706,5263`), the tab (`P 2688,5244:2726,5258`), the strip
+under the plate (`D 2706,5191:2782,5219`), and after review round 11 the plate from y 5172 and the box to y 5266. `rcs_in2` = NOR(`rcs_e4`, `rcs_w2`) as before (firm); the load is 28/53.
 
 ### Piece `wl`: thin metal W's lower piece, y 4950-5640 (R41)
 
@@ -2196,7 +2248,8 @@ the join.
 1. **`rcs_w2`'s tie**: poly through the 9 px of dark between the plate's lower band and the box's centre is not seen
    (run 6, Ambiguity 1; run 8, Ambiguity 1), and the tongue is read from the clean shot and from the edge line being
    half-dark in the two metal shots and the chip-2 stripped shot. Drawn firm. If the box were not the plate's, the
-   load would have no tie: field lies south and east of the box, and under W there is no other box.
+   load would have no tie: field lies south and east of the box, and under W there is no other box. Review round 11
+   could not see it either: in chip 1's first stripped shot the box's west outline is as heavy as its other sides.
 2. **Thin metal W over `rcs_in2`'s tie box** (`?M` y 5231-5276; the question of AMB-032 and AMB-033, and of run 8's
    Ambiguity 3): one metal passing over is believed, not seen. What rests on it: that the part of W south of
    y 5276 is the same net as the part north of it. No gate or contact of this file is on either part yet.
