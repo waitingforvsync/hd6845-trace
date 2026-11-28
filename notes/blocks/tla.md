@@ -906,6 +906,48 @@ test, the length of the `?M`, the metal's place and width; and anything undrawn 
 
 Round 11: no findings that change a connection.
 
+### Round 12 (full review of run 10's piece), 2026-11-28
+
+A fresh reviewer agent (Claude Fable 5.2), on commit 8a4b173e, briefed with the piece `wm` (thin metal W, y 3527-4950;
+the units under it are `tl1`'s and were not under review) and told to suspect: a contact of W that the trace does not
+draw (the two `tl1_ub` tie boxes at (2684-2697, 4620-4650) and 608 px north: a pad, a ring, a hole, a widening, or the
+box beside W in the open; the boxes at (2696,3690), (2696,3900), (2696,4508); the buried-contact boxes at (2700,3754),
+(2700,4362); the gate rows' east ends at (2692,4935) and (2692,4852)); a cut or an end hidden in a dark stretch
+(open colours in the clean shot under W's track, poly orange or plain ground across W's width; y 4605-4649,
+y 4003-4042, y 4905-4950 with chip 1's orange at y 4926-4941); a firm stretch that should be uncertain or the reverse
+(y 3944-3985, y 4552-4593, y 4096-4122, y 4700-4734); a side arm, or a second metal on the same track; the two joins
+at y 3527 and y 4950. Ten images (`cache/scratch/tla/review-12/`: `col0.png`-`col2.png`, `ubm.png` (2 px maps of all
+four shots), `box3690.png`, `wcontact.png`, `row4852.png`, `row4935.png`, `z3985.png`, `z4335.png`); the rest by a
+scan of both metal shots (red over 172, green over 128, 3x3 means), `tools/tl3_thin.py 2686 2708 3500 4980 --thr 176
+--min 8`, `tools/px.py`, `tools/textmap.py`, `tools/unsure.py`, `tools/sameconn.py 46f86677`.
+
+- **No findings**: nothing that changes a connection, and no geometry corrections.
+- Checked and found as drawn. The connection change (`tools/sameconn.py 46f86677`: only `rcs_thin_w` and
+  `rcs_u3288_n` becoming one net; `tools/unsure.py` lists it as joined only through uncertain items; the label
+  (2696,3600) is on a firm stretch). The ten `?M` extents and the sixteen bars of 8-13 px (`tools/tl3_thin.py`
+  reproduces them). No pad, widening or side arm: no bright run of 16 px or more on W's track in either metal shot;
+  flank patches that pass the test do so in chip 2 only and are bare diffusion or poly (176-179/131-140; chip 1
+  139-166). The `tl1_ub` tie boxes: no contact; neither metal shot is metal-bright anywhere in the box (chip 2 at most
+  164/130/88, chip 1 125/103 with red equal to green); the clean shot's green patch (x 2684-2690, y 4631-4636) lies on
+  the falling edge above the box's bottom outline (red drops from 164 to 80), where W's real contact hole at
+  (2741,3026-3036) is a 12 px plateau at 173-189/175-199/104-116; under W's track (x 2696-2709, y 4622-4640) the clean
+  shot stays protected, so there is no 40 px cut. The box (2696,3690): centre metal-bright in both chips (200-215,
+  194-244) with the clean shot tan under it (206/177/129), the only green a 4 px band at the bottom edge. The boxes
+  (2696,3900), (2696,4508), (2700,3754), (2700,4362): no hole, only edge lines. The node box (2693,4688) and its copy
+  (2693,4080): W full-bright with no ring, the green an edge band. The row ends (2692,4852) and (2692,4935): 17-19 px
+  tall, salmon in the clean shot, no hole, no pad; at y 4852 the west sliver is metal in both chips (firm holds), at
+  y 4942 chip 2 is poly-orange (156/114/57), so `?M` is right there. The firm stretches in doubt: y 4096-4122 and
+  y 4700-4734 have a metal-yellow west sliver at x 2690-2694 in at least one chip with pink beneath; y 4552-4593 and
+  y 3944-3985 have metal in chip 1 (184-188/162-177) at x 2700-2704 with an unbroken pink strip. The joins at y 3527
+  and y 4950: the same track within 2-3 px on both sides.
+- An observation, nothing to change: **y 4295-4318 is marginal** (chip 2 dark for 22 px, chip 1 dim, 144-183): firm
+  by the rule (two bars of 8 and 10 px in both shots). Recorded as run 10's Ambiguity 5.
+- Could not check: W's continuity across the ten `?M` stretches (no shot shows metal there); a cut of under about
+  20 px hidden inside the clean shot's margins, notably at y 4931-4948 and at the two `tl1_ub` boxes; pits in the
+  chip-2 stripped shot at the boxes (not resolvable).
+
+Round 12: no findings.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
@@ -2296,6 +2338,7 @@ stripped shot under W), `mat.py` (as before), `under.py X0 Y0 X1 Y1` (every pack
 items, ten of them `?M`: 1,253 uncertain items (was 1,243). Full extraction 2,545 nets (one fewer), 4,931 transistors,
 0 errors, 0 warnings; `tools/unsure.py --equations`: 1,005 of 1,464 firm, as before; `tools/unsure.py`: 119 nets joined
 only through uncertain items (was 120: `rcs_u3288_n` and `rcs_thin_w` were two entries and are one, in four pieces).
+Review round 12 (full): no findings.
 
 ### Piece `wm`: what the whole stretch shows
 
@@ -2409,6 +2452,9 @@ None new. The port of run 9 changes its direction and note, in `ports.d/tla.txt`
 3. **Chip 1's orange on W's centre line at y 4929-4935** (above): not explained. If W were cut there, the gap would be
    about 20 px, which the clean shot's margins would hide; chip 2 has metal colour on W's west half at those rows.
 4. The copy's `?M` y 4129-4175 follows the master's extent, not the rule's letter (its first bar is 13 px).
+5. **W at y 4295-4318** (review round 12): chip 2's metal shot is dark for 22 px and chip 1's dim (144-183) over the
+   edges at `tl1`'s `?B` (2706-2754, 4287-4323); `tools/tl3_thin.py` has two bars of 8 and 10 px there in both shots,
+   so it is drawn firm by the rule. If the rule were chip 2 alone it would be an eleventh `?M`.
 
 ### Not done after run 10
 
