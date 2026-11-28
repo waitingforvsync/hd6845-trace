@@ -484,7 +484,8 @@ D 2903,3528:2936,3566
 # the west end of the inverter's node strip. Plate A and the pad below it are one poly, tied
 # to the column by a buried contact (so the load gate is the node) and contacted by the strap.
 D 2785,3400:2842,3470
-C 2805,3440 s=24x30
+C 2794,3413 s=20x20                   # two contacts on this VCC box, not one (review round 10: green holes in the clean shot at (2793-2796, 3410-3416)
+C 2801,3446 s=20x20                   # and (2799-2802, 3440-3446), pits in the chip-2 stripped shot, rings in both metal shots; one C 2805,3440 before)
 D 2836,3433:2946,3461                 # the strip under plate A (review round 9: its edge lines are y 3431-3434 and y 3461-3464 at x 2837, 2862 and 2900, px.py col 2862 3404 3472 3 all; drawn y 3422-3446 before, 13 px north)
 D 2900,3420:2940,3500
 P 2845,3415:2895,3502

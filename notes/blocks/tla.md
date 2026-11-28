@@ -791,6 +791,56 @@ x 2900-2903, the box against the column above it, the box's east side against th
 
 Round 9: no findings that change a connection.
 
+**Round 10 (full review), 2026-11-28, run 8's three pieces (`tu`, `inv`, `sel`) and thin metal W, y 3020-3540.** One
+fresh reviewer (Claude Fable 5.2), commit before the round b815f896, images in `cache/scratch/tla/review-10/` (12
+used). Told to suspect: for `tu`, whether the box under thin W is a buried contact or a contact of W (its bright
+centre), whether the node's strip opens into it from the south and the band's west end reaches its top edge, a
+poly running on west through the gap or south to the gate row, W's corner as a T; for `inv`, whether the box
+below the plate's lower band is the plate's (10-12 px of dark between), whether the tail opens east into it (the
+chip-2 stripped shot's line at x 2709-2712), anything else owning or leaving the box, the tail's width and end; for
+`sel`, the weak line at x 2731-2734 inside the box, the bands of the selector's diffusion in the gap between R1 and
+thin W, gate 2's and gate 3's row ends against the bulge, a gate row running on east of W; on W, the four `?M`
+stretches, the stretch left firm at y 3243-3279, any pad, widening or hole. It looked at 4-8x in four shots and
+measured with `tools/px.py`, `tools/textmap.py`, `tools/tl3_thin.py`, `tools/opendiff.py`, `tools/sameconn.py`.
+
+- Finding 1, **geometry only**: the VCC box under R2 beside the selector's load (`D 2785,3400:2842,3470`, a line
+  from an earlier run) has two contacts, at about (2793,3412) and (2802,3452), where the file had one
+  (`C 2805,3440 s=24x30`). **Confirmed** (`tools/textmap.py 2778 3392 2832 3474 3 --acid`: green holes in the clean
+  shot at (2793-2796, 3410-3416) and (2799-2802, 3440-3446); `tools/px.py pt 2794,3413 2800,3443 2794,3428 all
+  --r 2`: clean 168/175/118 and 126/134/102 against the box's tan 200/177/133; `px.py col 2795 3396 3466 3
+  metal,metal1,acid`: pits in the chip-2 stripped shot at y 3411-3417 and y 3447-3450, a ring round each in both
+  metal shots). Fixed: `C 2794,3413 s=20x20` and `C 2801,3446 s=20x20`. Same box, same rail, same net (R29's second
+  point, "one contact where there are three", is this kind of finding; the master list calls it geometry).
+- Finding 2, **geometry only**: the top unit's node strip under thin W is tan only at y 3078-3086; at y 3088-3094
+  both stripped shots read neutral (clean 147-151/143-147/100-104, chip-2 stripped red minus green -13 to +10); it
+  stays joined to the strip east of W (clean 137-166 at x 2706-2712, y 3086-3090, no line). **Confirmed as an
+  observation, and not decidable as an edge**: it is run 8's Ambiguity 4 (this run's own matrices read the same),
+  and chip 2's metal shot has no edge line at y 3090 in the gap west of W. Not redrawn (`D 2650,3080:2745,3097`
+  covers both readings; the strip's existence is not in doubt, so no `?`); stays in the Ambiguities.
+- Checked and found correct. `tu`: the box is not W's contact (centre 196/158/128 down to 174/169/134, never
+  green, where the contact (2738,3027) reads to -22; W keeps x 2691-2703); it opens south (136-154 under W at
+  y 3073-3076 against 61-85 for its top outline); the band continuous from pad to box (clean shot salmon
+  x 2691-2754, chip-2 stripped red at y 3045-3054); no poly in the gap x 2664-2679 (plain, blue 73-92) or south
+  under W; W's corner is a corner; no poly leaves the pad east; R2 ends at y 3018 over field and the VCC box and
+  its contact are real. `inv`: the tongue in the clean shot (146-199 at x 2709-2718, y 3259-3267, against 60-93 at
+  y 3241); the dark between band and box red-brown, not green; field south, east and on to the selector's box
+  (chip-2 stripped red minus green -17 to +5, y 3286-3328); the tail ends at y 3273 without a hole; chip 1 shows W
+  at x 2701 (150-196) through y 3236-3268; the inverter's gate row ends at x 2670 with bare ground before W. `sel`:
+  the tail runs into the box with no line across (column x 2723); gate 1's end separated from the frame by green
+  field (x 2710-2714, y 3329-3337); no gate crosses the tail or the bulge; gates 1/2 and 3/4 not linked under W
+  (pink); no edge line crosses any gate row in the gap, and every band of the gap reads red over green by 15-52 in
+  the chip-2 stripped shot; field south of the plate. W: `tools/tl3_thin.py` gives the four `?M` stretches; no pad,
+  widening, hole or branch from y 3026 to y 3540; `tools/opendiff.py` lists nothing undrawn.
+- Could not check: poly through the dark between each plate and its box's centre (10-12 px, in no shot: run 8,
+  Ambiguity 1); W's continuity at the four `?M` stretches (Ambiguity 3); the inverter's tongue in chip 2 (half-dark
+  in the metal shot, W's ghost line in the stripped one: it rests on the clean shot); field between gate 1's end
+  and the selector's frame at y 3339-3343 (4 px); the weak line at x 2731-2734 in the selector's box (seen, cannot
+  be classed: Ambiguity 2).
+- After the fix: `tools/t.sh tla sameconn.py b815f896`: `connections identical`; `.venv/bin/python
+  tools/sameconn.py b815f896`: `connections identical`.
+
+Round 10: no findings that change a connection.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
@@ -1800,7 +1850,9 @@ thin W; and thin metal W from its contact (2738,3027) to y 3540. Scratch: `cache
 
 **Result.** No connection changed (`tools/sameconn.py d88f8505`: connections identical, package alone and every
 trace file). Two ties lost their `?` (five uncertain items fewer), four stretches of thin W are `?M` (four more):
-1,242 uncertain items (was 1,243). Full extraction 2,546 nets, 4,931 transistors, 0 errors, 0 warnings;
+1,242 uncertain items (was 1,243). Review round 10 (full): no finding that changes a connection; one fix, geometry only
+(the VCC box beside the selector's load has two contacts, not one; `tools/sameconn.py b815f896`: connections
+identical, package alone and every trace file). Full extraction 2,546 nets, 4,931 transistors, 0 errors, 0 warnings;
 `tools/unsure.py --equations`: **1,005 of 1,464 firm (was 1,003): `rcs_u3288_n` = NOT `rcs_u3288` and `tla_w3505` =
 NOT `rcs_thin_e` are firm**; `tla_w3417`'s equation was firm and stays so. `tools/unsure.py` lists `rcs_u3288_n` as
 two pieces joined only through uncertain items (the inverter's node, and thin W south of y 3527).
@@ -1967,7 +2019,11 @@ stopped in 2026-11-17, not a port: Not done.)
    the top unit's tie box (y 3051-3106); the three places along the selector are weaker cases (above). What rests
    on it: that whatever W reaches south of y 3540 is driven by `rcs_u3288_n`. Nothing more in these photos would
    settle the first.
-4. The node's strip of the top unit under W: 11 or 17 px tall (above). Geometry.
+4. The node's strip of the top unit under W: 11 or 17 px tall (above). Geometry. Review round 10 read the same
+   (tan at y 3078-3086 only, joined to the strip east of W); not redrawn.
+5. The 4 px between the end of the selector's gate 1 (`rcs_thin_e`) and the frame of the selector's box at
+   y 3339-3343, x 2708-2714: the reviewer saw green field at y 3329-3337 and could not check the last 4 px. Read
+   as no join (a line at x 2712-2718 lies between; a join would tie the select line to the selector's output).
 
 ### Not done after run 8
 
