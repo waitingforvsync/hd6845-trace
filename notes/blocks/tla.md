@@ -87,7 +87,7 @@ R38, R29), and found as drawn.** Each of the sixteen rows that this file draws u
 A-G is poly in every gap it crosses and ends on its pad; so are the rows of the west bus and of the middle cluster's
 bus. Every bus piece ends on pads with contacts where this file has them, with no side arm and no contact that is not
 drawn (the four on the middle cluster's tracks that this file lacks are `tl3`'s). The link between bus line B's bottom
-pad and bus line D's top pad (`clk_tl`) is one plate 48 px tall, not a row; bus line G lies 6 px east of where it was
+pad and bus line D's top pad (`clk_tl`) is one plate about 46 px tall, not a row; bus line G lies 6 px east of where it was
 drawn; the row y 5318-5338 was drawn 6 px high. No connection changed. See "Run 11" at the end.
 
 ```
