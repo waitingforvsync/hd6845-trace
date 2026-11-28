@@ -947,11 +947,11 @@ B 2908,4629:2932,4655
 # (3240,5587); from that pad a poly leaves WEST along y 5576-5598 (seen to x 3175): towards
 # the small cluster below this one (y 5450-6300). Every contact on the net so far is a gate
 # (units at y 3765, 4160, 4410; the band at y 4546 is NOT on it, see band 1): its driver is down there.
-# Re-read 2026-11-28 (run 11, R32(a)): the link is not a row 23 px tall but ONE PLATE with the two pads, x 3141-3254,
-# y 4514-4562 (chip 2's metal shot: one outline, top edge line y 4512-4516 from x 3144 to x 3252, bottom y 4560; the
+# Re-read 2026-11-28 (run 11, R32(a)): the link is not a row 23 px tall but ONE PLATE with the two pads, x 3149-3254,
+# y 4516-4562 (chip 2's metal shot: one outline, top edge line y 4512-4516 from x 3144 to x 3252, bottom y 4560; the
 # clean shot salmon under B and C, dark red-brown in the open east of C); field at x 3128-3136 between it and the foot
 # of tl2's poly under bus line A (plain 138-161 at x 3132, every row). D's contact is at (3239,4548) (was 3228).
-P 3141,4514:3254,4562
+P 3149,4516:3254,4562                 # west edge x 3149 above the pad (review round 13: the clean shot is pink, field under B, at x 3141-3147, y 4504-4528, salmon from x 3150; chip 2's line at x 3141-3144 is B's own edge)
 P 3218,4530:3258,4568
 C 3239,4548
 M 3239,4534 y5600 w=20

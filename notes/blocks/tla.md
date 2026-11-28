@@ -956,6 +956,54 @@ scan of both metal shots (red over 172, green over 128, 3x3 means), `tools/tl3_t
 
 Round 12: no findings.
 
+### Round 13 (full review of run 11's piece), 2026-11-28
+
+A fresh reviewer agent (Claude Fable 5.2), on commit 188a92b0, briefed with the piece `rp` (the sixteen rows onto the
+pads of bus lines A-G, the plate between B's and D's pads, the bus pieces' ends and contacts, G's centre line, the row
+y 5318-5338; `trace/tl2.txt` named as the neighbour, not under review) and told to suspect: a row that stops in its
+last gap or two polys end to end in a gap (the clean shot's dark bar in the gap between A and B across the rows
+y 3320-3340, 3452-3470, 4929-4947, 5147-5167); the row y 4929-4947 in the gap between E and F (dark in chip 1); the
+plate (one poly with both pads? anything else reaching it under C or from the west? the field at x 3128-3136); the pads
+of C at (3192,3892) and (3197,3958); the rows y 3882-3902 and y 3930-3950 in the open west of B; a contact on a bus
+piece that the trace lacks, or the reverse; the facing ends of two pieces of one line (A at y 3128/3166, C at
+y 3302/3446 and y 3906/3944). Eighteen images (`cache/scratch/tla/review-13/`: among them `plate_a.png`, `plate_b.png`
+at 5x, `ab_gap_1.png`, `ab_gap_2.png` at 4.6x, `in1_efg.png` at 4.7x in four shots, `c3892_e3852.png` at 3.6x in four
+shots, `rows_west.png` at 5.2x, five overviews at 2x with `tla`, `tl2` and `bw` outlined); the rest by four-shot class
+strings along each row, `tools/textmap.py 3093 4492 3270 4580 3 --acid`, `tools/px.py`, `tools/tl5_tracks.py v` on all
+seven lines, `tools/sameconn.py 26c1e5ec`.
+
+- **One finding, geometry only: the plate's north-west corner.** The trace drew poly at x 3141-3150, y 4514-4530; the
+  clean shot is pink there (field under B) and the plate starts at x about 3150 down to y about 4531; chip 2's dark
+  line at x 3141-3144 is B's own edge at every height. **Confirmed** (`mat.py acid1b r` and `g` over x 3138-3165,
+  y 4504-4540: at x 3141-3147 red 174-200 with green 97-127 from y 4504 to y 4528, the pink of field under a metal;
+  salmon, green 136-172, from x 3150 at y 4520 and from x 3147 at y 4532). Redrawn `P 3149,4516:3254,4562`: the field
+  between the plate and the foot of `tl2`'s poly is wider than the notes of run 11 say, not narrower. It changes no
+  connection: `tools/t.sh tla sameconn.py 188a92b0`: `connections identical`; `.venv/bin/python tools/sameconn.py
+  188a92b0`: `connections identical`.
+- Checked and found as drawn. The plate: one outline holding both pads, a contact at each, none to C; pink under C
+  north and south of it; the field at x 3128-3136 (chip 2 126-145/118-126/72-78 and chip 1 122-132/103-126/59-74 at
+  x 3130-3134, against 154-162/125-130/54-62 and 110-124/73/30 on the rows y 4154 and y 4981 in the same gap; the
+  clean shot green). All sixteen rows: poly in both metal shots in every gap, salmon under every metal, field east of
+  every pad. The dark bars of the clean shot in the gap between A and B (also on the row y 3278-3298): chip 2 has each
+  row's two edge lines straight through with no end caps. The row y 4929-4947 between E and F: continuous in chip 2,
+  dark in chip 1, the ground plain above and below. The pads (3192,3892) and (3197,3958): separate; the rows west of B:
+  two rows, one poly each. Pads that sit close to other nets are apart from them: E (3283,5152) from `bw`'s column
+  under F, C (3192,5237) from `bw`'s pad, D (3240,5587) from `bw`'s metal corner, C (3192,3288) from the row
+  y 3320-3340, B (3150,4719) from the loop's arm. The bus pieces: ends, contacts and gaps as claimed; every dark bar
+  inside a piece is a drawn row or a ring; the clean shot's lows at (3108,4249) and (3152,4251) are a row's edge
+  without a ring; no metal arm in any gap except `bw`'s and `tl2`'s; no undrawn poly lengthwise under any line. G is
+  centred on x 3369. The row y 5318-5338: edge lines at y 5316 and y 5338-5340 at twelve places, continuous to the pad
+  (2565,5329), no break at the rail's edge x 3008; the arm y 5320-5338. Nothing undrawn in x 3085-3405, y 2940-5645.
+- Not checked, by the reviewer's own account: the chip-2 stripped shot is of no use between the bus metals (ghost
+  fringes), so the gaps rest on the two metal shots and the clean shot, and the row y 4929-4947 between E and F on
+  chip 2's metal shot alone; most contacts were seen at 2x and by the text scan (E's and G's top contacts at 4.4x in
+  two shots); the ten direct rows and the four through rows at 2x only; the long row between x 2720 and x 3000 by text
+  only. **Not reviewed, outside the brief: the west bus, the middle cluster's rows and tracks, `clk_tl`'s thin metal,
+  and R29's three points** (run 11 found each as drawn and changed nothing there but the contact (2412,2986), the pad
+  (2565,5329) and its arm).
+
+Round 13: no findings that change a connection.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
@@ -2494,7 +2542,8 @@ through a pad, 66 px either side, metal test in both chips), `mat.py`, `under.py
 
 **Result.** No connection changed (`tools/t.sh tla sameconn.py 26c1e5ec` and `.venv/bin/python tools/sameconn.py
 26c1e5ec`: `connections identical`). Outlines corrected at five places (below). Full extraction 2,545 nets, 4,931
-transistors, 0 errors, 0 warnings, as before; no uncertain item added or removed.
+transistors, 0 errors, 0 warnings, as before; no uncertain item added or removed. Review round 13 (full, of the first bus
+field): one finding, geometry only (the plate's north-west corner), fixed.
 
 ### The measure, and its controls
 
@@ -2553,8 +2602,9 @@ y 4500-4576). `rp.py` found no top edge line at y 4535. Chip 2's metal shot has 
 y 4512-4516 from x 3144 to x 3252 (33-109), a bottom one at y 4560, the west edge at x 3138-3144 and the east at
 x 3252-3258, with the two pads' rings inside it. The clean shot is salmon over it under B and C (183-236) and dark
 red-brown where it is in the open east of C (x 3222-3252, y 4512-4524: 77-141; D's metal starts at the pad). So the
-two pads and the link are one plate, x 3141-3254, y 4514-4562. Under C north of it (y 4500-4508) and south of it the
-clean shot is pink: nothing arrives. West of it x 3132 is plain ground at every row (138-161) between the plate's edge
+two pads and the link are one plate, x 3149-3254, y 4516-4562 (the west edge by review round 13: under B the clean
+shot is pink at x 3141-3147 above the pad, and chip 2's line at x 3138-3144 is B's own edge there). Under C north of it (y 4500-4508) and south of it the
+clean shot is pink: nothing arrives. West of it x 3132 is plain ground at every row (138-161) between the pad's edge
 and the edge of the foot of `tl2`'s poly under bus line A: the field `tl2` found (its run 3), which keeps band 1 off
 `clk_tl`. D's contact is at (3239,4548): bright centre x 3234-3246, hole x 3232-3244 (was drawn at (3228,4548)).
 
