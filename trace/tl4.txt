@@ -592,12 +592,17 @@ P 4672,3231:4708,3263
 C 4690,3247
 M 4693,3237 y3716 w=28
 N M 4693,3320 tl4_w3245
-# the plate's tie: its lower band's west end hooks down onto a heavy box (4838-4872, 3330-3360),
-# and a narrow strip leads there from the patch
-?D 4820,3310:4836,3352
-?D 4820,3338:4862,3356
-?P 4838,3320:4870,3358
-?B 4834,3334:4866,3360
+# the plate's tie (run 17, piece `sa`: read at its own place, firm; the build of the two inverters' ties and of
+# tl1's inverter tie B 2712,4291:2748,4318, which is this one 2125 px west and 958 px south with its tail under
+# thin metal W): a tail of the patch south (plain x 4822-4832, edge lines x 4818-4820 and x 4836-4840, bottom
+# y 3354-3358; diffusion by its colour in both metal shots), a box hanging under the west part of the plate's
+# lower band (one band y 3331-3342, centre x 4850-4858, y 3344-3352, east line x 4864-4868), and a tongue of the
+# tail east into it on the rows y 3342-3352, where the tail's east edge line is absent (two weak lines 8 px
+# apart with a rise between, as at `ta`). Not seen: poly through the band between the plate's band and the centre.
+D 4821,3310:4835,3355                 # the tail
+D 4829,3342:4860,3354                 # its tongue east into the box
+P 4847,3324:4862,3353                 # the plate's lower band down into the box
+B 4835,3331:4868,3359
 # bottom of the metal: pad with a contact (4690,3703), row y 3681-3700 east across the lower stack
 P 4678,3684:4712,3716
 C 4690,3703
@@ -632,10 +637,16 @@ P 4848,3378:4900,3463
 C 4863,3390
 M 4866,3380 y3628 w=30
 N M 4866,3480 tl4_w3390
-# the plate's tie: small boxes north of the band, west of the plate
-?D 4805,3396:4822,3427
-?P 4803,3384:4850,3406
-?B 4801,3388:4826,3410
+# the plate's tie (run 17, piece `sb`: read at its own place, firm; the build of tla's tie of rcs_n4200's load,
+# B 2900,4168:2940,4197, mirrored in x: x_t = 7737 - x, y_t = y + 782, where the thin metal x 2914 lies over it):
+# an arm of the plate west (orange x 4830-4844, y 3394-3408, running into the plate without an outline) into a
+# box (top band y 3388-3396, centre x 4806-4814, y 3399-3407, east line x 4820-4824, the arm's side), and a neck
+# of the node's band north into it (x 4804-4816): the band's top edge line, heavy west of x 4800 and east of
+# x 4822, is weak over x 4805-4817, and between it and the box's south band (y 3410-3414) lies a light patch
+# (y 3416-3420). Not seen: poly through the east line; the diffusion itself through the south band.
+D 4804,3397:4817,3427                 # the neck, from the band up under the centre
+P 4804,3395:4852,3408                 # the plate's arm west into the box
+B 4800,3388:4826,3415
 # bottom of the metal x 4866: pad with a contact (4863,3612); row y 3587-3610 west = gate across
 # the lower node's east column
 P 4846,3592:4890,3630
@@ -653,9 +664,15 @@ C 4930,3578 s=24x110
 P 4847,3497:4900,3568
 D 4820,3605:4842,3730
 D 4788,3707:4842,3730
-# the plate's tie
-?P 4803,3510:4824,3545
-?B 4801,3518:4826,3547
+# the plate's tie (run 17, piece `sc`: read at its own place, firm; the build of tl1_ub's tie, `lb` 664 px
+# south): the foot of the vertical poly (orange x 4802-4826 to y 3512) on south into a box in the north-west
+# corner of the node's patch (one band y 3514-3526, centre x 4804-4816, y 3528-3538). The node's diffusion lies
+# against the box on two sides: the patch east of it (x 4830-4840, beyond one band x 4818-4828 of a single
+# outline's width) and the bar south of it (from y 3556, x 4798-4834, beyond the ring's south line, sliver and
+# second line); the box's west line runs on south into the bar's top edge, and the patch's top edge is in line
+# with the box's top band. Not seen: poly through the band between the foot and the centre.
+P 4802,3510:4818,3540                 # the foot on south into the box
+B 4797,3516:4828,3545
 # under RA: a bar west from the patch (y 3557-3582), a strip south (x 4740-4762), widening west
 # above the enable row to the west column (x 4687-4722); below the row the node d3, then the
 # row of tl4_w3245, then the VSS box (contact (4750,3725))
