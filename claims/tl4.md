@@ -10,4 +10,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 4250-4967 x 2500-6350 |
 | What | tl4 run 13: the strip's uncertain load ties (AMB-026) and AMB-034's items read at their own places |
 | Branch | tl4 |
-| Status | tracing (part merged f1f093f at 2026-11-29 15:12 +0000) |
+| Status | tracing (part merged 43fc91c at 2026-11-29 15:57 +0000) |
