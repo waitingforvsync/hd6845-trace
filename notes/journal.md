@@ -634,7 +634,7 @@ discoveries reveal the nature of e4". Full extraction at the end: see the ship l
 - `in1` = NOR(`rcs_mu`, `rcs_mv`) is made in the middle cluster (x 3450-4110), a twin of the
   first; `rcs_mu` is an inverter there.
 - The step condition does not only go to the step gate. `rcs_cond` = NOT e4 AND NOT(e3 AND
-  a2) is sampled by a pass transistor into a dynamic latch (`rcs_cond_lat`) and gated into
+  a2) is sampled by a pass transistor into a dynamic latch (`rcs_cond_inv`) and gated into
   an AND-OR-INVERT (`rcs_n4200`) by a strobe, `clk_tl` (one junction of this is
   AMB-009).
 - That strobe was followed to its far end: 4,500 px, out of the cluster's foot and south
@@ -1545,7 +1545,7 @@ open join (`ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, continuing d
   `tl2` done as far as its strip goes. `lc1` partial (24 transistors, Fable only): `lc_step` = NOT
   `lc1_w7040`, the output of a latch whose lower half lies in `lc2`.
 - **What changed in the step logic.** AMB-009 resolved the other way: `rcs_cond` =
-  NOR(`rcs_cond_n`, `tl3_w3982`), and `rcs_cond_lat` is an inverter's output (AMB-031), not a latch
+  NOR(`rcs_cond_n`, `tl3_w3982`), and `rcs_cond_inv` is an inverter's output (AMB-031), not a latch
   node. `rcs_in1` = NOT `rcs_mv` (`tla`'s column ran through field, split by `tl3`); R9's match is an
   input of `rcs_mn3852` and reaches the step request through `tl3_e3550` and `rcs_e4` (marked,
   AMB-032). `tl1_w3594` = `rst_ck` (marked, AMB-033): `tl1`'s two latches and `tl3`'s latches B and C
@@ -1561,7 +1561,7 @@ open join (`ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, continuing d
 - **Traps 26-31** in the tracing guide: a bright centre without the hole; thin metals over boxes;
   the rail/thin-metal gap; wires under rails; where the follower ends; half a cell at a package
   boundary.
-- **Ambiguities.** AMB-009 resolved; AMB-013, 026 and 029 updated. New: AMB-031 (`rcs_cond_lat` through
+- **Ambiguities.** AMB-009 resolved; AMB-013, 026 and 029 updated. New: AMB-031 (`rcs_cond_inv` through
   a load tie), AMB-032 and AMB-033 (the middle cluster's two thin metals), AMB-034 (`tl4`'s ring-like
   marks), AMB-035 (`tc2_o5175` to `tl3`'s gates through `r9m`'s stub).
 - **Other blocks' notes.** Corrections appended to `tla`, `tl1`, `tl2`, `tl4`, `tl5`, `r9m` and `ur`.
@@ -1688,7 +1688,7 @@ nets, 4,282 transistors, 0 errors, 0 warnings. No active claims.
   - The renames left about 45 tautologies in the prose ("X = X") across notes, journal, trace
     comments and floor-plan labels. They were reworded by script and by hand. Older journal entries
     were reworded where the former-names check required it.
-- **Left on purpose**: the joins through `?M` (AMB-032, AMB-033), `rcs_cond_lat` (AMB-031), and
+- **Left on purpose**: the joins through `?M` (AMB-032, AMB-033), `rcs_cond_inv` (AMB-031), and
   placeholder-to-placeholder aliases (listed in the `rename` row).
 - **`operation.md`**: header (2,379 nets, 4,282 transistors), 839 of 1,261 equations firm, ranges
   AMB-001 to AMB-037 and R1-R45. The `rst_ck`, `rcs_x1` and reset passages were reworded after the
@@ -2635,7 +2635,7 @@ tracer proposed all six onto `db_b#`: only c2's join is free of an uncertain ite
 `cdp3_bl_c1`, `cdp3_bl_c0` (not followed north); `bc1_g6_in` / `eof_w17040` and `bc1_ld_a` / `cdp4_ld`
 (through uncertain stretches); the template pin names; the `eof_w#` terms of DISPTMG's NOR and the
 light pen flag `bl0_w17610` with its clears (function not established). Glossary: the rows of
-`ck_out` (rewritten: the whole route of the clock to the latches), `tl3_e3000`, `cdp1_lw1` at
+`ck_out` (rewritten: the whole route of the clock to the latches), `tl3_w3373`, `cdp1_lw1` at
 `tc2`'s latch (the row that was the gate line's), `bl0_w#`, `cdp3_w#`, `cdp3_bl_c#` and the two
 rows of the R12/R13 read selects. About sixty sentences that the renames made circular or false
 ("the driver is not found") were reworded; nine and twenty-nine of them rebuilt from the committed
@@ -3781,7 +3781,7 @@ W's nineteen, less the `?D`/`?P`/`?B` items made firm). Main as it stands (738f4
 uncertain items, 1,192 uncertain items. Spot checks of the overlays (`cache/scratch/refresh/hR-2026112*-tla*.png`; the
 drawn shapes lie on the features): run 5's `?P` foot of the gate `rcs_iso2958` onto the tie box of `rcs_b1`'s plate arm
 (`tla5-iso`), run 13's end pad of thin W (2697,6413) with its poly row east and rail R2's foot (`tla13-wpad`), run 14's
-box with a poly tab on node N under `rcs_cond_lat`'s metal (`tla14-nbox`).
+box with a poly tab on node N under `rcs_cond_inv`'s metal (`tla14-nbox`).
 
 What they establish (from the tracer's notes; marks as there):
 
@@ -3809,12 +3809,12 @@ What they establish (from the tracer's notes; marks as there):
   pad (3757,6410), so **`sl_l3` = NOT `rcs_u3288`** = `rcs_bd3330` OR NOT `tl4_w3113` (`@alias sl_l3 rcs_u3288_n`;
   AMB-033, and `ur`'s survey reading of the line, R44). Believed, not traced: this restarts the scan line count when the
   row counter steps.
-- **`tla_w3376` = `c4l3_co`** (run 13; firm): the selector's first data input is the 4-bit counter's carry out, so
+- **The wire `tla` called w3376 = `c4l3_co`** (run 13; firm): the selector's first data input is the 4-bit counter's carry out, so
   **`tla_w3417` = NOT((`rcs_thin_e` AND `c4l3_co`) OR (NOT `rcs_thin_e` AND `amr_eq_r3`))**. Believed: if `c4l` is the
   VSW counter, the data sheet's "0 means 16", `rcs_thin_e` saying that R3's high nibble is zero.
 - **Run 14**: the supply metal of the strip y 6350-6560 (rail R2, VCC, ends at y 6461 and is fed from `ur`'s VCC rail
   x 3110; R1 runs on into `ur`'s x 2634 and links east to x 3021), the outlines noted in passing, and an undrawn
-  buried-contact box with a poly tab on node N of `rcs_n4200`'s unit (3046-3084, 4191-4213) under `rcs_cond_lat`'s
+  buried-contact box with a poly tab on node N of `rcs_n4200`'s unit (3046-3084, 4191-4213) under `rcs_cond_inv`'s
   metal, found by review round 16 against the copy 779 px north; it joins nothing.
 
 Nothing in the group reasoned from "`rst_ck` is a reset copy" (R59): `rst_ck` appears only as the net a contact of the
@@ -3843,13 +3843,13 @@ contact on the way), AMB-026 (`tl1_ub`'s boxes lie west of W), AMB-030 (the two 
 pattern), AMB-032 (thin E's ten `?M`) and AMB-033 (thin W's nineteen, on which `sl_l3` = NOT `rcs_u3288` rests: entered
 there as runs 13-14 proposed, not as the new entry run 10 offered) updated; none new. The block's local ambiguities
 (runs 2-14) stay local. Corrections sections in the notes of `tl1` (thin W, the `tl1_ub` boxes, the rails' feet),
-`tl2` (the step formula's cancellation, the oval, the port `tla_w3376`, a geometry remark), `tl3` (stale comments,
+`tl2` (the step formula's cancellation, the oval, the port `c4l3_co`, a geometry remark), `tl3` (stale comments,
 Ambiguity 3, rail gates' sizes) and `ur` (`sl_l3`'s source, `c4l3_co`, the chain column's strips, geometry). Floor plan:
 `floorplan.d/tla.txt`'s new lines (thin W, the row to `sl_l3`, `c4l3_co`'s route, the supply links) replace no coarse
 block of `floorplan.txt` (none overlaps x 2440-5060, y 2940-6620); nothing trimmed. Ports (`tools/ports.py --prefix tla`,
-on main as it stands): 8 meetings (the three supply ports at y 6350 with `tl1`'s and `tl2`'s at 0 px, `tla_w3376` with
+on main as it stands): 8 meetings (the three supply ports at y 6350 with `tl1`'s and `tl2`'s at 0 px, `c4l3_co` with
 `tl2`'s, `rcs_thin_e` with `tl2`'s; listed and not joins: `rcs_mn3852`'s top against `ck_out`'s row port of `tl3` and
-`tl4`, 36 px, and `vcc` / `tla_w3376` against their neighbours, 37-39 px), 19 without a partner (the four supply ports
+`tl4`, 36 px, and `vcc` / `c4l3_co` against their neighbours, 37-39 px), 19 without a partner (the four supply ports
 and `sl_l3` / `c4l3_co` at `ur`, which has no ports file; the rows from `tl2`, whose file has no line for them).
 
 **Not applied, for the owner**: (1) edits to other packages' files, written into their rows: `trace/tl2.txt`
@@ -3859,7 +3859,7 @@ lines for the four rows at x 3395-3400; `trace/tl3.txt`'s two comments naming `t
 tool proposal: an option of `tools/opendiff.py` that drops the clean shot's green test (run 12); and a question for the
 tools, not tested (run 5): whether a join made by `@alias` across a `?` with the alias's label on firm geometry reads
 FIRM in `tools/unsure.py --equations`. (3) The glossary row `rcs_mu` could say "firm since 2026-11-28, load drawn" (run
-2): for the refresh. (4) No rename proposed; the aliases `rcs_iso2958`, `rcs_thin_w`, `rcs_u3288_n`, `tla_w3376` are in
+2): for the refresh. (4) No rename proposed; the aliases `rcs_iso2958`, `rcs_thin_w`, `rcs_u3288_n`, `c4l3_co` are in
 the `rename` row for the refresh's look.
 
 `out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
@@ -3918,7 +3918,7 @@ What they establish (from the tracers' notes; marks as there):
   end to end (R44); the thin metal `tla` run 12 took for the left column's ground there is this line.
 - **Every load tie of `tl1`, `tl2` and `tl3` is read at its own place and drawn firm** (`tl1` runs 9-10, `tl2` run 6,
   `tl3` runs 13-18; AMB-026): firm now `tl1_w4287`, `tl1_w4070`, `tl1_w4243`, `tl1_w5841`; `rcs_bd3330`, `rcs_n4200` and
-  `rcs_cond_lat` = NOT `rcs_cond` (AMB-029, AMB-031 resolved); `tl3`'s latches A, B, C, the inverter, the pair's join
+  `rcs_cond_inv` = NOT `rcs_cond` (AMB-029, AMB-031 resolved); `tl3`'s latches A, B, C, the inverter, the pair's join
   (`tl3_w3803`, AMB-030 resolved), the six rail units' ties (`tl3_w3373` = NOT `ck_out`, `tl3_e4635`, `tl3_e3712`,
   `tl3_e3550`, `rcs_mn3852`) and the link to `rcs_mv`'s output box (`rcs_mv` = NOR(`tl3_w4546`, `tl3_e4852`) firm). The
   cells `tl1_ua` and `tl1_ub` keep their `?` ties for the copies elsewhere; the firm ties are drawn beside each `@inst`.
@@ -3939,7 +3939,7 @@ Applied: master list rows `tl1`-`tl6` (the parts of `tl1`, `tl2`, `tl3` brought 
 (a test for AMB-022, two geometry remarks on `trace/tla.txt`, run 12's "ground" corrected), `larr` (continue) (the
 force line; the small undrawn units east of it at fourteen places, the thin metals across the detour, the rail's arm
 y 18777-18822), `mal`, `ral` and `bl0` (the force line drawn; `bl0`'s two ports met) and the `rename` row (`tl1_w5978`
-and `mal_frc_m0`..`m13` aliases of `bl0_w15412`, no name proposed; `tl1_w4095` = `tl1_w4287` firm, may be merged;
+and `mal_frc_m0`..`m13` aliases of `bl0_w15412`, no name proposed; the wire `tl1` called w4095 = `tl1_w4287` firm, may be merged;
 proposed `rcs_cond_lat` -> `rcs_cond_inv`). **Re-read list**: R32 done for (c) in `tl1`, `tl2`, `tl3`; R33 a further
 instance (`railprof.py` under `tl3`'s west rail); R34 extended (the line through a turned copy; the copy's shorter VSS
 box); R35 extended (the copies read at `tl1`'s and `tl3`'s places, the method, three (b) measurements; `tl1` run 10's

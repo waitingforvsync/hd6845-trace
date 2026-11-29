@@ -17,8 +17,8 @@ rcs_mv      P  4250,4733-4751  in   tl3's poly from its pad (4192,4743); an L in
 rcs_mv      P  4250,4904-4925  out  the same L, into tl3's pad (4234,4918) (rcs_mv)
 rcs_mv      M  4250,5754-5774  in   tl3's metal x 4236 from that pad, along y 5764 to the pad (4410,5764) (rcs_mv)
 ck_out   P  4250,5102-5121  ?    the row of the pad (4366,5112) on the track x 4366: tl3's ck_out (gate 2 of its NOR e5)
-tl3_e5240   P  4250,5233-5251  ?    the row that ends over the pad (4279,5265), the north end of the metal x 4279 (y 5251-5427)
-tl3_e5240   P  4250,5403-5422  ?    the row of the pad (4279,5413), the south end of the same metal
+tl3_w5025   P  4250,5233-5251  ?    the row that ends over the pad (4279,5265), the north end of the metal x 4279 (y 5251-5427)
+tl3_w5025   P  4250,5403-5422  ?    the row of the pad (4279,5413), the south end of the same metal
 c4l_l3   P  4250,5447-5467  out  the strong inverter's row, on west
 rst_ck       P  4250,5621-5641  ?    the row y 5631 (rst_ck), across the whole strip; on west to tl3's pad (4104,5633) (seen, tl3's to draw)
 tc1_o3527   P  4250,5708-5727  ?    the row of the pad (4497,5720), the south end of the jumper x 4497: on west

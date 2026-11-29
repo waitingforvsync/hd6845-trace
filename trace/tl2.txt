@@ -73,7 +73,7 @@ P 2954,6098:3125,6120
 
 # ---- the two thin metals that pass over the two units (no contact on either unit: each is dim
 # over a tie box, with no pad, no bright centre and protected colours in the clean shot)
-# tla_w3376: tla's metal x 2871 on south from y 5975 (follow.py 2870 6100 N runs to y 5498, S to
+# c4l3_co: tla's metal x 2871 on south from y 5975 (follow.py 2870 6100 N runs to y 5498, S to
 # y 6374): out of the strip at y 6350
 M 2871,5970 y6350 w=12
 # rcs_thin_e: tla's thin metal E on south from y 5400 to a pad with a contact (2913,6327)
@@ -186,7 +186,7 @@ N M 3369,5200 tl3_w5025
 
 # ---- track H, upper piece (y 2890-3732) = tl1_w3594: top pad (3410,2899) in the middle of
 # tl1's row y 2899, which runs on east out of the strip; bottom pad (3410,3722) with a row east
-# into tl3 (tl3_w3722, gate 1 of tl3's NOR 1)
+# into tl3 (tl1_w3594, gate 1 of tl3's NOR 1)
 M 3413,2890 y3732 w=18
 P 2810,2890:3533,2908
 P 3390,2882:3432,2916
@@ -195,7 +195,6 @@ P 3390,3705:3432,3739
 C 3410,3722
 P 3425,3713:3540,3731
 N M 3413,3300 tl1_w3594
-@alias tl1_w3594 tl3_w3722
 
 # ---- track H, lower piece (y 4408-5435, then east along y 5435 out of the strip; follow.py: to
 # (3571,5435)) = tc1_o3527: top pad (3410,4418) with a row east along y 4417; a tap (3410,4764)
@@ -251,7 +250,7 @@ N M 3456,4700 rcs_x1
 
 # ---- track J, upper piece (y 3408-3904) = tl3_w3419: top pad (3497,3418) with a row east into tl3
 # (tl3_w3419, the inverted output of tl3's latch); bottom pad (3497,3894) with a row east into tl3
-# (tl3_w3896, gate 1 of tl3's NOR 2)
+# (tl3_w3419, gate 1 of tl3's NOR 2)
 M 3499,3408 y3904 w=18
 P 3477,3401:3519,3435
 C 3497,3418
@@ -260,7 +259,6 @@ P 3477,3877:3519,3911
 C 3497,3894
 P 3510,3886:3540,3904
 N M 3499,3650 tl3_w3419
-@alias tl3_w3419 tl3_w3896
 
 # ---- poly only: tl3_w3939 (the output of tl3's NOR 2) comes west along y 3939 to x 3460, runs
 # south UNDER track I (x 3451-3469, no contact) to y 4111 and east again out of the strip
@@ -310,9 +308,9 @@ D 2915,3757:2935,3890
 # The uncertain widening drawn here until run 6 (2903-2917 x 3845-3890) covered the island and is removed.
 
 # ---- run 3, piece 2: a second AND-OR-INVERT unit at y 4270-4530, below tla's (rcs_n4200):
-#   rcs_bd3330 = NOT( rcs_n4200  OR  (clk_tl AND rcs_cond_lat) )
+#   rcs_bd3330 = NOT( rcs_n4200  OR  (clk_tl AND rcs_cond_inv) )
 # The node is rcs_bd3330 (buried contact to the row y 4374, drawn firm). The poly that is the
-# load's gate (tl2_w4260) also runs north and is the WEST gate of rcs_n4200's third pull-down
+# load's gate (rcs_bd3330) also runs north and is the WEST gate of rcs_n4200's third pull-down
 # (the band y 4230-4250 under R3, which tla had drawn as one poly with rcs_x1's row: review
 # rounds 1 and 2; tla's trace corrected, commit 0239da7). Through the load's tie (read at its own
 # place in run 6, below: firm) that poly is the node, so
@@ -353,8 +351,7 @@ D 2898,4307:2944,4338
 P 2890,4275:2932,4292
 P 2927,4235:2948,4324
 B 2927,4304:2948,4326
-N P 2937,4260 tl2_w4260
-@alias rcs_bd3330 tl2_w4260
+N P 2937,4260 rcs_bd3330
 # the node's column under thin E and in the gap, down through the gate of rcs_n4200 to the
 # stub below it; from the stub a strip goes on south under thin E and turns east along
 # y 4492-4510 into the VSS box under R3: the source of that pull-down
@@ -390,7 +387,7 @@ P 3130,4401:3172,4435
 C 3150,4418
 # below that gate the two columns join again (the gap reads in the chip-2 stripped shot as the
 # band above the gate does, 151-158/108-120/91-95 at x 3015: review round 1), widen west to
-# x 2957 under R3 and run under the second gate, the west arm of rcs_cond_lat's pad
+# x 2957 under R3 and run under the second gate, the west arm of rcs_cond_inv's pad
 # (tla: P 3024,4455:3066,4522), into a VSS box with its own contact to R3
 D 3006,4436:3032,4450
 # (run 6: the box's lower-left corner is field: under R3 the clean shot is pink at x 2950-2962 below a line
@@ -400,11 +397,11 @@ N D 2983,4452 tl2_w4452
 P 2932,4462:3030,4481
 C 2990,4513 s=26x26
 
-# ---- run 4, piece 3: an inverter between R2 and R3 at y 4005-4145, where rcs_cond_lat's poly
+# ---- run 4, piece 3: an inverter between R2 and R3 at y 4005-4145, where rcs_cond_inv's poly
 # (tla: P 2950,4010:3030,4030, "not followed") ends:
-#   tl2_w4080 = NOT rcs_cond
-# and the load's plate is ON rcs_cond_lat's poly, so through the load's tie (read at its own place in
-# run 6: firm) tl2_w4080 is rcs_cond_lat: the line that tla read as a dynamic latch node is driven by
+#   rcs_cond_inv = NOT rcs_cond
+# and the load's plate is ON rcs_cond_inv's poly, so through the load's tie (read at its own place in
+# run 6: firm) tl2's w4080 is rcs_cond_inv: the line that tla read as a dynamic latch node is driven by
 # this inverter.
 # VCC box under R2 with its contact (ring in both metal shots, green hole in the clean shot)
 D 2788,4068:2842,4110
@@ -418,11 +415,11 @@ P 2843,4048:2896,4110
 # (D 2968,4045:3018,4105, contact (2985,4070)); a narrow strip south under thin E to the tie
 D 2897,4067:2972,4102
 D 2907,4098:2921,4138
-N D 2915,4085 tl2_w4080
+N D 2915,4085 rcs_cond_inv
 # gate: the WEST END of tla's g1 band (rcs_cond; tla: P 2985,4103:3095,4128) runs on west under
 # R3 over field (px.py row 4118: salmon x 2947-2966, the diffusion's edge line x 2968-2971,
 # channel from x 2974) to the gap and turns NORTH in the gap (x 2938-2957, the east edge under R3's margin) across the node's
-# diffusion to a free end at y 4052; 20 px of field between that end and rcs_cond_lat's row
+# diffusion to a free end at y 4052; 20 px of field between that end and rcs_cond_inv's row
 # (px.py col 2941 4026 4060 2: bare ground in both metal shots at y 4036-4042)
 P 2938,4107:2990,4130
 P 2938,4052:2957,4130
@@ -443,14 +440,13 @@ P 2878,4011:2955,4030
 P 2876,4104:2894,4134
 D 2878,4120:2921,4134
 B 2874,4114:2898,4138
-@alias rcs_cond_lat tl2_w4080
 
 # ---- run 4, piece 4: the top of tla's column x 3028-3063 above the band of tl3_w3982 (AMB-009).
 # The column's top is a diffusion band y 4514-4530 that runs WEST past the column's west edge
 # to R3's east edge (chip-2 shots, px.py row 4522 2962 3072 3: 166-174/136-153/92-105 stripped,
 # 170-179/135-139/88-95 metal from x 3016 to x 3055, the colours of the open column at y 4568,
 # where x 3012-3020 is field) and under the edge line onto the VSS box of piece 2 (contact
-# (2990,4513)). Between it and rcs_cond_lat's pad above (lower outline y 4496-4504) a strip of
+# (2990,4513)). Between it and rcs_cond_inv's pad above (lower outline y 4496-4504) a strip of
 # field, y 4505-4511, in both metal shots and the chip-2 stripped shot (px.py col 3044 4486 4540 2):
 # no buried contact (tla's ?B removed in trace/tla.txt). So the band of tl3_w3982 is a second
 # pull-down of rcs_cond's gate, not a pass transistor:  rcs_cond = NOR(rcs_cond_n, tl3_w3982)

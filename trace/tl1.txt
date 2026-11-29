@@ -241,7 +241,7 @@ N P 2620,4362 tl1_w4360
 # The same unit 608 px higher (findcell on the clean shot: 2535-2790 x 4590-4780 recurs at
 # 0,-608 with score 0.94; the unit above it, 2535-2790 x 4345-4585, at 0,-608 with 0.93), with
 # the north piece of the thin metal x 2557-2573 (follow.py: (2563,3756)-(2566,4172)):
-#   tl1_w4070 = NOT( rcs_x1  OR  tl1_w3636 AND tl1_w3752  OR  tl1_w4095 )
+#   tl1_w4070 = NOT( rcs_x1  OR  tl1_w3636 AND tl1_w3752  OR  tl1_w4287 )
 # Its own VSS box below the stack (y 4170-4215), where the master has the NOR's.
 @inst tl1_ub 0,-608
 D 2600,4170:2655,4215
@@ -258,7 +258,7 @@ N P 2545,4070 tl1_w4070
 # three-input gate, which with the unit below (tl1_ub) makes a cross-coupled pair.
 #   tl1_w4360 = NOT tl1_w4243                               (copy: tl1_w3752 = NOT rcs_mn3852)
 #   tl1_w4703 = NOT( tl1_w4243 AND tl1_w3594  OR  tl1_w4678 )
-#                               (copy: tl1_w4287 = tl1_w4095 = NOT( rcs_mn3852 AND tl1_w3636 OR tl1_w4070 ))
+#                               (copy: tl1_w4287 = tl1's w4095 = NOT( rcs_mn3852 AND tl1_w3636 OR tl1_w4070 ))
 # Read on u1_a.png, u1_m1.png (4.1x clean shot and chip-1 metal), u2_a.png, u2_m.png (6x, four
 # shots), u3_a.png, u3_a2.png (6x both stripped shots), u4_all.png (west box, master and copy);
 # tools/railprof.py 2604 2646 4380 4600 (and 3772 3992); profiles in the notes.
@@ -317,9 +317,8 @@ P 2680,4565:2693,4600
 @end
 @inst tl1_ua 0,-608
 # In the copy the node has the row of tl1_w4287 on its west box (the inverter's input) and
-# its plate carries the thin metal x 2742 (tl1_w4095): one net if the plate's tie (?) is
+# its plate carries the thin metal x 2742 (tl1_w4287): one net if the plate's tie (?) is
 # right. An assumption until the tie is read: the names are kept apart by an alias.
-@alias tl1_w4287 tl1_w4095
 
 # ====================================================================
 # The ties of the four latch loads, read at their own places (run 9, 2026-11-29; AMB-026). The cells tl1_ua and
@@ -377,7 +376,7 @@ P 2725,3874:2762,3904
 C 2742,3888
 P 2725,4080:2762,4118
 C 2742,4095
-N M 2742,3990 tl1_w4095
+N M 2742,3990 tl1_w4287
 
 # ====================================================================
 # Wiring west of the column: vertical metals on the tracks x 2283, 2370, 2457, 2500 (43 px

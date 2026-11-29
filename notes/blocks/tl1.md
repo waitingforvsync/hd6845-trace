@@ -41,7 +41,7 @@ no transistor and no connection changed (`tools/sameconn.py`: identical); 1,008 
 - **The cells keep their uncertain ties.** `tl1_ua` and `tl1_ub` are placed by `tl3`, `tl4`, `lc1`, `lc2` and `bc2`
   too, and a tie made firm in the cell would be firm in copies nobody has read. The firm ties are drawn outside the
   cells, at this file's three places.
-- So `tl1_w4287`, `tl1_w4070`, `tl1_w4243` and `tl1_w5841` are **firm**, and **`tl1_w4287` = `tl1_w4095` is a firm
+- So `tl1_w4287`, `tl1_w4070`, `tl1_w4243` and `tl1_w5841` are **firm**, and **`tl1_w4287` = the wire `tl1` called w4095 is a firm
   join** (it was an assumption through one tie). `tl1_w4678` and `tl1_w4703` are marked only by their enable's
   name (`tl1_w3594` is `rst_ck` through `tl3`'s uncertain thin metal, AMB-033), `tl1_w6022` only by run 6's one
   uncertain stretch of its clear's metal. `rcs_e4` stays marked: its own load's tie is the one not read yet.
@@ -149,7 +149,7 @@ tl1_w4703 = NOT(tl1_w4243 AND tl1_w3594 OR tl1_w4678)                (2614,4461)
 tl1_w4678 = NOT(rcs_x1 OR tl1_w3594 AND tl1_w4360 OR tl1_w4703)   (2570,4634), (2618,4715), (2618,4761), (2722,4755)   marked only by the enable's name (AMB-033); the ties are firm (run 9)
 first latch (y 3732-4215, the copy):
 tl1_w3752 = NOT rcs_mn3852                                            (2660,3814)   firm
-tl1_w4287 = NOT(rcs_mn3852 AND tl1_w3636 OR tl1_w4070)                (2614,3853), (2614,3893), (2631,3967)   firm (run 9); = tl1_w4095, a firm join now
+tl1_w4287 = NOT(rcs_mn3852 AND tl1_w3636 OR tl1_w4070)                (2614,3853), (2614,3893), (2631,3967)   firm (run 9); = tl1_w4287, a firm join now
 tl1_w4070 = NOT(rcs_x1 OR tl1_w3636 AND tl1_w3752 OR tl1_w4287)   (2570,4026), (2618,4107), (2618,4153), (2722,4147)   firm (run 9)
 third latch (y 5690-6175, the second copy, in the small cluster):
 tl1_w5706 = NOT tl4_w4068                                            (2657,5766)   firm
@@ -200,7 +200,7 @@ kind (wide diffusions under R1 with several gates across), traced as the cells `
 | Track x | Pieces |
 |---|---|
 | 2110, 2153 | `ma1_drv_in`, `ma0_drv_in` (`mal`), full height |
-| 2199 | **north piece `tl4_w4068`**: from a pad (2563,2550) west along y 2553, corner (2199,2556), south to a contact (2197,3333). South of y 3371: `tla_w3376` (`tla`) |
+| 2199 | **north piece `tl4_w4068`**: from a pad (2563,2550) west along y 2553, corner (2199,2556), south to a contact (2197,3333). South of y 3371: `c4l3_co` (`tla`) |
 | 2239 | `amr_eq_r3` (`tla`), y 3449-5646 |
 | 2283 | y 2721-3126 and y 3188-3520 (`tla`); **y 3622-4126 `tl1_w3636`**; **y 4230-4474 `tl1_w4243`**; south of y 4914 `ma4_drv_in` (`mal`) |
 | 2326 | `rcs_thin_e` y 2754-3347, `tla_w3417` y 3404-5551 (`tla`); **from a pad (2326,5978) south out of the strip: `tl1_w5978`** (run 6: on to a pad (2326,7779)). The poly that lies under it y 4533-4988 is **`tl4_w4068`** (below) |
@@ -278,7 +278,7 @@ what those inputs are is not known.
 
 ```
 tl1_w4678 = NOT( rcs_x1  OR  tl1_w3594 AND tl1_w4360  OR  tl1_w4703 )
-tl1_w4070 = NOT( rcs_x1  OR  tl1_w3636 AND tl1_w3752  OR  tl1_w4095 )      (the copy)
+tl1_w4070 = NOT( rcs_x1  OR  tl1_w3636 AND tl1_w3752  OR  tl1_w4287 )      (the copy)
 ```
 
 **The question left by the first round** (is the tan rectangle at the east end of
@@ -364,7 +364,7 @@ every item.
   (clean shot): tan without a break from y 4630 to y 4738 (172-204/151-181/111-139), the
   band y 4750-4762 (241-249/148-167/113-124: poly over a channel), tan again y 4774-4790,
   pink from y 4802. The copy (col 2706, y 4002-4194) reads the same.
-- **The third pull-down, gate `tl1_w4703` (copy: `tl1_w4095`).** South of y 4734 the strip
+- **The third pull-down, gate `tl1_w4703` (copy: `tl1_w4287`).** South of y 4734 the strip
   widens to x 2700-2743 (the inner outline curves from (2720,4725) to (2745,4735) in the
   chip-1 metal shot, plain ground inside; its east edge is the line x 2741-2745 that
   crosses the band) and the band y 4744-4766 crosses it: W/L about 43/22. The band is one
@@ -505,14 +505,14 @@ latch is open only while `tl1_w3594` and `ck_out` are both low and the second wh
 `rcs_e4` = NOT `tl1_w4678` AND NOT `tl1_w4937`. What `rcs_mn3852`, `tl1_w3594`,
 `rcs_x1`, `tl1_w4937` are was not known then (the fifth, the row y 2813, is `ck_out`: `tl4` runs 11-12): all five come from the east on poly rows.
 
-**`tl1_w4287` and `tl1_w4095` are one net in the drawing** (the copy's node has the row of
-`tl1_w4287` on its west box and its plate carries the thin metal `tl1_w4095`), but only
-through the `?` tie of the plate: an assumption, recorded as `@alias tl1_w4287 tl1_w4095`;
+**`tl1_w4287` and the wire `tl1` called w4095 are one net in the drawing** (the copy's node has the row of
+`tl1_w4287` on its west box and its plate carries the thin metal `tl1_w4287`), but only
+through the `?` tie of the plate: an assumption, recorded as an `@alias` line (merged by the refresh of 2026-11-29);
 the names are not merged.
 
 ### The thin metal x 2742 (two pieces): traced
 
-`tl1_w4703`: (2742,4496)-(2742,4703); `tl1_w4095`: (2742,3888)-(2742,4095) (follow.py:
+`tl1_w4703`: (2742,4496)-(2742,4703); `tl1_w4287`: (2742,3888)-(2742,4095) (follow.py:
 (2740,4496)-(2741,4706), (2741,3890)-(2741,4100)). All four ends are contacts on poly pads
 (mosaic at 3.9x in the metal shot and the clean shot, `m2_metal.png`, `m2_acid1b.png`: ring
 with a bright centre, green centre on a salmon pad). The top pad is on the top bar of the
@@ -1115,7 +1115,7 @@ the ties are drawn firm as `tla`'s are.
 `tl1_w4678` and `tl1_w4703` DEPEND only in the name of their enable (`rst_ck` with the uncertain items,
 `tl1_w3594` without: AMB-033, `tl3`'s thin metal); `tl1_w6022` only in the name of its clear (`bl0_w15412` /
 `tl1_w5978`: run 6's stretch); `rcs_e4` still has no equation without the uncertain items (its own load's tie, not
-read). `tl1_w4287` and `tl1_w4095` are no longer among the nets joined only through uncertain items.
+read). `tl1_w4287` and the wire `tl1` called w4095 are no longer among the nets joined only through uncertain items.
 
 **Seen in passing, cell masters (re-read item R35(b)).** The third gate's "arm" (`P 2680,4565:2693,4600` in
 `tl1_ua`) is where the gate's row meets the west part of the plate's top bar: the two are one poly from x 2673 to
@@ -1260,7 +1260,7 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 - **The ties of the loads of `tl1_w4703` / `tl1_w4287`** (heavy box (2683-2708, 4500-4524),
   copy 608 px higher): `?`, like the ties of `tl1_w4678` / `tl1_w4070`. The four ties carry
   the cross-coupling of the two latches (Status).
-- **`tl1_w4287` = `tl1_w4095`**: one net only through such a tie; an alias, not a rename.
+- **`tl1_w4287` = the wire `tl1` called w4095**: one net only through such a tie; an alias, not a rename.
 - The joins across R1's edges in `tl1_ua` (the stack's part west of the rail at x 2578-2600;
   the node's west part at x 2590-2604; the node through the gap x 2660-2684) are covered by
   the rail's edge lines as everywhere in this column; drawn without `?` on the chip-2
@@ -1797,7 +1797,7 @@ and end, the box's poly against the plate's band, anything leaving the box. For 
 mistaken a feature, and that a firm item on the cells' uncertain ones made a channel or a join.
 
 What it checked: the extraction (both `tools/sameconn.py a60318b6` runs identical; `tools/unsure.py --equations`
-FIRM for `tl1_w4287`, `tl1_w4070`, `tl1_w4243`, `tl1_w5841`; none of the tie nets nor `tl1_w4095` among the nets
+FIRM for `tl1_w4287`, `tl1_w4070`, `tl1_w4243`, `tl1_w5841`; none of the tie nets nor `tl1_w4287` among the nets
 joined only through uncertain items; no transistor at any of the seven spots, every overlap of firm with uncertain
 poly and diffusion inside a `B`). `tua` at its three places and `tla`'s control (4x mosaics in the two stripped and
 the two metal shots, a median, `mat.py`, `tools/px.py col 2692`): the bar one salmon band from x 2685 to the plate,

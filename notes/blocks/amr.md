@@ -289,7 +289,7 @@ Round 6 (fix check of that join, 2026-11-17 19:27 +0000, a fresh agent on claude
 lie on one metal x 2239-2240 from the contact (2240,5632) to the contact (2240,3463)
 (4x quads at four places, follower end to end; the metals x 2199 and x 2283 are separate
 lines throughout); the extraction has 0 errors and prints `tla_w3417 = NOT((amr_eq_r3 &
-tla_w3505) | (rcs_thin_e & tla_w3376))`, FIRM; no other net merged.
+tla_w3505) | (rcs_thin_e & c4l3_co))`, FIRM; no other net merged.
 
 Round 6: no findings.
 
@@ -321,7 +321,7 @@ no transistors; the full extraction has 0 errors, 0 warnings and the same transi
 - **`amr_eq_r3` is followed to `tla`**: 12,000 px of wire to a poly crossing of the west
   column of `tla`'s first cluster, read as the gate of one transistor of a series pair under rail R1 at
   (2625,3461). `tla` has since traced that column: the line is its `amr_eq_r3`, a data input
-  of the inverting selector `tla_w3417 = NOT(rcs_thin_e·tla_w3376 + tla_w3505·amr_eq_r3)`
+  of the inverting selector `tla_w3417 = NOT(rcs_thin_e·c4l3_co + tla_w3505·amr_eq_r3)`
   (alias in `trace/amrw.txt`; the extraction prints that equation, FIRM).
 
 ### Route of `amr_eq_r3` (east to west)
@@ -431,7 +431,7 @@ wording fixes are in.
 ### Not done
 
 1. Where the selector's output `tla_w3417` goes (`notes/blocks/tla.md`: to the right
-   cluster, not followed) and its other data input `tla_w3376`.
+   cluster, not followed) and its other data input `c4l3_co`.
 
 ## Corrections (coordinator, from the handoff of `busl` run 19, 2026-11-24)
 

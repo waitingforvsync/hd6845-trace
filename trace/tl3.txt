@@ -50,9 +50,8 @@ P 3766,3354:3803,3384
 C 3783,3368
 P 3766,3560:3803,3598
 C 3783,3575
-N M 3783,3470 tl3_w3368
+N M 3783,3470 tl3_w3419
 # ua's node carries that plate: one net if the plate's tie (?) is right (as tl1's alias)
-@alias tl3_w3419 tl3_w3368
 N M 3605,3450 tl3_w3233
 N P 3592,3550 tl3_w3550               # ub's node: its poly on the box is a stub here (rounded end at x ~3570)
 # The two load ties, read at this latch's own place (run 13, 2026-11-29; AMB-026, re-read items R32(c), R35).
@@ -129,9 +128,9 @@ C 3845,3773
 @inst tl3_nor 0,174 tag=n2
 @inst tl3_nor 0,781 tag=n3
 @inst tl3_nor 0,955 tag=n4
-# ---- rows of NOR 1 (y 3688-3872):  rcs_a2 = NOR(tl3_w3722, tl3_w3803)
+# ---- rows of NOR 1 (y 3688-3872):  rcs_a2 = NOR(tl1_w3594, tl3_w3803)
 P 3533,3712:3590,3732                 # gate 1, from the west
-N P 3560,3722 tl3_w3722
+N P 3560,3722 tl1_w3594
 P 3533,3755:3590,3775                 # output, west out of the strip
 N P 3560,3765 rcs_a2
 # gate 2: its row ends on a pad with a contact (3540,3803) at the north end of a metal
@@ -147,9 +146,9 @@ C 3540,4068
 P 3522,4575:3559,4605
 C 3540,4590
 N M 3540,3900 tl3_w3803
-# ---- rows of NOR 2 (y 3862-4046):  tl3_w3939 = NOR(tl3_w3896, tl3_w3982)
+# ---- rows of NOR 2 (y 3862-4046):  tl3_w3939 = NOR(tl3_w3419, tl3_w3982)
 P 3533,3886:3590,3906                 # gate 1: west under the metal x 3540 (no pad) to a pad (3497,3890) in tl2's
-N P 3560,3896 tl3_w3896
+N P 3560,3896 tl3_w3419
 P 3533,3929:3590,3949                 # output, west out of the strip
 N P 3560,3939 tl3_w3939
 P 3533,3972:3590,3992                 # gate 2: west under the metal x 3540 (no pad) to a pad (3497,3978) in tl2's
@@ -332,8 +331,7 @@ P 3767,4960:3804,4990
 C 3784,4974
 P 3767,5166:3804,5204
 C 3784,5181
-N M 3784,5076 tl3_w4974
-@alias tl3_w5025 tl3_w4974
+N M 3784,5076 tl3_w5025
 N M 3606,5056 tl3_w4839
 N P 3593,5156 tl3_w5156
 # The two load ties at this latch's own place (run 13), as at latch A 1606 px north: the two copies read alike
@@ -611,10 +609,9 @@ N M 4083,4620 tl3_e4537
 M 3908,4664 y4886 w=13
 C 3909,4674 s=20x20                   # textmap 3884 4656 3936 4700 3
 C 3908,4877 s=20x20                   # textmap 3884 4852 3936 4900 3
-N M 3908,4780 tl3_e4675
+N M 3908,4780 tl3_e4720
 # the upper unit's node carries that plate: one net through the plate's tie (read in run 15)
 N D 4070,4720 tl3_e4720
-@alias tl3_e4720 tl3_e4675
 N D 4088,4830 tl3_e4852
 # ---- the thin metal x 3948-3962, which runs the length of the column between the rails over
 # the loads (not drawn by any block). Drawn here only over the latch; its ends are a pad with a
@@ -883,7 +880,7 @@ D 4050,3778:4106,3794
 D 4072,3778:4106,3842
 # ====================================================================
 # East column, y 5180-5300: an inverter under the south end of the VSS rail (run 8).
-#   tl3_e4635 = NOT tl3_e5240
+#   tl3_e4635 = NOT tl3_w5025
 # The rail ends at y ~5296 (textmap 3960 5176 4130 5316 4 --acid). Under it one diffusion column
 # x 4012-4054: the node (y 5202-5226), the gate row (y 5231-5250) and a VSS box (y 5254-5298) with
 # a contact (4028,5278) (px.py col 4017 5176 5330 4, row 5241 3984 4100 4, row 5270 3990 4110 4).
@@ -894,7 +891,7 @@ C 4028,5278                           # ring, bright centre x 4024-4032, y 5272-
 # gate: a row y 5231-5250 from the east, under the metals x 4105, 4148, 4192, 4236 without a contact,
 # across x 4250 (it turns south at x ~4277 in tl4's strip: textmap 4110 5180 4480 5258 5 --acid)
 P 3994,5231:4250,5250
-N P 4200,5241 tl3_e5240
+N P 4200,5241 tl3_w5025
 # the node east of the rail: diffusion y 5203-5222 (px.py pt 4070,5213) into a buried contact box
 # (heavy frame 4079-4113 x 5187-5218, rg_box.png 4.7x three shots), whose poly row y 5190-5205
 # runs east under the same three tracks without a contact and across x 4250. In tl4's strip it
@@ -944,8 +941,7 @@ B 3909,5244:3938,5279
 # both metal shots). East of the rail below the gate row is field (px.py pt 4075,3060 against
 # 3930,3080): the transistor is under the rail only. Read on e1_a.png (2.8x, three shots).
 D 4012,2990:4054,3088
-N D 4030,3002 tl3_e3000
-@alias tl3_w3373 tl3_e3000
+N D 4030,3002 tl3_w3373
 C 4029,3064
 # gate: a row y 3018-3038 from the east, under the thin metal x 4099-4111 and the metals x 4148,
 # 4190, 4234 without a contact, across x 4250 (textmap 4044 3008 4262 3052 5, 4216 3004 4330 3052 3)
@@ -1062,11 +1058,10 @@ D 3954,3966:4056,3984                 # the band: through the gap and under the 
 P 3533,5365:4130,5378
 N P 3740,5371 rcs_x1
 # ---- row y 5408-5421: tl3_w5025 (latch B's inverted output, from tl2's track G) straight across
-# to x 4250, where tl4 draws it on to its pad (4279,5413) as tl3_e5240: the gate of the inverter
+# to x 4250, where tl4 draws it on to its pad (4279,5413) as tl3_w5025: the gate of the inverter
 # under the rail's south end is latch B's inverted output.
 P 3533,5408:4250,5421
 N P 3740,5415 tl3_w5025
-@alias tl3_w5025 tl3_e5240
 # ---- row y 5450-5465 west: tl1_w4937 from tl2 (P 2810,5449:3533,5467) to a pad with a contact
 # (3953,5458), the south end of the thin metal x 3948-3962 (textmap 3940 5300 3972 5480 3: ring,
 # centre x 3946-3958 y 5453-5462 in both metal shots, hole x 3949-3958 in the clean shot). Field
@@ -1146,7 +1141,6 @@ M 4105,3967 y4053 w=12
 # the net: rst_ck (track A, by the foot's row y 5631) reaches the row y 2899 through these six ?M:
 # names gathered by alias, not merged (trap 17)
 @alias rst_ck tl1_w3594
-@alias rst_ck tl3_w3722                 # tl2 aliases tl3_w3722 (NOR 1's gate 1, on track H) to tl1_w3594
 # ====================================================================
 # Run 11: south of the foot, y 5660-6350. Wiring only: no device and no diffusion
 # (opendiff 3533 5660 4250 6350: none). Read from text maps of both metal shots, the clean shot

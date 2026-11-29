@@ -566,7 +566,7 @@ Traps, all of them real:
    colour under a thin metal is a diffusion until both its ends are found (`tl3`: 170 px of tan
    beside a load strip was a diffusion wire that turned under the rail to another transistor; a
    column profile, `tools/px.py col`, shows its ends in one call). A poly stub drawn "not
-   followed" under a rail may end on a unit nobody has drawn (`tl2`: `rcs_cond_lat`'s poly, 70 px
+   followed" under a rail may end on a unit nobody has drawn (`tl2`: `rcs_cond_inv`'s poly, 70 px
    on, is the plate of a load with its own VCC contact under R2). Look for undrawn units with views
    at 2x or more with every package's trace outlined (four views cover a 2,400 px column); listing
    contact candidates on a rail with `tools/tla_contacts.py` does not work (the grey under R2 and R3
@@ -769,7 +769,7 @@ Traps, all of them real:
    metal (traps 26 and 27 warn against calling it a contact, not against leaving it out), and its
    outline can pass for a diffusion edge. `tla` run 12 swept its rails and reported nothing undrawn;
    the box with a poly tab on node N of `rcs_n4200`'s unit (3046-3084, 4191-4213), under the 34 px
-   metal `rcs_cond_lat`, had been missed by that sweep, by `tl2` and by five earlier runs, and was
+   metal `rcs_cond_inv`, had been missed by that sweep, by `tl2` and by five earlier runs, and was
    found by review round 16 of `tla` run 14 (2026-11-29) by comparing the unit with its copy 779 px
    north, whose box lies in the open. For each drawn box-with-tab of a cell, look at the same place
    in every other unit of that build, also under a metal (`tools/px.py row` through the box against

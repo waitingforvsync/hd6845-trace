@@ -17,11 +17,11 @@ rcs_c1       P  2330,2977-2995   out  rcs_c1's row west of its pad (2412,2986); 
 rcs_e3       M  4330,2718-2738   in   the metal east of the pad (4270,2725) on the row from bus line E's top contact; tl4's metal carries on (M 4326,2722 ...)
 rcs_bd3330   M  3239,4390        in   south end of bus line D's upper piece; tl2 draws its bottom contact (3237,4376) and the row y 4365-4383
 amr_eq_r3    P  2300,5622-5642   in   the row east of the pad (2239,5632), drawn only at the pad; amrw draws it on (P 2242,5621:3739,5639)
-tla_w3376    M  2871,5975        in   south end of the metal from the pad (2870,5502); tl2's metal carries on (M 2865,5970:2877,6350)
+c4l3_co    M  2871,5975        in   south end of the metal from the pad (2870,5502); tl2's metal carries on (M 2865,5970:2877,6350)
 tla_w3417    P  4520,4452-4470   out  the selector's output east of the pad (4410,4460); tl4's row carries on (P 4515,4452:4728,4470)
-# run 13 (piece w33): tla_w3376 south of tl2's piece
-tla_w3376    M  2871,6345        in   this file takes over again from tl2's metal (M 2865,5970:2877,6350): pad A (2870,6370), row y 6360-6378, pad B (3173,6368), thin metal x 3175 south, pad C (3175,6542)
-c4l3_co      P  3169-3187,6585   in   the neck south of pad C onto the H1 end blob of ur's top counter row (mra_chain c4l3: P 3153,6569:3191,6606): tla_w3376 is c4l3_co (alias)
+# run 13 (piece w33): c4l3_co south of tl2's piece
+c4l3_co    M  2871,6345        in   this file takes over again from tl2's metal (M 2865,5970:2877,6350): pad A (2870,6370), row y 6360-6378, pad B (3173,6368), thin metal x 3175 south, pad C (3175,6542)
+c4l3_co      P  3169-3187,6585   in   the neck south of pad C onto the H1 end blob of ur's top counter row (mra_chain c4l3: P 3153,6569:3191,6606): tla's w3376 is c4l3_co (alias)
 # run 14 (piece r2f): the supply metal of the strip y 6350-6560, where it takes over from tl1's and tl2's rails and where ur's rails take over
 vss          M  2609-2653,6350   -    R1 on south from tl1's M 2625,5320 y6350; ur's M 2634,6560 takes over at y 6560; a link leaves it east along y 6505-6547 to ur's VSS rail x 3021
 vcc          M  2784-2828,6350   -    R2 on south from tl1's M 2806,5320 y6350; its foot is at y 6461, a link east along y 6411-6461 and south at x 3089-3133 feeds it from ur's VCC rail

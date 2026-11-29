@@ -348,7 +348,7 @@ C 2697,6413
 P 2706,6403:3566,6421
 N P 3400,6412 sl_l3
 
-# tla_w3376 south of tl2's piece (run 13, piece `w33`; a follow task in the strip south of y 6350). tl2 draws the thin
+# c4l3_co south of tl2's piece (run 13, piece `w33`; a follow task in the strip south of y 6350). tl2 draws the thin
 # metal x 2865-2877 from this file's piece (y 5975) to y 6350. It ends 20 px on, on pad A: ring x 2853-2890,
 # y 6350-6390, a full-bright centre (2866-2874, 6366-6374) in both metal shots, a green hole in the clean shot's box.
 # From pad A a poly row y 6360-6378 runs east in the open (orange in both metal shots without a break) to pad B, ring
@@ -357,7 +357,7 @@ N P 3400,6412 sl_l3
 # ring x 3157-3197, y 6522-6560, with its contact (green hole (3170-3178, 6538-6546)). Pad C's poly goes on south as
 # a neck x 3169-3187, y 6560-6580 (orange in both metal shots between the ring's line and the next metal's end line;
 # salmon in the clean shot between green flanks) onto the H1 end blob of ur's top counter row (mra_chain, tag c4l3:
-# P 3153,6569:3191,6606), where in the other rows the chain poly of the row above lands. So tla_w3376 is c4l3_co, the
+# P 3153,6569:3191,6606), where in the other rows the chain poly of the row above lands. So tla's w3376 is c4l3_co, the
 # carry out of the 4-bit counter's top bit. The metal that begins on the blob at y ~6584 and runs south is the chain
 # column's strip (mra: "separate strip over r0's H1 blob and H2"; no hole under it in the clean shot): ur's, not drawn.
 M 2871,6345 y6374 w=12
@@ -370,7 +370,7 @@ M 3175,6362 y6546 w=14
 P 3157,6523:3195,6560
 C 3175,6542
 P 3169,6555:3187,6585
-N M 3175,6450 tla_w3376
+N M 3175,6450 c4l3_co
 N P 3178,6578 c4l3_co
 
 # ---- in2 = NOR(w2, e4)
@@ -906,7 +906,7 @@ D 2971,4088:3040,4192
 # line y 4184-4190 in both metal shots (px.py col 3058 4170 4200 2 acid1b,metal,metal1; drawn 4182). In the gap at x 3020 the only line is g2's bottom edge.
 D 2969,4187:3066,4230                 # node N, east part: the stack comes down into it at x 2971-3040. East edge x 3066 since review round 16 (drawn 3072): the line x 3067-3070 in the clean shot at y 4212-4224
 # The buried-contact box on node N's top right corner and its poly TAB (found by review round 16; no file drew them): the build of rcs_u3425's box 779 px north
-# (B 3046,3411:3066,3431, P 3048,3413:3082,3429), under the metal rcs_cond_lat here. px.py row 4201 3040 3096 3 metal,metal1,acid,acid1b against row 3421 3030 3096 3:
+# (B 3046,3411:3066,3431, P 3048,3413:3082,3429), under the metal rcs_cond_inv here. px.py row 4201 3040 3096 3 metal,metal1,acid,acid1b against row 3421 3030 3096 3:
 # outline x 3043-3049, centre x 3052-3058, outline x 3061-3076, poly x ~3077-3081 (chip 2 133/93/57, chip 1 98/58/42), closed at x 3082-3085, plain ground x 3088-3094
 # (the reference: 3039-3048, 3051-3060, 3063-3072, 3075-3078, 3081-3084, 3087-3093). North outline y 4188-4192, south y 4212-4216; the tab closed at y 4184-4188 and y 4212-4216
 # with plain ground beyond (mat.py metal r / b 3034 3098 4 4176 4224 4, column 3078). So the tab joins the node to nothing, as there. NOT a contact of the metal over it:
@@ -982,7 +982,7 @@ P 3022,4010:3066,4046
 C 3040,4028
 M 3042,4014 y4502 w=34
 P 2950,4010:3030,4030
-N M 3042,4300 rcs_cond_lat
+N M 3042,4300 rcs_cond_inv
 
 # ====================================================================
 # What rcs_cond_n feeds: the column x 3028-3063 between rcs_cond_n's unit and the AOI unit (y 4455-4650).
@@ -997,10 +997,10 @@ N M 3042,4300 rcs_cond_lat
 #     rcs_cond = NOR(rcs_cond_n, tl3_w3982).
 #     AMB-009, corrected 2026-11-18 (tl2 run 4): this was drawn as a pass transistor, with a ?B
 #     (3026,4508:3066,4526) tying the column's top to the poly pad (contact (3045,4485)) at the
-#     bottom of the metal rcs_cond_lat. Between the pad's lower outline (y 4496-4504) and the
+#     bottom of the metal rcs_cond_inv. Between the pad's lower outline (y 4496-4504) and the
 #     band's upper outline (y 4512-4516) lies a strip of field in both metal shots and the chip-2
 #     stripped shot, and the band is 20 px wider to the west than the column (notes/blocks/tl2.md,
-#     "The top of tla's column"). rcs_cond_lat is driven by an inverter of rcs_cond (trace/tl2.txt).
+#     "The top of tla's column"). rcs_cond_inv is driven by an inverter of rcs_cond (trace/tl2.txt).
 D 3028,4514:3063,4610
 P 3024,4455:3066,4504
 C 3045,4485
@@ -1116,7 +1116,7 @@ N M 2370,7000 ck_out
 # contacts between y 3600 and y 4590 belong to units not yet traced).
 M 2625,3000 y4600 w=50
 
-# ---- the mux unit, y 3255-3590: tla_w3417 = NOT( rcs_thin_e . tla_w3376 + tla_w3505 . amr_eq_r3 )
+# ---- the mux unit, y 3255-3590: tla_w3417 = NOT( rcs_thin_e . c4l3_co + tla_w3505 . amr_eq_r3 )
 # One diffusion x 2558-2693 under R1 and on both sides of it, between two VSS boxes of the
 # rail (contacts (2620,3277) and (2612,3550)). Four gate polys cross all of it; the node is the
 # part between gate 2 and gate 3 (y 3388-3449). From the top: VSS, gate 1 (y 3319-3343), gate 2
@@ -1147,7 +1147,7 @@ P 2212,5492:2856,5508
 P 2850,5487:2890,5517
 C 2870,5502
 M 2871,5488 y5975 w=12
-N P 2450,3376 tla_w3376
+N P 2450,3376 c4l3_co
 # gate 3: poly y 3451-3473 from a pad with a contact (2239,3463) at the top end of the metal
 # x 2239, which runs south 2,170 px to a contact (2239,5632) on the pad of a poly that leaves
 # east along y 5622-5642 (drawn only at the pad; amrw draws it on: port (2300, 5622-5642))
@@ -1364,7 +1364,6 @@ M 2696,4781 y4905 w=14
 N M 2696,3600 rcs_u3288_n
 @alias rcs_u3288_n rcs_thin_w
 @alias sl_l3 rcs_u3288_n            # run 13: thin W ends on the pad of the poly row that is the top of ur's sl_l3 (through W's `?M` stretches only)
-@alias c4l3_co tla_w3376              # run 13: tla_w3376's metal ends on pads whose poly lands on the H1 end blob of ur's top counter row
 
 # ====================================================================
 # ---- run 14, piece r2f: the supply metal of the strip y 6350-6560, between tl1's and tl2's rails (drawn to y 6350) and ur's (drawn from y 6560).

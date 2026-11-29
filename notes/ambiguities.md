@@ -213,10 +213,10 @@ sources are traced.
 **Where.** `trace/tla.txt`, the column x 3028-3063 above gate E0. A poly band (gate
 `clk_tl`, y 4535-4558) crosses the column between the node `rcs_cond` and the column's
 top end (y 4512-4532). Directly above that end sits the poly pad (3024-3066, 4455-4522) at
-the bottom of the metal `rcs_cond_lat`.
+the bottom of the metal `rcs_cond_inv`.
 
 **Reading adopted (drawn `?B`).** The pad overlaps the column top and is tied to it by a
-buried contact: the band is a pass transistor, and `rcs_cond_lat` is a dynamic latch that
+buried contact: the band is a pass transistor, and `rcs_cond_inv` is a dynamic latch that
 takes `rcs_cond` while `clk_tl` is high. Evidence: the pad's lower edge is a much
 heavier dark band than its other edges (clean shot, 5.8x); the pad has no other poly
 leaving it, so without the tie the metal would end on nothing; and the circuit makes
@@ -231,13 +231,13 @@ of the metal's end, so it may be an artefact). Then the band would be a second p
 NOT(`rcs_cond` AND `clk_tl` OR `rcs_x1`), would reduce to NOT `rcs_x1`: a gate
 with a term that can never be true. That is why this reading was not adopted.
 
-**To settle it.** Simulation will not distinguish them easily; find where `rcs_cond_lat`'s
+**To settle it.** Simulation will not distinguish them easily; find where `rcs_cond_inv`'s
 other end goes (poly west along y 4010-4030 from the pad at (3040,4028)): a latch node must
 end on a gate.
 
 **Correction 2026-11-18 (`tl2`, Tom Seddon).** The pass transistor's gate is not `clk_tl`: the gate row
 y 4535-4558 ends at x 3122, and the gate is `tl3_w3982` (`trace/tla.txt` fixed, 1915f94, fa2a849).
-So "`rcs_cond_lat` takes `rcs_cond` while `clk_tl` is high" above is not supported; it is
+So "`rcs_cond_inv` takes `rcs_cond` while `clk_tl` is high" above is not supported; it is
 sampled while `tl3_w3982` is high. The ambiguity itself (the `?B` at the column's top) is
 untouched. `rcs_n4200` keeps its `clk_tl` gate (contact (3150,4160)).
 
@@ -250,7 +250,7 @@ independent review confirmed the field strip and the band. Two of the three reas
 longer hold: the pad has other polys (its west arm gates `rcs_bd3330`'s unit; the metal's north end
 is on an inverter's load), and the "degenerate unit" argument assumed the gate was `clk_tl`. So the
 band of `tl3_w3982` is a second pull-down: **`rcs_cond` = NOR(`rcs_cond_n`, `tl3_w3982`)** (FIRM),
-and `rcs_cond_lat` is not a latch node: it is driven by an inverter of `rcs_cond` (AMB-031).
+and `rcs_cond_inv` is not a latch node: it is driven by an inverter of `rcs_cond` (AMB-031).
 `trace/tla.txt` fixed (d64bc8c: the `?B` removed, the pad's poly ended at y 4504, the column begun
 at y 4514).
 
@@ -691,15 +691,15 @@ box (8355-8385, 4835-4865) at the end of `sl_eq_r5_n`'s L, read as a buried cont
 ## AMB-029: the feedback of the pair `rcs_n4200` / `rcs_bd3330` through one load tie (2026-11-18)  (resolved 2026-11-29, `tl2` run 6: the tie drawn firm)
 
 Proposed by `tl2` (Tom Seddon, `notes/blocks/tl2.md`, Ambiguity 17). Firm: piece 2's node is
-`rcs_bd3330` (buried contact (3048-3072, 4362-4390); two readers), and `tl2_w4260` is one poly, the
+`rcs_bd3330` (buried contact (3048-3072, 4362-4390); two readers), and `rcs_bd3330` is one poly, the
 gate of piece 2's load and the west gate of `rcs_n4200`'s third pull-down. Assumed: the tie box
 (2926-2950, 4298-4334; heavy outline, paler centre, four shots, not resolved at 10x) joins that poly
 to the node, which makes the pair cross-coupled: `rcs_bd3330` = NOT(`rcs_n4200` OR (`clk_tl` AND
-`rcs_cond_lat`)), `rcs_n4200` = NOT((`clk_tl` AND `rcs_cond`) OR `rcs_x1` OR `rcs_bd3330`). For: the
+`rcs_cond_inv`)), `rcs_n4200` = NOT((`clk_tl` AND `rcs_cond`) OR `rcs_x1` OR `rcs_bd3330`). For: the
 poly has no other end; without the tie two gates hang on an undriven net. Also in `tl2.md`: the
 node crosses a 24 px gap between two metals at (3006-3032, 4390-4403), drawn firm (two readers);
 `tla`'s VSS arm y 3818-3836 reads field-like in the chip-2 stripped shot, left as drawn (Ambiguity 18).
-Updated 2026-11-18 (`tl2` run 4): with `rcs_cond_lat` = NOT `rcs_cond` (AMB-031) the pair reads as a D
+Updated 2026-11-18 (`tl2` run 4): with `rcs_cond_inv` = NOT `rcs_cond` (AMB-031) the pair reads as a D
 latch for `rcs_cond` on `clk_tl`, with true and inverted data, open while `clk_tl` is high.
 
 **Resolved 2026-11-29** (`tl2` run 6, piece `t2`; review round 10): the tie box, (2927-2948, 4304-4326) in the gap
@@ -729,7 +729,7 @@ agree; in `tla`'s copy the foot is seen in both metal shots, which makes one loo
 a poly end in the same gap). The box that `tla` could not place, (3046-3066, 3411-3431) on `rcs_u3425`,
 is drawn (run 12): a buried contact with a poly tab of 16 px that ends closed at x ~3082. The same build
 is on the top unit's node west of R1 and (run 14, found by its review) on node N of `rcs_n4200`'s unit,
-(3046-3084, 4191-4213) under the metal `rcs_cond_lat`: unused in these copies (R39).
+(3046-3084, 4191-4213) under the metal `rcs_cond_inv`: unused in these copies (R39).
 
 **Resolved 2026-11-29** (`tl3` run 14, piece `pj`; review round 16, no findings): read at its own place, in the open,
 in all four shots. The vertical poly ends in a foot (`P 3704,4183:3728,4201`, was `?P`) onto the tie box of the lower
@@ -742,24 +742,24 @@ only by AMB-033. Not seen: poly through the band itself; a field strip under abo
 measurement. The band's width and shape alone do not show a poly entering a box (the upper tie box has the same band
 on its west side, where no poly enters). The same test is proposed for `tla`'s mirror image (AMB-022).
 
-## AMB-031: `rcs_cond_lat` is `tl2_w4080` only through a load tie (2026-11-18)  (resolved 2026-11-29, `tl2` run 6: the tie drawn firm)
+## AMB-031: `rcs_cond_inv` is the wire `tl2` called w4080 only through a load tie (2026-11-18)  (resolved 2026-11-29, `tl2` run 6: the tie drawn firm)
 
 Proposed by `tl2` (Tom Seddon, run 4; `notes/blocks/tl2.md`, Ambiguities 19 and 22). The inverter of
-`rcs_cond` between R2 and R3 at y 4005-4145 has its node `tl2_w4080` under thin metal E; its load's
-plate is one firm poly with `rcs_cond_lat`'s row, pad and metal. The two are joined only by a
+`rcs_cond` between R2 and R3 at y 4005-4145 has its node `rcs_cond_inv` under thin metal E; its load's
+plate is one firm poly with `rcs_cond_inv`'s row, pad and metal. The two are joined only by a
 heavy-outlined box below the plate (x 2872-2900, y 4113-4141), drawn `?P`, `?D`, `?B`: that the
 plate's tab enters the box and that the diffusion under it joins the node's strip 7 px east are read
-from shape and place. **Aliased (`@alias rcs_cond_lat tl2_w4080`), not renamed.** For: the node has no
-other exit and `rcs_cond_lat` no other driver. If wrong, `rcs_cond_lat` is driven by nothing and
-`tl2_w4080` drives nothing. Rests on it: `rcs_cond_lat` = NOT `rcs_cond`, and AMB-029's reading as a
-D latch. The name `rcs_cond_lat` is kept until the tie is settled (it is no latch node; `tl2`
+from shape and place. **Aliased (an `@alias` line; merged by the refresh of 2026-11-29, after `tl2` run 6), not renamed.** For: the node has no
+other exit and `rcs_cond_inv` no other driver. If wrong, `rcs_cond_inv` is driven by nothing and
+The wire `tl2` called w4080 drives nothing. Rests on it: `rcs_cond_inv` = NOT `rcs_cond`, and AMB-029's reading as a
+D latch. The name `rcs_cond_inv` is kept until the tie is settled (it is no latch node; `tl2`
 suggests `rcs_cond_inv`).
 
 **Resolved 2026-11-29** (`tl2` run 6, piece `t3`; review round 10): the box (2874-2898, 4114-4138) is read at its own
 place: a tab of the plate across one band onto a tie-box centre (all four shots), and the node's narrow strip under
 thin E opening west into the box with no edge line on the rows y 4120-4132 (both stripped shots; the reviewer
-measured the same). Drawn firm: **`rcs_cond_lat` = NOT `rcs_cond` is FIRM.** The rename this entry held back is free
-for a refresh (the master list's `rename` row; `tl2_w4080` is an alias of it).
+measured the same). Drawn firm: **`rcs_cond_inv` = NOT `rcs_cond` is FIRM.** The rename this entry held back is free
+for a refresh (the master list's `rename` row; `rcs_cond_inv` is an alias of it).
 
 ## AMB-032: is the middle cluster's thin metal x 3948-3962 one metal? (2026-11-18)
 

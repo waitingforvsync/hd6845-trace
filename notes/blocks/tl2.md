@@ -13,13 +13,13 @@ connection changed). Both load ties that kept the step-condition latch marked ar
 build `tla` (runs 6-9) and `tl1` (runs 9-10) read at their loads, and are drawn firm:
 
 ```
-rcs_bd3330   = NOT( rcs_n4200 OR (clk_tl AND rcs_cond_lat) )        piece t2: its load's tie (the box in the gap, (2936,4315)) is read
+rcs_bd3330   = NOT( rcs_n4200 OR (clk_tl AND rcs_cond_inv) )        piece t2: its load's tie (the box in the gap, (2936,4315)) is read
 rcs_n4200    = NOT( (clk_tl AND rcs_cond) OR rcs_x1 OR rcs_bd3330 ) the cross-coupling runs over that tie: firm
-rcs_cond_lat = NOT rcs_cond                                         piece t3: the inverter's tie (the box below the plate, (2885,4130)) is read
+rcs_cond_inv = NOT rcs_cond                                         piece t3: the inverter's tie (the box below the plate, (2885,4130)) is read
 ```
 
 `tools/unsure.py --equations`: all three FIRM (they were DEPENDS), 1,011 of 1,464 equations firm; `tools/unsure.py
---names rcs_bd3330` and `--names rcs_cond_lat`: 0 nets joined only through uncertain items. The oval at the top
+--names rcs_bd3330` and `--names rcs_cond_inv`: 0 nets joined only through uncertain items. The oval at the top
 of `rcs_bc3460`'s load plate is an island of field (`tla` run 6 read it so and drew the tie beside it): the
 uncertain widening this file drew over it is removed. The lower-left corner of piece 2's VSS box is field: the box
 is drawn with its notch. `tools/sameconn.py 0196000f`: connections identical, the package alone and every trace
@@ -43,21 +43,21 @@ No uncertain item on any of them. R3 therefore hangs from the same VSS plane as 
 notes: the plane's lower edge at y 2507; drawn here east of `tl1`'s piece to its end at x 3388).
 Full extraction: 2346 nets, 4158 transistors, 0 errors, 0 warnings.
 
-2026-11-18 11:00 +0000 (run 4, Tom Seddon). **Partial: `rcs_cond_lat`'s poly followed to its end, and the
+2026-11-18 11:00 +0000 (run 4, Tom Seddon). **Partial: `rcs_cond_inv`'s poly followed to its end, and the
 junction of AMB-009 re-read** (pieces 3 and 4; 2 transistors added, one of `tla`'s changed
 from a pass transistor to a pull-down). The poly that `tla` left "not followed" west under R3
 at y 4010-4030 is the gate poly of the load of an undrawn inverter between R2 and R3
 (y 4005-4145), whose pull-down is gated by the west end of `rcs_cond`'s band:
 
 ```
-tl2_w4080    = NOT rcs_cond                    piece 3: the inverter's node. Marked: only the load's tie is uncertain
-rcs_cond_lat = tl2_w4080                       through that tie (`?`, as every load tie of the cluster): an alias
+rcs_cond_inv    = NOT rcs_cond                    piece 3: the inverter's node. Marked: only the load's tie is uncertain
+rcs_cond_inv = tl2's w4080                       through that tie (`?`, as every load tie of the cluster): an alias
 rcs_cond     = NOR(rcs_cond_n, tl3_w3982)      piece 4: tla had NOT rcs_cond_n and a pass transistor. FIRM
 ```
 
-So `rcs_cond_lat` is not a dynamic latch node: it is the output of a static inverter,
+So `rcs_cond_inv` is not a dynamic latch node: it is the output of a static inverter,
 NOT `rcs_cond`. The junction that made it one (AMB-009: a buried contact from the top of
-`tla`'s column at (3045,4515) to the pad at the foot of `rcs_cond_lat`'s metal) is not there: the
+`tla`'s column at (3045,4515) to the pad at the foot of `rcs_cond_inv`'s metal) is not there: the
 column's top is a diffusion band that runs west to the VSS box of piece 2, with a strip of
 field between it and the pad (both chip-2 shots and the chip-1 metal shot). The band of
 `tl3_w3982` is therefore a second pull-down of `rcs_cond`'s gate (`trace/tla.txt` corrected in a
@@ -71,7 +71,7 @@ rcs_bd3330 = NOT( (clk_tl AND NOT rcs_cond) OR rcs_n4200 )
 
 while `clk_tl` is high (CLK high) `rcs_bd3330` follows `rcs_cond` and `rcs_n4200` its inverse; while
 it is low the pair holds; `rcs_x1` high forces `rcs_n4200` low. (Marked: the pair's cross-coupling
-and `rcs_cond_lat` = NOT `rcs_cond` each run through one load tie.) Full extraction: 2347 nets,
+and `rcs_cond_inv` = NOT `rcs_cond` each run through one load tie.) Full extraction: 2347 nets,
 4158 transistors, 0 errors, 0 warnings.
 
 2026-11-18 03:02 +0000 (run 3, Tom Seddon). **Partial: the gate column east of R3 traced where
@@ -81,7 +81,7 @@ their drivers or all their inputs:
 
 ```
 rcs_bc3460 = NOR(rcs_e3, rcs_e4, tl5_w4937, clk_tl)                 piece 1; tla had NOR(rcs_e3, rcs_e4). FIRM
-rcs_bd3330 = NOT( rcs_n4200 OR (clk_tl AND rcs_cond_lat) )           piece 2; no driver was known. Marked: the load's tie
+rcs_bd3330 = NOT( rcs_n4200 OR (clk_tl AND rcs_cond_inv) )           piece 2; no driver was known. Marked: the load's tie
 rcs_n4200  = NOT( rcs_x1 OR rcs_bd3330 OR (clk_tl AND rcs_cond) )    tla's unit, with a second gate on its third
                                                                      pull-down. Marked: the same tie
 ```
@@ -89,16 +89,16 @@ rcs_n4200  = NOT( rcs_x1 OR rcs_bd3330 OR (clk_tl AND rcs_cond) )    tla's unit,
 Piece 1 is two pull-downs with no load of their own, whose node is `tla`'s `rcs_bc3460` by a
 diffusion strip under the rail and thin metal E. Piece 2 is a second AND-OR-INVERT unit below
 `tla`'s `rcs_n4200`: a load, a pull-down gated by `rcs_n4200`, and a pull-down gated by
-`clk_tl` in series with one gated by `rcs_cond_lat`. Its node is `rcs_bd3330` (a buried contact
-onto the row y 4374, drawn without `?`). **The poly that is its load's gate (`tl2_w4260`) also
+`clk_tl` in series with one gated by `rcs_cond_inv`. Its node is `rcs_bd3330` (a buried contact
+onto the row y 4374, drawn without `?`). **The poly that is its load's gate (`rcs_bd3330`) also
 runs north and is a gate of `rcs_n4200`'s unit**: the band y 4230-4250 under R3, which `tla`
 had drawn as one poly with `rcs_x1`'s row; the two are separate polys over two columns of
 diffusion (the review's two rounds; `tla`'s trace corrected, commit 0239da7). Through the
 load's tie, which is `?` like every load tie of the cluster, that poly is the node, so **the
 two units are a cross-coupled pair**: a latch that can change only while `clk_tl` is high
-(`rcs_cond` high forces `rcs_n4200` low, `rcs_cond_lat` high forces `rcs_bd3330` low) and holds
+(`rcs_cond` high forces `rcs_n4200` low, `rcs_cond_inv` high forces `rcs_bd3330` low) and holds
 while it is low, with `rcs_x1` a third input that forces `rcs_n4200` low at any time. The join
-of `tl2_w4260` and `rcs_bd3330` is only through that `?` tie (`tools/unsure.py --names
+of the wire `tl2` called w4260 and `rcs_bd3330` is only through that `?` tie (`tools/unsure.py --names
 rcs_bd3330`): an assumption, see Ambiguity 17. `rcs_x1`'s driver is still not found. `tla`'s
 step formula does not change. Full extraction: 2271 nets, 4051 transistors, 0 errors,
 0 warnings.
@@ -112,13 +112,13 @@ all on geometry without `?`, and one correction to `tla`'s trace (see "The bus f
 ```
 rcs_x1       one net: track I (y 3494-5380)
 tl3_w3982 = the gate of tla's pass transistor     tracks F (middle piece) and J (lower piece); NOT clk_tl
-tl1_w3594 = tl3_w3722                             track H (upper piece)
+tl1_w3594 = tl3's w3722                             track H (upper piece)
 tl1_w2637 = the wire `tl3` called w3333                             track D (upper piece) and the row y 3202
-rcs_a2, tl3_w3419 = tl3_w3896         tla's row y 3761; track J (upper piece)
+rcs_a2, tl3_w3419 = tl3's w3896         tla's row y 3761; track J (upper piece)
 ```
 
 so that the full extraction now reads `rcs_a2 = NOR(tl1_w3594, tl3_w3803)` (FIRM in
-`tools/unsure.py --equations`), `rcs_cond_lat` is `rcs_cond` passed while `tl3_w3982` is high
+`tools/unsure.py --equations`), `rcs_cond_inv` is `rcs_cond` passed while `tl3_w3982` is high
 (not while `clk_tl` is: the review found that `tla`'s gate row does not reach `clk_tl`'s pad), and the clear
 of tl1's two latches, the clear of tl3's latch, `rcs_b1`'s input x1 and `rcs_n4200`'s input are
 one signal. After merging main (tl3's later runs) nine more rows meet tl3's at x 3533 ("Joins made when main
@@ -146,8 +146,8 @@ undrawn contacts (see Not done).
 | x 2860-3100, y 2940-5300 | `tla`'s east gate column on R3 (traced by `tla`) |
 | x 3085-3533, y 2630-5700 | bus field: ten vertical metal positions (pitch 43.5: A 3108, B 3152, C 3196, D 3240, E 3283, F 3326, G 3369, H 3413, I 3456, J 3499), in pieces, with poly rows and pads. `tla` drew A-E and G's upper piece; **run 2 drew the rest** (D upper, F x3, G lower, H x2, I x2, J x2) |
 | x 2860-3100, y 3690-3840 | **run 3, piece 1**: two pull-downs on `rcs_bc3460` (gates: the rows y 3722 and y 3808) between `tla`'s VSS boxes, with the node's strip west under R3 and south under thin metal E |
-| x 2785-3175, y 4230-4530 | **run 3, piece 2**: the AND-OR-INVERT unit that drives `rcs_bd3330`, cross-coupled (through its load's tie) with `tla`'s `rcs_n4200`: load between R2 and thin E (y 4275-4349), the node's column under thin E and the gap, a wire under R3 (y 4344-4356), columns under R3's east edge and under the thin metal x 3025-3059, three gates (`rcs_n4200`'s band y 4370-4390, the `clk_tl` row y 4407-4424, the arm y 4462-4481 of `rcs_cond_lat`'s pad), a VSS box with a contact (2990,4513), the buried contact (3048-3072, 4362-4390) to the row y 4374. **Run 6, piece `t2`**: the load's tie, the box (2927-2948, 4304-4326) at the south end of the plate's poly in the gap, firm |
-| x 2786-2990, y 4005-4145 | **run 4, piece 3**: the inverter of `rcs_cond`: VCC box under R2 (contact (2804,4084)), load plate in the open (x 2843-2896, y 4048-4110) on `rcs_cond_lat`'s poly, node box under thin E with a narrow strip south to the tie, pull-down in the gap between thin E and R3 (gate: the west end of `tla`'s g1 band, turned north), source on `tla`'s VSS box (contact (2985,4070)). **Run 6, piece `t3`**: the tie, the box (2874-2898, 4114-4138) below the plate with a tongue of the node's strip, firm |
+| x 2785-3175, y 4230-4530 | **run 3, piece 2**: the AND-OR-INVERT unit that drives `rcs_bd3330`, cross-coupled (through its load's tie) with `tla`'s `rcs_n4200`: load between R2 and thin E (y 4275-4349), the node's column under thin E and the gap, a wire under R3 (y 4344-4356), columns under R3's east edge and under the thin metal x 3025-3059, three gates (`rcs_n4200`'s band y 4370-4390, the `clk_tl` row y 4407-4424, the arm y 4462-4481 of `rcs_cond_inv`'s pad), a VSS box with a contact (2990,4513), the buried contact (3048-3072, 4362-4390) to the row y 4374. **Run 6, piece `t2`**: the load's tie, the box (2927-2948, 4304-4326) at the south end of the plate's poly in the gap, firm |
+| x 2786-2990, y 4005-4145 | **run 4, piece 3**: the inverter of `rcs_cond`: VCC box under R2 (contact (2804,4084)), load plate in the open (x 2843-2896, y 4048-4110) on `rcs_cond_inv`'s poly, node box under thin E with a narrow strip south to the tie, pull-down in the gap between thin E and R3 (gate: the west end of `tla`'s g1 band, turned north), source on `tla`'s VSS box (contact (2985,4070)). **Run 6, piece `t3`**: the tie, the box (2874-2898, 4114-4138) below the plate with a tongue of the node's strip, firm |
 | x 3004-3063, y 4504-4530 | **run 4, piece 4**: the top of `tla`'s column above the band of `tl3_w3982`: a diffusion band west to piece 2's VSS box; no tie to the pad above (AMB-009) |
 | y 2500-2960 | horizontal metal tracks and rows north of the cluster: `tla`'s (y 2728), run 2's (y 2640, 2812 and the rows), and **run 5, piece 5**: `tl4_w4068`'s metal y 2554 with its east pad (3453,2553) and the poly north from it; `sl_eq_r5_n`'s pad (2868,2596) and metal y 2598 / x 3503 / y 2509; the VSS arm y 2893-2948 onto R3's top; the VSS plane's lower edge (y 2507, to x 3388) |
 | x 2817-3180, y 5900-6300 | the small cluster's east half: **this piece** |
@@ -198,7 +198,7 @@ Evidence (commands in `cache/scratch/tl2/survey.md`):
 
 ### The thin metals over the units
 
-- `tla_w3376`'s metal x 2865-2877: one line from `tla`'s pad (2870,5502) south through the
+- `c4l3_co`'s metal x 2865-2877: one line from `tla`'s pad (2870,5502) south through the
   cluster and out of the strip at y 6350 (`follow.py 2870 6100 N` runs to y 5498, `S` to
   y 6374). Dim over the upper tie box (y 5981-6010), no pad, no bright centre.
 - `rcs_thin_e` (thin metal E, x 2906-2920): on south from `tla`'s piece (y 5400) to a pad with
@@ -252,15 +252,15 @@ pad.
 | `tl1_w2637` = the wire `tl3` called w3333 | track D upper: tl1's metal from the pad (2827,2637) east along y 2640, south at x 3241 to y 3214 | pad (3240,3204); row east along y 3202 to x 3522, south (poly in the open) to y 3334, east into tl3's row y 3333: **the data of tl3's latch** |
 | `rcs_bd3330` (tla) | track D middle (tla's, y 3314-4390) | its bottom pad (3237,4376), not drawn by tla; row west along y 4374 to x 3072 and on into the gate column (not traced) |
 | `tl5_w4937` | track F upper, y 2630-3732 | top pad (3324,2639), row east along y 2639 out of the strip; bottom pad (3322,3722), row west along y 3722, drawn to x 3100 (it goes on west under track A into the gate column: not traced) |
-| `tl3_w3982` | track F middle, y 4278-4470; track J lower, y 3972-5374 and east along y 5374 out of the strip (the follower: on to x 3607, south to (3608,5942), in tl3's strip) | F's bottom pad (3322,4460): row west along y 4461 to x 3105-3125, **south under track A** into the east end of tla's row y 4535-4558, **the gate row of tla's pass transistor at (3046,4546)** (`rcs_cond` to `rcs_cond_lat`). That row ends at x 3122 as the foot of this poly; it does **not** reach track B's pad (3152,4548), 14 px of field between, so this net is not `clk_tl` (review round 1; `tla`'s row corrected, commit 1915f94). F's top pad (3325,4287): row east along y 4285 through the pad of J's tap (3497,4287) and on out of the strip. J's top pad (3497,3982): row east into tl3's row y 3982, gate 2 of tl3's NOR 2. **Driver not found**: the net's two open ends are the row y 4285 at x 3533 and J's arm |
+| `tl3_w3982` | track F middle, y 4278-4470; track J lower, y 3972-5374 and east along y 5374 out of the strip (the follower: on to x 3607, south to (3608,5942), in tl3's strip) | F's bottom pad (3322,4460): row west along y 4461 to x 3105-3125, **south under track A** into the east end of tla's row y 4535-4558, **the gate row of tla's pass transistor at (3046,4546)** (`rcs_cond` to `rcs_cond_inv`). That row ends at x 3122 as the foot of this poly; it does **not** reach track B's pad (3152,4548), 14 px of field between, so this net is not `clk_tl` (review round 1; `tla`'s row corrected, commit 1915f94). F's top pad (3325,4287): row east along y 4285 through the pad of J's tap (3497,4287) and on out of the strip. J's top pad (3497,3982): row east into tl3's row y 3982, gate 2 of tl3's NOR 2. **Driver not found**: the net's two open ends are the row y 4285 at x 3533 and J's arm |
 | `tl3_w4546` | track F lower, y 4538-5496, east along y 5496 | top pad (3322,4548), row east along y 4547 out of the strip; the arm's end pad (3518,5498), whose poly goes on east |
 | `rcs_in1` (tla) | track G upper (tla's) | - |
 | `tl3_w5025` | track G lower, y 5014-5424 | top pad (3368,5025), row east along y 5025; bottom pad (3368,5414), row east along y 5415; both out of the strip |
-| `tl1_w3594` = `tl3_w3722` | track H upper, y 2890-3732 | top pad (3410,2899) in the middle of tl1's row y 2899, which runs on east out of the strip; bottom pad (3410,3722), row east into tl3's row y 3722: **gate 1 of tl3's NOR 1** |
+| `tl1_w3594` = the wire `tl3` called w3722 | track H upper, y 2890-3732 | top pad (3410,2899) in the middle of tl1's row y 2899, which runs on east out of the strip; bottom pad (3410,3722), row east into tl3's row y 3722: **gate 1 of tl3's NOR 1** |
 | `tc1_o3527` | track H lower, y 4408-5435, east along y 5435 out of the strip (the follower: to (3571,5435)) | top pad (3410,4418), row east along y 4417 out of the strip; tap (3410,4764), row east into tl3's row y 4763 (gate 2 of tl3's NOR 4) |
 | `tl5_w2722` (tla) | track I upper, y 2674-3256 | bottom pad (3452,3246) at the east end of tla's row y 3246; top pad (3454,2683), row east along y 2683 out of the strip |
 | `rcs_x1` | track I lower, y 3494-5380: one metal, four contacts | top pad (3454,3504): its poly runs south (x 3446-3470) into the east end of tla's row y 3547 (`rcs_x1`; the row ends there) and east into tl3's row y 3506 (**the clear of tl3's latch**). Tap (3452,4199): poly west by a step (x 3402-3426, in the open) down to tla's row y 4240 (`rcs_x1`), and east along y 4201 out of the strip. Tap (3452,5112): row east along y 5110 out of the strip. Bottom pad (3454,5371) in the middle of tl1's row y 5371 (`rcs_x1`, **the clear of tl1's two latches**), which runs on east under J's arm out of the strip |
-| `tl3_w3419` = `tl3_w3896` | track J upper, y 3408-3904 | top pad (3497,3418), row east into tl3's row y 3419 (the inverted output of tl3's latch); bottom pad (3497,3894), row east into tl3's row y 3896 (gate 1 of tl3's NOR 2) |
+| `tl3_w3419` = the wire `tl3` called w3896 | track J upper, y 3408-3904 | top pad (3497,3418), row east into tl3's row y 3419 (the inverted output of tl3's latch); bottom pad (3497,3894), row east into tl3's row y 3896 (gate 1 of tl3's NOR 2) |
 | `tl3_w3939` | none (poly) | tl3's row y 3939 (NOR 2's output) comes west to x 3460, runs **south under track I** (x 3451-3469) to y 4111 and east again out of the strip |
 | `tl3_w4373` | none (poly) | a U open to the east: row y 4374 from x 3364, a vertical **under track G** (x 3364-3380) to y 4503, row y 4503; both rows out of the strip |
 | `rcs_a2` | none (poly) | tla's row y 3761 from the pad (3103,3762) on track A, drawn by tla to x 3400, runs on east into tl3's row y 3765: **the output of tl3's NOR 1** |
@@ -272,7 +272,7 @@ What follows from the joins (extracted, all on geometry without `?`):
 ```
 rcs_a2    = NOR(tl1_w3594, tl3_w3803)       FIRM   (tl3's NOR 1; rcs_a2 is an input of rcs_c1, rcs_b1)
 tl3_w3939 = NOR(tl3_w3419, tl3_w3982)       as in tl3 (NOR 2); tl3_w3982 is also the gate of the pass transistor
-                                            rcs_cond -> rcs_cond_lat at (3046,4546), which tla had on clk_tl
+                                            rcs_cond -> rcs_cond_inv at (3046,4546), which tla had on clk_tl
 rcs_b1    = NOR(rcs_a2, rcs_u3425, rcs_x1)         x1 is the common clear
 rcs_n4200 = NOT((clk_tl AND rcs_cond) OR rcs_x1)
 tl3_w3550 = NOT(rcs_x1 OR (tl3_w3233 AND tl3_w3373) OR tl3_w3419)     tl3's latch, cleared by x1
@@ -447,7 +447,7 @@ round a rectangle of field under R3 (x 2953-2985, y 4358-4440: pink, 174-191/117
   (x 2898-2936, y 4307-4338). W/L 23/48. The strap has no contact on the plate
   (`textmap.py 2838 4262 2895 4410 3`: bright A-D over the plate in both chips; its one contact
   is the pad below, bright centre (2866,4394) in a dark ring, green hole in the clean shot).
-  **The plate's gate poly, `tl2_w4260`, is also a gate of `rcs_n4200`'s unit** (found by the
+  **The plate's gate poly, `rcs_bd3330`, is also a gate of `rcs_n4200`'s unit** (found by the
   review's two rounds, each confirmed by the tracer): the plate's upper part runs east as an arm
   (y 4275-4292) into a vertical poly in the gap between thin E and R3 (x 2927-2947). That poly
   runs **north** to y 4235 and turns east into the band y 4230-4250 under R3 (x 2945-3000),
@@ -456,7 +456,7 @@ round a rectangle of field under R3 (x 2953-2985, y 4358-4440: pink, 174-191/117
   had the band as the west end of `rcs_x1`'s row (`rcs_x1`), one poly over one diffusion; the
   row from the east ends at x 3020, 20 px short of the band, and the diffusion under them is two
   columns (x 2950-2990 and x 3030-3066) with an island of field between (`tla`'s trace corrected,
-  commit 0239da7: one transistor 117/20 became two, 41/20 gated by `tl2_w4260` and 37/19 gated by
+  commit 0239da7: one transistor 117/20 became two, 41/20 gated by `rcs_bd3330` and 37/19 gated by
   `rcs_x1`). The poly is drawn firm. **The box, the tie, was drawn uncertain (`?P`, `?D`, `?B`) until run 6,
   which read it at its own place and drew it firm ("The load ties, read at their own places")**,
   as every load tie of this cluster was: it has a heavy outline and a paler centre in all four
@@ -469,7 +469,7 @@ round a rectangle of field under R3 (x 2953-2985, y 4358-4440: pink, 174-191/117
   y 4358: `px.py col 2970 4336 4362 2`; 196-201/159-166/130-146 from x 2952 to x 2997 without a
   break: `px.py row 4348 2940 3004 3`); a strip down R3's east edge (x 2990-3010, y 4344-4403:
   `px.py col 2998 4300 4530 5`); a band y 4390-4403 east across the 24 px gap between R3 and
-  the thin metal x 3025-3059 (`rcs_cond_lat`'s); and a column under that metal (x 3028-3054)
+  the thin metal x 3025-3059 (`rcs_cond_inv`'s); and a column under that metal (x 3028-3054)
   with a wider top (x 3028-3070, y 4362-4402).
 - **Output.** In the upper right of that top a heavy-outlined box (x 3048-3072, y 4362-4390):
   a buried contact to the west end of the row y 4374, the poly from track D's bottom pad
@@ -480,37 +480,37 @@ round a rectangle of field under R3 (x 2953-2985, y 4358-4440: pink, 174-191/117
   and ends at R3's west edge (x 2950-2953). It crosses the column: W/L 44/20. Below it the
   column goes on as a stub in the gap (to y 4418) and as a strip under thin E (x 2905-2924)
   south to y 4510, where it turns east along y 4492-4510 into the VSS box under R3.
-- **Pull-downs 2 and 3 in series, gates `clk_tl` and `rcs_cond_lat`.** The row y 4407-4424
+- **Pull-downs 2 and 3 in series, gates `clk_tl` and `rcs_cond_inv`.** The row y 4407-4424
   from track B's pad (3150,4418) (contact on `tla`'s metal, `clk_tl`; not drawn by `tla`) runs
   west under track A without a contact, under the thin metal and R3 to x 2977. It crosses both
   columns (two channels, 20/17 and 26/17, in parallel between X and the node below,
   `tl2_w4452`). Below the row the columns join again, widen west under R3 (x 2957-3009,
   y 4445-4462) and pass under the second gate, a band y 4462-4481 that is the west arm of
-  `rcs_cond_lat`'s pad (`tla`: pad x 3024-3066, y 4455-4522, contact (3045,4485)); W/L 52/19.
+  `rcs_cond_inv`'s pad (`tla`: pad x 3024-3066, y 4455-4522, contact (3045,4485)); W/L 52/19.
   Below it a VSS box (x 2957-3009, y 4482-4530) with a contact to R3 at (2990,4513), drawn by
   nobody before.
 
-Extracted (`tl2_w4260` is aliased to `rcs_bd3330` in the trace, across the tie; the two `DEPENDS` below are
+Extracted (the wire `tl2` called w4260 is aliased to `rcs_bd3330` in the trace, across the tie; the two `DEPENDS` below are
 `FIRM` since run 6):
 
 ```
-rcs_bd3330 = NOT((clk_tl & rcs_cond_lat) | rcs_n4200)             DEPENDS (tools/unsure.py --equations): the load's tie
-rcs_n4200  = NOT((clk_tl & rcs_cond) | rcs_bd3330 | rcs_x1)       DEPENDS; without ?: NOT((clk_tl & rcs_cond) | rcs_x1 | tl2_w4260)
-t62 (2870,4318) 23/48 load   t63 (2925,4380) 44/20 gate rcs_n4200   t64 (2983,4472) 52/19 gate rcs_cond_lat
+rcs_bd3330 = NOT((clk_tl & rcs_cond_inv) | rcs_n4200)             DEPENDS (tools/unsure.py --equations): the load's tie
+rcs_n4200  = NOT((clk_tl & rcs_cond) | rcs_bd3330 | rcs_x1)       DEPENDS; without ?: NOT((clk_tl & rcs_cond) | rcs_x1 | rcs_bd3330)
+t62 (2870,4318) 23/48 load   t63 (2925,4380) 44/20 gate rcs_n4200   t64 (2983,4472) 52/19 gate rcs_cond_inv
 t65 (3041,4416) 26/17 and t71 (3000,4416) 20/17, gate clk_tl, between the node and tl2_w4452
-in tla's unit: t67 (2970,4240) 41/20 gate tl2_w4260, t68 (3048,4240) 37/19 gate rcs_x1, both rcs_n4200 <-> vss
+in tla's unit: t67 (2970,4240) 41/20 gate rcs_bd3330, t68 (3048,4240) 37/19 gate rcs_x1, both rcs_n4200 <-> vss
 ```
 
 What is firm and what is not. Firm: the pull-downs of both units, the node's buried contact to
-`rcs_bd3330`'s row, and the poly `tl2_w4260` from the plate to the gate under R3. Marked until run 6
+`rcs_bd3330`'s row, and the poly the wire `tl2` called w4260 from the plate to the gate under R3. Marked until run 6
 (read there, firm): that the box at the poly's south end ties it to the node. With the tie the two AND-OR-INVERT units
 are a **cross-coupled pair**:
 
 - while `clk_tl` (CLK polarity) is low, `rcs_bd3330` = NOT `rcs_n4200` and `rcs_n4200` =
   NOR(`rcs_bd3330`, `rcs_x1`): the pair holds, and `rcs_x1` high forces `rcs_n4200` low (and so
   `rcs_bd3330` high);
-- while `clk_tl` is high, `rcs_cond` high also forces `rcs_n4200` low, and `rcs_cond_lat` high
-  forces `rcs_bd3330` low. `rcs_cond_lat` is `rcs_cond` as it was while `tl3_w3982` was last
+- while `clk_tl` is high, `rcs_cond` high also forces `rcs_n4200` low, and `rcs_cond_inv` high
+  forces `rcs_bd3330` low. `rcs_cond_inv` is `rcs_cond` as it was while `tl3_w3982` was last
   high (`tla`'s pass transistor), so in steady state the two agree and both outputs are then low
   for as long as the clock is high: **believed**, from the equations; not simulated.
 
@@ -563,7 +563,7 @@ class map of `tools/classmap.py` as text, right only under metal):
   B's pad: `px.py col 3014 4380 4500 3 metal,metal1,acid`: orange poly (blue 50-65) at
   y 4410-4425 between two edges; `px.py row 4414 2950 3140 5`; no contact of track A on it
   (`textmap.py 3090 4396 3132 4436 3`). Pad (3150,4418): seen with its ring on `s3_b.png`.
-- **The lower band is the arm of `rcs_cond_lat`'s pad**: the same column profile shows orange
+- **The lower band is the arm of `rcs_cond_inv`'s pad**: the same column profile shows orange
   poly (blue 53-63) in the gap at y 4464-4479, and `px.py row 4471 2924 3072 4`: gate-bright
   from x 2956 to x 3008, the gap's dark bar x 3014-3026, the pad's salmon from x 3028; both
   metal shots show the band's two edge lines running through the gap into the pad's outline
@@ -600,13 +600,13 @@ overlays `r4_ov1.png`, `r4_ov2.png`. The measurements, with their commands, are 
   (x 2843-2896, y 4048-4110: orange in the chip-2 stripped shot, 163-184/133-162/66-79; the
   strip's edges cross it as dark lines at y 4064-4068 and y 4092-4096, and the band between them
   is channel-bright in the clean shot, 193-222/101-152) into a box under thin metal E
-  (x 2897-2936, y 4067-4102, flat tan 197-209/176-186/135-146): the node, `tl2_w4080`.
-- **The plate is on `rcs_cond_lat`'s poly.** From the plate's top a vertical poly x 2878-2898 runs
+  (x 2897-2936, y 4067-4102, flat tan 197-209/176-186/135-146): the node, `rcs_cond_inv`.
+- **The plate is on `rcs_cond_inv`'s poly.** From the plate's top a vertical poly x 2878-2898 runs
   north to the row y 4011-4030 (`px.py col 2888 4000 4064 3`: poly colours in both chip-2 shots
   from y 4015 to y 4060 with no dark line across, 164-183/126-149/62-80 stripped); the row runs
   east under thin E (salmon 216-228/165-177/110-124 in the clean shot: poly over field) and
   through the gap (orange 132-163/105-128 stripped) onto `tla`'s piece under R3 and the pad
-  (3040,4028) of `rcs_cond_lat`'s metal. No contact of R3 on the row: a dim spot in the chip-2
+  (3040,4028) of `rcs_cond_inv`'s metal. No contact of R3 on the row: a dim spot in the chip-2
   metal shot at (2974,4023) has no dark ring, is not in the chip-1 metal shot, and the clean
   shot has no green hole there (`textmap.py 2944 3996 3012 4052 2 --acid`).
 - **Pull-down.** The node's box goes on east through the 28 px gap between thin E and R3: its
@@ -625,7 +625,7 @@ overlays `r4_ov1.png`, `r4_ov2.png`. The measurements, with their commands, are 
   from x 2974; `tla` draws that diffusion from x 2990) into the gap and turns north. Between the
   band and the node's diffusion the poly has one dark line 6-8 px wide (y 4100-4106 at x 2941,
   all four shots): the diffusion's lower edge under the poly. The poly's north end is free at
-  y 4052: 20 px of field lie between it and `rcs_cond_lat`'s row (`px.py col 2941 4026 4060 2`:
+  y 4052: 20 px of field lie between it and `rcs_cond_inv`'s row (`px.py col 2941 4026 4060 2`:
   bare ground in both metal shots at y 4036-4042, 155/156/88 and 139/137/75; the row's lower
   edge line at y 4030-4034, the end's at y 4048-4052). A green ring in the clean shot at
   (2937,4039), in that field, is the patch enclosed by the two metals' margins, the row and the
@@ -646,9 +646,9 @@ overlays `r4_ov1.png`, `r4_ov2.png`. The measurements, with their commands, are 
   had the box 25 px east, on the strip's end; the review placed it.) Nothing else leaves the
   node, so if the plate were not tied to it the unit would drive nothing.
 
-So `tl2_w4080` = NOT `rcs_cond` (the pull-down, the node and the plate's poly are drawn without
-`?`), and through the tie `rcs_cond_lat` = `tl2_w4080` (`@alias rcs_cond_lat tl2_w4080`;
-Ambiguity 19). `tools/unsure.py --equations rcs_cond`: `rcs_cond_lat = NOT rcs_cond` DEPENDS (on
+So `rcs_cond_inv` = NOT `rcs_cond` (the pull-down, the node and the plate's poly are drawn without
+`?`), and through the tie `rcs_cond_inv` = the wire `tl2` called w4080 (an `@alias` line, merged by the refresh of 2026-11-29;
+Ambiguity 19). `tools/unsure.py --equations rcs_cond`: `rcs_cond_inv = NOT rcs_cond` DEPENDS (on
 the tie: without it the load's gate is not on its node; FIRM since run 6), `rcs_cond = NOR(rcs_cond_n, tl3_w3982)`
 FIRM.
 
@@ -656,7 +656,7 @@ FIRM.
 
 `tla` had the band of `tl3_w3982` (y 4535-4558) as a pass transistor from `rcs_cond`'s node up to
 the column's top end, and that end tied to the pad (3024-3066, 4455-4522) at the foot of
-`rcs_cond_lat`'s metal by a buried contact drawn `?B` (AMB-009), which made `rcs_cond_lat` a dynamic
+`rcs_cond_inv`'s metal by a buried contact drawn `?B` (AMB-009), which made `rcs_cond_inv` a dynamic
 latch. AMB-009's reasons were the pad's heavy lower edge, that no other poly left the pad, and
 that the circuit made sense. Run 3 found the pad's west arm (a gate of piece 2) and piece 3
 finds the metal's other end on an inverter's load, so the pad needs no tie. Read again
@@ -758,7 +758,7 @@ chip-2 metal / chip-1 metal / chip-2 stripped / clean. What a tie-box centre rea
 149-163/139-149/85-99, 70-96/55-75/49-62; plate poly beside them has blue 44-60 in chip 2 and green 69-100 in
 chip 1. Overlays: `r6_t3_ov.png`, `r6_t2_ov.png`, `r6_t1_ov.png`, `r6_vss_ov.png` (5.5-6x, stripped shots).
 
-**Piece `t3`: the tie of the inverter of `rcs_cond`** (the node `tl2_w4080`; box outline x 2872-2900, y 4113-4141,
+**Piece `t3`: the tie of the inverter of `rcs_cond`** (the node `rcs_cond_inv`; box outline x 2872-2900, y 4113-4141,
 directly below the plate, west of thin metal E; in the open except for E's margin).
 
 - **The centre is a tie-box centre**: (2885,4130) 169/122/82, 131/117/67, 167/138/96, 86/75/55; the plate above it
@@ -783,9 +783,9 @@ directly below the plate, west of thin metal E; in the open except for E's margi
 - Not seen: poly through the band y 4114-4124, which is the standing of every tie box (`tla` run 6).
 
 Drawn: the tab `P 2876,4104:2894,4134`, the tongue `D 2878,4120:2921,4134`, the box `B 2874,4114:2898,4138`, in
-place of the three uncertain items. `rcs_cond_lat` = `tl2_w4080` = NOT `rcs_cond`, firm.
+place of the three uncertain items. `rcs_cond_inv` = the wire `tl2` called w4080 = NOT `rcs_cond`, firm.
 
-**Piece `t2`: the tie of `rcs_bd3330`'s load** (the poly `tl2_w4260`; the box in the 31 px gap between thin metal E
+**Piece `t2`: the tie of `rcs_bd3330`'s load** (the poly the wire `tl2` called w4260; the box in the 31 px gap between thin metal E
 and R3, at the south end of the poly column x 2927-2947).
 
 - **Down the gap's centre line the two metal shots and the chip-2 stripped shot agree** (`px.py col 2936 4284 4348
@@ -832,7 +832,7 @@ and R3, at the south end of the poly column x 2927-2947).
 
 Drawn: the column to y 4324 (`P 2927,4235:2948,4324`), the box `B 2927,4304:2948,4326`, and the node box under E
 with the box's ground as one rectangle (`D 2898,4307:2944,4338`; it was to x 2936), in place of the three
-uncertain items. `tl2_w4260` =
+uncertain items. `rcs_bd3330` =
 `rcs_bd3330` (the alias stays), so the pair `rcs_n4200` / `rcs_bd3330` is cross-coupled on firm geometry.
 
 **Piece `t1`: the oval at the top of `rcs_bc3460`'s load plate** (Ambiguity 15; `tla`'s unit). `tla` run 6 found the
@@ -862,7 +862,7 @@ clear of it; the pull-down stays 52/19.
 |---|---|---|---|---|
 | `tl1_w6022` | P | x 2817, y 6187-6203 | in | the third latch's output (`tl1`): the lower inverter's gate |
 | `tl1_w5936` | P | x 2817, y 6228-6247 | out | the upper inverter's output, on to `tl1`'s row and the metal x 2500 |
-| `tla_w3376` | M | x 2865-2877, y 6350 | ? | thin metal on south |
+| `c4l3_co` | M | x 2865-2877, y 6350 | ? | thin metal on south |
 | `rcs_thin_e` | P | x 3533, y 6316-6337 | ? | row east from the pad (2913,6327) |
 | `vss` | M | x 3257-3305, y 6350 | - | the metal from R3's foot, on south |
 | `rcs_mn3852` | P | x 2817, y 2848-2866 | out | row y 2857 to tl1's gates; comes through the strip from the east |
@@ -879,9 +879,9 @@ clear of it; the pull-down stays 52/19.
 | `tl1_w2637` | P | x 3540, y 3325-3343 | out | onto tl3's row y 3333 (tl1_w2637, the latch's data): alias |
 | `tl3_w3419` | P | x 3540, y 3410-3428 | in | tl3's row y 3419 (the latch's inverted output) to track J's upper piece |
 | `rcs_x1` | P | x 3540, y 3497-3515 | out | onto tl3's row y 3506 (rcs_x1, the latch's clear): alias |
-| `tl1_w3594` | P | x 3540, y 3713-3731 | out | onto tl3's row y 3722 (tl3_w3722, NOR 1 gate 1): alias |
+| `tl1_w3594` | P | x 3540, y 3713-3731 | out | onto tl3's row y 3722 (tl1_w3594, NOR 1 gate 1): alias |
 | `rcs_a2` | P | x 3540, y 3755-3773 | in | tl3's row y 3765 (rcs_a2, NOR 1's output) onto tla's row y 3761: alias |
-| `tl3_w3419` | P | x 3540, y 3886-3904 | out | from track J's upper piece onto tl3's row y 3896 (tl3_w3896, NOR 2 gate 1): alias |
+| `tl3_w3419` | P | x 3540, y 3886-3904 | out | from track J's upper piece onto tl3's row y 3896 (tl3_w3419, NOR 2 gate 1): alias |
 | `tl3_w3939` | P | x 3540, y 3930-3948 | in | tl3's row y 3939 (NOR 2's output), west to x 3460, south under track I |
 | `tl3_w3982` | P | x 3540, y 3973-3991 | out | from track J's lower piece onto tl3's row y 3982 (NOR 2 gate 2) |
 | `tl3_w3939` | P | x 3533, y 4102-4120 | out | the same poly back east along y 4111 |
@@ -957,12 +957,12 @@ clear of it; the pull-down stays 52/19.
    does nothing; the equation is the same either way. What lies under the row itself in the gap
    cannot be read: drawn as two channels (20 and 26 wide); one channel about 64 wide is as
    likely. Size only.
-12. **Is that stub tied to `rcs_cond_lat`'s pad?** The stub's bottom edge (y 4449) and the pad's
+12. **Is that stub tied to `rcs_cond_inv`'s pad?** The stub's bottom edge (y 4449) and the pad's
    red top outline (y 4454-4460) are adjacent, with a strip 7 px high between tan and the edge
    that is green in the clean shot under the metal (`px.py col 3040 4424 4472 2`;
    `textmap.py 3012 4352 3072 4512 3 --acid`: `g` at y 4442-4448 across x 3024-3050). Read as
    two features at minimum spacing (no box, no overlap: tan ends at y 4440, salmon begins at
-   y 4462). A buried contact there would tie `rcs_cond_lat` to the node between the two series
+   y 4462). A buried contact there would tie `rcs_cond_inv` to the node between the two series
    gates, i.e. to the drain of the transistor it gates: not a circuit. Not drawn.
 13. **The end of `rcs_n4200`'s gate poly** (x 2950-2953) and the east edge of the diffusion it
    crosses (x 2947-2950) coincide within what the photos resolve (both at R3's west edge). If
@@ -985,12 +985,12 @@ clear of it; the pull-down stays 52/19.
    135-142) and nothing else: read as diffusion on `p2_src.png`, where the strip has one outline
    with the turn east. Thin E has no contact on it (bright in both metal shots, `p2_gap.png`).
 
-17. **`tl2_w4260` = `rcs_bd3330`: joined only through piece 2's `?` tie** (run 3; an assumption,
+17. **The wire `tl2` called w4260 = `rcs_bd3330`: joined only through piece 2's `?` tie** (run 3; an assumption,
    tracing guide trap 17). Firm: the node of piece 2 is `rcs_bd3330` (buried contact, Ambiguity
-   9); `tl2_w4260` is one poly, the gate of piece 2's load and the west gate of `rcs_n4200`'s
+   9); `rcs_bd3330` is one poly, the gate of piece 2's load and the west gate of `rcs_n4200`'s
    third pull-down. Assumed: that the box at the poly's south end ties it to the node, which
    makes the two units a latch. The names are aliased in `trace/tl2.txt` (`@alias rcs_bd3330
-   tl2_w4260`), not renamed. For it: the poly has no other end, so without the tie two gates
+   rcs_bd3330`), not renamed. For it: the poly has no other end, so without the tie two gates
    hang on a net nothing drives; the box has a heavy outline and a paler centre in four shots.
    What would settle it: a better photo of the box. (The first fix after review round 1 had
    this poly joined to `rcs_x1`, taking `tla`'s row as one poly; round 2 found the break.)
@@ -1003,12 +1003,12 @@ clear of it; the pull-down stays 52/19.
    from the west. Left as `tla` drew and had reviewed it; the reviewer of run 3 could not check
    it either.
 
-19. **`rcs_cond_lat` = `tl2_w4080`: joined only through piece 3's `?` tie** (run 4; an assumption,
-   tracing guide trap 17). Firm: the pull-down gated by `rcs_cond` on `tl2_w4080`; the load's plate is one poly with
-   `rcs_cond_lat`'s row, pad and metal. Assumed: that the plate is tied to the node (the loop
+19. **`rcs_cond_inv` = the wire `tl2` called w4080: joined only through piece 3's `?` tie** (run 4; an assumption,
+   tracing guide trap 17). Firm: the pull-down gated by `rcs_cond` on `rcs_cond_inv`; the load's plate is one poly with
+   `rcs_cond_inv`'s row, pad and metal. Assumed: that the plate is tied to the node (the loop
    below the plate and the band to the strip's end, Logic). For it: the node has no other exit,
-   and `rcs_cond_lat` no other driver since piece 4. Aliased, not renamed. **Resolved, run 6**: the tie is
-   read (piece `t3`) and drawn firm; `tools/unsure.py --names rcs_cond_lat` lists nothing.
+   and `rcs_cond_inv` no other driver since piece 4. Aliased, not renamed. **Resolved, run 6**: the tie is
+   read (piece `t3`) and drawn firm; `tools/unsure.py --names rcs_cond_inv` lists nothing.
 20. **The gate poly of piece 3 across the diffusion's lower edge** (x 2938-2953, y 4100-4106): one
    dark line 6-8 px wide in all four shots, read as the diffusion's edge under one poly (two poly
    ends would need two outlines and field, about 15 px). If it were a break, the poly in the gap
@@ -1112,7 +1112,7 @@ One finding, which **changes a connection**:
    these joins"). Fixed: `tla`'s row cut at x 3122 in a commit of its own (1915f94); in
    `trace/tl2.txt` the alias `clk_tl` = `tl3_w3982` removed and the net labelled `tl3_w3982`;
    notes, ports, glossary and `notes/operation.md` corrected. The pass transistor
-   `rcs_cond` -> `rcs_cond_lat` is now gated by `tl3_w3982`.
+   `rcs_cond` -> `rcs_cond_inv` is now gated by `tl3_w3982`.
 Could not be checked: anything east of x 3547 (where J's arm goes); the rows y 3722 and y 4374
 west of x 3085 and x 3072; tla's row between x 3018 and x 3085.
 
@@ -1166,7 +1166,7 @@ Round 3: no findings.
 Round 1 (full review of both pieces, 2026-11-18 02:40 +0000, a fresh agent on claude-fable-5-2, at commit
 57acc95; 25 images in `cache/scratch/tl2/review-5/`). Told to suspect, in piece 2: the buried
 contact (3048-3072, 4362-4390) and whether the row y 4374 reaches it; the node's band across the
-gap between R3 and the thin metal; whether the band y 4462-4481 is one poly with `rcs_cond_lat`'s
+gap between R3 and the thin metal; whether the band y 4462-4481 is one poly with `rcs_cond_inv`'s
 pad and its west end free; a tie between the column under the thin metal and that pad; whether
 `rcs_n4200`'s crossing is a gate and passes the diffusion's edge; the narrow wire under R3 and
 the strip under thin E. In piece 1: the node's strip (diffusion, continuous into `tla`'s box,
@@ -1221,7 +1221,7 @@ pad; `sameconn` showing only the merge) and one error in what they joined:
    wrong. Tracer: `px.py row 4241 2984 3040 3`, `px.py col 3014 4196 4300 4` (clean shot green
    in the gap from y 4228 to y 4260; both metal shots not orange there), `review-6/gap_m.png`.
    Fixed: `tla`'s row and diffusion split (commit 0239da7, a commit of its own), the alias
-   `rcs_x1` = `rcs_bd3330` removed, the poly labelled `tl2_w4260` and aliased to `rcs_bd3330`
+   `rcs_x1` = `rcs_bd3330` removed, the poly labelled the wire `tl2` called w4260 and aliased to `rcs_bd3330`
    across the `?` tie. Now `rcs_n4200` = NOT((`clk_tl` AND `rcs_cond`) OR `rcs_x1` OR
    `rcs_bd3330`), and `rcs_bd3330`, `rcs_u3288` as before round 1's fix.
 
@@ -1250,7 +1250,7 @@ Round 3: no findings.
 
 Round 1 (full review of both pieces and of commit d64bc8c, 2026-11-18 11:27 +0000, a fresh agent on
 claude-fable-5-2, at commit 57f4875; 12 images in `cache/scratch/tl2/review-8/`). Told to suspect:
-whether there is field or one buried-contact box between `rcs_cond_lat`'s pad and the column top,
+whether there is field or one buried-contact box between `rcs_cond_inv`'s pad and the column top,
 and whether the band y 4514-4530 is diffusion and reaches the VSS contact (2990,4513); the
 junction of the gap poly with `tla`'s g1 band (an edge under one poly or a break), g1's run west
 under R3, and the gap poly's free north end against the row y 4011-4030 (the green ring at
@@ -1279,7 +1279,7 @@ Findings, each checked by the tracer; all four are geometry only:
    redrawn (`?P` tab, `?D` west from the strip's end, `?B` on the box). Same connection, still `?`.
 3. The pull-down's gate poly is x 2938-2957, drawn 15 wide. **Confirmed** (`px.py row 4080`: channel
    colour to x 2951, the edge at x 2957-2960): drawn to x 2957.
-4. Two comments in `trace/tla.txt` still said "pass transistor"; the name `rcs_cond_lat` now
+4. Two comments in `trace/tla.txt` still said "pass transistor"; the name `rcs_cond_inv` now
    misleads. **Confirmed**: comments corrected; the rename is proposed in the handoff.
 It could not check: the tie itself (both links cross heavy outlines); g1 under R3 at x 2953-2972
 rests on the clean shot and the chip-1 metal shot only.
@@ -1422,7 +1422,7 @@ Round 10: no findings that change a connection.
   as the follower shows (`cache/scratch/tl2/pieces_AE.txt`), except track B's two contacts above.
 - The rows under the foot east of x 2817 are done (y 5371, 5458 by run 2; the others by `tla`,
   `bw`, `amrw`).
-- `rcs_thin_e`'s row east of x 3533 (towards its driver) and `tla_w3376`'s metal south of
+- `rcs_thin_e`'s row east of x 3533 (towards its driver) and `c4l3_co`'s metal south of
   y 6350.
 - The VSS metal south of (3281,6350).
 
@@ -1474,7 +1474,7 @@ Round 10: no findings that change a connection.
   reviewer): an island of field; the load's tie is the box north-west of it, (2868-2900, 3835-3860), on a
   tongue of the same strip at y 3841-3855 (`tla` run 6). This file's run 6 already removed the `?D` that
   covered it.
-- Ports, `tla_w3376` M (x 2865-2877, y 6350) "thin metal on south", direction `?`: it ends 20 px south on a
+- Ports, `c4l3_co` M (x 2865-2877, y 6350) "thin metal on south", direction `?`: it ends 20 px south on a
   pad (2870,6370), and by a poly row, a thin metal x 3175 and a poly neck reaches the carry blob of `ur`'s top
   counter row: it is `c4l3_co`, direction in (`tla` run 13; `ports.d/tl2.txt` not edited). Ports, `vss` M
   (3281,6350): the rail runs on south into `ur`'s rail x 3274 (drawn by `tla` run 14).
