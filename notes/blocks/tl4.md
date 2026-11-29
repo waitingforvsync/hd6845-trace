@@ -16,10 +16,12 @@ chip 2's stripped shot. No transistor and no connection changes (`tools/sameconn
 identical, the package alone and every trace file). **`tl4_w4113` = NOT(`tl4_w4025` AND `tl4_w4068` OR `tl4_w4243`)
 and `tl4_w4243` = NOT(`rst_a` OR `tl4_w3928` AND `tl4_w4068` OR `tl4_w4113`) are FIRM** (`tools/unsure.py
 --equations`: 1,029 of 1,464 firm, was 1,027; the uncertain items stay 1,218, the cells' own). What is seen and
-what is not is under Logic, "The latch's two load ties". **A lesson for the ties still open**: the side through which
-a diffusion certainly enters a buried-contact box in the open (two firm node boxes of this column) is not lighter
-than a side that faces field; it carries a line as heavy as an outline, a sliver of 4-6 px and then the strip,
-12-13 px from the centre's edge (Logic, the controls; Ambiguity 15).
+what is not is under Logic, "The latch's two load ties". **A lesson for the ties still open**: in the open a
+buried-contact box has a ring round its centre on every side the poly does not arrive from (a line as heavy as an
+outline, a sliver of 4-6 px, a second line; 10-13 px in all), on the side a diffusion enters through and on the
+sides that face field alike (two firm node boxes of this column; review round 15). So neither a light side nor the
+ring shows an entry: what shows it is the diffusion's own edge on the flanks of the box, in line with the ring's
+inner line or beyond it (Logic, "What shows the entry" at each tie; Ambiguity 15).
 
 2026-11-29 13:32 +0000, thirteenth run (Tom Seddon's session, Claude Fable 5.2): **the load ties of the two
 inverters are read at their own places and drawn firm** (pieces `ta`, `tb`: the inverter at y 3781-3911, `rcs_e3` =
@@ -908,10 +910,15 @@ where they have the box's east line.
 - **The lines are not lighter than the box's sides that face field** in chip 2's two shots (71 and 80-92 against
   51-68; 55 and 77-88 against 55-84), only in chip 1's metal shot (64-75 against 36-57). By itself that shows
   nothing (review round 14's lesson).
-- **What shows the entry.** (a) The band between the two lines is a closed shape of the box's own width: it runs
-  x 4806-4828 and ends east at a short heavy line x 4830-4832 (33-68 at y 4092-4098) and west at a dip x 4802-4804
-  (69-91); line 2 exists only under the box (x 4804-4828; at x 4798-4800 the same rows read 132-143). A strip of
-  field between the box and the node would run on west and east into the field there. (b) The node's own top edge
+- **The two lines and the band are the box's own ring**, not a gap: the band runs x 4806-4828 and ends east at a
+  short heavy line x 4830-4832 (33-68 at y 4092-4098) and west at a dip x 4802-4804 (69-91). Review round 15 saw
+  the ring going round the box on the west, south and east at 7x (`review-15/la_7.png`), and at `lb` the same
+  ring faces field on the south. So the ring shows no entry by itself.
+- **What shows the entry.** (a) The node's top edge is at y 4091-4093 on both flanks of the box (`px.py col 4794
+  4080 4110 2 metal,metal1,acid`: the edge line bottoms at y 4092, 40 / 39 / 32, and the strip is plain from
+  y 4098, 136-176/135-140/86-95; `px.py col 4838 4086 4106 2`: 42 / 35 / 54 at y 4092, plain from y 4098), so line
+  2, which exists only under the box (x 4804-4828; at x 4798-4800 the same rows read 132-143), lies 10 px inside
+  the strip: the ring's south side is on the node's diffusion (review round 15). (b) The node's own top edge
   line fades under the box: on y 4090-4094 it reads 27-37 / 31-33 / 28-32 west of the box (x 4798-4802) and 31-44 /
   27-31 / 45 east of it (x 4830-4832), and 66-73 / 78-84 / 54-56 under it (x 4808-4822). (c) `tl1`'s master reads the
   same in chip 2's stripped shot, the one shot that sees under its thin metal W, feature for feature 434 px south
@@ -945,13 +952,19 @@ where they have the box's east line.
   (`B 4663,3795:4707,3831`; `px.py row 3812 4680 4712 2`): a line x 4694-4696 (45-46 / 32 / 55-61), a sliver
   x 4698-4702 (58-63 / 40-91 / 87-110), the arm from x 4704. **`lb`'s east side is these, number for number.** So
   the side through which a diffusion enters such a box is not lighter than a side that faces field: it is as
-  heavy as an outline. What differs is what lies beyond the line: a sliver and the diffusion, 12-13 px from the
-  centre's edge, against plain field.
-- **The line is the box's own**: it is heavy only along the box's height. At x 4820-4822 south of the box
-  (y 4206-4210) the same columns read 66-94 / 44-67 / 82-139, and there the node's diffusion reaches west to
-  x 4818 (its west edge line, x 4812-4816 at 33-52, runs from the box's bottom to the node box's west edge). Down
-  the sliver (x 4825): 42-68 / 37-53 / 87-116 beside the centre, 84-96 / 56-65 / 124-143 at y 4204-4208, a dip at
-  y 4210-4212 and the node box from y 4214.
+  heavy as an outline.
+- **The line and the sliver are the box's own ring, and show no entry by themselves** (review round 15, at 7x:
+  `review-15/lb_7.png`): the ring goes round the centre on the west, south and east, and on the south it faces
+  field (down x 4806 in the stripped shot: a line at y 4206, 71, a sliver at y 4210, 113, a second line at
+  y 4212-4214, 103-105, field from y 4216).
+- **What shows the entry: where the node's diffusion lies.** South of the box its west edge is at x 4812-4818
+  (`px.py row 4208 4806 4832 2 metal,metal1,acid`: edge line 33-49 / 24-35 / 40-72 at x 4812-4818, diffusion from
+  x 4820, 72-99 / 48-61 / 109-146, to the strip), in line with the ring's inner line (x 4820-4822), and it runs
+  so from the box's bottom to the node box's west edge. So beside the box the 10 px between the centre's edge and
+  the strip seen from x 4830 lie inside the node's diffusion: the ring's east side is on it, as the controls'
+  rings are on theirs. The line is heavy only along the box's height (at x 4820-4822 south of the box, y 4206-4210:
+  66-94 / 44-67 / 82-139). Down the sliver (x 4825): 42-68 / 37-53 / 87-116 beside the centre, 84-96 / 56-65 /
+  124-143 at y 4204-4208, a dip at y 4210-4212 and the node box from y 4214.
 - **`tl1`'s places** (the same tie under thin metal W): chip 1's clean shot, protected there, is tan from the
   box's interior to the strip (`mat.py acid1b r 2663 2723 2 4584 4660 2`, row y 4628: interior 176-195, a saddle
   x 2693-2695 at 128-130, the strip under W 164-184, x 2703 142, east of it 154-198; the west outline 44-49), and
@@ -1145,16 +1158,17 @@ The tracks, as far as each is drawn:
    What would settle it: the same measurements at a firm tie of this build (tail from the north), if one exists in
    `tla` or `tl3`.
 
-15. **Run 14: what the latch's two ties rest on.** `la` (4806-4828, 4066-4088): the closed band between the two
-   lines south of the centre and the node's top edge line fading under the box, with `tl1`'s master (the same in
-   chip 2's stripped shot; tan across in chip 1's protected clean shot). `lb` (4797-4822, 4184-4205): its east side
-   reads like the entry sides of two firm node boxes of this column (a line as heavy as an outline, a sliver of
-   4-6 px, the strip 12 px from the centre's edge), the line is heavy only along the box's height, and `tl1`'s
-   master is tan across in the protected clean shot. At `lb` no shot of this copy shows the diffusion itself
-   through the line; the other reading, 4-6 px of field between two edge lines, is taken as excluded by the
-   controls (the same numbers where the join is certain) and by the width (the sliver is narrower than one edge
-   line, which is 6-8 px here). Poly through each box's top band is not seen. Drawn firm, as
-   `tl1`'s ties of the same cells are.
+15. **Run 14: what the latch's two ties rest on.** `la` (4806-4828, 4066-4088): the node's top edge at y 4091-4093
+   on both flanks of the box, so that the ring's lower line lies 10 px inside the strip, and that edge line fading
+   under the box, with `tl1`'s master (the same in chip 2's stripped shot; tan across in chip 1's protected clean
+   shot). `lb` (4797-4822, 4184-4205): the node's west edge south of the box in line with the ring's inner line, so
+   that the ring's east side lies on the node's diffusion; its east side reading like the entry sides of two firm
+   node boxes of this column; and `tl1`'s master, tan across in the protected clean shot. The ring itself (line,
+   sliver, line) is on every side of a box and shows nothing (review round 15). At `lb` no shot of this copy shows
+   the diffusion itself through the ring's inner line (an opening is inferred from where the diffusion lies, the
+   controls and the master), and the sliver's colour is not readable (every light feature here has a red west
+   margin, the field pocket included). Poly through each box's top band is not seen. Drawn firm, as `tl1`'s ties
+   of the same cells are.
 
 ## Review
 
@@ -1629,14 +1643,62 @@ No shape changed after the review (comments only). `tools/t.sh tl4 sameconn.py 2
 
 Round 14: no findings that change a connection.
 
+### Round 15: full review of the latch's two load ties, pieces `la` and `lb` (2026-11-29 14:25 +0000, commit 65853ca8, images `review-15/`)
+
+One fresh agent (Claude Fable 5.2), a full review of the batch of two pieces (run 14; six shapes, no transistor).
+Told to suspect: at `lb` whether the node's diffusion is continuous into the box across the dark line x 4820-4822,
+and whether the comparison with the two node boxes (rows y 3116 and y 3812) is sound; at `la` whether the two lines
+south of the centre bound a strip of field, and whether the node's top edge is at y 4093 or y 4103; whether each
+box is a buried contact of the bar's poly at all; anything else touching a box (the pocket east of `la`'s, the dim
+band and the patch south of `lb`'s); the clean shot inside the boxes; whether the cell copy sits on the features
+here.
+
+Checked (nine images: views at 3x and 7x, the two controls, an overlay, mosaics of copy and master in both
+stripped shots; `px.py` rows and columns in all four shots; the extraction, `sameconn.py 40998a3e` both ways,
+`unsure.py --equations`): the new poly and diffusion overlap only inside the new buried contacts; both centres read
+like the control box (4672,3100)'s in chip 1's metal shot (red minus green 12-35, against 90-100 on the bars),
+each with 10 px of dark to its bar; at `la` the node's top edge is at y 4091-4093, not y 4103 (down x 4794 and
+x 4838 the edge line bottoms at y 4092 and the strip is plain from y 4098), so the lower line hangs 10 px inside
+the strip; at `lb` the east side matches the control row y 3116 number for number in all four shots, that box
+does sit inside its node's diffusion, row y 3812 fits too, and south of the box the diffusion's west edge is at
+x 4815-4818 (rows y 4208, y 4222), in line with the inner line; `tl1`'s master in the clean shot under W has
+saddles of 145-150 (`la`) and 128-142 (`lb`) where a true edge beside it reads 81-91 and the `lb` box's south side
+39-49, and chip 2's stripped shot matches the copy line for line at `la`; nothing else touches either box (field
+west of both, 12 px between gate 2's end and `la`'s bar; the pocket green and closed; field south of `lb` from
+y 4214; no metal); the cell copy's bar, plate and strip outlines sit on the features. Could not check: poly
+through the 10 px of dark north of each centre; an opening in `lb`'s east line (inferred from geometry, the
+controls and the master); the sliver's colour (every light feature here has a red west margin, the field pocket
+included).
+
+The reviewer reported no findings and two remarks on comments. Both confirmed by the tracer, neither changes a
+connection:
+
+1. **"The band is closed" does not show an entry by itself** (comment only). The line, the sliver and the second
+   line are one ring round each box on the west, south and east (`review-15/la_7.png`, `lb_7.png`, 7x), and at
+   `lb` the same ring faces field on the south (confirmed: `px.py col 4806 4160 4222 2 acid`, a line at y 4206, 71,
+   a sliver at y 4210, 113, a second line at y 4212-4214, field from y 4216). What shows the entries: at `la` the
+   flank columns (confirmed: `px.py col 4794 4080 4110 2`, `col 4838 4086 4106 2`: the edge line bottoms at y 4092,
+   40-42 in chip 2's metal shot, plain strip from y 4098); at `lb` the node's west edge south of the box
+   (confirmed: `px.py row 4208 4806 4832 2`: edge line x 4812-4818, diffusion from x 4820). Fixed: the comments in
+   `trace/tl4.txt`, and Status, Logic, Ambiguity 15 and Not done here, say so; the run's first wording (an entry
+   side differs by "a sliver and the strip beyond the line") is withdrawn.
+2. **Chip 1's clean shot shows nothing the trace ignores** (no change): at `lb` it reads as at both controls
+   (centre dark, inner line bright), at `la` it is bright across the upper line.
+
+No shape changed after the review (comments only). `tools/t.sh tl4 sameconn.py 65853ca8`: `connections identical`;
+`.venv/bin/python tools/sameconn.py 65853ca8`: `connections identical`.
+
+Round 15: no findings that change a connection.
+
 ## Not done
 
 - **After run 14: the strip's uncertain items** (`grep -n '^?' trace/tl4.txt`), each to be read at its own place
   (Logic, "The two inverters' load ties" and "The latch's two load ties": the method, the controls and the numbers
-  to compare with). **Start from the controls of run 14**: at a firm node box in the open the side a diffusion
-  enters through carries a line as heavy as an outline (45-51 / 28-30 / 61-77), a sliver of 4-6 px and the strip
-  12-13 px from the centre's edge, so a heavy side does not speak against an entry. None of these is read yet
-  unless it says so:
+  to compare with). **Start from run 14's lesson**: in the open a box has a ring (a line as heavy as an outline,
+  45-51 / 28-30 / 61-77 at a firm node box, a sliver of 4-6 px, a second line) on the side a diffusion enters
+  through and on the sides that face field alike, so neither a heavy side nor a light one decides; find the
+  diffusion's own edge on the flanks of the box and see whether the ring lies inside it. None of these is read
+  yet unless it says so:
   - the three-input NOR's tie, `?D 4814,4555:4836,4612`, `?B 4810,4588:4840,4614`: looked at in run 13, another
     build, not decided (Ambiguity 14 has the numbers; its heavy north band, 26-38 over 8-10 px, is to be compared
     with the controls' entry lines, measured down a column as run 14 measured them along a row);
