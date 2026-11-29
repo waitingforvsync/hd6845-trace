@@ -1927,3 +1927,23 @@ Round 10: no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of `bd1` run 5, 2026-11-28)
 
 - The correction of 2026-11-19 above ("the signal on track A / line X / the first through line ... **is the reset**"; `rst_ck`, `rst_rc` and `rst_lat` "high while the RES and LPSTB pins are both low, and only then"; "a strobe once per scan line" withdrawn) is itself corrected (`bd1` run 5, piece `eol`; `notes/blocks/bd1.md`, "Run 5"): of the three only the first through line is `rst_a`, the reset. Line X is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (marked: a load's tie), `h_eq_r0_q` being R0's match latched while `ck_out` is high, and track A is `rst_ck` = NOT `rst_a_n`. So `rst_ck`, `rst_rc` and `rst_lat` are `rst_a` OR NOT `h_eq_r0_q`: high during reset and at every character but the one in which the latched R0 match is high, once per scan line, when they are low (taking `h_eq_r0` as high on a match; the comparator was not re-read). The strobe once per scan line is reinstated, inverted, with the reset folded in; a latch "open only during reset" on these lines is open all line long except in that character. What was concluded from the old reading is Re-read item R59.
+
+## Corrections (coordinator, from the handoffs of `tla` runs 9-14, 2026-11-28/29)
+
+- Not done, thin metal W ("nothing drawn; `rcs_u3288_n` and `rcs_thin_w` stay two names"; "`tla`'s piece y
+  4940-5330"): W is drawn in `trace/tla.txt` end to end, one metal from its contact (2738,3027) to a pad with
+  a contact at (2697,6413) (`tla` runs 8-10 and 13), `?M` at nineteen places over boxes, edges and row ends,
+  no contact on the way (AMB-033). The pad's poly row y 6403-6421 is the top of `ur`'s `sl_l3`, so
+  `rcs_u3288_n`, `rcs_thin_w` and `sl_l3` are one net by alias (through `?M` only): `sl_l3` = NOT `rcs_u3288`.
+  This file's own "As it stands after run 10" already says so.
+- The table row for the `tl1_ub` tie boxes ("a paler patch at x 2684-2694"; clean shot grey-green, "x
+  2684-2704, y 4626-4644"): `tla` run 10 reads the patch at x 2682-2690 as the box's interior, west of W's
+  edge at x 2690, and the metal shots' patches as the box's centre seen with no metal over it; W does not
+  widen there, so it has no pad and no contact (AMB-026 updated). This file's `?` ties stand.
+- "The unit that drives `tl1_w4678`": "`tla`'s north piece of W 'ends' at y 4002" is not the metal's end
+  (`tla` run 10); and the wide NOR's gate 2 (`P 2384,4926:2697,4946`) running on under W: W over that row end,
+  y 4905-4950, is drawn `?M`.
+- Ports `vcc` M (2806,6350) "R2 on south": R2 ends at y 6461, 110 px south of the strip's edge, and is fed by
+  a link east along y 6411-6461 and south at x 3089-3133 into `ur`'s VCC rail x 3110; `vss` M (2625,6350) "R1
+  on south": R1 runs on into `ur`'s rail x 2634 and also links east along y 6499-6547 to `ur`'s rail x 3021
+  (drawn by `tla` run 14; `notes/blocks/tla.md`, "Run 14").

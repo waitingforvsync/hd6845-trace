@@ -3763,3 +3763,105 @@ row's two edge lines, `tools/bd2_cmap.py` prints `o` for open diffusion in chip 
 `out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
 transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no former names in the
 documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
+
+## 2026-11-29 20:50 UTC  Handoffs: Tom Seddon's of 2026-11-28/29 (`tla` runs 2-14)
+
+Thirteen handoff files, applied by the coordinator (on Opus 5.5; coordination, no tracing), all Tom Seddon's
+(tom-seddon), `tla` runs 2-14, traced on Fable 5.2 under one claim from 2026-11-28 13:40 to 2026-11-29 01:47 +0000 and
+merged as each run finished (8ffd7ea .. 5bb0522; review rounds 4-17, each a fresh Fable 5.2 agent). **Claim released**
+with run 14: the package is finished as far as the photos allow. The runs worked off, in the master list's order, every
+re-read item that names `tla` (R11, R19, R23, R29, R30, R32, R33, R38-R42), then followed the file's two wires south to
+their ends and drew the supply metal at the rails' foot.
+
+Full extraction after the group (at 8d3f99d, the handoff commit after its last merge): 2,543 nets (was 2,547 after
+group 2), 4,931 transistors (4,930: run 2's load of `rcs_mu`), 0 errors, 0 warnings; 1,004 of 1,464 equations firm (999
+of 1,463); 119 nets joined only through uncertain items (116), 1,257 uncertain items (1,240: thin E's ten `?M` and thin
+W's nineteen, less the `?D`/`?P`/`?B` items made firm). Main as it stands (738f495, with the later groups' merges):
+2,528 nets, 4,931 transistors, 0 errors, 0 warnings; 1,047 of 1,464 equations firm; 113 nets joined only through
+uncertain items, 1,192 uncertain items. Spot checks of the overlays (`cache/scratch/refresh/hR-2026112*-tla*.png`; the
+drawn shapes lie on the features): run 5's `?P` foot of the gate `rcs_iso2958` onto the tie box of `rcs_b1`'s plate arm
+(`tla5-iso`), run 13's end pad of thin W (2697,6413) with its poly row east and rail R2's foot (`tla13-wpad`), run 14's
+box with a poly tab on node N under `rcs_cond_lat`'s metal (`tla14-nbox`).
+
+What they establish (from the tracer's notes; marks as there):
+
+- **R40 done** (runs 2-3): in the middle cluster's east column the "diffusion column just east of the rail" x 4052-4110
+  was the open gap to the thin metal, which reads at 2.5x as an outlined box; units A and C are rail gates, so
+  **`rcs_mu` = NOT `ra_eq_r9` has its load** (firm; the one transistor added) and **`rcs_in1` = NOT `rcs_mv` is firm**;
+  `rcs_mn3852`'s lower pull-downs are 36 wide on the column x 4072-4108. In the first cluster the columns are real and as
+  drawn; the VSS join (3020,3500) firm, so `rcs_b1` firm.
+- **The gate `rcs_iso2958` has its feed** (run 5; believed, one `?P`; AMB-022 adopted): **`rcs_u3425` = NOR(`rcs_bc3460`,
+  `rcs_b1`)**, a cross-coupled pair with `rcs_b1`, cleared while `rcs_x1` or `rcs_a2` is high, set while `rcs_bc3460` is
+  high with both low. The step formula gains the latch's state: step = `rcs_in1` OR (NOT `rcs_e4` AND (NOT `rcs_e3` OR
+  (NOT `rcs_a2` AND NOT `rcs_b1`))); it differs from the old one while `rcs_e3` is high and `rcs_e4`, `rcs_a2` low.
+  `tl3`'s mirror image of the pair is read the same way (AMB-030).
+- **The rail gates and loads** (runs 4-9; R23, R42, R30, R32): six pull-down widths, two with a second part beyond the
+  rail (R23's method extended); all fifteen loads read at their own place: four ties drawn by analogy are boxes on the
+  plate's top or bottom edge (same nets), so **`rc_stepreq_n` = NOR(`rcs_in1`, `rcs_in2`, `rcs_in3`) is firm**, and
+  `rcs_u3288_n` = NOT `rcs_u3288` and `tla_w3505` = NOT `rcs_thin_e` are firm. Thin E is `?M` at ten places (run 6), so
+  the selector's gates reach the wire from the far side of the die only through uncertain metal (AMB-032).
+- **The bus field and the rest** (runs 11-12; R32(a), R38, R29, R39, R11, R19, R33): as drawn; the `clk_tl` link
+  between bus lines B and D is one plate; the two "boxes without a poly" are buried contacts whose poly joins nothing;
+  `tools/opendiff.py` does not see open diffusion in this region (R19's own check caught it).
+- **Thin metal W is the top of the scan line counter's L3 line** (runs 8-10, 13; marked): one metal from its contact
+  (2738,3027) to a pad with a contact at (2697,6413), `?M` at nineteen places, no contact on the way (at `tl1_ub`'s tie
+  boxes the box lies west of W in the open: AMB-026); the pad's poly row runs 860 px east into `ur`'s piece and to the
+  pad (3757,6410), so **`sl_l3` = NOT `rcs_u3288`** = `rcs_bd3330` OR NOT `tl4_w3113` (`@alias sl_l3 rcs_u3288_n`;
+  AMB-033, and `ur`'s survey reading of the line, R44). Believed, not traced: this restarts the scan line count when the
+  row counter steps.
+- **`tla_w3376` = `c4l3_co`** (run 13; firm): the selector's first data input is the 4-bit counter's carry out, so
+  **`tla_w3417` = NOT((`rcs_thin_e` AND `c4l3_co`) OR (NOT `rcs_thin_e` AND `amr_eq_r3`))**. Believed: if `c4l` is the
+  VSW counter, the data sheet's "0 means 16", `rcs_thin_e` saying that R3's high nibble is zero.
+- **Run 14**: the supply metal of the strip y 6350-6560 (rail R2, VCC, ends at y 6461 and is fed from `ur`'s VCC rail
+  x 3110; R1 runs on into `ur`'s x 2634 and links east to x 3021), the outlines noted in passing, and an undrawn
+  buried-contact box with a poly tab on node N of `rcs_n4200`'s unit (3046-3084, 4191-4213) under `rcs_cond_lat`'s
+  metal, found by review round 16 against the copy 779 px north; it joins nothing.
+
+Nothing in the group reasoned from "`rst_ck` is a reset copy" (R59): `rst_ck` appears only as the net a contact of the
+thin metal x 4099-4111 would reach (AMB-033). Reviews: rounds 4-17; no finding changed a net (round 16's box added a
+contact and changed no net). `notes/operation.md`: the tracer's own edits stand (run 2's row on `rcs_in1`, run 3's on the
+first cluster's east column, run 5's and 7's on `rc_stepreq_n`, run 6's and 8's on the selector, run 13's on the resets,
+"Reset", the selector and `amr_eq_r3`).
+
+Applied: master list rows `tla` (Wave 1: done, its Left list worked off) and `tla` (continue) (**done 2026-11-29**, runs
+2-14 as its history, what is left at the end; the handoff's proposal to remove the row not taken: done rows stay for
+their notes; its `busl` run 17 item done), `tl1`-`tl6` (thin W done from `tla`'s side; the rails' feet; for `tl2` a
+geometry and a port proposal, for `tl3` stale comments), `ur` (continue) (**`sl_l3`'s source followed**; `c4l3_co`'s load;
+geometry seen in `trace/ur.txt`) and `ur` (Wave 1), `larr` (continue) (`clk_tl`'s driver, the left column's ground metal,
+the rail gates beside the upper rows), `amr` (`c4l3_co`) and the `rename` row (the aliases noted for the refresh; no
+rename proposed). **Re-read list**: **R29 and R40 done**; R11, R19, R23, R30, R32, R33, R38, R39, R41, R42 each marked done
+for `tla`, with what was found; R19 gets `tools/opendiff.py`'s blindness in the top-left logic and the chip-2 rule; R23's
+method gets the profile for a second part; R32's scope gets "the standard one" and its method the tie on the plate's
+edge; **R39 extended** (a buried-contact box under a signal metal is not found by a sweep of views: compare each
+box-with-tab with the same place in every unit of the build, `tl3`, `tl5`, the middle and right clusters); R41's method
+gets `tools/tl3_thin.py`'s limits; **R44: `sl_l3`'s line moved to the front**, with `ur`'s slave-clock column and rails'
+tops. No new item. **Guide**: traps 17 (a box drawn wider than its outline makes an uncertain join read firm), 27 (the
+thin-metal tool's limits; a metal half on a poly column), 28 (the open gap between a rail and a thin metal reads as an
+outlined box; a rail gate's box edge 9 px beyond the rail's; the pink beside a gate band) and 40 (the box under a signal
+metal that a sweep misses) extended. **Ambiguities**: AMB-022 (reading adopted: the foot, `?P`), AMB-025 (W has no
+contact on the way), AMB-026 (`tl1_ub`'s boxes lie west of W), AMB-030 (the two readings agree; the boxes of the
+pattern), AMB-032 (thin E's ten `?M`) and AMB-033 (thin W's nineteen, on which `sl_l3` = NOT `rcs_u3288` rests: entered
+there as runs 13-14 proposed, not as the new entry run 10 offered) updated; none new. The block's local ambiguities
+(runs 2-14) stay local. Corrections sections in the notes of `tl1` (thin W, the `tl1_ub` boxes, the rails' feet),
+`tl2` (the step formula's cancellation, the oval, the port `tla_w3376`, a geometry remark), `tl3` (stale comments,
+Ambiguity 3, rail gates' sizes) and `ur` (`sl_l3`'s source, `c4l3_co`, the chain column's strips, geometry). Floor plan:
+`floorplan.d/tla.txt`'s new lines (thin W, the row to `sl_l3`, `c4l3_co`'s route, the supply links) replace no coarse
+block of `floorplan.txt` (none overlaps x 2440-5060, y 2940-6620); nothing trimmed. Ports (`tools/ports.py --prefix tla`,
+on main as it stands): 8 meetings (the three supply ports at y 6350 with `tl1`'s and `tl2`'s at 0 px, `tla_w3376` with
+`tl2`'s, `rcs_thin_e` with `tl2`'s; listed and not joins: `rcs_mn3852`'s top against `ck_out`'s row port of `tl3` and
+`tl4`, 36 px, and `vcc` / `tla_w3376` against their neighbours, 37-39 px), 19 without a partner (the four supply ports
+and `sl_l3` / `c4l3_co` at `ur`, which has no ports file; the rows from `tl2`, whose file has no line for them).
+
+**Not applied, for the owner**: (1) edits to other packages' files, written into their rows: `trace/tl2.txt`
+`P 2938,4107:2990,4130` about 5 px north of its band; `ports.d/tl2.txt` `tla_w3376` direction `?` -> in, and no partner
+lines for the four rows at x 3395-3400; `trace/tl3.txt`'s two comments naming `tla`'s old rectangles; `trace/ur.txt`
+(the slave clock's column 14 px east, the blob 8 px generous, the rails' comment and the rail x 3274 10 px west). (2) A
+tool proposal: an option of `tools/opendiff.py` that drops the clean shot's green test (run 12); and a question for the
+tools, not tested (run 5): whether a join made by `@alias` across a `?` with the alias's label on firm geometry reads
+FIRM in `tools/unsure.py --equations`. (3) The glossary row `rcs_mu` could say "firm since 2026-11-28, load drawn" (run
+2): for the refresh. (4) No rename proposed; the aliases `rcs_iso2958`, `rcs_thin_w`, `rcs_u3288_n`, `tla_w3376` are in
+the `rename` row for the refresh's look.
+
+`out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
+transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no former names in the
+documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.

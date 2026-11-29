@@ -1462,3 +1462,24 @@ Round 10: no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
 - The net with five loads and no driver (`tl1_w3636`, `tl3_w4978`, `tl3_w3373`, `tl4_w4545`, `tl4_w4686`; "driver not found", "believed in `bc1`'s group"): the driver is the clock buffer. The net is `ck_out` (`tl4` runs 11-12, 2026-11-20, firm joins: the metal x 6016 across y 6350-6900, and from the left bus field's foot through the bottom-centre logic onto `eof`'s row of the clock). `tl3`'s latches A and B are latches on the buffered clock.
+
+## Corrections (coordinator, from the handoffs of `tla` runs 5-14, 2026-11-28/29)
+
+- Run 3, "What follows for `tla`'s step formula" (`rcs_u3425` = `rcs_e3` OR `rcs_e4` OR `tl5_w4937` OR
+  `clk_tl`, the two new inputs and `rcs_x1` cancelling out of the step request): true only while `rcs_b1` is
+  low. Since `tla` run 5 the gate `rcs_iso2958` is joined to `rcs_b1` (`?P`, believed; AMB-022), so
+  `rcs_u3425` = NOR(`rcs_bc3460`, `rcs_b1`), a latch with `rcs_b1`, and the inputs do not cancel
+  (`notes/blocks/tla.md`, "Run 5").
+- Run 3, the oval at (2909,3868) ("read as the load's tie box" by the run, "an island of field" by its
+  reviewer): an island of field; the load's tie is the box north-west of it, (2868-2900, 3835-3860), on a
+  tongue of the same strip at y 3841-3855 (`tla` run 6). This file's run 6 already removed the `?D` that
+  covered it.
+- Ports, `tla_w3376` M (x 2865-2877, y 6350) "thin metal on south", direction `?`: it ends 20 px south on a
+  pad (2870,6370), and by a poly row, a thin metal x 3175 and a poly neck reaches the carry blob of `ur`'s top
+  counter row: it is `c4l3_co`, direction in (`tla` run 13; `ports.d/tl2.txt` not edited). Ports, `vss` M
+  (3281,6350): the rail runs on south into `ur`'s rail x 3274 (drawn by `tla` run 14).
+- Geometry only, not edited: `trace/tl2.txt` `P 2938,4107:2990,4130` (g1's west end, `rcs_cond`) is drawn
+  about 5 px north of the band, which lies at y 4113-4135 west of x 2990 (`tla` run 5: g1 reads 84/20 in the
+  full extraction, 80/20 in `tla`'s own geometry). The four rows on which this file meets `tla` at x 3395-3400
+  (`tl5_w2722` y 3237-3255, `rcs_x1` y 3538-3556 and y 4230-4250, `rcs_a2` y 3752-3770) have port lines in
+  `ports.d/tla.txt` and none in `ports.d/tl2.txt` (geometry overlaps, names agree; `tla` run 11).

@@ -307,6 +307,11 @@ Traps, all of them real:
    `?P`, reported as a result, and were two nets.
    `tools/unsure.py` lists every net whose labelled pieces are joined only through `?`
    items; run it before writing up a join.
+   And **a buried-contact box drawn wider than its outline joins whatever poly touches the
+   rectangle, without the uncertain piece**: in `tla` run 5 (2026-11-28) a `B` reached 8 px over a
+   poly foot drawn `?P`, and `tools/unsure.py --equations` called the new equation FIRM until the
+   box was drawn to its outline. Where an uncertain piece meets a box, draw the box to its outline
+   (R32(d)).
 
 18. **The text tools are right under metal and wrong in the open.** `tools/classmap.py` and
    `tools/railprof.py` call open poly "dark" and open field "diffusion", and do not tell a
@@ -434,6 +439,16 @@ Traps, all of them real:
    `tools/follow.py`, `tools/cdp4_candh.py` and `tools/cdp4_padc.py` all list such pass-overs as contact
    candidates. `bc2` run 7 drew one (`C 9421,16040`, removed by the reviewer) and read two more so; six such
    boxes lie under the one thin metal x 9552.
+   And the tool's limits (`tla` runs 6, 8 and 10, 2026-11-28; R41): `tools/tl3_thin.py` takes the
+   brightest sample across the metal's width, so **a 4 px bright sliver beside the metal ends a dark
+   stretch early** (chip 2 only, x 2908-2911, y 4312-4334: a `?M` cut 21 px short); read
+   `tools/px.py col` on the centre line at each stretch's ends, or run the tool again at `--thr
+   190`. At `--thr 176` an edge bar beside half-bright metal (150-175) over a poly row's end gives
+   14 px and more where no box lies beneath (9-13 px at `--thr 150`): **the rule "14 px and more lie
+   over boxes" needs the look at what lies beneath.** And where a thin metal lies half on a poly
+   column, one chip's metal shot can be without bright metal for 42 px while the rule (14 px dark in
+   both) says firm: the clean shot's unbroken pink strip under the other half, and the other chip's
+   metal shot, show the metal.
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far
@@ -455,6 +470,21 @@ Traps, all of them real:
    y 11816-11838) reads like open poly on a column 4 px off its centre line (red-brown in the clean
    shot, red over green by 20-43 in chip 2's stripped shot) and like diffusion on the centre line in all
    four shots. Found 2026-11-21 (`eof` run 40).
+   And **the open gap between a rail and a thin metal about 50 px away reads at 2.5x as an outlined
+   diffusion box** (open colours between two protected margins, closed at one end by a gate row):
+   `tla` had drawn a "column just east of the rail" there on field, with a pull-down on it (x
+   4052-4110 in the middle cluster; `tla` run 2, 2026-11-28; R40). A column profile up the gap
+   (`tools/px.py col X Y0 Y1 8 acid1b,acid`: the same khaki without a line across, for 150 px) and
+   the chip-2 stripped shot's red minus green against a real strip in the same gap (3-11 against
+   14-41) tell them apart; where such a column lies in the open with no metal beside it, the chip-2
+   shots show it directly (`tla` run 3). **A rail gate's box ends at a second dark line about 9 px
+   beyond the rail's own edge line** in both metal shots, so a rail gate sized to the rail's edge is
+   about 6 px narrow; under R1 the box's edge was a line 8-12 px *inside* the rail's edge line
+   (`tla` run 4). The rail's metal, and its edge line in every shot, bulges about 10 px round a
+   larger contact (R3 at (2990,3500)). And beside a rail gate the clean shot's pink (field under the
+   rail's margin) next to the salmon gate band looks like more of the gate at 4x: the blue channel
+   separates them (pink: blue about equal to green; salmon: blue about 50 below green; `tools/px.py
+   col` down the margin). Found 2026-11-28 (`tla` runs 2-4; R40, R42, R23).
 29. **A wire is not finished where it goes under a rail or a thin metal.** A stripe of diffusion
    colour under a thin metal is a diffusion until both its ends are found (`tl3`: 170 px of tan
    beside a load strip was a diffusion wire that turned under the rail to another transistor; a
@@ -639,6 +669,16 @@ Traps, all of them real:
    are ghosts. The check that works is by the metals (`tools/busl_mdrawn.py`: each metal along a cut and
    the trace item that covers it) and by views with every trace outlined. No earlier block is known to
    rest on such a mask.
+   Nor does a sweep of views with every trace outlined find **a buried-contact box under a signal
+   metal of ordinary width**: there it is a dark ring with a bright centre about 8 px wide on the
+   metal (traps 26 and 27 warn against calling it a contact, not against leaving it out), and its
+   outline can pass for a diffusion edge. `tla` run 12 swept its rails and reported nothing undrawn;
+   the box with a poly tab on node N of `rcs_n4200`'s unit (3046-3084, 4191-4213), under the 34 px
+   metal `rcs_cond_lat`, had been missed by that sweep, by `tl2` and by five earlier runs, and was
+   found by review round 16 of `tla` run 14 (2026-11-29) by comparing the unit with its copy 779 px
+   north, whose box lies in the open. For each drawn box-with-tab of a cell, look at the same place
+   in every other unit of that build, also under a metal (`tools/px.py row` through the box against
+   the reference row; R39).
 
 **When a trap turns out to affect work already done**, add the affected blocks to the
 "Re-read list" in `notes/work-packages.md` in the same commit that records the finding.

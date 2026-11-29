@@ -550,7 +550,7 @@ no pit in the clean shot), the metal's west edge line is continuous through y 16
 metal shots, and the structure matches the pass-overs at y 15958-91 and 16110-43. **Assumption
 (no contact) kept, now three readers.** Another look at these photos will not settle it.
 
-## AMB-022: the gate `rcs_iso2958` on `rcs_u3425` (2026-11-17)
+## AMB-022: the gate `rcs_iso2958` on `rcs_u3425` (2026-11-17)  (reading adopted 2026-11-28, `tla` run 5)
 
 Proposed by `tla` (dp111). A second transistor on `rcs_u3425` at (2959,3481): `rcs_u3425` =
 NOR(`rcs_bc3460`, `rcs_iso2958`) as drawn. Its gate poly x 2950-2968, y 3449-3547 has no
@@ -558,6 +558,19 @@ connection found; its top end (2959,3447) abuts `rcs_u3425`'s diffusion with a s
 between. A tie there would make the gate `rcs_u3425` itself (a device that pulls its own gate
 node, which does nothing useful). **No reading adopted.** To settle: the poly's other end, or a
 profile across (2959,3447) against known buried contacts.
+
+**Adopted (`tla` run 5, 2026-11-28; believed, one `?P`):** the poly's bottom end turns west as a foot at
+y 3531-3547 (open poly at x 2942-2950 in both metal shots; one poly with the stub in the clean shot) onto
+the east outline (x 2931-2938) of the tie box of `rcs_b1`'s load plate arm, with no field between; poly
+through the outline is not seen (`?P 2928,3531:2944,3547`). The gate is then `rcs_b1`: `rcs_u3425` =
+NOR(`rcs_bc3460`, `rcs_b1`), a cross-coupled pair with `rcs_b1` = NOR(`rcs_x1`, `rcs_a2`, `rcs_u3425`),
+and the step request gains the latch's state (`notes/blocks/tla.md`, "Run 5"). The top end is an
+overhang, not a tie (it ends flush on the strip's edge line; no box). The diffusion link is firm.
+Confirmed by review round 7 against a control (a poly end in the same gap at (2950,4167)). `rcs_iso2958`
+is now an alias of `rcs_b1` whose label sits on the `?P`. Run 12 (2026-11-28): the row y 3452-3470
+(`rcs_bc3460`) was looked at as a second candidate feed; it ends at R3's east edge, 36 px of field short
+of the stub's cap: not one. To settle the last 7-10 px: a sharper or delayered shot of (2935,3540), or
+the row counter's observed behaviour.
 
 ## AMB-023: buried or metal contact under `amr` c0's outer line (2026-11-17)
 
@@ -581,6 +594,10 @@ the end of a buried contact or a pass transistor gated by `rcs_x1`. In the secon
 `rcs_e4`'s first input (`tl1_w4678`) is a latched value. Two passes, **not resolved; nothing
 adopted**. Also open there: whether thin metal W contacts `tl1_w4678` near (2693,4688) (a widened
 head, no ring in either metal shot; not drawn).
+
+Updated 2026-11-28 (`tla` run 10): thin metal W is drawn from its contact (2738,3027) to its pad
+(2697,6413) with no contact on the way: between y 3527 and y 4950 it is 13-15 px wide at every y in both
+metal shots, with no pad, side arm, ring or hole; so not at (2693,4688) either (AMB-033).
 
 ## AMB-026: the load-plate ties of `tl1`'s two latches (2026-11-17)
 
@@ -610,6 +627,14 @@ ties carry the cross-coupling and the inverter's output (each signal is taken fr
 column; `tl2`'s inverter of `rcs_cond` (AMB-031); `lc1`'s latch D (the cell's tie, inherited). The
 ties are not unreadable only because of the thin metals: `tl3`'s unit E1 has its tie in the open and
 both chip-2 shots show a 7 px dark wall between the tab's box and the tail.
+
+Updated 2026-11-28 (`tla` run 10; `notes/blocks/tla.md`, "Run 10"): thin W is now drawn over `tl1`'s
+units, `?M` where neither metal shot shows it (AMB-033). At `tl1_ub`'s two tie boxes (y 4005-4040,
+4607-4647) the box lies west of W and is seen in the open: its centre, x 2679-2691, shows in both metal
+shots as plain half-bright patches with no metal over them, W's west edge is x 2690 above and below the
+box and does not widen over it, so there is no pad for a contact; the clean shot's grey-green is in the
+box, 2-10 px west of W's edge, and under W (x 2697) the clean shot is tan through the stretch. So W
+passes the boxes without a contact; the ties themselves stay `?`.
 
 ## AMB-027: the two `?P` joins of `tc2`'s set/reset latch `tc2_sr` (2026-11-18)
 
@@ -656,6 +681,15 @@ the mirror image of this pair east of R3 (`rcs_u3425` and `rcs_b1`); in `tl3`'s 
 `tla` could not place carries the poly to a metal pad, so these boxes are part of the unit's
 pattern and are used or not per copy.
 
+Updated 2026-11-28 (`tla` runs 5, 12 and 14): `tla`'s mirror image is now joined the same way, through
+one uncertain poly at the same place of the unit (`?P 2928,3531:2944,3547`, AMB-022), so the two readings
+agree; in `tla`'s copy the foot is seen in both metal shots, which makes one look at `tl3`'s (3704-3728,
+4182-4204) with the same test worth while (`tools/px.py row` across the gap in both metal shots, against
+a poly end in the same gap). The box that `tla` could not place, (3046-3066, 3411-3431) on `rcs_u3425`,
+is drawn (run 12): a buried contact with a poly tab of 16 px that ends closed at x ~3082. The same build
+is on the top unit's node west of R1 and (run 14, found by its review) on node N of `rcs_n4200`'s unit,
+(3046-3084, 4191-4213) under the metal `rcs_cond_lat`: unused in these copies (R39).
+
 ## AMB-031: `rcs_cond_lat` is `tl2_w4080` only through a load tie (2026-11-18)
 
 Proposed by `tl2` (Tom Seddon, run 4; `notes/blocks/tl2.md`, Ambiguities 19 and 22). The inverter of
@@ -684,6 +718,12 @@ across in the clean shot; the spot (3955,4541) over latch C's inverter node is t
 it: `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`), i.e. R9's match in the row counter's step request**
 (AMB-013). Would settle it: a third chip's metal shot; the simulation.
 
+Updated 2026-11-28 (`tla` run 6; `notes/blocks/tla.md`, "Run 6", Ambiguity 2): `tla`'s thin metal E
+(`rcs_thin_e`, x 2904-2924, y 2986-5400; 14 wide) is the same question: drawn `?M` at ten places (eight
+load-tie boxes and the two gate-row ends of the step gate), where neither metal shot shows it; no pad,
+widening or hole at any. The select of the selector `tla_w3417` reaches the wire from the far side of the
+die (`busl`) only through them. Thin metal W is entered under AMB-033.
+
 ## AMB-033: is the middle cluster's thin metal x 4099-4111 one metal, without a contact on the way? (2026-11-18)
 
 Proposed by `tl3` (Matt Godbolt run 5, Tom Seddon runs 8 and 10; `notes/blocks/tl3.md`, Ambiguities 1,
@@ -702,6 +742,25 @@ of the six have no electrical cross-check. **Rests on it: `tl1_w3594` = `rst_ck`
 in series a master and a slave on `rst_ck`). Since `eof` run 2 (2026-11-19) `rst_ck` is `rst_ck` (firm), so `tl1_w3594` = `rst_ck` rests on this entry, and
 `rst_ck`'s source is known: the cross-check this entry lacked is now possible from the driver's side. Would settle it: `rst_ck`'s source; a third chip's metal
 shot; the simulation.
+
+Updated 2026-11-28 (`tla` runs 8-10 and 13; `notes/blocks/tla.md`, run 10's Ambiguities 1-3 and run
+13's): **the same question for thin metal W (x 2690-2703), from its contact (2738,3027) to its pad
+(2697,6413)**, which now decides a named connection. Assumed one metal, no contact between its ends;
+nineteen stretches drawn `?M` (y 3049-3108, 3374-3396, 3435-3454, 3503-3527, 3669-3714, 3738-3784,
+3889-3931, 4003-4042, 4129-4175, 4347-4399, 4496-4539, 4605-4649, 4734-4781, 4905-4950, 5231-5276, and
+four over `tl1`'s third copy of `tl1_ua` / `tl1_ub` south of y 5640), where neither metal shot shows it
+for 14-41 px; names gathered by alias (`sl_l3`, `rcs_u3288_n`, `rcs_thin_w`). For: one real contact with
+a pad at each end and no pad, widening, arm or hole in 3,400 px; the clean shot protected under W
+wherever one flank lies over field or open diffusion; every dark stretch lies over a box, a lengthwise
+edge or a row's end; at `tl1_ub`'s tie boxes the box lies west of W and is seen in the open (AMB-026); a
+contact on any latch node would join three latch outputs and an inverter's. Against: nothing shows the
+metal at those places; the clean shot is grey-green in `tl1_ub`'s boxes beside W; chip 1's metal shot is
+orange on W's centre line at y 4929-4935 over the end of `tl1_w4937`'s row, where chip 2 has metal colour
+(a cut of 20 px there would be hidden by the clean shot's margins). **Rests on it: `sl_l3` = NOT
+`rcs_u3288`** (`tla` run 13: W ends on the pad of the poly row that is the top of the scan line counter's
+L3 line; the counter's masters are loaded with 0 while `rcs_u3288` is low), with `ur`'s reading of that
+line (R44). Would settle it: a third chip's metal shot; the scan line counter's observed behaviour; the
+simulation.
 
 ## AMB-034: three ring-like marks in `tl4` not drawn as contacts (2026-11-18)
 

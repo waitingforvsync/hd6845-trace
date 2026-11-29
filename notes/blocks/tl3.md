@@ -3831,3 +3831,19 @@ Round 25: no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of `bd1` run 5, 2026-11-28)
 
 - The correction of 2026-11-19 above ("the signal on track A / line X / the first through line ... **is the reset**"; `rst_ck`, `rst_rc` and `rst_lat` "high while the RES and LPSTB pins are both low, and only then"; "a strobe once per scan line" withdrawn) is itself corrected (`bd1` run 5, piece `eol`; `notes/blocks/bd1.md`, "Run 5"): of the three only the first through line is `rst_a`, the reset. Line X is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (marked: a load's tie), `h_eq_r0_q` being R0's match latched while `ck_out` is high, and track A is `rst_ck` = NOT `rst_a_n`. So `rst_ck`, `rst_rc` and `rst_lat` are `rst_a` OR NOT `h_eq_r0_q`: high during reset and at every character but the one in which the latched R0 match is high, once per scan line, when they are low (taking `h_eq_r0` as high on a match; the comparator was not re-read). The strobe once per scan line is reinstated, inverted, with the reset folded in; a latch "open only during reset" on these lines is open all line long except in that character. What was concluded from the old reading is Re-read item R59.
+
+## Corrections (coordinator, from the handoffs of `tla` runs 2-14, 2026-11-28/29)
+
+- `trace/tl3.txt`, comments only (not edited): "onto tla's node (D 4052,3838:4110,3910)" and "onto tla's D
+  4052,3955:4092,3984" name rectangles that `tla` run 2 redrew: the node band is `D 4050,3847:4076,3862`, the
+  column `D 4072,3838:4108,3982`, the foot band `D 4050,3968:4076,3982` (no diffusion column x 4052-4110 east
+  of the rail: R40, done). This file's geometry still overlaps them; the extraction is unchanged.
+- Ambiguity 3 ("The same structure in `tla` (`rcs_iso2958` ...) is drawn unjoined there"): since `tla` run 5
+  it is drawn joined, `?P 2928,3531:2944,3547`, with the foot seen in both metal shots: `rcs_u3425` =
+  NOR(`rcs_bc3460`, `rcs_b1`). The two readings agree (AMB-022, AMB-030). The box that `tla` could not place,
+  (3046-3066, 3411-3431), is drawn (`tla` run 12): a buried contact whose 16 px poly tab ends closed; one more
+  of that build lies on node N of `rcs_n4200`'s unit under `rcs_cond_lat`'s metal (`tla` run 14; R39 asks for
+  the same look at this file's copies).
+- Sizes only (`tla` run 2): a rail gate's box ends at a second dark line about 9 px beyond the rail's own edge
+  line (x 4056 against 4046 at the middle cluster's VSS rail); unit 3 `tl3_e3712` (drawn x 4005-4054) and the
+  inverter `tl3_e4635` (x 4012-4054) already reach it. No connection is in doubt.
