@@ -7,6 +7,26 @@ what `tla`, `tl1`, `r9m` and `ur` did not. Nothing of theirs is redrawn.
 
 ## Status
 
+2026-11-29 05:50 +0000 (run 6, Tom Seddon, on Claude Fable 5.2). **The strip's uncertain items are read at their own places: no `?`
+item is left in `trace/tl2.txt`** (three pieces, `t2`, `t3`, `t1`, and one outline; no transistor added, no
+connection changed). Both load ties that kept the step-condition latch marked are buried-contact boxes of the
+build `tla` (runs 6-9) and `tl1` (runs 9-10) read at their loads, and are drawn firm:
+
+```
+rcs_bd3330   = NOT( rcs_n4200 OR (clk_tl AND rcs_cond_lat) )        piece t2: its load's tie (the box in the gap, (2936,4315)) is read
+rcs_n4200    = NOT( (clk_tl AND rcs_cond) OR rcs_x1 OR rcs_bd3330 ) the cross-coupling runs over that tie: firm
+rcs_cond_lat = NOT rcs_cond                                         piece t3: the inverter's tie (the box below the plate, (2885,4130)) is read
+```
+
+`tools/unsure.py --equations`: all three FIRM (they were DEPENDS), 1,011 of 1,464 equations firm; `tools/unsure.py
+--names rcs_bd3330` and `--names rcs_cond_lat`: 0 nets joined only through uncertain items. The oval at the top
+of `rcs_bc3460`'s load plate is an island of field (`tla` run 6 read it so and drew the tie beside it): the
+uncertain widening this file drew over it is removed. The lower-left corner of piece 2's VSS box is field: the box
+is drawn with its notch. `tools/sameconn.py 0196000f`: connections identical, the package alone and every trace
+file. Full extraction: 2,528 nets, 4,931 transistors, 0 errors, 0 warnings. Logic: "The load ties, read at their
+own places (run 6)". Earlier status, as written then (their "marked" and "uncertain" for these ties are
+superseded):
+
 2026-11-18 12:33 +0000 (run 5, Tom Seddon). **Partial: the wiring north of y 2630 drawn** (piece 5;
 wiring only, no transistor), and the "poly bar" of Not done looked at (nothing there). Three
 things were undrawn north of the cluster, east of `tl1`'s pads:
@@ -126,8 +146,8 @@ undrawn contacts (see Not done).
 | x 2860-3100, y 2940-5300 | `tla`'s east gate column on R3 (traced by `tla`) |
 | x 3085-3533, y 2630-5700 | bus field: ten vertical metal positions (pitch 43.5: A 3108, B 3152, C 3196, D 3240, E 3283, F 3326, G 3369, H 3413, I 3456, J 3499), in pieces, with poly rows and pads. `tla` drew A-E and G's upper piece; **run 2 drew the rest** (D upper, F x3, G lower, H x2, I x2, J x2) |
 | x 2860-3100, y 3690-3840 | **run 3, piece 1**: two pull-downs on `rcs_bc3460` (gates: the rows y 3722 and y 3808) between `tla`'s VSS boxes, with the node's strip west under R3 and south under thin metal E |
-| x 2785-3175, y 4230-4530 | **run 3, piece 2**: the AND-OR-INVERT unit that drives `rcs_bd3330`, cross-coupled (through its load's tie) with `tla`'s `rcs_n4200`: load between R2 and thin E (y 4275-4349), the node's column under thin E and the gap, a wire under R3 (y 4344-4356), columns under R3's east edge and under the thin metal x 3025-3059, three gates (`rcs_n4200`'s band y 4370-4390, the `clk_tl` row y 4407-4424, the arm y 4462-4481 of `rcs_cond_lat`'s pad), a VSS box with a contact (2990,4513), the buried contact (3048-3072, 4362-4390) to the row y 4374 |
-| x 2786-2990, y 4005-4145 | **run 4, piece 3**: the inverter of `rcs_cond`: VCC box under R2 (contact (2804,4084)), load plate in the open (x 2843-2896, y 4048-4110) on `rcs_cond_lat`'s poly, node box under thin E with a narrow strip south to the tie, pull-down in the gap between thin E and R3 (gate: the west end of `tla`'s g1 band, turned north), source on `tla`'s VSS box (contact (2985,4070)) |
+| x 2785-3175, y 4230-4530 | **run 3, piece 2**: the AND-OR-INVERT unit that drives `rcs_bd3330`, cross-coupled (through its load's tie) with `tla`'s `rcs_n4200`: load between R2 and thin E (y 4275-4349), the node's column under thin E and the gap, a wire under R3 (y 4344-4356), columns under R3's east edge and under the thin metal x 3025-3059, three gates (`rcs_n4200`'s band y 4370-4390, the `clk_tl` row y 4407-4424, the arm y 4462-4481 of `rcs_cond_lat`'s pad), a VSS box with a contact (2990,4513), the buried contact (3048-3072, 4362-4390) to the row y 4374. **Run 6, piece `t2`**: the load's tie, the box (2927-2948, 4304-4326) at the south end of the plate's poly in the gap, firm |
+| x 2786-2990, y 4005-4145 | **run 4, piece 3**: the inverter of `rcs_cond`: VCC box under R2 (contact (2804,4084)), load plate in the open (x 2843-2896, y 4048-4110) on `rcs_cond_lat`'s poly, node box under thin E with a narrow strip south to the tie, pull-down in the gap between thin E and R3 (gate: the west end of `tla`'s g1 band, turned north), source on `tla`'s VSS box (contact (2985,4070)). **Run 6, piece `t3`**: the tie, the box (2874-2898, 4114-4138) below the plate with a tongue of the node's strip, firm |
 | x 3004-3063, y 4504-4530 | **run 4, piece 4**: the top of `tla`'s column above the band of `tl3_w3982`: a diffusion band west to piece 2's VSS box; no tie to the pad above (AMB-009) |
 | y 2500-2960 | horizontal metal tracks and rows north of the cluster: `tla`'s (y 2728), run 2's (y 2640, 2812 and the rows), and **run 5, piece 5**: `tl4_w4068`'s metal y 2554 with its east pad (3453,2553) and the poly north from it; `sl_eq_r5_n`'s pad (2868,2596) and metal y 2598 / x 3503 / y 2509; the VSS arm y 2893-2948 onto R3's top; the VSS plane's lower edge (y 2507, to x 3388) |
 | x 2817-3180, y 5900-6300 | the small cluster's east half: **this piece** |
@@ -407,7 +427,8 @@ has a tab at its **top** right (x 2868-2900, y 3830-3862) beside an oval with a 
 (x 2898-2925, y 3850-3878) on the node's strip, which is wider there (west to x 2900 from
 y 3845; drawn `?D`). This run read the oval as the load's tie box; the reviewer read it as an
 island of field with the strip round it (clean shot 174/132/121 inside, no green hole). Not
-settled (Ambiguity 15). `tla` draws the tie at the plate's **bottom** (`B 2908,3932:2932,3959`,
+settled (Ambiguity 15) **until run 6: it is an island of field, and the `?D` is removed; `tla` run 6 redrew the
+tie at the plate's top ("The load ties, read at their own places")**. `tla` drew the tie at the plate's **bottom** (`B 2908,3932:2932,3959`,
 with a tail `D 2913,3911:2929,3957` and the plate down to y 3960), where both stripped shots
 show field (`p1_tie.png`). Whichever it is, the plate is on its node and the connection is the
 same. Thin metal E over the oval is bright and wide at y 3844-3856, dark at y 3832-3841 and
@@ -436,8 +457,9 @@ round a rectangle of field under R3 (x 2953-2985, y 4358-4440: pink, 174-191/117
   row from the east ends at x 3020, 20 px short of the band, and the diffusion under them is two
   columns (x 2950-2990 and x 3030-3066) with an island of field between (`tla`'s trace corrected,
   commit 0239da7: one transistor 117/20 became two, 41/20 gated by `tl2_w4260` and 37/19 gated by
-  `rcs_x1`). The poly is drawn firm. **The box, the tie, is drawn uncertain (`?P`, `?D`, `?B`)**,
-  as every load tie of this cluster is: it has a heavy outline and a paler centre in all four
+  `rcs_x1`). The poly is drawn firm. **The box, the tie, was drawn uncertain (`?P`, `?D`, `?B`) until run 6,
+  which read it at its own place and drew it firm ("The load ties, read at their own places")**,
+  as every load tie of this cluster was: it has a heavy outline and a paler centre in all four
   shots (`review-5/j12_tiebox.png`, 10x), which is how a buried contact looks. The poly has no
   other end (the plate, the gate under R3 and the box are all of it), so without the tie it
   would be a gate net that nothing drives.
@@ -468,7 +490,8 @@ round a rectangle of field under R3 (x 2953-2985, y 4358-4440: pink, 174-191/117
   Below it a VSS box (x 2957-3009, y 4482-4530) with a contact to R3 at (2990,4513), drawn by
   nobody before.
 
-Extracted (`tl2_w4260` is aliased to `rcs_bd3330` in the trace, across the `?` tie):
+Extracted (`tl2_w4260` is aliased to `rcs_bd3330` in the trace, across the tie; the two `DEPENDS` below are
+`FIRM` since run 6):
 
 ```
 rcs_bd3330 = NOT((clk_tl & rcs_cond_lat) | rcs_n4200)             DEPENDS (tools/unsure.py --equations): the load's tie
@@ -479,8 +502,8 @@ in tla's unit: t67 (2970,4240) 41/20 gate tl2_w4260, t68 (3048,4240) 37/19 gate 
 ```
 
 What is firm and what is not. Firm: the pull-downs of both units, the node's buried contact to
-`rcs_bd3330`'s row, and the poly `tl2_w4260` from the plate to the gate under R3. Marked: that
-the box at the poly's south end ties it to the node. With the tie the two AND-OR-INVERT units
+`rcs_bd3330`'s row, and the poly `tl2_w4260` from the plate to the gate under R3. Marked until run 6
+(read there, firm): that the box at the poly's south end ties it to the node. With the tie the two AND-OR-INVERT units
 are a **cross-coupled pair**:
 
 - while `clk_tl` (CLK polarity) is low, `rcs_bd3330` = NOT `rcs_n4200` and `rcs_n4200` =
@@ -610,7 +633,8 @@ overlays `r4_ov1.png`, `r4_ov2.png`. The measurements, with their commands, are 
 - **Nothing else is on the node**: thin E has no contact on the box (`px.py col 2914 4056 4160 3`:
   bright in both metal shots from y 4068 to y 4131, no ring; the clean shot flat tan with no
   green hole), and a narrow strip (x 2907-2921) runs south from the box under thin E to y 4138.
-- **The tie** (`?P`, `?D`, `?B`): directly below the plate a box with a heavy outline
+- **The tie** (`?P`, `?D`, `?B` until run 6; read again there and drawn firm: "The load ties, read at their own
+  places"): directly below the plate a box with a heavy outline
   (x 2872-2900, y 4113-4141; lighter inside at x 2880-2893, y 4122-4136, 170/140/97 stripped) in
   both metal shots and the chip-2 stripped shot (`r4_f.png`, `r4_ov4.png`; the review's
   `review-8/tie_ma.png`), its top outline being the plate's bottom edge (the 10 px of dark at
@@ -625,7 +649,7 @@ overlays `r4_ov1.png`, `r4_ov2.png`. The measurements, with their commands, are 
 So `tl2_w4080` = NOT `rcs_cond` (the pull-down, the node and the plate's poly are drawn without
 `?`), and through the tie `rcs_cond_lat` = `tl2_w4080` (`@alias rcs_cond_lat tl2_w4080`;
 Ambiguity 19). `tools/unsure.py --equations rcs_cond`: `rcs_cond_lat = NOT rcs_cond` DEPENDS (on
-the tie: without it the load's gate is not on its node), `rcs_cond = NOR(rcs_cond_n, tl3_w3982)`
+the tie: without it the load's gate is not on its node; FIRM since run 6), `rcs_cond = NOR(rcs_cond_n, tl3_w3982)`
 FIRM.
 
 ### The top of `tla`'s column: AMB-009 re-read (run 4, piece 4)
@@ -722,6 +746,110 @@ against 162-164/138-140/84-89 at y 5699-5702; stripped 153-167/122-150/83-103 ag
 it: stripped 149-167/106-136/64-71). What the 1.8x clean-shot view showed as a bar is the strip of
 open field between the metal's protected margin and the row's green rim, with its dark outline
 (trap 2).
+
+### The load ties, read at their own places (run 6; firm)
+
+Three pieces, read from numbers: at 5x the four shots are too blurred to judge a 25 px box by eye (`r6_t3_a.png`,
+`r6_t2_a.png`, four shots each). The numbers are 3x3 means of the aligned shots, as `tools/px.py` prints them;
+`cache/scratch/tl2/r6_mat.py LAYER CH X0 X1 XS Y0 Y1 YS` prints one channel of a rectangle as a matrix and
+`r6_map.py` several as character maps (copies of `tla`'s `mat.py` and `tl1`'s `r9_map.py`). Colours are given as
+chip-2 metal / chip-1 metal / chip-2 stripped / clean. What a tie-box centre reads, from the ties that are firm
+(`px.py pt 2730,4308 2743,4949 2730,3267 2884,3848 all --r 2`): 153-166/118-141/78-84, 120-141/110-124/56-75,
+149-163/139-149/85-99, 70-96/55-75/49-62; plate poly beside them has blue 44-60 in chip 2 and green 69-100 in
+chip 1. Overlays: `r6_t3_ov.png`, `r6_t2_ov.png`, `r6_t1_ov.png`, `r6_vss_ov.png` (5.5-6x, stripped shots).
+
+**Piece `t3`: the tie of the inverter of `rcs_cond`** (the node `tl2_w4080`; box outline x 2872-2900, y 4113-4141,
+directly below the plate, west of thin metal E; in the open except for E's margin).
+
+- **The centre is a tie-box centre**: (2885,4130) 169/122/82, 131/117/67, 167/138/96, 86/75/55; the plate above it
+  (2870,4080) 167/120/56, 165/100/53, 180/141/74, 218/141/75 (`px.py pt 2885,4130 2870,4080 all --r 2`).
+- **A tab of the plate comes down into the box across one band.** `r6_mat.py metal r 2862 2932 3 4096 4150 3` (and
+  `metal b`, `metal1 r`, `metal1 g`): the plate's lower band ends at y 4109 from x 2862 to x 2871 (74-85 at
+  y 4111), but from x 2877 to x 2892 it is bright to y 4112 (122-153 at y 4111, blue 35-49: orange); then one dark
+  band y 4114-4124 (31-65; 10-11 px, single, no ground in it), the centre x 2879-2891, y 4126-4134 (105-177, blue
+  70-87), the west outline at x 2874 (35-66), the east outline with E's west edge line x 2895-2904 (24-99), the
+  bottom line y 4138. West of the box, x 2862-2866, is plain field (156-165, blue 77-85).
+- **The node's narrow strip under E opens west into the box: a tongue.** The strip (x 2905-2921) is diffusion from
+  the node box to y 4133 (`r6_mat.py acid1b r|rg 2862 2940 3 4090 4150 3`: 163-209, red over green by 20-51 down
+  to y 4123 and by 3-33 on the box's rows; chip-2 stripped red over green by 1-43), ends on a heavy line y 4135-4139, and below that E lies on field (clean
+  shot pink, red minus green 79-99; chip-2 stripped green, -13 to -46 from x 2913). Its west edge is a line at x 2896-2904:
+  `px.py row Y 2886 2912 2 acid,acid1b` gives 25-42 at x 2898-2902 (chip-2 stripped) and 56-100 at x 2898-2904 (clean) on the rows y 4108 and
+  y 4114. On the rows y 4124 and y 4128 that line is absent: chip-2 stripped 68-137 and 87-147 from x 2896 to
+  x 2904, the clean shot 127-209 from x 2890 to x 2912 with no dip below 127. On the row y 4136 everything is dark (the
+  bottom line, under the box and the strip alike). So the strip and the box are one diffusion on the rows
+  y 4120-4132, as at `rcs_bc3460`'s tie (`tla` run 6: a tongue with no line across it).
+- Thin E over it: bright x 2907-2919 with one dark bar of 8 px at y 4135-4141 (the bottom line underneath); no
+  pad, no hole. Not a contact.
+- Not seen: poly through the band y 4114-4124, which is the standing of every tie box (`tla` run 6).
+
+Drawn: the tab `P 2876,4104:2894,4134`, the tongue `D 2878,4120:2921,4134`, the box `B 2874,4114:2898,4138`, in
+place of the three uncertain items. `rcs_cond_lat` = `tl2_w4080` = NOT `rcs_cond`, firm.
+
+**Piece `t2`: the tie of `rcs_bd3330`'s load** (the poly `tl2_w4260`; the box in the 31 px gap between thin metal E
+and R3, at the south end of the poly column x 2927-2947).
+
+- **Down the gap's centre line the two metal shots and the chip-2 stripped shot agree** (`px.py col 2936 4284 4348
+  2 all`; `r6_map.py 2896 2962 4262 4352 2 metal:r,metal:b,metal1:r,acid:r,acid:rg,acid1b:r`): the poly column to
+  y 4296 (chip 2 157-176/108-132/49-61, chip 1 125-155/77-87/44-52); one dark band y 4298-4308 (42-113, 43-78,
+  41-99); the centre x 2930-2940, y 4310-4320 (103-151 with blue 64-76 to y 4318; 100-140 with green 90-121 to y 4318;
+  97-121); a bar
+  y 4322-4326 (55-84; 61-89 at y 4320-4324; 49-72); a dim lower cell y 4328-4333 (75-88; 86-89 at y 4326-4328;
+  80-108 with red over green by 10-35); a shallow dip y 4334-4336 (67-89; 66-81 at y 4330-4334; 86-92); then the node's column
+  from y 4338 (127-170/125-136/80-85; 138-144; 123-170).
+- **The centre is plain, not poly**: (2936,4315) 144/131/74, 136/118/57, 116/101/61, 106/84/88, against the poly
+  above it (2936,4280) 167/128/64, 143/97/50, 155/117/62, 85/63/56: red minus green 13 and 18 in the two metal
+  shots where the poly has 39 and 46, and blue 74 against 64. In the two metal shots it is a tie-box centre; the
+  chip-2 stripped shot reads it darker than the reference centres (116/101/61 against 149-163/139-149/85-99) and
+  the clean shot bluer: the box lies in the open gap between two metals, where the stripped shots are least to be
+  trusted (trap 28; Ambiguity 26).
+- **The node's diffusion reaches the box from the west, on the lower cell's rows.** The node box under E ends east
+  at x 2924 on the rows y 4307-4320: a dark, green line x 2924-2930 in the chip-2 stripped shot (17-71, red minus
+  green down to -33: `r6_mat.py acid r|rg 2898 2956 2 4290 4344 2`) separates it from the centre. On the rows
+  y 4330-4332 that line is a shallow saddle (74-93 at x 2928-2930, the cell 96-112, the node box west of it 119-179) and red
+  stays over green all the way from x 2918 to x 2938 (17-43). The clean shot (`r6_mat.py acid1b r|rg`, same
+  rectangle): the rows y 4322-4328 are tan from x 2916 to x 2936 with no line (139-205, falling evenly eastwards; red minus
+  green 27-44 at y 4322-4324), where the rows y 4308-4312 dip to 109-126 at x 2922-2924 and are dark from x 2932
+  (50-98); and at
+  y 4328-4330 the cell is bright green there (158/171/124, 132/168/122 at x 2936), the colour of diffusion in the
+  open (trap 21). Both metal shots have E's own edge line (x 2922-2928) on every row and decide nothing.
+  South of the cell the node's column begins at y 4338 behind the shallow dip. So the box sits in a corner of the
+  node's diffusion, which is one net on both sides (the node box under E and the column are joined below, as
+  drawn since run 3).
+- **Nothing else leaves the box.** East (`px.py row 4316 2940 2972 2 acid1b,acid`): the box's outline x 2942-2948,
+  then pink field under R3's margin x 2950-2960 (168-188/106-135/69-123), then the west outline of `tla`'s VSS box
+  x 2964-2968. North: the column itself.
+- Thin E over the node box beside it is `tla`'s uncertain stretch y 4291-4337 (in chip 2 E is bright only from
+  x 2906 to x 2912 at y 4316): not this file's, and no contact (no pad, no hole).
+- Not seen: poly through the band y 4298-4308 (as at every tie box); what the bar between the centre and the
+  lower cell is. The tie of `tl1`'s wide NOR has the same three parts (a cell that the node's tail opens into, a
+  bar, the centre: `notes/blocks/tl1.md`, run 10): read as the poly's end over the box, with the box's uncovered
+  part beyond it. The clean shot has no bar there (tan at y 4324-4326), chip 1's metal shot a weaker one.
+
+Drawn: the column to y 4324 (`P 2927,4235:2948,4324`), the box `B 2927,4304:2948,4326`, the diffusion under it
+`D 2929,4308:2944,4338`, and the node box under E as an L (`D 2898,4307:2924,4338`, `D 2898,4322:2944,4338`: it was
+one rectangle to x 2936, across the line at x 2924-2930), in place of the three uncertain items. `tl2_w4260` =
+`rcs_bd3330` (the alias stays), so the pair `rcs_n4200` / `rcs_bd3330` is cross-coupled on firm geometry.
+
+**Piece `t1`: the oval at the top of `rcs_bc3460`'s load plate** (Ambiguity 15; `tla`'s unit). `tla` run 6 found the
+tie: a box on the plate's top edge with a tongue of the node strip (its `D 2874,3842:2920,3854`), and the oval an
+island of field. Measured again (`r6_mat.py acid rg|acid1b r|acid1b rg 2894 2940 2 3836 3896 3`): the island,
+x 2898-2914, y 3861-3875, is green in the chip-2 stripped shot under E (red minus green -12 to -21 at
+x 2906-2914, 140/155/86 at (2908,3868), as the field under E at (2918,3940), 141/153/83; -11 to +11 west of
+x 2904), where the strip and the tongue read +10 to +41; in the clean shot it lies inside a line on each side
+(39-76 at y 3857, 61-98 at y 3875, 85-110 at x 2912-2914) and is pink in its upper half (y 3863-3866: 105-192
+with red over green by 31-83; field under metal reads 197/122/127 at (2918,3940)) and paler below (y 3869-3872:
+-14 to +34); the tongue y 3842-3853 is tan (137-208, +30 to +56; chip-2
+stripped +10 to +41); the strip x 2916-2928 is tan from y 3836 to y 3896 without a break. This file's uncertain
+widening (`?D 2903,3845:2917,3890`) lay over the tongue, the island and the node box: removed. The strip
+`D 2915,3757:2935,3890` stays. Same nets.
+
+**The lower-left corner of piece 2's VSS box** (Not done since run 3: "a shape only"). Under R3 the clean shot is
+tan to y 4506 from x 2952 to x 2974 (196-203; red minus green 14-30 from x 2956), then a line y 4508-4514 from
+x 2944 to x 2966, pink field below it from x 2952 to x 2960 (160-204, +48 to +91) to past y 4540, and a vertical
+line x 2964-2970 from y 4514 to y 4534 (86-100); chip 1's metal shot has both lines under the rail (27-85 along
+y 4512, 46-103 down x 2968-2970) (`r6_mat.py acid1b r|rg 2944 2980 2 4496 4540 2`, `metal1 r`). The box is drawn with the
+notch: `D [ 2957,4445 x3009 y4530 x2967 y4511 x2957 ]`. The gate arm (y 4462-4481) and the contact (2990,4513) are
+clear of it; the pull-down stays 52/19.
 
 ## Ports
 
@@ -838,12 +966,15 @@ open field between the metal's protected margin and the row's green rim, with it
 14. **Piece 2's load tie** (`?P`, `?D`, `?B` at 2926-2950, 4296-4342): the box at the south end
    of `rcs_x1`'s poly in the gap. That it is a buried contact onto the node's diffusion is read
    from its heavy outline, its paler centre and its place, as for the other loads of the cluster;
-   it is not resolved further at 10x. See Ambiguity 17 for what rests on it.
+   it is not resolved further at 10x. See Ambiguity 17 for what rests on it. **Resolved, run 6**: read from
+   numbers at its own place and drawn firm (Logic, "The load ties, read at their own places", piece `t2`).
 15. **Piece 1: where the tie of `rcs_bc3460`'s load is.** `tla` draws it at the plate's bottom,
    where the photos show field. At the plate's top an oval (2898-2925, 3850-3878) lies on this
    package's strip: a tie box (the tracer) or an island of field inside a wider strip (the
    reviewer). Not settled; `?D 2903,3845:2917,3890` is the widening. Same connection either way
-   (the plate must be on its node). `tla`'s geometry is left as it is (handoff).
+   (the plate must be on its node). `tla`'s geometry is left as it is (handoff). **Resolved**: `tla` run 6
+   drew the tie as a box on the plate's top edge with a tongue of the strip; the oval is an island of field
+   (measured again in run 6, piece `t1`), and the `?D` is removed.
 16. Under thin metal E the clean shot's colour is 200-207/161-166/135-141 from y 4398 to
    y 4500 (the source strip of piece 2), between this cluster's diffusion (190-200/163-167/
    135-142) and nothing else: read as diffusion on `p2_src.png`, where the strip has one outline
@@ -858,6 +989,8 @@ open field between the metal's protected margin and the row's green rim, with it
    hang on a net nothing drives; the box has a heavy outline and a paler centre in four shots.
    What would settle it: a better photo of the box. (The first fix after review round 1 had
    this poly joined to `rcs_x1`, taking `tla`'s row as one poly; round 2 found the break.)
+   **Resolved, run 6**: the box is read as a tie (piece `t2`) and drawn firm; `tools/unsure.py --names
+   rcs_bd3330` lists nothing.
 18. `tla`'s VSS arm (y 3818-3836) below piece 1's gate 2 is the source of that transistor. In the
    chip-2 stripped shot the 10 px between the two gate rows read field-like there (150-156/141-153/
    96-100 at x 3032-3060, `px.py row 3830 3008 3080 4 acid,metal`); the column's east edge line
@@ -869,7 +1002,8 @@ open field between the metal's protected margin and the row's green rim, with it
    tracing guide trap 17). Firm: the pull-down gated by `rcs_cond` on `tl2_w4080`; the load's plate is one poly with
    `rcs_cond_lat`'s row, pad and metal. Assumed: that the plate is tied to the node (the loop
    below the plate and the band to the strip's end, Logic). For it: the node has no other exit,
-   and `rcs_cond_lat` no other driver since piece 4. Aliased, not renamed.
+   and `rcs_cond_lat` no other driver since piece 4. Aliased, not renamed. **Resolved, run 6**: the tie is
+   read (piece `t3`) and drawn firm; `tools/unsure.py --names rcs_cond_lat` lists nothing.
 20. **The gate poly of piece 3 across the diffusion's lower edge** (x 2938-2953, y 4100-4106): one
    dark line 6-8 px wide in all four shots, read as the diffusion's edge under one poly (two poly
    ends would need two outlines and field, about 15 px). If it were a break, the poly in the gap
@@ -883,11 +1017,29 @@ open field between the metal's protected margin and the row's green rim, with it
 22. **Piece 3's tie box** (x 2872-2900, y 4113-4141): that the plate's poly enters it across its
    top outline, and that the diffusion under it is joined to the node's strip 7 px to the east,
    are both read from the box's shape and place, not seen (Logic). If either is not so, the
-   tie is not there.
+   tie is not there. **Run 6**: the diffusion's entry is seen (the strip's west edge line is absent on the rows
+   y 4120-4132: piece `t3`); the poly's entry across the band is not, as at every tie box.
 23. Sizes (run 4): the pull-down of piece 3 is drawn 35/19 (the box's height by the poly's
    width, x 2938-2957: its east edge is under R3's margin); the load 26/53. `tla` draws the diffusion under its g1 band from x 2990;
    its west edge line is at x 2968-2971 (`px.py row 4118`), so that transistor is about 20 px
    wider than drawn (`tla`'s geometry, left as it is: a width).
+
+24. **Run 6: poly is not seen through the band of either tie box** (y 4114-4124 at `t3`, y 4298-4308 at `t2`): one
+   dark band of 10-11 px between the poly and the box's plain centre, in both metal shots and the chip-2 stripped
+   shot. That is how every tie box of these columns reads (`tla` run 6, Ambiguity 1; `tl1` run 9). If a band
+   were a gap, that load's plate would hang and its gate would have no output; nothing else is near either poly.
+25. **Run 6, piece `t2`: the bar between the box's centre and its lower cell** (y 4322-4326 in chip 2's two shots,
+   y 4320-4324 and weaker in chip 1's metal shot, absent from the clean shot). Read as the end of the poly over
+   the box. The node's diffusion is seen to reach the lower cell (from the west, and it adjoins the column to the
+   south), not the centre itself. If the bar were the box's whole bottom outline and the cell a separate thing,
+   the cell would still be the node's diffusion, and the centre's plain colour would have no other explanation
+   than poly on bare silicon; no other diffusion is near (field east, the poly north). The drawing puts the
+   poly's end at y 4324 and the box over centre and bar.
+26. **Run 6: the clean shot in the gap between E and R3** shows the box's upper part dark to y 4312 and tan from
+   y 4316 to y 4326 at x 2934, about 6 px north of where chip 2's two shots and chip 1's metal shot have the
+   band, centre and bar. Chip 1's metal shot agrees with chip 2 to 2 px, so it is not a misregistration of the
+   chips; in an open gap beside a rail the clean shot misleads (trap 28). The reading of `t2` rests on the two
+   metal shots and the chip-2 stripped shot for the box, and on both stripped shots for the diffusion west of it.
 
 ## Review
 
@@ -1175,10 +1327,14 @@ Round 1: no findings that change a connection.
 
 ## Not done
 
-- **What is left in the gate column** (run 3 traced y 3690-3840 and y 4230-4530, run 4
+- **After run 6 nothing in the strip is left that these photos can settle**: `trace/tl2.txt` has no uncertain
+  item. Not seen, and not to be had from these photos: poly through the band of each tie box (Ambiguity 24), the
+  bar inside the box of `rcs_bd3330`'s load (Ambiguity 25), the joins hidden by a rail's edge line (Ambiguities
+  4, 21). Thin metal E over this file's boxes is `tla`'s (its uncertain stretches: AMB-032).
+- **What was left in the gate column** (run 3 traced y 3690-3840 and y 4230-4530, run 4
   y 4005-4145 and the column top at y 4504-4530): the lower-left corner of piece 2's VSS box
-  (field at x 2952-2961, y 4520-4529; the box is drawn as a rectangle: a shape only); `tla`'s tie
-  of `rcs_bc3460`'s load (Ambiguity 15).
+  (**done, run 6**: drawn with its notch); `tla`'s tie of `rcs_bc3460`'s load (Ambiguity 15: **done** by `tla`
+  run 6 and this file's run 6).
   **Sweep at tracing zoom** (run 5; run 4's was at 1.05x): the column x 2776-3086, y 2940-5340 in
   four views at 2.05x, metal | clean, with every package's trace outlined (`r5_col0.png`-
   `r5_col3.png`): no box, plate, pad or contact ring without an outline, except the tab and oval
