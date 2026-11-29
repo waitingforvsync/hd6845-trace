@@ -904,7 +904,15 @@ D 2971,4088:3040,4192
 # 164-210 red with red over green by 40-83, at x 2951-2963, y 4172-4192; a dark line y 4196-4200 across x 2942-2966 in the clean shot and y 4200-4204 in both
 # metal shots, absent east of x 2969; tan below it: mat.py acid1b r / rg, metal r, metal1 r 2942 2982 3 4172 4236 4). East of the stack its top edge is the
 # line y 4184-4190 in both metal shots (px.py col 3058 4170 4200 2 acid1b,metal,metal1; drawn 4182). In the gap at x 3020 the only line is g2's bottom edge.
-D 2969,4187:3072,4230                 # node N, east part: the stack comes down into it at x 2971-3040
+D 2969,4187:3066,4230                 # node N, east part: the stack comes down into it at x 2971-3040. East edge x 3066 since review round 16 (drawn 3072): the line x 3067-3070 in the clean shot at y 4212-4224
+# The buried-contact box on node N's top right corner and its poly TAB (found by review round 16; no file drew them): the build of rcs_u3425's box 779 px north
+# (B 3046,3411:3066,3431, P 3048,3413:3082,3429), under the metal rcs_cond_lat here. px.py row 4201 3040 3096 3 metal,metal1,acid,acid1b against row 3421 3030 3096 3:
+# outline x 3043-3049, centre x 3052-3058, outline x 3061-3076, poly x ~3077-3081 (chip 2 133/93/57, chip 1 98/58/42), closed at x 3082-3085, plain ground x 3088-3094
+# (the reference: 3039-3048, 3051-3060, 3063-3072, 3075-3078, 3081-3084, 3087-3093). North outline y 4188-4192, south y 4212-4216; the tab closed at y 4184-4188 and y 4212-4216
+# with plain ground beyond (mat.py metal r / b 3034 3098 4 4176 4224 4, column 3078). So the tab joins the node to nothing, as there. NOT a contact of the metal over it:
+# the metal keeps its width (x 3025-3059), and the clean shot's centre is cream (188-199/149-173/117-127; the metal's own contact (3040,4028) reads green, 151-166/156-173).
+B 3046,4191:3068,4213
+P 3048,4193:3084,4210
 D 2950,4200:2975,4230                 # node N, west part under R3 (west edge line x 2951-2954)
 # under g3 the diffusion is two columns with an island of field between them in the gap between
 # R3 and the thin metal (x 2990-3030, y 4222-4265; tl2 run 3, review round 2): the clean shot is
@@ -1364,9 +1372,9 @@ N M 2696,3600 rcs_u3288_n
 # centre line has no stretch without metal over 14 px, all at the edges of the rows and columns beneath; the clean shot is pink between them, no outline).
 M 2631,6340 y6570 w=44                # R1 (VSS) on south, x 2609-2654: tl1's M 2625,5320 y6350 to ur's M 2634,6560 (chip 1 bright without a break, y 6330-6610)
 N M 2631,6450 vss
-M 2631,6526 x3024 w=42                # the VSS link: east from R1 along y 6505-6547, over ur's two poly columns (x 2691-2709, x 2725-2745) ...
-M 3024,6505 y6570 w=44                # ... and south at x 3002-3046 into ur's VSS rail (M 3021,6560 w=48)
-N M 2880,6526 vss
+M 2631,6523 x3024 w=48                # the VSS link: east from R1 along y 6499-6547, over ur's two poly columns (x 2691-2709, x 2725-2745) ... (north edge y 6499 since review round 16, drawn 6505: it lies on the south half of ur's row y 6490-6510; px.py col 2900 6484 6522 2 metal,metal1,acid1b against col 3068, where the row is open)
+M 3024,6499 y6570 w=44                # ... and south at x 3002-3046 into ur's VSS rail (M 3021,6560 w=48)
+N M 2880,6523 vss
 M 2806,6340 y6461 w=44                # R2 (VCC) on south, x 2784-2828: its foot is at y ~6461 (nothing at x 2806 from there to the VSS link, 40 px)
 M 2784,6436 x3133 w=50                # the VCC link: east from R2's foot along y 6411-6461, over the rows y 6403-6421 (sl_l3) and y 6447-6465 (ur's lc_ck_s) ...
 M 3111,6411 y6570 w=44                # ... and south at x 3089-3133, over ur's rows, into ur's VCC rail (M 3110,6560 w=48): this is how R2 is fed

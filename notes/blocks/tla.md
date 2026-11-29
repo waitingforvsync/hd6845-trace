@@ -1087,6 +1087,60 @@ claims with the two joins they give (`sl_l3` = NOT `rcs_u3288`; `tla_w3376` = `c
 
 Round 15: no findings.
 
+### Round 16 (full review of run 14's two pieces), 2026-11-29
+
+One fresh agent (general-purpose, Claude Fable 5.2), started for this round only, on commit 16ed5630; images in
+`cache/scratch/tla/review-16/` (24). The pieces, reviewed together (supply metal and outlines, no transistor): `r2f`
+(the seven supply metals of the strip x 2600-3310, y 6340-6570) and `ol` (thin metal E's width, the arm of `rcs_b1`'s
+plate, node N's outline, and the four outlines left as drawn); everything `git diff 5676809f -- trace/tla.txt`
+changed, as ten claims.
+
+- Told to suspect. `r2f`: that every item is `vss` or `vcc` and joined by name, so that a wrong name or two metals end
+  to end would not show in the extraction: R2's end at y ~6461 and its turn east, the VCC link's turn south over two
+  poly rows into `ur`'s rail, the VSS link over the two poly columns at its west end and at its east end, the 43 px
+  between the VSS link's corner and the VCC vertical, breaks in the two through rails; the greenish drifts in the
+  clean shot under the wide metals read as field and not as contacts; the VCC link's north edge on the row y 6403-6421.
+  `ol`: node N's west corner (field or diffusion), whether stack and node are one diffusion, whether narrowing E loses
+  an overlap, the arm's bottom edge read from one profile.
+- Checked, and found as drawn. R1 and the rail x 3284: continuous y 6328-6584 in both chips (`tools/tl5_tracks.py v
+  --half 6` on three lines each; dark bars 8-12 px at the poly rows' edges). The VSS link: one metal with R1 across
+  both poly columns (6x) and with `ur`'s rail x 3021; 30 px of bare ground to the VCC vertical. R2 ends at y ~6462
+  with bare ground to y 6487; the link turns south at x 3087-3135 into `ur`'s rail; on the dim stretch y 6462-6520
+  chip 1 reads 196-208/167-183 and the clean shot's protected strip is unbroken. No contact: a mark at (2862,6445)
+  and the blobs on R1 are 8-10 px defects without ring or pad (`tools/textmap.py`). Nothing undrawn in the strip
+  (`tools/busl_mdrawn.py` on 13 rows and 17 columns, two views, `tools/opendiff.py`). E: bright x 2907-2921 at six
+  heights, the leg continuous. The arm: bottom edge ~3548, field at y 3550-3554 (`px.py col 2901`, four shots). Node
+  N: the corner is pink field to y ~4195, the stack runs into the node with no line (`px.py col 2958 / 2990`). The
+  tabs at YT 3158 and 4631, the strip `D 2720,3200:2785,3228` and the column's east edge: as drawn. Both `sameconn.py`
+  runs: `connections identical`.
+- **Finding 1: an undrawn buried-contact box with a poly tab on node N (`rcs_n4200`), at about (3046-3086,
+  4187-4214)**, under the metal `rcs_cond_lat`; no file had a `B` or `P` there. The same structure as this file's
+  `B 3046,3411:3066,3431` / `P 3048,3413:3082,3429`, 779 px north (6x side by side in both metal shots and the
+  chip-2 stripped shot; 8x in four shots): outline, plain centre x 3052-3058, y 4194-4210, a poly tab x ~3074-3084,
+  y 4191-4209 closed at x 3084-3088 with plain ground beyond, so that it joins the node to nothing; not a contact of
+  the metal (no green hole). The line "y 4184-4190 at x 3058" that this run took for node N's top edge is the box's
+  outline. The reviewer called it geometry only (no net joined). **Confirmed** (`r16_box.png`, `r16_boxref.png`, 7x,
+  four shots; `px.py row 4201 3040 3096 3 metal,metal1,acid,acid1b` against `row 3421 3030 3096 3`: outline
+  x 3043-3049, centre x 3052-3058, outline x 3061-3076, poly x ~3077-3081 (chip 2 133/93/57, chip 1 98/58/42), closed
+  x 3082-3085, plain x 3088-3094, the reference's profile 2-4 px east; `mat.py metal r / b 3034 3098 4 4176 4224 4`:
+  the tab closed north and south; `px.py pt`: the clean shot's centre is cream, 188-199/149-173/117-127, where the
+  metal's own contact (3040,4028) is green, 151-166/156-173, and the metal keeps its width). Fixed: `B 3046,4191:
+  3068,4213`, `P 3048,4193:3084,4210`, and node N's east edge at x 3066 (drawn 3072; the line x 3067-3070 in the
+  clean shot), so that the tab crosses no diffusion outside the box. **Taken as a finding that changes a connection**:
+  the extraction's connections are the same (below), but a buried contact and a poly on a gate's node that were not
+  in the trace are in it now, and the rule counts whether a contact exists. So a fix check follows.
+- **Finding 2: the VSS link's north edge is y ~6499, drawn 6505.** Geometry only. **Confirmed** (`px.py col 2900
+  6484 6522 2 metal,metal1,acid1b` against `col 3068`, where `ur`'s row y 6490-6510 is open: at x 2900 the row's
+  south half is metal-coloured at y 6502-6506, chip 1 186/145/66 against open poly 163/73/37, and the clean shot has
+  the row salmon over its whole height). Fixed: `M 2631,6523 x3024 w=48`, `M 3024,6499 y6570 w=44`.
+- After both fixes: `tools/t.sh tla sameconn.py 16ed5630` ends `connections identical`, and `.venv/bin/python
+  tools/sameconn.py 16ed5630` ends `connections identical` (881 nets, 1,520 transistors alone; 2,543 nets, 4,931
+  transistors, 0 errors, 0 warnings with every file).
+- Not checked, by the reviewer's own account: the strip under thin W (claim 9's fourth item); the tabs at YT 3331,
+  4806 and 5240; `ur`'s own column positions.
+
+Round 16: one finding that adds a buried contact (fixed), one geometry only (fixed); a fix check follows.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
@@ -3205,7 +3259,7 @@ A's ring, `px.py row 6367 2838 2906 4`). `ur` has no ports file, so `sl_l3` and 
 Tom Seddon's session, on Claude Fable 5.2, from 2026-11-29 00:55 +0000. The last piece of this claim, in two parts:
 `ol`, the outlines that runs 4-8 noted "in passing" and did not draw (this file's Not done list after run 12), and
 `r2f`, the supply metal of the strip between the top-left logic and the left array (x 2600-3310, y 6350-6560), which
-run 13 saw and no file drew ("how rail R2 is fed"). No transistor, no contact, no new name. Scratch:
+run 13 saw and no file drew ("how rail R2 is fed"). No transistor, no metal contact, no new name. Scratch:
 `cache/scratch/tla/survey.md` ("RUN 14"), `draft-ol.txt`, `draft-r2f.txt`; scratch tools `medge.py h|v` (the runs of
 a cut where the median red along a wide metal is over a threshold, per chip: the grain of a wide metal drops out),
 `tab.py X` (the five standard tabs side by side down one column), `mat.py` (as before). Images: `r2f_s1.png` (1.4x,
@@ -3216,7 +3270,8 @@ shot, the rails' feet west and east); overlays `r2f_o1.png` (1.65x, both metal s
 
 **Result. No connection changed** (`tools/t.sh tla sameconn.py 5676809f` and `.venv/bin/python tools/sameconn.py
 5676809f`: both `connections identical`). Twenty-five items changed in their outline (the twenty-one of thin metal E,
-one poly, three diffusions, one of them new), seven metal items added (all supply). Full extraction 2,543 nets, 4,931
+one poly, three diffusions, one of them new), seven metal items added (all supply), and, from review round 16, a
+buried-contact box and its poly tab on node N that no file had (they join the node to nothing). Full extraction 2,543 nets, 4,931
 transistors, 0 errors, 0 warnings, as before; 1,257 uncertain items, 119 nets joined only through uncertain items,
 1,004 of 1,464 equations firm: all as before. The master list's note from `busl` run 17 (the diagonal of `rcs_e4`
 south of its pad (6730,8580) "16 px west of its metal") is already answered in this file: the line is
@@ -3240,11 +3295,19 @@ south of its pad (6730,8580) "16 px west of its metal") is already answered in t
   red over green by 40-83; run 5 had seen it at x 2954-2958), a dark line crosses x 2942-2966 at y 4196-4200 (both
   metal shots: y 4200-4204, from x 2942 to x ~2966 and not east of x 2969), and below it the clean shot is tan (red
   175-205, red over green by 1-36) down to g3's edge. So the west part begins at y ~4200, and an 18 x 19 px corner of
-  field was drawn as diffusion. East of the stack (x 3058) the top edge is a line y 4184-4190 in both metal shots and
-  the clean shot (drawn 4182). In the gap at x 3020, inside the stack, the only line is g2's bottom edge
-  (y 4178-4182): the stack runs through into the node. Drawn `D 2969,4187:3072,4230` and `D 2950,4200:2975,4230`, the
-  stack `D 2971,4088:3040,4192`. Gate g2's band (y 4157-4178) and g3's (y 4230-4250) cross the same diffusions as
-  before; no transistor's size changed.
+  field was drawn as diffusion. East of the stack (x 3058) there is a line y 4184-4190 in both metal shots and
+  the clean shot, taken in this run for the node's top edge (drawn 4182); **review round 16 found that it is the
+  north outline of a buried-contact box that nobody had drawn** (next item). In the gap at x 3020, inside the stack,
+  the only line is g2's bottom edge (y 4178-4182): the stack runs through into the node. Drawn `D 2969,4187:3066,4230`
+  and `D 2950,4200:2975,4230`, the stack `D 2971,4088:3040,4192`. Gate g2's band (y 4157-4178) and g3's
+  (y 4230-4250) cross the same diffusions as before; no transistor's size changed.
+- **Node N has a buried-contact box with a poly tab at its top right corner** (found by review round 16; `B 3046,4191:
+  3068,4213`, `P 3048,4193:3084,4210`), under the metal `rcs_cond_lat` (x 3025-3059): the build of `rcs_u3425`'s box
+  779 px north (run 12), 2-4 px east of it in every outline (`px.py row 4201 3040 3096 3 metal,metal1,acid,acid1b`
+  against `row 3421 3030 3096 3`). The tab is closed on three sides with plain ground beyond: it joins the node to
+  nothing, as there. It is not a contact of the metal over it: the metal keeps its width, and the clean shot's centre
+  is cream where the metal's own contact (3040,4028) is green (trap 26). Node N's east edge is x 3066 (drawn 3072).
+  The earlier runs' "two boxes without a poly" (run 12) are three with this one.
 
 ### Piece `ol`: four outlines as drawn
 
@@ -3276,7 +3339,7 @@ belongs to one of the four metals below (from y 6575 on everything is `ur`'s).
 | Metal | Where | Read from |
 |---|---|---|
 | R1 (VSS) on south | x 2609-2654, y 6350-6560 and on | `medge.py v 2630 6330 6610 5 160`: chip 1 bright without a break (chip 2 dips for 14 and 13 px at y 6389, y 6500: pits on the metal, `r2f_v2.png`); `medge.py h` at y 6340-6580: x 2609/10-2652/54 at every height |
-| the VSS link | from R1 east along y 6505-6547 to x 3046, south at x 3002-3046 into `ur`'s rail x 3021 | `medge.py v 2665`: both chips y 6503-6546; `h 6530 / 6545`: chip 2 x 2760-3045, chip 1 x 2779-3046, and x 2610-2682 from R1; between x 2684 and x 2760 the metal is dim over `ur`'s two poly columns (x 2691-2709, the slave clock's, and x 2725-2745): `tl5_tracks.py h 6525 2640 3045 --half 6` has no metal in both chips only for 9-14 px at each column's two edge lines; `medge.py v 3020`: both chips y 6515-6578 |
+| the VSS link | from R1 east along y 6499-6547 (its north edge on the south half of `ur`'s row y 6490-6510: review round 16; drawn 6505 at first) to x 3046, south at x 3002-3046 into `ur`'s rail x 3021 | `medge.py v 2665`: both chips y 6503-6546; `h 6530 / 6545`: chip 2 x 2760-3045, chip 1 x 2779-3046, and x 2610-2682 from R1; between x 2684 and x 2760 the metal is dim over `ur`'s two poly columns (x 2691-2709, the slave clock's, and x 2725-2745): `tl5_tracks.py h 6525 2640 3045 --half 6` has no metal in both chips only for 9-14 px at each column's two edge lines; `medge.py v 3020`: both chips y 6515-6578 |
 | R2 (VCC), its foot, and the VCC link | R2 x 2784-2828 down to y 6461; the link east along y 6411-6461 to x 3133; south at x 3089-3133 into `ur`'s rail x 3110 | `medge.py v 2806`: both chips bright to y 6395, y 6408-6419, 6429-6439, 6449-6454, then nothing to the VSS link at y 6514 (dark 9-12 px at the edges of the two rows beneath: `tl5_tracks.py v 2806 6340 6470 --half 6`); `px.py col 2950 6396 6470 3 metal,metal1,acid1b`: metal bright y 6417-6420, 6429-6438, 6450-6459, open green field in the clean shot from y 6462; `medge.py v 3110`: chip 1 y 6427-6439, 6449-6461, 6471-6481, 6499-6504, 6518-6578 (dark 9, 17, 13 px at the edges of `ur`'s rows y 6447-6465 and y 6490-6510; neither chip without metal for more than 12 px: `tl5_tracks.py v 3111 6405 6570 --half 6`) |
 | the VSS rail x 3284 | x 3262-3306, y 6350-6560 and on | `medge.py v 3283`: chip 1 y 6343-6395 and on in pieces to y 6578, the dark gaps 9-14 px at the three rows' edges; `h 6355 / 6375 / 6535 / 6550`: x 3262-3306 |
 
@@ -3290,10 +3353,10 @@ belongs to one of the four metals below (from y 6575 on everything is `ur`'s).
 - **No contact on any of the four** in the strip: under them the clean shot is field (pink, with greenish drifts 20-150
   px across and no outline: `r2f_v2.png`, `r2f_v3.png`, `r2f_v4.png`) and the poly rows and columns that cross
   (salmon without a hole); no ring or pad in either metal shot. Gaps to each other: R2's foot to the VSS link 40 px;
-  the VCC link's south edge to the VSS link's north edge 44 px; the VSS link's turn (x 3046) to the VCC vertical
+  the VCC link's south edge to the VSS link's north edge 38 px; the VSS link's turn (x 3046) to the VCC vertical
   (x 3089) 43 px.
 
-Drawn: seven `M` items (`M 2631,6340 y6570 w=44`; `M 2631,6526 x3024 w=42`, `M 3024,6505 y6570 w=44`;
+Drawn: seven `M` items (`M 2631,6340 y6570 w=44`; `M 2631,6523 x3024 w=48`, `M 3024,6499 y6570 w=44`;
 `M 2806,6340 y6461 w=44`, `M 2784,6436 x3133 w=50`, `M 3111,6411 y6570 w=44`; `M 3284,6340 y6570 w=44`), labelled
 `vss` / `vcc`, each overlapping the neighbour's rail by 10 px at either end.
 
