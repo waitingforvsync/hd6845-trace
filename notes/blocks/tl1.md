@@ -1369,6 +1369,18 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 
 ## Not done
 
+**As it stands after run 10 (2026-11-29): nothing in the strip is left that these photos can settle.** The list
+below is kept for its record; of its items only these are open, and none is a piece of tracing in this strip:
+
+- Thin metal W is no longer this package's: `tla` drew it end to end (its runs 10 and 13, 2026-11-28: one metal
+  from the top unit to the pad (2697,6413), `sl_l3`, with uncertain stretches over the boxes; re-read item R41). The
+  entry on W below is this package's earlier record of it.
+- The cells `tl1_ua` and `tl1_ub` keep their uncertain ties for the copies in `tl3`, `tl4`, `lc1`, `lc2`, `bc2`,
+  each to be read at its own place (run 9); and the cell masters' measured offsets (re-read item R35(b): the stack
+  5-7 px west, the third gate's arm 20 px wide where 13 is drawn) are not changed in the cells: sizes and edges,
+  no transistor.
+- `rcs_e4`'s equation is marked only through `tl3`'s thin metal x 3948-3962 (trap 27; `tl3`'s).
+
 - The four `?` ties of the latch gates' loads: **done, run 9** (Logic): read at all three places each and drawn
   firm outside the cells. The cells' own uncertain ties remain for the copies in `tl3`, `tl4`, `lc1`, `lc2`, `bc2`,
   each of which is to be read at its own place (the handoff says so).
