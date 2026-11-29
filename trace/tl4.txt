@@ -254,8 +254,19 @@ P 4845,4520:4900,4610
 D 4908,4480:4962,4608
 C 4927,4542 s=22x90
 P 4812,4590:4850,4612
-?D 4814,4555:4836,4612
-?B 4810,4588:4840,4614
+# The tie, read at its own place (run 15, piece `na`; notes, Logic, "The three-input NOR's tie and the
+# pair's lower tie"). Another build than the inverters' and the latch's: the node's tail comes from the
+# NORTH and the plate's poly from the EAST. Seen (chip 2's metal shot / chip 1's / chip 2's stripped
+# shot): the tail plain without a break from the leg down x 4819 to y 4582; ONE band y 4586-4596
+# (min 33 / 25 / 61, about 10 px: one line's worth, as at the free end of inverter A's tail, y 3878-3886)
+# and beyond it not field but the box's centre (4814-4824, 4598-4610); the tail's two edge lines
+# (x 4810-4812, x 4828-4832) run on as the box's side lines. The bands of the box on the pair's upper
+# leg (B 4815,4705:4850,4742, which certainly lies on its leg) read the same (one band, 8-10 px).
+# The same build under thin metal W (tla's B 2684,5237:2708,5266, at -2124,+648): chip 1's clean shot,
+# protected there, is tan from the tail to the centre (two saddles 136-173; the box's lines 38-64).
+# Not seen: the diffusion through the band; poly through the box's east line.
+D 4812,4555:4829,4611
+B 4806,4587:4832,4618
 
 # ====================================================================
 # The cross-coupled pair at y 4645-5000 (hand-traced; no cell matches). Here the stack lies
@@ -312,19 +323,31 @@ C 4580,4850
 M 4581,4840 y5110 w=12
 N P 4640,4850 tl4_w4850
 D 4715,4848:4797,4875                 # the node under RA
-D 4795,4860:4848,4908                 # east in the open ...
+D 4795,4860:4848,4878                 # east in the open ...
+D 4795,4876:4839,4908                 # ... narrower below the strip: east edge x 4838-4840 at y 4880-4898, field in the pocket (4842-4852, 4884-4896) (review round 16; was one rectangle to x 4848)
 D 4812,4900:4850,4965                 # ... and a leg south to the VSS band
 D 4840,4850:4912,4875                 # strip under the lower load plate
 D 4908,4805:4960,4878                 # VCC box
 C 4928,4838 s=22x40
-P 4850,4820:4900,4878                 # lower load plate
+P 4845,4820:4900,4878                 # lower load plate (west edge line x 4842-4846, poly from x 4846 in chip 2's stripped shot: review round 16; was drawn from x 4850)
 P 4855,4750:4878,4825                 # its stub north, under the thin metal ...
 P 4800,4752:4860,4776                 # ... and west across the upper node's leg
 # the plate's tail west onto a heavy box on a tail of the node: the tie, uncertain as in the
 # other loads (AMB-026). The gate across the upper node's leg hangs on it.
 P 4828,4820:4852,4842
-?D 4805,4822:4830,4865
-?B 4803,4820:4832,4848
+# The tie, read at its own place (run 15, piece `pa`; notes, Logic, the same section): the latch's
+# tie `la` (run 14) upside down, with the poly from the east. Seen: the node's top edge at
+# y 4846-4850 on BOTH flanks of the box (down x 4798: 33 / 30 / 34 at y 4848; down x 4836: 38 / 31 /
+# 17), fading under the box (68-92 / 73-90 / 59-85); below the centre (4810-4820, 4834-4844) a ring:
+# line y 4846-4850, band y 4852-4854, second line y 4856-4858, which exists only under the box
+# (row y 4857: 77-86 at x 4804-4830, 131-152 beside it), so it lies 8-10 px inside the node's
+# diffusion. The plate's tail is orange to x 4834 and dark orange on to x 4826 (row y 4830).
+# Not seen: poly through the box's east line onto the centre. The open box's top edge is that edge
+# line (drawn at y 4860 in run 4: the second D below takes it to y 4851).
+P 4808,4824:4832,4846
+D 4806,4832:4824,4862
+D 4797,4851:4842,4862
+B 4803,4820:4830,4848
 # gate 3: row from a pad with a contact (4537,4808) at the south end of the track x 4537
 # (rst_a: follow.py, one metal from y 2938 to y 4814). West of RA only.
 P 4520,4792:4556,4826
