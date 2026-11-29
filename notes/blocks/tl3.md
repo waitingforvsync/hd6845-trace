@@ -11,7 +11,22 @@ x 3824-3868 and the east VSS rail x 3992-4041.
 
 ## Status
 
-2026-11-29 12:11 +0000 (**run 21**, Tom Seddon, on Claude Fable 5.2; three pieces, `ocu`, `on2`, `oe1`). **The other three output boxes of
+2026-11-29 12:56 +0000 (**run 22**, Tom Seddon, on Claude Fable 5.2; one piece, `er`). **The east VSS rail (x 3995-4045) is
+cut end to end, y 2600-5320, as run 19 cut the other two rails: no box and no contact is undrawn under it, and no
+connection changed.** Seven columns (x 3999, 4006, 4013, 4020, 4027, 4034, 4041) in the clean shot and both metal shots,
+each dark line matched against the drawn edges of every trace file by a scratch tool, and the whole width scanned for
+contact holes in the clean shot. All fourteen contacts on the rail have a ring and a bright centre in both metal shots
+and a hole in the clean shot; every strip that enters the rail from the west is flat tan into its box. Two box ends
+moved to their edge lines (geometry only): **the lower VSS box of the `tl3_enor` copy e5 ends at y ~5170 and its
+contact is short** (the cell had copied e3's box, which runs on into the NOR's column, and its long contact: the two
+lines are now drawn per copy), and the VSS box below gate 2 of the NOR at y 4345-4514 ends at y ~4518 (was 4512).
+**One thing is not explained: a round dim spot about 15 px across at (4018,3305) in both metal shots**, on the rail over
+field, with nothing under it in three stripped shots (Ambiguity 17; it joins nothing). No transistor, no net;
+connections identical; 1,025 of 1,464 equations firm and 1,222 uncertain items, as before. Details: Logic, "The east
+VSS rail end to end (run 22)". Left in the strip: what these photos do not settle (the twelve `?M` stretches of the
+two thin metals: AMB-032, AMB-033).
+
+Earlier status (2026-11-29 12:11 +0000, **run 21**, Tom Seddon, on Claude Fable 5.2; three pieces, `ocu`, `on2`, `oe1`). **The other three output boxes of
 the east column are read from numbers at their own places: no connection changed.** They are the boxes whose poly is
 only a stub: latch C's upper node box ((4081-4108, 4705-4736)), the box of the NOR at y 3450-3660 ((4074-4110,
 3534-3572)) and E1's ((4076-4114, 2972-3010)). At each, three things were read: that the stub is closed all round (so
@@ -2200,6 +2215,83 @@ Extraction (run 21): 2,528 nets, 4,931 transistors, 0 errors, 0 warnings; 1,464 
 uncertain items: all as before. `tools/t.sh tl3 sameconn.py 19fdfec9` and `.venv/bin/python tools/sameconn.py
 19fdfec9`: connections identical.
 
+### The east VSS rail end to end (run 22)
+
+Piece `er`. Geometry only: no transistor, no net, no connection changed. The rail is the link's east end
+(`M 3645,2622 x4045 w=52`), `M 4020,2622 y3060 w=50` and `tla`'s `M 4017,3050 y5300 w=50`; its south end is at y ~5296.
+Read from numbers with run 19's `cache/scratch/tl3/r19_col.py X Y0 Y1 [HALF]` and three scratch tools written for this
+run: `r22_match.py FILE TOL` (each dark line of `r19_col.py`'s output against the nearest drawn D, P, B or C edge, and each
+drawn edge against the lines), `r22_holes.py X0 X1 Y0 Y1 THR MINAREA` (the clean shot's blobs with red minus green below
+THR, each with the drawn contact it lies in) and `r22_rows.py X0 X1 XS Y...` (a row in the clean shot's red and green and
+both metal shots' red). Outputs: `cache/scratch/tl3/r22_cols.txt`, `r22_cols2.txt`, `r22_edges.txt`, `r22_holes.txt`.
+Views: `r22_spot.png` (5x, four shots, the dim spot and `tla`'s contact below it), `r22_e5box.png` (4x, four shots);
+overlays `r22_ov_box.png`, `r22_ov_e5.png`.
+
+**The cuts** (trap 40: the claim holds inside them). Columns x 4006, 4013, 4020, 4027, 4034 (each the mean of 7 px, so
+x 4003-4037 without a gap) and x 3999 and x 4041 (3 px each), y 2600-5320, in the clean shot and both metal shots
+(`r19_col.py X 2600 5320`, `r19_col.py 3999|4041 2600 5320 1`). Not cut for lines: x 3995-3997, x 4001-4002,
+x 4038-4039 and x 4043-4045 (the rail's own edge lines lie at x 3993-3997 and x 4043-4047). The hole scan covers the
+whole width, x 3992-4048, in the clean shot only (`r22_holes.py 3992 4048 2600 5320 -2 10`).
+
+**Nothing is undrawn.** In the clean shot every dark line on the seven columns lies within 6 px of a drawn edge but
+for the two box ends below and one speck ((3999-4005, 3731-3740), red 76-110, in the clean shot only: both metal shots
+and chip 2's stripped shot are plain there). In the metal shots the lines that match no drawn edge are the sides of
+drawn contacts' rings and blemishes that one chip has alone, each read in numbers against the other chip and the clean
+shot (`r13_mat.py`, `r22_rows.py`): chip 2 only at (4031-4043, 2917-2929), (4008-4022, 5090-5097), (3994-4006,
+4993-4999), (4038-4047, 3526-3533), (4038-4047, 4408-4416), and on x 3999 at y 3114-3125 and y 4273-4282; chip 1 only at
+(3996-4011, 3134-3143), (4024-4030, 2964-2973) and on x 3999 at y 3228-3237. The clean shot is smooth at every one. The
+exception is the dim spot (below).
+
+**The contacts.** Fourteen are drawn on the rail (E1's (4029,3064); `tla`'s (4030,3348) and (4018,3910); (4029,3468),
+(4029,3637), (4027,3775); e3's (4027,4162) and (4027,4327); (4028,4495); (4031,4599); (4022,4790); e5's (4027,4987) and
+its lower one; (4028,5278)). Ten have a green hole in the scan; the other four ((4029,3468), (4029,3637), (4027,3775),
+(4031,4599)) have a centre of red minus green 0-8 with single greener samples against 16-40 around it, and a bright
+centre (red 176-232) in a dark ring (48-80) in both metal shots (`tools/t.sh tl3 textmap.py 3999 3444 4059 3498 3`,
+`... 3999 3606 4059 3662 3`, `... 3999 3750 4059 3800 3`, `... 3987 4566 4062 4630 3`). `tla`'s contact (4030,3348) has
+its bright centre at y 3333-3348 and its hole at (4029-4035, 3342-3351): about 6 px north of where `tla` draws it (not
+changed: `tla`'s file, under 7 px). **The scan's other blobs are not holes**: they are the green rim on the north side
+of every bottom edge line (thin, right across the rail: y 3713-3719, 3793-3797, 3859-3864, 3922-3931, 3977-3982,
+4182-4189, 4247-4253, 4513-4520), a thin neutral line 5-10 px north of each gate row (183/187/133 at y 3487-3490,
+3574-3577, 4442-4445, 4095-4097; it lies inside boxes that are certainly one diffusion, the VSS box and the gate of the
+NOR at y 3450-3660 among them), and **field under the middle of the rail, which reads grey-green here**
+(133-146 / 145-150 / 103-108 at x 4010-4029, y 3812-3839, 3992-4026, 4212-4232, 4263-4295, 4828-4837, 5186-5193), pink
+only toward the rail's edges: the same grading run 19 found under the west rail, a shade greener.
+
+**The strips from the west are joined to their boxes.** Along the centre row of each (y 2999, 3406, 3550, 3712, 3854,
+3975, 4083, 4242, 4419, 4715, 4858, 4963, 5067, 5213) the clean shot is flat tan (red 186-203, green 150-180) from
+x 3990 to x 4032 with no line across (`r22_rows.py 3984 4032 3 Y...`); on y 4596 the only line is the east edge of the
+inverter's gate at x 4005-4008. The boxes drawn from x 4005 (the two NORs' and the inverter's at y 3655-3722) have their
+west edge at x ~4008 in the clean shot and a line at x 4008-4014 in both metal shots: left as drawn (under 7 px).
+
+**Two box ends moved to their edge lines.**
+
+| Item | Was | Line seen | Now |
+|---|---|---|---|
+| the VSS box below gate 2 of the NOR at y 4345-4514, `D 4005,4490:4058,...` | bottom 4512 | y 4518-4524 on x 4013, 4020, 4034 (clean shot red 90-136; tan to y ~4514) | 4518 |
+| the lower VSS box of the `tl3_enor` copy e5 | bottom 5186 (the cell's line) | y 5168-5176 on x 4013, 4020, 4034, 4041 in the clean shot, y 5168-5173 in both metal shots | `D 4008,5126:4056,5170` |
+| e5's lower contact | 24 x 40 at (4027,5152) (the cell's line) | ring y 5135-5159, bright centre y 5141-5156 in both metal shots; hole and pits y 5138-5160 in both stripped shots | `C 4026,5149 s=24x22` |
+
+The cell `tl3_enor` had e3's lower box and contact, which fit e3 only: e3's box runs on into the column of the NOR
+below it (no line down x 4020 from y 4299 to gate 1's top edge at y ~4358) and has one long hole (bright centre
+y 4318-4347; `textmap.py 3999 4294 4059 4366 3`). The two lines are taken out of the cell and drawn per copy; e3's are
+unchanged. Below e5's box is field to the top line of the south inverter's box (y 5199-5206): the rail's grading,
+bright metal in both chips. The output row y 4527-4546 lies against the first box's bottom line with field south of it
+(pink, 174-202 / 98-125 on y 4548-4557; `r13_mat.py acid1b r|g 4004 4052 4 4506 4580 3`): no transistor there.
+
+**The dim spot at (4018,3305): not explained, joins nothing** (Ambiguity 17). On the rail, 12 px north of the top
+line of `tla`'s box (y 3316-3319), both metal shots have a round dim spot: chip 2 red 80-125 over x 4012-4027,
+y 3297-3312 (a darker rim round a centre of 102-124), chip 1 red 105-132 over x 4015-4021, y 3303-3312, against 190-240
+around. The three stripped shots have nothing there: the clean shot is the rail's smooth grading (red 148-193 falling
+to the middle, no line; green 3-10 higher at (4018-4021, 3306-3309), in that shot only), chip 2's stripped shot
+117-164 without a shape, chip 1's other one 141-162 (`r13_mat.py metal r|metal1 r|acid1b r|acid1b g|acid r|acid1 r
+4000 4040 3 3288 3320 3`; `r22_spot.png`). It is not a contact: no box, no poly and no hole under it, and it has no
+bright centre; `tla`'s contact 37 px south in the same view is the control. Being at one place in two chips it is not
+a blemish of one photo; what it is (a mark in the metal alone) these photos do not say.
+
+Extraction (run 22): 2,528 nets, 4,931 transistors, 0 errors, 0 warnings, as before; 1,464 equations, 1,025 firm,
+1,222 uncertain items, as before. `tools/t.sh tl3 sameconn.py cbd88fb4` and `.venv/bin/python tools/sameconn.py
+cbd88fb4`: connections identical.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -2448,6 +2540,13 @@ uncertain items: all as before. `tools/t.sh tl3 sameconn.py 19fdfec9` and `.venv
     shot is in the open there and is not followed (as at e3, run 20). What rests on it: nothing but the stub;
     the box holds no wire, so `tl3_w3373` = NOT `ck_out` does not pass through this join (it would matter only
     if the thin metal made contact on the box: AMB-033). What would settle it: a third chip's stripped shot.
+17. **A round dim spot at (4018,3305) on the east VSS rail** (run 22, piece `er`). Both metal shots have it at the
+    same place (chip 2 red 80-125 over x 4012-4027, y 3297-3312; chip 1 105-132 over x 4015-4021, y 3303-3312;
+    190-240 around), on the rail over field, 12 px north of `tla`'s box. No stripped shot has anything under it:
+    no box, no poly, no hole (Logic, "The east VSS rail end to end (run 22)"). Readings: a mark in the metal alone
+    (a pit or a thin place), or a cut over field that reaches nothing. Working assumption: it joins nothing;
+    nothing is drawn. Either reading leaves every connection as it is: under the spot there is nothing to join.
+    What would settle what it is: a photo of a third chip's metal, or the same spot on other rails of this build.
 
 ## Review
 
@@ -3530,7 +3629,17 @@ Round 24: no findings that change a connection.
 
 ## Not done
 
-- **After run 21** the workable item left is the east VSS rail (x 3995-4045) cut on its centre line end to end, as
+- **After run 22** nothing workable is left in the strip from these photos. What they do not settle stays: the twelve
+  `?M` stretches of the two thin metals (AMB-032, AMB-033). (Done, run 22: the east VSS rail cut end to end; nothing
+  undrawn.)
+- Left of run 22: the rail's outermost columns (x 3995-3997, 4001-4002, 4038-4039, 4043-4045) were not cut for lines;
+  the dim spot at (4018,3305) in both metal shots is not explained (Ambiguity 17); `tla`'s contact (4030,3348) sits
+  about 6 px south of its hole and bright centre (`tla`'s file, not changed); the west edges of the boxes drawn from
+  x 4005 are at x ~4008 and gate 1 of latch C's upper unit has its top edge at y ~4621 (drawn 4626): under 7 px, left.
+  `notes/operation.md` and `notes/work-packages.md` were not read in full this run either (the Queue row and the
+  latest handoff in place of them); `notes/operation.md` was not changed: nothing about clocks, resets, comparators
+  or outputs changed.
+- (After run 21, as written then:) the workable item left is the east VSS rail (x 3995-4045) cut on its centre line end to end, as
   run 19 cut the other two rails (`cache/scratch/tl3/r19_col.py`). All six output boxes of the east column are now
   read from numbers. What these photos do not settle stays: the twelve `?M` stretches of the two thin metals
   (AMB-032, AMB-033).

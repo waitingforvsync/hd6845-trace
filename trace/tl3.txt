@@ -383,8 +383,7 @@ D 4008,4141:4056,4190                 # rail's VSS box above
 C 4027,4162 s=24x30
 D 4047,4166:4105,4186                 # top arm
 D 4072,4166:4105,4316                 # the column east of the rail
-D 4008,4301:4056,4361                 # rail's VSS box below
-C 4027,4327 s=24x40
+# (the rail's VSS box below and its contact are drawn per copy after the @inst lines: run 22, the two copies differ)
 D 4042,4302:4105,4316                 # bottom arm (y 4303-4316: review)
 P 4054,4191:4112,4209                 # gate 1
 P 4054,4280:4112,4300                 # gate 2
@@ -423,6 +422,18 @@ B 3950,4282:3977,4309                 # the ring's east line is x 3972-3980 at b
 @end
 @inst tl3_enor 0,0 tag=e3
 @inst tl3_enor 0,825 tag=e5
+# The rail's VSS box below gate 2 and its contact, per copy (run 22, piece er: the east rail cut end to end). They were
+# cell lines (D 4008,4301:4056,4361 / C 4027,4327 s=24x40) and fit e3 only. e3's box runs on into the column of the NOR
+# at y 4345-4514 (no line down x 4020 from y 4299 to gate 1's top edge y ~4358 in any shot), with one long hole (bright
+# centre y 4318-4347 in both metal shots, hole y 4315-4321 in the clean shot: textmap 3999 4294 4059 4366 3). e5's box
+# ENDS at y ~5170: a bottom line y 5168-5176 on five columns in the clean shot and both metal shots (r19_col.py 4013 |
+# 4020 | 4034 | 4041), pink field from there to the inverter's box (top line y 5199-5206), and its hole is short (ring
+# y 5135-5159, bright centre y 5141-5156, hole and pits y 5138-5160 in both stripped shots: textmap 3990 5120 4059 5212
+# 3; r22_e5box.png, 4x four shots).
+D 4008,4301:4056,4361                 # e3: rail's VSS box below, onto the NOR's column
+C 4027,4327 s=24x40
+D 4008,5126:4056,5170                 # e5: rail's VSS box below (the cell copy had drawn it to y 5186)
+C 4026,5149 s=24x22                   # (the cell copy had drawn 24x40 at (4027,5152))
 # ---- wiring of the upper unit e3 (y 4165-4335):  tl3_e4243 = NOR(rst_ck, rcs_mv)
 # gate 1: row east to a pad with a contact (4148,4200) on track A, a metal x 4141-4155 that runs
 # south to y 5008 (follow.py 4148 4290 S) with pads at (4146,4510), (4146,4681), (4146,4900) and
@@ -697,7 +708,7 @@ N M 4236,5300 rcs_mv
 # (px.py col 4017 4340 4520 6: gates y 4365-4381 and y 4450-4470); the node is between them.
 # Read on rn1_a.png (2.4x), rn1_b.png (3.3x both stripped shots), rn1_out.png, rn1_load.png.
 D 4005,4345:4076,4496                 # the column: VSS above gate 1 (onto e3's lower box, contact (4027,4327)), node, VSS below gate 2
-D 4005,4490:4058,4512                 # the rail's VSS box below gate 2 (east of the rail the column ends at y ~4496)
+D 4005,4490:4058,4518                 # the rail's VSS box below gate 2 (east of the rail the column ends at y ~4496). Run 22: its bottom line is y 4518-4524 on three columns (tan to y ~4514; was drawn to 4512); the output row y 4527-4546 lies against it with field south of the row (pink, 174-202 / 98-125 on y 4548-4557), so no transistor
 C 4028,4495                           # ring, bright centre, green hole (textmap 3996 4474 4084 4522 3)
 # gate 1: a row y 4366-4380 from the east, under track A and rcs_mv's track without a contact
 # (textmap 4086 4352 4262 4396 3: poly unbroken, no hole, no ring), across x 4250
