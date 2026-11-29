@@ -338,7 +338,8 @@ B 4996,4987:5027,5012
 # 58-110; at x 5024-5032 the same rows read 172-203, and 147-164 at x 5028-5032), so the ring's south part lies 12 px inside the
 # node's strip. The build and the reading of tl4's `la` (its run 14) and of tl1's `tua`.
 # tub (cell tl1_ub's copy, the lower gate's load): the plate's top bar (y 3594-3612) runs east under W and 20 px
-# on in the open (orange in both metal shots and chip 2's stripped shot, east end x ~5066). Down x 5061 it goes
+# on in the open (orange in both metal shots, blue 31-62 against 72-91 on plain ground; east end x ~5066; chip 2's
+# stripped shot is red over green there on plain ground too, a fringe east of W's ghost: review round 4). Down x 5061 it goes
 # on south as the tab: 10 px of dark (y 3615-3624), poly on bare silicon y 3627-3636 (plain in both metal shots:
 # chip 2 102-140/97-131/56-73, chip 1 red equal to green), 10 px of dark again (y 3639-3648), field from y 3651
 # (trap 24: a poly ending in a buried-contact box; nothing goes on south). The box's interior west of the tab,
@@ -347,7 +348,11 @@ B 4996,4987:5027,5012
 # the box's own top band reads 50-73 and its south line 32-85, and where the bar's rows have no dip at all in
 # those columns. Chip 2's two shots cannot show that side: W's east edge line lies on it on every row, the
 # bar's too. East of the box 8 px of field under RC's margin (clean shot pinkish, blue equal to green) before
-# the VSS box; south of it plain ground.
+# the VSS box; south of it plain ground. The box's ring is wider than its centre: its west side runs down
+# x 5036-5038 and its south side along y 3644-3648, inside the node's strip under W (clean shot 143-158 against
+# 190-206, a rounded south-west corner at (5037-5046, 3644-3648); W is dim over x 5038-5046 there in both metal
+# shots), so the saddle at x 5046-5050 is an inner line of a ring that lies on the strip, as line 1 is at the
+# upper box (review round 4). The B items are drawn to the ring.
 # Not seen at any of the six: poly through the box's own top band (the standing of every buried contact).
 # Thin metal W over the three upper boxes is dark for 36 px in both chips (R41: the next piece), with a bright
 # patch at its east edge in chip 2 only (at c 132-212 at (5043, 4468-4477), chip 1 41-68); the clean shot under
@@ -357,19 +362,19 @@ D 5041,3510:5055,3534                 # the tail: from the node's strip up into 
 B 5038,3502:5058,3524
 P 5054,3603:5066,3638                 # latch a, tub: the bar's east part on south (the tab) into the box
 D 5042,3626:5064,3638                 # the node's strip widened east into the box
-B 5048,3622:5069,3641
+B 5038,3622:5070,3647                 # to the ring (was 5048-5069, 3622-3641 before review round 4)
 P 5042,3966:5055,3997                 # latch b, tua
 D 5041,3987:5055,4011
 B 5038,3979:5058,4001
 P 5054,4080:5066,4115                 # latch b, tub
 D 5042,4103:5064,4115
-B 5048,4099:5069,4118
+B 5038,4099:5070,4124
 P 5042,4443:5055,4474                 # latch c, tua
 D 5041,4464:5055,4488
 B 5038,4456:5058,4478
 P 5054,4557:5066,4592                 # latch c, tub
 D 5042,4580:5064,4592
-B 5048,4576:5069,4595
+B 5038,4576:5070,4601
 
 # ====================================================================
 # The north rows: poly rows from the west (out of tl4's strip) to the pads of the tracks' north
