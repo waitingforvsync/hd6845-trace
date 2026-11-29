@@ -388,6 +388,16 @@ C 4027,4327 s=24x40
 D 4042,4302:4105,4316                 # bottom arm (y 4303-4316: review)
 P 4054,4191:4112,4209                 # gate 1
 P 4054,4280:4112,4300                 # gate 2
+# the output box (run 20, pieces oe3 and oe5: read at each copy's own place from numbers, found as drawn). The
+# column's west part x 4068-4075 runs past the box unbroken from gate 1 to gate 2 (down x 4072: chip-2 metal
+# 138-162, chip 1 102-138, chip-2 stripped 145-170, chip 1's other stripped shot 117-156; e5 131-156, 103-137,
+# 145-159, 93-134) and the node's strip enters it on y 4237-4252. The box's west side is open to it: line,
+# cell, line, centre along y 4240 / 5065 (chip-2 metal 75-76, 79-80, 72, 150-161 at e3 and 72-74, 76-77, 61-63
+# at e5; chip 1 68-71, 77-81, 51-57 and 67-72, 80-86, 59-62; chip-2 stripped 93-100, 113-121, 74-79 and 85-94,
+# 101-109, 41-46), as at the two firm boxes that were run 18's controls; the column's field edge is ONE line,
+# 20-25 deeper in each shot (chip-2 metal 52-54 at x 4066-4067). The frame is seen at x 4077-4107, y 4229-4263
+# (drawn within 7 px). e5 lies under the arm x ~4098-4114 (M 4147,5002 ...): its west half stays bright across
+# the box's rows; no hole in the clean shot (184-205 / 158-182 on the centre).
 B 4084,4225:4110,4258                 # output: buried contact on the node
 P 4087,4232:4125,4252
 D 3967,4232:4090,4251                 # load: node strip west under the rail
@@ -526,6 +536,14 @@ C 4022,4790                           # ring centre (textmap 4000 4758 4064 4822
 D 4055,4772:4106,4790                 # arm
 D 4071,4772:4106,4866                 # the column east of the rail
 P 4061,4799:4119,4817                 # the clear row across the column
+# the node's box (run 20, piece ocl: read at its own place from numbers, found as drawn). The join of the
+# stack's node (x <= 4073) to the column and the box lies under the west edge line of the thin metal x 4077-4089,
+# which every shot but the clean one carries the whole way from y 4796 to y 4880, on the box's rows and off
+# them. The clean shot (protected there; r15_raw.py acid1b r 4060 4084 1 4824 4868 3): the column's field edge
+# x 4068-4071 is a deep line (62-75) on y 4824-4836 and is gone on y 4851-4863 (tan 166-201 at x 4068-4072);
+# then a shallow dip x 4075-4077 (139-152), the column's west part x 4079-4082 (174-201, which runs down from
+# the clear row), line 2 x 4086-4087 (108-122), the centre x 4091-4097 (176-205). No hole under the thin metal
+# (tan, red over green by 8-40), and the protected tan is unbroken under its track from y 4817 to y 4865.
 B 4084,4837:4108,4866                 # the node's buried contact box
 P 4086,4842:4119,4862                 # the output row on it
 D 4002,4844:4079,4970                 # the stack: node, gate 1, gate 2, down onto e5's upper VSS box (railprof 3992 4041: diffusion y 4949-5013)
