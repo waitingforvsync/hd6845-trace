@@ -67,6 +67,8 @@ N P 11291,18940 ck_g1
 N P 11423,18940 ck_g2
 N P 11552,18940 ck_g3
 N P 11684,18940 ck_g4
+N P 11895,18947 ck_g5                # gate 5's output: the link to gate 6's gate (eof run 73)
+N P 12110,18700 ck_g6                # gate 6's output, on its way up to the bus line (eof run 73)
 
 # ---- links inside the pairs: output of the first gate round to the input of the second
 P 11278,18952:11392,18980          # pair 1
@@ -89,7 +91,13 @@ P 11058,18998:11523,19022
 P 11499,18955:11523,19022
 
 # ---- gate 6: inverter with a strong load (W/L about 68/26). Input is gate 5's output
-# (also on line B); output is on line A, and goes up to the core in poly at x 12110.
+# (ck_g5, by the poly link y 18935-18960); output ck_g6 goes up in poly at x 12110 to a bus line.
+# eof run 73 (2026-11-29): gate 6 is on neither phase line. The two contacts drawn here from the metal shot
+# (line A on the strip, line B on the gate poly's top end) are not in the photos: neither has a hole in any of
+# the three stripped shots, where the two certain contacts of the same lines at (12235,18711) and (12170,18756)
+# have one in each; line A is as bright over the strip as beside it, with no ring; the gate poly's top end has
+# a dim orange centre. Line B passes over the gate poly's top end and the tie box without a contact, as it
+# passes over the tie boxes of gates 1-5. Evidence: notes/blocks/eof.md, "Run 73".
 C 11985,18643 s=40x30              # supply
 D 11960,18624:12030,18668
 D 11965,18666:12033,18738          # wide strip down through the load to the line A contact
@@ -98,11 +106,11 @@ P 12036,18696:12060,18770          # ... runs down the right side
 P 12003,18742:12060,18770          # ... and back left to its buried contact
 B 12001,18738:12040,18770
 D 12003,18736:12033,18802          # output down to the pull-down
-C 11968,18703:12028,18720          # contact to line A
+# removed, eof run 73 (no contact of line A on the strip):   C 11968,18703:12028,18720
 D 11925,18800:12033,18850          # pull-down under the rail: ground | gate | output
 C 11948,18825 s=30x34              # ground
 P 11972,18750:11998,18960          # input gate
-C 11985,18760 s=22x20              # ... contacted by line B at its top end
+# removed, eof run 73 (no contact of line B on the gate poly's top end):   C 11985,18760 s=22x20
 D 12003,18848:12033,18876          # output on down to a buried contact
 D 12010,18874:12050,18912
 B 12010,18872:12052,18913
