@@ -20,7 +20,7 @@ ck_out    P  5683,6142-6160  ?    tl5's pad (5667,6150): the row to the pad (601
 
 # North side (y 2500)
 c4l_l3    P  5877-5897,2500  ?    poly north from U4's north pad (5887,2722), on under the wide metal band
-tl4_w5068    P  5918-5938,2500  ?    poly north from U5's north pad (5928,2680), on under the wide metal band
+tl4_w5068    P  5922-5942,2500  ?    poly north from U5's north pad (5928,2680), on under the wide metal band
 
 tl6_p6101    P  6052-6072,2500  ?    poly north from U8's north pad (6057,2595); turns east under the band's rim at y 2475-2500
 

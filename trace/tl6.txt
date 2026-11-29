@@ -14,6 +14,12 @@
 # stretches of six metals moved 3-6 px onto their measured centres (two cuts each, both metal
 # shots): the arm y 4008, the arm y 6069, the nest's rows y 5786, 5742, 5698, 5655 and the feet
 # y 6156, 6070, 6026. No connection changed (tools/sameconn.py 4daac7b7).
+# Review round 3 (geometry only): the five polys of the crossing field lie 4-7 px east of where
+# they were drawn (interiors x 6099-6114, 6144-6156, 6186-6198, 6228-6243, 6273-6285 in chip 2's
+# metal shot at y 4504, 4550, 4680; each leaves its pads east of centre): now on x 6106, 6150,
+# 6192, 6236, 6279, w=20. The comments below and the net names keep the old x (6101, 6143, 6187,
+# 6229, 6275) as the polys' names. U5's poly north of the pad (5928,2680) is on x 5932 (was 5928).
+# No connection changed (tools/sameconn.py 15487456).
 @requires tl5                      # its east ports; the full extraction (no TRACE) has the other neighbours
 @block tl6
 @w M=12 P=18
@@ -91,7 +97,7 @@ C 5928,4437
 M 5930,4437 y2680
 P 5911,2663:5946,2698
 C 5928,2680
-P 5928,2680 y2500 w=20
+P 5932,2680 y2500 w=20
 
 # ---- the wire `tl5` called w5544 = tc1_o3527: the row y 4480 from tl5's pad (5666,4480) east under U0-U6 to a
 # pad (6010,4480) (q1.png 4x, three shots); the pad is the west end of the bus metal y 4482,
@@ -181,7 +187,7 @@ C 6057,2595
 M 6059,2595 y4395 x6101
 P 6084,4381:6119,4416
 C 6101,4398
-P 6101,4398 y4830
+P 6106,4398 y4830 w=20
 P 6084,4813:6119,4848
 C 6101,4830
 M 6103,4830 y5786 x6233 y6156 x6275
@@ -203,7 +209,7 @@ C 6105,2552
 M 6103,2552 y4356 x6146 y4437
 P 6126,4420:6161,4455
 C 6143,4437
-P 6143,4437 y4872
+P 6150,4437 y4872 w=20
 P 6126,4855:6162,4890
 C 6144,4872
 M 6146,4872 y5742 x6276 y6110 x6318
@@ -220,7 +226,7 @@ N M 6103,3500 tl6_p6143
 M 6400,2573 x6146 y4312 x6189 y4397
 P 6170,4380:6205,4415
 C 6187,4397
-P 6187,4397 y4830
+P 6192,4397 y4830 w=20
 P 6170,4813:6205,4848
 C 6187,4830
 M 6190,4830 y5698 x6320 y6070 x6363 y6152
@@ -237,7 +243,7 @@ N M 6146,3500 tl6_p6187
 M 6400,2619 x6190 y4272 x6233 y4437
 P 6212,4420:6247,4455
 C 6229,4437
-P 6229,4437 y4872
+P 6236,4437 y4872 w=20
 P 6212,4855:6247,4890
 C 6229,4872
 M 6233,4872 y5655 x6363 y6026 x6403
@@ -245,7 +251,7 @@ M 6233,4872 y5655 x6363 y6026 x6403
 # ---- lc3_w9947 (tcw's gate line = tc2's metal x 6447): tcw's pad (6275,4405) is the north end of the field's poly
 # x 6275; the poly south to a pad (6274,4832) (u3.png); metal south, corner (6276,5612), east
 # onto tc2's metal (u7.png)
-P 6275,4405 y4832
+P 6279,4405 y4832 w=20
 P 6257,4815:6292,4850
 C 6274,4832
 M 6276,4832 y5612 x6400

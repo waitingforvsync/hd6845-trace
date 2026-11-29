@@ -15,8 +15,9 @@ two-chip test end to end, the strip cut for undrawn metals on 64 rows and 17 col
 scanned for a hidden branch, and the whole strip swept at 1.8x in the clean shot with every package's
 outlines. **Found as drawn**: no row goes on beyond its end pad, no metal runs on through a pad that is
 drawn as its end, U1 is one metal through the pad (5757,5632), nothing is undrawn. Geometry only: nine
-horizontal stretches of six metals moved 3-6 px onto their measured centres
-(`tools/sameconn.py 4daac7b7`: connections identical). Details: "Re-read (run 2)" below. Full
+horizontal stretches of six metals moved 3-6 px onto their measured centres, and after review round 3
+(full: no findings that change a connection) the crossing field's five polys and U5's north poly 4-7 px
+(`tools/sameconn.py`: connections identical each time). Details: "Re-read (run 2)" below. Full
 extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
 
 Run 1:
@@ -409,7 +410,7 @@ alike (`tools/textmap.py 6262 6176 6386 6262 3 --acid`; `r2_b1.png` 4.5x, four s
 clean shot pink with no hole): a speck on chip 2; (c) the clean shot's dirt blob at (6075-6110, 5500-5570)
 over U8's metal x 6103 (both metal shots: plain metal).
 
-**Geometry moved** (two column cuts through each stretch, both metal shots; the bright run's middle):
+**Geometry moved** (two column cuts through each stretch, both metal shots; the bright run's middle; the last two rows after review round 3, with `sameconn.py 15487456`, in the Review section):
 
 | Metal | Stretch | Was | Is | Cuts |
 |---|---|---|---|---|
@@ -422,6 +423,8 @@ over U8's metal x 6103 (both metal shots: plain metal).
 | U10, the row to x 6363 | y | 6074 | 6070 | x 6342, 6350 |
 | U11 (`tc2_m6404`), the nest's row | y | 5659 | 5655 | x 6298, 6340 |
 | U11, the foot onto `tc2`'s metal | y | 6032 | 6026 | x 6376, 6385 (`tc2` draws its piece at y 6026) |
+| the crossing field's five polys (review round 3) | x | 6101, 6143, 6187, 6229, 6275 | 6106, 6150, 6192, 6236, 6279 (w=20) | rows y 4504, 4550, 4680 |
+| U5's poly north of the pad (5928,2680) (review round 3) | x | 5928 | 5932 | rows y 2560, 2620 |
 
 `tools/t.sh tl6 sameconn.py 4daac7b7`: `connections identical` (977 nets, 1650 transistors; the one error of
 the package extracted alone, "contact at 5845,5043: no metal over it", is the same before and after: the
@@ -456,7 +459,7 @@ The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (al
 | `rst_ck` | poly | (5683, 5622-5642) | ? | = `rst_ck` |
 | `ck_out` | poly | (5683, 6142-6160) | ? | to the pad (6016,6150) |
 | `c4l_l3` | poly | (5877-5897, 2500) | ? | north from U4's north pad |
-| `tl4_w5068` | poly | (5918-5938, 2500) | ? | north from U5's north pad |
+| `tl4_w5068` | poly | (5922-5942, 2500) | ? | north from U5's north pad |
 | `tcw_m6320` | poly | (6212, 3649-3667) | ? | onto `tcw`'s poly |
 | `c4l_gab` | poly | (6225, 3862-3882) | ? | into `tcw`'s pad (6232,3870) |
 | `rst_ck` | poly | (6392, 3994-4012) | ? | into `fld`'s pad (6400,4005) |
@@ -562,6 +565,55 @@ of no other poly; only one metal lands on the ring, followed north to a corner a
 one driver (tc2's NOR); `tc2_o5175` had none before.
 
 Round 2: no findings.
+
+Round 3 (full review, 2026-11-29 18:54 +0000, run 2, one fresh agent on claude-fable-5-2, at commit 15487456; images in
+`cache/scratch/tl6/review-3/`, 26 of them). It covered the whole strip: the 23 routes with their ends, and
+"nothing else is in the strip". Told to suspect: the staggered pads of the crossing field's north side and of
+the nest (which metal lands on which pad); U1 through the pad (5757,5632); every row drawn as ending on a pad
+(does the poly go on) and every metal drawn as ending on one (does it run on); breaks or pads in the long
+tracks; the nine stretches moved in this run and their joins; the three polys under the wide ground band and
+the dark spots on that metal; the rows y 3659-4134 under U3-U11; anything no package draws.
+What it checked: the four north pads at 5.5x in both metal shots and the clean shot (each foot on its own pad,
+28-30 px without metal in both chips between each corner and the pad below it) and the three south pads at
+4.7x; cuts across each of the nine moved stretches (centres 4008, 6069.5, 5786, 5743, 5699.5, 5656, 6155, 6069,
+6026; the row y 6026 unbroken to x 6414 and down to `tc2`'s pad); U1 at the pad (5757,5632) on a view and a
+column profile (one metal, to the ring on both sides); all thirteen row-end pads (open ground or pink beyond
+each; `r9m`'s U7 foot separate from the pad (6010,4480)); the tracks U0, U1, U2's three pieces, U4, U5, U8-U11
+and the nest by the two-chip test (no break of 20 px or more, no pad in a run, every corner tested on its far
+sides: no T); the rows y 3659, 3872, 4003, 4134 (no widening, no hole); the crossing field (straight polys, no
+hole on any of the eight buses); the ground metal (no contact: the polys and rows keep their width with no
+ring in chip 2; chip 1's spot at (6365,6220) has no bright centre and no hole in the clean shot; the spots at
+(6107,5992) and (6349,6225) are in one chip only); routes 10, 12, 13, 18-22 and the north ends; a scan of the
+whole strip on a 3 px grid for open poly and for metal in both metal shots outside every package's items
+(none); the full extraction.
+Findings, all geometry only:
+
+1. The five polys of the crossing field are drawn about 5 px west and 5 px narrow (`px.py row 4504 6084 6126`,
+   chip-2 metal: the first poly's edge lines at x 6095 and 6118; drawn 6092-6110; the same on all five).
+   **Confirmed** (my rows y 4504, 4550, 4680, x 6084-6300, chip-2 metal: orange interiors x 6099-6114,
+   6144-6156, 6186-6198, 6228-6243, 6273-6285 between their edge lines; the pads' bright centres are at
+   x 6102, 6145, 6188, 6232, 6275 as drawn, so each poly leaves its pads east of centre). Redrawn on x 6106,
+   6150, 6192, 6236, 6279, w=20; overlay `r3_field.png` (2.4x, chip-2 metal). Geometry only: a path between
+   the same two pads.
+2. U5's poly north of the pad (5928,2680): edge lines at x 5921 and 5945 at y 2560; drawn 5918-5938.
+   **Confirmed** (rows y 2560 and y 2620: interior x 5926-5938). Redrawn on x 5932; the port at the north edge
+   is (5922-5942, 2500) and still meets `tlb`'s `tl4_w5068` (6 px). Geometry only: the same wire through the
+   same place within its own width. The other vertical polys measured with it are within 3 px (x 5867, 5887,
+   6062, 6236, 6259, 6282, 6322, 6365).
+3. Not `tl6`'s: `trace/tcw.txt:120` draws its poly's vertical leg at x 6289, y 3304-3437, where both metal shots
+   show bare ground; the poly is under `tcw`'s own metal x 6320 (clean shot cream, no hole). **Confirmed**
+   (`px.py row 3372 6270 6335 3 metal,metal1,acid1b`: flat ground x 6270-6297, cream 221/160/113 under the
+   metal x 6318-6327). Same ends, no contact; not edited here: handoff.
+
+Proof that the fixes changed no connection (commit before the fixes: 15487456):
+`tools/t.sh tl6 sameconn.py 15487456`: `connections identical` (977 nets, 1650 transistors before and after).
+`.venv/bin/python tools/sameconn.py 15487456`: `connections identical` (2528 nets, 4931 transistors, 0 errors,
+0 warnings before and after).
+Not checked by the reviewer: chip 2's stripped shot under the wide ground metal (fringes only: "no contact"
+there rests on the other three shots); other packages' junctions inside the region (seen in surveys and scans
+only); the long tracks at high zoom end to end (tested by text).
+
+Round 3: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
