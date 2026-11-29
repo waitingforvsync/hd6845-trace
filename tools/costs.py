@@ -15,7 +15,9 @@ such as trace/PREFIX_x.txt), notes/blocks/PREFIX.md, floorplan.d/PREFIX.txt, por
 hours of it; a response followed by a commit that touches no package, or by none, counts as
 "coordination". A commit touching several packages splits the cost evenly. This is rough.
 A subagent that is not a reviewer and neither ran tools/t.sh nor edited a trace file (a side
-task: a tool fix, an investigation) always counts as coordination.
+task: a tool fix, an investigation) always counts as coordination. So does a response listed in
+EXCUSED below (single responses excused by the owner, each with its reason; the report lists
+those it met under "excused").
 
 Writes costs/<NAME>.json (NAME defaults to git's user.name): totals, and the split by package,
 model and day. Only numbers leave the transcripts: no text, no file contents. The dashboard
@@ -206,8 +208,29 @@ def is_side(path):
     return not traces(path)
 
 
+# Responses excused from a package's record: counted as coordination whatever commit follows,
+# so that they do not fail the merge gate's model check (tools/mergecheck.py, 8b). One entry per
+# API response (the transcript's message id), each added on the owner's decision with what the
+# response did and why nothing in the package rests on it. This is a record of exceptions, not
+# a way round the rule: a response whose result went into a trace or a note does not belong here.
+# The ones met in the transcripts are listed in the report ("excused").
+EXCUSED = {
+    # eof run 72, 2026-11-25 22:43:57 and 22:44:16 UTC (owner, 2026-11-29). In the owner's checkout
+    # the turn started by a reviewer's completion notification ran on Opus 5.5 (the model
+    # .claude/settings.local.json pins for coordination) instead of /trace6845's Fable 5.2. The
+    # first response ran one read-only measurement (tools/t.sh eof px.py col, tl5_tracks.py h);
+    # the second noticed the model and stopped. Nothing was edited or decided: the measurement was
+    # run again and the reviewer's finding judged again on Fable before any fix (notes/blocks/eof.md,
+    # run 72; the handoff of that run).
+    'msg_011ChQTNrjx6BCpr52cKA3w4': 'eof run 72: one read-only measurement on Opus 5.5 after a reviewer returned; repeated on Fable 5.2',
+    'msg_011ChQTPNa53R8Poes3NvNAF': 'eof run 72: the response that noticed the model and stopped',
+}
+excused_met = {}
+
+
 def responses():
-    """One record per API response: (time, session, model, usage, is_review, is_side)."""
+    """One record per API response: (time, session, model, usage, is_review, is_side).
+    A response listed in EXCUSED is returned as a side task (coordination)."""
     seen, out = set(), []
     for d in transcript_dirs():
         for path in glob.glob(os.path.join(d, '**', '*.jsonl'), recursive=True):
@@ -229,7 +252,10 @@ def responses():
                     if key in seen:
                         continue
                     seen.add(key)
-                    out.append((ts(e['timestamp']), e.get('sessionId', path), m.get('model', '?'), m['usage'], review, side, tt))
+                    if key in EXCUSED:
+                        excused_met[key] = EXCUSED[key]
+                    out.append((ts(e['timestamp']), e.get('sessionId', path), m.get('model', '?'), m['usage'], review,
+                                side or key in EXCUSED, tt))
     out.sort(key=lambda r: r[0])
     return out
 
@@ -320,6 +346,8 @@ def main():
                                models=dict(v['models']))
                            for k, v in sorted(by_pkg.items(), key=lambda kv: -kv[1]['cost'])},
                by_day={k: round(v, 2) for k, v in sorted(by_day.items())})
+    if excused_met:
+        rec['excused'] = dict(sorted(excused_met.items()))
     out = a.out or os.path.join(ROOT, 'costs', '%s.json' % re.sub(r'[^A-Za-z0-9_.-]+', '_', a.who))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(rec, open(out, 'w'), indent=1)
