@@ -10,4 +10,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 2100-2817 x 2500-6350; 2280-2760 x 6350-8300 |
 | What | tl1 run 6: follow tl1_w5978 (the third latch's clear): thin metal x 2326 south to a pad (2327,7778), poly row east to a pad (2697,7780), thin metal x 2697 south over tla's clk_tl inverter toward the pad mal_frc_m0 (2713,8228): whether it is the common line of the MA output stages |
 | Branch | tl1 |
-| Status | tracing (part merged d4962e0 at 2026-11-29 03:17 +0000) |
+| Status | tracing (part merged cdfdf94 at 2026-11-29 04:00 +0000) |
