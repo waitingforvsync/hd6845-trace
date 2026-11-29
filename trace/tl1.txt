@@ -74,10 +74,16 @@ D 2720,4241:2792,4266                 # onto tla's VCC box (2785-2842, 4190-4262
 D 2785,4255:2842,4338                 # that box is one diffusion about y 4188-4338 with three contact rings (review round 1, 3.7x in metal, metal1, acid1b, review-1/invvcc.png; confirmed by the tracer): the lower part and its two contacts
 C 2805,4265
 C 2805,4308
-D 2699,4266:2719,4317
+# The tie (run 9, 2026-11-29: read at its own place; it was a tail x 2699-2719 with an uncertain tab and box
+# (2706-2754, 4287-4323)). It is tla's inverter tie (trace/tla.txt, box (2712-2748, 3250-3277), run 8) 1041 px
+# south, alike row for row in all four shots: a box hanging below the west part of the plate's lower band, a
+# tongue of the tail (under thin metal W) into it from the west at y 4299-4308, where the tail's east edge
+# line is absent. Not seen: poly through the 10 px of dark between the band and the box's centre.
+D 2696,4264:2711,4314                 # the tail under thin metal W (east edge at the line x 2711-2713)
+D 2704,4298:2732,4311                 # its tongue east into the box
 P 2722,4221:2776,4293
-?P 2716,4289:2752,4321
-?B 2706,4287:2754,4323
+P 2722,4285:2746,4309                 # the plate's poly down into the box
+B 2712,4291:2748,4318
 
 # ====================================================================
 # West column, y 4778-5000: the gate that DRIVES rcs_e4 (tla's long control line, whose driver
@@ -300,6 +306,43 @@ P 2680,4565:2693,4600
 # its plate carries the thin metal x 2742 (tl1_w4095): one net if the plate's tie (?) is
 # right. An assumption until the tie is read: the names are kept apart by an alias.
 @alias tl1_w4287 tl1_w4095
+
+# ====================================================================
+# The ties of the four latch loads, read at their own places (run 9, 2026-11-29; AMB-026). The cells tl1_ua and
+# tl1_ub keep their uncertain tie items, because tl3, tl4, lc1, lc2 and bc2 place copies of the cells and each
+# copy's tie has to be read where it is. What follows is the same tie drawn firm at this file's three places
+# (the master, 608 px north, 1345 px south), outside the cells, so that these three latches do not rest on
+# uncertain items. Each lies on the cell's uncertain items and joins the same two nets.
+# tl1_ua (the three-input gate's load): a box under thin metal W, x 2683-2706, y 4500-4522: the plate's top bar
+# lies on its north edge, and it is open to the node's strip on its south side (the strip's top line is only a
+# saddle under the box: clean shot 139-154 where the heavy lines beside it read 25-73). The build of tla's top
+# unit (box (2685-2710, 3052-3076)), alike in all four shots. Field west and east of it.
+# tl1_ub (the lower gate's load): the box lies west of W's centre, x 2672-2695, y 4619-4639. The bar's west
+# part (x 2673-2686, in the open west of W) goes on south into it as the tab (poly on bare silicon at
+# y 4624-4634 between two dark bands of 10-12 px, field south of the second); on its east side only a saddle
+# 4 px wide (x 2694) lies between its interior and the node's strip under W, none at y 4632-4636.
+# Not seen at any of the six: poly through the box's own top band (the standing of every buried contact).
+# the master's place
+P 2685,4486:2703,4518                 # tl1_ua: the bar's west end down into the box
+D 2686,4506:2702,4530                 # the tail: from the node's strip up into the box
+B 2683,4500:2706,4522
+P 2674,4600:2687,4637                 # tl1_ub: the bar's west part on south (the tab) into the box
+D 2678,4623:2700,4636                 # the node's strip widened west into the box
+B 2672,4619:2695,4639
+# 608 px north (the first latch)
+P 2685,3878:2703,3910                 # tl1_ua: the bar's west end down into the box
+D 2686,3898:2702,3922                 # the tail: from the node's strip up into the box
+B 2683,3892:2706,3914
+P 2674,3992:2687,4029                 # tl1_ub: the bar's west part on south (the tab) into the box
+D 2678,4015:2700,4028                 # the node's strip widened west into the box
+B 2672,4011:2695,4031
+# 1345 px south (the third latch)
+P 2685,5831:2703,5863                 # tl1_ua: the bar's west end down into the box
+D 2686,5851:2702,5875                 # the tail: from the node's strip up into the box
+B 2683,5845:2706,5867
+P 2674,5945:2687,5982                 # tl1_ub: the bar's west part on south (the tab) into the box
+D 2678,5968:2700,5981                 # the node's strip widened west into the box
+B 2672,5964:2695,5984
 
 # ====================================================================
 # The thin metal x 2740-2752 between thin metal W and R2, two pieces 608 px apart (one in each
