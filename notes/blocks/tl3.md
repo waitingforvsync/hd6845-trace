@@ -11,7 +11,26 @@ x 3824-3868 and the east VSS rail x 3992-4041.
 
 ## Status
 
-2026-11-29 11:29 +0000 (**run 20**, Tom Seddon, on Claude Fable 5.2; three pieces, `oe3`, `oe5`, `ocl`). **Three of the six output boxes of
+2026-11-29 12:11 +0000 (**run 21**, Tom Seddon, on Claude Fable 5.2; three pieces, `ocu`, `on2`, `oe1`). **The other three output boxes of
+the east column are read from numbers at their own places: no connection changed.** They are the boxes whose poly is
+only a stub: latch C's upper node box ((4081-4108, 4705-4736)), the box of the NOR at y 3450-3660 ((4074-4110,
+3534-3572)) and E1's ((4076-4114, 2972-3010)). At each, three things were read: that the stub is closed all round (so
+the box joins the node to nothing), that the box is open to the node, and what the thin metal over it shows. (1) **All
+three stubs are closed**: an outline on every side, plain ground beyond the round end in both metal shots, the same on
+the stub's rows and off them. **E1's stub reaches x ~4125, not 4110 as drawn**: redrawn (`P 4090,2981:4125,2999`;
+geometry only, it meets nothing). (2) The NOR's box is open to its column as e3's, e5's and the link's are (line, cell,
+line, centre in four shots; the column's field edge line absent on the box's rows). Latch C's upper box lies under
+the thin metal x 4077-4089 like the lower one, and like it is read in the clean shot alone. **E1's box is the build
+of the south inverter's box, and reads as that control does in four shots; the clean shot alone has 10 px of dark
+where the control has a line of 4 px and a cell** (not explained; Ambiguity 16). (3) Nothing new on the thin metals over the
+boxes: over latch C's upper box both metal shots have a bright stripe 4-5 px wide, the same one as over the lower box
+(not a contact: no hole, no pad); the stretches over the other two boxes stay `?M` (AMB-033). No transistor, no net;
+connections identical; 1,025 of 1,464 equations firm and 1,222 uncertain items, as before. Details: Logic, "The
+output boxes of latch C's upper unit, the NOR at y 3450-3660 and E1 (run 21)". Left in the strip: the east VSS rail's
+centre line not yet cut end to end, and what these photos do not settle (the twelve `?M` stretches of the two thin
+metals: AMB-032, AMB-033).
+
+Earlier status (2026-11-29 11:29 +0000, **run 20**, Tom Seddon, on Claude Fable 5.2; three pieces, `oe3`, `oe5`, `ocl`). **Three of the six output boxes of
 the east column that were drawn firm from views are read from numbers at their own places, and found as drawn**: the
 boxes of the two `tl3_enor` copies (e3's (4084-4110, 4225-4258), e5's 825 px south) and the node box of latch C's lower
 unit ((4084-4108, 4837-4866)). All three are a box in a column east of the rail whose output row leaves east. At e3 and
@@ -597,7 +616,10 @@ Overlay `rg_ov.png` (2.9x, metal and clean shot).
   stripped shot 169/148/97 at x 4060-4072) into a heavy box (4076-4114 x 2972-3010) under the
   thin metal x 4099-4111. Inside it a pale square (4090-4106 x 2983-2998), drawn as a stub of
   poly; **nothing leaves the box** (field under the thin metal north of it; `e1_box.png`, 4.6x
-  three shots), as at the box of `tl3_e3550`. The thin metal over it: Ambiguity 12.
+  three shots), as at the box of `tl3_e3550`. The thin metal over it: Ambiguity 12. **Read from numbers in run 21**
+  (piece `oe1`, below): the pale square is the box's centre; the stub runs on east of the box to a round end at
+  x ~4125 (redrawn), with plain ground beyond; the box's west side is that of the south inverter's box in four
+  shots (Ambiguity 16 for the fifth).
 - Load: the node's strip y 2984-3008 runs west under the rail and through the open (the thin
   metal x 3948-3962 does not reach this far north) under a plate x 3884-3938, y 2968-3030 to a
   VCC box (x 3828-3880, y 2982-3042) with a contact ring about 20 x 30 px at (3846,3010)
@@ -2027,6 +2049,155 @@ Extraction (run 20): 2,528 nets, 4,931 transistors, 0 errors, 0 warnings; 1,464 
 uncertain items: all as before. `tools/t.sh tl3 sameconn.py 64c0fb84` and `.venv/bin/python tools/sameconn.py
 64c0fb84`: connections identical (the trace file changed in comments only).
 
+### The output boxes of latch C's upper unit, the NOR at y 3450-3660 and E1, read at their own places (run 21)
+
+Pieces `ocu` (latch C's upper node box, `B 4081,4705:4108,4736`), `on2` (the box of the NOR at y 3450-3660,
+`B 4074,3534:4110,3572`) and `oe1` (E1's, `B 4076,2972:4114,3010`). They had been drawn firm from views and never
+read from numbers. All three hold only a **stub** of poly: nothing is driven from the box. So what decides a
+connection here is (1) that the stub is closed all round, (2) that the thin metal over the box makes no contact,
+and only then (3) whether the box is open to the node. **No connection changed; one stub's length did** (`oe1`).
+Read with `cache/scratch/tl3/r13_mat.py` (3x3 means), `r15_raw.py` (raw pixels) and `r20_prof.py row|col` (one row
+or column in all five shots). Views: `r21_cu.png`, `r21_n2.png`, `r21_e1.png` (4x, chip-2 metal, clean, chip-2
+stripped, with the trace) and `r21_cu_b.png`, `r21_n2_b.png`, `r21_e1_b.png` (4x, chip-1 metal, chip 1's other
+stripped shot, chip-2 metal); `r21_e1_mos_clean.png`, `r21_e1_mos_acid.png`, `r21_e1_mos_m1.png` (6x, E1 beside the
+south inverter's box); overlay `r21_ov_e1.png` (5x, chip 2's two shots).
+
+**`ocu`** (latch C's upper node box). `r13_mat.py metal|metal1|acid r 4044 4140 3 4690 4750 3`; `r20_prof.py row
+4720|4700 4044 4142 2`, `col 4116|4129|4100 4690 4752 2`; `r15_raw.py acid1b r|rg 4060 4112 2 4686 4746 2`;
+`r15_raw.py metal r|metal1 r 4064 4112 2 4684 4760 3`; controls `r15_raw.py metal r 4064 4112 2 4832 4872 3`,
+`r15_raw.py metal1 r 4064 4112 2 4838 4866 4` (the lower box), `r15_raw.py acid1b r|rg 4072 4102 2 4526 4554 2`,
+`r15_raw.py metal r|metal1 r 4066 4106 2 4522 4558 3` (the thin metal's real contact (4086,4540)).
+
+- **The stub is closed** (`P 4083,4711:4126,4731`). Chip 2's metal shot: its north line y 4706-4708 (52-77 from
+  x 4104 to x 4122), its south line y 4732-4735 (39-87), the round end's line x 4122-4126 (77-93; chip 1 85-92);
+  inside, x 4112-4120, 139-162 with blue 54-74 (orange; chip 1 green 75-91). East of the end, down x 4129 from
+  y 4696 to y 4752: chip 2 145-166 with blue 73-85, chip 1 127-147 with green 114-130: plain ground, the same on the
+  stub's rows and off them. North of the stub (y 4696-4702) 132-170 with blue 67-84, south (y 4744-4750) 150-173
+  with blue 81-88. Chip 2's stripped shot is red over green by 40-51 on the end's outline and falls to 4 by x 4134
+  (39, 24, 13, 4), exactly as north of the stub's north line (51, 39, 18, 2 from y 4704 to y 4698), where the
+  ground is bare in both metal shots: the outline's flank, not poly. Clean shot, in the open: poly red-brown
+  x 4110-4118, a green rim x 4120-4127, then dark neutral ground to track A's margin.
+- **The join lies under the thin metal x 4077-4089** (`tl3_e4537`), as at the lower box (run 20): the metal's west
+  edge line is at x 4071-4076 in both metal shots on every row y 4705-4729 (42-67). The node here is the stack
+  itself, below gate 2. **The clean shot** (protected, x 4067-4099; raw red): north of the box the stack's field edge
+  is one deep line at x 4086-4089, 59-72 on y 4686-4702, with pink field east of it (148-179, red over green by
+  59-77); on the box's rows (y 4714-4724) there is at the same x one line of 4 px, 111-122 (0.57 of the centre), with
+  tan on both sides: the node x 4078-4082 (171-197) and the box's centre x 4092-4098 (193-206, red over green by
+  35-44). A shallow dip at x 4074-4076 (134-157) is as tall as the box. That is the lower box's signature (run 20:
+  dip 139-152, 174-201, line 108-122, centre 176-205); the box's other three sides are 8-10 px of 38-106.
+- **The thin metal over the box: a bright stripe, not a contact.** On the box's rows (y 4711-4729) both metal shots
+  read, from the west: the metal's west edge line x 4072-4076 (42-65), medium x 4078-4082 (chip 2 83-121, chip 1
+  73-117), a dark line at x 4084 (60-73; 68-91), **a bright stripe x 4086-4090** (122-177, peak at x 4088; chip 1
+  92-175), a dark line x 4092-4094 (34-83), then the centre in the open. The stripe is 4-5 px wide and 15 tall and
+  lies on the clean shot's line. Read as the metal lying on the west end of the stub's poly, between the poly's
+  edge and its own east edge. Not a contact: (a) **the same stripe lies over the lower box** under the same metal
+  (x 4086-4090, y 4841-4859: 93-176 in chip 2, 94-161 in chip 1); (b) the metal's real contact (4086,4540) has a
+  centre of 199-227 over 10 x 9 px in chip 2 (197-203 in chip 1) and a green hole in the clean shot (red minus
+  green -13 to -22 over x 4082-4090, y 4536-4546); under the stripe the clean shot reads 99-122 with red over green
+  by 1-18, a line the height of the box; (c) the metal does not widen. Under the metal's track the clean shot has
+  no open colour from y 4686 to y 4746 (tan over the node and the box, the frame's south line, pink south of it), so the metal was there
+  (trap 27's test; chip 1's evidence only, as at the lower box).
+- Geometry: the stack's east edge north of the box is at x ~4087 (drawn 4080); box and stub within 4 px. Left.
+
+**`on2`** (the NOR's box). `r15_raw.py metal r|metal1 r 4060 4136 2 3520 3586 3`; `r20_prof.py row 3550|3528 4058
+4140 2`, `col 4131 3516 3590 3`, `col 4114 3516 3590 2`; `r15_raw.py acid1b r|rg 4062 4134 2 3520 3580 2`.
+
+The node is the column between the two gate rows (plain, x 4060-4072); the box lies east of it, and the thin metal
+x 4099-4111 (`?M` here, AMB-033) crosses the box's east part and the stub. The box's west side is in the open in all
+shots.
+
+- **The column's field edge, where field is certain** (row y 3528, above the box; the same below it): one line with
+  its minimum at x 4080: 56 in chip 2's metal shot (raw 52-55), 40 in chip 1's, 66 in chip 2's stripped shot, 44 in
+  chip 1's other stripped shot; a dark band x 4072-4084 (28-63) in the clean shot.
+- **On the box's rows (y 3544-3553) that line is absent: line, cell, line, centre**, as at e3, e5 and the link:
+
+| Shot | line 1 | cell | line 2 | centre |
+|---|---|---|---|---|
+| chip-2 metal (raw) | 71-78 (x 4078) | 74-83 (x 4080-4082) | 53-70 (x 4084-4086) | 93-116 (x 4088-4092, y 3547-3553: 5 px between line 2 and the thin metal's edge line) |
+| chip-1 metal (raw, y 3547-3553) | 63-73 (x 4076-4078) | 82-92 (x 4080) | 52-64 (x 4084) | 102-126 (x 4088-4090) |
+| chip-2 stripped (row y 3550) | 91 (x 4076) | 104-112 (x 4078-4080) | under the thin metal's edge ghost (34-49, x 4084-4092) | |
+| chip 1's other stripped shot | 69-73 (x 4074-4076) | 91 (x 4078) | under the ghost (30-48) | |
+| clean (raw) | 45-61 (x 4070-4074) | 125-194 (x 4078-4082, y 3540-3560) | 93-123 (x 4084-4086) | 158-203 (x 4088-4100) |
+| run 18's controls | chip-2 metal 73-95, chip 1 76-86, chip-2 stripped 85-95, clean 38-67 | 83-100, 94-121, 108-120, 98-188 | 54-72, 34-81, 37-74, 111-135 | |
+
+  Line 1 is 15-33 lighter than the field edge line in each shot (71-78 against 56, 63-73 against 40, 91 against 66,
+  69 against 44). As at e3, the cell is hardly visible in chip 2's metal shot (74-83 against 71-78 and 53-70) and
+  plain in chip 1's and in the clean shot.
+- **The stub is closed** (`P 4080,3541:4125,3563`; most of it lies under the thin metal). Down x 4114, under the
+  metal: its north line y 3532-3536 (chip 2 40-56, chip 1 48-59), the stub y 3540-3556 (93-133; 95-117), its south
+  line y 3560-3564 (50-66; chip 1 43-48), then the metal over field (113-136; 114-125). The three stripped shots have
+  poly colour on the stub's rows only: chip 2's red minus green -27 to -53 north of y 3532, +29 to +36 on
+  y 3540-3552, -3 to -18 south of y 3564; chip 1's other stripped shot 131-186 over 98-137 on the rows, red at or
+  under green north and south; the clean shot salmon (171-192 / 119-141) on the rows, pink (180-199 / 96-115) north.
+  The end: a band x 4116-4126 in chip 2's metal shot (the metal's east edge line and the round end's outline run
+  together, 50-98), plain from x 4128. Down x 4131 from y 3525 to y 3570: chip 2 149-160 with blue 74-86, chip 1
+  145-163 with green 128-137, the same on the stub's rows and off them (chip 2's stripped shot red over green by
+  16-27 on the rows, 14-35 off them): plain ground between the end and track P's metal (x 4138-4160).
+- **The thin metal over the box** (stays `?M`): on its track no full-bright centre in either metal shot (chip 2:
+  106-148 at x 4098-4102 with its peak 148 at (4100,3547), the frame's east line 60-79 at x 4104-4106, 61-141 at
+  x 4108-4116; chip 1: 86-127, 43-66, 65-136; the metal reads 153-166 and 185-222 north of the box). The clean shot
+  under the track on the box's rows is tan (176-203 at x 4098-4100), the frame's east line (44-66 at x 4104-4110,
+  red over green by 1-29, a bar the height of the box) and salmon (179-228 at x 4114-4118, the stub): no hole.
+  Protected colours are unbroken on x 4096-4118 from y 3520 to y 3580, so the metal was there (chip 1).
+- Geometry: the frame's south side is at y 3558-3567 (the box is drawn to y 3572); the column's edge at
+  x 4078-4080 (drawn 4082). Left.
+
+**`oe1`** (E1's box). `r15_raw.py metal r|metal1 r 4046 4136 2 2960 3020 3`; `r15_raw.py acid1b r|rg 4062 4134 2
+2958 3022 2`; `r20_prof.py row 3000 4066 4100 1` (and `row 5213`, `row 3709`: the controls); `r20_prof.py col
+4064|4088|4122 2994 3026 1` (and `col 4088 5207 5239 1`: the control); `col 4106 2890 3030 4`; `row 2990|2978 4096
+4136 2`; `col 4119 2958 3014 2`, `col 4129 2958 3014 4`; `r13_mat.py acid rg 4084 4132 3 2962 3013 3`; controls
+`r15_raw.py acid1b r 4062 4116 2 5180 5226 2`, `... 3694 3742 2`.
+
+**E1's box is the build of the south inverter's box** (2,213 px south; one of run 18's two controls): the node's
+strip from the west (y 2993-3005) into a box that sits above the unit's own gate row. The three 6x pairs show the
+two alike, part for part. The control's poly leaves east as the output row; E1's ends east of the box.
+
+- **The box's west side on the strip's row** (row y 3000; the control's row y 5213; 3x3 means, 1 px):
+
+| Shot | E1: strip, line 1, cell, line 2 | The control |
+|---|---|---|
+| chip-2 metal | 174, 92 (x 4081), 110 (x 4085), 28 (x 4095, with the thin metal's edge line) | 168, 77, 104, 27 |
+| chip-1 metal | 156, 72 (x 4081), 102 (x 4086), 32 | 153, 67, 87, 29 |
+| chip-2 stripped | 169, 106 (x 4080), 146 (x 4084), 45 (x 4090); centre 162 | 172, 82, 117, 52; 179 |
+| chip 1's other stripped shot | 164, 69 (x 4079), 119 (x 4083), 27 | 160, 52, 105, 17 |
+| clean | 164, then **dark 48-68 from x 4076 to x 4085**, 78 (x 4086), 120 (x 4088), 165 (x 4090) | 176, 38 (x 4077), then 76, 108, 121, 128, 143, 163 (x 4080-4090) |
+
+  In four shots E1 reads line, cell, line as the control does, every value a little lighter than the control's;
+  the strip's own field edges read 52-59, 35-40, 57 and 45 in those shots. **The clean shot does not show the cell at
+  E1**: 10 px as dark as a field edge of that shot (46-53), where the same shot has a line of 4 px and a rising cell
+  at the control. The place is in the open in the clean shot at both (between the rail's margin and the thin
+  metal's). Chip 1's own metal shot and its other stripped shot have the cell (102 against 72; 119 against 69). Not
+  explained; Ambiguity 16. The join stays drawn firm on the four shots and the control.
+- **Below the box** the bottom line (y 3006-3009) and the gate row of `ck_out` (from y 3018) are 5-6 px apart, value
+  for value as at the control, whose box and gate row are two nets (down x 4088, chip 2's metal shot, y 3004-3020:
+  72 55 41 33 31 33 40 50 60 66 67 65 64 70 84 101 117; the control, y 5216-5232: 71 53 37 27 26 31 39 48 56 60 59
+  56 54 61 78 99 118). The clean shot down x 4088: the line 41-49, khaki with red equal to green (49-99) on
+  y 3012-3017, the row's poly red-brown from y 3018 (108-118 over 93-57). Down x 4122, between the stub's end and
+  the row: plain ground on y 3003-3010 (chip 2 130-145 with blue 69-74, chip 1 126-138 with green 108-115).
+- **North of the box, under the thin metal** (down x 4106, y 2918-2962): the metal bright in both shots (181-217,
+  200-243); the clean shot pink without a break (185-197 / 114-128); chip 2's stripped shot red minus green -34 to
+  +12; chip 1's other stripped shot red at or under green. Field: no poly under the metal between its pad
+  (4103,2899) and the box.
+- **The stub reaches x ~4125, not x 4110** (it was drawn as the "pale square" of run 8's view, which is the box's
+  centre). Chip 2's stripped shot is red over green on y 2980-2995 by 28-33 at x 4114, 49-64 at x 4117-4120, 46-52
+  at x 4123, 30-34 at x 4126, 9-16 at x 4129 and 1-9 at x 4132; chip 1's other stripped shot (row y 2990) reads
+  59-94 over 23-72 on x 4114-4118, 79-104 over 39-64 at x 4124-4126, 109 over 122 at x 4130. In chip 2's metal
+  shot the thin metal's east edge line is at x 4116-4118 and the round end's outline a dim band x 4120-4124 (66-86)
+  on y 2972-2999, with plain ground from x 4128 (down x 4129, y 2958-3010: 141-164 with blue 74-83; chip 1 125-163
+  with green 111-128; chip 1's other stripped shot red at or under green). Down x 4119 the poly lies on y ~2976-2996
+  (chip 2's stripped shot 83-101, red over green by 48-67), with field from y ~2998 and north of y 2970. It is the
+  end the other two stubs have (x 4126, x 4125). **Redrawn: `P 4090,2981:4125,2999`** (was `P 4090,2981:4110,2999`).
+  It meets nothing: geometry only.
+- **The thin metal over the box** (stays `?M`; AMB-033, Ambiguity 12): chip 1's metal shot has a spot at the
+  metal's full brightness, raw 196-211 over x 4100-4104, y 2987-2993 (the metal reads 201-227 north of the box);
+  chip 2's reads 93-114 at the same place (the metal 157-211). The clean shot under it is the box's centre, tan
+  (147-205, red over green by 12-42), without a hole. The control's box has the same spot (Ambiguity 12). Nothing
+  new: not drawn.
+
+Extraction (run 21): 2,528 nets, 4,931 transistors, 0 errors, 0 warnings; 1,464 equations, 1,025 firm, 1,222
+uncertain items: all as before. `tools/t.sh tl3 sameconn.py 19fdfec9` and `.venv/bin/python tools/sameconn.py
+19fdfec9`: connections identical.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -2152,6 +2323,8 @@ uncertain items: all as before. `tools/t.sh tl3 sameconn.py 64c0fb84` and `.venv
    alone does not make the wide bar.
 8. The stub on the upper node's box (4083-4126, 4711-4731) was read as a stub from one 3x view
    in three shots (`lc_bf1.png`: rounded end at x ~4125, field east of it to track A).
+   **Read from numbers in run 21** (piece `ocu`): closed on every side, plain ground beyond its end in both metal
+   shots (Logic, "The output boxes ... (run 21)"). Closed.
 
 9. **The link from the rail NOR's node to its output box** (4070-4088, 4408-4428): drawn `?D` until run 18.
    **Resolved (run 18, piece `lk`; firm)**: the band between the column and the box's centre is two thin lines with
@@ -2263,6 +2436,16 @@ uncertain items: all as before. `tools/t.sh tl3 sameconn.py 64c0fb84` and `.venv
     the strip and the node box, all one net as drawn. (d) At `tl1_ua`'s box, what the bar y 3394-3398 and the
     lower cell are (read as the poly's end over the box and the box's uncovered part: `tl2`, Ambiguity 25).
     Ambiguity 1 above is answered by this run.
+
+16. **E1's box in the clean shot** (run 21, piece `oe1`). On the row of the node's strip (y 3000) the clean shot
+    has 10 px of dark (48-68, x 4076-4085) between the strip and the box, as dark as a field edge of that shot
+    (46-53), where the same shot has a line of 4 px and a rising cell (76-128) at the south inverter's box, the
+    same build 2,213 px south. The other four shots show line, cell, line at E1 as at that control, each value
+    lighter than the control's (Logic, "The output boxes ... (run 21)"), among them chip 1's own metal shot and
+    its other stripped shot. Working assumption: the box is open to the strip (drawn firm, as before); the clean
+    shot is in the open there and is not followed (as at e3, run 20). What rests on it: nothing but the stub;
+    the box holds no wire, so `tl3_w3373` = NOT `ck_out` does not pass through this join (it would matter only
+    if the thin metal made contact on the box: AMB-033). What would settle it: a third chip's stripped shot.
 
 ## Review
 
@@ -3291,7 +3474,19 @@ Round 23: no findings that change a connection.
 
 ## Not done
 
-- **After run 20** the workable items left are: the output boxes of three units of the east column, drawn firm from
+- **After run 21** the workable item left is the east VSS rail (x 3995-4045) cut on its centre line end to end, as
+  run 19 cut the other two rails (`cache/scratch/tl3/r19_col.py`). All six output boxes of the east column are now
+  read from numbers. What these photos do not settle stays: the twelve `?M` stretches of the two thin metals
+  (AMB-032, AMB-033).
+- Left of run 21: at `ocu` the join and the thin metal's continuity over the box rest on chip 1's clean shot alone,
+  as at `ocl` (the metal's west edge line hides the join in the other four shots). At `oe1` the clean shot does not
+  show the opening that the other four shots show (Ambiguity 16). At `on2` the box's line 2 and centre cannot be
+  read in the two stripped shots other than the clean one (the thin metal's edge ghost lies on them). The stubs'
+  ends were read on single rows and columns (x 4129, x 4131 and the rows through the boxes' middles), not on every
+  row. `notes/operation.md` and `notes/work-packages.md` were not read in full this run (the Queue row, the latest
+  handoff, the glossary's and `operation.md`'s rows on `rst_ck` in place of them); `notes/operation.md` was not
+  changed: nothing about clocks, resets, comparators or outputs changed.
+- (After run 20, as written then:) the workable items left are: the output boxes of three units of the east column, drawn firm from
   views and not re-read from numbers (latch C's upper one (4081-4108, 4705-4736), the NOR's at y 3450-3660
   (4074-4110, 3534-3572), E1's (4076-4114, 2972-3010): each a box at the end of a node strip east of the rail with a
   poly stub, the build of `lk`, run 18); the east VSS rail (x 3995-4045) cut on its centre line end to end, as run 19

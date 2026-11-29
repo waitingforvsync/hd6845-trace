@@ -518,6 +518,14 @@ D 3968,4694:4058,4736                 # the node under the rail
 D 4054,4707:4108,4734                 # the node east of the rail
 B 4081,4705:4108,4736                 # its buried contact box
 P 4083,4711:4126,4731                 # the poly on it: a stub (rounded end at x ~4125, lc_bf1.png)
+# Run 21 (piece ocu, read from numbers at its own place; as drawn): the stub is closed (north line y 4706-4708, south
+# line y 4732-4735, the round end's line x 4122-4126; plain ground down x 4129 in both metal shots, the same on the
+# stub's rows and off them). The node's join lies under the thin metal x 4077-4089, as at the lower box (run 20): the
+# clean shot has the stack's field edge as a deep line x 4086-4089 (59-72) north of the box and on the box's rows one
+# line of 4 px at the same x (111-122, tan on both sides). The thin metal over the box shows a bright stripe x 4086-4090,
+# y 4714-4729 in both metal shots (122-177, 92-175): the same stripe lies over the lower box (93-176, 94-161); not a
+# contact (4-5 px wide, no hole in the clean shot: red over green by 1-18, where the metal's real contact (4086,4540)
+# has a centre of 199-227 over 10 x 9 px and a green hole)
 D 3868,4701:3974,4727                 # the node's strip west under the plate to the VCC box
 D 3820,4699:3880,4744
 P 3886,4661:3936,4742                 # the load plate
@@ -770,6 +778,12 @@ P 4144,3600:4164,3672                 # x 4144-4164 (review 9; px.py row 3635 41
 # stub ending at x ~4125 under and beyond the thin metal x 4099-4111 (which passes over it: dark
 # for 36 px, no bright centre in either metal shot, no hole: textmap 4050 3514 4130 3584 3;
 # rn2_east.png 5x four shots)
+# Run 21 (piece on2, read from numbers at its own place; as drawn): the column's field edge is one line at x 4078-4080
+# above and below the box (chip-2 metal 52-56, chip 1 40, chip-2 stripped 66); on the box's rows y 3544-3553 it is absent:
+# line, cell, line, centre (chip-2 metal 71-78, 74-83, 53-70, 93-116; chip 1 63-73, 82-92, 52-64, 102-126; clean 45-61,
+# 125-194, 93-123, 158-203), as at e3, e5 and the link. The stub is closed: under the thin metal its north line y 3532-3536
+# and south line y 3560-3564 in both metal shots, poly colour on y 3540-3556 only in the three stripped shots; plain
+# ground down x 4131 between its end and track P's metal
 B 4074,3534:4110,3572
 D 4078,3538:4104,3568
 P 4080,3541:4125,3563
@@ -931,10 +945,19 @@ N P 4200,3028 ck_out
 # 2983-2998), a stub of poly; nothing leaves the box (e1_box.png, 4.6x three shots). The thin
 # metal is taken to pass over it (Ambiguity 12: no green hole in the clean shot, dark in chip 2,
 # a spot of R 170 in chip 1).
+# Run 21 (piece oe1, read from numbers at its own place; the same build as the south inverter's box 2,213 px south,
+# which is the control): on the strip's row the box's west side is line, cell, line (chip-2 metal 92, 110, 28 on row
+# y 3000 against the control's 77, 104, 27; chip 1's metal 72, 102; chip-2 stripped 106, 146; chip 1's other stripped
+# shot 69, 119), where the strip's own field edges read 52-59, 35-40, 57, 45. The clean shot alone has 10 px of dark
+# there (48-68, x 4076-4085) and no cell (notes). THE STUB REACHES x ~4125 (it was drawn to x 4110): chip-2 stripped
+# shot red over green by 28-64 on x 4114-4126, y 2980-2995, 1-16 from x 4129; the round end's outline x 4120-4124 in
+# chip 2's metal shot, plain ground from x 4128 (r13_mat.py acid rg 4084 4132 3 2962 3013 3; r20_prof.py col 4119,
+# col 4129 2958 3014). Field between the box's bottom line (y 3006-3009) and the gate row, as at the control; field
+# under the thin metal from its pad to the box (clean shot pink, y 2918-2962).
 D 4050,2993:4084,3008
 B 4076,2972:4114,3010
 D 4080,2978:4108,3006
-P 4090,2981:4110,2999
+P 4090,2981:4125,2999
 # load: the node's strip y 2984-3008 west under the rail and through the open (no thin metal
 # here) under a plate x 3884-3938, y 2968-3030 to a VCC box (x 3828-3880, y 2982-3042) with a
 # contact ring about 20 x 30 px at (3846,3010) (e1_a.png; the strip's edges cross the plate at
