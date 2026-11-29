@@ -663,17 +663,26 @@ C 4193,4420 s=20x20
 # (px.py row 4420 3870 4012 4: open diffusion x 3890-3902, open poly x 3916-3936, protected
 # poly to x 3948, protected diffusion x 3956-3970 and from x 3990; in the gap x 3972-3986 the
 # clean shot is dark (trap 2) and the chip-2 metal shot plain, not orange). Plate y 4384-4444
-# (px.py col 3925 4368 4500 4), with a tab south to y ~4480.
+# (px.py col 3925 4368 4500 4).
 D 3877,4402:4010,4436
 P 3912,4384:3948,4444
-P 3916,4440:3938,4482
-# the tie: a tail of the strip down the gap (x 3966-3984 to y 4486: px.py col 3976 4380 4504 4,
-# chip-2 shots plain, pinker than field) and a heavy box (3927-3970, 4455-4488) where the tab
-# meets it, under the thin metal (dark over it, trap 22). Read from outlines: uncertain, as
-# the other load ties.
-D 3966,4430:3984,4486
-?P 3930,4460:3968,4484
-?B 3950,4456:3972,4488
+# the tie (run 17, piece tn1: read at its own place, firm). It is the tie of the NOR at y 3450-3660 (piece tn2,
+# below) mirrored in y (y' = 7968 - y, x unchanged: r17_mirror.py, both metal shots 0.81-0.89): the plate goes on
+# below the strip as a bar y 4442-4455 that ends at x ~3953, a field cell (3957-3965, 4442-4457) lies between the
+# bar's end and the tail, a west arm of the plate runs down to y ~4480, and the box lies south of the bar and west
+# of the tail (x 3970-3984 beside the field cell, from x 3964 on the box's rows, bottom end y ~4486). The bar's poly
+# comes onto the centre (3937-3949, 4467-4477) through one band y 4456-4466. The thin metal x 3948-3962 lies over the
+# box's east part, so the clean shot shows the join: east of the centre one line x 3950-3954 (6 px, 0.53 of the
+# centre), a tan floor x 3955-3960, a shallow dip x 3961-3963 and the tail, value for value the east side of the two
+# firm ties of the rail inverters (run 16), and the tail's west edge line (x 3968-3971 beside the field cell) is
+# absent on the box's rows. South one band y 4479-4489 (in the clean shot with the greenish stripe of Ambiguity 11
+# in it), field below. The thin metal's stretch over the box stays uncertain (?M 3955,4450 y4497).
+P 3913,4440:3953,4455                 # the bar: the plate below the strip (the strip's lower edge line y 4437-4440 crosses the poly)
+P 3914,4451:3925,4481                 # the plate's west arm: orange in both metal shots to y ~4478; field west and south of it
+P 3935,4451:3951,4479                 # the bar's poly south onto the centre
+D 3970,4430:3984,4486                 # the tail: diffusion in the gap from the strip down to y ~4486 (px.py col 3976 4380 4504 4)
+D 3936,4466:3972,4479                 # the box's ground: centre, floor, east into the tail
+B 3926,4456:3955,4491
 
 # ====================================================================
 # East column, y 3450-3660: a NOR built under the VSS rail (unit 2 of the run 7 survey).
@@ -720,12 +729,20 @@ C 3930,3614 s=20x20
 # 3982 4506 2 --acid), so its continuity there is not shown. Open join.
 M 3930,3614 x3954 y3640 w=13            # (run 9: drawn on south from here, with the stretch over latch C)
 N M 3954,3632 tl3_tm3955_u
-# the tie: between the plate's top bar and the strip, under the thin metal, both chip-2 shots
-# and the clean shot are heavy dark over x 3928-3972, y 3486-3530 (px.py row 3508 3900 3996 4,
-# col 3968 3480 3580 4): the box of a tail-and-tab tie, not resolved. Uncertain.
-D 3966,3486:3984,3540                 # the tail: diffusion in the gap from the strip up to y ~3486, no edge at y 3533 (review 9; px.py col 3977 3476 3548 6: chip-2 shots plain, pinker than field); field at (3958-3964, 3520)
-?P 3944,3506:3970,3526
-?B 3942,3500:3976,3532
+# the tie (run 17, piece tn2: read at its own place, firm). No thin metal lies over it (the thin metal's north
+# end is the pad (3930,3614) above): it is in the open in both chips' metal shots. The build of the tie of the
+# inverter at y 3655-3745 (piece ti, firm since run 16) moved by 17,-168: the box lies NORTH of the plate's top bar
+# (y 3516-3527) and WEST of the tail. The bar's poly comes onto the centre (3937-3949, 3488-3500) through one band
+# y 3503-3515; east of the centre one dark band x 3951-3962 (11-12 px, where a single edge is 8; chip 2's stripped
+# shot resolves a line, a shoulder and a dip in it), then the tail; the tail's west edge line (x 3967-3970 on the
+# rows y 3511-3526) is absent on the box's rows y 3487-3502. Row and column through the centre agree with ti's value
+# for value in three shots (r13_ring.py 3943 3494 against 3926 3662). Between the bar's east end (x ~3953) and the
+# tail a cell of field (3957-3965, 3512-3527). North one outline y 3478-3484, field beyond.
+D 3970,3486:3984,3540                 # the tail: diffusion in the gap from the strip up to y ~3484, no edge at y 3529-3533 (review 9; px.py col 3977 3476 3548 6); x 3970-3984 beside the field cell, from x 3964 on the box's rows
+P 3935,3486:3951,3522                 # the bar's poly north onto the centre
+D 3936,3486:3972,3501                 # the box's ground, east into the tail
+B 3926,3475:3955,3512
+P 3915,3486:3925,3520                 # the plate's west arm: a stripe x 3915-3924 between two edge lines, one poly with the bar (no line at y 3514-3517), blue as poly in three shots; ends y ~3486, field west and north
 N D 4030,3550 tl3_e3550
 @alias tl3_e3550 tl3_tm3955_u
 # ====================================================================
@@ -908,13 +925,19 @@ C 3846,3838 s=20x24
 D 3876,3838:3992,3863
 D 3986,3846:4056,3862
 P 3882,3788:3938,3882
-# the tie: a heavy box under the thin metal at (3945-3972, 3784-3815), beside the plate's top
-# right corner, and a diffusion under the thin metal from it down to the strip (mn_tie.png,
-# 4.3x three shots; px.py row 3826 3936 3992 3). The box and the plate's tab into it are read
-# from outlines only: uncertain.
-?D 3948,3794:3966,3820
-?P 3930,3786:3962,3802
-?B 3944,3784:3972,3814
+# the tie (run 17, piece tmn: read at its own place, firm). Under the thin metal x 3948-3962. The box sits ON
+# the north end of the tail (the diffusion under the thin metal, x 3954-3971, north from the strip). Down its centre
+# the clean shot reads as latch C's upper tie does (piece cu, firm since run 15), value for value: the centre
+# (3956-3968, 3791-3802), ONE LINE y 3803-3806 (0.59 of the centre), a lower cell y 3807-3815 as bright as the
+# centre (the window's uncovered part), a shallow dip y 3816-3819, the tail (r15_raw.py acid1b g 3956 3970 2 3782
+# 3830 2 against 3960 3968 2 4676 4716 2); chip 1's other stripped shot and chip 2's show the same line, cell and
+# dip. The poly does not come from a bar north of it (one outline y 3783-3789, then field, pink under the metal)
+# but from the WEST: a tab of the plate's top right corner, x 3938-3951, y 3786-3802 (reddish in the clean shot
+# on those rows, where the rows y 3806-3830 are khaki field between the plate's edge x ~3936 and the tail), onto
+# the centre through one line x 3952-3954 (0.5 of the centre; the tail's west edge at the same x on the rows
+# below is 0.2). The thin metal's stretch over the box stays uncertain (?M 3955,3775 y3826).
+P 3934,3787:3968,3802                 # the plate's tab east onto the centre
+B 3950,3784:3974,3818
 # THE DIFFUSION UNDER THE THIN METAL IS REAL AND GOES ON SOUTH (review 10, confirmed): px.py col 3962
 # 3832 3996 4 reads tan 196-205/168-181/129-141 in the clean shot without a break from y 3832 to
 # y 3976 (no edge at the strip's lower side, y 3864) and pink field from y 3992; its edges are
@@ -924,7 +947,7 @@ P 3882,3788:3938,3882
 # y 3966 and y 3984 in both metal shots: textmap 3940 3934 4124 4064 4 --acid; fx_a.png, 3.4x)
 # onto the diffusion below tla's gate rcs_mu (x 4052-4092, y 3955-3984). So that transistor is a
 # THIRD PULL-DOWN OF rcs_mn3852:   rcs_mn3852 = NOR(tl3_e3712, rcs_in1, rcs_mu)
-D 3954,3816:3970,3842                 # the tail north of the strip, up to the tie's box
+D 3954,3790:3970,3842                 # the tail north of the strip: through the lower cell into the box (run 17; it was drawn from y 3816, with a ?D above)
 D 3954,3860:3970,3984                 # south of the strip, under the thin metal
 D 3954,3966:4056,3984                 # the band: through the gap and under the rail, onto tla's D 4052,3955:4092,3984
 
