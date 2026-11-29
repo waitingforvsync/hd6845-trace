@@ -802,8 +802,17 @@ What decides each connection:
   (28 to 10 px north of it, on it, and 26 to 48 px south): the two edge lines of the poly that lies under the line
   there, which cross the whole map, and the line dim between them on that poly (chip 2 112-170; the clean shot
   salmon under it, (R-G)/8 = 9-12 at x 2681-2696: protected, so metal was there; trap 19). (c) Node a's poly
-  column, 192 to 116 px north of each pad's row (dim, 99-159), as in m0 (run 6). None has a ring, a bright centre
-  in a ring, a hole in the clean shot or a widening.
+  column, 192 to 116 px north of each pad's row (dim, 99-159), as in m0 (run 6). **(d) A fourth kind, which the whole-width test does not list (found by review round 7)**:
+  267 to 317 px south of each pad's row (y 8498-8549, 9105-9156, 9714-9764, 10320-10371, 10971-11021, 11578-11628,
+  12380-12432, 13075-13126, 13726-13776, and 15850-15902 after m9) the line's west two thirds are dark in both
+  chips for 45-50 px and only x 2699-2705 stays bright (`tools/px.py row 9130 2676 2718 3`: chip 2 168-191 at
+  x 2700-2703, chip 1 163-187; `row 11000 ...`: chip 2 124-146, chip 1 164-194): the line lies there on the west
+  diffusion edge of a small unit east of it that no package has drawn (x 2664-2760; it is the place where, at
+  m0, the line lies over the tie of `clk_tl`'s load and is drawn `?M`). Here the metal is seen through the whole
+  stretch in one chip or both, it keeps its east edge, and the clean shot is protected at x 2684-2711 with no
+  hole (the reviewer's `review-7/u3.png`, 6x, three shots): no ring, no pad, no widening, read as no contact and
+  drawn firm. None of the four kinds has a ring, a bright centre in a ring, a hole in the clean shot or a
+  widening.
 - **The clean shot is green on the line's centre at y 12549-12564, 12585-12600, 13154-13166, 13190-13211 and
   fringed at y 11500-11700; none is a contact.** At the first four both metal shots are bright (C-E) at full
   width with no ring (`tools/textmap.py 2672 12540 2726 12612 3 --acid`, `2672 13142 2726 13220 3 --acid`), and the
@@ -814,10 +823,18 @@ What decides each connection:
   x 2700-2704 (chip 2 87-136, chip 1 63-97), the tab x 2706-2712, the ring's west side x 2714-2718, the bright
   centre x 2722-2734. The tab is bright in one chip or both in every copy (m1 chip 1 180-204; m2 chip 2 196, chip 1
   174-195; m3 chip 2 185-199; m4 chip 2 171-178; m5 chip 1 169-177; m6 chip 1 167-189; m7 chip 1 145-184; m8 chip 2
-  144-176, chip 1 dark there; m9 chip 2 159-185, chip 1 176-206). The bar is where a field gap of about 7 px
-  between two polys lies under the metal (chip 2's stripped shot at m2: poly under the line x 2684-2696, field
-  x 2699-2705, the pad's own poly x 2708-2741), so two edge lines print through there; in m2 chip 2 has no bar at
-  all (136/124 at the least). As in run 6, and as `ral_cell` draws it (the pad's metal reaches the line): each pad
+  144-176, chip 1 dark there; m9 chip 2 159-185, chip 1 176-206). The bar is an edge underneath, inside the
+  line's own width: it is a dark line x 2700-2708 that runs north-south well beyond the pad's row (at x 2703 in m2
+  from y 9418 to y 9482 and on, `tools/px.py col 2703 9410 9482 4`), the east edge of the force pull-down's
+  diffusion, which is the edge of the pad's field island as `ral_cell` documents it; the pad's poly crosses it
+  as one piece (the cell's gate strip). Run 7 first wrote this bar up as "a field gap of about 7 px between two
+  polys", from chip 2's stripped shot reading green on two columns: wrong (trap 34: dark edge pixels read like
+  field there), and taken literally it would cut each pad off from its gate; corrected after review round 7. What
+  shows the tab is the metal's east edge: 37 px north of the pad's row the line is bright at x 2692-2702 and its
+  edge line is at x 2706-2710 (m2: chip 2 64-95, chip 1 85-117), while on the pad's row the metal is bright at
+  x 2706-2712 (chip 2 198, chip 1 174-195) and the dark sits at x 2702-2704, inside the line (`tools/px.py row 9408
+  2686 2716 2`, `row 9440 2686 2716 2`); the reviewer read the same in all ten copies (m8 in chip 2 only). In m2
+  chip 2 has no bar at all (136/124 at the least). As in run 6, and as `ral_cell` draws it (the pad's metal reaches the line): each pad
   is a tab of the line. A pad's metal has nothing else to be on: its other three sides are ring.
 - **The north metal ends on the pad (2697,13852).** Ring y 13830-13845 and 13860-13869, bright centre (B-C in chip
   2, 9-B in chip 1) x 2693-2702, y 13848-13857, the clean shot's hole x 2690-2705 inside poly values. South of the
@@ -954,11 +971,17 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   shot protected under it (Logic, run 7); none lies over a box, and none is greenish in the clean shot with dark
   metal. If a reader takes one for a box, the join at stake is the line's own continuity (m0-m9 and `bl0_w15412`
   as one net).
-- **Run 7: each tab is read from numbers, not seen** (as m0 in run 6): at 5x the photos are too blurred (`r7_t8`).
-  Between the line's core and the tab there is a bar 4-6 px wide (chip 2 87-136, chip 1 63-97). Read as the
-  print-through of the field gap between the two polys underneath; the other reading, a gap between two metals
-  8 px apart, would leave each pad's metal joined to nothing, and in m2 chip 2 shows no bar. In m8 chip 1 does not
-  show the tab (66-96 at x 2706-2714) where chip 2 does (144-176).
+- **Run 7: each tab is read from numbers, not seen** (as m0 in run 6): at 5x and 6x the photos are too blurred
+  (`r7_t8`; the reviewer says the same). Between the line's core and the tab there is a dark bar at x 2700-2704
+  (chip 2 87-136, chip 1 63-97): the diffusion edge under the metal, inside the line's own width (Logic). The other
+  reading, a gap between two metals, does not fit: north of the pad's row the line's own metal is bright at
+  x 2700-2702 and its east edge is at x 2706-2710, and on the pad's row the metal reaches x 2712. In m8 chip 1 does
+  not show the tab (66-96 at x 2706-2714) where chip 2 does (144-176).
+- **Run 7: the line over the west edge of an undrawn unit, 267-317 px south of each pad's row (ten places)**:
+  dark on its west two thirds for 45-50 px, bright on the east third. Readings: one metal that passes over (drawn,
+  firm), or a contact onto that unit. Against a contact: no ring, no pad, no widening, no hole in the clean shot.
+  What the units are is not known (they are in `larr`'s region: its left-column cells); when one is traced, look
+  at its node under the line again.
 - **Run 7: chip 1 is damaged on the track at y 11540-11690** (between copies m5 and m6): the line there is read
   from chip 2 alone (`r7_g56`).
 
@@ -1260,6 +1283,61 @@ test at y 8258-8279, beside a poly row's end; the edges and the clean shot's pro
 one metal, not proven); y 6350-6900 and y 7520-7740 by text tools only.
 
 Round 6: no findings.
+
+### Seventh round of work (run 7, Tom Seddon: piece `frc1`, the MA force line to its driver)
+
+Round 7 (full review, 2026-11-29 03:05 +0000, a fresh agent on Claude Fable 5.2, at commit f2c8112c; images in
+`cache/scratch/tl1/review-7/`, 28 used). It covered the piece `frc1` only (x 2260-2760, y 8250-15990). Told to
+suspect: the tabs of m1-m9 (read from row profiles; the bar between the line's core and each tab; m8 in chip 1);
+whether the thin metal is one metal at every dark stretch (the 23 of the whole-width test, sorted into three kinds
+from one or two text maps of each: a break, a box under the metal, a contact), with places the tracer had not
+mapped and the stretch y 8255-8280; the green patches of the clean shot at y 12549-12600 and 13154-13211 and chip
+1's damage at y 11540-11690; the gaps between copies where the pitch is larger; the north metal's end on the pad
+(2697,13852) and the south metal's start at (2697,14785), with the bare track between and all round both pads; both
+poly rows (poly all the way through each gap, a contact under any crossing metal, a branch, the ends on the pads);
+the corner pad (2326,14785) and the 900 px of the metal x 2285; the join to `bl0`'s metal at y 15972-15980;
+anything left out that touches the net.
+
+What it checked: all four pads of the detour at 4x and by text maps (ring and bright centre in both metal shots, a
+hole in the clean shot, bare ground on every other side); the north metal's end (bare ground y 13914-13932 across
+x 2669-2747) and the track north of (2697,14785) (bare y 14733-14760); both rows (orange in both open gaps of the
+upper row and in x 2660-2676 of the lower, no ring or hole under any crossing metal, pink field beside the rows
+under each metal: no branch); the metal x 2285 by the two-chip test end to end, and its corner (not a T); the whole
+thin metal at 2x in `metal`, `metal1` and `acid1b` (no pad, no second metal); the green patches (no ring); the join
+to `bl0` (metal on both sides of the ring, y 15973-15979 and from y 16021); the tabs in all ten copies by the
+metal's east edge (37 px north of each pad's row the edge line is at x 2708 and x 2702 is bright; on the pad's row
+x 2708 is bright and the dark sits at x 2702, inside the line; m8 in chip 2 only); the polys at three pads at 6x in
+both stripped shots; the full extraction and `tools/unsure.py` (as claimed).
+
+Findings, both about the notes (no geometry is wrong):
+
+1. **The notes' explanation of the bar at each tab was wrong.** They said "a field gap of about 7 px between two
+   polys" (from chip 2's stripped shot). The photos show a dark line x 2700-2708 that runs north-south well beyond
+   the pad's row (22 px north to 28 px south of it), with diffusion west of it: the east edge of the force
+   pull-down's diffusion, the pad's field-island edge of `ral_cell`; the poly is one piece, as the cell draws it
+   (trap 34). Taken literally the notes' reading would cut every pad off from its gate. **Confirmed** (`tools/px.py
+   col 2703 9410 9482 4`: dark in both metal shots from y 9418 to y 9482 and on; `row 9408` and `row 9440 2686 2716
+   2`: the metal's east edge moves from x 2706 to beyond x 2712 on the pad's row; the trace has the cell's poly as
+   one piece, and the extraction its transistor at x 2655). Geometry only: a comment. The notes' Logic and
+   Ambiguities are reworded; the reviewer's edge argument is the better evidence for the tabs and is now there.
+2. **A fourth kind of stretch was missing from the notes**: 267 to 317 px south of each pad's row (ten places) the
+   line's west two thirds are dark in both chips for 45-50 px and only x 2699-2705 stays bright (chip 1 dark at
+   y 15860); the line lies on the west diffusion edge of a unit that no package has drawn (x 2664-2760). No ring,
+   pad or widening; the clean shot is protected at x 2684-2711. **Confirmed** (`tools/px.py row 9130 2676 2718 3`,
+   `row 11000 2676 2718 3`; the reviewer's `u3.png` at 6x). Geometry only: nothing drawn changes. Added to the
+   Logic (kind (d)), to the Ambiguities and to the trace file's comment; the undrawn units go to the coordinator
+   in the handoff (they are in `larr`'s region).
+
+Could not check, by its own account: the tab junctions themselves (too blurred at any zoom: profiles only); the
+metal's continuity over the poly-column stretches (e.g. y 12620-12665: chip 1's green channel and the clean shot's
+protection); y 11540-11690 (chip 2 only); what the undrawn units are.
+
+The fixes changed only comments and notes (commit before them f2c8112c):
+
+    tools/t.sh tl1 sameconn.py f2c8112c              ->  connections identical
+    .venv/bin/python tools/sameconn.py f2c8112c      ->  connections identical
+
+Round 7: no findings that change a connection.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 

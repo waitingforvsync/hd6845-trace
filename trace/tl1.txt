@@ -648,9 +648,10 @@ M 2697,8229 x2714 w=30
 # a detour west round the cells between MA copies m8 and m9 (y 13870-14770, where the track is bare).
 # (4) the thin metal x 2690-2703 on south past MA copies m1..m8. Each copy's pad (mal_frc_m#, ral_cell's own
 # metal box) is a tab of it, as m0's: a short piece makes each overlap clear. Under it in every copy: node a's
-# poly column (dim, trap 19), the poly under the pad's row and a double edge line 143 px south of the pad; no
-# ring, no hole, no widening anywhere but at the tabs (tl3_thin.py: every stretch dark in both chips is 13-24 px
-# and one of those three kinds). Chip 1 is damaged on the track at y 11540-11690; chip 2 shows the line whole.
+# poly column (dim, trap 19), the pull-down's gate strip under the pad's row, a double edge line 143 px south of
+# the pad, and 267-317 px south of it the west diffusion edge of a small undrawn unit (the line dark on its west
+# two thirds for 45-50 px, bright on the east third: review round 7); no ring, no hole, no widening anywhere but
+# at the tabs (tl3_thin.py: every stretch dark in both chips across the width is 13-24 px). Chip 1 is damaged on the track at y 11540-11690; chip 2 shows the line whole.
 M 2697,8250 y13853 w=14
 M 2697,8835 x2714 w=30
 M 2697,9442 x2714 w=30
