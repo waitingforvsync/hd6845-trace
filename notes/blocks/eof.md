@@ -1838,6 +1838,9 @@ added or removed, two contacts of `trace/clock.txt` removed; **two connections c
   transistors, 0 errors, 0 warnings; `tools/unsure.py --equations ck_g5`, `ck_g6`: FIRM;
   `.venv/bin/python tools/sameconn.py 12911d5`: the differences are g5's and g6's four transistors' nets and
   the four equations named above, nothing else; `tools/signals.py`: 0 names outside the glossary.
+- **Review round 88** (full, a fresh Fable 5.2 agent): no finding that changes a connection; one geometry
+  finding confirmed and fixed (g6's pull-down is 130 wide, not 50: commit 2b8a0ae), connections identical
+  before and after.
 
 ## Inventory
 
@@ -7006,7 +7009,7 @@ column x 11972-11998. So g6's gate has its driver without line B.
 --equations`):
 
     ck_g5 = NOT eof_w17734      (26/96 load, pull-down 50/24; capacitance on its input, piece cap5, and its output, clock's rectangle)
-    ck_g6 = NOT ck_g5           (68/26 load, pull-down 50/26)
+    ck_g6 = NOT ck_g5           (68/26 load, pull-down 130/26: drawn 50 wide by `clock`, corrected after review round 88)
 
 and `ck_a`, `ck_b` have no equation line: each is the output of a push-pull stage of the driver logic
 (`ck_a`: pulled up through `ck_a_pu`'s 577/27, down through `clk_b`'s and `ck_g2`'s 482/24 and 482/31; `ck_b`
@@ -13452,6 +13455,66 @@ names are normalised), no new transistor or join.
 
 Round 87: no findings.
 
+### Round 88 (full review; run 73, piece `g56`; 2026-11-29 23:01 to 23:21 +0100, at commit c677fdc)
+
+A fresh Fable 5.2 agent, briefed with the piece's seven claims (no contact of line B on g6's gate poly; no
+contact of line A on g6's strip; line B one metal across x 11960-12070 with no contact on anything of g6; no
+contact of either line on anything of g5; g5 an inverter of `eof_w17734` whose output reaches g6's gate by
+one poly link; g6 an inverter whose output leaves by its poly to the bus line y 18455-18480; that bus line one
+metal from the pad (12108,18467) to the end pad (12733,18467)) and told to look hardest at the two removed
+contacts, at line B over x 11995-12050 and the bright patch east of it, at the tie boxes of g5 and g6 under
+line B, at the link's two junctions, at the bus metal's first 30 px and at g6's gate poly between y 18750 and
+y 18960. It was pointed at `trace/clock.txt` and commit ec24d72 for the geometry. 19 images in
+`cache/scratch/eof/review-88/` (4x and more in the metal shots and the three stripped shots; `cmp_all.png`
+sets the gate poly's top end beside the certain contacts), `px.py`, `textmap.py`, `tl5_tracks.py`, the
+extraction.
+
+What it checked and found right: **claim 1**, the gate poly's top end is solid poly in all three stripped
+shots (clean shot 198-218/125-165/96-105) and not widened, where the controls (12177,18752) and
+(11940,18947) are round holes in widened pads; **claim 2**, no pit over 60 x 17 px under line A in any
+stripped shot, against the supply contact 60 px north; **claim 3**, the bright patch x 12027-12042 has tan
+under its centre and the green lies at the line's south edge in the clean shot only; **claim 4**, g5 matches
+g1 and g3 in three shots (a dark spot on line A at (11920,18714) is a blemish of chip 1: chip 2 bright, no
+ring, field beneath); **claim 5**, the link is one poly through the pad, with 10 px of field between it and
+g6's output poly, the capacitor's contact and the plain rectangle there; **claim 6**, the output path and
+the bus contact (12108,18467); **claim 7**, the bus metal reaches the west pad behind one 6 px dark line and
+runs unbroken to the east pad with no hole or branch (`tl5_tracks.py h 18472`); both equations firm, 0
+errors.
+
+Findings, none of which changes a net, a gate, a contact or an equation:
+
+1. **g6's pull-down is wider than drawn** (geometry only). `clock` had the channel under the rail only
+   (W 50); diffusion lies on both sides of the gate column from y ~18770 to ~18903. **Confirmed** by my own
+   profiles (`tools/t.sh eof px.py row 18780 11942 12008 3 acid,acid1b,metal`, the same at y 18868 and
+   y 18888: a strip x 11960-11969 west of the gate, red minus green 11-31 in chip 2's stripped shot and plain
+   with blue 82-89 in its metal shot, against 1-6 on the field at x 11942-11948; diffusion again from
+   x 12005 east of the gate; `px.py col 11985 18880 18920 3 acid,metal,acid1b`: the edge across the poly at
+   y 18901-18907). **Fixed** in `trace/clock.txt` (commit 2b8a0ae: `D 11957,18772:12012,18902`); the
+   extraction gives the transistor 130/26.
+2. **Line B over x 11998-12027 is plain `M` on inference** (marking only; the reviewer accepts one line: its
+   two edge lines cross the stretch in both metal shots, g1's and g5's tie boxes read alike, a cut would
+   need the gate-poly contact). **Not changed**: the tracing guide's trap 27 asks for `?M` where a thin metal
+   cannot be shown over a box, and gives the two edge lines running on across the box as what does show a
+   metal there; they are seen here by the tracer and the reviewer (Ambiguity 230, closed; Ambiguity 233).
+   The same holds for line B over the boxes of g1-g5, which `clock` drew plain.
+3. **Small geometry and comments** (geometry only). (a) The cell `ckg_t`'s tie box is drawn to x 11950 at g5
+   where the outlined box ends at about x 11927, with pink field beyond (I measured the same at the master:
+   `px.py row 18756 11280 11348 4`, the box x 11294-11322 against the drawn 11298-11346): **not fixed**, it
+   is `clock`'s cell with three copies and nothing else touches the box; in the handoff, with the re-read
+   item for `clock`. (b) g6's strip ends at y ~18727, not 18738: **not fixed** (10 px, the strip and the neck
+   one diffusion either way); in Not done (b). (c) Two stale comments in `trace/clock.txt` ("to the line A
+   contact"; "the bus line below, which is ck_a"): **fixed** in commit 2b8a0ae.
+
+Not checked by the reviewer: the east pad's contact and the column north of it (not drawn, the next piece);
+the capacitor's rectangle below y 19040 (seen at 2.3x only); which of the neck or the rounded box holds g6's
+buried contact (Ambiguity 233: the same net either way).
+
+Connections before and after the fixes of this round (against c677fdc, the reviewed commit):
+`tools/t.sh eof sameconn.py c677fdc` ends `connections identical`; `.venv/bin/python tools/sameconn.py c677fdc`
+ends `connections identical` (2,530 nets, 4,931 transistors, 0 errors, 0 warnings before and after).
+
+Round 88: no findings that change a connection.
+
 ## Not done
 
 - **Next (after run 73)**: item (a)(1) of the list after run 72 is done (piece `g56`: g5 and g6 are off the
@@ -13466,6 +13529,9 @@ Round 87: no findings.
   (tracing guide, traps 10, 15), then `@alias` the two names; claim the strip 12600-12770 x 16880-18490 for
   it; (b) `clock`'s geometry at g6 is left as drawn where no net depends on it: the tie box (Ambiguity 233),
   the load gate's height (the clean shot has the poly band at y 18668-18700, `clock` y 18672-18698), the
+  strip's lower end (y ~18727 in the photos, drawn to 18738), the cell `ckg_t`'s tie box (drawn 24 px wider
+  east than its outline at g1 and g5), the pull-down widths of g1-g5 (g6's was 50 drawn against 130: the
+  cells' were not looked at), the
   duplicate bus metal `M 12095,18455:12755,18480` at the end of `trace/clock.txt`; (c) the rest of the gate
   row (g1-g4, their links and the two drops at the row's west end) was looked at only as far as the controls
   needed (line B over g1's, g2's and g5's boxes): the proposed re-read item stands for it; (d) items (b) to
