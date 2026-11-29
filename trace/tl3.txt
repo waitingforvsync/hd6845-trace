@@ -479,9 +479,14 @@ D 3868,4701:3974,4727                 # the node's strip west under the plate to
 D 3820,4699:3880,4744
 P 3886,4661:3936,4742                 # the load plate
 P 3934,4660:3975,4673                 # its top bar, east under the thin metal x 3948-3962
-?P 3953,4669:3973,4690                # the tie: heavy box under the thin metal, uncertain as in tl1's cell (AMB-026)
-?D 3951,4678:3973,4704
-?B 3949,4673:3977,4694
+# the tie (run 15, read at its own place; tl1_ua's mirrored, x' = 7700 - x, y + 1302 from latch A's): the bar's poly comes
+# down through one band y 4672-4681 onto the centre x 3960-3973, y 4682-4695; under the centre one line y ~4696-4700,
+# the window's uncovered part y 4701-4707 as wide as the box, a shallow dip y 4708-4710, the node's strip. The thin
+# metal x 3948-3962 lies over the box's west part. Chip 1's three shots show the line as a saddle (0.54-0.64 of the
+# centre); chip 2's metal shot one line of 6 px; chip 2's stripped shot a dark bar of 9-12 px (notes, run 15)
+P 3959,4660:3975,4695
+D 3959,4680:3975,4712
+B 3954,4673:3979,4709
 D 4006,4729:4048,4769                 # third pull-down: under the rail between the node and the lower unit's VSS box
 P 3966,4739:4052,4759
 P 3965,4739:3978,4774                 # its poly turns south into the top bar of the lower unit's plate
@@ -513,9 +518,14 @@ D 3821,4739:3881,4822                 # VCC box: one box y 4704-4818 with NOR 4'
 C 3846,4772 s=22x56                   # long ring y ~4744-4800 (bright centre down x 3838-3850 in the chip-1 metal shot, pits at y 4750, 4766, 4786)
 P 3887,4761:3937,4840                 # load plate
 P 3935,4761:3981,4786                 # its top bar
-?P 3965,4782:3983,4822                # the tie: uncertain as in tl1's cell (AMB-026)
-?D 3954,4798:3983,4822
-?B 3963,4794:3987,4824
+# the tie (run 15, read at its own place; tl1_ub's mirrored): the bar's poly comes down through one band y 4787-4797
+# onto the centre x 3969-3981, y 4798-4810, which is in the open in both metal shots; west of it one line x 3963-3967,
+# the window's floor x 3956-3962, the window's edge x 3952-3954 and the node's column (under the thin metal: stripped
+# shots); east the outline and field; south a band y 4811-4820 and field; the tab's south-east corner joins nothing
+P 3967,4775:3983,4811
+P 3976,4806:3986,4819
+D 3952,4798:3982,4811
+B 3963,4788:3990,4823
 # ---- the inverter's output: the row y 4527-4546 runs east under the rail to a pad with a contact
 # (4086,4540); a thin metal x 4077-4089 from it south to the pad (4097,4941) of the lower unit's
 # gate 2 (follow.py 4082 4600: (4085,4536)-(4077,4702), where it goes dark over the node's box;
@@ -532,7 +542,7 @@ M 3908,4664 y4886 w=13
 C 3909,4674 s=20x20                   # textmap 3884 4656 3936 4700 3
 C 3908,4877 s=20x20                   # textmap 3884 4852 3936 4900 3
 N M 3908,4780 tl3_e4675
-# the upper unit's node carries that plate: one net if the plate's tie (?) is right
+# the upper unit's node carries that plate: one net through the plate's tie (read in run 15)
 N D 4070,4720 tl3_e4720
 @alias tl3_e4720 tl3_e4675
 N D 4088,4830 tl3_e4852

@@ -11,14 +11,24 @@ x 3824-3868 and the east VSS rail x 3992-4041.
 
 ## Status
 
-2026-11-29 07:13 +0000 (**run 14**, Tom Seddon, on Claude Fable 5.2; one piece, `pj`). **The join of the
+2026-11-29 07:56 +0000 (**run 15**, Tom Seddon, on Claude Fable 5.2; two pieces, `cu` and `cl`). **Latch C's two load-plate ties
+are read at their own places and drawn firm**: the upper one ((3954-3979, 4673-4709), `tl1_ua`'s tie mirrored) and
+the lower one ((3963-3990, 4788-4823), `tl1_ub`'s mirrored), each in place of three uncertain items. No transistor and
+no net added or removed, connections identical; `tl3_e4720` = NOT(`rst_ck` AND `tl3_e4635` OR `tl3_e4852`) and
+`tl3_e4852` = NOT(`rcs_x1` OR `rst_ck` AND `tl3_e4537` OR `tl3_e4720`) are FIRM (`tools/unsure.py --equations`: 1,019 of
+1,464 firm, 1,017 before; 1,237 uncertain items, 1,243 before). One thing is not explained at the upper tie: chip 2's
+stripped shot shows a dark bar of 9-12 px under the box's centre where the other three shots show one line (Logic,
+"Latch C's two ties, read at their own places (run 15)"). Left uncertain in this file: the six ties of the east
+column's units under the rail, one `?D`, the two thin metals' stretches (Not done).
+
+Earlier status (2026-11-29 07:13 +0000, **run 14**, Tom Seddon, on Claude Fable 5.2; one piece, `pj`). **The join of the
 cross-coupled pair is read at its own place and drawn firm**: the bottom end of the vertical poly under the west
 rail's east edge (the gate of the second pull-down on `tl3_w3803`) is a foot onto the tie box of the lower unit's
 load plate, so that gate is `tl3_w4243` and the pair is a latch, as it was drawn "believed" since 2026-11-17. No
 transistor and no net added or removed, connections identical; `tl3_w3803` = NOR(`tl3_w3939`, `tl3_w4243`) is FIRM
 (`tools/unsure.py --equations`: 1,017 of 1,464 firm, 1,016 before; 1,243 uncertain items, 1,244 before), and
 `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`) is marked only in the name of its first input (AMB-033). Details: Logic, "The
-pair's join, read at its own place (run 14)". Latch C's upper tie was looked at and not finished (Not done).
+pair's join, read at its own place (run 14)". Latch C's upper tie was looked at and not finished (done in run 15).)
 
 Earlier status (2026-11-29 06:45 +0000, **run 13**, Tom Seddon, on Claude Fable 5.2; three pieces, `tua`, `tub`, `tinv`). **The five
 load ties of the west column that were uncertain are read at their own places and drawn firm**: the two ties of
@@ -256,9 +266,10 @@ while `rst_ck` is high, when `tl3_e4852` takes the data `tl3_e4635` and `tl3_e47
 inverse; `rcs_x1` high clears it (`tl3_e4852` low). **Its enable is `rst_ck`, track A**:
 both enable rows end on track A's pads (4146,4681) and (4146,4900). Latch B is open while
 `rst_ck` and `ck_out` are both low (`tl3_w4978`), so B and C are never open together.
-**Traced**: the equations, by extraction. **Believed**: the two cross-couplings, which run
-over the load plates and rest on the plates' ties (`?`, as in `tl1`'s cells: AMB-026;
-`@alias tl3_e4720 tl3_e4675`).
+**Traced**: the equations, by extraction, and since run 15 the two cross-couplings, which run
+over the load plates and rest on the plates' ties: both ties are read at their own places and
+drawn firm (below, "Latch C's two ties, read at their own places (run 15)"; until then `?`, as
+in `tl1`'s cells: AMB-026; `@alias tl3_e4720 tl3_e4675`).
 
 How it was traced (run 6):
 
@@ -1235,6 +1246,119 @@ equations, 1,017 firm (1,016), 1,243 uncertain items (1,244). `tools/t.sh tl3 sa
 the same reading there would need the same numbers at its own place, where thin metal E and the strap lie over
 the box. Not done here; proposed in the handoff.
 
+### Latch C's two ties, read at their own places (run 15; firm)
+
+Pieces `cu` (the upper unit's tie, `tl1_ua`'s mirrored) and `cl` (the lower unit's, `tl1_ub`'s mirrored). Latch C is
+the mirror image of latches A and B (x' = 7700 - x, y + 1302 from latch A), whose ties run 13 read in the open. Here
+the thin metal x 3948-3962 lies over the west part of each box and the rail's west edge is at x ~3992-3998, so each
+shot shows a part: both metal shots the strip x 3964-3990 between the two metals (open), the clean shot what lies
+within about 10 px of the thin metal (to x ~3972; beyond it the gap is dark there), the stripped shots of both chips
+everything, with the thin metal's ghost and a dark line along its east edge. Read from numbers, as runs 13 and 14:
+`tools/px.py`, run 13's `r13_mat.py` (3x3 means) and `cache/scratch/tl3/r15_raw.py LAYER CH X0 X1 XS Y0 Y1 YS` (raw
+pixels of one channel, also of chip 1's other stripped shot `acid1`). Colours are R/G/B; four in a row are chip-2
+metal, chip-1 metal, chip-2 stripped, clean. Views: `r14_cu7.png`, `r14_cl7.png` (7x, four shots), overlays
+`r15_ov_cu.png`, `r15_ov_cl.png` (8x, chip-2 metal and clean shot).
+
+**`cl`: the lower tie** (`r13_mat.py metal|metal1|acid|acid1b r 3940 3996 2 4776 4830 2`; `r15_raw.py acid1|acid1b g
+3940 3990 2 4784 4826 2`; `px.py col 3974 4778 4802 2 metal,metal1,acid,acid1b --r 1`). It is `tub` mirrored, feature
+for feature:
+
+- **The bar** of the plate, y 4761-4786, is orange in the open east of the thin metal, to x ~3982 ((3974,4780)
+  150/105/41, 171/90/47).
+- **The poly comes down from the bar through one band** y 4787-4797 onto the centre. Down x 3974 the band agrees value
+  for value with latch A's firm one down x 3726 (`px.py col 3726 3478 3500 2 metal,metal1,acid --r 1`), red/green in
+  chip 2's metal shot: 132/93, 95/63, 62/35, 54/27, 48/23, 36/22, 52/47, 102/94 here; 134/107, 100/80, 64/44, 51/27,
+  45/17, 39/13, 57/37, 106/87 there; in chip 1's: 131/87, 76/61, 53/55, 50/57, 43/40, 52/31, 82/48 here; 102/83, 57/64,
+  47/40, 54/42, 38/41, 38/26, 58/28 there. A shoulder on the bar's side, the deepest line next to the centre, no bright
+  cell.
+- **The centre is in the open in both metal shots**: x 3969-3981, y 4798-4810, (3974,4804) 178/141/79 and 152/136/67 (a
+  tie-box centre: run 13's table has 163-169/129-137/73-75 and 143-148/124-128/63-69). The two stripped shots do not
+  show its colour: chip 2's has a brown cast over the strip beside the rail (115/60/45 there; the field east of the
+  upper box reads 93/82/53 in it), and the clean shot is dark outside the thin metal's margin (114/121/98; bright,
+  173, only at x 3968-3972).
+- **West, the box is open to the node's column** (under the thin metal: stripped shots only). From the centre
+  westwards along y 4800-4806: one line x 3963-3967; a bright floor x 3956-3962 (clean green 161-173, chip-2 stripped
+  red 171-181, chip 1's other stripped shot green 156-166); a shallow dip x 3952-3954 on the rows y 4796-4816 only
+  (clean 122-130 against 160-185; chip-2 stripped 126 against 180; `acid1` 104-121 against 160-174), the window's
+  edge; the node's column x 3943-3951. **The line**: in the clean shot a saddle, green 109-112 at x 3964-3966 between
+  161-173 and 173 (0.65, 5 px). In the two shots with fringes it is merged with a dark line that runs along the thin
+  metal's east edge everywhere, over the plain strip too (chip-2 stripped, rows y 4826-4830: minimum 57-62 at x 3970;
+  `acid1`, row y 4826: 49 at x 3972), so those two shots (51-58 over 7 px; 30-51 over 10 px) do not add to it. What
+  all three stripped shots agree on is the floor's east edge, x ~3962.5, and both metal shots give the centre's west
+  edge, x 3968-3969: 6 px between them, one outline's width, no room for field and a second edge. This is `tub`'s
+  east side mirrored (a line, a shoulder, the strip), with the floor fully bright because it lies under the metal's
+  margin.
+- **East**: the outline x 3982-3986 (46-61 / 50-58), then the rail's edge. Under the rail's edge the clean shot is
+  pink, field ((3994,4814) 187/130/112, (3998,4814) 190/110/118; poly under the same rail, the third gate's band
+  (4020,4886), is 249/184/130): nothing goes east.
+- **South**: one band y 4811-4820, orange-dark (down x 3974 in chip 2: 110, 82, 85, 84, 71, 85; (3974,4815) 86/47/30),
+  then field from y 4822 ((3976,4826) 169/145/86, 143/123/77).
+- **The tab's south-east corner** (the mirror of the corner review round 15 found at latch A): orange south-east of
+  the centre, x 3972-3981 in chip 2 and to x ~3985 in chip 1 (red minus green 35-50 at x 3976-3984, y 4808-4814:
+  `r13_mat.py metal1 rg 3962 3998 2 4804 4828 2`); x 3982-3988 is plainer in chip 2 (118/97/64). Drawn to x 3986. It
+  joins nothing: field south, the rail's field east.
+- Drawn: `P 3967,4775:3983,4811`, `P 3976,4806:3986,4819`, `D 3952,4798:3982,4811`, `B 3963,4788:3990,4823`, in place of
+  `?P 3965,4782:3983,4822`, `?D 3954,4798:3983,4822`, `?B 3963,4794:3987,4824`.
+
+**`cu`: the upper tie** (`r13_mat.py metal|metal1|acid|acid1b r 3938 3992 2 4654 4720 2`; `r15_raw.py metal r|g 3952
+3982 2 4680 4714 1`; `r15_raw.py acid g 3950 3980 1 4680 4714 1`; `r15_raw.py acid1 g 3950 3980 2 4676 4716 2`;
+`r15_raw.py acid1b g 3950 3980 2 4676 4716 1`; `px.py col 3960 4676 4716 2 metal,metal1,acid,acid1b`, the same down
+x 3970). It is `tua` mirrored. The thin metal's east edge (x 3962) runs through the box, so no shot shows it whole.
+
+- **The bar** of the plate, y 4657-4672, ends at x ~3975 (clean shot; in chip 2's metal shot a bump x 3969-3975 in
+  the open, (3972,4665) 148/121/64).
+- **The poly comes down through one band** y 4672-4681: clean shot down x 3964, 120, 99, 93, 92, 121 between the bar
+  (213) and the centre (187); chip 2's metal shot in the open strip down x 3970, 86/67, 54/35, 38/20, 29/11, 27/14,
+  39/32, 63/60 (`tua`'s open band has a minimum of 36-37). No bright cell.
+- **The centre**: clean shot x 3960-3973, y 4682-4695 (157-197); `acid1` x 3959-3967 (172). In chip 2's metal shot
+  the thin metal has a bright floor under it, x 3956-3962, y 4683-4695 (to 217), and the part in the open, x 3968-3972,
+  is dim (90-100; (3970,4689) 93/84/48). Chip 2's stripped shot shows it bright only at x 3958-3965, y 4682-4689
+  (green 166) and dim (60-70) at x 3968-3973, y 4684-4693.
+- **West**: the outline x 3952-3958, a cell of field x 3943-3950 ((3946,4687) stripped 144/147/78, clean 177/145/114),
+  the plate's outline: `tua`'s field cell, mirrored. **East**: the outline x 3975-3981, then open field x 3982-3990
+  ((3986,4688) 151/147/78, 125/114/59), then the rail; under its edge field ((3994,4688) clean 179/130/109). Nothing
+  leaves either side.
+- **South, under the centre**: the window's uncovered part y 4701-4707, as wide as the box (clean 174; chip-2
+  stripped green 146-149 at x 3956-3962; chip-2 metal 203-215 under the thin metal, 108-126 in the open), a shallow
+  dip y 4708-4710 **over the box's width only**, x 3952-3978 (chip-2 stripped 95-99, where the same row west of
+  x 3950 reads 129-145: the strip), and the node's strip from y 4711: `tua`'s lower cell, dip and node, in all four
+  shots. The window lies partly in the strip.
+- **The line between the centre and that part, y ~4696-4700, is where the shots differ.**
+  - Chip 1, three shots, a saddle: clean shot down x 3964 (raw green) 172, 139, 113, 109, 118, 147, 174 (0.64 of the
+    centre, about 5 px); `acid1` down x 3962: 172, 120, 97, 93, 123, 158, 174 (0.54); chip-1 metal down x 3970: 91, 74,
+    57, 66, 93, 101. Beside the box the strip's own edge reads 38-48, 27-31 and 34-36 in the same three.
+  - Chip 2's metal shot, one line of about 6 px: under the thin metal (x 3958-3960, raw red) 203-217 down to y 4693,
+    142-157 at y 4695, 65-67 at y 4698, 131-168 at y 4702, 203 at y 4704; in the open (x 3970) 97, 90, 79, 62, 52, 41
+    (y 4698), 39, 49, 66, 84, 95, 109. The strip's plain edge under the rail (x 3986) is 131, 88, 48, 43, 74, 115 on the
+    same rows: 7 px. So the line under the centre is as wide as one edge and, in the open, about as deep.
+  - **Chip 2's stripped shot, a dark bar of 9-12 px**: down x 3960 (raw green) 147 (y 4687), 124, 103, 71, 42, 24, 18,
+    17, 17, 22, 23, 21, 21, 26 (y 4700), 33, 60, 94, 129, 146; down x 3970, in the dim part, 67 (y 4688), 63, 59, 51,
+    47, 41, 33, 34, 30, 27, 26, 25 (y 4700), 29, 41, 52, 62. One edge in that shot (the strip's, at x 3946) is 6.7 px
+    at half depth, so the bar is 2.5 to 5 px wider than one line, and as dark as the strip's edge beside the box. The
+    shot's centre ends at y ~4690 under the ghost, where the same die's metal shot has the floor bright to y 4695.
+  - **The same shot shows the 4 px half-depth bar at the cell's other copies**: `tl1`'s master under thin metal W
+    (`r13_mat.py acid r 2672 2716 2 4498 4544 2`: 91-93 between 194 and 201, with 22-37 beside the box), and latches A
+    and B in the open (74-78, run 13). So the wide bar is at this copy only, in this shot only.
+  - Read as: the box is open south to the node, as `tua`'s. Chip 1 shows it in three shots; chip 2's metal shot shows
+    one line of an edge's width between the floor and the window's uncovered part; the window's part in the strip
+    and its box-wide dip are in all four. **Not explained: the extra 2.5-5 px of dark in chip 2's stripped shot.** It
+    is less than two edges with field between would need (15 px: run 13), and it is the width of the one dark band of
+    run 14 that holds 5 px of field between a poly's end and a diffusion's edge (11 px). So from that one shot a
+    strip of field of under about 5 px between the centre and the strip cannot be excluded (Ambiguity 7); the other
+    three shots have no room for one.
+- Drawn: `P 3959,4660:3975,4695`, `D 3959,4680:3975,4712`, `B 3954,4673:3979,4709`, in place of `?P 3953,4669:3973,4690`,
+  `?D 3951,4678:3973,4704`, `?B 3949,4673:3977,4694`.
+
+Not seen at either box, as at every tie box of these columns: poly through the entry band (10 px of dark). The thin
+metal's two stretches over these boxes stay uncertain (`?M 3955,4668 y4691`, `?M 3955,4778 y4810`: Ambiguity 11,
+AMB-032).
+
+**After it** (`tools/unsure.py --equations 'tl3_e(4537|4720|4852|4675)$'`): `tl3_e4720` = NOT(`rst_ck` AND `tl3_e4635`
+OR `tl3_e4852`) and `tl3_e4852` = NOT(`rcs_x1` OR `rst_ck` AND `tl3_e4537` OR `tl3_e4720`) FIRM (each had no equation
+without the uncertain items); `tl3_e4537` FIRM as before. 1,464 equations, 1,019 firm (1,017), 1,237 uncertain items
+(1,243). `tools/t.sh tl3 sameconn.py d5971f5c` and `.venv/bin/python tools/sameconn.py d5971f5c`: connections
+identical. Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -1342,6 +1466,13 @@ the box. Not done here; proposed in the handoff.
 7. Latch C's two load-plate ties are the `?` items of `tl1`'s cells, mirrored: (3949-3977,
    4673-4694) under the thin metal x 3948-3962 (dark for 28 px over it, y 4676-4700, clean shot
    mostly tan: a pass-over by trap 22) and (3963-3987, 4794-4824), east of that metal. AMB-026.
+   **Read at their own places in run 15 and drawn firm** (Logic, "Latch C's two ties"). Left of
+   it: at the upper tie chip 2's stripped shot shows a dark bar of 9-12 px between the centre and
+   the window's uncovered part (y 4691-4701), where chip 2's metal shot shows one line of 6 px
+   and chip 1's three shots a saddle; the same shot shows the 4 px half-depth bar at the cell's
+   other copies (latch A, latch B, `tl1`'s master under thin metal W). Not explained. What would
+   settle it: nothing more in these photos; a field strip of under about 5 px there cannot be
+   excluded from that one shot.
 8. The stub on the upper node's box (4083-4126, 4711-4731) was read as a stub from one 3x view
    in three shots (`lc_bf1.png`: rounded end at x ~4125, field east of it to track A).
 
@@ -2091,25 +2222,17 @@ Round 16: no findings.
 
 ## Not done
 
-- **After run 14** the uncertain items left in `trace/tl3.txt`, each to be read at its own place (the pair's
-  join is done, run 14; the west column's ties, run 13):
-  latch C's two ties ((3949-3977, 4673-4694), (3963-3987, 4794-4824): the mirrored copy, under the thin metal
-  x 3948-3962); the ties of the east column's units under the rail ((3912-3944, 3032-3058) E1, (3942-3976,
+- **After run 15** the uncertain items left in `trace/tl3.txt`, each to be read at its own place (latch C's two
+  ties are done, run 15; the pair's join, run 14; the west column's ties, run 13):
+  the ties of the east column's units under the rail ((3912-3944, 3032-3058) E1, (3942-3976,
   3500-3532), (3936-3966, 3656-3686), (3944-3972, 3784-3814) `rcs_mn3852`'s load, (3950-3972, 4456-4488),
-  (3912-3944, 5244-5276)); the `?D 4070,4408:4102,4428`.
+  (3912-3944, 5244-5276)); the `?D 4070,4408:4102,4428`. The thin metal x 3948-3962 lies over or beside each of
+  these too: expect what run 15 met (the clean shot good to x ~3972; a dark line along the metal's east edge in
+  both shots with fringes; a brown cast beside the rail in chip 2's stripped shot).
 - A grey-khaki patch under the west rail at x 3668-3684, y 4098-4112 (review round 16: bounded by edge lines,
   separate from the vertical poly's cap; not classed; the rail's VSS box `D 3662,4113:3690,4153` begins below it).
-- **Latch C's upper tie, begun in run 14 and not finished** (nothing drawn; numbers in
-  `cache/scratch/tl3/survey.md`, "Run 14: latch C's upper tie"; views `r14_cu7.png`, `r14_cl7.png`). It is `tua`
-  mirrored (x' = 7700 - x, y + 1302 from latch A's: a first draft `P 3959,4660:3974,4694`, `D 3958,4683:3974,4712`,
-  `B 3953,4673:3978,4709`), and the thin metal's east edge runs through the box, so no shot shows it whole. The
-  clean shot has the bar (y 4657-4670), the band (y 4671-4679), a centre x 3960-3972, y 4681-4694 and under it a
-  saddle (134-146 against 28-63 beside the box): open to the strip, as `tl1`'s under W. Chip 1's metal shot has a
-  saddle too (50-57 against 33-36). **Chip 2's stripped shot has a uniform dark line y 4694-4700 (29-43) from
-  x 3944 to x 3984, as heavy under the centre as beside it**, and shows the centre bright only under the metal's
-  ghost (x 3957-3965); the clean shot's centre ends at x 3972, where the metal's protected margin ends, so its
-  east edge may be the margin's. The two chips disagree on the south side; not decided. The lower tie (`tub`
-  mirrored, (3963-3987, 4794-4824)) was not looked at.
+- (Done, run 15: latch C's two ties. Left of the upper one: the dark bar of 9-12 px in chip 2's stripped shot,
+  not explained: Ambiguity 7.)
 - (Done, run 12: the rows above y 2890.) (Done by `tl4` runs 11-12: the driver of the net with five loads is the clock buffer; the net is `ck_out`.)
 - (Done, run 11: south of the foot, y 5660-6350.) Left from it, all outside the strip: the poly
   that leaves `ur`'s pad (3968,6410) east along y 6402-6422 (seen to x 4256: `urch`'s region),
