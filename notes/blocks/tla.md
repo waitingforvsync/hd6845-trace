@@ -107,6 +107,14 @@ and a second thin metal lead to a pad whose poly lands on the carry blob of the 
 is `c4l3_co`, with no uncertain item, so the selector is `tla_w3417` = NOT((`rcs_thin_e` AND `c4l3_co`) OR (NOT
 `rcs_thin_e` AND `amr_eq_r3`))**. See "Run 13" at the end.
 
+**Run 14 (2026-11-29): the outlines "seen in passing" in runs 4-8 are measured, and the supply metal at the foot of
+the cluster's rails is drawn.** Of the outlines, three are changed (thin metal E is 14 wide, not 20; the arm of
+`rcs_b1`'s plate ends 5 px higher; node N of the AND-OR-INVERT is an L, its west part under R3 beginning 18 px lower)
+and four are as drawn (what the earlier runs noted was the interior between the edge lines, or a thin metal's
+protected margin). The supply metal of the strip y 6350-6560, which no file drew: R1 and the ground rail x 3284 run
+through to the left array's rails, R1 links east to the array's ground rail x 3021, and **rail R2 (VCC) ends at
+y 6461 and is fed by a link from the array's VCC rail x 3110**. No connection changed. See "Run 14" at the end.
+
 ```
 rc_stepreq_n = NOR(in1, in2, in3)        the row counter's step request (active low)   (2975,5035)
 in2        = NOR(w2, e4)                 west column                                   (2571,5197)
@@ -519,15 +527,15 @@ for `e4`, and it would arrive up the left bus field, which is where `e4` comes f
 
 ## Not done
 
-The list as it stands after run 13 (2026-11-28) is "Not done after run 13" at the end of this file. In short: nothing
-of this file's own is left but the uncertain stretches of thin metal W (not decidable from these photos) and a few
-outlines seen in passing; `ur` has three items from run 13. What this list held until then is answered:
+The list as it stands after run 14 (2026-11-29) is "Not done after run 14" at the end of this file. In short: nothing
+of this file's own is left but the uncertain stretches of thin metals W and E (not decidable from these photos); `ur`
+has three items from run 13. What this list held until then is answered:
 `rcs_iso2958`'s top end and its connection (run 5: the cap is an overhang, the feed is the foot, AMB-022); `rcs_c1`'s
 poly west of x 2330 (`tl1` draws it on; port); the inputs' sources (found by `tl1`, `tl2`, `tl3`, `busl`:
 `notes/operation.md`); the west column y 3590-4940 (`tl1`'s units; thin W over them in run 10); the three boxes (run
 12); the far ends of `tla_w3417`, `amr_eq_r3` and thin E (`tl4`, `amrw`, `tl2`: ports); `tla_w3376`'s far end and thin
 W's (run 13); `tla_w3505`'s load tie (run 8, firm); y 3700-4590 on the east side (`tl2`'s units); the bus pieces (run
-11: every piece of lines A-G is drawn, F by `tl2`).
+11: every piece of lines A-G is drawn, F by `tl2`); the outlines seen in passing and how R2 is fed (run 14).
 
 ## Review
 
@@ -3191,3 +3199,136 @@ A's ring, `px.py row 6367 2838 2906 4`). `ur` has no ports file, so `sl_l3` and 
 - Geometry only, seen in passing in runs 5-8 and not drawn: as listed under "Not done after run 12".
 - How rail R2 (VCC) is fed: its foot is at y ~6465, where a horizontal metal links it to `ur`'s VCC rail x 3110
   (seen in this run; not drawn).
+
+## Run 14 (2026-11-29): the outlines seen in passing, and the supply metal at the rails' foot
+
+Tom Seddon's session, on Claude Fable 5.2, from 2026-11-29 00:55 +0000. The last piece of this claim, in two parts:
+`ol`, the outlines that runs 4-8 noted "in passing" and did not draw (this file's Not done list after run 12), and
+`r2f`, the supply metal of the strip between the top-left logic and the left array (x 2600-3310, y 6350-6560), which
+run 13 saw and no file drew ("how rail R2 is fed"). No transistor, no contact, no new name. Scratch:
+`cache/scratch/tla/survey.md` ("RUN 14"), `draft-ol.txt`, `draft-r2f.txt`; scratch tools `medge.py h|v` (the runs of
+a cut where the median red along a wide metal is over a threshold, per chip: the grain of a wide metal drops out),
+`tab.py X` (the five standard tabs side by side down one column), `mat.py` (as before). Images: `r2f_s1.png` (1.4x,
+metal and clean shot, the traces of `tla`, `tl1`, `tl2`, `ur` outlined, x 2440-3340, y 6320-6620), `r2f_v2.png` (2.5x,
+both metal shots and the clean shot, x 2580-3080, y 6440-6625), `r2f_v3.png`, `r2f_v4.png` (2.5x, metal and clean
+shot, the rails' feet west and east); overlays `r2f_o1.png` (1.65x, both metal shots), `ol_nodeN.png` (4x),
+`ol_arm.png` (5x).
+
+**Result. No connection changed** (`tools/t.sh tla sameconn.py 5676809f` and `.venv/bin/python tools/sameconn.py
+5676809f`: both `connections identical`). Twenty-five items changed in their outline (the twenty-one of thin metal E,
+one poly, three diffusions, one of them new), seven metal items added (all supply). Full extraction 2,543 nets, 4,931
+transistors, 0 errors, 0 warnings, as before; 1,257 uncertain items, 119 nets joined only through uncertain items,
+1,004 of 1,464 equations firm: all as before. The master list's note from `busl` run 17 (the diagonal of `rcs_e4`
+south of its pad (6730,8580) "16 px west of its metal") is already answered in this file: the line is
+`M 6732,8566 6732,8671 6559,8844 ...`, on x + y = 15403, where `busl` measured the metal.
+
+### Piece `ol`: three outlines changed
+
+- **Thin metal E is 14 wide** (drawn 20; `tl2` draws its south part 14). `medge.py h Y 2894 2936 2 170` at twenty
+  heights from y 3020 to y 5380: bright x 2907/9 to x 2919/21 in both metal shots at seventeen (9-14 px), nothing at
+  three (y 3800, 4400, 5380: over what lies beneath). The horizontal leg is bright y 2984-2993 (`medge.py v 2830 /
+  2880 2966 3006 2 170`). All twenty-one items of E (`M` and `?M`, x 2914, and the leg y 2986) are `w=14` now; the leg
+  still overlaps the piece from the north (`M 2696,2754 y2986 x2750 w=16`).
+- **The arm of `rcs_b1`'s plate ends at y 3548** (drawn 3553; run 5 saw "y ~3531-3547"). `tools/t.sh tla px.py col
+  2900 3518 3564 2 metal,metal1,acid,acid1b`, in the 10 px between the plate and E: an edge line y 3526-3529, poly
+  y 3532-3546 (chip 2 100-118/75-88/35-43; the clean shot salmon, 204-230 red), then one broad dark band y 3548-3562,
+  which is the arm's bottom edge and the top edge of the load's strip below (`D 2836,3562:2905,3590`) with 12 px of
+  field between. `P 2888,3530:2930,3548`: the height of the foot east of the box (`P 2942,3531:2968,3547`).
+- **Node N of the AND-OR-INVERT is an L** (one rectangle `2950,4182:3072,4230` before). `mat.py acid1b r / rg`,
+  `metal r`, `metal1 r 2942 2982 3 4172 4236 4`; `px.py col 3020 / 3058 4170 4200 2 acid1b,metal,metal1`.
+  West of the stack, under R3 (x 2950-2969): the clean shot is pink field at x 2951-2963, y 4172-4192 (red 164-210,
+  red over green by 40-83; run 5 had seen it at x 2954-2958), a dark line crosses x 2942-2966 at y 4196-4200 (both
+  metal shots: y 4200-4204, from x 2942 to x ~2966 and not east of x 2969), and below it the clean shot is tan (red
+  175-205, red over green by 1-36) down to g3's edge. So the west part begins at y ~4200, and an 18 x 19 px corner of
+  field was drawn as diffusion. East of the stack (x 3058) the top edge is a line y 4184-4190 in both metal shots and
+  the clean shot (drawn 4182). In the gap at x 3020, inside the stack, the only line is g2's bottom edge
+  (y 4178-4182): the stack runs through into the node. Drawn `D 2969,4187:3072,4230` and `D 2950,4200:2975,4230`, the
+  stack `D 2971,4088:3040,4192`. Gate g2's band (y 4157-4178) and g3's (y 4230-4250) cross the same diffusions as
+  before; no transistor's size changed.
+
+### Piece `ol`: four outlines as drawn
+
+- **The standard tabs** (five: `P 2890,YT:2926,YT+22` at YT = 3158, 3331, 4631, 4806, 5240; run 6: "lie at about YT+5
+  to YT+20"). `tab.py 2901` (the column between plate and E, all five side by side, both metal shots, both stripped
+  shots): the dark edge lines are centred at YT+0..2 and YT+22..24 at every one, with the poly between at YT+6..18
+  (chip 2 red 74-104, blue 18-30). Run 6's figures were the interior between the lines. As drawn within 2 px.
+- **The inverter's strip under its plate** (`D 2720,3200:2785,3228`; run 8: "y 3203-3226"). `mat.py acid1b r / metal r
+  / metal1 r 2730 2780 10 3190 3238 2`: edge-line centres y 3200-3202 and y 3229-3231 in all three shots at
+  x 2730-2770. The interior again. As drawn within 2 px.
+- **`rcs_u3425`'s column under E** (`D 2900,3420:2940,3500`; run 7: "its tan is x 2899-2929"). `px.py row 3440 / 3452
+  / 3473 / 3490 2886 2956 3 metal,metal1,acid,acid1b`: in both metal shots E is bright x 2907-2921, its edge line at
+  x 2925, then a plain strip x 2928-2935 (chip 2 91-149, chip 1 104-143) and a second edge line at x 2937-2940
+  (y 3452; x 2943 and on at y 3440). The column's east edge is that second line, x ~2939, as drawn; the clean shot's
+  tan ends at x 2929 because that is the edge of E's protected margin (trap 28). Its west edge lies inside E's west
+  edge line (x 2895-2904) and is not separable from it. As drawn.
+- **The top unit's strip under W** (11 or 17 px tall): run 8's Ambiguity 4, read the same by review round 10; not
+  decidable as an edge. Unchanged. And gate `in2`'s turn east of the rail ("a curved band", run 4) was drawn in
+  run 12.
+
+### Piece `r2f`: the supply metal of the strip y 6350-6560
+
+`tl1` draws R1 (`M 2625,5320 y6350 w=50`, VSS) and R2 (`M 2806,5320 y6350 w=52`, VCC) to its strip's edge, `tl2` the
+ground rail from R3's foot (`M 3160,6265 x3281 y6350 w=52`); `ur` draws its rails from y 6560 (`M 2634,6560`,
+`M 3021,6560`, `M 3274,6560` VSS; `M 3110,6560` VCC). Between lies 210 px that no file drew. `.venv/bin/python
+tools/busl_mdrawn.py h Y 2440 3340` at nine heights from y 6360 to y 6558: every run of metal that no file draws
+belongs to one of the four metals below (from y 6575 on everything is `ur`'s).
+
+| Metal | Where | Read from |
+|---|---|---|
+| R1 (VSS) on south | x 2609-2654, y 6350-6560 and on | `medge.py v 2630 6330 6610 5 160`: chip 1 bright without a break (chip 2 dips for 14 and 13 px at y 6389, y 6500: pits on the metal, `r2f_v2.png`); `medge.py h` at y 6340-6580: x 2609/10-2652/54 at every height |
+| the VSS link | from R1 east along y 6505-6547 to x 3046, south at x 3002-3046 into `ur`'s rail x 3021 | `medge.py v 2665`: both chips y 6503-6546; `h 6530 / 6545`: chip 2 x 2760-3045, chip 1 x 2779-3046, and x 2610-2682 from R1; between x 2684 and x 2760 the metal is dim over `ur`'s two poly columns (x 2691-2709, the slave clock's, and x 2725-2745): `tl5_tracks.py h 6525 2640 3045 --half 6` has no metal in both chips only for 9-14 px at each column's two edge lines; `medge.py v 3020`: both chips y 6515-6578 |
+| R2 (VCC), its foot, and the VCC link | R2 x 2784-2828 down to y 6461; the link east along y 6411-6461 to x 3133; south at x 3089-3133 into `ur`'s rail x 3110 | `medge.py v 2806`: both chips bright to y 6395, y 6408-6419, 6429-6439, 6449-6454, then nothing to the VSS link at y 6514 (dark 9-12 px at the edges of the two rows beneath: `tl5_tracks.py v 2806 6340 6470 --half 6`); `px.py col 2950 6396 6470 3 metal,metal1,acid1b`: metal bright y 6417-6420, 6429-6438, 6450-6459, open green field in the clean shot from y 6462; `medge.py v 3110`: chip 1 y 6427-6439, 6449-6461, 6471-6481, 6499-6504, 6518-6578 (dark 9, 17, 13 px at the edges of `ur`'s rows y 6447-6465 and y 6490-6510; neither chip without metal for more than 12 px: `tl5_tracks.py v 3111 6405 6570 --half 6`) |
+| the VSS rail x 3284 | x 3262-3306, y 6350-6560 and on | `medge.py v 3283`: chip 1 y 6343-6395 and on in pieces to y 6578, the dark gaps 9-14 px at the three rows' edges; `h 6355 / 6375 / 6535 / 6550`: x 3262-3306 |
+
+- **So R2 does not run on south: it is fed from the left array.** Its metal ends at y ~6461, turns east as a link
+  50 px wide over the rows y 6403-6421 (`sl_l3`, run 13) and y 6447-6465 (`ur`'s slave clock row), and at x 3089-3133
+  runs south into `ur`'s VCC rail x 3110. `ur`'s own VCC metal at x 2802 begins at y 6719 and is a separate metal
+  (nothing at x 2806 between y 6461 and the VSS link, and nothing below the link to y 6610). `tl1` and `ur` name the
+  two ends `vcc` independently, and the link agrees with both.
+- **R1 has a second way to ground**: besides running on south as `ur`'s rail x 2634 it links east to `ur`'s VSS rail
+  x 3021, which begins at that link.
+- **No contact on any of the four** in the strip: under them the clean shot is field (pink, with greenish drifts 20-150
+  px across and no outline: `r2f_v2.png`, `r2f_v3.png`, `r2f_v4.png`) and the poly rows and columns that cross
+  (salmon without a hole); no ring or pad in either metal shot. Gaps to each other: R2's foot to the VSS link 40 px;
+  the VCC link's south edge to the VSS link's north edge 44 px; the VSS link's turn (x 3046) to the VCC vertical
+  (x 3089) 43 px.
+
+Drawn: seven `M` items (`M 2631,6340 y6570 w=44`; `M 2631,6526 x3024 w=42`, `M 3024,6505 y6570 w=44`;
+`M 2806,6340 y6461 w=44`, `M 2784,6436 x3133 w=50`, `M 3111,6411 y6570 w=44`; `M 3284,6340 y6570 w=44`), labelled
+`vss` / `vcc`, each overlapping the neighbour's rail by 10 px at either end.
+
+### Ports of run 14
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `vss` | M | (2609-2653, 6350) | - | R1, from `tl1`'s rail |
+| `vcc` | M | (2784-2828, 6350) | - | R2, from `tl1`'s rail |
+| `vss` | M | (3262-3306, 6350) | - | the ground rail from `tl2`'s piece |
+| `vss` | M | (2609-2653, 6570) | - | R1 on south: `ur`'s `M 2634,6560` |
+| `vss` | M | (3002-3046, 6570) | - | the VSS link's south end: `ur`'s `M 3021,6560` |
+| `vcc` | M | (3089-3133, 6570) | - | the VCC link's south end: `ur`'s `M 3110,6560` |
+| `vss` | M | (3262-3306, 6570) | - | `ur`'s `M 3274,6560` |
+
+`tools/ports.py --prefix tla`: 8 meetings (was 4), 19 ports without a partner. The four new meetings: the three
+supply ports at y 6350 meet `tl1`'s `vss` (2625,6350), `tl1`'s `vcc` (2806,6350) and `tl2`'s `vss` (3281,6350), same
+names, 0 px; and this file's `vcc` (2806,6350) lies 37 px from `tl2`'s `tla_w3376` (2871,6350), names differing: the
+thin metal beside R2, a separate metal (run 13: 18 px of plain ground between). `ur` has no ports file, so the four at
+y 6570 show no partner.
+
+### Ambiguities of run 14
+
+1. The west edge of `rcs_u3425`'s column under E, and the top unit's strip under W (11 or 17 px), are not separable
+   from the thin metals' own edge lines. Geometry; nothing rests on them.
+2. `ur`'s rails x 3021 and x 3274 are drawn 3 px and 10 px west of where these metals measure at y 6565-6575
+   (x 3002-3046, x 3266-3306); they overlap this file's pieces all the same. For `ur` (R44's kind).
+
+### Not done after run 14
+
+- **Nothing of this file's own is left to trace.** Every wire of the file is followed to a drawn net or to a port
+  another file takes up; every re-read item that names the file is worked through (runs 2-12); the outlines noted in
+  passing are measured (this run).
+- Not decidable from these photos: thin W's nineteen `?M` stretches and thin E's ten, and `tl1`'s `?` ties under W
+  (AMB-032, AMB-033); the two edges of Ambiguity 1 above.
+- For `ur` (not this package's): `sl_l3`'s metal from its pad through the 4-bit rows (R44); the chain column's
+  strips; the slave clock's column 14 px east of its drawing; its rails' x at their top ends (Ambiguity 2).
+

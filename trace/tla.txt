@@ -262,27 +262,28 @@ B 2908,5237:2932,5264
 # eight tie boxes and the two gate-row ends of the step gate. The claim there: one metal, no break, no contact (no
 # pad, no widening, no green hole in the clean shot: the box centres are tan); the photos do not show it. Between
 # them the metal is drawn firm. Not dark over rcs_bc3460's tongue and field island (y 3841-3878: 8 px only).
-M 2740,2986 x2914 y3148 w=20
-?M 2914,3146 y3193 w=20               # over rcs_c1's tie box: dark y 3148-3191 (44 px; half-bright centre y 3163-3178)
-M 2914,3191 y3323 w=20
-?M 2914,3321 y3366 w=20               # over rcs_u3288's tie box: dark y 3323-3338 and y 3349-3364
-M 2914,3364 y3475 w=20
-?M 2914,3473 y3565 w=20               # over rcs_u3425's pad tie (dark y 3475-3483, y 3499-3512) and rcs_b1's tie box (y 3522-3563, 42 px)
-M 2914,3563 y4167 w=20                # (over rcs_bc3460's tongue and field island at y 3841-3878: bright)
-?M 2914,4165 y4208 w=20               # over rcs_n4200's tie box: dark y 4167-4178 and y 4189-4206
-M 2914,4206 y4293 w=20
-?M 2914,4291 y4337 w=20               # over the tie box of rcs_bd3330's load (tl2): dark y 4293-4311 at the tool's threshold, and on E's centre line (px.py col 2916 4286 4342 4 metal,metal1: 27-134) to y 4334; chip 2 passes the test at y 4312-4334 only on a 4 px sliver at x 2908-2911 (review round 8; drawn to y 4313 before)
-M 2914,4335 y4625 w=20
-?M 2914,4623 y4669 w=20               # over rcs_cond's tie box: dark y 4625-4640 and y 4653-4667
-M 2914,4667 y4799 w=20
-?M 2914,4797 y4842 w=20               # over rcs_cond_n's tie box: dark y 4799-4811 and y 4827-4840 (full-bright centre between)
-M 2914,4840 y4916 w=20
-?M 2914,4914 y4956 w=20               # over the step gate's top band and the west end of gate in1's row: dark y 4916-4931 and y 4935-4954
-M 2914,4954 y4991 w=20
-?M 2914,4989 y5035 w=20               # over the west end of gate in2's row and the bottom band: dark y 4991-5004 and y 5016-5033
-M 2914,5033 y5233 w=20
-?M 2914,5231 y5275 w=20               # over rcs_in3's tie box: dark y 5233-5245 and y 5259-5273 (chip 1: y 5233-5273)
-M 2914,5273 y5400 w=20
+# Width 14 since run 14 (was drawn 20): bright x 2907/9-2919/21 in both metal shots at 17 of 20 heights (cache/scratch/tla/medge.py h Y 2894 2936 2 170), the horizontal leg y 2984-2993.
+M 2740,2986 x2914 y3148 w=14
+?M 2914,3146 y3193 w=14               # over rcs_c1's tie box: dark y 3148-3191 (44 px; half-bright centre y 3163-3178)
+M 2914,3191 y3323 w=14
+?M 2914,3321 y3366 w=14               # over rcs_u3288's tie box: dark y 3323-3338 and y 3349-3364
+M 2914,3364 y3475 w=14
+?M 2914,3473 y3565 w=14               # over rcs_u3425's pad tie (dark y 3475-3483, y 3499-3512) and rcs_b1's tie box (y 3522-3563, 42 px)
+M 2914,3563 y4167 w=14                # (over rcs_bc3460's tongue and field island at y 3841-3878: bright)
+?M 2914,4165 y4208 w=14               # over rcs_n4200's tie box: dark y 4167-4178 and y 4189-4206
+M 2914,4206 y4293 w=14
+?M 2914,4291 y4337 w=14               # over the tie box of rcs_bd3330's load (tl2): dark y 4293-4311 at the tool's threshold, and on E's centre line (px.py col 2916 4286 4342 4 metal,metal1: 27-134) to y 4334; chip 2 passes the test at y 4312-4334 only on a 4 px sliver at x 2908-2911 (review round 8; drawn to y 4313 before)
+M 2914,4335 y4625 w=14
+?M 2914,4623 y4669 w=14               # over rcs_cond's tie box: dark y 4625-4640 and y 4653-4667
+M 2914,4667 y4799 w=14
+?M 2914,4797 y4842 w=14               # over rcs_cond_n's tie box: dark y 4799-4811 and y 4827-4840 (full-bright centre between)
+M 2914,4840 y4916 w=14
+?M 2914,4914 y4956 w=14               # over the step gate's top band and the west end of gate in1's row: dark y 4916-4931 and y 4935-4954
+M 2914,4954 y4991 w=14
+?M 2914,4989 y5035 w=14               # over the west end of gate in2's row and the bottom band: dark y 4991-5004 and y 5016-5033
+M 2914,5033 y5233 w=14
+?M 2914,5231 y5275 w=14               # over rcs_in3's tie box: dark y 5233-5245 and y 5259-5273 (chip 1: y 5233-5273)
+M 2914,5273 y5400 w=14
 N M 2913,5100 rcs_thin_e              # (label at y 5000 before run 6: that stretch is ?M now)
 N M 2800,2986 rcs_thin_e              # the north piece carries the name too, so that tools/unsure.py lists the join through the ?M pieces
 
@@ -556,7 +557,7 @@ D 2785,3540:2842,3612
 C 2805,3570 s=24x30
 D 2836,3562:2905,3590
 P 2845,3528:2895,3597
-P 2888,3531:2930,3553                 # the arm, into the tie box (to x 2942 before run 5: its stretch through the box's east outline is the ?P below)
+P 2888,3530:2930,3548                 # the arm, into the tie box (to x 2942 before run 5: its stretch through the box's east outline is the ?P below). Bottom edge y 3548 since run 14 (drawn 3553): px.py col 2900 3518 3564 2 all has the edge line at y 3526-3529, poly y 3532-3546, then one broad dark band y 3548-3562 (the arm's bottom edge and the top edge of the strip below)
 B 2903,3527:2938,3558                 # the tie box: east outline x 2931-2938 (px.py row 3540 2876 2932 3 / 2900 2982 3 all); drawn to x 2946 before run 5
 D 2903,3528:2936,3566
 # rcs_u3425's load and the strap: VCC box (contact (2805,3440)), strip under plate A to the
@@ -898,8 +899,13 @@ C 2985,4070 s=26x30
 # are poly and the stretch between them reads as node N does in the same gap and unlike the field island under
 # g3 (px.py col 3016 4080 4272 4 all: chip-2 stripped 105-141 with red over green by 9-46 against green over
 # red; clean shot a dark bar against green 153-166; no vertical line between the two metals' edge lines).
-D 2971,4088:3040,4186
-D 2950,4182:3072,4230                 # node N (from y 4182 since run 5: g2's west part reaches y 4178)
+D 2971,4088:3040,4192
+# node N. An L since run 14 (one rectangle 2950,4182:3072,4230 before): its west part under R3 begins at y ~4200, not at y 4182 (the clean shot is pink field,
+# 164-210 red with red over green by 40-83, at x 2951-2963, y 4172-4192; a dark line y 4196-4200 across x 2942-2966 in the clean shot and y 4200-4204 in both
+# metal shots, absent east of x 2969; tan below it: mat.py acid1b r / rg, metal r, metal1 r 2942 2982 3 4172 4236 4). East of the stack its top edge is the
+# line y 4184-4190 in both metal shots (px.py col 3058 4170 4200 2 acid1b,metal,metal1; drawn 4182). In the gap at x 3020 the only line is g2's bottom edge.
+D 2969,4187:3072,4230                 # node N, east part: the stack comes down into it at x 2971-3040
+D 2950,4200:2975,4230                 # node N, west part under R3 (west edge line x 2951-2954)
 # under g3 the diffusion is two columns with an island of field between them in the gap between
 # R3 and the thin metal (x 2990-3030, y 4222-4265; tl2 run 3, review round 2): the clean shot is
 # green (open field, 110-132/163-174/85-98) down x 3014 from y 4228 to y 4260. Joined again below
@@ -1351,3 +1357,19 @@ N M 2696,3600 rcs_u3288_n
 @alias rcs_u3288_n rcs_thin_w
 @alias sl_l3 rcs_u3288_n            # run 13: thin W ends on the pad of the poly row that is the top of ur's sl_l3 (through W's `?M` stretches only)
 @alias c4l3_co tla_w3376              # run 13: tla_w3376's metal ends on pads whose poly lands on the H1 end blob of ur's top counter row
+
+# ====================================================================
+# ---- run 14, piece r2f: the supply metal of the strip y 6350-6560, between tl1's and tl2's rails (drawn to y 6350) and ur's (drawn from y 6560).
+# Four metals, all over field and over poly rows / columns of other nets without a contact (no pad, no ring, no hole: tools/tl5_tracks.py h / v --half 6 on each
+# centre line has no stretch without metal over 14 px, all at the edges of the rows and columns beneath; the clean shot is pink between them, no outline).
+M 2631,6340 y6570 w=44                # R1 (VSS) on south, x 2609-2654: tl1's M 2625,5320 y6350 to ur's M 2634,6560 (chip 1 bright without a break, y 6330-6610)
+N M 2631,6450 vss
+M 2631,6526 x3024 w=42                # the VSS link: east from R1 along y 6505-6547, over ur's two poly columns (x 2691-2709, x 2725-2745) ...
+M 3024,6505 y6570 w=44                # ... and south at x 3002-3046 into ur's VSS rail (M 3021,6560 w=48)
+N M 2880,6526 vss
+M 2806,6340 y6461 w=44                # R2 (VCC) on south, x 2784-2828: its foot is at y ~6461 (nothing at x 2806 from there to the VSS link, 40 px)
+M 2784,6436 x3133 w=50                # the VCC link: east from R2's foot along y 6411-6461, over the rows y 6403-6421 (sl_l3) and y 6447-6465 (ur's lc_ck_s) ...
+M 3111,6411 y6570 w=44                # ... and south at x 3089-3133, over ur's rows, into ur's VCC rail (M 3110,6560 w=48): this is how R2 is fed
+N M 2950,6436 vcc
+M 3284,6340 y6570 w=44                # the VSS rail x 3262-3306: tl2's M 3160,6265 x3281 y6350 w=52 to ur's M 3274,6560 w=50
+N M 3284,6450 vss
