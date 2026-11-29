@@ -67,6 +67,49 @@ P 4502,4234:4670,4252
 M 4494,4231 y4395
 N P 4600,4243 tl4_w4243
 N P 4745,3928 tl4_w3928
+# The ties of the latch's two loads, read at this copy's place (run 14, 2026-11-29; pieces la, lb; AMB-026). The
+# cells tl1_ua and tl1_ub keep their uncertain tie items (trace/tl1.txt says why); as tl1 does at its three places,
+# each tie is drawn here a second time, firm, outside the cells, on the cell's uncertain items and joining the same
+# two nets. Nothing lies over either box here (open ground between RA and the thin metal x 4860-4875; tl1's lie
+# under its thin metal W), so they are read in both metal shots and chip 2's stripped shot; chip 1's clean shot is
+# inverted inside the boxes in the open (trap 28) and is not used. Three numbers a / b / c are red in chip 2's
+# metal shot / chip 1's metal shot / chip 2's stripped shot.
+# la, the three-input gate's load (tl4_w4113): the plate's top bar (orange, y 4056-4064, x 4810-4848); 10 px of
+# dark (y 4066-4076); a plain centre x 4810-4822, y 4078-4088 (155-169/130-136/72-85 in chip 2, red near green in
+# chip 1); then two lines 10 px apart, y 4090-4092 (71 / 75 / 55) and y 4100-4102 (80-92 / 59-70 / 77-88), with a
+# band between them (113-122 / 86-104 / 110-157), and the node's strip from y 4104. The two lines and the band are
+# the box's own ring, which goes round it on the west, south and east (review round 15, at 7x; at lb the same ring
+# faces field on the south), so the ring shows no entry by itself. What shows the entry from the south: the
+# node's top edge is at y 4091-4093 on both flanks of the box (down x 4794 and x 4838 the edge line bottoms at
+# y 4092, 40-42, and the strip is plain from y 4098), so the lower line, which exists only under the box
+# (x 4804-4828), lies 10 px inside the strip; and that top edge line, heavy west and east of the box (27-37 /
+# 31-33 / 28-32 at x 4798-4802; 31-44 / 27-31 / 45 at x 4830-4832), has faded under it (66-73 / 78-84 / 54-56).
+# The lines are not lighter than the box's sides that face field (west 51-64, east 55-68 in chip 2), which by
+# itself shows nothing. tl1's master reads the same in chip 2's stripped shot, feature for feature
+# 434 px south, and tan across both lines in chip 1's clean shot, protected there by thin metal W. Field west of
+# the box and in the pocket east of it (146/156/73).
+P 4809,4054:4824,4085                 # la: the bar's west end down into the box
+D 4810,4076:4826,4098                 # la: the tail, from the node's strip up into the box
+B 4806,4066:4828,4088
+# lb, the lower gate's load (tl4_w4243): the bar (orange, y 4162-4176, from x 4802); 10 px of dark (y 4180-4190);
+# a centre x 4800-4816, y 4192-4202 (peak 187 / 152 / 180); a dim band y 4204-4212 and field from y 4214; plain
+# field west of a weak outline x 4796-4798. East, on the row y 4198: a line x 4820-4822 (47-55 / 31-34 / 62-67), a
+# sliver x 4824-4826 (58-60 / 41-62 / 94-119, reddish in the stripped shot), and the node's strip from x 4830,
+# 12 px from the centre's edge. That is, number for number, the side through which the diffusion enters at two
+# firm node boxes of this column in the open: the top NOR's (row y 3116: line x 4698-4700 45-51 / 28-30 / 61-77,
+# sliver 64-65 / 37-59 / 107-119, strip from x 4708) and the inverter's (row y 3812: 45-46 / 32 / 55-61, sliver
+# 58-63 / 40-91 / 87-110, arm from x 4704). An entry side is not lighter than a side that faces field. The line
+# and the sliver are the box's own ring, which also runs along its south side, where it faces field (review
+# round 15), so they show no entry by themselves; what shows it is where the node's diffusion lies. South of the
+# box its west edge is at x 4812-4818 (row y 4208: edge line 33-49, diffusion from x 4820), in line with the
+# ring's inner line, so beside the box the 10 px between the centre's edge and the strip seen from x 4830 lie
+# inside the node's diffusion, as at the controls. tl1's master is tan from the box's interior to the strip in
+# chip 1's clean shot under W (saddle 128-130 where an outline reads 44-49).
+P 4800,4166:4814,4202                 # lb: the bar's west part on south into the box
+D 4804,4192:4828,4203                 # lb: the node's strip widened west into the box
+B 4797,4184:4822,4205
+# Not seen at either: poly through the 10 px of dark between bar and centre (as at every buried contact); at lb an
+# opening in the east line (it is as heavy as the controls' entry lines) and the sliver's own colour (4-6 px wide).
 
 # ---- the top unit, y 3038-3222: tl1's NOR (2540-2842 x 3558-3742) moved by 2125,-520
 # (findcell, clean shot, score 0.77); body below, rows read here
