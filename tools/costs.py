@@ -15,7 +15,10 @@ such as trace/PREFIX_x.txt), notes/blocks/PREFIX.md, floorplan.d/PREFIX.txt, por
 hours of it; a response followed by a commit that touches no package, or by none, counts as
 "coordination". A commit touching several packages splits the cost evenly. This is rough.
 A subagent that is not a reviewer and neither ran tools/t.sh nor edited a trace file (a side
-task: a tool fix, an investigation) always counts as coordination. So does a response listed in
+task: a tool fix, an investigation) always counts as coordination, and so does a main session
+that never did either and shipped with HD_COORD=1 (the coordinator applying handoffs or running
+a refresh). Commands are read without their here-document bodies: text a command writes (a
+note that quotes a tools/t.sh command) is not a run of it. So does a response listed in
 EXCUSED below (single responses excused by the owner, each with its reason; the report lists
 those it met under "excused").
 
@@ -116,6 +119,26 @@ def is_review(path):
 # or an edit of a trace file. Only its own tool calls count: every transcript also carries the
 # project instructions, which mention tools/t.sh.
 TRACE_FILE_RE = re.compile(r'(^|/)trace/[a-z0-9_]+\.txt$')
+# A here-document's opening (<<EOF, <<'EOF', <<-"EOF"; not a <<< here-string).
+HEREDOC_RE = re.compile(r'(?<!<)<<(?!<)(-?)\s*([\'"]?)([A-Za-z_][A-Za-z0-9_]*)\2')
+
+
+def shell_code(cmd):
+    """A Bash command without its here-document bodies: what the shell runs, not the text it
+    feeds to python or cat. A coordinator's script that appends a Corrections section quoting
+    "tools/t.sh tl3 px.py ..." is not a tracing run of tl3 (2026-11-29: one handoff agent's 154
+    Opus responses were booked to six packages that way)."""
+    out, pending = [], []
+    for line in cmd.split('\n'):
+        if pending:
+            dash, word = pending[0]
+            if (line.lstrip('\t') if dash else line).rstrip() == word:
+                pending.pop(0)
+            continue
+        out.append(line)
+        pending.extend((m.group(1), m.group(3)) for m in HEREDOC_RE.finditer(line))
+    return '\n'.join(out)
+
 
 
 def traces(path):
@@ -131,7 +154,7 @@ def traces(path):
                 if not isinstance(x, dict) or x.get('type') != 'tool_use':
                     continue
                 inp = x.get('input') or {}
-                if x.get('name') == 'Bash' and 'tools/t.sh ' in str(inp.get('command', '')):
+                if x.get('name') == 'Bash' and 'tools/t.sh ' in shell_code(str(inp.get('command', ''))):
                     return True
                 if x.get('name') in ('Edit', 'Write') and TRACE_FILE_RE.search(str(inp.get('file_path', ''))):
                     return True
@@ -162,7 +185,7 @@ PKG_FILE_RE = re.compile(r'(?:^|[\s/"\'=])(?:trace/([a-z][a-z0-9_]*)\.txt|notes/
 def call_packages(name, inp):
     """The packages one tool call works on (empty: not a tracing call)."""
     if name == 'Bash':
-        cmd = str(inp.get('command', ''))
+        cmd = shell_code(str(inp.get('command', '')))
         pk = set(T_RUN_RE.findall(cmd))
         if SHIP_RUN_RE.search(cmd) and not COORD_SHIP_RE.search(cmd):
             pk.update(g for m in PKG_FILE_RE.finditer(cmd) for g in m.groups() if g)
@@ -202,10 +225,32 @@ def is_side(path):
     investigation) that happened to run between two commits of a package. Its responses count
     as coordination whatever the next commit touched, so that the merge gate's model check
     (tracing is done with Claude Fable 5.2) is about who traced, not about who else was busy.
-    A subagent that ran tools/t.sh or edited a trace file is tracing and is never a side task."""
-    if os.sep + 'subagents' + os.sep not in path or is_review(path):
+    A subagent that ran tools/t.sh or edited a trace file is tracing and is never a side task.
+    A main session is one only when it is the coordinator's and traced nothing: it shipped with
+    HD_COORD=1 (handoffs applied, a refresh) and neither ran tools/t.sh nor edited a trace file.
+    Its edits of other blocks' notes (Corrections sections) are coordination, not tracing."""
+    if is_review(path):
         return False
+    if os.sep + 'subagents' + os.sep not in path:
+        return ships_coord(path) and not traces(path)
     return not traces(path)
+
+
+def ships_coord(path):
+    """Whether this transcript shipped with HD_COORD=1 (the coordinator's commits on main)."""
+    with open(path, errors='replace') as f:
+        for line in f:
+            if '"tool_use"' not in line or 'HD_COORD' not in line:
+                continue
+            try:
+                c = (json.loads(line).get('message') or {}).get('content')
+            except ValueError:
+                continue
+            for x in c if isinstance(c, list) else []:
+                if (isinstance(x, dict) and x.get('type') == 'tool_use' and x.get('name') == 'Bash'
+                        and COORD_SHIP_RE.search(shell_code(str((x.get('input') or {}).get('command', ''))))):
+                    return True
+    return False
 
 
 # Responses excused from a package's record: counted as coordination whatever commit follows,

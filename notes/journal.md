@@ -4228,3 +4228,36 @@ are the coordinating session's Edit calls on those blocks' notes (Corrections se
 `tools/costs.py` counts an Edit of `notes/blocks/PREFIX.md` as working on PREFIX, and the HD_COORD exception covers only the ship
 command. So check 8b of `tools/mergecheck.py` would fail a later merge of any of those packages by Tom Seddon (on this machine)
 until the tool treats those edits as coordination or the responses are entered in its EXCUSED table. Not changed here (a shared tool).
+
+## 2026-11-29 22:41 UTC  Cost report: coordination booked as tracing (`tools/costs.py` fixed)
+
+The owner's decision on the refresh's "For the owner" item above (user, 2026-11-29: fix `costs.py` rather than
+list the responses in `EXCUSED`, whose rule keeps out responses whose results went into a note). Coordinator, on
+Opus 5.5.
+
+The cause was not the one the refresh gave. All of the Opus responses booked to packages (154 in a fresh
+count: 151 split over `tla`, `tl1`, `bl0`, `larr`, `mal`, `ral`, 3 over `tl4`, `tcw`, `r9m`, `tl1`) came from
+one subagent, the one that applied group 4's handoffs (`tl1`-`tl3`). Its Corrections sections were written by
+Python here-documents whose text quoted commands such as `tools/t.sh tl3 px.py ...`. `traces()` (is this subagent
+tracing?) and `call_packages()` (which package does this call work on?) searched the whole command text, here-
+document bodies included, so the subagent counted as tracing and its responses went to the packages its
+coordinator commit touched. The other five agents' notes edits did not quote such a command and were already
+counted as side tasks.
+
+Changed in `tools/costs.py`:
+
+- `shell_code(cmd)`: a Bash command without its here-document bodies (`<<EOF`, `<<'EOF'`, `<<-EOF`; not a `<<<`
+  here-string). `traces()` and `call_packages()` read the command through it, so text a command writes into a
+  note, brief, survey or handoff is no longer a run of `tools/t.sh`. In every transcript on this machine the matches
+  this drops are of that kind (Python and `cat` here-documents writing notes, briefs and handoffs quoting
+  `sameconn.py` and similar commands); none is a `bash <<EOF` body.
+- `is_side()` now also covers a main session that shipped with `HD_COORD=1` and neither ran `tools/t.sh` nor
+  edited a trace file: the coordinator applying handoffs or running a refresh, including its Edit calls on other
+  blocks' notes. Subagents as before; reviewers never.
+
+Before and after, on all 18,102 of Tom Seddon's responses: the 94 Opus responses the refresh found leave `tla`,
+`tl1`, `bl0`, `larr`, `mal`, `ral`, `tl4`, `tcw`, `r9m` for coordination, and 4 Fable responses (3 of `tla`, 1
+of `eof`) move to coordination too (they were followed only by a quoted command). No other package changes.
+`costs/Tom_Seddon.json` regenerated: no package shows any model but Fable 5.2, so check 8b of the merge gate is
+clear for them again. The copies `tools/eof_costs.py` and `tools/regs_costs.py` are not used by the gate and
+are left. Other contributors' reports change only when they regenerate them.
