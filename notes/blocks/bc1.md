@@ -13,7 +13,7 @@ overlays checked on the clean, stripped and metal shots):
    separate inverter) leaves upward at x 7448. The strobe metal is traced all the way
    to `cdp4`'s drawn end.
 2. **Column A of the right gate group** (x 7990-8565, y 15070-15990): two inverters and
-   three 2-input NANDs that decode two bus lines (`bc1_s0`, `bc1_s1`) into three of the
+   three 2-input NANDs that decode two bus lines (`r8_b5_q`, `r8_b4_q`) into three of the
    four one-of-four lines (active low), plus one inverter with a weak load. All their
    wiring in the channel is traced.
 3. **Routing field**: the six data lines of `cdp4` row D as far as they were followed
@@ -51,8 +51,8 @@ The block has three parts.
   Left ends: contacts in two columns at x about 7790 and 7830 onto horizontal polys
   arriving from the left. Right ends: most lines end on contacts at x 8250-8290 and
   continue (in poly under the rails x 8300-8560, then metal again from x 8560) towards
-  x 9000. **The two lowest lines turn down into the channel: y 14832 = `bc1_s0`
-  (turns down at x 8186), y 14873 = `bc1_s1` (turns down at x 8143)** (traced, `t1.png`).
+  x 9000. **The two lowest lines turn down into the channel: y 14832 = `r8_b5_q`
+  (turns down at x 8186), y 14873 = `r8_b4_q` (turns down at x 8143)** (traced, `t1.png`).
 - Vertical metals x 7000-7760 crossing the field (bundle continuing from the left bus
   field), not examined.
 
@@ -205,8 +205,8 @@ that goes to a contact on a channel track.
 
 | Gate | y | Function | Inputs (track) | Output (track) |
 |---|---|---|---|---|
-| 1 | 15072-15196 | `bc1_s0_n` = NOT `bc1_s0` | s0: x 8186 above y 15089, x 8229 below; contact (8229,15128) | x 8186, y 15160-15617, contact (8186,15172) |
-| 2 | 15203-15327 | `bc1_s1_n` = NOT `bc1_s1` | s1: x 8143, contact (8143,15262) | x 8098, y 15291-15739, contact (8098,15303) |
+| 1 | 15072-15196 | `r8_b5_q_n` = NOT `r8_b5_q` | s0: x 8186 above y 15089, x 8229 below; contact (8229,15128) | x 8186, y 15160-15617, contact (8186,15172) |
+| 2 | 15203-15327 | `r8_b4_q_n` = NOT `r8_b4_q` | s1: x 8143, contact (8143,15262) | x 8098, y 15291-15739, contact (8098,15303) |
 | 3 | 15335-15507 | `bc1_dec00_n` = NAND(`s1_n`, `s0_n`) | contacts (8098,15390), (8186,15433) | x 8056 up to contact (8056,14960) |
 | 4 | 15507-15677 | `bc1_dec10_n` = NAND(`s1`, `s0_n`) | contacts (8143,15563), (8186,15605) | contact (8056,15652), metal left to x 8012, up to y 14913, right to contact (8100,14913) |
 | 5 | 15676-15855 | `bc1_dec01_n` = NAND(`s1_n`, `s0`) | contacts (8186,15738), (8229,15780) | contact (8186,15823), metal to x 8143, down to y 16170, left to x 8056, down out of the block |
@@ -249,8 +249,8 @@ The vertical x 8837 has further contacts at about y 15127, 15300, 15455, 15520.
 | `cdp3_g_c2` | poly | y 14089, x 7000; metal x 7189, y 14040 | unknown | row D data line 1 |
 | `cdp3_g_c3` | poly | y 14132, x 7000; metal x 7231, y 14040 | unknown | row D data line 2 |
 | `cdp3_g_c4`..`cdp3_g_c7` | poly | y 14175, 14218, 14261, 14304 at x 7000; drawn east to x 8040 (continue); metal x 7274, 7317, 7360, 7404 at y 14040 | unknown | row D data lines 3-6 (believed `cdp4_in6_s3`..`s6`) |
-| `bc1_s0` | metal | bus line y 14832, drawn from x 8040 (the line continues left to about x 7790) | from outside | decoder input, low bit |
-| `bc1_s1` | metal | bus line y 14873, drawn from x 8040 (continues left to about x 7790) | from outside | decoder input, high bit |
+| `r8_b5_q` | metal | bus line y 14832, drawn from x 8040 (the line continues left to about x 7790) | from outside | decoder input, low bit |
+| `r8_b4_q` | metal | bus line y 14873, drawn from x 8040 (continues left to about x 7790) | from outside | decoder input, high bit |
 | `bc1_dec01_n` | metal | x 8056, y 16300 (continues down) | driven inside | low when s1=0, s0=1 |
 | `bc1_dec10_n` | poly | y 14870, drawn to x 8500 (continues right) | driven inside | low when s1=1, s0=0 |
 | `bc1_dec00_n` | metal | x 8642, drawn y 14898-15060 (continues down column B) | driven inside | low when s1=0, s0=0 |
@@ -316,7 +316,7 @@ In order of value:
   the left group; try it here first.
 - Column A below y 16000 (the gates fed by `bc1_g6_out`; contacts at (8290,16030),
   (8229,16171), (8143,16215)).
-- Routing field: the 13-line bus (where `bc1_s0`, `bc1_s1` and the other 11 lines come
+- Routing field: the 13-line bus (where `r8_b5_q`, `r8_b4_q` and the other 11 lines come
   from and go), data lines 3-6 east of x 8040, the supply joints.
 - Channel tracks x 7924, 7969 and 8012 below y 15865.
 
@@ -382,20 +382,21 @@ uncertain item; two joins (full extraction 2,513 nets, was 2,515; 4,838 transist
 `cache/scratch/bc1/s/`: `w` (x 7540-7870, 4x) and `e` (x 7860-8200, 3.8x), each metal over clean shot with every
 package's trace.
 
-**`bc1_s0` is the net `busl` calls `tc2_m6404`, and `bc1_s1` is `tl6_p6187`.** The bus lines y 14832 and
+**The wire `bc1` called s0 is the net `busl` calls the wire `tc2` called m6404, and the wire `bc1` called s1 is the wire `tl6` called p6187.** The bus lines y 14832 and
 y 14875, which this block drew from x 8040, run on west as plain metals over field (pink in the clean shot under
 their whole length; `tools/tl5_tracks.py h 14828 7540 8200` and `h 14872 ...`: metal in both chips from each pad
 east) to a pad each, (7795,14828) and (7838,14871) (hole in the clean shot; ring and bright centre in chip 2's
 metal shot for the first, in both for the second), and each pad is the east end of a poly row that `busl` draws to
-x 7550 and gives a port: `tc2_m6404` at (7550,14827), `tl6_p6187` at (7550,14870). The rows are salmon and
+x 7550 and gives a port: `r8_b5_q` at (7550,14827), `r8_b4_q` at (7550,14870). The rows are salmon and
 unbroken in the clean shot from x 7550 to the pads under the vertical metals x 7575-7760 (view `w`), with no hole
 (a dark speck at (7654,14872) lies under bright, unringed metal in both chips) and no branch (`tools/eof_tee.py`).
 
-Both names are kept (`@alias bc1_s0 tc2_m6404`, `@alias bc1_s1 tl6_p6187`), so the decode's equations read as
-before. Both wires come from the top-left logic across the left bus field (`busl`); the glossary has
-`tl6_p6187` as one of three believed outputs of R8, and `tc2_m6404` enters `tl6` beside them (a metal along
+Both names were kept at first (two `@alias` lines in `trace/bc1.txt`, the wire `bc1` called s0 over `tc2`'s m6404 and
+the wire `bc1` called s1 over `tl6`'s p6187), so the decode's equations read as before (merged by the refresh of
+2026-11-29). Both wires come from the top-left logic across the left bus field (`busl`); the glossary has
+`r8_b4_q` as one of three believed outputs of R8, and `r8_b5_q` enters `tl6` beside them (a metal along
 y 2619 next to theirs at y 2530 and y 2573). `bc2`'s centre block has a second decode of the same build on the
-other two, `tl6_p6101` and `tl6_p6143` (`bc2` runs 2-3, same day). So, believed: the two decodes are R8's two
+other two, `r8_b6_q` and `r8_b7_q` (`bc2` runs 2-3, same day). So, believed: the two decodes are R8's two
 two-bit skew fields, this one (which feeds the DISPTMG path through `bc1_dec01_n`) the display enable's.
 
 Not done: the wires' north ends (in `tl6`, `tc2`, `tlb`); the other bus lines.
@@ -418,8 +419,8 @@ x 6860 to the pads: no track step); no contact to the vertical metals (no ring i
 the clean shot, the rows keep their 18 px width; no branch); the speck at (7654,14872) an artefact (the same
 pattern on the row y 14914 under the same step of that metal); both pads with ring and bright centre in both
 chips, a hole in the clean shot, field north and south, open poly west and metal leaving east only; both metals
-continuous in both chips over plain field; row 0 feeds the outer L (south at x 8186, `bc1_s0`) and row 1 the
-inner (x 8143, `bc1_s1`), 24 px apart at the corner. Could not check: chip 2's stripped shot under the wide
+continuous in both chips over plain field; row 0 feeds the outer L (south at x 8186, `r8_b5_q`) and row 1 the
+inner (x 8143, `r8_b4_q`), 24 px apart at the corner. Could not check: chip 2's stripped shot under the wide
 metals (fringes), so "no contact" there rests on the two metal shots and the clean shot; the three vertical
 metals over the rows are drawn by no package at this height.
 

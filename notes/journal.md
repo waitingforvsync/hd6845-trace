@@ -1099,7 +1099,7 @@ bus, look at the metal shots; the profile is not evidence either way.
 
 1. East of the rail for the whole column (loads, output arms), now that every node on
    the rail is named: start with pair 3's middle node and stretch B's big gate.
-2. The sources of `lc3_w9947`, `tcw_m6320`, `tcw_m6278`, `c4l_gab` (their far ends).
+2. The sources of `lc3_w9947`, `tcw_m6320`, `tc1_m7100`, `c4l_gab` (their far ends).
 3. The second column; then the standing list (R8, `ras_o0_alt2`, `r9m`, `ral`, `bd2`).
 
 **Same day, later.** The bus metals followed south: the common enable `lc3_w9947` comes up
@@ -2584,7 +2584,7 @@ What they establish (from the tracers' notes; marks as there):
   `rcs_mv` leaves the top-left logic and runs down the whole field; `tc2_r5718`, `lc1_w7780` (latch
   D's data) and `tl5_w2722` (the input of `rcs_u3288`'s NOR) each run 9,000-11,000 px to the foot rows
   of the bottom-centre bus with no tap; five more lines whose ends are not identified
-  (`tl6_p6187`, `tc2_m6404`, `busl_x7122`, `tl6_p6143`, `busl_x6603`).
+  (`r8_b4_q`, `r8_b5_q`, `busl_x7122`, `r8_b7_q`, `r8_b6_q`).
 
 **A correction to the trace by the coordinator** (proposed by `busl` run 11): `cdp3_k_a`'s metal x 7835
 was drawn from the contact pad (7835,8862) south; both metal shots show no metal there between y 8880
@@ -2810,7 +2810,7 @@ What they establish (from the tracers' notes; marks as there):
 - **Four wires from the top-left logic's sixth strip run the whole left bus field to the bottom-centre
   bus** (`busl` run 15, pieces `ca`-`cd`; wiring, firm in `busl`): the crossing field's rows y 7171,
   7214, 7258, 7300 run west under `eof`'s four metal arms (no contact) and turn north into four poly
-  columns onto `tc2`'s and `tl6`'s poly ends: `tc2_m6404`, `tl6_p6187`, `tl6_p6143`, `tl6_p6101`
+  columns onto `tc2`'s and `tl6`'s poly ends: `r8_b5_q`, `r8_b4_q`, `r8_b7_q`, `r8_b6_q`
   are the wires on the foot rows y 14827, 14870, 14437, 14393. **Believed, not traced: four outputs of
   R8** (the skew bits would fit). Their top ends (x 6400-6750, y 2500-2630) would decide it: a task now
   in the `tcw` (continue) row.
@@ -2960,8 +2960,8 @@ wire by its owner ("the wire `busl` called x6906 is `rst`"), so that the renames
 - busl_x6992 -> tc2_m6404, busl_x6949 -> tl6_p6187, busl_x6559 -> tl6_p6143 (`busl` run 15)
 - tl5_w3461 -> wl_h1 (`busl` run 16), eof_w16778 -> ck_out (`eof` run 30), eof_w16172 -> eof_w16040 (`eof` run 31), cdp2_w7300 -> cdp2_b_s7_x (`cdp2`, piece `gu`)
 
-**Left on purpose** (the master list's `rename` row): `busl_x6820` / `lc3_m5756` and `busl_x6603` /
-`tl6_p6101` (`busl`'s joins are firm, but each net is joined elsewhere through uncertain items);
+**Left on purpose** (the master list's `rename` row): `busl_x6820` / `lc3_m5756` and `r8_b6_q` /
+`r8_b6_q` (`busl`'s joins are firm, but each net is joined elsewhere through uncertain items);
 `cdp2_w7344` / `cdp2_b_hl` (AMB-048); `cdp2_w7065` / `tc1_ns3` (the two `?B` of `cdp2`'s piece
 `ga`); `eof_w17207` / `bc1_dec01_n` (AMB-049); the node aliases of `bc1`'s west gate column (AMB-050);
 `eof_w15128` (proposed `rst_d`, when its ties are accepted); and what the twelfth refresh left.
@@ -3596,9 +3596,9 @@ What they establish (from the tracers' notes; marks as there):
   closed: the chip drives D0-D7 exactly while E is high in a read of the data register by the selected chip (the
   pins' senses believed).
 - **R8's bits 4-7 reach two two-bit decodes in the bottom-centre logic** (`bc1` piece `s01w`, `tc1` run 12, `bc2`
-  runs 2-3; firm joins, all eleven equations firm): `bc1_s0` = `tc2_m6404` = `r8_b5_q`, `bc1_s1` = `tl6_p6187` =
+  runs 2-3; firm joins, all eleven equations firm): the wire `bc1` called s0 = the wire `tc2` called m6404 = `r8_b5_q`, the wire `bc1` called s1 = the wire `tl6` called p6187 =
   `r8_b4_q`, so `bc1`'s decode is of bits 5,4 and `bc1_dec01_n` (bits 5,4 = 1,0) selects DISPTMG's delayed term
-  (`eof`'s open point "what `bc1_s0` and `bc1_s1` are" is answered); `tl6_p6101` = `r8_b6_q`, `tl6_p6143` =
+  (`eof`'s open point "what `r8_b5_q` and `r8_b4_q` are" is answered); the wire `tl6` called p6101 = `r8_b6_q`, `r8_b7_q` =
   `r8_b7_q` feed `bc2`'s decode (`bc2_e15343`, `bc2_e15517`, `bc2_e15690`: low for 0,0, 0,1, 1,0; believed the
   cursor skew). Believed, from the datasheet's tables: the DISPTMG and cursor skew fields.
 - **`bc2`'s centre block, y 14890-16370** (runs 2-12): besides the decode, `bc2_e14955` = NOT `lc3_e9756`,
@@ -3624,7 +3624,7 @@ were restored word for word by b69760d and are present.
 Applied: master list rows `sel` (R3 done; geometry of its own cells to fix when the gate columns are opened, with
 `bd3`'s reviewer's T15 contact), `bd1`-`bd3` (runs 3 and R2; the head's "undrawn" load and "start with R1, R2"
 updated), `cdp4` (continue), `busc` (runs 1-2), `dbus`, `dpad`, `dlat`, `tc1` (run 12; its `?M` closed), `tcw`
-(continue) (its "small task" done), `busl`, `eof` (`bc1_s0` / `bc1_s1`), `trunks` (continue), `bc1` (continue),
+(continue) (its "small task" done), `busl`, `eof` (`r8_b5_q` / `r8_b4_q`), `trunks` (continue), `bc1` (continue),
 `larr` (continue) (a thin metal x 2453-2465 seen by `bd1`'s audit, drawn by no package), `bc2`-`bc4` (`bc2` runs
 2-12 and `bc4` runs 1-5 with `bc4`'s Next in order of worth; the W rail's supply as an open item) and the `rename`
 row (proposed: `tl6_p6101`, `tc1_bus2814`, `busl_x6603` -> `r8_b6_q`; `tl6_p6143`, `tc1_bus2858` -> `r8_b7_q`;

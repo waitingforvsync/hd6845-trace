@@ -175,7 +175,7 @@ M 5755,6322 y6350
 # clean and chip-2 stripped: seven straight polys at the same x in every gap), the metals south
 # of the field and their nest of corners (e_nest.png 2x; metal test of every piece in the notes).
 
-# ---- tl6_p6101: U8. North pad (6057,2595) (u4.png), its poly north out of the strip; the
+# ---- r8_b6_q: U8. North pad (6057,2595) (u4.png), its poly north out of the strip; the
 # metal south to y 4395 and a foot east onto the pad (6101,4398) (u1.png) at the top of the
 # field's poly x 6101; the poly south under the eight bus metals to a pad (6101,4830) (u3.png);
 # metal south, corner (6103,5786), east, corner (6233,5786), south, a foot east at y 6156 onto
@@ -194,9 +194,9 @@ M 6103,4830 y5786 x6233 y6156 x6275
 P 6258,6135:6293,6170
 C 6275,6152
 P 6282,6152 y6350
-N M 6059,3500 tl6_p6101
+N M 6059,3500 r8_b6_q
 
-# ---- tl6_p6143: U9. North pad (6105,2552) (u4.png); the pad's poly runs north 25 px into a
+# ---- r8_b7_q: U9. North pad (6105,2552) (u4.png); the pad's poly runs north 25 px into a
 # poly that goes east along y 2518-2542 in the open (poly colour without a break from x 6100 to
 # x 6420 in both metal shots; px.py col 6104 2504 2548) out of the strip. The metal south,
 # a step east at y 4356 to x 6146 (u1.png), south to the pad (6143,4437); the field's poly
@@ -216,9 +216,9 @@ M 6146,4872 y5742 x6276 y6110 x6318
 P 6301,6093:6336,6128
 C 6318,6110
 P 6322,6110 y6350
-N M 6103,3500 tl6_p6143
+N M 6103,3500 r8_b7_q
 
-# ---- tl6_p6187: U10. A metal from the east along y 2573 (across the strip's edge), corner
+# ---- r8_b4_q: U10. A metal from the east along y 2573 (across the strip's edge), corner
 # (6146,2573) (u5.png), south, a step east at y 4312 to x 6189 (u2.png), south to the pad
 # (6187,4397) (u1.png); the field's poly x 6187 to a pad (6187,4830) (u3.png); metal south,
 # corner (6190,5698), east, corner (6320,5698), south, corner (6320,6070), east, corner
@@ -233,9 +233,9 @@ M 6190,4830 y5698 x6320 y6070 x6363 y6152
 P 6343,6135:6378,6170
 C 6360,6152
 P 6365,6152 y6350
-N M 6146,3500 tl6_p6187
+N M 6146,3500 r8_b4_q
 
-# ---- tc2_m6404: U11. A metal from the east along y 2619 (across the strip's edge), corner
+# ---- r8_b5_q: U11. A metal from the east along y 2619 (across the strip's edge), corner
 # (6190,2619) (u5.png), south, a step east at y 4272 to x 6233 (u2.png), south to the pad
 # (6229,4437); the field's poly x 6229 to a pad (6229,4872) (u3.png); metal south, corner
 # (6233,5655), east, corner (6363,5655), south, corner (6363,6026), east onto tc2's metal
@@ -263,7 +263,7 @@ P 6300,4984:6335,5018
 C 6317,5000
 M 6320,5000 y5569 x6402
 
-# ---- tcw_m6278: tcw's track x 6276 runs on north of its drawn end (y 2700) to a corner
+# ---- tc1_m7100: tcw's track x 6276 runs on north of its drawn end (y 2700) to a corner
 # (6276,2665) and east across the strip's edge (u5.png)
 M 6276,2706 y2665 x6400
 

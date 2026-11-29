@@ -31,7 +31,7 @@ Piece 3: the row y 5045 / y 5173, the row y 6238, the wide ground metal. **Eleve
 named nets, all without a `?` item** (`tools/unsure.py`): the wire `tl5` called w4395 = `tcw_m6320`,
 `c4l_gab`, the wire `tl5` called w4633 = `tcw_c`, `tl5_w4503` = the wire `tl5` called w4850, `ras_o0_alt2` =
 `ras_o0_alt2`, the wire `tl5` called w5544 = `tc1_o3527`, `rst_ck`, `lc3_w9947` (`tcw`'s gate line and `tc2`'s metal x 6447),
-`ck_a` = the wire `tc2` called m6490, `tc2_o5175` = the wire `r9m` called l3, and U11 = `tc2_m6404`; `ral_stb` is taken
+`ck_a` = the wire `tc2` called m6490, `tc2_o5175` = the wire `r9m` called l3, and U11 = `r8_b5_q`; `ral_stb` is taken
 from `tc2`'s port to the south edge. Full extraction: 2299 nets, 4085 transistors (none
 added), 0 errors, 0 warnings. Not traced: Not done (one pad 13 px beyond the east edge;
 `tcw`'s own bus at x 6205-6400, y 2700-4420 was not re-read).
@@ -182,10 +182,10 @@ shot, y 4455-4745) shows seven straight polys at the same x in every gap between
 | Poly | North pad and its metal | South pad and its metal | Net |
 |---|---|---|---|
 | x 6059 | `r9m`'s (6059,4440): `sl_eq_r5_n` (U7) | `r9m`'s (6058,4742): the bus metal y 4742 | theirs |
-| x 6101 | (6101,4398): U8, by a foot east at y 4395 | (6101,4830): metal south, corner (6103,5790), east, corner (6233,5790), south, a foot east at y 6152 onto a pad (6275,6152); that pad's poly south along x 6282 across y 6350 | `tl6_p6101` |
-| x 6143 | (6143,4437): U9, by a step east at y 4356 from x 6103 to x 6146 | (6144,4872): metal south, corner (6146,5746), east, corner (6276,5746), south, a foot east at y 6110 onto a pad (6318,6110); poly south along x 6322 across y 6350 | `tl6_p6143` |
-| x 6187 | (6187,4397): U10, by a step east at y 4312 from x 6146 to x 6189 | (6187,4830): metal south, corner (6190,5702), east, corner (6320,5702), south, corner (6320,6074), east, corner (6363,6074), south to a pad (6360,6152); poly south along x 6365 across y 6350 | `tl6_p6187` |
-| x 6229 | (6229,4437): U11, by a step east at y 4272 from x 6190 to x 6233 | (6229,4872): metal south, corner (6233,5659), east, corner (6363,5659), south, corner (6363,6032), east onto `tc2`'s metal of its pad (6404,6107) | **`tc2_m6404`** |
+| x 6101 | (6101,4398): U8, by a foot east at y 4395 | (6101,4830): metal south, corner (6103,5790), east, corner (6233,5790), south, a foot east at y 6152 onto a pad (6275,6152); that pad's poly south along x 6282 across y 6350 | `r8_b6_q` |
+| x 6143 | (6143,4437): U9, by a step east at y 4356 from x 6103 to x 6146 | (6144,4872): metal south, corner (6146,5746), east, corner (6276,5746), south, a foot east at y 6110 onto a pad (6318,6110); poly south along x 6322 across y 6350 | `r8_b7_q` |
+| x 6187 | (6187,4397): U10, by a step east at y 4312 from x 6146 to x 6189 | (6187,4830): metal south, corner (6190,5702), east, corner (6320,5702), south, corner (6320,6074), east, corner (6363,6074), south to a pad (6360,6152); poly south along x 6365 across y 6350 | `r8_b4_q` |
+| x 6229 | (6229,4437): U11, by a step east at y 4272 from x 6190 to x 6233 | (6229,4872): metal south, corner (6233,5659), east, corner (6363,5659), south, corner (6363,6032), east onto `tc2`'s metal of its pad (6404,6107) | **`r8_b5_q`** |
 | x 6275 | `tcw`'s (6275,4405): `lc3_w9947` | (6274,4832): metal south, corner (6276,5612), east onto `tc2`'s metal (its `lc3_w9947`) | **`tcw`'s gate line = `tc2`'s metal x 6447: one net, `lc3_w9947`** |
 | x 6316 | `fld`'s (6316,4437): `fld_a_in` | none: the poly turns east at y 4937 (`fld`'s) | theirs |
 | x 6405 | `fld`'s (6405,4437) | `fld`'s (6400,4870) | theirs (`fld_y_b`) |
@@ -196,13 +196,13 @@ shot, y 4455-4745) shows seven straight polys at the same x in every gap between
 y 2518-2542 in the open, across x 6400; U10 comes from the east along y 2573 and turns south at
 (6146,2573); U11 comes from the east along y 2619 and turns south at (6190,2619) (its metal
 ends on a pad at about (6413,2617), 13 px beyond the strip's edge: seen on `w2.png`, not
-drawn). `tcw`'s track x 6276 (`tcw_m6278`, drawn by `tcw` to y 2700) runs on north to a corner
+drawn). `tcw`'s track x 6276 (`tc1_m7100`, drawn by `tcw` to y 2700) runs on north to a corner
 (6276,2665) and east across x 6400: drawn here.
 
 **South of the field**, one more metal of the nest: `tc2`'s row y 5003 (`ck_a`) runs on
 west to a pad (6317,5000); the pad's metal goes south along x 6320 to a corner (6320,5569) and
 east onto `tc2`'s metal of its pad (6490,6108): **`ck_a` = the wire `tc2` called m6490**. So three of
-`tc2`'s nest metals are identified from here: `tc2_m6404` is U11, the metal x 6447 is `lc3_w9947` (`tcw`'s gate line)
+`tc2`'s nest metals are identified from here: `r8_b5_q` is U11, the metal x 6447 is `lc3_w9947` (`tcw`'s gate line)
 (the common gate input of four pull-downs of `tcw`'s column), the wire `tc2` called m6490 is `ck_a`.
 
 **Seen** (4x tiles as in piece 1):
@@ -250,7 +250,7 @@ y 5157-5193 are the edges of the rows y 5045 and y 5173 under the metals.
   (6447,6150) and a poly south across y 6400.
 - `ck_a` (the input of an inverter in `tc1`'s west columns) likewise comes up from the
   south by `tc2`'s pad (6490,6108).
-- U8, U9, U10 (`tl6_p6101`, `tl6_p6143`, `tl6_p6187`) only pass through: from the north or
+- U8, U9, U10 (`r8_b6_q`, `r8_b7_q`, `r8_b4_q`) only pass through: from the north or
   east edge, down the field, to three polys that leave south beside `tc2`'s three.
 
 ## Self-check (tracer, before any review)
@@ -323,10 +323,10 @@ and each metal is seen arriving on its own pad at 4x (`u1.png`, `u2.png`); the f
 (`follow.py X 4000 S` for X = 6059, 6103, 6146, 6190 and `X 5300 S` for the six south metals)
 gives the same pairing. The three south pads (6275,6152), (6318,6110), (6360,6152) and
 `tc2`'s three: `u6.png`, `u7.png`.
-*Joins to other blocks.* `tc2`'s `M 6400,6026 x6406 y6112` (`tc2_m6404`), `M ... y5611 x6396`
+*Joins to other blocks.* `tc2`'s `M 6400,6026 x6406 y6112` (`r8_b5_q`), `M ... y5611 x6396`
 (`lc3_w9947`), `M ... y5567 x6400` (`ck_a`), `P 6610,5003 x6400` (`ck_a`),
 `P 6400,5161:6503,5185` (`tc2_o5175`), its `vss` metal at (6400, 6198-6243); `tcw`'s pad
-`P 6258,4388:6292,4422` (`lc3_w9947`) and its metal `M 6276,... y2700` (`tcw_m6278`); `r9m`'s
+`P 6258,4388:6292,4422` (`lc3_w9947`) and its metal `M 6276,... y2700` (`tc1_m7100`); `r9m`'s
 pad and contact at (5845,5043) under the south end of `r9m`'s metal x 5848 (`tc2_o5175`); the pad and contact are drawn here (neither block had them: see Review round 1). `tools/amr_at.py` gives the joined name on every piece of ten of the joins at once and on this one after that contact was drawn. Note: an `@alias` does not connect anything: it only says which name a net keeps once the geometry makes it one net.
 *Copies.* None: no cell is placed.
 
@@ -416,12 +416,12 @@ over U8's metal x 6103 (both metal shots: plain metal).
 |---|---|---|---|---|
 | `rst_ck`, the arm from the pad (5800,4002) to U1 | y | 4002 | 4008 | x 5768, 5780; `px.py row 4008` |
 | `rst_ck`, the arm from the pad (6016,6066) east | y | 6066 | 6069 | x 6060, 6085 |
-| U8 (`tl6_p6101`), the nest's row | y | 5790 | 5786 | x 6168, 6205 |
+| U8 (`r8_b6_q`), the nest's row | y | 5790 | 5786 | x 6168, 6205 |
 | U8, the foot onto the pad (6275,6152) | y | 6152 | 6156 | x 6245, 6254 |
-| U9 (`tl6_p6143`), the nest's row | y | 5746 | 5742 | x 6168, 6220 |
-| U10 (`tl6_p6187`), the nest's row | y | 5702 | 5698 | x 6255, 6290 |
+| U9 (`r8_b7_q`), the nest's row | y | 5746 | 5742 | x 6168, 6220 |
+| U10 (`r8_b4_q`), the nest's row | y | 5702 | 5698 | x 6255, 6290 |
 | U10, the row to x 6363 | y | 6074 | 6070 | x 6342, 6350 |
-| U11 (`tc2_m6404`), the nest's row | y | 5659 | 5655 | x 6298, 6340 |
+| U11 (`r8_b5_q`), the nest's row | y | 5659 | 5655 | x 6298, 6340 |
 | U11, the foot onto `tc2`'s metal | y | 6032 | 6026 | x 6376, 6385 (`tc2` draws its piece at y 6026) |
 | the crossing field's five polys (review round 3) | x | 6101, 6143, 6187, 6229, 6275 | 6106, 6150, 6192, 6236, 6279 (w=20) | rows y 4504, 4550, 4680 |
 | U5's poly north of the pad (5928,2680) (review round 3) | x | 5928 | 5932 | rows y 2560, 2620 |
@@ -434,7 +434,7 @@ metal is `r9m`'s, which `@requires tl5` does not load). `.venv/bin/python tools/
 **`tcw`'s bus inside the strip** (x 6205-6400, y 2700-4420; run 1's Not done) read by the same two-chip test
 (`tl5_tracks.py v X 2670 4425` for X = 6233, 6276, 6320, 6363) and the pad scan
 (`tl6_padround.py --region 5683,2500:6400,6350 --flag`): each metal stretch and each gap is the one `tcw`
-and `fld` draw (the track x 6276 is three metals: `tcw_m6278` to the pad (6272,3178), `lc3_w9947` y 3696-3919,
+and `fld` draw (the track x 6276 is three metals: `tc1_m7100` to the pad (6272,3178), `lc3_w9947` y 3696-3919,
 `fld_a_in` y 3957-4188, then `lc3_w9947` again from y 4219 with 30 px of bare ground between). Two geometry
 notes for `tcw` (handoff): `M 6276,2700 y3225` runs 35 px past its end pad (6272,3178) (no metal
 y 3187-3695); the last leg of `lc3_w9947` is drawn on x 6282 and lies on x 6272-6279.
@@ -473,23 +473,23 @@ The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (al
 | `ck_out` | metal | (6010-6022, 6350) | ? | from the pad (6016,6150) |
 | `rst_ck` | metal | (6099-6111, 6350) | ? | from the corner (6105,6066) |
 | `rcs_mv` | poly | (5683, 6228-6248) | ? | `tl5`'s row y 6238 |
-| `tl6_p6101` | poly | (6052-6072, 2500) | ? | north from U8's pad (6057,2595); turns east under the band's rim at y 2475-2500 |
-| `tl6_p6143` | poly | (6400, 2520-2540) | ? | the poly along y 2530 from U9's pad (6105,2552) |
-| `tl6_p6187` | metal | (6400, 2567-2579) | ? | U10's north end, from the east |
-| `tc2_m6404` | metal | (6400, 2613-2625) | ? | U11's north end; ends on a pad at about (6413,2617), not drawn |
-| `tcw_m6278` | metal | (6400, 2659-2671) | ? | `tcw`'s track x 6276, from its corner (6276,2665) |
+| `r8_b6_q` | poly | (6052-6072, 2500) | ? | north from U8's pad (6057,2595); turns east under the band's rim at y 2475-2500 |
+| `r8_b7_q` | poly | (6400, 2520-2540) | ? | the poly along y 2530 from U9's pad (6105,2552) |
+| `r8_b4_q` | metal | (6400, 2567-2579) | ? | U10's north end, from the east |
+| `r8_b5_q` | metal | (6400, 2613-2625) | ? | U11's north end; ends on a pad at about (6413,2617), not drawn |
+| `tc1_m7100` | metal | (6400, 2659-2671) | ? | `tcw`'s track x 6276, from its corner (6276,2665) |
 | `ck_a` | poly | (6400, 4994-5012) | ? | onto `tc2`'s row y 5003 |
 | `tc2_o5175` | poly | (6400, 5163-5183) | in | onto `tc2`'s row y 5173 (its NOR's output) |
 | `tc2_o5175` | poly | (5843, 5035-5055) | ? | into `r9m`'s pad (5845,5045) (`tc2_o5175`) |
 | `ck_a` | metal | (6400, 5563-5575) | ? | = `ck_a`; onto `tc2`'s metal |
 | `lc3_w9947` | metal | (6400, 5606-5618) | ? | = `lc3_w9947`; onto `tc2`'s metal |
-| `tc2_m6404` | metal | (6400, 6020-6032) | ? | onto `tc2`'s metal |
+| `r8_b5_q` | metal | (6400, 6020-6032) | ? | onto `tc2`'s metal |
 | `vss` | metal | (6400, 6193-6245) | - | the wide ground metal, on east as `tc2`'s piece |
 | `vss` | metal | (5882-5934, 6350) | - | the wide ground metal's west leg |
 | `rcs_mv` | poly | (6226-6246, 6350) | ? | from the row y 6238's corner |
-| `tl6_p6101` | poly | (6273-6291, 6350) | ? | from the pad (6275,6152) |
-| `tl6_p6143` | poly | (6313-6331, 6350) | ? | from the pad (6318,6110) |
-| `tl6_p6187` | poly | (6356-6374, 6350) | ? | from the pad (6360,6152) |
+| `r8_b6_q` | poly | (6273-6291, 6350) | ? | from the pad (6275,6152) |
+| `r8_b7_q` | poly | (6313-6331, 6350) | ? | from the pad (6318,6110) |
+| `r8_b4_q` | poly | (6356-6374, 6350) | ? | from the pad (6360,6152) |
 
 ## Ambiguities
 
@@ -515,7 +515,7 @@ cuts and the sweep above. What leaves the strip and is not drawn beyond it (othe
   4400-6450 x 6350-6900 (to `lc1`)"): `ral_stb`'s metal x 5755, U2's south piece (`tl4_w4068`) x 5799 and
   the wide ground metal's west leg x 5882-5934 have no partner (`tools/ports.py --prefix tl6`).
 - The pad at about (6413,2617), the east end of U11's metal, 13 px beyond the east edge: `tcw` (continue).
-- The names `tl6_p6101`, `tl6_p6143`, `tl6_p6187`, `tc2_m6404` are, by the joins `tlb`, `tc1`, `busl` and
+- The names `r8_b6_q`, `r8_b7_q`, `r8_b4_q`, `r8_b5_q` are, by the joins `tlb`, `tc1`, `busl` and
   `bc1` have drawn since, R8's outputs `r8_b6_q`, `r8_b7_q`, `r8_b4_q`, `r8_b5_q` (the views label them so):
   the rename is the coordinator's refresh.
 - Not read in full in run 2: `notes/work-packages.md` (about 112,000 tokens) and `notes/operation.md`; read in
@@ -524,10 +524,10 @@ cuts and the sweep above. What leaves the strip and is not drawn beyond it (othe
 
 Run 1's list (each item answered since: the Corrections sections below, and run 2 above):
 
-- The pad at about (6413,2617), the east end of U11's metal (`tc2_m6404`), 13 px beyond the
+- The pad at about (6413,2617), the east end of U11's metal (`r8_b5_q`), 13 px beyond the
   strip's east edge: seen on `w2.png` (a ring at the metal's end), not drawn; its poly is not
   followed. It is in `tcw`'s region.
-- U8's poly (`tl6_p6101`) north of y 2500: turns east under the rim of the wide metal band at
+- U8's poly (`r8_b6_q`) north of y 2500: turns east under the rim of the wide metal band at
   y 2475-2500 (`w2.png`); the polys of U4 and U5 (`c4l_l3`, `tl4_w5068`) run on north under
   the band (`t12.png`). The band (y 2180-2500) is drawn by no block.
 - `tcw`'s bus at x 6205-6400, y 2700-4420 (its tracks x 6233, 6276, 6320, 6363, their pads and
@@ -623,7 +623,7 @@ Round 3: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, fourth batch)
 
-- The ports `c4l_l3`, `tl4_w5068`, `tl6_p6101` ("on under the wide metal band") go to `tc1`'s `c4l_l3`, `tl4_w5068`, `tc1_bus2814` by three nested polys under the plane (`tlb` run 1).
+- The ports `c4l_l3`, `tl4_w5068`, `r8_b6_q` ("on under the wide metal band") go to `tc1`'s `c4l_l3`, `tl4_w5068`, `r8_b6_q` by three nested polys under the plane (`tlb` run 1).
 - `lc3_w9947` (`tc2`'s metal x 6447 / `tcw`'s gate line; "not followed further"): followed south (`eof` run 13, piece `ck5`): it is the clock of the left-centre ripple counter; the net's canonical name is `lc3_w9947`, and `trace/tl6.txt`'s alias line was changed for that by `eof` (commit a9233e9, no geometry).
 - The signal on track A / line X / the first through line of the left-centre strips, which these notes call a clock, a strobe "once per scan line" or leave without a source, **is the reset**: `rst_a`, the buffered copy of `rst` = NOR(`lpstb_b`, `res_b`) made by `lc1`'s gate 5 (`eof` run 10, piece `isrc5`, firm). `rst_ck`, `rst_rc` and `rst_lat` are further buffered copies of it: high while the RES and LPSTB pins are both low, and only then. The belief "a strobe once per scan line" is withdrawn.
 
@@ -634,11 +634,11 @@ Round 3: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `busl` run 15, 2026-11-21)
 
-- `tl6_p6101`, `tl6_p6143`, `tl6_p6187` ("a poly south across y 6350 ... neither end is followed"), and `tc2_m6404` where it is named: the south ends are followed (`busl`, pieces `cd`, `cc`, `cb`, `ca`): each to a poly row at the foot of the left bus field (y 14393, 14437, 14870, 14827) toward the bottom-centre logic's bus, no tap on the way. Their top ends (x 6400-6750, y 2500-2630) are a task in the master list's `tcw` (continue) row: believed four outputs of R8.
+- `r8_b6_q`, `r8_b7_q`, `r8_b4_q` ("a poly south across y 6350 ... neither end is followed"), and `r8_b5_q` where it is named: the south ends are followed (`busl`, pieces `cd`, `cc`, `cb`, `ca`): each to a poly row at the foot of the left bus field (y 14393, 14437, 14870, 14827) toward the bottom-centre logic's bus, no tap on the way. Their top ends (x 6400-6750, y 2500-2630) are a task in the master list's `tcw` (continue) row: believed four outputs of R8.
 
 ## Corrections (coordinator, from the handoffs of `tc1` run 12, 2026-11-27)
 
-- `tl6_p6101`, `tl6_p6143`, `tl6_p6187` (and `tc2_m6404`) are R8's bits 6, 7, 4 (and 5) (`tc1` run 12 joins their
+- `r8_b6_q`, `r8_b7_q`, `r8_b4_q` (and `r8_b5_q`) are R8's bits 6, 7, 4 (and 5) (`tc1` run 12 joins their
   north ends across x 6400-6750 to `cdp1`'s bit cells; firm): "believed outputs of R8" can go. They end in the two
   two-bit decodes of the bottom-centre logic (`bc1`: bits 5,4; `bc2`: bits 7,6).
 

@@ -118,7 +118,7 @@ and its sweep of the whole region the Not done list says exactly what is left.
 
 **Piece 14** (run 4, wiring only; not through a review round)
 
-- `tc2_m6404`: the fourth pad of the nest, (6404,6107): its metal from the west edge, its poly
+- `r8_b5_q`: the fourth pad of the nest, (6404,6107): its metal from the west edge, its poly
   south past y 6400; no contact to the ground metal or the two thin metals it passes under.
 
 **Piece 15** (run 4, wiring only; not through a review round)
@@ -149,7 +149,7 @@ Not done: see the end.
 | x 6600-7050, y 5020-5275 | two inverters (`tc1_g`, `tc1_i`) | `fld` |
 | x 6708-6840, y 5235-5405; x 6795-6840, y 5690-5760; x 6881-7014, y 5290-5440 | the supply metal between the inverters' rails and the XOR cells' rails | **piece 16** |
 | x 6580-7030, y 5410-6100 | two copies of the comparator's XOR cell | `fld` |
-| x 6400-6580, y 5350-6170 | a nest of metals turning from south to east; field pockets between them (clean shot khaki, chip-2 stripped shot red minus green 2-7: `tools/px.py pt` at (6490,5420)); each ends on a pad with a poly going south | `fld`'s metal of `fld_y_b`; **`cnt_bus_b`'s metal: piece 2; `ck_a`, `lc3_w9947`: piece 5; the fourth pad (6404,6107), `tc2_m6404`: piece 14** |
+| x 6400-6580, y 5350-6170 | a nest of metals turning from south to east; field pockets between them (clean shot khaki, chip-2 stripped shot red minus green 2-7: `tools/px.py pt` at (6490,5420)); each ends on a pad with a poly going south | `fld`'s metal of `fld_y_b`; **`cnt_bus_b`'s metal: piece 2; `ck_a`, `lc3_w9947`: piece 5; the fourth pad (6404,6107), `r8_b5_q`: piece 14** |
 | x 7150-7420, y 4880-6000 | row address selector | `ras` |
 | x 7430-7900, y 4500-6100 | nest of metals between the selector and its units | `ras`, `rde` |
 | x 7860-8110, y 4700-5470 | five units, one per selector output | `rax` (pull-downs only) |
@@ -881,7 +881,7 @@ y 4719, 30 px east of this metal with bare ground between: not joined, not drawn
 No transistor in the region. Omissions: none inside the piece (the ring at (8183,4655) in the
 clean shot is on the row y 4635, in the same gap: `bust`'s row).
 
-## Piece 14 (wiring only): `tc2_m6404`, the fourth pad of the nest west of the XOR cells (run 4, 2026-11-18)
+## Piece 14 (wiring only): `r8_b5_q`, the fourth pad of the nest west of the XOR cells (run 4, 2026-11-18)
 
 Views: `p6404.png` (3.6x, four shots, x 6350-6460, y 6085-6260), `p6404n.png` (3.7x, four
 shots, the staircase), `p6404t.png` (4.4x tiles, both metal shots and the clean shot: the pad,
@@ -889,7 +889,7 @@ the corner, the poly at y 6340-6430); overlay `ov_p15w.png` (1.35x).
 
 | Net | From | Path | To |
 |---|---|---|---|
-| `tc2_m6404` | the region's edge (6400,6026), a metal arriving from the west | metal east along y 6012-6040 to x 6417, south x 6395-6417; pad (6404,6107); poly south x 6395-6415 | the region's edge (6405,6400), going on south |
+| `r8_b5_q` | the region's edge (6400,6026), a metal arriving from the west | metal east along y 6012-6040 to x 6417, south x 6395-6417; pad (6404,6107); poly south x 6395-6415 | the region's edge (6405,6400), going on south |
 
 West of the region the metal turns north at x 6352-6372 (seen to y 5955 in `p6404n.png`; the
 follower from (6406,6070) gives north to y 5654, west along y 5649, north along x 6230, end
@@ -931,7 +931,7 @@ commit of its own; it was drawn to y 6110, which would have shorted the supplies
 
 **No contact and no diffusion under either band between x 6400 and x 7752** (`s_cl1.png`,
 `s_cl2.png`, `s_AE.png`): the clean shot shows field (pink at the edges, olive in the middle)
-and the vertical polys that cross: under the VSS band `tc2_m6404`, `lc3_w9947`, `ck_a`,
+and the vertical polys that cross: under the VSS band `r8_b5_q`, `lc3_w9947`, `ck_a`,
 `cnt_bus_b`; under both the polys at x 6873-6891 and x 6921-6939 (`fld`'s), x 7111-7129,
 7155-7173, 7199-7217, 7263-7281, 7328-7346 (`ras`'s), x 7378-7396 (`tc2_r5589`) and x 7597-7612
 (`tc1_ns3`, under the VCC band only); under the VCC metal's south leg `ral_stb`'s and
@@ -1054,8 +1054,8 @@ Looked at because of the sweep:
 | `tc2_r5589` | P | x 6835-6851, y 6400 | ? | the poly from the pad (6840,6282), going on south |
 | `sl_eq_r5_n` | P | x 8170-8192, y 4670-4682 | in (believed) | not a port: where this package's drawing meets `r9m`'s row (inside the region) |
 | `sl_eq_r5_n` | P | x 8352, y 4840-4860 | ? | the poly from the pad (8290,4850), 100 px east of the region: it ends in a box at (8370,4850) at `cdp1`'s west edge |
-| `tc2_m6404` | M | x 6400, y 6012-6040 | ? | going on west, then north at x 6352-6372 (seen to y 5955) |
-| `tc2_m6404` | P | x 6395-6415, y 6400 | ? | going on south |
+| `r8_b5_q` | M | x 6400, y 6012-6040 | ? | going on west, then north at x 6352-6372 (seen to y 5955) |
+| `r8_b5_q` | P | x 6395-6415, y 6400 | ? | going on south |
 | `vcc` | M | x 6795-6848, y 6040 | - | meets `fld`'s VCC rail (inside the region) |
 | `vcc` | M | x 7695-7752, y 6400 | - | the wide VCC metal's south leg, going on south |
 | `vss` | M | x 6577-6623, y 6110 | - | meets `fld`'s west ground rail (inside the region) |
@@ -1126,11 +1126,11 @@ Lines that leave the region (each is drawn to the edge; the port table has the p
 
 - West of x 6400: `tc2_o5175` (poly y 5173), `ck_a` (poly y 5003), `tc1_o3527` (metal
   y 4482; follower: end (6012,4484)), `ras_o0_alt2` (metal y 4788; follower: end (6059,4876)),
-  `ck_a` (metal y 5567), `lc3_w9947` (metal y 5611), `tc2_m6404` (metal y 6026, turning
+  `ck_a` (metal y 5567), `lc3_w9947` (metal y 5611), `r8_b5_q` (metal y 6026, turning
   north at x 6362), `ral_stb` (metal y 6328; west of the region by `tl6`'s route, not the follower's end (6012,6068)), `tc2_sr_c` (metal
   y 6370 to a pad (6184,6370)), the wide ground metal y 6198-6243.
 - South of y 6400: `cnt_bus_b` (poly x 6534), `ck_a` (poly x 6492), `lc3_w9947` (poly
-  x 6451), `tc2_m6404` (poly x 6405), `tc2_r5589` (poly x 6843), `tc2_r5718` (metal x 7533;
+  x 6451), `r8_b5_q` (poly x 6405), `tc2_r5589` (poly x 6843), `tc2_r5718` (metal x 7533;
   follower: end (7353,7465)), `tc1_ns3` (metal x 7661; follower: end (7661,7088)),
   `tc2_sr_s`, `ck_out`, `tc2_sr_q` (metals x 7791, 7837, 7922; follower ends (7791,6958),
   (7835,7218), (7922,7046)), the wide ground metal's leg x 7572-7620, the wide VCC metal's
@@ -1232,7 +1232,7 @@ consistent, not proven; it decides the load's gate, not the equation `rax_o# = N
 
 Round 1 of the third round of work: clean (no findings).
 
-### Fourth round of work (pieces 11-16: `tc1_ns3`, `tc2_r5589`, `sl_eq_r5_n`'s L, `tc2_m6404`, the supply bands; the fix to fld's rail)
+### Fourth round of work (pieces 11-16: `tc1_ns3`, `tc2_r5589`, `sl_eq_r5_n`'s L, `r8_b5_q`, the supply bands; the fix to fld's rail)
 
 Round 1 (full review of what was added since 9599d13, 2026-11-18 01:33 +0000, a fresh agent on
 claude-fable-5-2). Told to suspect `tc1_ns3`'s metal over `rax`'s boxes, the pad (7488,5586),
@@ -1292,7 +1292,7 @@ Round 2: no findings.
 
 ## Corrections (coordinator, from the handoffs of `busl` run 15 and `cdp2`, 2026-11-20/21)
 
-- Piece 14, `tc2_m6404` ("poly south past y 6400 ... neither end is followed"): the south end is followed by `busl` (piece `ca`) to the foot row y 14827 of the left bus field, no tap.
+- Piece 14, `r8_b5_q` ("poly south past y 6400 ... neither end is followed"): the south end is followed by `busl` (piece `ca`) to the foot row y 14827 of the left bus field, no tap.
 - `tc2_sr_q` ("leaves south on a metal x 7922 (past y 6400)"): that metal ends on a pad (7922,7040), the gate of `cdp2`'s inverter `cdp2_w7065` = NOT `tc2_sr_q` (`cdp2`, piece `ga`; marked).
 
 ## Corrections (coordinator, from the handoffs of `cdp2`, 2026-11-20)
@@ -1310,5 +1310,5 @@ Round 2: no findings.
 
 ## Corrections (coordinator, from the handoffs of `tc1` run 12, 2026-11-27)
 
-- `tc2_m6404` is R8's bit 5 (`r8_b5_q`) and `tl6_p6187` bit 4 (`tc1` run 12; firm): "believed outputs of R8" can go.
-  Both end in `bc1`'s two-bit decode (`bc1_s0`, `bc1_s1`).
+- The wire `tc2` called m6404 is R8's bit 5 (`r8_b5_q`) and `r8_b4_q` bit 4 (`tc1` run 12; firm): "believed outputs of R8" can go.
+  Both end in `bc1`'s two-bit decode (`r8_b5_q`, `r8_b4_q`).

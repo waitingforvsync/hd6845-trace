@@ -619,7 +619,7 @@ that nobody had drawn**.
 - **Traced, marked** (piece `in207`; one uncertain item, the neck): gate B's track x 8013 runs 545 px north
   with no pad and no contact to a rounded head at (8013,16610), from which a thin arm (9-10 px) runs 25 px
   east into the foot of the track x 8056, and that track runs north to `bc1`'s metal end (8056,16300):
-  **`eof_w17207` is `bc1_dec01_n`** = NAND(`bc1_s0`, `bc1_s1_n`), `bc1`'s gate 5. It is the outermost of the
+  **`eof_w17207` is `bc1_dec01_n`** = NAND(`r8_b5_q`, `r8_b4_q_n`), `bc1`'s gate 5. It is the outermost of the
   nested Ls by which the bundle steps. The arm is drawn `?M` (chip 1 shows a dark notch 6 px wide in it,
   chip 2 none; Ambiguity 102), and the names are held together by an `@alias`.
 - **Traced** (piece `lat17`): gate A's track x 8186 runs 240 px north to a pad with a contact (8186,16823),
@@ -638,10 +638,10 @@ that nobody had drawn**.
   The lower node and the cell's inverter have no wire out of the cell.
 - **So** `eof_w17338` = NOR(`bc1_dec01_n`, `eof_w17124`), and DISPTMG = NOT(`bc1_dec01_n` OR `eof_w17124`) OR
   `eof_w17168` OR `eof_w17472`: the first term is "the latch's stored value, while `bc1`'s decode line 01 is
-  low (`bc1_s1` = 0, `bc1_s0` = 1)".
+  low (`r8_b4_q` = 0, `r8_b5_q` = 1)".
 - **Believed, not traced**: the west column repeats the east column (two latches in series with an inverter
   between: pieces `lat15`, `inv16`, `lat16`), so the undrawn unit that drives `eof_w16737` would be that
-  inverter and the latch above it the first of the pair; `bc1_s0` and `bc1_s1` would be a two-bit select
+  inverter and the latch above it the first of the pair; `r8_b5_q` and `r8_b4_q` would be a two-bit select
   (R8's DISPTMG skew is the candidate) that picks one of several re-timed copies of the display enable.
   None of this is traced.
 
@@ -681,7 +681,7 @@ data is `bc1_g6_out`: column A's two latches are a second pair in series behind 
 - **Believed, not traced**: `eof_w16040` is the level opposite to `ck_out` (as `eof_w16040` for column B's
   first latch), which would make each pair a flip-flop and the second pair one clock later than the first:
   the display enable delayed by one character, chosen by `bc1`'s decode line 01 (R8's DISPTMG skew is the
-  candidate for `bc1_s0` / `bc1_s1`).
+  candidate for `r8_b5_q` / `r8_b4_q`).
 - **Not traced**: `eof_w16040`'s source (the fourth L), `eof_w17472`, `eof_w17212`, `eof_w16000`,
   `eof_w16040` (Not done).
 
@@ -2640,7 +2640,7 @@ The path, from `tc2`'s poly to `lc2`'s metal end:
 | Stretch | What | Evidence |
 |---|---|---|
 | `tc2`'s poly | `P 6451,6160 y6400 w=17` from `tc2`'s pad (6447,6150), `lc3_w9947`; `tl6`: its metal is `lc3_w9947`'s | `notes/blocks/tc2.md` (piece 5), `notes/blocks/tl6.md` |
-| the poly x 6443-6460 | on south from y 6400, 725 px, to a pad. It is the middle one of three vertical polys (x 6408, `tc2_m6404`'s, runs on south past the pad; x 6492, `ck_a`'s, ends on a pad (6490,6755)) and keeps its lane: a run within 6 px of x 6452 at 41 of 49 cuts in the clean shot, the others in the open gaps between metals, where the chip-2 stripped shot has it. Fourteen horizontal metals cross it (y 6408-6422, 6453-6465, 6498-6507, 6539-6551, 6584-6596, 6625-6639, 6668-6682, 6799-6811, 6842-6855, 6908-6920, 6952-6964, 6994-7006, 7037-7049, 7080-7093: the last four are the three rows' metals and `rcs_e4`'s), none with a pad, a ring or a hole (Ambiguity 46) | `eof_rows.py diag 6452 7105 6452 6385 --step 15 --reach 28`; `tl5_tracks.py v 6452 6400 7105 --half 2` (clean-shot dips only in the open gaps between the metals: y 6519, 6822, 6974, 7017, 7060); `n_p1.png` (2.5x, metal and chip-2 stripped), overlay `n_o3.png` (1.6x, both stripped shots) |
+| the poly x 6443-6460 | on south from y 6400, 725 px, to a pad. It is the middle one of three vertical polys (x 6408, `r8_b5_q`'s, runs on south past the pad; x 6492, `ck_a`'s, ends on a pad (6490,6755)) and keeps its lane: a run within 6 px of x 6452 at 41 of 49 cuts in the clean shot, the others in the open gaps between metals, where the chip-2 stripped shot has it. Fourteen horizontal metals cross it (y 6408-6422, 6453-6465, 6498-6507, 6539-6551, 6584-6596, 6625-6639, 6668-6682, 6799-6811, 6842-6855, 6908-6920, 6952-6964, 6994-7006, 7037-7049, 7080-7093: the last four are the three rows' metals and `rcs_e4`'s), none with a pad, a ring or a hole (Ambiguity 46) | `eof_rows.py diag 6452 7105 6452 6385 --step 15 --reach 28`; `tl5_tracks.py v 6452 6400 7105 --half 2` (clean-shot dips only in the open gaps between the metals: y 6519, 6822, 6974, 7017, 7060); `n_p1.png` (2.5x, metal and chip-2 stripped), overlay `n_o3.png` (1.6x, both stripped shots) |
 | the pad (6450,7127) | a poly pad x 6432-6470, y 7107-7147: ring and bright centre in both metal shots, a pitted box in the chip-2 stripped shot, a green hole in the clean shot. The poly arrives from the north, the metal leaves east; field south and west (the poly x 6408 passes 15 px west of the pad) | `eof_cchk.py 6450,7125` (hole -28; centre 216 / 223; the east ring not dark); `n_pA.png` (5.6x, four shots) |
 | the metal and the track | east along y 7122-7134 to a corner (6688,7128), south on x 6682-6694 for 1,030 px. Twelve pairs of 8-12 px bars, the edges of the poly rows it crosses (y 7158-7182, 7202-7226, 7246-7269, 7288-7313, 7375-7399, 7418-7443, 7505-7529, 7637-7660, 7768-7791, 7811-7835, 7879-7900, 8028-8052); no break, no hole. No poly under the metal y 7128 (the clean shot has none along it) | `follow.py 6690 7600 N --gap 16` (corner (6683,7130), end (6445,7128)) and `S` (corners (6686,8156), (6644,8153), end (6644,8253)); `tl5_tracks.py v 6687 7140 8150 --half 2`, `h 7128 6465 6680`; `eof_rows.py row 7128 6470 6700`; `n_s3.png` (1.7x), overlay `n_o2a.png` (3.6x, both metal shots) |
 | the L and the second pad | corner (6688,8151), west to (6644,8151), south to a pad with a contact (6645,8276): pad x 6626-6664, y 8257-8296. 30 px of bare ground between this arm and line Q's (the track x 6730's L at y 8190) | `eof_mrun.py col 6666 8120 8190 6660 6672` (the arm's centre y 8151 in both chips); `eof_cchk.py 6645,8275` (hole 8; centre 235 / 170); overlay `n_o2b.png` (3.6x, both metal shots and the clean shot); `n_pB.png` (3.1x, four shots) |
@@ -2707,7 +2707,7 @@ The aliases are an alias (dropped at the rename) and `tl4`'s own an alias (dropp
 | the pad (6988,8427) | x 6968-7009, y 8409-8446: ring and bright centre (206 / 199), a dull hole in the clean shot (-7); nothing leaves it but the row from the west and the metal north (x 6984-6997); the outline north of it at x 6965-6975 in the clean shot is the metal's protected margin | `eof_cchk.py 6987,8425`; `textmap.py 6930 8392 7022 8458 3 --acid`; `o_p2.png` (4.2x, three shots) |
 | the metal north | x 6985-6997, y 7006-8408: over ten poly rows of the crossing field (y 7170, 7213, 7388, 7432, 7475, 7517, 7648 `rst_ck`'s tap, 7778 `g7700`'s row 3, 7887 `tl3_w3982`, 8037 `lc1_w7928`), bars of 8-14 px, no widening | `follow.py 6987 8395 N --gap 16`; `eof_mrun.py col 6991 6980 8420`; `eof_rows.py col 6975 7010 8420`; overlay `o_ov4.png` (0.9x, three shots) |
 | the corner (6991,7000) | a plain L, the middle of three nested corners (row y 6957 turns south on x 7035, row y 7043 on x 6948), ground between them in both chips | `o_c1.png` (3.3x, both metal shots and clean); `eof_mrun.py row` cuts y 6960-7030 |
-| the metal west | y 6994-7006, x 6172-6998: over five vertical polys (x 6280, 6323, 6366, 6409 `tc2_m6404`'s, 6451 `lc3_w9947`'s), ten edge bars of 9-12 px, no widening | `eof_mrun.py row 7000 6120 7010`; `eof_rows.py row 6979 6180 6990`, `row 7022`; overlay `o_ov2.png` (1.4x, metal and clean) |
+| the metal west | y 6994-7006, x 6172-6998: over five vertical polys (x 6280, 6323, 6366, 6409 `r8_b5_q`'s, 6451 `lc3_w9947`'s), ten edge bars of 9-12 px, no widening | `eof_mrun.py row 7000 6120 7010`; `eof_rows.py row 6979 6180 6990`, `row 7022`; overlay `o_ov2.png` (1.4x, metal and clean) |
 | the pad (6146,6997) | x 6127-6166, y 6978-7015: ring and bright centre (198 / 212), green hole (-25). East of it under the metal the clean shot is protected field (190-197/117/125, the chip-2 stripped shot red minus green about 0): the poly ends on the pad | `eof_cchk.py 6145,6996`; `px.py row 6998 6100 6230 5 acid,acid1b,metal`; `o_r1.png` (2.15x, three shots) |
 | the row | y 6988-7004 from the pad west to (5624,6996), salmon without a break in the clean shot, under about ten vertical metals (x 5668-6104, among them `rc_stepreq_n`'s x 5843 and `rst_ck`'s x 6105), field between it and the rows y 6953 and 7040 (`eof_rows.py row 6975 5600 6220`: nothing between the diagonal and the pads) | `o_r1.png`; `eof_rows.py row 6996 5600 6220`, `col` cuts x 5650-6120 |
 | the diagonal | centre x - y = -1372 from (5624,6996) to the bend (5412,6784); the other two undrawn lines of the bundle run parallel at x - y = -1306 (from `tl5`'s poly x 5455 to the row y 6953) and -1439 (x 5368, row y 7040), 46 px away on either side, and none of the three crosses another; under one horizontal metal y 6830-6850 (no pad) | cuts in the chip-2 stripped shot, `eof_rows.py row` y 6790-6980 (three runs at each: 5460/5527/5593 at y 6900, 5491/5559/5627 at 6930, 5521/5590/5652 at 6960); `eof_rows.py diag 5412 6770 5640 6998 --step 20 --reach 110` (the line at offset 5-11 at every step); `o_b2.png` (2.1x), overlay `o_ov3.png` (1.85x), stripped and clean |
@@ -3533,7 +3533,7 @@ Run 29, 2026-11-21. Region x 8000-8070, y 16290-17155 (`bc3`'s ground, free). Re
 (`cache/scratch/eof/r29_ov.png`, `r29_n13.png`, `r29_jog.png`, `r29_neck.png`, `r29_t56.png`; overlays
 `r29_o207.png`, `r29_o207n.png`) and text measurements (`survey.md`, run 29).
 
-    eof_w17207 = bc1_dec01_n = NAND(bc1_s0, bc1_s1_n)        (bc1's gate 5; one net through the neck, ?M)
+    eof_w17207 = bc1_dec01_n = NAND(r8_b5_q, r8_b4_q_n)        (bc1's gate 5; one net through the neck, ?M)
 
 | Stretch | What | Evidence |
 |---|---|---|
@@ -3541,8 +3541,8 @@ Run 29, 2026-11-21. Region x 8000-8070, y 16290-17155 (`bc3`'s ground, free). Re
 | the neck, (8025-8050, 16609-16619) | a thin arm, 9-10 px tall, from the head east into the foot of the track x 8056. **Drawn `?M`** (Ambiguity 102). For one metal: both metal shots show a band there (brighter than the ground south of it in chip 1; in chip 2 orange-brown and dimmer than that ground at x 8030-8044: review round 36), with its own lower edge line (y 16618-16620 from x 8026 to x 8068, red 43-81; absent at the control column x 8085; the clean shot has no edge there), chip 2 without a gap (red 114-192), the clean shot is protected tan under it (x 8040, y 16612-16625) where the control column is open green (y 16621-16630), and the chip-2 stripped shot has a ghost band from x 8026 to x 8062 between two dark lines where the control has plain ground; neither the head nor the foot has a contact, so each track's only way on is the other; the next two lines of the bundle step the same way (`bc1_g6_in` at y 16645, `rst_a` at y 16697). Against: chip 1 has a dark notch 6 px wide at x 8046-8051 between the arm and the foot (red 62-70), and the arm is 9-10 px where the tracks are 12-13 | `r29_jog.png` (5.2x, four shots), `r29_neck.png` (8.5x, four shots); `px.py row 16612 7996 8084 4 metal,metal1,acid,acid1b`; `px.py col X 16602 16624 2 metal,metal1` for X = 8032, 8038, 8044, 8047, 8050, 8056; `px.py col 8040 16596 16630 2 acid1b,acid,metal,metal1` and the same at 8085 (control); `textmap.py 7990 16580 8084 16650 3 --acid`; `eof_cchk.py 8013,16612 8056,16612` |
 | the track x 8056, y 16300-16618 | one metal, 13 px, from the foot north to `bc1`'s metal end (`M 8198,15823 x8143 y16170 x8056 y16300`, label `bc1_dec01_n` at (8056,16290)). Bars of 9-11 px at the edges of `rst_a`'s row y 16294-16312 (piece `isrc4`, C: no contact) and at y 16604-16609 (an edge beneath, the same at x 8085); the clean shot's pink strip is unbroken and there is no pad. Beside it, other nets: the track x 8098 ends on a pad with a contact (8098,16515); the track x 8012 from the north turns west at y 16370 | `tl5_tracks.py v 8056 16280 16625 --half 2`; `eof_mrun.py row 16560 7950 8260 16580 16596 16604 16612 16620 16630 16660`; `r29_t56.png` (2.5x, three shots) |
 
-What it says: gate B of the NOR is `bc1`'s decode line "01" (`bc1`'s notes: low when `bc1_s1` = 0 and
-`bc1_s0` = 1), so `eof_w17338` = NOR(`bc1_dec01_n`, `eof_w17124`) = (`bc1_s0` AND NOT `bc1_s1`) AND NOT
+What it says: gate B of the NOR is `bc1`'s decode line "01" (`bc1`'s notes: low when `r8_b4_q` = 0 and
+`r8_b5_q` = 1), so `eof_w17338` = NOR(`bc1_dec01_n`, `eof_w17124`) = (`r8_b5_q` AND NOT `r8_b4_q`) AND NOT
 `eof_w17124`. `tools/unsure.py` lists the net as joined through the `?M`. Seen beside the piece, other nets,
 not drawn (`bc3`): the diffusion-coloured area of Ambiguity 32 has at its north-west corner a heavy-outlined
 ring or box at about (7985-8030, 16560-16600) with a poly from the west (by its look the area's tie, as the
@@ -7419,7 +7419,7 @@ driver lies; the other three lead to the loads.
 48. **Crossings without pads** (piece `n2n`; trap 15): the track x 6775 over the rows of two crossing
     fields and two single rows (y 9984-9998, y 10048-10064), the poly column x 6951 under three horizontal metals, the track x 6991 over ten poly rows
     (among them `rst_ck`'s tap row, `g7700`'s row 3, `tl3_w3982`'s row and `lc1_w7928`'s), the metal y 7000
-    over five vertical polys (`tc2_m6404`'s and the ripple counter's clock among them), the row y 6996 under
+    over five vertical polys (`r8_b5_q`'s and the ripple counter's clock among them), the row y 6996 under
     about ten vertical metals (`rc_stepreq_n`'s and `rst_ck`'s among them), the diagonal under the metal
     y 6830-6850 and the column x 5412 under nine horizontal metals. No pad, no widening and no ring at any
     of them: no contact. The clean shot is not clear of green everywhere (review round 16): under the track
@@ -13812,7 +13812,7 @@ Round 87: no findings.
   rail at y 17590-17650, on east along y 17585-17605); it does not touch `en17`'s metal and is not joined
   to `eof_w17168`'s leg at x 8573 (the reviewer's `t1`, `u1`, `v1`, `w1.png` in `review-37/`). To draw:
   the strap, the two pads, the row and its turn north to its driver. (iii) `eof_w17212` and `eof_w16000`
-  (the item on the ripple counter's clock below). (iv) what `bc1_s0` and `bc1_s1` are (`bc1`'s bus lines
+  (the item on the ripple counter's clock below). (iv) what `r8_b5_q` and `r8_b4_q` are (`bc1`'s bus lines
   y 14832 and its second select: `bc1` (continue)). Seen beside piece `en18`, other nets, not drawn: the
   poly column x 7092-7112 from a pad with a contact (7100,15392) south under this net's metal and
   `ck_out`'s (believed the pad (7100,15262)'s net: `bc1`); a poly row y 16206-16224 under the track
@@ -14064,7 +14064,7 @@ Round 87: no findings.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
-- The list of undrawn things in the northern part of the left bus field ("`lc1_w7780`'s row from x 6450 to its pad (6815,7778) and that pad's metal south"; "the staircase's other pads (6815,8670), (6858,8715), (6905,8670) with their tracks x 6645, 6689, 6733 and poly columns north to pads (6815,8405), (6858,8360), (6905,8405)"; of the tracks over the row y 8040, x 6818, 6861, 6905): drawn by `busl` runs 12-13 (`lc1_w7780`, `tl6_p6143`, `busl_x6603`, `tl5_w2722`).
+- The list of undrawn things in the northern part of the left bus field ("`lc1_w7780`'s row from x 6450 to its pad (6815,7778) and that pad's metal south"; "the staircase's other pads (6815,8670), (6858,8715), (6905,8670) with their tracks x 6645, 6689, 6733 and poly columns north to pads (6815,8405), (6858,8360), (6905,8405)"; of the tracks over the row y 8040, x 6818, 6861, 6905): drawn by `busl` runs 12-13 (`lc1_w7780`, `r8_b7_q`, `r8_b6_q`, `tl5_w2722`).
 - Piece `n2n`, part D ("its neighbours at -1306 and -1439 are the lines of tl5's polys x 5455 and x 5368"): the diagonal -1439 is drawn by `busl` run 13 (`tl5_w2722`).
 - Piece `n2n`, part C, the comment in `trace/eof.txt` "west along y 7000 over ten vertical polys (x 6263-6470, no pad)": there are five polys there (centres x 6280, 6323, 6366, 6409, 6453; `tools/tl5_tracks.py rows row 6240 6490 3 7000`); ten is the count of their edge lines (`busl` run 13's reviewer caught the same miscount on the next metal south). The comment is corrected (comment only).
 - Piece `in350`, part C ("the poly west (seen to x 8312, where it turns north)"): it ends on the pad (8317,17863) of the clock's metal that `tl4` draws from the west (runs 11-12): one of `ck_out`'s open ends is closed.
@@ -14075,7 +14075,7 @@ Round 87: no findings.
 
 ## Corrections (coordinator, from the handoffs of `busl` run 15, 2026-11-21)
 
-- Ambiguities 34 and 39, and the list "the poly Ls under the metals y 7173, 7216, 7303" among the things still undrawn beside its pieces: the four Ls are drawn (`busl`, pieces `ca`..`cd`); the polys under the four arms are `tc2_m6404` (y 7171), `tl6_p6187` (y 7214), `tl6_p6143` (y 7258), `tl6_p6101` (y 7300), and no arm has a contact onto them.
+- Ambiguities 34 and 39, and the list "the poly Ls under the metals y 7173, 7216, 7303" among the things still undrawn beside its pieces: the four Ls are drawn (`busl`, pieces `ca`..`cd`); the polys under the four arms are `r8_b5_q` (y 7171), `r8_b4_q` (y 7214), `r8_b7_q` (y 7258), `r8_b6_q` (y 7300), and no arm has a contact onto them.
 
 ## Corrections (coordinator, from the handoffs of `busl` runs 17-18, 2026-11-24)
 
@@ -14089,8 +14089,8 @@ Round 87: no findings.
 
 - "one more load of `rst_a` ... a contact `bd1` does not draw, a ring at about (13627,16625) on a pad whose poly runs
   east along y 16622": drawn by `bd1` run 3 (pad, contact (13628,16626), row to x 13760).
-- "What `bc1_s0` and `bc1_s1` are" (DISPTMG's second term): `bc1_s0` = `tc2_m6404` = `r8_b5_q` and `bc1_s1` =
-  `tl6_p6187` = `r8_b4_q` (`bc1` piece `s01w` and `tc1` run 12; firm joins). So `bc1_dec01_n` (= NAND(`bc1_s1_n`,
+- "What `r8_b5_q` and `r8_b4_q` are" (DISPTMG's second term): the wire `bc1` called s0 = the wire `tc2` called m6404 = `r8_b5_q` and `r8_b4_q` =
+  The wire `tl6` called p6187 = `r8_b4_q` (`bc1` piece `s01w` and `tc1` run 12; firm joins). So `bc1_dec01_n` (= NAND(`r8_b4_q_n`,
   `r8_b5_q`), low for R8 bits 5,4 = 1,0) selects the delayed term.
 
 ## Corrections (coordinator, from the handoffs of `bd1` runs 4-5, 2026-11-28)
