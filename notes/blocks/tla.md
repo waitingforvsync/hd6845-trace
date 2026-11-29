@@ -3282,9 +3282,9 @@ belongs to one of the four metals below (from y 6575 on everything is `ur`'s).
 
 - **So R2 does not run on south: it is fed from the left array.** Its metal ends at y ~6461, turns east as a link
   50 px wide over the rows y 6403-6421 (`sl_l3`, run 13) and y 6447-6465 (`ur`'s slave clock row), and at x 3089-3133
-  runs south into `ur`'s VCC rail x 3110. `ur`'s own VCC metal at x 2802 begins at y 6719 and is a separate metal
-  (nothing at x 2806 between y 6461 and the VSS link, and nothing below the link to y 6610). `tl1` and `ur` name the
-  two ends `vcc` independently, and the link agrees with both.
+  runs south into `ur`'s VCC rail x 3110. Chip 1 has no metal at x 2806 between y 6461 and the VSS link, nor
+  from the link to y 6610 (`ur` draws a VCC metal at x 2802 from y 6719: not looked at here). `tl1` and `ur` name the
+  link's two ends `vcc` independently, and the link agrees with both.
 - **R1 has a second way to ground**: besides running on south as `ur`'s rail x 2634 it links east to `ur`'s VSS rail
   x 3021, which begins at that link.
 - **No contact on any of the four** in the strip: under them the clean shot is field (pink, with greenish drifts 20-150
