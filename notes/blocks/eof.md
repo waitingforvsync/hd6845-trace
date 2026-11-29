@@ -4072,7 +4072,7 @@ eof_w15128 eof_w15120` holds them, as in `u15500`. The pull-down is four times t
 
 **What it says.** `rst_n` = NOT `rst` and `rst` = NOR(`lpstb_b`, `res_b`) (`lc1`'s gates 3 and 4, firm), so
 `eof_w15128` is `rst` again: high while the RES and LPSTB pins are both low, a fifth copy of the reset in
-`rst`'s sense (after `rst_a`, `rst_b`, `rst_c` and `bl0_w15412`). With piece `u15760`: `eof_w15781` =
+`rst`'s sense (after `rst_a`, `rst_b`, `rst_c` and `rst_ma`). With piece `u15760`: `eof_w15781` =
 NOR(`eof_w15523`, `eof_w15262`, `eof_w15128`) is held low during reset, and outside it is
 NOR(`eof_w15523`, `eof_w15262`). The name stays a placeholder until the two ties are settled or the refresh
 renames it (a reset copy by a marked equation: trap 17). **Believed, not traced**: nothing more; what the

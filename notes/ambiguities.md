@@ -469,7 +469,7 @@ lead is that row (the master list's `lc1` row).
 `notes/blocks/ral.md`; copies in `trace/ral.txt` (RA0-RA4) and `trace/mal.txt` (MA0-MA13).
 Traced: a pass transistor from the input to node a on the strobe (`ral_stb` for RA,
 `ck_out` for MA), a long hold device (gate VSS) from node a to the output, a pull-down
-on `cnt_gab` (RA) or `mal_frc_m#` (MA), and inverter 2 (output = NOT `ral_n1`).
+on `cnt_gab` (RA) or `rst_ma` (MA), and inverter 2 (output = NOT `ral_n1`).
 Inverter 1 (node a to `ral_n1`) is not drawn after three passes.
 
 - Working belief (not extracted): `ral_n1` = NOT node a, so the cell is a static latch,
@@ -480,7 +480,7 @@ Device sizes: re-read item R14. Settle inverter 1 with single shots at 5-6x of
 x 14195-14300, y 4280-4460 in copies s1 and m4.
 
 Resolved 2026-11-17 by `ral` (dp111): inverter 1 traced, `ral_n1` = NOR(`ral_a`, `cnt_gab`) (MA
-copies: NOR(`ral_a_m#`, `mal_frc_m#`)), so out = node a OR force line: a static latch,
+copies: NOR(`ral_a_m#`, `rst_ma`)), so out = node a OR force line: a static latch,
 transparent while the strobe is high, forced high (and set, through the hold device) by the
 force line. FIRM for all 19 copies. Sizes corrected in the cell: inverter 2's pull-down 199/22
 (the whole Z poly is gate), its load 60/37, the pass transistor 68/25, Tf 94/20 (R14 done).
@@ -1437,15 +1437,15 @@ inverter that makes `clk_tl` at y 7889-7945, where it is dark for 22 and 18 px i
 under it in the clean shot, with no ring, no centre and no widening (trap 27). Readings: (a) one metal, dark over the
 box; (b) a contact onto the output of `tla`'s inverter (`clk_tl`). Against (b): no ring, no bright centre, no pad, the
 metal's edges straight; (b) would join the reset copy to a clock line. **Adopted: (a), drawn `?M`**; the names are
-gathered by `@alias tl1_w5978 mal_frc_m0` and `@alias bl0_w15412 tl1_w5978` in `trace/tl1.txt`. Rests on it (run 7):
-it is the only uncertain item between `bl0_w15412` = NOT `rst_n` and the clear of `tl1`'s latch that gates R5's match:
-`tl1_w6022` = NOT(`bl0_w15412` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`) is marked by it alone (the fourteen MA
+gathered by `@alias` lines in `trace/tl1.txt` (`@alias rst_ma tl1_w5978` since the refresh of 2026-11-29). Rests on it (run 7):
+it is the only uncertain item between `rst_ma` = NOT `rst_n` and the clear of `tl1`'s latch that gates R5's match:
+`tl1_w6022` = NOT(`rst_ma` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`) is marked by it alone (the fourteen MA
 stages are firm on the net's other side). Would settle it: a third chip's metal shot; the simulation (does the latch
 clear in reset).
 
 ## AMB-070: the south end of the MA force line (2026-11-29)
 
-From `tl1` run 8 (Tom Seddon; the block's Ambiguities, "Run 8"; review round 8). The thin metal of `bl0_w15412` = NOT
+From `tl1` run 8 (Tom Seddon; the block's Ambiguities, "Run 8"; review round 8). The thin metal of `rst_ma` = NOT
 `rst_n` ends at (2699,18731) over the south edge of copy m13's output poly row (x 2556-2776, y 18713-18736), bare
 ground south of it to the L-shaped rail's arm at y 18777. Is the end a contact onto that poly? For: the metal ends
 exactly on the row, and chip 2's stripped shot has a bright yellow-green oval under the end (x 2695-2706,
@@ -1456,7 +1456,7 @@ widening); the master ends the same way (`ral`'s `cnt_gab` stops over copy s4's 
 pad, no oval: the reviewer's control); the line's ghost in chip 2's stripped shot is green for 45 px north of the row
 too; and a contact would tie the reset copy's wide inverter to MA13's latch output and hold MA13's driver input low
 outside reset. **Adopted: a stub with no contact**, as drawn. The line's last 30 px (y 18702-18731) are not seen to be
-one metal with the rest. If it were a contact, the join at stake is `bl0_w15412` with copy m13's output
+one metal with the rest. If it were a contact, the join at stake is `rst_ma` with copy m13's output
 (`trace/mal.txt`). Would settle it: a third die.
 
 ## AMB-071: line B (`ck_b`) across gate g6 of the clock block (2026-11-29)

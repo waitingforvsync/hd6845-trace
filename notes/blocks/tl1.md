@@ -52,9 +52,8 @@ which stands). Full extraction 2,528 nets (was 2,532: four joins), 4,931 transis
 transistor added.
 
 - **The force line is drawn to its south end: it passes the tabs of MA copies m10-m13 and stops.** From `bl0`'s
-  metal at the pad (2700,15999) the thin metal x 2692-2705 runs on south, 2,700 px, past the pads `mal_frc_m10`
-  .. `mal_frc_m13` (each a tab, as in m0-m9) and ends at y 18731 over the south edge of copy m13's output poly
-  row; south of it is bare ground. So `ral_n1_m#` = NOR(`bl0_w15412`, `ral_a_m#`) for all fourteen copies, each
+  metal at the pad (2700,15999) the thin metal x 2692-2705 runs on south, 2,700 px, past the pads the tabs that `mal` called frc_m10..frc_m13 (each a tab, as in m0-m9) and ends at y 18731 over the south edge of copy m13's output poly
+  row; south of it is bare ground. So `ral_n1_m#` = NOR(`rst_ma`, `ral_a_m#`) for all fourteen copies, each
   firm (`tools/unsure.py --equations ral_n1_m1`): **the reset forces the output stages of MA0-MA13**.
 - **The end is read as a stub with no contact** (Logic, "run 8"; Ambiguities, "Run 8"): both metal shots and both
   stripped shots of chip 1 show it like the plain crossings of the same row in m11 and m12; chip 2's stripped shot
@@ -66,10 +65,10 @@ Earlier status (2026-11-29 02:43 +0000, **run 7**; Tom Seddon, on Claude Fable 5
 which stands). Full extraction 2,532 nets (was 2,542: ten joins), 4,931 transistors, 0 errors, 0 warnings; no
 transistor added.
 
-- **The force line of the MA output stages is followed to its driver: it is `bl0_w15412` = NOT `rst_n`, the wide
+- **The force line of the MA output stages is followed to its driver: it is `rst_ma` = NOT `rst_n`, the wide
   inverter of the bottom-left gate group** (Logic, "`tl1_w5978` south of y 8255"). So the reset forces the output
-  stages of MA0-MA9 (`ral_n1_m#` = NOR(`bl0_w15412`, `ral_a_m#`), each firm in the extraction) and clears the latch
-  that gates R5's match (`tl1_w6022` = NOT(`bl0_w15412` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`); marked, as
+  stages of MA0-MA9 (`ral_n1_m#` = NOR(`rst_ma`, `ral_a_m#`), each firm in the extraction) and clears the latch
+  that gates R5's match (`tl1_w6022` = NOT(`rst_ma` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`); marked, as
   before, by the one uncertain stretch of run 6 at y 7889-7945 and the latch's load ties).
 - **The line is not one straight metal down the left column.** The thin metal x 2690-2703 from the pad (2697,7780)
   passes the tabs of copies m0-m8 and ends on a pad (2697,13852); a poly row y 13844-13861 runs west under the VSS
@@ -89,11 +88,11 @@ transistor added.
   y 6350 over `ur`'s clock generator copy (no contact) to a pad (2326,7779); a poly row y 7770-7790 goes east
   under `ck_out`'s and `clk_tl`'s metals and the VSS rail to a second pad (2697,7780); from it a thin metal
   x 2690-2703 goes south down the left column, and the pad of the force pull-down of `mal`'s first copy
-  (`mal_frc_m0`, contact (2729,8227)) is a tab of it. So `ral_n1_m0` = NOR(`ral_a_m0`, `tl1_w5978`): **the signal
+  (`rst_ma`, contact (2729,8227)) is a tab of it. So `ral_n1_m0` = NOR(`ral_a_m0`, `tl1_w5978`): **the signal
   that clears the latch gating R5's match is the one that forces MA0's output stage**, and (by `ral`'s and `bl0`'s
   sightings of the same metal further south, not drawn) believed all fourteen. Marked: one stretch of the thin
   metal, y 7889-7945 over the tie of `clk_tl`'s load, is an uncertain item (trap 27). The line is drawn to y 8255
-  and goes on south; its driver is not found (`bl0` run 7 has `bl0_w15412` = NOT `rst_n` on a pad (2700,15999) of
+  and goes on south; its driver is not found (`bl0` run 7 has `rst_ma` = NOT `rst_n` on a pad (2700,15999) of
   a thin metal on this track: believed the same line, not joined).
 
 Earlier status (2026-11-18 12:00 +0000, **run 5**; Tom Seddon; two pieces on top of what is described below, which
@@ -768,7 +767,7 @@ below is in `cache/scratch/tl1/survey.md`, "run 6", with its command.
 | 3 | poly row | y 7770-7790, x 2340-2684 | orange between two edge lines in both metal shots in the open (`tools/px.py col` at x 2400, 2540, 2580, 2669); no branch (`tools/eof_tee.py h 7770 7790 2348 2676`: none on either flank) |
 | 4 | pad with a contact | (2697,7780); pad x 2678-2717, y 7762-7796 | as pad 1 (`tools/textmap.py 2590 7745 2740 7812 3 --acid`) |
 | 5 | thin metal, 13-14 wide | x 2690-2703, from the pad south; drawn to y 8255 | `r6_centre.py 2678 2712 ...`; `tools/tl3_thin.py 2690 2704 7790 8300 --thr 176 --min 8` |
-| 6 | tab onto `mal`'s pad `mal_frc_m0` | the cell's own metal, x 2702-2754, y 8214-8250 in this copy; contact centre measured (2729,8227) | `tools/px.py row 8226 2682 2752 2`, `r6_tabs.py`, against the RA master (`tools/px.py col 14158 4296 4366 2`) |
+| 6 | tab onto `mal`'s pad `rst_ma` | the cell's own metal, x 2702-2754, y 8214-8250 in this copy; contact centre measured (2729,8227) | `tools/px.py row 8226 2682 2752 2`, `r6_tabs.py`, against the RA master (`tools/px.py col 14158 4296 4366 2`) |
 
 What decides each connection:
 
@@ -803,7 +802,7 @@ What decides each connection:
   at every height (chip 1 171-180/152 at y 8060, chip 2 184-198/149-172 at y 8085, x 2690-2696), and the clean
   shot is salmon (234-253/147-184) on the column under it. `ral`'s cell has this poly "under the line's metal
   without a contact"; nothing here says otherwise (no ring, no hole).
-- **The pad `mal_frc_m0` is a tab of the line.** `ral_cell` draws the pad's metal as a box that reaches the
+- **The pad `rst_ma` is a tab of the line.** `ral_cell` draws the pad's metal as a box that reaches the
   line (in the RA band the line is `cnt_gab`'s metal y 4353). Here the row through the pad's centre reads, from
   the line east: the line's core x 2690-2696 (chip 2 181-204/133-188), a dark bar x 2700-2704 (80-101), a dim
   stretch x 2706-2710 (chip 2 125-135/72-88, chip 1 120-145/91-133), the ring's west side x 2712-2718 (80-120)
@@ -817,13 +816,13 @@ What decides each connection:
 **Logic.** With the join, `ral_n1_m0` = NOR(`ral_a_m0`, `tl1_w5978`), and `tl1_w6022` = NOT(`tl1_w5978` OR
 `ck_out` AND `tl1_w5706` OR `tl1_w5841`) as before: one signal clears the third latch (the one that gates R5's
 match) and forces `ral_n1_m0` low, which sets MA0's output stage. `tools/unsure.py` lists `tl1_w5978` =
-`mal_frc_m0` as joined only through the `?M` of y 7889-7945; the names are gathered by `@alias tl1_w5978
-mal_frc_m0`, not renamed (trap 17). **Believed, not traced**: the same metal passes the tabs of the other
+`rst_ma` as joined only through the `?M` of y 7889-7945; the names are gathered by `@alias tl1_w5978
+rst_ma`, not renamed (trap 17). **Believed, not traced**: the same metal passes the tabs of the other
 thirteen copies (`ral`'s Not done 3 saw it at y 10250-11350 with tabs to m4 and m5) and is the metal of the pad
-(2700,15999) that `bl0` run 7 drew `bl0_w15412` = NOT `rst_n` onto: then this is the reset, as it is for the
+(2700,15999) that `bl0` run 7 drew `rst_ma` = NOT `rst_n` onto: then this is the reset, as it is for the
 other two latches of the strip (`rcs_x1`).
 
-### `tl1_w5978` south of y 8255: the force line's driver is `bl0_w15412` (traced, run 7; no new `?`)
+### `tl1_w5978` south of y 8255: the force line's driver is `rst_ma` (traced, run 7; no new `?`)
 
 Tom Seddon, on Claude Fable 5.2, 2026-11-29 from 02:29 +0000. Piece `frc1`. Views in `cache/scratch/tl1/`: `r7_s1`
 (0.85x survey), `r7_e1` (2.9x: the north metal's end), `r7_w1`, `r7_w2` (1.14x: the two rows), `r7_p4` (4x, three
@@ -835,7 +834,7 @@ its command.
 | # | Stretch | Where | Read from |
 |---|---|---|---|
 | 4 | thin metal, 13-14 wide, on south from run 6's end | x 2690-2703, y 8255-13830 | `tools/tl3_thin.py 2690 2704 8250 13860 --thr 176 --min 14`; the mosaics; `tools/textmap.py` at one place of each kind |
-| 4a | tabs onto the pads `mal_frc_m1`..`mal_frc_m8` | the cells' own metal boxes; rows through the pads at y 8833, 9440, 10048, 10699, 11306, 12108, 12802, 13454 | `cache/scratch/tl1/r6_tabs.py -5`; `tools/textmap.py 2666 9400 2750 9496 3 --acid` (m2) |
+| 4a | tabs onto the pads the tabs that `mal` called frc_m1..frc_m8 | the cells' own metal boxes; rows through the pads at y 8833, 9440, 10048, 10699, 11306, 12108, 12802, 13454 | `cache/scratch/tl1/r6_tabs.py -5`; `tools/textmap.py 2666 9400 2750 9496 3 --acid` (m2) |
 | 5 | pad with a contact: **the north metal's end** | (2697,13852); pad x 2677-2720, y 13837-13866 | `tools/textmap.py 2654 13812 2744 13906 3 --acid`; `r7_e1` |
 | 6 | poly row west | y 13844-13861, x 2296-2684 | `tools/px.py col` at x 2670, 2575, 2535, 2430, 2385, 2300; `tools/px.py row 13853 2294 2322 2`; `tools/eof_tee.py h 13844 13861 2304 2674`: no branch |
 | 6a | pad with a contact | (2282,13854); pad x 2266-2301, y 13837-13867 | `tools/textmap.py 2246 13818 2342 13884 3 --acid` |
@@ -844,7 +843,7 @@ its command.
 | 8 | poly row east | y 14777-14792, x 2340-2686 | `tools/px.py col` at x 2355, 2470, 2560, 2640; `tools/eof_tee.py h 14777 14792 2352 2674`: no branch |
 | 8a | pad with a contact | (2697,14785); pad x 2680-2716, y 14768-14800 | `tools/textmap.py 2654 14746 2744 14818 3 --acid` |
 | 9 | thin metal, 13 wide, south onto `bl0`'s metal | x 2692-2705, y 14797-15972 (`trace/bl0.txt`: `M 2700,15972 y16026 w=12`, pad (2700,15999)) | `r6_centre.py 2678 2716 14810 .. 15950`; `tools/tl3_thin.py 2690 2704 14796 15990 --thr 176 --min 12` |
-| 9a | tab onto the pad `mal_frc_m9` | row through the pad at y 15578 | `r6_tabs.py -5` |
+| 9a | tab onto the pad `rst_ma` | row through the pad at y 15578 | `r6_tabs.py -5` |
 
 What decides each connection:
 
@@ -924,14 +923,14 @@ What decides each connection:
   15727-15740) and at the ring of `bl0`'s pad (y 15978-15990); widths 2693-2705 in both chips at seven heights. It
   is drawn to y 15980, over `bl0`'s `M 2700,15972 y16026 w=12`.
 
-**Logic.** `bl0_w15412` = NOT `rst_n` (`bl0`'s wide inverter G1; firm) now drives the force gates of MA0-MA9:
-`ral_n1_m#` = NOR(`bl0_w15412`, `ral_a_m#`) for m0-m9, each **firm** (`tools/unsure.py --equations ral_n1_m3`; no
-uncertain item between the inverter and the ten pads). And `tl1_w6022` = NOT(`bl0_w15412` OR `ck_out` AND
+**Logic.** `rst_ma` = NOT `rst_n` (`bl0`'s wide inverter G1; firm) now drives the force gates of MA0-MA9:
+`ral_n1_m#` = NOR(`rst_ma`, `ral_a_m#`) for m0-m9, each **firm** (`tools/unsure.py --equations ral_n1_m3`; no
+uncertain item between the inverter and the ten pads). And `tl1_w6022` = NOT(`rst_ma` OR `ck_out` AND
 `tl1_w5706` OR `tl1_w5841`): the latch that gates R5's match is cleared by the reset, like the strip's other two
 latches (`rcs_x1`), **marked** as before: `tools/unsure.py` lists `tl1_w5978` (the label on the latch's clear row)
 as joined to the rest only through run 6's `?M` at y 7889-7945, and the latch's load ties are `?`. The names are
-gathered by aliases (`bl0_w15412` canonical; `@alias bl0_w15412 tl1_w5978`, run 6's `@alias tl1_w5978 mal_frc_m0`,
-and one line for each of `mal_frc_m1`..`mal_frc_m9`); nothing is renamed. **Believed, not traced**: the metal runs
+gathered by aliases (`bl0`'s w15412 canonical, with `tl1_w5978` and one line for each of the tabs that `mal` called
+frc_m0..frc_m9; the refresh of 2026-11-29 named the net `rst_ma` and merged the tabs' names); nothing is renamed. **Believed, not traced**: the metal runs
 on south of `bl0`'s pad past the tabs of m10-m13 (`bl0`'s port (2700,16026); the two-chip test and the widths at
 y 16050-18700 show a line on the track with the copies' pattern), so the reset forces all fourteen MA stages; and
 since `rst_n` = NOT `rst` and `rst` = NOR(`lpstb_b`, `res_b`), the MA outputs are forced while the RES and LPSTB
@@ -949,7 +948,7 @@ the line through m13, m12, m11), `r8_m10` (2x: m10), overlays `r8_ov1`-`r8_ov3`.
 | # | Stretch | Where | Read from |
 |---|---|---|---|
 | 10 | thin metal, 13-14 wide, on south from `bl0`'s `M 2700,15972 y16026` | x 2692-2705, y 16026-18731 | `cache/scratch/tl1/r6_centre.py 2676 2724 16180 .. 18720` (chip 2 2692-2705, chip 1 2693-2706 at fourteen heights); `tools/tl3_thin.py 2692 2708 16010 19000 --thr 176 --min 12`; `cache/scratch/tl1/r7_side.py 2698 16030 18735 --reach 40`; the mosaics |
-| 10a | tabs onto the pads `mal_frc_m10`..`mal_frc_m13` | the cells' own metal boxes; rows through the pads at y 16273, 17199, 17850, 18500 | `tools/px.py row Y 2686 2718 2 metal,metal1` on each pad's row and 35-37 px off it |
+| 10a | tabs onto the pads the tabs that `mal` called frc_m10..frc_m13 | the cells' own metal boxes; rows through the pads at y 16273, 17199, 17850, 18500 | `tools/px.py row Y 2686 2718 2 metal,metal1` on each pad's row and 35-37 px off it |
 | 11 | **the end** | y 18731, over copy m13's output poly row (x 2556-2776, y 18713-18736 as `mal` places `ral_cell`'s `P 14372,4280:14395,4500`) | `tools/textmap.py 2650 18684 2762 18840 3 --acid`; `r8_end_a`-`r8_end_d` |
 
 What decides each connection:
@@ -1011,12 +1010,12 @@ What decides each connection:
   (`bl0`'s wide inverter) to MA13's latch output: outside reset the wide pull-down would hold MA13's driver input
   low for good. Drawn: the metal to y 18731, no contact.
 
-**Logic.** `ral_n1_m#` = NOR(`bl0_w15412`, `ral_a_m#`) now for all fourteen copies (m10-m13 new; each **firm**:
-`tools/unsure.py --equations ral_n1_m1`). `bl0_w15412` = NOT `rst_n` has, in this package's drawing, fifteen gate
+**Logic.** `ral_n1_m#` = NOR(`rst_ma`, `ral_a_m#`) now for all fourteen copies (m10-m13 new; each **firm**:
+`tools/unsure.py --equations ral_n1_m1`). `rst_ma` = NOT `rst_n` has, in this package's drawing, fifteen gate
 loads (the fourteen force pull-downs and the clear of the latch that gates R5's match, the last through run 6's
 `?M`) and no other end: since `rst_n` = NOT `rst` and `rst` = NOR(`lpstb_b`, `res_b`), every MA output stage is
-forced while the RES and LPSTB pins are both low. Names by aliases as in run 7 (`@alias bl0_w15412 mal_frc_m10`
-.. `mal_frc_m13`); nothing renamed.
+forced while the RES and LPSTB pins are both low. Names by aliases as in run 7 (one line for each of the tabs
+frc_m10..frc_m13); nothing renamed.
 
 ### The load ties, read at their own places (traced, run 9; firm, outside the cells)
 
@@ -1113,7 +1112,7 @@ the ties are drawn firm as `tla`'s are.
 
 **The equations after it** (`tools/unsure.py --equations`): `tl1_w4287`, `tl1_w4070`, `tl1_w4243`, `tl1_w5841` FIRM;
 `tl1_w4678` and `tl1_w4703` DEPEND only in the name of their enable (`rst_ck` with the uncertain items,
-`tl1_w3594` without: AMB-033, `tl3`'s thin metal); `tl1_w6022` only in the name of its clear (`bl0_w15412` /
+`tl1_w3594` without: AMB-033, `tl3`'s thin metal); `tl1_w6022` only in the name of its clear (`rst_ma` /
 `tl1_w5978`: run 6's stretch); `rcs_e4` still has no equation without the uncertain items (its own load's tie, not
 read). `tl1_w4287` and the wire `tl1` called w4095 are no longer among the nets joined only through uncertain items.
 
@@ -1214,8 +1213,8 @@ full: connections identical.
 | `tl1_w5936` | P | (2372-2388,2498) north | driven outside (`tl2`'s upper inverter, by the row y 6237) | the far end of the wire up the west margin: the north-edge poly turns north out of the strip |
 | `vss` | M | (2600-2650,2500) north | - | R1, on north |
 | `ck_out` | M, P | trunk contacts (2365,5847) (`tla`'s) and (2372,6061) | from `tla`'s trunk | the third latch's enable: two gate rows |
-| `bl0_w15412` | M | (2692-2705,15972) | from outside: `bl0`'s wide inverter (`bl0_w15412` = NOT `rst_n`) | run 7: the MA force line's south thin metal meets `bl0`'s metal `M 2700,15972 y16026` at `bl0`'s north port; every end in this package's drawing is a gate (the third latch's clear, the force pull-downs of copies m0-m9). Run 6's port (2690-2704,8255) is gone: the line is drawn through |
-| `bl0_w15412` | M | (2692-2706,16026) | from outside: the same metal of `bl0`, south of its pad (2700,15999) | run 8: the force line on south from `bl0`'s south port past the pads of copies m10-m13 to its end at (2699,18731); every end a gate |
+| `rst_ma` | M | (2692-2705,15972) | from outside: `bl0`'s wide inverter (`rst_ma` = NOT `rst_n`) | run 7: the MA force line's south thin metal meets `bl0`'s metal `M 2700,15972 y16026` at `bl0`'s north port; every end in this package's drawing is a gate (the third latch's clear, the force pull-downs of copies m0-m9). Run 6's port (2690-2704,8255) is gone: the line is drawn through |
+| `rst_ma` | M | (2692-2706,16026) | from outside: the same metal of `bl0`, south of its pad (2700,15999) | run 8: the force line on south from `bl0`'s south port past the pads of copies m10-m13 to its end at (2699,18731); every end a gate |
 | `tl1_w6022` | P | (2817,6195), east | driven here | the third latch's output; row straight under the rails |
 | `tl1_w5936` | P | (2817,6237) east | driven from the east (`tl2`'s upper inverter) | the row under the rails; by the metal x 2500 and the row y 5935 to the wire up the west margin |
 | `vss` | M | (2600-2650,6350) south | - | R1, on south |
@@ -1286,7 +1285,7 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   thin metal is dark for 14 px or more over a load-tie or node box. The 23 such stretches of y 8255-13830 and the
   five of y 14797-15972 are edge lines that cross far beyond the metal, or the metal dim on a poly with the clean
   shot protected under it (Logic, run 7); none lies over a box, and none is greenish in the clean shot with dark
-  metal. If a reader takes one for a box, the join at stake is the line's own continuity (m0-m9 and `bl0_w15412`
+  metal. If a reader takes one for a box, the join at stake is the line's own continuity (m0-m9 and `rst_ma`
   as one net).
 - **Run 7: each tab is read from numbers, not seen** (as m0 in run 6): at 5x and 6x the photos are too blurred
   (`r7_t8`; the reviewer says the same). Between the line's core and the tab there is a dark bar at x 2700-2704
@@ -1473,7 +1472,7 @@ below is kept for its record; of its items only these are open, and none is a pi
   about 66 on its copy), the place 5-7 px west; not changed. The third gate's west end and the
   width of its arm to the plate below (`tl3`: 9 px further west, 27 px wide) were not re-read:
   neither changes a transistor (the arm lies on field).
-- `tl1_w5978`'s driver: **found, run 7**: `bl0_w15412` = NOT `rst_n` (Logic). (`tl1_w6022` and `tl1_w5936` east of x 2817 are `tl2`'s two inverters.)
+- `tl1_w5978`'s driver: **found, run 7**: `rst_ma` = NOT `rst_n` (Logic). (`tl1_w6022` and `tl1_w5936` east of x 2817 are `tl2`'s two inverters.)
 - The six pad contacts (2370,4937), (2500,4894), (2521,5459), (2521,5372), (2372,6061), (2458,4635) were
   re-checked in one mosaic at 3x in both shots (`k_metal.png`, `k_acid1b.png`): ring with a bright
   centre, pad with a green centre, in all six. The other pads were read at 2.05-2.5x only.
@@ -1650,7 +1649,7 @@ Round 1: no findings.
 
 Round 6 (full review, 2026-11-29 02:22 +0000, a fresh agent on Claude Fable 5.2, at commit fd9e2ab1; images in
 `cache/scratch/tl1/review-6/`, 13 used). It covered the piece `frc0` only (x 2300-2760, y 6350-8260). Told to suspect:
-the junction of the thin metal with the pad's metal of `mal_frc_m0` (read from profiles, dim in this copy); whether
+the junction of the thin metal with the pad's metal of `rst_ma` (read from profiles, dim in this copy); whether
 pad 2's metal is apart from `ur`'s metal north of it on the same track and whether anything else leaves the pad; the
 `?M` stretch y 7889-7945, the stretch over the poly column y 8040-8116 and the green spot (2697,8172); a contact or a
 break along the 1,400 px of thin metal x 2327, above all over `ur`'s cell (the follower's candidates), and its end on

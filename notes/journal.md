@@ -2515,7 +2515,7 @@ What they establish (from the tracers' notes; marks as there):
   one tap into `cdp4`'s corner NOR, so **`cdp4_rst` = NOR of the six read selects R12-R17** (firm). The
   two open joins of that NOR are closed (one is left, `ck_a_u`).
 - **A fourth copy of the reset** (`busl` run 9; firm): `rst_n` runs from `lc3` down the west edge of
-  the left bus field (the track x 4909) to `bl0`'s wide inverter: `bl0_w15412` = NOT `rst_n`. Its loads
+  the left bus field (the track x 4909) to `bl0`'s wide inverter: `rst_ma` = NOT `rst_n`. Its loads
   are open. `lc3`'s six diagonals are six through lines out of the field at y 15000 (no tap), and
   `lc2_w8450` has a second branch down the track x 4822.
 - **The end-of-frame lead group's NOR driver output is not CUDISP's by this route** (`eof` runs 25-26;
@@ -2574,9 +2574,9 @@ What they establish (from the tracers' notes; marks as there):
   cross-coupled pair, `bl0_w17610`; it is cleared by `rst` (a line from north of the left bus
   field) or, with the strobe low, by `bl0_w17687` (from `bc1`'s gate group). Its load is a unit of
   `bc3`'s gate column, undrawn. Believed: it times the latching of R16/R17.
-- **The fourth reset copy crosses the left array** (`bl0` run 7; firm to the pad): `bl0_w15412` runs
+- **The fourth reset copy crosses the left array** (`bl0` run 7; firm to the pad): `rst_ma` runs
   through Gap 2 to a pad on the thin metal between the left column's rails; believed `mal`'s force
-  line (a tab to `mal_frc_m9` seen; the thin metal is at the photos' limit and not drawn).
+  line (a tab to `rst_ma` seen; the thin metal is at the photos' limit and not drawn).
 - **Nine tracks of the left bus field on south** (`bl0` runs 8-11): `rst_n`'s other ends, `busl_x6820`,
   `rcs_mv`, `cdp4_bus_s0`, `lc2_w8450`'s second branch, and `lc3`'s six through lines, which enter
   the left array as six diffusion wires about 478 px apart.
@@ -3911,9 +3911,9 @@ What they establish (from the tracers' notes; marks as there):
   south from the strip by a thin metal x 2327, a pad (2326,7779) and a poly row to a pad (2697,7780), and from there
   is the left column's thin metal x 2690-2705 past the force pads of all fourteen MA copies (each a tab), with a detour
   west round the cells between MA8 and MA9 (poly row y 13852, thin metal x 2279-2292, poly row y 14785), onto `bl0`'s
-  pad (2700,15999), where **`bl0_w15412` = NOT `rst_n`** arrives, to its end (2699,18731). So `ral_n1_m#` =
-  NOR(`bl0_w15412`, `ral_a_m#`) for m0-m13 (firm): **the reset forces the output stages of all fourteen MA outputs**,
-  and `tl1_w6022` = NOT(`bl0_w15412` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`) (marked by one `?M` over the tie of
+  pad (2700,15999), where **`rst_ma` = NOT `rst_n`** arrives, to its end (2699,18731). So `ral_n1_m#` =
+  NOR(`rst_ma`, `ral_a_m#`) for m0-m13 (firm): **the reset forces the output stages of all fourteen MA outputs**,
+  and `tl1_w6022` = NOT(`rst_ma` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`) (marked by one `?M` over the tie of
   `clk_tl`'s load: AMB-069). The end is read as a stub with no contact (AMB-070). The track x 2697 carries three metals
   end to end (R44); the thin metal `tla` run 12 took for the left column's ground there is this line.
 - **Every load tie of `tl1`, `tl2` and `tl3` is read at its own place and drawn firm** (`tl1` runs 9-10, `tl2` run 6,
@@ -3928,7 +3928,7 @@ What they establish (from the tracers' notes; marks as there):
   AMB-069. `tl3` runs 19-22 drew supply geometry and cut all three rails end to end (one contact added); no net changed.
 
 R59: none of the group's runs reasoned from "`rst_ck` is a reset copy". The "reset copy" of `tl1` runs 7-8 is
-`bl0_w15412` = NOT `rst_n`, a different line (from the pin, `busl` run 9); `rst_ck` appears in the group only in
+`rst_ma` = NOT `rst_n`, a different line (from the pin, `busl` run 9); `rst_ck` appears in the group only in
 equations as an input name (latch C, `rcs_a2`, `tl1`'s enable), and `tl3` run 21 used the new reading (`rst_ck` = NOT
 `rst_a_n`) for AMB-033. `notes/operation.md`: the tracers' own edits stand (`tl1` runs 7-10: "Reset from the pins", the
 MA outputs, the latches' rows; `tl2` run 6: the step logic's east column; `tl3` runs 14-18: the rows on the pair, latch
@@ -3939,7 +3939,7 @@ Applied: master list rows `tl1`-`tl6` (the parts of `tl1`, `tl2`, `tl3` brought 
 (a test for AMB-022, two geometry remarks on `trace/tla.txt`, run 12's "ground" corrected), `larr` (continue) (the
 force line; the small undrawn units east of it at fourteen places, the thin metals across the detour, the rail's arm
 y 18777-18822), `mal`, `ral` and `bl0` (the force line drawn; `bl0`'s two ports met) and the `rename` row (`tl1_w5978`
-and `mal_frc_m0`..`m13` aliases of `bl0_w15412`, no name proposed; the wire `tl1` called w4095 = `tl1_w4287` firm, may be merged;
+and the tabs that `mal` called frc_m0..frc_m13 aliases of `rst_ma`, no name proposed; the wire `tl1` called w4095 = `tl1_w4287` firm, may be merged;
 proposed `rcs_cond_lat` -> `rcs_cond_inv`). **Re-read list**: R32 done for (c) in `tl1`, `tl2`, `tl3`; R33 a further
 instance (`railprof.py` under `tl3`'s west rail); R34 extended (the line through a turned copy; the copy's shorter VSS
 box); R35 extended (the copies read at `tl1`'s and `tl3`'s places, the method, three (b) measurements; `tl1` run 10's
@@ -3961,7 +3961,7 @@ off), `ral` (Not done 3), `mal` (Not done 2, the stale comment), `bl0` (its two 
 undrawn units and metals) and `tl1` (the cells' rail-box contact 13 px south at `tl3`'s copy). `notes/signals.md`'s
 row `mal_frc_m#` was brought up to date by the tracer. Floor plan: `floorplan.d/tl1.txt`'s route pieces of the force
 line and `tl3`'s VSS feed replace no coarse block of `floorplan.txt` (none overlaps them); nothing trimmed. Ports
-(`tools/ports.py --prefix`, on main as it stands): `tl1` 36 meetings (`bl0_w15412` with `bl0`'s two ports at 0 px), 2
+(`tools/ports.py --prefix`, on main as it stands): `tl1` 36 meetings (`rst_ma` with `bl0`'s two ports at 0 px), 2
 without a partner (`rcs_e4` into `tla`'s pad, `vss` R1 on north); `tl2` 86 meetings, 1 without (`vss` (3110,2500), the
 plane on north); `tl3` 96 meetings (the new `vss` feed with `tlb`'s at 0 px), 5 without (the ports at y 6350 into
 `ur`, which has no ports file).

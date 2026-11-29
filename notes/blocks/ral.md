@@ -383,6 +383,6 @@ right (one turns up at x 14390-14420).
   pad (2697,13852), a detour west round the cells between MA8 and MA9 (poly row y 13852, thin metal x 2279-2292,
   poly row y 14785), and a second thin metal from (2697,14785) past MA9's pad onto `bl0`'s pad (2700,15999) and on
   past MA10-MA13 to its end (2699,18731), a stub over MA13's output poly read as no contact (AMB-070). Its driver
-  is `bl0_w15412` = NOT `rst_n`: `ral_n1_m#` = NOR(`bl0_w15412`, `ral_a_m#`) for all fourteen copies (firm), so the
+  is `rst_ma` = NOT `rst_n`: `ral_n1_m#` = NOR(`rst_ma`, `ral_a_m#`) for all fourteen copies (firm), so the
   reset forces every MA output stage. The poly lying lengthwise under the line in each copy is the middle leg of
   inverter 2's Z-shaped gate (`ral_n1_m#`), not node a's column (`tl1` run 8, from the placement).

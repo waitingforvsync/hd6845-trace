@@ -70,18 +70,18 @@ uncertain item; reviewed (round 10: no findings): the two other ends of `rst_n`'
   ends at about x 7350: a gate of `bc1`'s undrawn column (port). South: the thin metal from the pad
   (5755,15088) ends on a pad (5737,15759), and a poly column goes on south from it under the horizontal
   metals at y 15800 and 15850 into the bottom-left logic (port).
-- The thin metal x 2690-2710 of `bl0_w15412` (run 7) was looked at again at 6.5x in four shots: it runs
+- The thin metal x 2690-2710 of `rst_ma` (run 7) was looked at again at 6.5x in four shots: it runs
   over a diffusion strip of its own width at y 15845-15895 and is at the photos' limit there. It is part
   of the left column's cells (`larr`'s open work) and is left to that package.
 
 Run 7 (Matt Godbolt's session, Claude Fable 5.2; 2026-11-20 11:16 -0600). One piece of wiring, no transistor, no
-uncertain item; reviewed (round 9: no findings): `bl0_w15412` (the fourth copy of the reset) to the left array's left column.
+uncertain item; reviewed (round 9: no findings): `rst_ma` (the fourth copy of the reset) to the left array's left column.
 
-- **Piece `w7`** (wiring, 3,600 px). `bl0_w15412` = NOT `rst_n` runs west on its poly row to a pad
+- **Piece `w7`** (wiring, 3,600 px). `rst_ma` = NOT `rst_n` runs west on its poly row to a pad
   (4909,15415), south on a track to a pad (4868,16086), west as a poly row across the whole left array in
   its Gap 2, north and west to a pad (2700,15999) on a thin metal x 2690-2710 between the left
   column's rails. **Believed, not traced**: that thin metal is the force line of the MA output cells
-  (`mal`'s `mal_frc_m#` pads; a metal tab from it to the pad of `mal_frc_m9` at (2728,15583) is seen), so
+  (`mal`'s `mal_frc_m#` pads; a metal tab from it to the pad of `rst_ma` at (2728,15583) is seen), so
   reset forces the MA outputs through this copy. The thin metal itself is not drawn: it is narrow, dim
   in places, and must be read stretch by stretch (Not done).
 
@@ -158,7 +158,7 @@ finding that changes a connection.
 - **Piece `pin`** (the gate group, x 5850-6330, y 15200-15800; 7 transistors). `lpstb_nres` =
   NOR(`bl0_lpstb_n`, `res_b`) with `bl0_lpstb_n` = NOT `lpstb_b`: **`lpstb_nres` is high while LPSTB is
   high and RES is low, and only then**, the condition in which the reset NOR (`rst` = NOR(`lpstb_b`,
-  `res_b`), `lc1`) does not reset. A third gate on the same rail, `bl0_w15412` = NOT `rst_n`, inverts
+  `res_b`), `lc1`) does not reset. A third gate on the same rail, `rst_ma` = NOT `rst_n`, inverts
   a line that only passes by.
 - **Pieces `g1` and `s7`** (6 transistors and 3,300 px of wire). `lpstb_nres` has one load: a NOR in the
   left column of the memory address counter (`larr`), at the gap between its carry groups s0-s6 and
@@ -213,7 +213,7 @@ finding that changes a connection.
 | `bl0_w17610`'s wire | 7178-7465 | 17595-17795 | from the pad (7188,17605) a metal south to a corner (7192,17786), east to a pad (7384,17779); poly row east |
 | `bl0_w17610` east and north | 7384-7899 | 17373-17795 | poly row y 17768-17790 to a pad (7555,17778); metal y 17771-17785 to a pad (7795,17778); poly to a pad (7880,17777); track x 7875-7889 north to a pad (7882,17389); poly row y 17378-17398 west |
 | `bl0_w17687` east and north | 7424-7942 | 15680-17838 | poly row y 17811-17831 east to a pad (7925,17821); track x 7918-7932 north to a pad (7925,15696); poly row y 15682-15702 west |
-| `bl0_w15412` to the left column | 2684-5600 | 15398-16103 | poly row y 15401-15425 west to a pad (4909,15415); track x 4902-4916 south, corner y 16087, pad (4868,16086); poly row y 16075-16097 west to x 2845; column x 2845-2867 north; row y 15988-16008 west under the supply rail to a pad (2700,15999) on the thin metal x 2690-2710 |
+| `rst_ma` to the left column | 2684-5600 | 15398-16103 | poly row y 15401-15425 west to a pad (4909,15415); track x 4902-4916 south, corner y 16087, pad (4868,16086); poly row y 16075-16097 west to x 2845; column x 2845-2867 north; row y 15988-16008 west under the supply rail to a pad (2700,15999) on the thin metal x 2690-2710 |
 | `busl_x6820` south | 6738-6771 | 15000-17000 | track x 6747-6761 to a pad (6754,16217); poly column to a pad (6754,16562); thin metal on south |
 | `rcs_mv` south | 6950-7040 | 15000-16797 | track x 6964-6978 through a pad (6966,15305) (poly row y 15291-15311 east) to a pad (6970,16175); poly column to a pad (6970,16519); thin metal to a pad (6968,16780) (poly row y 16770-16790 east) |
 | `cdp3_cw_c7` south | 4780-5370 | 15000-15392 | track x 5315-5329 to a contact (5345,15371) on a diffusion box (5325-5370, 15350-15392); diffusion wire y 15362-15382 west |
@@ -228,15 +228,15 @@ finding that changes a connection.
 Traced (extraction, `tools/t.sh bl0 netlist.py`: 8 nets, 7 transistors, 0 errors, 0 warnings):
 
 ```
-bl0_w15412  = NOT rst_n
+rst_ma  = NOT rst_n
 bl0_lpstb_n = NOT lpstb_b
 lpstb_nres  = NOR(bl0_lpstb_n, res_b)          = lpstb_b AND NOT res_b
 ```
 
 | Transistor | W/L | Gate | Between |
 |---|---|---|---|
-| G1 pull-down | 133/23 | `rst_n` | `vss`, `bl0_w15412` |
-| G1 load | 65/33 | `bl0_w15412` | `vcc`, `bl0_w15412` |
+| G1 pull-down | 133/23 | `rst_n` | `vss`, `rst_ma` |
+| G1 load | 65/33 | `rst_ma` | `vcc`, `rst_ma` |
 | G2 pull-down | 51/22 | `lpstb_b` | `vss`, `bl0_lpstb_n` |
 | G2 load | 26/61 | `bl0_lpstb_n` | `vcc`, `bl0_lpstb_n` |
 | G3 pull-down | 71/22 | `bl0_lpstb_n` | `vss`, `lpstb_nres` |
@@ -529,7 +529,7 @@ All six pads are rings with a bright centre in both metal shots and a hole in th
 hole in the clean shot), and the
 metal is bright up to the ring on the side it arrives from (`px.py` rows and columns at each).
 
-### Piece `w7` (run 7): `bl0_w15412` to the left column
+### Piece `w7` (run 7): `rst_ma` to the left column
 
 The poly row of G1's output is one poly from the buried contact to a pad (4909,15415) (a scan of the
 clean shot along y 15408 and 15413, x 4925-5610, finds no stretch of 6 px without poly colour). From the
@@ -546,12 +546,12 @@ rail x 2783-2832 (salmon under the rail, field above and below), to a pad (2700,
 That pad is on a thin metal x 2690-2710 which goes on both ways (bright up to the ring north and south:
 `px.py col 2700 15966 16030 4 metal,metal1`). **Not drawn beyond the pad.** What is seen of it: it runs
 past the pads that `mal` drew as `mal_frc_m#` (the gate tabs of the MA cells' force pull-downs), and at
-y 15575-15581 a metal tab joins it to the pad of `mal_frc_m9` (2728,15583) (`textmap.py 2684 15548 2750
+y 15575-15581 a metal tab joins it to the pad of `rst_ma` (2728,15583) (`textmap.py 2684 15548 2750
 15604 3`: metal levels from x 2690 to 2738 in both chips). North it is followed to a pad (2700,14785)
 (`follow.py 2700 15960 N`), south to at least y 16150. But it is only about 8 px wide in places, the
 two-chip metal test fails on long stretches of it (`tl5_tracks.py v 2697 14700 18700`), a stretch
 y 15852-15900 reads at bare-ground level in chip 2, and at y 15392-15470 it is dim and 6 px west. So
-whether `bl0_w15412` reaches `mal_frc_m9` by one metal is not established.
+whether `bl0`'s line reaches the tab of copy m9 by one metal is not established (since settled: `tl1` runs 6-8).
 
 ### Piece `w8` (run 8): the other ends of `rst_n`'s line
 
@@ -592,7 +592,7 @@ that leaves it west is tan too (red minus green about 10). The strip, y 15362-15
 lines, runs west under the tracks without a break to x 4700 at least (edges at y 15359-15362 and
 15380-15384 at every sample, 24 px apart; where no track covers it, x 5040-5085, it is khaki with
 chip-2 stripped red minus green 9-19 and no poly colour: `px.py row 15371 5020 5100 5`). So the line
-goes on as a diffusion wire into the left array. Between the box and `bl0_w15412`'s row 14 px south
+goes on as a diffusion wire into the left array. Between the box and `rst_ma`'s row 14 px south
 there is field: no transistor.
 
 ### Piece `w10` (run 10): the other five through lines
@@ -772,7 +772,7 @@ something east of x 8360 on the row y 17821; neither end is traced, and which en
 | `rst_n` | P | (7280, 15078-15098) | out | `rst_n`'s poly row on east: a gate band under `bc1`'s rail x 7292-7342, ending at about x 7350 |
 | `rst_n` | P | (5700, 15078-15098) | ? | poly row on west to a pad (4909,15088); a track x 4909 from the north ends there |
 | `rst_n` | P | (5725-5745, 15800) | out | `rst_n`'s poly column south of the pad (5737,15759), into the bottom-left logic |
-| `bl0_w15412` | M | (2694-2706, 15972), (2694-2706, 16026) | out | the thin metal x 2690-2710 through the pad (2700,15999), on north and on south: believed the force line of the MA cells |
+| `rst_ma` | M | (2694-2706, 15972), (2694-2706, 16026) | out | the thin metal x 2690-2710 through the pad (2700,15999), on north and on south: believed the force line of the MA cells |
 | `larr_l0_g0` | D | (2876, 14105-14122) | in | the diffusion wire is one piece with the box of `larr`'s contact (2893,14114) |
 | `larr_cin_s7` | P | (2850, 14559-14574) | out | onto `larr`'s poly row y 14566 |
 | `bl0_w14308` | P | (2405, 14687-14708) | out | the third pad's row runs on west of the pad (not read) |
@@ -1281,11 +1281,11 @@ Round 14: no findings.
   metal from the north, x 2555-2577) east under both rails with no transistor under the vss rail; a
   track x 2493-2512 over `bl0_w14308`'s row; the wide metal west of x 2440; a poly row y 14770-14790
   from the west to a pad (2700,14785), from which a thin metal x 2688-2712 runs south between the rails.
-- **The thin metal x 2690-2710 through the pad (2700,15999)** (`bl0_w15412`): believed the force line of
+- **The thin metal x 2690-2710 through the pad (2700,15999)** (`rst_ma`): believed the force line of
   the MA output cells. To read stretch by stretch at 6x or more in both metal shots: north to the pad
-  (2700,14785) (the tab to `mal_frc_m9` at y 15575-15581; a possible break y 15852-15900; a dim, shifted
+  (2700,14785) (the tab to `rst_ma` at y 15575-15581; a possible break y 15852-15900; a dim, shifted
   stretch y 15392-15470; a short metal y 15860-15870 from x 2720 east), south past y 16136 towards
-  `mal_frc_m10` (2729,16278), and how the other twelve pads are fed. It lies in `mal`'s and `larr`'s
+  `rst_ma` (2729,16278), and how the other twelve pads are fed. It lies in `mal`'s and `larr`'s
   region.
 - `rst_n` (the wire `bl0` called w15088) beyond this package: the gate under `bc1`'s rail at (7292-7342, 15088), and the
   poly column south of y 15800 at x 5725-5745 (the bottom-left logic, `bl1`/`bl2`).
@@ -1309,7 +1309,7 @@ Round 14: no findings.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
-- G1's input ("a track x 4909 from the north reaches the west row's end; source not traced"; Not done, "its west row to the pad (4909,15088) and the track x 4909 north"): traced by `busl` run 9 (piece `p2`; firm). **The line is `rst_n`**, from `lc3`'s port (5475,10400) by a poly row y 10663, a pad (4907,10663) and the track x 4909, 4,400 px south without pad or contact. So `bl0_w15412` = NOT `rst_n`, a fourth copy of the reset in `rst`'s sense (high while RES and LPSTB are both low). The pad's contact is at (4909,15087); the track ends there (bare ground to y 15409, where `bl0_w15412`'s track begins on the same position). The port `P 5700,15078-15098` is met; `busl` drew the last 88 px of the track, the pad and the row from the pad to x 5700 inside this package's region. The label of G1's input is renamed at the next refresh.
+- G1's input ("a track x 4909 from the north reaches the west row's end; source not traced"; Not done, "its west row to the pad (4909,15088) and the track x 4909 north"): traced by `busl` run 9 (piece `p2`; firm). **The line is `rst_n`**, from `lc3`'s port (5475,10400) by a poly row y 10663, a pad (4907,10663) and the track x 4909, 4,400 px south without pad or contact. So `rst_ma` = NOT `rst_n`, a fourth copy of the reset in `rst`'s sense (high while RES and LPSTB are both low). The pad's contact is at (4909,15087); the track ends there (bare ground to y 15409, where `rst_ma`'s track begins on the same position). The port `P 5700,15078-15098` is met; `busl` drew the last 88 px of the track, the pad and the row from the pad to x 5700 inside this package's region. The label of G1's input is renamed at the next refresh.
 - Seven more tracks arrive from `busl` at y 15000 and are not followed: the six through lines `cdp3_cw_c7`..`cdp3_cw_c2` (x 5322, 5279, 5235, 5192, 5148, 5105; the follower's ends (5326,15381), (5284,15859), (5239,16506), (5194,16981), (5151,17462), (5107,17938)) and `lc2_w8450`'s second branch (x 4822; follower: to (4823,16690)). A metal jog on the row y 15088 at x 5400-5500 is another net's track (x 5495 north, x 5410 south), not followed.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
@@ -1358,9 +1358,9 @@ Round 14: no findings.
 
 ## Corrections (coordinator, from the handoffs of `tl1` runs 7-8, 2026-11-29)
 
-- Ports `bl0_w15412 M 2694-2706,15972 out` ("believed the MA cells' force line (a tab to mal_frc_m9's pad at
-  y 15578 seen)") and `bl0_w15412 M 2694-2706,16026 out` ("the same thin metal, on south of the pad"): both are met
+- Ports `rst_ma M 2694-2706,15972 out` ("believed the MA cells' force line (a tab to rst_ma's pad at
+  y 15578 seen)") and `rst_ma M 2694-2706,16026 out` ("the same thin metal, on south of the pad"): both are met
   by `tl1`'s ports at 0 px, same name. The metal (13 wide, x 2692-2705) is the MA force line, drawn north to a pad
-  (2697,7780) and south to its end (2699,18731): `bl0_w15412` forces the output stages of all fourteen MA outputs
-  (`ral_n1_m#` = NOR(`bl0_w15412`, `ral_a_m#`), firm) and clears `tl1`'s latch that gates R5's match (`tl1_w6022`,
+  (2697,7780) and south to its end (2699,18731): `rst_ma` forces the output stages of all fourteen MA outputs
+  (`ral_n1_m#` = NOR(`rst_ma`, `ral_a_m#`), firm) and clears `tl1`'s latch that gates R5's match (`tl1_w6022`,
   marked by one `?M`: AMB-069). Its other end has no contact (AMB-070).

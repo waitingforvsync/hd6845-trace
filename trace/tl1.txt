@@ -700,7 +700,6 @@ M 2697,7770 y7889 w=14
 # this line. The line goes on south (not drawn beyond y 8255).
 M 2697,7945 y8255 w=14
 M 2697,8229 x2714 w=30
-@alias tl1_w5978 mal_frc_m0
 
 # Run 7 (2026-11-29), piece frc1: the line on south of y 8255 to its driver. notes/blocks/tl1.md, "Run 7".
 # The force line is not one straight metal down the left column: it is two metals on the track x 2697, joined by
@@ -743,21 +742,12 @@ P 2340,14776:2686,14793
 P 2680,14768:2716,14800
 C 2697,14785
 # (9) from that pad the thin metal x 2692-2705 SOUTH past MA copy m9 (its pad a tab, as the others) onto bl0's
-# metal through the pad (2700,15999) (trace/bl0.txt, piece w7: M 2700,15972 y16026), where bl0_w15412 arrives:
-# the line's driver is bl0's wide inverter, bl0_w15412 = NOT rst_n.
+# metal through the pad (2700,15999) (trace/bl0.txt, piece w7: M 2700,15972 y16026), where rst_ma arrives:
+# the line's driver is bl0's wide inverter, rst_ma = NOT rst_n.
 M 2698,14782 y15980 w=14
 M 2698,15580 x2714 w=30
-N M 2698,15200 bl0_w15412
-@alias bl0_w15412 tl1_w5978
-@alias bl0_w15412 mal_frc_m1
-@alias bl0_w15412 mal_frc_m2
-@alias bl0_w15412 mal_frc_m3
-@alias bl0_w15412 mal_frc_m4
-@alias bl0_w15412 mal_frc_m5
-@alias bl0_w15412 mal_frc_m6
-@alias bl0_w15412 mal_frc_m7
-@alias bl0_w15412 mal_frc_m8
-@alias bl0_w15412 mal_frc_m9
+N M 2698,15200 rst_ma
+@alias rst_ma tl1_w5978
 # Run 8 (2026-11-29), piece frc2: the force line south of bl0's pad (2700,15999). notes/blocks/tl1.md, "Run 8".
 # (10) the thin metal x 2692-2705 on south from bl0's metal (trace/bl0.txt: M 2700,15972 y16026) past MA copies
 # m10 (placed as m0-m9) and m11, m12, m13 (flipped north-south). Each copy's pad is a tab of it, as in m0-m9.
@@ -776,7 +766,3 @@ M 2698,18499 x2714 w=30
 # m12 (no ring of its own, no hole, no widening). Chip 2's stripped shot alone has a bright oval under the end
 # (notes, Ambiguities, run 8). A contact would tie the reset copy to MA13's latch output. The master ends the
 # same way: ral's line cnt_gab stops over copy s4's output poly at about (16246,4353), with no pad (review round 8).
-@alias bl0_w15412 mal_frc_m10
-@alias bl0_w15412 mal_frc_m11
-@alias bl0_w15412 mal_frc_m12
-@alias bl0_w15412 mal_frc_m13

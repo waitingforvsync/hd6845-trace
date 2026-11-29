@@ -171,14 +171,14 @@ wiring only, no uncertain items: everything that arrives from `lc3` at y 10400 w
   contact) to a pad (5102,10750), where its track starts. South of y 15000 the follower runs each to
   an end about 477 px (the left array's row pitch) below the last: (5326,15381), (5284,15859),
   (5239,16506), (5194,16981), (5151,17462), (5107,17938) (not read: `bl0`'s ground and below).
-- **`rst_n` goes down the west edge of the field to `bl0`'s wide inverter: `bl0_w15412` = NOT
+- **`rst_n` goes down the west edge of the field to `bl0`'s wide inverter: `rst_ma` = NOT
   `rst_n`** (piece `p2`). The poly that `lc3` leaves at (5475,10400) (from `rst_n`'s end pad
   (5473,10207)) turns west at y 10599, steps south-west along a diagonal and runs west as the row
   y 10663 to a pad (4907,10663); the pad's track (x 4909) runs 4,400 px south with no pad or contact
   and ends on a pad (4909,15087), the west end of the poly row y 15088 that `bl0` draws from x 5700
   east as `rst_n`. The last 88 px of the track and the row from the pad to x 5700 lie south of
   this package's region (in `bl0`'s, where no one had drawn them) and are drawn here to close the join.
-  Firm (`tools/unsure.py --equations`: `bl0_w15412` = NOT `rst_n`).
+  Firm (`tools/unsure.py --equations`: `rst_ma` = NOT `rst_n`).
 - **`lc2_w8450` has a second branch into the field** (piece `p2`): the poly that `lc3` leaves at
   (5541,10400) (from the end pad (5540,10165) of the metal that is also line 5 of piece `lc9`) turns
   west at y 10641, steps south-west and runs west as the row y 10706 to a pad (4822,10708); the pad's
@@ -1147,7 +1147,7 @@ stripped shots.
 - **The track x 4909's south end** (view `r9_pad15088.png` 4.4x; overlay `r9_o5.png`): the pad
   (4909,15087), ring and bright centre in both chips, a hole in the clean shot's poly pad; bare ground
   below the pad in both metal shots (`tools/tl5_tracks.py v 4909 15030 15440`: no metal from y 15093 to
-  15409, where `bl0_w15412`'s track begins on the same position: trap 33); field west and south of
+  15409, where `rst_ma`'s track begins on the same position: trap 33); field west and south of
   the pad; the poly leaves east. **The row y 15088** (view `r9_row15088.png` 1.5x, three shots, all
   traces): poly from the pad to `bl0`'s piece at x 5700, with no pad on it; open stretches read poly in
   both metal shots (at x 5511-5526: chip 2 145-163/93-124/51-57, chip 1 146-152/65-90/45; the same gap
@@ -2294,7 +2294,7 @@ Piece `e6`. Traced (no uncertain item): six through lines, no connection in the 
 apart): each ends at one row of the left array's lower part.
 
 Piece `p2`. Traced (no uncertain item): the wire `bl0` called w15088 is `rst_n` = NOT `rst` (`lc1`'s gate 4; `rst` =
-NOR(`lpstb_b`, `res_b`)), so **`bl0_w15412` = NOT `rst_n`**, firm: `bl0`'s wide inverter makes a
+NOR(`lpstb_b`, `res_b`)), so **`rst_ma` = NOT `rst_n`**, firm: `bl0`'s wide inverter makes a
 fourth copy in `rst`'s sense (after `rst_a`, `rst_b`, `rst_c`), high while both pins are low; `bl0`
 follows its output to a pad (4909,15414) and a track south (loads not traced). `rst_n` also runs on
 east from `bl0`'s pad (6320,15088) (its port (6450,15088), "seen to x 6790"). And `lc2_w8450` (the

@@ -3427,7 +3427,7 @@ y 6570 show no partner.
 
 - Run 12, R39's views ("At the driver of `clk_tl` a thin metal x ~2685-2710 runs north-south between the two rails
   with no outline: it is `larr`'s ground, the left column beside the upper rows"): it is the MA force line,
-  `bl0_w15412` = NOT `rst_n`, drawn by `tl1` runs 6-8 from a pad (2697,7780) south (thin metal x 2690-2703; its
+  `rst_ma` = NOT `rst_n`, drawn by `tl1` runs 6-8 from a pad (2697,7780) south (thin metal x 2690-2703; its
   stretch over the tie of `clk_tl`'s load, y 7889-7945, is `?M`: AMB-069). Not a supply.
 - The tie of `clk_tl`'s load (`D 2700,7890:2725,7930`) reads red in chip 2's stripped shot at x 2692-2707,
   y 7910-7940, so it reaches further west and south under that thin metal than it is drawn (`tl1` run 6,
