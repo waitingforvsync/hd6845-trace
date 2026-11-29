@@ -424,8 +424,8 @@ y 3468-3625); two gate rows from the bus field cross it and the node is between 
   contact**: dark for 36 px (y 3532-3568) with no bright centre in either metal shot, protected
   poly and no hole in the clean shot (`textmap.py 4050 3514 4130 3584 3`; `rn2_east.png`, 5x
   four shots: the "ring" there is the stub's rounded end).
-- Load: the node's strip y 3533-3566 runs west under the rail, the gap and the thin metal
-  x 3948-3962, under a plate x 3913-3950, y 3516-3600 to latch A's lower VCC box (`px.py row
+- Load: the node's strip y 3533-3566 runs west under the rail and the gap (not under the thin metal x 3948-3962,
+  as this said until run 17: that metal begins at y ~3606; review round 19), under a plate x 3913-3950, y 3516-3600 to latch A's lower VCC box (`px.py row
   3550 3872 4010 4`, `col 3930 3470 3634 4`). W/L 33/37.
 - **The plate's foot is a pad with a contact (3930,3614): the north end of the thin metal
   x 3948-3962** (`textmap.py 3906 3590 3972 3640 3`: ring, bright centre, green hole; the metal
@@ -1594,7 +1594,7 @@ r|acid g 3930 3978 2 4456 4492 2`; `px.py pt 3940,4473 3948,4471 3957,4482 3957,
   162/160/101, chip 1 half-bright (77-98): trap 26's bright centre over a box; the metal is not widened and the
   clean shot has no round hole. The thin metal's stretch stays `?M 3955,4450 y4497`.
 - Drawn: `P 3913,4440:3953,4455` (the bar), `P 3914,4451:3925,4481` (the arm), `P 3935,4451:3951,4479`,
-  `D 3970,4430:3984,4486`, `D 3936,4466:3972,4479`, `B 3926,4456:3955,4491`, in place of `P 3916,4440:3938,4482`,
+  `D 3970,4430:3984,4486`, `D 3936,4466:3972,4486` (to y 4479 until review round 19), `B 3926,4456:3955,4491`, in place of `P 3916,4440:3938,4482`,
   `D 3966,4430:3984,4486`, `?P 3930,4460:3968,4484`, `?B 3950,4456:3972,4488`.
 
 **`tmn`: the tie of `rcs_mn3852`'s load.** Under the thin metal (chip 2 x 3947-3962). The box sits **on the north
@@ -2630,8 +2630,74 @@ Could not check, by its own account, with what the tracer read at each afterward
 
 Round 18: no findings.
 
+### Run 17 (the last three ties: pieces `tn2`, `tn1`, `tmn`)
+
+**Round 19, full review** (2026-11-29 09:50 +0000; a fresh Claude Fable 5.2 agent, 40 tool uses, images in
+`cache/scratch/tl3/review-19/` (`tn2_*`, `tn1_*`, `tmn_*`); commit reviewed 509ea7b4). Three pieces: `tn2`,
+x 3900-3996, y 3470-3545; `tn1`, x 3904-3996, y 4434-4500; `tmn`, x 3926-3992, y 3768-3846. Told to suspect: at `tn2`,
+whether the dark band east of the centre hides a strip of field, whether the poly enters the box from the bar,
+whether the stripe x 3915-3924 is poly and whether anything leaves its north end, whether the bar ends short of the
+tail, the tail's extent; at `tn1`, whether there is field between the centre and the tail under the thin metal
+(chip 2's stripped shot has a dark line at x 3962-3968), whether the greenish stripe y 4482-4486 or the bright cell
+(3957,4482) is a contact of the thin metal, whether the ground between the arm and the box is poly, whether the
+mirror claim holds; at `tmn`, whether the plate's tab exists and reaches the centre, whether the line y 3803-3806 is
+field, whether the bright centre (3960,3798) is a contact, whether anything leaves east. It was given the claims and
+the changed lines, not the tracer's reasoning. Budget given: the template's 40 images.
+
+What it checked (views at 6-9x in four shots, profiles and text maps):
+
+- `tn2`: the east band is 11-12 px (metal minimum 50-64), where the row of the field cell needs 22 px for an edge,
+  field and an edge, so no strip of field fits; an independent control, the pilot cell's tie (14520-14550,
+  14927-14955), has the same 12 px band between its centre and its joined diffusion; the tail's west edge is 8 px
+  further west on the box's rows; the tail runs into the strip with no edge (down x 3977); the field cell is field
+  in four shots, so the bar does not cross the tail; field north and west.
+- `tn1`: the mirror correlation is 0.79 (chip-2 metal) and 0.82 (chip-1 metal) at zero offset; the arm is poly, with
+  field south and west; the floor x 3954-3960 has diffusion's hue in chip 2's stripped shot (red minus green 20 to
+  42, where field under the metal's ghost is -15 to -41); no contact: the bright cell (3957,4482) is 6 px across and
+  in chip 2 only (red 162; chip 1 at most 97), the greenish stripe is 33 px wide and not a round hole (control: the
+  pad (3930,3614)), the metal does not widen.
+- `tmn`: the plate's east edge line is absent on the rows y 3788-3802 in both metal shots; the tab is orange in
+  chip 1's metal shot, red in chip 1's other stripped shot and salmon in the clean shot, with field below it; the
+  line y 3803-3806 is 5-6 px (0.52-0.68 of the centre) with diffusion's hue on both sides; no contact (the centre
+  cream, 186-200/160-174/127-131, no hole, no pad; chip 1 only half-bright); the gap x 3976-3984 is unbroken green
+  over y 3764-3834; field north.
+- Extraction 0 errors, each of the three loads has its gate on its own node; `opendiff.py`: nothing undrawn.
+
+Findings, all geometry or comment only, each checked by the tracer and fixed:
+
+1. **`tn1`: the box's ground runs on south of the centre to y ~4486**; `D 3936,4466:3972,4479` stopped at y 4479.
+   Confirmed (`r15_raw.py acid1b g 3938 3970 4 4470 4490 2`: down x 3954-3958 the floor reads 107-176 from y 4470
+   to y 4484 with no line; `acid1` the same, 92-158). Inside the `B`. Now `D 3936,4466:3972,4486`. Geometry only.
+2. **A stale comment** above `D 3877,3533:4010,3566` said the strip passes "under the thin metal x 3948-3962".
+   Confirmed (`px.py col 3956 3520 3630 10 metal,metal1 --r 1`: no metal brightness north of y ~3608). The comment
+   and the Logic paragraph on this unit's load say so now. Comment only.
+3. **`tn2`'s arm: its north third (y 3490-3498) is not orange in chip 2's stripped shot** ((3920,3492) 151/150/74,
+   against 159/130/72 at y 3514). Confirmed; that it is poly rests on its blue (55-62 against the tail's 73-86),
+   on chip 1's shots and on there being no line between it and the bar. It joins nothing either way. Noted in the
+   trace's comment. Comment only.
+
+`tools/t.sh tl3 sameconn.py 509ea7b4` and `.venv/bin/python tools/sameconn.py 509ea7b4` after the fixes: connections
+identical (both). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
+
+Could not check, by its own account:
+
+1. `tmn`: the tab's reach across x 3948-3954 rests on one line of 7 px; chip 1's stripped shots show a tan-green
+   sliver at x 3948-3951 before it (the tracer's "x 3948-3950, red minus green 9-19" on the tab's rows).
+2. `tmn`: chip 2's stripped shot is black at x 3958 and east of it from y 3824, and its metal shot has a dim bar at
+   y 3834-3842, so the join of the tail and the strip rests on chip 1's three shots.
+3. `tn1`: chip 2's stripped shot has a line at x 3962-3966 (minimum 50), deeper than and 4 px west of the metal's
+   edge ghost over the continuous strip (row y 4416: minimum 81-88 at x 3968). The join rests on chip 1's two
+   stripped shots and on the floor's hue.
+4. What a box's "centre" is physically cannot be resolved at 12 px.
+
+Round 19: no findings that change a connection.
+
 ## Not done
 
+- From review round 19 (run 17), not checkable in these photos: at `tmn` the tab's last 6 px before the centre
+  (one line of 7 px) and the join of tail and strip in chip 2's shots (it rests on chip 1's three); at `tn1` a line
+  at x 3962-3966 in chip 2's stripped shot between the floor and the tail, deeper than the metal's edge ghost
+  elsewhere (the join rests on chip 1's two stripped shots).
 - **After run 17** the uncertain items left in `trace/tl3.txt`: **the link `?D 4070,4408:4102,4428`** from the
   rail NOR's column to its output box (Ambiguity 9; `rcs_mv`'s equation depends on it alone), to be read at its own
   place as the ties were; and the twelve `?M` stretches of the two thin metals, which these photos do not settle

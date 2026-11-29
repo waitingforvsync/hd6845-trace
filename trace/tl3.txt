@@ -681,7 +681,7 @@ P 3913,4440:3953,4455                 # the bar: the plate below the strip (the 
 P 3914,4451:3925,4481                 # the plate's west arm: orange in both metal shots to y ~4478; field west and south of it
 P 3935,4451:3951,4479                 # the bar's poly south onto the centre
 D 3970,4430:3984,4486                 # the tail: diffusion in the gap from the strip down to y ~4486 (px.py col 3976 4380 4504 4)
-D 3936,4466:3972,4479                 # the box's ground: centre, floor, east into the tail
+D 3936,4466:3972,4486                 # the box's ground: centre, floor, east into the tail; the floor runs on south to y ~4486 without a line (clean shot down x 3954-3958; review round 19), inside the box
 B 3926,4456:3955,4491
 
 # ====================================================================
@@ -713,8 +713,8 @@ P 4144,3600:4164,3672                 # x 4144-4164 (review 9; px.py row 3635 41
 B 4074,3534:4110,3572
 D 4078,3538:4104,3568
 P 4080,3541:4125,3563
-# load: the node's strip y 3533-3566 west under the rail, through the gap, under the thin metal
-# x 3948-3962 and under a plate x 3913-3950, y 3516-3600 to latch A's lower VCC box (px.py row
+# load: the node's strip y 3533-3566 west under the rail, through the gap (no thin metal here: the thin
+# metal x 3948-3962 begins at y ~3606, review round 19) and under a plate x 3913-3950, y 3516-3600 to latch A's lower VCC box (px.py row
 # 3550 3872 4010 4, col 3930 3470 3634 4). The plate's foot is a pad with a contact (3930,3614):
 # the NORTH END OF THE THIN METAL x 3948-3962 (below).
 D 3877,3533:4010,3566
@@ -742,7 +742,7 @@ D 3970,3486:3984,3540                 # the tail: diffusion in the gap from the 
 P 3935,3486:3951,3522                 # the bar's poly north onto the centre
 D 3936,3486:3972,3501                 # the box's ground, east into the tail
 B 3926,3475:3955,3512
-P 3915,3486:3925,3520                 # the plate's west arm: a stripe x 3915-3924 between two edge lines, one poly with the bar (no line at y 3514-3517), blue as poly in three shots; ends y ~3486, field west and north
+P 3915,3486:3925,3520                 # the plate's west arm: a stripe x 3915-3924 between two edge lines, one poly with the bar (no line at y 3514-3517), blue as poly in three shots (its north third, y 3490-3498, is not orange in chip 2's stripped shot: review round 19); ends y ~3486, field west and north
 N D 4030,3550 tl3_e3550
 @alias tl3_e3550 tl3_tm3955_u
 # ====================================================================
