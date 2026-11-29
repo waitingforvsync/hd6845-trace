@@ -568,3 +568,18 @@ this block's to follow.
 ## Corrections (coordinator, from the handoffs of `bd1` run 5, 2026-11-28)
 
 - The correction of 2026-11-19 above ("the signal on track A / line X / the first through line ... **is the reset**"; `rst_ck`, `rst_rc` and `rst_lat` "high while the RES and LPSTB pins are both low, and only then"; "a strobe once per scan line" withdrawn) is itself corrected (`bd1` run 5, piece `eol`; `notes/blocks/bd1.md`, "Run 5"): of the three only the first through line is `rst_a`, the reset. Line X is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (marked: a load's tie), `h_eq_r0_q` being R0's match latched while `ck_out` is high, and track A is `rst_ck` = NOT `rst_a_n`. So `rst_ck`, `rst_rc` and `rst_lat` are `rst_a` OR NOT `h_eq_r0_q`: high during reset and at every character but the one in which the latched R0 match is high, once per scan line, when they are low (taking `h_eq_r0` as high on a match; the comparator was not re-read). The strobe once per scan line is reinstated, inverted, with the reset folded in; a latch "open only during reset" on these lines is open all line long except in that character. What was concluded from the old reading is Re-read item R59.
+
+## Corrections (coordinator, from the handoff of `tl6` run 2, 2026-11-29)
+
+- Geometry only, `trace/tcw.txt` not edited (same ends, same nets; `tl6` run 2, Tom Seddon): `M 6276,2700 y3225
+  w=12` ("runs through the whole stretch (top and bottom not followed)") ends on its second pad (6272,3178): there
+  is no metal on x 6276 from y 3187 to y 3695 (`tools/tl5_tracks.py v 6276 2670 4425`), so the line is drawn about
+  35 px past its end. Its top is drawn by `tl6` (`tcw_m6278`, to the corner (6276,2665) and east).
+- Line 120, `P 6585,3304 6289,3304 6289,3437 6385,3437 w=18` (the gate poly "west, south, east to a pad"): its
+  vertical leg lies under `tcw`'s own metal x 6320, y 3300-3450, not at x 6289, where both metal shots show bare
+  ground (`tools/px.py row 3372 6270 6335 3 metal,metal1,acid1b`: flat ground x 6270-6297, cream 221/160/113 under
+  the metal x 6318-6327; no hole there, so no contact). Same ends. Found by `tl6`'s review round 3.
+- The last leg of `lc3_w9947` (`... x6282 y4410`): the metal lies on x 6272-6279 (`tools/busl_mdrawn.py h 4260 5683
+  6400`: centre 6275), 6 px west of the drawn centre; same ends.
+- `tcw`'s and `fld`'s tracks inside `tl6`'s strip (x 6233-6363, y 2670-4425), which the master list's `tcw` rows list as
+  "not re-read (from `tl6`)", are as the two files draw them (`tl6` run 2).

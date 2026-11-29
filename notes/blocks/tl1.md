@@ -1954,3 +1954,12 @@ Round 10: no findings that change a connection.
   the top of the unit (in `tl3`'s latch A at (3662,3292), `C` y 3280-3304; in latch B 1,606 px south) has its ring
   at y 3292-3318 in chip 2's metal shot at latch A, about 13 px south of the drawn place. Seen at `tl3`'s copies
   only; the master was not looked at (R35(b)).
+
+## Corrections (coordinator, from the handoff of `tl4` run 14, 2026-11-29)
+
+- For the record (nothing here is wrong): at the master of `tl1_ua`'s tie the protected clean shot has two saddles
+  between the box's centre and the strip, at y 4520-4522 and y 4532-4534 (147-154 against 182-201), not one; run 9
+  records the first. `tl4`'s review round 15 looked at `tl1`'s two latch ties again through the protected clean
+  shot: they stand. How a tie's entry is read is now R61 / trap 24 (the flank test): `tl1`'s ties drawn on a
+  "saddle" argument (run 9: `tl1_ua`'s box south side, `tl1_ub`'s east side; run 10: the wide NOR's tie) are on that
+  item's list for one check each.

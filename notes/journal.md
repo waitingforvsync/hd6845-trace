@@ -3982,3 +3982,111 @@ edges, is as wide as the lines are apart; not looked for elsewhere.
 transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no
 former names in the documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%.
+
+## 2026-11-29 21:32 UTC  Handoffs: Matt Godbolt's `tl5` runs 3-5, Tom Seddon's `tl4` runs 13-19 and `tl6` run 2 (2026-11-29)
+
+Twelve handoff files, applied by the coordinator (on Opus 5.5; coordination, no tracing), the rest of the strips
+`tl1`-`tl6`, traced on Fable 5.2 on 2026-11-29 and merged as each run finished: Matt Godbolt's (mattgodbolt) `tl5` runs
+3-5 (7aaec10, d794ca2, 19daf81; review rounds 3-5; **claim kept**, he goes on with R41), Tom Seddon's (tom-seddon) `tl4`
+runs 13-19 (6b9ecec .. 9a99d0c; review rounds 14-20; **claim released** with run 19: the strip is finished) and `tl6`
+run 2 (9261d37; review round 3; **claim released**). Each review a fresh Fable 5.2 agent; none found anything that
+changed a net (geometry-only fixes checked with `tools/sameconn.py`). `tl5` has two handoffs for its merge 19daf81,
+written a minute apart: the earlier (`tl5-20261129-123822-19daf81.md`) holds run 4's text again, word for word, and the
+newer says so and replaces it (the tracer's session ran `tools/claim.py done` on an old scratch file after the write of
+the new one failed); the newer, run 5's, is applied and the earlier removed without applying.
+
+Full extraction after the group (at 9261d37, its last merge, in a temporary worktree): 2,528 nets, 4,931 transistors (as
+before: no transistor added in the group), 0 errors, 0 warnings; 1,047 of 1,464 equations firm (1,025 after group 4);
+113 nets joined only through uncertain items (113), 1,192 uncertain items (1,222). Main as it stands (ffab4cc, with
+`eof` run 72 merged after 9261d37): 2,528 nets, 4,931 transistors, 0 errors, 0 warnings; 1,047 of 1,464 equations firm;
+113 nets joined only through uncertain items, 1,193 uncertain items. Spot checks of the overlays
+(`cache/scratch/refresh/hR-20261129-tl*.png`; the drawn shapes lie on the features): `tl5`'s top inverter's tie box
+under W (`tl5r5-ti`), `tl4`'s lobe box with its stub under the metal of `tl4_w3245` (`tl4r19-lo`, clean and metal
+shots), `tl4`'s plate-to-pad join `P 4850,4690:4900,4702` on the dark line between plate and pad (`tl4r18-ja`), and
+`tl6`'s crossing field's five polys on their columns after the move (`tl6r2-cross`).
+
+What they establish (from the tracers' notes; marks as there):
+
+- **Every load tie of `tl5` is read at its own place and firm** (`tl5` runs 3-5): the two inverters' below latch c
+  (drawn outside the cell `tl5_inv`), the three latches' six (outside `tl1_ua` / `tl1_ub`), the top inverter's with its
+  load's width (64/35; the first round's "field below y 3090" had been read on the strip's flank) and the NOR's (drawn
+  by analogy since the first round, found as drawn). Firm now: `ras_o0_alt2` = NOT `tl5_w4503`, `tl5_w4937` = NOT
+  `tl4_w4068`, `sl0` = NOT `sl0_m_n`, the six latch equations (`tl5_w3550`, `tl5_w3680`, `tl5_w4027`, `tl5_w4160`,
+  `tl5_w4503`, `tcw_c`) and `tl5_w2722` = NOT `tl4_w3113`. Believed to an extent: the lower latch ties (chip 2 cannot
+  show the box's west side under W) and the NOR's tail entry (chip 1's clean shot and `tl3`'s copies). `trace/tl5.txt`
+  has no uncertain item of its own; W over the tie boxes (R41: fourteen stretches listed, not yet drawn `?M`; drawing
+  them will mark `rcs_bc3460`) is the claim's next piece.
+- **Every uncertain item of `tl4` is read at its own place and drawn firm** (`tl4` runs 13-19): the strip's load ties
+  (the two inverters', the latch at y 3906-4390's two outside the cells, the three-input NOR's, the pair's lower load's,
+  the NOR's at y 4990-5170, the strong inverter's, the second latch's three), several against a firm copy of the same
+  build under a thin metal in `tla`, `tl1` or `tl3` found with `tools/findcell.py`; the pair's two `?P` joins "under
+  pads' outlines", each one poly (run 18: the line between plate and pad is the load strip's edge under the poly; at
+  gate 5's column each shot's line lies at a different place with poly in the others); and AMB-034's box (1), the upper
+  node's unused output box, a buried contact with a closed poly stub and no contact to the metal (run 19). Firm now:
+  `rcs_e3` = NOT `bd1_n2`, `tl4_w4025`, `tl4_w4113`, `tl4_w4243`, `tl4_w4545` = NOR(`ck_out`, `rst_ck`, `tla_w3417`),
+  `c4l_l3` = NOT `tl4_w4243` (the counter's L3 line), `tl4_w3245`, `tl4_w3390`, `tl4_w3178`, `tl4_w4686`, `tl4_w4850`
+  and `tl4_w5068`. `trace/tl4.txt` has no uncertain item left (47 transistors).
+- **How a tie's entry is read** (`tl4` runs 13-17, from review rounds 14-15): a light side, or the ring's 4-6 px sliver,
+  is no evidence of an entry: both are found on sides that face field. The entering diffusion's own edge on both flanks
+  of the box, with the ring inside it, is (the flank test); where the tail is as narrow as the box, what lies between
+  its last plain row and the box's centre against a free tail end nearby; and the same build under a thin metal. Ties
+  drawn firm in `tl1`, `tl2`, `tla` and `tl3` on a "saddle" argument are now R61, one check each; no connection is known
+  to be wrong.
+- **`tl6` is found as drawn** (run 2): the whole strip re-read against R43 and traps 30, 32, 33, 40 (all 39 pads on four
+  sides in four shots with a new `tools/tl6_padround.py`, every vertical metal by the two-chip test, cuts for undrawn
+  metals, a sweep with every package's outlines): no row goes on beyond its pad, U1 is one metal through the pad
+  (5757,5632) (the join that takes `rst_ck` into the row y 5632 stands), nothing undrawn; nine horizontal metal
+  stretches, the crossing field's five polys and U5's north poly moved 3-7 px onto their features (connections
+  identical); `tcw`'s and `fld`'s tracks inside the strip are as drawn. Three spots that look like contacts in one chip
+  only are not.
+
+R59: none of the group's runs reasoned from "`rst_ck` is a reset copy". `rst_ck` appears only as a net name: an input of
+`tl4_w4545` (and of other equations quoted unchanged) and the line U1 carries in `tl6`; the tracers' conclusions are
+about ties and joins, not about when a latch is open. `notes/operation.md`: the tracers' own edits stand (`tl5` runs
+3-5: the rows on `tl5`'s gate column and on `ras_o0_alt2`; `tl4` runs 13-16: the two passages on `rcs_e3`, the fourth
+latch's row, "The foot of the middle cluster ... closes five joins" on `tl4_w4545`, `c4l_l3`'s source; runs 17-19 and
+`tl6` run 2 changed nothing there); its header counts are the refresh's.
+
+Applied: master list rows `tl1`-`tl6` (the parts of `tl4`, `tl5`, `tl6` brought to their final state: `tl4` and `tl6`
+done and released, `tl5` with its claim and R41 left; the `tl6` part's "U8's poly east" is drawn by `tlb` run 1; a
+paragraph for the group's runs), `tl4` (continue) (a pointer to the runs, recorded under `tl1`-`tl6`), `tcw` (continue)
+and `r9m` (`tl6` run 2's geometry for their files; `tcw`'s "own bus ... not re-read" done for the part inside `tl6`'s
+strip) and the `rename` row (`tl6` run 2 repeats `tc1` run 12's R8 renames; nothing new). **Re-read list**: **R61 new**
+(tie boxes drawn firm on a "saddle", "weak line" or "lightest side" argument: `tl1` runs 9-10, `tl2` run 6, `tla` runs
+6-10, `tl3`'s tie boxes, as `tl4` runs 13-14 proposed, and `tl5` runs 4-5 added by the coordinator, whose wording of the
+lower latch ties and the top inverter's tie uses such an argument beside the flank test); R32 done for (c) in `tl4` (and
+in `tl5`, not in its list), with `tl5` run 5's `findcell` hits for `tla`'s five loads; R35 extended (the copies at `tl4`
+and `tl5` read; the copies left: `lc1`, `lc2`, `bc2`, `bc3`; a lead for `bc3`'s `tl5_inv`); R41 extended (`tl5`'s W,
+fourteen stretches); R43 done for `tl6`; R26 a line for `tl6`. **Guide**: traps 24 (a box's sides say nothing by their
+weight; the flank test; the narrow tail; a copy under a thin metal via `findcell`), 27 (a copy under a thin metal
+protects only about 10 px), 28 (chip 1's clean shot inside a box in the open is not simply inverted), 32 (each shot's
+own line at a pad's exit; the plate-to-pad line that is a strip's edge under one poly) and 40 (the stripped shot's ghost
+beside a thin metal, and its line along the metal's edge) extended; the runs offered these "for the trap text" and run
+14's wording replaced run 13's as it asked. **Ambiguities**: AMB-026 updated (every tie of `tl4` and `tl5` firm; left:
+the copies in `lc1`, `lc2`, `bc2`, `bc3`); **AMB-034 item (1) resolved** (the unused output box), items (2) and (3) as
+they were. No new entry; `tl4`'s Ambiguity 14 (offered for AMB-026 or AMB-034) was settled by its run 15, and the
+blocks' local ambiguities (`tl4` 13-20, `tl5` 6-16, `tl6`'s 2, read again and standing) stay local. Corrections sections
+in the notes of `tl4` (the third copy of the strong inverter's load is `tl5`'s top inverter's tie, read by `tl5` run 5),
+`tl1` (a second saddle at `tl1_ua`'s master, for the record; its saddle ties under R61), `tcw` (three geometry items and
+the tracks inside `tl6`'s strip) and `r9m` (two metals 6 px off). Floor plan: no fragment changed
+(`floorplan.d/tl4.txt`, `tl5.txt`, `tl6.txt` as they were); nothing trimmed. Ports (`tools/ports.py --prefix`, on main
+as it stands): `tl4` 94 meetings, 5 without a partner (the supply legs and `c4l_gab` south of y 6350, RA's supply north
+of y 2500); `tl5` 92, 2 (`tl4_w4068`'s other metal at (4898,2767), RC's north end on the undrawn band); `tl6` 66, 6
+(`ral_stb`, `tl4_w4068` and the ground leg south of y 6350 into `lc1`'s band; `c4l_gab`, `tcw_c`, `rst_ck` onto drawn
+pads of `tcw` and `fld`); as the handoffs say.
+
+**Not applied, for the owner**: (1) edits to other packages' files, written into their rows and notes: `trace/tcw.txt`
+(`M 6276,2700 y3225` about 35 px past its end; line 120's gate poly leg at x 6289 where it lies under the metal x 6320;
+`lc3_w9947`'s last leg 6 px east of its metal) and `trace/r9m.txt` (U3's and U7's metals about 6 px off); `tcw`
+(continue) is unclaimed, `r9m` done. (2) Gate sizes (`tl4` run 19, "for the coordinator to decide whether it is
+anything"): `tl4`'s gate rows are drawn to the inside of their outlines (18-24 px where the two edge lines are
+26-29 px apart, at all 33 pull-downs; the layer legend's "poly gate 20-22 long" is the same convention), `tl4`'s pair's rows 4 and 5 now to the lines' centres (27 px).
+One convention for the simulation (M7) is a decision for the whole trace; nothing changed. (3) The notes of `tl4` cite
+more scratch scripts (`cache/scratch/tl4/r18_items.py`, `r19_gatelen.py`; `cache/scratch/tla/mat.py`,
+`cache/scratch/tl1/r9_map.py` from run 13): further instances for group 1's tool proposal. No tool proposal of the
+group's own; `tools/tl5_mat.py` (`tl5` run 3) and `tools/tl6_padround.py` (`tl6` run 2) are new tools merged with their
+packages. (4) No rename proposed; the R8 renames wait for the refresh.
+
+`out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931 transistors,
+0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no former names
+in the documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.

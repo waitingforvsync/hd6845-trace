@@ -656,6 +656,20 @@ uncertain tie items, because other files place them: the firm ties are drawn a s
 Not seen at any tie box of these columns: poly through the box's own entry band (10-12 px); a field strip under about
 3-5 px cannot be excluded there by measurement.
 
+Updated 2026-11-29 (`tl5` runs 3-5, Matt Godbolt; `tl4` runs 13-18, Tom Seddon; `notes/blocks/tl5.md`, "Run 3" to
+"Run 5", and `tl4.md`, Logic and Ambiguities 13-19): **every load tie of `tl4` and `tl5` is read at its own place
+and drawn firm.** In `tl5` all twelve: the two inverters' (cell `tl5_inv`, the firm ties drawn outside the cell),
+the three latches' six (outside `tl1_ua` / `tl1_ub`), the top inverter's (with its load's width, 64/35) and the
+NOR's (drawn by analogy, found as drawn); the lower latch ties and the NOR's are believed to the extent the notes
+say (chip 2 cannot show the lower boxes' west side under W; the NOR tail's entry rests on chip 1's clean shot and on
+`tl3`'s copies). In `tl4` the two inverters', the latch's two (outside the cells), the three-input NOR's (another
+build: tail from the north), the pair's lower load's, the NOR's at y 4990-5170, the strong inverter's and the second
+latch's three, several read against a firm copy of the same build under a thin metal in `tla`, `tl1` or `tl3`; and
+the pair's two joins under pads' outlines, one of them the upper load's plate to its pad (run 18). How a tie's entry
+is read (the flank test; a light side or the ring's sliver is no evidence) is R61 and trap 24. **Left of this
+entry**: the copies in `lc1`, `lc2`, `bc2` (`tl1_ua`, `tl1_ub`) and in `bc3`, `lc2` (`tl5_inv`), each to be read at
+its own place (R35).
+
 ## AMB-027: the two `?P` joins of `tc2`'s set/reset latch `tc2_sr` (2026-11-18)
 
 Proposed by `tc2` (dp111, `notes/blocks/tc2.md`). The latch at x 7760-8250, y 5960-6300 (reset
@@ -835,6 +849,15 @@ not drawn; a contact would tie `bd1_n2` (and `rcs_e3`'s input) to VSS. (3) The f
 (4722-4752, 3442-3488) under RA (an elongated ring in both metal shots): perhaps a substrate contact
 of RA; not drawn (no poly, no diffusion). The lesson (a metal about 25 px wide over a box shows a
 bright centre in a dark ring; the clean shot's hole decides) is trap 26.
+
+**Item (1) resolved 2026-11-29** (`tl4` run 19, piece `lo`; review round 20, no findings; `notes/blocks/tl4.md`,
+Ambiguity 20): the heavy box at (4684,3420) is the upper node's unused output box, a buried contact on `tl4_w3390`'s
+diffusion with a closed poly stub that goes nowhere: the build of the lower node's box 174 px south under the same
+metal (correlation 0.72-0.83 in three shots), and not a contact of the metal (the clean shot's red minus green no
+lower than -8 inside it, against -29 and -40 at the metal's two real contacts; no pits in chip 2's stripped shot).
+Drawn firm (`D 4672,3404:4706,3441`, `P 4660,3405:4694,3431`, `B 4672,3404:4703,3440`); believed from the build, not
+seen: that the outline closing it on the west is the stub's end. No equation depended on it; `trace/tl4.txt` has no
+uncertain item left. Items (2) and (3) are as they were: neither drawn, neither looked at again.
 
 ## AMB-035: `tc2_o5175` reaches the gates of `tl3_e3550` and `tl3_e3712` only through `r9m`'s stub join (2026-11-18)
 

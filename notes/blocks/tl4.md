@@ -2837,3 +2837,11 @@ Round 20: no findings.
 ## Corrections (coordinator, from the handoffs of `bd1` run 5, 2026-11-28)
 
 - The correction of 2026-11-19 above ("the signal on track A / line X / the first through line ... **is the reset**"; `rst_ck`, `rst_rc` and `rst_lat` "high while the RES and LPSTB pins are both low, and only then"; "a strobe once per scan line" withdrawn) is itself corrected (`bd1` run 5, piece `eol`; `notes/blocks/bd1.md`, "Run 5"): of the three only the first through line is `rst_a`, the reset. Line X is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (marked: a load's tie), `h_eq_r0_q` being R0's match latched while `ck_out` is high, and track A is `rst_ck` = NOT `rst_a_n`. So `rst_ck`, `rst_rc` and `rst_lat` are `rst_a` OR NOT `h_eq_r0_q`: high during reset and at every character but the one in which the latched R0 match is high, once per scan line, when they are low (taking `h_eq_r0` as high on a match; the comparator was not re-read). The strobe once per scan line is reinstated, inverted, with the reset folded in; a latch "open only during reset" on these lines is open all line long except in that character. What was concluded from the old reading is Re-read item R59.
+
+## Corrections (coordinator, from the handoff of `tl5` run 5, 2026-11-29)
+
+- Logic, "The NOR's tie and the strong inverter's tie" (run 16), and Not done (runs 16-19): "A third copy [of `si`]
+  ... lies in `tl5`'s strip at about (5050,3072) and was not looked at". It is `tl5`'s top inverter's tie, read at
+  its own place and drawn firm by `tl5` run 5 (Matt Godbolt; `B 5033,3054:5054,3077`, `notes/blocks/tl5.md`, "Run
+  5", piece `ti`), with `tla`'s tie of `rcs_u3288_n`'s load, its mirror image at the same y, as the control. So
+  `tl5_w2722` = NOT `tl4_w3113` is firm.
