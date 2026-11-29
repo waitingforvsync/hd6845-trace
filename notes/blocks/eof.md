@@ -1793,6 +1793,18 @@ before the run (`tools/sameconn.py 076c631`).
 - **Checks**: full extraction 2,515 nets, 4,838 transistors, 0 errors, 0 warnings; `tools/sameconn.py
   076c631` (the commit before the run), package alone and all files: connections identical; `tools/unsure.py
   --equations`: `ck_b` and `eof_w17734` firm, as before; `tools/signals.py`: 0 names outside the glossary.
+- **At the merge (2026-11-29 22:07 +0100; the run stopped at the gate on 2026-11-26, see the journal of
+  2026-11-29 on the cost tool)**. Nothing of the run changed; main has moved, and what the bullets above call
+  open has been read from the other end by `bd1` run 5 (2026-11-28, piece `eol`): the inverter that makes
+  `rst_a_n` is a NOR, `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`), so the line this run re-read is high in reset and
+  low once per scan line, in the character of the latched R0 match: not a plain reset copy. With `rl56` the
+  path from that NOR's output through `bd1`'s inverter 2 to the gate poly of `bc2`'s rail column is read end
+  to end, and the full extraction at the merge (2,528 nets, 4,931 transistors, 0 errors, 0 warnings) gives
+  `rst_lat` = NOT `rst_a_n`, `eof_w17734` = NOT `rst_lat`, `eof_w16213` = NOT `rst_lat`, `ck_b` = NOR(`ck_clkn`,
+  `ck_g4`, `eof_w17734`): `ck_b` held low outside reset for the one character per line in which the latched R0
+  match is high (traced as geometry; the sense in that character rests on `h_eq_r0`'s sense, not re-read, and
+  on gate g5 and line B, Ambiguity 230). So "a wrong sense in a unit or in what `rst_a` is" was the second:
+  AMB-062's reading (b) is what the trace gives, and the wire between is right.
 
 ## Inventory
 
@@ -13277,6 +13289,11 @@ Round 87: no findings.
 
 ## Not done
 
+- **At the merge of run 72 (2026-11-29)**: of the list below, item (a)(3) is done by `bd1` run 5 (the inverter
+  that makes `rst_a_n` is NOR(`rst_a`, `h_eq_r0_q_n`); `bd1`'s inverter 2 as drawn), and its words "open only
+  while `rst_lat` is high, i.e. during reset" are superseded: `rst_lat` is also high in every character but
+  the latched R0 match's. What is left for AMB-062 is (a)(1) and (a)(2): gate g5 and line B across g6
+  (Ambiguity 230), and piece `u17690`'s pad and corner. The rest of the list stands.
 - **Next (after run 72)**: the line named `rst_lat` is re-read and stands (`rl56`): item (a) of the list
   after run 71 is done, and it did not settle Ambiguity 226. The bus piece on g5 has its east end drawn
   (piece `cap5`: a pad, a poly, a plain diffusion; no contact from `ck_out`'s line). Open: (a) **what holds
