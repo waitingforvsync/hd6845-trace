@@ -3865,3 +3865,21 @@ the `rename` row for the refresh's look.
 `out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
 transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no former names in the
 documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
+
+## 2026-11-29 21:06 UTC  Cost tool: two responses of `eof` run 72 excused from the model check
+
+By the owner's decision (asked in the `/trace6845` session that resumed `eof`, on Fable 5.2): `tools/costs.py` has a
+table `EXCUSED` of single API responses, by message id, that count as coordination whatever commit follows them, each
+with what it did and why nothing rests on it; the report lists the ones it met under `"excused"`. It holds two
+entries, both of `eof` run 72, 2026-11-25 22:43:57 and 22:44:16 UTC: in this checkout the turn started by review round
+86's completion notification ran on Opus 5.5 (the model `.claude/settings.local.json` pins for coordination) instead
+of the skill's Fable 5.2. The first response ran one read-only measurement (`tools/t.sh eof px.py col`,
+`tl5_tracks.py h`); the second noticed the model and stopped. Nothing was edited or decided on that model: the
+measurement was run again and the reviewer's finding judged again on Fable before the fix (run 72's handoff says so).
+
+Why a table and not a waiver of the gate: with those two responses in the transcripts, check 8b of
+`tools/mergecheck.py` failed `eof` from this account for good (run 72 stopped there on 2026-11-26 with every other
+check passing but a former name in this journal, since corrected), and the rule it guards, that only Fable 5.2
+traces, was kept in substance. The table is a record of exceptions, not a way round the rule: a response whose
+result went into a trace or a note does not belong in it. Before: `eof` 791 Fable and 2 Opus responses; after: 791
+Fable, and the two under coordination. No other package's record changes. Run 72 is merged through the gate next.
