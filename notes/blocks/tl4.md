@@ -1151,8 +1151,8 @@ inverter's load; output `c4l_l3`). Views: `r16_nb.png` (6x, four shots), `r16_si
 both chip-2 shots. Read from numbers, as runs 13-15: `cache/scratch/tla/mat.py LAYER r X0 X1 2 Y0 Y1 2` (one
 channel, 3x3 means as `tools/px.py`) and `tools/px.py`. Three numbers a / b / c are red in chip 2's metal shot /
 chip 1's metal shot / chip 2's stripped shot. Nothing lies over either box (open ground between RA and RB), and
-chip 1's clean shot is inverted inside both (trap 28; `r16_nb.png`, `r16_si9.png`, lower right panels) and is not
-used there.
+chip 1's clean shot differs from the other three shots inside both (trap 28; `r16_nb.png`, `r16_si9.png`, lower
+right panels) and is not used there; what it shows is written down at each piece (review round 17).
 
 **Each has a copy under a thin metal in another package, firm there.** `tools/findcell.py` on each load's rectangle
 (`4790 5040 4960 5150` and `4790 5290 4960 5410`, region 2100-6400 x 2500-6350, four orientations, metal shot and
@@ -1195,10 +1195,21 @@ clean shot; the hits are kept in `cache/scratch/tl4/r16_findcell.txt`):
   (74 / 76 / 116), x 4830 (77 / 61 / 81), the centre from x 4834. The outer one reads 72-81 / 58-76 / 87-95 down
   the box's rows (y 5120-5132), where the tail's own east edge line beside the pocket reads 56-59 / 53-58 / 59-62
   and the box's east line 40-51 / 32-44 / 50-69. By run 14's lesson a weak line shows nothing by itself.
+- **Chip 1's clean shot does not show the tongue** (review round 17; `mat.py acid1b r 4796 4850 2 5092 5140 4`,
+  the same with `rg`). In it a heavy line runs down the tail's east side at x 4816-4818 on the box's rows too
+  (36-55 at y 5116-5132), so the tail widens there by 3-4 px only, and east of the line lies a bright strip
+  x 4822-4828 (137-186 at y 5120-5124, red over green by 44-57) where the other three shots have the two weak
+  lines. It is not simply the other shots inverted. The reviewer found the same pattern at `tl3`'s `tn2`, in the
+  open (in `nb`'s coordinates a line 41-62 at x 4818-4820 and bright 119-176 at x 4824-4828), and chip 1's metal
+  shot agrees with chip 2's (the tail plain to x 4816, 137-145; the zone 61-78), so it is what that shot does in
+  the open and not a difference between the chips. The bright strip is not field of the pocket's kind: the pocket
+  reads 80-92 in that shot (x 4822-4826, y 5100-5104) with red minus green -15 to +20. So (a) below holds in three
+  shots and not in the clean shot.
 - **What shows the entry.**
   (a) **The tongue**: the node's diffusion itself comes to the ring's outer line on exactly the box's rows, and
   no line as heavy as an edge lies between the tail and the centre on any of them (row y 5130, below the centre:
-  81 / 76-90 / 95-111 at x 4822-4824, a rise at x 4826, the box's corner from x 4830).
+  81 / 76-90 / 95-111 at x 4822-4824, a rise at x 4826, the box's corner from x 4830). In both metal shots and
+  chip 2's stripped shot; not in chip 1's clean shot (the bullet above).
   (b) **The inverters' ties** (run 13, firm), the same side of the same kind of box: at `ta` the zone between tail
   and centre reads 79 / 78 / 100 and 76 / 62 / 76 with a rise of 82 / 89 / 118 between. `nb`'s is these, number for
   number.
@@ -1231,17 +1242,24 @@ same down x 4856 and x 4818; `px.py row 5374 4800 4856 2`; `px.py pt 4818,5355 4
   y 5352-5366 (164-170/128-135/80-90), its lower edge bottoms at y 5376 (44 / 61 / 49) and merges there with the
   foot's top edge (y 5380-5382); the foot is orange y 5388-5398 (160-163/112-119/54-61), bottom edge y 5402.
 - **The box hangs on the strip's south side** (x 4806-4834, y 5360-5388). Down x 4818: the strip's top edge
-  (42-45), 8 px of strip (y 5352-5358; 121-130 / 107-120 / 124-133 at y 5354-5356), **one band** y 5360-5366 (64, 42, 41, 54 /
+  (42-45), 8 px of strip (y 5352-5358; 121-130 / 107-120 / 124-133 at y 5354-5356; 4-6 px of it in chip 1's metal
+  shot, and none in chip 1's clean shot, which is dark, 65-83, from y 5348 to y 5358 and bright, 119-171, on the
+  band's rows y 5360-5366: `px.py col 4818 5344 5372 2 acid1b`, review round 17), **one band** y 5360-5366 (64, 42, 41, 54 /
   36, 34, 46, 83 / 69, 71, 60, 58), **the centre** y 5368-5381 (159-168 / 141-146 / 155-163; x 4812-4826, its west
   part 162/128/78, its east part 140/142/76: plain), a south band y 5384-5388 (86, 57, 55 / 54, 60, 67 / 114, 97, 97),
-  a dim sliver y 5390-5392 (76-80), a faint line y 5394 (67 / - / 73), a band y 5396-5400 with poly's colour
-  (118/91/52 at (4820,5398)), and the outline y 5402-5406. West line x 4806-4810 (35-51 on the row y 5374) with
+  a dim sliver y 5390-5392 (76-80), a faint line y 5394 (67 / - / 73), a light band y 5396-5400 (118/91/52 at
+  (4820,5398) in chip 2's metal shot), and the outline y 5402-5406. West line x 4806-4810 (35-51 on the row y 5374) with
   field beyond below the strip ((4800,5388): 148/147/79); east line x 4830-4834 (44-59).
 - **East of the box a pocket of field** (4838-4846, 5370-5376; 136-144 on the row y 5374) between the strip's lower
   edge, which lies at y 5366-5368 right beside the box (down x 4840: 58, 49) and descends to y 5374-5376 by x 4850,
   and the foot's top edge (y 5380-5382). It is too small to class by colour (130/118/71; stripped shot 124/106/72).
 - **The foot** is orange at y 5386-5398 from x 4838 east. West of x 4836 only its lower rows, y 5396-5400, stay
-  light, on to x 4812 (84-133 on the row y 5398), under the box's south band; the poly's west end is the outline x 4806-4810.
+  light, on to x 4812 (84-133 on the row y 5398), under the box's south band. **Their colour does not decide**
+  (review round 17): chip 2's metal shot has 118/91/52 at (4820,5398), but chip 1's has 98/91/53 there and 76/74/31
+  at (4826,5398), red about equal to green, where the foot reads 168/79/44 at (4850,5392). What shows the poly west
+  of x 4836 is its outline: the foot's bottom edge line (59-72 on the row y 5404 in chip 2's metal shot) runs
+  unbroken west to x 4812 and turns north there into the box's west line x 4806-4810 (the reviewer's `review-17/
+  si_q7.png`, `si_sw.png`).
 - **What shows the entry.**
   (a) **One band of a single line's width between the strip and the centre.** The strip's last plain row above
   the box is y 5356-5358 and the centre's first y 5368-5370, 10-12 px apart, and what lies between is one band
@@ -1498,8 +1516,13 @@ The tracks, as far as each is drawn:
    one saddle (135-139, against 57-90 for the box's lines) to the strip. The flank test holds on the west side
    only (east of the box the strip's lower edge is in line with the band). **Not explained**, as at `na`: under W
    the junction is a saddle of 4 px, here in the open a band of 10 px. Poly through `nb`'s band y 5106-5114 and
-   through `si`'s south band is not seen. Chip 1's clean shot is inverted inside both boxes in the open (trap 28)
-   and was not used. Drawn firm, as `tl3`'s and `tla`'s ties are.
+   through `si`'s south band is not seen. Chip 1's clean shot differs inside both boxes in the open (trap 28) and
+   was not used; it is not simply inverted (review round 17): at `nb` it has a heavy line down the tail's east side
+   on the box's rows too (x 4816-4818) and a bright strip where the other shots have the two weak lines, so the
+   tongue is seen in three shots and not in that one (`tl3`'s `tn2` in the open reads the same way in it); at `si`
+   it shows no strip above the box. West of x 4836 the foot's poly at `si` is shown by its outline (the bottom
+   edge line running on to x 4812 and turning north into the box's west line), not by colour. Drawn firm, as
+   `tl3`'s and `tla`'s ties are.
 
 ## Review
 
@@ -2071,6 +2094,64 @@ The reviewer reported no finding that changes a connection and two of geometry. 
 `connections identical`.
 
 Round 16: no findings that change a connection.
+
+### Round 17: full review of the NOR's tie and the strong inverter's tie, pieces `nb` and `si` (2026-11-29 15:48 +0000, commit 1ab7d965, images `review-17/`)
+
+One fresh agent (Claude Fable 5.2), a full review of the batch of two pieces (run 16; seven shapes, no transistor).
+Told to suspect: at `nb` whether the tail really is wider on the box's rows or keeps its east edge line all the
+way down, whether a diffusion enters the box through the two weak lines or the box faces field there, whether the
+pocket (4818-4826, 5094-5106) is field, poly or diffusion, whether the plate's poly reaches the centre, whether
+`tl3`'s copy under the thin metal is this build at the stated mapping and what the clean shot shows there, and
+whether the clean shot here is inverted or shows a real difference; at `si` whether the box's north band lies on
+the strip or is the strip's lower edge stepping round a box on field, whether the 8 px above the box are the strip,
+whether the foot's poly runs west of x 4836 and north into the box, whether the foot overlaps the strip anywhere,
+what the pocket east of the box is, whether `tla`'s copy is this build at the stated mapping, and the stated
+difference between the two places; at both the widths and edges of the new items.
+
+Checked (nine images: `nb` at 6x and `si` at 7x in four shots, an overlay of each, `si`'s context and its
+south-west corner, `tl3`'s `tn1` at 7x, and the copies side by side at the stated mappings, `nb_copies.png`,
+`si_copies.png`; the rest with matrices at 2 px, `px.py`, the extraction and `unsure.py --equations`). At `nb`: the
+tail's east edge line at x 4814 ends at y 5110 and the tail is plain at x 4814-4818 on the box's rows; the pocket
+is plain and greenish, not poly, in all four shots; the box has a ring on every side and its centre lies inside
+the plate's outline; field south and east (stripped shot, red minus green -6 to +4); no poly crosses the tail.
+At `si`: one band of about 9 px (41 / 34 / 58) with no room for an edge, a gap and an outline; the control box
+`B 4815,4705:4850,4742` reads the same (one band, minimum 35-45); the pocket is not poly; field south of the foot
+(red minus green -1 to +1), so no transistor even if the foot touches the strip; the poly cannot cross the strip
+(the inverter's gate row ends 8 px north). The copies: `tn1`, `tn2` and `tla`'s tie are the same builds at the
+stated mappings, to 2-4 px, and the clean shot's numbers under the thin metals are as stated (`tn1`'s line
+117-140, `tla`'s saddle 136). Extraction: the two loads (36/41 and 73/35) have their gates on their own outputs,
+no extra transistor; `c4l_l3` FIRM; `tl4_w5068` depends only on `?P 4620,4908:4642,4924`. Widths and edges of the
+items within 3 px. Could not check: poly through `nb`'s band y 5106-5114 and `si`'s south band, and the diffusion
+itself across `nb`'s west zone and `si`'s north band (in no shot of these copies); the findcell scores; `tl5`'s
+third copy; the inverter tie `ta` (it measured `tb` again, which matches `nb`'s west zone).
+
+The reviewer reported no finding: nothing that changes a connection and nothing of geometry. It made three remarks
+on what the notes and one comment of the trace said. All three confirmed by the tracer, and the text corrected (no
+shape changed):
+
+1. **At `nb` chip 1's clean shot is not simply inverted, and the tongue is not seen in it** (text only). It has a
+   heavy line at x 4816-4818 down the tail's east side on the box's rows too, and a bright strip at x 4822-4830
+   where the other shots have the two weak lines; `tl3`'s `tn2` in the open shows the same; chip 1's metal shot
+   agrees with chip 2's, so it is not a difference between the chips. Confirmed: `mat.py acid1b r 4796 4850 2 5092
+   5140 4` has 36-55 at x 4816 and 44-51 at x 4818 on y 5116-5132, and 137-186 at x 4822-4828 on y 5120-5124 with
+   red over green by 44-57 (`mat.py acid1b rg 4810 4832 2 5096 5132 4`); the pocket reads 80-92 there. The notes'
+   section, Ambiguity 17 and the header sentence now say that the tongue is seen in three shots and not in the
+   clean one.
+2. **At `si` "poly's colour" for the foot's lower rows west of x 4836 was too strong** (text and a comment of the
+   trace). Chip 1's metal shot has red about equal to green there (98/91/53 at (4820,5398), which the tracer's own
+   `px.py pt` had and did not weigh). What shows the poly is the foot's bottom edge line running unbroken west to
+   x 4812 and turning north into the box's west line. Confirmed: the tracer's matrix of chip 2's metal shot has
+   59-72 along y 5404 from x 4812 to x 4836 and the west line x 4806-4810 from y 5360 to y 5394. Notes and the
+   trace's comment corrected.
+3. **At `si` the strip above the box is thinner in chip 1** (text only): 4-6 px in its metal shot (107-120 at
+   y 5354-5356), none in its clean shot (dark from y 5348 to y 5358, bright 119-171 on the band's rows). Confirmed:
+   `px.py col 4818 5344 5372 2 acid1b` reads 65-83 at y 5348-5358 and 119-171 at y 5360-5366. Written into the
+   notes.
+
+`tools/t.sh tl4 sameconn.py 1ab7d965`: `connections identical`; `.venv/bin/python tools/sameconn.py 1ab7d965`:
+`connections identical`.
+
+Round 17: no findings that change a connection.
 
 ## Not done
 

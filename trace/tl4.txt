@@ -418,7 +418,7 @@ C 4925,5068 s=22x30
 # in x (x_t = 8783 - x, y_t = y - 650), feature for feature to 2 px. The plate's lower band orange y 5092-5104, one
 # band y 5106-5114, a plain centre x 4832-4846, y 5118-5127, the plate's east arm x 4856-4870 beside the box; the
 # tail's east edge line x 4814 beside the pocket (56-59 / 53-58 / 59-62: red in chip 2's metal shot / chip 1's /
-# chip 2's stripped shot); on the box's rows the tail is plain to x 4818 without a line (a tongue y 5114-5136, its
+# chip 2's stripped shot); on the box's rows the tail is plain to x 4818 without a line in those three shots (chip 1's clean shot keeps a line x 4816-4818: notes) (a tongue y 5114-5136, its
 # top and bottom edges in line with the box's top band and bottom line), then two weak lines x 4822 (74 / 61 / 91)
 # and x 4830 (77 / 61 / 81) with a rise between, then the centre: the west side of the inverters' ties (run 13),
 # number for number, and lighter than the same side of tl3's tn2 in the open. At tn1 a thin metal lies over that
@@ -501,7 +501,7 @@ P 4835,5380:4908,5402                 # the plate's foot, west to a heavy box on
 # strip is plain y 5350-5366 on both flanks (its lower edge y 5372 west of the box, y 5374-5376 east of the pocket
 # of field (4838-4846, 5370-5376)) and 8 px wide above the box (y 5352-5358); one band y 5360-5366 (41 / 34 / 58:
 # red in chip 2's metal shot / chip 1's / chip 2's stripped shot), a plain centre x 4812-4826, y 5368-5381, a south
-# band y 5384-5388, and the foot's lower rows (y 5396-5400, poly colour) on west to x 4812 below it. One band of one
+# band y 5384-5388, and the foot's bottom edge line on west to x 4812 below it, turning north into the box's west line. One band of one
 # line's width between the strip's last plain row and the centre's first (10-12 px apart): the band where the leg
 # meets the box on the pair's upper leg (B 4815,4705:4850,4742), number for number. At tla's copy thin metal W lies
 # over the box and chip 1's clean shot, protected, is tan from the centre through one saddle (135-139, where the
