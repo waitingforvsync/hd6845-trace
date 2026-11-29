@@ -438,7 +438,8 @@ field), `k1.png`; overlays `ob1.png`, `ob2.png` (3.6x), `ob3.png` (2.8x).
   4675-4712 x 4828-4872) onto a poly west along y 4840-4860 to a pad with a contact (4580,4850)
   on the track x 4581, and east, under RA, a segment y 4848-4875 (a field band y 4830-4845 under
   RA separates it from the VSS box above).
-- **Gates 4 and 5** (y 4880-4900 and y 4925-4946) cross the stack below that, in series, down to
+- **Gates 4 and 5** (y 4880-4900 and y 4925-4946 as first drawn; y 4880-4907 and y 4923-4951 west of RA and
+  5-8 px further north under it since review round 19) cross the stack below that, in series, down to
   a second VSS (the column's foot y 4945-4965 and a box under RA with a contact (4747,4975)).
 - **East of RA each node has a leg with one more pull-down, gated by the other node:**
   - `tl4_w4686` runs east under RA (y 4670-4705) into the open (x 4795-4848) and south as a leg
@@ -1569,14 +1570,19 @@ row y 5011-5033, gate 1 of the NOR below.
   (103-161/64-98) from y 4914. Chip 2's stripped shot: the pad's pale interior (182-215/141-167) to y 4910, **one
   line y 4912-4920** (min 69/22/21 at x 4626, 71/53/29 at x 4634, 51/14/17 at x 4622, 56/39/28 at x 4638; red over
   green), the orange column (146-180/100-121) from y 4922. Chip 1's clean shot: **salmon straight through
-  y 4902-4916** (203-218/149-162/97-111 at x 4626, 196-239/160-180 at x 4634), a dip at y 4922-4926 at x 4626 only
-  (70/55/38), none at x 4634 (94/42/32 there is the column's red-brown) and none at x 4638 (salmon fading,
-  154/137/101, 131/91/78, 103/46/42), then open-poly red-brown (111-128/59-67) from y 4928.
+  y 4902-4916** (203-218/149-162/97-111 at x 4626, 196-239/160-180 at x 4634), then **a dip across the whole
+  column** at y 4922-4926 (71/71/55 at x 4624, 81/51/33 at x 4628, 99/58/42 at x 4630, 102/52/39 at x 4632,
+  107/58/48 at x 4636; at x 4638-4640 it lies at y 4932-4934, 98/49/35 and 92/52/32), red over green everywhere
+  but on the west rim, then open-poly red-brown (120-178/57-102) from y 4928-4936. (Run 18 first wrote "at
+  x 4626 only", from three columns; review round 19 measured the rest, confirmed.)
 - **Each shot's line lies where the other shots have poly.** Chip 2's stripped shot has its line at y 4912-4920,
   where chip 2's own metal shot has the ring's outer edge (y 4914) and orange poly from y 4916 and chip 1's clean
   shot is salmon: it is the ghost of the pad metal's edge. The clean shot's dip is at y 4922-4926, 10 px beyond
-  the pad's metal, on one column of three: the bar at the edge of the protected margin (trap 2), where both metal
-  shots and chip 2's stripped shot have plain orange poly. The metal shots' ring covers y 4902-4914, where the
+  the pad's metal: the bar at the edge of the protected margin (trap 2), where both metal shots and chip 2's
+  stripped shot have plain orange poly. **Control for the bar, a poly that is certainly one**: gate 1's row
+  beside the metal x 4626 (`px.py row 4718 4630 4672 3 acid1b,metal`): salmon to x 4639, the bar at x 4645-4651
+  (76/56/49 at x 4648), red-brown (136-154/79-109) beyond, with the row orange without a break in the metal
+  shot. The bar has the same depth there as here. The metal shots' ring covers y 4902-4914, where the
   clean shot is salmon and chip 2's stripped shot the pad's interior (to y 4910).
 - Registration, so that lines 8 px apart are not one line: `px.py col 4662 4868 4956 2 all` (rows 4 and 5, 36 px
   east): chip 2's two shots have the rows' edges at the same y (4880-4882, 4906-4908, 4924-4926, 4948-4950),
@@ -1589,10 +1595,28 @@ row y 5011-5033, gate 1 of the NOR below.
 - **Control, the pad's true edge** (west, field beyond; the same row): the ring x 4609-4618 and then plain ground
   (152/146/79) in the metal shots; in the clean shot salmon, a red outline (150/91/77, x 4615), pink
   (176/117/103, x 4612) and green field (129-131/156-168, x 4600-4603). The south side has none of that.
+- **Control, a real gap at the column's own foot** (found by review round 19, confirmed): between gate 1's row
+  of the NOR (the column's south end, to y 5033) and the pad of `tl4_w5068` below it (`px.py col 4630 5020 5062 2
+  all`): an edge line (78-81, y 5034-5036), plain ground (121-142/116-143/77-86 in chip 2's metal shot,
+  124-127/120-123 in chip 1's, khaki-green 80-86/79-105 in the clean shot; y 5040-5044), the pad's ring from
+  y 5048: two edge lines 16 px apart with plain ground between, in all four shots. That is what the column not
+  joined to a pad looks like; the junction with gate 4's pad has no plain ground in any shot.
 - The control gap of `ja` (28 px, plain ground between two edge lines) applies here too: the metal shots have
   10-12 px of ring between the pad's centre and what lies beyond it, on the west, east and south sides alike.
 - No copy search: a pad with a column leaving it is not a cell (`findcell` on 4596-4660 x 4866-4960 was stopped
   after eight minutes without a line of output).
+
+**Gate rows 4 and 5 are longer than drawn and step north under RA** (review round 19, outside the two pieces;
+geometry only). West of RA row 4's edge lines are at y 4880 and y 4906-4908 and row 5's at y 4922-4924 and
+y 4949-4951 (`px.py col 4662`, `col 4700`, `col 4716`: both metal shots and chip 2's stripped shot), where the
+trace had y 4880-4900 and y 4925-4946. Under RA the rows lie further north: row 4 at y 4876-4899 from RA's west
+edge (clean shot down x 4740, x 4750, x 4764: red outlines at y 4876 and y 4898; the dark lines across RA in
+chip 2's metal shot at y 4872 and y 4900-4902), row 5 at y 4918-4944 from x 4755 (`px.py row 4920` and `row
+4948`: the outline's red at y 4920 from x 4751 east, diffusion's tan at y 4948 from x 4763 east; down x 4764 the
+band is y 4918-4943, down x 4740 still y 4924-4950). Each row is now two rectangles (`P 4640,4880:4734,4907` and
+`P 4728,4876:4786,4899`; `P 4640,4923:4757,4951` and `P 4750,4918:4786,4944`; overlay `r18_fix_rows.png`,
+4.2x): gates about 24-28 px long, where 20-21 were drawn. The NOR's gate 1 row ends at x 4785 (clean shot, `px.py
+row 5022`: salmon to x 4784, green from x 4788), drawn to x 4786 (was 4792).
 
 **Seen and not seen.** `ja`: seen, orange poly on both sides of one 8 px line in both metal shots, the line's
 likeness to the strip's other edge and to the control, open-poly colour through it in the clean shot. Not seen:
@@ -1849,7 +1873,7 @@ The tracks, as far as each is drawn:
    the same plate, where a real gap nearby is two edge lines with plain ground between (28 px). Poly colour on
    the line's own 8 px is not seen in any shot. `jb` (`P 4620,4908:4642,4924`): the three lines between gate 4's
    pad and gate 5's column are each one shot's own (chip 2's stripped shot y 4912-4920, the clean shot y 4922-4926
-   on one column, the metal shots' ring y 4902-4914) and each lies where other shots have poly; on y 4912-4914
+   across the column, the metal shots' ring y 4902-4914) and each lies where other shots have poly; on y 4912-4914
    only chip 1's clean shot has it. Drawn firm. What would change it: a shot with the metal off and no ghost at
    the pad's edge.
 
@@ -2532,6 +2556,61 @@ changed):
 `connections identical`.
 
 Round 18: no findings that change a connection.
+
+### Round 19: full review of the pair's two joins, pieces `ja` and `jb` (2026-11-29 17:18 +0000, commit 07123c44, images `review-19/`)
+
+One fresh agent (Claude Fable 5.2), a full review of the batch of two pieces (run 18; two items made firm, no
+transistor). Told to suspect: at `ja` whether the dark line at y 4690-4696 hides a gap between two polys instead
+of being a diffusion edge under one, whether what lies east of the metal pad's ring is the pad's poly, whether the
+strip's south edge is at that line, whether anything else leaves the plate or the pad, and whether the copies
+named in other packages are the same build; at `jb` whether the column starts at the pad or is a separate poly
+ending short of it, the registration of the shots, another driver for the column (its south end and flanks), and
+whether the pad's east exit is itself a join; at both, whether the photos support firm at all.
+
+Checked (eight images; `px.py` profiles, overlays, the extraction, `unsure.py --equations`): `ja`: line S is one
+line in both metal shots down x 4888, 4892 and 4896, equal in width and depth to line N, orange on both sides (the
+trace comment's numbers reproduce); the pad's east part is poly over field (green 102-119, like the plate north of
+line N), salmon to x 4897 in the clean shot; nothing else leaves the plate or the pad, and a real 13 px gap (pink,
+192/117/127) separates the pad from the stub at y 4738-4750; a pinkish 4 px tint under the pad in the clean shot
+(176/100/102, y 4698-4702) is a colour fringe (chip 1's metal shot has orange there, the mirrored copies have
+none); the copies in `bl0`, `tc2` and `lc2` by overlay and both of `lc3`'s by profile are the same build with the
+same single line. `jb`: the clean shot is flat salmon through y 4904-4918 at the column's width; chip 2's stripped
+shot has one 8 px line at y 4912-4918 where chip 2's metal shot is orange from y 4916; registration within 2-3 px;
+the east exit reads the same; no other driver (both flanks and the south end are field; rows 4, 5 and the NOR's
+row end at x about 4785 with field beyond; row 5 is separate from the leg's gate, field x 4788-4798). The three
+equations are as claimed and firm.
+
+Findings, none of which changes a connection:
+
+1. **The clean shot's dip at y 4922-4926 crosses the whole column, not "x 4626 only"** (the trace comment and the
+   notes): 81/51/33 at (4628,4924), 99/58/42 at x 4630, 94/42/32 at x 4634, against 120-141 further south, red
+   throughout; and it matches the margin's bar on a certainly continuous poly (gate 1's row beside the metal
+   x 4626, 76/56/49 at (4648,4718) against 140/82/57 beyond). **Confirmed** (`px.py col` at x 4624-4640, y 4916-4942;
+   `px.py row 4718 4630 4672 3`): my "none at x 4634 and x 4638" was wrong (at x 4638-4640 the dip lies 8 px
+   further south). A statement, not a shape: the comment and the notes corrected; the reading (the protected
+   margin's bar) is as it was and now has its control.
+2. **A closer control for a real gap**: the column's foot to the pad of `tl4_w5068` (x 4624-4636, y 5034-5050),
+   two edge lines 16 px apart with plain ground between in all four shots, which also shows that the column is not
+   joined to that pad. **Confirmed** (`px.py col 4630 5020 5062 2 all`); added to the notes. Nothing drawn changes
+   (the trace has the two apart).
+3. **Outside the pieces, geometry**: the south edge lines of gates 4 and 5 are at y 4906-4908 and y 4949-4951,
+   drawn at 4900 and 4946; the NOR's gate 1 row is drawn to x 4792 and its salmon ends at x 4785. **Confirmed, and
+   more** (`px.py col 4700`, `col 4716`, `col 4740`, `col 4764`, `row 4877`, `row 4904`, `row 4920`, `row 4948`,
+   `row 5022`): the edge lines are where the reviewer says west of RA, and under RA each row lies 5-8 px further
+   north (row 4 from RA's west edge, row 5 from x 4755). Fixed: each row drawn as two rectangles, the NOR's row to
+   x 4786 (Logic, "The pair's two joins", last paragraph but one; overlay `r18_fix_rows.png`). Sizes of two
+   transistors change (gates 24-28 px long, were 20-21); no net and no equation.
+
+Could not be checked (the reviewer's list): line S's own 8 px, dark in all four shots; chip 2's stripped shot
+gives nothing at `ja` (one 14 px dark stretch under the pad, RB's ghost east of it), so `ja` rests on the 12 px
+window east of the ring in both metal shots and on the clean shot; poly through the east line of the box on the
+upper leg (x 4845-4852), on which the tie also depends (run 4's `B 4815,4705:4850,4742`, the control of runs
+15-16; not this run's piece); chip 1's second stripped shot was not used.
+
+`tools/t.sh tl4 sameconn.py 07123c44`: `connections identical`; `.venv/bin/python tools/sameconn.py 07123c44`:
+`connections identical` (2,528 nets, 4,931 transistors, 0 errors, 0 warnings).
+
+Round 19: no findings that change a connection.
 
 ## Not done
 
