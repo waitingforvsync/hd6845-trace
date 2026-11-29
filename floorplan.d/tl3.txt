@@ -3,6 +3,7 @@
 3575,3462:3880,3720  logic  R5-match latch (latch A), lower half | tl3_w3550 = NOT(rcs_x1 OR tl3_w3373 AND tl3_w3233 OR tl3_w3419): open while tl3_w3373 is high, data tl1_w2637, cleared by rcs_x1; copy of tl1_ub
 3645,2595:3695,4850   power   west VSS rail of the middle cluster | one metal with the east VSS rail through the link along y 2595-2648
 3695,2595:4045,2648   power   VSS link above the middle cluster | joins the cluster's two VSS rails
+3648,2500:3762,2595   power   VSS feed to the middle cluster | from the VSS bus north of the strip (tlb's tab) down to the link; no contact on it; sl_eq_r5_n's poly row passes under it
 3575,3688:3880,3872  logic  step input a2: NOR(rst_ck, tl3_w3803) | rcs_a2 = NOR(tl3_w3722, tl3_w3803)
 3575,3872:3880,4046  logic  NOR tl3_w3939 (R5-match latch, step-condition hold) | tl3_w3939 = NOR(tl3_w3896, tl3_w3982)
 3575,4653:3880,4827  logic  NOR tl3_w4720 (tc1_o3527, tl3_w3803) | tl3_w4720 = NOR(tl3_w3803, tc1_o3527); its output is the data row of the unit below

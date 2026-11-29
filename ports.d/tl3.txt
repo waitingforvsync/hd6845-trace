@@ -53,6 +53,7 @@ tc1_o3527   M  3533,5430-5442  ?    tl2's track H arm; turns south at x 3566
 tc1_o3527   P  4250,5708-5728  in   the row of the pad (3565,5720) at the south end of tc1_o3527's metal, on east: tl4's row of tc1_o3527 (the wire `tl3` called w4763 is an alias)
 tl3_w3982   M  4250,5933-5945  ?    the thin metal from the pad (3954,5938) at the east end of the row y 5936 (from the pad (3607,5938) of tl3_w3982's metal), on east: tl4's metal y 5939 to tl3_w3982
 c4l_l3   M  3794-3808,6350  out  the thin metal from the pad (3801,6286), south out of the strip: ur's c4l_l3 (an alias), the 4-bit counter's L3 line
+vss         M  3648-3762,2500  -    the supply feed to the link along y 2596-2648 (run 19): tlb's tab (tlb: vss M 3707,2500)
 vss         M  3888-3934,6350  -    the west rail's leg after its turn east (y 6198-6244): ur's vss x 3913
 vcc         M  4126-4174,6350  -    the VCC rail's leg after its turn east (y 6109-6157): ur's vcc x 4150
 rcs_thin_e  P  3533,6317-6337  ?    the row y 6327 from tl2's pad (2913,6327), on east to pad A (3973,6329)

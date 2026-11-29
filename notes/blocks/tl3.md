@@ -11,7 +11,21 @@ x 3824-3868 and the east VSS rail x 3992-4041.
 
 ## Status
 
-2026-11-29 10:12 +0000 (**run 18**, Tom Seddon, on Claude Fable 5.2; three pieces, `lk`, `te3`, `te5`). **The link from
+2026-11-29 10:45 +0000 (**run 19**, Tom Seddon, on Claude Fable 5.2; three pieces of supply geometry, `nl`, `wr`, `vc`). **The small supply
+items of the Not done list are read and closed; nothing found that changes a connection.** (1) The supply feed north of
+the link is drawn: one metal x 3648-3762 from `tlb`'s tab at y 2500 down to the link (`M 3648,2495:3762,2600`; a new
+`vss` port at the strip's north edge), with no contact on it. (2) **The grey-khaki patch under the west rail at
+(3668-3684, 4098-4112) is field**: under the middle of this rail field reads grey-khaki and only toward the rail's
+edges pink (the same grading in a certain field gap 170 px south); nothing drawn. (3) The west rail's centre line was
+read end to end (y 2640-5340) and the VCC rail's (y 2900-5500): every edge line is the edge of a drawn box, every ring a
+drawn contact; no undrawn box or contact. (4) The VCC box of the west column's inverter ends at y ~4437, not 4470 (field
+below it), and has one long contact; NOR 4's VCC box "south of the cell's box" was drawn by run 6 already (latch C's
+box). Seven boxes' ends moved by 7-13 px to their edge lines. No transistor and no net added or removed, connections
+identical (`tools/sameconn.py`, both ways); 1,025 of 1,464 equations firm and 1,222 uncertain items, as before. Details:
+Logic, "The supply items (run 19)". Left in the strip: the five output boxes of the east column not yet re-read from
+numbers, and what these photos do not settle (the twelve `?M` stretches of the two thin metals: AMB-032, AMB-033).
+
+Earlier status (2026-11-29 10:12 +0000, **run 18**, Tom Seddon, on Claude Fable 5.2; three pieces, `lk`, `te3`, `te5`). **The link from
 the rail NOR's column to its output box is read at its own place and drawn firm** (`D 4070,4412:4102,4427`; it was
 `?D 4070,4408:4102,4428`, the notes' Ambiguity 9): on the box's rows the column's field edge line is absent in five
 shots, and what lies between the column and the box's centre (two thin lines with a cell between) is the open west
@@ -1772,6 +1786,91 @@ NOR(`rcs_mv`, `rst_ck`) firm as before. 1,464 equations, 1,025 firm (1,024), 1,2
 `tools/t.sh tl3 sameconn.py e1f9c5da` and `.venv/bin/python tools/sameconn.py e1f9c5da`: connections identical. Full
 extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
 
+### The supply items (run 19): the feed north of the link, the west rail and the VCC rail end to end
+
+Pieces `nl`, `wr`, `vc`. Geometry only: no transistor, no net, no connection changed. Read from numbers
+(`cache/scratch/tl3/r13_mat.py`, 3x3 means; `r15_raw.py`, raw pixels) and with a scratch tool written for this run,
+`cache/scratch/tl3/r19_col.py X Y0 Y1`: down the column x = X it prints the D, P, B and C intervals that every trace
+file draws there, and the dark lines down the column in the clean shot and both metal shots (red below 0.62 of a 61 px
+running median, mean of x-3..x+3). Views: `r19_sv1.png`, `r19_sv2.png` (1.9x, the west column with every trace),
+`r19_patch_m.png`, `r19_patch_a.png` (6x, the patch in four shots), `r19_nl1.png` (1.8x, north of the link); overlays
+`r19_ov_nl.png`, `r19_ov_a.png`, `r19_ov_b.png`, `r19_ov_c.png`.
+
+**`nl`: the supply feed north of the link.** One metal x 3648-3762 from `tlb`'s tab (`M 3645,2455:3770,2500`, its port
+`vss` at (3707,2500)) south to the link along y 2596-2648: in both metal shots its west edge line has its minimum at
+x 3646 and its east edge line at x 3764-3766 on every row from y 2530 to y 2580, and the link's top edge east of it is
+at y ~2590-2593 (`r15_raw.py metal r|metal1 r 3634 3670 2 2500 2600 20`, `... 3740 3780 2 2500 2600 10`). **No contact on
+it**: the dark blobs differ between the chips (chip 2's at (3697-3706, 2541-2556) and (3700-3718, 2598-2607) are bright in
+chip 1; chip 1's at (3667-3680, 2574-2586) is bright in chip 2) and the clean shot has no hole, only the grading of
+field under a wide metal (`tools/t.sh tl3 textmap.py 3640 2520 3770 2656 3`). `eof`'s poly row of `sl_eq_r5_n`
+(y 2495-2520) passes under it between its two pads (3600,2507) and (3795,2507). Drawn: `M 3648,2495:3762,2600`; and the
+link is now `M 3645,2622 x4045 w=52` (it was drawn from x 3670 to x 4020 and left the two corner squares, 25 x 26 px each,
+uncovered).
+
+**`wr`: the west rail (x 3645-3695).**
+
+- **The patch (3668-3684, 4098-4112) is field** (review round 16 had left it "not classed"). It is bounded north by the
+  south edge line of the pair's upper node strip (y 4090-4092) and south by the top edge line of the VSS box
+  (y 4112-4114, x 3662-3690), with the vertical poly's west edge (x ~3688) east of it. **It has no west edge**: the
+  clean shot grades without a line from pink at x 3652-3660 (190-198 / 108-123) to grey-khaki at x 3672-3680 (151-165 /
+  134-149); raw red along y 4102 from x 3654 every 2 px reads 196 199 196 192 189 184 182 176 172 163 155 155 158 165
+  173 179 176 166; chip 1's other stripped shot has no boundary there either. **The control**: a gap that is certainly
+  field under the same rail 170 px south (y 4267-4290, between the pair's lower node strip and the VSS box below it)
+  has the same grading across the rail, 195-200 / 105-116 at x 3656 and 157-169 / 124-137 at x 3672-3680 (152-157 /
+  143-150 on its last rows). So under the middle of this rail field reads grey-khaki and only toward the rail's edges
+  pink; the patch is that. Nothing drawn. (`r13_mat.py acid1b r|g|rg 3640 3716 4 4084 4124 2`, `r13_mat.py acid1 r|g
+  3644 3716 4 4086 4122 2`, `r15_raw.py acid1b r|g 3646 3700 2 4094 4116 2`; control `r13_mat.py acid1b r|g 3644 3700 4
+  4260 4294 2`.)
+- **Nothing is undrawn under the rail between y 2640 and y 5340**, on the three columns x 3656, 3670 and 3684
+  (`r19_col.py 3670 2640 5340`; `r19_col.py 3656|3684 3640 4360`): every dark line of the clean shot is an edge of a
+  drawn diffusion, and every ring in the metal shots lies on a drawn contact. The three bands that `tools/railprof.py
+  3645 3690 4040 5340` calls "poly over field" under the rail (y 4185-4204, 4496-4512, 4580-4592, in line with gate rows
+  that are drawn to x ~3638) are field: the clean shot there is the rail's grading, uniform down the rows, with no row
+  in it (`r13_mat.py acid1b r|g 3620 3716 4 4488 4518 2`, `... 4574 4598 2`, `... 4184 4212 2`). The cuts are these three
+  columns only; what lies under the rail's two edges (x 3645-3652, x 3690-3695) was not cut.
+- Ends moved to their edge lines (clean-shot line, the same on all three columns; chip 2's metal shot within 3 px):
+
+| Item | Was | Line seen | Now |
+|---|---|---|---|
+| the VSS box below latch A, `D 3641,3651:3698,...` | bottom 3719 | y 3709-3715 | 3712 |
+| NOR 1's rail box (the cell's `D 3640,3827:3694,3872`) | bottom 3872 | y 3883-3888; tan to y 3878 | a piece added, `D 3640,3866:3694,3885` |
+| NOR 3's rail box, `D 3640,4608:3694,...` | bottom 4653 | y 4665-4669 | 4666 |
+| the pair's lower node strip, `D 3605,...:3716,...` | y 4228-4252 | y 4230-4233 and y 4257-4262, tan between | y 4232-4259 |
+| the VSS box below the pair, `D 3640,...:3690,4348` | top 4306 | y 4296-4299 (chip 2's metal shot 4299-4303) | 4299 |
+
+  NOR 2's top arm (y 3866-3878) lands on the part of NOR 1's box that the cell does not draw, and NOR 4's on NOR 3's;
+  NOR 2's and NOR 4's own boxes end where the cell has them (lines y 4041-4045 and y 4824-4827). Left as drawn, under
+  7 px: the cell's box tops (lines y 3820-3823 and 3993-3997 against 3827 and 4001) and its load strips.
+
+**`vc`: the VCC rail (x 3824-3868).**
+
+- **NOR 4's VCC box "runs on south of the cell's box with more contacts: not drawn"** (Not done since 2026-11-17) **is
+  drawn since run 6**: it is latch C's lower VCC box, `D 3821,4739:3881,4822` with the long contact `C 3846,4772
+  s=22x56`. One box from y 4699 to y 4826 (lines y 4696-4700 and y 4825-4828, none between). North of it is field from
+  y 4654 to y 4696 (133-190 / 110-156, the rail's grading; `r13_mat.py acid1b r|g 3816 3888 6 4560 4720 4`), as drawn.
+- **NOR 3's VCC box and latch C's upper VCC box are one box** (tan 190 / 170 unbroken from y 4560 to y 4644 down
+  x 3846); they were drawn with 5 px between them. Latch C's now starts at y 4575.
+- **The VCC box of the inverter at y 4345-4490 ends at y ~4437**; it was drawn to y 4470. A dark line y 4434-4442 runs
+  right across x 3828-3876 in the clean shot (red 84-118), with tan above it (160-199 / 150-182) and field below
+  (y 4444-4480: 140-190 / 112-146, the rail's grading); both metal shots have a line at y 4435-4440 (`r13_mat.py acid1b
+  r|g 3812 3888 4 4416 4480 2`, the same with `metal r`, `metal1 r`). The lower edge of the strip of `rcs_mv`'s load
+  (`D 3877,4402:4010,4436`), which enters this box from the east, is the same line. **Its contact is one long hole**:
+  ring top y 4379-4388, bright centre y 4391-4421 (x 3838-3854), ring bottom y 4424-4428 in chip 2's metal shot (chip 1:
+  4385-4391, 4394-4421, 4424-4427); a pit at (3848, 4394-4400) in the clean shot, pits at (3840-3844, 4391-4400) and
+  (3848-3852, 4406-4421) in chip 2's stripped shot (`r13_mat.py metal r|metal1 r|acid1b g|acid r 3824 3872 4 4364 4434
+  3`). Now `C 3846,4406 s=22x34` (it was `C 3845,4395`, 24 x 24). That is the "more contact marks than the one drawn" of
+  the Not done list: one contact, not two. The dark blob in chip 2's metal shot at (3832-3840, 4462-4476) is a blemish
+  (in chip 1 it is not there; the clean shot is smooth).
+- Nothing else is undrawn under the rail between y 2900 and y 5500 on the column x 3846, nor between y 3640 and y 4480
+  on x 3834, 3858 and 3870 (`r19_col.py 3846 2900 5500`, `r19_col.py 3834|3858|3870 3640 4480`).
+- Ends moved to their edge lines: the VCC box of the inverter at y 3655-3745, `D 3822,3674:3880,3724`, to y 3665-3727
+  (lines y 3662-3666 and y 3726-3730); the pair's lower VCC box, `D 3819,4195:3879,4290`, to y 4192-4282 (lines
+  y 4190-4193 and y 4280-4284). Left as drawn, under 7 px: NOR 2's VCC box bottom (line y 3976-3980, the cell has 3972).
+
+Extraction (run 19): 2,528 nets, 4,931 transistors, 0 errors, 0 warnings, as before; 1,464 equations, 1,025 firm,
+1,222 uncertain items, as before. `tools/t.sh tl3 sameconn.py edad00f2` and `.venv/bin/python tools/sameconn.py
+edad00f2`: connections identical.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -1820,6 +1919,7 @@ extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
 | `c4l_l3` | metal | (3794-3808, 6350) | out | run 11: the metal from that pad, by two metal pieces and two poly pieces, to the pad (3801,6286) and on south: `ur`'s `c4l_l3`, the 4-bit counter's L3 line |
 | `tl3_w3982` | metal | (4250, 5933-5945) | ? | run 11: the metal runs south to a pad (3607,5938); a row east to a pad (3954,5938); a thin metal east out of the strip: `tl4`'s metal y 5939 to `tl3_w3982` (an alias). Every known end here is a gate, so probably in |
 | `tc1_o3527` | poly | (4250, 5708-5728) | in | run 11: `tc1_o3527`'s metal runs south to a pad (3565,5720), whose row runs east out of the strip: `tl4`'s row of `tc1_o3527` (cell B of `tc1`); `tc1_o3527` is an alias |
+| `vss` | metal | (3648-3762, 2500) | - | run 19: the supply feed down to the link along y 2596-2648; north of the strip it is `tlb`'s tab (`tlb`'s port `vss` (3707,2500)) |
 | `vss` | metal | (3888-3934, 6350) | - | the west rail's leg, after its turn east along y 6198-6244; on south as `ur`'s `vss` x 3913 |
 | `vcc` | metal | (4126-4174, 6350) | - | the VCC rail's leg, after its turn east along y 6109-6157; on south as `ur`'s `vcc` x 4150 |
 | `rcs_thin_e` | poly | (3533, 6317-6337) | ? | the row y 6327 from `tl2`'s pad (2913,6327) at the south end of thin metal E, on east to pad A (3973,6329) |
@@ -2888,6 +2988,17 @@ Round 20: no findings that change a connection.
 
 ## Not done
 
+- **After run 19** the workable items left are the output boxes of five units of the east column, drawn firm from
+  views and not re-read from numbers (e3's and e5's (4084-4110, 4225-4258) and 825 px south, latch C's two, E1's, the
+  NOR's at y 3450-3660); and what these photos do not settle (the twelve `?M` stretches of the two thin metals).
+  (Done, run 19: the patch under the west rail, field; the supply feed north of the link; the west rail's and the VCC
+  rail's centre lines end to end; NOR 4's VCC box, drawn since run 6; the inverter's VCC box and its contact.)
+- Left of run 19: the two rails were cut on their centre lines and on two or three columns beside them (x 3656-3684,
+  x 3834-3870), not under their very edges; the east VSS rail (x 3995-4045) was not cut in this way (its units were
+  read one by one in runs 7, 8 and 13-18). Box ends under 7 px from their edge lines were left (the cell `tl3_nor`'s
+  box tops and load strips, NOR 2's VCC box bottom). `tl1`'s cell contact `C` at (3662,3292) in latch A (and 1,606 px
+  south in latch B) has its ring at y 3292-3318 in chip 2's metal shot, about 13 px south of where the cell draws it
+  (`tl1`'s cell, not changed here).
 - From review round 19 (run 17), not checkable in these photos: at `tmn` the tab's last 6 px before the centre
   (one line of 7 px) and the join of tail and strip in chip 2's shots (it rests on chip 1's three); at `tn1` a line
   at x 3962-3966 in chip 2's stripped shot between the floor and the tail, deeper than the metal's edge ghost
@@ -2912,8 +3023,8 @@ Round 20: no findings that change a connection.
   e5's, latch C's two, E1's, the NOR's at y 3450-3660.
 - The tail of `tn2` and of `tn1` is drawn 14 px wide (x 3970-3984) with the box's ground reaching it from x 3964;
   its east edge under the rail's margin was taken from chip 2's metal shot only.
-- A grey-khaki patch under the west rail at x 3668-3684, y 4098-4112 (review round 16: bounded by edge lines,
-  separate from the vertical poly's cap; not classed; the rail's VSS box `D 3662,4113:3690,4153` begins below it).
+- (Done, run 19: the grey-khaki patch under the west rail at x 3668-3684, y 4098-4112 is field, the shade of field
+  under the middle of this rail.)
 - (Done, run 15: latch C's two ties. Left of the upper one: the dark bar of 9-12 px in chip 2's stripped shot,
   not explained: Ambiguity 7.)
 - (Done, run 12: the rows above y 2890.) (Done by `tl4` runs 11-12: the driver of the net with five loads is the clock buffer; the net is `ck_out`.)
@@ -2942,12 +3053,10 @@ Round 20: no findings that change a connection.
   stubs; only the inverted outputs leave west).
 - Where the seven rows of the pair, the inverter and NOR 3 go west of x 3533 is `tl2`'s.
 - The six uncertain stretches of the thin metal x 4099-4111 over node boxes (Ambiguities 12, 13).
-- The metal north of the link (review round 1: wider
-  metal x ~3648-3762 above y 2598, a supply feed, not drawn); the VCC rail's top (y 2918) is `tla`'s.
-- The VCC box of NOR 4 runs on south of the cell's box with more contacts (review: y 4700-4810):
-  not drawn. (NOR 1's is drawn since run 8: it is the VCC end of `rcs_mn3852`'s load.) The inverter's VCC
-  box has more contact marks than the one drawn.
-- The west rail is drawn to y 5330 from low-zoom views; its contacts between the drawn boxes are not read.
+- (Done, run 19: the supply feed north of the link, x 3648-3762, drawn.) The VCC rail's top (y 2918) is `tla`'s.
+- (Done: the VCC box of NOR 4 south of the cell's box is latch C's lower VCC box, drawn in run 6 with its long
+  contact; NOR 1's is drawn since run 8. Run 19: the inverter's VCC box has one long contact and ends at y ~4437.)
+- (Done, run 19: the west rail's centre line read from y 2640 to y 5340; no box or contact undrawn.)
 - The rows of latch A west of x 3533 are `tl2`'s.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-18/19)

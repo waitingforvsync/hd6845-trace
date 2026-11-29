@@ -10,7 +10,12 @@
 # to one wide metal along y 2595-2648 (top_m.png, 2.2x metal; follow.py 3667 3400 N: corners
 # (3680,2638) E, (4028,2638) S). So the west rail is VSS, the mirror of tla's R1.
 M 3670,2622 y5330 w=50                # west rail; drawn to y 5330 (sv_top.png, sv_bot.png, n34_ov.png, lb_row.png); it goes on south
-M 3670,2622 x4020 w=52                # the link along the top
+M 3645,2622 x4045 w=52                # the link along the top, y 2596-2648, to both rails' outer edges (run 19: was drawn x 3670-4020, the two corner squares uncovered)
+# The supply feed (run 19, piece nl): one metal x 3648-3762 from tlb's tab (M 3645,2455:3770,2500) south to the
+# link. Edge lines at x 3646 and x 3764-3766 on every row y 2530-2580 in both metal shots; the link's top edge
+# east of it y ~2590-2593. No contact on it (the dark blobs differ between the chips; clean shot without a hole:
+# textmap 3640 2520 3770 2656 3). eof's poly row of sl_eq_r5_n (y 2495-2520) passes under it.
+M 3648,2495:3762,2600
 M 4020,2622 y3060 w=50                # the east VSS rail north of tla's piece
 N M 3670,3400 vss
 
@@ -25,8 +30,9 @@ N M 3670,3400 vss
 #   tl3_w3550 = NOT( rcs_x1  OR  tl3_w3373 AND tl3_w3233  OR  tl3_w3419 )
 @inst tl1_ua 1041,-1128 tag=a
 @inst tl1_ub 1041,-1128 tag=a
-# the VSS box under the rail below the stack (railprof 3645 3690: diffusion y 3651-3719)
-D 3641,3651:3698,3719
+# the VSS box under the rail below the stack (railprof 3645 3690: diffusion y 3651-3719; its bottom edge line is
+# y 3709-3715 in the clean shot and both metal shots, three columns: run 19, was drawn to 3719)
+D 3641,3651:3698,3712
 C 3662,3680                            # ring's centre (review round 1)
 # the lower VCC box: one box y 3363-3572 here (clean shot tan down x 3846), longer than the
 # cell's two pieces (y 3397-3520), with one long contact ring y 3372-3504 in both metal shots
@@ -165,8 +171,12 @@ P 3533,4753:3590,4773                 # gate 2, from the west
 N P 3565,4763 tc1_o3527
 # the rail's VSS box above NOR 4 (it is the box below the unit at y 4469-4653; contact ring
 # in the metal shot, n34_mov.png): NOR 4's top arm lands on it
-D 3640,4608:3694,4653
+D 3640,4608:3694,4666                 # bottom edge line y 4665-4669 (run 19: the cell's box ends 13 px short here; was 4653)
 C 3664,4633
+# NOR 1's rail box runs on south of the cell's box in the same way (bottom edge line y 3883-3888, clean shot and
+# both metal shots; tan to y 3878): NOR 2's top arm lands on that part. NOR 2's and NOR 4's boxes end where the
+# cell has them (lines y 4041-4045, 4824-4827). Run 19.
+D 3640,3866:3694,3885
 
 # ====================================================================
 # West column, y 4046-4330: a cross-coupled pair, the mirror image of tla's inverter rcs_u3425
@@ -221,7 +231,7 @@ M 3782,4123 y4305 w=36                # the strap x 3765-3800: plate A's pad to 
 # ---- lower unit: node tl3_w4243, three pull-downs
 D 3597,4129:3630,4313
 D 3597,4299:3650,4313                 # bottom arm to the rail's VSS box below
-D 3640,4306:3690,4348
+D 3640,4299:3690,4348                 # top edge line y 4296-4299 in the clean shot, 4299-4303 in chip 2's metal shot (run 19: was 4306)
 C 3663,4330 s=24x30
 P 3533,4191:3638,4209                 # gate 1, from the west
 N P 3560,4200 rcs_x1
@@ -232,7 +242,7 @@ N P 3560,4290 tl3_w3982
 B 3580,4228:3614,4260
 P 3582,4232:3612,4254
 N D 3613,4245 tl3_w4243
-D 3605,4228:3716,4252                 # node strip east under the rail
+D 3605,4232:3716,4259                 # node strip east under the rail (run 19: edge lines y 4230-4233 and 4257-4262 under the rail, tan between; was 4228-4252)
 D 3712,4236:3752,4320                 # the box east of the rail (acid R-G 26-31 down x 3732, y 4218-4258 and 4298-4312)
 D 3724,4215:3752,4240                 # its top part beside the tie: west edge x ~3724 at y 4206-4230 (a dark line in both metal shots, field west of it: run 14; was drawn from x 3712)
 D 3684,4302:3716,4318                 # its part below the gate links west to the rail's VSS box (clean shot tan at (3700,4308))
@@ -242,7 +252,7 @@ C 3783,4290
 P 3688,4268:3764,4290
 # load: VCC box, strip under plate B; the plate's pad (y 4180-4205) has an arm west tied to the
 # top of the box by a buried contact
-D 3819,4195:3879,4290
+D 3819,4192:3879,4282                 # edge lines y 4190-4193 and 4280-4284, four columns (run 19: was 4195-4290)
 C 3846,4222 s=24x30
 C 3843,4262                            # second contact ring in the metal shot (g_ov2m.png)
 D 3747,4213:3824,4243
@@ -267,8 +277,13 @@ N P 3560,4414 tc1_o3527
 # load
 D 3691,4376:3766,4399
 D 3761,4371:3833,4396
-D 3819,4368:3879,4470
-C 3845,4395
+# The VCC box ends at y ~4437 (run 19; it was drawn to 4470): a dark line y 4434-4442 right across x 3828-3876 in
+# the clean shot, tan above it and field below (the rail's grading, pink at its edges and grey-khaki down its
+# middle), a line y 4435-4440 in both metal shots. One long contact: ring top y 4379-4388, bright centre
+# y 4391-4421, ring bottom y 4424-4428 in chip 2's metal shot (chip 1: 4385-4391, 4394-4421, 4424-4427); pits at
+# (3848,4397) in the clean shot and (3842,4395), (3850,4413) in chip 2's stripped shot. It was C 3845,4395.
+D 3819,4368:3879,4437
+C 3846,4406 s=22x34
 # The tie (run 13, 2026-11-29: read at its own place; it was a tail x 3737-3757 with an uncertain tab and box
 # (3747-3795, 4417-4453)). It is tl1's inverter tie (trace/tl1.txt, box (2712-2748, 4291-4318), firm since its
 # run 9) 1041,130 away, alike row for row and column for column in both metal shots and chip 2's stripped shot,
@@ -477,7 +492,7 @@ P 3913,4527:4003,4546                 # the output row: west to the plate's stem
 P 3913,4526:3936,4574                 # stem
 P 3883,4569:3936,4634                 # the inverter's load plate
 D 3868,4586:3946,4614                 # load strip under the plate
-D 3824,4584:3880,4654                 # VCC box (clean shot tan y 4578-4646 down x 3826-3870)
+D 3824,4575:3880,4654                 # VCC box (clean shot tan y 4578-4646 down x 3826-3870); one box with NOR 3's above it (tan unbroken y 4560-4644 down x 3846: run 19, was drawn from 4584 with a 5 px gap)
 C 3846,4616 s=22x30                   # ring y 4600-4640, bright centre y 4608-4628 (textmap 3818 4576 3886 4832 4)
 D 4008,4602:4080,4704                 # the stack under the rail and east of it
 P 3990,4626:4118,4644                 # gate 1: the data row
@@ -789,7 +804,7 @@ N P 4156,3760 tl3_e3712
 # row 3711 3868 4012 4; textmap 3820 3640 3884 3752 4: tan y 3674-3722, contact (3846,3695))
 D 3877,3700:4010,3725
 P 3884,3680:3938,3743
-D 3822,3674:3880,3724
+D 3822,3665:3880,3727                 # edge lines y 3662-3666 and 3726-3730, four columns (run 19: was 3674-3724)
 C 3846,3695
 # the tie (run 16, piece ti: read at its own place, firm): the same build turned upside down. A tail
 # of the strip runs NORTH under the thin metal x 3948-3962 (clean shot down x 3955: tan
