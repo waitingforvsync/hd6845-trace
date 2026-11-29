@@ -630,11 +630,22 @@ B 4835,3331:4868,3359
 P 4678,3684:4712,3716
 C 4690,3703
 P 4700,3681:4812,3700
-# a heavy box (4677-4698, 3408-3432) under the same metal at the node's west edge, like the
-# buried-contact box at y 3593 but with no poly leaving it: NOT a contact of the metal (no hole
-# in the clean shot; review round 7). Drawn as a lobe of the node's diffusion (Ambiguities 4):
-# a contact here would short tl4_w3245 to tl4_w3390
-?D 4662,3404:4703,3438
+# the upper node's unused output box, under the same metal at the top of the upper stack's west column (run 19,
+# piece `lo`: read at its own place, firm; it was the uncertain lobe ?D 4662,3404:4703,3438). The build of the
+# lower node's box B 4673,3578:4709,3607, 174 px south under the same metal, where the row of tl4_w3178 leaves:
+# along the rows y 3420 / y 3592 and the columns x 4686 / x 4690 both stripped shots read the same sample for
+# sample (heavy west line x 4670-4674, centre x 4676-4692, y 3412-3428, an L-shaped ring line south and east of it
+# at y 3439-3440 and x 4700-4704). Here the row is cut back to a closed stub, as at the pair's box
+# B 4675,4662:4702,4695 in the open: a rounded outline x 4658-4662 closes it on the west, with plain ground beyond
+# in both metal shots (x 4644-4656, every row y 3392-3444). NOT a contact of the metal: the clean shot has no hole
+# (red minus green no lower than -8, grey 149/157/134, as the lower box's -14; the metal's two real contacts have a
+# green hole of 12 px at -29 to -40), chip 2's stripped shot no pits. Nothing leaves it: protected field north
+# (clean shot pink y 3386-3394), the column's drain south (tan, no gate before the row y 3452), the node's strip
+# east. The column reaches the node without it (the strip x 4705-4716), so no connection rests on it. Not seen: the
+# stub's own colour west of the box (a band 4-6 px wide between two lines); the poly inside the box.
+D 4672,3404:4706,3441                 # the box's diffusion, onto the node's strip east of it
+P 4660,3405:4694,3431                 # the closed stub: rounded end x 4658-4662, the poly's end in the box x 4692-4696
+B 4672,3404:4703,3440
 
 # ---- the upper stack under RA and its node tl4_w3390 (y 3300-3545)
 # VSS box - data row - d1 - enable row - node. The diffusion is wider than RA: x 4700-4776.
