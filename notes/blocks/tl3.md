@@ -1618,7 +1618,11 @@ fa5da00a`: connections identical. Full extraction 2,528 nets, 4,931 transistors,
     tie. **Three are resolved (run 16, firm)**: E1's, the south inverter's (3912-3944, 5244-5276) and that of the
     inverter at y 3655-3745 (drawn at (3936-3966, 3656-3686) until then; it lies at (3909-3938, 3645-3678)). **Three
     are left**: (3942-3976, 3500-3532), (3950-3972, 4456-4488) and (3944-3972, 3784-3814), each a box under the thin
-    metal x 3948-3962 with its tail in the gap east of it. For the NOR at y 3450-3660 the tie decides more than the load: the
+    metal x 3948-3962 with its tail in the gap east of it. Left of it at `ti` (review round 18): chip 2's two shots
+    show the band between the plate and the box's centre in three parts (a line, a lighter stripe y 3673-3677, a
+    line; 14.5 px) where chip 1 shows 12 px of flat dark; the same at `tla`'s tie (3926,3359) and, by the
+    reviewer's median, at every tie whose box lies north of its plate. Not decided what the stripe is; poly through
+    the band is seen at no tie box. For the NOR at y 3450-3660 the tie decides more than the load: the
     node's only exit is the plate (its foot carries the thin metal x 3948-3962), so
     `@alias tl3_e3550 tl3_tm3955_u` rests on it.
 11. **Is the thin metal x 3948-3962 one metal from its north pad (3930,3614) to its south pad
@@ -2399,6 +2403,63 @@ either way; the trace has `D 3943,4825:3976,4872` and `D 3957,4844:4009,4872` th
 scope).
 
 Round 17: no findings.
+
+### Run 16 (the three rail inverters' ties: pieces `te1`, `ts`, `ti`)
+
+**Round 18, full review** (2026-11-29 09:00 +0000; a fresh Claude Fable 5.2 agent, 58 tool uses, 9 images in
+`cache/scratch/tl3/review-18/`: `te1_q.png`, `ts_q.png`, `ti_q.png`, `ctl_q.png` four shots, `te1_9x.png`, `ts_8x.png`,
+`ti_9x.png`, overlays `te1_ov.png`, `ts_ov.png`, `ti_ov.png`; commit reviewed f40d2a48). Three pieces: `te1`,
+x 3900-3972, y 3012-3072; `ts`, x 3900-3972, y 5224-5290; `ti`, x 3900-3972, y 3636-3706. Told to suspect: whether each
+box's diffusion reaches its tail (at `te1` whether the dark band x 3936-3946 is one outline or two edges with field
+between; at `ts` and `ti` whether what the clean shot shows beside the thin metal's west edge is real and the tail's
+west edge is interrupted on the box's rows only); whether each tail is diffusion, one piece with its strip, and
+where it ends; whether the thin metal x 3948-3962 makes a contact along y 3636-3706 or y 5224-5290; whether the
+plate's poly reaches each centre and each box is a buried contact; whether anything is at `ti`'s earlier place
+(3936-3966, 3656-3686); the tab corners; the clean shot at `te1`; anything left out; the copy claim against latch
+A's lower tie. It was told not to read the tracer's reasoning (the run 16 section, the run 16 comments in the trace,
+the scratch survey). Budget given: the template's 40 images.
+
+What it checked (numbers from `px.py`, the scratch matrix scripts and correlations of its own, with latch A's tie
+and places of certain field as controls; views at 8-9x): each box correlates with latch A's tie at the claimed
+offset to within 2 px in all four shots (0.72-0.87 in the two metal shots), and the overlays fit. The join of box
+and tail: in chip 2's stripped shot the columns x 3942-3944 read 115-129 (`te1`), 83-130 (`ts`), 111-141 (`ti`) on
+the box's rows against 55-88, 27-54, 32-68 on the rows beside the box (latch A: 87-100 on the box's rows), the
+tail's west edge line interrupted on the box's rows and replaced by a band that runs into the tail; one bottom edge
+closes box and tail at `te1` (y 3056-3058, x 3932-3962); the band is 10-12 px in the metal shots at all four sites.
+The clean shot at `te1` reads like latch A's row for row (a bright band, a dark centre): how it shows this build in
+the open, not another layout. At `ts` and `ti` the bridge in the clean shot is tan (green minus blue 30-60) where
+field under the same metal is pink (-11 to 10). Each tail is diffusion and one piece with its strip (clean shot
+200/174/132 against the rail's diffusion 197/172/137 and a gate 239/168/119), ends `te1` y 3056, `ts` y 5268-5272,
+`ti` y 3651-3654, pink field beyond. The thin metal makes no contact in either stretch (12-14 px wide throughout, no
+ring, no hole, no pits), and there is no second box under it at `ti`. No poly leaves any corner; field west and
+south (north at `ti`: the pad's poly north of it ends at y 3627, field y 3628-3646). Extraction 0 errors,
+`sameconn.py fa5da00a` identical, none of the three nets in `unsure.py`.
+
+Findings: none.
+
+Could not check, by its own account, with what the tracer read at each afterwards:
+
+1. **Poly through the band between plate and centre**, at any of the three (the standing of every tie box). At
+   `te1` and `ts` the plate's bright edge steps 3.5-5 px toward the box over the box's width. **At `ti` it does not,
+   and chip 2 shows the band in three parts**: a dark line y 3668-3672, a lighter stripe y 3673-3677 and a line
+   y 3678-3680 on the plate's straight edge, 14.5 px in all, where chip 1 shows 12 px of flat dark. Checked by the
+   tracer (`px.py col 3926 3664 3686 2 metal,metal1,acid --r 1`): chip-2 metal 82, 51, 58, **84, 87**, 62, 68 down
+   y 3668-3680 (the stripe 84/56/39 and 87/65/36), chip-2 stripped 113, 81, 74, **96, 108**, 83, 79 (96/89/49,
+   108/101/57: red over green by 7, where field there has green over red by 13 and open poly red over green by
+   about 40), chip-1 metal 54, 52, 57, 56, 58, 84 (flat). The reviewer found the same three parts at every tie
+   whose box lies north of its plate, in chip 2 only, on a median of six copies; the tracer read it at `tla`'s
+   tie (3926,3359) (`px.py col 3926 3352 3378 2`: 65, 53, **75, 88**, 65, 66 and 97, 79, **97, 109**, 86, 78; chip 1
+   flat 48-58). So it is a property of these boxes in chip 2's shots and not of `ti`; what the stripe is (the
+   reviewer: mask alignment) is not decided. `ti`'s tab through the band rests on the build, as every tie's does
+   (Ambiguity 10).
+2. At `ts` and `ti` an etch line beside the thin metal (x 3938-3942) lies in the junction's stretch, so the
+   stripped shots are less clean there than at `te1`; the clean shot's tan bridge and `te1` in the open carry it.
+3. `ti`'s tail's north end: the clean shot is pinkish for 6 px south of the end bar (`px.py col 3955 3644 3664 2
+   acid1b,metal,metal1 --r 1`: bar y 3650-3654, 162/107/110 at y 3656, 197/136/137 at y 3658, tan from y 3660),
+   where both metal shots have the end at the bar. The tail is drawn from y 3656; the box's floor is on the rows
+   y 3658-3668. No effect on the join.
+
+Round 18: no findings.
 
 ## Not done
 
