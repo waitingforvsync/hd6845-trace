@@ -3559,3 +3559,112 @@ other than by the rename.
 blocks. The floor-plan label of `eof`'s new route said "reset copy to the clock gate", which is only the believed
 reading: changed to "wire to clock gate g5 (AMB-062)". Coverage: 73.0% traced; in some package region 99.9%;
 untraced and in no Queue row 0.4%. Cost report updated (`costs/richtw1.json`).
+
+## 2026-11-29 20:10 UTC  Handoffs: Matt Godbolt's of 2026-11-27 (`cdp4`, `bd1`-`bd3`, `sel`, `busc`, `bc1`, `tc1`, `bc2` runs 2-12, `bc4` runs 1-5)
+
+Twenty handoff files, applied by the coordinator (on Opus 5.5; coordination, no tracing), all Matt Godbolt's
+(mattgodbolt), traced on Fable 5.2 on 2026-11-27 from 05:18 -0600 and merged that day: `cdp4` housekeeping (merged
+2a3d844), `bd1` run 3 (191a8e2), `bd2` run 3 (8b81a00), `bd3` R2 (cb72ecc), `sel` R3 (8b36dca), `busc` runs 1-2
+(b854287), `bc1` piece `s01w` (ef181a1), `tc1` run 12 (673ea7b), `bc2` runs 2-12 (eight files, 5f66cee .. 3010c43)
+and `bc4` runs 1-5 (four files, 24fa574 .. 6513f2c). The first eight were traced 05:18-09:00 and held on their
+branches because the merge gate failed on main itself (check 4b, a line of the refresh of 2026-11-25 in this
+journal); they merged within half an hour once Matt Godbolt's 8cf8aba (10:19 -0600) reworded that line as a rename
+record. That edit of the coordinator's file was made at his direction to unblock the gate; its wording is right and
+stands. All claims released (`bc2` at 15:38 -0600, `bc4` with its last handoff). One later `bc2` merge, e0dcc93
+(a1e6c65: the follower's route of `bc2_e15343` beyond `bc2` pointed to `bc4`'s reading), came without a handoff
+of its own; `bc4`'s file of 15:29 covers it. The later `bd1`-`bd3` handoffs (Tom Seddon, 2026-11-28) are left for
+their own group.
+
+Full extraction after the group (at 97d50ae, its last merge): 2,539 nets (was 2,515), 4,908 transistors (4,838:
+70 new, `bd2` 13, `busc` 10, `bc2` 41, `bc4` 6), 0 errors, 0 warnings; 993 of 1,456 equations firm (976 of
+1,434); 110 nets joined only through uncertain items (as before), 1,240 uncertain items (1,216). Main as it stands
+(765020a, with the later groups' merges): 2,528 nets, 4,931 transistors, 0 errors, 0 warnings; 1,047 of 1,464
+equations firm; 113 nets joined only through uncertain items, 1,192 uncertain items. Spot checks of the overlays
+(`cache/scratch/refresh/hR-20261129-*.png`; the drawn shapes lie on the features): `bd1`'s tap of `rst_a` at
+(13628,16626) (`bd1r3-tap`), `bd2`'s E inverter, NOR and read gate (`bd2r3-rdg`), `busc`'s driver at 1.4x
+(`busc1-dhz`), `bc1`'s two west pads (`bc1-s01w`), `bc2`'s latch on the W rail with the `?` ties of AMB-064
+(`bc2-latch`), `bc4`'s two NORs at y 17127 (`bc4-nor`).
+
+What they establish (from the tracers' notes; marks as there):
+
+- **The data bus control is complete for reads** (`bd2` run 3, `busc` runs 1-2; firm): `bd2_e_n` = NOT `e_b`,
+  `bd2_rw_n` = NOT `rw_d`, `bd2_rs_n` = NOT `rs_d`; **`dbus_le` = NOR(`cs_d`, `bd2_e_n`)** (PR #17's lead traced
+  again on Fable): the data input latches are open while E is high and the chip is selected; the read strobe
+  **`rd_data_e` = NOR(`bd2_e_n`, `cs_d`, `bd2_rw_n`, `bd2_rs_n`)**, and below the data bus column its driver
+  **`d_hiz` = NOT `rd_data_e`** (two inverters and a push-pull stage of wide transistors, its supply metals drawn
+  to `inrow`'s ground rail and `dbus`' VCC rail). With `cdp4`'s read path the loop from the registers to the pins is
+  closed: the chip drives D0-D7 exactly while E is high in a read of the data register by the selected chip (the
+  pins' senses believed).
+- **R8's bits 4-7 reach two two-bit decodes in the bottom-centre logic** (`bc1` piece `s01w`, `tc1` run 12, `bc2`
+  runs 2-3; firm joins, all eleven equations firm): `bc1_s0` = `tc2_m6404` = `r8_b5_q`, `bc1_s1` = `tl6_p6187` =
+  `r8_b4_q`, so `bc1`'s decode is of bits 5,4 and `bc1_dec01_n` (bits 5,4 = 1,0) selects DISPTMG's delayed term
+  (`eof`'s open point "what `bc1_s0` and `bc1_s1` are" is answered); `tl6_p6101` = `r8_b6_q`, `tl6_p6143` =
+  `r8_b7_q` feed `bc2`'s decode (`bc2_e15343`, `bc2_e15517`, `bc2_e15690`: low for 0,0, 0,1, 1,0; believed the
+  cursor skew). Believed, from the datasheet's tables: the DISPTMG and cursor skew fields.
+- **`bc2`'s centre block, y 14890-16370** (runs 2-12): besides the decode, `bc2_e14955` = NOT `lc3_e9756`,
+  `bc2_e15864` = NOT `bc2_m15867`, on the W rail `bc2_w15042` = NOR(`lc2_w9079`, `lc3_e9756`), `bc2_w15216` =
+  NOR(`lc2_w9125`, `bc2_e14955`), a six-input NOR `bc2_w15739` (firm) and a cross-coupled pair with an inverter that
+  as extracted latches `bc2_w15739` (marked: the ties, AMB-064). Seven bus lines of R10 end to end into it. The W
+  rail is labelled `vss` by its gates' build only; its supply join is not found.
+- **`bc4`** (runs 1-5): the three decode lines to their ends; two mirror-image NORs at y 17127, `bc4_w17127` =
+  NOR(`bc4_m17040`, `bc2_e15517`) (firm) and `bc4_e17127` = NOR(`bc4_m17062`, `bc2_e15690`) (marked: its tie,
+  AMB-066); `bc2_e15343` ends on its own pad (9554,17518) (ten `?M` on its way, AMB-065).
+- **Re-reads**: R1 done above y 16740 (`bd1`), R2 (`bd3`) and R3 (`sel`) done, each found as drawn with
+  `tools/bd1_audit.py` and a full review; `sel`'s re-read turned two stretches of `rsel2`'s thin metal into `?M`,
+  so `rsel2_n` = NOT `rsel2` is no longer firm (AMB-063). `bd1` run 3 drew track k4 on to (13259,16738) and `rst_a`'s
+  load at (13628,16626).
+
+Reviews: `bd1` round 1, `bd2` rounds 1-2, `bd3` round 1 (no findings), `sel` round 1, `busc` rounds 1-2, `bc1` round
+1, `tc1` round 1 (no findings), `bc2` rounds 2-18 (rounds 10-11 of run 7 changed connections, all fixed, round 12
+clean; round 14 found two undrawn pull-downs, added and checked in round 15), `bc4` rounds 1-6; fresh Fable 5.2
+agents; no other finding changed a connection. `notes/operation.md`: the tracers' own edits stand (the read strobe,
+`d_hiz`'s driver, the two decodes); the three rows that `tc1`'s merge (673ea7b) dropped by a conflict resolution
+were restored word for word by b69760d and are present.
+
+Applied: master list rows `sel` (R3 done; geometry of its own cells to fix when the gate columns are opened, with
+`bd3`'s reviewer's T15 contact), `bd1`-`bd3` (runs 3 and R2; the head's "undrawn" load and "start with R1, R2"
+updated), `cdp4` (continue), `busc` (runs 1-2), `dbus`, `dpad`, `dlat`, `tc1` (run 12; its `?M` closed), `tcw`
+(continue) (its "small task" done), `busl`, `eof` (`bc1_s0` / `bc1_s1`), `trunks` (continue), `bc1` (continue),
+`larr` (continue) (a thin metal x 2453-2465 seen by `bd1`'s audit, drawn by no package), `bc2`-`bc4` (`bc2` runs
+2-12 and `bc4` runs 1-5 with `bc4`'s Next in order of worth; the W rail's supply as an open item) and the `rename`
+row (proposed: `tl6_p6101`, `tc1_bus2814`, `busl_x6603` -> `r8_b6_q`; `tl6_p6143`, `tc1_bus2858` -> `r8_b7_q`;
+`tl6_p6187` -> `r8_b4_q`; `tc2_m6404` -> `r8_b5_q`; `tcw_m6278` -> `tc1_m7100`). **Re-read list**: R1 done above
+y 16740 (the diagonals y 16740-17100 open), R2 and R3 done, R10 nine of 13 lines followed; R4 gets `bd1`'s read-only
+survey of `trunks` as a starting point; R20 extended (a thin metal over a framed box or a row's two edges reads
+like a pad; `follow.py`, `cdp4_candh.py`, `cdp4_padc.py` fire on it; `bc2` run 7 drew one); R26 extended (the
+follower runs from an end pad onto another wire, and stops at a corner; `bc2`'s "(follower: ...)" ports); R41 gets
+`rsel2`'s metal and `bc2_e15343`'s; R42 gets `bd2`'s left column (drawn without a "chips disagree" reading).
+**Guide**: traps 27 (the bright - dark - bright pass-over) and 30 (the follower's end-pad jump and corner stop)
+extended; `tools/bd1_audit.py` added to the per-block tools worth using anywhere. **Ambiguities**: AMB-063 (`rsel2`'s
+two `?M`), AMB-064 (the ties of `bc2`'s W-rail latch: the block's 12, 14, 15, 16), AMB-065 (`bc2_e15343`'s thin
+metal: `bc2`'s 17, `bc4`'s 1), AMB-066 (`bc4_e17127`'s tie: `bc4`'s 2) new; AMB-014 (`tcw`'s rail one metal with
+`tc1`'s ground) and AMB-056 (`dbus_le`'s driver traced, a NOR, as its "would settle it" asked) updated. `bd2`'s
+Ambiguities 11-14 and `busc`'s 1 (closed by run 2) are local. Corrections sections in the notes of `cdp4`, `dlat`,
+`dbus`, `dpad`, `trunks`, `eof`, `busl`, `tl6`, `tc2`, `tlb`, `cdp1`, `tcw` and `bc1`; and `cdp4`'s proposal
+done as given: seven citations of scratch scripts in the notes of `cdp3` and `eof` now point at
+`tools/cdp4_*.py` and `tools/eof_tee.py`. Floor plan: `busc`'s new fragment and `bd2`'s replace no coarse block of
+`floorplan.txt` (none covers x 15850-17450, y 16529-17965 any more); `bc2`'s and `bc4`'s lie inside the coarse
+"bottom-centre logic" block, which other pieces still need; nothing trimmed. Ports (`tools/ports.py --prefix`, on
+main as it stands): `bd2` 5 meetings (`dbus_le` meets `cdp4`'s, `rd_data_e` `busc`'s), 7 without a partner (the
+risers' south ends, rails); `busc` 3 meetings, 4 without (`d_hiz` joins `dpad`'s line, which has no ports file; the
+VCC vertical's south end; rails); `bc1` 8 meetings, none without (both ports at 0 px on `busl`'s; the "NAMES DIFFER"
+lines are the aliases and neighbours 31-34 px away); `tc1` 38 meetings, 41 without; `bc2` 29 meetings, 17 without
+(the latch's inputs, the rails' ends); `bc4` 3 meetings (the three decode lines on `bc2`'s), 10 without; `bd1` 3
+meetings, 1 without (`rc_eq_r6` at (13259,16738)); `cdp4`, `sel`, `bd3`: no change.
+
+**Not applied, for the owner**: (1) `bd3`'s two geometry-only proposals for other packages' trace files
+(`trace/sel.txt`: the contact at T15's lower end and the metal's end; `trace/trunks.txt` line 159 drawn at y 16992,
+its centre y 16998) and `busc` run 2's (`trace/inrow.txt` line 8's comment; `dbus`' VCC rail to y 17018): written
+into the rows of `sel`, `trunks` (continue) and `busc` for whoever next opens those files. (2) Tool proposals:
+`tools/mergecheck.py` to refuse a tracked note that cites `cache/scratch/.../*.py`, and the authors of about twenty
+such scripts (in the notes of `eof`, `dbus`, `busl`, `bl0`, `tl2`, `tl3`) to commit them as `tools/PREFIX_*.py`
+when they next open their package (`cdp4`); `tools/signals.py --docs` to skip a journal line that names
+`tools/rename.py`, so that a refresh's catch-up line cannot block the gate (`cdp4`); the gate to warn, after "main
+fast-forwards", of lines of `notes/operation.md` and `notes/signals.md` that are on origin/main and not on the
+branch (`bc2` run 9, after the slip of 673ea7b). No shared tool was changed. (3) The renames above wait for the
+refresh.
+
+`out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
+transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`:
+no former names in the documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue
+row 0.4%.

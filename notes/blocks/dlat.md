@@ -353,3 +353,9 @@ Round 1: no findings that change a connection.
   16850-16878) of an undrawn two-input NOR under `bd2`'s VSS rail. This block's own plain `M` over unit u1's
   output box (y 15802-15868) is the same dark stretch that `cdp4` draws `?M` over the other four (AMB-056);
   left as drawn.
+
+## Corrections (coordinator, from the handoffs of `bd2` run 3, 2026-11-27)
+
+- "**Not traced**: `dbus_le` south of y 15935 and its driver": the metal is drawn south by `cdp4` (AMB-056) and the
+  driver is traced by `bd2` run 3: `dbus_le` = NOR(`cs_d`, `bd2_e_n`), firm at the gate (`bd2_e_n` = NOT `e_b`): the
+  data input latches are open while E is high and the chip is selected.

@@ -382,6 +382,9 @@ whether `c4l_gab`'s poly (ending at the rail's west edge at y 3912) is on `fld_a
 Updated 2026-11-18 by `tc2` (dp111): `fld`'s VCC rail is joined by drawn metal to `tcw`'s, and its VSS
 rail to `tc1`'s east ground rail. The supply identity of both is still by the layout rule.
 
+Updated 2026-11-27 by `tc1` (run 12, Matt Godbolt): `tcw`'s rail x 6507-6557 and `tc1`'s ground rail are one metal
+by drawing (the branch y 2606-2670 turns south into it). Whatever supports `tc1`'s rail as VSS supports this one.
+
 ## AMB-015: three joins on the east side of the gate column's middle stretch (2026-11-16)
 
 `notes/blocks/tcw.md`, "Stretch B, east side". All three are in the trace as `?` items:
@@ -1033,6 +1036,11 @@ joined only through uncertain items. Left as drawn: whether `dlat`'s stretch sho
 of consistency only. Would settle it: the far end, traced by `cdp4` run 13 to the output box of a two-input
 NOR under `bd2`'s VSS rail (PR #17 had a NOR as its driver); a NOR there makes one metal the reading.
 
+Updated 2026-11-27 by `bd2` (run 3, Matt Godbolt): the far end is traced. `dbus_le` = NOR(`cs_d`, `bd2_e_n`)
+(`bd2_e_n` = NOT `e_b`) is firm at the gate, a NOR as this entry's "would settle it" asks: support for one metal
+passing over the boxes. The four `?M` stay as drawn, and they are now the only thing between the enable's traced
+driver and the eight latches.
+
 ## AMB-057: is the bottom bus line y 17860-17873 the east arm of `eof_w16040`'s pad (8643,17865)? (2026-11-21)
 
 From `eof` run 49 (Tom Seddon; the block's Ambiguity 206; proposed there as AMB-051). One `?M`
@@ -1161,3 +1169,49 @@ cut link is wrong: each local item (no contact at the corner under `cdp4`'s `rd_
 link was drawn, L6's metal on the pad) was read in three or four shots and by the reviewer. **Working
 assumption (a), not traced; the trace draws what is seen, so the extraction gives (b).** Would settle it: R56
 (the sense of the column's gate poly); AMB-060 rests on the same question.
+
+## AMB-063: `rsel2`'s thin metal x 14347 over two boxes of the write-strobe gate column (2026-11-27)
+
+From `sel`'s re-read R3 (Matt Godbolt; review round 1, the block's Ambiguity 4). The thin metal x 14347 (`rsel2`) is
+dark in both metal shots over two framed boxes, (14347, 14984-15020) and (14347, 15116-15148) (chip 1 partly bright
+over the second), and was drawn plain `M`; its continuity rests on the clean shot's unbroken protected strip. The
+same case as AMB-056 (trap 27). **Adopted: one metal passing over the boxes**, drawn `?M` now, so `rsel2_n` = NOT
+`rsel2` goes from firm to "depends" (976 -> 975 firm of 1,434 at that commit); the equation itself is unchanged.
+Would settle it: a sharper metal shot; nothing else on the column joins the boxes (R41).
+
+## AMB-064: the ties of the latch on `bc2`'s W rail (2026-11-27)
+
+From `bc2` runs 7-9 (Matt Godbolt; the block's Ambiguities 12, 14, 15, 16; review rounds 10-15). Three gates under
+the centre block's W rail make, as extracted, a latch of the six-input NOR `bc2_w15739`, enabled by `bc2_m15997`:
+`bc2_w16035` = NOT(`bc2_p16067` OR (`bc2_w15739` AND `bc2_m15997`)), `bc2_p16067` = NOT(`bc2_w16035` OR `bc2_m16130`
+OR (`bc2_m15997` AND `bc2_w15915`)), `bc2_w15915` = NOT `bc2_w15739`. **All three depend on uncertain items**:
+(12) the tie of `bc2_w16035`'s load, a framed box (9538-9564, 15992-16020) whose inside cannot be resolved (`?D`,
+`?P`, `?B`); (14) the box (9548-9568, 15848-15868) where `bc2_w15915`'s node finger, its load block's stem and a
+poly row from the pad (9420,15862) meet: drawn with both joined (the stem makes the block a tied load, the row
+takes the output west); if only the stem joins the gate has no exit, if only the row the block is a pull-up gated
+by something else; (15) the tie of `bc2_p16067`'s pull-up, a framed box (9532-9562, 16116-16140) under the thin
+metal x 9552 ("probably a tie, not provable"; without it the node has a pull-up gated by a net with no driver);
+(16) the west pull-down's source (`?D 9438,16096:9462,16108`; review round 15 reads it as joined). **Adopted: as
+drawn** (each tie where the build puts it; nothing measured contradicts it). Would settle it: the latch's place in
+the chip once its inputs are identified (`bc2_m15997`, `bc2_m16130`, `bc2_p15520`, `bc2_p15781`), or a sharper shot.
+
+## AMB-065: `bc2_e15343`'s thin metal x 9552 over boxes and edges, `bc2` to `bc4` (2026-11-27)
+
+From `bc2` run 11 (the block's Ambiguity 17: four `?M`) and `bc4` run 2 (its Ambiguity 1: six `?M`; Matt Godbolt).
+The cursor-skew decode line `bc2_e15343` (low for R8 bits 7,6 = 0,0) runs on a thin metal x 9552 from the row
+y 14785 south past the W rail's gates to its end pad (9554,17518), over three framed boxes and one double edge in
+`bc2` and six dark stretches in `bc4` (two of them 41 and 38 px long). For one metal: it keeps its line and width
+on both sides of each, no hole lies under any, the clean shot shows pass-overs. Against: the photos cannot show
+metal on a step (trap 27). **Adopted: one metal, no contact on the way**, drawn `?M` at each stretch. The reviewers
+read the boxes at (9558,15860), (9552,16007) and (9551,17180) as pass-overs, not contacts (trap 27's addition of
+2026-11-27). Would settle it: the line's load, which is not found yet (its pad's poly north end (9526-9540,
+17466-17482)).
+
+## AMB-066: the tie of `bc4_e17127`'s load (2026-11-27)
+
+From `bc4` run 4 (Matt Godbolt; the block's Ambiguity 2; review round 5). `bc4_e17127` = NOR(`bc4_m17062`,
+`bc2_e15690`) is the mirror image of the firm `bc4_w17127` about the M rail's line (x 9663.5). Its load's tie is a
+framed box (`?D 9766,17160:9790,17190`, `?P 9745,17174:9790,17189`, `?B 9762,17162:9795,17192`) where the mirror
+image of the west unit's tie belongs; nothing measured contradicts it (the reviewer: "a buried contact, nothing
+against it"); its inside is not read. Without it the load's gate has no connection. **Adopted: tied, as drawn.**
+Would settle it: a sharper shot.

@@ -1708,3 +1708,13 @@ Round 16: no findings that change a connection.
 - The read bus's track c7 (`rd_b0`, x 10897): the corner (10897,18298) of `rd_b0`'s metal lies over the
   corner of `eof_w17734`'s poly (the row y 18288-18306 turning south into the column x 10889-10907). Read as
   no contact (`eof`'s Ambiguity 224; review round 85): `rd_b0` and `eof_w17734` stay apart.
+
+## Corrections (coordinator, from the handoffs of `bd2` run 3 and `busc` run 1, 2026-11-27)
+
+- Not done / ports, "an undrawn two-input NOR under `bd2`'s VSS rail" at the west end of `dbus_le`'s row: drawn by
+  `bd2` run 3: `dbus_le` = NOR(`cs_d`, `bd2_e_n`) (firm); the port (16130,16865) is met. Its second input is not fed
+  by "the gate cluster at y 17140-17240": it is `bd2_e_n`, from the E inverter at y 16962-17110, whose poly column
+  x 16226-16244 also ends on the read gate's band A.
+- The "third line" beside `d6_out_n` / `d7_out_n` (a pad (17065,17945), metal east along y 17950 to a pad
+  (17430,17945), then north) is `rd_data_e` = NOR(`bd2_e_n`, `cs_d`, `bd2_rw_n`, `bd2_rs_n`) (`bd2` run 3); the pad
+  (17428,17949) is the gate pad of the first stage of `d_hiz`'s driver (`busc` run 1).

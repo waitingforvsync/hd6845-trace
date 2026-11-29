@@ -1236,3 +1236,10 @@ there).
   the pad cell.
 - `d7_c` ("metal west of x 16950"): the reviewer of `cdp4` run 7 followed it west along y 16758 to a corner
   near (16838,16758) and south on x ~16840 to about y 17306; undrawn (a lead in `busc`'s row).
+
+## Corrections (coordinator, from the handoffs of `bd2` run 3 and `busc` run 1, 2026-11-27)
+
+- `dbus_le`'s driver is traced (`bd2` run 3): `dbus_le` = NOR(`cs_d`, `bd2_e_n`), firm at the gate.
+- "`d_hiz`'s driver: not in this region": it is the block below the column (`busc` run 1, x 17040-17450,
+  y 17070-17965): `d_hiz` = NOT `rd_data_e` through two inverters and a push-pull stage; the output joins `d_hiz`'s
+  metal at (17641,17084).

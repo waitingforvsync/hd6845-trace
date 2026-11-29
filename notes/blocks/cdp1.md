@@ -462,3 +462,8 @@ were followed 3,300 px east to the RA pad drivers' input lines (not drawn).
   x 8340, and it is 22-25 px wide, not 12 (R36).
 - The slice-0 data line `M 8466,3325 8466,3350 8509,3382 y4952 w=16` crosses that inverter's tie box at
   (8508-8538, 4783-4815), dark in both metal shots: by trap 27 it should be `?M` there (R41).
+
+## Corrections (coordinator, from the handoffs of `tc1` run 12, 2026-11-27)
+
+- The wires `tl6_p6101`, `tl6_p6143`, `tl6_p6187`, `tc2_m6404` are R8's bits 6, 7, 4, 5 from this block's bit cells
+  (`tc1` run 12 draws the two east poly ends to `r8_b6_q` / `r8_b7_q`; firm). `tc1`'s port list has the ends.

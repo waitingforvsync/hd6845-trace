@@ -3930,3 +3930,13 @@ detail; where one names something of this list as undrawn, this list is the curr
 - The ports at x 4780 "into the left array": each row end now has its load (`eof` run 43): `cdp3_hw_c#` ends
   on a wide pass transistor gated by `eof_ga` = NOT `rcs_mv`; `cdp4_bus_s#` on a strip with a second pass
   transistor gated by `eof_gb` and on west into the row.
+
+## Corrections (coordinator, from the handoffs of `bc1`, `bc2` runs 3-5 and `tc1` run 12, 2026-11-27)
+
+- The ports `tc2_m6404` (7550,14827) and `tl6_p6187` (7550,14870) are met by `bc1`'s: "poly row on east to a pad at
+  about (7794,14826) / (7836,14872) (not drawn)" is drawn (`bc1` piece `s01w`; pads (7795,14828), (7838,14871)).
+- The ports (7550,14393) (`busl_x6603`, an alias of `tl6_p6101`), (7550,14437) (`tl6_p6143`), (7550,14480)
+  (`busl_x7122`), (7550,14524) (`tc2_r5718`) and the rows y 14568 (`lc2_w9125`), y 14611 (`lc2_w9079`), y 14655
+  (`lc3_e9756`) are met by `bc2`'s and followed east to their loads (`bc2` runs 3-5; R10).
+- "Believed, not traced here: they are four outputs of R8": traced by `tc1` run 12: `tl6_p6101` = `r8_b6_q`,
+  `tl6_p6143` = `r8_b7_q`, `tl6_p6187` = `r8_b4_q`, `tc2_m6404` = `r8_b5_q`.

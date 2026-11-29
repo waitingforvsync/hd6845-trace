@@ -664,3 +664,13 @@ along the top of the central datapath) is the gap.
   x10866 w=24`, the east pad's box kept under its contact `C 10900,18470`. So S does not reach the clock
   block; route item 6 (from (10810,18470) west) stands, read at 1x (R4). Evidence: `notes/blocks/eof.md`,
   "Run 71", review round 85.
+
+## Corrections (coordinator, from the handoffs of `bd1` run 3, `bd2` run 3 and `bd3` (R2), 2026-11-27)
+
+- `cs_d`'s taps "seen at y 17170, 16815": they are (16384,16821) (band 1 of `bd2`'s NOR `dbus_le`) and (16384,17169)
+  (band B of `bd2`'s read gate `rd_data_e`); `e_b`'s trunk has a tap at (16166,17037) (`bd2`'s E inverter). All three
+  drawn by `bd2` run 3.
+- `rst_a`'s load at (13627,16626) (the ring on a pad with a poly east along y 16622, which this package and `eof`
+  saw undrawn) is drawn by `bd1` run 3: pad, contact (13628,16626), poly row east to x 13760.
+- Line X, `trace/trunks.txt` line 159: drawn along y 16992; its centre is y 16998 (`bd3`'s reviewer, R2). Geometry
+  only; a metal test run along the drawn line reads the metal's north edge and reports false breaks.

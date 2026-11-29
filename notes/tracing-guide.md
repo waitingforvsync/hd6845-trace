@@ -103,7 +103,9 @@ tools/t.sh BLOCK netlist.py
   `larr_px.py` (profiles), `tc1_hex.py` (text maps), `tc1_green.py` (open diffusion). Still
   per-block, useful anywhere: `tc1_edge.py` (the runs along a cut where a colour test
   holds: a band's edges), `dbus_localmatch.py` (where a rectangle repeats near a guessed
-  offset). Before writing a `tools/BLOCK_*.py` of your own, look for one of these.
+  offset), `bd1_audit.py X0 Y0 X1 Y1` (or `--tiles PREFIX`: the drawn thin metal and poly of a region against
+  both metal shots and the clean shot: breaks, undrawn metal, contact holes against drawn contacts, field inside
+  a drawn poly; its limits are in its docstring; used for re-read items R1-R3). Before writing a `tools/BLOCK_*.py` of your own, look for one of these.
 - X Y is the top-left corner, W H the size, in die pixels. The tool prints the path of
   the PNG; open it with the Read tool. `--out`: a bare file name (`--out j1.png`) lands in
   your scratch folder `cache/scratch/BLOCK/`; a name with a folder in it is taken as given,
@@ -425,6 +427,13 @@ Traps, all of them real:
    widened into a square ring; the pass-over has none of these and the metal keeps its width (`px.py row`
    across the metal at the box and 50 px away). Two such boxes were drawn as metal contacts and found by
    the reviewer.
+   **Nor is a stretch that reads bright - dark - bright along the track** (`bc2` runs 4 and 7, 2026-11-27; R20).
+   A thin metal over a framed buried-contact box, or over a poly row's two edges, shows the bright - dark - bright
+   - dark - bright pattern of a contact pad in both metal shots, and the box's rim can be green in the clean
+   shot. It is a contact only with a hole in the box's **middle** and the metal widened into a pad.
+   `tools/follow.py`, `tools/cdp4_candh.py` and `tools/cdp4_padc.py` all list such pass-overs as contact
+   candidates. `bc2` run 7 drew one (`C 9421,16040`, removed by the reviewer) and read two more so; six such
+   boxes lie under the one thin metal x 9552.
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far
@@ -491,6 +500,12 @@ Traps, all of them real:
    line misses the real metal. The check: `tools/tl5_tracks.py v X Y0 Y1` (or `h`) on the metal's own centre
    line over the last 60 px before the pad's ring, and a row profile across the pad on each side to find
    which side the metal arrives from.
+   **The follower runs from a wire's end pad onto another wire, and stops at some corners** (`bc4` runs 2-3,
+   `bc2` run 10, 2026-11-27; R26). From the end pad (9554,17518) it bridged onto a horizontal metal 12 px south
+   of the pad's ring and reported 400 px of route that belong to another wire; on `bc2_e15690` it stopped at a
+   corner (10144,16131) whose far leg starts behind a 6 px ridge and reported the corner as the wire's end. A
+   route or an end from the follower alone is a lead: look at the pad all round (trap 32) and at the corner's
+   far side.
 31. **A group near a package boundary that will not read may be half of a cell.** `lc1`'s cluster
    E was read three times as a free-standing gate without a load; it is the upper unit of a
    two-unit latch whose lower unit lies in `lc2`. Before a second pass over such a group, run

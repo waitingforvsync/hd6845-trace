@@ -117,3 +117,9 @@ Round 1: no findings.
 - South of y 2500 between x 6400 and 6750 (`tcw` (continue)'s ground): the pad (6413,2617) with its poly
   east, the poly along y 2530 (`tl6_p6143`) and the metals y 2575-2620 are undrawn there (view `e1.png`).
   Not in this package's region.
+
+## Corrections (coordinator, from the handoffs of `tc1` run 12, 2026-11-27)
+
+- `tl6_p6101` = `tc1_bus2814` is R8's bit 6 (`r8_b6_q`) (`tc1` run 12). `tc1`'s `?M` at (7140-7164, 2597) on that
+  route is plain `M` now (read as metal by `tc1`'s reviewer independently); this package's own `?` items on the
+  joins are unchanged.

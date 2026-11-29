@@ -635,3 +635,9 @@ Round 3: no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of `busl` run 15, 2026-11-21)
 
 - `tl6_p6101`, `tl6_p6143`, `tl6_p6187` ("a poly south across y 6350 ... neither end is followed"), and `tc2_m6404` where it is named: the south ends are followed (`busl`, pieces `cd`, `cc`, `cb`, `ca`): each to a poly row at the foot of the left bus field (y 14393, 14437, 14870, 14827) toward the bottom-centre logic's bus, no tap on the way. Their top ends (x 6400-6750, y 2500-2630) are a task in the master list's `tcw` (continue) row: believed four outputs of R8.
+
+## Corrections (coordinator, from the handoffs of `tc1` run 12, 2026-11-27)
+
+- `tl6_p6101`, `tl6_p6143`, `tl6_p6187` (and `tc2_m6404`) are R8's bits 6, 7, 4 (and 5) (`tc1` run 12 joins their
+  north ends across x 6400-6750 to `cdp1`'s bit cells; firm): "believed outputs of R8" can go. They end in the two
+  two-bit decodes of the bottom-centre logic (`bc1`: bits 5,4; `bc2`: bits 7,6).

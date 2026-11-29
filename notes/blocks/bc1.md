@@ -431,3 +431,14 @@ Connections before and after the fix (commit de735bd against the fixed tree):
 Recorded 2026-11-27 09:11 -0600.
 
 Round 1: no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of `bc2` runs 2-6, 2026-11-27)
+
+- The 13-line poly bus runs on east of x 9300: the lines y 14394 and y 14437 end on pads (9764,14394) and
+  (9722,14437) with thin metals south into `bc2`'s two-bit decode (R8's bits 6 and 7); the rows y 14728-14747,
+  y 14772-14792, y 14815-14832 and y 14860-14878 east of `bc2`'s E rail are inputs and outputs of `bc2`'s units
+  (pads (10092,14740), (10135,14783), (9897,14869)).
+- R10: the lines y 14481, 14524, 14568, 14611, 14655 are followed end to end by `bc2` (runs 4-5) into the centre
+  block's west channel; the lines y 14698 (`rst_c`), 14741 (`lc2_w8450`) and 14785 (`lc3_w9947`) end west of
+  x 9100, in this region: the bus metal of y 14741 does not reach the pad (9397,14740) but turns south at
+  x 9085-9105 (`bc2` run 6).

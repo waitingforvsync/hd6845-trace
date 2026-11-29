@@ -5740,7 +5740,7 @@ datapath). Views `s52_c.png`, `s52_m.png` (1.95x, clean and metal, every trace o
     open field (chip-2 stripped red minus green -1 and -2, like open ground; `tools/opendiff.py 10600 17540
     10760 17720`: none);
   - under the tracks x 10809, x 10852 (`rst_lat`'s own track: its pad is 46 px south), x 10897 and x 10940
-    (the read bus's columns 7 and 6): `cache/scratch/cdp4/candh.py -v v X,17602` shows no pad pattern at any
+    (the read bus's columns 7 and 6): `tools/cdp4_candh.py -v v X,17602` shows no pad pattern at any
     of the eight crossings; the lowest clean-shot value is at (10809,17602) (17), where the text map
     (`tools/textmap.py 10788 17582 10832 17624 3 --acid`) shows a plain crossing (two 9 px edge bars, the
     metal 15 px wide throughout, no hole).
@@ -5763,7 +5763,7 @@ datapath). Views `s52_c.png`, `s52_m.png` (1.95x, clean and metal, every trace o
   y 17812-17830) and under the thin metals x 10485, 10440, 10397 (no pad: `candh.py -v v X,17816`).
 - At x 10346-10364 it turns north as a column to a pad with a contact at (10352,17604) (ring, bright
   centre x 10347-10356, a hole in the clean shot: `tools/textmap.py 10326 17580 10420 17670 3`;
-  `cache/scratch/cdp4/padc.py`).
+  `tools/cdp4_padc.py`).
 - **Two metals near that pad, only one on it.** The metal from the north (x 10347-10360) ends on the pad.
   The metal of `eof_w17866` (run 50: up x 10356 from y 17866 to a corner at y 17649 and east to x 10397)
   lies on the poly column from y 17643 south and is not on the pad: between the pad's south ring
@@ -5806,14 +5806,14 @@ Region x 10330-10620, y 16270-17550. Views `s53_tap.png`, `s53_end.png`, `s53_r1
   to (10353,16342). `tools/tl5_tracks.py v 10353 16350 17590`: the stretches without metal in both chips are
   9-12 px edge bars except the rings of two pads, and the clean shot has a hole only at those: a tap at
   y 17133 and the end at y 16353. The follower's other candidates, (10355,17451) and (10356,17353), have no
-  pad pattern (`cache/scratch/cdp4/candh.py -v v`). Run 51 read no contact where it passes over the column
+  pad pattern (`tools/cdp4_candh.py -v v`). Run 51 read no contact where it passes over the column
   of `h_eq_r1_n`'s pad (y 17300-17474).
 - **The tap pad** (contact (10353,17127); ring and bright centre in both metal shots, a hole in the clean
   shot): the metal runs through it. Its poly row runs east, y 17115-17137: under the thin metals x 10397,
   x 10440 and x 10485 (no pad pattern at any: `candh.py -v v X,17126`), in the open at x 10495-10545 and
   under the rail to an end cap at x ~10598-10606 (bare ground east of it in both metal shots, `tools/px.py row
   17125 10580 10700 6`). No poly leaves either flank between x 10372 and x 10600
-  (`cache/scratch/eof/tee.py h 17114 17138 10372 10600`: none; the tool finds run 52's tee as a control), and
+  (`tools/eof_tee.py h 17114 17138 10372 10600`: none; the tool finds run 52's tee as a control), and
   nothing leaves the pad west, north or south.
   **Under the rail the row is a gate**: `tools/railprof.py 10552 10592 17040 17260` gives GATE y 17119-17132
   between diffusion y 17040-17112 and diffusion y 17140-17199 (the next gate south, y 17206-17219, is the
@@ -5853,7 +5853,7 @@ Views `s54_a.png` (2.15x), `s54_b.png` (3.3x, four shots), overlay `ov54.png` (3
   metal north of y 17035, and south of the pad only pairs of edge bars where it crosses three poly rows,
   y 17111-17142 (`rst_lat`'s row of run 53), y 17197-17229 and y 17284-17316 (this unit's gate row); the clean
   shot has no hole on it but the pad's). Ring, bright centre and a hole in the clean shot at the pad
-  (`cache/scratch/cdp4/padc.py`).
+  (`tools/cdp4_padc.py`).
 - **The pad's poly row** runs east, y 17029-17051 (`tools/px.py row 17040 10380 10560 5`, four shots): open
   poly at x 10420-10425 and x 10460-10470 (orange in both metal shots), under the thin metal x 10440 (no pad
   pattern: `candh.py -v v 10441,17040`) and under the thin metal x ~10478-10490, which is dark-barred there
@@ -5862,7 +5862,7 @@ Views `s54_a.png` (2.15x), `s54_b.png` (3.3x, four shots), overlay `ov54.png` (3
   the spot the review is sent to first. No poly leaves either flank (`tools/eof_tee.py h 17028 17051 10420
   10475`: none), and nothing leaves the pad west, north or south.
 - **Beyond the drawn end** (review round 67, confirmed: `tools/px.py pt 10556,17040 10510,17040 10536,17040
-  10510,17343 ...`, `tools/px.py col 10580 17026 17070 4`, `cache/scratch/cdp4/padc.py 10560,17083 10562,17255`;
+  10510,17343 ...`, `tools/px.py col 10580 17026 17070 4`, `tools/cdp4_padc.py 10560,17083 10562,17255`;
   the reviewer's `review-67/d_box_m.png`, `e_box_a.png`, `f_rail_m.png`, `g_rail_a.png`): the row is drawn to
   x 10492 and **goes on east**. The outlined block x 10497-10522, y 17028-17052 reads as ordinary open poly
   (chip 2 171/130/65, chip 1 154-157/74/47-50, like the row's open stretches; the drawn buried contact 300 px
@@ -13823,3 +13823,11 @@ Round 85: no findings.
   second poly, x 6539 (`cnt_bus_b`'s, which is `cnt_bus_b`), not to the poly x 6492 (which is `ck_a`).
 - The selector's labels `eof_mxn_s8` .. `s13` are on the nets `cdp3_cw_c7` .. `c2` (row C's west outputs; `busl`
   run 18, piece `w6`): the sources believed in run 43 are found. The labels stay as the cell's own.
+
+## Corrections (coordinator, from the handoffs of `bd1` run 3, `bc1` and `tc1` run 12, 2026-11-27)
+
+- "one more load of `rst_a` ... a contact `bd1` does not draw, a ring at about (13627,16625) on a pad whose poly runs
+  east along y 16622": drawn by `bd1` run 3 (pad, contact (13628,16626), row to x 13760).
+- "What `bc1_s0` and `bc1_s1` are" (DISPTMG's second term): `bc1_s0` = `tc2_m6404` = `r8_b5_q` and `bc1_s1` =
+  `tl6_p6187` = `r8_b4_q` (`bc1` piece `s01w` and `tc1` run 12; firm joins). So `bc1_dec01_n` (= NAND(`bc1_s1_n`,
+  `r8_b5_q`), low for R8 bits 5,4 = 1,0) selects the delayed term.

@@ -1307,3 +1307,8 @@ Round 2: no findings.
   `bw`'s metal of `cnt_bus_b`: it is `cnt_bus_b` (piece `yb`; firm). Geometry only: `tc2` draws the two polys
   4-5 px west of where the clean shot has them (x 6492 / x 6534 against x 6488-6503 / x 6531-6546 under the
   metal y 6546; `tools/px.py row 6545 6470 6560 3 acid1b`); they overlap.
+
+## Corrections (coordinator, from the handoffs of `tc1` run 12, 2026-11-27)
+
+- `tc2_m6404` is R8's bit 5 (`r8_b5_q`) and `tl6_p6187` bit 4 (`tc1` run 12; firm): "believed outputs of R8" can go.
+  Both end in `bc1`'s two-bit decode (`bc1_s0`, `bc1_s1`).

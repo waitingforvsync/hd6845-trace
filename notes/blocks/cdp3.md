@@ -346,7 +346,7 @@ runs north on x 7835:
 
 - from the stub drawn before (to y 8800) on north to its end on a pad with a contact at (7834,8647)
   (`tools/follow.py 7835 8800 N --gap 16` ends at (7834,8642); ring, bright centre and a hole in the clean
-  shot: `cache/scratch/cdp4/padc.py`). On the way it passes over U1's second row y 8675-8697 (two edge bars,
+  shot: `tools/cdp4_padc.py`). On the way it passes over U1's second row y 8675-8697 (two edge bars,
   `tools/tl5_tracks.py v 7835 8665 8850`; no hole): no contact.
 - **It is not the metal of `cdp3_w8063`**, whose pad (7838,8582) lies 65 px further north on the same track
   position: between the two pads' rings (y 8600 and y 8630) there is bare ground (163-168 in the chip-2 metal
