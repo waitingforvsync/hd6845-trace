@@ -215,7 +215,7 @@ P 9944,15246:10094,15272
 P 10077,15244:10111,15278              # pad
 C 10094,15261 s=20x20
 M 10093,15252 y15300 w=13
-N P 9900,14823 bc2_p14823
+N P 9900,14823 lc3_e9756
 
 # ================================================================ run 2, piece nand (2026-11-27): three two-input NANDs on the E rail
 # Below the three inverters, three units of one build at a pitch of 173-174 px. Under the rail each has a VSS land with a
@@ -379,7 +379,7 @@ B 9744,15912:9774,15940                # tie
 #   y 14611 (busl's lc2_w9079): pads (7837,14611), (8292,14611), (8641,14611); corner x 9184; south to the pad
 #     (9183,14977), the west end of the upper gate row of the W rail's first unit
 #   y 14655 (busl's lc3_e9756): pads (7794,14654), (8249,14653), (8597,14654); corner x 9141; south THROUGH the pad
-#     (9140,14826), whose poly row y 14815-14832 runs east to the inverter bc2_e14955's input (so bc2_p14823 is
+#     (9140,14826), whose poly row y 14815-14832 runs east to the inverter bc2_e14955's input (so lc3_e9756 is
 #     lc3_e9756), and on to the pad (9141,15087), the west end of that unit's lower gate row
 # The metals lie lengthwise over eof's poly rows bc2_w15607 (y 14600-14621, x 9005-9184) and eof_w15172
 # (y 14644-14664, x 9044-9141) and cross eof's poly column x 9005-9023: no contact (salmon unbroken, no hole, no ring).
@@ -412,7 +412,6 @@ P 9140,14815:9872,14832                # its row east to the input row of bc2_e1
 P 9124,15070:9158,15104                # pad: the west end of the unit's lower gate row (drawn with the unit)
 C 9141,15087 s=20x20
 N M 8000,14654 lc3_e9756
-@alias lc3_e9756 bc2_p14823
 
 # ================================================================ run 4, piece w1 (2026-11-27): the W rail's first unit, a two-input NOR
 #     bc2_w15042 = NOR(lc2_w9079, lc3_e9756)

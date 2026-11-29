@@ -2817,7 +2817,7 @@ What they establish (from the tracers' notes; marks as there):
 - **`busl_x6820` is `lc3_m5756`** (piece `xm`; firm in `busl`): the track ends on the east end pad of
   `lc3`'s crossing row 10. Neither end of the wire is identified.
 - **`trunks`' line in the left bus field has no tap between y 8995 and y 15000** (R4, part done).
-- **The logic left of `cdp2`'s rows B** (`cdp2`; 5 transistors): an inverter `cdp2_w7065` = NOT
+- **The logic left of `cdp2`'s rows B** (`cdp2`; 5 transistors): an inverter `tc1_ns3` = NOT
   `tc2_sr_q` (marked: two `?B`); a through line `cdp2_w6845` from the west to the pad (7878,8315), an
   input of the cluster beside `cdp3`'s row A (one `?M`); the lower of two series gates, `cdp2_w7272`
   = NOT(`cdp2_b_s7_x` AND `cdp2_w7344`) (firm), believed cross-coupled with the gate above it.
@@ -2962,7 +2962,7 @@ wire by its owner ("the wire `busl` called x6906 is `rst`"), so that the renames
 
 **Left on purpose** (the master list's `rename` row): `busl_x6820` / `lc3_m5756` and `r8_b6_q` /
 `r8_b6_q` (`busl`'s joins are firm, but each net is joined elsewhere through uncertain items);
-`cdp2_w7344` / `cdp2_b_hl` (AMB-048); `cdp2_w7065` / `tc1_ns3` (the two `?B` of `cdp2`'s piece
+`cdp2_w7344` / `cdp2_b_hl` (AMB-048); the wire `cdp2` called w7065 / `tc1_ns3` (the two `?B` of `cdp2`'s piece
 `ga`); `eof_w17207` / `bc1_dec01_n` (AMB-049); the node aliases of `bc1`'s west gate column (AMB-050);
 `eof_w15128` (proposed `rst_d`, when its ties are accepted); and what the twelfth refresh left.
 `names.py candidates` also lists `ar#` / `ar#_q`, `d#` / `d#_in` and the `_tab` names of the look-ahead

@@ -539,7 +539,7 @@ P 10750,7790:10850,7810
 
 # ================================================================ run of 2026-11-20: the logic left of rows B
 # ---- piece ga: an inverter at x 7900-8253, y 6985-7140
-#     cdp2_w7065 = NOT tc2_sr_q        (through two uncertain buried contacts: the load's tie and the output's)
+#     tc1_ns3 = NOT tc2_sr_q        (through two uncertain buried contacts: the load's tie and the output's)
 # Review round 1: the two boxes first drawn as metal contacts, (8112,7088) and (7990,7084), are buried
 # contacts with a thin metal passing over each (no widening of the metal, no ring, no hole in the clean
 # shot; trap 22). So db_b6's metal x 8107-8121 and the thin metal x 7978-8000 only pass over this gate.
@@ -556,11 +556,10 @@ M 7922,6400 y7040 w=18
 D 7975,7076:8020,7100
 ?B 7972,7072:8002,7100
 P 7662,7076:7998,7096                 # the row, west under the tracks to a pad (7662,7083)
-N P 7800,7086 cdp2_w7065
+N P 7800,7086 tc1_ns3
 P 7645,7066:7680,7100
 C 7662,7083
 M 7662,6400 y7083 w=14                 # the metal from the north that ends on it is tc2's metal of tc1_ns3
-@alias tc1_ns3 cdp2_w7065               # (M 7661,6185 y6400 in trace/tc2.txt): one metal, y 6400-7083 drawn here
 # the load: neck east, strip under the poly block, box on the VCC metal; the block's tail ends on a
 # buried contact against the neck
 D 8103,7057:8145,7088

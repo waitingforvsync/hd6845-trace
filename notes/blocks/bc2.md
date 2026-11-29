@@ -233,13 +233,13 @@ Copies at +130 and +260 (`tools/findcell.py` on the clean shot: 0.84 and 0.87); 
 blocks and boxes lie on the features. Two more partial matches (+440: 0.60, +613: 0.62) are not placed: units of
 another build.
 
-    bc2_e14955 = NOT bc2_p14823
+    bc2_e14955 = NOT lc3_e9756
     bc2_e15085 = NOT r8_b7_q
     bc2_e15215 = NOT r8_b6_q
 
 ### Inputs and outputs (drawn to this piece's edges; view `wire_e_m`, overlay `ov_w`)
 
-- **Unit 1.** Input `bc2_p14823`: the band's poly runs on east of the rail to x 9976 and north as a column
+- **Unit 1.** Input `lc3_e9756`: the band's poly runs on east of the rail to x 9976 and north as a column
   x 9950-9976 **under the thin metal of the unit's own output** (clean shot salmon from y 14858 to y 14960, no
   hole; `cdp4_candh.py v 9963,14900 9963,14930`: plain) to the poly row y 14815-14832, which comes from the west
   (port at the rail's east edge). Output: the box's poly ends on a pad (9963,15000); a thin metal north to
@@ -480,7 +480,7 @@ Lines 6 and 7 of `bc1`'s 13-line bus, built like lines y 14394 / y 14437 (piece 
   poly row y 14815-14832 runs east under the vertical metals x 9180, 9225, 9268, 9355, 9400 (plain salmon, no
   ring: view `row823`; the stretch x 9285-9340 is in the open), the three rails and the thin metal x 9552 to the
   input row of `bc2_e14955` (drawn from x 9872 in piece `inv`): `tools/tl5_tracks.py rows row 9120 9960 12
-  14823`: poly all the way. So **`bc2_p14823` is `lc3_e9756`** (alias), and `bc2_e14955` = NOT `lc3_e9756`.
+  14823`: poly all the way. So **the wire `bc2` called p14823 is `lc3_e9756`** (alias), and `bc2_e14955` = NOT `lc3_e9756`.
 - `cache/scratch/cdp4/candh.py` is of no use at these crossings (a row's two edges under a vertical metal are
   its "pad" pattern: 7 of 25 plain crossings flagged); each crossing was read on a view instead.
 
