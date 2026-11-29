@@ -100,7 +100,7 @@ P 11499,18955:11523,19022
 # passes over the tie boxes of gates 1-5. Evidence: notes/blocks/eof.md, "Run 73".
 C 11985,18643 s=40x30              # supply
 D 11960,18624:12030,18668
-D 11965,18666:12033,18738          # wide strip down through the load to the line A contact
+D 11965,18666:12033,18738          # wide strip down through the load and under line A (no contact: eof run 73)
 P 11958,18672:12060,18698          # load gate
 P 12036,18696:12060,18770          # ... runs down the right side
 P 12003,18742:12060,18770          # ... and back left to its buried contact
@@ -108,6 +108,9 @@ B 12001,18738:12040,18770
 D 12003,18736:12033,18802          # output down to the pull-down
 # removed, eof run 73 (no contact of line A on the strip):   C 11968,18703:12028,18720
 D 11925,18800:12033,18850          # pull-down under the rail: ground | gate | output
+D 11957,18772:12012,18902          # ... and the same channel north and south of the rail: a ground strip x 11958-11971 west of the gate
+                                   # and the output's diffusion east of it lie against the gate from y ~18770 to the edge that crosses
+                                   # the poly at y ~18904 (eof run 73, review round 88: W about 130, not 50)
 C 11948,18825 s=30x34              # ground
 P 11972,18750:11998,18960          # input gate
 # removed, eof run 73 (no contact of line B on the gate poly's top end):   C 11985,18760 s=22x20
@@ -543,7 +546,8 @@ N P 11884,19400 ck_b_pu
 # and the rst_ck bus piece does not exist. The line at y 18335-18358 is ck_out, and
 # neither contact is there. rst_ck is the output of input-row gate 0 (see
 # notes/blocks/trunks.md). Gate 6's output does go up at x 12110 to the bus line below,
-# which is ck_a. The old (wrong) description is left for the record:
+# which is ck_g6 (eof run 73: gate 6's output is not on line A, so the bus line is not ck_a, as this said).
+# The old (wrong) description is left for the record:
 # ---- line A is also the line first labelled rst_ck: gate 6's output goes up at
 # x 12110 to the bus line at y 18455-18480, right to x 12740, up in poly to a line at
 # y 18345, left to x 11850 and down in poly to the bus piece that feeds gate 5 and the
