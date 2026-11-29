@@ -299,11 +299,15 @@ M 5104,4790 y5045 w=46
 # The mirror image of tl1's inverter tie (trace/tl1.txt, box (2712-2748, 4291-4318), its run 9).
 # Inverter 1: a box below the east part of the plate's lower band: top band y 4856-4862, centre x 5004-5016,
 # y 4865-4874 (plain in chip 1's metal shot), outlines x 4996-5000 and x 5020-5024, bottom band y 4877-4880; field
-# west and south of it. The node's tail lies under thin metal W (x 5031-5045), whose margin protected the clean
-# shot as far west as x 5020: on the box's rows (y 4864-4876) it is tan from the tail to salmon at x 5022-5026
-# with no dark line between (146-182 red, a dip to 147-162 at x 5028-5030), where on the rows beside the band
-# (y 4836-4860) the same columns are dark and green (53-133: field between band and tail); chip 2's stripped
-# shot has the band's east edge line (25-42 at x 5023-5026) fading on the box's rows (63-114).
+# west and south of it. The node's tail lies under thin metal W (x 5031-5045). In the clean shot, on the box's
+# rows (y 4864-4876), it is tan from the tail to a salmon patch at x 5022-5026 with no dark line between (146-182
+# red, a dip to 147-162 at x 5028-5030), where on the rows beside the band (y 4836-4860) the same columns are
+# dark and green (53-133: the tail's west edge, the band's end and what lies between); chip 2's stripped shot
+# has the edge line there (25-42 at x 5023-5026) fading on the box's rows (63-114), and chip 1's metal shot
+# likewise (x 5028: 52-65 against 78-101; review round 3). How far W's margin protected the clean shot west of
+# the metal is not shown here (the rows beside the band are green from x 5028 west); the same patch on a box's
+# entry side is there with no metal near at the pilot's box (14520-14550, 14927-14955) and at bc3's copy of this
+# cell (review round 3).
 # Inverter 2: the same 130 px south, number for number (tools/tl5_mat.py; notes, "Run 3").
 # Not seen at either: poly through the box's top band (the standing of every buried contact). In both metal
 # shots the box's east side carries a line (37-42 / 50-67 at x 5022-5024) under W's own edge.

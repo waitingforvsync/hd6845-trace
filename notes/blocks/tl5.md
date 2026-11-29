@@ -667,6 +667,47 @@ rows.
 
 Round 1: no findings.
 
+### Run 3: the two inverters' load ties (pieces `ia`, `ib`)
+
+The two earlier rounds above were each numbered 1 within their round of work; counted through the package this
+is the third, and its images are in `cache/scratch/tl5/review-3/`.
+
+Round 3 (full review of the batch `ia` + `ib`, 2026-11-29 08:35 -0600, one fresh agent on Claude Fable 5.2, at
+commit 83e28c5). Told to suspect: whether the node's diffusion enters each box (the dark line on the box's east
+side in both metal shots, beside W's west edge; the clean shot's reading in W's margin, traps 2 and 28), whether
+the plate's poly reaches the box through its top band, whether the box is something else (a contact of W, a box on
+another poly), the tail's edges, end and continuity under W, W's dim stretch at `ib`, and whether the two copies
+read alike. Checked, at 6-9x in four shots and by profiles (twelve images): on the tongue's rows the tail's west
+edge line is missing in three shots (clean shot x 5026-5028: 124-181 against 52-98 on the rows above, with the
+tail's east edge dark, 65-89, on the same rows; chip 1's metal shot x 5028: 78-101 against 52-65; chip 2's
+stripped shot x 5024-5026: 76-114 against 27-45; chip 2's metal shot cannot show it, W's edge lies on it);
+controls: the pilot's box (14520-14550, 14927-14955) and `bc3`'s copy of the cell (box about (7560-7590,
+17654-17679), no metal over its tail) have the same bright patch on the diffusion's entry side, and at `bc3`'s
+copy the tail's west edge line is absent on the tongue's rows in both metal shots; each box's centre matches the
+pilot's in all four shots; the tail is one tan diffusion with the node's strip down W's centre, bottom at
+y 4879 / 5010; W has no contact at either place (no dark stretch of 14 px or more, no pad, no green hole); field
+west of both boxes and south of `ia`'s (`ib`'s south side on a view only); the two copies agree within 5 units in
+the clean shot at W's west edge; the extraction (0 errors, both equations FIRM, `sameconn.py 7781f9f` identical
+both ways). Could not check: poly through the box's top band (10 px of dark, as on the pilot's poly side); field
+in the 8 px between the plate's east edge and the tail.
+
+The reviewer reported **no findings**, and three remarks on comments:
+
+1. The trace comment and the notes said W's margin protected the clean shot "as far west as x 5020"; on the rows
+   above the box x 5020-5026 is green, so that is not shown. Checked by the tracer: so it is (the survey's own
+   matrix: red 73-111 with green over red by 3-30 at x 5020-5028, y 4845-4851). **Comment only**: the wording is
+   corrected in the trace file and in "How it was read"; no shape changed.
+2. `tools/railprof.py 5033 5043` calls y 4845-4859 and y 4973-4990 "poly over field" (the tail is redder there).
+   The reviewer read it as diffusion; the tracer's check is the notes' Ambiguity 8 of run 3 (no bar across W in
+   either metal shot, no poly on either side on those rows). **Comment only**: recorded, nothing drawn.
+3. At `ib`, chip 2's W has a dark spot (5038,4991), 8 px, and chip 1 a red blob at W's west edge (5030-5034,
+   4986-4996); the clean shot shows nothing there. W is inverter 2's own net. Recorded (Ambiguity 7 of run 3).
+
+After the comment fixes: `tools/t.sh tl5 sameconn.py 83e28c5` ends `connections identical`, and
+`.venv/bin/python tools/sameconn.py 83e28c5` ends `connections identical`.
+
+Round 3: no findings that change a connection.
+
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
 From `tl6`: latch c's outputs reach `ras_o0_alt2` (through its inverter) and `tcw_c`.
@@ -765,8 +806,11 @@ shot / chip 2's stripped shot.
   from y 4812 to y 4872, dark at y 4878-4881 (the tail's bottom edge; W itself is dark there for 9 px in both
   metal shots) and pink from y 4884 (red over green by 60-77: field under metal). Its east edge is the dark line
   x 5048-5050 on the row y 4869 (79-83 in chip 2's metal shot).
-- **W's margin protected the clean shot as far west as about x 5020, and that is where the tail meets the box.**
-  On the rows beside the band (y 4836-4860) the columns x 5020-5028 are dark and green (red 53-133, green over
+- **The clean shot at W's west edge is where the tail meets the box.** (How far W's margin protected it west
+  of the metal is not shown: the first draft of this line said "as far west as about x 5020", and review round 3
+  pointed out that the rows beside the band are green from x 5028 west. The reading does not rest on it: the
+  reviewer found the same patch on the entry side of a box with no metal near, at the pilot's box and at `bc3`'s
+  copy of this cell.) On the rows beside the band (y 4836-4860) the columns x 5020-5028 are dark and green (red 53-133, green over
   red by up to 30): field between the band's end and the tail, whose west edge is at about x 5029. **On the box's
   rows (y 4863-4875) the same columns are tan to salmon (146-182, red over green by 25-48 at x 5022-5026) with
   only a dip at x 5028-5030 (147-162, red over green by 3-13) and no dark line**: the tail's diffusion runs west
@@ -809,6 +853,15 @@ that: each box is the buried contact of its plate onto its node's tail. Nothing 
 7. Thin metal W over the two tails: bright in both chips but for 9 px over each tail's bottom edge, and at `ib`
    for 8 px at y 4989-4995 in chip 2 only. Not a contact (no pad, no hole: the clean shot is tan there). W as a
    whole is the next piece's (R41).
+
+8. The clean shot under W is redder for 25 px beside the plate's lower band than above or below it
+   (`px.py col 5036 4806 4884 6 acid1b,metal,metal1`: 202-203/156-163 at y 4842-4860 against 197-201/170-179 at
+   y 4818-4830 and 206/177 at y 4866), and `tools/railprof.py 5033 5043` calls y 4845-4859 (and y 4973-4990 at
+   `ib`) "poly over field" (review round 3; it says the same at every load along W). Read as the tail's diffusion,
+   not a poly across it: W is bright without a bar across it on those rows in both metal shots (188-235), the
+   band ends at x 5021 with dark green ground to x 5028, and east of W the ground is field to the gate's rounded
+   end at x 5073 (`px.py row 4850 5044 5080 4 all`: clean shot dark green at x 5048-5072, chip 2's metal shot plain
+   at x 5060-5064). A poly there would have to be an island under W.
 
 ### Not done (run 3)
 
