@@ -1,21 +1,21 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-11-29T17:58:45+00:00",
+ "generated": "2026-11-29T18:54:33+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 17247,
+ "responses": 17416,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-11-29T17:58:32.281000+00:00",
- "total_cost": 2577.11,
- "review_cost": 912.6,
+ "last": "2026-11-29T18:54:18.615000+00:00",
+ "total_cost": 2600.33,
+ "review_cost": 922.95,
  "tokens": {
-  "input": 35060,
-  "output": 23561763,
-  "cache_write_5m": 29645112,
-  "cache_write_1h": 39448536,
-  "cache_read": 3639623796
+  "input": 35400,
+  "output": 23777857,
+  "cache_write_5m": 29943536,
+  "cache_write_1h": 39761280,
+  "cache_read": 3672567188
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -23,8 +23,8 @@
    "responses": 449
   },
   "claude-fable-5-2": {
-   "cost": 2533.75,
-   "responses": 16797
+   "cost": 2556.97,
+   "responses": 16966
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -40,6 +40,15 @@
     "claude-fable-5-2": 6580
    }
   },
+  "(coordination)": {
+   "cost": 291.53,
+   "review_cost": 4.69,
+   "responses": 2292,
+   "models": {
+    "claude-opus-5-5": 449,
+    "claude-fable-5-2": 1843
+   }
+  },
   "tla": {
    "cost": 289.67,
    "review_cost": 129.98,
@@ -47,15 +56,6 @@
    "models": {
     "claude-fable-5-2": 1917,
     "<synthetic>": 1
-   }
-  },
-  "(coordination)": {
-   "cost": 288.46,
-   "review_cost": 4.69,
-   "responses": 2264,
-   "models": {
-    "claude-opus-5-5": 449,
-    "claude-fable-5-2": 1815
    }
   },
   "tl3": {
@@ -130,6 +130,14 @@
     "claude-fable-5-2": 240
    }
   },
+  "tl6": {
+   "cost": 20.15,
+   "review_cost": 10.35,
+   "responses": 141,
+   "models": {
+    "claude-fable-5-2": 141
+   }
+  },
   "ur": {
    "cost": 10.72,
    "review_cost": 0.0,
@@ -146,6 +154,6 @@
   "2026-11-20": 271.87,
   "2026-11-21": 504.41,
   "2026-11-28": 522.81,
-  "2026-11-29": 413.24
+  "2026-11-29": 436.46
  }
 }
