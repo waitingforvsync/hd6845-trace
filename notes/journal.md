@@ -3883,3 +3883,102 @@ check passing but a former name in this journal, since corrected), and the rule 
 traces, was kept in substance. The table is a record of exceptions, not a way round the rule: a response whose
 result went into a trace or a note does not belong in it. Before: `eof` 791 Fable and 2 Opus responses; after: 791
 Fable, and the two under coordination. No other package's record changes. Run 72 is merged through the gate next.
+
+## 2026-11-29 21:14 UTC  Handoffs: Tom Seddon's of 2026-11-29 (`tl1` runs 6-10, `tl2` run 6, `tl3` runs 13-22)
+
+Sixteen handoff files, applied by the coordinator (on Opus 5.5; coordination, no tracing), all Tom Seddon's
+(tom-seddon), traced on Fable 5.2 on 2026-11-29 from 01:50 to 13:18 +0000, one package after another, each merged as
+its run finished: `tl1` runs 6-10 (486958a .. 79f8651), `tl2` run 6 (28e6b90), `tl3` runs 13-22 (ab2650b .. 6fecc74).
+Review rounds: `tl1` 6-10, `tl2` 10, `tl3` 15-25, each a fresh Fable 5.2 agent; none found anything that changed a net
+(`tl3` run 19's round 21 found one undrawn contact on a supply box, added; geometry-only fixes checked with
+`tools/sameconn.py`). **All three claims released** (`tl1` with run 10, `tl2` with run 6, `tl3` with run 22): each
+strip is finished as far as these photos go. The Queue row `tl1`-`tl6` is shared with `tl4`, `tl5`, `tl6`, whose
+handoffs (Matt Godbolt's `tl5` among them, interleaved in time with `tl3`'s) are the next group's.
+
+Full extraction after the group (at 6fecc74, its last merge, in a temporary worktree): 2,528 nets (was 2,543 after
+group 3: fifteen joins, all `tl1` runs 6-8's force line), 4,931 transistors (as before: no transistor added in the
+group), 0 errors, 0 warnings; 1,025 of 1,464 equations firm (1,004); 113 nets joined only through uncertain items
+(119), 1,222 uncertain items (1,257). Main as it stands (3cf49cf, with `eof` run 72 and the next group's merges): 2,528
+nets, 4,931 transistors, 0 errors, 0 warnings; 1,047 of 1,464 equations firm; 113 nets joined only through uncertain
+items, 1,193 uncertain items. Spot checks of the overlays (`cache/scratch/refresh/hR-20261129-*.png`; the drawn shapes
+lie on the features): `tl1`'s pad (2697,7780) with the force line south of it and its `?M` over the tie of `clk_tl`'s
+load (`tl1r6-pad`), `tl2`'s two tie boxes (`tl2r6-ties`), `tl3`'s foot of the pair's join onto the tie box
+(`tl3r14-pj`).
+
+What they establish (from the tracers' notes; marks as there):
+
+- **The MA force line is the reset** (`tl1` runs 6-8): `tl1_w5978`, the clear of the latch that gates R5's match, runs
+  south from the strip by a thin metal x 2327, a pad (2326,7779) and a poly row to a pad (2697,7780), and from there
+  is the left column's thin metal x 2690-2705 past the force pads of all fourteen MA copies (each a tab), with a detour
+  west round the cells between MA8 and MA9 (poly row y 13852, thin metal x 2279-2292, poly row y 14785), onto `bl0`'s
+  pad (2700,15999), where **`bl0_w15412` = NOT `rst_n`** arrives, to its end (2699,18731). So `ral_n1_m#` =
+  NOR(`bl0_w15412`, `ral_a_m#`) for m0-m13 (firm): **the reset forces the output stages of all fourteen MA outputs**,
+  and `tl1_w6022` = NOT(`bl0_w15412` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`) (marked by one `?M` over the tie of
+  `clk_tl`'s load: AMB-069). The end is read as a stub with no contact (AMB-070). The track x 2697 carries three metals
+  end to end (R44); the thin metal `tla` run 12 took for the left column's ground there is this line.
+- **Every load tie of `tl1`, `tl2` and `tl3` is read at its own place and drawn firm** (`tl1` runs 9-10, `tl2` run 6,
+  `tl3` runs 13-18; AMB-026): firm now `tl1_w4287`, `tl1_w4070`, `tl1_w4243`, `tl1_w5841`; `rcs_bd3330`, `rcs_n4200` and
+  `rcs_cond_lat` = NOT `rcs_cond` (AMB-029, AMB-031 resolved); `tl3`'s latches A, B, C, the inverter, the pair's join
+  (`tl3_w3803`, AMB-030 resolved), the six rail units' ties (`tl3_w3373` = NOT `ck_out`, `tl3_e4635`, `tl3_e3712`,
+  `tl3_e3550`, `rcs_mn3852`) and the link to `rcs_mv`'s output box (`rcs_mv` = NOR(`tl3_w4546`, `tl3_e4852`) firm). The
+  cells `tl1_ua` and `tl1_ub` keep their `?` ties for the copies elsewhere; the firm ties are drawn beside each `@inst`.
+  Three `tl3` boxes had been drawn 15-25 px off "under the thin metal" from low zoom (same nets; trap 29).
+- **What still marks the step terms** is only the thin metals' `?M`: `rcs_e4` by AMB-032 (every item of its gate is
+  firm, `tl1` run 10), `rcs_a2`, `tl1_w4678` and `tl1_w4703` by AMB-033 (in the name of `rst_ck`), `tl1_w6022` by
+  AMB-069. `tl3` runs 19-22 drew supply geometry and cut all three rails end to end (one contact added); no net changed.
+
+R59: none of the group's runs reasoned from "`rst_ck` is a reset copy". The "reset copy" of `tl1` runs 7-8 is
+`bl0_w15412` = NOT `rst_n`, a different line (from the pin, `busl` run 9); `rst_ck` appears in the group only in
+equations as an input name (latch C, `rcs_a2`, `tl1`'s enable), and `tl3` run 21 used the new reading (`rst_ck` = NOT
+`rst_a_n`) for AMB-033. `notes/operation.md`: the tracers' own edits stand (`tl1` runs 7-10: "Reset from the pins", the
+MA outputs, the latches' rows; `tl2` run 6: the step logic's east column; `tl3` runs 14-18: the rows on the pair, latch
+C, the rail inverters, term 1, `rcs_mn3852`, `rcs_mv`); its header counts are the refresh's.
+
+Applied: master list rows `tl1`-`tl6` (the parts of `tl1`, `tl2`, `tl3` brought to their final state: all three done
+2026-11-29; a paragraph for the group's runs; `tl1`'s claim region, which could not be widened, noted), `tla` (continue)
+(a test for AMB-022, two geometry remarks on `trace/tla.txt`, run 12's "ground" corrected), `larr` (continue) (the
+force line; the small undrawn units east of it at fourteen places, the thin metals across the detour, the rail's arm
+y 18777-18822), `mal`, `ral` and `bl0` (the force line drawn; `bl0`'s two ports met) and the `rename` row (`tl1_w5978`
+and `mal_frc_m0`..`m13` aliases of `bl0_w15412`, no name proposed; `tl1_w4095` = `tl1_w4287` firm, may be merged;
+proposed `rcs_cond_lat` -> `rcs_cond_inv`). **Re-read list**: R32 done for (c) in `tl1`, `tl2`, `tl3`; R33 a further
+instance (`railprof.py` under `tl3`'s west rail); R34 extended (the line through a turned copy; the copy's shorter VSS
+box); R35 extended (the copies read at `tl1`'s and `tl3`'s places, the method, three (b) measurements; `tl1` run 10's
+offer to close (b) as measured not taken: kept for a pass that corrects the masters); R44 extended (the track x 2697's
+three metals). No new item. **Guide**: traps 1 (grey-khaki field under a rail's middle), 4 (the fringed stripped
+shots' line beside a thin metal; chip 2's darker footprint), 8 (measure at 1 px where two lines may merge), 17 (a
+band's shape does not show a poly entering a box), 27 (a bright box centre is not metal), 28 (inverted at one copy of
+a build; the tie build in the four shots), 29 (a feature is not under a thin metal until the metal is shown there)
+and 34 (`textmap.py --acid`'s fourth map) extended; the runs offered most of these for "the coordinator's choice" of
+trap, and each went where it reads. **Ambiguities**: **AMB-069 new** (`tl1_w5978`'s thin metal over the tie of
+`clk_tl`'s load, `?M`: the one item between the reset and the latch's clear) and **AMB-070 new** (the force line's
+south end: a stub, or a contact onto MA13's output poly); AMB-029, AMB-030 and AMB-031 resolved (drawn firm);
+AMB-022 (`tl3`'s test proposed for it), AMB-026 (all ties of the three strips firm; the copies elsewhere left),
+AMB-032 (now the only mark on `rcs_e4`; bright centres read as no contact) and AMB-033 (`rst_ck`'s source known, so
+a contact would join two driven nets; what it marks) updated. The blocks' local ambiguities (`tl1`'s of runs 9-10,
+`tl3`'s 7, 15, 16, 17) stay local, as the runs offered. Corrections sections in the notes of `tla` (run 12's
+"ground"; the tie of `clk_tl`'s load; run 10's "line at x 2685"; run 6's table row; AMB-022's test; a contact 6 px
+off), `ral` (Not done 3), `mal` (Not done 2, the stale comment), `bl0` (its two ports), `larr` (the force line, the
+undrawn units and metals) and `tl1` (the cells' rail-box contact 13 px south at `tl3`'s copy). `notes/signals.md`'s
+row `mal_frc_m#` was brought up to date by the tracer. Floor plan: `floorplan.d/tl1.txt`'s route pieces of the force
+line and `tl3`'s VSS feed replace no coarse block of `floorplan.txt` (none overlaps them); nothing trimmed. Ports
+(`tools/ports.py --prefix`, on main as it stands): `tl1` 36 meetings (`bl0_w15412` with `bl0`'s two ports at 0 px), 2
+without a partner (`rcs_e4` into `tla`'s pad, `vss` R1 on north); `tl2` 86 meetings, 1 without (`vss` (3110,2500), the
+plane on north); `tl3` 96 meetings (the new `vss` feed with `tlb`'s at 0 px), 5 without (the ports at y 6350 into
+`ur`, which has no ports file).
+
+**Not applied, for the owner**: (1) edits to other packages' files, written into their rows: `trace/mal.txt`'s
+comment "each tab is a pad of its own, wiring not followed" (out of date); `trace/tla.txt`'s `C 4030,3348` about
+6 px south of its hole and the tie `D 2700,7890:2725,7930` of `clk_tl`'s load wider than drawn; and, in `tl1`'s own
+cells (used by six packages), the rail-box contact 13 px south (R35(b)). Group 3's items for `trace/tl2.txt`,
+`ports.d/tl2.txt` and `trace/tl3.txt`'s comments were not taken up by `tl2` run 6 or `tl3`'s runs and stand in the
+row. (2) R35(b): `tl1` run 10 offers to close it as measured; kept open. (3) The notes of `tl1` and `tl3` cite more
+scratch scripts (`cache/scratch/tl1/r6_tabs.py`, `r6_centre.py`; `cache/scratch/tl3/r15_raw.py`, `r19_col.py`,
+`r13_ring.py`): further instances for group 1's tool proposal (the gate to refuse such citations). No tool proposal
+of the group's own. (4) The renames above wait for the refresh. (5) Not entered as an item (offered as an observation,
+`tl1` run 10): a load whose plate is taller than its drawn diffusion, with lines across it in line with the VCC box's
+edges, is as wide as the lines are apart; not looked for elsewhere.
+
+`out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
+transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no
+former names in the documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row
+0.4%.

@@ -374,3 +374,15 @@ Read (one or two views each; to be confirmed by overlay before drawing):
 Open: whether the drain of Tf joins the VSS-poly pad side (x 14196/14200), how node a
 reaches the gates, and where the diffusion strips y 4450-4470 and y 4478-4500 end on the
 right (one turns up at x 14390-14420).
+
+## Corrections (coordinator, from the handoffs of `tl1` runs 6-8, 2026-11-29)
+
+- Not done 3 ("the line is not drawn and its ends are not looked at. If it joins `cnt_gab` ..."): drawn by `tl1`
+  runs 6-8. It is not one straight metal and does not join `cnt_gab`: a thin metal x 2690-2705 from a pad
+  (2697,7780) (fed by a poly row y 7770-7790 from `tl1_w5978`'s metal x 2327) past the force pads of MA0-MA8 to a
+  pad (2697,13852), a detour west round the cells between MA8 and MA9 (poly row y 13852, thin metal x 2279-2292,
+  poly row y 14785), and a second thin metal from (2697,14785) past MA9's pad onto `bl0`'s pad (2700,15999) and on
+  past MA10-MA13 to its end (2699,18731), a stub over MA13's output poly read as no contact (AMB-070). Its driver
+  is `bl0_w15412` = NOT `rst_n`: `ral_n1_m#` = NOR(`bl0_w15412`, `ral_a_m#`) for all fourteen copies (firm), so the
+  reset forces every MA output stage. The poly lying lengthwise under the line in each copy is the middle leg of
+  inverter 2's Z-shaped gate (`ral_n1_m#`), not node a's column (`tl1` run 8, from the placement).

@@ -1947,3 +1947,10 @@ Round 10: no findings that change a connection.
   a link east along y 6411-6461 and south at x 3089-3133 into `ur`'s VCC rail x 3110; `vss` M (2625,6350) "R1
   on south": R1 runs on into `ur`'s rail x 2634 and also links east along y 6499-6547 to `ur`'s rail x 3021
   (drawn by `tla` run 14; `notes/blocks/tla.md`, "Run 14").
+
+## Corrections (coordinator, from the handoff of `tl3` run 19, 2026-11-29)
+
+- Geometry only (for whoever next opens the cells): the contact that `tl1_ub` / `tl1_ua` draw on the rail box at
+  the top of the unit (in `tl3`'s latch A at (3662,3292), `C` y 3280-3304; in latch B 1,606 px south) has its ring
+  at y 3292-3318 in chip 2's metal shot at latch A, about 13 px south of the drawn place. Seen at `tl3`'s copies
+  only; the master was not looked at (R35(b)).

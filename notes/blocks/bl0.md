@@ -1355,3 +1355,12 @@ Round 14: no findings.
 - `h_eq_r1_n` (run 12: "both ends open"): its driver is the inverter of `h_eq_r1` at (10480-10775,
   17440-17560) under `bc2`'s VSS rail (`eof` piece `ld566`): `h_eq_r1_n` = NOT `h_eq_r1`, R1's match
   inverted (firm).
+
+## Corrections (coordinator, from the handoffs of `tl1` runs 7-8, 2026-11-29)
+
+- Ports `bl0_w15412 M 2694-2706,15972 out` ("believed the MA cells' force line (a tab to mal_frc_m9's pad at
+  y 15578 seen)") and `bl0_w15412 M 2694-2706,16026 out` ("the same thin metal, on south of the pad"): both are met
+  by `tl1`'s ports at 0 px, same name. The metal (13 wide, x 2692-2705) is the MA force line, drawn north to a pad
+  (2697,7780) and south to its end (2699,18731): `bl0_w15412` forces the output stages of all fourteen MA outputs
+  (`ral_n1_m#` = NOR(`bl0_w15412`, `ral_a_m#`), firm) and clears `tl1`'s latch that gates R5's match (`tl1_w6022`,
+  marked by one `?M`: AMB-069). Its other end has no contact (AMB-070).

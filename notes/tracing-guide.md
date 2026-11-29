@@ -183,6 +183,12 @@ Traps, all of them real:
    the olive pockets are open field. Calibrate locally: find an unmistakable
    structure near where you work (a VCC contact with its load, a row of contacts) and
    see what colour each layer has there.
+   And under a wide rail: **in the clean shot field under the middle of a 50 px rail is grey-khaki**
+   (about 150-160 / 133-147 / 108) and pink (about 190 / 115 / 120) only within about 12 px of the
+   rail's edges, so a grey patch between two boxes under a rail's centre line is not a feature unless
+   it has an edge line on every side (`tl3`'s patch (3668-3684, 4098-4112) stood "not classed" for seven
+   runs for that reason; field, `tl3` run 19, 2026-11-29). The control is a stretch of the same rail
+   with no edge in any shot.
 2. **Metal protected a margin of about 10 px beyond its edges.** A 25 px gap between two
    metal lines shows in `acid1b` only as a thin dark bar across whatever is underneath,
    or as a narrow olive strip with a dark outline. Those bars and strips are not layout.
@@ -212,6 +218,17 @@ Traps, all of them real:
    may show no colour of its own at all, only a strip about 22 px wide between two
    dark edges. The stripped shots also show an etch-boundary line beside every wide
    rail, which is not a feature.
+   **So do the two stripped shots with fringes (`acid`, `acid1`) beside a thin metal**: a dark line
+   along the edge of its protected margin (beside thin E at x 2926-2932, over field, poly and
+   diffusion alike, `tl2` run 6; along the east edge of the thin metal x 3948-3962 everywhere, `tl3`
+   run 15). Where a box's own outline lies within about 5 px of it the two merge into one band of
+   7-10 px, which says nothing about the box; `tl2` run 6 first drew a field gap from it (review round
+   10; geometry only). Before reading such a line as an outline or a gap, profile the same x on a row
+   that is certainly field and on one that is certainly one diffusion; the clean shot has no such line
+   and decides within about 10 px of the metal. And chip 2's stripped shot can be darker under a thin
+   metal's former footprint than beside it at one box and not at its copies (a 12 px bar at `tl3`'s
+   latch C's upper tie against 2-6 px at five copies, `tl3` run 15): read the part of the box outside the
+   footprint, and the same die's metal shot, before taking a wide bar there for field. Found 2026-11-29.
 5. Under wide metal, `acid` shows only fringes. Use `acid1b`, and `metal1` for outlines.
 6. Automatic alignment of `acid1b` is within about 1 px in random logic but only
    interpolated inside regular arrays; check it against `metal` at a contact before
@@ -227,6 +244,11 @@ Traps, all of them real:
    they touch; and when the decision matters, **measure it**: a colour profile across
    the junction (`tools/px.py`; it was `tools/larr_px.py` then) settled junctions that one
    agent had judged wrongly by eye three times. Most wrong readings so far were junctions judged at too low a zoom.
+   And measure at 1 px where two lines may merge: "the column's edge line and the box's frame merge into
+   15 px of dark" (`tl3`'s link to `rcs_mv`'s output box, left `?D` for eleven runs) was resolved by raw
+   pixels at 1 px (two thin lines with a cell between), where 3x3 means at 3 px show one band. The test
+   that stands alone is the field edge line's own position: read it above and below the junction, then
+   see whether there is a minimum at that x on the junction's rows (`tl3` run 18, 2026-11-29).
 9. If a region will not give a consistent circuit after two honest passes, stop, record
    exactly what is established (with coordinates) and what is not, and move on.
 10. **A wiring channel cannot be read from the metal shot.** Between the metal tracks of a
@@ -312,6 +334,11 @@ Traps, all of them real:
    poly foot drawn `?P`, and `tools/unsure.py --equations` called the new equation FIRM until the
    box was drawn to its outline. Where an uncertain piece meets a box, draw the box to its outline
    (R32(d)).
+   Nor does **the width and shape of the dark band between a poly end and a box's centre** (12 px, a
+   shoulder outside, the deepest line next to the centre) show that the poly enters the box: `tl3`'s
+   upper tie box of the pair has the same band on its west side, where no poly enters (`tl3` run 14,
+   2026-11-29, from its reviewer). What carried that join was the band's hue against a gap that holds
+   field, and that there was no room for a separate poly end with an outline of its own (AMB-030).
 
 18. **The text tools are right under metal and wrong in the open.** `tools/classmap.py` and
    `tools/railprof.py` call open poly "dark" and open field "diffusion", and do not tell a
@@ -449,6 +476,11 @@ Traps, all of them real:
    column, one chip's metal shot can be without bright metal for 42 px while the rule (14 px dark in
    both) says firm: the clean shot's unbroken pink strip under the other half, and the other chip's
    metal shot, show the metal.
+   And **that a thin metal is bright over the centre of a buried-contact box is not evidence that the
+   metal is there**: an uncovered box centre is as bright (`tl3`'s `tl3_enor` copy e3, with no metal:
+   138/138/70 in chip 2; e5's, under a metal leg: 148/139/71). What shows the metal over a box is its two
+   edge lines running on across the box's rows and the clean shot's protected colour (`tl3` run 20,
+   2026-11-29, from its review).
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far
@@ -465,6 +497,18 @@ Traps, all of them real:
    1's *metal* shot against chip 2's, and a contact nearby in all four shots. Found 2026-11-19
    (`eof`, piece `r4lat`; R42). Seen again east of the same rail at x 13875-13960, y 15940-16050
    (`bd1` run 5, 2026-11-28).
+   It can be inverted at one copy of a build and not at another: at `tl3`'s E1 the clean shot shows the
+   output box's open side as 10 px of dark, as wide and deep as a field edge, where chip 1's metal shot
+   and other stripped shot show the window's cell, and the same clean shot shows the cell at the same
+   build 2,213 px south (`tl3` run 21, 2026-11-29): a control of the same build is what showed it.
+   And on the load-plate ties of `tl1`'s cells (`tl3` runs 13 and 16, 2026-11-29): where no thin metal
+   covers the boxes, chip 2's two shots and chip 1's metal shot read them better than the clean shot,
+   which is dark over the whole open group; in the open the clean shot shows the tie build with a bright
+   band where the other three shots have the box's outline, and a dark centre (how that shot renders the
+   build, not a shift: the two metal shots agree within 2 px); and at every tie whose box lies north of
+   its plate chip 2's two shots show the band between plate and box in three parts (line, lighter stripe,
+   line; 14.5 px) where chip 1 shows 12 px of flat dark. The stripe is not field by its colour; what it is
+   is not decided, and a tie is not doubted for it alone.
    And a narrow feature is classed on its centre line, against controls read with the same command:
    a diffusion neck 12-15 px wide in the open (`eof`, row s1 of the left array, x 4549-4563,
    y 11816-11838) reads like open poly on a column 4 px off its centre line (red-brown in the clean
@@ -500,6 +544,12 @@ Traps, all of them real:
    edges first: a poly row lying against either edge with no field between makes it a drain (`eof` run
    51 stopped a band at its claimed region's edge; the reviewer found the transistor; `tools/railprof.py`
    100 px past the piece's edge shows it in one call). Found 2026-11-21.
+   And the converse: **a feature is not under a thin metal until the metal is shown at that y.** `tl3`
+   runs 7-8 drew three tie boxes "under the thin metal x 3948-3962, tail in the gap" from a heavy dark box
+   at about 3x; they lay 15-25 px off, in the open, beside a metal that had not begun (it starts at
+   y ~3606), and the notes had the node's strip passing under it where there is none. Test the metal at
+   that y first (`tools/px.py col` down its centre in both metal shots). They were `?` items joining the
+   same nets (`tl3` runs 16-17, 2026-11-29).
 30. **Where `tools/follow.py` ends a metal is not where the metal ends.** It loses a narrow metal
    where it goes dark over what lies beneath and reports an end there (`tl3`: track A and the thin
    metal x 4101 run on); at its default `--gap 24` it runs 33-46 px past a pad over open poly and
@@ -597,6 +647,9 @@ Traps, all of them real:
    row: look for the field stripe between them at 5x in two shots. And in the chip-2 stripped shot
    dark edge pixels read near zero in red minus green, like field: a "field gap" under about 10 px
    measured that way between two dark lines is evidence of nothing. Found 2026-11-18 (`lc2`).
+   Nor is one read from `tools/textmap.py --acid`'s fourth map, which shows every edge line as `-` or `0`:
+   `tl1` run 7 (2026-11-29) read "a field gap of 7 px between two polys" from two such columns at a force
+   tab; it is one poly over a diffusion edge (caught by the reviewer before it was drawn).
 35. **A load's plate is not always beside its output: follow the plate's poly to its tie first.**
    In `lc2` a load sits under another net's landing pad, 100 px from its own output, its gate round
    by a long poly over field. A W/L like 14/175 is itself the warning that a plate has been misread.

@@ -3422,3 +3422,28 @@ y 6570 show no partner.
 - For `ur` (not this package's): `sl_l3`'s metal from its pad through the 4-bit rows (R44); the chain column's
   strips; the slave clock's column 14 px east of its drawing; its rails' x at their top ends (Ambiguity 2).
 
+
+## Corrections (coordinator, from the handoffs of `tl1` runs 6-9, `tl2` run 6 and `tl3` runs 14 and 22, 2026-11-29)
+
+- Run 12, R39's views ("At the driver of `clk_tl` a thin metal x ~2685-2710 runs north-south between the two rails
+  with no outline: it is `larr`'s ground, the left column beside the upper rows"): it is the MA force line,
+  `bl0_w15412` = NOT `rst_n`, drawn by `tl1` runs 6-8 from a pad (2697,7780) south (thin metal x 2690-2703; its
+  stretch over the tie of `clk_tl`'s load, y 7889-7945, is `?M`: AMB-069). Not a supply.
+- The tie of `clk_tl`'s load (`D 2700,7890:2725,7930`) reads red in chip 2's stripped shot at x 2692-2707,
+  y 7910-7940, so it reaches further west and south under that thin metal than it is drawn (`tl1` run 6,
+  `tools/textmap.py 2668 7862 2746 7954 3 --acid`). Geometry; not looked into further; the file is not edited.
+- Run 10, "The two tie boxes of `tl1_ub`": the "line at x 2685" between the two half-bright patches of the box in
+  the metal shots is thin W's own west edge line (it runs all along W, also over the node box at y 4659); the patch
+  west of it is the tab's poly on bare silicon, the patch east of it the box's interior (`tl1` run 9). Nothing drawn
+  here depends on it; `tl1` now draws its six ties firm at their own places (AMB-026).
+- Run 6, the table of thin E's uncertain stretches, row "y 4291-4337 ... the tie box of `rcs_bd3330`'s load
+  (`tl2`)": what lies under E there is the **node box** of that unit; the tie box is east of E, in the gap to R3
+  (2927-2948, 4304-4326; `tl2` run 6, piece `t2`, drawn firm). E's east half is dark there (bright only x 2906-2912
+  at y 4316 in chip 2). The `?M` itself is not affected.
+- AMB-022 (`?P 2928,3531:2944,3547`): `tl3` run 14 made the mirror-image join in `tl3` firm by the hue of the dark
+  band between the foot and the box's centre (poly-orange, green over red 0.4-0.7 in the metal shots, against
+  0.87-1.04 where a dark gap holds field) and by there being no room for a separate poly end (15 px needed, 12.5
+  seen). The same test may carry this join; here thin E and the strap lie over the box, and review round 16 of
+  `tl3` found one look inconclusive. Not done.
+- Geometry (`tl3` run 22; not edited): the contact `C 4030,3348` on the middle cluster's east rail lies about 6 px
+  south of the hole and bright centre (4028,3342) (`tools/t.sh tl3 textmap.py 3990 3288 4059 3366 3`); same box.

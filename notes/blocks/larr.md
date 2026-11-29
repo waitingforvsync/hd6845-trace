@@ -407,3 +407,19 @@ traced.
 - `trace/larr.txt`, the comment on Vm6 ("Ends on a contact at 3913,18207 (not followed)"): seen in passing by
   `eof` run 48, not read: Vm6 has a second pad at about (3912,18070), and its end pad is at about
   (3915,18208).
+
+## Corrections (coordinator, from the handoffs of `tl1` runs 6-8, 2026-11-29)
+
+- The left column's thin metal on the track x 2690-2705 is the MA force line, `bl0_w15412` = NOT `rst_n`, drawn
+  in `trace/tl1.txt` from a pad (2697,7780) to its end (2699,18731), with a detour west at y 13852-14785 (thin
+  metal x 2279-2292). It is not the left column's ground (as `tla` run 12 had it beside `clk_tl`'s driver). The
+  track carries three metals end to end: `lc_ck_s` to y 7724, this line, and this line again from y 14785.
+- Undrawn by any package, seen by `tl1` runs 7-8 (left for this package): east of the line, a small unit (an open
+  poly box and a bright box east of the line; `cache/scratch/tl1/review-7/u3.png`) at x 2664-2760, 267-317 px south
+  of each MA copy's force pad (y 8498-8549, 9105-9156, 9714-9764, 10320-10371, 10971-11021, 11578-11628,
+  12380-12432, 13075-13126, 13726-13776, 15850-15902, 16545-16595) and, turned over with the copies, 317-267 px north
+  of the pad rows of m11-m13 (y 16881-16931, 17531-17581, 18182-18232); at y 10300-10380 and 11540-11640 no package
+  has any shape but the force line; thin metals crossing the detour's rows at x 2320-2333 (to a pad (2325,13893) on
+  a poly row y 13885-13900), 2365-2378, 2410-2423, 2452-2465 at y 13850 and at x about 2372 and 2416 at y 14785;
+  the wide rail x 2608-2658 at y 13850 (`bl0` draws it from y 14560) and its L-shaped arm y 18777-18822 below copy
+  m13, where the rail turns east.

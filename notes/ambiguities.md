@@ -572,6 +572,12 @@ is now an alias of `rcs_b1` whose label sits on the `?P`. Run 12 (2026-11-28): t
 of the stub's cap: not one. To settle the last 7-10 px: a sharper or delayered shot of (2935,3540), or
 the row counter's observed behaviour.
 
+Updated 2026-11-29 (`tl3` run 14): `tl3`'s mirror image of the join (AMB-030) is now drawn firm, from the hue of
+the dark band between the foot and the box's centre (poly-orange: green over red 0.4-0.7 in the metal shots, where
+a dark gap holding field reads 0.87-1.04) and from there being no room for a separate poly end with an outline of
+its own. The same test may carry this `?P`; here thin E and the strap lie over the box (one look by `tl3`'s review
+round 16 was inconclusive). Not tried; `tla`'s claim is released.
+
 ## AMB-023: buried or metal contact under `amr` c0's outer line (2026-11-17)
 
 Proposed by `amr` (dp111). At (11601-11628, 6286-6307) a box under the outer line of column c0.
@@ -636,6 +642,20 @@ box and does not widen over it, so there is no pad for a contact; the clean shot
 box, 2-10 px west of W's edge, and under W (x 2697) the clean shot is tan through the stretch. So W
 passes the boxes without a contact; the ties themselves stay `?`.
 
+Updated 2026-11-29 (`tl1` runs 9-10, `tl2` run 6, `tl3` runs 13-18; `notes/blocks/tl1.md`, "The load ties, read at
+their own places", and the same in `tl2.md`, `tl3.md`): **every load tie of `tl1`, `tl2` and `tl3` is read at its own
+place and drawn firm.** In `tl1` the four ties of the two R9-match latches and of the latch gating R5's match, the
+inverter's between them and the wide NOR's (a strong load, 66/40; its tail runs east of W): `tl1_w4287`, `tl1_w4070`,
+`tl1_w4243`, `tl1_w5841` firm; `tl1_w4678` and `tl1_w4703` marked only by the name of their enable (AMB-033),
+`tl1_w6022` only by its clear's (AMB-069), `rcs_e4` only by its second input's (AMB-032). In `tl2` the two ties (AMB-029,
+AMB-031 resolved). In `tl3` latch A's and latch B's (west column, in the open), the inverter's, latch C's two, the
+pair's join (AMB-030), the six rail units' ties of the east column (three had been placed 15-25 px off under the thin
+metal from low-zoom views; same nets) and the two `tl3_enor` copies'. The cells `tl1_ua` and `tl1_ub` keep their
+uncertain tie items, because other files place them: the firm ties are drawn a second time beside each `@inst`.
+**Left of this entry**: the copies in `tl4`, `tl5`, `lc1`, `lc2`, `bc2`, `bc3`, each to be read at its own place (R35).
+Not seen at any tie box of these columns: poly through the box's own entry band (10-12 px); a field strip under about
+3-5 px cannot be excluded there by measurement.
+
 ## AMB-027: the two `?P` joins of `tc2`'s set/reset latch `tc2_sr` (2026-11-18)
 
 Proposed by `tc2` (dp111, `notes/blocks/tc2.md`). The latch at x 7760-8250, y 5960-6300 (reset
@@ -654,7 +674,7 @@ and 1 (consistent, not proven); it decides the load's gate, not the equation. Al
 box (8355-8385, 4835-4865) at the end of `sl_eq_r5_n`'s L, read as a buried contact onto diffusion at
 `cdp1`'s west edge.
 
-## AMB-029: the feedback of the pair `rcs_n4200` / `rcs_bd3330` through one load tie (2026-11-18)
+## AMB-029: the feedback of the pair `rcs_n4200` / `rcs_bd3330` through one load tie (2026-11-18)  (resolved 2026-11-29, `tl2` run 6: the tie drawn firm)
 
 Proposed by `tl2` (Tom Seddon, `notes/blocks/tl2.md`, Ambiguity 17). Firm: piece 2's node is
 `rcs_bd3330` (buried contact (3048-3072, 4362-4390); two readers), and `tl2_w4260` is one poly, the
@@ -668,7 +688,14 @@ node crosses a 24 px gap between two metals at (3006-3032, 4390-4403), drawn fir
 Updated 2026-11-18 (`tl2` run 4): with `rcs_cond_lat` = NOT `rcs_cond` (AMB-031) the pair reads as a D
 latch for `rcs_cond` on `clk_tl`, with true and inverted data, open while `clk_tl` is high.
 
-## AMB-030: `tl3`'s vertical gate under the rail joined to the lower unit's load-plate arm (2026-11-18)
+**Resolved 2026-11-29** (`tl2` run 6, piece `t2`; review round 10): the tie box, (2927-2948, 4304-4326) in the gap
+between thin E and R3 (not 2926-2950, 4298-4334), is read at its own place: poly to y 4296, one dark band, a plain
+tie-box centre in both metal shots, the node's diffusion reaching the box from the west on the lower cell's rows and
+adjoining it to the south, field east. Drawn firm: `rcs_bd3330` and `rcs_n4200` are FIRM in `tools/unsure.py
+--equations`. What remains unseen is what is unseen at every tie box (poly through the 10 px band), and what the bar
+and lower cell inside this box are (`notes/blocks/tl2.md`, Ambiguities 24-25).
+
+## AMB-030: `tl3`'s vertical gate under the rail joined to the lower unit's load-plate arm (2026-11-18)  (resolved 2026-11-29, `tl3` run 14: drawn firm)
 
 Proposed by `tl3` (Matt Godbolt). A vertical poly x 3690-3712, y 4097-4196 (a second pull-down on the
 upper node) and the buried-contact box of the lower unit's plate arm have only dark lines between
@@ -690,7 +717,18 @@ is drawn (run 12): a buried contact with a poly tab of 16 px that ends closed at
 is on the top unit's node west of R1 and (run 14, found by its review) on node N of `rcs_n4200`'s unit,
 (3046-3084, 4191-4213) under the metal `rcs_cond_lat`: unused in these copies (R39).
 
-## AMB-031: `rcs_cond_lat` is `tl2_w4080` only through a load tie (2026-11-18)
+**Resolved 2026-11-29** (`tl3` run 14, piece `pj`; review round 16, no findings): read at its own place, in the open,
+in all four shots. The vertical poly ends in a foot (`P 3704,4183:3728,4201`, was `?P`) onto the tie box of the lower
+unit's plate arm (`B 3716,4178:3747,4210`): foot, centre and arm lie in one bar between one top edge line and one
+bottom line; over its last 18 px the poly is 5 px wider to the east in both chips; the band between the foot's edge
+and the centre (12.5 px) has a poly-orange hue (green over red 0.48-0.70 in chip 2's metal shot, 0.39-0.64 in chip
+1's), where a dark gap that holds field reads 0.87-1.04, and a separate poly end with an outline of its own would
+need 15 px. **`tl3_w3803` = NOR(`tl3_w3939`, `tl3_w4243`) is firm**; `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`) is marked
+only by AMB-033. Not seen: poly through the band itself; a field strip under about 3 px cannot be excluded by
+measurement. The band's width and shape alone do not show a poly entering a box (the upper tie box has the same band
+on its west side, where no poly enters). The same test is proposed for `tla`'s mirror image (AMB-022).
+
+## AMB-031: `rcs_cond_lat` is `tl2_w4080` only through a load tie (2026-11-18)  (resolved 2026-11-29, `tl2` run 6: the tie drawn firm)
 
 Proposed by `tl2` (Tom Seddon, run 4; `notes/blocks/tl2.md`, Ambiguities 19 and 22). The inverter of
 `rcs_cond` between R2 and R3 at y 4005-4145 has its node `tl2_w4080` under thin metal E; its load's
@@ -702,6 +740,12 @@ other exit and `rcs_cond_lat` no other driver. If wrong, `rcs_cond_lat` is drive
 `tl2_w4080` drives nothing. Rests on it: `rcs_cond_lat` = NOT `rcs_cond`, and AMB-029's reading as a
 D latch. The name `rcs_cond_lat` is kept until the tie is settled (it is no latch node; `tl2`
 suggests `rcs_cond_inv`).
+
+**Resolved 2026-11-29** (`tl2` run 6, piece `t3`; review round 10): the box (2874-2898, 4114-4138) is read at its own
+place: a tab of the plate across one band onto a tie-box centre (all four shots), and the node's narrow strip under
+thin E opening west into the box with no edge line on the rows y 4120-4132 (both stripped shots; the reviewer
+measured the same). Drawn firm: **`rcs_cond_lat` = NOT `rcs_cond` is FIRM.** The rename this entry held back is free
+for a refresh (the master list's `rename` row; `tl2_w4080` is an alias of it).
 
 ## AMB-032: is the middle cluster's thin metal x 3948-3962 one metal? (2026-11-18)
 
@@ -723,6 +767,15 @@ Updated 2026-11-28 (`tla` run 6; `notes/blocks/tla.md`, "Run 6", Ambiguity 2): `
 load-tie boxes and the two gate-row ends of the step gate), where neither metal shot shows it; no pad,
 widening or hole at any. The select of the selector `tla_w3417` reaches the wire from the far side of the
 die (`busl`) only through them. Thin metal W is entered under AMB-033.
+
+Updated 2026-11-29 (`tl1` run 10, `tl3` runs 17-18): every item of `rcs_e4`'s gate is now without `?` (`tl1` run 10
+read the NOR's load tie), so **this entry is the only thing that marks `rcs_e4`**: `tools/unsure.py --equations
+rcs_e4` gives NOR(`tl1_w4678`, `tl3_e3550`) with the uncertain items and NOR(`tl1_w4678`, `tl1_w4937`) without. The
+stretches y 3775-3826, 4272-4325, 4450-4497 and 5098-5148 lie over boxes now read at their own places (`tl3` runs 17-18:
+the ties of `rcs_mn3852`'s load, of the NOR at y 4345-4514 and of the two `tl3_enor` copies); seen there and read as no
+contact by the tracer and two reviews: a whitish bright centre under the metal at (3960,3798) in both metal shots, a
+bright cell (3957,4482) in chip 2's metal shot only, a greenish patch in the clean shot at (3951-3969, 4300-4306) at e3
+only; no hole, no pad, the metal not widened (traps 26, 27). Unchanged otherwise.
 
 ## AMB-033: is the middle cluster's thin metal x 4099-4111 one metal, without a contact on the way? (2026-11-18)
 
@@ -761,6 +814,14 @@ orange on W's centre line at y 4929-4935 over the end of `tl1_w4937`'s row, wher
 L3 line; the counter's masters are loaded with 0 while `rcs_u3288` is low), with `ur`'s reading of that
 line (R44). Would settle it: a third chip's metal shot; the scan line counter's observed behaviour; the
 simulation.
+
+Updated 2026-11-29 (`tl3` runs 14 and 21, `tl1` run 9): `rst_ck`'s source is traced (`rst_ck` = NOT `rst_a_n`,
+`bd1` run 5; R59), so a contact of the thin metal x 4099-4111 on any box it crosses would join two driven nets: the
+electrical cross-check this entry lacked is there for all six stretches. `tl3` run 21 read two of the boxes the metal
+crosses (the output boxes of the NOR at y 3450-3660 and of E1, whose polys are closed stubs): no pad or hole; the
+metal stays `?M` over them. This entry is now
+what marks `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`) (in the name of its first input; without it NOR(`tl1_w3594`,
+`tl3_w3803`)) and `tl1_w4678`, `tl1_w4703` (in the name of their enable); the photographs are as they were.
 
 ## AMB-034: three ring-like marks in `tl4` not drawn as contacts (2026-11-18)
 
@@ -1326,3 +1387,33 @@ brighter band, as in `rdp3_lat`); from the block a narrow diffusion runs north i
 firm) to the south-west corner of the contact box of line X's metal (13907-13958, 15892-15945), where one weak line
 lies across the neck. **Adopted: strip and neck there** (`?D`), the device tagged `kind=hold`. It does not enter the
 equations. Would settle it: the simulation (does the latch hold while `ck_out` is low), not these photos.
+
+## AMB-069: `tl1_w5978`'s thin metal over the tie of `clk_tl`'s load (2026-11-29)
+
+From `tl1` run 6 (Tom Seddon; the block's Ambiguities, "Run 6"; review round 6, no findings), with run 7. The thin metal
+x 2690-2703 that carries the MA force line from the pad (2697,7780) south passes over the tie of the load of `tla`'s
+inverter that makes `clk_tl` at y 7889-7945, where it is dark for 22 and 18 px in the two metal shots and greenish
+under it in the clean shot, with no ring, no centre and no widening (trap 27). Readings: (a) one metal, dark over the
+box; (b) a contact onto the output of `tla`'s inverter (`clk_tl`). Against (b): no ring, no bright centre, no pad, the
+metal's edges straight; (b) would join the reset copy to a clock line. **Adopted: (a), drawn `?M`**; the names are
+gathered by `@alias tl1_w5978 mal_frc_m0` and `@alias bl0_w15412 tl1_w5978` in `trace/tl1.txt`. Rests on it (run 7):
+it is the only uncertain item between `bl0_w15412` = NOT `rst_n` and the clear of `tl1`'s latch that gates R5's match:
+`tl1_w6022` = NOT(`bl0_w15412` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`) is marked by it alone (the fourteen MA
+stages are firm on the net's other side). Would settle it: a third chip's metal shot; the simulation (does the latch
+clear in reset).
+
+## AMB-070: the south end of the MA force line (2026-11-29)
+
+From `tl1` run 8 (Tom Seddon; the block's Ambiguities, "Run 8"; review round 8). The thin metal of `bl0_w15412` = NOT
+`rst_n` ends at (2699,18731) over the south edge of copy m13's output poly row (x 2556-2776, y 18713-18736), bare
+ground south of it to the L-shaped rail's arm at y 18777. Is the end a contact onto that poly? For: the metal ends
+exactly on the row, and chip 2's stripped shot has a bright yellow-green oval under the end (x 2695-2706,
+y 18716-18731; its west third as pale as a pad's centre) that the plain crossings of the same row in copies m12 and
+m11 do not have. Against: both stripped shots of chip 1 show protected poly without a hole there, exactly as at those
+crossings (where the line's known pads have a hole); both metal shots show the end like a crossing (no ring, no
+widening); the master ends the same way (`ral`'s `cnt_gab` stops over copy s4's output poly at about (16246,4353), no
+pad, no oval: the reviewer's control); the line's ghost in chip 2's stripped shot is green for 45 px north of the row
+too; and a contact would tie the reset copy's wide inverter to MA13's latch output and hold MA13's driver input low
+outside reset. **Adopted: a stub with no contact**, as drawn. The line's last 30 px (y 18702-18731) are not seen to be
+one metal with the rest. If it were a contact, the join at stake is `bl0_w15412` with copy m13's output
+(`trace/mal.txt`). Would settle it: a third die.
