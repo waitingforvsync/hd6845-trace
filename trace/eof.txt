@@ -5346,3 +5346,28 @@ D 11835,18343:11875,18385              # the box's floor
 D 11720,18357:11840,18370              # the strip in the gap
 D 11510,18282:11726,18402              # the rectangle
 N P 11856,18410 eof_w17734
+# ======================================================================
+# Run 74 (2026-11-29), piece `l3h`: ck_g6 (the output of gate g6 of the clock block's gate row) north to line L3
+# of the horizontal counter (mra's open join ck_a_u). clock's bus line y 18455-18480 ends on a pad (12739,18470)
+# with a contact (ring and bright centre in both metal shots; a hole in the clean shot, in chip 1's other stripped
+# shot and in chip 2's). The pad's poly is a column x 12733-12756 north under 32 metals (the bottom bus field's
+# lines, the wide metal y 17040-17090, ck_b's metal y 16990-17004) with NO tap at any of them: every metal crosses
+# at its own width without a pad or a ring, and neither chip-1 stripped shot has a hole on the column north of the
+# pad (notes, piece l3h; tracing guide, traps 10 and 15). The blot at (12700-12745, 17860-17970) is residue on
+# chip 1's clean shot only. At y 16952 the column turns west (an L: field north of the corner, under the end of
+# mra's VSS rail) and runs as a row y 16942-16962 to a pad (12634,16952).
+C 12739,18470 s=20x20                  # clock's bus metal onto the end pad
+P 12727,18453:12762,18490              # the end pad's poly box
+P 12744,18480 y16952 x12640 w=22       # the column north and the row west
+P 12622,16936:12654,16968              # the pad at the foot of the mid-right array
+C 12634,16952 s=20x20
+# The pad's metal is a tab at the foot of mra's line L3. That metal is x 12605-12618 here, not x 12580-12594 as
+# mra's straight line has it: it comes down the last row at x 12581-12594, steps east by a diagonal at
+# y 16845-16866 and ends at y 16962 beside the pad (one metal in both chips; two dark bars of 6-8 px across it at
+# y 16883-16889 and y 16910-16913 are the edges of a poly row under it). Drawn from the pad up onto mra's line.
+M 12616,16934:12654,16970              # the pad's metal
+M 12612,16964 y16867 12589,16844 y16800 w=13
+N P 12744,17720 ck_g6
+N P 12690,16952 ck_g6
+N M 12612,16920 ck_g6
+@alias ck_g6 ck_a_u
