@@ -813,9 +813,17 @@ from x 4905), which is where the clean shot does this.
   reads 76-82 / 62-89 / 76-118, with two weak minima 8 px apart, x 4838 (79 / 78 / 100) and x 4846 (76 / 62 / 76),
   and a faint rise between them (82 / 89 / 118). Around it on the same rows: the tail's own west edge 56 / 50 / 73,
   the box's east outline against field 61-66 / 51-54 / 71, and on the rows above, the top band 22-45 and the tail's
-  east edge beside the band 44 / 42 / 69. **The line at x 4846 is not much lighter than the east outline** (by 10-15,
-  8-11 and 5): what tells the west side from a closed side is the pair of weak lines with no field colour between
-  and the control below, not a missing line.
+  east edge beside the band 44 / 42 / 69. **The weak lines do not by themselves show an entry** (review round 14):
+  the line at x 4846 is only 5-15 units lighter than the east outline, and the box's south side, which faces field,
+  reads as light as the west zone in chip 2's metal shot (`px.py col 4860 3876 3892 2`: 77-91 at y 3882-3888; at
+  `tb`, `px.py col 4856 5264 5280 2`: 70-83 at y 5268-5276).
+- **What shows the entry.** (a) The tail's own east edge line fades beside the centre's rows: at x 4838 it reads
+  44 / 42 / 69 beside the band (y 3850) and 79 / 78 / 100 on the rows y 3870-3874, in all three shots (`tb`: 43-53
+  against 71-79 in chip 2's metal shot). (b) At `tl1`'s copy of this tie the tail lies under a thin metal, which
+  protected the clean shot there: `px.py row 4304 2695 2727 2 acid1b` is tan from the tail to the poly's edge with
+  no edge line (150-204 at x 2699-2719, lowest 150 at x 2711), where the band's row above it (`row 4280`) is dark
+  and green from x 2711 (49-84). The copies here read like `tl1`'s in the three other shots (below), so what the
+  clean shot shows there is taken to hold here.
 - **Controls: firm node boxes of this column, where a diffusion certainly enters a buried contact in the open.**
   The top NOR's box (`B 4672,3100:4702,3132`, strip from the east; `mat.py ... 4664 4730 2 3098 3136 3`): centre
   160-166, an entry line x 4698-4700 at 45-51 / 28-37 / 58-63, a dim sliver x 4702-4704 (64-65), the strip from
@@ -842,8 +850,10 @@ x 4837-4839 at 43-45 / 42-44 / 64-78. On the centre's rows (y 5257-5263) the zon
 `B 4841,5247:4871,5271`.
 
 **Not seen at either tie**: poly through the dark band between the plate's lower band and the box's centre (10-12 px;
-the standing of every buried contact in these photos: `tla` run 2, `tl1` run 9); and the diffusion itself across the
-two weak lines west of the centre. **Believed** from that: each box is the buried contact of its plate onto its
+the standing of every buried contact in these photos: `tla` run 2, `tl1` run 9); the diffusion itself across the
+two weak lines west of the centre (it rests on the faded edge line and on `tl1`'s copy); and the width of the poly
+tab inside each box (the box's outline is about 10 px wide, x 4866-4874 and y 3880-3890 in chip 2's stripped shot,
+so the tab may be as wide as the box; drawn x 4848-4866, inside the buried contact either way). **Believed** from that: each box is the buried contact of its plate onto its
 node's tail. If a tie were not there the load's plate would hang, and nothing else is in reach of either box.
 
 **The equations after it** (`tools/unsure.py --equations`): `rcs_e3` = NOT `bd1_n2` and `tl4_w4025` = NOT
@@ -1005,9 +1015,10 @@ The tracks, as far as each is drawn:
    between the row's edge line and the metal's own. No contact on that row
    (`tl5_tracks.py h 2945`: no hole), so nothing is joined.
 13. **Run 13: what the two inverter ties rest on.** At (4840-4870, 3860-3883) and (4841-4871, 5247-5271) the
-   join of the node's tail to the box is read from two weak lines where a closed side has a heavy one, and from the
-   controls (Logic, "The two inverters' load ties"); the line nearer the centre (x 4846, x 4845-4847) is only 5-15
-   units lighter than the box's east outline. Drawn firm, as `tl1`'s and `tla`'s ties of the same build are. Poly
+   join of the node's tail to the box is read from the tail's east edge line fading beside the box's centre and from
+   `tl1`'s copy, where the clean shot is protected and shows no edge line (Logic, "The two inverters' load ties").
+   The weak lines west of the centre are not evidence by themselves: the box's south side, facing field, is as
+   light (review round 14). Drawn firm, as `tl1`'s and `tla`'s ties of the same build are. Poly
    through each box's top band is not seen. The clean shot is inverted inside both boxes (trap 28) and shows
    nothing there.
 14. **Run 13: the three-input NOR's tie is of another build and is not decided** (still `?D 4814,4555:4836,4612`,
@@ -1457,6 +1468,44 @@ every bar 8-11 px on a poly edge; no metal west, south or past either corner; no
 other net joined or split.
 
 Round 13: no findings.
+
+### Round 14: full review of the two inverters' load ties, pieces `ta` and `tb` (2026-11-29 13:46 +0000, commit 22e2e8ba, images `review-14/`)
+
+One fresh agent (Claude Fable 5.2), a full review of the batch of two pieces of the same build (run 13). Told to
+suspect: whether the tail is one diffusion with the box across the dark lines x 4836-4848; whether the box is a
+buried contact of the plate's poly at all (the 10-12 px dark band, what the centre is); anything else leaving a box
+or a tail, or a tail going on south; the tail's east edge and its distance from the plate's poly and the gate row;
+the clean shot inside the boxes (trap 28); whether `tb` reads like `ta`.
+
+Checked (views at 3x, 5x and 7.5x in four shots, both pieces and `tl1`'s copy side by side; `px.py` rows and
+columns in all shots; `opendiff.py`; the extraction and `unsure.py --equations`): plate and lower band one poly
+(the two lines across each plate continue the strip's edges; the poly's west edge x 4846 runs straight from the
+plate's top to the box's bottom); the box centres plain, not orange (chip 1 green 113-136 against 76-85 on the
+band), like the control box at (4685,3812); strip and tail one diffusion (no line down x 4829-4830; the tail is
+not poly and not field); the tails end at y 3880-3884 and y 5268-5270 with field beyond; nothing else leaves
+(field south, east from x 4876, and west between the gate row's end and the tail; the lower inverter's plate is
+12 px south-east of `tb`'s box with field between); no poly crosses a tail; `tb` reads like `ta` (one blemish at
+(4879,5235), chip 2's metal shot only); the clean shot unusable inside both boxes; no undrawn open diffusion.
+Could not check: poly through the dark band; the diffusion itself across the box's west ring.
+
+Findings, both confirmed by the tracer, neither changes a connection:
+
+1. **The comment's argument for the entry was weak** (comment only). The "pair of weak lines" is not special to
+   the west side: the box's south side, which faces field, reads the same in chip 2's metal shot (77-91 down
+   x 4860 at y 3882-3888; 70-83 down x 4856 at y 5268-5276: confirmed, `px.py col`). What supports the entry is the
+   tail's east edge line, heavy beside the band and weak beside the centre's rows in three shots, and `tl1`'s copy,
+   where the clean shot is protected by a thin metal and is tan without an edge line from the tail to the poly's
+   edge (confirmed: `px.py row 4304 2695 2727 2 acid1b`, 150-204; `row 4280`, 49-84 from x 2713). Fixed: the
+   comments in `trace/tl4.txt` and the Logic and Ambiguities text here say so.
+2. **The poly tab's width inside each box cannot be read** (geometry only; nothing to redraw). Chip 2's stripped
+   shot has the box's outline out to x 4873-4877 and y 3886-3890 (confirmed: `px.py row 3872 4866 4882 2 acid`, dark
+   x 4866-4874). The tab is drawn x 4848-4866 and crosses the tongue only inside the buried contact either way.
+   Recorded under "Not seen".
+
+No shape changed after the review (comments only). `tools/t.sh tl4 sameconn.py 22e2e8ba`: `connections identical`;
+`.venv/bin/python tools/sameconn.py 22e2e8ba`: `connections identical`.
+
+Round 14: no findings that change a connection.
 
 ## Not done
 

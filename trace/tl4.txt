@@ -131,11 +131,16 @@ P 4847,3787:4901,3859
 # north, with nothing over it here (open ground between RA and RB): a box below the west part of the plate's lower
 # band (the band orange y 3844-3854; 10-12 px of dark; a plain centre x 4850-4862, y 3868-3878; bottom band; field
 # east and south), and the node's tail west of it (x 4823-4837, west edge line x 4818-4822) from the strip down to
-# y 3879. On the centre's rows only two weak lines 8 px apart lie between tail and centre (x 4838: 79 / 78 / 100 and
-# x 4846: 76 / 62 / 76 in chip 2's metal shot, chip 1's and chip 2's stripped shot), where the tail's own west edge
-# reads 56 / 50 / 73, the box's east outline 61-66 / 51-54 / 71, the top band 22-45, and the entry line of a firm
-# node box in this column 45-53 / 28-40 / 58-63. Not seen: poly through the dark band between the plate's band and
-# the centre (as at every buried contact). The clean shot is inverted inside the box (trap 28) and is not used.
+# y 3879. On the centre's rows two weak lines 8 px apart lie between tail and centre (x 4838: 79 / 78 / 100 and
+# x 4846: 76 / 62 / 76 in chip 2's metal shot, chip 1's and chip 2's stripped shot). That weakness does not by
+# itself show an entry: the box's south side, which faces field, reads as light (77-91 down x 4860; review round
+# 14). What shows it: the tail's own east edge line, heavy beside the band (41-50 / 42 / 69 at x 4838, y 3850), has
+# faded to 79 / 78 / 100 beside the centre's rows; and at tl1's copy, where a thin metal protected the clean shot,
+# that shot is tan without an edge line from the tail to the poly's edge on the centre's rows (150-204 at
+# x 2699-2719, y 4304) and dark from x 2711 on the band's row (y 4280). Not seen: poly through the dark band between
+# the plate's band and the centre (as at every buried contact), and the tab's width inside the box (the box's
+# outline is 10 px wide; the tab may be as wide as the box). The clean shot is inverted inside the box here
+# (trap 28) and is not used.
 D 4823,3828:4837,3880                 # the tail (east edge line x 4836-4840 beside the band: 44 / 42 / 69)
 D 4831,3866:4856,3878                 # its tongue east into the box
 P 4848,3852:4866,3879                 # the plate's poly down into the box
@@ -370,8 +375,9 @@ P 4848,5176:4902,5248
 # (4840-4879, 5244-5282)). The tie of the inverter at y 3781-3911 moved by 1,1389, number for number: the band
 # orange y 5231-5241, dark y 5245-5253, a plain centre x 4851-4859, y 5257-5265, bottom band y 5269-5275, field
 # east and south; the tail x 4824-4838 to y 5266; between tail and centre on the centre's rows two weak lines
-# (x 4837-4839: 71-73 / 64-72 / 95-100; x 4845-4847: 73-75 / 57-62 / 76-80) where the tail's west edge reads
-# 51-56 / 55-57 / 74-76 and the box's east outline 58-62 / 51-54 / 68-76. Not seen: poly through the dark band.
+# (x 4837-4839: 71-73 / 64-72 / 95-100; x 4845-4847: 73-75 / 57-62 / 76-80); the tail's east edge line is heavy
+# beside the band (43-53 at y 5241) and faded beside the centre's rows, as at the inverter above (where the
+# argument and its limits are written out). Not seen: poly through the dark band; the tab's width inside the box.
 D 4824,5217:4838,5267                 # the tail
 D 4832,5254:4857,5266                 # its tongue east into the box
 P 4849,5241:4867,5267                 # the plate's poly down into the box
