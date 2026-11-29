@@ -1180,7 +1180,7 @@ metal shot and chip 2's stripped shot, red; colours are R/G/B). Overlay: `r14_ov
   table (163/134/75, 146/128/63, 162/145/89, 91/75/61). South of it the box is open to the node as `tua`'s is (down
   x 3733, `r13_ring.py 3733 4192 4 4 24 26 1`: a half-depth line y 4203-4204 (74), a lower cell y 4207-4209
   (108-112), a dip y 4212 (82), the node from y 4215); north of it one band y 4177-4188 (33), the bar's top edge.
-- **The band between the foot and the centre is the band a poly crosses into a box.** x 3717-3728, 12 px at half
+- **The band between the foot and the centre** (its shape alone decides nothing: the correction two items below). x 3717-3728, 12 px at half
   height: a shallower line on the foot's side (x 3719: 66 / 71 / 81), a saddle (x 3721: 74 / 68-72 / 96) and the
   deepest line next to the centre (x 3725: 54 / 43; in the stripped shot a plateau 89-101 rising into the centre).
   The band on the other side, where the plate's arm comes in, is its mirror image: x 3739-3750, 12 px, deepest next
@@ -1193,6 +1193,21 @@ metal shot and chip 2's stripped shot, red; colours are R/G/B). Overlay: `r14_ov
   `tub`'s west side x 3710-3717, a V of 8 px, 60; `tua`'s east side 10.5 px, flat 59-66, deepest on the outside,
   **and then a cell of field x 3750-3757 (peak 155) before the plate's own outline at x 3763 (57)**: 25 px from the
   centre's edge to the next poly, where the foot here is 12.5 px from the centre's edge, with no bright cell.
+- **Correction from review round 16: the band's width and shape do not show a poly entering.** The upper tie
+  box's west side, where no poly enters (the node's box lies west of it), has the same shape (`r13_ring.py 3743
+  4138 30 26 4 4 1`: x 3725-3737, 12-13 px, a shoulder 70-72 on the outside, the deepest line, 55, next to the
+  centre). So the two items above describe the band and are not the evidence. **What separates the cases is the
+  band's hue and the missing cell** (the reviewer's test, repeated by the tracer: `px.py pt 3719,4192 3722,4192
+  3725,4192 3705,4094 3705,4097 3705,4100 metal,metal1,acid --r 1`, `px.py col 3705 4086 4110 2 metal,metal1`):
+  in the band here green over red is 0.52-0.70 in chip 2's metal shot (66/46, 72/45, 54/28) and 0.42-0.56 in chip
+  1's (71/40, 61/32, 43/18), poly's orange darkened; in a dark gap that certainly holds field, the 5 px between
+  the vertical poly's top cap and the upper node's strip (y 4096-4100, one dark band of 11 px), it is 0.88-1.0
+  in chip 2 (41/36, 50/50, 82/79) and 0.73-0.86 in chip 1, and the reviewer measured the same on the 6 px field
+  cell between the upper node's box and the gate row y 4101 (0.87-0.93; stripped red minus green -4). The
+  reviewer's control of a poly certainly entering a box, the pad's poly into the upper node's box (3582-3612,
+  4056-4092) on the rows y 4064-4073: 73 / 91 / 50 over 13 px, green over red 0.54-0.62. And a separate poly end
+  (an end line of 7 px) with a box's field-side outline (a V of 8 px) needs 15 px; the foot's edge is 12.5 px
+  from the centre's edge.
 - **No field between the foot and the box in any shot.** Chip 2's stripped shot, red minus green in the band
   (x 3718-3727, y 4190-4199): 17 to 54, where field reads -22 to +6 (the rows y 4163-4169 east of the poly) and
   the foot 35-50 (`r13_mat.py acid rg 3676 3770 3 4160 4240 3`). In the clean shot the band is dark red-brown
@@ -2036,6 +2051,44 @@ Proof that the fixes changed no connection (against the commit reviewed):
 
 Round 15: no findings that change a connection.
 
+### Run 14 (the pair's join: piece `pj`)
+
+**Round 16, full review** (2026-11-29 07:31 +0000; a fresh Claude Fable 5.2 agent, 36 tool uses, 6 images in
+`cache/scratch/tl3/review-16/`: `a1.png`, `a3.png` four shots at 3.7x and 5.7x, `d1.png` overlay at 6.2x, `a2.png`,
+`b1.png`, `c1.png`; commit reviewed b412274a). One piece, `pj`, x 3680-3770, y 4090-4250. Told to suspect: whether
+the 12 px band between the foot and the box's centre hides field (two things, or one poly entering a buried
+contact), with controls of its own choosing; whether the foot's widening is real in both chips; whether the centre
+is a buried-contact centre and the arm enters the same box; whether the vertical poly is tied at its top end or
+goes on anywhere; the clean shot's darkness over the group (trap 28); the diffusion edge at x ~3724.
+
+What it checked (per-pixel means of rows and columns in all four aligned shots; views at 3.7x to 6.2x): the foot
+is real in both chips (the poly's east edge line at x 3712-3715, 67-82 on y 4170-4180, is absent on y 4184-4196:
+chip 2 138-163, chip 1 116-135 with green 73-91); the band has a poly-orange hue throughout (green over red
+0.48-0.70 in chip 2, 0.39-0.64 in chip 1), like its control of a poly entering a box (the pad's poly into the box
+(3582-3612, 4056-4092): 73 / 91 / 50 over 13 px, 0.54-0.62), where field in a narrow dark gap reads 0.87-1.04 (the
+cap's top; the 6 px cell between the upper node's box and the gate row y 4101) and the upper box's free side has a
+resolved 7 px cell; no room for a separate poly end (15 px needed, 12.5 there); the centre plain in chip 1
+(140/125/71) and the arm's band of the same signature; the poly ends at y 4199-4201 across its width with field
+below; no arm west at the foot or the cap (edge line x 3686-3688 in both metal shots), no box at the cap's top;
+under the rail's edge the channel ends at y ~4155, poly over field from there to y 4196; the edge line x 3722-3726
+(38 / 33) on y 4212-4226 with field west and diffusion east; the tie box open south (half-depth lines 64-95 against
+16-47 for real edges on the same rows); no poly over diffusion outside a `B`; both equations FIRM; `sameconn.py
+5d55cdee` identical.
+
+Findings: none. One remark on the evidence, notes only: the band's width and shape do not by themselves show a
+poly entering (the upper tie box's west side, x 3726-3737, y 4134-4143, where none enters, has the same shape);
+hue and the missing cell do. Checked by the tracer (`r13_ring.py 3743 4138 30 26 4 4 1`; `px.py pt` and `px.py col
+3705 4086 4110 2`: the numbers are in Logic) and taken into the Logic section as a correction. The trace is not
+changed since the commit reviewed.
+
+Could not check, by its own account: poly through the band itself (no shot resolves it; a field strip under about
+3 px cannot be excluded by measurement); the clean shot at the junction (dark, not used); `tla`'s mirror copy (thin
+metal over it: inconclusive); a grey-khaki patch under the rail at x 3668-3684, y 4098-4112, on the piece's west
+edge (bounded by edge lines, separate from the cap, not classed); no control exists of a foreign poly end facing a
+box less than 8 px away.
+
+Round 16: no findings.
+
 ## Not done
 
 - **After run 14** the uncertain items left in `trace/tl3.txt`, each to be read at its own place (the pair's
@@ -2044,6 +2097,8 @@ Round 15: no findings that change a connection.
   x 3948-3962); the ties of the east column's units under the rail ((3912-3944, 3032-3058) E1, (3942-3976,
   3500-3532), (3936-3966, 3656-3686), (3944-3972, 3784-3814) `rcs_mn3852`'s load, (3950-3972, 4456-4488),
   (3912-3944, 5244-5276)); the `?D 4070,4408:4102,4428`.
+- A grey-khaki patch under the west rail at x 3668-3684, y 4098-4112 (review round 16: bounded by edge lines,
+  separate from the vertical poly's cap; not classed; the rail's VSS box `D 3662,4113:3690,4153` begins below it).
 - **Latch C's upper tie, begun in run 14 and not finished** (nothing drawn; numbers in
   `cache/scratch/tl3/survey.md`, "Run 14: latch C's upper tie"; views `r14_cu7.png`, `r14_cl7.png`). It is `tua`
   mirrored (x' = 7700 - x, y + 1302 from latch A's: a first draft `P 3959,4660:3974,4694`, `D 3958,4683:3974,4712`,
