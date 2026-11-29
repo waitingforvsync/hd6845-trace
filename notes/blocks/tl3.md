@@ -17,12 +17,12 @@ the link is drawn: one metal x 3648-3762 from `tlb`'s tab at y 2500 down to the 
 `vss` port at the strip's north edge), with no contact on it. (2) **The grey-khaki patch under the west rail at
 (3668-3684, 4098-4112) is field**: under the middle of this rail field reads grey-khaki and only toward the rail's
 edges pink (the same grading in a certain field gap 170 px south); nothing drawn. (3) The west rail's centre line was
-read end to end (y 2640-5340) and the VCC rail's (y 2900-5500): every edge line is the edge of a drawn box, every ring a
-drawn contact; no undrawn box or contact. (4) The VCC box of the west column's inverter ends at y ~4437, not 4470 (field
+read end to end (y 2640-5340) and the VCC rail's (y 2900-5500): every edge line is the edge of a drawn box; no undrawn
+box. One contact was undrawn, a second one on latch A's lower VCC box at (3846,3553): found by the review, added. (4) The VCC box of the west column's inverter ends at y ~4437, not 4470 (field
 below it), and has one long contact; NOR 4's VCC box "south of the cell's box" was drawn by run 6 already (latch C's
 box). Seven boxes' ends moved by 7-13 px to their edge lines. No transistor and no net added or removed, connections
-identical (`tools/sameconn.py`, both ways); 1,025 of 1,464 equations firm and 1,222 uncertain items, as before. Details:
-Logic, "The supply items (run 19)". Left in the strip: the five output boxes of the east column not yet re-read from
+identical (`tools/sameconn.py`, both ways); 1,025 of 1,464 equations firm and 1,222 uncertain items, as before. Review
+rounds 21 (full) and 22 (fix check: no findings). Details: Logic, "The supply items (run 19)". Left in the strip: the five output boxes of the east column not yet re-read from
 numbers, and what these photos do not settle (the twelve `?M` stretches of the two thin metals: AMB-032, AMB-033).
 
 Earlier status (2026-11-29 10:12 +0000, **run 18**, Tom Seddon, on Claude Fable 5.2; three pieces, `lk`, `te3`, `te5`). **The link from
@@ -1861,8 +1861,12 @@ uncovered).
   3`). Now `C 3846,4406 s=22x34` (it was `C 3845,4395`, 24 x 24). That is the "more contact marks than the one drawn" of
   the Not done list: one contact, not two. The dark blob in chip 2's metal shot at (3832-3840, 4462-4476) is a blemish
   (in chip 1 it is not there; the clean shot is smooth).
-- Nothing else is undrawn under the rail between y 2900 and y 5500 on the column x 3846, nor between y 3640 and y 4480
-  on x 3834, 3858 and 3870 (`r19_col.py 3846 2900 5500`, `r19_col.py 3834|3858|3870 3640 4480`).
+- No box is undrawn under the rail between y 2900 and y 5500 on the column x 3846, nor between y 3640 and y 4480
+  on x 3834, 3858 and 3870 (`r19_col.py 3846 2900 5500`, `r19_col.py 3834|3858|3870 3640 4480`). **One contact was**:
+  a second contact on latch A's lower VCC box at (3846,3553), whose ring's top line was in the tool's list (y 3538-3543)
+  and was passed over; review round 21 found it (`C 3846,3553`). The same review found that the lower VCC box of latch
+  C and NOR 4 has one long hole (now `C 3846,4768 s=22x70` over the cell's contact) and that the pair's three gate
+  rows from the west end at x ~3648-3652 under the rail's edge (drawn to x 3648; they were at 3638).
 - Ends moved to their edge lines: the VCC box of the inverter at y 3655-3745, `D 3822,3674:3880,3724`, to y 3665-3727
   (lines y 3662-3666 and y 3726-3730); the pair's lower VCC box, `D 3819,4195:3879,4290`, to y 4192-4282 (lines
   y 4190-4193 and y 4280-4284). Left as drawn, under 7 px: NOR 2's VCC box bottom (line y 3976-3980, the cell has 3972).
@@ -3052,6 +3056,29 @@ Could not check, by its own account: the outermost 5 px under each rail's own ed
 load strip and the box at x 3877-3880 is read from the clean shot only.
 
 Round 21: one finding that adds a contact (counted as changing a connection), fixed; two geometry points fixed.
+
+**Round 22, fix check** (2026-11-29 11:09 +0000; a fresh Claude Fable 5.2 agent, 6 images in `cache/scratch/tl3/review-22/`;
+commit checked 820741db, against f73004c6). Given the three findings of round 21 and the changed lines; told to check
+whether (3846,3553) is a real contact on that box under that rail, whether each lengthened row now touches or comes
+within 5 px of a diffusion it should not, and whether any of the three rows runs on under the rail.
+
+- `C 3846,3553`: right. A ring (x ~3830-3861, y ~3540-3566) with a bright centre in both metal shots, a green hole
+  and pits in the clean shot, four or five black pits in chip 2's stripped shot; on the tan box, which is continuous
+  from the long contact down to its rounded bottom at y ~3572, with the rail's metal on both flanks; nothing else
+  under it.
+- `C 3846,4768 s=22x70`: right. One ring y ~4715-4805 with an unbroken bright centre in both metal shots, pits at
+  y ~4725, 4750, 4767 and 4787 in both stripped shots; with the cell's contact the drawn hole is y 4716-4803, on one
+  box, no poly under it.
+- The three rows to x 3648: right. On each row the clean shot is salmon at x 3644, has a dark end line at
+  x 3648-3652 and pink field from x 3654-3656; no row runs on under the rail (no outline in the clean shot, no edge
+  lines across the rail at the rows' heights in the metal shots; for the row y 4191-4209 that rests on chip 1 alone,
+  chip 2 having blotches on the metal there). The first row's end is about 6 px of pink field from `D 3662,4113:
+  3690,4153`; the third row's south edge abuts `D 3640,4299:3690,4348`, its own source box; both node strips are 9 px
+  or more away.
+- `tools/t.sh tl3 sameconn.py f73004c6` and `.venv/bin/python tools/sameconn.py f73004c6`: connections identical
+  (both); 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
+
+Round 22: no findings.
 
 ## Not done
 
