@@ -802,16 +802,21 @@ and R3, at the south end of the poly column x 2927-2947).
   chip-2 stripped shot reads it darker than the reference centres (116/101/61 against 149-163/139-149/85-99) and
   the clean shot bluer: the box lies in the open gap between two metals, where the stripped shots are least to be
   trusted (trap 28; Ambiguity 26).
-- **The node's diffusion reaches the box from the west, on the lower cell's rows.** The node box under E ends east
-  at x 2924 on the rows y 4307-4320: a dark, green line x 2924-2930 in the chip-2 stripped shot (17-71, red minus
-  green down to -33: `r6_mat.py acid r|rg 2898 2956 2 4290 4344 2`) separates it from the centre. On the rows
-  y 4330-4332 that line is a shallow saddle (74-93 at x 2928-2930, the cell 96-112, the node box west of it 119-179) and red
-  stays over green all the way from x 2918 to x 2938 (17-43). The clean shot (`r6_mat.py acid1b r|rg`, same
-  rectangle): the rows y 4322-4328 are tan from x 2916 to x 2936 with no line (139-205, falling evenly eastwards; red minus
-  green 27-44 at y 4322-4324), where the rows y 4308-4312 dip to 109-126 at x 2922-2924 and are dark from x 2932
-  (50-98); and at
-  y 4328-4330 the cell is bright green there (158/171/124, 132/168/122 at x 2936), the colour of diffusion in the
-  open (trap 21). Both metal shots have E's own edge line (x 2922-2928) on every row and decide nothing.
+- **The node's diffusion reaches the box from the west, on the lower cell's rows.** The chip-2 stripped shot has a
+  dark line at x 2926-2932 down the whole gap: the edge of thin E's margin, there on every row (`px.py row Y 2916
+  2936 2 acid`: 45-51 over field at y 4040, 43-55 at y 4146, 73 over the arm at y 4284, 83-86 over the column's
+  diffusion at y 4350; review round 10). On the box's upper rows it is as deep as over field and green (38-51 at
+  y 4312, red minus green down to -33: `r6_mat.py acid r|rg 2898 2956 2 4290 4344 2`); on the lower cell's rows
+  y 4330-4332 it is as shallow as over the column's diffusion (74-93 at x 2928-2930; the cell 96-112, the node box
+  west of it 119-179) and red stays over green all the way from x 2918 to x 2938 (17-43). The clean shot
+  (`r6_mat.py acid1b r|rg`, same rectangle) is tan under E's margin up to the box's west edge on every row of the
+  box (x 2926-2928: 147-174 at y 4308-4316 behind a weak line at x 2922-2924, 109-136; 158-191 at y 4322-4328 with
+  no line), never pink. East of x 2930, in the open gap, the clean shot is inverted against the other three shots
+  (dark at y 4306-4314 where they have the centre, bright at y 4324 where they have the bar: trap 28; review
+  round 10) and is evidence of nothing there. Both metal shots have E's own edge line (x 2922-2928) on every row
+  and decide nothing. **What lies under the box's west outline on its upper rows (x 2922-2930, y 4307-4320) is
+  not shown** (run 6 first drew a field gap there from the chip-2 stripped line; the reviewer showed the line is
+  the margin's): drawn as one diffusion with the node box. The same net either way.
   South of the cell the node's column begins at y 4338 behind the shallow dip. So the box sits in a corner of the
   node's diffusion, which is one net on both sides (the node box under E and the column are joined below, as
   drawn since run 3).
@@ -825,9 +830,9 @@ and R3, at the south end of the poly column x 2927-2947).
   bar, the centre: `notes/blocks/tl1.md`, run 10): read as the poly's end over the box, with the box's uncovered
   part beyond it. The clean shot has no bar there (tan at y 4324-4326), chip 1's metal shot a weaker one.
 
-Drawn: the column to y 4324 (`P 2927,4235:2948,4324`), the box `B 2927,4304:2948,4326`, the diffusion under it
-`D 2929,4308:2944,4338`, and the node box under E as an L (`D 2898,4307:2924,4338`, `D 2898,4322:2944,4338`: it was
-one rectangle to x 2936, across the line at x 2924-2930), in place of the three uncertain items. `tl2_w4260` =
+Drawn: the column to y 4324 (`P 2927,4235:2948,4324`), the box `B 2927,4304:2948,4326`, and the node box under E
+with the box's ground as one rectangle (`D 2898,4307:2944,4338`; it was to x 2936), in place of the three
+uncertain items. `tl2_w4260` =
 `rcs_bd3330` (the alias stays), so the pair `rcs_n4200` / `rcs_bd3330` is cross-coupled on firm geometry.
 
 **Piece `t1`: the oval at the top of `rcs_bc3460`'s load plate** (Ambiguity 15; `tla`'s unit). `tla` run 6 found the
@@ -1034,12 +1039,14 @@ clear of it; the pull-down stays 52/19.
    south), not the centre itself. If the bar were the box's whole bottom outline and the cell a separate thing,
    the cell would still be the node's diffusion, and the centre's plain colour would have no other explanation
    than poly on bare silicon; no other diffusion is near (field east, the poly north). The drawing puts the
-   poly's end at y 4324 and the box over centre and bar.
+   poly's end at y 4324 and the box over centre and bar. Likewise not shown: what lies under the box's west
+   outline on its upper rows (x 2922-2930, y 4307-4320; Logic, piece `t2`). The same net either way.
 26. **Run 6: the clean shot in the gap between E and R3** shows the box's upper part dark to y 4312 and tan from
-   y 4316 to y 4326 at x 2934, about 6 px north of where chip 2's two shots and chip 1's metal shot have the
-   band, centre and bar. Chip 1's metal shot agrees with chip 2 to 2 px, so it is not a misregistration of the
-   chips; in an open gap beside a rail the clean shot misleads (trap 28). The reading of `t2` rests on the two
-   metal shots and the chip-2 stripped shot for the box, and on both stripped shots for the diffusion west of it.
+   y 4316 to y 4326 at x 2934: dark where chip 2's two shots and chip 1's metal shot have the centre, bright where
+   they have the bar. Chip 1's metal shot agrees with chip 2 to 2 px, so it is not a misregistration of the
+   chips: in an open gap beside a rail the clean shot is inverted (trap 28; review round 10). The reading of `t2`
+   rests on the two metal shots and the chip-2 stripped shot for the box, on the chip-2 stripped shot for the
+   lower cell's rows, and on the clean shot only under E's margin, up to the box's west edge (x 2930).
 
 ## Review
 
@@ -1324,6 +1331,58 @@ Connections before and after the fix:
 `.venv/bin/python tools/sameconn.py 89fb577`: `connections identical`.
 
 Round 1: no findings that change a connection.
+
+### Run 6 (the load ties read at their own places: pieces `t2`, `t3`, `t1`, and the VSS box's notch)
+
+Round 10 (full review of the batch, 2026-11-29 06:05 +0000; one fresh agent on Claude Fable 5.2, at commit
+bf39d55e; 12 images in `cache/scratch/tl2/review-10/`; the brief is `cache/scratch/tl2/brief-10.txt`). The round
+numbers follow the image folders through the whole package from here on (the earlier runs counted from 1 each).
+Pieces: `t3` (x 2836-2960, y 4040-4150), `t2` (x 2880-2990, y 4260-4370), `t1` (x 2860-2945, y 3826-3900), the
+outline of piece 2's VSS box (x 2940-3020, y 4440-4540).
+Told to suspect: at `t3`, whether the plate's poly enters the box (one band or two edges with ground between),
+whether the diffusion enters the box from the east under E's west edge line or the box is closed there, whether
+the box is a buried contact at all (not a contact of thin E, plain poly, or a box on field), whether the strip
+under E is diffusion and continuous; at `t2`, the open gap between E and R3 (trap 28), the poly column into the
+box, the bar inside the box, whether the node's diffusion reaches the box from the west and from the south,
+whether the node box ends at x 2924 on the upper rows, anything leaving the box east or the poly running on south
+across the node's column (a transistor), thin E over the node box; at `t1`, island of field or diffusion; the
+notch in both chips.
+It checked, at 4x to 9x in two to four shots and with `tools/px.py` rows and columns: `t3`'s band (one band
+y 4113-4123, the profile of `tla`'s tie box at (2884,3848); centre colours match it in all four shots), that the
+box is in the open and so no contact of E, the tongue (open on the rows y 4124-4128 in both stripped shots, no line
+at x 2896-2904; the colours of known diffusion at y 4080, not of field at y 4148), the strip under E (continuous
+tan y 4071-4131, no ring, no green hole), field west of the box and 8-10 px of field between the box and `tla`'s
+plate below; `t2`'s column, band, centre, bar and lower cell (both metal shots agree), that from y 4338 the gap
+holds diffusion and not poly (chip-2 blue 86 against 60-64, chip-1 green 109 against 78-97: no transistor), pink
+field east at x 2954-2958 on all rows y 4284-4334, no other tie box on the plate, E over the node box (like its
+pass-over at y 4186, not like its contact (2913,6327)); `t1` (island of field in both chips: stripped
+113-132/124-149, clean 184-192/125-135); the notch (field in both chips at x 2952-2962, y 4518-4524, the edge line
+at x 2964-2970); the extraction (equations as claimed, `sameconn.py 0196000f` identical, no `?` item,
+`opendiff.py` finds nothing undrawn).
+Findings, both geometry or comment only, both checked by the tracer and confirmed:
+1. **`t2`, the node box's east edge "x 2924 on the rows y 4307-4322"** (geometry only): the chip-2 stripped line
+   at x 2924-2930 that it was drawn from is the edge of thin E's margin, present over bare field, over the arm and
+   over the column's diffusion alike; the clean shot has only a weak line at x 2922-2924 with tan, not pink, on
+   both sides. A field gap there is not shown. **Confirmed** (`px.py row 4040|4146|4284|4312|4350 2916 2936 2
+   acid,acid1b`: the line reads 45-51, 43-55, 73, 38-51, 83-86 at x 2928-2930 in the chip-2 stripped shot; the
+   clean shot at y 4312 is 155/128/91 and 173/142/111 at x 2926-2928, where the field rows have pink 193/114/131).
+   The node box and the tie box's ground are drawn as one rectangle (`D 2898,4307:2944,4338`), and the notes and
+   the trace's comment say that what lies under the box's west outline on its upper rows is not shown. Same net
+   either way.
+2. **`t2`, the comment "clean shot: tan without a line from x 2916 to x 2936 at y 4322-4328"** (comment only):
+   east of about x 2930 the clean shot is inverted here (bright at y 4324 where the other three shots have the
+   bar, dark at y 4306-4314 where they have the centre: trap 28), so it supports the diffusion only as far as the
+   box's west edge. **Confirmed** (the tracer's own column `px.py col 2936 4284 4348 2 all` shows the same: dark to
+   y 4312, 168-173 at y 4324-4326). The comment and the notes (Logic, piece `t2`; Ambiguity 26) now say so, and the
+   sentence on the cell's green colour in the clean shot is taken out.
+Could not be checked, by the reviewer's account: poly passing through the band into either box (the centres are
+10 px across and do not separate from bare ground or diffusion by colour in chip 2: both ties rest on the tie-box
+pattern and on there being no other diffusion or tie in reach; Ambiguity 24); what `t2`'s bar and lower cell are
+(Ambiguity 25); whether E's metal is continuous over `t2`'s node box (`tla`'s uncertain stretch).
+`tools/t.sh tl2 sameconn.py bf39d55e`: `connections identical`.
+`.venv/bin/python tools/sameconn.py bf39d55e`: `connections identical`.
+
+Round 10: no findings that change a connection.
 
 ## Not done
 
