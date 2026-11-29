@@ -39,6 +39,10 @@ C 3662,3680                            # ring's centre (review round 1)
 # (review round 1)
 D 3819,3363:3879,3572
 C 3846,3438 s=24x120
+# a second contact below the long one (review round 21): ring x 3831-3861, y 3539-3566 with a bright centre
+# y 3548-3557 in both metal shots, a green hole (3843-3852, 3548-3554) and pits in the clean shot, pits in chip 2's
+# stripped shot (textmap 3822 3500 3872 3584 3 --acid)
+C 3846,3553
 # the thin metal x 3783 (follow.py: (3783,3370)-(3783,3576)): top pad on the top bar of ua's
 # load plate, bottom pad one poly with the gate of ub's third pull-down, as in tl1
 M 3783,3356 y3586 w=12
@@ -186,7 +190,7 @@ D 3640,3866:3694,3885
 #   tl3_w4243 = NOR(rcs_x1, tl3_w3982, tl3_w3803)
 # ---- upper unit: node tl3_w3803, pull-down gated by the row y 4101-4120 from the west
 D 3597,4055:3630,4133                 # the column (acid R-G 25 against 5 for the field west of it: px.py row 4150)
-P 3533,4101:3638,4120
+P 3533,4101:3648,4120                 # its east end line is at x 3648-3652, under the rail's edge (clean shot; review round 21: was drawn to 3638)
 N P 3560,4111 tl3_w3939
 D 3605,4065:3712,4092                 # node strip east under the rail
 # the node's buried contact box; here its poly runs west to the pad (3540,4068) of the metal
@@ -233,9 +237,9 @@ D 3597,4129:3630,4313
 D 3597,4299:3650,4313                 # bottom arm to the rail's VSS box below
 D 3640,4299:3690,4348                 # top edge line y 4296-4299 in the clean shot, 4299-4303 in chip 2's metal shot (run 19: was 4306)
 C 3663,4330 s=24x30
-P 3533,4191:3638,4209                 # gate 1, from the west
+P 3533,4191:3648,4209                 # gate 1, from the west; end line x 3648-3652 (review round 21: was 3638); field under the rail east of it
 N P 3560,4200 rcs_x1
-P 3533,4281:3638,4299                 # gate 2, from the west (it passes under the metal x 3540 without a contact: no hole in the clean shot, textmap 3520 4270 3560 4300)
+P 3533,4281:3648,4299                 # gate 2, from the west; end line x 3648-3652 (review round 21: was 3638) (it passes under the metal x 3540 without a contact: no hole in the clean shot, textmap 3520 4270 3560 4300)
 N P 3560,4290 tl3_w3982
 # the node's buried contact box: a poly patch only, nothing leaves it (px.py row 4243: field
 # under the metal x 3531-3552 and field x 3558-3570)
@@ -541,7 +545,7 @@ P 3887,4894:3909,4940
 P 3887,4918:3977,4940
 D 3869,4796:3962,4822                 # load strip
 D 3821,4739:3881,4822                 # VCC box: one box y 4704-4818 with NOR 4's (west column)
-C 3846,4772 s=22x56                   # long ring y ~4744-4800 (bright centre down x 3838-3850 in the chip-1 metal shot, pits at y 4750, 4766, 4786)
+C 3846,4768 s=22x70                   # one long hole with the cell's contact above it (y 4716-4740): ring top y ~4715, ring bottom y ~4805, no bar between in either metal shot (review round 21; it was drawn y 4744-4800, 4 px below the cell's); bright centre down x 3838-3850 in the chip-1 metal shot, pits at y 4750, 4766, 4786
 P 3887,4761:3937,4840                 # load plate
 P 3935,4761:3981,4786                 # its top bar
 # the tie (run 15, read at its own place; tl1_ub's mirrored): the bar's poly comes down through one band y 4787-4797

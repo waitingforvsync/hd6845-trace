@@ -2986,6 +2986,73 @@ Could not check: a certainly closed example of a box beside a diffusion (none fo
 
 Round 20: no findings that change a connection.
 
+### Run 19 (the supply items: pieces `nl`, `wr`, `vc`)
+
+**Round 21, full review** (2026-11-29 11:02 +0000; a fresh Claude Fable 5.2 agent, 72 tool uses, 19 images in
+`cache/scratch/tl3/review-21/`; commit reviewed f73004c6). Three pieces of supply geometry: `nl`, x 3620-4070,
+y 2480-2660; `wr`, the west rail x 3645-3695, y 2640-5340; `vc`, the VCC rail x 3824-3868, y 2900-5500. Told to
+suspect: at `nl`, a contact on the feed (the dark blobs), whether the feed is continuous on both chips, its east edge,
+the link's two ends; at `wr`, the patch (a diffusion joined to the strip above and the box below would short
+`tl3_w3803` to VSS; poly would be part of the vertical gate), whether any gate row runs on under the rail where
+`tools/railprof.py` reports "poly over field", whether the added parts of NOR 1's and NOR 3's boxes touch anything,
+the pair's node strip and the VSS box at their new places against the polys beside them, what lies under the rail's
+two edges, contacts missed; at `vc`, whether the inverter's VCC box ends at y ~4437 or has a second box with a contact
+below it, whether its contact is one hole or two, whether `rcs_mv`'s load strip still reaches the box, whether y
+4654-4696 is field, whether NOR 3's VCC box and latch C's are one; everywhere, the tracer's statement that field under
+the middle of these rails reads grey-khaki. It was given the claims and where the tracer's measurements are written,
+and told to form its own judgement from the photos. Budget given: the template's 40 images.
+
+What it checked (views at 3x and more in four shots, text maps, matrices, its own controls):
+
+- `nl`: the feed is continuous on both chips, its edges at x 3646 and x 3762-3765 on every row y 2484-2592; no
+  contact (the blobs differ between the chips, the clean shot's red and green are smooth); `eof`'s row passes under
+  without a pad or a hole; the link ends at x 3645-3648 and x 4044-4047.
+- The colour of field under a rail, on a control of its own (the west rail at y 3100 and y 3180, no edge in any
+  shot): 187/111/120 at the rail's edges, 150/133/108 in its middle; diffusion is flat, about 194/176/130.
+- **The patch is field**: 192/121/116 grading to 154/147/108; edge lines across its north (y 4091) and south
+  (y 4112-4115) in the clean shot and both metal shots, the west open to field, the poly's edge at x 3688.
+- Both rails end to end, in both metal shots, on a middle strip and two edge strips: every dark line matched against
+  drawn edges and contact rings; nothing unmatched but finding 1 and blobs that one chip has alone, none with a hole
+  in the clean shot. No gate row runs under the west rail (`railprof.py` is wrong there).
+- `wr`'s box ends are on their lines (3712, 3885, 4666, 4232/4259, 4299); the added parts of NOR 1's and NOR 3's boxes
+  touch only their own units' arms; the node strip and the VSS box's top are clear of the polys beside them.
+- `vc`: the inverter's box ends at y 4437 in four shots with field below (the blob at (3835,4468) is in chip 2 only);
+  its contact is one long hole; `rcs_mv`'s strip reaches the box (clean-shot tan to x 3877 at y 4418, against 3868 at
+  y 4385); NOR 3's box and latch C's are one (the line at y 4572-4575 spans only x 3834-3854: a ring's bottom);
+  y 4654-4696 is field.
+- `sameconn.py edad00f2`: connections identical.
+
+Findings on run 19's changed lines: none. Three findings on what the run claimed without changing it, each checked
+by the tracer and fixed:
+
+1. **A contact is not drawn at (3846,3553)**, on latch A's lower VCC box (`D 3819,3363:3879,3572`), below the long
+   contact `C 3846,3438 s=24x120`. Confirmed: a ring x ~3834-3860, y 3539-3566 with a bright centre y 3548-3557 in both
+   metal shots, a green hole (3843-3852, 3548-3554) and pits at (3844-3848, 3551-3557) and (3848-3852, 3560-3566) in the
+   clean shot (green 99-148 against 175), pits in chip 2's stripped shot (`tools/t.sh tl3 textmap.py 3822 3500 3872
+   3584 3 --acid`, `r13_mat.py acid1b g 3828 3868 4 3530 3578 3`). The tracer's column list had the ring's top line
+   (y 3538-3543 in chip 2's metal shot, 3541-3546 in chip 1's) and passed over it. Now `C 3846,3553`. **A contact
+   that exists and was not drawn: by the workflow's rule this counts as a finding that changes a connection**,
+   although no net changes (VCC metal onto a box that is on VCC by the long contact).
+2. The lower VCC box of latch C and NOR 4 (y 4699-4826) has one long hole, y ~4718-4802, where the trace drew two
+   contacts 4 px apart. Confirmed (`r13_mat.py metal r 3828 3868 4 4700 4830 5`: ring top y 4715, bright centre
+   y 4720-4800, ring bottom y 4805, no bar between). Now `C 3846,4768 s=22x70`, overlapping the cell's contact.
+   Geometry only.
+3. Gate 1's row of the pair (y 4191-4209) ends at x ~3648-3652, under the rail's west edge; it was drawn to x 3638.
+   Confirmed, and the same holds for the pair's other two rows from the west (y 4101-4120 and y 4281-4299): the clean
+   shot has an end line at x 3649-3652 on each row's own rows only (95-113 on y 4192-4204, against 133-159 and
+   158-188 on the rows above and below it), with field east of it (`r13_mat.py acid1b r|metal r|metal1 r 3640 3684 3
+   4186 4214 3`, `r13_mat.py acid1b r 3628 3660 2 4096 4126 3`, and the control print of run 19). Chip 2's metal shot
+   has a dark blob at (3655-3664, 4198-4207) that chip 1 does not have. The three rows are now drawn to x 3648.
+   Geometry only.
+
+`tools/t.sh tl3 sameconn.py f73004c6` and `.venv/bin/python tools/sameconn.py f73004c6` after the fixes: connections
+identical (both). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
+
+Could not check, by its own account: the outermost 5 px under each rail's own edge line; the junction of `rcs_mv`'s
+load strip and the box at x 3877-3880 is read from the clean shot only.
+
+Round 21: one finding that adds a contact (counted as changing a connection), fixed; two geometry points fixed.
+
 ## Not done
 
 - **After run 19** the workable items left are the output boxes of five units of the east column, drawn firm from
