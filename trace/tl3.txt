@@ -63,7 +63,8 @@ B 3722,3371:3747,3407
 # then the node's strip x 3746-3757: no room for field and a second edge. South band y 3508-3517, field below.
 P 3717,3470:3733,3508                 # the bar's west part on south (the tab) into the box
 D 3718,3496:3748,3508                 # the box's ground, east into the node's strip
-B 3713,3486:3737,3512
+P 3710,3504:3722,3517                 # the tab's south-west corner: orange in chip 2's two shots to x 3710 and y 3517, field west and south of it (review round 15)
+B 3708,3486:3737,3521
 
 # ---- the rows from the west
 # data: row y 3324-3342, on west out of the strip (it turns north at x 3510-3525, in tl2's)
@@ -275,7 +276,7 @@ D 3738,4390:3753,4444                 # the tail down from the load's strip (bot
 D 3746,4430:3776,4442                 # its tongue east into the box
 P 3763,4351:3817,4423
 P 3764,4415:3784,4441                 # the plate's poly down into the box
-B 3758,4421:3788,4447
+B 3758,4421:3788,4455                 # the outline under the box is double (lines y 4446 and y 4452-4454; one line y 4444-4448 under the tail): to its outer line (review round 15)
 # ---- rows of NOR 3 (y 4469-4653):  tl3_w4546 = NOR(tl3_w4373, tl3_w3803)
 # Its top arm lands on the inverter's VSS box (y 4425-4488, above).
 P 3533,4493:3590,4513                 # gate 1, from the west
@@ -318,7 +319,8 @@ D 3727,4987:3743,5016                 # the box's ground: centre, lower cell (y 
 B 3723,4977:3748,5013
 P 3718,5076:3734,5114                 # tl1_ub: the tab (centre x 3720-3734, y 5103-5112)
 D 3719,5102:3749,5114                 # the box's ground, east into the node's strip (band x 3736-3744, strip from x 3746)
-B 3714,5092:3738,5118
+P 3711,5110:3723,5123                 # the tab's south-west corner, as at latch A (review round 15)
+B 3709,5092:3738,5127
 # ---- the rows from the west
 # data: the poly of the pad (3540,4912) (NOR 4's output, tl3_w4720) goes east along y 4930-4948
 P 3550,4930:3586,4948

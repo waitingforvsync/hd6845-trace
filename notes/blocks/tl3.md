@@ -1098,8 +1098,12 @@ For comparison here: field, the cell east of latch A's upper box (3753,3388), 14
   and a shoulder x 3740-3743 (83-102) before the strip. So the box's ground and the strip are one diffusion with
   the window's edge between them: `tl1` run 9 read the same place, under W in the clean shot, as two saddles 4 px
   wide at the master's x 2694 and x 2703 (here x 3735 and x 3744).
-- Drawn: `P 3717,3470:3733,3508`, `D 3718,3496:3748,3508`, `B 3713,3486:3737,3512`; at latch B
-  `P 3718,5076:3734,5114`, `D 3719,5102:3749,5114`, `B 3714,5092:3738,5118` (centre x 3720-3734, y 5103-5112; band
+- **The tab's south-west corner** (review round 15): the orange goes on to x 3710 and y 3517 ((3714,3511) 112/69/59,
+  130/75/56, 128/86/75; at latch B (3715,5117) 118/80/66, 120/73/47, 128/96/73; chip-2 stripped red minus green
+  20-47 at x 3710-3722, y 5106-5120: `r13_mat.py acid rg 3704 3730 2 5106 5128 2`), with field west of it
+  ((3706,3511) 138/127/76) and south of it from y 3522 ((3714,3524) stripped 141/149/89). It joins nothing.
+- Drawn: `P 3717,3470:3733,3508`, `P 3710,3504:3722,3517`, `D 3718,3496:3748,3508`, `B 3708,3486:3737,3521`; at latch B
+  `P 3718,5076:3734,5114`, `P 3711,5110:3723,5123`, `D 3719,5102:3749,5114`, `B 3709,5092:3738,5127` (centre x 3720-3734, y 5103-5112; band
   y 5092-5100, 40/45/50; east band x 3736-3744, 53-54/33-35/62, shoulder 102-112; strip from x 3746).
 
 **`tinv`: the tie of the inverter's load** (`tl3_w4373` = NOT `tc1_o3527`; not a cell). It is `tl1`'s inverter tie,
@@ -1123,13 +1127,17 @@ is in the open (`tl1`'s lies under W), so the tongue is seen in three shots (`r1
   90-96, khaki; chip-2 stripped 158-163/142-158); bottom y 4444-4448, then field (`px.py row 4456 3740 3830 6
   metal,acid`: stripped red minus green -31 to +15). `opendiff.py 3725 4390 3830 4470`: no open diffusion.
 - Drawn: the tail `D 3738,4390:3753,4444`, the tongue `D 3746,4430:3776,4442`, the tab `P 3764,4415:3784,4441`,
-  the box `B 3758,4421:3788,4447`, in place of the tail and the two uncertain items.
+  the box `B 3758,4421:3788,4455`, in place of the tail and the two uncertain items. The outline under the box is
+  double (review round 15; `px.py col 3770 4440 4460 2 metal,metal1,acid`: lines at y 4446, 84/69/85, and at
+  y 4452-4454, 90/77/103, with 100/67/118 between), where the tail has one line y 4444-4448 and field from y 4450;
+  `tl1`'s tie has the same (72 and 95-96 down x 2729). The box is drawn to the outer line; what the inner stripe
+  is (the poly's end over the window's south edge, the reviewer's reading) is not decided. Field below.
 
 Not seen at any of the five boxes: poly through the box's own top band (10 px of dark between the bar or the
 plate's band and the centre). That is the standing of every tie box in these columns (`tla` run 2, `tl1` run 9,
 `tl2` run 6); the ties are drawn firm as theirs are. If a tie were not there, that load's plate would hang.
 
-**After it** (`tools/unsure.py --equations 'tl3_w(3419|3550|5025|5156|4373|3803)$'`): `tl3_w3419`, `tl3_w3550`,
+**After it** (before the review's two geometry fixes, which changed no connection; `tools/unsure.py --equations 'tl3_w(3419|3550|5025|5156|4373|3803)$'`): `tl3_w3419`, `tl3_w3550`,
 `tl3_w5025`, `tl3_w5156`, `tl3_w4373` FIRM (each had no equation without the uncertain items); `tl3_w3803` still
 DEPENDS on the pair's `?P`. 1,464 equations, 1,016 firm (1,011), 1,244 uncertain items (1,246).
 `tools/t.sh tl3 sameconn.py 4f7d8f7c` and `.venv/bin/python tools/sameconn.py 4f7d8f7c`: connections identical.
@@ -1902,6 +1910,49 @@ an all-package overlay at 1.7x (nothing undrawn). The thin metals here are at x 
 x 3533 and x 4262; `acid1`.
 
 Round 1: no findings.
+
+### Run 13 (the west column's load ties: pieces `tua`, `tub`, `tinv`)
+
+**Round 15, full review** (2026-11-29 06:53 +0000; a fresh Claude Fable 5.2 agent, 53 tool uses, 9 images in
+`cache/scratch/tl3/review-15/`; commit reviewed 19d8c3de). Pieces: `tua` and `tub` at latch A and latch B, `tinv`.
+Told to suspect: at `tub`, whether the one dark band x 3735-3745 between the box and the node's strip hides field
+(the box an island), what the reddish patch at the box's south-east corner is, and whether anything leaves the box
+west or south; at `tua`, whether the strip is notched under the box (field in the lower cell) and whether the cell
+east of the box is field; at `tinv`, whether the tongue is real, whether the plate's poly comes down into the box,
+and whether the ground east of the box is field; the clean shot's inversion in this group (trap 28); whether any
+`B` covers a real channel.
+
+What it checked (text tools mostly, views at 4-8x in four shots, overlays of both latches and the inverter): an
+independent control, the pilot cell's verified tie (tail x 14498-14522 into the box 14520-14550), which has the
+same signature in all four shots (metal shot dark 51-56 over 11 px between tail and centre, the stripped shot a
+shoulder and a line, the clean shot a bright tan band); at `tub`, the band reads 49-55 over 12.5 px in the metal
+shot, tan 157-181 in the clean shot (which shows real field edges dark: the strip's west edge at x 3732, y 3526,
+reads 35), and lies inside the strip's own footprint, so the box is no island; at `tua`, the two lines under the
+centre are half-depth (70, 75 against 34-53) with the clean shot tan on the first, and the east cell is field in
+three shots, closed off from the strip by a full edge; at `tinv`, the tail's east line is absent on the rows
+y 4432-4440, one bottom line runs under tail and box, the ground east is field; latch B is latch A (correlation
+0.96-0.99 in three shots at dy 1605); no `B` covers a channel. Could not check: poly through each box's top band
+(visible in no shot); what the patch (3736-3744, 3508-3516) is (orange in the stripped shot, dark in chip 1's metal
+shot; inside the strip's footprint). Not from this run: the cell's node box (3724-3757, 3523-3570) covers field at
+x 3724-3734, y 3523-3542 (a cell master's geometry: handoff, R35(b)).
+
+Findings, both geometry only, both confirmed by the tracer in the photos and fixed:
+
+1. `tub`, both latches: a poly-coloured spot at the box's south-west corner, (3709-3719, 3506-3517) and
+   (3710-3720, 5112-5123), undrawn (the tab ended at x 3717, y 3508). Confirmed (`px.py pt 3714,3511 3715,5117
+   3706,3511 3707,5117 3714,3524 3715,5130 metal,metal1,acid --r 1`; `r13_mat.py acid rg 3704 3730 2 5106 5128 2`):
+   orange to x 3710 and y 3517/5122, field west and south. Fixed: `P 3710,3504:3722,3517`, `P 3711,5110:3723,5123`,
+   the boxes widened to `B 3708,3486:3737,3521` and `B 3709,5092:3738,5127`. It joins nothing: geometry only.
+2. `tinv`: the outline under the box is 12 px thick (y 4443-4455, a second line at y 4454) against 7 px under the
+   tail. Confirmed (`px.py col 3770 4440 4460 2 metal,metal1,acid` against `col 3746 4438 4456 2`). Fixed: the box
+   drawn to the outer line, `B 3758,4421:3788,4455`. Field below: geometry only.
+
+Proof that the fixes changed no connection (against the commit reviewed):
+
+    tools/t.sh tl3 sameconn.py 19d8c3de                 ->  connections identical
+    .venv/bin/python tools/sameconn.py 19d8c3de         ->  connections identical
+
+Round 15: no findings that change a connection.
 
 ## Not done
 
