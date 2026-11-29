@@ -181,7 +181,7 @@ rings), `railA.png`, `A_cm.png` (class maps at 4x); gate positions from
 bus metals and the three rail contacts). Six more transistors. From the extraction:
 
     pair 1:  tcw_m6362a  low through lc3_w9947 AND tcw_m6320
-    pair 2:  tcw_o2993   low through lc3_w9947 AND tcw_m6278
+    pair 2:  tcw_o2993   low through lc3_w9947 AND tc1_m7100
     pair 3:  rail | gate tcw_o2993 | tcw_o3115 | gate lc3_w9947 | tcw_o3180
 
 | Gate (y under the rail) | Pad | Bus metal |
@@ -189,7 +189,7 @@ bus metals and the three rail contacts). Six more transistors. From the extracti
 | 2740-2760 | (6403,2745) | `lc3_w9947` (top end) |
 | 2786-2806 | (6310,2787) | `tcw_m6320` (top end) |
 | 2910-2930 | (6400,2915) | `lc3_w9947` |
-| 2957-2975 | (6272,2958) | `tcw_m6278` |
+| 2957-2975 | (6272,2958) | `tc1_m7100` |
 | 3081-3099 | none: a C-shaped poly from pair 2's output arm | (`tcw_o2993`) |
 | 3130-3150 | (6400,3135) | `lc3_w9947` |
 
@@ -209,7 +209,7 @@ Corrections to what I wrote on 2026-11-16, when I held this stretch back:
 
 - "One piece feeding four gates" was right; I doubted it for the wrong reason.
 - The "two NANDs feeding each other" reading is **not** established and is not drawn.
-  The class map shows the poly from the pad (6272,3178) (`tcw_m6278`, along y 3180)
+  The class map shows the poly from the pad (6272,3178) (`tc1_m7100`, along y 3180)
   stopping at x 6460, 30 px of field short of pair 3's last node; and pair 3's middle node
   (`tcw_o3115`) has an arm east that goes on down the rail's east side. So pair 3 may be
   a two-input NOR with its output in the middle (if the last node is on the rail: pit
@@ -220,7 +220,7 @@ Corrections to what I wrote on 2026-11-16, when I held this stretch back:
   profile sees poly crossings as "metal" and misses the metal itself where a poly lies
   under it. The metal shots are the evidence for the bus metals, not that profile.
 
-Not resolved in this stretch: where `tcw_m6278`'s poly along y 3180 ends; what the poly
+Not resolved in this stretch: where `tc1_m7100`'s poly along y 3180 ends; what the poly
 from `c4l_gab`'s top pad (6230,2875) does at the rail's west edge (it arrives at the
 height of the first contact box); the loads; everything east of the rail.
 
@@ -387,7 +387,7 @@ Also in `ports.d/tcw.txt`.
 | `ck_a` | metal | x 6615-6627, y 4450 | ? | the thin metal from that pad, south into `fld` |
 | `lc3_w9947` | poly | pad (6275,4405) | in | top of a vertical poly going south; gate input of four pull-downs |
 | `tcw_m6320` | poly | x 6205, y 3646-3664 | ? | poly going west from the pad (6315,3655) |
-| `tcw_m6278` | metal | x 6270-6282, y 2700 | ? | bus metal, drawn end |
+| `tc1_m7100` | metal | x 6270-6282, y 2700 | ? | bus metal, drawn end |
 | `vss`, `vcc` | metal | x 6507-6557 and x 6687-6737, y 4450 | - | the two rails |
 
 `rst_ck`, `tcw_b`, `tcw_c`, `fld_a_in` and `fld_y_b` leave through `fld`'s geometry (pads west of
@@ -556,11 +556,11 @@ this block's to follow.
 ## Corrections (coordinator, from the handoffs of 2026-11-19, fourth batch)
 
 - The signal on track A / line X / the first through line of the left-centre strips, which these notes call a clock, a strobe "once per scan line" or leave without a source, **is the reset**: `rst_a`, the buffered copy of `rst` = NOR(`lpstb_b`, `res_b`) made by `lc1`'s gate 5 (`eof` run 10, piece `isrc5`, firm). `rst_ck`, `rst_rc` and `rst_lat` are further buffered copies of it: high while the RES and LPSTB pins are both low, and only then. The belief "a strobe once per scan line" is withdrawn.
-- `lc3_w9947` ("a common enable or clock") is the clock net of the left-centre ripple counter (`eof` run 13, piece `ck5`); its driver is not in this block's drawn part nor in the left-centre strips. South of y 2500 between x 6400 and 6750 the pad (6413,2617) with its poly east, `tl6_p6143`'s poly along y 2530 and the metals y 2575-2620 are undrawn (`tlb` run 1).
+- `lc3_w9947` ("a common enable or clock") is the clock net of the left-centre ripple counter (`eof` run 13, piece `ck5`); its driver is not in this block's drawn part nor in the left-centre strips. South of y 2500 between x 6400 and 6750 the pad (6413,2617) with its poly east, `r8_b7_q`'s poly along y 2530 and the metals y 2575-2620 are undrawn (`tlb` run 1).
 
 ## Corrections (coordinator, from the handoffs of `tc1` run 12, 2026-11-27)
 
-- `tcw_m6278` is `tc1_m7100` (the input of `tc1_o3095` / `tc1_o3353` is this block's bus metal x 6276); its source
+- The wire `tcw` called m6278 is `tc1_m7100` (the input of `tc1_o3095` / `tc1_o3353` is this block's bus metal x 6276); its source
   is still open.
 - The rail x 6505-6560 and `tc1`'s ground rail are one metal by drawing (the branch y 2606-2670 turns south into
   it; `tc1` run 12). AMB-014 updated.
@@ -568,3 +568,18 @@ this block's to follow.
 ## Corrections (coordinator, from the handoffs of `bd1` run 5, 2026-11-28)
 
 - The correction of 2026-11-19 above ("the signal on track A / line X / the first through line ... **is the reset**"; `rst_ck`, `rst_rc` and `rst_lat` "high while the RES and LPSTB pins are both low, and only then"; "a strobe once per scan line" withdrawn) is itself corrected (`bd1` run 5, piece `eol`; `notes/blocks/bd1.md`, "Run 5"): of the three only the first through line is `rst_a`, the reset. Line X is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (marked: a load's tie), `h_eq_r0_q` being R0's match latched while `ck_out` is high, and track A is `rst_ck` = NOT `rst_a_n`. So `rst_ck`, `rst_rc` and `rst_lat` are `rst_a` OR NOT `h_eq_r0_q`: high during reset and at every character but the one in which the latched R0 match is high, once per scan line, when they are low (taking `h_eq_r0` as high on a match; the comparator was not re-read). The strobe once per scan line is reinstated, inverted, with the reset folded in; a latch "open only during reset" on these lines is open all line long except in that character. What was concluded from the old reading is Re-read item R59.
+
+## Corrections (coordinator, from the handoff of `tl6` run 2, 2026-11-29)
+
+- Geometry only, `trace/tcw.txt` not edited (same ends, same nets; `tl6` run 2, Tom Seddon): `M 6276,2700 y3225
+  w=12` ("runs through the whole stretch (top and bottom not followed)") ends on its second pad (6272,3178): there
+  is no metal on x 6276 from y 3187 to y 3695 (`tools/tl5_tracks.py v 6276 2670 4425`), so the line is drawn about
+  35 px past its end. Its top is drawn by `tl6` (`tc1_m7100`, to the corner (6276,2665) and east).
+- Line 120, `P 6585,3304 6289,3304 6289,3437 6385,3437 w=18` (the gate poly "west, south, east to a pad"): its
+  vertical leg lies under `tcw`'s own metal x 6320, y 3300-3450, not at x 6289, where both metal shots show bare
+  ground (`tools/px.py row 3372 6270 6335 3 metal,metal1,acid1b`: flat ground x 6270-6297, cream 221/160/113 under
+  the metal x 6318-6327; no hole there, so no contact). Same ends. Found by `tl6`'s review round 3.
+- The last leg of `lc3_w9947` (`... x6282 y4410`): the metal lies on x 6272-6279 (`tools/busl_mdrawn.py h 4260 5683
+  6400`: centre 6275), 6 px west of the drawn centre; same ends.
+- `tcw`'s and `fld`'s tracks inside `tl6`'s strip (x 6233-6363, y 2670-4425), which the master list's `tcw` rows list as
+  "not re-read (from `tl6`)", are as the two files draw them (`tl6` run 2).

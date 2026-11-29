@@ -21,20 +21,20 @@
 
 # --- each copy's force pull-down gate tab (the RA band's line y 4354 has no continuous
 # counterpart here: each tab is a pad of its own, wiring not followed). Ports.
-N M 2728,8232 mal_frc_m0
-N M 2728,8838 mal_frc_m1
-N M 2728,9445 mal_frc_m2
-N M 2728,10053 mal_frc_m3
-N M 2728,10704 mal_frc_m4
-N M 2728,11311 mal_frc_m5
-N M 2728,12113 mal_frc_m6
-N M 2729,12807 mal_frc_m7
-N M 2729,13459 mal_frc_m8
-N M 2729,15583 mal_frc_m9
-N M 2729,16278 mal_frc_m10
-N M 2730,17198 mal_frc_m11
-N M 2730,17848 mal_frc_m12
-N M 2730,18499 mal_frc_m13
+N M 2728,8232 rst_ma
+N M 2728,8838 rst_ma
+N M 2728,9445 rst_ma
+N M 2728,10053 rst_ma
+N M 2728,10704 rst_ma
+N M 2728,11311 rst_ma
+N M 2728,12113 rst_ma
+N M 2729,12807 rst_ma
+N M 2729,13459 rst_ma
+N M 2729,15583 rst_ma
+N M 2729,16278 rst_ma
+N M 2730,17198 rst_ma
+N M 2730,17848 rst_ma
+N M 2730,18499 rst_ma
 
 # --- outputs of m8 and m9 to the MA8 and MA9 pad drivers, as larr's notes found the
 # routes (larr draws none of them). Metal from tools/follow.py; overlays at 1.5x, 2.3x and

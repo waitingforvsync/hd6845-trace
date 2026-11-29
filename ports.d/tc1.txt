@@ -59,13 +59,13 @@ vcc          M  6690-6748,3990  -    the same rail; tcw draws it at y 3440-3900
 vcc          M  6690-6748,4228  -    the same rail
 
 # Run 11: the bus fan and the top bus field. West side (tcw), north side (y 2500), east side (x 8350)
-tc1_m7100    M  6400,2652-2668  in   run 12: the row y 2652-2666 drawn on west to its pad (6469,2661) and the metal to x 6400, where tl6 draws it on from tcw's track x 6276 (its port tcw_m6278): the same wire
-r8_b5_q      M  6400,2612-2626  out  R8 bit 5 going west: run 12 draws the row to its pad (6426,2619), on which tl6's metal y 2619 ends (its port tc2_m6404): on to bc1's decode (bc1_s0)
-r8_b4_q      M  6400,2568-2582  out  R8 bit 4 going west: one metal to x 6400, tl6's y 2573 (its port tl6_p6187): on to bc1's decode (bc1_s1)
-r8_b7_q      P  6400,2520-2540  out  R8 bit 7 going west (the through line of the bus track y 2858, once tc1_bus2858): one open poly to x 6400, tl6's poly along y 2530 (its port tl6_p6143): on to bc2's decode
+tc1_m7100    M  6400,2652-2668  in   run 12: the row y 2652-2666 drawn on west to its pad (6469,2661) and the metal to x 6400, where tl6 draws it on from tcw's track x 6276 (its port tc1_m7100): the same wire
+r8_b5_q      M  6400,2612-2626  out  R8 bit 5 going west: run 12 draws the row to its pad (6426,2619), on which tl6's metal y 2619 ends (its port tc2's m6404): on to bc1's decode (bc1's s0)
+r8_b4_q      M  6400,2568-2582  out  R8 bit 4 going west: one metal to x 6400, tl6's y 2573 (its port tl6's p6187): on to bc1's decode (bc1's s1)
+r8_b7_q      P  6400,2520-2540  out  R8 bit 7 going west (the through line of the bus track y 2858, once r8_b7_q): one open poly to x 6400, tl6's poly along y 2530 (its port r8_b7_q): on to bc2's decode
 vss          M  6507-6557,2700  -    the rail's branch west, run 12: it ends at x 6507 and turns south into tcw's rail (M 6532,2690 in trace/tcw.txt): one metal
 vss          M  6858-6906,2500  -    the rail x 6858-6906; it goes on north under a wide metal
-r8_b6_q      P  7117-7133,2500  out  R8 bit 6 going north and west (the through line of the bus track y 2814, once tc1_bus2814): tlb's poly, tl6_p6101, on to bc2's decode
+r8_b6_q      P  7117-7133,2500  out  R8 bit 6 going north and west (the through line of the bus track y 2814, once tc1's bus2814): tlb's poly, tl6's p6101, on to bc2's decode
 tl4_w5068    P  7160-7176,2500  ?    north end of the through line on the bus track y 2684
 c4l_l3    P  7201-7218,2500  ?    north end of the through line on the bus track y 2554
 c4l_l3    M  8350,2546-2560  ?    east end, the bus metal y 2554 going east over the datapath

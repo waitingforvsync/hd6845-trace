@@ -214,3 +214,9 @@ by `tl6` (join 10, contact (5845,5043)).
 - `sl_eq_r5_n` has a driver: NOT `sl_eq_r5` (`eof`). "Pad (5400,2596) ... its poly turns north at x 5175
   and ends near y 2545 (not followed)": it turns west there and is `tl4`'s row of the pad (4908,2551)
   (bus line 1), which `eof` joins on west through `tl3`'s strip to `sl_eq_r5_n` and north into `tlb`.
+
+## Corrections (coordinator, from the handoff of `tl6` run 2, 2026-11-29)
+
+- Geometry only, `trace/r9m.txt` not edited (same ends): the metals on U3 (x 5842) and U7 (x 6014-6015) lie with the
+  photo's centre line outside the drawn 12 px item at several heights (y 3120-4320; `tools/busl_mdrawn.py h`), so
+  they are drawn about 6 px off (`tl6` run 2, Tom Seddon).

@@ -2,7 +2,7 @@
 # The package's region is x 2817-3533, y 2500-6350.
 tl1_w6022   P  2817,6187-6203   in   the third latch's output (tl1): gate of the lower inverter of the small cluster's east half
 tl1_w5936   P  2817,6228-6247   out  output of the upper inverter (= tl1_w6022 through two inverters), on to tl1's row
-tla_w3376   M  2865-2877,6350   ?    thin metal x 2871 on south
+c4l3_co   M  2865-2877,6350   ?    thin metal x 2871 on south
 rcs_thin_e  P  3533,6316-6337   ?    row east from the pad (2913,6327) at the south end of thin metal E
 vss         M  3257-3305,6350   -    the metal from R3's foot, on south
 
@@ -23,9 +23,9 @@ tl1_w3594   P  3533,2890-2908   ?    row y 2899 east of track H's pad; every kno
 tl1_w2637   P  3540,3325-3343   out  onto tl3's row y 3333 (tl1_w2637, the latch's data): alias
 tl3_w3419   P  3540,3410-3428   in   tl3's row y 3419 (the latch's inverted output) to track J's upper piece
 rcs_x1      P  3540,3497-3515   out  onto tl3's row y 3506 (rcs_x1, the latch's clear): alias
-tl1_w3594   P  3540,3713-3731   out  onto tl3's row y 3722 (tl3_w3722, NOR 1 gate 1): alias
+tl1_w3594   P  3540,3713-3731   out  onto tl3's row y 3722 (tl1_w3594, NOR 1 gate 1): alias
 rcs_a2      P  3540,3755-3773   in   tl3's row y 3765 (rcs_a2, NOR 1's output) onto tla's row y 3761: alias
-tl3_w3419   P  3540,3886-3904   out  from track J's upper piece onto tl3's row y 3896 (tl3_w3896, NOR 2 gate 1): alias
+tl3_w3419   P  3540,3886-3904   out  from track J's upper piece onto tl3's row y 3896 (tl3_w3419, NOR 2 gate 1): alias
 tl3_w3939   P  3540,3930-3948   in   tl3's row y 3939 (NOR 2's output), west to x 3460, south under track I
 tl3_w3982   P  3540,3973-3991   out  from track J's lower piece onto tl3's row y 3982 (NOR 2 gate 2)
 tl3_w3939   P  3533,4102-4120   out  the same poly back east along y 4111

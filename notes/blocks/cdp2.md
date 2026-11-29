@@ -27,7 +27,7 @@ the most significant of the five compared bits, s7 the least.**
   `?B`): the metal that ends on the output row's pad (7662,7083) is one metal (x 7652-7670) with the
   metal `tc2` draws from its pad (7660,6193) south to y 6400 as `tc1_ns3` (`tl5_tracks.py v 7661 6390
   7070`: bars of 10 px or less; bare ground south of the pad: `px.py col 7661 7085 7120 5`). Drawn
-  y 6400-7083; `cdp2_w7065` is an alias of `tc1_ns3`. So **`tc1_ns3` = NOT `tc2_sr_q`** (marked): the line that
+  y 6400-7083; the wire `cdp2` called w7065 is an alias of `tc1_ns3`. So **`tc1_ns3` = NOT `tc2_sr_q`** (marked): the line that
   runs north past `rax`'s units into the top-centre logic is the inverted output of `tc2`'s latch.
 
 - **Run of 2026-11-20 19:10 -0600**: **piece `wn`** (wiring, 3,100 px, no uncertain item; reviewed: round 7 a port's side, fixed; round 8, the fix check, no findings): the two metals of the upper
@@ -63,7 +63,7 @@ the most significant of the five compared bits, s7 the least.**
 
 - **Run of 2026-11-20 17:16 -0600** (Matt Godbolt's session, Claude Fable 5.2): **piece `ga`, the first gate of
   the logic left of rows B** (x 7645-8253, y 6985-7140; 2 transistors, three uncertain items; reviewed: round 1 one finding that changes connections, fixed; round 2, the fix check, none): an inverter,
-  **`cdp2_w7065` = NOT `tc2_sr_q`** (marked: its load's tie and its output's buried contact are both `?B`).
+  **`tc1_ns3` = NOT `tc2_sr_q`** (marked: its load's tie and its output's buried contact are both `?B`).
   The output leaves on a poly row west to a pad (7662,7083) and a metal north (port). Two thin metals
   pass over the gate without contact: `db_b6`'s (x 8107-8121) and a through line `cdp2_w6845` (x 7978-8000:
   from a pad (7335,6845) by a poly row and a pad (7987,6845) south 1,470 px to the pad (7878,8315) in
@@ -422,7 +422,7 @@ x 7975-8105 with a source box and rail contact (8043,7008) (ring and bright cent
   (7878,8315) in `cdp3`'s ground, an input of the gate cluster beside `cdp3`'s row A.
 
 ```
-cdp2_w7065 = NOT tc2_sr_q            pull-down W 130; load 74/36       (marked: both ties are ?B)
+tc1_ns3 = NOT tc2_sr_q            pull-down W 130; load 74/36       (marked: both ties are ?B)
 ```
 
 ### The logic left of rows B: piece `gl` (2026-11-20; traced)
@@ -709,7 +709,7 @@ Findings:
    diffusion contacts, which all show a 35 px pad, a hole or pits, a square ring; and with four known
    pass-overs, which look like these). The east box abuts the neck. Confirmed (`px.py` rows across both
    metals at the boxes and away from them; the clean shot's centres). Fixed: both contacts removed,
-   both boxes drawn `?B`; the gate is `cdp2_w7065` = NOT `tc2_sr_q`, and the two thin metals are no
+   both boxes drawn `?B`; the gate is `tc1_ns3` = NOT `tc2_sr_q`, and the two thin metals are no
    longer on it (`db_b6`; the through line renamed `cdp2_w6845`).
 2. Geometry: the block's west edge is x 8169 (drawn 8160) and the diffusion's about 8149 (drawn 8140).
    Fixed.

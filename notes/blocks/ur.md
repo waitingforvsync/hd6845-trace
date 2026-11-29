@@ -143,7 +143,7 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
   `rcs_u3288` (marked: W's nineteen `?M`, AMB-033), resting also on this block's reading that the metal from
   (3757,6410) is the counter's L3 line (R44).
 - The top row's carry out `c4l3_co` leaves north by a 20 px poly neck from its H1 end blob to a pad
-  (3175,6542) and a thin metal x 3175: it is the selector's first data input in `tla` (`tla_w3376`; `tla` run
+  (3175,6542) and a thin metal x 3175: it is the selector's first data input in `tla` (`c4l3_co`; `tla` run
   13). This file draws none of the chain column's metal strips (`mra`'s `mra_link` and the "separate strip
   over r0's H1 blob and H2"): one begins on the top row's blob at y ~6584 and runs south (followed to y 6816),
   with no contact on the blob seen. The cell copy's blob `P 3153,6569:3191,6606` is about 8 px generous at its

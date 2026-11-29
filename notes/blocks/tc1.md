@@ -814,7 +814,7 @@ pad with a contact from which a metal runs south and east; the four metals nest.
 | `tc1_m7100` | poly row y 2652-2666 | P4 (6927-6963, 2663-2698), contact (6946,2680) | south at x 6940-6956, east along y 2762-2776 to x 7108 | the corner into the channel metal x 7091-7110 (no contact there), which runs south to the contact (7100,3180): cells A and C |
 | `r8_b5_q` | poly row y 2612-2626 | P3 (6972-7008, 2620-2655), contact (6990,2637) | south, east along y 2730, south at x 7184-7198, east on track y 2943 | pad (7648-7682, 2927-2959), contact (7662,2943); poly east under the island's right VSS rail to x 8064, south to y 3035, east under ns1..ns6 to x 8350, where `cdp1` has it |
 | `r8_b4_q` | **metal** y 2568-2582, pad (6805-6838, 2560-2590) with contact (6818,2575), then poly row y 2566-2582 | P2 (7012-7050, 2575-2612), contact (7031,2591) | south, east along y 2685, south at x 7224-7238, east on track y 2899 | pad, contact (7706,2899); poly east to x 8107, south **lengthwise under ns1's metal** to y 2992, east to x 8350, where `cdp1` has it |
-| `tc1_bus2858` | poly row y 2520-2540 | P1 (7055-7093, 2533-2570), contact (7073,2550) | south, east along y 2641 (lengthwise over `tc1_o3740`'s poly, no contact), south at x 7266-7280, east on track y 2858 | pad, contact (7662,2858); poly east to x 8150, south lengthwise under ns2's metal to y 2950, east to x 8350 |
+| `r8_b7_q` | poly row y 2520-2540 | P1 (7055-7093, 2533-2570), contact (7073,2550) | south, east along y 2641 (lengthwise over `tc1_o3740`'s poly, no contact), south at x 7266-7280, east on track y 2858 | pad, contact (7662,2858); poly east to x 8150, south lengthwise under ns2's metal to y 2950, east to x 8350 |
 
 Rows: `tools/px.py row 2530 / 2574 / 2617 / 2659 6690 7130 8` and
 `tools/px.py col 6720 / 6830 / 6882 / 6930 / 6975 2500 2800 6`: each row is open poly (orange
@@ -825,7 +825,7 @@ in the trace's comments).
 So **`tc1_m7100` is driven from the west** (`tcw`'s region), and **R8's bits 5 and 4 go west
 through this field**: `cdp1` names the two polys where they leave the datapath
 (`trace/cdp1.txt`: `r8_b5_q` along y 3024 and `r8_b4_q` along y 2985, both drawn to x 8340), and
-the full extraction joins them to these lines by overlap. `tc1_bus2858` and `tc1_bus2814` are the
+the full extraction joins them to these lines by overlap. `r8_b7_q` and `r8_b6_q` are the
 next two polys of the same nest (they leave at x 8350 on y 2933-2950 and y 2890-2907); `cdp1`
 has not drawn them yet.
 
@@ -833,18 +833,18 @@ has not drawn them yet.
 
 | Line | Poly | Pad and contact | Then |
 |---|---|---|---|
-| `tc1_bus2814` | x 7117-7133 | (7104-7140, 2577-2612), contact (7120,2596) | metal east along y 2597 to x 7322, south at x 7308-7320, east on track y 2814; pad, contact (7706,2814); poly east to x 8195, south lengthwise under ns3's metal to y 2907, east to x 8350 |
+| `r8_b6_q` | x 7117-7133 | (7104-7140, 2577-2612), contact (7120,2596) | metal east along y 2597 to x 7322, south at x 7308-7320, east on track y 2814; pad, contact (7706,2814); poly east to x 8195, south lengthwise under ns3's metal to y 2907, east to x 8350 |
 | `tl4_w5068` | x 7160-7176, then east as a strip y 2585-2603 | (7348-7378, 2580-2612), contact (7361,2596) | metal south at x 7353-7367, east on track y 2684; cross-under at the island's right VSS rail (contacts (7661,2684) and (7859,2684)); metal east to x 8350 |
 | `c4l_l3` | x 7201-7218 | (7192-7226, 2535-2568), contact (7206,2551) | metal east on track y 2554; cross-under (contacts (7706,2553) and (7901,2553)); metal east to x 8350 |
 
-`tc1_bus2814`'s metal lies **lengthwise over `tl4_w5068`'s poly strip** from x 7160 to x 7322
+`r8_b6_q`'s metal lies **lengthwise over `tl4_w5068`'s poly strip** from x 7160 to x 7322
 without contact (the same arrangement as the metal on y 2641 over `tc1_o3740`'s poly). The
-strip is not joined to `tc1_bus2814`'s pad: field between them at x 7140-7160 in the clean shot
+strip is not joined to `r8_b6_q`'s pad: field between them at x 7140-7160 in the clean shot
 (`mid_acid1b.png`). The metal does cross that gap: both metal shots show the pad's ring, a
 bright piece at x 7146-7154 between two dark bars (the pad's east edge and the strip's west
 end), then the line (`tools/textmap.py 7100 2576 7190 2616 2`: chip 1 A-C there against 7-9 for
 bare ground; chip 2 only 9-A). The pad has no other way out. Because chip 2 does not show it, that piece is drawn `?M`
-(x 7140-7164): `tc1_bus2814`'s north poly and its track are joined only through it.
+(x 7140-7164): `r8_b6_q`'s north poly and its track are joined only through it.
 (Run 12's review, 2026-11-27: read as metal by a second, independent reading, on the edge lines in both
 metal shots; the piece is now plain `M`. See "Run 12's review".)
 
@@ -881,14 +881,14 @@ checked together: full extraction 2,519 nets, 4,855 transistors, 0 errors. Views
 
 | wire | is | by |
 |---|---|---|
-| `bc1_s0` (`tc2_m6404`) | `r8_b5_q` | the row y 2612-2626, pad (6426,2619), `tl6`'s metal y 2619 |
-| `bc1_s1` (`tl6_p6187`) | `r8_b4_q` | one metal y 2575 from x 6750 to `tl6`'s at x 6400 |
-| `tl6_p6143` (`tc1_bus2858`) | `r8_b7_q` | west: one open poly row y 2520-2540; east: the track y 2941 |
-| `tl6_p6101` (`tc1_bus2814`) | `r8_b6_q` | east: the track y 2897 (west: `tlb`'s poly, already drawn) |
+| the wire `bc1` called s0 (the wire `tc2` called m6404) | `r8_b5_q` | the row y 2612-2626, pad (6426,2619), `tl6`'s metal y 2619 |
+| the wire `bc1` called s1 (the wire `tl6` called p6187) | `r8_b4_q` | one metal y 2575 from x 6750 to `tl6`'s at x 6400 |
+| the wire `tl6` called p6143 (the wire `tc1` called bus2858) | `r8_b7_q` | west: one open poly row y 2520-2540; east: the track y 2941 |
+| the wire `tl6` called p6101 (the wire `tc1` called bus2814) | `r8_b6_q` | east: the track y 2897 (west: `tlb`'s poly, already drawn) |
 
-So `bc1`'s decode reads `bc1_s0_n` = NOT `r8_b5_q`, `bc1_s1_n` = NOT `r8_b4_q`, `bc1_dec00_n` =
-NAND(`bc1_s0_n`, `bc1_s1_n`), `bc1_dec10_n` = NAND(`bc1_s0_n`, `r8_b4_q`), `bc1_dec01_n` =
-NAND(`bc1_s1_n`, `r8_b5_q`) (all firm): one line low for each of R8's bits 5,4 = 00, 01, 10, none for 11. The
+So `bc1`'s decode reads `r8_b5_q_n` = NOT `r8_b5_q`, `r8_b4_q_n` = NOT `r8_b4_q`, `bc1_dec00_n` =
+NAND(`r8_b5_q_n`, `r8_b4_q_n`), `bc1_dec10_n` = NAND(`r8_b5_q_n`, `r8_b4_q`), `bc1_dec01_n` =
+NAND(`r8_b4_q_n`, `r8_b5_q`) (all firm): one line low for each of R8's bits 5,4 = 00, 01, 10, none for 11. The
 datasheet's table for these two bits (DISPTMG skew: none, one character, two characters, output off) has the
 same shape; `bc1_dec01_n` (bits 5,4 = 1,0) is the line that passes the second latch pair's value on the DISPTMG
 path (`notes/blocks/eof.md`). `bc2`'s decode reads `bc2_e15215` = NOT `r8_b6_q`, `bc2_e15085` = NOT
@@ -906,18 +906,18 @@ certain metal at x 7180 and x 7225 (lines at the same y; band 174-206 / 133-243)
 
 Run 11 drew the field's lines to x 6750 and `tl6` drew its own to x 6400. Between them (view `w`):
 
-- **Row y 2520-2540** (`tc1_bus2858`): one poly in the open across the whole gap (red-brown with a green rim in
+- **Row y 2520-2540** (`r8_b7_q`): one poly in the open across the whole gap (red-brown with a green rim in
   the clean shot, brown in the metal shots, no metal over it; `tools/tl5_tracks.py rows row 6396 6756 8 2530`:
   poly at every sample but three single ones), no branch (`tools/eof_tee.py h 2521 2539 6405 6745`: none). It is
-  `tl6`'s poly along y 2530 (`tl6_p6143`).
+  `tl6`'s poly along y 2530 (`r8_b7_q`).
 - **Metal y 2575** (`r8_b4_q`): one metal over plain field (`tools/tl5_tracks.py h 2574 6380 6780`: no break
-  in either chip, nothing but pink under it). It is `tl6`'s metal y 2573 (`tl6_p6187`).
+  in either chip, nothing but pink under it). It is `tl6`'s metal y 2573 (`r8_b4_q`).
 - **Row y 2612-2626** (`r8_b5_q`): salmon under the ground branch from x 6750 to its end at x 6507, open poly
   x 6445-6505, then a pad (6426,2619) (hole in the clean shot, ring and bright centre in both metal shots), on
-  which `tl6`'s metal y 2619 (`tc2_m6404`) ends from the west. No branch (`eof_tee`: none).
+  which `tl6`'s metal y 2619 (`r8_b5_q`) ends from the west. No branch (`eof_tee`: none).
 - **Row y 2652-2666** (`tc1_m7100`): the same build one track south: salmon under the branch, a pad
   (6469,2661), and the metal y 2652-2668 west to x 6400, which `tl6` draws on to `tcw`'s track x 6276
-  (`tcw_m6278`). So `tc1_m7100` = `tcw_m6278`: the input of `tc1`'s NORs `tc1_o3095` and `tc1_o3353` is
+  (the wire `tcw` called m6278). So `tc1_m7100` = the wire `tcw` called m6278: the input of `tc1`'s NORs `tc1_o3095` and `tc1_o3353` is
   the wire that gates two pull-downs of `tcw` (pair 2: low through `lc3_w9947` AND it). Its source is still
   not known (`tcw`'s track is not followed south of its pads).
 - **The ground branch** (y 2614-2666, from `tc1`'s rail x 6858-6906) ends at x 6507 and turns south there
@@ -927,12 +927,12 @@ Run 11 drew the field's lines to x 6750 and `tl6` drew its own to x 6400. Betwee
 
 ### (2) East of x 8350: the two tracks to R8's bit 6 and bit 7
 
-- **`tc1_bus2814`** (poly y 2890-2907 at x 8350) ends on a pad (8398,2897); a metal track y 2897 runs east over
+- **`r8_b6_q`** (poly y 2890-2907 at x 8350) ends on a pad (8398,2897); a metal track y 2897 runs east over
   plain field to a pad (9092,2897); a poly y 2889-2906 passes under the wide vertical metal x 9130-9205 (salmon
   and unbroken under it, no hole; open poly x 9210-9270) to a pad (9290,2899); the track goes on east to a
   corner (9875,2897) and south to a pad (9874,2941), which is the top of the poly `cdp1` draws up from R8's
   bit 6 cell (`r8_b6_q`: "jogs left, up to a pad at 9865,2940").
-- **`tc1_bus2858`** (poly y 2933-2950 at x 8350) ends on a pad (8360,2940); track y 2941 east to a pad
+- **`r8_b7_q`** (poly y 2933-2950 at x 8350) ends on a pad (8360,2940); track y 2941 east to a pad
   (9050,2943); poly y 2932-2949 under the same wide metal to a pad (9246,2943); track on east to x 9507, where
   it turns south: the metal `cdp1` draws up from bit 7's pad (9506,3026) (`r8_b7_q`: "metal up, turns left at
   y 2940").
@@ -946,11 +946,11 @@ Run 11 drew the field's lines to x 6750 and `tl6` drew its own to x 6400. Betwee
 
 ### Names
 
-Aliases in `trace/tc1.txt`: `r8_b5_q` over `bc1_s0`, `r8_b4_q` over `bc1_s1`, `r8_b6_q` over `tl6_p6101`,
-`r8_b7_q` over `tl6_p6143` and `tc1_bus2858`, `tc1_m7100` over `tcw_m6278`. The extraction shows each net
+Aliases in `trace/tc1.txt`: `r8_b5_q` over the wire `bc1` called s0, `r8_b4_q` over the wire `bc1` called s1, `r8_b6_q` over the wire `tl6` called p6101,
+`r8_b7_q` over the wire `tl6` called p6143 and the wire `tc1` called bus2858, `tc1_m7100` over the wire `tcw` called m6278. The extraction shows each net
 under R8's name. **Merged equations whose text changes** (the nets are the same; only `bc1`'s decode on main):
-`bc1_s0_n`, `bc1_s1_n`, `bc1_dec10_n`, `bc1_dec01_n` now read `r8_b5_q` / `r8_b4_q` where they read
-`bc1_s0` / `bc1_s1`. `tc1_o3095` and `tc1_o3353` keep `tc1_m7100`.
+`r8_b5_q_n`, `r8_b4_q_n`, `bc1_dec10_n`, `bc1_dec01_n` now read `r8_b5_q` / `r8_b4_q` where they read
+`r8_b5_q` / `r8_b4_q`. `tc1_o3095` and `tc1_o3353` keep `tc1_m7100`.
 
 ## Ports
 
@@ -1018,8 +1018,8 @@ Run 3's ports (the driver; region edges as drawn):
 | `tc1_m7100` (run 11; replaces the row above) | P | x 6750, y 2652-2666, going west | **in** | the poly row that feeds the channel metal x 7091-7110 through pad P4; its driver is west of x 6750 |
 | `r8_b5_q` | P | x 6750, y 2612-2626, going west | out (through) | R8 bit 5 from the datapath (`cdp1` at x 8340-8350, y 3019-3035), through the bus track y 2943 |
 | `r8_b4_q` | M | x 6750, y 2568-2582, going west | out (through) | R8 bit 4 from the datapath (`cdp1` at x 8340-8350, y 2976-2992), through the bus track y 2899; the follower takes the metal west and south to an end at (6189,4402) |
-| `tc1_bus2858` | P | x 6750, y 2520-2540 (west); x 8350, y 2933-2950 (east) | ? | through line on the bus track y 2858 |
-| `tc1_bus2814` | P | x 7117-7133, y 2500 (north); x 8350, y 2890-2907 (east) | ? | through line on the bus track y 2814 |
+| `r8_b7_q` | P | x 6750, y 2520-2540 (west); x 8350, y 2933-2950 (east) | ? | through line on the bus track y 2858 |
+| `r8_b6_q` | P | x 7117-7133, y 2500 (north); x 8350, y 2890-2907 (east) | ? | through line on the bus track y 2814 |
 | `tl4_w5068` | P / M | poly x 7160-7176 at y 2500 (north); metal x 8350, y 2677-2691 (east) | ? | through line on the bus track y 2684 |
 | `c4l_l3` | P / M | poly x 7201-7218 at y 2500 (north); metal x 8350, y 2546-2560 (east) | ? | through line on the bus track y 2554 |
 | `vss` | M | the rail x 6858-6906 at y 2500 (it goes on north under a wide metal); its branch y 2614-2666 at x 6750, going west (over the rows of `r8_b5_q` and `tc1_m7100`, no contact) | | |
@@ -1602,8 +1602,8 @@ Round 2: no findings that change a connection.
 **Round 1 (full review, 2026-11-17 14:40 -0600; fresh reviewer, images in
 `cache/scratch/tc1/review-19/`, 17 used).** Covered: the bus fan and the top bus field (the
 last section of the trace), at commit `4184bf8`. Told to suspect: the gap x 7140-7160 between
-`tc1_bus2814`'s pad and its line (metal across, poly not joined); which pad each fan row ends on
-and the west pad (6818,2575); whether `tc1_bus2814`'s vertical and the west end of the y 2684
+`r8_b6_q`'s pad and its line (metal across, poly not joined); which pad each fan row ends on
+and the west pad (6818,2575); whether `r8_b6_q`'s vertical and the west end of the y 2684
 metal are separate; the corner (7100,2768); the join of the row y 2867-2885 to the older poly
 and the gap x 7026-7048 (**the join that makes the wire `tc1` called p3698 = `tc1_ns2`**); the poly turns east
 of x 8040 and contacts under ns1..ns3; the spot (7208,2508); what lies under the rail and its
@@ -1631,7 +1631,7 @@ After the fix: `tools/t.sh tc1 sameconn.py 4184bf8`: `connections identical`;
 `.venv/bin/python tools/sameconn.py 4184bf8`: `connections identical`.
 
 After the review, with the owner asking how firm the two items it could not check fully are:
-the piece of `tc1_bus2814`'s metal across the gap x 7140-7164 is now `?M` (it rests on one chip
+the piece of `r8_b6_q`'s metal across the gap x 7140-7164 is now `?M` (it rests on one chip
 and on the pad having no other exit); the contact (6773,2790) stays firm (ring in chip 2's metal
 shot and the hole in chip 1's stripped shot: two chips). The four placeholders were renamed
 `tc1_bus#` (`tc1_b` is a former name). Neither changes a connection:
@@ -1713,7 +1713,7 @@ Round 1: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, fourth batch)
 
-- `c4l_l3`, `tl4_w5068`, `tc1_bus2814` ("a poly from the north") come from `tl6`'s strip: they are `c4l_l3`, `tl4_w5068` (the wire `tl5` called w5500) and `tl6_p6101` (`tlb` run 1; the last still through `tc1`'s own `?M` at (7140-7164, 2597)).
+- `c4l_l3`, `tl4_w5068`, `r8_b6_q` ("a poly from the north") come from `tl6`'s strip: they are `c4l_l3`, `tl4_w5068` (the wire `tl5` called w5500) and `r8_b6_q` (`tlb` run 1; the last still through `tc1`'s own `?M` at (7140-7164, 2597)).
 
 ## Corrections (coordinator, from the handoffs of `busl` runs 17-18, 2026-11-24)
 

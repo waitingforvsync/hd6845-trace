@@ -28,7 +28,7 @@ rcs_e4      M  2494-2506,5232  out  the metal x 2500 runs into tla's pad (2497,5
 # South of the small cluster (rows straight east under the rails) and the south edge
 tl1_w6022   P  2817,6186-6204  out  the third latch's output (west column of the small cluster), row east under R1, thin W, R2
 tl1_w5936   P  2817,6228-6246  in   row east under the rails, from tl2's upper inverter; its other end is the port (2380,2498) north, by the wire up the west margin
-bl0_w15412  M  2692-2705,15972  in   run 7: the MA force line's south thin metal (x 2692-2705, from the pad (2697,14785)) meets bl0's metal through the pad (2700,15999) at bl0's north port; driven by bl0's wide inverter (NOT rst_n). Every end in tl1's drawing is a gate (the third latch's clear, the force pull-downs of MA copies m0-m9)
-bl0_w15412  M  2692-2706,16026  in   run 8: the same metal of bl0 south of its pad (2700,15999); the force line runs on south past the pads of MA copies m10-m13 (each a tab) to its end at (2699,18731), over m13's output poly row, no contact there
+rst_ma  M  2692-2705,15972  in   run 7: the MA force line's south thin metal (x 2692-2705, from the pad (2697,14785)) meets bl0's metal through the pad (2700,15999) at bl0's north port; driven by bl0's wide inverter (NOT rst_n). Every end in tl1's drawing is a gate (the third latch's clear, the force pull-downs of MA copies m0-m9)
+rst_ma  M  2692-2706,16026  in   run 8: the same metal of bl0 south of its pad (2700,15999); the force line runs on south past the pads of MA copies m10-m13 (each a tab) to its end at (2699,18731), over m13's output poly row, no contact there
 vss         M  2600-2650,6350  -    R1 on south
 vcc         M  2780-2832,6350  -    R2 on south

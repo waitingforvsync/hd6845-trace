@@ -410,7 +410,7 @@ traced.
 
 ## Corrections (coordinator, from the handoffs of `tl1` runs 6-8, 2026-11-29)
 
-- The left column's thin metal on the track x 2690-2705 is the MA force line, `bl0_w15412` = NOT `rst_n`, drawn
+- The left column's thin metal on the track x 2690-2705 is the MA force line, `rst_ma` = NOT `rst_n`, drawn
   in `trace/tl1.txt` from a pad (2697,7780) to its end (2699,18731), with a detour west at y 13852-14785 (thin
   metal x 2279-2292). It is not the left column's ground (as `tla` run 12 had it beside `clk_tl`'s driver). The
   track carries three metals end to end: `lc_ck_s` to y 7724, this line, and this line again from y 14785.

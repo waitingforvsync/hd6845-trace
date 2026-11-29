@@ -700,7 +700,7 @@ Run 3 (latch D's lower unit and the bus field):
    where a contact is impossible), and the chip-2 stripped shot has a small paler spot at (6426,8130), 6 x 9 px,
    at the poly's west edge. Working assumption: no contact. `e2.png` (4.6x, four shots), `e4.png`.
 4. `lc1_w7928` and its row `lc2_w8083` are one net only through the `?` tie of the unit's load plate (the metal
-   is on the plate, the row on the node's box): an alias, as `tl1`'s `tl1_w4287` / `tl1_w4095`.
+   is on the plate, the row on the node's box): an alias, as `tl1`'s `tl1_w4287` / the wire `tl1` called w4095.
 5. The dark line 8 px wide at x 6439-6447 across the east turn of the metal x 6422-6440 (both chips) is read as
    the edge of the poly underneath, not a gap between two metals (bare ground between metals is 15 px or more
    here and 9-A in the chip-2 map; this is 3). If it were a gap, the piece east of it would be another net.

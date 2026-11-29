@@ -222,7 +222,7 @@ C 6637,3166 s=14x14
 # pad rings), railA.png, A_cm.png (class maps at 4x); gate positions from tools/railprof.py.
 # Outputs' loads and what lies east of the rail are NOT TRACED.
 #   tcw_m6362a (alias tcw_o2823): low through lc3_w9947 AND tcw_m6320            (pair 1)
-#   tcw_o2993                   : low through lc3_w9947 AND tcw_m6278            (pair 2)
+#   tcw_o2993                   : low through lc3_w9947 AND tc1_m7100            (pair 2)
 #   pair 3: rail contact | gate tcw_o2993 | tcw_o3115 | gate lc3_w9947 | tcw_o3180
 #           (which of the two nodes is the output is not settled: see the notes)
 M 6532,2690 y3200 w=50
@@ -272,7 +272,7 @@ P 6400,3130:6535,3150
 # --- the bus metal x 6276: runs through the whole stretch (top and bottom not followed); second pad
 # (6272,3178) with a poly east along y 3180 whose end, short of the rail, is not resolved
 M 6276,2700 y3225 w=12
-N M 6276,3050 tcw_m6278
+N M 6276,3050 tc1_m7100
 P 6255,3161:6289,3195
 C 6272,3178
 P 6272,3172:6462,3190

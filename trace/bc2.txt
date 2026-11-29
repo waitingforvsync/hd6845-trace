@@ -215,15 +215,15 @@ P 9944,15246:10094,15272
 P 10077,15244:10111,15278              # pad
 C 10094,15261 s=20x20
 M 10093,15252 y15300 w=13
-N P 9900,14823 bc2_p14823
+N P 9900,14823 lc3_e9756
 
 # ================================================================ run 2, piece nand (2026-11-27): three two-input NANDs on the E rail
 # Below the three inverters, three units of one build at a pitch of 173-174 px. Under the rail each has a VSS land with a
 # contact, two gate bands 44 px apart with a strip between them that has no exit, and an output land: two pull-downs in
 # series. Output box, load and tie as in bc2_einv. The bands' west end caps lie west of the rail (x 9782-9800).
 #     bc2_e15343 = NAND( bc2_e15215, bc2_e15085 )
-#     bc2_e15517 = NAND( tl6_p6101, bc2_e15085 )
-#     bc2_e15690 = NAND( bc2_e15215, tl6_p6143 )
+#     bc2_e15517 = NAND( r8_b6_q, bc2_e15085 )
+#     bc2_e15690 = NAND( bc2_e15215, r8_b7_q )
 M 9808,15300:9864,15830                # E rail, on south
 M 9642,15300:9698,15830                # M rail, on south
 @cell bc2_enand tag=15343
@@ -254,8 +254,8 @@ B 9728,15370:9756,15396                # tie
 # The four thin metals of piece inv run on south and end here, each on a pad at the east end of a band:
 M 10093,15290 y15698 x9999 w=13         # bc2_e15215: over the tap (10091,15345), south, west at y 15698 to its end pad
 M 10007,15290 y15574 w=12               # bc2_e15085: over the tap (10006,15391) to its end pad (10006,15566)
-M 10052,15290 y15530 w=13               # tl6_p6101: to its end pad (10050,15522)
-M 9963,15290 y15746 w=13                # tl6_p6143: to its end pad (9963,15738)
+M 10052,15290 y15530 w=13               # r8_b6_q: to its end pad (10050,15522)
+M 9963,15290 y15746 w=13                # r8_b7_q: to its end pad (9963,15738)
 # unit 15343
 P 9946,15334:10091,15352                # band 1, east under x 9963, x 10007, x 10052 (no contact)
 P 10074,15328:10108,15362               # tap pad on bc2_e15215's metal
@@ -269,7 +269,7 @@ C 10137,15435 s=20x20
 M 10137,15445 y15290 w=13               # north; drawn on to its pad (10135,14783) in run 6, piece dec
 # unit 15517
 P 9946,15508:10050,15526                # band 1, east under x 9963, x 10007
-P 10033,15505:10067,15539               # end pad of tl6_p6101's metal
+P 10033,15505:10067,15539               # end pad of r8_b6_q's metal
 C 10050,15522 s=20x20
 P 9946,15552:10006,15570                # band 2, east under x 9963
 P 9989,15549:10023,15583                # end pad of bc2_e15085's metal
@@ -283,7 +283,7 @@ P 9946,15681:10006,15699                # band 1, east under x 9963
 P 9989,15679:10023,15713                # end pad of bc2_e15215's metal
 C 10006,15696 s=20x20
 P 9946,15725:9963,15743                 # band 2
-P 9946,15721:9980,15755                 # end pad of tl6_p6143's metal
+P 9946,15721:9980,15755                 # end pad of r8_b7_q's metal
 C 9963,15738 s=20x20
 P 9946,15771:10006,15789                # output row
 P 9989,15765:10023,15799                # pad
@@ -296,8 +296,8 @@ M 9999,15782 x10050 y15830 w=13         # east and south; drawn on in run 10, pi
 # with a pad and contact at each change (hole in the clean shot, ring and bright centre in both metal shots). West of
 # its first pad each goes on as a poly row into the left bus field (ports). tools/tl5_tracks.py h along both lines finds
 # no other hole in the clean shot.
-# --- line y 14394: tl6_p6101 (was labelled bc2_m10052 until the join to busl's row was drawn)
-P 7545,14384:7795,14402                # poly row from the west: busl's row tl6_p6101 (its port (7550,14393)), under the
+# --- line y 14394: r8_b6_q (was labelled bc2_m10052 until the join to busl's row was drawn)
+P 7545,14384:7795,14402                # poly row from the west: busl's row r8_b6_q (its port (7550,14393)), under the
                                         # vertical metals x 7575-7760 with no contact (chip 1's metal shot is plain metal over the row;
                                         # under the wide metal x 7664-7708 the clean shot has residue colours, no ring in either chip)
 P 7778,14377:7812,14411                # pad
@@ -315,8 +315,8 @@ P 9378,14381:9764,14399                # under the W rail, the M rail's stem and
 P 9752,14376:9788,14410                # pad (ring x 9750-9790, bright centre x 9763-9773 in both metal shots)
 C 9768,14393 s=20x20
 M 9760,14392 x10052 y14660 w=13         # east and south: the thin metal x 10052 of piece inv
-# --- line y 14437: tl6_p6143 (was bc2_m10007)
-P 7545,14428:7838,14446                # poly row from the west: busl's row tl6_p6143 (its port (7550,14437))
+# --- line y 14437: r8_b7_q (was bc2_m10007)
+P 7545,14428:7838,14446                # poly row from the west: busl's row r8_b7_q (its port (7550,14437))
 P 7821,14420:7855,14454                # pad
 C 7838,14438 s=20x20
 M 7838,14437 x8293 w=14
@@ -379,7 +379,7 @@ B 9744,15912:9774,15940                # tie
 #   y 14611 (busl's lc2_w9079): pads (7837,14611), (8292,14611), (8641,14611); corner x 9184; south to the pad
 #     (9183,14977), the west end of the upper gate row of the W rail's first unit
 #   y 14655 (busl's lc3_e9756): pads (7794,14654), (8249,14653), (8597,14654); corner x 9141; south THROUGH the pad
-#     (9140,14826), whose poly row y 14815-14832 runs east to the inverter bc2_e14955's input (so bc2_p14823 is
+#     (9140,14826), whose poly row y 14815-14832 runs east to the inverter bc2_e14955's input (so lc3_e9756 is
 #     lc3_e9756), and on to the pad (9141,15087), the west end of that unit's lower gate row
 # The metals lie lengthwise over eof's poly rows bc2_w15607 (y 14600-14621, x 9005-9184) and eof_w15172
 # (y 14644-14664, x 9044-9141) and cross eof's poly column x 9005-9023: no contact (salmon unbroken, no hole, no ring).
@@ -412,7 +412,6 @@ P 9140,14815:9872,14832                # its row east to the input row of bc2_e1
 P 9124,15070:9158,15104                # pad: the west end of the unit's lower gate row (drawn with the unit)
 C 9141,15087 s=20x20
 N M 8000,14654 lc3_e9756
-@alias lc3_e9756 bc2_p14823
 
 # ================================================================ run 4, piece w1 (2026-11-27): the W rail's first unit, a two-input NOR
 #     bc2_w15042 = NOR(lc2_w9079, lc3_e9756)

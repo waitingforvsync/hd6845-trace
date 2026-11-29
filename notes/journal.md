@@ -634,7 +634,7 @@ discoveries reveal the nature of e4". Full extraction at the end: see the ship l
 - `in1` = NOR(`rcs_mu`, `rcs_mv`) is made in the middle cluster (x 3450-4110), a twin of the
   first; `rcs_mu` is an inverter there.
 - The step condition does not only go to the step gate. `rcs_cond` = NOT e4 AND NOT(e3 AND
-  a2) is sampled by a pass transistor into a dynamic latch (`rcs_cond_lat`) and gated into
+  a2) is sampled by a pass transistor into a dynamic latch (`rcs_cond_inv`) and gated into
   an AND-OR-INVERT (`rcs_n4200`) by a strobe, `clk_tl` (one junction of this is
   AMB-009).
 - That strobe was followed to its far end: 4,500 px, out of the cluster's foot and south
@@ -1099,7 +1099,7 @@ bus, look at the metal shots; the profile is not evidence either way.
 
 1. East of the rail for the whole column (loads, output arms), now that every node on
    the rail is named: start with pair 3's middle node and stretch B's big gate.
-2. The sources of `lc3_w9947`, `tcw_m6320`, `tcw_m6278`, `c4l_gab` (their far ends).
+2. The sources of `lc3_w9947`, `tcw_m6320`, `tc1_m7100`, `c4l_gab` (their far ends).
 3. The second column; then the standing list (R8, `ras_o0_alt2`, `r9m`, `ral`, `bd2`).
 
 **Same day, later.** The bus metals followed south: the common enable `lc3_w9947` comes up
@@ -1545,7 +1545,7 @@ open join (`ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, continuing d
   `tl2` done as far as its strip goes. `lc1` partial (24 transistors, Fable only): `lc_step` = NOT
   `lc1_w7040`, the output of a latch whose lower half lies in `lc2`.
 - **What changed in the step logic.** AMB-009 resolved the other way: `rcs_cond` =
-  NOR(`rcs_cond_n`, `tl3_w3982`), and `rcs_cond_lat` is an inverter's output (AMB-031), not a latch
+  NOR(`rcs_cond_n`, `tl3_w3982`), and `rcs_cond_inv` is an inverter's output (AMB-031), not a latch
   node. `rcs_in1` = NOT `rcs_mv` (`tla`'s column ran through field, split by `tl3`); R9's match is an
   input of `rcs_mn3852` and reaches the step request through `tl3_e3550` and `rcs_e4` (marked,
   AMB-032). `tl1_w3594` = `rst_ck` (marked, AMB-033): `tl1`'s two latches and `tl3`'s latches B and C
@@ -1561,7 +1561,7 @@ open join (`ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, continuing d
 - **Traps 26-31** in the tracing guide: a bright centre without the hole; thin metals over boxes;
   the rail/thin-metal gap; wires under rails; where the follower ends; half a cell at a package
   boundary.
-- **Ambiguities.** AMB-009 resolved; AMB-013, 026 and 029 updated. New: AMB-031 (`rcs_cond_lat` through
+- **Ambiguities.** AMB-009 resolved; AMB-013, 026 and 029 updated. New: AMB-031 (`rcs_cond_inv` through
   a load tie), AMB-032 and AMB-033 (the middle cluster's two thin metals), AMB-034 (`tl4`'s ring-like
   marks), AMB-035 (`tc2_o5175` to `tl3`'s gates through `r9m`'s stub).
 - **Other blocks' notes.** Corrections appended to `tla`, `tl1`, `tl2`, `tl4`, `tl5`, `r9m` and `ur`.
@@ -1688,7 +1688,7 @@ nets, 4,282 transistors, 0 errors, 0 warnings. No active claims.
   - The renames left about 45 tautologies in the prose ("X = X") across notes, journal, trace
     comments and floor-plan labels. They were reworded by script and by hand. Older journal entries
     were reworded where the former-names check required it.
-- **Left on purpose**: the joins through `?M` (AMB-032, AMB-033), `rcs_cond_lat` (AMB-031), and
+- **Left on purpose**: the joins through `?M` (AMB-032, AMB-033), `rcs_cond_inv` (AMB-031), and
   placeholder-to-placeholder aliases (listed in the `rename` row).
 - **`operation.md`**: header (2,379 nets, 4,282 transistors), 839 of 1,261 equations firm, ranges
   AMB-001 to AMB-037 and R1-R45. The `rst_ck`, `rcs_x1` and reset passages were reworded after the
@@ -2515,7 +2515,7 @@ What they establish (from the tracers' notes; marks as there):
   one tap into `cdp4`'s corner NOR, so **`cdp4_rst` = NOR of the six read selects R12-R17** (firm). The
   two open joins of that NOR are closed (one is left, `ck_a_u`).
 - **A fourth copy of the reset** (`busl` run 9; firm): `rst_n` runs from `lc3` down the west edge of
-  the left bus field (the track x 4909) to `bl0`'s wide inverter: `bl0_w15412` = NOT `rst_n`. Its loads
+  the left bus field (the track x 4909) to `bl0`'s wide inverter: `rst_ma` = NOT `rst_n`. Its loads
   are open. `lc3`'s six diagonals are six through lines out of the field at y 15000 (no tap), and
   `lc2_w8450` has a second branch down the track x 4822.
 - **The end-of-frame lead group's NOR driver output is not CUDISP's by this route** (`eof` runs 25-26;
@@ -2574,9 +2574,9 @@ What they establish (from the tracers' notes; marks as there):
   cross-coupled pair, `bl0_w17610`; it is cleared by `rst` (a line from north of the left bus
   field) or, with the strobe low, by `bl0_w17687` (from `bc1`'s gate group). Its load is a unit of
   `bc3`'s gate column, undrawn. Believed: it times the latching of R16/R17.
-- **The fourth reset copy crosses the left array** (`bl0` run 7; firm to the pad): `bl0_w15412` runs
+- **The fourth reset copy crosses the left array** (`bl0` run 7; firm to the pad): `rst_ma` runs
   through Gap 2 to a pad on the thin metal between the left column's rails; believed `mal`'s force
-  line (a tab to `mal_frc_m9` seen; the thin metal is at the photos' limit and not drawn).
+  line (a tab to `rst_ma` seen; the thin metal is at the photos' limit and not drawn).
 - **Nine tracks of the left bus field on south** (`bl0` runs 8-11): `rst_n`'s other ends, `busl_x6820`,
   `rcs_mv`, `cdp4_bus_s0`, `lc2_w8450`'s second branch, and `lc3`'s six through lines, which enter
   the left array as six diffusion wires about 478 px apart.
@@ -2584,7 +2584,7 @@ What they establish (from the tracers' notes; marks as there):
   `rcs_mv` leaves the top-left logic and runs down the whole field; `tc2_r5718`, `lc1_w7780` (latch
   D's data) and `tl5_w2722` (the input of `rcs_u3288`'s NOR) each run 9,000-11,000 px to the foot rows
   of the bottom-centre bus with no tap; five more lines whose ends are not identified
-  (`tl6_p6187`, `tc2_m6404`, `busl_x7122`, `tl6_p6143`, `busl_x6603`).
+  (`r8_b4_q`, `r8_b5_q`, `busl_x7122`, `r8_b7_q`, `r8_b6_q`).
 
 **A correction to the trace by the coordinator** (proposed by `busl` run 11): `cdp3_k_a`'s metal x 7835
 was drawn from the contact pad (7835,8862) south; both metal shots show no metal there between y 8880
@@ -2635,7 +2635,7 @@ tracer proposed all six onto `db_b#`: only c2's join is free of an uncertain ite
 `cdp3_bl_c1`, `cdp3_bl_c0` (not followed north); `bc1_g6_in` / `eof_w17040` and `bc1_ld_a` / `cdp4_ld`
 (through uncertain stretches); the template pin names; the `eof_w#` terms of DISPTMG's NOR and the
 light pen flag `bl0_w17610` with its clears (function not established). Glossary: the rows of
-`ck_out` (rewritten: the whole route of the clock to the latches), `tl3_e3000`, `cdp1_lw1` at
+`ck_out` (rewritten: the whole route of the clock to the latches), `tl3_w3373`, `cdp1_lw1` at
 `tc2`'s latch (the row that was the gate line's), `bl0_w#`, `cdp3_w#`, `cdp3_bl_c#` and the two
 rows of the R12/R13 read selects. About sixty sentences that the renames made circular or false
 ("the driver is not found") were reworded; nine and twenty-nine of them rebuilt from the committed
@@ -2810,14 +2810,14 @@ What they establish (from the tracers' notes; marks as there):
 - **Four wires from the top-left logic's sixth strip run the whole left bus field to the bottom-centre
   bus** (`busl` run 15, pieces `ca`-`cd`; wiring, firm in `busl`): the crossing field's rows y 7171,
   7214, 7258, 7300 run west under `eof`'s four metal arms (no contact) and turn north into four poly
-  columns onto `tc2`'s and `tl6`'s poly ends: `tc2_m6404`, `tl6_p6187`, `tl6_p6143`, `tl6_p6101`
+  columns onto `tc2`'s and `tl6`'s poly ends: `r8_b5_q`, `r8_b4_q`, `r8_b7_q`, `r8_b6_q`
   are the wires on the foot rows y 14827, 14870, 14437, 14393. **Believed, not traced: four outputs of
   R8** (the skew bits would fit). Their top ends (x 6400-6750, y 2500-2630) would decide it: a task now
   in the `tcw` (continue) row.
 - **`busl_x6820` is `lc3_m5756`** (piece `xm`; firm in `busl`): the track ends on the east end pad of
   `lc3`'s crossing row 10. Neither end of the wire is identified.
 - **`trunks`' line in the left bus field has no tap between y 8995 and y 15000** (R4, part done).
-- **The logic left of `cdp2`'s rows B** (`cdp2`; 5 transistors): an inverter `cdp2_w7065` = NOT
+- **The logic left of `cdp2`'s rows B** (`cdp2`; 5 transistors): an inverter `tc1_ns3` = NOT
   `tc2_sr_q` (marked: two `?B`); a through line `cdp2_w6845` from the west to the pad (7878,8315), an
   input of the cluster beside `cdp3`'s row A (one `?M`); the lower of two series gates, `cdp2_w7272`
   = NOT(`cdp2_b_s7_x` AND `cdp2_w7344`) (firm), believed cross-coupled with the gate above it.
@@ -2960,9 +2960,9 @@ wire by its owner ("the wire `busl` called x6906 is `rst`"), so that the renames
 - busl_x6992 -> tc2_m6404, busl_x6949 -> tl6_p6187, busl_x6559 -> tl6_p6143 (`busl` run 15)
 - tl5_w3461 -> wl_h1 (`busl` run 16), eof_w16778 -> ck_out (`eof` run 30), eof_w16172 -> eof_w16040 (`eof` run 31), cdp2_w7300 -> cdp2_b_s7_x (`cdp2`, piece `gu`)
 
-**Left on purpose** (the master list's `rename` row): `busl_x6820` / `lc3_m5756` and `busl_x6603` /
-`tl6_p6101` (`busl`'s joins are firm, but each net is joined elsewhere through uncertain items);
-`cdp2_w7344` / `cdp2_b_hl` (AMB-048); `cdp2_w7065` / `tc1_ns3` (the two `?B` of `cdp2`'s piece
+**Left on purpose** (the master list's `rename` row): `busl_x6820` / `lc3_m5756` and `r8_b6_q` /
+`r8_b6_q` (`busl`'s joins are firm, but each net is joined elsewhere through uncertain items);
+`cdp2_w7344` / `cdp2_b_hl` (AMB-048); the wire `cdp2` called w7065 / `tc1_ns3` (the two `?B` of `cdp2`'s piece
 `ga`); `eof_w17207` / `bc1_dec01_n` (AMB-049); the node aliases of `bc1`'s west gate column (AMB-050);
 `eof_w15128` (proposed `rst_d`, when its ties are accepted); and what the twelfth refresh left.
 `names.py candidates` also lists `ar#` / `ar#_q`, `d#` / `d#_in` and the `_tab` names of the look-ahead
@@ -3596,9 +3596,9 @@ What they establish (from the tracers' notes; marks as there):
   closed: the chip drives D0-D7 exactly while E is high in a read of the data register by the selected chip (the
   pins' senses believed).
 - **R8's bits 4-7 reach two two-bit decodes in the bottom-centre logic** (`bc1` piece `s01w`, `tc1` run 12, `bc2`
-  runs 2-3; firm joins, all eleven equations firm): `bc1_s0` = `tc2_m6404` = `r8_b5_q`, `bc1_s1` = `tl6_p6187` =
+  runs 2-3; firm joins, all eleven equations firm): the wire `bc1` called s0 = the wire `tc2` called m6404 = `r8_b5_q`, the wire `bc1` called s1 = the wire `tl6` called p6187 =
   `r8_b4_q`, so `bc1`'s decode is of bits 5,4 and `bc1_dec01_n` (bits 5,4 = 1,0) selects DISPTMG's delayed term
-  (`eof`'s open point "what `bc1_s0` and `bc1_s1` are" is answered); `tl6_p6101` = `r8_b6_q`, `tl6_p6143` =
+  (`eof`'s open point "what `r8_b5_q` and `r8_b4_q` are" is answered); the wire `tl6` called p6101 = `r8_b6_q`, `r8_b7_q` =
   `r8_b7_q` feed `bc2`'s decode (`bc2_e15343`, `bc2_e15517`, `bc2_e15690`: low for 0,0, 0,1, 1,0; believed the
   cursor skew). Believed, from the datasheet's tables: the DISPTMG and cursor skew fields.
 - **`bc2`'s centre block, y 14890-16370** (runs 2-12): besides the decode, `bc2_e14955` = NOT `lc3_e9756`,
@@ -3624,7 +3624,7 @@ were restored word for word by b69760d and are present.
 Applied: master list rows `sel` (R3 done; geometry of its own cells to fix when the gate columns are opened, with
 `bd3`'s reviewer's T15 contact), `bd1`-`bd3` (runs 3 and R2; the head's "undrawn" load and "start with R1, R2"
 updated), `cdp4` (continue), `busc` (runs 1-2), `dbus`, `dpad`, `dlat`, `tc1` (run 12; its `?M` closed), `tcw`
-(continue) (its "small task" done), `busl`, `eof` (`bc1_s0` / `bc1_s1`), `trunks` (continue), `bc1` (continue),
+(continue) (its "small task" done), `busl`, `eof` (`r8_b5_q` / `r8_b4_q`), `trunks` (continue), `bc1` (continue),
 `larr` (continue) (a thin metal x 2453-2465 seen by `bd1`'s audit, drawn by no package), `bc2`-`bc4` (`bc2` runs
 2-12 and `bc4` runs 1-5 with `bc4`'s Next in order of worth; the W rail's supply as an open item) and the `rename`
 row (proposed: `tl6_p6101`, `tc1_bus2814`, `busl_x6603` -> `r8_b6_q`; `tl6_p6143`, `tc1_bus2858` -> `r8_b7_q`;
@@ -3781,7 +3781,7 @@ W's nineteen, less the `?D`/`?P`/`?B` items made firm). Main as it stands (738f4
 uncertain items, 1,192 uncertain items. Spot checks of the overlays (`cache/scratch/refresh/hR-2026112*-tla*.png`; the
 drawn shapes lie on the features): run 5's `?P` foot of the gate `rcs_iso2958` onto the tie box of `rcs_b1`'s plate arm
 (`tla5-iso`), run 13's end pad of thin W (2697,6413) with its poly row east and rail R2's foot (`tla13-wpad`), run 14's
-box with a poly tab on node N under `rcs_cond_lat`'s metal (`tla14-nbox`).
+box with a poly tab on node N under `rcs_cond_inv`'s metal (`tla14-nbox`).
 
 What they establish (from the tracer's notes; marks as there):
 
@@ -3809,12 +3809,12 @@ What they establish (from the tracer's notes; marks as there):
   pad (3757,6410), so **`sl_l3` = NOT `rcs_u3288`** = `rcs_bd3330` OR NOT `tl4_w3113` (`@alias sl_l3 rcs_u3288_n`;
   AMB-033, and `ur`'s survey reading of the line, R44). Believed, not traced: this restarts the scan line count when the
   row counter steps.
-- **`tla_w3376` = `c4l3_co`** (run 13; firm): the selector's first data input is the 4-bit counter's carry out, so
+- **The wire `tla` called w3376 = `c4l3_co`** (run 13; firm): the selector's first data input is the 4-bit counter's carry out, so
   **`tla_w3417` = NOT((`rcs_thin_e` AND `c4l3_co`) OR (NOT `rcs_thin_e` AND `amr_eq_r3`))**. Believed: if `c4l` is the
   VSW counter, the data sheet's "0 means 16", `rcs_thin_e` saying that R3's high nibble is zero.
 - **Run 14**: the supply metal of the strip y 6350-6560 (rail R2, VCC, ends at y 6461 and is fed from `ur`'s VCC rail
   x 3110; R1 runs on into `ur`'s x 2634 and links east to x 3021), the outlines noted in passing, and an undrawn
-  buried-contact box with a poly tab on node N of `rcs_n4200`'s unit (3046-3084, 4191-4213) under `rcs_cond_lat`'s
+  buried-contact box with a poly tab on node N of `rcs_n4200`'s unit (3046-3084, 4191-4213) under `rcs_cond_inv`'s
   metal, found by review round 16 against the copy 779 px north; it joins nothing.
 
 Nothing in the group reasoned from "`rst_ck` is a reset copy" (R59): `rst_ck` appears only as the net a contact of the
@@ -3843,13 +3843,13 @@ contact on the way), AMB-026 (`tl1_ub`'s boxes lie west of W), AMB-030 (the two 
 pattern), AMB-032 (thin E's ten `?M`) and AMB-033 (thin W's nineteen, on which `sl_l3` = NOT `rcs_u3288` rests: entered
 there as runs 13-14 proposed, not as the new entry run 10 offered) updated; none new. The block's local ambiguities
 (runs 2-14) stay local. Corrections sections in the notes of `tl1` (thin W, the `tl1_ub` boxes, the rails' feet),
-`tl2` (the step formula's cancellation, the oval, the port `tla_w3376`, a geometry remark), `tl3` (stale comments,
+`tl2` (the step formula's cancellation, the oval, the port `c4l3_co`, a geometry remark), `tl3` (stale comments,
 Ambiguity 3, rail gates' sizes) and `ur` (`sl_l3`'s source, `c4l3_co`, the chain column's strips, geometry). Floor plan:
 `floorplan.d/tla.txt`'s new lines (thin W, the row to `sl_l3`, `c4l3_co`'s route, the supply links) replace no coarse
 block of `floorplan.txt` (none overlaps x 2440-5060, y 2940-6620); nothing trimmed. Ports (`tools/ports.py --prefix tla`,
-on main as it stands): 8 meetings (the three supply ports at y 6350 with `tl1`'s and `tl2`'s at 0 px, `tla_w3376` with
+on main as it stands): 8 meetings (the three supply ports at y 6350 with `tl1`'s and `tl2`'s at 0 px, `c4l3_co` with
 `tl2`'s, `rcs_thin_e` with `tl2`'s; listed and not joins: `rcs_mn3852`'s top against `ck_out`'s row port of `tl3` and
-`tl4`, 36 px, and `vcc` / `tla_w3376` against their neighbours, 37-39 px), 19 without a partner (the four supply ports
+`tl4`, 36 px, and `vcc` / `c4l3_co` against their neighbours, 37-39 px), 19 without a partner (the four supply ports
 and `sl_l3` / `c4l3_co` at `ur`, which has no ports file; the rows from `tl2`, whose file has no line for them).
 
 **Not applied, for the owner**: (1) edits to other packages' files, written into their rows: `trace/tl2.txt`
@@ -3859,7 +3859,7 @@ lines for the four rows at x 3395-3400; `trace/tl3.txt`'s two comments naming `t
 tool proposal: an option of `tools/opendiff.py` that drops the clean shot's green test (run 12); and a question for the
 tools, not tested (run 5): whether a join made by `@alias` across a `?` with the alias's label on firm geometry reads
 FIRM in `tools/unsure.py --equations`. (3) The glossary row `rcs_mu` could say "firm since 2026-11-28, load drawn" (run
-2): for the refresh. (4) No rename proposed; the aliases `rcs_iso2958`, `rcs_thin_w`, `rcs_u3288_n`, `tla_w3376` are in
+2): for the refresh. (4) No rename proposed; the aliases `rcs_iso2958`, `rcs_thin_w`, `rcs_u3288_n`, `c4l3_co` are in
 the `rename` row for the refresh's look.
 
 `out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
@@ -3911,14 +3911,14 @@ What they establish (from the tracers' notes; marks as there):
   south from the strip by a thin metal x 2327, a pad (2326,7779) and a poly row to a pad (2697,7780), and from there
   is the left column's thin metal x 2690-2705 past the force pads of all fourteen MA copies (each a tab), with a detour
   west round the cells between MA8 and MA9 (poly row y 13852, thin metal x 2279-2292, poly row y 14785), onto `bl0`'s
-  pad (2700,15999), where **`bl0_w15412` = NOT `rst_n`** arrives, to its end (2699,18731). So `ral_n1_m#` =
-  NOR(`bl0_w15412`, `ral_a_m#`) for m0-m13 (firm): **the reset forces the output stages of all fourteen MA outputs**,
-  and `tl1_w6022` = NOT(`bl0_w15412` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`) (marked by one `?M` over the tie of
+  pad (2700,15999), where **`rst_ma` = NOT `rst_n`** arrives, to its end (2699,18731). So `ral_n1_m#` =
+  NOR(`rst_ma`, `ral_a_m#`) for m0-m13 (firm): **the reset forces the output stages of all fourteen MA outputs**,
+  and `tl1_w6022` = NOT(`rst_ma` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`) (marked by one `?M` over the tie of
   `clk_tl`'s load: AMB-069). The end is read as a stub with no contact (AMB-070). The track x 2697 carries three metals
   end to end (R44); the thin metal `tla` run 12 took for the left column's ground there is this line.
 - **Every load tie of `tl1`, `tl2` and `tl3` is read at its own place and drawn firm** (`tl1` runs 9-10, `tl2` run 6,
   `tl3` runs 13-18; AMB-026): firm now `tl1_w4287`, `tl1_w4070`, `tl1_w4243`, `tl1_w5841`; `rcs_bd3330`, `rcs_n4200` and
-  `rcs_cond_lat` = NOT `rcs_cond` (AMB-029, AMB-031 resolved); `tl3`'s latches A, B, C, the inverter, the pair's join
+  `rcs_cond_inv` = NOT `rcs_cond` (AMB-029, AMB-031 resolved); `tl3`'s latches A, B, C, the inverter, the pair's join
   (`tl3_w3803`, AMB-030 resolved), the six rail units' ties (`tl3_w3373` = NOT `ck_out`, `tl3_e4635`, `tl3_e3712`,
   `tl3_e3550`, `rcs_mn3852`) and the link to `rcs_mv`'s output box (`rcs_mv` = NOR(`tl3_w4546`, `tl3_e4852`) firm). The
   cells `tl1_ua` and `tl1_ub` keep their `?` ties for the copies elsewhere; the firm ties are drawn beside each `@inst`.
@@ -3928,7 +3928,7 @@ What they establish (from the tracers' notes; marks as there):
   AMB-069. `tl3` runs 19-22 drew supply geometry and cut all three rails end to end (one contact added); no net changed.
 
 R59: none of the group's runs reasoned from "`rst_ck` is a reset copy". The "reset copy" of `tl1` runs 7-8 is
-`bl0_w15412` = NOT `rst_n`, a different line (from the pin, `busl` run 9); `rst_ck` appears in the group only in
+`rst_ma` = NOT `rst_n`, a different line (from the pin, `busl` run 9); `rst_ck` appears in the group only in
 equations as an input name (latch C, `rcs_a2`, `tl1`'s enable), and `tl3` run 21 used the new reading (`rst_ck` = NOT
 `rst_a_n`) for AMB-033. `notes/operation.md`: the tracers' own edits stand (`tl1` runs 7-10: "Reset from the pins", the
 MA outputs, the latches' rows; `tl2` run 6: the step logic's east column; `tl3` runs 14-18: the rows on the pair, latch
@@ -3939,7 +3939,7 @@ Applied: master list rows `tl1`-`tl6` (the parts of `tl1`, `tl2`, `tl3` brought 
 (a test for AMB-022, two geometry remarks on `trace/tla.txt`, run 12's "ground" corrected), `larr` (continue) (the
 force line; the small undrawn units east of it at fourteen places, the thin metals across the detour, the rail's arm
 y 18777-18822), `mal`, `ral` and `bl0` (the force line drawn; `bl0`'s two ports met) and the `rename` row (`tl1_w5978`
-and `mal_frc_m0`..`m13` aliases of `bl0_w15412`, no name proposed; `tl1_w4095` = `tl1_w4287` firm, may be merged;
+and the tabs that `mal` called frc_m0..frc_m13 aliases of `rst_ma`, no name proposed; the wire `tl1` called w4095 = `tl1_w4287` firm, may be merged;
 proposed `rcs_cond_lat` -> `rcs_cond_inv`). **Re-read list**: R32 done for (c) in `tl1`, `tl2`, `tl3`; R33 a further
 instance (`railprof.py` under `tl3`'s west rail); R34 extended (the line through a turned copy; the copy's shorter VSS
 box); R35 extended (the copies read at `tl1`'s and `tl3`'s places, the method, three (b) measurements; `tl1` run 10's
@@ -3961,7 +3961,7 @@ off), `ral` (Not done 3), `mal` (Not done 2, the stale comment), `bl0` (its two 
 undrawn units and metals) and `tl1` (the cells' rail-box contact 13 px south at `tl3`'s copy). `notes/signals.md`'s
 row `mal_frc_m#` was brought up to date by the tracer. Floor plan: `floorplan.d/tl1.txt`'s route pieces of the force
 line and `tl3`'s VSS feed replace no coarse block of `floorplan.txt` (none overlaps them); nothing trimmed. Ports
-(`tools/ports.py --prefix`, on main as it stands): `tl1` 36 meetings (`bl0_w15412` with `bl0`'s two ports at 0 px), 2
+(`tools/ports.py --prefix`, on main as it stands): `tl1` 36 meetings (`rst_ma` with `bl0`'s two ports at 0 px), 2
 without a partner (`rcs_e4` into `tla`'s pad, `vss` R1 on north); `tl2` 86 meetings, 1 without (`vss` (3110,2500), the
 plane on north); `tl3` 96 meetings (the new `vss` feed with `tlb`'s at 0 px), 5 without (the ports at y 6350 into
 `ur`, which has no ports file).
@@ -3982,3 +3982,186 @@ edges, is as wide as the lines are apart; not looked for elsewhere.
 transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no
 former names in the documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%.
+
+## 2026-11-29 21:32 UTC  Handoffs: Matt Godbolt's `tl5` runs 3-5, Tom Seddon's `tl4` runs 13-19 and `tl6` run 2 (2026-11-29)
+
+Twelve handoff files, applied by the coordinator (on Opus 5.5; coordination, no tracing), the rest of the strips
+`tl1`-`tl6`, traced on Fable 5.2 on 2026-11-29 and merged as each run finished: Matt Godbolt's (mattgodbolt) `tl5` runs
+3-5 (7aaec10, d794ca2, 19daf81; review rounds 3-5; **claim kept**, he goes on with R41), Tom Seddon's (tom-seddon) `tl4`
+runs 13-19 (6b9ecec .. 9a99d0c; review rounds 14-20; **claim released** with run 19: the strip is finished) and `tl6`
+run 2 (9261d37; review round 3; **claim released**). Each review a fresh Fable 5.2 agent; none found anything that
+changed a net (geometry-only fixes checked with `tools/sameconn.py`). `tl5` has two handoffs for its merge 19daf81,
+written a minute apart: the earlier (`tl5-20261129-123822-19daf81.md`) holds run 4's text again, word for word, and the
+newer says so and replaces it (the tracer's session ran `tools/claim.py done` on an old scratch file after the write of
+the new one failed); the newer, run 5's, is applied and the earlier removed without applying.
+
+Full extraction after the group (at 9261d37, its last merge, in a temporary worktree): 2,528 nets, 4,931 transistors (as
+before: no transistor added in the group), 0 errors, 0 warnings; 1,047 of 1,464 equations firm (1,025 after group 4);
+113 nets joined only through uncertain items (113), 1,192 uncertain items (1,222). Main as it stands (ffab4cc, with
+`eof` run 72 merged after 9261d37): 2,528 nets, 4,931 transistors, 0 errors, 0 warnings; 1,047 of 1,464 equations firm;
+113 nets joined only through uncertain items, 1,193 uncertain items. Spot checks of the overlays
+(`cache/scratch/refresh/hR-20261129-tl*.png`; the drawn shapes lie on the features): `tl5`'s top inverter's tie box
+under W (`tl5r5-ti`), `tl4`'s lobe box with its stub under the metal of `tl4_w3245` (`tl4r19-lo`, clean and metal
+shots), `tl4`'s plate-to-pad join `P 4850,4690:4900,4702` on the dark line between plate and pad (`tl4r18-ja`), and
+`tl6`'s crossing field's five polys on their columns after the move (`tl6r2-cross`).
+
+What they establish (from the tracers' notes; marks as there):
+
+- **Every load tie of `tl5` is read at its own place and firm** (`tl5` runs 3-5): the two inverters' below latch c
+  (drawn outside the cell `tl5_inv`), the three latches' six (outside `tl1_ua` / `tl1_ub`), the top inverter's with its
+  load's width (64/35; the first round's "field below y 3090" had been read on the strip's flank) and the NOR's (drawn
+  by analogy since the first round, found as drawn). Firm now: `ras_o0_alt2` = NOT `tl5_w4503`, `tl5_w4937` = NOT
+  `tl4_w4068`, `sl0` = NOT `sl0_m_n`, the six latch equations (`tl5_w3550`, `tl5_w3680`, `tl5_w4027`, `tl5_w4160`,
+  `tl5_w4503`, `tcw_c`) and `tl5_w2722` = NOT `tl4_w3113`. Believed to an extent: the lower latch ties (chip 2 cannot
+  show the box's west side under W) and the NOR's tail entry (chip 1's clean shot and `tl3`'s copies). `trace/tl5.txt`
+  has no uncertain item of its own; W over the tie boxes (R41: fourteen stretches listed, not yet drawn `?M`; drawing
+  them will mark `rcs_bc3460`) is the claim's next piece.
+- **Every uncertain item of `tl4` is read at its own place and drawn firm** (`tl4` runs 13-19): the strip's load ties
+  (the two inverters', the latch at y 3906-4390's two outside the cells, the three-input NOR's, the pair's lower load's,
+  the NOR's at y 4990-5170, the strong inverter's, the second latch's three), several against a firm copy of the same
+  build under a thin metal in `tla`, `tl1` or `tl3` found with `tools/findcell.py`; the pair's two `?P` joins "under
+  pads' outlines", each one poly (run 18: the line between plate and pad is the load strip's edge under the poly; at
+  gate 5's column each shot's line lies at a different place with poly in the others); and AMB-034's box (1), the upper
+  node's unused output box, a buried contact with a closed poly stub and no contact to the metal (run 19). Firm now:
+  `rcs_e3` = NOT `bd1_n2`, `tl4_w4025`, `tl4_w4113`, `tl4_w4243`, `tl4_w4545` = NOR(`ck_out`, `rst_ck`, `tla_w3417`),
+  `c4l_l3` = NOT `tl4_w4243` (the counter's L3 line), `tl4_w3245`, `tl4_w3390`, `tl4_w3178`, `tl4_w4686`, `tl4_w4850`
+  and `tl4_w5068`. `trace/tl4.txt` has no uncertain item left (47 transistors).
+- **How a tie's entry is read** (`tl4` runs 13-17, from review rounds 14-15): a light side, or the ring's 4-6 px sliver,
+  is no evidence of an entry: both are found on sides that face field. The entering diffusion's own edge on both flanks
+  of the box, with the ring inside it, is (the flank test); where the tail is as narrow as the box, what lies between
+  its last plain row and the box's centre against a free tail end nearby; and the same build under a thin metal. Ties
+  drawn firm in `tl1`, `tl2`, `tla` and `tl3` on a "saddle" argument are now R61, one check each; no connection is known
+  to be wrong.
+- **`tl6` is found as drawn** (run 2): the whole strip re-read against R43 and traps 30, 32, 33, 40 (all 39 pads on four
+  sides in four shots with a new `tools/tl6_padround.py`, every vertical metal by the two-chip test, cuts for undrawn
+  metals, a sweep with every package's outlines): no row goes on beyond its pad, U1 is one metal through the pad
+  (5757,5632) (the join that takes `rst_ck` into the row y 5632 stands), nothing undrawn; nine horizontal metal
+  stretches, the crossing field's five polys and U5's north poly moved 3-7 px onto their features (connections
+  identical); `tcw`'s and `fld`'s tracks inside the strip are as drawn. Three spots that look like contacts in one chip
+  only are not.
+
+R59: none of the group's runs reasoned from "`rst_ck` is a reset copy". `rst_ck` appears only as a net name: an input of
+`tl4_w4545` (and of other equations quoted unchanged) and the line U1 carries in `tl6`; the tracers' conclusions are
+about ties and joins, not about when a latch is open. `notes/operation.md`: the tracers' own edits stand (`tl5` runs
+3-5: the rows on `tl5`'s gate column and on `ras_o0_alt2`; `tl4` runs 13-16: the two passages on `rcs_e3`, the fourth
+latch's row, "The foot of the middle cluster ... closes five joins" on `tl4_w4545`, `c4l_l3`'s source; runs 17-19 and
+`tl6` run 2 changed nothing there); its header counts are the refresh's.
+
+Applied: master list rows `tl1`-`tl6` (the parts of `tl4`, `tl5`, `tl6` brought to their final state: `tl4` and `tl6`
+done and released, `tl5` with its claim and R41 left; the `tl6` part's "U8's poly east" is drawn by `tlb` run 1; a
+paragraph for the group's runs), `tl4` (continue) (a pointer to the runs, recorded under `tl1`-`tl6`), `tcw` (continue)
+and `r9m` (`tl6` run 2's geometry for their files; `tcw`'s "own bus ... not re-read" done for the part inside `tl6`'s
+strip) and the `rename` row (`tl6` run 2 repeats `tc1` run 12's R8 renames; nothing new). **Re-read list**: **R61 new**
+(tie boxes drawn firm on a "saddle", "weak line" or "lightest side" argument: `tl1` runs 9-10, `tl2` run 6, `tla` runs
+6-10, `tl3`'s tie boxes, as `tl4` runs 13-14 proposed, and `tl5` runs 4-5 added by the coordinator, whose wording of the
+lower latch ties and the top inverter's tie uses such an argument beside the flank test); R32 done for (c) in `tl4` (and
+in `tl5`, not in its list), with `tl5` run 5's `findcell` hits for `tla`'s five loads; R35 extended (the copies at `tl4`
+and `tl5` read; the copies left: `lc1`, `lc2`, `bc2`, `bc3`; a lead for `bc3`'s `tl5_inv`); R41 extended (`tl5`'s W,
+fourteen stretches); R43 done for `tl6`; R26 a line for `tl6`. **Guide**: traps 24 (a box's sides say nothing by their
+weight; the flank test; the narrow tail; a copy under a thin metal via `findcell`), 27 (a copy under a thin metal
+protects only about 10 px), 28 (chip 1's clean shot inside a box in the open is not simply inverted), 32 (each shot's
+own line at a pad's exit; the plate-to-pad line that is a strip's edge under one poly) and 40 (the stripped shot's ghost
+beside a thin metal, and its line along the metal's edge) extended; the runs offered these "for the trap text" and run
+14's wording replaced run 13's as it asked. **Ambiguities**: AMB-026 updated (every tie of `tl4` and `tl5` firm; left:
+the copies in `lc1`, `lc2`, `bc2`, `bc3`); **AMB-034 item (1) resolved** (the unused output box), items (2) and (3) as
+they were. No new entry; `tl4`'s Ambiguity 14 (offered for AMB-026 or AMB-034) was settled by its run 15, and the
+blocks' local ambiguities (`tl4` 13-20, `tl5` 6-16, `tl6`'s 2, read again and standing) stay local. Corrections sections
+in the notes of `tl4` (the third copy of the strong inverter's load is `tl5`'s top inverter's tie, read by `tl5` run 5),
+`tl1` (a second saddle at `tl1_ua`'s master, for the record; its saddle ties under R61), `tcw` (three geometry items and
+the tracks inside `tl6`'s strip) and `r9m` (two metals 6 px off). Floor plan: no fragment changed
+(`floorplan.d/tl4.txt`, `tl5.txt`, `tl6.txt` as they were); nothing trimmed. Ports (`tools/ports.py --prefix`, on main
+as it stands): `tl4` 94 meetings, 5 without a partner (the supply legs and `c4l_gab` south of y 6350, RA's supply north
+of y 2500); `tl5` 92, 2 (`tl4_w4068`'s other metal at (4898,2767), RC's north end on the undrawn band); `tl6` 66, 6
+(`ral_stb`, `tl4_w4068` and the ground leg south of y 6350 into `lc1`'s band; `c4l_gab`, `tcw_c`, `rst_ck` onto drawn
+pads of `tcw` and `fld`); as the handoffs say.
+
+**Not applied, for the owner**: (1) edits to other packages' files, written into their rows and notes: `trace/tcw.txt`
+(`M 6276,2700 y3225` about 35 px past its end; line 120's gate poly leg at x 6289 where it lies under the metal x 6320;
+`lc3_w9947`'s last leg 6 px east of its metal) and `trace/r9m.txt` (U3's and U7's metals about 6 px off); `tcw`
+(continue) is unclaimed, `r9m` done. (2) Gate sizes (`tl4` run 19, "for the coordinator to decide whether it is
+anything"): `tl4`'s gate rows are drawn to the inside of their outlines (18-24 px where the two edge lines are
+26-29 px apart, at all 33 pull-downs; the layer legend's "poly gate 20-22 long" is the same convention), `tl4`'s pair's rows 4 and 5 now to the lines' centres (27 px).
+One convention for the simulation (M7) is a decision for the whole trace; nothing changed. (3) The notes of `tl4` cite
+more scratch scripts (`cache/scratch/tl4/r18_items.py`, `r19_gatelen.py`; `cache/scratch/tla/mat.py`,
+`cache/scratch/tl1/r9_map.py` from run 13): further instances for group 1's tool proposal. No tool proposal of the
+group's own; `tools/tl5_mat.py` (`tl5` run 3) and `tools/tl6_padround.py` (`tl6` run 2) are new tools merged with their
+packages. (4) No rename proposed; the R8 renames wait for the refresh.
+
+`out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931 transistors,
+0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no former names
+in the documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
+
+## 2026-11-29 21:49 UTC  Handoffs: `eof` run 72
+
+One handoff file, applied by the coordinator (on Opus 5.5; coordination, no tracing), the last of the 2026-11-29 batch:
+`eof` run 72 (re-read `rl56`, piece `cap5`; waitingforvsync's claim, traced on Fable 5.2 in richtw1's session
+2026-11-25/26; stopped at the gate on 2026-11-26 and merged 3cf49cf on 2026-11-29 after the owner's exception for two
+Opus responses (this journal, 21:06 UTC); **claim released** with it). waitingforvsync has since claimed run 73 (the
+clock gate row's g5 and g6, line B; 12911d5): left as it is. Wiring and a plain diffusion only: no transistor, one
+uncertain item (a `?B`; no equation rests on it); no connection differs from before the run (`tools/sameconn.py
+076c631`). Full extraction on main (3cf49cf is in it and nothing traced has merged since): 2,528 nets, 4,931
+transistors, 0 errors, 0 warnings; 1,047 of 1,464 equations firm; 113 nets joined only through uncertain items, 1,193
+uncertain items (all as after group 5). Spot checks of the overlays: piece `cap5` in the clean and metal shots
+(`cache/scratch/refresh/hR-20261129-eof72-cap5.png`, `-cap5m.png`: the rectangle, the strip and the box between L3 and
+L4, the column north from the end pad (11852,18467)) and the contact (11288,17517) of the re-read line
+(`hR-20261129-eof72-rl56.png`): the drawn shapes lie on the features.
+
+What it establishes (marks as in the tracer's notes):
+
+- **The line named `rst_lat` is as drawn** (re-read `rl56`, R56's first item; review round 86): from the output
+  contact (13695,15325) of `bd1`'s inverter 2 through `bd1`'s four pads, `trunks`' 1x line (contacts (13303,17688),
+  (12850,17691), (11288,17517)) and `cdp4`'s pad row y 17643 to the port (10789,17700); every pad in three shots at
+  3-4x, every metal by the two-chip test, the poly hop on fourteen cuts. With `bd1` run 5's `rst_a_n` = NOR(`rst_a`,
+  `h_eq_r0_q_n`) the path to the gate poly of `bc2`'s rail column is read end to end, so **AMB-062's reading (b) is
+  what the trace gives on a wire read twice**: `eof_w17734` = NOT `rst_lat`, `ck_b` = NOR(`ck_clkn`, `ck_g4`,
+  `eof_w17734`), both firm: `ck_b` held low, outside reset, for the one character per line in which the latched R0
+  match is high (believed, as geometry; the sense in that character rests on `h_eq_r0`'s sense, gate g5 and line B).
+- **Piece `cap5`** (traced; the box's kind uncertain, the block's Ambiguity 229): the bus piece on the clock gate g5
+  runs 80 px east of g5's contact to an end pad (11852,18467) that `clock` did not draw; its poly runs north under two
+  bus metals into a buried-contact box between bus lines L3 (`ck_out`) and L4, and a plain diffusion rectangle
+  (x 11510-11726, y 18282-18402) hangs on it: capacitance on g5's input. No new load or driver of `eof_w17734`.
+- **A wrong join drawn and removed within the run**: the first commit (5ba538c, on the branch only) had a contact of L3
+  on that box, which made `ck_b` = NOR(`ck_clkn`, `ck_g4`, `ck_out`); round 86 refuted it (the green under L3 in the clean
+  shot is the box's bare floor, as under L4's edge over the box's south corners), round 87 checked the fix.
+- **Looked at, not drawn**: line B across g6 (35 px without metal and an olive strip between g6's gate contact and the
+  tie box of its load; the block's Ambiguity 230).
+
+Review: rounds 86 (full; one finding that changed a connection, the L3 contact) and 87 (fix check, no findings), fresh
+Fable 5.2 agents. `notes/operation.md`: the tracer's edits on the branch were taken back with the refuted contact
+(round 86); nothing of the run changes it, and its `ck_b` row's wording waits for the refresh (R59).
+
+Applied: master list rows `eof` (run 72; claim released; Next: what holds `ck_b` low with the wire excluded, the gate
+row (R62), piece `u17690`'s pad and corner, `h_eq_r0`'s sense; R56's other items; items (2)-(6) after run 71; item (1)'s
+gate row claimed as run 73), `clock` (continue) (g5's bus piece's east end, line B across g6, R62, a geometry remark on
+`trace/clock.txt`) and `trunks` (continue) (the 1x line re-read and as drawn; no contact of L3 on the box). **Re-read
+list**: **R62 new** (the clock block's gate row g1-g6 and the bus pieces above it, 11050-12450 x 18440-19060, from the
+stripped shots: read from the metal shot before the traps, g5's bus piece's east end missed, AMB-062 rests on g5 and
+line B; `eof` run 73 takes g5, g6, line B and line A's contact); R56's first item done (the line is right; left
+`lc2_w8450`'s path and the box y 16977-17015; the sentence "one wrong sense on the line ... explains both" now reads
+"the line is right"); R4 extended (that 1x line read at 3-4x, as drawn; the bus piece's east end); R59 extended (`eof`'s
+notes at the merge read Ambiguity 226 with the new reading; the rest of `eof`'s places stand). **Guide**: trap 26
+extended (green under a metal over a buried-contact box's edge is the box's floor, not a contact; the control is
+another metal over the same box). **Ambiguities**: **AMB-071 new** (line B across g6: one line or two; the block's
+Ambiguity 230, offered by the run as a possible entry and taken because AMB-062 now rests on it; working assumption one
+line, as drawn); AMB-062 updated (R56's first item done; reading (b) rests on a wire read twice and on `bd1` run 5's NOR;
+left: g5 and line B, `u17690`'s pad and corner, `h_eq_r0`'s sense); AMB-060 given a short update (R56's first item done;
+left: `lc2_w8450`'s path and the box), though the handoff called it unchanged. The block's Ambiguities 228 (settled) and
+229 stay local. Corrections section in the notes of `clock` (g5's bus piece runs east to the end pad; "neither contact
+is there" confirmed at x 11850; line B across g6, R62). Floor plan: `floorplan.d/eof.txt`'s new line (11505,18277:
+11885,18490, the east end of g5's bus piece) lies in the bus field of `floorplan.txt`, which other pieces still need;
+nothing trimmed. Ports (`tools/ports.py --prefix eof`): 108 meetings, 133 without a partner, as the handoff says; none of
+the run's.
+
+**Not applied, for the owner**: (1) `trace/clock.txt`'s `M 11600,18455:11877,18480`, drawn 7 px past the end pad's ring
+(geometry only; the handoff leaves it; written into the `clock` (continue) row). (2) `bd1` run 5's proposal for
+`ports.d/eof.txt` (`eof_w16432`'s direction `?` -> `in`): still not applied, `eof`'s file, now under run 73's claim. (3)
+`notes/blocks/eof.md`'s Ambiguity 230 does not yet cite AMB-071, nor its run 72 bullets R62: `eof`'s own notes, under an
+active claim; for run 73. (4) The model slip the handoff reports (five responses on Opus 5.5, 2026-11-25 22:43:57-22:44:18
+UTC, one a read-only measurement run again on Fable) is already recorded as the owner's exception (`tools/costs.py`'s
+`EXCUSED`, two responses; the 21:06 UTC entry): nothing further. No rename proposed (`eof_w16213` and `eof_w17734` wait
+for `h_eq_r0`'s sense and AMB-062). No tool proposals.
+
+`out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931 transistors,
+0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no
+former names in the documents.
+Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.

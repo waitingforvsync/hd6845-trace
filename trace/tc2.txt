@@ -683,7 +683,7 @@ C 8290,4850
 P 8290,4850 x8352 w=20
 
 # ===== Piece 14 (2026-11-18, run 4): the fourth pad of the nest west of the XOR cells, (6404,6107)
-# ===== (wiring only), named tc2_m6404 like its neighbours.
+# ===== (wiring only), named r8_b5_q like its neighbours.
 #   - the nest is a staircase of three metals (p6404n.png 3.7x, four shots): lc3_w9947's
 #     turns east at y 5971-5991; THIS one comes from the north along x 6352-6372 (west of the
 #     region; follow.py from (6406,6070) N: north to y 5654, west, north, end (6230,4870), not
@@ -704,7 +704,7 @@ M 6400,6026 x6406 y6112 w=22
 P 6387,6090:6423,6126
 C 6404,6107
 P 6405,6108 y6400 w=18
-N M 6406,6060 tc2_m6404
+N M 6406,6060 r8_b5_q
 
 # ===== Piece 15 (2026-11-18, run 4): the two wide supply metals of y 6100-6400.
 # VCC: fld's VCC rail (drawn there to y 6040, x 6800-6840) runs on south as one metal

@@ -419,6 +419,21 @@ Traps, all of them real:
    buried-contact box that the unit 300 px south has there and built a tie and an equation on it; its
    interior is ordinary poly (orange in both metal shots), the lower one's plain (review round 67; nothing
    had been drawn). Found 2026-11-21.
+   And **a tie box's sides say nothing by their weight about where a diffusion enters** (`tl4` runs 13-17,
+   2026-11-29; R61). In the open a tie or node box shows a ring (a line as heavy as an outline, a sliver of
+   4-6 px, a second line; 10-13 px in all) on its entry side and on its field-facing sides alike, and the
+   north band, where the poly arrives, is the heaviest; a side that faces field can be as light as an entry.
+   `tl4` run 13 first argued an entry from two weak lines, run 14 from the sliver; the reviewers found both
+   on sides that face field. What shows an entry: the entering diffusion's own edge on both flanks of the
+   box, with the ring's inner line in line with it or inside it (controls: the node boxes (4672-4702,
+   3100-3132) and (4663-4707, 3795-3831) in `tl4`), and the entering wire's own edge line fading beside the
+   box's centre rows. Where the tail is as narrow as the box there are no flanks: compare what lies between
+   the tail's last plain row and the centre's first with a tail's free end nearby (one line of 8 px, field
+   after it) and with a box that certainly lies on its diffusion. And before reading a tie in the open, look
+   for the same build under a thin metal, where chip 1's clean shot is protected: `tools/findcell.py` with
+   the load's rectangle, orientations `0,m0,180,m180`, in the metal shot and the clean shot, best hits first
+   (`| head`); `tl4` found firm copies in `tla`, `tl1` and `tl3` for most of its ties (trap 27 for how much
+   such a copy protects).
 
 25. **A port is drawn to the boundary only after the boundary itself has been looked at.** A
    line still there 50 px short of the edge may end on a pad. `dbus`'s `rd_b0` was drawn
@@ -441,6 +456,15 @@ Traps, all of them real:
    (6513,7889) is vivid red-orange there with no hole, while both metal shots show ring and bright centre and
    the chip-2 stripped shot a pitted box. On a widened pad with a ring, "no green hole" does not refute a
    contact: the chip-2 stripped shot is the second look (`eof`, 2026-11-19; AMB-041).
+   **Green under a metal in the clean shot is not a contact where the metal lies over the edge of a buried-contact
+   box.** The box's floor, where its poly does not cover it, is vivid green in the clean shot (102-127/153-186/97-114)
+   and pink in chip 2's stripped shot even under a bus line that keeps its width, and the line shows a dim lengthwise
+   bar there. The control must be the same kind of place (another metal over the same box's corner), not the centre
+   line of the neighbouring metal over the poly. Examples: the box (11833-11877, 18342-18386) under bus lines L3 and L4
+   (a contact of L3 drawn there for one commit and refuted by review); probably the tie box of the clock gate g6's load
+   under line B at (12034,18757) (AMB-071). The same green also lies under a metal over plain field where the clean
+   shot has interference colours ((13435,16700)). No earlier block is known to rest on this reading (`eof` run 72,
+   2026-11-25; review round 86; the block's Ambiguity 228).
 27. **A thin metal over a load-tie or node box cannot be shown continuous from these photos;
    record it so the tools see it.** Over each such box a thin metal is dark for 14-55 px in both
    metal shots and the clean shot is greenish under it. Do not leave the stretch undrawn (an
@@ -481,6 +505,10 @@ Traps, all of them real:
    138/138/70 in chip 2; e5's, under a metal leg: 148/139/71). What shows the metal over a box is its two
    edge lines running on across the box's rows and the clean shot's protected colour (`tl3` run 20,
    2026-11-29, from its review).
+   And **a copy under a thin metal protects only what lies within about 10 px of the metal** (`tl4` run 17,
+   2026-11-29): at `tl1`'s copy of `tl4`'s data-inverter tie, thin metal W (x 2689-2703) protects the tail
+   and its east edge but not the tongue's zone or the box, which read in chip 1's clean shot as they do in
+   the open. Say which columns of a copy are protected before leaning on it.
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far
@@ -529,11 +557,16 @@ Traps, all of them real:
    rail's margin) next to the salmon gate band looks like more of the gate at 4x: the blue channel
    separates them (pink: blue about equal to green; salmon: blue about 50 below green; `tools/px.py
    col` down the margin). Found 2026-11-28 (`tla` runs 2-4; R40, R42, R23).
+   And **inside a box in the open chip 1's clean shot is not simply inverted** (`tl4` run 16, review round
+   17, 2026-11-29): at a NOR's tie it keeps a heavy line down the tail's side on the box's rows where the
+   other three shots have plain diffusion, and has a bright strip where they have the ring's two weak lines;
+   `tl3`'s copy of the build in the open reads the same. Compare it with the same build in the open
+   elsewhere before reading anything from it there.
 29. **A wire is not finished where it goes under a rail or a thin metal.** A stripe of diffusion
    colour under a thin metal is a diffusion until both its ends are found (`tl3`: 170 px of tan
    beside a load strip was a diffusion wire that turned under the rail to another transistor; a
    column profile, `tools/px.py col`, shows its ends in one call). A poly stub drawn "not
-   followed" under a rail may end on a unit nobody has drawn (`tl2`: `rcs_cond_lat`'s poly, 70 px
+   followed" under a rail may end on a unit nobody has drawn (`tl2`: `rcs_cond_inv`'s poly, 70 px
    on, is the plate of a load with its own VCC contact under R2). Look for undrawn units with views
    at 2x or more with every package's trace outlined (four views cover a 2,400 px column); listing
    contact candidates on a rail with `tools/tla_contacts.py` does not work (the grey under R2 and R3
@@ -608,6 +641,15 @@ Traps, all of them real:
    from the line's own centre, not its far edge (`eof` run 50 began the two-chip test 14 px beyond the
    junction, on the far side of the arriving line, and missed the branch; caught by the review).
    Found 2026-11-21.
+   And **each shot has its own line at a pad's exit** (`tl4` run 18, 2026-11-29): chip 2's stripped shot the
+   ghost of the pad metal's edge, chip 1's clean shot the bar at the edge of the protected margin (about 10
+   px out), the metal shots the ring. A line at a pad's exit that lies at a different place in each shot,
+   with poly in the other shots at each place, is not a poly's end; measure the bar across the poly's whole
+   width. Likewise **a dark line between a load plate and a pad beside it can be the load strip's edge under
+   one poly**: a single line of 8 px with poly colour directly on both sides where no metal covers it, the
+   same as the strip's other edge line under the same plate; a gap between two polys is two edge lines with
+   plain ground between (16-28 px in `tl4`). `?P` items "hidden by a pad's outline" elsewhere may be of this
+   kind (both of `tl4`'s were, and are firm).
 33. **Two pads on one line of sight are not thereby on one poly, and a through line is not
    straight because it is straight further on.** `ur` joined two pads 210 px apart at the same y
    across open field (it would have joined two unrelated nets), and drew the left array's through
@@ -727,11 +769,17 @@ Traps, all of them real:
    metal (traps 26 and 27 warn against calling it a contact, not against leaving it out), and its
    outline can pass for a diffusion edge. `tla` run 12 swept its rails and reported nothing undrawn;
    the box with a poly tab on node N of `rcs_n4200`'s unit (3046-3084, 4191-4213), under the 34 px
-   metal `rcs_cond_lat`, had been missed by that sweep, by `tl2` and by five earlier runs, and was
+   metal `rcs_cond_inv`, had been missed by that sweep, by `tl2` and by five earlier runs, and was
    found by review round 16 of `tla` run 14 (2026-11-29) by comparing the unit with its copy 779 px
    north, whose box lies in the open. For each drawn box-with-tab of a cell, look at the same place
    in every other unit of that build, also under a metal (`tools/px.py row` through the box against
    the reference row; R39).
+   The ghost shows **beside** a thin metal too (`tl5` run 4, review round 4, 2026-11-29): chip 2's stripped
+   shot is red over green by 47-76 on plain ground in the 10-15 px just east of a thin metal's ghost
+   ((5054-5060, 3474) beside `tl5`'s W), so orange there is not evidence of poly; the two metal shots decide
+   (blue under about 62 on poly against 72-91 on ground). And that shot has a line along a thin metal's edge
+   that crosses whatever lies under it (field, a poly arm, a poly row): a line there is a poly's end only if
+   it is absent over field beside it (`tl4` run 17).
 
 **When a trap turns out to affect work already done**, add the affected blocks to the
 "Re-read list" in `notes/work-packages.md` in the same commit that records the finding.

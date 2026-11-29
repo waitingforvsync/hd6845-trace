@@ -236,9 +236,9 @@ equations print a different input name** (`tl3_e4243` for the wire `tl4` called 
   x 4236 (`rcs_mv`), a pad and two rows to `tl5` (`rcs_mv`).
 - Passing wires: `tc1_o3527` (the wire `tl5` called w5544) by a jumper to the row y 5718 west; `rst_ck`
   (`rst_ck`) straight across; `tl3_w4546` and `tl3_e4635` each from a row in the south to
-  `tl3`'s gate row in the north; `tl3_e5240`, a row-metal-row loop that enters and leaves west
+  `tl3`'s gate row in the north; `tl3_w5025`, a row-metal-row loop that enters and leaves west
   (`tl3`'s run 8, merged while this piece was in review, has its north row as the gate of an
-  inverter whose output is the south row of `tl3_e4635`: so **`tl3_e4635` = NOT `tl3_e5240`**,
+  inverter whose output is the south row of `tl3_e4635`: so **`tl3_e4635` = NOT `tl3_w5025`**,
   the join `tl3` left open as `tl3_e4635`, aliased here).
 - Seen, not drawn (it is in `tl3`'s strip): the row of `rst_ck` runs on west to `tl3`'s pad
   (4104,5633), which `tl3` has as `rst_ck`. If so, **`rst_ck` is `tl3`'s track A
@@ -729,8 +729,8 @@ The wires (names as the full extraction prints them):
 | `ck_out` (= the wire `tl5` called w5674 = `ck_out`) | the track x 4366: south of the pad (4364,4762) a pad (4366,5112) whose row y 5102-5121 runs west to (4250,5112) (`tl3`'s gate 2 of e5), and at the south end an L east onto the pad (4411,5676); row y 5665-5684 east to (4967,5674) |
 | `rcs_mv` | `tl3`'s poly in at (4250, 4733-4751), south at x 4276-4292 under the metal x 4279 (no contact), west again along y 4904-4925 out at (4250,4915) into `tl3`'s pad (4234,4918); `tl3`'s metal x 4236 back in along y 5764 to the pad (4410,5764); poly east along y 5752-5772 to a corner at x 4533-4555, north to y 5708, east as the row y 5708-5728 to (4967,5718) |
 | `bd1_n2` (the row y 3850; also `tl5`'s bus line x 5412) | from the inverter's gate metal x 4410 (corner (4412,3852)) south to the pad (4410,4332); row y 4320-4338 west under the track x 4366 to the pad (4279,4332); metal x 4279 south to the pad (4279,4571); an arm east y 4555-4580 onto a poly x 4319-4337 that runs south under the metal x 4321 (no contact) to y 4902; row y 4884-4902 east to the pad (4538,4895); metal x 4538 south, a jog east at y 5236-5250 to x 4583, south to y 5764 and east onto the pad (4626,5762); row y 5752-5772 east to (4967,5762): `tl5`'s line to the bus line x 5412 |
-| `tl3_e4635` | row y 4623-4642 from (4250,4633) to the pad (4279,4636); metal x 4279 south to the pad (4279,5200); row y 5189-5207 west to (4250,5198), which is the output row of `tl3`'s inverter at y 5180-5300 (`tl3_e4635` there, aliased in `trace/tl4.txt`): latch C's data is NOT `tl3_e5240` |
-| `tl3_e5240` | row y 5233-5251 from (4250,5242) ending over the top of the pad (4279,5265); metal x 4279 south to the pad (4279,5413); row y 5403-5422 west to (4250,5412). Enters and leaves west: the row y 5242 is the gate row of `tl3`'s inverter at y 5180-5300, so the signal arrives on the row y 5412 |
+| `tl3_e4635` | row y 4623-4642 from (4250,4633) to the pad (4279,4636); metal x 4279 south to the pad (4279,5200); row y 5189-5207 west to (4250,5198), which is the output row of `tl3`'s inverter at y 5180-5300 (`tl3_e4635` there, aliased in `trace/tl4.txt`): latch C's data is NOT `tl3_w5025` |
+| `tl3_w5025` | row y 5233-5251 from (4250,5242) ending over the top of the pad (4279,5265); metal x 4279 south to the pad (4279,5413); row y 5403-5422 west to (4250,5412). Enters and leaves west: the row y 5242 is the gate row of `tl3`'s inverter at y 5180-5300, so the signal arrives on the row y 5412 |
 | `tl3_e4243` (= the wire `tl4` called w3070) | the track x 4318 from the second latch's data pad (4320,3372) south without a contact to a corner (4318,4247) and west to (4250,4246): `tl3`'s e3 output |
 
 Three metals lie one after another on the track x 4279 (y 4320-4585, 4622-5214, 5251-5427)
@@ -1734,7 +1734,7 @@ The wires drawn to the strip's edges (the same list is `ports.d/tl4.txt`; `tools
 | `rcs_mv` | poly | (4250, 4904-4925) | out | into `tl3`'s pad (4234,4918) |
 | `rcs_mv` | metal | (4250, 5754-5774) | in | `tl3`'s metal x 4236 along y 5764 |
 | `ck_out` | poly | (4250, 5102-5121) | ? | the row of the pad (4366,5112): `ck_out` |
-| `tl3_e5240` | poly | (4250, 5233-5251) and (4250, 5403-5422) | ? | both ends of the loop on the track x 4279: the north one is `tl3`'s inverter's gate row, the south one goes on west |
+| `tl3_w5025` | poly | (4250, 5233-5251) and (4250, 5403-5422) | ? | both ends of the loop on the track x 4279: the north one is `tl3`'s inverter's gate row, the south one goes on west |
 | `c4l_l3` | poly | (4250, 5447-5467) | out | the strong inverter's row, on west, not followed |
 | `rst_ck` | poly | (4250, 5621-5641) | ? | the row y 5631, on west to `tl3`'s pad (4104,5633) |
 | `tc1_o3527` | poly | (4250, 5708-5727) | ? | the row of the pad (4497,5720), on west, not followed |
@@ -1839,7 +1839,7 @@ The tracks, as far as each is drawn:
    there); the band from the node `tl4_w3390` east across RA's edge line (x 4790-4797) to the
    load. A small ring at (4868,3435) on the metal of `tl4_w3390` lies over the load's channel and
    has no hole in the clean shot: not drawn as a contact.
-8. **The row y 5233-5251 onto the pad (4279,5265)** (`tl3_e5240`): the row ends over the pad's
+8. **The row y 5233-5251 onto the pad (4279,5265)** (`tl3_w5025`): the row ends over the pad's
    top edge instead of entering it from the side. No field between them in the clean shot;
    one dark line in the chip-2 stripped shot, taken as the pad's outline (above). Drawn joined,
    without `?`. If it were not, the pad would have a metal and no poly leaving it.
@@ -2257,13 +2257,13 @@ After the fixes: `tools/t.sh tl4 sameconn.py 90ec4f2` ends `connections identica
 
 After the round, on merging main (2026-11-18 12:46): `tl3`'s run 8 had meanwhile drawn two rows
 up to x 4250 that are the west ends of two wires of this piece, the row y 5231-5250
-(`tl3_e5240`, the gate of its inverter at y 5180-5300) and the row y 5190-5205 (`tl3_e4635`,
+(`tl3_w5025`, the gate of its inverter at y 5180-5300) and the row y 5190-5205 (`tl3_e4635`,
 that inverter's output, which `tl3`'s notes take to this strip's pad (4278,5198) and metal
 x 4279 as an open join). No geometry of this piece changed: the wire named `tl4_w5243` in the
-reviewed commit is now labelled `tl3_e5240`, and an alias was added (now gone: the open join was renamed in the refresh of 2026-11-19); both
+reviewed commit is now labelled `tl3_w5025`, and an alias was added (now gone: the open join was renamed in the refresh of 2026-11-19); both
 rows were in the round's claims 9 and 10 and were found to run to x 4250 as drawn.
 `tools/sameconn.py origin/main` lists, beyond the joins of this piece, only `tl3_e4635` +
-`tl3_e4635` on one net (`tl3_e4635` = NOT `tl3_e5240`).
+`tl3_e4635` on one net (`tl3_e4635` = NOT `tl3_w5025`).
 
 Round 8: no findings that change a connection.
 
@@ -2809,8 +2809,8 @@ Round 20: no findings.
 - Where this file has `rst_ck` as a "row from the west across the bus field": it is the row of
   `tl3`'s track A pad (4146,4510), net `rst_ck` (the east column's distributed line:
   latch C's enable, an input of e3 and e5).
-- Ports: the rows at x 4250 (y 5412 `tl3_e5240`, 5457 `c4l_l3`, 5500 `tl3_w4546`, 5631 `rst_ck`) are
-  drawn on in `tl3`; `tl3_e5240` is `tl3_w5025` (latch B's inverted output) and `tl3_w4546` is
+- Ports: the rows at x 4250 (y 5412 `tl3_w5025`, 5457 `c4l_l3`, 5500 `tl3_w4546`, 5631 `rst_ck`) are
+  drawn on in `tl3`; the wire `tl3` called e5240 is `tl3_w5025` (latch B's inverted output) and `tl3_w4546` is
   `tl3_w4546` (`tl3`'s NOR 3); aliases in `trace/tl3.txt`.
 - AMB-034 records Ambiguities 4-7 and 10 of this file.
 
@@ -2837,3 +2837,11 @@ Round 20: no findings.
 ## Corrections (coordinator, from the handoffs of `bd1` run 5, 2026-11-28)
 
 - The correction of 2026-11-19 above ("the signal on track A / line X / the first through line ... **is the reset**"; `rst_ck`, `rst_rc` and `rst_lat` "high while the RES and LPSTB pins are both low, and only then"; "a strobe once per scan line" withdrawn) is itself corrected (`bd1` run 5, piece `eol`; `notes/blocks/bd1.md`, "Run 5"): of the three only the first through line is `rst_a`, the reset. Line X is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (marked: a load's tie), `h_eq_r0_q` being R0's match latched while `ck_out` is high, and track A is `rst_ck` = NOT `rst_a_n`. So `rst_ck`, `rst_rc` and `rst_lat` are `rst_a` OR NOT `h_eq_r0_q`: high during reset and at every character but the one in which the latched R0 match is high, once per scan line, when they are low (taking `h_eq_r0` as high on a match; the comparator was not re-read). The strobe once per scan line is reinstated, inverted, with the reset folded in; a latch "open only during reset" on these lines is open all line long except in that character. What was concluded from the old reading is Re-read item R59.
+
+## Corrections (coordinator, from the handoff of `tl5` run 5, 2026-11-29)
+
+- Logic, "The NOR's tie and the strong inverter's tie" (run 16), and Not done (runs 16-19): "A third copy [of `si`]
+  ... lies in `tl5`'s strip at about (5050,3072) and was not looked at". It is `tl5`'s top inverter's tie, read at
+  its own place and drawn firm by `tl5` run 5 (Matt Godbolt; `B 5033,3054:5054,3077`, `notes/blocks/tl5.md`, "Run
+  5", piece `ti`), with `tla`'s tie of `rcs_u3288_n`'s load, its mirror image at the same y, as the control. So
+  `tl5_w2722` = NOT `tl4_w3113` is firm.

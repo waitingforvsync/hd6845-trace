@@ -158,5 +158,5 @@ N P 4900,6281 c4l3
 
 # The join to tla (drawn there after this route was): amr_eq_r3's metal x 2240 and its poly
 # east along y 3463 are tla's `amr_eq_r3`, a data input of the west column's selector
-# tla_w3417 = NOT(rcs_thin_e.tla_w3376 + tla_w3505.amr_eq_r3). The two blocks' geometry meets
+# tla_w3417 = NOT(rcs_thin_e.c4l3_co + tla_w3505.amr_eq_r3). The two blocks' geometry meets
 # on the metal x 2240; the alias says which name the net keeps.
