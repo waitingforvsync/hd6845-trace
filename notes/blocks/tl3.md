@@ -1472,7 +1472,15 @@ identical. Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
    and chip 1's three shots a saddle; the same shot shows the 4 px half-depth bar at the cell's
    other copies (latch A, latch B, `tl1`'s master under thin metal W). Not explained. What would
    settle it: nothing more in these photos; a field strip of under about 5 px there cannot be
-   excluded from that one shot.
+   excluded from that one shot. **Narrowed by review round 17** (checked by the tracer,
+   `r15_raw.py acid r 3956 3976 2 4686 4704 1`): the extra dark follows the thin metal's former
+   footprint, not the layout. In that shot the bar's north edge at half depth is at y 4690-4691
+   under the footprint (x 3956-3966) and at y ~4695.5 in the open part of the same centre
+   (x 3970-3974: red 79, 76, 74, 69, 66, 64, 57, 47, 40, 31, 27 on y 4688-4699, then 39, 55, 70),
+   where the bar is one line of 6 px, as chip 2's metal shot has it at every x; a strip of field
+   would cross the whole centre. The reviewer also found the 2-6 px bar under this same thin
+   metal at the ties of `tl3_enor`'s two copies ((3958,4290), (3958,5113)), so the thin metal
+   alone does not make the wide bar.
 8. The stub on the upper node's box (4083-4126, 4711-4731) was read as a stub from one 3x view
    in three shots (`lc_bf1.png`: rounded end at x ~4125, field east of it to track A).
 
@@ -2219,6 +2227,56 @@ edge (bounded by edge lines, separate from the cap, not classed); no control exi
 box less than 8 px away.
 
 Round 16: no findings.
+
+### Run 15 (latch C's two ties: pieces `cu`, `cl`)
+
+**Round 17, full review** (2026-11-29 08:17 +0000; a fresh Claude Fable 5.2 agent, 43 tool uses, 7 images in
+`cache/scratch/tl3/review-17/`: `cu_q1.png`, `cl_q1.png`, `au_q1.png`, `al_q1.png` four shots, `cu_ov.png`,
+`cl_ov.png` overlays at 8x, `cu_ctx.png`; commit reviewed 5976f823). Two pieces: `cu`, x 3930-4000, y 4650-4720, and
+`cl`, x 3934-4004, y 4760-4830. Told to suspect: at `cu`, whether the box's centre is joined to the node's strip south
+of it or field lies between, all shots compared (chip 1's other stripped shot and chip 2's stripped shot named), with
+controls of its own choosing; whether the bar's poly enters the box and the centre is a buried-contact centre; at
+`cl`, whether the centre is joined to the node's column under the thin metal, what the bright column x 3956-3962
+and the faint line x 3952-3954 are, whether the line x 3963-3967 is one edge or two; whether anything leaves east
+under the rail or from the tab's corner, whether the south side is closed; at both, what the `B` rectangles cover
+and whether the mirrored geometry sits on this copy's features; traps 2, 26, 27, 28. It was not told the tracer's
+reading of chip 2's stripped shot. Budget given: about 20 images (two boxes of 25 px), not the template's 40.
+
+What it checked (numbers from `px.py` and 2 px grids of all five shots; latch C against latch A, latch B and `tl1`'s
+master, mirrored; views and overlays at 8x): `cu`'s entry band y 4672-4681 has the width and depth of the three
+controls; its centre is plain, not open-poly colour, in both metal shots; south of it line, window band, dip and
+strip, the line one of 6 px in chip 2's metal shot (0.37-0.44 of the centre; latches A and B 0.42-0.43) and a saddle
+in the clean shot and `acid1` (0.64-0.77) with no pink; east the clean shot pink at x 3996-3999, y 4674-4692.
+`cl`'s line x 3963-3967 in the clean shot is 121-124 over 5 px between 170 and 191 and brown, not pink, against its
+own calibration under the same metal (field 186/117/120, diffusion 195/173/135, a closed box side 74-91 over 8 px):
+one edge; the floor x 3956-3962 tan, the faint line a dip of 0.78; the two shots with fringes merge the line with the
+metal's edge line and add nothing; the centre x 3969-3979, y 4799-4809 in the open in both metal shots; east pink at
+x 3996-3999 for all of y 4776-4830, the VSS box from x 4004. Both `B` rectangles cover only the tab-over-diffusion
+overlap, within 2-3 px of the outlines; this copy's features within 2-4 px of the mirror. Both equations FIRM;
+`sameconn.py d5971f5c` identical.
+
+Findings: none. Two remarks, neither a change to the trace:
+
+1. `cu`, chip 2's stripped shot: it confirmed the dark bar (red 31-42 over 12 px at x 3956-3966, y 4691-4702, against
+   2-6 px at 62-95 at five controls in the same shot: latch A, latch B, `tl1`'s master under W, and the ties of
+   `tl3_enor`'s two copies under this same thin metal) and narrowed it: the bar's north edge is at y 4690-4691 under
+   the thin metal's footprint and at y ~4695.5 in the open part of the same centre and in chip 2's metal shot at
+   every x, so the extra 5 px follows the footprint, not the layout. Checked by the tracer (`r15_raw.py acid r 3956
+   3976 2 4686 4704 1`: half depth at y 4690.5 down x 3958-3964, at y 4695.5 down x 3970-3974, lower edge y 4701-4702
+   at both) and written into Ambiguity 7. Notes only.
+2. `cl`, the south band: orange-dark y 4811-4821 from x 3972 to x 3990 in chip 2's metal shot, where the corner is
+   drawn x 3976-3986; it joins nothing either way. Checked by the tracer (`px.py row 4815 3970 3994 2 metal,metal1
+   --r 1`, green over red): orange at x 3972-3980 in both chips (0.44-0.68); x 3982-3986 plainer in chip 2 (0.78-0.83)
+   and x 3984-3988 plain in chip 1 (0.89-0.93); x 3988-3992 orange-dark again in chip 2 (0.61-0.78), which is the
+   rail's edge line there (chip 1 0.64 only at x 3992). Not confirmed as poly to x 3990: the corner stays as drawn,
+   a stub over field between the two chips' readings. Geometry of a stub; no connection.
+
+Could not check, by its own account: poly through either entry band (dark at every tie); `cl`'s centre colour in
+the stripped shots; whether the plain area x 3972-3990, y 4822-4844 is field or part of the node (the same net
+either way; the trace has `D 3943,4825:3976,4872` and `D 3957,4844:4009,4872` there); the `?M` pass-overs (not in
+scope).
+
+Round 17: no findings.
 
 ## Not done
 
