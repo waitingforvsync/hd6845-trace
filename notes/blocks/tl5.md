@@ -234,7 +234,7 @@ Read on `u1_a.png` (clean), `u1_c2.png` (chip-2 stripped), `u1_m.png` (chip-2 me
 | the load's width | **read in run 5: the diffusion is as tall as the plate's lower part on the drain side too (a strip x 5001-5013, y 3074-3136, east of the plate), so the channel is y 3072-3136, W/L about 64/35; drawn firm** ("Run 5", piece `ti`). The first round's text: uncertain: one edge line crosses the plate, at y 3066-3074, none lower (`col 4981 3034 3152 4`, and the three views); east of the plate the strip's bottom edge runs into the plate's east edge and down it (`u1_m.png`). Read as the diffusion filling the plate from y 3072 to y 3138: W/L about 66/35. The strip is drawn firm, the widening `?D` | |
 | tie (firm since run 5: "Run 5", piece `ti`; the first round's text follows) | a bar from the plate's top east along y 3041-3053 (salmon y 3043-3049 at x 5042), and under W a small box with a heavy outline (5033-5052, 3056-3076) between the bar and the strip. Taken as the tie of the plate to the node; neither the bar's join to the plate nor the box is resolved: four `?` items | `col 5042`; `u1_a.png`, `u1_c2.png` |
 
-Extracted: pull-down W/L 122/19 (gate `tl4_w3113`, node to VSS), load 69/33 (run 5; the first round had 70/33
+Extracted: pull-down W/L 122/19 (gate `tl4_w3113`, node to VSS), load 72/31 (run 5; the first round had 70/33
 with the widening uncertain, 18/35 without it). It is the strong version of the rail gate: the node drives T3,
 3,400 px of metal.
 
@@ -776,6 +776,64 @@ After the fixes (commit before them 3ade426):
 
 Round 4: no findings that change a connection.
 
+### Run 5: the NOR's tie and the top inverter's tie and load width (pieces `nt`, `ti`)
+
+Round 5 (full review of the batch `nt` + `ti`, 2026-11-29 12:20 -0600, one fresh agent on Claude Fable 5.2, at
+commit 3efb165; images in `cache/scratch/tl5/review-5/`, nine). It covered what run 5 changed at the two places
+(x 4990-5080, y 3225-3325 and x 4955-5070, y 3030-3145). Told to suspect, at `nt`: whether the tail's diffusion
+enters the box or ends at a line north of its centre (W dark over the two lines in both metal shots); whether the
+tab is one poly from the plate to the box (the 10 px between plate and W dark in both chip-2 shots) and reaches
+it; whether the box is a contact of W or belongs to another poly; whether the pocket north of the tab is field;
+whether a poly leaves the box east or south; the tail's and the wide part's edges. At `ti`: whether the strip
+east of the plate below y 3096 is diffusion (an earlier reading called it field), whether a line crosses it or the
+plate, whether the plate covers the diffusion's whole height at its south end; whether the bar is one poly with
+the plate and lies on no diffusion; the entry of the strip from the south and of the bar from the north; a
+contact of W; anything going on east; the box's west side. At both: a reading from numbers under a thin metal
+that had mistaken a feature, and anything left out.
+
+What it checked (views at 5-8.5x, `tools/tl5_mat.py` in four shots, `tools/px.py`, `tools/textmap.py`, the
+extraction): `sameconn.py 7ef1f8b` identical, both equations as claimed with loads 23/53 and 69/33. `nt`: the tab's
+rows y 3296-3302 orange in chip 1's metal shot from the plate to x 5040 and salmon in the clean shot to x 5032,
+the pocket's rows not; the tab's top edge one dark line y 3291-3294 from x 5022 to x 5050 in the stripped shot,
+across the tail; the two lines on the tail light in the clean shot (163, 138 against 51-63 for the bottom band),
+the second dark in the stripped shot (58-63); the pocket field, cut off from the wide part by an edge line at
+y 3266-3270; nothing leaves (x 5066 uniform in both metal shots over y 3264-3324, pink field under W from
+y 3320). `ti`: no line across the strip at x 5006 in three shots and none across the plate (down x 4978 and
+x 4990); the dark line across the node's strip at x 5016-5022 is in both stripped shots only, both metal shots
+plain there (not a break); the bar one poly with the plate (row y 3049, down x 4978), salmon under W to about
+x 5051, field below it; one line y 3074-3078 between strip and centre, two to three times lighter than the
+strip's top edge on either flank, in all four shots; nothing leaves (x 5066 uniform over y 3034-3066, row y 3034
+plain); the line at x 5026-5028 in the metal shots is W's own edge line, on every row. Both boxes: no contact of
+W (`textmap.py` against W's pad (5038,2685): no green hole, no pad, W not widened). Could not check, by its own
+account: poly through `ti`'s top band and through `nt`'s west line (not seen in any shot: both ties rest on the
+box and what adjoins it); the three copies it compared (`tl1`'s master, `tl3_enor`, `tla`'s) lie under a thin
+metal too and are no clearer.
+
+The reviewer reported **no findings that change a connection**, one geometry-only finding and three remarks.
+Each checked by the tracer:
+
+1. **The top inverter's plate runs on south to y ~3150** (geometry only); the trace had `P 4964,3042:4999,3140`.
+   **Confirmed** (`px.py col 4980 3126 3160 2 all`: the diffusion's bottom edge line y 3136-3142, then a band
+   y 3144-3148 of the plate's colour, chip 2 112-147/91-115/48-60 and stripped 111-132/88-110/52-62, then the
+   plate's end line y 3150-3154 and plain ground from y 3158; `px.py row 3146 4952 5012 4 all`: the band spans
+   x 4964-4992 between the plate's two edge lines, with plain ground of blue 79-94 east of x 5004). So the plate
+   overhangs the diffusion and nothing passes round its end. Fixed: `P 4964,3042:4999,3150`. The extraction's
+   figure for the load is now 72/31 (it was 69/33; drawn about 64 wide under a plate 35 long).
+2. Remark: "in chip 2 stripped the second line [at `nt`] is dark (58-63), which the notes do not say". The notes
+   say it under "How it was read" (49-62 on the row y 3293) and as Ambiguity 14 of run 5. Nothing to change.
+3. Remark, outside the batch: W is drawn as plain metal over these boxes, dark for 20 px (`ti`) and twice 16 px
+   (`nt`): R41, the next piece (Not done of run 5).
+4. Remark, outside the batch: under W the node's strip's lower half at the top inverter (y 3087-3095) is neutral
+   (150/150/104) in both stripped shots, as at `tla`'s copy; no pad there and W keeps its width: read by the
+   reviewer as a diffusion band under a thin metal (trap 36), not a contact. Recorded as Ambiguity 16 of run 5.
+
+After the fix (commit before it 3efb165):
+
+    tools/t.sh tl5 sameconn.py 3efb165              ->  connections identical
+    .venv/bin/python tools/sameconn.py 3efb165      ->  connections identical
+
+Round 5: no findings that change a connection.
+
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
 From `tl6`: latch c's outputs reach `ras_o0_alt2` (through its inverter) and `tcw_c`.
@@ -1114,7 +1172,7 @@ file).
   strip: `B 5033,3054:5054,3077`. So **`tl5_w2722` = NOT `tl4_w3113` is firm** (`tools/unsure.py --equations`: it
   was DEPENDS with no reading without the uncertain items). Whole trace: 1,047 of 1,464 equations firm (was
   1,046); 1,193 uncertain items (was 1,198).
-- **Traced, firm: that load is the full height of the plate's lower part**, W/L about 64/35 (extracted 69/33): the
+- **Traced, firm: that load is the full height of the plate's lower part**, W/L about 64/35 (extracted 72/31 with the plate drawn to its south end, review round 5): the
   diffusion is as tall east of the plate as under it. A strong load, as the first round believed.
 - **The NOR's tie stands as drawn**: read at its own place, it is a box on the foot of a tail of the node, with
   the plate's tab coming onto it from the west. `tl5_w3245` = NOR(`tl5_w3550`, `tl5_w4160`) was firm and stays so,
@@ -1224,7 +1282,8 @@ shot; a fourth is the clean shot.
   bar's poly reads blue 52-69 and green 63-74). Its bottom edge is y 3136-3142, with the plate's. At y 3085 the
   diffusion is wide to the east (the node's strip going on to RC); below y 3096 it is this strip only. The west
   side is `tl4`'s VCC box (4905-4965, 3068-3148), tan under RB at y 3115. One edge line crosses the plate
-  (y 3067-3073 down x 4981), none lower. So the channel is the plate's width over y 3072-3136.
+  (y 3067-3073 down x 4981), none lower. So the channel is the plate's width over y 3072-3136. The plate runs
+  on 10 px south of the diffusion's bottom edge, to y ~3150 (review round 5).
   The first round read "field below y 3090" at x 5010: that column is on the strip's east flank, where red minus
   green falls to zero in the stripped shot (a narrow feature is classed on its centre line: trap 28).
 - Drawn: `D 4960,3072:5014,3136` (was the uncertain `4960,3072:5001,3138`), the bar `P 4995,3041:5056,3053` and its
@@ -1251,6 +1310,10 @@ plate onto its node. Without a tie the plate would hang, and nothing else is in 
 15. At `ti` the box's west line is at x 5032-5036 in the clean shot and a line at x 5026-5028 with a shelf at
     x 5030-5036 (y 3066-3074: 85-139 / 78-121 / 70-107) in the three other shots: W's west edge lies there. Field
     lies west of either. The frame is drawn from x 5033.
+
+16. Under W the lower half of the top inverter's node strip (y 3087-3095) is neutral in both stripped shots
+    (150/150/104; review round 5), where its upper half is tan; `tla`'s copy the same. Read as the strip seen
+    under a thin metal (trap 36): no pad, no hole, W 14 px wide there. For R41's pass over W.
 
 ### Not done (run 5)
 

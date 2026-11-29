@@ -490,7 +490,7 @@ C 5580,3113
 # plate's width over y 3072-3136: a strong load, about 64/35.
 D 4960,3077:5075,3095
 D 4960,3072:5014,3136
-P 4964,3042:4999,3140
+P 4964,3042:4999,3150                 # the plate overhangs the diffusion's bottom edge (the line y 3136-3142) by a band y 3144-3148 of its own colour, ends y ~3150 (review round 5; was drawn to y 3140)
 # Tie, read at its own place in run 5 (piece ti; four uncertain items until then): the mirror image
 # of tla's top unit's tie (B 2685,3052:2710,3076 there) and tl4's strong inverter's turned by 180
 # degrees. The plate's top runs east as a bar (one orange poly with the plate along y 3050 in three
