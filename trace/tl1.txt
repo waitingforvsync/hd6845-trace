@@ -146,13 +146,15 @@ M 2500,4882 y5232
 # of the inverter's tie above and of tla's inverter tie; between it and the tail's tongue a bar x 2730-2735.
 # Band / 10 px of dark / centre is the row pattern of the inverter's tie. Not seen: poly through that dark top
 # band (as at every buried contact). Nothing else leaves the box: field east (x 2760-2774) and south of it.
-D 2660,4880:2712,4908                 # the node's strip from under R1, under thin metal W
+D 2660,4866:2678,4922                 # the node between the two gate rows runs on east of R1 at full height through the gap to about x 2678 (review round 10: no edge line at y 4880 or y 4908 at x 2673 in either metal shot, plain from the one row's edge line to the other's); it necks down to the strip before thin W
+D 2660,4880:2712,4908                 # the node's strip, under thin metal W
 D 2706,4847:2785,4913                 # the load's diffusion, full height, from W's east edge under the plate to the VCC box
 D 2780,4845:2832,4916
 C 2800,4882
 P 2732,4829:2772,4932                 # the plate, running on over both edges of the diffusion (cap y 4829-4842, lower band y 4917-4932)
 D 2706,4908:2722,4956                 # the tail south, east of thin W
 D 2716,4943:2740,4955                 # its tongue east into the box
+P 2728,4917:2736,4932                 # the lower band's west end lies 4 px west of the plate's edge (outline minimum at x 2726 on the rows y 4921-4929, at x 2732 beside the channel; review round 10); 6 px of dark between it and the tail
 P 2734,4926:2754,4956                 # the plate's poly down into the box
 B 2720,4937:2758,4958
 

@@ -1144,14 +1144,20 @@ its east edge line x 2704-2711 in both metal shots) and R2 (from x 2778): the pl
   line across at y 4880 or y 4908, where the strip drawn until now would have had its edges.
 - **The node's strip under W opens into it on its own rows.** `px.py row Y 2692 2720 2 acid1b` for Y = 4888, 4894, 4900,
   4906: flat tan from x 2692 to x 2710 (189-199/154-183/130-141) with no dip, where the rows y 4866, 4874, 4920, 4934
-  dip to 87-124 at x 2704-2708 (the diffusion's west outline) and are pink under W (field). In the two chip-2 shots
-  W's edge line and the boundary of its ghost lie on this join and show nothing either way.
+  dip to 87-124 at x 2704-2708 (the diffusion's west outline) and are pink under W (field). The other three shots
+  say the same, less plainly (review round 10): W's own edge line lies on the join, and it is as shallow on the
+  strip's rows as where W crosses field, and deep on the rows above and below, where the diffusion's outline lies
+  under it (`px.py row` in chip 2's metal shot: minimum 73 at x 2707 on the row y 4895, 30-38 on the rows y 4865 and
+  y 4925; the reviewer: 62-78 against 22-57 in both metal shots and chip 2's stripped shot).
 - **The tail: the diffusion's west part runs on south, x 2706-2722, to y 4955, east of thin W.** `px.py col 2717`: no
   line across it at y 4912 in any shot (chip 2 163, 158; chip 1 146, 141; chip 2's stripped shot 123, 123;
   `px.py col 2712 4836 4972 4 acid1b`: 181, 184), bottom line y 4956-4960. It is not poly (chip 2 red minus green
-  13-46 with blue 63-89, the plate 46-56 with blue 50-64) and not field (chip 2's stripped shot red minus green
-  24-47 all down it, 3-19 on the field south of it; under W's margin the clean shot is cream, 177-194/145-160/
-  101-122, where the field south of the box reads 112/135/105 at the same x). Under W beside it the clean shot is
+  13-46 with blue 63-89, the plate 46-56 with blue 50-64) and not field: its west outline under W's edge line goes on down the rows y 4910-4958 as beside the
+  diffusion above (the dip of the previous point), it has a bottom line of its own (y 4956-4959, 41-57), and under
+  W's margin the clean shot is cream (177-194/145-160/101-122) where the field south of the box reads 112/135/105
+  at the same x. (Chip 2's stripped shot does not separate it from field by colour: red minus green 24-47 down the
+  tail and 3-19 on the field south of it, but 21-23 on the field north of the diffusion at (2716,4836): review
+  round 10.) Under W beside it the clean shot is
   pink: the tail is not under W (the uncertain tail drawn until now, x 2702-2728, was half under it). The NOR's two
   gate rows end at x 2697 under W; no row crosses the tail (the clean shot at x 2712 has no line between y 4908 and
   y 4952).
@@ -1168,7 +1174,8 @@ its east edge line x 2704-2711 in both metal shots) and R2 (from x 2778): the pl
   to 53 (row 4926, x 2726) and to 24 (row 4938). In chip 2's stripped shot there is no dip at all (100, 114, 114, 118,
   132, 139 from x 2716 to x 2726). The clean shot is dark at x 2718-2726 on the rows y 4926 and y 4946 alike (in the
   open beside a thin metal: trap 28) and decides nothing; chip 1's metal shot is black over the tail's lower end
-  (x 2706-2720, y 4936-4960: dirt, its stripped shot has the tail there).
+  (x 2706-2720, y 4936-4960), and so is that die's first stripped shot (`acid1`: 29-45 at x 2712-2718, review
+  round 10); its clean stripped shot has the tail there.
 - **Nothing else leaves the box.** East of it a plain column x 2760-2774, y 4934-4962 with field colour in all four
   shots (164/138/89, 139/114/80, 151/137/98, 128/119/72 at (2765,4948)), open to the field south; the lower ring is
   no row passing (dim only from x 2720 to x 2758; `r9_map.py` rows y 4962-4966); field from y 4970.
@@ -1176,9 +1183,19 @@ its east edge line x 2704-2711 in both metal shots) and R2 (from x 2778): the pl
   silicon with an inner edge): either way the box joins the plate's poly to the tail. Not seen, as at every tie:
   poly through the box's dark top band.
 
-Drawn firm (no cell here, so the items replace the uncertain ones): the strip to x 2712, the diffusion (2706-2785,
-4847-4913), the plate (2732-2772, 4829-4932), the tail, its tongue, the poly down into the box, the box
-(2720-2758, 4937-4958). `tools/sameconn.py f304e0e0`, package and full: connections identical.
+- **The lower band's west end is 4 px west of the plate's edge** (review round 10): `px.py row 4921|4925|4929 2716
+  2742 2 metal,metal1`: the outline's minimum is at x 2726 (47-53) and the orange begins at x 2736-2738, where beside
+  the channel the minimum is at x 2731-2734. The tail's plain ground ends at x 2720-2722: 6-8 px of dark lie between
+  tail and band, one merged outline, and the band does not lie on the tail.
+- **West of W, in the gap between R1 and W, the node is as tall as between the gate rows** (review round 10; outside
+  the piece, the same net): `px.py col 2673 4836 4954 3`: plain from y 4875 to y 4914 between the edge lines of the two
+  gate rows (minima y 4869 and y 4920), with no line at y 4880 or y 4908; at x 2680 it has necked down (plain y 4881-4908).
+  Drawn to x 2678. The 28 px strip is what goes under W.
+
+Drawn firm (no cell here, so the items replace the uncertain ones): the node in the gap, the strip to x 2712, the
+diffusion (2706-2785, 4847-4913), the plate (2732-2772, 4829-4932) with the band's west end from x 2728, the tail,
+its tongue, the poly down into the box, the box (2720-2758, 4937-4958). `tools/sameconn.py f304e0e0`, package and
+full: connections identical.
 
 ## Ports
 
@@ -1335,15 +1352,20 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   line (chip 2 69-95, where the saddle between tail and west cell is 103 and the box's outlines 24-67), 6 px wide.
   If it were field between two separate things, the tail would end in the west cell on nothing and the box would
   tie the plate to nothing; a gap of 6 px is also under what separates any two features here.
-- **Run 10: the join of the node's strip to the load's diffusion at W's east edge (x 2704-2711) is seen in the
-  clean shot only** (no dip on the strip's rows); in both metal shots W's edge line lies on it and in chip 2's
-  stripped shot the boundary of W's ghost. If it were cut, the load would have no node side at all.
-- **Run 10: the tail is read as diffusion by exclusion** (not poly in chip 2's metal shot, not field in chip 2's
-  stripped shot and under W's margin in the clean shot) and by its being one plain area with the diffusion west of
+- **Run 10: the join of the node's strip to the load's diffusion at W's east edge (x 2704-2711) is plain in the
+  clean shot only** (no dip on the strip's rows); in the other three shots W's edge line lies on it, shallower
+  there than on the rows above and below (Logic). If it were cut, the load would have no node side at all.
+- **Run 10: the tail is read as diffusion by exclusion** (not poly in chip 2's metal shot; not field by its
+  outlines and by the clean shot under W's margin) and by its being one plain area with the diffusion west of
   the plate. In the open the clean shot shows it dark grey to grey-green, not the green of a large diffusion
   (a narrow one in the open: trap 4).
-- **Run 10: chip 1's metal shot is black at (2706-2720, 4936-4960)**, over the tail's lower end. Taken as dirt on
-  that die's metal shot: its stripped shot shows the tail there.
+- **Run 10: chip 1's metal shot is black at (2706-2720, 4936-4960)**, over the tail's lower end, and its first
+  stripped shot is dark there too; its clean stripped shot and both shots of chip 2 show the tail. Taken as
+  something on that die that the last cleaning removed.
+- **Run 10: field between the two gate rows' ends (x 2697) and the diffusion's west edge (x 2706) is not seen as
+  field**: the rows' rounded ends and the diffusion's outline are one dark stretch x 2698-2706 under W (clean shot
+  only; review round 10 could not check it either). If a row reached the diffusion it would lie on the tail or on
+  the band's west part, and no line crosses either at the rows' heights (Logic).
 
 ## Not done
 
@@ -1799,6 +1821,54 @@ The fix changed only a comment and the notes (commit before it ab5e8bad):
     .venv/bin/python tools/sameconn.py ab5e8bad      ->  connections identical
 
 Round 9: no findings that change a connection.
+
+### Tenth round of work (run 10, Tom Seddon: piece `tnor`, the wide NOR's load and its tie)
+
+Round 10 (full review, 2026-11-29 05:20 +0000, a fresh agent on Claude Fable 5.2, at commit 78feb7ed; images in
+`cache/scratch/tl1/review-10/`). It covered the one piece of run 10 (x 2680-2800, y 4815-4975). Told to suspect: the
+box as two things separated by the bar x 2730-2735, the tail's opening into it at (2722,4946) and the poly through
+its dark top band; the tail as poly or field, and the lower band lying on it; the join at W's east edge (seen in
+the clean shot only); the diffusion's height under the plate (66 or a strip of 28) and the cap as a separate
+poly; the NOR's gate rows reaching the diffusion at x 2706; a pad or contact of thin W on the node; anything left
+out in x 2700-2780, y 4815-4975.
+
+What it checked (seven images: a 4x view in four shots, 7x and 6x views, mosaics of the three ties in chip 2's
+metal and stripped shots, chip 1's patch, an overlay; the rest by `tools/px.py`, the extraction, `tools/unsure.py`,
+`tools/sameconn.py f304e0e0`: identical): the plate one poly with single lines at y 4845 and y 4914 (35-38 at
+x 2750), orange cap and band, field north and west of the cap, pink under R2 beside cap and band; the diffusion's
+height (no line along x 2716 from y 4854 to y 4950 in three shots; tan under R2's margin on the rows y 4852-4908
+only); the tail into the box (no dip in chip 2's stripped shot on the row y 4948, a saddle of about 108 in its
+metal shot; the bar a real line, 81 / 64 / 78); the box against the two firm inverter ties side by side, field
+east and south of it; the gate rows' rounded ends at x 2697 in the clean shot and no poly on the tail; thin W
+without pad, ring or green hole, flat tan over the strip; nothing undrawn in x 2700-2780.
+
+Two findings, both geometry only, both confirmed and fixed:
+
+1. **The lower band's west end**: drawn at the plate's edge, x 2732; the outline's minimum is at x 2726 on the rows
+   y 4922-4925 (49-53), so the poly begins at about x 2728. The tail stays clear of it across the dark zone.
+   **Confirmed** (`tools/px.py row 4921|4925|4929 2716 2742 2 metal,metal1`: minimum 47-53 at x 2726). Fixed: `P
+   2728,4917:2736,4932`. Geometry only: an edge.
+2. **The gap between R1 and thin W, x 2664-2682** (outside the piece, the same net): neither metal shot has an
+   edge line at y 4880 or y 4908 there; the node is full height between the gate rows and the 28 px strip begins
+   under W. **Confirmed** (`tools/px.py col 2673 4836 4954 3`: plain y 4875-4914 between the rows' edge lines; at
+   x 2680 plain y 4881-4908 only). Fixed: `D 2660,4866:2678,4922`. Geometry only: a width of the node's diffusion;
+   the pull-downs' sizes do not change (114/19, 114/20).
+
+Three remarks about the evidence, taken into the notes (Logic and Ambiguities, run 10): the join at W's east edge
+shows in all four shots, not in the clean shot only; chip 2's stripped shot does not separate the tail from field
+by red minus green (field north of the diffusion reads 23), so the tail's outlines and the clean shot carry that
+point; chip 1's black patch is also dark in that die's first stripped shot.
+
+Could not check, by its own account: poly through the box's top band y 4932-4942; the west cell's class by colour
+(8 px wide); field between the gate rows' ends and the diffusion's west edge (the outlines merge at x 2698-2706;
+clean shot only); the diffusion under R1's own edge line (x 2656-2664).
+
+The fixes changed two items' extent and the notes (commit before them 78feb7ed):
+
+    tools/t.sh tl1 sameconn.py 78feb7ed              ->  connections identical
+    .venv/bin/python tools/sameconn.py 78feb7ed      ->  connections identical
+
+Round 10: no findings that change a connection.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
