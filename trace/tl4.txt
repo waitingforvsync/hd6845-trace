@@ -597,8 +597,9 @@ N M 4693,3320 tl4_w3245
 # thin metal W): a tail of the patch south (plain x 4822-4832, edge lines x 4818-4820 and x 4836-4840, bottom
 # y 3354-3358; diffusion by its colour in both metal shots), a box hanging under the west part of the plate's
 # lower band (one band y 3331-3342, centre x 4850-4858, y 3344-3352, east line x 4864-4868), and a tongue of the
-# tail east into it on the rows y 3342-3352, where the tail's east edge line is absent (two weak lines 8 px
-# apart with a rise between, as at `ta`). Not seen: poly through the band between the plate's band and the centre.
+# tail east into it on the rows y 3342-3352, where the tail's heavy east edge line is missing (two weaker lines
+# 8 px apart with a rise between remain, as at `ta`; review round 18). Not seen: poly through the band between
+# the plate's band and the centre.
 D 4821,3310:4835,3355                 # the tail
 D 4829,3342:4860,3354                 # its tongue east into the box
 P 4847,3324:4862,3353                 # the plate's lower band down into the box

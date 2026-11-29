@@ -1362,11 +1362,14 @@ The sixth pass, the lower load in the clean shot, was stopped by a time limit an
   centre), one line with the tail's bottom edge; field south ((4840,3370): 147/147/78).
 - Between the tail's east edge line and the plate's lower band, on the rows y 3320-3330, a pocket x 4840-4846
   (49-99), as at `nb`.
-- **On the box's rows the tail's east edge line is absent: a tongue toward the box.** Row y 3346: the tail 163-174 /
-  152-161 / 155-171 (x 4826-4830), an outer weak line x 4836-4838 (77-89 / 70-74 / 102-104), a rise x 4840-4842
-  (78-81 / 87-88 / 110-120), an inner weak line x 4844-4846 (79-84 / 63-64 / 81-85), the centre from x 4850. The
-  tail's east edge line above the box's rows reads 29-46 in chip 2's metal shot and 38-49 in its stripped shot
-  (y 3334, x 4838-4840), where the rows y 3344-3350 read 95-121 there.
+- **On the box's rows the tail's heavy east edge line is missing: a tongue toward the box.** Row y 3346: the tail
+  163-174 / 152-161 / 155-171 (x 4826-4830), an outer weak line x 4836-4838 (77-89 / 70-74 / 102-104), a rise
+  x 4840-4842 (78-81 / 87-88 / 110-120), an inner weak line x 4844-4846 (79-84 / 63-64 / 81-85), the centre from
+  x 4850. The tail's east edge line above the box's rows reads 29-46 in chip 2's metal shot and 38-49 in its
+  stripped shot (y 3334, x 4838-4840), where the rows y 3344-3350 read 95-121 there. **Not "absent"** (review
+  round 18): the two lines that remain are about as dark as the tail's own west edge, against field, on the same
+  row (x 4818-4820: 68-71 / 60-68 / 84-98); what is missing is the heavy line. The inner one continues the plate's
+  west edge (x 4844-4846).
 - **What shows the entry.**
   (a) **The inverters' ties** (run 13, firm) and `nb` (run 16, firm), the same side of the same build: `ta`'s zone
   between tail and centre reads 79 / 78 / 100 and 76 / 62 / 76 with a rise of 82 / 89 / 118 between; `nb`'s 74 /
@@ -1378,7 +1381,10 @@ The sixth pass, the lower load in the clean shot, was stopped by a time limit an
   edge line would be, and tan again x 2713-2719 (159-187; 187/161/121) to the centre's west edge. The stretch
   x 2713-2719 lies at the margin's edge or beyond it, and the same columns are bright in that shot here in the
   open too (next bullet); what the protected shot adds is the tail's east side: no edge line there on the box's
-  rows. From x 2723 that shot has the centre dark (71-120), as it has here.
+  rows. Down x 2711 that shot reads 150-157 on the box's rows (y 4300-4304) against 110-138 on the rows above
+  (y 4276-4296 at 4 px steps, `TRACE=tl1 px.py col 2711 4276 4310 4 acid1b`; the reviewer of round 18 had 74-138
+  there): the difference is modest in this sampling. From x 2723 that shot has the centre dark (71-120), as it
+  has here.
 - **Chip 1's clean shot here** (row y 3346): a heavy line at x 4830-4834 (52-84) down the tail's east side on the
   box's rows too, a bright strip x 4836-4844 (117-188) where the other three shots have the two weak lines, and
   the centre dark (60-106). That is `nb`'s pattern (review round 17), which `tl3`'s `tn2` has in the open as well;
@@ -1403,7 +1409,11 @@ The sixth pass, the lower load in the clean shot, was stopped by a time limit an
   dark at x 4848-4852 in both metal shots is the edge of the thin metal x 4851-4881 (it is there on every row,
   y 3382-3406). Chip 1's clean shot, protected from about x 4844, has no outline across the arm's rows: green on
   the rows y 3397-3403 reads 54-109 on the arm in the open, 94 at x 4844, then 118-127, 143-155, 153-169 (salmon),
-  where the arm's own bottom outline reads 28-48 (row y 3406, x 4826-4838).
+  where the arm's own bottom outline reads 28-48 (row y 3406, x 4826-4838). **Chip 2's stripped shot does have a
+  line there** (review round 18): 71-98 at x 4844-4848 on the arm's rows, against 130-149 on the arm and 144-200 on
+  the plate (`mat.py acid r 4836 4858 2 3396 3406 5`). It is the ghost of the thin metal's edge, not the arm's
+  end: the same line reads 49-62 over field beside the plate (y 3466-3487) and 68-78 where the lower plate's row,
+  drawn firm in the sixth run, joins its plate (y 3499-3505).
 - **South of the centre**, down x 4810: the box's south band y 3410-3414 (96, 61, 66 / 56, 58, 77 / 99, 73, 71),
   **a light patch** y 3416-3420, x 4804-4816 (100, 119, 99 / 75, 61, 67 / 110, 152, 151: in the stripped shot as
   light as the node's band, 152-163; chip 1's metal shot shows only a rise of 75-77 between dips of 56 and 61), a
@@ -1696,8 +1706,8 @@ The tracks, as far as each is drawn:
    edge line running on to x 4812 and turning north into the box's west line), not by colour. Drawn firm, as
    `tl3`'s and `tla`'s ties are.
 
-18. **Run 17: what the second latch's three ties rest on.** `sa` (4835-4868, 3331-3359): the tail's east edge line
-   absent on the box's rows, the zone between tail and centre reading like the same side of `ta` and `nb` (two
+18. **Run 17: what the second latch's three ties rest on.** `sa` (4835-4868, 3331-3359): the tail's heavy east edge
+   line missing on the box's rows (two lines as dark as the tail's own west edge remain), the zone between tail and centre reading like the same side of `ta` and `nb` (two
    weak lines 8 px apart with a rise between), and `tl1`'s copy with its tail under thin metal W, where chip 1's
    protected clean shot has no edge line on the tail's east side on the box's rows (one saddle at three quarters
    of the tail). No shot of this copy shows the diffusion itself across the two weak lines, and chip 1's clean shot here
@@ -1707,7 +1717,8 @@ The tracks, as far as each is drawn:
    mirrored in x under the thin metal x 2914, tan from the interior to the strip with two mild dips. The south
    band itself (61 / 56 / 71) is as heavy as a line; chip 1's metal shot shows the patch only as a rise of 75-77.
    The arm's join to the plate lies at the thin metal's edge and is read from the clean shot's protected rows (no
-   outline across). `sc` (4797-4828, 3516-3545): the node's diffusion against the box on two sides, east (the
+   outline across); chip 2's stripped shot has the metal's ghost edge across it, as it has over field and over the
+   lower plate's row beside it. `sc` (4797-4828, 3516-3545): the node's diffusion against the box on two sides, east (the
    patch, beyond one band of a single outline's width) and south (the bar), with the box's west line and top band
    continuing as the diffusion's outline; `lb` as the same build. Poly through `sa`'s band y 3331-3342, `sb`'s line
    x 4820-4824 and `sc`'s band y 3514-3526 is not seen. Drawn firm, as `tl1`'s, `tla`'s and `tl3`'s ties are.
@@ -2340,6 +2351,57 @@ shape changed):
 `connections identical`.
 
 Round 17: no findings that change a connection.
+
+### Round 18: full review of the second latch's three ties, pieces `sa`, `sb` and `sc` (2026-11-29 16:36 +0000, commit 46bfe74f, images `review-18/`)
+
+One fresh agent (Claude Fable 5.2), a full review of the batch of three pieces (run 17; nine shapes, no
+transistor). Told to suspect: at `sa` whether the tail is diffusion or a poly, whether its diffusion reaches the
+box's centre on the rows y 3342-3352 or an edge line with field separates them, whether the plate's poly reaches
+the centre through the band y 3331-3342, and whether anything undrawn lies east of the box; at `sb` whether the
+arm is one poly with the plate or ends at the plate's edge under the thin metal's edge, whether the patch
+(4804-4816, 3416-3420) is diffusion joined to the band or a pocket of field, and whether the box's poly could come
+from elsewhere; at `sc` whether the foot's poly enters the box, whether the diffusion east and south of the box is
+one with the ground under it, and whether the new `B` or `P` covers or makes another overlap; at all three the
+clean shot's behaviour in the open, whether the copies in `tl1`, `tla` and this strip are the same builds and
+support the readings, and the widths and edges of the new shapes.
+
+Checked (ten images: the three places at 7.5-8x in all four shots and an overlay of each, `sa_ov.png`, `sb_ov.png`,
+`sc_ov.png`; the rest with matrices in both metal shots and chip 2's stripped shot, `px.py`, the extraction,
+`sameconn.py 7895f382` and `unsure.py --equations`). At `sa`: the tail is diffusion (blue 77-88 / 72-88 / 89-99,
+like the patch, against poly 49-69 / 40-47 / 53-68) and no line lies where it leaves the patch; field east and
+south of the box (stripped shot red minus green -13 to +9 at x 4880-4898) and 4-6 px of field between the tail and
+the vertical gate. At `sb`: the box's interior is plain and only the arm (orange, blue 34-63) reaches it; the
+band's top edge reads 72-75 / 60-66 / 85-89 on x 4806-4816 against 28-39 / 33-37 / 51-55 under the arm 20 px east;
+the south side (line, patch, line: 61-66, 100-119, 75) matches `sc`'s side that faces diffusion (64-73, 102-113,
+78), not the field stripe under the arm; `tla`'s copy is the mirrored build, tan from interior to strip. At `sc`:
+the foot is orange to y 3512 with one band of 12 px to the centre; patch and bar are one diffusion (no line down
+x 4830-4832); `lb` matches on the east side; 5 px of field between the row and the patch's top. All three: every
+poly-over-diffusion overlap lies inside its `B`; connections identical to 7895f382; the three equations FIRM; each
+box sits on its node's side of the load with no other net's poly or diffusion in reach; the new shapes fit the
+photos to about 3 px. Could not check: poly or diffusion through each box's bands (in no shot); chip 1's clean
+shot inside the boxes (not used); `ta`, `tb`, `nb` and `tl3`'s copy were not read again and `findcell` not run again.
+
+The reviewer reported no finding that changes a connection and none of geometry. It made two remarks on the
+notes' wording. Both confirmed by the tracer, and the text and one comment of the trace corrected (no shape
+changed):
+
+1. **At `sb` chip 2's stripped shot has a line across the arm at the plate** (text only), x 4844-4848, y 3394-3408,
+   which the notes' "no outline across" did not mention. It is the ghost edge of the thin metal x 4851-4881.
+   Confirmed: `mat.py acid r 4836 4858 2 3396 3406 5` has 71-98 there (the arm 130-149, the plate 144-200), `...
+   3466 3487 7` has 49-62 on the same columns over field, and `... 3499 3505 3` has 68-78 where the lower plate's
+   row joins its plate. Written into the notes (`sb`, "The arm is one poly with the plate"; Ambiguity 18).
+2. **At `sa` "the tail's east edge line is absent" overstated it** (text and a comment of the trace). On the row
+   y 3346 the two lines read 77-84 / 63-74 / 81-104, about as dark as the tail's own west edge against field on
+   that row; only the heavy line (20-45) is missing. Confirmed: `px.py row 3346 4814 4822 2 metal,metal1,acid` has
+   68-71 / 60-68 / 84-98 at x 4818-4820. The reviewer's support for the reading as drawn: the lines are 8 px
+   apart, the inner one continues the plate's west edge, and `tl1`'s protected copy has a saddle of 150-157 at
+   x 2711 against 74-138 on the rows above (the tracer's `px.py col 2711 4276 4310 4 acid1b`: 150-157 against
+   110-138). Notes (`sa`; Ambiguity 18) and the trace's comment now say "the heavy line is missing".
+
+`tools/t.sh tl4 sameconn.py 46bfe74f`: `connections identical`; `.venv/bin/python tools/sameconn.py 46bfe74f`:
+`connections identical`.
+
+Round 18: no findings that change a connection.
 
 ## Not done
 
