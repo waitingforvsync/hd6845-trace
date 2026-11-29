@@ -11,7 +11,19 @@ x 3824-3868 and the east VSS rail x 3992-4041.
 
 ## Status
 
-2026-11-29 09:25 +0000 (**run 17**, Tom Seddon, on Claude Fable 5.2; three pieces, `tn2`, `tmn`, `tn1`). **The last three
+2026-11-29 10:12 +0000 (**run 18**, Tom Seddon, on Claude Fable 5.2; three pieces, `lk`, `te3`, `te5`). **The link from
+the rail NOR's column to its output box is read at its own place and drawn firm** (`D 4070,4412:4102,4427`; it was
+`?D 4070,4408:4102,4428`, the notes' Ambiguity 9): on the box's rows the column's field edge line is absent in five
+shots, and what lies between the column and the box's centre (two thin lines with a cell between) is the open west
+side of an output box, as at the two inverters of this column whose node strips enter their boxes from the west. So
+**`rcs_mv` = NOR(`tl3_w4546`, `tl3_e4852`) is FIRM** (`tools/unsure.py --equations`: 1,025 of 1,464 firm, 1,024
+before; 1,222 uncertain items, 1,223 before). **The ties of the two `tl3_enor` copies (e3, e5) are read at their own
+places and found as drawn** (they had been `tla`'s cell lines moved here): the tie of `rcs_mn3852`'s load mirrored
+top to bottom. No transistor and no net added or removed, connections identical. Details: Logic, "The link to
+`rcs_mv`'s output box, and the ties of e3 and e5 (run 18)". **No `?D`, `?P` or `?B` is left in `trace/tl3.txt`**: the
+uncertain items left are the twelve `?M` stretches of the two thin metals (AMB-032, AMB-033; Not done).
+
+Earlier status (2026-11-29 09:25 +0000, **run 17**, Tom Seddon, on Claude Fable 5.2; three pieces, `tn2`, `tmn`, `tn1`). **The last three
 load-plate ties of the east column are read at their own places and drawn firm**: that of the NOR at y 3450-3660
 ((3926-3955, 3475-3512)), that of `rcs_mn3852`'s load ((3950-3974, 3784-3818)) and that of the NOR at y 4345-4514
 ((3926-3955, 4456-4491)). None is "another build under the thin metal", as the earlier runs' low-zoom drawings had
@@ -23,7 +35,7 @@ NOR(`rcs_mu`, `tc2_o5175`) and `rcs_mn3852` = NOR(`rcs_in1`, `rcs_mu`, `tl3_e371
 --equations`: 1,024 of 1,464 firm, 1,022 before; 1,223 uncertain items, 1,230 before). `rcs_mv` =
 NOR(`tl3_w4546`, `tl3_e4852`) still depends on one item, the link to its output box (`?D 4070,4408:4102,4428`).
 Details: Logic, "The last three ties, read at their own places (run 17)". Left uncertain in this file: that `?D` and
-the two thin metals' stretches (Not done).
+the two thin metals' stretches (Not done).)
 
 Earlier status (2026-11-29 08:35 +0000, **run 16**, Tom Seddon, on Claude Fable 5.2; three pieces, `te1`, `ts`, `ti`). **The load-plate ties of the
 east column's three inverters under the rail are read at their own places and drawn firm**: E1's ((3909-3938,
@@ -356,7 +368,7 @@ Two wires of other nets drawn with it:
   on the way and a plain corner (`textmap.py 4204 4868 4264 4940 3`, `4224 4930 4251 5790 3`
   filtered for green samples, `4216 5744 4264 5790 3`). Both ends are in `tl4`'s strip.
 
-### The NOR under the east rail, y 4345-4514: traced, one link uncertain
+### The NOR under the east rail, y 4345-4514: traced (its link firm since run 18)
 
     rcs_mv = NOR(tl3_w4546, tl3_e4852)
 
@@ -384,7 +396,9 @@ the bus field cross it, and the node is between them.
   green hole 4191-4200 x 4416-4425 in the pad). **The link from the column to the box is
   uncertain** (`?D 4070,4408:4102,4428`): the column's east edge line and the box's west frame
   merge into 15 px of dark (x 4073-4088) and no shot resolves the 10 px of diffusion between
-  them (Ambiguity 9). Without it the node has no output and the box hangs.
+  them (Ambiguity 9). Without it the node has no output and the box hangs. **Read at its own place and drawn firm
+  in run 18** (piece `lk`, below: "The link to `rcs_mv`'s output box"): the 15 px are two thin lines with a cell
+  between, the open side of an output box, and the column's field edge line is absent on the box's rows.
 - Load: the node's strip y 4402-4436 runs west under the rail, through the gap between the rail
   and the thin metal x 3948-3962, under that metal and under a plate x 3912-3948, y 4384-4444
   to the VCC box of the west column's inverter (`px.py row 4420 3870 4012 4`, `col 3925 4368
@@ -1646,6 +1660,118 @@ tie's items); `rcs_mv` = NOR(`tl3_e4852`, `tl3_w4546`) still depends on the link
 `tools/t.sh tl3 sameconn.py 5e474200` and `.venv/bin/python tools/sameconn.py 5e474200`: connections identical. Full
 extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
 
+### The link to `rcs_mv`'s output box, and the ties of e3 and e5, read at their own places (run 18; firm)
+
+Pieces `lk` (the link from the rail NOR's column to its output box), `te3` and `te5` (the load-plate ties of the two
+`tl3_enor` copies). Read from numbers, as runs 13-17: `cache/scratch/tl3/r13_mat.py` (3x3 means) and `r15_raw.py`
+(raw pixels). Views: `r18_lkq.png` (6x, four shots: blurred, the numbers decide); overlay `r18_ov_lk.png` (6x, chip
+2's two shots).
+
+**`lk`: the link.** The unit's column lies under the rail and east of it (x 4005-4076); the output box is east of
+the column (centre x 4089-4100, y 4413-4426), with the poly row to `rcs_mv`'s track leaving it east. No thin metal
+lies over it (chip 2's metal shot is flat, 156-168, along y 4395 from x 4088 to x 4124). Run 7 drew the join `?D`:
+"the column's east edge line and the box's west frame merge into 15 px of dark". They do not.
+
+- **The column's field edge line, where field is certain** (above the box, y 4394-4400, and below it, y 4432-4440),
+  is ONE line with its minimum at x 4079-4081, about 9 px wide at half depth: raw red 40-53 above and 28-37 below
+  in chip 2's metal shot, 29-35 in chip 1's, 57-60 in chip 2's stripped shot, 32-34 in chip 1's other stripped
+  shot, 18-28 in the clean shot (`r15_raw.py metal r|metal1 r|acid r 4066 4096 1 4392 4402 2`, `r15_raw.py metal r
+  4066 4096 1 4432 4440 2`, `r15_raw.py acid1b r|acid1 r 4058 4108 1 4392 4440 3`).
+- **On the box's rows (y 4414-4426) that line is absent.** There are two thin lines with a cell between, in five
+  shots (`r15_raw.py metal r|metal1 r|acid r 4066 4096 1 4408 4430 2`, and the two commands above):
+
+| Shot (raw red) | column | line 1 | cell | line 2 | centre |
+|---|---|---|---|---|---|
+| chip-2 metal | 165-175 | 68-83 (x 4078-4079) | 83-95 (x 4081-4082) | 71-78 (x 4085) | 160-177 |
+| chip-1 metal | 135-142 | 54-59 (x 4077) | 73-78 (x 4080-4081) | 42-53 (x 4084) | 131-162 |
+| chip-2 stripped | 155-170 | 81-88 (x 4077) | 125-131 (x 4080) | 55-73 (x 4085) | 160-171 |
+| chip 1's other stripped shot | 157-174 | 39-45 (x 4076) | 63-108 (x 4079-4081) | 13-35 (x 4085-4087) | 150-190 |
+| clean | 143-165 | 40-50 (x 4072-4073) | 127-158 (x 4079-4083) | 83-109 (x 4087-4090) | 99-129 |
+
+  Row y 4420 from x 4070, 1 px: chip-2 metal 169 166 158 151 137 118 101 87 80 78 86 93 93 87 80 78 84 99 122 143
+  157 165 171; chip-1 metal 140 136 124 110 95 78 62 55 58 63 70 73 68 59 51 56 72 96 120 138 151 159 162; chip-2
+  stripped 161 159 155 148 135 112 90 81 92 111 125 123 110 91 73 67 70 81 98 114 131 145 156. The 12 px between
+  the column and the centre (x 4075-4087) are not one dark band: 68-95 in chip 2's metal shot, where the field edge
+  line alone reaches 40-53 above the box and 28-37 below it, and the box's closed north side 25-41. Each of the two
+  lines is 4-5 px. The cell is about 4 px wide and as tall as the centre (y 4412-4427: at x 4081 chip 2's metal
+  shot reads 63 at y 4412, 75-95 at y 4414-4424, 82 at y 4426, 62 at y 4428).
+- **It is the open west side of an output box of this column.** Two firm links of the same kind are the controls:
+  the south inverter's node strip into its box (`D 4050,5203:4084,5222`, box (4079-4113, 5187-5218)) and that of the
+  inverter at y 3655-3745 (`D 4050,3704:4100,3718`, box (4079-4118, 3700-3738)). On the strip's rows each reads
+  line, cell, line, centre, 3 px further east than here (`r13_mat.py metal r|acid1 r 4044 4116 2 5184 5228 3`, `...
+  4044 4124 2 3696 3742 3`, `r13_mat.py acid1b r|acid r|metal1 r 4056 4108 2 5196 5220 3`, `... 3705 3729 3`; 3x3
+  means):
+
+| Control | shot | line 1 (x 4080-4082) | cell (x 4084-4086) | line 2 (x 4088-4094) |
+|---|---|---|---|---|
+| south inverter | chip-2 metal | 73-95 | 83-100 | 54-72 |
+| inverter y 3655-3745 | chip-2 metal | 76-78 | 81-82 | 57-67 |
+| south inverter | chip-2 stripped | 85-95 | 108-120 | 50-74 |
+| inverter y 3655-3745 | chip-2 stripped | 85-90 | 110-120 | 37-60 |
+| south inverter | chip-1 metal | 76-86 | 102-121 | 34-81 |
+| inverter y 3655-3745 | chip-1 metal | 77-82 | 94-97 | 58-61 |
+| south inverter | chip 1's other stripped shot | 43-52 | 54-100 | 19-47 |
+| inverter y 3655-3745 | chip 1's other stripped shot | 64-69 | 88-104 | 42-56 |
+| south inverter | clean | 38-50 (x 4076-4078) | 98-188 (x 4082-4094) | 111-135, shallow |
+| inverter y 3655-3745 | clean | 44-67 (x 4076-4078) | 98-186 (x 4082-4088) | 118-129, shallow |
+
+  Off the strip's rows the same box's west side is closed: one band of 28-46 from x 4074 to x 4096 in chip 2's
+  metal shot (the inverter's box, y 3729), 12-23 in chip 1's other stripped shot. This link agrees with the controls
+  value for value in chip 2's two shots and in the clean shot (there the first line is deep, 40-50, and lies 4 px
+  further west than in the other shots, at the controls too: 38-67; it is not the field edge line, which the clean
+  shot has at x 4081-4083 above the box). **In chip 1's metal shot this link is about 20 darker than the controls**
+  at the first line and the cell (54-59 and 73-78 against 76-86 and 94-121), still lighter than the field edge line
+  of the same shot (29-35).
+- Drawn: `D 4070,4412:4102,4427` (the opening's rows), in place of `?D 4070,4408:4102,4428`. The box, the poly
+  row and the contact are as they were.
+- Not explained: what the two lines are (believed: the edge of the buried-contact window and the end of the poly;
+  the cell the window's uncovered part). The reading does not rest on that, but on the controls.
+
+**`te3`, `te5`: the ties of the two `tl3_enor` copies** (e3, y 4165-4335; e5, 825 px south). Drawn firm since
+2026-11-18 as `tla`'s cell lines moved here (`findcell` 0.88 and 0.71, overlays), never read from numbers. **Both are
+found as drawn: no geometry changed.** They are the tie of `rcs_mn3852`'s load (piece `tmn`, firm since run 17)
+mirrored top to bottom, under the thin metal x 3948-3962: the tail runs south from the node's strip, the box sits
+on its south end, and the plate's poly comes onto the centre from the west, by a tab of the plate's bottom right
+corner. `r15_raw.py acid1b g 3930 3980 2 4262 4322 2` (e3), `... 5087 5147 2` (e5), `... 3778 3838 2` (`tmn`);
+`r15_raw.py acid1b rg 3926 3972 2 4270 4314 2`, `... 5095 5139 2`, `... 3780 3824 2`; `r15_raw.py acid1 g 3952 3970
+2 4266 4312 2`, `r15_raw.py acid r 3950 3968 2 4266 4312 2` and the same at `5091 5137`; `r15_raw.py metal r|metal1
+r 3930 3972 2 4278 4302 4`, `... 5103 5127 4`.
+
+| Down the centre, clean shot, raw green, x 3962, 2 px | tail | dip | lower cell | line | centre | outline |
+|---|---|---|---|---|---|---|
+| e3, from y 4270 south | 172 174 172 168 | 145 128 | 135 152 134 | 112 116 | 143 164 173 177 184 186 165 | 106 55 31 |
+| e5, from y 5095 south | 171 172 173 170 | 147 125 | 138 151 134 | 109 123 | 155 169 172 174 174 175 155 | 97 46 33 |
+| `tmn` (firm), from y 3826 north | 170 167 163 153 | 134 143 | 168 178 169 151 | 116 104 | 137 168 175 170 160 140 | 98 53 40 |
+
+- e3: the dip y 4278-4281 (0.70 of the centre), the lower cell y 4282-4286 (0.83), one line y 4287-4291 (0.61), the
+  centre x 3956-3968, y 4293-4303, the south outline y 4306-4310 (0.17). e5: y 5103-5106 (0.71), 5107-5111 (0.86),
+  5112-5115 (0.62), 5117-5128, 5131-5135 (0.19). `tmn`: 0.77, 1.0, 0.59. The lower cell is shorter here (5-6 px
+  against 8) and so less bright.
+- Chip 1's other stripped shot (green, x 3960-3962): e3 tail 158-163, dip 115-131 (0.68), cell 119-129, line
+  105-114 (0.62), centre 168-176, outline 27-33; e5 155-163, 110-114 (0.62), 130-137, 97-108 (0.56), 170-187, 13-24.
+- **Chip 2's stripped shot is deeper at two places** (red, x 3958-3960): e3's line 67-82 (0.35-0.42 of the centre;
+  `tmn`'s is 0.56), with its dip 93-102 (0.5, as `tmn`'s 0.52); e5's dip 65-67 at y 5103 (0.35), with its line 87-92
+  (0.47). Its outlines there are 49-64 (0.27-0.3). That shot carries the line of the thin metal's east edge along
+  this column (run 17); the join of tail and box rests on chip 1's two stripped shots, as at `tmn` and `tn1`.
+- **The tab.** Clean shot, red minus green: on the centre's rows x 3938-3950 is reddish (e3 y 4288-4306, +15 to +58;
+  e5 y 5113-5131, +25 to +80; `tmn` y 3786-3802, +20 to +61), on the rows of the cell and the dip x 3936-3942 is
+  khaki field (-51 to +7; -49 to +14; `tmn` -22 to +14). The drawn tabs (y 4285-4307, y 5110-5132) are within 3 px
+  of the rows seen. Between tab and centre one line x 3952-3954: e3 76-91 (0.45 of the centre), e5 55-98 (0.33-0.5),
+  `tmn` 68-85; on the cell's rows the tail's west edge line at the same x reads 30-46, 34-42, 27-40 (0.2).
+- The metal shots (under the thin metal; the centre's row, raw red from x 3930, 2 px). Chip 1: e3 y 4298 143 142 133
+  130 138 131 101 72 105 163 160 125 81 82 150 181 150; e5 y 5119 134 124 117 126 144 152 135 90 100 158 156 114 74
+  108 172 194 169; `tmn` y 3796 136 139 143 150 153 145 124 100 116 149 140 99 55 90 147 156 120: plate, the thin
+  metal's west edge line, the tab, one line, the centre. Chip 2: e5 158 159 155 150 148 127 86 67 109 141 113 56 80
+  153 191 185 146 (`tmn` 157 164 167 154 151 128 91 75 120 136 109 69 71 119 168 179 152); **e3's tab is dim in chip
+  2's metal shot** (y 4298: 156 160 157 162 152 117 80 66 87 85 76 70 95 171 218 221; 76-105 on y 4294-4302 where
+  e5 and `tmn` have 109-141), not in chip 1's. On the cell's rows both metal shots are dark right across
+  x 3940-3972 (22-53): the thin metal's dark stretch over the box (AMB-032), which stays `?M`.
+
+Extraction (run 18): `rcs_mv` = NOR(`tl3_e4852`, `tl3_w4546`) FIRM; `rcs_in1` = NOT `rcs_mv` and `tl3_e4243` =
+NOR(`rcs_mv`, `rst_ck`) firm as before. 1,464 equations, 1,025 firm (1,024), 1,222 uncertain items (1,223).
+`tools/t.sh tl3 sameconn.py e1f9c5da` and `.venv/bin/python tools/sameconn.py e1f9c5da`: connections identical. Full
+extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -1771,7 +1897,11 @@ extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
 8. The stub on the upper node's box (4083-4126, 4711-4731) was read as a stub from one 3x view
    in three shots (`lc_bf1.png`: rounded end at x ~4125, field east of it to track A).
 
-9. **The link from the rail NOR's node to its output box** (4070-4088, 4408-4428): drawn `?D`.
+9. **The link from the rail NOR's node to its output box** (4070-4088, 4408-4428): drawn `?D` until run 18.
+   **Resolved (run 18, piece `lk`; firm)**: the band between the column and the box's centre is two thin lines with
+   a cell between, the open side of an output box as at this column's two inverters, and the column's field edge
+   line is absent on the box's rows in five shots (Logic, "The link to `rcs_mv`'s output box"). Left of it: in chip
+   1's metal shot the link reads about 20 darker than the controls. The entry as it stood:
    The column's east edge line (x 4073-4078, continuous from y 4350 to 4490 in the chip-2
    shots) and the box's west frame are one 15 px dark band; whether the diffusion passes under
    it into the box cannot be seen (`rn1_box.png`, 6x four shots; `px.py row 4420 4040 4146 3`:
@@ -2698,15 +2828,19 @@ Round 19: no findings that change a connection.
   (one line of 7 px) and the join of tail and strip in chip 2's shots (it rests on chip 1's three); at `tn1` a line
   at x 3962-3966 in chip 2's stripped shot between the floor and the tail, deeper than the metal's edge ghost
   elsewhere (the join rests on chip 1's two stripped shots).
-- **After run 17** the uncertain items left in `trace/tl3.txt`: **the link `?D 4070,4408:4102,4428`** from the
-  rail NOR's column to its output box (Ambiguity 9; `rcs_mv`'s equation depends on it alone), to be read at its own
-  place as the ties were; and the twelve `?M` stretches of the two thin metals, which these photos do not settle
-  (below). All load-plate ties of the strip are read at their own places and firm (the last three in run 17; the
-  three rail inverters', run 16; latch C's two, run 15; the pair's join, run 14; the west column's, run 13).
-- The two copies of `tl3_enor` (e3, e5: boxes (3950-3974, 4282-4309) and 825 px south) have their ties drawn firm
-  since 2026-11-18 as `tla`'s cell lines moved here (`findcell` 0.88, 0.71; overlays), not read from numbers: they
-  look like the tie of `tmn`'s kind (the box on the end of a tail under the thin metal, the tab from the west).
-  Not re-read in run 17.
+- **After run 18** the uncertain items left in `trace/tl3.txt` are the twelve `?M` stretches of the two thin metals,
+  which these photos do not settle (below). (Done, run 18: the link `?D 4070,4408:4102,4428`, Ambiguity 9, firm;
+  the ties of the two `tl3_enor` copies e3 and e5, read at their own places and found as drawn.) All load-plate
+  ties of the strip are read at their own places (e3's and e5's in run 18; the last three of the rail units in run
+  17; the three rail inverters', run 16; latch C's two, run 15; the pair's join, run 14; the west column's, run 13).
+- Left of run 18: at `lk` chip 1's metal shot reads about 20 darker than the two controls at the first line and
+  the cell; at `te3` the tab is dim in chip 2's metal shot (76-105 against 109-141 at e5 and `tmn`); at `te3` the
+  line between cell and centre, and at `te5` the dip, are deeper in chip 2's stripped shot than at `tmn` (0.35-0.42
+  and 0.35 against 0.56 and 0.52): those two joins rest on chip 1's two stripped shots.
+- The output boxes of the other units of the east column (e3's and e5's (4084-4110, 4225-4258) and 825 px south,
+  latch C's two, the two rail inverters', E1's, the NOR's at y 3450-3660) are drawn firm from views; the two rail
+  inverters' were this run's controls and read as open boxes on their strips' rows. Not re-read from numbers: e3's,
+  e5's, latch C's two, E1's, the NOR's at y 3450-3660.
 - The tail of `tn2` and of `tn1` is drawn 14 px wide (x 3970-3984) with the box's ground reaching it from x 3964;
   its east edge under the rail's margin was taken from chip 2's metal shot only.
 - A grey-khaki patch under the west rail at x 3668-3684, y 4098-4112 (review round 16: bounded by edge lines,

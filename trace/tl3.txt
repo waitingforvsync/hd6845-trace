@@ -376,6 +376,17 @@ D 3940,4232:3974,4265
 D 3955,4261:3971,4307                 # tail
 D 3877,4232:3947,4259                 # under the plate, to the VCC box
 P 3884,4217:3939,4310                 # plate
+# the tie (run 18, pieces te3 and te5: read at each copy's own place, found as drawn; the lines had been tla's
+# cell lines moved here, findcell 0.88 and 0.71). It is the tie of rcs_mn3852's load (piece tmn, firm since
+# run 17) mirrored top to bottom, under the thin metal x 3948-3962: the box sits on the SOUTH end of the tail.
+# Down the centre (clean shot, raw green, x 3962; r15_raw.py acid1b g 3930 3980 2 4262 4322 2 and ... 5087 5147
+# 2): the tail (168-174), a shallow dip (e3 y 4278-4281, 0.70 of the centre; e5 y 5103-5106, 0.71), the lower
+# cell (y 4282-4286; 5107-5111), ONE line (y 4287-4291, 0.61; 5112-5115, 0.62), the centre (x 3956-3968,
+# y 4293-4303; 5117-5128), the south outline (y 4306-4310; 5131-5135: 0.17-0.19); chip 1's other stripped shot
+# the same (dip 0.68 and 0.62, line 0.62 and 0.56). The poly comes from the WEST, a tab of the plate's bottom
+# right corner on the centre's rows (clean shot red over green by 15-58 at x 3938-3950 on y 4288-4306 and by
+# 25-80 on y 5113-5131, khaki field on the rows above), onto the centre through one line x 3952-3954 (0.45 and
+# 0.33-0.5 of the centre; the tail's west edge at the same x on the cell's rows is 0.2).
 P 3932,4285:3968,4307                 # its tab, tied to the tail
 B 3950,4282:3974,4309
 @end
@@ -631,7 +642,7 @@ N M 4236,5300 rcs_mv
 
 # ====================================================================
 # East column, y 4345-4514: a NOR built under the VSS rail, which DRIVES rcs_mv.
-#   rcs_mv = NOR(tl3_w4546, tl3_e4852)        (through the ?D link of the output box, below)
+#   rcs_mv = NOR(tl3_w4546, tl3_e4852)        (the link to the output box, below, is firm since run 18)
 # One diffusion column under the rail and east of it (x 4005-4076: clean shot flat tan under
 # the rail; chip-2 shots plain between the edge lines x 4046 and x 4078, rn1_out.png 4.2x), from
 # e3's lower VSS box down to a VSS box of its own. Two gate rows from the bus field cross it
@@ -650,10 +661,19 @@ P 3998,4452:4120,4470
 # light centre 4090-4101 x 4413-4425, in both chip-2 shots: px.py row 4420 4040 4146 3, col 4096
 # 4388 4446 3; rn1_box.png 6x four shots) with a poly row y 4410-4426 east to a pad with a
 # contact (4193,4420) ON rcs_mv's TRACK (ring, bright centre in both metal shots, green hole:
-# textmap 4104 4398 4262 4440 3; no contact under track A). The box's frame and the column's
-# edge line (x 4073-4078) merge into 15 px of dark; the 10 px of diffusion between them are
-# not resolved in any shot: uncertain.
-?D 4070,4408:4102,4428
+# textmap 4104 4398 4262 4440 3; no contact under track A).
+# The link from the column to the box (run 18, piece lk: read at its own place, firm; it was ?D 4070,4408:
+# 4102,4428, "15 px of dark, not resolved"). The column's field edge line is ONE line, minimum at x 4079-4081,
+# above the box (y 4394-4400) and below it (y 4432-4440): raw red 40-53 and 28-37 in chip 2's metal shot, 29-35
+# in chip 1's, 57-60 in chip 2's stripped shot. On the box's rows y 4414-4426 it is absent: there are two thin
+# lines (x 4077-4079 and x 4084-4086) with a cell between them (x 4080-4082), 68-83 / 83-95 / 71-78, 54-59 /
+# 73-78 / 42-53, 81-88 / 125-131 / 55-73 in those three shots (r15_raw.py LAYER r 4066 4096 1 4392 4402 2 and
+# ... 4408 4430 2), and the same in chip 1's two stripped shots. That is the open west side of an output box of
+# this column, as at the two inverters whose node strips enter their boxes from the west (the south inverter's,
+# D 4050,5203:4084,5222, and that of the inverter at y 3655-3745, D 4050,3704:4100,3718: line, cell, line,
+# centre at x 4080-4082, 4084-4086, 4088-4094, 4096+, value for value in chip 2's two shots and the clean shot;
+# r13_mat.py). The box's closed sides read 25-45 (north, chip 2's metal shot). The opening is y 4412-4427.
+D 4070,4412:4102,4427
 B 4083,4402:4112,4432
 P 4088,4410:4182,4426
 P 4175,4404:4212,4434
