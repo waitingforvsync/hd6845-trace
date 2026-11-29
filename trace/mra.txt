@@ -431,7 +431,7 @@ P 11750,12990:11790,13020                 # west end: pad with a contact to a me
 C 11765,13005
 M 11640,13005 x11780 w=20                 # (west of x 11690 not followed)
 M 12587,13040 y16940 w=14
-N M 12587,14000 ck_a_u
+N M 12587,14000 ck_g6
 M 12720,7265 y16940 w=48
 N M 12720,9950 vss
 

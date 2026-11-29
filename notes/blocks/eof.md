@@ -1829,7 +1829,7 @@ added or removed, two contacts of `trace/clock.txt` removed; **two connections c
 - **Where `ck_g6` goes** (seen, not drawn; the next piece): its poly column up through the VCC band to the
   pad (12108,18467), the bus line y 18455-18480 east to an end pad with a contact (12733,18467), and from that
   pad a poly column x 12728-12748 north under every line of the bottom bus field to the foot of the
-  mid-right array at about (12742,16900). The master list's open join `ck_a_u` ("the horizontal counter's L3
+  mid-right array at about (12742,16900). The master list's open join, old name `ck_a_u` ("the horizontal counter's L3
   line: poly from (12631,16954) to the `ck_a` bus line at (12740,18471), followed but not drawn") is this
   column, named for `ck_a` because g6 was read as driving line A. **Believed, until the column is drawn: the
   horizontal counter's L3 is `ck_g6`**, i.e. `eof_w17734` two slow inverters later, the latched R0 match
@@ -1850,9 +1850,9 @@ transistor, no uncertain item; **one join: `ck_g6` is the horizontal counter's l
   poly is a column x 12733-12756 north for 1,520 px under 32 metals (the bottom bus field's thirty lines, the
   wide metal y 17040-17090 and `ck_b`'s metal y 16990-17004) with no tap at any of them; at y 16952 it turns
   west (an L) and runs as a row y 16942-16962 to a pad with a contact (12634,16952), and that pad is a tab at
-  the foot of the metal that `mra` has as line L3 of rows r11-r18 (`ck_a_u`). The extraction now gives
-  **`hc#_nx_g` = NOR(`ck_g6`, `hc#_nx_n`) for all eight bits of `hc`**; `ck_a_u` is an alias of `ck_g6`
-  (`@alias ck_g6 ck_a_u` in `trace/eof.txt`; the rename in `trace/mra.txt` is the refresh's), and the master
+  the foot of the metal that `mra` has as line L3 of rows r11-r18 (old name `ck_a_u`). The extraction now gives
+  **`hc#_nx_g` = NOR(`ck_g6`, `hc#_nx_n`) for all eight bits of `hc`**; the old name `ck_a_u` is an alias of `ck_g6`
+  (`@alias ck_g6 ck_a_u` for the old name in `trace/eof.txt`; the rename in `trace/mra.txt` is the refresh's), and the master
   list's last open join is closed.
 - **What the line is** (the wire is firm; what it carries is marked by `rst_a_n`'s equation and `h_eq_r0`'s
   sense, as before): `ck_g6` = NOT `ck_g5` = `eof_w17734` two slow inverters later = NOT `rst_lat` = NOT
@@ -1869,7 +1869,7 @@ transistor, no uncertain item; **one join: `ck_g6` is the horizontal counter's l
   bright metal. North of that the line is `mra`'s, drawn plain over the buried-contact box of each row's
   cell, where the photos cannot show the metal (Ambiguity 238): **the wire is firm from g6 to the foot of
   L3; L3 itself is as `mra` drew it.**
-- **Checks**: full extraction 2,529 nets (2,530 before: `ck_a_u`'s net is `ck_g6`'s), 4,931 transistors, 0
+- **Checks**: full extraction 2,529 nets (2,530 before: the net of the old name `ck_a_u` is `ck_g6`'s), 4,931 transistors, 0
   errors, 0 warnings; `tools/unsure.py --equations ck_g6`: FIRM; neither name is in `tools/unsure.py`'s list
   of nets joined only through uncertain items; `tools/signals.py`: 0 names outside the glossary, 0 open joins.
 - **Review round 89** (full, a fresh Fable 5.2 agent): no finding that changes a connection; three geometry
@@ -13692,7 +13692,7 @@ Round 89: no findings that change a connection.
 ## Not done
 
 - **Next (after run 74)**: item (a) of the list after run 73 is done (piece `l3h`: `ck_g6` is the horizontal
-  counter's line L3, drawn end to end; the open join `ck_a_u` is closed). Open, in order: (a) **what the
+  counter's line L3, drawn end to end; the open join, old name `ck_a_u`, is closed). Open, in order: (a) **what the
   clear rests on that is still marked**: `h_eq_r0`'s sense on a match (R0's comparator in `rdp3`/`mra`'s
   rows, not re-read), `rst_a_n`'s load tie (AMB-068), and the counter cell's next-value network on node `m`
   (`mra` (continue): with L3's source known, what the master loads when L3 is low is the open half); (b) the
@@ -13705,11 +13705,11 @@ Round 89: no findings that change a connection.
 - **Next (after run 73)**: item (a)(1) of the list after run 72 is done (piece `g56`: g5 and g6 are off the
   phase lines; Ambiguities 226 and 230 closed) and with it AMB-062; (a)(2) (piece `u17690`'s pad and corner)
   no longer bears on a contradiction and stays only as a geometry check. Open, in order: (a) **`ck_g6`'s
-  wire north to the horizontal counter** (the master list's open join `ck_a_u`): the contact of the end pad
+  wire north to the horizontal counter** (the master list's open join, old name `ck_a_u`): the contact of the end pad
   (12733,18467) (not drawn by `clock`), the poly column x 12728-12748 from it north under every line of the
   bottom bus field (about twenty-five crossings between y 18455 and y 17100; a residue blot at about
   (12735,17900); a wide metal at y 17040-17090 and `ck_b`'s metal y 16987-17004) to the foot of the mid-right
-  array at about (12742,16900), and on to `mra`'s `ck_a_u` (`N M 12587,14000`; the master list gives the
+  array at about (12742,16900), and on to `mra`'s label, old name `ck_a_u` (`N M 12587,14000`; the master list gives the
   poly's other end as (12631,16954)): read every crossing in the clean shot and the metal shots for pads
   (tracing guide, traps 10, 15), then `@alias` the two names; claim the strip 12600-12770 x 16880-18490 for
   it; (b) `clock`'s geometry at g6 is left as drawn where no net depends on it: the tie box (Ambiguity 233),

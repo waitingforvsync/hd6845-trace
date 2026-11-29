@@ -5348,7 +5348,7 @@ D 11510,18282:11726,18402              # the rectangle
 N P 11856,18410 eof_w17734
 # ======================================================================
 # Run 74 (2026-11-29), piece `l3h`: ck_g6 (the output of gate g6 of the clock block's gate row) north to line L3
-# of the horizontal counter (mra's open join ck_a_u). clock's bus line y 18455-18480 ends on a pad (12739,18470)
+# of the horizontal counter (mra's label on that line, an open join until this piece). clock's bus line y 18455-18480 ends on a pad (12739,18470)
 # with a contact (ring and bright centre in both metal shots; a hole in the clean shot, in chip 1's other stripped
 # shot and in chip 2's). The pad's poly is a column x 12733-12756 north under 32 metals (the bottom bus field's
 # lines, the wide metal y 17040-17090, ck_b's metal y 16990-17004) with NO tap at any of them: every metal crosses
@@ -5373,4 +5373,3 @@ M 12612,16964 y16867 12589,16844 y16832 w=13
 N P 12744,17720 ck_g6
 N P 12690,16952 ck_g6
 N M 12612,16920 ck_g6
-@alias ck_g6 ck_a_u

@@ -275,7 +275,7 @@ the bundle that climbs the left bus field. Seen at 1x; not in the trace.
 - The gate table: g5's Output "line B (`ck_b`)" -> `ck_g5`, by the poly link y 18935-18960 to g6's gate only; g6's Input
   "line B" -> `ck_g5`, its Output "line A (`ck_a`)" -> `ck_g6`: up in poly at x 12098-12125 to the bus line y
   18455-18480, east to an end pad (12733,18467) and a poly column north (not drawn; believed the horizontal counter's L3,
-  the open join `ck_a_u`; `eof` run 74). g6's pull-down is about 130 wide, not 50 (2b8a0ae).
+  then the open join, old name `ck_a_u`; `eof` run 74). g6's pull-down is about 130 wide, not 50 (2b8a0ae).
 - The correction of `eof` run 71 above (`ck_b` = NOR(`ck_clkn`, `ck_g4`, `eof_w17734`); "what `eof_w17734` is ... is
   AMB-062") and the line B paragraph of `eof` run 72's: withdrawn with the two contacts; line B is one metal across g6
   (AMB-071, reading (a)). Wherever these notes say the bus line g6's output reaches "is `ck_a`", read `ck_g6`; so too

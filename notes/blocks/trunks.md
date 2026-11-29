@@ -693,7 +693,7 @@ along the top of the central datapath) is the gap.
   x 12095-12740 "from g6's output poly (x 12110) to contact (12740,18471)", the poly x 12733-12757 from (12740,18471) up
   under the bus field, the poly y 16945-16965 to the contact (12631,16954) and the metal x 12603-12624 up into the bottom
   row): that is `ck_g6`'s line, not `ck_a`'s, since g6 is not on line A (believed until `eof` run 74 draws the column;
-  it is the open join `ck_a_u`). `ck_a`'s route up the array's right edge (line A's end contact (13085,18709), the
+  it was then the open join, old name `ck_a_u`). `ck_a`'s route up the array's right edge (line A's end contact (13085,18709), the
   rail x 13013-13037) is unaffected.
 
 ## Corrections (coordinator, from the handoff of `eof` run 74, 2026-11-30)

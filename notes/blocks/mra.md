@@ -17,7 +17,7 @@ the suffix.
 | | | | d | `<bit>_d` | | z, rb, tab | `<bit>_z`, `_rb`, `_tab` |
 
 Lines: L1 of rows r4-r10 = `rc_ck_m`, the rail piece of those rows = `rc_ck_s`, L3 =
-`hsw_l3` / `rc_l3` / `ck_a_u`, the line x 12902 = `cnt_gab`, L2 = `cnt_l2_a/b/c`, the line
+`hsw_l3` / `rc_l3` / `ck_g6`, the line x 12902 = `cnt_gab`, L2 = `cnt_l2_a/b/c`, the line
 x 12285 = `cnt_la_a/b/c`, group lines A and B = `rc_lo4_set`, `hc_lo4_set`.
 
 ## Status
@@ -185,8 +185,8 @@ Third-run pieces (`mra_col3`), traced:
   `nb` leaves by a metal strap to a poly that runs up at x 12653-12680, y 10030-10108, and is a
   gate there; what it crosses is not resolved (C4).
 - `na`: depletion load 27/48 (load 3); pulled to VSS through a transistor 40/22 gated by L3
-  (`ck_a_u`, believed `ck_a`); connected to node `u` through a pass transistor 63/21 gated
-  by L1 (`ck_b`). As extracted: `na = NOT ck_a`, and `u <-> na` while `ck_b`.
+  (`ck_g6`, read as `ck_a` until 2026-11-29; Corrections, 2026-11-30); connected to node `u` through a pass transistor 63/21 gated
+  by L1 (`ck_b`). As extracted then: `na = NOT ck_a` (now NOR(`ck_g6`, `hc#_nx_n`)), and `u <-> na` while `ck_b`.
 - `d2` is pulled to VSS by a transistor 62/17 whose gate `gb` is the vertical poly under the
   rail; neither `d2` nor `gb` has been followed.
 - `q`, `p3`, `n1` pass through this column as plain poly: no transistor on them here.
@@ -269,7 +269,7 @@ and y 16880-17010). "T" = position in the top 100 px of a row, where the thin li
 | VCC rail | 12412-12462 | straight | continues up | into the VCC bus y 17035 | `vcc` |
 | L1 | 12493-12507 | T 12496-12508, out to 12508-12528 at y 9916-9964 | seen at 12512-12520, y 7320; not seen above y 7310 | 12519-12532 at y 16920-16990, turns right along y 17000 | **`ck_b`** (joined to `trunks.txt`) |
 | L2 | 12536-12550 | T 12559-12572 | seen at 12562-12571, y 7320; not above | 12563-12575, ends about y 16940 | `cnt_l2_a/b/c`, **no contact in the rows as far as traced**; not identified |
-| L3 | 12580-12594 | T 12606-12615 | 12604-12616, continues up past y 7240 | 12607-12618, ends about y 16940 at the contact (12631,16954) | `ck_a_u`; `ck_a` by `trunks.md` (second route, not drawn there) |
+| L3 | 12580-12594 | T 12606-12615 | 12604-12616, continues up past y 7240 | 12607-12618, ends about y 16940 at the contact (12631,16954) | `ck_g6` (rows r11-r18): the clock gate row's g6 output, by the wire `eof` run 74 drew; `trunks.md` took it for a second `ck_a` route |
 | rail | 12696-12744 | straight | continues up (12696-12739 at y 7240) | 12700-12742, ends about y 16935 | `vss` (by structure) |
 | line | 12767-12782 | jogs to 12761-12790 at y 9950-9990 | not seen | 12773-12792, ends about y 16935 | not traced |
 | line | 12810-12821 | from the contact (12847,10006) down | - | - | node A of each row? (per row or through: not established) |
@@ -474,7 +474,7 @@ of the two metal edges there and cannot tell.
 |---|---|---|
 | L1 = `ck_b` | metal x 12493-12507 in the body; contact (12493,10041) on poly pad 12480-12510 x 10028-10058 | joined to the `ck_b` metal of `trunks.txt` below r18 |
 | `ck_b` pass gate | poly band y 10036-10057, x 12505-12612 (ends rounded); bright at x 12547-12610 over a diffusion: `u` above (y 10012-10036), `na` below (y 10057-10088) | measured |
-| L3 = `ck_a` (second route) | metal x 12580-12594; contact (12592,10113) on pad 12578-12619 x 10093-10131 | identity by position at the bottom end only (name `ck_a_u`) |
+| L3 (read as a second `ck_a` route until 2026-11-29) | metal x 12580-12594; contact (12592,10113) on pad 12578-12619 x 10093-10131 | `ck_g6`: joined at the bottom end by `eof` run 74's wire (Corrections, 2026-11-30) |
 | `ck_a` pull-down of `na` | gate x 12578-12600, y 10125-10203 between `na` (x 12535-12577) and the diffusion under the strap bar (x 12613-12682, y 10152-10190), which runs on under the rail to its contact (12714,10237) | the join to the rail's diffusion is C1 below |
 | load 3 -> `na` | VCC box 12405-12475 x 10150-10198, contact (12433,10172); strip y 10163-10190; block 12481-12529 x 10148-10206; tie box 12509-12541 x 10118-10147 | profile down x 12502; tie stem `?P` |
 | load 4 -> `nb` | VCC box of `mra_col2` (12433,10305); strip y 10303-10330; block 12474-12548 x 10286-10332; `nb` = D 12552-12622 x 10300-10347; buried contact 12577-12599 x 10267-10299 to the pad 12575-12651 x 10252-10290 | profile down x 12502; arm of the block to the pad `?P` |
@@ -584,7 +584,7 @@ y 12869-13035 (between r10 and r11). Extracted, per group:
 |---|---|---|---|
 | master gate `na -> a` (L1) | `ck_b` | **`rc_ck_m`**: bus line E, from the west | `ck_b` |
 | slave gate `d -> q` (rail x 13025) | `ck_a` | **`rc_ck_s`**: bus line D, from the west | `ck_a` |
-| second pull-down of `na` (L3) | `hsw_l3`: leaves north past y 7130 | `rc_l3`: from the west on a metal line along y 13005 (contact (11765,13005), poly, contact (12567,13005)) | `ck_a_u`: from the contact (12631,16954); trunks' notes take the poly behind it for a second `ck_a` route (seen at 0.9x only) |
+| second pull-down of `na` (L3) | `hsw_l3`: leaves north past y 7130 | `rc_l3`: from the west on a metal line along y 13005 (contact (11765,13005), poly, contact (12567,13005)) | `ck_g6`: from the contact pad (12634,16952), by the poly column `eof` run 74 drew from the clock gate row's g6 (trunks' notes took the poly for a second `ck_a` route, seen at 0.9x only) |
 | gate `a <-> b` (line x 12902) | `cnt_gab` | `cnt_gab` | `cnt_gab` |
 
 So the 8-bit counter (believed horizontal) and the 4-bit counter step on every clock
@@ -718,13 +718,13 @@ Wiring channel, from the second run: seven vertical metal lines
 
 ## Corrections (coordinator, from the handoff of `eof` run 73, 2026-11-29)
 
-- L3 of the horizontal counter (`ck_a_u`, "believed `ck_a`"; the column `mra_col4`'s "second pull-down of `na`" and the
+- L3 of the horizontal counter (then an open join, old name `ck_a_u`, "believed `ck_a`"; the column `mra_col4`'s "second pull-down of `na`" and the
   table's "L3 = `ck_a` (second route)"): the poly behind the contact (12631,16954) was followed by `trunks` to the bus
   line y 18455-18480 at (12740,18471), which is the output of the clock gate row's g6, and g6 is not on line A
   (`notes/blocks/eof.md`, "Run 73", piece `g56`; review round 88). **Believed `ck_g6`** = NOT `ck_g5` = `eof_w17734`
   buffered twice: high outside reset only in the character of the latched R0 match, so `hc`'s masters are loaded
   with 0 in the character after that match (a synchronous clear at the end of the scan line), not part of the clocking.
-  "As extracted: `na = NOT ck_a`" is to be read with `ck_a_u` for `ck_a`. Believed until `eof` run 74 draws the column
+  "As extracted: `na = NOT ck_a`" is to be read with the old name `ck_a_u` for `ck_a`. Believed until `eof` run 74 draws the column
   x 12728-12748; the label's rename to `ck_g6_u` is proposed for the refresh.
 
 ## Corrections (coordinator, from the handoff of `eof` run 74, 2026-11-30)

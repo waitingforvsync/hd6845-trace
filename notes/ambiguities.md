@@ -1359,7 +1359,7 @@ Ambiguities 231, 232, read without `?`). Both are removed from `trace/clock.txt`
 `ck_g4`, `eof_w17734`) and `ck_a` = NOR(`ck_b`, `ck_g2`, `clk_b`) existed only through their depletion loads and are gone.
 None of readings (a)-(c) as posed: the wire and its sense stand, the gate is not on `ck_b`. What remains of the entry is
 `h_eq_r0`'s sense on a match, which now bears on when `ck_g6` is high: `ck_g6` leaves east on the bus line y 18455-18480
-to an end pad (12733,18467) and a poly column north, believed the horizontal counter's L3 (the open join `ck_a_u`; `eof`
+to an end pad (12733,18467) and a poly column north, believed the horizontal counter's L3 (then an open join, old name `ck_a_u`; `eof`
 run 74 is drawing it).
 
 Updated 2026-11-30 (`eof` run 74, piece `l3h`; review round 89, no finding that changes a connection): the wire is

@@ -1539,7 +1539,7 @@ added their rows (`tl2`'s step-logic gates, `rcs_x1` as the clear of four latche
 Pulled 110 commits: `tl1` run 5, `tl2` runs 4-5, `tl3` runs 5-10, `tl4` runs 6-10 (Tom Seddon,
 Matt Godbolt), `lc1` (scarybeasts, pull request #20, merged by Matt as d1f70ac), and Matt's dashboard
 fixes. Full extraction before any change: 2,363 nets, 4,224 transistors, 0 errors, 0 warnings; one
-open join (`ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, continuing dp111's latches).
+open join (old name `ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, continuing dp111's latches).
 
 - **Done.** `tl4`: the whole strip x 4250-4967 (47 transistors, all wiring and rails; claim released).
   `tl2` done as far as its strip goes. `lc1` partial (24 transistors, Fable only): `lc_step` = NOT
@@ -1600,7 +1600,7 @@ open join (`ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, continuing d
   `rcs_mv`, the foot's joins, `tl1_w3594` = `rst_ck`, the top of `tl4`'s strip, `lc_step`). I updated
   the header (2,363 nets, 4,224 transistors), the firm count (832 of 1,246 equations) and the ranges
   (AMB-001 to AMB-035, R1-R42).
-- **`out/` rebuilt**: 0 errors, 0 warnings, 0 names outside the glossary; one open join (`ck_a_u`).
+- **`out/` rebuilt**: 0 errors, 0 warnings, 0 names outside the glossary; one open join (old name `ck_a_u`).
   Coverage: 62.6% traced, 99.7% in a package, 0.0% in neither.
 
 ## 2026-11-19 00:12  End-of-frame lead group at the head of the queue
@@ -1695,7 +1695,7 @@ nets, 4,282 transistors, 0 errors, 0 warnings. No active claims.
   renames (`rcs_x1`'s input is `lc2`'s staircase line, which also clears `lc2`'s counter). The
   "Not established" bullet on the end-of-frame sequence now says what the lead group has traced
   towards it.
-- **`out/` rebuilt**: 0 errors, 0 warnings, 0 names outside the glossary, one open join (`ck_a_u`).
+- **`out/` rebuilt**: 0 errors, 0 warnings, 0 names outside the glossary, one open join (old name `ck_a_u`).
   Coverage: 63.0% traced, 99.7% in a package, 0.0% in neither.
 - **Pushed in two pushes** (handoffs, then the refresh), following `tl3`'s request to spare the
   tracers' gate runs.
@@ -2242,7 +2242,7 @@ the tracers had written their own rows (the reset identity, R12-R17, the ripple 
 `busl` run 7 changed three passages (R4's latched match is drawn to `rcs_e3`'s inverter). No equation
 changed status against the baseline taken before the renames. AMB-001 to AMB-042; R1-R45.
 
-**`out/`** rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 707
+**`out/`** rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 707
 floor-plan blocks. Coverage: 67.9% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%.
 
@@ -2443,7 +2443,7 @@ NAND), three "open" lists that named signals since found (`rcs_mn3852`, `tl5_w49
 clock latch's three inputs), row H is R13, row A is R14's latch row, the Comparators section (R14 and R15
 found; R11, R12, R13 not), "Not established at all" on the cursor. AMB-001 to AMB-043; R1-R49.
 
-**`out/`** rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 3 open joins (`ck_a_u`,
+**`out/`** rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 3 open joins (old name `ck_a_u`,
 `rsel12_buf`, `rsel13_buf`), 733 floor-plan blocks (the NAND beside `cdp3`'s row C relabelled; one
 route of `eof` split in two because its label covered the bottom-centre logic; looked at
 `cache/scratch/refresh/fp_cdp34.png`, `fp_bc2.png`). Coverage: 68.7% traced; in some package region
@@ -2513,7 +2513,7 @@ What they establish (from the tracers' notes; marks as there):
 - **R12 and R13 are read through `cdp3`'s rows E and F** (`busl` run 8; wiring, firm): `rsel12_buf` and
   `rsel13_buf` are drawn up the left bus field on one metal each to the rows' read gates, and each has
   one tap into `cdp4`'s corner NOR, so **`cdp4_rst` = NOR of the six read selects R12-R17** (firm). The
-  two open joins of that NOR are closed (one is left, `ck_a_u`).
+  two open joins of that NOR are closed (one is left, old name `ck_a_u`).
 - **A fourth copy of the reset** (`busl` run 9; firm): `rst_n` runs from `lc3` down the west edge of
   the left bus field (the track x 4909) to `bl0`'s wide inverter: `rst_ma` = NOT `rst_n`. Its loads
   are open. `lc3`'s six diagonals are six through lines out of the field at y 15000 (no tap), and
@@ -2614,7 +2614,7 @@ replaced; the left bus field's line says twenty-three pieces.
 three minutes (commit 95bbae7 pushed although the gate had printed FAIL: the push was chained after
 `tail`, whose exit status hid the gate's); corrected by the next commit.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 786
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 786
 floor-plan blocks. Coverage: 70.1% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. The refresh follows.
 
@@ -2627,7 +2627,7 @@ Twelfth refresh, after the eighteen handoffs of this evening. Renames in two bat
 - `tc2_sr_g` -> `ck_out`, `tl4_w4590` -> `ck_out`, `bc3_w17646` -> `ck_out` (`tl4` runs 11-12: three firm joins; the gate line of the latches of the top-left, top-centre and left-centre logic is the buffered clock)
 - `cdp3_bl_c2` -> `db_b5` (`cdp3`: one metal with `cdp2`'s bus line); `cdp3_w7996` -> `lc2_w8646` (`cdp3`, piece `ckb`); `eof_w17362` -> `disptmg_drv_in` (`eof` run 27); `bl0_w15088` -> `rst_n` (`busl` run 9); `rsel12_buf_u` -> `rsel12_buf`, `cdp3_gate_e` -> `rsel12_buf`, `rsel13_buf_u` -> `rsel13_buf`, `cdp3_gate_f` -> `rsel13_buf` (`busl` run 8; the last three sets waited since this afternoon)
 
-One open join is left (`ck_a_u`). **Left on purpose** (the master list's `rename` row): `cdp3_bl_c3`..`c7`.
+One open join is left (old name `ck_a_u`). **Left on purpose** (the master list's `rename` row): `cdp3_bl_c3`..`c7`.
 Each is one firm metal with `cdp2`'s column lines `cdp2_c_s3_bus`..`s7_bus`, and those meet
 `db_b4`..`db_b0` only through the narrow necks of AMB-019 (trap 17), so they join the column names
 that already wait for that item; a rename onto another placeholder would have to be undone. `cdp3`'s
@@ -2700,7 +2700,7 @@ Applied: master list rows `bl0` (done as far as the package reaches; nothing of 
 or outputs changes; the six lines' identity is believed only). Floor plan: no coarse block is replaced;
 `floorplan.d/bl0.txt` has five more route lines, whose labels were not looked at.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 794
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 794
 floor-plan blocks. Coverage: 70.3% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. Not done here: the refresh (the header counts of `notes/operation.md` are the twelfth refresh's).
 
@@ -2738,7 +2738,7 @@ Floor plan: the tracer's one route box covered the bottom-centre logic and is sp
 (`floorplan.d/regs.txt`), as it proposed; the labels were not looked at. A new package tool,
 `tools/regs_polyy.py`.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 798
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 798
 floor-plan blocks. Coverage: 70.4% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. Not done here: the refresh. Next in the loop, at the user's word (2026-11-20 23:38): `busl`,
 continued on its own branch by the loop's tracer.
@@ -2787,7 +2787,7 @@ clear). Floor plan: no coarse block is replaced; the left bus field's line says 
 Also on main since the last entry, not the loop's: Matt Godbolt's claim of `cdp2` (c6b3093) and his
 change to the workflow, "the gate's result decides the push" (3ff2f92).
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 803
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 803
 floor-plan blocks. Coverage: 70.4% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. Not done here: the refresh (seven renames wait).
 
@@ -2841,7 +2841,7 @@ by the tracers or here (the four wires' identity is believed only; `cdp2`'s gate
 anything this page states). Floor plan: no coarse block is replaced; the left bus field's line says
 thirty pieces; the new fragment lines' labels were not looked at.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 810
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 810
 floor-plan blocks. Coverage: 70.4% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. Not done here: the refresh (twelve renames wait).
 
@@ -2893,7 +2893,7 @@ tied). Corrections sections in the notes of `bw`, `tl5`, `wl`, `lc1`, `lc3`, `cd
 no coarse block is replaced; the left bus field's line says thirty-six pieces; the new fragment
 lines' labels were not looked at.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 820
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 820
 floor-plan blocks. Coverage: 70.4% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. Not done here: the refresh (fifteen renames wait).
 
@@ -2943,7 +2943,7 @@ AMB-049 (the neck), AMB-050 (the column's ties). Corrections sections in the not
 (DISPTMG's rows; the reset paragraph). Floor plan: no coarse block is replaced; `floorplan.d/eof.txt`'s
 new lines were not looked at.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 834
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 834
 floor-plan blocks. Coverage: 70.4% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. The refresh follows.
 
@@ -2986,7 +2986,7 @@ driver, and the NOR chain); two "until the rename" remarks; AMB-001 to AMB-050, 
 `cdp2`'s gates left of rows B (`tc1_ns3` = NOT `tc2_sr_q`, the chain on `cdp2_b_hl`), whose
 comparator and use are not identified.
 
-**`out/`** rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 834
+**`out/`** rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 834
 floor-plan blocks (looked at the bottom-centre logic and the left bus field's north part,
 `cache/scratch/refresh/fp13_bc.png`, `fp13_busl.png`: numbered labels, no overlap). Coverage: 70.4%
 traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
@@ -3096,7 +3096,7 @@ Windows collaborators (Developer Mode and `MSYS=winsymlinks:nativestrict`, `floc
 commit (the cause of `regs`' mis-filed handoff); `tools/mergecheck.py` checking that the last "Round N:"
 line of the notes is this run's (the slip `cdp4` run 15 caught before its push).
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 985 floor-plan
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 985 floor-plan
 blocks. Coverage: 72.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
 
 ## 2026-11-22 00:36  Handoffs: `eof` runs 52-54
@@ -3138,7 +3138,7 @@ route blocks lie inside the coarse bottom-centre block; nothing trimmed.
 **Not done, proposals left open**: committing `cache/scratch/eof/teeall.py` (the tracer's loop of
 `eof_tee.py` over a trace file's long straight `P` segments), offered by run 53 for R52.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 988 floor-plan
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 988 floor-plan
 blocks. Coverage: 72.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
 
 ## 2026-11-23 02:37 UTC  Handoffs: `eof` runs 55-62
@@ -3188,7 +3188,7 @@ transistor, so a wiring-only net shows only as the count going up; `tools/t.sh e
 (not in `eof`'s `@requires`), so a short through a `trunks` line shows only in the full extraction.
 `ports.d/bc2.txt`'s three ports met by `eof` (lines 5, 8, 9) can go: for `bc2`'s next tracer.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 996 floor-plan
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 996 floor-plan
 blocks. Coverage: 72.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
 
 ## 2026-11-23 10:50 UTC  Handoffs: `eof` runs 63-68
@@ -3237,7 +3237,7 @@ bottom-centre block; nothing trimmed.
 becomes `?C` (an item turned uncertain does not show as a difference). The earlier list's three (journal
 2026-11-23 02:37) stand.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 1,002 floor-plan
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 1,002 floor-plan
 blocks. Coverage: 73.0% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
 
 ## 2026-11-24 14:50 UTC  Handoffs: `busl` runs 17-18
@@ -3297,7 +3297,7 @@ sections (a9f6a7b, 2026-11-21 10:40) is no longer counted against `busl`, `bc1`,
 coordination; other contributors' reports change the same way when they next run `tools/costs.py`. No tool
 proposals in these handoffs; the earlier list's (journal 2026-11-23 10:50) stand.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 1,010
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 1,010
 floor-plan blocks. Coverage: 73.0% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. Not done here: the refresh (the renames above wait).
 
@@ -3376,7 +3376,7 @@ mentions one keeps the old names elsewhere in it; three rows were fixed by hand 
 circular. No equation changed status in the renames (`unsure.py --equations` before and after are
 identical but for names).
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 1,013
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 1,013
 floor-plan blocks. Coverage: 73.0% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. Cost report updated.
 
@@ -3438,7 +3438,7 @@ Corrections sections in the notes of `cdp4`, `bl0`, `bc1`, `tr1` and `regs`. Flo
 fragment lines lie inside `bc2` / `bc4`'s coarse blocks, which other pieces still need; nothing trimmed. Ports:
 `cdp4_w10808` agrees with `cdp4`'s port (same name, same layer). No tool proposals.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 1,016
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 1,016
 floor-plan blocks. Coverage: 73.0% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. Not done here: the refresh (the rename above waits; `notes/operation.md`'s closing range still says
 AMB-001 to AMB-060).
@@ -3484,7 +3484,7 @@ new fragment lines lie inside `bc4`'s coarse block, which other pieces still nee
 `lc2_w8450` meets `regs`' port (10485,17760), same name, same layer; `eof_w17734` (10441,18010) and the two
 ports facing each other across the undrawn 38 px have no partner. No tool proposals.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 1,018
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 1,018
 floor-plan blocks. Coverage: 73.0% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%. Not done here: the refresh (`notes/operation.md`'s closing ranges still say AMB-001 to AMB-060 and
 R1-R55; the renames proposed in the `rename` row wait).
@@ -3528,7 +3528,7 @@ contact). Floor plan: the new fragment line lies inside `bc4`'s and the bottom b
 which other pieces still need; nothing trimmed. Ports: `eof_w17734`'s port moved to the end pad; no partner
 (`trunks` and `clock` have no ports file). No tool proposals.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 1,019
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 1,019
 floor-plan blocks. Coverage: 73.0% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
 The refresh follows.
 
@@ -3555,7 +3555,7 @@ R1-R56, the Clocks row on `ck_b` cites AMB-062. The tracer had already written r
 reset rows (g5's input is `eof_w17734`, not `rst_ck`); no equation changed status between the two snapshots
 other than by the rename.
 
-`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 1,019 floor-plan
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 1,019 floor-plan
 blocks. The floor-plan label of `eof`'s new route said "reset copy to the clock gate", which is only the believed
 reading: changed to "wire to clock gate g5 (AMB-062)". Coverage: 73.0% traced; in some package region 99.9%;
 untraced and in no Queue row 0.4%. Cost report updated (`costs/richtw1.json`).
@@ -3665,7 +3665,7 @@ branch (`bc2` run 9, after the slip of 673ea7b). No shared tool was changed. (3)
 refresh.
 
 `out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
-transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`:
+transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (old name `ck_a_u`); `tools/signals.py --docs`:
 no former names in the documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue
 row 0.4%.
 
@@ -3979,7 +3979,7 @@ of the group's own. (4) The renames above wait for the refresh. (5) Not entered 
 edges, is as wide as the lines are apart; not looked for elsewhere.
 
 `out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
-transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no
+transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (old name `ck_a_u`); `tools/signals.py --docs`: no
 former names in the documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row
 0.4%.
 
@@ -4162,7 +4162,7 @@ UTC, one a read-only measurement run again on Fable) is already recorded as the 
 for `h_eq_r0`'s sense and AMB-062). No tool proposals.
 
 `out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931 transistors,
-0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no
+0 errors, 0 warnings; 0 names outside the glossary; 1 open join (old name `ck_a_u`); `tools/signals.py --docs`: no
 former names in the documents.
 Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
 
@@ -4217,7 +4217,7 @@ the latch on R4's match (holds through that one character, held low in reset), "
 stopped by its gate in reset as extracted), "Not established at all" (the R4 latch, the latch pairs, the MA force); AMB-001 to AMB-071,
 R1-R62. The tracers' own edits since 2026-11-25 stand.
 
-`out/` rebuilt: 2,528 nets, 4,931 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 1,051
+`out/` rebuilt: 2,528 nets, 4,931 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 1,051
 floor-plan blocks; crops of the top-left logic and the bottom row (`cache/scratch/refresh/fp_tl.png`, `fp_bottom.png`) show no
 overlapping labels or misplaced blocks. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
 `tools/signals.py --docs`: no former names in the documents.
@@ -4286,7 +4286,7 @@ What it establishes (marks as in the tracer's notes):
 - **Nothing gates `ck_b`**: AMB-062 resolved (the gate is not on `ck_b`; the wire and its sense stand). Line B is one
   metal across g6: AMB-071 resolved as reading (a).
 - **Where `ck_g6` goes** (seen, not drawn; believed): the bus line y 18455-18480 east to an end pad (12733,18467) and a
-  poly column north to the foot of the mid-right array, which is the open join `ck_a_u` ("believed `ck_a`"). So the
+  poly column north to the foot of the mid-right array, which is the open join old name `ck_a_u` ("believed `ck_a`"). So the
   horizontal counter's L3 is believed `ck_g6` = `eof_w17734` buffered twice: `hc`'s masters loaded with 0 in the
   character after the latched R0 match, outside reset (a synchronous clear; run 74 is drawing the column).
 
@@ -4303,7 +4303,7 @@ items, g1-g4 from the stripped shots, items (b)-(d) after run 72; the two leftov
 `ports.d/eof.txt`'s `eof_w16432` direction and Ambiguity 230's AMB-071 citation, carried forward), `clock` (continue)
 (the two contacts, the geometry the run left in `trace/clock.txt`, the wrong "which is ck_a" comment there), `trunks`
 (continue) (`ck_a`'s "second route" is `ck_g6`'s), `mra` (continue) (`hc`'s L3 believed `ck_g6`), the open joins row
-`ck_a_u` (the bus line is `ck_g6`'s) and the `rename` row (below). **Re-read list**: R62 done for g5 and g6; stands for
+old name `ck_a_u` (the bus line is `ck_g6`'s) and the `rename` row (below). **Re-read list**: R62 done for g5 and g6; stands for
 g1-g4 and **extended to every contact of `trace/clock.txt`** (the input row, the wiring region, the driver logic, read from
 the metal shot before the traps; two of the two contacts tested were absent), as the handoff proposed, in the same row
 (no new number). R4: no new instance. **Guide**: trap 26 extended (a dark frame with a lighter centre where a metal lies
@@ -4313,7 +4313,7 @@ AMB-062 resolved (nothing holds `ck_b` low; what remains is `h_eq_r0`'s sense, n
 resolved (reading (a)); AMB-060 unchanged. The block's Ambiguities 231, 232 (the two absent contacts, read without `?`, agreed
 by review) are written into AMB-062's resolution, not entered on their own; 233 stays local. Corrections sections in the
 notes of `clock` (summary, gate table, the run 71 and run 72 corrections), `trunks` ("What S is", A1's last paragraph, the
-`ck_a` second-route rows) and `mra` (L3 = `ck_a_u` believed `ck_g6`). Glossary: `eof_w17734`'s row still stated `ck_b` =
+`ck_a` second-route rows) and `mra` (L3 = old name `ck_a_u` believed `ck_g6`). Glossary: `eof_w17734`'s row still stated `ck_b` =
 NOR(`ck_clkn`, `ck_g4`, `eof_w17734`) before the run's own correction: marked "read until 2026-11-29". Floor plan:
 `floorplan.d/eof.txt`'s new line (11790,18610:12130,19040) lies inside `clock`'s gate row block, which still holds g1-g4;
 nothing trimmed, and that block's "one pair sits across the two phase lines" now reads "the third pair, off the phase
@@ -4338,7 +4338,7 @@ ck_a" comment): `clock`'s file, written into its row. (3) `eof`'s own leftovers 
 Cost report for the coordinator regenerated (`costs/Tom_Seddon.json`, after f1d368ff): every package shows Fable 5.2
 only; the Opus responses are all under "(coordination)".
 
-`out/` rebuilt: 2,530 nets, 4,931 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`),
+`out/` rebuilt: 2,530 nets, 4,931 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`),
 1,052 floor-plan blocks (306 labels in place, 746 numbered). Coverage: 73.9% traced; in some package region 99.9%;
 untraced and in no Queue row 0.4%.
 `tools/signals.py --docs`: no former names in the documents.
