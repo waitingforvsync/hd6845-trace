@@ -461,10 +461,21 @@ Traps, all of them real:
    and pink in chip 2's stripped shot even under a bus line that keeps its width, and the line shows a dim lengthwise
    bar there. The control must be the same kind of place (another metal over the same box's corner), not the centre
    line of the neighbouring metal over the poly. Examples: the box (11833-11877, 18342-18386) under bus lines L3 and L4
-   (a contact of L3 drawn there for one commit and refuted by review); probably the tie box of the clock gate g6's load
-   under line B at (12034,18757) (AMB-071). The same green also lies under a metal over plain field where the clean
+   (a contact of L3 drawn there for one commit and refuted by review); the tie box of the clock gate g6's load
+   under line B at (12034,18757) (AMB-071; confirmed by `eof` run 73). The same green also lies under a metal over plain field where the clean
    shot has interference colours ((13435,16700)). No earlier block is known to rest on this reading (`eof` run 72,
    2026-11-25; review round 86; the block's Ambiguity 228).
+   **A metal over the end of a poly, or over a diffusion strip it crosses, is not in contact because the metal shots
+   show a dark frame with a lighter centre.** The frame is the poly end's three edges under the line's two (28 px
+   across at (11985,18757)); the centre there is dim and orange (red 117-139 in chip 2) where a certain contact of the
+   same line 185 px east has red 176-220. The test that decides: **all three stripped shots through the centre, against
+   a certain contact of the same metal nearby** (`tools/px.py row Y X0 X1 2 acid,acid1,acid1b`): a real contact on poly
+   has a hole in each (green in both chip-1 shots, near neutral in chip 2's), a pass-over has solid poly in each. A wide
+   "contact" of a line on a diffusion strip it crosses needs a ring inside the strip's outline and pits in the clean
+   shot; the strip's own outline under the line is not a ring. `clock` drew two such contacts from the metal shot on
+   2026-11-14/15 (line B on the clock gate g6's gate poly, line A on g6's strip), and both were absent: g5 and g6 were
+   read onto the phase lines, which made AMB-062 (`eof` run 73, 2026-11-29; review round 88; the block's Ambiguities
+   231, 232; R62, extended to every contact of `trace/clock.txt`).
 27. **A thin metal over a load-tie or node box cannot be shown continuous from these photos;
    record it so the tools see it.** Over each such box a thin metal is dark for 14-55 px in both
    metal shots and the clean shot is greenish under it. Do not leave the stretch undrawn (an
