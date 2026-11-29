@@ -1049,8 +1049,9 @@ same down x 4814 and x 4836; `px.py row 4840 4790 4850 2`, the same on y 4853 an
   `D 4795,4860:4848,4908`. A second rectangle takes it to y 4851 (geometry; the tie's tongue crosses it).
 - Drawn: `P 4808,4824:4832,4846` (the tail's west end on west over the centre), `D 4806,4832:4824,4862` (the node
   north into the box), `D 4797,4851:4842,4862` (the open box to its top edge), `B 4803,4820:4830,4848`.
-- Seen and left as it is (geometry of run 4): a vertical line x 4842-4846 from y 4852 to y 4876 (75 on the row
-  y 4857), which looks like the plate's west edge 5 px west of the drawn one (x 4850).
+- The plate's west edge is a vertical line x 4842-4846 from y 4852 to y 4876 (75 on the row y 4857), 5 px west of
+  where run 4 drew it (x 4850): redrawn `P 4845,4820:4900,4878` after review round 16. The same round found the
+  open box narrower below the strip (east edge x 4838-4840 at y 4880-4898): its rectangle is split.
 
 **`na`** (`mat.py metal|metal1|acid r 4800 4850 2 4566 4624 2`; `px.py col 4819 4530 4626 2 metal,metal1,acid`;
 `px.py row 4578 4798 4852 2 metal,metal1,acid`):
@@ -1844,6 +1845,57 @@ No shape changed after the review (comments only). `tools/t.sh tl4 sameconn.py 6
 
 Round 15: no findings that change a connection.
 
+### Round 16: full review of the three-input NOR's tie and the pair's lower tie, pieces `na` and `pa` (2026-11-29 15:04 +0000, commit 66466bf1, images `review-16/`)
+
+One fresh agent (Claude Fable 5.2), a full review of the batch of two pieces (run 15; six shapes, no transistor).
+Told to suspect: at `na` whether the tail's diffusion goes on through the dark band y 4586-4596 into the box or
+ends short of it, whether the tail is diffusion and not poly, whether the plate's poly enters the box from the
+east, whether `tla`'s box (2684-2708, 5237-5266) is the same build and reads as the notes say, and whether the
+unexplained difference between the two places in chip 2's stripped shot matters; at `pa` whether the node's top
+edge is at y 4846-4850 on both flanks and the box overlaps the node's diffusion, whether `D 4797,4851:4842,4862`
+covers field or runs under a poly, whether the plate's tail crosses a diffusion, whether the box could be tied to
+something north or west of it; at both the clean shot inside the boxes and the outlines placed from profiles.
+
+Checked (seven images: `na`, `pa` and `tla`'s box at 6x in four shots, two overlays on both chip-2 shots, the
+south-east corner of `pa`'s open box; the rest with `px.py` and `mat.py`; the extraction and `unsure.py
+--equations`): every number of the notes' section that it measured again agrees (band, centre, side lines and
+south side at `na`; frame, ring and flanks at `pa`; the three controls). At `na`: the tail is diffusion
+(174-178/126-135/85-91, the leg's colour, no line across at y 4560-4582); its side lines (minima x 4811 and x 4830)
+run unbroken from y 4566 to y 4612; the band y 4586-4596 is the north edge of the plate's tab carried on west (the
+row y 4591 is dark from x 4808 to x 4846); the tab reaches the box's east line with no field between (row y 4604);
+field west and south of the box in both chip-2 shots. `tla`'s box is the same build (tail, pocket, tab and bottom
+line all at -2124,+648; `tla`'s trace has the same three items) and chip 1's clean shot there is tan from tail to
+centre (saddles 136-163 against lines 38-64). The unexplained difference does not matter, in its view: at the copy
+chip 1's clean shot too has only a saddle between tail and box (82-105 at y 4580-4584, against side lines 23-45),
+and it reads the master's bright band in chip 2's stripped shot as W's ghost (its interpretation, not a
+measurement). At `pa`: the node's top edge is at y 4848 on both flanks in three shots and fades under the box
+(52-69 in chip 2's metal shot); line 2 exists only at x 4802-4830; field north (y 4808-4814) and west (x 4796-4800)
+of the box, so it has no other tie; field north of the tail, so it makes no transistor; `D 4797,4851:4842,4862`
+covers no field and stops short of the plate. Chip 1's clean shot puts the node's top line at y 4858-4862 right
+across `pa`, the flanks included; `la` (y 4100-4102) reads the same way there and its master under W is tan across
+(saddles 139-157), so it took that for rendering. Extraction: 0 errors, no transistor at either box, `tl4_w4545`
+FIRM, `tl4_w4850` depends only on `?P 4620,4908:4642,4924`. Could not check: the diffusion itself through `na`'s
+band in the open; poly through either box's east line; whether either box is a buried contact and not poly over
+thin oxide (no photo shows it at any box); `pa` has no copy under metal and rests on its match with `la`.
+
+The reviewer reported no finding that changes a connection and two of geometry. Both confirmed by the tracer:
+
+1. **The lower load plate's west edge is at x 4842-4846, not x 4850** (geometry only: the load's channel is about
+   5 px longer, same nets; run 15 had seen it and left it). Confirmed: `mat.py metal r 4826 4862 2 4852 4916 4`
+   has the edge line at x 4844 (69-82 on the rows y 4856-4872) and poly from x 4846, and `mat.py acid rg` the same
+   is red over green by 32-67 from x 4846 on the rows y 4860-4868. Fixed: `P 4845,4820:4900,4878`.
+2. **The node's open box is narrower below the strip** (geometry only; outside run 15's lines): at y 4880-4898 its
+   east edge is at x 4838-4840 and a pocket east of it (4842-4852, 4884-4896) is not diffusion; `D 4795,4860:
+   4848,4908` covered it. No poly lies on it. Confirmed: the same matrices, rows y 4884-4896: plain to x 4834, the
+   edge line at x 4838-4840 (40-59), the pocket 60-102 with red minus green 0-24 in the stripped shot, and a line
+   across x 4838-4856 at y 4876-4880 (the strip's lower edge) above it. Fixed: the rectangle is split,
+   `D 4795,4860:4848,4878` and `D 4795,4876:4839,4908` (overlay `r15_ov_pa2.png`).
+
+`tools/t.sh tl4 sameconn.py 66466bf1`: `connections identical`; `.venv/bin/python tools/sameconn.py 66466bf1`:
+`connections identical`.
+
+Round 16: no findings that change a connection.
+
 ## Not done
 
 - **After run 15: the strip's uncertain items** (`grep -n '^?' trace/tl4.txt`), each to be read at its own place
@@ -1866,8 +1918,6 @@ Round 15: no findings that change a connection.
     the lower node's (4801-4826, 3518-3547), and the lobe `?D 4662,3404:4703,3438` (Ambiguities 4, 6).
   Done: the two inverters (run 13), the latch at y 3906-4390 (run 14: its cells' own uncertain tie items stay, with
   the firm ties on them), the three-input NOR's tie and the pair's lower load's tie (run 15).
-- Geometry seen in run 15 and left: the pair's lower load plate's west edge south of y 4850 looks like x 4844-4846
-  (a vertical line from y 4852 to y 4876), drawn x 4850.
 - `ck_out`'s track x 7840 north of `bc3`'s pad (7840,17648) (`bc3` draws it to y 16640; the follower ends
   (7837,16386)); `eofw`'s open poly east of the corner pad (7446,8732) into `cdp3`'s gate column: more
   loads of the clock, in other packages' ground.

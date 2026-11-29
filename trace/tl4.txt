@@ -323,12 +323,13 @@ C 4580,4850
 M 4581,4840 y5110 w=12
 N P 4640,4850 tl4_w4850
 D 4715,4848:4797,4875                 # the node under RA
-D 4795,4860:4848,4908                 # east in the open ...
+D 4795,4860:4848,4878                 # east in the open ...
+D 4795,4876:4839,4908                 # ... narrower below the strip: east edge x 4838-4840 at y 4880-4898, field in the pocket (4842-4852, 4884-4896) (review round 16; was one rectangle to x 4848)
 D 4812,4900:4850,4965                 # ... and a leg south to the VSS band
 D 4840,4850:4912,4875                 # strip under the lower load plate
 D 4908,4805:4960,4878                 # VCC box
 C 4928,4838 s=22x40
-P 4850,4820:4900,4878                 # lower load plate
+P 4845,4820:4900,4878                 # lower load plate (west edge line x 4842-4846, poly from x 4846 in chip 2's stripped shot: review round 16; was drawn from x 4850)
 P 4855,4750:4878,4825                 # its stub north, under the thin metal ...
 P 4800,4752:4860,4776                 # ... and west across the upper node's leg
 # the plate's tail west onto a heavy box on a tail of the node: the tie, uncertain as in the
