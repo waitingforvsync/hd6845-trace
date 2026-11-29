@@ -10,4 +10,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 4967-5683 x 2500-6350 |
 | What | tl5 run 3 (continue): the strip's uncertain load ties (AMB-026: the two inverters tl5_inv, the top inverter, the three latches' cells) read at their own places; then the re-read items that name tl5 (R41 thin metal W, R42, R43, R46) |
 | Branch | tl5 |
-| Status | tracing (part merged d794ca2 at 2026-11-29 09:31 -0600) |
+| Status | tracing (part merged 19daf81 at 2026-11-29 12:38 -0600) |
