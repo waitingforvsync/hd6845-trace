@@ -250,8 +250,9 @@ M 4928,3232 y3335 w=44
 #   ras_o0_alt2 = NOT tl5_w4503
 #   tl5_w4937 = NOT tl4_w4068
 # Overlays inv_a.png (4x clean), inv_c2.png (4x chip-2 stripped); rows rd_a.png (2.35x clean);
-# pads and contacts pi1.png, pi2.png (4x, two shots). The ties of the plates' tabs are the
-# master's uncertain items.
+# pads and contacts pi1.png, pi2.png (4x, two shots). The ties of the plates' tabs are uncertain
+# items in the cell (bc3 and lc2 place copies of it, and each copy's tie has to be read where it
+# is); at this file's two places they are drawn firm below the cell (run 3).
 @cell tl5_inv
 D 5088,4813:5145,4864                 # node under RC (y 4813-4838), the gate, down to the VSS box
 D 5091,4860:5145,4910                 # VSS box
@@ -292,6 +293,28 @@ P 5518,4963:5560,4998
 C 5538,4980
 # RC over the two units
 M 5104,4790 y5045 w=46
+# ---- The two load ties, read at their own places (run 3, 2026-11-29; AMB-026). The cell keeps its uncertain
+# tab and box (4989-5037, 4852-4888); what follows is the tie drawn firm at inverter 1 and at inverter 2, outside
+# the cell: it lies on the cell's uncertain items and joins the same two nets (the plate and the node).
+# The mirror image of tl1's inverter tie (trace/tl1.txt, box (2712-2748, 4291-4318), its run 9).
+# Inverter 1: a box below the east part of the plate's lower band: top band y 4856-4862, centre x 5004-5016,
+# y 4865-4874 (plain in chip 1's metal shot), outlines x 4996-5000 and x 5020-5024, bottom band y 4877-4880; field
+# west and south of it. The node's tail lies under thin metal W (x 5031-5045), whose margin protected the clean
+# shot as far west as x 5020: on the box's rows (y 4864-4876) it is tan from the tail to salmon at x 5022-5026
+# with no dark line between (146-182 red, a dip to 147-162 at x 5028-5030), where on the rows beside the band
+# (y 4836-4860) the same columns are dark and green (53-133: field between band and tail); chip 2's stripped
+# shot has the band's east edge line (25-42 at x 5023-5026) fading on the box's rows (63-114).
+# Inverter 2: the same 130 px south, number for number (tools/tl5_mat.py; notes, "Run 3").
+# Not seen at either: poly through the box's top band (the standing of every buried contact). In both metal
+# shots the box's east side carries a line (37-42 / 50-67 at x 5022-5024) under W's own edge.
+D 5030,4826:5047,4880                 # inverter 1: the tail under thin metal W (west edge x ~5029, east edge x ~5048, bottom y ~4879; the cell has it 6 px west)
+D 5012,4864:5034,4877                 # its tongue west into the box
+P 5000,4848:5019,4875                 # the band's poly down into the box (the band's bottom edge is 3 px lower at x 5002-5017)
+B 4996,4857:5027,4882
+D 5030,4956:5047,5010                 # inverter 2: tail
+D 5012,4994:5034,5007                 # tongue
+P 5000,4978:5019,5005                 # the band's poly down into the box
+B 4996,4987:5027,5012
 
 # ====================================================================
 # The north rows: poly rows from the west (out of tl4's strip) to the pads of the tracks' north
