@@ -699,3 +699,24 @@ N M 2698,15200 bl0_w15412
 @alias bl0_w15412 mal_frc_m7
 @alias bl0_w15412 mal_frc_m8
 @alias bl0_w15412 mal_frc_m9
+# Run 8 (2026-11-29), piece frc2: the force line south of bl0's pad (2700,15999). notes/blocks/tl1.md, "Run 8".
+# (10) the thin metal x 2692-2705 on south from bl0's metal (trace/bl0.txt: M 2700,15972 y16026) past MA copies
+# m10 (placed as m0-m9) and m11, m12, m13 (flipped north-south). Each copy's pad is a tab of it, as in m0-m9.
+# Under it in each copy the same passage (2x mosaics of m11-m13; text maps): node a's poly column (dim), the
+# gate strip under the pad's row, the edge lines of two narrow rows, the west edge of a small undrawn unit, the
+# cell's output poly row; between m10 and m11 two poly rows (y 16663-16678, 16815-16830). No ring, no hole in
+# the clean shot, no widening anywhere but at the tabs.
+M 2699,16018 y18731 w=14
+M 2698,16275 x2714 w=30
+M 2698,17198 x2714 w=30
+M 2698,17848 x2714 w=30
+M 2698,18499 x2714 w=30
+# (11) the line ENDS at y 18731, over the south edge of copy m13's output poly row (mal: x 2556-2776,
+# y 18713-18736); bare ground south of it to the rail's arm at y 18777. Read as NO contact onto the row: both
+# metal shots and both chip-1 stripped shots show the end like the plain crossings of the same row in m11 and
+# m12 (no ring of its own, no hole, no widening). Chip 2's stripped shot alone has a bright oval under the end
+# (notes, Ambiguities, run 8). A contact would tie the reset copy to MA13's latch output.
+@alias bl0_w15412 mal_frc_m10
+@alias bl0_w15412 mal_frc_m11
+@alias bl0_w15412 mal_frc_m12
+@alias bl0_w15412 mal_frc_m13
