@@ -1362,6 +1362,18 @@ None of readings (a)-(c) as posed: the wire and its sense stand, the gate is not
 to an end pad (12733,18467) and a poly column north, believed the horizontal counter's L3 (the open join `ck_a_u`; `eof`
 run 74 is drawing it).
 
+Updated 2026-11-30 (`eof` run 74, piece `l3h`; review round 89, no finding that changes a connection): the wire is
+drawn. `ck_g6`'s bus line ends on a pad with a contact (12739,18470); the pad's poly is a column x 12733-12756 north
+under 32 metals of the bottom bus field, a row west along y 16952 and a contact pad (12634,16952) on the foot of line
+L3 of the horizontal counter's eight rows (firm for the wire as drawn; `mra`'s own line above the foot is Re-read items
+R63, R64). So `hc#_nx_g` = NOR(`ck_g6`, `hc#_nx_n`): the horizontal counter's masters are loaded with 0 in the character
+after the one in which the latched R0 match is high, outside reset. What was left of this entry, `h_eq_r0`'s sense on a
+match (not re-read), now decides in which character `hc` is cleared; AMB-068 (`rst_a_n`'s tie) marks the same line. Two
+readings of that wire carry no `?` and are the block's Ambiguities 234 and 235, agreed by the reviewer and recorded here
+rather than as entries of their own: no tap at any of the 32 crossings (read as none: no pad, and the chip-1 stripped
+shots show no hole where a certain contact of the same poly has one); the pad (12634,16952) is on the metal beside it
+(read as yes: a tab at the foot of L3's metal over the contact). The block's 236 and 237 are local.
+
 ## AMB-063: `rsel2`'s thin metal x 14347 over two boxes of the write-strobe gate column (2026-11-27)
 
 From `sel`'s re-read R3 (Matt Godbolt; review round 1, the block's Ambiguity 4). The thin metal x 14347 (`rsel2`) is
@@ -1442,6 +1454,13 @@ brighter band, as in `rdp3_lat`); from the block a narrow diffusion runs north i
 firm) to the south-west corner of the contact box of line X's metal (13907-13958, 15892-15945), where one weak line
 lies across the neck. **Adopted: strip and neck there** (`?D`), the device tagged `kind=hold`. It does not enter the
 equations. Would settle it: the simulation (does the latch hold while `ck_out` is low), not these photos.
+
+Updated 2026-11-30 (`eof` run 74): this number is also cited for "`rst_a_n`'s load tie" (the glossary, the master list,
+`eof`'s notes). What marks `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) in the extraction is the tie box that joins the plate
+of the latch's load, `bd1_q3`, to `h_eq_r0_q_n` (`@alias h_eq_r0_q_n bd1_q3`; `tools/unsure.py --equations rst_a_n`:
+without the uncertain items the NOR reads NOR(`bd1_q3`, `rst_a`)), an item of the same latch; the hold device above
+does not enter the equations. That tie now also marks the horizontal counter's clear: `ck_g6` = NOT `rst_lat` =
+`rst_a_n` buffered, on line L3 of `hc`'s eight rows (the wire from `rst_a_n` to L3's foot is firm).
 
 ## AMB-069: `tl1_w5978`'s thin metal over the tie of `clk_tl`'s load (2026-11-29)
 

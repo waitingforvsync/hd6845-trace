@@ -296,6 +296,13 @@ Traps, all of them real:
    metal bus, the clean shot's colour under the metal drifts between salmon and
    yellow-green by the row, so colour alone finds "contacts" at every crossing. A real tap
    there has a widened pad.
+   Two more ways a crossing field misleads (`eof` run 74, 2026-11-29, the column x 12733-12756
+   under the bottom bus field): (i) chip 2's stripped shot can render a poly column pale and
+   near neutral between two dark red edges along its whole length, in the gaps and under the
+   metals alike (135/113-129/72-82 at the centre there), so its red minus green reads "hole"
+   at every crossing and decides nothing; the two chip-1 stripped shots, each with a certain
+   contact of the same poly as the control, are what decide. (ii) A residue blot on chip 1's
+   clean shot over a crossing is read in chip 2's two shots.
 16. **A metal that runs up to a pad's ring is not thereby on the pad.** A second line can
    pass a pad at minimum spacing, turn a corner there, and lie on the poly that leaves
    the pad, so that at 3x it looks like the pad's own line going on. Tests: (a) start

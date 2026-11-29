@@ -726,3 +726,28 @@ Wiring channel, from the second run: seven vertical metal lines
   with 0 in the character after that match (a synchronous clear at the end of the scan line), not part of the clocking.
   "As extracted: `na = NOT ck_a`" is to be read with `ck_a_u` for `ck_a`. Believed until `eof` run 74 draws the column
   x 12728-12748; the label's rename to `ck_g6_u` is proposed for the refresh.
+
+## Corrections (coordinator, from the handoff of `eof` run 74, 2026-11-30)
+
+- The correction of 2026-11-29 above ("**Believed `ck_g6`** ... Believed until `eof` run 74 draws the column x 12728-12748;
+  the label's rename to `ck_g6_u` is proposed"): the column is drawn (`notes/blocks/eof.md`, "Run 74", piece `l3h`; review
+  round 89, no finding that changes a connection), so "believed" goes: **L3 of rows r11-r18 is `ck_g6`**, on a firm wire.
+  The poly behind the contact at the foot of L3 (centre (12634,16952), not (12631,16954)) runs east along y 16952 and
+  south on x 12733-12756 under 32 metals of the bottom bus field, with no tap, to the end pad of the clock gate row's bus
+  line (contact (12739,18470)), which is g6's output and is on neither phase line. The label's rename is onto `ck_g6`
+  (the refresh of 2026-11-30), not `ck_g6_u`.
+- So, in the body: "L3 (believed `ck_a`)" in the `na` bullet, "As extracted: `na = NOT ck_a`", the lines' table ("`ck_a` by
+  `trunks.md` (second route, not drawn there)"), "L3 = `ck_a` (second route) ... identity by position at the bottom end
+  only", "`ck_a` pull-down of `na`" and the three-counter table's "trunks' notes take the poly behind it for a second
+  `ck_a` route (seen at 0.9x only)" are all to be read with `ck_g6` for `ck_a`: `na` (`hc#_nx_g`) = NOR(`ck_g6`,
+  `hc#_nx_n`) for all eight bits. It is a clear term, not part of the clocking: `ck_g6` = NOT `rst_lat`, high outside
+  reset only while the latched R0 match is high, so `hc`'s masters are loaded with 0 in the character after the one in
+  which the count matched R0 (marked for what the line carries: `rst_a_n`'s tie, `h_eq_r0`'s sense on a match, this
+  cell's own uncertain items). `rc_l3` and `hsw_l3`, the same line of the other two counters, are still open ends.
+- Two Re-read items for this block's lines L1-L3 (master list): **R63**, L3's thin metal is drawn plain over the
+  buried-contact box of each row's cell, where the metal shots are dark for about 39 px (at the last row's box
+  (12579-12601, 16795-16827) and at row hc1's copy; trap 27: each such stretch is `?M`); **R64**, the lines are drawn
+  straight at their x in a row's body while the metal steps 22-25 px east in the top 100 px of every row and below the
+  last row, so that at the array's foot the drawn L3 lies for 90 px (y 16850-16940) on bare ground between the real L2
+  and the real L3 (trap 33). `eof`'s piece `l3h` draws the real metal from the pad up onto the drawn line at
+  y 16800-16844; `trace/mra.txt` is not changed.

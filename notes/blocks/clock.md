@@ -283,3 +283,16 @@ the bundle that climbs the left bus field. Seen at 1x; not in the trace.
   ck_a"), left in the file for this package.
 - R62 stands for g1-g4 and is extended to every contact of `trace/clock.txt` (read from the metal shot before the traps;
   two of the two contacts tested at g6 were absent; trap 26).
+
+## Corrections (coordinator, from the handoff of `eof` run 74, 2026-11-30)
+
+- The correction of 2026-11-29 above, g6's Output ("east to an end pad (12733,18467) and a poly column north (not drawn;
+  believed the horizontal counter's L3, the open join ...; `eof` run 74)"): the pad's contact is at (12739,18470), and
+  the column is drawn by `eof` (piece `l3h`; `notes/blocks/eof.md`, "Run 74"; review round 89): x 12733-12756 north under
+  the bottom bus field with no tap, west along y 16952 to a contact pad (12634,16952) at the foot of line L3 of the
+  horizontal counter's eight rows. **`ck_g6` is the horizontal counter's L3** (firm for the wire): `hc#_nx_g` =
+  NOR(`ck_g6`, `hc#_nx_n`), the counter's clear in the character after the latched R0 match (marked for what the line
+  carries).
+- Left in `trace/clock.txt` for this package (geometry, no net differs): the bus metal y 18455-18480 is drawn twice
+  and the second piece runs 10 px past the end pad's centre; this file draws no contact on the end pad (it is in
+  `trace/eof.txt`).

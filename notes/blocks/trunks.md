@@ -695,3 +695,16 @@ along the top of the central datapath) is the gap.
   row): that is `ck_g6`'s line, not `ck_a`'s, since g6 is not on line A (believed until `eof` run 74 draws the column;
   it is the open join `ck_a_u`). `ck_a`'s route up the array's right edge (line A's end contact (13085,18709), the
   rail x 13013-13037) is unaffected.
+
+## Corrections (coordinator, from the handoff of `eof` run 74, 2026-11-30)
+
+- The correction of 2026-11-29 above ("that is `ck_g6`'s line, not `ck_a`'s ... believed until `eof` run 74 draws the
+  column; it is the open join"): the column is drawn (`notes/blocks/eof.md`, "Run 74", piece `l3h`; review round 89), so
+  it is no longer believed and no longer an open join. What these notes take for a second `ck_a` route into the
+  mid-right array's bottom row is `ck_g6`'s wire to line L3 of the horizontal counter's eight rows: the bus line
+  y 18455-18480 ends on a pad with a contact at (12739,18470) (not (12740,18471)), the poly column is x 12733-12756
+  (not 12733-12757) and has no tap at any of the 32 metals it passes under (thirty lines of the bottom bus field, the
+  wide metal y 17040-17090, `ck_b`'s metal y 16990-17004), it turns west at y 16952 and ends on a contact pad centred
+  (12634,16952) (not (12631,16954)), a tab at the foot of L3's metal. `ck_a` has no second route.
+- R4: the bus metal y 18455-18480 from g6's pad to the end pad was read by the two-chip test (`tl5_tracks.py h 18467
+  12085 12775`) and by the review of run 73: as drawn.

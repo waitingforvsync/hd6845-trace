@@ -4342,3 +4342,76 @@ only; the Opus responses are all under "(coordination)".
 1,052 floor-plan blocks (306 labels in place, 746 numbered). Coverage: 73.9% traced; in some package region 99.9%;
 untraced and in no Queue row 0.4%.
 `tools/signals.py --docs`: no former names in the documents.
+
+## 2026-11-29 23:39 UTC  Handoffs: `eof` run 74
+
+One handoff file, applied by the coordinator (on Fable 5.2; coordination, no tracing): `eof` run 74 (piece `l3h`;
+waitingforvsync's claim, traced on Fable 5.2 in richtw1's session on 2026-11-29/30; merged 7b73b4f; **claim released**
+with it). Wiring only: no transistor added or removed, no uncertain item, **one join, which closes the master list's
+last open join**. Active claims: `tl5` (mattgodbolt), not touched. Full extraction on main: 2,529 nets (2,530 before:
+the open join's net is now `ck_g6`'s), 4,931 transistors, 0 errors, 0 warnings; 1,047 of 1,464 equations firm (as
+before); 113 nets joined only through uncertain items, 1,193 uncertain items (as before); 0 names outside the glossary,
+**0 open joins**. Spot check of the overlay against the metal shot and the clean shot: the two ends of the new wire
+(`cache/scratch/refresh/hR-20261130-eof74-pad.png`: the end pad of the bus line y 18455-18480, a bright centre in a dark
+ring at (12739,18470) and the poly column leaving north; `-l3foot.png`: the row along y 16952, the contact pad
+(12634,16952) and the tab of L3's metal on it): as drawn.
+
+What it establishes (marks as in the tracer's notes):
+
+- **`ck_g6` is the horizontal counter's line L3** (traced; firm for the wire; review round 89, a full review, no
+  finding that changes a connection). The bus line of the clock gate row's g6 ends on a pad with a contact
+  (12739,18470); the pad's poly runs 1,520 px north on x 12733-12756 under 32 metals (thirty lines of the bottom bus
+  field, the wide metal y 17040-17090, `ck_b`'s metal) with no tap, turns west at y 16952 and ends on a contact pad
+  (12634,16952), a tab at the foot of the metal `mra` has as L3 of rows r11-r18. Extraction: `hc#_nx_g` =
+  NOR(`ck_g6`, `hc#_nx_n`) for all eight bits (DEPENDS, on the counter cell's own items); `ck_g6` = NOT `ck_g5` FIRM.
+- **The first counter clear traced to its source** (marked: the tie on `rst_a_n`'s NOR, `h_eq_r0`'s sense on a match
+  (not re-read), the counter cell's own uncertain items): `ck_g6` = `eof_w17734` two slow inverters later = NOT
+  `rst_lat` = NOT `rst_a` AND `h_eq_r0_q`. Outside reset it is high while the latched R0 match is high, so the
+  horizontal counter's masters are loaded with 0 in the character after the one in which the count matched R0. During
+  reset `rst_a` holds the line low: this line does not clear `hc` in reset (as extracted).
+
+`notes/operation.md`: brought in line by the tracer on the branch (the `hc` paragraph under Counters: "It is `ck_g6`";
+the first Clocks rows); checked against `tools/unsure.py --equations`; the header and the rest are the refresh's, which
+follows this entry.
+
+Applied: master list rows `eof` (run 74; claim released; Next: what the clear still rests on, `rc_l3` and `hsw_l3`,
+R56's other items for AMB-060, g1-g4 from the stripped shots (R62), items (b)-(d) after run 72; the two leftovers for
+this package's own files carried forward once more: `ports.d/eof.txt`'s `eof_w16432` direction, Ambiguity 230's
+AMB-071 citation), `mra` (continue) (L3 of r11-r18 has its source; `rc_l3`, `hsw_l3` still open ends; R63, R64),
+`trunks` (continue) and `clock` (continue) (the "second `ck_a` route" is `ck_g6`'s wire, drawn; the end pad's contact
+is at (12739,18470)), the **Open joins** table (the horizontal counter's L3 row goes: none left; the two rows that
+remain are aliased across a `?`), the `rename` row (the label goes onto `ck_g6`, not `ck_g6_u`: the refresh's).
+**Re-read list**, both proposals taken, for `mra`: **R63** (lines L3, and by the same build probably L1 and L2, are
+drawn plain over each row's buried-contact box, where both metal shots are dark for about 39 px; by trap 27 each such
+stretch is `?M`; region 12480-12620 x 7130-16940; until done, "firm" for the wire from `ck_g6` to each bit's gate
+means firm up to the array's foot) and **R64** (L1-L3 drawn straight at their x in a row's body while the metal steps
+22-25 px east at each row's top and below the last row: the drawn L3 lies for 90 px on bare ground between the real
+L2 and the real L3; geometry as far as known; trap 33). R4: one more stretch read as drawn (the bus metal y 18455-18480
+from g6's pad to the end pad), written into its row. **Guide**: no new trap; trap 15 extended by the handoff's two
+points (chip 2's stripped shot can render a poly column pale between two dark red edges along its whole length, so
+its red minus green reads "hole" at every crossing and decides nothing: the chip-1 stripped shots with a certain
+contact of the same poly as the control decide; a residue blot on chip 1's clean shot is read in chip 2's two shots).
+**Ambiguities**: no new number. AMB-062 (resolved) gets the run's result and the block's Ambiguities 234, 235 (no tap
+at any of the 32 crossings; the pad (12634,16952) is on the metal beside it: both read without `?`, agreed by review),
+written into it as 231, 232 were, not entered on their own; 236, 237 stay local. AMB-068 gets a note (below).
+Corrections sections in the notes of `mra` (L3 = `ck_g6`, "believed" withdrawn; the body's `ck_a` readings of L3; R63,
+R64), `trunks` (the second-route rows; the coordinates) and `clock` (g6's Output; what is left in `trace/clock.txt`).
+Floor plan: `floorplan.d/eof.txt`'s new line (12722,16930:12767,18492, the clear line) lies in the bottom bus field's
+coarse block, which other pieces still need: nothing trimmed. Ports (`tools/ports.py --prefix eof`): 108 meetings, 133
+without a partner (one fewer: run 73's `ck_g6` port is gone, the wire leaves the package nowhere).
+
+**For the owner**: (1) the documents cite AMB-068 for "`rst_a_n`'s load tie" (the glossary, the master list, `eof`'s
+notes, this journal), but the entry is the latch's hold device and says it "does not enter the equations". What marks
+`rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) in the extraction is the tie box joining the load's plate `bd1_q3` to
+`h_eq_r0_q_n` (`tools/unsure.py --equations rst_a_n`: without the uncertain items, NOR(`bd1_q3`, `rst_a`)). Written
+into AMB-068 as an update rather than given a number of its own; say if it should have one. (2) `trace/mra.txt` is not
+changed by the run (R63 and R64 are `mra`'s). (3) The two floor-plan proposals of run 73's handoff (`floorplan.d/cdp1.txt`,
+`floorplan.d/rde.txt`) are still not applied.
+
+Cost report for this machine regenerated (`costs/richtw1.json`): every package shows Fable 5.2 only; the Opus and
+Haiku responses are all under "(coordination)".
+
+`out/` rebuilt: 2,529 nets, 4,931 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins,
+1,053 floor-plan blocks (307 labels in place, 746 numbered). Coverage: 73.9% traced; in some package region 99.9%;
+untraced and in no Queue row 0.4%.
+`tools/signals.py --docs`: no former names in the documents.
