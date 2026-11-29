@@ -1806,6 +1806,39 @@ before the run (`tools/sameconn.py 076c631`).
   on gate g5 and line B, Ambiguity 230). So "a wrong sense in a unit or in what `rst_a` is" was the second:
   AMB-062's reading (b) is what the trace gives, and the wire between is right.
 
+**Run 73** (richtw1's session, Claude Fable 5.2, claimed 2026-11-29 22:34 +0100; piece `g56`; no transistor
+added or removed, two contacts of `trace/clock.txt` removed; **two connections change**).
+
+- **Gates g5 and g6 of the clock block's gate row are on neither phase line** (traced: re-read from the
+  three stripped shots against controls; the fix to `trace/clock.txt` is commit ec24d72 on the branch).
+  `clock` had drawn, from the metal shot on 2026-11-14/15, a contact of line B (`ck_b`) on the top end of
+  g6's gate poly at (11985,18760) and a wide contact of line A (`ck_a`) on g6's strip (11968-12028,
+  18703-18720). Neither is in the photos (Ambiguities 231, 232). So g5's output reaches g6's gate by its
+  poly link only, and g6's output is not on line A: **`ck_g5` = NOT `eof_w17734`, `ck_g6` = NOT `ck_g5`**
+  (firm; two inverters in series, each with a plain diffusion rectangle on its input or output net: slow
+  stages), and **nothing but the driver logic pulls `ck_a` or `ck_b`**: the extraction no longer has
+  `ck_b` = NOR(`ck_clkn`, `ck_g4`, `eof_w17734`) or `ck_a` = NOR(`ck_b`, `ck_g2`, `clk_b`) (those equations
+  existed only through g5's and g6's depletion loads on the two lines; the lines are the push-pull outputs of
+  the driver logic, pulled down by `ck_clkn`, `ck_g4` and by `clk_b`, `ck_g2`, as `notes/blocks/clock.md` has
+  them).
+- **Ambiguity 226 and AMB-062 fall away by reading (c)**: the gate that "held `ck_b` low" does not touch
+  `ck_b`. `eof_w17734` (= NOT `rst_lat`: outside reset high only in the character of the latched R0 match,
+  `bd1` run 5) is buffered twice and leaves the gate row east.
+- **Line B over g6 (Ambiguity 230) is one metal with no contact**, read against the same line over the tie
+  boxes of g1 and g5: the stretch without metal brightness is the line over g6's tie box.
+- **Where `ck_g6` goes** (seen, not drawn; the next piece): its poly column up through the VCC band to the
+  pad (12108,18467), the bus line y 18455-18480 east to an end pad with a contact (12733,18467), and from that
+  pad a poly column x 12728-12748 north under every line of the bottom bus field to the foot of the
+  mid-right array at about (12742,16900). The master list's open join `ck_a_u` ("the horizontal counter's L3
+  line: poly from (12631,16954) to the `ck_a` bus line at (12740,18471), followed but not drawn") is this
+  column, named for `ck_a` because g6 was read as driving line A. **Believed, until the column is drawn: the
+  horizontal counter's L3 is `ck_g6`**, i.e. `eof_w17734` two slow inverters later, the latched R0 match
+  outside reset: the counter's masters would be loaded with 0 in the character after the latched match.
+- **Checks**: full extraction 2,530 nets (2,528 before: the two nets `ck_g5`, `ck_g6` are new), 4,931
+  transistors, 0 errors, 0 warnings; `tools/unsure.py --equations ck_g5`, `ck_g6`: FIRM;
+  `.venv/bin/python tools/sameconn.py 12911d5`: the differences are g5's and g6's four transistors' nets and
+  the four equations named above, nothing else; `tools/signals.py`: 0 names outside the glossary.
+
 ## Inventory
 
 | Piece | Where | What |
@@ -6902,6 +6935,97 @@ contact that review round 86 refuted (Ambiguity 228).
 - **Extraction**: as before the run (2,515 nets; `ck_b` = NOR(`ck_clkn`, `ck_g4`, `eof_w17734`), `eof_w17734`
   = NOT `rst_lat`, both firm). The piece adds a plain diffusion to the net `eof_w17734`.
 
+### Run 73: gates g5 and g6 of the clock gate row re-read from the stripped shots (piece `g56`)
+
+Region x 11790-12130, y 18610-19040, and line B's and line A's whole length for the controls. No geometry of
+`trace/eof.txt` changed; the piece's change is two contacts taken out of `trace/clock.txt` (commit ec24d72)
+and two names put there (`ck_g5`, `ck_g6`). Images `cache/scratch/eof/r73_*.png`; measurements with their
+commands in `cache/scratch/eof/survey.md` ("Run 73").
+
+**What `clock` had** (from the metal shot, 2026-11-14/15): g5, a copy of the tall-load inverter of g1, with
+its gate on the bus piece of `eof_w17734`; its output poly by a link y 18935-18960 onto the foot of g6's gate
+poly, **and that gate poly's top end contacted by line B** (`C 11985,18760`), so g5's output was `ck_b`; g6
+with a wide strip from its supply contact through a load gate, **a wide contact of line A on the strip**
+(`C 11968,18703:12028,18720`), so g6's output was `ck_a`.
+
+**The three certain contacts used as controls**, all within 250 px on the same two lines and the same poly:
+
+| Contact | Clean shot (`acid1b`) | Chip 1's other stripped shot (`acid1`) | Chip 2's stripped shot (`acid`) | Metal shots |
+|---|---|---|---|---|
+| line B on V1's poly (12170,18756) | hole 10-14 px, 153-165/153-170/91-102, in cream poly 222/170/122 | green, 126-161/158-190/88-109 | near neutral, 172-179/161-167/92-95 | dark ring 12162-12168 and 12184-12190, centre B-D (red 176-220) in both |
+| line A on V2's poly (12235,18711) | hole at x 12228-12236, y 18706-18716 (`g` in the text map) | green, 135-152/159-165 | 178-183/155-176 | bright centre C-D in a ring in both |
+| the capacitor's metal on the link (11940,18947) | green hole in a salmon pad (`r73_h2`) | not measured | whitish patch with a green centre (`r73_h2`) | (`clock`'s) |
+
+Commands: `tools/t.sh eof textmap.py 12146 18738 12206 18774 2`, `textmap.py 12210 18694 12262 18728 2`,
+`px.py row 18752 12164 12190 2 acid,acid1`, `px.py row 18711 12224 12244 2 acid,acid1`, `px.py row 18756
+12152 12200 3 acid1b,metal,metal1`.
+
+**1. Line B has no contact on the top end of g6's gate poly** (Ambiguity 231). The gate poly ends under
+line B as a box x 11972-11998, y 18753-18770. Through its middle (`px.py row 18758 11968 12002 2
+acid,acid1`; `px.py row 18756 11940 12072 3 acid1b,metal,metal1`): solid poly in all three stripped shots
+(chip 2 160-184/131-145/56-79; chip 1's other 198-223/121-151/87-108; the clean shot salmon
+189-198/119-135/85-105 over x 11979-11991), no hole in any; in the metal shots a dark frame 28 px across
+(the box's three edges and the line's two) round a centre that is dim and orange (chip 2 117-139/86-107/39-47,
+chip 1 149-185/102-123/28-45) where the certain contact has red 176-220. The metal is not widened. The same
+dark frame with a dim centre lies on line B over the tie boxes of g1 (x 11294-11322, centre 109-134/103-110)
+and g5 (x 11904-11925), where a contact would short an inverter's output to its input.
+
+**2. Line A has no contact on g6's strip** (Ambiguity 232). `textmap.py 11952 18622 12044 18728 3`: over the
+strip (x 11967-12027) line A is bright C-E along y 18715 exactly as it is west of the strip (x 11952-11958),
+with no ring inside; what frames the stretch is the strip's own outline (x 11958 and x 12035). The clean
+shot under it is flat tan (red minus green 8-23) with no hole or pit over 60 x 17 px
+(`tl5_tracks.py h 18711 11060 13095`: no green stretch at x 11965-12030). 60 px north on the same strip the
+supply contact shows rings in both metal shots and holes in the clean shot at (11976-11982, 18637-18643) and
+(11994-12000, 18637-18640).
+
+**3. Line B is one metal across g6, with no contact** (Ambiguity 230, closed; Ambiguity 233). East of the
+gate poly's box neither metal shot has bright metal for x 11998-12025 and the clean shot is olive there
+(`px.py col 12014 18698 18812 4`: 141/134/96 over y 18746-18766, against tan 196/177/130 for the same
+diffusion under line A and under the VSS rail). Run 72 left this open between "one line" and "two metals".
+It is one line: (i) the same signature, no bright metal for 28-38 px in both chips and olive
+123-147/117-138/86-116 in the clean shot, lies on line B over the tie boxes of g1 and g5 (`px.py row 18756
+11280 11348 4`, `px.py row 18756 11886 11940 3`), where the line cannot be cut (21 px of bright metal lie
+between g1's box and g2's); (ii) the line's two edge lines run on across the stretch in both metal shots
+(`textmap.py 11964 18736 12068 18774 2 --acid`, columns x 12010-12016: bare A, then 2-4 at y 18742-18748, a
+dim plateau 7-9 at y 18752-18758, 2-3 at y 18762-18768, at the same heights as the line's edges west of
+it); (iii) where line B crosses a plain diffusion (g2's and g4's strips: `px.py col 11409 18722 18800 4`,
+`col 11670`) the metal is bright and the clean shot tan, so the stretch is not plain diffusion without
+metal: it is g6's tie box, as `clock` drew it. The bright patch x 12027-12042 east of it is the line at its
+ordinary height (bright y 18750-18758, as at x 12052-12058), not a widened pad; the clean shot under it is tan
+at y 18754 (194-204/157-168/123-130), and the green at y 18758-18766 is in the clean shot only (`px.py row
+18760 12024 12050 3 acid1b,acid,acid1`: chip 1's other stripped shot 156-174/135-149, chip 2's
+161-183/143-160: no hole), the floor of a box as at run 72's box (Ambiguity 228). With no contact at either
+place, a cut there would leave two free ends.
+
+**4. The link from g5's output to g6's gate is one poly** (`r73_h2`, 3.2x, both stripped shots): chip 2's
+stripped shot shows one orange U with a single outline: g5's output column x 11885-11910 down from its box
+to y 18960, east along y 18935-18960 through the capacitor's contact pad (11940,18947), and up as g6's gate
+column x 11972-11998. So g6's gate has its driver without line B.
+
+**The circuit as extracted now** (`.venv/bin/python tools/netlist.py`; both firm in `tools/unsure.py
+--equations`):
+
+    ck_g5 = NOT eof_w17734      (26/96 load, pull-down 50/24; capacitance on its input, piece cap5, and its output, clock's rectangle)
+    ck_g6 = NOT ck_g5           (68/26 load, pull-down 50/26)
+
+and `ck_a`, `ck_b` have no equation line: each is the output of a push-pull stage of the driver logic
+(`ck_a`: pulled up through `ck_a_pu`'s 577/27, down through `clk_b`'s and `ck_g2`'s 482/24 and 482/31; `ck_b`
+the same with `ck_b_pu`, `ck_clkn`, `ck_g4`), as `notes/blocks/clock.md` describes: `ck_a` = NOR(`ck_g2`,
+`clk_b`), `ck_b` = NOR(`ck_g4`, `ck_clkn`) there. The gate-row inverters g1-g4 are as before (`ck_g1` = NOT
+`ck_b`, `ck_g3` = NOT `ck_a`).
+
+**`ck_g6`'s wire, as far as `clock` drew it and what was seen beyond** (not drawn by this piece): the output
+poly runs down from g6's lower box, east along y 18935-18960 and up the column x 12098-12125 through the VCC
+band to a pad (12108,18467): ring x 12097-12103 and x 12121-12124, bright centre 12109-12118, a green hole in
+the clean shot at x 12115-12118 (`px.py row 18467 12088 12166 3`); the bus metal y 18455-18480 leaves it
+east, dim for its first 30 px (chip 2 100-177) over the pad poly's edge with the clean shot pink (protected)
+from x 12136, and runs to an end pad (12733,18467): ring x 12724-12733 and x 12748-12757, bright centre
+12736-12745, open ground beyond (`px.py row 18467 12700 12764 3`; `tl5_tracks.py h 18467 12090 13000`); the
+pad's centre is near neutral in chip 2's stripped shot and green at x 12743 in chip 1's other (`px.py row
+18464 12722 12750 3 acid,acid1`): a contact, not drawn by `clock`. From the pad a poly column x 12728-12748
+runs north under the bus field's lines (cream in the clean shot, `r73_g1`, `r73_g2`, `r73_g3` at 1.2-2.5x) to
+at least y 16900, at the foot of the mid-right array. Not read at any crossing yet.
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -7076,6 +7200,7 @@ driver lies; the other three lead to the loads.
 | `rst_lat` | poly | (10546-10597, 17682-17698) | (met) | **read by piece `u17690` (run 70): the gate of the inverter `eof_w17734`; no longer a port.** Before: run 52's branch row, "the gate of a pull-down nobody draws" |
 | `vss` | metal | (10548-10598, 17780) | - | piece `u17690` (run 70): the VSS rail, drawn on from y 17590 to y 17780; it runs on south |
 | `vcc` | metal | (10722-10770, 17780) | - | piece `u17690` (run 70): `bc2`'s VCC rail, drawn on from y 17560 to y 17780; it runs on south |
+| `ck_g6` | metal | (12724-12757, 18455-18480) | out | piece `g56` (run 73): the east end of `clock`'s bus line y 18455-18480, a pad with a contact (12733,18467) that `clock` does not draw (its metal is drawn 10 px past the pad's centre, to x 12755); a poly column x 12728-12748 runs north from the pad to the foot of the mid-right array (seen to y 16900, not drawn: the master list's open join `ck_a_u`). `clock` has no ports file |
 
 ## Ambiguities
 
@@ -9194,6 +9319,11 @@ driver lies; the other three lead to the loads.
    (pull-down 50/24, a tall load 26/96) whose output reaches `ck_b` through `clock`'s contact of line B on
    g6's gate poly (11985,18760) and a poly link, and both its input net (piece `cap5`) and its output
    (`clock`) carry a plain diffusion rectangle: a slow stage. The gate row was read from the metal shot.
+   **Run 73: resolved by (c).** g5 is the inverter `clock` read, but its output is not on `ck_b`: the contact
+   of line B on g6's gate poly, through which alone it reached the line, is not in the photos (Ambiguity
+   231), and g6's output is not on `ck_a` (Ambiguity 232). `eof_w17734` is buffered by g5 and g6 and leaves
+   the gate row east as `ck_g6`; nothing gates `ck_b`. The wire of run 71 and the name on the column's gate
+   poly stand.
 227. **Is bus line L6's metal on the pad (10895,18468)?** (run 71; `trunks`' `M 10888,18470 x11610`; the
    reviewer of round 85 could not check it.) Between the contact's ring and the bright metal east of it lie
    a medium strip of 4-6 px and one dark line of 6 px (x 10914-10919), 18 px without bright metal in chip 2
@@ -9241,6 +9371,41 @@ driver lies; the other three lead to the loads.
    Ambiguity 226, but the east piece would then need an end of its own. Working assumption (a), on the lesson
    of Ambiguity 228; the olive strip is what (a) does not explain. What would settle it: the gate row g1-g6
    re-read from the stripped shots (proposed re-read item).
+   **Run 73: closed as (a), and without consequence.** The gate row was re-read from the stripped shots
+   (piece `g56`). The olive strip and the missing brightness are what line B shows over the tie boxes of g1
+   and g5 too, and the line's edge lines cross the stretch; the bright patch east of it is not a pad (the
+   line's ordinary height, no hole in two of the three stripped shots). And the contact on g6's gate poly
+   that reading (b) ended the west piece on is not there (Ambiguity 231), so (b) would leave two free ends.
+231. **Is line B in contact with the top end of g6's gate poly at (11985,18760)?** (run 73, piece `g56`;
+   `clock`'s `C 11985,18760 s=22x20`, removed.) For a contact: a dark frame 28 px across with a lighter
+   centre in both metal shots, and run 72 saw "a paler patch" on the poly in both stripped shots. Against:
+   no hole in any of the three stripped shots (solid poly, chip 2 160-184/131-145/56-79, chip 1
+   198-223/121-151/87-108 and 189-198/119-135/85-105), where the certain contacts of line B at (12170,18756),
+   of line A at (12235,18711) and of the capacitor's metal at (11940,18947) each have one (green in both
+   chip-1 shots, near neutral in chip 2's); the centre is dim and orange (117-139 red in chip 2) against
+   176-220; the metal is not widened; the frame is the poly end's three edges under the line's two, and the
+   same frame with a dim centre lies on the line over the tie boxes of g1 and g5. Working assumption: no
+   contact, drawn so without `?` (the tracing guide's trap 26 names the case where chip 1's clean shot alone
+   lacks the hole; here all three stripped shots lack it). What follows from it: g5's output is not on
+   `ck_b`. What would overturn it: nothing in these photos; a simulation in which `ck_g5` must equal `ck_b`.
+232. **Is line A in contact with g6's strip at (11968-12028, 18703-18720)?** (run 73, piece `g56`; `clock`'s
+   wide contact, removed; run 72 had noted "no ring and no hole seen".) Against a contact: line A is as
+   bright over the strip as beside it (C-E along y 18715), with no ring inside the strip's outline; the clean
+   shot under it is flat tan with no hole or pit over 60 x 17 px, where the supply contact 60 px north on
+   the same strip shows rings in both metal shots and holes in the clean shot. For it: nothing but that the
+   strip passes under the line. Working assumption: no contact, drawn so without `?`. What follows: g6's
+   output is not on `ck_a`; it leaves only by its poly to the bus line y 18455-18480.
+233. **g6's tie box, and the bright patch of line B east of it** (run 73, piece `g56`; `clock`'s `B
+   12001,18738:12040,18770` with the poly `P 12003,18742:12060,18770`, left as drawn). Under line B the
+   photos show, from west to east: the gate poly's top box (to x 11998), a strip x 12003-12025 that is olive
+   in the clean shot with no bright metal over it, a rounded box x 12026-12046 that is tan at y 18754 and
+   green at y 18758-18766 with bright metal over it, and the load poly's arm x 12045-12060. Readings: (a)
+   the strip x 12003-12025 is the tie box (a buried contact of a poly tab from the arm on the neck of g6's
+   output diffusion) and the rounded box a tab of the same diffusion that the poly tab crosses along its
+   north edge (salmon at y 18746-18750 in the clean shot's text map), all under one metal: what `clock` drew
+   as one box x 12001-12040; (b) the rounded box is a contact pad of line B on g6's output: refuted, the
+   green is in the clean shot only and the metal is not widened. Which part of `clock`'s box holds the
+   buried contact does not change a net. Not re-drawn.
 
 ## Review
 
@@ -13288,6 +13453,23 @@ names are normalised), no new transistor or join.
 Round 87: no findings.
 
 ## Not done
+
+- **Next (after run 73)**: item (a)(1) of the list after run 72 is done (piece `g56`: g5 and g6 are off the
+  phase lines; Ambiguities 226 and 230 closed) and with it AMB-062; (a)(2) (piece `u17690`'s pad and corner)
+  no longer bears on a contradiction and stays only as a geometry check. Open, in order: (a) **`ck_g6`'s
+  wire north to the horizontal counter** (the master list's open join `ck_a_u`): the contact of the end pad
+  (12733,18467) (not drawn by `clock`), the poly column x 12728-12748 from it north under every line of the
+  bottom bus field (about twenty-five crossings between y 18455 and y 17100; a residue blot at about
+  (12735,17900); a wide metal at y 17040-17090 and `ck_b`'s metal y 16987-17004) to the foot of the mid-right
+  array at about (12742,16900), and on to `mra`'s `ck_a_u` (`N M 12587,14000`; the master list gives the
+  poly's other end as (12631,16954)): read every crossing in the clean shot and the metal shots for pads
+  (tracing guide, traps 10, 15), then `@alias` the two names; claim the strip 12600-12770 x 16880-18490 for
+  it; (b) `clock`'s geometry at g6 is left as drawn where no net depends on it: the tie box (Ambiguity 233),
+  the load gate's height (the clean shot has the poly band at y 18668-18700, `clock` y 18672-18698), the
+  duplicate bus metal `M 12095,18455:12755,18480` at the end of `trace/clock.txt`; (c) the rest of the gate
+  row (g1-g4, their links and the two drops at the row's west end) was looked at only as far as the controls
+  needed (line B over g1's, g2's and g5's boxes): the proposed re-read item stands for it; (d) items (b) to
+  (d) of the list after run 72.
 
 - **At the merge of run 72 (2026-11-29)**: of the list below, item (a)(3) is done by `bd1` run 5 (the inverter
   that makes `rst_a_n` is NOR(`rst_a`, `h_eq_r0_q_n`); `bd1`'s inverter 2 as drawn), and its words "open only

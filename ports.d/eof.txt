@@ -269,3 +269,4 @@ eof_w17734     P      10880-10914,18454-18484  out  piece o734 (run 71): the end
 vss            M      10548-10598,17780        -    piece u17690: the VSS rail, drawn on from y 17590 to y 17780; it runs on south
 vcc            M      10722-10770,17780        -    piece u17690: bc2's VCC rail, drawn on from y 17560 to y 17780; it runs on south
 lc2_w8450      M      10477-10491,17760        in   piece t10484: onto regs' M 10485,17994 y17760 (its port at the same place)
+ck_g6          M      12724-12757,18455-18480  out  piece g56 (run 73): the east end pad (12733,18467) of clock's bus line y 18455-18480 (contact not drawn); a poly column x 12728-12748 north from it to the foot of the mid-right array, not drawn (open join ck_a_u)
