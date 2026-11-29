@@ -13831,3 +13831,8 @@ Round 85: no findings.
 - "What `bc1_s0` and `bc1_s1` are" (DISPTMG's second term): `bc1_s0` = `tc2_m6404` = `r8_b5_q` and `bc1_s1` =
   `tl6_p6187` = `r8_b4_q` (`bc1` piece `s01w` and `tc1` run 12; firm joins). So `bc1_dec01_n` (= NAND(`bc1_s1_n`,
   `r8_b5_q`), low for R8 bits 5,4 = 1,0) selects the delayed term.
+
+## Corrections (coordinator, from the handoffs of `bd1` runs 4-5, 2026-11-28)
+
+- Piece `r16432` and the Ports row `eof_w16432` ("a horizontal metal y 18420-18440 east of x 10806, a bus line that no trace file has (PORT at x 10850)"): drawn by `bd1` (piece `out2`): 2,000 px east to a pad (12806,18428), a poly row to (13151,18427), a diagonal thin metal to a pad (13715,18078) and a poly column up a channel of the bottom bus field to the upper node of `bd1`'s latch on R0-half's match, the net's driver. So `eof_w15955` = NOR(`ck_out`, `eof_w16432`) is the latched R0-half match passed while CLK is high (believed: the half-line point of the interlaced field's vertical sync). `ports.d/eof.txt` gives the port's direction as `?`: it is `in` (not changed: this block's file).
+- Runs 69-71 (`eof_w16213`, `eof_w17734` "= NOT `rst_lat`, an inverted reset copy"; Ambiguity 226's working assumption (a)): `rst_lat` is not a reset copy (`bd1` run 5): it is high during reset and at every character but the one in which the latched R0 match is high, once per scan line. `eof_w16213` and `eof_w17734` are high only in that character outside reset; reading (b) of AMB-062 (one `ck_b` pulse held off per line) is no longer excluded, and AMB-060 is restated. R56, R59.

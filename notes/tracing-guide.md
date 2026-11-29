@@ -448,7 +448,8 @@ Traps, all of them real:
    It reads as a 10 px misregistration between the chips and is not one (`bd1`'s latch on R4's
    match, east of its ground rail: left undrawn for that reason, then read by `eof`). Test: chip
    1's *metal* shot against chip 2's, and a contact nearby in all four shots. Found 2026-11-19
-   (`eof`, piece `r4lat`; R42).
+   (`eof`, piece `r4lat`; R42). Seen again east of the same rail at x 13875-13960, y 15940-16050
+   (`bd1` run 5, 2026-11-28).
    And a narrow feature is classed on its centre line, against controls read with the same command:
    a diffusion neck 12-15 px wide in the open (`eof`, row s1 of the left array, x 4549-4563,
    y 11816-11838) reads like open poly on a column 4 px off its centre line (red-brown in the clean
@@ -554,6 +555,12 @@ Traps, all of them real:
    arriving from the north beside it. Where a row passes under the edge of a metal in a knot of turns,
    read it at 4x in all four shots and measure the row across the knot (`tools/px.py row`, against the
    rows above and below at the same x). Found 2026-11-24 (`busl` run 19; R54, R55).
+   And **a gate band drawn on to a pad at its own height**: `bd2` run 2 drew row 3's lower band
+   (`wr_data_sel`) on east into a pad 70 px beyond where the band ends, across 26 px of open field
+   (x 16226-16252), because the pad lay on the band's line and the band "had to" reach the thin metal
+   there; the pad is another inverter's output, and the join put the wrong signal on the address strobe
+   latch's stack. Measure the open stretch (`tools/px.py row`) before drawing a band to a pad. Found
+   2026-11-28 (`bd2` run 5; R57, R58).
 34. **A row that lines up with a poly beyond a rail's edge is not thereby the same poly.** In
    `lc2`'s west cluster the gate rows end at the rail's east edge and a different poly (the gate of
    a pull-down east of the rail) starts 20-30 px further on, in line. At 2.8x they look like one

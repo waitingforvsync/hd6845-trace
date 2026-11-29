@@ -3668,3 +3668,98 @@ refresh.
 transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`:
 no former names in the documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue
 row 0.4%.
+
+## 2026-11-29 20:31 UTC  Handoffs: Tom Seddon's of 2026-11-28 (`bd2` runs 4-11, `bd1` runs 4-6, `bd3` runs 3-4)
+
+Thirteen handoff files, applied by the coordinator (on Opus 5.5; coordination, no tracing), all Tom Seddon's
+(tom-seddon), traced on Fable 5.2 on 2026-11-28 from 03:06 (the claim of `bd2`) to 13:38 +0000 under one claim per package and merged that
+day: `bd2` runs 4-11 (eight files, cdf4ed2 .. f63beb9), `bd1` runs 4-6 (4b81126, 9f351b0, c2b5513) and `bd3` runs 3-4
+(c3af22f, 0947573). **All three claims released**: the Queue row `bd1`-`bd3` is done as far as the photos allow, except
+R1 below y 16740, which lies in `eof`'s claimed region.
+
+Full extraction after the group (at 8787cef, the handoff commit after its last merge): 2,547 nets (was 2,539 after
+group 1), 4,930 transistors (4,908: 22 new, `bd2` 5, `bd1` 17), 0 errors, 0 warnings; 999 of 1,463 equations firm (993
+of 1,456); 116 nets joined only through uncertain items (110), 1,240 uncertain items (as before: `bd2` and `bd1` added
+some, `bd3` removed 24 and `bd1` run 6 three). Main as it stands (66c5b2a, with the later groups' merges): 2,528 nets,
+4,931 transistors, 0 errors, 0 warnings; 1,047 of 1,464 equations firm; 113 nets joined only through uncertain items,
+1,192 uncertain items. Spot checks of the overlays (`cache/scratch/refresh/hR-20261128-*.png`; the drawn shapes lie on
+the features): `bd2`'s inverter `wr_addr_sel_n` and its tie (`bd2r5-ggs`), `d7_c`'s capacitor and the two spare
+rectangles (`bd2r11-d7c`), `bd1`'s latch on R0's match with the hold device's `?D` items (`bd1r5-eol`), `bd3`'s R13
+select buffer (`bd3r4-rbuf`).
+
+What they establish (from the tracers' notes; marks as there):
+
+- **The address register's load strobe is a transparent latch of `wr_addr_sel`, open while E is high** (`bd2` runs
+  4-5; marked: three ties and a pass-over, AMB-067): `ar_load_n` = NOT(`wr_data_e_n` OR (`e_b` AND `wr_addr_sel`)),
+  `wr_data_e_n` = NOT(`ar_load_n` OR (`e_b` AND `wr_addr_sel_n`)), `wr_addr_sel_n` = NOT `wr_addr_sel` (a new inverter),
+  `ar_load` = NOT `ar_load_n`. Run 4 first read it as a set/reset pair cleared only by a data write (not believed);
+  run 5 found run 2's join of the upper stack to `wr_data_sel` drawn across 26 px of field and withdrew it.
+- **Every part of `bd2`'s runs 1-2 has now been reviewed** (runs 6-10): found as drawn except that one join (R57);
+  `wr_data_sel` = NOR(`rw_d`, `bd2_rs_n`, `cs_d`), `wr_addr_sel` = NOR(`rw_d`, `rs_d`, `cs_d`), the strobe latch and
+  `wr_stb_n` = NOT `wr_data_lat` stand; `wr_data_sel_n`'s thin metal is `?M` over two boxed cells (run 8). Run 11:
+  `d7_c` ends on a capacitor like `d0_c`..`d6_c`; two unstrapped spare rectangles; no transistor.
+- **`rst_ck`, `rst_rc` and `rst_lat` are not reset copies** (`bd1` run 5, piece `eol`; marked: a load's tie): the dense
+  group of `bd1`'s gate column is a latch on R0's match (pass transistor on `ck_out`, inverter, a hold device,
+  AMB-068), and line X's driver is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`). So the three lines are high in reset and at
+  every character but the one in which the latched R0 match is high, once per scan line, when they are low. This
+  reinstates, with a trace behind it, the strobe once per scan line withdrawn on 2026-11-19, inverted and with the
+  reset folded in; it changes AMB-060, AMB-062 (reading (b), one `ck_b` pulse held off per line, is no longer
+  excluded) and R56's first item, and what several blocks concluded (R59). The sense in R0's character rests on
+  whether `h_eq_r0` is high on a match (not re-read).
+- **A second copy of the latch on R4's match, on R0-half's match** (`bd1` run 4), whose upper node runs 4,900 px to
+  `eof`'s `eof_w16432`: `eof_w15955` = NOR(`ck_out`, `eof_w16432`) is the latched R0-half match passed while CLK is high
+  (believed: the half-line point of the interlaced field's vertical sync). Run 6 re-read line X's driver; no change.
+- **`bd3`'s units are all drawn from the photos** (runs 3-4): the R12 and R13 strobe pairs are `bd3`'s own cell with
+  real loads, the R13 select buffer is drawn in place of `sel`'s schematic cell, inverter pull-downs are 43-44 wide
+  where 123-134 were drawn (the bar lies on field outside the rail), the column's pitch is 304; no `?` item is left in
+  `trace/bd3.txt` and no connection changed. `sel`'s own six cells above have the same faults (R60).
+
+Reviews: `bd2` rounds 3-10, `bd1` rounds 2-5 (round 4 a fix check), `bd3` rounds 2-3; fresh Fable 5.2 agents; no
+finding changed a connection (geometry-only fixes checked with `tools/sameconn.py`). `notes/operation.md`: the
+tracers' own edits stand (`bd2` runs 8-10 on the common strobe; `bd1` run 4 on `h_eq_r0half` and `ck_out`, run 5 on the
+Clocks rows and `h_eq_r0`; `bd3` run 4 on `wr_r#`); as `bd1` run 5 says, its other rows on `ck_b`, track A, `ck_out`,
+the Counters, "Reset from the pins" and "Not established at all" still read the three lines as reset copies: for the
+refresh.
+
+Applied: master list rows `bd1`-`bd3` (runs 4-11, 4-6, 3-4; marked done but for R1 below y 16740; the head's question
+on the latch gated by `rst_lat` answered), the Wave-1 rows `bd1`, `bd2`, `bd2` (rest) (done), `bd3` (its "strobe =
+NOT e_b" marked withdrawn, as its notes have said since 2026-11-15), `areg`, `sel` (R60 and a proposal for its file),
+`regs` (a proposal for its file), `dbus` (`d7_c` followed), `busc` (two leads done, new leads east of x 16490 and the
+west-going bundle), `eof` (its bus metal y 18420-18440 drawn by `bd1`; R59), `trunks` (continue), `tr1`/`tr2`,
+`tl1`-`tl6`, `tla` (continue), `mra` (continue), `tcw` (continue), `bc2`-`bc4` (each a pointer to R59) and the
+`rename` row (proposed: `wr_data_e_n` -> e.g. `ar_load_lat`; `rst_a_n` -> e.g. `eol`, its inverses -> `eol_n_ck`,
+`eol_n_rc`, `eol_n_lat`). **Re-read list**: **R57 new and done** (`bd2` runs 1-2 round the gate group: proposed by
+run 4, worked off by runs 5-10, one join wrong); **R58 new** (a gate band drawn on to a pad at its own height across
+unmeasured ground; blocks traced before reviews were required); **R59 new** (every package that reasoned from "`rst_ck`
+/ `rst_rc` / `rst_lat` is a reset copy"); **R60 new** (`sel`'s right-hand gate column: schematic loads, pull-downs
+three times too wide, a pitch of 300 for 304); R1 (its rest lies in `eof`'s region), R4 (`bd1` run 4's count of
+`ck_out`'s contacts) and R56 (its first item answered from the driver's side) extended. **Guide**: trap 33 extended
+(the band drawn to a pad at its own height, R57/R58); trap 28's inverted clean shot noted once more at `bd1`'s rail.
+**Ambiguities**: AMB-067 (`bd2`'s address latch: three ties and a pass-over; run 4's set/reset reading kept as its
+history, not entered) and AMB-068 (the hold device of the latch on R0's match) new; AMB-060 restated and AMB-062
+updated for R59. The blocks' local ambiguities (`bd2`'s 16-44, `bd1`'s of runs 4-6, `bd3`'s of runs 3-4) stay local.
+Corrections sections in the notes of `areg`, `dlat`, `dbus`, `eof`, `trunks`, and of `tl1`, `tl3`, `tl4`, `tl6`,
+`tcw`, `fld`, `clock` (each carries the coordinator's correction of 2026-11-19 "track A / line X ... is the reset",
+which `bd1` run 5 corrects in turn: of the three only the first through line is `rst_a`). `mra`'s and `tla`'s notes
+state no `rc_step` equation (it is in `notes/operation.md`); nothing added there. Floor plan: the fragments of
+`bd2` ("address load latch", "address decode inverter", D7's capacitor), `bd1` (the gate column's units) and `bd3`
+(the strobe cells and the R13 buffer, re-bounded) replace no coarse block of `floorplan.txt` (none overlaps them);
+nothing trimmed. Ports (`tools/ports.py --prefix`, on main as it stands): `bd2` 5 meetings (`dbus_le` with `cdp4`,
+`rd_data_e` with `busc`, `d7_c` with `dbus` at 0 px; listed and not joins: `ar_load` against `dlat`'s `dl7_q_n`, 26 px,
+and `d7_c` against `dbus`' `rd_b0`, 28 px, two parallel metals each), 7 without a partner (`wr_stb_n`, whose partner
+`sel` has no ports file; the rails and the four inputs at y 17400); `bd1` 3 meetings (`eof_w16432` with `eof`'s at
+0 px; against `eof_w17734`, 33 px, not a join; `vcc` with `bd3`), 1 without (`rc_eq_r6`); `bd3` (its ports file new)
+11 meetings, all same name, 27 without (the west-going bundle at x 14090, the track entries from `sel`, the rails).
+
+**Not applied, for the owner**: (1) edits to other packages' files, written into those rows: `trace/sel.txt` (R14's
+and R15's pairs as `bd3_rwr` at 0,-304 and 0,-608: R60), `trace/regs.txt` line 372 (`rsel13_buf`'s poly about 8 px
+east of its drawn line), `ports.d/dbus.txt` (`d7_c`'s direction `?` -> `out`), `ports.d/eof.txt` (`eof_w16432`'s
+direction `?` -> `in`). (2) `notes/operation.md`'s rows that still call the three lines reset copies: for the
+refresh. (3) The renames above wait for the refresh; `h_eq_r0`'s sense on a match bears on them. No tool proposals
+(three remarks on tools' limits, in `bd2`'s notes: `tools/cdp4_candh.py` says PAD where a thin metal crosses an open
+row's two edge lines, `tools/bd2_cmap.py` prints `o` for open diffusion in chip 2's metal shot, `tools/textmap.py
+--acid`'s fourth map prints a dark-red outline as `F`).
+
+`out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
+transistors, 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no former names in the
+documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.

@@ -1142,6 +1142,14 @@ the list above, "the poly that gates the units here is not `rst_lat`" (wrong sen
 the photos of the thin metal and of this wire show no fault. What would settle it: R56, starting with
 `trunks`' 1x line from `bd1`'s inverter 2 to the contact (11288,17517) and `cdp4`'s T2 pad row. See AMB-062.
 
+Updated 2026-11-28 (`bd1` run 5, piece `eol`; review rounds 3-4; R59): `rst_lat` is not a reset copy. Line X's driver
+has a second pull-down gated by the inverted latched R0 match, `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`), and `rst_lat` =
+NOT `rst_a_n`: high in reset and at every character but the one in which the latched R0 match is high, once per scan
+line. So `eof_w16213` = NOT `rst_lat` is not "the reset in the other sense" of `lc2_w8450` but a different signal,
+high only in that character outside reset. The two names on one metal are still two nets of different kind, and the
+question (one metal with a wrong reading on one of the paths, or two metals parted inside a box) stays open in that
+form. R56's first item is answered from the driver's side; its paths are still to be re-read.
+
 ## AMB-061: the dark box in the node's band of the inverters in `bc2`'s rail column (2026-11-24)
 
 From `eof` run 69 (richtw1's session; the block's Ambiguity 220, full text in `notes/blocks/eof.md`; review
@@ -1169,6 +1177,15 @@ cut link is wrong: each local item (no contact at the corner under `cdp4`'s `rd_
 link was drawn, L6's metal on the pad) was read in three or four shots and by the reviewer. **Working
 assumption (a), not traced; the trace draws what is seen, so the extraction gives (b).** Would settle it: R56
 (the sense of the column's gate poly); AMB-060 rests on the same question.
+
+Updated 2026-11-28 (`bd1` run 5, piece `eol`; review rounds 3-4; R59): `rst_lat` = NOT `rst_a_n` = `rst_a` OR NOT
+`h_eq_r0_q`, high in reset and low once per scan line, in the character of the latched R0 match. **Reading (b) is
+no longer excluded by function**: `eof_w17734` = NOT `rst_lat` is high only in that character outside reset, so g5
+would hold `ck_b` low for one character per line (believed, not traced: one `ck_b` pulse suppressed per line at the
+latched R0 match, which would bear on how the horizontal counter is reset). Reading (a) now needs the column's gate
+poly to be some other line than `rst_lat`. The extraction gives (b); no working assumption is kept between them
+until R56's paths are re-read. The sense in R0's character rests on whether `h_eq_r0` is high on a match (not
+re-read).
 
 ## AMB-063: `rsel2`'s thin metal x 14347 over two boxes of the write-strobe gate column (2026-11-27)
 
@@ -1215,3 +1232,38 @@ framed box (`?D 9766,17160:9790,17190`, `?P 9745,17174:9790,17189`, `?B 9762,171
 image of the west unit's tie belongs; nothing measured contradicts it (the reviewer: "a buried contact, nothing
 against it"); its inside is not read. Without it the load's gate has no connection. **Adopted: tied, as drawn.**
 Would settle it: a sharper shot.
+
+## AMB-067: `bd2`'s address strobe latch rests on three ties and a pass-over (2026-11-28)
+
+From `bd2` runs 4-5 (Tom Seddon; the block's Ambiguities 16-17 of run 4 and 21-22 of run 5; review rounds 3-4). The
+gate group right of `bd2`'s bundle makes the address register's load strobe: `ar_load` = NOT `ar_load_n`,
+`ar_load_n` = NOT(`wr_data_e_n` OR (`e_b` AND `wr_addr_sel`)), `wr_data_e_n` = NOT(`ar_load_n` OR (`e_b` AND
+`wr_addr_sel_n`)), `wr_addr_sel_n` = NOT `wr_addr_sel`: a D latch of `wr_addr_sel`, open while E is high, the same
+form as the write strobe's latch. It rests on: (a) the inverter's tie box (16400-16426, 15860-15892), `?B`, joining
+the node's wire, the load poly's arm and the output row; window not resolved; (b) the thin metal x 16270-16284 over
+the boxed cells at y 15548-15578 and y 15680-15713, `?M`: `tools/cdp4_candh.py` calls both pad-like; read as no
+contact from the clean shot (centre 187/185/129 against holes of 150-181/176-195/101-109 at the metal's two real
+contacts), from chip 2's stripped shot (pits at both contacts, none at the boxes) and from the metal's width (not
+widened); a contact at either would short the inverter's output to a latch node; (c) run 4's two ties, `?B`:
+(16381-16398, 15604-15624), the band of `bd2_x` onto `wr_data_e_n`'s wire, and (16391-16411, 15715-15737), the row
+from the pad (16452,15740) onto `ar_load_n`'s arm, each read from a framed box at the end of a poly with no other
+driver (both polys followed to all their ends by the tracer and the reviewer). **Adopted: as drawn.** Support: the
+function is now the plain one. Would settle it: nothing more in these photos (a sharper shot; the simulation).
+
+History: run 4 (merged cdf4ed2) read the upper gate's stack as gated by `wr_data_sel`, which made the pair a
+set/reset latch cleared only by a data write (the address register would then follow the data input latches in
+reads); it proposed an entry for that reading, not believed. Run 5 (a5ae9e1) found that run 2 had drawn that band
+on into the pad (16274,15873) across 26 px of field (x 16226-16252) and withdrew the join (R57, R58); that question
+was answered within the same group of handoffs and is not entered separately.
+
+## AMB-068: the hold device of the latch on R0's match (2026-11-28)
+
+From `bd1` run 5 (Tom Seddon; the block's run-5 Ambiguity 1; review rounds 3-4). The latch on R0's match (x 13740-14055,
+y 15860-16135) is of `rdp3_lat`'s family: a pass transistor on `ck_out`, an inverter, a second stage (`rst_a_n`'s
+driver) and a weak hold device with its gate on `vss` between `h_eq_r0_q` and `rst_a_n`. Its diffusion strip under
+the VSS-tied plate (x 13791-13875, y 15967-16023) is seen at both ends (against the storage node's wire in the west;
+as a block in the gap east of the rail, (13882-13898, 15992-16008)) and not under the plate (two edge lines and a
+brighter band, as in `rdp3_lat`); from the block a narrow diffusion runs north in the gap (x 13889-13897, measured,
+firm) to the south-west corner of the contact box of line X's metal (13907-13958, 15892-15945), where one weak line
+lies across the neck. **Adopted: strip and neck there** (`?D`), the device tagged `kind=hold`. It does not enter the
+equations. Would settle it: the simulation (does the latch hold while `ck_out` is low), not these photos.
