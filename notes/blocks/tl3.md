@@ -22,8 +22,9 @@ contact is short** (the cell had copied e3's box, which runs on into the NOR's c
 lines are now drawn per copy), and the VSS box below gate 2 of the NOR at y 4345-4514 ends at y ~4518 (was 4512).
 **One thing is not explained: a round dim spot about 15 px across at (4018,3305) in both metal shots**, on the rail over
 field, with nothing under it in three stripped shots (Ambiguity 17; it joins nothing). No transistor, no net;
-connections identical; 1,025 of 1,464 equations firm and 1,222 uncertain items, as before. Details: Logic, "The east
-VSS rail end to end (run 22)". Left in the strip: what these photos do not settle (the twelve `?M` stretches of the
+connections identical; 1,025 of 1,464 equations firm and 1,222 uncertain items, as before. Review round 25 (full): no
+findings that change a connection (one more edge moved: the west edge of latch C's upper stack, x 4015, was 4008).
+Details: Logic, "The east VSS rail end to end (run 22)". Left in the strip: what these photos do not settle (the twelve `?M` stretches of the
 two thin metals: AMB-032, AMB-033).
 
 Earlier status (2026-11-29 12:11 +0000, **run 21**, Tom Seddon, on Claude Fable 5.2; three pieces, `ocu`, `on2`, `oe1`). **The other three output boxes of
@@ -2239,7 +2240,8 @@ and chip 2's stripped shot are plain there). In the metal shots the lines that m
 drawn contacts' rings and blemishes that one chip has alone, each read in numbers against the other chip and the clean
 shot (`r13_mat.py`, `r22_rows.py`): chip 2 only at (4031-4043, 2917-2929), (4008-4022, 5090-5097), (3994-4006,
 4993-4999), (4038-4047, 3526-3533), (4038-4047, 4408-4416), and on x 3999 at y 3114-3125 and y 4273-4282; chip 1 only at
-(3996-4011, 3134-3143), (4024-4030, 2964-2973) and on x 3999 at y 3228-3237. The clean shot is smooth at every one. The
+(3996-4011, 3134-3143), (4024-4030, 2964-2973), (4008-4020, 5047-5053: found by review round 25) and on x 3999 at
+y 3228-3237. The clean shot is smooth at every one. The
 exception is the dim spot (below).
 
 **The contacts.** Fourteen are drawn on the rail (E1's (4029,3064); `tla`'s (4030,3348) and (4018,3910); (4029,3468),
@@ -2263,13 +2265,14 @@ x 3990 to x 4032 with no line across (`r22_rows.py 3984 4032 3 Y...`); on y 4596
 inverter's gate at x 4005-4008. The boxes drawn from x 4005 (the two NORs' and the inverter's at y 3655-3722) have their
 west edge at x ~4008 in the clean shot and a line at x 4008-4014 in both metal shots: left as drawn (under 7 px).
 
-**Two box ends moved to their edge lines.**
+**Two box ends and one box side moved to their edge lines.**
 
 | Item | Was | Line seen | Now |
 |---|---|---|---|
 | the VSS box below gate 2 of the NOR at y 4345-4514, `D 4005,4490:4058,...` | bottom 4512 | y 4518-4524 on x 4013, 4020, 4034 (clean shot red 90-136; tan to y ~4514) | 4518 |
 | the lower VSS box of the `tl3_enor` copy e5 | bottom 5186 (the cell's line) | y 5168-5176 on x 4013, 4020, 4034, 4041 in the clean shot, y 5168-5173 in both metal shots | `D 4008,5126:4056,5170` |
 | e5's lower contact | 24 x 40 at (4027,5152) (the cell's line) | ring y 5135-5159, bright centre y 5141-5156 in both metal shots; hole and pits y 5138-5160 in both stripped shots | `C 4026,5149 s=24x22` |
+| latch C's upper stack, `D ...,4602:4080,4704` (review round 25) | west edge x 4008 | a line at x 4014-4017 on y 4622-4695 in the clean shot and chip 2's metal shot, pink field west of it | west edge 4015 |
 
 The cell `tl3_enor` had e3's lower box and contact, which fit e3 only: e3's box runs on into the column of the NOR
 below it (no line down x 4020 from y 4299 to gate 1's top edge at y ~4358) and has one long hole (bright centre
@@ -3626,6 +3629,67 @@ open gap where that shot misleads; it contradicts the other three shots the revi
 identical (both). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
 
 Round 24: no findings that change a connection.
+
+### Run 22 (the east VSS rail end to end: piece `er`)
+
+**Round 25, full review** (2026-11-29 13:10 +0000; a fresh Claude Fable 5.2 agent, 52 tool uses, 10 images in
+`cache/scratch/tl3/review-25/`; commit reviewed d8e49328). One piece: `er`, the rail x 3995-4045, y 2600-5320, and what
+lies under it. It was given the eight claims (nothing undrawn; the fourteen contacts and no fifteenth; e5's lower box
+and contact as redrawn; e3's unchanged; the box below gate 2 to y 4518 and no transistor at the row y 4527-4546; the
+fifteen strip joins; the dim spot; connections identical) and told to suspect: a contact or box there and not drawn
+(the tracer's method was automatic: a ring whose lines fall within 6 px of drawn edges, or a contact without a green
+hole, would pass it), with the stretches between the drawn units listed; the statement that grey-green under the
+rail's middle is field; the dim spot as a contact; whether e5's box ends at y ~5170 with field to the inverter's node
+box, across the rail and east of it; the row y 4527-4546 against the box's edge (trap 29); the four contacts with a
+weak hole; the rail's outermost columns, which the tracer did not cut; gate rows crossing the rail outside a drawn
+box. It was told to find its own controls for field and diffusion under this rail. Budget given: the template's 40
+images.
+
+What it checked (its own scan, text maps, views at 5.5x and 6.5x in four shots):
+
+- A scan of its own over x 3994-4046, y 2590-5330: dark in both metal shots, or in the clean shot, and more than 7 px
+  from a drawn D, P, B or C edge (12 px for contacts). The only compact feature is the dim spot; the rest are slivers
+  of 1-5 px on drawn edge lines. A colour scan of the clean shot found no poly-coloured or tan area outside the drawn
+  P and D. Text maps of every listed stretch: plain metal in both chips.
+- Its field control: drawn diffusion is flat tan (about 195/175/133) across the whole width; every gap is pink at the
+  edges grading to grey-green at the centre, the rows y 2630-2906 included. Every box edge that faces a gap is an
+  unbroken dark line across x 4012-4042 in all three shots (26 edges measured): no neck joins two boxes.
+- All fourteen contacts have ring and bright centre in both chips; the four weak ones were read with
+  `textmap.py --acid`. No fifteenth.
+- e5's box: bottom line y 5170-5174 in all three shots, the inverter box's top line at y 5203, bright metal and pink
+  between; the box's east edge line (x 4056-4059) stops at y ~5170 and east of the rail is bare ground; the short
+  contact's centre is y 5140-5155 (`e5box.png`). e3's box: tan without a line down to gate 1's outline at y 4362 on
+  x 4020, 4034 and 4046 (`e3box.png`).
+- The box below gate 2: bottom line y 4519-4524. The row y 4527-4546 reads red 210-220, as the seven rows over field
+  do (209-228), against 236-251 for every gate over a drawn channel; south of it pink under the rail and bare field
+  east of it (`i5_row.png`).
+- All fifteen strip rows flat tan from x 3993 to x 4035; on y 4596 only the gate's edge at x 4005-4008. Latch C's
+  column bottom and e5's upper box are one diffusion.
+- The dim spot: 12-16 px across, in both chips, nothing under it in the clean shot or chip 2's stripped shot
+  (`spot.png`, 6.5x). Not a contact.
+- The rail's metal: no stretch over 13 px fails the metal test in both chips; it ends at y ~5294.
+- `sameconn.py cbd88fb4`, both ways: connections identical.
+
+Findings that change a connection: none. Two geometry points, each checked by the tracer:
+
+1. **The west edge of latch C's upper stack, `D 4008,4602:4080,4704`, is at x 4014-4016 on y 4635-4675**, with pink
+   field at x 3996-4008 (drawn 7 px too far west). Confirmed: the clean shot has a line at x 4014-4017 (red 84-103) on
+   y 4622, 4635, 4655 and 4675, with salmon gate rows and pink field (200 / 115) west of it and tan or bright channel
+   from x 4020; chip 2's metal shot has the line at the same x (42-77) (`r22_rows.py 3993 4029 3 4612 4622 4635 4655
+   4675 4695`). The run's own hole scan had the corner of it (the green blob (4010-4019, 4609-4621) and a dot at
+   (4014-4016, 4638-4641)) and had left it under "under 7 px". Now `D 4015,4602:4080,4704`: gates 1 and 2 of the
+   upper unit are 7 px narrower; the stack still joins the rail's box above and the node below. Geometry only.
+2. A blemish not in the notes' list: chip 1 only, (4008-4020, 5047-5053). Confirmed (chip 1 red 70-129, chip 2
+   218-236, the clean shot smooth: `r22_rows.py 4002 4026 3 5044 5050 5056`). Added to the list. A comment.
+
+`tools/t.sh tl3 sameconn.py d8e49328` and `.venv/bin/python tools/sameconn.py d8e49328` after the fix: connections
+identical (both). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
+
+Could not check, by its own account: chip 2's stripped shot under the rail is fringes only, and chip 1's other
+stripped shot was not opened; the dim spot was not compared with other rails; nothing outside the rail's width was
+re-read.
+
+Round 25: no findings that change a connection.
 
 ## Not done
 
