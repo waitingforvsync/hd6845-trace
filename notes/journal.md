@@ -4165,3 +4165,66 @@ for `h_eq_r0`'s sense and AMB-062). No tool proposals.
 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no
 former names in the documents.
 Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
+
+## 2026-11-29 22:26 UTC  Refresh
+
+The sixteenth refresh (coordinator, on Opus 5.5; coordination, no tracing), after the six handoff groups applied
+today (66c5b2a .. 0299410; the last refresh was 2026-11-25 13:20 UTC). Active claims: `eof` (waitingforvsync,
+run 73) and `tl5` (mattgodbolt); neither was touched, but the renames reach their files (catch-up below).
+
+Renames, in five batches (`tools/names.py compare`: 19 nets renamed, only names changed; old names under the
+glossary's Former names; sentences that named both an old and a new name were reworded first, "the wire `tl6`
+called p6101", so that none reads "A is A"):
+
+- R8's bits 4-7 (each one wire of firm geometry from the bit cell's output line to its loads; the cell's own
+  `?B` between that line and the storage node is the one every R8 and R9 bit has carried since 2026-11-17):
+  `tl6_p6101`, `tc1_bus2814`, `busl_x6603` -> `r8_b6_q`; `tl6_p6143`, `tc1_bus2858` -> `r8_b7_q`;
+  `tl6_p6187`, `bc1_s1` -> `r8_b4_q`; `tc2_m6404`, `bc1_s0` -> `r8_b5_q`; `bc1_s1_n` -> `r8_b4_q_n`, `bc1_s0_n` -> `r8_b5_q_n`;
+  and `tcw_m6278` -> `tc1_m7100` (firm net). Glossary: one row for the four routes; the rows `tl6_p#`, `tc1_bus#`, `tc2_m#`, `bc1_s#` matched no net any more and are gone.
+- The top-left logic's aliases whose ties `tl1`-`tl3` and `tla` read firm: `tl1_w4095` -> `tl1_w4287`, `tla_w3376` -> `c4l3_co`, `tl2_w4260` -> `rcs_bd3330`,
+  `tl3_w3368` -> `tl3_w3419`, `tl3_w3896` -> `tl3_w3419`, `tl3_w4974` -> `tl3_w5025`, `tl3_e5240` -> `tl3_w5025`, `tl3_e4675` -> `tl3_e4720`,
+  `tl3_e3000` -> `tl3_w3373`, `tl3_w3722` -> `tl1_w3594`; and `rcs_cond_lat` -> `rcs_cond_inv`, `tl2_w4080` -> `rcs_cond_inv` (`tl2` run 6's proposal: no latch node).
+- The MA force line, `bl0_w15412` = NOT `rst_n` (firm), is the reset's copy `rst_ma`: `bl0_w15412` -> `rst_ma`, `mal_frc_m0`..`mal_frc_m13` -> `rst_ma` (all on one firm piece).
+  `tl1_w5978` stays an alias (`@alias rst_ma tl1_w5978`: one `?M`, AMB-069). The glossary's `rst` row no longer calls `rst_ck`, `rst_rc`, `rst_lat` copies of the reset.
+- `bc2_p14823` -> `lc3_e9756` and `cdp2_w7065` -> `tc1_ns3` (firm joins; the second left by the refresh of 2026-11-21 on the stricter "whole net" rule, its glossary row asked for it).
+
+**Left unrenamed on purpose**: `rst_a_n`, `rst_ck`, `rst_rc`, `rst_lat`. Since `bd1` run 5 they are not reset copies (R59), and the
+proposal was `eol`, `eol_n_ck`, `eol_n_rc`, `eol_n_lat`; but `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) is marked (a load's tie, AMB-068),
+the character it marks rests on whether `h_eq_r0` is high on a match (not re-read), and AMB-062 is open with `eof` run 73 on the
+clock gate row (R62, AMB-071). The skill's "when in doubt, do not rename" applies: the glossary's section on them (retitled
+"Line X and its inverses") says what they are, and `notes/operation.md` reads them as NOT `rst_a_n` throughout. `wr_data_e_n` (its
+identity rests on the marked latch of AMB-067; `ar_load_lat` proposed): the glossary row says so. Through uncertain items (trap 17):
+`rcs_iso2958` / `rcs_b1` (AMB-022's `?P`), `rcs_thin_w`, `rcs_u3288_n` / `sl_l3` (thin W, AMB-033), `bd2_x`, `bd2_w15540`, `bd2_w15872`,
+`bd1_q2`, `bd1_q3`, `eof_w16432`'s alias, `tl1_w3594` / `rst_ck`; `eof_w16213`, `eof_w17734` wait for AMB-062. The older firm aliases
+earlier refreshes left for their reasons (template pin names, `lc1_w7170`'s family, `tl3_tm3955*`, `eof_ga_s#` / `eof_gb_s#`, ...) stand.
+
+**Catch-up for branches in flight** (`eof`, `tl5`, any other): after merging main, run (each pair old -> new):
+`tools/rename.py tl6_p6101 r8_b6_q tc1_bus2814 r8_b6_q busl_x6603 r8_b6_q tl6_p6143 r8_b7_q tc1_bus2858 r8_b7_q tl6_p6187 r8_b4_q bc1_s1 r8_b4_q tc2_m6404 r8_b5_q bc1_s0 r8_b5_q bc1_s0_n r8_b5_q_n bc1_s1_n r8_b4_q_n tcw_m6278 tc1_m7100` (-> R8 batch)
+`tools/rename.py tl1_w4095 tl1_w4287 tla_w3376 c4l3_co tl2_w4080 rcs_cond_inv rcs_cond_lat rcs_cond_inv tl2_w4260 rcs_bd3330 tl3_w3368 tl3_w3419 tl3_w3896 tl3_w3419 tl3_w4974 tl3_w5025 tl3_e5240 tl3_w5025 tl3_e4675 tl3_e4720 tl3_e3000 tl3_w3373 tl3_w3722 tl1_w3594` (-> top-left batch)
+`tools/rename.py bl0_w15412 rst_ma mal_frc_m0 rst_ma mal_frc_m1 rst_ma mal_frc_m2 rst_ma mal_frc_m3 rst_ma mal_frc_m4 rst_ma mal_frc_m5 rst_ma mal_frc_m6 rst_ma mal_frc_m7 rst_ma mal_frc_m8 rst_ma mal_frc_m9 rst_ma mal_frc_m10 rst_ma mal_frc_m11 rst_ma mal_frc_m12 rst_ma mal_frc_m13 rst_ma bc2_p14823 lc3_e9756 cdp2_w7065 tc1_ns3` (-> reset and the rest)
+then remove any `@alias` line left aliasing a name to itself or doubled (`rename.py` drops self-aliases; in main two doubled lines were removed by hand, in `trace/tl3.txt` and `trace/tl1.txt`), and check the records: in a branch `rename.py` also rewrites this journal's, the master list's and the glossary's "Former names" records, which are taken from main as they stand.
+
+`notes/operation.md`: header (2026-11-29; 2,528 nets, 4,931 transistors; sixteenth refresh); 1,047 of 1,464 equations firm (976 of
+1,434 at the last refresh: 52 equations became firm, nearly all the ties of `tl1`-`tl5` and `tla` read at their own place, `rc_stepreq_n`,
+`rcs_e3`, `wr_r12`, `wr_r13`; two stopped being firm, `rst_a_n` (`bd1` run 5) and `rsel2_n` (AMB-063); none changed status between this
+run's two snapshots, only names). The rows that still read `rst_ck`, `rst_rc`, `rst_lat` as reset copies are rewritten with them as NOT
+`rst_a_n`: the `ck_b` row (`ck_b` held low for the one character per line of the latched R0 match, AMB-062's reading (b), marked; the
+gate row under R62), the row on the three lines (no longer "to be read with this row until the page is refreshed"), `rst_a`'s row
+(`rst_a_n` no longer listed as firm NOT `rst_a`), track A (its latch pairs step once per scan line: the belief withdrawn on 2026-11-19
+reinstated, inverted, with a trace behind it), the `ck_out` row (`bc2_w14955`, `eof_w16213`, `eof_w17734`), `rc_step` (firm for both
+equations, marked for when `rst_rc` is low), `tl1_w3636`'s latch, the thin metal over six boxes (`rst_ck`'s source is known: AMB-033),
+the latch on R4's match (holds through that one character, held low in reset), "Reset from the pins" (line X's bullet; `ck_b` is not
+stopped by its gate in reset as extracted), "Not established at all" (the R4 latch, the latch pairs, the MA force); AMB-001 to AMB-071,
+R1-R62. The tracers' own edits since 2026-11-25 stand.
+
+`out/` rebuilt: 2,528 nets, 4,931 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`), 1,051
+floor-plan blocks; crops of the top-left logic and the bottom row (`cache/scratch/refresh/fp_tl.png`, `fp_bottom.png`) show no
+overlapping labels or misplaced blocks. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
+`tools/signals.py --docs`: no former names in the documents.
+
+**For the owner**: the cost report (`costs/Tom_Seddon.json`, regenerated as the skill says) now credits Opus 5.5 responses to
+packages: 92 split over `tla`, `tl1`, `bl0`, `larr`, `mal`, `ral` and 2 over `tl4`, `tcw`, `r9m`, `tl1`, made after 18:54 UTC today. They
+are the coordinating session's Edit calls on those blocks' notes (Corrections sections) while applying the handoffs of groups 4 and 5:
+`tools/costs.py` counts an Edit of `notes/blocks/PREFIX.md` as working on PREFIX, and the HD_COORD exception covers only the ship
+command. So check 8b of `tools/mergecheck.py` would fail a later merge of any of those packages by Tom Seddon (on this machine)
+until the tool treats those edits as coordination or the responses are entered in its EXCUSED table. Not changed here (a shared tool).
