@@ -7,7 +7,23 @@ Package `tl1` (part 1 of 6 of the top-left logic). Trace: `trace/tl1.txt`. Views
 
 ## Status
 
-2026-11-18 12:00 +0000, **run 5** (Tom Seddon; two pieces on top of what is described below, which
+2026-11-29 02:04 +0000, **run 6** (Tom Seddon, on Claude Fable 5.2; one piece, `frc0`, on top of what is described
+below, which stands). Full extraction 2,542 nets (was 2,543: one join), 4,931 transistors, 0 errors, 0 warnings; no
+transistor added.
+
+- **`tl1_w5978`, the third latch's clear, is followed south out of the strip: it is the common line of the MA
+  output stages** (Logic, "`tl1_w5978`: south to the MA output stages"). The thin metal x 2321-2334 runs on from
+  y 6350 over `ur`'s clock generator copy (no contact) to a pad (2326,7779); a poly row y 7770-7790 goes east
+  under `ck_out`'s and `clk_tl`'s metals and the VSS rail to a second pad (2697,7780); from it a thin metal
+  x 2690-2703 goes south down the left column, and the pad of the force pull-down of `mal`'s first copy
+  (`mal_frc_m0`, contact (2729,8227)) is a tab of it. So `ral_n1_m0` = NOR(`ral_a_m0`, `tl1_w5978`): **the signal
+  that clears the latch gating R5's match is the one that forces MA0's output stage**, and (by `ral`'s and `bl0`'s
+  sightings of the same metal further south, not drawn) believed all fourteen. Marked: one stretch of the thin
+  metal, y 7889-7945 over the tie of `clk_tl`'s load, is an uncertain item (trap 27). The line is drawn to y 8255
+  and goes on south; its driver is not found (`bl0` run 7 has `bl0_w15412` = NOT `rst_n` on a pad (2700,15999) of
+  a thin metal on this track: believed the same line, not joined).
+
+Earlier status (2026-11-18 12:00 +0000, **run 5**; Tom Seddon; two pieces on top of what is described below, which
 stands). Full extraction 2,346 nets, 4,158 transistors, 0 errors, 0 warnings; no transistor added.
 
 - **`tl1_w5936` is followed from its corner at (2094,5935) to the north edge of the strip: it is
@@ -113,7 +129,7 @@ kind (wide diffusions under R1 with several gates across), traced as the cells `
 | 2199 | **north piece `tl4_w4068`**: from a pad (2563,2550) west along y 2553, corner (2199,2556), south to a contact (2197,3333). South of y 3371: `tla_w3376` (`tla`) |
 | 2239 | `amr_eq_r3` (`tla`), y 3449-5646 |
 | 2283 | y 2721-3126 and y 3188-3520 (`tla`); **y 3622-4126 `tl1_w3636`**; **y 4230-4474 `tl1_w4243`**; south of y 4914 `ma4_drv_in` (`mal`) |
-| 2326 | `rcs_thin_e` y 2754-3347, `tla_w3417` y 3404-5551 (`tla`); **from a pad (2326,5978) south out of the strip: `tl1_w5978`**. The poly that lies under it y 4533-4988 is **`tl4_w4068`** (below) |
+| 2326 | `rcs_thin_e` y 2754-3347, `tla_w3417` y 3404-5551 (`tla`); **from a pad (2326,5978) south out of the strip: `tl1_w5978`** (run 6: on to a pad (2326,7779)). The poly that lies under it y 4533-4988 is **`tl4_w4068`** (below) |
 | 2370 | **y 2843-3863 `rcs_mn3852`**; **y 3925-4300 `tl1_w4287`**; **y 4925-5459 and east to (2521,5459) `tl1_w4937`**; from (2365,5847) south it is `ck_out`'s trunk (`tla`), with **a second contact (2372,6061)** found here |
 | 2414 | `rcs_c1` y 2972-5082, `rcs_in2` y 5182-5411 (`tla`); **y 6010-6207 `tl1_w6022`**; `lc_step` from (2412,6278) (`ur`) |
 | 2457 | **y 2800-3690 `ck_out`**; **y 4012-5372 and east to (2521,5372) `rcs_x1`**; `clk_tl` from (2458,5587) (`tla`) |
@@ -664,6 +680,76 @@ R1's protected margin stops there; in the gap it shows only the dark bar of trap
 x 2651 to about 2672-2675: drawn `P 2651,4388:2672,4470`, 37/21 (view `g_inv.png`, 6x, four
 shots). Sizes only: `tools/sameconn.py` shows no connection changed by it.
 
+### `tl1_w5978`: south to the MA output stages' common line (traced, run 6; one `?M`)
+
+Tom Seddon, on Claude Fable 5.2, 2026-11-29 from 01:50 +0000. Piece `frc0`. Views in `cache/scratch/tl1/`: `r6_s1`,
+`r6_s2`, `r6_s3` (1.5x, every package outlined), `r6_x1`, `r6_x2` (3x, four shots: the crossing of the clock
+generator copy), `r6_row1` (2x), `r6_p2` (2.9x, four shots), `r6_m0a` (3x, three shots), `r6_pad0`, `r6_g1`
+(5.5x and 6.5x: too blurred to decide anything; the numbers did), overlays `r6_ov1`, `r6_ov2`. Every number
+below is in `cache/scratch/tl1/survey.md`, "run 6", with its command.
+
+| # | Stretch | Where | Read from |
+|---|---|---|---|
+| 1 | thin metal, 13-14 wide | x 2321-2334, from the strip's edge (y 6350) to y 7757 | both chips pass the metal test without a gap longer than 12 px (`tools/tl5_tracks.py v 2326 6300 7860`); eleven widths (`r6_centre.py`) |
+| 2 | pad with a contact | (2326,7779); pad x 2309-2346, y 7762-7796 | ring and bright centre in both metal shots, green hole in the clean shot inside the poly (`tools/textmap.py 2290 7745 2365 7812 3 --acid`) |
+| 3 | poly row | y 7770-7790, x 2340-2684 | orange between two edge lines in both metal shots in the open (`tools/px.py col` at x 2400, 2540, 2580, 2669); no branch (`tools/eof_tee.py h 7770 7790 2348 2676`: none on either flank) |
+| 4 | pad with a contact | (2697,7780); pad x 2678-2717, y 7762-7796 | as pad 1 (`tools/textmap.py 2590 7745 2740 7812 3 --acid`) |
+| 5 | thin metal, 13-14 wide | x 2690-2703, from the pad south; drawn to y 8255 | `r6_centre.py 2678 2712 ...`; `tools/tl3_thin.py 2690 2704 7790 8300 --thr 176 --min 8` |
+| 6 | tab onto `mal`'s pad `mal_frc_m0` | the cell's own metal, x 2702-2754, y 8214-8250 in this copy; contact centre measured (2729,8227) | `tools/px.py row 8226 2682 2752 2`, `r6_tabs.py`, against the RA master (`tools/px.py col 14158 4296 4366 2`) |
+
+What decides each connection:
+
+- **Stretch 1 has no contact on its way over `ur`'s clock generator copy** (y 6918-7500: `wl_ckgen` placed at
+  -8828,-1171). It crosses two diffusion bands (y 7000-7150, 7255-7430) and seven gate rows. At 3x in four shots
+  (`r6_x1`, `r6_x2`) the metal keeps one width, there is no ring and no pad, and the clean shot under it is tan,
+  salmon or pink with no hole. `tools/follow.py`'s five contact candidates (y 7081, 7150, 7292, 7371, 7438) and
+  the two places where the clean shot reads green on the centre line (y 7146, 7432) are the edge lines of the
+  bands: 6 px tall and as wide as the whole map, x 2311-2350 (`tools/textmap.py 2302 7126 2352 7166 3` and
+  `2302 7416 2352 7446 3`). `tla`'s metal x 2457, two tracks east, crosses the same cell the same way.
+- **The row has no contact under what crosses it.** `ck_out`'s metal (x 2362-2377), `clk_tl`'s (x 2452-2464) and
+  the VSS rail (x 2608-2660) pass over it; under each the clean shot is poly without a hole and each metal keeps
+  its width with no ring (`tools/textmap.py 2350 7757 2476 7802 3`; the rail in the map of pad 2).
+- **The row reaches pad 2 through the gap between the rail and the pad** (x 2662-2676): orange in both metal
+  shots (chip 2 156-164/102-128/53-63, chip 1 162-163/77-90/40-49; bare ground beside it 158/133/84 and
+  150/113/79), red over green by 26-35 in chip 2's stripped shot; the clean shot's dark bar there is the gap
+  between two metals (trap 2).
+- **Pad 2's metal leaves south only, and `ur`'s slave-clock metal on the same track is another metal** (trap 33).
+  `ur` draws `lc_ck_s`'s metal x 2686-2706 down to y 7722. It ends there: bright to y 7724, an end line at
+  y 7728, bare ground y 7736-7756 (chip 2 160-165/137-141/84-91, chip 1 129-152/113-125), then pad 2's ring from
+  y 7760 (`tools/px.py col 2696 7700 7800 4`; `tools/tl5_tracks.py v 2696 7650 7900`: no metal in either chip
+  y 7724-7778). West of the pad is the open row, east bare ground.
+- **Stretch 5 over the tie of `clk_tl`'s load, y 7889-7945: drawn uncertain** (trap 27). The line crosses the
+  node band of `tla`'s inverter (y 7868-7893: two 9 px bars) and then lies over the west end of the load's tie
+  (`tla`'s `D 2700,7890:2725,7930` and box; chip 2's stripped shot is red at x 2692-2707, y 7910-7940, so the
+  structure reaches further under the metal than `tla` draws it). Dark across the whole width for 22 and 18 px
+  in both metal shots; a dim patch (R 144-190) at x 2698-2701, y 7919-7928 in chip 2 only; the clean shot
+  greenish at x 2695-2701, y 7913-7940. No ring, no bright centre, no widening, and the metal is there on both
+  sides (bright from y 7946). A contact here would put this line on `clk_tl`'s inverter's output.
+- **Stretch 5 over node a's poly column of copy m0, y 8040-8116: one metal** (trap 19). On the centre line
+  neither chip passes the metal test for 77 px; across the whole width one chip or the other shows yellow metal
+  at every height (chip 1 171-180/152 at y 8060, chip 2 184-198/149-172 at y 8085, x 2690-2696), and the clean
+  shot is salmon (234-253/147-184) on the column under it. `ral`'s cell has this poly "under the line's metal
+  without a contact"; nothing here says otherwise (no ring, no hole).
+- **The pad `mal_frc_m0` is a tab of the line.** `ral_cell` draws the pad's metal as a box that reaches the
+  line (in the RA band the line is `cnt_gab`'s metal y 4353). Here the row through the pad's centre reads, from
+  the line east: the line's core x 2690-2696 (chip 2 181-204/133-188), a dark bar x 2700-2704 (80-101), a dim
+  stretch x 2706-2710 (chip 2 125-135/72-88, chip 1 120-145/91-133), the ring's west side x 2712-2718 (80-120)
+  and the bright centre x 2724-2734. The RA master, read with the same command along the same line, has the same
+  sequence: centre, ring (61-96), tab (153-198), bar y 4348-4354 (the edge of the field island under the gate
+  strip), line. The ring's other three sides are 32-60: nothing else leaves the pad. In this copy the tab is the
+  dimmest of the first eight; in m1 (chip 1 180-204/151-174), m2 (chip 2 196/172-183, and no bar: 136/124 at
+  the least), m3 (chip 2 185-199/150-177) and m7 it is plain metal (`r6_tabs.py -5`). Drawn without `?`: the
+  line overlaps the cell's box, and a short piece `M 2697,8229 x2714 w=30` makes the overlap clear.
+
+**Logic.** With the join, `ral_n1_m0` = NOR(`ral_a_m0`, `tl1_w5978`), and `tl1_w6022` = NOT(`tl1_w5978` OR
+`ck_out` AND `tl1_w5706` OR `tl1_w5841`) as before: one signal clears the third latch (the one that gates R5's
+match) and forces `ral_n1_m0` low, which sets MA0's output stage. `tools/unsure.py` lists `tl1_w5978` =
+`mal_frc_m0` as joined only through the `?M` of y 7889-7945; the names are gathered by `@alias tl1_w5978
+mal_frc_m0`, not renamed (trap 17). **Believed, not traced**: the same metal passes the tabs of the other
+thirteen copies (`ral`'s Not done 3 saw it at y 10250-11350 with tabs to m4 and m5) and is the metal of the pad
+(2700,15999) that `bl0` run 7 drew `bl0_w15412` = NOT `rst_n` onto: then this is the reset, as it is for the
+other two latches of the strip (`rcs_x1`).
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -681,7 +767,7 @@ shots). Sizes only: `tools/sameconn.py` shows no connection changed by it.
 | `tl1_w5936` | P | (2372-2388,2498) north | driven outside (`tl2`'s upper inverter, by the row y 6237) | the far end of the wire up the west margin: the north-edge poly turns north out of the strip |
 | `vss` | M | (2600-2650,2500) north | - | R1, on north |
 | `ck_out` | M, P | trunk contacts (2365,5847) (`tla`'s) and (2372,6061) | from `tla`'s trunk | the third latch's enable: two gate rows |
-| `tl1_w5978` | M | (2326,6350) south | into the block (its other end is a gate) | the third latch's clear; metal x 2326 on south |
+| `tl1_w5978` | M | (2690-2704,8255) south | into the block (every known end is a gate: the third latch's clear, the force pull-down of `mal`'s copy m0) | run 6: the thin metal x 2690-2703 in the left column, the MA output stages' common line; drawn from its north end, the pad (2697,7780), to y 8255; goes on south. (Was a port at (2326,6350).) |
 | `tl1_w6022` | P | (2817,6195), east | driven here | the third latch's output; row straight under the rails |
 | `tl1_w5936` | P | (2817,6237) east | driven from the east (`tl2`'s upper inverter) | the row under the rails; by the metal x 2500 and the row y 5935 to the wire up the west margin |
 | `vss` | M | (2600-2650,6350) south | - | R1, on south |
@@ -736,6 +822,18 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 - The gate of the third pull-down (the band y 4744-4766) is a different poly from gate 2
   (`tl1_w4360`, in the copy `tl1_w3752`), which ends in a rounded end at x ~2670 with plain
   ground across x 2672-2682 (review): 10 px apart.
+- **Run 6: the thin metal x 2690-2703 over the tie of `clk_tl`'s load, y 7889-7945**: `?M` (Logic). The two
+  readings: one metal that is dark over the box (drawn), or a contact onto `clk_tl`'s inverter's output (no
+  ring, no bright centre, no pad). What would settle it: nothing in these photos (trap 27).
+- **Run 6: the clean shot is green under the thin metal at y 8163-8181 in copy m0** (133-152/172-190/82-90 at
+  x 2688-2700; `tools/px.py col 2695 8150 8196 3`, `row 8172 2664 2730 3`), where the cell's diffusion band
+  crosses under the line and the metal is very bright between two bars (trap 36). Not a contact: the metal keeps
+  its width (13 px, ground both sides), the two bars are straight lines across the whole map (the band's edges),
+  the same band is as green in the open 20 px west (x 2664-2676, y 8177: 120-161/152-172), and in copy m1 the
+  same place has the same bars and brightness in both metal shots with no green (163-169/112-140). A contact
+  there would tie the line to the cell's ground.
+- **Run 6: `mal`'s copy m0 sits about 5 px south-east of the photo at the pad** (contact centre measured
+  (2729,8227); the instance has it at (2734,8232)). `mal`'s placement; nothing here depends on it.
 ## Not done
 
 - The four `?` ties of the latch gates' loads: (2673-2697, 4622-4648), (2683-2708, 4500-4524)
@@ -811,7 +909,13 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   `rcs_c1`'s. All four go into the band y 2180-2500, which no package has drawn.
   **Done since** (coordinator, 2026-11-19): all four end on one NOR drawn by `eof` (piece `r5nor`,
   `notes/blocks/eof.md`): `tl1_w2637` = NOR(`tl1_w5936`, `rcs_c1`, `sl_eq_r5_n`).
-- `tl1_w5978`'s metal south of y 6350.
+- `tl1_w5978`'s metal south of y 6350: **done, run 6** (to the pad of `mal_frc_m0`; Logic). **Left: the line south
+  of y 8255**, on the track x 2690-2703 through the left column: the tabs of `mal_frc_m1`..`mal_frc_m13` (`mal`'s
+  labels at x 2728-2730, y 8838, 9445, 10053, 10704, 11311, 12113, 12807, 13459, 15583, 16278, 17198, 17848, 18499)
+  and the pad (2700,15999) where `bl0` run 7 drew `bl0_w15412` (= NOT `rst_n`) onto a thin metal of this track. The
+  first thing south is a dim stretch y 8259-8276 (18 px, `tools/tl3_thin.py 2688 2706 8240 8300 --thr 176 --min 6`),
+  not read. Each copy has the poly column of node a under the line (dim on the centre line: trap 19) and its tab;
+  `cache/scratch/tl1/r6_tabs.py` prints the row through every copy's pad.
 - (Done since: the "second vertical poly x 2137-2147" and `tl1_w5936`'s poly north of its corner
   are the wire of run 5; the VCC box under R2 at (2785-2835, 6065-6130) is drawn by `tl2`, as the
   box of its lower inverter's load, contact (2803,6092).)
@@ -822,7 +926,7 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   about 66 on its copy), the place 5-7 px west; not changed. The third gate's west end and the
   width of its arm to the plate below (`tl3`: 9 px further west, 27 px wide) were not re-read:
   neither changes a transistor (the arm lies on field).
-- `tl1_w5978`'s driver. (`tl1_w6022` and `tl1_w5936` east of x 2817 are `tl2`'s two inverters.)
+- `tl1_w5978`'s driver: not found; believed at the south end of the line above (`bl0_w15412`). (`tl1_w6022` and `tl1_w5936` east of x 2817 are `tl2`'s two inverters.)
 - The six pad contacts (2370,4937), (2500,4894), (2521,5459), (2521,5372), (2372,6061), (2458,4635) were
   re-checked in one mosaic at 3x in both shots (`k_metal.png`, `k_acid1b.png`): ring with a bright
   centre, pad with a green centre, in all six. The other pads were read at 2.05-2.5x only.

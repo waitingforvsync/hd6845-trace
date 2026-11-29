@@ -613,3 +613,32 @@ M 2064,3200 y2507 w=12
 P 2050,2492:2088,2520
 C 2064,2507
 P 2086,2498:2102,2515
+
+# ====================================================================
+# Run 6 (2026-11-29), piece frc0: tl1_w5978 south of the strip. The third latch's clear is the common line
+# of the MA output stages (ral_cell copies m0..m13, trace/mal.txt): notes/blocks/tl1.md, "Run 6".
+# (1) the thin metal x 2321-2334 runs on south from y 6350 over field and over ur's clock generator copy
+# (y 6918-7500: bands and gate rows under it, no pad, no ring, one width: r6_x1, r6_x2 at 3x in four shots)
+# to a pad with a contact (2326,7779).
+M 2327,6344 y7782 w=14
+P 2309,7762:2346,7796
+C 2326,7779
+# (2) from the pad a poly row y 7770-7790 east, under ck_out's metal x 2362-2377, clk_tl's x 2452-2464 and the
+# VSS rail x 2608-2660 (no contact at any: the clean shot is poly without a hole under each), through the gap
+# x 2662-2676 (orange in both metal shots) to a second pad with a contact (2697,7780).
+P 2340,7770:2684,7790
+P 2678,7762:2717,7796
+C 2697,7780
+# (3) from that pad a thin metal x 2690-2703 SOUTH. (North of the pad the track is bare for 35 px: ur's
+# slave-clock metal ends at y 7724.) It crosses clk_tl's node band (y 7868-7893) and, at y 7889-7945, lies over
+# the tie of that inverter's load (tla's D 2700,7890:2725,7930): dark in both metal shots for 22 and 18 px,
+# greenish under it in the clean shot, no ring, no bright centre, no widening: drawn uncertain (trap 27).
+M 2697,7770 y7889 w=14
+?M 2697,7889 y7945 w=14
+# ... on south over the poly column of ral cell m0's node a (y 8040-8116: the metal lies half on it and reads
+# dim on the centre line; yellow in one chip or the other across the width, salmon under it in the clean shot)
+# to the cell's pad (contact (2729,8227)): the pad's metal (ral_cell's own, x 2702-2754 in this copy) is a tab of
+# this line. The line goes on south (not drawn beyond y 8255).
+M 2697,7945 y8255 w=14
+M 2697,8229 x2714 w=30
+@alias tl1_w5978 mal_frc_m0
