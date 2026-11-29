@@ -5363,10 +5363,13 @@ P 12622,16936:12654,16968              # the pad at the foot of the mid-right ar
 C 12634,16952 s=20x20
 # The pad's metal is a tab at the foot of mra's line L3. That metal is x 12605-12618 here, not x 12580-12594 as
 # mra's straight line has it: it comes down the last row at x 12581-12594, steps east by a diagonal at
-# y 16845-16866 and ends at y 16962 beside the pad (one metal in both chips; two dark bars of 6-8 px across it at
-# y 16883-16889 and y 16910-16913 are the edges of a poly row under it). Drawn from the pad up onto mra's line.
+# y 16845-16866 and ends at y 16962 beside the pad (one metal in both chips; two dark bars across it, 12-14 px at
+# y 16880-16892 and 6 px at y 16910-16913, are the edges of a poly row under it, the upper one with a diffusion's
+# edge beside it). Drawn from the pad up onto mra's line, and only as far as the bright metal at y 16832-16844:
+# north of y 16829 the metal lies over the cell's buried-contact box and is dark for 39 px in chip 2 (mra draws it
+# plain there, as in every row; tracing guide, trap 27; notes, Ambiguity 238).
 M 12616,16934:12654,16970              # the pad's metal
-M 12612,16964 y16867 12589,16844 y16800 w=13
+M 12612,16964 y16867 12589,16844 y16832 w=13
 N P 12744,17720 ck_g6
 N P 12690,16952 ck_g6
 N M 12612,16920 ck_g6

@@ -1865,10 +1865,16 @@ transistor, no uncertain item; **one join: `ck_g6` is the horizontal counter's l
 - **`mra`'s line L3 is drawn straight where the metal steps** (geometry only; not changed, `mra`'s file):
   `M 12587,13040 y16940 w=14` is on the metal down to y ~16848; below that the metal runs by a diagonal
   (y 16845-16866) to x 12605-12618 and ends at y 16962 beside the pad, 22 px east of the drawn line. This
-  piece draws the real metal from the pad up onto `mra`'s line at y 16800-16844.
+  piece draws the real metal from the pad up onto `mra`'s line at y 16832-16844, where both chips show
+  bright metal. North of that the line is `mra`'s, drawn plain over the buried-contact box of each row's
+  cell, where the photos cannot show the metal (Ambiguity 238): **the wire is firm from g6 to the foot of
+  L3; L3 itself is as `mra` drew it.**
 - **Checks**: full extraction 2,529 nets (2,530 before: `ck_a_u`'s net is `ck_g6`'s), 4,931 transistors, 0
   errors, 0 warnings; `tools/unsure.py --equations ck_g6`: FIRM; neither name is in `tools/unsure.py`'s list
   of nets joined only through uncertain items; `tools/signals.py`: 0 names outside the glossary, 0 open joins.
+- **Review round 89** (full, a fresh Fable 5.2 agent): no finding that changes a connection; three geometry
+  or comment findings confirmed and fixed or recorded (the upper dark bar's length, the `M` shortened to end
+  on bright metal, `mra`'s straight line), connections identical before and after.
 
 ## Inventory
 
@@ -9499,16 +9505,30 @@ Run 74: the port `ck_g6` at the east end pad (12724-12757, 18455-18480) of run 7
    between two metals; no other metal comes within 60 px of the pad, whose contact needs one. The other
    reading (the metal passes the pad at minimum spacing) leaves the pad's contact with no metal. `mra` read
    it the same way ("ends about y 16940 at the contact (12631,16954)").
-236. **The two dark bars across L3's metal above the pad** (run 74; y 16883-16889 and y 16910-16913 at
-   x 12605-12618). Read as the two edges of a poly row that crosses under the metal (the clean shot is cream,
+236. **The two dark bars across L3's metal above the pad** (run 74; y 16880-16892, 12-14 px, and y 16910-16913,
+   6 px, at x 12605-12618; the upper one first written down as 6-8 px, corrected by review round 89: it is
+   the poly row's upper edge with the south edge of the diffusion that lies under the metal at y 16862-16877
+   beside it). Read as the two edges of a poly row that crosses under the metal (the clean shot is cream,
    protected poly, between them and pink or tan outside; both metal shots are bright on both sides of each
-   bar; 6-8 px each, the length of an edge, tracing guide trap 3), not as breaks. Between them chip 1's metal
+   bar at unchanged width, x 12604-12619; tracing guide trap 3), not as breaks. Between them chip 1's metal
    shot is yellow-orange (170-221/104-149) and chip 2's yellow (177-200/139-174): metal over poly. If either
    were a break the pad would be on a stub with no line, so the reading is the only one that gives the pad's
    contact a wire.
 237. **The clean shot's hole at the pad (12634,16952) lies about 6 px south of the metal shots' centre** (run
    74). At the foot of the mid-right array the clean shot's registration is interpolated (tracing guide, trap
    6); chip 2's stripped shot has the hole under the metal shots' centre. No reading depends on it.
+
+238. **L3's metal over the buried-contact box of each row's cell** (run 74, from review round 89; `mra`'s
+   geometry, not this piece's). At the foot of the last row the metal x 12582-12595 passes over the cell's box
+   (12579-12601, 16795-16827) and neither metal shot shows it there: chip 2 has no bright metal for 39 px
+   (`px.py col 12588 16784 16850 3`: 43-165 over y 16790-16829 with a dim centre 123-149 at y 16805-16811),
+   chip 1 only a bright centre at y 16805-16811; the reviewer found the same signature at row hc1's copy. No
+   pad, no widening, and a contact there would short L3 to a node of the cell: read as a pass-over (tracing
+   guide, traps 22, 26, 27). Trap 27 would have each such stretch `?M`; `mra` draws the line plain through all
+   eight rows (and through `rc`'s and `hsw`'s), so the extraction calls the join of the eight gates to the
+   line's foot firm where, by the rule used in the top-left logic (R41), it would be marked. This piece's own
+   metal stops at y 16832, on bright metal, and adds nothing over a box. Proposed in the handoff as a re-read
+   item for `mra`.
 
 ## Review
 
@@ -13614,6 +13634,60 @@ Connections before and after the fixes of this round (against c677fdc, the revie
 ends `connections identical` (2,530 nets, 4,931 transistors, 0 errors, 0 warnings before and after).
 
 Round 88: no findings that change a connection.
+
+### Round 89 (full review; run 74, piece `l3h`; 2026-11-30, ended 00:19 +0100 after 19 minutes, at commit 8ae1c97)
+
+One fresh reviewer agent on Claude Fable 5.2, read from the photos alone; its images in
+`cache/scratch/eof/review-89/` (18 used: `endpad`, `gap`, `blot`, `olive_a`, `olive_m`, `wide_a`, `wide_m`,
+`cor_m`, `cor_a`, `jog_m`, `jog_a`, `g6pad`, `ov0`-`ov3`). It was given the piece's eight claims (the contact on
+the end pad; one poly column; no tap at the 32 crossings and no branch; the L corner and the row; the contact
+(12634,16952); the pad's metal being one piece with the vertical metal and that metal being `mra`'s L3; the
+resulting net and equations; `clock`'s bus metal from g6's pad to the end pad) and told to look hardest at: a
+tap at a crossing (the olive crossings at y 17441, 17472, 17525, 18225; the specks in chip 1's other stripped
+shot), the column being two polys or stepping (the open gap, the wide metal, the residue blot), a T at the
+corner, the pad and whether the metal beside it merely passes (trap 16), the two dark bars and the diagonal,
+the end pad's surroundings, the dim first 30 px of the bus metal east of g6's pad, and anything left out.
+
+What it checked and found correct (4x or more in two or more shots, with profiles and text maps): **claim
+1**, ring and bright centre in both chips, hole in the clean shot and chip 2's stripped shot, the bus metal
+arriving through a 9 px ring, field south (y 18487-18510) and east (x 12766 on); **claim 2**, edge lines at
+x 12733 +-2 and 12755 +-1 in all five shots over y 16975-18450, no step, no row without poly colour beyond
+3-9 px at metal edges; **claim 3**, all 32 metals keep their width over the column in both chips, the clean
+shot's red minus green at the crossing centres +24 to +52 against -10 at the pad, no poly on either flank in
+any shot; the olive crossings are a tint over the whole crossing; the speck at (12742,17066) belongs to a
+chip-1 blemish centred (12767,17066), the column keeping its 22 px there with no hole; the specks at y 17412,
+17976, 18368 lie in gaps with no metal above; **claim 4**, an L, plain ground north (x 12752-12762) and east
+of the corner, the row unbroken; **claims 5 and 6**, the contact's hole in chip 2's stripped shot at
+x 12631-12637, 12 px of dark between the vertical metal and the centre against 14 px for the ring's east
+side, the diagonal continuous row by row in both chips, 13 px of field to `hc0_nx`'s poly end north of the
+pad and plain ground to `ck_b`'s metal south; **claim 7**, the extraction as stated, 0 errors, 0 warnings;
+**claim 8**, uniform width and field beneath from x 12140 to 12720, bright metal resuming 8 px beyond the
+pad's bright shoulder at g6's pad across a single edge line.
+
+Findings, none of which changes a net, a gate, a contact or an equation:
+
+1. **The upper dark bar on the vertical metal is 12-14 px (y 16880-16892), not 6-8 px** (comment only). The
+   trace's comment and Ambiguity 236 said 6-8 px. Confirmed from the tracer's own profile (`px.py col 12611
+   16856 16972 3`: dark from y 16880 to y 16892). Still an edge: over the row beneath the metal reads
+   184/152/60 and 188/131/61 against open poly 149/102 and 131/74 beside it, at unchanged width. Fixed in the
+   comment and in Ambiguity 236.
+2. **The piece's `M` ran on north to y 16800 over the cell's buried-contact box** (12579-12601, 16795-16827),
+   where chip 2 shows no bright metal for 39 px and chip 1 only a bright centre (geometry only: `mra`'s line
+   covers the same stretch, plain, as in every row). Confirmed (`px.py col 12588 16784 16850 3`). Fixed: the
+   `M` now ends at y 16832, on bright metal, where it lies on `mra`'s line; the stretch over the box is
+   written up as Ambiguity 238 and proposed in the handoff as a re-read item for `mra` (trap 27).
+3. **`mra`'s straight L3 line (x 12580-12594, y 16866-16940) lies where there is no metal**; it touches
+   nothing (geometry only, `mra`'s file). Confirmed; already in the notes (run 74's status) and the handoff.
+
+Not checked by the reviewer: L3 north of y 16800; metal continuity over the box of finding 2 (the photos
+cannot show it); under the wide metal y 17040-17090 chip 1's shots are damaged, so that crossing rests on
+the clean shot and chip 2 (no package draws that metal here).
+
+Connections before and after the fixes of this round (against 8ae1c973, the reviewed commit):
+`tools/t.sh eof sameconn.py 8ae1c973` ends `connections identical`; `.venv/bin/python tools/sameconn.py 8ae1c973`
+ends `connections identical` (2,529 nets, 4,931 transistors, 0 errors, 0 warnings before and after).
+
+Round 89: no findings that change a connection.
 
 ## Not done
 
