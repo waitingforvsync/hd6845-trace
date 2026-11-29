@@ -7,6 +7,21 @@ RA (x 4728-4775), loads between RA and a second rail RB (x 4905-4950).
 
 ## Status
 
+2026-11-29 17:46 +0000, nineteenth run (Tom Seddon's session, Claude Fable 5.2): **the second latch's "lobe" is read at its own
+place and drawn firm: it is the upper node's unused output box** (piece `lo`; the heavy box at (4684,3420) under
+the metal of `tl4_w3245`, Ambiguity 4, AMB-034's first item). It is the build of the lower node's box 174 px south
+under the same metal, where the row of `tl4_w3178` leaves: both stripped shots read the same sample for sample
+through the two boxes. Here the row is cut back to a closed stub, as at the pair's box (`B 4675,4662:4702,4695`,
+in the open) and as other packages drew the same thing (`cdp2`, `tl3`, `tla`, `eof`, `bd1`: "a poly cap that goes
+nowhere"). It is not a contact of the metal (no hole in the clean shot, measured against the metal's two real
+contacts and against the lower box) and nothing leaves it; the west column reaches the node beside it, so no
+connection rests on it. Drawn as a box with its diffusion and a closed stub (`D`, `P`, `B`) in place of
+`?D 4662,3404:4703,3438`. No transistor and no connection changes (`tools/sameconn.py 7ef1f8b7`: connections
+identical, the package alone and every trace file); the uncertain items of the whole trace go 1,198 -> 1,197 and
+**the strip has none left** (`grep -c '^?' trace/tl4.txt`: 0; the latch cells' own tie items are `tl1`'s). No
+equation changes status (none depended on the lobe). What is seen and what is not is under Logic, "The upper
+node's unused output box".
+
 2026-11-29 17:01 +0000, eighteenth run (Tom Seddon's session, Claude Fable 5.2): **the pair's two joins that a
 pad's outline was said to hide are read at their own places and drawn firm** (pieces `ja`, `jb`). `ja`, the upper
 load's plate and the pad below it, is one poly: the line between them is the load strip's south edge under the
@@ -1630,6 +1645,78 @@ a140ffd9`: connections identical, the package alone and every trace file (2,528 
 errors, 0 warnings). `tools/unsure.py --equations`: 1,046 of 1,464 firm (was 1,043): `tl4_w4686`, `tl4_w4850`,
 `tl4_w5068`; 1,198 uncertain items in the whole trace (was 1,200).
 
+### The upper node's unused output box, read at its own place (traced 2026-11-29, run 19; firm)
+
+The piece `lo`: the heavy box under the metal x 4679-4707 (`tl4_w3245`) at the top of the upper stack's west
+column, drawn since review round 7 as an uncertain lobe of the node's diffusion (`?D 4662,3404:4703,3438`). Views:
+`r19_lobe_q1.png` (5.5x, four shots), `r19_lobe_q2.png` (3x, the trace outlined), `r19_mos_s.png` / `r19_mos_m.png`
+(6x, the box beside the lower node's box, stripped shots / metal shots), `r19_mp_all.png` (5x, beside the pair's
+box), `r19_corner.png` (7.5x), `r19_west.png` (3.2x), overlay `r19_lo_ov.png` (6x). Read from numbers (`tools/px.py`,
+`tools/tl5_mat.py`); three numbers a/b/c are red/green/blue of one shot. The survey with every command is
+`cache/scratch/tl4/survey.md`, "run 19".
+
+**What it is: the box where a node's output leaves in poly, with the poly cut back to a stub.** The lower node
+`tl4_w3178` has such a box at the top of its west column (`B 4673,3578:4709,3607`), where its row y 3582-3602
+leaves west for the pad (4413,3592). The upper node `tl4_w3390` has the same box at the same place of its own west
+column, 174 px north under the same metal, and no row.
+
+- **The same box as the lower node's** (`px.py row 3420 4640 4730 2 all` against `row 3592 4656 4726 2 all`;
+  `col 4686 3384 3456 2 all` against `col 4690 3566 3622 2 all`). Chip 2's stripped shot along the centre row:
+  a heavy west line x 4670-4674 (74/30/30 here, 63/24/25 there), bright x 4678-4680 (192/143/114, 196/164/125 /
+  184/136/112, 180/145/113), a grey centre x 4686-4692 (116/108/79 .. 97/85/79 / 101/87/69 .. 85/50/59), a line
+  x 4694 (107/72/72 / 112/65/74), bright x 4696-4698 (150/113/94, 170/157/114 / 156/111/100, 174/151/113). The
+  clean shot likewise (x 4678-4686: 187/146/88, 204/169/116, 202/176/134, 203/179/135, 201/179/131 here;
+  179/136/90, 199/169/114, 198/178/127, 200/178/135, 196/177/135 there). Down the centre: a top line of 8 px
+  (y 3404-3410 / y 3578-3584), the centre (y 3412-3428 / y 3586-3600), a line, a bright band of 6 px, a second
+  line (y 3440 / y 3612-3614) and the column's diffusion below. A direct correlation of the two (grey, x 4670-4708,
+  y 3400-3442 against the same moved by dx 0..1, dy 174) gives 0.83 in chip 2's stripped shot, 0.81 in chip 1's
+  metal shot, 0.72 in the clean shot and 0.49 in chip 2's metal shot.
+- **Chip 2's metal shot differs between the two, and that is the lower box's**: the metal is bright over this
+  box's centre (226/215/109, x 4678-4690, y 3414-3426) and dark all over the lower one's (69/31/16, 35 px); chip
+  1's metal shot has the same bright centre over both (227/187/78 / 224/189/75). The bright centre in a dark ring is
+  what made run 6 draw a contact here (trap 26).
+- **Not a contact of the metal** (`tl5_mat.py acid1b rg 4672 4700 2 3408 3432 2`; the same at y 3582-3606; at
+  `4676 4704 2 3692 3716 2` and `... 3236 3260 2` for the metal's two real contacts, the pads (4690,3703) and
+  (4690,3247)): the clean shot's red minus green inside the box is 5 to 61 except for a spot of 2 x 3 samples at
+  -1 to -8 beside the centre's east line (149/157/134 at (4690,3420): grey, blue 134); the lower box has the same
+  spot (-1 to -14). The real contacts have a green hole 12 px across at -17 to -40 and -12 to -29 (152/183/101:
+  green, blue 101). Chip 2's stripped shot has no pits here. And the lower box, which reads the same, cannot be a
+  contact: its row is the only thing that takes `tl4_w3178` out of the latch.
+- **Closed on the west, as the pair's box is** (`px.py row 3414`, `row 3420`, `row 3426 4650 4680 2 all`,
+  `col 4664 3394 3446 2`, against `row 4679 4648 4712 2 all` through the pair's `B 4675,4662:4702,4695` with its
+  closed stub `P 4655,4665:4700,4692`, which is in the open): an outer line x 4658-4662 (54/52/21, 64/59/25 here;
+  87/54/26, 108/57/24 there), a band, the box's heavy west line (from x 4668 here, x 4670 there); the outer line
+  turns east at y 3404-3408 and y 3428-3432 into the box's top and bottom lines (`r19_mp_all.png`). At the pair's
+  box the band is 8 px of orange poly (143/94/48, 152/126/64 in chip 2; 166/96/60, 170/109/70 in chip 1). Here it
+  is 4-6 px and dark in the two metal shots as I sampled them (82/75/42, 75/69/39; 83/64/40, 65/49/24): its
+  colour is not readable from those. Review round 20 read the band at x 4666 in the clean shot as red-brown
+  (111/76/56), like the lower box's row at the same x (106/61/41): poly's colour in the open.
+- **Nothing leaves it.** West: plain ground in both metal shots on x 4644-4656 at every row y 3392-3444 (blue
+  77-88 and 74-89, `tl5_mat.py metal,metal1 b 4636 4724 4 3392 3448 4`), as far as the east edge line (x 4636-4640)
+  of `tl5`'s thin metal x 4621-4636; the same north-west and south-west of the box. North, under the metal: the
+  clean shot is protected field (pink, 175-193/102-122/94-117, y 3386-3394) between the enable row's edge (y 3384,
+  salmon) and the box's top line. South: the column's drain (tan, 185-193/170-190/135-141, y 3442-3448), no gate
+  colour before the clear row (y 3452). East: the node's strip.
+- **No connection rests on it** (`px.py row 3445 4694 4750 2 all`, `row 3420 ...`, `r19_corner.png`): the column's
+  drain (y 3442-3449) runs east under the metal's east edge into the strip x 4705-4716 beside the box, which is
+  the node's diffusion west of the gap between the two metals (as drawn since run 6, `D 4700,3300:4776,3447`).
+  The clear gate's drain reaches `tl4_w3390` without the box.
+- **The same thing in other packages**, each drawn as a buried contact with a poly that goes nowhere (found by
+  listing every `B` whose poly stays within 20 px of it): `cdp2` (`B 8463,7070:8500,7101`, "the unused output
+  box"), `tl3` (`B 3580,4228:3614,4260`), `tla` (`B 2549,3066:2568,3086`), `eof` (`B 10486,15768:10518,15800`),
+  `bd1` (`B 13766,15572:13802,15600`), `tl1`'s latch cells.
+
+Drawn (in place of the `?D`): `D 4672,3404:4706,3441` (the box's diffusion, onto the node's strip),
+`P 4660,3405:4694,3431` (the closed stub, its end in the box at the centre's east line) and
+`B 4672,3404:4703,3440`. The poly lies on diffusion only inside the box, so no transistor is made.
+`tools/t.sh tl4 netlist.py`: no change of nets or transistors; `tools/sameconn.py 7ef1f8b7`: connections identical,
+both ways.
+
+**Not seen**: the stub's own colour west of the box (above); the poly inside the box (it is under the metal in
+the metal shots, and in the stripped shots the centre of a buried contact does not look like poly: it is the
+lower box's centre, sample for sample); the diffusion through the ring's lines south and east of the centre (as
+at every box of the strip). None of the three decides a connection.
+
 ## Ports
 
 The wires drawn to the strip's edges (the same list is `ports.d/tl4.txt`; `tools/ports.py
@@ -1732,6 +1819,8 @@ The tracks, as far as each is drawn:
    the clear row), so what it is for is not known. **If it were a contact of the metal, it
    would short `tl4_w3245` to `tl4_w3390`** (the node would gate its own pull-down and carry two
    loads): anyone who re-reads it as one must explain the rest of the latch.
+   **Run 19: read at its own place and drawn firm as the upper node's unused output box** (Logic, "The upper
+   node's unused output box"; Ambiguity 20 for what it rests on). The poly no one saw leaving it is a closed stub.
 5. **The field box (4722-4752, 3442-3488) in the row y 3452-3472** may be a substrate contact of
    RA (elongated ring in both metal shots, bright sliver x 4740-4748). Not drawn. Either way
    there is no poly and no diffusion in it, which is what makes the row two nets.
@@ -1876,6 +1965,19 @@ The tracks, as far as each is drawn:
    across the column, the metal shots' ring y 4902-4914) and each lies where other shots have poly; on y 4912-4914
    only chip 1's clean shot has it. Drawn firm. What would change it: a shot with the metal off and no ghost at
    the pad's edge.
+
+20. **Run 19: what the upper node's unused output box rests on.** (4660-4706, 3404-3441), under the metal of
+   `tl4_w3245`. That it is no contact: the clean shot has no hole (red minus green no lower than -8 on a grey spot,
+   as the lower node's box; the metal's two real contacts have a green hole of 12 px at -29 and -40) and chip 2's
+   stripped shot no pits. That it is the lower node's box (`B 4673,3578:4709,3607`): both stripped shots and chip
+   1's metal shot read the same through the two (correlation 0.72-0.83); chip 2's metal shot does not (bright
+   centre here, dark there). That its poly is a closed stub: the outline that closes it on the west is where the
+   pair's closed stub has its end, but the band inside that outline is 4-6 px wide and dark, so the stub's poly is
+   taken from the build, not from its colour; the poly inside the box is not seen either. If the outline were the
+   edge of a diffusion instead, the box would be a lobe of the node with a poly cap or none: the nets are the same
+   in every reading, since nothing leaves the box and the column reaches the node beside it. What would change a
+   connection: a hole or pits found in the box (it would short `tl4_w3245` to `tl4_w3390`), or a poly found leaving
+   it; neither is there in any of the four shots.
 
 ## Review
 
@@ -2612,18 +2714,79 @@ upper leg (x 4845-4852), on which the tie also depends (run 4's `B 4815,4705:485
 
 Round 19: no findings that change a connection.
 
+### Round 20: full review of the upper node's unused output box, piece `lo` (2026-11-29 17:58 +0000, commit 3e69f968, images `review-20/`)
+
+One fresh agent (Claude Fable 5.2), a full review of the one piece (run 19; one uncertain item replaced by three
+firm ones, no transistor). Told the claims (no contact of the metal; a buried-contact box on the node's diffusion
+with a closed poly stub; nothing leaves it; the build of the lower node's box and of the pair's closed stub; no
+connection rests on it; the extraction unchanged) and told to suspect: a metal contact after all (the bright centre
+in a dark ring), a poly leaving the box on any side, above all under the metal and at the corners, or a branch of
+either poly row towards it; whether the outline x 4658-4662 is a poly stub's end, a diffusion's edge or something
+else, and whether firm poly is supported; a transistor made or missed at the box; whether the west column joins the
+node beside the box or only through it; whether the metal is one metal across the box; anything undrawn in
+x 4630-4730, y 3380-3460.
+
+Checked (13 images at 6x and 7.5x in the four shots; `px.py`, `textmap.py`, `tl5_mat.py`, `tl3_thin.py`,
+`tl5_tracks.py`, overlays with every trace file outlined, `sameconn.py`):
+
+- Not a contact: the box is the twin of the lower box (4690,3593) in both stripped shots; the real contacts
+  (4690,3247) and (4690,3703) are wide pads with pits in chip 2's stripped shot and a green hole in the clean shot;
+  the clean shot's red minus green is lowest at -8 here, -14 at the lower box, -36 to -40 and -29 in the contacts'
+  holes.
+- One metal across the box: `tl3_thin.py 4679 4707 3380 3460 --thr 150` has the metal dark across its full width
+  only for 12 px (y 3402-3413) and 8 px (y 3429-3436), with full-bright metal between (220-230 in both chips).
+  (`tl5_tracks.py v 4692` reports 38 px without metal, but that line misses the bright centre, x 4678-4690; on
+  x 4684 and x 4688 the stretches are 11-13 px.)
+- Nothing leaves the box: west, plain ground from y 3394 to y 3445 in both metal shots (`px.py col 4652`; blue
+  77-84 and 69-85) between the two rows' edge lines, no branch from either row; north, the clean shot is pink
+  field on x 4676-4694, y 3386-3398; south, uniform tan on y 3442-3448; east, the strip is uniform tan with no poly
+  band.
+- The stub: the outline x 4658-4662 is rounded at both corners; **the band at x 4666 is red-brown in the clean shot
+  (111/76/56) and in chip 1's metal shot, like the lower box's real row at the same x (106/61/41)**: firm poly is
+  supported, and no reading of it changes a connection. (This is more than I had: my notes say the band's colour
+  is not readable, from the two metal shots. My check, `px.py pt 4666,3414 4666,3420 4666,3426 4666,3592
+  acid1b,metal1`: clean shot 115/83/62, 114/84/66, 84/82/54 on the band against 111/89/53 on the lower box's row;
+  chip 1's metal shot 70/52/28, 71/50/25, 59/42/28 against 87/52/23. As the reviewer says on two of the three
+  rows; the band is still only 4-6 px wide.)
+- The column joins the node beside the box: the strip x 4704-4710 runs from y 3390 to y 3448 with no line across it
+  in either stripped shot or either metal shot; the box's east and south ring lines are weak (131-145 against 45-87
+  for the node's west edge north of the box), so the box is on the same diffusion.
+- The extraction: `sameconn.py 7ef1f8b7` says connections identical for the package and for every trace file; no
+  transistor at the box, the stub's overlap with diffusion lies inside the `B`.
+- Nothing undrawn in the region.
+
+Findings: none.
+
+Not fully checked (the reviewer's list): the node's strip joining the node's main body across the gap between the
+two metals (x 4712-4728) is run 6's geometry, which claim 5 presupposes; sanity-checked only (the clean shot's dark
+bar runs exactly y 3398-3440 with green field directly south, both metal shots have a bottom edge line across the
+gap at y 3438-3442, chip 2's stripped shot separates weakly: red minus green 40-69 against 17-35 on field rows of
+the same gap). The poly inside the box and the diffusion under the stub cannot be seen; neither decides a
+connection. The notes' correlation figures were not re-derived; `unsure.py --equations` and `findcell.py` were not
+run.
+
+Round 20: no findings.
+
 ## Not done
 
-- **After run 18: the strip's uncertain items** (`grep -n '^?' trace/tl4.txt`: one is left). The load ties are
-  all read (runs 13-17) and the pair's two joins (run 18; the methods, the controls and the numbers are under
-  Logic, the five sections "... read at their own places" and "The pair's two joins"). Left:
-  - the second latch's lobe `?D 4662,3404:4703,3438` (Ambiguity 4: a heavy box under the metal of `tl4_w3245`
-    against the west edge of `tl4_w3390`'s node; no equation depends on it). Another build than the ties and the
-    joins (a box under a metal about 25 px wide): a piece and a review of its own.
-  Done: the two inverters (run 13), the latch at y 3906-4390 (run 14: its cells' own uncertain tie items stay, with
-  the firm ties on them), the three-input NOR's tie and the pair's lower load's tie (run 15), the tie of the NOR at
-  y 4990-5170 and the strong inverter's (run 16), the second latch's three ties (run 17), the pair's plate-to-pad
-  join and gate 5's column (run 18).
+- **After run 19: the strip has no uncertain item left** (`grep -c '^?' trace/tl4.txt`: 0). Read at their own
+  places: the two inverters' ties (run 13), the latch at y 3906-4390 (run 14: its cells' own uncertain tie items
+  stay in `tl1`'s cells, with the firm ties on them), the three-input NOR's tie and the pair's lower load's tie
+  (run 15), the tie of the NOR at y 4990-5170 and the strong inverter's (run 16), the second latch's three ties
+  (run 17), the pair's plate-to-pad join and gate 5's column (run 18), the upper node's unused output box, which
+  was the lobe (run 19). The methods, the controls and the numbers are under Logic, the sections "... read at
+  their own places" / "at its own place".
+- **Gate rows' lengths, sizes only** (from review round 19): the pair's rows 4 and 5 were drawn 6-7 px short
+  (20-21 px, real 24-28) and are redrawn; the pair's rows 1-3, the NORs' rows and the second latch's rows were
+  not re-measured. The edge lines in the two metal shots decide a row's length where it is in the open or in a
+  metal's margin (trap 28); under RA the clean shot's salmon band does. No net and no equation depends on it.
+  **Measured in run 19, read-only** (`cache/scratch/tl4/r19_gatelen.py`: the darkest point of each of the two edge
+  lines across the gate, on the channel's centre line, both metal shots, all 33 pull-downs of the strip): the two
+  lines are 26-29 px apart at every gate, and the rows are drawn 18-24 px. The difference is one edge line's
+  width, the same everywhere: the rows are drawn to the inside of their outlines, and rows 4 and 5 are now the two
+  drawn to the lines' centres (27 px). A convention, not a misreading of single rows; nothing was redrawn.
+- AMB-034's other two items (the mark at (4683,5767) on RA's leg, Ambiguity 10; the field box (4722-4752,
+  3442-3488), Ambiguity 5) are as they were: not drawn, not looked at in run 19.
 - Not looked at in run 16: the third copy of the strong inverter's load, in `tl5`'s strip at about (5050,3072)
   (findcell 0.51 in the metal shot, 0.61 in the clean shot, turned by 180 degrees).
 - `ck_out`'s track x 7840 north of `bc3`'s pad (7840,17648) (`bc3` draws it to y 16640; the follower ends
