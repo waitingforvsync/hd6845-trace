@@ -954,10 +954,14 @@ N P 4200,3028 ck_out
 # chip 2's metal shot, plain ground from x 4128 (r13_mat.py acid rg 4084 4132 3 2962 3013 3; r20_prof.py col 4119,
 # col 4129 2958 3014). Field between the box's bottom line (y 3006-3009) and the gate row, as at the control; field
 # under the thin metal from its pad to the box (clean shot pink, y 2918-2962).
+# Review round 24: the stub is taller than y 2981-2999: its round end's outline spans y 2971-2998 at x 4123 (chip-2
+# metal blue 42-52 there, 65-81 above and below), the chip-2 stripped shot is red over green by 27-54 on a band
+# y 2968-2976 over x 4092-4112 and by 28-48 from y 2972 down x 4119 (r13_mat.py metal b 4108 4132 3 2962 3013 3,
+# r13_mat.py acid rg|r 4084 4132 3 2962 3013 3). Drawn from y 2970 (it meets nothing: geometry only).
 D 4050,2993:4084,3008
 B 4076,2972:4114,3010
 D 4080,2978:4108,3006
-P 4090,2981:4125,2999
+P 4090,2970:4125,2999
 # load: the node's strip y 2984-3008 west under the rail and through the open (no thin metal
 # here) under a plate x 3884-3938, y 2968-3030 to a VCC box (x 3828-3880, y 2982-3042) with a
 # contact ring about 20 x 30 px at (3846,3010) (e1_a.png; the strip's edges cross the plate at

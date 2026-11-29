@@ -17,7 +17,7 @@ only a stub: latch C's upper node box ((4081-4108, 4705-4736)), the box of the N
 3534-3572)) and E1's ((4076-4114, 2972-3010)). At each, three things were read: that the stub is closed all round (so
 the box joins the node to nothing), that the box is open to the node, and what the thin metal over it shows. (1) **All
 three stubs are closed**: an outline on every side, plain ground beyond the round end in both metal shots, the same on
-the stub's rows and off them. **E1's stub reaches x ~4125, not 4110 as drawn**: redrawn (`P 4090,2981:4125,2999`;
+the stub's rows and off them. **E1's stub reaches x ~4125, not 4110 as drawn, and begins at y ~2970, not 2981** (the second found by the review): redrawn (`P 4090,2970:4125,2999`;
 geometry only, it meets nothing). (2) The NOR's box is open to its column as e3's, e5's and the link's are (line, cell,
 line, centre in four shots; the column's field edge line absent on the box's rows). Latch C's upper box lies under
 the thin metal x 4077-4089 like the lower one, and like it is read in the clean shot alone. **E1's box is the build
@@ -25,7 +25,7 @@ of the south inverter's box, and reads as that control does in four shots; the c
 where the control has a line of 4 px and a cell** (not explained; Ambiguity 16). (3) Nothing new on the thin metals over the
 boxes: over latch C's upper box both metal shots have a bright stripe 4-5 px wide, the same one as over the lower box
 (not a contact: no hole, no pad); the stretches over the other two boxes stay `?M` (AMB-033). No transistor, no net;
-connections identical; 1,025 of 1,464 equations firm and 1,222 uncertain items, as before. Details: Logic, "The
+connections identical; 1,025 of 1,464 equations firm and 1,222 uncertain items, as before. Review round 24 (full): no findings that change a connection. Details: Logic, "The
 output boxes of latch C's upper unit, the NOR at y 3450-3660 and E1 (run 21)". Left in the strip: the east VSS rail's
 centre line not yet cut end to end, and what these photos do not settle (the twelve `?M` stretches of the two thin
 metals: AMB-032, AMB-033).
@@ -2187,7 +2187,9 @@ two alike, part for part. The control's poly leaves east as the output row; E1's
   with green 111-128; chip 1's other stripped shot red at or under green). Down x 4119 the poly lies on y ~2976-2996
   (chip 2's stripped shot 83-101, red over green by 48-67), with field from y ~2998 and north of y 2970. It is the
   end the other two stubs have (x 4126, x 4125). **Redrawn: `P 4090,2981:4125,2999`** (was `P 4090,2981:4110,2999`).
-  It meets nothing: geometry only.
+  It meets nothing: geometry only. **And it is taller** (review round 24): the round end's outline spans y 2971-2998
+  and a band of poly colour lies on y 2968-2976 over x 4092-4112 (the control has the same band above its row): now
+  `P 4090,2970:4125,2999`.
 - **The thin metal over the box** (stays `?M`; AMB-033, Ambiguity 12): chip 1's metal shot has a spot at the
   metal's full brightness, raw 196-211 over x 4100-4104, y 2987-2993 (the metal reads 201-227 north of the box);
   chip 2's reads 93-114 at the same place (the metal 157-211). The clean shot under it is the box's centre, tan
@@ -3472,6 +3474,60 @@ identical (both). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 war
 
 Round 23: no findings that change a connection.
 
+### Run 21 (the output boxes of latch C's upper unit, the NOR at y 3450-3660 and E1: pieces `ocu`, `on2`, `oe1`)
+
+**Round 24, full review** (2026-11-29 12:33 +0000; a fresh Claude Fable 5.2 agent, 46 tool uses, 10 images in
+`cache/scratch/tl3/review-24/`: `ocu_q1`, `ocu_ov`, `ocu_thin`, `on2_q1`, `on2_ov`, `on2_west`, `oe1_q1`, `oe1_ov`,
+`oe1_mos_acid`, `oe1_mos_metal`; commit reviewed 11bab0c2). Three pieces, one build (a buried-contact box at the east
+end of an output node east of the east rail, its poly only a stub): `ocu`, x 4040-4145, y 4685-4755; `on2`,
+x 4040-4146, y 3512-3596; `oe1`, x 4040-4146, y 2950-3034. Told to suspect: at `ocu`, the bright stripe x 4086-4090
+on the thin metal's track over the box (contact or not) and the join of node and box under that metal's west edge
+line, read in the clean shot only; at all three, whether the stub ends at its round end or runs on east, and
+whether anything leaves it north or south under a thin metal (the ends had been read on single rows and columns);
+at `oe1`, the 5-6 px between the box's bottom line and the gate row of `ck_out`, the stub's new east end, the 10 px
+of dark in the clean shot between the strip and the box, and the bright spot in chip 1's metal shot at (4102,2990);
+at `on2`, whether the box's west side is open to the column or closed by its field edge.
+
+Findings: none that changes a connection. One, geometry only, checked by me:
+
+1. **E1's stub is taller than drawn.** The trace had `P 4090,2981:4125,2999`; the reviewer found poly colour in chip
+   2's stripped shot (red over green by 27-54) on a band y 2968-2976 over x 4092-4112, and the stub's east part
+   (x 4113-4126) on y 2970-3000. **Confirmed** (`r13_mat.py acid rg|r 4084 4132 3 2962 3013 3`: the band reads
+   31-54 with red 103-140 on y 2971-2974, above the dark line y 2977-2980 that lies over the centre's north side,
+   and the control 2,213 px south has the same band, `r13_mat.py acid rg 4084 4150 3 5175 5226 3`, 34-52 on
+   y 5184-5187; `r13_mat.py metal b 4108 4132 3 2962 3013 3`: at x 4123 the round end's outline has blue 42-52 on
+   y 2971-2998 and 65-81 above and below; my own column x 4119 has the stripped shot at half its height at
+   y ~2973 and y ~2999). I had kept run 8's top edge. Fixed: `P 4090,2970:4125,2999`. It meets nothing (the
+   reviewer: clean shot pink on y 2916-2966 under the thin metal, bare ground in chip 2). Overlay `r21_ov_e1b.png`.
+
+Checked and found correct, by its account: **the three stubs closed** (plain ground east of each round end on every
+row in both metal shots, chip 2 146-162 with blue 78-87 at x 4130-4134; under the next track the clean shot uniform
+pink across the stub's rows, no salmon band; north and south under the thin metals pink field at `on2` (y 3518-3526,
+y 3570-3578) and at `oe1` north; at `ocu` tan diffusion without poly north and pink south; each end at x 4125-4126,
+E1's new one among them); **no contact on any box** (`ocu`: the stripe 4-5 px wide, 128-177, no pad, no hole, the
+identical stripe over the lower box, the real contact (4086,4540) with a centre of 207-220 over 12 px and a green
+hole; `oe1`: the spot (4102,2990) in chip 1 only, 205 against 83-114 in chip 2, narrower than the metal, no hole, no
+pits; `on2`: no ring, pad or hole); **each node open to its box** (`ocu`: clean-shot tan unbroken down x 4068-4072
+from the stack at y 4700 to y 4722, only shallow lines toward the box, 126-158 at x 4075 and 105-126 at x 4087
+against 49-88 for the field edge; `on2`: the column's edge line, 46-56 at x 4079, absent on rows y 3545-3554 with a
+cell of the column's colour in its place, in four shots; `oe1`: the shallow line at x 4080 and the cell at
+x 4084-4088 in both metal shots and chip 2's stripped shot); **E1's box against the row of `ck_out`** (the poly's
+south edge at y ~2997-2999, inside the box; field between the bottom line and the row: clean shot pink on
+y 3014-3018, chip 2's stripped shot green at (4096-4116, 3014-3016)); the same build as the south inverter's box,
+the poly's east end alone differing; nothing undrawn in the three regions (`tools/opendiff.py` lists none; the
+yellow-green pockets beside `on2`'s box are bare field).
+
+Could not check, by its account: the continuity of the thin metals over the boxes (at `ocu` both metal shots are
+dark over y 4704-4742, 39 px at threshold 176, or two bars of 11 and 13 px counting the stripe; the plain `M` rests
+on the clean shot's protected colours, which the frame's lines hide on y 4726-4738); whether the 4 px lines of a
+window's edge conduct; `oe1`'s join of strip and box in the clean shot (10 px of dark, 48-78 at x 4076-4086, in the
+open gap where that shot misleads; it contradicts the other three shots the reviewer read: Ambiguity 16).
+
+`tools/t.sh tl3 sameconn.py 11bab0c2` and `.venv/bin/python tools/sameconn.py 11bab0c2` after the fix: connections
+identical (both). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
+
+Round 24: no findings that change a connection.
+
 ## Not done
 
 - **After run 21** the workable item left is the east VSS rail (x 3995-4045) cut on its centre line end to end, as
@@ -3479,7 +3535,9 @@ Round 23: no findings that change a connection.
   read from numbers. What these photos do not settle stays: the twelve `?M` stretches of the two thin metals
   (AMB-032, AMB-033).
 - Left of run 21: at `ocu` the join and the thin metal's continuity over the box rest on chip 1's clean shot alone,
-  as at `ocl` (the metal's west edge line hides the join in the other four shots). At `oe1` the clean shot does not
+  as at `ocl` (the metal's west edge line hides the join in the other four shots). Both metal shots are dark over
+  the box for 39 px (y 4704-4742; two bars of 11 and 13 px counting the stripe), and the frame's lines hide the clean
+  shot's protected colours on y 4726-4738 (review round 24, "could not check"). At `oe1` the clean shot does not
   show the opening that the other four shots show (Ambiguity 16). At `on2` the box's line 2 and centre cannot be
   read in the two stripped shots other than the clean one (the thin metal's edge ghost lies on them). The stubs'
   ends were read on single rows and columns (x 4129, x 4131 and the rows through the boxes' middles), not on every
