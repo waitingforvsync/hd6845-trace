@@ -20,8 +20,8 @@ west side is open to it (line, cell, line, centre, as at the two firm boxes that
 field edge is one line, 20-25 deeper in each shot). **At latch C's lower box the join of the stack's node to the column
 lies under the west edge line of the thin metal x 4077-4089, which four shots carry the whole way along: the clean shot
 decides** (the field edge, a deep line down to y 4839, is gone on the box's rows: tan right across). No geometry changed
-(comments only in `trace/tl3.txt`), no transistor, no net; connections identical; 1,025 of 1,464 equations firm and
-1,222 uncertain items, as before. Details: Logic, "The output boxes of e3, e5 and latch C's lower unit (run 20)". Left
+(comments only in `trace/tl3.txt`, and one metal's width after the review: the leg of the arm over e5's box is 17 px wide, not 11), no transistor, no net; connections identical; 1,025 of 1,464 equations firm and
+1,222 uncertain items, as before. Review round 23 (full): no findings that change a connection. Details: Logic, "The output boxes of e3, e5 and latch C's lower unit (run 20)". Left
 in the strip: the other three output boxes (latch C's upper one, the NOR's at y 3450-3660, E1's: another build, a box
 at the end of a node strip with a poly stub), the east VSS rail's centre line not yet cut end to end, and what these
 photos do not settle (the twelve `?M` stretches of the two thin metals: AMB-032, AMB-033).
@@ -1960,11 +1960,16 @@ the node, and where the poly on it goes.
   blue 9-28, chip 1 49-58), then poly from x ~4112 (chip-2 metal 146-183 with blue 50-74, orange; the strip west of
   the box has blue 74-93, plain; chip-2 stripped shot red minus green -19 to -4 on the band, +15 to +58 from
   x 4108, 0-14 on the centre, which is poly on bare silicon and reads plain: trap 24).
-- **e5 lies under the arm** (`M 4147,5002 x4106 y5641`, the metal from track A's south pad to the pad (4104,5633);
+- **e5 lies under the arm's leg** (the metal from track A's south pad west and then south to the pad (4104,5633);
   its edge lines are at x 4094-4096 and x 4116-4118 in both metal shots, `r15_raw.py metal r|metal1 r 4088 4124 2
-  5130 5180 10` and `... 5300 5600 50`: it is about 16 px wide, drawn 11; left). The arm's west half stays bright
-  across the box's rows (chip-2 metal x 4098-4101: 106-144 on y 5059-5074 against 100-154 off the box; chip 1
-  85-126); its east half is dark there (44-100). **No contact**: the clean shot on the centre (x 4092-4101,
+  5130 5180 10`, `... 5300 5600 50` and `... 4088 4126 2 5024 5124 10`: bright x 4098-4114. It was drawn 11 px wide
+  with the arm; since review round 23 the leg is `M 4106,4997 y5641 w=17` and the arm `M 4147,5002 x4106 w=11`, bright
+  y 4997-5007 at x 4126). **The leg's two edge lines run on across the box's rows** in both metal shots (rows y 5064
+  and y 5074: chip 2 62-70 at x 4094-4096 and 65-76 at x 4116-4118, chip 1 59-63 and 55-86; e3's uncovered box has no
+  such lines: 158-161 at x 4094-4096 on row y 4240), and the clean shot is protected tan there. That the leg's west
+  half is bright across the box's rows (chip-2 metal x 4098-4101: 106-144 on y 5059-5074) is not evidence of the
+  metal, as I first wrote: e3's centre, with no metal over it, is as bright (review round 23). The leg's east half
+  is dark there (44-100). **No contact**: the clean shot on the centre (x 4092-4101,
   y 5062-5074) is tan, 184-205 / 158-182, red over green by 22-28, with no hole; east of the column's edge it is
   salmon (211-226 / 152-168, the row's poly under the pad's margin), and north of the row pink (184-198 / 108-130,
   field under the arm).
@@ -2011,7 +2016,10 @@ thin metal x 4077-4089 (`tl3_e4537`) lies over the column's west part and the bo
 - **No contact of the thin metal on the box**: the clean shot under it (x 4079-4083, y 4842-4862) is tan, 164-206 /
   151-180, red over green by 8-40 on every pixel, with no hole; and the protected tan is unbroken under the metal's track from
   y 4817 to y 4865, so the metal was there (trap 27's test; the metal shots show it dim over the box's rows, 88-134
-  in chip 2 against 175-231 over the clear row).
+  in chip 2 against 175-231 over the clear row: `tools/tl3_thin.py 4076 4091 4690 4935 --thr 176 --min 8` gives one
+  dark stretch of 52 px in both metal shots, y 4834-4885, the reviewer's measure; down x 4074 the clean shot is
+  protected, tan and then salmon, from y 4860 to y 4900 without open colours). The metal stays drawn firm on that
+  strip, which is chip 1's evidence only.
 - Below the box the stack's east edge is at x ~4082 on y 4871-4880 (clean shot 55-78 at x 4083, tan 178-206 at
   x 4071-4077 on y 4874-4880); drawn 4079.
 
@@ -3224,6 +3232,63 @@ within 5 px of a diffusion it should not, and whether any of the three rows runs
 
 Round 22: no findings.
 
+### Run 20 (the output boxes of e3, e5 and latch C's lower unit: pieces `oe3`, `oe5`, `ocl`)
+
+**Round 23, full review** (2026-11-29 11:45 +0000; a fresh Claude Fable 5.2 agent, 48 tool uses, 8 images in
+`cache/scratch/tl3/review-23/`, 4-7x: `e3_a`, `e3_b`, `e5_a`, `e5_b`, `e5_box6`, `cl_a`, `cl_b`, `cl_join7`; commit
+reviewed 2846891a). Three pieces, one build (a buried-contact box in a column east of the east rail), no geometry
+changed by the run: `oe3`, x 4040-4130, y 4150-4335; `oe5`, the same 825 px south; `ocl`, x 4040-4130, y 4760-4885.
+Told to suspect: at `ocl`, the join of the stack's node to the column at x ~4066-4080, y 4840-4868 under the thin
+metal's west edge (a field edge between them?), whether the column is continuous from the clear row to the box,
+whether the thin metal has a contact there and is continuous; at `oe3` and `oe5`, whether the dark band on the box's
+west side is the open frame of a buried contact or a field edge, whether the column is one diffusion from gate 1 to
+gate 2, whether the node's strip joins the column; at all three, whether the poly on the box is one with the row
+leaving east; at `oe5`, the metal over the box (contact, continuity, width); the clean shot's colours; anything
+undrawn.
+
+Findings: none that changes a connection. Three notes, each checked by me:
+
+1. **The leg of the arm over e5's box is wider than drawn** (geometry only). The trace had `M 4147,5002 x4106 y5641
+   w=11`; the reviewer found its edge lines at x 4094-4096 and x 4116-4118 on every row y 5024-5140 in both metal
+   shots and one bright bar x 4098-4114 at y 5150: about 18-20 px. **Confirmed** (`r15_raw.py metal r|metal1 r 4088
+   4126 2 5024 5124 10`: the two lines on every row, 19-78 and 36-80 in chip 2; my own measure in the run was 16 and
+   I had left it). The arm west of the pad is 11 high as drawn (`r20_prof.py col 4126 4986 5018 2`: bright
+   y 4997-5007). Fixed: `M 4147,5002 x4106 w=11` and `M 4106,4997 y5641 w=17`. Overlay `r20_ov_arm.png`.
+2. **"The arm's west half stays bright across the box's rows" is not evidence of the metal** (a comment). e3's
+   uncovered box centre reads the same at x 4099 (chip 2 138/138/70 against e5's 148/139/71; chip 1 118/115/55 against
+   103/97/42). What shows the metal over the box is its two edge lines on the box's rows and chip 1's protected tan.
+   **Confirmed** (rows y 5064 and y 5074: 62-70 and 65-76 in chip 2, 59-63 and 55-86 in chip 1; row y 4240 at e3:
+   158-161, no line). The notes and the trace's comment are corrected.
+3. **The thin metal over `ocl` is dark for 52 px in both metal shots** (y 4834-4885, `tools/tl3_thin.py 4076 4091
+   4690 4935 --thr 176 --min 8`) and is drawn firm, where trap 27 asks for `?M` unless a protected strip shows the
+   metal. The reviewer found the strip (clean-shot tan unbroken at x 4068-4082, y 4838-4891) and accepted the firm
+   line, noting that it rests on chip 1 only. **Confirmed as it stands** (`r20_prof.py col 4074 4860 4900 2`: tan and
+   then salmon without open colours; my rows y 4817-4865). Nothing changed in the trace; written into Logic and Not
+   done.
+
+Checked and found correct, by its account: at e3 and e5 the strip into the column (rows y 4247 and y 5072 without a
+line from x 4052 to x 4072; the column's field edge at x 4064-4070, minimum 54-60, present on rows y 4225, 4263, 5050
+and 5088 and absent on the strip's rows); the column from gate 1 to gate 2 down x 4072 without a line; the box's west
+side a 12 px double band (71-98), shallower and wider than the field edge, with no poly bridge to gate 1 (the blob
+at (4088-4094, 4218-4226) is in chip 2's stripped shot only); the output row at all three (the band at x 4102-4112
+is 10 px against 6 px where the gate rows and the clear row cross the same edge; orange poly from x 4114; the row's
+edge lines continuous); no contact at e5 (no hole; the leg and the pad's metal are separate, 107-146 at x 4120-4130);
+the join at `ocl` (clean shot tan 171-195 at x 4068-4072 on the box's rows with a dip of 139-147 at x 4074-4076,
+where three certain field edges under protection read 58-103; both metal shots' dark flank at x 4066-4068 matches
+the leg's row, not a field row); the column at `ocl` tan from y 4822 to y 4862 at x 4078-4082 (dip 139-164 at
+y 4834-4836); no contact at `ocl` (clean-shot red minus green -6 at its lowest, on line 2 only, against -12 to -21
+over 12 px at the known contact (4086,4540)); `tools/opendiff.py` lists nothing in the three regions; nothing
+visible is left undrawn.
+
+Could not check, by its account: metal continuity over the boxes directly in the metal shots; e3 in the clean shot
+(in the open, ringed); whether a buried-contact window's line conducts (it rests on the lines being 4-5 px with
+diffusion colour on both sides).
+
+`tools/t.sh tl3 sameconn.py 2846891a` and `.venv/bin/python tools/sameconn.py 2846891a` after the fixes: connections
+identical (both). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
+
+Round 23: no findings that change a connection.
+
 ## Not done
 
 - **After run 20** the workable items left are: the output boxes of three units of the east column, drawn firm from
@@ -3233,8 +3298,11 @@ Round 22: no findings.
   cut the other two rails (`cache/scratch/tl3/r19_col.py`); and what these photos do not settle (the twelve `?M`
   stretches of the two thin metals). (Done, run 20: the boxes of e3, e5 and latch C's lower unit, found as drawn.)
 - Left of run 20: at `ocl` the join of the stack's node to the column rests on the clean shot alone (the thin
-  metal's edge line hides it in the other four). The arm over e5's box (`M 4147,5002 x4106 y5641 w=11`) is about
-  16 px wide (edge lines x 4094-4096 and x 4116-4118), drawn 11: left. At e3 and e5 the cell between the two lines of
+  metal's edge line hides it in the other four), and so does the continuity of the thin metal x 4077-4089 over that
+  box (52 px dark in both metal shots, y 4834-4885; drawn firm on the clean shot's unbroken protected strip, chip 1
+  only). Metal continuity over the three boxes cannot be read in the metal shots themselves; whether the lines of a
+  buried-contact window conduct rests on their being 4-5 px with diffusion colour on both sides (review round 23,
+  "could not check"). At e3 and e5 the cell between the two lines of
   the box's west side is hardly visible in chip 2's metal shot (80 against 75 and 72).
 - (After run 19, as written then:) the workable items left are the output boxes of five units of the east column, drawn firm from
   views and not re-read from numbers (e3's and e5's (4084-4110, 4225-4258) and 825 px south, latch C's two, E1's, the

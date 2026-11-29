@@ -396,8 +396,10 @@ P 4054,4280:4112,4300                 # gate 2
 # at e5; chip 1 68-71, 77-81, 51-57 and 67-72, 80-86, 59-62; chip-2 stripped 93-100, 113-121, 74-79 and 85-94,
 # 101-109, 41-46), as at the two firm boxes that were run 18's controls; the column's field edge is ONE line,
 # 20-25 deeper in each shot (chip-2 metal 52-54 at x 4066-4067). The frame is seen at x 4077-4107, y 4229-4263
-# (drawn within 7 px). e5 lies under the arm x ~4098-4114 (M 4147,5002 ...): its west half stays bright across
-# the box's rows; no hole in the clean shot (184-205 / 158-182 on the centre).
+# (drawn within 7 px). e5 lies under the arm's leg x ~4098-4114 (M 4106,4997 ...): the leg's two edge lines
+# (x 4094-4096, x 4116-4118) run on across the box's rows in both metal shots (e3's uncovered box has none) and
+# the clean shot is protected tan there, with no hole (184-205 / 158-182 on the centre). That the metal is
+# bright over the centre is no evidence: e3's centre, with no metal, is as bright (review round 23).
 B 4084,4225:4110,4258                 # output: buried contact on the node
 P 4087,4232:4125,4252
 D 3967,4232:4090,4251                 # load: node strip west under the rail
@@ -465,7 +467,8 @@ C 4147,5005
 # over a boxed poly end at 4088-4112 x 5188-5216: no hole in the clean shot at either (px.py col
 # 4104/4108/4112 5090 5622 3 acid1b: green only for 3-6 px at y 5183-5186, a rim), so both are
 # taken as pass-overs. The pad's poly at the south end is not followed.
-M 4147,5002 x4106 y5641 w=11
+M 4147,5002 x4106 w=11                # the arm west from the pad: bright y 4997-5007 at x 4126 in both metal shots
+M 4106,4997 y5641 w=17                # its leg south: edge lines x 4094-4096 and x 4116-4118 on every row y 5024-5140 in both metal shots, bright x 4098-4114 (review round 23; was drawn 11 wide with the arm)
 P 4086,5617:4124,5649
 C 4104,5633
 P 4118,5620:4160,5645                 # the pad's poly leaves east along y 5620-5645 (arm_s.png): not followed
