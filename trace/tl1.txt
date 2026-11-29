@@ -642,3 +642,59 @@ M 2697,7770 y7889 w=14
 M 2697,7945 y8255 w=14
 M 2697,8229 x2714 w=30
 @alias tl1_w5978 mal_frc_m0
+
+# Run 7 (2026-11-29), piece frc1: the line on south of y 8255 to its driver. notes/blocks/tl1.md, "Run 7".
+# The force line is not one straight metal down the left column: it is two metals on the track x 2697, joined by
+# a detour west round the cells between MA copies m8 and m9 (y 13870-14770, where the track is bare).
+# (4) the thin metal x 2690-2703 on south past MA copies m1..m8. Each copy's pad (mal_frc_m#, ral_cell's own
+# metal box) is a tab of it, as m0's: a short piece makes each overlap clear. Under it in every copy: node a's
+# poly column (dim, trap 19), the poly under the pad's row and a double edge line 143 px south of the pad; no
+# ring, no hole, no widening anywhere but at the tabs (tl3_thin.py: every stretch dark in both chips is 13-24 px
+# and one of those three kinds). Chip 1 is damaged on the track at y 11540-11690; chip 2 shows the line whole.
+M 2697,8250 y13853 w=14
+M 2697,8835 x2714 w=30
+M 2697,9442 x2714 w=30
+M 2697,10050 x2714 w=30
+M 2697,10701 x2714 w=30
+M 2697,11308 x2714 w=30
+M 2697,12110 x2714 w=30
+M 2697,12804 x2714 w=30
+M 2697,13456 x2714 w=30
+# (5) the north metal ENDS on a pad with a contact (2697,13852): ring and bright centre in both metal shots, a
+# hole in the clean shot; no metal south of the ring, bare ground east.
+P 2677,13837:2720,13866
+C 2697,13852
+# (6) from the pad a poly row y 13844-13861 WEST, under the VSS rail (x 2608-2658), the clock trunk ck_out
+# (x 2494-2509, trunks) and four thin metals nobody has drawn (x 2452-2465, 2410-2423, 2365-2378, 2320-2333; the
+# last goes to its own pad (2325,13893) on the next row south): no contact, poly without a hole under each;
+# through the gap x 2303-2315 (orange in both metal shots) to a pad with a contact (2282,13854). No branch on
+# either flank (eof_tee.py).
+P 2296,13844:2684,13861
+P 2266,13837:2301,13867
+C 2282,13854
+# (7) from that pad a thin metal x 2279-2292 SOUTH (bare ground north and west of the pad), no pad and no hole
+# on it, to a corner at y 14786 and east onto a pad with a contact (2326,14785).
+M 2285,13850 y14786 x2328 w=14
+P 2314,14770:2348,14799
+C 2326,14785
+# (8) from that pad a poly row y 14777-14792 EAST under two undrawn thin metals (x 2372, 2416), the clock trunk
+# (x 2494-2509) and the VSS rail (no contact) to a pad with a contact (2697,14785). North of this pad the track x 2697 is bare ground.
+P 2340,14776:2686,14793
+P 2680,14768:2716,14800
+C 2697,14785
+# (9) from that pad the thin metal x 2692-2705 SOUTH past MA copy m9 (its pad a tab, as the others) onto bl0's
+# metal through the pad (2700,15999) (trace/bl0.txt, piece w7: M 2700,15972 y16026), where bl0_w15412 arrives:
+# the line's driver is bl0's wide inverter, bl0_w15412 = NOT rst_n.
+M 2698,14782 y15980 w=14
+M 2698,15580 x2714 w=30
+N M 2698,15200 bl0_w15412
+@alias bl0_w15412 tl1_w5978
+@alias bl0_w15412 mal_frc_m1
+@alias bl0_w15412 mal_frc_m2
+@alias bl0_w15412 mal_frc_m3
+@alias bl0_w15412 mal_frc_m4
+@alias bl0_w15412 mal_frc_m5
+@alias bl0_w15412 mal_frc_m6
+@alias bl0_w15412 mal_frc_m7
+@alias bl0_w15412 mal_frc_m8
+@alias bl0_w15412 mal_frc_m9
