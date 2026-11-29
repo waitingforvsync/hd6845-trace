@@ -1311,7 +1311,7 @@ assumption: (a), drawn so, no `?`.** Either way the three static equations hold 
 `h_eq_r1_n` = NOT `h_eq_r1`, `cdp4_w10808` = NOT `eof_w15955`); (b) would add a transistor per unit. Would
 settle it: a sharper shot; the three copies agree, which only says it is layout.
 
-## AMB-062: what holds `ck_b` low? (2026-11-25)
+## AMB-062: what holds `ck_b` low? (2026-11-25)  (resolved 2026-11-29, `eof` run 73: nothing does)
 
 From `eof` run 71 (richtw1's session; the block's Ambiguity 226, local items 224, 225, 227; review round 85).
 The gate is firm: g5 of the clock block pulls line B (`ck_b`) down, and its input is the bus piece L6-left,
@@ -1347,6 +1347,20 @@ driver); a contact of `ck_out`'s bus line L3 on that box, which would have made 
 g5 and line B across g6 (AMB-071; the gate row is R62), piece `u17690`'s pad (10439,17734) against `ck_out`'s jog 45 px
 north on the same track and its corner (10441,18306) against the ring's corner 25 px south, and `h_eq_r0`'s sense on a
 match.
+
+**Resolved 2026-11-29 (`eof` run 73, merged 02dc91e; piece `g56`; review round 88): nothing holds `ck_b` low.** The
+clock gate row's g5 and g6 were re-read from the three stripped shots (R62): the contact of line B on the top end of g6's
+gate poly (11985,18760), by which g5's output reached `ck_b`, and the wide contact of line A on g6's strip (11968-12028,
+18703-18720) are not in the photos: no hole in any of the three stripped shots, where the certain contacts of the same
+lines at (12170,18756) and (12235,18711) and of the capacitor's metal at (11940,18947) have one in each; the centre on the
+poly end is dim and orange (red 117-139 in chip 2 against 176-220); no ring inside the strip's outline (the block's
+Ambiguities 231, 232, read without `?`). Both are removed from `trace/clock.txt` (ec24d72). So `ck_g5` = NOT
+`eof_w17734`, `ck_g6` = NOT `ck_g5` (firm), two slow inverters off the phase lines; the lines `ck_b` = NOR(`ck_clkn`,
+`ck_g4`, `eof_w17734`) and `ck_a` = NOR(`ck_b`, `ck_g2`, `clk_b`) existed only through their depletion loads and are gone.
+None of readings (a)-(c) as posed: the wire and its sense stand, the gate is not on `ck_b`. What remains of the entry is
+`h_eq_r0`'s sense on a match, which now bears on when `ck_g6` is high: `ck_g6` leaves east on the bus line y 18455-18480
+to an end pad (12733,18467) and a poly column north, believed the horizontal counter's L3 (the open join `ck_a_u`; `eof`
+run 74 is drawing it).
 
 ## AMB-063: `rsel2`'s thin metal x 14347 over two boxes of the write-strobe gate column (2026-11-27)
 
@@ -1459,7 +1473,7 @@ outside reset. **Adopted: a stub with no contact**, as drawn. The line's last 30
 one metal with the rest. If it were a contact, the join at stake is `rst_ma` with copy m13's output
 (`trace/mal.txt`). Would settle it: a third die.
 
-## AMB-071: line B (`ck_b`) across gate g6 of the clock block (2026-11-29)
+## AMB-071: line B (`ck_b`) across gate g6 of the clock block (2026-11-29)  (resolved 2026-11-29, `eof` run 73: reading (a))
 
 From `eof` run 72 (richtw1's session; the block's Ambiguity 230, full text in `notes/blocks/eof.md`; looked at, not
 drawn). `clock` drew line B as one metal `M 11105,18745:13010,18768`. Along it at g6: bright from the west to x 11968;
@@ -1473,3 +1487,10 @@ the block's Ambiguity 228), as drawn; (b) two metals, the west one ending on g6'
 not be on `ck_b` at all (AMB-062 would fall away), and the east piece would need an end of its own. **Working
 assumption (a)**, as drawn, no `?`; the olive strip is what (a) does not explain. Would settle it: the gate row g1-g6
 re-read from the stripped shots (R62; `eof` run 73 claimed 2026-11-29).
+
+**Resolved 2026-11-29 (`eof` run 73, merged 02dc91e; piece `g56`; review round 88): reading (a), one metal with no
+contact, and without consequence for any net.** The olive strip and the missing brightness are what line B shows over
+the tie boxes of g1 and g5 too, and the line's two edge lines cross the stretch in both metal shots; the bright patch east
+of it is not a pad (the line's ordinary height, no hole in two of the three stripped shots). The contact on g6's gate poly
+that reading (b) ended the west piece on is not there (AMB-062's resolution), so (b) would leave two free ends. Drawn plain
+`M`, as `clock` has it over the boxes of g1-g5 (the block's Ambiguities 230, 231, 233).

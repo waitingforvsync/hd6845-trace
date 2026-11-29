@@ -1029,10 +1029,11 @@
 742	route	DISPTMG driver input, west along the bottom bus line y 18473	6262,18452:7340,18490	disptmg_drv_in: a thin metal 1,060 px west from the pad (7384,18473), over a diffusion wire (x 6903-6917) and a poly column (x 6943-6958) of other nets (no contact), to a pad with a contact (6322,18472); the pad's poly row goes on west into the bottom-left logic (not followed)
 743	route	rst_ck (line S) along the bottom bus field	6790,18410:10280,18440	middle one of three bus lines, with three poly links
 -	route	CLK pin to the bottom row	7480,18740:9490,19350	CLK pin node in wide poly and metal to the cell row above the CUDISP pad
--	logic	clock gate row	11150,18600:12150,19000	six inverters: two pairs delay each clock phase for the other half of the generator; one pair sits across the two phase lines
+-	logic	clock gate row	11150,18600:12150,19000	six inverters: two pairs delay each clock phase for the other half of the generator; the third pair, off the phase lines, buffers the latched R0 match (floorplan.d/eof.txt)
 744	route	east end of clock gate g5's bus piece	11505,18277:11885,18490	an end pad, a poly north under two bus metals into a buried-contact box between the clock's bus line and the next, and a plain diffusion rectangle on it by a narrow arm: capacitance on the gate's input (the clock's line passes over the box without contact)
+745	logic	buffer of the latched R0 match (clock gate row, gates 5 and 6)	11790,18610:12130,19040	two slow inverters in series on the wire from the bottom-centre logic's east column, off the clock phase lines; the output leaves east on the bus line above the supply band (believed the horizontal counter's clear line)
 -	logic	D7 pre-driver	17803,18622:18673,18997	d7_pu = NOR(d_hiz, d7_out_n), d7_pd = NOR(d_hiz, d7_pu): both output gates low while d_hiz is high (tri-state)
-745	io	D7 extra pull-down fingers	18693,18607:19053,18842	three more pull-down fingers on the pad (gate d7_pd through the poly comb fed from row I)
+746	io	D7 extra pull-down fingers	18693,18607:19053,18842	three more pull-down fingers on the pad (gate d7_pd through the poly comb fed from row I)
 -	route	ck_out bottom trunk	2480,18925:8580,19050	NOT CLK along the bottom of the core (y 18947), from the clock block to the bottom-left corner
 -	?logic	cell row fed by CLK	6945,18750:7540,18940	three large U-shaped poly gates driven directly by the CLK pin node; not traced
 -	route	ck_out feed to bottom-centre logic	9300,18900:10460,19270	two wide poly links and a metal line carry NOT CLK to the ring at 10300-10450 x 18340-18485

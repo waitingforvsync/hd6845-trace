@@ -680,3 +680,18 @@ along the top of the central datapath) is the gap.
 - The correction of 2026-11-19 above ("the signal on track A / line X / the first through line ... **is the reset**"; `rst_ck`, `rst_rc` and `rst_lat` "high while the RES and LPSTB pins are both low, and only then"; "a strobe once per scan line" withdrawn) is itself corrected (`bd1` run 5, piece `eol`; `notes/blocks/bd1.md`, "Run 5"): of the three only the first through line is `rst_a`, the reset. Line X is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (marked: a load's tie), `h_eq_r0_q` being R0's match latched while `ck_out` is high, and track A is `rst_ck` = NOT `rst_a_n`. So `rst_ck`, `rst_rc` and `rst_lat` are `rst_a` OR NOT `h_eq_r0_q`: high during reset and at every character but the one in which the latched R0 match is high, once per scan line, when they are low (taking `h_eq_r0` as high on a match; the comparator was not re-read). The strobe once per scan line is reinstated, inverted, with the reset folded in; a latch "open only during reset" on these lines is open all line long except in that character. What was concluded from the old reading is Re-read item R59.
 - "X (input of gate 0, so S = NOT X)", source "most likely `ck_b`": X is the output of `bd1`'s NOR `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (`bd1` runs 1 and 5).
 - `ck_out`'s rail x 13703-13727, "contacts (13715,16711), (13716,16565), (13716,16490), (13716,15930)": (13716,16490) and (13715,16711) are the enable gates of `bd1`'s latch on R0-half's match; (13716,16565) is the east end of this block's own wide poly row y 16520-16560 (`bd1` run 4: exactly those three contacts between y 16440 and y 16724; R4).
+
+## Corrections (coordinator, from the handoff of `eof` run 73, 2026-11-29)
+
+- "What S is (believed, not traced)" ("Gate g5 of the clock block takes S and ... puts its output on line B (`ck_b`); g6
+  inverts line B onto line A") and Ambiguity A1's last paragraph ("at 5x the two contacts (line B to g6's gate poly at
+  11985,18757; the long contact from line A to g6's output at 11965-12030 x 18705-18720) do look real. If so, g5 pulls
+  `ck_b` low ..."): the two contacts are not there (no hole in any of the three stripped shots; `notes/blocks/eof.md`,
+  "Run 73", piece `g56`; review round 88). g5's output reaches g6's gate only; `ck_g5` = NOT `eof_w17734`, `ck_g6` = NOT
+  `ck_g5`; nothing but the clock's driver logic pulls `ck_b` (AMB-062 resolved).
+- The table rows and the route that give `ck_a` a second entry at the mid-right array's bottom row (the L6 right piece
+  x 12095-12740 "from g6's output poly (x 12110) to contact (12740,18471)", the poly x 12733-12757 from (12740,18471) up
+  under the bus field, the poly y 16945-16965 to the contact (12631,16954) and the metal x 12603-12624 up into the bottom
+  row): that is `ck_g6`'s line, not `ck_a`'s, since g6 is not on line A (believed until `eof` run 74 draws the column;
+  it is the open join `ck_a_u`). `ck_a`'s route up the array's right edge (line A's end contact (13085,18709), the
+  rail x 13013-13037) is unaffected.

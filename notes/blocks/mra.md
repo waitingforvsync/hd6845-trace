@@ -715,3 +715,14 @@ Wiring channel, from the second run: seven vertical metal lines
   connects; whether the top rows of the groups have a line in the place of `m` of the row above.
 - Above the top row (y 7130-7265) and below the bottom row (y 16945-17050): three
   horizontal poly lines at y 7155, 7205 and the row's own top lines; not traced.
+
+## Corrections (coordinator, from the handoff of `eof` run 73, 2026-11-29)
+
+- L3 of the horizontal counter (`ck_a_u`, "believed `ck_a`"; the column `mra_col4`'s "second pull-down of `na`" and the
+  table's "L3 = `ck_a` (second route)"): the poly behind the contact (12631,16954) was followed by `trunks` to the bus
+  line y 18455-18480 at (12740,18471), which is the output of the clock gate row's g6, and g6 is not on line A
+  (`notes/blocks/eof.md`, "Run 73", piece `g56`; review round 88). **Believed `ck_g6`** = NOT `ck_g5` = `eof_w17734`
+  buffered twice: high outside reset only in the character of the latched R0 match, so `hc`'s masters are loaded
+  with 0 in the character after that match (a synchronous clear at the end of the scan line), not part of the clocking.
+  "As extracted: `na = NOT ck_a`" is to be read with `ck_a_u` for `ck_a`. Believed until `eof` run 74 draws the column
+  x 12728-12748; the label's rename to `ck_g6_u` is proposed for the refresh.

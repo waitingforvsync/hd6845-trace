@@ -4228,3 +4228,117 @@ are the coordinating session's Edit calls on those blocks' notes (Corrections se
 `tools/costs.py` counts an Edit of `notes/blocks/PREFIX.md` as working on PREFIX, and the HD_COORD exception covers only the ship
 command. So check 8b of `tools/mergecheck.py` would fail a later merge of any of those packages by Tom Seddon (on this machine)
 until the tool treats those edits as coordination or the responses are entered in its EXCUSED table. Not changed here (a shared tool).
+
+## 2026-11-29 22:41 UTC  Cost report: coordination booked as tracing (`tools/costs.py` fixed)
+
+The owner's decision on the refresh's "For the owner" item above (user, 2026-11-29: fix `costs.py` rather than
+list the responses in `EXCUSED`, whose rule keeps out responses whose results went into a note). Coordinator, on
+Opus 5.5.
+
+The cause was not the one the refresh gave. All of the Opus responses booked to packages (154 in a fresh
+count: 151 split over `tla`, `tl1`, `bl0`, `larr`, `mal`, `ral`, 3 over `tl4`, `tcw`, `r9m`, `tl1`) came from
+one subagent, the one that applied group 4's handoffs (`tl1`-`tl3`). Its Corrections sections were written by
+Python here-documents whose text quoted commands such as `tools/t.sh tl3 px.py ...`. `traces()` (is this subagent
+tracing?) and `call_packages()` (which package does this call work on?) searched the whole command text, here-
+document bodies included, so the subagent counted as tracing and its responses went to the packages its
+coordinator commit touched. The other five agents' notes edits did not quote such a command and were already
+counted as side tasks.
+
+Changed in `tools/costs.py`:
+
+- `shell_code(cmd)`: a Bash command without its here-document bodies (`<<EOF`, `<<'EOF'`, `<<-EOF`; not a `<<<`
+  here-string). `traces()` and `call_packages()` read the command through it, so text a command writes into a
+  note, brief, survey or handoff is no longer a run of `tools/t.sh`. In every transcript on this machine the matches
+  this drops are of that kind (Python and `cat` here-documents writing notes, briefs and handoffs quoting
+  `sameconn.py` and similar commands); none is a `bash <<EOF` body.
+- `is_side()` now also covers a main session that shipped with `HD_COORD=1` and neither ran `tools/t.sh` nor
+  edited a trace file: the coordinator applying handoffs or running a refresh, including its Edit calls on other
+  blocks' notes. Subagents as before; reviewers never.
+
+Before and after, on all 18,102 of Tom Seddon's responses: the 94 Opus responses the refresh found leave `tla`,
+`tl1`, `bl0`, `larr`, `mal`, `ral`, `tl4`, `tcw`, `r9m` for coordination, and 4 Fable responses (3 of `tla`, 1
+of `eof`) move to coordination too (they were followed only by a quoted command). No other package changes.
+`costs/Tom_Seddon.json` regenerated: no package shows any model but Fable 5.2, so check 8b of the merge gate is
+clear for them again. The copies `tools/eof_costs.py` and `tools/regs_costs.py` are not used by the gate and
+are left. Other contributors' reports change only when they regenerate them.
+
+## 2026-11-29 22:59 UTC  Handoffs: `eof` run 73
+
+One handoff file, applied by the coordinator (on Opus 5.5; coordination, no tracing), alone after the refresh:
+`eof` run 73 (piece `g56`; waitingforvsync's claim, traced on Fable 5.2 in richtw1's session on 2026-11-29; merged
+02dc91e; **claim released** with it). waitingforvsync has since claimed run 74 (`ck_g6`'s wire north, 7a64ff8): left as
+it is. No transistor added or removed, no uncertain item; **two contacts of `trace/clock.txt` removed, so two
+connections change** (ec24d72), and one geometry fix there (2b8a0ae: g6's pull-down 130 wide, not 50; connections
+identical). Full extraction on main: 2,530 nets (2,528: `ck_g5`, `ck_g6` new), 4,931 transistors, 0 errors, 0 warnings;
+1,047 of 1,464 equations firm (as before: `ck_g5`, `ck_g6` firm in, the firm `ck_b` line and the `ck_a` line out); 113 nets
+joined only through uncertain items, 1,193 uncertain items (as before). Spot check of the overlay: gates g5 and g6
+(`cache/scratch/refresh/hR-20261129-eof73-g56.png`, and the metal and chip-2 stripped shots side by side,
+`-g56m.png`): no contact drawn on the top of g6's gate poly (11985,18760) or on its strip at y 18703-18720, where the
+photos show solid poly and an unbroken line; the new pull-down box lies on the diffusion either side of the gate.
+
+What it establishes (marks as in the tracer's notes):
+
+- **g5 and g6 of the clock gate row are on neither phase line** (traced; review round 88): the contact of line B on
+  g6's gate poly and the wide contact of line A on g6's strip, drawn by `clock` from the metal shot on 2026-11-14/15, have
+  no hole in any of the three stripped shots, where certain contacts of the same lines beside them have one. `ck_g5` =
+  NOT `eof_w17734`, `ck_g6` = NOT `ck_g5` (firm), two slow inverters in series; `ck_a` and `ck_b` are pulled only by the
+  driver logic, and the extraction prints no equation line for them (the NOR lines came from g5's and g6's loads).
+- **Nothing gates `ck_b`**: AMB-062 resolved (the gate is not on `ck_b`; the wire and its sense stand). Line B is one
+  metal across g6: AMB-071 resolved as reading (a).
+- **Where `ck_g6` goes** (seen, not drawn; believed): the bus line y 18455-18480 east to an end pad (12733,18467) and a
+  poly column north to the foot of the mid-right array, which is the open join `ck_a_u` ("believed `ck_a`"). So the
+  horizontal counter's L3 is believed `ck_g6` = `eof_w17734` buffered twice: `hc`'s masters loaded with 0 in the
+  character after the latched R0 match, outside reset (a synchronous clear; run 74 is drawing the column).
+
+`notes/operation.md`: brought in line by the tracer on the branch (merge d6f1c37, on the refresh's rows): the first
+two Clocks rows (`ck_b` not gated; `ck_g5`, `ck_g6`; L3 believed `ck_g6`), "How is each counter reset?", the `hc` paragraph
+under Counters ("Since 2026-11-29 it is believed to be `ck_g6`", marked as believed), the `rst_*` row and "Reset from the
+pins". Checked against `tools/unsure.py --equations` (`ck_g5`, `ck_g6` FIRM; no `ck_a`, `ck_b` line): it stands. The
+second Clocks row keeps the withdrawn reading of runs 71-72 as a marked passage ("its statements about `ck_b` are
+withdrawn"); left for the next refresh to shorten. No new AMB or R number, so its closing range (AMB-001 to AMB-071,
+R1-R62) stands.
+
+Applied: master list rows `eof` (run 73; claim released; Next: `ck_g6`'s wire north (claimed as run 74), R56's other
+items, g1-g4 from the stripped shots, items (b)-(d) after run 72; the two leftovers for this package's own files,
+`ports.d/eof.txt`'s `eof_w16432` direction and Ambiguity 230's AMB-071 citation, carried forward), `clock` (continue)
+(the two contacts, the geometry the run left in `trace/clock.txt`, the wrong "which is ck_a" comment there), `trunks`
+(continue) (`ck_a`'s "second route" is `ck_g6`'s), `mra` (continue) (`hc`'s L3 believed `ck_g6`), the open joins row
+`ck_a_u` (the bus line is `ck_g6`'s) and the `rename` row (below). **Re-read list**: R62 done for g5 and g6; stands for
+g1-g4 and **extended to every contact of `trace/clock.txt`** (the input row, the wiring region, the driver logic, read from
+the metal shot before the traps; two of the two contacts tested were absent), as the handoff proposed, in the same row
+(no new number). R4: no new instance. **Guide**: trap 26 extended (a dark frame with a lighter centre where a metal lies
+over a poly end, or a strip's outline under a line, is not a contact; the test is all three stripped shots against a
+certain contact of the same metal); its "probably the tie box of g6's load (AMB-071)" now "confirmed". **Ambiguities**:
+AMB-062 resolved (nothing holds `ck_b` low; what remains is `h_eq_r0`'s sense, now bearing on when `ck_g6` is high); AMB-071
+resolved (reading (a)); AMB-060 unchanged. The block's Ambiguities 231, 232 (the two absent contacts, read without `?`, agreed
+by review) are written into AMB-062's resolution, not entered on their own; 233 stays local. Corrections sections in the
+notes of `clock` (summary, gate table, the run 71 and run 72 corrections), `trunks` ("What S is", A1's last paragraph, the
+`ck_a` second-route rows) and `mra` (L3 = `ck_a_u` believed `ck_g6`). Glossary: `eof_w17734`'s row still stated `ck_b` =
+NOR(`ck_clkn`, `ck_g4`, `eof_w17734`) before the run's own correction: marked "read until 2026-11-29". Floor plan:
+`floorplan.d/eof.txt`'s new line (11790,18610:12130,19040) lies inside `clock`'s gate row block, which still holds g1-g4;
+nothing trimmed, and that block's "one pair sits across the two phase lines" now reads "the third pair, off the phase
+lines, buffers the latched R0 match". Ports (`tools/ports.py --prefix eof`): 108 meetings, 134 without a partner (one
+more: the new `ck_g6` port, the end pad (12733,18467); `clock`, `trunks`, `mra` have no ports file).
+
+**Renames** (none done here): `ck_a_u` -> `ck_g6_u` proposed in the `rename` row (the run's proposal; moot if run 74
+draws the join first). The refresh's waiting renames: AMB-062 resolved, so it is no longer a reason for leaving `rst_a_n`,
+`rst_ck`, `rst_rc`, `rst_lat`, `eof_w16213`, `eof_w17734`; but they still wait for `h_eq_r0`'s sense on a match and
+`rst_a_n`'s marked tie (AMB-068), and run 73 proposes no names: none becomes justified (noted in the `rename` row).
+
+**Not applied, for the owner**: (1) two floor-plan proposals the owner asked about during the run, in other packages'
+fragments: `floorplan.d/cdp1.txt`'s R9 comparator as one line (`8750,3440:10790,3990 array R9 comparator (5 bit) | ...`)
+instead of two that make it look like a different structure; and `floorplan.d/rde.txt`'s route "data bus bits 4-0 through
+rows D/E" narrowed to the five bit lines (or dropped) with `cdp1`'s `?array rows D and E` renamed to say what is known
+("an untraced 5-slice cell (R11's comparator?)", a guess). Both are those packages' files; the handoff gives the exact
+lines. (2) `trace/clock.txt`'s geometry left by the run (g6's tie box, the load gate's height, the strip's lower end,
+`ckg_t`'s tie box 24 px too wide, g1-g5's pull-down widths, the bus metal y 18455-18480 drawn twice, the wrong "which is
+ck_a" comment): `clock`'s file, written into its row. (3) `eof`'s own leftovers (the `eof_w16432` port direction, Ambiguity
+230's citation): `eof`'s files, under run 74's claim. No tool proposals.
+
+Cost report for the coordinator regenerated (`costs/Tom_Seddon.json`, after f1d368ff): every package shows Fable 5.2
+only; the Opus responses are all under "(coordination)".
+
+`out/` rebuilt: 2,530 nets, 4,931 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (`ck_a_u`),
+1,052 floor-plan blocks (306 labels in place, 746 numbered). Coverage: 73.9% traced; in some package region 99.9%;
+untraced and in no Queue row 0.4%.
+`tools/signals.py --docs`: no former names in the documents.
