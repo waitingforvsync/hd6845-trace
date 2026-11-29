@@ -2822,6 +2822,70 @@ Could not check, by its own account:
 
 Round 19: no findings that change a connection.
 
+### Run 18 (the link to `rcs_mv`'s output box and the ties of e3 and e5: pieces `lk`, `te3`, `te5`)
+
+**Round 20, full review** (2026-11-29 10:23 +0000; a fresh Claude Fable 5.2 agent, 46 tool uses, 8 images in
+`cache/scratch/tl3/review-20/`; commit reviewed d2ddf169). Three pieces: `lk`, x 4040-4125, y 4385-4446; `te3`,
+x 3925-3985, y 4255-4320; `te5`, x 3925-3985, y 5080-5145. Told to suspect: at `lk`, whether the 12 px between the
+column and the box's centre are an open join or the column's field edge line and the box's frame with a sliver of
+field between, the clean shot's deep line at x 4072-4073, chip 1's metal shot reading darker than at the controls,
+whether the two controls are themselves certain, whether a certainly closed example exists nearby, whether anything
+else touches the box, the link's rows; at `te3`, the tab dim in chip 2's metal shot and the deep line between cell
+and centre in chip 2's stripped shot; at `te5`, the deep dip at y 5103 in chip 2's stripped shot; at both, the tab's
+rows and whether the box is tied to something else. It was given the claims and where the tracer's measurements are
+written (the Logic section of run 18), and told to form its own judgement from the photos. Budget given: the
+template's 40 images.
+
+What it checked (views at 4x and more, raw profiles, overlays of both copies and of `lk`):
+
+- `lk`: at x 4080, where the column's field edge line has its minimum off the box (y 4394-4400, y 4432-4440: raw
+  red 26-53 in chip 2's metal shot, 30-37 in chip 1's, 36-59 in chip 2's stripped shot), the box's rows y 4414-4426
+  read 75-93, 70-78 and 120-131. Each of the two thin lines is shallower than one field edge in chip 2's metal shot
+  (68-83): a field edge and a frame 6 px apart could not read lighter than either alone. The box's closed north
+  side reads 25-37; its east side, where the poly certainly passes, 38-60, so a frame's depth does not mean closed.
+  Chip 1's metal shot is darker here (the second line 42-53), but x 4080 still reads twice the field line. Nothing
+  else touches the box: field north (y 4392-4400) and south (y 4438-4442), red minus green about 0 or negative in
+  chip 2's stripped shot; no poly over the column on the link's rows; the node unbroken at x 4063 from y 4392 to
+  y 4440. The rows y 4412-4427 are right.
+- **The controls** show line, cell, line on their strips' rows (chip 2's metal shot 70-78 and 91-110 at the south
+  inverter), but they lie under the thin metal x 4099-4111 and look different by eye: by its account they are the
+  same pattern, not independent proof. (The tracer agrees: the absence of the field edge line on the box's rows is
+  the ground that stands alone.)
+- `te3`, `te5`: the tail is tan in the clean shot (190/172/122) against pink field south of the box (185/119/128);
+  the dip and the line are 3-4 px each; in chip 2's stripped shot the dip runs on east past the tail to x ~3976,
+  so it is the box's ring crossing the tail, not the tail's end. The tab is there at both: at x 3943 on its rows
+  chip 1's other stripped shot is red (78/13/6) and the clean shot salmon, on the rows above green (55/108/39) and
+  khaki; in both metal shots the plate's bright edge moves from x ~3936 to x ~3941 on those rows; e3 reads like e5
+  there (chip 2's metal shot 68-80 against 75-79), and the dimness at x 3946-3952 is the metal above. Tab to centre:
+  one line x 3952-3954, 0.45-0.5 in the clean shot. No other tie: the field strip x 3980-3988 runs unbroken past
+  both boxes and south of each is pink field. No metal contact (the bright centre 6-8 px wide, the metal not
+  widened).
+- Equations firm (`unsure.py --equations`); full extraction 0 errors, 0 warnings; `opendiff.py`: nothing undrawn.
+
+Findings: none that changes a connection. Two geometry points, each checked by the tracer and fixed:
+
+1. **The tabs' top edges are at y 4288-4290 and y 5112-5114** (drawn y 4285 and y 5110). Confirmed (`r15_raw.py
+   acid1b rg 3926 3972 2 4270 4314 2`: at x 3938-3948 the row y 4286 reads -16 to +7, y 4288 +2 to +25, y 4290 +19 to
+   +46; e5 y 5111 -1 to +37, y 5113 +10 to +40). Now `P 3932,4288:3968,4307` in the cell. Geometry only.
+2. **The boxes' rings reach x ~3978** (drawn to x 3974). Confirmed (`r15_raw.py acid1b g 3930 3980 2 4262 4322 2`:
+   on the centre's rows the east line is x 3972-3980, 25-62 at e3 and 37-70 at e5). Now `B 3950,4282:3977,4309`.
+   Geometry only.
+
+`tools/t.sh tl3 sameconn.py d2ddf169` and `.venv/bin/python tools/sameconn.py d2ddf169` after the fixes: connections
+identical (both). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
+
+Seen and not explained, by its own account:
+
+1. At both copies chip 1's other stripped shot is deeper at the line between tab and centre (red 0.22 of the
+   centre) and has a greenish cell of 2-3 px at x 3950 before it: too narrow for field.
+2. e3 alone has a greenish patch in the clean shot at (3951-3969, 4300-4306), absent from the other two stripped
+   shots (under the thin metal's uncertain stretch: AMB-032).
+
+Could not check: a certainly closed example of a box beside a diffusion (none found nearby); the `?M` stretches
+(not part of this review).
+
+Round 20: no findings that change a connection.
+
 ## Not done
 
 - From review round 19 (run 17), not checkable in these photos: at `tmn` the tab's last 6 px before the centre
@@ -2833,6 +2897,11 @@ Round 19: no findings that change a connection.
   the ties of the two `tl3_enor` copies e3 and e5, read at their own places and found as drawn.) All load-plate
   ties of the strip are read at their own places (e3's and e5's in run 18; the last three of the rail units in run
   17; the three rail inverters', run 16; latch C's two, run 15; the pair's join, run 14; the west column's, run 13).
+- From review round 20 (run 18), not explained: at both `tl3_enor` ties chip 1's other stripped shot has a greenish
+  cell of 2-3 px at x 3950 and a deep line (red 0.22 of the centre) between tab and centre; e3 has a greenish patch
+  in the clean shot at (3951-3969, 4300-4306) under the thin metal, in that shot only. No certainly closed example
+  of a box beside a diffusion was found near `lk` to set against it; its two controls lie under the thin metal
+  x 4099-4111 and are the same pattern, not an independent proof.
 - Left of run 18: at `lk` chip 1's metal shot reads about 20 darker than the two controls at the first line and
   the cell; at `te3` the tab is dim in chip 2's metal shot (76-105 against 109-141 at e5 and `tmn`); at `te3` the
   line between cell and centre, and at `te5` the dip, are deeper in chip 2's stripped shot than at `tmn` (0.35-0.42

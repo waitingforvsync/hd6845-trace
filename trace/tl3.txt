@@ -387,8 +387,8 @@ P 3884,4217:3939,4310                 # plate
 # right corner on the centre's rows (clean shot red over green by 15-58 at x 3938-3950 on y 4288-4306 and by
 # 25-80 on y 5113-5131, khaki field on the rows above), onto the centre through one line x 3952-3954 (0.45 and
 # 0.33-0.5 of the centre; the tail's west edge at the same x on the cell's rows is 0.2).
-P 3932,4285:3968,4307                 # its tab, tied to the tail
-B 3950,4282:3974,4309
+P 3932,4288:3968,4307                 # its tab, tied to the tail (top edge y 4288, e5 5113: review 20; was 4285)
+B 3950,4282:3977,4309                 # the ring's east line is x 3972-3980 at both copies (review 20; was drawn to 3974)
 @end
 @inst tl3_enor 0,0 tag=e3
 @inst tl3_enor 0,825 tag=e5
