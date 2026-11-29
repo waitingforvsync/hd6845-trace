@@ -1236,3 +1236,15 @@ there).
   the pad cell.
 - `d7_c` ("metal west of x 16950"): the reviewer of `cdp4` run 7 followed it west along y 16758 to a corner
   near (16838,16758) and south on x ~16840 to about y 17306; undrawn (a lead in `busc`'s row).
+
+## Corrections (coordinator, from the handoffs of `bd2` run 3 and `busc` run 1, 2026-11-27)
+
+- `dbus_le`'s driver is traced (`bd2` run 3): `dbus_le` = NOR(`cs_d`, `bd2_e_n`), firm at the gate.
+- "`d_hiz`'s driver: not in this region": it is the block below the column (`busc` run 1, x 17040-17450,
+  y 17070-17965): `d_hiz` = NOT `rd_data_e` through two inverters and a push-pull stage; the output joins `d_hiz`'s
+  metal at (17641,17084).
+
+## Corrections (coordinator, from the handoffs of `bd2` run 11, 2026-11-28)
+
+- Chain 7's c tap ("west out of the region ... not followed further"; the Ports row `d7_c`, "probably to a capacitor; not followed"; the Not done line "`d7_c`'s metal west of x 16950"): followed by `bd2` run 11 (`notes/blocks/bd2.md`, "Run 11"): west along y 16750-16766 to a corner (16841,16758), south along x 16833-16849, to a contact (16860,17297) on a capacitor rectangle x 16824-16933, y 17213-17343, as for `d0_c`. `ports.d/dbus.txt` gives the port's direction as `?`: it is `out` (driven here; not changed, this block's file).
+- Chains 6 and 7's b taps, whose metal "ends on nothing": the two unstrapped rectangles a strap would have reached are drawn by `bd2` (x 16868-16976, y 16780-16909, contact (16947,16865), and x 16847-16954, y 16997-17126, contact (16905,17060); nets `bd2_cap16865`, `bd2_cap17060`; which is which buffer's is not known). The glossary's `dbus_cap#b` row covers # = 0-5 only.

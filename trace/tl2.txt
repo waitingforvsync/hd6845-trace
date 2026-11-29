@@ -303,18 +303,19 @@ C 3150,3812
 # node arm west under R3 and the strip south into tla's box
 D 2915,3757:3036,3777
 D 2915,3757:2935,3890
-# from y 3845 the strip is wider under thin E (to x 2900), round an oval at (2909,3868) that this
-# run read as the load's tie box and the reviewer as an island of field: uncertain, no connection
-# depends on it
-?D 2903,3845:2917,3890
+# West of the strip under thin E, y 3841-3878 (run 6, piece t1): the oval at (2905,3867) is an ISLAND OF FIELD
+# (x 2898-2914, y 3861-3875: green in the chip-2 stripped shot like the field under E, a line on every side);
+# north of it a tongue of this strip runs west (y 3842-3853) into the tie box on the top edge of rcs_bc3460's
+# load plate, and south of it lies the node box: both are tla's (D 2874,3842:2920,3854; D 2898,3882:2932,3915).
+# The uncertain widening drawn here until run 6 (2903-2917 x 3845-3890) covered the island and is removed.
 
 # ---- run 3, piece 2: a second AND-OR-INVERT unit at y 4270-4530, below tla's (rcs_n4200):
 #   rcs_bd3330 = NOT( rcs_n4200  OR  (clk_tl AND rcs_cond_lat) )
 # The node is rcs_bd3330 (buried contact to the row y 4374, drawn firm). The poly that is the
 # load's gate (tl2_w4260) also runs north and is the WEST gate of rcs_n4200's third pull-down
 # (the band y 4230-4250 under R3, which tla had drawn as one poly with rcs_x1's row: review
-# rounds 1 and 2; tla's trace corrected, commit 0239da7). Through the load's tie (uncertain,
-# below) that poly is the node, so
+# rounds 1 and 2; tla's trace corrected, commit 0239da7). Through the load's tie (read at its own
+# place in run 6, below: firm) that poly is the node, so
 #   rcs_n4200 = NOT( (rcs_cond AND clk_tl) OR rcs_x1 OR rcs_bd3330 )
 # and the two units are a cross-coupled pair, with rcs_x1 a third input of rcs_n4200
 # Its node (called X in the notes) is one diffusion: a column under thin metal E, a narrow wire
@@ -325,20 +326,33 @@ D 2915,3757:2935,3890
 # textmap 2838 4262 2895 4410) to the node box under thin E
 D 2836,4307:2905,4330
 P 2846,4275:2894,4349
-D 2898,4307:2936,4338
+# the node box under thin E, drawn as one rectangle with the ground of the tie box in the gap east of it (run 6,
+# piece t2). On the box's upper rows (y 4307-4320) what lies under its west outline, x 2922-2930, is not shown:
+# the clean shot has a weak line at x 2922-2924 with tan on both sides, and the chip-2 stripped shot's dark line
+# at x 2926-2932 is the edge of thin E's margin, there on every row (over field 43-55, over the arm and the
+# column's diffusion 73-86: px.py row 4040|4146|4284|4350 2916 2936 2 acid; review round 10). The same net
+# either way: the box's lower cell and the column join them
+D 2898,4307:2944,4338
 # the plate's gate: an arm east from the plate's top (y 4275-4292, one salmon band under the
 # strap's margin and thin E: px.py row 4283 2876 2950 3) to a vertical poly in the gap between
 # thin E and R3 (x 2927-2947), which runs NORTH to y 4235 and turns east into the band
 # y 4230-4250 under R3 (tla's P 2945,4230:3000,4250, the west gate of rcs_n4200's unit; px.py
 # col 2938 4214 4340 6: poly colours in both chip-2 shots from y 4238 to y 4292), and SOUTH into
-# a heavy-outlined box (about x 2912-2950, y 4298-4334) on the node's diffusion: the tie. The
-# poly is firm; the tie is drawn uncertain, as every load tie of this cluster is. This poly net
-# has no other end: the plate, the west gate and the box
+# a heavy-outlined box on the node's diffusion: the tie. This poly net has no other end: the plate, the west
+# gate and the box.
+# THE TIE, read at its own place (run 6, piece t2; firm): down the gap's centre line x 2936 both metal shots and
+# the chip-2 stripped shot show the poly to y 4296, ONE dark band y 4298-4308, a plain centre x 2930-2940,
+# y 4310-4320 (a tie-box centre in both metal shots: 144/131/74 and 136/118/57, the poly above it 167/128/64 and
+# 143/97/50), a bar y 4322-4326 and a dim lower cell y 4328-4333, then the node's column from y 4338. The node's
+# diffusion reaches the box from the west on the lower cell's rows (chip-2 stripped: red over green without a
+# break from x 2918 to x 2938 at y 4330-4332, the line of E's margin as shallow there, 74-93, as over the
+# column's diffusion; clean shot: tan from under E to the box's west edge, x 2930; east of that the clean shot
+# is inverted in the open gap and shows nothing: trap 28, review round 10) and adjoins it to the south. East of the box: pink field under R3's margin (x 2950-2962), then
+# tla's VSS box. Not seen: poly through the band (as at every tie box), and what the bar is (as at the tie of
+# tl1's wide NOR: a cell, a bar, the centre).
 P 2890,4275:2932,4292
-P 2927,4235:2948,4300
-?P 2927,4296:2948,4332
-?D 2929,4302:2947,4342
-?B 2926,4298:2950,4334
+P 2927,4235:2948,4324
+B 2927,4304:2948,4326
 N P 2937,4260 tl2_w4260
 @alias rcs_bd3330 tl2_w4260
 # the node's column under thin E and in the gap, down through the gate of rcs_n4200 to the
@@ -379,7 +393,9 @@ C 3150,4418
 # x 2957 under R3 and run under the second gate, the west arm of rcs_cond_lat's pad
 # (tla: P 3024,4455:3066,4522), into a VSS box with its own contact to R3
 D 3006,4436:3032,4450
-D 2957,4445:3009,4530
+# (run 6: the box's lower-left corner is field: under R3 the clean shot is pink at x 2950-2962 below a line
+# y 4508-4514, with a vertical line x 2964-2970 down to y 4534 that chip 1's metal shot has too)
+D [ 2957,4445 x3009 y4530 x2967 y4511 x2957 ]
 N D 2983,4452 tl2_w4452
 P 2932,4462:3030,4481
 C 2990,4513 s=26x26
@@ -387,9 +403,9 @@ C 2990,4513 s=26x26
 # ---- run 4, piece 3: an inverter between R2 and R3 at y 4005-4145, where rcs_cond_lat's poly
 # (tla: P 2950,4010:3030,4030, "not followed") ends:
 #   tl2_w4080 = NOT rcs_cond
-# and the load's plate is ON rcs_cond_lat's poly, so through the load's tie (uncertain, as every
-# load tie of this cluster) tl2_w4080 is rcs_cond_lat: the line that tla read as a dynamic latch
-# node is driven by this inverter.
+# and the load's plate is ON rcs_cond_lat's poly, so through the load's tie (read at its own place in
+# run 6: firm) tl2_w4080 is rcs_cond_lat: the line that tla read as a dynamic latch node is driven by
+# this inverter.
 # VCC box under R2 with its contact (ring in both metal shots, green hole in the clean shot)
 D 2788,4068:2842,4110
 C 2804,4084 s=24x24
@@ -415,14 +431,18 @@ P 2938,4052:2957,4130
 # (px.py col 2888 4000 4064 3: poly in both chip-2 shots from y 4015 to y 4060 without a break)
 P 2878,4011:2898,4052
 P 2878,4011:2955,4030
-# tie (uncertain): a heavy-outlined box directly below the plate (x 2872-2900, y 4113-4141,
-# lighter inside at x 2880-2893, y 4122-4136: both metal shots and the chip-2 stripped shot;
-# review round 1 placed it, the first drawing had it 25 px east), read as the plate's tab on a
-# diffusion that comes west from the south end of the node's narrow strip (the box's bottom
-# outline runs on as one line to x 2925 under thin E)
-?P 2872,4106:2896,4140
-?D 2876,4118:2921,4140
-?B 2872,4113:2900,4141
+# THE TIE, read at its own place (run 6, piece t3; firm): a heavy-outlined box directly below the plate
+# (outline x 2872-2900, y 4113-4141). A tab of the plate, x 2877-2893, comes down to y 4112 (orange in both
+# metal shots where the plate's lower band has ended at y 4109 west of it); ONE dark band y 4114-4124; the
+# centre x 2879-2891, y 4126-4134 is a tie-box centre in all four shots (169/122/82, 131/117/67, 167/138/96,
+# 86/75/55). The narrow strip under thin E (the tail) opens WEST into the box on the rows y 4120-4132: its west
+# edge line (x 2898-2902: 25-42 in the chip-2 stripped shot at y 4108 and y 4114) is absent there (68-147 at
+# y 4124 and y 4128; the clean shot 127-209 from x 2890 to x 2912 without a dip), and both stripped shots have
+# the heavy bottom line at y 4135-4139 under the box and the tail alike, with field under E below it.
+# Not seen: poly through the band (as at every tie box)
+P 2876,4104:2894,4134
+D 2878,4120:2921,4134
+B 2874,4114:2898,4138
 @alias rcs_cond_lat tl2_w4080
 
 # ---- run 4, piece 4: the top of tla's column x 3028-3063 above the band of tl3_w3982 (AMB-009).

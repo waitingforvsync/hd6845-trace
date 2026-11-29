@@ -1,0 +1,32 @@
+# tla: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# Started 2026-11-28 (run 2) with the wire ends of piece r40 (the three units in the middle
+# cluster's east column). The file's older wires are still only in the tables of
+# notes/blocks/tla.md ("Status", "The west column"): to be added when those pieces are next opened.
+ra_eq_r9     M  4148,3320        in   north end of the bus piece x 4138-4160 above unit A's gate pad (4148,3335); R9's match, from r9m
+rcs_mn3852   M  4233,2852        out  top of the bus piece x 4222-4245 from unit B's output pad (4225,3852); tl3's row y 2857 lands on its top pad
+rcs_mv       M  4192,4748        in   south end of the bus piece x 4183-4205 from unit C's gate pad (4195,4112); tl3 draws its pad (4192,4743) and its driver's contact (4193,4420)
+rcs_thin_e   M  2914,5400        ?    thin metal E, south out of this file's drawn length (run 6; review round 8); tl2 draws it on (M 2913,5395 y6334) to the pad (2913,6327). Every end in tla is a gate (the selector and tla_w3505)
+sl_l3        P  3566,6403-6421   out  run 13: the row from thin metal W's end pad (2697,6413), where ur's piece (P 3560,6400:3760,6420) takes over to the pad (3757,6410) at the top of sl_l3's metal. W is drawn from its contact (2738,3027) to that pad: sl_l3 = rcs_u3288_n (alias), an inverter's output, through ?M stretches only. (The port rcs_thin_w at (2697,5640) of runs 9-12 is gone: W no longer leaves the file there)
+# run 11 (the first bus field and the west bus): where each drawn wire leaves this file; each is picked up by the
+# named piece of another file, which overlaps it
+tl5_w2722    P  3400,3237-3255   in   through row across the bus, from tl2's piece (P 3395,3237:3440,3255); gate of rcs_u3288's NOR
+rcs_x1       P  3400,3538-3556   in   through row across the bus, from tl2's piece (P 3395,3539:3470,3557); gate of rcs_b1
+rcs_x1       P  3400,4230-4250   in   through row, from tl2's piece (P 3395,4230:3426,4250); gate g3 of rcs_n4200's unit
+rcs_a2       P  3400,3752-3770   in   row from tl2's piece (P 3395,3755:3540,3773) onto bus line A's piece A2 (pad (3103,3762))
+rcs_c1       P  2330,2977-2995   out  rcs_c1's row west of its pad (2412,2986); tl1 draws it on west and north (P 2258,2977:2335,2995)
+rcs_e3       M  4330,2718-2738   in   the metal east of the pad (4270,2725) on the row from bus line E's top contact; tl4's metal carries on (M 4326,2722 ...)
+rcs_bd3330   M  3239,4390        in   south end of bus line D's upper piece; tl2 draws its bottom contact (3237,4376) and the row y 4365-4383
+amr_eq_r3    P  2300,5622-5642   in   the row east of the pad (2239,5632), drawn only at the pad; amrw draws it on (P 2242,5621:3739,5639)
+tla_w3376    M  2871,5975        in   south end of the metal from the pad (2870,5502); tl2's metal carries on (M 2865,5970:2877,6350)
+tla_w3417    P  4520,4452-4470   out  the selector's output east of the pad (4410,4460); tl4's row carries on (P 4515,4452:4728,4470)
+# run 13 (piece w33): tla_w3376 south of tl2's piece
+tla_w3376    M  2871,6345        in   this file takes over again from tl2's metal (M 2865,5970:2877,6350): pad A (2870,6370), row y 6360-6378, pad B (3173,6368), thin metal x 3175 south, pad C (3175,6542)
+c4l3_co      P  3169-3187,6585   in   the neck south of pad C onto the H1 end blob of ur's top counter row (mra_chain c4l3: P 3153,6569:3191,6606): tla_w3376 is c4l3_co (alias)
+# run 14 (piece r2f): the supply metal of the strip y 6350-6560, where it takes over from tl1's and tl2's rails and where ur's rails take over
+vss          M  2609-2653,6350   -    R1 on south from tl1's M 2625,5320 y6350; ur's M 2634,6560 takes over at y 6560; a link leaves it east along y 6505-6547 to ur's VSS rail x 3021
+vcc          M  2784-2828,6350   -    R2 on south from tl1's M 2806,5320 y6350; its foot is at y 6461, a link east along y 6411-6461 and south at x 3089-3133 feeds it from ur's VCC rail
+vss          M  3262-3306,6350   -    the VSS rail from tl2's M 3160,6265 x3281 y6350; ur's M 3274,6560 takes over
+vss          M  3002-3046,6570   -    the VSS link's south end: ur's rail M 3021,6560 y10920 takes over
+vcc          M  3089-3133,6570   -    the VCC link's south end: ur's rail M 3110,6560 y10920 takes over
+vss          M  2609-2653,6570   -    R1's south end here: ur's rail M 2634,6560 y7790 takes over
+vss          M  3262-3306,6570   -    ur's rail M 3274,6560 y10920 takes over

@@ -224,10 +224,22 @@ M 5581,3278 y3562
 # load: strip west under RC to a box under the thin metal x 5028-5046, strip under the plate
 # (x 4967-5020; its edges are the lines across the plate at y 3238 and y 3265 in the chip-2
 # stripped shot) to the VCC box under RB (two rings, (4932,3254) and (4932,3305)); tail and
-# buried-contact tie (ringed box at the tab's end in both stripped shots, as in the master)
+# buried-contact tie.
+# The tie, read at its own place in run 5 (piece nt, 2026-11-29; it was drawn "as in the master":
+# re-read item R32(c)). Under thin metal W (x 5031-5045) the clean shot is protected over
+# x 5022-5052. The node's diffusion is wide there (x 5022-5054, y 3241-3264) and a tail runs south
+# from its east part, x 5038-5052 (west edge line x 5034-5036, east x 5054-5058), into a box on its
+# foot: two light lines across the tail at y 3280-3284 and y 3290-3292 (clean shot 163-173 and
+# 138-144 on tan of 187-201; the box's bottom band y 3308-3314 reads 50-63), the centre y 3294-3306
+# (redder than the tail in chip 2's stripped shot: red over green by 16-45 against 2-12), bottom
+# band, field under W from y 3320. The plate's tab, y 3292-3307, runs east from the plate (no edge
+# line at the plate's east edge x 5020 on its rows in either metal shot; orange in chip 1's metal
+# shot to x 5036) to the box's west line x 5034-5038. Field in the pocket between the wide part,
+# the plate, the tab and the tail (5022-5032, 3272-3287), in the gap east of the box (plain
+# ground down x 5066) and south. Not seen: poly through the box's west line (6 px).
 D 5042,3241:5172,3255
-D 5028,3244:5066,3266
-D 5034,3262:5050,3308
+D 5028,3241:5054,3266
+D 5037,3262:5053,3308
 D 4956,3241:5036,3264
 P 4967,3218:5020,3312
 P 5012,3288:5052,3310
@@ -250,8 +262,9 @@ M 4928,3232 y3335 w=44
 #   ras_o0_alt2 = NOT tl5_w4503
 #   tl5_w4937 = NOT tl4_w4068
 # Overlays inv_a.png (4x clean), inv_c2.png (4x chip-2 stripped); rows rd_a.png (2.35x clean);
-# pads and contacts pi1.png, pi2.png (4x, two shots). The ties of the plates' tabs are the
-# master's uncertain items.
+# pads and contacts pi1.png, pi2.png (4x, two shots). The ties of the plates' tabs are uncertain
+# items in the cell (bc3 and lc2 place copies of it, and each copy's tie has to be read where it
+# is); at this file's two places they are drawn firm below the cell (run 3).
 @cell tl5_inv
 D 5088,4813:5145,4864                 # node under RC (y 4813-4838), the gate, down to the VSS box
 D 5091,4860:5145,4910                 # VSS box
@@ -292,6 +305,88 @@ P 5518,4963:5560,4998
 C 5538,4980
 # RC over the two units
 M 5104,4790 y5045 w=46
+# ---- The two load ties, read at their own places (run 3, 2026-11-29; AMB-026). The cell keeps its uncertain
+# tab and box (4989-5037, 4852-4888); what follows is the tie drawn firm at inverter 1 and at inverter 2, outside
+# the cell: it lies on the cell's uncertain items and joins the same two nets (the plate and the node).
+# The mirror image of tl1's inverter tie (trace/tl1.txt, box (2712-2748, 4291-4318), its run 9).
+# Inverter 1: a box below the east part of the plate's lower band: top band y 4856-4862, centre x 5004-5016,
+# y 4865-4874 (plain in chip 1's metal shot), outlines x 4996-5000 and x 5020-5024, bottom band y 4877-4880; field
+# west and south of it. The node's tail lies under thin metal W (x 5031-5045). In the clean shot, on the box's
+# rows (y 4864-4876), it is tan from the tail to a salmon patch at x 5022-5026 with no dark line between (146-182
+# red, a dip to 147-162 at x 5028-5030), where on the rows beside the band (y 4836-4860) the same columns are
+# dark and green (53-133: the tail's west edge, the band's end and what lies between); chip 2's stripped shot
+# has the edge line there (25-42 at x 5023-5026) fading on the box's rows (63-114), and chip 1's metal shot
+# likewise (x 5028: 52-65 against 78-101; review round 3). How far W's margin protected the clean shot west of
+# the metal is not shown here (the rows beside the band are green from x 5028 west); the same patch on a box's
+# entry side is there with no metal near at the pilot's box (14520-14550, 14927-14955) and at bc3's copy of this
+# cell (review round 3).
+# Inverter 2: the same 130 px south, number for number (tools/tl5_mat.py; notes, "Run 3").
+# Not seen at either: poly through the box's top band (the standing of every buried contact). In both metal
+# shots the box's east side carries a line (37-42 / 50-67 at x 5022-5024) under W's own edge.
+D 5030,4826:5047,4880                 # inverter 1: the tail under thin metal W (west edge x ~5029, east edge x ~5048, bottom y ~4879; the cell has it 6 px west)
+D 5012,4864:5034,4877                 # its tongue west into the box
+P 5000,4848:5019,4875                 # the band's poly down into the box (the band's bottom edge is 3 px lower at x 5002-5017)
+B 4996,4857:5027,4882
+D 5030,4956:5047,5010                 # inverter 2: tail
+D 5012,4994:5034,5007                 # tongue
+P 5000,4978:5019,5005                 # the band's poly down into the box
+B 4996,4987:5027,5012
+# ---- The six load ties of the three latches, read at their own places (run 4, 2026-11-29; AMB-026). The cells
+# tl1_ua and tl1_ub keep their uncertain tie items (tl3, tl4, lc1, lc2 and bc2 place copies of them too, and
+# each copy's tie has to be read where it is); what follows is each tie drawn firm at this file's three places
+# (latch a, b = a + 477, c = a + 954), outside the cells, lying on the cells' uncertain items and joining the same
+# two nets (the load's plate and its gate's node). The mirror image of trace/tl1.txt's run 9 items (`tua`, `tub`);
+# thin metal W lies 10 px further west here than the mirror gives (x 5031-5045), so the upper box is half under
+# it and the lower box wholly east of it.
+# tua (cell tl1_ua's copy, the three-input gate's load; numbers at latch a, the others alike): the plate's top
+# bar (y 3489-3499; one poly from the plate: orange in the open x 5012-5022 in both metal shots, salmon under W
+# in the clean shot to x 5054) lies on the north edge of a box, top band y 3501-3509, interior x 5044-5054,
+# y 3511-3520 (clean shot 120-207, no green hole), west outline x 5038-5040 with a field pocket west of it,
+# east outline x 5058-5064. Its south side is a ring's: line 1 at y 3524, a band y 3528-3534, line 2 at
+# y 3536-3538, the node's strip below. Line 1 is at the level of the strip's top edge, which beside the box is
+# heavy (clean shot 39-105 west, 30-60 east; chip 2's stripped shot 30-49) and under the box only a saddle (clean
+# shot 113-137; b 115-137, c 124-146; stripped 60-97), lighter than the box's west side, which faces field
+# (61-83, same shot, under W like it); line 2 exists only under the box (x 5036-5054: clean 141-158, stripped
+# 58-110; at x 5024-5032 the same rows read 172-203, and 147-164 at x 5028-5032), so the ring's south part lies 12 px inside the
+# node's strip. The build and the reading of tl4's `la` (its run 14) and of tl1's `tua`.
+# tub (cell tl1_ub's copy, the lower gate's load): the plate's top bar (y 3594-3612) runs east under W and 20 px
+# on in the open (orange in both metal shots, blue 31-62 against 72-91 on plain ground; east end x ~5066; chip 2's
+# stripped shot is red over green there on plain ground too, a fringe east of W's ghost: review round 4). Down x 5061 it goes
+# on south as the tab: 10 px of dark (y 3615-3624), poly on bare silicon y 3627-3636 (plain in both metal shots:
+# chip 2 102-140/97-131/56-73, chip 1 red equal to green), 10 px of dark again (y 3639-3648), field from y 3651
+# (trap 24: a poly ending in a buried-contact box; nothing goes on south). The box's interior west of the tab,
+# x 5052-5055, is inside W's protected margin: in the clean shot, on the centre's rows, it is 165-170 with only a
+# saddle at x 5046-5050 (125-147; b 128-157, c 118-147) between it and the node's strip under W (178-192), where
+# the box's own top band reads 50-73 and its south line 32-85, and where the bar's rows have no dip at all in
+# those columns. Chip 2's two shots cannot show that side: W's east edge line lies on it on every row, the
+# bar's too. East of the box 8 px of field under RC's margin (clean shot pinkish, blue equal to green) before
+# the VSS box; south of it plain ground. The box's ring is wider than its centre: its west side runs down
+# x 5036-5038 and its south side along y 3644-3648, inside the node's strip under W (clean shot 143-158 against
+# 190-206, a rounded south-west corner at (5037-5046, 3644-3648); W is dim over x 5038-5046 there in both metal
+# shots), so the saddle at x 5046-5050 is an inner line of a ring that lies on the strip, as line 1 is at the
+# upper box (review round 4). The B items are drawn to the ring.
+# Not seen at any of the six: poly through the box's own top band (the standing of every buried contact).
+# Thin metal W over the three upper boxes is dark for 36 px in both chips (R41: the next piece), with a bright
+# patch at its east edge in chip 2 only (at c 132-212 at (5043, 4468-4477), chip 1 41-68); the clean shot under
+# it is salmon and tan with no hole and W keeps its width: not a contact (trap 26).
+P 5042,3489:5055,3520                 # latch a, tua: the bar's east end down into the box
+D 5041,3510:5055,3534                 # the tail: from the node's strip up into the box
+B 5038,3502:5058,3524
+P 5054,3603:5066,3638                 # latch a, tub: the bar's east part on south (the tab) into the box
+D 5042,3626:5064,3638                 # the node's strip widened east into the box
+B 5038,3622:5070,3647                 # to the ring (was 5048-5069, 3622-3641 before review round 4)
+P 5042,3966:5055,3997                 # latch b, tua
+D 5041,3987:5055,4011
+B 5038,3979:5058,4001
+P 5054,4080:5066,4115                 # latch b, tub
+D 5042,4103:5064,4115
+B 5038,4099:5070,4124
+P 5042,4443:5055,4474                 # latch c, tua
+D 5041,4464:5055,4488
+B 5038,4456:5058,4478
+P 5054,4557:5066,4592                 # latch c, tub
+D 5042,4580:5064,4592
+B 5038,4576:5070,4601
 
 # ====================================================================
 # The north rows: poly rows from the west (out of tl4's strip) to the pads of the tracks' north
@@ -384,21 +479,36 @@ P 5560,3096:5602,3131
 C 5580,3113
 # Load: the node's strip y 3077-3095 runs west under W and under the plate (x 4964-4999,
 # y 3042-3140, in the open east of RB) onto tl4's VCC box (4905-4965, 3068-3148). One edge line
-# crosses the plate, at y 3066-3074 (the diffusion's top edge), and none lower in three shots,
-# while east of the plate the strip's bottom edge (y 3095) runs into the plate's east edge and
-# down it: the diffusion very probably fills the plate down to y 3138 (a strong load, about
-# 66/35). The narrow strip is drawn firm and the widening uncertain.
+# crosses the plate, at y 3066-3074 (the diffusion's top edge), and none lower.
+# The load's width, read in run 5 (piece ti, 2026-11-29; it was an uncertain widening): east of the
+# plate the diffusion is as tall as the plate's lower part: a plain strip x 5001-5013 from y 3074
+# to y 3136 between the plate's east edge line (x 4998) and a heavy outline x 5014-5018, with
+# field east of that. Down its centre line x 5006 the three shots read the same from y 3076 to
+# y 3132, the node's strip's rows included, with no line across (chip 2 metal 167-178/131-139/
+# 81-93, chip 1 metal 153-179/108-124/77-90, chip 2 stripped 163-174/127-142/94-106). The first
+# round's "field below y 3090" was read at x 5010, on the strip's east flank. So the channel is the
+# plate's width over y 3072-3136: a strong load, about 64/35.
 D 4960,3077:5075,3095
-?D 4960,3072:5001,3138
-P 4964,3042:4999,3140
-# Tie: a bar from the plate's top east along y 3041-3053 to x 5056, and under W a small box with
-# a heavy outline (5033-5052, 3056-3076) between the bar and the strip: taken as the plate's tie
-# to the node (tab, buried contact, a tab of the strip). Not resolved: all uncertain. W is dark
-# over it (y 3045-3100), with no pad and no bright centre.
-?P 4995,3041:5056,3053
-?P 5036,3050:5050,3072
-?D 5033,3062:5052,3080
-?B 5033,3056:5052,3076
+D 4960,3072:5014,3136
+P 4964,3042:4999,3150                 # the plate overhangs the diffusion's bottom edge (the line y 3136-3142) by a band y 3144-3148 of its own colour, ends y ~3150 (review round 5; was drawn to y 3140)
+# Tie, read at its own place in run 5 (piece ti; four uncertain items until then): the mirror image
+# of tla's top unit's tie (B 2685,3052:2710,3076 there) and tl4's strong inverter's turned by 180
+# degrees. The plate's top runs east as a bar (one orange poly with the plate along y 3050 in three
+# shots; y 3041-3059 in the open, salmon y 3043-3050 under W in the clean shot, east end x ~5052).
+# Under W a box hangs below the bar's east end, on the node's strip: top band y 3052-3060, centre
+# x 5038-5050, y 3061-3073 (its west part redder: the poly), side lines x 5030-5036 and
+# x 5052-5060, and on the strip's side ONE light line, y 3074-3078: 79 / 99 / 90 / 136 at its
+# minimum (chip 2 metal / chip 1 metal / chip 2 stripped / clean shot) against 37 / 37 / 54 / 76
+# for the top band, and in the clean shot against 73-75 and 34-57 for the strip's own top edge
+# line on the two flanks. tla's copy reads 135-139 (clean) and 99 (stripped) there. Field west of
+# the box between the bar and the strip (green in the clean shot at x 5022-5030, y 3060-3072).
+# Not seen: poly through the top band. W is dark over the box (y 3052-3060 and y 3076-3080), with
+# no pad and no hole.
+P 4995,3041:5056,3053
+P 4995,3041:5037,3059
+P 5036,3050:5050,3072
+D 5035,3062:5052,3080
+B 5033,3054:5054,3077
 
 # ====================================================================
 # The column's foot, y 5045-5440: nothing but RC and the tracks. f_foot.png (2.1x, clean and

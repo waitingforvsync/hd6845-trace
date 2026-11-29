@@ -21,3 +21,11 @@
 2598,5320:2652,6350   power   R1 (VSS) over the foot and the small cluster | one rail with tla's piece above; on south out of the strip
 2780,5320:2832,6350   power   R2 (VCC) over the foot and the small cluster | one rail with tla's piece above; on south out of the strip
 1960,2490:2150,5950   route   tl1_w5936 up the west margin | the third latch's buffered output from the row y 5935 north to the poly along y 2506: poly x 2094 (y 4958-5935), metal x 1980 (y 4200-4957), poly x 2137 (y 3200-4198), metal x 2064 (y 2507-3200): two cross-unders of the MA0-MA3 driver lines
+2309,6350:2346,7796   route   clear of the R5-match latch, on south | tl1_w5978: thin metal x 2321-2334 over ur's clock generator copy (no contact) to a pad (2326,7779)
+2340,7762:2717,7796   route   clear of the R5-match latch: row east | tl1_w5978: poly row y 7770-7790 under ck_out's and clk_tl's metals and the VSS rail to a pad (2697,7780)
+2690,7790:2714,13866   route   MA force line (reset), north metal | bl0_w15412 = NOT rst_n (the latch's clear tl1_w5978 joined through one uncertain stretch, y 7889-7945): thin metal x 2690-2703 from the pad (2697,7780) south past the force pads of MA0-MA8 (each a tab) to a pad (2697,13852)
+2266,13837:2720,13867   route   MA force line: row west round the cells between MA8 and MA9 | poly row y 13844-13861 from the pad (2697,13852) under the VSS rail, the clock trunk and four thin metals to a pad (2282,13854)
+2278,13850:2348,14799   route   MA force line: west metal | thin metal x 2279-2292 south from the pad (2282,13854) to a corner and a pad (2326,14785)
+2314,14768:2716,14800   route   MA force line: row back east | poly row y 14777-14792 from the pad (2326,14785) to a pad (2697,14785)
+2690,14790:2714,15980   route   MA force line (reset), south metal | thin metal x 2692-2705 from the pad (2697,14785) past MA9's force pad (a tab) onto bl0's metal at the pad (2700,15999), where bl0_w15412 = NOT rst_n arrives
+2690,16020:2714,18735   route   MA force line (reset), south end | bl0_w15412 = NOT rst_n: thin metal x 2692-2705 from bl0's pad (2700,15999) south past the force pads of MA10-MA13 (each a tab) to its end at y 18731 (a stub over MA13's output poly, no contact)

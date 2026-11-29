@@ -74,10 +74,16 @@ D 2720,4241:2792,4266                 # onto tla's VCC box (2785-2842, 4190-4262
 D 2785,4255:2842,4338                 # that box is one diffusion about y 4188-4338 with three contact rings (review round 1, 3.7x in metal, metal1, acid1b, review-1/invvcc.png; confirmed by the tracer): the lower part and its two contacts
 C 2805,4265
 C 2805,4308
-D 2699,4266:2719,4317
+# The tie (run 9, 2026-11-29: read at its own place; it was a tail x 2699-2719 with an uncertain tab and box
+# (2706-2754, 4287-4323)). It is tla's inverter tie (trace/tla.txt, box (2712-2748, 3250-3277), run 8) 1041 px
+# south, alike row for row in all four shots: a box hanging below the west part of the plate's lower band, a
+# tongue of the tail (under thin metal W) into it from the west at y 4299-4308, where the tail's east edge
+# line is absent. Not seen: poly through the 10 px of dark between the band and the box's centre.
+D 2696,4264:2711,4314                 # the tail under thin metal W (east edge at the line x 2711-2713)
+D 2704,4298:2732,4311                 # its tongue east into the box
 P 2722,4221:2776,4293
-?P 2716,4289:2752,4321
-?B 2706,4287:2754,4323
+P 2722,4285:2746,4309                 # the plate's poly down into the box
+B 2712,4291:2748,4318
 
 # ====================================================================
 # West column, y 4778-5000: the gate that DRIVES rcs_e4 (tla's long control line, whose driver
@@ -122,21 +128,35 @@ P 2500,4884:2577,4904
 P 2482,4878:2520,4910
 C 2500,4894
 M 2500,4882 y5232
-# load: the node runs east from under the rail (y 4880-4908; x 2665-2682 is the gap between R1
-# and thin metal W, where the clean shot shows only the gap's dark outline) to a plate
-# x 2732-2770, y 4848-4912 and on to the VCC box under R2 (contact (2800,4882)). The plate
-# shows no diffusion edge across it in the metal shots (profile down x 2752), so the channel
-# may be as wide as the plate is tall (a strong load, like rcs_u3288_n's); drawn at the width
-# of the node's strip. The plate's tab (2722-2760, 4918-4958) and its tie to the node are
-# not resolved: drawn uncertain.
-D 2660,4880:2740,4908
-D 2736,4880:2785,4908
+# load (run 10, 2026-11-29: read at its own place; it was a strip y 4880-4908 under a plate y 4848-4914, with an
+# uncertain tail x 2702-2728, tab and box (2712-2744, 4906-4960)). The node runs east from under the rail
+# (y 4880-4908; x 2665-2682 is the gap between R1 and thin metal W, where the clean shot shows only the gap's
+# dark outline), under thin W (tan y 4884-4908 in the clean shot) and opens on its own rows into the load's
+# diffusion: the clean shot is flat tan from x 2692 to x 2710 on the rows y 4888-4906, where the rows above and
+# below dip to 87-124 at x 2704-2708. That diffusion is one band y 4847-4913 from W's east edge to the VCC box
+# under R2 (contact (2800,4882)): the plate is one poly x 2732-2772 from y 4829 to y 4932, crossed by two single
+# edge lines (y 4842-4848 and y 4910-4916, 6-7 px; px.py col 2750 4808 4940 2) that are in line with the VCC
+# box's edges, orange above, between and below them in both metal shots; west of the plate the ground is plain
+# from y 4850 to y 4910 with no line across it (px.py col 2717 4836 4972 4). So the load is 66/40, a strong one.
+# The tie: the diffusion's west part runs on south as a tail x 2706-2722 east of thin W (not under it) to y 4955,
+# with no line across it at y 4912 in any shot, and opens east at y 4943-4955 into a box (outline x 2720-2758,
+# y 4934-4960) that hangs below the plate's lower band: a saddle only between tail and box in chip 2's metal
+# shot (103 against 147 and 113; the same cut falls to 53 and 24 on the rows above the box), nothing at all in
+# chip 2's stripped shot. The box's centre (x 2737-2749, y 4943-4955) reads in all four shots like the centres
+# of the inverter's tie above and of tla's inverter tie; between it and the tail's tongue a bar x 2730-2735.
+# Band / 10 px of dark / centre is the row pattern of the inverter's tie. Not seen: poly through that dark top
+# band (as at every buried contact). Nothing else leaves the box: field east (x 2760-2774) and south of it.
+D 2660,4866:2678,4922                 # the node between the two gate rows runs on east of R1 at full height through the gap to about x 2678 (review round 10: no edge line at y 4880 or y 4908 at x 2673 in either metal shot, plain from the one row's edge line to the other's); it necks down to the strip before thin W
+D 2660,4880:2712,4908                 # the node's strip, under thin metal W
+D 2706,4847:2785,4913                 # the load's diffusion, full height, from W's east edge under the plate to the VCC box
 D 2780,4845:2832,4916
 C 2800,4882
-P 2732,4848:2770,4914
-?P 2722,4910:2760,4958
-?D 2702,4904:2728,4958                # tail east of thin W (u8d.png, 6x: under thin W it is field or poly, not tan)
-?B 2712,4906:2744,4960
+P 2732,4829:2772,4932                 # the plate, running on over both edges of the diffusion (cap y 4829-4842, lower band y 4917-4932)
+D 2706,4908:2722,4956                 # the tail south, east of thin W
+D 2716,4943:2740,4955                 # its tongue east into the box
+P 2728,4917:2736,4932                 # the lower band's west end lies 4 px west of the plate's edge (outline minimum at x 2726 on the rows y 4921-4929, at x 2732 beside the channel; review round 10); 6 px of dark between it and the tail
+P 2734,4926:2754,4956                 # the plate's poly down into the box
+B 2720,4937:2758,4958
 
 # ====================================================================
 # West column, y 4590-4800: the gate that drives tl1_w4678 (first input of rcs_e4's NOR).
@@ -300,6 +320,44 @@ P 2680,4565:2693,4600
 # its plate carries the thin metal x 2742 (tl1_w4095): one net if the plate's tie (?) is
 # right. An assumption until the tie is read: the names are kept apart by an alias.
 @alias tl1_w4287 tl1_w4095
+
+# ====================================================================
+# The ties of the four latch loads, read at their own places (run 9, 2026-11-29; AMB-026). The cells tl1_ua and
+# tl1_ub keep their uncertain tie items, because tl3, tl4, lc1, lc2 and bc2 place copies of the cells and each
+# copy's tie has to be read where it is. What follows is the same tie drawn firm at this file's three places
+# (the master, 608 px north, 1345 px south), outside the cells, so that these three latches do not rest on
+# uncertain items. Each lies on the cell's uncertain items and joins the same two nets.
+# tl1_ua (the three-input gate's load): a box under thin metal W, x 2683-2706, y 4500-4522: the plate's top bar
+# lies on its north edge, and it is open to the node's strip on its south side (the strip's top line is only a
+# saddle under the box: clean shot 139-154 where the heavy lines beside it read 25-73). The build of tla's top
+# unit (box (2685-2710, 3052-3076)), alike in all four shots. Field west and east of it.
+# tl1_ub (the lower gate's load): the box lies west of W's centre, x 2672-2695, y 4619-4639. The bar's west
+# part (x 2673-2686, in the open west of W) goes on south into it as the tab (poly on bare silicon at
+# y 4624-4634 between two dark bands of 10-12 px, field south of the second); on its east side only a saddle
+# 4 px wide (x 2694, y 4622-4630: clean shot 114-142 where an outline reads 35-60) lies between its interior and
+# the node's strip under W.
+# Not seen at any of the six: poly through the box's own top band (the standing of every buried contact).
+# the master's place
+P 2685,4486:2703,4518                 # tl1_ua: the bar's west end down into the box
+D 2686,4506:2702,4530                 # the tail: from the node's strip up into the box
+B 2683,4500:2706,4522
+P 2674,4600:2687,4637                 # tl1_ub: the bar's west part on south (the tab) into the box
+D 2678,4623:2700,4636                 # the node's strip widened west into the box
+B 2672,4619:2695,4639
+# 608 px north (the first latch)
+P 2685,3878:2703,3910                 # tl1_ua: the bar's west end down into the box
+D 2686,3898:2702,3922                 # the tail: from the node's strip up into the box
+B 2683,3892:2706,3914
+P 2674,3992:2687,4029                 # tl1_ub: the bar's west part on south (the tab) into the box
+D 2678,4015:2700,4028                 # the node's strip widened west into the box
+B 2672,4011:2695,4031
+# 1345 px south (the third latch)
+P 2685,5831:2703,5863                 # tl1_ua: the bar's west end down into the box
+D 2686,5851:2702,5875                 # the tail: from the node's strip up into the box
+B 2683,5845:2706,5867
+P 2674,5945:2687,5982                 # tl1_ub: the bar's west part on south (the tab) into the box
+D 2678,5968:2700,5981                 # the node's strip widened west into the box
+B 2672,5964:2695,5984
 
 # ====================================================================
 # The thin metal x 2740-2752 between thin metal W and R2, two pieces 608 px apart (one in each
@@ -613,3 +671,113 @@ M 2064,3200 y2507 w=12
 P 2050,2492:2088,2520
 C 2064,2507
 P 2086,2498:2102,2515
+
+# ====================================================================
+# Run 6 (2026-11-29), piece frc0: tl1_w5978 south of the strip. The third latch's clear is the common line
+# of the MA output stages (ral_cell copies m0..m13, trace/mal.txt): notes/blocks/tl1.md, "Run 6".
+# (1) the thin metal x 2321-2334 runs on south from y 6350 over field and over ur's clock generator copy
+# (y 6918-7500: bands and gate rows under it, no pad, no ring, one width: r6_x1, r6_x2 at 3x in four shots)
+# to a pad with a contact (2326,7779).
+M 2327,6344 y7782 w=14
+P 2309,7762:2346,7796
+C 2326,7779
+# (2) from the pad a poly row y 7770-7790 east, under ck_out's metal x 2362-2377, clk_tl's x 2452-2464 and the
+# VSS rail x 2608-2660 (no contact at any: the clean shot is poly without a hole under each), through the gap
+# x 2662-2676 (orange in both metal shots) to a second pad with a contact (2697,7780).
+P 2340,7770:2684,7790
+P 2678,7762:2717,7796
+C 2697,7780
+# (3) from that pad a thin metal x 2690-2703 SOUTH. (North of the pad the track is bare for 35 px: ur's
+# slave-clock metal ends at y 7724.) It crosses clk_tl's node band (y 7868-7893) and, at y 7889-7945, lies over
+# the tie of that inverter's load (tla's D 2700,7890:2725,7930): dark in both metal shots for 22 and 18 px,
+# greenish under it in the clean shot, no ring, no bright centre, no widening: drawn uncertain (trap 27).
+M 2697,7770 y7889 w=14
+?M 2697,7889 y7945 w=14
+# ... on south over a poly that lies lengthwise under it in ral cell m0 (y 8040-8116; not node a's bar, as runs
+# 6-8 called it, but the middle leg of the Z-shaped gate poly of the cell's inverter 2 (net ral_n1_m#; ral: P 14247,4353:14344,4374):
+# review round 8; node a's bar lies east of the line, x 2712-2734): the metal lies half on it and reads
+# dim on the centre line; yellow in one chip or the other across the width, salmon under it in the clean shot)
+# to the cell's pad (contact (2729,8227)): the pad's metal (ral_cell's own, x 2702-2754 in this copy) is a tab of
+# this line. The line goes on south (not drawn beyond y 8255).
+M 2697,7945 y8255 w=14
+M 2697,8229 x2714 w=30
+@alias tl1_w5978 mal_frc_m0
+
+# Run 7 (2026-11-29), piece frc1: the line on south of y 8255 to its driver. notes/blocks/tl1.md, "Run 7".
+# The force line is not one straight metal down the left column: it is two metals on the track x 2697, joined by
+# a detour west round the cells between MA copies m8 and m9 (y 13870-14770, where the track is bare).
+# (4) the thin metal x 2690-2703 on south past MA copies m1..m8. Each copy's pad (mal_frc_m#, ral_cell's own
+# metal box) is a tab of it, as m0's: a short piece makes each overlap clear. Under it in every copy: the Z gate's
+# middle leg, lengthwise (dim, trap 19; see (3)), the pull-down's gate strip under the pad's row, a double edge line 143 px south of
+# the pad, and 267-317 px south of it the west diffusion edge of a small undrawn unit (the line dark on its west
+# two thirds for 45-50 px, bright on the east third: review round 7); no ring, no hole, no widening anywhere but
+# at the tabs (tl3_thin.py: every stretch dark in both chips across the width is 13-24 px). Chip 1 is damaged on the track at y 11540-11690; chip 2 shows the line whole.
+M 2697,8250 y13853 w=14
+M 2697,8835 x2714 w=30
+M 2697,9442 x2714 w=30
+M 2697,10050 x2714 w=30
+M 2697,10701 x2714 w=30
+M 2697,11308 x2714 w=30
+M 2697,12110 x2714 w=30
+M 2697,12804 x2714 w=30
+M 2697,13456 x2714 w=30
+# (5) the north metal ENDS on a pad with a contact (2697,13852): ring and bright centre in both metal shots, a
+# hole in the clean shot; no metal south of the ring, bare ground east.
+P 2677,13837:2720,13866
+C 2697,13852
+# (6) from the pad a poly row y 13844-13861 WEST, under the VSS rail (x 2608-2658), the clock trunk ck_out
+# (x 2494-2509, trunks) and four thin metals nobody has drawn (x 2452-2465, 2410-2423, 2365-2378, 2320-2333; the
+# last goes to its own pad (2325,13893) on the next row south): no contact, poly without a hole under each;
+# through the gap x 2303-2315 (orange in both metal shots) to a pad with a contact (2282,13854). No branch on
+# either flank (eof_tee.py).
+P 2296,13844:2684,13861
+P 2266,13837:2301,13867
+C 2282,13854
+# (7) from that pad a thin metal x 2279-2292 SOUTH (bare ground north and west of the pad), no pad and no hole
+# on it, to a corner at y 14786 and east onto a pad with a contact (2326,14785).
+M 2285,13850 y14786 x2328 w=14
+P 2314,14770:2348,14799
+C 2326,14785
+# (8) from that pad a poly row y 14777-14792 EAST under two undrawn thin metals (x 2372, 2416), the clock trunk
+# (x 2494-2509) and the VSS rail (no contact) to a pad with a contact (2697,14785). North of this pad the track x 2697 is bare ground.
+P 2340,14776:2686,14793
+P 2680,14768:2716,14800
+C 2697,14785
+# (9) from that pad the thin metal x 2692-2705 SOUTH past MA copy m9 (its pad a tab, as the others) onto bl0's
+# metal through the pad (2700,15999) (trace/bl0.txt, piece w7: M 2700,15972 y16026), where bl0_w15412 arrives:
+# the line's driver is bl0's wide inverter, bl0_w15412 = NOT rst_n.
+M 2698,14782 y15980 w=14
+M 2698,15580 x2714 w=30
+N M 2698,15200 bl0_w15412
+@alias bl0_w15412 tl1_w5978
+@alias bl0_w15412 mal_frc_m1
+@alias bl0_w15412 mal_frc_m2
+@alias bl0_w15412 mal_frc_m3
+@alias bl0_w15412 mal_frc_m4
+@alias bl0_w15412 mal_frc_m5
+@alias bl0_w15412 mal_frc_m6
+@alias bl0_w15412 mal_frc_m7
+@alias bl0_w15412 mal_frc_m8
+@alias bl0_w15412 mal_frc_m9
+# Run 8 (2026-11-29), piece frc2: the force line south of bl0's pad (2700,15999). notes/blocks/tl1.md, "Run 8".
+# (10) the thin metal x 2692-2705 on south from bl0's metal (trace/bl0.txt: M 2700,15972 y16026) past MA copies
+# m10 (placed as m0-m9) and m11, m12, m13 (flipped north-south). Each copy's pad is a tab of it, as in m0-m9.
+# Under it in each copy the same passage (2x mosaics of m11-m13; text maps): the Z gate's middle leg, lengthwise (dim), the
+# gate strip under the pad's row, the edge lines of two narrow rows, the west edge of a small undrawn unit, the
+# cell's output poly row; between m10 and m11 two poly rows (y 16663-16678, 16815-16830). No ring, no hole in
+# the clean shot, no widening anywhere but at the tabs.
+M 2699,16018 y18731 w=14
+M 2698,16275 x2714 w=30
+M 2698,17198 x2714 w=30
+M 2698,17848 x2714 w=30
+M 2698,18499 x2714 w=30
+# (11) the line ENDS at y 18731, over the south edge of copy m13's output poly row (mal: x 2556-2776,
+# y 18713-18736); bare ground south of it to the rail's arm at y 18777. Read as NO contact onto the row: both
+# metal shots and both chip-1 stripped shots show the end like the plain crossings of the same row in m11 and
+# m12 (no ring of its own, no hole, no widening). Chip 2's stripped shot alone has a bright oval under the end
+# (notes, Ambiguities, run 8). A contact would tie the reset copy to MA13's latch output. The master ends the
+# same way: ral's line cnt_gab stops over copy s4's output poly at about (16246,4353), with no pad (review round 8).
+@alias bl0_w15412 mal_frc_m10
+@alias bl0_w15412 mal_frc_m11
+@alias bl0_w15412 mal_frc_m12
+@alias bl0_w15412 mal_frc_m13

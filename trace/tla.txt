@@ -18,29 +18,54 @@ N M 2803,4700 vcc
 # b = NOR(in1, in2, in3): the row counter's step signal (rc_stepreq_n). Three pull-downs on the VSS
 # rail's diffusion, load to the VCC rail. The output node is a U of diffusion round the VSS
 # contact box: top (y 4903-4927), west arm and strip x 2888-2905, bottom (y 5022-5050).
-D 2947,4903:2999,5050
+# Re-read 2026-11-28 (run 4, R23/R42): the box under R3 was drawn x 2947-2999 (the rail's width). Its east edge is
+# right: a second line at x 2998 in both metal shots, 8 px inside the rail's own edge line (x 3006), at every row
+# except the node's way east (y 5038-5044). In the WEST it runs on out of the rail through the open gap to the east
+# edge of thin metal E (x ~2930): the gap x 2932-2948 between the two gate rows (y 4955-4992) reads as the U's top
+# and bottom bands in the same gap and unlike the field in that gap above and below the gate, in all four shots
+# (chip-2 stripped red minus green 28-47 against 4-13; clean shot red over green by 30-40 against green >= red:
+# px.py pt 2940,4860 2940,4884 2940,4910 2940,4972 2940,4982 2940,5036 2940,5092 2940,5112 all --r 3), and no edge
+# line crosses either gate row between E's edge line and the rail's (px.py row 4934 / 5006 2922 2962 2 metal,metal1).
+# The U's inner field is the strip x 2906-2926, y 4920-5027 under thin metal E (closed outline, green in the chip-2
+# stripped shot). So in1's and in2's pull-downs are 69 wide (were 52).
+D 2930,4903:2999,5050
 C 2966,4972 s=30x34
 D 2900,4903:2950,4918
 D 2888,4903:2905,5047
 D 2888,5030:2950,5047
 # in1: poly y 4929-4947 from a pad with a contact (3360,4937) under a vertical metal x 3350-3372
-P 2940,4929:3345,4947
-P 3340,4920:3382,4954
-C 3360,4937
+P 2913,4929:3345,4947                 # west end under thin metal E at x ~2913, past the box's edge (review round 6: chip-2 stripped red over green by 16-42 on the row over x 2912-2924, green between the rows: px.py row 4938 / 4972 2906 2930 2 acid,acid1b; drawn to 2924 before)
+P 3340,4920:3386,4956
+C 3367,4939                           # hole x 3361-3374, y 4930-4950 (run 11; was 3360,4937)
 N P 3200,4938 rcs_in1
 # in2: poly y 4970-4992 from a pad with a contact (3148,4975) under a vertical metal
-# x 3138-3160; at the rail's east edge it turns south (x 3000-3012) into the gate band y 5001-5020
+# x 3138-3160; at the rail's east edge it turns south into the gate band y 5001-5020. The turn is a piece x 3001-3025
+# east of the rail's edge line and under it (run 12; run 4 saw "a curved band", drawn x 3000-3012 until then): poly at
+# x 3012-3024 in both metal shots at y 4997 (127-163/89-122/43-63; chip 1 87-143/54-87) and y 5010 (144-163; chip 1
+# 140-174/78-100), salmon in the clean shot under the rail's margin at x 3003-3009; its bottom edge y ~5020, 10 px
+# above the node's way east (y 5030). It lies on field (the box under R3 ends at x 2998).
 P 3000,4970:3135,4992
 P 3128,4961:3170,4993
 C 3148,4976
-P 3000,4968:3012,5022
-P 2942,5001:3012,5020
+P 3000,4968:3025,5022
+P 2918,5001:3025,5020                 # west end under E at x ~2919 (review round 6: px.py row 5010 2906 2930 2 acid,acid1b; drawn to 2924 before)
 N P 3060,4981 rcs_in2
 # in3: poly y 5055-5075 from a pad with a contact (3108,5068) under a vertical metal
 # x 3097-3120; gate on the narrower box below the node (VSS contact (2987,5108))
-D 2972,5045:3010,5140
+# Re-read 2026-11-28 (run 4, R23): this pull-down runs on EAST of the rail. One heavy line in both metal shots and
+# the chip-2 stripped shot comes down x 3038-3040 from the node's buried-contact box, crosses the gate row (chip-2
+# metal red 47-62, chip 1 35-45, on a poly that reads 150-188 either side: px.py row 5066 3004 3064 2 metal,metal1),
+# goes on to y 5096, west along y 5098-5100 to x 3018 and south to the upper edge of the unit's arm (y 5121). Inside
+# it below the gate is a plain patch x 3012-3036, y 5084-5096 (not poly: chip-2 metal blue 74-88; chip-2 stripped
+# red minus green 13-28 at y 5092 against -8..+6 on the enclosed field x 3023-3044, y 5104-5116; red-brown in the
+# clean shot like the arm), with only the rail's edge line (x 3006) between it and the box under the rail. Above
+# the gate the node's strip lies against the row as far as the same line. So the channel is x 2969-3039, 70 wide
+# (was 38). West edge of the box: the dark line x 2966-2968 in the clean shot (px.py row 5088 2944 2990 2 acid1b);
+# the poly runs on over field to x ~2956.
+D 2969,5045:3010,5140
+D 3005,5045:3039,5096                 # the part east of the rail: node side above the gate, VSS side below it
 C 2987,5108 s=24x44
-P 2966,5055:3100,5075
+P 2958,5055:3100,5075
 P 3090,5050:3126,5086
 C 3108,5068
 N P 3050,5065 rcs_in3
@@ -49,23 +74,38 @@ N P 3050,5065 rcs_in3
 D 2995,5030:3050,5048
 D 3045,5015:3068,5047
 B 3042,5012:3071,5049
-# load: strip from the VCC box under R2 (contact (2805,5030)) east under the gate plate
-# x 2845-2875 (W/L about 29/30) to the strip of the node; the plate's poly runs up to
-# y 4962 and (believed) east onto the strip by a buried contact
+# load: strip from the VCC box under R2 (contact (2805,5030)) east under the gate plate to the U's west arm.
+# Re-read 2026-11-28 (run 7, R32(c)-(e), R30). The plate is x 2843-2879, y 4995-5064, and the strip's edge lines
+# cross it at y 5010-5013 and y 5046-5049 (px.py col 2862 4986 5076 3 all; row 5032 2826 2912 3 all): 36/36 (was
+# drawn 29/30, with a neck up to y 4962 and a ?P east from it onto a ?B on the U's west arm at (2885-2908,
+# 4958-4996); the arm is plain strip there at every y from 4950 to 5010, nothing on it).
+# THE TIE is a buried-contact box on the plate's TOP edge, as rcs_bc3460's is: heavy outline x 2857-2887,
+# y 4960-4987, field north and west of it. Its centre (2872,4976) reads 159/139/77, 156/134/57, 163/154/86,
+# 84/73/57 (chip-2 metal, chip-1 metal, chip-2 stripped, clean), like run 6's tie-box centres and unlike plate
+# poly. Between centre and plate 12 px of dark in both metal shots (y 4983-4994); the chip-2 stripped shot has
+# no heavy line there (76-128, red over green by 8-32 from centre to plate; the box's top outline reads 33-55).
+# The U's west arm (strip x 2890-2901) sends a short tongue west into the box at y 4970-4984: its west edge
+# line (x 2886-2890 at y 4952 and y 4990) is absent at the box's height in the chip-2 stripped shot (94-109
+# there against 47-93), in the clean shot (171-190 tan, then green, against 37-59) and in chip 1's metal shot
+# (x 2890: 86-93 against 45-47); chip 2's metal shot has one dark band x 2880-2889 between centre and strip
+# (px.py row 4952 / 4970 / 4976 / 4980 / 4990 2872 2902 2 all). Poly through the 12 px band and the tongue
+# under the box's east outline are not seen as such (as at every tie box: run 6, Ambiguity 1); drawn firm.
 D 2778,4990:2838,5080
-C 2805,5030 s=22x50
-D 2830,5018:2892,5047
-P 2845,4962:2875,5052
-?P 2845,4962:2898,4992
-?B 2885,4958:2908,4996
+C 2804,5034 s=22x64                   # (run 9: one oval ring y 4998-5068 in both metal shots, specks to y 5068 in the clean shot; drawn 50 tall before)
+D 2830,5012:2892,5048
+P 2843,4995:2879,5064                 # the plate
+P 2858,4972:2884,4998                 # its poly up into the box
+B 2858,4962:2886,4986                 # the tie box
+D 2864,4970:2892,4984                 # the tongue of the U's west arm into the box
 
 # ---- the three input lines are pieces of the vertical bus x 3095-3380 (each piece joins two
 # or three poly lines by contacts and has plain ends)
 # in1: bus line G, upper piece: from a contact (3368,2768) at its top down to the contact
 # (3360,4937) (followed at 1.85x in both shots: unbroken, no other contact). At the top a poly
 # runs east along y 2758-2778, one of seven parallel lines, to a pad with a contact
-# (4225,2765) under a vertical metal of the next bus field (x 4140-4420): not followed further.
-M 3363,2754 y4952 w=22
+# (4225,2765) under a vertical metal of the next bus field (x 4140-4420), which runs south at x 4268-4290 to
+# rcs_in1's unit in the middle cluster (drawn below).
+M 3369,2754 y4952 w=18                # centre x 3369 (run 11: bright x 3361-3377 at y 3600 and y 4500 in both metal shots; was drawn at x 3363)
 P 3350,2752:3386,2786
 C 3368,2768
 P 3375,2768 x4212 w=20
@@ -105,7 +145,7 @@ D 3005,4820:3063,4842
 P 3010,4709:3135,4734
 P 3130,4703:3172,4737
 # gate E2 = in3: poly from the pad under bus line A's top contact
-P 3028,4796:3095,4817
+P 3012,4796:3095,4817                 # west end at the rail's edge line (run 12: poly x 3013-3022 west of the column's edge line x 3025-3028, px.py row 4806 2998 3036 3 metal,metal1; drawn from x 3028 before)
 P 3090,4787:3127,4823
 # output: buried contact box, poly east along y 4753-4772 to x 3196, north to y 4636, west
 B 3045,4750:3068,4780
@@ -113,8 +153,8 @@ P 3048,4762 x3196 y4636 x3022 w=19
 N P 3120,4762 rcs_cond_n
 # gate E0 = m2 on the upper part of the column: below it the column joins rail box 1 (VSS);
 # above it the column goes on north (next piece)
-D 3005,4650:3063,4663
-D 3028,4600:3063,4663
+D 3005,4650:3063,4671                 # (review round 5: lower edge line at y 4670-4672, px.py col 3018 4640 4716 2; drawn to 4663 before)
+D 3028,4600:3063,4671
 
 # ====================================================================
 # in3 = NOR(e3, e4): the same kind of small gate on the column x 3030-3063, one rail
@@ -123,10 +163,10 @@ D 3028,4600:3063,4663
 # diffusion strip WEST under the VSS rail (y 5186-5208) to its load; and from the load side
 # by a contact (2915,5250) up the thin metal x 2903-2923.
 D 3005,5122:3063,5142
-D 3030,5122:3063,5266
+D 3030,5122:3063,5276
 D 2965,5258:3008,5297                 # rail box below, contact to VSS
 C 2985,5276
-D 3000,5252:3063,5266
+D 3000,5252:3063,5276                 # (review round 5: lower edge line at y 5276, px.py col 3018 5242 5276 2, col 3036 5104 5304 4; drawn to 5266 before)
 # gate E3: poly y 5147-5167 from a pad with a contact (3283,5152) at the bottom end of bus
 # line E's upper piece
 P 3012,5157 x3270 w=20
@@ -137,7 +177,7 @@ P 3265,2708:3302,2742
 C 3283,2725
 P 3290,2725 x4258 w=20               # from its top contact a poly east along y 2715-2735, one of the seven lines along
 P 4250,2708:4290,2742                # the top of the logic, to a pad with a contact (4270,2725) under a metal that
-C 4270,2725                          # goes on east along y 2718-2738 (not followed)
+C 4270,2725                          # goes on east along y 2718-2738: tl4's metal carries on (port (4330, 2718-2738))
 M 4256,2728 x4330 w=20
 N P 3200,5157 rcs_e3
 # gate E4: poly y 5230-5250 from a pad with a contact (3192,5237) on bus line C
@@ -174,7 +214,7 @@ C 6730,8580
 # south at x 7183-7200 and east along y 15425-15445, where it is the gate of a pull-down
 # under the rail x 7290-7345 of bc1's untraced left column (gate at (7317,15435); the poly
 # ends at x 7370). Every connection found on the net is a gate: its driver is NOT found.
-M 6732,8566 6732,8655 6560,8828 6558,9848 6471,9850 6471,11880 6300,11882 6300,12772 6236,12777 6236,14528 6424,14526 w=13
+M 6732,8566 6732,8671 6559,8844 6558,9848 6471,9850 6471,11880 6300,11882 6300,12772 6236,12777 6236,14528 6424,14526 w=13
 P 6392,14508:6432,14542
 C 6411,14526
 P 6420,14520 x7000 w=18
@@ -186,13 +226,15 @@ C 7055,15345
 P 7065,15343 x7191 y15435 x7370 w=18
 C 3197,3958
 P 3176,3944:3216,3976
-C 3192,5325
-P 3172,5308:3212,5341
+C 3192,5329
+P 3172,5312:3212,5346
 # from the lower contact a poly runs west along y 5312-5332, below the cluster, to a pad with
 # a contact (2565,5321); metal west and north at x 2485-2510 to gate w3 of in2's gate.
-P 2575,5322 x3180 w=20
-P 2548,5306:2590,5338
-C 2565,5321
+# Re-read 2026-11-28 (run 11): the row's edge lines are at y 5317 and y 5339 in chip 2's metal shot at every x from
+# 2592 to 3172 (was drawn y 5312-5332); the west pad's outline is x 2550-2582, y 5310-5346, its centre and hole (2565,5329).
+P 2575,5328 x3180 w=20
+P 2548,5310:2590,5346
+C 2565,5329
 N P 3120,5240 rcs_e4
 # output: buried contact, poly east to the pad of bus line A
 B 3042,5181:3068,5214
@@ -212,11 +254,40 @@ C 2805,5212
 P 2842,5168:2897,5265
 P 2890,5240:2926,5262
 B 2908,5237:2932,5264
-M 2740,2986 x2914 y5400 w=20          # thin metal E: horizontal part y 2977-2996 (right over c1's poly line,
-                                      # no contact) and turns down the cluster; passes over the load boxes. Ends not yet read
-N M 2913,5000 rcs_thin_e
+# thin metal E: horizontal part y 2977-2996 (right over c1's poly line, no contact), then down the cluster over the
+# loads' boxes; its north end is the selector's gates (below), its south end tl2's pad (2913,6327).
+# In pieces since run 6 (2026-11-28, R41; trap 27): tools/tl3_thin.py 2903 2925 2996 5400 --thr 176 --min 8 lists 43
+# stretches where neither metal shot shows metal anywhere across its width. Bars of 8-10 px lie over single edges.
+# Stretches of 14 px or more, or a pair of bars round a half-bright centre, lie over the ten places drawn ?M below:
+# eight tie boxes and the two gate-row ends of the step gate. The claim there: one metal, no break, no contact (no
+# pad, no widening, no green hole in the clean shot: the box centres are tan); the photos do not show it. Between
+# them the metal is drawn firm. Not dark over rcs_bc3460's tongue and field island (y 3841-3878: 8 px only).
+# Width 14 since run 14 (was drawn 20): bright x 2907/9-2919/21 in both metal shots at 17 of 20 heights (cache/scratch/tla/medge.py h Y 2894 2936 2 170), the horizontal leg y 2984-2993.
+M 2740,2986 x2914 y3148 w=14
+?M 2914,3146 y3193 w=14               # over rcs_c1's tie box: dark y 3148-3191 (44 px; half-bright centre y 3163-3178)
+M 2914,3191 y3323 w=14
+?M 2914,3321 y3366 w=14               # over rcs_u3288's tie box: dark y 3323-3338 and y 3349-3364
+M 2914,3364 y3475 w=14
+?M 2914,3473 y3565 w=14               # over rcs_u3425's pad tie (dark y 3475-3483, y 3499-3512) and rcs_b1's tie box (y 3522-3563, 42 px)
+M 2914,3563 y4167 w=14                # (over rcs_bc3460's tongue and field island at y 3841-3878: bright)
+?M 2914,4165 y4208 w=14               # over rcs_n4200's tie box: dark y 4167-4178 and y 4189-4206
+M 2914,4206 y4293 w=14
+?M 2914,4291 y4337 w=14               # over the tie box of rcs_bd3330's load (tl2): dark y 4293-4311 at the tool's threshold, and on E's centre line (px.py col 2916 4286 4342 4 metal,metal1: 27-134) to y 4334; chip 2 passes the test at y 4312-4334 only on a 4 px sliver at x 2908-2911 (review round 8; drawn to y 4313 before)
+M 2914,4335 y4625 w=14
+?M 2914,4623 y4669 w=14               # over rcs_cond's tie box: dark y 4625-4640 and y 4653-4667
+M 2914,4667 y4799 w=14
+?M 2914,4797 y4842 w=14               # over rcs_cond_n's tie box: dark y 4799-4811 and y 4827-4840 (full-bright centre between)
+M 2914,4840 y4916 w=14
+?M 2914,4914 y4956 w=14               # over the step gate's top band and the west end of gate in1's row: dark y 4916-4931 and y 4935-4954
+M 2914,4954 y4991 w=14
+?M 2914,4989 y5035 w=14               # over the west end of gate in2's row and the bottom band: dark y 4991-5004 and y 5016-5033
+M 2914,5033 y5233 w=14
+?M 2914,5231 y5275 w=14               # over rcs_in3's tie box: dark y 5233-5245 and y 5259-5273 (chip 1: y 5233-5273)
+M 2914,5273 y5400 w=14
+N M 2913,5100 rcs_thin_e              # (label at y 5000 before run 6: that stretch is ?M now)
+N M 2800,2986 rcs_thin_e              # the north piece carries the name too, so that tools/unsure.py lists the join through the ?M pieces
 
-# ---- load of m2: the same construction one unit up. Strip west under the VSS rail
+# ---- load of m2 (the standard one: see rcs_c1's; tie read at its own place in run 6): the same construction one unit up. Strip west under the VSS rail
 # (y 4755-4772) to a box under the thin metal, strip under the plate x 2842-2897 (y 4742-4832)
 # to the VCC box (contact (2812,4790)); tail and buried contact at (2920,4817).
 D 2925,4755:3048,4772
@@ -235,17 +306,81 @@ B 2908,4804:2932,4830
 # and the VCC rail R2 under a second thin metal (x 2688-2708).
 M 2625,4590 y5330 w=50
 N M 2625,4800 vss
-M 2698,4940 y5330 w=20                # thin metal W: passes over the load boxes (ends not yet read)
-N M 2698,5100 rcs_thin_w
+# Thin metal W, lower piece. Re-read 2026-11-28 (run 9, R41): about 14 wide (bright x 2691-2703 in both metal shots),
+# one metal from y 4950 on south over rcs_w2's tail (one 11 px bar at the tail's bottom edge), rcs_in2's tie box (dark
+# y 5233-5245 and y 5260-5274 round a bright centre in both metal shots, no pad, no green hole: ?M, as thin E over
+# rcs_in3's box) and the poly rows of the cluster's foot (bars of 8-11 px every 21-23 px, no pad, the clean shot
+# protected throughout) to this file's region edge. North of y 4950 the middle piece (run 10) joins it through a `?M`
+# over the east end of tl1's gate row y 4926-4946; south of y 5640 it is drawn on to its pad (2697,6413) (run 13, below).
+M 2697,4950 y5231 w=14
+?M 2697,5231 y5276 w=14
+M 2697,5276 y5640 w=14
+N M 2697,5100 rcs_thin_w
+N M 2697,5500 rcs_thin_w
+# Thin metal W south of this file's region to its end (run 13, piece `ws`; tl1's strip to y 6350, then ur's ground: a
+# follow task). One metal x 2690-2704 with no pad, no arm and no hole from y 5640 to its pad (2697,6413)
+# (tools/tl3_thin.py 2686 2708 5630 6460 --thr 176 --min 8; wm.py 5640 6392 0: never wider than 15 px, neither flank
+# metal-bright for 6 px). It lies over tl1's third copy of tl1_ua / tl1_ub (the master's units 1,345 px south) and is
+# `?M` at the same four places as over the master (run 10), where neither metal shot shows it; firm between them (bars
+# of 8-10 px at edges and at the three poly rows y 6186-6289).
+M 2697,5640 y5690 w=14
+?M 2697,5690 y5736 w=14               # over the inverter's box (tl1: 2688-2720, 5695-5719) and its column: dark y 5692-5708 and y 5714-5734
+M 2697,5736 y5842 w=14
+?M 2697,5842 y5883 w=14               # over tl1_ua's tie box (2681-2709, 5844-5865): dark y 5844-5857 and y 5867-5881
+M 2697,5883 y5951 w=14
+?M 2697,5951 y5995 w=14               # beside and over tl1_ub's tie box (2672-2696, 5965-5995): dark y 5953-5993 (tl1's undecided place, third copy)
+M 2697,5995 y6080 w=14
+?M 2697,6080 y6128 w=14               # over the third pull-down's band (y 6089-6111) and the VSS strip: dark y 6082-6097 and y 6105-6126
+M 2697,6128 y6418 w=14
+# W's end: a pad with a contact, ring x 2680-2715, y 6392-6432, a full-bright centre (2693-2700, 6410-6418) in both
+# metal shots and a green hole at (2697,6412) in the clean shot's salmon box. W arrives from the north only; west and
+# south of the pad is plain ground in all four shots (12 px, y 6433-6443, between the ring and ur's row y 6447-6465,
+# the slave clock lc_ck_s). The pad's poly leaves east.
+P 2681,6394:2716,6430
+C 2697,6413
+# The row y 6403-6421 from the pad east: open poly to x 2780 (orange in both metal shots); under R2's foot and the VCC
+# metal that links R2 to ur's VCC rail x 3110 (x 2780-3138; the metal's north edge lies on the row, which the clean
+# shot shows salmon without a break, pink field between it and ur's row); open x 3140-3160; under a thin vertical
+# metal x 3160-3182 (no pad); open; under the rail x 3255-3308 (ur's VSS); open poly from x 3310 to ur's piece
+# (P 3560,6400:3760,6420), which ends on the pad (3757,6410) at the top of sl_l3's metal. No contact, no branch, no
+# step: two rows (this one and ur's y 6447-6465) enter and leave every metal at the same y. So thin W is sl_l3, the
+# L3 line of the 5-bit counter, and through W's `?M` stretches sl_l3 = rcs_u3288_n = NOT rcs_u3288.
+P 2706,6403:3566,6421
+N P 3400,6412 sl_l3
+
+# tla_w3376 south of tl2's piece (run 13, piece `w33`; a follow task in the strip south of y 6350). tl2 draws the thin
+# metal x 2865-2877 from this file's piece (y 5975) to y 6350. It ends 20 px on, on pad A: ring x 2853-2890,
+# y 6350-6390, a full-bright centre (2866-2874, 6366-6374) in both metal shots, a green hole in the clean shot's box.
+# From pad A a poly row y 6360-6378 runs east in the open (orange in both metal shots without a break) to pad B, ring
+# x 3155-3195, y 6348-6388, with its contact; a thin metal x 3168-3182 runs south from pad B over the three rows
+# y 6403-6510 (bars of 8-12 px at the rows' edges, no pad, no hole: tl5_tracks.py v 3171 6350 6530) and ends on pad C,
+# ring x 3157-3197, y 6522-6560, with its contact (green hole (3170-3178, 6538-6546)). Pad C's poly goes on south as
+# a neck x 3169-3187, y 6560-6580 (orange in both metal shots between the ring's line and the next metal's end line;
+# salmon in the clean shot between green flanks) onto the H1 end blob of ur's top counter row (mra_chain, tag c4l3:
+# P 3153,6569:3191,6606), where in the other rows the chain poly of the row above lands. So tla_w3376 is c4l3_co, the
+# carry out of the 4-bit counter's top bit. The metal that begins on the blob at y ~6584 and runs south is the chain
+# column's strip (mra: "separate strip over r0's H1 blob and H2"; no hole under it in the clean shot): ur's, not drawn.
+M 2871,6345 y6374 w=12
+P 2853,6351:2890,6389
+C 2870,6370
+P 2884,6360:3162,6378
+P 3155,6349:3194,6387
+C 3173,6368
+M 3175,6362 y6546 w=14
+P 3157,6523:3195,6560
+C 3175,6542
+P 3169,6555:3187,6585
+N M 3175,6450 tla_w3376
+N P 3178,6578 c4l3_co
 
 # ---- in2 = NOR(w2, e4)
-D 2598,5080:2652,5142                 # rail box, VSS contact
+D 2598,5080:2648,5142                 # rail box, VSS contact (review round 6: east edge at the line x 2647-2650, as the channel above; drawn to 2652 before)
 C 2622,5110 s=24x40
 D 2598,5258:2652,5297                 # rail box, VSS contact
 C 2625,5278
 D 2550,5120:2605,5140
-D 2550,5120:2592,5282
-D 2550,5262:2605,5282
+D 2550,5120:2592,5275
+D 2550,5262:2605,5275                 # (review round 5: lower edge line at y 5274-5276, field from y 5280: px.py col 2575 5246 5294 2; drawn to 5282 before)
 # gate w2: poly y 5142-5164. At its west end it turns north under the metal x 2361-2389
 # (poly x 2346-2363, y 5015-5161: hidden in the metal shots) and comes back east along
 # y 5015-5032 to a buried contact on the node of the inverter below: w2 = NOT c1.
@@ -259,7 +394,14 @@ N P 2470,5153 rcs_w2
 # it), gate = poly y 5057-5075 across the rail from a pad with a contact (2414,5067) at the
 # bottom end of the metal x 2404-2430 (c1, from the north). The node reaches west to the
 # buried contact with w2's poly and east to its load.
-D 2598,5028:2652,5082
+# Re-read 2026-11-28 (run 4, R23/R42): the channel is x 2604-2648, 44 wide (was 54). R1's own edge lines are at
+# x 2601 and x 2659 here; the VSS box and the channel end in the east at a line at x 2647 (dark x 2647-2650 in the
+# clean shot at the gate rows and the VSS rows, not at the node rows, where the strip goes on east), with poly over
+# field (salmon) and field (pink, 184-198/94-114 at x 2656) under the rail's margin east of it; in the west one line
+# x 2599-2602, bright salmon from x 2605. No second patch: field west of the rail below the gate (chip-2 stripped
+# red minus green -18..+7), and in the gap east of it (about 0-20, against 22-35 on the node's strip at y 5042).
+D 2598,5028:2652,5050                 # the node above the gate, across the rail
+D 2604,5045:2648,5082                 # the channel and the way down to the VSS box
 P 2420,5057:2672,5075
 P 2396,5050:2434,5084
 C 2414,5067
@@ -267,27 +409,32 @@ M 2415,2972 y5082 w=24                # c1's metal: 2,100 px, no other contact (
 N M 2417,4950 rcs_c1
 # its top end is a contact (2405,2985) on a pad of the horizontal poly y 2977-2995, which runs
 # on west and east; east it ends on the top contact (3108,2985) of bus line A's top piece.
-P 2385,2970:2425,3000
-C 2405,2985
+P 2390,2970:2432,3002
+C 2412,2986                           # centre and hole x 2406-2421, y 2980-2992 (run 11; was 2405,2985)
 P 2330,2977:3100,2995
 P 3090,2968:3128,3002
 C 3108,2985
 D 2540,5018:2602,5047
 B 2540,5012:2578,5047
+# load. Re-read 2026-11-28 (run 9, R32(c)-(e), R30): the tie is not a box under thin W (drawn so by analogy; under W
+# there is only the tail, tan without a break to y 5091) but a box on the plate's bottom edge east of W, x 2712-2748,
+# y 5074-5099 (heavy outline in four shots, a tie-box centre at x 2724-2736, y 5085-5091), with a tongue of the tail
+# into it from the west at y 5082-5091, where the tail's east edge line is absent: the build of tla_w3505's tie (run 8).
+# Same nets. The strip under the plate is 28 wide (edge-line minima at y 5023 and y 5052 in both metal shots; drawn 18).
 D 2648,5030:2700,5048
 D 2676,5030:2714,5055
-D 2694,5050:2712,5100
-D 2706,5030:2782,5048
+D 2694,5048:2711,5096                 # the tail under thin W
+D 2704,5081:2732,5093                 # its tongue into the box
+D 2706,5023:2782,5051
 P 2722,5003:2775,5068
-P 2700,5075:2745,5098
-P 2722,5062:2745,5080
-B 2690,5072:2716,5100
+P 2722,5062:2746,5092                 # the plate's poly down into the box
+B 2712,5074:2748,5099
 # gate w3 = e4: poly y 5230-5250 from a pad with a contact (2497,5238) under a metal x 2485-2510
 # that comes round from bus line C (above)
 P 2490,5230:2598,5250
 P 2478,5222:2516,5254
 C 2497,5238
-M 2580,5321 x2497 y5224 w=22
+M 2580,5329 x2497 y5224 w=22          # the arm is y 5320-5338 (run 11; was drawn 8 px higher)
 # output: buried contact on the node, poly west to the pad under the metal that goes round
 # to the poly y 5400-5422 and so to bus line B
 B 2548,5182:2578,5214
@@ -295,13 +442,17 @@ P 2420,5187:2575,5207
 # load: strip east under R1 (y 5193-5207) to a box under thin metal W, strip under the plate
 # x 2722-2775 to the VCC box under R2 (the same box that feeds in3's load from its other
 # side); tail and buried contact at (2695,5250)
+# Re-read 2026-11-28 (run 9, R32(c)-(e), R30): as drawn in its connections; the standard build of the loads west of
+# R3 (run 6) mirrored: tail under W tan down to a cream centre at y 5247-5256 and a heavy line at y 5262-5268, the tab
+# salmon in the clean shot at y 5244-5256 between the box and the plate with green field above and below it. The strip
+# under the plate is 28 wide (edge-line minima at y 5190 and y 5220 in both metal shots; drawn 17).
 D 2570,5193:2700,5207
 D 2676,5196:2714,5218
-D 2692,5214:2708,5260
-D 2706,5197:2782,5214
-P 2722,5176:2775,5264
-P 2690,5240:2730,5262
-B 2684,5237:2708,5262
+D 2690,5214:2706,5263                 # (review round 11: the heavy bottom line is y 5262-5271; drawn to 5260 before)
+D 2706,5191:2782,5219
+P 2722,5172:2775,5264                 # (review round 11: top edge line at y 5170-5173 in both metal shots; drawn 5176 before)
+P 2688,5244:2726,5258
+B 2684,5237:2708,5266
 
 # ====================================================================
 # c1 = NOR(b1, a2): east unit at the top of the column (same geometry as in3's unit, 2083 px
@@ -310,10 +461,10 @@ B 2684,5237:2708,5262
 D 2966,3014:3014,3063                 # VSS box above
 C 2985,3035 s=24x30
 D 3005,3039:3063,3059
-D 3030,3039:3063,3183
+D 3030,3039:3063,3195
 D 2966,3172:3014,3234                 # VSS box below
 C 2985,3200 s=24x40
-D 3000,3169:3063,3183
+D 3000,3169:3063,3195                 # (review round 5: the arm's lower edge line is at y 3194-3196, px.py col 3018 3160 3244 2 metal,metal1; drawn to 3183 before)
 B 3042,3098:3068,3131
 P 3045,3103:3095,3125
 P 3090,3098:3128,3130
@@ -331,14 +482,23 @@ P 3090,3160:3128,3196
 C 3108,3180
 M 3106,3166 y3778 w=24                # bus line A, piece A2: y 3166-3778, three contacts: (3108,3180) gate a2 of c1,
                                       # (3100,3632) lower gate of b1's unit, (3103,3762) a poly that leaves EAST along
-                                      # y 3752-3770 (not followed): a2 comes from the east. The track is interrupted
+                                      # y 3752-3770 (tl2 draws it on: port (3400, 3752-3770)): a2 comes from the east. The track is interrupted
                                       # between A1's bottom contact and A2's top one (6.5x, both chips: no metal over
                                       # the gate poly between the two pads).
 P 3090,3745:3130,3778
 C 3103,3762
 P 3125,3752:3400,3770
 N P 3060,3157 rcs_a2
-# load
+# load. THE STANDARD LOAD of this column (five copies: rcs_c1's here, rcs_u3288's, rcs_cond's, rcs_cond_n's and
+# rcs_in3's; rcs_bc3460's is built differently). The four others' ties were drawn by analogy with this one; all
+# five are read at their own place since run 6 (2026-11-28, R32(c)/(d), R30: cache/scratch/tla/ld.py YT, mat.py,
+# the same reading at each): the tail under thin metal E is tan without a line across from the node box down
+# into the box's centre (px.py col 2918), a heavy line closes the box below and pink field follows; the plate's
+# tab runs east from the plate's lower corner (poly colour in both metal shots to x ~2899; the chip-2 stripped
+# shot red over green from the plate into the box, where 12 px above the tab the same stretch is green field;
+# not at rcs_cond_n's, where it is 0-11 above the tab too); east of the box, in the open gap to R3, field at
+# every one (no foot: the plate's poly ends in the box), and only the node strip crosses the gap. What is not
+# seen is poly through the 6 px of the box's west outline under E's edge line, as at every buried contact.
 D 2925,3105:3048,3124
 D 2898,3105:2932,3138
 D 2913,3134:2929,3180
@@ -352,12 +512,21 @@ B 2908,3155:2932,3182
 # ====================================================================
 # b1 = NOR(x1, a2): east unit at y 3515-3660 (in3's unit moved up 1607 px). Output by the
 # buried contact and a poly east to B1's bottom contact (3150,3590).
-D 3030,3478:3063,3662
-?D 2968,3470:3035,3528                # VSS box under the rail and its join to the column's top (join seen only as a
-C 2990,3500 s=30x34                   # heavy line at the rail's edge: assumed, as in the other units)
+D 3030,3478:3063,3671
+# VSS box under the rail (contact (2990,3500)) and its join to the column's VSS section y 3478-3530 (the large
+# open diffusion between rcs_u3425's gate and gate x1). Re-read 2026-11-28 (run 3, R40's second half; it was ?D,
+# "join seen only as a heavy line at the rail's edge: assumed"): diffusion on both sides right up to ONE line of
+# 6-9 px (clean shot tan 195-204/150-183 from x 2986 to x 3018, line at x 3022-3026, green open diffusion beyond;
+# chip-2 stripped line at x 3016-3022 with red minus green 16-25 west of it and 23-46 east: px.py row 3490 /
+# 3500 / 3515 2986 3040 2 all), the box's edges y 3482-3532 against the open part's y 3477-3535 (px.py col 3008 /
+# 3014 / 3040 3462 3544 2 acid,acid1b). The line is the rail's edge line, as at every arm of this column; what is
+# under it is not seen (notes, "Run 3", Ambiguity 1).
+D 2979,3482:3035,3528                 # the VSS box under R3 (review round 7: west edge below the channel x ~2979, px.py row 3516 2964 2990 2 acid1b: dark x 2968-2978; top y 3482 east of x ~2997, px.py col 3010 3462 3492 3; drawn 2968,3470 before)
+D 2968,3464:2996,3502                 # its part beside rcs_iso2958's channel, up to the diffusion's top edge line y 3460-3464
+C 2990,3500 s=30x34
 D 2966,3655:3014,3725                 # VSS box below
 C 2985,3690 s=24x40
-D 3000,3648:3063,3662
+D 3000,3648:3063,3671                 # (review round 5: lower edge line at y 3670-3672, px.py col 3018 3640 3676 2; drawn to 3662 before)
 # gate x1: poly y 3538-3556, which comes from the east across the whole bus without a contact
 P 3012,3538:3400,3556
 N P 3300,3547 rcs_x1
@@ -376,7 +545,7 @@ C 3150,3590
 # over a channel; diffusion on both sides) and the part below links east to the VSS box.
 # The pad is the bottom end of a metal strap whose top end is the load gate of the inverter
 # rcs_u3425. So rcs_b1 = NOR(rcs_x1, rcs_a2, rcs_u3425).
-D 2935,3575:3048,3600                 # b1's strip under the rail
+D 2935,3583:3048,3607                 # b1's strip under the rail (review round 5: edge lines at y 3582 and y 3608 east of the rail, tan y 3586-3604 under it: px.py col 3018 / col 2980 3566 3620 2; drawn 8 px north before)
 D 2900,3562:2940,3668                 # box under thin E: b1 above the gate, VSS side below
 D 2935,3643:2970,3668                 # link to the VSS box under the rail
 P 2848,3615:2896,3656                 # the strap's bottom pad, contact (2865,3640)
@@ -388,43 +557,72 @@ D 2785,3540:2842,3612
 C 2805,3570 s=24x30
 D 2836,3562:2905,3590
 P 2845,3528:2895,3597
-P 2888,3531:2942,3553
-B 2903,3527:2946,3558
-D 2903,3528:2940,3566
+P 2888,3530:2930,3548                 # the arm, into the tie box (to x 2942 before run 5: its stretch through the box's east outline is the ?P below). Bottom edge y 3548 since run 14 (drawn 3553): px.py col 2900 3518 3564 2 all has the edge line at y 3526-3529, poly y 3532-3546, then one broad dark band y 3548-3562 (the arm's bottom edge and the top edge of the strip below)
+B 2903,3527:2938,3558                 # the tie box: east outline x 2931-2938 (px.py row 3540 2876 2932 3 / 2900 2982 3 all); drawn to x 2946 before run 5
+D 2903,3528:2936,3566
 # rcs_u3425's load and the strap: VCC box (contact (2805,3440)), strip under plate A to the
 # column under thin E (x 2900-2940, which ends at y 3500: field below it), and that column is
 # the west end of the inverter's node strip. Plate A and the pad below it are one poly, tied
 # to the column by a buried contact (so the load gate is the node) and contacted by the strap.
 D 2785,3400:2842,3470
-C 2805,3440 s=24x30
-D 2836,3422:2946,3446
+C 2794,3413 s=20x20                   # two contacts on this VCC box, not one (review round 10: green holes in the clean shot at (2793-2796, 3410-3416)
+C 2801,3446 s=20x20                   # and (2799-2802, 3440-3446), pits in the chip-2 stripped shot, rings in both metal shots; one C 2805,3440 before)
+D 2836,3433:2946,3461                 # the strip under plate A (review round 9: its edge lines are y 3431-3434 and y 3461-3464 at x 2837, 2862 and 2900, px.py col 2862 3404 3472 3 all; drawn y 3422-3446 before, 13 px north)
 D 2900,3420:2940,3500
 P 2845,3415:2895,3502
 C 2865,3488
-P 2888,3478:2926,3498
-B 2893,3474:2928,3501
+# The pad tie, re-read 2026-11-28 (run 7, R32(c)-(e)): as drawn in its connections; outlines corrected. The arm
+# is y 3484-3497: in the clean shot salmon from the pad to x 2898, ONE thin line x 2900-2903 (72), then the box's
+# bright interior; in the chip-2 stripped shot x 2896-2904 reads 81-133 with red over green by 31-54 on the arm's
+# row and 29-56 with 4-11 on the row y 3468 above it (px.py row 3490 / 3468 2878 2912 2 all). The box is
+# x 2899-2935, y 3477-3503; the column enters it from the north without a line at x 2923-2926 (px.py col 2924
+# 3456 3508 3 all: clean shot 136-204 down to the bottom line), under E's centre the box's top outline crosses
+# it (y 3477-3483). South of the box field, east of it the link to rcs_iso2958's channel: no poly leaves it.
+P 2888,3484:2920,3497                 # the arm (drawn y 3478-3498 to x 2926 before run 7)
+B 2898,3478:2935,3501                 # the tie box (drawn 2893,3474:2928,3501 before run 7)
 M 2868,3474 y3656 w=36                # the strap (x 2850-2886)
-# A second transistor on rcs_u3425's node (found 2026-11-17): a vertical poly x 2950-2968,
-# y 3447-3547, under the west edge of the VSS rail, crosses a diffusion (y 3462-3500) that
-# links the column under thin E to the rail's VSS box. Measured in the clean shot: the poly is
-# 245/178/128 over y 3466-3496 (poly over a channel under this rail: 238/176/128) and
-# 221/167/118 over y 3508-3540 (poly over field: 214-220/165/117), with dark lines across it
-# at y 3462 and y 3502. The link west of the poly lies in the 27 px gap between thin E and
-# the rail (a dark bar in the clean shot; plain tan in the chip-2 shot, where the field just
-# below it is green): drawn uncertain. The poly has a rounded cap at the top and a 45 px stub
-# over field at the bottom and NO connection was found (no pad, no patch, no arm; two passes,
-# four shots at 5-6x): if it is contacted by the rail above it, the transistor is always off.
-?D 2936,3462:2972,3500
+# A second transistor on rcs_u3425's node (found 2026-11-17; re-read in run 5, 2026-11-28): a vertical poly
+# x 2950-2968, y 3447-3547, under the west edge of the VSS rail, crosses a diffusion (y 3462-3500) that links
+# the column under thin E to the rail's VSS box. Clean shot down x 2958 (px.py col 2958 3436 3680 4 all): cap
+# y 3448-3458 (poly over field, 198-223), edge line y 3460-3464, channel y 3468-3496 (245-253/164-184/125-130;
+# a gate over its channel under this rail 238/176/128), edge line y 3500-3504, poly over field y 3508-3544
+# (210-228), end y ~3547, pink field below.
+# The link west of the poly, in the 24 px gap between thin E and the rail, was ?D and is firm since run 5
+# (px.py row 3470 / 3488 / 3516 2924 2974 2 all): at x 2934-2940 the chip-2 stripped shot reads red over green
+# by 34-45 at y 3470 and y 3488 against 8-10 on the field in the same gap at y 3516; the clean shot a dark bar
+# (54-61) against an olive strip (91-110/103-118/52-67); the diffusion's top edge is one line y 3460-3464 from
+# x 2938 across the poly to x ~2994, and no line lies between the column under thin E and the gap at
+# y 3464-3472. East of the poly the VSS box has a part x 2972-2994 up to that line (the box's top under the
+# rail's middle is y 3482).
+D 2936,3462:2972,3500
 P 2950,3449:2968,3547
-N P 2959,3530 rcs_iso2958
+# THE GATE'S FEED (run 5; AMB-022): the stub's bottom end turns west as a foot at y 3531-3547, the height of
+# the arm of rcs_b1's load plate. Both metal shots show the foot as open poly in the gap at x 2942-2950
+# (px.py row 3534 / 3540 2900 2982 3 all; col 2945 3504 3562 3 all: chip 2 128-146/98-116/44-63, chip 1
+# 145-178/75-95/43-56; the same x is a dark line at y 3507-3528), and in the clean shot foot and stub are one
+# salmon band from x 2948 (the dip at x 2951-2954 in the metal shots is R3's edge line, as at y 4020 where a
+# poly certainly runs on under the rail). West of the foot lies ONE dark band, x 2931-2938 (the tie box's east
+# outline, with thin E's edge line), then the box's interior x 2919-2929, its west outline x 2906-2917 and the
+# arm from the plate: the east side reads as the west side does. No field between foot and box (the gap is
+# plain bright where it is field: y 3510-3519). Poly through the outline itself is not seen in any shot, as
+# at every buried contact: drawn ?P. With it the gate is rcs_b1 (the load plate's poly, tied to rcs_b1's
+# node by the box): rcs_u3425 = NOR(rcs_bc3460, rcs_b1), a cross-coupled pair with rcs_b1. tl3's mirror of
+# the pair reads the same (AMB-030).
+P 2942,3531:2968,3547                 # the foot (seen)
+?P 2928,3531:2944,3547                # through the box's east outline (not seen)
+# The poly's old name stays as an alias, with its label ON the uncertain piece (it was on the stub): without
+# the ?P the stub is an unnamed gate again, so tools/unsure.py --equations marks rcs_u3425's equation DEPENDS
+N P 2936,3539 rcs_iso2958
+@alias rcs_b1 rcs_iso2958
 
 # ====================================================================
 # East column, unit at y 3288: rcs_u3288 = NOR(tl5_w2722, rcs_bd3330). Standard unit (as
 # rcs_c1's, 173 px lower). Output by the buried contact and a poly east to the bottom contact
 # (3192,3288) of bus line C's top piece, which runs north to y 2728 and west along
-# y 2718-2738 to about x 2822 (its west end: not looked at).
-D 3005,3218:3063,3236                 # arm from the VSS box above (2966-3014, 3172-3234)
-D 3030,3218:3063,3372
+# y 2718-2738 to a contact (2828,2726), from where a poly and a metal take it to the top unit of the west
+# column (drawn below, "the top unit of the west column").
+D 3005,3210:3063,3236                 # arm from the VSS box above (2966-3014, 3172-3234); its upper edge line is at y 3208-3210 (review round 5; drawn from 3218 before)
+D 3030,3210:3063,3372
 D 2955,3350:3002,3395                 # VSS box below
 C 2978,3372 s=30x30
 D 2995,3350:3063,3372
@@ -432,7 +630,7 @@ D 2995,3350:3063,3372
 P 3012,3237:3400,3255
 N P 3300,3246 tl5_w2722
 # gate 2: poly y 3320-3340 from the top contact (3237,3328) of a piece of bus line D that
-# runs down to y 4380 (follow.py; its bottom contact at about (3239,4376) not looked at)
+# runs down to y 4380 (its bottom contact (3237,4376) is drawn by tl2; run 11: hole at y 4375)
 P 3012,3320:3225,3340
 P 3218,3312:3256,3345
 C 3237,3328
@@ -455,7 +653,7 @@ P 2575,2717:2815,2735
 P 2545,2710:2582,2742
 C 2562,2725
 M 2576,2727 x2283 y3126 w=12
-# load (the standard one)
+# load (the standard one: see rcs_c1's; tie read at its own place in run 6)
 D 2925,3278:3048,3297
 D 2898,3278:2932,3311
 D 2913,3307:2929,3353
@@ -479,8 +677,16 @@ C 3192,3462
 M 3196,3446 y3906 w=20
 N M 3196,3700 rcs_bc3460
 D 2940,3412:3048,3445
-# (a buried contact box is seen at 3045-3070, 3415-3440 with a poly ring round it; which poly
-#  it joins the node to is not established, so it is not drawn)
+# The buried-contact box on the node, x 3046-3066, y 3411-3431, and its poly TAB east of it (drawn in run 12, R39;
+# it was "a box with a poly ring round it, not drawn"). Both metal shots, px.py row 3422 3030 3100 3 and col 3076
+# 3390 3452 3: box outline x 3036-3045 and x 3063-3072, plain centre x 3048-3060 (chip 1 red = green: poly on bare
+# silicon); east of it poly x 3073-3080, y 3411-3426 (chip 2 146-159/97-120/50-71, chip 1 147-161/74-100), closed by
+# an outline on the north (y 3402-3408), the south (y 3429-3432) and the east (x 3081-3084), with plain ground beyond
+# (150-165/131-148/82-91) and field under bus line A (clean shot pink 183-196/117-125 at x 3099-3117). So the tab
+# ENDS at x ~3082: it joins the node to nothing. In tl3's mirror image of this unit the same box carries a poly on
+# to a metal pad (AMB-030): the cell's pattern, unused in this copy.
+B 3046,3411:3066,3431
+P 3048,3413:3082,3429
 N D 2990,3428 rcs_u3425
 
 # East column, unit at y 3892: a second NOR(rcs_e3, rcs_e4) (the first is rcs_in3). Its
@@ -504,110 +710,180 @@ B 3042,3878:3068,3910
 P 3045,3882:3180,3902
 P 3172,3876:3214,3910
 C 3192,3892
-# load (the standard one)
-D 2925,3882:3048,3901
+# load. NOT the standard one (re-read in run 6, 2026-11-28, R32(c)): it was drawn as rcs_c1's, with a tail, a tab
+# and a tie box below the plate at (2908-2932, 3932-3959), by analogy. Nothing is there: under thin metal E below
+# the node box the clean shot is pink field from y 3916 to y 3976 (181-200/108-129/112-131), the chip-2 stripped
+# shot green, E bright throughout (px.py col 2918 3896 3976 4 all), and the plate ends at y 3928 with open field
+# below it (px.py col 2870 3826 3990 4 all: edge lines y 3878-3882 and y 3906-3910 = the strip's, y 3926-3930 the
+# plate's; then metal 160/137/87, chip-2 stripped 151/148/96, clean khaki 155/140/100 down to y 3990).
+# The tie is at the plate's TOP: a heavy rounded box (2868-2900, 3835-3860) sits on the top edge of the plate's east
+# part (one dark band y 3855-3866 between its centre and the plate's top bar). Its centre (2878-2892, 3845-3852)
+# reads as the centres of the middle cluster's tie boxes do in all four shots and not as poly (px.py pt 2884,3848
+# 3927,3360 3926,4133 2870,3871 all: chip-1 metal red = green, 120/110 against 145/81 on the plate; chip-2 metal
+# blue 78 against 44-60). East of the centre the box is open: the clean shot has no dark line along y 3845-3848
+# from x 2887 to the node strip under E's east half (mat.py acid1b r 2869 2938 3 3827 3893 3): a tongue of the node
+# strip, y 3841-3855, runs west under E into the box. E passes over the tongue (not widened, no hole).
+# The oval at (2899-2916, 3858-3878) between the tongue, the strip, the node box and the plate's top bar is an
+# island of FIELD (green in the chip-2 stripped shot, bright under E in both metal shots, lines on all four
+# sides): not a tie and not a contact (tl2 run 3 drew it ?D; its reviewer read it as field).
+D 2925,3890:3048,3909                 # (review round 5: the strip's edge lines are at y 3890 and y 3909, px.py col 3018 3872 3920 2 metal,metal1; drawn 8 px north before)
 D 2898,3882:2932,3915
-D 2913,3911:2929,3957
 D 2835,3882:2905,3909
 D 2785,3849:2840,3927
 C 2805,3887 s=24x44
-P 2842,3867:2897,3960
-P 2890,3935:2926,3957
-B 2908,3932:2932,3959
+P 2845,3864:2895,3928                 # the plate (to y 3960 before run 6)
+P 2872,3840:2896,3868                 # the plate's poly up into the tie box
+B 2868,3836:2900,3859                 # the tie box
+D 2874,3842:2920,3854                 # the tongue of the node strip, under E
+D 2917,3842:2934,3886                 # the node strip from the tongue down to the node box (tl2 draws the same strip from the north: D 2915,3757:2935,3890)
 
 # ====================================================================
 # Middle cluster (x 3450-4110): the same construction as the first, 1042 px east. Rails:
 # VCC x 3824-3868, thin metal x 3948-3962, VSS x 3992-4041; units on a diffusion column just
 # east of the VSS rail (x 4052-4110), their loads between the rails.
-M 4017,3050 y5300 w=50               # VSS rail (ends not looked at: extent from the 0.3x overview)
+M 4017,3050 y5300 w=50               # VSS rail. Run 12 (R33): its south end is here, just below its last contact (4022,5278): no metal in either chip from y 5263 on (tl5_tracks.py v 4017 5150 5700 --half 10), open ground in the clean shot from y 5300; north of y 3050 tl3 draws it on (to y 2622)
 N M 4017,4000 vss
-M 3846,3040 y5497 w=44               # VCC rail (extent from a profile of its centre line)
+M 3846,3040 y5497 w=44               # VCC rail. Run 12 (R33): it runs on at both ends, drawn by tl3 (y 2922-3044 to its top end; y 5490-5660 and y 5655-6157 south over the foot's rows)
 N M 3846,4000 vcc
 
-# ---- rcs_in1 = NOR(rcs_mu, rcs_mv): east column, node y 3952-4098
-D 3995,3885:4045,3935                 # VSS box under the rail, with an arm east along y 3905-3925
-C 4018,3910 s=30x34
-D 4040,3905:4110,3925
-D 4052,3920:4110,3960                 # column under gate mu
-# (2026-11-18, tl3 run 8, found by its review: this was one column D 4052,3955:4090,4135. Between
-# y 3988 and y 4060 the column is FIELD: px.py col 4070 3944 4112 4 reads 151-158/135-143/97-106
-# in the clean shot and 156-160/147-158/97-103 in the chip-2 stripped shot there, the values of
-# open field, against 147/84/76 and 178/137/109 on the diffusion at y 3968-3980, and both metal
-# shots have an edge line across at y 3984-3988. So the diffusion below gate mu is NOT in1's node:
-# it goes west under the VSS rail as a band y 3966-3984, drawn in trace/tl3.txt, to the node of
-# rcs_mn3852.)
-D 4052,3955:4092,3984                 # below gate mu: ends at the edge line y ~3984
-D 4052,4066:4090,4135                 # in1's node (the load strip y 4070-4096 and the box), and on down under gate mv
+# ---- The three units of this file in the middle cluster's east column, RE-READ 2026-11-28 (run 2 of
+# this file's second owner; re-read item R40; notes/blocks/tla.md, "Run of 2026-11-28"). What changed:
+#  - there is NO diffusion column x 4052-4110 "just east of the rail". East of the rail the open gap
+#    x 4050-4070 is field; the column is x 4072-4108 (its east third under the thin metal x 4099-4111)
+#    and exists only at unit B (tl3 draws its top, D 4072,3778:4106,3842).
+#  - units A (rcs_mu) and C (rcs_in1) are RAIL GATES: one pull-down each, under the rail only.
+#  - unit A's load is drawn (it was "not drawn"), units A's and C's ties are read at their own place.
+#
+# ---- unit C: rcs_in1 = NOT rcs_mv.  Under the rail, top to bottom: the node (the load strip,
+# y 4080-4098), gate mv (y 4103-4122), the rail's VSS box (tl3's cell tl3_enor: D 4008,4141:4056,4190,
+# contact (4027,4162)). px.py col 4026 4050 4182 4 acid1b,metal1: tan y 4082-4098, salmon 235-240/149-171
+# y 4106-4118 (a gate over its channel), tan from y 4130. px.py row 4112 3980 4062 3: the channel is
+# x 4013-4051 (an edge line across the poly at x 4007-4010, poly over field west of it); row 4136: the
+# VSS box x 4013-4051, pink field west of it.
+# East of the rail BELOW gate mv is FIELD (px.py col 4068 4046 4180 3 all: y 4133-4160 reads as the
+# open field at y 4046-4058 in all four shots), so the transistor drawn there until now (38/22, on
+# a ?D land with a ?C) does not exist: the gate poly only passes on east to its pad.
+D 4012,4079:4056,4146                 # under the rail: node, channel under gate mv (W 44), down onto tl3's VSS box
+# (review round 4: the box's and the channel's east edge is a second dark line at x ~4056 in both metal
+# shots, 9 px east of the rail's own edge line: px.py row 4113 / 4136 4038 4066 2 all; drawn to x 4050 before)
+D 4046,4079:4086,4095                 # the node's strip east of the rail to the output box
 B 4076,4056:4114,4094
 D 4082,4060:4112,4092
 P 4085,4062:4135,4082                 # output poly to the pad of in1's metal
 P 4125,4055:4165,4087
 C 4143,4070
-# gate mu: poly y 3930-3950 from the bottom contact (4188,3938) of a bus piece that comes
-# down x 4183-4200 from y 3416 (follow.py; its top end not looked at)
-P 4045,3930:4180,3950
-P 4172,3922:4208,3955
-C 4188,3938
-M 4192,3952 y3416 w=20
-N M 4192,3700 rcs_mu
 # gate mv: poly y 4102-4124 from the top contact (4195,4112) of a bus piece that runs down
-# x 4183-4205 to y 4748 (follow.py; bottom end not looked at). The poly runs on west under
-# the VSS rail to x 3995 and is bright there: it also gates something under the rail (not read).
+# x 4183-4205 to y 4748 (tl3: pad (4192,4743)). West end under the rail's west margin, x ~3994,
+# over field west of x 4010.
 P 3995,4102:4182,4124
 P 4175,4096:4212,4130
 C 4195,4112
 M 4192,4098 y4748 w=20
 N M 4192,4400 rcs_mv
-?D 4005,4130:4092,4165                # VSS land below gate mv (its contact to the rail not looked at)
-?C 4018,4148
-# load: strip from the VCC box (contact (3840,4100)) under the plate x 3885-3935 (W/L 26/50),
-# on east under the thin metal and the VSS rail to the node. Tie of the plate to the node:
-# a tail under the thin metal and a buried contact with the plate's tab (as in the first
-# cluster; drawn uncertain here)
-D 3828,4072:3870,4130
-C 3840,4100 s=24x30
-D 3865,4070:4056,4096
-P 3885,4050:3930,4145
-D 3934,4092:3950,4142
-?P 3926,4120:3952,4142
-?B 3930,4116:3953,4144
+# load 26/56: strip from the VCC box (x 3824-3878, y 4071-4130: textmap 3818 4040 3884 4180 3, one
+# contact, ring and bright centre x 3839-3851, y 4088-4112; tl3 draws the same contact) under the
+# plate (x 3882-3938, y 4048-4118: px.py col 3927 4040 4160 3 all, the strip's edges across it at
+# y 4067-4073 and y 4094-4100), under the thin metal x 3948-3962, through the gap (px.py row 4084
+# 3820 3996 4 all) and under the rail.
+D 3826,4072:3878,4130
+C 3845,4100 s=20x30
+D 3870,4072:3966,4097
+D 3960,4079:4020,4097
+P 3882,4048:3938,4118
+# the tie: a heavy box (3912-3944, 4120-4150; plain centre x 3920-3932, y 4130-4136) hangs on the
+# plate's lower edge at its east end (one 10 px dark band, y 4118-4127, between the plate's lower bar
+# and the centre: px.py col 3927), and east of it the tail: diffusion under the thin metal, clean
+# shot tan without a break from the strip down to y 4134 (px.py col 3956 4050 4166 4: no edge at the
+# strip's lower side), x 3943-3963 (px.py row 4133 3890 3984 3 all). The plate has no other exit.
+D 3944,4092:3964,4140                 # the tail
+D 3918,4124:3950,4142                 # its foot under the box
+P 3916,4112:3940,4146                 # the plate's tab into the box
+B 3913,4119:3946,4149
 
-# ---- unit above it: rcs_mn3852 = NOR(?, rcs_in1). Node y 3836-3880 above gate in1; its
-# other gate (above the node) is not read yet. Output by a buried contact and a poly east to
-# the bottom contact (4225,3852) of a bus piece that goes up x 4222-4245 to y 2852.
-D 4052,3838:4110,3910
+# ---- unit B: rcs_mn3852 = NOR(tl3_e3712, rcs_in1, rcs_mu) (the top gate, the load and the branch
+# under the rail are in trace/tl3.txt). Output by a buried contact and a poly east to the bottom
+# contact (4225,3852) of a bus piece that goes up x 4222-4245 to y 2852.
+# The column x 4072-4108 (px.py row 3875/3895/3917/3941/3960/3976 4042 4126 3 all: an edge line
+# crosses both gate rows at x 4069-4075, chip-2 metal 59/26/5; west of it the rows lie on field, row
+# 3875 x 4054-4066 and row 3960 x 4054-4063 green-plain; under the thin metal the clean shot is tan
+# between the rows and bright salmon 219-249/146-188 under them, with the column's east edge a dark
+# line at x 4108-4111 at every height). Down it (px.py col 4082 3838 3998 3 metal,acid; col 4101 the
+# same in acid1b,metal1): node, gate in1 y 3886-3906, VSS y 3909-3926, gate mu y 3929-3950, the
+# branch's end y 3952-3981, field from y 3988. Both pull-downs are 36 wide (were drawn 58).
+D 4072,3838:4108,3982                 # the column, from tl3's top part down to its south end
+D 4050,3847:4076,3862                 # the node's band from the rail (tl3: D 3986,3846:4056,3862) to the column
 B 4076,3836:4112,3870
 P 4085,3842:4215,3860
 P 4207,3836:4245,3868
 C 4225,3852
 M 4233,3866 y2852 w=20
 N M 4233,3300 rcs_mn3852
-# gate in1: poly y 3883-3902 from a second contact (4270,3893) on in1's metal
-P 4045,3883:4260,3902
+# the rail's VSS box (px.py row 3895 3984 4056 4, col 4020 3830 4000 4: tan x 4004-4040, y 3890-3926)
+# and its arm east between the two gate rows onto the column (row 3917: no edge line from the box to
+# x 4090; interior y 3912-3924)
+D 4002,3888:4040,3928                 # east edge x ~4040 (review round 4: px.py col 4043, col 4047 3878 3936 3: tan only at the arm's height)
+C 4018,3910 s=30x34
+D 4034,3911:4076,3924
+# gate in1: poly y 3886-3905 from a second contact (4270,3893) on in1's metal (y from px.py col 4135
+# and col 4215 3872 3916 2; it was drawn 3 px north). Its west end is at the rail's edge, x ~4050.
+P 4050,3886:4260,3905
 P 4252,3876:4290,3910
-C 4270,3893
+C 4277,3898                           # centre and hole x 4272-4284, y 3893-3905 (review round 4: textmap 4248 3872 4296 3918 3)
+# gate mu: poly y 3929-3950 from the bottom contact (4188,3938) of a bus piece that comes down
+# x 4183-4200 from its top pad (4192,3413), the output of unit A. Its west tip lies in the rail's
+# margin over field (px.py row 3941 3984 4056 4: pink x 3988-4040).
+P 4045,3930:4180,3950
+P 4172,3922:4208,3955
+C 4188,3938
+M 4192,3952 y3416 w=20
+N M 4192,3700 rcs_mu
+# below gate mu the column ends at y ~3982 and a band y 3968-3982 leaves it west (row 3976: plain
+# x 4051-4090 without an edge) onto tl3's band under the rail (D 3954,3966:4056,3984), the branch
+# that makes this transistor the third pull-down of rcs_mn3852 (tl3 run 8). Between the band and
+# gate mu west of the column is field (px.py col 4063 3830 3996 3 all: y 3954-3961).
+D 4050,3968:4076,3982
 
-# ---- rcs_mu = NOT ra_eq_r9: an inverter. One gate (y 3363-3385) that is a pull-down both
-# under the VSS rail (between the rail's box, contact (4030,3350), and the node's strip
-# y 3393-3415, which runs on west under the rail to its load: not drawn) and on the column
-# east of the rail. Below the node east of the rail is field (classmap --open), so there is no
-# second pull-down. Output by the buried contact and a poly east to the top contact (4192,3413)
-# of mu's bus piece.
-D 4008,3320:4052,3420
+# ---- unit A: rcs_mu = NOT ra_eq_r9, a rail gate with a load 24/56.
+# Under the rail (px.py col 4028 3306 3440 4 acid1b,metal1; rows 3340/3374/3400 3980 4062 3): the VSS
+# box (contact (4030,3348)), the gate y 3364-3385 (bright salmon x 4013-4051, an edge line at
+# x 4007-4010), the node y 3388-3412. East of the rail ABOVE the gate is FIELD (px.py col 4070 3316
+# 3452 4 all; col 4070 3200 3316 8: the same khaki for 150 px north, the open gap between the rail
+# and the thin metal, no box), so the pull-down is 44 wide, not 84.
+D 4012,3320:4056,3418                 # east edge x ~4056 (review round 4: px.py row 3340 / 3374 4038 4066 2 all; the node row 3407 has the rail's line only)
 C 4030,3348 s=28x26
-D 4050,3340:4092,3436
-B 4078,3398:4116,3432
-D 4082,3400:4114,3430
-P 4088,3408:4180,3428
-P 4174,3398:4210,3430
-C 4192,3413
-D 3960,3393:4012,3415                 # the node's strip going west under the rail (to its load, not drawn)
-P 3995,3363:4142,3385
+P 3995,3364:4142,3385
 P 4132,3318:4166,3388                 # stem up to the pad, contact (4148,3335)
 C 4148,3335
 M 4148,3320 y3341 w=20                # bus piece x 4138-4160: upper part, ends at y 3341 (split by r9m, 2026-11-17:
 M 4148,3371 y3596 w=20                #   no metal at y 3341-3371 in either metal shot; notes/blocks/r9m.md, AMB-013)
 N M 4148,3330 ra_eq_r9
+# the node's strip east of the rail (interior y 3402-3412 between two edge lines) to the output box,
+# and the output poly to the top pad (4192,3413) of mu's bus piece (the pad's metal arrives from the
+# south only: tl5_tracks.py v 4192 3300 3470, textmap 4160 3330 4222 3440 3; the diagonal metal that
+# passes 16 px north of the ring is another net)
+D 4046,3397:4086,3415
+B 4078,3398:4116,3432
+D 4082,3400:4114,3430
+P 4088,3408:4180,3428
+P 4174,3398:4210,3430
+C 4192,3413
+# load: the node's strip west under the rail, through the open gap (px.py row 3404 3856 4056 4: open
+# diffusion x 3944-3984, chip-2 stripped red minus green 18-24) and under the plate (x 3882-3938,
+# y 3378-3440: px.py col 3928 3336 3450 3 all, the strip's edges across it at y 3390-3396 and
+# y 3420-3426) onto tl3's VCC box (D 3819,3363:3879,3572).
+D 3872,3396:3944,3420
+D 3938,3397:4016,3416
+P 3882,3378:3938,3440
+# the tie, all in the open (no metal over it; s3_mu_load.png 4.6x four shots): a heavy box
+# (3914-3946, 3345-3378; plain centre x 3923-3932, y 3357-3363) sits on the plate's upper edge at its
+# east end (one 12 px dark band, y 3366-3378, between the centre and the plate's upper bar), and
+# east of it the tail, a diffusion x 3945-3962 (chip-2 metal plain, blue 80-92) from y 3354 down into
+# the strip with no edge line across (px.py col 3951 3336 3430 4 all; row 3358 3896 3980 3 all).
+# The plate has no other exit.
+D 3944,3352:3962,3402                 # the tail
+D 3918,3352:3950,3370                 # its head under the box
+P 3916,3348:3940,3382                 # the plate's tab into the box
+B 3913,3345:3946,3377
 
 # ====================================================================
 # AOI unit of the first cluster, y 4045-4320: rcs_n4200 = NOT( rcs_cond . clk_tl + rcs_x1 ).
@@ -616,8 +892,28 @@ N M 4148,3330 ra_eq_r9
 # (2985,4070)), gate g1, gate g2 (in series), node N, gate g3, VSS (contact (2985,4292)).
 D 2968,4045:3018,4105
 C 2985,4070 s=26x30
-D 2990,4098:3046,4182                 # under g1 and g2 (the bands' west ends bend, so the stack is drawn from x 2990)
-D 2950,4176:3072,4230                 # node N
+# the stack under g1 and g2 (re-read in run 5, R32(b) / R42): ONE diffusion x 2971-3040 under R3, across the gap
+# x 3008-3024 and under the west half of the thin metal. West edge: one line x 2968-2972 in the clean shot and
+# both metal shots (px.py row 4122 / 4144 / 4167 2946 2980 2 acid1b,metal,metal1); east edge: one line
+# x 3038-3044 (row ... 3030 3050 2), under the thin metal (drawn x 2990-3046 before). In the gap both gate rows
+# are poly and the stretch between them reads as node N does in the same gap and unlike the field island under
+# g3 (px.py col 3016 4080 4272 4 all: chip-2 stripped 105-141 with red over green by 9-46 against green over
+# red; clean shot a dark bar against green 153-166; no vertical line between the two metals' edge lines).
+D 2971,4088:3040,4192
+# node N. An L since run 14 (one rectangle 2950,4182:3072,4230 before): its west part under R3 begins at y ~4200, not at y 4182 (the clean shot is pink field,
+# 164-210 red with red over green by 40-83, at x 2951-2963, y 4172-4192; a dark line y 4196-4200 across x 2942-2966 in the clean shot and y 4200-4204 in both
+# metal shots, absent east of x 2969; tan below it: mat.py acid1b r / rg, metal r, metal1 r 2942 2982 3 4172 4236 4). East of the stack its top edge is the
+# line y 4184-4190 in both metal shots (px.py col 3058 4170 4200 2 acid1b,metal,metal1; drawn 4182). In the gap at x 3020 the only line is g2's bottom edge.
+D 2969,4187:3066,4230                 # node N, east part: the stack comes down into it at x 2971-3040. East edge x 3066 since review round 16 (drawn 3072): the line x 3067-3070 in the clean shot at y 4212-4224
+# The buried-contact box on node N's top right corner and its poly TAB (found by review round 16; no file drew them): the build of rcs_u3425's box 779 px north
+# (B 3046,3411:3066,3431, P 3048,3413:3082,3429), under the metal rcs_cond_lat here. px.py row 4201 3040 3096 3 metal,metal1,acid,acid1b against row 3421 3030 3096 3:
+# outline x 3043-3049, centre x 3052-3058, outline x 3061-3076, poly x ~3077-3081 (chip 2 133/93/57, chip 1 98/58/42), closed at x 3082-3085, plain ground x 3088-3094
+# (the reference: 3039-3048, 3051-3060, 3063-3072, 3075-3078, 3081-3084, 3087-3093). North outline y 4188-4192, south y 4212-4216; the tab closed at y 4184-4188 and y 4212-4216
+# with plain ground beyond (mat.py metal r / b 3034 3098 4 4176 4224 4, column 3078). So the tab joins the node to nothing, as there. NOT a contact of the metal over it:
+# the metal keeps its width (x 3025-3059), and the clean shot's centre is cream (188-199/149-173/117-127; the metal's own contact (3040,4028) reads green, 151-166/156-173).
+B 3046,4191:3068,4213
+P 3048,4193:3084,4210
+D 2950,4200:2975,4230                 # node N, west part under R3 (west edge line x 2951-2954)
 # under g3 the diffusion is two columns with an island of field between them in the gap between
 # R3 and the thin metal (x 2990-3030, y 4222-4265; tl2 run 3, review round 2): the clean shot is
 # green (open field, 110-132/163-174/85-98) down x 3014 from y 4228 to y 4260. Joined again below
@@ -626,14 +922,21 @@ D 3030,4226:3066,4288                 # under g3, east column (under the thin me
 D 2950,4266:3066,4288                 # down to the VSS strip
 D 2965,4270:3016,4320
 C 2985,4292 s=26x26
-# g1: poly y 4103-4128 from the pad (contact (3105,4112)) at the top of bus line A's piece A3
-P 2985,4103:3095,4128
+# g1: poly from the pad (contact (3105,4112)) at the top of bus line A's piece A3. The band is bent under R3:
+# y 4101-4123 east of x ~3000, y 4113-4135 west of it (edge line to edge line: px.py col 2982 / 3000 / 3030 /
+# 3054 4096 4184 2 acid1b); drawn straight, y 4103-4128, before run 5. Its west end is tl2's (trace/tl2.txt)
+P 2960,4113:3002,4135                 # from x 2960 so that the band crosses the stack's west edge in this file too (tl2 draws the same poly on west: P 2938,4107:2990,4130 there)
+P 2996,4101:3095,4123
 P 3090,4096:3128,4130
 C 3105,4112
 M 3108,4098 y4606 w=22
 N M 3108,4300 rcs_cond
-# g2: poly y 4150-4175 from the pad (contact (3150,4160)) on bus line B's piece y 3807-4552
-P 2985,4150:3140,4175
+# g2: poly from the pad (contact (3150,4160)) on bus line B's piece y 3807-4552. Bent in the gap between R3
+# and the thin metal: y 4145-4167 east of the gap, y 4157-4178 under R3 (the same columns; in the gap chip-2
+# metal shows poly y 4147-4181). Its west end is at x ~2960, 10 px past the stack's edge (px.py row 4167 2946
+# 2980 2 acid1b: salmon x 2960-2966, pink field west of x 2958); drawn straight from x 2985 before run 5
+P 2960,4157:3020,4178
+P 3006,4145:3140,4167
 P 3132,4142:3172,4180
 C 3150,4160
 M 3152,3807 y4566 w=20
@@ -654,16 +957,27 @@ N P 3300,4240 rcs_x1
 # that runs south to about y 4400: the unit's output wire.
 D 2785,4190:2842,4262
 C 2806,4205 s=24x24
-D 2836,4203:2956,4228
-D 2898,4180:2938,4230
+# Re-read 2026-11-28 (run 7, R32(c)-(e), R30): as drawn in its connections; outlines corrected. The arm leaves
+# the pad's east edge at y 4172-4192 (clean shot salmon without a line to x 2908; orange in chip 2's metal shot
+# at x 2896, y 4175-4190). The box is x 2900-2940, y 4168-4197 (in the gap x 2929-2935 both metal shots show its
+# top line y 4170-4178, a plain interior y 4181-4190 and its bottom line y 4193-4196; east outline x 2938-2944).
+# The diffusion comes up into its east part from the strip at x ~2918-2932: in the clean shot x 2923-2926 runs
+# from the box's cream interior (190-204) down to the strip with two mild dips (103-134 at y 4190, 151-154 at
+# y 4202) where a line reads 35-100 (mat.py acid1b r 2878 2950 3 4148 4236 3). North of the box pink field under
+# E, east of it the gap is plain (no poly leaves the box); the load's far side is node N, not a VSS box.
+D 2836,4203:2912,4228                 # the strip under the plate
+D 2906,4204:2956,4220                 # its narrower part east of the plate, to node N (review round 9: edge lines at y ~4203 and y ~4221 at x 2916 and x 2940, px.py col 2916 / 2940 4198 4236 3 all; drawn y 4203-4228 throughout before)
+D 2914,4176:2936,4192                 # the diffusion inside the box (drawn x 2898-2938 from y 4180 before run 7)
+D 2921,4186:2936,4212                 # its neck down to the strip: x 2921-2936 at y 4198 (review round 9: px.py row 4198 2908 2942 2 acid1b,acid,metal; drawn from x 2914 in run 7's first version)
 P 2845,4155:2895,4246
 C 2862,4172
-P 2888,4162:2936,4196
-B 2896,4158:2940,4200
+P 2888,4172:2924,4192                 # the arm (drawn y 4162-4196 to x 2936 before run 7)
+B 2900,4168:2940,4197                 # the tie box (drawn 2896,4158:2940,4200 before run 7)
 M 2865,4158 y4400 w=38
 N M 2865,4300 rcs_n4200
 # the signal metal over the stack: from a pad (contact (3040,4028)) down to y 4490; the pad's
-# poly runs west along y 4010-4030 under the rail (not followed)
+# poly runs west along y 4010-4030 under the rail, where it is the plate of the load of tl2's inverter (drawn in
+# trace/tl2.txt: the case R39 was written for)
 P 3022,4010:3066,4046
 C 3040,4028
 M 3042,4014 y4502 w=34
@@ -701,7 +1015,7 @@ P 3046,4580:3095,4600
 B 3038,4574:3070,4606
 P 3088,4575:3125,4606
 C 3105,4590
-# load of rcs_cond (standard unit geometry, 175 px above rcs_cond_n's)
+# load of rcs_cond (the standard one: see rcs_c1's; tie read at its own place in run 6)
 D 2925,4580:3048,4597
 D 2898,4582:2932,4618
 D 2913,4615:2929,4653
@@ -714,20 +1028,25 @@ B 2908,4629:2932,4655
 
 # clk_tl continues: from bus line B's bottom pad a poly runs east (y 4535-4558) to a pad
 # with a contact (3228,4548) at the top of a piece of bus line D, which runs down to a contact
-# (3240,5587); from that pad a poly leaves WEST along y 5576-5598 (seen to x 3175): towards
+# (3240,5587); from that pad a poly leaves WEST along y 5576-5598 (drawn below, to the pad (2458,5587)): towards
 # the small cluster below this one (y 5450-6300). Every contact on the net so far is a gate
 # (units at y 3765, 4160, 4410; the band at y 4546 is NOT on it, see band 1): its driver is down there.
-P 3165,4535:3215,4558
-P 3208,4530:3250,4566
-C 3228,4548
+# Re-read 2026-11-28 (run 11, R32(a)): the link is not a row 23 px tall but ONE PLATE with the two pads, x 3149-3254,
+# y 4516-4562 (chip 2's metal shot: one outline, top edge line y 4512-4516 from x 3144 to x 3252, bottom y 4560; the
+# clean shot salmon under B and C, dark red-brown in the open east of C); field at x 3128-3136 between it and the foot
+# of tl2's poly under bus line A (plain 138-161 at x 3132, every row). D's contact is at (3239,4548) (was 3228).
+P 3149,4516:3254,4562                 # west edge x 3149 above the pad (review round 13: the clean shot is pink, field under B, at x 3141-3147, y 4504-4528, salmon from x 3150; chip 2's line at x 3141-3144 is B's own edge)
+P 3218,4530:3258,4568
+C 3239,4548
 M 3239,4534 y5600 w=20
 P 3222,5570:3262,5604
 C 3240,5587
 P 2470,5576:3230,5598                 # ... all the way west under the cluster's foot to a pad with a contact (2458,5587)
 P 2440,5570:2478,5604
 C 2458,5587
-# from there a thin metal x 2448-2468 runs SOUTH 2,240 px (follow.py; six contact candidates at
-# y 7041-7416 not looked at) to a contact (2456,7822); its pad's poly goes down and east along
+# from there a thin metal x 2448-2468 runs SOUTH 2,240 px (follow.py; its six contact candidates at
+# y 7041-7416 are where it passes over the bands and gate rows of ur's cells: tan under it in the clean shot, no pad,
+# no widening: run 11) to a contact (2456,7822); its pad's poly goes down and east along
 # y 7850-7880 to a heavy-outlined box at (2552,7872) and on east as a thin line under the rail
 # x 2610-2660: into the left column beside upper row 2 of the left array (larr, not traced).
 M 2457,5573 y7836 w=18
@@ -745,12 +1064,21 @@ M 2626,7800 y8000 w=52
 N M 2626,7830 vss
 M 2806,7800 y8000 w=52
 N M 2806,7830 vcc
-D 2600,7868:2652,7990
+# Re-read 2026-11-28 (run 4, R23/R42): (a) the pull-down runs on WEST of the rail: one heavy line in both metal
+# shots and the chip-2 stripped shot comes down x 2578-2582 from the node's buried-contact box, crosses the gate row,
+# goes on to y 7940 and east along y 7940-7944 to the rail; inside it below the gate is a plain patch x 2584-2599,
+# y 7926-7938 (px.py row 7908 2562 2612 2 metal,metal1; px.py col 2590 7890 7952 2 all). (b) In the east the
+# VSS box and the channel end at x 2648 (dark x 2647-2650 in the clean shot at the gate rows and the VSS rows, pink
+# field at x 2656 below the gate; not at the node rows y 7880-7884, where the strip goes on east). So the channel is
+# x 2582-2648, 66 wide (was 52, under the rail only).
+D 2600,7868:2652,7893                 # the node above the gate, across the rail
+D 2600,7888:2648,7990                 # the channel under the rail and the VSS box
+D 2582,7888:2604,7938                 # the part west of the rail: node side above the gate, VSS side below it
 C 2625,7945 s=30x30
 # gate: poly y 7896-7920 from a pad with a contact (2500,7907)
 P 2515,7896:2662,7920
 P 2484,7890:2522,7924
-C 2500,7907
+C 2500,7910                           # bright centre x 2495-2504, y 7905-7914 in both metal shots; hole y 7904-7920 in the clean shot (run 12; was 2500,7907)
 # node: west to the buried contact with the strobe's poly, east under the rail to the load
 D 2548,7858:2605,7893
 B 2543,7850:2582,7896
@@ -763,8 +1091,13 @@ P 2720,7900:2745,7925
 B 2716,7896:2738,7928
 # the inverter's input: the pad joins a metal from the west (north at x 2360-2380 for 2,050 px
 # to a contact (2365,5847), whose poly runs east along y 5838-5860 into the small cluster
-# below the first one: not traced) and a metal that goes on south at x 2488-2512 (not followed)
-M 2512,7907 x2370 y5836 w=18
+# below the first one, where it is a gate of tl1's) and a metal that goes on south at x 2488-2512: ck_out's
+# left-edge trunk (trace/trunks.txt draws it from y 7989 on).
+# Run 12 (R11, tools/padjoin.py's case here): BOTH metals are on the pad. On each one's centre line the dark
+# stretch before the bright centre is a ring of 12-15 px (the arm: x 2480-2492 at y 7912; the trunk: y 7917-7929
+# at x 2500; px.py row 7912 2444 2516 3, col 2500 7890 7950 3 metal,metal1), no bare ground between; the test on
+# the arm's old centre line y 7907 (30 px without metal) ran along its north edge.
+M 2512,7912 x2370 y5836 w=18          # the arm's centre line is y 7912 (bright y 7907-7919 at x 2420 and x 2470 in both metal shots; run 12, was y 7907)
 P 2348,5830:2386,5866
 C 2365,5847
 P 2380,5849 x2545 w=20                # ... east to the west column of the small cluster, where it is a gate under the VSS
@@ -790,7 +1123,7 @@ M 2625,3000 y4600 w=50
 # (y 3364-3387), node, gate 3 (y 3451-3473), gate 4 (y 3494-3515), VSS. Between the gates of a
 # pair there is only plain diffusion (no contact: three shots). The small dark ovals at x 2665-
 # 2680 between the polys are the gap between R1 and thin metal W (layers.md), not layout.
-D 2600,3254:2652,3305                 # VSS box above (shared with the inverter above: its gate is the box's top edge)
+D 2600,3254:2648,3305                 # (east edge at the line x 2647-2650, run 4; drawn to 2652 before) VSS box above (shared with the inverter above: its gate is the box's top edge)
 C 2620,3277 s=24x30
 D 2558,3300:2693,3535
 D 2600,3530:2652,3588                 # VSS box below
@@ -803,7 +1136,7 @@ C 2326,3333
 # gate 2: poly y 3364-3387 from a pad with a contact (2239,3376); metal west to x 2199 and
 # south 2,130 px to a contact (2199,5502); poly east along y 5492-5508, straight under R1 and
 # R2 (3.5x and 5.6x), to a pad with a contact (2870,5502); metal south at x 2865-2877 into the
-# small cluster below (follow.py: to y 5977; that end not looked at)
+# small cluster below (to y 5977 here; tl2's metal carries it on past the cluster to y 6350: port (2871,5975))
 P 2252,3364:2703,3387
 P 2222,3360:2258,3392
 C 2239,3376
@@ -817,7 +1150,7 @@ M 2871,5488 y5975 w=12
 N P 2450,3376 tla_w3376
 # gate 3: poly y 3451-3473 from a pad with a contact (2239,3463) at the top end of the metal
 # x 2239, which runs south 2,170 px to a contact (2239,5632) on the pad of a poly that leaves
-# east along y 5622-5642 (seen to x 3450 at 1.45x; drawn only at the pad)
+# east along y 5622-5642 (drawn only at the pad; amrw draws it on: port (2300, 5622-5642))
 P 2252,3451:2703,3473
 P 2222,3447:2258,3479
 C 2239,3463
@@ -862,12 +1195,19 @@ N P 2450,3418 tla_w3417
 # strip y 3400-3443 under the plate (x 2735-2777, W/L 43/42) to the VCC box of R2 that also
 # feeds rcs_u3425's load (contact (2805,3440)). A tail x 2714-2729 runs up from the bulge to a
 # box (2714-2757, 3337-3360) where it is tied by a buried contact to the plate's stem.
-D 2690,3395:2730,3445
-D 2725,3400:2790,3443
-D 2714,3337:2729,3400
-D 2714,3337:2757,3360
-P 2735,3375:2777,3456
-P 2735,3340:2757,3380
+# Re-read 2026-11-28 (run 8, R32(c)-(e), R30): as drawn in its connections. The tail (plain in chip 2's metal shot,
+# x 2716-2729) runs from the strip up into the box with no line across at y 3362; the stem's poly comes up from the
+# plate through 12 px of dark with a half-bright orange row (y 3355-3364), as at the step gate's and rcs_bc3460's
+# boxes; a weak line x 2731-2734 inside the box is the stem poly's west edge. The bulge under W is y 3401-3437 (the
+# selector diffusion's east edge line x 2691-2694 is absent only there), 6 px of field between it and gate 2's and
+# gate 3's row ends. The plate is x 2735-2771 and the strip's edge lines cross it at y 3399-3405 and y 3436-3442:
+# the load is about 35/37 (was drawn 43/42). Far side: the VCC box under R2.
+D 2688,3401:2730,3438
+D 2725,3403:2790,3438
+D 2716,3340:2729,3405
+D 2714,3338:2757,3360
+P 2735,3375:2772,3452
+P 2735,3342:2757,3380
 B 2712,3334:2759,3362
 
 # ---- the inverter above it, y 3170-3255: tla_w3505 = NOT rcs_thin_e. A "rail gate" like
@@ -876,7 +1216,12 @@ B 2712,3334:2759,3362
 # the gate is the VSS box it shares with the mux unit. Gate: poly y 3234-3252 from a pad with a
 # contact (2326,3243) on the metal x 2326. Output: buried contact (concentric box x 2548-2578,
 # y 3195-3222) with the poly y 3192-3212, west to the pad (2283,3202) of the metal x 2283.
-D 2598,3207:2655,3258
+# Re-read 2026-11-28 (run 4, R23/R42): the channel is x 2604-2648, 44 wide (was 57), read as rcs_w2's: the line
+# at x 2647 at the gate rows and the VSS rows (not at the node rows y 3212-3220), pink field at x 2656 below the
+# gate, one line x 2599-2602 in the west. No second patch (field west of the rail y 3264-3294, chip-2 stripped red
+# minus green -22..+7; the gap east about 0-20 against 26-52 on the node's strip and on the mux unit's diffusion).
+D 2598,3207:2655,3232                 # the node above the gate, across the rail
+D 2604,3228:2648,3258                 # the channel, down onto the VSS box shared with the mux unit
 D 2540,3190:2602,3227
 B 2538,3188:2582,3224
 P 2296,3192:2578,3212
@@ -895,10 +1240,19 @@ D 2650,3205:2725,3228
 D 2720,3200:2785,3228
 D 2780,3200:2835,3258
 C 2805,3230 s=24x40
-D 2699,3225:2719,3276
-P 2722,3180:2776,3252
-?P 2716,3248:2752,3280
-?B 2706,3246:2754,3282
+# Re-read 2026-11-28 (run 8, R32(c)-(e), R30): the tie is a buried-contact box on the plate's BOTTOM edge, x 2712-2748,
+# y 3250-3277, below the west part of the plate's lower band (y 3233-3248): the build of rcs_bc3460's and the step
+# gate's ties (runs 6, 7), upside down. Its centre (2724-2736, 3262-3268) reads as tie-box centres do in all four
+# shots, not as poly. The tail under W is x 2696-2710 (tan, unbroken from the strip to y 3272) and a tongue of it
+# enters the box from the west at y 3257-3269: the tail's east edge line is absent there in the clean shot and
+# half-dark in both metal shots. Nothing else leaves the box (field south and east; field between the tail and the
+# band's west end). Not seen: poly through the 10-12 px of dark between the band and the box's centre, as at every
+# tie box. Drawn firm (was uncertain). Far side: the VCC box under R2.
+D 2696,3225:2710,3273                 # the tail under thin metal W
+D 2704,3257:2732,3270                 # its tongue east into the box
+P 2722,3180:2776,3250
+P 2722,3244:2746,3268                 # the plate's poly down into the box
+B 2712,3250:2748,3277
 
 # ---- the metal x 2326 (y 2754-3347) and thin metal E are one net. From the metal's top
 # contact (2326,2768) a poly runs east along y 2759-2777 (open; under R1) to a pad with a
@@ -922,7 +1276,17 @@ M 2696,2754 y2986 x2750 w=16
 # (2283,3112). Below it the rail's VSS box (contact (2620,3150)).
 D 2598,3080:2655,3175
 C 2620,3150 s=24x30
-D 2538,3058:2602,3098
+D 2538,3058:2586,3098                 # run 12: the part's north-east corner is cut off (its outline steps down from y 3058 at x ~2580 to y 3082 at x ~2595): east of
+D 2580,3084:2602,3098                 # x 2588 it is y 3084-3098 only, ground above (px.py col 2594 3050 3104 3; row 3064 2570 2606 3). Was one rectangle 2538,3058:2602,3098.
+# The concentric box on that part, drawn in run 12 (R39): a buried-contact box, plain centre x 2552-2566, y 3071-3080
+# in both metal shots (chip 1 red = green) inside a heavy outline (x 2546-2551 and x 2567-2576; y 3065-3068 and
+# y 3083-3089), with the part's own outline round it. NO poly leaves it: plain ground north (y 3040-3052), west
+# (x 2522-2531) and south (y 3092-3098, the strip above the gate row) in both metal shots and the chip-2 stripped
+# shot (px.py row 3077 2522 2606 3, col 2542 / 2558 3040 3105 3). Unlike the east column's box (3046-3066, 3411-3431)
+# no tab is resolved: the box's west outline and the part's are one dark band x 2534-2549. The clean shot is
+# displaced here (its bright centre at x 2567-2576: trap 28) and is not used.
+B 2549,3066:2568,3086
+P 2551,3068:2566,3084
 D 2550,3098:2602,3148               # the pull-down also runs west of the rail: closed outline y 3098-3148 with the gate across it, tan below the gate in chip 2 (review round 1, 5x, review-1/j1.png): W about 105
 D 2655,3098:2684,3148               # and east of the rail: a mirror-image closed patch (2655-2683, 3125-3147) under the gate, tan in chip 2, no edge towards the VSS box (review round 2, 6x; tracer: cache/scratch/tla/chk_east.png): W about 133
 P 2296,3103:2698,3122
@@ -941,11 +1305,79 @@ C 2283,3112
 D 2650,3080:2745,3097
 D 2728,3092:2790,3138
 P 2745,3066:2778,3143
-P 2716,3040:2780,3070
+# Re-read 2026-11-28 (run 8, R32(c)-(e), R30, R41): the tie is as drawn in its connections and is drawn firm now. The
+# box is x 2685-2710, y 3052-3076 (heavy outline in four shots, cream centre under W like the tie boxes under thin
+# E, no green hole); it is open to the south onto the node's strip (no line at y 3073-3076 under W's centre in either
+# stripped shot, where the strip's top line is heavy on both sides of W); the band (poly, y 3044-3058 by the metal
+# shots; the clean shot shows only its part under the metal's margin) reaches the box's top edge from the east.
+# Nothing else leaves the box (the gap west of it is plain at y 3031-3067, green field east of it). Not seen: poly
+# through the box's top outline (y 3052-3058), as at every tie box. Far side of the load: the VCC box under R2.
+# Thin metal W: `tools/tl3_thin.py 2686 2708 3020 3545 --thr 176 --min 8`. Neither metal shot shows it over the tie
+# box and the node strip (y 3051-3065, 3074-3088, 3091-3106) nor, at that threshold, at three places along the
+# selector where an edge bar joins half-bright metal over a gate row's end (y 3376-3394, 3437-3452, 3505-3525; at
+# --thr 150 these are bars of 9-13 px): drawn uncertain there (trap 27), so that rcs_u3288_n on W south of the box
+# is listed as joined through uncertain items. No pad, no widening, no green hole anywhere on this stretch.
+P 2716,3042:2780,3070
 P 2722,3010:2762,3046
 C 2738,3027
-?P 2695,3040:2720,3068
-?D 2690,3056:2712,3084
-?B 2686,3052:2716,3080
-M 2752,3026 x2696 y4000 w=14
-N M 2696,3500 rcs_u3288_n
+P 2688,3042:2720,3066                 # the band's west end, onto the box
+D 2688,3060:2706,3084                 # the tail: from the node's strip up into the box
+B 2685,3052:2710,3076
+N P 2760,3100 rcs_u3288_n
+M 2752,3026 x2696 y3049 w=14
+?M 2696,3049 y3108 w=14               # over the tie box, the node's strip and the gate row's top edge
+M 2696,3108 y3374 w=14
+?M 2696,3374 y3396 w=14               # over the end of the selector's gate 2 and its bottom edge
+M 2696,3396 y3435 w=14
+?M 2696,3435 y3454 w=14               # over the bulge's bottom edge and gate 3's top edge
+M 2696,3454 y3503 w=14
+?M 2696,3503 y3527 w=14               # over the end of gate 4 and its bottom edge
+# Thin metal W, middle piece, y 3527-4950. Read 2026-11-28 (run 10, R41, R38): one metal, bright x 2690-2703, never
+# wider than 15 px in either metal shot, no pad, no side arm, no green hole, down to the lower piece at y 4950; under it
+# are tl1's units. `tools/tl3_thin.py 2686 2708 3530 4960 --thr 176 --min 8`: neither metal shot shows it at ten places
+# (stretches of 14 px or more, some in pairs round a half-bright centre), drawn uncertain (trap 27). At two of them,
+# tl1_ub's tie boxes (y 4005-4040, y 4607-4647), tl1 left open whether W is in contact: the box lies west of W (its
+# centre x 2679-2691 shows in the open in both metal shots, W's west edge is x 2690) and W does not widen over it; no
+# contact is drawn. The 8-13 px bars between are edges underneath; where W lies half on a poly column (y 3944-3985,
+# y 4552-4593) chip 2 is dim for 42 px, chip 1 bright on W's east half, and the clean shot has an unbroken pink strip
+# under W's east half with green field beside it. So rcs_thin_w, the lower piece, is rcs_u3288_n only through `?M`.
+M 2696,3527 y3669 w=14
+?M 2696,3669 y3714 w=14               # over the tie box of tl1's NOR copy (bars of 14 and 15 px round a bright centre)
+M 2696,3714 y3738 w=14
+?M 2696,3738 y3784 w=14               # over the box and column of tl1_ua's inverter (copy)
+M 2696,3784 y3889 w=14
+?M 2696,3889 y3931 w=14               # over tl1_ua's tie box (copy)
+M 2696,3931 y4003 w=14
+?M 2696,4003 y4042 w=14               # beside and over tl1_ub's tie box (copy): tl1's undecided place
+M 2696,4042 y4129 w=14
+?M 2696,4129 y4175 w=14               # on the node strip's west edge, over the third pull-down's band and the VSS strip (copy)
+M 2696,4175 y4347 w=14
+?M 2696,4347 y4399 w=14               # over the box and column of tl1_ua's inverter (master)
+M 2696,4399 y4496 w=14
+?M 2696,4496 y4539 w=14               # over tl1_ua's tie box (master)
+M 2696,4539 y4605 w=14
+?M 2696,4605 y4649 w=14               # beside and over tl1_ub's tie box (master): tl1's undecided place
+M 2696,4649 y4734 w=14
+?M 2696,4734 y4781 w=14               # over the third pull-down's band and the VSS strip (master)
+M 2696,4781 y4905 w=14
+?M 2696,4905 y4950 w=14               # over the bottom edge of the wide NOR's node strip and the east end of tl1's gate row y 4926-4946
+N M 2696,3600 rcs_u3288_n
+@alias rcs_u3288_n rcs_thin_w
+@alias sl_l3 rcs_u3288_n            # run 13: thin W ends on the pad of the poly row that is the top of ur's sl_l3 (through W's `?M` stretches only)
+@alias c4l3_co tla_w3376              # run 13: tla_w3376's metal ends on pads whose poly lands on the H1 end blob of ur's top counter row
+
+# ====================================================================
+# ---- run 14, piece r2f: the supply metal of the strip y 6350-6560, between tl1's and tl2's rails (drawn to y 6350) and ur's (drawn from y 6560).
+# Four metals, all over field and over poly rows / columns of other nets without a contact (no pad, no ring, no hole: tools/tl5_tracks.py h / v --half 6 on each
+# centre line has no stretch without metal over 14 px, all at the edges of the rows and columns beneath; the clean shot is pink between them, no outline).
+M 2631,6340 y6570 w=44                # R1 (VSS) on south, x 2609-2654: tl1's M 2625,5320 y6350 to ur's M 2634,6560 (chip 1 bright without a break, y 6330-6610)
+N M 2631,6450 vss
+M 2631,6523 x3024 w=48                # the VSS link: east from R1 along y 6499-6547, over ur's two poly columns (x 2691-2709, x 2725-2745) ... (north edge y 6499 since review round 16, drawn 6505: it lies on the south half of ur's row y 6490-6510; px.py col 2900 6484 6522 2 metal,metal1,acid1b against col 3068, where the row is open)
+M 3024,6499 y6570 w=44                # ... and south at x 3002-3046 into ur's VSS rail (M 3021,6560 w=48)
+N M 2880,6523 vss
+M 2806,6340 y6461 w=44                # R2 (VCC) on south, x 2784-2828: its foot is at y ~6461 (nothing at x 2806 from there to the VSS link, 40 px)
+M 2784,6436 x3133 w=50                # the VCC link: east from R2's foot along y 6411-6461, over the rows y 6403-6421 (sl_l3) and y 6447-6465 (ur's lc_ck_s) ...
+M 3111,6411 y6570 w=44                # ... and south at x 3089-3133, over ur's rows, into ur's VCC rail (M 3110,6560 w=48): this is how R2 is fed
+N M 2950,6436 vcc
+M 3284,6340 y6570 w=44                # the VSS rail x 3262-3306: tl2's M 3160,6265 x3281 y6350 w=52 to ur's M 3274,6560 w=50
+N M 3284,6450 vss

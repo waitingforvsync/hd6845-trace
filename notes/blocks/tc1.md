@@ -845,6 +845,8 @@ bright piece at x 7146-7154 between two dark bars (the pad's east edge and the s
 end), then the line (`tools/textmap.py 7100 2576 7190 2616 2`: chip 1 A-C there against 7-9 for
 bare ground; chip 2 only 9-A). The pad has no other way out. Because chip 2 does not show it, that piece is drawn `?M`
 (x 7140-7164): `tc1_bus2814`'s north poly and its track are joined only through it.
+(Run 12's review, 2026-11-27: read as metal by a second, independent reading, on the edge lines in both
+metal shots; the piece is now plain `M`. See "Run 12's review".)
 
 A small spot on `c4l_l3`'s poly at (7208-7212, 2506-2510), ring-like in the clean shot at
 4x, is not a contact: `tools/textmap.py 7150 2490 7230 2526 2` shows no 'g' hole (R-G drops to
@@ -866,6 +868,89 @@ Under the rail at y 2692-2764 the clean shot is a little tanner along the rail's
 right rail shows the same) and dirt: nothing drawn. Under the rail's west branch the clean shot
 is 169/139/119, nearer to protected diffusion (167/137/120 on the supply region) than to pink;
 it lies between two poly rows 4-6 px away and has no ring on it: nothing drawn.
+
+## The links of R8's four high bits (run 12, 2026-11-27; wiring, traced, extracted)
+
+Matt Godbolt, on Claude Fable 5.2, 2026-11-27 09:23 -0600. Piece `r8hi`. Wiring only: no transistor, no uncertain item; six
+joins. Branch `tc1` contains branches `bc1` and `bc2` (their pieces of the same day), so that the names can be
+checked together: full extraction 2,519 nets, 4,855 transistors, 0 errors. Views in `cache/scratch/tc1/r8/`:
+`w` (the west gap, 3.3x), `pad_a`, `pad_b` (its two pads in four shots, 6x), `vss` (the ground branch's end),
+`e1` (the two polys' east ends), `e3` and overlay `ov_u` (the underpasses), `e2` (the ends at R8's cells).
+
+**Result: the four wires that end in the two two-bit decodes of the bottom-centre logic are R8's bits 4-7.**
+
+| wire | is | by |
+|---|---|---|
+| `bc1_s0` (`tc2_m6404`) | `r8_b5_q` | the row y 2612-2626, pad (6426,2619), `tl6`'s metal y 2619 |
+| `bc1_s1` (`tl6_p6187`) | `r8_b4_q` | one metal y 2575 from x 6750 to `tl6`'s at x 6400 |
+| `tl6_p6143` (`tc1_bus2858`) | `r8_b7_q` | west: one open poly row y 2520-2540; east: the track y 2941 |
+| `tl6_p6101` (`tc1_bus2814`) | `r8_b6_q` | east: the track y 2897 (west: `tlb`'s poly, already drawn) |
+
+So `bc1`'s decode reads `bc1_s0_n` = NOT `r8_b5_q`, `bc1_s1_n` = NOT `r8_b4_q`, `bc1_dec00_n` =
+NAND(`bc1_s0_n`, `bc1_s1_n`), `bc1_dec10_n` = NAND(`bc1_s0_n`, `r8_b4_q`), `bc1_dec01_n` =
+NAND(`bc1_s1_n`, `r8_b5_q`) (all firm): one line low for each of R8's bits 5,4 = 00, 01, 10, none for 11. The
+datasheet's table for these two bits (DISPTMG skew: none, one character, two characters, output off) has the
+same shape; `bc1_dec01_n` (bits 5,4 = 1,0) is the line that passes the second latch pair's value on the DISPTMG
+path (`notes/blocks/eof.md`). `bc2`'s decode reads `bc2_e15215` = NOT `r8_b6_q`, `bc2_e15085` = NOT
+`r8_b7_q` and its three NANDs likewise: bits 7,6, the datasheet's cursor skew.
+
+**One uncertain item lay on bit 6's route** (settled by this run's review, below: the piece is now plain `M`, and all eleven equations of the two decodes are firm), drawn in run 11: the `?M` at (7140-7164, 2597) between the pad
+(7120,2596) and the track. So `bc2_e15215` = NOT `r8_b6_q` and `bc2_e15517` depend on it
+(`tools/unsure.py --equations`); the other three bits' routes carry none, and `bc1`'s five equations and
+`bc2_e15085`, `bc2_e15690`, `bc2_e15343` are firm. Measured again this run, for the reviewer to judge:
+`tools/px.py col 7149 2580 2620 2 metal,metal1` has the track's two edge lines there in both chips (y 2584-2588
+at 52-84, y 2606-2610 at 80-89, between them 165-189 in chip 2 and 158-233 in chip 1), the same profile as on the
+certain metal at x 7180 and x 7225 (lines at the same y; band 174-206 / 133-243), with field (148-173) below.
+
+### (1) The gap x 6400-6750 between the top bus field and `tl6`
+
+Run 11 drew the field's lines to x 6750 and `tl6` drew its own to x 6400. Between them (view `w`):
+
+- **Row y 2520-2540** (`tc1_bus2858`): one poly in the open across the whole gap (red-brown with a green rim in
+  the clean shot, brown in the metal shots, no metal over it; `tools/tl5_tracks.py rows row 6396 6756 8 2530`:
+  poly at every sample but three single ones), no branch (`tools/eof_tee.py h 2521 2539 6405 6745`: none). It is
+  `tl6`'s poly along y 2530 (`tl6_p6143`).
+- **Metal y 2575** (`r8_b4_q`): one metal over plain field (`tools/tl5_tracks.py h 2574 6380 6780`: no break
+  in either chip, nothing but pink under it). It is `tl6`'s metal y 2573 (`tl6_p6187`).
+- **Row y 2612-2626** (`r8_b5_q`): salmon under the ground branch from x 6750 to its end at x 6507, open poly
+  x 6445-6505, then a pad (6426,2619) (hole in the clean shot, ring and bright centre in both metal shots), on
+  which `tl6`'s metal y 2619 (`tc2_m6404`) ends from the west. No branch (`eof_tee`: none).
+- **Row y 2652-2666** (`tc1_m7100`): the same build one track south: salmon under the branch, a pad
+  (6469,2661), and the metal y 2652-2668 west to x 6400, which `tl6` draws on to `tcw`'s track x 6276
+  (`tcw_m6278`). So `tc1_m7100` = `tcw_m6278`: the input of `tc1`'s NORs `tc1_o3095` and `tc1_o3353` is
+  the wire that gates two pull-downs of `tcw` (pair 2: low through `lc3_w9947` AND it). Its source is still
+  not known (`tcw`'s track is not followed south of its pads).
+- **The ground branch** (y 2614-2666, from `tc1`'s rail x 6858-6906) ends at x 6507 and turns south there
+  (x 6507-6557) into `tcw`'s rail (`M 6532,2690` in `trace/tcw.txt`, contact (6522,2712)): one metal (view
+  `vss`: its outline is unbroken round the corner). It lies over the two rows without contact (salmon and
+  unbroken under it in the clean shot). So `tcw`'s rail and `tc1`'s are one metal.
+
+### (2) East of x 8350: the two tracks to R8's bit 6 and bit 7
+
+- **`tc1_bus2814`** (poly y 2890-2907 at x 8350) ends on a pad (8398,2897); a metal track y 2897 runs east over
+  plain field to a pad (9092,2897); a poly y 2889-2906 passes under the wide vertical metal x 9130-9205 (salmon
+  and unbroken under it, no hole; open poly x 9210-9270) to a pad (9290,2899); the track goes on east to a
+  corner (9875,2897) and south to a pad (9874,2941), which is the top of the poly `cdp1` draws up from R8's
+  bit 6 cell (`r8_b6_q`: "jogs left, up to a pad at 9865,2940").
+- **`tc1_bus2858`** (poly y 2933-2950 at x 8350) ends on a pad (8360,2940); track y 2941 east to a pad
+  (9050,2943); poly y 2932-2949 under the same wide metal to a pad (9246,2943); track on east to x 9507, where
+  it turns south: the metal `cdp1` draws up from bit 7's pad (9506,3026) (`r8_b7_q`: "metal up, turns left at
+  y 2940").
+- All seven pads: hole in the clean shot (`cache/scratch/cdp4/padc.py`, on branch `cdp4` as
+  `tools/cdp4_padc.py`), ring in at least one metal shot (chip 2's shows none at (9050,2943), (9246,2943):
+  chip 1's does). Tracks: `tools/tl5_tracks.py h 2897 8340 9960` and `h 2940 ...`: metal in both chips except
+  at the pads and underpasses (and two dull patches in chip 1 only, at x 8794-8814 on y 2940 and x 9687-9710 on
+  y 2897, where chip 2 is bright); nothing but pink under them. Underpasses: `eof_tee`: no branch.
+- The wide vertical metal x 9130-9205 is drawn by no package at y 2860-2950 (`cdp1` draws it from y 2950
+  south).
+
+### Names
+
+Aliases in `trace/tc1.txt`: `r8_b5_q` over `bc1_s0`, `r8_b4_q` over `bc1_s1`, `r8_b6_q` over `tl6_p6101`,
+`r8_b7_q` over `tl6_p6143` and `tc1_bus2858`, `tc1_m7100` over `tcw_m6278`. The extraction shows each net
+under R8's name. **Merged equations whose text changes** (the nets are the same; only `bc1`'s decode on main):
+`bc1_s0_n`, `bc1_s1_n`, `bc1_dec10_n`, `bc1_dec01_n` now read `r8_b5_q` / `r8_b4_q` where they read
+`bc1_s0` / `bc1_s1`. `tc1_o3095` and `tc1_o3353` keep `tc1_m7100`.
 
 ## Ports
 
@@ -1552,6 +1637,47 @@ shot and the hole in chip 1's stripped shot: two chips). The four placeholders w
 `tc1_bus#` (`tc1_b` is a former name). Neither changes a connection:
 `tools/t.sh tc1 sameconn.py 0690a1c`: `connections identical`;
 `.venv/bin/python tools/sameconn.py 0690a1c`: `connections identical`.
+
+Round 1: no findings that change a connection.
+
+### Run 12's review
+
+**Round 1 (full review, 2026-11-27 09:35 -0600; fresh reviewer on Claude Fable 5.2, on commit `1f0ff16`, 14 images in
+`cache/scratch/tc1/review-20/`).** Covered: piece `r8hi`, both regions. Told to suspect: a step of one track
+(which line joins which, in the gap and along the two tracks), a contact or break on any long stretch (the two
+rows under the ground branch; taps on the tracks), each of the nine pads, the two underpasses, whether the branch
+and `tcw`'s rail are one metal, the corner (9875,2897) and the pad below it. Asked besides for an independent
+verdict on run 11's `?M 7140,2597 x7164`.
+
+**No findings.** One geometry remark, fixed: the ground branch's north edge is at about y 2604, not 2614 (drawn
+now y 2606-2670, the leg south as its own line x 6507-6557).
+
+**The `?M` at (7140-7164, 2597): metal there** (the reviewer's own evidence): chip 1's metal shot reads 184-233
+at x 7147-7150, y 2594-2602 against 141-159 for bare ground beside it; both metal shots have unbroken dark edge
+lines at y 2584-2588 and y 2606-2610 right across x 7140-7160, as dark as the edges of certain metal (control:
+the track at x 8430), where open field would have none; chip 2's stripped shot has the metal ghost's two outlines
+at the same heights; the clean shot is pink over the full height y 2586-2610 at x 7149, as under certain metal.
+Chip 2's brightness alone (165-189) is ground level, but chip 2 dims every short piece between two dark bars (the
+pad's own crescent reads 125-141); the two bars at x 7141 and x 7156 are the pad's and the strip's poly edges
+under the metal. With the tracer's column profiles (run 12's notes) this is two independent readings: the item
+is now plain `M`. Ambiguity closed; `bc2_e15215` = NOT `r8_b6_q` and `bc2_e15517` = NAND(`bc2_e15085`,
+`r8_b6_q`) go from "depends" to firm.
+
+Checked and found correct by the reviewer. Region 1: all four lines run straight across at `tl6`'s heights and
+run 11's; row a and metal b unbroken, no branch, no contact; pads (6426,2619) and (6469,2661) with ring, bright
+centre and clean-shot hole, their metals arriving from the west and ending there, one poly leaving each to the
+east; rows c and d unbroken salmon under the branch, no hole; the branch and `tcw`'s rail one metal (the dark
+line at y 2688-2692 is 4-6 px, the diffusion edge beneath, and chip 1 is bright through it). Region 2: each west
+poly enters its own pad; all seven pads have contacts; both tracks pass the two-chip test end to end with no
+branch but the two south arms; pink under both (two dark patches in the clean shot, at (9267-9285, 2925-2958)
+and (9494-9503, 2894-2902), have bright unringed metal in both chips); underpasses straight, salmon, no hole or
+ring; the upper track turns at (9875,2897) onto the pad (9874,2941), no metal east or north, the pad's poly
+going south; the lower turns at x 9507 and is continuous to the pad (9506,3026). Not checked on a view (text
+tools only): the track stretches x 8470-9020 and x 9340-9470; `tl6`'s and `cdp1`'s own geometry beyond the joins.
+
+Connections before and after the fixes (commit `1f0ff16` against the fixed tree):
+`tools/t.sh tc1 sameconn.py 1f0ff16`: `connections identical`;
+`.venv/bin/python tools/sameconn.py 1f0ff16`: `connections identical`.
 
 Round 1: no findings that change a connection.
 

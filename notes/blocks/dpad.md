@@ -355,3 +355,10 @@ by `dbus` run 7: none is a contact. The west branch at (17630,17085) is at y 170
 
 - Left, "`d#_out_n` outside the cells": all eight are driven by inverters of the read bus (D0: `dbus`; D1-D6:
   `cdp4`'s cell `cdp4_ro`; D7: `regs`), `d#_out_n` = NOT `rd_b#`, firm.
+
+## Corrections (coordinator, from the handoffs of `bd2` run 3 and `busc` run 1, 2026-11-27)
+
+- `d_hiz`'s driver ("probably the metal leaving it west at (17630,17085)"): right; it is traced by `busc` run 1, the
+  block below the data bus column: `rd_data_e_n` = NOT `rd_data_e`, `rd_data_e_b` = NOT `rd_data_e_n`, `d_hiz` pulled
+  up by three pull-ups gated by `rd_data_e_n` and down by two gated by `rd_data_e_b`, so `d_hiz` = NOT `rd_data_e`
+  (`rd_data_e` from `bd2` run 3: E high, chip selected, a read, RS high). The output joins the metal at (17641,17084).

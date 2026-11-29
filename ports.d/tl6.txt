@@ -20,7 +20,7 @@ ck_out    P  5683,6142-6160  ?    tl5's pad (5667,6150): the row to the pad (601
 
 # North side (y 2500)
 c4l_l3    P  5877-5897,2500  ?    poly north from U4's north pad (5887,2722), on under the wide metal band
-tl4_w5068    P  5918-5938,2500  ?    poly north from U5's north pad (5928,2680), on under the wide metal band
+tl4_w5068    P  5922-5942,2500  ?    poly north from U5's north pad (5928,2680), on under the wide metal band
 
 tl6_p6101    P  6052-6072,2500  ?    poly north from U8's north pad (6057,2595); turns east under the band's rim at y 2475-2500
 
@@ -39,7 +39,7 @@ ck_a    P  6400,4994-5012  ?    onto tc2's row y 5003; west end on the pad (6317
 tc2_o5175    P  6400,5163-5183  in   onto tc2's row y 5173 (its NOR's output); west to r9m's pad (5845,5045): = tc2_o5175
 ck_a    M  6400,5563-5575  ?    = ck_a: onto tc2's metal, from the pad (6317,5000)
 lc3_w9947    M  6400,5606-5618  ?    = lc3_w9947: onto tc2's metal, from the pad (6274,4832)
-tc2_m6404    M  6400,6026-6038  ?    onto tc2's metal, from the pad (6229,4872)
+tc2_m6404    M  6400,6020-6032  ?    onto tc2's metal, from the pad (6229,4872)
 vss          M  6400,6193-6245  -    the wide ground metal, on east as tc2's piece
 ral_stb      M  6400,6318-6338  ?    the metal y 6328, on east as tc2's piece
 

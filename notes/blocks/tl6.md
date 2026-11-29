@@ -8,6 +8,20 @@ to carry the signals of `tl5`'s gate column (and of the strips west of it) to th
 
 ## Status
 
+2026-11-29 18:22 +0000, **run 2 (Tom Seddon, a re-read; no transistor, no net, no connection changed).**
+Re-read item R43 for this strip and traps 30, 32, 33 and 40, which are later than run 1: every one of the
+39 pads read on its four sides in four shots (`tools/tl6_padround.py`, new), every vertical metal by the
+two-chip test end to end, the strip cut for undrawn metals on 64 rows and 17 columns, every long poly
+scanned for a hidden branch, and the whole strip swept at 1.8x in the clean shot with every package's
+outlines. **Found as drawn**: no row goes on beyond its end pad, no metal runs on through a pad that is
+drawn as its end, U1 is one metal through the pad (5757,5632), nothing is undrawn. Geometry only: nine
+horizontal stretches of six metals moved 3-6 px onto their measured centres, and after review round 3
+(full: no findings that change a connection) the crossing field's five polys and U5's north poly 4-7 px
+(`tools/sameconn.py`: connections identical each time). Details: "Re-read (run 2)" below. Full
+extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings.
+
+Run 1:
+
 2026-11-18 03:21 +0000. **Traced: the strip's wiring in three pieces; no transistor** (none
 found: the strip is a track field). Piece 1: the rows of all fourteen of `tl5`'s east ports to
 their ends, the tracks U0, U1, U2 and the north pieces of U4 and U5, the bus metals y 4482 and
@@ -316,6 +330,115 @@ gives the same pairing. The three south pads (6275,6152), (6318,6110), (6360,615
 pad and contact at (5845,5043) under the south end of `r9m`'s metal x 5848 (`tc2_o5175`); the pad and contact are drawn here (neither block had them: see Review round 1). `tools/amr_at.py` gives the joined name on every piece of ten of the joins at once and on this one after that contact was drawn. Note: an `@alias` does not connect anything: it only says which name a net keeps once the geometry makes it one net.
 *Copies.* None: no cell is placed.
 
+## Re-read (run 2, 2026-11-29)
+
+Scratch: `cache/scratch/tl6/` on Tom Seddon's machine (`survey.md`, `padround.txt`, `tracks_v.txt`,
+`mdrawn_h.txt`, `mdrawn_v.txt`; views `r2_*.png`). Run 1's views (`t1.png` and the like) are on dp111's.
+
+**The pads, all round (trap 32; R43).** `.venv/bin/python tools/tl6_padround.py tl6`: for each of the 39
+contacts and each side, 16 samples from 14 to 74 px out in both metal shots (the follower's metal test;
+orange for open poly), the chip-2 stripped shot (red minus green) and the clean shot (cream, open poly,
+pink), and what every trace file draws 30 px out. Read line by line against the drawing:
+
+- *Rows that end on a pad (R43).* Beyond the end pad of each row the chip-2 stripped shot reads field and
+  neither metal shot shows orange: (5712,3722) east, (5797,4633) east, (5797,4850) east, (5798,4980)
+  east, (5757,5632) east, (5886,4522) east, (5928,4437) east (0-5 of 15 where poly is 8-15; the 5-10 at
+  36-50 px out is the next track's metal, pink in the clean shot); (5798,4135) west, (5797,4698) west,
+  (5755,6065) west, (5712,6192) west, (5755,6322) west: the same. East of (6010,4480), under the bus
+  metal, the clean shot is pink (field under metal) from the pad to the field's first poly at x 6050
+  (`r2_a1.png`). **No row goes on.**
+- *Metals that end on a pad.* Beyond each end pad on the metal's own line there is no metal within 22 px
+  of the ring in either chip: U0 north of (5712,3722) (the first metal is T10's, y 3656-3664) and south of
+  (5712,6192); U1 south of (5755,6065); U2's pieces at (5797,4633) south, (5797,4698) north,
+  (5797,4850) south, (5798,4980) north; U4 south of (5886,4522) (bare y 4544-4564; the metal from y 4568
+  is `c4l`'s, another metal on the same track: trap 33, as drawn); U5 south of (5928,4437) (the orange at
+  y 4479-4491 is the row y 4480 passing).
+- *The staggered pads of the field and the nest* (which metal lands on which pad; trap 30). North of
+  (6101,4398): bare from the ring to y 4362, then U9's corner (metal from 38 px out in both chips), and
+  U8's foot arrives from the west. North of (6318,6110): bare 18-30 px, then U10's corner; U9's foot
+  arrives from the west. North of (6275,6152): bare to 30 px, then U9's corner; U8's foot from the west.
+  `tools/tl5_tracks.py v 6146 4318 4419`: no metal y 4319-4349 between U10's corner and U9's (open ground,
+  green in the clean shot). As drawn; overlay `r2_nest.png` (2.4x, chip-2 metal, every trace).
+- *U1 through the pad (5757,5632)* (Ambiguity 2; trap 30: metal at the ring's edge on both sides). The
+  scan showed no metal for 24 px north of the ring. `tools/px.py col 5756 5566 5626 3 all` and rows y 5596,
+  5602, 5608 (x 5738-5776): the metal is there at y 5602-5611, x 5750-5762, between its two edge lines
+  (x 5744-5747, 5765-5768) in both chips (chip 2 171-179/137-142, chip 1 163-211), and the clean shot is
+  pink (protected) x 5747-5768 on all three rows; the dark at y 5596-5599 is the lower edge of the poly row
+  y 5581-5593 under it. One metal through the pad: as drawn.
+- *Four drawn metals that failed the metal test*, each read: the bus metal y 4482 east of the pad
+  (6010,4480) is a mottled band between dark lines y 4472-4495 over the field's polys, the clean shot pink
+  from x 6030 east (`r2_a1.png` 4x, four shots; `r2_a2.png` 4x with every trace: `r9m`'s metal from the north
+  turns east at y 4435-4447 onto its own pad (6059,4437), 10 px of bare ground between it and this pad);
+  `tc2`'s metal east of (6145,6322) is at y 6323-6335 (the scan line was its edge); the arm west of
+  (5800,4002) is at y 4002-4014, bright in both chips from x 5749 to the ring (it was drawn 6 px north);
+  `r9m`'s poly x 6059 ends on its pad (6058,4742): `tools/px.py col 6059 4730 4880 5 all` has no poly at
+  y 4750-4780, then this strip's column under its metal from y 4800.
+
+**Every vertical metal, end to end (trap 33).** `tools/tl5_tracks.py v` on 31 pieces
+(`cache/scratch/tl6/tracks_v.txt`): every stretch without metal in both chips is 8-13 px (the two bars of a
+row crossing under the track) except three, each read: U0 and U1 at y 4790-4805 (chip 2 dim across the whole
+row y 4808, chip 1 bright between the bars); U2 at y 5569-5585 (`px.py col 5799 5548 5612 3 all`: chip 2 dim
+from y 5557, chip 1 bright to y 5569, the clean shot pink throughout: a dim spot of chip 2 above the edge of
+the row y 5585). Chip 1 alone fails for 20-64 px on U8, U9, U10 at y 5305-5376 and on x 6363 at
+y 5713-5739 where chip 2 is plain metal. No break.
+
+**Undrawn metals (trap 40).** `tools/busl_mdrawn.py h Y 5683 6400` for Y = 2520 to 6300 in steps of 60, and
+`v X 2500 6350` for the 17 columns between the tracks (x 5691, 5733, 5777, 5821, 5865, 5908, 5951, 5995,
+6038, 6081, 6125, 6168, 6211, 6255, 6298, 6342, 6385): no metal without a drawn item. What it listed as
+undrawn is, each time, a drawn metal whose centre line lay 5-6 px off the photo's (below; and `r9m`'s U3 and
+U7, `tcw`'s x 6282: handoff), a pad's bright centre, or a cut that runs lengthwise along a horizontal metal's
+edge (y 2580, y 4620).
+
+**Hidden branches (trap 13).** `.venv/bin/python tools/eof_teeall.py trace/tl6.txt`: 31 segments, one hit
+(the poly x 6282, east flank, y 6200-6209): the north rim of the wide ground band (clean shot
+201-210/128-136/95-111 against pink 202/120/120 on the control row y 6222; both metal shots plain bright
+metal with no edge line). Not a branch.
+
+**The sweep.** Six tiles, x 5683-6400, 1.8x, clean shot, every package's outlines (`r2_sw1.png` ..
+`r2_sw6.png`): every poly and pad seen has an outline. Things without an outline, each read and none of
+them layout: a pale cream rectangle with a dark outline at (5950-5972, 6082-6128) and a pale patch at
+(6005-6040, 2553-2578), both in open pockets and both in the clean shot only (`r2_c1.png` 4x, four shots;
+`px.py row 2566 5985 6060 5 all`: both metal shots and chip 2's stripped shot are flat across them); the
+dirt already listed by run 1.
+
+**Three spots that look like contacts and are not** (for whoever reads this strip again):
+(a) under the wide ground band the polys x 6322 and x 6365 are off-colour in the clean shot (olive on x 6322
+at y 6195-6225; vivid red on x 6365 at y 6195-6212) and chip 1's metal shot has a dark spot with a ring at
+(6363,6217); chip 2's metal shot is plain bright metal there and its stripped shot shows the three polys
+alike (`tools/textmap.py 6262 6176 6386 6262 3 --acid`; `r2_b1.png` 4.5x, four shots): a blemish of chip 1;
+(b) a dark spot on the wide ground metal at (6107,5992) in chip 2's metal shot only (chip 1 bright, the
+clean shot pink with no hole): a speck on chip 2; (c) the clean shot's dirt blob at (6075-6110, 5500-5570)
+over U8's metal x 6103 (both metal shots: plain metal).
+
+**Geometry moved** (two column cuts through each stretch, both metal shots; the bright run's middle; the last two rows after review round 3, with `sameconn.py 15487456`, in the Review section):
+
+| Metal | Stretch | Was | Is | Cuts |
+|---|---|---|---|---|
+| `rst_ck`, the arm from the pad (5800,4002) to U1 | y | 4002 | 4008 | x 5768, 5780; `px.py row 4008` |
+| `rst_ck`, the arm from the pad (6016,6066) east | y | 6066 | 6069 | x 6060, 6085 |
+| U8 (`tl6_p6101`), the nest's row | y | 5790 | 5786 | x 6168, 6205 |
+| U8, the foot onto the pad (6275,6152) | y | 6152 | 6156 | x 6245, 6254 |
+| U9 (`tl6_p6143`), the nest's row | y | 5746 | 5742 | x 6168, 6220 |
+| U10 (`tl6_p6187`), the nest's row | y | 5702 | 5698 | x 6255, 6290 |
+| U10, the row to x 6363 | y | 6074 | 6070 | x 6342, 6350 |
+| U11 (`tc2_m6404`), the nest's row | y | 5659 | 5655 | x 6298, 6340 |
+| U11, the foot onto `tc2`'s metal | y | 6032 | 6026 | x 6376, 6385 (`tc2` draws its piece at y 6026) |
+| the crossing field's five polys (review round 3) | x | 6101, 6143, 6187, 6229, 6275 | 6106, 6150, 6192, 6236, 6279 (w=20) | rows y 4504, 4550, 4680 |
+| U5's poly north of the pad (5928,2680) (review round 3) | x | 5928 | 5932 | rows y 2560, 2620 |
+
+`tools/t.sh tl6 sameconn.py 4daac7b7`: `connections identical` (977 nets, 1650 transistors; the one error of
+the package extracted alone, "contact at 5845,5043: no metal over it", is the same before and after: the
+metal is `r9m`'s, which `@requires tl5` does not load). `.venv/bin/python tools/sameconn.py 4daac7b7`:
+`connections identical` (2528 nets, 4931 transistors, 0 errors, 0 warnings).
+
+**`tcw`'s bus inside the strip** (x 6205-6400, y 2700-4420; run 1's Not done) read by the same two-chip test
+(`tl5_tracks.py v X 2670 4425` for X = 6233, 6276, 6320, 6363) and the pad scan
+(`tl6_padround.py --region 5683,2500:6400,6350 --flag`): each metal stretch and each gap is the one `tcw`
+and `fld` draw (the track x 6276 is three metals: `tcw_m6278` to the pad (6272,3178), `lc3_w9947` y 3696-3919,
+`fld_a_in` y 3957-4188, then `lc3_w9947` again from y 4219 with 30 px of bare ground between). Two geometry
+notes for `tcw` (handoff): `M 6276,2700 y3225` runs 35 px past its end pad (6272,3178) (no metal
+y 3187-3695); the last leg of `lc3_w9947` is drawn on x 6282 and lies on x 6272-6279.
+
 ## Ports
 
 The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (aliases).
@@ -336,7 +459,7 @@ The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (al
 | `rst_ck` | poly | (5683, 5622-5642) | ? | = `rst_ck` |
 | `ck_out` | poly | (5683, 6142-6160) | ? | to the pad (6016,6150) |
 | `c4l_l3` | poly | (5877-5897, 2500) | ? | north from U4's north pad |
-| `tl4_w5068` | poly | (5918-5938, 2500) | ? | north from U5's north pad |
+| `tl4_w5068` | poly | (5922-5942, 2500) | ? | north from U5's north pad |
 | `tcw_m6320` | poly | (6212, 3649-3667) | ? | onto `tcw`'s poly |
 | `c4l_gab` | poly | (6225, 3862-3882) | ? | into `tcw`'s pad (6232,3870) |
 | `rst_ck` | poly | (6392, 3994-4012) | ? | into `fld`'s pad (6400,4005) |
@@ -360,7 +483,7 @@ The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (al
 | `tc2_o5175` | poly | (5843, 5035-5055) | ? | into `r9m`'s pad (5845,5045) (`tc2_o5175`) |
 | `ck_a` | metal | (6400, 5563-5575) | ? | = `ck_a`; onto `tc2`'s metal |
 | `lc3_w9947` | metal | (6400, 5606-5618) | ? | = `lc3_w9947`; onto `tc2`'s metal |
-| `tc2_m6404` | metal | (6400, 6026-6038) | ? | onto `tc2`'s metal |
+| `tc2_m6404` | metal | (6400, 6020-6032) | ? | onto `tc2`'s metal |
 | `vss` | metal | (6400, 6193-6245) | - | the wide ground metal, on east as `tc2`'s piece |
 | `vss` | metal | (5882-5934, 6350) | - | the wide ground metal's west leg |
 | `rcs_mv` | poly | (6226-6246, 6350) | ? | from the row y 6238's corner |
@@ -384,6 +507,22 @@ The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (al
    for the coordinator.
 
 ## Not done
+
+Run 2 (2026-11-29): **nothing is left in the strip.** No uncertain item, no undrawn feature found by the
+cuts and the sweep above. What leaves the strip and is not drawn beyond it (other packages' ground):
+
+- South of y 6350, in the band above the left-centre strips (the queue row `lc1`-`lc3`: "the band
+  4400-6450 x 6350-6900 (to `lc1`)"): `ral_stb`'s metal x 5755, U2's south piece (`tl4_w4068`) x 5799 and
+  the wide ground metal's west leg x 5882-5934 have no partner (`tools/ports.py --prefix tl6`).
+- The pad at about (6413,2617), the east end of U11's metal, 13 px beyond the east edge: `tcw` (continue).
+- The names `tl6_p6101`, `tl6_p6143`, `tl6_p6187`, `tc2_m6404` are, by the joins `tlb`, `tc1`, `busl` and
+  `bc1` have drawn since, R8's outputs `r8_b6_q`, `r8_b7_q`, `r8_b4_q`, `r8_b5_q` (the views label them so):
+  the rename is the coordinator's refresh.
+- Not read in full in run 2: `notes/work-packages.md` (about 112,000 tokens) and `notes/operation.md`; read in
+  their place: the Queue's header and every row's opening, the `tl1`-`tl6` row, the Re-read list's scopes and
+  R26, R37, R43 in full, the journal's latest entry, the newest handoffs of `tl1`-`tl5`, `bd1` and `tla`.
+
+Run 1's list (each item answered since: the Corrections sections below, and run 2 above):
 
 - The pad at about (6413,2617), the east end of U11's metal (`tc2_m6404`), 13 px beyond the
   strip's east edge: seen on `w2.png` (a ring at the metal's end), not drawn; its poly is not
@@ -427,6 +566,55 @@ one driver (tc2's NOR); `tc2_o5175` had none before.
 
 Round 2: no findings.
 
+Round 3 (full review, 2026-11-29 18:54 +0000, run 2, one fresh agent on claude-fable-5-2, at commit 15487456; images in
+`cache/scratch/tl6/review-3/`, 26 of them). It covered the whole strip: the 23 routes with their ends, and
+"nothing else is in the strip". Told to suspect: the staggered pads of the crossing field's north side and of
+the nest (which metal lands on which pad); U1 through the pad (5757,5632); every row drawn as ending on a pad
+(does the poly go on) and every metal drawn as ending on one (does it run on); breaks or pads in the long
+tracks; the nine stretches moved in this run and their joins; the three polys under the wide ground band and
+the dark spots on that metal; the rows y 3659-4134 under U3-U11; anything no package draws.
+What it checked: the four north pads at 5.5x in both metal shots and the clean shot (each foot on its own pad,
+28-30 px without metal in both chips between each corner and the pad below it) and the three south pads at
+4.7x; cuts across each of the nine moved stretches (centres 4008, 6069.5, 5786, 5743, 5699.5, 5656, 6155, 6069,
+6026; the row y 6026 unbroken to x 6414 and down to `tc2`'s pad); U1 at the pad (5757,5632) on a view and a
+column profile (one metal, to the ring on both sides); all thirteen row-end pads (open ground or pink beyond
+each; `r9m`'s U7 foot separate from the pad (6010,4480)); the tracks U0, U1, U2's three pieces, U4, U5, U8-U11
+and the nest by the two-chip test (no break of 20 px or more, no pad in a run, every corner tested on its far
+sides: no T); the rows y 3659, 3872, 4003, 4134 (no widening, no hole); the crossing field (straight polys, no
+hole on any of the eight buses); the ground metal (no contact: the polys and rows keep their width with no
+ring in chip 2; chip 1's spot at (6365,6220) has no bright centre and no hole in the clean shot; the spots at
+(6107,5992) and (6349,6225) are in one chip only); routes 10, 12, 13, 18-22 and the north ends; a scan of the
+whole strip on a 3 px grid for open poly and for metal in both metal shots outside every package's items
+(none); the full extraction.
+Findings, all geometry only:
+
+1. The five polys of the crossing field are drawn about 5 px west and 5 px narrow (`px.py row 4504 6084 6126`,
+   chip-2 metal: the first poly's edge lines at x 6095 and 6118; drawn 6092-6110; the same on all five).
+   **Confirmed** (my rows y 4504, 4550, 4680, x 6084-6300, chip-2 metal: orange interiors x 6099-6114,
+   6144-6156, 6186-6198, 6228-6243, 6273-6285 between their edge lines; the pads' bright centres are at
+   x 6102, 6145, 6188, 6232, 6275 as drawn, so each poly leaves its pads east of centre). Redrawn on x 6106,
+   6150, 6192, 6236, 6279, w=20; overlay `r3_field.png` (2.4x, chip-2 metal). Geometry only: a path between
+   the same two pads.
+2. U5's poly north of the pad (5928,2680): edge lines at x 5921 and 5945 at y 2560; drawn 5918-5938.
+   **Confirmed** (rows y 2560 and y 2620: interior x 5926-5938). Redrawn on x 5932; the port at the north edge
+   is (5922-5942, 2500) and still meets `tlb`'s `tl4_w5068` (6 px). Geometry only: the same wire through the
+   same place within its own width. The other vertical polys measured with it are within 3 px (x 5867, 5887,
+   6062, 6236, 6259, 6282, 6322, 6365).
+3. Not `tl6`'s: `trace/tcw.txt:120` draws its poly's vertical leg at x 6289, y 3304-3437, where both metal shots
+   show bare ground; the poly is under `tcw`'s own metal x 6320 (clean shot cream, no hole). **Confirmed**
+   (`px.py row 3372 6270 6335 3 metal,metal1,acid1b`: flat ground x 6270-6297, cream 221/160/113 under the
+   metal x 6318-6327). Same ends, no contact; not edited here: handoff.
+
+Proof that the fixes changed no connection (commit before the fixes: 15487456):
+`tools/t.sh tl6 sameconn.py 15487456`: `connections identical` (977 nets, 1650 transistors before and after).
+`.venv/bin/python tools/sameconn.py 15487456`: `connections identical` (2528 nets, 4931 transistors, 0 errors,
+0 warnings before and after).
+Not checked by the reviewer: chip 2's stripped shot under the wide ground metal (fringes only: "no contact"
+there rests on the other three shots); other packages' junctions inside the region (seen in surveys and scans
+only); the long tracks at high zoom end to end (tested by text).
+
+Round 3: no findings that change a connection.
+
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
 - `ports.d/tl6.txt`, `rst_ck M 6099-6111,6350 ?`: driven from the south (`rst_ck`, `eof` run 2): `in`.
@@ -447,3 +635,13 @@ Round 2: no findings.
 ## Corrections (coordinator, from the handoffs of `busl` run 15, 2026-11-21)
 
 - `tl6_p6101`, `tl6_p6143`, `tl6_p6187` ("a poly south across y 6350 ... neither end is followed"), and `tc2_m6404` where it is named: the south ends are followed (`busl`, pieces `cd`, `cc`, `cb`, `ca`): each to a poly row at the foot of the left bus field (y 14393, 14437, 14870, 14827) toward the bottom-centre logic's bus, no tap on the way. Their top ends (x 6400-6750, y 2500-2630) are a task in the master list's `tcw` (continue) row: believed four outputs of R8.
+
+## Corrections (coordinator, from the handoffs of `tc1` run 12, 2026-11-27)
+
+- `tl6_p6101`, `tl6_p6143`, `tl6_p6187` (and `tc2_m6404`) are R8's bits 6, 7, 4 (and 5) (`tc1` run 12 joins their
+  north ends across x 6400-6750 to `cdp1`'s bit cells; firm): "believed outputs of R8" can go. They end in the two
+  two-bit decodes of the bottom-centre logic (`bc1`: bits 5,4; `bc2`: bits 7,6).
+
+## Corrections (coordinator, from the handoffs of `bd1` run 5, 2026-11-28)
+
+- The correction of 2026-11-19 above ("the signal on track A / line X / the first through line ... **is the reset**"; `rst_ck`, `rst_rc` and `rst_lat` "high while the RES and LPSTB pins are both low, and only then"; "a strobe once per scan line" withdrawn) is itself corrected (`bd1` run 5, piece `eol`; `notes/blocks/bd1.md`, "Run 5"): of the three only the first through line is `rst_a`, the reset. Line X is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (marked: a load's tie), `h_eq_r0_q` being R0's match latched while `ck_out` is high, and track A is `rst_ck` = NOT `rst_a_n`. So `rst_ck`, `rst_rc` and `rst_lat` are `rst_a` OR NOT `h_eq_r0_q`: high during reset and at every character but the one in which the latched R0 match is high, once per scan line, when they are low (taking `h_eq_r0` as high on a match; the comparator was not re-read). The strobe once per scan line is reinstated, inverted, with the reset folded in; a latch "open only during reset" on these lines is open all line long except in that character. What was concluded from the old reading is Re-read item R59.

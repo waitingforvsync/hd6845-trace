@@ -664,3 +664,19 @@ along the top of the central datapath) is the gap.
   x10866 w=24`, the east pad's box kept under its contact `C 10900,18470`. So S does not reach the clock
   block; route item 6 (from (10810,18470) west) stands, read at 1x (R4). Evidence: `notes/blocks/eof.md`,
   "Run 71", review round 85.
+
+## Corrections (coordinator, from the handoffs of `bd1` run 3, `bd2` run 3 and `bd3` (R2), 2026-11-27)
+
+- `cs_d`'s taps "seen at y 17170, 16815": they are (16384,16821) (band 1 of `bd2`'s NOR `dbus_le`) and (16384,17169)
+  (band B of `bd2`'s read gate `rd_data_e`); `e_b`'s trunk has a tap at (16166,17037) (`bd2`'s E inverter). All three
+  drawn by `bd2` run 3.
+- `rst_a`'s load at (13627,16626) (the ring on a pad with a poly east along y 16622, which this package and `eof`
+  saw undrawn) is drawn by `bd1` run 3: pad, contact (13628,16626), poly row east to x 13760.
+- Line X, `trace/trunks.txt` line 159: drawn along y 16992; its centre is y 16998 (`bd3`'s reviewer, R2). Geometry
+  only; a metal test run along the drawn line reads the metal's north edge and reports false breaks.
+
+## Corrections (coordinator, from the handoffs of `bd1` runs 4-5, 2026-11-28)
+
+- The correction of 2026-11-19 above ("the signal on track A / line X / the first through line ... **is the reset**"; `rst_ck`, `rst_rc` and `rst_lat` "high while the RES and LPSTB pins are both low, and only then"; "a strobe once per scan line" withdrawn) is itself corrected (`bd1` run 5, piece `eol`; `notes/blocks/bd1.md`, "Run 5"): of the three only the first through line is `rst_a`, the reset. Line X is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (marked: a load's tie), `h_eq_r0_q` being R0's match latched while `ck_out` is high, and track A is `rst_ck` = NOT `rst_a_n`. So `rst_ck`, `rst_rc` and `rst_lat` are `rst_a` OR NOT `h_eq_r0_q`: high during reset and at every character but the one in which the latched R0 match is high, once per scan line, when they are low (taking `h_eq_r0` as high on a match; the comparator was not re-read). The strobe once per scan line is reinstated, inverted, with the reset folded in; a latch "open only during reset" on these lines is open all line long except in that character. What was concluded from the old reading is Re-read item R59.
+- "X (input of gate 0, so S = NOT X)", source "most likely `ck_b`": X is the output of `bd1`'s NOR `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (`bd1` runs 1 and 5).
+- `ck_out`'s rail x 13703-13727, "contacts (13715,16711), (13716,16565), (13716,16490), (13716,15930)": (13716,16490) and (13715,16711) are the enable gates of `bd1`'s latch on R0-half's match; (13716,16565) is the east end of this block's own wide poly row y 16520-16560 (`bd1` run 4: exactly those three contacts between y 16440 and y 16724; R4).

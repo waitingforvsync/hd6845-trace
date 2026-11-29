@@ -374,3 +374,7 @@ y 13060-13840 are the bus inverters of data bits 7, 6, 5, 4 (top to bottom), the
 the latches of bits 4 and 5. `dl7_q_n` and `dl6_q_n` are the latch outputs `dl7_q_n` and `dl6_q_n` (on
 their way to the inverters); `areg_rail_r`'s "poly under the rail" and the lower of "the two arms of
 the poly" (y 14431) are `dl5_q_n`.
+
+## Corrections (coordinator, from the handoffs of `bd2` runs 4-10, 2026-11-28)
+
+- The correction at this file's head (2026-11-15): "`ar_load_n = NOT(bd2_x OR (e_b AND wr_addr_sel))`" with `bd2_x` untraced: `bd2_x` is `wr_data_e_n` (`bd2` run 4), and `wr_data_e_n` = NOT(`ar_load_n` OR (`e_b` AND `wr_addr_sel_n`)) with `wr_addr_sel_n` = NOT `wr_addr_sel` (run 5): `ar_load` is `wr_addr_sel` latched while E is high, a transparent latch of the same form as the write strobe's (marked: three ties and a pass-over, AMB-067). The gate that drives `ar_load` (this file's Left item, about x 15880-16150, y 15230-15330) is traced and was re-read with a review (`bd2` run 10: `ar_load` = NOT `ar_load_n`, load 71/39, pull-down 135/22, firm). `notes/blocks/bd2.md`, runs 4, 5 and 10.

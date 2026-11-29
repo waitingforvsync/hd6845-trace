@@ -132,3 +132,25 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
 - The pad (3968,6410)'s poly, "leaves east along y 6402-6422 (seen to x 4256; not drawn)", is drawn end to
   end by `busl` (piece `yc`): `rcs_thin_e`'s line, 7,700 px east by three poly rows and two metals (the
   metal y 6459) to a buried-contact box (11703,6556) on a diffusion band at the foot of `amr`'s slices.
+
+## Corrections (coordinator, from the handoffs of `tla` runs 13-14, 2026-11-28/29)
+
+- "y 6410: contact (3757,6410) at the top of the line that becomes the 5-bit counter's L3" and the Left list's
+  "the 5-bit counter's L3 source ... not followed": followed from the west (`tla` run 13). The poly along y
+  6403-6421 runs 860 px from a pad (2697,6413), under the VCC link, a thin vertical metal and a VSS rail
+  without a break or contact, into this file's piece `P 3560,6400:3760,6420`; on that pad ends thin metal W,
+  the output of the inverter `rcs_u3288_n` at the top of the step logic's west column. So `sl_l3` = NOT
+  `rcs_u3288` (marked: W's nineteen `?M`, AMB-033), resting also on this block's reading that the metal from
+  (3757,6410) is the counter's L3 line (R44).
+- The top row's carry out `c4l3_co` leaves north by a 20 px poly neck from its H1 end blob to a pad
+  (3175,6542) and a thin metal x 3175: it is the selector's first data input in `tla` (`tla_w3376`; `tla` run
+  13). This file draws none of the chain column's metal strips (`mra`'s `mra_link` and the "separate strip
+  over r0's H1 blob and H2"): one begins on the top row's blob at y ~6584 and runs south (followed to y 6816),
+  with no contact on the blob seen. The cell copy's blob `P 3153,6569:3191,6606` is about 8 px generous at its
+  north-west corner.
+- Geometry, not edited: the slave clock's poly column `P 2686,6455 y6580 w=20` lies about 14 px east of its
+  drawing (poly x 2691-2709 at y 6480 and y 6530). The comment "supply rails (wide; continue north of y 6330
+  ...)" in `trace/ur.txt` holds for none of the three rails drawn from y 6560: the ground rail x 3021 begins
+  at the link from R1 (top edge y ~6505), the VCC rail x 3110 at the link from R2 (y ~6411), and only the
+  ground rail x 3274 runs on north (into `tl2`'s piece); at y 6565-6575 the metals measure x 3002-3046 and x
+  3266-3306 (drawn 2997-3045 and 3249-3299). `tla` run 14 draws the links (R44).
