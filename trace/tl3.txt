@@ -45,6 +45,25 @@ N M 3783,3470 tl3_w3368
 @alias tl3_w3419 tl3_w3368
 N M 3605,3450 tl3_w3233
 N P 3592,3550 tl3_w3550               # ub's node: its poly on the box is a stub here (rounded end at x ~3570)
+# The two load ties, read at this latch's own place (run 13, 2026-11-29; AMB-026, re-read items R32(c), R35).
+# The cells keep their uncertain tie items (other files place them too); the same ties are drawn here firm,
+# on top of them, joining the same two nets. No thin metal lies over these boxes in this cluster: chip 2's two
+# shots and chip 1's metal shot show them in the open. Centres are those of the firm ties of tl1 and tl2 in all
+# four shots (163/134/75, 146/128/63, 162/145/89, 91/75/61 at (3733,3388); the field cell east of the box,
+# (3753,3388), is 149/142/71, 142/129/73, 138/136/82).
+# tl1_ua's: the bar's poly (y 3359-3369) on the box's north edge, one dark band y 3370-3380, the centre
+# x 3727-3739, y 3383-3392; under it a bar y 3394-3398 (64-75 where the strip's edge line beside the box is
+# 34-53), a lower cell y 3400-3404 of the box's width, a dip y 3406, and the node's strip from y 3408: the
+# strip's north edge runs round the lower cell as a U (the build of tl2's tie of rcs_bd3330's load).
+P 3726,3358:3741,3392                 # the bar's west end down into the box
+D 3726,3381:3742,3410                 # the box's ground: centre and lower cell, on into the node's strip
+B 3722,3371:3747,3407
+# tl1_ub's: the bar (y 3466-3482), one band y 3486-3494, the centre x 3719-3733, y 3497-3507; east of it one
+# dark band x 3735-3745, as wide as a single outline (the box's east outline at tl1_ua's box is x 3741-3749),
+# then the node's strip x 3746-3757: no room for field and a second edge. South band y 3508-3517, field below.
+P 3717,3470:3733,3508                 # the bar's west part on south (the tab) into the box
+D 3718,3496:3748,3508                 # the box's ground, east into the node's strip
+B 3713,3486:3737,3512
 
 # ---- the rows from the west
 # data: row y 3324-3342, on west out of the strip (it turns north at x 3510-3525, in tl2's)
@@ -243,10 +262,20 @@ D 3691,4376:3766,4399
 D 3761,4371:3833,4396
 D 3819,4368:3879,4470
 C 3845,4395
-D 3737,4396:3757,4447                 # tail down from the strip into the tab box (h_tail.png, h_tailm.png 5x, four shots)
+# The tie (run 13, 2026-11-29: read at its own place; it was a tail x 3737-3757 with an uncertain tab and box
+# (3747-3795, 4417-4453)). It is tl1's inverter tie (trace/tl1.txt, box (2712-2748, 4291-4318), firm since its
+# run 9) 1041,130 away, alike row for row and column for column in both metal shots and chip 2's stripped shot,
+# and here in the open (tl1's tail lies under thin metal W). The tail x 3740-3751 runs from the load's strip to a
+# bottom line y 4444-4446; its east edge line (x 3754-3758: 23-61 in chip 2's metal shot on the rows y 4404-4428)
+# is absent on the rows y 4432-4440 (84-93 there, 110-133 in the stripped shot): the tongue into the box, whose
+# west outline (x 3760-3763) is only a saddle there (67-78). The plate's orange narrows to x 3764-3782 at
+# y 4416-4420 and meets the box's top band (y 4420-4430). Field east and south of the box.
+# Not seen: poly through the 10 px of dark between the plate's band and the box's centre.
+D 3738,4390:3753,4444                 # the tail down from the load's strip (bottom line y 4444-4446)
+D 3746,4430:3776,4442                 # its tongue east into the box
 P 3763,4351:3817,4423
-?P 3757,4419:3793,4451
-?B 3747,4417:3795,4453
+P 3764,4415:3784,4441                 # the plate's poly down into the box
+B 3758,4421:3788,4447
 # ---- rows of NOR 3 (y 4469-4653):  tl3_w4546 = NOR(tl3_w4373, tl3_w3803)
 # Its top arm lands on the inverter's VSS box (y 4425-4488, above).
 P 3533,4493:3590,4513                 # gate 1, from the west
@@ -281,6 +310,15 @@ N M 3784,5076 tl3_w4974
 @alias tl3_w5025 tl3_w4974
 N M 3606,5056 tl3_w4839
 N P 3593,5156 tl3_w5156
+# The two load ties at this latch's own place (run 13), as at latch A 1606 px north: the two copies read alike
+# value for value (r13_ring.py 3734 4993 and 3726 5108 against 3733 3388 and 3725 3502). Firm, on the cells'
+# uncertain items.
+P 3727,4964:3742,4998                 # tl1_ua: the bar's west end down into the box (centre x 3728-3740, y 4989-4997)
+D 3727,4987:3743,5016                 # the box's ground: centre, lower cell (y 5004-5008), on into the node's strip
+B 3723,4977:3748,5013
+P 3718,5076:3734,5114                 # tl1_ub: the tab (centre x 3720-3734, y 5103-5112)
+D 3719,5102:3749,5114                 # the box's ground, east into the node's strip (band x 3736-3744, strip from x 3746)
+B 3714,5092:3738,5118
 # ---- the rows from the west
 # data: the poly of the pad (3540,4912) (NOR 4's output, tl3_w4720) goes east along y 4930-4948
 P 3550,4930:3586,4948
