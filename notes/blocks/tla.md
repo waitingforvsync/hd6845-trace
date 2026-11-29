@@ -1141,6 +1141,33 @@ changed, as ten claims.
 
 Round 16: one finding that adds a buried contact (fixed), one geometry only (fixed); a fix check follows.
 
+### Round 17 (fix check of round 16's two fixes), 2026-11-29
+
+One fresh agent (general-purpose, Claude Fable 5.2), started for this round only, on commit b9d77c86; images in
+`cache/scratch/tla/review-17/` (7). It covered what `git diff 16ed5630 -- trace/tla.txt` changed: the box and tab on
+node N with the node's east edge, and the VSS link's north edge.
+
+- Told: the two findings of round 16 and the fixes' claims (a box joining a tab to node N; the tab closed north, east
+  and south; not a metal contact of `rcs_cond_lat`; node N's east edge at x ~3066 and no diffusion under the tab
+  outside the box; the link's edge at y ~6499, clear of the VCC metal and without a contact to the row under it).
+- Checked, and found right. The box: the build of the reference (3046,3411) in all four shots (outline, plain centre
+  x 3052-3058, orange tab x ~3072-3080: chip 2 121-136/94-111, chip 1 97-103/65-73). Closed on three sides: on the
+  column x 3078 plain ground at y 4174-4182 and y 4218-4224 in both metal shots and field in the chip-2 stripped
+  shot; east a closure x 3082-3086 and plain ground x 3088-3094 over the whole of y 4176-4226; no pad or ring on the
+  metal x 3097-3119; nothing leaves north or west under `rcs_cond_lat`. Not a metal contact: the metal's east edge is
+  x ~3059 above the box and at it (no pad), the clean shot's centre 182-203/177-185/130-143 against 149-164/168-183/
+  97-105 at `C 3040,4028`, no pits in the chip-2 stripped shot, the bright centre 8 px wide against a round 18 px
+  one. The east edge: at y 4222 a second dark line x 3064-3071 beside the metal's own edge line; field north and
+  south of the tab. The link: at x 2670, where no poly lies under it, the edge line is y 6494-6500 and the metal
+  bright from y 6503 in both chips, and the line runs straight to the corner at x 3046; the VCC link's south edge
+  line is y 6461-6467 with plain ground y 6470-6482 throughout; no ring, pad or hole over x 2745-3046 (a dim stretch
+  at x 2948-2966 is a blemish of chip 2, absent in chip 1).
+- `tools/t.sh tla sameconn.py 16ed5630` and `.venv/bin/python tools/sameconn.py 16ed5630`, run by the reviewer: both
+  `connections identical`.
+- Findings: none.
+
+Round 17: no findings.
+
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
 Each is in the named block's notes in full; the trace fixes are on main.
@@ -3271,7 +3298,7 @@ shot, the rails' feet west and east); overlays `r2f_o1.png` (1.65x, both metal s
 **Result. No connection changed** (`tools/t.sh tla sameconn.py 5676809f` and `.venv/bin/python tools/sameconn.py
 5676809f`: both `connections identical`). Twenty-five items changed in their outline (the twenty-one of thin metal E,
 one poly, three diffusions, one of them new), seven metal items added (all supply), and, from review round 16, a
-buried-contact box and its poly tab on node N that no file had (they join the node to nothing). Full extraction 2,543 nets, 4,931
+buried-contact box and its poly tab on node N that no file had (they join the node to nothing). Review: round 16 (full), then round 17 (fix check): no findings. Full extraction 2,543 nets, 4,931
 transistors, 0 errors, 0 warnings, as before; 1,257 uncertain items, 119 nets joined only through uncertain items,
 1,004 of 1,464 equations firm: all as before. The master list's note from `busl` run 17 (the diagonal of `rcs_e4`
 south of its pad (6730,8580) "16 px west of its metal") is already answered in this file: the line is
