@@ -406,15 +406,27 @@ C 4625,5068
 M 4625,5058 y5250 w=14
 N P 4655,5068 tl4_w5068
 # load: plate x 4832-4873 over the strip y 5050-5086 from the node to the VCC box under RB
-# (contact (4925,5068)). The node's tail runs south west of the plate (x 4799-4820) and east
-# under the plate's foot, where a heavy box sits: the tie, uncertain as in the other loads (AMB-026)
+# (contact (4925,5068)). The node's tail runs south west of the plate (x 4798-4813), with a pocket of field
+# (4818-4826, 5094-5106) between it and the plate, and turns east on the rows of a heavy box in the plate's
+# lower left corner: the tie
 D 4776,5050:4910,5086
 P 4832,5032:4873,5132
 D 4905,5040:4958,5092
 C 4925,5068 s=22x30
-?D 4799,5084:4820,5140
-?D 4815,5122:4856,5140
-?B 4829,5106:4858,5134
+# The load's tie (run 16, 2026-11-29: read at its own place, firm; it was a tail x 4799-4820, a strip under the box
+# to x 4856 and a box (4829-4858, 5106-5134), all uncertain). tl3's tie tn1 (B 3926,4456:3955,4491, firm) mirrored
+# in x (x_t = 8783 - x, y_t = y - 650), feature for feature to 2 px. The plate's lower band orange y 5092-5104, one
+# band y 5106-5114, a plain centre x 4832-4846, y 5118-5127, the plate's east arm x 4856-4870 beside the box; the
+# tail's east edge line x 4814 beside the pocket (56-59 / 53-58 / 59-62: red in chip 2's metal shot / chip 1's /
+# chip 2's stripped shot); on the box's rows the tail is plain to x 4818 without a line (a tongue y 5114-5136, its
+# top and bottom edges in line with the box's top band and bottom line), then two weak lines x 4822 (74 / 61 / 91)
+# and x 4830 (77 / 61 / 81) with a rise between, then the centre: the west side of the inverters' ties (run 13),
+# number for number, and lighter than the same side of tl3's tn2 in the open. At tn1 a thin metal lies over that
+# side and chip 1's clean shot, protected, is tan from the centre to the tail (one line at 0.6 of the centre, a
+# floor, a shallow dip). Not seen: poly through the band y 5106-5114; the diffusion itself across the two weak lines.
+D 4798,5084:4813,5138                 # the tail
+D 4808,5115:4842,5137                 # its tongue east into the box
+B 4822,5106:4854,5137
 
 # ====================================================================
 # The two inverters below the NOR, y 5175-5450.
@@ -482,9 +494,24 @@ D 4853,5303:4910,5375
 D 4905,5303:4958,5377
 C 4927,5340 s=22x44
 P 4873,5292:4908,5385
-P 4835,5380:4908,5402                 # the plate's foot, west to a heavy box on the node's strip:
-?P 4812,5362:4840,5400                # the tie, uncertain as in the other loads (AMB-026)
-?B 4808,5357:4842,5394
+P 4835,5380:4908,5402                 # the plate's foot, west to a heavy box on the node's strip
+# The load's tie (run 16, 2026-11-29: read at its own place, firm; it was a tab (4812-4840, 5362-5400) and a box
+# (4808-4842, 5357-5394), both uncertain). tla's tie of rcs_u3288_n's load (B 2685,3052:2710,3076, firm) mirrored in
+# y (x_t = x - 2125, y_t = 8440 - y), feature for feature to 2-4 px. The box hangs on the strip's south side: the
+# strip is plain y 5350-5366 on both flanks (its lower edge y 5372 west of the box, y 5374-5376 east of the pocket
+# of field (4838-4846, 5370-5376)) and 8 px wide above the box (y 5352-5358); one band y 5360-5366 (41 / 34 / 58:
+# red in chip 2's metal shot / chip 1's / chip 2's stripped shot), a plain centre x 4812-4826, y 5368-5381, a south
+# band y 5384-5388, and the foot's lower rows (y 5396-5400, poly colour) on west to x 4812 below it. One band of one
+# line's width between the strip's last plain row and the centre's first (10-12 px apart): the band where the leg
+# meets the box on the pair's upper leg (B 4815,4705:4850,4742), number for number. At tla's copy thin metal W lies
+# over the box and chip 1's clean shot, protected, is tan from the centre through one saddle (135-139, where the
+# box's lines read 57-90) to the strip. Not seen: poly through the south band; the diffusion itself through the
+# north band (under W the junction is a saddle of 4 px, here in the open a band of 10 px: not explained, as at the
+# three-input NOR's tie).
+P 4812,5383:4840,5401                 # the foot on west (its lower rows are seen to x 4812)
+P 4812,5366:4830,5388                 # and north into the box
+D 4812,5358:4828,5381                 # the strip south into the box
+B 4806,5359:4834,5389
 
 # ====================================================================
 # The second latch, y 3225-3765: a transparent latch with its data inverter, the same circuit as

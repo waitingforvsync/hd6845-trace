@@ -7,6 +7,20 @@ RA (x 4728-4775), loads between RA and a second rail RB (x 4905-4950).
 
 ## Status
 
+2026-11-29 15:29 +0000, sixteenth run (Tom Seddon's session, Claude Fable 5.2): **the load ties of the NOR at
+y 4990-5170 and of the strong inverter are read at their own places and drawn firm** (pieces `nb`, `si`). Each has
+a copy in another package that lies under a thin metal and is firm there, found with `tools/findcell.py` on the
+load's rectangle: `nb` is `tl3`'s tie `tn1` mirrored in x, `si` is `tla`'s tie of `rcs_u3288_n`'s load mirrored in
+y. At `nb` the node's tail is seen widening east onto the box on the box's rows only (a tongue of 8 px, new: the
+earlier drawing had the tail 7 px too wide all the way down), with a pocket of field between the tail and the plate
+above it; at `si` the box hangs on the south side of the node's strip, with one band of a single line's width
+between the strip and the box's centre. No transistor and no connection changes (`tools/sameconn.py c4484e6e`:
+connections identical, the package alone and every trace file); five uncertain items are replaced by firm ones
+(1,214 -> 1,209 in the whole trace). **`c4l_l3` = NOT `tl4_w4243` is FIRM** (`tools/unsure.py --equations`: 1,034 of
+1,464 firm, was 1,033). `tl4_w5068` = NOR(`tl4_w4545`, `tl4_w4850`) no longer depends on its load's tie, only on
+`?P 4620,4908:4642,4924` (gate 1's poly, which is gate 5's of the pair, under a pad's outline). What is seen and
+what is not is under Logic, "The NOR's tie and the strong inverter's tie".
+
 2026-11-29 14:46 +0000, fifteenth run (Tom Seddon's session, Claude Fable 5.2): **the three-input NOR's load tie
 and the pair's lower load's tie are read at their own places and drawn firm** (pieces `na`, `pa`). They are two
 builds, not one as the earlier notes had it. `pa` is the latch's tie `la` (run 14) upside down: the node's top edge
@@ -477,7 +491,9 @@ VSS box (to y 5010), gate (y 5015-5033), tan (y 5040-5095), gate (y 5103-5120), 
   `p_acid.png`) under a plate (4832-4873, 5032-5132) to a VCC box under RB (4905-4958,
   5040-5092, ring (4925,5068)). West of the plate a tail of the node runs south (x 4799-4820,
   to y 5140) and east under the plate's lower left corner, where a heavy box (4829-4858,
-  5106-5134, ringed in the clean shot) sits: the tie, drawn `?` (AMB-026).
+  5106-5134, ringed in the clean shot) sits: the tie, drawn `?` (AMB-026). **Read at its own place in run 16 and
+  drawn firm** (below, "The NOR's tie and the strong inverter's tie"): the tail is x 4798-4813 and turns east only on
+  the box's rows.
 - Both rows end just east of RA (x 4791): row 2's end is 8 px from the tail (`p_acid.png`,
   `p_acid1b.png`: a rounded end, then the tail's own outline).
 
@@ -518,7 +534,8 @@ here. The rows are read here (`u_metal.png`, `r_*.png`):
   the other units. The strip between x 4853 and the plate is 17 px between two outlines and
   cannot be classed by colour (`px.py row 5320 4830 4912 2 acid1b,acid`).
 - The plate's foot (y 5380-5402) runs west to a heavy box (4808-4842, 5357-5394) on the node's
-  strip: the tie, drawn `?` (AMB-026).
+  strip: the tie, drawn `?` (AMB-026). **Read at its own place in run 16 and drawn firm** (below, "The NOR's tie and
+  the strong inverter's tie").
 
 ### The second latch at y 3225-3765 (traced 2026-11-18, sixth run)
 
@@ -1126,6 +1143,151 @@ of its own and the equation keeps its shape); `tl4_w4686` = NOT(`ck_out` AND `tl
 DEPENDS on the upper load's `?P 4850,4690:4900,4702`; `tl4_w5068` = NOR(`tl4_w4545`, `tl4_w4850`) on its own NOR's
 tie (Not done).
 
+### The NOR's tie and the strong inverter's tie, read at their own places (traced 2026-11-29, run 16; firm)
+
+The pieces `nb` (the tie of the load of the NOR at y 4990-5170; output `tl4_w5068`) and `si` (the tie of the strong
+inverter's load; output `c4l_l3`). Views: `r16_nb.png` (6x, four shots), `r16_si9.png` (9x, four shots),
+`r16_si_tla9.png` (9x, four shots: `tla`'s copy of `si`), overlays `r16_ov_nb.png` (6x) and `r16_ov_si.png` (8x),
+both chip-2 shots. Read from numbers, as runs 13-15: `cache/scratch/tla/mat.py LAYER r X0 X1 2 Y0 Y1 2` (one
+channel, 3x3 means as `tools/px.py`) and `tools/px.py`. Three numbers a / b / c are red in chip 2's metal shot /
+chip 1's metal shot / chip 2's stripped shot. Nothing lies over either box (open ground between RA and RB), and
+chip 1's clean shot is inverted inside both (trap 28; `r16_nb.png`, `r16_si9.png`, lower right panels) and is not
+used there.
+
+**Each has a copy under a thin metal in another package, firm there.** `tools/findcell.py` on each load's rectangle
+(`4790 5040 4960 5150` and `4790 5290 4960 5410`, region 2100-6400 x 2500-6350, four orientations, metal shot and
+clean shot; the hits are kept in `cache/scratch/tl4/r16_findcell.txt`):
+
+- `nb`: 0.60 / 0.63 (metal / clean) at `-972,-650 mx=4875`, which is `tl3`'s tie `tn1` (`B 3926,4456:3955,4491`, firm
+  since its run 17), mirrored in x; and 0.55 / 0.74 at `-967,-1570 rot=180`, `tl3`'s `tn2` (`B 3926,3475:3955,3512`,
+  firm, in the open). Map to `tn1`: x_t = 8783 - x, y_t = y - 650.
+- `si`: 0.68 / 0.67 at `-2125,-2254 mx=4875 rot=180`, which is `tla`'s tie of `rcs_u3288_n`'s load
+  (`B 2685,3052:2710,3076`, firm since its run 8), mirrored in y. Map: x_t = x - 2125, y_t = 8440 - y (the tie's
+  features; the load as a whole fits best 6 px off that). A third copy at 0.51 / 0.61, turned by 180 degrees, lies
+  in `tl5`'s strip at about (5050,3072) and was not looked at.
+
+**`nb`** (`mat.py metal|metal1|acid r 4790 4878 2 5078 5148 2`; `px.py row 5100 4792 4840 2 metal,metal1,acid`,
+`row 5122 4792 4870 2`, `row 5130 4806 4840 2`, `col 4816 5104 5146 2`; `px.py pt 4820,5100 4836,5122 4806,5110`):
+
+- **The tail** leaves the node's strip at x 4800-4810, where the strip's lower edge line (y 5086-5090, from x 4814
+  east) is absent (165-177), and runs south to its bottom edge line at y 5138-5140: plain x 4800-4810
+  (159-161/118-130/75-82: diffusion), west edge line x 4794-4796, east edge line x 4814 (56-59 / 53-58 / 59-62 on
+  the rows y 5094-5104). It was drawn x 4799-4820; it is x 4798-4813 above the box's rows.
+- **A pocket of field** (4818-4826, 5094-5106) lies between the tail and the plate: 129/138/67 and 115/133/67 in
+  chip 2's metal shot at x 4822-4824, 131/138/69 in chip 1's, 136/137/66 and 133/151/78 in the stripped shot (green at
+  least red; the tail beside it has red over green by 29-43 on its centre). The plate's west edge is the line
+  x 4828-4830 (87-89), and the plate is orange from x 4834 (176/105/58). Red minus green falls from west to east
+  across every light feature here (the tail on the row y 5100: 54, 43, 29, 11, -5), so a feature is classed on its
+  centre.
+- **The plate's lower band** is orange at y 5092-5104 (145-186), **one band** y 5106-5114 lies below it (down
+  x 4836: 85, 59, 55, 45, 46, 79; minimum 45 / 40 / 59), then **the centre** x 4832-4846, y 5118-5127 (157/120/75;
+  chip 1 142/119/56; stripped shot 152/109/76: plain, poly on bare silicon, trap 24). East of the centre a line
+  x 4848-4852 (42 / 42 / 69), a reddish sliver x 4854-4856 (73-82 / 59-88 / 88-101), and the plate's east arm
+  x 4858-4868 (149-165, orange) down to the plate's bottom line y 5130-5134. South of the centre the dark runs from
+  y 5130 to y 5141 (51, 50, 44, 36, 45 / 34-42 / 54, 62, 62, 48, 44), with field from y 5144.
+- **On the box's rows the tail is wider: a tongue toward the box.** Row y 5122: plain from x 4802 to x 4816 (170,
+  174, 169, 167, 169, 167, 162, 149) and 127 at x 4818, with no dip where the tail's east edge line runs above.
+  Down x 4816: the pocket's bottom edge at y 5108-5110 (47 / 37 / 58), plain y 5118-5132 (134-153), the bottom
+  edge at y 5138-5140 (46 / 37 / 50). So the diffusion is 8 px wider on the rows y 5114-5136, which are the box's
+  rows: its top edge runs on east as the box's top band, and the tail's bottom edge line runs on east under the
+  box to x 4850 without a step.
+- **Between the tongue and the centre, two weak lines 8 px apart**: x 4822 (74 / 61 / 91), a rise at x 4826
+  (74 / 76 / 116), x 4830 (77 / 61 / 81), the centre from x 4834. The outer one reads 72-81 / 58-76 / 87-95 down
+  the box's rows (y 5120-5132), where the tail's own east edge line beside the pocket reads 56-59 / 53-58 / 59-62
+  and the box's east line 40-51 / 32-44 / 50-69. By run 14's lesson a weak line shows nothing by itself.
+- **What shows the entry.**
+  (a) **The tongue**: the node's diffusion itself comes to the ring's outer line on exactly the box's rows, and
+  no line as heavy as an edge lies between the tail and the centre on any of them (row y 5130, below the centre:
+  81 / 76-90 / 95-111 at x 4822-4824, a rise at x 4826, the box's corner from x 4830).
+  (b) **The inverters' ties** (run 13, firm), the same side of the same kind of box: at `ta` the zone between tail
+  and centre reads 79 / 78 / 100 and 76 / 62 / 76 with a rise of 82 / 89 / 118 between. `nb`'s is these, number for
+  number.
+  (c) **`tl3`'s `tn2`**, the same build in the open (`TRACE=tl3 px.py row 3499 3930 3974 2`): between its centre
+  (to x 3948) and its tail (from x 3964) one dark band, 44-63 / 28-61 / 56-96 at x 3952-3960. `nb`'s side is
+  lighter than that one, which `tl3` draws firm.
+  (d) **`tl3`'s `tn1`, the same build under a thin metal** (x 3948-3962, over the ring's side toward the tail and
+  the centre's edge; `mat.py acid1b r|rg 3930 3990 2 4440 4496 2`). Chip 1's clean shot is protected there. On the
+  row y 4470: the centre 163-195 (x 3938-3946), one line x 3950-3952 (140, 117: 0.6 of the centre), a floor
+  x 3954-3958 (138, 174, 182), a shallow dip x 3960-3962 (156, 143), the tail x 3964-3970 (162-195); red over green
+  by 17-43 all the way (tan: no pink of field, no green). The box's real lines read 45-67 there (the band between
+  bar and centre, y 4458-4462). Feature for feature the copy lies where `nb` does, to 2 px: the centre 3937-3951 x
+  4468-4477 (from `nb`'s 4832-4846 x 5118-5127; `tl3` has 3937-3949 x 4467-4477), the field cell 3957-3965 x
+  4444-4456 (`tl3`: 3957-3965 x 4442-4457), the band y 4456-4464 (4456-4466), the tail 3971-3985 (3970-3984) and
+  wider on the box's rows from x 3963 (`tl3`: from x 3964), the two weak lines and the rise at x 3953, 3961 and
+  3957 (`tl3`'s line 3950-3954, dip 3961-3963, floor 3955-3960).
+- **Nothing else is in reach of the box**: field south (from y 5144; (4870,5146): 163/137/84) and in the pocket.
+- Drawn: `D 4798,5084:4813,5138` (the tail), `D 4808,5115:4842,5137` (the tongue, on east under the centre),
+  `B 4822,5106:4854,5137` (the frame: outer west line to east line, top band to the bottom edge). The plate
+  `P 4832,5032:4873,5132` stays as one rectangle over the box (its lower band, the centre and its east arm are one
+  poly; the box's east line and sliver inside it are not drawn apart).
+
+**`si`** (`mat.py metal|metal1|acid r 4796 4880 2 5340 5410 2`; `px.py col 4800 5340 5402 2 metal,metal1,acid`, the
+same down x 4856 and x 4818; `px.py row 5374 4800 4856 2`; `px.py pt 4818,5355 4800,5358 4856,5362 4818,5374
+4823,5376 4842,5373 4800,5388 4860,5392 4820,5398`):
+
+- **The node's strip** has its top edge line at y 5348-5350 (41-58 from x 4810 to x 4848). West of the box (down
+  x 4800) it is plain from y 5350 to y 5364 (166-171/135-137/78-83: diffusion), its lower edge bottoms at y 5372
+  (37 / 50 / 50), and field follows from y 5378 (156/152/84; stripped shot 148/165/95). East (down x 4856) it is plain
+  y 5352-5366 (164-170/128-135/80-90), its lower edge bottoms at y 5376 (44 / 61 / 49) and merges there with the
+  foot's top edge (y 5380-5382); the foot is orange y 5388-5398 (160-163/112-119/54-61), bottom edge y 5402.
+- **The box hangs on the strip's south side** (x 4806-4834, y 5360-5388). Down x 4818: the strip's top edge
+  (42-45), 8 px of strip (y 5352-5358; 121-130 / 107-120 / 124-133 at y 5354-5356), **one band** y 5360-5366 (64, 42, 41, 54 /
+  36, 34, 46, 83 / 69, 71, 60, 58), **the centre** y 5368-5381 (159-168 / 141-146 / 155-163; x 4812-4826, its west
+  part 162/128/78, its east part 140/142/76: plain), a south band y 5384-5388 (86, 57, 55 / 54, 60, 67 / 114, 97, 97),
+  a dim sliver y 5390-5392 (76-80), a faint line y 5394 (67 / - / 73), a band y 5396-5400 with poly's colour
+  (118/91/52 at (4820,5398)), and the outline y 5402-5406. West line x 4806-4810 (35-51 on the row y 5374) with
+  field beyond below the strip ((4800,5388): 148/147/79); east line x 4830-4834 (44-59).
+- **East of the box a pocket of field** (4838-4846, 5370-5376; 136-144 on the row y 5374) between the strip's lower
+  edge, which lies at y 5366-5368 right beside the box (down x 4840: 58, 49) and descends to y 5374-5376 by x 4850,
+  and the foot's top edge (y 5380-5382). It is too small to class by colour (130/118/71; stripped shot 124/106/72).
+- **The foot** is orange at y 5386-5398 from x 4838 east. West of x 4836 only its lower rows, y 5396-5400, stay
+  light, on to x 4812 (84-133 on the row y 5398), under the box's south band; the poly's west end is the outline x 4806-4810.
+- **What shows the entry.**
+  (a) **One band of a single line's width between the strip and the centre.** The strip's last plain row above
+  the box is y 5356-5358 and the centre's first y 5368-5370, 10-12 px apart, and what lies between is one band
+  with one minimum (41 / 34 / 58), under 100 over about 10 px, in each of the three shots. A lower edge of the
+  strip, a gap of field and an outline of the box's own do not fit there: the strip's own lower edge beside the
+  box is one line of 8 px (down x 4800: 101, 58, 37, 63, 114) with field after it.
+  (b) **On the west the band lies inside the strip's rows**: the strip's lower edge is at y 5372 west of the box,
+  6-12 px south of the band, and the centre's rows y 5368-5372 are rows of the strip there. On the east this is
+  not so: right beside the box the strip's lower edge is in line with the band (y 5366-5368), so the flank test
+  of run 14 holds on one side only.
+  (c) **A box that certainly lies on its diffusion** has such a band where the two meet: the box on the pair's
+  upper leg (`B 4815,4705:4850,4742`; run 15's control), one band of 8-10 px on each side where the leg meets it,
+  minimum 42-45 / 35-49 / 45-63.
+  (d) **`tla`'s copy under thin metal W** (`mat.py acid1b r|rg 2672 2730 2 3040 3104 2`, `mat.py acid r` the same;
+  `r16_si_tla9.png`). Chip 1's clean shot is protected there. Down x 2696: the band's poly 208-220 (y 3044-3048),
+  the box's top band 81-109 (y 3052-3058), the centre 175-201 (y 3062-3070), one saddle 135-139 (y 3074-3076), the
+  strip 171-201 (y 3078-3084); red over green by 14-41 from the centre to the strip (tan), where the box's side
+  lines read 57-75 (x 2686, x 2708-2710) and the strip's edge on the flanks 19-65 (x 2672-2680, y 3070-3074). In
+  chip 2's stripped shot there: the centre 143-189, one line at y 3076 (126, 99, 131), the strip 169-196. Feature
+  for feature the copy lies where `si` does, to 2-4 px (y_t = 8440 - y): a line at y 3090 in the stripped shot (95; from `si`'s strip's
+  top edge, 5348-5350), the strip y 3078-3088 (5352-5358), the saddle y 3074-3076 (the band 5360-5366), the centre
+  y 3062-3072 (5368-5381), the top band y 3052-3058 (the south band 5384-5388), side lines x 2686 and x 2708-2710
+  (4806-4810 and 4830-4834).
+- **A difference between that copy and this one, recorded and not explained** (as at `na`, run 15): under W the
+  junction between centre and strip is a saddle of about 4 px (135-139 in the clean shot, 99 in the stripped
+  shot), and here, in the open, a dark band of 10 px (41 / 34 / 58) over the same rows. The entry rests on (a),
+  which holds for either.
+- **Nothing else is in reach of the box**: field west below the strip and in the pocket east; the foot south.
+- Drawn: `P 4812,5383:4840,5401` (the foot on west under the box's south band), `P 4812,5366:4830,5388` (and north
+  onto the centre), `D 4812,5358:4828,5381` (the strip south into the box), `B 4806,5359:4834,5389`. The strip's
+  rectangle `D 4800,5348:4860,5375` stays (it is drawn over the pocket and to y 5375 above the box, where the
+  strip is narrower: geometry of the fifth run, no item lies in the difference).
+
+**Not seen at either tie**: poly through the band between the plate's poly and the centre (`nb`: the band
+y 5106-5114; `si`: the south band y 5384-5388, with the foot's poly seen only in its lower rows beside it): the
+standing of every buried contact in these photos. At `nb` also: the diffusion itself across the two weak lines
+(it rests on the tongue, the inverters' ties, and `tl3`'s two copies). At `si` also: the diffusion itself through
+the north band (it rests on (a), (c) and `tla`'s copy). **Believed** from that: each box is the buried contact of
+its plate onto its node. If a tie were not there the plate would hang, and nothing else is in reach of either
+box.
+
+**The equations after it** (`tools/unsure.py --equations`): `c4l_l3` = NOT `tl4_w4243` is FIRM (was DEPENDS with no
+reading without the uncertain items). `tl4_w5068` = NOR(`tl4_w4545`, `tl4_w4850`) still DEPENDS, now only on
+`?P 4620,4908:4642,4924` (without it gate 1's poly is a net of its own and the equation keeps its shape:
+NOR(that poly, `tl4_w4850`)); that item is the join of the pair's gate 5 under a pad's outline (Not done).
+
 ## Ports
 
 The wires drawn to the strip's edges (the same list is `ports.d/tl4.txt`; `tools/ports.py
@@ -1324,6 +1486,20 @@ The tracks, as far as each is drawn:
    the open, it is one dark band over the same rows in all three shots. Poly through each box's east line is not
    seen. Chip 1's clean shot is inverted inside both boxes in the open (trap 28) and was not used. Drawn firm, as
    `tla`'s tie is.
+17. **Run 16: what the NOR's tie and the strong inverter's tie rest on.** `nb` (4822-4854, 5106-5137): the node's
+   tail seen 8 px wider on the box's rows only (a tongue to the ring's outer line, its edges in line with the
+   box's top band and bottom line, no edge line between tail and centre on those rows); the zone between tongue
+   and centre reading like the same side of the inverters' ties (run 13) and lighter than that of `tl3`'s `tn2`
+   in the open; and `tl3`'s `tn1`, the same build mirrored in x under a thin metal, where chip 1's protected clean
+   shot is tan from the centre to the tail (one line at 0.6 of the centre). No shot of this copy shows the
+   diffusion itself across the two weak lines. `si` (4806-4834, 5359-5389): one band of a single line's width
+   (10 px, 41 / 34 / 58) between the strip's last plain row and the centre's first, 10-12 px apart; the box on the
+   pair's upper leg as a control; and `tla`'s copy mirrored in y under thin metal W, tan from the centre through
+   one saddle (135-139, against 57-90 for the box's lines) to the strip. The flank test holds on the west side
+   only (east of the box the strip's lower edge is in line with the band). **Not explained**, as at `na`: under W
+   the junction is a saddle of 4 px, here in the open a band of 10 px. Poly through `nb`'s band y 5106-5114 and
+   through `si`'s south band is not seen. Chip 1's clean shot is inverted inside both boxes in the open (trap 28)
+   and was not used. Drawn firm, as `tl3`'s and `tla`'s ties are.
 
 ## Review
 
@@ -1898,26 +2074,29 @@ Round 16: no findings that change a connection.
 
 ## Not done
 
-- **After run 15: the strip's uncertain items** (`grep -n '^?' trace/tl4.txt`), each to be read at its own place
-  (Logic, "The two inverters' load ties", "The latch's two load ties" and "The three-input NOR's tie and the pair's
-  lower tie": the methods, the controls and the numbers to compare with). **Start from run 14's lesson**: in the
-  open a box has a ring (a line as heavy as an outline, a sliver of 4-6 px, a second line) on the side a diffusion
-  enters through and on the sides that face field alike, so neither a heavy side nor a light one decides; find the
-  diffusion's own edge on the flanks of the box and see whether the ring lies inside it (`la`, `lb`, `pa`). Where
-  the diffusion is a tail as narrow as the box there are no flanks: read what lies between the tail's last plain
-  row and the centre's first against a tail's free end and against the box on the pair's upper leg, and look for
-  the same build under a thin metal, where chip 1's clean shot is protected (`na`). None of these is read yet:
+- **After run 16: the strip's uncertain items** (`grep -n '^?' trace/tl4.txt`), each to be read at its own place
+  (Logic, "The two inverters' load ties", "The latch's two load ties", "The three-input NOR's tie and the pair's
+  lower tie" and "The NOR's tie and the strong inverter's tie": the methods, the controls and the numbers to
+  compare with). **Start from run 14's lesson**: in the open a box has a ring (a line as heavy as an outline, a
+  sliver of 4-6 px, a second line) on the side a diffusion enters through and on the sides that face field alike,
+  so neither a heavy side nor a light one decides; find the diffusion's own edge on the flanks of the box and see
+  whether the ring lies inside it (`la`, `lb`, `pa`). Where there are no flanks, read what lies between the
+  diffusion's last plain row and the centre's first against a free end and against the box on the pair's upper
+  leg (`na`, `si`). **And look for the same build under a thin metal first** (run 16): `tools/findcell.py` with the
+  load's rectangle, four orientations, over 2100-6400 x 2500-6350, in the metal shot and the clean shot, keeping
+  the best hits (`| head`, not `| tail`: the list is sorted best first); a copy under a thin metal has chip 1's
+  clean shot protected over the join. None of these is read yet:
   - the pair's `?P 4850,4690:4900,4702` (the upper load's plate to the pad below it: the pad's outline lies
     between; `tl4_w4686`'s equation depends on it) and `?P 4620,4908:4642,4924` (gate 5's poly under a pad's
-    outline; `tl4_w4850`'s equation depends on it). Neither is a tie box: each is a join hidden by a pad's outline;
-  - the NOR at y 4990-5170: `?D 4799,5084:4820,5140`, `?D 4815,5122:4856,5140`, `?B 4829,5106:4858,5134`
-    (`tl4_w5068` = NOR(`tl4_w4545`, `tl4_w4850`) depends on it);
-  - the strong inverter: `?P 4812,5362:4840,5400`, `?B 4808,5357:4842,5394` (`c4l_l3` = NOT `tl4_w4243` depends on
-    it);
+    outline; `tl4_w4850`'s and `tl4_w5068`'s equations depend on it). Neither is a tie box: each is a join hidden
+    by a pad's outline;
   - the second latch: the data inverter's tie (box (4834-4866, 3334-3360)), the upper node's (4801-4826, 3388-3410),
     the lower node's (4801-4826, 3518-3547), and the lobe `?D 4662,3404:4703,3438` (Ambiguities 4, 6).
   Done: the two inverters (run 13), the latch at y 3906-4390 (run 14: its cells' own uncertain tie items stay, with
-  the firm ties on them), the three-input NOR's tie and the pair's lower load's tie (run 15).
+  the firm ties on them), the three-input NOR's tie and the pair's lower load's tie (run 15), the tie of the NOR at
+  y 4990-5170 and the strong inverter's (run 16).
+- Not looked at in run 16: the third copy of the strong inverter's load, in `tl5`'s strip at about (5050,3072)
+  (findcell 0.51 in the metal shot, 0.61 in the clean shot, turned by 180 degrees).
 - `ck_out`'s track x 7840 north of `bc3`'s pad (7840,17648) (`bc3` draws it to y 16640; the follower ends
   (7837,16386)); `eofw`'s open poly east of the corner pad (7446,8732) into `cdp3`'s gate column: more
   loads of the clock, in other packages' ground.

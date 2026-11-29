@@ -115,7 +115,7 @@ which would make it part of the clocking there and not a clear. So even the mech
 is not settled.
 
 **For `c4l` the line's source is traced** (`notes/blocks/tl3.md`, run 11): `c4l_l3` is
-`c4l_l3` = NOT `tl4_w4243` (it also goes east under the ground plane onto the top-centre bus track y 2554, `c4l_l3`: `notes/blocks/tlb.md`, firm), the inverse of the latch in the vertical control's right
+`c4l_l3` = NOT `tl4_w4243` (the equation is firm since `tl4` run 16, 2026-11-29: the strong inverter's load tie is read at its own place, `notes/blocks/tl4.md`, "The NOR's tie and the strong inverter's tie"; it also goes east under the ground plane onto the top-centre bus track y 2554, `c4l_l3`: `notes/blocks/tlb.md`, firm), the inverse of the latch in the vertical control's right
 cluster (the row "In the vertical control's right cluster" above: open while `tl4_w4068`
 is high, takes `tl4_w4025`, cleared by `rst_a`, the clear it shares with three other
 latches). So while that latch is clear the 4-bit counter's masters are loaded with 0 on
