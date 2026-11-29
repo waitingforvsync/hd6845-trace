@@ -758,7 +758,7 @@ What decides each connection:
   in both metal shots; a dim patch (R 144-190) at x 2698-2701, y 7919-7928 in chip 2 only; the clean shot
   greenish at x 2695-2701, y 7913-7940. No ring, no bright centre, no widening, and the metal is there on both
   sides (bright from y 7946). A contact here would put this line on `clk_tl`'s inverter's output.
-- **Stretch 5 over node a's poly column of copy m0, y 8040-8116: one metal** (trap 19). On the centre line
+- **Stretch 5 over a lengthwise poly of copy m0, y 8040-8116: one metal** (trap 19). (Runs 6-8 called this poly "node a's poly column"; it is the middle leg of the Z-shaped gate poly of the cell's inverter 2 (net `ral_n1_m#`; `ral`'s `P 14247,4353:14344,4374`, which `mal` places at x 2682-2703 under the line), and node a's bar lies east of the line at x 2712-2734: review round 8. Wherever these notes say "node a's column" under the line, read that leg.) On the centre line
   neither chip passes the metal test for 77 px; across the whole width one chip or the other shows yellow metal
   at every height (chip 1 171-180/152 at y 8060, chip 2 184-198/149-172 at y 8085, x 2690-2696), and the clean
   shot is salmon (234-253/147-184) on the column under it. `ral`'s cell has this poly "under the line's metal
@@ -817,8 +817,8 @@ What decides each connection:
   y 8385), with the metal bright on both sides: an edge underneath (trap 3), not a box. (b) At the pad's row
   (28 to 10 px north of it, on it, and 26 to 48 px south): the two edge lines of the poly that lies under the line
   there, which cross the whole map, and the line dim between them on that poly (chip 2 112-170; the clean shot
-  salmon under it, (R-G)/8 = 9-12 at x 2681-2696: protected, so metal was there; trap 19). (c) Node a's poly
-  column, 192 to 116 px north of each pad's row (dim, 99-159), as in m0 (run 6). **(d) A fourth kind, which the whole-width test does not list (found by review round 7)**:
+  salmon under it, (R-G)/8 = 9-12 at x 2681-2696: protected, so metal was there; trap 19). (c) The Z gate's middle leg (the poly called node a's
+  column until review round 8), 192 to 116 px north of each pad's row (dim, 99-159), as in m0 (run 6). **(d) A fourth kind, which the whole-width test does not list (found by review round 7)**:
   267 to 317 px south of each pad's row (y 8498-8549, 9105-9156, 9714-9764, 10320-10371, 10971-11021, 11578-11628,
   12380-12432, 13075-13126, 13726-13776, and 15850-15902 after m9) the line's west two thirds are dark in both
   chips for 45-50 px and only x 2699-2705 stays bright (`tools/px.py row 9130 2676 2718 3`: chip 2 168-191 at
@@ -917,14 +917,14 @@ What decides each connection:
 - **The line has no contact but the tabs.** Across its whole width it is dark in both metal shots (threshold 176)
   at 19 places north of y 18720, each 12-28 px, and `r7_side.py` finds no stretch without a bright core in either
   chip longer than 21 px and nothing attached to either side. Every one repeats with the copies. Copy m10 (pad
-  row y 16278) is placed like m0-m9 and has their four kinds (run 7: (c) node a's poly column y 16086-16166, dim;
+  row y 16278) is placed like m0-m9 and has their four kinds (run 7: (c) the lengthwise poly y 16086-16166, dim: the middle leg of inverter 2's Z gate, see below;
   (b) the pad's row; (a) the double edge line y 16422-16431, across the whole text map; (d) the west edge of the
   undrawn unit, y 16545-16595, the line bright on its east third: chip 2 179-180, chip 1 165-175 at x 2699-2705).
   Copies m11-m13 (pad rows y 17198, 17848, 18499) are flipped north-south (`mal` places them unmirrored) and have
   the same kinds on the other side of the pad: (d) 317 to 267 px north of the pad's row (y 16881-16931,
   17531-17581, 18182-18232; east third bright, chip 2 139-194, chip 1 149-173), (a) 160 to 141 px north (19-21 px:
   the two edge lines of a narrow row, across the whole map), (b) at the pad's row, two bars 46 to 73 px south,
-  (c) node a's column 114 to 192 px south (chip 2 dim on the column's side, x 2693-2696, 123-163; chip 1 dim on the
+  (c) the lengthwise poly 114 to 192 px south, which is the middle leg of the Z-shaped gate poly of the cell's inverter 2 (net `ral_n1_m#`; `ral`'s `P 14247,4353:14344,4374`, which `mal` places at x 2682-2703 under the line) and not node a's column, as this run first wrote (review round 8) (chip 2 dim on the column's side, x 2693-2696, 123-163; chip 1 dim on the
   other, x 2705, 137-162; the clean shot protected from x 2687 to x 2711, salmon on the column and tan east of
   its edge: `tools/px.py row 17970|18022|18628 2678 2717 3 metal,metal1,acid1b`). **A fifth kind, (e)**, 204 to 219
   px south of the flipped copies' pad rows (y 17402-17417, 18051-18066, 18700-18717): the band along the north edge
@@ -959,7 +959,15 @@ What decides each connection:
   pads 115-149/135-158/76-92 and pits). Chip 2's stripped shot differs at m13 only: a bright yellow-green oval on
   the row under the end (x 2695-2706, y 18716-18731; 139-147/154-162/55-62), where m12 reads 160-163/131-151/
   99-103 and m11 orange poly; the known pads there are pale and brighter with red over green (191-198/172-186/
-  98-107). It is like neither a crossing nor a known contact of this line. A contact would tie the reset copy
+  98-107). So its east two thirds are like neither a crossing nor a known contact of this line; **its west third
+  is as pale and bright as a pad's centre** (198/191/111 and 192/201/107 at x 2694-2696, `tools/px.py row 18724 2686
+  2712 2 acid`; review round 8), so this shot by itself does not speak against a contact. Three controls do
+  (review round 8, each re-read): **the master ends the same way**: `ral`'s line `cnt_gab` stops over copy s4's
+  output poly (`tools/textmap.py 16200 4326 16296 4380 3 --acid`: metal C-D to x 16245, bare ground beyond, no
+  pad; `ral` draws `M 13895,4353 x16258` with no contact), so the stub over the last copy's output poly is the
+  cell's own; the line's ghost in chip 2's stripped shot is green over red for 45 px north of the row too
+  (y 18644-18684), over nothing that is contacted; and chip 1's second stripped shot reads the end like the
+  crossings. A contact would tie the reset copy
   (`bl0`'s wide inverter) to MA13's latch output: outside reset the wide pull-down would hold MA13's driver input
   low for good. Drawn: the metal to y 18731, no contact.
 
@@ -1081,7 +1089,10 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   stripped shots of chip 1 show protected poly without a hole there, exactly as at those two crossings, while the
   line's three known pads have a hole in the same shots; both metal shots show the end like the crossings (no
   ring on the sides, no widening); chip 2's oval is not what its known contacts look like in that shot either
-  (those are pale, red over green, 191-198/172-186/98-107); and the circuit: the row is the output of MA13's
+  (those are pale, red over green, 191-198/172-186/98-107) on its east two thirds, though its west third is as pale
+  and bright as a pad's centre (198/191/111, x 2694-2696: review round 8, which weakens this one argument); the
+  master cell's own line ends the same way over the last RA copy's output poly, with no pad and no oval (`ral`,
+  about (16246,4353): the reviewer's control); and the circuit: the row is the output of MA13's
   latch cell, which the reset copy's wide inverter would then hold low outside reset. What the oval is is not
   known (a remnant at the metal's end is a guess). What would settle it: a third die; or MA13 behaving unlike
   MA0-MA12 on a real chip, which it does not.
@@ -1443,6 +1454,56 @@ The fixes changed only comments and notes (commit before them f2c8112c):
     .venv/bin/python tools/sameconn.py f2c8112c      ->  connections identical
 
 Round 7: no findings that change a connection.
+
+### Eighth round of work (run 8, Tom Seddon: piece `frc2`, the MA force line past m10-m13 to its south end)
+
+Round 8 (full review, 2026-11-29 03:50 +0000, a fresh agent on Claude Fable 5.2, at commit c0952266; images in
+`cache/scratch/tl1/review-8/`). It covered the piece `frc2` only (x 2640-2780, y 16000-18800). Told to suspect: the
+end at (2699,18722) (a contact onto the poly row or not, against the crossings of the same row in m12 and m11 in
+all five shots; whether the metal really stops; whether its last 30 px are one metal with the rest); the four tabs
+(m12's in particular); the fourteen stretches where the line is dark or dim, and whether any should be `?M`; the
+join to `bl0`'s metal at y 16018-16030 and the three bars south of it; anything attached to the line that the
+trace leaves out (a branch, a second pad, a contact onto one of the four undrawn units east of it).
+
+What it checked: the line unbroken in five 2.3x strips of four shots, every whole-width dark stretch repeating
+with the copies and the clean shot protected under the dark ones (text maps); the join to `bl0` at 4.3x (metal on
+both sides of the ring, the three bars across the whole map, the protected strip continuous y 16014-16090); the
+four tabs by the metal's east edge (off the pad's row the edge line 67-71, on it metal at x 2706-2714: m11
+206/171/97, m13 201/172/80, m10 193/154/85; the dip at x 2703 inside the line's own width; m12 in chip 1 only,
+195/170/106); a flank scan of both chips (metal beside the line only at the tabs and the wide metal south); the
+four other poly-row crossings (no ring, hole or widening); the undrawn units' diffusion under the line (no
+contact); the end (metal bright to y 18729, open ground unbroken across x 2672-2800 south of it in both chips, the
+row open poly on either side, its height unchanged); the full extraction (0 errors, 0 warnings; the net carries
+the fifteen gates and `bl0`'s driver; `ral_n1_m10`..`m13` firm).
+
+Findings, both about comments and notes (no geometry is wrong):
+
+1. **The poly that lies lengthwise under the line in every copy was misnamed.** The trace comments and the notes
+   (runs 6, 7 and 8, kind (c)) called it "node a's poly column"; by `mal`'s placement of `ral_cell` it is the middle
+   leg of inverter 2's Z-shaped gate (`P 14247,4353:14344,4374`, net `ral_n1_m#`), and node a's bar lies east of the
+   line. **Confirmed** by the placement (m13: the leg at x 2682-2703, y 18588-18685, where kind (c) was measured at
+   y 18617-18637; m10, mirrored: y 16092-16189 against 16086-16166; node a's bar `P 13984,4322:14128,4344` at
+   x 2711-2733). Geometry only: a comment. The three comments in `trace/tl1.txt` and the notes' Logic are
+   corrected.
+2. **One argument about the end was weaker than written, and three controls support the reading.** The notes said
+   chip 2's oval is unlike that shot's known contacts; its west third (x 2694-2697) is as pale and bright as a pad's
+   centre. **Confirmed** (`tools/px.py row 18724 2686 2712 2 acid`: 198/191/111 and 192/201/107 at x 2694-2696). The
+   controls: `ral`'s own line `cnt_gab` ends the same way over the last RA copy's output poly, with no pad and no
+   oval (re-read: `tools/textmap.py 16200 4326 16296 4380 3 --acid`, metal C-D to x 16245, bare ground beyond;
+   `ral` draws no contact there); the line's ghost in chip 2's stripped shot is green over red for 45 px north of
+   the row, where nothing is contacted; chip 1's second stripped shot reads the end like the crossings (211/151/98
+   against 166/161/93 in a pad's hole). Geometry only: nothing drawn changes (the end stays without a contact). The
+   notes' Logic and Ambiguities now say both.
+
+Could not check, by its own account: m12's tab in chip 2 (the blot); the metal directly through band (e) at
+y 18700-18717 (dark in both chips; inferred from m11 and m12 and the protected row beyond); what chip 2's oval is.
+
+The fixes changed only comments and notes (commit before them c0952266):
+
+    tools/t.sh tl1 sameconn.py c0952266              ->  connections identical
+    .venv/bin/python tools/sameconn.py c0952266      ->  connections identical
+
+Round 8: no findings that change a connection.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
