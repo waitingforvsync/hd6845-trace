@@ -1098,6 +1098,39 @@ rests on the metal shots); where the wire goes north of y 2498; anything west of
 
 Round 1: no findings.
 
+### Sixth round of work (run 6, Tom Seddon: piece `frc0`, `tl1_w5978` south to the MA stages' force line)
+
+Round 6 (full review, 2026-11-29 02:22 +0000, a fresh agent on Claude Fable 5.2, at commit fd9e2ab1; images in
+`cache/scratch/tl1/review-6/`, 13 used). It covered the piece `frc0` only (x 2300-2760, y 6350-8260). Told to suspect:
+the junction of the thin metal with the pad's metal of `mal_frc_m0` (read from profiles, dim in this copy); whether
+pad 2's metal is apart from `ur`'s metal north of it on the same track and whether anything else leaves the pad; the
+`?M` stretch y 7889-7945, the stretch over the poly column y 8040-8116 and the green spot (2697,8172); a contact or a
+break along the 1,400 px of thin metal x 2327, above all over `ur`'s cell (the follower's candidates), and its end on
+pad 1; the row (a branch, a contact under the three metals that cross it, the gap x 2662-2676, poly all the way);
+anything left out along the path.
+
+What it checked: the metal x 2327 with the two-chip test (no gap over 12 px) and strips at x 2309 and x 2345 (no
+branch), and over `ur`'s cell at 4x in three shots (one width, no ring, no pad; the green at y 7150 and y 7434 is edge
+lines; the candidates y 7081, 7292, 7371 plain metal over tan); pad 1 at 5x (ring, centre, hole; metal from the north
+only); the row (poly all the way, salmon without a hole under both thin metals and the rail, field above and below,
+12 px of field from `tla`'s pad (2455,7815), the gap orange in both metal shots and red over green by 26-35 in chip 2's
+stripped shot); pad 2 at 5x (`ur`'s metal ends rounded at y 7724, 25 px of bare ground in both chips before the ring;
+metal leaves south only); the `?M` stretch at 5x (straight edges, no widening, no ring, no bright centre in chip 1, the
+clean shot's centre dark grey and not a hole: uncertain is right); y 8040-8116 (yellow metal on the west half in one
+chip or the other at every height, protected colours under the full width, no hole); (2697,8172) by a mosaic of the
+copies (width and brightness as in m1 and m2, the bars are the band's edges, no pits in chip 2's stripped shot: not a
+contact); the tab (the bar x 2700-2704 nearly vanishes in chip 2 in m2 and m3, 132-140 against about 100 for a real
+edge; the master has the same sequence; nothing else leaves the pad; the tab is metal-coloured in chip 1,
+188-202/156-175 at y 8230-8233: joined); the full extraction (0 errors, 0 warnings, both equations) and
+`tools/unsure.py` (the join is listed through the `?M`).
+
+No finding. Could not check, by its own account: the tab in m0 from m0's own pixels (it rests on the other copies);
+the `?M` stretch (not provable from these photos); south of y 8255, outside the piece (neither chip passes the metal
+test at y 8258-8279, beside a poly row's end; the edges and the clean shot's protected strip run through: looks like
+one metal, not proven); y 6350-6900 and y 7520-7740 by text tools only.
+
+Round 6: no findings.
+
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
 - From `tl2`: `tl1_w5936`'s port at (2817,6237) is driven from the east (`tl2`'s upper inverter), so
