@@ -320,7 +320,8 @@ P 2680,4565:2693,4600
 # tl1_ub (the lower gate's load): the box lies west of W's centre, x 2672-2695, y 4619-4639. The bar's west
 # part (x 2673-2686, in the open west of W) goes on south into it as the tab (poly on bare silicon at
 # y 4624-4634 between two dark bands of 10-12 px, field south of the second); on its east side only a saddle
-# 4 px wide (x 2694) lies between its interior and the node's strip under W, none at y 4632-4636.
+# 4 px wide (x 2694, y 4622-4630: clean shot 114-142 where an outline reads 35-60) lies between its interior and
+# the node's strip under W.
 # Not seen at any of the six: poly through the box's own top band (the standing of every buried contact).
 # the master's place
 P 2685,4486:2703,4518                 # tl1_ua: the bar's west end down into the box

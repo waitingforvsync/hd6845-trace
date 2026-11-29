@@ -1063,7 +1063,8 @@ acid r` at the copies: at the master the chip-2 stripped shot is dark over the b
   shot at the copies (140-181). Heavy bottom y 4636-4646 (clean shot 37-55).
 - **On its east side only a saddle lies between it and the node's strip**: clean shot 114-142 at x 2694 (y 4624-4630)
   between 189-199 inside and 171-191 on the strip under W (x 2696-2702); chip-2 stripped shot 117-127 between
-  165-181 and 146-166; at y 4632-4636 there is no dip at all (the strip widens west there). A second saddle runs
+  165-181 and 146-166. (On the rows y 4632-4636 there is no dip, but the box's interior has faded there, 125-133,
+  so those rows show nothing: review round 9. The join rests on the saddle's shallowness at y 4622-4630.) A second saddle runs
   down x 2703 (144-151), and a third across the strip at y 4644-4646 (153-158) before the node box. Each is about
   4 px wide, where every outline of this unit is 6-10 px and reads 35-60: they are not two diffusions with field
   between (which would be 15 px of dark or more). So the box's interior, the strip under W, the strip east of
@@ -1236,8 +1237,15 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 - **Run 9: the three saddles round `tl1_ub`'s box** (x 2694, x 2703, y 4644-4646; clean shot 114-158 against 171-199
   on either side, about 4 px wide, in all three copies). Read as marks inside one diffusion. The other reading, an
   edge between two diffusions, would cut the box from the node's strip (x 2694) or the strip under W from the
-  node box (y 4644); against it: the width (an outline here is 6-10 px and reads 35-60) and the dip being gone at
-  y 4632-4636.
+  node box (y 4644); against it: the width and the depth (an outline here is 6-10 px and reads 35-60), and the
+  same dip under the diffusion's entry into a tie box that is certain (the pilot's, (14520,14941): chip-2
+  stripped 74-88 between 160s, its outlines 30-40; review round 9). What the box's inside is made of is not
+  decided either (whether the poly is the west tab x 2674-2687 or reaches under W): colour fringes of about 3 px
+  make point colours unreliable there. Both readings join the same poly to the same node.
+- **Run 9: the inverter's tongue is seen in chip 1 only.** At y 4299-4308 the tail's east edge line is absent in
+  chip 1's clean shot (164-192 at x 2712-2718 against 50-64 on the rows above) and weaker in chip 1's metal shot
+  (75-85 against 56-59); in chip 2's two shots thin W's own edge line lies on it (66-81 against 55-68). `tla`'s
+  control 1,041 px north reads the same way.
 - **Run 9: at the master the chip-2 stripped shot is dark over `tl1_ub`'s box** (48-90 at x 2682-2692, y 4623-4632,
   where the two copies read 140-181). Taken as dirt on that die; the master's box is read from the other three
   shots and from the copies.
@@ -1650,6 +1658,56 @@ The fixes changed only comments and notes (commit before them c0952266):
     .venv/bin/python tools/sameconn.py c0952266      ->  connections identical
 
 Round 8: no findings that change a connection.
+
+### Ninth round of work (run 9, Tom Seddon: pieces `tua`, `tub`, `tinv`, the load ties read at their own places)
+
+Round 9 (full review, 2026-11-29 04:38 +0000, a fresh agent on Claude Fable 5.2, at commit ab5e8bad; images in
+`cache/scratch/tl1/review-9/`). It covered the three pieces of run 9 only (seven spots, x 2655-2780, y 3860-6010).
+Told to suspect, at `tub`: the three saddles as real edges that cut the box from the node; the tab's poly through
+the dark band, and whether the patch called poly on bare silicon is poly; a poly leaving the box south or west;
+the line at x 2685 as a gap between two polys and not thin W's edge line; a contact of W on the box; the master's
+dark chip-2 stripped shot. At `tua`: the box closed by the strip's top line; the bar's poly not reaching the box; a
+contact of W (half-bright centre, trap 26); anything leaving west or east. At `tinv`: the tongue, the tail's width
+and end, the box's poly against the plate's band, anything leaving the box. For all: that a reading by numbers had
+mistaken a feature, and that a firm item on the cells' uncertain ones made a channel or a join.
+
+What it checked: the extraction (both `tools/sameconn.py a60318b6` runs identical; `tools/unsure.py --equations`
+FIRM for `tl1_w4287`, `tl1_w4070`, `tl1_w4243`, `tl1_w5841`; none of the tie nets nor `tl1_w4095` among the nets
+joined only through uncertain items; no transistor at any of the seven spots, every overlap of firm with uncertain
+poly and diffusion inside a `B`). `tua` at its three places and `tla`'s control (4x mosaics in the two stripped and
+the two metal shots, a median, `mat.py`, `tools/px.py col 2692`): the bar one salmon band from x 2685 to the plate,
+field west and east, the south line under the box shallow (clean shot 141-154 against 25-73 beside it, chip-2
+stripped 70-103 against 21-46), no contact of W (centres 199-206/154-165/128-132 against 132/153/76 at W's real
+contact (2697,6413); W does not widen); and a control of its own, the pilot's tie (14520,14941), whose certain
+diffusion entry shows the same dip. `tub` at its three places (5x mosaics, a median, maps): no line crosses x 2664
+between y 4595 and y 4664 in either metal shot and the ground south of y 4649 is plain (nothing leaves west or
+south); the line at x 2685 is W's edge (the clean shot's bar is unbroken from x 2678 to x 2712); the saddles are
+shallow (clean 114-151, chip-2 stripped 117-135 at the copies); the master's dark box in chip 2's stripped shot is
+not there at the copies (165-181); no pad or hole of W. `tinv` (mosaics, an overlay, `tools/px.py col 2715`): the
+tail x 2696-2711 ending at y 4312-4314 with pink field below, field east and south of the box, the tongue tan in
+the clean shot (164-192 at x 2712-2718, y 4300-4306, against 50-64 on the rows above). Overlays of all seven spots
+in the clean shot and chip 2's metal shot. Left out of the trace and looked at: two "rings" of the clean shot at
+(2722,4576) and (2723,4600), plain ground in chip 2's metal shot (artefacts, trap 2).
+
+**No findings.** One remark, about the notes' wording, confirmed and taken up:
+
+1. For `tub` the notes and a trace comment gave "no dip at y 4632-4636" as evidence that the box opens onto the
+   strip. On those rows the box's interior has already faded (125-133), so they show nothing; the join rests on the
+   saddle's shallowness at y 4622-4630. **Confirmed** (`mat.py acid1b r 2674 2712 2 4614 4652 2`: x 2684-2692 reads
+   126-133 at y 4634, 80-125 at y 4636). Geometry only: a comment and the notes (Logic and Ambiguities, run 9).
+
+Could not check, by its own account: poly through any box's top band (not visible in any shot); `tub`'s internal
+build (whether the poly is the west tab or reaches under W, and what the three saddles are: colour fringes of about
+3 px make point colours unreliable; either reading joins the same poly to the same node); `tinv`'s tongue in chip 2
+(plain only in chip 1: Ambiguities, run 9); W's continuity over the boxes (`tla`'s uncertain metal). Views at 6x
+and above were too blurred to use.
+
+The fix changed only a comment and the notes (commit before it ab5e8bad):
+
+    tools/t.sh tl1 sameconn.py ab5e8bad              ->  connections identical
+    .venv/bin/python tools/sameconn.py ab5e8bad      ->  connections identical
+
+Round 9: no findings that change a connection.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
