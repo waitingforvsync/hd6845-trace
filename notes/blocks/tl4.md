@@ -7,6 +7,20 @@ RA (x 4728-4775), loads between RA and a second rail RB (x 4905-4950).
 
 ## Status
 
+2026-11-29 17:01 +0000, eighteenth run (Tom Seddon's session, Claude Fable 5.2): **the pair's two joins that a
+pad's outline was said to hide are read at their own places and drawn firm** (pieces `ja`, `jb`). `ja`, the upper
+load's plate and the pad below it, is one poly: the line between them is the load strip's south edge under the
+poly (one line of 8 px with orange poly on both sides in both metal shots, number for number the strip's north
+edge line 30 px up under the same plate), and the build is `bl0`'s, `tc2`'s and `lc2`'s, each drawn as one poly.
+`jb`, gate 5's column, is gate 4's pad's own poly going on south: each shot has one line there, and each line lies
+where the other shots have poly. No transistor and no connection changes (`tools/sameconn.py a140ffd9`:
+connections identical, the package alone and every trace file); two uncertain items are replaced by firm ones
+(1,200 -> 1,198 in the whole trace). **The pair's two equations and the NOR's below it are FIRM**: `tl4_w4686` =
+NOT(`tl5_w3245` AND `ck_out` OR `tl4_w4850`), `tl4_w4850` = NOT(`rst_a` OR `tl4_w4545` OR `tl4_w4686`) (with
+`tl4_w4545` on two gates in series), `tl4_w5068` = NOR(`tl4_w4545`, `tl4_w4850`) (`tools/unsure.py --equations`:
+1,046 of 1,464 firm, was 1,043). One uncertain item is left in the strip, the second latch's lobe. What is seen
+and what is not is under Logic, "The pair's two joins".
+
 2026-11-29 16:23 +0000, seventeenth run (Tom Seddon's session, Claude Fable 5.2): **the second latch's three load
 ties are read at their own places and drawn firm** (pieces `sa`, `sb`, `sc`). They are three builds, each with a
 firm copy elsewhere: `sa` (the data inverter's) is the build of the two inverters' ties (run 13) and of `tl1`'s
@@ -440,7 +454,8 @@ field), `k1.png`; overlays `ob1.png`, `ob2.png` (3.6x), `ob3.png` (2.8x).
 - **Loads**: upper: a strip y 4668-4690 from the node's open part under a plate (4848-4900,
   4648-4692) to a VCC box under RB (4905-4958, 4665-4730, one ring). Whether the plate and the
   pad below it are one poly cannot be seen (the pad's outline lies between): drawn `?P`; that
-  join is the upper load's tie. Lower: a strip y 4850-4875 from the open box under a plate
+  join is the upper load's tie. **Run 18 read it: one poly, firm** (piece `ja`, below, "The pair's two joins":
+  the line between is the strip's south edge under the poly, not the pad's outline). Lower: a strip y 4850-4875 from the open box under a plate
   (4850-4900, 4820-4878) to a VCC box (4908-4960, 4805-4878, specks (4935,4828), (4920,4843)).
   The plate's tail west ends on a heavy box (4803-4832, 4820-4848) on a tail of the node, as in
   the unit above: drawn `?` (AMB-026) until run 15, which read it at its own place and drew it firm
@@ -464,7 +479,8 @@ field), `k1.png`; overlays `ob1.png`, `ob2.png` (3.6x), `ob3.png` (2.8x).
     not drawn south of y 4992). First drawn as a net of its own (`tl4_w4935`), because one
     signal on two gates in series does nothing; review round 4 showed the junction has no gap
     in any shot and looks like the known joins, and the poly has no other driver in view. The
-    join is drawn `?P` (the pad's outline hides it). Why the pull-down has two gates on one
+    join was drawn `?P` (the pad's outline hides it) until run 18, which read it at its own place and
+    drew it firm (piece `jb`, below, "The pair's two joins"). Why the pull-down has two gates on one
     net is not understood.
 
 ### The NOR and the two inverters at y 4990-5465 (traced 2026-11-17, fifth run)
@@ -1487,6 +1503,109 @@ any of the three boxes.
 NOT(`rst_a` OR `tl3_e4243` AND `tl5_w3505` OR `tl4_w3178`) and `tl4_w3178` = NOT(`tl4_w3245` AND `tl5_w3505` OR
 `tl4_w3390`) are FIRM (each was DEPENDS with no reading without the uncertain items).
 
+### The pair's two joins, read at their own places (traced 2026-11-29, run 18; firm)
+
+The pieces `ja` (the upper load's plate to the pad below it, `P 4850,4690:4900,4702`; `tl4_w4686`'s load tie
+goes through it) and `jb` (gate 5's column to gate 4's pad, `P 4620,4908:4642,4924`; it puts `tl4_w4545` on gate
+5 of the pair and on gate 1 of the NOR below). Both were `?P` since run 4, "hidden by the pad's outline". Views:
+`r18_ja.png`, `r18_jb.png` (6x, four shots, 4826-4926 x 4640-4750 and 4586-4686 x 4864-4974), overlay
+`r18_ov.png` (1.9x). Read from numbers (`tools/px.py`); three numbers a/b/c are red/green/blue of one shot. The
+survey with every command is `cache/scratch/tl4/survey.md`, "run 18".
+
+**`ja`: one poly from y 4648 to y 4737.** The plate (x 4848-4900) lies over the load strip (y 4668-4690) and the
+pad's poly (x 4850-4900, y 4700-4737) in the pocket of field south of the strip, between the node's leg (east
+edge x 4848) and the VCC box (west edge x 4905). The strip's south edge therefore exists only under the poly.
+
+- East of the metal pad's ring the pad's poly is in the open in both metal shots. `px.py col 4892 4640 4752 2
+  all`, chip 2's metal shot: plain field (166/150/87, y 4640); the plate's top edge (min 68/46/29, y 4646-4650);
+  plate over field (157-169/122-127/54-65); **line N** y 4660-4668 (min 41/28/10 at y 4664); plate over the
+  channel (141-181/121-148/51-66, y 4670-4688); **line S** y 4690-4696 (min 40/31/11 at y 4694; 104 at y 4690 and
+  100 at y 4698); then orange poly without a break (132-169/102-119/45-58) to y 4728; the pad's bottom edge
+  (64/40/26, y 4732-4734); plain field (131-161/122-137/73-78). Chip 1's metal shot: line N 45/21/25, line S
+  43/17/12, orange between (111-165/74-88) and south of line S (117-155/66-92/21-55) to y 4726, the pad's bottom
+  edge 70/47/32. The same down x 4888 and x 4896 (line S min 40/32/11 and 36/33/6 in chip 2, 40/19/19 and
+  36/19/14 in chip 1; chip 1 orange directly south of it, 158/113/47, 167/119/53).
+- **Line S is line N again**: the same depth, the same 8 px, and the same flanks in chip 2 (reddish on the north
+  side, 124/76/23 and 104/64/12; green not under red on the south side, 47/51/22, 93/101/50 and 61/63/31,
+  100/97/47). Line N is the strip's north edge under the plate; line S is its south edge under the same poly. A
+  poly's own edge against field is lighter in both chips (the plate's top 68 / 87, the pad's bottom 64 / 70).
+- `px.py row 4693 4836 4914 3 all`: line S is dark from x 4845 to x 4902 in both metal shots, from the leg to the
+  VCC box, a little beyond the poly on each side.
+- Through the metal pad (`col 4862`, `col 4878`) the metal shots have line S (45/31/5, 43/35/7), a lighter band
+  y 4698-4700 (97-127/75-110) and then the ring; the band runs east into the pad's open part at x 4887-4899 with
+  no line between (`r18_ja.png`). Chip 2's stripped shot has one dark stretch y 4692-4706 there (line S merged
+  with the pad box's top outline), red over green by 14-44 down to y 4700 and near zero on the box's own outline
+  (y 4702-4706; dark outlines read so, trap 34: no evidence either way); chip 1's clean shot has line S
+  (73/51/37, y 4690-4696) and then red into salmon (137/57/64, 173/88/87, 201/121/103): the protected pad. Down
+  x 4892 the clean shot is open-poly red-brown from the plate through y 4688-4702 (92-106/39-60/35-52) into the
+  pad's salmon (from y 4706), with no khaki or green between, against khaki-green field north of the plate.
+- **Control, a diffusion edge under one poly**: the lower load's plate (`P 4845,4820:4900,4878`, strip y 4850-4875),
+  `px.py col 4890 4812 4886 2 all`: the strip's north edge under the plate is one line, min 30/16/7 (chip 2) and
+  52/21/21 (chip 1) at y 4848-4850, with orange on both sides (137-146/75-91 north, 130-152/74-84 south).
+- **Control, a real gap between two polys** (the smallest drawn nearby: the closed stub, to y 4692, and gate 1's
+  row, from y 4708; `px.py col 4664 4680 4722 2 all`): poly to y 4684, an edge line (68-93, y 4688-4692), **plain
+  ground** (126-157/143-157/69-81 in chip 2's metal shot, 112-138/103-128 in chip 1's, green over red
+  106-159/116-164 in chip 2's stripped shot; y 4694-4702), a second edge line (59-74, y 4706-4710), poly from
+  y 4714: 28 px from poly to poly. Line S is one line of 8 px with no plain ground on either side of it.
+- **The copies** (`tools/findcell.py 4800 4640 4960 4745 --layer metal`, whole die; kept in
+  `cache/scratch/tl4/r18_findcell.txt`): 0.80 at `2562,12753` (`bl0`: `P 7408,17403:7462,17490`, "load plate and,
+  in one poly, the pad south of it"), 0.78 at `3298,1577` mirrored in y (`tc2`: `P 8150,6230:8197,6301`), 0.76,
+  0.75 and 0.73 at `23,4028`, `23,4809`, `23,5590` mirrored in y (`lc2`'s flip-flop cell and its copies in `lc3`).
+  In each the full extraction has the plate, the junction and the pad on one net through firm items
+  (`cache/scratch/tl4/r18_items.py`). The same column through two of them reads as here: `px.py col 7454 17407
+  17467 2 all` (`bl0`'s) line S min 47/46/10 and 39/26/10 with orange on both sides; `px.py col 8190 6248 6306 2
+  all` (`tc2`'s, the pad north of the plate) 39/46/9 and 51/33/30. They are the same build in the same light, so
+  they show that the build recurs and how four other packages read it, not a further view of the join.
+- The plate has nothing else on it: plain field north (`px.py row 4641 4840 4912 6 metal,acid`), its east edge
+  at x 4900-4904 before the VCC box (`px.py row 4678 4894 4912 2 metal,metal1`).
+
+**`jb`: the column is the pad's own poly going on south.** The pad's poly (x 4610-4648, y 4878-4912) carries the
+contact (4623,4893) of the metal x 4626 from the north; the column (x 4620-4642) runs south from under it to the
+row y 5011-5033, gate 1 of the NOR below.
+
+- `px.py col 4626 4868 4950 2 all`, `col 4634`, `col 4622 4898 4932`, `col 4638`. Chip 2's metal shot: the bright
+  centre y 4890-4898, the ring's south side y 4902-4914 (min 36-62), then orange poly from y 4916 (127/89/49,
+  147/109/55, 159-172/107-120/52-62 on to y 4950). Chip 1's metal shot: the ring y 4902-4912, orange
+  (103-161/64-98) from y 4914. Chip 2's stripped shot: the pad's pale interior (182-215/141-167) to y 4910, **one
+  line y 4912-4920** (min 69/22/21 at x 4626, 71/53/29 at x 4634, 51/14/17 at x 4622, 56/39/28 at x 4638; red over
+  green), the orange column (146-180/100-121) from y 4922. Chip 1's clean shot: **salmon straight through
+  y 4902-4916** (203-218/149-162/97-111 at x 4626, 196-239/160-180 at x 4634), a dip at y 4922-4926 at x 4626 only
+  (70/55/38), none at x 4634 (94/42/32 there is the column's red-brown) and none at x 4638 (salmon fading,
+  154/137/101, 131/91/78, 103/46/42), then open-poly red-brown (111-128/59-67) from y 4928.
+- **Each shot's line lies where the other shots have poly.** Chip 2's stripped shot has its line at y 4912-4920,
+  where chip 2's own metal shot has the ring's outer edge (y 4914) and orange poly from y 4916 and chip 1's clean
+  shot is salmon: it is the ghost of the pad metal's edge. The clean shot's dip is at y 4922-4926, 10 px beyond
+  the pad's metal, on one column of three: the bar at the edge of the protected margin (trap 2), where both metal
+  shots and chip 2's stripped shot have plain orange poly. The metal shots' ring covers y 4902-4914, where the
+  clean shot is salmon and chip 2's stripped shot the pad's interior (to y 4910).
+- Registration, so that lines 8 px apart are not one line: `px.py col 4662 4868 4956 2 all` (rows 4 and 5, 36 px
+  east): chip 2's two shots have the rows' edges at the same y (4880-4882, 4906-4908, 4924-4926, 4948-4950),
+  chip 1's metal shot 2-3 px north, the clean shot's row centres within 2 px; the contact's hole is centred
+  (4625,4896) in the clean shot and (4625,4894) in the metal shots.
+- **Control, the same pad's east exit** onto gate 4's row (`px.py row 4890 4600 4672 3 all`): the ring x 4636-4645
+  and orange from x 4648 (metal shots); one line x 4642-4648 (min 63/45/24) and poly from x 4651 (chip 2's
+  stripped shot); salmon to x 4645, a dip (95/85/67) at x 4651, red-brown from x 4654 (clean shot). The south exit
+  reads the same in all four shots.
+- **Control, the pad's true edge** (west, field beyond; the same row): the ring x 4609-4618 and then plain ground
+  (152/146/79) in the metal shots; in the clean shot salmon, a red outline (150/91/77, x 4615), pink
+  (176/117/103, x 4612) and green field (129-131/156-168, x 4600-4603). The south side has none of that.
+- The control gap of `ja` (28 px, plain ground between two edge lines) applies here too: the metal shots have
+  10-12 px of ring between the pad's centre and what lies beyond it, on the west, east and south sides alike.
+- No copy search: a pad with a column leaving it is not a cell (`findcell` on 4596-4660 x 4866-4960 was stopped
+  after eight minutes without a line of output).
+
+**Seen and not seen.** `ja`: seen, orange poly on both sides of one 8 px line in both metal shots, the line's
+likeness to the strip's other edge and to the control, open-poly colour through it in the clean shot. Not seen:
+poly colour on the line's own 8 px (it is dark in all four shots, as every diffusion edge under poly is). `jb`:
+seen, poly in at least two shots on every row from the pad's centre to the column, except y 4912-4914, where
+only chip 1's clean shot has it (the metal shots have the ring, chip 2's stripped shot its line). Believed from
+structure, not used as evidence: a plate must be tied, and the column has no other driver (review round 4).
+
+**Result.** `tools/t.sh tl4 netlist.py`: 953 nets, 1,608 transistors, 0 errors (as before). `tools/sameconn.py
+a140ffd9`: connections identical, the package alone and every trace file (2,528 nets, 4,931 transistors, 0
+errors, 0 warnings). `tools/unsure.py --equations`: 1,046 of 1,464 firm (was 1,043): `tl4_w4686`, `tl4_w4850`,
+`tl4_w5068`; 1,198 uncertain items in the whole trace (was 1,200).
+
 ## Ports
 
 The wires drawn to the strip's edges (the same list is `ports.d/tl4.txt`; `tools/ports.py
@@ -1722,6 +1841,17 @@ The tracks, as far as each is drawn:
    patch, beyond one band of a single outline's width) and south (the bar), with the box's west line and top band
    continuing as the diffusion's outline; `lb` as the same build. Poly through `sa`'s band y 3331-3342, `sb`'s line
    x 4820-4824 and `sc`'s band y 3514-3526 is not seen. Drawn firm, as `tl1`'s, `tla`'s and `tl3`'s ties are.
+
+19. **Run 18: what the pair's two joins rest on.** `ja` (`P 4850,4690:4900,4702`): the dark line between the
+   upper load's plate and the pad below it (y 4690-4696) is read as the load strip's south edge under one poly,
+   not as two polys' ends: one line of 8 px with orange poly directly on both sides in both metal shots (east of
+   the metal pad's ring, x 4887-4899), the same in depth, width and flanks as the strip's north edge line under
+   the same plate, where a real gap nearby is two edge lines with plain ground between (28 px). Poly colour on
+   the line's own 8 px is not seen in any shot. `jb` (`P 4620,4908:4642,4924`): the three lines between gate 4's
+   pad and gate 5's column are each one shot's own (chip 2's stripped shot y 4912-4920, the clean shot y 4922-4926
+   on one column, the metal shots' ring y 4902-4914) and each lies where other shots have poly; on y 4912-4914
+   only chip 1's clean shot has it. Drawn firm. What would change it: a shot with the metal off and no ghost at
+   the pad's edge.
 
 ## Review
 
@@ -2405,18 +2535,16 @@ Round 18: no findings that change a connection.
 
 ## Not done
 
-- **After run 17: the strip's uncertain items** (`grep -n '^?' trace/tl4.txt`: three are left). The load ties are
-  all read (runs 13-17; the methods, the controls and the numbers are under Logic, the five sections "... read at
-  their own places"). Left:
-  - the pair's `?P 4850,4690:4900,4702` (the upper load's plate to the pad below it: the pad's outline lies
-    between; `tl4_w4686`'s equation depends on it) and `?P 4620,4908:4642,4924` (gate 5's poly under a pad's
-    outline; `tl4_w4850`'s and `tl4_w5068`'s equations depend on it). Neither is a tie box: each is a join hidden
-    by a pad's outline. Not looked at in runs 13-17;
+- **After run 18: the strip's uncertain items** (`grep -n '^?' trace/tl4.txt`: one is left). The load ties are
+  all read (runs 13-17) and the pair's two joins (run 18; the methods, the controls and the numbers are under
+  Logic, the five sections "... read at their own places" and "The pair's two joins"). Left:
   - the second latch's lobe `?D 4662,3404:4703,3438` (Ambiguity 4: a heavy box under the metal of `tl4_w3245`
-    against the west edge of `tl4_w3390`'s node; no equation depends on it).
+    against the west edge of `tl4_w3390`'s node; no equation depends on it). Another build than the ties and the
+    joins (a box under a metal about 25 px wide): a piece and a review of its own.
   Done: the two inverters (run 13), the latch at y 3906-4390 (run 14: its cells' own uncertain tie items stay, with
   the firm ties on them), the three-input NOR's tie and the pair's lower load's tie (run 15), the tie of the NOR at
-  y 4990-5170 and the strong inverter's (run 16), the second latch's three ties (run 17).
+  y 4990-5170 and the strong inverter's (run 16), the second latch's three ties (run 17), the pair's plate-to-pad
+  join and gate 5's column (run 18).
 - Not looked at in run 16: the third copy of the strong inverter's load, in `tl5`'s strip at about (5050,3072)
   (findcell 0.51 in the metal shot, 0.61 in the clean shot, turned by 180 degrees).
 - `ck_out`'s track x 7840 north of `bc3`'s pad (7840,17648) (`bc3` draws it to y 16640; the follower ends

@@ -297,8 +297,15 @@ P 4850,4700:4900,4737
 C 4868,4716
 M 4868,4704 y4942 w=14
 N M 4868,4790 tl4_w4686
-# the load plate and the pad: one poly or two is not visible (the pad's outline lies between)
-?P 4850,4690:4900,4702
+# the load plate and the pad are ONE poly (run 18, piece `ja`; notes, Logic, "The pair's two joins"):
+# the line between them (y 4690-4696) is the strip's south edge under the poly, not a poly's end.
+# East of the metal pad's ring (x 4887-4899) both metal shots have orange poly on both sides of ONE
+# line 8 px wide (down x 4892: 40/31/11 chip 2, 43/17/12 chip 1), number for number the strip's north
+# edge line under the same plate (y 4660-4668: 41/28/10, 45/21/25). A real gap between two polys (the
+# closed stub and gate 1's row, down x 4664) is two edge lines with plain ground between, 28 px from
+# poly to poly. The build is bl0's (P 7408,17403:7462,17490), tc2's and lc2's, each drawn as one poly.
+# Was `?P` until run 18 (the line was taken for the pad's outline).
+P 4850,4690:4900,4702
 # VSS: box under RA with a contact, an arm east into the open, and a band (y 4788-4801) onto
 # the foot of the node's east leg; the lower plate's poly crosses the leg (y 4752-4776)
 D 4735,4790:4792,4826
@@ -363,12 +370,17 @@ D 4775,4950:4850,4965                 # VSS band east, onto the foot of the node
 P 4610,4878:4648,4912
 C 4623,4893
 P 4640,4880:4786,4900
-# gate 5: a row from a vertical poly that goes on south (to a row at y 5005-5030, a gate of the
-# unit below, not drawn). The poly starts under the pad of gate 4: joined to it (review round 4:
-# no gap in any shot, and no other driver on the poly), so gates 4 and 5 are one net. `?`
-# because the pad's outline hides the join itself.
+# gate 5: a row from a vertical poly that goes on south (to the row y 5011-5033, gate 1 of the NOR
+# below). The poly is the pad's own, going on south, so gates 4 and 5 are one net (review round 4:
+# no gap in any shot, and no other driver on the poly; run 18, piece `jb`: firm; notes, Logic, "The
+# pair's two joins"). Each shot has one line there, and each line lies where the other shots have
+# poly: chip 2's stripped shot y 4912-4920 (the ghost of the pad metal's edge: chip 2's metal shot
+# has orange poly from y 4916), chip 1's clean shot y 4922-4926 at x 4626 only (10 px beyond the
+# pad's metal: the protected margin's bar; at x 4634-4638 salmon fades into red-brown with no line),
+# the metal shots the ring y 4902-4914 (the clean shot is salmon through it). The pad's east exit
+# onto gate 4's row reads the same in all four shots. Was `?P` until run 18.
 P 4620,4920:4642,4992
-?P 4620,4908:4642,4924
+P 4620,4908:4642,4924
 P 4640,4925:4786,4946
 # the upper node (thin metal, pad contact (4868,4930)) gates the lower node's east leg
 P 4800,4918:4892,4946
