@@ -1293,6 +1293,11 @@ high only in that character outside reset. The two names on one metal are still 
 question (one metal with a wrong reading on one of the paths, or two metals parted inside a box) stays open in that
 form. R56's first item is answered from the driver's side; its paths are still to be re-read.
 
+Updated 2026-11-29 (`eof` run 72, piece `rl56`; review round 86): R56's first item is done: the line named `rst_lat`
+is as drawn from `bd1`'s inverter 2 to `cdp4`'s port (10789,17700), so the north end's name stands on a wire read end
+to end. Left for this entry: `lc2_w8450`'s path from `lc2`'s output box to the pad (10484,17994) and the 38 px of the
+thin metal over the latch node's box (y 16977-17015) (R56's other items).
+
 ## AMB-061: the dark box in the node's band of the inverters in `bc2`'s rail column (2026-11-24)
 
 From `eof` run 69 (richtw1's session; the block's Ambiguity 220, full text in `notes/blocks/eof.md`; review
@@ -1329,6 +1334,19 @@ latched R0 match, which would bear on how the horizontal counter is reset). Read
 poly to be some other line than `rst_lat`. The extraction gives (b); no working assumption is kept between them
 until R56's paths are re-read. The sense in R0's character rests on whether `h_eq_r0` is high on a match (not
 re-read).
+
+Updated 2026-11-29 (`eof` run 72, merged 3cf49cf; pieces `rl56`, `cap5`; review rounds 86-87): R56's first item is
+done: the line named `rst_lat` is as drawn from `bd1`'s inverter 2's output contact (13695,15325) through `trunks`' 1x
+line and `cdp4`'s pad row to the port (10789,17700), read by the tracer and by the reviewer of round 86. With `bd1`
+run 5's NOR the path from `rst_a_n` to the gate poly of `bc2`'s rail column is read end to end, so **reading (b) rests
+on a wire read twice and on `bd1` run 5's NOR**: `eof_w17734` = NOT `rst_lat`, `ck_b` = NOR(`ck_clkn`, `ck_g4`,
+`eof_w17734`), both firm. Piece `cap5`: g5's input net (the bus piece y 18455-18480) has a second end, a pad
+(11852,18467) with a poly into a buried-contact box and a plain diffusion rectangle on it (capacitance; no load, no
+driver); a contact of `ck_out`'s bus line L3 on that box, which would have made `ck_b` = NOR(`ck_clkn`, `ck_g4`,
+`ck_out`), was drawn for one commit on the branch and refuted (the block's Ambiguity 228; trap 26). Left open: gate
+g5 and line B across g6 (AMB-071; the gate row is R62), piece `u17690`'s pad (10439,17734) against `ck_out`'s jog 45 px
+north on the same track and its corner (10441,18306) against the ring's corner 25 px south, and `h_eq_r0`'s sense on a
+match.
 
 ## AMB-063: `rsel2`'s thin metal x 14347 over two boxes of the write-strobe gate column (2026-11-27)
 
@@ -1440,3 +1458,18 @@ too; and a contact would tie the reset copy's wide inverter to MA13's latch outp
 outside reset. **Adopted: a stub with no contact**, as drawn. The line's last 30 px (y 18702-18731) are not seen to be
 one metal with the rest. If it were a contact, the join at stake is `bl0_w15412` with copy m13's output
 (`trace/mal.txt`). Would settle it: a third die.
+
+## AMB-071: line B (`ck_b`) across gate g6 of the clock block (2026-11-29)
+
+From `eof` run 72 (richtw1's session; the block's Ambiguity 230, full text in `notes/blocks/eof.md`; looked at, not
+drawn). `clock` drew line B as one metal `M 11105,18745:13010,18768`. Along it at g6: bright from the west to x 11968;
+a ring x 11972-11998 with an orange centre on the top of g6's gate poly (`clock`'s contact (11985,18760), by which g5's
+output reaches line B); then 35 px without metal brightness in either chip (x 11990-12025); a bright patch x 12026-12040
+with a green hole in the clean shot over the buried-contact box of g6's load (12001-12040, 18738-18770); 11 px of dark;
+line B on east. In the clean shot between ring and patch an olive strip between dark lines, the look of a gap between
+two metals (tracing guide, trap 2). Readings: (a) one line, dark over g6's output strip and tie as it is dark for
+30-58 px over every gate of the row, the green hole the tie box's bare floor under the metal (trap 26; as at the box of
+the block's Ambiguity 228), as drawn; (b) two metals, the west one ending on g6's gate contact: then g5's output would
+not be on `ck_b` at all (AMB-062 would fall away), and the east piece would need an end of its own. **Working
+assumption (a)**, as drawn, no `?`; the olive strip is what (a) does not explain. Would settle it: the gate row g1-g6
+re-read from the stripped shots (R62; `eof` run 73 claimed 2026-11-29).

@@ -4090,3 +4090,78 @@ packages. (4) No rename proposed; the R8 renames wait for the refresh.
 `out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931 transistors,
 0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no former names
 in the documents. Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
+
+## 2026-11-29 21:49 UTC  Handoffs: `eof` run 72
+
+One handoff file, applied by the coordinator (on Opus 5.5; coordination, no tracing), the last of the 2026-11-29 batch:
+`eof` run 72 (re-read `rl56`, piece `cap5`; waitingforvsync's claim, traced on Fable 5.2 in richtw1's session
+2026-11-25/26; stopped at the gate on 2026-11-26 and merged 3cf49cf on 2026-11-29 after the owner's exception for two
+Opus responses (this journal, 21:06 UTC); **claim released** with it). waitingforvsync has since claimed run 73 (the
+clock gate row's g5 and g6, line B; 12911d5): left as it is. Wiring and a plain diffusion only: no transistor, one
+uncertain item (a `?B`; no equation rests on it); no connection differs from before the run (`tools/sameconn.py
+076c631`). Full extraction on main (3cf49cf is in it and nothing traced has merged since): 2,528 nets, 4,931
+transistors, 0 errors, 0 warnings; 1,047 of 1,464 equations firm; 113 nets joined only through uncertain items, 1,193
+uncertain items (all as after group 5). Spot checks of the overlays: piece `cap5` in the clean and metal shots
+(`cache/scratch/refresh/hR-20261129-eof72-cap5.png`, `-cap5m.png`: the rectangle, the strip and the box between L3 and
+L4, the column north from the end pad (11852,18467)) and the contact (11288,17517) of the re-read line
+(`hR-20261129-eof72-rl56.png`): the drawn shapes lie on the features.
+
+What it establishes (marks as in the tracer's notes):
+
+- **The line named `rst_lat` is as drawn** (re-read `rl56`, R56's first item; review round 86): from the output
+  contact (13695,15325) of `bd1`'s inverter 2 through `bd1`'s four pads, `trunks`' 1x line (contacts (13303,17688),
+  (12850,17691), (11288,17517)) and `cdp4`'s pad row y 17643 to the port (10789,17700); every pad in three shots at
+  3-4x, every metal by the two-chip test, the poly hop on fourteen cuts. With `bd1` run 5's `rst_a_n` = NOR(`rst_a`,
+  `h_eq_r0_q_n`) the path to the gate poly of `bc2`'s rail column is read end to end, so **AMB-062's reading (b) is
+  what the trace gives on a wire read twice**: `eof_w17734` = NOT `rst_lat`, `ck_b` = NOR(`ck_clkn`, `ck_g4`,
+  `eof_w17734`), both firm: `ck_b` held low, outside reset, for the one character per line in which the latched R0
+  match is high (believed, as geometry; the sense in that character rests on `h_eq_r0`'s sense, gate g5 and line B).
+- **Piece `cap5`** (traced; the box's kind uncertain, the block's Ambiguity 229): the bus piece on the clock gate g5
+  runs 80 px east of g5's contact to an end pad (11852,18467) that `clock` did not draw; its poly runs north under two
+  bus metals into a buried-contact box between bus lines L3 (`ck_out`) and L4, and a plain diffusion rectangle
+  (x 11510-11726, y 18282-18402) hangs on it: capacitance on g5's input. No new load or driver of `eof_w17734`.
+- **A wrong join drawn and removed within the run**: the first commit (5ba538c, on the branch only) had a contact of L3
+  on that box, which made `ck_b` = NOR(`ck_clkn`, `ck_g4`, `ck_out`); round 86 refuted it (the green under L3 in the clean
+  shot is the box's bare floor, as under L4's edge over the box's south corners), round 87 checked the fix.
+- **Looked at, not drawn**: line B across g6 (35 px without metal and an olive strip between g6's gate contact and the
+  tie box of its load; the block's Ambiguity 230).
+
+Review: rounds 86 (full; one finding that changed a connection, the L3 contact) and 87 (fix check, no findings), fresh
+Fable 5.2 agents. `notes/operation.md`: the tracer's edits on the branch were taken back with the refuted contact
+(round 86); nothing of the run changes it, and its `ck_b` row's wording waits for the refresh (R59).
+
+Applied: master list rows `eof` (run 72; claim released; Next: what holds `ck_b` low with the wire excluded, the gate
+row (R62), piece `u17690`'s pad and corner, `h_eq_r0`'s sense; R56's other items; items (2)-(6) after run 71; item (1)'s
+gate row claimed as run 73), `clock` (continue) (g5's bus piece's east end, line B across g6, R62, a geometry remark on
+`trace/clock.txt`) and `trunks` (continue) (the 1x line re-read and as drawn; no contact of L3 on the box). **Re-read
+list**: **R62 new** (the clock block's gate row g1-g6 and the bus pieces above it, 11050-12450 x 18440-19060, from the
+stripped shots: read from the metal shot before the traps, g5's bus piece's east end missed, AMB-062 rests on g5 and
+line B; `eof` run 73 takes g5, g6, line B and line A's contact); R56's first item done (the line is right; left
+`lc2_w8450`'s path and the box y 16977-17015; the sentence "one wrong sense on the line ... explains both" now reads
+"the line is right"); R4 extended (that 1x line read at 3-4x, as drawn; the bus piece's east end); R59 extended (`eof`'s
+notes at the merge read Ambiguity 226 with the new reading; the rest of `eof`'s places stand). **Guide**: trap 26
+extended (green under a metal over a buried-contact box's edge is the box's floor, not a contact; the control is
+another metal over the same box). **Ambiguities**: **AMB-071 new** (line B across g6: one line or two; the block's
+Ambiguity 230, offered by the run as a possible entry and taken because AMB-062 now rests on it; working assumption one
+line, as drawn); AMB-062 updated (R56's first item done; reading (b) rests on a wire read twice and on `bd1` run 5's NOR;
+left: g5 and line B, `u17690`'s pad and corner, `h_eq_r0`'s sense); AMB-060 given a short update (R56's first item done;
+left: `lc2_w8450`'s path and the box), though the handoff called it unchanged. The block's Ambiguities 228 (settled) and
+229 stay local. Corrections section in the notes of `clock` (g5's bus piece runs east to the end pad; "neither contact
+is there" confirmed at x 11850; line B across g6, R62). Floor plan: `floorplan.d/eof.txt`'s new line (11505,18277:
+11885,18490, the east end of g5's bus piece) lies in the bus field of `floorplan.txt`, which other pieces still need;
+nothing trimmed. Ports (`tools/ports.py --prefix eof`): 108 meetings, 133 without a partner, as the handoff says; none of
+the run's.
+
+**Not applied, for the owner**: (1) `trace/clock.txt`'s `M 11600,18455:11877,18480`, drawn 7 px past the end pad's ring
+(geometry only; the handoff leaves it; written into the `clock` (continue) row). (2) `bd1` run 5's proposal for
+`ports.d/eof.txt` (`eof_w16432`'s direction `?` -> `in`): still not applied, `eof`'s file, now under run 73's claim. (3)
+`notes/blocks/eof.md`'s Ambiguity 230 does not yet cite AMB-071, nor its run 72 bullets R62: `eof`'s own notes, under an
+active claim; for run 73. (4) The model slip the handoff reports (five responses on Opus 5.5, 2026-11-25 22:43:57-22:44:18
+UTC, one a read-only measurement run again on Fable) is already recorded as the owner's exception (`tools/costs.py`'s
+`EXCUSED`, two responses; the 21:06 UTC entry): nothing further. No rename proposed (`eof_w16213` and `eof_w17734` wait
+for `h_eq_r0`'s sense and AMB-062). No tool proposals.
+
+`out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931 transistors,
+0 errors, 0 warnings; 0 names outside the glossary; 1 open join (`ck_a_u`); `tools/signals.py --docs`: no
+former names in the documents.
+Coverage: 73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.

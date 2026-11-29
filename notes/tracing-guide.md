@@ -456,6 +456,15 @@ Traps, all of them real:
    (6513,7889) is vivid red-orange there with no hole, while both metal shots show ring and bright centre and
    the chip-2 stripped shot a pitted box. On a widened pad with a ring, "no green hole" does not refute a
    contact: the chip-2 stripped shot is the second look (`eof`, 2026-11-19; AMB-041).
+   **Green under a metal in the clean shot is not a contact where the metal lies over the edge of a buried-contact
+   box.** The box's floor, where its poly does not cover it, is vivid green in the clean shot (102-127/153-186/97-114)
+   and pink in chip 2's stripped shot even under a bus line that keeps its width, and the line shows a dim lengthwise
+   bar there. The control must be the same kind of place (another metal over the same box's corner), not the centre
+   line of the neighbouring metal over the poly. Examples: the box (11833-11877, 18342-18386) under bus lines L3 and L4
+   (a contact of L3 drawn there for one commit and refuted by review); probably the tie box of the clock gate g6's load
+   under line B at (12034,18757) (AMB-071). The same green also lies under a metal over plain field where the clean
+   shot has interference colours ((13435,16700)). No earlier block is known to rest on this reading (`eof` run 72,
+   2026-11-25; review round 86; the block's Ambiguity 228).
 27. **A thin metal over a load-tie or node box cannot be shown continuous from these photos;
    record it so the tools see it.** Over each such box a thin metal is dark for 14-55 px in both
    metal shots and the clean shot is greenish under it. Do not leave the stretch undrawn (an
