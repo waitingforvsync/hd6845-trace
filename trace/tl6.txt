@@ -8,6 +8,12 @@
 # Evidence: cache/scratch/tl6/ (views named in the comments; 4x tiles (t1.png and the like) = chip-2 metal over
 # the clean shot); tools/tl5_tracks.py v/h = the metal test in both metal shots and the clean
 # shot's green holes along a straight piece.
+# Run 2 (2026-11-29, a re-read: R43, traps 30, 32, 33): every pad read on its four sides
+# (tools/tl6_padround.py), every vertical metal by the two-chip test, the strip cut for undrawn
+# metals and swept with every package's outlines: found as drawn. Geometry only: nine horizontal
+# stretches of six metals moved 3-6 px onto their measured centres (two cuts each, both metal
+# shots): the arm y 4008, the arm y 6069, the nest's rows y 5786, 5742, 5698, 5655 and the feet
+# y 6156, 6070, 6026. No connection changed (tools/sameconn.py 4daac7b7).
 @requires tl5                      # its east ports; the full extraction (no TRACE) has the other neighbours
 @block tl6
 @w M=12 P=18
@@ -46,15 +52,15 @@ M 5972,6193 y6350
 P 5676,3872 x6225 w=20
 
 # ---- rst_ck: fld's pad (6400,4005): its poly west along y 4003 to a pad (5800,4002) (t1.png,
-# t7.png); metal west, corner (5755,4002), U1 south with a pad (5757,5632) (t10.png) to its
+# t7.png); metal west along y 4008, corner (5755,4008), U1 south with a pad (5757,5632) (t10.png) to its
 # south pad (5755,6065) (t8.png). The pad (5757,5632) is the east end of the row from tl5's
 # pad (5666,5632): the net is rst_ck. The south pad's poly east along y 6065 under U2, bw's
-# metal and the wide metal to a pad (6016,6066) (t9.png); metal east, corner (6105,6066),
+# metal and the wide metal to a pad (6016,6066) (t9.png); metal east along y 6069, corner (6105,6069),
 # south over the rows y 6238 and y 6325 (no contact: t11.png) out of the strip
 P 5800,4003 x6392
 P 5783,3985:5818,4020
 C 5800,4002
-M 5800,4002 x5755 y6065
+M 5800,4008 x5755 y6065
 P 5676,5632 x5757 w=20
 P 5740,5615:5775,5650
 C 5757,5632
@@ -63,7 +69,7 @@ C 5755,6065
 P 5755,6065 x6016
 P 5999,6049:6034,6083
 C 6016,6066
-M 6016,6066 x6105 y6350
+M 6016,6069 x6105 y6350
 
 # ---- tcw_c = the wire `tl5` called w4633 (latch c's output): fld's pad (6318,4135): its poly west along y 4134
 # to a pad (5798,4135) (t2.png, t6.png), the north end of U2's upper piece; that metal south to
@@ -166,7 +172,7 @@ M 5755,6322 y6350
 # ---- tl6_p6101: U8. North pad (6057,2595) (u4.png), its poly north out of the strip; the
 # metal south to y 4395 and a foot east onto the pad (6101,4398) (u1.png) at the top of the
 # field's poly x 6101; the poly south under the eight bus metals to a pad (6101,4830) (u3.png);
-# metal south, corner (6103,5790), east, corner (6233,5790), south, a foot east at y 6152 onto
+# metal south, corner (6103,5786), east, corner (6233,5786), south, a foot east at y 6156 onto
 # a pad (6275,6152) (u6.png); the pad's poly south under the wide metal band y 6195-6243 and
 # ral_stb's metal (no hole: tl5_tracks.py v 6282 6170 6352) out of the strip (v2.png)
 P 6062,2595 y2500 w=20
@@ -178,7 +184,7 @@ C 6101,4398
 P 6101,4398 y4830
 P 6084,4813:6119,4848
 C 6101,4830
-M 6103,4830 y5790 x6233 y6152 x6275
+M 6103,4830 y5786 x6233 y6156 x6275
 P 6258,6135:6293,6170
 C 6275,6152
 P 6282,6152 y6350
@@ -188,8 +194,8 @@ N M 6059,3500 tl6_p6101
 # poly that goes east along y 2518-2542 in the open (poly colour without a break from x 6100 to
 # x 6420 in both metal shots; px.py col 6104 2504 2548) out of the strip. The metal south,
 # a step east at y 4356 to x 6146 (u1.png), south to the pad (6143,4437); the field's poly
-# x 6143 to a pad (6144,4872) (u3.png); metal south, corner (6146,5746), east, corner
-# (6276,5746), south, a foot east at y 6110 onto a pad (6318,6110) (u6.png); poly south out of
+# x 6143 to a pad (6144,4872) (u3.png); metal south, corner (6146,5742), east, corner
+# (6276,5742), south, a foot east at y 6110 onto a pad (6318,6110) (u6.png); poly south out of
 # the strip (v2.png)
 P 6400,2530 x6105 y2552 w=20
 P 6088,2535:6122,2570
@@ -200,7 +206,7 @@ C 6143,4437
 P 6143,4437 y4872
 P 6126,4855:6162,4890
 C 6144,4872
-M 6146,4872 y5746 x6276 y6110 x6318
+M 6146,4872 y5742 x6276 y6110 x6318
 P 6301,6093:6336,6128
 C 6318,6110
 P 6322,6110 y6350
@@ -209,15 +215,15 @@ N M 6103,3500 tl6_p6143
 # ---- tl6_p6187: U10. A metal from the east along y 2573 (across the strip's edge), corner
 # (6146,2573) (u5.png), south, a step east at y 4312 to x 6189 (u2.png), south to the pad
 # (6187,4397) (u1.png); the field's poly x 6187 to a pad (6187,4830) (u3.png); metal south,
-# corner (6190,5702), east, corner (6320,5702), south, corner (6320,6074), east, corner
-# (6363,6074), south to a pad (6360,6152) (u6.png); poly south out of the strip (v2.png)
+# corner (6190,5698), east, corner (6320,5698), south, corner (6320,6070), east, corner
+# (6363,6070), south to a pad (6360,6152) (u6.png); poly south out of the strip (v2.png)
 M 6400,2573 x6146 y4312 x6189 y4397
 P 6170,4380:6205,4415
 C 6187,4397
 P 6187,4397 y4830
 P 6170,4813:6205,4848
 C 6187,4830
-M 6190,4830 y5702 x6320 y6074 x6363 y6152
+M 6190,4830 y5698 x6320 y6070 x6363 y6152
 P 6343,6135:6378,6170
 C 6360,6152
 P 6365,6152 y6350
@@ -226,7 +232,7 @@ N M 6146,3500 tl6_p6187
 # ---- tc2_m6404: U11. A metal from the east along y 2619 (across the strip's edge), corner
 # (6190,2619) (u5.png), south, a step east at y 4272 to x 6233 (u2.png), south to the pad
 # (6229,4437); the field's poly x 6229 to a pad (6229,4872) (u3.png); metal south, corner
-# (6233,5659), east, corner (6363,5659), south, corner (6363,6032), east onto tc2's metal
+# (6233,5655), east, corner (6363,5655), south, corner (6363,6026), east onto tc2's metal
 # (its pad (6404,6107)) (u7.png)
 M 6400,2619 x6190 y4272 x6233 y4437
 P 6212,4420:6247,4455
@@ -234,7 +240,7 @@ C 6229,4437
 P 6229,4437 y4872
 P 6212,4855:6247,4890
 C 6229,4872
-M 6233,4872 y5659 x6363 y6032 x6403
+M 6233,4872 y5655 x6363 y6026 x6403
 
 # ---- lc3_w9947 (tcw's gate line = tc2's metal x 6447): tcw's pad (6275,4405) is the north end of the field's poly
 # x 6275; the poly south to a pad (6274,4832) (u3.png); metal south, corner (6276,5612), east
