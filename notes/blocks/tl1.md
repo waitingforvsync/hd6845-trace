@@ -7,7 +7,27 @@ Package `tl1` (part 1 of 6 of the top-left logic). Trace: `trace/tl1.txt`. Views
 
 ## Status
 
-2026-11-29 04:16 +0000, **run 9** (Tom Seddon, on Claude Fable 5.2; three pieces, `tua`, `tub`, `tinv`: the load ties of AMB-026, on
+2026-11-29 05:01 +0000, **run 10** (Tom Seddon, on Claude Fable 5.2; one piece, `tnor`: the load of `rcs_e4`'s NOR and its tie, on top
+of what is described below, which stands). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings; no
+connection changed (`tools/sameconn.py`: identical); the load's size changed (66/40, was 28/38); 1,253 uncertain
+items in the full trace (three fewer); 1,008 of 1,464 equations firm (unchanged: below).
+
+- **The tie of the wide NOR's load is read at its own place and is as drawn in its connections: firm now** (Logic,
+  "The wide NOR's load and its tie"). The plate's poly runs on south of the diffusion as a lower band, and a box
+  hangs below the band; the node's diffusion reaches the box by a tail that runs south **east of thin metal W**
+  (it was drawn under W's east side, uncertain) and opens east into the box. The box's centre reads in all four
+  shots like the centres of the inverter's tie (run 9) and of `tla`'s inverter tie.
+- **The load is a strong one, 66/40.** The plate is one poly from y 4829 to y 4932, and the two lines across it
+  (y 4842-4848, y 4910-4916) are the edges of a diffusion as tall as the VCC box it comes from; it was drawn as a
+  strip of 28.
+- **Every item of `rcs_e4`'s gate is now drawn without `?`.** `tools/unsure.py --equations rcs_e4` still says
+  DEPENDS, but only in the name of the second input: `NOR(tl1_w4678, tl3_e3550)` with the uncertain items,
+  `NOR(tl1_w4678, tl1_w4937)` without. `tl1_w4937` is `tl3_e3550` through `tl3`'s thin metal x 3948-3962
+  (`tl3_tm3955`, six stretches over load-tie boxes: trap 27, not this package's).
+- Not done in the strip: nothing that can be read from these photos (Not done: thin metal W; the cell masters'
+  re-read item R35(b)).
+
+Earlier status (2026-11-29 04:16 +0000, **run 9** (Tom Seddon, on Claude Fable 5.2; three pieces, `tua`, `tub`, `tinv`: the load ties of AMB-026, on
 top of what is described below, which stands). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings;
 no transistor and no connection changed (`tools/sameconn.py`: identical); 1,008 of 1,464 equations firm (was 1,004).
 
@@ -25,7 +45,7 @@ no transistor and no connection changed (`tools/sameconn.py`: identical); 1,008 
   join** (it was an assumption through one tie). `tl1_w4678` and `tl1_w4703` are marked only by their enable's
   name (`tl1_w3594` is `rst_ck` through `tl3`'s uncertain thin metal, AMB-033), `tl1_w6022` only by run 6's one
   uncertain stretch of its clear's metal. `rcs_e4` stays marked: its own load's tie is the one not read yet.
-- Not done: the wide NOR's load tie (2712-2744, 4906-4960), mapped only.
+- Not done then: the wide NOR's load tie (2712-2744, 4906-4960), mapped only (read in run 10).
 
 Earlier status (2026-11-29 03:33 +0000, **run 8**; Tom Seddon, on Claude Fable 5.2; one piece, `frc2`, on top of what is described below,
 which stands). Full extraction 2,528 nets (was 2,532: four joins), 4,931 transistors, 0 errors, 0 warnings; no
@@ -120,7 +140,7 @@ strip's north edge and a second wide metal x 2733-2785, which is VSS (a leg of t
 not drawn; the wiring west of x 2260 below y 2600 is surveyed only: see Not done.
 
 ```
-rcs_e4    = NOR(tl1_w4678, tl1_w4937)     (2607,4852), (2607,4936)   marked: only the load's tie is uncertain
+rcs_e4    = NOR(tl1_w4678, tl1_w4937)     (2607,4852), (2607,4936)   every item firm (run 10: the tie is read); marked only by the name of its second input (tl1_w4937 is tl3_e3550 through tl3's thin metal)
 tl1_w3636 = NOR(tl1_w3594, ck_out)     (2570,3592), (2570,3678)   firm
 tl1_w4243 = NOT tl1_w4287                 (2626,4284)                firm (run 9: the tie is read)
 second latch (y 4340-4800):
@@ -243,11 +263,10 @@ rcs_e4 = NOR(tl1_w4678, tl1_w4937)
   south to y 5459, east to a pad with a contact (2521,5459); from there a poly row east along
   y 5450-5470 under the foot of the cluster. It is straight to x 3400 at 1.44x (`f2.png`) and
   goes on east into the second crossing field. Drawn to x 2817. Source not found.
-- Load: node east under thin W to a plate x 2732-2770, y 4848-4914 and the VCC box under R2
-  (contact (2800,4882)). No diffusion edge crosses the plate in the metal shots, so the
-  channel may be as wide as the plate is tall (strong load, W/L up to 66/38); drawn 28-34/31-38.
-  The plate's tab and its tie to the node (heavy box 2722-2765, 4915-4965 in both shots, 6x
-  `u8d.png`) are not resolved: `?`.
+- Load: the node runs east under thin W into a diffusion as tall as the VCC box under R2 (y 4847-4913; contact
+  (2800,4882)), which the plate (one poly x 2732-2772, y 4829-4932) crosses: 66/40, a strong load. The plate's
+  lower band and a box below it tie the plate to a tail of the node's diffusion. Read in run 10: "The wide NOR's
+  load and its tie" below. (Until then: a strip of 28 under a plate y 4848-4914, the tab and the tie uncertain.)
 
 So `rcs_e4` is high only while both `tl1_w4678` and `tl1_w4937` are low. `tl1_w4678` is the
 output of the unit above (low when `rcs_x1` is high, or `tl1_w3594` and `tl1_w4360` are
@@ -1103,6 +1122,64 @@ read). `tl1_w4287` and `tl1_w4095` are no longer among the nets joined only thro
 x 2693 with no line between them, 20 px wide where the cell draws 13 and reaching 5-7 px further west. It lies on
 field; no transistor changes. Not changed in the cell (every copy would move).
 
+### The wide NOR's load and its tie, read at its own place (traced, run 10; firm)
+
+The piece `tnor`. Views: `r10_q5.png` (5x, four shots), `r10_ctx.png` (3.2x), overlay `r10_ov.png` (5x); at 6x the
+shots are too blurred (`r10_box6.png`), so the junctions are read from numbers: `cache/scratch/tl1/r9_map.py` (character
+maps of several channels side by side) and `tools/px.py`. Nothing lies over the load but thin metal W (x 2688-2703,
+its east edge line x 2704-2711 in both metal shots) and R2 (from x 2778): the plate, the tail and the box are in the open.
+
+- **The plate is one poly from y 4829 to y 4932, x 2732-2772, and the diffusion under it is y 4847-4913.**
+  `tools/px.py col 2750 4808 4940 2 metal,metal1,acid,acid1b`: field to y 4818, the poly's top outline y 4822-4828,
+  orange y 4830-4840 (chip 2 148-176/104-111/53-65, chip 1 122-174/75-84/39-51), a line y 4842-4848, orange
+  y 4850-4908, a line y 4910-4916, orange y 4920-4930 (141-161/102-118/47-67), dark from y 4932. Each line is single,
+  6-7 px (minimum 31-45): an edge under the poly, not a gap between two polys (which would be two lines with ground
+  between). The two are in line with the top and bottom edges of the VCC box under R2 (drawn y 4845 and y 4916 since
+  the first run), and the clean shot under R2's margin is tan at x 2776-2779 on the rows y 4865 and y 4895. So the
+  channel is 66 wide and 40 long. The cap north of the diffusion (y 4829-4842) is closed: field north of it, and
+  the clean shot is pink (field) under W and under R2 on its row (`px.py row 4835 2694 2800 3`); the lower band
+  (y 4917-4932) ends at x 2772 with pink under R2 beyond it (`px.py row 4925 2764 2800 3`).
+- **West of the plate the diffusion is as tall, x 2706-2731.** `px.py col 2717 4836 4972 4`: plain from y 4852 to y 4908
+  in chip 2 (147-174/119-133/81-89), chip 1 (140-154/99-111) and chip 2's stripped shot (107-144/74-111), with no
+  line across at y 4880 or y 4908, where the strip drawn until now would have had its edges.
+- **The node's strip under W opens into it on its own rows.** `px.py row Y 2692 2720 2 acid1b` for Y = 4888, 4894, 4900,
+  4906: flat tan from x 2692 to x 2710 (189-199/154-183/130-141) with no dip, where the rows y 4866, 4874, 4920, 4934
+  dip to 87-124 at x 2704-2708 (the diffusion's west outline) and are pink under W (field). In the two chip-2 shots
+  W's edge line and the boundary of its ghost lie on this join and show nothing either way.
+- **The tail: the diffusion's west part runs on south, x 2706-2722, to y 4955, east of thin W.** `px.py col 2717`: no
+  line across it at y 4912 in any shot (chip 2 163, 158; chip 1 146, 141; chip 2's stripped shot 123, 123;
+  `px.py col 2712 4836 4972 4 acid1b`: 181, 184), bottom line y 4956-4960. It is not poly (chip 2 red minus green
+  13-46 with blue 63-89, the plate 46-56 with blue 50-64) and not field (chip 2's stripped shot red minus green
+  24-47 all down it, 3-19 on the field south of it; under W's margin the clean shot is cream, 177-194/145-160/
+  101-122, where the field south of the box reads 112/135/105 at the same x). Under W beside it the clean shot is
+  pink: the tail is not under W (the uncertain tail drawn until now, x 2702-2728, was half under it). The NOR's two
+  gate rows end at x 2697 under W; no row crosses the tail (the clean shot at x 2712 has no line between y 4908 and
+  y 4952).
+- **The box** hangs below the west part of the lower band: outline x 2720-2758, y 4934-4960 (top band y 4932-4942,
+  east outline x 2752-2758, bottom y 4956-4960, and a lower ring y 4960-4967 of the box's own width: a concentric
+  box). Inside, at y 4943-4955, a west cell x 2722-2729, a bar x 2730-2735 and the centre x 2737-2749.
+  **The centre is that of a tie box of this build** (`px.py pt`, chip 2 metal / chip 1 metal / chip 2 stripped /
+  clean): here (2743,4949) 158/141/84, 141/124/56, 162/149/99, 96/75/62; the inverter's tie (2730,4308), firm since
+  run 9, 166/130/81, 138/123/75, 159/140/85, 73/73/57; `tla`'s inverter tie (2730,3267) 157/132/80, 137/124/74,
+  149/143/89, 70/55/49. Band, 10 px of dark, centre is the inverter tie's row pattern too (`r9_map.py 2704 2770 4906
+  4968 2 metal:r,metal:b,metal1:r,acid:r,acid:rg,acid1b:r` against `r9_map.py 2694 2760 4262 4324 2 ...`).
+- **The tail opens east into the box at y 4943-4955.** `px.py row 4946 2704 2762 2 metal,acid`: in chip 2's metal shot
+  the tail 147 (x 2716), a saddle of 103 at x 2722, the west cell 113; the same cut on the rows above the box falls
+  to 53 (row 4926, x 2726) and to 24 (row 4938). In chip 2's stripped shot there is no dip at all (100, 114, 114, 118,
+  132, 139 from x 2716 to x 2726). The clean shot is dark at x 2718-2726 on the rows y 4926 and y 4946 alike (in the
+  open beside a thin metal: trap 28) and decides nothing; chip 1's metal shot is black over the tail's lower end
+  (x 2706-2720, y 4936-4960: dirt, its stripped shot has the tail there).
+- **Nothing else leaves the box.** East of it a plain column x 2760-2774, y 4934-4962 with field colour in all four
+  shots (164/138/89, 139/114/80, 151/137/98, 128/119/72 at (2765,4948)), open to the field south; the lower ring is
+  no row passing (dim only from x 2720 to x 2758; `r9_map.py` rows y 4962-4966); field from y 4970.
+- **The west cell and the bar are not decided** (the tail's tongue with the poly's edge on it, or the poly on bare
+  silicon with an inner edge): either way the box joins the plate's poly to the tail. Not seen, as at every tie:
+  poly through the box's dark top band.
+
+Drawn firm (no cell here, so the items replace the uncertain ones): the strip to x 2712, the diffusion (2706-2785,
+4847-4913), the plate (2732-2772, 4829-4932), the tail, its tongue, the poly down into the box, the box
+(2720-2758, 4937-4958). `tools/sameconn.py f304e0e0`, package and full: connections identical.
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1140,7 +1217,7 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   outlines continue across. If it were a break, the output contact would be cut off from
   the load. Drawn firm; review round 1 could not decide it either.
 
-- **The load of `rcs_e4`'s gate**: its width (28 to 66) and the tie of its gate (see above).
+- **The load of `rcs_e4`'s gate**: its width and the tie of its gate: **read, run 10** (66/40; the tie firm). What is left is below ("Run 10").
 - **The joins across R1's west edge** (x 2600) in the wide NOR: as in `tla`.
 - **The dark dots on R1** at (2625,2855) and on the wide metal at (2765,2820), (2775,2905) in
   the chip-2 metal shot, where the three rows pass under: no pad in the clean shot; taken as dirt.
@@ -1251,18 +1328,32 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   shots and from the copies.
 - **Run 9: the firm ties lie on the cells' uncertain ones.** Each place has both. It is deliberate (Logic, run 9):
   the uncertain ones belong to the copies in other packages.
+- **Run 10: the wide NOR's tie is drawn firm**, where it was uncertain. Seen: the plate's poly down to the box's
+  top band, the box and its centre (like two firm ties' centres in all four shots), the tail open into the box.
+  Not seen: poly through the top band of 10 px. If the tie were not there, the plate of `rcs_e4`'s load would hang.
+- **Run 10: what the box's west cell and the bar x 2730-2735 are is not decided** (Logic, run 10). The bar is a real
+  line (chip 2 69-95, where the saddle between tail and west cell is 103 and the box's outlines 24-67), 6 px wide.
+  If it were field between two separate things, the tail would end in the west cell on nothing and the box would
+  tie the plate to nothing; a gap of 6 px is also under what separates any two features here.
+- **Run 10: the join of the node's strip to the load's diffusion at W's east edge (x 2704-2711) is seen in the
+  clean shot only** (no dip on the strip's rows); in both metal shots W's edge line lies on it and in chip 2's
+  stripped shot the boundary of W's ghost. If it were cut, the load would have no node side at all.
+- **Run 10: the tail is read as diffusion by exclusion** (not poly in chip 2's metal shot, not field in chip 2's
+  stripped shot and under W's margin in the clean shot) and by its being one plain area with the diffusion west of
+  the plate. In the open the clean shot shows it dark grey to grey-green, not the green of a large diffusion
+  (a narrow one in the open: trap 4).
+- **Run 10: chip 1's metal shot is black at (2706-2720, 4936-4960)**, over the tail's lower end. Taken as dirt on
+  that die's metal shot: its stripped shot shows the tail there.
 
 ## Not done
 
 - The four `?` ties of the latch gates' loads: **done, run 9** (Logic): read at all three places each and drawn
   firm outside the cells. The cells' own uncertain ties remain for the copies in `tl3`, `tl4`, `lc1`, `lc2`, `bc2`,
   each of which is to be read at its own place (the handoff says so).
-- **The wide NOR's load tie, (2712-2744, 4906-4960): the next piece.** It keeps `rcs_e4` marked. Mapped in run 9
-  (`cache/scratch/tl1/r9_map.py 2682 2790 4836 4974 3 metal:r,metal:b,metal1:r,acid:r,acid:rg,acid1b:r,acid1b:rg`;
-  the scratch survey's "tnor"), not read: thin W is at x 2688-2700; plain ground x 2706-2727 from y 4851 to y 4950;
-  the plate is open poly x 2733-2770, y 4851-4908, with a dark line y 4911-4917 below it and poly again at
-  y 4918-4932 (x 2733-2766); a plain patch at (2730-2742, 4945-4956) and a plain column x 2757-2769, y 4935-4962.
-  It is a build of its own (no control): it needs views at 5-6x in four shots as well as the numbers.
+- The wide NOR's load tie: **done, run 10** (Logic, "The wide NOR's load and its tie"): read and drawn firm, the
+  load 66/40. `rcs_e4`'s equation is marked now only in the name of its second input, by `tl3`'s thin metal
+  x 3948-3962 (`tl3_tm3955`, six stretches over load-tie boxes), which is `tl3`'s and cannot be shown continuous
+  from these photos (trap 27).
 - **Thin metal W (x 2689-2703): its pieces and contacts. Two passes made (2026-11-17), not
   decided, nothing drawn; `rcs_u3288_n` and `rcs_thin_w` stay two names.** By the rule of two
   honest passes this stops here; what is established, for whoever has a new method:
@@ -1353,7 +1444,7 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   re-checked in one mosaic at 3x in both shots (`k_metal.png`, `k_acid1b.png`): ring with a bright
   centre, pad with a green centre, in all six. The other pads were read at 2.05-2.5x only.
 - The tie of the plate's tab in the two marked loads: the inverter's (2712-2748, 4291-4318) is **done, run 9**; the
-  wide NOR's (2712-2744, 4906-4960) is the next piece (above).
+  wide NOR's is **done, run 10** (the box is (2720-2758, 4934-4960), the tail east of thin W).
 
 ## Review
 

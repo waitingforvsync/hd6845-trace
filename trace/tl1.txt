@@ -128,21 +128,33 @@ P 2500,4884:2577,4904
 P 2482,4878:2520,4910
 C 2500,4894
 M 2500,4882 y5232
-# load: the node runs east from under the rail (y 4880-4908; x 2665-2682 is the gap between R1
-# and thin metal W, where the clean shot shows only the gap's dark outline) to a plate
-# x 2732-2770, y 4848-4912 and on to the VCC box under R2 (contact (2800,4882)). The plate
-# shows no diffusion edge across it in the metal shots (profile down x 2752), so the channel
-# may be as wide as the plate is tall (a strong load, like rcs_u3288_n's); drawn at the width
-# of the node's strip. The plate's tab (2722-2760, 4918-4958) and its tie to the node are
-# not resolved: drawn uncertain.
-D 2660,4880:2740,4908
-D 2736,4880:2785,4908
+# load (run 10, 2026-11-29: read at its own place; it was a strip y 4880-4908 under a plate y 4848-4914, with an
+# uncertain tail x 2702-2728, tab and box (2712-2744, 4906-4960)). The node runs east from under the rail
+# (y 4880-4908; x 2665-2682 is the gap between R1 and thin metal W, where the clean shot shows only the gap's
+# dark outline), under thin W (tan y 4884-4908 in the clean shot) and opens on its own rows into the load's
+# diffusion: the clean shot is flat tan from x 2692 to x 2710 on the rows y 4888-4906, where the rows above and
+# below dip to 87-124 at x 2704-2708. That diffusion is one band y 4847-4913 from W's east edge to the VCC box
+# under R2 (contact (2800,4882)): the plate is one poly x 2732-2772 from y 4829 to y 4932, crossed by two single
+# edge lines (y 4842-4848 and y 4910-4916, 6-7 px; px.py col 2750 4808 4940 2) that are in line with the VCC
+# box's edges, orange above, between and below them in both metal shots; west of the plate the ground is plain
+# from y 4850 to y 4910 with no line across it (px.py col 2717 4836 4972 4). So the load is 66/40, a strong one.
+# The tie: the diffusion's west part runs on south as a tail x 2706-2722 east of thin W (not under it) to y 4955,
+# with no line across it at y 4912 in any shot, and opens east at y 4943-4955 into a box (outline x 2720-2758,
+# y 4934-4960) that hangs below the plate's lower band: a saddle only between tail and box in chip 2's metal
+# shot (103 against 147 and 113; the same cut falls to 53 and 24 on the rows above the box), nothing at all in
+# chip 2's stripped shot. The box's centre (x 2737-2749, y 4943-4955) reads in all four shots like the centres
+# of the inverter's tie above and of tla's inverter tie; between it and the tail's tongue a bar x 2730-2735.
+# Band / 10 px of dark / centre is the row pattern of the inverter's tie. Not seen: poly through that dark top
+# band (as at every buried contact). Nothing else leaves the box: field east (x 2760-2774) and south of it.
+D 2660,4880:2712,4908                 # the node's strip from under R1, under thin metal W
+D 2706,4847:2785,4913                 # the load's diffusion, full height, from W's east edge under the plate to the VCC box
 D 2780,4845:2832,4916
 C 2800,4882
-P 2732,4848:2770,4914
-?P 2722,4910:2760,4958
-?D 2702,4904:2728,4958                # tail east of thin W (u8d.png, 6x: under thin W it is field or poly, not tan)
-?B 2712,4906:2744,4960
+P 2732,4829:2772,4932                 # the plate, running on over both edges of the diffusion (cap y 4829-4842, lower band y 4917-4932)
+D 2706,4908:2722,4956                 # the tail south, east of thin W
+D 2716,4943:2740,4955                 # its tongue east into the box
+P 2734,4926:2754,4956                 # the plate's poly down into the box
+B 2720,4937:2758,4958
 
 # ====================================================================
 # West column, y 4590-4800: the gate that drives tl1_w4678 (first input of rcs_e4's NOR).
