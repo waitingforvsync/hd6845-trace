@@ -275,13 +275,13 @@ P 6418,14784 x7550 w=24
 N M 6212,10800 lc3_w9947
 N P 7400,14784 lc3_w9947
 
-# line 5: lc2_w8450 (lc3 names its metal lc2_w8907, an alias: the ripple counter's clear, NOT lc1_w7170)
+# line 5: lc2_w8907 (the ripple counter's clear, NOT lc1_w7170; labelled lc2_w8450 until eof run 79, when that name's net, latch B's data, was found to be another)
 M 6256,10394 y11664 x6083 y12553 x6018 y14744 x6373 w=14
 P 6345,14723:6387,14759
 C 6365,14741 s=24x24
 P 6377,14740 x7550 w=24
-N M 6256,10800 lc2_w8450
-N P 7400,14740 lc2_w8450
+N M 6256,10800 lc2_w8907                    # (eof run 79: this line is on the clear's net, which is no longer one net with lc2_w8450)
+N P 7400,14740 lc2_w8907
 
 # line 6: rst_c (the input of lc3's inverter that drives lc1_w7170)
 M 6299,10394 y11708 x6126 y12596 x6061 y14700 x6416 w=14

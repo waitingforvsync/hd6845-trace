@@ -262,14 +262,16 @@ P 6258,8742 y8758 x6285 6450,8923 w=20      # east along y 8750-8768 to x 6285, 
 # ====================================================================
 # The gate column south of latch B (x 5545-5848, y 8880-9256): two gates on one column of diffusion under the VSS
 # rail, crossed by five poly rows from the west (redrawn after review round 5).
-#   lc2_w8450 = NOT lc2_w8474                                              (latch B's data: row 1; drain A, upper load)
+#   lc2_w8907 = NOT lc2_w8474                                              (row 1; drain A, upper load; the output leaves by the row y 8898-8915. NOT latch B's data: eof run 79)
 #   lc2_w9125 = NOT( lc2_w9034 AND lc2_w9079  OR  lc3_w9299 AND lc2_w9210 )   (node D, lower load: rows 2-5)
 # Under the rail (railprof.py 5662 5702 8880 9240 and 9195 9320): drain A y 8913-8936 | row 1 | node B (VSS: one
 # long contact under the rail) | row 2 | node C | row 3 | node D (no contact: the lower load's node) | row 4 |
 # node E | row 5 | node F (VSS: on south to the contact (5680,9264) of lc3's upper inverter). Nodes C and E are the
 # middles of the two series pairs. Views h1-h13, k1; overlays o5_a, o6_a, o7_a; survey.md.
 # -- the two thin metals beside the rail
-M 5558,8480 y8607 x5626 y9256 w=16          # west: latch B's data metal; the contact on drain A's box lies in its run; on south into lc3 (lc3_m5626)
+M 5558,8480 y8607 x5626 y8890 w=16          # west: latch B's data metal, south to the inverter's output box
+?M 5626,8888 y8942 w=16                     # over the output box (5608-5640, 8904-8930): NO CONTACT (eof run 79, 2026-11-30: the box is the inverter's buried-contact output box, the same build and the same look in all four shots as lc3_inv's two boxes 428 and 521 px south under this same metal, which lc3 reads as no contact; one metal on all three would short lc1_w7170 to its own inverse). Both metal shots are dark over it but for a bright spot (y 8906-8916): uncertain metal (tracing guide, trap 27)
+M 5626,8940 y9256 w=16                      # ... and on south into lc3 (lc3_m5626)
 M 5756,8067 y8114 w=14                      # east: from lc1 through latch B and over this column into lc3 (lc3_m5756); no contact found on it in the strip
 ?M 5756,8114 y8548 w=14                     # inside latch B it is dim and 5 px west of its line
 M 5756,8548 y8932 w=14
@@ -283,7 +285,7 @@ N M 5756,9125 lc3_m5756
 # -- the inverter: drain A, a band under the rail above row 1 with a narrow arm west to a contact box under the west
 # thin metal and a narrow arm east through the gap to the upper load
 D 5608,8904:5640,8930
-C 5622,8910 s=16x14
+# (eof run 79: the metal contact `C 5622,8910 s=16x14` drawn here is taken out: see the west thin metal above. Drain A leaves by the row y 8898-8915 alone)
 D 5630,8913:5762,8929
 D 5650,8913:5708,8970                       # the band, the channel under row 1, into node B
 D 5752,8911:5776,8936
@@ -383,7 +385,7 @@ P 5377,8898:5604,8915
 N P 5500,8907 lc2_w8907
 ?P 5598,8899:5612,8914
 ?B 5604,8897:5614,8916
-@alias lc2_w8450 lc2_w8907
+# (eof run 79: `@alias lc2_w8450 lc2_w8907` is taken out. The row and the fourth line are the inverter's OUTPUT, lc2_w8907 = NOT lc1_w7170, the ripple counter's clear; lc2_w8450, latch B's data metal, passes over the box without a contact and is another net)
 
 # ====================================================================
 # Gate 9 of lc1's gate column (x 4755-5145, y 8030-8160): an inverter of the same build as lc1's gates 7 and 8.
