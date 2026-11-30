@@ -1909,7 +1909,9 @@ transistor, no uncertain item; **one join: `ck_g6` is the horizontal counter's l
   `tl5_w2722`'s), 4,931 transistors, 0 errors, 0 warnings; `tools/unsure.py --equations tl5_w2722`,
   `tl4_w3113`, `bc2_w14876`: FIRM; `tools/unsure.py --names tl5_w2722,rc_l3,bc2_w14912`: 0 nets joined only
   through uncertain items; `tools/signals.py`: 0 names outside the glossary, 0 open joins.
-- **Review round 90** (full, a fresh Fable 5.2 agent): in the Review section.
+- **Review round 90** (full, a fresh Fable 5.2 agent): no finding that changes a connection; two findings about
+  what the notes' Not done left out (an undrawn wire of another net inside the claimed strip; six more undrawn
+  wide metals over the rows), confirmed and written into Not done; the trace is unchanged, connections identical.
 
 ## Inventory
 
@@ -13811,6 +13813,56 @@ ends `connections identical` (2,529 nets, 4,931 transistors, 0 errors, 0 warning
 
 Round 89: no findings that change a connection.
 
+### Round 90 (full review; run 75, piece `rcl3`; 2026-11-30, ended 08:45 +0100 after 14 minutes, at commit a1341435)
+
+One fresh Fable 5.2 agent (general-purpose), briefed with the eleven claims of the piece (the four poly rows
+and that no metal over them contacts them, the seven pads with their contacts, the five metal pieces, the T
+and the branch onto `bc2`'s pad, the three names on one net and the two equations) and told to suspect: row
+A under the east wide metal (x 7655-7720) and under the west one; each of the seven pads (a real contact?
+the end of what reaches it? pad 3, dark in chip 1's metal shot); the twenty-six crossings of rows B, C and D
+and row D's open stretch; the T and the two corners; the branch over the two poly rows and its end on `bc2`'s
+pad; the track x 11592 (read mostly by text tools and one 0.8x view), its corner and the join onto `mra`'s
+metal; the join onto `busl`'s row at x 7550. Images `cache/scratch/eof/review-90/` (26); the brief is
+`cache/scratch/eof/review-90/brief.md`.
+
+What it checked: the join at x 7550 at 5x in four shots (one row, same edge lines, no step); row A under the
+east wide metal at 6x (no contact: the specks are 12 px rings 17 px apart between the chips, the row keeps
+its width, line 2 at y 14394 is as green at the same x); the seven pads at 4x (ring and bright centre, a
+hole in the clean shot, field or open poly on every other side; pad 3 in chip 2's metal shot and all three
+stripped shots; a blob at (11583,14592) south of pad 7 is dirt on chip 2); the twenty-six crossings of rows
+B, C and D (no metal widens, no hole; `railprof.py` gives poly over field under every wide metal; field on
+both sides of the open stretches of rows A, B and D); every metal stretch by a two-chip map (one metal each,
+no branch but the T; the T and both corners single pieces at 4x); the branch (constant width over both poly
+rows with solid poly beneath; ends on `bc2`'s pad, nothing leaves west or south); the track x 11592 mapped
+every 6 px from y 13014 to y 14545 (continuous, 12-14 px wide, about 30 px clear of the metal west of it,
+over an unbroken pink strip; a bar at (11592,14145) on chip 2 only); the corner (11592,13007) to `mra`'s
+contact at 5x in three shots (one metal); the extraction (0 errors, 0 warnings, the equations as claimed).
+
+Findings, each checked by the tracer:
+
+1. **An undrawn wire of another net inside strip 2**: a poly row y ~14688-14706 from the west on a pad with a
+   contact at about (10140,14695), its metal east to a corner near (10226,14700) and south on x ~10218-10234;
+   in no trace file, and not in the run's Not done (coverage only: 120 px clear of this wire, joins nothing).
+   Confirmed (`r75_f1`, 3.2x, two shots, every trace outlined; `tools/tl5_others.py 10100 14670 10250 14760`
+   lists only `bc2`'s pad and metal further south). Not drawn here (another net, `bc2`'s region): written into
+   Not done, item (e), and the handoff.
+2. **Not done item (d) was incomplete** (a note only): besides the two wide metals over row A, the six wide
+   metals over rows B and C (x 8335-8385, 8420-8472, 8505-8555, 9462-9510, 9550-9598, 9638-9688) are in no
+   trace file at y 14325-14375, and the two rails over row D are drawn only from y 14590 south. None has a
+   contact on the rows, so nothing joins. Confirmed (`tools/tl5_others.py 8330 14325 8560 14375`, `9455
+   14325 9695 14375`, `10540 14540 10775 14590`: no `M` in the first two, `trace/eof.txt`'s two rails from
+   y 14590 in the third). Fixed in Not done, item (d).
+
+Not checked by the reviewer: pad 3 in chip 1's metal shot (blotted); chip 2's stripped shot under the wide
+metals (fringes only); what the wide metals are; `busl`'s row west of x 7545 and `mra`'s poly east of its
+contact.
+
+Connections before and after the fixes of this round (against a1341435, the reviewed commit; the trace file
+is unchanged, the fixes are in the notes): `tools/t.sh eof sameconn.py a1341435` ends `connections identical`;
+`.venv/bin/python tools/sameconn.py a1341435` ends `connections identical` (2,527 nets, 4,931 transistors, 0 errors, 0 warnings before and after).
+
+Round 90: no findings that change a connection.
+
 ## Not done
 
 - **Next (after run 75)**: item (b) of the list after run 74 is done for the row counter (piece `rcl3`:
@@ -13822,9 +13874,17 @@ Round 89: no findings that change a connection.
   tie (AMB-068), the counter cell's next-value network on node `m` (`mra` (continue)), and for `rc` what
   `tl3_e4243` and `tl4_w3178` are high for (`tl3_e4243` = NOR(`rcs_mv`, `rst_ck`); `tl4_w3178` is the output
   of `tl4`'s second latch on it); (c) `bc2`'s latch unit a now has its data; its enable `bc2_w14955` and unit
-  b's data and enable are as before (runs 56-61); (d) the two wide metals x 7580-7620 and x 7668-7708
-  (y ~14020 to ~14900) over the thirteen bus rows are in no trace file (`bc1` (continue): Ambiguity 239);
-  (e) items (c) and (d) of the list after run 74 below.
+  b's data and enable are as before (runs 56-61);
+  (d) **wide metals over this wire's poly rows that are in no trace file where they cross it** (review round
+  90; none has a contact on the rows, Ambiguity 239): x 7580-7620 and x 7668-7708 (y ~14020 to ~14900, over
+  the thirteen bus rows; `bc1` (continue)); `bc1`'s three rails x 8335-8385, 8420-8472, 8505-8555 and `bc2`'s
+  three wide metals x 9462-9510, 9550-9598, 9638-9688 at y 14325-14375; `bc2`'s VSS and VCC rails
+  (x 10548-10598, x 10722-10770) north of y 14590, where `trace/eof.txt` begins them (row D passes under them
+  at y 14557-14576); (e) **an undrawn wire of another net inside this run's strip** (review round 90; `bc2`'s
+  region): a poly row y ~14688-14706 arrives from the west on a pad with a contact at about (10140,14695),
+  whose metal runs east to a corner near (10226,14700) and south on x ~10218-10234 (`r75_f1`, 3.2x; 120 px
+  clear of this run's wire; probably one of the lower lines of the 13-line bus, not followed);
+  (f) items (c) and (d) of the list after run 74 below.
 
 - **Next (after run 74)**: item (a) of the list after run 73 is done (piece `l3h`: `ck_g6` is the horizontal
   counter's line L3, drawn end to end; the open join, old name `ck_a_u`, is closed). Open, in order: (a) **what the
