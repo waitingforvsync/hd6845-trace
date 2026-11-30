@@ -2167,7 +2167,7 @@ x 3948-3962, AMB-032).
   shows the lines less deep than chip 2's; what the test cannot see).
 - Full extraction: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings (unchanged: no shape moved).
 
-Run 83 (richtw1's session, Claude Fable 5.2; 2026-11-30 16:03 +0100 on). A re-read, no new geometry: twenty
+Run 83 (richtw1's session, Claude Fable 5.2; 2026-11-30 16:03 to 16:43 +0100). A re-read, no new geometry: twenty
 uncertain items of `trace/tla.txt` drawn firm. The user's priority of 2026-11-30, item 1, continued (the marked joins
 the step logic rests on, each re-read at its own place): **`rcs_u3425`'s feedback** (AMB-022) and **`sl_l3` = NOT
 `rcs_u3288`** (thin metal W).
@@ -15544,7 +15544,7 @@ The fixes change no shape (comments in `trace/tl3.txt`, the notes, the tool):
 
 Round 97: no findings that change a connection.
 
-### Round 98 (run 83: piece `fb`; a full review; 2026-11-30 16:20 to 16:36 +0100; reviewed at 73b5c0f0)
+### Round 98 (run 83: piece `fb`; a full review; 2026-11-30, started after 16:19 +0100, reported after 15 minutes; reviewed at 73b5c0f0)
 
 One fresh agent (Claude Fable 5.2), briefed with the piece's claims (the gate and its foot; the foot through the tie
 box's east outline, so `rcs_u3425` = NOR(`rcs_b1`, `rcs_bc3460`); thin E over the box without a contact) and told
@@ -15577,7 +15577,7 @@ decides nothing here; thin E's continuity over the box stays `?M`.
 
 Round 98: no findings that change a connection.
 
-### Round 99 (run 83: pieces `w`; a full review; 2026-11-30 16:20 to 16:40 +0100; reviewed at 73b5c0f0)
+### Round 99 (run 83: pieces `w`; a full review; 2026-11-30, started after 16:19 +0100, reported after 20 minutes; reviewed at 73b5c0f0)
 
 One fresh agent (Claude Fable 5.2), run beside round 98 on the other piece (a different build, so not one batch),
 briefed with the claims (W one metal from its corner to its end pad; continuous, no pad, no contact across the
