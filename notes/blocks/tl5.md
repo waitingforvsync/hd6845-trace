@@ -840,6 +840,40 @@ After the fix (commit before it 3efb165):
 
 Round 5: no findings that change a connection.
 
+### Run 6: thin metal W across its dark stretches (piece `w`)
+
+Round 6 (full review of the piece `w`, 2026-11-30 11:10 -0600, one fresh agent on Claude Fable 5.2, at commit
+211729e; 22 images in `cache/scratch/tl5/review-6/`). A reading with no geometry change: W one metal from pad to
+pad, no contact between. Told to suspect: the six stretches at the three latch-top boxes (no line there certainly
+the metal's own; whether the comparison with copies with no metal is fair); the three upper tie boxes (chip 2's
+brighter patch under W's east half, chip 2's stripped shot greenish at x 5046-5054) against W's two end pads;
+y 3264-3270 and y 4097-4100; the top inverter's box and node strip; any dark stretch or pad of W not on the list
+of 22; the edge-line test being fooled by lines of what lies underneath, or unfair controls.
+
+Checked: the whole length pad to pad at 4.5x in four shots (no widened pad or ring between the ends; the run's
+table reproduces); the latch-top boxes (the brightest 7 x 7 patch at the box centre reads red 197-202 in chip 2
+and 193-216 in chip 1 under W, against 155-166 and 132-140 at the three copies with no metal: the metal is seen in
+both chips there, more than Ambiguity 17 says; the "bright centre in a ring" is at the uncovered copies too, and
+both chip-1 stripped shots are solid at the centre where the pads have holes; the green strip at x 5043-5047 is the
+box's east outline); the upper tie boxes (chip 2 has the lines at x 5027 and x 5050 on the box's rows where the
+clean shot has lines at x 5022, 5040, 5062; a control the run did not have: on `tl4`'s copy with no metal chip 2
+has both lines on 0 of 36 rows at any shift within 6 px; chip 1's metal shot decides nothing there, since the copy
+gives a pair of its own on 21 of 36 rows at +8, and chip 1 rests on the clean shot, box centre 137-159 under W
+against 57-64 uncovered; no bright centre in chip 1, no hole, chip 2's green at x 5048-5054 lies outside W's body
+and is the same at all three); y 3264-3270 and y 4097-4100 (W's bright body is itself seen across both, red
+160-210, inside bars of 14 px or less); the NOR's and the top inverter's boxes at 5x (bright centres without a hole
+in the clean or chip 1's fringed shot, no widening); the lower tie boxes and the third pull-down gate rows of
+latches a and b (text maps: no ring, no hole); `tools/opendiff.py` (nothing beside W); `tools/unsure.py`
+(`tl5_w4937` not listed).
+
+No finding. Two places it names that are not among the 22, neither a contact nor a break (checked by the tracer:
+`px.py pt 5038,3603 5038,4080 5038,4557 5036,3113 5046,3113 metal,metal1,acid1b,acid1`; written into "Run 6"):
+the west end of the gate row `P 5048,3103:5566,3122` under W's east edge at y 3103-3127, and a blemish on chip 2
+only at (5038,3603). Not checked: latch c's lower tie box and gate row beyond the survey view and the threshold
+lists; the trace's geometry beneath W (not re-read); chip 1's fringed shot decided nothing by itself.
+
+Round 6: no findings.
+
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
 From `tl6`: latch c's outputs reach `ras_o0_alt2` (through its inverter) and `tcw_c`.
@@ -1454,6 +1488,21 @@ east half chip 2 has a patch of red 108-113 where chip 1 has 41-57 (`eof_map5.py
 `eof_map5.py 5022 3976 5064 4018 2`; `px.py pt 5042,3514 5042,3991 5042,4468 metal,metal1`; Ambiguity 19). Chip 1's fringed shot is green under W on plain rows too (its
 fringes: `eof_greenw.py 5028 5049 2712 5210 --layer acid1` finds 69 patches, the largest over the north rows
 y 2908-2974, where W lies on poly rows over field) and decides nothing here.
+
+**Two places not among the 22** (from review round 6; neither is a contact or a break). (i) y 3103-3127: the west
+end of the gate row `P 5048,3103:5566,3122` lies under W's east edge as an oval outline (5046,3113: 67/27/20 in
+chip 2, 96/60/41 in chip 1); W's body is bright beside it on x 5030-5042 (5036,3113: 159/170/82 and 165/151/77), the
+clean shot has no hole (186/130/127, 193/113/95). (ii) A blemish on chip 2 only at (5038,3603), over the bar of
+latch a's lower plate: 56/26/19 in chip 2's metal shot where chip 1 has 224/156/85 and the same place of latches b
+and c is bright in both (197/172/82, 180/133/66 in chip 2), so chip 2 shows no body for y 3588-3626 (38 px) at latch
+a; its edge lines are found on those rows (the table's rows y 3585-3596 and y 3608-3628) and chip 1's body is bright
+at y 3596-3608 (`px.py pt 5038,3603 5038,4080 5038,4557 5036,3113 5046,3113 metal,metal1,acid1b,acid1`).
+
+**The latch-top boxes in the metal shots** (review round 6): the brightest 7 x 7 patch at the box centre reads red
+197-202 in chip 2 and 193-216 in chip 1 under W, against 155-166 and 132-140 at the three copies with no metal, so
+both chips show the metal there by brightness; Ambiguity 17's "chip 2 has no shot that shows the metal there" is
+too strong. **The upper tie boxes**: on `tl4`'s copy with no metal chip 2 has both lines on 0 of 36 rows at any
+shift within 6 px (the reviewer's control), where under W it has them on 42-45 rows.
 
 ### Ambiguities (run 6)
 
