@@ -1,26 +1,26 @@
 {
  "who": "richtw1",
- "generated": "2026-11-30T12:03:01+00:00",
+ "generated": "2026-11-30T12:31:13+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 14399,
+ "responses": 14630,
  "first": "2026-11-14T17:52:50.853000+00:00",
- "last": "2026-11-30T12:02:51.543000+00:00",
- "total_cost": 2290.03,
- "review_cost": 306.96,
+ "last": "2026-11-30T12:31:03.573000+00:00",
+ "total_cost": 2317.16,
+ "review_cost": 311.27,
  "tokens": {
-  "input": 29200,
-  "output": 17954560,
-  "cache_write_5m": 31395756,
-  "cache_write_1h": 32958739,
-  "cache_read": 3926524042
+  "input": 29668,
+  "output": 18170210,
+  "cache_write_5m": 32382067,
+  "cache_write_1h": 32985199,
+  "cache_read": 3967593826
  },
  "by_model": {
   "claude-fable-5-2": {
-   "cost": 2169.81,
-   "responses": 13415
+   "cost": 2196.94,
+   "responses": 13646
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -37,30 +37,30 @@
  },
  "by_package": {
   "(coordination)": {
-   "cost": 672.98,
+   "cost": 686.86,
    "review_cost": 6.53,
-   "responses": 3993,
+   "responses": 4121,
    "models": {
-    "claude-fable-5-2": 3009,
+    "claude-fable-5-2": 3137,
     "<synthetic>": 19,
     "claude-opus-5-5": 962,
     "claude-haiku-5-5": 3
    }
   },
   "busl": {
-   "cost": 326.72,
-   "review_cost": 115.14,
-   "responses": 2824,
+   "cost": 326.94,
+   "review_cost": 115.3,
+   "responses": 2854,
    "models": {
-    "claude-fable-5-2": 2824
+    "claude-fable-5-2": 2854
    }
   },
   "eof": {
-   "cost": 248.44,
-   "review_cost": 105.44,
-   "responses": 1623,
+   "cost": 258.39,
+   "review_cost": 107.31,
+   "responses": 1696,
    "models": {
-    "claude-fable-5-2": 1623
+    "claude-fable-5-2": 1696
    }
   },
   "tla": {
@@ -72,27 +72,27 @@
    }
   },
   "trunks": {
-   "cost": 86.54,
-   "review_cost": 0.0,
-   "responses": 831,
+   "cost": 86.76,
+   "review_cost": 0.16,
+   "responses": 861,
    "models": {
-    "claude-fable-5-2": 831
+    "claude-fable-5-2": 861
    }
   },
   "mra": {
-   "cost": 62.42,
-   "review_cost": 0.0,
-   "responses": 469,
+   "cost": 62.64,
+   "review_cost": 0.16,
+   "responses": 499,
    "models": {
-    "claude-fable-5-2": 469
+    "claude-fable-5-2": 499
    }
   },
   "bl0": {
-   "cost": 62.12,
-   "review_cost": 22.64,
-   "responses": 444,
+   "cost": 62.34,
+   "review_cost": 22.8,
+   "responses": 474,
    "models": {
-    "claude-fable-5-2": 444
+    "claude-fable-5-2": 474
    }
   },
   "cdp2": {
@@ -192,11 +192,11 @@
    }
   },
   "wl": {
-   "cost": 26.69,
-   "review_cost": 0.0,
-   "responses": 193,
+   "cost": 26.91,
+   "review_cost": 0.16,
+   "responses": 223,
    "models": {
-    "claude-fable-5-2": 193
+    "claude-fable-5-2": 223
    }
   },
   "fld": {
@@ -208,11 +208,11 @@
    }
   },
   "regs": {
-   "cost": 23.84,
-   "review_cost": 9.84,
-   "responses": 222,
+   "cost": 24.06,
+   "review_cost": 10.0,
+   "responses": 252,
    "models": {
-    "claude-fable-5-2": 222
+    "claude-fable-5-2": 252
    }
   },
   "clock": {
@@ -232,11 +232,11 @@
    }
   },
   "bc1": {
-   "cost": 18.75,
-   "review_cost": 0.0,
-   "responses": 136,
+   "cost": 18.97,
+   "review_cost": 0.16,
+   "responses": 166,
    "models": {
-    "claude-fable-5-2": 136
+    "claude-fable-5-2": 166
    }
   },
   "dbus": {
@@ -351,20 +351,20 @@
     "claude-fable-5-2": 6
    }
   },
+  "lc2": {
+   "cost": 1.78,
+   "review_cost": 0.16,
+   "responses": 56,
+   "models": {
+    "claude-fable-5-2": 56
+   }
+  },
   "rab": {
    "cost": 1.77,
    "review_cost": 0.0,
    "responses": 25,
    "models": {
     "claude-fable-5-2": 25
-   }
-  },
-  "lc2": {
-   "cost": 1.56,
-   "review_cost": 0.0,
-   "responses": 26,
-   "models": {
-    "claude-fable-5-2": 26
    }
   },
   "rax": {
@@ -392,43 +392,59 @@
    }
   },
   "lc1": {
-   "cost": 0.13,
-   "review_cost": 0.0,
-   "responses": 6,
+   "cost": 0.35,
+   "review_cost": 0.16,
+   "responses": 36,
    "models": {
-    "claude-fable-5-2": 6
+    "claude-fable-5-2": 36
    }
   },
   "lc3": {
-   "cost": 0.1,
-   "review_cost": 0.0,
-   "responses": 6,
+   "cost": 0.32,
+   "review_cost": 0.16,
+   "responses": 36,
    "models": {
-    "claude-fable-5-2": 6
+    "claude-fable-5-2": 36
    }
   },
   "tl4": {
-   "cost": 0.08,
-   "review_cost": 0.0,
-   "responses": 2,
+   "cost": 0.3,
+   "review_cost": 0.16,
+   "responses": 32,
    "models": {
-    "claude-fable-5-2": 2
+    "claude-fable-5-2": 32
    }
   },
   "tc2": {
-   "cost": 0.05,
-   "review_cost": 0.0,
-   "responses": 3,
+   "cost": 0.27,
+   "review_cost": 0.16,
+   "responses": 33,
    "models": {
-    "claude-fable-5-2": 3
+    "claude-fable-5-2": 33
    }
   },
   "tl6": {
-   "cost": 0.05,
-   "review_cost": 0.0,
-   "responses": 3,
+   "cost": 0.27,
+   "review_cost": 0.16,
+   "responses": 33,
    "models": {
-    "claude-fable-5-2": 3
+    "claude-fable-5-2": 33
+   }
+  },
+  "bc2": {
+   "cost": 0.22,
+   "review_cost": 0.16,
+   "responses": 30,
+   "models": {
+    "claude-fable-5-2": 30
+   }
+  },
+  "ral": {
+   "cost": 0.22,
+   "review_cost": 0.16,
+   "responses": 30,
+   "models": {
+    "claude-fable-5-2": 30
    }
   },
   "tl5": {
@@ -452,7 +468,7 @@
   "2026-11-24": 107.87,
   "2026-11-25": 57.91,
   "2026-11-29": 61.17,
-  "2026-11-30": 167.36
+  "2026-11-30": 194.49
  },
  "excused": {
   "msg_011ChQTNrjx6BCpr52cKA3w4": "eof run 72: one read-only measurement on Opus 5.5 after a reviewer returned; repeated on Fable 5.2",
