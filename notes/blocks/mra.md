@@ -151,7 +151,8 @@ _q     <-> _q_buf   through the hold device 16/82, gate vss (always on if a depl
 
 The slave is not a bare clocked node: its own restored copy is fed back to it, weakly, so it is static. And the strip
 that the fourth run followed east as net z (y 9932-9948, the buried contact (12960-12992, 9950-9980) and the poly out
-of the row at (13050, 9955-9977)) carries `_q_buf`: the slave's value leaves each row beside the master's. This
+of the row at (13050, 9955-9977)) carries `_q_buf`: the slave's value leaves each row beside the master's (marked
+by the fourth run's `?D 12744,9932:12758,9969`, the strip's jog). This
 answers re-read item R9 and ambiguity C2. The third run had seen the tongue ("more diffusion under line A", B2) and
 run 5 had taken the neck's tan under line A's margin for X's corner.
 
@@ -856,6 +857,25 @@ M1, line A, line B or the g1 metal on the node.
   line; noted for that item); `cellcheck.py` (run by the tracer: section "Run 5").
 
 Round 1: one finding, fixed.
+
+**Round 2, fix check** (2026-11-30; a fresh reviewer agent on Fable 5.2; the changes since 07d27575, trace at commit
+5cedeccc; images in `cache/scratch/mra/review-2/`). Told to look hardest at: whether the tongue is diffusion all the
+way and the neck exists and joins both ends, at `sl0` and elsewhere; a poly crossing or a metal's contact on either;
+what they touch that the drawing does not join; whether the strip and poly that carried the old label are still on
+the net. It found: the box's west edge line (x 12351, y 10066-10112) opens only at y 10116-10126; both metal shots
+plain there and in the gap A/B at all 28 copies, the clean shot tan under line B at all 28; at `sl0` the neck is a
+plain channel between its own edge lines (x 3484 and 3499) with no line across it in either metal shot or chip 2's
+stripped shot (133-146; real edges 45-60), a field stripe between its west edge and the link poly, and it is not
+poly (chip 1 green/red 0.78 against 0.55-0.70); at the master, rc3, hc4, hc1 and sl1 the clean shot shows a
+continuous tan channel (the metal shots cannot resolve it under line A's edge line); no crossing and no contact
+(line B keeps its width; its bright stretch over the tongue is trap 36's pattern); field between the tongue and the
+hold device's poly block; both `sameconn.py` runs show only `_z` -> `_q_buf`, 19 and 28 times, transistor counts
+unchanged. The comment's sliver at `sl0` is there (y 10750-10756 at x 3483). One remark, geometry only and nothing
+new: the east strip's join to line C's upper box still rests on the fourth run's `?D 12744,9932:12758,9969` (the
+jog), which the reviewer reads as real at the master (clean shot tan x 12742-12751, y 9934-9962, no edge line); it
+stays `?D` (Not done, 1), so "`_q_buf` leaves the row east" is marked by it.
+
+Round 2: no findings.
 
 ## Not done
 
