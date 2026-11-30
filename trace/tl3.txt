@@ -631,18 +631,26 @@ N D 4088,4830 tl3_e4852
 # load-tie boxes it crosses. Those six are drawn UNCERTAIN (?M): the metal is taken to pass over
 # them unbroken and without contact (trap 22; no pad, no widening, both real ends are pads), but
 # the photos do not show it there (notes, Ambiguity 11). Everything else is drawn firm.
+# eof run 82 (2026-11-30; re-read at their own places, user priority of 2026-11-30): THE SIX STRETCHES OVER THE TIE BOXES ARE
+# DRAWN FIRM (they were ?M since run 9). The metal's two edge lines (x 3944 and x 3966 on a plain stretch) run on across
+# every box at the same x in both metal shots: tools/eof_edgepair.py 3944 3966 Y0 Y1 finds, on the six stretches, at
+# least one of the two lines on all rows but runs of 3 at most in either chip (depth 6), both lines on 22-45 of 24-54
+# rows in chip 2; the same test finds no pair on a box no metal crosses and 17-22 rows with neither line across a real
+# 20 px break of a metal ((9098,15839-15860)). The lines keep their x (no pad), and tools/eof_greenw.py 3944 3966 3640 5440
+# finds no green patch of a hole's size between them (the end pad (3953,5458): 14 x 14 px; here 8 px at most, the wide
+# bands run on beyond the lines). Notes: notes/blocks/eof.md, "Run 82".
 M 3955,3636 y3777 w=13
-?M 3955,3775 y3826 w=13               # over the tie box of rcs_mn3852's load: dark y 3780-3796 and 3802-3821
+M 3955,3775 y3826 w=13                # over the tie box of rcs_mn3852's load: dark y 3780-3796 and 3802-3821
 M 3955,3824 y4274 w=13                # (y 3864-3984: over the edge of the diffusion wire under it, bright strip on its east half)
-?M 3955,4272 y4325 w=13               # over e3's tie box: dark y 4277-4291 and 4305-4320
+M 3955,4272 y4325 w=13                # over e3's tie box: dark y 4277-4291 and 4305-4320
 M 3955,4323 y4452 w=13
-?M 3955,4450 y4497 w=13               # over the rail NOR's tie box: dark y 4455-4492 (38 px, the longest), clean shot greenish at y 4482-4487
+M 3955,4450 y4497 w=13                # over the rail NOR's tie box: dark y 4455-4492 (38 px, the longest), clean shot greenish at y 4482-4487
 M 3955,4495 y4670 w=13                # over latch C's inverter box at (3955,4541): pass-over (Ambiguity 6)
-?M 3955,4668 y4691 w=13               # over latch C's upper tie box: dark y 4673-4686 (chip 1 to y 4706)
+M 3955,4668 y4691 w=13                # over latch C's upper tie box: dark y 4673-4686 (chip 1 to y 4706)
 M 3955,4689 y4780 w=13
-?M 3955,4778 y4810 w=13               # over latch C's lower tie: dark y 4783-4805
+M 3955,4778 y4810 w=13                # over latch C's lower tie: dark y 4783-4805
 M 3955,4808 y5100 w=13
-?M 3955,5098 y5148 w=13               # over e5's tie box: dark y 5103-5116 and 5129-5143
+M 3955,5098 y5148 w=13                # over e5's tie box: dark y 5103-5116 and 5129-5143
 M 3955,5146 y5305 w=13                # over the tail of the tie of the inverter at y 5180-5300 (a diffusion, no box): bright but for 8-9 px bars
 N M 3955,4640 tl3_tm3955
 # ---- rows and tracks in the bus field east of the latch
@@ -1123,21 +1131,28 @@ N P 3800,2899 tl1_w3594
 # both metal shots, in six groups, each over a box (or, y 3826-3968, lengthwise over the node
 # diffusion of rcs_mn3852's unit); those six are drawn UNCERTAIN (?M). The claim there: one metal,
 # no break and no contact (notes, Ambiguity 12). The rest is drawn firm (bars of 8-12 px only).
+# eof run 82 (2026-11-30; re-read at their own places): THE SIX STRETCHES OVER THE NODE BOXES ARE DRAWN FIRM (they were ?M
+# since run 10). The metal's two edge lines (x 4095-4096 and x 4117 on the plain stretch y 3040-3140) run on across every
+# box at the same x: tools/eof_edgepair.py 4096 4117 Y0 Y1 finds at least one of them on every row of all six stretches
+# in chip 2's metal shot and on all but runs of 4 rows at most in chip 1's (depth 6); both on 77-95% of the rows in chip 2.
+# No pad (the lines keep their x); the green places between the lines in the clean shot ((4107,2971), (4103,3434),
+# (4108,3738): strips 7 rows tall at a box's outline) are solid red over green in both other stripped shots, and the spot
+# (4106,4075) is 5 x 6 px (a hole of this metal: 14 x 14). Notes: notes/blocks/eof.md, "Run 82".
 M 4105,2896 y2966 w=12
-?M 4105,2964 y3021 w=12               # over E1's node box: dark y 2967-3018 (a spot at y 2986-2992 in chip 1)
+M 4105,2964 y3021 w=12                # over E1's node box: dark y 2967-3018 (a spot at y 2986-2992 in chip 1)
 M 4105,3019 y3383 w=12                # over E1's gate row and on (bars 8-11 px)
-?M 4105,3381 y3444 w=12               # over the box of tla's inverter rcs_mu: dark y 3384-3440 (a spot at (4101,3413))
+M 4105,3381 y3444 w=12                # over the box of tla's inverter rcs_mu: dark y 3384-3440 (a spot at (4101,3413))
 M 4105,3442 y3529 w=12
-?M 4105,3527 y3574 w=12               # over the node box of tl3_e3550's NOR: dark y 3530-3568
+M 4105,3527 y3574 w=12                # over the node box of tl3_e3550's NOR: dark y 3530-3568
 M 4105,3572 y3688 w=12
-?M 4105,3686 y3748 w=12               # over the box of the inverter at y 3655-3745: dark y 3689-3744 (a spot at (4101,3719))
+M 4105,3686 y3748 w=12                # over the box of the inverter at y 3655-3745: dark y 3689-3744 (a spot at (4101,3719))
 M 4105,3746 y3773 w=12
-?M 4105,3771 y3969 w=12               # (from y 3771, not 3826: review 13) narrow and dim from y ~3783, then lengthwise over
+M 4105,3771 y3969 w=12                # (from y 3771, not 3826: review 13) narrow and dim from y ~3783, then lengthwise over
                                       # rcs_mn3852's node column: 6-9 px wide, bars of 10-12 px and four of 16-29 px;
                                       # a metal-coloured line in both metal shots and an unbroken protected strip
                                       # x 4108-4120 in the clean shot (r10_tmE.png, 5x)
 M 4105,3967 y4053 w=12
-?M 4105,4051 y4108 w=12               # over rcs_in1's node box: dark y 4054-4104 (a spot at (4102,4074))
+M 4105,4051 y4108 w=12                # over rcs_in1's node box: dark y 4054-4104 (a spot at (4102,4074))
 # the net: rst_ck (track A, by the foot's row y 5631) reaches the row y 2899 through these six ?M:
 # names gathered by alias, not merged (trap 17)
 @alias rst_ck tl1_w3594
