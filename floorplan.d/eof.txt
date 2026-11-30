@@ -260,3 +260,7 @@
 5793,6340:5807,7484   route  late inverse of the scan line step (tl4_w4068) into the top-left logic | the track from the top-left logic's east bus field south over the poly rows of the band and the crossing field, no tap
 5696,7470:5859,7621   route  late inverse of the scan line step (tl4_w4068), corner and hop | a corner west and south over two rows onto a pad, a poly row east under a wide metal, a second pad
 5841,7600:5981,8075   route  late inverse of the scan line step (tl4_w4068) from latch C's inverter | a metal east and a thin metal south through the latch cluster onto the thin metal from the inverter below latch C; two stretches over tie boxes uncertain
+5521,7546:6245,7577   route  latch B's output (lc1_w7733) to the scan line step's inverter | a poly row from a pad under six metals, no tap, onto the row of the inverter in front of the step latch
+5458,7550:5550,8072   route  latch B's output (lc1_w7733) north from the latch | a metal from the latch's output north through a pad that taps it onto the strobe driver's first gate, to the pad of the row
+5510,6345:5761,7926   route  RA latch strobe (ral_stb) from its driver to the top-left logic | a metal staircase north from the driver's output pad to the track that carries the strobe on to the row address latches
+5403,7722:5895,8067   logic  driver of the RA latch strobe | ral_stb = NOR(latch B's output, lc3_m5756): two 250 px pull-downs under the VSS rail and a short wide load; the second input comes by a thin metal from the left bus field

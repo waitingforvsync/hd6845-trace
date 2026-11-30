@@ -5548,3 +5548,94 @@ N M 5974,7650 tl4_w4068
 N M 5974,7850 tl4_w4068
 N M 5974,8050 tl4_w4068
 @alias tl4_w4068 lc2_w9124
+
+# ================================================================ run 78, piece s7733 (2026-11-30)
+# lc1_w7733, the input of lc1's gate E1 (the data of latch D), west of lc1's drawn end (6240,7561): the poly
+# row y 7552-7570 is one poly from lc1's pad (6297,7561) west to a pad with a contact (5537,7561): under the
+# metals x 6247-6263 (rst_c), x 6195-6215, x 6160-6180, the wide VSS strap x 5756-6062, run 77's leg x 5713 and
+# the arm of ral_stb's metal x 5577-5631, without a contact (no hole in the clean shot on the row but the two
+# pads'; open poly in every gap in both metal shots; no branch on either flank). The pad's own metal leaves
+# WEST (the metal on the row east of the pad, from x 5577, is ral_stb's: 10 px of open poly between), turns
+# south at x 5467-5480, runs through a pad with a contact (5470,7866) (the row y 7856-7876 east from it is
+# the first gate of the unit below: piece u7900), on south to a jog east along y 7947-7960 (it lies on the
+# row y 7944-7961 for 50 px: no pad, no hole) and south on x 5510-5522 onto lc2's metal (M 5516,8067 y8330):
+# lc2_w8341, latch B's output Na.
+P 6245,7561 x5550 w=18
+P 5521,7546:5555,7577                  # the west pad (5537,7561)
+C 5537,7561 s=20x20
+M 5524,7550:5550,7574                  # the pad's metal
+M 5535,7565 x5473 y7954 x5516 y8072 w=13
+P 5458,7851:5492,7881                  # the pad (5470,7866) on the metal's way
+C 5470,7866 s=20x20
+N M 5473,7700 lc1_w7733
+N M 5516,8040 lc1_w7733
+N P 5900,7561 lc1_w7733
+@alias lc1_w7733 lc2_w8341
+
+# ================================================================ run 78, piece stb (2026-11-30)
+# ral_stb south of the top-left logic: tl6's metal from the pad (5755,6322) (`M 5755,6322 y6350`, the track U1)
+# runs on south as one metal x 5749-5761 over the poly bus and lc1's crossing field to a corner at y 7019,
+# west to x 5712, south to y 7389, west along y 7383-7395 (on the poly row y 7388 for 90 px: no pad, no
+# hole) to x 5625, south to y 7563, where it turns west on lc1_w7733's row (no contact; it stops 20 px east
+# of that row's pad), south on x 5582, west along y 7608 and south on x 5516 onto a pad with a contact
+# (5516,7910). The pad's poly row y 7902-7917 runs east into a buried-contact box (5604-5638, 7893-7927) on
+# the output node of the unit below (piece u7900).
+M 5755,6345 y7019 x5712 y7389 x5625 y7563 x5582 y7608 x5516 y7916 w=13
+M 5625,7557:5632,7569                  # the corner's stub east on the row (metal to x 5631)
+P 5499,7894:5536,7926                  # the pad (5516,7910)
+C 5516,7910 s=20x20
+P 5530,7902:5612,7917                  # the row east
+P 5608,7897:5636,7924                  # its head in the box
+B 5606,7895:5638,7926
+N M 5712,7200 ral_stb
+N M 5755,6800 ral_stb
+
+# ================================================================ run 78, piece u7900 (2026-11-30)
+# The unit in the west half of lc1's cluster E (x 5605-5895, y 7790-8065): ral_stb = NOR(lc1_w7733, lc3_m5756),
+# a wide two-input NOR with a short, wide load. One diffusion x 5608-5824 (west edge line x 5608, top y 7792,
+# bottom y 8064; east edge x 5823 down to the tie box, x 5796 beside the plate, x 5789 below it), the VSS rail
+# x 5667-5713 over its middle with a contact at each end ((5689,7821) and (5689,8016)) and none over the
+# output node between. Gate 1 is an L: the row y 7856-7876 from the pad (5470,7866), a piece north on
+# x 5737-5754 (under the thin metal) and an arm east along y 7813-7834 across the diffusion's east edge to
+# x 5836; north and west of it the node of the upper rail contact. Gate 2 is its mirror image: the row
+# y 7944-7961, a piece south on x 5737-5754 and an arm east along y 8021-8042 across the east edge to x 5801;
+# south and west of it the node of the lower rail contact. Between and east of the two: the output node.
+D 5612,7796:5822,7880                  # upper part (gate 1 crosses it)
+D 5612,7876:5794,7972                  # middle
+D 5612,7968:5788,8061                  # lower part (gate 2 crosses it)
+C 5689,7821 s=36x24                    # the rail on the node north of gate 1
+C 5689,8016 s=36x48                    # the rail on the node south of gate 2
+P 5485,7866 x5754 w=20                 # gate 1: the row from the pad (5470,7866)
+P 5737,7813:5754,7876                  #   north, under the thin metal
+P 5737,7813:5836,7834                  #   the arm east
+P 5403,7944:5754,7961                  # gate 2: the row from the column x 5403-5417
+P 5737,7944:5754,8042                  #   south, under the thin metal
+P 5737,8021:5801,8042                  #   the arm east
+# The load: a plate x 5799-5835, y 7886-7977 over the strip y 7902-7968 (its two edge lines cross the plate at
+# y 7900 and y 7970) from the output node east into a box under the VCC rail with a contact (5864,7934); the
+# plate's north end runs into a buried-contact box (5790-5825, 7852-7884) on the output node's north-east
+# corner.
+D 5788,7902:5890,7968
+C 5864,7934 s=20x44
+N D 5876,7935 vcc
+P 5799,7886:5835,7977
+P 5800,7858:5820,7890
+B 5797,7855:5823,7882
+# The VSS metal: the rail x 5667-5713 south onto lc2's (M 5682,8060 y8560), north to y 7664, east along
+# y 7664-7692 to x 5800, north on x 5756-5800 into the strap y 7508-7566 (drawn here from y 7540: the claim's
+# edge), which runs east onto lc1's rail (M 6039,7560 y8067).
+M 5690,7676 y8067 w=46
+M 5690,7678 x5800 w=28
+M 5778,7692 y7545 w=44
+M 5756,7553 x6062 w=26
+N M 5690,7900 vss
+# Gate 2's net: the row y 7944-7961 begins at a poly column x 5403-5417 that comes south from the west end of
+# the row y 7728-7743, whose east end is a pad with a contact (5756,7736); the pad's thin metal x 5749-5762
+# runs south over the unit (half on the two gate pieces x 5737-5754: dim there in both metal shots, the clean
+# shot protected throughout; no hole) onto lc2's metal (M 5756,8067 y8114): lc3_m5756.
+P 5403,7728:5417,7961
+P 5403,7728:5760,7743
+P 5741,7722:5774,7748                  # the pad (5756,7736)
+C 5756,7736 s=20x20
+M 5755,7724 y8072 w=13
+N M 5755,7900 lc3_m5756
