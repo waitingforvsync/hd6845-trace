@@ -183,7 +183,7 @@ Traced, extracting (69 transistors of its own, 0 errors), the west column and pi
   2026-11-18 19:14 +0000).
 
 - **the thin metal x 3948-3962, end to end** (run 9, 2026-11-18 19:25 +0000): from its north pad
-  on the load plate of `tl3_e3550`'s unit to its south pad (3953,5458) on `tl1_w4937`'s row, firm
+  on the load plate of `tl3_e3550`'s unit to its south pad (3953,5458) on the row `tl1` called w4937, firm
   but for six stretches over load-tie boxes, drawn uncertain. With it **`rcs_e4` =
   NOR(`tl1_w4678`, `tl3_e3550`)**: R9's match (AND NOT `tc2_o5175`) reaches the step logic
   through `tl1`'s NOR (marked: Ambiguity 11).
@@ -191,7 +191,7 @@ Traced, extracting (69 transistors of its own, 0 errors), the west column and pi
 - **the row y 2899 and the thin metal x 4099-4111 north of track A** (run 10, Tom Seddon,
   2026-11-18 21:36 +0000; wiring only): `tl2`'s row of `tl1_w3594` runs on across the strip to a pad
   with a contact (4103,2899), the north end of the thin metal, which is drawn down to track A,
-  firm but for six stretches over the units' node boxes (uncertain). With it **`tl1_w3594` is
+  firm but for six stretches over the units' node boxes (uncertain). With it **the wire `tl1` called w3594 is
   `rst_ck`** (marked: Ambiguity 13): the enable of `tl1`'s two latches, an input of `rcs_a2` and
   gate 1 of NOR 1.
 
@@ -888,14 +888,14 @@ a hole.
 
 What follows, **marked** (Ambiguity 13):
 
-    tl1_w3594 = rst_ck
+    the row y 2899 (tl1's w3594) = rst_ck
     tl1_w3636 = NOR(rst_ck, ck_out)              tl1's first latch is open while rst_ck and ck_out are low
     tl1_w4678 = NOT(rcs_x1 OR rst_ck AND tl1_w4360 OR tl1_w4703)     tl1's second latch is open while rst_ck is high
     rcs_a2    = NOR(rst_ck, tl3_w3803)
 
 so `tl1`'s two latches in series (whose output goes into `rcs_e4`) are a master and a slave on
-`rst_ck`, like latches B and C here. The names are gathered by alias (`rst_ck`: `tl1_w3594`,
-`tl1_w3594`, `rst_ck`), not merged. Firm without any uncertain item: the row is
+`rst_ck`, like latches B and C here. The names are gathered by alias (`rst_ck`: the wire `tl1` called w3594,
+the wire `tl1` called w3594, `rst_ck`), not merged. Firm without any uncertain item: the row is
 on the pad, and the pad's metal is the thin metal down to y 2964.
 
 ### The thin metal x 3948-3962, end to end: traced, six stretches uncertain (run 9)
@@ -930,12 +930,12 @@ on the line's east half between two bars). The two stretches over latch C were d
 
 What follows, **marked** (the six `?M` and the plate's tie, Ambiguities 10 and 11; and it assumes no contact at the spot (3955,4541), Ambiguity 6, the most contact-like place on the line):
 
-    rcs_e4 = NOR(tl1_w4678, tl3_e3550)          (tl1's NOR; its second input was tl1_w4937)
+    rcs_e4 = NOR(tl1_w4678, tl3_e3550)          (tl1's NOR; its second input was tl1's w4937)
     tl3_e3550 = NOR(rcs_mu, tc2_o5175)          = R9's match AND NOT tc2_o5175
 
 so `rcs_e4` is low while the row address equals R9 and `tc2_o5175` is low, or while `tl1`'s
-latch output `tl1_w4678` is high. The names are gathered by alias (`tl3_e3550`: `tl3_tm3955_u`,
-`tl3_tm3955`, `tl1_w4937`), not merged (trap 17). Firm without any uncertain item: `tl1_w4937`'s
+latch output `tl1_w4678` is high. The names are gathered by alias (`tl3_e3550`: that metal's second label, tm3955_u,
+the label tm3955 of `tl3`'s thin metal, the wire `tl1` called w4937), not merged (trap 17). Firm without any uncertain item: `tl1_w4937`'s
 row is on the thin metal's south pad, and the thin metal's north pad is on that load plate.
 
 The metal crosses node boxes too, with no contact drawn at any: latch C's inverter box at
@@ -1354,7 +1354,7 @@ metal shot and chip 2's stripped shot, red; colours are R/G/B). Overlay: `r14_ov
 **After it** (`tools/unsure.py --equations 'tl3_w(3803|4243)$|rcs_a2$|tl3_w4546$|tl3_w4720$'`): `tl3_w3803` =
 NOR(`tl3_w3939`, `tl3_w4243`) FIRM (it was NOR(`tl3_w3939`, a floating gate) without the uncertain item);
 `tl3_w4243`, `tl3_w4546`, `tl3_w4720` FIRM as before; `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`) DEPENDS only on the
-six stretches of the thin metal x 4099-4111 (without them NOR(`tl1_w3594`, `tl3_w3803`): AMB-033). 1,464
+six stretches of the thin metal x 4099-4111 (without them NOR(the wire `tl1` called w3594, `tl3_w3803`): AMB-033). 1,464
 equations, 1,017 firm (1,016), 1,243 uncertain items (1,244). `tools/t.sh tl3 sameconn.py 5d55cdee` and
 `.venv/bin/python tools/sameconn.py 5d55cdee`: connections identical.
 
@@ -2366,7 +2366,7 @@ cbd88fb4`: connections identical.
    y 3540-3560.
 
 3. **The bottom end of the vertical poly (3700,4190)**: joined to the lower unit's plate arm or
-   not (see the pair, above). Drawn joined, `?`. The same structure in `tla` (`rcs_iso2958`,
+   not (see the pair, above). Drawn joined, `?`. The same structure in `tla` (the gate `tla` called iso2958,
    whose stub ends 4 px from `rcs_b1`'s plate arm in `tla`'s own geometry) is drawn unjoined
    there, "no connection found": the two readings should agree, and the join would make
    `rcs_u3425` = NOR(`rcs_bc3460`, `rcs_b1`), a latch with `rcs_b1`. Proposed in the handoff.
@@ -2449,7 +2449,7 @@ cbd88fb4`: connections identical.
     reviewer's median, at every tie whose box lies north of its plate. Not decided what the stripe is; poly through
     the band is seen at no tie box. For the NOR at y 3450-3660 the tie decides more than the load: the
     node's only exit is the plate (its foot carries the thin metal x 3948-3962), so
-    `@alias tl3_e3550 tl3_tm3955_u` rests on it.
+    the alias of the plate's label (tm3955_u) onto `tl3_e3550` rests on it.
 11. **Is the thin metal x 3948-3962 one metal from its north pad (3930,3614) to its south pad
     (3953,5458)?** Working assumption since run 9: **yes**; drawn end to end, with the six
     stretches over load-tie boxes uncertain (`?M`: y 3775-3826, 4272-4325, 4450-4497, 4668-4691,
@@ -2510,7 +2510,7 @@ cbd88fb4`: connections identical.
     (172/172/132; the holes have blue 98-102). The metal shots show nothing of the metal for
     40-55 px over each box, and over y 3826-3969 it is at bare ground's brightness (the clean
     shot's protected strip and the line's colour at 5x are what show it there); four of the
-    boxes have a small bright spot (Ambiguity 12). What it gives: `tl1_w3594` = `rst_ck` (the
+    boxes have a small bright spot (Ambiguity 12). What it gives: the wire `tl1` called w3594 = `rst_ck` (the
     enable of `tl1`'s two latches, an input of `rcs_a2`, gate 1 of NOR 1). What would settle it:
     a third chip's metal shot; the source of `rst_ck` (if it is found driving a clock-like enable,
     the reading fits); the simulation.

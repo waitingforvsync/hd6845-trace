@@ -1435,8 +1435,8 @@ Round 10: no findings that change a connection.
   in `tl3`. "`rcs_x1`'s driver is east of x 3533 on the row y 5371" is not so: that row ends on latch C's
   clear pad (4192,5373), whose metal goes on south and east to (4250,5895) and on into `tl5`'s row
   y 5890; the driver is beyond that.
-- `tl1_w4937` is the net of `tl3`'s thin metal x 3948-3962, and by it `tl3_e3550` (AMB-032);
-  `tl1_w3594` is `rst_ck` (AMB-033).
+- The wire `tl1` called w4937 is the net of `tl3`'s thin metal x 3948-3962, and by it `tl3_e3550` (AMB-032);
+  the wire `tl1` called w3594 is `rst_ck` (AMB-033).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
@@ -1467,7 +1467,7 @@ Round 10: no findings that change a connection.
 
 - Run 3, "What follows for `tla`'s step formula" (`rcs_u3425` = `rcs_e3` OR `rcs_e4` OR `tl5_w4937` OR
   `clk_tl`, the two new inputs and `rcs_x1` cancelling out of the step request): true only while `rcs_b1` is
-  low. Since `tla` run 5 the gate `rcs_iso2958` is joined to `rcs_b1` (`?P`, believed; AMB-022), so
+  low. Since `tla` run 5 the gate `tla` called iso2958 is joined to `rcs_b1` (`?P`, believed; AMB-022), so
   `rcs_u3425` = NOR(`rcs_bc3460`, `rcs_b1`), a latch with `rcs_b1`, and the inputs do not cancel
   (`notes/blocks/tla.md`, "Run 5").
 - Run 3, the oval at (2909,3868) ("read as the load's tie box" by the run, "an island of field" by its

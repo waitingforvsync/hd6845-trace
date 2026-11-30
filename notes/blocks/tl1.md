@@ -22,8 +22,8 @@ items in the full trace (three fewer); 1,008 of 1,464 equations firm (unchanged:
   strip of 28.
 - **Every item of `rcs_e4`'s gate is now drawn without `?`.** `tools/unsure.py --equations rcs_e4` still says
   DEPENDS, but only in the name of the second input: `NOR(tl1_w4678, tl3_e3550)` with the uncertain items,
-  `NOR(tl1_w4678, tl1_w4937)` without. `tl1_w4937` is `tl3_e3550` through `tl3`'s thin metal x 3948-3962
-  (`tl3_tm3955`, six stretches over load-tie boxes: trap 27, not this package's).
+  `NOR(tl1_w4678, w4937)` without, w4937 being this block's own name for the row. That row is `tl3_e3550` through `tl3`'s thin metal x 3948-3962
+  (the label tm3955 of `tl3`'s thin metal, six stretches over load-tie boxes: trap 27, not this package's).
 - Not done in the strip: nothing that can be read from these photos (Not done: thin metal W; the cell masters'
   re-read item R35(b)).
 
@@ -43,7 +43,7 @@ no transistor and no connection changed (`tools/sameconn.py`: identical); 1,008 
   cells, at this file's three places.
 - So `tl1_w4287`, `tl1_w4070`, `tl1_w4243` and `tl1_w5841` are **firm**, and **`tl1_w4287` = the wire `tl1` called w4095 is a firm
   join** (it was an assumption through one tie). `tl1_w4678` and `tl1_w4703` are marked only by their enable's
-  name (`tl1_w3594` is `rst_ck` through `tl3`'s uncertain thin metal, AMB-033), `tl1_w6022` only by run 6's one
+  name (the wire `tl1` called w3594 is `rst_ck` through `tl3`'s uncertain thin metal, AMB-033), `tl1_w6022` only by run 6's one
   uncertain stretch of its clear's metal. `rcs_e4` stays marked: its own load's tie is the one not read yet.
 - Not done then: the wide NOR's load tie (2712-2744, 4906-4960), mapped only (read in run 10).
 
@@ -139,7 +139,7 @@ strip's north edge and a second wide metal x 2733-2785, which is VSS (a leg of t
 not drawn; the wiring west of x 2260 below y 2600 is surveyed only: see Not done.
 
 ```
-rcs_e4    = NOR(tl1_w4678, tl1_w4937)     (2607,4852), (2607,4936)   every item firm (run 10: the tie is read); marked only by the name of its second input (tl1_w4937 is tl3_e3550 through tl3's thin metal)
+rcs_e4    = NOR(tl1_w4678, tl3_e3550)     (2607,4852), (2607,4936)   every item firm (run 10: the tie is read); marked only by the name of its second input (the row this block called w4937 is tl3_e3550 through tl3's thin metal; firm since eof run 82)
 tl1_w3636 = NOR(tl1_w3594, ck_out)     (2570,3592), (2570,3678)   firm
 tl1_w4243 = NOT tl1_w4287                 (2626,4284)                firm (run 9: the tie is read)
 second latch (y 4340-4800):
@@ -1112,7 +1112,7 @@ the ties are drawn firm as `tla`'s are.
 
 **The equations after it** (`tools/unsure.py --equations`): `tl1_w4287`, `tl1_w4070`, `tl1_w4243`, `tl1_w5841` FIRM;
 `tl1_w4678` and `tl1_w4703` DEPEND only in the name of their enable (`rst_ck` with the uncertain items,
-`tl1_w3594` without: AMB-033, `tl3`'s thin metal); `tl1_w6022` only in the name of its clear (`rst_ma` /
+the wire `tl1` called w3594 without: AMB-033, `tl3`'s thin metal); `tl1_w6022` only in the name of its clear (`rst_ma` /
 `tl1_w5978`: run 6's stretch); `rcs_e4` still has no equation without the uncertain items (its own load's tie, not
 read). `tl1_w4287` and the wire `tl1` called w4095 are no longer among the nets joined only through uncertain items.
 
@@ -1388,7 +1388,7 @@ below is kept for its record; of its items only these are open, and none is a pi
   x 3948-3962 (`tl3_tm3955`, six stretches over load-tie boxes), which is `tl3`'s and cannot be shown continuous
   from these photos (trap 27).
 - **Thin metal W (x 2689-2703): its pieces and contacts. Two passes made (2026-11-17), not
-  decided, nothing drawn; `rcs_u3288_n` and `rcs_thin_w` stay two names.** By the rule of two
+  decided, nothing drawn; the inverter's output label (u3288_n) and thin metal W's lower label (thin_w) stay two names.** By the rule of two
   honest passes this stops here; what is established, for whoever has a new method:
   - **W does not end in the small cluster.** The "south end at about y 5952-5990" of the
     first pass is the third copy of the dark stretch over a `tl1_ub` tie box (below). The
@@ -1899,7 +1899,7 @@ Round 10: no findings that change a connection.
 - `tl1_w4937` ("enters on a poly row from the east, not identified") is the net of `tl3`'s thin metal
   x 3948-3962 (firm: row and pad), and by that metal `tl3_e3550` (marked: AMB-032). So `rcs_e4` =
   NOR(`tl1_w4678`, `tl3_e3550`).
-- `tl1_w3594` ("not identified; every known end is a gate") is `rst_ck`, marked, by `tl3`'s row y 2899 and
+- The wire `tl1` called w3594 ("not identified; every known end is a gate") is `rst_ck`, marked, by `tl3`'s row y 2899 and
   the thin metal x 4099-4111 (AMB-033). Then `tl1_w3636` = NOR(`rst_ck`, `ck_out`) and `rcs_a2` =
   NOR(`rst_ck`, `tl3_w3803`): the two latches in series are a master and a slave on `rst_ck`.
 - The master's inverter box under thin W "protected: 196-202/151-178/127-133" at (2704,4362): four px
@@ -1912,7 +1912,7 @@ Round 10: no findings that change a connection.
 
 - `sl_eq_r5_n` is NOT `sl_eq_r5` (`sl_eq_r5_n`), driven from the east by `eof`'s inverter in `cdp1`'s
   slice-0 position, and leaves north into the band `tlb`.
-- `rst_ck` (and so `tl1_w3594`, marked) is `rst_ck` (`eof` run 2).
+- `rst_ck` (and so the wire `tl1` called w3594, marked) is `rst_ck` (`eof` run 2).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, fourth batch)
 
@@ -1929,11 +1929,11 @@ Round 10: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `tla` runs 9-14, 2026-11-28/29)
 
-- Not done, thin metal W ("nothing drawn; `rcs_u3288_n` and `rcs_thin_w` stay two names"; "`tla`'s piece y
+- Not done, thin metal W ("nothing drawn; the inverter's output label (u3288_n) and thin metal W's lower label (thin_w) stay two names"; "`tla`'s piece y
   4940-5330"): W is drawn in `trace/tla.txt` end to end, one metal from its contact (2738,3027) to a pad with
   a contact at (2697,6413) (`tla` runs 8-10 and 13), `?M` at nineteen places over boxes, edges and row ends,
   no contact on the way (AMB-033). The pad's poly row y 6403-6421 is the top of `ur`'s `sl_l3`, so
-  `rcs_u3288_n`, `rcs_thin_w` and `sl_l3` are one net by alias (through `?M` only): `sl_l3` = NOT `rcs_u3288`.
+  the inverter's output label (u3288_n), thin metal W's lower label (thin_w) and `sl_l3` are one net by alias (through `?M` only): `sl_l3` = NOT `rcs_u3288`.
   This file's own "As it stands after run 10" already says so.
 - The table row for the `tl1_ub` tie boxes ("a paler patch at x 2684-2694"; clean shot grey-green, "x
   2684-2704, y 4626-4644"): `tla` run 10 reads the patch at x 2682-2690 as the box's interior, west of W's

@@ -32,7 +32,7 @@ metal E, and gate `in3`'s pull-down has a second part east of the rail); `rcs_w2
 "Run 4" at the end.
 
 **Run 5 (2026-11-28): the last rail-edge units are re-read (R23, R42, R32(b), R32(d)), and the gate called
-`rcs_iso2958` has a feed.** Its stub turns west as a foot at the height of the arm of `rcs_b1`'s load plate and
+the gate `tla` called iso2958 has a feed.** Its stub turns west as a foot at the height of the arm of `rcs_b1`'s load plate and
 reaches that arm's tie box: drawn joined through one uncertain piece, so **`rcs_u3425` = NOR(`rcs_bc3460`,
 `rcs_b1`) (marked), a cross-coupled pair with `rcs_b1`** = NOR(`rcs_x1`, `rcs_a2`, `rcs_u3425`), as `tl3` reads
 its mirror image of the pair (AMB-030). **The step formula below assumed that gate low and is superseded by the
@@ -77,7 +77,7 @@ end of the metal**, and the stretch y 4000-4950 between the two pieces is still 
 **Run 10 (2026-11-28): thin metal W is drawn through between its two pieces, y 3527-4950 (R41, R38).** It is one
 metal 13-15 px wide with no pad, no side arm and no hole over `tl1`'s units; neither metal shot shows it at ten places
 (over `tl1`'s tie boxes, its inverters' boxes, a strip's edge and a gate row's end), which are drawn `?M`. So **the
-lower piece `rcs_thin_w` is on `rcs_u3288_n` now, through uncertain metal only** (`@alias rcs_u3288_n rcs_thin_w`): the
+lower piece (label thin_w) is on the inverter's output (label u3288_n) now, through uncertain metal only** (by an alias of the one label onto the other): the
 one connection this run changes. No contact of W is found anywhere between its contact (2738,3027) and y 5640. At the
 two tie boxes where `tl1` left a contact of W open, the box lies west of W and is seen in the open. See "Run 10" at
 the end.
@@ -935,8 +935,8 @@ scan of both metal shots (red over 172, green over 128, 3x3 means), `tools/tl3_t
 --min 8`, `tools/px.py`, `tools/textmap.py`, `tools/unsure.py`, `tools/sameconn.py 46f86677`.
 
 - **No findings**: nothing that changes a connection, and no geometry corrections.
-- Checked and found as drawn. The connection change (`tools/sameconn.py 46f86677`: only `rcs_thin_w` and
-  `rcs_u3288_n` becoming one net; `tools/unsure.py` lists it as joined only through uncertain items; the label
+- Checked and found as drawn. The connection change (`tools/sameconn.py 46f86677`: only thin metal W's lower label (thin_w) and
+  the inverter's output label (u3288_n) becoming one net; `tools/unsure.py` lists it as joined only through uncertain items; the label
   (2696,3600) is on a firm stretch). The ten `?M` extents and the sixteen bars of 8-13 px (`tools/tl3_thin.py`
   reproduces them). No pad, widening or side arm: no bright run of 16 px or more on W's track in either metal shot;
   flank patches that pass the test do so in chip 2 only and are bare diffusion or poly (176-179/131-140; chip 1
@@ -1437,7 +1437,7 @@ first cluster" (R40): every unit drawn on the column just east of R3 (x 3030-306
 |---|---|---|
 | `rcs_c1` | 3039-3183 | `rcs_b1` 3074, `rcs_a2` 3157 |
 | `rcs_u3288` | 3218-3372 | `rc_l3` 3246, `rcs_bd3330` 3330 |
-| `rcs_u3425` | 3402-3482 | `rcs_bc3460` 3461 (its second transistor, `rcs_iso2958`'s, is under the rail: not this piece) |
+| `rcs_u3425` | 3402-3482 | `rcs_bc3460` 3461 (its second transistor, the gate `tla` called iso2958's, is under the rail: not this piece) |
 | `rcs_b1` | 3478-3662 | `rcs_x1` 3547, `rcs_a2` 3638 (its third, under thin metal E: not this piece) |
 | `rcs_bc3460` | 3818-3972 | `rcs_e3` 3852, `rcs_e4` 3940 (`tl2` draws the two above, y 3722 and 3808) |
 | `rcs_cond` | 4514-4663 | `tl3_w3982` 4546, `rcs_cond_n` 4636 |
@@ -1700,7 +1700,7 @@ Review round 7 (full): no finding that changes a connection; one geometry-only f
 the channel; `tools/sameconn.py 26f28ec5`: connections identical, package alone and every trace file).
 
 ```
-rcs_u3425 = NOR(rcs_bc3460, rcs_b1)                  marked: the ?P through the tie box's east outline (was NOR(rcs_bc3460, rcs_iso2958), a gate with no feed)
+rcs_u3425 = NOR(rcs_bc3460, rcs_b1)                  marked: the ?P through the tie box's east outline (was NOR(rcs_bc3460, iso2958), iso2958 being a gate with no feed)
 rcs_b1    = NOR(rcs_x1, rcs_a2, rcs_u3425)           firm, as before
 rcs_n4200 = NOT((clk_tl AND rcs_cond) OR rcs_bd3330 OR rcs_x1)   as before (marked through tl2's item); g1, g2 80/20 along the bent bands (69 across; were 60/23, 56/25)
 ```
@@ -1811,7 +1811,7 @@ Without the join (the gate taken as low, as "Status" did) `rcs_b1` is combinatio
 
 ### Ambiguities of run 5
 
-1. **The join of `rcs_iso2958`'s poly to `rcs_b1`'s plate arm** (`?P 2928,3531:2944,3547`): believed, not seen;
+1. **The join of the gate `tla` called iso2958's poly to `rcs_b1`'s plate arm** (`?P 2928,3531:2944,3547`): believed, not seen;
    the evidence is above. This is AMB-022, with a reading adopted. What would settle it: nothing more in these
    photos that the tracer can think of (the stretch is a buried-contact box's outline in a 24 px gap between
    two metals); a delayered or sharper shot of (2935,3540), or the behaviour of the row counter's step.
@@ -2522,8 +2522,8 @@ the join.
 2. **Thin metal W over `rcs_in2`'s tie box** (`?M` y 5231-5276; the question of AMB-032 and AMB-033, and of run 8's
    Ambiguity 3): one metal passing over is believed, not seen. What rests on it: that the part of W south of
    y 5276 is the same net as the part north of it. No gate or contact of this file is on either part yet.
-3. **Thin W at y 4907-4950** is not drawn and not read (above). Until it is, `rcs_thin_w` is not shown to be
-   `rcs_u3288_n`.
+3. **Thin W at y 4907-4950** is not drawn and not read (above). Until it is, thin metal W's lower label (thin_w) is not shown to be
+   the inverter's output label (u3288_n).
 4. The doubled line at the bottom of `rcs_w2`'s box (y 5097-5104): read as the box's outline and the rim of the
    open poly; field begins at y 5106. Geometry.
 
@@ -2553,11 +2553,11 @@ stripped shot under W), `mat.py` (as before), `under.py X0 Y0 X1 Y1` (every pack
 `w10_col_a.png`, `w10_col_b.png`, `w10_col_c.png` (2.6x, both metal shots and the clean shot, no trace, y 3520-4970),
 `w10_s1_ubm.png`, `w10_s3_nor.png` (5x, four shots), overlays `w10_o1.png`, `w10_o2.png` (1.75x, metal).
 
-**Result.** One connection changed, as intended: `rcs_thin_w` and `rcs_u3288_n` are one net (`tools/sameconn.py
+**Result.** One connection changed, as intended: thin metal W's lower label (thin_w) and the inverter's output label (u3288_n) are one net (`tools/sameconn.py
 46f86677`, package alone and every trace file: that pair of names on one net, and nothing else). Twenty new metal
 items, ten of them `?M`: 1,253 uncertain items (was 1,243). Full extraction 2,545 nets (one fewer), 4,931 transistors,
 0 errors, 0 warnings; `tools/unsure.py --equations`: 1,005 of 1,464 firm, as before; `tools/unsure.py`: 119 nets joined
-only through uncertain items (was 120: `rcs_u3288_n` and `rcs_thin_w` were two entries and are one, in four pieces).
+only through uncertain items (was 120: the inverter's output label (u3288_n) and thin metal W's lower label (thin_w) were two entries and are one, in four pieces).
 Review round 12 (full): no findings.
 
 ### Piece `wm`: what the whole stretch shows
@@ -2655,7 +2655,7 @@ None new. The port of run 9 changes its direction and note, in `ports.d/tla.txt`
 
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
-| `rcs_thin_w` | M | (2697,5640) | out (was ?) | thin metal W, south out of this file's region; now on `rcs_u3288_n` (an inverter's output in this file) through `?M` stretches only; runs on to a pad at about (2695,6410), drawn by nobody |
+| Thin metal W's lower label (thin_w) | M | (2697,5640) | out (was ?) | thin metal W, south out of this file's region; now on the inverter's output label (u3288_n) (an inverter's output in this file) through `?M` stretches only; runs on to a pad at about (2695,6410), drawn by nobody |
 
 ### Ambiguities of run 10
 
@@ -2664,8 +2664,8 @@ None new. The port of run 9 changes its direction and note, in `ports.d/tla.txt`
    fifteen places in all (four of run 8, among them the top unit's tie box; ten of this run; one of run 9). For: no pad, no
    arm, no widening in 2,600 px; the clean shot protected under W wherever one flank lies over field or open
    diffusion; every dark stretch lies over a box, a lengthwise edge or a row's end. Against: nothing shows the metal
-   at those places. **What rests on it: that `rcs_thin_w`, and whatever W reaches at its pad (about (2695,6410),
-   outside this file), is driven by `rcs_u3288_n`.** No gate or contact of any file is on W south of (2738,3027).
+   at those places. **What rests on it: that thin metal W's lower label (thin_w), and whatever W reaches at its pad (about (2695,6410),
+   outside this file), is driven by the inverter's output label (u3288_n).** No gate or contact of any file is on W south of (2738,3027).
 2. **A contact of W on `tl1_ub`'s tie boxes** ((2684,4631) and (2684,4023); the third copy, (2684,5976), is outside
    this file): read as none (above). If there were one at each, the outputs of `tl1`'s latches and `rcs_u3288_n`
    would be one net (`tl1`'s notes: not a circuit). `tl1`'s cell keeps its `?` tie.
@@ -3093,7 +3093,7 @@ L3 line of the 5-bit (scan line) counter, so `sl_l3` = NOT `rcs_u3288`, through 
 **The wire `tla` called w3376, the selector's first data input, is `c4l3_co`, the carry out of the 4-bit counter's top bit, with no
 uncertain item on the wire**. Twenty-two new items (nine metal, four of them `?M`; seven poly; three contacts; labels):
 no transistor. Full extraction 2,543 nets (two fewer), 4,931 transistors, 0 errors, 0 warnings; 1,257 uncertain items
-(was 1,253); `tools/unsure.py`: 119 nets joined only through uncertain items, as before (the entry of `rcs_u3288_n` is
+(was 1,253); `tools/unsure.py`: 119 nets joined only through uncertain items, as before (the entry of the inverter's output label (u3288_n) is
 `sl_l3`'s now, in five pieces); `tools/unsure.py --equations`: 1,004 of 1,464 firm (was 1,005: the inverter's own
 equation is unchanged and has no uncertain item, but it carries the name `sl_l3` now, which reaches it only through
 W's `?M`, so the tool lists `sl_l3` = NOT `rcs_u3288` as depending; `tla_w3417` = NOT((`amr_eq_r3` AND `tla_w3505`) OR
@@ -3166,7 +3166,7 @@ contact (clean shot 135/146/78; metal 194/186 and 159/144).
 
 ### What piece `ws` says, and what it rests on
 
-**`sl_l3` = NOT `rcs_u3288`** (`@alias sl_l3 rcs_u3288_n`; the name of the counter's line is the canonical one, so
+**`sl_l3` = NOT `rcs_u3288`** (the inverter's output label, u3288_n, is aliased onto it; the name of the counter's line is the canonical one, so
 `ur`'s equations keep their names). With the gates as extracted: `rcs_u3288` = NOR(`rcs_bd3330`, `rc_l3`), where
 `rcs_bd3330` = NOT((`clk_tl` AND `rcs_cond_inv`) OR `rcs_n4200`) is one side of the latch of the step condition
 (`tl2`) and `rc_l3` = NOT `tl4_w3113`. So the scan line counter's L3 line, which loads every bit's master with 0

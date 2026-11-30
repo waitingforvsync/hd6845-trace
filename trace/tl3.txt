@@ -838,6 +838,7 @@ B 3926,3475:3955,3512
 P 3915,3486:3925,3520                 # the plate's west arm: a stripe x 3915-3924 between two edge lines, one poly with the bar (no line at y 3514-3517), blue as poly in three shots (its north third, y 3490-3498, is not orange in chip 2's stripped shot: review round 19); ends y ~3486, field west and north
 N D 4030,3550 tl3_e3550
 @alias tl3_e3550 tl3_tm3955_u
+# refresh 2026-11-30: the alias that stood here (the plate's own label onto tl3_e3550) is merged into one name
 # ====================================================================
 # East column, y 3655-3745: an inverter under the rail (unit 3).
 #   tl3_e3712 = NOT (the track x 4148's lower piece)
@@ -1086,6 +1087,8 @@ N P 3740,5458 tl1_w4937
 # stretches over the tie boxes and that plate's tie (?B): the names are gathered, not merged (trap 17)
 @alias tl3_e3550 tl3_tm3955
 @alias tl3_e3550 tl1_w4937
+# refresh 2026-11-30: the two aliases that stood here (the thin metal's label and tl1's label of this row, onto
+# tl3_e3550) are merged into one name: the six stretches are firm since eof run 82
 # ---- row y 5450-5465 east: a pad with a contact (4040,5458) (textmap 4022 5440 4053 5600 3);
 # its poly runs east to x 4250 = tl4's c4l_l3 (P 4250,5447:4967,5467); its metal x 4036-4048
 # goes south (drawn to y 5660; follow.py 4037 5520 S: on into the wide metal at y ~6100)
@@ -1159,6 +1162,8 @@ M 4105,4051 y4108 w=12                # over rcs_in1's node box: dark y 4054-410
 # the net: rst_ck (track A, by the foot's row y 5631) reaches the row y 2899 through these six ?M:
 # names gathered by alias, not merged (trap 17)
 @alias rst_ck tl1_w3594
+# refresh 2026-11-30: the alias that stood here (tl1's label of the row y 2899, onto rst_ck) is merged into one
+# name: the six stretches are firm since eof run 82
 # ====================================================================
 # Run 11: south of the foot, y 5660-6350. Wiring only: no device and no diffusion
 # (opendiff 3533 5660 4250 6350: none). Read from text maps of both metal shots, the clean shot

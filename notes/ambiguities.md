@@ -600,7 +600,7 @@ through the outline is not seen (`?P 2928,3531:2944,3547`). The gate is then `rc
 NOR(`rcs_bc3460`, `rcs_b1`), a cross-coupled pair with `rcs_b1` = NOR(`rcs_x1`, `rcs_a2`, `rcs_u3425`),
 and the step request gains the latch's state (`notes/blocks/tla.md`, "Run 5"). The top end is an
 overhang, not a tie (it ends flush on the strip's edge line; no box). The diffusion link is firm.
-Confirmed by review round 7 against a control (a poly end in the same gap at (2950,4167)). `rcs_iso2958`
+Confirmed by review round 7 against a control (a poly end in the same gap at (2950,4167)). The gate `tla` called iso2958
 is now an alias of `rcs_b1` whose label sits on the `?P`. Run 12 (2026-11-28): the row y 3452-3470
 (`rcs_bc3460`) was looked at as a second candidate feed; it ends at R3's east edge, 36 px of field short
 of the stub's cap: not one. To settle the last 7-10 px: a sharper or delayered shot of (2935,3540), or
@@ -814,10 +814,10 @@ for a refresh (the master list's `rename` row; `rcs_cond_inv` is an alias of it)
 ## AMB-032: is the middle cluster's thin metal x 3948-3962 one metal? (2026-11-18)  (that metal resolved as read 2026-11-30, `eof` run 82; open for `tla`'s thin metal E)
 
 Proposed by `tl3` (Tom Seddon, runs 6-9; `notes/blocks/tl3.md`, Ambiguities 6 and 11). The thin metal
-runs from a pad on the load plate of `tl3_e3550`'s unit (3930,3614) to a pad on `tl1_w4937`'s row
+runs from a pad on the load plate of `tl3_e3550`'s unit (3930,3614) to a pad on the row `tl1` called w4937
 (3953,5458). **Assumed one metal, drawn with six stretches `?M`** (over load-tie boxes at y 3775-3826,
 4272-4325, 4450-4497, 4668-4691, 4778-4810, 5098-5148), where neither metal shot shows metal for
-14-38 px; names gathered by alias (`tl3_tm3955`, `tl3_tm3955_u`, `tl1_w4937`). For: two real end pads
+14-38 px; names gathered by alias (the label tm3955 of `tl3`'s thin metal, that metal's second label, tm3955_u, the wire `tl1` called w4937). For: two real end pads
 and no pad or widening between; metal brightness everywhere else; the signature is trap 22's
 pass-over; `tools/tl3_thin.py` separates these stretches (14-38 px, all over tie boxes) from the
 8-13 px bars of plain edges. Against: at y 4455-4492 nothing at all for 38 px, and a greenish band
@@ -834,7 +834,7 @@ die (`busl`) only through them. Thin metal W is entered under AMB-033.
 
 Updated 2026-11-29 (`tl1` run 10, `tl3` runs 17-18): every item of `rcs_e4`'s gate is now without `?` (`tl1` run 10
 read the NOR's load tie), so **this entry is the only thing that marks `rcs_e4`**: `tools/unsure.py --equations
-rcs_e4` gives NOR(`tl1_w4678`, `tl3_e3550`) with the uncertain items and NOR(`tl1_w4678`, `tl1_w4937`) without. The
+rcs_e4` gives NOR(`tl1_w4678`, `tl3_e3550`) with the uncertain items and NOR(`tl1_w4678`, the wire `tl1` called w4937) without. The
 stretches y 3775-3826, 4272-4325, 4450-4497 and 5098-5148 lie over boxes now read at their own places (`tl3` runs 17-18:
 the ties of `rcs_mn3852`'s load, of the NOR at y 4345-4514 and of the two `tl3_enor` copies); seen there and read as no
 contact by the tracer and two reviews: a whitish bright centre under the metal at (3960,3798) in both metal shots, a
@@ -878,8 +878,8 @@ four boxes ((4104,2988), (4101,3719), (4102,4074), (4101,5202)). The most contac
 on `rcs_in1`'s box (clean shot 186/182/139, neither a contact's green nor a pass-over's tan): a contact
 there would make `tl3_e4243` constant; one at (4101,5202) would make latch C's data its own enable;
 one at (4104,2988) would make the metal E1's second output. `rst_ck`'s source is not traced, so four
-of the six have no electrical cross-check. **Rests on it: `tl1_w3594` = `rst_ck`** (`tl1`'s two latches
-in series a master and a slave on `rst_ck`). Since `eof` run 2 (2026-11-19) `rst_ck` is `rst_ck` (firm), so `tl1_w3594` = `rst_ck` rests on this entry, and
+of the six have no electrical cross-check. **Rests on it: the wire `tl1` called w3594 = `rst_ck`** (`tl1`'s two latches
+in series a master and a slave on `rst_ck`). Since `eof` run 2 (2026-11-19) `rst_ck` is `rst_ck` (firm), so the wire `tl1` called w3594 = `rst_ck` rests on this entry, and
 `rst_ck`'s source is known: the cross-check this entry lacked is now possible from the driver's side. Would settle it: `rst_ck`'s source; a third chip's metal
 shot; the simulation.
 
@@ -889,7 +889,7 @@ Updated 2026-11-28 (`tla` runs 8-10 and 13; `notes/blocks/tla.md`, run 10's Ambi
 nineteen stretches drawn `?M` (y 3049-3108, 3374-3396, 3435-3454, 3503-3527, 3669-3714, 3738-3784,
 3889-3931, 4003-4042, 4129-4175, 4347-4399, 4496-4539, 4605-4649, 4734-4781, 4905-4950, 5231-5276, and
 four over `tl1`'s third copy of `tl1_ua` / `tl1_ub` south of y 5640), where neither metal shot shows it
-for 14-41 px; names gathered by alias (`sl_l3`, `rcs_u3288_n`, `rcs_thin_w`). For: one real contact with
+for 14-41 px; names gathered by alias (`sl_l3`, the inverter's output label (u3288_n), thin metal W's lower label (thin_w)). For: one real contact with
 a pad at each end and no pad, widening, arm or hole in 3,400 px; the clean shot protected under W
 wherever one flank lies over field or open diffusion; every dark stretch lies over a box, a lengthwise
 edge or a row's end; at `tl1_ub`'s tie boxes the box lies west of W and is seen in the open (AMB-026); a
@@ -907,7 +907,7 @@ Updated 2026-11-29 (`tl3` runs 14 and 21, `tl1` run 9): `rst_ck`'s source is tra
 electrical cross-check this entry lacked is there for all six stretches. `tl3` run 21 read two of the boxes the metal
 crosses (the output boxes of the NOR at y 3450-3660 and of E1, whose polys are closed stubs): no pad or hole; the
 metal stays `?M` over them. This entry is now
-what marks `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`) (in the name of its first input; without it NOR(`tl1_w3594`,
+what marks `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`) (in the name of its first input; without it NOR(the wire `tl1` called w3594,
 `tl3_w3803`)) and `tl1_w4678`, `tl1_w4703` (in the name of their enable); the photographs are as they were.
 
 **Updated 2026-11-30 (`eof` run 82, piece `m4105`; review round 97): the thin metal x 4099-4111 is resolved as read:

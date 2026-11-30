@@ -2122,7 +2122,7 @@ the five RA latch cells and the gate line of the `m`/`mb` pass transistors of th
   from the north) runs south on x 5341 (over six diagonal polys, `rst`'s row y 7388 and `rst_c`'s poly link
   y 7520, no pad and no contact), west along y 7565, south on x 5256, west along y 7911 and south on x 5126 onto
   `lc2`'s pad (5127,8080), the output of gate 9. The extraction now prints **`cnt_gab` = NOT `lc1_w7990`** (the
-  name `lc2_w8127` is an alias), with `lc1_w7990` = NOT `rst_c`, `rst_c` = NOT `rst_n`, `rst_n` = NOT `rst`,
+  name `lc2` gave its wire, w8127, is an alias), with `lc1_w7990` = NOT `rst_c`, `rst_c` = NOT `rst_n`, `rst_n` = NOT `rst`,
   `rst` = NOR(`lpstb_b`, `res_b`): every one FIRM (`tools/unsure.py --equations`), and `cnt_gab` is not among
   the nets joined only through uncertain items. So **`cnt_gab` is high while the RES and LPSTB pins are both low
   and low otherwise**: `rst_c` through two more inverters, the second a strong one (pull-down 131/21, load 68/40).
@@ -2134,7 +2134,7 @@ the five RA latch cells and the gate line of the `m`/`mb` pass transistors of th
   So the line x 12902 is not a per-character transfer line, as `wl` and `mra` took it to be: **between `m` and
   `mb` nothing passes outside reset**, and what the cell does with `mb` (the gate of the feedback device from `d`
   to `m`) outside reset is the question for `mra` (continue). AMB-017 is answered.
-- Full extraction: 2,524 nets (2,525 before: `cnt_gab` and `lc2_w8127` are one), 4,942 transistors, 0 errors,
+- Full extraction: 2,524 nets (2,525 before: `cnt_gab` and the wire `lc2` called w8127 are one), 4,942 transistors, 0 errors,
   0 warnings.
 
 Run 82 (richtw1's session, Claude Fable 5.2; 2026-11-30 15:22 to 15:45 +0100). A re-read, no new geometry: twelve
@@ -2160,7 +2160,7 @@ x 3948-3962, AMB-032).
   NOR(`rst_ck`, `tl3_w3803`), `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`), `tl1_w3636` = NOR(`ck_out`, `rst_ck`),
   `tl1_w4678` = NOT(`rcs_x1` OR (`rst_ck` AND `tl1_w4360`) OR `tl1_w4703`), `tl1_w4703` = NOT((`rst_ck` AND
   `tl1_w4243`) OR `tl1_w4678`). No equation changes: each is what the trace printed with the uncertain items. Nets
-  joined only through uncertain items 112 -> 110 (`rst_ck` / `tl1_w3594`; `tl3_e3550` / `tl1_w4937`); uncertain
+  joined only through uncertain items 112 -> 110 (`rst_ck` / the wire `tl1` called w3594; `tl3_e3550` / the wire `tl1` called w4937); uncertain
   items 1,169 -> 1,157. So **R9's match (through `tl3_e3550`) in the row counter's step request, and `rst_ck` as the
   enable of `tl1`'s master/slave pair and an input of `rcs_a2`, no longer rest on an assumption.**
 - What is left uncertain here: Ambiguities 267-269 (a 5 x 6 px greenish spot at (4106,4075); chip 1's metal shot
@@ -2730,7 +2730,7 @@ NOR `tl1_w3636`, `rcs_a2`'s NOR, `tl3`'s latches B and C and the NOR `tl3_e4243`
 `tl4_w4545`, `tcw`'s pair `fld_a_in` / `tcw_o3820`). `tools/unsure.py`: the labelled pieces of
 `rst_ck` (then under three names) in `clock`, `inrow`, `eof`, `fld`, `lc2`, `tl3`'s foot and
 `tl4` stay one piece when every uncertain item is deleted (the second piece it lists is
-`tl1_w3594`'s, across `tl3`'s `?M` thin metal: AMB-033, as before). `rst_ck` is kept as the name
+the wire `tl1` called w3594's, across `tl3`'s `?M` thin metal: AMB-033, as before). `rst_ck` is kept as the name
 the net is shown under (an alias in `trace/eof.txt`; the rename is proposed in the handoff).
 
 Believed, not traced: what this says about the signal. The net that stops the horizontal
@@ -7788,7 +7788,7 @@ end pad with a contact, one poly row).
 
 **The equations** (full extraction; all FIRM by `tools/unsure.py --equations`):
 
-    cnt_gab   = NOT lc1_w7990          (gate 9; lc2_w8127 is now an alias of cnt_gab)
+    cnt_gab   = NOT lc1_w7990          (gate 9; lc2's own label for its output, w8127, was an alias until the refresh of 2026-11-30)
     lc1_w7990 = NOT rst_c              (gate 8)
     rst_c     = NOT rst_n              (gate 7)
     rst_n     = NOT rst
@@ -7813,8 +7813,8 @@ Claim 3935-4130 x 2880-5470, only the two thin metals and what lies under them; 
 `trace/tl3.txt` lose their `?` (commit ab3db5cb, a commit of its own).
 
 **What was open.** `tl3` drew the thin metal x 4099-4111 from its pad with a contact (4103,2899) on the row y 2899
-(`tl1_w3594`: gates only) south to track A (`rst_ck`), and the thin metal x 3948-3962 from the pad (3930,3614) on the
-load plate of `tl3_e3550`'s unit to the pad (3953,5458) on `tl1_w4937`'s row. Each crosses six boxes (node boxes of
+(the wire `tl1` called w3594: gates only) south to track A (`rst_ck`), and the thin metal x 3948-3962 from the pad (3930,3614) on the
+load plate of `tl3_e3550`'s unit to the pad (3953,5458) on the row `tl1` called w4937. Each crosses six boxes (node boxes of
 the east column's units; load-tie boxes), and over each box both metal shots are dark for 14-55 px, so each crossing
 was drawn `?M` (AMB-033, AMB-032; tracing guide, trap 27). Two things were assumed at each: the metal does not end
 there, and it makes no contact with the box.
@@ -7902,8 +7902,8 @@ its east edge only), at the metal's width, with no hole between them. The twelve
 `tools/unsure.py --equations` gives as FIRM: `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`); `rcs_e4` = NOR(`tl1_w4678`,
 `tl3_e3550`); `tl1_w3636` = NOR(`ck_out`, `rst_ck`); `tl1_w4678` = NOT(`rcs_x1` OR (`rst_ck` AND `tl1_w4360`) OR
 `tl1_w4703`); `tl1_w4703` = NOT((`rst_ck` AND `tl1_w4243`) OR `tl1_w4678`). The names stay as they are
-(`@alias rst_ck tl1_w3594` and the aliases of `tl3_tm3955`, `tl3_tm3955_u`, `tl1_w4937` in `trace/tl3.txt`): merging
-them is the refresh's.
+(the aliases in `trace/tl3.txt`: the wire `tl1` called w3594 on `rst_ck`; the thin metal's two labels, tm3955 and
+tm3955_u, and the wire `tl1` called w4937 on `tl3_e3550`): merging them is the refresh's (done 2026-11-30).
 
 **Not re-read by this run**: the firm stretches of the two metals between the boxes, their end pads, the second
 metal's pass over latch C's inverter box at (3955,4541) (`tl3`'s Ambiguity 6; drawn firm by `tl3`), the tie of the
@@ -8110,8 +8110,9 @@ band of two rows in chip 2's stripped shot at the same place of the box (`eof_ma
 clean shot, which neither box has): the build's own look, not a hole (Ambiguity 275).
 
 **So** the nineteen `?M` are drawn `M`. `tools/unsure.py --equations`: **`sl_l3` = NOT `rcs_u3288` FIRM** (was
-DEPENDS, "without ?: None"); `tools/unsure.py` no longer lists `sl_l3`. The names stay (`@alias rcs_u3288_n
-rcs_thin_w`, `@alias sl_l3 rcs_u3288_n` in `trace/tla.txt`): merging them is the refresh's. With `rcs_u3288` =
+DEPENDS, "without ?: None"); `tools/unsure.py` no longer lists `sl_l3`. The names stay (two aliases in
+`trace/tla.txt`: W's lower label thin_w and the inverter's output label u3288_n, on `sl_l3`): merging them is the
+refresh's (done 2026-11-30). With `rcs_u3288` =
 NOR(`rc_l3`, `rcs_bd3330`) (firm before) the scan line counter's clear line is `rc_l3` OR `rcs_bd3330`, on firm
 equations down to those two names.
 
@@ -8338,7 +8339,7 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
 
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
-| `cnt_gab` | M | (5119-5133, 8067) | in | from `lc2`'s metal `M 5127,8067 y8094` and its pad (5127,8080): gate 9's output (`lc2`'s port `lc2_w8127`, `out`, at the same place) |
+| `cnt_gab` | M | (5119-5133, 8067) | in | from `lc2`'s metal `M 5127,8067 y8094` and its pad (5127,8080): gate 9's output (`lc2`'s port for the wire it called w8127, `out`, at the same place) |
 | `cnt_gab` | P | (6118-6125, 6837-6857) | out | onto `busl`'s stub `P 6148,6847 x6118` at its end pad (6146,6847) (`busl`'s port `cnt_gab`, `in`, at the same place) |
 
 Run 83: no port (a re-read; no wire drawn).
@@ -10891,7 +10892,7 @@ Run 83: no port (a re-read; no wire drawn).
    would. What would settle it further: nothing the photos can add; the review's look at each crossing.
 265. **The name** (run 81). `cnt_gab` (two former names are in the glossary) was named for where it is; it is a reset copy
    in `rst`'s sense, like `rst_a`, `rst_b`, `rst_c` and `rst_ma`. Not renamed here (the refresh's work): proposed
-   `rst_cnt`, or `rst_d` after its three sisters. `lc2_w8127` is an alias of it in `trace/eof.txt`.
+   `rst_cnt`, or `rst_d` after its three sisters. The wire `lc2` called w8127 is an alias of it in `trace/eof.txt`.
 266. **What `mb` does outside reset** (run 81; `mra`'s question, not this package's). With `cnt_gab` low the pass
    transistor between `m` and `mb` is off in every bit of `hc`, `rc` and `hsw`, so `mb`, the gate of the feedback
    device from `d` to `m`, is not driven from `m`. Whether anything else is on `mb` is not read here; the glossary
@@ -15477,7 +15478,7 @@ package's contact touches the piece; both ports meet their neighbours).
 
 **Findings**: none. Two remarks, neither on the trace: (1) the notes' piece header said "one metal with four
 corners"; there are five (corrected in the notes; `trace/eof.txt` is unchanged since c68f2cec); (2)
-`tools/ports.py` prints NAMES DIFFER at (5126,8067) (`cnt_gab` against `lc2_w8127`): the `@alias` covers it.
+`tools/ports.py` prints NAMES DIFFER at (5126,8067) (`cnt_gab` against the wire `lc2` called w8127): the `@alias` covers it.
 
 **It could not check**: `lc2`'s gate 9 itself, `busl`'s wire east of (6146,6847), and which nets the eight
 crossing metals are.
@@ -15643,7 +15644,7 @@ Round 99: no findings that change a connection.
   counter's `sl#_nx_g` = NOR(`sl#_nx_n`, `sl_l3`) now depend on them alone), `wl_h1`'s source, `bd1`'s latch of the
   R0 match as a re-read. Not on the user's list, same method: `tla`'s thin metal E, ten `?M` (x 2907-2921; no
   equation of the step logic depends on it: `tools/unsure.py --names rcs_thin_e`). For the coordinator's refresh: the
-  names `rcs_thin_w`, `rcs_u3288_n` (now firmly `sl_l3`) and `rcs_iso2958` (now firmly `rcs_b1`) can be merged;
+  names thin metal W's lower label (thin_w), the inverter's output label (u3288_n) (now firmly `sl_l3`) and the gate `tla` called iso2958 (now firmly `rcs_b1`) can be merged;
   the comments beside the twenty lines in `trace/tla.txt` and `notes/blocks/tla.md`'s text on W and on the foot
   still describe them as uncertain (the run added a dated comment block above each group and changed nothing else).
 
@@ -15663,8 +15664,8 @@ Round 99: no findings that change a connection.
   then items 2-4 of the user's list: the counter cell's `?` items in `mra` (four load ties, three joins in the
   cell's columns 3-4 and what runs 1-4 left; `mra`'s claim is released, its notes carry its Not done), `wl_h1`'s
   source, `bd1`'s latch of the R0 match as a re-read. None of (a)-(e) lies in `tl5`'s strip (4967-5683 x 2500-6350).
-  For the coordinator's refresh: the names `tl1_w3594` (now firmly `rst_ck`) and `tl1_w4937`, `tl3_tm3955`,
-  `tl3_tm3955_u` (now firmly `tl3_e3550`) can be merged; `notes/blocks/tl3.md`'s Ambiguities 11-13 and the
+  For the coordinator's refresh: the names of the wire `tl1` called w3594 (now firmly `rst_ck`) and the wire `tl1` called w4937, the label tm3955 of `tl3`'s thin metal,
+  that metal's second label, tm3955_u (now firmly `tl3_e3550`) can be merged; `notes/blocks/tl3.md`'s Ambiguities 11-13 and the
   comments in `trace/tl3.txt` above the two metals still describe the stretches as uncertain (the run added a dated
   comment block above each and changed nothing else).
 

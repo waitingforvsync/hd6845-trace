@@ -1548,7 +1548,7 @@ open join (old name `ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, con
   NOR(`rcs_cond_n`, `tl3_w3982`), and `rcs_cond_inv` is an inverter's output (AMB-031), not a latch
   node. `rcs_in1` = NOT `rcs_mv` (`tla`'s column ran through field, split by `tl3`); R9's match is an
   input of `rcs_mn3852` and reaches the step request through `tl3_e3550` and `rcs_e4` (marked,
-  AMB-032). `tl1_w3594` = `rst_ck` (marked, AMB-033): `tl1`'s two latches and `tl3`'s latches B and C
+  AMB-032). The wire `tl1` called w3594 = `rst_ck` (marked, AMB-033): `tl1`'s two latches and `tl3`'s latches B and C
   are master/slave pairs on `rst_ck`. Latch C's clear is `rcs_x1`.
 - **Master list.** Rows `tl1`-`tl6`, `lc1`-`lc3` and `tla` updated. New rows `decode`, `clock` and
   `pads`: blocks traced early that had no row, so the dashboard and `coverage.py` could not show them
@@ -1597,7 +1597,7 @@ open join (old name `ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, con
   `rcs_cond_lat` (AMB-031). Placeholder-to-placeholder aliases such as `tl4_w3070` -> `tl3_e4243` are
   not renamed. All of this is listed in the master list's `rename` row.
 - **`operation.md`.** The tracers had kept their rows current (AMB-009's resolution, `rcs_in1` = NOT
-  `rcs_mv`, the foot's joins, `tl1_w3594` = `rst_ck`, the top of `tl4`'s strip, `lc_step`). I updated
+  `rcs_mv`, the foot's joins, the wire `tl1` called w3594 = `rst_ck`, the top of `tl4`'s strip, `lc_step`). I updated
   the header (2,363 nets, 4,224 transistors), the firm count (832 of 1,246 equations) and the ranges
   (AMB-001 to AMB-035, R1-R42).
 - **`out/` rebuilt**: 0 errors, 0 warnings, 0 names outside the glossary; one open join (old name `ck_a_u`).
@@ -3779,7 +3779,7 @@ of 1,463); 119 nets joined only through uncertain items (116), 1,257 uncertain i
 W's nineteen, less the `?D`/`?P`/`?B` items made firm). Main as it stands (738f495, with the later groups' merges):
 2,528 nets, 4,931 transistors, 0 errors, 0 warnings; 1,047 of 1,464 equations firm; 113 nets joined only through
 uncertain items, 1,192 uncertain items. Spot checks of the overlays (`cache/scratch/refresh/hR-2026112*-tla*.png`; the
-drawn shapes lie on the features): run 5's `?P` foot of the gate `rcs_iso2958` onto the tie box of `rcs_b1`'s plate arm
+drawn shapes lie on the features): run 5's `?P` foot of the gate `tla` called iso2958 onto the tie box of `rcs_b1`'s plate arm
 (`tla5-iso`), run 13's end pad of thin W (2697,6413) with its poly row east and rail R2's foot (`tla13-wpad`), run 14's
 box with a poly tab on node N under `rcs_cond_inv`'s metal (`tla14-nbox`).
 
@@ -3790,7 +3790,7 @@ What they establish (from the tracer's notes; marks as there):
   **`rcs_mu` = NOT `ra_eq_r9` has its load** (firm; the one transistor added) and **`rcs_in1` = NOT `rcs_mv` is firm**;
   `rcs_mn3852`'s lower pull-downs are 36 wide on the column x 4072-4108. In the first cluster the columns are real and as
   drawn; the VSS join (3020,3500) firm, so `rcs_b1` firm.
-- **The gate `rcs_iso2958` has its feed** (run 5; believed, one `?P`; AMB-022 adopted): **`rcs_u3425` = NOR(`rcs_bc3460`,
+- **The gate `tla` called iso2958 has its feed** (run 5; believed, one `?P`; AMB-022 adopted): **`rcs_u3425` = NOR(`rcs_bc3460`,
   `rcs_b1`)**, a cross-coupled pair with `rcs_b1`, cleared while `rcs_x1` or `rcs_a2` is high, set while `rcs_bc3460` is
   high with both low. The step formula gains the latch's state: step = `rcs_in1` OR (NOT `rcs_e4` AND (NOT `rcs_e3` OR
   (NOT `rcs_a2` AND NOT `rcs_b1`))); it differs from the old one while `rcs_e3` is high and `rcs_e4`, `rcs_a2` low.
@@ -3806,7 +3806,7 @@ What they establish (from the tracer's notes; marks as there):
 - **Thin metal W is the top of the scan line counter's L3 line** (runs 8-10, 13; marked): one metal from its contact
   (2738,3027) to a pad with a contact at (2697,6413), `?M` at nineteen places, no contact on the way (at `tl1_ub`'s tie
   boxes the box lies west of W in the open: AMB-026); the pad's poly row runs 860 px east into `ur`'s piece and to the
-  pad (3757,6410), so **`sl_l3` = NOT `rcs_u3288`** = `rcs_bd3330` OR NOT `tl4_w3113` (`@alias sl_l3 rcs_u3288_n`;
+  pad (3757,6410), so **`sl_l3` = NOT `rcs_u3288`** = `rcs_bd3330` OR NOT `tl4_w3113` (the inverter's output label, u3288_n, aliased onto it;
   AMB-033, and `ur`'s survey reading of the line, R44). Believed, not traced: this restarts the scan line count when the
   row counter steps.
 - **The wire `tla` called w3376 = `c4l3_co`** (run 13; firm): the selector's first data input is the 4-bit counter's carry out, so
@@ -3859,7 +3859,7 @@ lines for the four rows at x 3395-3400; `trace/tl3.txt`'s two comments naming `t
 tool proposal: an option of `tools/opendiff.py` that drops the clean shot's green test (run 12); and a question for the
 tools, not tested (run 5): whether a join made by `@alias` across a `?` with the alias's label on firm geometry reads
 FIRM in `tools/unsure.py --equations`. (3) The glossary row `rcs_mu` could say "firm since 2026-11-28, load drawn" (run
-2): for the refresh. (4) No rename proposed; the aliases `rcs_iso2958`, `rcs_thin_w`, `rcs_u3288_n`, `c4l3_co` are in
+2): for the refresh. (4) No rename proposed; the aliases (iso2958 of `tla`'s gate, thin_w of W's lower piece, u3288_n of the inverter's output, `c4l3_co`) are in
 the `rename` row for the refresh's look.
 
 `out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
@@ -4194,8 +4194,8 @@ the character it marks rests on whether `h_eq_r0` is high on a match (not re-rea
 clock gate row (R62, AMB-071). The skill's "when in doubt, do not rename" applies: the glossary's section on them (retitled
 "Line X and its inverses") says what they are, and `notes/operation.md` reads them as NOT `rst_a_n` throughout. `wr_data_e_n` (its
 identity rests on the marked latch of AMB-067; `ar_load_lat` proposed): the glossary row says so. Through uncertain items (trap 17):
-`rcs_iso2958` / `rcs_b1` (AMB-022's `?P`), `rcs_thin_w`, `rcs_u3288_n` / `sl_l3` (thin W, AMB-033), `bd2_x`, `bd2_w15540`, `bd2_w15872`,
-`bd1_q2`, `bd1_q3`, `eof_w16432`'s alias, `tl1_w3594` / `rst_ck`; `eof_w16213`, `eof_w17734` wait for AMB-062. The older firm aliases
+the gate `tla` called iso2958 / `rcs_b1` (AMB-022's `?P`), thin metal W's lower label (thin_w), the inverter's output label (u3288_n) / `sl_l3` (thin W, AMB-033), `bd2_x`, `bd2_w15540`, `bd2_w15872`,
+`bd1_q2`, `bd1_q3`, `eof_w16432`'s alias, the wire `tl1` called w3594 / `rst_ck`; `eof_w16213`, `eof_w17734` wait for AMB-062. The older firm aliases
 earlier refreshes left for their reasons (template pin names, `lc1_w7170`'s family, `tl3_tm3955*`, `eof_ga_s#` / `eof_gb_s#`, ...) stand.
 
 **Catch-up for branches in flight** (`eof`, `tl5`, any other): after merging main, run (each pair old -> new):
@@ -4696,8 +4696,8 @@ stretches the name `clk_w` rests on them (AMB-072), as the glossary row says.
 
 **Left unrenamed on purpose**, each for a reason:
 
-- `cnt_gab` and gate 9's own label, a firm alias of it (`names.py candidates`, section 1): by `eof` run 81 the line
-  is a reset copy in `rst`'s sense (`cnt_gab` = NOT `lc1_w7990`, firm) and the run proposes `rst_cnt` (or `rst_d`).
+- The counters' pass-gate line (`cnt_gab` -> `rst_cnt` at the next refresh) and gate 9's own label, a firm alias of it:
+  by `eof` run 81 the line is a reset copy in `rst`'s sense (= NOT `lc1_w7990`, firm) and the run proposes `rst_cnt`.
   Left for the refresh that follows that run's handoff, so that the rename comes with AMB-017's resolution and the
   corrections to the notes that call the line the counters' transfer gate line (in the `rename` row).
 - `tl4_w4068` and the label of the inverter below latch C; `eof_w16213` and the two labels of latch B's data line:
