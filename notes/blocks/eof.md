@@ -2096,7 +2096,7 @@ of the `ral_stb` NOR.
   port (6754,17000) the thin metal runs to a corner (6755,18041) and east; a pad (6950,18038) in its run has a poly
   column south, under the bottom bus field and both supply bands, into the cell row by the CUDISP pad (x 6945-7548,
   y 18595-18956; `trunks`' "three large U-shaped poly gates" that `clk` enters at the pad (7513,18773)). The row is
-  two inverters: **`clk_w_n` = NOT `clk`** (unit 2: pull-down W/L 177/18, load 53/44) and **`lc3_m5756` = NOT
+  two inverters: **`clk_w_n` = NOT `clk`** (unit 2: pull-down W/L 215/20, load 53/44) and **`lc3_m5756` = NOT
   `clk_w_n`** (unit 1: pull-down 198/25, load 38/37), each output leaving its node by a buried-contact box south of
   the lower band. So `lc3_m5756` is CLK in the pin's sense, two gate delays late, and **`ral_stb` = NOR(`lc1_w7733`,
   `lc3_m5756`) can be high only while CLK is low** (believed from the equations, not simulated).
@@ -7604,7 +7604,7 @@ measurement with its command in `cache/scratch/eof/survey.md` ("Run 80"). Comman
 | Part | Where | How it was read |
 |---|---|---|
 | thin metal south | x 6748-6761, y 17000-18047 | one metal (`tl5_tracks.py v 6755 17000 18030`: no stretch without metal in both chips; chip 1 dim at y 17340-17365 and 17478-17498, where the clean shot has interference blobs and no pad: `r80_s1.png`) |
-| corner, metal east | (6755,18041); y 18035-18047 (`px.py col 6850 18026 18052 2 metal,metal1`) | `r80_o5.png` (4.4x, both metal shots). It crosses the poly column x 6790-6812 that comes south from `trunks`' pad (6798,17985) (bars at x 6784-6794 and 6809-6818: `tl5_tracks.py h 18038 6770 7370`) and the top of a poly column x 6903-6922 (its top at y ~18028; cream unbroken in the clean shot, the column keeps its width: no contact) |
+| corner, metal east | (6755,18041); y 18035-18047 (`px.py col 6850 18026 18052 2 metal,metal1`) | `r80_o5.png` (4.4x, both metal shots). It crosses the poly column x 6790-6812 that comes south from `trunks`' pad (6798,17985) (bars at x 6784-6794 and 6809-6818: `tl5_tracks.py h 18038 6770 7370`) and the top of a diffusion strip x 6903-6920 (its top at y ~18028; plain in chip 2's metal shot, blue 83-84, where the pad's poly column has blue 54-59: `px.py row 18147 6896 6966 4`; first read as a poly column, review round 95; flat tan in the clean shot, the metal full bright between two edge bars: no contact) |
 | pad with a contact | (6950,18038), box x 6934-6968, y 18022-18056 | ring and bright centre in both metal shots, a green hole in the clean shot's cream pad, a pale pad in chip 2's stripped shot (`r80_o4.png`, 5.6x, four shots). The metal is at the ring's edge on both sides: a through pad. East of it the metal goes on (port (7000,18041); the branch is described under Not done) |
 | poly column south | x 6945-6961 (edge lines x 6942 and 6965: `px.py row 18880 6930 6975 3`), y 18040-18935 | under the bottom bus field's lines, the upper band and the lower band: poly at every sample of the clean shot but single edge bars (`tl5_tracks.py rows col 18050 18940 6 6947 6953 6959`), no hole over 8 px (`tl5_tracks.py v 6952 18056 18915`), no pad (`r80_b1.png`, `r80_b3.png`) |
 | bottom row east | y 18917-18935 (edge lines y 18914-18917 and 18935-18938: `px.py col 7050 18896 18962 3`), x 6944-7136 | orange in chip 2's two shots (`r80_b5.png`); `ck_out`'s trunk metal (`trunks`, y 18944-18956) lies south of it with a line of field between (pink in the clean shot) |
@@ -7647,10 +7647,13 @@ chip 1's metal shot and the clean shot; `r80_b4.png`, chip 2's two shots; overla
   and the region south of the lower band (7311-7350, 18828-18888) with the **output box** (7311-7347,
   18845-18888). The poly that ends in the box is a column x 7311-7335 south to the row y 18917-18935, which runs
   west to unit 1's gate column: **`clk_w_n`**.
-- **Pull-down**: one poly in three legs: a column x 7396-7418, y 18679-18760, a row y 18749-18760 west to x 7352
-  (in the gap between the two bands, orange in chip 2's metal shot) and a column x 7352-7372 south across the
-  lower region to the bottom row. East of and below it the diffusion x 7418-7445 / x 7372-7441, y 18760-18832,
-  with a contact (7398,18797) to the lower band. W/L 177/18 as drawn (the row is 11 px in the drawing).
+- **Pull-down**: one poly in three legs: a column x 7396-7418, y 18679-18767, a row y 18748-18767 west to x 7352
+  (it fills the gap between the two bands: orange in both metal shots between edge lines y 18741-18747 and
+  y 18768-18771, `px.py col 7385 18738 18780 3 metal,metal1`) and a column x 7352-7372 south across the lower
+  region and across the diffusion south of the lower band (to y 18870, as unit 1's gate does) to the bottom row.
+  East of and below it the diffusion x 7421-7445 / x 7372-7441, y 18767-18832, with a contact (7398,18797) to the
+  lower band, and south of the band a box x 7382-7398, y 18834-18868 (plain between edge lines x 7379 and 7401:
+  `px.py row 18856 7340 7416 3`; added after review round 95).
 - **The gate is `clk`**: col 1 runs south into a wide row y 18916-18956 (edge lines y 18911-18917 and y 18956-18959:
   `px.py col 7450 18896 18965 3 all`), whose south half lies under `ck_out`'s trunk metal (salmon in the clean
   shot, blue 50 below green, where field under the same metal west of x 7355 is pink; no pad, no ring: no
@@ -14851,6 +14854,54 @@ north of y 6350.
 
 Round 94: no findings that change a connection.
 
+### Round 95 (run 80: pieces `s5756`, `drv1`, `drv2`; a full review; 2026-11-30 13:02 +0100; reviewed at bd0b3b72)
+
+A fresh Claude Fable 5.2 reviewer; images `cache/scratch/eof/review-95/`. Covered the three pieces' claims: the
+thin metal and its corner, the pad (6950,18038), the poly column and the frame, the two inverters with their
+loads, ties, output boxes, gates and contacts, `clk`'s poly and pad, the supplies. Told to suspect: the row's end
+at x 7136-7159; the pad (contact or pass-over, through or end); the metal's crossings of the two columns; the long
+poly column under the bus lines and bands; the corner; whether the diffusion south of the lower band is one with
+each node; the two ties; whether the gate columns fully cross; the three-leg gate and its row in the open gap; the
+two lower-band contacts; which band is which supply; the gap between `clk`'s row and the column x 7311-7335; the
+pad (7513,18773); anything left out in x 6930-7560, y 18580-18960.
+
+What it checked, and how (views at 4x and 5x in four shots, `px.py` rows and columns, `eof_tee.py`): the thin
+metal continuous from y 16990 to the corner, an L and no T, the candidate (6756,17351) a blemish of chip 1 only;
+the pad (6950,18038) a real contact and a through pad; no contact on the poly column x 6790-6812; the long poly
+column poly in every gap, no pad, branch or hole; both row ends (x 7144-7154 and x 7338-7350) 8-10 px of plain
+ground in both metal shots from y 18880 to 18932, pink under `ck_out`'s metal, no contact of `ck_out` on the wide
+row; **Ambiguity 259: reading (a) holds** (the clean shot is tan without an outline to y 18830 at x 7127, 7150,
+7192, 7343 and 7390, where the control x 7085 has an outline at y 18822-18826; chip 2's metal shot shows diffusion
+from y 18831); the contacts (7203,18802), (7398,18797), both upper-band contacts and (7513,18773) (rings in both
+chips, pits or a pale hole in the clean shot); the tie boxes have no pit (not metal contacts); the three-leg gate
+is one poly with no diffusion path round it; the coloured spot at (7362,18795) is not a contact.
+
+Findings, each checked here:
+
+1. **Unit 2's gate also crosses a diffusion south of the lower band, east of which lies a box x ~7380-7398,
+   y 18832-18868, left out** (the trace had `D 7311,18828:7350,18888` ending 2 px short of the gate). Confirmed
+   (`px.py row 18856 7340 7416 3 metal,metal1,acid`: plain, blue 81-84, between edge lines x 7379 and 7401, where
+   the gate is orange with blue 51-60; `px.py col 7390 18822 18880 4 metal,acid1b`: plain to an edge line
+   y 18870-18874; overlay `r80_o6.png`). Drawn: `D 7346,18828:7400,18870`. Same transistor (gate `clk`,
+   `clk_w_n` to `vss`), W 177 to 215. **Geometry only.**
+2. **The row leg of unit 2's gate fills the open gap, y ~18746-18769, and was drawn 11 px; the east strip is
+   narrower than drawn (x 7421-7434).** Confirmed (`px.py col 7385 18738 18780 3 metal,metal1`: orange y 18750-18765
+   between edge lines y 18741-18747 and y 18768-18771). Drawn: `P 7352,18748:7418,18767`, `D 7421,18745:7436,18775`.
+   **Geometry only.**
+3. **The "poly column x 6903-6922" under the metal at (6910,18041) is a diffusion strip** (175/130/84 in chip 2
+   against 163/109/59 for the pad's poly column). Confirmed (`px.py row 18147 6896 6966 4 metal,metal1,acid`:
+   blue 83-84 against 54-59). No contact either way. The notes' two mentions corrected. **Comment only.**
+
+Proof that the fixes changed no connection: `tools/t.sh eof sameconn.py bd0b3b72`: `connections identical`;
+`.venv/bin/python tools/sameconn.py bd0b3b72`: `connections identical`.
+
+What it could not check: unit 1's neck-to-box join (15 px under the band's edge line, y 18760-18774) and whether
+unit 2's tie box sits on the node (under the upper band, interference colours): Ambiguity 261 stands; the
+supplies (at 0.39x the upper band runs into the metal by the VCC pad, not followed at tracing zoom; the lower
+band not followed): Ambiguity 260 stands.
+
+Round 95: no findings that change a connection.
+
 ## Not done
 
 - **Next (after run 80)**: item 1 of the user's list of 2026-11-30 (`lc3_m5756`'s driver) is done: the net is the
@@ -14871,7 +14922,7 @@ Round 94: no findings that change a connection.
   second gate under RL3 (y 15651-15674; `railprof.py 7655 7695 15540 16000`, `r80_a2.png`). Both gates belong to
   the undrawn group of `bc1` (x 7190-7860, y 15570-16300) that makes `bc1_ld_in1`: the strobe of the row-start
   latches takes the same clock. Look all round the four end pads when drawing it; (f) undrawn inside this run's
-  region: the poly column x 6903-6922 from y ~18028 south to a contact (6908,18555) on the upper band (not on
+  region: the diffusion strip x 6903-6920 from y ~18028 south to a contact (6908,18555) on the upper band (not on
   this run's nets); the supply bands beyond the row; (g) the items (e) to (i) of the list after run 79 below.
 
 - **Next (after run 79)**: item 1 of the user's list (the contradiction, Ambiguity 250) is done: `lc2`'s contact

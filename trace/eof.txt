@@ -5726,13 +5726,14 @@ P 7284,18659:7355,18714                # load block
 P 7350,18696:7378,18712                # its tab east into the tie box
 B 7356,18694:7382,18724                # the tie box
 D 7340,18700:7445,18748
-D 7420,18745:7445,18775
+D 7421,18745:7436,18775
 D 7328,18745:7441,18832
 C 7398,18797 s=22x22
 D 7311,18828:7350,18888
+D 7346,18828:7400,18870                # south of the lower band the diffusion runs on under the gate to a box east of it (x 7382-7398), as in unit 1
 B 7309,18845:7347,18890                # the output box
 P 7396,18679:7418,18760                # the gate: column, row, column, down to the bottom row
-P 7352,18749:7418,18760
+P 7352,18748:7418,18767                # the row leg fills the open gap between the bands (edge lines y 18741-18747 and y 18768-18771)
 P 7352,18749:7372,18950
 P 7352,18916:7548,18956                # the bottom row from clk's column (its south half under ck_out's trunk metal, no contact)
 P 7508,18756:7548,18956                # clk's wide column from the pad (7513,18773)
