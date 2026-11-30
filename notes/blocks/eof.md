@@ -10515,7 +10515,7 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
    metal keeps its width, and the clean shot has no hole under a metal. A contact at `rst_c`'s link (5341,7520)
    would not change what the net carries (`rst_c` is the same signal two inverters earlier); one at `rst`'s row
    would. What would settle it further: nothing the photos can add; the review's look at each crossing.
-265. **The name** (run 81). `cnt_gab` (formerly `mra_gab`, `ral_frc`) was named for where it is; it is a reset copy
+265. **The name** (run 81). `cnt_gab` (two former names are in the glossary) was named for where it is; it is a reset copy
    in `rst`'s sense, like `rst_a`, `rst_b`, `rst_c` and `rst_ma`. Not renamed here (the refresh's work): proposed
    `rst_cnt`, or `rst_d` after its three sisters. `lc2_w8127` is an alias of it in `trace/eof.txt`.
 266. **What `mb` does outside reset** (run 81; `mra`'s question, not this package's). With `cnt_gab` low the pass
