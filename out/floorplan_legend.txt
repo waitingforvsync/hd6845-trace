@@ -90,11 +90,11 @@
 -	route	RA3 driver input	16270,3200:17790,3980	from the RA3 pad cell south along x 17771 and west along y 3962
 49	route	tl4_w4068, poly down the west side	2125,3280:2340,5815	from the contact (2197,3333) south, round under the metal x 2326, south again and east along y 5800 into the small cluster
 60	route	amr_eq_r3 to the step logic	2228,3450:2600,5640	metal x 2240 north, poly east along y 3461 into tla's first cluster (gate under rail R1 at (2625,3461))
-61	logic	enable of R9-match latch 1: NOR(ck_out, rst_ck)	2540,3558:2842,3742	tl1_w3636 = NOR(tl1_w3594, ck_out), tl1_w3594 = rst_ck (marked, AMB-033); output by the metal x 2283: the first latch's enable
+61	logic	enable of R9-match latch 1: NOR(ck_out, rst_ck)	2540,3558:2842,3742	tl1_w3636 = NOR(rst_ck, ck_out) (the row y 2899, tl1's w3594, is rst_ck: firm since eof run 82); output by the metal x 2283: the first latch's enable
 62	logic	R9-match latch 1, upper half	2540,3732:2842,3982	tl1_w3752 = NOT rcs_mn3852; tl1_w4287 = NOT(rcs_mn3852 AND tl1_w3636 OR tl1_w4070): copy of the unit at y 4340-4590
 63	logic	step logic: pull-downs of rcs_bc3460	2900,3690:3175,3890	gates tl5_w4937 (row y 3722) and clk_tl (row y 3808) on the column east of R3; the node's strip runs west under R3 and south under thin metal E into tla's unit: rcs_bc3460 = NOR(rcs_e3, rcs_e4, tl5_w4937, clk_tl)
 65	logic	R5-match latch (latch A), lower half	3575,3462:3880,3720	tl3_w3550 = NOT(rcs_x1 OR tl3_w3373 AND tl3_w3233 OR tl3_w3419): open while tl3_w3373 is high, data tl1_w2637, cleared by rcs_x1; copy of tl1_ub
-64	logic	step input a2: NOR(rst_ck, tl3_w3803)	3575,3688:3880,3872	rcs_a2 = NOR(tl1_w3594, tl3_w3803)
+64	logic	step input a2: NOR(rst_ck, tl3_w3803)	3575,3688:3880,3872	rcs_a2 = NOR(rst_ck, tl3_w3803)
 67	logic	R9 match AND NOT tc2_o5175 (tl3_e3550, into rcs_e4)	3880,3450:4215,3660	tl3_e3550 = NOR(rcs_mu, tc2_o5175); its load plate carries the north end of the thin metal x 3948-3962
 66	logic	inverter: NOT tc2_o5175	3880,3655:4170,3745	tl3_e3712 = NOT tc2_o5175; its output poly is the upper gate of rcs_mn3852's unit
 -	logic	latch a (data wl_h1)	4967,3343:5600,3803	tl5_w3680 = NOT(rst_a OR clk_lc AND NOT wl_h1 OR tl5_w3550): open while clk_lc is high, data wl_h1, cleared by rst_a; a mirrored copy of tl1's latch
@@ -137,15 +137,15 @@
 -	array	R9 register (5 bit)	8750,4232:10790,4524	five static register bits, same cell as the row above; outputs go up to the comparator. R9 by its write strobe
 -	route	R9 compare lines into the comparator	10840,3985:11720,4195	five polys under the supply metal and the strobe lines
 -	route	R9 compare lines, long run	11630,3985:15140,4195	five metals along y 4005-4179
--	logic	RA output stage (5 cells)	13990,4210:16330,4570	a static latch per bit (cell ral, firm in all 19 copies): rax_o0-4 in through a pass transistor on the strobe ral_stb (y 4548), out to the RA drivers; forced high by the force line cnt_gab (y 4350, AMB-017: its driver is open)
+-	logic	RA output stage (5 cells)	13990,4210:16330,4570	a static latch per bit (cell ral, firm in all 19 copies): rax_o0-4 in through a pass transistor on the strobe ral_stb (y 4548), out to the RA drivers; forced high by the force line rst_cnt (y 4350, AMB-017: its driver is open)
 88	route	R9 compare lines under the RA driver lines	14930,3895:15450,4110	five polys
 89	route	RA2 driver input, end	15235,3855:15440,4200	poly under RA0/RA1's metals, south along x 15255 towards the ral band
 -	route	R9 compare lines, nest	15360,3900:16580,4200	five metals between two cross-unders
 90	route	RA3 driver input, end	16270,3940:16320,4610	poly and metal south along x 16290-16297 through the ral band
 -	route	R9 compare lines, east	16350,4110:17420,4960	the units' outputs north and west, under two rails at x 16382-16550
 -	pad	8 MA4	670,4320:1430,5080	pin 8, MA4
-92	logic	R9-match latch 2 (on rst_ck), upper half	2540,4340:2842,4590	tl1_w4360 = NOT tl1_w4243; tl1_w4703 = NOT(tl1_w4243 AND tl1_w3594 OR tl1_w4678)
-114	logic	R9-match latch 2, lower half: input of rcs_e4	2540,4590:2842,4778	tl1_w4678 = NOT(rcs_x1 OR tl1_w3594 AND tl1_w4360 OR tl1_w4703): open while tl1_w3594 is high, data tl1_w4243 (the first latch's output), cleared by rcs_x1
+92	logic	R9-match latch 2 (on rst_ck), upper half	2540,4340:2842,4590	tl1_w4360 = NOT tl1_w4243; tl1_w4703 = NOT(tl1_w4243 AND rst_ck OR tl1_w4678)
+114	logic	R9-match latch 2, lower half: input of rcs_e4	2540,4590:2842,4778	tl1_w4678 = NOT(rcs_x1 OR rst_ck AND tl1_w4360 OR tl1_w4703): open while rst_ck is high, data tl1_w4243 (the first latch's output), cleared by rcs_x1
 116	logic	VSS link of rcs_cond's second pull-down	3004,4504:3063,4530	the top of the column above the band of tl3_w3982 runs west to a VSS contact, not to rcs_cond_inv's pad (AMB-009): rcs_cond = NOR(rcs_cond_n, tl3_w3982)
 117	logic	NOR tl3_w4720 (tc1_o3527, tl3_w3803)	3575,4653:3880,4827	tl3_w4720 = NOR(tl3_w3803, tc1_o3527); its output is the data row of the unit below
 119	logic	latch C (into rcs_mv; on rst_ck), upper half	3870,4514:4130,4764	tl3_e4537 = NOT tl3_e4635; tl3_e4720 = NOT(tl3_e4635 AND rst_ck OR tl3_e4852): tl1_ua mirrored
@@ -186,7 +186,7 @@
 135	route	cdp1_l4676, south	12765,4720:12800,5560	poly x 12782 to the logic block above the counters (amr), pad about (12786,5570)
 -	route	row address lines, ends	13620,4480:15450,4740	y 4505-4722: each ends on a pad into the logic above, or goes on east
 -	pad	34 RA4	18420,4270:19180,5030	pin 34, RA4
-115	logic	step term rcs_e4: R9 match, direct or latched	2540,4778:2835,5000	rcs_e4 = NOR(tl1_w4678, tl1_w4937): wide two-input NOR under and west of rail R1, output by the metal x 2500 into the step logic's e4 pad (2497,5238)
+115	logic	step term rcs_e4: R9 match, direct or latched	2540,4778:2835,5000	rcs_e4 = NOR(tl1_w4678, tl3_e3550): wide two-input NOR under and west of rail R1, output by the metal x 2500 into the step logic's e4 pad (2497,5238)
 136	logic	inverter: latch C's data (tl3_e4635)	3826,5180:4250,5300	tl3_e4635 = NOT tl3_w5025 (latch B's inverted output): latch C's data, by a track in tl4's strip
 118	logic	latch C, lower half	3870,4764:4130,4970	tl3_e4852 = NOT(rcs_x1 OR rst_ck AND tl3_e4537 OR tl3_e4720): open while rst_ck (track A) is high, data tl3_e4635, cleared by rcs_x1; tl1_ub mirrored
 120	route	metal x 4192, rcs_x1	4185,4800:4250,5902	latch C's clear: from the pad (4190,4808) south, a second contact at (4192,5373), east out of the strip along y 5895
@@ -230,10 +230,10 @@
 158	power	R1 (VSS) over the foot and the small cluster	2598,5320:2652,6350	one rail with tla's piece above; on south out of the strip
 182	route	thin metal W: the scan line counter's L3 line	2685,5640:2710,6435	runs 3,400 px from the inverter NOT rcs_u3288 at the top of the step logic's west column to a pad at (2697,6413); neither photo shows it over nineteen boxes and edges (uncertain there)
 159	power	R2 (VCC) over the foot and the small cluster	2780,5320:2832,6350	one rail with tla's piece above; on south out of the strip
-160	route	rows under the foot: rcs_x1 (y 5371) and tl1_w4937 (y 5458)	2817,5362:3533,5467	from tl1's column east through the strip; y 5371 has the bottom contact of the bus metal x 3456
+160	route	rows under the foot: rcs_x1 (y 5371) and tl3_e3550 (y 5458)	2817,5362:3533,5467	from tl1's column east through the strip; y 5371 has the bottom contact of the bus metal x 3456
 161	power	R3 (VSS) over the foot and the small cluster	2950,5320:3000,6292	one rail with tla's piece above
 162	route	second crossing field	3400,5480:5860,5700	horizontal poly lines over vertical metals; rc_stepreq_n (the row counter's step request) crosses it on the poly y 5585
--	route	foot of the middle cluster: crossing field	3533,5345:4250,5660	rows rcs_x1 (latch C's clear), tl3_w5025 (latch B's inverted output to the inverter for latch C's data), tl1_w4937 (to the thin metal's south pad), c4l_l3, tl3_w4546 (NOR 3's output to rcs_mv's NOR), rst_ck (track A)
+-	route	foot of the middle cluster: crossing field	3533,5345:4250,5660	rows rcs_x1 (latch C's clear), tl3_w5025 (latch B's inverted output to the inverter for latch C's data), tl3_e3550 (to the thin metal's south pad), c4l_l3, tl3_w4546 (NOR 3's output to rcs_mv's NOR), rst_ck (track A)
 184	route	south of the middle cluster: wiring to the left array	3533,5660:4250,6350	tc1_o3527 to NOR tl3_w4720 and the inverter; tl3_w3982's row and metal east; c4l_l3 down to the VSYNC width counter's L3 line; rcs_thin_e's row to a pad and south; the VSYNC width counter's pass-gate line (c4l_gab) from the east; both rails' turns east and legs south
 -	route	routing channel south of the right cluster	4250,5440:4967,5790	eight poly rows under the tracks' south ends, RA and RB: no device. c4l_l3, tl4_w5068, ck_out, bd1_n2, rcs_mv, tc1_o3527 and rst_ck cross to tl5's rows at x 4967
 163	logic	c4l_l3 driver (VSYNC counter line L3)	4520,5297:4967,5465	c4l_l3 = NOT tl4_w4243 (the latch's output, by the track x 4496); output a poly row at y 5445-5465
@@ -363,12 +363,12 @@
 280	logic	inverter rcs_x1: the step logic's latch clear	4750,7100:5100,7250	rcs_x1 = NOT lc1_w7170; input from the south on a thin metal, output north by the metal x 5080
 -	logic	reset NOR and its buffers (rst, rst_n, rst_a, rst_b)	4750,7250:5100,8020	rst = NOR(lpstb_b, res_b); rst_n = NOT of it; rst_a, rst_b, rst_c = three inverters of rst_n (outputs north, north, east and south); lc1_w7990 = NOT rst_c, leaving south
 263	route	step-condition hold tl3_w3982, diagonal poly	5054,6876:5485,7310	the lowest undrawn line of the left-centre diagonal bundle, from tl5's bus line x 5063 to the row y 7300
-264	route	the reset copy cnt_gab from gate 9 north (lc1's metal V5)	5105,6825:5362,8072	one metal from the pad (5127,8080) of the ninth gate of the left-centre column north by four corners to (5341,6849): cnt_gab = rst four inverters later
+264	route	the reset copy rst_cnt from gate 9 north (lc1's metal V5)	5105,6825:5362,8072	one metal from the pad (5127,8080) of the ninth gate of the left-centre column north by four corners to (5341,6849): rst_cnt = rst four inverters later
 265	route	reset copy rst_a, diagonal poly	5140,6890:5512,7275	one line of the left-centre diagonal bundle, from the poly below rst_a's pad (5147,6803) south-east under four metals to the row y 7257
 266	route	RES buffered (res_b), diagonal poly	5190,6890:5530,7225	one line of the left-centre diagonal bundle, from the poly below the pad (5190,6845) south-east under four metals to the row y 7214
 267	route	LPSTB buffered (lpstb_b), diagonal poly	5230,6866:5552,7180	one line of the left-centre diagonal bundle, from the poly below the pad (5237,6803) to the row y 7170
 268	route	diagonal fan (reset copies, RES, LPSTB, latched R4 match, wl_h1)	5280,6850:6170,7360	the lines of the poly bus turn south-east and then east to pads at x 6130-6165, where horizontal metals take them on (drawn by eof and busl)
-269	route	cnt_gab east to the central datapath's channel 2	5334,6828:6165,6866	a thin metal along y 6849, an end pad (5668,6847) and a poly row under eight tracks onto the end pad (6146,6847); from there the line runs east to the RA latches' force line and the counters' m/mb gate line x 12902
+269	route	rst_cnt east to the central datapath's channel 2	5334,6828:6165,6866	a thin metal along y 6849, an end pad (5668,6847) and a poly row under eight tracks onto the end pad (6146,6847); from there the line runs east to the RA latches' force line and the counters' m/mb gate line x 12902
 282	route	reset copy rst_a, poly row y 7257	5494,7238:6210,7278	east through the crossing field to the pad (6187,7257)
 283	route	RES buffered (res_b), poly row y 7214	5516,7195:6168,7232	east through the crossing field to the pad (6146,7214)
 284	route	LPSTB buffered (lpstb_b), poly row y 7170	5538,7151:6210,7188	east through the crossing field to the pad (6188,7170)
@@ -389,7 +389,7 @@
 274	route	an input of the gate cluster beside R14's row, poly row through the knot	7400,6790:8005,6858	cdp2_w6845 (busl wire y6805): row y 6802, one step down at x 7861, row y 6845 to the pad whose metal goes south
 275	logic	inverter tc1_ns3 = NOT tc2_sr_q	7645,6985:8253,7140	an inverter of the top-centre latch's output; it leaves west on a poly row to a pad (7662,7083)
 300	route	channel 3 bundle turning north	7700,7230:7950,7990	the first four of those lines turn north here, bend twice and go west
-276	route	the counters' pass-gate line cnt_gab, from the west	7790,6836:11062,7222	cnt_gab: round a pad in a U, through the central datapath's channel 2 on y 6845, south on x 11050 and onto the band above the counters
+276	route	the counters' pass-gate line rst_cnt, from the west	7790,6836:11062,7222	rst_cnt: round a pad in a U, through the central datapath's channel 2 on y 6845, south on x 11050 and onto the band above the counters
 301	logic	NAND cdp2_w7272 (comparator lines cdp2_b_hl, cdp2_b_s7_x)	8205,7230:8600,7400	NOT(cdp2_b_s7_x AND cdp2_w7344), two pull-downs under the rail x 8375-8425 with a tied load; its output feeds the same kind of gate above it
 277	logic	NAND cdp2_w7092 (cdp2_w7128, cdp2_w7272)	8205,6936:8550,7230	NOT(cdp2_w7128 AND cdp2_w7272): a line from the north and the gate below; its output leaves north by its load plate's poly and a thin metal
 -	array	R10 comparator (equal, greater)	8700,6930:10830,7480	per bit: XOR of the register bit with the bit on the slice's through track, a chain from left (most significant) to right, and a pull-down on a row-long line. Believed outputs: "equal" at the right end of the chain, "greater" on the line; one connection per bit not seen
@@ -435,7 +435,7 @@
 321	logic	MA output stages (14 ral cells)	2540,7960:2840,18780	the ral cell turned 90 degrees, once per MA bit: a static latch per bit (firm, as all 19 ral copies), strobed by ck_out (the left-edge trunk), forced high by mal_frc_m
 322	route	MA force line (reset), north metal	2690,7790:2714,13866	rst_ma = NOT rst_n (the latch's clear tl1_w5978 joined through one uncertain stretch, y 7889-7945): thin metal x 2690-2703 from the pad (2697,7780) south past the force pads of MA0-MA8 (each a tab) to a pad (2697,13852)
 338	?logic	block right of the upper rows	4450,8250:4780,10500	not surveyed
-323	logic	gate 9 of the gate column	4755,8030:5145,8160	lc2_w8127 = NOT lc1_w7990; output back north on a metal
+323	logic	gate 9 of the gate column	4755,8030:5145,8160	rst_cnt = NOT lc1_w7990; output back north on a metal
 -	logic	latch B	5590,8055:5895,8560	tl1's latch (tl1_ub + tl1_ua upside down): lc1_w7733 = NOT(lc2_w8450 AND clk_lc OR lc2_w8215); traced
 324	?logic	left-centre cluster E, west half	5650,7800:5887,8067	not traced
 326	logic	latch D, upper half (drives the scan line step)	5887,7800:6280,8067	lc1_w7040 = NOT(rst_c OR ck_out AND lc1_w7862 OR lc1_w7928): tl1's unit tl1_ub turned 180 degrees; clear rst_c, enable ck_out; the lower half is in lc2
