@@ -493,8 +493,10 @@ Traps, all of them real:
    2026-11-14/15 (line B on the clock gate g6's gate poly, line A on g6's strip), and both were absent: g5 and g6 were
    read onto the phase lines, which made AMB-062 (`eof` run 73, 2026-11-29; review round 88; the block's Ambiguities
    231, 232; R62, extended to every contact of `trace/clock.txt`).
-27. **A thin metal over a load-tie or node box cannot be shown continuous from these photos;
-   record it so the tools see it.** Over each such box a thin metal is dark for 14-55 px in both
+27. **A thin metal over a load-tie or node box cannot be shown continuous from its bright body in
+   these photos; record it so the tools see it** (heading narrowed 2026-11-30: it read "cannot be shown
+   continuous from these photos"; what else can show it, and how far, is this trap's last paragraph).
+   Over each such box a thin metal is dark for 14-55 px in both
    metal shots and the clean shot is greenish under it. Do not leave the stretch undrawn (an
    undrawn stretch is a missing connection no tool lists) and do not draw it as plain metal:
    draw it `?M` and gather the names by `@alias`, so `tools/unsure.py` and the gate list it.
@@ -537,6 +539,46 @@ Traps, all of them real:
    2026-11-29): at `tl1`'s copy of `tl4`'s data-inverter tie, thin metal W (x 2689-2703) protects the tail
    and its east edge but not the tongue's zone or the box, which read in chip 1's clean shot as they do in
    the open. Say which columns of a copy are protected before leaning on it.
+   And **what has made such a `?M` firm, and what cannot** (`eof` runs 82-83, 2026-11-30; review rounds 97-99;
+   R41, R67). The rule above stands for a first tracing: the stretch is drawn `?M`. Thirty-one such stretches
+   were drawn firm afterwards, each re-read at its own place and agreed by an independent review: those of three
+   thin metals 13-15 px wide in the top-left logic (x 4099-4111 and x 3948-3962 in `tl3`, six each; W, x
+   2690-2703, in `tla`, nineteen), over boxes of `tl1`'s and `tl3`'s builds. That is evidence about those
+   thirty-one, not a finding that such stretches are pass-overs elsewhere: every other `?M` of this kind stays
+   `?M` until it has had the same re-read with its own controls. What the re-read was, and where it stops:
+   (a) **The metal's body is not seen over a box; its two edge lines can be, row by row, in both metal shots.**
+   `tools/eof_edgepair.py XW XE Y0 Y1` (the lines' x from a plain stretch of the same metal) prints for every
+   row whether each line is found; `tools/eof_gamma.py` gives a brightened view. Controls, by the same command:
+   a plain stretch (both lines on every row); a box that no metal crosses (both on 0 of 61 rows); the pair moved
+   sideways (`--shifts`); a real break (neither line for 17 and 22 rows running across 20 px of bare ground
+   between two metals on the track x 9099, y 15839-15860). Where chip 1's metal shot does not single the lines
+   out (a moved pair does as well), the reading is chip 2's alone: say so.
+   (b) **A line found on a box's rows can be the box's own ring line.** Where the box under the metal is as wide
+   as the metal, or its ring lies at one line's x, the test finds the box's lines as "the metal's": a pair moved
+   by 2 px to the box's own x fits better, and copies of the build with no metal over them show the same lines.
+   Controls: the same test on the clean shot, where there is no metal (`--layers acid1b`), and small shifts
+   (`--shifts="-3,-2,2,3"`). This was so at seven of W's nineteen stretches, and for the west line at three of
+   the six tie boxes under x 3948-3962. **On the centre rows of such a box no line is certainly the metal's
+   own**, and the reviewer could not check one. What was used there instead, and it is weaker: the clean shot's
+   protected colour over the box's centre against copies of the same build with no metal (cream
+   149-172/105-143/98-125 against dark 39-60/27-31/26-31 at `tl1_ua`'s tie box); the metal's own lines reaching
+   the box's outline at both ends; the metal's edge cutting the box's bright interior short in both metal shots
+   (6-7 px at the three tie boxes); at four boxes the east line of the metal's margin in chip 1's fringed
+   stripped shot (trap 4; re-run by the reviewer, not independently controlled). A break inside the box's own
+   outline bar (8-12 rows) is not excluded by any of these.
+   (c) **Neither the x of the two lines nor their spacing excludes a pad.** A pad's ring stands only 2-4 px
+   further out on each side, inside the test's window (run 82's first argument, refuted by round 97); and the
+   spacing (run 82's second: 19-23 px on its twelve stretches against 26-28 on the metals' end pads) is a weak
+   measure: W's own end pad has 25 px or more on only 15 and 12 of 41 rows, and 21-23 across its centre rows
+   (round 99). "No pad" rests on views (a pad of these metals is a square ring about 40 px across round a hole)
+   and on the stripped shots. The twelve stretches of run 82 are to be looked at again for this (R67).
+   (d) **"No contact" is a separate test**: no patch of a contact hole's size between the lines in the clean
+   shot (`tools/eof_greenw.py XW XE Y0 Y1`, with the hole of the metal's own end pad as the control), and trap
+   26's look through the centre in all three stripped shots. A green strip at a box's outline that is solid in
+   the other two stripped shots is the box's edge (trap 26). **A tie box of the `tl1_ua` build reads green or
+   neutral at its centre in chip 2's stripped shot and in chip 1's fringed one with or without a metal over
+   it**: not a hole; the clean shot decides (red far over green there, and no block of green such as the end
+   pad's 12 x 9 px).
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far
@@ -611,6 +653,17 @@ Traps, all of them real:
    y ~3606), and the notes had the node's strip passing under it where there is none. Test the metal at
    that y first (`tools/px.py col` down its centre in both metal shots). They were `?` items joining the
    same nets (`tl3` runs 16-17, 2026-11-29).
+   And **a diffusion can leave a contact box as a tongue under one thin metal and turn as a 12 px neck under the
+   edge line of the next** (`mra` run 5, 2026-11-30, found by its review round 1; R66). In the counter bit cell
+   the far side of the slave's hold device had been a free end since 2026-11-15 (R9); it is one diffusion with
+   the node south of it (`_q_buf`): a tongue of line C's lower box west under line B (D 12296-12355 x
+   10114-10130) and a neck (D 12293-12305 x 10126-10156) down the west side of a tie box, under line A's east
+   edge line. Run 3 saw "more diffusion under line A" and left it; run 5 took the neck's tan under line A's
+   margin for the corner of the node below. What found it: a profile along the row through the box's centre, out
+   past both neighbouring metals, read in the clean shot's protected colours (tan against pink), and the one
+   copy of the cell over which that metal does not run (`ur`'s `sl0`; `tools/cellcheck.py` on the metal shot
+   lists the copies that differ). For any loose end on a contact box that lies between thin metals: profile
+   every side of the box under the metals beside it, and look for a copy of the cell with different metal.
 30. **Where `tools/follow.py` ends a metal is not where the metal ends.** It loses a narrow metal
    where it goes dark over what lies beneath and reports an end there (`tl3`: track A and the thin
    metal x 4101 run on); at its default `--gap 24` it runs 33-46 px past a pad over open poly and

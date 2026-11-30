@@ -43,6 +43,14 @@ depletion-mode. So there are depletion devices that are not wired as loads, and
 topology alone will not find them all. Any transistor whose gate is tied to VSS or to
 its own source should be listed as a probable depletion device.
 
+2026-11-30 (`mra` run 5, with `eof` run 81): this decides two more things, in the counter bit cell (28 copies: `hc`,
+`rc`, `hsw`, `sl`, `c4l`). (a) Whether the master is static outside reset: `cnt_gab` is a copy of the reset
+(AMB-017), so outside reset `_mb`, the gate of the long device from `_d` back to `_m`, is an isolated node, and
+whether that device then conducts depends on whether it is a depletion device. (b) The slave's hold device, `_q <->
+_q_buf` with its gate on `vss` (W/L 16/82; `mra` run 5's review, re-read item R9): it holds the slave only if it is
+a depletion device, as the register cell's above. Neither is visible in the photos; the simulation needs both
+marked.
+
 ## AMB-003  Data pad cell  (resolved 2026-11-17)
 
 Where: D0 master, 17780-18760 x 7150-7560 (and the same place in D1-D7).
@@ -344,6 +352,10 @@ equals R9, unless `rcs_mv`" is withdrawn. R9's match reaches the step request in
 AMB-032. `rcs_in1` = NOT `rcs_mv` rests on `tl3`'s split of `tla`'s column and on `tla`'s `?D` VSS
 land below gate `rcs_mv`, which `tl3`'s reviewer doubts (re-read item R40).
 
+Updated 2026-11-30 (`eof` run 82): the six uncertain stretches of the thin metal x 3948-3962 are drawn firm
+(AMB-032, resolved as read for that metal), so `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`) is firm by `tools/unsure.py
+--equations` and R9's match in the row counter's step request no longer rests on AMB-032.
+
 ## AMB-014: the gate group that makes `fld_a_in` and `fld_y_b` (2026-11-16)
 
 `notes/blocks/fld.md`, last traced section. Three pull-downs under the rail x 6505-6560 are
@@ -434,7 +446,7 @@ an arm of open diffusion reaching west from the node to where a poly ends; the c
 itself is not resolved (`?B`). **Adopted.** `tools/unsure.py` lists the first (two
 labels); the second has one label and is not seen by it.
 
-## AMB-017: what drives `cnt_gab`, the counters' `_m`/`_mb` transfer gate line (2026-11-17)
+## AMB-017: what drives `cnt_gab`, the counters' `_m`/`_mb` transfer gate line (2026-11-17)  (resolved 2026-11-30, `eof` run 81: the reset, buffered)
 
 `notes/blocks/ral.md`, "Where `cnt_gab` is driven". The net as drawn: `wl`'s band H4 (poly
 y 7200-7225, x 11043-12910), the counters' line x 12902 (y 7200-16943), the metal from
@@ -463,6 +475,28 @@ central datapath (round the pad (7987,6845)) to `cdp2`'s pad (7335,6845) and on 
 (piece `hb`) to the end pad (6146,6847); its poly row goes on west into `lc1`'s band (to a pad
 (5668,6846) and a thin metal along y 6849 to about x 5339; not followed). No driver drawn yet: the
 lead is that row (the master list's `lc1` row).
+
+**Resolved 2026-11-30 (`eof` run 81, piece `gab`; wiring only; review round 96, a full review: no findings).** The
+driver is gate 9 of the left-centre gate column (`lc2`'s piece I; pull-down 131/21, load 68/40). West of `busl`'s
+end pad (6146,6847) the poly row runs under eight metals, with no pad and no tap, to an end pad with a contact
+(5668,6847); a thin metal runs west along y 6849 over three diagonal polys to a plain corner (5341,6849), and the
+metal `lc1`'s notes call V5 runs south on x 5341, west along y 7565, south on x 5256, west along y 7911 and south on
+x 5126 onto `lc2`'s pad (5127,8080), gate 9's output. The extraction prints `cnt_gab` = NOT `lc1_w7990`, `lc1_w7990`
+= NOT `rst_c`, `rst_c` = NOT `rst_n`, `rst_n` = NOT `rst`, `rst` = NOR(`lpstb_b`, `res_b`), every one firm
+(`tools/unsure.py --equations`), and the net is not among those joined only through uncertain items. So the line is
+a copy of the reset in `rst`'s sense: high while the RES and LPSTB pins are both low, low otherwise. Reading A (a
+contact under wide metal) and reading B are both struck: the driver lay beyond the net as it was then drawn. The
+update of 2026-11-17 is decided: **the line is low in normal use, and band H4 and the line x 12902 are not a
+per-character transfer line**: the pass transistor between `_m` and `_mb` in the nineteen bits of `hc`, `rc` and
+`hsw` conducts only in reset, and the RA latches' force acts only in reset.
+
+What stays local to the block (`notes/blocks/eof.md`, Ambiguities 264-266; nothing is drawn `?`): nineteen crossings
+of other nets' polys and metals read as no contact (264: a contact at `rst`'s row (5341,7388) would change what the
+net carries, one at `rst_c`'s link (5341,7520) would not; both chip-1 stripped shots show solid poly there against a
+hole at the control pad (5300,7520)); the name (265: the refresh's); what `_mb` does outside reset, and whether
+`c4l_gab` in `ur` is this net too (266: `mra`'s and `ur`'s questions; AMB-002's update of this date). The reviewer
+could not check `lc2`'s gate 9 itself, `busl`'s wire east of (6146,6847), and which nets the eight crossing metals
+are.
 
 ## AMB-018: the `ral` cell: latch, and its device sizes (2026-11-17)  (resolved 2026-11-17)
 
@@ -550,7 +584,7 @@ no pit in the clean shot), the metal's west edge line is continuous through y 16
 metal shots, and the structure matches the pass-overs at y 15958-91 and 16110-43. **Assumption
 (no contact) kept, now three readers.** Another look at these photos will not settle it.
 
-## AMB-022: the gate `rcs_iso2958` on `rcs_u3425` (2026-11-17)  (reading adopted 2026-11-28, `tla` run 5)
+## AMB-022: the gate `rcs_iso2958` on `rcs_u3425` (2026-11-17)  (resolved 2026-11-30, `eof` run 83: the foot drawn firm)
 
 Proposed by `tla` (dp111). A second transistor on `rcs_u3425` at (2959,3481): `rcs_u3425` =
 NOR(`rcs_bc3460`, `rcs_iso2958`) as drawn. Its gate poly x 2950-2968, y 3449-3547 has no
@@ -577,6 +611,22 @@ the dark band between the foot and the box's centre (poly-orange: green over red
 a dark gap holding field reads 0.87-1.04) and from there being no room for a separate poly end with an outline of
 its own. The same test may carry this `?P`; here thin E and the strap lie over the box (one look by `tl3`'s review
 round 16 was inconclusive). Not tried; `tla`'s claim is released.
+
+**Resolved 2026-11-30 (`eof` run 83, piece `fb`; review round 98, a full review: no finding that changes a
+connection).** The `?P 2928,3531:2944,3547` is drawn `P` (`trace/tla.txt`, commit 240544dd; no coordinate changed).
+Between the box's interior and the foot's poly there is one dark band: 10 px in chip 2's metal shot (x 2932-2941), 9
+px in chip 1's, 5 px of dark in the clean shot (x 2932-2936), with poly colour directly east of it in the two metal
+shots and both chip-1 stripped shots. The control (review round 98 corrected the run's first two, which were
+narrower boxes with thin E's body in their band): the lone east outline of a box of the same build that faces field,
+`rcs_n4200`'s (y 4186), is 8 / 7 / 5-6 px, with a field strip of 5 px after it that all three shots resolve. So the
+band is about 2 px wider than a lone outline: no room for an end line of the foot's own (6-8 px) nor for a field
+strip, and none is seen. **The hue test of the update of 2026-11-29 (AMB-030's) was tried and does not separate at
+this place**: the band reads green/red 0.62-0.73 on the foot's rows and the control's outline facing field 0.44-0.64
+(dark outlines are reddish here with or without poly); the reading rests on the band's width against the control and
+on what lies each side of it. Not seen, as at any buried contact: poly inside x 2932-2936; a zero-gap abutment is
+not excluded by measurement (`notes/blocks/eof.md`, Ambiguity 271). **`rcs_u3425` = NOR(`rcs_b1`, `rcs_bc3460`) is
+firm**, and with `rcs_b1` = NOR(`rcs_a2`, `rcs_u3425`, `rcs_x1`) (firm before) the cross-coupled pair is firm. Thin
+E's continuity over the same tie box stays `?M` (AMB-032).
 
 ## AMB-023: buried or metal contact under `amr` c0's outer line (2026-11-17)
 
@@ -761,7 +811,7 @@ thin E opening west into the box with no edge line on the rows y 4120-4132 (both
 measured the same). Drawn firm: **`rcs_cond_inv` = NOT `rcs_cond` is FIRM.** The rename this entry held back is free
 for a refresh (the master list's `rename` row; `rcs_cond_inv` is an alias of it).
 
-## AMB-032: is the middle cluster's thin metal x 3948-3962 one metal? (2026-11-18)
+## AMB-032: is the middle cluster's thin metal x 3948-3962 one metal? (2026-11-18)  (that metal resolved as read 2026-11-30, `eof` run 82; open for `tla`'s thin metal E)
 
 Proposed by `tl3` (Tom Seddon, runs 6-9; `notes/blocks/tl3.md`, Ambiguities 6 and 11). The thin metal
 runs from a pad on the load plate of `tl3_e3550`'s unit (3930,3614) to a pad on `tl1_w4937`'s row
@@ -791,7 +841,30 @@ contact by the tracer and two reviews: a whitish bright centre under the metal a
 bright cell (3957,4482) in chip 2's metal shot only, a greenish patch in the clean shot at (3951-3969, 4300-4306) at e3
 only; no hole, no pad, the metal not widened (traps 26, 27). Unchanged otherwise.
 
-## AMB-033: is the middle cluster's thin metal x 4099-4111 one metal, without a contact on the way? (2026-11-18)
+**Updated 2026-11-30 (`eof` run 82, piece `m3955`; review round 97, a full review: no findings that change a
+connection): the thin metal x 3948-3962 is resolved as read: one metal, no pad, no contact.** Its six `?M` are drawn
+`M` (`trace/tl3.txt`, commit ab3db5cb; no coordinate changed). Evidence (`notes/blocks/eof.md`, "Run 82"): the
+metal's two edge lines (x 3944 and x 3966 on plain metal) run on across each box's rows in both metal shots
+(`tools/eof_edgepair.py`; controls: boxes that no metal crosses, the pair moved sideways, a real 20 px break), and
+the clean shot has no patch of a contact hole's size between them (`tools/eof_greenw.py`, against the end pads'
+holes); the "Against" above (y 4455-4492) is a green band 35 px wide that runs beyond both lines and is red in chip
+2's stripped shot, with the west line crossing the box's inner square where the clean shot has none (the reviewer).
+**At three of the six tie boxes (y 3775-3826, 4272-4325, 5098-5148) the west line on the centre rows is the box's
+own ring line** (the same test on the clean shot finds it) and chip 1's metal shot has no east line: there the metal
+is shown by its east edge, which cuts 6-7 px off the box's bright interior in both metal shots; no copy of that
+tie-box build without a metal over it exists to compare. At two boxes chip 1's metal shot does not single out the
+metal's lines (a moved pair does as well): the reading there is chip 2's. Local to the block (its Ambiguities
+268-270): the tie box of `rcs_mn3852`'s load at y 3793-3804, where chip 2 has the two lines 25-26 px apart on the
+centre rows (the box's own ring; no hole). **Run 82's "no pad" paragraph argued from the spacing of the two lines,
+which run 83's review (round 99) found a weak measure** (thin metal W's own end pad has 25 px or more on only 15 and
+12 of 41 rows); its views and hole tests stand beside that, and a look at the twelve stretches of run 82 with those
+views is re-read item R67. `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`) is firm; AMB-013 no longer rests on this entry.
+
+**Open: thin metal E's ten `?M`** (the update of 2026-11-28), not re-read by runs 82-83; the select of the selector
+`tla_w3417` reaches the wire from the far side of the die only through them, and E's stretch over the tie box of
+`rcs_b1`'s load plate is one of them.
+
+## AMB-033: is the middle cluster's thin metal x 4099-4111 one metal, without a contact on the way? (2026-11-18)  (resolved as read 2026-11-30, `eof` runs 82-83, with thin metal W)
 
 Proposed by `tl3` (Matt Godbolt run 5, Tom Seddon runs 8 and 10; `notes/blocks/tl3.md`, Ambiguities 1,
 12 and 13). The thin metal runs from a pad with a contact (4103,2899) on the row y 2899 to track A
@@ -836,6 +909,38 @@ crosses (the output boxes of the NOR at y 3450-3660 and of E1, whose polys are c
 metal stays `?M` over them. This entry is now
 what marks `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`) (in the name of its first input; without it NOR(`tl1_w3594`,
 `tl3_w3803`)) and `tl1_w4678`, `tl1_w4703` (in the name of their enable); the photographs are as they were.
+
+**Updated 2026-11-30 (`eof` run 82, piece `m4105`; review round 97): the thin metal x 4099-4111 is resolved as read:
+one metal, no pad, no contact.** Its six `?M` are drawn `M` (`trace/tl3.txt`, commit ab3db5cb; no coordinate
+changed). The two edge lines (x 4096 and x 4117 on plain metal) are found across all six stretches in both metal
+shots, at least one of the two on every row in chip 2; at the five box centres they stand where the clean shot is
+bright, and the boxes' own lines lie at x 4088-4091 and x 4108-4114 (the reviewer). The small bright centres listed
+under "Against" are not holes (clean shot 191-209/168-175/134-140), and the clean shot's green strips at three box
+outlines are solid in both other stripped shots (trap 26: a box's edge under a metal that keeps its width). Local to
+the block (`notes/blocks/eof.md`, Ambiguities 267-269): a 5 x 6 px greenish spot at (4106,4075) on `rcs_in1`'s box,
+read as no contact by the tracer and the reviewer (E1's box of the same build has none; chip 2 could not be checked
+on it); chip 1's metal shot shows the lines less deep than chip 2's; what the test cannot see. `rcs_a2` =
+NOR(`rst_ck`, `tl3_w3803`), `tl1_w3636`, `tl1_w4678` and `tl1_w4703` are firm, and the row y 2899 (the wire `tl1`
+called w3594) is `rst_ck` on firm geometry. The "no pad" argument: as under AMB-032 (R67).
+
+**Updated 2026-11-30 (`eof` run 83, pieces `w`; review round 99, a full review: no findings that change a
+connection): thin metal W is resolved as read: one metal from its contact (2738,3027) to its end pad (2697,6413), no
+pad, no contact.** The nineteen `?M` are drawn `M` (`trace/tla.txt`, commit f5f44837; no coordinate changed). On
+twelve stretches the lines found in the metal shots are the metal's own (the clean shot has neither line there, or,
+at the three inverter boxes, the west one only). **On the centre rows of seven boxes as wide as the metal** (y
+3049-3108, 3669-3714, 4905-4950, 5231-5276 and the three `tl1_ua` tie boxes y 3889-3931, 4496-4539, 5842-5883) **no
+line is certainly the metal's own**: continuity rests there on the clean shot's protected centre (cream where copies
+of the build with no metal over them are dark), on the metal's own lines reaching the box's outline at each end, at
+four of them on the east margin line of chip 1's fringed stripped shot (re-run by the reviewer, not independently
+controlled), and on no pad's ring and no hole; a break would have to lie inside a box's own outline bar (8-12 rows)
+at one of them. Local to the block (Ambiguities 272-275): the green band on the selector node's bulge (an arc along
+the bulge's edge with a field pocket beside it); the seven boxes; chip 1's spacing at y 4917-4954 (the "Against"
+above: the row's end under W is solid poly in the three stripped shots, and the "ring" is the rounded cap of the
+gate row's end inside W's straight lines); green or neutral box centres in the two fringed stripped shots (the
+build's own look: uncovered copies read the same; the clean shot is red far over green there). At `tl1_ub`'s three
+tie boxes the box does not lie west of W, as the update of 2026-11-28 has it: it reaches x ~2691 and W's west edge
+line crosses its interior; no contact. **`sl_l3` = NOT `rcs_u3288` is firm.** Thin metal E's ten `?M` (AMB-032) are
+untouched.
 
 ## AMB-034: three ring-like marks in `tl4` not drawn as contacts (2026-11-18)
 
