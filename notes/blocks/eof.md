@@ -16641,3 +16641,24 @@ Round 99: no findings that change a connection.
 
 - Piece `r16432` and the Ports row `eof_w16432` ("a horizontal metal y 18420-18440 east of x 10806, a bus line that no trace file has (PORT at x 10850)"): drawn by `bd1` (piece `out2`): 2,000 px east to a pad (12806,18428), a poly row to (13151,18427), a diagonal thin metal to a pad (13715,18078) and a poly column up a channel of the bottom bus field to the upper node of `bd1`'s latch on R0-half's match, the net's driver. So `eof_w15955` = NOR(`ck_out`, `eof_w16432`) is the latched R0-half match passed while CLK is high (believed: the half-line point of the interlaced field's vertical sync). `ports.d/eof.txt` gives the port's direction as `?`: it is `in` (not changed: this block's file).
 - Runs 69-71 (`eof_w16213`, `eof_w17734` "= NOT `rst_lat`, an inverted reset copy"; Ambiguity 226's working assumption (a)): `rst_lat` is not a reset copy (`bd1` run 5): it is high during reset and at every character but the one in which the latched R0 match is high, once per scan line. `eof_w16213` and `eof_w17734` are high only in that character outside reset; reading (b) of AMB-062 (one `ck_b` pulse held off per line) is no longer excluded, and AMB-060 is restated. R56, R59.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-83, applied 2026-11-30 while no tracer was at work)
+
+- Carried from the handoffs of runs 72-80, which the coordinator did not write into this file while a tracer was
+  working in it. Ambiguity 230 (line B across gate g6) is **AMB-071** in the register (resolved 2026-11-29, reading
+  (a)), and run 72's bullets on the clock gate row are re-read item **R62**. Ambiguity 249's "a wide metal y
+  7660-7700 that runs west to a contact at about (5685,7690)": there is no contact; the metal is the VSS rail of the
+  NOR (Ambiguity 254). Ambiguity 32 and piece `in207`: the "ring or box at about (7985-8030, 16560-16600)" is the
+  buried-contact box (7932-7975, 16540-16588) of Ambiguity 262. Run 70's piece `t10484`: `eof_w16213` has a load now
+  (latch B's data, run 79). The numbers of what runs 76-80 call proposed: **AMB-072** (Ambiguities 248, 263),
+  **AMB-073** (242), **R65** (the item run 79 proposed as "R66"); run 78's proposed "R65" and "AMB-072" were
+  overtaken by run 79 and not entered (journal, 2026-11-30 12:25 UTC).
+- Runs 81-83, in the register and the master list: **AMB-017 resolved** (run 81; Ambiguities 264-266 stay local);
+  **AMB-033 resolved as read** (run 82 for the thin metal x 4099-4111, run 83 for W) and **AMB-032 resolved as read
+  for the thin metal x 3948-3962**, open for thin metal E (Ambiguities 267-270, 272-275 stay local); **AMB-022
+  resolved** (run 83; Ambiguity 271). Run 83's proposed re-read of run 82's "No pad" paragraph is **R67**; `mra` run
+  5's lesson (a tongue and a neck under thin metals) is **R66** and trap 29. Trap 27 has a last paragraph on this
+  method and its limits, worded to what rounds 97-99 support; R41 lists what is left.
+- `floorplan.d/eof.txt`, the line `10474,16238:10494,17766`: its text said "drawn in two parts, the 38 px over the
+  latch node's box not drawn (two names)"; the 38 px are drawn `?M` since run 79 (one net, marked: AMB-060).
+  Corrected there.

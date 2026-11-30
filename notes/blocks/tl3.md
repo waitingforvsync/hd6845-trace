@@ -3847,3 +3847,32 @@ Round 25: no findings that change a connection.
 - Sizes only (`tla` run 2): a rail gate's box ends at a second dark line about 9 px beyond the rail's own edge
   line (x 4056 against 4046 at the middle cluster's VSS rail); unit 3 `tl3_e3712` (drawn x 4005-4054) and the
   inverter `tl3_e4635` (x 4012-4054) already reach it. No connection is in doubt.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 82-83, 2026-11-30)
+
+- Status ("`rcs_a2` = NOR(`rst_ck`, `tl3_w3803`) is marked only in the name of its first input (AMB-033)"; "the only
+  uncertain items left are the twelve `?M` stretches of the two thin metals"), the Logic paragraphs on the two thin
+  metals ("What follows, **marked** (the six `?M` ...)"), Ambiguities 11, 12 and 13 ("drawn, with six stretches ...
+  uncertain") and Not done: **the twelve stretches are firm since `eof` run 82** (`trace/tl3.txt`, commit ab3db5cb:
+  twelve `?M` -> `M`, no coordinate changed; comments corrected in 2a590ac7; `notes/blocks/eof.md`, "Run 82"; review
+  round 97, no findings that change a connection). Each metal is one metal across its six boxes, without a pad and
+  without a contact, as this block read it: the metal's two edge lines run on across the boxes' rows in both metal
+  shots (`tools/eof_edgepair.py`, with controls), and no hole lies between them in the stripped shots
+  (`tools/eof_greenw.py`). Ambiguity 13's "What would settle it" is answered by the edge lines. `trace/tl3.txt` has
+  no uncertain item left.
+- At three tie boxes of the metal x 3948-3962 (y 3775-3826, 4272-4325, 5098-5148) the west line on the centre rows
+  is the box's own ring line; there the metal is shown by its east edge, which cuts 6-7 px off the box's bright
+  interior in both metal shots.
+- So `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`), `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`), `tl1_w3636`, `tl1_w4678` and
+  `tl1_w4703` are FIRM. AMB-033 is resolved as read; AMB-032 is resolved as read for this block's metal and stays
+  open for `tla`'s thin metal E.
+- What is left at these places: `eof`'s Ambiguities 267-270 (a 5 x 6 px greenish spot at (4106,4075) on `rcs_in1`'s
+  box; chip 1's metal shot shows the lines less deep than chip 2's; the tie box of `rcs_mn3852`'s load at y
+  3793-3804), and **re-read item R67**: run 82 argued "no pad" from the spacing of the two lines, which run 83's
+  review found a weak measure, so the twelve are to be looked at once more with the views. The method and its limits
+  are trap 27's last paragraph.
+- The older comments in `trace/tl3.txt` beside the twelve lines ("Those six are drawn UNCERTAIN (?M)", "names
+  gathered by alias, not merged (trap 17)") are left as this block wrote them, under `eof`'s dated blocks. Not
+  re-read by run 82: the firm stretches between the boxes, the end pads, the pass over latch C's inverter box at
+  (3955,4541) (Ambiguity 6; run 82's reviewer looked: no pad, no hole), the tie of the plate under the pad
+  (3930,3614), the first metal's leg south of y 4106.

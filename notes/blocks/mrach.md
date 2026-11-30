@@ -88,3 +88,12 @@ datapath, which compares it with R4 and R6: the character-row counter.
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
 - T6's row "poly east again at y 9663": drawn by `eof`: it is `rc_eq_r4`, on to `bd1`'s latch.
+
+## Corrections (coordinator, from the handoff of `mra` run 5, 2026-11-30)
+
+- Not done, "The z stubs: in every row the poly of net `z` ends free about 12 px east of the rail": the net is the
+  row's `_q_buf` (`hc#_q_buf`, `rc#_q_buf`, `hsw#_q_buf`): the far side of the cell's hold device is one diffusion
+  with the output of a second inverter on the slave (`mra` run 5, review round 1; re-read item R9 done). Inside the
+  row the join of the east strip to that node rests on the fourth run's `?D 12744,9932:12758,9969`. This channel's
+  reading that the poly ends free in every row is not changed by it and was not re-read; `mra`'s Not done 4 asks
+  where the net goes east of x 13050.

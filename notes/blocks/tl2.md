@@ -1483,3 +1483,10 @@ Round 10: no findings that change a connection.
   full extraction, 80/20 in `tla`'s own geometry). The four rows on which this file meets `tla` at x 3395-3400
   (`rc_l3` y 3237-3255, `rcs_x1` y 3538-3556 and y 4230-4250, `rcs_a2` y 3752-3770) have port lines in
   `ports.d/tla.txt` and none in `ports.d/tl2.txt` (geometry overlaps, names agree; `tla` run 11).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 82-83, 2026-11-30)
+
+- Where these notes join `tl1`'s wire w4937 to `tl3_e3550` by `tl3`'s thin metal x 3948-3962 "(AMB-032)" and the row
+  y 2899 to `rst_ck` "(AMB-033)": both joins are firm since `eof` run 82 (the twelve uncertain stretches drawn firm;
+  review round 97). "Thin metal E over this file's boxes is `tla`'s (its uncertain stretches: AMB-032)": as it was;
+  E's ten `?M` were not re-read.

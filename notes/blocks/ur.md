@@ -154,3 +154,24 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
   at the link from R1 (top edge y ~6505), the VCC rail x 3110 at the link from R2 (y ~6411), and only the
   ground rail x 3274 runs on north (into `tl2`'s piece); at y 6565-6575 the metals measure x 3002-3046 and x
   3266-3306 (drawn 2997-3045 and 3249-3299). `tla` run 14 draws the links (R44).
+
+## Corrections (coordinator, from the handoffs of `mra` run 5 and `eof` runs 81 and 83, 2026-11-30)
+
+- Not done, "everything the mid-right array's cell itself still lacks (the unresolved branch of the next-value
+  network)": extracted by `mra` run 5 (`notes/blocks/mra.md`, "Run 5"; review rounds 1-2). The cell is `mra`'s by
+  `@inst`, so this block's nine copies change with it (`trace/ur.txt` is unchanged; nine of the chip's 28 new
+  transistors and nine of its new `_q_buf` nets are here): `sl#_nx` = `sl#_q` XOR carry-in, and `c4l#_nx` likewise,
+  by a pass-transistor selector between `_q_buf` = NOT `_q_n` and `_q_n`; the master takes (`_q` XOR carry-in) AND
+  NOT L3 on its clock; the nets called `_rb` until then (the bottom of R) are `_q_n`; each hold device is `_q <->
+  _q_buf` (the old `_z` is `_q_buf`), so the slaves are static if that device is a depletion device (AMB-002). Every
+  equation of the cell is still marked by the cell's `?` items of `mra`'s runs 1-4.
+- Row `sl0` is the one copy of the cell over which line A (here the line x 3478, the "la" line) does not run: node
+  `_q_buf` and the neck that joins it to the hold device's far side lie in the open there. `mra`'s review round 1
+  found the join at this copy.
+- The carry-ins of `c4l0` and `sl0` (Not done): with run 5 a counter's bit-0 carry-in is a count enable (low: the
+  master reloads its own value on the step pulse). Their sources say when a step pulse counts.
+- `sl_l3` = NOT `rcs_u3288` is firm since `eof` run 83 (thin metal W's nineteen uncertain stretches drawn firm; the
+  correction of 2026-11-28/29 above has "marked: W's nineteen `?M`, AMB-033"). It still rests on this block's
+  reading that the metal from (3757,6410) is the counter's L3 line (R44).
+- `c4l_gab`: the line of the same kind in the mid-right array, `cnt_gab`, is a copy of the reset (`eof` run 81: NOT
+  `lc1_w7990`, firm). Whether `c4l_gab` is that net too is not known: its driver is not drawn.
