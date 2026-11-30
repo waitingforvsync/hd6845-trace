@@ -4670,3 +4670,83 @@ are behind. Left to the refresh that follows this entry.
 1,068 floor-plan blocks (306 labels in place, 762 numbered; 1,051 before). Coverage: 74.0% traced; in some package
 region 99.9%; neither 0.0%; untraced and in no Queue row 0.4% (as before). Ports (`tools/ports.py --prefix eof`): 139
 meetings, 144 without a partner. `tools/signals.py --docs`: no former names in the documents.
+
+## 2026-11-30 12:58 UTC  Refresh
+
+The eighteenth refresh (coordinator, on Fable 5.2; coordination, no tracing), after the handoffs of `eof` runs 75-80
+(5870c099; the last refresh was 2026-11-30 00:02 UTC). Active claims: `eof` (waitingforvsync) and `tl5`
+(mattgodbolt); neither was touched, but the renames reach their files (catch-up below). **`eof` run 81 was merged
+while this refresh was running** (1348b6c, 13:38 +0100; its handoff waits in `handoffs/`, not applied: it arrived
+after the batch above was pushed). The first push of the renames was rejected for it; the rename commits were
+rebased onto it (three conflicts, in `floorplan.d/eof.txt`, `notes/blocks/eof.md` and `notes/operation.md`, each
+resolved to main's side and renamed again with `tools/rename.py`), and `tools/names.py compare` was run again
+against a snapshot of main as merged: 4 nets renamed, only names changed.
+
+Renames, in three batches (old names under the glossary's Former names; sentences that named both an old and a new
+name were reworded first, "the wire `tl5` called w2722", so that none reads "A is A"):
+
+- The row counter's line L3, one firm net with the output of `tl5`'s strong inverter and the data of `bc2`'s latch unit a (`eof` run 75; `names.py candidates`, section 1): `tl5_w2722` -> `rc_l3`, `bc2_w14912` -> `rc_l3`.
+- Latch B's output, one firm net from `lc2`'s latch to `lc1`'s gate E1 and the strobe NOR (`eof` run 78): `lc2_w8341` -> `lc1_w7733`.
+- The NOT `ck_out` net of `cdp3`'s inverter, one firm net (no uncertain item) that enables latches B and C, `tl5`'s latch a and `tl4`'s upper latch (`eof` run 79), onto a name that says what it is, after `clk_tl`: `lc2_w8646` -> `clk_lc`, `lc2_w8169` -> `clk_lc`, `tl5_w3505` -> `clk_lc`.
+- The CLK pin through two inverters (`eof` run 80's proposal; both names on one piece without uncertain items with the driver, both equations firm): `lc3_m5756` -> `clk_w`, `busl_x6820` -> `clk_w`.
+
+Glossary: new rows `clk_lc` and `clk_w`; the rows of `rc_l3`/`hsw_l3`, `lc1_w#`, `lc2_w#`, `bc2_w#`, `lc3_m#` (one
+name left under it), `busl_x#`, `clk_w_n`, `ck_out` and `ral_stb` say what is known now. North of `lc2`'s four `?M`
+stretches the name `clk_w` rests on them (AMB-072), as the glossary row says.
+
+**Left unrenamed on purpose**, each for a reason:
+
+- `cnt_gab` and gate 9's own label, a firm alias of it (`names.py candidates`, section 1): by `eof` run 81 the line
+  is a reset copy in `rst`'s sense (`cnt_gab` = NOT `lc1_w7990`, firm) and the run proposes `rst_cnt` (or `rst_d`).
+  Left for the refresh that follows that run's handoff, so that the rename comes with AMB-017's resolution and the
+  corrections to the notes that call the line the counters' transfer gate line (in the `rename` row).
+- `tl4_w4068` and the label of the inverter below latch C; `eof_w16213` and the two labels of latch B's data line:
+  joined only across `?M` stretches (trap 17; AMB-072, AMB-060). The two labels of latch B's data line share one
+  firm piece and stay two names, as the earlier refreshes left them (the net is joined elsewhere through uncertain
+  items; R41 will put a `?M` between them).
+- `lc2_w8907` (the ripple counter's clear: marked by `lc2`'s `?P`/`?B`); `lc1_w7170`'s family, as before.
+- `tl3_w3373` (= NOT `ck_out`, firm: a local inverter with one load, latch A's enable): no `clk_*` name given; it is
+  not part of what was merged. A doubt for the next refresh: whether it should have one, now that `clk_lc` has.
+- `hsw_l3`, `wl_h0`, `wl_h0_n` (named for their places; what `wl_h0` is, is open).
+- `rst_a_n`, `rst_ck`, `rst_rc`, `rst_lat`, `eof_w16213`, `eof_w17734`, `ck_g5`, `ck_g6`, `wr_data_e_n`, the names
+  joined only through uncertain items, the template pin names and the older aliases whose glossary rows say why: as
+  on 2026-11-29 and at the last refresh.
+
+**Catch-up for branches in flight** (`eof`, `tl5`, any other): after merging main, run (pairs: old -> new)
+`tools/rename.py tl5_w2722 rc_l3 bc2_w14912 rc_l3 lc2_w8341 lc1_w7733 lc2_w8646 clk_lc lc2_w8169 clk_lc tl5_w3505 clk_lc lc3_m5756 clk_w busl_x6820 clk_w` (-> the four nets),
+then check that no `@alias` line aliases a name to itself, and take this journal's, the master list's and the
+glossary's rename records from main as they stand. The merge itself can conflict where a branch has added lines
+next to a renamed line (for `eof`: the ends of `trace/eof.txt`, `floorplan.d/eof.txt`, `ports.d/eof.txt`, the Next
+lists of `notes/blocks/eof.md`; the rows of `notes/operation.md` and `notes/signals.md`): take main's line and
+keep the branch's additions, then run the command.
+
+`notes/operation.md`: header (2026-11-30; 2,524 nets, 4,942 transistors; eighteenth refresh); 1,051 of 1,469
+equations firm (1,047 of 1,464 at the last refresh: five new firm equations, `hsw_l3`, `wl_h0_n`, `ral_stb`,
+`clk_w_n`, `clk_w`; one stopped being firm, `lc2_w8532` = NOT latch B's data, whose data now comes across `?M`
+stretches; none changed status between this run's two snapshots, only names). The rows on `lc_step`, latch B,
+`ral_stb`, the buffered CLK, the three counters' lines L3 and `cnt_gab` are the tracer's own, written on the branch
+in runs 75-81 and checked here against `tools/unsure.py --equations`: they stand, with what is inferred by hand
+marked "from the equations, not simulated". Changed by the refresh: the short answers (the row counter's L3 traced
+to `rc_l3` = NOT `tl4_w3113`; the counters' pass-gate line is a copy of the reset; R0's latched match also reaches
+latch B, whose output makes `lc_step`'s latch input and the RA strobe: marked, AMB-060); `clk_lc` enables four
+latches (it said latch C only); the `lc_step` row's Mark column no longer lists as open the sources of `ck_out`,
+`lc1_w7733` and latch C's enable (traced: the clock buffer, latch B, `clk_lc`), and names what is open (the edge at
+which `h_eq_r0_q` changes); the `tl5` column's "what any of the signals is" open no longer; `ral_stb`'s source
+"was open until 2026-11-30"; **"Not established at all" no longer calls the enable of the step cluster's latch A
+open** (`tl3_w3373` = NOT `ck_out`, firm since `tl3` run 16) and says how far `lc_step` and `ral_stb` are traced;
+the latch node in `bc2`'s rail column: the thin metal over it passes without a contact as read (AMB-060, not "an
+uncertain contact"); AMB-072 and AMB-073 cited where the page cited the block's Ambiguities 248, 263 and 242.
+Closing ranges: AMB-001 to AMB-073, R1-R65.
+
+`out/` rebuilt: 2,524 nets, 4,942 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins,
+1,070 floor-plan blocks (306 labels in place, 764 numbered; two more than after the handoffs: run 81's lines); crops
+of the left-centre strips and of the bottom edge by the CUDISP pad (`cache/scratch/refresh/fpB_lc.png`,
+`fpB_clkw.png`) show no overlapping labels or misplaced blocks; the CLK buffer's block stands alone where the
+provisional "cell row fed by CLK" was. Coverage: 74.0% traced; in some package region 99.9%; untraced and in no Queue
+row 0.4%. `tools/signals.py`: 0 not in the glossary; `tools/signals.py --docs`: no former names in the documents.
+
+**Not done, for the owner**: (1) no cost report was regenerated (`python3 tools/costs.py`, the skill's step 4):
+`costs/richtw1.json` is written by the tracer's session on this machine too (last at 0484f98a), and a second
+writer on main would meet it in its next merge; its next report carries this session's coordination figures.
+(2) The handoff of `eof` run 81 waits (`handoffs/eof-20261130-133842-1348b6c.md`): AMB-017's resolution, the
+`rst_cnt` rename, the rows of `lc1`-`lc3` and `mra`.
