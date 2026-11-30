@@ -7984,8 +7984,8 @@ body (tracing guide, trap 27): over tie boxes, node boxes, row ends and bands of
 the same test on the clean shot (`--layers acid1b`), to learn which lines belong to what lies under the metal, and on
 chip 1's fringed stripped shot at the places of the **lines along the metal's margin** (`eof_edgepair.py 2682 2713 Y0
 Y1 --layers acid1`; tracing guide, trap 4: that shot has a dark line along each edge of a thin metal's protected
-margin, over field, poly and diffusion alike). The nineteen calls are in `cache/scratch/eof/r83_w.sh` (not committed:
-a loop over the stretches, each with 4 rows of plain metal at each end).
+margin, over field, poly and diffusion alike). The nineteen calls are in `tools/eof_r83_w.sh` (a loop
+over the stretches, each with 4 rows of plain metal at each end; options are passed on to `eof_edgepair.py`).
 
 **The lines' places**, from plain stretches (`eof_edgepair.py 2686 2707 3180 3300`, `... 4200 4320`, `... 5300 5420`):
 x 2686-2687 and x 2708 in both metal shots, 21-23 px apart; neither line missing on any of the 363 rows (chip 1 lacks
