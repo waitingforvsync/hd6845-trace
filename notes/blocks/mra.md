@@ -156,6 +156,16 @@ by the fourth run's `?D 12744,9932:12758,9969`, the strip's jog). This
 answers re-read item R9 and ambiguity C2. The third run had seen the tongue ("more diffusion under line A", B2) and
 run 5 had taken the neck's tan under line A's margin for X's corner.
 
+**Joined only through an uncertain item (trap 17; `tools/unsure.py`, the merge gate's check 6).** Each `_q_buf` has
+two labelled pieces: the node in `mra_col2` (X, load 1, line C's two boxes and the strip y 9957-9969 to x 12750) and,
+in `mra_col4`, the strip y 9932-9948 east of x 12752 with its buried contact and the poly out of the row. The fourth
+run joined the two by the jog `?D 12744,9932:12758,9969` ("not looked at closely") and gave both the one name `_z`;
+run 5 only moved that name onto `_q_buf`. So for every bit the statement "the poly that leaves the row east at
+(13050, 9955-9977) is `_q_buf`" is an **assumption resting on that `?D`**, not a traced join: the fix check of round 2
+read the jog at the master as real (clean shot tan x 12742-12751, y 9934-9962, no edge line), which is one shot at one
+copy; it stays `?D` until it is read at its place in a second shot (Not done, 1). Nothing inside the cell depends on
+it (the selector, load 1 and the hold device are all on the `mra_col2` piece). The nets: `hc0_q_buf` `hc1_q_buf` `hc2_q_buf` `hc3_q_buf` `hc4_q_buf` `hc5_q_buf` `hc6_q_buf` `hc7_q_buf` `rc0_q_buf` `rc1_q_buf` `rc2_q_buf` `rc3_q_buf` `rc4_q_buf` `rc5_q_buf` `rc6_q_buf` `hsw0_q_buf` `hsw1_q_buf` `hsw2_q_buf` `hsw3_q_buf` `sl0_q_buf` `sl1_q_buf` `sl2_q_buf` `sl3_q_buf` `sl4_q_buf` `c4l0_q_buf` `c4l1_q_buf` `c4l2_q_buf` `c4l3_q_buf`.
+
 **Ambiguities of run 5** (none is a `?` item):
 
 - E1 (12112-12142 x 10276-10306). B3's box read as a buried contact from three shots with the clean shot inverted
