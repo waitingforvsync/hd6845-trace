@@ -2175,22 +2175,25 @@ the step logic rests on, each re-read at its own place): **`rcs_u3425`'s feedbac
 - **The foot of `rcs_u3425`'s second gate meets the tie box of `rcs_b1`'s load plate with one outline between**
   (traced; piece `fb`; was `?P 2928,3531:2944,3547`). Between the box's interior and the foot's poly there is one dark
   band: 10 px in chip 2's metal shot (x 2932-2941), 9 px in chip 1's (x 2931-2939), 5 px of dark in the clean shot
-  (x 2932-2936), with poly colour directly east of it in all three; the east outline of the two boxes of the same
-  build under thin E whose east side faces field is 11-12 px wide, with field after it. So the foot has no end line
-  of its own and no field lies between; thin E's east edge line is a separate line 7 px west of the band. The hue
+  (x 2932-2936), with poly colour directly east of it in all three. The lone east outline of a box of the same
+  build that faces field (`rcs_n4200`'s; review round 98's control) is 8, 7 and 5-6 px, with a field strip of 5 px
+  after it that all three shots show. So the band is about 2 px wider than a lone outline: no room for an end line of
+  the foot's own (6-8 px) nor for field; thin E's east edge line is a separate line 7 px west of the band. The hue
   test that carried `tl3`'s mirror image (AMB-030) does not separate here (Ambiguity 271). **`rcs_u3425` =
   NOR(`rcs_b1`, `rcs_bc3460`) is firm**: the cross-coupled pair with `rcs_b1` = NOR(`rcs_a2`, `rcs_u3425`, `rcs_x1`).
 - **Thin metal W is one metal across its nineteen stretches, without a pad and without a contact** (traced; pieces
   `w`). The method of run 82 with one more test: the metal's two edge lines (x 2686 and x 2708) are found across every
-  stretch in both metal shots, never more than 3 rows running without either in chip 2 and 6 in chip 1; where a box
-  of the metal's own width lies under it (four stretches) the lines on the box's rows may be the box's, and there the
-  **lines of the metal's margin in chip 1's fringed stripped shot** (x 2682 and x 2713, 29-31 px apart, 5 px outside a
-  box's ring) run on across the box ("Run 83" under Logic has the table and the controls). **`sl_l3` = NOT
-  `rcs_u3288` is firm.**
+  stretch in both metal shots, never more than 3 rows running without either in chip 2 and 6 in chip 1. **On the
+  centre rows of seven boxes as wide as the metal** (four found by the run, the three tie boxes of `tl1_ua` by review
+  round 99) the lines found are the box's own, and no line there is certainly the metal's. What shows the metal across
+  them: the clean shot's centre of each box is protected (cream) where copies of the build with no metal over them are
+  dark, the metal's own lines reach the box's outline at each end, at four of them the east line of the metal's margin
+  runs on in chip 1's fringed stripped shot, and there is no pad's ring and no hole ("Run 83" under Logic has the
+  table and the controls; Ambiguity 273). **`sl_l3` = NOT `rcs_u3288` is firm.**
 - `tools/unsure.py --equations`: 1,058 of 1,497 firm (from 1,056); no equation changes. Nets joined only through
   uncertain items 110 -> 108; uncertain items 1,157 -> 1,137. The scan line counter's cells still read
   `sl#_nx_g` = NOR(`sl#_nx_n`, `sl_l3`) as marked: by the counter cell's own items (`mra`), no longer by the line.
-- What is left uncertain here: Ambiguities 271-274.
+- What is left uncertain here: Ambiguities 271-275.
 - Full extraction: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings (unchanged: no shape moved).
 
 ## Inventory
@@ -7931,16 +7934,28 @@ the box. With the join the gate is `rcs_b1` and the two units are a cross-couple
 | 2942-2950 | the foot, open poly (91-155/60-119/19-65) | from x 2940 (70-178/49-89) | dark red-brown x 2937-2946 (79-140/52-83), salmon from x 2947 (under R3's margin) |
 | 2951-2955 | R3's edge line | the same | salmon |
 
-**Controls**: the two boxes of the same build under thin E whose east side faces field, `rcs_in3`'s (centre row
-y 5250) and `rcs_cond_n`'s (y 4817), with the same command. There the east outline is dark for 11-12 px in chip 2
-(x 2925-2937 and x 2926-2936, red 42-77) and 9 px in the clean shot (x 2930-2938), and after it comes **field**:
-chip 2 95-160/72-143 with green/red 0.85-0.90 (yellow) at x 2938-2950, the clean shot olive (77/78/50, 97/98/56) and
-then pink under R3's margin. At the foot the band is no wider than that outline (10 px against 11-12; 5 px against 9
-in the clean shot) and what follows it is poly in all three shots (chip 2 green/red 0.66-0.77, orange; the clean shot
-red-brown, then salmon where the controls have pink).
+**Controls** (corrected after review round 98). The run first used the two tail boxes of the same build under thin
+E at y 5250 and y 4817 (dark for 11-12 px in chip 2, field after it: chip 2 95-160/72-143, green/red 0.85-0.90; the
+clean shot olive, then pink under R3's margin). Those boxes are narrower (drawn x 2908-2932), and thin E's bright body
+(x 2914-2922, red 171-224) falls straight into their band, so the 11-12 px includes E's own edge line, which at the
+foot is a separate line (`px.py row 5250 / 4817 / 3539 2906 2926 2 metal`). **The fair control is `rcs_n4200`'s tie box**
+(`B 2900,4168:2940,4197`: arm from the west, field to the east, E's edge clear of the outline; `px.py row 4186 2928
+2958 1 metal,metal1,acid1b`): its lone east outline is dark for 8 px in chip 2 (x 2937-2944, red 60-78), 7 px in
+chip 1 (x 2936-2942) and 5-6 px in the clean shot (x 2937-2942), **and the 5-6 px of field after it (x 2945-2950,
+before R3's edge line) show in all three shots** (chip 2 90-119/74-112, chip 1 95-117/103-114, the clean shot
+129-156/117-144). At the foot the band is 10, 9 and 5 px: about 2 px wider than a lone outline in the metal shots,
+not "no wider", as this paragraph first said; a separate end line of the foot would add 6-8 px and a field strip of
+the control's size is resolved by every shot. What follows the band is poly in all three shots (chip 2 green/red
+0.66-0.77, orange; the clean shot red-brown from x 2937, then salmon where the controls have pink; chip 1's fringed
+stripped shot red over green by 26-54 from x 2937, where field rows read 0 or below: the reviewer). The reviewer also
+compared the foot with the certain poly in the same gap at y 3627 (chip 1 green 85-91 against 65-88, where the
+diffusion at y 3478 and field read 125-145; chip 2 blue 48-67 against 57-64, where they read 73-82), found the gate's
+west edge line absent on the foot's rows (one poly with the gate), field north and south of the foot (`px.py col
+2945`), and `tl3`'s mirror box with the same two-part 10 px band on its foot side (x 3717-3726) as on its certain arm
+side (x 3741-3749).
 
-**So** the foot's poly body lies directly against the box's outline: there is no room for an end line of the foot
-(its own top and bottom edge lines are about 5 rows each) nor for field, and none is seen. The box's top line (y 3527-3530)
+**So** the foot's poly body lies against the box's outline with about 2 px to spare: there is no room for an end line
+of the foot (its own top and bottom edge lines are about 5 rows each) nor for field, and none is seen. The box's top line (y 3527-3530)
 and bottom line (y 3549-3552) run on as the foot's top and bottom edges (`eof_gr.py 2900 3518 2972 3564 --layers
 metal,metal1`). Thin E's east edge line is at x 2924-2925, 7 px west of the band, with the box's interior between: it
 does not widen or hide the band (the doubt `tla` had). Drawn `P`. Not seen, as at any buried contact: poly inside the
@@ -7951,7 +7966,7 @@ poly in it against 0.87-1.04 for a dark gap holding field, AMB-030), does not se
 on the foot's rows in chip 2 and 0.53-0.73 in chip 1, the box's own top and bottom lines 0.48-0.62, and the controls'
 east outline facing field 0.44-0.64 (`eof_gr.py ... --band 2931 2939`, a new tool: brightness and green/red as text
 maps). Dark outlines are reddish here with or without poly. The reading rests on the band's width against the
-controls and on what lies each side of it.
+control and on what lies each side of it.
 
 `tools/unsure.py --equations`: **`rcs_u3425` = NOR(`rcs_b1`, `rcs_bc3460`) FIRM** (was DEPENDS; without the item the
 gate was an unnamed net). With `rcs_b1` = NOR(`rcs_a2`, `rcs_u3425`, `rcs_x1`) (firm before) the latch of the step
@@ -8016,35 +8031,52 @@ chip 1's fringed shot: x 2682-2683 and x 2712, 29-30 px apart; both on 73 and 79
 - **Nine stretches where the clean shot has neither line** (y 3374, 3435, 3503, 4003, 4129, 4605, 4734, 5951, 6080):
   what lies under the metal has no line at the metal's x, so the pair in the metal shots is the metal's own. Chip 2
   has at least one of the two on every row but 2 at one stretch.
-- **Six where the clean shot has one line**: at the three inverter boxes the west line is the box's and column's
-  (17-20 rows) and the metal's east line is found in chip 2 on 48, 51 and 40 rows (clean shot: 5, 0, 0); at the three
-  tie boxes of `tl1_ua` the east line is the box's (23-28 rows) and the metal's west line is found on 34, 36, 32 rows
-  in chip 2 and 45, 41, 45 in chip 1 (clean shot: 11, 9, 14).
-- **Four where the clean shot has both** (y 3049, 3669, 4905, 5231): a box of the metal's own width, or a row end with
-  its outline, lies under W, and on its centre rows the pair found in the metal shots can be the box's own ring
-  (run 82's review round 97 found the same at three tie boxes). There the metal shots alone show the metal only down
-  to the box's north outline and from its south outline on. What shows it across the box: **the east margin line of
-  chip 1's fringed stripped shot**. Both margin lines are found on 53, 34, 47 and 29 rows and neither on runs of 6, 2,
-  0 and 5 rows (the box's own horizontal outlines); the east one alone on 55 of 68, 39 of 54, 47 of 54 and 35 of 54
-  rows, at x 2712-2714 (median), where the lines the clean shot (the same chip) has under the metal stand at x 2686
-  and x 2708-2709 at the three boxes and at x 2683 and x 2706 at the row end (`eof_edgepair.py 2686 2708 Y0 Y1
-  --layers acid1b`): the east margin line is 4-5 px outside the box's east line (8 px at the row end). The west margin
-  line (x 2682-2685) is within 4 px of the box's west line and does not stand apart from it. At the tie box of the NOR
-  copy (`px.py row 3688 2666 2726 1 acid1,acid`) the east margin line is a minimum of its own at x 2713 (28 against
-  54-57 on the box's east outline, a shoulder at x 2705-2710); chip 2's stripped shot has one minimum there, at
-  x 2707, and does not show it. So across these four the metal is shown by one line in one shot of one chip, beside
-  the two metal shots' lines that may be the box's (Ambiguity 273).
+- **Three where the clean shot has the west line only**, the inverter boxes: the west line is the box's and column's
+  (17-20 rows) and the metal's east line is found in chip 2 on 48, 51 and 40 rows (clean shot: 5, 0, 0).
+- **Seven where what lies under W is as wide as W**: the four where the clean shot has both lines (y 3049, 3669,
+  4905, 5231: three boxes and a row end) and **the three tie boxes of `tl1_ua`** (y 3889, 4496, 5842), which the run
+  first read as "the east line is the box's, the west line the metal's" (review round 99, confirmed). At those three
+  the pair moved by 2 px west, the box's own x (2684 and 2706), fits better than the metal's places: both lines on 48,
+  49 and 47 rows against 34, 35 and 32 in chip 2, and 47, 48, 47 against 45, 41, 45 in chip 1 (`eof_edgepair.py 2686
+  2708 3885 3935 --shifts="-3,-2,2,3"`, `... 4492 4543 ...`, `... 5838 5887 ...`); chip 2 has no west line on 11-18
+  rows running at each; and the reviewer found the same lines at the same x on four copies of the build with no metal
+  over them (`tl4`'s, two of `tl3`'s, `bc2`'s; `review-99/m_ua_metal1.png`). So **on the centre rows of these seven no
+  line is certainly the metal's own.** What shows the metal there:
+  - **the clean shot's protected colour over the box's centre**: at the three `tl1_ua` boxes the centre reads
+    149-172/105-143/98-125 (`px.py pt 2695,3900 2695,4508 2695,5854 acid1b`; cream, red far over green: the map
+    `eof_map5.py 2681 4494 2711 4524 3`), where three copies with no metal read 39-60/27-31/26-31, dark (`px.py pt
+    4820,4074 3736,3380 3737,4986 acid1b`; the reviewer: 193-208/144-164 against 46-75/33-54). Metal covered the centre
+    of each box in chip 1;
+  - the metal's own lines in both metal shots down to the box's north outline and from its south outline on;
+  - at the four of the first group, **the east margin line of chip 1's fringed stripped shot**. Both margin lines are
+    found on 53, 34, 47 and 29 rows and neither on runs of 6, 2, 0 and 5 rows (the box's own horizontal outlines); the
+    east one alone on 55 of 68, 39 of 54, 47 of 54 and 35 of 54 rows, at x 2712-2714 (median), where the lines the
+    clean shot (the same chip) has under the metal stand at x 2686 and x 2708-2709 at the three boxes and at x 2683
+    and x 2706 at the row end (`eof_edgepair.py 2686 2708 Y0 Y1 --layers acid1b`): 4-5 px outside the box's east line
+    (8 px at the row end). The west margin line (x 2682-2685) does not stand apart from the box's west line. At the
+    tie box of the NOR copy (`px.py row 3688 2666 2726 1 acid1,acid`) the east margin line is a minimum of its own at
+    x 2713 (28 against 54-57 on the box's east outline, a shoulder at x 2705-2710); chip 2's stripped shot has one
+    minimum there, at x 2707, and does not show it. The reviewer re-ran this test and did not control it
+    independently; at the three `tl1_ua` boxes the east margin line is found on 20, 27 and 29 rows of 50-52 only;
+  - no pad's ring and no hole (below).
+  A break would have to lie inside a box's own outline bar (8-12 rows) at one of them (Ambiguity 273).
 - **The weakest rows.** Chip 1's metal shot is without either line on 6 rows running at y 4003-4042 and at
   y 5690-5736, and chip 1's fringed shot on 19 rows at y 5690-5736 and 8 at two others; on each of those stretches
   chip 2's metal shot has at least one line on every row.
 
-**No pad.** The lines stand 21-24 px apart (median) on eighteen stretches in both chips, as on plain metal. Rows with
-25 px or more: 19 in chip 2 at y 3049-3108 (the tie box of W's own net, `B 2685,3052:2710,3076`, whose ring is 25 px
-wide: a contact there would join W to the net it is already on); 10 each at the three inverter boxes (the box's west
-line, 2-3 px outside the metal's); **26 in chip 1 at y 4905-4950**, where from y 4917 on its west line stands at
-x 2683, 3 px out, along the gate row's end (median 25, 5th-95th percentile 20-28; chip 2: median 23, 6 rows). A pad of
-this metal is a ring about 40 px across (W's end pad: x 2680-2715); none of these is one (`r83_w4930.png`,
-`r83_w3690.png`, `r83_w3440.png`).
+**No pad** (rewritten after review round 99). The run argued from the spacing of the two lines (21-24 px, median, on
+eighteen stretches in both chips, as on plain metal; rows of 25 px or more: 19 in chip 2 at y 3049-3108, 10 each at the
+three inverter boxes, 26 in chip 1 at y 4905-4950). **That measure is weak**: on W's own end pad the same command
+(`eof_edgepair.py 2686 2708 6392 6432`) gives a median of 26 with only 15 and 12 of 41 rows at 25 or more, and 21-23
+across the pad's centre rows, so a count of such rows does not separate a pad from a box's ring 2-3 px outside the
+metal's lines. What excludes a pad is the picture and the stripped shots: a pad of this metal is a square ring about
+40 px across round a hole (W's end pad: ring x 2680-2715, y 6392-6432), and no view shows one on the nineteen
+(`r83_w4930.png`, `r83_w3690.png`, `r83_w3440.png`; the reviewer's `review-99/c_nor3690.png`, `d_in2_5250.png`,
+`f_inv4370.png`, `i_pd4760.png`, `e_sel3366.png`, `j_sel3454.png`, the mosaics `m_inv_*.png`, `m_pd_*.png`). At
+y 3049-3108 the box is the tie box of W's own net (`B 2685,3052:2710,3076`): a contact there would join W to the net
+it is already on. **At y 4917-4954**, where chip 1 has the pad's spacing on 26 rows: the "ring" is the rounded cap of
+the gate row's end inside W's straight lines (`review-99/h_row4930w.png`, `d_row4930.png`; `r83_w4930.png`), the row
+is not widened, its end is solid poly in the stripped shots with field east of it (Ambiguity 274).
 
 **No hole.** `eof_greenw.py 2686 2708` over each stretch finds no patch of the end pad's kind. The two largest that
 reach between the lines: (2689-2707, 3434-3449), 125 px, 93/130/73: a curved band along the bottom edge of the
@@ -8060,11 +8092,22 @@ the row's end under W is solid poly in the three stripped shots (`px.py row 4930
 salmon 199-225/124-176, chip 1's fringed shot 186-208/141-161, chip 2's 117-126/68-101): W passes over the row's end
 without a contact (tracing guide, trap 26, last part).
 
-**The three places beside `tl1_ub`'s tie box** (y 4003-4042, 4605-4649, 5951-5995), where `tl1` had left open whether
-W is in contact with the box: the box lies west of W's west line (its green floor at (2682-2691, 4022-4027) and
-(2683-2691, 4631-4636) is "beyond W" by 3-4 px), the clean shot has no line at the metal's x there, the lines keep
-21-22 px on every row and no hole lies between them. The three are the same picture, and they are three units' own
-nodes: a contact at each would join all three to `sl_l3`. No contact (as `tla` drew it).
+**The three places at `tl1_ub`'s tie box** (y 4003-4042, 4605-4649, 5951-5995), where `tl1` had left open whether
+W is in contact with the box (wording corrected after review round 99: the box is not west of W's west line; it
+reaches x ~2691 and W's west edge lies over its interior). W's west line is found there in chip 2 on 48 of 48, 50 of
+53 and 49 of 53 rows, at x 2685-2686, where the clean shot has no line (4, 5 and 2 rows) and, by the reviewer's
+mosaic (`review-99/m_ub_metal.png`), copies with no metal have none: the metal's own edge, crossing the box. The
+box's green floor ((2682-2691, 4022-4027), (2683-2691, 4631-4636)) straddles that line and is not a hole between the
+lines; the metal keeps its width; the three are the same picture, and they are three units' own nodes: a contact at
+each would join all three to `sl_l3`. No contact (as `tla` drew it).
+
+**The centres of the top box and of the three `tl1_ua` boxes in the two fringed stripped shots** (review round 99):
+they read neutral or green there (chip 1's fringed shot 100/104/48, 141/133/68, 115/134/73; chip 2's 72/78/57,
+101/125/82, 128/137/94: `px.py pt 2695,3900 2695,4508 2695,5854 acid1,acid`), which by itself is a contact hole's
+colour. The clean shot's centre is red far over green at each (above), and a copy with no metal has the same green
+band of two rows in chip 2's stripped shot at the same place of the box (`eof_map5.py 2681 4494 2711 4524 3` against
+`eof_map5.py 4806 4060 4836 4090 3`; the end pad `... 2681 6398 2711 6428 3` has a block of green 12 x 9 px in the
+clean shot, which neither box has): the build's own look, not a hole (Ambiguity 275).
 
 **So** the nineteen `?M` are drawn `M`. `tools/unsure.py --equations`: **`sl_l3` = NOT `rcs_u3288` FIRM** (was
 DEPENDS, "without ?: None"); `tools/unsure.py` no longer lists `sl_l3`. The names stay (`@alias rcs_u3288_n
@@ -10893,9 +10936,11 @@ Run 83: no port (a re-read; no wire drawn).
      centre: tracing guide, traps 26, 27), and no view shows a pad's square. A contact there would join `tl3_e3550`
      to `rcs_mn3852` (two driven nets). What would settle it: a third chip.
 271. **Poly inside the east outline of `rcs_b1`'s tie box** (run 83, piece `fb`; AMB-022). Drawn firm from the
-     band's width (9-10 px in the metal shots, 5 px in the clean shot, no wider than the east outline of two boxes
-     of the same build that face field) and from poly directly east of it where those have field. Not seen: poly in
-     the band itself, as at every buried contact; a field strip under about 3 px between the foot and the box cannot
+     band's width (9-10 px in the metal shots, 5 px in the clean shot: about 2 px more than the lone east outline of
+     `rcs_n4200`'s box, the same build facing field, where a field strip of 5 px shows in all three shots; review
+     round 98) and from poly directly east of it where the control has field. Not seen: poly in the band itself
+     (the unseen stretch is one line, x 2932-2936), as at every buried contact; a zero-gap abutment or a field strip
+     under about 3 px between the foot and the box cannot
      be excluded by measurement (the gaps between two polys measured in `tl4` are 16-28 px: tracing guide, trap 32). The hue test of
      AMB-030 does not separate at this place (dark outlines read green/red 0.44-0.73 with or without poly). The other
      reading: the foot ends at the box and the gate floats; then `rcs_u3425` = NOR(`rcs_bc3460`, a gate with no
@@ -10906,19 +10951,29 @@ Run 83: no port (a re-read; no wire drawn).
      gate 3's row, not a contact of W on the bulge: it is curved, runs on east of the metal as a band down
      x 2710-2718, the metal keeps its spacing (22 and 21 px, no row of 25), and neither metal shot shows a ring. A
      contact there would join `sl_l3` to the selector's node `tla_w3417`. What would settle it: a third chip.
-273. **W across the four places where what lies under it is as wide as the metal** (run 83; y 3049-3108, 3669-3714,
-     4905-4950, 5231-5276). On the centre rows of the three boxes and along the row end the two lines found in the
-     metal shots can be the box's or the row end's own (the clean shot has them too). The metal is shown there by
-     the east line of its margin in chip 1's fringed stripped shot (found on 55 of 68, 39 of 54, 47 of 54 and 35 of 54
-     rows, 4-8 px outside the box's own east line) and by the metal's own lines to within the box's outline at each
-     end. One shot of one chip; chip 2's stripped shot does not show a separate margin line at the one box profiled.
-     The other reading (W ends at a box and starts again beyond it, 25-45 px on) needs a pad and a contact at each
-     end, and the lines keep plain-metal spacing there.
+273. **W across the seven places where what lies under it is as wide as the metal** (run 83; y 3049-3108, 3669-3714,
+     4905-4950, 5231-5276, and, by review round 99, the three tie boxes of `tl1_ua` at y 3889-3931, 4496-4539,
+     5842-5883). On the centre rows of the six boxes and along the row end the lines found in the metal shots are, or
+     can be, the box's or the row end's own, so no line there is certainly the metal's. The metal is shown by the
+     clean shot's protected colour over each box's centre (measured against copies without a metal at the three
+     `tl1_ua` boxes only), by its own lines to the box's outline at each end, at the first four by the east line of
+     its margin in chip 1's fringed stripped shot (one shot of one chip; the reviewer re-ran it and did not control it
+     independently), and by there being no pad's ring and no hole. The other reading (W ends at a box and starts again
+     beyond it) needs a pad and a contact at each end, or a break inside an outline bar of 8-12 rows. What would
+     settle it: a third chip, or a shot with the metal's edges sharper than these.
 274. **Chip 1's metal shot at y 4917-4954** (run 83): its west line stands at x 2683, 3 px outside the metal's
      (x 2686-2687 on plain stretches), along and south of the east end of `tl1`'s gate row, so the pair is 25-28 px
-     apart on 26 rows, a pad's spacing by run 82's measure; chip 2 has 23 (6 rows of 25 or more). Read as the row
-     end's outline under the metal's west edge, not a pad: no ring about 40 px across in either metal shot, and the
-     row's end is solid poly in all three stripped shots. A contact there would put `sl_l3` on that gate row.
+     apart on 26 rows; chip 2 has 23 (6 rows of 25 or more). W's own end pad gives no more such rows (15 and 12 of
+     41), so the spacing does not exclude a pad (review round 99). Read as the row end's rounded cap under the metal,
+     not a pad: no square ring about 40 px across in either metal shot, the row is not widened, and its end is solid
+     poly in all three stripped shots, with field east of it. A contact there would put `sl_l3` on that gate row.
+275. **Green or neutral centres in the two fringed stripped shots at the top box and the three `tl1_ua` tie boxes
+     under W** (review round 99; run 83 had tested the clean shot only): chip 1's fringed shot 100-141/104-134, chip
+     2's stripped shot green over red by 6-24, the colour of a contact hole in those shots. Read as the build's own
+     look: the clean shot's centre is red over green by 29-60 at each (a hole is green there), a copy with no metal
+     has the same green band in chip 2's stripped shot, no pad's ring, and the three `tl1_ua` boxes are three units'
+     nodes (a contact at each would join them all to `sl_l3`). At the top box a contact would change nothing (W's own
+     net).
 
 ## Review
 
@@ -15489,6 +15544,86 @@ The fixes change no shape (comments in `trace/tl3.txt`, the notes, the tool):
 
 Round 97: no findings that change a connection.
 
+### Round 98 (run 83: piece `fb`; a full review; 2026-11-30 16:20 to 16:36 +0100; reviewed at 73b5c0f0)
+
+One fresh agent (Claude Fable 5.2), briefed with the piece's claims (the gate and its foot; the foot through the tie
+box's east outline, so `rcs_u3425` = NOR(`rcs_b1`, `rcs_bc3460`); thin E over the box without a contact) and told
+to suspect: the foot ending short of the box (a field strip or an end line of its own inside the band x 2931-2941);
+whether the foot is poly, and one poly with the gate; whether it joins something else; whether the two control boxes
+are a fair comparison; the band widths; whether a box's outline of this build can hide a gap between two polys. It
+used eight images at 4x and more (`cache/scratch/eof/review-98/`: `a1`, `b1`, `b2`, `c1`, `d1`, `e1`,
+`m_metal`, `m_clean`) and profiles at 1 px in the two metal shots and both chip-1 stripped shots.
+
+Findings:
+
+1. **The controls overstate a lone outline** (the comment in `trace/tla.txt`, the Logic paragraph, Ambiguity 271).
+   The boxes at y 5250 and y 4817 are narrower, and thin E's bright body falls into their band, so the 11-12 px
+   include E's edge line; `rcs_n4200`'s box (y 4186) is the closer control: a lone east outline of 8 / 7 / 5-6 px,
+   then 5 px of field that all three shots resolve. The band at the foot (10 / 9 / 5 px) is about 2 px wider than
+   that, not "no wider"; the conclusion stands. **Geometry only (a comment). Confirmed** (`px.py row 4186 2928 2958 1
+   metal,metal1,acid1b`; `px.py row 5250 / 4817 / 3539 2906 2926 2 metal`: E's body red 171-224 at x 2916-2920 on
+   the two tail boxes' rows, 70-110 at the foot's). Fixed: the comment block, the Status bullet, the Controls
+   paragraph, Ambiguity 271, two sentences of `notes/operation.md`.
+2. **Stale comments in `trace/tla.txt`** (three places still said "the ?P below", "drawn ?P", "label ON the
+   uncertain piece"). **Geometry only (comments). Confirmed, fixed.**
+
+Checked and found correct by the reviewer: the foot is poly (against the certain poly, diffusion and field of the
+same gap) and one poly with the gate; field north and south of it; the band's widths; poly colour from x 2937 in both
+chip-1 stripped shots; `tl3`'s mirror box has the same band on its foot side as on its certain arm side; thin E over
+the box has no pad and no hole; a dark blot on the rail at (2960-2972, 3534-3548) in chip 2 only is not a contact;
+`sameconn.py 569f2b03 240544dd` identical, both equations FIRM, nothing undrawn on the overlay. Could not check:
+poly inside x 2932-2936 (a zero-gap abutment is not excluded by measurement: Ambiguity 271); chip 2's stripped shot
+decides nothing here; thin E's continuity over the box stays `?M`.
+
+Round 98: no findings that change a connection.
+
+### Round 99 (run 83: pieces `w`; a full review; 2026-11-30 16:20 to 16:40 +0100; reviewed at 73b5c0f0)
+
+One fresh agent (Claude Fable 5.2), run beside round 98 on the other piece (a different build, so not one batch),
+briefed with the claims (W one metal from its corner to its end pad; continuous, no pad, no contact across the
+nineteen stretches; no contact on the bulge, the boxes, the row end) and told to suspect: the four stretches where
+what lies under W is as wide as W, and the tests used there; the green band at (2689-2707, 3434-3449); y 4917-4954;
+the stretches where chip 1 lacks the east line; any break of 15 px or more; a contact without a pad; the edge-pair
+test itself. Views at 4-4.6x and mosaics of the copies (`cache/scratch/eof/review-99/`), the run's tools re-run with
+other shifts, `bd1_audit.py`.
+
+Findings:
+
+1. **The three `tl1_ua` tie boxes belong with the boxes as wide as the metal** (Ambiguity 273): on their centre
+   rows the west line is not shown to be the metal's (no west line in chip 2 on 11-18 rows running; a pair moved by
+   -2 px, the box's own x, fits better; four copies with no metal show the same lines). What shows the metal: the
+   clean shot's protected centre against the uncovered copies, no pad, no hole. **Geometry only (evidence and
+   wording; no shape, no connection). Confirmed** (`eof_edgepair.py 2686 2708 3885 3935 --shifts="-3,-2,2,3"` and
+   the other two: 47-49 rows against 32-35 in chip 2; `px.py pt` on the three centres and three uncovered copies:
+   149-172/105-143 against 39-60/27-31 in the clean shot). Fixed: the table's reading, the Status bullet, Ambiguity
+   273 (seven places, and what the evidence is at each), `notes/operation.md`, the comment block in `trace/tla.txt`.
+2. **The spacing measure is weak as a "no pad" test**: W's own end pad reads median 26 with 15 and 12 of 41 rows at
+   25 or more. **Geometry only (an argument). Confirmed** (`eof_edgepair.py 2686 2708 6392 6432 --brief`). Fixed: the
+   "No pad" paragraph rests on the views and the stripped shots; Ambiguity 274; the next run's method in Not done.
+3. **Wording at `tl1_ub`'s places**: the box is not west of W's west line; W's west line crosses its interior, and
+   that line (absent on uncovered copies) is the evidence. **Geometry only. Confirmed** from the run's own table
+   (west line on 48-50 rows in chip 2, 2-5 in the clean shot); the absence on uncovered copies is the reviewer's
+   mosaic, not re-measured. Fixed.
+4. **The two fringed stripped shots read green or neutral at the centres of the top box and the `tl1_ua` boxes**,
+   like a hole; uncovered copies read the same; the run had tested the clean shot only. **Geometry only (no contact
+   is drawn and none is proposed). Confirmed** for chip 2's stripped shot by maps of a box under W, an uncovered copy
+   and the end pad (`eof_map5.py`); in chip 1's fringed shot neither box has a block of green. Recorded: Ambiguity
+   275.
+
+Checked and found correct by the reviewer: the contact (2738,3027) and the end pad (hole in three stripped shots);
+no hole and no widening at the NOR copy's and `rcs_in2`'s boxes, the three inverter boxes, the pull-down bands, the
+selector gate ends; the green band is an arc along the bulge's edge with a field pocket beside it; no two rows
+running without either line in both chips except 3 rows at y 5747-5749; no side arm; no undrawn metal. Could not
+check: a line certainly the metal's own on the centre rows of the seven boxes (continuity rests there on the
+protected colour, no pad and no hole); the margin-line test was re-run, not independently controlled; the third
+copies were seen only in mosaics; what lies beyond the strip.
+
+Both rounds' fixes change comments and notes only. Proof (after the fixes, against the commit the rounds reviewed):
+`tools/t.sh eof sameconn.py 73b5c0f0`: `connections identical`; `.venv/bin/python tools/sameconn.py 73b5c0f0`:
+`connections identical`. Recorded 2026-11-30 16:42 +0100.
+
+Round 99: no findings that change a connection.
+
 ## Not done
 
 - **Next (after run 83)**: of item 1 of the user's list of 2026-11-30 (the marked joins the step logic rests on,
@@ -15500,8 +15635,11 @@ Round 97: no findings that change a connection.
   four older `?M` on `clk_w`** (x 5756). The method of runs 82-83 applies: read the lines' x on a plain stretch,
   `tools/eof_edgepair.py XW XE Y0 Y1` per stretch in both metal shots, the same with `--layers acid1b` to learn which
   lines are a box's own, and with the margin lines' x and `--layers acid1` where a box of the metal's width lies
-  under it (run 83; control: boxes without a metal); `tools/eof_greenw.py` for holes; `tools/eof_gamma.py` for a
-  look. Then items 2-4 of the user's list: the counter cell's `?` items in `mra` (its own prefix; the scan line
+  under it (run 83; control: boxes without a metal); for every box as wide as the metal also `--shifts="-3,-2,2,3"`
+  (do the box's own lines fit better?) and the clean shot's centre against copies of the build with no metal
+  (`tools/findcell.py`; protected cream against dark: review round 99); `tools/eof_greenw.py` and `tools/eof_map5.py`
+  for holes, in all three stripped shots; do not argue "no pad" from the lines' spacing (W's end pad has it on a
+  third of its rows only); `tools/eof_gamma.py` for a look. Then items 2-4 of the user's list: the counter cell's `?` items in `mra` (its own prefix; the scan line
   counter's `sl#_nx_g` = NOR(`sl#_nx_n`, `sl_l3`) now depend on them alone), `wl_h1`'s source, `bd1`'s latch of the
   R0 match as a re-read. Not on the user's list, same method: `tla`'s thin metal E, ten `?M` (x 2907-2921; no
   equation of the step logic depends on it: `tools/unsure.py --names rcs_thin_e`). For the coordinator's refresh: the
