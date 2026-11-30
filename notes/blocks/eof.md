@@ -1980,6 +1980,7 @@ port (5799,6350), the track U2 leaving the top-left logic south.
   transistors, 0 errors, 0 warnings; `tools/unsure.py --equations tl4_w4068`: DEPENDS (without the `?` items
   the net has no driver); `tools/unsure.py`: `tl4_w4068` in 4 pieces without the uncertain items;
   `tools/signals.py`: 0 names outside the glossary, 0 open joins.
+- **Review round 92** (full, a fresh Fable 5.2 agent): no findings; the trace is unchanged.
 
 ## Inventory
 
@@ -9912,6 +9913,10 @@ Run 77: two ports for piece `s4068` (above); both meet the neighbour's port at t
    latch D). **What would settle it**: nothing in these five shots (trap 27); a simulation in which
    `tl4_w4068` must be the late inverse of `lc_step`, or a third die. Both stretches are `?M`, so
    `tools/unsure.py` lists the net in four pieces and `tl4_w4068`'s equation as depending on them.
+   Review round 92 read (ii) as the metal's west strip x 5966-5972 still bright in both chips to y 8006 and
+   only y 8008-8020 dark, a 12 px bar across x 5946-6000 (an edge beneath): on that reading the stretch is an
+   ordinary bar and the join firm here. Kept `?M`: the strip is 6 px of orange where the metal is 14 px of
+   yellow above and below.
 249. **Inside the claimed strips, other packages' and undrawn** (run 77; nothing here joins the wire): the
    wide metal x 5750-5802, y 7545-7660 over the poly hop, a leg of the T-shaped metal over `rst_c`'s
    row that `lc1`'s Not done names (bar y 7515-7575 from x 5755 east; the leg joins a wide metal y 7660-7700
@@ -14186,6 +14191,47 @@ Connections before and after the fixes (against commit 1cb27bc0):
     .venv/bin/python tools/sameconn.py 1cb27bc0    -> connections identical
 
 Round 91: no findings that change a connection.
+
+### Round 92 (full review; run 77, piece `s4068`; 2026-11-30, reported at 10:24 +0100 after 16 minutes, at commit e06377c5)
+
+A fresh Claude Fable 5.2 reviewer; images `cache/scratch/eof/review-92/` (14 used). Covered the piece's eight
+claims: the route, the two pads, the hop, the thin metal with its two `?M` stretches, the alias, the two ports.
+Told to suspect: the two `?M` stretches (a break or a contact) and the stretches drawn plain between them
+(y 7772-7780, 7855-7866, 7882-7890, 7887-7940); the 1,130 px track (two metals end to end, a tap, a step onto
+the tracks x 5755 or x 5841); the three corners (a T); the south leg's crossings of the rows y 7517 and
+y 7561; each pad (a real contact, a second poly or metal, the thin metal ending on pad 1); the hop (two
+polys end to end, a contact from the wide metal, a branch in the two gaps); the meetings with `tl6`'s and
+`lc2`'s metals.
+
+What it checked, and how: the track with `tl5_tracks.py v 5800 6300 7500` and a width profile every 2 px
+(x 5792-5806 throughout, never over 18 px, no step; no hole in the clean shot, red minus green never under 19;
+continuous through y 6350), views at 2.2x in three shots; the three corners with `px.py` and at 4.4x in four
+shots (bare ground beyond each in both chips; the neighbouring metal on x 5713 ends near y 7392; `bw`'s pad
+(5840,7467) is separated by bare ground); the south leg over the two rows (solid salmon poly in both chip-1
+stripped shots, metal 10-13 px, no ring); both pads (ring and centre in both metal shots, a hole in all three
+stripped shots, field or open ground on every other side; no metal at y 7611-7651 below pad 1; bare ground
+y 7578-7582 between pad 2 and the wide bar above it); the hop (unbroken under the wide metal, orange in both
+gaps in both metal shots with ground above and below; a green streak in chip 1's other stripped shot at
+(5778,7605) is a slanted fringe, 6x); the thin metal (8-16 px wide throughout, no pad; the bars at y 7772-7780,
+7855-7866, 7879-7895, 7925-7933, 8039-8046 are edges beneath; y 7887-7940 lies on `lc1`'s diffusion strip, no
+pits, the green column at x 5977 an edge line; no contact on the poly row end at y 7872); the join to `lc2`
+(metal bright y 8049-8073 in both chips); the extraction (2,527 nets, 4,935 transistors, 0 errors;
+`tl4_w4068` = NOT `lc2_w8822`; `unsure.py`: DEPENDS, 4 pieces; both ports meet).
+
+On the two `?M` stretches: at y 7705-7750 no hole at the box centre in any stripped shot (red over green by
+30-37, against -39 to +20 in pad 2's hole) and the metal not widened: not a contact; continuity cannot be
+shown; `?M` is right. At y 7986-8022 it read the metal's west strip (x 5966-5972) as still bright in both
+chips to y 8006 (chip 1 dips for 6 px at y 7996-8000), with only y 8008-8020 fully dark, a 12 px bar right
+across x 5946-6000 (an edge beneath), no hole, no pad: "`?M` could be shortened; harmless as drawn". The
+tracer keeps the stretch as drawn: the strip is 6 px wide there and orange, not metal yellow, on the centre
+line (Ambiguity 248 (ii)); the reviewer's reading is added there.
+
+Findings: none.
+
+What it did not check: `lc2`'s three `?M` stretches south of y 8067; `tl6`'s metal north of y 6350; the
+undrawn metals and rows of other packages inside the strips, beyond confirming that none joins this wire.
+
+Round 92: no findings.
 
 ## Not done
 
