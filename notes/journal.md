@@ -5199,3 +5199,82 @@ numbers of `trace/tl5.txt` after its new comment). Coverage, before and after th
 some package region 99.9%; neither 0.0%; untraced and in no Queue row 0.4%. `tools/signals.py --docs`: no former
 names in the documents. Commits: 426bfc32 (master list, guide) and this one (`out/`, the journal, the handoff file
 removed).
+
+## 2026-11-30 18:44 UTC  Refresh
+
+The twentieth refresh (coordinator, on Fable 5.2; coordination, no tracing), after the handoff of `tl5` run 6
+(b1f8bab0; the last refresh was 2026-11-30 17:22 UTC). Active claims: `eof` (waitingforvsync; no tracer running,
+working tree not touched) and `tl5` (mattgodbolt, continuing). No handoff waits. Nothing was pushed by anyone else
+while it ran: every push was a fast-forward.
+
+**Renames: none.** What was merged since the last refresh is `tl5` run 6, which changed one comment in
+`trace/tl5.txt`: `tools/names.py candidates` lists what it listed at the nineteenth refresh (section 1: only the
+template pin names and the kept aliases `ar#_q`, `d#_in`, `hc#_tab`, `rc#_tab`, `cdp4_n_s#`; section 2: 27 nets
+joined only through uncertain items), no `@alias` line is new, and what the run makes sure of, `tl5_w4937` = NOT
+`tl4_w4068` (firm), is the inverse of a placeholder (`tl4_w4068` = NOT `lc2_w8822`, marked: AMB-072), so neither
+gets a functional name. `tools/names.py compare` against the snapshot taken at the start: 0 nets renamed, only
+names changed. The master list's `rename` row has a line for this refresh. **Left unrenamed on purpose**: all that
+the nineteenth refresh left, for the reasons given there (its entry above), the owner's question on `lc1_w7990` and
+`tl3_w3373` among them.
+
+**Catch-up for branches in flight.** This refresh adds no command. For a branch that predates today's refreshes,
+after merging main, the three of today in order (pairs: old -> new; `tools/rename.py` can be run again where a pair
+is already applied):
+
+- the seventeenth (00:02 UTC): `tools/rename.py ck_a_u ck_g6` (-> the L3 label);
+- the eighteenth (12:58 UTC): `tools/rename.py tl5_w2722 rc_l3 bc2_w14912 rc_l3 lc2_w8341 lc1_w7733 lc2_w8646 clk_lc lc2_w8169 clk_lc tl5_w3505 clk_lc lc3_m5756 clk_w busl_x6820 clk_w` (-> the four nets);
+- the nineteenth (17:22 UTC): `tools/rename.py cnt_gab rst_cnt lc2_w8127 rst_cnt tl1_w3594 rst_ck tl1_w4937 tl3_e3550 tl3_tm3955 tl3_e3550 tl3_tm3955_u tl3_e3550 rcs_thin_w sl_l3 rcs_u3288_n sl_l3 rcs_iso2958 rcs_b1` (-> the five nets);
+
+or all at once: `tools/rename.py ck_a_u ck_g6 tl5_w2722 rc_l3 bc2_w14912 rc_l3 lc2_w8341 lc1_w7733 lc2_w8646 clk_lc lc2_w8169 clk_lc tl5_w3505 clk_lc lc3_m5756 clk_w busl_x6820 clk_w cnt_gab rst_cnt lc2_w8127 rst_cnt tl1_w3594 rst_ck tl1_w4937 tl3_e3550 tl3_tm3955 tl3_e3550 tl3_tm3955_u tl3_e3550 rcs_thin_w sl_l3 rcs_u3288_n sl_l3 rcs_iso2958 rcs_b1` (old -> new, the ten nets);
+then check that no `@alias` line aliases a name to itself, and take this journal's, the master list's and the
+glossary's rename records from main as they stand. **For `tl5`**: its merge 44ca5f9 has the nineteenth refresh's
+last commit (a91c5933) as a parent, so a working tree at that merge already has all three and needs only `git
+merge origin/main` (the workflow commit 4d5e31c1 and this pass; today's new rules are in `notes/workflow.md` and
+the journal entry of 18:12 UTC); the branch as pushed (`origin/tl5`, e78fe7cb) does not have the nineteenth's
+three batches, and a working tree started from it needs the nineteenth's command after merging main. A merge can
+conflict in `notes/operation.md` (the row on `tl5`'s gate column, reworded below) and `notes/work-packages.md`:
+take main's line.
+
+`notes/operation.md`: header (2026-11-30; 2,468 nets, 4,970 transistors; twentieth refresh); **1,058 of 1,497
+equations firm**, as at the last refresh; `tools/unsure.py --equations` before and after is the same file, so no
+equation changed status. Changed, both in the row on `tl5`'s gate column: (1) the sentence on thin metal W that
+came in with the run's merge is reworded (it had an unmatched bracket) and says what the extraction and the notes
+support: one metal from its pad (5038,2685) to its pad (5038,5237) with no contact on the way, read across the 22
+places and left plain metal, so the net has no uncertain item and `rcs_bc3460`'s input stays firm; at the three
+latch-top boxes no edge line is certainly the metal's own, and the reading rests on chip 1's clean shot, the fringed
+shot's margin lines and brightness; (2) the row's last clause, "one more join to the right cluster is probable and
+not drawn (`tl5_w3245` to the wire `tl4` called w4718 ...)", was stale: the join is drawn by `tl4` and is the set
+input of its pair, `tl4_w4686` = NOT((`ck_out` AND `tl5_w3245`) OR `tl4_w4850`), firm (the page's own row on the
+top of `tl4`'s strip already said so). Nothing about behaviour was added. Closing ranges unchanged: AMB-001 to
+AMB-073, R1-R67.
+
+`out/` rebuilt: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins,
+1,070 floor-plan blocks (306 labels in place, 764 numbered): no file of `out/` differs from the rebuild of the
+handoff pass. A crop of the top-left strips (`cache/scratch/refresh/fpC_tl.png`) shows no overlapping labels or
+misplaced blocks. Coverage: 74.0% traced; in some package region 99.9%; untraced and in no Queue row 0.4%.
+`tools/signals.py`: 2,129 named nets, 0 not in the glossary, 0 open joins; `tools/signals.py --docs`: no former
+names in the documents (the full run after the handoff's journal entry; the lines added after it were checked
+against the same patterns). **A cost report was regenerated** (`python3 tools/costs.py`, the skill's step 4): only
+the coordination figures changed (91 responses more, all on Fable 5.2).
+
+**Progress line** (`tools/progress.py --append`, `notes/progress.tsv`), the previous line and this pass's:
+
+```
+utc               commit    transistors  nets  errors  warnings  firm  equations  uncertain  open_ends  undriven  rereads_open  rereads  queue_open  queue  handoffs  cost
+2026-11-30 17:30  a91c5933  4970         2468  0       0         1058  1497       1137       146        82        60            67       34          40     0         8058
+2026-11-30 18:43  58fc455b  4970         2468  0       0         1058  1497       1137       146        82        60            67       34          40     0         8086
+```
+
+Nothing but the cost moved: the pass took in a re-read that left a firm equation firm, which none of these numbers
+counts (R41 is done in part, and a row done in part counts as open). The first Queue row cut to today's rule is
+`tl1`-`tl6` (18,965 -> 716 characters; the entry above). **Not cut, and over the rule** (for the owner: the
+instruction for this pass was to cut only that row): the `rename` row of the wave table, which this refresh touched
+(21,845 -> 22,371 characters; it is not a Queue row, and its records are in the Refresh entries of this journal),
+and the Queue rows `eof` (about 53,000), `busl` (25,000), `bc2`-`bc4` (17,600), `lc1`-`lc3` (11,300), `larr`
+(7,000), `mra` (6,100). What the new rules left open in practice: a row for six packages does not fit 600
+characters with a handoff's whole status line in it (the line alone was 480), so the line was shortened; and
+checking that a long row's text is "in the journal or the notes" before cutting is a search, not a proof (what was
+not found in those words is quoted in the entry above).
+
+Commits: 8f39e617 (the rename row), a31672b8 (`operation.md`), 58fc455b (cost report; `out/` unchanged), and this
+entry with `notes/progress.tsv`.
