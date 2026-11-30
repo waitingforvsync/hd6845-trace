@@ -4750,3 +4750,169 @@ row 0.4%. `tools/signals.py`: 0 not in the glossary; `tools/signals.py --docs`: 
 writer on main would meet it in its next merge; its next report carries this session's coordination figures.
 (2) The handoff of `eof` run 81 waits (`handoffs/eof-20261130-133842-1348b6c.md`): AMB-017's resolution, the
 `rst_cnt` rename, the rows of `lc1`-`lc3` and `mra`.
+
+## 2026-11-30 16:50 UTC  Handoffs: `eof` runs 81-83, `mra` run 5
+
+Four handoff files, applied together by the coordinator (on Fable 5.2; coordination, no tracing), oldest first and
+each read before any was applied: `eof` run 81 (merged 1348b6c), `mra` run 5 (9637c52), `eof` run 82 (d97805a), `eof`
+run 83 (13dc3e9), all traced on Fable 5.2 in richtw1's session on 2026-11-30 (13:19 to 16:43 +0100). **No tracer is
+running**: the owner stopped the loop of rounds after run 83 (16:54 +0100). The claim `eof` is still held by
+waitingforvsync (kept with `--continue`) and its working tree and `mra`'s left-over one were not touched; the `mra`
+claim was released at a6a2698c. `tl5` (mattgodbolt): not touched. Over the four: 28 transistors added (4,942 -> 4,970:
+load 1 of the counter cell, 19 here and 9 by `ur`'s copies), 56 nets fewer (2,524 -> 2,468: 28 `_rb` are their `_q_n`,
+28 `_z` their `_q_buf`), **thirty-two uncertain items drawn firm in two other blocks' trace files** (`trace/tl3.txt`,
+twelve `?M`; `trace/tla.txt`, one `?P` and nineteen `?M`; no coordinate changed) and one `?D` of `mra` drawn firm.
+Full extraction on main: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings; 1,058 of 1,497 equations firm (1,051 of
+1,469 before); 108 nets joined only through uncertain items (112), 1,137 uncertain items (1,197); 0 names outside the
+glossary, 0 open joins. Spot checks of the overlay against the metal shots and the clean shot
+(`cache/scratch/refresh/hS-20261130-eof81-corner.png`, `-eof81-pad.png`, `-mra5-nx.png`, `-eof82-box.png`,
+`-eof83-foot.png`, `-eof83-w.png`): the thin metal y 6849 with its end pad and plain corner, and V5's foot on gate 9's
+pad with its hole, are as drawn; the selector's diffusion, load 1 and the tongue under line B lie where the photo has
+them; at the box (4105,3550), the foot (2936,3539) and `tl1_ua`'s tie box under W the views show no pad and no hole,
+and cannot show more (what the runs rest on there is row-by-row measurement, not a view).
+
+What they establish (marks as in the tracer's notes; nothing here is simulated):
+
+- **`eof` run 81** (piece `gab`; wiring only; review round 96, no findings): **`cnt_gab` is the reset, buffered**: the
+  output of gate 9 of the left-centre gate column, reached from `busl`'s end pad (6146,6847) by a poly row, an end pad
+  (5668,6847), a thin metal y 6849 and `lc1`'s metal V5. `cnt_gab` = NOT `lc1_w7990`, `lc1_w7990` = NOT `rst_c`, down
+  to `rst` = NOR(`lpstb_b`, `res_b`): all firm. So the line x 12902 of the mid-right counters and the RA latches'
+  force line are low outside reset: the pass transistor between `_m` and `_mb` conducts only in reset, and outside it
+  R9's comparator sees the RA latches' node a alone (from the equations, not simulated).
+- **`mra` run 5** (cell `mra_col2`; review round 1 found one thing that changes a connection, fixed; round 2, a fix
+  check, no findings): **the counter cell's next-value network is extracted.** `_nx` is the output of a two-way
+  selector on one diffusion, between `_q_buf` = NOT `_q_n` (a new inverter) and `_q_n`: `_nx` = `_q` XOR carry-in, and
+  the master takes `_nx_g` = (`_q` XOR carry-in) AND NOT L3 on its clock. **The hold device's far side (R9's free
+  stub) is `_q_buf`** (found by the review: a tongue under line B and a neck under line A's edge line), so the slave
+  is fed back from its own restored copy. Every equation of the cell is still marked (the `?` items of runs 1-4). The
+  handoff's paragraph on when a comparator sees which count is the tracer's reading of the equations and the clock
+  generators, not simulated.
+- **`eof` run 82** (pieces `m4105`, `m3955`; a re-read; review round 97, no findings that change a connection): the
+  two thin metals of the middle cluster are one metal each across their twelve boxes, no pad, no contact; five
+  equations firm: `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`), `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`), `tl1_w3636`,
+  `tl1_w4678`, `tl1_w4703`.
+- **`eof` run 83** (pieces `fb`, `w`; a re-read; review rounds 98 and 99, no findings that change a connection): the
+  foot of `rcs_u3425`'s second gate joins the tie box of `rcs_b1`'s load plate (**`rcs_u3425` = NOR(`rcs_b1`,
+  `rcs_bc3460`)** firm), and thin metal W is one metal across its nineteen stretches (**`sl_l3` = NOT `rcs_u3288`**
+  firm). On seven boxes as wide as W no line is certainly the metal's own; continuity rests there on the clean shot's
+  protected centre, no pad and no hole.
+
+**Superseded within the batch** (what stands at the end is what was applied):
+
+- Run 82's handoff proposes for trap 27 "the x of a thin metal's two edge lines does not exclude a pad ...; the
+  spacing of the two lines does". Run 83's review (round 99) found the spacing a weak measure too (W's own end pad has
+  25 px or more on only 15 and 12 of 41 rows). **Applied as run 83 has it**: neither excludes a pad; the twelve
+  stretches of run 82 get a re-read item (R67).
+- Run 81's Next list ("(1) `mra`'s next-value network ...; (3) the marked joins of the step logic") is replaced by run
+  83's; `mra` run 5 and runs 82-83 did its items (1) and (3). Run 81's "what `mb` does outside reset" stays open
+  (`mra`'s Not done 2; AMB-002).
+- The handoffs' counts for `notes/operation.md`'s header (run 81: 2,524 nets; runs 82-83: "1,051 of 1,469 is the
+  refresh's") are the refresh's, which follows this entry.
+
+Applied:
+
+- **Master list rows**: `eof` (runs 81-83 with their status lines and one Next list in the user's order of
+  2026-11-30), `mra` (continue) (run 5; what is left, with the region to claim for the cell's `?` items; runs 1-4
+  never reviewed), `ur` (continue), `tla` (continue), `tl1`-`tl6`, `lc1`-`lc3`, `busl`, the wave rows of `mra`, `ur`,
+  `wl`, `ral`, and the `rename` row (the runs' proposals, for the refresh). The Queue keeps its order; no row added:
+  nothing new lies outside a row's region (`tools/coverage.py` below).
+- **Re-read list**: **R9 done** (`z` is `_q_buf`). **R66 new** (`mra` run 5's proposal): every contact box, strip end
+  or hold device's far side drawn as a free end between thin metals in the arrays (`larr`, `cdp1`-`cdp4`, `rdp2`,
+  `rdp3` first), by a profile through the box out past both metals and a copy of the cell with different metal. **R67
+  new** (run 83's proposal): run 82's twelve stretches looked at again for a pad, 3935-4130 x 2880-5470. R41: `tl3`'s
+  two metals and W done, the method, and what is left of the item. R8: line A's dark 45 px at y 10102-10148 over the
+  tongue and neck. R64: lines A and B inside the master row.
+- **Ambiguities**: **AMB-017 resolved** (the reset, buffered; readings A and B struck). **AMB-022 resolved** (the foot
+  drawn firm; the hue test proposed on 2026-11-29 was tried and does not separate there). **AMB-033 resolved as read**
+  (the thin metal x 4099-4111 by run 82, W by run 83, with what the evidence is at the seven boxes as wide as W).
+  **AMB-032 resolved as read for the thin metal x 3948-3962; open for `tla`'s thin metal E** (ten `?M`, not re-read).
+  AMB-013: no longer rests on AMB-032. AMB-002: it now decides whether the counters' masters are static outside reset
+  and whether the slaves' hold device holds. No new entry: none was proposed. Stay local to `eof`'s notes (read
+  without `?`, agreed by review): its Ambiguities 264-275; to `mra`'s: E1-E7.
+- **Guide, trap 27** (the change to a rule tracers work by; applied only as far as rounds 97-99 support). The rule
+  itself is unchanged: on a first tracing such a stretch is drawn `?M`. The heading was: "**A thin metal over a
+  load-tie or node box cannot be shown continuous from these photos; record it so the tools see it.**" It is now: "**A
+  thin metal over a load-tie or node box cannot be shown continuous from its bright body in these photos; record it so
+  the tools see it** (heading narrowed 2026-11-30: it read "cannot be shown continuous from these photos"; what else
+  can show it, and how far, is this trap's last paragraph)." Nothing else of the trap's text is changed. One paragraph
+  is added at its end, quoted in full below. Not taken from the proposals: run 82's "the spacing of the two lines does
+  [exclude a pad]" (refuted by round 99), and any wording that the method shows such stretches to be pass-overs in
+  general: the evidence is thirty-one stretches of three metals of one kind.
+- **Guide, trap 29**: one paragraph added (a diffusion can leave a contact box as a tongue under one thin metal and
+  turn as a 12 px neck under the edge line of the next; what found it; the method for a loose end on a box between
+  thin metals), with R66.
+- **Other blocks' notes**: Corrections sections in `lc1`, `lc2`, `busl`, `ral`, `wl`, `mra`, `ur`, `mrach`, `tl1`,
+  `tl2`, `tl3`, `tla`. **`eof`'s own notes** (no tracer at work, so corrected on main this time): one Corrections
+  section with what the last pass carried for the tracer (Ambiguity 230 is AMB-071, run 72's bullets R62; Ambiguity
+  249's contact is none; Ambiguity 32's box; `eof_w16213` has a load; the register's numbers AMB-072, AMB-073, R65)
+  and the numbers of this batch. **Port line**: `ports.d/busl.txt`, the note of `cnt_gab`'s row port at
+  (6118,6836-6858): `in` is traced.
+- **Floor plan**: `floorplan.d/eof.txt`'s two new lines of run 81 lie inside the left-centre blocks, which other
+  pieces still need: nothing trimmed in `floorplan.txt`. One label of `floorplan.d/eof.txt` corrected (carried: the
+  line `10474,16238:10494,17766` is one net since run 79).
+
+**Trap 27's added paragraph, as it now stands in `notes/tracing-guide.md`:**
+
+> And **what has made such a `?M` firm, and what cannot** (`eof` runs 82-83, 2026-11-30; review rounds 97-99;
+> R41, R67). The rule above stands for a first tracing: the stretch is drawn `?M`. Thirty-one such stretches
+> were drawn firm afterwards, each re-read at its own place and agreed by an independent review: those of three
+> thin metals 13-15 px wide in the top-left logic (x 4099-4111 and x 3948-3962 in `tl3`, six each; W, x
+> 2690-2703, in `tla`, nineteen), over boxes of `tl1`'s and `tl3`'s builds. That is evidence about those
+> thirty-one, not a finding that such stretches are pass-overs elsewhere: every other `?M` of this kind stays
+> `?M` until it has had the same re-read with its own controls. What the re-read was, and where it stops:
+> (a) **The metal's body is not seen over a box; its two edge lines can be, row by row, in both metal shots.**
+> `tools/eof_edgepair.py XW XE Y0 Y1` (the lines' x from a plain stretch of the same metal) prints for every
+> row whether each line is found; `tools/eof_gamma.py` gives a brightened view. Controls, by the same command:
+> a plain stretch (both lines on every row); a box that no metal crosses (both on 0 of 61 rows); the pair moved
+> sideways (`--shifts`); a real break (neither line for 17 and 22 rows running across 20 px of bare ground
+> between two metals on the track x 9099, y 15839-15860). Where chip 1's metal shot does not single the lines
+> out (a moved pair does as well), the reading is chip 2's alone: say so.
+> (b) **A line found on a box's rows can be the box's own ring line.** Where the box under the metal is as wide
+> as the metal, or its ring lies at one line's x, the test finds the box's lines as "the metal's": a pair moved
+> by 2 px to the box's own x fits better, and copies of the build with no metal over them show the same lines.
+> Controls: the same test on the clean shot, where there is no metal (`--layers acid1b`), and small shifts
+> (`--shifts="-3,-2,2,3"`). This was so at seven of W's nineteen stretches, and for the west line at three of
+> the six tie boxes under x 3948-3962. **On the centre rows of such a box no line is certainly the metal's
+> own**, and the reviewer could not check one. What was used there instead, and it is weaker: the clean shot's
+> protected colour over the box's centre against copies of the same build with no metal (cream
+> 149-172/105-143/98-125 against dark 39-60/27-31/26-31 at `tl1_ua`'s tie box); the metal's own lines reaching
+> the box's outline at both ends; the metal's edge cutting the box's bright interior short in both metal shots
+> (6-7 px at the three tie boxes); at four boxes the east line of the metal's margin in chip 1's fringed
+> stripped shot (trap 4; re-run by the reviewer, not independently controlled). A break inside the box's own
+> outline bar (8-12 rows) is not excluded by any of these.
+> (c) **Neither the x of the two lines nor their spacing excludes a pad.** A pad's ring stands only 2-4 px
+> further out on each side, inside the test's window (run 82's first argument, refuted by round 97); and the
+> spacing (run 82's second: 19-23 px on its twelve stretches against 26-28 on the metals' end pads) is a weak
+> measure: W's own end pad has 25 px or more on only 15 and 12 of 41 rows, and 21-23 across its centre rows
+> (round 99). "No pad" rests on views (a pad of these metals is a square ring about 40 px across round a hole)
+> and on the stripped shots. The twelve stretches of run 82 are to be looked at again for this (R67).
+> (d) **"No contact" is a separate test**: no patch of a contact hole's size between the lines in the clean
+> shot (`tools/eof_greenw.py XW XE Y0 Y1`, with the hole of the metal's own end pad as the control), and trap
+> 26's look through the centre in all three stripped shots. A green strip at a box's outline that is solid in
+> the other two stripped shots is the box's edge (trap 26). **A tie box of the `tl1_ua` build reads green or
+> neutral at its centre in chip 2's stripped shot and in chip 1's fringed one with or without a metal over
+> it**: not a hole; the clean shot decides (red far over green there, and no block of green such as the end
+> pad's 12 x 9 px).
+
+**Not applied**, with the reason:
+
+- `notes/blocks/rdp2.md` and `notes/blocks/bd1.md` (`mra` run 5: "any note that follows a row's second east wire as
+  z"): neither has such a passage (searched for `z`, the stub and x 13050); `mrach.md` has it and is corrected.
+- `notes/blocks/tl5.md`, `trace/tl5.txt`, `ports.d/tl5.txt` (mattgodbolt's claim): nothing is proposed for them but
+  the method of runs 82-83 for `tl5`'s own thin metal W; written into the `tl1`-`tl6` row for its owner.
+- The bodies of `notes/blocks/mra.md` and `notes/blocks/eof.md` are not rewritten: corrections are appended as dated
+  sections, as for every block. `mra`'s Not done 5 (its Ports table against the new `ports.d/mra.txt`) is the next
+  tracer's and is in its row.
+- Renames (`cnt_gab` and gate 9's label; the alias families that runs 82-83 made firm) and `notes/operation.md`'s
+  header, counts and short answers: the refresh's, which follows.
+- Seen, not proposed by any handoff and not changed: `ports.d/cdp2.txt`'s line for the reset copy's metal west of the
+  pad (7335,6845) still has direction `?` (it is `in`: the driver lies west); for `cdp2` (continue).
+- No cost report in this step: the refresh's step 4 decides it.
+
+`out/` rebuilt: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins, 1,070
+floor-plan blocks (306 labels in place, 764 numbered; as before). Coverage: 74.0% traced; in some package region
+99.9%; neither 0.0%; untraced and in no Queue row 0.4% (as before). Ports: `tools/ports.py --prefix eof`, 147
+meetings, 142 without a partner; `--prefix mra` (its first ports file), 2 meetings, 57 without a partner; `--prefix
+busl`, 240 and 84. `tools/signals.py --docs`: no former names in the documents. Commits: 5ae39300 (register, guide,
+master list), fe5072b2 (blocks' notes, port note, floor-plan label), and this one (`out/`, the journal, the four
+handoff files removed).
