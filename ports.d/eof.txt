@@ -251,7 +251,7 @@ eof_w16560     P      9860,17767-17787         ?    piece w16560: the row of the
 # piece t10484 (run 70): the ports eof_w16996 M 10476-10492,16960 and 10476-10492,17024 are gone (the metal stub and the uncertain contact over the node's box are taken out: notes, Ambiguity 219)
 vss            M      10548-10598,16800        -    pieces u16864, u16996: the VSS rail, drawn from y 16800 south to run 55's stretch
 vcc            M      10722-10770,16810        -    pieces u16864, u16996: bc2's VCC rail over these units only (y 16810-17000)
-eof_w16432     M      10850,18420-18440        ?    piece r16432: the horizontal metal y 18420-18440 east of x 10806 that the east pad's metal runs into: a bus line in no trace file
+eof_w16432     M      10850,18420-18440        in   piece r16432: the horizontal metal y 18420-18440 east of x 10806 that the east pad's metal runs into; drawn on east by bd1 (piece out2) to the upper node of its latch on R0-half's match, the net's driver
 # piece t10484 (run 70): the port eof_w16213 M 10476-10492,16240 is followed: see below
 # piece u16303 (run 69): the port eof_w16213 P 10481,16249-16267 is gone (the row ends in the unit's buried contact box)
 # piece u15826 (run 69): the port eof_w15955 M 10435-10447,15925 is gone (north to an end pad (10440,15825), the gate of the inverter cdp4_w10808)
@@ -269,3 +269,7 @@ eof_w17734     P      10880-10914,18454-18484  out  piece o734 (run 71): the end
 vss            M      10548-10598,17780        -    piece u17690: the VSS rail, drawn on from y 17590 to y 17780; it runs on south
 vcc            M      10722-10770,17780        -    piece u17690: bc2's VCC rail, drawn on from y 17560 to y 17780; it runs on south
 lc2_w8450      M      10477-10491,17760        in   piece t10484: onto regs' M 10485,17994 y17760 (its port at the same place)
+# run 75: piece rcl3 (the row counter's line L3 = tl5_w2722)
+tl5_w2722      P      7550,14341-14360         in   piece rcl3: busl's row y 14350 (its port (7550,14339-14361)); the driver is tl5's strong inverter
+tl5_w2722      M      11640,12999-13014        out  piece rcl3: onto mra's metal M 11640,13005 x11780 (its name rc_l3): line L3 of the row counter
+tl5_w2722      M      10390-10404,14906        out  piece rcl3: onto bc2's pad metal at (10395,14912) (its name bc2_w14912): the data of bc2's latch unit a

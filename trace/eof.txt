@@ -5373,3 +5373,52 @@ M 12612,16964 y16867 12589,16844 y16832 w=13
 N P 12744,17720 ck_g6
 N P 12690,16952 ck_g6
 N M 12612,16920 ck_g6
+# ======================================================================
+# Run 75 (2026-11-30), piece `rcl3`: the row counter's line L3 (mra's rc_l3) from mra's drawn end (11640,13005)
+# to its source. It is line 1 (y 14350) of the bottom-centre logic's 13-line bus, built like bc2's lines 2 and 3
+# (r8_b6_q, r8_b7_q): metal where it is free, poly under each group of wide vertical metals, a pad with a contact
+# at each change (ring and bright centre in the metal shots, a hole in the clean shot; pad (8641,14350) is under
+# dirt in chip 1's metal shot and is read in the other three). West of its first pad the row runs on as busl's
+# poly row y 14350 = tl5_w2722 (the output of tl5's strong inverter, NOT tl4_w3113). One branch: a thin metal
+# x 10397 south from the T (10397,14569) onto bc2's pad (10395,14912), the data of bc2's latch unit a
+# (bc2_w14912; bc2's note "a metal going west" is this metal, which arrives from the north). No tap anywhere:
+# every metal that crosses one of the four poly rows crosses at its own width without a pad or a ring, and the
+# rows are solid poly under them in the stripped shots (notes, piece rcl3; Ambiguities 239-241).
+# --- row A: busl's row end (7550,14350) east to pad 1, under two wide metals (x 7580-7620, x 7668-7708) and bc1's
+#     metal x 7744-7758
+P 7545,14341:7830,14360
+P 7818,14333:7858,14369                # pad 1
+C 7837,14351 s=20x20
+M 7837,14353 x8293 w=14                # bus metal, pad 1 to pad 2
+P 8273,14334:8312,14368                # pad 2
+C 8293,14351 s=20x20
+# --- row B: under bc1's three rails (x 8335-8385, 8420-8472, 8505-8555)
+P 8300,14341:8635,14360
+P 8623,14333:8660,14367                # pad 3
+C 8641,14350 s=20x20
+M 8641,14353 x9422 w=14                # bus metal, pad 3 to pad 4
+P 9403,14334:9441,14367                # pad 4
+C 9422,14351 s=20x20
+# --- row C: under bc2's three wide metals (x 9462-9510, 9550-9598, 9638-9688)
+P 9430,14340:9715,14359
+P 9703,14333:9744,14367                # pad 5
+C 9724,14351 s=20x20
+# --- the metal east, south and east again to pad 6; the T at (10397,14569) and the branch south
+M 9724,14352 x10094 y14569 x10504 w=14
+M 10397,14569 y14906 w=14              # the branch onto bc2's pad metal (M 10385,14912 x10405 w=26, C 10395,14912)
+P 10486,14549:10523,14585              # pad 6
+C 10504,14567 s=20x20
+# --- row D: east under bc2's VSS and VCC rails (x 10548-10598, x 10722-10770; open between them) and the bus
+#     field's eighteen thin metals (x 10800 .. 11543, pitch 43.5) to pad 7
+P 10512,14557:11585,14576
+P 11572,14549:11611,14585              # pad 7
+C 11591,14567 s=20x20
+# --- the track x 11592 north (over field all the way: no bar across it in either metal shot) and east onto mra's
+#     metal (M 11640,13005 x11780 w=20, contact (11765,13005), poly east to the foot of L3)
+M 11592,14567 y13007 x11646 w=14
+N P 7700,14350 tl5_w2722
+N M 9000,14353 tl5_w2722
+N P 11000,14566 tl5_w2722
+N M 11592,13800 tl5_w2722
+@alias tl5_w2722 rc_l3
+@alias tl5_w2722 bc2_w14912
