@@ -5043,3 +5043,159 @@ larger context, which takes back part of what the shared review saves), and abou
 round from the brief. Not done: cutting the existing long rows and notes; a cheaper review for
 plain wiring (it would weaken the review rule: the user's decision); a static check for nets that
 can never change.
+
+## 2026-11-30 18:31 UTC  Handoff: `tl5` run 6
+
+One handoff file, applied by the coordinator (on Fable 5.2; coordination, no tracing): `tl5` run 6 (Matt Godbolt, on
+Fable 5.2; traced 2026-11-30 10:54 -0600, merged 44ca5f9 at 11:27 -0600, handoff f95cb823). **His claim is kept and
+he continues**: the claim, the branch and his files (`trace/tl5.txt`, `notes/blocks/tl5.md`, `ports.d/tl5.txt`,
+`floorplan.d/tl5.txt`) were not touched. No other handoff had arrived. The claim `eof` (waitingforvsync, nobody at
+work) and the working trees of `eof` and `mra` were left alone. Full extraction on main: 2,468 nets, 4,970
+transistors, 0 errors, 0 warnings; 1,058 of 1,497 equations firm; 108 nets joined only through uncertain items, 1,137
+uncertain items: all as after the last pass, as the handoff says (a re-read: one comment in `trace/tl5.txt`).
+`tools/unsure.py` does not list `tl5_w4937`. Spot checks of the overlay against both metal shots and the clean shot
+(`cache/scratch/refresh/hS-20261130-tl5r6-pad.png`, `-latcha.png`, `-tieb.png`): W lies where it is drawn (x
+5031-5045), its north pad (5038,2685) has its hole in the clean shot, the latch-top box of latch a is as wide as W
+and the upper tie box of latch b lies under it, with no ring and no widening in the views; they cannot show more
+(what the run rests on is row-by-row measurement, not a view).
+
+What it establishes (marks as in the tracer's notes; nothing simulated):
+
+- **Thin metal W of `tl5`'s gate column (`tl5_w4937`, x 5031-5045) is one metal from its pad (5038,2685) to its pad
+  (5038,5237), with no contact on the way**, as drawn since the first round. Re-read item R41 asked for its dark
+  stretches over the tie boxes to be drawn `?M`; they were read instead, at the 22 places where neither metal shot
+  shows the metal's body for 12 px or more, by the method of `eof` runs 82-83, and W stays plain metal. At sixteen
+  the clean shot lacks at least one of the metal's two edge lines, so that line in the metal shots is the metal's
+  own; the six over the three latch-top boxes (as wide as W) rest on chip 1's clean shot, the margin lines of chip
+  1's fringed shot and brightness in both metal shots. No pad in the views, no hole. Review round 6 (full): no
+  findings.
+- So `tl5_w4937` = NOT `tl4_w4068` and `rcs_bc3460` = NOR(`clk_tl`, `rcs_e3`, `rcs_e4`, `tl5_w4937`) stay firm
+  (both checked here in `tools/unsure.py --equations`): no equation changed and none became marked.
+
+Applied:
+
+- **Master list, the Queue row `tl1`-`tl6`: cut to the rule of today** (a row says what the package is, where it
+  stands and what is left; a handoff's status line replaces the status): **18,965 characters before, 716 after**
+  (its status cell 660). It names the five strips that are done and released, `tl5` with run 6's status line, and
+  what is left: for `tl5` R39, R42, R43, R46 and its notes' Not done; for `tl3` R67; for `tl1` one `?M` (AMB-069).
+  The Queue keeps its order; no row added. Where the removed text is recorded is the next section.
+- **Re-read list, R41**: `tl5`'s part done 2026-11-30, by reading, not by `?M` (what was read, on what each kind of
+  place rests, what was not read one by one, the two cautions); in the item's "Left" list, "the `?M` of `tl1`,
+  `tl4`, `tl5` and `tl5`'s W" is now `tl1`'s one `?M` (AMB-069): `trace/tl4.txt` and `trace/tl5.txt` have no `?M`
+  of their own (counted). Still open in R41, as the handoff lists: `tla`'s thin metal E, `tl2`'s thin metal, the
+  latch thin metals of `lc2` and `bc2`, `lc3`'s x 5626, `sel`'s x 14347, `bc2_e15343`'s x 9552, `cdp1`'s slice-0
+  data line. No Re-read item added: the run found no method of an earlier block to mislead.
+- **Guide, trap 27** (the handoff's "proposed addition ... if `eof` runs 82-83's handoffs have not already brought
+  it": they had brought the method, as the trap's last paragraph (a)-(d); what was new is added as (e), quoted
+  below). Nothing else of the trap is changed; the rule for a first tracing (`?M`) stands.
+- **Ambiguities**: none proposed, none entered. The register has no entry on `tl5`'s W (searched). Local to
+  `tl5`'s notes: its Ambiguities 17-19 of run 6.
+- **Other blocks' notes, other blocks' trace files, floor plan, ports**: nothing proposed, nothing changed
+  (`floorplan.d/tl5.txt` as it was; `tools/ports.py --prefix tl5`: 92 meetings, 2 ports without a partner, as the
+  handoff says; `tools/openports.py --prefix tl5`: one open end, `rst_a` at (4967,2940), drawn elsewhere by other
+  packages).
+
+**Trap 27's added paragraph (e), as it now stands in `notes/tracing-guide.md`:**
+
+> (e) **A fourth metal read the same way, and two cautions from its review** (`tl5` run 6, 2026-11-30; review
+> round 6, no findings; R41). `tl5`'s thin metal W (`tl5_w4937`, x 5031-5045; never drawn `?M`) was read across
+> the 22 places where neither metal shot shows its body for 12 px or more, and stays plain metal:
+> `tools/tl5_r6_w.py` is the loop over the stretches (the metal shots, `--layers acid1b`, `--shifts`). At
+> sixteen the clean shot lacks at least one of the two lines, so that line in the metal shots is the metal's
+> own; the six over the three latch-top boxes are the case of (b) (the box is as wide as the metal) and rest
+> on the clean shot's protected colour against three copies with no metal, the margin lines of chip 1's
+> fringed shot and the brightness of the box's centre in both metal shots. Again evidence about those 22, not
+> about other metals. The cautions: **an uncovered copy of the box is a control for each chip separately**: on
+> `tl4`'s copy of `tl1_ua`'s upper tie box with no metal over it, chip 2 has both lines on 0 of 36 rows at any
+> shift within 6 px, but chip 1's metal shot gives a pair of lines of its own (21 of 36 rows at +8 px), so
+> there chip 1 rests on the clean shot and the metal shots' reading is chip 2's alone; and **a blemish on one
+> chip can remove the metal's body** (38 px at (5038,3603), chip 2 only): the other chip's metal shot is the
+> second look before such a stretch is called dark.
+
+**The `tl1`-`tl6` row before it was cut, and where its text is.** The row had a summary of each strip, edited in
+place since 2026-11-18, and twelve paragraphs appended at the handoffs. The appended paragraphs are in the journal
+entries of the passes that wrote them, and their detail in the strips' notes: "Queue reordered" (2026-11-24 16:28
+UTC: the move to the front); the handoff entries of 2026-11-19 to 2026-11-21 (`tlb` run 1, `eof` runs 10-14, `busl`
+runs 7, 11, 13, 15, 16; `tl4` runs 11-12); 2026-11-29 20:31 (`bd1` run 5: R59), 20:50 (`tla` runs 2-14), 21:14
+(`tl1` runs 6-10, `tl2` run 6, `tl3` runs 13-22), 21:32 (`tl5` runs 3-5, `tl4` runs 13-19, `tl6` run 2);
+2026-11-30 12:25 (`eof` runs 75-80) and 16:50 (`eof` runs 81-83). Checked before cutting: every signal name,
+coordinate and commit of the old row was searched for in the journal and in `notes/blocks/tl1.md` to `tl6.md`,
+`tla.md`, `tlb.md`; what was found in neither in those words is quoted here from the old row:
+
+> **`tl1`** (2100-2817; and the MA force line, 2260-2720 x 6350-18735) **done 2026-11-29** (dp111 runs 1-4, Tom
+> Seddon runs 5-10, released; 39 transistors): the west column y 3732-6175 (three latches, the wide NOR of
+> `rcs_e4`, a NOR and an inverter copy), west tracks, north wiring, and `tl1_w5936` (the third latch's buffered
+> output) up the west margin and out north at (2380,2498) (its pads and poly west of x 2100 lie in `padring`'s
+> region and are `tl1`'s); left: the four polys north of y 2500 (`tlb`'s band, below); nothing else these photos
+> settle [...] The claim's region stayed "2280-2760 x 6350-8300" outside the strip (`tools/claim.py take` cannot
+> widen a held claim); runs 7-8 drew x 2260-2720, y 8250-18735, inside `larr`'s region.
+>
+> **`tl2`** (2817-3533) **done 2026-11-29** as far as the strip goes (Matt Godbolt run 1, Tom Seddon runs 2-6,
+> released; 13 transistors; no `?` item left in `trace/tl2.txt`) [...] Left: nothing these photos settle (run 6,
+> below); every wire that leaves the strip is met by another package's port but the VSS plane's edge on north.
+> [...] Not done by the run (group 3's items, still for whoever opens the files): `trace/tl2.txt` `P
+> 2938,4107:2990,4130` about 5 px north of its band; `ports.d/tl2.txt` `c4l3_co` direction `?` -> in, and no
+> partner lines for the four rows at x 3395-3400.
+>
+> **`tl3`** (3533-4250) **done** (Matt Godbolt runs 1-5 and 12, Tom Seddon runs 6-11 and 13-22, released
+> 2026-11-29; 74 transistors [...]): west column y 3212-5258 (latches A and B, NORs 1-4, a pair, an inverter;
+> AMB-030); east column complete as gates [...] latch C (a mirrored copy written out: R34) [...] the foot y
+> 5345-5660 (latch C's clear `rcs_x1`, data from latch B, enable `rst_ck`: B and C master and slave on `rst_ck`)
+> [...] Left (after run 22): only the two thin metals' twelve `?M` (AMB-032, AMB-033) and a dim spot on the east
+> rail at (4018,3305) that joins nothing (its Ambiguity 17); R40 done by `tla`. [...] Comments still naming
+> `tla`'s old rectangles (group 3's item) are not edited.
+>
+> **`tl4`** (4250-4967) **done** (Matt Godbolt runs 1-12, Tom Seddon runs 13-19, released 2026-11-29; 47
+> transistors: two latches, a set/reset pair, three NORs, three inverters, and all the strip's wiring and rails
+> [...]); no uncertain item left in `trace/tl4.txt` ([...] AMB-034's marks (2) and (3) are undrawn and were not
+> looked at again). Open ends, all outside the strip (`ports.d/tl4.txt`): [...] bus lines 1 (`sl_eq_r5_n`), 4 and
+> 5 west into `tl3`; `tl4_w4068`'s poly north of y 2500; `tl3_w3982` and `c4l_gab` west and south.
+>
+> **`tl5`** (4967-5683) done (dp111 runs 1-2; Matt Godbolt runs 3-5, 2026-11-29, **claim kept**; 42 transistors:
+> three latches, a NOR, six inverters, joins to `tl4` [...]); every load tie read at its own place and firm (runs
+> 3-5, below), so `trace/tl5.txt` has no uncertain item of its own (the cell `tl5_inv` keeps two for `bc3`'s and
+> `lc2`'s copies); left: thin metal W over the tie boxes (R41: fourteen stretches of 14 px and more listed by run
+> 5, to be drawn `?M`), R39, R42, R43, R46 for the strip, rail RC's supply (the band, below); from `tl4`: RC's
+> turned rail's top edge is y 5891, not 5882, and the row y 2930-2950 is under the wide metal foot from x 4732
+> east (geometry, comments).
+>
+> **`tl6`** (5683-6400) **done** (dp111 run 1; Tom Seddon run 2, a re-read, released 2026-11-29; wiring: eleven
+> joins between `tl5`, `tcw`, `tc1`, `tc2`, `fld`, `r9m`, `ras`; no uncertain item); left: only what leaves the
+> strip (south of y 6350 in `lc1`'s band: `ral_stb` x 5755, `tl4_w4068` x 5799, the ground leg x 5882-5934; the
+> pad (6413,2617): `tcw` (continue)); U8's poly east under the band y 2475-2500 is drawn (`tlb` run 1). Not in any
+> part: **the wide metal band y 2180-2500 north of the strips**: package `tlb` (queue)
+
+Of these, the thin metals' twelve `?M` of `tl3` and W's stretches of `tl5` are overtaken (`eof` runs 82-83; this
+run), and `tl6`'s three south ends are drawn to their drivers (`eof` runs 75-79). Not in the new row, and still
+tasks for whoever next opens those files (they are in the strips' notes too): the `tl2` items and the `tl3`
+comments quoted above; AMB-034's two undrawn marks (`tl4`); the four polys north of y 2500 (`tlb`'s row); the pad
+(6413,2617) (`tcw`'s row).
+
+**For `tl5`'s owner** (his files are not edited; nothing here changes a connection):
+
+- `notes/blocks/tl5.md`, "Run 6", says trap 27 "does not have yet" the method of `eof` runs 82-83: it has, since
+  16:50 UTC today ((a)-(d)), and (e) is this run's.
+- Carried from the old row: where `notes/blocks/tl5.md` calls the sources of latch a's enable and of `tl4_w4068`
+  open, they are `clk_lc` = NOT `ck_out` (firm) and `tl4_w4068` = NOT `lc2_w8822` (marked: five `?M`, AMB-072), by
+  `eof` runs 75-79; and from `tl4`: RC's turned rail's top edge is y 5891, not 5882, and the row y 2930-2950 is
+  under the wide metal foot from x 4732 east (geometry, comments).
+- Today's rules (the entry before this one) ask for one Status and one Not done per block, rewritten at each run:
+  `notes/blocks/tl5.md` has five dated Status paragraphs. For his next run, not done here.
+- His branch predates today's two later refreshes and the workflow commit: the catch-up `tools/rename.py` command
+  is in the Refresh entry that follows this one.
+
+**Not applied**, with the reason:
+
+- The handoff's status line is not appended to the row but replaces the status, shortened (the new rule); its full
+  text is in the handoff's commit (f95cb823) and in the summary above.
+- `notes/operation.md`: the run's own sentence (W read across the 22 places) came in with its merge; the header and
+  counts are the refresh's, which follows.
+- No cost report in this step (the refresh's step 4 decides it), and `notes/progress.tsv` is written once, at the
+  end of the pass, after the refresh.
+
+`out/` rebuilt: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins,
+1,070 floor-plan blocks (306 labels in place, 764 numbered; as before; the only change in `out/` is the line
+numbers of `trace/tl5.txt` after its new comment). Coverage, before and after the row was cut: 74.0% traced; in
+some package region 99.9%; neither 0.0%; untraced and in no Queue row 0.4%. `tools/signals.py --docs`: no former
+names in the documents. Commits: 426bfc32 (master list, guide) and this one (`out/`, the journal, the handoff file
+removed).
