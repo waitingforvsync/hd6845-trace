@@ -142,7 +142,7 @@ in brackets).
 | `hc#`, `rc#`, `hsw#`, `sl#`, `c4l#` | the bit as the rest of the chip sees it: the buffered **master** (node n1). The comparators compare this, not the slave |
 | `hc#_q`, `rc#_q`, `hsw#_q`, `sl#_q`, `c4l#_q` | slave latch (q): takes `_d` on the slave clock |
 | `*_q_n` | NOT `_q` (g1); also the selector's input for "toggle" (the bottom of the diffusion R ends in a buried contact on this poly: `mra` run 5) |
-| `*_q_buf` | NOT `_q_n` (node X): the slave restored by a second inverter (load 1 and a pull-down under the metal of `_q`), the selector's input for "keep" (`mra` run 5, 2026-11-30) |
+| `*_q_buf` | NOT `_q_n` (node X): the slave restored by a second inverter (load 1 and a pull-down under the metal of `_q`), the selector's input for "keep" (`mra` run 5, 2026-11-30). It is also the far side of the weak always-on device from `_q` (the wire called z until then: a tongue of line C's lower box and a neck join it to node X, found by the run's review), so the slave is fed back from its own restored copy; and it leaves the row east into the wiring channel on the poly that carried the name z |
 | `*_m` | master latch node (a): takes `_nx_g` on the master clock |
 | `*_mb` | node b, joined to `_m` through a pass transistor gated by `cnt_gab`; gate of the feedback device from `_d` to `_m` |
 | `*_m_n` | NOT `_m` (p3) |
@@ -153,7 +153,6 @@ in brackets).
 | `*_ci_n` | NOT carry-in of the bit (n2) |
 | `*_co` | carry out of the bit = carry-in AND `_q` (x); carry-in of the next row up |
 | `*_tab` | a diffusion tab pulled low by `_q_n` (spare finger); in rows r7-r10 and r15-r18 it is on the look-ahead line |
-| `*_z` | far side of the weak always-on device from `_q`; ends as a free stub as traced (re-read item R9) |
 | `*_md`, `*_mt` | metal straps between a row and its neighbour in the chain column (lower, upper); their joins are in `notes/blocks/mra.md` |
 | `hc_ci`, `rc_ci`, `hsw_ci` | carry-in of each counter's bit 0. Sources not traced |
 | `hc_lo4_set`, `rc_lo4_set` | look-ahead line: low while any of bits 0-3 is clear, i.e. high when `_q` of bits 0-3 are all 1 (group lines B and A) |
@@ -1320,3 +1319,8 @@ datapath s1...s7, s0 became b0...b6, b7.
 | hsw#_rb | hsw#_q_n | hsw3_rb -> hsw3_q_n (`mra` run 5, 2026-11-30: the lower part of the diffusion R ends in a buried contact on the poly of `_q_n`) |
 | sl#_rb | sl#_q_n | sl0_rb -> sl0_q_n (`mra` run 5, 2026-11-30: the lower part of the diffusion R ends in a buried contact on the poly of `_q_n`) |
 | c4l#_rb | c4l#_q_n | c4l3_rb -> c4l3_q_n (`mra` run 5, 2026-11-30: the lower part of the diffusion R ends in a buried contact on the poly of `_q_n`) |
+| hc#_z | hc#_q_buf | hc7_z -> hc7_q_buf (`mra` run 5, 2026-11-30: the far side of the hold device is one diffusion with node X; re-read item R9) |
+| rc#_z | rc#_q_buf | rc0_z -> rc0_q_buf (`mra` run 5, 2026-11-30: the far side of the hold device is one diffusion with node X; re-read item R9) |
+| hsw#_z | hsw#_q_buf | hsw3_z -> hsw3_q_buf (`mra` run 5, 2026-11-30: the far side of the hold device is one diffusion with node X; re-read item R9) |
+| sl#_z | sl#_q_buf | sl0_z -> sl0_q_buf (`mra` run 5, 2026-11-30: the far side of the hold device is one diffusion with node X; re-read item R9) |
+| c4l#_z | c4l#_q_buf | c4l3_z -> c4l3_q_buf (`mra` run 5, 2026-11-30: the far side of the hold device is one diffusion with node X; re-read item R9) |

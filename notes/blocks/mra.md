@@ -14,7 +14,8 @@ the suffix.
 | | | | a (also "u", "A") | `<bit>_m` | | n2 | `<bit>_ci_n` |
 | | | | b ("B", "gb") | `<bit>_mb` | | x | `<bit>_co` |
 | | | | p3 ("d2") | `<bit>_m_n` | | cin | `_co` of the row below, or `hc_ci` / `rc_ci` / `hsw_ci` |
-| | | | d | `<bit>_d` | | z, tab | `<bit>_z`, `_tab` |
+| | | | d | `<bit>_d` | | tab | `<bit>_tab` |
+| | | | z | old name of the far side of the hold device: it is `<bit>_q_buf` (run 5) | | | |
 | | | | X (run 5) | `<bit>_q_buf` | | rb | old name of the bottom of R: it is `<bit>_q_n` (run 5) |
 
 Lines: L1 of rows r4-r10 = `rc_ck_m`, the rail piece of those rows = `rc_ck_s`, L3 =
@@ -100,6 +101,7 @@ _m     <-> _nx_g    while ck_m                master
 _m_n    = NOT _m;  <bit> = NOT _m_n;  _d = NOT _m_n
 _q     <-> _d       while ck_s                slave
 _d     <-> _m       through the hold device gated by _mb;  _mb <-> _m while cnt_gab
+_q     <-> _q_buf   through the hold device 16/82, gate vss (review round 1, below)
 ```
 
 So `_nx` = `_q` XOR carry-in: a pass-transistor selector between the slave restored (`_q_buf`) and its inverse, which
@@ -136,12 +138,39 @@ X in the open. The key profiles were repeated on `sl0` and `c4l3` (B3's column a
 y 10173): the same lines at the same places within 3 px. Full extraction: 2,496 nets, 4,970 transistors, 0 errors,
 0 warnings; `sl#_q_buf` and `c4l#_q_buf` = NOT `_q_n` like the rest.
 
+**Found by the review (round 1): the far side of the hold device (old name `_z`) is node X.** Line C's lower box
+(D 12350-12408 x 10066-10132) has a tongue west under line B, D 12296-12355 x 10114-10130 (the clean shot is tan under
+line B, `px.py col 12330 10096 10140 3 metal,acid1b --comp mrarow`: 198-202/157-181/132-137 for y 10117-10123, and
+both metal shots are plain with red over green by 35-40 in the gaps A/B and B/C, `px.py row 10122 12284 12362 3 all
+--comp mrarow`), and from the tongue's west end a neck, D 12293-12305 x 10126-10156, runs south past the west side of
+load 1's tie box into X. So one more line of the cell:
+
+```
+_q     <-> _q_buf   through the hold device 16/82, gate vss (always on if a depletion device: AMB-002)
+```
+
+The slave is not a bare clocked node: its own restored copy is fed back to it, weakly, so it is static. And the strip
+that the fourth run followed east as net z (y 9932-9948, the buried contact (12960-12992, 9950-9980) and the poly out
+of the row at (13050, 9955-9977)) carries `_q_buf`: the slave's value leaves each row beside the master's. This
+answers re-read item R9 and ambiguity C2. The third run had seen the tongue ("more diffusion under line A", B2) and
+run 5 had taken the neck's tan under line A's margin for X's corner.
+
 **Ambiguities of run 5** (none is a `?` item):
 
 - E1 (12112-12142 x 10276-10306). B3's box read as a buried contact from three shots with the clean shot inverted
   there. If it were not one, the carry-in branch of `_nx` would be a dead end, as it was drawn. What would settle it
   beyond these photos: a stripped shot that reads in the open east of the rail.
-- E2 (12306-12332 x 10136-10168). Load 1's tie box: whether its floor joins X to the south (the output diffusion,
+- E7 (12293-12305 x 10131-10150). The neck that joins the tongue to X is seen plainly only at `ur`'s `sl0`, the one
+  copy with no line A: there both metal shots and chip 2's stripped shot show it plain, with no edge line across it
+  (`px.py col 3492 10670 10742 3 all`: 134-146 between the tongue's 168 and X's 167; a real edge at x 3473 dips to
+  52), and one outline runs from the tongue's west end down into X's north edge (`cache/scratch/mra/review-1/
+  sl0_neck.png`). At the other 27 copies line A's east edge line lies on it; the clean shot under line A's margin is
+  between tan and pink there (`px.py col 12302 10100 10176 3 metal,acid1b,acid --comp mrarow`: 177-193/130-146/105-114).
+  Drawn firm for all copies because the cell's poly and diffusion are one layout (the copies differ in metal only)
+  and because the tie box itself touches the tongue with one 8 px line, as it touches X with one 10-12 px band.
+  If the neck were absent, `_z` would be a loose end again and nothing else would change.
+- E2 (12306-12332 x 10136-10168; moot for the nets since the review: the tongue north of the box and X south of it are
+  one node). Load 1's tie box: whether its floor joins X to the south (the output diffusion,
   one dark band y 10155-10167 between: 12 px in chip 2, 9-10 px in chip 1) or to the west (under line A's margin,
   x 12296-12305) is not separated; drawn to the south. Both are node X, so only an isolated box would change
   anything, and then the load would have no tie at all.
@@ -372,7 +401,7 @@ boundary). Per-row ports are given for the master row r5; add the row's dy (Surv
 | `mra_u_rN` (old name; now `<bit>_m`) | D | 12610, 10024 (y 10012-10036); band y 10012-10026 on to x 12790 | ? | node above the `ck_b` gate; believed node A |
 | `mra_d2_rN` (old name; now `<bit>_m_n`) | D | 12770, 10150 | ? | drain of the `gb` transistor |
 | `mra_gb_rN` (old name; now `<bit>_mb`) | P | 12738, 10050 and 10194 (both ends of the poly) | in | gate under the rail; source not found (C3) |
-| `<bit>_z` | D | strip y 9957-9969 ends at x 12750 | ? | far side of the hold device (C2) |
+| `<bit>_q_buf` (old name `_z`) | P | 13050, 9955-9977 (the poly behind the buried contact (12960-12992, 9950-9980)) | out | NOT `_q_n`: the slave restored; far side of the hold device (run 5) |
 | `rc0` | P | 11700, 12459 | out | r10 only: the H2 stub is extended left to a contact at (11590,12460) on a vertical metal x 11580-11600 that runs up to about (11600,10500) and on, outside this block |
 | `rc_ci` | P | 11700, 12911 | in | leaves the region to the left |
 | `hc_ci` | P | 12215, 17016 | in | continues right |
@@ -792,6 +821,42 @@ From `c_top.png` (3.2x), `q4.png`, `t3.png`, `t4.png` and metal runs; master row
 - A poly line y 10224-10248 ends rounded at x 12862 (the continuation of `p3`?); poly under
   the wide rail y 10222-10250 (x 12928-12990); contacts (12858,10292), (12840,10340).
 
+## Review
+
+The package had no review before run 5 (runs 1-4 were traced on 2026-11-15, before the workflow asked for one); the
+rounds below cover run 5's piece only, the items of `mra_col2` drawn or changed in it.
+
+**Round 1, full review of piece `nx`** (2026-11-30 14:54 +0100; a fresh reviewer agent on Fable 5.2; trace at commit
+07d27575; images in `cache/scratch/mra/review-1/`). Told to suspect: B3's box read with the clean shot inverted; the
+tie box of load 1 and whether the arm enters it; the diffusion's continuity through three gaps between metals and
+under the g1 metal's elbow; a contact of M1, line A or line B on the node; a second channel along the g1 poly's
+diagonal; a copy that differs. It checked, at 4x and more in two to four shots, by profiles on row r5, on two other
+rows (rc6, hc0), on the median and at `ur`'s `sl0`, with point samples at 15 places on all 28 copies and a mosaic of
+six copies of B3's box: the top band (plain between two edge lines in the rail gap; tan under the elbow with pink
+field below y 10170), the node's continuity from M1 to line B (at `sl0`, rows y 10160 and 10168 plain with no line
+across), load 1 (strip edges across the block at y 10167 and 10197, gate x 12356-12402; the box is not a metal
+contact), the g1 poly (one channel, field south of it from x 12265, no stub), B3's buried contact (accepted: interior
+in R's colour class 166/130/76 and not poly's 156/115/53, the 10 px line in line with the tab's north edge and R's
+south edge under the rail, field at y 10308-10318, the reference contact's bar / line / bar picture), no contact of
+M1, line A, line B or the g1 metal on the node.
+
+- Finding 1, **changes a connection**: an undrawn diffusion joins the far side of the hold device (old name `_z`) to
+  `_q_buf`: a tongue of line C's lower box, about 12296-12352 x 10113-10131, west under line B, and a neck, about
+  12292-12307 x 10131-10150, from the tongue down the west side of the tie box into X, seen at `sl0`. **Confirmed**
+  (my own profiles: `px.py row 10122 12284 12362 3 all --comp mrarow`, `px.py col 12330 10096 10140 3`, `px.py col 3492
+  10670 10742 3 all` against the edge at x 3473, `px.py col 12299` and `12302 10100 10176 3` on the median; the
+  reviewer's `sl0_neck.png`). Fixed: `D 12296,10114:12355,10130`, `D 12293,10126:12305,10156`, both `_z` labels of
+  the cell moved onto `_q_buf`. `tools/t.sh mra sameconn.py 07d27575`: CONNECTIONS DIFFER (57 differences: the 19
+  `_z` names gone, each hold device now `_q <-> _q_buf`), as intended; with `ur`, 28 nets fewer (2,468).
+- Geometry only: at `sl0` a sliver of field (y 10184-10190 at x 12290) lies between X and the g1 poly's diagonal, so
+  the comment "bounded south by the g1 poly" was not exact; the comment is corrected, the drawn step stands. The g1
+  pull-down runs to about x 12262 (E4, as written).
+- Not checked by the reviewer: the neck at the 27 copies under line A (it cannot be read there: E7); whether the
+  arm's poly physically enters the tie box; line A's metal, dark for 45 px at y 10102-10148 (existing geometry: R8's
+  line; noted for that item); `cellcheck.py` (run by the tracer: section "Run 5").
+
+Round 1: one finding, fixed.
+
 ## Not done
 
 **After run 5 (2026-11-30), in the order that would pay most** (the older list below is kept for its coordinates;
@@ -810,7 +875,8 @@ its items 1-3 and 5 are done):
    leg (x 12797-12812 to y 10355, "purpose unknown") do; AMB-002 decides whether the master is static.
 3. The carry-in of each counter's bit 0 (`rc_ci`, `hc_ci`, `hsw_ci` with A1; in `ur` the chain poly of `sl0` and
    `c4l0`): with run 5 it is the count enable, so its source says when a step pulse counts and when it only reloads.
-4. Net `z` (C2, R9), the line x 12285 (`cnt_la_*`, R8), R63, R64, the undrawn rails at the array's head, the wiring
+4. (Net `z`, C2 and R9: answered by run 5's review, it is `_q_buf`.) Where `_q_buf` goes east of x 13050 in the wiring
+   channel (`mrach`): what uses the slaves' values. The line x 12285 (`cnt_la_*`, R8), R63, R64, the undrawn rails at the array's head, the wiring
    channel and the routing channels: as below and in the Corrections sections.
 5. `ports.d/mra.txt` was first written in run 5 from the drawn ends; the Ports table above is the third run's and
    partly superseded by the fourth run (`_q`, `_m_n`, `_m`, `_mb` are internal): bring the table into line with the file.

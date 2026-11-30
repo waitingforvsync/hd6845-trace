@@ -316,8 +316,20 @@ P 12165,10105:12202,10140                 # poly pad
 C 12183,10122
 P 12183,10127 x12271 y10096 w=16          # link: right at y 10119-10135, up at x 12263-12279 into the block's lower left corner
                                           # (third run: the poly along y 10097 ends at x 12344, 12 px of field before the box: no buried contact)
-D 12350,10066:12408,10132                 # lower box of line C: net z (not VSS: only the hold device's strip reaches it)
-N D 12392,10120 {}_z
+D 12350,10066:12408,10132                 # lower box of line C: the far side of the hold device (old name {}_z). Since run 5's
+                                          # review (round 1) it is on {}_q_buf: the two D below join it to node X
+N D 12392,10120 {}_q_buf
+D 12296,10114:12355,10130                 # tongue of the box west under line B: clean shot tan under line B (px.py col 12330:
+                                          # 198-202/157-181/132-137 for y 10117-10123; field under the same metal is pink), plain
+                                          # with red over green by 35-40 in both metal shots in the gaps A/B and B/C (px.py row
+                                          # 10122 12284 12362 3), no edge line between the metals' own; found by review round 1
+D 12293,10126:12305,10156                 # neck from the tongue's west end south, west of load 1's tie box, into X. Under line A's
+                                          # east edge line in every row but `ur`'s sl0, where no line A covers it: there both metal
+                                          # shots and chip 2's stripped shot show it plain, with no edge line across it (px.py col
+                                          # 3492 10670 10742 3: 134-146 between the tongue's 168 and X's 167, where a real edge at
+                                          # x 3473 dips to 52), and one outline runs down the tongue's west end into X's north edge
+                                          # (cache/scratch/mra/review-1/sl0_neck.png). Here the clean shot under line A's margin is
+                                          # between tan and pink on it (px.py col 12302 10100 10176 3: 177-193/130-146/105-114)
 C 12376,10098
 M 12376,9964 y10116 w=28                  # "line C": lower box to upper box
 D 12355,9963:12402,10008                  # upper box of line C (a narrow diffusion strip leaves it to the right: mra_col3)
@@ -376,7 +388,8 @@ D 12079,10153:12222,10166                 # band along the top from R to the dif
 # px.py col 12262), under line A (tan, no ring, no specks: no contact of cnt_la_a) and, beyond line A's single edge
 # line x 12293-12301, as load 1's output diffusion (px.py row 10173 12284 12332 2: plain in both metal shots to line B).
 # In `ur`'s row sl0 no line A covers the cell: there the region is one plain area in both metal shots from M1's edge
-# to line B, no line across it (px.py row 10739 3477 3525 3 at that row = y 10173 here), bounded south by the g1 poly.
+# to line B, no line across it (px.py row 10739 3477 3525 3 at that row = y 10173 here); a sliver of field (y 10184-10190
+# at x 12290, review round 1) lies between it and the g1 poly's diagonal there.
 # Under line A's diagonal NE of the g1 poly the clean shot is pinkish here (12286-12307, 10196-10208): the south edge
 # is drawn stepped there, 8-19 px clear of the drawn poly (the edge between y 10181 and the poly is not resolved; same nets).
 D [ 12245,10153 12304,10153 12304,10168 12347,10168 12347,10194 12298,10194 12298,10181 12245,10181 ]
@@ -745,7 +758,7 @@ D 12752,9932:12990,9948
 D 12962,9932:12990,9978
 B 12960,9950:12992,9980
 P 12962,9955:13050,9977
-N D 12900,9940 {}_z
+N D 12900,9940 {}_q_buf                  # (old name {}_z: the strip and its poly east carry the slave restored)
 @end
 
 @inst mra_col4 0,-2646 tag=hsw3
