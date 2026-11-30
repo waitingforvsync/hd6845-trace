@@ -5739,3 +5739,17 @@ P 7352,18916:7548,18956                # the bottom row from clk's column (its s
 P 7508,18756:7548,18956                # clk's wide column from the pad (7513,18773)
 C 7513,18773 s=22x22
 N P 7450,18925 clk
+# ====================================================================
+# Run 81, piece gab: cnt_gab is the output of gate 9 of the left-centre gate column (lc2_w8127 = NOT lc1_w7990,
+# lc1_w7990 = NOT rst_c: the reset, buffered). Wiring only. From lc2's pad (5127,8080) and its metal to y 8067 the
+# metal lc1 called V5 runs north on x 5126, east along y 7911, north on x 5256, east along y 7565 and north on
+# x 5341 (over rst_c's poly link y 7520, rst's row y 7388 and six diagonal polys of the left-centre bundle: no pad,
+# no contact) to a corner (5341,6849), then east as a thin metal along y 6849 over three diagonal polys to an end
+# pad (5668,6847), whose poly row runs east under eight metals (no pad, no tap) onto busl's stub at the end pad
+# (6146,6847). Views r81_m1, r81_v1-v3, r81_r1, r81_r2; survey.md, "Run 81".
+M 5126,8072 y7911 x5256 y7565 x5341 y6849 x5674 w=14
+P 5654,6830:5690,6862                  # the end pad
+C 5668,6847 s=22x22
+P 5680,6847 x6125 w=20                 # the poly row east onto busl's stub (P 6148,6847 x6118)
+N M 5500,6849 cnt_gab
+@alias cnt_gab lc2_w8127               # one net by this wire: gate 9's output is the line cnt_gab

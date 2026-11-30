@@ -2110,6 +2110,33 @@ of the `ral_stb` NOR.
   (y 15651-15674 and y 15860-15883), in the undrawn group that makes `bc1_ld_in1`. Details under Not done.
 - Full extraction: 2,525 nets (2,524 before: `clk_w_n`), 4,942 transistors (4,938), 0 errors, 0 warnings.
 
+Run 81 (richtw1's session, Claude Fable 5.2; 2026-11-30 13:19 +0100). One piece, wiring only: no transistor, no
+uncertain item. The user's priority of 2026-11-30, item 1: **what drives `cnt_gab`** (AMB-017), the force line of
+the five RA latch cells and the gate line of the `m`/`mb` pass transistors of the nineteen bits of `hc`, `rc` and
+`hsw`, so that the path from the scan line counter to R9's comparator is complete with its strobes.
+
+- **`cnt_gab` is the reset, buffered: the output of gate 9 of the left-centre gate column** (traced; piece `gab`).
+  West of `busl`'s end pad (6146,6847) the poly row runs under eight metals, with no pad and no tap, to an end pad
+  with a contact (5668,6847); from it a thin metal runs west along y 6849 over three diagonal polys to a plain
+  corner (5341,6849), and from that corner the metal `lc1`'s notes call V5 ("down from the north": it does not come
+  from the north) runs south on x 5341 (over six diagonal polys, `rst`'s row y 7388 and `rst_c`'s poly link
+  y 7520, no pad and no contact), west along y 7565, south on x 5256, west along y 7911 and south on x 5126 onto
+  `lc2`'s pad (5127,8080), the output of gate 9. The extraction now prints **`cnt_gab` = NOT `lc1_w7990`** (the
+  name `lc2_w8127` is an alias), with `lc1_w7990` = NOT `rst_c`, `rst_c` = NOT `rst_n`, `rst_n` = NOT `rst`,
+  `rst` = NOR(`lpstb_b`, `res_b`): every one FIRM (`tools/unsure.py --equations`), and `cnt_gab` is not among
+  the nets joined only through uncertain items. So **`cnt_gab` is high while the RES and LPSTB pins are both low
+  and low otherwise**: `rst_c` through two more inverters, the second a strong one (pull-down 131/21, load 68/40).
+- **What it says about the user's question** (believed from the equations, nothing simulated): outside reset
+  `cnt_gab` is low, so `ra#_drv_in` = `ral_a_s#` and `ra#_cmp` = NOT `ral_a_s#`: R9's comparator sees what the
+  RA latches took from `rax_o#` when `ral_stb` was last high (run 78: `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`)),
+  and nothing else gates that path. In reset `cnt_gab` forces all five `ra#_drv_in` high (the RA pins low, all
+  five `ra#_cmp` low) and turns on the pass transistor between `m` and `mb` in every bit of `hc`, `rc` and `hsw`.
+  So the line x 12902 is not a per-character transfer line, as `wl` and `mra` took it to be: **between `m` and
+  `mb` nothing passes outside reset**, and what the cell does with `mb` (the gate of the feedback device from `d`
+  to `m`) outside reset is the question for `mra` (continue). AMB-017 is answered.
+- Full extraction: 2,524 nets (2,525 before: `cnt_gab` and `lc2_w8127` are one), 4,942 transistors, 0 errors,
+  0 warnings.
+
 ## Inventory
 
 | Piece | Where | What |
@@ -7676,6 +7703,50 @@ open during the CLK-low half of that window: the same half clock in which `lc_st
 takes NOT `lc1_w7733` while CLK is low). Whether the selector's outputs `rax_o#` already show the stepped count in
 that half clock is the counter's and the selector's timing, not read here.
 
+### Run 81: `cnt_gab` is the output of gate 9 of the left-centre gate column, the reset buffered (piece `gab`)
+
+Region x 5300-6160, y 6800-6895; x 5320-5362, y 6830-7590; x 5240-5362, y 7550-7590; x 5240-5280, y 7550-7930;
+x 5105-5280, y 7890-7930; x 5105-5147, y 7890-8067 (`lc1`'s ground: the band above its strip and the strip's
+metal V5; free). Wiring only. Images `cache/scratch/eof/r81_*.png`; every measurement with its command in
+`cache/scratch/eof/survey.md` ("Run 81"). Commands below run as `tools/t.sh eof ...` unless they begin `.venv` or
+`python3`.
+
+**Piece `gab`: from `lc2`'s pad (5127,8080) to `busl`'s end pad (6146,6847)** (one metal with four corners, one
+end pad with a contact, one poly row).
+
+| Part | Where | How it was read |
+|---|---|---|
+| the south end | `lc2`'s pad (5127,8080) with its contact and `M 5127,8067 y8094 w=18` (`trace/lc2.txt`, gate 9) | this piece's metal overlaps that one by 5 px (y 8067-8072). The metal is at the ring's edge from the north: bright to y 8059, ring y 8062-8076, centre y 8079-8088, ring y 8091-8103 (the same thickness on the side where nothing arrives: `px.py col 5125 8040 8112 3 all`); the clean shot's pink strip is unbroken down to the pad (`r81_v3.png`, 3x) |
+| metal north | x 5119-5133 (bright x 5118-5132 at y 7990 and 8060: `px.py row`), y 7911-8072 | `tl5_tracks.py v 5125 7850 8110`: metal y 7907-8059, no stretch without. Over field (pink strip in the clean shot) |
+| corner, metal east | (5126,7911); y 7904-7918 (bright y 7906-7918 at x 5190), x 5126-5256 | `tl5_tracks.py h 7911 5060 5320`: metal x 5119-5263 only: nothing west of the corner (5087-5118) or east of the next (5264-5319). `rst_c`'s pad (5126,7866) lies north of the corner with 35 px without metal between (y 7872-7906) |
+| corner, metal north | (5256,7911); x 5249-5263 (bright x 5250-5262 at y 7700 and 7850), y 7565-7911 | `tl5_tracks.py v 5256 7500 7980`: metal y 7559-7918, no stretch without; nothing south of the corner (7919-7979). `rst_c`'s metal x 5202-5222 runs beside it, 25 px of ground between (`r81_o4.png`) |
+| corner, metal east | (5256,7565); y 7558-7572 (bright y 7560-7570 at x 5300), x 5256-5341 | `tl5_tracks.py h 7565 5200 5400`: metal x 5250-5349 only; north of the corner 31 px without metal (y 7527-7558), then `rst_c`'s metal y 7520 |
+| corner, metal north | (5341,7565); x 5334-5348 (bright x 5336-5346 in chip 2, 5338-5348 in chip 1 at y 6870 and 6900), y 6849-7565 | `tl5_tracks.py v 5341 6830 7600 --half 2`: no metal north of y 6842 or south of y 7571; between them no stretch without metal in both chips longer than 14 px: twelve of 9-14 px at y 6883-7254 (the two edges of each of six diagonal polys of the left-centre bundle), two at y 7372-7380 and 7395-7404 (`rst`'s row y 7388), two at y 7501-7512 and 7525-7533 (`rst_c`'s poly link y 7520). Chip 2 alone is dim at y 7033-7068 (a diagonal's two slanted edge bars close together: `textmap.py 5324 7024 5360 7074 2`; chip 1 is bright there). The clean shot's centre line has no stretch under 24 between y 6843 and y 7570 (no hole); `r81_v1.png`, `r81_v2.png` (3x): the metal keeps its width at every crossing, no pad. Over `rst_c`'s link: `textmap.py 5322 7495 5362 7545 2`, bars at the poly's two edges, the clean shot cream with no greener patch |
+| corner, thin metal east | (5341,6849); y 6842-6856 (bright y 6844-6854 at eight places, edge lines y 6838 and 6859: `px.py col`), x 5341-5668 | `tl5_tracks.py h 6849 5300 5700`: no metal west of x 5338; six stretches of 11-18 px without metal in both chips (x 5391-5401, 5420-5437, 5456-5474, 5491-5502, 5523-5535, 5555-5567: the two edges of each of three diagonal polys, which `busl` and this package draw: `tl5_w2722`, `bd1_n2`, `wl_h1`), then the pad's ring (5650-5662). `r81_m1.png` (4x, four shots): the clean shot's pink strip is unbroken from the pad to x 5400, the diagonals cream beneath it, no hole |
+| **end pad with a contact** | (5668,6847); pad x 5654-5690, y 6830-6862 | ring and a bright centre of 12 px in both metal shots (x 5662-5672, y 6842-6852), a green hole in the clean shot (x 5660-5674, y 6838-6856: red minus green 0 or less), a pale patch in chip 2's stripped shot (x 5664-5676): `px.py row 6847 5636 5700 2 all`, `px.py col 5668 6818 6878 2 all`; `r81_r1.png` (4.6x, four shots). The metal arrives from the west only; west of the pad the clean shot under the metal is pink (no poly goes on west); the ring is closed north and south with plain ground outside |
+| poly row east | y 6837-6857 (cream y 6840-6852 between edge lines y 6832-6837 and 6855-6859 at x 5880), x 5680-6125 | onto `busl`'s stub `P 6148,6847 x6118 w=22` at its end pad (6146,6847). `px.py row 6847 5690 6130 4 all`: orange in both metal shots in every open gap (chip 2 141-167/100-130/45-61, chip 1 142-181/65-94/34-51), cream under every metal in the clean shot (205-222/160-178/105-122); the open stretch x 6030-6090 is plain poly in all four shots (`r81_r2.png`). `python3 tools/eof_tee.py h 6836 6858 5690 6120`: nothing leaves either flank. Field on both sides in the open stretch (`px.py col 6060 6800 6892 4 all`: chip 2's stripped shot red minus green 1-8), `opendiff.py 5640 6800 6160 6895`: none: no transistor |
+| **eight metals cross the row, none with a tap** | x 5713 (undrawn: `rst_c`'s branch north, `lc1`'s port (5713,6900)), x 5756 (`ral_stb`), x 5800 (`tl4_w4068`), x 5843 (`rc_stepreq_n`, `bw`'s metal), x 5887-5930 (42 px wide, undrawn), x 5974 (`lc2_w8646`), x 6018 (`ck_out`), x 6104 (`rst_ck`): `.venv/bin/python tools/busl_mdrawn.py h 6870 5680 6140` | each metal keeps its width over the row and shows no ring (`r81_r1.png`, `r81_r2.png`); the clean shot's holes along the row (`tl5_tracks.py h 6847 5676 6160`, and at y 6843 and 6851) all lie in the open gaps between the metals (the dark rings of trap 2 and open poly), none under a metal |
+
+**The equations** (full extraction; all FIRM by `tools/unsure.py --equations`):
+
+    cnt_gab   = NOT lc1_w7990          (gate 9; lc2_w8127 is now an alias of cnt_gab)
+    lc1_w7990 = NOT rst_c              (gate 8)
+    rst_c     = NOT rst_n              (gate 7)
+    rst_n     = NOT rst
+    rst       = NOR(lpstb_b, res_b)
+    ral_n1_s# = NOR(cnt_gab, ral_a_s#)     (# = 0-4; ra#_drv_in = NOT ral_n1_s#, ra#_cmp = NOT ra#_drv_in)
+    the pass transistor hc#_m <-> hc#_mb, rc#_m <-> rc#_mb, hsw#_m <-> hsw#_mb: gate cnt_gab (19 bits)
+
+So `cnt_gab` = `rst` four inverters later: high while the RES and LPSTB pins are both low. **Believed, from the
+equations (nothing is simulated)**: outside reset the RA latches' force is off and the path from the scan line
+counter to R9's comparator is `sl#` -> the selector (`ras_o#`) -> `rax_o#` = NOT `ras_o#` -> node a of the RA latch
+while `ral_stb` is high -> `ra#_drv_in` = `ral_a_s#` -> `ra#_cmp` = NOT `ra#_drv_in`, with the one strobe `ral_stb` =
+NOR(`lc1_w7733`, `lc3_m5756`) (runs 78 and 80); in reset all five `ra#_cmp` are low whatever the latches hold. In
+the counters of the mid-right array the `m`/`mb` pass transistor conducts only in reset; `tools/unsure.py` does
+not list `cnt_gab` among the nets joined only through uncertain items, so the statement "the line x 12902 is the
+reset" rests on firm geometry of `lc1`, `lc2`, this piece, `busl`, `cdp2`, `wl`, `mra` and `ral` (the last five
+not re-read here).
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -7890,6 +7961,13 @@ Run 80: four ports for pieces `s5756` and `drv2`:
 | `lc3_m5756` | M | (7000, 18035-18047) | out | the metal on east of the pad (6950,18038): to the end pad (7383,18037) and on to gates under `bc1`'s rail RL3 (seen, not drawn: Not done) |
 | `clk` | M | (7513, 18773) | in | the pad of `trunks`' metal `M 8613,18772 x7487` (its `C 7500,18772`) |
 | `vcc`, `vss` | M | (6930, 18580-18732), (6930, 18777-18822), (7560, 18580-18732) | - | the two supply bands, drawn only over the row; they run on west and (the upper one) east |
+
+Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same place:
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `cnt_gab` | M | (5119-5133, 8067) | in | from `lc2`'s metal `M 5127,8067 y8094` and its pad (5127,8080): gate 9's output (`lc2`'s port `lc2_w8127`, `out`, at the same place) |
+| `cnt_gab` | P | (6118-6125, 6837-6857) | out | onto `busl`'s stub `P 6148,6847 x6118` at its end pad (6146,6847) (`busl`'s port `cnt_gab`, `in`, at the same place) |
 
 ## Ambiguities
 
@@ -10429,6 +10507,22 @@ Run 80: four ports for pieces `s5756` and `drv2`:
    statement "`ral_stb`'s second input is CLK" rests on those four stretches as well as on this run's pieces, `lc3`'s
    metal and row 10, `busl`'s track x 6819 / 6754 and `bl0`'s poly link (none re-read here). What speaks for the
    whole: the net had no driver before and the thin metal has no other end.
+
+264. **Nineteen places where the wire crosses another net's poly are read as no contact** (run 81, piece `gab`;
+   nothing drawn `?`). The metal crosses six diagonal polys, `rst`'s row and `rst_c`'s poly link on its long leg
+   and three diagonal polys on its thin stretch, and eight metals cross its poly row. At each the metal shots have
+   only the bars of the edges beneath (9-18 px without metal in both chips, where a break is 25 px or more), the
+   metal keeps its width, and the clean shot has no hole under a metal. A contact at `rst_c`'s link (5341,7520)
+   would not change what the net carries (`rst_c` is the same signal two inverters earlier); one at `rst`'s row
+   would. What would settle it further: nothing the photos can add; the review's look at each crossing.
+265. **The name** (run 81). `cnt_gab` (formerly `mra_gab`, `ral_frc`) was named for where it is; it is a reset copy
+   in `rst`'s sense, like `rst_a`, `rst_b`, `rst_c` and `rst_ma`. Not renamed here (the refresh's work): proposed
+   `rst_cnt`, or `rst_d` after its three sisters. `lc2_w8127` is an alias of it in `trace/eof.txt`.
+266. **What `mb` does outside reset** (run 81; `mra`'s question, not this package's). With `cnt_gab` low the pass
+   transistor between `m` and `mb` is off in every bit of `hc`, `rc` and `hsw`, so `mb`, the gate of the feedback
+   device from `d` to `m`, is not driven from `m`. Whether anything else is on `mb` is not read here; the glossary
+   has nothing else on it. `c4l_gab`, the same line of the left array's counters (`sl`, `c4l`), has no driver
+   drawn; whether it is this net too is not known.
 
 ## Review
 
@@ -14903,6 +14997,22 @@ band not followed): Ambiguity 260 stands.
 Round 95: no findings that change a connection.
 
 ## Not done
+
+- **Next (after run 81)**: item 1 of the user's list of 2026-11-30 as it now stands (how R9's comparator sees the
+  scan line count: `cnt_gab`) is done: `cnt_gab` is the reset, buffered by gate 9 of the left-centre gate column
+  (piece `gab`), so nothing but `ral_stb` gates the path from `rax_o#` to `ra#_cmp` outside reset. Open, in the
+  user's order (each a follow task or a re-read: claim a strip): (a) **the counter cell's next-value network on
+  node `m`** (`mra` (continue), its own prefix): what the master holds between steps, when L3 loads 0, and now
+  also what `mb` does outside reset (Ambiguity 266: the `m`/`mb` pass transistor conducts only in reset);
+  (b) the edge at which `h_eq_r0_q` changes (`bd1`): `notes/operation.md` states it (the latch takes `h_eq_r0`
+  through a pass transistor while `ck_out` is high and holds it while `ck_out` is low; `bd1` run 5), so it is
+  open only as a re-read of that pass transistor's gate join; (c) **`wl_h1`'s source**; (d) the marked joins of
+  the step logic, each re-read at its own place (the list after run 77 below); (e) **`c4l_gab`'s driver** (the
+  same line of the left array's counters `sl` and `c4l`, and the clear of `tl5`'s latch c): is it `cnt_gab` /
+  a reset copy too? (`ur` (continue) names it); (f) `lc3_m5756`'s east branch and the other items of the list
+  after run 80 below; (g) undrawn inside this run's strips, on other nets: the metal x 5713 north of y 6900
+  (`rst_c`'s branch, `lc1`'s port), the wide metal x 5887-5930, the row y 6716 west of `busl`'s pad (6189,6716)
+  (`cdp2_w6845`).
 
 - **Next (after run 80)**: item 1 of the user's list of 2026-11-30 (`lc3_m5756`'s driver) is done: the net is the
   CLK pin through the two inverters of the cell row by the CUDISP pad (pieces `s5756`, `drv1`, `drv2`). Open, in
