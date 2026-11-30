@@ -86,7 +86,7 @@ No transistor. What the wiring joins (every join below is drawn without a `?` it
 | `tl5`'s port | Path (all read at 4x in the chip-2 metal shot and the clean shot unless noted) | Result |
 |---|---|---|
 | `tcw_m6320`, metal y 3659 (latch c's data) | the metal runs on 115 px to a pad (5800,3658); the pad's poly east along y 3650-3668 under U3-U11 and `tcw`'s track x 6233 onto `tcw`'s drawn poly (from x 6205) and its pad (6315,3655) | **the wire `tl5` called w4395 = `tcw_m6320`** |
-| `tl5_w3505`, row y 3722 (latch a's enable) | ends on a pad (5712,3722), the north end of U0; U0 south to its pad (5712,6192); poly east along y 6195 to a pad (5972,6193); metal south across y 6350 | leaves south at (5972,6350) |
+| `clk_lc`, row y 3722 (latch a's enable) | ends on a pad (5712,3722), the north end of U0; U0 south to its pad (5712,6192); poly east along y 6195 to a pad (5972,6193); metal south across y 6350 | leaves south at (5972,6350) |
 | `c4l_gab`, row y 3872 (latch c's clear) | east under U0 (no pad) and U3-U11 into `tcw`'s pad (6232,3870) | **`c4l_gab`** |
 | `tl4_w5068`, row y 4437 | pad (5928,4437), U5's north piece north to its pad (5928,2680); poly north across y 2500 | leaves north at (5928,2500) |
 | `tc1_o3527`, pad (5666,4480) | poly east to a pad (6010,4480), the west end of the bus metal y 4482, which crosses the field to `tc2`'s port | **the wire `tl5` called w5544 = `tc1_o3527`** |
@@ -446,7 +446,7 @@ The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (al
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
 | `tcw_m6320` | metal | (5683, 3652-3666) | ? | = `tcw_m6320`; latch c's data |
-| `tl5_w3505` | poly | (5683, 3712-3732) | ? | latch a's enable, to U0 |
+| `clk_lc` | poly | (5683, 3712-3732) | ? | latch a's enable, to U0 |
 | `c4l_gab` | poly | (5683, 3862-3882) | ? | = `c4l_gab`; latch c's clear |
 | `tl4_w5068` | poly | (5683, 4427-4447) | ? | to U5's north piece |
 | `tc1_o3527` | poly | (5683, 4470-4490) | ? | = `tc1_o3527` |
@@ -469,7 +469,7 @@ The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (al
 | `ral_stb` | metal | (6400, 6318-6338) | ? | on east as `tc2`'s piece |
 | `ral_stb` | metal | (5749-5761, 6350) | ? | from the pad (5755,6322) |
 | `tl4_w4068` | metal | (5793-5805, 6350) | ? | U2's south piece |
-| `tl5_w3505` | metal | (5966-5978, 6350) | ? | from the pad (5972,6193) |
+| `clk_lc` | metal | (5966-5978, 6350) | ? | from the pad (5972,6193) |
 | `ck_out` | metal | (6010-6022, 6350) | ? | from the pad (6016,6150) |
 | `rst_ck` | metal | (6099-6111, 6350) | ? | from the corner (6105,6066) |
 | `rcs_mv` | poly | (5683, 6228-6248) | ? | `tl5`'s row y 6238 |
@@ -656,5 +656,5 @@ Round 3: no findings that change a connection.
     simulated: the inverse of `lc_step`, half a clock late.
   - `ral_stb` "leaves south at (5755,6350)": a metal staircase south to the pad (5516,7910), the output of the NOR in the
     west half of cluster E: `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`) (firm).
-  - `tl5_w3505` "leaves south at (5972,6350)": a metal south on x 5973, east along y 7475 and south on x 6161-6175 onto
-    `lc2`'s `lc2_w8646` = NOT `ck_out` (firm, no uncertain item): one net with the enable of latches B and C.
+  - The wire `tl5` called w3505 "leaves south at (5972,6350)": a metal south on x 5973, east along y 7475 and south on x 6161-6175 onto
+    `lc2`'s `clk_lc` = NOT `ck_out` (firm, no uncertain item): one net with the enable of latches B and C.

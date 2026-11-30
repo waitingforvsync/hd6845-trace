@@ -10,10 +10,10 @@ tl3_e4243   P  4967,2801-2820  in   latch c's enable: the row of the pad (5407,2
 tl4_w3113   P  4967,2846-2865  ?    the row of T8's north pad (5580,2855)
 tl5_w3245   P  4967,2890-2909  out  the NOR's output: the row of the pad (5452,2900), T5's north piece
 rst_a   P  4967,2930-2950  ?    the clear of latches a and b: the row of the pad (5165,2945), T0; runs on west to the pad (4537,2940) of tl4's track x 4537: the net is rst_a
-tl5_w3505   P  4967,2975-2994  ?    latch a's enable: the row of the pad (5494,2985), T6
+clk_lc   P  4967,2975-2994  ?    latch a's enable: the row of the pad (5494,2985), T6
 
 # East side (x 5683)
-tl5_w3505   P  5683,3712-3732  ?    latch a's enable: the row of T6's lower pad (5494,3722) runs on east
+clk_lc   P  5683,3712-3732  ?    latch a's enable: the row of T6's lower pad (5494,3722) runs on east
 tcw_m6320   M  5683,3650-3668  in   latch c's data: T10's north piece, from the pad (5665,4395) north to a corner (5668,3659) and east
 c4l_gab   P  5683,3862-3882  ?    latch c's clear: the row from the pad (5492,3872), north end of T6's lower piece
 tl5_w4503   P  5683,4580-4600  out  latch c's inverse output

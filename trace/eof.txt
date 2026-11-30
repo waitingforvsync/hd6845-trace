@@ -5566,7 +5566,7 @@ N M 5974,8050 tl4_w4068
 # south at x 5467-5480, runs through a pad with a contact (5470,7866) (the row y 7856-7876 east from it is
 # the first gate of the unit below: piece u7900), on south to a jog east along y 7947-7960 (it lies on the
 # row y 7944-7961 for 50 px: no pad, no hole) and south on x 5510-5522 onto lc2's metal (M 5516,8067 y8330):
-# lc2_w8341, latch B's output Na.
+# lc1_w7733, latch B's output Na.
 P 6245,7561 x5550 w=18
 P 5521,7546:5555,7577                  # the west pad (5537,7561)
 C 5537,7561 s=20x20
@@ -5577,7 +5577,6 @@ C 5470,7866 s=20x20
 N M 5473,7700 lc1_w7733
 N M 5516,8040 lc1_w7733
 N P 5900,7561 lc1_w7733
-@alias lc1_w7733 lc2_w8341
 
 # ================================================================ run 78, piece stb (2026-11-30)
 # ral_stb south of the top-left logic: tl6's metal from the pad (5755,6322) (`M 5755,6322 y6350`, the track U1)
@@ -5648,7 +5647,7 @@ M 5755,7724 y8072 w=13
 N M 5755,7900 lc3_m5756
 
 # ================================================================ run 79, piece en (2026-11-30)
-# Latch B's enable (lc2_w8169) to its source. Wiring only; no uncertain item.
+# Latch B's enable (clk_lc) to its source. Wiring only; no uncertain item.
 # lc2's metal x 5560 (M 5560,8067 y8398) runs on north as one metal x 5553-5567 (bars of 8-17 px over the rows
 # beneath; tl5_tracks.py v 5560 7600 8085) to a pad with a contact (5558,7650): box x 5541-5577, y 7636-7666, ring
 # and bright centre in both metal shots, a hole in the clean shot. North of the pad's ring 12 px of open ground lie
@@ -5665,18 +5664,16 @@ C 5558,7650 s=20x20
 P 5570,7648 x6156 w=18
 P 6150,7632:6185,7663
 C 6165,7650 s=20x20
-N P 5900,7648 lc2_w8169
+N P 5900,7648 clk_lc
 # The east pad lies IN THE RUN of a metal x 6161-6175 (metal at the ring's edge on both sides). South it is one
-# metal (bars of 8-13 px) onto lc2's M 6168,8067 y8580: lc2_w8646 = NOT ck_out (cdp3's inverter; firm), latch C's
+# metal (bars of 8-13 px) onto lc2's M 6168,8067 y8580: clk_lc = NOT ck_out (cdp3's inverter; firm), latch C's
 # enable. North it runs to a corner at y 7469-7481, west along y 7475 ON bw's poly row y 7462-7480 (rc_stepreq_n)
 # for 200 px without a contact (no pad, no ring, no hole: clean salmon unbroken) to a corner at x 5966-5980, and
 # north as one metal x 5967-5979 (bars of 8-14 px, the rows of the diagonal bundle and the poly bus; no hole) onto
-# tl6's M 5972,6193 y6350: tl5_w3505, the enable of tl5's latch a and of tl4's upper latch.
+# tl6's M 5972,6193 y6350: clk_lc, the enable of tl5's latch a and of tl4's upper latch.
 M 5973,6340 y7475 x6168 y8072 w=13
-N M 6168,7900 lc2_w8646
-N M 5973,6900 tl5_w3505
-@alias lc2_w8646 lc2_w8169             # one net by the row and its two pads
-@alias lc2_w8646 tl5_w3505             # one net by the metal x 6168 / y 7475 / x 5973
+N M 6168,7900 clk_lc
+N M 5973,6900 clk_lc
 
 # ================================================================ run 80, piece s5756 (2026-11-30)
 # lc3_m5756 (= busl_x6820) south of bl0's port (6754,17000): the thin metal x 6748-6761 runs south to a corner

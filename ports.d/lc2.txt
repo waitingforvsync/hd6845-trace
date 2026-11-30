@@ -1,7 +1,7 @@
 # lc2: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
 # The package's region is x 4400-6450, y 8067-9233. Latch B (x 5590-5895, y 8055-8560) and latch C (x 5840-6275, y 8525-9030) are drawn.
 
-lc2_w8169   M  5549-5571,8067  in   latch B's enable: the metal x 5560 from its two pads (5558,8169), (5558,8386) runs on north into lc1 (believed to (5558,7646); not drawn north of y 8067)
+clk_lc   M  5549-5571,8067  in   latch B's enable: the metal x 5560 from its two pads (5558,8169), (5558,8386) runs on north into lc1 (believed to (5558,7646); not drawn north of y 8067)
 vss         M  5659-5705,8060  -    rail over latch B, runs on north into lc1 (the copy's VSS box reaches y 8062)
 vcc         M  5840-5890,8067  -    rail runs on north
 
@@ -9,8 +9,8 @@ vcc         M  5840-5890,8067  -    rail runs on north
 lc1_w7928   M  5918-5932,8067  out  the lower unit's node, by the thin metal from its plate's pad (5927,8131) to lc1's upper unit
 lc1_w7928   P  6401-6415,8067  out  the same node's row (label lc2_w8083), north out of the strip
 vss         M  6015-6063,8067  -    the east rail, one metal from lc1's piece to latch C's
-lc2_w8646   M  6159-6177,8067  in   latch C's enable: the metal runs north out of the strip (lc1 has no port there)
-lc2_w8646   M  6450,8292-8310  ?    its branch east (metal B)
+clk_lc   M  6159-6177,8067  in   latch C's enable: the metal runs north out of the strip (lc1 has no port there)
+clk_lc   M  6450,8292-8310  ?    its branch east (metal B)
 ck_out   M  6203-6221,8067  in   latch D's enable, through the pad (6212,8128)
 ck_out   M  6450,8250-8268  out  on east (metal A)
 rst_c   M  6248-6264,8067  in   latch D's clear, and by a cross-under and a metal latch C's
@@ -23,7 +23,7 @@ tl3_w3982   M  6462-6480,8067  in   latch C's data: the metal of the pad (6470,8
 # Run 4: the inverter below latch C and its thin metal
 lc2_w9124   M  5967-5981,8067  out  the thin metal: NOT lc2_w8822 (latch C's Na), from the inverter below latch C north through latches C and D into lc1
 rst_c   M  5466-5486,8067  in   latch B's clear: lc1's metal on south to the pad (5472,8254)
-lc2_w8341   M  5508-5524,8067  out  latch B's output Na: the metal from the pad (5514,8341) runs north out of the strip
+lc1_w7733   M  5508-5524,8067  out  latch B's output Na: the metal from the pad (5514,8341) runs north out of the strip
 lc2_w8474   P  5400,8509-8526  ?    drawn end: the poly from the pad (5428,8516) runs on west (seen to x 5150)
 lc2_w8474   M  5421-5437,9233  ?    the same metal runs on south into lc3
 rst_c   P  6450,8911-8936  out  the poly from latch C's clear pad (6257,8731), diagonally south-east out of the strip

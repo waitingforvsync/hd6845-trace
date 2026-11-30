@@ -107,7 +107,7 @@ four packages' traces: `join1.png`, `join2.png` (3-4x, metal and chip-2 stripped
 
 `tools/ports.py --prefix eofw`: thirteen meetings. Four with `eof` (names differ: the aliases), four
 with `tc2` and `lc2` at 5 px with the same name; the other five are neighbouring tracks 24-29 px or
-more away (`lc1_w7780` at (6297,8067) and (6450,7780), `lc2_w8646` at (6450,8301), `tc2_sr_s` at
+more away (`lc1_w7780` at (6297,8067) and (6450,7780), `clk_lc` at (6450,8301), `tc2_sr_s` at
 (7791,6400)), which these wires do not touch. Two ports without a partner: the open ends.
 
 ## Ambiguities
@@ -223,5 +223,5 @@ Round 1: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
-- `ports.d/eofw.txt`, "open end: the poly east of the corner pad (7446,8732), into cdp3 (continue)'s ground": it is the gate of `cdp3`'s clock inverter (piece `ckb`, 2026-11-20): `lc2_w8646` = NOT `ck_out`.
+- `ports.d/eofw.txt`, "open end: the poly east of the corner pad (7446,8732), into cdp3 (continue)'s ground": it is the gate of `cdp3`'s clock inverter (piece `ckb`, 2026-11-20): `clk_lc` = NOT `ck_out`.
 - The net of the three wires' row 2 (the gate line of `tc2`'s latch, the enable of `lc1`'s latch D), "driver not found": it is the buffered clock `ck_out` (`tl4` runs 11-12: from `busl`'s port (7187,15000) through the bottom-centre logic onto `eof`'s row at (8396,17907); firm).

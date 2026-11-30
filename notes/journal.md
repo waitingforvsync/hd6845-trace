@@ -1567,7 +1567,7 @@ open join (old name `ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, con
 - **Other blocks' notes.** Corrections appended to `tla`, `tl1`, `tl2`, `tl4`, `tl5`, `r9m` and `ur`.
   `ports.d/tl1.txt` gains the VSS arm at x 2817. Not edited, because they are under active claims:
   `tl3.md` (`tl4`'s corrections on `rcs_mv`'s direction, `ck_out`, the rows at x 4250) and `lc2.md`
-  (`lc1`'s latch D lower unit and the joins `rst_c`, `lc2_w8169`). Both are listed in the master list
+  (`lc1`'s latch D lower unit and the joins `rst_c`, `clk_lc`). Both are listed in the master list
   rows for their claimants.
 - **Floor plan.** The coarse top-left block is trimmed to strip 3 (`tl3`); the fragments of
   `tl1`, `tl2` and `tl4`-`tl6` cover the rest.
@@ -2562,7 +2562,7 @@ What they establish (from the tracers' notes; marks as there):
   it is `ck_out`: from the foot of the left bus field through the bottom-centre logic onto the row
   `eof` draws west of its pad (8424,17908). A branch reaches `bc3`'s pad (7840,17648). Eleven equations
   change the name of one input.
-- **A clock inverter beside `cdp3`'s gate column** (`cdp3`; 4 transistors, firm): `lc2_w8646` = NOT
+- **A clock inverter beside `cdp3`'s gate column** (`cdp3`; 4 transistors, firm): `clk_lc` = NOT
   `ck_out`, the enable of `lc2`'s latch C and the input of U1 (`cdp3_w8063`, a buffered `ck_out` into
   the cluster beside row A). **R14 is written from D5-D0**: `cdp3`'s six bit lines are `cdp2`'s bus
   lines. The cluster beside row A (about 14 transistors) is not in the trace: AMB-047.
@@ -2773,7 +2773,7 @@ One review round (round 14 of the package, both pieces): no findings. The review
 `a6`'s crossings one by one at 4x (3x and measured). Two readings are recorded in the notes without a
 `?`: the pad (7077,8755) has a red centre, not a green hole, in the clean shot (taken as a contact:
 ring and bright centre in both metal shots, the metal ends on it), and a greenish patch where
-`lc2_w8646`'s metal crosses `rst`'s poly column (no contact).
+`clk_lc`'s metal crosses `rst`'s poly column (no contact).
 
 Applied: master list rows `busl` (run 14; the two items done, the Next list), `larr` (continue) (the
 six rows' names; the lines' driver to be found in the array), `bc1` (continue), `bl0`, and the
@@ -4583,7 +4583,7 @@ What they establish (marks as in the tracer's notes; nothing here is simulated):
   metal on the output box of the inverter NOT `lc1_w7170` is not there** (the build of `lc3_inv`, as `lc3`'s two boxes
   under the same metal); the inverter's output is only the ripple counter's clear `lc2_w8907`, and **latch B's data is
   `eof_w16213` = NOT `rst_lat`**, the latched R0 match outside reset (marked: six `?M` stretches; an assumption the
-  reviewer could not check). **Latch B's enable is `lc2_w8646` = NOT `ck_out`**, firm, and the same net is the enable
+  reviewer could not check). **Latch B's enable is `clk_lc` = NOT `ck_out`**, firm, and the same net is the enable
   of `tl5`'s latch a and `tl4`'s upper latch (the wire `tl5` drew as w3505). Read from the equations: `lc_step` goes low
   for one clock period per scan line, half a clock after latch B has taken the match.
 - **Run 80** (pieces `s5756`, `drv1`, `drv2`; 4 transistors; review round 95): **`lc3_m5756` is the CLK pin through
@@ -4603,7 +4603,7 @@ What they establish (marks as in the tracer's notes; nothing here is simulated):
 - So the numbers are: **R65** is run 79's proposed "R66" (contacts of a thin metal on a small box); **AMB-072** is run
   77's proposed entry with run 80's Ambiguity 263 (the left-centre strip's thin metals over tie boxes); **AMB-073**
   is run 76's capacitors. `notes/blocks/eof.md` cites none of these by number.
-- Run 78's "`lc2_w8169` seen, not drawn" and "`tl5_w3505`'s source open": drawn by run 79. Run 77's and run 78's
+- Run 78's "`clk_lc` seen, not drawn" and "`clk_lc`'s source open": drawn by run 79. Run 77's and run 78's
   "Next" lists: replaced by run 80's. Run 75's "`hsw_l3` the one L3 still open": done by run 76. The carried
   leftover "`ports.d/eof.txt`'s `eof_w16432` direction": done by run 75.
 
@@ -4637,7 +4637,7 @@ Applied:
   driver). **Port lines** of other packages, as the handoffs give them: `ports.d/busl.txt` (the two lines of line 5
   renamed to `lc2_w8907`, the net their labels are on since run 79; `rc_l3`'s row met; `busl_x6820` `in`; latch
   B's data line reversed), `bl0.txt` and `regs.txt` (directions reversed for latch B's data line; `busl_x6820` driven
-  from the south, the follower's coordinates corrected), `tl6.txt` (`ral_stb`, `tl4_w4068`, `tl5_w3505` at y 6350 are
+  from the south, the follower's coordinates corrected), `tl6.txt` (`ral_stb`, `tl4_w4068`, `clk_lc` at y 6350 are
   `in`), `bc2.txt` (latch unit a's data arrives from the north). **Comments** (dated, no geometry) in `trace/mra.txt`,
   `trace/lc3.txt`, `trace/lc1.txt`; `tools/sameconn.py HEAD`: `connections identical`.
 - **Floor plan**: `floorplan.d/eof.txt`'s eighteen new lines (the row counter's clear line in four strips, the 4-bit
@@ -4653,7 +4653,7 @@ Applied:
   "contact at about (5685,7690)" (none: its Ambiguity 254); Ambiguity 32 and piece `in207`'s box position (run 80);
   "`eof_w16213` has a load now" at run 70's piece `t10484`; the floor-plan line `10474,16238:10494,17766`, which
   still says the 38 px are not drawn. All listed in `eof`'s row for the tracer.
-- `notes/blocks/tl5.md` (`tl5` is under mattgodbolt's claim): where it calls the sources of `tl5_w3505` and
+- `notes/blocks/tl5.md` (`tl5` is under mattgodbolt's claim): where it calls the sources of `clk_lc` and
   `tl4_w4068` open; written into the `tl1`-`tl6` row instead.
 - `lc2`'s Ambiguity 11 closed as a buried contact (run 79's proposal; it would make `lc2_w8907` = NOT `lc1_w7170`
   firm): a change of `trace/lc2.txt` that no reviewer has read; left as `lc2` drew it, as a task in the `lc1`-`lc3` row.

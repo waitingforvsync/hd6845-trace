@@ -726,7 +726,7 @@ C 7568,7958
 P 7313,7986:7614,8006                 # gate row, from the pad (7313,7995) to its rounded end east of the rail
 P 7296,7979:7330,8012                 # pad
 C 7313,7995
-N P 7450,7996 lc2_w8646
+N P 7450,7996 clk_lc
 D 7488,8014:7556,8038
 D 7488,8014:7522,8052
 B 7486,8012:7524,8054
@@ -798,7 +798,7 @@ M 10419,7556 y8040 w=18
 @alias cdp2_c_s7_bus cdp3_bl_c7
 
 # ================================================================ piece ckb (2026-11-20): a wide inverter of ck_out
-#     lc2_w8646 = NOT ck_out
+#     clk_lc = NOT ck_out
 # West of the gate column, under the VSS rail (x 7552-7645 here) and the wide VCC metal (x 7682-7770):
 # one diffusion x 7547-7712, y 8660-8770. The poly of eofw's corner pad (7446,8732) (ck_out) enters from
 # the west along y 8722-8745, turns north at x 7625-7648 and east along y 8678-8698: it parts the top-left
@@ -832,7 +832,7 @@ N M 7726,8650 vcc
 D 7530,8750:7550,8764                 # neck west from the node
 D 7497,8750:7535,8790
 B 7495,8762:7533,8792
-P 7400,8768:7522,8790                 # poly row west onto the pad (7400,8778): U1's input net lc2_w8646
+P 7400,8768:7522,8790                 # poly row west onto the pad (7400,8778): U1's input net clk_lc
 # busl_x7122's metal on north of the stub (run of 2026-11-21): from the pad (7835,8862) it runs north on
 # x 7835 over U1's second row (no contact) to its end on a pad (7834,8647) (65 px south of cdp3_w8063's pad
 # (7838,8582): two metals end to end, bare ground between). The pad's poly row runs east (y 8637-8658) under

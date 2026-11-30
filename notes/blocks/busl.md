@@ -419,9 +419,9 @@ its order. Six pieces, wiring and supply metal only, no transistor, no uncertain
   Inventory): the "poly row y 10560" is the ghost of `lc3`'s metal H5 over field; the top band's ninth
   row y 10317 is `regs`' `rsel13_buf` row, drawn; the spots (6021-6057, 10704-10727) and (4790-4850,
   14370-14520) hold a metal ghost and an open-field pocket; the small net at (7317,8623)-(7405,8777) is
-  drawn by `cdp3` (`lc2_w8646`); the pads (7419,7384), (7463,7343) with their tracks are `bw`'s (`ck_a`,
+  drawn by `cdp3` (`clk_lc`); the pads (7419,7384), (7463,7343) with their tracks are `bw`'s (`ck_a`,
   `cnt_bus_b`, drawn to y 7150), the pad (7270,6905) is `eof`'s (`tc2_r5589`), and the third staircase
-  metal at y about 8625 is `cdp3`'s `lc2_w8646` line.
+  metal at y about 8625 is `cdp3`'s `clk_lc` line.
 - **Found and not drawn** (Not done has each with where it should go): a thin track on the region's west
   boundary, x 4780 (from a pad (4737,14160) on the left array's side south to about (4780,17190); run
   15's cuts began at x 4800, so its "no undrawn signal track" holds east of x 4800 only); two undrawn
@@ -1674,7 +1674,7 @@ the column, the diagonal and the row were then read on views and by the text too
   edge lines at x 7067-7072 and 7090-7097): open orange poly in the chip-2 metal shot from y 8517 to
   y 8649 (151-187/105-125/53-66), dark red-brown with a granular texture in the clean shot there, cream
   under the two metals; red over green by 31-61 in the chip-2 stripped shot at every sample but one (below).
-  Two staircase metals cross it, `eofw`'s `ck_out` at y 8669 and `cdp3`'s `lc2_w8646` at y 8713
+  Two staircase metals cross it, `eofw`'s `ck_out` at y 8669 and `cdp3`'s `clk_lc` at y 8713
   (`tools/textmap.py 7054 8650 7102 8735 3 --acid`): each is bright across the column between the
   column's two edge lines in both chips, with no ring; the clean shot is protected poly (red minus green
   32-64) without a hole; the column keeps its 24 px. The vertical leg of `ck_out`'s metal (x 7054-7066 at
@@ -1986,10 +1986,10 @@ rest is on the left array's side.
 - Spot (4790-4850, 14370-14520): the outlined khaki box (4845-4890, 14365-14420) of the clean shot is an
   open-field pocket between protected margins, plain field in both chip-2 shots (`n12_spotB.png`, 3x).
   Beside it is the track x 4780 (Not done).
-- The net at (7317,8623)-(7405,8777): `trace/cdp3.txt` draws all of it (`lc2_w8646`). The pads
+- The net at (7317,8623)-(7405,8777): `trace/cdp3.txt` draws all of it (`clk_lc`). The pads
   (7419,7384), (7463,7343) and their tracks: `trace/bw.txt` (`ck_a`, `cnt_bus_b`, to y 7150). The pad
   (7270,6905): `trace/eof.txt` (`tc2_r5589`). The third staircase metal over the poly columns (y 8627 at
-  x 6990, y 8713 at x 7100): `cdp3`'s `lc2_w8646` line (`tools/busl_mdrawn.py v 6990|7100 8400 8800`).
+  x 6990, y 8713 at x 7100): `cdp3`'s `clk_lc` line (`tools/busl_mdrawn.py v 6990|7100 8400 8800`).
 
 ### Pieces `qc`, `qa`, `qb` (run 17): `lc2_w9125` onto `lc3_e9798`; line Q, which is `lc3_e9756`; the row y 7432
 
@@ -3721,7 +3721,7 @@ region is traced but for the items marked `busl`; everything else leads into or 
     carries a thin metal east along y 6718, and a second pad (6492,6760) with a thin metal east along
     y 6762: both metals run past x 7440, drawn by no package (round-16 reviewer; `tools/busl_mdrawn.py v
     6700|7000|7300 6690 6790`; `review-16/hc_north.png`); neither touches piece `hc`. (The metal x 6663-6678,
-    y 8455-8545 of that list is a leg of `cdp3`'s `lc2_w8646` line, drawn.)
+    y 8455-8545 of that list is a leg of `cdp3`'s `clk_lc` line, drawn.)
 
 Closed in run 16 (nothing to draw; Inventory, run-16 heading): the "poly row y 10560", the top band's
 ninth row, the two spots, the net at (7317,8623)-(7405,8777), the pads (7419,7384), (7463,7343),
@@ -3904,7 +3904,7 @@ detail; where one names something of this list as undrawn, this list is the curr
 
 - Ports and "ends not read" at y 15000: all of these are read and drawn by `bl0` (2026-11-20). `rst` (6841,15000) ("follower ends (6839,16219), not read"): piece `w5`, to the gate of a pull-down on the light pen flag `bl0_w17610` at (7243-7278, 17549-17572): it clears the flag, so its north end (follower to (7078,8778)) is where to find what clears it (believed a read of R16/R17). `busl_x6820` (6754,15000), `rcs_mv` (6971,15000), `cdp3_cw_c7` (5322,15000): piece `w9`; the candidate (6971,15098) on `rcs_mv` is `rst_n`'s poly row, a plain crossing; `rcs_mv` has a real pad at (6966,15305) with a poly row east. `cdp3_cw_c6`..`cdp3_cw_c2`: piece `w10` (each onto a contact on a diffusion box and west as a diffusion wire into the left array). `cdp4_bus_s0` (5451,15000) and `lc2_w8450` (4822,15000) ("follower ends (4823,16690), not read"): piece `w11`.
 - Piece `sr` (the track x 7209, out at (7187,15000), "follower ends (7100,16279), not read"): read and drawn by `tl4` (runs 11-12) through the bottom-centre logic onto `eof`'s row of the clock at (8396,17907): the net is the buffered clock, `ck_out`.
-- "the net of the pads (7317,8623) and (7405,8777) with the staircase metal y 8757 and a box (7490-7547, 8753-8793)" (run 11, seen and drawn by no package): `cdp3` draws it (pieces `u1`, `ckb`; pads (7313,8625), (7400,8778)): it is the output of the clock inverter west of `cdp3`'s gate column, `lc2_w8646` = NOT `ck_out`, and its staircase line (y 8301-8757, x 6450-7400, nine corners) runs to `lc2`'s metal B at (6450,8301), the enable of latch C.
+- "the net of the pads (7317,8623) and (7405,8777) with the staircase metal y 8757 and a box (7490-7547, 8753-8793)" (run 11, seen and drawn by no package): `cdp3` draws it (pieces `u1`, `ckb`; pads (7313,8625), (7400,8778)): it is the output of the clock inverter west of `cdp3`'s gate column, `clk_lc` = NOT `ck_out`, and its staircase line (y 8301-8757, x 6450-7400, nine corners) runs to `lc2`'s metal B at (6450,8301), the enable of latch C.
 - Ambiguity 18 and the 8 px left between the row y 8863 and `cdp3`'s `?P`: `trace/cdp3.txt` is corrected (coordinator, 2026-11-20): `cdp3_k_a`'s metal starts at its contact (7833,9165), and `cdp3`'s `?P` (lengthened to x 7592) with the pad (7834,8862) is on `busl_x7122`'s net. The 8 px are closed from `cdp3`'s side; `ports.d/busl.txt`'s line for (7592,8852-8874) can say so. The register entries are AMB-045 (Ambiguity 16) and AMB-046 (Ambiguity 17).
 
 ## Corrections (coordinator, from the handoff of `bl0` run 12, 2026-11-20)

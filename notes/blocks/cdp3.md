@@ -59,16 +59,16 @@ Which columns each row occupies:
   comparator with line g.** `g_eq_r14` = NOR of the six cells' "not equal" nodes. With every file loaded:
   2439 nets, 4541 transistors, 0 errors, 0 warnings. See "Row A" under Logic.
 - **West logic, run of 2026-11-20 13:32 -0600** (Matt Godbolt's session, Claude Fable 5.2; 2 transistors and
-  wiring, no uncertain item): **U1 of the gate column** (y 7940-8060), `cdp3_w8063` = NOT the wire `cdp3` called w7996 (now `lc2_w8646`), with
+  wiring, no uncertain item): **U1 of the gate column** (y 7940-8060), `cdp3_w8063` = NOT the wire `cdp3` called w7996 (now `clk_lc`), with
   its input wire (from a staircase metal of the bus field, by two poly hops) and its output wire (a metal
   x 7826-7848 to two pads whose polys go into the cluster beside row A); and **the output line of the gate
   beside row C** (the x 7880 line) drawn up to its end pad (7878,8385). See "West logic" under Logic.
 - **A clock inverter west of the gate column** (run of 2026-11-20 13:55 -0600; piece `ckb`, 2 transistors and
-  1,300 px of wire, no uncertain item): **`lc2_w8646` = NOT `ck_out`**, a wide inverter (pull-down W about 260)
+  1,300 px of wire, no uncertain item): **`clk_lc` = NOT `ck_out`**, a wide inverter (pull-down W about 260)
   at x 7475-7780, y 8660-8845 whose gate is the poly of `eofw`'s corner pad (7446,8732). Its output is
-  U1's input (so `cdp3_w8063` = NOT `lc2_w8646`, a buffered copy of `ck_out` into the cluster beside row
+  U1's input (so `cdp3_w8063` = NOT `clk_lc`, a buffered copy of `ck_out` into the cluster beside row
   A) and, by a staircase line of the bus field, **the enable of `lc2`'s latch C**. The first handoff's name for U1's input
-  (`cdp3`'s w7996) was an alias of `lc2_w8646` until the refresh of 2026-11-20 renamed it. See "The clock inverter" under Logic.
+  (`cdp3`'s w7996) was an alias of `clk_lc` until the refresh of 2026-11-20 renamed it. See "The clock inverter" under Logic.
 - **The bit lines are the data bus** (run of 2026-11-20 13:40 -0600; wiring, six joins, no uncertain item):
   each of the six bit lines of columns c2..c7 runs on north of y 8040 as the same metal as `cdp2`'s bus
   line of that slice (drawn y 7556-8040): **the bit lines of c2..c7 (`cdp3`'s bl_c2 and `cdp3_bl_c3`..`c7`) = `db_b5`, `db_b4`, `db_b3`, `db_b2`, `db_b1`,
@@ -255,10 +255,10 @@ overlay `cache/scratch/cdp3/u1.png` fits; this copy's node has a poly cap on its
 nowhere, and its load plate's foot is the output):
 
 ```
-cdp3_w8063 = NOT lc2_w8646          pull-down W 57; load 27/56
+cdp3_w8063 = NOT clk_lc          pull-down W 57; load 27/56
 ```
 
-- **Input** `lc2_w8646`: the gate row y 7986-8006 runs west to a pad (7313,7995); a thin metal
+- **Input** `clk_lc`: the gate row y 7986-8006 runs west to a pad (7313,7995); a thin metal
   x 7309-7323 runs south from it to a pad (7313,8625) and ends on both (bare ground north of the first,
   `px.py col 7316 7950 7985 5`, and south of the second, `px.py col 7316 8636 8660 4`; `tl5_tracks.py v
   7316 8010 8610`: bars only). That pad's poly runs east and south (a column x 7393-7415, under a
@@ -314,7 +314,7 @@ contact (7598-7626, 8768-8798) on a tab. The thin outlined strip at x 7655-7672 
 is the usual artefact of a gap between metals (layers notes), not layout.
 
 ```
-lc2_w8646 = NOT ck_out            pull-down W about 260 (the poly's whole path across the diffusion); load 70/29
+clk_lc = NOT ck_out            pull-down W about 260 (the poly's whole path across the diffusion); load 70/29
 ```
 
 The node leaves west by a neck (y 8750-8764: a tab bounded by edge lines at y 8747 and 8765 in both
@@ -333,9 +333,9 @@ metal at x 6794-6802, 6814-6830, 6838-6848 with two 8 px bars; `cache/scratch/cd
 With every package loaded the join gives:
 
 ```
-lc2_w8822 = NOT((lc2_w8646 & tl3_w3982) | lc2_w8688)        lc2's latch C, enabled while ck_out is low
-lc2_w8688 = NOT((lc2_w8646 & lc2_w9005) | lc2_w8822 | rst_c)
-cdp3_w8063 = NOT lc2_w8646                                  U1
+lc2_w8822 = NOT((clk_lc & tl3_w3982) | lc2_w8688)        lc2's latch C, enabled while ck_out is low
+lc2_w8688 = NOT((clk_lc & lc2_w9005) | lc2_w8822 | rst_c)
+cdp3_w8063 = NOT clk_lc                                  U1
 ```
 
 ### `busl_x7122`'s metal north of its pad (2026-11-21; traced, wiring only)

@@ -49,8 +49,8 @@ In the equations below `tl4_w4068` is the net the extraction prints as `tl4_w406
 rc_l3 = NOT tl4_w3113                                            firm (run 5: the load's tie and width read at their own place)
 tl5_w3245 = NOR( tl5_w4160, tl5_w3550 )                              firm
 tl5_w3364 = NOT wl_h1                                            firm
-tl5_w3550 = NOT( wl_h1 AND tl5_w3505  OR  tl5_w3680 )            firm (run 4: the load ties read at their own places)
-tl5_w3680 = NOT( rst_a  OR  tl5_w3505 AND tl5_w3364  OR  tl5_w3550 )   firm likewise
+tl5_w3550 = NOT( wl_h1 AND clk_lc  OR  tl5_w3680 )            firm (run 4: the load ties read at their own places)
+tl5_w3680 = NOT( rst_a  OR  clk_lc AND tl5_w3364  OR  tl5_w3550 )   firm likewise
 tl5_w3841 = NOT tl5_w3680                                            firm
 tl5_w4027 = NOT( tl5_w3680 AND tl4_w4068  OR  tl5_w4160 )            firm (run 4)
 tl5_w4160 = NOT( rst_a  OR  tl4_w4068 AND tl5_w3841  OR  tl5_w4027 )   firm (run 4)
@@ -64,7 +64,7 @@ tl5_w4937 = NOT tl4_w4068                                            firm likewi
 - **The top inverter** (y 3040-3150), a wide rail gate (122/19) with a strong load: its input
   `tl4_w3113` comes in on the north row y 2855 and T8, its output `rc_l3` goes onto T3, which
   runs from the north row y 2722 south to y 6114.
-- **Latch a** (y 3343-3803): open while `tl5_w3505` is high, takes `wl_h1`, cleared
+- **Latch a** (y 3343-3803): open while `clk_lc` is high, takes `wl_h1`, cleared
   (output low) by `rst_a`. Output `tl5_w3680`, inverse output `tl5_w3550`.
 - **Latch b** (y 3820-4280): open while `tl4_w4068` is high, **takes latch a's output**
   (`tl5_w3680`: the track T8 joins a's output pad to b's data pad), cleared by the same
@@ -82,7 +82,7 @@ tl5_w4937 = NOT tl4_w4068                                            firm likewi
 
 - **Where the signals enter and leave** (wiring, no `?` item on any of it): eight poly rows cross
   the strip's west edge at y 2685-2985, each to the north pad of one track: latch a's enable
-  `tl5_w3505` (y 2985, T6), the clear of a and b `rst_a` (y 2940, T0, which also runs on
+  `clk_lc` (y 2985, T6), the clear of a and b `rst_a` (y 2940, T0, which also runs on
   south to y 6113), the NOR's output `tl5_w3245` (y 2900, T5's north piece), latch b's enable
   `tl4_w4068` (y 2767, T7), latch c's enable `tl3_e4243` (y 2810, T4's north piece), and
   **inverter 2's output `tl5_w4937` = NOT `tl4_w4068`**, which runs from T4's south piece by a row
@@ -256,7 +256,7 @@ overlay `ov_north.png`.
 | y 2846-2865 | (5580,2855), north end of a piece of T8 (`pt2.png`) | (5582,2852)-(5581,3120) (`follow.py`): to the pad (5580,3113) of the top inverter's gate row. The follower's candidate (5580,2942) is a speck (`pw2.png`) | `tl4_w3113` |
 | y 2890-2909 | (5452,2900), north end of T5's north piece (`pt2.png`) | the NOR's output pad (5452,3245) | `tl5_w3245` |
 | y 2930-2950 | (5165,2945): its metal is an arm east onto the north end of T0 (`pt2.png`: bright metal leaves the ring east; `follow.py 5234 4300 N`: corner (5233,2944), west end (5161,2944)) | T0 south through the clear pads (5233,3636) and (5233,4113), on to a corner (5231,6026), west, south to (5145,6113) (`follow.py`); drawn to y 5250 | `rst_a` |
-| y 2975-2994 | (5494,2985), north end of T6's upper piece (`pt2.png`) | latch a's two enable pads | `tl5_w3505` |
+| y 2975-2994 | (5494,2985), north end of T6's upper piece (`pt2.png`) | latch a's two enable pads | `clk_lc` |
 
 The tracks, as drawn (each piece one metal; "to y 5250" means it runs on south of what was
 looked at; the 2.35x clean views show every piece as one pink band without a pad other than
@@ -270,7 +270,7 @@ those listed):
 | T4 | y 4925-5249 | (5407,4937), (5407,5237); the speck (5407,5028) is not a contact (`pw2.png`) | `tl5_w4937` |
 | T5 x 5451 | y 2888-3257 | (5452,2900), (5452,3245) | `tl5_w3245` |
 | T5 | y 3450-5771 | (5452,3461), (5451,5759) | `wl_h1` |
-| T6 x 5494 | y 2973-3734 | (5494,2985), (5494,3505), (5494,3722) | `tl5_w3505` |
+| T6 x 5494 | y 2973-3734 | (5494,2985), (5494,3505), (5494,3722) | `clk_lc` |
 | T6 | y 3860-5423 | (5492,3872), (5492,4590), (5493,5411) | `c4l_gab` |
 | T7 x 5538 | from the arm at y 2769 to y 4992 | (5452,2767), (5538,3982), (5538,4200), (5538,4980) | `tl4_w4068` |
 | T8 x 5581 | y 2843-3125 | (5580,2855), (5580,3113) | `tl4_w3113` |
@@ -301,7 +301,7 @@ of the pad), the others on `j_w1.png`, `j_w1m.png` (2.1x: below 4x, so nothing i
 | y 2855 `tl4_w3113` | (4820,2855) | west to a pad (4534,2857); `tl4`'s `tl4_w3113` track ends on a pad (4455,2856) 80 px further west, a poly between them in the 2.1x view | seen; not drawn, not a join |
 | y 2900 `tl5_w3245` | (4645,2900), which is the east end of the metal from the corner (4586,2896) of `tl4`'s track x 4581 (`tl5_w3245`); `tl5_tracks.py v 4581 2890 4695`: one metal, no hole | | **not drawn**: between the pad's east edge (x 4664) and the row's cream (from x 4680) there are 12 px of darkness in both stripped shots (`px.py row 2900 4636 4712 4`), poly-coloured in both metal shots (147/99/47, 155/87/47 against bare ground 165/140/88): a gap mark across a continuous poly, very probably, which would make **`tl5_w3245` = the wire `tl4` called w4718**; a join through a dark gap stays out until it is read another way |
 | y 2940 `rst_a` | (4537,2940), the north end of `tl4`'s track x 4537 (`rst_a`) | south as that track to `tl4`'s drawn piece (from y 3895); a second pad on it at (4537,3463) | **drawn** (below) |
-| y 2985 `tl5_w3505` | about (4450,2985) | not followed | 2.1x only: not drawn |
+| y 2985 `clk_lc` | about (4450,2985) | not followed | 2.1x only: not drawn |
 
 So of the four joins the first run listed as believed, none stands as listed: `tl4_w4068` was
 put on the row y 2985 from the y of its corner (4630,2988), and it is on the row y 2767
@@ -560,8 +560,8 @@ lies outside it).
 | `tl4_w3113` | poly | (4967, 2846-2865) | ? | the row of T8's north pad |
 | `tl5_w3245` | poly | (4967, 2890-2909) | out | the NOR's output |
 | `rst_a` | poly | (4967, 2930-2950) | ? | the clear of latches a and b (T0); the row runs on west to the pad (4537,2940) of `tl4`'s track x 4537: the net is `rst_a` |
-| `tl5_w3505` | poly | (4967, 2975-2994) | ? | latch a's enable (T6) |
-| `tl5_w3505` | poly | (5683, 3712-3732) | ? | latch a's enable: the row of its second pad runs on east |
+| `clk_lc` | poly | (4967, 2975-2994) | ? | latch a's enable (T6) |
+| `clk_lc` | poly | (5683, 3712-3732) | ? | latch a's enable: the row of its second pad runs on east |
 | `tcw_m6320` | metal | (5683, 3650-3668) | in | latch c's data: T10's north piece leaves east |
 | `c4l_gab` | poly | (5683, 3862-3882) | ? | latch c's clear: the row from the north pad of T6's lower piece |
 | `tl5_w4503` | poly | (5683, 4580-4600) | out | latch c's inverse output |
@@ -840,7 +840,7 @@ From `tl6`: latch c's outputs reach `ras_o0_alt2` (through its inverter) and `tc
 
 ## Corrections from `tl4` (coordinator, from the handoffs of 2026-11-18, second batch)
 
-- `tl5_w3505`'s row y 2985 runs on west to the pad (4452,2985): the enable of `tl4`'s second latch.
+- `clk_lc`'s row y 2985 runs on west to the pad (4452,2985): the enable of `tl4`'s second latch.
 - `tl5_w3245`'s row y 2900 ends on the pad (4648,2898) of `tl4`'s track x 4581 = `tl5_w3245`, the set
   input of `tl4`'s pair at y 4645-5000 (the probable join of this file's Not done is drawn).
 - `tl3_e4243` (latch c's enable) is `tl3_e4243` = NOR(`rcs_mv`, `rst_ck`); the wire `tl5` called w2855 is `tl4_w3113`.

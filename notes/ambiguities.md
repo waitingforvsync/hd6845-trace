@@ -1315,7 +1315,7 @@ stretch over the box is `?M`), so the inverter's output is only the ripple count
 With that the two ends of this entry's thin metal no longer carry two drivers, and the 38 px over the latch node's box
 (y 16977-17015) are drawn `?M`, like the other four boxes on the metal: **latch B's data is `eof_w16213` = NOT
 `rst_lat`**, the latched R0 match outside reset, two inverters after `rst_a_n` (`lc1_w7733` = NOT((`eof_w16213` AND
-`lc2_w8646`) OR `lc2_w8215`), marked).
+`clk_lc`) OR `lc2_w8215`), marked).
 
 What the adopted reading rests on, and does not (the block's Ambiguities 256, 258; review round 94): (1) "no contact at
 (5622,8910)" rests on the build, on `lc3`'s reading of its two boxes and on the impossibility of three contacts on one

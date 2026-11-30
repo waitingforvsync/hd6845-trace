@@ -436,9 +436,9 @@ Round 4: no findings that change a connection.
   the pad (6254,8214) and is latch C's (and B's) clear; **latch D's data is `lc1_w7780`**. `lc1_w7170`'s
   metal T1 runs on to a pad (5232,8214) and a row west to a track down `lc2`'s west cluster: it is
   `lc2_w8474`, the clear of `lc2`'s counter. `lc1_w7990` drives `lc2`'s gate 9, whose output metal
-  re-enters at x 5118-5136 and runs far north. Wires crossing y 8067 with no port here: `lc2_w8646`
+  re-enters at x 5118-5136 and runs far north. Wires crossing y 8067 with no port here: `clk_lc`
   (x 6159-6177), `lc2_w8083` (poly x 6401-6415), `lc2_w8474` (x 6332-6350), `rst_ck` (
-  x 6422-6440), `lc2_w8341` (x 5508-5524), `lc2_w9124` (thin metal x 5967-5981), row 4's metal
+  x 6422-6440), `lc1_w7733` (x 5508-5524), `lc2_w9124` (thin metal x 5967-5981), row 4's metal
   (x 5422-5438). Geometry: in the `tl1_ub` instance the pad of `lc1_w7862` has its hole at (6105,8265)
   against (6115,8272) drawn.
 
@@ -493,7 +493,7 @@ Round 4: no findings that change a connection.
   `trace/eof.txt`): the row y 7552-7570 is one poly from the pad (6297,7561) west under six metals (no tap) to the pad
   (5537,7561), whose metal runs west and south on x 5467-5480, through the pad (5470,7866), east along y 7947-7960 and
   south on x 5510-5522 onto `lc2`'s metal at (5516,8067). As extracted since run 79: `lc1_w7733` = NOT((`eof_w16213` AND
-  `lc2_w8646`) OR `lc2_w8215`) (marked).
+  `clk_lc`) OR `lc2_w8215`) (marked).
 - Not done, "Cluster E, the rest: the thin metal x 5965-5982 (through; contact candidates (5971,7883), (5973,7856))":
   drawn by `eof` run 77 (piece `s4068`) from the corner (5974,7607) to y 8075 as `tl4_w4068`, with two `?M` stretches
   over tie boxes (y 7705-7750, y 7986-8022; AMB-072); no contact at either candidate (bars of 6-10 px, the two edges of
@@ -501,7 +501,7 @@ Round 4: no findings that change a connection.
   track U2 at (5799,6350); its driver is the inverter below latch C, `tl4_w4068` = NOT `lc2_w8822` (marked).
 - Drawn by `eof` run 79 (piece `en`) in this strip: the row y 7639-7657 between the pads (5558,7650) and (6165,7650),
   the metal x 6161-6175 north of y 8067 and its leg along y 7475 to x 5973 and north to `tl6`'s port (5972,6350): all
-  `lc2_w8646` = NOT `ck_out` (firm), the enable of latches B and C and (the wire `tl5` drew as w3505) of `tl5`'s latch a
+  `clk_lc` = NOT `ck_out` (firm), the enable of latches B and C and (the wire `tl5` drew as w3505) of `tl5`'s latch a
   and `tl4`'s upper latch. The leg lies on `rc_stepreq_n`'s poly row for 200 px without a contact.
 - Still undrawn here: other packages' ground inside `eof`'s strips (its Ambiguities 249, 255), among it the north edge
   of the NOR's VSS metal, which lies further north than it is drawn.

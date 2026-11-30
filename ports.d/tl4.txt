@@ -33,7 +33,7 @@ rc_l3   P  4967,2714-2733  in   the row of the pad (4822,2723), the east end of 
 tl3_e4243   P  4967,2801-2820  out  the row of the pad (4866,2812): tl3_e4243, the enable of tl5's latch c
 tl4_w3113   P  4967,2846-2865  out  the row of the pad (4823,2855): tl4_w3113
 tl5_w3245   P  4967,2890-2909  in   the row of the pad (4648,2898) at the north end of the track x 4581 (tl5_w3245)
-tl5_w3505   P  4967,2976-2996  in   the second latch's enable: the row of the north pad (4452,2985) of the track x 4452's north piece; tl5's row of the pad (5494,2985)
+clk_lc   P  4967,2976-2996  in   the second latch's enable: the row of the north pad (4452,2985) of the track x 4452's north piece; tl5's row of the pad (5494,2985)
 c4l_l3   P  4967,5447-5467  out  the strong inverter's row: tl5's row of the pad (5538,5457) (c4l_l3)
 tl4_w5068   P  4967,5490-5510  out  the row of the pad (4625,5504): tl5's row of the pad (5493,5500) (tl4_w5068)
 tc1_o3527   P  4967,5534-5553  in   the row of the pad (4497,5547), the north end of the jumper x 4497 (tc1_o3527)

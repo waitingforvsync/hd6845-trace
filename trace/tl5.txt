@@ -17,8 +17,8 @@
 # tools/cellcheck.py tl1_ua / tl1_ub (clean shot): 8-11 % bad blocks, all under RB or dirt;
 # rdp3_cmp.py 4900,3340:5210,3810 --offsets "0,0 0,477 0,954": the copies differ only under RB.
 #   tl5_w3364 = NOT wl_h1
-#   tl5_w3550 = NOT( wl_h1 AND tl5_w3505  OR  tl5_w3680 )
-#   tl5_w3680 = NOT( rst_a  OR  tl5_w3505 AND tl5_w3364  OR  tl5_w3550 )
+#   tl5_w3550 = NOT( wl_h1 AND clk_lc  OR  tl5_w3680 )
+#   tl5_w3680 = NOT( rst_a  OR  clk_lc AND tl5_w3364  OR  tl5_w3550 )
 #   tl5_w3841 = NOT tl5_w3680
 #   tl5_w4027 = NOT( tl5_w3680 AND tl4_w4068  OR  tl5_w4160 )
 #   tl5_w4160 = NOT( rst_a  OR  tl4_w4068 AND tl5_w3841  OR  tl5_w4027 )
@@ -70,7 +70,7 @@ M 5494,2973 y3734                     # T6 from its north pad (5494,2985), drawn
 P 5195,3712:5683,3732
 P 5474,3705:5514,3740
 C 5494,3722
-N M 5494,3610 tl5_w3505
+N M 5494,3610 clk_lc
 # the three-input gate's node: its box poly runs east along y 3541-3560 to the pad (5580,3550),
 # the south end of the piece of T8 from the NOR's gate 2 pad (5580,3290) (bare ground south of
 # the pad); that metal is drawn with the NOR

@@ -540,8 +540,8 @@ B 4806,5359:4834,5389
 # the latch at y 3906-4390 but laid out by hand (no findcell match), strapped by two short metals
 # (x 4680-4704, y 3235-3718; x 4851-4881, y 3380-3628).
 #   tl4_w3245 = NOT tl3_e4243                                              (data inverter)
-#   tl4_w3390 = NOT( tl3_e4243 AND tl5_w3505  OR  rst_a  OR  tl4_w3178 )
-#   tl4_w3178 = NOT( tl4_w3245 AND tl5_w3505  OR  tl4_w3390 )
+#   tl4_w3390 = NOT( tl3_e4243 AND clk_lc  OR  rst_a  OR  tl4_w3178 )
+#   tl4_w3178 = NOT( tl4_w3245 AND clk_lc  OR  tl4_w3390 )
 # Views h1-h7_*.png (6x, three shots), k1/k2_*.png (bus field 2.75x); profiles in the notes.
 # In this column a diffusion's edges under a poly plate show as dark lines across the plate.
 # rails, between the pieces drawn above
@@ -567,12 +567,12 @@ P 4788,3265:4812,3357
 M 4452,2975 y3648 w=14
 # its north end: a pad with a contact (4452,2985); the poly row y 2976-2996 goes on east from it,
 # under the corner of tl4_w4068's metal (no contact) and under the wide metal y 2955-2997 east
-# of x 4730, to the strip's east edge: tl5's row of latch a's enable, tl5_w3505 (m1-m4.png;
+# of x 4730, to the strip's east edge: tl5's row of latch a's enable, clk_lc (m1-m4.png;
 # px.py row 2986 4700 4980 6 acid1b: salmon all the way)
 P 4436,2970:4472,3000
 C 4452,2985
 P 4462,2976:4972,2996
-N M 4452,3520 tl5_w3505
+N M 4452,3520 clk_lc
 P 4438,3400:4474,3430
 C 4455,3415
 P 4465,3406:4622,3427

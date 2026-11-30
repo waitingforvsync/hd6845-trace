@@ -45,7 +45,7 @@ is the build of `tl1_ub`'s tie (`lb`, run 14), here in the corner of the node's 
 against the box on two sides. No transistor and no connection changes (`tools/sameconn.py 7895f382`: connections
 identical, the package alone and every trace file); nine uncertain items are replaced by firm ones (1,209 -> 1,200
 in the whole trace). **The second latch's three equations are FIRM**: `tl4_w3245` = NOT `tl3_e4243`, `tl4_w3390` =
-NOT(`tl3_e4243` AND `tl5_w3505` OR `rst_a` OR `tl4_w3178`), `tl4_w3178` = NOT(`tl4_w3245` AND `tl5_w3505` OR
+NOT(`tl3_e4243` AND `clk_lc` OR `rst_a` OR `tl4_w3178`), `tl4_w3178` = NOT(`tl4_w3245` AND `clk_lc` OR
 `tl4_w3390`) (`tools/unsure.py --equations`: 1,043 of 1,464 firm, was 1,040). What is seen and what is not is under
 Logic, "The second latch's three ties".
 
@@ -250,7 +250,7 @@ transistors, 47 in all), laid out by hand and strapped by two short metals: `tl4
 `tl4_w3390` and `tl4_w3178` below. Inputs identified, no merged equation changed: `tl4_w3178`
 (the top NOR's second input) is this latch's inverse output; its data is `tl3_e4243` (the top
 NOR's first input), its clear `rst_a` (the clear of the latch at y 3906-4390 and of `tl5`'s
-latches a and b) and its enable `tl5_w3505` (`tl5`'s latch a's enable: one poly row along
+latches a and b) and its enable `clk_lc` (`tl5`'s latch a's enable: one poly row along
 y 2976-2996 from `tl5`'s pad (5494,2985) to the pad (4452,2985) here).
 Before that, 2026-11-17 23:31 -0600: **eight units.** Traced in the fifth run: the three units
 below the pair, y 4990-5450 (7 transistors, 36 in all): a two-input NOR (`tl4_w5068`), an
@@ -269,8 +269,8 @@ extraction: 0 errors, 0 warnings.
 ```
 tl4_w3113 = NOR(tl3_e4243, tl4_w3178)                             firm   (tl3_e4243: the wire `tl4` called w3070 until the seventh run, an alias now)
 tl4_w3245 = NOT tl3_e4243                                         marked: the load's tie
-tl4_w3390 = NOT( tl3_e4243 AND tl5_w3505  OR  rst_a  OR  tl4_w3178 )   marked: the load ties (the lower one carries tl4_w3178 to this gate)
-tl4_w3178 = NOT( tl4_w3245 AND tl5_w3505  OR  tl4_w3390 )         marked: the load ties (the upper one carries tl4_w3390 to this gate, the inverter's tl4_w3245)
+tl4_w3390 = NOT( tl3_e4243 AND clk_lc  OR  rst_a  OR  tl4_w3178 )   marked: the load ties (the lower one carries tl4_w3178 to this gate)
+tl4_w3178 = NOT( tl4_w3245 AND clk_lc  OR  tl4_w3390 )         marked: the load ties (the upper one carries tl4_w3390 to this gate, the inverter's tl4_w3245)
 rcs_e3    = NOT bd1_n2                                         firm (run 13: the load's tie is read at its own place)
 tl4_w3928 = NOT tl4_w4025                                         firm
 tl4_w4113 = NOT( tl4_w4025 AND tl4_w4068  OR  tl4_w4243 )         marked: the two load ties
@@ -293,7 +293,7 @@ The pair at y 4645-5000 is a set/reset latch: `tl5_w3245` AND `ck_out` both high
 or `tl4_w4545` pull `tl4_w4850` low again. `tl4_w4850` leaves south on the
 track x 4581; `tl4_w4686` goes no further than the pair (its thin metal ends on the lower gate's pad).
 
-**The second latch (y 3225-3765)**: open while `tl5_w3505` is high, it takes `tl3_e4243`
+**The second latch (y 3225-3765)**: open while `clk_lc` is high, it takes `tl3_e4243`
 (`tl4_w3390` = NOT data, `tl4_w3178` = data, when open and not cleared); `rst_a` high
 forces `tl4_w3390` low. Only the side `tl4_w3178` leaves it, on the track x 4410 to the top
 NOR, so `tl4_w3113` = NOR(`tl3_e4243`, `tl4_w3178`) is NOR(the latch's data, the latch's
@@ -592,8 +592,8 @@ circuit, whose two halves are joined by two short metals.
 
 ```
 tl4_w3245 = NOT tl3_e4243
-tl4_w3390 = NOT( tl3_e4243 AND tl5_w3505  OR  rst_a  OR  tl4_w3178 )
-tl4_w3178 = NOT( tl4_w3245 AND tl5_w3505  OR  tl4_w3390 )
+tl4_w3390 = NOT( tl3_e4243 AND clk_lc  OR  rst_a  OR  tl4_w3178 )
+tl4_w3178 = NOT( tl4_w3245 AND clk_lc  OR  tl4_w3390 )
 ```
 
 **What lies under the two metals** (`tools/railprof.py 4732 4772 3220 3790`, and
@@ -855,7 +855,7 @@ shot); overlay `oi1.png`.
 
 - **The foot**: a wide metal along y 2938-2997 (north edge: Ambiguity 12, review round 11) from x 4732 east across x 4967.
   `tl5_tracks.py h 2962 4732 4967` and `h 2985 4732 4967`: metal in both chips at every sample,
-  no hole. It lies on the rows y 2976-2996 (`tl5_w3505`) and y 2930-2950 (`rst_a`) without a contact.
+  no hole. It lies on the rows y 2976-2996 (`clk_lc`) and y 2930-2950 (`rst_a`) without a contact.
 - **The foot runs into RA.** RA's metal (x 4729-4775, drawn from y 3000) is the foot's
   continuation south: `px.py col 4752 2925 3030 3 metal,metal1,acid1b` has metal in both chips
   from y 2958 to y 3009 except two dark lines of 6 px, at y 2973-2976 and y 2994-2997, which
@@ -1516,7 +1516,7 @@ plate would hang, and in this latch the plates carry the signals on (Ambiguity 6
 any of the three boxes.
 
 **The equations after it** (`tools/unsure.py --equations`): `tl4_w3245` = NOT `tl3_e4243`, `tl4_w3390` =
-NOT(`rst_a` OR `tl3_e4243` AND `tl5_w3505` OR `tl4_w3178`) and `tl4_w3178` = NOT(`tl4_w3245` AND `tl5_w3505` OR
+NOT(`rst_a` OR `tl3_e4243` AND `clk_lc` OR `tl4_w3178`) and `tl4_w3178` = NOT(`tl4_w3245` AND `clk_lc` OR
 `tl4_w3390`) are FIRM (each was DEPENDS with no reading without the uncertain items).
 
 ### The pair's two joins, read at their own places (traced 2026-11-29, run 18; firm)
@@ -1761,7 +1761,7 @@ The wires drawn to the strip's edges (the same list is `ports.d/tl4.txt`; `tools
 | `vcc` | metal | (4754-4801, 6350) | - | RB's leg, on south |
 | `vss` | metal | (4841-4888, 6350) | - | RC's leg, on south |
 | `vss` | metal | (4967, 2938-2997) and (4949-4967, 2500) | - | RA's supply: the foot, on east, and the vertical x 4949-4995, on north to the band |
-| `tl5_w3505` | poly | (4967, 2976-2996) | in | the second latch's enable |
+| `clk_lc` | poly | (4967, 2976-2996) | in | the second latch's enable |
 | `c4l_l3` | poly | (4967, 5447-5467) | out | `c4l_l3` |
 | `tl4_w5068` | poly | (4967, 5490-5510) | out | `tl4_w5068` |
 | `tc1_o3527` | poly | (4967, 5534-5553) | in | `tc1_o3527` |
@@ -1776,7 +1776,7 @@ The tracks, as far as each is drawn:
 |---|---|---|
 | `tl3_e4243` (the wire `tl4` called w3070) | metal x 4318 | north of the pad (4320,3070) to a corner (4321,2771) and east to pad A (4410,2767) (eighth run); from the pad (4320,3070) south through the pad (4320,3372), the second latch's data row, to a corner (4318,4247) and west out of the strip at (4250,4246): drawn whole |
 | `tl4_w3178` | metal x 4410 | from the pad (4413,3178) south to the pad (4413,3592), the second latch's output row: drawn whole |
-| `tl5_w3505` | metal x 4452 (north piece) | from the pad (4452,2985) south through the pad (4455,3415) to the pad (4455,3635): drawn whole, with the row east from the north pad to the strip's edge |
+| `clk_lc` | metal x 4452 (north piece) | from the pad (4452,2985) south through the pad (4455,3415) to the pad (4455,3635): drawn whole, with the row east from the north pad to the strip's edge |
 | `tl4_w3245` | metal x 4680-4707 | from the pad (4690,3247) to the pad (4690,3703): drawn whole; it passes over two heavy boxes, (4684,3420) (Ambiguities 4) and the buried contact at y 3593, with no contact |
 | `tl4_w3390` | metal x 4851-4881 | from the plate's contact (4863,3390) to the pad (4863,3612): drawn whole |
 | `tl4_w3113` | metal x 4408 | from the pad (4410,3113) north to a corner (4411,2858), east to pad C (4454,2857): drawn whole (eighth run) |
@@ -2848,8 +2848,8 @@ Round 20: no findings.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
-- `tl5_w3505`, the enable of this strip's upper latch (and of `tl5`'s latch a), wherever its source is called open:
-  it is `lc2_w8646` = NOT `ck_out` (`eof` run 79, piece `en`; firm, no uncertain item), from `cdp3`'s inverter by
+- The enable of this strip's upper latch (and of `tl5`'s latch a; the wire `tl5` called w3505), wherever its source is
+  called open: it is `clk_lc` = NOT `ck_out` (`eof` run 79, piece `en`; firm, no uncertain item), from `cdp3`'s inverter by
   `lc2`'s metal x 6168 and `tl6`'s port (5972,6350).
 - `tl4_w4068`, the enable of this strip's latch whose output inverted is `c4l_l3`: its driver is the inverter below
   latch C of the left-centre strip, `tl4_w4068` = NOT `lc2_w8822` (`eof` run 77; marked, AMB-072). Read from the

@@ -37,7 +37,7 @@ P 5783,3641:5818,3676
 C 5800,3658
 P 5800,3658 x6212
 
-# ---- tl5_w3505 (latch a's enable): the row y 3722 ends on a pad (5712,3722), the north end of
+# ---- clk_lc (latch a's enable): the row y 3722 ends on a pad (5712,3722), the north end of
 # U0 (t1.png: closed east end x 5733, bare ground north); U0 south without a pad
 # (tl5_tracks.py v 5712 3735 6180: no hole) to its south pad (5712,6192) (t8.png); that pad's
 # poly east along y 6195 under U2, bw's x 5841 and the wide metal x 5890-5925 to a pad

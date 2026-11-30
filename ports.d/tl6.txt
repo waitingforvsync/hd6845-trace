@@ -4,7 +4,7 @@
 
 # West side (x 5683): tl5's east ports, under tl5's names (each is an alias of the net named in the note)
 tcw_m6320    M  5683,3652-3666  ?    = tcw_m6320: tl5's T10 metal (latch c's data) runs on east to the pad (5800,3658)
-tl5_w3505    P  5683,3712-3732  ?    latch a's enable: the row ends on U0's north pad (5712,3722)
+clk_lc    P  5683,3712-3732  ?    latch a's enable: the row ends on U0's north pad (5712,3722)
 c4l_gab    P  5683,3862-3882  ?    = c4l_gab: tl5's row y 3872 (latch c's clear)
 tl4_w5068    P  5683,4427-4447  ?    the row to U5's pad (5928,4437)
 tc1_o3527    P  5683,4470-4490  ?    = tc1_o3527: tl5's pad (5666,4480): the row to the pad (6010,4480) of the bus metal y 4482
@@ -46,7 +46,7 @@ ral_stb      M  6400,6318-6338  ?    the metal y 6328, on east as tc2's piece
 # South side (y 6350)
 ral_stb      M  5749-5761,6350  in   from the pad (5755,6322); driven from the south: ral_stb = NOR(lc1_w7733, lc3_m5756) in lc1's cluster E (eof run 78)
 tl4_w4068    M  5793-5805,6350  in   U2's south piece; driven from the south: the inverter below latch C, NOT lc2_w8822 (eof run 77; marked)
-tl5_w3505    M  5966-5978,6350  in   from the pad (5972,6193); driven from the south: lc2_w8646 = NOT ck_out (eof run 79, piece en)
+clk_lc    M  5966-5978,6350  in   from the pad (5972,6193); the wire tl5 called w3505; driven from the south: NOT ck_out, cdp3's inverter (eof run 79, piece en)
 ck_out    M  6010-6022,6350  ?    from the pad (6016,6150)
 rst_ck        M  6099-6111,6350  in   from the corner (6105,6066); driven from the south (rst_ck, eof run 2)
 vss          M  5882-5934,6350  -    the wide ground metal's west leg
