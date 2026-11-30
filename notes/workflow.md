@@ -32,15 +32,6 @@ in the wave tables whose notes list what is left, or an item of the Re-read list
 `tools/claim.py list` first: a package that is claimed is taken. If what you want to do
 is not on the list, ask the coordinator to add it rather than inventing a region.
 
-Work on the shared tools (the merge gate, `tools/signals.py`, `tools/claim.py` and the
-like) is not in the master list: it is the repository's open **GitHub issues**
-(https://github.com/waitingforvsync/hd6845-trace/issues). To take one, say so in a comment
-on the issue first, so that two people do not fix the same thing; then fix it on a branch
-of its own and open a pull request that names the issue. The shared tools are the
-coordinator's files, so the gate refuses them in a package's merge: the coordinator
-reviews and merges the pull request. A tool problem you find while tracing goes in a new
-issue (or in your handoff's proposals), not in a fix on your package's branch.
-
 ### 2. Claim it: at once, before any tracing
 
 ```

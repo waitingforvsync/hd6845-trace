@@ -4535,3 +4535,12 @@ comment on one to take it, fix it on a branch of its own, open a pull request na
 (the gate refuses shared tools in a package's merge); a tool problem found while tracing goes in a new issue or the
 handoff, not in a fix on the package's branch. One line to the same effect in the README's Contributing section. Open now:
 #21, #22 (merge-gate gaps), #23 (rename records in `signals.py --docs`), #24 (dropped lines of the shared notes).
+
+## 2026-11-30 00:38 UTC  Tool fixes as GitHub issues: workflow step withdrawn
+
+The owner withdrew the previous entry's change (2026-11-30): `notes/workflow.md` step 1 and the README's Contributing
+line are back as they were before b4d6a161. The step told a tracer to take an issue by commenting on it, but an agent
+may not be able to: this session's GitHub token (fine-grained) cannot create issues, and commenting needs the same
+"Issues: write" permission; other contributors' agents use their own tokens, unknown here. So the step could stop an
+agent at its first move. Issues #21-#24 stay open; how they get picked up is not settled (options discussed: a comment or
+a draft pull request naming the issue as the way to take one; the owner's token given "Issues: write").
