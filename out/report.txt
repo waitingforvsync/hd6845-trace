@@ -1302,8 +1302,8 @@ transistors
   t1296 at   4991,  7824  W/L  110/24   -     gate rst_n        vss <-> rst_c
   t1297 at   4843,  7986  W/L   27/60   load  gate lc1_w7990    vcc <-> lc1_w7990
   t1298 at   4984,  7952  W/L   77/20   -     gate rst_c        vss <-> lc1_w7990
-  t1299 at   4828,  8096  W/L   68/40   load  gate cnt_gab      cnt_gab <-> vcc
-  t1300 at   4976,  8082  W/L  131/21   -     gate lc1_w7990    vss <-> cnt_gab
+  t1299 at   4828,  8096  W/L   68/40   load  gate rst_cnt      rst_cnt <-> vcc
+  t1300 at   4976,  8082  W/L  131/21   -     gate lc1_w7990    vss <-> rst_cnt
   t1301 at   4751,  8478  W/L   98/24   -     gate lc2_w8475    vss <-> n2256
   t1302 at   4751,  8520  W/L  108/21   -     gate lc2_w8298    lc2_w8552 <-> n2256
   t1303 at   4721,  8604  W/L   38/16   -     gate lc2_w8907    lc2_w8552 <-> vss
@@ -2877,7 +2877,7 @@ transistors
   t2871 at  12738,  7505  W/L   62/17   -     gate hsw3_m       hsw3_m_n <-> vss
   t2872 at  12666,  7430  W/L   48/27   -     gate hsw3_nx_n    hsw3_nx_g <-> vss
   t2873 at  12578,  7400  W/L   63/21   -     gate ck_b         hsw3_m <-> hsw3_nx_g
-  t2874 at  12824,  7434  W/L  121/21   -     gate cnt_gab      hsw3_m <-> hsw3_mb
+  t2874 at  12824,  7434  W/L  121/21   -     gate rst_cnt      hsw3_m <-> hsw3_mb
   t2875 at  12305,  7434  W/L   16/82   hold  gate vss          hsw3_q <-> hsw3_q_buf
   t2876 at  12108,  7540  W/L   57/21   -     gate hsw3_ci_n    hsw3_q_buf <-> hsw3_nx
   t2877 at  12108,  7598  W/L   57/23   -     gate hsw2_co      hsw3_nx <-> hsw3_q_n
@@ -2902,7 +2902,7 @@ transistors
   t2896 at  12738,  7982  W/L   62/17   -     gate hsw2_m       hsw2_m_n <-> vss
   t2897 at  12666,  7907  W/L   48/27   -     gate hsw2_nx_n    hsw2_nx_g <-> vss
   t2898 at  12578,  7878  W/L   63/21   -     gate ck_b         hsw2_m <-> hsw2_nx_g
-  t2899 at  12824,  7911  W/L  121/21   -     gate cnt_gab      hsw2_m <-> hsw2_mb
+  t2899 at  12824,  7911  W/L  121/21   -     gate rst_cnt      hsw2_m <-> hsw2_mb
   t2900 at  12305,  7911  W/L   16/82   hold  gate vss          hsw2_q <-> hsw2_q_buf
   t2901 at  12108,  8016  W/L   57/21   -     gate hsw2_ci_n    hsw2_q_buf <-> hsw2_nx
   t2902 at  12108,  8076  W/L   57/23   -     gate hsw1_co      hsw2_nx <-> hsw2_q_n
@@ -2928,7 +2928,7 @@ transistors
   t2922 at  12738,  8459  W/L   62/17   -     gate hsw1_m       hsw1_m_n <-> vss
   t2923 at  12666,  8384  W/L   48/27   -     gate hsw1_nx_n    hsw1_nx_g <-> vss
   t2924 at  12578,  8354  W/L   63/21   -     gate ck_b         hsw1_m <-> hsw1_nx_g
-  t2925 at  12824,  8388  W/L  121/21   -     gate cnt_gab      hsw1_m <-> hsw1_mb
+  t2925 at  12824,  8388  W/L  121/21   -     gate rst_cnt      hsw1_m <-> hsw1_mb
   t2926 at  12305,  8388  W/L   16/82   hold  gate vss          hsw1_q <-> hsw1_q_buf
   t2927 at  12108,  8494  W/L   57/21   -     gate hsw1_ci_n    hsw1_q_buf <-> hsw1_nx
   t2928 at  12108,  8552  W/L   57/23   -     gate hsw0_co      hsw1_nx <-> hsw1_q_n
@@ -2952,7 +2952,7 @@ transistors
   t2946 at  12738,  8936  W/L   62/17   -     gate hsw0_m       hsw0_m_n <-> vss
   t2947 at  12666,  8861  W/L   48/27   -     gate hsw0_nx_n    hsw0_nx_g <-> vss
   t2948 at  12578,  8832  W/L   63/21   -     gate ck_b         hsw0_m <-> hsw0_nx_g
-  t2949 at  12824,  8865  W/L  121/21   -     gate cnt_gab      hsw0_m <-> hsw0_mb
+  t2949 at  12824,  8865  W/L  121/21   -     gate rst_cnt      hsw0_m <-> hsw0_mb
   t2950 at  12305,  8865  W/L   16/82   hold  gate vss          hsw0_q <-> hsw0_q_buf
   t2951 at  12108,  8970  W/L   57/21   -     gate hsw0_ci_n    hsw0_q_buf <-> hsw0_nx
   t2952 at  12108,  9030  W/L   57/23   -     gate hsw_ci       hsw0_nx <-> hsw0_q_n
@@ -2977,7 +2977,7 @@ transistors
   t2971 at  12738,  9674  W/L   62/17   -     gate rc6_m        rc6_m_n <-> vss
   t2972 at  12666,  9599  W/L   48/27   -     gate rc6_nx_n     rc6_nx_g <-> vss
   t2973 at  12578,  9570  W/L   63/21   -     gate rc_ck_m      rc6_m <-> rc6_nx_g
-  t2974 at  12824,  9603  W/L  121/21   -     gate cnt_gab      rc6_m <-> rc6_mb
+  t2974 at  12824,  9603  W/L  121/21   -     gate rst_cnt      rc6_m <-> rc6_mb
   t2975 at  12305,  9603  W/L   16/82   hold  gate vss          rc6_q <-> rc6_q_buf
   t2976 at  12108,  9708  W/L   57/21   -     gate rc6_ci_n     rc6_q_buf <-> rc6_nx
   t2977 at  12108,  9768  W/L   57/23   -     gate rc5_co       rc6_nx <-> rc6_q_n
@@ -3003,7 +3003,7 @@ transistors
   t2997 at  12738, 10151  W/L   62/17   -     gate rc5_m        rc5_m_n <-> vss
   t2998 at  12666, 10076  W/L   48/27   -     gate rc5_nx_n     rc5_nx_g <-> vss
   t2999 at  12578, 10046  W/L   63/21   -     gate rc_ck_m      rc5_m <-> rc5_nx_g
-  t3000 at  12824, 10080  W/L  121/21   -     gate cnt_gab      rc5_m <-> rc5_mb
+  t3000 at  12824, 10080  W/L  121/21   -     gate rst_cnt      rc5_m <-> rc5_mb
   t3001 at  12305, 10080  W/L   16/82   hold  gate vss          rc5_q <-> rc5_q_buf
   t3002 at  12108, 10186  W/L   57/21   -     gate rc5_ci_n     rc5_q_buf <-> rc5_nx
   t3003 at  12108, 10244  W/L   57/23   -     gate rc4_co       rc5_nx <-> rc5_q_n
@@ -3027,7 +3027,7 @@ transistors
   t3021 at  12738, 10628  W/L   62/17   -     gate rc4_m        rc4_m_n <-> vss
   t3022 at  12666, 10553  W/L   48/27   -     gate rc4_nx_n     rc4_nx_g <-> vss
   t3023 at  12578, 10524  W/L   63/21   -     gate rc_ck_m      rc4_m <-> rc4_nx_g
-  t3024 at  12824, 10557  W/L  121/21   -     gate cnt_gab      rc4_m <-> rc4_mb
+  t3024 at  12824, 10557  W/L  121/21   -     gate rst_cnt      rc4_m <-> rc4_mb
   t3025 at  12305, 10557  W/L   16/82   hold  gate vss          rc4_q <-> rc4_q_buf
   t3026 at  12108, 10662  W/L   57/21   -     gate rc4_ci_n     rc4_q_buf <-> rc4_nx
   t3027 at  12108, 10722  W/L   57/23   -     gate rc_lo4_set   rc4_nx <-> rc4_q_n
@@ -3053,7 +3053,7 @@ transistors
   t3047 at  12738, 11191  W/L   62/17   -     gate rc3_m        rc3_m_n <-> vss
   t3048 at  12666, 11116  W/L   48/27   -     gate rc3_nx_n     rc3_nx_g <-> vss
   t3049 at  12578, 11086  W/L   63/21   -     gate rc_ck_m      rc3_m <-> rc3_nx_g
-  t3050 at  12824, 11120  W/L  121/21   -     gate cnt_gab      rc3_m <-> rc3_mb
+  t3050 at  12824, 11120  W/L  121/21   -     gate rst_cnt      rc3_m <-> rc3_mb
   t3051 at  12305, 11120  W/L   16/82   hold  gate vss          rc3_q <-> rc3_q_buf
   t3052 at  12108, 11226  W/L   57/21   -     gate rc3_ci_n     rc3_q_buf <-> rc3_nx
   t3053 at  12108, 11284  W/L   57/23   -     gate rc2_co       rc3_nx <-> rc3_q_n
@@ -3078,7 +3078,7 @@ transistors
   t3072 at  12740, 11669  W/L   62/17   -     gate rc2_m        rc2_m_n <-> vss
   t3073 at  12668, 11594  W/L   48/27   -     gate rc2_nx_n     rc2_nx_g <-> vss
   t3074 at  12580, 11564  W/L   63/21   -     gate rc_ck_m      rc2_m <-> rc2_nx_g
-  t3075 at  12825, 11598  W/L  121/21   -     gate cnt_gab      rc2_m <-> rc2_mb
+  t3075 at  12825, 11598  W/L  121/21   -     gate rst_cnt      rc2_m <-> rc2_mb
   t3076 at  12306, 11598  W/L   16/82   hold  gate vss          rc2_q <-> rc2_q_buf
   t3077 at  12108, 11704  W/L   57/21   -     gate rc2_ci_n     rc2_q_buf <-> rc2_nx
   t3078 at  12108, 11762  W/L   57/23   -     gate rc1_co       rc2_nx <-> rc2_q_n
@@ -3102,7 +3102,7 @@ transistors
   t3096 at  12740, 12146  W/L   62/17   -     gate rc1_m        rc1_m_n <-> vss
   t3097 at  12668, 12071  W/L   48/27   -     gate rc1_nx_n     rc1_nx_g <-> vss
   t3098 at  12580, 12042  W/L   63/21   -     gate rc_ck_m      rc1_m <-> rc1_nx_g
-  t3099 at  12825, 12075  W/L  121/21   -     gate cnt_gab      rc1_m <-> rc1_mb
+  t3099 at  12825, 12075  W/L  121/21   -     gate rst_cnt      rc1_m <-> rc1_mb
   t3100 at  12306, 12075  W/L   16/82   hold  gate vss          rc1_q <-> rc1_q_buf
   t3101 at  12108, 12180  W/L   57/21   -     gate rc1_ci_n     rc1_q_buf <-> rc1_nx
   t3102 at  12108, 12240  W/L   57/23   -     gate rc0_co       rc1_nx <-> rc1_q_n
@@ -3128,7 +3128,7 @@ transistors
   t3122 at  12740, 12623  W/L   62/17   -     gate rc0_m        rc0_m_n <-> vss
   t3123 at  12668, 12548  W/L   48/27   -     gate rc0_nx_n     rc0_nx_g <-> vss
   t3124 at  12580, 12518  W/L   63/21   -     gate rc_ck_m      rc0_m <-> rc0_nx_g
-  t3125 at  12825, 12552  W/L  121/21   -     gate cnt_gab      rc0_m <-> rc0_mb
+  t3125 at  12825, 12552  W/L  121/21   -     gate rst_cnt      rc0_m <-> rc0_mb
   t3126 at  12306, 12552  W/L   16/82   hold  gate vss          rc0_q <-> rc0_q_buf
   t3127 at  12108, 12658  W/L   57/21   -     gate rc0_ci_n     rc0_q_buf <-> rc0_nx
   t3128 at  12108, 12716  W/L   57/23   -     gate rc_ci        rc0_nx <-> rc0_q_n
@@ -3153,7 +3153,7 @@ transistors
   t3147 at  12740, 13274  W/L   62/17   -     gate hc7_m        hc7_m_n <-> vss
   t3148 at  12668, 13199  W/L   48/27   -     gate hc7_nx_n     hc7_nx_g <-> vss
   t3149 at  12580, 13170  W/L   63/21   -     gate ck_b         hc7_m <-> hc7_nx_g
-  t3150 at  12825, 13203  W/L  121/21   -     gate cnt_gab      hc7_m <-> hc7_mb
+  t3150 at  12825, 13203  W/L  121/21   -     gate rst_cnt      hc7_m <-> hc7_mb
   t3151 at  12306, 13203  W/L   16/82   hold  gate vss          hc7_q <-> hc7_q_buf
   t3152 at  12108, 13308  W/L   57/21   -     gate hc7_ci_n     hc7_q_buf <-> hc7_nx
   t3153 at  12108, 13368  W/L   57/23   -     gate hc6_co       hc7_nx <-> hc7_q_n
@@ -3177,7 +3177,7 @@ transistors
   t3171 at  12740, 13752  W/L   62/17   -     gate hc6_m        hc6_m_n <-> vss
   t3172 at  12668, 13677  W/L   48/27   -     gate hc6_nx_n     hc6_nx_g <-> vss
   t3173 at  12580, 13648  W/L   63/21   -     gate ck_b         hc6_nx_g <-> hc6_m
-  t3174 at  12825, 13681  W/L  121/21   -     gate cnt_gab      hc6_m <-> hc6_mb
+  t3174 at  12825, 13681  W/L  121/21   -     gate rst_cnt      hc6_m <-> hc6_mb
   t3175 at  12306, 13681  W/L   16/82   hold  gate vss          hc6_q <-> hc6_q_buf
   t3176 at  12108, 13786  W/L   57/21   -     gate hc6_ci_n     hc6_q_buf <-> hc6_nx
   t3177 at  12108, 13846  W/L   57/23   -     gate hc5_co       hc6_nx <-> hc6_q_n
@@ -3203,7 +3203,7 @@ transistors
   t3197 at  12740, 14228  W/L   62/17   -     gate hc5_m        hc5_m_n <-> vss
   t3198 at  12668, 14153  W/L   48/27   -     gate hc5_nx_n     hc5_nx_g <-> vss
   t3199 at  12580, 14124  W/L   63/21   -     gate ck_b         hc5_m <-> hc5_nx_g
-  t3200 at  12825, 14157  W/L  121/21   -     gate cnt_gab      hc5_m <-> hc5_mb
+  t3200 at  12825, 14157  W/L  121/21   -     gate rst_cnt      hc5_m <-> hc5_mb
   t3201 at  12306, 14157  W/L   16/82   hold  gate vss          hc5_q <-> hc5_q_buf
   t3202 at  12108, 14262  W/L   57/21   -     gate hc5_ci_n     hc5_q_buf <-> hc5_nx
   t3203 at  12108, 14322  W/L   57/23   -     gate hc4_co       hc5_nx <-> hc5_q_n
@@ -3227,7 +3227,7 @@ transistors
   t3221 at  12740, 14705  W/L   62/17   -     gate hc4_m        hc4_m_n <-> vss
   t3222 at  12668, 14630  W/L   48/27   -     gate hc4_nx_n     hc4_nx_g <-> vss
   t3223 at  12580, 14600  W/L   63/21   -     gate ck_b         hc4_m <-> hc4_nx_g
-  t3224 at  12825, 14634  W/L  121/21   -     gate cnt_gab      hc4_m <-> hc4_mb
+  t3224 at  12825, 14634  W/L  121/21   -     gate rst_cnt      hc4_m <-> hc4_mb
   t3225 at  12306, 14634  W/L   16/82   hold  gate vss          hc4_q <-> hc4_q_buf
   t3226 at  12108, 14740  W/L   57/21   -     gate hc4_ci_n     hc4_q_buf <-> hc4_nx
   t3227 at  12108, 14798  W/L   57/23   -     gate hc_lo4_set   hc4_nx <-> hc4_q_n
@@ -3252,7 +3252,7 @@ transistors
   t3246 at  12740, 15248  W/L   62/17   -     gate hc3_m        hc3_m_n <-> vss
   t3247 at  12668, 15173  W/L   48/27   -     gate hc3_nx_n     hc3_nx_g <-> vss
   t3248 at  12580, 15144  W/L   63/21   -     gate ck_b         hc3_m <-> hc3_nx_g
-  t3249 at  12825, 15177  W/L  121/21   -     gate cnt_gab      hc3_m <-> hc3_mb
+  t3249 at  12825, 15177  W/L  121/21   -     gate rst_cnt      hc3_m <-> hc3_mb
   t3250 at  12306, 15177  W/L   16/82   hold  gate vss          hc3_q <-> hc3_q_buf
   t3251 at  12108, 15282  W/L   57/21   -     gate hc3_ci_n     hc3_q_buf <-> hc3_nx
   t3252 at  12108, 15342  W/L   57/23   -     gate hc2_co       hc3_nx <-> hc3_q_n
@@ -3278,7 +3278,7 @@ transistors
   t3272 at  12740, 15725  W/L   62/17   -     gate hc2_m        hc2_m_n <-> vss
   t3273 at  12668, 15650  W/L   48/27   -     gate hc2_nx_n     hc2_nx_g <-> vss
   t3274 at  12580, 15620  W/L   63/21   -     gate ck_b         hc2_m <-> hc2_nx_g
-  t3275 at  12825, 15654  W/L  121/21   -     gate cnt_gab      hc2_m <-> hc2_mb
+  t3275 at  12825, 15654  W/L  121/21   -     gate rst_cnt      hc2_m <-> hc2_mb
   t3276 at  12306, 15654  W/L   16/82   hold  gate vss          hc2_q <-> hc2_q_buf
   t3277 at  12108, 15760  W/L   57/21   -     gate hc2_ci_n     hc2_q_buf <-> hc2_nx
   t3278 at  12108, 15818  W/L   57/23   -     gate hc1_co       hc2_nx <-> hc2_q_n
@@ -3303,7 +3303,7 @@ transistors
   t3297 at  12740, 16202  W/L   62/17   -     gate hc1_m        hc1_m_n <-> vss
   t3298 at  12668, 16127  W/L   48/27   -     gate hc1_nx_n     hc1_nx_g <-> vss
   t3299 at  12580, 16098  W/L   63/21   -     gate ck_b         hc1_m <-> hc1_nx_g
-  t3300 at  12825, 16131  W/L  121/21   -     gate cnt_gab      hc1_m <-> hc1_mb
+  t3300 at  12825, 16131  W/L  121/21   -     gate rst_cnt      hc1_m <-> hc1_mb
   t3301 at  12306, 16131  W/L   16/82   hold  gate vss          hc1_q <-> hc1_q_buf
   t3302 at  12108, 16236  W/L   57/21   -     gate hc1_ci_n     hc1_q_buf <-> hc1_nx
   t3303 at  12108, 16296  W/L   57/23   -     gate hc0_co       hc1_nx <-> hc1_q_n
@@ -3327,7 +3327,7 @@ transistors
   t3321 at  12740, 16679  W/L   62/17   -     gate hc0_m        hc0_m_n <-> vss
   t3322 at  12668, 16604  W/L   48/27   -     gate hc0_nx_n     hc0_nx_g <-> vss
   t3323 at  12580, 16574  W/L   63/21   -     gate ck_b         hc0_m <-> hc0_nx_g
-  t3324 at  12826, 16608  W/L  121/21   -     gate cnt_gab      hc0_m <-> hc0_mb
+  t3324 at  12826, 16608  W/L  121/21   -     gate rst_cnt      hc0_m <-> hc0_mb
   t3325 at  12307, 16608  W/L   16/82   hold  gate vss          hc0_q <-> hc0_q_buf
   t3326 at  12110, 16714  W/L   57/21   -     gate hc0_ci_n     hc0_q_buf <-> hc0_nx
   t3327 at  12110, 16772  W/L   57/23   -     gate hc_ci        hc0_nx <-> hc0_q_n
@@ -4040,7 +4040,7 @@ transistors
   t4034 at  14157,  1192  W/L  690/16   -     gate ra0_pd       vss <-> ra0
   t4035 at  14054,  4271  W/L   35/50   load  gate ral_n1_s0    vcc <-> ral_n1_s0
   t4036 at  14061,  4333  W/L   94/22   -     gate ral_a_s0     ral_n1_s0 <-> vss
-  t4037 at  14160,  4399  W/L   94/20   -     gate cnt_gab      ral_n1_s0 <-> vss
+  t4037 at  14160,  4399  W/L   94/20   -     gate rst_cnt      ral_n1_s0 <-> vss
   t4038 at  14330,  4298  W/L   60/37   load  gate ra0_drv_in   vcc <-> ra0_drv_in
   t4039 at  14332,  4410  W/L  199/22   -     gate ral_n1_s0    vss <-> ra0_drv_in
   t4040 at  14245,  4487  W/L   16/90   hold  gate vss          ral_a_s0 <-> ra0_drv_in
@@ -4260,7 +4260,7 @@ transistors
   t4254 at  14058, 19050  W/L  417/41   field gate clk          vss <-> clk
   t4255 at  14488,  4271  W/L   35/50   load  gate ral_n1_s1    vcc <-> ral_n1_s1
   t4256 at  14495,  4333  W/L   94/22   -     gate ral_a_s1     vss <-> ral_n1_s1
-  t4257 at  14594,  4399  W/L   94/20   -     gate cnt_gab      vss <-> ral_n1_s1
+  t4257 at  14594,  4399  W/L   94/20   -     gate rst_cnt      vss <-> ral_n1_s1
   t4258 at  14679,  4487  W/L   16/90   hold  gate vss          ral_a_s1 <-> ra1_drv_in
   t4259 at  14480,  4468  W/L   68/25   -     gate ral_stb      ral_a_s1 <-> rax_o1
   t4260 at  14639,  6301  W/L   70/28   -     gate wr_r5        r5_b3_a <-> db_b3
@@ -4341,7 +4341,7 @@ transistors
   t4335 at  14746,  1776  W/L  133/42   load  gate ra0_pd       ra0_pd <-> vcc
   t4336 at  14922,  4271  W/L   35/50   load  gate ral_n1_s2    vcc <-> ral_n1_s2
   t4337 at  14929,  4333  W/L   94/22   -     gate ral_a_s2     ral_n1_s2 <-> vss
-  t4338 at  15028,  4399  W/L   94/20   -     gate cnt_gab      ral_n1_s2 <-> vss
+  t4338 at  15028,  4399  W/L   94/20   -     gate rst_cnt      ral_n1_s2 <-> vss
   t4339 at  14764,  4298  W/L   60/37   load  gate ra1_drv_in   vcc <-> ra1_drv_in
   t4340 at  14766,  4410  W/L  199/22   -     gate ral_n1_s1    vss <-> ra1_drv_in
   t4341 at  14914,  4468  W/L   68/25   -     gate ral_stb      ral_a_s2 <-> rax_o2
@@ -4399,7 +4399,7 @@ transistors
   t4393 at  15718,  1191  W/L  690/16   -     gate ra1_pd       vss <-> ra1
   t4394 at  15486,  4271  W/L   35/50   load  gate ral_n1_s3    ral_n1_s3 <-> vcc
   t4395 at  15492,  4333  W/L   94/22   -     gate ral_a_s3     ral_n1_s3 <-> vss
-  t4396 at  15591,  4399  W/L   94/20   -     gate cnt_gab      ral_n1_s3 <-> vss
+  t4396 at  15591,  4399  W/L   94/20   -     gate rst_cnt      ral_n1_s3 <-> vss
   t4397 at  15676,  4487  W/L   16/90   hold  gate vss          ral_a_s3 <-> ra3_drv_in
   t4398 at  15476,  4468  W/L   68/25   -     gate ral_stb      ral_a_s3 <-> rax_o3
   t4399 at  15732,  5792  W/L   67/42   load  gate hsw_eq_r3    hsw_eq_r3 <-> vcc
@@ -4547,7 +4547,7 @@ transistors
   t4541 at  15504, 18315  W/L   27/106  load  gate rs_b         vcc <-> rs_b
   t4542 at  15920,  4271  W/L   35/50   load  gate ral_n1_s4    vcc <-> ral_n1_s4
   t4543 at  15926,  4333  W/L   94/22   -     gate ral_a_s4     ral_n1_s4 <-> vss
-  t4544 at  16025,  4399  W/L   94/20   -     gate cnt_gab      ral_n1_s4 <-> vss
+  t4544 at  16025,  4399  W/L   94/20   -     gate rst_cnt      ral_n1_s4 <-> vss
   t4545 at  15764,  4410  W/L  199/22   -     gate ral_n1_s3    vss <-> ra3_drv_in
   t4546 at  15761,  4298  W/L   60/37   load  gate ra3_drv_in   vcc <-> ra3_drv_in
   t4547 at  15910,  4468  W/L   68/25   -     gate ral_stb      ral_a_s4 <-> rax_o4
@@ -5219,7 +5219,7 @@ gates
   rst          = NOR(lpstb_b, res_b)
   rst_c        = NOT rst_n
   rst_n        = NOT rst
-  cnt_gab      = NOT lc1_w7990
+  rst_cnt      = NOT lc1_w7990
   lc2_w9034    = NOT((lc2_w8298 & lc2_w8862) | (lc2_w8862 & lc2_w8914))
   lc2_w8725    = NOT((lc2_w8475 & lc2_w8692) | lc2_w8552)
   lc2_w8914    = NOT((lc2_w8298 & lc2_w8862) | lc2_w8992)
@@ -6262,7 +6262,7 @@ gates
   r1_b7_n2     = NOT r1_b7_a
   h_eq_r0_q_n  = NOT h_eq_r0_q
   h_eq_r0half_q = NOT((ck_out & h_eq_r0half_n) | eof_w16432 | rst_a)
-  ral_n1_s0    = NOR(cnt_gab, ral_a_s0)
+  ral_n1_s0    = NOR(ral_a_s0, rst_cnt)
   r5c_b2_x     = NOT((r5_b2_q & sl2) | r5c_b2_nor)
   r5c_b2_nor   = NOR(r5_b2_q, sl2)
   r5_b2_n2     = NOT r5_b2_a
@@ -6287,7 +6287,7 @@ gates
   r1c_b0_nor   = NOR(hc0, r1_b0_q)
   r1_b0_n2     = NOT r1_b0_a
   ar0_n2       = NOT ar0_a
-  ral_n1_s1    = NOR(cnt_gab, ral_a_s1)
+  ral_n1_s1    = NOR(ral_a_s1, rst_cnt)
   r5c_b3_x     = NOT((r5_b3_q & sl3) | r5c_b3_nor)
   r5c_b3_nor   = NOR(r5_b3_q, sl3)
   r5_b3_n2     = NOT r5_b3_a
@@ -6322,7 +6322,7 @@ gates
   rsel9_n      = NOT rsel9
   rsel7_n      = NOT rsel7
   rsel11_n     = NOT rsel11
-  ral_n1_s2    = NOR(cnt_gab, ral_a_s2)
+  ral_n1_s2    = NOR(ral_a_s2, rst_cnt)
   r5c_b4_x     = NOT((r5_b4_q & sl4) | r5c_b4_nor)
   r5c_b4_nor   = NOR(r5_b4_q, sl4)
   r7c_b4_x     = NOT((r7_b4_q & rc4) | r7c_b4_nor)
@@ -6373,7 +6373,7 @@ gates
   r1_b2_n2     = NOT r1_b2_a
   ar2_n2       = NOT ar2_a
   rs_a         = NOT rs
-  ral_n1_s3    = NOR(cnt_gab, ral_a_s3)
+  ral_n1_s3    = NOR(ral_a_s3, rst_cnt)
   hsw_eq_r3    = NOR(r3c_b0_x, r3c_b1_x, r3c_b2_x, r3c_b3_x)
   r3c_b0_x     = NOT((hsw0 & r3_b0_q) | r3c_b0_nor)
   r3c_b0_nor   = NOR(hsw0, r3_b0_q)
@@ -6400,7 +6400,7 @@ gates
   rsel13_bn    = NOT rsel13
   rs_c         = NOT rs_b
   rs_b         = NOT rs_a
-  ral_n1_s4    = NOR(cnt_gab, ral_a_s4)
+  ral_n1_s4    = NOR(ral_a_s4, rst_cnt)
   r3c_b1_x     = NOT((hsw1 & r3_b1_q) | r3c_b1_nor)
   r3c_b1_nor   = NOR(hsw1, r3_b1_q)
   r3_b1_n2     = NOT r3_b1_a
@@ -6927,97 +6927,97 @@ not part of a static gate
   t2854 at 11928,5679 gate wr_r3: db_b5 <-> r3_b5_a
   t2868 at 12958,7432 gate ck_a: hsw3_q <-> hsw3_d
   t2873 at 12578,7400 gate ck_b: hsw3_m <-> hsw3_nx_g
-  t2874 at 12824,7434 gate cnt_gab: hsw3_m <-> hsw3_mb
+  t2874 at 12824,7434 gate rst_cnt: hsw3_m <-> hsw3_mb
   t2876 at 12108,7540 gate hsw3_ci_n: hsw3_q_buf <-> hsw3_nx
   t2877 at 12108,7598 gate hsw2_co: hsw3_nx <-> hsw3_q_n
   t2893 at 12958,7910 gate ck_a: hsw2_q <-> hsw2_d
   t2898 at 12578,7878 gate ck_b: hsw2_m <-> hsw2_nx_g
-  t2899 at 12824,7911 gate cnt_gab: hsw2_m <-> hsw2_mb
+  t2899 at 12824,7911 gate rst_cnt: hsw2_m <-> hsw2_mb
   t2901 at 12108,8016 gate hsw2_ci_n: hsw2_q_buf <-> hsw2_nx
   t2902 at 12108,8076 gate hsw1_co: hsw2_nx <-> hsw2_q_n
   t2919 at 12958,8386 gate ck_a: hsw1_q <-> hsw1_d
   t2924 at 12578,8354 gate ck_b: hsw1_m <-> hsw1_nx_g
-  t2925 at 12824,8388 gate cnt_gab: hsw1_m <-> hsw1_mb
+  t2925 at 12824,8388 gate rst_cnt: hsw1_m <-> hsw1_mb
   t2927 at 12108,8494 gate hsw1_ci_n: hsw1_q_buf <-> hsw1_nx
   t2928 at 12108,8552 gate hsw0_co: hsw1_nx <-> hsw1_q_n
   t2943 at 12958,8864 gate ck_a: hsw0_q <-> hsw0_d
   t2948 at 12578,8832 gate ck_b: hsw0_m <-> hsw0_nx_g
-  t2949 at 12824,8865 gate cnt_gab: hsw0_m <-> hsw0_mb
+  t2949 at 12824,8865 gate rst_cnt: hsw0_m <-> hsw0_mb
   t2951 at 12108,8970 gate hsw0_ci_n: hsw0_q_buf <-> hsw0_nx
   t2952 at 12108,9030 gate hsw_ci: hsw0_nx <-> hsw0_q_n
   t2968 at 12958,9602 gate rc_ck_s: rc6_q <-> rc6_d
   t2973 at 12578,9570 gate rc_ck_m: rc6_m <-> rc6_nx_g
-  t2974 at 12824,9603 gate cnt_gab: rc6_m <-> rc6_mb
+  t2974 at 12824,9603 gate rst_cnt: rc6_m <-> rc6_mb
   t2976 at 12108,9708 gate rc6_ci_n: rc6_q_buf <-> rc6_nx
   t2977 at 12108,9768 gate rc5_co: rc6_nx <-> rc6_q_n
   t2994 at 12958,10078 gate rc_ck_s: rc5_q <-> rc5_d
   t2999 at 12578,10046 gate rc_ck_m: rc5_m <-> rc5_nx_g
-  t3000 at 12824,10080 gate cnt_gab: rc5_m <-> rc5_mb
+  t3000 at 12824,10080 gate rst_cnt: rc5_m <-> rc5_mb
   t3002 at 12108,10186 gate rc5_ci_n: rc5_q_buf <-> rc5_nx
   t3003 at 12108,10244 gate rc4_co: rc5_nx <-> rc5_q_n
   t3018 at 12958,10556 gate rc_ck_s: rc4_q <-> rc4_d
   t3023 at 12578,10524 gate rc_ck_m: rc4_m <-> rc4_nx_g
-  t3024 at 12824,10557 gate cnt_gab: rc4_m <-> rc4_mb
+  t3024 at 12824,10557 gate rst_cnt: rc4_m <-> rc4_mb
   t3026 at 12108,10662 gate rc4_ci_n: rc4_q_buf <-> rc4_nx
   t3027 at 12108,10722 gate rc_lo4_set: rc4_nx <-> rc4_q_n
   t3044 at 12958,11118 gate rc_ck_s: rc3_q <-> rc3_d
   t3049 at 12578,11086 gate rc_ck_m: rc3_m <-> rc3_nx_g
-  t3050 at 12824,11120 gate cnt_gab: rc3_m <-> rc3_mb
+  t3050 at 12824,11120 gate rst_cnt: rc3_m <-> rc3_mb
   t3052 at 12108,11226 gate rc3_ci_n: rc3_q_buf <-> rc3_nx
   t3053 at 12108,11284 gate rc2_co: rc3_nx <-> rc3_q_n
   t3069 at 12958,11596 gate rc_ck_s: rc2_q <-> rc2_d
   t3074 at 12580,11564 gate rc_ck_m: rc2_m <-> rc2_nx_g
-  t3075 at 12825,11598 gate cnt_gab: rc2_m <-> rc2_mb
+  t3075 at 12825,11598 gate rst_cnt: rc2_m <-> rc2_mb
   t3077 at 12108,11704 gate rc2_ci_n: rc2_q_buf <-> rc2_nx
   t3078 at 12108,11762 gate rc1_co: rc2_nx <-> rc2_q_n
   t3093 at 12958,12074 gate rc_ck_s: rc1_q <-> rc1_d
   t3098 at 12580,12042 gate rc_ck_m: rc1_m <-> rc1_nx_g
-  t3099 at 12825,12075 gate cnt_gab: rc1_m <-> rc1_mb
+  t3099 at 12825,12075 gate rst_cnt: rc1_m <-> rc1_mb
   t3101 at 12108,12180 gate rc1_ci_n: rc1_q_buf <-> rc1_nx
   t3102 at 12108,12240 gate rc0_co: rc1_nx <-> rc1_q_n
   t3119 at 12958,12550 gate rc_ck_s: rc0_q <-> rc0_d
   t3124 at 12580,12518 gate rc_ck_m: rc0_m <-> rc0_nx_g
-  t3125 at 12825,12552 gate cnt_gab: rc0_m <-> rc0_mb
+  t3125 at 12825,12552 gate rst_cnt: rc0_m <-> rc0_mb
   t3127 at 12108,12658 gate rc0_ci_n: rc0_q_buf <-> rc0_nx
   t3128 at 12108,12716 gate rc_ci: rc0_nx <-> rc0_q_n
   t3144 at 12958,13202 gate ck_a: hc7_q <-> hc7_d
   t3149 at 12580,13170 gate ck_b: hc7_m <-> hc7_nx_g
-  t3150 at 12825,13203 gate cnt_gab: hc7_m <-> hc7_mb
+  t3150 at 12825,13203 gate rst_cnt: hc7_m <-> hc7_mb
   t3152 at 12108,13308 gate hc7_ci_n: hc7_q_buf <-> hc7_nx
   t3153 at 12108,13368 gate hc6_co: hc7_nx <-> hc7_q_n
   t3168 at 12958,13680 gate ck_a: hc6_q <-> hc6_d
   t3173 at 12580,13648 gate ck_b: hc6_nx_g <-> hc6_m
-  t3174 at 12825,13681 gate cnt_gab: hc6_m <-> hc6_mb
+  t3174 at 12825,13681 gate rst_cnt: hc6_m <-> hc6_mb
   t3176 at 12108,13786 gate hc6_ci_n: hc6_q_buf <-> hc6_nx
   t3177 at 12108,13846 gate hc5_co: hc6_nx <-> hc6_q_n
   t3194 at 12958,14156 gate ck_a: hc5_q <-> hc5_d
   t3199 at 12580,14124 gate ck_b: hc5_m <-> hc5_nx_g
-  t3200 at 12825,14157 gate cnt_gab: hc5_m <-> hc5_mb
+  t3200 at 12825,14157 gate rst_cnt: hc5_m <-> hc5_mb
   t3202 at 12108,14262 gate hc5_ci_n: hc5_q_buf <-> hc5_nx
   t3203 at 12108,14322 gate hc4_co: hc5_nx <-> hc5_q_n
   t3218 at 12958,14632 gate ck_a: hc4_q <-> hc4_d
   t3223 at 12580,14600 gate ck_b: hc4_m <-> hc4_nx_g
-  t3224 at 12825,14634 gate cnt_gab: hc4_m <-> hc4_mb
+  t3224 at 12825,14634 gate rst_cnt: hc4_m <-> hc4_mb
   t3226 at 12108,14740 gate hc4_ci_n: hc4_q_buf <-> hc4_nx
   t3227 at 12108,14798 gate hc_lo4_set: hc4_nx <-> hc4_q_n
   t3243 at 12958,15176 gate ck_a: hc3_q <-> hc3_d
   t3248 at 12580,15144 gate ck_b: hc3_m <-> hc3_nx_g
-  t3249 at 12825,15177 gate cnt_gab: hc3_m <-> hc3_mb
+  t3249 at 12825,15177 gate rst_cnt: hc3_m <-> hc3_mb
   t3251 at 12108,15282 gate hc3_ci_n: hc3_q_buf <-> hc3_nx
   t3252 at 12108,15342 gate hc2_co: hc3_nx <-> hc3_q_n
   t3269 at 12958,15652 gate ck_a: hc2_q <-> hc2_d
   t3274 at 12580,15620 gate ck_b: hc2_m <-> hc2_nx_g
-  t3275 at 12825,15654 gate cnt_gab: hc2_m <-> hc2_mb
+  t3275 at 12825,15654 gate rst_cnt: hc2_m <-> hc2_mb
   t3277 at 12108,15760 gate hc2_ci_n: hc2_q_buf <-> hc2_nx
   t3278 at 12108,15818 gate hc1_co: hc2_nx <-> hc2_q_n
   t3294 at 12958,16130 gate ck_a: hc1_q <-> hc1_d
   t3299 at 12580,16098 gate ck_b: hc1_m <-> hc1_nx_g
-  t3300 at 12825,16131 gate cnt_gab: hc1_m <-> hc1_mb
+  t3300 at 12825,16131 gate rst_cnt: hc1_m <-> hc1_mb
   t3302 at 12108,16236 gate hc1_ci_n: hc1_q_buf <-> hc1_nx
   t3303 at 12108,16296 gate hc0_co: hc1_nx <-> hc1_q_n
   t3318 at 12960,16606 gate ck_a: hc0_q <-> hc0_d
   t3323 at 12580,16574 gate ck_b: hc0_m <-> hc0_nx_g
-  t3324 at 12826,16608 gate cnt_gab: hc0_m <-> hc0_mb
+  t3324 at 12826,16608 gate rst_cnt: hc0_m <-> hc0_mb
   t3326 at 12110,16714 gate hc0_ci_n: hc0_q_buf <-> hc0_nx
   t3327 at 12110,16772 gate hc_ci: hc0_nx <-> hc0_q_n
   t3340 at 12320,5679 gate wr_r3: db_b6 <-> r3_b6_a

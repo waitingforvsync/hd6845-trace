@@ -4916,3 +4916,80 @@ meetings, 142 without a partner; `--prefix mra` (its first ports file), 2 meetin
 busl`, 240 and 84. `tools/signals.py --docs`: no former names in the documents. Commits: 5ae39300 (register, guide,
 master list), fe5072b2 (blocks' notes, port note, floor-plan label), and this one (`out/`, the journal, the four
 handoff files removed).
+
+## 2026-11-30 17:22 UTC  Refresh
+
+The nineteenth refresh (coordinator, on Fable 5.2; coordination, no tracing), after the handoffs of `eof` runs 81-83
+and `mra` run 5 (3ceb49d3; the last refresh was 2026-11-30 12:58 UTC). Active claims: `eof` (waitingforvsync; no
+tracer running, working tree not touched) and `tl5` (mattgodbolt); the renames reach files of both (catch-up below).
+No handoff waits. Nothing was pushed by anyone else while it ran: every push was a fast-forward.
+
+Renames, in three batches, each checked with `tools/names.py compare` against a snapshot taken before the first (5
+nets renamed in all, only names changed; no transistor, connection or equation differs). Before them, as a commit of
+its own (103e94c8), the sentences that named both an old and a new name of one net were reworded so that none reads "A
+is A" (the old wire is described: "the wire `tl1` called w3594", "thin metal W's lower label"); the journal's own
+rename records are left as written. Old names are under the glossary's Former names, each with a line saying what it
+was.
+
+- The reset's copy for the mid-right counters and the RA latches, one firm net from gate 9 of the left-centre gate column (`eof` run 81; `names.py candidates`, section 1): `cnt_gab` -> `rst_cnt`, `lc2_w8127` -> `rst_cnt` (the run's proposal; named after `rst_ma`).
+- The two joins that `tl3`'s thin metals make, firm since `eof` run 82 (no uncertain item left on either): `tl1_w3594` -> `rst_ck`; `tl1_w4937` -> `tl3_e3550`, `tl3_tm3955` -> `tl3_e3550`, `tl3_tm3955_u` -> `tl3_e3550` (placeholder to placeholder, onto the alias lines' first name).
+- Thin metal W's net and the feedback gate of the step request's latch, firm since `eof` run 83: `rcs_thin_w` -> `sl_l3`, `rcs_u3288_n` -> `sl_l3`; `rcs_iso2958` -> `rcs_b1`.
+
+Glossary: `rst_cnt` has the row of the counters' gate line, rewritten (what it is, its way from gate 9 to band H4, its
+two kinds of load); the rows of the labels that went are folded into the rows of `sl_l3`, `rcs_b1`, `tl3_e#`, `tl1_w#`
+and `lc2_w#`, and the pattern rows that no longer match a net are removed. In `trace/tl3.txt`, `trace/tla.txt` and
+`trace/eof.txt` a dated comment stands where each alias line went. The master list's `rename` row has the same record.
+
+**Left unrenamed on purpose**, each for a reason:
+
+- `lc1_w7990` (= NOT `rst_c`, firm; the inner node of the two-inverter buffer that makes `rst_cnt`, one gate load) and
+  `tl3_w3373` (= NOT `ck_out`, firm; the doubt the last refresh left for this one): both are single-name nets whose
+  equations the glossary gives, like `lc1_w7170` and `eof_w17734`, which the earlier refreshes left; no run proposed a
+  name for either. **For the owner**: whether the firm inverse of a named signal is to get an `_n` or `clk_*` name of
+  its own (it would be `rst_cnt_n` and something like `clk_tl3`).
+- `c4l_gab` (the left array's line of the same kind as `rst_cnt`): its driver is not drawn, so whether it is the same
+  net is not known.
+- `tl4_w4068` and the label of the inverter below latch C; `eof_w16213` and the two labels of latch B's data line;
+  `lc2_w8907`; `hsw_l3`, `wl_h0`, `wl_h0_n`; `rst_a_n`, `rst_ck`, `rst_rc`, `rst_lat`, `eof_w17734`, `ck_g5`, `ck_g6`,
+  `wr_data_e_n`; the names joined only through uncertain items (`names.py candidates`, section 2: 27 nets); the firm
+  aliases that section 1 still lists (`ar#_q`, `d#_in`, `hc#_tab`, `rc#_tab`, `cdp4_n_s#`: cell pin names made from a
+  template, or older aliases whose glossary rows say why both names are kept): as at the last refresh, for the reasons
+  given there.
+
+**Catch-up for branches in flight** (`eof`'s and `mra`'s working trees predate the renames; `tl5`; any other): after merging main, run (pairs: old -> new) `tools/rename.py cnt_gab rst_cnt lc2_w8127 rst_cnt tl1_w3594 rst_ck tl1_w4937 tl3_e3550 tl3_tm3955 tl3_e3550 tl3_tm3955_u tl3_e3550 rcs_thin_w sl_l3 rcs_u3288_n sl_l3 rcs_iso2958 rcs_b1` (-> the five nets),
+then check that no `@alias` line aliases a name to itself, and take this journal's, the master list's and the
+glossary's rename records from main as they stand. A merge can conflict where a branch has added lines next to a
+renamed or reworded one (for `eof`: the end of `trace/eof.txt`, `ports.d/eof.txt`, the Status and Next lists and the
+new Corrections section of `notes/blocks/eof.md`; for `mra`: the new Corrections section of `notes/blocks/mra.md`; the
+rows of `notes/operation.md` and `notes/signals.md`): take main's line, keep the branch's additions, then run the
+command.
+
+`notes/operation.md`: header (2026-11-30; 2,468 nets, 4,970 transistors; nineteenth refresh); **1,058 of 1,497
+equations firm** (1,051 of 1,469 at the last refresh). Against that refresh's equations: seven changed status, all
+from marked to firm and none in what it says (`rcs_a2`, `rcs_e4`, `rcs_u3425`, `sl_l3`, `tl1_w3636`, `tl1_w4678`,
+`tl1_w4703`); 28 are new, all marked (`*_q_buf` = NOT `*_q_n`, one per counter bit); none stopped being firm; none
+changed between this run's two snapshots but in names. The rows on the step cluster, on `rst_cnt` and on the counter
+cell were written on the branches in runs 81-83 and `mra` run 5; each equation they cite was checked here against
+`tools/unsure.py --equations`, and they stand. Changed by the refresh: the short answer on comparators (every equation
+from R9's match to `rc_step` is firm; the comparator's own output is not); `rcs_b1` "is believed to be a latch"
+becomes one side of a cross-coupled pair on two firm equations; `rcs_a2`'s equation is firm while what `tl3_w3803`
+stands for is not identified; **the carry into bit 0 of each counter is a count enable by the cell's equations**
+(marked with the cell; its sources open; it was "Open" without more); the slave's restored copy leaves the row by a
+strip whose join rests on one uncertain item, to a poly that ends free by `mrach`'s reading; under "Reset", what a
+counter's master loads while L3 is low is no longer "the open next-value network", and what joining `_m` and `_mb` in
+reset brings about is said to be not worked out, with AMB-002 deciding whether the master is static outside reset;
+`rst_cnt` has its bullet among the reset's copies under "Reset from the pins"; the row on `tl1`'s enable no longer
+says the thin metal's lines "keep their spacing (no pad)": no pad is seen in the views, the spacing is a weak measure,
+R67; "Not established at all" says what of the step logic is firm and that none of it is simulated. Behaviour that the
+tracer inferred by hand (when a comparator sees which count; what the RA latches hold) stays worded "from the
+equations, not simulated". Closing ranges: AMB-001 to AMB-073, R1-R67.
+
+`out/` rebuilt: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins, 1,070
+floor-plan blocks (306 labels in place, 764 numbered; as after the handoffs). A crop of the left-centre strips
+(`cache/scratch/refresh/fpC_lc.png`) shows no overlapping labels or misplaced blocks; the legend has `rst_cnt` on its
+three route lines and on gate 9. Coverage: 74.0% traced; in some package region 99.9%; untraced and in no Queue row
+0.4%. `tools/signals.py`: 0 not in the glossary; `tools/signals.py --docs`: no former names in the documents. **A cost
+report was regenerated** this time (`python3 tools/costs.py`, the skill's step 4; no tracer's session is writing
+`costs/richtw1.json` now): only the coordination figures changed (133 responses more, all on Fable 5.2). Commits:
+103e94c8 (rewording), 3503ee9f, 54c60467, 324ae08a (the three batches), 9ed0b857 (the rename row), bccb942b
+(`operation.md`), 5ca48add (`out/`, cost report), and this entry.
