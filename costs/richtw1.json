@@ -1,26 +1,26 @@
 {
  "who": "richtw1",
- "generated": "2026-11-30T10:25:00+00:00",
+ "generated": "2026-11-30T11:12:47+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 13987,
+ "responses": 14186,
  "first": "2026-11-14T17:52:50.853000+00:00",
- "last": "2026-11-30T10:24:50.869000+00:00",
- "total_cost": 2235.39,
- "review_cost": 291.46,
+ "last": "2026-11-30T11:12:37.025000+00:00",
+ "total_cost": 2262.64,
+ "review_cost": 299.26,
  "tokens": {
-  "input": 28370,
-  "output": 17495889,
-  "cache_write_5m": 29545464,
-  "cache_write_1h": 32902371,
-  "cache_read": 3842117518
+  "input": 28770,
+  "output": 17717970,
+  "cache_write_5m": 30487163,
+  "cache_write_1h": 32941792,
+  "cache_read": 3883724847
  },
  "by_model": {
   "claude-fable-5-2": {
-   "cost": 2115.17,
-   "responses": 13003
+   "cost": 2142.43,
+   "responses": 13202
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -37,30 +37,30 @@
  },
  "by_package": {
   "(coordination)": {
-   "cost": 654.08,
+   "cost": 661.94,
    "review_cost": 6.53,
-   "responses": 3806,
+   "responses": 3876,
    "models": {
-    "claude-fable-5-2": 2822,
+    "claude-fable-5-2": 2892,
     "<synthetic>": 19,
     "claude-opus-5-5": 962,
     "claude-haiku-5-5": 3
    }
   },
   "busl": {
-   "cost": 325.16,
+   "cost": 326.72,
    "review_cost": 115.14,
-   "responses": 2798,
+   "responses": 2824,
    "models": {
-    "claude-fable-5-2": 2798
+    "claude-fable-5-2": 2824
    }
   },
   "eof": {
-   "cost": 215.82,
-   "review_cost": 89.95,
-   "responses": 1424,
+   "cost": 232.1,
+   "review_cost": 97.74,
+   "responses": 1527,
    "models": {
-    "claude-fable-5-2": 1424
+    "claude-fable-5-2": 1527
    }
   },
   "tla": {
@@ -359,6 +359,14 @@
     "claude-fable-5-2": 25
    }
   },
+  "lc2": {
+   "cost": 1.56,
+   "review_cost": 0.0,
+   "responses": 26,
+   "models": {
+    "claude-fable-5-2": 26
+   }
+  },
   "rax": {
    "cost": 1.27,
    "review_cost": 0.0,
@@ -444,7 +452,7 @@
   "2026-11-24": 107.87,
   "2026-11-25": 57.91,
   "2026-11-29": 61.17,
-  "2026-11-30": 112.72
+  "2026-11-30": 139.98
  },
  "excused": {
   "msg_011ChQTNrjx6BCpr52cKA3w4": "eof run 72: one read-only measurement on Opus 5.5 after a reviewer returned; repeated on Fable 5.2",
