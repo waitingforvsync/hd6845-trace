@@ -2030,6 +2030,10 @@ which makes `lc_step`; and with it most of item 2 (**what drives the strobe of t
   transistors (4,935 before), 0 errors, 0 warnings; `tools/unsure.py --equations ral_stb`: FIRM;
   `--equations lc1_w7733`: DEPENDS (the cell's tie); `tools/signals.py`: 0 names outside the glossary, 0 open
   joins.
+- **Review round 93** (full, a fresh Fable 5.2 agent): no findings that change a connection; three comments
+  in the notes corrected (the jog's blots, a dim spot under the strap, the thin metal's centre line); the
+  trace is unchanged. It could not see the poly inside the two buried-contact boxes (the output row's and the
+  load's tie): both joins are inferred from the rings and the absence of field.
 
 ## Inventory
 
@@ -7410,7 +7414,7 @@ used). 3 transistors. Images `cache/scratch/eof/r78_*.png`; every measurement wi
 | the west pad | poly box x 5521-5555, y 7546-7577; contact (5537,7561) | `textmap.py 5452 7535 5650 7590 3 --acid`: ring x 5521-5527 and x 5545-5554 with a bright centre x 5530-5542 in both metal shots, a hole x 5527-5545 in the clean shot; `r78_p1`, `r78_p2` (4.5x, four shots) |
 | the pad's metal is the one leaving west | metal y 7559-7571 from the pad to x 5467 | `px.py row 7562 5540 5584 2 metal,metal1,acid,acid1b`: between the pad's ring (x 5546-5556) and the metal that lies on the row east of it (from x 5576) there are 10 px of open poly (x 5558-5566: chip 2 148-153/101-124/52-63, chip 1 143-157/72-93/38-47; metal is 190-212/150-184/76-103): two metals (trap 16); `follow.py 5500 7562 W --gap 16`: corner (5468,7571) south; `follow.py 5605 7562 W --gap 16` (started on the other metal): corner (5583,7565) south, never the pad |
 | south leg, through a pad | metal x 5467-5480, y 7559-7960; pad box x 5458-5492, y 7851-7881, contact (5470,7866) | `tl5_tracks.py v 5474 7545 7975`: metal y 7559-7842, the pad's ring y 7843-7863, centre, ring y 7871-7887, metal y 7888-7937 and y 7946-7960, bars of 8-10 px at the edges of the row y 7728-7743; clean hole only at y 7868; `textmap.py 5452 7842 5540 7932 4`: centre x 5468-5476, y 7862-7870 in both metal shots, hole x 5464-5480; `eof_mrun.py row 7650 5455 5495 7800 7910`: centre x 5472-5474, 11-13 px; `r78_p3`, `r78_p4` (4.5x, four shots): the clean shot is pink (protected) on x 5462-5490 north and south of the pad |
-| jog | metal y 7947-7960 from x 5467 to x 5522 | `tl5_tracks.py h 7952 5440 5545`: metal x 5468-5516 in chip 2 (chip 1 alone fails x 5481-5501: the metal lies on the poly row y 7944-7961, trap 19), no clean hole; `follow.py 5474 7890 S --gap 16`: corner (5479,7954) east, corner (5521,7956) south, end (5514,8320) = the ring of `lc2`'s pad (5514,8341) |
+| jog | metal y 7947-7960 from x 5467 to x 5522 | `tl5_tracks.py h 7952 5440 5545`: metal x 5468-5516 in chip 2 (chip 1 alone fails x 5481-5501), no clean hole; each chip has a dark blot on the jog's north half at its own place (chip 2 x 5498-5504, chip 1 x 5488-5498: `px.py row 7951 5480 5510 3 metal,metal1`), and on y 7957 both chips have metal right across (`px.py row 7957 5462 5526 4`): one metal (review round 93; the first reading here, trap 19, was not the cause); `follow.py 5474 7890 S --gap 16`: corner (5479,7954) east, corner (5521,7956) south, end (5514,8320) = the ring of `lc2`'s pad (5514,8341) |
 | the jog is not on the pad north of it | bare ground y 7925-7951 on x 5516 | `tl5_tracks.py v 5516 7925 8090`: no metal in either chip for 27 px, a clean-shot hole at y 7939 (13 px, minimum -29: open ground); metal y 7952-8090. So the pad (5516,7910), which is `ral_stb`'s, and this wire are apart |
 | onto `lc2` | (5510-5522, 8067-8072) | `lc2`'s `M 5516,8067 y8330 w=16`, `lc2_w8341` (its port at the same place) |
 
@@ -10104,7 +10108,7 @@ Run 78: six ports for pieces `s7733`, `stb` and `u7900` (above); four meet a nei
    flank (`textmap.py 5736 7836 5778 7946 3 --acid`), and the clean shot under its footprint and 10 px either
    side is protected without a break from the pad's foot (y 7745) to the unit's bottom edge (raw pixels at
    x 5746, 5752, 5758, 5764 every 3 px, as `px.py col` gives: salmon on the gate pieces, tan on the diffusion
-   east of them, pink over field). Read as one metal (trap 19; trap 27 for the protected strip). Over the
+   east of them, pink over field). Read as one metal (trap 19; trap 27 for the protected strip). Review round 93: on the metal's own centre line the test fails in both chips only for 15 px (y 7871-7885) and 12 px (y 7974-7986), the edges beneath (`tl5_tracks.py v 5753 7715 8120 --half 2`): the long failures above come from testing 2 px off the centre, on the poly's edge, and the metal is better shown than this entry first said. Over the
    output node (y 7884-7932) it is full-bright and 13-14 px wide with a greenish patch in chip 2's stripped
    shot: a diffusion under a thin metal (trap 36), no ring, no pits in the clean shot (flat tan, red minus
    green 16-24, against -10 to -33 in the holes of this run's five pads): no contact. A contact there would
@@ -10118,7 +10122,7 @@ Run 78: six ports for pieces `s7733`, `stb` and `u7900` (above); four meet a nei
    y 7636-7655 east to the pad (6162,7650) (Not done, item (a)); the metal x 5380-5396 west of the column
    x 5403-5417; `rst_c`'s metal x 5419-5439 and its jog at y 8003 (`lc1` draws them); the north part of the
    VSS strap (y 7508-7540) and whatever feeds it from the north-west; under the strap a dim spot at
-   (6032-6044, 7528-7546) in chip 2 (not read); the olive patches enclosed by edge lines south of the plate
+   (6029-6044, 7528-7548), in both chips (review round 93; chip 2 51/29/23, chip 1 119-146/107-161/64-115 against about 200 beside it), with field and no hole beneath in both stripped shots (`px.py pt 6036,7538 6040,7542 metal,metal1,acid,acid1b`; `textmap.py 6008 7500 6076 7584 3 --acid`): not a contact; the olive patches enclosed by edge lines south of the plate
    (x 5796-5826, y 7982-8060: field by chip 2's stripped shot) and between the rail and the thin metal
    (x 5722-5740: the gap's artefact, trap 2); `lc1`'s rows of the crossing field and the band beside
    `ral_stb`'s track; the poly row y 7378-7396 under the leg (`rst`, `lc1`'s).
@@ -14429,6 +14433,64 @@ What it did not check: `lc2`'s three `?M` stretches south of y 8067; `tl6`'s met
 undrawn metals and rows of other packages inside the strips, beyond confirming that none joins this wire.
 
 Round 92: no findings.
+
+### Round 93 (full review; run 78, pieces `s7733`, `stb`, `u7900`; 2026-11-30, reported at 11:22 +0100 after 20 minutes, at commit 12ede589)
+
+A fresh Claude Fable 5.2 reviewer; images `cache/scratch/eof/review-93/` (19 used). Covered the three pieces'
+claims: the row and its two pads, the metal from the pad (5537,7561) to `lc2`'s metal and the alias; `ral_stb`'s
+metal from `tl6`'s port to its pad, the row and the buried-contact box; the unit (the diffusion, the rail and
+its two contacts, the two L-shaped gates, the load and its tie, the VSS metal's four junctions, gate 2's net by
+the column, the pad (5756,7736) and the thin metal), the extracted equation.
+Told to suspect: whether the pad (5470,7866) is a through pad; whether the metal on the row east of the pad
+(5537,7561) is separate from it; a contact on the jog y 7947-7960, and the jog against the pad (5516,7910); the
+row under the wide metal and in the two gaps where the clean shot is dark; `ral_stb`'s leg on the poly row
+y 7388 and its arm on the row y 7561; every corner of the staircase; taps on the track between y 6348 and
+y 7019; the buried-contact box of the output row; whether each arm crosses the diffusion's east edge; a rail
+contact on the output node; the thin metal over the unit (a contact on the output node or on a gate piece; one
+metal through its two dim stretches); the plate's tie; the load strip's direction and what lies south of the
+plate; the column x 5403-5417; the VSS metal's junctions and the mark at (5684,7680).
+
+What it checked, and how (4.2-5.5x in two to four shots, with profiles): the row is one poly from x 5556 to
+x 6280, orange in every gap in both metal shots, no hole, no branch (`eof_tee.py`); the pad (5537,7561)'s metal
+leaves west and 10 px of open poly lie between it and `ral_stb`'s arm; the pad (5470,7866) has metal on both
+sides of its ring and its poly runs on east as gate 1's row; no contact on the jog (solid poly in both chip-1
+stripped shots); the jog and the pad (5516,7910) are apart (15 px without metal in both chips, a green strip
+in the clean shot); the leg ends at the jog, and `rst_c`'s metal starts 32 px further south on the same track
+(bare ground y 7961-7992). `stb`: every corner is a corner (the two-chip test finds nothing beyond any); the
+upper knot is two nested arms 32 px apart; no contact on the leg y 7383-7395, on the arm, or over the rows
+y 7728-7743 and y 7856-7876; no pad on the track between y 6350 and y 7019; the buried-contact box sits on the
+diffusion with its rings open to the west, where the row enters. `u7900`: both arms cross the east edge (edge
+lines x 5820-5826 and x 5786-5790, poly beyond to x 5834 and x 5800); no rail contact between the two drawn;
+no pad or hole under the thin metal; the tie box's rings are open to the south with poly hue in the band down
+to the plate; field south of the plate; no edge line across the column x 5403-5417 from y 7730 to y 7958; the
+VSS metal is one metal through all four junctions; the mark at (5684,7680) is in chip 2 only. The extraction:
+nothing it found changes a connection, a transistor, a contact or `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`).
+
+Findings (all three checked by the tracer and confirmed; each is a comment in the notes, the trace is
+unchanged):
+
+1. **The jog y 7947-7960** (geometry / comment only): each chip has a dark blot on the jog's north half at its
+   own x (chip 2 x 5498-5504, chip 1 x 5488-5498), and at y 7957 both chips have metal right across; the notes
+   gave trap 19 as the cause of chip 1's failure. Confirmed (`px.py row 7951 5480 5510 3` and `row 7957 5462
+   5526 4 metal,metal1`); the piece's table is corrected. Does not change a connection.
+2. **The dim spot under the strap at (6029-6044, 7530-7548)** (comment only): in both chips, not chip 2 only as
+   Ambiguity 255 said; field and no hole in both stripped shots: not a contact. Confirmed (`px.py pt`);
+   Ambiguity 255 corrected. Not on this run's geometry. Does not change a connection.
+3. **Ambiguity 253** (comment only): on the thin metal's centre line x 5753 the test fails in both chips only
+   for 15 px (y 7871-7885), so the metal is better shown than the notes said. Confirmed (`tl5_tracks.py v 5753
+   7715 8120 --half 2`: 7871-7885 and 7974-7986); Ambiguity 253 extended. Does not change a connection.
+
+Proof that the connections are as reviewed (the trace file is unchanged since the reviewed commit):
+`tools/t.sh eof sameconn.py 12ede589`: `connections identical`; `.venv/bin/python tools/sameconn.py 12ede589`:
+`connections identical`.
+
+What it did not check: the row's entry into its box and the plate's tie are inferred (no field between, the
+ring open on the entry side): the poly is not seen inside either box; the neighbours' geometry beyond the
+ports (`tl6`'s pad (5755,6322), `lc2` south of y 8067, `lc1` east of x 6297); the strap north of y 7540 and
+its feed; latch B's enable metal and row (undrawn), beyond that the metal has no contact where it crosses
+`ral_stb`'s row at (5561,7910).
+
+Round 93: no findings that change a connection.
 
 ## Not done
 
