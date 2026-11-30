@@ -733,6 +733,18 @@ Traps, all of them real:
    hole; under a rail compare with a known contact of the same rail by `tools/textmap.py`. And a
    rail that seems to end at a dark bar may go on: two bars 20 px apart can be edges beneath it
    (`tools/railprof.py` past it). Found 2026-11-18/19 (`lc2`; with traps 22, 26).
+   **One such "contact" outlived that review, and it was the same picture** (`eof` runs 78-79, 2026-11-30; Re-read
+   item R65): `lc2`'s contact (5622,8910) of latch B's data metal on the output box of an inverter, kept as "a pad, a
+   cream box, a pit" (a bright spot 8 px wide in a dark ring in both metal shots, a green patch beside an orange blob
+   in chip 2's stripped shot) when four contacts beside it were removed. It joined latch B's data to the ripple
+   counter's clear, and as extracted `lc_step` and `ral_stb` could then never pulse. What decided it was not the box
+   itself but **the same build elsewhere under the same metal**: `lc3`'s two boxes of that build lie under the same
+   thin metal 428 and 521 px south, are the same picture in all four shots (`tools/findcell.py`, a mosaic of the
+   copies) and are read without a contact; contacts on all three would short a node to its own inverse. With it, all
+   three stripped shots through the centre against a certain pad of the same metal (`tools/eof_map5.py`); but a "no
+   hole" test wants a control of the same kind (a pad on poly barely separates from a metal-to-diffusion contact: red
+   over green 3-13 against 17-28 at `lc2`'s box). So: a contact of a thin metal on a small diffusion or buried-contact
+   box is compared with every copy of that box's build before it is drawn.
 37. **A second copy of a cell may be folded, and its pads then sit a track off.** `lc3`'s counter
    stage B0 is `lc2`'s flip-flop with its two halves in different columns: `tools/findcell.py`
    finds each half (0.89, 0.71) and the whole cell only weakly (0.52-0.56). The halves' gates are the

@@ -1312,3 +1312,8 @@ Round 2: no findings.
 
 - The wire `tc2` called m6404 is R8's bit 5 (`r8_b5_q`) and `r8_b4_q` bit 4 (`tc1` run 12; firm): "believed outputs of R8" can go.
   Both end in `bc1`'s two-bit decode (`r8_b5_q`, `r8_b4_q`).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- `ral_stb` (piece 9; the metal y 6328 west to `tl6`): the line's driver is found (`eof` run 78): `ral_stb` =
+  NOR(`lc1_w7733`, `lc3_m5756`) (firm), in the west half of `lc1`'s cluster E, south of `tl6`'s port (5755,6350).

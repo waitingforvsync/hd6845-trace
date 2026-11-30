@@ -258,6 +258,9 @@ N M 5429,7700 rst_c
 
 # ================================================================ gate cluster E (x 5650-6320, y 7550-8067)
 # Rails: x 5840-5892 VCC (loads either side), x 6015-6063 VSS (pull-downs under it). Only the first gate is drawn.
+# (coordinator, 2026-11-30, from eof's run 78; comment only: a third rail, VSS x 5667-5713, lies over the west
+# half, joined to the east VSS rail by the strap y 7508-7566; the west half is the NOR that drives ral_stb,
+# drawn by eof, pieces u7900, stb, s7733.)
 M 5866,7682 y8067 w=52                      # cluster's VCC rail (top at y 7682; runs on south)
 N M 5866,7900 vcc
 M 6039,7560 y8067 w=48                      # cluster's east VSS rail (runs on north and south)

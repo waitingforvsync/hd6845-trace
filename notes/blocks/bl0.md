@@ -1364,3 +1364,14 @@ Round 14: no findings.
   (2697,7780) and south to its end (2699,18731): `rst_ma` forces the output stages of all fourteen MA outputs
   (`ral_n1_m#` = NOR(`rst_ma`, `ral_a_m#`), firm) and clears `tl1`'s latch that gates R5's match (`tl1_w6022`,
   marked by one `?M`: AMB-069). Its other end has no contact (AMB-070).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- `lc2_w8450`'s second branch on the track x 4822 (pad (4823,16713), the poly row east): the line is driven from
+  `regs`' end, not from `lc2`: it is `eof_w16213` = NOT `rst_lat` on its way to latch B's data (`eof` run 79). The two
+  port lines' directions are reversed (in at (4930,16713), out at (4822,15000)).
+- `busl_x6820` (the thin metal x 6754; port (6754,17000) `out`, "the thin metal on south (follower: corner (6767,18040),
+  east past (7417,18035))"): the port is `in`: the driver is south of it (`eof` run 80). The metal runs to a corner
+  (6755,18041) and east; a pad (6950,18038) in its run has a poly column south into the cell row by the CUDISP pad,
+  where **`lc3_m5756` = NOT `clk_w_n`, `clk_w_n` = NOT `clk`** (firm). The follower's end (7417,18035) is 34 px past the
+  metal's end pad (7383,18037), and the corner is at x 6755.

@@ -537,3 +537,16 @@ Round 5: no findings that change a connection.
   `cdp3_cw_c2`, row C's west outputs (`busl` run 18, piece `w6`; firm). With `busl`'s piece `e6`, `bl0` and
   `eof`'s piece `rj`, row C's bits reach the selector of the left array's rows s8-s13 (believed R12's bits 0-5,
   through AMB-040).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- `lc3_m5626`, the thin metal x 5626 over the gate pair's two output boxes, its step west and its end pad
+  (5540,10165): it is **latch B's data line**, one net with `eof_w16213` = NOT `rst_lat` (`eof` run 79), not the ripple
+  counter's clear; the clear is track B / B' and row 11 (`lc2_w8907`), as the comments in `trace/lc3.txt` say. The two
+  names were one net until `eof` run 79 took `lc2`'s contact (5622,8910) out.
+- For R41: `M 5626,9255 y9520 w=24` is drawn plain over this block's two output boxes, where trap 27 would have `?M`;
+  the join of latch B's data to its driver runs through both (`eof`'s Ambiguity 258). The two boxes are the reference
+  for `lc2`'s box of the same build: read here without a contact (review rounds 1 and 5), and `eof` run 79 reads
+  `lc2`'s the same way. **Not changed** (a task of R41 and R65 for this block).
+- `lc3_m5756` (the thin metal x 5746-5766; "where they go is not followed"): the CLK pin through two inverters, from
+  the cell row by the CUDISP pad north to the second gate of the NOR that drives `ral_stb` (`eof` runs 78, 80).

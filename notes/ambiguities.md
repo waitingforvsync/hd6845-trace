@@ -1233,7 +1233,7 @@ both chips. A contact would put the node on `vss`: no gate, and `rst_lat`'s tran
 diffusions; the node also has a load and an exit of its own, which a grounded diffusion would not. Rests on it:
 `bc2_w14955` = NOR(`rst_lat`, `ck_out`). Would settle it: nothing more in these photos.
 
-## AMB-060: the thin metal x 10477-10491 beside `bc2`'s VSS rail column: one metal or two? (2026-11-23; restated 2026-11-24, `eof` run 70)
+## AMB-060: the thin metal x 10477-10491 beside `bc2`'s VSS rail column: one metal or two? (2026-11-23; restated 2026-11-24, `eof` run 70)  (reading adopted 2026-11-30, `eof` run 79: one metal, drawn `?M`; the wrong far reading was `lc2`'s contact (5622,8910))
 
 Restated 2026-11-24 (`eof` run 70, piece `t10484`; review round 84). Its north end is on the pad (10440,16215) of
 `eof_w16213` = NOT `rst_lat` (`eof`, piece `u16303`, firm), its south end on `regs`' end pad (10484,17994) of
@@ -1297,6 +1297,38 @@ Updated 2026-11-29 (`eof` run 72, piece `rl56`; review round 86): R56's first it
 is as drawn from `bd1`'s inverter 2 to `cdp4`'s port (10789,17700), so the north end's name stands on a wire read end
 to end. Left for this entry: `lc2_w8450`'s path from `lc2`'s output box to the pad (10484,17994) and the 38 px of the
 thin metal over the latch node's box (y 16977-17015) (R56's other items).
+
+**Adopted 2026-11-30 (`eof` runs 78-79, merged d0c4faa and 36467df; review rounds 93, 94): one metal, and the wrong
+far reading was `lc2`'s contact (5622,8910).** Run 78 traced `lc1_w7733`, the data of latch D that makes `lc_step`, to
+the output of `lc2`'s latch B and found a contradiction of the trace with itself (the block's Ambiguity 250, proposed
+for this register and not entered, because run 79 resolved it first): latch B's data, then `lc2_w8450` = NOT
+`lc1_w7170`, was the reset two inverters late and its clear was `rst_c`, so latch D could never change and `lc_step`
+and `ral_stb` could never pulse. Run 79 found the reading that was wrong: `lc2`'s metal contact `C 5622,8910` of latch
+B's data metal (the thin metal x 5626) on the output box of the inverter NOT `lc1_w7170` (the block's Ambiguity 256).
+The box (5608-5640, 8904-8930) is the inverter's buried-contact output box, the build of `lc3_inv`; `lc3`'s two boxes
+of that build lie under the same thin metal 428 and 521 px south, the three are the same picture in all four shots
+(a bright spot 8 px wide in a dark ring in both metal shots, no hole in the clean shot, a green patch beside an orange
+blob in chip 2's stripped shot), `lc3` reads its two without a contact (its review rounds 1 and 5), and contacts on all
+three would short `lc1_w7170` to its own inverse. The contact is taken out of `trace/lc2.txt` (commit 4f4b8aa8; the
+stretch over the box is `?M`), so the inverter's output is only the ripple counter's clear `lc2_w8907` = NOT `lc1_w7170`
+(marked by `lc2`'s `?P`/`?B`, its Ambiguity 11), and the line named `lc2_w8450` has no driver in the left-centre logic.
+With that the two ends of this entry's thin metal no longer carry two drivers, and the 38 px over the latch node's box
+(y 16977-17015) are drawn `?M`, like the other four boxes on the metal: **latch B's data is `eof_w16213` = NOT
+`rst_lat`**, the latched R0 match outside reset, two inverters after `rst_a_n` (`lc1_w7733` = NOT((`eof_w16213` AND
+`lc2_w8646`) OR `lc2_w8215`), marked).
+
+What the adopted reading rests on, and does not (the block's Ambiguities 256, 258; review round 94): (1) "no contact at
+(5622,8910)" rests on the build, on `lc3`'s reading of its two boxes and on the impossibility of three contacts on one
+metal, not on the signs at the box itself, which are those of traps 26 and 36 (the "no hole" test used a pad on poly
+as its control and barely separates a metal-to-diffusion contact, red over green 3-13, from `lc2`'s box, 17-28; chip
+2's bright spot is larger and yellower at `lc2`'s box than at `lc3`'s two); (2) the join of latch B's data to
+`eof_w16213` is a line of about 16,000 px through `regs`, `bl0`, `busl`, `lc3` and `lc2` with six `?M` stretches (five
+on the thin metal x 10484, one over `lc2`'s box) and `lc3`'s two box crossings drawn firm where trap 27 would have
+`?M` (R41); the reviewer could not check that the thin metal is continuous over the box at y 16977-17015 or over
+`lc2`'s box (the photos do not show it), and the other packages' stretches of the line were not re-read (R56). **So
+the join is an assumption, marked `?M`.** What it explains: with it `lc_step` goes low for one clock period per scan
+line (from the equations, not simulated), where the reading before could never step. Would settle it: the simulation
+(the scan line counter must step once per line), R56's remaining stretches, or another die.
 
 ## AMB-061: the dark box in the node's band of the inverters in `bc2`'s rail column (2026-11-24)
 
@@ -1513,3 +1545,39 @@ the tie boxes of g1 and g5 too, and the line's two edge lines cross the stretch 
 of it is not a pad (the line's ordinary height, no hole in two of the three stripped shots). The contact on g6's gate poly
 that reading (b) ended the west piece on is not there (AMB-062's resolution), so (b) would leave two free ends. Drawn plain
 `M`, as `clock` has it over the boxes of g1-g5 (the block's Ambiguities 230, 231, 233).
+
+## AMB-072: the left-centre strip's thin metals x 5967-5981 (`tl4_w4068`) and x 5756 (`lc3_m5756`) over tie boxes (2026-11-30)
+
+From `eof` runs 77 and 80 (richtw1's session; the block's Ambiguities 248 and 263; review rounds 92, 95; with `lc2`'s
+Ambiguity 6 and Re-read item R41). Two thin metals of the left-centre strip are read as one metal each over boxes
+where neither metal shot shows them (trap 27).
+
+- **x 5967-5981, from the inverter below latch C to the top-left logic**: five stretches over tie boxes, `lc2`'s three
+  (y 8097-8136, 8727-8759, 8833-8872) and two in `lc1`'s cluster E drawn `?M` by `eof` run 77 (y 7705-7750 over gate
+  E1's load tie, y 7986-8022 over the tie of latch D's upper unit). On it rests `tl4_w4068` = NOT `lc2_w8822`, and so the
+  enables of `tl4`'s latch and `tl5`'s latch b, the data of `tl1`'s third latch and one input of `rcs_bc3460`. For one
+  metal: one track, the same x and width on both sides of each stretch, no pad, widening or hole at any would-be end;
+  a cut would leave the net without a driver and the inverter without a load; a contact would put it on a node of
+  latch D or on gate E1's output. Against: at y 7986-8022 neither chip passes the metal test for 35 px, and the 20 px
+  that are not dark read orange (as open poly does), not yellow (the reviewer read it as an ordinary 12 px edge bar
+  with the metal's west strip bright beside it; the tracer kept `?M`). With a known driver and known loads this is the
+  best-constrained case of R41.
+- **x 5756, from the cell row by the CUDISP pad to the NOR that drives `ral_stb`**: `lc2`'s four `?M` stretches. On it
+  rests that the NOR's second input is `lc3_m5756` (the CLK pin through two inverters, `eof` run 80), and so that
+  `ral_stb` can be high only while CLK is low; `lc3`'s, `busl`'s and `bl0`'s parts of the wire were not re-read by
+  run 80.
+
+**Adopted: one metal each, drawn `?M`** (the names gathered by `@alias`). Would settle it: the simulation (`tl4_w4068`
+must be the late inverse of `lc_step`; the RA latches must open once per scan line), or another die.
+
+## AMB-073: the two large diffusions on the inputs of the unit that drives the 4-bit counter's line L3 (2026-11-30)
+
+From `eof` run 76 (richtw1's session; the block's Ambiguity 242; review round 91). The unit at the head of the
+mid-right array (x 12560-12990, y 6850-7120) is two inverters, `wl_h0_n` = NOT `wl_h0` and `hsw_l3` = NOT `wl_h0_n`
+(firm). Each inverter's input carries a large diffusion (x 12094-12525; y 6851-6932 on `wl_h0`, y 6999-7085 on
+`wl_h0_n`) joined to its net by a tail and a buried contact, with no gate on it and no contact under the two rails
+that cross it. Readings: (a) capacitors: the unit is a delay of two slowed stages (believed; not simulated); (b) a connection not seen under the rails (a contact to a rail would
+tie the node to a supply; a gate would make a device). **Adopted: (a)**, drawn as geometry (diffusion on the two
+nets, no device). It changes no equation. For the simulation (M5, M7) the two nodes would have to be marked slow
+(compare the plain diffusion on the input of the clock gate g5, `eof` run 72, piece `cap5`). Would settle it: nothing in these photos beyond what
+was read; what `wl_h0` is (its driver is not drawn) would say whether a delay is wanted there.

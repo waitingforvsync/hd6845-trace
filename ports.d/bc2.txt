@@ -1,6 +1,6 @@
 # bc2: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
 # East column latch units a and b only (the rest of bc2 is not traced). Each is where the drawn wire ends.
-bc2_w14912    M  10385,14912   in   data of latch unit a: the metal at the pad goes west (not followed)
+bc2_w14912    M  10385,14912   in   data of latch unit a: the pad (10395,14912) is the south end of a thin metal x 10391-10403 that arrives from the NORTH, from a T (10397,14569) on tl5_w2722's metal (eof run 75, piece rcl3: the pad's ring is closed on the west side); one net with tl5_w2722 (@alias in trace/eof.txt)
 bc2_w14955    M  10441,14940   in   enable of latch unit a: metal x 10441 goes on north of a's upper pad (not followed)
 bc2_w14955    M  10398,15440   in   enable of latch unit a: the same metal jogs west at y 15392 to x 10398 and runs on south (not followed)
 rst_a    M  10395,15110   in   clear of latch unit a: metal x 10395 going south from the pad: eof's piece isrc joins it to trunks' line

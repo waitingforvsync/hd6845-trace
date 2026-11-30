@@ -3940,3 +3940,21 @@ detail; where one names something of this list as undrawn, this list is the curr
   (`lc3_e9756`) are met by `bc2`'s and followed east to their loads (`bc2` runs 3-5; R10).
 - "Believed, not traced here: they are four outputs of R8": traced by `tc1` run 12: the wire `tl6` called p6101 = `r8_b6_q`,
   The wire `tl6` called p6143 = `r8_b7_q`, the wire `tl6` called p6187 = `r8_b4_q`, the wire `tc2` called m6404 = `r8_b5_q`.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- Piece `gd` (`tl5_w2722`, line 14 of the staircase bundle; the port at (7550,14339-14361), "seen as poly to x 7630; not
+  drawn"): the row runs on east as line 1 of the bottom-centre 13-line bus, drawn by `eof` (run 75, piece `rcl3`), to
+  the row counter's line L3 and the data of `bc2`'s latch unit a. The port line says so now.
+- "Line 5" where it is called `lc2_w8450` (the clear), and `ports.d/busl.txt`'s two lines for it at (6256,10400) and
+  (7550,14740): line 5 is **`lc2_w8907`** = NOT `lc1_w7170`, the ripple counter's clear. `eof` run 79 took `lc2`'s
+  contact (5622,8910) out (commit 4f4b8aa8), which had joined the clear to latch B's data line, and renamed the two
+  labels of line 5 in `trace/busl.txt`; the two port lines are renamed by the coordinator. This block's other line of
+  that name (the diagonal from the end pad (5540,10165), the row y 10706, the track x 4822) is latch B's data line and
+  keeps the name: it is one net with `eof_w16213` = NOT `rst_lat` through uncertain stretches (`?M`), driven from its
+  south end, so its two port lines' directions are reversed (out at (5541,10400), in at (4822,15000)).
+- `busl_x6820` / `lc3_m5756` ("Neither end is in the region"; ends not identified): **the net is the CLK pin through two
+  inverters** in the cell row by the CUDISP pad (`eof` run 80: `clk_w_n` = NOT `clk`, `lc3_m5756` = NOT `clk_w_n`,
+  firm). Its north end is the second gate of the NOR that drives `ral_stb` (`eof` run 78), reached through `lc2`'s four
+  `?M` stretches of the thin metal x 5756; its south end is the driver, and a branch goes to two gates of `bc1`'s group
+  (seen, not drawn). The port at (6754,15000) is `in`.

@@ -708,3 +708,13 @@ along the top of the central datapath) is the gap.
   (12634,16952) (not (12631,16954)), a tab at the foot of L3's metal. `ck_a` has no second route.
 - R4: the bus metal y 18455-18480 from g6's pad to the end pad was read by the two-chip test (`tl5_tracks.py h 18467
   12085 12775`) and by the review of run 73: as drawn.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- "That contact sits on a wide poly belonging to a row of three large U-shaped poly gates at 6945-7540 x 18750-18940
+  ... Not traced", and Not done item 7: traced by `eof` run 80 (pieces `drv1`, `drv2`, `s5756`; review round 95): the
+  row (x 6945-7548, y 18595-18956) is **two inverters, `clk_w_n` = NOT `clk` and `lc3_m5756` = NOT `clk_w_n`** (firm);
+  the three U shapes are `clk`'s poly, `clk_w_n`'s and `lc3_m5756`'s. Its output goes by a poly column north under the
+  bottom bus field to a pad (6950,18038) on the thin metal y 18041, and from there north (`bl0`, `busl`, `lc3`, `lc2`)
+  to the NOR that drives `ral_stb`, and east (seen, not drawn) to two gates of `bc1`'s group. The two supply bands
+  over the row are drawn only there, and which is which is named from the loads' orientation (`eof`'s Ambiguity 260).

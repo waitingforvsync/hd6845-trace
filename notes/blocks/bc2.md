@@ -1693,3 +1693,25 @@ Round 18: no findings that change a connection.
 - The `bc4` part of the rail column: the unit at x 10420-10775, y 17630-17765 is `eof`'s piece `u17690`,
   `eof_w17734` = NOT `rst_lat` (firm; a weak load 24/94), on `rst_lat`'s branch row y 17682-17698; its output
   leaves west by a pad (10439,17734) and a thin metal x 10441 south (drawn to y 18010).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- "Latch unit a", row `bc2_w14912` ("goes west, not followed"), and the correction of 2026-11-20 above ("the south end
+  of a thin metal x 10397 that comes from north of y 14570 ... not read at high zoom"): read and drawn by `eof` run 75
+  (piece `rcl3`; review round 90). The pad (10395,14912) is the south end of a thin metal x 10391-10403 that arrives
+  from the north (the pad's ring is closed on its west side: `cache/scratch/eof/r75_pad8.png`, 3.8x, four shots), over
+  two poly rows of other nets (no contact), from a T (10397,14569) on the metal of the row counter's line L3. So the
+  data of latch unit a is one net with `tl5_w2722` = NOT `tl4_w3113` (firm; an `@alias` in `trace/eof.txt` until the
+  refresh), and `bc2_w14876` = NOT `tl5_w2722`. `ports.d/bc2.txt`'s line for the pad says so now.
+- The thirteen-line bus: line 1 (y 14350) is drawn end to end by `eof` (piece `rcl3`: pads (9724,14351), (9422,14351),
+  (8641,14350), (8293,14351), (7837,14351); poly under each group of wide metals), as lines 2 and 3 are by this block.
+  Line 5 (y 14740) is `lc2_w8907`, the ripple counter's clear, since `eof` run 79 (it was labelled `lc2_w8450`).
+- Still open here: latch unit a's enable `bc2_w14955` and unit b's data and enable to their sources; the wide metals
+  over the bus rows that no trace file has (this block's rails x 9462-9510, 9550-9598, 9638-9688 at y 14325-14375, and
+  the VSS and VCC rails x 10548-10598, 10722-10770 north of y 14590).
+- **A lead** (`eof`'s review round 90; not drawn): a wire of another net at (10100-10240, 14680-14760): a poly row
+  y ~14688-14706 from the west on a pad with a contact at about (10140,14695), metal east to a corner near
+  (10226,14700) and south on x ~10218-10234.
+- The thin metal x 10484 beside the VSS rail column (AMB-060): `eof` run 79 drew its 38 px over the latch node's box
+  (y 16977-17015) as `?M`; the metal is one net from the inverter `eof_w16213` = NOT `rst_lat` to `regs`' end pad, and
+  on to latch B's data in the left-centre logic.

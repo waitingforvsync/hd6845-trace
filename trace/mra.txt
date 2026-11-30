@@ -414,6 +414,12 @@ N M 12543,16000 cnt_l2_c
 #   low). For r11-r18 L3 is ck_a (verified in the clean shot); what the other two carry is
 #   not known. One piece per counter:
 #   rows r0-r3: continues north out of the array.
+#   (coordinator, 2026-11-30, from eof's runs 74-76; comments only: L3 of r11-r18 is ck_g6, not ck_a
+#   (run 74). L3 of r4-r10 is tl5_w2722 = NOT tl4_w3113: the metal west of (11640,13005) is drawn by eof,
+#   piece rcl3 (run 75). L3 of r0-r3 does not run on north: above the step at y 7372-7384 the metal is
+#   x 12603-12615 and ends at y 7080 on a pad (12651,7083), the output of the inverter
+#   hsw_l3 = NOT wl_h0_n (eof, piece hswl3, run 76); the line below, M 12587,7130, lies on bare ground
+#   from y 7130 to y 7372 and should begin at y 7378 (Re-read item R64).)
 #   rows r4-r10: free top end at y 9440; at the bottom (y 12985-13018) the line widens into a foot
 #     that turns WEST onto the contact (12567,13005) (6.5x, both metal shots and the clean shot:
 #     the earlier reading gave this contact to L2). The contact is on a poly line that comes from
@@ -429,7 +435,7 @@ P 12550,12990:12585,13020
 P 11760,12996:12585,13014
 P 11750,12990:11790,13020                 # west end: pad with a contact to a metal line that comes from the west along y 12995-13015
 C 11765,13005
-M 11640,13005 x11780 w=20                 # (west of x 11690 not followed)
+M 11640,13005 x11780 w=20                 # (west of x 11690 not followed) -- followed by eof run 75 (piece rcl3): to tl5_w2722
 M 12587,13040 y16940 w=14
 N M 12587,14000 ck_g6
 M 12720,7265 y16940 w=48

@@ -182,3 +182,12 @@ cell for each copy. The extraction of this block is unchanged.
   column x 11050 north to channel 2's row y 6845, so `cnt_gab` comes through the central datapath's
   channel 2 from the pad (7335,6845) and the left-centre band (firm for the wire; no driver drawn,
   AMB-017).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- Band H0, "east along y 6943-6962 (into `amr`)", and the port `wl_h0` (12360,6952) `?`: the row does not go into
+  `amr`. It runs on east to x 12625 and turns north into a buried contact at the west end of the first gate row of a
+  two-inverter unit at the head of the mid-right array (`notes/blocks/eof.md`, "Run 76", piece `hswl3`): `wl_h0_n` = NOT
+  `wl_h0`, `hsw_l3` = NOT `wl_h0_n` (firm), the 4-bit counter's line L3. Direction at that port: out of this block.
+  `wl_h0` has this one gate in the whole trace and no driver: its other end is the port (11353,6930), going north
+  (not followed; whose region the stretch north of y 6900 lies in is to be looked up: `bw`, `amr`).

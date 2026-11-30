@@ -51,7 +51,7 @@ rst_a    M  6075-6089,10400    ?   joins lc3's metal x 6082 (lc2's first through
 res_b    M  6119-6133,10400    ?   joins lc3's metal x 6125 (lc2's second through line)
 lpstb_b    M  6162-6176,10400    ?   joins lc3's metal x 6169 (lc2's third through line)
 lc3_w9947    M  6205-6219,10400    ?   joins lc3's metal x 6212 (lc3_w9947: the ripple counter's clock)
-lc2_w8450    M  6249-6263,10400    in  joins lc3's metal x 6257 (its lc2_w8907: the counter's clear gates; lc2_w8450 and its driver only through lc2's uncertain box)
+lc2_w8907    M  6249-6263,10400    in  joins lc3's metal x 6257 (lc2_w8907 = NOT lc1_w7170, the ripple counter's clear; the labels of this line were lc2_w8450 until eof run 79 took lc2's contact (5622,8910) out: latch B's data line is another net)
 rst_c    M  6292-6306,10400    ?   joins lc3's metal x 6299 (the input of the inverter that drives lc1_w7170)
 lc3_e9756    M  6335-6349,10400    ?   joins lc3's metal x 6342
 lc2_w9079    M  6379-6393,10400    in  joins lc3's metal x 6386 (NOT lc3_w9299, driven in lc3)
@@ -60,7 +60,7 @@ lc3_e9798    P  7550,14555-14579   ?   poly row on east to a pad (7790,14567) un
 lc2_w9079    P  7550,14599-14623   in  poly row on east to a pad (7835,14610) (not drawn)
 lc3_e9756    P  7550,14642-14666   ?   poly row on east to a pad (7790,14654) (not drawn)
 rst_c    P  7550,14685-14709   ?   poly row on east to a pad (7835,14697) (not drawn)
-lc2_w8450    P  7550,14728-14752   in  poly row on east to a pad (7790,14740) (not drawn)
+lc2_w8907    P  7550,14728-14752   in  poly row on east to a pad (7790,14740) (not drawn); line 5 of the 13-line bus, the ripple counter's clear (named lc2_w8450 here until eof run 79)
 lc3_w9947    P  7550,14772-14796   ?   poly row on east to a pad (7835,14784) (not drawn)
 rst_a    P  7550,14902-14926   ?   poly row on east past x 7860 (end not seen)
 res_b    M  6359-6373,15000    ?   track on south into bl0's ground
@@ -107,7 +107,7 @@ bus_eq_r15     D  7600,11092-11127   in  the diffusion band goes on east under c
 bd1_n2       M  6704-6718,15000    in  onto eof's metal from the bottom bus field (piece n2w): the output of bd1's latch on R4's match
 bd1_n2       M  6769-6783,10400    out onto eof's metal north (piece n2n, then labelled as an open join): to the inverter that makes rcs_e3
 # pieces x68, x69 (run 7): two through lines beside it
-busl_x6820   M  6747-6761,15000    ?   onto bl0's metal, south to its pad (6754,16217) and on; the wire is lc3_m5756 (piece xm, @alias)
+busl_x6820   M  6747-6761,15000    in  onto bl0's metal, south to its pad (6754,16217) and on; the wire is lc3_m5756 (piece xm, @alias); driven from the south: CLK through two inverters by the CUDISP pad (eof run 80)
 rst   M  6834-6848,15000    out onto bl0's metal (its run 5): south to the gate that clears the light pen flag bl0_w17610; the wire is rst (piece xn, @alias)
 # pieces r12, r13 (run 8): the read selects of R12 and R13
 rsel12_buf   M  6445-6459,15000    in  onto regs' metal from the bottom bus (sel's buffer); track x 6452
@@ -132,8 +132,8 @@ cdp3_cw_c2    M  5098-5112,15000    ?   track x 5105 on south; follower ends (51
 # piece p2 (run 9): the two polys from lc3 and their tracks down the west edge
 rst_n        P  5464-5486,10400    in  onto lc3's poly from rst_n's end pad (5473,10207)
 rst_n        P  5700,15078-15098   out onto bl0's poly row of bl0's w15088 (P 5700,15088 x5755): one net
-lc2_w8450    P  5530-5552,10400    in  onto lc3's poly from the end pad (5540,10165)
-lc2_w8450    M  4815-4829,15000    ?   track x 4822 on south; follower ends (4823,16690), not read
+lc2_w8450    P  5530-5552,10400    out onto lc3's poly from the end pad (5540,10165); latch B's data line, driven from the south end (eof_w16213 = NOT rst_lat; eof run 79), so out of busl here
+lc2_w8450    M  4815-4829,15000    in  track x 4822 on south (bl0, regs, the thin metal x 10484): driven from that end (eof_w16213 = NOT rst_lat; eof run 79)
 # pieces fb, fa (run 10): the foot rows y 14870, y 14827 and their tracks to the top of the northern part
 r8_b4_q   P  7550,14859-14881   ?   poly row on east to a pad at about (7836,14872) under bc1's bus metals (not drawn)
 r8_b5_q   P  7550,14816-14838   ?   poly row on east to a pad at about (7794,14826) (not drawn)
@@ -151,7 +151,7 @@ r8_b7_q   P  7550,14426-14448   ?   poly row y 14437 on east toward bc1's bus pa
 r8_b6_q   P  7550,14382-14404   ?   poly row y 14393 on east toward bc1's bus pads (seen as poly to x 7600; not drawn)
 # piece gd (run 13): tl5_w2722, line 14 of the staircase bundle
 tl5_w2722    P  5356-5378,6350     in  onto tl5's poly column from T3's south pad (tl5's port tl5_w2722 there)
-tl5_w2722    P  7550,14339-14361   out poly row y 14350 on east toward bc1's bus pads (seen as poly to x 7630; not drawn)
+tl5_w2722    P  7550,14339-14361   out poly row y 14350 on east: line 1 of the 13-line bus, drawn by eof (run 75, piece rcl3) to the row counter's line L3 and the data of bc2's latch unit a
 # piece a6 (run 14): the six lines of cdp3_g_c# west of bc1's contacts, to bl0's six tracks at y 15000
 cdp3_g_c2    M  5490-5504,15000    ?   onto bl0's track (its cdp3_g_c2, piece t6): on south to the left array's row y 18081
 cdp3_g_c3    M  5533-5547,15000    ?   onto bl0's track (cdp3_g_c3): to the array's row y 17603
