@@ -1,26 +1,26 @@
 {
  "who": "richtw1",
- "generated": "2026-11-30T14:57:20+00:00",
+ "generated": "2026-11-30T15:43:32+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 15095,
+ "responses": 15334,
  "first": "2026-11-14T17:52:50.853000+00:00",
- "last": "2026-11-30T14:57:10.248000+00:00",
- "total_cost": 2389.57,
- "review_cost": 333.62,
+ "last": "2026-11-30T15:43:22.335000+00:00",
+ "total_cost": 2423.37,
+ "review_cost": 350.24,
  "tokens": {
-  "input": 30612,
-  "output": 18779518,
-  "cache_write_5m": 35040240,
-  "cache_write_1h": 33020347,
-  "cache_read": 4072018617
+  "input": 31100,
+  "output": 19104112,
+  "cache_write_5m": 36147592,
+  "cache_write_1h": 33054038,
+  "cache_read": 4118036167
  },
  "by_model": {
   "claude-fable-5-2": {
-   "cost": 2269.35,
-   "responses": 14111
+   "cost": 2303.16,
+   "responses": 14350
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -37,11 +37,11 @@
  },
  "by_package": {
   "(coordination)": {
-   "cost": 707.91,
+   "cost": 712.95,
    "review_cost": 6.53,
-   "responses": 4295,
+   "responses": 4343,
    "models": {
-    "claude-fable-5-2": 3311,
+    "claude-fable-5-2": 3359,
     "<synthetic>": 19,
     "claude-opus-5-5": 962,
     "claude-haiku-5-5": 3
@@ -56,19 +56,19 @@
    }
   },
   "eof": {
-   "cost": 259.43,
+   "cost": 261.38,
    "review_cost": 107.31,
-   "responses": 1710,
+   "responses": 1724,
    "models": {
-    "claude-fable-5-2": 1710
+    "claude-fable-5-2": 1724
    }
   },
   "tla": {
-   "cost": 106.78,
-   "review_cost": 0.0,
-   "responses": 448,
+   "cost": 133.59,
+   "review_cost": 16.62,
+   "responses": 625,
    "models": {
-    "claude-fable-5-2": 448
+    "claude-fable-5-2": 625
    }
   },
   "mra": {
@@ -484,7 +484,7 @@
   "2026-11-24": 107.87,
   "2026-11-25": 57.91,
   "2026-11-29": 61.17,
-  "2026-11-30": 266.9
+  "2026-11-30": 300.7
  },
  "excused": {
   "msg_011ChQTNrjx6BCpr52cKA3w4": "eof run 72: one read-only measurement on Opus 5.5 after a reviewer returned; repeated on Fable 5.2",
