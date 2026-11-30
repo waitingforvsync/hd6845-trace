@@ -1,26 +1,26 @@
 {
  "who": "richtw1",
- "generated": "2026-11-30T07:47:38+00:00",
+ "generated": "2026-11-30T08:44:00+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 13377,
+ "responses": 13597,
  "first": "2026-11-14T17:52:50.853000+00:00",
- "last": "2026-11-30T07:47:28.632000+00:00",
- "total_cost": 2145.89,
- "review_cost": 265.54,
+ "last": "2026-11-30T08:43:51.901000+00:00",
+ "total_cost": 2179.26,
+ "review_cost": 274.14,
  "tokens": {
-  "input": 27128,
-  "output": 16702346,
-  "cache_write_5m": 26602721,
-  "cache_write_1h": 32765867,
-  "cache_read": 3711460601
+  "input": 27576,
+  "output": 17018073,
+  "cache_write_5m": 27587804,
+  "cache_write_1h": 32882976,
+  "cache_read": 3756530434
  },
  "by_model": {
   "claude-fable-5-2": {
-   "cost": 2025.68,
-   "responses": 12393
+   "cost": 2059.05,
+   "responses": 12613
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -37,11 +37,11 @@
  },
  "by_package": {
   "(coordination)": {
-   "cost": 626.59,
+   "cost": 640.37,
    "review_cost": 6.53,
-   "responses": 3550,
+   "responses": 3672,
    "models": {
-    "claude-fable-5-2": 2566,
+    "claude-fable-5-2": 2688,
     "<synthetic>": 19,
     "claude-opus-5-5": 962,
     "claude-haiku-5-5": 3
@@ -56,11 +56,11 @@
    }
   },
   "eof": {
-   "cost": 153.81,
-   "review_cost": 64.03,
-   "responses": 1070,
+   "cost": 173.4,
+   "review_cost": 72.62,
+   "responses": 1168,
    "models": {
-    "claude-fable-5-2": 1070
+    "claude-fable-5-2": 1168
    }
   },
   "tla": {
@@ -444,7 +444,7 @@
   "2026-11-24": 107.87,
   "2026-11-25": 57.91,
   "2026-11-29": 61.17,
-  "2026-11-30": 23.23
+  "2026-11-30": 56.6
  },
  "excused": {
   "msg_011ChQTNrjx6BCpr52cKA3w4": "eof run 72: one read-only measurement on Opus 5.5 after a reviewer returned; repeated on Fable 5.2",
