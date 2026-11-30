@@ -445,6 +445,11 @@ C 5494,2985
 # and no ring with a bright centre between the two ends; it is dark where it lies over the
 # loads' tie boxes and tails (y 3265-3320, 3495-3530, 3590-3640 and the like: trap 22) and
 # over the unit at y 3045-3100, which is not traced. pw1.png, pw2.png (4x, two shots).
+# Run 6 (2026-11-30; re-read item R41): the 22 places where neither metal shot shows W's bright body for 12 px
+# or more (tools/tl5_r6_w.py) are read one by one: W's own edge lines (x 5027-5028, x 5049-5050) run on across
+# each, or, at the three latch-top boxes that are as wide as W (y 3349-3389, 3827-3867, 4305-4344), chip 1's
+# clean shot is protected over the box where copies with no metal are dark; no pad, no hole. Left one plain
+# metal (notes, "Run 6").
 M 5038,2673 y5249 w=12
 P 5020,5220:5058,5254
 C 5038,5237

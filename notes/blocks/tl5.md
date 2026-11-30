@@ -7,6 +7,11 @@ image of the first cluster's west column: `tl1`'s units, here on the rails RC an
 
 ## Status
 
+2026-11-30 10:54 -0600, **run 6** (Matt Godbolt, on Claude Fable 5.2; the section "Run 6" at the end of this
+file): thin metal W (`tl5_w4937`) is read across the 22 places where neither metal shot shows its bright body
+(re-read item R41): one metal from pad to pad, no contact on the way, as drawn. No geometry, no net and no
+connection changed. Still open in the strip: R39, R42, R43, R46.
+
 2026-11-29 12:13 -0600, **run 5** (Matt Godbolt, on Claude Fable 5.2; the section "Run 5" at the end of this
 file): the top inverter's load tie and its load's width are read at their own places and drawn firm, so
 `rc_l3` = NOT `tl4_w3113` is firm; the NOR's tie, drawn "as in the master" in the first round, is read at its
@@ -609,7 +614,8 @@ lies outside it).
    diffusion east of the plate, and the tie against `tla`'s and `tl4`'s copies): both drawn firm.
 5. **Thin metal W over the tie boxes**: dark there in both metal shots, read as a metal over a
    buried contact (trap 22), in every unit. If one of these were a contact, `tl5_w4937` would be
-   shorted to that unit's output; none has a pad or a bright centre.
+   shorted to that unit's output; none has a pad or a bright centre. **Read in run 6** at each of the 22 dark stretches (the
+   metal's edge lines, the clean shot's protected colour, no pad, no hole): one metal, no contact ("Run 6").
 3. The copies were checked by overlay (3.6x), block comparison and one rail profile; the cells'
    small items were not each measured in each copy.
 
@@ -1318,6 +1324,159 @@ plate onto its node. Without a tie the plate would hang, and nothing else is in 
 ### Not done (run 5)
 
 - Thin metal W over the tie boxes and tails (R41): to be cut with `tools/tl3_thin.py` and the stretches of 14 px
-  and more drawn `?M` (Ambiguities 9 and 13 give the stretches at five of the boxes).
+  and more drawn `?M` (Ambiguities 9 and 13 give the stretches at five of the boxes). **Done in run 6**: read at
+  each stretch instead and left plain metal ("Run 6").
 - R39, R42, R43, R46 for this strip (R46: the bands between the gate rows in the gap between W and RC, x 5046-5080);
   the earlier Not done list above.
+
+## Run 6 (2026-11-30): thin metal W across its dark stretches, read at their own places (piece `w`; re-read item R41)
+
+2026-11-30 10:54 -0600, Matt Godbolt, on Claude Fable 5.2. A re-read: no geometry, no net and no connection changed (one
+comment in `trace/tl5.txt`). New tool: `tools/tl5_r6_w.py` (the loop over the stretches).
+
+### What it establishes
+
+**Thin metal W (`tl5_w4937`, x 5031-5045) is one metal from its pad (5038,2685) to its pad (5038,5237), with no
+contact on the way** (as drawn since the first round: `M 5038,2673 y5249 w=12`). At each of the 22 places where
+neither metal shot shows the metal's bright body for 12 px or more, the metal's own edge lines run on across the
+rows, or (at the three latch-top boxes, which are as wide as W) chip 1's clean shot has the protected colour over the
+box where copies with no metal are dark; none has a pad or a hole. So W stays plain metal and `tl5_w4937` = NOT
+`tl4_w4068` reaches the row y 2685 on firm geometry (with it `rcs_bc3460`'s third input, `notes/blocks/tl3.md`).
+R41 asked for these stretches to be drawn `?M`; they are read instead by the method `eof` runs 82-83 used on the
+first cluster's thin metals (`notes/blocks/eof.md`, "Run 83", pieces `w`), which trap 27 of the guide does not have
+yet.
+
+### How it was read
+
+**The stretches.** `tools/tl3_thin.py 5029 5047 2670 5252 --thr 190 --min 12` (the brightest sample across the
+width, both metal shots dark) gives 24 stretches; the first and the last are W's two pads. The other 22 are the
+list in `tools/tl5_r6_w.py`. R41's fourteen (14 px and more at `--thr 176`) are all among them or inside them.
+
+**The lines' places**, from plain stretches (`tools/t.sh tl5 eof_edgepair.py 5028 5049 3120 3225`, `... 5060 5200`):
+x 5027-5028 and x 5049-5050 in both metal shots, 21-23 px apart; both lines on 100 and 141 of 106 and 141 rows in
+chip 2, on every row in chip 1; the clean shot has neither there (0 of 106 and 141 rows with both; `--layers
+acid1b`). The lines along the metal's margin in chip 1's fringed stripped shot (tracing guide, trap 4): x 5026-5027
+and x 5054-5055, 28 px apart (`eof_edgepair.py 5024 5053 5060 5200 --layers acid1`: both on 141 of 141 rows; 80 of
+106 at y 3120-3225).
+
+**The whole length** (`eof_edgepair.py 5028 5049 2700 5225`, 2,526 rows): chip 2 has both lines on 2,118 rows and
+neither on 10 (longest run 2: y 4099-4100); chip 1 both on 2,105, neither on 30 (longest run 7: y 3264-3270, the
+south edge of the NOR's node band, where chip 2 has a line on every row but y 3269). Neither chip has a line on
+three rows in all: y 3269 and y 4099-4100.
+
+**Controls.**
+
+| Control | Result |
+|---|---|
+| the same rows with both places moved by -14, -11, -8, +8, +11, +14 px (`tl5_r6_w.py --shifts="-14,-11,-8,8,11,14"`) | chip 2: the best moved pair has both lines on 0-16 rows where the metal's own places have 17-45 (closest: 12 against 20 at y 4456-4471, 16 against 45 at y 3499-3538, 12 against 42 at y 3979-4015). Chip 1: a moved pair does better at y 3279-3295 (+8: 16 against 3) and nearly as well at y 4456-4471 (+8: 11 against 12): there the reading is chip 2's; at the other twenty the best moved pair has 0-13 rows against 11-30, fewer at each |
+| W's own end pads (`eof_edgepair.py 5028 5049 2666 2706`, `... 5218 5258`) | chip 2: neither line on 19 rows running (north pad) and 6 (south pad); spacing up to 26-27 px; chip 1: spacing median 26 on the north pad. On the 22 stretches: neither line on 2 rows running at most in chip 2, 5 in chip 1; spacing median 21-24 in chip 2 and 19-22 in chip 1, rows of 25 px or more: 0-3 of 20-48 |
+| a real break (`eof` run 82's: `eof_edgepair.py 9088 9110 15790 15905 --brief`) | neither line on 17 rows running in chip 2, 22 in chip 1 |
+| the latch-top column with no metal over it, margin test in chip 1's fringed shot (`eof_edgepair.py 3730 3759 3218 3282 --layers acid1 --brief`, `... 3731 3760 4824 4888 ...`, `... 4814 4843 3912 3976 ...`: `tl3`'s two copies and `tl4`'s) | both margin lines on 5, 1 and 5 of 65 rows, neither on 30, 28 and 27 (with both places 1 px further west: 10, 0 and 6); the same rows under W (`eof_edgepair.py 5026 5055 3349 3413 --layers acid1 --brief`, `... 3826 3890 ...`, `... 4303 4367 ...`): both on 35, 37 and 47, neither on 2, 4 and 2 |
+| the holes of W's end pads (`eof_greenw.py 5028 5049 2662 2710`, `... 5212 5262`) | north: one patch inside the lines, 13 x 11 px, 79 px, 171/194/114; south: 5 x 9 px, 32 px, 177/198/117 (bright green, both) |
+
+**The 22 stretches.** Rows with both lines / west only / east only / neither, and the longest run with neither
+(omitted when 0). `tl5_r6_w.py` (both metal shots), `tl5_r6_w.py --layers acid1b` (the clean shot at the metal's
+lines: B / W / E), `tl5_r6_w.py --xw 5026 --xe 5055 --layers acid1` (the margin lines). Each stretch is run with 4
+rows of the metal at each end.
+
+| y (what lies under W) | rows | chip 2 metal | chip 1 metal | clean shot at the metal's lines (B / W / E) | margin lines, chip 1 fringed shot |
+|---|---|---|---|---|---|
+| 3050-3082 (the top inverter's tie box; the node strip's top edge) | 41 | 34/7/0/0 | 26/11/0/4; run 3 | 0/16/0 | 25/12/0/4; run 3 |
+| 3279-3295 (the NOR's tie box, north band; the tail) | 25 | 18/0/7/0 | 3/17/5/0 | 0/8/0 | 25/0/0/0 |
+| 3305-3321 (the NOR's tie box, south band; the plate's row) | 25 | 25/0/0/0 | 17/8/0/0 | 0/12/0 | 25/0/0/0 |
+| 3349-3362 (latch a: the box at the top of the data inverter's node column, north band) | 22 | 22/0/0/0 | 22/0/0/0 | 9/4/0 | 15/2/5/0 |
+| 3373-3389 (latch a: that box's south band and the column) | 25 | 23/0/2/0 | 25/0/0/0 | 25/0/0 | 12/10/2/1; run 1 |
+| 3499-3538 (latch a: the upper tie box, its tail, the strip's top edge) | 48 | 45/0/3/0 | 30/2/13/3; run 3 | 0/0/0 | 11/31/2/4; run 3 |
+| 3585-3596 (latch a: the lower plate's bar, north edge) | 20 | 20/0/0/0 | 20/0/0/0 | 0/0/11 | 20/0/0/0 |
+| 3608-3628 (latch a: the bar's south edge, the lower tie box's north band) | 29 | 20/3/6/0 | 20/0/9/0 | 0/0/11 | 13/2/7/7; run 6 |
+| 3827-3841 (latch b: as y 3349-3362) | 23 | 23/0/0/0 | 18/0/5/0 | 11/0/1 | 12/0/7/4; run 4 |
+| 3851-3867 (latch b: as y 3373-3389) | 25 | 24/1/0/0 | 19/0/6/0 | 25/0/0 | 16/5/4/0 |
+| 3979-4015 (latch b: the upper tie box) | 45 | 42/0/2/1; run 1 | 21/6/11/7; run 4 | 0/0/0 | 18/17/0/10; run 7 |
+| 4089-4106 (latch b: the bar's south edge, the lower tie box's north band) | 26 | 21/1/1/3; run 2 | 20/0/4/2; run 2 | 0/0/16 | 12/4/10/0 |
+| 4219-4230 (latch b: the third pull-down's gate row, north edge) | 20 | 18/2/0/0 | 14/6/0/0 | 0/0/9 | 9/11/0/0 |
+| 4243-4255 (latch b: that row's south edge) | 21 | 19/2/0/0 | 18/3/0/0 | 0/0/7 | 13/3/3/2; run 2 |
+| 4305-4319 (latch c: as y 3349-3362) | 23 | 23/0/0/0 | 22/1/0/0 | 6/6/1 | 17/6/0/0 |
+| 4328-4344 (latch c: as y 3373-3389) | 25 | 25/0/0/0 | 24/0/1/0 | 25/0/0 | 20/0/5/0 |
+| 4433-4444 (latch c: the upper plate's top bar, north edge) | 20 | 17/3/0/0 | 20/0/0/0 | 0/3/0 | 16/4/0/0 |
+| 4456-4471 (latch c: the upper tie box, north half) | 24 | 20/2/2/0 | 12/0/7/5; run 5 | 0/0/0 | 5/12/0/7; run 6 |
+| 4477-4493 (latch c: the upper tie box, south half) | 25 | 20/0/5/0 | 15/0/10/0 | 0/0/0 | 8/7/0/10; run 10 |
+| 4565-4585 (latch c: the bar's south edge, the lower tie box's north band) | 29 | 17/7/4/1; run 1 | 24/0/3/2; run 2 | 0/0/15 | 22/5/2/0 |
+| 4693-4707 (latch c: the third pull-down's gate row, north edge) | 23 | 19/4/0/0 | 11/12/0/0 | 0/0/14 | 20/3/0/0 |
+| 4712-4732 (latch c: that row's south edge) | 29 | 24/5/0/0 | 29/0/0/0 | 0/0/10 | 22/7/0/0 |
+
+**Reading the table.**
+
+- **Five stretches where the clean shot has no line at the metal's x** (y 3499-3538, 3979-4015, 4456-4471,
+  4477-4493: the three upper tie boxes; y 4433-4444, where it has the west one on 3 of 20 rows): what lies under
+  the metal has no line there, so the pair in
+  the metal shots is the metal's own. Chip 2 has both on 45 of 48, 42 of 45, 20 of 24, 20 of 25 and 17 of 20 rows
+  and at least one on every row but one.
+- **Three where the clean shot has the west line only** (y 3050-3082, 3279-3295, 3305-3321: the top inverter's and
+  the NOR's tie boxes; the box's own west line, run 5's Ambiguity 15): the metal's east line is found in chip 2 on
+  34 of 41, 25 of 25 and 25 of 25 rows, where the clean shot has none.
+- **Eight where the clean shot has the east line only** (y 3585-3596, 3608-3628, 4089-4106, 4219-4230, 4243-4255,
+  4565-4585, 4693-4707, 4712-4732: bars, gate rows and node strips whose east edge lies under W's east edge): the
+  metal's west line is found in chip 2 on 20 of 20, 23 of 29, 22 of 26, 20 of 20, 21 of 21, 24 of 29, 23 of 23 and
+  29 of 29 rows, where the clean shot has none.
+- **Six where what lies under W is as wide as W** (y 3349-3362, 3373-3389 and the same places of latches b and c:
+  the box and the column at the top of each latch's data-inverter node, drawn x 5027-5053; the clean shot has both
+  lines at x 5028 and x 5050 on all 25 rows of each south stretch). There no line in the metal shots is certainly
+  the metal's own. What shows the metal:
+  - **the clean shot's protected colour over the box and the column**: under W the box's centre reads 200-202/157-163/
+    135-139 and the column 165-170/153-156/125-131 and 202-207/164-168/138-145 (`px.py pt 5039,3365 5039,3385
+    5039,3398 5039,3842 5039,3862 5039,3875 5039,4319 5039,4339 5039,4352 acid1b`), where the same places of three
+    copies with no metal read 57-74/43-55/40-42, 84-110/82-110/50-70 and 137-158/88-112/72-96 (`px.py pt 3744,3234
+    3744,3254 3744,3267 3745,4840 3745,4860 3745,4873 4828,3928 4828,3948 4828,3961 acid1b`: `tl3`'s two and
+    `tl4`'s). Metal covered each of the three in chip 1;
+  - the margin lines of chip 1's fringed shot (the control above: both on 35-47 of 65 rows under W, on 1-5 with no
+    metal);
+  - the metal's own lines in both metal shots above the box (the plain rows north of y 3349, 3827, 4305) and below
+    the column.
+  A break would have to lie inside these 60 px at one of the three, in both chips, under a strip that chip 1 shows
+  covered (Ambiguity 17).
+
+**No pad.** The views (`r6_a_top.png`, `r6_a_ties.png`, `r6_nor.png`, `r6_ti.png`: `eof_gamma.py`, 4.5x, the five
+shots, the metal shots brightened) show the two edge lines straight through each box with no square ring and no
+widening; the spacing of the two lines and the runs without either are the plain metal's, not the pads' (controls).
+`eof` run 83's caution holds here too: the spacing alone does not exclude a pad; the picture and the stripped shots
+do.
+
+**No hole.** `eof_greenw.py 5028 5049 2712 5210` (the clean shot, the whole length between the pads) finds 25
+patches inside the lines. Nine have 40 px or more: (5043-5051, 3378-3404), (5042-5049, 3854-3879), (5042-5050,
+4333-4355), with (5042-5047, 3840-3851) and (5042-5047, 4317-4328) above the last two: a strip 5-6 px wide down the
+east inner edge of each latch-top box and column, dark (60-117/92-142/82-112); (5031-5036, 3513-3523), (5029-5037,
+3984-4000), (5029-5038, 4462-4479): the west floor of each upper tie box, 6-8 px wide, 107-115/120-126/95-97 at
+(5034, 3514 / 3991 / 4468), where the box's poly does not cover it (tracing guide, trap 26; run 4 read these boxes);
+(5027-5041, 3439-3442): a band of four rows along the bottom edge of latch a's node strip. None is the pads' bright
+block (171-177/194-198/114-117). In the metal shots the pad is a bright centre (red 190-220) in a ring on a widened
+metal, in both chips; each upper tie box is dark (red 16-50) under W's west half for 20 rows in both, and under its
+east half chip 2 has a patch of red 108-113 where chip 1 has 41-57 (`eof_map5.py 5022 2670 5056 2702 2` against
+`eof_map5.py 5022 3976 5064 4018 2`; `px.py pt 5042,3514 5042,3991 5042,4468 metal,metal1`; Ambiguity 19). Chip 1's fringed shot is green under W on plain rows too (its
+fringes: `eof_greenw.py 5028 5049 2712 5210 --layer acid1` finds 69 patches, the largest over the north rows
+y 2908-2974, where W lies on poly rows over field) and decides nothing here.
+
+### Ambiguities (run 6)
+
+17. **The six stretches at the three latch-top boxes** (y 3349-3389, 3827-3867, 4305-4344): the box and the column
+    are as wide as W, so the edge lines in the metal shots can be theirs. W is read as present from chip 1's clean
+    shot (protected over the box where three copies with no metal are dark), the margin lines of chip 1's fringed
+    shot and the metal's lines north and south. Chip 2 has no shot that shows the metal there apart from the box.
+    A contact there would put `tl5_w4937` on the latch's inner node; there is no pad and no hole.
+18. **Chip 1's metal shot at two stretches** (y 3279-3295, 4456-4471): a pair of lines moved by 8 px does as well
+    as the metal's own places or better. Read from chip 2 there.
+19. At the upper tie boxes chip 2's stripped shot is green at x 5046-5054 (y 3984-4000 at latch b: `eof_map5.py 5022
+    3976 5064 4018 2`), east of the box's poly and half inside W's east line, where `tl4`'s copy with no metal
+    (`eof_map5.py 4804 4062 4846 4104 2`) has none; chip 2's metal shot has its bright patch at W's east edge there
+    (run 4). The three boxes are the same picture (`px.py pt 5042,3514 5050,3514 5042,3991 5050,3991 5042,4468
+    5050,4468 metal,metal1,acid,acid1b`: at x 5050 chip 2's stripped shot 87-101/97-112/65-76, the clean shot
+    197-202/147-162/130-134, protected tan with no hole) and are the nodes of three different latches: a contact at
+    each would join the three to each other and to `tl5_w4937`. Not a contact by the metal shots either (no ring,
+    no widening, no bright centre in chip 1; run 4's reviewer against the pad (5038,2685)); what makes chip 2's
+    green is not decided.
+
+### Not done (run 6)
+
+- R39, R42, R43, R46 for this strip (R46: the bands between the gate rows in the gap between W and RC, x 5046-5080);
+  the earlier Not done list above.
+- The dark stretches of W under 12 px (bars of single edges) were not read one by one; the whole-length test covers
+  them (neither chip without a line on more than 2 rows running).
