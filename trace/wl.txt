@@ -280,7 +280,7 @@ P 11220,7150:11260,7187
 C 11240,7168
 P 11250,7158:11700,7178
 # H4, y 7200-7222: comes from the bus field in the west, goes on east as the feed of mra's
-# line x 12902 (cnt_gab). A pad with a contact (11392,7210) under a metal that leaves north.
+# line x 12902 (rst_cnt). A pad with a contact (11392,7210) under a metal that leaves north.
 P 11040,7200:11700,7222
 P 11372,7192:11412,7230
 C 11392,7210

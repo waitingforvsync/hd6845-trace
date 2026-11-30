@@ -1,6 +1,6 @@
 # ral: the stage in front of the RA pad drivers, x 13990-16330, y 4250-4560.
 # Five copies of one cell (pitch 434, one gap of 563): notes/blocks/ral.md.
-# The cell: pass transistor (strobe) -> node a; inverter 1 = NOR(node a, cnt_gab) -> ral_n1;
+# The cell: pass transistor (strobe) -> node a; inverter 1 = NOR(node a, rst_cnt) -> ral_n1;
 # inverter 2 = NOT ral_n1 -> output; hold device (gate VSS) from the output back to node a.
 # Read from medians of the copies (5 RA; 14 MA turned back) and single shots: notes/blocks/ral.md.
 @block ral
@@ -17,7 +17,7 @@ N M 14000,4244 vcc
 M 13996,4397:14452,4446
 N M 14000,4421 vss
 
-# --- pull-down Tf of inverter 1: gate = the line y 4350 (cnt_gab), source on the middle rail.
+# --- pull-down Tf of inverter 1: gate = the line y 4350 (rst_cnt), source on the middle rail.
 # Poly pad under the line's tab, contact (14157,4318), on a field island (outline
 # 14130-14192 x 4290-4350 in both metal shots; the diffusion of ral_n1 goes round it).
 # The poly strip runs down across the diffusion from y 4352 (the island's lower edge,
@@ -33,7 +33,7 @@ D 14106,4370:14196,4446
 D 14100,4352:14172,4376
 C 14118,4423 s=28x28
 
-# --- inverter 1: ral_n1 = NOR(node a, cnt_gab).
+# --- inverter 1: ral_n1 = NOR(node a, rst_cnt).
 # Pull-down on node a: the poly bar y 4322-4344 over the diffusion 14014-14108 x 4301-4376
 # (edges of the diffusion cross the bar at x 14010 and x 14108 in both metal shots):
 # W about 94, L 22. South of the bar the diffusion is VSS (it runs east under the
@@ -162,9 +162,9 @@ B 13988,4480:14016,4510
 @inst ral_cell 1431,0 tag=s3
 @inst ral_cell 1865,0 tag=s4
 
-# --- the line y 4350 through all five cells (taps in each): local name cnt_gab
+# --- the line y 4350 through all five cells (taps in each): local name rst_cnt
 M 13895,4353 x16258 w=16
-N M 14000,4351 cnt_gab
+N M 14000,4351 rst_cnt
 
 # --- the strobe line: the sixth line of the row-address bundle (notes/blocks/rab.md:
 # from (11650,4245) east, south along x 13862, east along y 4548 to x 15906). Only its
@@ -274,7 +274,7 @@ C 11650,4245
 M 11650,4245 x13862 y4548 x13995
 
 # =====================================================================================
-# The line cnt_gab (y 4354 under the band) back to its source side: its metal ends on a
+# The line rst_cnt (y 4354 under the band) back to its source side: its metal ends on a
 # pad (13900,4350); poly north along x 13905 and west along y 4285 under the strobe's
 # metal x 13862 to a pad (13822,4285) (four shots at 4x, cache/scratch/ral/fr6.png);
 # metal west along y 4287 to a pad (11694,4287); poly west under the wide supply metal
@@ -282,7 +282,7 @@ M 11650,4245 x13862 y4548 x13995
 # a pad (11243,4284) (fr2.png, fr3.png); metal south along x 11242 to y 5612, east to
 # x 11396, south to y 7218, onto wl's contact (11392,7210) on band H4 (wl.txt: "a pad
 # with a contact (11392,7210) under a metal that leaves north"). Band H4 goes on east as
-# the feed of the counters' line x 12902 (cnt_gab). Metal from tools/follow.py.
+# the feed of the counters' line x 12902 (rst_cnt). Metal from tools/follow.py.
 P 13900,4350 x13905 y4285 x13822 w=18
 P 13883,4333:13917,4367
 C 13900,4350

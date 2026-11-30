@@ -349,7 +349,7 @@ show registers, comparators and counters as blocks plus one gate-level sheet per
 
 1. The logic west of the counters (x 10400-11700 and the bands above row r0): it makes
    the row counter's two clocks (bus lines D, E), its L3 line (metal along y 13005), the
-   carry-ins of r10 and r18, `cnt_gab`, and it receives the R2 match (bus line F/G) and
+   carry-ins of r10 and r18, `rst_cnt`, and it receives the R2 match (bus line F/G) and
    `ck_a` (bus line C). This is the end-of-line / end-of-frame control: M4.
 2. The rest of the bit cell: node `m`'s pull-up and the unresolved branch (B3, B4, load
    1 in `mra_col2`). Until then "next = q XOR carry" is believed, not extracted, and how
@@ -1151,7 +1151,7 @@ What it establishes (details in `notes/operation.md`):
 - `uc` = the row counter (R4, R6, R7's comparators); `hc0`-`hc5` and the R0/R1/R2/R4
   strobes joined.
 - RA and MA outputs pass through one cell (`ral`), believed a latch (MA on `ck_out`);
-  its inverter 1 is not traced (AMB-018). `cnt_gab` has no driver on its drawn net
+  its inverter 1 is not traced (AMB-018). `rst_cnt` has no driver on its drawn net
   (AMB-017).
 
 Coordinator follow-up in the same push: conflicts in `signals.md` and
@@ -1409,7 +1409,7 @@ equations firm; traced 60.0 % of the die, 0.0 % in no package.
 - **Ambiguities.** AMB-003 resolved (the data pad cell, `dpad`); AMB-004 changed (the L arm is a second
   pull-down in the data bus column); AMB-005 extended; AMB-017 reading B struck; AMB-018 resolved (the
   `ral` cell is a latch with a force line, FIRM in all 19 copies). New: AMB-020 (`tc1_x1`'s three
-  joins), AMB-021 (D6's line and the `d0_out_n` inverter, assumed no contact), AMB-022 (`rcs_iso2958`),
+  joins), AMB-021 (D6's line and the `d0_out_n` inverter, assumed no contact), AMB-022 (`rcs_b1`),
   AMB-023 (`amr` c0's box, assumed buried).
 - **Tracing guide.** Trap 2 extended (check a gap artefact in both chip-2 shots); traps 23 (the L arm) and
   24 (medians, widened lands, rails) new, after Matt's traps 21 and 22.
@@ -1548,7 +1548,7 @@ open join (old name `ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, con
   NOR(`rcs_cond_n`, `tl3_w3982`), and `rcs_cond_inv` is an inverter's output (AMB-031), not a latch
   node. `rcs_in1` = NOT `rcs_mv` (`tla`'s column ran through field, split by `tl3`); R9's match is an
   input of `rcs_mn3852` and reaches the step request through `tl3_e3550` and `rcs_e4` (marked,
-  AMB-032). `tl1_w3594` = `rst_ck` (marked, AMB-033): `tl1`'s two latches and `tl3`'s latches B and C
+  AMB-032). The wire `tl1` called w3594 = `rst_ck` (marked, AMB-033): `tl1`'s two latches and `tl3`'s latches B and C
   are master/slave pairs on `rst_ck`. Latch C's clear is `rcs_x1`.
 - **Master list.** Rows `tl1`-`tl6`, `lc1`-`lc3` and `tla` updated. New rows `decode`, `clock` and
   `pads`: blocks traced early that had no row, so the dashboard and `coverage.py` could not show them
@@ -1597,7 +1597,7 @@ open join (old name `ck_a_u`). Claims now: `tl3` (Tom, run 11), `lc2` (Matt, con
   `rcs_cond_lat` (AMB-031). Placeholder-to-placeholder aliases such as `tl4_w3070` -> `tl3_e4243` are
   not renamed. All of this is listed in the master list's `rename` row.
 - **`operation.md`.** The tracers had kept their rows current (AMB-009's resolution, `rcs_in1` = NOT
-  `rcs_mv`, the foot's joins, `tl1_w3594` = `rst_ck`, the top of `tl4`'s strip, `lc_step`). I updated
+  `rcs_mv`, the foot's joins, the wire `tl1` called w3594 = `rst_ck`, the top of `tl4`'s strip, `lc_step`). I updated
   the header (2,363 nets, 4,224 transistors), the firm count (832 of 1,246 equations) and the ranges
   (AMB-001 to AMB-035, R1-R42).
 - **`out/` rebuilt**: 0 errors, 0 warnings, 0 names outside the glossary; one open join (old name `ck_a_u`).
@@ -3318,7 +3318,7 @@ What it establishes (marks as in the tracer's notes):
   (3968,6410) 7,700 px east, no tap, to a buried-contact box (11703,6556) on an undrawn diffusion band at
   the foot of `amr`'s slices. Believed: `rcs_thin_e` (the select of `tla`'s selector) is driven there.
 - **`cdp2_w6845` is `cdp2_w6845`** (piece `yd`; firm for the join).
-- **`cnt_gab` comes from the west** (piece `ye`; firm for the wire): `cdp2`'s row from the pad (7335,6845)
+- **`rst_cnt` comes from the west** (piece `ye`; firm for the wire): `cdp2`'s row from the pad (7335,6845)
   goes round the pad (7987,6845) in a U and east through channel 2 to `wl`'s band H4. With piece `hb` the
   net reaches the end pad (6146,6847); no driver drawn (AMB-017 updated: the source half found).
 - **`cdp2`'s row y 6845 was two nets**, drawn as one straight poly through a knot: corrected by the
@@ -3329,13 +3329,13 @@ remarks fixed (`tools/sameconn.py`: connections identical).
 
 Applied: master list rows `busl` (run 19; done as far as the package reaches, claim released), `cdp2`
 (continue) (the correction, the reviewer's thin metal x 8545-8558, channel 2's undrawn lines), `lc1`-`lc3`
-(the row west of (6146,6847) is `cnt_gab`'s source side, first), `wl` (band H4 is `cnt_gab`), `amr`
+(the row west of (6146,6847) is `rst_cnt`'s source side, first), `wl` (band H4 is `rst_cnt`), `amr`
 (**the band at the foot of the slices, 11400-13050 x 6450-6600, added to its region**: it was in no Queue
 row; it is the lead to `rcs_thin_e`'s driver) and the `rename` row (`busl_y6805` -> `cdp2_w6845`).
 **Re-read items R54, R55 new** (`cdp2` piece `ga`'s other stretches; `cdp2`'s knot rule and whatever took
 the chain output to the pad (7335,6845)), and the lesson added to trap 33 of the guide ("a knot hides a
 break"). AMB-017 updated. Corrections sections in the notes of `cdp2`, `wl`, `ur`, `tl3`, `amr` and
-`slbus`; `ports.d/cdp2.txt`'s stale port at (7290,6848) renamed to `cnt_gab` (`tools/ports.py` now
+`slbus`; `ports.d/cdp2.txt`'s stale port at (7290,6848) renamed to `rst_cnt` (`tools/ports.py` now
 reports "same name"). Floor plan: nothing to trim. Coverage: 73.0% traced; in some package region 99.9%;
 untraced and in no Queue row 0.4%. `out/` is rebuilt by the refresh that follows.
 
@@ -3395,7 +3395,7 @@ Done by the coordinator's session (on Fable 5.2, the session that holds `eof`'s 
 (continue), `ur` (continue), `lc1`-`lc3`, `amr` and `rdp1` (continue), each with its reason as the first
 sentence of its row; a paragraph above the table says what the order is. The other rows keep their order.
 No region changed (`tools/coverage.py` as before). The choice is a judgment from the rows' open items and
-the extraction's loads of `rc_eq_r4`, `bd1_an`, `rcs_e3`, `rcs_a2` and `cnt_gab`, not from new tracing.
+the extraction's loads of `rc_eq_r4`, `bd1_an`, `rcs_e3`, `rcs_a2` and `rst_cnt`, not from new tracing.
 
 ## 2026-11-24 18:50 UTC  Handoffs: `eof` run 69
 
@@ -3779,7 +3779,7 @@ of 1,463); 119 nets joined only through uncertain items (116), 1,257 uncertain i
 W's nineteen, less the `?D`/`?P`/`?B` items made firm). Main as it stands (738f495, with the later groups' merges):
 2,528 nets, 4,931 transistors, 0 errors, 0 warnings; 1,047 of 1,464 equations firm; 113 nets joined only through
 uncertain items, 1,192 uncertain items. Spot checks of the overlays (`cache/scratch/refresh/hR-2026112*-tla*.png`; the
-drawn shapes lie on the features): run 5's `?P` foot of the gate `rcs_iso2958` onto the tie box of `rcs_b1`'s plate arm
+drawn shapes lie on the features): run 5's `?P` foot of the gate `tla` called iso2958 onto the tie box of `rcs_b1`'s plate arm
 (`tla5-iso`), run 13's end pad of thin W (2697,6413) with its poly row east and rail R2's foot (`tla13-wpad`), run 14's
 box with a poly tab on node N under `rcs_cond_inv`'s metal (`tla14-nbox`).
 
@@ -3790,7 +3790,7 @@ What they establish (from the tracer's notes; marks as there):
   **`rcs_mu` = NOT `ra_eq_r9` has its load** (firm; the one transistor added) and **`rcs_in1` = NOT `rcs_mv` is firm**;
   `rcs_mn3852`'s lower pull-downs are 36 wide on the column x 4072-4108. In the first cluster the columns are real and as
   drawn; the VSS join (3020,3500) firm, so `rcs_b1` firm.
-- **The gate `rcs_iso2958` has its feed** (run 5; believed, one `?P`; AMB-022 adopted): **`rcs_u3425` = NOR(`rcs_bc3460`,
+- **The gate `tla` called iso2958 has its feed** (run 5; believed, one `?P`; AMB-022 adopted): **`rcs_u3425` = NOR(`rcs_bc3460`,
   `rcs_b1`)**, a cross-coupled pair with `rcs_b1`, cleared while `rcs_x1` or `rcs_a2` is high, set while `rcs_bc3460` is
   high with both low. The step formula gains the latch's state: step = `rcs_in1` OR (NOT `rcs_e4` AND (NOT `rcs_e3` OR
   (NOT `rcs_a2` AND NOT `rcs_b1`))); it differs from the old one while `rcs_e3` is high and `rcs_e4`, `rcs_a2` low.
@@ -3798,7 +3798,7 @@ What they establish (from the tracer's notes; marks as there):
 - **The rail gates and loads** (runs 4-9; R23, R42, R30, R32): six pull-down widths, two with a second part beyond the
   rail (R23's method extended); all fifteen loads read at their own place: four ties drawn by analogy are boxes on the
   plate's top or bottom edge (same nets), so **`rc_stepreq_n` = NOR(`rcs_in1`, `rcs_in2`, `rcs_in3`) is firm**, and
-  `rcs_u3288_n` = NOT `rcs_u3288` and `tla_w3505` = NOT `rcs_thin_e` are firm. Thin E is `?M` at ten places (run 6), so
+  `sl_l3` = NOT `rcs_u3288` and `tla_w3505` = NOT `rcs_thin_e` are firm. Thin E is `?M` at ten places (run 6), so
   the selector's gates reach the wire from the far side of the die only through uncertain metal (AMB-032).
 - **The bus field and the rest** (runs 11-12; R32(a), R38, R29, R39, R11, R19, R33): as drawn; the `clk_tl` link
   between bus lines B and D is one plate; the two "boxes without a poly" are buried contacts whose poly joins nothing;
@@ -3806,7 +3806,7 @@ What they establish (from the tracer's notes; marks as there):
 - **Thin metal W is the top of the scan line counter's L3 line** (runs 8-10, 13; marked): one metal from its contact
   (2738,3027) to a pad with a contact at (2697,6413), `?M` at nineteen places, no contact on the way (at `tl1_ub`'s tie
   boxes the box lies west of W in the open: AMB-026); the pad's poly row runs 860 px east into `ur`'s piece and to the
-  pad (3757,6410), so **`sl_l3` = NOT `rcs_u3288`** = `rcs_bd3330` OR NOT `tl4_w3113` (`@alias sl_l3 rcs_u3288_n`;
+  pad (3757,6410), so **`sl_l3` = NOT `rcs_u3288`** = `rcs_bd3330` OR NOT `tl4_w3113` (the inverter's output label, u3288_n, aliased onto it;
   AMB-033, and `ur`'s survey reading of the line, R44). Believed, not traced: this restarts the scan line count when the
   row counter steps.
 - **The wire `tla` called w3376 = `c4l3_co`** (run 13; firm): the selector's first data input is the 4-bit counter's carry out, so
@@ -3859,7 +3859,7 @@ lines for the four rows at x 3395-3400; `trace/tl3.txt`'s two comments naming `t
 tool proposal: an option of `tools/opendiff.py` that drops the clean shot's green test (run 12); and a question for the
 tools, not tested (run 5): whether a join made by `@alias` across a `?` with the alias's label on firm geometry reads
 FIRM in `tools/unsure.py --equations`. (3) The glossary row `rcs_mu` could say "firm since 2026-11-28, load drawn" (run
-2): for the refresh. (4) No rename proposed; the aliases `rcs_iso2958`, `rcs_thin_w`, `rcs_u3288_n`, `c4l3_co` are in
+2): for the refresh. (4) No rename proposed; the aliases (iso2958 of `tla`'s gate, thin_w of W's lower piece, u3288_n of the inverter's output, `c4l3_co`) are in
 the `rename` row for the refresh's look.
 
 `out/` not rebuilt here: once after the last group. `HD_COORD=1 tools/build.py --check`: 2,528 nets, 4,931
@@ -4194,9 +4194,9 @@ the character it marks rests on whether `h_eq_r0` is high on a match (not re-rea
 clock gate row (R62, AMB-071). The skill's "when in doubt, do not rename" applies: the glossary's section on them (retitled
 "Line X and its inverses") says what they are, and `notes/operation.md` reads them as NOT `rst_a_n` throughout. `wr_data_e_n` (its
 identity rests on the marked latch of AMB-067; `ar_load_lat` proposed): the glossary row says so. Through uncertain items (trap 17):
-`rcs_iso2958` / `rcs_b1` (AMB-022's `?P`), `rcs_thin_w`, `rcs_u3288_n` / `sl_l3` (thin W, AMB-033), `bd2_x`, `bd2_w15540`, `bd2_w15872`,
-`bd1_q2`, `bd1_q3`, `eof_w16432`'s alias, `tl1_w3594` / `rst_ck`; `eof_w16213`, `eof_w17734` wait for AMB-062. The older firm aliases
-earlier refreshes left for their reasons (template pin names, `lc1_w7170`'s family, `tl3_tm3955*`, `eof_ga_s#` / `eof_gb_s#`, ...) stand.
+the gate `tla` called iso2958 / `rcs_b1` (AMB-022's `?P`), thin metal W's lower label (thin_w), the inverter's output label (u3288_n) / `sl_l3` (thin W, AMB-033), `bd2_x`, `bd2_w15540`, `bd2_w15872`,
+`bd1_q2`, `bd1_q3`, `eof_w16432`'s alias, the wire `tl1` called w3594 / `rst_ck`; `eof_w16213`, `eof_w17734` wait for AMB-062. The older firm aliases
+earlier refreshes left for their reasons (template pin names, `lc1_w7170`'s family, `tl3_e3550*`, `eof_ga_s#` / `eof_gb_s#`, ...) stand.
 
 **Catch-up for branches in flight** (`eof`, `tl5`, any other): after merging main, run (each pair old -> new):
 `tools/rename.py tl6_p6101 r8_b6_q tc1_bus2814 r8_b6_q busl_x6603 r8_b6_q tl6_p6143 r8_b7_q tc1_bus2858 r8_b7_q tl6_p6187 r8_b4_q bc1_s1 r8_b4_q tc2_m6404 r8_b5_q bc1_s0 r8_b5_q bc1_s0_n r8_b5_q_n bc1_s1_n r8_b4_q_n tcw_m6278 tc1_m7100` (-> R8 batch)
@@ -4550,7 +4550,7 @@ a draft pull request naming the issue as the way to take one; the owner's token 
 Six handoff files, applied together by the coordinator (on Fable 5.2; coordination, no tracing), oldest first: `eof`
 runs 75 to 80 (waitingforvsync's claim, traced on Fable 5.2 in richtw1's session on 2026-11-30; merged c503220,
 06b2291, 38811d1, d0c4faa, 36467df, cea9728; **claim kept** through all six, re-scoped for each run). The tracer is at
-work on run 81 (`cnt_gab`'s driver, claimed 13:09 +0100) in its own working tree: not touched. `tl5` (mattgodbolt):
+work on run 81 (`rst_cnt`'s driver, claimed 13:09 +0100) in its own working tree: not touched. `tl5` (mattgodbolt):
 not touched. Over the six runs: 11 transistors added (4,931 -> 4,942), four nets fewer on balance (2,529 -> 2,525),
 two uncertain stretches of thin metal added by run 77 and two by run 79, **one contact of another block removed**
 (`trace/lc2.txt`, commit 4f4b8aa8, run 79: a connection changes). Full extraction on main: 2,525 nets, 4,942
@@ -4696,8 +4696,8 @@ stretches the name `clk_w` rests on them (AMB-072), as the glossary row says.
 
 **Left unrenamed on purpose**, each for a reason:
 
-- `cnt_gab` and gate 9's own label, a firm alias of it (`names.py candidates`, section 1): by `eof` run 81 the line
-  is a reset copy in `rst`'s sense (`cnt_gab` = NOT `lc1_w7990`, firm) and the run proposes `rst_cnt` (or `rst_d`).
+- The counters' pass-gate line (`cnt_gab` -> `rst_cnt` at the next refresh) and gate 9's own label, a firm alias of it:
+  by `eof` run 81 the line is a reset copy in `rst`'s sense (= NOT `lc1_w7990`, firm) and the run proposes `rst_cnt`.
   Left for the refresh that follows that run's handoff, so that the rename comes with AMB-017's resolution and the
   corrections to the notes that call the line the counters' transfer gate line (in the `rename` row).
 - `tl4_w4068` and the label of the inverter below latch C; `eof_w16213` and the two labels of latch B's data line:
@@ -4724,7 +4724,7 @@ keep the branch's additions, then run the command.
 equations firm (1,047 of 1,464 at the last refresh: five new firm equations, `hsw_l3`, `wl_h0_n`, `ral_stb`,
 `clk_w_n`, `clk_w`; one stopped being firm, `lc2_w8532` = NOT latch B's data, whose data now comes across `?M`
 stretches; none changed status between this run's two snapshots, only names). The rows on `lc_step`, latch B,
-`ral_stb`, the buffered CLK, the three counters' lines L3 and `cnt_gab` are the tracer's own, written on the branch
+`ral_stb`, the buffered CLK, the three counters' lines L3 and `rst_cnt` are the tracer's own, written on the branch
 in runs 75-81 and checked here against `tools/unsure.py --equations`: they stand, with what is inferred by hand
 marked "from the equations, not simulated". Changed by the refresh: the short answers (the row counter's L3 traced
 to `rc_l3` = NOT `tl4_w3113`; the counters' pass-gate line is a copy of the reset; R0's latched match also reaches
@@ -4773,9 +4773,9 @@ and cannot show more (what the runs rest on there is row-by-row measurement, not
 
 What they establish (marks as in the tracer's notes; nothing here is simulated):
 
-- **`eof` run 81** (piece `gab`; wiring only; review round 96, no findings): **`cnt_gab` is the reset, buffered**: the
+- **`eof` run 81** (piece `gab`; wiring only; review round 96, no findings): **`rst_cnt` is the reset, buffered**: the
   output of gate 9 of the left-centre gate column, reached from `busl`'s end pad (6146,6847) by a poly row, an end pad
-  (5668,6847), a thin metal y 6849 and `lc1`'s metal V5. `cnt_gab` = NOT `lc1_w7990`, `lc1_w7990` = NOT `rst_c`, down
+  (5668,6847), a thin metal y 6849 and `lc1`'s metal V5. `rst_cnt` = NOT `lc1_w7990`, `lc1_w7990` = NOT `rst_c`, down
   to `rst` = NOR(`lpstb_b`, `res_b`): all firm. So the line x 12902 of the mid-right counters and the RA latches'
   force line are low outside reset: the pass transistor between `_m` and `_mb` conducts only in reset, and outside it
   R9's comparator sees the RA latches' node a alone (from the equations, not simulated).
@@ -4845,7 +4845,7 @@ Applied:
   `tl2`, `tl3`, `tla`. **`eof`'s own notes** (no tracer at work, so corrected on main this time): one Corrections
   section with what the last pass carried for the tracer (Ambiguity 230 is AMB-071, run 72's bullets R62; Ambiguity
   249's contact is none; Ambiguity 32's box; `eof_w16213` has a load; the register's numbers AMB-072, AMB-073, R65)
-  and the numbers of this batch. **Port line**: `ports.d/busl.txt`, the note of `cnt_gab`'s row port at
+  and the numbers of this batch. **Port line**: `ports.d/busl.txt`, the note of `rst_cnt`'s row port at
   (6118,6836-6858): `in` is traced.
 - **Floor plan**: `floorplan.d/eof.txt`'s two new lines of run 81 lie inside the left-centre blocks, which other
   pieces still need: nothing trimmed in `floorplan.txt`. One label of `floorplan.d/eof.txt` corrected (carried: the
@@ -4903,7 +4903,7 @@ Applied:
 - The bodies of `notes/blocks/mra.md` and `notes/blocks/eof.md` are not rewritten: corrections are appended as dated
   sections, as for every block. `mra`'s Not done 5 (its Ports table against the new `ports.d/mra.txt`) is the next
   tracer's and is in its row.
-- Renames (`cnt_gab` and gate 9's label; the alias families that runs 82-83 made firm) and `notes/operation.md`'s
+- Renames (`rst_cnt` and gate 9's label; the alias families that runs 82-83 made firm) and `notes/operation.md`'s
   header, counts and short answers: the refresh's, which follows.
 - Seen, not proposed by any handoff and not changed: `ports.d/cdp2.txt`'s line for the reset copy's metal west of the
   pad (7335,6845) still has direction `?` (it is `in`: the driver lies west); for `cdp2` (continue).

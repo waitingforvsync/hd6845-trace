@@ -44,7 +44,7 @@ topology alone will not find them all. Any transistor whose gate is tied to VSS 
 its own source should be listed as a probable depletion device.
 
 2026-11-30 (`mra` run 5, with `eof` run 81): this decides two more things, in the counter bit cell (28 copies: `hc`,
-`rc`, `hsw`, `sl`, `c4l`). (a) Whether the master is static outside reset: `cnt_gab` is a copy of the reset
+`rc`, `hsw`, `sl`, `c4l`). (a) Whether the master is static outside reset: `rst_cnt` is a copy of the reset
 (AMB-017), so outside reset `_mb`, the gate of the long device from `_d` back to `_m`, is an isolated node, and
 whether that device then conducts depends on whether it is a depletion device. (b) The slave's hold device, `_q <->
 _q_buf` with its gate on `vss` (W/L 16/82; `mra` run 5's review, re-read item R9): it holds the slave only if it is
@@ -446,9 +446,9 @@ an arm of open diffusion reaching west from the node to where a poly ends; the c
 itself is not resolved (`?B`). **Adopted.** `tools/unsure.py` lists the first (two
 labels); the second has one label and is not seen by it.
 
-## AMB-017: what drives `cnt_gab`, the counters' `_m`/`_mb` transfer gate line (2026-11-17)  (resolved 2026-11-30, `eof` run 81: the reset, buffered)
+## AMB-017: what drives `rst_cnt`, the counters' `_m`/`_mb` transfer gate line (2026-11-17)  (resolved 2026-11-30, `eof` run 81: the reset, buffered)
 
-`notes/blocks/ral.md`, "Where `cnt_gab` is driven". The net as drawn: `wl`'s band H4 (poly
+`notes/blocks/ral.md`, "Where `rst_cnt` is driven". The net as drawn: `wl`'s band H4 (poly
 y 7200-7225, x 11043-12910), the counters' line x 12902 (y 7200-16943), the metal from
 `wl`'s contact (11392,7210) north to the cross-under, the metal y 4287, and the line
 y 4354 through the five `ral` cells, where it gates one pull-down per cell. Every end was
@@ -463,7 +463,7 @@ No assumption adopted. Settle by tracing `ral`'s inverter 1 (B), then by single 
 5x under the supply metal (A).
 
 Updated 2026-11-17 by `ral` (dp111): **reading B is struck**: inverter 1 is traced and nothing in
-the cell drives `cnt_gab` (`ral_n1` = NOR(`ral_a`, `cnt_gab`): `cnt_gab` is a force input).
+the cell drives `rst_cnt` (`ral_n1` = NOR(`ral_a`, `rst_cnt`): `rst_cnt` is a force input).
 A line that forces every RA output high cannot pulse each character, so either it is low in
 normal use, or band H4 and the line x 12902 are not the counters' per-character transfer line
 that `wl` and `mra` took them for. The routes from the cells to H4 were re-read and are right,
@@ -481,7 +481,7 @@ driver is gate 9 of the left-centre gate column (`lc2`'s piece I; pull-down 131/
 end pad (6146,6847) the poly row runs under eight metals, with no pad and no tap, to an end pad with a contact
 (5668,6847); a thin metal runs west along y 6849 over three diagonal polys to a plain corner (5341,6849), and the
 metal `lc1`'s notes call V5 runs south on x 5341, west along y 7565, south on x 5256, west along y 7911 and south on
-x 5126 onto `lc2`'s pad (5127,8080), gate 9's output. The extraction prints `cnt_gab` = NOT `lc1_w7990`, `lc1_w7990`
+x 5126 onto `lc2`'s pad (5127,8080), gate 9's output. The extraction prints `rst_cnt` = NOT `lc1_w7990`, `lc1_w7990`
 = NOT `rst_c`, `rst_c` = NOT `rst_n`, `rst_n` = NOT `rst`, `rst` = NOR(`lpstb_b`, `res_b`), every one firm
 (`tools/unsure.py --equations`), and the net is not among those joined only through uncertain items. So the line is
 a copy of the reset in `rst`'s sense: high while the RES and LPSTB pins are both low, low otherwise. Reading A (a
@@ -503,17 +503,17 @@ are.
 `notes/blocks/ral.md`; copies in `trace/ral.txt` (RA0-RA4) and `trace/mal.txt` (MA0-MA13).
 Traced: a pass transistor from the input to node a on the strobe (`ral_stb` for RA,
 `ck_out` for MA), a long hold device (gate VSS) from node a to the output, a pull-down
-on `cnt_gab` (RA) or `rst_ma` (MA), and inverter 2 (output = NOT `ral_n1`).
+on `rst_cnt` (RA) or `rst_ma` (MA), and inverter 2 (output = NOT `ral_n1`).
 Inverter 1 (node a to `ral_n1`) is not drawn after three passes.
 
 - Working belief (not extracted): `ral_n1` = NOT node a, so the cell is a static latch,
   transparent while the strobe is high; every MA output latched while CLK is low.
-- Possibly `ral_n1` = NOR(node a, `cnt_gab`), making `cnt_gab` a force on the latch.
+- Possibly `ral_n1` = NOR(node a, `rst_cnt`), making `rst_cnt` a force on the latch.
 
 Device sizes: re-read item R14. Settle inverter 1 with single shots at 5-6x of
 x 14195-14300, y 4280-4460 in copies s1 and m4.
 
-Resolved 2026-11-17 by `ral` (dp111): inverter 1 traced, `ral_n1` = NOR(`ral_a`, `cnt_gab`) (MA
+Resolved 2026-11-17 by `ral` (dp111): inverter 1 traced, `ral_n1` = NOR(`ral_a`, `rst_cnt`) (MA
 copies: NOR(`ral_a_m#`, `rst_ma`)), so out = node a OR force line: a static latch,
 transparent while the strobe is high, forced high (and set, through the hold device) by the
 force line. FIRM for all 19 copies. Sizes corrected in the cell: inverter 2's pull-down 199/22
@@ -584,10 +584,10 @@ no pit in the clean shot), the metal's west edge line is continuous through y 16
 metal shots, and the structure matches the pass-overs at y 15958-91 and 16110-43. **Assumption
 (no contact) kept, now three readers.** Another look at these photos will not settle it.
 
-## AMB-022: the gate `rcs_iso2958` on `rcs_u3425` (2026-11-17)  (resolved 2026-11-30, `eof` run 83: the foot drawn firm)
+## AMB-022: the gate `rcs_b1` on `rcs_u3425` (2026-11-17)  (resolved 2026-11-30, `eof` run 83: the foot drawn firm)
 
 Proposed by `tla` (dp111). A second transistor on `rcs_u3425` at (2959,3481): `rcs_u3425` =
-NOR(`rcs_bc3460`, `rcs_iso2958`) as drawn. Its gate poly x 2950-2968, y 3449-3547 has no
+NOR(`rcs_bc3460`, `rcs_b1`) as drawn. Its gate poly x 2950-2968, y 3449-3547 has no
 connection found; its top end (2959,3447) abuts `rcs_u3425`'s diffusion with a single edge line
 between. A tie there would make the gate `rcs_u3425` itself (a device that pulls its own gate
 node, which does nothing useful). **No reading adopted.** To settle: the poly's other end, or a
@@ -600,7 +600,7 @@ through the outline is not seen (`?P 2928,3531:2944,3547`). The gate is then `rc
 NOR(`rcs_bc3460`, `rcs_b1`), a cross-coupled pair with `rcs_b1` = NOR(`rcs_x1`, `rcs_a2`, `rcs_u3425`),
 and the step request gains the latch's state (`notes/blocks/tla.md`, "Run 5"). The top end is an
 overhang, not a tie (it ends flush on the strip's edge line; no box). The diffusion link is firm.
-Confirmed by review round 7 against a control (a poly end in the same gap at (2950,4167)). `rcs_iso2958`
+Confirmed by review round 7 against a control (a poly end in the same gap at (2950,4167)). The gate `tla` called iso2958
 is now an alias of `rcs_b1` whose label sits on the `?P`. Run 12 (2026-11-28): the row y 3452-3470
 (`rcs_bc3460`) was looked at as a second candidate feed; it ends at R3's east edge, 36 px of field short
 of the stub's cap: not one. To settle the last 7-10 px: a sharper or delayered shot of (2935,3540), or
@@ -814,10 +814,10 @@ for a refresh (the master list's `rename` row; `rcs_cond_inv` is an alias of it)
 ## AMB-032: is the middle cluster's thin metal x 3948-3962 one metal? (2026-11-18)  (that metal resolved as read 2026-11-30, `eof` run 82; open for `tla`'s thin metal E)
 
 Proposed by `tl3` (Tom Seddon, runs 6-9; `notes/blocks/tl3.md`, Ambiguities 6 and 11). The thin metal
-runs from a pad on the load plate of `tl3_e3550`'s unit (3930,3614) to a pad on `tl1_w4937`'s row
+runs from a pad on the load plate of `tl3_e3550`'s unit (3930,3614) to a pad on the row `tl1` called w4937
 (3953,5458). **Assumed one metal, drawn with six stretches `?M`** (over load-tie boxes at y 3775-3826,
 4272-4325, 4450-4497, 4668-4691, 4778-4810, 5098-5148), where neither metal shot shows metal for
-14-38 px; names gathered by alias (`tl3_tm3955`, `tl3_tm3955_u`, `tl1_w4937`). For: two real end pads
+14-38 px; names gathered by alias (the label tm3955 of `tl3`'s thin metal, that metal's second label, tm3955_u, the wire `tl1` called w4937). For: two real end pads
 and no pad or widening between; metal brightness everywhere else; the signature is trap 22's
 pass-over; `tools/tl3_thin.py` separates these stretches (14-38 px, all over tie boxes) from the
 8-13 px bars of plain edges. Against: at y 4455-4492 nothing at all for 38 px, and a greenish band
@@ -834,7 +834,7 @@ die (`busl`) only through them. Thin metal W is entered under AMB-033.
 
 Updated 2026-11-29 (`tl1` run 10, `tl3` runs 17-18): every item of `rcs_e4`'s gate is now without `?` (`tl1` run 10
 read the NOR's load tie), so **this entry is the only thing that marks `rcs_e4`**: `tools/unsure.py --equations
-rcs_e4` gives NOR(`tl1_w4678`, `tl3_e3550`) with the uncertain items and NOR(`tl1_w4678`, `tl1_w4937`) without. The
+rcs_e4` gives NOR(`tl1_w4678`, `tl3_e3550`) with the uncertain items and NOR(`tl1_w4678`, the wire `tl1` called w4937) without. The
 stretches y 3775-3826, 4272-4325, 4450-4497 and 5098-5148 lie over boxes now read at their own places (`tl3` runs 17-18:
 the ties of `rcs_mn3852`'s load, of the NOR at y 4345-4514 and of the two `tl3_enor` copies); seen there and read as no
 contact by the tracer and two reviews: a whitish bright centre under the metal at (3960,3798) in both metal shots, a
@@ -878,8 +878,8 @@ four boxes ((4104,2988), (4101,3719), (4102,4074), (4101,5202)). The most contac
 on `rcs_in1`'s box (clean shot 186/182/139, neither a contact's green nor a pass-over's tan): a contact
 there would make `tl3_e4243` constant; one at (4101,5202) would make latch C's data its own enable;
 one at (4104,2988) would make the metal E1's second output. `rst_ck`'s source is not traced, so four
-of the six have no electrical cross-check. **Rests on it: `tl1_w3594` = `rst_ck`** (`tl1`'s two latches
-in series a master and a slave on `rst_ck`). Since `eof` run 2 (2026-11-19) `rst_ck` is `rst_ck` (firm), so `tl1_w3594` = `rst_ck` rests on this entry, and
+of the six have no electrical cross-check. **Rests on it: the wire `tl1` called w3594 = `rst_ck`** (`tl1`'s two latches
+in series a master and a slave on `rst_ck`). Since `eof` run 2 (2026-11-19) `rst_ck` is `rst_ck` (firm), so the wire `tl1` called w3594 = `rst_ck` rests on this entry, and
 `rst_ck`'s source is known: the cross-check this entry lacked is now possible from the driver's side. Would settle it: `rst_ck`'s source; a third chip's metal
 shot; the simulation.
 
@@ -889,13 +889,13 @@ Updated 2026-11-28 (`tla` runs 8-10 and 13; `notes/blocks/tla.md`, run 10's Ambi
 nineteen stretches drawn `?M` (y 3049-3108, 3374-3396, 3435-3454, 3503-3527, 3669-3714, 3738-3784,
 3889-3931, 4003-4042, 4129-4175, 4347-4399, 4496-4539, 4605-4649, 4734-4781, 4905-4950, 5231-5276, and
 four over `tl1`'s third copy of `tl1_ua` / `tl1_ub` south of y 5640), where neither metal shot shows it
-for 14-41 px; names gathered by alias (`sl_l3`, `rcs_u3288_n`, `rcs_thin_w`). For: one real contact with
+for 14-41 px; names gathered by alias (`sl_l3`, the inverter's output label (u3288_n), thin metal W's lower label (thin_w)). For: one real contact with
 a pad at each end and no pad, widening, arm or hole in 3,400 px; the clean shot protected under W
 wherever one flank lies over field or open diffusion; every dark stretch lies over a box, a lengthwise
 edge or a row's end; at `tl1_ub`'s tie boxes the box lies west of W and is seen in the open (AMB-026); a
 contact on any latch node would join three latch outputs and an inverter's. Against: nothing shows the
 metal at those places; the clean shot is grey-green in `tl1_ub`'s boxes beside W; chip 1's metal shot is
-orange on W's centre line at y 4929-4935 over the end of `tl1_w4937`'s row, where chip 2 has metal colour
+orange on W's centre line at y 4929-4935 over the end of `tl3_e3550`'s row, where chip 2 has metal colour
 (a cut of 20 px there would be hidden by the clean shot's margins). **Rests on it: `sl_l3` = NOT
 `rcs_u3288`** (`tla` run 13: W ends on the pad of the poly row that is the top of the scan line counter's
 L3 line; the counter's masters are loaded with 0 while `rcs_u3288` is low), with `ur`'s reading of that
@@ -907,7 +907,7 @@ Updated 2026-11-29 (`tl3` runs 14 and 21, `tl1` run 9): `rst_ck`'s source is tra
 electrical cross-check this entry lacked is there for all six stretches. `tl3` run 21 read two of the boxes the metal
 crosses (the output boxes of the NOR at y 3450-3660 and of E1, whose polys are closed stubs): no pad or hole; the
 metal stays `?M` over them. This entry is now
-what marks `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`) (in the name of its first input; without it NOR(`tl1_w3594`,
+what marks `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`) (in the name of its first input; without it NOR(the wire `tl1` called w3594,
 `tl3_w3803`)) and `tl1_w4678`, `tl1_w4703` (in the name of their enable); the photographs are as they were.
 
 **Updated 2026-11-30 (`eof` run 82, piece `m4105`; review round 97): the thin metal x 4099-4111 is resolved as read:
@@ -1622,7 +1622,7 @@ exactly on the row, and chip 2's stripped shot has a bright yellow-green oval un
 y 18716-18731; its west third as pale as a pad's centre) that the plain crossings of the same row in copies m12 and
 m11 do not have. Against: both stripped shots of chip 1 show protected poly without a hole there, exactly as at those
 crossings (where the line's known pads have a hole); both metal shots show the end like a crossing (no ring, no
-widening); the master ends the same way (`ral`'s `cnt_gab` stops over copy s4's output poly at about (16246,4353), no
+widening); the master ends the same way (`ral`'s `rst_cnt` stops over copy s4's output poly at about (16246,4353), no
 pad, no oval: the reviewer's control); the line's ghost in chip 2's stripped shot is green for 45 px north of the row
 too; and a contact would tie the reset copy's wide inverter to MA13's latch output and hold MA13's driver input low
 outside reset. **Adopted: a stub with no contact**, as drawn. The line's last 30 px (y 18702-18731) are not seen to be

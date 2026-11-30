@@ -106,7 +106,7 @@ Horizontal poly bands at the top (all go on east over the top of the mid-right a
 | H2 west | 7112-7132 | pad, contact (11092,7122), metal x 11080-11100 north | pad, contact (11285,7122): metal down to I1's output | `cnt_la_a_n` |
 | H2 east | 7112-7132 | pad, contact (11350,7122): metal down to I1's gate | pad, contact (12285,7124): the line x 12285 down the array | `cnt_la_a` |
 | H3 | 7158-7178 | pad, contact (11240,7168): metal down to gate a | into the wiring channel (mrach) | `rst_rc` |
-| H4 | 7200-7222 | runs on west into the bus field | feed of mra's line x 12902 (`cnt_gab`); on the way a pad with a contact (11392,7210) under a metal that leaves north (x 11380-11400) | `cnt_gab` |
+| H4 | 7200-7222 | runs on west into the bus field | feed of mra's line x 12902 (`rst_cnt`); on the way a pad with a contact (11392,7210) under a metal that leaves north (x 11380-11400) | `rst_cnt` |
 
 Vertical metals over the clock drivers (no contact to them). Each steps one pitch east by a
 diagonal at y 8500-8600:
@@ -146,7 +146,7 @@ here, and a signal on bus line B passes between the bus field and the upper righ
 | `rc_stepreq_n` | P | (11040,7926) | in | from the bus field: NOT (row counter step), while `a` is low |
 | `rc0`, `rc0_n` | P | (11040,7497), (11040,7451) | in, out | inverter I2 |
 | `cnt_la_a_n` | M | (11090,6930) | out | NOT `cnt_la_a`, leaves north |
-| `cnt_gab` | P / M | (11040,7211); (11390,6930) | ? | band H4: from the bus field, and a branch north |
+| `rst_cnt` | P / M | (11040,7211); (11390,6930) | ? | band H4: from the bus field, and a branch north |
 | `wl_h0` | P | (11353,6930); (12360,6952) | ? | band H0 |
 | `wl_h1` | P | (11040,7971); (11979,6930) | ? | band H1 and the poly line y 7960-7982 |
 | `cnt_bus_b` | P | (11040,7840) | ? | bus line B's line into the bus field |
@@ -179,7 +179,7 @@ cell for each copy. The extraction of this block is unchanged.
 ## Corrections (coordinator, from the handoff of `busl` run 19, 2026-11-24)
 
 - Band H4 "comes from the bus field in the west": its west end (11040,7211) is an L corner onto a poly
-  column x 11050 north to channel 2's row y 6845, so `cnt_gab` comes through the central datapath's
+  column x 11050 north to channel 2's row y 6845, so `rst_cnt` comes through the central datapath's
   channel 2 from the pad (7335,6845) and the left-centre band (firm for the wire; no driver drawn,
   AMB-017).
 
@@ -196,7 +196,7 @@ cell for each copy. The extraction of this block is unchanged.
 
 - Band H4 ("feed of mra's line x 12902"; the Ports row with direction "?"; the correction after `busl` run 19, "no
   driver drawn, AMB-017"): the driver is drawn (`eof` run 81, piece `gab`): gate 9 of the left-centre gate column,
-  `cnt_gab` = NOT `lc1_w7990` (firm), the reset buffered. So H4 comes in from the west at (11040,7211) (`in`), and
+  `rst_cnt` = NOT `lc1_w7990` (firm), the reset buffered. So H4 comes in from the west at (11040,7211) (`in`), and
   its branch north at (11390,6930) goes to the RA latches' force line. The band carries a copy of the reset, low
   outside it: it is not a per-character transfer line, and the pass transistor between `_m` and `_mb` that it gates
   in the nineteen bits of the mid-right array conducts only in reset. AMB-017 is resolved.

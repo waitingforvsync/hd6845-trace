@@ -512,13 +512,13 @@ Round 4: no findings that change a connection.
   along y 7900-7920, south along x 5115-5137 out of the strip)": V5 does not come from the north. It begins at a
   plain corner (5341,6849), where the thin metal y 6849 from the end pad (5668,6847) arrives from the east
   (`tl5_tracks.py v 5341 6830 7600 --half 2`: no metal north of y 6842), and it ends on `lc2`'s pad (5127,8080), the
-  output of gate 9 of the gate column: it is `cnt_gab`, drawn by `eof` run 81 (piece `gab`; `notes/blocks/eof.md`,
-  "Run 81"; review round 96, no findings). `cnt_gab` = NOT `lc1_w7990` (firm): the reset, buffered by gates 8 and 9.
+  output of gate 9 of the gate column: it is `rst_cnt`, drawn by `eof` run 81 (piece `gab`; `notes/blocks/eof.md`,
+  "Run 81"; review round 96, no findings). `rst_cnt` = NOT `lc1_w7990` (firm): the reset, buffered by gates 8 and 9.
 - On its leg x 5341 V5 crosses six diagonal polys, `rst`'s row y 7388 and `rst_c`'s poly link y 7520 with no pad and
   no contact (at (5341,7388) and (5341,7520) both chip-1 stripped shots show solid poly, against a hole at the
   control pad (5300,7520); chip 2's stripped shot decides nothing there: trap 15).
 - The Corrections line "New for the band, undrawn: a thin metal along y 6849 from a pad (5668,6846) west over the
   three diagonals to about x 5339, and the poly row from that pad east to `busl`'s pad (6146,6847)": drawn by `eof`
-  run 81; the net is `cnt_gab` (as the correction after `busl` run 19 said), not `cdp2_w6845`. Still undrawn in the
+  run 81; the net is `rst_cnt` (as the correction after `busl` run 19 said), not `cdp2_w6845`. Still undrawn in the
   band: the row y 6716 west of `busl`'s pad (6189,6716) (`cdp2_w6845`), the metal x 5713 north of y 6900 (`rst_c`'s
   branch), the wide metal x 5887-5930.

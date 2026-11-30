@@ -10,7 +10,7 @@ rc_ci         P      11690,12897-12925  in   carry-in of the row counter's bit 0
 hc_ci         P      12215,17005-17028  in   carry-in of hc's bit 0; the poly runs on east (not followed here)
 hsw_ci        M      11967-11989,9518   ?    the strap's drawn end over row r4's H1 blob and H2: no contact seen (ambiguity A1)
 cnt_la_a      M      12276-12294,7265   ?    drawn top end; the metal runs on to the contact (12285,7124) drawn in wl
-cnt_gab       P      11690,7200-7225    in   the poly row above row r0 that feeds the line x 12902 at (12889,7214); west end as drawn
+rst_cnt       P      11690,7200-7225    in   the poly row above row r0 that feeds the line x 12902 at (12889,7214); west end as drawn
 hsw_l3        M      12580-12594,7130   in   drawn top end of L3 of rows r0-r3; the real metal north of y 7378 is eof's piece hswl3 (R64)
 rc_l3         M      11640,12995-13015  in   west end of the metal along y 13005; eof's piece rcl3 runs on west
 ck_g6         M      12580-12594,16940  in   foot of L3 of rows r11-r18; eof's piece l3h joins it there

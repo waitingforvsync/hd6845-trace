@@ -8,7 +8,7 @@ tl3_w3419   P  3533,3409-3429  out  the latch's inverted output; on west to a pa
 rcs_x1   P  3533,3497-3515  in   clear of the latch; on west to a pad (3455,3503)
 # drawn ends inside the strip
 # rows of the NOR units
-tl1_w3594   P  3533,3712-3732  in   NOR 1 gate 1
+rst_ck   P  3533,3712-3732  in   NOR 1 gate 1
 rcs_a2   P  3533,3755-3775  out  NOR 1 output
 tl3_w3419   P  3533,3886-3906  in   NOR 2 gate 1; on west to a pad (3497,3890)
 tl3_w3939   P  3533,3929-3949  out  NOR 2 output
@@ -27,7 +27,7 @@ rcs_x1   P  3533,5103-5121  in   clear of latch B
 # east column
 tl3_e4243   M  4250,4235-4255  out  output of the east NOR e3; the metal goes on east and north at x 4323
 ck_out   P  4250,5105-5123  in   gate 2 of the east NOR e5 (which drives latch B's enable), from the east
-rst_ck       P  3533,2892-2906  ?    the row y 2899 from the pad (4103,2899) at the north end of the thin metal x 4099-4111 (track A's net), on west: tl2's tl1_w3594 (an alias, across six ?M)
+rst_ck       P  3533,2892-2906  ?    the row y 2899 from the pad (4103,2899) at the north end of the thin metal x 4099-4111 (track A's net), on west: the row tl1 and tl2 called w3594 (one net with track A; firm since eof run 82)
 tl3_e4635   P  4250,4627-4642  in   latch C's data, from the east
 rcs_x1   M  4250,5889-5901  in   latch C's clear: the metal x 4192 from the pad (4190,4808), east along y 5895
 tl3_w4546   P  4250,4366-4380  in   gate 1 of the NOR under the rail that drives rcs_mv, from the east
@@ -42,7 +42,7 @@ tl3_e4635 P  4250,5190-5205  out  that inverter's output row; in tl4's strip it 
 rcs_x1      P  3533,5365-5378  in   the row of latch C's clear (pad (4192,5373)), from tl2's row y 5371
 tl3_w5025   P  3533,5408-5421  out  latch B's inverted output again: the row from tl2's track G (bottom pad (3368,5414)), across the foot
 tl3_w5025   P  4250,5408-5421  out  the same row, on east to tl4's pad (4279,5413) (tl4: tl3_w5025, the gate of the inverter at y 5180-5300)
-tl3_e3550   P  3533,5450-5465  out  the row of the pad (3953,5458) at the south end of the thin metal x 3948-3962 (tl2's tl1_w4937, an alias); on west to tl1's NOR of rcs_e4; driven here if the thin metal is one metal (six ?M)
+tl3_e3550   P  3533,5450-5465  out  the row of the pad (3953,5458) at the south end of the thin metal x 3948-3962 (the row tl1 and tl2 called w4937); on west to tl1's NOR of rcs_e4; driven here: the thin metal is one metal (firm since eof run 82)
 c4l_l3   P  4250,5450-5465  in   the row of the pad (4040,5458), from tl4's strong inverter
 tl3_w4546   P  3530,5494-5508  out  NOR 3's output again: the row from tl2's pad (3518,5498), across the foot
 tl3_w4546   P  4250,5494-5508  out  the same row, on east to tl4's pad (4321,5504) (tl4: tl3_w4546, gate 1 of rcs_mv's NOR)

@@ -389,7 +389,7 @@ N P 5500,8907 lc2_w8907
 
 # ====================================================================
 # Gate 9 of lc1's gate column (x 4755-5145, y 8030-8160): an inverter of the same build as lc1's gates 7 and 8.
-#   lc2_w8127 = NOT lc1_w7990
+#   rst_cnt = NOT lc1_w7990
 # Views n1.png (3.3x), n2.png, n3.png (5.2x, clean and chip-2 stripped); survey.md.
 D 4758,8058:4806,8132                       # VCC contact box under rail 1
 C 4777,8092 s=28x40
@@ -414,7 +414,7 @@ P 5118,8090:5132,8136                       # neck north
 P 5105,8062:5142,8100                       # pad
 C 5127,8080
 M 5127,8067 y8094 w=18                      # metal north into lc1
-N P 5100,8127 lc2_w8127
+N P 5100,8127 rst_cnt
 
 # ====================================================================
 # The three poly rows above the west cluster (y 8205-8306, x 4580-5250): each runs from the west pad of a staircase

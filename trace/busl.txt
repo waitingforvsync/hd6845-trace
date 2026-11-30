@@ -1101,7 +1101,7 @@ P 6127,6828:6165,6866                 # the end pad
 C 6146,6847 s=24x24
 P 6148,6847 x6118 w=22                # the poly row on west: a stub
 M 6144,6848 x7300 w=13                # metal east along y 6848 onto cdp2's metal
-N M 6700,6848 cnt_gab                 # was labelled cdp2_w6845 until run 19: that name is the pad (7987,6845)'s net (piece ye)
+N M 6700,6848 rst_cnt                 # was labelled cdp2_w6845 until run 19: that name is the pad (7987,6845)'s net (piece ye)
 # Piece hc: cdp2_w6845, the metal north of it. From an end pad (6189,6716) of a poly row
 # from the west (seen to x 6040; a stub to x 6160) a metal runs south on x 6191 to a plain
 # corner (6191,6805) and east along y 6805 over the same seven polys, no pad or tap, to a
@@ -1306,7 +1306,7 @@ N P 9000,6456 rcs_thin_e
 # East of that pad there is field (x 8029-8041): the row ends on the pad.
 P 7400,6802 x7862 y6847 x7975 w=20
 #
-# Piece ye: the pad (7335,6845)'s row is cnt_gab. cdp2's row from its pad (7335,6845) (kept
+# Piece ye: the pad (7335,6845)'s row is rst_cnt. cdp2's row from its pad (7335,6845) (kept
 # there to x 7800; piece hb's metal y 6848 arrives on that pad from the west) turns south at
 # x 7809-7827, in the open gap just west of eofw's metal (orange in both metal shots, cream
 # in the clean shot; it does not lie under the metal), runs east along y 6888 under eofw's
@@ -1317,6 +1317,6 @@ P 7400,6802 x7862 y6847 x7975 w=20
 # rails, no pad, no step, to x 11055, where it turns south as an open poly column
 # x 11044-11056 between the metals x 11019-11031 and x 11082-11094 (no pad), and at
 # y 7200-7222 turns east: an L corner onto wl's band H4 (`P 11040,7200:11700,7222`), which
-# wl, mra and ral join to cnt_gab (the contact (11392,7210), the line x 12902).
+# wl, mra and ral join to rst_cnt (the contact (11392,7210), the line x 12902).
 P 7790,6847 x7818 y6888 x8080 y6845 x11050 y7211 x11060 w=18
-N P 9500,6845 cnt_gab
+N P 9500,6845 rst_cnt

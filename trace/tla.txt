@@ -323,8 +323,8 @@ M 2697,4950 y5231 w=14
 # looked at: notes/blocks/eof.md, "Run 83", pieces `w`. The older comments beside the lines describe what lies under each.
 M 2697,5231 y5276 w=14
 M 2697,5276 y5640 w=14
-N M 2697,5100 rcs_thin_w
-N M 2697,5500 rcs_thin_w
+N M 2697,5100 sl_l3
+N M 2697,5500 sl_l3
 # Thin metal W south of this file's region to its end (run 13, piece `ws`; tl1's strip to y 6350, then ur's ground: a
 # follow task). One metal x 2690-2704 with no pad, no arm and no hole from y 5640 to its pad (2697,6413)
 # (tools/tl3_thin.py 2686 2708 5630 6460 --thr 176 --min 8; wm.py 5640 6392 0: never wider than 15 px, neither flank
@@ -352,7 +352,7 @@ C 2697,6413
 # metal x 3160-3182 (no pad); open; under the rail x 3255-3308 (ur's VSS); open poly from x 3310 to ur's piece
 # (P 3560,6400:3760,6420), which ends on the pad (3757,6410) at the top of sl_l3's metal. No contact, no branch, no
 # step: two rows (this one and ur's y 6447-6465) enter and leave every metal at the same y. So thin W is sl_l3, the
-# L3 line of the 5-bit counter, and through W's `?M` stretches sl_l3 = rcs_u3288_n = NOT rcs_u3288.
+# L3 line of the 5-bit counter, and through W's `?M` stretches sl_l3 = NOT rcs_u3288 (the inverter's output, labelled u3288_n until 2026-11-30).
 P 2706,6403:3566,6421
 N P 3400,6412 sl_l3
 
@@ -530,7 +530,7 @@ D 3030,3478:3063,3671
 # 3014 / 3040 3462 3544 2 acid,acid1b). The line is the rail's edge line, as at every arm of this column; what is
 # under it is not seen (notes, "Run 3", Ambiguity 1).
 D 2979,3482:3035,3528                 # the VSS box under R3 (review round 7: west edge below the channel x ~2979, px.py row 3516 2964 2990 2 acid1b: dark x 2968-2978; top y 3482 east of x ~2997, px.py col 3010 3462 3492 3; drawn 2968,3470 before)
-D 2968,3464:2996,3502                 # its part beside rcs_iso2958's channel, up to the diffusion's top edge line y 3460-3464
+D 2968,3464:2996,3502                 # its part beside rcs_b1's channel, up to the diffusion's top edge line y 3460-3464
 C 2990,3500 s=30x34
 D 2966,3655:3014,3725                 # VSS box below
 C 2985,3690 s=24x40
@@ -585,7 +585,7 @@ C 2865,3488
 # row and 29-56 with 4-11 on the row y 3468 above it (px.py row 3490 / 3468 2878 2912 2 all). The box is
 # x 2899-2935, y 3477-3503; the column enters it from the north without a line at x 2923-2926 (px.py col 2924
 # 3456 3508 3 all: clean shot 136-204 down to the bottom line), under E's centre the box's top outline crosses
-# it (y 3477-3483). South of the box field, east of it the link to rcs_iso2958's channel: no poly leaves it.
+# it (y 3477-3483). South of the box field, east of it the link to rcs_b1's channel: no poly leaves it.
 P 2888,3484:2920,3497                 # the arm (drawn y 3478-3498 to x 2926 before run 7)
 B 2898,3478:2935,3501                 # the tie box (drawn 2893,3474:2928,3501 before run 7)
 M 2868,3474 y3656 w=36                # the strap (x 2850-2886)
@@ -628,8 +628,9 @@ P 2942,3531:2968,3547                 # the foot (seen)
 P 2928,3531:2944,3547                # through the box's east outline
 # The poly's old name stays as an alias, with its label on the piece through the outline (uncertain until eof run 83;
 # while it was, tools/unsure.py --equations marked rcs_u3425's equation DEPENDS: without it the stub is an unnamed gate)
-N P 2936,3539 rcs_iso2958
-@alias rcs_b1 rcs_iso2958
+N P 2936,3539 rcs_b1
+# refresh 2026-11-30: the alias that stood here (the gate's own label, onto rcs_b1) is merged into one name: the
+# foot is firm since eof run 83
 
 # ====================================================================
 # East column, unit at y 3288: rcs_u3288 = NOR(rc_l3, rcs_bd3330). Standard unit (as
@@ -1283,7 +1284,7 @@ P 2678,2752:2716,2786
 C 2695,2768
 M 2696,2754 y2986 x2750 w=16
 
-# ---- the top unit of the west column, y 3010-3178: rcs_u3288_n = NOT rcs_u3288, a rail gate
+# ---- the top unit of the west column, y 3010-3178: sl_l3 = NOT rcs_u3288, a rail gate
 # with a STRONG load (W/L about 47/33; the others are about 28/55) whose gate poly is contacted by
 # thin metal W: the inverter drives thin W. Node: diffusion under R1 at y 3080-3103 with a
 # part west of the rail (x 2538-2602, y 3058-3098, one outline) that carries a concentric box
@@ -1331,7 +1332,7 @@ P 2745,3066:2778,3143
 # Thin metal W: `tools/tl3_thin.py 2686 2708 3020 3545 --thr 176 --min 8`. Neither metal shot shows it over the tie
 # box and the node strip (y 3051-3065, 3074-3088, 3091-3106) nor, at that threshold, at three places along the
 # selector where an edge bar joins half-bright metal over a gate row's end (y 3376-3394, 3437-3452, 3505-3525; at
-# --thr 150 these are bars of 9-13 px): drawn uncertain there (trap 27), so that rcs_u3288_n on W south of the box
+# --thr 150 these are bars of 9-13 px): drawn uncertain there (trap 27), so that sl_l3 on W south of the box
 # is listed as joined through uncertain items. No pad, no widening, no green hole anywhere on this stretch.
 P 2716,3042:2780,3070
 P 2722,3010:2762,3046
@@ -1339,7 +1340,7 @@ C 2738,3027
 P 2688,3042:2720,3066                 # the band's west end, onto the box
 D 2688,3060:2706,3084                 # the tail: from the node's strip up into the box
 B 2685,3052:2710,3076
-N P 2760,3100 rcs_u3288_n
+N P 2760,3100 sl_l3
 M 2752,3026 x2696 y3049 w=14
 M 2696,3049 y3108 w=14               # over the tie box, the node's strip and the gate row's top edge
 M 2696,3108 y3374 w=14
@@ -1356,7 +1357,7 @@ M 2696,3503 y3527 w=14               # over the end of gate 4 and its bottom edg
 # centre x 2679-2691 shows in the open in both metal shots, W's west edge is x 2690) and W does not widen over it; no
 # contact is drawn. The 8-13 px bars between are edges underneath; where W lies half on a poly column (y 3944-3985,
 # y 4552-4593) chip 2 is dim for 42 px, chip 1 bright on W's east half, and the clean shot has an unbroken pink strip
-# under W's east half with green field beside it. So rcs_thin_w, the lower piece, is rcs_u3288_n only through `?M`.
+# under W's east half with green field beside it. So the lower piece (labelled thin_w until 2026-11-30) is on the inverter's output only through `?M`.
 M 2696,3527 y3669 w=14
 M 2696,3669 y3714 w=14               # over the tie box of tl1's NOR copy (bars of 14 and 15 px round a bright centre)
 M 2696,3714 y3738 w=14
@@ -1377,9 +1378,9 @@ M 2696,4649 y4734 w=14
 M 2696,4734 y4781 w=14               # over the third pull-down's band and the VSS strip (master)
 M 2696,4781 y4905 w=14
 M 2696,4905 y4950 w=14               # over the bottom edge of the wide NOR's node strip and the east end of tl1's gate row y 4926-4946
-N M 2696,3600 rcs_u3288_n
-@alias rcs_u3288_n rcs_thin_w
-@alias sl_l3 rcs_u3288_n            # run 13: thin W ends on the pad of the poly row that is the top of ur's sl_l3 (through W's `?M` stretches only)
+N M 2696,3600 sl_l3
+# refresh 2026-11-30: the two aliases that stood here (W's lower label onto the inverter's output label, and that
+# onto sl_l3) are merged into one name, sl_l3: W's nineteen stretches are firm since eof run 83
 
 # ====================================================================
 # ---- run 14, piece r2f: the supply metal of the strip y 6350-6560, between tl1's and tl2's rails (drawn to y 6350) and ur's (drawn from y 6560).

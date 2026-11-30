@@ -139,7 +139,7 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
   "the 5-bit counter's L3 source ... not followed": followed from the west (`tla` run 13). The poly along y
   6403-6421 runs 860 px from a pad (2697,6413), under the VCC link, a thin vertical metal and a VSS rail
   without a break or contact, into this file's piece `P 3560,6400:3760,6420`; on that pad ends thin metal W,
-  the output of the inverter `rcs_u3288_n` at the top of the step logic's west column. So `sl_l3` = NOT
+  the output of the inverter whose output was labelled u3288_n at the top of the step logic's west column. So `sl_l3` = NOT
   `rcs_u3288` (marked: W's nineteen `?M`, AMB-033), resting also on this block's reading that the metal from
   (3757,6410) is the counter's L3 line (R44).
 - The top row's carry out `c4l3_co` leaves north by a 20 px poly neck from its H1 end blob to a pad
@@ -173,5 +173,5 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
 - `sl_l3` = NOT `rcs_u3288` is firm since `eof` run 83 (thin metal W's nineteen uncertain stretches drawn firm; the
   correction of 2026-11-28/29 above has "marked: W's nineteen `?M`, AMB-033"). It still rests on this block's
   reading that the metal from (3757,6410) is the counter's L3 line (R44).
-- `c4l_gab`: the line of the same kind in the mid-right array, `cnt_gab`, is a copy of the reset (`eof` run 81: NOT
+- `c4l_gab`: the line of the same kind in the mid-right array, `rst_cnt`, is a copy of the reset (`eof` run 81: NOT
   `lc1_w7990`, firm). Whether `c4l_gab` is that net too is not known: its driver is not drawn.

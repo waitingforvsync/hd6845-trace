@@ -608,7 +608,7 @@ M 12902,7200 y16943 w=13                  # gate line of the a <-> b pass gates 
                                           # (it does NOT reach trunks' ck_b contact 55 px below). Fed at the top:
 C 12889,7214                              # contact on a poly line that comes from the west along y 7200-7225
 P 11690,7200:12910,7225                   # (crosses the whole array above row r0; west end not followed)
-N M 12902,9950 cnt_gab
+N M 12902,9950 rst_cnt
 M 12957,7130 y17060 w=44
 N M 12957,9950 vcc
 

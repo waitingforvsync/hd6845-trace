@@ -300,6 +300,6 @@ clk            M      7513,18773               in   piece drv2: the pad of trunk
 vcc            M      6930,18580-18732         -    the upper supply band, drawn only over the row; runs on west and east
 vcc            M      7560,18580-18732         -    the same, east end of the drawn part
 vss            M      6930,18777-18822         -    the lower supply band, drawn only over the row (it ends at x 7436); runs on west
-# run 81: piece gab (cnt_gab's driver: gate 9 of the left-centre gate column, the reset buffered)
-cnt_gab        M      5119-5133,8067           in   piece gab: from lc2's metal (M 5127,8067 y8094) and pad (5127,8080), gate 9's output (lc2's port lc2_w8127 at the same place: an alias)
-cnt_gab        P      6118-6125,6837-6857      out  piece gab: the poly row onto busl's stub (P 6148,6847 x6118) at its end pad (6146,6847)
+# run 81: piece gab (rst_cnt's driver: gate 9 of the left-centre gate column, the reset buffered)
+rst_cnt        M      5119-5133,8067           in   piece gab: from lc2's metal (M 5127,8067 y8094) and pad (5127,8080), gate 9's output (lc2's port for the same wire, which lc2 called w8127, at the same place)
+rst_cnt        P      6118-6125,6837-6857      out  piece gab: the poly row onto busl's stub (P 6148,6847 x6118) at its end pad (6146,6847)
