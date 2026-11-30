@@ -5597,7 +5597,7 @@ N M 5712,7200 ral_stb
 N M 5755,6800 ral_stb
 
 # ================================================================ run 78, piece u7900 (2026-11-30)
-# The unit in the west half of lc1's cluster E (x 5605-5895, y 7790-8065): ral_stb = NOR(lc1_w7733, lc3_m5756),
+# The unit in the west half of lc1's cluster E (x 5605-5895, y 7790-8065): ral_stb = NOR(lc1_w7733, clk_w),
 # a wide two-input NOR with a short, wide load. One diffusion x 5608-5824 (west edge line x 5608, top y 7792,
 # bottom y 8064; east edge x 5823 down to the tie box, x 5796 beside the plate, x 5789 below it), the VSS rail
 # x 5667-5713 over its middle with a contact at each end ((5689,7821) and (5689,8016)) and none over the
@@ -5638,13 +5638,13 @@ N M 5690,7900 vss
 # Gate 2's net: the row y 7944-7961 begins at a poly column x 5403-5417 that comes south from the west end of
 # the row y 7728-7743, whose east end is a pad with a contact (5756,7736); the pad's thin metal x 5749-5762
 # runs south over the unit (half on the two gate pieces x 5737-5754: dim there in both metal shots, the clean
-# shot protected throughout; no hole) onto lc2's metal (M 5756,8067 y8114): lc3_m5756.
+# shot protected throughout; no hole) onto lc2's metal (M 5756,8067 y8114): clk_w.
 P 5403,7728:5417,7961
 P 5403,7728:5760,7743
 P 5741,7722:5774,7748                  # the pad (5756,7736)
 C 5756,7736 s=20x20
 M 5755,7724 y8072 w=13
-N M 5755,7900 lc3_m5756
+N M 5755,7900 clk_w
 
 # ================================================================ run 79, piece en (2026-11-30)
 # Latch B's enable (clk_lc) to its source. Wiring only; no uncertain item.
@@ -5676,21 +5676,21 @@ N M 6168,7900 clk_lc
 N M 5973,6900 clk_lc
 
 # ================================================================ run 80, piece s5756 (2026-11-30)
-# lc3_m5756 (= busl_x6820) south of bl0's port (6754,17000): the thin metal x 6748-6761 runs south to a corner
+# clk_w (= the wire busl called x6820) south of bl0's port (6754,17000): the thin metal x 6748-6761 runs south to a corner
 # (6755,18041) and east along y 18035-18047; a pad with a contact (6950,18038) lies in its run (the metal goes
 # on east: port). The pad's poly is a column x 6945-6961 south.
 M 6755,16995 y18047 w=13
 M 6749,18041 x7000 w=12
-N M 6755,17500 lc3_m5756
+N M 6755,17500 clk_w
 P 6934,18022:6968,18056                # the pad (6950,18038)
 C 6950,18038 s=20x20
 P 6953,18040 y18935 w=17               # the column, under the bottom bus field and the two supply bands
 P 6944,18917:7136,18935                # the frame's bottom row, east to its end at x 7136
 P 7113,18850:7136,18935                # the frame's east column, north into the driver's output box
-N P 7050,18926 lc3_m5756
+N P 7050,18926 clk_w
 
 # ================================================================ run 80, piece drv1 (2026-11-30)
-# The driver of lc3_m5756: an inverter under the two supply bands.
+# The driver of clk_w: an inverter under the two supply bands.
 M 6930,18580:7560,18732                # the upper band (VCC by the loads), the part over the row
 N M 7000,18650 vcc
 M 6930,18777:7436,18822                # the lower band (VSS)
@@ -5706,7 +5706,7 @@ D 7138,18677:7208,18780
 D 7205,18780:7233,18822
 C 7203,18802 s=22x22
 D 7116,18820:7209,18875                # south of the lower band: the output box's region
-B 7116,18845:7145,18878                # the output box: the node onto lc3_m5756's poly
+B 7116,18845:7145,18878                # the output box: the node onto clk_w's poly
 P 7159,18659:7184,18935                # the gate column
 P 7159,18917:7335,18935                # its row east to unit 2's output
 P 7311,18850:7335,18935

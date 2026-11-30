@@ -526,7 +526,7 @@ N M 6711,14000 bd1_n2
 # to (6754,16220); x69 from (7078,8778) to (6839,16219)). No pad or contact inside the region.
 # =====================================================================================
 M 6754,15000 y13290 x6820 y10400 w=14
-N M 6754,14000 busl_x6820
+N M 6754,14000 clk_w
 M 6841,15000 y13376 x6906 y10400 w=14
 N M 6841,14000 rst
 
@@ -990,9 +990,9 @@ N M 7078,8000 rst
 N P 7080,8620 rst
 N M 6906,9500 rst
 # =====================================================================================
-# Piece xm (run 15, 2026-11-21): the north end of the through line busl_x6820 (piece x68). It is
-# lc3_m5756, the thin metal that lc2 and lc3 draw from lc1 down through latch B's column to an
-# END pad (5646,9992): lc3's crossing row 10 (`P 5630,9979:6450,10001`, its port lc3_m5756 at
+# Piece xm (run 15, 2026-11-21): the north end of the through line of piece x68 (the wire busl called x6820). It is
+# the wire lc3 called m5756 (both now clk_w), the thin metal that lc2 and lc3 draw from lc1 down through latch B's column to an
+# END pad (5646,9992): lc3's crossing row 10 (`P 5630,9979:6450,10001`, its port clk_w at
 # (6450,9979-10001)) runs on east under six tracks (x 6472, 6514, 6558, 6602, 6733, 6775; no pad
 # on any: tiles l3_cross.png) and between two staircase arms that lie along its edges without
 # touching it (gc's y 9963-9977, gd's y 10007-10022) to its east end pad (6817,9991), where the
@@ -1005,9 +1005,8 @@ P 6445,9990 x6817 w=22                # lc3's crossing row 10 on east from x 645
 P 6798,9971:6836,10009                # the row's east end pad
 C 6817,9991 s=24x24
 M 6819,10410 y9989 w=14               # the track x 6819 from piece x68's metal north to the pad
-N P 6600,9990 lc3_m5756
-N M 6819,10200 lc3_m5756
-@alias lc3_m5756 busl_x6820
+N P 6600,9990 clk_w
+N M 6819,10200 clk_w
 # =====================================================================================
 # Pieces ca, cb, cc, cd (run 15, 2026-11-21): the four poly Ls of the crossing field, the north
 # ends of pieces fa, fb, gb, gc. Each of the rows y 7171, 7214, 7258, 7300 that those pieces left

@@ -484,7 +484,7 @@ Round 4: no findings that change a connection.
 - Not done, "The west half of cluster E (x 5650-5840): not looked at beyond the rail profile. The pads (5472,7866)
   and (5515,7910) feed rows into it; the pad (5537,7561) is the west end of `lc1_w7733`'s row": drawn by `eof` run 78
   (pieces `u7900`, `stb`, `s7733`; review round 93). The west half is one unit, **the NOR that drives `ral_stb`**:
-  `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`) (firm), under a third rail, VSS x 5667-5713 (joined to the east VSS rail by
+  `ral_stb` = NOR(`lc1_w7733`, `clk_w`) (firm), under a third rail, VSS x 5667-5713 (joined to the east VSS rail by
   the strap y 7508-7566), with 250 px pull-downs and a short wide load. The pad (5470,7866) is on `lc1_w7733`'s metal
   and its row is the NOR's first gate (it does not feed the unit from elsewhere: the metal comes from the pad
   (5537,7561) and goes on south to latch B); the pad (5516,7910) is the NOR's output, on `ral_stb`'s metal staircase

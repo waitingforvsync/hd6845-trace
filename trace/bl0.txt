@@ -489,11 +489,11 @@ C 2700,15999
 M 2700,15972 y16026 w=12                           # the thin metal through the pad (ports north and south)
 
 # ================================================================ piece w9 (run 9): three tracks of the left bus field, on south
-# ---- busl_x6820: busl's track x 6754 ends at y 15000; on south to a pad (6754,16217), a poly column
+# ---- clk_w: busl's track x 6754 ends at y 15000; on south to a pad (6754,16217), a poly column
 # under the bus of horizontal metals to a pad (6754,16562), a thin metal on south (port at y 17000: the
 # follower runs it to a corner (6767,18040) and east). It crosses the poly rows y 15088, 15132, 15176.
 M 6754,15000 y16217 w=14
-N M 6754,15500 busl_x6820
+N M 6754,15500 clk_w
 P 6738,16200:6771,16234
 C 6754,16217
 P 6757,16217 y16562 w=18

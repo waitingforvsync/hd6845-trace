@@ -1546,7 +1546,7 @@ of it is not a pad (the line's ordinary height, no hole in two of the three stri
 that reading (b) ended the west piece on is not there (AMB-062's resolution), so (b) would leave two free ends. Drawn plain
 `M`, as `clock` has it over the boxes of g1-g5 (the block's Ambiguities 230, 231, 233).
 
-## AMB-072: the left-centre strip's thin metals x 5967-5981 (`tl4_w4068`) and x 5756 (`lc3_m5756`) over tie boxes (2026-11-30)
+## AMB-072: the left-centre strip's thin metals x 5967-5981 (`tl4_w4068`) and x 5756 (`clk_w`) over tie boxes (2026-11-30)
 
 From `eof` runs 77 and 80 (richtw1's session; the block's Ambiguities 248 and 263; review rounds 92, 95; with `lc2`'s
 Ambiguity 6 and Re-read item R41). Two thin metals of the left-centre strip are read as one metal each over boxes
@@ -1563,7 +1563,7 @@ where neither metal shot shows them (trap 27).
   with the metal's west strip bright beside it; the tracer kept `?M`). With a known driver and known loads this is the
   best-constrained case of R41.
 - **x 5756, from the cell row by the CUDISP pad to the NOR that drives `ral_stb`**: `lc2`'s four `?M` stretches. On it
-  rests that the NOR's second input is `lc3_m5756` (the CLK pin through two inverters, `eof` run 80), and so that
+  rests that the NOR's second input is `clk_w` (the CLK pin through two inverters, `eof` run 80), and so that
   `ral_stb` can be high only while CLK is low; `lc3`'s, `busl`'s and `bl0`'s parts of the wire were not re-read by
   run 80.
 

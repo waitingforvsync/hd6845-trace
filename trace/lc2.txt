@@ -272,7 +272,7 @@ P 6258,8742 y8758 x6285 6450,8923 w=20      # east along y 8750-8768 to x 6285, 
 M 5558,8480 y8607 x5626 y8890 w=16          # west: latch B's data metal, south to the inverter's output box
 ?M 5626,8888 y8942 w=16                     # over the output box (5608-5640, 8904-8930): NO CONTACT (eof run 79, 2026-11-30: the box is the inverter's buried-contact output box, the same build and the same look in all four shots as lc3_inv's two boxes 428 and 521 px south under this same metal, which lc3 reads as no contact; one metal on all three would short lc1_w7170 to its own inverse). Both metal shots are dark over it but for a bright spot (y 8906-8916): uncertain metal (tracing guide, trap 27)
 M 5626,8940 y9256 w=16                      # ... and on south into lc3 (lc3_m5626)
-M 5756,8067 y8114 w=14                      # east: from lc1 through latch B and over this column into lc3 (lc3_m5756); no contact found on it in the strip
+M 5756,8067 y8114 w=14                      # east: from lc1 through latch B and over this column into lc3 (clk_w); no contact found on it in the strip
 ?M 5756,8114 y8548 w=14                     # inside latch B it is dim and 5 px west of its line
 M 5756,8548 y8932 w=14
 ?M 5756,8932 y8984 w=14                     # south of latch B neither metal shot passes the metal test over the load's box and over rows 2-5
@@ -280,8 +280,8 @@ M 5756,8984 y9007 w=14
 ?M 5756,9007 y9110 w=14
 M 5756,9110 y9140 w=14
 ?M 5756,9140 y9256 w=14
-N M 5756,8090 lc3_m5756
-N M 5756,9125 lc3_m5756
+N M 5756,8090 clk_w
+N M 5756,9125 clk_w
 # -- the inverter: drain A, a band under the rail above row 1 with a narrow arm west to a contact box under the west
 # thin metal and a narrow arm east through the gap to the upper load
 D 5608,8904:5640,8930

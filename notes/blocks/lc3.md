@@ -196,7 +196,7 @@ equations keep the name `lc3_w9947` for its clock (the wire `lc2` called x6432 i
 | `lc2_w9079` | metal x 5509-5527 from `lc2`, pad (5517,9340) (the upper inverter's output) | END pad (5517,9838), row 7 east |
 | `rst_c` | metal x 5549-5571 south from the pad (5560,9470) | END pad (5558,9882), row 8 from the east |
 | `lc2_w8450` (label `lc3_m5626`) | metal x 5617-5635 from `lc2` over the pair, a step west at y 9600 to x 5595-5613, south to y 10078, west to x 5531-5549 | END pad (5540,10165); its poly runs on south (x 5530-5552), drawn to y 10400 |
-| `lc3_m5756` | metal x 5747-5765 from `lc2` over the pair, diagonal south-west (y 9555-9664) to x 5638-5656 | END pad (5646,9992), row 10 east |
+| `clk_w` | metal x 5747-5765 from `lc2` over the pair, diagonal south-west (y 9555-9664) to x 5638-5656 | END pad (5646,9992), row 10 east |
 | `vss` | the pair's rail x 5665-5711 | ends at y 9530 below its contact (5680,9505) |
 | `vcc` | the wide metal x 5840-5890, diagonal south-west (y 9562-9713) to x 5689-5739, south to y 10103, diagonal south-west again to x 5340-5390 at y 10452, south | runs on south of y 10600; over stage B0's three polys with no contact (round 4) |
 
@@ -230,7 +230,7 @@ contacts (`textmap.py 6060 9728 6106 9772 3 --acid`: metal whole in both chips, 
 | 7 | 9838 | END pad (5517,9838) of `lc2_w9079`'s track | pad (6386,9840), metal x 6379-6393 south |
 | 8 | 9880 | END pad (5558,9882) of `rst_c`'s track | pad (6298,9884) on the fifth line |
 | 9 | 9947 | stage B0's clock pad (5298,9990) | pad (6211,9948) on `lc3_w9947` |
-| 10 | 9990 | END pad (5646,9992) of `lc3_m5756` | the east edge |
+| 10 | 9990 | END pad (5646,9992) of `clk_w` | the east edge |
 | 11 | 10033 | END pad (5386,9990) of track B' (the clear, `lc2_w8907`) | pad (6257,10036), metal x 6250-6264 south |
 
 **The south bundle** (`sb_*.png`, overlay `p6b_metal.png`; `tl5_tracks.py h` at y 10100, 10200, 10300, 10398): the
@@ -293,7 +293,7 @@ Review round 1 fixes (checked by the tracer at 5x, metal | metal1 | acid1b | aci
   `?P 5770,9455:5800,9505` and `?B 5770,9432:5786,9448` are deleted.
 - A second metal x 5746-5766 runs the full height with no contact seen where the tie strip
   passes under it (y 9445-9502, both metal shots continuous): drawn as its own net
-  `lc3_m5756` (`M 5756,9255 y9520 w=20`, ports at both ends).
+  `clk_w` (`M 5756,9255 y9520 w=20`, ports at both ends).
 Coordinates of the drawn pull-downs, load poly (x 5785-5835) and rows come from the survey and
 one 1.6x overlay (`ov.png`); the channel widths were not profiled and wire ends not viewed
 50 px beyond: to check in review.
@@ -368,7 +368,7 @@ Three findings, each then seen by the tracer on its own 5x views before it was a
 2. The load's gate tie was drawn in the wrong place: it is a box x 5780-5812, y 9468-9500
    at the load poly's south end, met by a diffusion strip from the band. Redrawn, firm
    (same connection: gate tied to the output).
-3. An undrawn second through metal x 5746-5766: drawn as `lc3_m5756`.
+3. An undrawn second through metal x 5746-5766: drawn as `clk_w`.
 Checked and correct: pull-down column, input rows and pads, the VSS and VCC contacts on
 their rails, the mirror about y 9384.5, the load's x position.
 
@@ -484,7 +484,7 @@ Round 5: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
-- From `lc2`: `lc3_m5626` is `lc2_w8450` (latch B's data); `lc3_m5756` runs north through `lc2` and latch B
+- From `lc2`: `lc3_m5626` is `lc2_w8450` (latch B's data); `clk_w` runs north through `lc2` and latch B
   into `lc1` with no contact found; `lc3_w9299`'s metal x 5560 passes through the pad (5560,9166) of
   `lc2`'s gate row 4 and on north into `lc1`. `lc3`'s shapes start at y 9255: the joins are made by
   `lc2`'s items drawn to y 9256. `lc2_w9185` (x 5924-5940) enters at y 9233 and runs to about y 9540,
@@ -518,7 +518,7 @@ Round 5: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `busl` run 15, 2026-11-21)
 
-- The table of crossing rows, row 10 (y 9990, "END pad (5646,9992) of `lc3_m5756` | the east edge"), and "`lc3_m5756` runs north through `lc2` ...": the row runs on east of x 6450 to an end pad (6817,9991), and the wire goes down the whole left bus field on the track x 6819 / x 6754 (`busl`, pieces `xm`, `x68`) and on in `bl0`'s ground. Neither end is identified.
+- The table of crossing rows, row 10 (y 9990, "END pad (5646,9992) of `clk_w` | the east edge"), and "`clk_w` runs north through `lc2` ...": the row runs on east of x 6450 to an end pad (6817,9991), and the wire goes down the whole left bus field on the track x 6819 / x 6754 (`busl`, pieces `xm`, `x68`) and on in `bl0`'s ground. Neither end is identified.
 
 ## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
 
@@ -548,5 +548,5 @@ Round 5: no findings that change a connection.
   the join of latch B's data to its driver runs through both (`eof`'s Ambiguity 258). The two boxes are the reference
   for `lc2`'s box of the same build: read here without a contact (review rounds 1 and 5), and `eof` run 79 reads
   `lc2`'s the same way. **Not changed** (a task of R41 and R65 for this block).
-- `lc3_m5756` (the thin metal x 5746-5766; "where they go is not followed"): the CLK pin through two inverters, from
+- `clk_w` (the thin metal x 5746-5766; "where they go is not followed"): the CLK pin through two inverters, from
   the cell row by the CUDISP pad north to the second gate of the NOR that drives `ral_stb` (`eof` runs 78, 80).

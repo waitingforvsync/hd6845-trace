@@ -126,9 +126,9 @@ Run 7 (richtw1's session, Claude Fable 5.2; 2026-11-19 22:30 to 22:56 +0100). Th
   the load's tie in `bd1`, is apart, as before). The names are gathered by an alias (dropped at the rename);
   the renames are the coordinator's.
 - **Two through lines** (pieces `x68`, `x69`): the tracks next east, on either side of `trunks`' line,
-  cross the whole region with one step each and no pad or contact in it: `busl_x6820` (x 6820 north
+  cross the whole region with one step each and no pad or contact in it: `clk_w` (x 6820 north
   of its arm y 13290, x 6754 south) and `rst` (x 6906 north of its arm y 13376, x 6841 south).
-  Neither end is in the region (follower: `busl_x6820` from (6817,9988) to (6754,16220);
+  Neither end is in the region (follower: `clk_w` from (6817,9988) to (6754,16220);
   `rst` from (7078,8778) to (6839,16219)). `rst`'s arm lies for 65 px on the poly row
   y 13375 (`cdp4_bus_s1`'s, piece `ch1`): no contact (below).
 
@@ -330,7 +330,7 @@ second piece, `xn`, wiring only, no uncertain item: the north end of the through
 Run 15 (the loop's tracer, Claude Fable 5.2; 2026-11-21 00:39 +0100 on). First the head of the Next list,
 "the bands y 11850-12150 and below (the undrawn rows)": **there is none; the main part is drawn but for
 supply metal and one short poly row** (below). Then piece `xm`, wiring only, no uncertain item: the north
-end of the through line `busl_x6820`; and a check of `trunks`' line in the field (re-read item R4).
+end of the through line `clk_w`; and a check of `trunks`' line in the field (re-read item R4).
 
 - **No undrawn row or signal track is left in the main part** (x 4780-7550, y 10400-15000). Three checks:
   (1) the new `tools/busl_mdrawn.py` lists the metals along a cut (both chips pass the follower's metal
@@ -348,14 +348,14 @@ end of the through line `busl_x6820`; and a check of `trunks`' line in the field
   that Not done carried since run 7 (y 13417, 13548, 13590, 13633, 13699, 14178, 14220, 14437, 14698)
   was of rows drawn before or since: `ch1`'s channel-2 rows, `ctl`'s row of `rsel14_buf`, `a6`'s lines 3
   and 4, `gb`'s row and `lc9`'s `rst_c`.
-- **`busl_x6820` is `lc3_m5756`** (piece `xm`). The track x 6819 ends 410 px north of the region on a pad
+- **the wire `busl` called x6820 is `clk_w`** (piece `xm`). The track x 6819 ends 410 px north of the region on a pad
   (6817,9991), the east end of `lc3`'s crossing row 10 (y 9990): `lc3` draws that row from the END pad
-  (5646,9992) of its thin metal `lc3_m5756` east to x 6450 (its port), and it runs on as one poly, 367 px
+  (5646,9992) of its thin metal `clk_w` east to x 6450 (its port), and it runs on as one poly, 367 px
   under six tracks with no pad, to this pad. So the through line that `bl0` follows south from
   (6754,15000) to a pad (6754,16217) and on is the metal that `lc2` and `lc3` draw down from `lc1`
   through latch B's column (x 5756; no contact found on it in either strip). Wiring, no uncertain item;
   neither end is identified (north: `lc1`, the metal x 5756 at y 8067; south: `bl0`'s port (6754,17000)).
-  The two names are gathered by `@alias lc3_m5756 busl_x6820`; the rename is the coordinator's.
+  The two names were gathered by an `@alias` line until the refresh of 2026-11-30 put the net on one name.
 - **`trunks`' line has no tap in the field** (re-read item R4, the field's part: x 6798 from y 15000 to
   the arm y 13331, x 6862 from there to y 10400 and on to the diagonal at y 8990). Under the piece `xm`
   heading: no pad by the new `tools/busl_padscan.py`, no hole in the clean shot, six places read at 4x.
@@ -555,12 +555,12 @@ package by itself: 72 nets, 0 errors, and the fourteen warnings of run 14.
 Full extraction with run 15, pieces `ca` .. `cd`: 2,450 nets (four fewer than with piece `xm` alone:
 the four joins), 4,594 transistors, 0 errors, 0 warnings; 96 nets joined only through uncertain items, as
 on main, and the same 96 by name (`tools/unsure.py` before and after): `r8_b6_q` is on that list as on
-main (its join to `r8_b6_q` is `tlb`'s, through an uncertain item there) and `lc3_m5756` too (`lc2`'s
+main (its join to `r8_b6_q` is `tlb`'s, through an uncertain item there) and `clk_w` too (`lc2`'s
 two stretches of the same metal north of `lc3`); no item of this package is uncertain in either. The
 package by itself: 67 nets, 0 errors, and the fourteen warnings of run 14.
 
-Full extraction with run 15, piece `xm`: 2,454 nets (one fewer than main's 2,455: `busl_x6820` with
-`lc3_m5756`), 4,594 transistors, 0 errors, 0 warnings. The package by itself: 67 nets, 0 errors, and the
+Full extraction with run 15, piece `xm`: 2,454 nets (one fewer than main's 2,455: `clk_w` with
+`clk_w`), 4,594 transistors, 0 errors, 0 warnings. The package by itself: 67 nets, 0 errors, and the
 fourteen warnings of run 14.
 
 Full extraction with run 14: 2,455 nets (seven fewer than main's 2,462: the six joins of piece `a6` and
@@ -995,7 +995,7 @@ segments, kept in `cache/scratch/busl/n2_scan.txt`; views `n2_step.png` (3.4x me
 | Piece | Net | South edge | South run x | Arm y | North run x | North edge |
 |---|---|---|---|---|---|---|
 | `n2` | `bd1_n2` | (6711,15000), onto `eof`'s `M 6711,15000 ..` (piece `n2w`) | 6711 | 13247 | 6776 | (6776,10400), onto `eof`'s `M .. 6775,10400` (piece `n2n`) |
-| `x68` | `busl_x6820` | (6754,15000), on south | 6754 | 13290 | 6820 | (6820,10400), on north |
+| `x68` | `clk_w` | (6754,15000), on south | 6754 | 13290 | 6820 | (6820,10400), on north |
 | `x69` | `rst` | (6841,15000), on south | 6841 | 13376 | 6906 | (6906,10400), on north |
 
 All three are 14-16 px wide throughout (`sel_cut.py`). The nest, from the west: `rsel17_buf`'s L (arm
@@ -1696,7 +1696,7 @@ the column, the diagonal and the row were then read on views and by the text too
   passes there.
 - Overlays: `k5_o_col.png`, `k6_o_diag.png`, `k7_o_row.png`.
 
-### Piece `xm` (run 15): the north end of `busl_x6820`, which is `lc3_m5756`
+### Piece `xm` (run 15): the north end of the wire `busl` called x6820, which is `clk_w`
 
 Survey: `cache/scratch/busl/survey.md`, "Run 15". `tools/follow.py 6819 10200 N --gap 16` ends at
 (6817,9988) (from (6820,10300) it reports no metal: the start lies on the edge bar of `regs`' row y 10316);
@@ -1704,7 +1704,7 @@ the end, the row and every crossing were then read on views and by the text tool
 
 | | west end | poly row | end pad | track | joins |
 |---|---|---|---|---|---|
-| `xm` `lc3_m5756` | `lc3`'s poly end (6450,9990) (`P 5630,9979:6450,10001`, crossing row 10, its port `lc3_m5756`) | y 9990, x 6450-6798, 20-22 px | (6817,9991) | x 6819, y 9991-10400, 11-12 px | piece `x68`'s `M 6754,15000 y13290 x6820 y10400` |
+| `xm` `clk_w` | `lc3`'s poly end (6450,9990) (`P 5630,9979:6450,10001`, crossing row 10, its port `clk_w`) | y 9990, x 6450-6798, 20-22 px | (6817,9991) | x 6819, y 9991-10400, 11-12 px | piece `x68`'s `M 6754,15000 y13290 x6820 y10400` |
 
 - **The end pad (6817,9991) is a contact** (`l1_end.png`, 3x, both metal shots and the clean shot; the
   last tile of `l3_cross.png`, 4x, four shots): a square dark ring about 40 px across with a bright centre
@@ -2275,8 +2275,8 @@ marked, not firm, for reasons outside this package (the latch's load tie in `bd1
 at `tl4`'s inverter).
 
 Pieces `x68`, `x69`. Traced: two through lines with no connection in the region, named for their
-place (`busl_x6820`, `rst`). Since runs 14 and 15 both north ends are read: the wire `busl` called x6906 is `rst`
-(piece `xn`) and `busl_x6820` is `lc3_m5756` (piece `xm`: wiring, no uncertain item), the thin metal that
+place (`clk_w`, `rst`). Since runs 14 and 15 both north ends are read: the wire `busl` called x6906 is `rst`
+(piece `xn`) and the wire `busl` called x6820 is `clk_w` (piece `xm`: wiring, no uncertain item), the thin metal that
 comes down from `lc1` through `lc2`'s latch B column and `lc3` with no contact drawn on it; neither end of
 that wire is identified.
 
@@ -2427,8 +2427,8 @@ here. No transistor.
 | `bus_eq_r15` | D | x 7600, y 11092-11127 | in | the diffusion band goes on east under column 0's VSS rail (x 7600-7646) into `cdp3`'s ground (not drawn) |
 | `bd1_n2` | M | (6704-6718,15000), 14 px wide | in (driven by `bd1`'s latch) | onto `eof`'s metal from the bottom bus field (piece `n2w`, `M 6711,15000 ..`) |
 | `bd1_n2` | M | (6769-6783,10400), 14 px wide | out | onto `eof`'s metal north (piece `n2n`, `M .. 6775,10400`, then labelled as an open join): to `tl5`'s bus line x 5412 and the inverter that makes `rcs_e3` |
-| `lc3_m5756` (the track's name was `busl_x6820`) | P | (6450, 9979-10001) | not known | onto `lc3`'s crossing row 10 at its port (`P 5630,9979:6450,10001`, from the END pad (5646,9992) of its metal `lc3_m5756`); piece `xm`, run 15. The track crosses y 10400 at x 6819 inside the wire |
-| `busl_x6820` (= `lc3_m5756`) | M | (6747-6761,15000) | not known | onto `bl0`'s metal, south to its pad (6754,16217) and on (`bl0`'s port (6754,17000)) |
+| `clk_w` (the track is the wire `busl` called x6820) | P | (6450, 9979-10001) | not known | onto `lc3`'s crossing row 10 at its port (`P 5630,9979:6450,10001`, from the END pad (5646,9992) of its metal `clk_w`); piece `xm`, run 15. The track crosses y 10400 at x 6819 inside the wire |
+| the wire `busl` called x6820 (= `clk_w`) | M | (6747-6761,15000) | not known | onto `bl0`'s metal, south to its pad (6754,16217) and on (`bl0`'s port (6754,17000)) |
 | `rst` (the wire `busl` called x6906) | P | (6450, 7377-7399) | in (driven by `lc1`'s gate 3) | onto `lc1`'s row of `rst` at its port (`P 5096,7388 x6450 w=18`); piece `xn`, run 14. The track crosses y 10400 at x 6906 inside the wire |
 | the wire `busl` called x6906 (= `rst`) | M | (6834-6848,15000) | out | onto `bl0`'s metal (its run 5), south to the gate of the pull-down that clears the light pen flag `bl0_w17610` |
 | `rsel12_buf`, `rsel13_buf` | M | (6445-6459,15000), (6487-6501,15000), 14 px wide | in (driven by `sel`'s buffers) | onto `regs`' metals from the bottom bus (`M 6452,16168 y14990`, `M 6494,16210 y14990`) |
@@ -3811,8 +3811,8 @@ detail; where one names something of this list as undrawn, this list is the curr
   rows). West of x 7060 the rows y 7214 and y 7171 are done (run 15, pieces `cb`, `ca`: the wires are
   `r8_b4_q` and `r8_b5_q`).
 - The other lines of the diagonal bundle north of y 10400: the wire `busl` called x6906 is piece `xn` (run 14: it is `rst`);
-  the lines x 7035, x 7078 and x 7121 are pieces `fc`, `fd`, `fe` (run 11); `busl_x6820`'s north end is
-  piece `xm` (run 15: it is `lc3_m5756`) and `trunks`' line has no tap between y 8995 and y 15000 (run 15).
+  the lines x 7035, x 7078 and x 7121 are pieces `fc`, `fd`, `fe` (run 11); `clk_w`'s north end is
+  piece `xm` (run 15: it is `clk_w`) and `trunks`' line has no tap between y 8995 and y 15000 (run 15).
   Nothing of the bundle is left.
 - Pieces `fc`, `fd`, `fe`'s ends: `rcs_mv`'s track x 6971 south of y 15000 (follower: to (6970,15282),
   candidate (6971,15098): `bl0`), where its loads must be; `tc2_r5718`'s row y 14524 and `busl_x7122`'s
@@ -3850,7 +3850,7 @@ detail; where one names something of this list as undrawn, this list is the curr
 - `trunks`' line in the field (one line: x 6798 / arm y 13331 / x 6862): no tap between y 8995 and
   y 15000 (run 15, under piece `xm`). Its part south of y 15000 and its poly cross-unders are not
   checked here (R4 stays open for those).
-- The ends of the through line `busl_x6820` = `lc3_m5756` (pieces `x68`, `xm`): north, `lc2`'s metal x 5756
+- The ends of the through line the wire `busl` called x6820 = `clk_w` (pieces `x68`, `xm`): north, `lc2`'s metal x 5756
   at y 8067, on into `lc1` (its port there, not followed); south, `bl0`'s thin metal from the pad
   (6754,16217) on (its port (6754,17000); follower: a corner (6767,18040), east past (7417,18035)).
   (`rst` is done: piece `xn`, run 14, north; `bl0` run 5, south. The tracks east of them, x 6949
@@ -3902,7 +3902,7 @@ detail; where one names something of this list as undrawn, this list is the curr
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
-- Ports and "ends not read" at y 15000: all of these are read and drawn by `bl0` (2026-11-20). `rst` (6841,15000) ("follower ends (6839,16219), not read"): piece `w5`, to the gate of a pull-down on the light pen flag `bl0_w17610` at (7243-7278, 17549-17572): it clears the flag, so its north end (follower to (7078,8778)) is where to find what clears it (believed a read of R16/R17). `busl_x6820` (6754,15000), `rcs_mv` (6971,15000), `cdp3_cw_c7` (5322,15000): piece `w9`; the candidate (6971,15098) on `rcs_mv` is `rst_n`'s poly row, a plain crossing; `rcs_mv` has a real pad at (6966,15305) with a poly row east. `cdp3_cw_c6`..`cdp3_cw_c2`: piece `w10` (each onto a contact on a diffusion box and west as a diffusion wire into the left array). `cdp4_bus_s0` (5451,15000) and `lc2_w8450` (4822,15000) ("follower ends (4823,16690), not read"): piece `w11`.
+- Ports and "ends not read" at y 15000: all of these are read and drawn by `bl0` (2026-11-20). `rst` (6841,15000) ("follower ends (6839,16219), not read"): piece `w5`, to the gate of a pull-down on the light pen flag `bl0_w17610` at (7243-7278, 17549-17572): it clears the flag, so its north end (follower to (7078,8778)) is where to find what clears it (believed a read of R16/R17). `clk_w` (6754,15000), `rcs_mv` (6971,15000), `cdp3_cw_c7` (5322,15000): piece `w9`; the candidate (6971,15098) on `rcs_mv` is `rst_n`'s poly row, a plain crossing; `rcs_mv` has a real pad at (6966,15305) with a poly row east. `cdp3_cw_c6`..`cdp3_cw_c2`: piece `w10` (each onto a contact on a diffusion box and west as a diffusion wire into the left array). `cdp4_bus_s0` (5451,15000) and `lc2_w8450` (4822,15000) ("follower ends (4823,16690), not read"): piece `w11`.
 - Piece `sr` (the track x 7209, out at (7187,15000), "follower ends (7100,16279), not read"): read and drawn by `tl4` (runs 11-12) through the bottom-centre logic onto `eof`'s row of the clock at (8396,17907): the net is the buffered clock, `ck_out`.
 - "the net of the pads (7317,8623) and (7405,8777) with the staircase metal y 8757 and a box (7490-7547, 8753-8793)" (run 11, seen and drawn by no package): `cdp3` draws it (pieces `u1`, `ckb`; pads (7313,8625), (7400,8778)): it is the output of the clock inverter west of `cdp3`'s gate column, `clk_lc` = NOT `ck_out`, and its staircase line (y 8301-8757, x 6450-7400, nine corners) runs to `lc2`'s metal B at (6450,8301), the enable of latch C.
 - Ambiguity 18 and the 8 px left between the row y 8863 and `cdp3`'s `?P`: `trace/cdp3.txt` is corrected (coordinator, 2026-11-20): `cdp3_k_a`'s metal starts at its contact (7833,9165), and `cdp3`'s `?P` (lengthened to x 7592) with the pad (7834,8862) is on `busl_x7122`'s net. The 8 px are closed from `cdp3`'s side; `ports.d/busl.txt`'s line for (7592,8852-8874) can say so. The register entries are AMB-045 (Ambiguity 16) and AMB-046 (Ambiguity 17).
@@ -3953,8 +3953,8 @@ detail; where one names something of this list as undrawn, this list is the curr
   that name (the diagonal from the end pad (5540,10165), the row y 10706, the track x 4822) is latch B's data line and
   keeps the name: it is one net with `eof_w16213` = NOT `rst_lat` through uncertain stretches (`?M`), driven from its
   south end, so its two port lines' directions are reversed (out at (5541,10400), in at (4822,15000)).
-- `busl_x6820` / `lc3_m5756` ("Neither end is in the region"; ends not identified): **the net is the CLK pin through two
-  inverters** in the cell row by the CUDISP pad (`eof` run 80: `clk_w_n` = NOT `clk`, `lc3_m5756` = NOT `clk_w_n`,
+- The wire `busl` called x6820 / `clk_w` ("Neither end is in the region"; ends not identified): **the net is the CLK pin through two
+  inverters** in the cell row by the CUDISP pad (`eof` run 80: `clk_w_n` = NOT `clk`, `clk_w` = NOT `clk_w_n`,
   firm). Its north end is the second gate of the NOR that drives `ral_stb` (`eof` run 78), reached through `lc2`'s four
   `?M` stretches of the thin metal x 5756; its south end is the driver, and a branch goes to two gates of `bc1`'s group
   (seen, not drawn). The port at (6754,15000) is `in`.

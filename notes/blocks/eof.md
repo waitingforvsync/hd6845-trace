@@ -1998,12 +1998,12 @@ which makes `lc_step`; and with it most of item 2 (**what drives the strobe of t
 - **The pad (5470,7866) on the way taps the wire onto the first gate of a unit nobody had drawn, in the west
   half of `lc1`'s cluster E, and that unit drives `ral_stb`** (traced; pieces `u7900` and `stb`): a wide
   two-input NOR under the VSS rail x 5667-5713 with a short, wide load,
-  **`ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`)** (extracted; **firm**: `tools/unsure.py --equations ral_stb`).
+  **`ral_stb` = NOR(`lc1_w7733`, `clk_w`)** (extracted; **firm**: `tools/unsure.py --equations ral_stb`).
   Its output leaves west by a buried contact and a poly row to a pad (5516,7910), whose metal runs north by a
   staircase (x 5516, y 7608, x 5582, an arm on `lc1_w7733`'s row, x 5625, y 7389, x 5712, y 7019, x 5755) to
   `tl6`'s port `ral_stb` (5755,6350): the open end of the strobe of the RA latches' input pass transistors
-  ("Source: not found yet" in the glossary until now). Gate 2's net is the thin metal `lc3_m5756` (alias
-  `busl_x6820`), which runs from a pad (5756,7736) south through `lc2` and `lc3` and down the left bus
+  ("Source: not found yet" in the glossary until now). Gate 2's net is the thin metal `clk_w` (alias
+  `clk_w`), which runs from a pad (5756,7736) south through `lc2` and `lc3` and down the left bus
   field; **its source is open** (`bl0` drew it to a port at (6754,17000)).
 - **What this says about the user's question, and what it contradicts** (read from the equations; nothing is
   simulated). Latch B takes `lc2_w8450` while `clk_lc` is high and is cleared by `rst_c`; and
@@ -2072,10 +2072,10 @@ another block's trace. The user's priority of 2026-11-30, item 1: **the contradi
   `eof_w16213` (the latched R0 match, two gate delays late) is high, to the next fall of CLK.** `lc_ck_s` =
   NOR(`lc_ck_m_dly`, `lc_step`) can be high only in that period. `lc1_w7733` is low half a clock earlier (from
   CLK high in the match's character to the next rise of CLK), and that is the window of `ral_stb` =
-  NOR(`lc1_w7733`, `lc3_m5756`), as far as `lc3_m5756` lets it. Latch C (open while CLK is high) follows half a
+  NOR(`lc1_w7733`, `clk_w`), as far as `clk_w` lets it. Latch C (open while CLK is high) follows half a
   clock after latch D, so `tl4_w4068` is `lc_step`'s inverse another half clock late (run 77). Not established:
   the edge at which `h_eq_r0_q` itself changes (`bd1`), which fixes "the character" against the horizontal
-  count; `lc3_m5756`'s driver.
+  count; `clk_w`'s driver.
 - **Not re-read, and no longer called for by the contradiction**: `lc1_w7170` = NOT `rst_c` (`lc3`'s lower
   inverter and `eof`'s piece `rc`) stands as read; with it `lc2_w8907` and `rcs_x1` are the reset's two senses,
   which is what a counter's clear and the step logic's clear need. The lower inverter's output box was looked
@@ -2089,17 +2089,17 @@ another block's trace. The user's priority of 2026-11-30, item 1: **the contradi
   `--equations lc2_w8907`: DEPENDS (`lc2`'s box, its Ambiguity 11).
 
 Run 80 (richtw1's session, Claude Fable 5.2; 2026-11-30 12:40 +0100). Three pieces, 4 transistors, no uncertain
-item. The user's priority of 2026-11-30, item 1: **the driver of `lc3_m5756`** (alias `busl_x6820`), the second input
+item. The user's priority of 2026-11-30, item 1: **the driver of `clk_w`** (alias the wire `busl` called x6820), the second input
 of the `ral_stb` NOR.
 
-- **`lc3_m5756` is the CLK pin through two inverters** (traced; pieces `s5756`, `drv1`, `drv2`). South of `bl0`'s
+- **`clk_w` is the CLK pin through two inverters** (traced; pieces `s5756`, `drv1`, `drv2`). South of `bl0`'s
   port (6754,17000) the thin metal runs to a corner (6755,18041) and east; a pad (6950,18038) in its run has a poly
   column south, under the bottom bus field and both supply bands, into the cell row by the CUDISP pad (x 6945-7548,
   y 18595-18956; `trunks`' "three large U-shaped poly gates" that `clk` enters at the pad (7513,18773)). The row is
-  two inverters: **`clk_w_n` = NOT `clk`** (unit 2: pull-down W/L 215/20, load 53/44) and **`lc3_m5756` = NOT
+  two inverters: **`clk_w_n` = NOT `clk`** (unit 2: pull-down W/L 215/20, load 53/44) and **`clk_w` = NOT
   `clk_w_n`** (unit 1: pull-down 198/25, load 38/37), each output leaving its node by a buried-contact box south of
-  the lower band. So `lc3_m5756` is CLK in the pin's sense, two gate delays late, and **`ral_stb` = NOR(`lc1_w7733`,
-  `lc3_m5756`) can be high only while CLK is low** (believed from the equations, not simulated).
+  the lower band. So `clk_w` is CLK in the pin's sense, two gate delays late, and **`ral_stb` = NOR(`lc1_w7733`,
+  `clk_w`) can be high only while CLK is low** (believed from the equations, not simulated).
   The two inverters are firm; the join from the driver up to the NOR's gate is marked by `lc2`'s four `?M`
   stretches of the thin metal x 5756 (Ambiguity 263; not re-read here).
 - **Seen, not drawn** (the wire's east branch): the metal goes on east from the pad (6950,18038) to an end pad
@@ -7545,9 +7545,9 @@ used). 3 transistors. Images `cache/scratch/eof/r78_*.png`; every measurement wi
 **The unit as extracted** (`.venv/bin/python tools/netlist.py`):
 
     t at 5746,7845  W/L 252/20   gate lc1_w7733   vss <-> ral_stb
-    t at 5746,7991  W/L 255/18   gate lc3_m5756   vss <-> ral_stb
+    t at 5746,7991  W/L 255/18   gate clk_w   vss <-> ral_stb
     t at 5817,7935  W/L  66/36   load             ral_stb <-> vcc
-    ral_stb   = NOR(lc1_w7733, lc3_m5756)                          FIRM
+    ral_stb   = NOR(lc1_w7733, clk_w)                          FIRM
     lc1_w7733 = NOT((clk_lc & lc2_w8450) | lc2_w8215)          (latch B's Na; marked by the cell's tie)
     lc2_w8215 = NOT(lc1_w7733 | (clk_lc & lc2_w8532) | rst_c)
     lc2_w8450 = NOT lc1_w7170      lc1_w7170 = NOT rst_c      lc2_w8532 = NOT lc2_w8450
@@ -7558,11 +7558,11 @@ strongest of the cluster (66/36 against 26/51). `ral_stb`'s loads are the five i
 RA latches (`ral`, 68/25 each, at x 14046-15910, y 4468), 15,000 px of wire away.
 
 **Read from these equations** (no simulation; the contradiction is Ambiguity 250). `ral_stb` is high only
-while `lc1_w7733` and `lc3_m5756` are both low. `lc1_w7733` goes low only when latch B's stack conducts
+while `lc1_w7733` and `clk_w` are both low. `lc1_w7733` goes low only when latch B's stack conducts
 (`clk_lc` AND `lc2_w8450`) and stays low until `lc2_w8215` rises, i.e. until `clk_lc` is high with
 `lc2_w8450` low. So **whatever `lc2_w8450` really carries, the same signal, one latch later, makes both the
 step of the scan line counter (`lc_step`, through E1 and latch D) and the window in which the RA latches take
-the new count** (through this NOR, gated by `lc3_m5756`). With `lc2_w8450` = the reset, as extracted, neither
+the new count** (through this NOR, gated by `clk_w`). With `lc2_w8450` = the reset, as extracted, neither
 ever happens in normal operation.
 
 ### Run 79: latch B's data is the latched R0 match, its enable is NOT `ck_out` (pieces `d8450`, `en`)
@@ -7605,7 +7605,7 @@ Commands below run as `tools/t.sh eof ...`.
     eof_w16213 = NOT rst_lat     rst_lat = NOT rst_a_n     rst_a_n = NOR(h_eq_r0_q_n, rst_a)
     clk_lc  = NOT ck_out      (also the enable of latch C, of tl5's latch a and of tl4's upper latch)
     lc2_w8907  = NOT lc1_w7170   (the ripple counter's clear)     lc1_w7170 = NOT rst_c
-    lc1_w7780  = NOT lc1_w7733   ral_stb = NOR(lc1_w7733, lc3_m5756)
+    lc1_w7780  = NOT lc1_w7733   ral_stb = NOR(lc1_w7733, clk_w)
 
 **Read from these equations** (no simulation). `ck_out` = NOT CLK, so `clk_lc` is CLK's sense. Latch B is
 transparent while CLK is high: `lc1_w7733` = NOT `eof_w16213` then, held while CLK is low. Latch D is transparent
@@ -7617,10 +7617,10 @@ counters' slave clock `lc_ck_s` = NOR(`lc_ck_m_dly`, `lc_step`) is high inside t
 clock `lc_ck_m` = NOR(`lc_ck_s_dly`, `lc_step_n`) outside it. Latch C (enable `clk_lc`) opens at the next
 rise of CLK and takes latch D's state through three inverters: `tl4_w4068` (run 77). `ral_stb` can be high only
 while `lc1_w7733` is low, which begins half a clock before `lc_step` falls: whether the RA latches see the
-count before or after the step depends on `lc3_m5756`, whose driver is open.
+count before or after the step depends on `clk_w`, whose driver is open.
 
 
-### Run 80: `lc3_m5756` is CLK through two inverters of the cell row by the CUDISP pad (pieces `s5756`, `drv1`, `drv2`)
+### Run 80: `clk_w` is CLK through two inverters of the cell row by the CUDISP pad (pieces `s5756`, `drv1`, `drv2`)
 
 Region x 6738-6770, y 17000-18060; x 6738-7000, y 18020-18060; x 6930-6975, y 18020-18960; x 6930-7560,
 y 18580-18960 (`busb`'s and `padring`'s ground, free). Four transistors. Images `cache/scratch/eof/r80_*.png`; every
@@ -7638,7 +7638,7 @@ measurement with its command in `cache/scratch/eof/survey.md` ("Run 80"). Comman
 | **the row ends at x 7136** | x 7144-7152, y 18880-18945 | 8-10 px of plain ground between two edge lines, at y 18927 and at y 18895 (`px.py row 18927 7126 7170 2 all`, `px.py row 18895 7126 7170 2 all`: chip 2 161-165/129-147/80-85, chip 1 139-154/121-131/80-85, where the poly on both sides is 150-175/97-117/40-69): the wide column x 7159-7184 and the row east of it are another poly (unit 1's gate) |
 | east column north | x 7113-7136, y 18850-18935 | into the buried-contact box (7116-7145, 18845-18878) of unit 1's node (below) |
 
-**Piece `drv1`: unit 1, the inverter that drives `lc3_m5756`** (x 7040-7235, y 18595-18880; `r80_d1.png`, 3x,
+**Piece `drv1`: unit 1, the inverter that drives `clk_w`** (x 7040-7235, y 18595-18880; `r80_d1.png`, 3x,
 chip 1's metal shot and the clean shot; `r80_b4.png`, chip 2's two shots; overlay `r80_o1.png`).
 
 - **Load**: a diffusion box (7063-7139, 18600-18650) with a long contact (7071-7111, 18607-18633; an oval ring in
@@ -7650,7 +7650,7 @@ chip 1's metal shot and the clean shot; `r80_b4.png`, chip 2's two shots; overla
 - **Node** (west of the gate column): the stem below the block, the region x 7063-7159, y 18772-18824, the strip
   x 7138-7159, y 18677-18780, and the region south of the lower band, x 7116-7159, y 18820-18875, which holds the
   **output box** (7116-7145, 18845-18878; nested rectangles in the clean shot, a heavy square in the other three):
-  the east column of `lc3_m5756`'s frame ends in it.
+  the east column of `clk_w`'s frame ends in it.
 - **Pull-down**: a poly column x 7159-7184 from a rounded top (y 18659) south across the whole node region
   (y 18677-18875) to the row y 18917-18935; east of it the diffusion x 7184-7208 with a bump (7205-7233,
   18780-18822) and a contact (7203,18802) to the lower band (ring and bright centre in both metal shots, a pit in
@@ -7661,8 +7661,8 @@ chip 1's metal shot and the clean shot; `r80_b4.png`, chip 2's two shots; overla
   line south of it (`px.py col 7150 18800 18884 3 all`, `px.py col 7245 18806 18860 3 all`); the region's east edge
   x 7208 runs on in one line from under the band to y 18875. Under the band's edge itself nothing is seen
   (Ambiguity 259).
-- **Extracted**: `lc3_m5756 = NOT clk_w_n` (`t at 7172,18776 W/L 198/25, gate clk_w_n: lc3_m5756 <-> vss`; `t at
-  7082,18726 W/L 38/37 load, gate lc3_m5756: vcc <-> lc3_m5756`).
+- **Extracted**: `clk_w = NOT clk_w_n` (`t at 7172,18776 W/L 198/25, gate clk_w_n: clk_w <-> vss`; `t at
+  7082,18726 W/L 38/37 load, gate clk_w: vcc <-> clk_w`).
 
 **Piece `drv2`: unit 2, the inverter in front, and `clk`'s poly** (x 7270-7548, y 18595-18956; `r80_d4.png`, 3x;
 `r80_d2.png`, `r80_d3.png`; overlays `r80_o2.png`, `r80_o3.png`).
@@ -7695,8 +7695,8 @@ are drawn only over the row and named `vcc` and `vss` from the two loads' orient
 the upper band, the wide gates' far sides on the lower); `trunks` calls the bus that `clk`'s poly passes under
 "the VCC pad's bus". Neither band was followed to a pad (Ambiguity 260).
 
-**What it says about the user's question** (believed; from the equations, nothing simulated). `lc3_m5756` is CLK
-in the pin's sense, two inverters late, so `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`) is high while `lc1_w7733` is
+**What it says about the user's question** (believed; from the equations, nothing simulated). `clk_w` is CLK
+in the pin's sense, two inverters late, so `ral_stb` = NOR(`lc1_w7733`, `clk_w`) is high while `lc1_w7733` is
 low AND CLK is low. Latch B is open while CLK is high (enable NOT `ck_out`) and `lc1_w7733` is its node Na, low
 from the CLK-high phase in which `eof_w16213` is high to the next rise of CLK (run 79). So **the RA latches are
 open during the CLK-low half of that window: the same half clock in which `lc_step` has just gone low** (latch D
@@ -7934,7 +7934,7 @@ driver lies; the other three lead to the loads.
 | `lc1_w7733` | poly | (6240, 7552-7570) | out | piece `s7733` (run 78): onto `lc1`'s row `P 6290,7561 x6240` (its port at the same place): the load is `lc1`'s gate E1 |
 | `lc1_w7733` | metal | (5510-5522, 8067) | in | piece `s7733` (run 78): onto `lc2`'s metal `M 5516,8067 y8330` (the wire `lc2` called w8341; its port at the same place): the driver is latch B's node Na |
 | `ral_stb` | metal | (5749-5761, 6350) | out | piece `stb` (run 78): onto `tl6`'s metal `M 5755,6322 y6350` (its port at the same place): driven by the unit of piece `u7900`; the loads are the RA latches' input pass transistors |
-| `lc3_m5756` | metal | (5749-5762, 8067) | ? | piece `u7900` (run 78): onto `lc2`'s thin metal `M 5756,8067 y8114`; gate 2 of the unit is on it; the net's driver is not known (south, down the left bus field: `bl0`'s port (6754,17000)) |
+| `clk_w` | metal | (5749-5762, 8067) | ? | piece `u7900` (run 78): onto `lc2`'s thin metal `M 5756,8067 y8114`; gate 2 of the unit is on it; the net's driver is not known (south, down the left bus field: `bl0`'s port (6754,17000)) |
 | `vss` | metal | (5667-5713, 8067) | - | piece `u7900` (run 78): the unit's rail onto `lc2`'s (`M 5682,8060 y8560`) |
 | `vss` | metal | (6015-6062, 7540-7566) | - | piece `u7900` (run 78): the strap onto `lc1`'s east rail (`M 6039,7560 y8067`); the strap is drawn only south of y 7540 (it reaches north to y 7508) and runs on north-west from its west end |
 | `clk_lc` | metal | (6161-6175, 8067) | in | piece `en` (run 79): onto `lc2`'s metal `M 6168,8067 y8580` (its port at the same place): the driver is `cdp3`'s inverter NOT `ck_out` |
@@ -7949,7 +7949,7 @@ Run 76: four ports for piece `hswl3` (above).
 
 Run 77: two ports for piece `s4068` (above); both meet the neighbour's port at the same place (`tl6`'s `tl4_w4068`, `lc2`'s `lc2_w9124`).
 
-Run 78: six ports for pieces `s7733`, `stb` and `u7900` (above); four meet a neighbour's port at the same place (`lc1`'s `lc1_w7733`, `lc2`'s port of the same net (then the wire it called w8341) and `vss`, `tl6`'s `ral_stb`); `lc2` has no port for its thin metal `lc3_m5756` at (5756,8067).
+Run 78: six ports for pieces `s7733`, `stb` and `u7900` (above); four meet a neighbour's port at the same place (`lc1`'s `lc1_w7733`, `lc2`'s port of the same net (then the wire it called w8341) and `vss`, `tl6`'s `ral_stb`); `lc2` has no port for its thin metal `clk_w` at (5756,8067).
 
 Run 79: three ports for piece `en` (above), each meeting the neighbour's port at the same place (two of `lc2`, at the enable metals of latch C and latch B, and one of `tl6`: one net, under three names until the refresh of 2026-11-30); the two facing ports of piece `t10484` at the latch node's box are gone, and its port (10477-10491, 17760) onto `regs`' metal is now `out` (the driver is `eof_w16213`'s inverter).
 
@@ -7957,8 +7957,8 @@ Run 80: four ports for pieces `s5756` and `drv2`:
 
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
-| `lc3_m5756` | M | (6748-6761, 17000) | out | onto `bl0`'s thin metal (`M 6754,16562 y17000`); the net's driver is south of here (unit 1) |
-| `lc3_m5756` | M | (7000, 18035-18047) | out | the metal on east of the pad (6950,18038): to the end pad (7383,18037) and on to gates under `bc1`'s rail RL3 (seen, not drawn: Not done) |
+| `clk_w` | M | (6748-6761, 17000) | out | onto `bl0`'s thin metal (`M 6754,16562 y17000`); the net's driver is south of here (unit 1) |
+| `clk_w` | M | (7000, 18035-18047) | out | the metal on east of the pad (6950,18038): to the end pad (7383,18037) and on to gates under `bc1`'s rail RL3 (seen, not drawn: Not done) |
 | `clk` | M | (7513, 18773) | in | the pad of `trunks`' metal `M 8613,18772 x7487` (its `C 7500,18772`) |
 | `vcc`, `vss` | M | (6930, 18580-18732), (6930, 18777-18822), (7560, 18580-18732) | - | the two supply bands, drawn only over the row; they run on west and (the upper one) east |
 
@@ -10366,7 +10366,7 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
    `lc2_w8450` = NOT `lc1_w7170`, `lc1_w7170` = NOT `rst_c`: latch B's data and its clear are both the reset.
    With the reset low the stack (`clk_lc` AND `lc2_w8450`) never conducts, so `lc1_w7733` is high from the
    first time `clk_lc` is high and stays high; `lc1_w7780` = NOT `lc1_w7733` stays low; latch D holds
-   `lc1_w7040` low; `lc_step` = NOT `lc1_w7040` stays high, and `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`)
+   `lc1_w7040` low; `lc_step` = NOT `lc1_w7040` stays high, and `ral_stb` = NOR(`lc1_w7733`, `clk_w`)
    stays low. But `lc_step` clocks the scan line counter and `c4l` (firm: `lc_ck_s` = NOR(`lc_ck_m_dly`,
    `lc_step`), `lc_ck_m` = NOR(`lc_ck_s_dly`, `lc_step_n`)) and `ral_stb` gates the RA latches' inputs, so both
    must pulse. **Candidates** (one of these readings is wrong or incomplete): (a) **the net `lc2_w8450` /
@@ -10384,7 +10384,7 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
    and the two pads (6297,7561)-(6298,7713) / (6296,7781) end to end on the track x 6297 (trap 33); (e)
    **latch D's data row** in `lc2` (the metal x 6297 from the pad (6296,7781)). **Working assumption**: this
    run's joins stand (three or four shots each; review round 93) and the fault is in (a). **What would settle
-   it**: the re-reads, (a) first; and following `lc3_m5756` to its driver, since `ral_stb`'s other input
+   it**: the re-reads, (a) first; and following `clk_w` to its driver, since `ral_stb`'s other input
    shows what kind of signal the designers gated the window with.
    **Resolved by run 79 (2026-11-30): candidate (a) in a form not listed, the join of the line onto the inverter.**
    `lc2`'s contact of latch B's data metal on the inverter's output box is not there (Ambiguity 256); the
@@ -10399,7 +10399,7 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
    (x 5576-5632), 20 px east of that row's pad: salmon without a hole (`textmap.py 5452 7535 5650 7590 3
    --acid`), and the pad's own ring and hole are 30 px west with open poly between. A contact here would
    join `ral_stb` and `lc1_w7733` (the NOR's output and its input). (iii) `lc1_w7733`'s jog y 7947-7960 on the
-   row y 7944-7961 (gate 2's row, `lc3_m5756`) for 50 px (x 5467-5522): no hole in the clean shot
+   row y 7944-7961 (gate 2's row, `clk_w`) for 50 px (x 5467-5522): no hole in the clean shot
    (`tl5_tracks.py h 7952 5440 5545`), no ring (`r78_p3`, `r78_p4`). Each reading is the absence of a pad:
    every certain contact of these three metals (five pads, all mapped) has a ring, a bright centre and a hole.
 252. **The tie of the unit's load** (run 78, piece `u7900`; drawn firm). The buried-contact box (5790-5825,
@@ -10414,7 +10414,7 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
    edge lies 3 px short of the VCC rail); and the box has no other poly (the arm of gate 1, 14 px north, is
    apart: 8 px of plain diffusion between two edge lines, y 7842-7848). Without the tie the plate would float.
    `r78_l1`, `r78_l2` (5.5x, four shots).
-253. **The thin metal x 5749-5762 over the unit** (run 78, piece `u7900`; drawn firm; `lc3_m5756`). It fails
+253. **The thin metal x 5749-5762 over the unit** (run 78, piece `u7900`; drawn firm; `clk_w`). It fails
    the metal test in both chips for 41 px (y 7842-7883) and 62 px (y 7957-8019), where it lies half on the two
    gate pieces x 5737-5754: in both metal shots a strip of 9-10 px (x 5748-5757) stays bright with a dim west
    flank (`textmap.py 5736 7836 5778 7946 3 --acid`), and the clean shot under its footprint and 10 px either
@@ -10424,7 +10424,7 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
    output node (y 7884-7932) it is full-bright and 13-14 px wide with a greenish patch in chip 2's stripped
    shot: a diffusion under a thin metal (trap 36), no ring, no pits in the clean shot (flat tan, red minus
    green 16-24, against -10 to -33 in the holes of this run's five pads): no contact. A contact there would
-   put `lc3_m5756` on `ral_stb`.
+   put `clk_w` on `ral_stb`.
 254. **A mark on the VSS metal at (5684,7680) is not a contact** (run 78; run 77's Ambiguity 249 had "a contact
    at about (5685,7690)"): a dim spot in chip 2's metal shot only (red 112-140 at x 5680-5688, y 7676-7684),
    absent from chip 1's (`textmap.py 5656 7656 5724 7716 4 --acid`); the clean shot there is the grey-green of
@@ -10488,7 +10488,7 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
 261. **The two load ties** (run 80): unit 1's neck is seen in the open only between the bands (y 18744-18772) and
    its box lies under the lower band's north margin; unit 2's tab and box lie under the upper band, read from the
    clean shot alone. Neither block's poly has another way out (west ends rounded, nothing north). Drawn firm.
-262. **`lc3_m5756`'s east branch over the box (7932-7975, 16540-16588)** (run 80; seen, not drawn). A poly column
+262. **`clk_w`'s east branch over the box (7932-7975, 16540-16588)** (run 80; seen, not drawn). A poly column
    x 7940-7950 from the north ends in the box with a foot east (y 16555-16572); a diffusion wire leaves it east to
    x 8020 and south into the area of Ambiguity 32. The thin metal x 7961-7969 passes over the box's east part:
    three bright stretches between the foot's two edges in both metal shots, the clean shot vivid green above and
@@ -10500,7 +10500,7 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
    Ambiguity 32 (a large diffusion, by its look a capacitor) on the clock line.
 
 263. **The join of the driver to the `ral_stb` NOR's gate is marked, by `lc2`'s stretches** (run 80; trap 17). `tools/unsure.py`
-   lists `lc3_m5756` as three pieces without the uncertain items: `lc2` draws the thin metal x 5756 with four `?M`
+   lists `clk_w` as three pieces without the uncertain items: `lc2` draws the thin metal x 5756 with four `?M`
    stretches (y 8114-8548 inside latch B, 8932-8984, 9007-9110, 9140-9256 over the load's box and rows 2-5: "neither
    metal shot passes the metal test"), and the NOR's gate (run 78's metal x 5755, y 7724-8072) is north of them, the
    driver south. The three equations are FIRM by `tools/unsure.py --equations` because both ends carry one name; the
@@ -14861,7 +14861,7 @@ lines x 5820-5826 and x 5786-5790, poly beyond to x 5834 and x 5800); no rail co
 no pad or hole under the thin metal; the tie box's rings are open to the south with poly hue in the band down
 to the plate; field south of the plate; no edge line across the column x 5403-5417 from y 7730 to y 7958; the
 VSS metal is one metal through all four junctions; the mark at (5684,7680) is in chip 2 only. The extraction:
-nothing it found changes a connection, a transistor, a contact or `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`).
+nothing it found changes a connection, a transistor, a contact or `ral_stb` = NOR(`lc1_w7733`, `clk_w`).
 
 Findings (all three checked by the tracer and confirmed; each is a comment in the notes, the trace is
 unchanged):
@@ -15056,7 +15056,7 @@ Round 96: no findings.
   the user's order (each a follow task or a re-read: claim a strip): (a) **`cnt_gab`** and what `ra#_cmp` sees
   (item 2: the row west of the pad (6146,6847)); (b) **the edge at which `h_eq_r0_q` changes** (item 3, `bd1`);
   (c) **`wl_h1`'s source** (item 4); (d) the marked joins of the step logic (item 5) and `mra`'s network (item 6),
-  as listed after run 77 below; (e) **`lc3_m5756`'s east branch, seen and not drawn** (survey, "Run 80", with the
+  as listed after run 77 below; (e) **`clk_w`'s east branch, seen and not drawn** (survey, "Run 80", with the
   commands): from the port (7000,18041) the metal y 18035-18047 to an end pad (7383,18037) (`r80_e1.png`); a poly
   row y 18028-18048 east under `bc1`'s rail RL2 to a pad (7557,18037); a metal to an end pad (7968,18037); a poly
   column x 7960-7980 north under four bus lines to a pad (7970,17775); a metal north on x 7970 (centre x 7965 and
@@ -15075,7 +15075,7 @@ Round 96: no findings.
 - **Next (after run 79)**: item 1 of the user's list (the contradiction, Ambiguity 250) is done: `lc2`'s contact
   on the inverter's output box is not there, latch B's data is `eof_w16213` = NOT `rst_lat` (the latched R0 match
   outside reset), its enable is `clk_lc` = NOT `ck_out`, which is also the wire `tl5` called w3505 (pieces `d8450`, `en`). Open, in the
-  user's order (each a follow task or a re-read: claim a strip): (a) **`lc3_m5756`'s driver** (item 2), the
+  user's order (each a follow task or a re-read: claim a strip): (a) **`clk_w`'s driver** (item 2), the
   second input of the `ral_stb` NOR, which decides whether the RA latches take the count before or after the
   step: from the pad (5756,7736) south through `lc2` and `lc3`, east on `lc3`'s row 10 and down the left bus
   field's track x 6819 / 6754 to `bl0`'s port (6754,17000) ("the follower runs it to a corner (6767,18040) and
@@ -15093,7 +15093,7 @@ Round 96: no findings.
 
 - **Next (after run 78)**: item 1 of the user's list as it stood after run 77 (the source of `lc1_w7733`) is
   done (piece `s7733`: it is latch B's node Na, the wire `lc2` called w8341), and with it `ral_stb`'s driver (pieces `stb`,
-  `u7900`: `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`)). **The trace now contradicts itself** (Ambiguity 250):
+  `u7900`: `ral_stb` = NOR(`lc1_w7733`, `clk_w`)). **The trace now contradicts itself** (Ambiguity 250):
   as extracted, latch B's data is the reset, so `lc_step` and `ral_stb` could never pulse. Open, in order
   (each a follow task or a re-read: claim a strip): (a) **latch B's enable**, seen and not drawn: `lc2`'s
   metal `M 5560,8067 y8398` runs on north (x 5551-5571, bright in both chips from y 7672 to y 8080 but for
@@ -15104,7 +15104,7 @@ Round 96: no findings.
   and read the pad (6162,7650) as a through pad or an end; (b) **latch B's data, re-read at its own place**:
   candidate (a) of Ambiguity 250 first (`lc1_w7170`'s driver: `lc3`'s lower inverter and its input's
   identification as `rst_c` by piece `rc`; any second pull-down on `lc1_w7170` / `lc2_w8474`), then (b)-(e)
-  there; (c) **`lc3_m5756`'s driver**, the NOR's other input: the net runs from the pad (5756,7736) south
+  there; (c) **`clk_w`'s driver**, the NOR's other input: the net runs from the pad (5756,7736) south
   through `lc2` and `lc3`, east on `lc3`'s row 10 and down the left bus field's track x 6819 / 6754 to
   `bl0`'s port (6754,17000) ("the follower runs it to a corner (6767,18040) and east"); (d) items (b) to (h)
   of the list after run 77 below (`cnt_gab`, `clk_lc` and `wl_h1`, the marked joins, `mra`'s network),

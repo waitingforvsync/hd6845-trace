@@ -1316,4 +1316,4 @@ Round 2: no findings.
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
 - `ral_stb` (piece 9; the metal y 6328 west to `tl6`): the line's driver is found (`eof` run 78): `ral_stb` =
-  NOR(`lc1_w7733`, `lc3_m5756`) (firm), in the west half of `lc1`'s cluster E, south of `tl6`'s port (5755,6350).
+  NOR(`lc1_w7733`, `clk_w`) (firm), in the west half of `lc1`'s cluster E, south of `tl6`'s port (5755,6350).

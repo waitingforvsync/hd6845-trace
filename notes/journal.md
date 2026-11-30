@@ -2577,7 +2577,7 @@ What they establish (from the tracers' notes; marks as there):
 - **The fourth reset copy crosses the left array** (`bl0` run 7; firm to the pad): `rst_ma` runs
   through Gap 2 to a pad on the thin metal between the left column's rails; believed `mal`'s force
   line (a tab to `rst_ma` seen; the thin metal is at the photos' limit and not drawn).
-- **Nine tracks of the left bus field on south** (`bl0` runs 8-11): `rst_n`'s other ends, `busl_x6820`,
+- **Nine tracks of the left bus field on south** (`bl0` runs 8-11): `rst_n`'s other ends, `clk_w`,
   `rcs_mv`, `cdp4_bus_s0`, `lc2_w8450`'s second branch, and `lc3`'s six through lines, which enter
   the left array as six diffusion wires about 478 px apart.
 - **The left bus field's staircase bundle is complete, fourteen lines** (`busl` runs 10-13; wiring):
@@ -2814,7 +2814,7 @@ What they establish (from the tracers' notes; marks as there):
   are the wires on the foot rows y 14827, 14870, 14437, 14393. **Believed, not traced: four outputs of
   R8** (the skew bits would fit). Their top ends (x 6400-6750, y 2500-2630) would decide it: a task now
   in the `tcw` (continue) row.
-- **`busl_x6820` is `lc3_m5756`** (piece `xm`; firm in `busl`): the track ends on the east end pad of
+- **`clk_w` is `clk_w`** (piece `xm`; firm in `busl`): the track ends on the east end pad of
   `lc3`'s crossing row 10. Neither end of the wire is identified.
 - **`trunks`' line in the left bus field has no tap between y 8995 and y 15000** (R4, part done).
 - **The logic left of `cdp2`'s rows B** (`cdp2`; 5 transistors): an inverter `tc1_ns3` = NOT
@@ -2960,7 +2960,7 @@ wire by its owner ("the wire `busl` called x6906 is `rst`"), so that the renames
 - busl_x6992 -> tc2_m6404, busl_x6949 -> tl6_p6187, busl_x6559 -> tl6_p6143 (`busl` run 15)
 - tl5_w3461 -> wl_h1 (`busl` run 16), eof_w16778 -> ck_out (`eof` run 30), eof_w16172 -> eof_w16040 (`eof` run 31), cdp2_w7300 -> cdp2_b_s7_x (`cdp2`, piece `gu`)
 
-**Left on purpose** (the master list's `rename` row): `busl_x6820` / `lc3_m5756` and `r8_b6_q` /
+**Left on purpose** (the master list's `rename` row): `clk_w` / `clk_w` and `r8_b6_q` /
 `r8_b6_q` (`busl`'s joins are firm, but each net is joined elsewhere through uncertain items);
 `cdp2_w7344` / `cdp2_b_hl` (AMB-048); the wire `cdp2` called w7065 / `tc1_ns3` (the two `?B` of `cdp2`'s piece
 `ga`); `eof_w17207` / `bc1_dec01_n` (AMB-049); the node aliases of `bc1`'s west gate column (AMB-050);
@@ -4577,7 +4577,7 @@ What they establish (marks as in the tracer's notes; nothing here is simulated):
   track U2 (marked: five `?M` stretches over tie boxes). Read from the equations: the inverse of `lc_step`, half a
   clock late.
 - **Run 78** (pieces `s7733`, `stb`, `u7900`; 3 transistors; review round 93): **`lc1_w7733`, the data of latch D, is
-  the output of `lc2`'s latch B**, and **`ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`)** (firm), a wide NOR in the west half
+  the output of `lc2`'s latch B**, and **`ral_stb` = NOR(`lc1_w7733`, `clk_w`)** (firm), a wide NOR in the west half
   of cluster E whose output runs to `tl6`'s port (5755,6350): the source of the RA latches' strobe, open until now.
 - **Run 79** (pieces `d8450`, `en`; wiring only; review round 94): **`lc2`'s contact (5622,8910) of latch B's data
   metal on the output box of the inverter NOT `lc1_w7170` is not there** (the build of `lc3_inv`, as `lc3`'s two boxes
@@ -4586,8 +4586,8 @@ What they establish (marks as in the tracer's notes; nothing here is simulated):
   reviewer could not check). **Latch B's enable is `clk_lc` = NOT `ck_out`**, firm, and the same net is the enable
   of `tl5`'s latch a and `tl4`'s upper latch (the wire `tl5` drew as w3505). Read from the equations: `lc_step` goes low
   for one clock period per scan line, half a clock after latch B has taken the match.
-- **Run 80** (pieces `s5756`, `drv1`, `drv2`; 4 transistors; review round 95): **`lc3_m5756` is the CLK pin through
-  two inverters** in the cell row by the CUDISP pad (`clk_w_n` = NOT `clk`, `lc3_m5756` = NOT `clk_w_n`, firm; its
+- **Run 80** (pieces `s5756`, `drv1`, `drv2`; 4 transistors; review round 95): **`clk_w` is the CLK pin through
+  two inverters** in the cell row by the CUDISP pad (`clk_w_n` = NOT `clk`, `clk_w` = NOT `clk_w_n`, firm; its
   way up to the NOR marked by `lc2`'s four `?M`). Read from the equations: `ral_stb` can be high only while CLK is
   low. An east branch of the wire to two gates of `bc1`'s group is seen and described, not drawn.
 
@@ -4635,8 +4635,8 @@ Applied:
 - **Other blocks' notes**: Corrections sections in `mra`, `bc1`, `bc2`, `busl`, `wl`, `lc1`, `lc2`, `lc3`, `tl4`, `tl6`,
   `regs`, `bl0`, `ral`, `tc2`, `trunks`; the glossary's `wl_h#` row (`wl_h0` is the input of the 4-bit counter's L3
   driver). **Port lines** of other packages, as the handoffs give them: `ports.d/busl.txt` (the two lines of line 5
-  renamed to `lc2_w8907`, the net their labels are on since run 79; `rc_l3`'s row met; `busl_x6820` `in`; latch
-  B's data line reversed), `bl0.txt` and `regs.txt` (directions reversed for latch B's data line; `busl_x6820` driven
+  renamed to `lc2_w8907`, the net their labels are on since run 79; `rc_l3`'s row met; `clk_w` `in`; latch
+  B's data line reversed), `bl0.txt` and `regs.txt` (directions reversed for latch B's data line; `clk_w` driven
   from the south, the follower's coordinates corrected), `tl6.txt` (`ral_stb`, `tl4_w4068`, `clk_lc` at y 6350 are
   `in`), `bc2.txt` (latch unit a's data arrives from the north). **Comments** (dated, no geometry) in `trace/mra.txt`,
   `trace/lc3.txt`, `trace/lc1.txt`; `tools/sameconn.py HEAD`: `connections identical`.

@@ -655,6 +655,6 @@ Round 3: no findings that change a connection.
     `tl4_w4068` = NOT `lc2_w8822` (marked: five `?M` stretches over tie boxes, AMB-072). Read from the equations, not
     simulated: the inverse of `lc_step`, half a clock late.
   - `ral_stb` "leaves south at (5755,6350)": a metal staircase south to the pad (5516,7910), the output of the NOR in the
-    west half of cluster E: `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`) (firm).
+    west half of cluster E: `ral_stb` = NOR(`lc1_w7733`, `clk_w`) (firm).
   - The wire `tl5` called w3505 "leaves south at (5972,6350)": a metal south on x 5973, east along y 7475 and south on x 6161-6175 onto
     `lc2`'s `clk_lc` = NOT `ck_out` (firm, no uncertain item): one net with the enable of latches B and C.

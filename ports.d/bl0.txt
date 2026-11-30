@@ -20,8 +20,8 @@ vcc          M  2783-2832,14770   -    the same, on south
 rst   M  6834-6848,15000   in   busl's track x 6841, on north; here south to the gate that clears the pair bl0_w17610
 bl0_w17687   P  7790,15682-15702  in   poly row west of the pad (7925,15696), into bc1's gate group at about (7745,15690): what clears the light pen flag once the strobe is low
 bl0_w17610   P  7760,17378-17398  out  poly row west of the pad (7882,17389), into the gate column east of the supply rail x 7470-7520 (bc3's region): the light pen flag
-busl_x6820   M  6747-6761,15000   out  busl's track x 6754, on north (to the ral_stb NOR's gate; the driver is south: eof run 80)
-busl_x6820   M  6747-6761,17000   in   the thin metal on south: drawn by eof (run 80) to a corner (6755,18041) and east to the pad (6950,18038), whose poly column goes south to the driver (CLK through two inverters by the CUDISP pad); the metal ends east on a pad (7383,18037) (the follower's (6767,18040) and (7417,18035) were off)
+clk_w   M  6747-6761,15000   out  busl's track x 6754, on north (to the ral_stb NOR's gate; the driver is south: eof run 80)
+clk_w   M  6747-6761,17000   in   the thin metal on south: drawn by eof (run 80) to a corner (6755,18041) and east to the pad (6950,18038), whose poly column goes south to the driver (CLK through two inverters by the CUDISP pad); the metal ends east on a pad (7383,18037) (the follower's (6767,18040) and (7417,18035) were off)
 rcs_mv       M  6964-6978,15000   in   busl's track x 6971, on north
 rcs_mv       P  7030,15291-15311  out  poly row east of the pad (6966,15305)
 rcs_mv       P  7040,16770-16790  out  poly row east of the pad (6968,16780)

@@ -455,8 +455,8 @@ Round 1: no findings that change a connection.
 - "Poly B is the long poly along y 15860 that carries contacts at (8012,15865) ... and (7793,15865) ...; it continues
   left of RL3 to about x 7527": by `eof` run 80 (seen and described, not drawn) it ends at the rail's west edge,
   x ~7648 (8 px of plain ground at x 7628-7636, y 15868, in both metal shots); the pad (7552,15872) is not on it. Poly B
-  and the row from the pad (7793,15652) are one net, `lc3_m5756`: **the CLK pin through two inverters** (`clk_w_n` = NOT
-  `clk`, `lc3_m5756` = NOT `clk_w_n`, by the CUDISP pad), arriving by the pad (8013,15865) from a metal on x 8012 and
+  and the row from the pad (7793,15652) are one net, `clk_w`: **the CLK pin through two inverters** (`clk_w_n` = NOT
+  `clk`, `clk_w` = NOT `clk_w_n`, by the CUDISP pad), arriving by the pad (8013,15865) from a metal on x 8012 and
   x 7972 from the south. They are the gates of two pull-downs under rail RL3 (y 15651-15674 and y 15860-15883) in the
   undrawn group that makes `bc1_ld_in1`. Believed until the branch is drawn (the block's Ambiguity 262 of `eof`: the
   metal passes over a buried-contact box at (7932-7975, 16540-16588), read as no contact).

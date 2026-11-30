@@ -390,8 +390,8 @@ right (one turns up at x 14390-14420).
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
 - "Left open: where `cnt_gab` and `ral_stb` come from", Not done item 4 ("`ral_stb`'s source"): **`ral_stb`'s driver is
-  found** (`eof` run 78, pieces `u7900`, `stb`): `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`) (firm), a wide NOR in the west
+  found** (`eof` run 78, pieces `u7900`, `stb`): `ral_stb` = NOR(`lc1_w7733`, `clk_w`) (firm), a wide NOR in the west
   half of the left-centre strip's cluster E (x 5605-5895, y 7790-8065), its output drawn north to `tl6`'s port
   (5755,6350). `lc1_w7733` is the output of latch B (data `eof_w16213` = NOT `rst_lat`, the latched R0 match outside
-  reset, marked; enable NOT `ck_out`); `lc3_m5756` is the CLK pin through two inverters (`eof` run 80), so the strobe
+  reset, marked; enable NOT `ck_out`); `clk_w` is the CLK pin through two inverters (`eof` run 80), so the strobe
   can be high only while CLK is low. From the equations, not simulated. `cnt_gab`'s driver: `eof` run 81, under way.

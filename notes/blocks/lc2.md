@@ -117,7 +117,7 @@ east under the VCC rail and south into `lc3` (`lc2_w9185`, joined to the node th
 Ambiguity 8). The first drawing of this piece (one five-input NOR strapped by both thin metals) was wrong: the
 node between rows 3 and 4 has no VSS contact, and four contacts of the thin metals were not there (review round
 5). The thin metal through latch B (x 5749-5763) has no contact found anywhere in the strip; it is `lc3`'s
-`lc3_m5756`. Full extraction: 2366 nets, 4239 transistors, 0 errors, 0 warnings.
+`clk_w`. Full extraction: 2366 nets, 4239 transistors, 0 errors, 0 warnings.
 Run 4's pieces are reviewed (rounds 3 and 4) but **not yet on main**: the merge gate's model check fails on one
 Sonnet response of another session (the branch is `lc2`).
 
@@ -346,7 +346,7 @@ metal in this column.** The first drawing had four more, on nodes C and E and on
 bright stretch between two dark bars and a greenish patch in the chip-2 stripped shot; the reviewer showed that the
 same signs are there wherever these metals cross a 20 px band (node D, where a contact is excluded), and that none
 has a ring, a widened metal or a hole in the clean shot. The east thin metal therefore touches nothing here: it
-comes from `lc1` through latch B (dim and 5 px west of its line there) and runs on into `lc3`'s `lc3_m5756`.
+comes from `lc1` through latch B (dim and 5 px west of its line there) and runs on into `lc3`'s `clk_w`.
 
 **The loads.** Upper (the inverter's): drain A's east arm widens into a strip (y 8911-8940) under the plate's bar
 and the plate (x 5776-5837) to the VCC box of latch C's cell, with a tail south (x 5762-5776) to a ringed box
@@ -366,7 +366,7 @@ x 5940 and south on x 5924-5940 through the strip's edge (`tl5_tracks.py rows ro
 each seen without a break across y 9233-9255: the two rails, the two thin metals, the column (one diffusion
 y 9227-9282 under the rail) and the metal x 5550-5568 (`tl5_tracks.py v 5560 9100 9320`: rings at y 9142-9187 and
 y 9274-9293 with metal between: row 4's pad lies in its run). Two aliases record the joins: `lc3_m5626` is
-`lc2_w8450`; the wire `lc2` called w9166 is `lc3_w9299`. The east thin metal carries `lc3`'s name `lc3_m5756`.
+`lc2_w8450`; the wire `lc2` called w9166 is `lc3_w9299`. The east thin metal carries `lc3`'s name `clk_w`.
 
 ## The staircase of metals west of latch B (run 6, piece H): three lines traced
 
@@ -664,8 +664,8 @@ Run 3 (latch D's lower unit and the bus field):
 | `tl3_w3982` | M | 6462-6480, 8067 | in | latch C's data, north (20 px east of the strip) |
 | `lc2_w9124` | M | 5967-5981, 8067 | out | run 4: the thin metal, NOT latch C's Na, north into `lc1` (`lc1`'s notes, Ambiguity 8: it crosses the upper unit) |
 | `vcc`, `vss` | M | 5840-5890 and 5659-5705, 9256 | - | run 5: both rails drawn on to `lc3`'s pieces |
-| `lc3_m5756` | M | 5749-5763, 8067 | ? | run 5: the east thin metal, north through latch B into `lc1`; no contact found in the strip |
-| `lc3_m5756` | M | 5749-5763, 9256 | ? | run 5: the same metal on south (meets `lc3`'s) |
+| `clk_w` | M | 5749-5763, 8067 | ? | run 5: the east thin metal, north through latch B into `lc1`; no contact found in the strip |
+| `clk_w` | M | 5749-5763, 9256 | ? | run 5: the same metal on south (meets `lc3`'s) |
 | `lc2_w8450` | M | 5618-5634, 9256 | out | run 5: latch B's data, the west thin metal on south (joined to `lc3_m5626`) |
 | `lc2_w9125` (`lc2_w9185`) | P | 5924-5940, 9256 | out | run 5: the AND-OR-INVERT's output poly, south into `lc3` (joined to the node through uncertain items) |
 | `lc2_w9034`, `lc2_w9079`, `lc2_w9210` | P | 5545; y 9024-9044, 9068-9090, 9200-9220 | in | run 5: gate rows 2, 3, 5, drawn ends: they run on west |
@@ -742,7 +742,7 @@ Run 3 (latch D's lower unit and the bus field):
    mirror image of the inverter below latch C has its output's buried contact, so it is probably node D's output
    box with a poly stub on it and no row leaving (as the stub on latch B's box). The thin metal over it is bright
    between two bars of 10-13 px with no hole and no widening: no contact (tracer and reviewer).
-10. **The east thin metal x 5749-5763** (`lc3_m5756`) is drawn uncertain inside latch B (y 8114-8548: dim and 5 px
+10. **The east thin metal x 5749-5763** (`clk_w`) is drawn uncertain inside latch B (y 8114-8548: dim and 5 px
    west of its line, `textmap.py 5738 8108 5774 8206`) and over three stretches south of it where neither chip
    passes the metal test (`tl5_tracks.py v 5757 8920 9245 --half 6`). No contact was found on it anywhere in the
    strip, so its net is not known here.
@@ -1048,7 +1048,7 @@ link, the box in node D, the thin metal through latch B. Findings, each checked 
    (changes connections). Confirmed: none has a ring, a pad or a hole; the greenish patch in the chip-2 stripped
    shot is also there where the metals cross node D; and with finding 1 nodes C and E are the middles of series
    pairs, where a strap makes no circuit. Fixed: removed. The east thin metal now touches nothing in the strip
-   (label `lc3_m5756`); `lc2_w8450` = NOT `lc2_w8474`.
+   (label `clk_w`); `lc2_w8450` = NOT `lc2_w8474`.
 3. **The box on node D** (Ambiguity 9) now bears on where node D goes; the reviewer could not settle it. The tracer
    looked for another exit and found the poly block below the lower plate with its row east and south
    (`k1.png`, `textmap.py 5792 9140 5846 9204 --acid`, the two `rows` scans): drawn, joined to the plate by an
@@ -1431,7 +1431,7 @@ Round 18: no findings that change a connection.
   `eof`'s gate `g7700`: a load (`eofw`).
 - `ck_out`'s metal east of (6450,8259) is drawn by `eofw`: it is `ck_out` (see `lc1`'s corrections).
 - `rst_n`'s metal ends on a pad (5473,10207) with a poly south; `lc2_w8450`'s metal (`lc3_m5626`) ends
-  on a pad (5540,10165) with a poly south; `lc3_m5756` ends on a pad (5646,9992) whose poly row runs
+  on a pad (5540,10165) with a poly south; `clk_w` ends on a pad (5646,9992) whose poly row runs
   east out of `lc3` (`lc3` run 2b).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
@@ -1475,6 +1475,6 @@ Round 18: no findings that change a connection.
   input of gate E1 and of the NOR that drives `ral_stb`. "w8169 [latch B's enable metal] ... believed to run to (5558,7646)": drawn (`eof`
   run 79, piece `en`): latch B's enable is `clk_lc` = NOT `ck_out` (firm), one net with latch C's enable; `clk_lc`
   at (6168,8067) ("lc1 has no port there") is drawn north by `eof`. This block has no port line for the thin metal
-  `lc3_m5756` at (5756,8067): it runs north to a pad (5756,7736) and the NOR's second gate.
-- `lc3_m5756` ("no contact found on it in the strip"; ends unknown): the net is the CLK pin through two inverters
+  `clk_w` at (5756,8067): it runs north to a pad (5756,7736) and the NOR's second gate.
+- `clk_w` ("no contact found on it in the strip"; ends unknown): the net is the CLK pin through two inverters
   (`eof` run 80); its join to the NOR's gate is marked by this block's four `?M` stretches of the thin metal x 5756.

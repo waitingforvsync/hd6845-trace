@@ -53,7 +53,7 @@ Run 9 (Matt Godbolt's session, Claude Fable 5.2; 2026-11-20 11:40 -0600). One pi
 uncertain item; reviewed (round 11: no findings): three tracks of the left bus field followed on south of y 15000.
 
 - **Piece `w9`** (wiring, 5,200 px).
-  - `busl_x6820` (track x 6754): to a pad (6754,16217), under the bus of horizontal metals as a poly column
+  - `clk_w` (track x 6754): to a pad (6754,16217), under the bus of horizontal metals as a poly column
     to a pad (6754,16562), on south as a thin metal (drawn to y 17000; the follower runs it to a corner
     (6767,18040) and east past (7417,18035)).
   - `rcs_mv` (track x 6971): through a pad (6966,15305) whose poly row goes east (port), to a pad
@@ -214,7 +214,7 @@ finding that changes a connection.
 | `bl0_w17610` east and north | 7384-7899 | 17373-17795 | poly row y 17768-17790 to a pad (7555,17778); metal y 17771-17785 to a pad (7795,17778); poly to a pad (7880,17777); track x 7875-7889 north to a pad (7882,17389); poly row y 17378-17398 west |
 | `bl0_w17687` east and north | 7424-7942 | 15680-17838 | poly row y 17811-17831 east to a pad (7925,17821); track x 7918-7932 north to a pad (7925,15696); poly row y 15682-15702 west |
 | `rst_ma` to the left column | 2684-5600 | 15398-16103 | poly row y 15401-15425 west to a pad (4909,15415); track x 4902-4916 south, corner y 16087, pad (4868,16086); poly row y 16075-16097 west to x 2845; column x 2845-2867 north; row y 15988-16008 west under the supply rail to a pad (2700,15999) on the thin metal x 2690-2710 |
-| `busl_x6820` south | 6738-6771 | 15000-17000 | track x 6747-6761 to a pad (6754,16217); poly column to a pad (6754,16562); thin metal on south |
+| `clk_w` south | 6738-6771 | 15000-17000 | track x 6747-6761 to a pad (6754,16217); poly column to a pad (6754,16562); thin metal on south |
 | `rcs_mv` south | 6950-7040 | 15000-16797 | track x 6964-6978 through a pad (6966,15305) (poly row y 15291-15311 east) to a pad (6970,16175); poly column to a pad (6970,16519); thin metal to a pad (6968,16780) (poly row y 16770-16790 east) |
 | `cdp3_cw_c7` south | 4780-5370 | 15000-15392 | track x 5315-5329 to a contact (5345,15371) on a diffusion box (5325-5370, 15350-15392); diffusion wire y 15362-15382 west |
 | the other five through lines | 4780-5324 | 15000-17950 | tracks x 5279, 5235, 5192, 5148, 5105 to contacts (5299,15849), (5252,16496), (5211,16975), (5170,17453), (5126,17929) on diffusion boxes; diffusion wires west at y 15841-15856, 16493-16508, 16970-16985, 17447-17461, 17924-17938 |
@@ -570,7 +570,7 @@ edge (ring and bright centre in both chips, a hole in the clean shot: `textmap.p
 
 ### Piece `w9` (run 9): three tracks of the left bus field
 
-`busl_x6820`. `busl`'s track x 6754 runs on from y 15000 (`follow.py 6754 15010 S`: end (6754,16220);
+`clk_w`. `busl`'s track x 6754 runs on from y 15000 (`follow.py 6754 15010 S`: end (6754,16220);
 candidates (6755,15140) and (6755,15174) are the edges of `res_b`'s and `lpstb_b`'s rows, like those on
 `rst`) to a pad (6754,16217), a poly column under the bus to a pad (6754,16562) (both rings with
 a bright centre in both chips: `textmap.py 6736 16196 6774 16236 3`, `6736 16546 6774 16580 3`), and a
@@ -746,8 +746,8 @@ something east of x 8360 on the row y 17821; neither end is traced, and which en
 | `rst` | M | (6834-6848, 15000) | in | `busl`'s track x 6841, on north |
 | `bl0_w17687` | P | (7790, 15682-15702) | in | poly row west of the pad (7925,15696), into `bc1`'s gate group at about (7745,15690) |
 | `bl0_w17610` | P | (7760, 17378-17398) | out | poly row west of the pad (7882,17389), into the gate column east of the supply rail |
-| `busl_x6820` | M | (6747-6761, 15000) | in | `busl`'s track x 6754, on north |
-| `busl_x6820` | M | (6747-6761, 17000) | out | the thin metal on south: corner (6767,18040), east |
+| `clk_w` | M | (6747-6761, 15000) | in | `busl`'s track x 6754, on north |
+| `clk_w` | M | (6747-6761, 17000) | out | the thin metal on south: corner (6767,18040), east |
 | `rcs_mv` | M | (6964-6978, 15000) | in | `busl`'s track x 6971, on north |
 | `rcs_mv` | P | (7030, 15291-15311) | out | poly row east of the pad (6966,15305) |
 | `rcs_mv` | P | (7040, 16770-16790) | out | poly row east of the pad (6968,16780), under the tracks and on |
@@ -1289,7 +1289,7 @@ Round 14: no findings.
   region.
 - `rst_n` (the wire `bl0` called w15088) beyond this package: the gate under `bc1`'s rail at (7292-7342, 15088), and the
   poly column south of y 15800 at x 5725-5745 (the bottom-left logic, `bl1`/`bl2`).
-- Beyond this package: `busl_x6820` south of y 17000; `rcs_mv`'s two poly rows east of x 7030 and x 7040
+- Beyond this package: `clk_w` south of y 17000; `rcs_mv`'s two poly rows east of x 7030 and x 7040
   (`bc1`, `bc3`); `cdp3_cw_c7`'s diffusion wire west of x 4780 (the left array).
 - Beyond this package: `cdp4_bus_s0`'s poly row west of x 4780; `lc2_w8450`'s poly row east of x 4930.
 - The six diffusion wires west of x 4780 (the left array's side).
@@ -1329,7 +1329,7 @@ Round 14: no findings.
 
 ## Corrections (coordinator, from the handoffs of `busl` run 15, 2026-11-21)
 
-- `busl_x6820` ("busl's track x 6754 ... its north end not read"): it is `lc3_m5756` (`busl`, piece `xm`; an alias until a refresh).
+- The wire `busl` called x6820 ("busl's track x 6754 ... its north end not read"): it is `clk_w` (`busl`, piece `xm`; an alias until a refresh).
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 28-35, 2026-11-21)
 
@@ -1370,8 +1370,8 @@ Round 14: no findings.
 - `lc2_w8450`'s second branch on the track x 4822 (pad (4823,16713), the poly row east): the line is driven from
   `regs`' end, not from `lc2`: it is `eof_w16213` = NOT `rst_lat` on its way to latch B's data (`eof` run 79). The two
   port lines' directions are reversed (in at (4930,16713), out at (4822,15000)).
-- `busl_x6820` (the thin metal x 6754; port (6754,17000) `out`, "the thin metal on south (follower: corner (6767,18040),
+- `clk_w` (the thin metal x 6754; port (6754,17000) `out`, "the thin metal on south (follower: corner (6767,18040),
   east past (7417,18035))"): the port is `in`: the driver is south of it (`eof` run 80). The metal runs to a corner
   (6755,18041) and east; a pad (6950,18038) in its run has a poly column south into the cell row by the CUDISP pad,
-  where **`lc3_m5756` = NOT `clk_w_n`, `clk_w_n` = NOT `clk`** (firm). The follower's end (7417,18035) is 34 px past the
+  where **`clk_w` = NOT `clk_w_n`, `clk_w_n` = NOT `clk`** (firm). The follower's end (7417,18035) is 34 px past the
   metal's end pad (7383,18037), and the corner is at x 6755.
