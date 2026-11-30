@@ -636,7 +636,10 @@ N D 4088,4830 tl3_e4852
 # every box at the same x in both metal shots: tools/eof_edgepair.py 3944 3966 Y0 Y1 finds, on the six stretches, at
 # least one of the two lines on all rows but runs of 3 at most in either chip (depth 6), both lines on 22-45 of 24-54
 # rows in chip 2; the same test finds no pair on a box no metal crosses and 17-22 rows with neither line across a real
-# 20 px break of a metal ((9098,15839-15860)). The lines keep their x (no pad), and tools/eof_greenw.py 3944 3966 3640 5440
+# 20 px break of a metal ((9098,15839-15860)). The lines stand 19-23 px apart (median; 21-22 on plain metal, 26-28 across
+# the end pad: no pad). At three tie boxes (y 3775-3826, 4272-4325, 5098-5148) the west line on the centre rows is the box's
+# own ring line (review round 97): there the metal's east edge is seen cutting 6-7 px off the box's bright interior in both
+# metal shots (bright to x 3963, the clean shot's to x 3970). tools/eof_greenw.py 3944 3966 3640 5440
 # finds no green patch of a hole's size between them (the end pad (3953,5458): 14 x 14 px; here 8 px at most, the wide
 # bands run on beyond the lines). Notes: notes/blocks/eof.md, "Run 82".
 M 3955,3636 y3777 w=13
@@ -1135,7 +1138,7 @@ N P 3800,2899 tl1_w3594
 # since run 10). The metal's two edge lines (x 4095-4096 and x 4117 on the plain stretch y 3040-3140) run on across every
 # box at the same x: tools/eof_edgepair.py 4096 4117 Y0 Y1 finds at least one of them on every row of all six stretches
 # in chip 2's metal shot and on all but runs of 4 rows at most in chip 1's (depth 6); both on 77-95% of the rows in chip 2.
-# No pad (the lines keep their x); the green places between the lines in the clean shot ((4107,2971), (4103,3434),
+# No pad (the lines stand 20-23 px apart, as on plain metal; 26-28 across a pad); the green places between the lines in the clean shot ((4107,2971), (4103,3434),
 # (4108,3738): strips 7 rows tall at a box's outline) are solid red over green in both other stripped shots, and the spot
 # (4106,4075) is 5 x 6 px (a hole of this metal: 14 x 14). Notes: notes/blocks/eof.md, "Run 82".
 M 4105,2896 y2966 w=12
