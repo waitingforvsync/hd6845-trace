@@ -609,7 +609,13 @@ P 2950,3449:2968,3547
 # node by the box): rcs_u3425 = NOR(rcs_bc3460, rcs_b1), a cross-coupled pair with rcs_b1. tl3's mirror of
 # the pair reads the same (AMB-030).
 P 2942,3531:2968,3547                 # the foot (seen)
-?P 2928,3531:2944,3547                # through the box's east outline (not seen)
+# Firm since eof run 83 (2026-11-30; was ?P): re-read at its own place. Between the box's interior and the foot's
+# poly there is ONE dark band, 10 px in chip 2's metal shot (x 2932-2941), 9 px in chip 1's (x 2931-2939), 5 px of
+# dark in the clean shot (x 2932-2936), no wider than the east outline of the two boxes of this build under thin E
+# whose east side faces field (11-12 px at y 5250 and y 4817, with field after it where this has poly), so the foot has
+# no end line of its own; thin E's east edge line is x 2924-2925, 7 px west of the band. The band's hue does not
+# separate here (notes/blocks/eof.md, "Run 83", piece `fb`). Poly inside the band itself is not seen, as at any box.
+P 2928,3531:2944,3547                # through the box's east outline
 # The poly's old name stays as an alias, with its label ON the uncertain piece (it was on the stub): without
 # the ?P the stub is an unnamed gate again, so tools/unsure.py --equations marks rcs_u3425's equation DEPENDS
 N P 2936,3539 rcs_iso2958
