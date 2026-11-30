@@ -4415,3 +4415,88 @@ Haiku responses are all under "(coordination)".
 1,053 floor-plan blocks (307 labels in place, 746 numbered). Coverage: 73.9% traced; in some package region 99.9%;
 untraced and in no Queue row 0.4%.
 `tools/signals.py --docs`: no former names in the documents.
+
+## 2026-11-30 00:02 UTC  Refresh
+
+The seventeenth refresh (coordinator, on Fable 5.2; coordination, no tracing), after the handoffs of `eof` runs 73 and
+74 (fb41954, f0fc85b; the last refresh was 2026-11-29 22:26 UTC). Active claim: `tl5` (mattgodbolt), not touched; the
+rename reaches no file of its package, but the catch-up below applies to any branch cut before it. Dates in the texts
+written by this refresh ("2026-11-30") are this machine's local date (+0100), as the handoff's.
+
+Rename, one batch (`tools/names.py compare`: 1 net renamed, only names changed; the old name is under the glossary's
+Former names):
+
+- `ck_a_u` -> `ck_g6`: `mra`'s label on line L3 of the horizontal counter's rows, the last open join, drawn onto g6's
+  output on firm geometry by `eof` run 74. The `@alias` line in `trace/eof.txt` and the label's glossary row are gone;
+  rule 4 of `notes/signals.md` now gives `ra4_drv_in_u` as its example of the suffix. Run 73's proposal of a `_u`
+  name is overtaken.
+
+Sentences that named both were reworded first (`mra`'s body: the `na` bullet, the lines' table, the two L3 rows; the
+Clocks and `hc` passages of `notes/operation.md`; the master list's `eof` and `mra` rows). Where a text records the
+label as it then was (the run 73 Corrections of `mra`, `trunks`, `clock`; AMB-062; `eof`'s notes of runs 73 and 74; 33
+lines of this journal, most of them "1 open join"), the line now says "old name" before it and is left as written.
+
+**Left unrenamed on purpose**, as on 2026-11-29 and for the same reasons: `rst_a_n`, `rst_ck`, `rst_rc`, `rst_lat`,
+`eof_w16213`, `eof_w17734` (not reset copies since `bd1` run 5, and AMB-062 is resolved, but what they mark still rests
+on `h_eq_r0`'s sense on a match, not re-read, and on the marked tie on `rst_a_n`'s NOR; no run proposes names);
+`ck_g5`, `ck_g6` (named for their gates, which stands whatever the signal comes to be called); `wr_data_e_n` (AMB-067);
+the names joined only through uncertain items (section 2 of `names.py candidates`, trap 17); the template pin names
+and the pad and register aliases whose glossary rows say why (`ar#_q`, `d#_in`, `*_tab`, `cdp4_n_s#`).
+
+**Catch-up for branches in flight** (`tl5`, any other): after merging main, run
+`tools/rename.py ck_a_u ck_g6` (-> the L3 label).
+
+`notes/operation.md`: header (2026-11-30; 2,529 nets, 4,931 transistors; seventeenth refresh); 1,047 of 1,464
+equations firm (unchanged; no equation changed status between the two snapshots, only the name). The second Clocks
+row is rewritten, as the last handoff entry left for this refresh: the passage on `ck_b` held low for one character
+per line, kept until now as a withdrawn reading, is gone (the history is in `notes/blocks/eof.md`, runs 71-73, and in
+this journal); the row now reads in order g5 and g6 off the phase lines, their input `eof_w17734` and where it comes
+from, their output `ck_g6` drawn to the foot of the horizontal counter's L3 (the end pad's contact at (12739,18470),
+not (12733,18467)); its Mark column no longer says "Believed ... (not drawn)": firm for both wires, L3 above its foot
+as `mra` drew it (R63, R64), marked for what the signal is. The comparator table's `h_eq_r0` row and the short
+answer on comparators now say that R0's latched match is traced to the horizontal counter's clear line (the first
+comparator traced into what it does besides the row counter's step). `rst_ck`'s row no longer waits for AMB-062. The
+`hc` paragraph under Counters names R63 and R64. Closing ranges: AMB-001 to AMB-071, R1-R64.
+
+**Floor-plan pass** (user, during this refresh: "a pass over the floorplan to make sure it's up to date with latest
+deductions"). Read: every line of `floorplan.txt` and `floorplan.d/` that mentions the reset or the `rst` lines, the
+clock phases and the gate row, a counter's L3, or is hedged ("believed", "probably", "unidentified") or provisional
+(`?`), against the glossary, `notes/operation.md` and the extraction. Not a re-verification of all 1,051 blocks.
+Changed (descriptions and names; no coordinates but `rde`'s):
+
+- `rst_ck`, `rst_rc`, `rst_lat` no longer called reset copies (R59): `floorplan.txt`'s input-buffer row (the inverter
+  that makes `rst_ck` "holds ck_b low": it does not), `floorplan.d/eof.txt` (nine lines: the staircase, `rst_lat`'s
+  routes and its two inverters, the NOR with `ck_out`, the wire to g5: "the gate that holds ck_b low" is the first of
+  the two inverters that buffer `eof_w17734` onto the horizontal counter's clear line), `cdp4.txt`, `wl.txt` (the row
+  counter's step gate is `rc_step` = NOR(`rst_rc`, `rc_stepreq_n`), not a NOR with "a copy of the reset").
+- `mra.txt`: the counter cell's `na` = NOR(L3, `nb`), L3 the counter's clear line, not `ck_a`; the horizontal
+  counter's block says how it is cleared (`ck_g6`).
+- `bl0.txt`: `rst_ma` is the MA cells' force line (was "the fourth reset copy ... believed"). `busl.txt`: the four
+  poly columns from the top-left logic are R8's bits 6, 7, 4, 5 (was "believed four outputs of R8"); "rst (was rst)", a
+  leftover of a rename, cleaned. `cdp4.txt`: `cdp4_rst` is the NOR of the six read selects of R12-R17 (two were
+  "believed"); the data output units invert the read bus (firm for bits 1-5). `cdp3.txt`: rows C and H are R12 (marked,
+  AMB-040) and R13 (firm) by their write strobes (were "Believed R12 or R14", "R13 or R15").
+- The two proposals of run 73's handoff, left for the owner then: `cdp1.txt`'s R9 comparator is one block (it was two
+  and looked like a different structure); the block of rows D and E is named "rows D and E: untraced (R11's
+  comparator?)" (a guess, said so in its description), and `rde.txt`'s route over it is no longer a block: as one box
+  it read as the structure's name, and as five thin boxes (tried) it left the structure with a number only; the five
+  bit lines `db_b4`..`db_b0` are named in the block's description and in a comment of `rde.txt`.
+
+Looked at and left: the coarse `?` blocks of `floorplan.txt` (the bottom-centre, bottom-left and top-right logic, the
+left-centre strip: other pieces still need them), `bc3.txt`'s three untraced groups, `bw.txt`'s bus field, `larr.txt`'s
+untraced columns, `tr1.txt`'s gate row; the lines whose "believed" still stands (R0/2's comparator, the cursor match,
+R10's comparator outputs, `eof`'s capacitors, the address counter's lines and `larr`'s Z, `eof_w17866`, `tla`'s
+`rcs_b1` latch and selector input, `bl0`'s six lines for R14's compare). `floorplan.d/tl5.txt` is under claim and was
+not edited (nothing in it was found stale).
+
+`out/` rebuilt: 2,529 nets, 4,931 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins,
+1,051 floor-plan blocks (307 labels in place, 744 numbered; 1,053 before: R9's comparator one block, `rde`'s route
+gone); crops of the central datapath's top rows and of the bottom bus field with the clock gate row
+(`cache/scratch/refresh/fp_cdp1b.png`, `fp_bottom2.png`) show no overlapping labels or misplaced blocks. Coverage:
+73.9% traced; in some package region 99.9%; untraced and in no Queue row 0.4%. `tools/signals.py --docs`: no former
+names in the documents. Cost report regenerated (`costs/richtw1.json`): every package Fable 5.2 only.
+
+**For the owner**: (1) AMB-068's citation, as in the handoff entry above. (2) The floor-plan pass edited descriptions
+in other packages' fragments (`eof`, `mra`, `bl0`, `busl`, `cdp1`, `cdp3`, `cdp4`, `rde`, `wl`), on the owner's
+request; none of those packages is under claim. (3) `mra`'s body still describes L3's pull-down under the heading
+"`ck_a` pull-down of `na`" in one table row; the Corrections section covers it.
