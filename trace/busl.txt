@@ -858,8 +858,8 @@ N M 6602,11000 r8_b6_q
 N P 7300,14393 r8_b6_q
 # =====================================================================================
 # Piece gd (run 13, 2026-11-20): line 14 of the staircase bundle of piece lc9, the last one inside
-# tla's rcs_e4 (east of line 13, r8_b6_q; the next line east is rsel12_buf). It is tl5_w2722,
-# the output of tl5's strong inverter (tl5_w2722 = NOT tl4_w3113), drawn from tl5's poly end
+# tla's rcs_e4 (east of line 13, r8_b6_q; the next line east is rsel12_buf). It is rc_l3,
+# the output of tl5's strong inverter (rc_l3 = NOT tl4_w3113), drawn from tl5's poly end
 # `P 5365,6120 y6350 w=20` to the foot of the field, the west end pad of the poly row y 14350
 # (bc1's 13-line bus). No pad, contact or tap between the ends listed.
 #   tl5's poly column x 5367 on south from y 6350 under nine horizontal metals (no pad: its width
@@ -881,7 +881,7 @@ N P 7300,14393 r8_b6_q
 # chip 2 (greenish patch in chip 2's stripped shot), bright in chip 1, no hole in the clean
 # shot, the row not widened: not a contact (notes; the same row as AMB-044, one track west).
 # =====================================================================================
-# gd: tl5_w2722 (line 14)
+# gd: rc_l3 (line 14)
 P 5367,6345 y6806 5602,7041 x6188 w=22   # tl5's column on south from y 6350, the diagonal, the row y 7041 east to its end pad
 P 6169,7024:6207,7061                 # the row's east end pad
 C 6188,7042 s=24x24
@@ -895,12 +895,12 @@ M 6904,8667 y8756 6732,8928 y10015 x6646 y12054 x6473 y12943 x6408 y14352 w=14
 P 6390,14332:6426,14368               # the foot pad, the west end of the row
 C 6408,14350 s=24x24
 P 6408,14350 x7550 w=22               # the row y 14350 east to the region's edge
-N P 5367,6600 tl5_w2722
-N P 5900,7041 tl5_w2722
-N M 6948,8000 tl5_w2722
-N P 6904,8540 tl5_w2722
-N M 6646,11000 tl5_w2722
-N P 7300,14350 tl5_w2722
+N P 5367,6600 rc_l3
+N P 5900,7041 rc_l3
+N M 6948,8000 rc_l3
+N P 6904,8540 rc_l3
+N M 6646,11000 rc_l3
+N P 7300,14350 rc_l3
 # =====================================================================================
 # Piece a6 (run 14, 2026-11-20): the six data lines of cdp4's latch row D (piece d6: cdp3_g_c2 ..
 # c7, bc1's six poly lines y 14089 .. 14304) run on west of bc1's contacts across the whole field

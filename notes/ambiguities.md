@@ -1004,7 +1004,7 @@ reddish patch occurs in one chip alone on unbroken crossings ((6452,14304) chip 
 (7055,13852) chip 2). Against: both chips are dim at the same spot, as at AMB-039 (which the row's ends
 settled as a plain crossing). Nothing in these photos can add to it. What would settle it: a sharper
 metal shot of the spot, or simulation (reading (b) would drive a latch input whenever R12 is read).
-**2026-11-20, later** (`busl` run 13, its Ambiguity 21): the next track west, x 6408 (`tl5_w2722`), has
+**2026-11-20, later** (`busl` run 13, its Ambiguity 21): the next track west, x 6408 (`rc_l3`), has
 a like mark over the same row at (6408,13357-13377): chip 2's metal is dim for the row's height with a
 greenish patch of about 10 x 12 px in chip 2's stripped shot; chip 1's metal is bright between the
 row's edge bars with no ring, the clean shot has no hole, the row is not widened. Read as a mark on

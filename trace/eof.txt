@@ -5388,9 +5388,9 @@ N M 12612,16920 ck_g6
 # (r8_b6_q, r8_b7_q): metal where it is free, poly under each group of wide vertical metals, a pad with a contact
 # at each change (ring and bright centre in the metal shots, a hole in the clean shot; pad (8641,14350) is under
 # dirt in chip 1's metal shot and is read in the other three). West of its first pad the row runs on as busl's
-# poly row y 14350 = tl5_w2722 (the output of tl5's strong inverter, NOT tl4_w3113). One branch: a thin metal
+# poly row y 14350 = rc_l3 (the output of tl5's strong inverter, NOT tl4_w3113). One branch: a thin metal
 # x 10397 south from the T (10397,14569) onto bc2's pad (10395,14912), the data of bc2's latch unit a
-# (bc2_w14912; bc2's note "a metal going west" is this metal, which arrives from the north). No tap anywhere:
+# (rc_l3; bc2's note "a metal going west" is this metal, which arrives from the north). No tap anywhere:
 # every metal that crosses one of the four poly rows crosses at its own width without a pad or a ring, and the
 # rows are solid poly under them in the stripped shots (notes, piece rcl3; Ambiguities 239-241).
 # --- row A: busl's row end (7550,14350) east to pad 1, under two wide metals (x 7580-7620, x 7668-7708) and bc1's
@@ -5425,12 +5425,10 @@ C 11591,14567 s=20x20
 # --- the track x 11592 north (over field all the way: no bar across it in either metal shot) and east onto mra's
 #     metal (M 11640,13005 x11780 w=20, contact (11765,13005), poly east to the foot of L3)
 M 11592,14567 y13007 x11646 w=14
-N P 7700,14350 tl5_w2722
-N M 9000,14353 tl5_w2722
-N P 11000,14566 tl5_w2722
-N M 11592,13800 tl5_w2722
-@alias tl5_w2722 rc_l3
-@alias tl5_w2722 bc2_w14912
+N P 7700,14350 rc_l3
+N M 9000,14353 rc_l3
+N P 11000,14566 rc_l3
+N M 11592,13800 rc_l3
 # ======================================================================
 # Run 76 (2026-11-30), piece `hswl3`: the 4-bit counter's line L3 (mra's hsw_l3, rows r0-r3) from mra's drawn
 # line north to its end, and the unit it ends on at the head of the mid-right array: two inverters in series,

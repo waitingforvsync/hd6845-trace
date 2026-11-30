@@ -279,8 +279,8 @@ Run 13 (richtw1's session, Claude Fable 5.2; 2026-11-20 20:53 to 21:05 +0100). O
 only, no uncertain item: the row y 14350 of the Not done list with its line, **the fourteenth and last
 line of piece `lc9`'s staircase bundle inside `tla`'s `rcs_e4`**.
 
-- **`tl5_w2722` runs from the top-left logic down the whole field to the bottom-centre bus** (piece
-  `gd`). `tl5` had drawn the output of its strong inverter (`tl5_w2722` = NOT `tl4_w3113`, the input of
+- **`rc_l3` runs from the top-left logic down the whole field to the bottom-centre bus** (piece
+  `gd`). `tl5` had drawn the output of its strong inverter (`rc_l3` = NOT `tl4_w3113`, the input of
   `rcs_u3288`) on a poly column x 5365 to its port (5355-5375,6350), "out". The column runs on south
   under nine horizontal metals (no pad) to a bend (5367,6806), goes south-east as a 45-degree diagonal
   (x - y = -1439, the south-west one of the three diagonals of `lc1`'s bundle; the middle one is
@@ -1435,7 +1435,7 @@ straight segments and the rows (`tools/tl5_tracks.py v/h`, kept in `cache/scratc
   (the three staircases), `h14_o6.png` (foot), `h14_o7a.png`, `h14_o7b.png` (the pad (7057,14480), the
   jog and the south end), `h14_o8.png` (north end pads).
 
-### Piece `gd` (run 13): line 14 of the staircase bundle, `tl5_w2722`, to the row y 14350
+### Piece `gd` (run 13): line 14 of the staircase bundle, `rc_l3`, to the row y 14350
 
 Survey: `cache/scratch/busl/survey.md`, "Run 13"; the method is run 12's. Centres by
 `tools/busl_both.py h` at 4 to 6 heights of each run (x 6408/6409, 6471-6474, 6645/6646, 6732/6733, 6947-6949; none
@@ -1446,7 +1446,7 @@ fifteen straight segments (`tools/tl5_tracks.py v/h`, kept in `cache/scratch/bus
 
 | | north end | poly | pad | northern metal | pad | poly column | pad | diagonal (x + y) | tracks and arms | foot |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `gd` `tl5_w2722` | `tl5`'s poly end (5365,6350) | column x 5367, y 6350-6806; diagonal (5367,6806)-(5602,7041) (x - y = -1439); row y 7041 east | (6188,7042) | y 7043 east to the corner (6948,7043); x 6948 south; y 8406 west | (6903,8408) | x 6904, y 8408-8669 | (6904,8669) | (6904,8756)-(6732,8928) (15660) | x 6732; arm y 10015; x 6646; arm y 12054; x 6473; arm y 12943; x 6408 | pad (6408,14350); row y 14350 east |
+| `gd` `rc_l3` | `tl5`'s poly end (5365,6350) | column x 5367, y 6350-6806; diagonal (5367,6806)-(5602,7041) (x - y = -1439); row y 7041 east | (6188,7042) | y 7043 east to the corner (6948,7043); x 6948 south; y 8406 west | (6903,8408) | x 6904, y 8408-8669 | (6904,8669) | (6904,8756)-(6732,8928) (15660) | x 6732; arm y 10015; x 6646; arm y 12054; x 6473; arm y 12943; x 6408 | pad (6408,14350); row y 14350 east |
 
 - **The four pads are contacts**: each has a dark ring and a bright centre in both metal shots on a poly
   pad. (6188,7042): a pitted box in the chip-2 stripped shot, a cream pad with a greenish centre in the clean
@@ -1720,7 +1720,7 @@ the end, the row and every crossing were then read on views and by the text tool
   tracks x 6472, 6514, 6558, 6602 and x 6733, 6775 and the pad) and pale between the two staircase arms
   that run along it:
   `r8_b6_q`'s (piece `gc`) arm y 9963-9977 from x 6602 to x 6689 lies 3 px north of the row's edge, and
-  `tl5_w2722`'s (piece `gd`) arm y 10007-10022 from x 6646 to x 6733 lies 7 px south of it; neither is on
+  `rc_l3`'s (piece `gd`) arm y 10007-10022 from x 6646 to x 6733 lies 7 px south of it; neither is on
   the row and both are within the 10 px that a metal protects, which is why the row is pale there (it is
   open and orange between the arms in the chip-2 metal shot, blue 42-62 at x 6624-6708, `tools/px.py row
   9990 6612 6730 12 metal`: poly, trap 39). `tools/busl_roww.py 9990
@@ -1730,7 +1730,7 @@ the end, the row and every crossing were then read on views and by the text tool
 - **Six tracks cross the row and none has a pad** (`l3_cross.png`: each crossing at 4x in both metal
   shots, the chip-2 stripped shot and the clean shot, with the end pad as the control): x 6472 (`tla`'s
   `rcs_e4`), 6514 (`lc1_w7780`), 6558 (`r8_b7_q`), 6602 (`r8_b6_q`, 10 px south of its corner),
-  6733 (`tl5_w2722`, 15 px north of its corner) and 6775 (`eof`'s `bd1_n2`). `tools/tl5_tracks.py v X
+  6733 (`rc_l3`, 15 px north of its corner) and 6775 (`eof`'s `bd1_n2`). `tools/tl5_tracks.py v X
   9940 10040` on each: the row's two edge bars (8-10 px) and metal between them in both chips;
   `tools/busl_padscan.py v X 9945 10035`: no ring beside any (the pad itself: 40 px on the east flank).
   The clean shot's colour under the tracks differs by crossing, as trap 15 says: vivid red under x 6514
@@ -1804,7 +1804,7 @@ views and with the text tools named below. No transistor, no contact, no pad bet
 - **Sixteen metals cross the columns and none has a pad** (`tools/busl_mdrawn.py v 6302 6330 7330` and
   `v 6345 6300 7150`): y 6329 (`tl6`'s `ral_stb`), 6373 (undrawn here; `tc2_sr_c`'s by its port), 6415
   (`amrw`), 6459 (undrawn), 6502, 6546, 6589, 6632, 6675 (`slbus`), 6805, 6848 (undrawn), 6913
-  (`rcs_mv`), 6957 (undrawn), 7000 (`eof`), 7043 (`tl5_w2722`, piece `gd`), 7086 (`tla`). For each,
+  (`rcs_mv`), 6957 (undrawn), 7000 (`eof`), 7043 (`rc_l3`, piece `gd`), 7086 (`tla`). For each,
   `tools/busl_padscan.py h Y 6255 6440`: no ring; `tools/tl5_tracks.py h Y 6255 6440`: no stretch
   without metal in both chips but the columns' edge bars (8-11 px, two per column), and no hole in the
   clean shot. On the three views every metal keeps its width over every column. Chip 2's metal is dim
@@ -1838,7 +1838,7 @@ views and with the text tools named below. No transistor, no contact, no pad bet
   window), centre 7170.5; y 7214, x 6356-7070: every sample but 6614, 6788, 7004 (under track edges),
   none wide, centre 7214; y 7258, x 6312-6810 and y 7300, x 6268-6855: every sample, none wide, centres
   7257.5 and 7300.5. Tracks that cross them east of the arms (`tools/busl_mdrawn.py h` at y 7150, 7193,
-  7236, 7279, 7322): x 6645, 6688 (`eof`), 6775 (`tla`), 6948 (`tl5_w2722`), 6991 (`eof`) and an undrawn
+  7236, 7279, 7322): x 6645, 6688 (`eof`), 6775 (`tla`), 6948 (`rc_l3`), 6991 (`eof`) and an undrawn
   track x 7035 over the rows y 7171 and y 7214; x 6558, 6602 (`eof`) also over y 7300, 6602 over y 7258;
   x 6861 (`r8_b7_q`'s own metal south from its pad) over y 7300. `tools/busl_padscan.py v X 7135 7335`
   (x 6558 and 6602: 7275-7335): no ring on any. On the views each is a plain crossing; the rows are
@@ -2337,7 +2337,7 @@ nest); what R8 would send to the bottom-centre logic is the skew of DISPTMG and 
 4-7), whose pads are at the bottom of the chip. None of this is traced: the four lines' north ends
 (y 2500-2625, x 6400-6750) are the place to read it.
 
-Piece `gd`. Traced (no uncertain item on the wire): `tl5_w2722` = NOT `tl4_w3113` (`tl5`: its strong
+Piece `gd`. Traced (no uncertain item on the wire): `rc_l3` = NOT `tl4_w3113` (`tl5`: its strong
 inverter; the input of `rcs_u3288`'s NOR in the step logic) runs from `tl5`'s south edge down the
 field to the row y 14350 toward `bc1`'s bus: **the signal has a second destination in the bottom-centre
 logic**, not read. With it the fourteen lines of the staircase bundle are all drawn. No transistor.
@@ -2453,8 +2453,8 @@ here. No transistor.
 | `lc1_w7780` | P | (7170, 15207-15229) | out | the row y 15218 from the end pad (7100,15175), on east under `ck_out`'s track toward `bc1`'s rail x 7292-7342 (seen to x 7260; not drawn) |
 | `r8_b7_q` (the wire `busl` called x6559), the wire `tl6` called p6101 (= the wire `busl` called x6603) | P | (6313-6335, 6350), (6269-6291, 6350) | not known | onto `tl6`'s polys from its pads (6318,6110), (6275,6152) (its ports `r8_b7_q`, (6322,6350), and `r8_b6_q`, (6282,6350)); pieces `cc`, `cd`, run 15 |
 | `r8_b7_q`, `r8_b6_q` | P | (7550, 14426-14448), (7550, 14382-14404) | not known | the rows y 14437, y 14393 on east toward `bc1`'s bus pads (seen as poly to x 7600; not drawn) |
-| `tl5_w2722` | P | (5356-5378, 6350) | in (driven in `tl5`) | onto `tl5`'s poly column from T3's south pad (its port `tl5_w2722` there) |
-| `tl5_w2722` | P | (7550, 14339-14361) | out | the row y 14350 on east toward `bc1`'s bus pads (seen as poly to x 7630; not drawn) |
+| `rc_l3` | P | (5356-5378, 6350) | in (driven in `tl5`) | onto `tl5`'s poly column from T3's south pad (its port `rc_l3` there) |
+| `rc_l3` | P | (7550, 14339-14361) | out | the row y 14350 on east toward `bc1`'s bus pads (seen as poly to x 7630; not drawn) |
 | `cdp3_g_c2` .. `cdp3_g_c7` (`bl0`'s names: `cdp3_g_c2`, `cdp3_g_c3`, `cdp3_g_c4`, `cdp3_g_c5`, `cdp3_g_c6`, `cdp3_g_c7`) | M | y 15000, x 5497, 5540, 5584, 5627, 5671, 5714 (14 px wide) | not known (believed in: driven by the left array's rows) | onto `bl0`'s six tracks (piece `t6`, `M 5496,15000 ..` and the five beside it), each on south to the pad of one poly row of the left array (y 18081, 17603, 17126, 16649, 15999, 15522) |
 | `cdp3_g_c2` .. `cdp3_g_c7` | P | x 7000, y 14091, 14134, 14178, 14220, 14264, 14308 (22 px wide) | as above | each row runs on east as `bc1`'s poly line 1 .. 6 (drawn there from x 7000; this piece overlaps it to x 7010) to the contact where piece `d6`'s track lands |
 | `vcc` | M | (4926-4980, 10590), (5340-5392, 10590); (4953-5018, 15000) | supply | piece `va`: onto the feet of `lc3`'s middle rail and wide VCC metal (its ports at y 10600); the wide metal on south into `bl0`'s ground |
@@ -2693,12 +2693,12 @@ here. No transistor.
    and the wide metals x 7490-7535, x 7575-7625 over its east end. None has a pad, a ring or a hole
    (Inventory). Three marks are recorded there and assumed no contact: the track x 6408 over `cdp4_bus_s1`'s
    row y 13375, dim in chip 2 only (chip 1 bright, no hole in the clean shot, the row not widened; the
-   candidate reading, a contact of `tl5_w2722` onto `cdp4_bus_s1`, would need a pad that neither chip
+   candidate reading, a contact of `rc_l3` onto `cdp4_bus_s1`, would need a pad that neither chip
    shows); the greenish patch (6497-6520, 12044-12054) under the upper arm on `cdp4_bus_s3`'s row, seen in
    both chips' stripped shots, with both metal shots bright and ringless over it (a contact there would
-   join `tl5_w2722` to `cdp4_bus_s3`); the metal y 8625 over the column x 6904, dim in chip 1 only, with
+   join `rc_l3` to `cdp4_bus_s3`); the metal y 8625 over the column x 6904, dim in chip 1 only, with
    a greenish patch in the chip-2 stripped shot and chip 2's metal plain (a contact there would join
-   `tl5_w2722` to the undrawn staircase metal). Not looked at one by one: the rows that the run x 6948 crosses between y 7050 and y 8400
+   `rc_l3` to the undrawn staircase metal). Not looked at one by one: the rows that the run x 6948 crosses between y 7050 and y 8400
    other than the two flagged ones. Would settle any of them from another direction: the far ends of
    the rows.
 
@@ -3746,7 +3746,7 @@ detail; where one names something of this list as undrawn, this list is the curr
   `fe` (run 11); the fourth net of the foot jogs (the row y 14480's west part, the pad (7057,14480) and its metal
   south) and the rows y 14437, y 14393 with their lines: done in run 12 (pieces `ga`, `gb`, `gc`: the first is
   `lc1_w7780`); the row y 14350 and its line, the fourteenth of the staircase bundle: done in run 13 (piece `gd`: it is
-  `tl5_w2722`, drawn from `tl5`'s port (5365,6350)); (the track x 6452 beside piece `lc9`'s pads is `rsel12_buf`, run 8); the metal that turns south at
+  `rc_l3`, drawn from `tl5`'s port (5365,6350)); (the track x 6452 beside piece `lc9`'s pads is `rsel12_buf`, run 8); the metal that turns south at
   about (7187,14165) below line 1's end pad.
 - Piece `sr`'s south end: `ck_out`'s track from (7187,15000) on: x 7186 south over `tla`'s poly
   (y 15334-15444) to (7186,15482), west to x 7103, south; the follower ends at (7100,16279), contact
@@ -3835,7 +3835,7 @@ detail; where one names something of this list as undrawn, this list is the curr
   the wires are `r8_b7_q` and `r8_b6_q`; `eof`'s metals of `rst_a` and `tl3_w3982` lie on them without contact); the
   rows y 14437 and y 14393 east of x 7550 (`bc1` (continue), with the eleven rows of pieces `lc9`, `fb` .. `fe`).
 - Piece `gd`'s end: the row y 14350 east of x 7550 (`bc1` (continue), with the thirteen rows of pieces `lc9`,
-  `fb` .. `gc`), where `tl5_w2722`'s load in the bottom-centre logic must be. Seen beside the piece and drawn by
+  `fb` .. `gc`), where `rc_l3`'s load in the bottom-centre logic must be. Seen beside the piece and drawn by
   no package: the third pad (6190,6955) north of `bd1_n2`'s (6146,6997), the one run 11 saw at the west end of
   the metal y 6955 (`i1_nwpad.png`); the third staircase metal over the poly columns at y about 8625
   (`i6_col.png`); the pad (7403,14305) on the row y 14306 (`i11_east.png`; a contact is drawn on it by another
@@ -3943,7 +3943,7 @@ detail; where one names something of this list as undrawn, this list is the curr
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
-- Piece `gd` (`tl5_w2722`, line 14 of the staircase bundle; the port at (7550,14339-14361), "seen as poly to x 7630; not
+- Piece `gd` (`rc_l3`, line 14 of the staircase bundle; the port at (7550,14339-14361), "seen as poly to x 7630; not
   drawn"): the row runs on east as line 1 of the bottom-centre 13-line bus, drawn by `eof` (run 75, piece `rcl3`), to
   the row counter's line L3 and the data of `bc2`'s latch unit a. The port line says so now.
 - "Line 5" where it is called `lc2_w8450` (the clear), and `ports.d/busl.txt`'s two lines for it at (6256,10400) and

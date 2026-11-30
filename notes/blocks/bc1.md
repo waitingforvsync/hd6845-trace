@@ -446,7 +446,7 @@ Round 1: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
-- "A bus of 13 horizontal metal lines, y 14354 to 14873": line 1 (y 14350) is `tl5_w2722`, drawn by `eof` end to end
+- "A bus of 13 horizontal metal lines, y 14354 to 14873": line 1 (y 14350) is `rc_l3`, drawn by `eof` end to end
   (run 75, piece `rcl3`): from `busl`'s row at (7550,14350) east by the pads (7837,14351), (8293,14351), (8641,14350),
   (9422,14351), (9724,14351) to the row counter's line L3 and the data of `bc2`'s latch unit a. Line 5 (y 14740) is
   `lc2_w8907`, the ripple counter's clear (labelled `lc2_w8450` until `eof` run 79). Wide metals in no trace file where

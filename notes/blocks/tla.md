@@ -132,7 +132,7 @@ rcs_bc3460 = NOR(e3, e4)                 a second copy of in3's function        
 rcs_cond_n = NOR(in2, in3)               "m2": the step condition inverted              (3046,4765)
 rcs_cond   = NOT rcs_cond_n              inverter on the column above; on bus piece A3   (3046,4636)
 rcs_cond_inv <- rcs_cond while clk_tl  pass transistor latch (AMB-009)                (3046,4546)
-rcs_u3288  = NOR(tl5_w2722, rcs_bd3330)                                                (3046,3288)
+rcs_u3288  = NOR(rc_l3, rcs_bd3330)                                                (3046,3288)
 rcs_n4200  = NOT(rcs_cond AND clk_tl OR rcs_x1)   AND-OR-INVERT under the rail (3008,4200)
 in1        = NOR(rcs_mu, rcs_mv)         middle cluster                                (4081,4072)
 rcs_mu     = NOT ra_eq_r9              middle cluster, inverter                      (4050,3374)
@@ -168,8 +168,8 @@ rcs_bc3460 = NOR(e3, e4)          unit at y 3892: a second copy of in3's functio
                                   goes up bus line C's upper piece to the unit at y 3425
 rcs_u3425  = NOT rcs_bc3460       = e3 OR e4. An inverter: one pull-down, nothing above the node.
                                   Its load and its destination are in the dense part west of the rail
-rcs_u3288  = NOR(tl5_w2722, rcs_bd3330)   unit at y 3288. Output up bus line C's top piece and west
-                                  along y 2728 to about x 2822 (not looked at). tl5_w2722 comes from
+rcs_u3288  = NOR(rc_l3, rcs_bd3330)   unit at y 3288. Output up bus line C's top piece and west
+                                  along y 2728 to about x 2822 (not looked at). rc_l3 comes from
                                   the east; rcs_bd3330 is a piece of bus line D (y 3330-4380)
 ```
 
@@ -1245,7 +1245,7 @@ Each is in the named block's notes in full; the trace fixes are on main.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
-- The input of `rcs_u3288` that this file called g3245 ("comes from ..."): it is `tl5_w2722` = NOT `tl4_w3113` (`tl3` run 12: its row y 2683 is drawn through strip 3 onto `tl4`'s bus line 5; renamed at the refresh of 2026-11-20).
+- The input of `rcs_u3288` that this file called g3245 ("comes from ..."): it is `rc_l3` = NOT `tl4_w3113` (`tl3` run 12: its row y 2683 is drawn through strip 3 onto `tl4`'s bus line 5; renamed at the refresh of 2026-11-20).
 - The third input of `rcs_bc3460` (`tl2`'s w3722): it is `tl5_w4937` = NOT `tl4_w4068` (`tl3` run 12: the row y 2639 onto `tl4`'s bus line 4; renamed).
 - The data of `tl1`'s first latch (`tl1`'s w2857) is `rcs_mn3852` (the row y 2857 is one poly from `rcs_mn3852`'s unit to the latch; renamed).
 
@@ -1436,7 +1436,7 @@ first cluster" (R40): every unit drawn on the column just east of R3 (x 3030-306
 | Unit | y | Pull-downs (gate, y) |
 |---|---|---|
 | `rcs_c1` | 3039-3183 | `rcs_b1` 3074, `rcs_a2` 3157 |
-| `rcs_u3288` | 3218-3372 | `tl5_w2722` 3246, `rcs_bd3330` 3330 |
+| `rcs_u3288` | 3218-3372 | `rc_l3` 3246, `rcs_bd3330` 3330 |
 | `rcs_u3425` | 3402-3482 | `rcs_bc3460` 3461 (its second transistor, `rcs_iso2958`'s, is under the rail: not this piece) |
 | `rcs_b1` | 3478-3662 | `rcs_x1` 3547, `rcs_a2` 3638 (its third, under thin metal E: not this piece) |
 | `rcs_bc3460` | 3818-3972 | `rcs_e3` 3852, `rcs_e4` 3940 (`tl2` draws the two above, y 3722 and 3808) |
@@ -2868,7 +2868,7 @@ by the named piece of another file, which overlaps it):
 
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
-| `tl5_w2722` | P | (3400, 3237-3255) | in | through row across the bus, from `tl2`'s piece; gate of `rcs_u3288`'s NOR |
+| `rc_l3` | P | (3400, 3237-3255) | in | through row across the bus, from `tl2`'s piece; gate of `rcs_u3288`'s NOR |
 | `rcs_x1` | P | (3400, 3538-3556) | in | through row, from `tl2`'s piece; gate of `rcs_b1` |
 | `rcs_x1` | P | (3400, 4230-4250) | in | through row, from `tl2`'s piece; gate g3 of `rcs_n4200`'s unit |
 | `rcs_a2` | P | (3400, 3752-3770) | in | row from `tl2`'s piece onto bus line A's piece A2 |
@@ -3167,9 +3167,9 @@ contact (clean shot 135/146/78; metal 194/186 and 159/144).
 ### What piece `ws` says, and what it rests on
 
 **`sl_l3` = NOT `rcs_u3288`** (`@alias sl_l3 rcs_u3288_n`; the name of the counter's line is the canonical one, so
-`ur`'s equations keep their names). With the gates as extracted: `rcs_u3288` = NOR(`rcs_bd3330`, `tl5_w2722`), where
+`ur`'s equations keep their names). With the gates as extracted: `rcs_u3288` = NOR(`rcs_bd3330`, `rc_l3`), where
 `rcs_bd3330` = NOT((`clk_tl` AND `rcs_cond_inv`) OR `rcs_n4200`) is one side of the latch of the step condition
-(`tl2`) and `tl5_w2722` = NOT `tl4_w3113`. So the scan line counter's L3 line, which loads every bit's master with 0
+(`tl2`) and `rc_l3` = NOT `tl4_w3113`. So the scan line counter's L3 line, which loads every bit's master with 0
 while it is high (`ur`, marked), is `rcs_bd3330` OR NOT `tl4_w3113`. Traced: the wire. Believed: that this is what
 restarts the scan line count when the row counter steps.
 

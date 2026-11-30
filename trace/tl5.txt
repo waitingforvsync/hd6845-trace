@@ -406,7 +406,7 @@ P 4967,2714:5350,2733
 P 5346,2705:5384,2740
 C 5364,2722
 M 5364,2710 y6120
-N M 5364,4000 tl5_w2722
+N M 5364,4000 rc_l3
 # y 2767: to the pad (5452,2767), whose metal is an arm east onto T7 (latch b's enable)
 P 4967,2758:5438,2777
 P 5432,2750:5474,2785
@@ -455,7 +455,7 @@ C 5407,5237
 # ====================================================================
 # The inverter at the top of the column, y 3040-3150 (hand-traced: not a copy; findcell gives
 # tl1's inverter mirrored at 2371,-1171 with 0.54). A wide "rail gate" with a strong load:
-#   tl5_w2722 = NOT tl4_w3113
+#   rc_l3 = NOT tl4_w3113
 # u1_a.png, u1_c2.png, u1_m.png (4.8x: clean, chip-2 stripped, chip-2 metal); pads pu1.png (4x);
 # profiles with tools/px.py in the notes.
 # The gate row y 3103-3122 comes from the pad (5580,3113) (south end of T8's north piece), runs

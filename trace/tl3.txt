@@ -1226,11 +1226,11 @@ P 4100,6316:4250,6336
 # =====================================================================================
 P 3525,2639 x4262 w=18               # tl5_w4937's row on to tl4's pad (4279,2640): bus line 4
 N P 3850,2639 tl5_w4937
-P 3525,2683 x4233 w=18               # tl5_w2722's row to a pad; metal east is tl4's bus line 5
+P 3525,2683 x4233 w=18               # rc_l3's row to a pad; metal east is tl4's bus line 5
 P 4216,2666:4250,2700
 C 4233,2683
 M 4233,2685 x4258 w=12
-N P 3850,2683 tl5_w2722
+N P 3850,2683 rc_l3
 P 3525,2813 x4260 w=18               # ck_out's row on to tl4's pad (4366,2812)
 N P 3850,2813 ck_out
 P 3525,2857 x4233 w=18               # rcs_mn3852's row to the top pad of tla's bus piece x 4233

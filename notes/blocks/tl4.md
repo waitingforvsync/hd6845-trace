@@ -212,11 +212,11 @@ north ends" below):
   (4410,2767), a poly link, a pad (4583,2811), a metal along y 2812, a pad (4866,2812) and
   `tl5`'s row y 2810: it is `tl3_e4243`, the enable of `tl5`'s latch c.
 - `tl4_w3113` (the top NOR's output) goes to `tl5` the same way (two pads, a metal along
-  y 2857, `tl5`'s row y 2855): `tl5_w2722` = NOT `tl4_w3113`.
+  y 2857, `tl5`'s row y 2855): `rc_l3` = NOT `tl4_w3113`.
 - `tl4_w4068` (the upper latch's enable): `tl5`'s pad (4910,2767) has a second metal west
   along y 2771 to a pad (4539,2768), whose poly runs north out of the strip at y 2500.
 - Passing: bus line 1 (`sl_eq_r5_n`, new), line 4 (`tl5_w4937` = NOT `tl4_w4068`, west to a pad
-  (4279,2640) and a row on west), line 5 (`tl5_w2722`, west out of the strip as metal).
+  (4279,2640) and a row on west), line 5 (`rc_l3`, west out of the strip as metal).
 
 Before that, 2026-11-18 12:20 -0600: **nine units and the wiring south and west of them.** Traced
 in the seventh run: **the bus field's wires west of the gate column and the routing channel south
@@ -808,7 +808,7 @@ diagonal, the diagonals 25 px further west from line to line; placed by `tl5_tra
 | 1, `sl_eq_r5_n` | across x 4250 at y 2512 | (4669,2512)-(4712,2555) | pad (4908,2551), row y 2542-2560 east across x 4967. The pad's metal ends 25 px short of the wide vertical supply metal x 4950-4995 (`tl5_tracks.py h 2551 4700 4965`: no metal at x 4911-4949 in either chip) |
 | 2, 3 | `r9m`'s (`ra_eq_r9`'s line and `tc2_o5175`) | | pads (4867,2596), (4912,2641) |
 | 4, `tl5_w4937` | pad (4279,2640), whose poly row comes from the west across x 4250 (y 2632-2650) | (4604,2641)-(4647,2684) | pad (4866,2681), row y 2675-2694 = `tl5`'s |
-| 5, `tl5_w2722` | across x 4250 at y 2685 (the metal starts on a pad (4236,2683) in `tl3`'s strip, whose row goes on west: `og5_w.png`) | (4580,2685)-(4622,2727) | pad (4822,2723), row y 2714-2733 = `tl5`'s |
+| 5, `rc_l3` | across x 4250 at y 2685 (the metal starts on a pad (4236,2683) in `tl3`'s strip, whose row goes on west: `og5_w.png`) | (4580,2685)-(4622,2727) | pad (4822,2723), row y 2714-2733 = `tl5`'s |
 | 6, `rcs_e3` | `tla`'s pad (4270,2725) | none: it turns south at x 4496 | the track x 4496 |
 
 **What it joins** (`.venv/bin/python tools/sameconn.py b4454bb`: only these joins; no
@@ -821,7 +821,7 @@ another name for one net:
 | `ck_out` = the wire `tl3` called e3028 | `tl3_w3373` = NOT `ck_out` (was NOT the wire `tl3` called e3028) |
 | the wire `tl4` called w4718 = `tl5_w3245` | `tl4_w4686` = NOT(`ck_out` AND `tl5_w3245` OR `tl4_w4850`); `tl5_w3245` = NOR(`tl5_w3550`, `tl5_w4160`) is unchanged |
 | `tl3_e4243` = the wire `tl5` called w4458 | `tcw_c` = NOT(`c4l_gab` OR `tl3_e4243` AND `tl5_w4318` OR `tl5_w4503`); `tl5_w4503` = NOT(`tcw_c` OR `tcw_m6320` AND `tl3_e4243`) (both had the wire `tl5` called w4458) |
-| `tl4_w3113` = the wire `tl5` called w2855 | `tl5_w2722` = NOT `tl4_w3113` (was NOT the wire `tl5` called w2855) |
+| `tl4_w3113` = the wire `tl5` called w2855 | `rc_l3` = NOT `tl4_w3113` (was NOT the wire `tl5` called w2855) |
 
 So `tl5`'s latch c is open while `tl3_e4243` = NOR(`rcs_mv`, `rst_ck`) is high, the same signal
 that is the data of the second latch here and an input of the top NOR.
@@ -1740,13 +1740,13 @@ The wires drawn to the strip's edges (the same list is `ports.d/tl4.txt`; `tools
 | `tc1_o3527` | poly | (4250, 5708-5727) | ? | the row of the pad (4497,5720), on west, not followed |
 | `sl_eq_r5_n` | metal | (4250, 2506-2518) | ? | bus line 1, on west |
 | `tl5_w4937` | poly | (4250, 2632-2650) | out | the row of the pad (4279,2640), the west end of bus line 4, on west |
-| `tl5_w2722` | metal | (4250, 2679-2691) | out | bus line 5; it starts on a pad (4236,2683) in `tl3`'s strip |
+| `rc_l3` | metal | (4250, 2679-2691) | out | bus line 5; it starts on a pad (4236,2683) in `tl3`'s strip |
 | `ck_out` | poly | (4250, 2801-2820) | ? | the row of the pad (4366,2812), the north end of the track x 4366, on west |
 | `ck_out` | poly | (4250, 3018-3038) | out | the row of the pad (4366,3030): `ck_out`, the gate of `tl3`'s inverter E1 |
 | `tl4_w4068` | poly | (4534-4550, 2500) | ? | the column north of pad E (4539,2768), on north under the wide band |
 | `sl_eq_r5_n` | poly | (4967, 2542-2560) | ? | the row of the pad (4908,2551), the east end of bus line 1 |
 | `tl5_w4937` | poly | (4967, 2675-2694) | in | the row of the pad (4866,2681), the east end of bus line 4: `tl5`'s inverter 2 output |
-| `tl5_w2722` | poly | (4967, 2714-2733) | in | the row of the pad (4822,2723), the east end of bus line 5 |
+| `rc_l3` | poly | (4967, 2714-2733) | in | the row of the pad (4822,2723), the east end of bus line 5 |
 | `tl3_e4243` | poly | (4967, 2801-2820) | out | the row of the pad (4866,2812): `tl3_e4243`, the enable of `tl5`'s latch c |
 | `tl4_w3113` | poly | (4967, 2846-2865) | out | the row of the pad (4823,2855): `tl4_w3113` |
 | `tl5_w3245` | poly | (4967, 2890-2909) | in | the row of the pad (4648,2898): `tl5_w3245`, from `tl5`'s NOR |
@@ -2844,7 +2844,7 @@ Round 20: no findings.
   ... lies in `tl5`'s strip at about (5050,3072) and was not looked at". It is `tl5`'s top inverter's tie, read at
   its own place and drawn firm by `tl5` run 5 (Matt Godbolt; `B 5033,3054:5054,3077`, `notes/blocks/tl5.md`, "Run
   5", piece `ti`), with `tla`'s tie of `rcs_u3288_n`'s load, its mirror image at the same y, as the control. So
-  `tl5_w2722` = NOT `tl4_w3113` is firm.
+  `rc_l3` = NOT `tl4_w3113` is firm.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
@@ -2855,4 +2855,4 @@ Round 20: no findings.
   latch C of the left-centre strip, `tl4_w4068` = NOT `lc2_w8822` (`eof` run 77; marked, AMB-072). Read from the
   equations, not simulated: the inverse of `lc_step` half a clock late, so the latch is open except during the late
   step pulse.
-- `tl5_w2722` = NOT `tl4_w3113` (firm) is the row counter's line L3 and the data of `bc2`'s latch unit a (`eof` run 75).
+- `rc_l3` = NOT `tl4_w3113` (firm) is the row counter's line L3 and the data of `bc2`'s latch unit a (`eof` run 75).

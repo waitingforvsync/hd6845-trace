@@ -2439,7 +2439,7 @@ tools/rename.py eof_w15350 ck_out eof_w15390 bc2_w15607 tl2_w3722 tl5_w4937 rcs_
 equation changed status against the baseline taken before the renames). The tracers had written their own
 rows (the ripple clock's latch and what follows it, the two comparators, `cdp4_rst`, `tl3`'s four joins).
 Changed here: the short answers (a sixth counter with a marked clock; the R14 and R15 matches meet in a
-NAND), three "open" lists that named signals since found (`rcs_mn3852`, `tl5_w4937`, `tl5_w2722`, the
+NAND), three "open" lists that named signals since found (`rcs_mn3852`, `tl5_w4937`, `rc_l3`, the
 clock latch's three inputs), row H is R13, row A is R14's latch row, the Comparators section (R14 and R15
 found; R11, R12, R13 not), "Not established at all" on the cursor. AMB-001 to AMB-043; R1-R49.
 
@@ -2582,7 +2582,7 @@ What they establish (from the tracers' notes; marks as there):
   the left array as six diffusion wires about 478 px apart.
 - **The left bus field's staircase bundle is complete, fourteen lines** (`busl` runs 10-13; wiring):
   `rcs_mv` leaves the top-left logic and runs down the whole field; `tc2_r5718`, `lc1_w7780` (latch
-  D's data) and `tl5_w2722` (the input of `rcs_u3288`'s NOR) each run 9,000-11,000 px to the foot rows
+  D's data) and `rc_l3` (the input of `rcs_u3288`'s NOR) each run 9,000-11,000 px to the foot rows
   of the bottom-centre bus with no tap; five more lines whose ends are not identified
   (`r8_b4_q`, `r8_b5_q`, `busl_x7122`, `r8_b7_q`, `r8_b6_q`).
 
@@ -2653,7 +2653,7 @@ DISPTMG section, the light pen flag and the clock's second inverter. Changed her
 (DISPTMG is the OR of three signals, none yet traced to a comparator); the row on `ck_out` (the gate
 line of the latches is the clock) and six rows and lists that still said its driver was open; latch D
 is open while CLK is low and its data `lc1_w7780` runs down the left bus field; `rcs_mv`,
-`tl5_w2722` and `tc2_r5589` leave for the bottom-centre logic (firm wires, loads open); the fourth
+`rc_l3` and `tc2_r5589` leave for the bottom-centre logic (firm wires, loads open); the fourth
 reset copy's route across the left array (believed the MA cells' force line); R14's data lines (firm
 for bit 5, marked for bits 4-0); "Not established at all" on the light pen. AMB-001 to AMB-047; R1-R50.
 
@@ -4012,7 +4012,7 @@ What they establish (from the tracers' notes; marks as there):
   load's width (64/35; the first round's "field below y 3090" had been read on the strip's flank) and the NOR's (drawn
   by analogy since the first round, found as drawn). Firm now: `ras_o0_alt2` = NOT `tl5_w4503`, `tl5_w4937` = NOT
   `tl4_w4068`, `sl0` = NOT `sl0_m_n`, the six latch equations (`tl5_w3550`, `tl5_w3680`, `tl5_w4027`, `tl5_w4160`,
-  `tl5_w4503`, `tcw_c`) and `tl5_w2722` = NOT `tl4_w3113`. Believed to an extent: the lower latch ties (chip 2 cannot
+  `tl5_w4503`, `tcw_c`) and `rc_l3` = NOT `tl4_w3113`. Believed to an extent: the lower latch ties (chip 2 cannot
   show the box's west side under W) and the NOR's tail entry (chip 1's clean shot and `tl3`'s copies). `trace/tl5.txt`
   has no uncertain item of its own; W over the tie boxes (R41: fourteen stretches listed, not yet drawn `?M`; drawing
   them will mark `rcs_bc3460`) is the claim's next piece.
@@ -4563,10 +4563,10 @@ and the two inverters by the CUDISP pad: as drawn (the box itself cannot be deci
 
 What they establish (marks as in the tracer's notes; nothing here is simulated):
 
-- **Run 75** (piece `rcl3`; wiring only; review round 90): **the row counter's line L3 is `tl5_w2722` = NOT
+- **Run 75** (piece `rcl3`; wiring only; review round 90): **the row counter's line L3 is `rc_l3` = NOT
   `tl4_w3113`** (firm for the wire and the two equations): `mra`'s metal along y 13005 runs on by the track x 11592,
   a poly row y 14567 under the bus field and line 1 (y 14350) of the bottom-centre 13-line bus onto `busl`'s row
-  (7550,14350); a branch of the same line is the data of `bc2`'s latch unit a. So `rc#_nx_g` = NOR(`tl5_w2722`,
+  (7550,14350); a branch of the same line is the data of `bc2`'s latch unit a. So `rc#_nx_g` = NOR(`rc_l3`,
   `rc#_nx_n`) (marked by the counter cell's own uncertain items).
 - **Run 76** (piece `hswl3`; 4 transistors; review round 91): **the 4-bit counter's line L3 is `hsw_l3` = NOT
   `wl_h0_n`, `wl_h0_n` = NOT `wl_h0`** (firm), a two-inverter unit at the head of the array that no package had
@@ -4635,7 +4635,7 @@ Applied:
 - **Other blocks' notes**: Corrections sections in `mra`, `bc1`, `bc2`, `busl`, `wl`, `lc1`, `lc2`, `lc3`, `tl4`, `tl6`,
   `regs`, `bl0`, `ral`, `tc2`, `trunks`; the glossary's `wl_h#` row (`wl_h0` is the input of the 4-bit counter's L3
   driver). **Port lines** of other packages, as the handoffs give them: `ports.d/busl.txt` (the two lines of line 5
-  renamed to `lc2_w8907`, the net their labels are on since run 79; `tl5_w2722`'s row met; `busl_x6820` `in`; latch
+  renamed to `lc2_w8907`, the net their labels are on since run 79; `rc_l3`'s row met; `busl_x6820` `in`; latch
   B's data line reversed), `bl0.txt` and `regs.txt` (directions reversed for latch B's data line; `busl_x6820` driven
   from the south, the follower's coordinates corrected), `tl6.txt` (`ral_stb`, `tl4_w4068`, `tl5_w3505` at y 6350 are
   `in`), `bc2.txt` (latch unit a's data arrives from the north). **Comments** (dated, no geometry) in `trace/mra.txt`,
@@ -4658,7 +4658,7 @@ Applied:
 - `lc2`'s Ambiguity 11 closed as a buried contact (run 79's proposal; it would make `lc2_w8907` = NOT `lc1_w7170`
   firm): a change of `trace/lc2.txt` that no reviewer has read; left as `lc2` drew it, as a task in the `lc1`-`lc3` row.
 - `trace/mra.txt`'s `M 12587,7130 y9196 w=14` to begin at y 7378: `mra`'s geometry, R64's task; a comment says so.
-- Renames (`rc_l3`, `bc2_w14912`, the alias families of runs 77-80, `clk_w`): the refresh's, which follows.
+- Renames (`rc_l3`, `rc_l3`, the alias families of runs 77-80, `clk_w`): the refresh's, which follows.
 - The nine scratch scripts the merge gate's warning 5b names: not on this machine either; in `eof`'s row.
 - No cost report regenerated here: `costs/richtw1.json` is also written by the tracer's session on this machine
   (run 81's own cost report will carry this session's coordination figures).

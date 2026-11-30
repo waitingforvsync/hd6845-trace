@@ -1878,7 +1878,7 @@ transistor, no uncertain item; **one join: `ck_g6` is the horizontal counter's l
 
 **Run 75** (richtw1's session, Claude Fable 5.2, claimed 2026-11-30 08:11 +0100 and re-scoped at 08:14; piece
 `rcl3`; wiring only: no transistor, no uncertain item; **one join of three names: the row counter's line L3
-(`rc_l3`) and the data of `bc2`'s latch unit a (`bc2_w14912`) are `tl5_w2722` = NOT `tl4_w3113`**).
+(`rc_l3`) and the data of `bc2`'s latch unit a (the wire `bc2` called w14912) are the wire `tl5` called w2722, = NOT `tl4_w3113`**).
 
 - **The row counter's line L3 is drawn from `mra`'s end to its source** (traced; item (b) of the list after
   run 74, for `rc`). `mra`'s metal along y 13005 (drawn to x 11640) runs on west to a corner (11592,13007)
@@ -1889,25 +1889,25 @@ transistor, no uncertain item; **one join: `ck_g6` is the horizontal counter's l
   of the bottom-centre logic's 13-line bus**, built like `bc2`'s lines 2 and 3: poly under `bc2`'s three wide
   metals to a pad (9422,14351), metal to a pad (8641,14350), poly under `bc1`'s three rails to a pad
   (8293,14351), metal to a pad (7837,14351), and a poly row west under two wide metals onto the east end of
-  `busl`'s row y 14350 at (7550,14350), which is `tl5_w2722` (`busl`'s piece `gd`: 11,000 px from the output
+  `busl`'s row y 14350 at (7550,14350), which is `rc_l3` (`busl`'s piece `gd`: 11,000 px from the output
   of `tl5`'s strong inverter, no tap). 4,050 px of new wire, seven pads, no tap on it.
 - **One branch** (traced): at the T (10397,14569) a thin metal leaves south on x 10397, passes over two poly
   rows of other nets (`bc2_w15000`'s y 14640-14662, `eof_w15172`'s y 14685-14702) without a contact, and
-  ends on `bc2`'s pad (10395,14912), the data of `bc2`'s latch unit a (`bc2_w14912`; `bc2`'s "a metal going
+  ends on `bc2`'s pad (10395,14912), the data of `bc2`'s latch unit a (`rc_l3`; `bc2`'s "a metal going
   west" is this metal, which arrives from the north).
-- **What the line is** (traced equations): `tl5_w2722` = NOT `tl4_w3113` (firm), `tl4_w3113` =
+- **What the line is** (traced equations): `rc_l3` = NOT `tl4_w3113` (firm), `tl4_w3113` =
   NOR(`tl3_e4243`, `tl4_w3178`) (firm), so **the row counter's L3 = `tl3_e4243` OR `tl4_w3178`**, and the
-  extraction gives **`rc#_nx_g` = NOR(`tl5_w2722`, `rc#_nx_n`) for the seven bits of `rc`** (marked by the
-  counter cell's own uncertain items): while `tl5_w2722` is high the row counter's masters are loaded with 0.
-  The same net is the second input of `rcs_u3288` (so `sl_l3` = `rcs_bd3330` OR `tl5_w2722`: the scan line
+  extraction gives **`rc#_nx_g` = NOR(`rc_l3`, `rc#_nx_n`) for the seven bits of `rc`** (marked by the
+  counter cell's own uncertain items): while `rc_l3` is high the row counter's masters are loaded with 0.
+  The same net is the second input of `rcs_u3288` (so `sl_l3` = `rcs_bd3330` OR `rc_l3`: the scan line
   counter's masters are loaded with 0 whenever the row counter's are) and now the data of `bc2`'s latch
-  unit a: `bc2_w14876` = NOT `tl5_w2722`, `bc2_w15000` = NOT((`tl5_w2722` AND `bc2_w14955`) OR `bc2_w15029`),
+  unit a: `bc2_w14876` = NOT `rc_l3`, `bc2_w15000` = NOT((`rc_l3` AND `bc2_w14955`) OR `bc2_w15029`),
   whose output and enable make the set input `eof_w15172` of the latch behind the left-centre ripple
   counter's clock (pieces `vw`, `in172`). Believed, not traced: this is the row counter's clear at the end
   of the frame, and the ripple counter behind `bc2`'s latch counts frames (the cursor blink).
-- **Checks**: full extraction 2,527 nets (2,529 before: the nets of `rc_l3` and `bc2_w14912` are
-  `tl5_w2722`'s), 4,931 transistors, 0 errors, 0 warnings; `tools/unsure.py --equations tl5_w2722`,
-  `tl4_w3113`, `bc2_w14876`: FIRM; `tools/unsure.py --names tl5_w2722,rc_l3,bc2_w14912`: 0 nets joined only
+- **Checks**: full extraction 2,527 nets (2,529 before: the nets of the row counter's L3 label and of the wire `bc2` called w14912 are
+  that of the wire `tl5` called w2722), 4,931 transistors, 0 errors, 0 warnings; `tools/unsure.py --equations` for that net,
+  `tl4_w3113`, `bc2_w14876`: FIRM; `tools/unsure.py --names` with the three names: 0 nets joined only
   through uncertain items; `tools/signals.py`: 0 names outside the glossary, 0 open joins.
 - **Review round 90** (full, a fresh Fable 5.2 agent): no finding that changes a connection; two findings about
   what the notes' Not done left out (an undrawn wire of another net inside the claimed strip; six more undrawn
@@ -3157,7 +3157,7 @@ From the full extraction: `t2121` at (10512,14654) 35/22, gate `bc2_w15000`, `vs
 (10512,14739) 35/22, gate `bc2_w14955`, `eof_w15172` to `vss`; the load `t2123` at (10688,14704) 27/56.
 `tools/unsure.py --equations eof_w15172`: FIRM. W's equation now reads `eof_w15300` = NOT((`bc2_w15607` AND
 `ck_out`) OR `eof_w15127` OR `rst_a`) (marked as before: W's tie). With `bc2`'s equations (marked there:
-copies of `tl1`'s cells, reviewed on Opus only, R31): `bc2_w15000` = NOT((`bc2_w14912` AND `bc2_w14955`) OR
+copies of `tl1`'s cells, reviewed on Opus only, R31): `bc2_w15000` = NOT((`rc_l3` AND `bc2_w14955`) OR
 `bc2_w15029`), latch unit a's upper node, and `bc2_w15607` = NOT((`bc2_w15352` AND `bc2_w15432`) OR
 `bc2_w15476` OR `bc2_w15565`), latch unit b's lower node.
 
@@ -7368,7 +7368,7 @@ shots show the plain column and plain bus lines there (`r74_col3`).
 
 `ck_g6` has one driver (g6, with its depletion load) and these eight gates; nothing else is on the net.
 
-### Run 75: the row counter's line L3 is `tl5_w2722` (piece `rcl3`)
+### Run 75: the row counter's line L3 is `rc_l3` (piece `rcl3`)
 
 Wiring only, along x 7545-11646, y 12999-14912. Images `cache/scratch/eof/r75_*.png`; every measurement with
 its command in `cache/scratch/eof/survey.md` ("Run 75"). The wire, from `mra`'s end to `busl`'s:
@@ -7401,17 +7401,17 @@ are from `tools/eof_xw.py` (the bright run across the metal in both chips, 11-14
 
 **The net as extracted** (`.venv/bin/python tools/netlist.py`):
 
-    tl5_w2722  = NOT tl4_w3113                                 (firm; tl5's strong inverter)
+    rc_l3  = NOT tl4_w3113                                 (firm; tl5's strong inverter)
     tl4_w3113  = NOR(tl3_e4243, tl4_w3178)                     (firm; tl4)
-    rcs_u3288  = NOR(tl5_w2722, rcs_bd3330)                    (firm; tla, tl2)
-    rc#_nx_g   = NOR(tl5_w2722, rc#_nx_n)      # = 0..6        (the seven 40/22 pull-downs of mra's rows r4-r10,
+    rcs_u3288  = NOR(rc_l3, rcs_bd3330)                    (firm; tla, tl2)
+    rc#_nx_g   = NOR(rc_l3, rc#_nx_n)      # = 0..6        (the seven 40/22 pull-downs of mra's rows r4-r10,
                                                                 at x 12589; marked by the counter cell's own items)
-    bc2_w14876 = NOT tl5_w2722                                 (firm; bc2's latch unit a, the data inverter)
-    bc2_w15000 = NOT((tl5_w2722 AND bc2_w14955) OR bc2_w15029) (bc2's latch unit a, the upper AND)
+    bc2_w14876 = NOT rc_l3                                 (firm; bc2's latch unit a, the data inverter)
+    bc2_w15000 = NOT((rc_l3 AND bc2_w14955) OR bc2_w15029) (bc2's latch unit a, the upper AND)
 
-`tl5_w2722` has one driver (the inverter at (4982-5129, 3104-3112), with its depletion load) and these ten
-gates. `@alias tl5_w2722 rc_l3`, `@alias tl5_w2722 bc2_w14912` in `trace/eof.txt`: the renames in
-`trace/mra.txt` and `trace/bc2.txt` are the refresh's.
+`rc_l3` has one driver (the inverter at (4982-5129, 3104-3112), with its depletion load) and these ten
+gates. Two `@alias` lines in `trace/eof.txt` gathered the three names (the wires `tl5` called w2722 and `bc2` called
+w14912 with `mra`'s label) until the refresh of 2026-11-30 put all three on `rc_l3`.
 
 ### Run 76: the 4-bit counter's line L3 is `wl_h0` through two inverters (piece `hswl3`)
 
@@ -7921,9 +7921,9 @@ driver lies; the other three lead to the loads.
 | `rst_lat` | poly | (10546-10597, 17682-17698) | (met) | **read by piece `u17690` (run 70): the gate of the inverter `eof_w17734`; no longer a port.** Before: run 52's branch row, "the gate of a pull-down nobody draws" |
 | `vss` | metal | (10548-10598, 17780) | - | piece `u17690` (run 70): the VSS rail, drawn on from y 17590 to y 17780; it runs on south |
 | `vcc` | metal | (10722-10770, 17780) | - | piece `u17690` (run 70): `bc2`'s VCC rail, drawn on from y 17560 to y 17780; it runs on south |
-| `tl5_w2722` | poly | (7550, 14341-14360) | in | piece `rcl3` (run 75): `busl`'s row y 14350 (its port (7550,14339-14361)); the driver is `tl5`'s strong inverter |
-| `tl5_w2722` | metal | (11640, 12999-13014) | out | piece `rcl3` (run 75): onto `mra`'s metal `M 11640,13005 x11780` (its name `rc_l3`): line L3 of the row counter |
-| `tl5_w2722` | metal | (10390-10404, 14906) | out | piece `rcl3` (run 75): onto `bc2`'s pad metal at (10395,14912) (its name `bc2_w14912`): the data of `bc2`'s latch unit a |
+| `rc_l3` | poly | (7550, 14341-14360) | in | piece `rcl3` (run 75): `busl`'s row y 14350 (its port (7550,14339-14361)); the driver is `tl5`'s strong inverter |
+| `rc_l3` | metal | (11640, 12999-13014) | out | piece `rcl3` (run 75): onto `mra`'s metal `M 11640,13005 x11780` (its label, the name the net now has): line L3 of the row counter |
+| `rc_l3` | metal | (10390-10404, 14906) | out | piece `rcl3` (run 75): onto `bc2`'s pad metal at (10395,14912) (the wire `bc2` called w14912): the data of `bc2`'s latch unit a |
 | `wl_h0` | poly | (12355-12360, 6943-6964) | in | piece `hswl3` (run 76): onto `wl`'s row `P 12042,6943:12360,6962` (band H0; `wl` has no ports file; its notes give the end as (12360,6952)); the driver lies beyond `wl`'s other end (11353,6930) |
 | `hsw_l3` | metal | (12580-12594, 7400) | out | piece `hswl3` (run 76): onto `mra`'s line L3 of rows r0-r3 (`M 12587,7130 y9196`), at the foot of the step where the real metal reaches `mra`'s x |
 | `vss` | metal | (12696-12744, 6820) and (12696-12744, 7140) | - | piece `hswl3` (run 76): the mid-right array's VSS rail over the unit; runs on north, and south onto `mra`'s rail (drawn from y 7265) |
@@ -10219,7 +10219,7 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
    metal stops at y 16832, on bright metal, and adds nothing over a box. Proposed in the handoff as a re-read
    item for `mra`.
 
-239. **Does any of the metals over the four poly rows of `tl5_w2722`'s bus line contact it?** (run 75, piece
+239. **Does any of the metals over the four poly rows of `rc_l3`'s bus line contact it?** (run 75, piece
    `rcl3`; tracing guide, traps 10 and 15.) Row A (x 7550-7818) lies under two wide metals (x 7580-7620 and
    x 7668-7708, both in no trace file) and `bc1`'s metal x 7744-7758; row B (x 8312-8623) under `bc1`'s three
    rails; row C (x 9441-9703) under `bc2`'s three wide metals; row D (x 10523-11572) under `bc2`'s VSS and VCC
@@ -15149,7 +15149,7 @@ Round 96: no findings.
   `M 12587,7130 y9196 w=14` should begin at y 7378; (e) items (c) to (f) of the list after run 75 below.
 
 - **Next (after run 75)**: item (b) of the list after run 74 is done for the row counter (piece `rcl3`:
-  `rc_l3` is `tl5_w2722` = NOT `tl4_w3113`, drawn end to end, and the same net is the data of `bc2`'s latch
+  `rc_l3` is the wire `tl5` called w2722, = NOT `tl4_w3113`, drawn end to end, and the same net is the data of `bc2`'s latch
   unit a). Open, in order: (a) **`hsw_l3`**, the same line of the 4-bit counter (rows r0-r3 of the mid-right
   array): `mra`'s metal `M 12587,7130 y9196 w=14` leaves north past y 7130, not followed (claim a strip
   north of (12587,7130); `amr`'s band at the foot of its slices is at y 6450-6600); (b) what the two clears
@@ -15784,7 +15784,7 @@ Round 96: no findings.
   diffusion with no gate; not looked at (`cdp3` (continue)).
 - **The last two rows of `lc1`'s diagonal bundle** (y 6953 and 7040; the middle one, y 6996, is piece
   `n2n`'s: `bd1_n2`). They come from `tl5`'s south bus polys x 5455 (`wl_h1`, latch a's data) and
-  x 5368 (`tl5_w2722`, the strong inverter's output), by diagonals at x - y = -1306 and -1439 (measured in
+  x 5368 (`rc_l3`, the strong inverter's output), by diagonals at x - y = -1306 and -1439 (measured in
   run 14 with the middle one: the table of piece `n2n`; not drawn). Their pads (6188,6953), (6188,7040)
   each have a metal east along the row: the row y 6957 turns south at (7035,6957) on the track x 7035 and
   the row y 7043 at (6948,7043) on the track x 6948 (`o_c1.png`: the corners nested with piece `n2n`'s);
@@ -15867,7 +15867,7 @@ Round 96: no findings.
   and west onto the track x 8838 (the follower: to (8838,17306)) and its poly west; pads at about (8838,15830),
   (8640,17862), (8690,17815), (8720,17778) of the nest of Ls south of column B; the rows the wire crosses.
   **Then, to say what the clock's latch does**: `bc2`'s latch units a and b,
-  whose nodes are the other two inputs, have none of their own inputs followed (`bc2_w14912` data: its pad
+  whose nodes are the other two inputs, have none of their own inputs followed (`rc_l3` data: its pad
   (10395,14912) is the south end of the thin metal x 10397 that comes from north of y 14570, seen in
   `r17_m1.png`, not as `bc2`'s notes say "goes west"; `bc2_w14955` enable, also T's gate row 3: its metal
   jogs west at y 15392 to x 10398 and runs on south; `bc2_w15388`, `bc2_w15432`; `bc2_w15565`, b's clear:
@@ -15975,8 +15975,8 @@ Round 96: no findings.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
-- The list of undrawn things in the northern part of the left bus field ("`lc1_w7780`'s row from x 6450 to its pad (6815,7778) and that pad's metal south"; "the staircase's other pads (6815,8670), (6858,8715), (6905,8670) with their tracks x 6645, 6689, 6733 and poly columns north to pads (6815,8405), (6858,8360), (6905,8405)"; of the tracks over the row y 8040, x 6818, 6861, 6905): drawn by `busl` runs 12-13 (`lc1_w7780`, `r8_b7_q`, `r8_b6_q`, `tl5_w2722`).
-- Piece `n2n`, part D ("its neighbours at -1306 and -1439 are the lines of tl5's polys x 5455 and x 5368"): the diagonal -1439 is drawn by `busl` run 13 (`tl5_w2722`).
+- The list of undrawn things in the northern part of the left bus field ("`lc1_w7780`'s row from x 6450 to its pad (6815,7778) and that pad's metal south"; "the staircase's other pads (6815,8670), (6858,8715), (6905,8670) with their tracks x 6645, 6689, 6733 and poly columns north to pads (6815,8405), (6858,8360), (6905,8405)"; of the tracks over the row y 8040, x 6818, 6861, 6905): drawn by `busl` runs 12-13 (`lc1_w7780`, `r8_b7_q`, `r8_b6_q`, `rc_l3`).
+- Piece `n2n`, part D ("its neighbours at -1306 and -1439 are the lines of tl5's polys x 5455 and x 5368"): the diagonal -1439 is drawn by `busl` run 13 (`rc_l3`).
 - Piece `n2n`, part C, the comment in `trace/eof.txt` "west along y 7000 over ten vertical polys (x 6263-6470, no pad)": there are five polys there (centres x 6280, 6323, 6366, 6409, 6453; `tools/tl5_tracks.py rows row 6240 6490 3 7000`); ten is the count of their edge lines (`busl` run 13's reviewer caught the same miscount on the next metal south). The comment is corrected (comment only).
 - Piece `in350`, part C ("the poly west (seen to x 8312, where it turns north)"): it ends on the pad (8317,17863) of the clock's metal that `tl4` draws from the west (runs 11-12): one of `ck_out`'s open ends is closed.
 

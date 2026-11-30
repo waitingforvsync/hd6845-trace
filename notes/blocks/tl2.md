@@ -258,7 +258,7 @@ pad.
 | `tl3_w5025` | track G lower, y 5014-5424 | top pad (3368,5025), row east along y 5025; bottom pad (3368,5414), row east along y 5415; both out of the strip |
 | `tl1_w3594` = the wire `tl3` called w3722 | track H upper, y 2890-3732 | top pad (3410,2899) in the middle of tl1's row y 2899, which runs on east out of the strip; bottom pad (3410,3722), row east into tl3's row y 3722: **gate 1 of tl3's NOR 1** |
 | `tc1_o3527` | track H lower, y 4408-5435, east along y 5435 out of the strip (the follower: to (3571,5435)) | top pad (3410,4418), row east along y 4417 out of the strip; tap (3410,4764), row east into tl3's row y 4763 (gate 2 of tl3's NOR 4) |
-| `tl5_w2722` (tla) | track I upper, y 2674-3256 | bottom pad (3452,3246) at the east end of tla's row y 3246; top pad (3454,2683), row east along y 2683 out of the strip |
+| `rc_l3` (tla) | track I upper, y 2674-3256 | bottom pad (3452,3246) at the east end of tla's row y 3246; top pad (3454,2683), row east along y 2683 out of the strip |
 | `rcs_x1` | track I lower, y 3494-5380: one metal, four contacts | top pad (3454,3504): its poly runs south (x 3446-3470) into the east end of tla's row y 3547 (`rcs_x1`; the row ends there) and east into tl3's row y 3506 (**the clear of tl3's latch**). Tap (3452,4199): poly west by a step (x 3402-3426, in the open) down to tla's row y 4240 (`rcs_x1`), and east along y 4201 out of the strip. Tap (3452,5112): row east along y 5110 out of the strip. Bottom pad (3454,5371) in the middle of tl1's row y 5371 (`rcs_x1`, **the clear of tl1's two latches**), which runs on east under J's arm out of the strip |
 | `tl3_w3419` = the wire `tl3` called w3896 | track J upper, y 3408-3904 | top pad (3497,3418), row east into tl3's row y 3419 (the inverted output of tl3's latch); bottom pad (3497,3894), row east into tl3's row y 3896 (gate 1 of tl3's NOR 2) |
 | `tl3_w3939` | none (poly) | tl3's row y 3939 (NOR 2's output) comes west to x 3460, runs **south under track I** (x 3451-3469) to y 4111 and east again out of the strip |
@@ -473,7 +473,7 @@ round a rectangle of field under R3 (x 2953-2985, y 4358-4440: pink, 174-191/117
   with a wider top (x 3028-3070, y 4362-4402).
 - **Output.** In the upper right of that top a heavy-outlined box (x 3048-3072, y 4362-4390):
   a buried contact to the west end of the row y 4374, the poly from track D's bottom pad
-  (3237,4376), i.e. `tla`'s `rcs_bd3330` (which gates `rcs_u3288` = NOR(`tl5_w2722`,
+  (3237,4376), i.e. `tla`'s `rcs_bd3330` (which gates `rcs_u3288` = NOR(`rc_l3`,
   `rcs_bd3330`) at (3046,3330)). Drawn without `?`.
 - **Pull-down 1, gate `rcs_n4200`.** `tla`'s strap ends at y 4400 on a pad with a contact
   (2866,4394). The pad's poly runs east along y 4370-4390, under thin E and through the gap,
@@ -515,7 +515,7 @@ are a **cross-coupled pair**:
   for as long as the clock is high: **believed**, from the equations; not simulated.
 
 `rcs_bd3330` goes on, by the row y 4374 and track D's piece, to `rcs_u3288` =
-NOR(`tl5_w2722`, `rcs_bd3330`), whose inverse drives thin metal W. `rcs_x1` (the clear of
+NOR(`rc_l3`, `rcs_bd3330`), whose inverse drives thin metal W. `rcs_x1` (the clear of
 tl1's two latches and tl3's two, an input of `rcs_b1`) is an input of this pair and not its
 output; its driver is still to be found east of x 3533 on the row y 5371 (run 2).
 
@@ -872,7 +872,7 @@ clear of it; the pull-down stays 52/19.
 | `rcs_x1` | P | x 2817, y 5362-5380 | out | row y 5371 to tl1's metal x 2457 (the clear of tl1's two latches); one net with rcs_x1 (alias) |
 | `tl1_w4937` | P | x 2817, y 5449-5467 | out | row y 5458 to tl1's metal x 2370; comes through the strip from the east |
 | `tl5_w4937` | P | x 3533, y 2630-2648 | ? | row y 2639 east from track F's top pad (3324,2639) |
-| `tl5_w2722` | P | x 3533, y 2674-2692 | in | row y 2683 east from track I's top pad (3454,2683); the net's known end is a gate in tla |
+| `rc_l3` | P | x 3533, y 2674-2692 | in | row y 2683 east from track I's top pad (3454,2683); the net's known end is a gate in tla |
 | `ck_out` | P | x 3533, y 2804-2822 | in | row y 2813 east from the pad (3154,2813) |
 | `rcs_mn3852` | P | x 3533, y 2848-2866 | in | row y 2857, straight through |
 | `tl1_w3594` | P | x 3533, y 2890-2908 | ? | row y 2899 east of track H's pad; every known end is a gate |
@@ -1240,7 +1240,7 @@ orange 170/125/55); the columns' edges are dark lines at x 2950/2990 and x 3028/
 field from y ~4220 to ~4267 with both poly ends inside it, diffusion across the gap above
 (y <= 4216) and below (y 4274-4288); the west band joins only the vertical poly, no contact to
 R3 and no other poly; the east row continuous from x 3020 to x 3400. `sameconn` against 41669bf
-(26 and 32 differences): all intended; `rcs_u3288` is `tla`'s own NOR(`tl5_w2722`,
+(26 and 32 differences): all intended; `rcs_u3288` is `tla`'s own NOR(`rc_l3`,
 `rcs_bd3330`) again. No finding. Remarked, older than this change and geometry only: the west
 edge of `tla`'s strip below the gate is at about x 2966 at y 4276, drawn 2950 (left; handoff).
 
@@ -1455,7 +1455,7 @@ Round 10: no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
 - Track F's upper piece (the wire this file called w3722; "its other end is the row y 2639 east out of the strip"; port `?`): that row is drawn through strip 3 (`tl3` run 12) onto `tl4`'s bus line 4, so the net is `tl5_w4937` = NOT `tl4_w4068` (renamed at the refresh of 2026-11-20), and `rcs_bc3460` = NOR(`clk_tl`, `rcs_e3`, `rcs_e4`, NOT `tl4_w4068`) with every input identified (no uncertain item on the join). The port at (3533,2630-2648) is an input.
-- Track I's upper piece (`tla`'s input g3245): its row y 2683 east out of the strip runs onto `tl4`'s bus line 5, so the net is `tl5_w2722` = NOT `tl4_w3113` (renamed), and `rcs_u3288` = NOR(`rcs_bd3330`, NOT `tl4_w3113`).
+- Track I's upper piece (`tla`'s input g3245): its row y 2683 east out of the strip runs onto `tl4`'s bus line 5, so the net is `rc_l3` = NOT `tl4_w3113` (renamed), and `rcs_u3288` = NOR(`rcs_bd3330`, NOT `tl4_w3113`).
 - The row y 2857 ("straight through"; `tl1`'s w2857, renamed): it is `rcs_mn3852` = NOR(`rcs_in1`, `rcs_mu`, `tl3_e3712`), the data of `tl1`'s first latch.
 - The row y 2813 (`tl1`'s w3678, renamed) is the wire `tl4` called w4590: `tl1_w3636` = NOR(`rst_ck`, `ck_out`). That wire had five loads and no driver (found since: it is `ck_out`): a missed tap was looked for on this strip's metal y 2812 (x 2848-3164) among other places (the master list's row `tl4` (continue)).
 
@@ -1481,5 +1481,5 @@ Round 10: no findings that change a connection.
 - Geometry only, not edited: `trace/tl2.txt` `P 2938,4107:2990,4130` (g1's west end, `rcs_cond`) is drawn
   about 5 px north of the band, which lies at y 4113-4135 west of x 2990 (`tla` run 5: g1 reads 84/20 in the
   full extraction, 80/20 in `tla`'s own geometry). The four rows on which this file meets `tla` at x 3395-3400
-  (`tl5_w2722` y 3237-3255, `rcs_x1` y 3538-3556 and y 4230-4250, `rcs_a2` y 3752-3770) have port lines in
+  (`rc_l3` y 3237-3255, `rcs_x1` y 3538-3556 and y 4230-4250, `rcs_a2` y 3752-3770) have port lines in
   `ports.d/tla.txt` and none in `ports.d/tl2.txt` (geometry overlaps, names agree; `tla` run 11).

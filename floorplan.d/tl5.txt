@@ -1,5 +1,5 @@
 # tl5: top-left random logic, fifth strip (gate column east of RB and its bus field)
-4960,3040:5600,3142  logic  strong inverter tl5_w2722 (step logic, bottom-centre logic) | tl5_w2722 = NOT tl4_w3113; input from the north row y 2855, output onto the track x 5364 (y 2722-6114)
+4960,3040:5600,3142  logic  strong inverter rc_l3 (step logic, bottom-centre logic) | rc_l3 = NOT tl4_w3113; input from the north row y 2855, output onto the track x 5364 (y 2722-6114)
 4967,3142:5645,3352  logic  NOR tl5_w3245 (latches a and b) | tl5_w3245 = NOR(tl5_w4160, tl5_w3550): latch b's output and latch a's inverse output; out north on the track x 5451
 4967,3343:5600,3803  logic  latch a (data wl_h1) | tl5_w3680 = NOT(rst_a OR tl5_w3505 AND NOT wl_h1 OR tl5_w3550): open while tl5_w3505 is high, data wl_h1, cleared by rst_a; a mirrored copy of tl1's latch
 4967,3820:5645,4280  logic  latch b (enable tl4_w4068) | tl5_w4160: open while tl4_w4068 is high, data latch a's output tl5_w3680, cleared by rst_a

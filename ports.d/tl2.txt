@@ -16,7 +16,7 @@ rcs_x1   P  2817,5362-5380   out  row y 5371 to tl1's metal x 2457 (the clear of
 tl1_w4937   P  2817,5449-5467   out  row y 5458 to tl1's metal x 2370; comes through the strip from the east
 # East side (x 3533, or x 3540 where tl3 has drawn the row's other part)
 tl5_w4937   P  3533,2630-2648   ?    row y 2639 east from track F's top pad (3324,2639)
-tl5_w2722   P  3533,2674-2692   in   row y 2683 east from track I's top pad (3454,2683); the net's known end is a gate in tla
+rc_l3   P  3533,2674-2692   in   row y 2683 east from track I's top pad (3454,2683); the net's known end is a gate in tla
 ck_out   P  3533,2804-2822   in   row y 2813 east from the pad (3154,2813)
 rcs_mn3852   P  3533,2848-2866   in   row y 2857, straight through
 tl1_w3594   P  3533,2890-2908   ?    row y 2899 east of track H's pad; every known end is a gate

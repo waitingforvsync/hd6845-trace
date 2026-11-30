@@ -208,7 +208,7 @@ C 3410,4764
 P 3425,4755:3540,4773
 N M 3413,5000 tc1_o3527
 
-# ---- track I, upper piece (y 2674-3256) = tl5_w2722 (tla's input of rcs_u3288): bottom pad (3452,3246) at the east end
+# ---- track I, upper piece (y 2674-3256) = rc_l3 (tla's input of rcs_u3288): bottom pad (3452,3246) at the east end
 # of tla's row y 3246; top pad (3454,2683) with a row east along y 2683 out of the strip
 M 3456,2674 y3256 w=18
 P 3434,2666:3476,2700

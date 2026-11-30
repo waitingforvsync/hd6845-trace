@@ -268,10 +268,10 @@ eof_w17734     P      10880-10914,18454-18484  out  piece o734 (run 71): the end
 vss            M      10548-10598,17780        -    piece u17690: the VSS rail, drawn on from y 17590 to y 17780; it runs on south
 vcc            M      10722-10770,17780        -    piece u17690: bc2's VCC rail, drawn on from y 17560 to y 17780; it runs on south
 lc2_w8450      M      10477-10491,17760        out  piece t10484: onto regs' M 10485,17994 y17760 (its port at the same place); run 79: the driver is eof_w16213's inverter (one net)
-# run 75: piece rcl3 (the row counter's line L3 = tl5_w2722)
-tl5_w2722      P      7550,14341-14360         in   piece rcl3: busl's row y 14350 (its port (7550,14339-14361)); the driver is tl5's strong inverter
-tl5_w2722      M      11640,12999-13014        out  piece rcl3: onto mra's metal M 11640,13005 x11780 (its name rc_l3): line L3 of the row counter
-tl5_w2722      M      10390-10404,14906        out  piece rcl3: onto bc2's pad metal at (10395,14912) (its name bc2_w14912): the data of bc2's latch unit a
+# run 75: piece rcl3 (the row counter's line L3 = rc_l3)
+rc_l3      P      7550,14341-14360         in   piece rcl3: busl's row y 14350 (its port (7550,14339-14361)); the driver is tl5's strong inverter
+rc_l3      M      11640,12999-13014        out  piece rcl3: onto mra's metal M 11640,13005 x11780 (its label, the name the net now has): line L3 of the row counter
+rc_l3      M      10390-10404,14906        out  piece rcl3: onto bc2's pad metal at (10395,14912) (the wire bc2 called w14912): the data of bc2's latch unit a
 # run 76: piece hswl3 (the 4-bit counter's line L3 = wl_h0 through two inverters)
 wl_h0          P      12355-12360,6943-6964    in   piece hswl3: onto wl's row P 12042,6943:12360,6962 (band H0); the driver lies beyond wl's other end (11353,6930)
 hsw_l3         M      12580-12594,7400         out  piece hswl3: onto mra's line L3 of rows r0-r3 (M 12587,7130 y9196), at the foot of the step y 7378

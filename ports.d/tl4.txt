@@ -4,7 +4,7 @@
 # West side (x 4250)
 sl_eq_r5_n   M  4250,2506-2518  ?    bus line 1 (y 2512), on west
 tl5_w4937   P  4250,2632-2650  out  the row of the pad (4279,2640), the west end of bus line 4, on west
-tl5_w2722   M  4250,2679-2691  out  bus line 5 (y 2685); it starts on a pad (4236,2683) in tl3's strip
+rc_l3   M  4250,2679-2691  out  bus line 5 (y 2685); it starts on a pad (4236,2683) in tl3's strip
 ck_out   P  4250,2801-2820  ?    the row of the pad (4366,2812), the north end of the track x 4366, on west
 ck_out   P  4250,3018-3038  out  the row of the pad (4366,3030) on the track x 4366: tl3's ck_out, the gate of its inverter E1
 tl3_e4243   M  4250,4236-4256  in   tl3's e3 output on the track x 4318 (alias tl3_e4243): the second latch's data and gate 1 of the top NOR
@@ -29,7 +29,7 @@ c4l_gab   P  4250,6313-6333  ?    the row of the pad (4929,6323), on west
 # East side (x 4967)
 sl_eq_r5_n   P  4967,2542-2560  ?    the row of the pad (4908,2551), the east end of bus line 1
 tl5_w4937   P  4967,2675-2694  in   the row of the pad (4866,2681), the east end of bus line 4: tl5's inverter 2 output
-tl5_w2722   P  4967,2714-2733  in   the row of the pad (4822,2723), the east end of bus line 5
+rc_l3   P  4967,2714-2733  in   the row of the pad (4822,2723), the east end of bus line 5
 tl3_e4243   P  4967,2801-2820  out  the row of the pad (4866,2812): tl3_e4243, the enable of tl5's latch c
 tl4_w3113   P  4967,2846-2865  out  the row of the pad (4823,2855): tl4_w3113
 tl5_w3245   P  4967,2890-2909  in   the row of the pad (4648,2898) at the north end of the track x 4581 (tl5_w3245)

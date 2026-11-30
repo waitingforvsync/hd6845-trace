@@ -757,11 +757,11 @@ Wiring channel, from the second run: seven vertical metal lines
 - The correction of 2026-11-30 above ("`rc_l3` and `hsw_l3` ... are still open ends"), the lines' table (row L3,
   columns r4-r10 and r0-r3), the bullet "L3: r0-r3 continues north" and "`hsw_l3`: leaves north past y 7130": both
   lines have their drivers now, drawn by `eof` (`notes/blocks/eof.md`, "Run 75" and "Run 76").
-- **L3 of the row counter's rows r4-r10 is `tl5_w2722` = NOT `tl4_w3113`** (run 75, piece `rcl3`; firm for the wire and
+- **L3 of the row counter's rows r4-r10 is `rc_l3` = NOT `tl4_w3113`** (run 75, piece `rcl3`; firm for the wire and
   the equation). This block's metal along y 13005 runs on west of x 11640 to a corner (11592,13007), 1,560 px south on
   the track x 11592 to a pad with a contact (11591,14567), by a poly row y 14557-14576 west under the bus field (two
   rails, eighteen bus metals, no tap) and by line 1 (y 14350) of the bottom-centre 13-line bus onto `busl`'s row at
-  (7550,14350), the output of `tl5`'s strong inverter. So `rc#_nx_g` = NOR(`tl5_w2722`, `rc#_nx_n`) for the seven bits
+  (7550,14350), the output of `tl5`'s strong inverter. So `rc#_nx_g` = NOR(`rc_l3`, `rc#_nx_n`) for the seven bits
   (marked by this cell's own uncertain items): a clear term, as `ck_g6` is for `hc`.
 - **L3 of the 4-bit counter's rows r0-r3 does not leave north**: above the step at y 7372-7384 the metal is
   x 12603-12615 (not x 12580-12594), turns east at y 7080-7092 and ends on a pad with a contact (12651,7083), the output

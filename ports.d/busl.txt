@@ -149,9 +149,9 @@ lc1_w7780    P  6450,7770-7790     in  onto lc1's row of gate E1's output at its
 lc1_w7780    P  7170,15207-15229   out the row y 15218 from the end pad (7100,15175), on east under ck_out's track toward bc1's rail x 7292-7342 (seen to x 7260; not drawn)
 r8_b7_q   P  7550,14426-14448   ?   poly row y 14437 on east toward bc1's bus pads (seen as poly to x 7600; not drawn)
 r8_b6_q   P  7550,14382-14404   ?   poly row y 14393 on east toward bc1's bus pads (seen as poly to x 7600; not drawn)
-# piece gd (run 13): tl5_w2722, line 14 of the staircase bundle
-tl5_w2722    P  5356-5378,6350     in  onto tl5's poly column from T3's south pad (tl5's port tl5_w2722 there)
-tl5_w2722    P  7550,14339-14361   out poly row y 14350 on east: line 1 of the 13-line bus, drawn by eof (run 75, piece rcl3) to the row counter's line L3 and the data of bc2's latch unit a
+# piece gd (run 13): rc_l3, line 14 of the staircase bundle
+rc_l3    P  5356-5378,6350     in  onto tl5's poly column from T3's south pad (tl5's port rc_l3 there)
+rc_l3    P  7550,14339-14361   out poly row y 14350 on east: line 1 of the 13-line bus, drawn by eof (run 75, piece rcl3) to the row counter's line L3 and the data of bc2's latch unit a
 # piece a6 (run 14): the six lines of cdp3_g_c# west of bc1's contacts, to bl0's six tracks at y 15000
 cdp3_g_c2    M  5490-5504,15000    ?   onto bl0's track (its cdp3_g_c2, piece t6): on south to the left array's row y 18081
 cdp3_g_c3    M  5533-5547,15000    ?   onto bl0's track (cdp3_g_c3): to the array's row y 17603

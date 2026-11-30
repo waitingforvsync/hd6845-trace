@@ -9,7 +9,7 @@ rcs_thin_e   M  2914,5400        ?    thin metal E, south out of this file's dra
 sl_l3        P  3566,6403-6421   out  run 13: the row from thin metal W's end pad (2697,6413), where ur's piece (P 3560,6400:3760,6420) takes over to the pad (3757,6410) at the top of sl_l3's metal. W is drawn from its contact (2738,3027) to that pad: sl_l3 = rcs_u3288_n (alias), an inverter's output, through ?M stretches only. (The port rcs_thin_w at (2697,5640) of runs 9-12 is gone: W no longer leaves the file there)
 # run 11 (the first bus field and the west bus): where each drawn wire leaves this file; each is picked up by the
 # named piece of another file, which overlaps it
-tl5_w2722    P  3400,3237-3255   in   through row across the bus, from tl2's piece (P 3395,3237:3440,3255); gate of rcs_u3288's NOR
+rc_l3    P  3400,3237-3255   in   through row across the bus, from tl2's piece (P 3395,3237:3440,3255); gate of rcs_u3288's NOR
 rcs_x1       P  3400,3538-3556   in   through row across the bus, from tl2's piece (P 3395,3539:3470,3557); gate of rcs_b1
 rcs_x1       P  3400,4230-4250   in   through row, from tl2's piece (P 3395,4230:3426,4250); gate g3 of rcs_n4200's unit
 rcs_a2       P  3400,3752-3770   in   row from tl2's piece (P 3395,3755:3540,3773) onto bus line A's piece A2 (pad (3103,3762))

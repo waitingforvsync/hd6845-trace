@@ -1,6 +1,6 @@
 # tl4: top-left random logic, fourth strip (the vertical control's right cluster)
 4665,3906:4967,4390  logic  latch driving the VSYNC counter line L3 (c4l_l3) | tl4_w4243 = NOT(rst_a OR tl4_w4068 AND NOT tl4_w4025 OR tl4_w4113): open while tl4_w4068 is high, data tl4_w4025, cleared by rst_a; a copy of the latches in front of rcs_e4
-4290,3012:4967,3222  logic  NOR tl4_w3113 (to the step logic as tl5_w2722) | tl4_w3113 = NOR(tl3_e4243, tl4_w3178); output north by the metal x 4408
+4290,3012:4967,3222  logic  NOR tl4_w3113 (to the step logic as rc_l3) | tl4_w3113 = NOR(tl3_e4243, tl4_w3178); output north by the metal x 4408
 4400,3781:4967,3911  logic  rcs_e3 = NOT latched R4 match | rcs_e3 = NOT bd1_n2 (a step-logic input); output north by the metal x 4496 and west on the sixth bus line to tla's bus line E
 4250,4410:4967,4645  logic  NOR tl4_w4545 (ck_out, rst_ck, tla_w3417) | tl4_w4545 = NOR(tla_w3417, rst_ck, ck_out); output south by the metal x 4626
 4347,4645:4967,5000  logic  latch on tl5_w3245 (cross-coupled pair) | tl4_w4686 = NOT(tl5_w3245 AND ck_out OR tl4_w4850), tl4_w4850 = NOT(rst_a OR tl4_w4545 OR tl4_w4686); tl4_w4850 leaves south on the track x 4581

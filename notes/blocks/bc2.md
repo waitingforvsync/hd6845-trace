@@ -96,14 +96,14 @@ in the metal shot, each row continuous poly in the clean shot):
 
 | Net | Row | Pad | Metal at the pad |
 |---|---|---|---|
-| `bc2_w14912` data (inverter and upper AND) | y 14905-14922 | (10395,14912) | goes west, not followed |
+| `rc_l3` data (inverter and upper AND) | y 14905-14922 | (10395,14912) | goes west, not followed |
 | `bc2_w14955` enable (both ANDs) | y 14947-14964 and y 15163-15180 | (10441,14955), (10441,15172) | one vertical metal x 10441; north of y 14940 not followed; south it runs to y 15398, jogs west along y 15386-15398 to the metal x 10398, which runs on south (not followed); see "Latch unit b" |
 | `rst_a` clear | y 15079-15096 | (10395,15087) | metal x 10395 south, joined by `eof`'s piece `isrc` (2026-11-19) to the net that `trunks` and `bd1` call `rst_a`; renamed in the refresh of 2026-11-19 (glossary, Former names) |
 | `bc2_w15000` output (upper gate's node) | y 14992-15010 | (10395,15000) | a metal from the north-west ends on it, not followed |
 
 Equations (`unsure.py --equations`: the inverter FIRM, the two gates DEPENDS only by feedback):
-- `bc2_w14876` = NOT `bc2_w14912`
-- `bc2_w15000` = NOT( `bc2_w14912` AND `bc2_w14955` OR `bc2_w15029` )
+- `bc2_w14876` = NOT `rc_l3`
+- `bc2_w15000` = NOT( `rc_l3` AND `bc2_w14955` OR `bc2_w15029` )
 - `bc2_w15029` = NOT( `rst_a` OR `bc2_w14955` AND `bc2_w14876` OR `bc2_w15000` )
 
 The same D latch with enable and clear as `tl5` and `lc2` place. Widths: `px.py col 10554`
@@ -1657,7 +1657,7 @@ Round 18: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
-- "Latch unit a", row `bc2_w14912` ("goes west, not followed"): the pad (10395,14912) is the south end of a thin metal x 10397 that comes from north of y 14570 (`eof` run 17, at 1.28x and by `tools/eof_mrun.py col 10395 14640 15030`; not read at high zoom).
+- "Latch unit a", row `rc_l3` ("goes west, not followed"): the pad (10395,14912) is the south end of a thin metal x 10397 that comes from north of y 14570 (`eof` run 17, at 1.28x and by `tools/eof_mrun.py col 10395 14640 15030`; not read at high zoom).
 - Not done 1 ("the metals at a's ... output pads ... x 10441 north of y 14940 ... x 10267 (output, north of y 15515). None is followed"): these three are followed (`eof`, pieces `in172`, `in390`): unit a's output `bc2_w15000` and enable `bc2_w14955` gate the NOR T at the top of this column (`eof_w15172`, the set of the latch behind the ripple counter's clock), and unit b's lower node `bc2_w15607` is one input of that latch's clear.
 
 ## Corrections (coordinator, from the handoffs of `cdp3`, `cdp4` runs 4-15, `eof` runs 36-51 and `regs` runs 5-6, 2026-11-21)
@@ -1696,13 +1696,13 @@ Round 18: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
-- "Latch unit a", row `bc2_w14912` ("goes west, not followed"), and the correction of 2026-11-20 above ("the south end
+- "Latch unit a", row `rc_l3` ("goes west, not followed"), and the correction of 2026-11-20 above ("the south end
   of a thin metal x 10397 that comes from north of y 14570 ... not read at high zoom"): read and drawn by `eof` run 75
   (piece `rcl3`; review round 90). The pad (10395,14912) is the south end of a thin metal x 10391-10403 that arrives
   from the north (the pad's ring is closed on its west side: `cache/scratch/eof/r75_pad8.png`, 3.8x, four shots), over
   two poly rows of other nets (no contact), from a T (10397,14569) on the metal of the row counter's line L3. So the
-  data of latch unit a is one net with `tl5_w2722` = NOT `tl4_w3113` (firm; an `@alias` in `trace/eof.txt` until the
-  refresh), and `bc2_w14876` = NOT `tl5_w2722`. `ports.d/bc2.txt`'s line for the pad says so now.
+  data of latch unit a is one net with `rc_l3` = NOT `tl4_w3113` (firm; an `@alias` in `trace/eof.txt` until the
+  refresh), and `bc2_w14876` = NOT `rc_l3`. `ports.d/bc2.txt`'s line for the pad says so now.
 - The thirteen-line bus: line 1 (y 14350) is drawn end to end by `eof` (piece `rcl3`: pads (9724,14351), (9422,14351),
   (8641,14350), (8293,14351), (7837,14351); poly under each group of wide metals), as lines 2 and 3 are by this block.
   Line 5 (y 14740) is `lc2_w8907`, the ripple counter's clear, since `eof` run 79 (it was labelled `lc2_w8450`).
