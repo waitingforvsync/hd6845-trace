@@ -5278,3 +5278,25 @@ not found in those words is quoted in the entry above).
 
 Commits: 8f39e617 (the rename row), a31672b8 (`operation.md`), 58fc455b (cost report; `out/` unchanged), and this
 entry with `notes/progress.tsv`.
+
+## 2026-11-30 21:22 UTC  Workflow: the length rule covers every row of the master list
+
+The first pass under today's length rule (the entries above) showed two gaps in its wording, and the owner asked
+for both to be closed.
+
+- **The rule named only Queue rows.** The `rename` row of the wave table was appended to as before (21,845 ->
+  22,371 characters). The rule now covers every table row of `notes/work-packages.md`: the waves, the contributor
+  packages, the `rename` row and the Re-read list. The `rename` row holds what the last refresh renamed, what is
+  left and why; the earlier refreshes are this journal's rename records. A Re-read row holds the task, its region
+  and its reason, and when done `**done DATE**`, by which run, and what it found in a line.
+- **A row for several packages did not fit.** The `tl1`-`tl6` row could not take a handoff's whole status line
+  (480 characters) within 600. Such a row may take about 150 characters for each package where that comes to more
+  than 600, and a package's status line for it is that long.
+
+Changed: `CLAUDE.md` ("Progress and length"), `notes/workflow.md` ("The master list"), `/trace6845` step 8 (the
+status line of a package that shares its row), `/refresh6845` step 2 (the `rename` row is rewritten, not appended
+to). No trace file, tool or `out/` file changed.
+
+**Not done:** no row was cut in this change. As of this entry `notes/work-packages.md` has 100 table rows over 600
+characters (Queue 32, the longest 53,209; Re-read list 48, the longest 6,894; Wave 1 18, the longest the `rename`
+row at 22,371; contributor packages 2). They are cut when next touched, as the rule says.

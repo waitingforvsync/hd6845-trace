@@ -314,6 +314,14 @@ every tracer's start paid for reading them. A handoff's status line replaces the
 a row longer than this is cut down to it when it is next touched, its history moved to the
 journal if it is not there already.
 
+This holds for every table row of the file, not only the Queue's: the rows of the waves and
+of the contributor packages, the `rename` row (what the last refresh renamed, what is left and
+why; the earlier refreshes are the journal's rename records) and the Re-read list (the task,
+its region and its reason; when done, `**done DATE**`, by which run, and what it found in a
+line). A row that covers several packages (`tl1`-`tl6`) may take about 150 characters for
+each package where that comes to more than 600, and a package's status line for such a row is
+that long.
+
 Active claims are not in that file but in `claims/` on main: `tools/claim.py list`, or the
 dashboard at https://waitingforvsync.github.io/hd6845-trace/dashboard/ (claims, the master list on the
 die, who did each package, progress), which is rebuilt on every push.

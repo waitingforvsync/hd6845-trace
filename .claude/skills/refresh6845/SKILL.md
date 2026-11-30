@@ -112,8 +112,9 @@ pushed. If it fails (a transistor or a connection differs, or a net lost its nam
 undo only this batch (`git checkout -- .` back to the last batch's commit) and find out
 why before trying again.
 
-When all batches pass, update the master list's `rename` row (what was renamed, what is
-left and why), commit it, and push:
+When all batches pass, rewrite the master list's `rename` row (what this refresh renamed,
+what is left and why, in at most about 600 characters: it replaces what the row said, and the
+earlier refreshes stay in the journal's rename records), commit it, and push:
 
 ```
 git push origin main

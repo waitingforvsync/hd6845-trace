@@ -153,9 +153,11 @@ coordinating session, the owner's.
   the end of every pass run `.venv/bin/python tools/progress.py --append` and commit
   `notes/progress.tsv` with the journal: open ends (`tools/openports.py`), undriven nets,
   uncertain items, firm equations and open re-reads are what measures the work now, not the
-  transistor count. Keep a Queue row to what the package is, where it stands and what is left
-  (about 600 characters; a handoff's status line replaces the row's status, it is not appended),
-  and cut a longer row down when it is next touched, its history into the journal.
+  transistor count. Keep every table row of the master list (Queue, waves, the `rename` row,
+  Re-read list) to what it is, where it stands and what is left: about 600 characters, or about
+  150 for each package where one row covers several and that is more. A handoff's status line
+  or a refresh's result replaces the row's status, it is not appended; cut a longer row down
+  when it is next touched, its history into the journal.
 - Keep the master list covering the whole die: after changing it, `tools/coverage.py`
   must show no red (untraced and in no package) except empty field and supply metal. Its stricter line, "untraced and in no Queue row", must also hold only empty field, supply metal and the die marking: a partial package or an untraced spot that no Queue row names is picked by no one (2026-11-19). Stacked pull requests: merge the tips (the first round's notes are in
   the journal, 2026-11-17).

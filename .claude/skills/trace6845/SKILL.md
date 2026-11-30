@@ -370,8 +370,9 @@ must do, each proposal written out once and in full; it does not repeat the note
 - **Summary**: what is traced (transistors, nets), the main findings, each marked
   traced or believed: at most about 150 words, pointing to the notes' sections for the rest.
 - **Status line for the master list**: what the package is at now and what is left, in at most
-  about 600 characters. It replaces the row's status; the runs' history is in your notes and
-  in the journal, not in the row.
+  about 600 characters (about 150 if the package shares its row with others, as `tl1`-`tl6`
+  do). It replaces the row's status; the runs' history is in your notes and in the journal,
+  not in the row.
 - **Re-read items**: methods that misled, and the earlier blocks affected (or "none").
 - **Ambiguities**: new AMB entries in full, or changes to existing ones (or "none").
 - **Corrections to other blocks' notes**: file, what it says, what is true, evidence.
