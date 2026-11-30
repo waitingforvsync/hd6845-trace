@@ -14,13 +14,23 @@ the suffix.
 | | | | a (also "u", "A") | `<bit>_m` | | n2 | `<bit>_ci_n` |
 | | | | b ("B", "gb") | `<bit>_mb` | | x | `<bit>_co` |
 | | | | p3 ("d2") | `<bit>_m_n` | | cin | `_co` of the row below, or `hc_ci` / `rc_ci` / `hsw_ci` |
-| | | | d | `<bit>_d` | | z, rb, tab | `<bit>_z`, `_rb`, `_tab` |
+| | | | d | `<bit>_d` | | z, tab | `<bit>_z`, `_tab` |
+| | | | X (run 5) | `<bit>_q_buf` | | rb | old name of the bottom of R: it is `<bit>_q_n` (run 5) |
 
 Lines: L1 of rows r4-r10 = `rc_ck_m`, the rail piece of those rows = `rc_ck_s`, L3 =
 `hsw_l3` / `rc_l3` / `ck_g6`, the line x 12902 = `cnt_gab`, L2 = `cnt_l2_a/b/c`, the line
 x 12285 = `cnt_la_a/b/c`, group lines A and B = `rc_lo4_set`, `hc_lo4_set`.
 
 ## Status
+
+**Run 5 (2026-11-30, richtw1, Fable 5.2): the next-value network on node `m` (`_nx`) is extracted.** `_nx` has no
+pull-up because it is the output of a two-way selector, not of a gate: `_nx` is joined to `_q_buf` = NOT `_q_n` (a
+new inverter: load 1 and the g1 pull-down under M1) while the carry-in is low, and to `_q_n` while it is high (the
+bottom of R ends in a buried contact on the g1 poly). So **`_nx` = `_q` XOR carry-in, and the master takes
+(`_q` XOR carry-in) AND NOT L3** on its clock. 648 transistors in this file (19 more: load 1 of each row; 28 more in
+the whole chip with `ur`'s nine copies), extraction clean. Section "Run 5" below; ambiguities B2, B3, B4 closed.
+Every equation of the cell is still **marked**: the load ties and three joins of the earlier runs are `?` items
+(Not done, 1).
 
 **What it is (fourth run, serial session 2026-11-15): 19 bits of synchronous two-phase
 counter**, in the chain groups the first run found (r18..r11: eight bits, carry in at r18;
@@ -40,10 +50,120 @@ was wrong: the `q` poly ends in a buried contact on the `ck_a` pass gate.
     second `ck_b` gate to node `b`; `p3 = NOT a` with its load; `d = NOT p3` with its load;
     the `ck_a` gate `d <-> q`; the long feedback device `d <-> a` gated by `b`; `z` and `n1`
     on to the right edge.
-- NOT traced: load 1 and its node (B2) and the unresolved branch of `m` (B3, B4): **`m` still
-  has no pull-up and only half its pull-down network**, so the toggle function is believed
-  (XOR), not extracted. The wiring channel x 13040-13375 (where `n1` and `z` go), the
+- (Until run 5: load 1 and its node (B2) and the unresolved branch of `m` (B3, B4) were not traced; they are
+  now, section "Run 5".) NOT traced: The wiring channel x 13040-13375 (where `n1` and `z` go), the
   routing channels and both ends of the array; the line x 12767-12782.
+
+## Run 5 (2026-11-30): the next-value network on `_nx` (cell `mra_col2`, master row r5 = rc5)
+
+Claimed region 12000-12480 x 9950-10400. Read on sub-pixel medians of the 19 rows (`tools/cdp1_sr.py`, offsets of
+the 19 instances; images `cache/scratch/mra/sr_*.png`), measured with `tools/px.py ... --comp mrarow` (the 19-row
+median) and on row r5 itself, then checked on `ur`'s copies. Each number below has its command in
+`cache/scratch/mra/survey.md`; the load-bearing ones are repeated in the comments of `trace/mra.txt`.
+
+**What was drawn** (master coordinates):
+
+| Piece | Where | Evidence |
+|---|---|---|
+| Top band of R, now firm (was `?D`, B4) | D 12079-12222 x 10153-10166 | under the g1 metal the clean shot is tan 193/178/126 for x 12128-12180, where field under the same metal 40 px south is pink 196/120/131; in the 14 px gap between the rail and the g1 metal both metal shots are plain, red over green by 35, with no edge line between the metals' own (`px.py row 10160 12098 12132 2 all --comp mrarow`), chip 2's stripped shot red over green by 19; in the open x 12196-12212 both metal shots show diffusion (172-177/127-138/84-89). The row y 10158 is dark at x 12152-12180 in three shots because it runs along the upper edge line of the g1 metal's elbow; the clean shot has no dip there |
+| Node X = `_q_buf`, east part | D polygon 12245-12304 x 10153-10181 and 12298-12347 x 10168-10194 | one diffusion from under M1 across the M1 / line A gap (plain in both metal shots, no edge line: `px.py col 12262 10128 10240 4 all`), under line A (tan; the metal has no ring and the clean shot no specks: no contact of `cnt_la_a`) and past line A's single edge line (x 12293-12301, 8 px) to line B (`px.py row 10173 12284 12332 2 all --comp mrarow`: plain 170-174/130-140/84-87 in both metal shots; the clean shot's reddish bar there is the gap between two metals, trap 2). **In `ur`'s row sl0 no line A covers the cell** and the region is one plain area in both metal shots with no line across it (`cache/scratch/mra/sl0_open.png`; the same row there: plain 133-176 from x 12284 to 12326) |
+| Load 1 (B2) | strip D 12340-12410 x 10169-10194 into the VCC box of `mra_col3` (contact (12433,10172)); gate block P 12350-12400 x 10142-10206; arm P 12318-12356 x 10139-10162; tie box B 12306-12332 x 10136-10162 on a floor D 12308-12330 x 10138-10172 | `px.py col 12354 10130 10212 3 all --comp mrarow` (under line B's margin): duller salmon y 10142-10160 (poly over field), edge, bright salmon 239-251/152-174 y 10172-10190 (channel), edge; the arm is salmon under line B (222/168/112); the tie box shows in both metal shots a plain bar x 12309-12316 (chip 1: red = green) and a bar x 12320-12327 with a dark line between, the picture of the buried contact on q's neck (12234-12266, 10010-10038; `sr_K1.png`). W/L 25/50, like load 3 (27/48) |
+| The g1 poly's corner | one polygon for the run y 10188-10205, the diagonal and the column x 12281-12303 | the run turns south-east at x 12268-12277 under line A's jog (clean shot rows y 10190-10214: salmon x 12271-12278, 12271-12284, 12271-12290, 12277-12296, 12283-12299); drawn with a square corner before, which would have overlapped X. Same net |
+| B3: the bottom of R onto the g1 poly | D 12119-12135 x 10270-10302, B 12116-12140 x 10281-10305 (the tab P 12127-12155 x 10285-10308 was drawn) | below |
+
+**B3.** East of the rail the clean shot is inverted in this open group (trap 28: it has a cream tab at y 10271-10282
+where both metal shots and chip 2's stripped shot have a dark line, and a dark blob where they have a plain box; the
+g1 pad's contact (12171,10296) is at the same place in all four shots, so it is not a shift). In the three other shots
+(`sr_J4.png`; `px.py col 12126 10222 10330 3 all --comp mrarow`, `px.py row 10292 12100 12200 3 all --comp mrarow`):
+R's bottom is plain to y 10272; **one** dark line y 10272-10281 (9 px); a plain interior x 12122-12132, y 10282-10296
+(metal 152-173/121-130/69-79, chip 2 stripped red over green by 29: diffusion, not the yellow-green of field,
+110/113/73 at (12150,10262)); a dark band x 12133-12142; the poly tab of the g1 pad, orange, x 12143-12154; dark
+y 10297-10307, then 10 px of field and the VSS band from y 10324. The outline is 30 x 30 (x 12112-12142,
+y 10276-10306). That is the picture of the buried contact on q's neck in the same cell (diffusion bar, dark line, poly
+bar inside one heavy outline), and the single 9 px line between R's bottom and the interior leaves no room for a field
+gap (a gap is two edge lines and ground between: 30 px between the box and the VSS band). The alternatives of the
+earlier runs are excluded by the same profiles: no diffusion runs on south into the VSS band (field y 10309-10318),
+and the tab does not cross a diffusion (the interior lies wholly west of it and is closed below). Read: **a buried
+contact, the bottom of R is on `_q_n`.**
+
+**The cell as extracted now** (one row; ck_m, ck_s, L3 are the counter's own lines):
+
+```
+_q_n    = NOT _q                              inverter g1 (load 2)
+_q_buf  = NOT _q_n                            NEW: load 1 25/50, pull-down 52/17 (the g1 poly under M1)
+_nx    <-> _q_buf   while _ci_n               57/21 on R: carry-in low, the bit keeps its value
+_nx    <-> _q_n     while carry-in            57/23 on R: carry-in high, the bit toggles
+_ci_n   = NOT carry-in;  _co = NOR(_ci_n, _q_n) = carry-in AND _q
+_nx_n   = NOT _nx
+_nx_g   = NOR(_nx_n, L3)
+_m     <-> _nx_g    while ck_m                master
+_m_n    = NOT _m;  <bit> = NOT _m_n;  _d = NOT _m_n
+_q     <-> _d       while ck_s                slave
+_d     <-> _m       through the hold device gated by _mb;  _mb <-> _m while cnt_gab
+```
+
+So `_nx` = `_q` XOR carry-in: a pass-transistor selector between the slave restored (`_q_buf`) and its inverse, which
+is why no pull-up was ever found on `_nx`. **The master's next value is (`_q` XOR carry-in) AND NOT L3.** The counters
+count up; a bit toggles when every lower bit's slave is 1 and the counter's carry-in (`rc_ci`, `hc_ci`, `hsw_ci`; in
+`ur` the nets on `sl0`'s and `c4l0`'s chain poly) is high. With the carry-in of bit 0 low the master reloads the
+slave's value: the carry-in is a count enable. `tools/unsure.py --equations` calls every one of these DEPENDS: each
+net of the cell has a `?` item of the earlier runs on it (Not done, 1); nothing drawn in this run is a `?` item.
+
+**What this says about when a comparator sees which count** (from the equations above and the clock generators of
+`notes/operation.md`, not simulated):
+
+- The output line of a bit is the buffered master (`<bit>` = NOT `_m_n`). The master is transparent while ck_m is
+  high and takes `_nx_g`, which is made from the **slave**. The slave is transparent while ck_s is high.
+- `rc`, `sl`, `c4l` (private clocks: ck_m high during the step pulse, ck_s high between pulses): between steps the
+  slave follows the master, so master = slave = the current count and `_nx` holds the count plus one. When the step
+  pulse begins the slave closes and the master takes `_nx_g`: the comparators see the new count from the start of the
+  pulse. What the master keeps is `_nx_g` as it stands when the pulse ends.
+- So an L3 line loads 0 only if it is high while that counter's master clock is high (and still high when it falls):
+  L3 high between pulses pulls `_nx_g` low and changes nothing that is stored. With L3 high during a step pulse the
+  master takes 0 whatever the count and the carry-in.
+- `hc`, `hsw`: master on `ck_b` (CLK high), slave on `ck_a` (CLK low), every cycle; the same statements with "step
+  pulse" read as "`ck_b`".
+- `_mb` outside reset: `cnt_gab` is a copy of the reset (`eof` run 81), so outside reset the pass transistor between
+  `_m` and `_mb` is off and `_mb` is an isolated node that gates the long device from `_d` back to `_m`. Whether that
+  device then conducts depends on whether it is a depletion device (AMB-002: not visible in the photos). Not traced
+  further in this run.
+
+**The copies.** `mra_col2` is placed 18 more times here and 9 times in `ur` (`sl0`-`sl4`, `c4l0`-`c4l3`: the scan line
+counter's cell is this cell by `@inst`). `tools/t.sh mra cellcheck.py mra_col2 --bbox 12070,10125:12420,10330 --layer
+metal` (and the same with `TRACE=ur`): all 27 copies match the master, median correlation 0.93-0.97, bad blocks
+0-3.3 %. The one copy that differs in the metal is `sl0`: line A does not run over it (0.93), which is what shows node
+X in the open. The key profiles were repeated on `sl0` and `c4l3` (B3's column and row, the tie box's column, the row
+y 10173): the same lines at the same places within 3 px. Full extraction: 2,496 nets, 4,970 transistors, 0 errors,
+0 warnings; `sl#_q_buf` and `c4l#_q_buf` = NOT `_q_n` like the rest.
+
+**Ambiguities of run 5** (none is a `?` item):
+
+- E1 (12112-12142 x 10276-10306). B3's box read as a buried contact from three shots with the clean shot inverted
+  there. If it were not one, the carry-in branch of `_nx` would be a dead end, as it was drawn. What would settle it
+  beyond these photos: a stripped shot that reads in the open east of the rail.
+- E2 (12306-12332 x 10136-10168). Load 1's tie box: whether its floor joins X to the south (the output diffusion,
+  one dark band y 10155-10167 between: 12 px in chip 2, 9-10 px in chip 1) or to the west (under line A's margin,
+  x 12296-12305) is not separated; drawn to the south. Both are node X, so only an isolated box would change
+  anything, and then the load would have no tie at all.
+- E3 (12265-12300 x 10181-10200). X's south edge beside the g1 poly's diagonal: the clean shot is pinkish under
+  line A's jog (field under metal) at (12286-12307, 10196-10208), while `sl0`'s open copy shows the diffusion
+  running to the poly with one line between. Drawn stepped, clear of the poly. Same nets; at most the g1 pull-down
+  is some px wider than drawn.
+- E4. The g1 pull-down of X is drawn 52 wide (x 12198-12250, the third run's D); the channel runs to about x 12262
+  (`px.py row 10221 12196 12300 3 all --comp mrarow`: diffusion south of the poly to x 12262, field from 12265).
+  Not redrawn (guide, section 3: lengths and widths are not redrawn for their own sake).
+- E5. Not changed, seen on the way: line B is at x 12333-12350 from y 10138 (the trace jogs it at y 10152); line A
+  is at x 12287-12305 for y 10210-10270 (drawn straight at 12276-12294: R64's kind); between the top band and the
+  g1 poly's run there is a pocket of field (12185-12200, 10168-10182), which at 8x looks like a stub of the riser
+  (`px.py col 12190 10146 10200 3 metal,metal1,acid --comp mrarow`: yellow-green, chip 2 stripped red = green).
+- E6 (B5, load 2's tie, still `?B 12306,10301:12324,10332`): read on the way, not redrawn. The block's upper part
+  reaches west to x 12311 (y 10276-10298) and its lower part, over the strip, only to x 12326; in the corner under the
+  upper part there is a small window (12313-12325, 10289-10298: dim orange in both metal shots, green in the clean
+  shot), one dark band y 10298-10304 below it, and below that a plain diffusion bar x 12310-12322 from the strip
+  (`px.py row` at y 10286, 10292, 10300, 10310, 10320 x 12268-12346; `sr_J6.png`). So the tie is probably a buried
+  contact at about (12308-12328, 10286-10304), 15 px north of the drawn `?B`, and the load's channel begins at
+  x 12326, not 12315. A green patch in the open is field by this array's legend and a box's floor by trap 26: it wants
+  a control of the same build before it is drawn firm.
 
 ## Survey
 
@@ -169,8 +289,8 @@ Second-run pieces (`mra_col2`):
     continues along the top and down the right side of the g1 pad, under the g1 poly
     (17/17, gate `g1`), to the VSS strip. As drawn: `m` is pulled to VSS when
     `NOT cin AND NOT q`.
-  - gate `cin` (57/23): `m` <-> the bottom part of R (`<bit>_rb`), whose continuation is not
-    resolved (B3).
+  - gate `cin` (57/23): `m` <-> the bottom part of R (old name `_rb`), whose continuation was not
+    resolved (B3) until run 5: it is on `_q_n`.
   `m` leaves to the right (port at x 12470); no load on it was found left of x 12470.
 - **Hold device (third run).** The poly from the pad on the tongue of the VSS land is the gate
   of a load-shaped device, W/L 16/82, between the q box and the lower of two diffusion
@@ -257,7 +377,6 @@ boundary). Per-row ports are given for the master row r5; add the row's dy (Surv
 | `rc_ci` | P | 11700, 12911 | in | leaves the region to the left |
 | `hc_ci` | P | 12215, 17016 | in | continues right |
 | `hsw_ci` | M/P | strap x 11967-11989, y 9035-9518 | ? | see A1 |
-| `<bit>_rb` | D | 12100, 10268 | ? | bottom part of R, internal; continuation not resolved (B3) |
 | gap-1 bus (6 poly lines) | P | y 9220-9425 at x 11700 | ? | not traced, pass under the rails |
 
 **Vertical lines through the rows, third run** (x measured on the median of the rows with
@@ -384,8 +503,8 @@ lines start inside the chain column.
   block's gate is on that pad (VSS if B7 holds). The poly along y 10097 ends at x 12344 and
   is followed by 12 px of green (field) before the box: the buried contact B6 does not
   exist. Remaining doubt: B7, and what net `z` is (C2).
-- B2 (12262-12410 x 10130-10200). Load 1, third-run readings (view `b2z.png`, profiles), **not
-  drawn**: gate block x 12350-12401, y 10142-10197 (open, orange; a dark line across it at
+- B2 (12262-12410 x 10130-10200). **Resolved in run 5: load 1 is the load of `_q_buf` = NOT `_q_n` (section "Run 5").** Load 1, third-run readings (view `b2z.png`, profiles), then not
+  drawn: gate block x 12350-12401, y 10142-10197 (open, orange; a dark line across it at
   y 10162-10170; bright where line B's margin covers its left end, x 12350-12360); VCC box
   with contact (12433,10172) on its right (now drawn, it also feeds load 3); output diffusion
   x 12325-12350, y 10170-10192. The block's upper part continues left as a poly arm over
@@ -399,7 +518,7 @@ lines start inside the chain column.
   node and where the node goes. Candidate: an inverter of `g1` (the g1 poly runs along its
   lower edge), which would give a restored copy of `q`; with B4 this is the place to look
   for the driver of `m` or of `z`.
-- B3 (12111-12140 x 10271-10310). The bottom part of R (`<bit>_rb`, below the cin gate) has a
+- B3 (12111-12140 x 10271-10310). **Resolved in run 5: a buried contact onto the g1 poly (section "Run 5").** Earlier text: the bottom part of R (old name `_rb`, below the cin gate) has a
   small tab at 12111-12132 x 10271-10282 towards the poly tab of the g1 pad (12127-12155 x
   10285-10308, dark-red blob in `acid1b`, orange in `acid`). Either R's bottom is a dead end
   (then the cin transistor does nothing), or it continues under that tab (a transistor gated
@@ -407,7 +526,7 @@ lines start inside the chain column.
   Drawn as a dead end with the tab as plain poly. A 7.5x view (`b3.png`) did not resolve it:
   a pale strip 12121-12127 x 10282-10307 lies between the rail-edge ghost and the poly tab,
   and below it (y 10309-10324) is field, so a straight run down into the VSS band is unlikely.
-- B4 (12140-12250 x 10153-10215). Third run, by profiles: the g1 device exists and is wider
+- B4 (12140-12250 x 10153-10215). **Resolved in run 5: the band is diffusion, drawn firm (section "Run 5").** Third run, by profiles: the g1 device exists and is wider
   than drawn before. Down x 12213 the clean shot is mauve (open diffusion) at y 10155-10175
   and again at y 10209-10230, with the g1 poly between; along y 10197 the g1 poly is bright
   (over a channel) under M1, x 12224-12248, and there is tan under M1 above it (y 10160,
@@ -675,7 +794,28 @@ From `c_top.png` (3.2x), `q4.png`, `t3.png`, `t4.png` and metal runs; master row
 
 ## Not done
 
-In the order that would pay most:
+**After run 5 (2026-11-30), in the order that would pay most** (the older list below is kept for its coordinates;
+its items 1-3 and 5 are done):
+
+1. **The cell's `?` items, which keep every equation of the counters "marked"** (`grep -n '^?' trace/mra.txt`), each
+   to be read at its place as run 5 read load 1's tie, with a control of the same build:
+   load 2's tie `?B 12306,10301:12324,10332` (B5; run 5's reading of where it really is: E6 above);
+   the chain column's `?P 11893,10258:11906,10290` (the tie of `_ci_n`'s load, A5);
+   `mra_col3`'s `?P 12509,10122:12529,10150` (load 3's tie, `_nx_g`) and `?P 12545,10268:12580,10283` (load 4's arm, `_nx_n`);
+   `mra_col4`'s `?P 12744,10050:12772,10066` with `?B 12752,10047:12774,10068` (`_m` onto the gate of `_m_n`'s pull-down),
+   `?D 12725,10225:12760,10262`, `?B 12984,10219:13024,10270` with `?D 12988,10238:13014,10280` (`_d`'s load tie and boot),
+   `?D 12744,9932:12758,9969` (z's jog). The claim of run 5 covered only x 12000-12480: claim the row's full width
+   (12000-13045 x 9880-10400) for these.
+2. `_mb` and the feedback device outside reset (`cnt_gab` is a reset copy): what the node's large poly and its left
+   leg (x 12797-12812 to y 10355, "purpose unknown") do; AMB-002 decides whether the master is static.
+3. The carry-in of each counter's bit 0 (`rc_ci`, `hc_ci`, `hsw_ci` with A1; in `ur` the chain poly of `sl0` and
+   `c4l0`): with run 5 it is the count enable, so its source says when a step pulse counts and when it only reloads.
+4. Net `z` (C2, R9), the line x 12285 (`cnt_la_*`, R8), R63, R64, the undrawn rails at the array's head, the wiring
+   channel and the routing channels: as below and in the Corrections sections.
+5. `ports.d/mra.txt` was first written in run 5 from the drawn ends; the Ports table above is the third run's and
+   partly superseded by the fourth run (`_q`, `_m_n`, `_m`, `_mb` are internal): bring the table into line with the file.
+
+Older list (third run), in the order that would pay most:
 
 1. **x 12770-13040 of every row** (readings under "Right-hand part"): nodes A and B and the
    Γ gate between them, the `ck_a` gate at x 12947, the large poly at 12803-12912 x

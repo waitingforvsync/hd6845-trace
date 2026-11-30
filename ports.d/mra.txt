@@ -1,0 +1,63 @@
+# Ports of mra (the mid-right array: the counters hc, rc, hsw). First written 2026-11-30 (run 5) from the drawn ends in
+# trace/mra.txt; the prose is the Ports table of notes/blocks/mra.md. Only wires with a definite drawn end.
+# NAME        LAYER  X,Y              DIR  note
+vcc           M      11893-11941,7130   -    VCC rail x 11893-11942 leaves north
+vcc           M      12935-12979,7130   -    wide rail x 12936-12978 leaves north (named vcc: drain of two loads per row)
+vcc           M      12230,17038-17066  -    VCC feed of the rails, on east (not followed here)
+vss           M      12056-12106,7130   -    VSS rail x 12055-12105 leaves north
+rc0           P      11690,12448-12470  out  row r10 only: the bit's line runs on west to a contact (11590,12460) on a metal x 11580-11600
+rc_ci         P      11690,12897-12925  in   carry-in of the row counter's bit 0, from the west
+hc_ci         P      12215,17005-17028  in   carry-in of hc's bit 0; the poly runs on east (not followed here)
+hsw_ci        M      11967-11989,9518   ?    the strap's drawn end over row r4's H1 blob and H2: no contact seen (ambiguity A1)
+cnt_la_a      M      12276-12294,7265   ?    drawn top end; the metal runs on to the contact (12285,7124) drawn in wl
+cnt_gab       P      11690,7200-7225    in   the poly row above row r0 that feeds the line x 12902 at (12889,7214); west end as drawn
+hsw_l3        M      12580-12594,7130   in   drawn top end of L3 of rows r0-r3; the real metal north of y 7378 is eof's piece hswl3 (R64)
+rc_l3         M      11640,12995-13015  in   west end of the metal along y 13005; eof's piece rcl3 runs on west
+ck_g6         M      12580-12594,16940  in   foot of L3 of rows r11-r18; eof's piece l3h joins it there
+ck_b          M      12493-12532,16893-16922  in   L1 meets the ck_b metal of trunks below row r18
+cnt_bus_a     P      13050,9178-9195    ?    bus line A, on east into the wiring channel
+cnt_bus_b     P      11640,9222-9240    ?    bus line B, west end as drawn (a contact at about (11656,9230), not drawn)
+cnt_bus_b     P      13050,9222-9240    ?    bus line B, on east into the wiring channel
+rc_ck_s       P      11640,9310-9328    in   bus line D: the row counter's slave clock, from the west
+rc_ck_m       P      11640,9351-9369    in   bus line E: the row counter's master clock, from the west
+h_eq_r2       P      11640,9397-9413    ?    bus line G, west end as drawn
+h_eq_r2       P      13050,9373-9391    ?    bus line F, on east into the wiring channel
+# per row: the bit as the rest of the chip sees it (the buffered master) and net z, east ends as drawn
+hsw3          P      13052,7271-7292   out  the bit's line (NOT _m_n), east into the wiring channel
+hsw2          P      13052,7748-7769   out  the bit's line (NOT _m_n), east into the wiring channel
+hsw1          P      13052,8225-8246   out  the bit's line (NOT _m_n), east into the wiring channel
+hsw0          P      13052,8702-8723   out  the bit's line (NOT _m_n), east into the wiring channel
+rc6           P      13052,9440-9461   out  the bit's line (NOT _m_n), east into the wiring channel
+rc5           P      13052,9917-9938   out  the bit's line (NOT _m_n), east into the wiring channel
+rc4           P      13052,10394-10415   out  the bit's line (NOT _m_n), east into the wiring channel
+rc3           P      13052,10957-10978   out  the bit's line (NOT _m_n), east into the wiring channel
+rc2           P      13053,11435-11456   out  the bit's line (NOT _m_n), east into the wiring channel
+rc1           P      13053,11912-11933   out  the bit's line (NOT _m_n), east into the wiring channel
+rc0           P      13053,12389-12410   out  the bit's line (NOT _m_n), east into the wiring channel
+hc7           P      13053,13040-13061   out  the bit's line (NOT _m_n), east into the wiring channel
+hc6           P      13053,13518-13539   out  the bit's line (NOT _m_n), east into the wiring channel
+hc5           P      13053,13994-14015   out  the bit's line (NOT _m_n), east into the wiring channel
+hc4           P      13053,14471-14492   out  the bit's line (NOT _m_n), east into the wiring channel
+hc3           P      13053,15014-15035   out  the bit's line (NOT _m_n), east into the wiring channel
+hc2           P      13053,15491-15512   out  the bit's line (NOT _m_n), east into the wiring channel
+hc1           P      13053,15968-15989   out  the bit's line (NOT _m_n), east into the wiring channel
+hc0           P      13054,16445-16466   out  the bit's line (NOT _m_n), east into the wiring channel
+hsw3_z        P      13050,7309-7331   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hsw2_z        P      13050,7786-7808   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hsw1_z        P      13050,8263-8285   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hsw0_z        P      13050,8740-8762   ?    net z (far side of the hold device), east into the wiring channel (R9)
+rc6_z         P      13050,9478-9500   ?    net z (far side of the hold device), east into the wiring channel (R9)
+rc5_z         P      13050,9955-9977   ?    net z (far side of the hold device), east into the wiring channel (R9)
+rc4_z         P      13050,10432-10454   ?    net z (far side of the hold device), east into the wiring channel (R9)
+rc3_z         P      13050,10995-11017   ?    net z (far side of the hold device), east into the wiring channel (R9)
+rc2_z         P      13051,11473-11495   ?    net z (far side of the hold device), east into the wiring channel (R9)
+rc1_z         P      13051,11950-11972   ?    net z (far side of the hold device), east into the wiring channel (R9)
+rc0_z         P      13051,12427-12449   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hc7_z         P      13051,13078-13100   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hc6_z         P      13051,13556-13578   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hc5_z         P      13051,14032-14054   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hc4_z         P      13051,14509-14531   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hc3_z         P      13051,15052-15074   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hc2_z         P      13051,15529-15551   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hc1_z         P      13051,16006-16028   ?    net z (far side of the hold device), east into the wiring channel (R9)
+hc0_z         P      13052,16483-16505   ?    net z (far side of the hold device), east into the wiring channel (R9)

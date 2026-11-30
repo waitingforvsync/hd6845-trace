@@ -271,8 +271,11 @@ P 12152,10281:12192,10314                 # lower poly pad
 C 12171,10296
 P 12127,10285:12155,10308                 # same poly, tab to the left of the pad (over field as far as seen)
 P 12175,10188:12192,10290                 # riser from the pad
-P 12175,10188:12300,10205                 # ... turns right at y 10188-10205, under M1, to under line A
-P 12281,10188:12303,10300                 # ... and down under line A into the buried contact on node y
+P [ 12175,10188 12277,10188 12303,10214 12303,10300 12281,10300 12281,10219 12267,10205 12175,10205 ]
+                                          # ... turns right at y 10188-10205, under M1; from x 12268-12277 it runs diagonally
+                                          # south-east under line A's jog (NE edge (12279,10190) -> (12297,10208), run 5:
+                                          # px.py rows y 10190-10214 on the row median) and down x 12281-12303 into the
+                                          # buried contact on node y. Drawn with a square corner until run 5 (same net).
 B 12279,10281:12313,10312                 # buried contact: g1 poly to the inverter output diffusion
 
 # --- inverter g1 = NOT q: pull-down gate is the poly that hangs from the M1 pad; load 2
@@ -346,15 +349,46 @@ P 12003,10337:12037,10372                 # pad
 C 12019,10353
 P 12003,10364:12470,10381                 # bottom line of the row (continues beyond x 12470); the same poly is
 N P 12460,10372 {}_nx                  #   the first agent's "H0" along the top of the next row
-N D 12100,10268 {}_rb                 # bottom part of R: where it goes on is not resolved (ambiguity B3)
+# Run 5 (2026-11-30), B3 resolved: the bottom part of R (old name {}_rb) runs on south, east of the rail, into a
+# buried-contact box (outline x 12112-12142, y 10276-10306) with the tab of the g1 pad's poly: it is on {}_q_n.
+# Read in both metal shots and chip 2's stripped shot (the clean shot is inverted in this open group, trap 28):
+# col x 12126: R's bottom plain to y 10272, ONE dark line y 10272-10281 (9 px), the box's interior plain y 10282-10296,
+# dark y 10297-10307, field, then the VSS band from y 10324; row y 10292: interior x 12122-12132, dark 12133-12142,
+# the poly tab (orange) x 12143-12154. The same picture as the buried contact on q's neck (12234-12266, 10010-10038).
+D 12119,10270:12135,10302                 # R's bottom on south into the box
+B 12116,10281:12140,10305                 # buried contact: R's bottom to the g1 poly tab (P 12127-12155 above)
 
 # --- VSS diffusion ring around the g1 pad: bottom band, right strip, (top band)
 D 12100,10325:12220,10356                 # bottom band, joins the VSS box at (12068,10335)
 D 12205,10210:12222,10330                 # strip up the right side: source of the q pull-down
 D 12198,10153:12250,10215                 # third run: diffusion above and under the g1 poly, x 12198-12250 (mauve above and below the
                                           # poly down x 12213; the poly is bright = over a channel under M1, x 12224-12248 along y 10197)
-?D 12079,10153:12222,10168                # band along the top to R: tan at x 12084-12136, mauve at 12196-12212 along y 10160, but olive-tan
-                                          # (neither field pink nor clean tan) at x 12140-12184 under the g1 metal: still uncertain
+D 12079,10153:12222,10166                 # band along the top from R to the diffusion north of the g1 poly. Firm since run 5
+                                          # (was ?D, ambiguity B4): under the g1 metal the clean shot is tan 193/178/126 for
+                                          # x 12128-12180 (field under the same metal 40 px south is pink 196/120/131); in the
+                                          # 14 px gap between the rail and the g1 metal both metal shots are plain with red
+                                          # over green by 35 and no edge line (px.py row 10160 12098 12132 2); in the open
+                                          # x 12196-12212 diffusion in both metal shots. A pocket of field (12185-12200,
+                                          # 10168-10182) lies between the band and the g1 poly's run (px.py col 12190).
+
+# --- node X = {}_q_buf (run 5): the diffusion north of the g1 poly's run is one region from R's top to load 1.
+# West of x 12250 it is the D above; east of M1 it runs on under the gap (no edge line between M1's and line A's own,
+# px.py col 12262), under line A (tan, no ring, no specks: no contact of cnt_la_a) and, beyond line A's single edge
+# line x 12293-12301, as load 1's output diffusion (px.py row 10173 12284 12332 2: plain in both metal shots to line B).
+# In `ur`'s row sl0 no line A covers the cell: there the region is one plain area in both metal shots from M1's edge
+# to line B, no line across it (px.py row 10739 3477 3525 3 at that row = y 10173 here), bounded south by the g1 poly.
+# Under line A's diagonal NE of the g1 poly the clean shot is pinkish here (12286-12307, 10196-10208): the south edge
+# is drawn stepped there, 8-19 px clear of the drawn poly (the edge between y 10181 and the poly is not resolved; same nets).
+D [ 12245,10153 12304,10153 12304,10168 12347,10168 12347,10194 12298,10194 12298,10181 12245,10181 ]
+N D 12275,10166 {}_q_buf
+# --- load 1 (run 5; ambiguity B2): VCC box (12433,10172) of mra_col3 -> strip under the gate block -> X
+D 12340,10169:12410,10194                 # strip: X | channel 25/50 under the block | VCC box (D 12405,10150:12475,10198)
+P 12350,10142:12400,10206                 # gate block: over field y 10142-10165, over the strip y 10169-10194 (px.py col 12354:
+                                          # duller salmon / edge / bright 248/172/114 / edge under line B's margin)
+P 12318,10139:12356,10162                 # its arm west under line B (salmon over field) into the tie box
+D 12308,10138:12330,10172                 # the tie box's floor, one piece with X's north edge: a single dark band y 10155-10167
+                                          # between the box's centre and the output diffusion (px.py col 12311), no plain ground
+B 12306,10136:12332,10162                 # tie box (outline 12306-12332 x 10136-10160): load 1's gate on X
 @end
 
 @inst mra_col2 0,-2646 tag=hsw3

@@ -141,18 +141,18 @@ in brackets).
 |---|---|
 | `hc#`, `rc#`, `hsw#`, `sl#`, `c4l#` | the bit as the rest of the chip sees it: the buffered **master** (node n1). The comparators compare this, not the slave |
 | `hc#_q`, `rc#_q`, `hsw#_q`, `sl#_q`, `c4l#_q` | slave latch (q): takes `_d` on the slave clock |
-| `*_q_n` | NOT `_q` (g1) |
+| `*_q_n` | NOT `_q` (g1); also the selector's input for "toggle" (the bottom of the diffusion R ends in a buried contact on this poly: `mra` run 5) |
+| `*_q_buf` | NOT `_q_n` (node X): the slave restored by a second inverter (load 1 and a pull-down under the metal of `_q`), the selector's input for "keep" (`mra` run 5, 2026-11-30) |
 | `*_m` | master latch node (a): takes `_nx_g` on the master clock |
 | `*_mb` | node b, joined to `_m` through a pass transistor gated by `cnt_gab`; gate of the feedback device from `_d` to `_m` |
 | `*_m_n` | NOT `_m` (p3) |
 | `*_d` | NOT `_m_n`: the copy of the master that the slave gate passes to `_q` (d) |
-| `*_nx` | next-value node of the bit (m): pulled low through networks of the carry and `_q`; its pull-up and one branch are not resolved, so the next-state function is not extracted |
+| `*_nx` | next-value node of the bit (m): the output of a two-way selector on one diffusion, joined to `_q_buf` while `_ci_n` is high and to `_q_n` while the carry-in is high, so `_q` XOR carry-in; it has no pull-up of its own (`notes/blocks/mra.md`, "Run 5", 2026-11-30; marked by the cell's load ties) |
 | `*_nx_n` | NOT `_nx` (nb) |
 | `*_nx_g` | NOR(L3 line, `_nx_n`) (na): the next value, forced low while the counter's L3 line is high |
 | `*_ci_n` | NOT carry-in of the bit (n2) |
 | `*_co` | carry out of the bit = carry-in AND `_q` (x); carry-in of the next row up |
 | `*_tab` | a diffusion tab pulled low by `_q_n` (spare finger); in rows r7-r10 and r15-r18 it is on the look-ahead line |
-| `*_rb` | lower part of the diffusion R in the `_nx` network; its continuation is not resolved |
 | `*_z` | far side of the weak always-on device from `_q`; ends as a free stub as traced (re-read item R9) |
 | `*_md`, `*_mt` | metal straps between a row and its neighbour in the chain column (lower, upper); their joins are in `notes/blocks/mra.md` |
 | `hc_ci`, `rc_ci`, `hsw_ci` | carry-in of each counter's bit 0. Sources not traced |
@@ -1315,3 +1315,8 @@ datapath s1...s7, s0 became b0...b6, b7.
 | lc2_w8646 | clk_lc | |
 | lc3_m5756 | clk_w | |
 | busl_x6820 | clk_w | |
+| hc#_rb | hc#_q_n | hc7_rb -> hc7_q_n (`mra` run 5, 2026-11-30: the lower part of the diffusion R ends in a buried contact on the poly of `_q_n`) |
+| rc#_rb | rc#_q_n | rc0_rb -> rc0_q_n (`mra` run 5, 2026-11-30: the lower part of the diffusion R ends in a buried contact on the poly of `_q_n`) |
+| hsw#_rb | hsw#_q_n | hsw3_rb -> hsw3_q_n (`mra` run 5, 2026-11-30: the lower part of the diffusion R ends in a buried contact on the poly of `_q_n`) |
+| sl#_rb | sl#_q_n | sl0_rb -> sl0_q_n (`mra` run 5, 2026-11-30: the lower part of the diffusion R ends in a buried contact on the poly of `_q_n`) |
+| c4l#_rb | c4l#_q_n | c4l3_rb -> c4l3_q_n (`mra` run 5, 2026-11-30: the lower part of the diffusion R ends in a buried contact on the poly of `_q_n`) |
