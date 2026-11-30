@@ -24,7 +24,7 @@ has been simulated: nothing has been.
   is clocked by one side of a latch in the bottom-centre logic that the main clock `ck_out`
   gates (marked; the table under Counters).
 - *How is each counter reset?* **Open for every counter.** The cell's next-value network
-  is not fully extracted. (For the horizontal counter the clear line L3 is traced to its source since 2026-11-29: the latched R0 match, buffered by two inverters of the clock block's gate row; firm for the wire to the foot of the line, marked for what it carries; "Reset", under Counters.) One candidate mechanism is known (below), and for the 4-bit
+  is not fully extracted. (For the horizontal counter the clear line L3 is traced to its source since 2026-11-29: the latched R0 match, buffered by two inverters of the clock block's gate row; firm for the wire to the foot of the line, marked for what it carries; "Reset", under Counters. For the horizontal sync width counter `hsw` the same line's driver is traced since 2026-11-30: two inverters on the band `wl_h0`, whose own source is open.) One candidate mechanism is known (below), and for the 4-bit
   counter `c4l` the line that would do it is traced to its driver, a latch in the top-left
   logic (below, "Reset"); for the scan line counter `sl` it is traced too, to an inverter of
   the row counter's step logic (marked: `sl_l3` = NOT `rcs_u3288`, through a thin metal that
@@ -111,8 +111,8 @@ Inside a counter:
 **Reset.** Not established for any counter. What is known: in every bit the value on
 its way to the master passes a gate `NOR(L3, …)`, so while the counter's line "L3" is
 high the master is loaded with 0 (marked). For `hsw` that line
-arrives from outside the counter and its source is open; it is the candidate for a
-synchronous clear (for `c4l`, `sl` and, since 2026-11-30, `rc` the source is traced: the next three paragraphs). For `hc` the same line (an open join until 2026-11-29) was believed to be `ck_a`, which would have made it part of the clocking there and not a clear. **It is `ck_g6`** (`notes/blocks/eof.md`, run 73 for the gate, run 74, piece `l3h`, for the wire, 2026-11-29; Clocks, second row): the bus line of the clock gate row's g6, which is not on `ck_a`, ends on a pad whose poly runs 1,520 px north under the bottom bus field, with no tap, onto a contact pad at the foot of `hc`'s line L3, so `hc#_nx_g` = NOR(`ck_g6`, `hc#_nx_n`) in all eight bits. `ck_g6` is `eof_w17734` buffered twice (two slow inverters), which is NOT `rst_lat` = NOT `rst_a` AND `h_eq_r0_q`: the latched R0 match outside reset. So **`hc`'s masters are loaded with 0 in the character after the one in which the count matched R0: a synchronous clear at the end of the scan line, the first counter clear traced to its source**; during reset `rst_a` holds the line low, so this line does not clear `hc` in reset. Firm for the two inverters and for the wire from g6 to the foot of line L3 (`tools/unsure.py --equations ck_g6`; two readings without `?`: no tap at the 32 crossings and the pad's metal being L3's, the block's Ambiguities 234, 235); L3 itself, up through the eight rows, is as `mra` drew it: a thin metal drawn plain over a buried-contact box in each row, where the photos cannot show it (the block's Ambiguity 238; by the rule of the top-left logic, R41, those stretches would be marked: re-read item R63; the line is also drawn straight where its metal jogs, R64); **marked** for what the line carries (`rst_a_n`'s load tie, AMB-068; `h_eq_r0`'s sense on a match, not re-read) and for the cell (`hc#_nx_g`'s equation rests on the counter cell's uncertain items; what the master loads while L3 is low is the open next-value network).
+arrives from outside the counter; it is the candidate for a
+synchronous clear (for `c4l`, `sl` and, since 2026-11-30, `rc` the source is traced, and for `hsw` its driver, two inverters on a signal whose own source is open: the next four paragraphs). For `hc` the same line (an open join until 2026-11-29) was believed to be `ck_a`, which would have made it part of the clocking there and not a clear. **It is `ck_g6`** (`notes/blocks/eof.md`, run 73 for the gate, run 74, piece `l3h`, for the wire, 2026-11-29; Clocks, second row): the bus line of the clock gate row's g6, which is not on `ck_a`, ends on a pad whose poly runs 1,520 px north under the bottom bus field, with no tap, onto a contact pad at the foot of `hc`'s line L3, so `hc#_nx_g` = NOR(`ck_g6`, `hc#_nx_n`) in all eight bits. `ck_g6` is `eof_w17734` buffered twice (two slow inverters), which is NOT `rst_lat` = NOT `rst_a` AND `h_eq_r0_q`: the latched R0 match outside reset. So **`hc`'s masters are loaded with 0 in the character after the one in which the count matched R0: a synchronous clear at the end of the scan line, the first counter clear traced to its source**; during reset `rst_a` holds the line low, so this line does not clear `hc` in reset. Firm for the two inverters and for the wire from g6 to the foot of line L3 (`tools/unsure.py --equations ck_g6`; two readings without `?`: no tap at the 32 crossings and the pad's metal being L3's, the block's Ambiguities 234, 235); L3 itself, up through the eight rows, is as `mra` drew it: a thin metal drawn plain over a buried-contact box in each row, where the photos cannot show it (the block's Ambiguity 238; by the rule of the top-left logic, R41, those stretches would be marked: re-read item R63; the line is also drawn straight where its metal jogs, R64); **marked** for what the line carries (`rst_a_n`'s load tie, AMB-068; `h_eq_r0`'s sense on a match, not re-read) and for the cell (`hc#_nx_g`'s equation rests on the counter cell's uncertain items; what the master loads while L3 is low is the open next-value network).
 
 **For `c4l` the line's source is traced** (`notes/blocks/tl3.md`, run 11): `c4l_l3` is
 `c4l_l3` = NOT `tl4_w4243` (the equation is firm since `tl4` run 16, 2026-11-29: the strong inverter's load tie is read at its own place, `notes/blocks/tl4.md`, "The NOR's tie and the strong inverter's tie"; it also goes east under the ground plane onto the top-centre bus track y 2554, `c4l_l3`: `notes/blocks/tlb.md`, firm), the inverse of the latch in the vertical control's right
@@ -162,6 +162,20 @@ traced: that this is the row counter's clear at the end of the frame. **The same
 branch of the thin metal ends on the data pad of the latch unit a in the bottom-centre logic's east column
 (`bc2_w14876` = NOT `tl5_w2722`), whose enable and output make the set input of the latch behind the
 left-centre ripple counter's clock ("Not established at all", the end-of-frame item).
+
+**For `hsw` the line's driver is traced, not yet its source** (`notes/blocks/eof.md`, run 76, piece `hswl3`,
+2026-11-30): the metal of the 4-bit counter's line L3 ends 50 px north of the top of the mid-right array on
+a pad whose poly is the output of a unit under the array's VSS rail that nobody had drawn: two inverters in
+series, **`hsw_l3` = NOT `wl_h0_n`, `wl_h0_n` = NOT `wl_h0`** (firm, both: no uncertain item; `tools/unsure.py
+--equations hsw_l3`), the second a strong one (pull-down 133/24, load 68/37). So `hsw#_nx_g` =
+NOR(`hsw_l3`, `hsw#_nx_n`) in the four bits: while `wl_h0` is high the counter's masters are loaded with 0
+(marked by the counter cell's own uncertain items, as for the other counters). The input of each inverter
+carries a large diffusion (432 x 81 and 432 x 86 px) with no gate on it and no contact, joined by a tail and
+a buried contact; believed capacitors, which would make the unit a delay of two slowed stages (the block's
+Ambiguity 242; nothing in the extraction says how slow). **Open**: what `wl_h0` is. It is the poly band H0
+above the counters (`notes/blocks/wl.md`), with this one gate and no driver in the trace; its other end
+leaves north at (11353,6930). The line's own thin metal up through the four rows is as `mra` drew it
+(re-read items R63, R64).
 
 **Reset from the pins** (`notes/blocks/eof.md`, piece `x1`; the gates are `lc1`'s). The buffered
 RES and LPSTB lines run south out of the top-left logic in its poly bus and end on the two

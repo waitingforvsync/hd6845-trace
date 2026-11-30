@@ -1913,6 +1913,32 @@ transistor, no uncertain item; **one join: `ck_g6` is the horizontal counter's l
   what the notes' Not done left out (an undrawn wire of another net inside the claimed strip; six more undrawn
   wide metals over the rows), confirmed and written into Not done; the trace is unchanged, connections identical.
 
+**Run 76** (richtw1's session, Claude Fable 5.2, claimed 2026-11-30 08:53 +0100, re-scoped at 08:55 and 09:06 when
+the route and the unit's extent were known; piece `hswl3`; 4 transistors, no uncertain item). Item (a) of the list
+after run 75: `hsw_l3`, line L3 of the 4-bit counter (rows r0-r3 of the mid-right array), which `mra` left as
+"leaves north past y 7130".
+
+- **The line ends 50 px north of `mra`'s drawn end, on the output of a unit nobody had drawn** (traced). Its
+  metal (x 12603-12615 at the top of the array, not x 12580-12594 as `mra`'s straight line has it; it steps
+  across at y 7372-7384) turns east at y 7080-7092 onto a pad with a contact (12651,7083), and the pad's poly
+  runs 30 px east under the edge of the array's VSS rail onto a buried-contact box at the corner of a drain.
+- **The unit is two inverters in series under and beside that rail** (traced; x 12560-12990, y 6850-7120):
+  `wl_h0_n` = NOT `wl_h0` (pull-down 50/22, a weak load 21/91) and **`hsw_l3` = NOT `wl_h0_n`** (pull-down
+  133/24, a strong load 68/37). Its input is `wl`'s band H0, whose row runs on east from `wl`'s port
+  (12360,6952) for 265 px and ends by turning north into a buried-contact box at the west end of the first
+  gate row. So **the 4-bit counter's L3 is `wl_h0`, buffered by two inverters**, and the extraction gives
+  `hsw#_nx_g` = NOR(`hsw_l3`, `hsw#_nx_n`) for the four bits (marked by the counter cell's own uncertain items).
+- **Each inverter's input carries a large diffusion with no gate and no contact** (traced): 432 x 81 px on
+  `wl_h0` and 432 x 86 px on `wl_h0_n` (x 12094-12525), each joined to its net by a tail and a buried contact.
+  They lie under the array's VCC rail (x 12408-12460) and the edge of its VSS rail (x 12065-12115) without a
+  contact (Ambiguity 242). Believed, not traced: junction capacitors that delay the line (about 35,000 px2
+  each, against about 1,100 px2 for the first pull-down's gate).
+- **`wl_h0` is not followed here**: in the whole trace it has this one gate and no driver; its other end is
+  `wl`'s port (11353,6930), going north into `amr`'s band.
+- **Checks**: full extraction 2,528 nets (2,527 before: `wl_h0_n` is new), 4,935 transistors (4,931), 0 errors,
+  0 warnings; `tools/unsure.py --equations hsw_l3` and `wl_h0_n`: FIRM; `tools/signals.py`: 0 names outside
+  the glossary, 0 open joins.
+
 ## Inventory
 
 | Piece | Where | What |
@@ -2056,6 +2082,7 @@ transistor, no uncertain item; **one join: `ck_g6` is the horizontal counter's l
 | `u17690`, the second inverter of `rst_lat` (run 70) | x 10420-10775, y 17630-17765; the metal x 10434-10448, y 17734-18010 | diffusion (10546-10588, 17634-17736) under run 52's gate row y 17682-17698 (42/16) with the rail contact (10560,17652); west exit: neck (10519-10550, 17723-17735), tab (10490-10522, 17722-17742), buried contact (10482-10518, 17718-17746), poly neck y 17725-17743 to the end pad (10422-10456, 17717-17751) with a contact (10439,17734); output metal south to the port (10441,18010); load: the node east of the rail (10586-10626, 17716-17738) and (10610-10626, 17716-17753), arm (10612-10626, 17686-17720), strip (10622-10730, 17684-17708) under the plate (10628-10722, 17664-17730) (24/94), VCC box (10724-10770, 17684-17732) with the contact (10743,17706); tie: the plate's leg (10638-10666, 17728-17752), tab (10624-10660, 17738-17756), buried contact (10634-10668, 17738-17760); the two rails over the unit |
 | `t10484`, the thin metal x 10477-10491 (run 70; wiring) | x 10477-10491, y 16238-17766 | metal y 16277-16501, y 16537-16977 (`eof_w16213`) and y 17015-17458, y 17492-17717, y 17754-17766 (`lc2_w8450`); `?M` over the boxes at y 16238-16279, y 16499-16539, y 17456-17494, y 17715-17756; nothing at y 16977-17015 |
 | `o734`, `eof_w17734`'s wire to the clock block's bus piece (run 71; wiring) | the metal x 10434-10448, y 18010-18307; x 10464-10914, y 18280-18314; x 10880-10914, y 18306-18484 | the thin metal on south to a corner (10441,18300) and an arm east onto the pad (10482,18297) (contact); the poly row y 18288-18306 east over field under the VSS rail x 10548-10598, the VCC rail x 10722-10770 and the thin metal x 10804-10817 to x 10907; a column x 10889-10907 south under bus line L4 (y 18375-18393) and the bus metal y 18420-18438 into the pad (10895,18468) (`trunks`' contact; bus line L6's left piece east to gate g5 of the clock block) |
+| `hswl3`, the driver of the 4-bit counter's line L3 (run 76) | x 12094-12985, y 6851-7117; the line's metal x 12580-12616, y 7080-7400 | line: metal from `mra`'s x (12587,7400) by a step at y 7378 to x 12603-12615, north to y 7086, east onto the pad (12634-12672, 7062-7100) with a contact (12651,7083); the pad's poly y 7072-7094 east to the box (12700-12724, 7062-7092). First inverter: gate row y 6899-6921 (x 12600-12808) over the diffusion column (12752-12802, 6853-6957) with the rail contact (12768,6873); drain neck (12716-12760, 6938-6952) to the box (12700-12724, 6938-6968); drain east (12795-12822, 6930-6957) into the strip (12816-12835, 6903-6978) and (12816-12878, 6956-6980); tie box (12852-12882, 6953-6984); plate (12841-12932, 6887-6950) over the strip (12826-12945, 6903-6924); VCC box (12938-12985, 6900-6955), contact (12950,6925). `wl_h0`: row y 6943-6964 (x 12355-12625), its end north (12601-12624, 6905-6950), box b1 (12596-12626, 6899-6924), tail (12520-12622, 6903-6921), large diffusion (12094-12525, 6851-6932). `wl_h0_n`: block (12644-12722, 6942-6965), column (12644-12667, 6942-7052), band (12580-12667, 6986-7008), leg (12580-12602, 6986-7052), box b2 (12576-12604, 7030-7054), tail (12520-12600, 7033-7051), large diffusion (12094-12525, 6999-7085), gate row y 7028-7052 (x 12644-12853). Second inverter: diffusion (12700-12833, 7008-7076) with the contact box (12752-12802, 6987-7015) and contact (12769,7005), SW tail (12700-12742, 7052-7090), drain east (12810-12888, 7060-7085), tongue (12838-12864, 7070-7102) under the tie box (12836-12866, 7074-7106), the plate's foot (12840-12930, 7096-7117), plate (12895-12932, 7003-7117) over the band (12880-12945, 7019-7087), VCC box (12938-12985, 7018-7086), contact (12953,7050). Rails: VSS x 12696-12744 from y 6820, widened to x 12692-12806 at y 6848-7135, to y 7140; VCC metal x 12930-12982, y 6830-7135. Four transistors: 50/22, 21/91 (load), 133/24, 68/37 (load) |
 
 The bundle left of the right datapath has tracks L0..L11 at x 13348 + 43.4 k.
 
@@ -7187,6 +7214,52 @@ are from `tools/eof_xw.py` (the bright run across the metal in both chips, 11-14
 gates. `@alias tl5_w2722 rc_l3`, `@alias tl5_w2722 bc2_w14912` in `trace/eof.txt`: the renames in
 `trace/mra.txt` and `trace/bc2.txt` are the refresh's.
 
+### Run 76: the 4-bit counter's line L3 is `wl_h0` through two inverters (piece `hswl3`)
+
+Region x 12050-13000, y 6820-7140 (the unit) and x 12570-12630, y 7140-7400 (the line). Four transistors.
+Images `cache/scratch/eof/r76_*.png`; every measurement with its command in `cache/scratch/eof/survey.md`
+("Run 76"). Edges were placed with `tools/eof_edges.py` (the dark edge lines a cut crosses, in both metal shots).
+
+**Registration under this rail.** Under the VSS rail the clean shot lies about 4 px south of chip 2's frame:
+the first gate row is y 6899-6921 in chip 2's metal shot west of the rail (`eof_edges.py v 12660 6880 6940`)
+and y 6903-6926 in the clean shot under it (`railprof.py 12758 12795 6838 7100`); the second, y 7028-7052
+against y 7033-7057. What is seen only under the rail (the diffusion boxes) is drawn 4 px north of where the
+clean shot has it.
+
+| Part | Where | How it was read |
+|---|---|---|
+| the line's metal | x 12603-12615 from the step (y 7372-7384, onto `mra`'s x 12580-12592) north to y 7086; an arm y 7080-7092 east to the pad | `eof_xw.py v 12605 7092 .. 7450` and `v 12598 7360 .. 7500` (bright run x 12603-12615 down to y 7370, x 12586-12610 at y 7378, x 12580-12591 from y 7396); `eof_xw.py h 7082 12600 .. 12630` (the arm y 7080-7092); `r76_o4` (2.4x, both chips), `r76_jog` (5x, three shots); Ambiguity 245 |
+| pad with a contact | poly box x 12634-12672, y 7062-7100; contact (12651,7083) | ring and bright centre (x 12644-12658, y 7077-7089) in both metal shots, the arm arriving from the west (`eof_edges.py v 12651 7045 7120`, `h 7082 12625 12700`); a hole in the clean shot (`px.py row 7080 12622 12742 4 all`: 165/164/97, 169/175/107 at x 12650-12654 between salmon 211-231/153-167/105-128); `r76_k1`, `r76_b2` (4.1x, three shots) |
+| the pad's poly east | y 7072-7094, x 12672-12722 | orange in both metal shots at x 12671-12688 (`eof_edges.py h 7082 ...`: 150/109/50 and 147/85/46; `v 12680 7050 7110`: edges y 7068-7075 and y 7092-7099), salmon under the rail's margin; `r76_j2` (4.3x, three shots) |
+| box on the second drain's SW corner | x 12703-12722, y 7062-7090 | Ambiguity 244 |
+| second inverter | diffusion x 12700-12833 under the rail: contact box (12752-12802, 6987-7015) with the contact (12769,7005), source y 7008-7028, gate row y 7028-7052, drain y 7052-7076 (to y 7090 at x 12700-12742) | `r76_r1` (3.7x, clean shot and chip 1's metal shot): tan boxes with dark outlines, the gate row bright salmon over the whole width, specks of the contact in the clean shot and a ring in both metal shots; `railprof.py 12758 12795 6838 7100`, `12705 12740 6890 7100`, `12695 12835 7056 7074 --horizontal`; east end: `eof_edges.py v 12820 7000 7122` (source y 7015-7023, poly y 7030-7050, drain y 7058-7081) and `r76_j1` (4.5x, three shots): the diffusion's edge crosses the row at x 12833 and the row ends rounded at x 12853 |
+| its load | drain band y 7060-7085 east of the rail (x 12810-12888) into the band y 7019-7087 under the plate x 12895-12932 (y 7003-7117), a box under the VCC metal (12938-12985, 7018-7086) with the contact (12953,7050); tie box (12836-12866, 7074-7106) on the drain band's south side, the plate's foot y 7096-7117 west into it | `r76_e2`, `r76_e3` (3.6x, four shots), `r76_t2` (5.4x, chip 2's two shots), `r76_j3` (4.1x, three shots: ring in both metal shots, pits in the clean shot); `eof_edges.py v 12820 .. 12886 7000 7122 --half 1` (seven columns); `px.py pt 12860,7040 12885,7050 all`: chip 2's stripped shot red minus green 2 at (12860,7040) (field: the band begins at x 12880) and 18 at (12885,7050) |
+| `wl_h0_n`'s poly | gate row y 7028-7052 west out of the rail to a column x 12644-12667 (y 6942-7052); block y 6942-6965 east into the box on the first drain; band y 6986-7008 and leg x 12580-12602 to the box b2 | orange without a break in chip 2's two shots (`r76_k1`, `r76_k2`, 3.9x, four shots; `px.py col 12659 6928 7060 4 metal,acid`; `col 12592 6968 7068 4 all`; `eof_edges.py h 6990`, `h 7012`, `v 12670`, `v 12680`); a field hole x 12667-12690, y 6965-7028 between the column and the rail |
+| box b2 and the second large diffusion | box x 12578-12601, y 7033-7051 (frame to x 12566-12614, y 7020-7064); tail y 7033-7051; diffusion x 12094-12525, y 6999-7085 | `px.py row 7040 12540 12712 4 metal,acid,acid1b`; `eof_edges.py v 12300`, `v 12500`, `h 7060 ...`; `px.py pt 12350,7040 12500,7040 12550,7040 all` (chip 2's stripped shot red minus green 12, 16, 24 against -1 to 2 on field at (12350,6980), (12560,6870), (12560,6975), (12630,7040)); tan under the VCC rail, pink between the two diffusions (`r76_v1`); `r76_w1`, `r76_w2`, `r76_o3` |
+| box on the first drain | x 12702-12722, y 6940-6966 (chip 2's frame) | Ambiguity 244; `px.py row 6936 .. 6956 12698 12762 4 acid1b,metal1,metal` (five rows) |
+| first inverter | diffusion column x 12752-12802: contact box y 6853-6899 with the contact (12768,6873), gate row y 6899-6921, drain y 6921-6957; neck y 6938-6952 west to the box | `r76_r1`; the gate row is bright salmon over the column and paler over field west of it; `px.py row 6912 12776 12848 3 all`: the row ends at x ~12808 and x 12824-12833 is plain in all four shots (no poly on the strip) |
+| the drain east into the load | under the rail's east edge at y 6930-6957; strip x 12816-12835 (y 6903-6978); east along y 6956-6980 into the tie box (12852-12882, 6953-6984); strip y 6903-6924 under the plate (12841-12932, 6887-6950) to the box under the VCC metal (12938-12985, 6900-6955) with the contact (12950,6925) | Ambiguity 243; `r76_e2`, `r76_e3`, `r76_t1` (5.4x), `r76_j3` |
+| `wl_h0`'s row | y 6942-6965 from `wl`'s end (12360,6952) to x 12625; its end north x 12601-12624 into box b1 | `eof_edges.py h 6954 12350 12640` (orange 12350-12621, the VCC rail's metal over x 12406-12466, end x 12622-12628), `v 12380`, `v 12480`, `v 12575`; `eof_tee.py h 6943 6964 12365 12590`: none; `px.py row 6952 12612 12732 4 all`: field x 12630-12640 between the row's end and `wl_h0_n`'s block; `px.py col 12610 6886 6972 3 all` (the end runs into the box; a 3 px line at y 6934 is the box's frame, absent in chip 1's metal shot) |
+| box b1 and the first large diffusion | box x 12600-12622, y 6902-6921 (frame x 12591-12633, y 6893-6934); tail y 6903-6921; diffusion x 12094-12525, y 6851-6932 | `eof_edges.py h 6912 12540 12700`; `px.py col 12580 6890 6972 3 all` (the tail is diffusion: chip 2's stripped shot red minus green 19-20, blue 72-84 in chip 2's metal shot, against the row's 52-65); `px.py pt 12350,6890 12580,6912 all` (17, 18) |
+| the rails | VSS: x 12697-12744 from the north, x 12692-12806 over the unit (y 6848-7135), on south as `mra`'s rail; VCC metal x 12930-12982, on south as `mra`'s | `eof_xw.py v 12740 6845 .. 7260 --half 70`, `v 12955 6880 .. 7160 --half 45`; `r76_o5` (1.5x, both chips, all traces): both run on to `mra`'s drawn ends; `textmap.py 12686 6800 12812 6850 4` and `12920 6800 12992 6850 4`: the bus row y 6816-6832 passes under both without a contact |
+
+**The net as extracted** (`.venv/bin/python tools/netlist.py`):
+
+    wl_h0_n   = NOT wl_h0                        (firm; pull-down 50/22, load 21/91)
+    hsw_l3    = NOT wl_h0_n                      (firm; pull-down 133/24, load 68/37)
+    hsw#_nx_g = NOR(hsw#_nx_n, hsw_l3)   # = 0..3   (the four 40/22 pull-downs of mra's rows r0-r3, at x 12589;
+                                                  marked by the counter cell's own uncertain items)
+
+`hsw_l3` has one driver and these four gates. `wl_h0` has one gate (the first inverter), the first large
+diffusion, and no driver in the trace: its row comes from `wl`'s band H0 (y 7030-7048 west of x 12060), whose
+west end leaves north at (11353,6930) into `amr`'s band. `wl_h0_n` has the second inverter's gate and the
+second large diffusion.
+
+**Believed, not traced**: the two large diffusions are capacitors (Ambiguity 242), so the unit is a delay:
+the 4-bit counter's masters are loaded with 0 while `wl_h0` is high, and the line follows `wl_h0` late by
+two slowed stages. Whether `wl_h0` is the horizontal sync's start (R2's match, the counter being the sync
+width counter by `amr`'s reading) is open until `wl_h0`'s driver is found.
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -7364,11 +7437,17 @@ driver lies; the other three lead to the loads.
 | `tl5_w2722` | poly | (7550, 14341-14360) | in | piece `rcl3` (run 75): `busl`'s row y 14350 (its port (7550,14339-14361)); the driver is `tl5`'s strong inverter |
 | `tl5_w2722` | metal | (11640, 12999-13014) | out | piece `rcl3` (run 75): onto `mra`'s metal `M 11640,13005 x11780` (its name `rc_l3`): line L3 of the row counter |
 | `tl5_w2722` | metal | (10390-10404, 14906) | out | piece `rcl3` (run 75): onto `bc2`'s pad metal at (10395,14912) (its name `bc2_w14912`): the data of `bc2`'s latch unit a |
+| `wl_h0` | poly | (12355-12360, 6943-6964) | in | piece `hswl3` (run 76): onto `wl`'s row `P 12042,6943:12360,6962` (band H0; `wl` has no ports file; its notes give the end as (12360,6952)); the driver lies beyond `wl`'s other end (11353,6930) |
+| `hsw_l3` | metal | (12580-12594, 7400) | out | piece `hswl3` (run 76): onto `mra`'s line L3 of rows r0-r3 (`M 12587,7130 y9196`), at the foot of the step where the real metal reaches `mra`'s x |
+| `vss` | metal | (12696-12744, 6820) and (12696-12744, 7140) | - | piece `hswl3` (run 76): the mid-right array's VSS rail over the unit; runs on north, and south onto `mra`'s rail (drawn from y 7265) |
+| `vcc` | metal | (12930-12982, 6830) and (12930-12982, 7135) | - | piece `hswl3` (run 76): the VCC metal over the two loads' contacts; runs on north, and south as `mra`'s rail (drawn from y 7130) |
 
 
 Run 74: the port `ck_g6` at the east end pad (12724-12757, 18455-18480) of run 73 is gone: the wire is drawn on from the pad to `mra`'s line L3 (piece `l3h`), so it no longer leaves the package's geometry anywhere.
 
 Run 75: three ports for piece `rcl3` (above); `eof_w16432`'s port (10850, 18420-18440) is `in`, not `?` (`bd1` run 5: the net's driver is the upper node of `bd1`'s latch on R0-half's match, east of the port).
+
+Run 76: four ports for piece `hswl3` (above).
 
 ## Ambiguities
 
@@ -9653,6 +9732,69 @@ Run 75: three ports for piece `rcl3` (above); `eof_w16432`'s port (10850, 18420-
    y 14346-14354) in chip 2's metal shot with the bus metal leaving east, a pitted box in chip 2's stripped
    shot, a hole in the clean shot (red minus green -13), the same build as the line's six other pads and as
    the pads of `bc2`'s lines 2 and 3 beside it ((8598,14394), (8641,14437)).
+242. **The two large diffusions on `wl_h0` and `wl_h0_n` are read as capacitors** (run 76, piece `hswl3`).
+   Each is one plain area with a dark outline, x 12094-12525 (y 6851-6932 and y 6999-7085), with a tail from
+   its east end into a buried-contact box (b1, b2), and nothing else on it: no poly crosses either (the only
+   poly between them is `wl_h0`'s row, 10 px south of the first and 35 px north of the second, field between:
+   `eof_edges.py v 12300 6825 7110`, `v 12500 ...`); no contact under the array's VCC rail x 12408-12460, which
+   crosses both (`r76_v1`, 4.1x, three shots: plain tan in the clean shot, no ring in either metal shot; chip
+   2 has a dark speck at (12447,6915) and chip 1 two at (12420,6917), (12442,6917), each absent from the other
+   chip and from the clean shot), and none under the edge of the VSS rail x 12065-12115 over their west ends
+   (`textmap.py 12056 6872 12128 6940 4`, `12056 6992 12128 7096 4`: protected diffusion 2-4 with no hole, no
+   ring). That they are diffusion: chip 2's stripped shot red minus green 12-17 inside against -1 to 2 on the
+   field round them, tan under the VCC rail against pink between them, mauve in the open (the mid-right
+   array's open diffusion, tracing guide, trap 1). Drawn as plain diffusion: the extraction has them as parts
+   of the two nets. "Capacitor" is the only reading found for a diffusion with one connection; what would
+   settle more: nothing in the photos; the simulation needs the two nodes marked slow.
+243. **The first drain's way east into its load** (run 76). Under the rail the drain is tan to x 12812 at
+   y 6946 in the clean shot (`px.py row 6946 12791 12842 3 metal,metal1,acid,acid1b`: 197-199/176-178/131-134
+   from x 12791 to x 12809, 186/177/138 at x 12812), where the control rows beside it have field colours in
+   the rail's margin (row 6870, east of the contact box: 106/56/46, 166/93/90, 178/126/123 at x 12803-12809;
+   row 6968: 171-186/111-131/114-120), and the metal shots have one dark line there (x 12806-12812, the
+   rail's edge) against two at y 6870 (the box's edge x 12797-12800 and the rail's edge x 12809-12812). East
+   of that line the strip x 12816-12835 is plain between two edge lines in both metal shots (22 px: tracing
+   guide, trap 4); chip 2's stripped shot does not class it (red minus green 27 falling to -2 across it at
+   y 6946, the gradient beside a rail's ghost: trap 40). Read as one diffusion from the drain into the strip,
+   without `?`: the strip is the load's own (it comes out from under the plate at y 6903-6924 and turns into
+   the plate's tie box), a load's output side has to reach its gate, and no other path leaves the drain.
+   What would settle it further: nothing more in these photos.
+244. **The two boxes under the rail's west edge are buried contacts, not rail contacts** (run 76): (12702-12722,
+   6940-6966) on the first drain's neck, where `wl_h0_n`'s block enters from the west, and (12703-12722,
+   7062-7090) on the second drain's SW corner, where the pad's poly enters. In both metal shots each is a
+   bright patch in a dark frame under the rail's metal, which is what a contact's ring looks like (tracing
+   guide, trap 26). Not contacts: the clean shot has plain tan inside each, no specks and no hole (`r76_r1`,
+   `r76_j2`; `px.py row 6946 / 6951 12698 12762 4 acid1b,metal1,metal`: 188-197/134-177/107-131 at x 12706-12714),
+   where the rail's two real contacts 50 px east have a ring in both metal shots and dark specks in the clean
+   shot; a contact there would tie both outputs to `vss`. The frame between each box and its drain is one
+   line of 6-8 px (x 12716-12724 at y 6946-6951), a box's frame, not two edges with field between.
+   The neck between the first box and the drain column is narrow in the clean shot (tan at y 6944-6952 there,
+   about 12 px; drawn y 6938-6952 in chip 2's frame); `railprof.py 12700 12800 6935 6960 --horizontal` calls
+   x 12729-12748 field on its mean over those rows (the greenish rows above and below the neck).
+245. **The line's metal between the pad and its step** (run 76). (i) Chip 1's metal shot is black on the
+   metal's footprint at y 7120-7197 (`px.py col 12609 7090 7385 8 metal,metal1,acid1b`: 19-52 there; `px.py row
+   7150 12585 12635 4`: 20-30 at x 12601-12617 between ground of 114-145); chip 2's is bright over the same
+   stretch (179-239) and the clean shot has the pink protected strip (188-196/111-125/95-131): a mark on chip
+   1's metal, not a gap. (ii) `tl3_thin.py 12603 12615 7084 7376 --thr 176 --min 8` (and `--thr 150`): dark in
+   both chips for 18, 16 and 17 px at y 7295-7312, 7321-7336, 7351-7367 (15, 14, 15 px at 150). By the rule
+   of trap 27 that length is a box's; what lies beneath is looked at (`r76_jog`, 5x, three shots): the gaps
+   between the horizontal poly rows and diffusion bands of row r0's top, two edge lines side by side, running
+   across the whole view. On each the metal's own two edge lines run on (x 12598 and x 12618-12622 dark in
+   both chips, `px.py row 7303 / 7328 / 7359 12578 12642 4 acid1b,metal,metal1`) and the clean shot is
+   protected between them (147-149/110-117/106-110 at y 7303 against bright green 84-103/138-158/81-93 outside
+   the footprint; mauve at y 7359; dark at y 7328). Drawn plain. `mra`'s own line L3 is drawn at x 12587
+   from y 7130, where the metal is not (re-read item R64); this piece draws the metal where it is and joins
+   `mra`'s line at the step.
+246. **A plain box south of the pad, not drawn** (run 76): x 12625-12685, y 7102-7153, a dark outline on four
+   sides in all shots, its top edge against the pad's ring (`r76_b1`, `r76_b2`). Its inside has field colours in
+   both stripped shots (`px.py pt 12655,7125 12645,7135 12665,7115 all`: chip 2's red minus green 3-5, against
+   12-18 on the large diffusions and -1 to 2 on field; clean shot 155-156/142-143/99-106 against field
+   158-159/142-150/99-103), no poly on it and no contact. If it is a diffusion it is an island with nothing on
+   it; it joins nothing either way. Mostly in `mra`'s region (y above 7100).
+247. **Undrawn metal inside the claimed region** (run 76): the array's VCC rail x 12408-12460 and VSS rail
+   x 12065-12115 north of `mra`'s drawn ends (y 7265), where they cross the two large diffusions and `wl_h0`'s
+   row without a contact (Ambiguity 242; `r76_v1`); the green patches `opendiff.py 12050 6820 13000 7140` lists
+   (x 12720-12790 at y 6865-6897, 6966-7005, 7085-7116) are the clean shot's interference colours over field
+   under the VSS rail (no edge line in either metal shot there, `r76_r1`), not diffusions.
 
 ## Review
 
@@ -13864,6 +14006,23 @@ is unchanged, the fixes are in the notes): `tools/t.sh eof sameconn.py a1341435`
 Round 90: no findings that change a connection.
 
 ## Not done
+
+- **Next (after run 76)**: item (a) of the list after run 75 is done (piece `hswl3`: `hsw_l3` = NOT `wl_h0_n`,
+  `wl_h0_n` = NOT `wl_h0`; the line ends on a two-inverter unit at the head of the mid-right array, each
+  inverter's input slowed by a large diffusion). Open, in order: (a) **`wl_h0`'s driver**: the net has one
+  gate and no driver in the trace; `wl` draws its band H0 (y 7030-7048, x 11345-12060; north at x 12042-12060;
+  east along y 6943-6962) and leaves its west end going north in poly at (11353,6930) (x 11345-11362), "into
+  `amr`": follow it from there (claim a strip north of (11353,6930); `bw`'s region is x 10640-11480 from y 6900 and `amr`'s begins at
+  x 11400, so whose region the stretch north of y 6900 lies in is to be looked up first); (b) item (b) of
+  the list after run 75 below (what the clears rest on), to which this run adds for `hsw`: what `wl_h0` is,
+  and the counter cell's next-value network (`mra` (continue)); (c) **undrawn in this run's region, other
+  packages' or supply metal** (Ambiguities 246, 247): the plain box (12625-12685, 7102-7153) south of the pad;
+  the array's VCC rail x 12408-12460 and VSS rail x 12065-12115 between y 6820 and `mra`'s drawn ends at
+  y 7265; the VSS rail x 12696-12744 and the VCC metal x 12930-12982 north of y 6820 / 6830 and the VSS rail
+  between y 7140 and y 7265 (metal seen continuous in both chips, `r76_o5`; not drawn: outside the claim);
+  (d) `mra`'s line L3 of rows r0-r3 is drawn at x 12587 from y 7130, where the metal is at x 12603-12615 down
+  to the step at y 7372-7384 (re-read item R64 names the jogs; this is the top one): `trace/mra.txt`'s
+  `M 12587,7130 y9196 w=14` should begin at y 7378; (e) items (c) to (f) of the list after run 75 below.
 
 - **Next (after run 75)**: item (b) of the list after run 74 is done for the row counter (piece `rcl3`:
   `rc_l3` is `tl5_w2722` = NOT `tl4_w3113`, drawn end to end, and the same net is the data of `bc2`'s latch

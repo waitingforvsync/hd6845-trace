@@ -5422,3 +5422,91 @@ N P 11000,14566 tl5_w2722
 N M 11592,13800 tl5_w2722
 @alias tl5_w2722 rc_l3
 @alias tl5_w2722 bc2_w14912
+# ======================================================================
+# Run 76 (2026-11-30), piece `hswl3`: the 4-bit counter's line L3 (mra's hsw_l3, rows r0-r3) from mra's drawn
+# line north to its end, and the unit it ends on at the head of the mid-right array: two inverters in series,
+#     wl_h0_n = NOT wl_h0      (pull-down 50/22 under the VSS rail, weak load 21/91 east of it)
+#     hsw_l3  = NOT wl_h0_n    (pull-down 133/24 under the VSS rail, strong load 68/37 east of it)
+# with a large diffusion (432 x 81 px and 432 x 86 px, no gate, no contact) hanging on each inverter's input by
+# a tail and a buried contact: junction capacitors. wl_h0 is wl's band H0, whose row runs on east from wl's
+# port (12360,6952) and ends by turning north into the first box.
+# --- the line. Its metal is x 12603-12615 here, not x 12580-12594 as mra's straight line has it (as at the
+#     foot of the horizontal counter's line, run 74): it comes up row r0 on mra's x, steps east at y 7372-7384
+#     and runs north to y 7080, where it turns east onto a pad with a contact (12651,7083).
+M 12587,7400 y7378 x12609 y7086 x12651 w=13
+M 12634,7064:12672,7102                # the pad's metal
+P 12634,7062:12672,7100                # the pad's poly box
+C 12651,7083 s=20x20
+# --- the pad's poly east under the edge of the VSS rail onto a buried-contact box at the SW corner of the
+#     second inverter's drain
+P 12660,7083 x12722 w=22
+B 12700,7062:12724,7092
+N M 12609,7200 hsw_l3
+N P 12682,7083 hsw_l3
+# --- the VSS rail: x 12697-12744 from the north, widened to x 12692-12806 over the unit (y 6848-7135), and on
+#     south as mra's rail (M 12720,7265 y16940 w=48). The VCC metal x 12930-12982, on south as mra's
+#     (M 12957,7130 y17060 w=44).
+M 12720,6820 y7140 w=48
+M 12692,6848:12806,7135
+N M 12720,7000 vss
+M 12956,6830 y7135 w=52
+N M 12956,7000 vcc
+# --- first inverter. Input: the poly row y 6899-6921 from the box b1 east under the rail to x 12808, over a
+#     diffusion column x 12752-12802 (vss contact box north of it, drain south).
+P 12600,6899:12808,6921
+D 12752,6853:12802,6957
+C 12768,6873 s=24x24
+# the drain: a neck west to a buried-contact box (the poly of wl_h0_n enters it from the west), and on east
+# under the rail's edge into a strip x 12816-12835 that runs north to the load's strip and south and east
+# into the load's tie box
+D 12716,6938:12760,6952
+D 12702,6940:12724,6966
+B 12700,6938:12724,6968
+D 12795,6930:12822,6957
+D 12816,6903:12835,6978
+D 12816,6956:12878,6980
+B 12852,6953:12882,6984
+P 12856,6940:12880,6982                # the plate's tab into the tie box
+P 12841,6887:12932,6950                # the load's plate
+D 12826,6903:12945,6924                # the strip under it, east to the box under the VCC metal
+D 12938,6900:12985,6955
+C 12950,6925 s=24x24
+# --- its input net, wl_h0: wl's row y 6942-6965 on east from (12360,6952), under the VCC rail x 12408-12460
+#     (no contact), to x 12625; the end turns north (x 12601-12624) into the box b1 (12600-12622, 6902-6921).
+#     On the box from the west: the tail y 6903-6921 of the large diffusion x 12094-12525, y 6851-6932.
+P 12355,6943:12625,6964
+P 12601,6905:12624,6950
+B 12596,6899:12626,6924
+D 12520,6903:12622,6921
+D 12094,6851:12525,6932
+N P 12480,6953 wl_h0
+N P 12680,6910 wl_h0
+# --- wl_h0_n: the box on the first drain, a poly block y 6942-6965 west out of the rail to a column
+#     x 12644-12667, which runs south to y 7052; from the column a band y 6986-7008 west and a leg x 12580-12602
+#     south into the box b2 (12578-12601, 7033-7051), where the tail y 7033-7051 of the second large diffusion
+#     x 12094-12525, y 6999-7085 ends; from the column's foot the gate row y 7028-7052 east under the rail.
+P 12644,6942:12722,6965
+P 12644,6942:12667,7052
+P 12580,6986:12667,7008
+P 12580,6986:12602,7052
+B 12576,7030:12604,7054
+D 12520,7033:12600,7051
+D 12094,6999:12525,7085
+P 12644,7028:12853,7052                # second inverter's gate, to its rounded end east of the rail
+N P 12655,7000 wl_h0_n
+N D 12300,7040 wl_h0_n
+# --- second inverter: diffusion x 12700-12833 under the rail and its east edge, vss north of the gate (contact
+#     box x 12752-12802 with the contact (12769,7005)), drain south; the drain's SW corner carries the box of
+#     hsw_l3's poly; east of the rail the drain runs on as a band y 7060-7085 into the load's band.
+D 12752,6987:12802,7015
+D 12700,7008:12833,7076
+C 12769,7005 s=24x24
+D 12700,7052:12742,7090
+D 12810,7060:12888,7085
+D 12838,7070:12864,7102                # tongue under the tie box
+B 12836,7074:12866,7106
+P 12840,7096:12930,7117                # the plate's foot, west into the tie box
+P 12895,7003:12932,7117                # the load's plate
+D 12880,7019:12945,7087                # the band under it, east to the box under the VCC metal
+D 12938,7018:12985,7086
+C 12953,7050 s=24x40
