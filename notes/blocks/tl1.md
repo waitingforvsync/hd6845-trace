@@ -124,10 +124,10 @@ is traced from y 3558 to y 5000** (above and below it is `tla`'s) **and from y 5
 y 6175** (the small cluster's west half). Main results: **the
 driver of `rcs_e4` is found**, a wide two-input NOR at y 4778-5000; **its first input
 `tl1_w4678` is one side of a cross-coupled pair of gates** (y 4340-4800: a latch that is
-open while `tl1_w3594` is high and then takes `tl1_w4243`, with `rcs_x1` forcing it
+open while `rst_ck` is high and then takes `tl1_w4243`, with `rcs_x1` forcing it
 low); **the column y 3732-4215 is a copy of y 4340-4800**, 608 px higher, a second latch
 of the same build (open while `tl1_w3636` is high, data `rcs_mn3852`), whose output through
-the inverter `tl1_w4243` is the first latch's data. `tl1_w3636` = NOR(`tl1_w3594`,
+the inverter `tl1_w4243` is the first latch's data. `tl1_w3636` = NOR(`rst_ck`,
 `ck_out`), so the two are never open together: a master and slave. **The west half of the
 small cluster (y 5690-6175) is a third copy of the same pair of units**, 1345 px below the
 master: a latch that is open while `ck_out` is high, takes `tl4_w4068` (the long wire from
@@ -140,12 +140,12 @@ not drawn; the wiring west of x 2260 below y 2600 is surveyed only: see Not done
 
 ```
 rcs_e4    = NOR(tl1_w4678, tl3_e3550)     (2607,4852), (2607,4936)   every item firm (run 10: the tie is read); marked only by the name of its second input (the row this block called w4937 is tl3_e3550 through tl3's thin metal; firm since eof run 82)
-tl1_w3636 = NOR(tl1_w3594, ck_out)     (2570,3592), (2570,3678)   firm
+tl1_w3636 = NOR(rst_ck, ck_out)     (2570,3592), (2570,3678)   firm
 tl1_w4243 = NOT tl1_w4287                 (2626,4284)                firm (run 9: the tie is read)
 second latch (y 4340-4800):
 tl1_w4360 = NOT tl1_w4243                                            (2660,4422)   firm
-tl1_w4703 = NOT(tl1_w4243 AND tl1_w3594 OR tl1_w4678)                (2614,4461), (2614,4501), (2631,4575)   marked only by the enable's name (AMB-033); the ties are firm (run 9)
-tl1_w4678 = NOT(rcs_x1 OR tl1_w3594 AND tl1_w4360 OR tl1_w4703)   (2570,4634), (2618,4715), (2618,4761), (2722,4755)   marked only by the enable's name (AMB-033); the ties are firm (run 9)
+tl1_w4703 = NOT(tl1_w4243 AND rst_ck OR tl1_w4678)                (2614,4461), (2614,4501), (2631,4575)   marked only by the enable's name (AMB-033); the ties are firm (run 9)
+tl1_w4678 = NOT(rcs_x1 OR rst_ck AND tl1_w4360 OR tl1_w4703)   (2570,4634), (2618,4715), (2618,4761), (2722,4755)   marked only by the enable's name (AMB-033); the ties are firm (run 9)
 first latch (y 3732-4215, the copy):
 tl1_w3752 = NOT rcs_mn3852                                            (2660,3814)   firm
 tl1_w4287 = NOT(rcs_mn3852 AND tl1_w3636 OR tl1_w4070)                (2614,3853), (2614,3893), (2631,3967)   firm (run 9); = tl1_w4287, a firm join now
@@ -189,7 +189,7 @@ kind (wide diffusions under R1 with several gates across), traced as the cells `
 | 3982-4215 | **a copy of the unit at y 4590-4800** (findcell: 2535-2790 x 4590-4780 recurs at 0,-608, score 0.94) | **traced** (`tl1_w4070`), with its load |
 | 4215-4345 | inverter (rail gate), a copy of `tla_w3505`'s | **traced**: `tl1_w4243` |
 | 4340-4590 | an inverter (`tl1_w4360`: pull-down on a vertical poly at the rail's east edge, y 4403-4440; load plate in the open x 2722-2775, y 4352-4460) and a three-input gate (`tl1_w4703`: two series gates and a third gate under R1; load plate under the thin metal x 2742, y 4487-4568), cell `tl1_ua` | **traced** |
-| 4590-4800 | VSS box, a column west of R1 with `rcs_x1`'s gate, the node with a buried contact to `tl1_w4678`'s row, under R1 two gates in series (`tl1_w3594`, `tl1_w4360`) down to the VSS box of the wide NOR; east of R1 the node's strip under thin metal W, a third pull-down (`tl1_w4703`) at its south end and the load at its north end | **traced**: the node is `tl1_w4678` |
+| 4590-4800 | VSS box, a column west of R1 with `rcs_x1`'s gate, the node with a buried contact to `tl1_w4678`'s row, under R1 two gates in series (`rst_ck`, `tl1_w4360`) down to the VSS box of the wide NOR; east of R1 the node's strip under thin metal W, a third pull-down (`tl1_w4703`) at its south end and the load at its north end | **traced**: the node is `tl1_w4678` |
 | 4778-5000 | wide NOR | **traced**: drives `rcs_e4` |
 | 5000-5330 | `rcs_w2`, `rcs_in2` | `tla` |
 
@@ -203,10 +203,10 @@ kind (wide diffusions under R1 with several gates across), traced as the cells `
 | 2239 | `amr_eq_r3` (`tla`), y 3449-5646 |
 | 2283 | y 2721-3126 and y 3188-3520 (`tla`); **y 3622-4126 `tl1_w3636`**; **y 4230-4474 `tl1_w4243`**; south of y 4914 `ma4_drv_in` (`mal`) |
 | 2326 | `rcs_thin_e` y 2754-3347, `tla_w3417` y 3404-5551 (`tla`); **from a pad (2326,5978) south out of the strip: `tl1_w5978`** (run 6: on to a pad (2326,7779)). The poly that lies under it y 4533-4988 is **`tl4_w4068`** (below) |
-| 2370 | **y 2843-3863 `rcs_mn3852`**; **y 3925-4300 `tl1_w4287`**; **y 4925-5459 and east to (2521,5459) `tl1_w4937`**; from (2365,5847) south it is `ck_out`'s trunk (`tla`), with **a second contact (2372,6061)** found here |
+| 2370 | **y 2843-3863 `rcs_mn3852`**; **y 3925-4300 `tl1_w4287`**; **y 4925-5459 and east to (2521,5459) `tl3_e3550`**; from (2365,5847) south it is `ck_out`'s trunk (`tla`), with **a second contact (2372,6061)** found here |
 | 2414 | `rcs_c1` y 2972-5082, `rcs_in2` y 5182-5411 (`tla`); **y 6010-6207 `tl1_w6022`**; `lc_step` from (2412,6278) (`ur`) |
 | 2457 | **y 2800-3690 `ck_out`**; **y 4012-5372 and east to (2521,5372) `rcs_x1`**; `clk_tl` from (2458,5587) (`tla`) |
-| 2500 | **y 2886-4730 `tl1_w3594`**; **y 4882-5232 `rcs_e4`**, continuing as `tla`'s metal round to bus line C; **y 5924-6252 `tl1_w5936`** |
+| 2500 | **y 2886-4730 `rst_ck`**; **y 4882-5232 `rcs_e4`**, continuing as `tla`'s metal round to bus line C; **y 5924-6252 `tl1_w5936`** |
 
 **North of y 2790** (traced: wiring only; `n3.png` 1.75x, `n4.png`-`n11.png` 2.2-4x, overlay
 `n12.png`). No diffusion, no transistor: the plain olive areas are field. See Logic, "North
@@ -233,7 +233,7 @@ leaves it east at y 6085-6110: an east load's, not drawn (Not done).
 ### The gate that drives `rcs_e4` (y 4778-5000): traced
 
 ```
-rcs_e4 = NOR(tl1_w4678, tl1_w4937)
+rcs_e4 = NOR(tl1_w4678, tl3_e3550)
 ```
 
 - One diffusion: a part west of R1 (heavy outline x 2548-2600, y 4820-4975) and a part under
@@ -258,7 +258,7 @@ rcs_e4 = NOR(tl1_w4678, tl1_w4937)
   y 4668-4688, where it arrives from the east (seen at 2.05x, 2.6x, 4.1x and 4.3x: `a4`, `a5`,
   `b3`, `u7a`, `u8a`). Its east end lies on a buried contact on the output node of the unit
   at y 4590-4800 (next section).
-- Gate 2, `tl1_w4937`: pad with a contact (2370,4937) at the north end of a metal x 2370,
+- Gate 2, `tl3_e3550`: pad with a contact (2370,4937) at the north end of a metal x 2370,
   south to y 5459, east to a pad with a contact (2521,5459); from there a poly row east along
   y 5450-5470 under the foot of the cluster. It is straight to x 3400 at 1.44x (`f2.png`) and
   goes on east into the second crossing field. Drawn to x 2817. Source not found.
@@ -267,16 +267,16 @@ rcs_e4 = NOR(tl1_w4678, tl1_w4937)
   lower band and a box below it tie the plate to a tail of the node's diffusion. Read in run 10: "The wide NOR's
   load and its tie" below. (Until then: a strip of 28 under a plate y 4848-4914, the tab and the tie uncertain.)
 
-So `rcs_e4` is high only while both `tl1_w4678` and `tl1_w4937` are low. `tl1_w4678` is the
-output of the unit above (low when `rcs_x1` is high, or `tl1_w3594` and `tl1_w4360` are
+So `rcs_e4` is high only while both `tl1_w4678` and `tl3_e3550` are low. `tl1_w4678` is the
+output of the unit above (low when `rcs_x1` is high, or `rst_ck` and `tl1_w4360` are
 both high, or `tl1_w4703` is high), so
-`rcs_e4 = (rcs_x1 OR tl1_w3594 AND tl1_w4360 OR tl1_w4703) AND NOT tl1_w4937`;
+`rcs_e4 = (rcs_x1 OR rst_ck AND tl1_w4360 OR tl1_w4703) AND NOT tl3_e3550`;
 what those inputs are is not known.
 
 ### The unit that drives `tl1_w4678` (y 4590-4800) and its copy (y 3982-4215): traced
 
 ```
-tl1_w4678 = NOT( rcs_x1  OR  tl1_w3594 AND tl1_w4360  OR  tl1_w4703 )
+tl1_w4678 = NOT( rcs_x1  OR  rst_ck AND tl1_w4360  OR  tl1_w4703 )
 tl1_w4070 = NOT( rcs_x1  OR  tl1_w3636 AND tl1_w3752  OR  tl1_w4287 )      (the copy)
 ```
 
@@ -291,7 +291,7 @@ column, x 2553-2588:
   y 4600-4618 (195/175/140); the salmon row of `rcs_x1` y 4624-4642 (240/170/126); tan
   y 4648-4657; a dark line y 4660-4666 (the top edge of the row `tl1_w4678` on the box); tan
   y 4669-4684 (200/178/134); the heavy bottom y 4687-4696; pink again from y 4700 and the row
-  of `tl1_w3594` at y 4711-4726. So the row crosses a diffusion (tan directly above and
+  of `rst_ck` at y 4711-4726. So the row crosses a diffusion (tan directly above and
   below it), which is a transistor. The "pink between the row and the rectangle" of the first
   round is one sample of the row's own red outline.
 - The column's top is tied to VSS: rows y 4607 and y 4612 (`tools/px.py row`): the clean shot
@@ -315,7 +315,7 @@ column, x 2553-2588:
   (blue 45-50 against 69-81). The clean shot is tan from the box to x 2588 in row y 4680. So
   the box, the gap and the diffusion under R1 at y 4668-4700 are one node.
 - Under R1 and in the gap west of it (x 2580-2657), going down from the node: gate
-  y 4702-4722 (`tl1_w3594`: the row from the pad (2499,4718) lies at y 4711-4726 under the
+  y 4702-4722 (`rst_ck`: the row from the pad (2499,4718) lies at y 4711-4726 under the
   thin metal and steps up in the gap), diffusion y 4722-4747, gate y 4750-4772 (from the pad
   with a contact (2555,4767): ring with a bright centre, green hole in the clean shot), then
   the VSS box of the wide NOR (contact (2620,4810)). Both gates end east of the rail in
@@ -422,7 +422,7 @@ every item.
 
 ```
 tl1_w4360 = NOT tl1_w4243                               copy: tl1_w3752 = NOT rcs_mn3852
-tl1_w4703 = NOT( tl1_w4243 AND tl1_w3594  OR  tl1_w4678 )
+tl1_w4703 = NOT( tl1_w4243 AND rst_ck  OR  tl1_w4678 )
                                 copy: tl1_w4287 = NOT( rcs_mn3852 AND tl1_w3636  OR  tl1_w4070 )
 ```
 
@@ -455,7 +455,7 @@ Views: `u1_a.png`, `u1_m1.png` (4.1x, clean shot and chip-1 metal), `u2_a.png`, 
 
 **The three-input gate (y 4428-4595).**
 - `tools/railprof.py 2604 2646 4380 4600`: diffusion y 4411-4450 (the VSS box), gate
-  y 4451-4475 (`tl1_w4243`'s row), diffusion, gate y 4495-4519 (`tl1_w3594`'s row, from the
+  y 4451-4475 (`tl1_w4243`'s row), diffusion, gate y 4495-4519 (`rst_ck`'s row, from the
   pad (2499,4503)), diffusion y 4520-4566 (the node), gate y 4567-4590, diffusion (the VSS
   box of the unit below, contact (2628,4610)). The copy (`3772 3992`): the same, 608 higher.
 - The node: under R1 (y 4520-4562); west of the rail to a buried contact (heavy box
@@ -489,20 +489,20 @@ through the thin metal x 2742 onto the gate east of thin W in the unit below, `t
 through its plate's top bar onto the third gate here. With `tl1_w4360` = NOT `tl1_w4243`:
 
 ```
-tl1_w4703 = NOT( tl1_w3594 AND tl1_w4243      OR  tl1_w4678 )
-tl1_w4678 = NOT( tl1_w3594 AND NOT tl1_w4243  OR  tl1_w4703  OR  rcs_x1 )
+tl1_w4703 = NOT( rst_ck AND tl1_w4243      OR  tl1_w4678 )
+tl1_w4678 = NOT( rst_ck AND NOT tl1_w4243  OR  tl1_w4703  OR  rcs_x1 )
 ```
 
-While `tl1_w3594` is high, `tl1_w4678` follows `tl1_w4243` and `tl1_w4703` is its inverse;
+While `rst_ck` is high, `tl1_w4678` follows `tl1_w4243` and `tl1_w4703` is its inverse;
 while it is low the pair holds; `rcs_x1` high forces `tl1_w4678` low. The copy is the
-same with `tl1_w3636` for `tl1_w3594`, `rcs_mn3852` for `tl1_w4243`, and its inverse output
+same with `tl1_w3636` for `rst_ck`, `rcs_mn3852` for `tl1_w4243`, and its inverse output
 `tl1_w4287` goes through the inverter at y 4215-4345 to be this pair's data: `tl1_w4243`
-is the copy's `tl1_w4070` again. Since `tl1_w3636` = NOR(`tl1_w3594`, `ck_out`), the first
-latch is open only while `tl1_w3594` and `ck_out` are both low and the second while
-`tl1_w3594` is high: **`tl1_w4678` is `rcs_mn3852` taken through two latches in turn, with
+is the copy's `tl1_w4070` again. Since `tl1_w3636` = NOR(`rst_ck`, `ck_out`), the first
+latch is open only while `rst_ck` and `ck_out` are both low and the second while
+`rst_ck` is high: **`tl1_w4678` is `rcs_mn3852` taken through two latches in turn, with
 `rcs_x1` clearing both** (traced, marked by the four `?` ties), and
-`rcs_e4` = NOT `tl1_w4678` AND NOT `tl1_w4937`. What `rcs_mn3852`, `tl1_w3594`,
-`rcs_x1`, `tl1_w4937` are was not known then (the fifth, the row y 2813, is `ck_out`: `tl4` runs 11-12): all five come from the east on poly rows.
+`rcs_e4` = NOT `tl1_w4678` AND NOT `tl3_e3550`. What `rcs_mn3852`, `rst_ck`,
+`rcs_x1`, `tl3_e3550` are was not known then (the fifth, the row y 2813, is `ck_out`: `tl4` runs 11-12): all five come from the east on poly rows.
 
 **`tl1_w4287` and the wire `tl1` called w4095 are one net in the drawing** (the copy's node has the row of
 `tl1_w4287` on its west box and its plate carries the thin metal `tl1_w4287`), but only
@@ -521,7 +521,7 @@ third pull-down of `tl1_ub`.
 ### The NOR at y 3558-3742: traced (a copy)
 
 ```
-tl1_w3636 = NOR(tl1_w3594, ck_out)
+tl1_w3636 = NOR(rst_ck, ck_out)
 ```
 
 `tla`'s `rcs_in2` unit moved by (-1,-1562) (findcell 0.92), checked on `c2.png` (3.3x, clean
@@ -576,7 +576,7 @@ y 6124-6175: the master's stack 1345 lower; overlays of the placed cells on four
 | Master's net | Here | How it arrives |
 |---|---|---|
 | `tl1_w4243` (data: gate 1 of the three-input gate, and the inverter's gate) | **`tl4_w4068`** | the row y 5793-5810 from the long wire down the west side |
-| `tl1_w3594` (enable: gate 2 of the three-input gate; series gate of the lower unit) | **`ck_out`** | `tla`'s row y 5839-5859 from the trunk contact (2365,5847), and the row y 6054-6072 from the second trunk contact (2372,6061) |
+| `rst_ck` (enable: gate 2 of the three-input gate; series gate of the lower unit) | **`ck_out`** | `tla`'s row y 5839-5859 from the trunk contact (2365,5847), and the row y 6054-6072 from the second trunk contact (2372,6061) |
 | `rcs_x1` (clear: the pull-down west of the rail) | **`tl1_w5978`** | the row y 5969-5987 from the pad (2326,5978) |
 | `tl1_w4678` (output, on the buried contact of the node's west box) | **`tl1_w6022`** | the row y 6013-6031 to the pad (2414,6022) |
 | `tl1_w4360` (inverter's output, thin metal x 2557-2573) | **`tl1_w5706`** | follow.py: one metal (2563,5708)-(2568,6124), pad with a contact (2562,5706) to the pad (2555,6112) |
@@ -652,7 +652,7 @@ the lower corner), `n9.png` (2.2x: the rails), `n11.png` (3x: the north-west cor
   metal to a pad with a contact (2826,2553); a metal goes on east along y 2545-2562. So the
   third latch's data comes from the east along y 2553.
 - **`ck_out`'s row** (y 2803-2821) ends on a pad with a contact (2830,2811), a metal going
-  on east along y 2803-2820 (`n10.png`). The rows of `rcs_mn3852` (y 2857) and `tl1_w3594`
+  on east along y 2803-2820 (`n10.png`). The rows of `rcs_mn3852` (y 2857) and `rst_ck`
   (y 2899) go on east as poly, the second under the wide metal's east arm.
 - **R1** (x 2600-2650) is one rail from `tla`'s piece (y 3000) up to the strip's north edge;
   no contact under it here.
@@ -1201,11 +1201,11 @@ full: connections identical.
 | Name | Layer | Where it crosses | Direction | What |
 |---|---|---|---|---|
 | `rcs_e4` | M | (2500,5232), onto `tla`'s metal | driven here | the long control line of the step logic |
-| `tl1_w4937` | P | (2817,5460), east | into the block | gate 2 of `rcs_e4`'s NOR; row under the foot, on east past x 3400 |
+| `tl3_e3550` | P | (2817,5460), east | into the block | gate 2 of `rcs_e4`'s NOR; row under the foot, on east past x 3400 |
 | `rcs_x1` | P | (2817,5372), east | not known | row under the foot, on east past x 3400; on the same metal x 2457 the pads (2458,4026) and (2458,4635), each the gate of a pull-down (units at y 3982 and y 4590) |
 | `rcs_mn3852` | P | (2817,2857), east | into the block (its other ends are gates) | row above the cluster; the data of the first latch (gate 1 of `tl1_w4287`, and the inverter `tl1_w3752`) |
 | `ck_out` | M | (2856,2811), east, from the pad (2830,2811) | into the block (a gate is its only other end) | gate 2 of the NOR |
-| `tl1_w3594` | P | (2817,2899), east | into the block (its other ends are four gates) | gate 1 of the NOR `tl1_w3636`; the enable of the second latch (a series gate in each of its two gates) |
+| `rst_ck` | P | (2817,2899), east | into the block (its other ends are four gates) | gate 1 of the NOR `tl1_w3636`; the enable of the second latch (a series gate in each of its two gates) |
 | `tl4_w4068` | M | (2852,2553), east, from the pad (2826,2553) | into the block (its other ends are two gates of the third latch) | long wire down the west side; the third latch's data |
 | `rcs_c1` | P | (2405-2420,2500), north | driven in `tla` | `rcs_c1`'s poly line, on north: a gate of `eof`'s NOR `r5nor` (coordinator, 2026-11-19) |
 | `tl1_w2637` | P, M | (2448-2463,2500) north; (2852,2637) east, from the pad (2827,2637) | driven from the north: the output of `eof`'s NOR `r5nor`, `tl1_w2637` = NOR(`tl1_w5936`, `rcs_c1`, `sl_eq_r5_n`) (coordinator, 2026-11-19) | passes: poly from the north, row y 2636, metal east |
@@ -1385,7 +1385,7 @@ below is kept for its record; of its items only these are open, and none is a pi
   each of which is to be read at its own place (the handoff says so).
 - The wide NOR's load tie: **done, run 10** (Logic, "The wide NOR's load and its tie"): read and drawn firm, the
   load 66/40. `rcs_e4`'s equation is marked now only in the name of its second input, by `tl3`'s thin metal
-  x 3948-3962 (`tl3_tm3955`, six stretches over load-tie boxes), which is `tl3`'s and cannot be shown continuous
+  x 3948-3962 (`tl3_e3550`, six stretches over load-tie boxes), which is `tl3`'s and cannot be shown continuous
   from these photos (trap 27).
 - **Thin metal W (x 2689-2703): its pieces and contacts. Two passes made (2026-11-17), not
   decided, nothing drawn; the inverter's output label (u3288_n) and thin metal W's lower label (thin_w) stay two names.** By the rule of two
@@ -1424,7 +1424,7 @@ below is kept for its record; of its items only these are open, and none is a pi
   - **Why nothing is drawn.** Reading (c), a contact of W on each box, joins the outputs of
     the three latches (`tl1_w4070`, `tl1_w4678`, `tl1_w6022`) and `rcs_u3288_n`. Then the
     extracted equations give a line that can never rise again once it has fallen
-    (`tl1_w4703` = NOT(`tl1_w3594` AND `tl1_w4243` OR W) holds it low, since the two enables
+    (`tl1_w4703` = NOT(`rst_ck` AND `tl1_w4243` OR W) holds it low, since the two enables
     are never high together): not a circuit. A contact on the plate's tab alone (no tie)
     removes the cross-coupling and makes `tl1_w4678` constant. Reading (b), a cut, needs
     bare ground, and there is none (the 34 px are darker than ground at W's x, and the
@@ -1447,8 +1447,8 @@ below is kept for its record; of its items only these are open, and none is a pi
     193-202/150-176/115-140 at x 2694-2698 and greyer, 156-166/138-156/116-125, at x 2702. So
     a tie box under W does not by itself make W dark for 34 px: the three `tl1_ub` boxes
     remain different from every other box W passes. Nothing decided, nothing drawn.
-- The far ends of the rows `tl1_w4937`, `rcs_x1` (east of x 2817, past x 3400) and of
-  `rcs_mn3852`, `tl1_w3594` (east of x 2817 along y 2857, y 2899).
+- The far ends of the rows `tl3_e3550`, `rcs_x1` (east of x 2817, past x 3400) and of
+  `rcs_mn3852`, `rst_ck` (east of x 2817 along y 2857, y 2899).
 - `tl4_w4068`'s metal east of (2852,2553); `tl1_w2637`'s east of (2852,2637); `ck_out`'s
   east of (2856,2811); `sl_eq_r5_n` east of x 2817 (pad at about (2867,2595)); the three polys
   north of y 2500 (`rcs_c1` at x 2413, `tl1_w2637` at x 2455, `sl_eq_r5_n` at x 2500);
@@ -1896,7 +1896,7 @@ Round 10: no findings that change a connection.
   (3460,2500) from the band north of the strips; `sl_eq_r5_n`'s metal leaves east at (3533,2509).
   The wide VSS metal x 2733-2785's east arm is y 2893-2948 (it covers the row y 2899, no contact) and
   is one metal with the top of R3; the arm is drawn 12 px short at the top (R36).
-- `tl1_w4937` ("enters on a poly row from the east, not identified") is the net of `tl3`'s thin metal
+- `tl3_e3550` ("enters on a poly row from the east, not identified") is the net of `tl3`'s thin metal
   x 3948-3962 (firm: row and pad), and by that metal `tl3_e3550` (marked: AMB-032). So `rcs_e4` =
   NOR(`tl1_w4678`, `tl3_e3550`).
 - The wire `tl1` called w3594 ("not identified; every known end is a gate") is `rst_ck`, marked, by `tl3`'s row y 2899 and

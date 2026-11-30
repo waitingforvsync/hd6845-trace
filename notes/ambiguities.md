@@ -895,7 +895,7 @@ wherever one flank lies over field or open diffusion; every dark stretch lies ov
 edge or a row's end; at `tl1_ub`'s tie boxes the box lies west of W and is seen in the open (AMB-026); a
 contact on any latch node would join three latch outputs and an inverter's. Against: nothing shows the
 metal at those places; the clean shot is grey-green in `tl1_ub`'s boxes beside W; chip 1's metal shot is
-orange on W's centre line at y 4929-4935 over the end of `tl1_w4937`'s row, where chip 2 has metal colour
+orange on W's centre line at y 4929-4935 over the end of `tl3_e3550`'s row, where chip 2 has metal colour
 (a cut of 20 px there would be hidden by the clean shot's margins). **Rests on it: `sl_l3` = NOT
 `rcs_u3288`** (`tla` run 13: W ends on the pad of the poly row that is the top of the scan line counter's
 L3 line; the counter's masters are loaded with 0 while `rcs_u3288` is low), with `ur`'s reading of that

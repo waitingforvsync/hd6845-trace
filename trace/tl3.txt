@@ -128,9 +128,9 @@ C 3845,3773
 @inst tl3_nor 0,174 tag=n2
 @inst tl3_nor 0,781 tag=n3
 @inst tl3_nor 0,955 tag=n4
-# ---- rows of NOR 1 (y 3688-3872):  rcs_a2 = NOR(tl1_w3594, tl3_w3803)
+# ---- rows of NOR 1 (y 3688-3872):  rcs_a2 = NOR(rst_ck, tl3_w3803)
 P 3533,3712:3590,3732                 # gate 1, from the west
-N P 3560,3722 tl1_w3594
+N P 3560,3722 rst_ck
 P 3533,3755:3590,3775                 # output, west out of the strip
 N P 3560,3765 rcs_a2
 # gate 2: its row ends on a pad with a contact (3540,3803) at the north end of a metal
@@ -655,7 +655,7 @@ M 3955,4778 y4810 w=13                # over latch C's lower tie: dark y 4783-48
 M 3955,4808 y5100 w=13
 M 3955,5098 y5148 w=13                # over e5's tie box: dark y 5103-5116 and 5129-5143
 M 3955,5146 y5305 w=13                # over the tail of the tie of the inverter at y 5180-5300 (a diffusion, no box): bright but for 8-9 px bars
-N M 3955,4640 tl3_tm3955
+N M 3955,4640 tl3_e3550
 # ---- rows and tracks in the bus field east of the latch
 # data: the row y 4627-4642 comes from the east under three tracks without a contact (textmap
 # 4120 4618 4252 4652 3) and crosses x 4250
@@ -816,12 +816,12 @@ P 3914,3596:3948,3628
 C 3930,3614 s=20x20
 # the thin metal's north end: from the contact east and south (textmap 3906 3590 3972 3640 3: no
 # metal north of y 3600). Drawn to y 3640 only: the metal is taken to be the thin metal
-# tl3_tm3955 drawn over latch C, but its run between is not drawn, because over every load-tie
+# tl3_e3550 drawn over latch C, but its run between is not drawn, because over every load-tie
 # box it crosses it is dark in both metal shots and the clean shot is greenish (the boxes at
 # y 3660-3690, 3862, 4110-4140, 4262-4306, 4455-4490: textmap 3945 3625 3969 4500 3, 3930 4440
 # 3982 4506 2 --acid), so its continuity there is not shown. Open join.
 M 3930,3614 x3954 y3640 w=13            # (run 9: drawn on south from here, with the stretch over latch C)
-N M 3954,3632 tl3_tm3955_u
+N M 3954,3632 tl3_e3550
 # the tie (run 17, piece tn2: read at its own place, firm). No thin metal lies over it (the thin metal's north
 # end is the pad (3930,3614) above): it is in the open in both chips' metal shots. The build of the tie of the
 # inverter at y 3655-3745 (piece ti, firm since run 16) moved by 17,-168: the box lies NORTH of the plate's top bar
@@ -837,7 +837,6 @@ D 3936,3486:3972,3501                 # the box's ground, east into the tail
 B 3926,3475:3955,3512
 P 3915,3486:3925,3520                 # the plate's west arm: a stripe x 3915-3924 between two edge lines, one poly with the bar (no line at y 3514-3517), blue as poly in three shots (its north third, y 3490-3498, is not orange in chip 2's stripped shot: review round 19); ends y ~3486, field west and north
 N D 4030,3550 tl3_e3550
-@alias tl3_e3550 tl3_tm3955_u
 # refresh 2026-11-30: the alias that stood here (the plate's own label onto tl3_e3550) is merged into one name
 # ====================================================================
 # East column, y 3655-3745: an inverter under the rail (unit 3).
@@ -1074,7 +1073,7 @@ N P 3740,5371 rcs_x1
 # under the rail's south end is latch B's inverted output.
 P 3533,5408:4250,5421
 N P 3740,5415 tl3_w5025
-# ---- row y 5450-5465 west: tl1_w4937 from tl2 (P 2810,5449:3533,5467) to a pad with a contact
+# ---- row y 5450-5465 west: tl3_e3550 from tl2 (P 2810,5449:3533,5467) to a pad with a contact
 # (3953,5458), the south end of the thin metal x 3948-3962 (textmap 3940 5300 3972 5480 3: ring,
 # centre x 3946-3958 y 5453-5462 in both metal shots, hole x 3949-3958 in the clean shot). Field
 # between this pad and the next (x 3975-4022, r9_pads.png 5x three shots).
@@ -1082,11 +1081,9 @@ P 3533,5450:3945,5465
 P 3936,5442:3972,5474
 C 3953,5458 s=20x20
 M 3955,5300 y5468 w=13                # the thin metal's last stretch over rows y 5330, 5371, 5415 (no hole under it)
-N P 3740,5458 tl1_w4937
+N P 3740,5458 tl3_e3550
 # the thin metal is one net from the load plate of tl3_e3550's unit to this row, through the six ?M
 # stretches over the tie boxes and that plate's tie (?B): the names are gathered, not merged (trap 17)
-@alias tl3_e3550 tl3_tm3955
-@alias tl3_e3550 tl1_w4937
 # refresh 2026-11-30: the two aliases that stood here (the thin metal's label and tl1's label of this row, onto
 # tl3_e3550) are merged into one name: the six stretches are firm since eof run 82
 # ---- row y 5450-5465 east: a pad with a contact (4040,5458) (textmap 4022 5440 4053 5600 3);
@@ -1120,7 +1117,7 @@ M 3846,5490 y5660 w=44                # VCC rail, on from tla's piece (drawn to 
 N M 3846,5600 vcc
 # ====================================================================
 # Run 10: the row y 2899 and the north part of the thin metal x 4099-4111 (track A's source).
-# ---- row y 2892-2906: tl2's row of tl1_w3594 (from tl1's pad (2502,2899), through tl2's track H
+# ---- row y 2892-2906: tl2's row of rst_ck (from tl1's pad (2502,2899), through tl2's track H
 # pad (3410,2899)) runs on east across the whole strip, in the open but for the west rail and the
 # east rail, under which it is protected poly with no hole, and ends on a pad with a contact
 # (4103,2899): one poly, no other pad (textmap 3530 2881 4140 2918 3: clean and chip-2 metal maps;
@@ -1130,7 +1127,7 @@ N M 3846,5600 vcc
 P 3533,2892:4092,2906
 P 4086,2880:4126,2913
 C 4104,2900 s=20x20
-N P 3800,2899 tl1_w3594
+N P 3800,2899 rst_ck
 # ---- the thin metal x 4099-4111 from that pad south to track A (drawn from y 4106 by run 5): no
 # metal leaves the pad north, east or west. It lies over the node boxes of the column's units.
 # tools/tl3_thin.py 4095 4115 2905 4110 --thr 176 --min 8: fourteen stretches of 15-39 px dark in
@@ -1161,7 +1158,6 @@ M 4105,3967 y4053 w=12
 M 4105,4051 y4108 w=12                # over rcs_in1's node box: dark y 4054-4104 (a spot at (4102,4074))
 # the net: rst_ck (track A, by the foot's row y 5631) reaches the row y 2899 through these six ?M:
 # names gathered by alias, not merged (trap 17)
-@alias rst_ck tl1_w3594
 # refresh 2026-11-30: the alias that stood here (tl1's label of the row y 2899, onto rst_ck) is merged into one
 # name: the six stretches are firm since eof run 82
 # ====================================================================

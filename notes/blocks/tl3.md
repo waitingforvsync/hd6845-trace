@@ -189,7 +189,7 @@ Traced, extracting (69 transistors of its own, 0 errors), the west column and pi
   through `tl1`'s NOR (marked: Ambiguity 11).
 
 - **the row y 2899 and the thin metal x 4099-4111 north of track A** (run 10, Tom Seddon,
-  2026-11-18 21:36 +0000; wiring only): `tl2`'s row of `tl1_w3594` runs on across the strip to a pad
+  2026-11-18 21:36 +0000; wiring only): `tl2`'s row of `rst_ck` runs on across the strip to a pad
   with a contact (4103,2899), the north end of the thin metal, which is drawn down to track A,
   firm but for six stretches over the units' node boxes (uncertain). With it **the wire `tl1` called w3594 is
   `rst_ck`** (marked: Ambiguity 13): the enable of `tl1`'s two latches, an input of `rcs_a2` and
@@ -711,7 +711,7 @@ Overlay `mn_ov.png` (2.9x, metal and clean shot).
 
 ### The NOR units of the west column: traced
 
-    rcs_a2 = NOR(tl1_w3594, tl3_w3803)      NOR 1, y 3688-3872
+    rcs_a2 = NOR(rst_ck, tl3_w3803)      NOR 1, y 3688-3872
     tl3_w3939 = NOR(tl3_w3419, tl3_w3982)      NOR 2, y 3862-4046
     tl3_w4546 = NOR(tl3_w4373, tl3_w3803)      NOR 3, y 4469-4653
     tl3_w4720 = NOR(tl3_w3803, tc1_o3527)      NOR 4, y 4643-4827
@@ -745,7 +745,7 @@ Rows and wiring (`n12_rows.png`, `n34_rows.png`, 3.3x in three shots; `trk_both.
 
 | Row | Net | Where it goes |
 |---|---|---|
-| y 3712-3732 | `tl1_w3594` (NOR 1 gate 1) | west out of the strip |
+| y 3712-3732 | `rst_ck` (NOR 1 gate 1) | west out of the strip |
 | y 3755-3775 | `rcs_a2` (NOR 1 output) | west out of the strip |
 | y 3798-3818 | `tl3_w3803` (NOR 1 gate 2) | pad with a contact (3540,3803) at the north end of a metal x 3533-3548 (`follow.py 3541 3850`: (3543,3806)-(3542,4596)). The metal has two more contacts on pads: (3540,4068), whose poly goes east to the buried contact box on the node of the pair's upper unit (**the driver of `tl3_w3803`**, below), and (3540,4590) |
 | the pad (3540,4590) | `tl3_w3803` | its poly is an L: south along x 3533-3555 and east along y 4667-4687 as **NOR 4's gate 1**; a row y 4579-4599 also goes east from the pad: **NOR 3's gate 2** |
@@ -849,7 +849,7 @@ plate's left end (`h_tail.png`, `h_tailm.png`, 5x four shots). The tab's tie was
 
 ### The row y 2899 and the thin metal x 4099-4111 north of track A: traced, six stretches uncertain (run 10)
 
-**The row.** `tl2`'s row y 2890-2908 of `tl1_w3594` (from `tl1`'s pad (2502,2899), through `tl2`'s
+**The row.** `tl2`'s row y 2890-2908 of `rst_ck` (from `tl1`'s pad (2502,2899), through `tl2`'s
 track H pad (3410,2899); `tl2`: "every known end is a gate") enters at x 3533 and runs east
 across the whole strip at y 2892-2906 to a pad with a contact (4103,2899). It is in the open
 except under the west rail (x 3644-3704) and the east rail (x 3989-4049), where it is protected
@@ -902,7 +902,7 @@ on the pad, and the pad's metal is the thin metal down to y 2964.
 
 One metal, 13 px wide, from the pad with a contact (3930,3614) on the foot of the load plate of
 `tl3_e3550`'s unit (east to x 3954, then south) down the column between the VCC rail and the east
-VSS rail to the pad with a contact (3953,5458) on `tl1_w4937`'s row in the foot. Both ends are
+VSS rail to the pad with a contact (3953,5458) on `tl3_e3550`'s row in the foot. Both ends are
 real contacts on widened pads (review 7; `textmap.py 3906 3590 3972 3640 3`, `3940 5300 3972 5480
 3`). Between them it has no pad and no widening.
 
@@ -935,7 +935,7 @@ What follows, **marked** (the six `?M` and the plate's tie, Ambiguities 10 and 1
 
 so `rcs_e4` is low while the row address equals R9 and `tc2_o5175` is low, or while `tl1`'s
 latch output `tl1_w4678` is high. The names are gathered by alias (`tl3_e3550`: that metal's second label, tm3955_u,
-the label tm3955 of `tl3`'s thin metal, the wire `tl1` called w4937), not merged (trap 17). Firm without any uncertain item: `tl1_w4937`'s
+the label tm3955 of `tl3`'s thin metal, the wire `tl1` called w4937), not merged (trap 17). Firm without any uncertain item: `tl3_e3550`'s
 row is on the thin metal's south pad, and the thin metal's north pad is on that load plate.
 
 The metal crosses node boxes too, with no contact drawn at any: latch C's inverter box at
@@ -965,7 +965,7 @@ at each edge of the row, and the clean shot under it is protected poly with no h
 |---|---|---|---|
 | 5365-5378 | `tl2`'s row of `rcs_x1` at x 3533 | the pad with a contact (4192,5373) in mid-run of latch C's clear metal; field east of the pad | `rcs_x1` (alias of `rcs_x1`) |
 | 5408-5421 | `tl2`'s row from track G's bottom pad (3368,5414): `tl3_w5025` | x 4250, where `tl4` draws it on to its pad (4279,5413) and a metal north to the gate row y 5240 of the inverter under the rail's south end | `tl3_w5025` (alias of the wire `tl3` called e5240) |
-| 5450-5465, west | `tl2`'s row of `tl1_w4937` at x 3533 (5 px higher west of x 3551) | a pad with a contact (3953,5458): the south end of the thin metal x 3948-3962 | `tl1_w4937` |
+| 5450-5465, west | `tl2`'s row of `tl3_e3550` at x 3533 (5 px higher west of x 3551) | a pad with a contact (3953,5458): the south end of the thin metal x 3948-3962 | `tl3_e3550` |
 | 5450-5465, east | a pad with a contact (4040,5458), whose metal x 4036-4048 goes south | x 4250: `tl4`'s row of its strong inverter | `c4l_l3` |
 | 5493-5508 | `tl2`'s pad (3518,5498) at the end of track F's arm: `tl3_w4546` | x 4250, where `tl4` draws it on to its pad (4321,5504) and a metal north to gate 1 of `rcs_mv`'s NOR | `tl3_w4546` (alias of the wire `tl3` called e4372) |
 | 5621-5641, east | track A's south pad (4104,5633) (run 6) | x 4250: `tl4`'s row `rst_ck` | `rst_ck` |
@@ -991,10 +991,10 @@ new net):
 - **The two pads at y 5458 are two nets.** Between them, x 3975-4022, is plain field in the
   chip-2 metal shot, the chip-2 stripped shot and the clean shot (`r9_pads.png`; clean map values
   1-3 there, as on the large field at y 5615-5645; the hourglass outline is the two pads' rims).
-  West pad: `tl1_w4937`'s row and the thin metal x 3948-3962 (ring, centre x 3946-3958,
+  West pad: `tl3_e3550`'s row and the thin metal x 3948-3962 (ring, centre x 3946-3958,
   y 5453-5462 in both metal shots, hole x 3949-3958 in the clean shot: `textmap.py 3940 5300 3972
   5480 3`). East pad: `c4l_l3`'s row and a metal south (`textmap.py 4022 5440 4053 5600 3`).
-- So **`tl1_w4937`, the second input of `rcs_e4`'s NOR in `tl1`, is the net of the thin metal
+- So **`tl3_e3550`, the second input of `rcs_e4`'s NOR in `tl1`, is the net of the thin metal
   x 3948-3962**, which is drawn end to end (above): `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`),
   marked.
 - Things looked at and left: on row y 5371 the clean shot has a dark stripe at x 3881-3887; it
@@ -2303,7 +2303,7 @@ cbd88fb4`: connections identical.
 | `tl3_w3419` | poly | (3533, 3409-3429) | out | latch A's inverted output |
 | `rcs_x1` | poly | (3533, 3497-3515) | in | clear of latch A |
 | `ck_out` | poly | (4250, 3018-3038) | in | gate of the top unit E1, from the east (seen on to x 4327) |
-| `tl1_w3594` | poly | (3533, 3712-3732) | in | NOR 1 gate 1 |
+| `rst_ck` | poly | (3533, 3712-3732) | in | NOR 1 gate 1 |
 | `rcs_a2` | poly | (3533, 3755-3775) | out | NOR 1 output |
 | `tl3_w3419` | poly | (3533, 3886-3906) | in | NOR 2 gate 1 |
 | `tl3_w3939` | poly | (3533, 3929-3949) | out | NOR 2 output |
@@ -2320,7 +2320,7 @@ cbd88fb4`: connections identical.
 | `rcs_x1` | poly | (3533, 5103-5121) | in | clear of latch B |
 | `tl3_e4243` | metal | (4250, 4235-4255) | out | e3's output, on east into `tl4`'s strip |
 | `ck_out` | poly | (4250, 5105-5123) | in | e5's gate 2, from the east |
-| `rst_ck` | poly | (3533, 2892-2906) | ? | the row y 2899 from the pad (4103,2899) at the north end of the thin metal x 4099-4111 (track A's net), on west: `tl2`'s and `tl1`'s `tl1_w3594` (alias across six `?M`); driven from track A if the thin metal is one metal (Ambiguity 13) |
+| `rst_ck` | poly | (3533, 2892-2906) | ? | the row y 2899 from the pad (4103,2899) at the north end of the thin metal x 4099-4111 (track A's net), on west: `tl2`'s and `tl1`'s `rst_ck` (alias across six `?M`); driven from track A if the thin metal is one metal (Ambiguity 13) |
 | `tl3_e4635` | poly | (4250, 4627-4642) | in | latch C's data, from the east |
 | `rcs_x1` | metal | (4250, 5889-5901) | in | latch C's clear: the metal x 4192 from the pad (4190,4808), east out of the strip along y 5895 |
 | `tl3_w4546` | poly | (4250, 4366-4380) | in | gate 1 of the NOR under the rail that drives `rcs_mv`, from the east |
@@ -2333,7 +2333,7 @@ cbd88fb4`: connections identical.
 | `rcs_x1` | poly | (3533, 5365-5378) | in | the row of latch C's clear (pad (4192,5373)), from `tl2`'s row y 5371 |
 | `tl3_w5025` | poly | (3533, 5408-5421) | out | latch B's inverted output again: the row from `tl2`'s track G, across the foot |
 | `tl3_w5025` | poly | (4250, 5408-5421) | out | the same row, on east to `tl4`'s pad (4279,5413) (`tl4`: `tl3_w5025`) |
-| `tl3_e3550` | poly | (3533, 5450-5465) | out | the row of the pad (3953,5458) at the south end of the thin metal x 3948-3962 (`tl2`'s and `tl1`'s `tl1_w4937`); on west to `tl1`'s NOR of `rcs_e4`. Driven here if the thin metal is one metal (Ambiguity 11) |
+| `tl3_e3550` | poly | (3533, 5450-5465) | out | the row of the pad (3953,5458) at the south end of the thin metal x 3948-3962 (`tl2`'s and `tl1`'s `tl3_e3550`); on west to `tl1`'s NOR of `rcs_e4`. Driven here if the thin metal is one metal (Ambiguity 11) |
 | `c4l_l3` | poly | (4250, 5450-5465) | in | the row of the pad (4040,5458), from `tl4`'s strong inverter |
 | `tl3_w4546` | poly | (3530, 5494-5508) | out | NOR 3's output again: the row from `tl2`'s pad (3518,5498), across the foot |
 | `tl3_w4546` | poly | (4250, 5494-5508) | out | the same row, on east to `tl4`'s pad (4321,5504) (`tl4`: `tl3_w4546`) |
@@ -2784,7 +2784,7 @@ Findings, each checked by the tracer:
    contacts with ring, bright centre and green hole; `px.py row 4366 2684 2722 3`, `row 3758`:
    the master's band). The spot itself stays ambiguous (round bright centre at full
    brightness), so this is the better working assumption, not a proof: Ambiguity 6. Fixed: the
-   `?C` and `@alias tl3_e4537 tl3_tm3955` removed; `tl3_tm3955` is a net of its own.
+   `?C` and the alias of the thin metal's label onto `tl3_e4537` removed; the thin metal is a net of its own (`tl3_e3550` since the refresh of 2026-11-30).
 2. **Left out** (a contact and two ports: counted as changing a connection). A pad with a
    contact (4233,4915) on the track x 4236, its poly east across x 4250 and a metal south from
    it. Confirmed (`textmap.py 4204 4868 4264 4940 3`: ring, bright centre, hole at (4234,4918);
@@ -2804,7 +2804,7 @@ centre and no hole there); the two load ties (`?`); the north unit's plate tie; 
 (3846,4772) beyond a 2.7x view.
 
 `tools/t.sh tl3 sameconn.py b5c7392` after the fixes: `CONNECTIONS DIFFER`, the intended ones
-(`tl3_tm3955` apart from `tl3_e4537`; the new net `rcs_mv`).
+(`tl3_e3550` apart from `tl3_e4537`; the new net `rcs_mv`).
 
 Round 1: two findings that change a connection, fixed.
 
@@ -2824,7 +2824,7 @@ poly there in either stripped shot; uniform poly, no hole and no widening at eve
 metal crosses (4x views of y 5040-5680); a plain corner. Not checked: that a contact would
 short two outputs (it rests on the undrawn end pads; (3930,3616) confirmed as a contact).
 `tools/t.sh tl3 sameconn.py b5c7392` and `.venv/bin/python tools/sameconn.py b5c7392` show only
-the intended differences (`tl3_tm3955` apart from `tl3_e4537`; the new net `rcs_mv`).
+the intended differences (`tl3_e3550` apart from `tl3_e4537`; the new net `rcs_mv`).
 
 Round 2: no findings.
 

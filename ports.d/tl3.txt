@@ -8,7 +8,7 @@ tl3_w3419   P  3533,3409-3429  out  the latch's inverted output; on west to a pa
 rcs_x1   P  3533,3497-3515  in   clear of the latch; on west to a pad (3455,3503)
 # drawn ends inside the strip
 # rows of the NOR units
-tl1_w3594   P  3533,3712-3732  in   NOR 1 gate 1
+rst_ck   P  3533,3712-3732  in   NOR 1 gate 1
 rcs_a2   P  3533,3755-3775  out  NOR 1 output
 tl3_w3419   P  3533,3886-3906  in   NOR 2 gate 1; on west to a pad (3497,3890)
 tl3_w3939   P  3533,3929-3949  out  NOR 2 output

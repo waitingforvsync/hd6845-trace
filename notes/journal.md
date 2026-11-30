@@ -4196,7 +4196,7 @@ clock gate row (R62, AMB-071). The skill's "when in doubt, do not rename" applie
 identity rests on the marked latch of AMB-067; `ar_load_lat` proposed): the glossary row says so. Through uncertain items (trap 17):
 the gate `tla` called iso2958 / `rcs_b1` (AMB-022's `?P`), thin metal W's lower label (thin_w), the inverter's output label (u3288_n) / `sl_l3` (thin W, AMB-033), `bd2_x`, `bd2_w15540`, `bd2_w15872`,
 `bd1_q2`, `bd1_q3`, `eof_w16432`'s alias, the wire `tl1` called w3594 / `rst_ck`; `eof_w16213`, `eof_w17734` wait for AMB-062. The older firm aliases
-earlier refreshes left for their reasons (template pin names, `lc1_w7170`'s family, `tl3_tm3955*`, `eof_ga_s#` / `eof_gb_s#`, ...) stand.
+earlier refreshes left for their reasons (template pin names, `lc1_w7170`'s family, `tl3_e3550*`, `eof_ga_s#` / `eof_gb_s#`, ...) stand.
 
 **Catch-up for branches in flight** (`eof`, `tl5`, any other): after merging main, run (each pair old -> new):
 `tools/rename.py tl6_p6101 r8_b6_q tc1_bus2814 r8_b6_q busl_x6603 r8_b6_q tl6_p6143 r8_b7_q tc1_bus2858 r8_b7_q tl6_p6187 r8_b4_q bc1_s1 r8_b4_q tc2_m6404 r8_b5_q bc1_s0 r8_b5_q bc1_s0_n r8_b5_q_n bc1_s1_n r8_b4_q_n tcw_m6278 tc1_m7100` (-> R8 batch)

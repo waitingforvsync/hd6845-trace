@@ -2481,7 +2481,7 @@ y 5330.
 
 | stretch | px | what lies under W | drawn |
 |---|---|---|---|
-| y 4907-4924, y 4931-4948 | 18, 18 | the east end of `tl1`'s gate row y 4926-4946 (`tl1_w4937`) and the tie of `tl1`'s wide NOR's load | **not drawn: not read in this run** |
+| y 4907-4924, y 4931-4948 | 18, 18 | the east end of `tl1`'s gate row y 4926-4946 (`tl3_e3550`) and the tie of `tl1`'s wide NOR's load | **not drawn: not read in this run** |
 | y 5089-5099 | 11 | the bottom edge of `rcs_w2`'s tail | firm |
 | y 5186-5194 | 9 | the top edge of `rcs_in2`'s node strip | firm |
 | y 5233-5245, y 5260-5274 | 13, 15 | `rcs_in2`'s tie box, a bright centre between | `?M` y 5231-5276 |
@@ -2634,7 +2634,7 @@ Drawn `?M` at both, no contact. What this adds to `tl1`'s reading is the first t
 `mat.py` (the nine matrices over x 2676-2721, y 4899-4956); `w10_s3_nor.png`.
 
 - Under W from the north: the wide NOR's node strip (tan to y 4905), its bottom edge (y 4908-4914), then the
-  **rounded east end of `tl1`'s gate row y 4926-4946** (`tl1_w4937`): salmon in the clean shot at x 2686-2695 (182-225,
+  **rounded east end of `tl1`'s gate row y 4926-4946** (`tl3_e3550`): salmon in the clean shot at x 2686-2695 (182-225,
   red minus green 26-73), dark at x 2697-2706 (the end's outline and the line of W's margin), pink under W from y 4941.
 - Chip 2's metal shot has W as a sliver, x 2689-2697, over the row's end: metal yellow at y 4926-4932 (171-200/
   119-187/41-113), dimmer below (152-162/116-150/56-72 at y 4935-4941), with its east half very dark (26-59). Chip 1:

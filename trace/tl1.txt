@@ -8,7 +8,7 @@
 # thin metal W x 2689-2703), y 3558-3742: a NOR unit. findcell: tla's in2 unit
 # (2535-2790 x 5120-5290) recurs here at -1,-1562 with score 0.92 (acid1b); the geometry
 # below is that unit's, moved, and checked on b1.png (2.7x acid1b) and m1.png (2.7x metal).
-#   tl1_w3636 = NOR(tl1_w3594, ck_out)
+#   tl1_w3636 = NOR(rst_ck, ck_out)
 # Column x 2549-2591 west of R1 between the rail's VSS boxes at y 3530-3588 (tla's, contact
 # (2612,3550)) and y 3697-3742 (contact (2622,3722)).
 D 2549,3558:2604,3578                 # top arm onto tla's rail box
@@ -20,7 +20,7 @@ C 2622,3722
 P 2500,3582:2598,3602
 P 2482,3578:2520,3611
 C 2500,3594
-N P 2530,3592 tl1_w3594
+N P 2530,3592 rst_ck
 # gate 2: poly y 3668-3688 from a pad with a contact (2457,3678) at the south end of the
 # metal x 2457
 P 2460,3668:2598,3688
@@ -87,7 +87,7 @@ B 2712,4291:2748,4318
 
 # ====================================================================
 # West column, y 4778-5000: the gate that DRIVES rcs_e4 (tla's long control line, whose driver
-# was not found):     rcs_e4 = NOR(tl1_w4678, tl1_w4937)
+# was not found):     rcs_e4 = NOR(tl1_w4678, tl3_e3550)
 # One diffusion west of R1 (heavy outline x 2548-2600, y 4820-4975) and under R1 (to x 2664),
 # two poly lines across all of it, VSS boxes of the rail above and below. Read on u8a.png
 # (4.3x acid1b), u8c.png (4.2x acid1b + metal: the upper box is one with the diffusion above
@@ -115,7 +115,7 @@ M 2371,4925 y5459 x2532
 P 2504,5445:2542,5471
 C 2521,5459
 P 2535,5450:2817,5470
-N P 2700,5460 tl1_w4937
+N P 2700,5460 tl3_e3550
 # output: buried contact (concentric box) on the node between the gates, poly west to a pad
 # with a contact (2500,4894) at the north end of the metal x 2500, which runs south INTO the
 # pad (2497,5238) of rcs_e4 (tla's gate pad of in2's unit, from which tla's metal goes on
@@ -160,7 +160,7 @@ B 2720,4937:2758,4958
 
 # ====================================================================
 # West column, y 4590-4800: the gate that drives tl1_w4678 (first input of rcs_e4's NOR).
-#   tl1_w4678 = NOT( rcs_x1  OR  tl1_w3594 AND tl1_w4360  OR  tl1_w4703 )
+#   tl1_w4678 = NOT( rcs_x1  OR  rst_ck AND tl1_w4360  OR  tl1_w4703 )
 # The third pull-down and the load are east of R1 (end of the cell).
 # Read on p2a.png (6.8x acid1b), p2m.png (3.4x both metal shots), p4.png (3.75x), profiles
 # with tools/px.py and tools/textmap.py --acid (notes: "The gate that drives tl1_w4678").
@@ -179,7 +179,7 @@ P 2540,4625:2598,4643                 # rcs_x1's row, on east across the column
 B 2551,4663:2575,4692
 P 2540,4668:2573,4688                 # east end of tl1_w4678's row, on the box
 # The stack under R1 and in the gap west of it (x 2580-2657): node (y 4668-4700; it goes on
-# east under thin metal W, drawn to x 2702), gate tl1_w3594 (y 4702-4722 under the rail; its
+# east under thin metal W, drawn to x 2702), gate rst_ck (y 4702-4722 under the rail; its
 # row y 4708-4728 comes from the pad (2499,4718) and steps up 6 px in the gap), diffusion
 # y 4722-4747, gate tl1_w4360 (y 4750-4772), then the VSS box of rcs_e4's NOR (contact
 # (2620,4810)).
@@ -257,7 +257,7 @@ N P 2545,4070 tl1_w4070
 # West column, y 4340-4590 (and its copy 608 px higher, y 3732-3982): an inverter and a
 # three-input gate, which with the unit below (tl1_ub) makes a cross-coupled pair.
 #   tl1_w4360 = NOT tl1_w4243                               (copy: tl1_w3752 = NOT rcs_mn3852)
-#   tl1_w4703 = NOT( tl1_w4243 AND tl1_w3594  OR  tl1_w4678 )
+#   tl1_w4703 = NOT( tl1_w4243 AND rst_ck  OR  tl1_w4678 )
 #                               (copy: tl1_w4287 = tl1's w4095 = NOT( rcs_mn3852 AND tl1_w3636 OR tl1_w4070 ))
 # Read on u1_a.png, u1_m1.png (4.1x clean shot and chip-1 metal), u2_a.png, u2_m.png (6x, four
 # shots), u3_a.png, u3_a2.png (6x both stripped shots), u4_all.png (west box, master and copy);
@@ -428,7 +428,7 @@ P 2470,2803:2817,2821
 P 2811,2796:2848,2828                 # the row ends on a pad with a contact (2830,2811) just east of the strip's edge (ring with a bright centre, green centre in the clean shot: n10.png, 3.4x); a metal leaves it east along y 2803-2820
 C 2830,2811
 M 2830,2811 x2856 w=16
-# tl1_w3594 (the NOR's first gate): metal x 2500, y 2886-4730, four contacts. Top pad
+# rst_ck (the NOR's first gate): metal x 2500, y 2886-4730, four contacts. Top pad
 # (2502,2899): poly row east along y 2890-2908 out of the strip. Pads (2499,4503) and
 # (2499,4718): poly rows east into the units at y 4480-4650 and y 4650-4800 (cells tl1_ua, tl1_ub)
 M 2500,2886 y4730
