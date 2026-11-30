@@ -2150,8 +2150,12 @@ x 3948-3962, AMB-032).
   2's metal shot at least one of the two lines is found on every row of all six stretches of the first metal and on all
   but three rows of the second's; in chip 1's on all but runs of four rows at most. The same test finds no such
   pair on two boxes that no metal crosses, and 17 and 22 rows running without either line across a real 20 px break
-  between two metals. The lines keep their spacing over every box (no pad), and the clean shot has no green patch of
-  a contact hole's size between them (`tools/eof_greenw.py`, against the holes of the metals' own end pads).
+  between two metals. The two lines stand 19-23 px apart (median) on every stretch, as on plain metal (21-22), where
+  the metals' own end pad has 26-28 (no pad), and the clean shot has no green patch of a contact hole's size between
+  them (`tools/eof_greenw.py`, against the holes of the metals' own end pads). **At three tie boxes of the second
+  metal (y 3775-3826, 4272-4325, 5098-5148) the west line on the box's centre rows is the box's own ring line**
+  (review round 97); there the metal is shown by its east edge, which cuts 6-7 px off the box's bright interior in
+  both metal shots (Logic, "Run 82").
 - **Five equations become firm** (`tools/unsure.py --equations`: 1,056 of 1,497, from 1,051): `rcs_a2` =
   NOR(`rst_ck`, `tl3_w3803`), `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`), `tl1_w3636` = NOR(`ck_out`, `rst_ck`),
   `tl1_w4678` = NOT(`rcs_x1` OR (`rst_ck` AND `tl1_w4360`) OR `tl1_w4703`), `tl1_w4703` = NOT((`rst_ck` AND
@@ -7830,9 +7834,29 @@ plain metal at each end; rows with both lines / west only / east only / neither,
 | x 3955, y 4778-4810 (latch C's lower tie) | 23 / 6 / 4 / 0; run 0 | 24 / 0 / 6 / 3; run 3 | none |
 | x 3955, y 5098-5148 (e5's tie box) | 39 / 4 / 8 / 0; run 0 | 19 / 25 / 3 / 4; run 3 | 6 px at (3947-3953, 5133-5139), 85/109/94 |
 
-Where found, the lines stay at their x: west x 4093-4097 and east x 4115-4119 (5th to 95th percentile) on all six
-stretches of the first metal, west x 3942-3947 and east x 3963-3969 on the second's: the metal is not widened into a
-pad over any box (a pad of these metals is about 35 px across: the lines would stand 8-10 px further out).
+**No pad** (corrected after review round 97: the first version argued from the lines' x, which does not exclude a
+pad, because a pad's ring stands only 2-4 px further out on each side and is found inside the test's window: on the end
+pad (3953,5458) `eof_edgepair.py 3944 3966 5446 5470` finds both lines on 15 of 25 rows in chip 2 and 13 in chip 1).
+What separates a pad is the **spacing** of the two lines, which the tool now prints: 27 (median; 27-28) in chip 2 and
+26 in chip 1 across that pad, 21-22 on the plain stretches, and **19-23 (median) on all twelve stretches in both
+chips**. Rows with a spacing of 25 or more, chip 2 / chip 1: first metal 0/0, 1/0, 1/0, 3/0, 2/0, 1/0; second metal
+16/6, 5/1, 1/6, 0/0, 0/0, 2/0. The 16 rows are y 3793-3804 and neighbours on the tie box of `rcs_mn3852`'s load, where
+chip 2 has the lines at x 3943 and x 3968-3969: the box's own ring on its centre rows (Ambiguity 270), with no hole
+between them. No view shows a pad's square of about 40 px at any of the twelve (`r82_g*.png`; the reviewer's
+`review-97/r_pad1.png`, `r_pad2.png` against `r_a*.png`, `r_c*.png`).
+
+**The three tie boxes of the second metal, y 3775-3826, 4272-4325, 5098-5148** (review round 97, confirmed). The same
+test on the clean shot, where there is no metal (`eof_edgepair.py 3944 3966 Y0 Y1 --layers acid1b`), finds a west
+line at x 3945-3946 on 22, 19 and 23 rows of these three stretches (and on 0 rows of the other three; on 0-14 rows, never
+both lines on more than 2, at the first metal's six): on these boxes' centre rows the west line is the box's own ring
+line, and chip 1's metal shot has no east line there, so the table's "neither 0" would hold on those rows without a
+metal. What shows the metal there: **its east edge cuts the box's bright interior short in both metal shots.** On the
+centre rows the clean shot's interior is bright from x 3956 to x 3969-3970, and both metal shots' from x 3956 to
+x 3963 only, dark from x 3966 on (`tl5_mat.py metal,metal1,acid1b s 3952 3978 2 3794 3802 4`, `... 4294 4302 4`,
+`... 5118 5126 4`: brightness at x 3966, metal shots 28-38 and 31-46, clean shot 155-168): 6-7 px of the interior on
+its east side, where the metal's east edge line lies (x 3966 on plain metal), and none on its west side, where the
+metal's edge (x 3944) is outside the interior. No copy of this tie-box build without a metal over it exists to
+compare (e3, e5 and `tla`'s all lie under a thin metal: the reviewer), so this is read at the three boxes themselves.
 
 **The green strips of the first metal are not holes.** A contact hole on poly is green in both chip-1 stripped shots
 and near neutral in chip 2's (tracing guide, trap 26; the pad (4105,2901): 163/164/91, 155/148/78, 168/146/80 in the
@@ -7843,8 +7867,8 @@ shots, 7 rows tall at a box's outline, the picture trap 26 describes for a box's
 width. The second and third are the same strip at the same place of the same build (the two inverter boxes,
 304 px apart).
 
-**So**: at each of the twelve places the metal's edges are seen on the box's rows in two chips, at the metal's
-width, with no hole between them. The twelve `?M` are drawn `M`. With the uncertain items gone from the two paths,
+**So**: at each of the twelve places the metal's edges are seen on the box's rows in two chips (at three tie boxes
+its east edge only), at the metal's width, with no hole between them. The twelve `?M` are drawn `M`. With the uncertain items gone from the two paths,
 `tools/unsure.py` no longer lists `rst_ck` or `tl3_e3550` among the nets joined only through uncertain items, and
 `tools/unsure.py --equations` gives as FIRM: `rcs_a2` = NOR(`rst_ck`, `tl3_w3803`); `rcs_e4` = NOR(`tl1_w4678`,
 `tl3_e3550`); `tl1_w3636` = NOR(`ck_out`, `rst_ck`); `tl1_w4678` = NOT(`rcs_x1` OR (`rst_ck` AND `tl1_w4360`) OR
@@ -10660,6 +10684,17 @@ Run 81: two ports for piece `gab`, each meeting the neighbour's port at the same
      box's own east outline for part of its height (first metal: boxes about x 4076-4114), so on those rows the east
      line alone is not the metal's; the west line lies in the boxes' interior, where the boxes have no line of their
      own (the shifted controls), and is found on 54-211 of 59-211 rows per stretch in chip 2.
+     And a line found on a box's rows can be the box's own where the two coincide: the west line at three tie boxes
+     of the second metal (review round 97; Logic, "Run 82": the clean-shot control `--layers acid1b`).
+270. **The tie box of `rcs_mn3852`'s load under the thin metal x 3948-3962, y 3793-3804** (run 82, piece `m3955`;
+     AMB-032's "whitish bright centre at (3960,3798)"). In chip 2's metal shot the two lines found there stand 25-26 px
+     apart (x 3943 and x 3968-3969), a pad's spacing, on 16 rows; chip 1 has a west line only. Read as **the box's own
+     ring on its centre rows, not a pad and not a contact**: the clean shot has the same west line with no metal
+     (x 3945), no stripped shot has a hole (centre (3960,3798): clean shot 182/172/127, chip 1's other stripped shot
+     183/160/87, chip 2's 188/171/114, each red over green, where the pad (3953,5458) is green over red by 7-11 and
+     by 11-40 over 12 px), the bright centre is about 8 px wide and 5 px east of the metal's centre line (a box's
+     centre: tracing guide, traps 26, 27), and no view shows a pad's square. A contact there would join `tl3_e3550`
+     to `rcs_mn3852` (two driven nets). What would settle it: a third chip.
 
 ## Review
 
@@ -15169,6 +15204,66 @@ corners"; there are five (corrected in the notes; `trace/eof.txt` is unchanged s
 crossing metals are.
 
 Round 96: no findings.
+
+### Round 97 (run 82: pieces `m4105`, `m3955`; a full review; 2026-11-30 15:41 to 15:55 +0100; reviewed at 69500f2d)
+
+One fresh reviewer (Claude Fable 5.2), 18 images in `cache/scratch/eof/review-97/`. It was given the twelve stretches
+of the two thin metals with their three claims each (unbroken, not widened into a pad, no contact with the box) and
+the joins they make, and was told to suspect: whether a line the edge-pair test finds on a box's rows is the metal's
+or the box's (the first metal's east line near the boxes' east outline; the second metal in chip 1 at y 4272-4325 and
+y 5098-5148, where a moved pair does as well), the test's depth, window and controls; the spot (4104-4108,
+4072-4077); the four green strips of the clean shot; the second metal over the rail NOR's tie box (38 px dark, the
+greenish band); the bright spots at (4104,2988), (4101,3413), (4101,3719); any run of rows in one chip long enough to
+hold a break; a hidden pad or a second metal's end. It was also asked to say, for each of the twelve, whether the
+photos support drawing it firm.
+
+What it checked (views at 4x and more in the metal shots, the clean shot and the stripped shots; the three tools' code;
+its own profiles): the lines at five box centres of the first metal against the boxes' own lines in the clean shot;
+the lengthwise stretch; each of the second metal's six; the two end pads as controls for a pad; the spot, the strips
+and the bright spots in three stripped shots; the pass-over at (3955,4541), which the run had not re-read (no pad, no
+hole); the firm stretches between the boxes by a scan (no run of 5 rows without a line in chip 2); the break control
+(reproduced: 17 and 22 rows); `tools/unsure.py` (110 nets, the five equations FIRM); `tools/sameconn.py dc17cac6`
+(identical).
+
+**Its verdict on the twelve: all supported as firm.** First metal, all six: at the box centres (y 2990, 3416, 3548,
+3722, 4074) the lines at x 4095 and x 4117-4118 stand where the clean shot is bright, the boxes' own lines are at
+x 4088-4091 and x 4108-4114, and the clean shot has both lines on 0-2 rows per box; the lengthwise stretch has an
+unbroken pink strip at x 4110-4118. Second metal: y 4450-4497, the west line crosses the box's inner square on
+y 4464-4483 where the clean shot has none, and the green band runs beyond both lines and is red in chip 2's stripped
+shot; y 4668-4691 and y 4778-4810, gaps of 9 rows at most; the three tie boxes by finding 2 below.
+
+Findings (both about the evidence as written; neither changes a connection):
+
+1. **The "no pad" argument was wrong as stated** (notes only). The run argued from the lines' x staying in a narrow
+   range; a pad's ring stands only 2-4 px further out and is found inside the test's window (both lines on 19 of 25
+   rows of the pad (3953,5458) in chip 2, by its count). What excludes a pad is the lines' spacing. **Confirmed**
+   (`eof_edgepair.py 3944 3966 5446 5470`: both lines on 15 rows in chip 2, 13 in chip 1, spacing 27 and 26; 21-22 on
+   plain metal; median 19-23 on all twelve stretches). Fixed: the tool prints the spacing and its docstring says so;
+   the Logic paragraph is rewritten ("No pad"); the comment in `trace/tl3.txt` is corrected; Ambiguity 270 records the
+   one place with a pad's spacing (y 3793-3804, chip 2: the box's own ring; no hole). Not a change of a connection: no
+   pad and no contact is drawn either way.
+2. **At three tie boxes of the second metal (y 3775-3826, 4272-4325, 5098-5148) the table's "neither 0" would hold
+   without a metal** (notes only): the west line on the centre rows is the box's own ring line (the same test on the
+   clean shot finds it), and chip 1's metal shot has no east line there. What carries them, by the reviewer: on every
+   centre row the bright interior ends at x 3963-3964 in both metal shots and at x 3970-3972 in the clean shot, so
+   the metal's east edge crosses the box in both chips. **Confirmed**, both halves (`eof_edgepair.py ... --layers
+   acid1b`: a west line on 22, 19 and 23 rows; `tl5_mat.py metal,metal1,acid1b s 3952 3978 2` on the centre rows of
+   each: the metal shots dark from x 3966, 28-46, where the clean shot has 155-168). Fixed: the tool takes the clean
+   shot as a control layer; a paragraph under Logic, the Status bullet, Ambiguity 269 and the comment in
+   `trace/tl3.txt` say it. Not a change of a connection.
+
+Checked and found correct by the reviewer: the spot (4106,4075) (about 4 x 8 px, green by 21 in the clean shot and 20
+in chip 1's other stripped shot, on the shoulder of the bright centre; E1's box of the same build has none: not a
+contact, Ambiguity 267 stands); the four green strips (solid red in both other stripped shots, dark in both metal
+shots: box edge); the bright spots (clean shot 191-209/168-175/134-140, no hole); no second metal's end at any box.
+It could not check: an uncovered copy of the tie-box build (none exists); chip 2 on the spot; the firm stretches
+between the boxes beyond the scan.
+
+The fixes change no shape (comments in `trace/tl3.txt`, the notes, the tool):
+`tools/t.sh eof sameconn.py 69500f2d`: `connections identical`; `.venv/bin/python tools/sameconn.py 69500f2d`:
+`connections identical`.
+
+Round 97: no findings that change a connection.
 
 ## Not done
 

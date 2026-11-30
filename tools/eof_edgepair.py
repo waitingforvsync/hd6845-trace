@@ -27,6 +27,12 @@ with the metal's edge lines above and below, is the metal's two edges; a box's o
 not stay at the metal's x from box to box. What it is not: a row where a horizontal line of the
 box lies under the metal is dark right across and shows no minimum (the 6-12 px bars of any edge
 underneath), so runs of '.' up to about 12 rows are expected at a box's north and south outline.
+The lines' own x does NOT exclude a pad: on a pad of these metals the ring's two sides stand only 2-4 px
+further out than the metal's edges, inside the window (review round 97: both lines are "found" on 19 of 25 rows of
+the end pad (3953,5458)). What separates a pad is the SPACING of the two lines, printed per shot: 21-22 px on a
+plain stretch, 26-28 across a pad. And a line found on a box's rows can be the box's own: --layers acid1b runs the
+same test on the clean shot, where there is no metal, so a line it finds at the same x on the same rows is the
+box's (review round 97: the west line at three tie boxes of the thin metal x 3948-3962).
 Run it on a box that no metal crosses for the control (expect no steady pair), and on a plain
 stretch (expect B on every row). It says nothing about a contact: that is read in the stripped
 shots (tools/eof_map5.py). Written for `eof` run 82.
@@ -35,7 +41,7 @@ import os, sys, argparse
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-F = {'metal': 'metal.npy', 'metal1': 'metal1.npy'}
+F = {'metal': 'metal.npy', 'metal1': 'metal1.npy', 'acid1b': 'acid1b.npy', 'acid1': 'acid1.npy', 'acid': 'acid_aligned.npy'}
 
 def find(prof, x0, X, win, d):
     """prof: brightness along x starting at x0. Local minimum within X+-win, depth against both sides."""
@@ -71,8 +77,9 @@ def main():
     for l in a.layers.split(','):
         A = np.load(os.path.join(ROOT, 'cache', F[l]), mmap_mode='r')
         blk = np.array(A[a.y0 - 1:a.y1 + 2, x0:x1 + 1, :3]).astype(np.float32).mean(axis=2)
+        sp = []
         def scan(xw, xe):
-            s = ''; xs_w = []; xs_e = []; lines = []
+            s = ''; xs_w = []; xs_e = []; lines = []; sp[:] = []
             for y in range(a.y0, a.y1 + 1):
                 r = blk[y - a.y0:y - a.y0 + 3].mean(axis=0)
                 p = np.convolve(r, np.ones(3) / 3, mode='same')
@@ -80,6 +87,7 @@ def main():
                 s += 'B' if (w and e) else 'W' if w else 'E' if e else '.'
                 if w: xs_w.append(w[0])
                 if e: xs_e.append(e[0])
+                if w and e: sp.append(e[0] - w[0])
                 lines.append('  %d  W %s  E %s' % (y, '%d(%.0f)' % w if w else '-', '%d(%.0f)' % e if e else '-'))
             return s, xs_w, xs_e, lines
         def run(s, chars):
@@ -101,6 +109,9 @@ def main():
             if xs:
                 print('  %s line: median x %.0f, 5th-95th percentile %.0f-%.0f (%d rows)' %
                       (nm, np.median(xs), np.percentile(xs, 5), np.percentile(xs, 95), len(xs)))
+        if sp:
+            print('  spacing of the two lines where both are found: median %.0f, 5th-95th percentile %.0f-%.0f, rows with 25 or more: %d' %
+                  (np.median(sp), np.percentile(sp, 5), np.percentile(sp, 95), sum(1 for v in sp if v >= 25)))
         if shifts:
             out = []
             for sh in shifts:
