@@ -19,7 +19,7 @@ the suffix.
 | | | | X (run 5) | `<bit>_q_buf` | | rb | old name of the bottom of R: it is `<bit>_q_n` (run 5) |
 
 Lines: L1 of rows r4-r10 = `rc_ck_m`, the rail piece of those rows = `rc_ck_s`, L3 =
-`hsw_l3` / `rc_l3` / `ck_g6`, the line x 12902 = `cnt_gab`, L2 = `cnt_l2_a/b/c`, the line
+`hsw_l3` / `rc_l3` / `ck_g6`, the line x 12902 = `rst_cnt`, L2 = `cnt_l2_a/b/c`, the line
 x 12285 = `cnt_la_a/b/c`, group lines A and B = `rc_lo4_set`, `hc_lo4_set`.
 
 ## Status
@@ -100,7 +100,7 @@ _nx_g   = NOR(_nx_n, L3)
 _m     <-> _nx_g    while ck_m                master
 _m_n    = NOT _m;  <bit> = NOT _m_n;  _d = NOT _m_n
 _q     <-> _d       while ck_s                slave
-_d     <-> _m       through the hold device gated by _mb;  _mb <-> _m while cnt_gab
+_d     <-> _m       through the hold device gated by _mb;  _mb <-> _m while rst_cnt
 _q     <-> _q_buf   through the hold device 16/82, gate vss (review round 1, below)
 ```
 
@@ -125,7 +125,7 @@ net of the cell has a `?` item of the earlier runs on it (Not done, 1); nothing 
   master takes 0 whatever the count and the carry-in.
 - `hc`, `hsw`: master on `ck_b` (CLK high), slave on `ck_a` (CLK low), every cycle; the same statements with "step
   pulse" read as "`ck_b`".
-- `_mb` outside reset: `cnt_gab` is a copy of the reset (`eof` run 81), so outside reset the pass transistor between
+- `_mb` outside reset: `rst_cnt` is a copy of the reset (`eof` run 81), so outside reset the pass transistor between
   `_m` and `_mb` is off and `_mb` is an isolated node that gates the long device from `_d` back to `_m`. Whether that
   device then conducts depends on whether it is a depletion device (AMB-002: not visible in the photos). Not traced
   further in this run.
@@ -744,11 +744,11 @@ y 12869-13035 (between r10 and r11). Extracted, per group:
 | master gate `na -> a` (L1) | `ck_b` | **`rc_ck_m`**: bus line E, from the west | `ck_b` |
 | slave gate `d -> q` (rail x 13025) | `ck_a` | **`rc_ck_s`**: bus line D, from the west | `ck_a` |
 | second pull-down of `na` (L3) | `hsw_l3`: leaves north past y 7130 | `rc_l3`: from the west on a metal line along y 13005 (contact (11765,13005), poly, contact (12567,13005)) | `ck_g6`: from the contact pad (12634,16952), by the poly column `eof` run 74 drew from the clock gate row's g6 (trunks' notes took the poly for a second `ck_a` route, seen at 0.9x only) |
-| gate `a <-> b` (line x 12902) | `cnt_gab` | `cnt_gab` | `cnt_gab` |
+| gate `a <-> b` (line x 12902) | `rst_cnt` | `rst_cnt` | `rst_cnt` |
 
 So the 8-bit counter (believed horizontal) and the 4-bit counter step on every clock
 cycle, and the 7-bit counter (believed character rows) steps only when the logic to the
-west pulses its two clock lines. `cnt_gab` is not `ck_b` as the third run believed: the
+west pulses its two clock lines. `rst_cnt` is not `ck_b` as the third run believed: the
 line x 12902 ends free 55 px above trunks' `ck_b` contact at the bottom and is fed at the
 top, from a contact at (12889,7214) on a poly line that crosses the array along
 y 7200-7225 from the west. What it is has to be found there; if it is simply a supply or a
@@ -901,7 +901,7 @@ its items 1-3 and 5 are done):
    `?D 12725,10225:12760,10262`, `?B 12984,10219:13024,10270` with `?D 12988,10238:13014,10280` (`_d`'s load tie and boot),
    `?D 12744,9932:12758,9969` (z's jog). The claim of run 5 covered only x 12000-12480: claim the row's full width
    (12000-13045 x 9880-10400) for these.
-2. `_mb` and the feedback device outside reset (`cnt_gab` is a reset copy): what the node's large poly and its left
+2. `_mb` and the feedback device outside reset (`rst_cnt` is a reset copy): what the node's large poly and its left
    leg (x 12797-12812 to y 10355, "purpose unknown") do; AMB-002 decides whether the master is static.
 3. The carry-in of each counter's bit 0 (`rc_ci`, `hc_ci`, `hsw_ci` with A1; in `ur` the chain poly of `sl0` and
    `c4l0`): with run 5 it is the count enable, so its source says when a step pulse counts and when it only reloads.
@@ -1019,7 +1019,7 @@ Wiring channel, from the second run: seven vertical metal lines
 
 - The line x 12902 ("What it is has to be found there; if it is simply a supply or a clock, node `b` is the
   bootstrapped gate of the feedback device", in the section on the clock lines; the older Not done 6, "the `ck_b`
-  join of the line x 12902"): found by `eof` run 81 (piece `gab`): `cnt_gab` = NOT `lc1_w7990` (firm), the output of
+  join of the line x 12902"): found by `eof` run 81 (piece `gab`): `rst_cnt` = NOT `lc1_w7990` (firm), the output of
   gate 9 of the left-centre gate column, a copy of the reset: high while the RES and LPSTB pins are both low, low
   otherwise. It is neither a supply nor a clock, and not a per-character transfer line: `_m` and `_mb` are joined
   only in reset (run 5's listing of the cell has it so). AMB-017 is resolved; what `_mb` does outside reset is Not

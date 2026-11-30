@@ -67,7 +67,7 @@ Earlier:
 hand-drawn on the pattern of `lc1`'s gates 7 and 8; 40 in the package; not yet reviewed):
 
 ```
-lc2_w8127 = NOT lc1_w7990          FIRM
+rst_cnt = NOT lc1_w7990          FIRM
 ```
 
 Its output row runs east under `rst_n`'s horizontal metal to a pad (5127,8080), whose metal goes back north
@@ -649,7 +649,7 @@ Run 3 (latch D's lower unit and the bus field):
 | `lc2_w8907` (`lc2_w8450`) | M | 5378-5394, 9233 | ? | round 7: the staircase's fourth line on south into `lc3` (to y 9707 by the follower) |
 | `lc2_w8907` | P | 5240, 8941-8958 | ? | round 8: drawn end: a second poly of the pad (5386,8951) runs on west into the gate cluster at x 5150-5240 |
 | `lc2_w8298` | M | 5249-5265, 8334 | ? | run 7: drawn end: the fifth staircase line runs on south (`follow.py 5260 8350 S`: to y 9056) |
-| `lc2_w8127` | M | 5118-5136, 8067 | out | run 7: gate 9's output, north into `lc1` (no port of `lc1` there) |
+| `rst_cnt` | M | 5118-5136, 8067 | out | run 7: gate 9's output, north into `lc1` (no port of `lc1` there) |
 | `lc1_w7990` | P | 5072-5092, 8067 | in | run 7: gate 9's input (meets `lc1`'s port) |
 | `vcc` | M | 4755-4803, 8067 | - | run 7: rail 1 from `lc1` (run 8: on to the cluster's middle rail) |
 | `vss` | M | 4928-4980, 8067 | - | round 10: rail 2 from `lc1` (run 8: on to the cluster's east rail) |
@@ -1157,7 +1157,7 @@ y 8120-8136. Findings, all geometry or comment, each checked by the tracer:
    themselves are not drawn (Not done).
 Also from the reviewer: `urch` draws `sl4` 10 px south of the metal (photo y 8164-8180): for the handoff.
 Not checked: whether the drain has a field notch at x 4992-5015, y 8102-8112 (W only); `lc1` draws nothing to
-receive `lc2_w8127` north of y 8067.
+receive `rst_cnt` north of y 8067.
 
 After the fixes: `tools/t.sh lc2 sameconn.py d00fad9`: `connections identical`;
 `.venv/bin/python tools/sameconn.py d00fad9`: `connections identical`.
@@ -1485,7 +1485,7 @@ Round 18: no findings that change a connection.
   of `lc1` there)"), and Not done, "Its output's metal north of y 8067": drawn by `eof` run 81 (piece `gab`;
   `notes/blocks/eof.md`, "Run 81"). The metal runs north by `lc1`'s V5 to a plain corner (5341,6849), by a thin
   metal along y 6849 to an end pad with a contact (5668,6847) and by a poly row onto `busl`'s end pad (6146,6847):
-  gate 9's output is `cnt_gab`, the force line of the five RA latches and the gate line of the `_m`/`_mb` pass
+  gate 9's output is `rst_cnt`, the force line of the five RA latches and the gate line of the `_m`/`_mb` pass
   transistors of the mid-right counters. `eof`'s port M (5126,8067) meets this block's (0 px). The label this block
   gave gate 9's output is an alias of that net in `trace/eof.txt` until the refresh renames it.
 - So gates 8 and 9 (NOT `rst_c`, and its inverse by the strong inverter: pull-down 131/21, load 68/40) buffer the

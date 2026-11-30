@@ -349,7 +349,7 @@ show registers, comparators and counters as blocks plus one gate-level sheet per
 
 1. The logic west of the counters (x 10400-11700 and the bands above row r0): it makes
    the row counter's two clocks (bus lines D, E), its L3 line (metal along y 13005), the
-   carry-ins of r10 and r18, `cnt_gab`, and it receives the R2 match (bus line F/G) and
+   carry-ins of r10 and r18, `rst_cnt`, and it receives the R2 match (bus line F/G) and
    `ck_a` (bus line C). This is the end-of-line / end-of-frame control: M4.
 2. The rest of the bit cell: node `m`'s pull-up and the unresolved branch (B3, B4, load
    1 in `mra_col2`). Until then "next = q XOR carry" is believed, not extracted, and how
@@ -1151,7 +1151,7 @@ What it establishes (details in `notes/operation.md`):
 - `uc` = the row counter (R4, R6, R7's comparators); `hc0`-`hc5` and the R0/R1/R2/R4
   strobes joined.
 - RA and MA outputs pass through one cell (`ral`), believed a latch (MA on `ck_out`);
-  its inverter 1 is not traced (AMB-018). `cnt_gab` has no driver on its drawn net
+  its inverter 1 is not traced (AMB-018). `rst_cnt` has no driver on its drawn net
   (AMB-017).
 
 Coordinator follow-up in the same push: conflicts in `signals.md` and
@@ -3318,7 +3318,7 @@ What it establishes (marks as in the tracer's notes):
   (3968,6410) 7,700 px east, no tap, to a buried-contact box (11703,6556) on an undrawn diffusion band at
   the foot of `amr`'s slices. Believed: `rcs_thin_e` (the select of `tla`'s selector) is driven there.
 - **`cdp2_w6845` is `cdp2_w6845`** (piece `yd`; firm for the join).
-- **`cnt_gab` comes from the west** (piece `ye`; firm for the wire): `cdp2`'s row from the pad (7335,6845)
+- **`rst_cnt` comes from the west** (piece `ye`; firm for the wire): `cdp2`'s row from the pad (7335,6845)
   goes round the pad (7987,6845) in a U and east through channel 2 to `wl`'s band H4. With piece `hb` the
   net reaches the end pad (6146,6847); no driver drawn (AMB-017 updated: the source half found).
 - **`cdp2`'s row y 6845 was two nets**, drawn as one straight poly through a knot: corrected by the
@@ -3329,13 +3329,13 @@ remarks fixed (`tools/sameconn.py`: connections identical).
 
 Applied: master list rows `busl` (run 19; done as far as the package reaches, claim released), `cdp2`
 (continue) (the correction, the reviewer's thin metal x 8545-8558, channel 2's undrawn lines), `lc1`-`lc3`
-(the row west of (6146,6847) is `cnt_gab`'s source side, first), `wl` (band H4 is `cnt_gab`), `amr`
+(the row west of (6146,6847) is `rst_cnt`'s source side, first), `wl` (band H4 is `rst_cnt`), `amr`
 (**the band at the foot of the slices, 11400-13050 x 6450-6600, added to its region**: it was in no Queue
 row; it is the lead to `rcs_thin_e`'s driver) and the `rename` row (`busl_y6805` -> `cdp2_w6845`).
 **Re-read items R54, R55 new** (`cdp2` piece `ga`'s other stretches; `cdp2`'s knot rule and whatever took
 the chain output to the pad (7335,6845)), and the lesson added to trap 33 of the guide ("a knot hides a
 break"). AMB-017 updated. Corrections sections in the notes of `cdp2`, `wl`, `ur`, `tl3`, `amr` and
-`slbus`; `ports.d/cdp2.txt`'s stale port at (7290,6848) renamed to `cnt_gab` (`tools/ports.py` now
+`slbus`; `ports.d/cdp2.txt`'s stale port at (7290,6848) renamed to `rst_cnt` (`tools/ports.py` now
 reports "same name"). Floor plan: nothing to trim. Coverage: 73.0% traced; in some package region 99.9%;
 untraced and in no Queue row 0.4%. `out/` is rebuilt by the refresh that follows.
 
@@ -3395,7 +3395,7 @@ Done by the coordinator's session (on Fable 5.2, the session that holds `eof`'s 
 (continue), `ur` (continue), `lc1`-`lc3`, `amr` and `rdp1` (continue), each with its reason as the first
 sentence of its row; a paragraph above the table says what the order is. The other rows keep their order.
 No region changed (`tools/coverage.py` as before). The choice is a judgment from the rows' open items and
-the extraction's loads of `rc_eq_r4`, `bd1_an`, `rcs_e3`, `rcs_a2` and `cnt_gab`, not from new tracing.
+the extraction's loads of `rc_eq_r4`, `bd1_an`, `rcs_e3`, `rcs_a2` and `rst_cnt`, not from new tracing.
 
 ## 2026-11-24 18:50 UTC  Handoffs: `eof` run 69
 
@@ -4550,7 +4550,7 @@ a draft pull request naming the issue as the way to take one; the owner's token 
 Six handoff files, applied together by the coordinator (on Fable 5.2; coordination, no tracing), oldest first: `eof`
 runs 75 to 80 (waitingforvsync's claim, traced on Fable 5.2 in richtw1's session on 2026-11-30; merged c503220,
 06b2291, 38811d1, d0c4faa, 36467df, cea9728; **claim kept** through all six, re-scoped for each run). The tracer is at
-work on run 81 (`cnt_gab`'s driver, claimed 13:09 +0100) in its own working tree: not touched. `tl5` (mattgodbolt):
+work on run 81 (`rst_cnt`'s driver, claimed 13:09 +0100) in its own working tree: not touched. `tl5` (mattgodbolt):
 not touched. Over the six runs: 11 transistors added (4,931 -> 4,942), four nets fewer on balance (2,529 -> 2,525),
 two uncertain stretches of thin metal added by run 77 and two by run 79, **one contact of another block removed**
 (`trace/lc2.txt`, commit 4f4b8aa8, run 79: a connection changes). Full extraction on main: 2,525 nets, 4,942
@@ -4724,7 +4724,7 @@ keep the branch's additions, then run the command.
 equations firm (1,047 of 1,464 at the last refresh: five new firm equations, `hsw_l3`, `wl_h0_n`, `ral_stb`,
 `clk_w_n`, `clk_w`; one stopped being firm, `lc2_w8532` = NOT latch B's data, whose data now comes across `?M`
 stretches; none changed status between this run's two snapshots, only names). The rows on `lc_step`, latch B,
-`ral_stb`, the buffered CLK, the three counters' lines L3 and `cnt_gab` are the tracer's own, written on the branch
+`ral_stb`, the buffered CLK, the three counters' lines L3 and `rst_cnt` are the tracer's own, written on the branch
 in runs 75-81 and checked here against `tools/unsure.py --equations`: they stand, with what is inferred by hand
 marked "from the equations, not simulated". Changed by the refresh: the short answers (the row counter's L3 traced
 to `rc_l3` = NOT `tl4_w3113`; the counters' pass-gate line is a copy of the reset; R0's latched match also reaches
@@ -4773,9 +4773,9 @@ and cannot show more (what the runs rest on there is row-by-row measurement, not
 
 What they establish (marks as in the tracer's notes; nothing here is simulated):
 
-- **`eof` run 81** (piece `gab`; wiring only; review round 96, no findings): **`cnt_gab` is the reset, buffered**: the
+- **`eof` run 81** (piece `gab`; wiring only; review round 96, no findings): **`rst_cnt` is the reset, buffered**: the
   output of gate 9 of the left-centre gate column, reached from `busl`'s end pad (6146,6847) by a poly row, an end pad
-  (5668,6847), a thin metal y 6849 and `lc1`'s metal V5. `cnt_gab` = NOT `lc1_w7990`, `lc1_w7990` = NOT `rst_c`, down
+  (5668,6847), a thin metal y 6849 and `lc1`'s metal V5. `rst_cnt` = NOT `lc1_w7990`, `lc1_w7990` = NOT `rst_c`, down
   to `rst` = NOR(`lpstb_b`, `res_b`): all firm. So the line x 12902 of the mid-right counters and the RA latches'
   force line are low outside reset: the pass transistor between `_m` and `_mb` conducts only in reset, and outside it
   R9's comparator sees the RA latches' node a alone (from the equations, not simulated).
@@ -4845,7 +4845,7 @@ Applied:
   `tl2`, `tl3`, `tla`. **`eof`'s own notes** (no tracer at work, so corrected on main this time): one Corrections
   section with what the last pass carried for the tracer (Ambiguity 230 is AMB-071, run 72's bullets R62; Ambiguity
   249's contact is none; Ambiguity 32's box; `eof_w16213` has a load; the register's numbers AMB-072, AMB-073, R65)
-  and the numbers of this batch. **Port line**: `ports.d/busl.txt`, the note of `cnt_gab`'s row port at
+  and the numbers of this batch. **Port line**: `ports.d/busl.txt`, the note of `rst_cnt`'s row port at
   (6118,6836-6858): `in` is traced.
 - **Floor plan**: `floorplan.d/eof.txt`'s two new lines of run 81 lie inside the left-centre blocks, which other
   pieces still need: nothing trimmed in `floorplan.txt`. One label of `floorplan.d/eof.txt` corrected (carried: the
@@ -4903,7 +4903,7 @@ Applied:
 - The bodies of `notes/blocks/mra.md` and `notes/blocks/eof.md` are not rewritten: corrections are appended as dated
   sections, as for every block. `mra`'s Not done 5 (its Ports table against the new `ports.d/mra.txt`) is the next
   tracer's and is in its row.
-- Renames (`cnt_gab` and gate 9's label; the alias families that runs 82-83 made firm) and `notes/operation.md`'s
+- Renames (`rst_cnt` and gate 9's label; the alias families that runs 82-83 made firm) and `notes/operation.md`'s
   header, counts and short answers: the refresh's, which follows.
 - Seen, not proposed by any handoff and not changed: `ports.d/cdp2.txt`'s line for the reset copy's metal west of the
   pad (7335,6845) still has direction `?` (it is `in`: the driver lies west); for `cdp2` (continue).

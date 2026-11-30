@@ -31,7 +31,7 @@ contacts are at y 8349, 8955, 9562, 10170, 10821, 11428, 12230, 12924, 13576, 15
 16395, 17081, 17731, 18382, i.e. those taps. The cell being the latch
 traced in `notes/blocks/ral.md`, **every MA output is latched, transparent while `ck_out` is
 high (CLK low), and forced high by its `mal_frc_m#` line**, where the RA outputs are latched
-on `ral_stb` and forced by `cnt_gab`. The fourteen `mal_frc_m#` are probably one line: a thin
+on `ral_stb` and forced by `rst_cnt`. The fourteen `mal_frc_m#` are probably one line: a thin
 vertical metal at x about 2700 runs past the copies' pads (seen y 10250-11350, tabs to m4 and
 m5; not drawn).
 Believed, not extracted: the cell's forward path is not traced.

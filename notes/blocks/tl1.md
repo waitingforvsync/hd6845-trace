@@ -803,7 +803,7 @@ What decides each connection:
   shot is salmon (234-253/147-184) on the column under it. `ral`'s cell has this poly "under the line's metal
   without a contact"; nothing here says otherwise (no ring, no hole).
 - **The pad `rst_ma` is a tab of the line.** `ral_cell` draws the pad's metal as a box that reaches the
-  line (in the RA band the line is `cnt_gab`'s metal y 4353). Here the row through the pad's centre reads, from
+  line (in the RA band the line is `rst_cnt`'s metal y 4353). Here the row through the pad's centre reads, from
   the line east: the line's core x 2690-2696 (chip 2 181-204/133-188), a dark bar x 2700-2704 (80-101), a dim
   stretch x 2706-2710 (chip 2 125-135/72-88, chip 1 120-145/91-133), the ring's west side x 2712-2718 (80-120)
   and the bright centre x 2724-2734. The RA master, read with the same command along the same line, has the same
@@ -1001,7 +1001,7 @@ What decides each connection:
   98-107). So its east two thirds are like neither a crossing nor a known contact of this line; **its west third
   is as pale and bright as a pad's centre** (198/191/111 and 192/201/107 at x 2694-2696, `tools/px.py row 18724 2686
   2712 2 acid`; review round 8), so this shot by itself does not speak against a contact. Three controls do
-  (review round 8, each re-read): **the master ends the same way**: `ral`'s line `cnt_gab` stops over copy s4's
+  (review round 8, each re-read): **the master ends the same way**: `ral`'s line `rst_cnt` stops over copy s4's
   output poly (`tools/textmap.py 16200 4326 16296 4380 3 --acid`: metal C-D to x 16245, bare ground beyond, no
   pad; `ral` draws `M 13895,4353 x16258` with no contact), so the stub over the last copy's output poly is the
   cell's own; the line's ghost in chip 2's stripped shot is green over red for 45 px north of the row too
@@ -1766,7 +1766,7 @@ Findings, both about comments and notes (no geometry is wrong):
 2. **One argument about the end was weaker than written, and three controls support the reading.** The notes said
    chip 2's oval is unlike that shot's known contacts; its west third (x 2694-2697) is as pale and bright as a pad's
    centre. **Confirmed** (`tools/px.py row 18724 2686 2712 2 acid`: 198/191/111 and 192/201/107 at x 2694-2696). The
-   controls: `ral`'s own line `cnt_gab` ends the same way over the last RA copy's output poly, with no pad and no
+   controls: `ral`'s own line `rst_cnt` ends the same way over the last RA copy's output poly, with no pad and no
    oval (re-read: `tools/textmap.py 16200 4326 16296 4380 3 --acid`, metal C-D to x 16245, bare ground beyond;
    `ral` draws no contact there); the line's ghost in chip 2's stripped shot is green over red for 45 px north of
    the row, where nothing is contacted; chip 1's second stripped shot reads the end like the crossings (211/151/98

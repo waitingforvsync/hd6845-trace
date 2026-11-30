@@ -115,7 +115,7 @@ line has no connection there:
   over the box and ends at y ~6305, 10 px short of where it ends on field in c1..c3;
 - a poly leaves the box south (salmon bar y 6312-6320 in the metal's margin, then orange in
   both chip-2 shots), turns west at y 6338-6356, passes under c0's VSS rail and under the thin
-  metal of `cnt_gab` (x 11396: no pad, no patch, metal unbroken, `cache/scratch/amr/z2.png` at 6x) and ends on
+  metal of `rst_cnt` (x 11396: no pad, no patch, metal unbroken, `cache/scratch/amr/z2.png` at 6x) and ends on
   a pad with a contact (11350,6347). From there: the section "The inputs and the match line's route" below.
 
 The other reading, a metal contact from the outer line to the line's diffusion, would make
@@ -328,7 +328,7 @@ no transistors; the full extraction has 0 errors, 0 warnings and the same transi
 
 | Stretch | Layer | Ends | Seen |
 |---|---|---|---|
-| buried contact on the line under c0's outer metal (11601-11628, 6286-6307); south, then west along y 6347 under c0's VSS rail and under `cnt_gab`'s metal | poly | pad (11350,6347) | the section "Where `amr_eq_r3` leaves" above; `f1.png` 4x, `z2.png` 6x, overlay `ov1.png` |
+| buried contact on the line under c0's outer metal (11601-11628, 6286-6307); south, then west along y 6347 under c0's VSS rail and under `rst_cnt`'s metal | poly | pad (11350,6347) | the section "Where `amr_eq_r3` leaves" above; `f1.png` 4x, `z2.png` 6x, overlay `ov1.png` |
 | west along y 6349, south at x 11068 | metal | pad (11027,6407) | follower; `w1.png` 3.5x |
 | west along y 6408: the **second line of the central datapath's channel 2**, 3,580 px, no pad | poly | pad (7445,6410) | `st2.png`, `st3.png` 1.6x; `k1.png` 3x at x 7800-8220; `p1.png` 3.5x four shots |
 | west along y 6413 over the crossing fields x 6330-7400 | metal | pad (6145,6410) | follower (1,284 px, no candidate); `w3.png` |

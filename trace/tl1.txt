@@ -765,4 +765,4 @@ M 2698,18499 x2714 w=30
 # metal shots and both chip-1 stripped shots show the end like the plain crossings of the same row in m11 and
 # m12 (no ring of its own, no hole, no widening). Chip 2's stripped shot alone has a bright oval under the end
 # (notes, Ambiguities, run 8). A contact would tie the reset copy to MA13's latch output. The master ends the
-# same way: ral's line cnt_gab stops over copy s4's output poly at about (16246,4353), with no pad (review round 8).
+# same way: ral's line rst_cnt stops over copy s4's output poly at about (16246,4353), with no pad (review round 8).

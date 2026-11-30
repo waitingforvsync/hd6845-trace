@@ -339,7 +339,7 @@ D 12996,5940:13022,6095
 # not explained in full; the box touches the line's diffusion under either reading of them.
 ?D 11604,6266:11626,6305
 B 11601,6286:11628,6307
-P 11613,6292 y6347 x11345 w=18         # south, then west under the VSS rail and under cnt_gab's metal
+P 11613,6292 y6347 x11345 w=18         # south, then west under the VSS rail and under rst_cnt's metal
                                         # x 11396 (no pad, no patch, metal unbroken: cache/scratch/amr/z2.png at 6x)
 P 11333,6330:11367,6364                 # pad (11350,6347): ring in both metal shots, green patch
 C 11350,6347

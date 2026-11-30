@@ -5,23 +5,23 @@
 **The cell is traced in full** (`trace/ral.txt`, cell `ral_cell`, five copies s0-s4 west
 to east; s0 is RA bit 0's cell, at x 13960-14460): 7 transistors per cell, 35 in the band
 (and 98 in the fourteen MA copies, `notes/blocks/mal.md`). Inverter 1 is drawn: it is a
-**two-input NOR of node a and `cnt_gab`**, so the cell is a static latch, transparent
-while the strobe is high, **whose output `cnt_gab` forces high** (AMB-018 settled as its
-second reading). Nothing in the cell drives `cnt_gab` (AMB-017 reading B: no). The device
+**two-input NOR of node a and `rst_cnt`**, so the cell is a static latch, transparent
+while the strobe is high, **whose output `rst_cnt` forces high** (AMB-018 settled as its
+second reading). Nothing in the cell drives `rst_cnt` (AMB-017 reading B: no). The device
 sizes of re-read item R14 are corrected. Outputs: s0 and s1 join the RA0 and RA1 pad
 drivers' input lines (`ra0_drv_in`, `ra1_drv_in`); s2-s4 join r9c's RA2-RA4 comparator-unit
 lines and reach the pad drivers through `rad`'s lines: RA2 and RA3 renamed `ra2_drv_in`,
 `ra3_drv_in`; RA4 joined only through r9c's `?P` (`ra4_drv_in_u`, aliased).
 The hold device's two `?` items were re-read on the group medians and are now drawn firm
-(below, "The hold device's two joins"). Left open: where `cnt_gab` and `ral_stb` come from.
+(below, "The hold device's two joins"). Left open: where `rst_cnt` and `ral_stb` come from.
 
 ### Logic (extracted)
 
 ```
 ral_a_s#   <- rax_o#            pass transistor 68/25 at (14046,4468) + 434 per cell, gate ral_stb
-ral_n1_s#  = NOR(ral_a_s#, cnt_gab)
+ral_n1_s#  = NOR(ral_a_s#, rst_cnt)
                                  pull-down 94/22 at (14061,4333), gate ral_a_s#
-                                 pull-down Tf 94/20 at (14160,4399), gate cnt_gab
+                                 pull-down Tf 94/20 at (14160,4399), gate rst_cnt
                                  load 35/50 at (14054,4271), gate tied to ral_n1_s#
 out_s#     = NOT ral_n1_s#      pull-down 199/22 at (14332,4410) (the extractor's figure for
                                  the Z-shaped gate; about 170 along its centre line),
@@ -29,16 +29,16 @@ out_s#     = NOT ral_n1_s#      pull-down 199/22 at (14332,4410) (the extractor'
 ral_a_s#   <-> out_s#           hold device 16/90 at (14245,4487), gate VSS
 ```
 
-So, per cell: `out = ral_a OR cnt_gab`; while `ral_stb` is high `ral_a` follows the input
+So, per cell: `out = ral_a OR rst_cnt`; while `ral_stb` is high `ral_a` follows the input
 `rax_o#`; while it is low the hold device (believed depletion-mode, gate on VSS: a weak
 always-on path, as in `cdp2_lat`) feeds the output back onto node a and the cell holds.
-While `cnt_gab` is high the output is high whatever node a holds, and through the hold
-device node a is pulled high too, so with the strobe low a high `cnt_gab` **sets** the
+While `rst_cnt` is high the output is high whatever node a holds, and through the hold
+device node a is pulled high too, so with the strobe low a high `rst_cnt` **sets** the
 latch. `tools/unsure.py --equations`: both equations are FIRM for RA0-RA3 and for all
 fourteen MA copies (RA4's output depends on r9c's `?P`). The feedback path is not an
 equation; it is the hold device, whose two joins are below.
 
-This does not sit easily with the name: `cnt_gab` is the counters' `_m` to `_mb` transfer
+This does not sit easily with the name: `rst_cnt` is the counters' `_m` to `_mb` transfer
 gate line (`mra`, `wl`), which would be expected to pulse every character. A line that
 forces all five RA outputs high whenever it is high cannot do that in normal operation.
 Either the net is not what its name says at this end (the join is drawn, firm: metal
@@ -66,9 +66,9 @@ poly over a channel 240/170/124, poly over field 213/168/118).
 | Pull-down on node a | poly bar y 4322-4344 over the diffusion 14014-14108 x 4301-4376 | the bar is orange and grainy in both metal shots; the diffusion's edges cross it as dark lines at x 14010 and x 14108; diffusion colour north (column profile x 14060: y 4301-4313) and south (clean shot under the line's metal, (14060,4360)) |
 | Its source | the diffusion south of the bar runs east under the line's metal to Tf's source box and the VSS contact (14118,4423) | one outline: the lower edge y 4378 turns down at x 14105 into the box's west edge (`cache/scratch/ralinv/w5_metal.png`); clean shot at (14130,4362): diffusion |
 | Its gate = node a | the bar goes on west over field to x 13984, turns south (x 13984-14006, under the line's metal, no ring), and ends in a buried contact (box 13982-14016 x 4390-4420, heavy outline, light centre) on a diffusion wire y 4395-4410 under the VSS rail, which runs east to x 14086 and south along x 14065-14086 into node a east of the pass gate | `ral_cm` metal1 (`kw1.png`); single shots of s1 in four layers (`b1.png`-`b4.png`); the wire's colour under the rail is uniform 196-204/167-177/134-140 over its whole length (row y 4402, column x 14074), with field (168-177/118-138/101-114) between its east end and Tf's box |
-| Pull-down Tf on `cnt_gab` | as before, but the diffusion runs up to y 4352 (W 94, was 66) | channel colour under the line's metal at (14160,4360) |
+| Pull-down Tf on `rst_cnt` | as before, but the diffusion runs up to y 4352 (W 94, was 66) | channel colour under the line's metal at (14160,4360) |
 | Its drain = `ral_n1` | the strip x 14172-14196 widens to x 14206 at y 4352-4368 (a diagonal edge from (14206,4368) to (14196,4386) in both metal shots) and goes north as a strip x 14192-14206 beside the pad's field island to a band y 4274-4292 | `zt1.png`, `nm.png`; clean shot at (14190,4360): diffusion; row y 4282 x 14196-14229: diffusion |
-| The pad of `cnt_gab` sits on a field island | outline 14130-14192 x 4290-4350, the poly pad inside it | two nested outlines in every metal view; the ring between them is field. The bar's east end (x 14128) stops 12 px short of the pad on this island (`nk2.png`) |
+| The pad of `rst_cnt` sits on a field island | outline 14130-14192 x 4290-4350, the poly pad inside it | two nested outlines in every metal view; the ring between them is field. The bar's east end (x 14128) stops 12 px short of the pad on this island (`nk2.png`) |
 | `ral_n1` onto inverter 2's gate | buried contact at the top of the Z poly: box 14240-14272 x 4270-4295 with a light centre, the band entering from the west | `zt1.png` (`ral_cm` metal1), `o_s1e_m.png` |
 | `ral_n1` north of the bar | the band goes west above the pad's island to x 14128, down a neck x 14113-14128 round the load's corner, into the diffusion north of the bar | the chip-2 stripped shot of both medians shows one light path round the corner (`nk4.png`, `nk5.png`); no edge line across it in the row profile y 4310. The clean shot is murky here (dark red-brown at x 14086-14125) and the chip-2 shots read greener east of x 14086 with no edge between: taken as one region |
 | Load | VCC contact (13980,4240) (ring in both metal shots of both medians, specks in the clean shot) on a land 13966-14072 x 4220-4268; strip x 14037-14072 south into `ral_n1`; poly block 14016-14110 x 4246-4296 over it (the strip's edges cross the block at x 14036 and x 14072); buried contact at the block's south-east corner (box 14088-14110 x 4276-4298, light centre) onto `ral_n1` | `top_m.png`, `top_b.png`, `ld1.png`, `ld2.png`, `nk2.png` |
@@ -113,7 +113,7 @@ Ratios: inverter 1 (94/22) / (35/50) = 6; inverter 2 (199/22) / (60/37) = 5.6.
 Both were promoted in this pass on that evidence; a reviewer should look at them once
 more, because the latch's feedback rests on them and on nothing else.
 
-### What the cell does with `cnt_gab` (AMB-017, reading B: no)
+### What the cell does with `rst_cnt` (AMB-017, reading B: no)
 
 The line y 4346-4362 crosses each cell over, from west to east: the bar's southward poly,
 the VSS diffusion, Tf's gate, `ral_n1`'s strip, a field island, inverter 2's source strip,
@@ -123,9 +123,9 @@ and the output poly. Its only connection is the tab to Tf's poly pad (contact
 median at 5x (`ln1.png`, `ln2.png`), no contact patch in the clean shot under it (green
 minus red along y 4350-4358 is positive only at two 3 px edge crossings, x 14204 and
 x 14362), and the pad's poly leaves only southwards, as Tf's gate. **So the cell only
-reads `cnt_gab`.**
+reads `rst_cnt`.**
 
-### Where `cnt_gab` is driven: every end looked at, none found (2026-11-17 05:08)
+### Where `rst_cnt` is driven: every end looked at, none found (2026-11-17 05:08)
 
 The net as now drawn: band H4 (poly y 7200-7225, x 11043-12910), the counters' line
 x 12902 (y 7200-16943), the metal from `wl`'s contact (11392,7210) north to the
@@ -146,17 +146,17 @@ looked at:
 | the counters' line x 12902, y 7240-16930 | the same colour scan finds only `mra`'s per-row gate contacts of the pass transistors (y 10515, 13161, 15134, 15610, 16088 ..., checked at 4x, `g12m.png`, `g12a.png`) and a spot at y 7299 with no ring in either metal shot (`g7299.png`) |
 | its bottom end | free, 30 px above the metal at y 16975 (four shots at 4x, `gbot.png`), as `mra` found |
 
-So no gate output drives `cnt_gab` anywhere along the drawn net, and nothing in the
+So no gate output drives `rst_cnt` anywhere along the drawn net, and nothing in the
 trace connects it to a supply. H4 and x 12902 are now both ruled out (above), and so is the north branch:
 the same colour scan along x 11242 (y 4300-5612), y 5614, x 11396 (y 5614-7200) and
 y 4287 (x 11700-13820) finds only the known pads at the ends, plus six spots (x 11242 at
 y 4508, 4638, 4726, 5100; x 11396 at y 6352, 6940) which at 3.4x in both shots are polys
 crossing under continuous metal, with no ring (`nb1.png`, `nb2.png`).
 
-**So the whole drawn net of `cnt_gab` has no driver.** Two possibilities were left. (a) A
+**So the whole drawn net of `rst_cnt` has no driver.** Two possibilities were left. (a) A
 contact where the colour test fails, under a wide metal, for instance where the north branch
 passes under the supply metal x 11280-11600. (b) The net is driven inside the RA band
-cells. **(b) is now ruled out** (2026-11-17 14:14, "What the cell does with `cnt_gab`"
+cells. **(b) is now ruled out** (2026-11-17 14:14, "What the cell does with `rst_cnt`"
 above): with the cell traced in full, the line's only connection in each cell is the gate
 of the pull-down Tf. (a) is what is left, together with (c): the line through the fourteen
 MA copies (below, "Not done" 3), which has not been followed and may be the same net.
@@ -188,7 +188,7 @@ kept apart, did ("Inverter 1: how it was read" above).
 |---|---|---|---|---|
 | `vcc` | metal | top rail y 4220-4268 (drawn from x 13960: its west end in s0 is at x 13955) | supply | by device orientation, not followed to a labelled rail |
 | `vss` | metal | middle rail y 4397-4446 | supply | same |
-| `cnt_gab` | metal | y 4346-4362, x 13895-16258 | in | the counters' `_m`/`_mb` gate line: drawn back to `wl`'s band H4 (glossary); this block's first name for it is in the glossary's former names |
+| `rst_cnt` | metal | y 4346-4362, x 13895-16258 | in | the reset's copy for the counters and the RA latches (`eof` run 81; it is also the gate line of the counters' `_m`/`_mb` pass transistors): drawn back to `wl`'s band H4 (glossary); the two names this line had before are in the glossary's former names |
 | `ral_stb` | metal | y 4540-4556, x 13990-15910 (ends on s4's pad) | in | the sixth line of rab's bundle; drawn back 9,000 px to x 8350, where it is `tc1`'s nested metal ns4 (renamed; the old name is in the glossary's former names) |
 | `rax_o0` | poly | (14000,4500), from rab | in | s0's input, onto the strip by a buried contact (the same heavy-outlined square in all five copies and both stripped shots, 4x mosaics `bin.png`, `bin2.png`) |
 | `rax_o1` ... `rax_o4` | poly | up x 13995 + dx from pads at (14430,4590), (14863,4635), (15425,4675), (15860,4632) to the buried contact on each strip | in | s1-s4's inputs; s2's and s4's pads at the ends of rab's metals (s4's goes on east along y 4722 to x 15862 and north) |
@@ -259,9 +259,9 @@ reading) or in an undiscovered driver (AMB-017).
 ### Round 1 details: inverter 1
 
 Independently reviewed on single copies s0-s3, m4, m9, m12 and both group medians at 5x+:
-inverter 1 = NOR(node a, `cnt_gab`) confirmed device by device (the bar's gate wire to
+inverter 1 = NOR(node a, `rst_cnt`) confirmed device by device (the bar's gate wire to
 node a, its VSS source, the drain and load on one net, both buried contacts on `ral_n1`);
-nothing in the cell drives `cnt_gab` (AMB-017 reading B: no); the R14 sizes confirmed
+nothing in the cell drives `rst_cnt` (AMB-017 reading B: no); the R14 sizes confirmed
 within edge width (inverter 2's load measured about 64/40 against the drawn 60/37); the
 hold device's poly join and buried contact read firm in all 19 copies (the latch's
 feedback rests on these two); overlays on s0, s1, m4, m12; extraction against the
@@ -271,7 +271,7 @@ Round 3: no findings.
 
 ## Not done (next)
 
-1. `cnt_gab`'s driver (AMB-017, reading A), and whether a line that sets the RA outputs
+1. `rst_cnt`'s driver (AMB-017, reading A), and whether a line that sets the RA outputs
    can be the counters' transfer gate line (above).
 2. The hold device's size (drawn 16/90; the block's foot is at about y 4508, not 4500,
    which changes nothing electrically) was not re-read.
@@ -280,7 +280,7 @@ Round 3: no findings.
    metal shots, with tabs to the pads of m4 and m5, `cache/scratch/ralinv/frc.png`; it is
    the image of this band's line y 4354, and the MA median shows it right across the
    cell). `mal` names each pad `mal_frc_m#` as a port of its own; the line is not drawn
-   and its ends are not looked at. If it joins `cnt_gab`, one line sets all nineteen
+   and its ends are not looked at. If it joins `rst_cnt`, one line sets all nineteen
    address outputs.
 4. `ral_stb`'s source.
 5. The twentieth copy, at (8449,5562), is not placed (`notes/blocks/mal.md`).
@@ -377,8 +377,8 @@ right (one turns up at x 14390-14420).
 
 ## Corrections (coordinator, from the handoffs of `tl1` runs 6-8, 2026-11-29)
 
-- Not done 3 ("the line is not drawn and its ends are not looked at. If it joins `cnt_gab` ..."): drawn by `tl1`
-  runs 6-8. It is not one straight metal and does not join `cnt_gab`: a thin metal x 2690-2705 from a pad
+- Not done 3 ("the line is not drawn and its ends are not looked at. If it joins `rst_cnt` ..."): drawn by `tl1`
+  runs 6-8. It is not one straight metal and does not join `rst_cnt`: a thin metal x 2690-2705 from a pad
   (2697,7780) (fed by a poly row y 7770-7790 from `tl1_w5978`'s metal x 2327) past the force pads of MA0-MA8 to a
   pad (2697,13852), a detour west round the cells between MA8 and MA9 (poly row y 13852, thin metal x 2279-2292,
   poly row y 14785), and a second thin metal from (2697,14785) past MA9's pad onto `bl0`'s pad (2700,15999) and on
@@ -389,20 +389,20 @@ right (one turns up at x 14390-14420).
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
-- "Left open: where `cnt_gab` and `ral_stb` come from", Not done item 4 ("`ral_stb`'s source"): **`ral_stb`'s driver is
+- "Left open: where `rst_cnt` and `ral_stb` come from", Not done item 4 ("`ral_stb`'s source"): **`ral_stb`'s driver is
   found** (`eof` run 78, pieces `u7900`, `stb`): `ral_stb` = NOR(`lc1_w7733`, `clk_w`) (firm), a wide NOR in the west
   half of the left-centre strip's cluster E (x 5605-5895, y 7790-8065), its output drawn north to `tl6`'s port
   (5755,6350). `lc1_w7733` is the output of latch B (data `eof_w16213` = NOT `rst_lat`, the latched R0 match outside
   reset, marked; enable NOT `ck_out`); `clk_w` is the CLK pin through two inverters (`eof` run 80), so the strobe
-  can be high only while CLK is low. From the equations, not simulated. `cnt_gab`'s driver: `eof` run 81, under way.
+  can be high only while CLK is low. From the equations, not simulated. `rst_cnt`'s driver: `eof` run 81, under way.
 
 ## Corrections (coordinator, from the handoff of `eof` run 81, 2026-11-30)
 
-- "Where `cnt_gab` is driven: every end looked at, none found", "So the whole drawn net of `cnt_gab` has no driver",
-  Not done 1, and the correction above ("`cnt_gab`'s driver: `eof` run 81, under way"): **the driver is found.** The
+- "Where `rst_cnt` is driven: every end looked at, none found", "So the whole drawn net of `rst_cnt` has no driver",
+  Not done 1, and the correction above ("`rst_cnt`'s driver: `eof` run 81, under way"): **the driver is found.** The
   net as drawn then ended at `wl`'s band H4; it runs on west (`busl` run 19) through channel 2 and the left bus
   field to the end pad (6146,6847), and from there (`eof` run 81, piece `gab`; review round 96, no findings) to the
-  output of gate 9 of the left-centre gate column: `cnt_gab` = NOT `lc1_w7990`, `lc1_w7990` = NOT `rst_c` (firm):
+  output of gate 9 of the left-centre gate column: `rst_cnt` = NOT `lc1_w7990`, `lc1_w7990` = NOT `rst_c` (firm):
   the reset buffered, high while the RES and LPSTB pins are both low. Neither possibility (a) nor (b) of that
   section: the driver lay beyond the net as it was drawn. AMB-017 is resolved.
 - "This does not sit easily with the name ... or it is low in normal operation": it is low in normal operation, and

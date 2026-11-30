@@ -44,7 +44,7 @@ topology alone will not find them all. Any transistor whose gate is tied to VSS 
 its own source should be listed as a probable depletion device.
 
 2026-11-30 (`mra` run 5, with `eof` run 81): this decides two more things, in the counter bit cell (28 copies: `hc`,
-`rc`, `hsw`, `sl`, `c4l`). (a) Whether the master is static outside reset: `cnt_gab` is a copy of the reset
+`rc`, `hsw`, `sl`, `c4l`). (a) Whether the master is static outside reset: `rst_cnt` is a copy of the reset
 (AMB-017), so outside reset `_mb`, the gate of the long device from `_d` back to `_m`, is an isolated node, and
 whether that device then conducts depends on whether it is a depletion device. (b) The slave's hold device, `_q <->
 _q_buf` with its gate on `vss` (W/L 16/82; `mra` run 5's review, re-read item R9): it holds the slave only if it is
@@ -446,9 +446,9 @@ an arm of open diffusion reaching west from the node to where a poly ends; the c
 itself is not resolved (`?B`). **Adopted.** `tools/unsure.py` lists the first (two
 labels); the second has one label and is not seen by it.
 
-## AMB-017: what drives `cnt_gab`, the counters' `_m`/`_mb` transfer gate line (2026-11-17)  (resolved 2026-11-30, `eof` run 81: the reset, buffered)
+## AMB-017: what drives `rst_cnt`, the counters' `_m`/`_mb` transfer gate line (2026-11-17)  (resolved 2026-11-30, `eof` run 81: the reset, buffered)
 
-`notes/blocks/ral.md`, "Where `cnt_gab` is driven". The net as drawn: `wl`'s band H4 (poly
+`notes/blocks/ral.md`, "Where `rst_cnt` is driven". The net as drawn: `wl`'s band H4 (poly
 y 7200-7225, x 11043-12910), the counters' line x 12902 (y 7200-16943), the metal from
 `wl`'s contact (11392,7210) north to the cross-under, the metal y 4287, and the line
 y 4354 through the five `ral` cells, where it gates one pull-down per cell. Every end was
@@ -463,7 +463,7 @@ No assumption adopted. Settle by tracing `ral`'s inverter 1 (B), then by single 
 5x under the supply metal (A).
 
 Updated 2026-11-17 by `ral` (dp111): **reading B is struck**: inverter 1 is traced and nothing in
-the cell drives `cnt_gab` (`ral_n1` = NOR(`ral_a`, `cnt_gab`): `cnt_gab` is a force input).
+the cell drives `rst_cnt` (`ral_n1` = NOR(`ral_a`, `rst_cnt`): `rst_cnt` is a force input).
 A line that forces every RA output high cannot pulse each character, so either it is low in
 normal use, or band H4 and the line x 12902 are not the counters' per-character transfer line
 that `wl` and `mra` took them for. The routes from the cells to H4 were re-read and are right,
@@ -481,7 +481,7 @@ driver is gate 9 of the left-centre gate column (`lc2`'s piece I; pull-down 131/
 end pad (6146,6847) the poly row runs under eight metals, with no pad and no tap, to an end pad with a contact
 (5668,6847); a thin metal runs west along y 6849 over three diagonal polys to a plain corner (5341,6849), and the
 metal `lc1`'s notes call V5 runs south on x 5341, west along y 7565, south on x 5256, west along y 7911 and south on
-x 5126 onto `lc2`'s pad (5127,8080), gate 9's output. The extraction prints `cnt_gab` = NOT `lc1_w7990`, `lc1_w7990`
+x 5126 onto `lc2`'s pad (5127,8080), gate 9's output. The extraction prints `rst_cnt` = NOT `lc1_w7990`, `lc1_w7990`
 = NOT `rst_c`, `rst_c` = NOT `rst_n`, `rst_n` = NOT `rst`, `rst` = NOR(`lpstb_b`, `res_b`), every one firm
 (`tools/unsure.py --equations`), and the net is not among those joined only through uncertain items. So the line is
 a copy of the reset in `rst`'s sense: high while the RES and LPSTB pins are both low, low otherwise. Reading A (a
@@ -503,17 +503,17 @@ are.
 `notes/blocks/ral.md`; copies in `trace/ral.txt` (RA0-RA4) and `trace/mal.txt` (MA0-MA13).
 Traced: a pass transistor from the input to node a on the strobe (`ral_stb` for RA,
 `ck_out` for MA), a long hold device (gate VSS) from node a to the output, a pull-down
-on `cnt_gab` (RA) or `rst_ma` (MA), and inverter 2 (output = NOT `ral_n1`).
+on `rst_cnt` (RA) or `rst_ma` (MA), and inverter 2 (output = NOT `ral_n1`).
 Inverter 1 (node a to `ral_n1`) is not drawn after three passes.
 
 - Working belief (not extracted): `ral_n1` = NOT node a, so the cell is a static latch,
   transparent while the strobe is high; every MA output latched while CLK is low.
-- Possibly `ral_n1` = NOR(node a, `cnt_gab`), making `cnt_gab` a force on the latch.
+- Possibly `ral_n1` = NOR(node a, `rst_cnt`), making `rst_cnt` a force on the latch.
 
 Device sizes: re-read item R14. Settle inverter 1 with single shots at 5-6x of
 x 14195-14300, y 4280-4460 in copies s1 and m4.
 
-Resolved 2026-11-17 by `ral` (dp111): inverter 1 traced, `ral_n1` = NOR(`ral_a`, `cnt_gab`) (MA
+Resolved 2026-11-17 by `ral` (dp111): inverter 1 traced, `ral_n1` = NOR(`ral_a`, `rst_cnt`) (MA
 copies: NOR(`ral_a_m#`, `rst_ma`)), so out = node a OR force line: a static latch,
 transparent while the strobe is high, forced high (and set, through the hold device) by the
 force line. FIRM for all 19 copies. Sizes corrected in the cell: inverter 2's pull-down 199/22
@@ -1622,7 +1622,7 @@ exactly on the row, and chip 2's stripped shot has a bright yellow-green oval un
 y 18716-18731; its west third as pale as a pad's centre) that the plain crossings of the same row in copies m12 and
 m11 do not have. Against: both stripped shots of chip 1 show protected poly without a hole there, exactly as at those
 crossings (where the line's known pads have a hole); both metal shots show the end like a crossing (no ring, no
-widening); the master ends the same way (`ral`'s `cnt_gab` stops over copy s4's output poly at about (16246,4353), no
+widening); the master ends the same way (`ral`'s `rst_cnt` stops over copy s4's output poly at about (16246,4353), no
 pad, no oval: the reviewer's control); the line's ghost in chip 2's stripped shot is green for 45 px north of the row
 too; and a contact would tie the reset copy's wide inverter to MA13's latch output and hold MA13's driver input low
 outside reset. **Adopted: a stub with no contact**, as drawn. The line's last 30 px (y 18702-18731) are not seen to be
