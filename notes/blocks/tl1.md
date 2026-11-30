@@ -1422,7 +1422,7 @@ below is kept for its record; of its items only these are open, and none is a pi
     ring. Trap 22's test (bright centre, green hole, widened pad) gives: no bright centre,
     a hole of contact colour, no pad (W widens only from 12 to about 18 px).
   - **Why nothing is drawn.** Reading (c), a contact of W on each box, joins the outputs of
-    the three latches (`tl1_w4070`, `tl1_w4678`, `tl1_w6022`) and `rcs_u3288_n`. Then the
+    the three latches (`tl1_w4070`, `tl1_w4678`, `tl1_w6022`) and `sl_l3`. Then the
     extracted equations give a line that can never rise again once it has fallen
     (`tl1_w4703` = NOT(`rst_ck` AND `tl1_w4243` OR W) holds it low, since the two enables
     are never high together): not a circuit. A contact on the plate's tab alone (no tie)
@@ -1430,7 +1430,7 @@ below is kept for its record; of its items only these are open, and none is a pi
     bare ground, and there is none (the 34 px are darker than ground at W's x, and the
     clean shot is protected tan on the node's strip from x 2706 through the whole stretch).
     Reading (a), one metal that is dark over the box, is the only one that gives a circuit
-    (`rcs_u3288_n`'s strong load driving one 3,400 px wire to the pad (2695,6410)), and the
+    (`sl_l3`'s strong load driving one 3,400 px wire to the pad (2695,6410)), and the
     clean shot's colour speaks against it. **The photos and the circuit disagree here**, in
     three copies alike; the `?` ties of the cells stand as they were.
   - What would settle it: a third die photographed with the metal on at higher resolution,

@@ -1320,9 +1320,12 @@ datapath s1...s7, s0 became b0...b6, b7.
 | hsw#_z | hsw#_q_buf | hsw3_z -> hsw3_q_buf (`mra` run 5, 2026-11-30: the far side of the hold device is one diffusion with node X; re-read item R9) |
 | sl#_z | sl#_q_buf | sl0_z -> sl0_q_buf (`mra` run 5, 2026-11-30: the far side of the hold device is one diffusion with node X; re-read item R9) |
 | c4l#_z | c4l#_q_buf | c4l3_z -> c4l3_q_buf (`mra` run 5, 2026-11-30: the far side of the hold device is one diffusion with node X; re-read item R9) |
-| cnt_gab | rst_cnt | |
-| lc2_w8127 | rst_cnt | |
-| tl1_w3594 | rst_ck | |
-| tl1_w4937 | tl3_e3550 | |
-| tl3_tm3955 | tl3_e3550 | |
-| tl3_tm3955_u | tl3_e3550 | |
+| cnt_gab | rst_cnt | the counters' `_m`/`_mb` gate line and the RA latches' force line: the reset's copy from gate 9 of the left-centre gate column (`eof` run 81; refresh of 2026-11-30) |
+| lc2_w8127 | rst_cnt | `lc2`'s label of gate 9's output; one firm net with the line above (`eof` run 81; refresh of 2026-11-30) |
+| tl1_w3594 | rst_ck | `tl1`'s row y 2899, the enable of its two latches in series: track A's net by `tl3`'s thin metal x 4099-4111, firm since `eof` run 82 (refresh of 2026-11-30) |
+| tl1_w4937 | tl3_e3550 | `tl1`'s row y 5460, the second input of the NOR that drives `rcs_e4`: one net with the NOR on R9's match by `tl3`'s thin metal x 3948-3962, firm since `eof` run 82 (refresh of 2026-11-30) |
+| tl3_tm3955 | tl3_e3550 | the label of `tl3`'s thin metal x 3948-3962 (refresh of 2026-11-30) |
+| tl3_tm3955_u | tl3_e3550 | the label on the load plate at that metal's north end (refresh of 2026-11-30) |
+| rcs_thin_w | sl_l3 | the label of thin metal W's lower piece (x 2690-2704, y 4950-5640); W is one metal, firm since `eof` run 83 (refresh of 2026-11-30) |
+| rcs_u3288_n | sl_l3 | the output of the inverter NOT `rcs_u3288` at the top of the first cluster's west column, carried by thin metal W to the scan line counter's line L3 (refresh of 2026-11-30) |
+| rcs_iso2958 | rcs_b1 | the second gate of `rcs_u3425`'s unit, a poly with no connection found until `tla` run 5; its foot onto `rcs_b1`'s tie box is firm since `eof` run 83 (AMB-022; refresh of 2026-11-30) |

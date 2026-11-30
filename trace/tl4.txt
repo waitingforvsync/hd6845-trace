@@ -518,7 +518,7 @@ C 4927,5340 s=22x44
 P 4873,5292:4908,5385
 P 4835,5380:4908,5402                 # the plate's foot, west to a heavy box on the node's strip
 # The load's tie (run 16, 2026-11-29: read at its own place, firm; it was a tab (4812-4840, 5362-5400) and a box
-# (4808-4842, 5357-5394), both uncertain). tla's tie of rcs_u3288_n's load (B 2685,3052:2710,3076, firm) mirrored in
+# (4808-4842, 5357-5394), both uncertain). tla's tie of sl_l3's load (B 2685,3052:2710,3076, firm) mirrored in
 # y (x_t = x - 2125, y_t = 8440 - y), feature for feature to 2-4 px. The box hangs on the strip's south side: the
 # strip is plain y 5350-5366 on both flanks (its lower edge y 5372 west of the box, y 5374-5376 east of the pocket
 # of field (4838-4846, 5370-5376)) and 8 px wide above the box (y 5352-5358); one band y 5360-5366 (41 / 34 / 58:

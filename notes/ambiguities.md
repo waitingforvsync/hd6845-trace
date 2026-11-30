@@ -584,10 +584,10 @@ no pit in the clean shot), the metal's west edge line is continuous through y 16
 metal shots, and the structure matches the pass-overs at y 15958-91 and 16110-43. **Assumption
 (no contact) kept, now three readers.** Another look at these photos will not settle it.
 
-## AMB-022: the gate `rcs_iso2958` on `rcs_u3425` (2026-11-17)  (resolved 2026-11-30, `eof` run 83: the foot drawn firm)
+## AMB-022: the gate `rcs_b1` on `rcs_u3425` (2026-11-17)  (resolved 2026-11-30, `eof` run 83: the foot drawn firm)
 
 Proposed by `tla` (dp111). A second transistor on `rcs_u3425` at (2959,3481): `rcs_u3425` =
-NOR(`rcs_bc3460`, `rcs_iso2958`) as drawn. Its gate poly x 2950-2968, y 3449-3547 has no
+NOR(`rcs_bc3460`, `rcs_b1`) as drawn. Its gate poly x 2950-2968, y 3449-3547 has no
 connection found; its top end (2959,3447) abuts `rcs_u3425`'s diffusion with a single edge line
 between. A tie there would make the gate `rcs_u3425` itself (a device that pulls its own gate
 node, which does nothing useful). **No reading adopted.** To settle: the poly's other end, or a

@@ -1409,7 +1409,7 @@ equations firm; traced 60.0 % of the die, 0.0 % in no package.
 - **Ambiguities.** AMB-003 resolved (the data pad cell, `dpad`); AMB-004 changed (the L arm is a second
   pull-down in the data bus column); AMB-005 extended; AMB-017 reading B struck; AMB-018 resolved (the
   `ral` cell is a latch with a force line, FIRM in all 19 copies). New: AMB-020 (`tc1_x1`'s three
-  joins), AMB-021 (D6's line and the `d0_out_n` inverter, assumed no contact), AMB-022 (`rcs_iso2958`),
+  joins), AMB-021 (D6's line and the `d0_out_n` inverter, assumed no contact), AMB-022 (`rcs_b1`),
   AMB-023 (`amr` c0's box, assumed buried).
 - **Tracing guide.** Trap 2 extended (check a gap artefact in both chip-2 shots); traps 23 (the L arm) and
   24 (medians, widened lands, rails) new, after Matt's traps 21 and 22.
@@ -3798,7 +3798,7 @@ What they establish (from the tracer's notes; marks as there):
 - **The rail gates and loads** (runs 4-9; R23, R42, R30, R32): six pull-down widths, two with a second part beyond the
   rail (R23's method extended); all fifteen loads read at their own place: four ties drawn by analogy are boxes on the
   plate's top or bottom edge (same nets), so **`rc_stepreq_n` = NOR(`rcs_in1`, `rcs_in2`, `rcs_in3`) is firm**, and
-  `rcs_u3288_n` = NOT `rcs_u3288` and `tla_w3505` = NOT `rcs_thin_e` are firm. Thin E is `?M` at ten places (run 6), so
+  `sl_l3` = NOT `rcs_u3288` and `tla_w3505` = NOT `rcs_thin_e` are firm. Thin E is `?M` at ten places (run 6), so
   the selector's gates reach the wire from the far side of the die only through uncertain metal (AMB-032).
 - **The bus field and the rest** (runs 11-12; R32(a), R38, R29, R39, R11, R19, R33): as drawn; the `clk_tl` link
   between bus lines B and D is one plate; the two "boxes without a poly" are buried contacts whose poly joins nothing;

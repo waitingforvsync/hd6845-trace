@@ -3838,7 +3838,7 @@ Round 25: no findings that change a connection.
   4052,3955:4092,3984" name rectangles that `tla` run 2 redrew: the node band is `D 4050,3847:4076,3862`, the
   column `D 4072,3838:4108,3982`, the foot band `D 4050,3968:4076,3982` (no diffusion column x 4052-4110 east
   of the rail: R40, done). This file's geometry still overlaps them; the extraction is unchanged.
-- Ambiguity 3 ("The same structure in `tla` (`rcs_iso2958` ...) is drawn unjoined there"): since `tla` run 5
+- Ambiguity 3 ("The same structure in `tla` (`rcs_b1` ...) is drawn unjoined there"): since `tla` run 5
   it is drawn joined, `?P 2928,3531:2944,3547`, with the foot seen in both metal shots: `rcs_u3425` =
   NOR(`rcs_bc3460`, `rcs_b1`). The two readings agree (AMB-022, AMB-030). The box that `tla` could not place,
   (3046-3066, 3411-3431), is drawn (`tla` run 12): a buried contact whose 16 px poly tab ends closed; one more

@@ -7975,7 +7975,7 @@ request is firm as a pair: set while `rcs_bc3460` is high with `rcs_x1` and `rcs
 
 #### Pieces `w`: thin metal W (x 2690-2703) across its nineteen stretches
 
-**What was open.** W runs from its contact (2738,3027) on the output poly of the inverter `rcs_u3288_n` = NOT
+**What was open.** W runs from its contact (2738,3027) on the output poly of the inverter `sl_l3` = NOT
 `rcs_u3288` south to its end pad (2697,6413) on the poly row that is the top of the scan line counter's line L3
 (`sl_l3`). `tla` (runs 9, 10, 13) drew it `?M` at nineteen places where neither metal shot shows the metal's bright
 body (tracing guide, trap 27): over tie boxes, node boxes, row ends and bands of `tl1`'s and the selector's units.

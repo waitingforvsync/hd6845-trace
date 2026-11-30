@@ -52,7 +52,7 @@ Logic, "The second latch's three ties".
 2026-11-29 15:29 +0000, sixteenth run (Tom Seddon's session, Claude Fable 5.2): **the load ties of the NOR at
 y 4990-5170 and of the strong inverter are read at their own places and drawn firm** (pieces `nb`, `si`). Each has
 a copy in another package that lies under a thin metal and is firm there, found with `tools/findcell.py` on the
-load's rectangle: `nb` is `tl3`'s tie `tn1` mirrored in x, `si` is `tla`'s tie of `rcs_u3288_n`'s load mirrored in
+load's rectangle: `nb` is `tl3`'s tie `tn1` mirrored in x, `si` is `tla`'s tie of `sl_l3`'s load mirrored in
 y. At `nb` the node's tail is seen widening east onto the box on the box's rows only (a tongue of 8 px, new: the
 earlier drawing had the tail 7 px too wide all the way down), with a pocket of field between the tail and the plate
 above it; at `si` the box hangs on the south side of the node's strip, with one band of a single line's width
@@ -1206,7 +1206,7 @@ clean shot; the hits are kept in `cache/scratch/tl4/r16_findcell.txt`):
 - `nb`: 0.60 / 0.63 (metal / clean) at `-972,-650 mx=4875`, which is `tl3`'s tie `tn1` (`B 3926,4456:3955,4491`, firm
   since its run 17), mirrored in x; and 0.55 / 0.74 at `-967,-1570 rot=180`, `tl3`'s `tn2` (`B 3926,3475:3955,3512`,
   firm, in the open). Map to `tn1`: x_t = 8783 - x, y_t = y - 650.
-- `si`: 0.68 / 0.67 at `-2125,-2254 mx=4875 rot=180`, which is `tla`'s tie of `rcs_u3288_n`'s load
+- `si`: 0.68 / 0.67 at `-2125,-2254 mx=4875 rot=180`, which is `tla`'s tie of `sl_l3`'s load
   (`B 2685,3052:2710,3076`, firm since its run 8), mirrored in y. Map: x_t = x - 2125, y_t = 8440 - y (the tie's
   features; the load as a whole fits best 6 px off that). A third copy at 0.51 / 0.61, turned by 180 degrees, lies
   in `tl5`'s strip at about (5050,3072) and was not looked at.
@@ -2843,7 +2843,7 @@ Round 20: no findings.
 - Logic, "The NOR's tie and the strong inverter's tie" (run 16), and Not done (runs 16-19): "A third copy [of `si`]
   ... lies in `tl5`'s strip at about (5050,3072) and was not looked at". It is `tl5`'s top inverter's tie, read at
   its own place and drawn firm by `tl5` run 5 (Matt Godbolt; `B 5033,3054:5054,3077`, `notes/blocks/tl5.md`, "Run
-  5", piece `ti`), with `tla`'s tie of `rcs_u3288_n`'s load, its mirror image at the same y, as the control. So
+  5", piece `ti`), with `tla`'s tie of `sl_l3`'s load, its mirror image at the same y, as the control. So
   `rc_l3` = NOT `tl4_w3113` is firm.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
