@@ -263,12 +263,11 @@ vcc            M      10722-10770,15740        -    piece u15826: bc2's VCC rail
 vcc            M      10722-10770,16230        -    piece u16303: the VCC rail over rst_lat's unit (y 16230-16340)
 vcc            M      10722-10770,17560        -    piece ld566: the VCC rail, south end of the stretch y 17380-17560
 # run 70: pieces t10484, u17690
-eof_w16213     M      10477-10491,16977        ?    piece t10484: the drawn south end of the thin metal from the pad (10440,16215), at the north wall of the latch node's box; the next 38 px are not drawn (Ambiguity 222, AMB-060)
-lc2_w8450      M      10477-10491,17015        ?    piece t10484: the drawn north end of the thin metal from regs' pad (10484,17994), at the south wall of the same box; faces the port above
+# piece d8450 (run 79): the two facing ports eof_w16213 M 10477-10491,16977 and lc2_w8450 M 10477-10491,17015 are gone: the stretch between them is drawn (?M), one net
 eof_w17734     P      10880-10914,18454-18484  out  piece o734 (run 71): the end pad (10895,18468) under trunks' contact C 10900,18470; on by trunks' bus line L6 (left piece) to gate g5 of the clock block
 vss            M      10548-10598,17780        -    piece u17690: the VSS rail, drawn on from y 17590 to y 17780; it runs on south
 vcc            M      10722-10770,17780        -    piece u17690: bc2's VCC rail, drawn on from y 17560 to y 17780; it runs on south
-lc2_w8450      M      10477-10491,17760        in   piece t10484: onto regs' M 10485,17994 y17760 (its port at the same place)
+lc2_w8450      M      10477-10491,17760        out  piece t10484: onto regs' M 10485,17994 y17760 (its port at the same place); run 79: the driver is eof_w16213's inverter (one net)
 # run 75: piece rcl3 (the row counter's line L3 = tl5_w2722)
 tl5_w2722      P      7550,14341-14360         in   piece rcl3: busl's row y 14350 (its port (7550,14339-14361)); the driver is tl5's strong inverter
 tl5_w2722      M      11640,12999-13014        out  piece rcl3: onto mra's metal M 11640,13005 x11780 (its name rc_l3): line L3 of the row counter
@@ -290,3 +289,7 @@ ral_stb        M      5749-5761,6350           out  piece stb: onto tl6's metal 
 lc3_m5756      M      5749-5762,8067           ?    piece u7900: onto lc2's thin metal (M 5756,8067 y8114); gate 2 of the unit is on it; the net's driver is not known
 vss            M      5667-5713,8067           -    piece u7900: the unit's rail onto lc2's (M 5682,8060 y8560)
 vss            M      6015-6062,7540-7566      -    piece u7900: the strap onto lc1's east rail (M 6039,7560 y8067); drawn only south of y 7540
+# run 79: piece en (latch B's enable)
+lc2_w8646      M      6161-6175,8067           in   piece en: onto lc2's M 6168,8067 y8580 (its port at the same place); the driver is cdp3's inverter NOT ck_out
+lc2_w8169      M      5553-5567,8067           out  piece en: onto lc2's M 5560,8067 y8398 (its port at the same place): latch B's enable, one net with lc2_w8646 by the row y 7648
+tl5_w3505      M      5967-5979,6350           out  piece en: onto tl6's M 5972,6193 y6350 (its port at the same place): one net with lc2_w8646

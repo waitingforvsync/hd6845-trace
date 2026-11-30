@@ -5285,6 +5285,15 @@ M 10484,16277 y16501 w=14
 M 10484,16537 y16977 w=14
 N M 10484,16400 eof_w16213
 N M 10484,16700 eof_w16213
+# Run 79 (2026-11-30), piece `d8450`: the stretch over u16996's box IS drawn, uncertain like the other four. What kept
+# it out (it would have joined NOT rst_lat to the output of lc2's inverter) is gone: lc2's contact of latch B's
+# data metal on that inverter's output box (5622,8910) is not a contact (trace/lc2.txt, the same run), so the line
+# from regs' end pad has no other driver. Read here: metal in both chips to y 16978 and from y 17014, 36 px of dark
+# between with a half-bright strip x 10478-10482 (tools/eof_map5.py 10462 16962 10526 17030 2), as over the other four
+# boxes (tl3_thin.py: 36-39 px each; mosaic r79_b_all.png); the clean shot is protected (red over green by 20-40)
+# on x 10476-10486 through the box's rows and open (green) west of x 10474. No contact on the box (run 70).
+?M 10484,16975 y17017 w=14             # over u16996's box (the latch node's closed exit; no contact)
+@alias eof_w16213 lc2_w8450            # one net: NOT rst_lat, by this metal, regs', bl0's and busl's line and lc3's and lc2's thin metal x 5626, is latch B's data
 M 10484,17015 y17458 w=14
 ?M 10484,17456 y17494 w=14             # over ld566's box (h_eq_r1_n's row under it)
 M 10484,17492 y17717 w=14
@@ -5639,3 +5648,34 @@ P 5741,7722:5774,7748                  # the pad (5756,7736)
 C 5756,7736 s=20x20
 M 5755,7724 y8072 w=13
 N M 5755,7900 lc3_m5756
+
+# ================================================================ run 79, piece en (2026-11-30)
+# Latch B's enable (lc2_w8169) to its source. Wiring only; no uncertain item.
+# lc2's metal x 5560 (M 5560,8067 y8398) runs on north as one metal x 5553-5567 (bars of 8-17 px over the rows
+# beneath; tl5_tracks.py v 5560 7600 8085) to a pad with a contact (5558,7650): box x 5541-5577, y 7636-7666, ring
+# and bright centre in both metal shots, a hole in the clean shot. North of the pad's ring 12 px of open ground lie
+# between it and ral_stb's jog y 7602-7614 (clean shot green right across): two metals. No poly leaves the pad west,
+# north or south.
+M 5560,7640 y8072 w=14
+P 5542,7635:5578,7666
+C 5558,7650 s=20x20
+# The pad's poly is a row y 7639-7657 east (edge lines y 7637 and y 7660) under run 78's VSS leg x 5756-5800, run 77's
+# thin metal x 5967-5981 and lc1's VSS rail x 6015-6063 (clean shot salmon under each, no hole: no tap), without a
+# branch (eof_tee.py) or a break (eof_rowpoly.py: poly in every shot wherever it is open), to a pad with a contact
+# (6165,7650): box x 6148-6185, y 7632-7662, ring, centre and hole. No poly leaves it east (the gap x 6186-6195 is
+# open field right through), north or south (pink under the metal).
+P 5570,7648 x6156 w=18
+P 6150,7632:6185,7663
+C 6165,7650 s=20x20
+N P 5900,7648 lc2_w8169
+# The east pad lies IN THE RUN of a metal x 6161-6175 (metal at the ring's edge on both sides). South it is one
+# metal (bars of 8-13 px) onto lc2's M 6168,8067 y8580: lc2_w8646 = NOT ck_out (cdp3's inverter; firm), latch C's
+# enable. North it runs to a corner at y 7469-7481, west along y 7475 ON bw's poly row y 7462-7480 (rc_stepreq_n)
+# for 200 px without a contact (no pad, no ring, no hole: clean salmon unbroken) to a corner at x 5966-5980, and
+# north as one metal x 5967-5979 (bars of 8-14 px, the rows of the diagonal bundle and the poly bus; no hole) onto
+# tl6's M 5972,6193 y6350: tl5_w3505, the enable of tl5's latch a and of tl4's upper latch.
+M 5973,6340 y7475 x6168 y8072 w=13
+N M 6168,7900 lc2_w8646
+N M 5973,6900 tl5_w3505
+@alias lc2_w8646 lc2_w8169             # one net by the row and its two pads
+@alias lc2_w8646 tl5_w3505             # one net by the metal x 6168 / y 7475 / x 5973
