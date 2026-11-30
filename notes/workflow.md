@@ -32,6 +32,13 @@ in the wave tables whose notes list what is left, or an item of the Re-read list
 `tools/claim.py list` first: a package that is claimed is taken. If what you want to do
 is not on the list, ask the coordinator to add it rather than inventing a region.
 
+The master list and the block notes are too long to read through (2026-11-30).
+`.venv/bin/python tools/brief.py` prints the claims, the handoffs waiting and the Queue, one
+line per row; `tools/brief.py PREFIX` prints a package's rows of the master list, the current
+Status and Not done of its notes, and how to list its ports. `tools/openports.py` lists the
+open ends: the ports whose wire stops with nothing of another package drawn beyond, which are
+the follow tasks that join the blocks up.
+
 ### 2. Claim it: at once, before any tracing
 
 ```
@@ -49,6 +56,9 @@ ask the owner.
 - PREFIX is the package's prefix from the list (`ral`, `tc2`, ...). Continuing a
   `partial` package uses its existing prefix and files.
 - One claim per person (or agent) at a time. Finish, or release, before taking another.
+- A piece that leads outside the claimed region (a wire turns, its driver lies elsewhere):
+  `tools/claim.py extend PREFIX --region "..." [--what "..."]` adds the region to your claim
+  in one commit, with the same overlap check. Do not release and take again for that.
 - If you stop without finishing, push what you have (steps 4-5), make the block notes say
   where to resume, and run `tools/claim.py release PREFIX --note "why"`.
 
@@ -119,15 +129,24 @@ steps one track where it had been drawn straight.
 
 **Small pieces are reviewed together.** A full review has a large fixed cost (the reviewer
 reads the guide and calibrates its eye on the colours before it looks at anything): one
-reviewer used about 250,000 tokens on a three-transistor NOR. So when the pieces are small
-cells of the same build (the same kind of gate in one column or row, read by the same
-method), trace two or three of them and put them through one full review: **at most three
-pieces and about a dozen transistors in one review**. Each piece is still shipped to the
-branch as it is finished; only the review and the merge wait. The one brief lists every
-piece: its region, its claims, and its own suspicions. Do not batch a piece that is of a
-different build, that another piece's reading depends on (review the first before building
-on it), or that is large enough to fill a review by itself; and do not hold finished
-pieces back at the end of a session to fill a batch.
+reviewer used about 250,000 tokens on a three-transistor NOR. Measured on 2026-11-30 over ten
+rounds of one small piece each (a wire, or a few transistors): a round cost about 27 dollars
+at API prices whatever the size of the piece, 53% of it the review, 37% the tracing, the rest
+reading in and the merge. So a round of small pieces is a batch with one full review:
+
+- **small cells of the same build** (the same kind of gate in one column or row, read by the
+  same method): at most three pieces and about a dozen transistors in one review;
+- **wiring pieces and re-reads** (a wire followed to its driver or its loads, an open end
+  closed, uncertain items re-read at their own places): up to five pieces in one review, of
+  one build or not, and they may follow from one another, because the reviewer checks each
+  wire against the photos by itself.
+
+Each piece is still shipped to the branch as it is finished; only the review and the merge
+wait. The one brief lists every piece: its region, its claims, and its own suspicions. Do not
+batch a cell whose reading another cell's depends on (review the first before copying it), or
+a piece large enough to fill a review by itself. Stop a batch at once when a piece shows the
+trace contradicting itself, and review and merge what there is. Do not hold finished pieces
+back at the end of a session to fill a batch.
 
 Brief the reviewer with:
 
@@ -275,6 +294,10 @@ merges first): the coordinator reads the notes and the proposals, spot-checks ov
 runs `tools/unsure.py`, applies the proposals to the master list, the ambiguity register
 and other blocks' notes, trims `floorplan.txt`, rebuilds `out/`, writes the journal, removes
 the handoff file and pushes. Claims are not touched: they belong to whoever is working.
+At the end of the pass it runs `.venv/bin/python tools/progress.py --append` and commits
+`notes/progress.tsv`: one line per pass of the numbers that run down as the trace is joined up
+(open ends, undriven nets, uncertain items, equations not yet firm, open re-reads), beside the
+transistor count, which stopped measuring the work once the arrays were in.
 
 ## The master list
 
@@ -283,6 +306,13 @@ package, the Re-read list and the open joins. Only the coordinator edits it. The
 that its regions cover the whole die, because every transistor must be traced (`PLAN.md`,
 M7); an area of the die that no package covers is a gap in the list, and should be
 reported to the coordinator, not traced on the side.
+
+A row is a row, not a record (2026-11-30): it says what the package is, where it stands and
+what is left, in at most about 600 characters, and the block notes and the journal hold the
+rest. Rows had grown by appending at every handoff (the `eof` row to 49,000 characters), and
+every tracer's start paid for reading them. A handoff's status line replaces the row's status;
+a row longer than this is cut down to it when it is next touched, its history moved to the
+journal if it is not there already.
 
 Active claims are not in that file but in `claims/` on main: `tools/claim.py list`, or the
 dashboard at https://waitingforvsync.github.io/hd6845-trace/dashboard/ (claims, the master list on the

@@ -1078,7 +1078,11 @@ Most of the die is repeated cells. Trace a cell once.
 
 1. `trace/BLOCK.txt`: extracts with no errors, no unnamed open nets, uncertain shapes
    marked `?`.
-2. `notes/blocks/BLOCK.md`, kept current as you go, with these sections:
+2. `notes/blocks/BLOCK.md`, kept current as you go, with these sections. **Status** and
+   **Not done** are the block's current state: one of each, rewritten at every run so that
+   they are true now (not a second section, not a dated paragraph added to the old one).
+   `tools/brief.py BLOCK` prints the two to whoever continues, and they are what that tracer
+   reads before starting; the other sections are the record, searched when needed.
    - **Status**: what is traced, what is not, in two or three lines.
    - **Inventory**: the cells / gate groups in the region with coordinates.
    - **Logic**: for each cell or group, the recovered logic in plain equations, the
@@ -1185,7 +1189,8 @@ top), CLK, R/W, E, RS, CS bottom right, RES and LPSTB top. Table: `notes/pads.md
 - Expect one to two views per unique transistor. Decide which junctions matter and
   look at those, rather than paging through the region.
 - **If `notes/blocks/BLOCK.md` already exists, you are continuing someone's work.** Read
-  it and the existing trace first. Trust what is marked traced and shipped (it
+  its Status and Not done (`tools/brief.py BLOCK` prints them; some notes are too long to read
+  through) and the existing trace first. Trust what is marked traced and shipped (it
   extracts); re-check what is marked uncertain when you need it; start from the "Not
   done" list. Do not survey again.
 - What a brief says "is known" about a block's structure is the coordinator's belief

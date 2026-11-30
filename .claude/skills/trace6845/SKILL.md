@@ -36,9 +36,23 @@ The rules you work under are in `CLAUDE.md` (already loaded), `notes/workflow.md
 git switch main && git pull --ff-only
 ```
 
-Then read, in full: `notes/workflow.md`, `notes/tracing-guide.md`, `notes/layers.md`, the
-latest entry of `notes/journal.md`, `notes/operation.md`, and `notes/work-packages.md`.
-Run `tools/claim.py list`.
+Then read, in full: `notes/workflow.md`, `notes/tracing-guide.md`, `notes/layers.md` and the
+latest entry of `notes/journal.md`. Then run
+
+```
+.venv/bin/python tools/brief.py
+```
+
+It prints the claims (as `tools/claim.py list` does), the handoffs waiting, and the Queue of
+`notes/work-packages.md` in its order, one line per row.
+
+Do not read `notes/work-packages.md`, `notes/operation.md` or a package's whole notes file from
+end to end. They have grown past what one session can hold (2026-11-30: 370 kB, 195 kB, and
+1.7 MB for `eof`'s notes), every tracer was reading them in part by guesswork, and that reading
+cost more than tracing a small piece. `tools/brief.py` gives you the part that decides what to
+do. Of `notes/operation.md` read the section "How to read this page"; search the rest
+(`grep -n NAME notes/operation.md`) for the signals your pieces touch, when you need what is
+known about them.
 
 ## 2. Choose the package
 
@@ -56,7 +70,17 @@ This is the normal case in a loop. Otherwise, if the user gave a PREFIX, take th
 - for a `(continue)` row or a `partial` package: the existing prefix, files and notes. Start
   from the notes' "Not done" list. Do not survey again.
 
-Say which package you chose and why, in one line, and go on. Do not ask.
+Say which package you chose and why, in one line, and go on. Do not ask. Then:
+
+```
+.venv/bin/python tools/brief.py PREFIX
+```
+
+prints the package's rows of the master list (its Queue row, its master row, the Re-read items
+that name it), the current **Status** and **Not done** of its notes, and how to list its ports and
+open ends (`tools/openports.py --prefix PREFIX`: the ports whose wire stops with nothing drawn
+beyond). That is your starting point. The rest of the notes is the record: search it when a
+piece needs it.
 
 ## 3. Claim it, before any tracing
 
@@ -66,6 +90,13 @@ tools/claim.py take PREFIX --region "x0-x1 x y0-y1" --what "one line: what you w
 
 It pulls main again and refuses a taken prefix or an overlapping region; for a package you
 already hold it just says so. If it refuses, go back to step 2. Never edit `claims/` by hand.
+
+When a piece leads outside the region you claimed (the wire turns, its driver lies elsewhere),
+add the region to the claim, do not release it and take it again:
+
+```
+tools/claim.py extend PREFIX --region "x0-x1 x y0-y1" [--what "the new one line"]
+```
 
 ## 4. Your own working tree and branch
 
@@ -110,15 +141,35 @@ tools/ship.sh "Subject" trace/PREFIX.txt notes/blocks/PREFIX.md floorplan.d/PREF
   exact, and go to step 6 with what is finished. Reviewed, finished pieces are worth
   merging; a half-drawn piece is not (leave it out of the trace and describe it in Not
   done).
-- **Small pieces: review them together.** A full review has a large fixed cost (reading the
-  guide, calibrating colours): one reviewer used about 250,000 tokens to check a
-  three-transistor NOR. When the pieces are small cells of the same build (the same kind of
-  gate in one column or row, read by the same method), trace two or three, shipping each to
-  the branch as it is finished, and then go to step 6 once with all of them: **at most three
-  pieces and about a dozen transistors in one review**. Do not batch a piece of a different
-  build, a piece that the next one's reading depends on, or one big enough to fill a review
-  by itself; and never leave finished pieces unreviewed at the end of a session to fill a
-  batch.
+- **Small pieces: a round is a batch, with one review.** A full review has a large fixed cost
+  (reading the guide, calibrating colours): one reviewer used about 250,000 tokens to check a
+  three-transistor NOR, and on 2026-11-30 ten rounds of one small piece each spent more than half
+  of what they cost on review and a fifth on reading in. So trace several small pieces, shipping
+  each to the branch as it is finished, and then go to step 6 once with all of them:
+  - **small cells of the same build** (the same kind of gate in one column or row, read by the
+    same method): at most three pieces and about a dozen transistors in one review;
+  - **wiring pieces and re-reads** (a wire followed to its driver or its loads, an open end of
+    `tools/openports.py` closed, uncertain items re-read at their own places): up to five pieces
+    in one review, of one build or not. They may follow from one another (the driver the first
+    wire leads to, then that driver's input): the reviewer checks each wire against the photos by
+    itself, so a chain does not weaken the review.
+
+  Stop the batch sooner when you have used about 50 images (guide, section 12), and at once when
+  a piece shows the trace contradicting itself (a signal that could never change, two readings
+  that cannot both hold): review and merge what you have and say it in the report, so that the
+  next pieces are not built on it. Do not batch a *cell* whose reading the next cell's depends on
+  (review the first before copying it), or a piece big enough to fill a review by itself; and
+  never leave finished pieces unreviewed at the end of a session to fill a batch.
+- **Notes: the current state first, and short.** `notes/blocks/PREFIX.md` has one **Status**
+  section at its top (what is traced and what is not, in a few lines) and one **Not done** section
+  (what is left, with coordinates, and what to take next). **Rewrite both** at the end of the run
+  so that they are true now: do not add a second one, and do not append a dated paragraph to the
+  old one. `tools/brief.py PREFIX` prints these two to the next tracer, and they are all it reads
+  before it starts. A piece's own write-up holds what a reader needs to check it: the route with
+  its corners, each junction or contact that decides a connection with its evidence (shot, zoom,
+  measurement), the equations, the ambiguities. It is not the story of how the piece was found. A
+  reading of an earlier run that is now known to be wrong is corrected where it stands, with a
+  dated line; it is not retold in the new section.
 - **When to compact or start a fresh session**: right after a merge and handoff (step 8),
   when everything is in the notes, the trace and the handoff. Not in the middle of a piece.
 
@@ -172,7 +223,7 @@ through the whole package, not restarted for each run. Put that number in the br
 > run git commands that change anything. Do not start agents of your own. Do not use the
 > web, and do not consult any other reverse-engineering of the 6845.
 >
-> Budget: about 40 images. Spend them on the listed suspicions and on the junctions that
+> Budget: about 40 images (about 60 for a batch of four or five pieces). Spend them on the listed suspicions and on the junctions that
 > decide connections, use the text tools (`tools/px.py`, `tools/textmap.py`,
 > `tools/railprof.py`, `tools/follow.py`, the extraction) before rendering, keep crops
 > small, and do not re-survey what a view already showed. What you could not check, say so.
@@ -313,11 +364,14 @@ overwriting each other.
 
 ## 8. Hand off to the coordinator
 
-Write `cache/scratch/PREFIX/handoff.md` with these headings, in full:
+Write `cache/scratch/PREFIX/handoff.md` with these headings. It is a list of what the coordinator
+must do, each proposal written out once and in full; it does not repeat the notes:
 
 - **Summary**: what is traced (transistors, nets), the main findings, each marked
-  traced or believed.
-- **Status line for the master list**: one table cell's worth.
+  traced or believed: at most about 150 words, pointing to the notes' sections for the rest.
+- **Status line for the master list**: what the package is at now and what is left, in at most
+  about 600 characters. It replaces the row's status; the runs' history is in your notes and
+  in the journal, not in the row.
 - **Re-read items**: methods that misled, and the earlier blocks affected (or "none").
 - **Ambiguities**: new AMB entries in full, or changes to existing ones (or "none").
 - **Corrections to other blocks' notes**: file, what it says, what is true, evidence.

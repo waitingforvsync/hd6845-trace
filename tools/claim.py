@@ -3,6 +3,7 @@
 
 usage: tools/claim.py list
        tools/claim.py take PREFIX --region "x0-x1 x y0-y1[; ...]" --what "TEXT" [--overlap-ok] [--dry]
+       tools/claim.py extend PREFIX --region "x0-x1 x y0-y1[; ...]" [--what "TEXT"] [--overlap-ok] [--dry]
        tools/claim.py release PREFIX [--note "TEXT"] [--dry]
        tools/claim.py done PREFIX --merged COMMIT --handoff FILE [--continue] [--dry]
        tools/claim.py handoffs
@@ -22,6 +23,12 @@ the second push is rejected, the tool fetches again, sees the claim and stops.
 active claim's region unless --overlap-ok is given. Use that only after reading the other
 claim and its block notes and agreeing who draws which wires (wiring packages often cross
 other regions; say in --what what you will and will not draw there).
+
+`extend` adds regions to a claim you hold, and with --what replaces its one-line description:
+for a follow task whose wire turns out to lead somewhere the claim did not name. It checks
+the added regions against the other claims as `take` does, and pushes the changed claim as
+one commit. Use it instead of releasing and taking again, which leaves the package unclaimed
+for a moment and costs two commits on main.
 
 `release` removes the claim. The coordinator releases claims when it merges the work;
 release your own claim only if you abandon the package (say why with --note, and leave
@@ -234,6 +241,52 @@ def cmd_take(a):
     sys.exit('main kept moving; try again')
 
 
+def cmd_extend(a):
+    """Add regions to a held claim (and optionally replace What), in one commit on main."""
+    more = regions(a.region)
+    if not more:
+        sys.exit('--region: give at least one "x0-x1 x y0-y1" in metal-shot pixels')
+    remote = canon_remote()
+    me = who()
+    for attempt in range(5):
+        base = fetch(remote)
+        cl = claims_at(base)
+        if a.prefix not in cl:
+            sys.exit('%s is not claimed: use take' % a.prefix)
+        text = cl[a.prefix]
+        if field(text, 'Who') != me:
+            sys.exit('%s is claimed by %s, not by you (%s)' % (a.prefix, field(text, 'Who'), me))
+        clash = [(p, field(t, 'Who'), field(t, 'Region')) for p, t in cl.items()
+                 if p != a.prefix and not field(t, 'Status').startswith('merged')
+                 and any(overlaps(r, s) for r in more for s in regions(field(t, 'Region')))]
+        if clash and not a.overlap_ok:
+            sys.exit('the added region overlaps active claims:\n' +
+                     '\n'.join('  %s (%s): %s' % c for c in clash) +
+                     '\nRead those claims and their notes; if you can divide the work, '
+                     'say how in --what and add --overlap-ok.')
+        old = field(text, 'Region')
+        have = set(regions(old))
+        new = [m.group(0) for m in REGION_RE.finditer(a.region)
+               if tuple(int(v) for v in m.groups()) not in have]
+        if not new and not a.what:
+            print('%s already covers that region: nothing to do' % a.prefix)
+            return
+        region = '; '.join([old] + new) if old else '; '.join(new)
+        text = re.sub(r'^\| Region \|.*$', lambda m: '| Region | %s |' % region, text, flags=re.M)
+        if a.what:
+            text = re.sub(r'^\| What \|.*$', lambda m: '| What | %s |' % a.what, text, flags=re.M)
+        msg = 'Extend claim %s: + %s%s (%s)' % (a.prefix, '; '.join(new) or 'no new region',
+                                                ': ' + a.what if a.what else '', me)
+        c = commit_change(remote, base, '%s/%s.md' % (CLAIMS, a.prefix), text, msg)
+        if a.dry:
+            print('dry run: would push this claim to %s/main:\n\n%s' % (remote, text))
+            return
+        if push(remote, c) == 'ok':
+            print('extended %s to: %s (%s)' % (a.prefix, region, c[:7]))
+            return
+    sys.exit('main kept moving; try again')
+
+
 def cmd_release(a):
     remote = canon_remote()
     for attempt in range(5):
@@ -321,6 +374,12 @@ def main():
     t.add_argument('--branch')
     t.add_argument('--overlap-ok', action='store_true')
     t.add_argument('--dry', action='store_true')
+    e = sub.add_parser('extend')
+    e.add_argument('prefix')
+    e.add_argument('--region', required=True)
+    e.add_argument('--what')
+    e.add_argument('--overlap-ok', action='store_true')
+    e.add_argument('--dry', action='store_true')
     r = sub.add_parser('release')
     r.add_argument('prefix')
     r.add_argument('--note')
@@ -333,7 +392,8 @@ def main():
     d.add_argument('--dry', action='store_true')
     sub.add_parser('handoffs')
     a = ap.parse_args()
-    {'list': cmd_list, 'take': cmd_take, 'release': cmd_release, 'done': cmd_done, 'handoffs': cmd_handoffs}[a.cmd](a)
+    {'list': cmd_list, 'take': cmd_take, 'extend': cmd_extend, 'release': cmd_release, 'done': cmd_done,
+     'handoffs': cmd_handoffs}[a.cmd](a)
 
 
 if __name__ == '__main__':

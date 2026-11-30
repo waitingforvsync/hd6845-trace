@@ -13,6 +13,9 @@ access). In short:
 
 1. `git switch main && git pull --ff-only`. Pick a package from the master list
    `notes/work-packages.md` (the coordinator keeps it); check `tools/claim.py list`.
+   `tools/brief.py` prints the claims and the Queue in short, and `tools/brief.py PREFIX` a
+   package's rows and the current Status and Not done of its notes: read those, not the
+   long files from end to end.
 2. **Claim it before doing anything else**: `tools/claim.py take PREFIX --region "..."
    --what "..."` pulls main again, then pushes `claims/PREFIX.md` to main at once, so
    everyone sees it.
@@ -21,7 +24,8 @@ access). In short:
    `tools/ports.py` joins up); ship each finished piece with `tools/ship.sh`.
 4. Read `notes/tracing-guide.md` before tracing; follow it.
 5. **Independent review** against the photos by a fresh reviewer agent: one full review (two
-   or three small cells of the same build may share it), then short fix checks of only what
+   or three small cells of the same build share it, and so do up to five wiring pieces or
+   re-reads: a round of small pieces is a batch), then short fix checks of only what
    changed, at most three rounds in all; only findings that change a connection count against
    that limit (geometry-only ones are fixed and shown harmless with `tools/sameconn.py`);
    recorded in the block notes.
@@ -144,6 +148,14 @@ coordinating session, the owner's.
 - **`/refresh6845`** (`.claude/skills/refresh6845/`): rename placeholders the trace has
   identified (checked with `tools/names.py compare`: only names may change), bring
   `notes/operation.md` up to date, rebuild `out/`, journal. Run it after a batch of merges.
+- **Progress and length** (2026-11-30, from the cost analysis of that day: a round cost about
+  27 dollars whatever the piece's size, and the long notes were paid for at every start). At
+  the end of every pass run `.venv/bin/python tools/progress.py --append` and commit
+  `notes/progress.tsv` with the journal: open ends (`tools/openports.py`), undriven nets,
+  uncertain items, firm equations and open re-reads are what measures the work now, not the
+  transistor count. Keep a Queue row to what the package is, where it stands and what is left
+  (about 600 characters; a handoff's status line replaces the row's status, it is not appended),
+  and cut a longer row down when it is next touched, its history into the journal.
 - Keep the master list covering the whole die: after changing it, `tools/coverage.py`
   must show no red (untraced and in no package) except empty field and supply metal. Its stricter line, "untraced and in no Queue row", must also hold only empty field, supply metal and the die marking: a partial package or an untraced spot that no Queue row names is picked by no one (2026-11-19). Stacked pull requests: merge the tips (the first round's notes are in
   the journal, 2026-11-17).

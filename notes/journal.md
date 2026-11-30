@@ -4993,3 +4993,53 @@ report was regenerated** this time (`python3 tools/costs.py`, the skill's step 4
 `costs/richtw1.json` now): only the coordination figures changed (133 responses more, all on Fable 5.2). Commits:
 103e94c8 (rewording), 3503ee9f, 54c60467, 324ae08a (the three batches), 9ed0b857 (the rename row), bccb942b
 (`operation.md`), 5ca48add (`out/`, cost report), and this entry.
+
+## 2026-11-30 18:12 UTC  Workflow: rounds as batches, a brief in place of the long files, a progress line
+
+The user asked why the cost per transistor keeps rising with more people at work, and for the
+workflow to be made cheaper where it can be. Measured today from the committed cost reports and
+from the transcripts of this day's loop (ten tracing rounds, twelve reviews, one coordinator pass):
+
+- The transistor count stopped measuring the work on 2026-11-21. 3,638 transistors came on
+  2026-11-17 (the arrays: one cell drawn, placed many times) at 0.32 dollars each (API prices);
+  from 2026-11-22 to 2026-11-28 about 1,400 dollars added 26. What is done now is wires between
+  blocks, re-reads and uncertain items settled.
+- A round of one small piece cost about 27 dollars whatever the piece: 53% review (the reviewer,
+  and the tracer dealing with its report), 37% tracing, 7% reading in, 3% merge and handoff. A
+  tracer held 125,000 to 170,000 tokens before it claimed anything and 300,000 to 440,000 at its
+  peak; every turn re-reads all of it.
+- The shared notes had outgrown a session: the master list 371 kB (the `eof` Queue row alone
+  49 kB), `operation.md` 195 kB, `eof`'s notes 1.7 MB. The skill said to read them in full;
+  tracers read them in part, by search, and said so in every report.
+
+Changed (the full review, its brief, the three-round limit and the gate are as they were):
+
+- **A round of small pieces is a batch with one review**: up to five wiring pieces or re-reads,
+  which may follow from one another; small cells of one build stay at three and a dozen
+  transistors. A batch stops at once when a piece shows the trace contradicting itself.
+  (`/trace6845` step 5, `notes/workflow.md` step 6, `CLAUDE.md` step 5.)
+- **`tools/brief.py`** prints the claims, the handoffs and the Queue in one line per row, and
+  with a prefix the package's rows and the current Status and Not done of its notes. The skill's
+  step 1 no longer says to read the master list, `operation.md` or whole notes files through.
+- **Notes and rows state the present**: one Status and one Not done per block, rewritten at each
+  run; a handoff summary of about 150 words; a Queue row of about 600 characters whose status a
+  handoff replaces. Rows longer than that are cut down when next touched (none was cut today).
+- **`tools/claim.py extend`** adds a region to a held claim in one commit (most rounds today
+  released and re-took their claim two or three times). Tried as dry runs only so far.
+- **`tools/openports.py`** asks the full extraction, for every signal port, whether another
+  package's drawing continues the wire: of 1,125 signal ports 979 are joined (329 of them to a
+  package whose ports file does not list its side: bookkeeping), 146 are open ends (47 on a net
+  that other packages draw elsewhere, 99 on a net only the port's package draws), none lies where
+  nothing is drawn. `--undriven`: 82 of 2,468 nets gate a transistor and have no channel
+  terminal (input pins among them). Signals are joined by drawn geometry only (only `vss` and
+  `vcc` by name), and the build's 0 errors and 0 warnings mean every meeting of two packages'
+  drawings is already reconciled: no pass over the trace can merge more; the open ends are tracing.
+- **`tools/progress.py --append`** writes one line per coordinator pass to `notes/progress.tsv`.
+  The first: 4,970 transistors, 2,468 nets, 1,058 of 1,497 equations firm, 1,137 uncertain items,
+  146 open ends, 82 undriven nets, 60 of 67 re-reads open, 34 of 40 Queue rows open.
+
+Expected: 25 to 30% less per small piece from batching (an estimate: a longer session re-reads a
+larger context, which takes back part of what the shared review saves), and about a dollar a
+round from the brief. Not done: cutting the existing long rows and notes; a cheaper review for
+plain wiring (it would weaken the review rule: the user's decision); a static check for nets that
+can never change.
