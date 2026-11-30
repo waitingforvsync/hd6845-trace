@@ -280,3 +280,6 @@ vss            M      12696-12744,6820         -    piece hswl3: the mid-right a
 vss            M      12696-12744,7140         -    piece hswl3: the same rail, south end of the drawn stretch; on south onto mra's rail (drawn from y 7265)
 vcc            M      12930-12982,6830         -    piece hswl3: the VCC metal over the two loads' contacts, north end of the drawn stretch; runs on north
 vcc            M      12930-12982,7135         -    piece hswl3: the same metal onto mra's rail (M 12957,7130 y17060)
+# run 77: piece s4068 (tl4_w4068 = the output of the inverter below latch C)
+tl4_w4068      M      5793-5807,6350           out  piece s4068: onto tl6's track U2 (M 5799,4980 y6350; its port at the same place); the loads are in tl1, tl4, tl5
+tl4_w4068      M      5967-5981,8067           in   piece s4068: onto lc2's thin metal (M 5974,8097 y8067, its name lc2_w9124; its port at the same place); the driver is the inverter below latch C

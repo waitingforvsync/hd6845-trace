@@ -5513,3 +5513,38 @@ P 12895,7003:12932,7117                # the load's plate
 D 12880,7019:12945,7087                # the band under it, east to the box under the VCC metal
 D 12938,7018:12985,7086
 C 12953,7050 s=24x40
+
+# ================================================================ run 77, piece s4068 (2026-11-30)
+# tl4_w4068 south of the top-left logic: tl6's track U2 (`M 5799,4980 y6350` in trace/tl6.txt) runs on south
+# as one metal x 5793-5807 across the poly bus and lc1's crossing field (1,130 px; every stretch without
+# metal in both chips is a bar of 8-14 px, the edges of the rows beneath; no hole, no widening: no tap) to a
+# corner at y 7470-7484, west along y 7477 to a corner at x 5706-5720, and south over the rows y 7517
+# (rst_c) and y 7561 (lc1_w7733), without a contact, onto a pad with a contact (5711,7606).
+M 5800,6340 y7477 x5713 y7605 w=14
+N M 5800,6900 tl4_w4068
+# pad 1 (clean shot: box x 5693-5726, y 7592-7616, hole x 5705-5717; ring and bright centre in both metal
+# shots); its poly leaves east only, as a row y 7597-7613 under the wide metal x 5750-5802 (poly over field,
+# no hole under that metal; open poly in the two gaps x 5727-5748 and x 5805-5825) to pad 2 with a contact
+# (5841,7607) (box x 5830-5857, y 7592-7619, hole, ring and centre).
+P 5696,7591:5728,7620
+C 5711,7606 s=24x24
+P 5712,7605 x5841 w=16
+P 5827,7591:5859,7621
+C 5841,7607 s=24x24
+# pad 2's metal runs east along y 7602-7613 to a corner (5974,7607) and south as the thin metal x 5967-5981
+# through cluster E: lc1's "thin metal x 5965-5982 (through)", and from y 8067 lc2's lc2_w9124 (the output
+# of the inverter below latch C: lc2_w9124 = NOT lc2_w8822). Over two boxes neither metal shot shows it
+# (tracing guide, trap 27; drawn uncertain, as lc2 drew the same metal over three more: the notes'
+# Ambiguity 248): y 7705-7750 over the tie box of gate E1's load (dark, a small bright spot at (5971,7722) in
+# both chips, no hole in the clean shot, the metal not widened) and y 7986-8022 over the tie of latch D's
+# upper unit (35 px in which neither chip passes the metal test; no hole at either end of the stretch).
+# The bars y 7858-7862 and y 7882-7890 between are the two edges of a poly row beneath.
+M 5841,7607 x5974 y7705 w=14
+?M 5974,7705 y7750 w=14
+M 5974,7750 y7986 w=14
+?M 5974,7986 y8022 w=14
+M 5974,8022 y8075 w=14
+N M 5974,7650 tl4_w4068
+N M 5974,7850 tl4_w4068
+N M 5974,8050 tl4_w4068
+@alias tl4_w4068 lc2_w9124
