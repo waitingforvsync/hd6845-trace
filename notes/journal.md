@@ -5300,3 +5300,32 @@ to). No trace file, tool or `out/` file changed.
 **Not done:** no row was cut in this change. As of this entry `notes/work-packages.md` has 100 table rows over 600
 characters (Queue 32, the longest 53,209; Re-read list 48, the longest 6,894; Wave 1 18, the longest the `rename`
 row at 22,371; contributor packages 2). They are cut when next touched, as the rule says.
+
+## 2026-11-30 22:25 UTC  `out/hd6845s.svg`: one shape per signal per layer
+
+The owner saw wires in the SVG made of several overlapping shapes (the verticals over `cdp3_hw_c6`, the group
+left of `lc3_w9947`, a cut along the y of t1174) and asked whether that affects the signals and whether they
+can be merged.
+
+- **The extraction was never affected.** `tools/netlist.py` unions all pieces of a layer before it forms nets,
+  so pieces that overlap or share an edge are one shape whichever file drew them. The cuts are package seams:
+  at y 10400 `lc3`'s and `regs`'s verticals meet `busl`'s, at y 14992 `busl`'s meet `bl0`'s. Every
+  pair of pieces ending at the three places is one net (29 metal nets at y 14992, 15 at y 10400). On the whole
+  die 6,174 metal pieces make 2,509 shapes, 16,891 poly pieces 5,077, 13,114 diffusion pieces 5,438 (diffusion
+  after the channels are cut out), and no two shapes of different nets touch.
+- **The picture drew the pieces, not the nets.** `tools/build.py` wrote one path per trace item at 40%
+  opacity, so an overlap showed as a darker patch and an outline across the wire. It now writes diffusion, poly
+  and metal as the extraction has them: one path per net per layer (`data-net` and the tooltip give the name,
+  the number of pieces and the files that drew them), one path per transistor channel in the diffusion layer
+  (`data-transistor`, tooltip with gate and terminals), and the uncertain pieces as yellow outlines on top.
+  Contacts and buried contacts are unchanged.
+- **Checked** by reading the new SVG back: metal 6,174 paths -> 1,386 (1,293 nets, 93 uncertain outlines), poly
+  16,891 -> 2,231 (1,967 nets, 264 outlines), diffusion 13,114 -> 7,628 (2,204 nets, 4,970 channels, 454
+  outlines); the drawn area differs from the trace's by about 1,000 px2 of 107 million on metal (coordinates
+  are written to 0.1 px); no two paths overlap and no net is on two paths of a layer. The file went from 8.66
+  to 8.16 MB. No other file of `out/` changed.
+
+**Lost:** a piece's tooltip no longer gives its file and line, only the net's files. **Not done:** the converse
+case, shapes of different nets drawn within 3 px of each other (24 pairs on metal, 48 on poly, nearly all a
+supply rail beside a repeated cell's wire in `larr`, `cdp4`, `cdp2` and the R9 row), looks joined at
+the SVG's stroke width and is not checked against the photos here.

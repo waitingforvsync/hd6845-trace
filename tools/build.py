@@ -2,7 +2,10 @@
 """Build everything in out/ from trace/.
 
   out/hd6845s.svg     the trace as an SVG in metal-shot coordinates, with Inkscape
-                      layers and all five die photos linked as background layers
+                      layers and all five die photos linked as background layers. On
+                      diffusion, poly and metal every net is one path per layer (the pieces
+                      the packages drew, merged as the extraction merges them; data-net and
+                      the tooltip give the net's name), so a shape is a signal
   out/netlist.json    extracted transistor netlist
   out/report.txt      rule-check report and recovered gates; at the end, the net names
                       that notes/signals.md does not cover and the open joins
@@ -20,6 +23,7 @@ Only the coordinator runs the build (HD_COORD=1 tools/build.py): it rewrites the
 files in out/. Anyone else can use --check, which prints the summary lines and writes nothing.
 """
 import argparse
+import collections
 import json
 import os
 import sys
@@ -156,7 +160,46 @@ def build_svg(tr, nl, blocks):
     out.append(svg_layer('photo-metal-chip2',
                          f'<image xlink:href="../dieshots/hd6845metal2ndchip.jpg" x="0" y="0" '
                          f'width="{W}" height="{H}"/>\n'))
-    for layer in ('D', 'P', 'M', 'C', 'B'):
+    # Diffusion, poly and metal are drawn as the extraction sees them: every net is one
+    # <path> per layer (the union of all the pieces drawn on it, by whichever packages), so
+    # that two packages' overlapping stretches of one wire are one shape, and a shape in the
+    # picture is a signal. The pieces as drawn are in the trace files; uncertain ones are
+    # outlined in yellow on top. Contacts and buried contacts stay one path per item.
+    for layer in ('D', 'P', 'M'):
+        col = hexcol(tracelib.COLOURS[layer])
+        geoms, tree = nl._trees[layer]
+        shapes, pieces, files = collections.defaultdict(list), collections.Counter(), collections.defaultdict(set)
+        for i, g in enumerate(geoms):
+            shapes[nl._node_of(layer, i)].append(g)
+        marked = []
+        for it in tr.items:
+            if it.layer != layer:
+                continue
+            if it.uncertain:
+                marked.append(f'<path d="{path_d(it.geom)}" fill="none" stroke="#ffff00" stroke-width="3">'
+                              f'<title>uncertain: {escape(it.src)}</title></path>\n')
+            if tree is None:
+                continue
+            for nid in {nl._node_of(layer, int(i)) for i in tree.query(it.geom)
+                        if geoms[i].intersection(it.geom).area >= 1.0}:
+                pieces[nid] += 1
+                files[nid].add(os.path.basename(it.src.split(' <- ')[0].rsplit(':', 1)[0]))
+        body = []
+        for nid in sorted(shapes):
+            name = escape(nl.nm(nid), {'"': '&quot;'})
+            fl = sorted(files[nid])
+            src = ', '.join(fl[:6]) + (' and %d more' % (len(fl) - 6) if len(fl) > 6 else '')
+            body.append(f'<path d="{" ".join(path_d(g) for g in shapes[nid])}" data-net="{name}">'
+                        f'<title>{name} ({LAYER_NAMES[layer]}: {pieces[nid]} drawn pieces, {escape(src)})</title></path>\n')
+        if layer == 'D':
+            # the diffusion under a gate belongs to no net: one path per transistor channel
+            for t in nl.transistors:
+                body.append(f'<path d="{path_d(t.geom)}" data-transistor="t{t.id}"><title>channel of t{t.id}: gate '
+                            f'{escape(nl.nm(t.gate))}, {escape(nl.nm(t.c1))} - {escape(nl.nm(t.c2))}</title></path>\n')
+        out.append(f'<g inkscape:groupmode="layer" inkscape:label="{LAYER_NAMES[layer]}" '
+                   f'id="layer-{LAYER_NAMES[layer]}" fill="{col}" fill-opacity="0.4" fill-rule="evenodd" '
+                   f'stroke="{col}" stroke-width="1.5">\n' + ''.join(body) + ''.join(marked) + '</g>\n')
+    for layer in ('C', 'B'):
         col = hexcol(tracelib.COLOURS[layer])
         body = []
         for it in tr.items:
@@ -164,9 +207,8 @@ def build_svg(tr, nl, blocks):
                 continue
             extra = ' stroke="#ffff00" stroke-width="3"' if it.uncertain else ''
             body.append(f'<path d="{path_d(it.geom)}"{extra}><title>{escape(it.src)}</title></path>\n')
-        op = '0.75' if layer in ('C', 'B') else '0.4'
         out.append(f'<g inkscape:groupmode="layer" inkscape:label="{LAYER_NAMES[layer]}" '
-                   f'id="layer-{LAYER_NAMES[layer]}" fill="{col}" fill-opacity="{op}" '
+                   f'id="layer-{LAYER_NAMES[layer]}" fill="{col}" fill-opacity="0.75" '
                    f'stroke="{col}" stroke-width="1.5">\n' + ''.join(body) + '</g>\n')
     lab = []
     for lb in tr.labels:
