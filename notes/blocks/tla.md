@@ -3447,3 +3447,24 @@ y 6570 show no partner.
   `tl3` found one look inconclusive. Not done.
 - Geometry (`tl3` run 22; not edited): the contact `C 4030,3348` on the middle cluster's east rail lies about 6 px
   south of the hole and bright centre (4028,3342) (`tools/t.sh tl3 textmap.py 3990 3288 4059 3366 3`); same box.
+
+## Corrections (coordinator, from the handoff of `eof` run 83, 2026-11-30)
+
+- The foot of `rcs_u3425`'s second gate ("drawn `?P`", runs 5 and 12) and thin metal W ("drawn uncertain", runs 9,
+  10 and 13; the Ambiguities on W; "not decidable from these photos" in Not done): **the twenty items are firm since
+  `eof` run 83** (`trace/tla.txt`, commits 240544dd and f5f44837: `?P 2928,3531:2944,3547` -> `P` and nineteen `?M`
+  -> `M`, no coordinate changed; comments 4e7a9134; `notes/blocks/eof.md`, "Run 83"; review rounds 98 and 99, no
+  findings that change a connection). `rcs_u3425` = NOR(`rcs_b1`, `rcs_bc3460`) and `sl_l3` = NOT `rcs_u3288` are
+  FIRM. AMB-022 is resolved; AMB-033 is resolved as read.
+- The foot: decided by the dark band's width (10 / 9 / 5 px in chip 2's metal shot, chip 1's and the clean shot,
+  against 8 / 7 / 5-6 px for the lone outline of a box of the same build that faces field, `rcs_n4200`'s, with 5 px
+  of field after it that every shot resolves), not by the hue test that the correction of 2026-11-29 above proposed:
+  that was tried and does not separate here. Not seen, as at any buried contact: poly inside the outline.
+- W: on seven boxes as wide as the metal (y 3049-3108, 3669-3714, 4905-4950, 5231-5276 and the three `tl1_ua` tie
+  boxes) no line is certainly the metal's own on the centre rows; continuity rests there on the clean shot's
+  protected centre, no pad and no hole (`eof`'s Ambiguity 273; trap 27's last paragraph).
+- At the three places of `tl1_ub`'s tie box the box is not "west of W": it reaches x ~2691 and W's west edge line
+  crosses its interior (review round 99). No contact, as this block drew it.
+- Thin metal E's ten `?M` (AMB-032) are untouched, among them its stretch over the tie box of `rcs_b1`'s load plate.
+  The older comments beside the nineteen lines ("drawn uncertain", "... only through `?M`") are left as this block
+  wrote them, under `eof`'s dated block.

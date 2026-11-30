@@ -191,3 +191,12 @@ cell for each copy. The extraction of this block is unchanged.
   `wl_h0`, `hsw_l3` = NOT `wl_h0_n` (firm), the 4-bit counter's line L3. Direction at that port: out of this block.
   `wl_h0` has this one gate in the whole trace and no driver: its other end is the port (11353,6930), going north
   (not followed; whose region the stretch north of y 6900 lies in is to be looked up: `bw`, `amr`).
+
+## Corrections (coordinator, from the handoff of `eof` run 81, 2026-11-30)
+
+- Band H4 ("feed of mra's line x 12902"; the Ports row with direction "?"; the correction after `busl` run 19, "no
+  driver drawn, AMB-017"): the driver is drawn (`eof` run 81, piece `gab`): gate 9 of the left-centre gate column,
+  `cnt_gab` = NOT `lc1_w7990` (firm), the reset buffered. So H4 comes in from the west at (11040,7211) (`in`), and
+  its branch north at (11390,6930) goes to the RA latches' force line. The band carries a copy of the reset, low
+  outside it: it is not a per-character transfer line, and the pass transistor between `_m` and `_mb` that it gates
+  in the nineteen bits of the mid-right array conducts only in reset. AMB-017 is resolved.

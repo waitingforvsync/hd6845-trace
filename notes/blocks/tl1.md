@@ -1962,3 +1962,23 @@ Round 10: no findings that change a connection.
   shot: they stand. How a tie's entry is read is now R61 / trap 24 (the flank test): `tl1`'s ties drawn on a
   "saddle" argument (run 9: `tl1_ua`'s box south side, `tl1_ub`'s east side; run 10: the wide NOR's tie) are on that
   item's list for one check each.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 82-83, 2026-11-30)
+
+- Where these notes call the enable of the two latches (the row y 2899, this block's w3594) `rst_ck` only "through
+  `tl3`'s uncertain thin metal, AMB-033", the two latch equations "marked only by the enable's name (AMB-033)", or
+  `rcs_e4` marked through the thin metal x 3948-3962 (AMB-032): **firm since `eof` run 82** (the twelve uncertain
+  stretches of `tl3`'s two thin metals are drawn firm; `notes/blocks/eof.md`, "Run 82"; review round 97). By
+  `tools/unsure.py --equations`: `tl1_w4678` = NOT(`rcs_x1` OR (`rst_ck` AND `tl1_w4360`) OR `tl1_w4703`),
+  `tl1_w4703` = NOT((`rst_ck` AND `tl1_w4243`) OR `tl1_w4678`), `tl1_w3636` = NOR(`ck_out`, `rst_ck`), `rcs_e4` =
+  NOR(`tl1_w4678`, `tl3_e3550`): all FIRM.
+- The "undecided place" (whether thin metal W is in contact with `tl1_ub`'s tie box, at the three copies y
+  4003-4042, 4605-4649, 5951-5995): **no contact** (`eof` run 83; `notes/blocks/eof.md`, "Run 83", the paragraph on
+  those three places; review round 99). The box is not west of W: it reaches x ~2691 and W's west edge line crosses
+  its interior (that line is absent on copies with no metal); the metal keeps its width, and the box's green floor
+  straddles the line and is not a hole between the lines. W is one metal across its nineteen stretches (drawn firm
+  in `trace/tla.txt`; AMB-033 resolved as read), so `sl_l3` = NOT `rcs_u3288` is FIRM.
+- At the three `tl1_ua` tie boxes under W (y 3889-3931, 4496-4539, 5842-5883) the box is as wide as the metal and no
+  line is certainly the metal's own on the centre rows (`eof`'s Ambiguity 273); the box's centre reads green or
+  neutral in the two fringed stripped shots with or without a metal over it (the build's own look, not a hole:
+  Ambiguity 275; trap 27).

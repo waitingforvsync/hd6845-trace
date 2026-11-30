@@ -395,3 +395,17 @@ right (one turns up at x 14390-14420).
   (5755,6350). `lc1_w7733` is the output of latch B (data `eof_w16213` = NOT `rst_lat`, the latched R0 match outside
   reset, marked; enable NOT `ck_out`); `clk_w` is the CLK pin through two inverters (`eof` run 80), so the strobe
   can be high only while CLK is low. From the equations, not simulated. `cnt_gab`'s driver: `eof` run 81, under way.
+
+## Corrections (coordinator, from the handoff of `eof` run 81, 2026-11-30)
+
+- "Where `cnt_gab` is driven: every end looked at, none found", "So the whole drawn net of `cnt_gab` has no driver",
+  Not done 1, and the correction above ("`cnt_gab`'s driver: `eof` run 81, under way"): **the driver is found.** The
+  net as drawn then ended at `wl`'s band H4; it runs on west (`busl` run 19) through channel 2 and the left bus
+  field to the end pad (6146,6847), and from there (`eof` run 81, piece `gab`; review round 96, no findings) to the
+  output of gate 9 of the left-centre gate column: `cnt_gab` = NOT `lc1_w7990`, `lc1_w7990` = NOT `rst_c` (firm):
+  the reset buffered, high while the RES and LPSTB pins are both low. Neither possibility (a) nor (b) of that
+  section: the driver lay beyond the net as it was drawn. AMB-017 is resolved.
+- "This does not sit easily with the name ... or it is low in normal operation": it is low in normal operation, and
+  it is not a per-character transfer line. Outside reset `ra#_drv_in` = `ral_a_s#`, so the outputs and R9's
+  comparator see what the latches took while `ral_stb` was last high; in reset all five `ra#_drv_in` are forced high
+  (from the equations, not simulated; `notes/blocks/eof.md`, "Run 81").

@@ -1014,3 +1014,24 @@ Wiring channel, from the second run: seven vertical metal lines
 - Undrawn metal in the region of the unit, other packages' or supply: the plain box (12625-12685, 7102-7153); this
   array's VCC rail x 12408-12460 and VSS rail x 12065-12115 between y 6820 and their drawn ends at y 7265; the VSS rail
   x 12696-12744 between y 7140 and y 7265 (continuous in both chips, not drawn between).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 81-83 and `mra` run 5, 2026-11-30)
+
+- The line x 12902 ("What it is has to be found there; if it is simply a supply or a clock, node `b` is the
+  bootstrapped gate of the feedback device", in the section on the clock lines; the older Not done 6, "the `ck_b`
+  join of the line x 12902"): found by `eof` run 81 (piece `gab`): `cnt_gab` = NOT `lc1_w7990` (firm), the output of
+  gate 9 of the left-centre gate column, a copy of the reset: high while the RES and LPSTB pins are both low, low
+  otherwise. It is neither a supply nor a clock, and not a per-character transfer line: `_m` and `_mb` are joined
+  only in reset (run 5's listing of the cell has it so). AMB-017 is resolved; what `_mb` does outside reset is Not
+  done 2 (AMB-002's update of 2026-11-30).
+- Re-read item R9 is done (run 5's review); the lesson is trap 29's last paragraph and a new item, **R66** (loose
+  ends on contact boxes between thin metals in the other arrays). For R8: line A's metal is dark for about 45 px at
+  y 10102-10148 of each row, over the tongue's west end and the neck; no contact read, not examined for R8's
+  question. For R64: run 5's E5 (line A at x 12287-12305 for y 10210-10270, line B at x 12333-12350 from y 10138).
+- The scan line counter's line L3 is firm down to the cell since `eof` run 83 (`sl_l3` = NOT `rcs_u3288`, thin metal
+  W drawn firm), so `sl#_nx_g` = NOR(`sl#_nx_n`, `sl_l3`) is marked by this cell's own `?` items alone (Not done 1),
+  as `rc#_nx_g` and `hc#_nx_g` are but for R63.
+- "`_q_buf` leaves each row east": by `mrach`'s notes (Not done, "the z stubs") the poly ends free about 12 px east
+  of the rail in every row of the wiring channel. Not re-read; Not done 4 stands.
+- Runs 1-4 of this block (629 transistors, 2026-11-15) have had no independent review; run 5's two rounds covered
+  its own piece (said in the handoff; in the master list's `mra` (continue) row).

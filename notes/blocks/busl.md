@@ -3958,3 +3958,17 @@ detail; where one names something of this list as undrawn, this list is the curr
   firm). Its north end is the second gate of the NOR that drives `ral_stb` (`eof` run 78), reached through `lc2`'s four
   `?M` stretches of the thin metal x 5756; its south end is the driver, and a branch goes to two gates of `bc1`'s group
   (seen, not drawn). The port at (6754,15000) is `in`.
+
+## Corrections (coordinator, from the handoff of `eof` run 81, 2026-11-30)
+
+- Ports, `cnt_gab` (piece `hb`) P (6118, 6836-6858), "in (believed: the net's driver is not drawn, and every end
+  east of here is a gate)", and Not done, "`cnt_gab`'s source: the row west of the pad (6146,6847)": **`in` is
+  traced now.** `eof` run 81 (piece `gab`) draws the row on west under eight metals (no pad, no tap) to the end pad
+  with a contact (5668,6847), the thin metal y 6849 to a plain corner (5341,6849) and `lc1`'s metal V5 south onto
+  `lc2`'s pad (5127,8080), the output of gate 9 of the left-centre gate column: `cnt_gab` = NOT `lc1_w7990` (firm),
+  the reset buffered. `eof`'s port P (6121,6847) meets this one (0 px, same name). The note of the port's line in
+  `ports.d/busl.txt` is brought up to date; the metal port (7290-7300, 6848) is `out` as it was, no longer
+  "believed".
+- Where these notes cite AMB-017 ("the counters' `_m`/`_mb` pass gates and the RA force ..."): the entry is
+  resolved; the line is low outside reset. The reviewer of run 81 did not re-read this package's wire east of
+  (6146,6847).
