@@ -313,7 +313,14 @@ N M 2625,4800 vss
 # protected throughout) to this file's region edge. North of y 4950 the middle piece (run 10) joins it through a `?M`
 # over the east end of tl1's gate row y 4926-4946; south of y 5640 it is drawn on to its pad (2697,6413) (run 13, below).
 M 2697,4950 y5231 w=14
-?M 2697,5231 y5276 w=14
+# Thin metal W, all nineteen stretches below: firm since eof run 83 (2026-11-30; each was ?M, trap 27). Re-read at its own
+# place: the metal's two edge lines (x 2686 and x 2708 on plain stretches, 21-23 px apart) run on across every stretch in both
+# metal shots (tools/eof_edgepair.py 2686 2708 Y0 Y1: never more than 3 rows running without either line in chip 2, 6 in chip 1,
+# against 17 and 22 across a real 20 px break), the lines of its protected margin run on in chip 1's fringed stripped shot
+# (... 2682 2713 Y0 Y1 --layers acid1; none on boxes without a metal), the spacing stays that of plain metal (no pad) and the
+# clean shot has no hole of a contact's size between the lines. Which lines are a box's own, stretch by stretch, and what was
+# looked at: notes/blocks/eof.md, "Run 83", pieces `w`. The older comments beside the lines describe what lies under each.
+M 2697,5231 y5276 w=14
 M 2697,5276 y5640 w=14
 N M 2697,5100 rcs_thin_w
 N M 2697,5500 rcs_thin_w
@@ -324,13 +331,13 @@ N M 2697,5500 rcs_thin_w
 # `?M` at the same four places as over the master (run 10), where neither metal shot shows it; firm between them (bars
 # of 8-10 px at edges and at the three poly rows y 6186-6289).
 M 2697,5640 y5690 w=14
-?M 2697,5690 y5736 w=14               # over the inverter's box (tl1: 2688-2720, 5695-5719) and its column: dark y 5692-5708 and y 5714-5734
+M 2697,5690 y5736 w=14               # over the inverter's box (tl1: 2688-2720, 5695-5719) and its column: dark y 5692-5708 and y 5714-5734
 M 2697,5736 y5842 w=14
-?M 2697,5842 y5883 w=14               # over tl1_ua's tie box (2681-2709, 5844-5865): dark y 5844-5857 and y 5867-5881
+M 2697,5842 y5883 w=14               # over tl1_ua's tie box (2681-2709, 5844-5865): dark y 5844-5857 and y 5867-5881
 M 2697,5883 y5951 w=14
-?M 2697,5951 y5995 w=14               # beside and over tl1_ub's tie box (2672-2696, 5965-5995): dark y 5953-5993 (tl1's undecided place, third copy)
+M 2697,5951 y5995 w=14               # beside and over tl1_ub's tie box (2672-2696, 5965-5995): dark y 5953-5993 (tl1's undecided place, third copy)
 M 2697,5995 y6080 w=14
-?M 2697,6080 y6128 w=14               # over the third pull-down's band (y 6089-6111) and the VSS strip: dark y 6082-6097 and y 6105-6126
+M 2697,6080 y6128 w=14               # over the third pull-down's band (y 6089-6111) and the VSS strip: dark y 6082-6097 and y 6105-6126
 M 2697,6128 y6418 w=14
 # W's end: a pad with a contact, ring x 2680-2715, y 6392-6432, a full-bright centre (2693-2700, 6410-6418) in both
 # metal shots and a green hole at (2697,6412) in the clean shot's salmon box. W arrives from the north only; west and
@@ -1331,13 +1338,13 @@ D 2688,3060:2706,3084                 # the tail: from the node's strip up into 
 B 2685,3052:2710,3076
 N P 2760,3100 rcs_u3288_n
 M 2752,3026 x2696 y3049 w=14
-?M 2696,3049 y3108 w=14               # over the tie box, the node's strip and the gate row's top edge
+M 2696,3049 y3108 w=14               # over the tie box, the node's strip and the gate row's top edge
 M 2696,3108 y3374 w=14
-?M 2696,3374 y3396 w=14               # over the end of the selector's gate 2 and its bottom edge
+M 2696,3374 y3396 w=14               # over the end of the selector's gate 2 and its bottom edge
 M 2696,3396 y3435 w=14
-?M 2696,3435 y3454 w=14               # over the bulge's bottom edge and gate 3's top edge
+M 2696,3435 y3454 w=14               # over the bulge's bottom edge and gate 3's top edge
 M 2696,3454 y3503 w=14
-?M 2696,3503 y3527 w=14               # over the end of gate 4 and its bottom edge
+M 2696,3503 y3527 w=14               # over the end of gate 4 and its bottom edge
 # Thin metal W, middle piece, y 3527-4950. Read 2026-11-28 (run 10, R41, R38): one metal, bright x 2690-2703, never
 # wider than 15 px in either metal shot, no pad, no side arm, no green hole, down to the lower piece at y 4950; under it
 # are tl1's units. `tools/tl3_thin.py 2686 2708 3530 4960 --thr 176 --min 8`: neither metal shot shows it at ten places
@@ -1348,25 +1355,25 @@ M 2696,3454 y3503 w=14
 # y 4552-4593) chip 2 is dim for 42 px, chip 1 bright on W's east half, and the clean shot has an unbroken pink strip
 # under W's east half with green field beside it. So rcs_thin_w, the lower piece, is rcs_u3288_n only through `?M`.
 M 2696,3527 y3669 w=14
-?M 2696,3669 y3714 w=14               # over the tie box of tl1's NOR copy (bars of 14 and 15 px round a bright centre)
+M 2696,3669 y3714 w=14               # over the tie box of tl1's NOR copy (bars of 14 and 15 px round a bright centre)
 M 2696,3714 y3738 w=14
-?M 2696,3738 y3784 w=14               # over the box and column of tl1_ua's inverter (copy)
+M 2696,3738 y3784 w=14               # over the box and column of tl1_ua's inverter (copy)
 M 2696,3784 y3889 w=14
-?M 2696,3889 y3931 w=14               # over tl1_ua's tie box (copy)
+M 2696,3889 y3931 w=14               # over tl1_ua's tie box (copy)
 M 2696,3931 y4003 w=14
-?M 2696,4003 y4042 w=14               # beside and over tl1_ub's tie box (copy): tl1's undecided place
+M 2696,4003 y4042 w=14               # beside and over tl1_ub's tie box (copy): tl1's undecided place
 M 2696,4042 y4129 w=14
-?M 2696,4129 y4175 w=14               # on the node strip's west edge, over the third pull-down's band and the VSS strip (copy)
+M 2696,4129 y4175 w=14               # on the node strip's west edge, over the third pull-down's band and the VSS strip (copy)
 M 2696,4175 y4347 w=14
-?M 2696,4347 y4399 w=14               # over the box and column of tl1_ua's inverter (master)
+M 2696,4347 y4399 w=14               # over the box and column of tl1_ua's inverter (master)
 M 2696,4399 y4496 w=14
-?M 2696,4496 y4539 w=14               # over tl1_ua's tie box (master)
+M 2696,4496 y4539 w=14               # over tl1_ua's tie box (master)
 M 2696,4539 y4605 w=14
-?M 2696,4605 y4649 w=14               # beside and over tl1_ub's tie box (master): tl1's undecided place
+M 2696,4605 y4649 w=14               # beside and over tl1_ub's tie box (master): tl1's undecided place
 M 2696,4649 y4734 w=14
-?M 2696,4734 y4781 w=14               # over the third pull-down's band and the VSS strip (master)
+M 2696,4734 y4781 w=14               # over the third pull-down's band and the VSS strip (master)
 M 2696,4781 y4905 w=14
-?M 2696,4905 y4950 w=14               # over the bottom edge of the wide NOR's node strip and the east end of tl1's gate row y 4926-4946
+M 2696,4905 y4950 w=14               # over the bottom edge of the wide NOR's node strip and the east end of tl1's gate row y 4926-4946
 N M 2696,3600 rcs_u3288_n
 @alias rcs_u3288_n rcs_thin_w
 @alias sl_l3 rcs_u3288_n            # run 13: thin W ends on the pad of the poly row that is the top of ur's sl_l3 (through W's `?M` stretches only)
