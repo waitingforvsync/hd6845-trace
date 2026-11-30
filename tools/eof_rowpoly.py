@@ -5,9 +5,10 @@ usage: eof_rowpoly.py Y0 Y1 X0 X1 [STEP]     (the row's two edge lines at about 
 
 For each x: the mean colour over the row's inner rows (Y0+4 .. Y1-4) in both metal shots, chip 2's
 stripped shot and chip 1's clean shot, and a class per shot:
-  chip-2 metal:  M metal over it (red > 177, green > 128), p open poly (blue < 70, green < 135),
-                 g plain ground (blue >= 80, green >= 135), ? neither
-  chip-1 metal:  M (red > 177, green > 128), p (green < 100), g (green >= 110), ?
+  chip-2 metal:  M metal over it (red > 177, green > 128), d dark (red < 115: an edge line, or a
+                 metal's edge lying on the row; NOT evidence of poly), p open poly (blue < 70,
+                 green < 135), g plain ground (blue >= 80, green >= 135), ? neither
+  chip-1 metal:  M (red > 177, green > 128), d dark (red < 100), p (green < 100), g (green >= 110), ?
   chip-2 stripped: p red - green >= 25, f red - green < 10, ? between
   clean:         P poly under metal, cream or salmon (red > 170, red - green >= 30), o open poly, dark
                  red-brown (red < 150, red - green >= 10, blue < 80), k pink (red > 170, green - blue
@@ -15,6 +16,8 @@ stripped shot and chip 1's clean shot, and a class per shot:
 A break in the row is a stretch that reads ground / field in the shots where the row is open
 (tracing guide, traps 33 and 34); under a metal only the clean shot's P against k says anything.
 Lines are printed only where some shot does not read poly; the last line counts the rest.
+Where both metal shots read d the row is seen in the clean shot alone (review round 94 of `eof`:
+the first form of this tool had no lower bound on p and counted such samples as poly in every shot).
 """
 import os, sys
 import numpy as np
@@ -27,8 +30,8 @@ def main():
     ok = 0
     for x in range(x0, x1, st):
         v = [np.asarray(t[y0 + 4:y1 - 3, x:x + st, :3]).reshape(-1, 3).mean(0) for t in (m, m1, a, c)]
-        r, g, b = v[0]; k2 = 'M' if r > 177 and g > 128 else 'p' if b < 70 and g < 135 else 'g' if b >= 80 and g >= 135 else '?'
-        r, g, b = v[1]; k1 = 'M' if r > 177 and g > 128 else 'p' if g < 100 else 'g' if g >= 110 else '?'
+        r, g, b = v[0]; k2 = 'M' if r > 177 and g > 128 else 'd' if r < 115 else 'p' if b < 70 and g < 135 else 'g' if b >= 80 and g >= 135 else '?'
+        r, g, b = v[1]; k1 = 'M' if r > 177 and g > 128 else 'd' if r < 100 else 'p' if g < 100 else 'g' if g >= 110 else '?'
         r, g, b = v[2]; ka = 'p' if r - g >= 25 else 'f' if r - g < 10 else '?'
         r, g, b = v[3]; kc = 'P' if r > 170 and r - g >= 30 else 'o' if r < 150 and r - g >= 10 and b < 80 else 'k' if r > 170 and g - b < 18 else 'G' if g > r else '?'
         s = k2 + k1 + ka + kc

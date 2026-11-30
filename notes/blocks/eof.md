@@ -2080,6 +2080,10 @@ another block's trace. The user's priority of 2026-11-30, item 1: **the contradi
   inverter and `eof`'s piece `rc`) stands as read; with it `lc2_w8907` and `rcs_x1` are the reset's two senses,
   which is what a counter's clear and the step logic's clear need. The lower inverter's output box was looked
   at only as the control for `lc2`'s box.
+- **Review round 94** (full, a fresh Fable 5.2 agent, 22 images): no findings that change a connection; the
+  trace unchanged; two statements in the notes corrected (the row under the VSS metal's edge is seen in the
+  clean shot only; Ambiguity 256's control). It could not check that the thin metal is continuous over the two
+  boxes: the join of latch B's data to `eof_w16213` stays marked.
 - **Checks**: full extraction 2,524 nets (2,526 before: +1 by the split, -3 by the joins), 4,938 transistors,
   0 errors, 0 warnings; `tools/unsure.py --equations lc1_w7733`: DEPENDS; `--equations lc2_w8646`: FIRM;
   `--equations lc2_w8907`: DEPENDS (`lc2`'s box, its Ambiguity 11).
@@ -7537,7 +7541,7 @@ Commands below run as `tools/t.sh eof ...`.
 | the west pad | poly box x 5541-5577, y 7636-7666; contact (5558,7650) | `textmap.py 5520 7592 5606 7690 3 --acid`: ring and bright centre x 5551-5563, y 7646-7652 in both metal shots, a hole x 5553-5565 in the clean shot |
 | the pad is not on `ral_stb`'s jog | 12-15 px between the jog's south edge (y 7614) and the ring | the same map: rows y 7619-7631 are no metal in either chip and green right across in the clean shot (open ground); `tl5_tracks.py v 5560 7600 8085`: clean hole at y 7627 (12 px, -24) |
 | nothing else leaves the west pad | west, north, south | the same map: clean green at x 5532-5538 (west), green north, pink under the metal south |
-| the row | poly y 7639-7657 (edge lines y 7637 and y 7660) from x 5570 to x 6156 | `px.py col 5640 / 5900 / 6100 7626 7668 2 metal,acid`; `tools/eof_rowpoly.py 7636 7656 5568 6152 4`: 120 of 146 samples read poly in every shot, the other 26 are the edges of the metals over it and the stretches under them, where the clean shot is salmon (203/145/108; pink field is 190/115/120) and the metal shots show metal; no sample reads ground; `eof_tee.py h 7636 7656 5572 6148`: no branch on either flank |
+| the row | poly y 7639-7657 (edge lines y 7637 and y 7660) from x 5570 to x 6156 | `px.py col 5640 / 5900 / 6100 7626 7668 2 metal,acid`; `tools/eof_rowpoly.py 7636 7656 5568 6152 4`: 83 of 146 samples read poly in every shot (the open stretches); the rest are the pads' rings, the edges of the metals over it, the stretches under them, and **x 5660-5748, where both metal shots are dark on the row's centre** (chip 2 57-105, chip 1 68-114, a brighter stripe y 7650-7656 south of it: the north edge of run 78's VSS metal lies on or beside the row there, further north than it is drawn) **and the row is seen in the clean shot alone**: salmon y 7642-7656 without a break or a hole (198-221/151-170/97-117; pink field is 190/115/120). No sample reads ground. (Review round 94: the tool's first form counted dark samples as poly and gave "120 of 146 in every shot"); `eof_tee.py h 7636 7656 5572 6148`: no branch on either flank |
 | no tap on the row | under run 78's VSS leg x 5753-5798, run 77's thin metal x 5968-5977, `lc1`'s VSS rail x 6016-6058 | `tl5_tracks.py h 7646 5530 6200`: the clean shot's red minus green is under 24 on the row only in the two pads' holes, at open poly beside the metals' edges (minimum 5-18, not green) and in the open gap east of the east pad |
 | the east pad, a through pad | poly box x 6148-6185, y 7632-7662; contact (6165,7650) | `textmap.py 6126 7606 6212 7690 3 --acid`, `r79_e3.png` (6.2x, four shots): ring and bright centre x 6159-6168, y 7645-7654 in both chips, a hole x 6159-6171 in the clean shot, a pitted box in chip 2's stripped shot; metal x 6159-6174 at the ring's edge north (y 7606-7625) and south (y 7669 on); pink field under the metal north and south of the box; the open gap x 6186-6195 east of the box is green from y 7606 to y 7690 without a poly across |
 | the east metal south | x 6161-6175 from the pad to `lc2`'s `M 6168,8067 y8580` | `tl5_tracks.py v 6168 7590 8080`: every stretch without metal in both chips is 8-13 px; no clean hole but the pad's; `eof_mrun.py row ... 7850 8000 8060`: centre x 6168, 13-14 px |
@@ -10256,6 +10260,12 @@ Run 79: three ports for piece `en` (above), each meeting the neighbour's port at
    spot, against -6 to -29 in this run's pads). With a contact the line would carry two drivers (the inverter and
    `eof_w16213`'s). **Working assumption: no contact.** What would settle it further: a simulation (with the
    contact `lc_step` never pulses), and the same thin metal read at 1 px by someone else.
+   Review round 94: the "no hole" of the clean shot is a weak test here, because the control was a pad on poly:
+   certain metal-to-diffusion contacts nearby read red over green by 3-13 there ((5680,9505), (5680,9264):
+   `px.py pt`), against 17-28 at this box; and chip 2's spot is larger and yellower at this box (199/167/96 over
+   10 px) than at `lc3`'s two (167-173/117-134/59-65 over 6-8 px), while chip 1's metal shot and all three
+   stripped shots are equal at the three. The same bright patch with green in chip 2's stripped shot is at the
+   plain diffusion crossing y 9146 of this metal. The reviewer read no contact on grounds (i)-(iii).
 257. **The leg y 7469-7481 of piece `en` lies on `rc_stepreq_n`'s poly row for 200 px and is read as no contact**
    (run 79; trap 13). `bw`'s row y 7462-7480 runs under it from x 5966 to x 6175. No pad, no ring in either metal
    shot, the metal's width unchanged (8-10 px by `eof_mrun.py col 6000 7455 7495 6060 6120 6150`), the clean shot
@@ -14637,6 +14647,65 @@ its feed; latch B's enable metal and row (undrawn), beyond that the metal has no
 
 Round 93: no findings that change a connection.
 
+### Review round 94 (run 79, pieces `en` and `d8450`; a full review; 2026-11-30 12:11 +0100)
+
+One fresh agent (Claude Fable 5.2), started for this round only, at commit 9291daeb; images in
+`cache/scratch/eof/review-94/` (22). It reviewed what `git diff d0c4faa3 -- trace/` shows: piece `en` in
+`trace/eof.txt`, the `?M` of piece `d8450` there, the fix in `trace/lc2.txt` and the two labels in
+`trace/busl.txt`.
+
+Told to suspect: the box (5608-5640, 8904-8930) under the thin metal x 5626 (contact or pass-over; each of the
+three boxes of the build to be judged for itself); the 38 px y 16977-17015 on x 10484 (one metal, two end to
+end, or a contact on the box); the west pad's 12-15 px to the jog y 7602-7614; the east pad as a through pad
+and as the row's end; the row between two pads 600 px apart, under the wide metal x 5756-5800 and at each
+metal's edge; the leg y 7469-7481 on the poly row; both corners as possible T's; the north run x 5973, read by
+the two-chip test only, and its join onto `tl6`'s metal.
+
+What it checked, and at what zoom: the west pad (5x: ring, centre, clean hole, 10 px of open ground to the jog,
+bare ground west, pink south) and the east pad (4x, four shots: metal at the ring's edge on both sides, ground
+at x 6193-6196); the row (orange poly up to every metal edge in the open; `tl5_tracks.py rows`; no hole at
+y 7652; a pink dot at (5968,7647) in chip 2 only, no hole); the leg and both corners (4.6x: no arm, no ring, the
+clean shot salmon unbroken; 15 px of open ground south of (5973,7482)); the north run x 5973 (its own scan every
+2 px in both chips: no widening, no neighbouring metal, no clean hole; the 39 px that fail in chip 2 at
+y 7324-7363 are a blob absent from chip 1); the bars on x 5560 and x 6168 (row crossings); the three boxes under
+x 5626 (4.4x, all shots; stripped shots through the centre) and the thin metal's 27 px dark stretch at
+y 9132-9159 (a diffusion pass-over); the five boxes under x 10484 (profiles under the metal's footprint alike,
+no pad at either side of the box: `?M` is right); `sameconn.py d0c4faa3` (only the claimed joins and the split;
+4,938 transistors before and after).
+
+Findings, none of which changes a connection:
+
+1. **The row at x 5662-5808 is seen in the clean shot only** (documentation): the notes said "120 of 146
+   samples read poly in every shot"; at x 5662-5750 both metal shots are dark on the row's centre, with a
+   yellow stripe y 7650-7656 (the VSS metal's north edge lies on the row's south half there), and
+   `tools/eof_rowpoly.py`'s class for open poly had no lower bound on brightness. The row is one poly all the
+   same (clean salmon unbroken, no hole). Confirmed (`px.py row 7648 5642 5682 4 metal,metal1,acid1b`: chip 2
+   57-95, chip 1 68-114 from x 5662; `px.py col 5700 7630 7700 3`): the tool has a class for dark samples now
+   (83 of 146 read poly in every shot; x 5660-5748 dark in both metal shots, salmon in the clean shot), the
+   piece's table is corrected, and the VSS metal's north edge (run 78's geometry) is in Not done, item (i).
+   Geometry / documentation only; the trace is unchanged.
+2. **Ambiguity 256's "no hole" control is a pad on poly** (comment): metal-to-diffusion contacts nearby read
+   red over green by 0-10 in the clean shot, against 17 at `lc2`'s box, so that test barely separates; and
+   chip 2's bright spot is larger and yellower at `lc2`'s box than at `lc3`'s two, while chip 1's metal shot and
+   all three stripped shots are equal at the three. The reviewer agrees with no contact, on the grounds the
+   ambiguity gives. Confirmed (`px.py pt 5680,9264 5680,9505 5620,8909 acid1b`: 13, 3 and 21); Ambiguity 256
+   extended. Comment only.
+3. **`lc3`'s metal over its two boxes is drawn firm** where trap 27 would have `?M` (marking only; another
+   block's file; Ambiguity 258 and the handoff's Re-read items say so), and `lc2_w8907` = NOT `lc1_w7170` now
+   rests on `lc2`'s `?P`/`?B` alone, a join that profiles like `lc3_inv`'s firm one (the handoff proposes to
+   close `lc2`'s Ambiguity 11). No change.
+
+Proof that the connections are as reviewed (the three trace files are unchanged since the reviewed commit):
+`tools/t.sh eof sameconn.py 9291daeb`: `connections identical`; `.venv/bin/python tools/sameconn.py 9291daeb`:
+`connections identical`.
+
+What it could not check: whether the thin metal is physically continuous over the box at y 16977-17015 and over
+`lc2`'s box (the photos do not show it: the join `eof_w16213` = latch B's data stays an assumption, marked
+`?M`); the other packages' stretches of that line (`regs`, `bl0`, `busl`, `lc3` south of y 9520); `tl6`'s metal
+north of y 6350.
+
+Round 94: no findings that change a connection.
+
 ## Not done
 
 - **Next (after run 79)**: item 1 of the user's list (the contradiction, Ambiguity 250) is done: `lc2`'s contact
@@ -14654,7 +14723,7 @@ Round 93: no findings that change a connection.
   the `?` ties of latch B's and latch D's cells; (f) `lc1_w7170`'s driver was not re-read (`lc3`'s lower inverter
   and its input's identification as `rst_c`, piece `rc`): nothing now calls it in question; (g) `lc2`'s
   Ambiguity 11 (the row's end on the inverter's output box, `?P`/`?B`) can be closed by the build: the box is
-  `lc3_inv`'s `B` box; left as `lc2` drew it; (h) undrawn inside this run's strips: the band of the row
+  `lc3_inv`'s `B` box; left as `lc2` drew it; (i) geometry only, from review round 94: the north edge of run 78's VSS metal (`M 5690,7678 x5800 w=28`, `M 5690,7676 y8067 w=46`) is drawn at y 7664 / 7676 and both metal shots have a metal-bright stripe at y 7650-7656 over x 5662-5750, on the south half of the enable's row (`px.py col 5700 7630 7700 3 metal,metal1,acid1b`): the metal's edge may lie 15-25 px further north there; no contact, no connection in it; (h) undrawn inside this run's strips: the band of the row
   y 7508-7530 and the poly rows under the north run x 5973 (`lc1`'s and the bundle's), nothing on this run's nets.
 
 
