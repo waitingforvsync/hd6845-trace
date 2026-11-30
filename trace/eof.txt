@@ -5463,7 +5463,8 @@ D 12716,6938:12760,6952
 D 12702,6940:12724,6966
 B 12700,6938:12724,6968
 D 12795,6930:12822,6957
-D 12816,6903:12835,6978
+D 12823,6903:12835,6936                # review round 91 (geometry only): at y 6903-6924 only x 12824-12833 is plain; x 12808-12822 is dark in both metal shots
+D 12816,6932:12835,6978
 D 12816,6956:12878,6980
 B 12852,6953:12882,6984
 P 12856,6940:12880,6982                # the plate's tab into the tie box
@@ -5502,7 +5503,9 @@ D 12752,6987:12802,7015
 D 12700,7008:12833,7076
 C 12769,7005 s=24x24
 D 12700,7052:12742,7090
-D 12810,7060:12888,7085
+D 12810,7058:12838,7084
+D 12834,7062:12876,7077                # review round 91 (geometry only): over the tie box the band is 14 px between its edge lines (y 7062, y 7076);
+D 12872,7062:12888,7084                # a field pocket (12862-12875, 7082-7092) lies east of the box
 D 12838,7070:12864,7102                # tongue under the tie box
 B 12836,7074:12866,7106
 P 12840,7096:12930,7117                # the plate's foot, west into the tie box
