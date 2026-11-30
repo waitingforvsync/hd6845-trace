@@ -4522,4 +4522,5 @@ later if required"), on the two open questions the coordinator set out on a deci
   `tools/PREFIX_*.py` on their next run.
 
 The two other gate proposals from the handoffs (`signals.py --docs` to skip rename records; a warning when a merge drops
-lines of `notes/operation.md` or `notes/signals.md`) are not done here.
+lines of `notes/operation.md` or `notes/signals.md`) are not done here: left for anyone to take, as issues #23 and #24 on
+GitHub (opened by the owner, 2026-11-30); a fix comes as a pull request for the coordinator to merge.
