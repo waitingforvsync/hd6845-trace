@@ -4500,3 +4500,26 @@ names in the documents. Cost report regenerated (`costs/richtw1.json`): every pa
 in other packages' fragments (`eof`, `mra`, `bl0`, `busl`, `cdp1`, `cdp3`, `cdp4`, `rde`, `wl`), on the owner's
 request; none of those packages is under claim. (3) `mra`'s body still describes L3's pull-down under the heading
 "`ck_a` pull-down of `na`" in one table row; the Corrections section covers it.
+
+## 2026-11-30 00:18 UTC  Two decisions: gate lengths as drawn; the gate warns about scratch scripts
+
+The owner's decisions (Tom Seddon, 2026-11-30: "I've made this decision myself, as it sounds like we can always revisit it
+later if required"), on the two open questions the coordinator set out on a decision page
+(https://claude.ai/artifact/K3jPVjcWGnRgfHeqcB1qnu, shared by link; now a record of both). Coordinator, on Opus 5.5.
+
+- **Gate lengths: option A, as drawn.** Gate rows are drawn to the inside of their two edge lines, as most of the trace is,
+  so the extracted `L` is about one edge line (about 5 px) short of the edge-line spacing, the same everywhere (`tl4` run 19:
+  26-29 px apart at all 33 pull-downs, drawn 18-24; `tla`, `bd2`, `tl1`, `lc2` alike). The simulation (M7) uses strength
+  classes (load, pull-down or pass, hold), not `W/L`. Nothing is redrawn; `tl4`'s pair rows 4 and 5 (drawn to the centres,
+  27 px) stay and are named. Written into `notes/tracing-guide.md` section 3 (the transistor bullet: "Gate length 20-28 px"
+  replaced by the two measures and the convention) and `PLAN.md` M7. Options left open for later: an offset in the
+  extractor, or a pass that measures every gate.
+- **Scratch scripts cited in notes: option A, warn now, refuse later.** `tools/mergecheck.py` check 5b lists every
+  `cache/scratch/.../*.py` a package's notes cite, as a warning (`SCRATCH_FAIL = False`); it becomes a failure once the
+  citations on main are gone. Tried on `eof` from main: the warning names its eight scripts and the gate still passes.
+  The rule is in `notes/tracing-guide.md` section 10. On main now: 34 different scripts in 13 notes (`eof`, `tl3`, `tl4`,
+  `tla`, `tl1`, `dbus`, `bd2`, `tl2`, `bc2`, `bd1`, `bl0`, `busl`, `tc1`); each owner commits theirs as
+  `tools/PREFIX_*.py` on their next run.
+
+The two other gate proposals from the handoffs (`signals.py --docs` to skip rename records; a warning when a merge drops
+lines of `notes/operation.md` or `notes/signals.md`) are not done here.

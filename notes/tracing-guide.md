@@ -136,8 +136,18 @@ geometry is written.
 
 Silicon-gate NMOS, one metal layer, depletion loads, buried contacts.
 
-- **Transistor**: poly crossing diffusion. Gate length 20-28 px. Nothing else makes a
-  transistor.
+- **Transistor**: poly crossing diffusion. Nothing else makes a transistor. Gate length
+  26-29 px between the centres of the two dark edge lines the metal shots show along each
+  side of the poly; drawn 18-24 px, as below.
+- **How long to draw a gate row** (user decision, 2026-11-30): **to the inside of its two edge
+  lines**, as most of the trace is drawn. The extracted length (`L` = channel area / width,
+  `tools/netlist.py`) is then about one edge line (about 5 px) short of the edge-line spacing,
+  the same amount everywhere (`tl4` run 19 measured all 33 pull-downs of its strip: 26-29 px
+  apart, drawn 18-24). The simulation (`PLAN.md`, M7) uses strength classes (load, pull-down or
+  pass, hold), not `W/L`; if it later needs real ratios, an offset in the extractor or a pass that
+  measures every gate can be added then. So do not redraw a row only to change its length, and
+  say in the notes when a row is drawn to the edge-line centres instead (`tl4`'s pair rows 4 and
+  5, 27 px, are the known ones).
 - **Static gate**: a VCC contact, a diffusion strip down from it, a *load*, the output
   node, then pull-down transistors to a VSS contact. The load is a poly block over the
   strip whose gate is tied to the *output* side by a buried contact (a small box,
@@ -1038,6 +1048,11 @@ Most of the die is repeated cells. Trace a cell once.
   step 7) after the review rounds, or by pull request. Merging main into your branch is
   fine; do not
   rewrite history that is already pushed (no rebase or reset of pushed commits).
+- **A script your notes cite goes in git** (user, 2026-11-30): `cache/scratch/` is not
+  committed, so a measurement made by a scratch script cannot be repeated by anyone else.
+  Commit it as `tools/BLOCK_*.py` and cite that. The merge gate warns about every
+  `cache/scratch/.../*.py` your notes name (check 5b); once the citations already on main
+  are gone it refuses them. Images, surveys and review folders may stay in scratch.
 - Yours: `trace/BLOCK*.txt`, `notes/blocks/BLOCK.md`, `floorplan.d/BLOCK.txt`,
   `ports.d/BLOCK.txt`, new tools named `tools/BLOCK_*.py`, your scratch folder; rows for your names in
   `notes/signals.md`, and `notes/operation.md` where your block changes what it says.

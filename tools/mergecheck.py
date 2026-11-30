@@ -28,6 +28,9 @@ repository's main into the branch. It prints each check and ends with PASS or FA
     "no findings" or "no issues" anywhere in the section, as before. A last verdict line
     that is not clean fails (STRICT_LAST_ROUND; set it False to only warn, as before
     2026-11-17);
+ 5b. notes/blocks/PREFIX.md cites no script under cache/scratch/ (not in git, so nobody else
+    can run it again): commit it as tools/PREFIX_*.py and cite that. A warning for now, a
+    failure once the existing citations are gone (SCRATCH_FAIL; user, 2026-11-30);
  6. tools/unsure.py: nets that are joined only through uncertain items on the branch but
     not on main (listed; each must be written up in the block notes, not a failure);
  7. a no-op merge into main: main must fast-forward to the branch;
@@ -76,6 +79,11 @@ def unsure_nets(cwd):
 # On since 2026-11-17 (the owner's decision). Before, "no findings" anywhere in the section
 # passed, so an unfinished later review passed on an earlier clean round. False: only warn.
 STRICT_LAST_ROUND = True
+# Check 5b: a block note that cites a script under cache/scratch/ (user, 2026-11-30: warn now,
+# refuse later). False: a warning; set it True once the citations on main are gone
+# (`git grep -E 'cache/scratch/[^ ]*\.py' -- notes/blocks`).
+SCRATCH_FAIL = False
+SCRATCH_RE = re.compile(r'cache/scratch/[A-Za-z0-9_./-]*\.py')
 
 VERDICT = re.compile(r'^[\s*_>-]*Round\s+\d+[*_]*\s*:[*_]*\s*(.*?)[\s*_]*$', re.I | re.M)
 CLEAN = re.compile(r'^no (findings|issues)\.?$', re.I)
@@ -162,6 +170,14 @@ def main():
     txt = open(notes).read() if os.path.exists(notes) else ''
     ok, why = review_verdict(txt)
     check(ok, '5. notes/blocks/%s.md has a Review section ending in a clean round' % p, why)
+    cited = sorted(set(SCRATCH_RE.findall(txt)))
+    what = '5b. notes/blocks/%s.md cites no script under cache/scratch/' % p
+    detail = ('cited, not in git: ' + ' '.join(cited) + '\n      commit each as tools/%s_*.py and cite that '
+              '(notes/tracing-guide.md, section 10)' % p) if cited else ''
+    if SCRATCH_FAIL or not cited:
+        check(not cited, what, detail)
+    else:
+        print('warn  %s\n      %s' % (what, detail))
 
     with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'cache', 'scratch')) as d:
         wt = os.path.join(d, 'main')

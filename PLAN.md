@@ -186,7 +186,11 @@ by a small bus/clock script, and the registers, counters and outputs shown as th
 change. It needs **every transistor traced**: nothing may stay a black box, including
 the comparators, the pad drivers and the input protection (schematics may still draw a
 comparator as a block; the trace and the netlist may not). It also needs every node as
-polygons with a stable number, which the trace already is. The deep-zoom viewer
+polygons with a stable number, which the trace already is. The simulation works with
+strength classes (load, pull-down or pass, hold), not `W/L` (user decision, 2026-11-30: gate
+rows are drawn to the inside of their edge lines, about 5 px short of the edge-line spacing;
+an offset in the extractor or a measured length per gate can be added if ratios turn out to
+be needed). The deep-zoom viewer
 (decision 4) becomes the same page: photos underneath, layout and simulation on top.
 
 Order within M3 and M4 will follow the signals outward from M1 and M2 rather than a
