@@ -645,3 +645,16 @@ Round 3: no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of `bd1` run 5, 2026-11-28)
 
 - The correction of 2026-11-19 above ("the signal on track A / line X / the first through line ... **is the reset**"; `rst_ck`, `rst_rc` and `rst_lat` "high while the RES and LPSTB pins are both low, and only then"; "a strobe once per scan line" withdrawn) is itself corrected (`bd1` run 5, piece `eol`; `notes/blocks/bd1.md`, "Run 5"): of the three only the first through line is `rst_a`, the reset. Line X is `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`) (marked: a load's tie), `h_eq_r0_q` being R0's match latched while `ck_out` is high, and track A is `rst_ck` = NOT `rst_a_n`. So `rst_ck`, `rst_rc` and `rst_lat` are `rst_a` OR NOT `h_eq_r0_q`: high during reset and at every character but the one in which the latched R0 match is high, once per scan line, when they are low (taking `h_eq_r0` as high on a match; the comparator was not re-read). The strobe once per scan line is reinstated, inverted, with the reset folded in; a latch "open only during reset" on these lines is open all line long except in that character. What was concluded from the old reading is Re-read item R59.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- Piece 1's table and the Ports table, the three open ends on the south side (y 6350), all drawn to their drivers by
+  `eof` (runs 77-79), so each port is `in` (`ports.d/tl6.txt` changed):
+  - "the wire `tl5` called w3982 (`tl4_w4068`) ... leaves south at (5799,6350)": one metal x 5793-5807 for 1,130 px,
+    two pads and a poly hop, and the thin metal x 5967-5981 through `lc1`'s cluster E onto the inverter below latch C:
+    `tl4_w4068` = NOT `lc2_w8822` (marked: five `?M` stretches over tie boxes, AMB-072). Read from the equations, not
+    simulated: the inverse of `lc_step`, half a clock late.
+  - `ral_stb` "leaves south at (5755,6350)": a metal staircase south to the pad (5516,7910), the output of the NOR in the
+    west half of cluster E: `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`) (firm).
+  - `tl5_w3505` "leaves south at (5972,6350)": a metal south on x 5973, east along y 7475 and south on x 6161-6175 onto
+    `lc2`'s `lc2_w8646` = NOT `ck_out` (firm, no uncertain item): one net with the enable of latches B and C.

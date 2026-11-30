@@ -751,3 +751,30 @@ Wiring channel, from the second run: seven vertical metal lines
   last row, so that at the array's foot the drawn L3 lies for 90 px (y 16850-16940) on bare ground between the real L2
   and the real L3 (trap 33). `eof`'s piece `l3h` draws the real metal from the pad up onto the drawn line at
   y 16800-16844; `trace/mra.txt` is not changed.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- The correction of 2026-11-30 above ("`rc_l3` and `hsw_l3` ... are still open ends"), the lines' table (row L3,
+  columns r4-r10 and r0-r3), the bullet "L3: r0-r3 continues north" and "`hsw_l3`: leaves north past y 7130": both
+  lines have their drivers now, drawn by `eof` (`notes/blocks/eof.md`, "Run 75" and "Run 76").
+- **L3 of the row counter's rows r4-r10 is `tl5_w2722` = NOT `tl4_w3113`** (run 75, piece `rcl3`; firm for the wire and
+  the equation). This block's metal along y 13005 runs on west of x 11640 to a corner (11592,13007), 1,560 px south on
+  the track x 11592 to a pad with a contact (11591,14567), by a poly row y 14557-14576 west under the bus field (two
+  rails, eighteen bus metals, no tap) and by line 1 (y 14350) of the bottom-centre 13-line bus onto `busl`'s row at
+  (7550,14350), the output of `tl5`'s strong inverter. So `rc#_nx_g` = NOR(`tl5_w2722`, `rc#_nx_n`) for the seven bits
+  (marked by this cell's own uncertain items): a clear term, as `ck_g6` is for `hc`.
+- **L3 of the 4-bit counter's rows r0-r3 does not leave north**: above the step at y 7372-7384 the metal is
+  x 12603-12615 (not x 12580-12594), turns east at y 7080-7092 and ends on a pad with a contact (12651,7083), the output
+  of a two-inverter unit under the array's VSS rail x 12692-12806 that no package had drawn (run 76, piece `hswl3`;
+  x 12560-12990, y 6850-7120): `wl_h0_n` = NOT `wl_h0`, `hsw_l3` = NOT `wl_h0_n` (both firm), each inverter's input
+  carrying a large diffusion with no gate and no contact (believed capacitors: AMB-073). So `hsw#_nx_g` =
+  NOR(`hsw#_nx_n`, `hsw_l3`): the 4-bit counter's masters are loaded with 0 while `wl_h0` is high (what `wl_h0` is, is
+  open: `wl`'s band H0, no driver drawn). The lines' table is right about the x at the top ("T 12606-12615 | 12604-12616,
+  continues up past y 7240").
+- For R64: the top jog of L3 of rows r0-r3 is at y 7372-7384, so `trace/mra.txt`'s `M 12587,7130 y9196 w=14` lies on
+  bare ground from y 7130 to y 7372 (it joins nothing there; `eof` draws the real metal and meets this line at the
+  step) and should begin at y 7378. For R63: `rc#_nx_g`'s join to the line's foot is firm in the extraction where trap
+  27 would mark it, for rows r4-r10 as for `hc`'s. `trace/mra.txt` is not changed but for two dated comments.
+- Undrawn metal in the region of the unit, other packages' or supply: the plain box (12625-12685, 7102-7153); this
+  array's VCC rail x 12408-12460 and VSS rail x 12065-12115 between y 6820 and their drawn ends at y 7265; the VSS rail
+  x 12696-12744 between y 7140 and y 7265 (continuous in both chips, not drawn between).

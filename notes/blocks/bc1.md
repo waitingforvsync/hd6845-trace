@@ -443,3 +443,20 @@ Round 1: no findings that change a connection.
   block's west channel; the lines y 14698 (`rst_c`), 14741 (`lc2_w8450`) and 14785 (`lc3_w9947`) end west of
   x 9100, in this region: the bus metal of y 14741 does not reach the pad (9397,14740) but turns south at
   x 9085-9105 (`bc2` run 6).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- "A bus of 13 horizontal metal lines, y 14354 to 14873": line 1 (y 14350) is `tl5_w2722`, drawn by `eof` end to end
+  (run 75, piece `rcl3`): from `busl`'s row at (7550,14350) east by the pads (7837,14351), (8293,14351), (8641,14350),
+  (9422,14351), (9724,14351) to the row counter's line L3 and the data of `bc2`'s latch unit a. Line 5 (y 14740) is
+  `lc2_w8907`, the ripple counter's clear (labelled `lc2_w8450` until `eof` run 79). Wide metals in no trace file where
+  they cross line 1 (none contacts it): x 7580-7620 and x 7668-7708 (y ~14020-14900, over all thirteen rows) and this
+  block's rails x 8335-8385, 8420-8472, 8505-8555 at y 14325-14375.
+- "Poly B is the long poly along y 15860 that carries contacts at (8012,15865) ... and (7793,15865) ...; it continues
+  left of RL3 to about x 7527": by `eof` run 80 (seen and described, not drawn) it ends at the rail's west edge,
+  x ~7648 (8 px of plain ground at x 7628-7636, y 15868, in both metal shots); the pad (7552,15872) is not on it. Poly B
+  and the row from the pad (7793,15652) are one net, `lc3_m5756`: **the CLK pin through two inverters** (`clk_w_n` = NOT
+  `clk`, `lc3_m5756` = NOT `clk_w_n`, by the CUDISP pad), arriving by the pad (8013,15865) from a metal on x 8012 and
+  x 7972 from the south. They are the gates of two pull-downs under rail RL3 (y 15651-15674 and y 15860-15883) in the
+  undrawn group that makes `bc1_ld_in1`. Believed until the branch is drawn (the block's Ambiguity 262 of `eof`: the
+  metal passes over a buried-contact box at (7932-7975, 16540-16588), read as no contact).

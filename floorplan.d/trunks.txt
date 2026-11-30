@@ -10,4 +10,4 @@
 16150,17500:16840,18140   route  E, R/W, RS, CS to the core | e_b (metal, nested corner), rw_d / rs_d / cs_d (diagonal polys, then verticals at x 16298, 16342, 16385)
 5250,2080:6730,2160       route  RES and LPSTB to the core | res_b (y 2140) and lpstb_b (y 2095), then down a channel at x 5277 / 5320
 7480,18740:9490,19350     route  CLK pin to the bottom row | CLK pin node in wide poly and metal to the cell row above the CUDISP pad
-6945,18750:7540,18940     ?logic cell row fed by CLK | three large U-shaped poly gates driven directly by the CLK pin node; not traced
+# (coordinator, 2026-11-30: the provisional block 6945,18750:7540,18940 "cell row fed by CLK" is replaced by eof's block 6930,18595:7560,18960, the CLK buffer of two inverters, traced in eof run 80)

@@ -2845,3 +2845,14 @@ Round 20: no findings.
   its own place and drawn firm by `tl5` run 5 (Matt Godbolt; `B 5033,3054:5054,3077`, `notes/blocks/tl5.md`, "Run
   5", piece `ti`), with `tla`'s tie of `rcs_u3288_n`'s load, its mirror image at the same y, as the control. So
   `tl5_w2722` = NOT `tl4_w3113` is firm.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- `tl5_w3505`, the enable of this strip's upper latch (and of `tl5`'s latch a), wherever its source is called open:
+  it is `lc2_w8646` = NOT `ck_out` (`eof` run 79, piece `en`; firm, no uncertain item), from `cdp3`'s inverter by
+  `lc2`'s metal x 6168 and `tl6`'s port (5972,6350).
+- `tl4_w4068`, the enable of this strip's latch whose output inverted is `c4l_l3`: its driver is the inverter below
+  latch C of the left-centre strip, `tl4_w4068` = NOT `lc2_w8822` (`eof` run 77; marked, AMB-072). Read from the
+  equations, not simulated: the inverse of `lc_step` half a clock late, so the latch is open except during the late
+  step pulse.
+- `tl5_w2722` = NOT `tl4_w3113` (firm) is the row counter's line L3 and the data of `bc2`'s latch unit a (`eof` run 75).

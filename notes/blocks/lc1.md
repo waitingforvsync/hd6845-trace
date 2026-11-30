@@ -478,3 +478,30 @@ Round 4: no findings that change a connection.
 
 - "Left: the rows y 6953 and 7040" and "the north-east one (x - y = -1306 ...) is not followed": both rows are drawn by `busl` (y 7041: piece `gd`; y 6954 with the north-east diagonal: piece `ha`, the wire the wire `tl5` called w3461 = `wl_h1`).
 - New for the band, undrawn: a thin metal along y 6849 from a pad (5668,6846) west over the three diagonals to about x 5339, and the poly row from that pad east to `busl`'s pad (6146,6847) (`cdp2_w6845`'s west end); the poly row west of the pad (6189,6716) (`cdp2_w6845`).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- Not done, "The west half of cluster E (x 5650-5840): not looked at beyond the rail profile. The pads (5472,7866)
+  and (5515,7910) feed rows into it; the pad (5537,7561) is the west end of `lc1_w7733`'s row": drawn by `eof` run 78
+  (pieces `u7900`, `stb`, `s7733`; review round 93). The west half is one unit, **the NOR that drives `ral_stb`**:
+  `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`) (firm), under a third rail, VSS x 5667-5713 (joined to the east VSS rail by
+  the strap y 7508-7566), with 250 px pull-downs and a short wide load. The pad (5470,7866) is on `lc1_w7733`'s metal
+  and its row is the NOR's first gate (it does not feed the unit from elsewhere: the metal comes from the pad
+  (5537,7561) and goes on south to latch B); the pad (5516,7910) is the NOR's output, on `ral_stb`'s metal staircase
+  north to `tl6`'s port (5755,6350).
+- **`lc1_w7733`'s driver is `lc2`'s latch B** (its output Na, the wire `lc2` drew as w8341; `@alias` in
+  `trace/eof.txt`): the row y 7552-7570 is one poly from the pad (6297,7561) west under six metals (no tap) to the pad
+  (5537,7561), whose metal runs west and south on x 5467-5480, through the pad (5470,7866), east along y 7947-7960 and
+  south on x 5510-5522 onto `lc2`'s metal at (5516,8067). As extracted since run 79: `lc1_w7733` = NOT((`eof_w16213` AND
+  `lc2_w8646`) OR `lc2_w8215`) (marked).
+- Not done, "Cluster E, the rest: the thin metal x 5965-5982 (through; contact candidates (5971,7883), (5973,7856))":
+  drawn by `eof` run 77 (piece `s4068`) from the corner (5974,7607) to y 8075 as `tl4_w4068`, with two `?M` stretches
+  over tie boxes (y 7705-7750, y 7986-8022; AMB-072); no contact at either candidate (bars of 6-10 px, the two edges of
+  a poly row y 7862-7884). The wire runs on north by two pads ((5841,7607), (5711,7606)) and the track x 5800 to `tl6`'s
+  track U2 at (5799,6350); its driver is the inverter below latch C, `tl4_w4068` = NOT `lc2_w8822` (marked).
+- Drawn by `eof` run 79 (piece `en`) in this strip: the row y 7639-7657 between the pads (5558,7650) and (6165,7650),
+  the metal x 6161-6175 north of y 8067 and its leg along y 7475 to x 5973 and north to `tl6`'s port (5972,6350): all
+  `lc2_w8646` = NOT `ck_out` (firm), the enable of latches B and C and (the wire `tl5` drew as w3505) of `tl5`'s latch a
+  and `tl4`'s upper latch. The leg lies on `rc_stepreq_n`'s poly row for 200 px without a contact.
+- Still undrawn here: other packages' ground inside `eof`'s strips (its Ambiguities 249, 255), among it the north edge
+  of the NOR's VSS metal, which lies further north than it is drawn.

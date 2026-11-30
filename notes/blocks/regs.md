@@ -632,3 +632,15 @@ Round 7: no findings.
   north end is the output pad of the inverter `eof_w16213` = NOT `rst_lat`, which contradicts the name
   (AMB-060; R56 re-reads piece `w8450` and the line back to `lc2`). The port (10485,17760) is met by `eof`'s
   port of the same name.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- Piece `w8450` ("`lc2_w8450` = NOT `lc1_w7170`, one of the reset's copies, from the left-centre logic"): the line is
+  driven from the other end. `eof` run 79 took out `lc2`'s contact that had joined latch B's data line to the output
+  of the inverter NOT `lc1_w7170`, and drew the 38 px of the thin metal x 10484 over the latch node's box (`?M`): the
+  line is one net with **`eof_w16213` = NOT `rst_lat`** (the latched R0 match outside reset), on its way from the
+  bottom-centre logic along the bottom bus, through `bl0`, `busl`, `lc3` and `lc2` to latch B's data. It keeps the
+  label `lc2_w8450` (an alias across the uncertain stretches). `ports.d/regs.txt`'s directions for it are reversed
+  (in at (10485,17760), out at (4925,16713)); the port at (6008,16791-16810), the band under the rail x 6008-6055
+  believed the gate of an undrawn pull-down, is a load of that signal. The thirteen pads of the piece were not
+  re-read by run 79 (R56).

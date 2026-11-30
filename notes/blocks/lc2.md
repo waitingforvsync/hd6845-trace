@@ -1450,3 +1450,31 @@ Round 18: no findings that change a connection.
 
 - Latch C's enable `lc2_w8646` (metal x 6168 with its branch east along y 8301 "out of the strip"): its driver is found (`cdp3`, piece `ckb`, 2026-11-20, firm): a wide inverter of the clock west of `cdp3`'s gate column (x 7475-7780, y 8640-8850), **`lc2_w8646` = NOT `ck_out`**, by a staircase line of the bus field onto metal B at (6450,8301). The same net is the input of `cdp3`'s U1.
 - Latch D's enable, the gate line that `tc2`'s latch shares ("driver not found"): it is the buffered clock `ck_out` (`tl4` runs 11-12, firm joins). So latch C is open while the clock is low and latch D while it is high (in `ck_out`'s sense).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
+
+- "The thin metals. One contact: (5622,8910), the west thin metal on drain A's west box ... a pad, a cream box, a pit",
+  and every "`lc2_w8450` = NOT `lc2_w8474`" / "latch B's data: row 1; drain A": **there is no contact there** (`eof` run
+  79, commit 4f4b8aa8 in `trace/lc2.txt`; review round 94 agreed, on the build). The box (5608-5640, 8904-8930) is the
+  inverter's buried-contact output box, the build of `lc3_inv`; `lc3`'s two boxes of that build lie under the same thin
+  metal 428 and 521 px south and are the same picture in all four shots, and `lc3` reads them without a contact;
+  contacts on all three would short `lc1_w7170` to its own inverse. So the inverter's output is `lc2_w8907` = NOT
+  `lc1_w7170` (by the row y 8898-8915 alone: the ripple counter's clear; marked by this block's `?P`/`?B`, Ambiguity
+  11), and **latch B's data `lc2_w8450` is another net: `eof_w16213` = NOT `rst_lat`**, the latched R0 match outside
+  reset, which reaches the thin metal x 5626 from the bottom-centre logic through `regs`, `bl0`, `busl` and `lc3` (six
+  `?M` stretches; AMB-060). The stretch of the thin metal over the box is `?M` now. What that rests on and what it does
+  not: `eof`'s Ambiguities 256, 258.
+- Ambiguity 11 (the row y 8898-8915 ends on the box behind a dark line: `?P`/`?B`): `eof` run 79 proposes to close it
+  as a buried contact, the box being the build of `lc3_inv`'s `B 5606,9414:5645,9448` where the row's poly enters the
+  box (it would make `lc2_w8907` = NOT `lc1_w7170` firm). **Not changed** (this block's trace; a task for its next run).
+- Ambiguity 6 ("A cut at any of them would leave the stretch north of it without a driver here"; the thin metal
+  x 5967-5981): the metal's far end and loads are known now (`eof` run 77): it runs north through `lc1`'s cluster E to
+  `tl6`'s track U2, and its loads are the seven gates of `tl4_w4068` in `tl1`, `tl4` and `tl5` (AMB-072).
+- Ports / latch B: "`lc2_w8341` ... north into `lc1`" and "(f) clear, Na, data metals drawn only over their pads
+  (stubs); they run on, not followed": Na's metal is followed (`eof` run 78, piece `s7733`): it is `lc1_w7733`, the
+  input of gate E1 and of the NOR that drives `ral_stb`. "`lc2_w8169` ... believed to run to (5558,7646)": drawn (`eof`
+  run 79, piece `en`): latch B's enable is `lc2_w8646` = NOT `ck_out` (firm), one net with latch C's enable; `lc2_w8646`
+  at (6168,8067) ("lc1 has no port there") is drawn north by `eof`. This block has no port line for the thin metal
+  `lc3_m5756` at (5756,8067): it runs north to a pad (5756,7736) and the NOR's second gate.
+- `lc3_m5756` ("no contact found on it in the strip"; ends unknown): the net is the CLK pin through two inverters
+  (`eof` run 80); its join to the NOR's gate is marked by this block's four `?M` stretches of the thin metal x 5756.

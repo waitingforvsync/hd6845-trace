@@ -4544,3 +4544,129 @@ may not be able to: this session's GitHub token (fine-grained) cannot create iss
 "Issues: write" permission; other contributors' agents use their own tokens, unknown here. So the step could stop an
 agent at its first move. Issues #21-#24 stay open; how they get picked up is not settled (options discussed: a comment or
 a draft pull request naming the issue as the way to take one; the owner's token given "Issues: write").
+
+## 2026-11-30 12:25 UTC  Handoffs: `eof` runs 75-80
+
+Six handoff files, applied together by the coordinator (on Fable 5.2; coordination, no tracing), oldest first: `eof`
+runs 75 to 80 (waitingforvsync's claim, traced on Fable 5.2 in richtw1's session on 2026-11-30; merged c503220,
+06b2291, 38811d1, d0c4faa, 36467df, cea9728; **claim kept** through all six, re-scoped for each run). The tracer is at
+work on run 81 (`cnt_gab`'s driver, claimed 13:09 +0100) in its own working tree: not touched. `tl5` (mattgodbolt):
+not touched. Over the six runs: 11 transistors added (4,931 -> 4,942), four nets fewer on balance (2,529 -> 2,525),
+two uncertain stretches of thin metal added by run 77 and two by run 79, **one contact of another block removed**
+(`trace/lc2.txt`, commit 4f4b8aa8, run 79: a connection changes). Full extraction on main: 2,525 nets, 4,942
+transistors, 0 errors, 0 warnings; 1,051 of 1,469 equations firm (1,047 of 1,464 before); 112 nets joined only through
+uncertain items (113), 1,197 uncertain items (1,193); 0 names outside the glossary, 0 open joins. Spot checks of the
+overlay against the metal shot and the clean shot (`cache/scratch/refresh/hR-20261130-eof76-unit.png`, `-eof78-nor.png`,
+`-eof79-box.png`, `-eof80-drv.png`): the two-inverter unit at the head of the mid-right array, the NOR in the west
+half of `lc1`'s cluster E, `lc2`'s box (5608-5640, 8904-8930) with the thin metal over it drawn `?M` and no contact,
+and the two inverters by the CUDISP pad: as drawn (the box itself cannot be decided from a view: AMB-060).
+
+What they establish (marks as in the tracer's notes; nothing here is simulated):
+
+- **Run 75** (piece `rcl3`; wiring only; review round 90): **the row counter's line L3 is `tl5_w2722` = NOT
+  `tl4_w3113`** (firm for the wire and the two equations): `mra`'s metal along y 13005 runs on by the track x 11592,
+  a poly row y 14567 under the bus field and line 1 (y 14350) of the bottom-centre 13-line bus onto `busl`'s row
+  (7550,14350); a branch of the same line is the data of `bc2`'s latch unit a. So `rc#_nx_g` = NOR(`tl5_w2722`,
+  `rc#_nx_n`) (marked by the counter cell's own uncertain items).
+- **Run 76** (piece `hswl3`; 4 transistors; review round 91): **the 4-bit counter's line L3 is `hsw_l3` = NOT
+  `wl_h0_n`, `wl_h0_n` = NOT `wl_h0`** (firm), a two-inverter unit at the head of the array that no package had
+  drawn, each input carrying a large diffusion with no gate and no contact (believed capacitors). All three counters'
+  L3 lines now have their drivers drawn; `wl_h0` itself (band H0 of `wl`) has no driver in the trace.
+- **Run 77** (piece `s4068`; wiring only, two `?M`; review round 92, no findings): **`tl4_w4068` = NOT `lc2_w8822`**,
+  the inverter below latch C, by the thin metal x 5967-5981 through `lc1`'s cluster E and the track x 5800 to `tl6`'s
+  track U2 (marked: five `?M` stretches over tie boxes). Read from the equations: the inverse of `lc_step`, half a
+  clock late.
+- **Run 78** (pieces `s7733`, `stb`, `u7900`; 3 transistors; review round 93): **`lc1_w7733`, the data of latch D, is
+  the output of `lc2`'s latch B**, and **`ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`)** (firm), a wide NOR in the west half
+  of cluster E whose output runs to `tl6`'s port (5755,6350): the source of the RA latches' strobe, open until now.
+- **Run 79** (pieces `d8450`, `en`; wiring only; review round 94): **`lc2`'s contact (5622,8910) of latch B's data
+  metal on the output box of the inverter NOT `lc1_w7170` is not there** (the build of `lc3_inv`, as `lc3`'s two boxes
+  under the same metal); the inverter's output is only the ripple counter's clear `lc2_w8907`, and **latch B's data is
+  `eof_w16213` = NOT `rst_lat`**, the latched R0 match outside reset (marked: six `?M` stretches; an assumption the
+  reviewer could not check). **Latch B's enable is `lc2_w8646` = NOT `ck_out`**, firm, and the same net is the enable
+  of `tl5`'s latch a and `tl4`'s upper latch (the wire `tl5` drew as w3505). Read from the equations: `lc_step` goes low
+  for one clock period per scan line, half a clock after latch B has taken the match.
+- **Run 80** (pieces `s5756`, `drv1`, `drv2`; 4 transistors; review round 95): **`lc3_m5756` is the CLK pin through
+  two inverters** in the cell row by the CUDISP pad (`clk_w_n` = NOT `clk`, `lc3_m5756` = NOT `clk_w_n`, firm; its
+  way up to the NOR marked by `lc2`'s four `?M`). Read from the equations: `ral_stb` can be high only while CLK is
+  low. An east branch of the wire to two gates of `bc1`'s group is seen and described, not drawn.
+
+**Superseded within the batch** (what stands at the end is what was applied):
+
+- Run 78 ended on a contradiction (as extracted then, latch B's data was the reset two inverters late, so `lc_step`
+  and `ral_stb` could never pulse) and proposed a register entry ("AMB-072", the block's Ambiguity 250) and a re-read
+  item ("R65": what the net `lc2_w8450` / `lc1_w7170` carries). Run 79 found the wrong reading (the contact above)
+  before either was entered. **Neither is entered under those numbers**: the contradiction and its resolution are
+  written into AMB-060, which they settle, and what is left of the re-read (the line's stretches through `lc3`,
+  `busl`, `bl0`, `regs`, not re-read by either run) is in R56. `lc1_w7170` = NOT `rst_c` was not re-read and nothing
+  calls it in question now.
+- So the numbers are: **R65** is run 79's proposed "R66" (contacts of a thin metal on a small box); **AMB-072** is run
+  77's proposed entry with run 80's Ambiguity 263 (the left-centre strip's thin metals over tie boxes); **AMB-073**
+  is run 76's capacitors. `notes/blocks/eof.md` cites none of these by number.
+- Run 78's "`lc2_w8169` seen, not drawn" and "`tl5_w3505`'s source open": drawn by run 79. Run 77's and run 78's
+  "Next" lists: replaced by run 80's. Run 75's "`hsw_l3` the one L3 still open": done by run 76. The carried
+  leftover "`ports.d/eof.txt`'s `eof_w16432` direction": done by run 75.
+
+Applied:
+
+- **Master list rows**: `eof` (runs 75-80 with their status lines, one Next list in the user's order of 2026-11-30,
+  the lists carried from earlier runs, and what is left for the package's own files), `mra` (continue), `busl`,
+  `bc1` (continue), `bc2`/`bc3`/`bc4`, `wl`, `bw` (continue) (`wl_h0`'s west end), `tl1`-`tl6`, `lc1`-`lc3`, `ral`,
+  `padring`, `trunks` (continue), `busb`/`bustop`, `bl0`, `regs`, and the `rename` row (the runs' proposals, for
+  the refresh that follows). The Queue keeps its order; its heading gains a sentence on the user's order of
+  2026-11-30 inside `eof`'s row. No row added: every new spot lies in a row's region (`tools/coverage.py` below).
+- **Re-read list**: **R65 new** (every metal contact of a thin metal on a small diffusion or buried-contact box read
+  from a bright spot in a dark ring and a patch in chip 2's stripped shot: `lc2`, `lc3`, `lc1` first; the check is the
+  same build elsewhere under the same metal). R56: the contradiction resolved from `lc2`'s end; the line's other
+  stretches still to be re-read, now carrying the scan line counter's step. R41: the thin metal x 5967-5981 as its
+  best-constrained case; `lc3`'s thin metal x 5626 drawn plain over its two output boxes, to be `?M`; `lc2`'s four
+  `?M` on x 5756. R63: applies to the row counter's rows. R64: L3's top jog at y 7372-7384, `trace/mra.txt`'s
+  `M 12587,7130` to begin at y 7378.
+- **Guide**: trap 36 extended (one "contact" of the kind outlived `lc2`'s review; what decides is the same build
+  elsewhere under the same metal, and a "no hole" test needs a control of the same kind). No new trap: runs 75-78 and
+  80 report no method that misled (run 80's diffusion strip taken for a poly column is trap 39's case, not drawn).
+- **Ambiguities**: **AMB-060 adopted as reading (a)** (one metal, the 38 px drawn `?M`; the wrong far reading was
+  `lc2`'s contact), with the block's Ambiguities 250, 256 and 258 written into it and what the adopted reading does
+  not rest on said plainly. **AMB-072 new** (the thin metals x 5967-5981 and x 5756 over tie boxes; the block's 248,
+  263). **AMB-073 new** (the two large diffusions on the inputs of the 4-bit counter's L3 driver, read as capacitors;
+  the block's 242; run 76 left it to the coordinator: entered because the simulation needs the two nodes marked slow).
+  Stay local to the block (read without `?`, agreed by review, nothing rests on them beyond their own piece): 239-241,
+  243-247, 249, 251-255, 257, 259-262.
+- **Other blocks' notes**: Corrections sections in `mra`, `bc1`, `bc2`, `busl`, `wl`, `lc1`, `lc2`, `lc3`, `tl4`, `tl6`,
+  `regs`, `bl0`, `ral`, `tc2`, `trunks`; the glossary's `wl_h#` row (`wl_h0` is the input of the 4-bit counter's L3
+  driver). **Port lines** of other packages, as the handoffs give them: `ports.d/busl.txt` (the two lines of line 5
+  renamed to `lc2_w8907`, the net their labels are on since run 79; `tl5_w2722`'s row met; `busl_x6820` `in`; latch
+  B's data line reversed), `bl0.txt` and `regs.txt` (directions reversed for latch B's data line; `busl_x6820` driven
+  from the south, the follower's coordinates corrected), `tl6.txt` (`ral_stb`, `tl4_w4068`, `tl5_w3505` at y 6350 are
+  `in`), `bc2.txt` (latch unit a's data arrives from the north). **Comments** (dated, no geometry) in `trace/mra.txt`,
+  `trace/lc3.txt`, `trace/lc1.txt`; `tools/sameconn.py HEAD`: `connections identical`.
+- **Floor plan**: `floorplan.d/eof.txt`'s eighteen new lines (the row counter's clear line in four strips, the 4-bit
+  counter's driver, capacitors and line, the wires of runs 77-79, the strobe driver, the CLK buffer and its route)
+  lie inside coarse blocks that other pieces still need; one provisional block is replaced and removed:
+  `floorplan.d/trunks.txt`'s `?logic` "cell row fed by CLK" (6945,18750:7540,18940), now `eof`'s CLK buffer. Nothing
+  trimmed in `floorplan.txt` (the pad-ring block along the bottom edge holds much more than the buffer).
+
+**Not applied**, with the reason:
+
+- `notes/blocks/eof.md` and `floorplan.d/eof.txt` (the package is under an active claim; edits on main would meet the
+  tracer's own in its next merge): Ambiguity 230 to cite AMB-071 and the run 72 bullets R62 (carried); Ambiguity 249's
+  "contact at about (5685,7690)" (none: its Ambiguity 254); Ambiguity 32 and piece `in207`'s box position (run 80);
+  "`eof_w16213` has a load now" at run 70's piece `t10484`; the floor-plan line `10474,16238:10494,17766`, which
+  still says the 38 px are not drawn. All listed in `eof`'s row for the tracer.
+- `notes/blocks/tl5.md` (`tl5` is under mattgodbolt's claim): where it calls the sources of `tl5_w3505` and
+  `tl4_w4068` open; written into the `tl1`-`tl6` row instead.
+- `lc2`'s Ambiguity 11 closed as a buried contact (run 79's proposal; it would make `lc2_w8907` = NOT `lc1_w7170`
+  firm): a change of `trace/lc2.txt` that no reviewer has read; left as `lc2` drew it, as a task in the `lc1`-`lc3` row.
+- `trace/mra.txt`'s `M 12587,7130 y9196 w=14` to begin at y 7378: `mra`'s geometry, R64's task; a comment says so.
+- Renames (`rc_l3`, `bc2_w14912`, the alias families of runs 77-80, `clk_w`): the refresh's, which follows.
+- The nine scratch scripts the merge gate's warning 5b names: not on this machine either; in `eof`'s row.
+- No cost report regenerated here: `costs/richtw1.json` is also written by the tracer's session on this machine
+  (run 81's own cost report will carry this session's coordination figures).
+
+`notes/operation.md`: the tracer updated rows on the branch in runs 77-80; its paragraph on open items and the header
+are behind. Left to the refresh that follows this entry.
+
+`out/` rebuilt: 2,525 nets, 4,942 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins,
+1,068 floor-plan blocks (306 labels in place, 762 numbered; 1,051 before). Coverage: 74.0% traced; in some package
+region 99.9%; neither 0.0%; untraced and in no Queue row 0.4% (as before). Ports (`tools/ports.py --prefix eof`): 139
+meetings, 144 without a partner. `tools/signals.py --docs`: no former names in the documents.
