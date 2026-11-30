@@ -7711,7 +7711,7 @@ metal V5; free). Wiring only. Images `cache/scratch/eof/r81_*.png`; every measur
 `cache/scratch/eof/survey.md` ("Run 81"). Commands below run as `tools/t.sh eof ...` unless they begin `.venv` or
 `python3`.
 
-**Piece `gab`: from `lc2`'s pad (5127,8080) to `busl`'s end pad (6146,6847)** (one metal with four corners, one
+**Piece `gab`: from `lc2`'s pad (5127,8080) to `busl`'s end pad (6146,6847)** (one metal with five corners, one
 end pad with a contact, one poly row).
 
 | Part | Where | How it was read |
@@ -14995,6 +14995,43 @@ supplies (at 0.39x the upper band runs into the metal by the VCC pad, not follow
 band not followed): Ambiguity 260 stands.
 
 Round 95: no findings that change a connection.
+
+### Round 96 (run 81: piece `gab`; a full review; 2026-11-30 13:30 +0100; reviewed at c68f2cec)
+
+One fresh Fable 5.2 agent (general-purpose), briefed with the skill's round-1 text: the piece's claims (the one
+metal and its five corners, no contact along it, the end pad and its contact, the poly row and the eight metals
+over it, the alias, the two ports) and these suspicions: the south end on `lc2`'s pad (5127,8080) (19 px without
+bright metal read as the ring) and its separation from the pad (5126,7866) and from the metal x 5202-5222; each
+corner as a possible T; the corner (5341,6849); the crossings of the poly link y 7520 and the row y 7388, read
+from a text map and a 3x view only; the long leg where chip 2 is dim at y 7033-7068; the end pad's contact and a
+poly going on west under the thin metal, judged from colour; a break of the row hidden in a gap between two
+metals, a tap under the wide metal x 5887-5930, the join onto `busl`'s stub; anything on the wire left out.
+
+**What it checked** (16 images in `cache/scratch/eof/review-96/`, 4.5-6.2x, and text tools): the south end
+(`s1.png`, 5.5x, four shots; `px.py col 5126`: chip 1 bright to y 8058 and the ring from y 8062, chip 2 dim and
+orange at y 8050-8060 but with its two edge lines x 5116 and 5136 running on into the ring, the clean shot's pink
+strip unbroken at full width down to the pad, the ring as thick north as south, no metal entering from east or
+west); the pad (5126,7866) and the metal x 5202-5222 (separate: 35 px and 25 px of bare ground); all five corners
+(both metal shots, `tl5_tracks.py` and `busl_both.py` past each: plain corners with closed outlines); the
+crossings (5341,7520) and (5341,7388) (the metal keeps its width, no ring; both chip-1 stripped shots solid poly
+where the control pad (5300,7520) has a green hole; chip 2's stripped shot has a pale near-neutral patch at
+x 5343-5352 at both and decides nothing there: trap 15 (i)); the leg x 5341 over the six diagonals (the dim stretch
+at y 7036-7048 is a blot on chip 2 only); the thin stretch over the three diagonals; the end pad (6.2x: ring and
+bright centre in both metal shots, a hole in all three stripped shots, field west of it under the metal in all
+three, plain ground north and south); the poly row (`px.py row 6847` in five shots and column cuts in all nine
+gaps: orange poly in every gap in both metal shots, cream under every metal, field north and south everywhere,
+no branch by `eof_tee.py`, no diffusion, no ring or hole at any of the eight metals, the wide one included, and
+the join onto `busl`'s stub and pad); the extraction (0 errors; `cnt_gab` = NOT `lc1_w7990`, FIRM; no other
+package's contact touches the piece; both ports meet their neighbours).
+
+**Findings**: none. Two remarks, neither on the trace: (1) the notes' piece header said "one metal with four
+corners"; there are five (corrected in the notes; `trace/eof.txt` is unchanged since c68f2cec); (2)
+`tools/ports.py` prints NAMES DIFFER at (5126,8067) (`cnt_gab` against `lc2_w8127`): the `@alias` covers it.
+
+**It could not check**: `lc2`'s gate 9 itself, `busl`'s wire east of (6146,6847), and which nets the eight
+crossing metals are.
+
+Round 96: no findings.
 
 ## Not done
 
