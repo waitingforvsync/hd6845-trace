@@ -579,6 +579,20 @@ Traps, all of them real:
    neutral at its centre in chip 2's stripped shot and in chip 1's fringed one with or without a metal over
    it**: not a hole; the clean shot decides (red far over green there, and no block of green such as the end
    pad's 12 x 9 px).
+   (e) **A fourth metal read the same way, and two cautions from its review** (`tl5` run 6, 2026-11-30; review
+   round 6, no findings; R41). `tl5`'s thin metal W (`tl5_w4937`, x 5031-5045; never drawn `?M`) was read across
+   the 22 places where neither metal shot shows its body for 12 px or more, and stays plain metal:
+   `tools/tl5_r6_w.py` is the loop over the stretches (the metal shots, `--layers acid1b`, `--shifts`). At
+   sixteen the clean shot lacks at least one of the two lines, so that line in the metal shots is the metal's
+   own; the six over the three latch-top boxes are the case of (b) (the box is as wide as the metal) and rest
+   on the clean shot's protected colour against three copies with no metal, the margin lines of chip 1's
+   fringed shot and the brightness of the box's centre in both metal shots. Again evidence about those 22, not
+   about other metals. The cautions: **an uncovered copy of the box is a control for each chip separately**: on
+   `tl4`'s copy of `tl1_ua`'s upper tie box with no metal over it, chip 2 has both lines on 0 of 36 rows at any
+   shift within 6 px, but chip 1's metal shot gives a pair of lines of its own (21 of 36 rows at +8 px), so
+   there chip 1 rests on the clean shot and the metal shots' reading is chip 2's alone; and **a blemish on one
+   chip can remove the metal's body** (38 px at (5038,3603), chip 2 only): the other chip's metal shot is the
+   second look before such a stretch is called dark.
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far
