@@ -16,4 +16,5 @@ an exact model of its behaviour, including the undocumented edge cases, and a "v
 Read `notes/workflow.md` first: how a package of the die is claimed (`tools/claim.py`,
 which needs write access: ask the owner), traced on its own branch, independently
 reviewed and merged. Then `notes/tracing-guide.md` before tracing anything. The list of
-tracing work is `notes/work-packages.md`; the active claims are in `claims/`.
+tracing work is `notes/work-packages.md`; the active claims are in `claims/`. Fixes to the
+shared tools are the open GitHub issues: comment on one to take it, then send a pull request.

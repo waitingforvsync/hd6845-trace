@@ -4524,3 +4524,14 @@ later if required"), on the two open questions the coordinator set out on a deci
 The two other gate proposals from the handoffs (`signals.py --docs` to skip rename records; a warning when a merge drops
 lines of `notes/operation.md` or `notes/signals.md`) are not done here: left for anyone to take, as issues #23 and #24 on
 GitHub (opened by the owner, 2026-11-30); a fix comes as a pull request for the coordinator to merge.
+
+## 2026-11-30 00:35 UTC  Tool fixes are GitHub issues (workflow step 1, README)
+
+The owner's decision (2026-11-30): shared-tool fixes that the coordinator leaves for anyone to take are the repository's
+open GitHub issues, and the workflow now says so. Until today nothing in `notes/workflow.md`, `/trace6845`, `CLAUDE.md` or
+the README mentioned issues, so tracers (who pick work from the master list's Queue) never saw them: #21 and #22 had been
+open 11 days with no comment. Added to `notes/workflow.md`, step 1 ("Pick a package"): tool work is the open issues;
+comment on one to take it, fix it on a branch of its own, open a pull request naming it, which the coordinator merges
+(the gate refuses shared tools in a package's merge); a tool problem found while tracing goes in a new issue or the
+handoff, not in a fix on the package's branch. One line to the same effect in the README's Contributing section. Open now:
+#21, #22 (merge-gate gaps), #23 (rename records in `signals.py --docs`), #24 (dropped lines of the shared notes).
