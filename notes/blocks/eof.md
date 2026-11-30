@@ -2088,6 +2088,28 @@ another block's trace. The user's priority of 2026-11-30, item 1: **the contradi
   0 errors, 0 warnings; `tools/unsure.py --equations lc1_w7733`: DEPENDS; `--equations lc2_w8646`: FIRM;
   `--equations lc2_w8907`: DEPENDS (`lc2`'s box, its Ambiguity 11).
 
+Run 80 (richtw1's session, Claude Fable 5.2; 2026-11-30 12:40 +0100). Three pieces, 4 transistors, no uncertain
+item. The user's priority of 2026-11-30, item 1: **the driver of `lc3_m5756`** (alias `busl_x6820`), the second input
+of the `ral_stb` NOR.
+
+- **`lc3_m5756` is the CLK pin through two inverters** (traced; pieces `s5756`, `drv1`, `drv2`). South of `bl0`'s
+  port (6754,17000) the thin metal runs to a corner (6755,18041) and east; a pad (6950,18038) in its run has a poly
+  column south, under the bottom bus field and both supply bands, into the cell row by the CUDISP pad (x 6945-7548,
+  y 18595-18956; `trunks`' "three large U-shaped poly gates" that `clk` enters at the pad (7513,18773)). The row is
+  two inverters: **`clk_w_n` = NOT `clk`** (unit 2: pull-down W/L 177/18, load 53/44) and **`lc3_m5756` = NOT
+  `clk_w_n`** (unit 1: pull-down 198/25, load 38/37), each output leaving its node by a buried-contact box south of
+  the lower band. So `lc3_m5756` is CLK in the pin's sense, two gate delays late, and **`ral_stb` = NOR(`lc1_w7733`,
+  `lc3_m5756`) can be high only while CLK is low** (believed from the equations, not simulated).
+  The two inverters are firm; the join from the driver up to the NOR's gate is marked by `lc2`'s four `?M`
+  stretches of the thin metal x 5756 (Ambiguity 263; not re-read here).
+- **Seen, not drawn** (the wire's east branch): the metal goes on east from the pad (6950,18038) to an end pad
+  (7383,18037), a poly row to the pad (7557,18037), a metal to the end pad (7968,18037), a poly column north to the
+  pad (7970,17775), a metal north (over a buried-contact box at (7932-7975, 16540-16588), read as no contact) to a
+  corner (7972,16370), east and north on x 8012 to the pad (8013,15865), `bc1`'s "poly B" west through the pad
+  (7793,15865) and a metal north to the pad (7793,15652): **the gates of two pull-downs under `bc1`'s rail RL3**
+  (y 15651-15674 and y 15860-15883), in the undrawn group that makes `bc1_ld_in1`. Details under Not done.
+- Full extraction: 2,525 nets (2,524 before: `clk_w_n`), 4,942 transistors (4,938), 0 errors, 0 warnings.
+
 ## Inventory
 
 | Piece | Where | What |
@@ -7571,6 +7593,86 @@ while `lc1_w7733` is low, which begins half a clock before `lc_step` falls: whet
 count before or after the step depends on `lc3_m5756`, whose driver is open.
 
 
+### Run 80: `lc3_m5756` is CLK through two inverters of the cell row by the CUDISP pad (pieces `s5756`, `drv1`, `drv2`)
+
+Region x 6738-6770, y 17000-18060; x 6738-7000, y 18020-18060; x 6930-6975, y 18020-18960; x 6930-7560,
+y 18580-18960 (`busb`'s and `padring`'s ground, free). Four transistors. Images `cache/scratch/eof/r80_*.png`; every
+measurement with its command in `cache/scratch/eof/survey.md` ("Run 80"). Commands below run as `tools/t.sh eof ...`.
+
+**Piece `s5756`: the wire from `bl0`'s port to the driver's output box** (wiring only).
+
+| Part | Where | How it was read |
+|---|---|---|
+| thin metal south | x 6748-6761, y 17000-18047 | one metal (`tl5_tracks.py v 6755 17000 18030`: no stretch without metal in both chips; chip 1 dim at y 17340-17365 and 17478-17498, where the clean shot has interference blobs and no pad: `r80_s1.png`) |
+| corner, metal east | (6755,18041); y 18035-18047 (`px.py col 6850 18026 18052 2 metal,metal1`) | `r80_o5.png` (4.4x, both metal shots). It crosses the poly column x 6790-6812 that comes south from `trunks`' pad (6798,17985) (bars at x 6784-6794 and 6809-6818: `tl5_tracks.py h 18038 6770 7370`) and the top of a poly column x 6903-6922 (its top at y ~18028; cream unbroken in the clean shot, the column keeps its width: no contact) |
+| pad with a contact | (6950,18038), box x 6934-6968, y 18022-18056 | ring and bright centre in both metal shots, a green hole in the clean shot's cream pad, a pale pad in chip 2's stripped shot (`r80_o4.png`, 5.6x, four shots). The metal is at the ring's edge on both sides: a through pad. East of it the metal goes on (port (7000,18041); the branch is described under Not done) |
+| poly column south | x 6945-6961 (edge lines x 6942 and 6965: `px.py row 18880 6930 6975 3`), y 18040-18935 | under the bottom bus field's lines, the upper band and the lower band: poly at every sample of the clean shot but single edge bars (`tl5_tracks.py rows col 18050 18940 6 6947 6953 6959`), no hole over 8 px (`tl5_tracks.py v 6952 18056 18915`), no pad (`r80_b1.png`, `r80_b3.png`) |
+| bottom row east | y 18917-18935 (edge lines y 18914-18917 and 18935-18938: `px.py col 7050 18896 18962 3`), x 6944-7136 | orange in chip 2's two shots (`r80_b5.png`); `ck_out`'s trunk metal (`trunks`, y 18944-18956) lies south of it with a line of field between (pink in the clean shot) |
+| **the row ends at x 7136** | x 7144-7152, y 18880-18945 | 8-10 px of plain ground between two edge lines, at y 18927 and at y 18895 (`px.py row 18927 7126 7170 2 all`, `px.py row 18895 7126 7170 2 all`: chip 2 161-165/129-147/80-85, chip 1 139-154/121-131/80-85, where the poly on both sides is 150-175/97-117/40-69): the wide column x 7159-7184 and the row east of it are another poly (unit 1's gate) |
+| east column north | x 7113-7136, y 18850-18935 | into the buried-contact box (7116-7145, 18845-18878) of unit 1's node (below) |
+
+**Piece `drv1`: unit 1, the inverter that drives `lc3_m5756`** (x 7040-7235, y 18595-18880; `r80_d1.png`, 3x,
+chip 1's metal shot and the clean shot; `r80_b4.png`, chip 2's two shots; overlay `r80_o1.png`).
+
+- **Load**: a diffusion box (7063-7139, 18600-18650) with a long contact (7071-7111, 18607-18633; an oval ring in
+  both metal shots, a pit and specks in the clean shot) to the upper band; a stem x 7063-7101 south; a poly block
+  (7046-7128, 18707-18744) across the stem (salmon in the clean shot; nothing leaves its west end); a neck
+  x 7106-7128 from the block's south-east corner (orange in chip 2's metal shot where the gap between the bands
+  leaves it open, y 18744-18772) into a box (7103-7136, 18772-18795) on the node (a nested rectangle in the clean
+  shot): the block's gate is tied to the node. W/L 38/37.
+- **Node** (west of the gate column): the stem below the block, the region x 7063-7159, y 18772-18824, the strip
+  x 7138-7159, y 18677-18780, and the region south of the lower band, x 7116-7159, y 18820-18875, which holds the
+  **output box** (7116-7145, 18845-18878; nested rectangles in the clean shot, a heavy square in the other three):
+  the east column of `lc3_m5756`'s frame ends in it.
+- **Pull-down**: a poly column x 7159-7184 from a rounded top (y 18659) south across the whole node region
+  (y 18677-18875) to the row y 18917-18935; east of it the diffusion x 7184-7208 with a bump (7205-7233,
+  18780-18822) and a contact (7203,18802) to the lower band (ring and bright centre in both metal shots, a pit in
+  the clean shot). W/L 198/25.
+- **The region south of the lower band is diffusion and one with the node**: chip 2's stripped shot is red over
+  green by 12-14 there against 3-4 on field (`px.py pt 7192,18845 7192,18855 7245,18850 7052,18850 acid`); the
+  band's edge line (y 18824-18830) is as wide at x 7150 as at the field control x 7245 and there is no second edge
+  line south of it (`px.py col 7150 18800 18884 3 all`, `px.py col 7245 18806 18860 3 all`); the region's east edge
+  x 7208 runs on in one line from under the band to y 18875. Under the band's edge itself nothing is seen
+  (Ambiguity 259).
+- **Extracted**: `lc3_m5756 = NOT clk_w_n` (`t at 7172,18776 W/L 198/25, gate clk_w_n: lc3_m5756 <-> vss`; `t at
+  7082,18726 W/L 38/37 load, gate lc3_m5756: vcc <-> lc3_m5756`).
+
+**Piece `drv2`: unit 2, the inverter in front, and `clk`'s poly** (x 7270-7548, y 18595-18956; `r80_d4.png`, 3x;
+`r80_d2.png`, `r80_d3.png`; overlays `r80_o2.png`, `r80_o3.png`).
+
+- **Load**: box (7304-7368, 18600-18649) with a long contact (7311-7351, 18611-18637) to the upper band; stem
+  x 7304-7343; poly block (7284-7355, 18659-18714); a tab east into the tie box (7356-7382, 18694-18724) on the
+  node's upper region. W/L 53/44.
+- **Node**: the stem below the block, the region x 7340-7396, y 18700-18748, the strip x 7328-7352, y 18745-18832
+  and the region south of the lower band (7311-7350, 18828-18888) with the **output box** (7311-7347,
+  18845-18888). The poly that ends in the box is a column x 7311-7335 south to the row y 18917-18935, which runs
+  west to unit 1's gate column: **`clk_w_n`**.
+- **Pull-down**: one poly in three legs: a column x 7396-7418, y 18679-18760, a row y 18749-18760 west to x 7352
+  (in the gap between the two bands, orange in chip 2's metal shot) and a column x 7352-7372 south across the
+  lower region to the bottom row. East of and below it the diffusion x 7418-7445 / x 7372-7441, y 18760-18832,
+  with a contact (7398,18797) to the lower band. W/L 177/18 as drawn (the row is 11 px in the drawing).
+- **The gate is `clk`**: col 1 runs south into a wide row y 18916-18956 (edge lines y 18911-18917 and y 18956-18959:
+  `px.py col 7450 18896 18965 3 all`), whose south half lies under `ck_out`'s trunk metal (salmon in the clean
+  shot, blue 50 below green, where field under the same metal west of x 7355 is pink; no pad, no ring: no
+  contact, as `trunks` says), east to a wide column x 7508-7548 north to the pad with a contact (7513,18773) of
+  `trunks`' metal `M 8613,18772 x7487` (`r80_d3.png`, 2.6x, four shots).
+- **`clk`'s row and `clk_w_n`'s column are apart**: 14-16 px of plain ground x 7337-7351 from y 18880 to the trunk
+  metal, and the clean shot is pink under the metal west of x 7355 (`r80_o3.png`, 5.2x, four shots).
+- **Extracted**: `clk_w_n = NOT clk`.
+
+**The supplies** (believed): the upper band (y ~18520-18732) and the lower band (y 18777-18822, ending at x 7436)
+are drawn only over the row and named `vcc` and `vss` from the two loads' orientation (the tied blocks' drains on
+the upper band, the wide gates' far sides on the lower); `trunks` calls the bus that `clk`'s poly passes under
+"the VCC pad's bus". Neither band was followed to a pad (Ambiguity 260).
+
+**What it says about the user's question** (believed; from the equations, nothing simulated). `lc3_m5756` is CLK
+in the pin's sense, two inverters late, so `ral_stb` = NOR(`lc1_w7733`, `lc3_m5756`) is high while `lc1_w7733` is
+low AND CLK is low. Latch B is open while CLK is high (enable NOT `ck_out`) and `lc1_w7733` is its node Na, low
+from the CLK-high phase in which `eof_w16213` is high to the next rise of CLK (run 79). So **the RA latches are
+open during the CLK-low half of that window: the same half clock in which `lc_step` has just gone low** (latch D
+takes NOT `lc1_w7733` while CLK is low). Whether the selector's outputs `rax_o#` already show the stepped count in
+that half clock is the counter's and the selector's timing, not read here.
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -7776,6 +7878,15 @@ Run 77: two ports for piece `s4068` (above); both meet the neighbour's port at t
 Run 78: six ports for pieces `s7733`, `stb` and `u7900` (above); four meet a neighbour's port at the same place (`lc1`'s `lc1_w7733`, `lc2`'s `lc2_w8341` and `vss`, `tl6`'s `ral_stb`); `lc2` has no port for its thin metal `lc3_m5756` at (5756,8067).
 
 Run 79: three ports for piece `en` (above), each meeting the neighbour's port at the same place (`lc2`'s `lc2_w8646` and `lc2_w8169`, `tl6`'s `tl5_w3505`); the two facing ports of piece `t10484` at the latch node's box are gone, and its port (10477-10491, 17760) onto `regs`' metal is now `out` (the driver is `eof_w16213`'s inverter).
+
+Run 80: four ports for pieces `s5756` and `drv2`:
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `lc3_m5756` | M | (6748-6761, 17000) | out | onto `bl0`'s thin metal (`M 6754,16562 y17000`); the net's driver is south of here (unit 1) |
+| `lc3_m5756` | M | (7000, 18035-18047) | out | the metal on east of the pad (6950,18038): to the end pad (7383,18037) and on to gates under `bc1`'s rail RL3 (seen, not drawn: Not done) |
+| `clk` | M | (7513, 18773) | in | the pad of `trunks`' metal `M 8613,18772 x7487` (its `C 7500,18772`) |
+| `vcc`, `vss` | M | (6930, 18580-18732), (6930, 18777-18822), (7560, 18580-18732) | - | the two supply bands, drawn only over the row; they run on west and (the upper one) east |
 
 ## Ambiguities
 
@@ -10281,6 +10392,40 @@ Run 79: three ports for piece `en` (above), each meeting the neighbour's port at
    were open ends of the right kind before the join (an inverter with a strong load and no load drawn; a latch's
    data with no driver once `lc2`'s contact is gone), and the result is a signal of the kind the step logic
    needs. That is an argument from sense, not from the photos: the stretches are marked.
+
+259. **The two output boxes lie south of the lower band, and what joins them to their nodes is hidden by the band's
+   edge line** (run 80, pieces `drv1`, `drv2`; y 18824-18832 at x 7116-7209 and x 7311-7350). Readings: (a) one
+   diffusion from the node under the band to the region with the box; (b) two diffusions that meet under the edge
+   line. For (a): the regions south of the band are diffusion (chip 2's stripped shot red over green 12-14 against
+   3-4 on field), the edge line there is no wider than over field and has no second line beside it, the outer
+   edges (x 7208; x 7328 and 7350) run on in line, the gate columns run on across the south regions (a gate with
+   nothing east of it otherwise), and under (b) neither node would have any way out. **Working assumption: (a),
+   drawn firm.** What would settle it: nothing in these photos shows the 8 px under the edge line.
+260. **Which band is which supply** (run 80). Named from the loads' orientation only (upper `vcc`, lower `vss`);
+   neither band is followed to a pad, and nobody has drawn them. If they were the other way round both units would
+   be loads on the wrong side, which their sizes rule out (tied blocks W/L about 1, the wide gates 8-10).
+261. **The two load ties** (run 80): unit 1's neck is seen in the open only between the bands (y 18744-18772) and
+   its box lies under the lower band's north margin; unit 2's tab and box lie under the upper band, read from the
+   clean shot alone. Neither block's poly has another way out (west ends rounded, nothing north). Drawn firm.
+262. **`lc3_m5756`'s east branch over the box (7932-7975, 16540-16588)** (run 80; seen, not drawn). A poly column
+   x 7940-7950 from the north ends in the box with a foot east (y 16555-16572); a diffusion wire leaves it east to
+   x 8020 and south into the area of Ambiguity 32. The thin metal x 7961-7969 passes over the box's east part:
+   three bright stretches between the foot's two edges in both metal shots, the clean shot vivid green above and
+   below the foot (119/172/96 at (7965,16548), 93/145/91 at (7965,16580)) and chip 2's stripped shot pinkish there
+   (`px.py pt 7965,16548 7965,16580 7965,16563 all`; `textmap.py 7926 16528 8012 16612 3 --acid`; `eof_map5.py 7928
+   16534 7990 16594 2`; `r80_c2.png` 4.5x, `r80_c3.png` 8x). That is trap 26's picture of a metal over the uncovered
+   floor of a buried-contact box; the metal keeps its width and there is no ring with a centre. **Read as no
+   contact; to be drawn `?M` over y 16540-16590 when the branch is drawn.** A contact there would put the area of
+   Ambiguity 32 (a large diffusion, by its look a capacitor) on the clock line.
+
+263. **The join of the driver to the `ral_stb` NOR's gate is marked, by `lc2`'s stretches** (run 80; trap 17). `tools/unsure.py`
+   lists `lc3_m5756` as three pieces without the uncertain items: `lc2` draws the thin metal x 5756 with four `?M`
+   stretches (y 8114-8548 inside latch B, 8932-8984, 9007-9110, 9140-9256 over the load's box and rows 2-5: "neither
+   metal shot passes the metal test"), and the NOR's gate (run 78's metal x 5755, y 7724-8072) is north of them, the
+   driver south. The three equations are FIRM by `tools/unsure.py --equations` because both ends carry one name; the
+   statement "`ral_stb`'s second input is CLK" rests on those four stretches as well as on this run's pieces, `lc3`'s
+   metal and row 10, `busl`'s track x 6819 / 6754 and `bl0`'s poly link (none re-read here). What speaks for the
+   whole: the net had no driver before and the thin metal has no other end.
 
 ## Review
 
@@ -14707,6 +14852,27 @@ north of y 6350.
 Round 94: no findings that change a connection.
 
 ## Not done
+
+- **Next (after run 80)**: item 1 of the user's list of 2026-11-30 (`lc3_m5756`'s driver) is done: the net is the
+  CLK pin through the two inverters of the cell row by the CUDISP pad (pieces `s5756`, `drv1`, `drv2`). Open, in
+  the user's order (each a follow task or a re-read: claim a strip): (a) **`cnt_gab`** and what `ra#_cmp` sees
+  (item 2: the row west of the pad (6146,6847)); (b) **the edge at which `h_eq_r0_q` changes** (item 3, `bd1`);
+  (c) **`wl_h1`'s source** (item 4); (d) the marked joins of the step logic (item 5) and `mra`'s network (item 6),
+  as listed after run 77 below; (e) **`lc3_m5756`'s east branch, seen and not drawn** (survey, "Run 80", with the
+  commands): from the port (7000,18041) the metal y 18035-18047 to an end pad (7383,18037) (`r80_e1.png`); a poly
+  row y 18028-18048 east under `bc1`'s rail RL2 to a pad (7557,18037); a metal to an end pad (7968,18037); a poly
+  column x 7960-7980 north under four bus lines to a pad (7970,17775); a metal north on x 7970 (centre x 7965 and
+  8-9 px wide north of about y 16600; `tl5_tracks.py v 7965 16370 17770 --half 2`), over the box of Ambiguity 262
+  (`?M`), to a corner (7972,16370), 56 px south of `rst_a`'s end pad (7968,16300) on the same track with no metal
+  between (`tl5_tracks.py v 7969 16270 16420`); east to x 8012 and north to the pad (8013,15865); `bc1`'s "poly B"
+  y 15858-15880 west through the pad (7793,15865) to a gate over the diffusion under RL3 (x 7655-7695,
+  y 15860-15883; it ends at the rail's west edge x ~7648: `px.py row 15868 7570 7680 3 all`, `r80_w2.png`); from the
+  pad (7793,15865) a metal x 7795 north to the pad (7793,15652), whose poly row y 15642-15668 runs west to a
+  second gate under RL3 (y 15651-15674; `railprof.py 7655 7695 15540 16000`, `r80_a2.png`). Both gates belong to
+  the undrawn group of `bc1` (x 7190-7860, y 15570-16300) that makes `bc1_ld_in1`: the strobe of the row-start
+  latches takes the same clock. Look all round the four end pads when drawing it; (f) undrawn inside this run's
+  region: the poly column x 6903-6922 from y ~18028 south to a contact (6908,18555) on the upper band (not on
+  this run's nets); the supply bands beyond the row; (g) the items (e) to (i) of the list after run 79 below.
 
 - **Next (after run 79)**: item 1 of the user's list (the contradiction, Ambiguity 250) is done: `lc2`'s contact
   on the inverter's output box is not there, latch B's data is `eof_w16213` = NOT `rst_lat` (the latched R0 match

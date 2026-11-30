@@ -293,3 +293,10 @@ vss            M      6015-6062,7540-7566      -    piece u7900: the strap onto 
 lc2_w8646      M      6161-6175,8067           in   piece en: onto lc2's M 6168,8067 y8580 (its port at the same place); the driver is cdp3's inverter NOT ck_out
 lc2_w8169      M      5553-5567,8067           out  piece en: onto lc2's M 5560,8067 y8398 (its port at the same place): latch B's enable, one net with lc2_w8646 by the row y 7648
 tl5_w3505      M      5967-5979,6350           out  piece en: onto tl6's M 5972,6193 y6350 (its port at the same place): one net with lc2_w8646
+# run 80: pieces s5756, drv1, drv2 (lc3_m5756's driver: the CLK pin through two inverters)
+lc3_m5756      M      6748-6761,17000          out  piece s5756: onto bl0's thin metal (M 6754,16562 y17000; its port at the same place); the driver is south (unit 1 of the cell row by CUDISP)
+lc3_m5756      M      7000,18035-18047         out  piece s5756: the metal on east of the pad (6950,18038), to the end pad (7383,18037) and on to gates under bc1's rail RL3 (seen, not drawn)
+clk            M      7513,18773               in   piece drv2: the pad of trunks' metal (M 8613,18772 x7487; its C 7500,18772)
+vcc            M      6930,18580-18732         -    the upper supply band, drawn only over the row; runs on west and east
+vcc            M      7560,18580-18732         -    the same, east end of the drawn part
+vss            M      6930,18777-18822         -    the lower supply band, drawn only over the row (it ends at x 7436); runs on west

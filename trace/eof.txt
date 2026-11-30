@@ -5679,3 +5679,62 @@ N M 6168,7900 lc2_w8646
 N M 5973,6900 tl5_w3505
 @alias lc2_w8646 lc2_w8169             # one net by the row and its two pads
 @alias lc2_w8646 tl5_w3505             # one net by the metal x 6168 / y 7475 / x 5973
+
+# ================================================================ run 80, piece s5756 (2026-11-30)
+# lc3_m5756 (= busl_x6820) south of bl0's port (6754,17000): the thin metal x 6748-6761 runs south to a corner
+# (6755,18041) and east along y 18035-18047; a pad with a contact (6950,18038) lies in its run (the metal goes
+# on east: port). The pad's poly is a column x 6945-6961 south.
+M 6755,16995 y18047 w=13
+M 6749,18041 x7000 w=12
+N M 6755,17500 lc3_m5756
+P 6934,18022:6968,18056                # the pad (6950,18038)
+C 6950,18038 s=20x20
+P 6953,18040 y18935 w=17               # the column, under the bottom bus field and the two supply bands
+P 6944,18917:7136,18935                # the frame's bottom row, east to its end at x 7136
+P 7113,18850:7136,18935                # the frame's east column, north into the driver's output box
+N P 7050,18926 lc3_m5756
+
+# ================================================================ run 80, piece drv1 (2026-11-30)
+# The driver of lc3_m5756: an inverter under the two supply bands.
+M 6930,18580:7560,18732                # the upper band (VCC by the loads), the part over the row
+N M 7000,18650 vcc
+M 6930,18777:7436,18822                # the lower band (VSS)
+N M 7000,18800 vss
+D 7063,18600:7139,18650                # top box, contact to the upper band
+C 7091,18620 s=40x26
+D 7063,18645:7101,18780                # the stem, under the load block, to the node
+P 7046,18707:7128,18744                # load block
+P 7106,18740:7128,18792                # its neck south into the tie box
+B 7103,18772:7136,18795
+D 7063,18772:7208,18824                # the node, west of the gate; east of it the VSS side
+D 7138,18677:7208,18780
+D 7205,18780:7233,18822
+C 7203,18802 s=22x22
+D 7116,18820:7209,18875                # south of the lower band: the output box's region
+B 7116,18845:7145,18878                # the output box: the node onto lc3_m5756's poly
+P 7159,18659:7184,18935                # the gate column
+P 7159,18917:7335,18935                # its row east to unit 2's output
+P 7311,18850:7335,18935
+N P 7250,18926 clk_w_n
+
+# ================================================================ run 80, piece drv2 (2026-11-30)
+# The inverter in front: clk_w_n = NOT clk.
+D 7304,18600:7368,18649
+C 7331,18624 s=40x26
+D 7304,18645:7343,18750
+P 7284,18659:7355,18714                # load block
+P 7350,18696:7378,18712                # its tab east into the tie box
+B 7356,18694:7382,18724                # the tie box
+D 7340,18700:7445,18748
+D 7420,18745:7445,18775
+D 7328,18745:7441,18832
+C 7398,18797 s=22x22
+D 7311,18828:7350,18888
+B 7309,18845:7347,18890                # the output box
+P 7396,18679:7418,18760                # the gate: column, row, column, down to the bottom row
+P 7352,18749:7418,18760
+P 7352,18749:7372,18950
+P 7352,18916:7548,18956                # the bottom row from clk's column (its south half under ck_out's trunk metal, no contact)
+P 7508,18756:7548,18956                # clk's wide column from the pad (7513,18773)
+C 7513,18773 s=22x22
+N P 7450,18925 clk
