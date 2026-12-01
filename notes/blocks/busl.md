@@ -399,7 +399,7 @@ its order. Six pieces, wiring and supply metal only, no transistor, no uncertain
     second plate (x 7383-7515, y 14852-14898) and on south at x 7383-7432 out of the region. The "two wide
     metals over the foot rows" of the Next list are this one metal. It is **not** joined to `bc1`'s VCC
     rail RL2, whose top is 37 px south of the second plate with an open poly row between.
-- **`wl_h1`, the data of latch a of the top-left logic's fifth strip, is `wl_h1`** (piece `ha`; wiring,
+- **The wire `tl5` called w3461, the data of latch a of the top-left logic's fifth strip, is `wl_h1`** (piece `ha`; wiring,
   no uncertain item). The "third diagonal of `lc1`'s bundle", the row y 6953 with its pad (6190,6955), the
   metal y 6957 and the track x 7035 of the Next list are one wire, and it ends on the pad (7031,7560) that
   `bw` drew as the west end of the line from the poly band H1 above the mid-right array's counters
@@ -407,8 +407,8 @@ its order. Six pieces, wiring and supply metal only, no transistor, no uncertain
   poly column x 5454 south under nine metals, a diagonal (x - y = -1309), the poly row y 6954 east under
   eight tracks to an end pad (6188,6956), a metal east along y 6957 over five vertical polys to a corner
   (7034,6957) and south on x 7034 over six poly rows onto `bw`'s pad. No pad or tap between the ends. The
-  names are gathered by an `@alias`; the rename is the coordinator's. What `wl_h1` is is not
-  known (`notes/blocks/wl.md`: band H1 has a second end, a strap north at (11978,7000)).
+  names are gathered by an `@alias`; the rename is the coordinator's. What band H1's line is was not
+  known then (`notes/blocks/wl.md`: band H1 has a second end, a strap north at (11978,7000); R7's match since `eof` run 86, Corrections below).
 - **`cdp2_w6845` runs on west of `cdp2`'s port** (piece `hb`): the metal y 6848 from `cdp2`'s pad
   (7335,6845) to an end pad (6146,6847), 1,190 px over seven vertical polys with no tap; the pad's poly
   row goes on west into `lc1`'s band: under eight tracks to a pad (5668,6846), whose thin metal runs on
@@ -3975,6 +3975,6 @@ detail; where one names something of this list as undrawn, this list is the curr
 
 ## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
 
-- Piece `ha` ("What `wl_h1` is is not ..."; the `wl_h1` row "believed" to go east across the datapath): **`wl_h1`
+- Piece `ha` ("What ... is is not ..."; the row of band H1's line "believed" to go east across the datapath): **band H1's line
   is R7's match, `rc_eq_r7`** (`eof` run 86, piece `h1e`; firm): from `wl`'s band H1 its poly runs north to
   (11984,6824) and east along y 6814-6834 onto `rdp1`'s row from R7's comparator.

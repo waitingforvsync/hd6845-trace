@@ -919,7 +919,7 @@ From `tl6`: latch c's outputs reach `ras_o0_alt2` (through its inverter) and `tc
 
 ## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
 
-- T5 / port `wl_h1` ("latch a's data: from T5's south pad"): the wire's other end is `bw`'s pad (7031,7560): the net is `wl_h1`, the line from the poly band H1 above the mid-right array's counters (`busl`, piece `ha`; firm; the rename waits for a refresh).
+- T5 / port `wl_h1` ("latch a's data: from T5's south pad"): the wire's other end is `bw`'s pad (7031,7560): the net is the line from the poly band H1 above the mid-right array's counters (`busl`, piece `ha`; firm; the rename waits for a refresh).
 
 ## Run 3 (2026-11-29): the two inverters' load ties, read at their own places
 
@@ -1532,7 +1532,7 @@ shift within 6 px (the reviewer's control), where under W it has them on 42-45 r
 
 ## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
 
-- Wherever these notes call latch a's data `wl_h1` and its source open: **it is R7's match, `rc_eq_r7`** (`eof` run
+- Wherever these notes call latch a's data band H1's line and its source open: **it is R7's match, `rc_eq_r7`** (`eof` run
   86, piece `h1e`; `notes/blocks/eof.md`, "Run 86"; firm): `tl5_w3364` = NOT `rc_eq_r7`, `tl5_w3550` = NOT((`clk_lc`
-  AND `rc_eq_r7`) OR `tl5_w3680`). The name `wl_h1` is an alias (`@alias rc_eq_r7 wl_h1` in `trace/eof.txt`) until
-  the refresh renames it; a branch in flight then runs `tools/rename.py wl_h1 rc_eq_r7` after merging main.
+  AND `rc_eq_r7`) OR `tl5_w3680`). The band's own name (h1 in `wl`) was an alias in `trace/eof.txt` until
+  the refresh of 2026-12-01 renamed it; a branch in flight runs `tools/rename.py wl_h1 rc_eq_r7` (old name, new name) after merging main.

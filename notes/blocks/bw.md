@@ -67,7 +67,7 @@ Everything in the survey; the far ends of the five lines (table); H4 west of x 1
 
 ## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
 
-- The table's row `wl_h1` ("metal x 7025-7048, direction not followed") and the comment in `trace/bw.txt`: the metal goes north on x 7034 to a corner (7034,6957), west along y 6957 to a pad (6188,6956), and by a poly row, a diagonal and the poly column x 5454 onto `tl5`'s poly end (5453,6350): it is `wl_h1`, the data of `tl5`'s latch a (`busl`, piece `ha`).
+- The table's row `wl_h1` ("metal x 7025-7048, direction not followed") and the comment in `trace/bw.txt`: the metal goes north on x 7034 to a corner (7034,6957), west along y 6957 to a pad (6188,6956), and by a poly row, a diagonal and the poly column x 5454 onto `tl5`'s poly end (5453,6350): it is the data of `tl5`'s latch a (`busl`, piece `ha`).
 
 ## Corrections (coordinator, from the handoffs of `cdp3`, `cdp4` runs 4-15, `eof` runs 36-51 and `regs` runs 5-6, 2026-11-21)
 
@@ -88,5 +88,5 @@ Everything in the survey; the far ends of the five lines (table); H4 west of x 1
 
 ## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
 
-- The table's row `wl_h1` and "Stretches that lie under metal": the line is R7's match, `rc_eq_r7` (`eof` run 86,
+- The table's row of band H1's line and "Stretches that lie under metal": the line is R7's match, `rc_eq_r7` (`eof` run 86,
   piece `h1e`; firm); its source is R7's comparator in `rdp1`, by the row y 6814-6834 and `wl`'s band H1.

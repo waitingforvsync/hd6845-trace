@@ -5763,7 +5763,7 @@ N M 5500,6849 rst_cnt
 # refresh 2026-11-30: the alias that stood here (lc2's label of gate 9's output, onto this line) is merged into one name
 
 # ================================================================ run 86, piece h1e (2026-12-01)
-# wl_h1's source is R7's match line. From wl's poly end (P 11968,6930:11990,6990, north of band H1's east pad
+# Band H1's source is R7's match line. From wl's poly end (P 11968,6930:11990,6990, north of band H1's east pad
 # and strap) the poly runs on north as a column x 11976-11992 (edge lines x 11970-11975 and x 11993-11999), under
 # the wide metal y 6880-6938 without a contact, to a corner at y 6814-6834, and east as a row y 6816-6831 (edge
 # lines y 6809-6815 and y 6832-6839): under the L-shaped VCC rail (x 11995-12462, lengthwise: no contact; the two

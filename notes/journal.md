@@ -5471,7 +5471,7 @@ Applied from the handoff:
 74.0% traced, 99.9% in some package region, 0.4% untraced and in no Queue row (unchanged). Progress line appended.
 
 **Not done:** no third run was started. `eof` is unclaimed; its next items are the user's 2-4: `mra`'s counter
-cell `?` items (its own prefix), `wl_h1`'s source, `bd1`'s latch of the R0 match. `clk_w` beyond `lc2` (`lc3`'s
+cell `?` items (its own prefix), the source of `wl_h1` (old name), `bd1`'s latch of the R0 match. `clk_w` beyond `lc2` (`lc3`'s
 row 10, `busl`, `bl0`) was not re-read.
 
 ## 2026-12-01 16:06 UTC  Handoff: `mra` run 6, the counter cell's uncertain items (the third agent-invoked run)
@@ -5513,7 +5513,7 @@ Applied from the handoff:
   run-by-run text is in `notes/blocks/mra.md` and in this journal's entries for `mra` run 5 and `bd1` run 5;
   its two remarks that are in no other list are kept in the row: runs 1-4 have had no independent review, and
   `rst_cnt`'s row ends 630 px from `busl`'s port). `eof`'s row: item 2 of the user's list done but for two ties,
-  next item 3 (`wl_h1`'s source). **R63 extended** to the thin line x 12767-12782 over `mgate`'s box in every
+  next item 3 (the source of `wl_h1`, old name). **R63 extended** to the thin line x 12767-12782 over `mgate`'s box in every
   row (region 12755-12790 x 7130-16940), and cut (1,459 characters to 1,373: five columns).
 - **AMB-074**, new: load 2's tie in the cell, two readings, both with the gate on `_q_n` (the handoff offered the
   text "if the register wants an entry"; entered, because `_q_n` and `_q_buf` are marked by it in all 28 copies).
@@ -5530,9 +5530,9 @@ Applied from the handoff:
 0.4% untraced and in no Queue row (unchanged). Progress line appended.
 
 **Not done:** no further run was started. `eof` and `mra` are both unclaimed. Next by the user's order: `mra`'s
-load 2 tie (AMB-074) and `_d`'s load; then `eof`'s item 3, `wl_h1`'s source.
+load 2 tie (AMB-074) and `_d`'s load; then `eof`'s item 3, the source of `wl_h1` (old name).
 
-## 2026-12-01 18:41 UTC  Handoff: `eof` run 86, `wl_h1` is R7's match (the fourth agent-invoked run)
+## 2026-12-01 18:41 UTC  Handoff: `eof` run 86, `wl_h1` (old name) is R7's match (the fourth agent-invoked run)
 
 The owner asked for `/trace6845` on a new agent. Started as the three before it (one fresh general-purpose agent,
 `model: "fable"`, the prompt only to invoke the skill). It took `eof`, the first Queue row and unclaimed, at item
@@ -5550,7 +5550,7 @@ drawing, not a second review.
 
 What it establishes (from the tracer's notes; marks as there):
 
-- **`wl_h1` is R7's match, `rc_eq_r7`** (traced, firm; piece `h1e`, two poly rectangles, no transistor, no
+- **`wl_h1` (old name) is R7's match, `rc_eq_r7`** (traced, firm; piece `h1e`, two poly rectangles, no transistor, no
   uncertain item). The poly north of band H1's east pad runs up as a column x 11976-11992 to a corner
   (11984,6824), and from there one row y 6814-6834 runs 1,370 px east, lengthwise under the mid-right array's
   L-shaped VCC rail and across the wiring channel's six tracks (no contact, no branch, no crossing diffusion),
@@ -5579,7 +5579,7 @@ Applied from the handoff:
   The row was 4,636 characters; its status (4,330) is moved whole, one paragraph for each addition, into
   `notes/blocks/trunks.md`, "Re-read R4: state", with the new paragraph, and the row now gives what is read and
   what is left in short (1,102 characters with its five columns) and points there. Nothing was dropped.
-- **Corrections sections** in `notes/blocks/rdp1.md`, `wl.md`, `tl5.md`, `busl.md`, `bw.md`: `wl_h1`'s source is
+- **Corrections sections** in `notes/blocks/rdp1.md`, `wl.md`, `tl5.md`, `busl.md`, `bw.md`: the source of `wl_h1` (old name) is
   no longer open; it is R7's match.
 - Ambiguities: none for the register. Re-read items: none new.
 - Floor plan: `floorplan.d/eof.txt`'s new route line replaces no coarse block; `floorplan.txt` unchanged. The
@@ -5593,7 +5593,7 @@ region, 0.4% untraced and in no Queue row (unchanged). Progress line appended.
 
 - **The rename `wl_h1` -> `rc_eq_r7`** is the refresh's (`@alias rc_eq_r7 wl_h1` in `trace/eof.txt`; the
   extraction already prints `rc_eq_r7`; `busl`'s and `tl5`'s ports at (5453,6350) still meet under the old
-  name). `tl5` is claimed and in flight: after the rename its branch runs `tools/rename.py wl_h1 rc_eq_r7`.
+  name). `tl5` is claimed and in flight: after the rename its branch runs `tools/rename.py wl_h1 rc_eq_r7` (old -> new).
 - A refresh is due: four handoffs since the last (2026-11-30 18:44 UTC), 111 more firm equations, this rename.
   Not run here: the owner asked for tracing runs, not for a refresh.
 - No further run was started. `eof` and `mra` are unclaimed. Next: `mra`'s load 2 tie (AMB-074) and `_d`'s

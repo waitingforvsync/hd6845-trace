@@ -203,9 +203,9 @@ cell for each copy. The extraction of this block is unchanged.
 
 ## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
 
-- Band H1's east end ("a poly going north"; "not followed: amr") and the lines on `wl_h1` ("not identified"; the
-  Ports row with direction "?"): **`wl_h1` is R7's match, `rc_eq_r7`** (`eof` run 86, piece `h1e`; review round
+- Band H1's east end ("a poly going north"; "not followed: amr") and the lines on band H1 ("not identified"; the
+  Ports row with direction "?"): **band H1's line is R7's match, `rc_eq_r7`** (`eof` run 86, piece `h1e`; review round
   103; firm). The poly north of the east pad does not go into `amr`: it runs up as a column x 11976-11992 to a
   corner (11984,6824) and east as one row y 6814-6834 onto `rdp1`'s row from R7's comparator. So H1 comes in from
-  the east and its west end is the data of `tl5`'s latch a. The name `wl_h1` stands as an alias until the refresh
-  renames it. `wl_h0`'s source, north of this block's port (11353,6930), is still open.
+  the east and its west end is the data of `tl5`'s latch a. The band's own name (h1) was an alias until the refresh
+  of 2026-12-01 renamed it. `wl_h0`'s source, north of this block's port (11353,6930), is still open.

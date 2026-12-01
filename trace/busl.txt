@@ -1070,7 +1070,7 @@ N M 4672,10630 vss
 M [ 7490,14022 x7555 y14075 x7537 y14722 x7515 y14898 x7432 y15000 x7383 y14852 x7458 7468,14843 y14680 x7490 ]
 N M 7512,14400 vss
 # =====================================================================================
-# Piece ha: wl_h1 (the data of latch a of the top-left logic's fifth strip) is wl_h1.
+# Piece ha: the wire tl5 called w3461 (the data of latch a of the top-left logic's fifth strip) is wl_h1.
 # The third (north-east) line of the diagonal bundle of pieces gd and eof's bd1_n2: tl5's
 # poly column `P 5453,5770 y6350 w=20` on south (x 5454) under nine horizontal metals (no pad:
 # 21-24 px wide in the chip-2 stripped shot at every sample) to a bend (5454,6763), a

@@ -18,13 +18,13 @@ them; the per-run summaries of runs 1-85 follow as the record.
   the latched R0 match (`eof_w16213` = NOT `rst_lat`); `tl4_w4068` = NOT `lc2_w8822` (latch C's output: `lc_step`'s
   inverse half a clock late); `ral_stb`'s NOR and `clk_w`; `ck_b`'s gating; the 4-bit counter's line L3 driver;
   **R7's match to its one use** (run 86).
-- **Run 86** (item 3 of the user's list; one wire, 2 poly items, no transistor): **`wl_h1` is R7's match
+- **Run 86** (item 3 of the user's list; one wire, 2 poly items, no transistor): **band H1's line is R7's match
   `rc_eq_r7`.** The poly north of band H1's east pad turns east at y 6814-6834 and runs 1,370 px as one row, under
   the mid-right array's L-shaped VCC rail and across the wiring channel, onto `rdp1`'s row "R7's match line leaves
   west", which ends in the buried-contact box on the comparator's strip. So the data of latch a of the top-left
   logic's fifth strip is R7's match: `tl5_w3364` = NOT `rc_eq_r7`, `tl5_w3550` = NOT((`clk_lc` AND `rc_eq_r7`) OR
-  `tl5_w3680`) (both FIRM), and those two gates are the net's only loads. `@alias rc_eq_r7 wl_h1` in
-  `trace/eof.txt` until the refresh renames it. Two re-reads with it, no shape moved: `rdp1`'s exit box (under the
+  `tl5_w3680`) (both FIRM), and those two gates are the net's only loads. The band's own name (h1 in `wl`)
+  was an alias in `trace/eof.txt` until the refresh of 2026-12-01 renamed it. Two re-reads with it, no shape moved: `rdp1`'s exit box (under the
   top end of the counter line `rc0`: no contact) and, for item 4, the gate join of `bd1`'s pass transistor on the
   R0 match (piece `t1g`: `ck_out`'s rail, its pad, the row and bar L are as drawn).
 - Full extraction with run 86: 2,467 nets (one fewer: the join), 4,970 transistors, 0 errors, 0 warnings; 1,169 of
@@ -2395,7 +2395,7 @@ Run 85 (richtw1's session, Claude Fable 5.2; 2026-12-01; merged d5ab46cd).
 | `hswl3`, the driver of the 4-bit counter's line L3 (run 76) | x 12094-12985, y 6851-7117; the line's metal x 12580-12616, y 7080-7400 | line: metal from `mra`'s x (12587,7400) by a step at y 7378 to x 12603-12615, north to y 7086, east onto the pad (12634-12672, 7062-7100) with a contact (12651,7083); the pad's poly y 7072-7094 east to the box (12700-12724, 7062-7092). First inverter: gate row y 6899-6921 (x 12600-12808) over the diffusion column (12752-12802, 6853-6957) with the rail contact (12768,6873); drain neck (12716-12760, 6938-6952) to the box (12700-12724, 6938-6968); drain east (12795-12822, 6930-6957) into the strip (12816-12835, 6932-6978; x 12823-12835 at y 6903-6936) and (12816-12878, 6956-6980); tie box (12852-12882, 6953-6984); plate (12841-12932, 6887-6950) over the strip (12826-12945, 6903-6924); VCC box (12938-12985, 6900-6955), contact (12950,6925). `wl_h0`: row y 6943-6964 (x 12355-12625), its end north (12601-12624, 6905-6950), box b1 (12596-12626, 6899-6924), tail (12520-12622, 6903-6921), large diffusion (12094-12525, 6851-6932). `wl_h0_n`: block (12644-12722, 6942-6965), column (12644-12667, 6942-7052), band (12580-12667, 6986-7008), leg (12580-12602, 6986-7052), box b2 (12576-12604, 7030-7054), tail (12520-12600, 7033-7051), large diffusion (12094-12525, 6999-7085), gate row y 7028-7052 (x 12644-12853). Second inverter: diffusion (12700-12833, 7008-7076) with the contact box (12752-12802, 6987-7015) and contact (12769,7005), SW tail (12700-12742, 7052-7090), drain east (12810-12838, 7058-7084), a neck over the tie box (12834-12876, 7062-7077) and (12872-12888, 7062-7084), tongue (12838-12864, 7070-7102) under the tie box (12836-12866, 7074-7106), the plate's foot (12840-12930, 7096-7117), plate (12895-12932, 7003-7117) over the band (12880-12945, 7019-7087), VCC box (12938-12985, 7018-7086), contact (12953,7050). Rails: VSS x 12696-12744 from y 6820, widened to x 12692-12806 at y 6848-7135, to y 7140; VCC metal x 12930-12982, y 6830-7135. Four transistors: 50/22, 21/91 (load), 133/24, 68/37 (load) |
 | `s4068`, `tl4_w4068` from the top-left logic to its driver (run 77; wiring) | the metal x 5793-5807, y 6340-7484; y 7470-7484, x 5706-5807; x 5706-5720, y 7470-7612; pads and hop x 5696-5859, y 7591-7621; the metal y 7600-7614, x 5841-5981; the thin metal x 5967-5981, y 7600-8075 | `tl6`'s track U2 on south over the poly rows of the band and `lc1`'s crossing field (no tap), a corner west and south over the rows of `rst_c` and `lc1_w7733` (no contact) to pad 1 (contact (5711,7606)); poly row y 7597-7613 east under a wide metal (no contact) to pad 2 (contact (5841,7607)); metal east and south as the thin metal through cluster E onto `lc2`'s `lc2_w9124`; `?M` at y 7705-7750 and y 7986-8022 (Ambiguity 248); `@alias tl4_w4068 lc2_w9124` |
 | `m5974`, `m10484`, `m5626`: three thin metals across their boxes (run 84; a re-read, no shape moved) | x 5967-5981, y 7705-8872 (five stretches; three in `trace/lc2.txt`); x 10477-10491, y 16238-17756 (five); x 5618-5634, y 8888-8942 (one, in `trace/lc2.txt`) | eleven `?M` drawn `M`: `tl4_w4068`'s wire from the inverter below latch C, and latch B's data line (`eof_w16213` = NOT `rst_lat`), are firm wires |
-| `h1e`, R7's match line from `rdp1`'s row to band H1 (run 86; wiring) | x 11974-11994, y 6814-6940; x 11974-13350, y 6814-6834 | poly column from `wl`'s poly end (11968-11990, 6930-6990) north under the wide metal y 6880-6938 to a corner, then one poly row east under the L-shaped VCC rail (x 11995-12462), the array's VSS rail x 12697-12744, the VCC metal x 12930-12982 and six channel tracks (x 13077-13337) onto `rdp1`'s row `P 13340,6812:13556,6828`. No contact, no branch, no transistor. `rc_eq_r7` (`@alias rc_eq_r7 wl_h1`) |
+| `h1e`, R7's match line from `rdp1`'s row to band H1 (run 86; wiring) | x 11974-11994, y 6814-6940; x 11974-13350, y 6814-6834 | poly column from `wl`'s poly end (11968-11990, 6930-6990) north under the wide metal y 6880-6938 to a corner, then one poly row east under the L-shaped VCC rail (x 11995-12462), the array's VSS rail x 12697-12744, the VCC metal x 12930-12982 and six channel tracks (x 13077-13337) onto `rdp1`'s row `P 13340,6812:13556,6828`. No contact, no branch, no transistor. `rc_eq_r7` (the band's own name, h1 in `wl`, was an alias of it until the refresh of 2026-12-01) |
 
 The bundle left of the right datapath has tracks L0..L11 at x 13348 + 43.4 k.
 
@@ -8639,7 +8639,7 @@ the outputs of two different inverters (tracing guide, trap 36).
 **So** `lc3`'s metal stays `M` without a contact, as drawn. Weakest, as at `lc2`'s box: no copy of the build
 without a metal is known, and "no contact" rests on the clean shot and on the three being alike (Ambiguity 283).
 
-### Run 86: `wl_h1` is R7's match `rc_eq_r7` (piece `h1e`); two re-reads with it (`rdp1`'s exit; `bd1`'s gate join, piece `t1g`)
+### Run 86: band H1's line is R7's match `rc_eq_r7` (piece `h1e`); two re-reads with it (`rdp1`'s exit; `bd1`'s gate join, piece `t1g`)
 
 Claim 11850-12100 x 6440-6960, 12100-13580 x 6790-6930 and 13680-13880 x 15860-15970 (2026-12-01 17:50 UTC on).
 Survey and every number with its command: `cache/scratch/eof/survey.md` ("Run 86"); images
@@ -8662,7 +8662,7 @@ Survey and every number with its command: `cache/scratch/eof/survey.md` ("Run 86
 | east end | x 13340-13350, onto `rdp1`'s `P 13340,6812:13556,6828` | `r86_r1` (4.6x, both layers, all traces): the row runs on under the rail x 13365-13421 and the data line x 13443-13467 to its corner; `rdp1` draws it y 6812-6828, the row is y 6814-6834 there too (6 px narrow on the south side; geometry only) |
 
 **Re-read: `rdp1`'s exit of R7's comparator** (x 13340-13560, y 6812-6920; drawn 2026-11-16 from the cells of the
-rows below, before reviews; no shape moved). The join `wl_h1` = `rc_eq_r7` rests on it, so it was read at its own
+rows below, before reviews; no shape moved). The join of band H1's line to `rc_eq_r7` rests on it, so it was read at its own
 place (trap 17). The row turns south at x 13535-13555 (orange in both metal shots to y 6851, `px.py col 13545 6806
 6926 3 all`), enters a heavy-outlined box (frame y 6854-6866, centre y 6869-6878, lower bar y 6881-6884), and the
 diffusion runs on south (neck y 6887-6893) into the comparator's strip (cream under the metal). The strip steps
@@ -16481,7 +16481,7 @@ place or a follow task: claim the strip of the item.
    load ties (below).
 2. **The counter cell's `?` items** (`mra`, its own prefix and notes): done by `mra` run 6 (merged 9994af1d) except
    load 2's tie and `_d`'s load, which are `mra`'s (its Not done; AMB-074).
-3. **`wl_h1`'s source: done (run 86, piece `h1e`).** It is R7's match `rc_eq_r7`; the net's only loads are latch
+3. **The source of band H1's line: done (run 86, piece `h1e`).** It is R7's match `rc_eq_r7`; the net's only loads are latch
    a's two gates in `tl5`.
 4. **`bd1`'s latch of the R0 match: re-read done (run 86, piece `t1g`)** from T1's gate to `trunks`' contact
    (13715,16562): as drawn. Left of it: `trunks`' route of `ck_out` west of that contact (the wide poly row
