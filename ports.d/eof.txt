@@ -303,3 +303,6 @@ vss            M      6930,18777-18822         -    the lower supply band, drawn
 # run 81: piece gab (rst_cnt's driver: gate 9 of the left-centre gate column, the reset buffered)
 rst_cnt        M      5119-5133,8067           in   piece gab: from lc2's metal (M 5127,8067 y8094) and pad (5127,8080), gate 9's output (lc2's port for the same wire, which lc2 called w8127, at the same place)
 rst_cnt        P      6118-6125,6837-6857      out  piece gab: the poly row onto busl's stub (P 6148,6847 x6118) at its end pad (6146,6847)
+# run 86: piece h1e (R7's match line from rdp1's row to band H1: wl_h1 = rc_eq_r7)
+rc_eq_r7       P      11974-11994,6930-6940    out  piece h1e: onto wl's poly end (P 11968,6930:11990,6990) above the pad (11978,7000), the strap and band H1's east pad; wl has no ports file
+rc_eq_r7       P      13340-13350,6814-6834    in   piece h1e: onto rdp1's row (P 13340,6812:13556,6828: R7's match line from the comparator's strip); rdp1 has no ports file

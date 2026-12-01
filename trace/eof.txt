@@ -5761,3 +5761,18 @@ C 5668,6847 s=22x22
 P 5680,6847 x6125 w=20                 # the poly row east onto busl's stub (P 6148,6847 x6118)
 N M 5500,6849 rst_cnt
 # refresh 2026-11-30: the alias that stood here (lc2's label of gate 9's output, onto this line) is merged into one name
+
+# ================================================================ run 86, piece h1e (2026-12-01)
+# wl_h1's source is R7's match line. From wl's poly end (P 11968,6930:11990,6990, north of band H1's east pad
+# and strap) the poly runs on north as a column x 11976-11992 (edge lines x 11970-11975 and x 11993-11999), under
+# the wide metal y 6880-6938 without a contact, to a corner at y 6814-6834, and east as a row y 6816-6831 (edge
+# lines y 6809-6815 and y 6832-6839): under the L-shaped VCC rail (x 11995-12462, lengthwise: no contact; the two
+# dark spots (12030,6816), (12145,6830) are in chip 2's metal shot only), in the open past eof's unit hswl3, under
+# the array's VSS rail x 12697-12744 and VCC metal x 12930-12982 and the six tracks of the wiring channel
+# (x 13078-13337: no pad, no hole) onto rdp1's row (P 13340,6812:13556,6828: "R7's match line leaves west"), which
+# turns south at x 13533-13556 into the buried-contact box on the west end of the comparator's strip rc_eq_r7.
+# No branch on either flank, no diffusion crosses the row. Wiring only. Views r86_*; survey.md, "Run 86".
+P 11974,6814:11994,6940                # the column, onto wl's poly end
+P 11974,6814:13350,6834                # the row, onto rdp1's row
+N P 12600,6824 rc_eq_r7
+@alias rc_eq_r7 wl_h1                  # one net: R7's match is the data of latch a of the top-left logic's fifth strip
