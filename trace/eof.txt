@@ -5546,10 +5546,17 @@ C 5841,7607 s=24x24
 # both chips, no hole in the clean shot, the metal not widened) and y 7986-8022 over the tie of latch D's
 # upper unit (35 px in which neither chip passes the metal test; no hole at either end of the stretch).
 # The bars y 7858-7862 and y 7882-7890 between are the two edges of a poly row beneath.
+# Firm since run 84 (2026-12-01; the two stretches y 7705-7750 and y 7986-8022 were ?M from run 77): re-read at their
+# own places with lc2's three stretches of the same metal (notes, "Run 84"). The metal's two edge lines (x 5963 and
+# x 5985 on plain stretches) are found on the rows of each stretch in both metal shots (tools/eof_r84_m.py c: neither
+# line on at most 1 row running in chip 2, 4 in chip 1), the clean shot has no such pair there, no hole lies between
+# them in any stripped shot, and no pad's ring is seen. At y 7705-7750 the box is as wide as the metal and its own
+# frame lies 5 px west of the metal's lines: on its centre rows the lines are not certainly the metal's own (the
+# clean shot's protected interior and the margin lines of chip 1's fringed shot carry it there).
 M 5841,7607 x5974 y7705 w=14
-?M 5974,7705 y7750 w=14
+M 5974,7705 y7750 w=14
 M 5974,7750 y7986 w=14
-?M 5974,7986 y8022 w=14
+M 5974,7986 y8022 w=14
 M 5974,8022 y8075 w=14
 N M 5974,7650 tl4_w4068
 N M 5974,7850 tl4_w4068
