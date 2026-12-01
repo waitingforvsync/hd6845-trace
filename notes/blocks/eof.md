@@ -16303,8 +16303,10 @@ place or a follow task: claim the strip of the item.
    feedback and thin metal W (run 83), the thin metal of `tl4_w4068` and latch B's data line (run 84), `lc2`'s four
    `?M` on `clk_w` (run 85). Nothing of this item is left as a `?M`; what its equations still wait on is the cells'
    load ties (below).
-2. **The counter cell's `?` items** (`mra`, its own prefix and notes): `sl#_nx_g` = NOR(`sl#_nx_n`, `sl_l3`) depends
-   on them alone. **Take this next.**
+2. **The counter cell's `?` items** (`mra`, its own prefix and notes): **done by `mra` run 6 (2026-12-01, merged
+   9994af1d) except load 2's tie and `_d`'s load** (coordinator, from that run's handoff): `sl#_nx_g` =
+   NOR(`sl#_nx_n`, `sl_l3`) is firm (`tools/unsure.py --equations sl2_nx_g`). What is left of it is `mra`'s (its Not
+   done; AMB-074). **The next item here is 3.**
 3. **`wl_h1`'s source.**
 4. **`bd1`'s latch of the R0 match**, as a re-read of its pass transistor's gate join.
 

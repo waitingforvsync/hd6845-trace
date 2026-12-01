@@ -1719,3 +1719,15 @@ tie the node to a supply; a gate would make a device). **Adopted: (a)**, drawn a
 nets, no device). It changes no equation. For the simulation (M5, M7) the two nodes would have to be marked slow
 (compare the plain diffusion on the input of the clock gate g5, `eof` run 72, piece `cap5`). Would settle it: nothing in these photos beyond what
 was read; what `wl_h0` is (its driver is not drawn) would say whether a delay is wanted there.
+
+## AMB-074: the tie of load 2 in the counter bit cell (`_q_n`), all 28 copies (2026-12-01)
+
+From `mra` run 6 (an agent-invoked run on Claude Fable 5.2; `notes/blocks/mra.md`, "Run 6", F5; review round 3). At
+the master row r5, load 2 (12300-12330 x 10270-10310): the load's gate is tied to its output either (a) by a contact
+window at the notch (12313-12325 x 10289-10298) on the output bar's north end, or (b) by the plate's stub (y
+10276-10288, west to x 12311) ending on the east ring of the g1 poly's buried-contact box under line A. The re-read
+did not decide between them. **Both put the gate on `_q_n`**, so the net is the same either way; what is open is the
+geometry of the tie. Drawn `?B 12306,10301:12324,10332` (unchanged). `_q_n` = NOT `_q` and `_q_buf` are marked by
+this item alone in the 19 copies of `mra` and the 9 of `ur`. Would settle it: a copy of the corner in the open
+without line A over it (none of the 28 is; `sl0` lies under a wide metal), or the same build of load elsewhere on
+the die (`tools/findcell.py`).

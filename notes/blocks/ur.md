@@ -175,3 +175,12 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
   reading that the metal from (3757,6410) is the counter's L3 line (R44).
 - `c4l_gab`: the line of the same kind in the mid-right array, `rst_cnt`, is a copy of the reset (`eof` run 81: NOT
   `lc1_w7990`, firm). Whether `c4l_gab` is that net too is not known: its driver is not drawn.
+
+## Corrections (coordinator, from the handoff of `mra` run 6, 2026-12-01)
+
+- Wherever these notes say the equations of `sl` and `c4l` are marked by the cell's `?` items (the corrections of
+  2026-11-30 above: "Every equation of the cell is still marked by the cell's `?` items of `mra`'s runs 1-4"):
+  **firm since `mra` run 6** (merged 9994af1d; `notes/blocks/mra.md`, "Run 6"; review round 3) for `_ci_n`, `_co`,
+  `_nx_n`, `_nx_g` = NOR(`_nx_n`, L3), `_m_n` and the bit lines, in this block's nine copies as in `mra`'s nineteen
+  (the cell is `mra`'s by `@inst`; `trace/ur.txt` is unchanged). Still marked: `_q_n` and `_q_buf` (load 2's tie,
+  AMB-074) and `_d` (its load's tie and two `?D`).

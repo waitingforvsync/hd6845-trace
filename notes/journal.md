@@ -5473,3 +5473,61 @@ Applied from the handoff:
 **Not done:** no third run was started. `eof` is unclaimed; its next items are the user's 2-4: `mra`'s counter
 cell `?` items (its own prefix), `wl_h1`'s source, `bd1`'s latch of the R0 match. `clk_w` beyond `lc2` (`lc3`'s
 row 10, `busl`, `bl0`) was not re-read.
+
+## 2026-12-01 16:06 UTC  Handoff: `mra` run 6, the counter cell's uncertain items (the third agent-invoked run)
+
+The owner asked for `/trace6845` on a new agent. Started as the two before it (one fresh general-purpose agent,
+`model: "fable"`, the prompt only to invoke the skill). **It did not take the first free Queue row**: `eof` was
+first and unclaimed, but `eof`'s Not done named as its next item the counter cell's `?` items, which are `mra`'s
+own prefix, and `mra` (continue) is the next open Queue row; it claimed `mra` (11700-13045 x 9880-10400) and said
+so in its handoff. That is the command's step 2 read through the notes rather than to the letter; the choice is
+the one the user's order of 2026-11-30 asks for. Claimed 15:02 UTC by the commit log's order, merged 9994af1d,
+handoff 16:00 UTC, claim released, worktree removed: 102 tool calls, about 52 minutes. Gate PASS, only
+`claude-fable-5-2` seen.
+
+One handoff file. Full extraction after it 2,468 nets, 4,970 transistors, 0 errors, 0 warnings (unchanged);
+**1,169 of 1,497 equations firm (from 1,059)**; 954 uncertain items (from 1,122); 77 nets joined only through
+uncertain items (from 105). Spot checks of two overlays at the master row r5, the plate of `_ci_n`'s load
+(11878-11940, 10207-10262) and `mgate`'s box (12755-12782, 10047-10068) (`cache/scratch/refresh/hm6_a.png`,
+`hm6_b.png`, both stripped shots of chip 2 and the clean shot at 5x): the plate lies on the poly block and the box
+on the box's outline; a look at the drawing, not a second review.
+
+What it establishes (from the tracer's notes; marks as there). Five re-reads in the counter bit cell (19 copies in
+`mra`, 9 in `ur`), no connection changed (both `sameconn.py` runs identical):
+
+- Firm now, each a `?` item of runs 1-4: the tie of `_ci_n`'s load (the stem drawn `?P` is not there: the plate
+  and the n2 trunk are one poly); load 3's tie (`_nx_g`); load 4's arm (`_nx_n`); `_m` onto the gate of `_m_n`'s
+  pull-down (the box moved 3-8 px to its outline under the thin line x 12767-12782); the jog of the `_q_buf` strip.
+- **So in all 28 copies `_ci_n`, `_co`, `_nx_n`, `_nx_g` = NOR(`_nx_n`, L3), `_m_n` and the bit lines are firm**
+  (`sl2_nx_g` = NOR(`sl2_nx_n`, `sl_l3`), `sl2_co` = NOR(`sl2_ci_n`, `sl2_q_n`): FIRM). Still marked: `_q_n` = NOT
+  `_q` and `_q_buf` (load 2's tie) and `_d` = NOT `_m_n` (its load's tie and two `?D`).
+- Believed to the extent the notes say (F1-F3): poly is not seen through the 8-12 px band where it enters a tie
+  box; drawn firm by the standard AMB-026's ties were read to.
+- Review round 3 (one full review of the batch, 24 images): no findings that change a connection; three
+  geometry or comment findings confirmed and fixed (na's west edge at x 12543; two comments).
+
+Applied from the handoff:
+
+- **Master list.** `mra`'s Queue row carries the handoff's status line, and was cut to the length rule, being
+  touched (6,111 characters to 804; the row as it was: `git show 12cb6da3:notes/work-packages.md`, line 219; its
+  run-by-run text is in `notes/blocks/mra.md` and in this journal's entries for `mra` run 5 and `bd1` run 5;
+  its two remarks that are in no other list are kept in the row: runs 1-4 have had no independent review, and
+  `rst_cnt`'s row ends 630 px from `busl`'s port). `eof`'s row: item 2 of the user's list done but for two ties,
+  next item 3 (`wl_h1`'s source). **R63 extended** to the thin line x 12767-12782 over `mgate`'s box in every
+  row (region 12755-12790 x 7130-16940), and cut (1,459 characters to 1,373: five columns).
+- **AMB-074**, new: load 2's tie in the cell, two readings, both with the gate on `_q_n` (the handoff offered the
+  text "if the register wants an entry"; entered, because `_q_n` and `_q_buf` are marked by it in all 28 copies).
+- **Trap 24**, one sentence: a median over rows flattens a narrow colour step (a 19-row median turned a greenish
+  fall at a tie box's edge into red equal to green, corrected by the review); read single rows too. No Re-read
+  item for it: the handoff names no earlier block whose reading rests on such a median, and none was looked for.
+- **`notes/blocks/eof.md`** (Not done, item 2: done except the two ties; the next there is item 3) and
+  **`notes/blocks/ur.md`** (a Corrections section: which of the cell's equations are firm now).
+- Floor plan and ports: no change. `notes/operation.md`: the tracer's rows for the cell and the count of firm
+  equations are on main; not edited here.
+
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary (`out/hd6845s.svg`, `out/netlist.json`,
+`out/report.txt` changed: geometry of the cell's five items). Coverage 74.0% traced, 99.9% in some package region,
+0.4% untraced and in no Queue row (unchanged). Progress line appended.
+
+**Not done:** no further run was started. `eof` and `mra` are both unclaimed. Next by the user's order: `mra`'s
+load 2 tie (AMB-074) and `_d`'s load; then `eof`'s item 3, `wl_h1`'s source.

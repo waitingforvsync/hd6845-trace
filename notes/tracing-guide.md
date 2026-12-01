@@ -425,7 +425,10 @@ Traps, all of them real:
    than the strip (`rdp3_lat`'s was 34 in the trace and is 70: R22), and a pull-down under a
    rail can continue as a separate patch on the rail's other side (R23). Found 2026-11-17.
    Also, the other way round: a cell that will not read in single rows may read at once on a
-   sub-pixel-aligned median of its copies (`tools/cdp1_sr.py`). And a buried contact's centre does not
+   sub-pixel-aligned median of its copies (`tools/cdp1_sr.py`). But a median over rows flattens a
+   narrow colour step: a 19-row median turned the greenish fall at a tie box's edge into red equal to
+   green, and the tracer read "no green" there until the review corrected it (`mra` run 6, 2026-12-01):
+   read single rows too before saying a colour is absent. And a buried contact's centre does not
    look like poly from above: poly on bare silicon reads plain in chip 1's metal shot (red equal to
    green) and less orange in chip 2's, between two dark bands of 10-12 px, so a poly followed by colour
    along its centre "ends" at every buried contact it passes through. `eof` run 44 read two polys, each
