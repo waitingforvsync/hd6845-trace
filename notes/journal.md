@@ -5531,3 +5531,70 @@ Applied from the handoff:
 
 **Not done:** no further run was started. `eof` and `mra` are both unclaimed. Next by the user's order: `mra`'s
 load 2 tie (AMB-074) and `_d`'s load; then `eof`'s item 3, `wl_h1`'s source.
+
+## 2026-12-01 18:41 UTC  Handoff: `eof` run 86, `wl_h1` is R7's match (the fourth agent-invoked run)
+
+The owner asked for `/trace6845` on a new agent. Started as the three before it (one fresh general-purpose agent,
+`model: "fable"`, the prompt only to invoke the skill). It took `eof`, the first Queue row and unclaimed, at item
+3 of the user's list of 2026-11-30 (claimed 17:53 UTC, merged c29f5429 at 18:32 UTC, handoff 18:35 UTC, claim
+released, worktree removed; times from `git log`): 114 tool calls, about 43 minutes. Gate PASS, only
+`claude-fable-5-2` seen.
+
+One handoff file. Full extraction after it **2,467 nets (one fewer: the join)**, 4,970 transistors, 0 errors, 0
+warnings; 1,169 of 1,497 equations firm (unchanged); 954 uncertain items (unchanged); 77 nets joined only through
+uncertain items; 81 undriven nets (from 82). Spot checks of three overlays of the new poly (both stripped shots of
+chip 2 and the clean shot at 5x; `cache/scratch/refresh/h86_a.png`, `h86_b.png`, `h86_c.png`): the corner
+(11984,6824), where the column and the row lie on one poly that turns; the east end at x 13340-13350, where the row
+runs on into `rdp1`'s; and the row at x 12600-12700, a band at y 6814-6834 between two dark lines. A look at the
+drawing, not a second review.
+
+What it establishes (from the tracer's notes; marks as there):
+
+- **`wl_h1` is R7's match, `rc_eq_r7`** (traced, firm; piece `h1e`, two poly rectangles, no transistor, no
+  uncertain item). The poly north of band H1's east pad runs up as a column x 11976-11992 to a corner
+  (11984,6824), and from there one row y 6814-6834 runs 1,370 px east, lengthwise under the mid-right array's
+  L-shaped VCC rail and across the wiring channel's six tracks (no contact, no branch, no crossing diffusion),
+  onto `rdp1`'s row from the comparator's strip.
+- The net's only loads are latch a's two gates in `tl5`: `tl5_w3364` = NOT `rc_eq_r7`, `tl5_w3550` =
+  NOT((`clk_lc` AND `rc_eq_r7`) OR `tl5_w3680`), both FIRM. **Believed, not traced: this is where vertical sync
+  starts.**
+- Two re-reads, no shape moved: `rdp1`'s exit box of R7's comparator under the top end of `rc0`'s line (no
+  contact); and, for item 4, the gate join of `bd1`'s pass transistor on the R0 match from T1's gate to
+  `trunks`' contact (13715,16562) (piece `t1g`: as drawn).
+- Uncertain (the block's Ambiguities 284-286; none changes a connection): the 6-8 px strip between the row and
+  the large diffusion on `wl_h0`, read as field; "no contact" at `rdp1`'s exit box rests on comparison with R6's
+  box and the absence of a hole; `trunks`' route of `ck_out` west of (13715,16562) not re-read.
+- Review round 103 (one full review of the batch, 26 images): no findings that change a connection; one geometry
+  finding, in `rdp1`'s own shape (below).
+
+Applied from the handoff:
+
+- **Master list.** `eof`'s row carries the handoff's status line. `rdp1` (continue): `rc_eq_r7` done; R5's and
+  R3's matches remain; and the geometry finding entered there as a task (R7's comparator strip `D
+  13378,6896:16144,6918` steps at the exit's neck where it is drawn straight; the row `P 13340,6812:13556,6828` is
+  6 px narrow on its south side; R6's strip not looked at). **Not applied to `trace/rdp1.txt`**: the handoff
+  proposes it, no one holds `rdp1`, and a change to a trace file goes through a claim and `sameconn.py`, not
+  through the bookkeeping of a handoff.
+- **R4** (`trunks`): `ck_out`'s rail x 13715 from the contact (13715,16562) north to the pad (13713,15931) is read.
+  The row was 4,636 characters; its status (4,330) is moved whole, one paragraph for each addition, into
+  `notes/blocks/trunks.md`, "Re-read R4: state", with the new paragraph, and the row now gives what is read and
+  what is left in short (1,102 characters with its five columns) and points there. Nothing was dropped.
+- **Corrections sections** in `notes/blocks/rdp1.md`, `wl.md`, `tl5.md`, `busl.md`, `bw.md`: `wl_h1`'s source is
+  no longer open; it is R7's match.
+- Ambiguities: none for the register. Re-read items: none new.
+- Floor plan: `floorplan.d/eof.txt`'s new route line replaces no coarse block; `floorplan.txt` unchanged. The
+  rebuilt `out/floorplan.jpg` was not looked at for overlapping labels.
+- `notes/operation.md`, `notes/signals.md`: the tracer's changes are on main; not edited here.
+
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary. Coverage 74.0% traced, 99.9% in some package
+region, 0.4% untraced and in no Queue row (unchanged). Progress line appended.
+
+**Not done:**
+
+- **The rename `wl_h1` -> `rc_eq_r7`** is the refresh's (`@alias rc_eq_r7 wl_h1` in `trace/eof.txt`; the
+  extraction already prints `rc_eq_r7`; `busl`'s and `tl5`'s ports at (5453,6350) still meet under the old
+  name). `tl5` is claimed and in flight: after the rename its branch runs `tools/rename.py wl_h1 rc_eq_r7`.
+- A refresh is due: four handoffs since the last (2026-11-30 18:44 UTC), 111 more firm equations, this rename.
+  Not run here: the owner asked for tracing runs, not for a refresh.
+- No further run was started. `eof` and `mra` are unclaimed. Next: `mra`'s load 2 tie (AMB-074) and `_d`'s
+  load; in `eof`, the pair that `tl5_w3245` sets, on to VSYNC, and `wl_h0`'s source.

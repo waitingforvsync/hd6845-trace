@@ -3972,3 +3972,9 @@ detail; where one names something of this list as undrawn, this list is the curr
 - Where these notes cite AMB-017 ("the counters' `_m`/`_mb` pass gates and the RA force ..."): the entry is
   resolved; the line is low outside reset. The reviewer of run 81 did not re-read this package's wire east of
   (6146,6847).
+
+## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
+
+- Piece `ha` ("What `wl_h1` is is not ..."; the `wl_h1` row "believed" to go east across the datapath): **`wl_h1`
+  is R7's match, `rc_eq_r7`** (`eof` run 86, piece `h1e`; firm): from `wl`'s band H1 its poly runs north to
+  (11984,6824) and east along y 6814-6834 onto `rdp1`'s row from R7's comparator.

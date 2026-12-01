@@ -1529,3 +1529,10 @@ shift within 6 px (the reviewer's control), where under W it has them on 42-45 r
   the earlier Not done list above.
 - The dark stretches of W under 12 px (bars of single edges) were not read one by one; the whole-length test covers
   them (neither chip without a line on more than 2 rows running).
+
+## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
+
+- Wherever these notes call latch a's data `wl_h1` and its source open: **it is R7's match, `rc_eq_r7`** (`eof` run
+  86, piece `h1e`; `notes/blocks/eof.md`, "Run 86"; firm): `tl5_w3364` = NOT `rc_eq_r7`, `tl5_w3550` = NOT((`clk_lc`
+  AND `rc_eq_r7`) OR `tl5_w3680`). The name `wl_h1` is an alias (`@alias rc_eq_r7 wl_h1` in `trace/eof.txt`) until
+  the refresh renames it; a branch in flight then runs `tools/rename.py wl_h1 rc_eq_r7` after merging main.

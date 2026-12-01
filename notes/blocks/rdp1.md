@@ -100,3 +100,18 @@ Seen, not drawn:
 ## Not done
 
 Listed under Status. The routing zone deserves a full pass at 2.5x (about forty wires).
+
+## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
+
+- Status, "Not done: where ... `rc_eq_r7` (leaves west along y 6820) go", and the routing zone, "one more at y 6820
+  (R7's match line going out west, by the cell's exit; not followed)": **followed by `eof` run 86** (piece `h1e`;
+  `notes/blocks/eof.md`, "Run 86"; review round 103). The row runs west as one poly, y 6814-6834, to a corner
+  (11984,6824), then south onto `wl`'s band H1, and is the data of latch a of `tl5` (`tl5_w3364` = NOT `rc_eq_r7`,
+  `tl5_w3550` = NOT((`clk_lc` AND `rc_eq_r7`) OR `tl5_w3680`), both firm). Still not followed: `sl_eq_r5` beyond
+  its first gate, `hsw_eq_r3`.
+- The exit box of R7's comparator lies under the top end of `rc0`'s line: re-read by that run, no contact (by
+  comparison with R6's box and the absence of a hole: `eof`'s Ambiguity 285).
+- Geometry, not changed in `trace/rdp1.txt` (review round 103, confirmed; no connection differs; a task in this
+  package's Queue row): R7's comparator strip `D 13378,6896:16144,6918` is drawn straight; west of the exit's neck
+  the diffusion lies at y ~6910-6927 (x 13425-13562), east of x 13562 at y ~6888-6903. The row `P
+  13340,6812:13556,6828` is 6 px narrow on its south side (the row is y 6814-6834). R6's strip was not looked at.
