@@ -281,7 +281,7 @@ vcc            M      12930-12982,6830         -    piece hswl3: the VCC metal o
 vcc            M      12930-12982,7135         -    piece hswl3: the same metal onto mra's rail (M 12957,7130 y17060)
 # run 77: piece s4068 (tl4_w4068 = the output of the inverter below latch C)
 tl4_w4068      M      5793-5807,6350           out  piece s4068: onto tl6's track U2 (M 5799,4980 y6350; its port at the same place); the loads are in tl1, tl4, tl5
-tl4_w4068      M      5967-5981,8067           in   piece s4068: onto lc2's thin metal (M 5974,8097 y8067, its name lc2_w9124; its port at the same place); the driver is the inverter below latch C
+tl4_w4068      M      5967-5981,8067           in   piece s4068: onto lc2's thin metal (M 5974,8097 y8067; its port at the same place); the driver is the inverter below latch C
 # run 78: pieces s7733 (lc1_w7733 = latch B's Na), stb and u7900 (ral_stb = NOR(lc1_w7733, clk_w))
 lc1_w7733      P      6240,7552-7570           out  piece s7733: onto lc1's row (P 6290,7561 x6240; its port at the same place); the load is lc1's gate E1
 lc1_w7733      M      5510-5522,8067           in   piece s7733: onto lc2's metal (M 5516,8067 y8330, the wire lc2 called w8341; its port at the same place); the driver is latch B's node Na

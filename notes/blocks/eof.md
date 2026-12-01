@@ -1982,9 +1982,9 @@ port (5799,6350), the track U2 leaving the top-left logic south.
   south over the rows of `rst_c` and `lc1_w7733` (no contact) onto a pad with a contact (5711,7606); a poly
   row y 7597-7613 hops east under a wide metal (no contact) to a second pad with a contact (5841,7607), whose
   metal runs east to a corner (5974,7607) and south as the thin metal x 5967-5981 through cluster E. That
-  thin metal is the one `lc1` listed as "through, not drawn" and, from y 8067 south, `lc2`'s `lc2_w9124`:
+  thin metal is the one `lc1` listed as "through, not drawn" and, from y 8067 south, `lc2`'s thin metal:
   the output of the inverter below latch C.
-- **So `tl4_w4068` = NOT `lc2_w8822`** (extracted; `@alias tl4_w4068 lc2_w9124`; **marked**: the join rests
+- **So `tl4_w4068` = NOT `lc2_w8822`** (extracted; `lc2`'s own label of the metal, w9124, was an alias until the refresh of 2026-12-01; **marked**: the join rests
   on five stretches where the thin metal passes over a tie box and neither metal shot shows it, two drawn
   here as `?M` (y 7705-7750 over gate E1's load tie, y 7986-8022 over the tie of latch D's upper unit;
   Ambiguity 248) and `lc2`'s three (its Ambiguity 6)). `lc2_w8822` is latch C's node Na: `lc2_w8822` =
@@ -2003,7 +2003,7 @@ port (5799,6350), the track U2 leaving the top-left logic south.
   `tl1_w6022`, and `rcs_bc3460` = NOR(`clk_tl`, `rcs_e3`, `rcs_e4`, `tl5_w4937`) can be high only outside
   the late step pulse. **It carries the scan line step, not a condition of the frame** (believed from the
   equations): of `rcs_bc3460`'s four inputs this one only keeps the gate low during the late step pulse.
-- **Checks**: full extraction 2,527 nets (2,528 before: `lc2_w9124`'s net is `tl4_w4068`'s), 4,935
+- **Checks**: full extraction 2,527 nets (2,528 before: the net of `lc2`'s inverter output is `tl4_w4068`'s), 4,935
   transistors, 0 errors, 0 warnings; `tools/unsure.py --equations tl4_w4068`: DEPENDS (without the `?` items
   the net has no driver); `tools/unsure.py`: `tl4_w4068` in 4 pieces without the uncertain items;
   `tools/signals.py`: 0 names outside the glossary, 0 open joins.
@@ -2393,7 +2393,7 @@ Run 85 (richtw1's session, Claude Fable 5.2; 2026-12-01; merged d5ab46cd).
 | `t10484`, the thin metal x 10477-10491 (run 70; wiring) | x 10477-10491, y 16238-17766 | metal y 16277-16501, y 16537-16977 (`eof_w16213`) and y 17015-17458, y 17492-17717, y 17754-17766 (`lc2_w8450`); `?M` over the boxes at y 16238-16279, y 16499-16539, y 17456-17494, y 17715-17756; nothing at y 16977-17015 |
 | `o734`, `eof_w17734`'s wire to the clock block's bus piece (run 71; wiring) | the metal x 10434-10448, y 18010-18307; x 10464-10914, y 18280-18314; x 10880-10914, y 18306-18484 | the thin metal on south to a corner (10441,18300) and an arm east onto the pad (10482,18297) (contact); the poly row y 18288-18306 east over field under the VSS rail x 10548-10598, the VCC rail x 10722-10770 and the thin metal x 10804-10817 to x 10907; a column x 10889-10907 south under bus line L4 (y 18375-18393) and the bus metal y 18420-18438 into the pad (10895,18468) (`trunks`' contact; bus line L6's left piece east to gate g5 of the clock block) |
 | `hswl3`, the driver of the 4-bit counter's line L3 (run 76) | x 12094-12985, y 6851-7117; the line's metal x 12580-12616, y 7080-7400 | line: metal from `mra`'s x (12587,7400) by a step at y 7378 to x 12603-12615, north to y 7086, east onto the pad (12634-12672, 7062-7100) with a contact (12651,7083); the pad's poly y 7072-7094 east to the box (12700-12724, 7062-7092). First inverter: gate row y 6899-6921 (x 12600-12808) over the diffusion column (12752-12802, 6853-6957) with the rail contact (12768,6873); drain neck (12716-12760, 6938-6952) to the box (12700-12724, 6938-6968); drain east (12795-12822, 6930-6957) into the strip (12816-12835, 6932-6978; x 12823-12835 at y 6903-6936) and (12816-12878, 6956-6980); tie box (12852-12882, 6953-6984); plate (12841-12932, 6887-6950) over the strip (12826-12945, 6903-6924); VCC box (12938-12985, 6900-6955), contact (12950,6925). `wl_h0`: row y 6943-6964 (x 12355-12625), its end north (12601-12624, 6905-6950), box b1 (12596-12626, 6899-6924), tail (12520-12622, 6903-6921), large diffusion (12094-12525, 6851-6932). `wl_h0_n`: block (12644-12722, 6942-6965), column (12644-12667, 6942-7052), band (12580-12667, 6986-7008), leg (12580-12602, 6986-7052), box b2 (12576-12604, 7030-7054), tail (12520-12600, 7033-7051), large diffusion (12094-12525, 6999-7085), gate row y 7028-7052 (x 12644-12853). Second inverter: diffusion (12700-12833, 7008-7076) with the contact box (12752-12802, 6987-7015) and contact (12769,7005), SW tail (12700-12742, 7052-7090), drain east (12810-12838, 7058-7084), a neck over the tie box (12834-12876, 7062-7077) and (12872-12888, 7062-7084), tongue (12838-12864, 7070-7102) under the tie box (12836-12866, 7074-7106), the plate's foot (12840-12930, 7096-7117), plate (12895-12932, 7003-7117) over the band (12880-12945, 7019-7087), VCC box (12938-12985, 7018-7086), contact (12953,7050). Rails: VSS x 12696-12744 from y 6820, widened to x 12692-12806 at y 6848-7135, to y 7140; VCC metal x 12930-12982, y 6830-7135. Four transistors: 50/22, 21/91 (load), 133/24, 68/37 (load) |
-| `s4068`, `tl4_w4068` from the top-left logic to its driver (run 77; wiring) | the metal x 5793-5807, y 6340-7484; y 7470-7484, x 5706-5807; x 5706-5720, y 7470-7612; pads and hop x 5696-5859, y 7591-7621; the metal y 7600-7614, x 5841-5981; the thin metal x 5967-5981, y 7600-8075 | `tl6`'s track U2 on south over the poly rows of the band and `lc1`'s crossing field (no tap), a corner west and south over the rows of `rst_c` and `lc1_w7733` (no contact) to pad 1 (contact (5711,7606)); poly row y 7597-7613 east under a wide metal (no contact) to pad 2 (contact (5841,7607)); metal east and south as the thin metal through cluster E onto `lc2`'s `lc2_w9124`; `?M` at y 7705-7750 and y 7986-8022 (Ambiguity 248); `@alias tl4_w4068 lc2_w9124` |
+| `s4068`, `tl4_w4068` from the top-left logic to its driver (run 77; wiring) | the metal x 5793-5807, y 6340-7484; y 7470-7484, x 5706-5807; x 5706-5720, y 7470-7612; pads and hop x 5696-5859, y 7591-7621; the metal y 7600-7614, x 5841-5981; the thin metal x 5967-5981, y 7600-8075 | `tl6`'s track U2 on south over the poly rows of the band and `lc1`'s crossing field (no tap), a corner west and south over the rows of `rst_c` and `lc1_w7733` (no contact) to pad 1 (contact (5711,7606)); poly row y 7597-7613 east under a wide metal (no contact) to pad 2 (contact (5841,7607)); metal east and south as the thin metal through cluster E onto `lc2`'s thin metal from the inverter below latch C; `?M` at y 7705-7750 and y 7986-8022 (Ambiguity 248; firm since run 84); `lc2`'s own label w9124 was an alias until the refresh of 2026-12-01 |
 | `m5974`, `m10484`, `m5626`: three thin metals across their boxes (run 84; a re-read, no shape moved) | x 5967-5981, y 7705-8872 (five stretches; three in `trace/lc2.txt`); x 10477-10491, y 16238-17756 (five); x 5618-5634, y 8888-8942 (one, in `trace/lc2.txt`) | eleven `?M` drawn `M`: `tl4_w4068`'s wire from the inverter below latch C, and latch B's data line (`eof_w16213` = NOT `rst_lat`), are firm wires |
 | `h1e`, R7's match line from `rdp1`'s row to band H1 (run 86; wiring) | x 11974-11994, y 6814-6940; x 11974-13350, y 6814-6834 | poly column from `wl`'s poly end (11968-11990, 6930-6990) north under the wide metal y 6880-6938 to a corner, then one poly row east under the L-shaped VCC rail (x 11995-12462), the array's VSS rail x 12697-12744, the VCC metal x 12930-12982 and six channel tracks (x 13077-13337) onto `rdp1`'s row `P 13340,6812:13556,6828`. No contact, no branch, no transistor. `rc_eq_r7` (the band's own name, h1 in `wl`, was an alias of it until the refresh of 2026-12-01) |
 
@@ -8378,8 +8378,8 @@ rests on the four points above and on the same picture at `lc3`'s two boxes.
 = NOT `eof_w16213` FIRM** (was DEPENDS): the data inverter of latch B takes NOT `rst_lat` on a firm wire. Latch B's
 own equations (`lc1_w7733` = NOT((`clk_lc` AND `eof_w16213`) OR `lc2_w8215`)) still depend on the cell's ties.
 1,059 of 1,497 equations firm (from 1,058); uncertain items 1,137 -> 1,126; full extraction 2,468 nets, 4,970
-transistors, 0 errors, 0 warnings (unchanged). The names stay (`@alias eof_w16213 lc2_w8450`, `@alias lc2_w8450
-lc3_m5626`, `@alias tl4_w4068 lc2_w9124`): merging them is the refresh's.
+transistors, 0 errors, 0 warnings (unchanged). The names stayed (three alias lines: `lc2`'s and `lc3`'s labels of latch B's data line onto `eof_w16213`, and `lc2`'s
+label of the inverter's output onto `tl4_w4068`): merged by the refresh of 2026-12-01.
 
 **Not re-read**: the firm stretches between the boxes; the end pads; `regs`', `bl0`'s, `busl`'s and `lc3`'s parts
 of latch B's data line (R56); `lc3`'s two boxes under x 5626 as items of their own (drawn firm by `lc3`; used here as
@@ -8888,7 +8888,7 @@ driver lies; the other three lead to the loads.
 | `vss` | metal | (12696-12744, 6820) and (12696-12744, 7140) | - | piece `hswl3` (run 76): the mid-right array's VSS rail over the unit; runs on north, and south onto `mra`'s rail (drawn from y 7265) |
 | `vcc` | metal | (12930-12982, 6830) and (12930-12982, 7135) | - | piece `hswl3` (run 76): the VCC metal over the two loads' contacts; runs on north, and south as `mra`'s rail (drawn from y 7130) |
 | `tl4_w4068` | metal | (5793-5807, 6350) | out | piece `s4068` (run 77): onto `tl6`'s track U2 (`M 5799,4980 y6350`; its port at the same place): the loads are in `tl1`, `tl4` and `tl5` |
-| `tl4_w4068` | metal | (5967-5981, 8067) | in | piece `s4068` (run 77): onto `lc2`'s thin metal (`M 5974,8097 y8067`, its name `lc2_w9124`; its port at the same place): the driver is the inverter below latch C |
+| `tl4_w4068` | metal | (5967-5981, 8067) | in | piece `s4068` (run 77): onto `lc2`'s thin metal (`M 5974,8097 y8067`; its port at the same place): the driver is the inverter below latch C |
 
 | `lc1_w7733` | poly | (6240, 7552-7570) | out | piece `s7733` (run 78): onto `lc1`'s row `P 6290,7561 x6240` (its port at the same place): the load is `lc1`'s gate E1 |
 | `lc1_w7733` | metal | (5510-5522, 8067) | in | piece `s7733` (run 78): onto `lc2`'s metal `M 5516,8067 y8330` (the wire `lc2` called w8341; its port at the same place): the driver is latch B's node Na |
@@ -8906,7 +8906,7 @@ Run 75: three ports for piece `rcl3` (above); `eof_w16432`'s port (10850, 18420-
 
 Run 76: four ports for piece `hswl3` (above).
 
-Run 77: two ports for piece `s4068` (above); both meet the neighbour's port at the same place (`tl6`'s `tl4_w4068`, `lc2`'s `lc2_w9124`).
+Run 77: two ports for piece `s4068` (above); both meet the neighbour's port at the same place (`tl6`'s and `lc2`'s, both `tl4_w4068` since the refresh of 2026-12-01).
 
 Run 78: six ports for pieces `s7733`, `stb` and `u7900` (above); four meet a neighbour's port at the same place (`lc1`'s `lc1_w7733`, `lc2`'s port of the same net (then the wire it called w8341) and `vss`, `tl6`'s `ral_stb`); `lc2` has no port for its thin metal `clk_w` at (5756,8067).
 
