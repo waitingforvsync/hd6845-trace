@@ -282,14 +282,19 @@ M 5558,8480 y8607 x5626 y8890 w=16          # west: latch B's data metal, south 
 # boxes under this metal. The box is as wide as the metal: no line on its centre rows is certainly the metal's own. No shape moved.
 M 5626,8888 y8942 w=16                     # over the output box (5608-5640, 8904-8930): NO CONTACT (eof run 79, 2026-11-30: the box is the inverter's buried-contact output box, the same build and the same look in all four shots as lc3_inv's two boxes 428 and 521 px south under this same metal, which lc3 reads as no contact; one metal on all three would short lc1_w7170 to its own inverse). Both metal shots are dark over it but for a bright spot (y 8906-8916): it was uncertain metal (tracing guide, trap 27) until eof run 84
 M 5626,8940 y9256 w=16                      # ... and on south into lc3 (lc3_m5626)
+# The four stretches y 8114-8548, 8932-8984, 9007-9110, 9140-9256 below: firm since eof run 85 (2026-12-01; were ?M: "inside latch B it is
+# dim and 5 px west of its line", "neither metal shot passes the metal test over the load's box and over rows 2-5"). Re-read at their own
+# places (notes/blocks/eof.md, "Run 85"): the metal's two edge lines (x 5745 and x 5768) stay on their line through all four in both metal
+# shots, where the clean shot has no such pair; the body is dim where the metal lies half over a lengthwise edge (trap 19), and dark for 14 px
+# or more only at eleven places (boxes and row edges); no hole between the lines in the stripped shots, no pad. No shape moved.
 M 5756,8067 y8114 w=14                      # east: from lc1 through latch B and over this column into lc3 (clk_w); no contact found on it in the strip
-?M 5756,8114 y8548 w=14                     # inside latch B it is dim and 5 px west of its line
+M 5756,8114 y8548 w=14                      # through latch B, over its two units' boxes (the same places of tl1_ub / tl1_ua as thin metal W in the master)
 M 5756,8548 y8932 w=14
-?M 5756,8932 y8984 w=14                     # south of latch B neither metal shot passes the metal test over the load's box and over rows 2-5
+M 5756,8932 y8984 w=14                      # over the west half of the upper load's tie box
 M 5756,8984 y9007 w=14
-?M 5756,9007 y9110 w=14
+M 5756,9007 y9110 w=14                      # over the east ends of rows 2 and 3 and the column's east edge (no contact on either row)
 M 5756,9110 y9140 w=14
-?M 5756,9140 y9256 w=14
+M 5756,9140 y9256 w=14                      # over the east ends of rows 4 and 5 (no contact on either row)
 N M 5756,8090 clk_w
 N M 5756,9125 clk_w
 # -- the inverter: drain A, a band under the rail above row 1 with a narrow arm west to a contact box under the west
