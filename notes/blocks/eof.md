@@ -29,7 +29,8 @@ them; the per-run summaries of runs 1-85 follow as the record.
   R0 match (piece `t1g`: `ck_out`'s rail, its pad, the row and bar L are as drawn).
 - Full extraction with run 86: 2,467 nets (one fewer: the join), 4,970 transistors, 0 errors, 0 warnings; 1,169 of
   1,497 equations firm; 954 uncertain items; 77 nets joined only through uncertain items (all unchanged).
-- Review of run 86: under Review, round 103.
+- Review of run 86: round 103, one full review of the batch: no findings that change a connection (one geometry
+  finding in `rdp1`'s strip, which steps at the exit; in the handoff).
 
 ## Run summaries, runs 1-85 (the record; the current state is under Status above)
 
@@ -8664,7 +8665,9 @@ Survey and every number with its command: `cache/scratch/eof/survey.md` ("Run 86
 rows below, before reviews; no shape moved). The join `wl_h1` = `rc_eq_r7` rests on it, so it was read at its own
 place (trap 17). The row turns south at x 13535-13555 (orange in both metal shots to y 6851, `px.py col 13545 6806
 6926 3 all`), enters a heavy-outlined box (frame y 6854-6866, centre y 6869-6878, lower bar y 6881-6884), and the
-diffusion runs on south (neck y 6887-6893) into the comparator's strip (y 6896-6918, cream under the metal). The
+diffusion runs on south (neck y 6887-6893) into the comparator's strip (cream under the metal). The strip steps
+there: west of the neck it lies at y ~6910-6927 (x 13425-13562), east of x 13562 at y ~6888-6903, and the neck's
+region joins the two; `rdp1`'s straight rectangle y 6896-6918 overlaps both (review round 103; geometry only). The
 top end of the counter line `rc0` (x 13530-13552, from about y 6862) lies on the box: Ambiguity 285 (no contact:
 the same picture as R6's exit under the same metal, and no hole). Views `r86_r1`, `r86_r2` (5.3x, four shots),
 mosaics `r86_m1` (metal) and `r86_m2` (clean): R7's exit, R6's exit, and the line's top end in the next slice,
@@ -11658,7 +11661,9 @@ Run 86: two ports for piece `h1e`, each onto a neighbour's drawn poly (neither n
    16534 13746 16596 2 --acid`: B-D across x 13708-13722 in chip 2, A-B across x 13708-13714 in chip 1), a pale
    centre in chip 2's stripped shot (4-A inside F), and in the clean shot red minus green 0-16 at x 13704-13710 with
    no greener sample. Kept as a contact (trap 26's converse: a widened pad with a ring in both chips and the chip-2
-   stripped shot as the second look). West of it `trunks`' route (the wide poly row to the trunk x 13122-13143 and
+   stripped shot as the second look). **Review round 103 adds what was missing: chip 1's fringed stripped shot is
+   green there (117-129/156-178), like `bd1`'s tap (13717,16496) and unlike the plain crossing at y 16238.** West of
+   it `trunks`' route (the wide poly row to the trunk x 13122-13143 and
    bus line L3) was not re-read: R4.
 
 ## Review
@@ -16412,6 +16417,58 @@ The fixes are to the notes only. Connections before and after them:
 `.venv/bin/python tools/sameconn.py 4d98c314`: `connections identical`
 
 Round 102: no findings that change a connection.
+
+### Round 103 (run 86: pieces `h1e`, `rdp1`'s exit, `t1g`; a full review of the batch; 2026-12-01, reported 19:28 +0100 after 16 minutes; reviewed at acbe522b)
+
+One fresh agent (general-purpose, Claude Fable 5.2), 26 images in `cache/scratch/eof/review-103/`. Told to suspect:
+for `h1e` the corner at the rail's west end (one poly or two), a contact between the L-shaped rail and the row
+(chip 2's two dark spots and any other), the six channel tracks (trap 10, and the clean shot's rings in the gaps), the
+dim patch under the wide metal over the column, the stretches read with text tools only, the east join; for
+`rdp1`'s exit the bright centre under the counter line's top end, the neck onto the strip, the poly into the box;
+for `t1g` the 17 px without metal south of the pad, the contact (13715,16562) without a green hole, the join of the
+row to the bar.
+
+**Checked and found correct** (the reviewer; 4.3x to 5.9x, two shots or more at each): the corner is one poly (rows
+y 6822-6826 at 1 px in all three stripped shots: poly, one dark line of 5-7 px at the rail's edge, poly; `a1_corner`);
+no contact of the rail on the row (chip 2's spots are bright in chip 1's metal shot and solid poly in all three
+stripped shots; text maps of x 11990-12470; `b1_rail`); the six tracks keep their width over the row with no ring,
+and the row is orange through every gap in three shots (`c1_chan`); no contact and no pad under the wide metal
+(`d1_wide`, `d2_wide`); the open stretches unbroken with field on both flanks (chip 2's stripped shot red minus
+green -6 to 7 against 19-20 on diffusion), no diffusion crossing under the rails x 12697-12744 and x 12930-12982
+(`e1_row`, `e2_row`, `x1_rail12720`, `x2_rail12956`; `railprof.py`); the east join is the same row at the same y
+through to the corner x 13545 (`f1_east`, `f2_east`); both pads of `wl`'s strap are contacts (`w1_strap`); R7's
+exit box and R6's are the same picture in four shots and the next slice's metal end is plain (`g_metal`,
+`g_metal1`, `g_acid1b`, `g_acid`), no hole at the centre in either chip-1 stripped shot, the bars south of the
+centre are the box's ring (they occur at R6 too); `t1g`'s pad carries the metal (12-14 px dark south of the centre
+against 12 px on the ring's north side, the clean shot's protected colour continuous, a green hole in chip 1's
+fringed shot); the rail is one metal (`u1_taps`, `u2_railN`, `u3_railS`); **the contact (13715,16562) is real: chip
+1's fringed stripped shot is green there (117-129/156-178), like the tap (13717,16496) and unlike the plain
+crossing at y 16238** (evidence Ambiguity 286 lacked; written into it); the row and the bar are one poly (rows
+y 15926, 15933 in both metal shots and chip 2's stripped shot; `t1_gate`, `t2_gate`); the bar's top (13820,15888) is
+solid poly in all three stripped shots; `unsure.py --names rc_eq_r7`: 0, the three equations FIRM.
+
+**Finding** (one; geometry only, in `rdp1`'s shape, not this run's):
+
+1. **`rdp1`'s `D 13378,6896:16144,6918` is drawn straight; at the exit the strip steps.** West of the neck the
+   diffusion lies at y ~6906-6927 (x 13425-13562), east of x 13562, under the rail, it is the band y ~6885-6906; the
+   neck's region joins both (neither metal shot has an edge line in the gap x 13556-13574 on rows y 6897 and y 6900,
+   row y 6918 has one at x 13566-13568 in both; `h2_neck`, `h4_strip`, 4.3x). Same net; the notes' "strip (y
+   6896-6918)" was inexact. **Confirmed** (the tracer: `px.py col 13490 6878 6934 3 metal,acid1b`: field to y 6899,
+   outline y 6902-6908, diffusion y 6911-6926; `col 13600 6874 6930 3`: outline y 6880-6886, diffusion y 6889-6901,
+   outline y 6904-6910; `eof_edges.py h 6897 13540 13590`, `h 6918`: the line x 13563-13569 on row 6918 only).
+   **Geometry only**: `rdp1`'s rectangle overlaps both bands and the neck, the extraction's net is the same. Not
+   changed here (`rdp1`'s file; it does not block this piece): in the handoff as a correction for `rdp1`. "Run 86"
+   now gives the strip's two heights.
+
+**Could not check** (the reviewer): the 5-7 px under the rail's own edge line at the `h1e` corner and at the
+row-to-bar join (read as one poly because there is no room for a gap); the poly through the top frame of R7's box;
+the strip east of x 13580; `trunks`' route west of (13715,16562) and the path west of `wl`'s strap.
+
+The fixes are to the notes only. Connections before and after them:
+`tools/t.sh eof sameconn.py acbe522b`: `connections identical`
+`.venv/bin/python tools/sameconn.py acbe522b`: `connections identical`
+
+Round 103: no findings that change a connection.
 
 ## Not done
 
