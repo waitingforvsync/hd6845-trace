@@ -220,12 +220,17 @@ C 6211,9082
 P 6140,9117:6158,9137
 P 6151,9106:6187,9141
 C 6168,9124
+# The three stretches y 8833-8872, y 8727-8759 and y 8097-8136: firm since eof run 84 (2026-12-01; each was ?M,
+# tracing guide, trap 27). Re-read at their own places (notes/blocks/eof.md, "Run 84"): the metal's two edge lines
+# (x 5963, x 5985) on the rows of each stretch in both metal shots (tools/eof_r84_m.py c), where the clean shot has
+# no such pair (the tl1_ua tie boxes lie 7 px east of the metal: x 5970-5992); no hole between the lines in any
+# stripped shot; no pad. No shape was moved.
 M 6169,9110 y9212 x5974 y8872 w=14
-?M 5974,8872 y8833 w=14
+M 5974,8872 y8833 w=14
 M 5974,8833 y8759 w=14
-?M 5974,8759 y8727 w=14
+M 5974,8759 y8727 w=14
 M 5974,8727 y8136 w=14
-?M 5974,8136 y8097 w=14
+M 5974,8136 y8097 w=14
 M 5974,8097 y8067 w=14
 N M 5974,9000 lc2_w9124
 N M 5974,8080 lc2_w9124                      # a second label north of the uncertain stretches, so that tools/unsure.py lists them
