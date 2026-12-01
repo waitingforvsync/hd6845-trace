@@ -1,8 +1,7 @@
 ---
 name: refresh6845
-description: Coordinator housekeeping for the HD6845S die trace - rename placeholder signals whose identity the trace now establishes, bring notes/operation.md up to date with the extraction, regenerate out/, and push. Run by the repository owner's coordinating session, on main.
+description: Coordinator housekeeping for the HD6845S die trace - rename placeholder signals whose identity the trace now establishes, bring notes/operation.md up to date with the extraction, regenerate out/, and push. The coordinator's job only: run by the repository owner's coordinating session, or by an agent that session starts for it, on main in the owner's main checkout. Invoke it only when the owner asks for a refresh or the coordinating session that started you tells you to run it; never on your own judgement, and never in a tracing run or a collaborator's checkout.
 argument-hint: "[--no-renames]  (optional: only operation.md and out/)"
-disable-model-invocation: true
 ---
 
 # /refresh6845: renames, operation.md, out/
@@ -13,7 +12,29 @@ Run it in the main checkout, on main. Do the steps in order. Each step ends in a
 so a failure later leaves the earlier steps done and pushed. If a check fails and these
 instructions do not say what to do, stop and report. Never push a failing state.
 
+## Who runs this
+
+The owner types `/refresh6845`, or the coordinating session or an agent it starts invokes it
+through the Skill tool (`--no-renames`, if wanted, as the skill's arguments). For an agent, "the
+user" in this file is whoever started you: you cannot ask them anything, so "stop and report"
+means stop and make the report your final message, and one invocation is one refresh.
+
+**Starting an agent for it**: without `isolation: "worktree"` (it works on main, in the main
+checkout), with a prompt that says to invoke `/refresh6845` and no more. It commits and pushes
+main at every step: commit nothing in this checkout, and start no second refresh, until it has
+reported. The coordinator may use any model for this (`CLAUDE.md`); it is not tracing.
+
 ## 0. Start
+
+Stop, having changed nothing, unless all of these hold:
+
+- **This is the owner's checkout**: `gh api user -q .login` prints the owner in
+  `git remote get-url origin` (the name before `/hd6845-trace`). A collaborator's session does not
+  refresh; what it wants renamed goes into its handoff.
+- You are in the main checkout (`git rev-parse --git-dir` prints `.git`), on main after the pull
+  below.
+- `git status --short` shows no modified tracked file: step 2 undoes a failed batch with
+  `git checkout -- .`, which would take someone's uncommitted work with it.
 
 Never force-push (`--force`, `--force-with-lease`). A rejected push means someone else
 pushed first: pull, re-check, push again.
@@ -179,4 +200,4 @@ Append a journal entry `## YYYY-MM-DD HH:MM UTC  Refresh` (time from `date -u '+
 (old -> new, by batch), what changed in `operation.md`, the extraction and coverage
 figures, and anything left unrenamed on purpose, with the reason. Commit and push it
 (`HD_COORD=1 tools/ship.sh "Refresh: journal" notes/journal.md`). Then report to the
-user in under 250 words.
+user (an agent: as its final message) in under 250 words.

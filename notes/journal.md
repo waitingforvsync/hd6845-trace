@@ -5329,3 +5329,39 @@ can be merged.
 case, shapes of different nets drawn within 3 px of each other (24 pairs on metal, 48 on poly, nearly all a
 supply rail beside a repeated cell's wire in `larr`, `cdp4`, `cdp2` and the R9 row), looks joined at
 the SVG's stroke width and is not checked against the photos here.
+
+## 2026-12-01 08:48 UTC  Workflow: `/trace6845` and `/refresh6845` can be invoked by agents
+
+The owner asked for both commands to be runnable by agents. Until now both had `disable-model-invocation: true`:
+only a typed `/name` ran them, the Skill tool could not load them (for a session or for an agent it starts), and
+`/loop /trace6845` passed the words on as plain text. The loop of 2026-11-20 worked by telling each agent to follow
+the file.
+
+- **The flag is gone from both.** Their descriptions are now in every session's and agent's skill listing, so each
+  says when it may be invoked: when the user asks or the session that started the agent says so, never on the
+  model's own judgement; `/trace6845` never by a reviewer, `/refresh6845` never in a tracing run or a
+  collaborator's checkout.
+- **The model.** By Claude Code's documentation (read 2026-12-01) a skill's `model:` line applies only when a
+  person types the command; when a model or an agent invokes the skill, the session keeps its model. In this
+  checkout that default is the coordination model, not Fable 5.2. So `/trace6845` step 0 now begins with the
+  model: on any other model the run changes nothing and stops (an agent reports that it must be started with
+  `model: "fable"`), and the line is read again when a reviewer's report arrives (the lapse of 2026-11-25, `eof`
+  run 72). The `model:` line stays for the typed command.
+- **The reviewer.** A subagent may start subagents, three layers below the main conversation by default, so a
+  tracer agent starts its own reviewer as a session does. Step 0 stops a run that has no Agent tool before it
+  claims anything: it does not review itself and does not merge unreviewed.
+- **"Who runs this"**, a new section in each file: for an agent "the user" is whoever started it, it cannot ask,
+  "stop and report" ends its run with the report as its final message, and one invocation is one run of one
+  package (one refresh). And how to start one: a fresh agent for each run, `model: "fable"` for tracing, no
+  `isolation: "worktree"` (the tracing run makes its own working tree; the refresh works on main), one run at a
+  time in a checkout, nothing committed in the checkout while a refresh agent runs.
+- **`/refresh6845` stays the coordinator's.** Its step 0 stops, with nothing changed, unless `gh api user -q
+  .login` is the owner of `origin`, the directory is the main checkout, and no tracked file is modified (step 2
+  undoes a failed batch with `git checkout -- .`).
+
+Checked: after the change both skills appear in this session's skill listing, and a fresh agent started for the
+purpose reported a Skill tool and both skills in its listing (it invoked neither). Not run: neither command was
+invoked by an agent end to end in this change.
+
+Changed: `.claude/skills/trace6845/SKILL.md`, `.claude/skills/refresh6845/SKILL.md`, `CLAUDE.md` (the Fable rule,
+the coordinator's section), `notes/workflow.md` (its opening). No trace file, tool or `out/` file changed.

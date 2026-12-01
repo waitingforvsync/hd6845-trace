@@ -9,7 +9,7 @@ works (firm / marked / open); the block notes are the deep reference.
 
 Several people and agents trace this die at once. The workflow is `notes/workflow.md`;
 read it first. **`/trace6845` does all of it for one package** (collaborators with write
-access). In short:
+access: typed, or invoked through the Skill tool by an agent started for one run). In short:
 
 1. `git switch main && git pull --ff-only`. Pick a package from the master list
    `notes/work-packages.md` (the coordinator keeps it); check `tools/claim.py list`.
@@ -38,7 +38,9 @@ access). In short:
 
 - **Tracing is done with Claude Fable 5.2** (user, 2026-11-17: "insist that only Fable 5.2 is
   used by a collaborator"). `.claude/settings.json` makes it the project's default model,
-  `/trace6845` runs on it and starts its reviewers on it, and the merge gate fails a package
+  `/trace6845` runs on it when it is typed and starts its reviewers on it (an agent that invokes
+  it keeps its own model, so it is started with `model: "fable"`, and the command's step 0 stops
+  a run on any other model), and the merge gate fails a package
   whose cost report (`tools/costs.py`, committed as `costs/<git name>.json`) shows any other
   model doing its work. The coordinator may use another model for coordination
   (`.claude/settings.local.json`).
@@ -148,6 +150,9 @@ coordinating session, the owner's.
 - **`/refresh6845`** (`.claude/skills/refresh6845/`): rename placeholders the trace has
   identified (checked with `tools/names.py compare`: only names may change), bring
   `notes/operation.md` up to date, rebuild `out/`, journal. Run it after a batch of merges.
+- **Both commands can be invoked by agents** (user, 2026-12-01), not only typed: each has a section
+  "Who runs this" on how to start an agent for it and what changes for one. `/refresh6845` stays
+  the coordinator's: its step 0 stops anywhere but the owner's main checkout.
 - **Progress and length** (2026-11-30, from the cost analysis of that day: a round cost about
   27 dollars whatever the piece's size, and the long notes were paid for at every start). At
   the end of every pass run `.venv/bin/python tools/progress.py --append` and commit

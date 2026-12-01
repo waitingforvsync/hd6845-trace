@@ -9,7 +9,11 @@ runs all of the steps below for one package: pull, choose, claim, trace, review 
 a full review then fix checks until a round finds nothing that changes a connection (at most
 three rounds), merge through the gate, hand off. Collaborators with
 write access use it; the steps below are what it does, and what a human tracer does by
-hand.
+hand. A person types it, or an agent started for one run invokes it through the Skill tool
+(since 2026-12-01; before that an agent was told to follow the file). Its section "Who runs
+this" says how to start such an agent: on Fable 5.2 (`model: "fable"`: an agent keeps the model
+it was started with, the command's `model:` line applies only when it is typed), in the main
+checkout, one run at a time.
 
 ## Roles
 

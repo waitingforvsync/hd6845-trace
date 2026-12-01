@@ -1,16 +1,16 @@
 ---
 name: trace6845
-description: Take the next package of the HD6845S die trace from the master list, claim it, trace it by the project's rules, review it independently in rounds until a round finds nothing that changes a connection, merge it into main and hand off to the coordinator. Run by a collaborator with write access, in the repository's main checkout.
+description: Take the next package of the HD6845S die trace from the master list, claim it, trace it by the project's rules, review it independently in rounds until a round finds nothing that changes a connection, merge it into main and hand off to the coordinator. Run by a collaborator with write access, or by an agent started for one run of it, on Claude Fable 5.2 in the repository's main checkout. Invoke it only when the user asks for it (by name, or "trace the next package") or when the session that started you tells you to run it; never on your own judgement, and never as a reviewer.
 argument-hint: "[PREFIX]  (optional: the package to take; default the first free one in the queue)"
-disable-model-invocation: true
 model: claude-fable-5-2
 ---
 
 # /trace6845: one package, end to end
 
-This command runs on Claude Fable 5.2 (`model:` above), and its reviewer agents must be started
-with `model: "fable"`: the project traces with Fable 5.2 only (user, 2026-11-17), and the merge
-gate checks it.
+The project traces with Claude Fable 5.2 only (user, 2026-11-17), and the merge gate checks it.
+The `model:` line above puts the session on it only when a person types `/trace6845`. When a
+model or an agent invokes this skill, the session keeps the model it has: step 0 checks it. The
+reviewer agents must be started with `model: "fable"`.
 
 You are a tracer on the HD6845S die trace. This command takes one package from the
 master list and carries it through to main. Work through the steps in order. Do not skip
@@ -21,8 +21,40 @@ the rules.
 The rules you work under are in `CLAUDE.md` (already loaded), `notes/workflow.md` and
 `notes/tracing-guide.md`. Where this file and those disagree, those win; tell the user.
 
+## Who runs this
+
+A person types `/trace6845 [PREFIX]`, or an agent invokes it through the Skill tool (the PREFIX,
+if any, as the skill's arguments): an agent that the coordinating session, a loop or a workflow
+started for one run. The steps are the same. For an agent:
+
+- **"The user" in this file is whoever started you.** You cannot ask them anything. Where a step
+  says to stop and report, stop, and make the report your final message; where it says to ask,
+  stop and report the question. Do not wait for an answer, and do not decide for them what these
+  instructions leave to the user.
+- **One invocation is one run of one package**: as far as the handoff (step 8) and the report
+  (step 9), or a stop. Do not take a second package afterwards; whoever started you starts the
+  next run.
+
+**Starting an agent for it** (the coordinating session, a loop, a workflow): one fresh agent for
+each run, started with `model: "fable"` and without `isolation: "worktree"` (the run makes its
+own working tree in step 4, and step 0 wants the main checkout), no deeper than the second layer
+below the main conversation (its reviewer is one layer further down, and Claude Code allows
+three). Its prompt says to invoke `/trace6845`, with the PREFIX if you chose one, and nothing
+about how to trace: this file and the guide say that. One run at a time in a checkout, unless
+the owner has said otherwise: claims carry the checkout's GitHub login, so two runs there are
+one claimant. Wait for its report, then do the coordinator's follow-up for its handoff.
+
 ## 0. Preconditions (stop if any fails)
 
+- **You are Claude Fable 5.2**: the "You are powered by" line of your instructions names it. If
+  it names another model, run no tool for the package and change nothing. In a session with the
+  user, ask them to run `/model fable`; as an agent, stop and report that the run must be started
+  with `model: "fable"`. Read that line again whenever a reviewer agent's report arrives: a turn
+  that a reviewer's notification starts can run on the checkout's default model (it did on
+  2026-11-25), and one response for the package from another model fails the gate.
+- You have the Agent tool: step 6 starts the reviewer with it. An agent started too deep, or
+  without that tool, cannot review: stop here, before claiming, and report it. Never review
+  your own tracing instead, and never merge without the review.
 - You are in the repository's main checkout, not a worktree, and `tools/claim.py list`
   runs. A remote points at `waitingforvsync/hd6845-trace` and you can push to it (write
   access; ask the owner if not).
@@ -58,7 +90,8 @@ known about them.
 
 **If you already hold a claim** (`tools/claim.py list` shows you as Who), continue that package:
 its notes' Not done list is where to start, and steps 3 and 4 resume your claim and worktree.
-This is the normal case in a loop. Otherwise, if the user gave a PREFIX, take that; if not, the first row of the **Queue** in
+This is the normal case in a loop. Otherwise, if a PREFIX was given (typed after the command, or
+passed as the skill's arguments by whoever started you), take that; if not, the first row of the **Queue** in
 `notes/work-packages.md` that:
 
 - is not claimed (`tools/claim.py list`), and whose region does not overlap a claim whose
@@ -181,7 +214,8 @@ batch of small pieces, step 5), later rounds read only what changed. At most thr
 only findings that change a connection count against them (below).
 
 Every round is **one fresh agent** (Agent tool, general-purpose, `model: "fable"`), started for
-that round only. Never reuse or continue an earlier reviewer, and never pass it your reasoning or
+that round only, by you whether you are a session or an agent yourself. Wait for its report and
+change nothing in the package meanwhile. Never reuse or continue an earlier reviewer, and never pass it your reasoning or
 an earlier reviewer's conclusions. Note the commit before each round (`git rev-parse HEAD`).
 Each round has its own image folder, `cache/scratch/PREFIX/review-N/`: N is the next number
 not yet used in `cache/scratch/PREFIX/` (`ls -d cache/scratch/PREFIX/review-*`), counted
@@ -406,6 +440,7 @@ it, then `git worktree remove <dir>` from the main checkout); the branch stays o
 this as a command of its own, after you have seen that the push and `tools/claim.py done` went
 through: not chained behind them.
 If you kept it (`--continue`), keep the worktree for the next round. This is the point to
-compact the session or start a fresh one before the next piece.
-Report to the user in under 300 words: the package, what was traced, the review rounds
-and what they changed, what is uncertain, what is left, and the merge commit.
+compact the session or start a fresh one before the next piece; an agent's run ends here.
+Report to the user (an agent: as its final message) in under 300 words: the package, what was
+traced, the review rounds and what they changed, what is uncertain, what is left, the merge
+commit, and whether the claim was kept or released.
