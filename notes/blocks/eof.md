@@ -26,7 +26,8 @@ them; the per-run summaries of runs 1-84 follow as the record.
   (Ambiguities 280, 282, 283) and the load tie box E (281).
 - Full extraction with run 85: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings; 1,059 of 1,497 equations firm
   (unchanged); 1,122 uncertain items (1,126 before the run); 105 nets joined only through uncertain items (106).
-- Review of run 85: see the last round under Review.
+- Review of run 85: round 102, one full review of the batch (round 101's agent ended on a server error without
+  a report): no findings that change a connection; two remarks on the evidence, written into "Run 85".
 
 ## Run summaries, runs 1-84 (the record; the current state is under Status above)
 
@@ -8475,6 +8476,13 @@ The four stretches as `lc2` drew them (`eof_r85_m.py q`): y 8114-8548 357/36/34/
   interior is protected tan at x 5762-5772 (189-198/166-175/100-127; `px.py row 8964 5738 5790 2
   metal,metal1,acid1b,acid`). The east margin line is missing on 22 and 30 of 48 rows of the fringed shots (the
   box's interior and east outline lie there); the west one is on every row (Ambiguity 281).
+  **The clean shot's protected strip is not evidence at E** (review round 102, confirmed): under the metal's west
+  half, x 5748-5752, it is not field pink on y 8944-8974 (131-167/106-139/72-118 at x 5748, 101-139/91-123/87-102 at
+  x 5752) where it is pink north and south of the box (183-187/116-126/120-125 on y 8890-8902 and from y 8986:
+  `px.py col 5748 8890 8996 6 acid1b`, `... 5752 ...`). What carries the metal across E is its west edge line (44
+  and 43 of 48 rows in the two metal shots, where the clean shot has no line at that x) and the west margin line of
+  both fringed shots, on 71 of 71 rows of y 8926-8996 in each (`eof_edgepair.py 5743 5771 8926 8996 --win 3 --brief
+  --layers acid,acid1`), which breaks at the real break.
 - **No break.** No run of more than 4 rows without either line in either metal shot at any of the eleven.
 
 **No hole** (`eof_greenw.py 5745 5768 8100 8560`, `... 8900 9262`; control `... 7700 7775`, the end pad
@@ -8565,6 +8573,10 @@ in the clean shot) are the metal's own there. A break inside those 15 and 13 px 
 metal is bright to the bar from both sides, 15 px from either supposed end, and trap 33's ends stand 12 px or more
 apart with bare ground between (Ambiguity 282). The south bars' rows (y 9013-9023) carry the metal's own lines.
 
+**Uncovered copies of the box** (from review round 102; the reviewer's views, not re-measured by the tracer):
+the same box of the build with no metal over it, at (4829,3931) in `tl4` and (3745,3234) in `tl3`, shows the same
+framed bright patch in both metal shots (`review-102/s_tl4.png`, `s_tl3.png`): the ring is the box's own.
+
 **So** the metal stays `M` and no contact is drawn, as `lc2` has it.
 
 #### Piece `m5626s`: latch B's data metal x 5618-5634 over `lc3`'s two inverter output boxes (firm; re-read, no change)
@@ -8592,9 +8604,15 @@ in both metal shots y 9316-9337 and y 9341-9353, y 9409-9430 and y 9436-9460.
 
 **No hole, no pad.** `eof_greenw.py 5615 5637 9300 9470`: the patches are bands that run beyond the lines (the
 boxes' floors and outlines: 125, 223 and 153 px, 23-29 px wide) and one inside them, (5616-5631, 9354-9358), 16 px
-wide and 5 rows tall, on the upper box's south outline. The centres are solid in the clean shot (174/156/126 at
-(5622,9338), 136/121/96 at (5624,9431); `lc2`'s 176/162/125; the pad (6168,9126) 143/169/88: `px.py pt 5622,9338
-5624,9431 5621,8912 6168,9126 acid1b,acid1,acid`). In both metal shots each box is a dark rounded ring with a round
+wide and 5 rows tall, on the upper box's south outline. The upper box's centre is solid in the clean shot (174/156/126 at
+(5622,9338); `lc2`'s 176/162/125; the pad (6168,9126) 143/169/88: `px.py pt 5622,9338 5621,8912 6168,9126
+acid1b,acid1,acid`). **The lower box's west interior is near neutral there** (corrected after review round 102: the
+run's sample (5624,9431), 136/121/96, lies on the box's inner dark line): on the row y 9433 the clean shot reads
+134-173/141-173/90-128 at x 5612-5620, red minus green -9 to +9, where the upper box has +12 to +30 on its mirror
+row (`px.py row 9433 5608 5640 2 acid1b`, `... 9337 ...`). It is bright and smooth, not a hole: the pad of the
+row's own west end 60 px away, (5560,9470), has a pitted green block 15 px wide (`eof_greenw.py 5549 5571 9450
+9490`: 121 px, 140/167/92, red minus green -27) inside a ring about 40 px across with a bright centre 20 px
+across in both metal shots, and the box has neither (the reviewer's `review-102/l3lo.png`, `l3pad.png`). In both metal shots each box is a dark rounded ring with a round
 bright spot (`r85_l3.png`: `eof_gamma.py 5596 9300 60 172 --scale 4.4 --grid 10`): the ring bulges west of the metal
 (the box reaches x 5606), the spot sits 4-6 px west of the metal's centre line, and the metal's east line runs
 straight past. **Three boxes of one build under one metal, one picture** (`lc2`'s and these two); `lc3`'s two are
@@ -11507,7 +11525,9 @@ Run 83: no port (a re-read; no wire drawn).
      blue-green at the box's centre ((5758-5766, 8954-8962), 69/88/91) where the clean shot and chip 1's fringed
      shot are solid (190/163/112, 157/156/92); the same shot has fringe colours on the plain tail north of the box.
      Read as a fringe, not a hole: the metal is not widened, and a contact would put `clk_w` on the inverter
-     output `lc2_w8907`. No uncovered copy of this box was compared. Drawn `M`.
+     output `lc2_w8907`. No uncovered copy of this box was compared, and the clean shot's protected strip is not
+     evidence here (under the metal's west half it is not field pink on the box's rows): continuity rests on the
+     west edge line and the west margin line of both fringed shots (review round 102). Drawn `M`.
 282. **The inverter boxes of two `tl1_ua` copies under the thin metal x 5967-5981 (y 8963-9019 and y 8227-8283)**
      (run 85, piece `m5974s`). The metal is centred on the column, which is as wide as the metal, and the box's
      arch (wider than the metal) with the bright patch between the two bars reads as a pad's ring with a centre in
@@ -11518,7 +11538,8 @@ Run 83: no port (a re-read; no wire drawn).
 283. **`lc3`'s two inverter output boxes under latch B's data metal x 5618-5634 (y 9321-9355, y 9414-9448)**
      (run 85, piece `m5626s`): the same reading and the same weakness as Ambiguity 279 (`lc2`'s box): the boxes are
      as wide as the metal, each shows a round bright spot in a dark ring in both metal shots, the clean shot is
-     solid cream over each centre, and no copy of the build without a metal is known. Three boxes, one picture.
+     solid cream over the upper one's centre and near neutral (red minus green -9 to +9, bright, without pits) over
+     the lower one's west interior, and no copy of the build without a metal is known. Three boxes, one picture.
      Stay `M` without a contact, as `lc3` drew them.
 
 ## Review
@@ -16215,6 +16236,63 @@ The fix is to the notes only. Connections before and after it:
 `.venv/bin/python tools/sameconn.py b45bc6f8`: `connections identical`
 
 Round 100: no findings that change a connection.
+
+### Round 101 (run 85; started 2026-12-01 about 11:40 +0100): no report
+
+The reviewer agent started for this round ended with a server error (HTTP 529) before it reported or made an
+image (`cache/scratch/eof/review-101/` is empty). Nothing was reviewed and nothing changed; a fresh agent was
+started as round 102 with the same brief.
+
+### Round 102 (run 85: pieces `m5756`, `m5974s`, `m5626s`; a full review of the batch; 2026-12-01; reviewed at 4d98c314)
+
+One fresh agent (general-purpose, Claude Fable 5.2), images in `cache/scratch/eof/review-102/` (27). **Told to
+suspect**: `m5756` at y 8246-8281 (36 px without the metal in either metal shot: one metal or two ends), y 8354-8395
+(the tie box as wide as the metal, a round bright centre in a dark ring: a contact?), y 8490-8546 (the lines 25 px
+or more apart in chip 2: a pad?), y 8943-8983 (chip 2's stripped shot blue-green at the box's centre: a hole?), the
+four gate rows' east ends under the metal (a contact on a row end?), the green L in the clean shot at (5751-5771,
+9140-9152) and the green patch of chip 1's fringed shot beside it, a jog or two metals end to end anywhere in
+y 8114-8548; `m5974s` at (5974,9002) and (5974,8266) (a ring wider than the metal with a bright patch: a pad with a
+contact?) and its dark bars (a break?); `m5626s` at (5620,9338) and (5622,9432) (a round bright spot in a ring: a
+contact?).
+
+**What it checked** (4x or more in four or five shots; `px.py`, `eof_edgepair.py`, `eof_greenw.py`, `eof_map5.py`,
+`sameconn.py`, `unsure.py`) **and found correct**: `m5756`: the run's tables reproduce; the edge lines stay at
+x 5745 and x 5768 over y 8067-9256 without a jog; no metal-bright rows on either flank (no side arm); at B the
+metal's west line cuts the tie box's bright interior short by about 8 px against uncovered copies of the box in
+`tl4` and `tl3`, and the clean shot is cream where those copies are dark; no contact at C, D, E, the four row ends,
+node D's strip or the green L, each solid in all three stripped shots against the end pad (5756,7736); at E chip
+1's metal shot has no bright centre; the green at (5752-5768, 9146-9158) in chip 1's fringed shot is that of every
+field cell between the rows. `m5974s`: no hole at either box against the pad (6168,9124); uncovered copies of the
+box at (4829,3931) and (3745,3234) show the same framed bright patch in both metal shots (`s_tl4.png`,
+`s_tl3.png`). `m5626s`: the three boxes are one picture (`l3up.png`, `l3lo.png`, `l2box.png`); the fringed shots'
+margin lines run through both `lc3` boxes. `sameconn.py 41a68e21`: connections identical; `unsure.py --names
+clk_w` lists nothing.
+
+**Findings** (two remarks on the notes' evidence; no shape and no connection):
+
+1. **Place E, (5748-5754, 8946-8980)**: under the metal's west half the clean shot is not field pink on the box's
+   rows (136-151/121-129/79-97 at x 5748, 101-123/85-120/87-98 at x 5752, against 183-189/113-119/121-125 north and
+   south), so the protected strip is not evidence at E; continuity there rests on the west edge line and the west
+   margin line of both fringed shots (`gE7.png`, `vE7.png`). **Confirmed** (the tracer's re-run: `px.py col 5748 8890
+   8996 6 acid1b`, `... 5752 ...`; west margin line on 71 of 71 rows in each fringed shot) and written into "Run 85"
+   (the bullet on E) and Ambiguity 281. Comment only.
+2. **The lower `lc3` box**: the notes' sample (5624,9431) lies on the box's inner dark line; at (5612-5620,
+   9432-9435) the clean shot is near neutral (red minus green -6 to +9; the upper box 18-28). Still no contact: the
+   pad (5560,9470), 60 px west, has a 14 px green pitted block and the box has none (`l3lo.png`, `l3pad.png`).
+   **Confirmed** (the tracer's re-run: `px.py row 9433 5608 5640 2 acid1b`: -9 to +9; the mirror row 9337: +12 to
+   +30; `eof_greenw.py 5549 5571 9450 9490`: the pad's block 121 px, 15 px wide; both of the reviewer's views looked
+   at) and written into "Run 85" (piece `m5626s`, "No hole, no pad") and Ambiguity 283. Comment only.
+
+**Could not check** (the reviewer): a break inside a box's own outline bar (8-14 rows) at C, at D, at the north bars
+of `m5974s` and over the `lc3` boxes, where no line is certainly the metal's; an uncovered copy of E's box or of
+`lc3`'s boxes (the neighbouring tie (5773-5797, 9036-9078) is a different arrangement); the firm stretches between
+the four, and `lc3`'s part of the metal x 5756.
+
+The fixes are to the notes only. Connections before and after them:
+`tools/t.sh eof sameconn.py 4d98c314`: `connections identical`
+`.venv/bin/python tools/sameconn.py 4d98c314`: `connections identical`
+
+Round 102: no findings that change a connection.
 
 ## Not done
 
