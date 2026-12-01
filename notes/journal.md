@@ -5598,3 +5598,115 @@ region, 0.4% untraced and in no Queue row (unchanged). Progress line appended.
   Not run here: the owner asked for tracing runs, not for a refresh.
 - No further run was started. `eof` and `mra` are unclaimed. Next: `mra`'s load 2 tie (AMB-074) and `_d`'s
   load; in `eof`, the pair that `tl5_w3245` sets, on to VSYNC, and `wl_h0`'s source.
+
+## 2026-12-01 21:56 UTC  Refresh
+
+The twenty-first refresh (run by an agent the coordinating session started, on Fable 5.2; coordination, no tracing),
+after the handoffs of `eof` runs 84, 85 and 86 and `mra` run 6 (23951168; the last refresh was 2026-11-30 18:44 UTC).
+Active claim: `tl5` (mattgodbolt, continuing); the renames reach its files (catch-up below). No handoff waits. Nothing
+was pushed by anyone else while it ran: every push was a fast-forward.
+
+Renames, in three batches, each checked with `tools/names.py compare` against a snapshot taken before the first (3
+nets renamed in all, only names changed; `tools/unsure.py --equations` before and after is the same file). Before each
+batch, as a commit of its own, the sentences that named two names of one net were reworded so that none reads "A is
+A" ("band H1's line", "the line `lc2` called w8450"). Old names are under the glossary's Former names, each with a line
+saying what it was; a dated comment stands in `trace/eof.txt` and `trace/lc2.txt` where each alias line went.
+
+- R7's match, one firm net from the comparator's strip to the data of `tl5`'s latch a (`eof` run 86; `names.py candidates`, section 1): `wl_h1` -> `rc_eq_r7`.
+- The output of the inverter below latch C, one net with `tl4`'s latch enable by the thin metal x 5967-5981, whose five stretches over tie boxes are firm since `eof` run 84 (placeholder to placeholder, onto the alias line's first name): `lc2_w9124` -> `tl4_w4068`.
+- Latch B's data line, one net without an uncertain item since `eof` runs 84-85, from the inverter NOT `rst_lat` in `bc2`'s rail column through `regs`, `bl0`, `busl`, `lc3` and `lc2` (onto the alias lines' first name): `lc2_w8450` -> `eof_w16213`, `lc3_m5626` -> `eof_w16213`.
+
+**More than a rename in the third batch, and why.** Until `eof` run 79 the label that `lc2` gave latch B's data line
+also stood for the ripple counter's clear (the two were one net by a contact that is not there), and texts written
+before that run use it for both. A blind rename would have put `eof_w16213` into the clear's equations. So before the
+rename each use was read (about 300) and put one of three ways: where the text means the clear, the clear's current
+name `lc2_w8907` (the equations of the ripple counter's stages in the notes of `lc2`, `lc3`, `eof`, `busl`, `bc1`,
+`bc2`, in the glossary, in `notes/operation.md` and in a comment of `trace/lc2.txt`; line 5 of the 13-line bus in the
+rows of `bc1` and `busl`; **three port lines of `ports.d/lc2.txt`** at (5386,9233), (5240,8950), (4517,8330), which
+are on the clear's net and have no partner either way; two lines of `floorplan.d/lc2.txt`, of which "inverter of latch
+B's data" is now "inverter that clears the ripple counter"); where it states the old belief that the two are one, or
+sets the two names against each other (AMB-060's history, R56, the block's Ambiguities 222 and 250), a description
+("the line `lc2` called w8450"); everywhere else the rename. Four route lines of `floorplan.d/regs.txt` and one of
+`floorplan.d/busl.txt` said "reset copy" and "counter clear" of the line and say "latch B's data line" now. No label,
+shape or alias but the three merged ones changed: `names.py compare` proves it for the trace files.
+
+Glossary: the row of `wl_h#` describes band H0 only, and band H1's route west is in the row of `rc_eq_r#`; the row
+of `tl4_w#` says `tl4_w4068` is marked only by the `?` tie of its driver's load (it said five uncertain stretches);
+the row of `lc2_w#` gives latch B's data as `eof_w16213`; the row of `lc3_m#` is removed (no net left under the
+pattern); `eof_w#`'s row says the line has no uncertain item. The master list's `rename` row is rewritten to this
+refresh (22,371 characters to 687), and two rows said band H1's source was open and to be followed (`wl`, `bw`
+(continue)): they say it is found.
+
+**Left unrenamed on purpose**, each for a reason:
+
+- `tl5_w3680` and `tl5_w3550`, latch a's two sides (firm): by their equations the first is R7's match as latched
+  while CLK is high and the second its inverse, so they could be `rc_eq_r7_q` and `rc_eq_r7_q_n`. No run proposed
+  it, the latch's use is open, and `tl5` is claimed and in flight. **For the owner**, with the question the
+  nineteenth refresh left on `lc1_w7990` and `tl3_w3373`: whether a firm latch output or inverse of a named signal
+  gets a name of its own.
+- `eof_w16213` itself (= NOT `rst_lat`, firm) and `tl4_w4068` (= NOT `lc2_w8822`, marked by one tie) stay
+  placeholders by position: the nets are consolidated, not identified beyond their equations.
+- `wl_h0`, `wl_h0_n`, `hsw_l3` (band H0's source is open); `c4l_gab` (driver open); `lc2_w8907` (marked by `lc2`'s
+  `?P`/`?B`); the 27 nets joined only through uncertain items (`names.py candidates`, section 2, as at the last
+  refresh); the template pin names and kept aliases (`ar#_q`, `d#_in`, `hc#_tab`, `rc#_tab`, `cdp4_n_s#`,
+  `eof_mx*_s#`, `larr_h_s#`, `cdp4_a_s#`, `cdp1_fx_b`, `cdp1_fy_b`, `bc4_w17127`, `larr_cin_s10`): as before.
+
+**Catch-up for branches in flight** (`tl5`; any other): after merging main, run (pairs: old -> new) `tools/rename.py wl_h1 rc_eq_r7 lc2_w9124 tl4_w4068 lc2_w8450 eof_w16213 lc3_m5626 eof_w16213` (-> the three nets),
+then check that no `@alias` line aliases a name to itself, and take this journal's, the master list's and the
+glossary's rename records from main as they stand. For `tl5` the first pair is the one that matters (its label
+`N P 5300,3461`, its port (5453,6350), a floor-plan line and its notes); a merge can conflict in
+`notes/blocks/tl5.md` (the Corrections section of 2026-12-01, reworded here) and in `notes/operation.md` (the row
+"East of that cluster's VCC rail"): take main's line. A branch older than 2026-11-30 runs the commands of the entry
+of 2026-11-30 18:44 UTC first.
+
+`notes/operation.md`: header (2026-12-01; 2,467 nets, 4,970 transistors; twenty-first refresh); **1,169 of 1,497
+equations firm** (1,058 at the last refresh). Against that refresh's equations (extracted again from e72ce0f5 in a
+temporary worktree): 111 changed from marked to firm and none in what it says, 110 of them the counter cell's
+(`_ci_n`, `_m_n`, `_nx_n`, `_nx_g` in the 28 copies, `mra` run 6) and one `lc2_w8532` = NOT `eof_w16213` (`eof` run
+84); none is new, none stopped being firm. The rows on the counter cell, on `clk_w`, on `tl4_w4068`'s wire and on
+R7's match were written on the branches in those runs; each equation they cite was checked here against
+`tools/unsure.py --equations`, and they stand. Changed by the refresh: latch B's data line is firm for the whole line
+(it said "marked still: `lc3`'s two box crossings", which run 85 re-read as drawn, and "marked for the whole line");
+what is not re-read on it (the stretches through `regs`, `bl0`, `busl`: R56) is said as that, not as a mark; the row on
+`tl5`'s gate column says latch a takes R7's match in one clause; the first master stage of the ripple counter has
+the clear under its own name; "Not established at all" says how far VSYNC is traced (R7's match into latch a, and
+`tl5_w3245` = NOR(`tl5_w3550`, `tl5_w4160`) setting the pair in `tl4`'s strip, all firm; the use believed, not
+traced); load 2's tie cites AMB-074. Closing ranges: AMB-001 to AMB-074, R1-R67.
+
+`out/` rebuilt: 2,467 nets, 4,970 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins,
+1,071 floor-plan blocks (305 labels in place, 766 numbered); `out/floorplan.jpg`, `floorplan.svg`,
+`floorplan_legend.txt` and `hd6845s.svg` changed (names and the reworded lines), `netlist.json` and `report.txt` did
+not (the extraction already printed the first name of each alias line). Crops of the band above the mid-right
+counters and of the left-centre strip around latch B (`cache/scratch/refresh/fpD_r7.png`, `fpD_lc2.png`) show no
+overlapping labels or misplaced blocks. Coverage: 74.0% traced; in some package region 99.9%; untraced and in no
+Queue row 0.4%. `tools/signals.py`: 2,128 named nets, 0 not in the glossary, 0 open joins; `tools/signals.py --docs`:
+no former names in the documents. `tools/ports.py`: 728 meetings before and after; the lines marked "NAMES DIFFER"
+are the same pairs under the new names, less one (`lc2`'s and `lc3`'s ports of the metal x 5626 have one name
+now). The cost report was regenerated (coordination figures only, all
+on Fable 5.2).
+
+**Progress line** (`tools/progress.py --append`, `notes/progress.tsv`), the handoff pass's and this pass's:
+
+```
+utc               commit    transistors  nets  errors  warnings  firm  equations  uncertain  open_ends  undriven  rereads_open  rereads  queue_open  queue  handoffs  cost
+2026-12-01 18:41  7d650d51  4970         2467  0       0         1169  1497       954        146        81        60            67       34          40     0         8200
+2026-12-01 21:55  a4632880  4970         2467  0       0         1169  1497       954        146        81        60            67       34          40     0         8213
+```
+
+Nothing but the cost moved: a refresh changes names and the page, which none of these numbers counts.
+
+**Not done, for the owner:**
+
+- **Rows over the length rule were touched and not cut.** The renames and the rewording changed words in about
+  fourteen rows of the master list, most of them long (`wl`, `eof`, `lc1`-`lc3`, `bl0`, `busl`, `regs`, `bc2`-`bc4`,
+  `bl1`/`bl2`, `bc1` (continue), `bw` (continue), R10, R53, R56, R65); only the `rename` row was cut. Cutting a row means checking
+  that every open item in it is in the notes, which is a pass of its own.
+- **Old run texts were not all read.** Where a text written before `eof` run 79 uses the data line's label for the
+  clear without an equation or a row number beside it, it now reads `eof_w16213`; the Corrections sections of
+  `lc2`, `lc3`, `busl`, `regs` and `bl0` say which is which. The journal's own lines before today were renamed by
+  the tool as always, except the nine marked "old name".
+- The geometry finding on `rdp1`'s strip and row (the handoff of `eof` run 86) is still a task in `rdp1`'s row.
+
+Commits: 0bb44775, 82afa6c5 (band H1's line), 46d34049, 4a0ec5af (the inverter below latch C), d4f6b150, 974ba461
+(latch B's data line), 165fc29b (the rename row), 9a4f666e (`operation.md`), a4632880 (`out/`, cost report), and
+this entry with `notes/progress.tsv`.
