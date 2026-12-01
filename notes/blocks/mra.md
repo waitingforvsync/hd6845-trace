@@ -40,7 +40,8 @@ Current to run 6 (2026-12-01, richtw1's session, Claude Fable 5.2). One Status a
   load's tie and one `?D`).
 - Full extraction with run 6: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings; 1,169 of 1,497 equations firm
   (1,059 before); 954 uncertain items (1,122); 77 nets joined only through uncertain items (105: the 28 `_q_buf`).
-- Review of run 6: see "Review".
+- Review of run 6: round 3, one full review of the batch: no findings that change a connection; three geometry
+  or comment findings, confirmed and fixed (two comments, the west edge of na's diffusion); connections identical.
 
 ## Run 6 (2026-12-01): five of the cell's `?` items re-read at their places (master row r5 = rc5)
 
@@ -90,11 +91,15 @@ L1 and L2.
   shot red = green, 74-93/77-84: bare silicon) that is one piece with na's tan under L2 (193-202/165-184 at
   x 12544-12556). The picture of the two controls (bar, line, bar in one heavy outline).
 - `px.py col 12520 10112 10156 1 metal,metal1,acid1b,acid --r 0 --comp mrarow`: interior to y 10138; plate (salmon
-  212-222/132-152) from y 10150. Between them the clean shot has cream, a fall, one dark minimum (y 10142-10143,
-  75/64/39), the plate's red outline (y 10144-10149), salmon: 11 px, and no green (field north of the box is green,
-  72-74/85-89/46-48 at y 10112-10114). **Load 1's firm tie has the same sequence in the same 11 px** where its arm
-  enters its box (`px.py row 10150 12322 12344 1 metal,metal1,acid1b,acid --r 0 --comp mrarow`: cream to x 12325,
-  minimum x 12331-12332, red x 12333-12335, salmon from x 12337).
+  212-222/132-152) from y 10150. Between them the clean shot has cream, a greenish fall, one dark minimum
+  (y 10142-10143, 75/64/39), the plate's red outline (y 10144-10149), salmon: 11 px. **Load 1's firm tie has the
+  same sequence in the same 11 px** where its arm enters its box (`px.py row 10150 12322 12344 1
+  metal,metal1,acid1b,acid --r 0 --comp mrarow`: cream to x 12325, minimum x 12331-12332, red x 12333-12335, salmon
+  from x 12337). The fall is greenish at both: on single rows green over red by 5-25 at load 3 (`px.py col 12524
+  10130 10150 2 acid1b --r 0`: y 10134-10140; the same at dy +1995) and by 17-29 at load 1 (`px.py row 10150 12324
+  12334 1 acid1b --r 0`: x 12325-12329); the median had flattened it to red = green, and this section first said
+  "no green" (corrected from review round 3). Neither has a stretch of field's green as wide as a gap (field north
+  of the box: 72-74/85-89/46-48 over 10 px and more).
 - Chip 2's two shots have the band in three parts: a line (y 10141-10143, 45/31/11), a brown stripe (y 10145-10148,
   71-83/48-63/34-41; stripped shot 88-96/72-76, red over green by 16-20 where field is 143/140), a line (y 10149-10150).
   The stripe is only as wide as the poly bar (`px.py row 10146 12500 12544 2 ... --r 0`: x 12516-12526, dark on both
@@ -106,9 +111,13 @@ the arm crosses the 26 px gap between them.
 - `px.py row 10279 12552 12584 1 metal,metal1,acid1b,acid --r 0 --comp mrarow` against the field row y 10257 in the
   same gap (same command, x 12562-12584). Arm row: poly in the gap, orange in both metal shots (152-157/112-130/50-58
   at x 12560-12564; chip 1 153-158/89-93), a line at x 12567-12569 (minimum 72/55/22), four pixels of the poly's hue
-  (x 12570-12573: 78-84/50-55/31-35, chip 1 89-95/54-58/33-40), then L3's own edge line (x 12574-12576). Field row:
-  bright ground 157-160/146-152/87-89 up to x 12571 and the same edge line. So there is no ground between the arm
-  and L3's edge: the line at x 12568 has poly's colour on both sides.
+  (x 12570-12573: 78-84/50-55/31-35, chip 1 89-95/54-58/33-40), then a second line (x 12574-12576). Field row:
+  bright ground 157-160/146-152/87-89 up to x 12571 and L3's edge line. So there is no ground between the arm
+  and L3's edge: the line at x 12568 has poly's colour on both sides. The second line is the box's band and not
+  only L3's edge (review round 3): at `ur`'s `sl0`, where neither L2 nor L3 lies over the cell, both lines are
+  there with the same four pixels between (`px.py row 10845 3749 3775 1 metal,metal1 --r 0`: orange poly to
+  x 3759, minima at x 3762-3763 and x 3769-3770, 71-76/46-50/26-36 between), and there the poly is seen unbroken
+  from the plate's upper part across the gap in both metal shots.
 - Clean shot on the arm row: salmon under L2's margin to x 12556, the margin's bar, red open poly x 12564-12570,
   5 px of dark (x 12573-12577), the box's cream interior from x 12579. On the field row the same x are olive and
   pink.
@@ -1047,6 +1056,48 @@ jog), which the reviewer reads as real at the master (clean shot tan x 12742-127
 stays `?D` (Not done, 1), so "`_q_buf` leaves the row east" is marked by it.
 
 Round 2: no findings.
+
+**Round 3, full review of run 6's batch of five re-reads** (2026-12-01 16:35 to 16:55 +0100; a fresh reviewer agent on Fable
+5.2; trace at commit b5b5792f; images in `cache/scratch/mra/review-3/`, 24 used). Pieces: `tieci`, `tie3`, `arm4`,
+`mgate`, `zjog`. Told to suspect, per piece: the plate's join to the trunk under the VCC rail's edge line and
+whether the stem is truly absent; the band between load 3's box and its plate (field, or the neck) and whether the
+box is a buried contact on na; whether load 4's arm is poly, crosses the gap and reaches the box under L3; whether
+`mgate`'s moved box joins tab and finger and whether the thin metal over it has a contact; whether the jog is one
+diffusion, not poly, with no poly across it; and for all, whether the readings hold on single rows and on `ur`'s
+nine copies. It checked by profiles through every junction on all 28 copies, by mosaics and views at 4x and more:
+`tieci` (plate rows salmon from x 11880 in all 28 copies with no line at 1 px, the field row y 10270 pink, the stem
+absent on single rows, the foot's band of poly hue, the g1 trunk separate); `tie3` (chip 2's line / stripe / line
+the same in 28 copies and never field-bright, the stripe only as wide as the bar also at `sl0` where no metal lies
+over it, the bar has no other exit, na's edge line open on y 10128-10140 in all copies, no contact of L1 or L2);
+`arm4` (at `sl0` the poly unbroken from the plate's upper part across the gap in both metal shots, the band into
+the box mirrors the pad's side, field above and below, no hole under L3); `mgate` (the tab one salmon with the gate
+column, orange in chip 2 in 28 copies, no hole at the box's centre against the line's certain contact (12784,9275),
+the metal does not widen, the finger opens A's edge line); `zjog` (tan with no line across y 9935-9965, the upper
+strip plain and not poly, both its edges crossing the gap with no vertical line in 28 copies, field between it and
+the n1 corner and the q column). Both `sameconn.py` runs against 3501874a: connections identical.
+
+- Finding 1, geometry only (a comment): `tie3`'s "no green" between bar and plate is wrong on single rows: a
+  greenish strip, green over red by 12-36, at x 12518-12530, y 10136-10142; load 1's firm tie has the same.
+  **Confirmed** (`px.py col 12524 10130 10150 2 acid1b --r 0` and at dy +1995: green over red by 5-25; load 1,
+  `px.py row 10150 12324 12334 1 acid1b --r 0`: by 17-29). The comment in the trace and "Run 6" corrected; the
+  comparison with load 1 stands.
+- Finding 2, geometry only (a comment): `arm4`'s line at x 12574-12576 is not "L3's own edge line" alone: at `sl0`,
+  with no L2 or L3, both minima remain; it is the box's band. **Confirmed** (`px.py row 10845 3749 3775 1
+  metal,metal1 --r 0`: minima at x 3762-3763 and 3769-3770). Comment and "Run 6" corrected.
+- Finding 3, geometry only (not in the diff, same nets): na's diffusion `D 12535,10108:12564,10192` is 6-8 px wide
+  of na's west edge (x 12541-12544) at y 10108-10127 and 10142-10162. **Confirmed** (`px.py row 10115` and `row
+  10152 12526 12552 2 acid1b,metal1 --comp mrarow`: a dark line at x 12542-12544, tan from x 12546; pinkish, not
+  tan, west of it). Fixed: that rectangle and `D 12535,10152:12684,10192` begin at x 12543, with `D
+  12535,10163:12546,10190` for the join to load 3's strip. The reviewer's remark that the jog overlaps the upper
+  strip by only 2 px: left (the column's east edge is x 12753; the two extract as one).
+- Proof for the geometry-only fixes: `tools/t.sh mra sameconn.py b5b5792f`: `connections identical`;
+  `.venv/bin/python tools/sameconn.py b5b5792f`: `connections identical` (and the same two against 3501874a).
+- Not checked by the reviewer: poly through the dark bands themselves (`tie3`, `arm4`, `mgate`, `tieci`'s foot: no
+  shot shows it; each rests on the band's width and hue, a control and no other exit: F1-F3); no overlay per copy
+  (numeric profiles on all 28 instead); chip 2's stripped shot under the VCC rail on single rows (fringed); the
+  earlier firm pieces (plate to band-2, finger to A).
+
+Round 3: no findings that change a connection.
 
 ## Not done
 

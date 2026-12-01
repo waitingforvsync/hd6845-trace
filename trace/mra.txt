@@ -515,9 +515,12 @@ M 12572,10095:12610,10130
 P 12578,10093:12619,10131                 # poly pad
 C 12592,10113
 P 12578,10125:12600,10203                 # gate
-D 12535,10152:12684,10192                 # na | channel | diffusion under the strap bar
+D 12543,10152:12684,10192                 # na | channel | diffusion under the strap bar
+D 12535,10163:12546,10190                 # ... and its join to load 3's strip (review round 3: na's west edge is x 12543 above
+                                          # y 10163; these two rectangles and the one below were drawn from x 12535. Same nets)
 D 12546,10080:12564,10160                 # na: column from under the ck_b band down to the gate
-D 12535,10108:12564,10192                 # na: wider below y 10108
+D 12543,10108:12564,10192                 # na: wider below y 10108 (west edge x 12541-12544: px.py row 10115 and row 10152
+                                          # 12526 12552 2 acid1b,metal1 --comp mrarow: a dark line there, tan from x 12546)
 N D 12550,10120 {}_nx_g
 D 12680,10154:12702,10190                 # the diffusion runs on under the rail's edge (dark bar in the gap between bar and rail)
 D 12688,10048:12716,10116                 # column under the rail, upper part
@@ -535,8 +538,10 @@ P 12513,10124:12528,10150                 # its tie up into the box. Firm since 
                                           # floor bar x 12534-12538 (chip 1's metal shot: red = green) that runs on east as na's
                                           # tan under L2 (px.py row 10132 12496 12566 2). Between the bar (to y 10138) and the
                                           # plate (salmon from y 10150) the clean shot has the sequence of load 1's firm tie
-                                          # (px.py row 10150 12322 12344 1 --r 0): cream, one dark minimum (y 10142-10143), the
-                                          # plate's red outline, salmon, 11 px in all and no green. Chip 2's two shots have the
+                                          # (px.py row 10150 12322 12344 1 --r 0): cream, a greenish fall (green over red by
+                                          # 5-25 on single rows, y 10134-10140; load 1's has it too, by 17-29, x 12325-12329:
+                                          # review round 3), one dark minimum (y 10142-10143), the plate's red outline, salmon,
+                                          # 11 px in all; no stretch of field's bright green. Chip 2's two shots have the
                                           # band in three parts (line y 10141-10143, a brown stripe 81/59/41 at y 10145-10148 only
                                           # as wide as the bar, line y 10149-10150: trap 28's picture), chip 1's metal shot 9 px
                                           # of flat dark. Poly is not seen through the band itself (notes, Ambiguity F1).
@@ -551,8 +556,12 @@ P 12545,10270:12580,10286                 # ... and across the gap between L2 an
                                           # ?P, y 10268-10283): in the gap the row y 10279 (px.py row 10279 12552 12584 1 --r 0)
                                           # has poly, orange in both metal shots (152-157/112-130/50-58 at x 12560-12564), where
                                           # the field row y 10257 in the same gap is 157-160/146-152/87-89; a line at x 12567-12569;
-                                          # 4 px of the poly's hue (84/54/35; chip 1 95/58/40) and L3's own edge line at
-                                          # x 12574-12576, where the field row has bright ground up to x 12571. The clean shot:
+                                          # 4 px of the poly's hue (84/54/35; chip 1 95/58/40) and a second line at
+                                          # x 12574-12576, where the field row has bright ground up to x 12571 and L3's edge
+                                          # line. The second line is the box's band, not only L3's edge: at `ur`'s sl0, where
+                                          # no L2 or L3 lies over the cell, both lines are there (px.py row 10845 3749 3775 1
+                                          # --r 0: minima at x 3762-3763 and 3769-3770, 71-76/46-50 between; review round 3).
+                                          # The clean shot:
                                           # red open poly to x 12570, 5 px of dark, the box's cream interior from x 12579. The
                                           # arm's edges y 10264-10268 and 10286-10290 (px.py col 12562 10250 10304 2); a pocket of
                                           # field below it (12556-12568, 10291-10297). Not seen through L3's edge line (F2).
