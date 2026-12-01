@@ -82,12 +82,23 @@ N P 11900,9932 {}_co
 # --- INV2: n2 = NOT x(N+1)
 D 11886,10142:11940,10200                 # VCC box
 D 11897,10195:11928,10270                 # strip under the load gate
-P 11890,10207:11935,10262                 # load gate block
+P 11878,10207:11940,10262                 # load gate block. Run 6 (2026-12-01): one poly with the n2 trunk on its west side (was
+                                          # P 11890-11935, 8 px clear of the trunk). Rows y 10230 and y 10252 (px.py row ... 11852
+                                          # 11956 3, row median): the clean shot goes from the trunk's open poly (dark red-orange,
+                                          # x 11858-11876) to bright salmon 217-229/162-167/107-119 (x 11882-11891, under the
+                                          # rail's margin) with no line between; ONE line x 11894-11897, the strip's west edge
+                                          # under the poly; the channel to x 11924; line; salmon over field to x 11939. The dark
+                                          # line x 11879-11883 in both metal shots and chip 2's stripped shot is the rail's own
+                                          # edge (there on every row); poly orange on both sides of it in the stripped shot.
 D 11882,10265:11945,10305                 # n2
 B 11882,10278:11912,10305                 # buried contact: n2 to the G2 poly
 P 11862,10207:11882,10300                 # n2 trunk
 P 11875,10282:11908,10300                 # trunk foot into the buried contact
-?P 11893,10258:11906,10290                # load gate tie into the same buried contact (stem not resolved)
+                                          # Run 6: the stem `?P 11893,10258:11906,10290` (block's foot down into the buried contact)
+                                          # is not there and is deleted: below the block's bottom edge (one line y 10262-10265
+                                          # right across) the row y 10270 has field pink 187/121-133/104-117 at x 11886-11892
+                                          # between the trunk's red outline and n2's west edge (x 11895-11898), and n2's tan from
+                                          # x 11901. The load's gate is on n2 through the trunk and its foot, both drawn firm.
 P 11783,10254:11882,10276                 # G2
 D 11938,10268:11998,10321                 # pull-down channel strip under the chain poly
 D 11985,10303:12075,10322                 # to the VSS contact
@@ -519,7 +530,16 @@ D 12405,10150:12475,10198                 # VCC box under the rail x 12412-12462
 C 12433,10172
 D 12470,10163:12540,10190                 # strip
 P 12481,10148:12529,10206                 # gate block (dull 10149-10159, bright 10165-10188, dull 10198-10206 down x 12502)
-?P 12509,10122:12529,10150                # its tie up into the box
+P 12513,10124:12528,10150                 # its tie up into the box. Firm since run 6 (was ?P 12509-12529): inside the box the
+                                          # poly bar x 12514-12526 (orange in both metal shots), a line x 12528-12532 and the
+                                          # floor bar x 12534-12538 (chip 1's metal shot: red = green) that runs on east as na's
+                                          # tan under L2 (px.py row 10132 12496 12566 2). Between the bar (to y 10138) and the
+                                          # plate (salmon from y 10150) the clean shot has the sequence of load 1's firm tie
+                                          # (px.py row 10150 12322 12344 1 --r 0): cream, one dark minimum (y 10142-10143), the
+                                          # plate's red outline, salmon, 11 px in all and no green. Chip 2's two shots have the
+                                          # band in three parts (line y 10141-10143, a brown stripe 81/59/41 at y 10145-10148 only
+                                          # as wide as the bar, line y 10149-10150: trap 28's picture), chip 1's metal shot 9 px
+                                          # of flat dark. Poly is not seen through the band itself (notes, Ambiguity F1).
 B 12509,10118:12541,10147                 # heavy-outlined box on the left edge of na
 D 12515,10122:12548,10143                 # na inside the box
 
@@ -527,7 +547,15 @@ D 12515,10122:12548,10143                 # na inside the box
 D 12470,10303:12556,10330                 # strip
 P 12474,10286:12548,10332                 # gate block (dull 10288-10296, bright 10306-10326 down x 12502)
 P 12530,10268:12548,10290                 # block's upper part under L2
-?P 12545,10268:12580,10283                # ... and across the gap between L2 and L3 to the pad over the box
+P 12545,10270:12580,10286                 # ... and across the gap between L2 and L3 to the pad over the box. Firm since run 6 (was
+                                          # ?P, y 10268-10283): in the gap the row y 10279 (px.py row 10279 12552 12584 1 --r 0)
+                                          # has poly, orange in both metal shots (152-157/112-130/50-58 at x 12560-12564), where
+                                          # the field row y 10257 in the same gap is 157-160/146-152/87-89; a line at x 12567-12569;
+                                          # 4 px of the poly's hue (84/54/35; chip 1 95/58/40) and L3's own edge line at
+                                          # x 12574-12576, where the field row has bright ground up to x 12571. The clean shot:
+                                          # red open poly to x 12570, 5 px of dark, the box's cream interior from x 12579. The
+                                          # arm's edges y 10264-10268 and 10286-10290 (px.py col 12562 10250 10304 2); a pocket of
+                                          # field below it (12556-12568, 10291-10297). Not seen through L3's edge line (F2).
 D 12552,10300:12622,10347                 # nb
 N D 12590,10330 {}_nx_n
 D 12580,10270:12596,10306                 # nb up into the box
@@ -681,8 +709,16 @@ N D 12860,10080 {}_mb
 # lie in the gap between the vss rail and the line x 12767-12782, where the clean shot only
 # shows "not field" (reddish dark at y 10058, green field at y 10040 and y 10196).
 D 12764,10049:12800,10065
-?P 12744,10050:12772,10066
-?B 12752,10047:12774,10068
+P 12744,10050:12772,10066                 # tab of the gb poly east across the gap between the rail and the line x 12767-12782.
+                                          # Firm since run 6 (was ?P): px.py col 12750 10034 10082 2: field (clean green) to
+                                          # y 10042, edge, poly y 10050-10066 (metal 140-151/113-117/47-62, clean salmon
+                                          # 193-217/139-164), edge; px.py row 10057 12744 12772 1 --r 0: salmon to x 12752, 10-11 px
+                                          # of dark (x 12755-12765), the box's cream interior from x 12767, no green; the field
+                                          # row y 10040 has green at x 12749-12758.
+B 12755,10047:12782,10068                 # the box, under the line (was ?B 12752-12774): interior cream x 12766-12780,
+                                          # y 10052-10063 (px.py col 12773 10034 10082 2), outline bars y 10044-10050 and 10065-10072
+                                          # (the line is dark over both bars and bright between in both metal shots: a bright
+                                          # centre over a box, no pad, trap 26; pink field under the line above and below).
 
 # --- strap A: contact box -> over the gate -> down x 12806-12822 -> pad on the box at (12840,10340)
 M 12825,9988:12873,10034
@@ -753,7 +789,15 @@ P [ 13000,9903 13012,9903 13028,9917 13052,9917 13052,9938 13016,9938 13000,9923
 
 # --- net z: the strip of mra_col3 jogs up under the vss rail and runs on at y 9932-9948 to a buried
 #     contact on a poly that leaves to the right at y 9955-9977
-?D 12744,9932:12758,9969                  # the jog (not looked at closely)
+D 12742,9932:12754,9969                   # the jog. Firm since run 6 (was ?D 12744-12758): one column x 12742-12753 under the
+                                          # rail's east edge and margin, from y 9934 to 9968 with no line across it in any of
+                                          # the four shots (px.py col 12747 and col 12750 9922 9978 2, row median: clean tan
+                                          # 194-201/150-179/134-138 and 172-183/150-171/133-139; chip 2's stripped shot red over
+                                          # green by 20-43; both metal shots plain; the edges y 9928-9932 and 9970-9974 dip to
+                                          # 29-47 in each). East of the rail's edge line the upper strip is plain diffusion in
+                                          # both metal shots from x 12749 (row 9940: 158-170/120-139/82-87); the lower strip is
+                                          # tan under the rail up to x 12748 (row 9963). The dark hook west of it (12725-12741,
+                                          # 9922-9952) is the field between the n1 poly's corner and the jog.
 D 12752,9932:12990,9948
 D 12962,9932:12990,9978
 B 12960,9950:12992,9980
