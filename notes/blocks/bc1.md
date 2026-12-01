@@ -328,7 +328,7 @@ In order of value:
   Marked (one `?M`; AMB-038).
 - "the 13 bus lines at their left ends (x 7790)": the poly rows arriving there are identified for seven
   (`busl`, piece `lc9`): row y 14567 `lc3_e9798`, 14611 `lc2_w9079`, 14654 `lc3_e9756`, 14697 `rst_c`,
-  14740 `lc2_w8450`, 14784 `lc3_w9947` (the ripple counter's clock), 14914 `rst_a`; row y 14523 is two
+  14740 `lc2_w8907`, 14784 `lc3_w9947` (the ripple counter's clock), 14914 `rst_a`; row y 14523 is two
   nets (`rcs_e4` to the pad (7012,14522), another from the pad (7100,14522) east), as R10 says.
 - Survey ("Not traced: track 7969 (from a contact at (7880,14910) via a horizontal at y 14912, down the
   whole channel to a contact at (7968,16300))") and Not done ("Channel tracks x 7924, 7969 and 8012 below
@@ -440,7 +440,7 @@ Round 1: no findings that change a connection.
   y 14772-14792, y 14815-14832 and y 14860-14878 east of `bc2`'s E rail are inputs and outputs of `bc2`'s units
   (pads (10092,14740), (10135,14783), (9897,14869)).
 - R10: the lines y 14481, 14524, 14568, 14611, 14655 are followed end to end by `bc2` (runs 4-5) into the centre
-  block's west channel; the lines y 14698 (`rst_c`), 14741 (`lc2_w8450`) and 14785 (`lc3_w9947`) end west of
+  block's west channel; the lines y 14698 (`rst_c`), 14741 (`lc2_w8907`) and 14785 (`lc3_w9947`) end west of
   x 9100, in this region: the bus metal of y 14741 does not reach the pad (9397,14740) but turns south at
   x 9085-9105 (`bc2` run 6).
 
@@ -449,7 +449,7 @@ Round 1: no findings that change a connection.
 - "A bus of 13 horizontal metal lines, y 14354 to 14873": line 1 (y 14350) is `rc_l3`, drawn by `eof` end to end
   (run 75, piece `rcl3`): from `busl`'s row at (7550,14350) east by the pads (7837,14351), (8293,14351), (8641,14350),
   (9422,14351), (9724,14351) to the row counter's line L3 and the data of `bc2`'s latch unit a. Line 5 (y 14740) is
-  `lc2_w8907`, the ripple counter's clear (labelled `lc2_w8450` until `eof` run 79). Wide metals in no trace file where
+  `lc2_w8907`, the ripple counter's clear (it carried the label of latch B's data line, `lc2`'s w8450, until `eof` run 79). Wide metals in no trace file where
   they cross line 1 (none contacts it): x 7580-7620 and x 7668-7708 (y ~14020-14900, over all thirteen rows) and this
   block's rails x 8335-8385, 8420-8472, 8505-8555 at y 14325-14375.
 - "Poly B is the long poly along y 15860 that carries contacts at (8012,15865) ... and (7793,15865) ...; it continues

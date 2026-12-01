@@ -677,7 +677,7 @@ thin metal x 9552; overlays `ov_399`, `ov_517`) and `w1/` (`n_end`, `e_end`, `x9
 - **`bc2_e15690`** (bits 7,6 = 1,0): not drawn further. Its metal x 10050 runs south to y 16125 and east along
   y 16118-16135 to x 10140, lengthwise over a poly row that runs from x 10040 to a pad (10180,16127); no hole
   under the metal's east end (view `e690`). Where its contact is, is not read.
-- The other bus lines: the metals of lines y 14698 (`rst_c`) and y 14741 (`lc2_w8450`) end west of x 9100
+- The other bus lines: the metals of lines y 14698 (`rst_c`) and y 14741 (`lc2_w8907`) end west of x 9100
   (`tools/tl5_tracks.py h 14698 8600 10200`: metal to about x 9079 and a leg at x 9093-9100; `h 14741`: to
   about x 9106), and line y 14785 (`lc3_w9947`) has no metal east of x 8600 but the piece `eof` drew: all three
   end in `bc1`'s region.
@@ -1705,7 +1705,7 @@ Round 18: no findings that change a connection.
   refresh), and `bc2_w14876` = NOT `rc_l3`. `ports.d/bc2.txt`'s line for the pad says so now.
 - The thirteen-line bus: line 1 (y 14350) is drawn end to end by `eof` (piece `rcl3`: pads (9724,14351), (9422,14351),
   (8641,14350), (8293,14351), (7837,14351); poly under each group of wide metals), as lines 2 and 3 are by this block.
-  Line 5 (y 14740) is `lc2_w8907`, the ripple counter's clear, since `eof` run 79 (it was labelled `lc2_w8450`).
+  Line 5 (y 14740) is `lc2_w8907`, the ripple counter's clear, since `eof` run 79 (it carried the label of latch B's data line, `lc2`'s w8450).
 - Still open here: latch unit a's enable `bc2_w14955` and unit b's data and enable to their sources; the wide metals
   over the bus rows that no trace file has (this block's rails x 9462-9510, 9550-9598, 9638-9688 at y 14325-14375, and
   the VSS and VCC rails x 10548-10598, 10722-10770 north of y 14590).

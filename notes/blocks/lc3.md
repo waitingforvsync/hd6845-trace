@@ -41,7 +41,7 @@ end of its thin metal by gate K4 and the slave output leaves by track C at the o
 metal, south into `lc3`"; it is E4's slave output (one metal from `lc2`'s pad (5341,9211) to E4's pads
 (5343,9343) and (5343,9822)).
 
-All five stages have the same clear (`lc2_w8450`, by tracks B and B') and the same gating of the slave by
+All five stages have the same clear (`lc2_w8907`, by tracks B and B') and the same gating of the slave by
 `lc1_w7170` (tracks A and A').
 
 Believed, not established: a divider by 16 or by 32 of whatever `lc3_w9947` carries, chosen by `lc3_w9299`, is what
@@ -66,7 +66,7 @@ its pads, contacts and thin metals 8-10 px west of that, the rows and nodes fitt
 `e4s_metal.png`, 3x.) Checked on overlays at 2.5x in both shots (`p2ov_9150_*.png`, `p2ov_9560_*.png`);
 `tools/railprof.py 5116 5152 9560 10000`.
 
-Extraction: `lc3_w9774` = NOT(`lc2_w8450` OR `lc2_w9034` AND `lc2_w9210` OR `lc3_w9696`); `lc3_w9696` =
+Extraction: `lc3_w9774` = NOT(`lc2_w8907` OR `lc2_w9034` AND `lc2_w9210` OR `lc3_w9696`); `lc3_w9696` =
 NOT(`lc3_w9774` OR `lc2_w9034` AND `lc3_w9644`); `lc2_w9210` = NOT(`lc3_w9644` AND (`lc3_w9696` OR `lc2_w9034`));
 `lc3_w9644` = NOT(`lc1_w7170` AND `lc2_w9210` AND (`lc3_w9774` OR `lc2_w9034`)). `tools/unsure.py --equations`, as
 for `lc2`'s stages: the second and third FIRM; the first DEPENDS for its clear term (the cell's uncertain
@@ -155,7 +155,7 @@ east to a pad (6257,10035), whose metal x 6245-6265 runs south. Drawn to x 5480.
 
 Extraction (`tools/t.sh lc3 netlist.py`):
 
-- `lc3_w10123` = NOT(`lc2_w8450` OR `eof_w9255` AND `lc3_w9947` OR `lc3_w10201`)
+- `lc3_w10123` = NOT(`lc2_w8907` OR `eof_w9255` AND `lc3_w9947` OR `lc3_w10201`)
 - `lc3_w10201` = NOT(`lc3_w10123` OR `lc3_w10210` AND `lc3_w9947`)
 - `eof_w9255` = NOT(`lc3_w10210` AND (`lc3_w10201` OR `lc3_w9947`))
 - `lc3_w10210` = NOT(`lc1_w7170` AND `eof_w9255` AND (`lc3_w10123` OR `lc3_w9947`))
@@ -170,7 +170,7 @@ the cell's four equations, with `lc3_w9947` as the clock.
   tracks x 5509-5527 and x 5465-5481 (no pad on either; both metals whole) to the second pad (5428,9428) of track
   A' (`gp_*.png`, 4x, three shots). Track A' is `lc1_w7170` (`lc2`'s staircase line `lc2_w8474`): **this inverter
   is the driver of `lc1_w7170`** (`eof`'s task (f)), the line that gates the slaves of all five counter stages,
-  whose inverse `lc2_w8450` clears their masters and whose other inverse is `rcs_x1`. Its input `rst_c`: the
+  whose inverse `lc2_w8907` clears their masters and whose other inverse is `rcs_x1`. Its input `rst_c`: the
   metal x 5549-5571 runs south from the pad (5560,9470) to an END pad (5558,9882); the pad's poly is crossing row
   8, which ends on a pad (6298,9884) of the "fifth line" of the corner bundle (below): a metal that enters the
   strip from the east at y 9455 and runs on south.
@@ -195,7 +195,7 @@ equations keep the name `lc3_w9947` for its clock (the wire `lc2` called x6432 i
 | `rst_n` | metal x 5465-5481 from `lc2`, straight south | END pad (5473,10207); its poly runs on south (x 5464-5486), drawn to y 10400 |
 | `lc2_w9079` | metal x 5509-5527 from `lc2`, pad (5517,9340) (the upper inverter's output) | END pad (5517,9838), row 7 east |
 | `rst_c` | metal x 5549-5571 south from the pad (5560,9470) | END pad (5558,9882), row 8 from the east |
-| `lc2_w8450` (label `lc3_m5626`) | metal x 5617-5635 from `lc2` over the pair, a step west at y 9600 to x 5595-5613, south to y 10078, west to x 5531-5549 | END pad (5540,10165); its poly runs on south (x 5530-5552), drawn to y 10400 |
+| `lc2_w8450` (latch B's data line; this block's own label of it was m5626) | metal x 5617-5635 from `lc2` over the pair, a step west at y 9600 to x 5595-5613, south to y 10078, west to x 5531-5549 | END pad (5540,10165); its poly runs on south (x 5530-5552), drawn to y 10400 |
 | `clk_w` | metal x 5747-5765 from `lc2` over the pair, diagonal south-west (y 9555-9664) to x 5638-5656 | END pad (5646,9992), row 10 east |
 | `vss` | the pair's rail x 5665-5711 | ends at y 9530 below its contact (5680,9505) |
 | `vcc` | the wide metal x 5840-5890, diagonal south-west (y 9562-9713) to x 5689-5739, south to y 10103, diagonal south-west again to x 5340-5390 at y 10452, south | runs on south of y 10600; over stage B0's three polys with no contact (round 4) |
@@ -484,7 +484,7 @@ Round 5: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
-- From `lc2`: `lc3_m5626` is `lc2_w8450` (latch B's data); `clk_w` runs north through `lc2` and latch B
+- From `lc2`: the metal x 5626 is `lc2_w8450` (latch B's data); `clk_w` runs north through `lc2` and latch B
   into `lc1` with no contact found; `lc3_w9299`'s metal x 5560 passes through the pad (5560,9166) of
   `lc2`'s gate row 4 and on north into `lc1`. `lc3`'s shapes start at y 9255: the joins are made by
   `lc2`'s items drawn to y 9256. `lc2_w9185` (x 5924-5940) enters at y 9233 and runs to about y 9540,
@@ -540,8 +540,8 @@ Round 5: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
-- `lc3_m5626`, the thin metal x 5626 over the gate pair's two output boxes, its step west and its end pad
-  (5540,10165): it is **latch B's data line**, one net with `eof_w16213` = NOT `rst_lat` (`eof` run 79), not the ripple
+- The thin metal x 5626 over the gate pair's two output boxes (this block's m5626), its step west and its end pad
+  (5540,10165): it is **latch B's data line**, `eof_w16213` = NOT `rst_lat` (`eof` run 79; one name since the refresh of 2026-12-01), not the ripple
   counter's clear; the clear is track B / B' and row 11 (`lc2_w8907`), as the comments in `trace/lc3.txt` say. The two
   names were one net until `eof` run 79 took `lc2`'s contact (5622,8910) out.
 - For R41: `M 5626,9255 y9520 w=24` is drawn plain over this block's two output boxes, where trap 27 would have `?M`;

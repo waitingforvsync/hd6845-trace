@@ -5266,8 +5266,8 @@ D 10624,17738:10660,17756              # the node's tab under the tie box
 B 10634,17738:10668,17760
 # ======================================================================
 # Run 70 (2026-11-24), piece `t10484`: the thin metal x 10477-10491 between the patch of the pad (10440,16215)
-# (piece p16215, net eof_w16213) and regs' stretch `M 10485,17994 y17760` from the end pad (10484,17994) (net
-# lc2_w8450). Wiring only. Both metal shots show it without a break of more than 13 px (the edge bars of the
+# (piece p16215, net eof_w16213) and regs' stretch `M 10485,17994 y17760` from the end pad (10484,17994) (then
+# labelled lc2's w8450). Wiring only. Both metal shots show it without a break of more than 13 px (the edge bars of the
 # rows under it) except over five boxes, where it is dark for 36-39 px in both chips (tl3_thin.py 10474 10494
 # 16200 18010 --thr 176 --min 8): the west exit boxes of pieces u16303 (y 16241-16277), u16560 (y 16500-16537),
 # u16996 (y 16977-17014), ld566 (y 17457-17492) and u17690 (y 17716-17754). No contact at any of them: no
@@ -5276,7 +5276,7 @@ B 10634,17738:10668,17760
 # (the row that leaves the box west is protected cream poly at x 10473-10479 at mid-box, against dark
 # red-brown in the open gap 6 px west): drawn ?M (tracing guide, trap 27). The fifth, u16996's box, has no
 # row; its interior is protected tan like the others', against the dark interior of the uncovered stub box
-# of piece u15826. As one metal the track would join eof_w16213 (= NOT rst_lat) to lc2_w8450 (the reset in
+# of piece u15826. As one metal the track would join eof_w16213 (= NOT rst_lat) to lc2's w8450 (the reset in
 # the other sense): the stretch over that box, y 16977-17015, is NOT DRAWN, and each side keeps its name
 # (PORTS (10484,16977) and (10484,17015); notes, Ambiguity 219; AMB-060).
 M 10484,16238 y16279 w=14              # over u16303's box (its own net's); firm since run 84 (was ?M)
@@ -5299,7 +5299,7 @@ N M 10484,16700 eof_w16213
 # the metal's east edge crosses each box's bright interior); no hole between the lines in any stripped shot (the green
 # strips at three boxes' north outlines are green in the clean shot only); no pad.
 M 10484,16975 y17017 w=14              # over u16996's box (the latch node's closed exit; no contact); firm since run 84 (was ?M)
-@alias eof_w16213 lc2_w8450            # one net: NOT rst_lat, by this metal, regs', bl0's and busl's line and lc3's and lc2's thin metal x 5626, is latch B's data
+# refresh 2026-12-01: the alias that stood here (the label lc2, lc3, busl, bl0 and regs gave the line, onto eof_w16213) is merged into one name. One net: NOT rst_lat, by this metal, regs', bl0's and busl's line and lc3's and lc2's thin metal x 5626, is latch B's data
 M 10484,17015 y17458 w=14
 M 10484,17456 y17494 w=14              # over ld566's box (h_eq_r1_n's row under it); firm since run 84 (was ?M)
 M 10484,17492 y17717 w=14

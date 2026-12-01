@@ -356,8 +356,8 @@ N P 5932,9230 lc2_w9185
 @alias lc2_w9125 lc2_w9185
 # -- across the strip's south edge. lc3's drawn shapes begin at y 9255; the two rails, the two thin metals, the metal
 # x 5550-5568 and the column are drawn 23 px into lc3's strip to meet them, each seen without a break across
-# y 9233-9255: node F is the VSS box of lc3's upper inverter (contact (5680,9264)); lc3's metal lc3_m5626 is this
-# strip's lc2_w8450; lc3's upper inverter's input is row 4's net
+# y 9233-9255: node F is the VSS box of lc3's upper inverter (contact (5680,9264)); lc3's metal x 5626 is this
+# strip's lc2_w8450 (latch B's data line); lc3's upper inverter's input is row 4's net
 @alias lc2_w8450 lc3_m5626
 
 # ====================================================================
@@ -385,9 +385,9 @@ P 5196,8205:5224,8220
 # Metal: a pad (5190,8258) (its poly leaves west, drawn to x 5160), east along y 8251-8267 to x 5300, south, east
 # along y 8424-8440 to x 5343, south, east along y 8512-8528 to x 5386, south through the strip's edge, with a contact
 # (5386,8951) on a pad. That pad's poly goes north under the metal to y 8898 and east as a row y 8898-8915 under
-# three metals (no pad on it) to the west side of the box (5608-5640, 8904-8930) on drain A, where lc2_w8450's
-# metal has its contact. The row ends on the box behind a 7 px dark line: read as a buried contact, drawn uncertain
-# (notes, Ambiguity 11). If it is one, this line carries lc2_w8450.
+# three metals (no pad on it) to the west side of the box (5608-5640, 8904-8930) on drain A, where latch B's data
+# metal has its contact (so read until eof run 79: there is none). The row ends on the box behind a 7 px dark line: read as a buried contact, drawn uncertain
+# (notes, Ambiguity 11). If it is one, this line carries the inverter's output (lc2_w8907).
 M 5190,8259 x5300 y8432 x5343 y8520 x5386 y9233 w=16
 P 5175,8243:5215,8273
 C 5190,8258
@@ -400,7 +400,7 @@ P 5377,8898:5604,8915
 N P 5500,8907 lc2_w8907
 ?P 5598,8899:5612,8914
 ?B 5604,8897:5614,8916
-# (eof run 79: `@alias lc2_w8450 lc2_w8907` is taken out. The row and the fourth line are the inverter's OUTPUT, lc2_w8907 = NOT lc1_w7170, the ripple counter's clear; lc2_w8450, latch B's data metal, passes over the box without a contact and is another net)
+# (eof run 79: the alias of lc2_w8907 onto latch B's data label is taken out. The row and the fourth line are the inverter's OUTPUT, lc2_w8907 = NOT lc1_w7170, the ripple counter's clear; latch B's data metal passes over the box without a contact and is another net)
 
 # ====================================================================
 # Gate 9 of lc1's gate column (x 4755-5145, y 8030-8160): an inverter of the same build as lc1's gates 7 and 8.
@@ -467,7 +467,7 @@ N P 4900,8298 lc2_w8298
 #   the WEST rail (x 4752-4803) hangs from a metal x 4668-4712 that comes from the north through lc1's strip (not
 #   drawn there). It is named vss by structure: the pull-down stacks' top nodes are on it.
 # -- latch K (x 4578-4985, y 8350-8750): two AND-OR-INVERT gates, cross-coupled:
-#      lc2_w8552 = NOT( lc2_w8475 AND lc2_w8298  OR  lc2_w8725  OR  lc2_w8450 )   (gate K1, y 8350-8615)
+#      lc2_w8552 = NOT( lc2_w8475 AND lc2_w8298  OR  lc2_w8725  OR  lc2_w8907 )   (gate K1, y 8350-8615)
 #      lc2_w8725 = NOT( lc2_w8475 AND lc2_w8692  OR  lc2_w8552 )        (gate K2, y 8594-8750)
 # Each gate: a VSS node under the west rail, two rows in series below it, the output node; the rows END at the
 # rail's east edge. East of the rail a finger of the VSS node, and between it and the output's open diffusion a

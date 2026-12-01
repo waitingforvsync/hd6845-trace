@@ -167,7 +167,7 @@ shot: poly all the way, field on both sides).
 
 No transistor. One join, by geometry: the wire starts on `bl0`'s poly row (its port (4930,16713),
 the row of the pad (4823,16713) at the foot of the left bus field's track x 4822), so the whole wire
-is **`lc2_w8450`** = NOT `lc1_w7170` (`lc2`'s equation, marked there for its own uncertain box): the
+is **the line `lc2` called w8450** = NOT `lc1_w7170` (`lc2`'s equation, marked there for its own uncertain box): the
 data of the left-centre latch B and the clear of the ripple counter's stages, a copy of the reset in
 `rst`'s sense. `tools/unsure.py`: nothing new joined through an uncertain item (the wire has none).
 
@@ -607,7 +607,7 @@ Round 7: no findings.
   track x 10485 north of y 17760", "no metal north of y 16300, so the track ends at about y 16340"): the thin
   metal x 10476-10492 runs north to (10484,16240) and turns west to a pad (10440,16215); that north end is drawn
   by `eof` (run 67, piece `p16215`) as `eof_w16213`, on a net with a poly toward `rst_lat`'s unit. Whether it is
-  one metal with `lc2_w8450` is not shown: it is dark over a box at each unit between (y 16240-16277,
+  one metal with the line `lc2` called w8450 is not shown: it is dark over a box at each unit between (y 16240-16277,
   16500-16537, 16977-17014, 17457-17492, 17716-17754). At y 16996 the box is the node of the NOR `eof_w16996`,
   with no other exit; `eof` draws a `?C` there (AMB-060). If that contact is real, the track is two metals end
   to end somewhere between y 17024 and y 17760 (trap 33; R53). `regs`' drawn stretch (to y 17760) is not
@@ -615,9 +615,9 @@ Round 7: no findings.
 
 ## Corrections (coordinator, from the handoff of `eof` run 69, 2026-11-24)
 
-- Piece J (the thin metal x 10485 north of the pad (10484,17994), `lc2_w8450`): the same track's north end is
+- Piece J (the thin metal x 10485 north of the pad (10484,17994), the line `lc2` called w8450): the same track's north end is
   `eof_w16213` = NOT `rst_lat`, the output of `rst_lat`'s inverter in `bc2`'s rail column (`eof` piece
-  `u16303`, firm). `lc2_w8450` is the reset in the other sense, so the track is not one metal on one net: the
+  `u16303`, firm). The line `lc2` called w8450 is the reset in the other sense, so the track is not one metal on one net: the
   break or the wrong reading lies at one of the box stretches y 16500-16537, 16977-17014 (AMB-060),
   17457-17492, 17716-17754. Neither package joins them.
 
@@ -628,19 +628,19 @@ Round 7: no findings.
   turns west onto the pad (10440,16215) (`eof`, pieces `p16215`, `t10484`). The stretches listed here without
   metal at y 17326-17363, 17152-17188, 16914-17074, 16805-16840, 16673-16710 are the centre-line test failing
   where the metal lies beside a poly's edge (trap 19): the whole-width test (`tools/tl3_thin.py 10474 10494
-  16200 18010 --thr 176 --min 8`) has only the five box stretches. No load of `lc2_w8450` is on the track; its
+  16200 18010 --thr 176 --min 8`) has only the five box stretches. No load of the line `lc2` called w8450 is on the track; its
   north end is the output pad of the inverter `eof_w16213` = NOT `rst_lat`, which contradicts the name
   (AMB-060; R56 re-reads piece `w8450` and the line back to `lc2`). The port (10485,17760) is met by `eof`'s
   port of the same name.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
-- Piece `w8450` ("`lc2_w8450` = NOT `lc1_w7170`, one of the reset's copies, from the left-centre logic"): the line is
+- Piece `w8450` ("the line `lc2` called w8450 = NOT `lc1_w7170`, one of the reset's copies, from the left-centre logic"): the line is
   driven from the other end. `eof` run 79 took out `lc2`'s contact that had joined latch B's data line to the output
   of the inverter NOT `lc1_w7170`, and drew the 38 px of the thin metal x 10484 over the latch node's box (`?M`): the
   line is one net with **`eof_w16213` = NOT `rst_lat`** (the latched R0 match outside reset), on its way from the
-  bottom-centre logic along the bottom bus, through `bl0`, `busl`, `lc3` and `lc2` to latch B's data. It keeps the
-  label `lc2_w8450` (an alias across the uncertain stretches). `ports.d/regs.txt`'s directions for it are reversed
+  bottom-centre logic along the bottom bus, through `bl0`, `busl`, `lc3` and `lc2` to latch B's data. Its label here was `lc2`'s
+  w8450, an alias across the uncertain stretches until `eof` runs 84-85 made them firm and the refresh of 2026-12-01 renamed it. `ports.d/regs.txt`'s directions for it are reversed
   (in at (10485,17760), out at (4925,16713)); the port at (6008,16791-16810), the band under the rail x 6008-6055
   believed the gate of an undrawn pull-down, is a load of that signal. The thirteen pads of the piece were not
   re-read by run 79 (R56).

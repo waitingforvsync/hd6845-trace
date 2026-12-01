@@ -3421,7 +3421,7 @@ What it establishes (marks as in the tracer's notes):
 - **`cdp4_w10808` = NOT `eof_w15955`** (piece `u15826`; firm): `cdp4`'s "undrawn unit of `bc2`". So
   `tr1_w11960` = NOT `cdp4_w10808` = NOR(`ck_out`, `eof_w16432`) in the top-right gate row.
 - AMB-058 settled as far as the photos go; what is left is the dark box in each unit's node band (AMB-061).
-  The thin metal x 10476-10492 is `eof_w16213` at its north end and `regs`' `lc2_w8450` (the reset in the
+  The thin metal x 10476-10492 is `eof_w16213` at its north end and `regs`' `lc2_w8450` (old name; the reset in the
   other sense) at its south end: not one net (AMB-060 updated).
 
 Review: round 83 (full), a fresh Fable 5.2 agent: no finding that changes a connection; three geometry
@@ -3462,7 +3462,7 @@ What it establishes (marks as in the tracer's notes):
   south, drawn to y 18010 (seen beyond, not drawn: a pad (10482,18295) and a poly row east). `rst_lat`'s poly
   has three gates in this column, all drawn now.
 - **The thin metal x 10477-10491** (piece `t10484`; wiring, four `?M`): on the photos one metal from the pad
-  (10440,16215) (`eof_w16213`) to `regs`' end pad (10484,17994) (`lc2_w8450`), with no contact between and no
+  (10440,16215) (`eof_w16213`) to `regs`' end pad (10484,17994) (old name `lc2_w8450`), with no contact between and no
   break longer than 13 px outside five units' exit boxes. Its two ends carry opposite senses of the reset, so
   one reading on the paths behind the two names is wrong, or the metal parts inside a box. The 38 px over the
   latch node's box (y 16977-17015) are not drawn, so both nets and all equations stand; run 63's `?C` there is
@@ -4595,7 +4595,7 @@ What they establish (marks as in the tracer's notes; nothing here is simulated):
 
 - Run 78 ended on a contradiction (as extracted then, latch B's data was the reset two inverters late, so `lc_step`
   and `ral_stb` could never pulse) and proposed a register entry ("AMB-072", the block's Ambiguity 250) and a re-read
-  item ("R65": what the net `lc2_w8450` / `lc1_w7170` carries). Run 79 found the wrong reading (the contact above)
+  item ("R65": what the net `lc2_w8450` (old name) / `lc1_w7170` carries). Run 79 found the wrong reading (the contact above)
   before either was entered. **Neither is entered under those numbers**: the contradiction and its resolution are
   written into AMB-060, which they settle, and what is left of the re-read (the line's stretches through `lc3`,
   `busl`, `bl0`, `regs`, not re-read by either run) is in R56. `lc1_w7170` = NOT `rst_c` was not re-read and nothing

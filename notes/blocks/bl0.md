@@ -1367,7 +1367,7 @@ Round 14: no findings.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
-- `lc2_w8450`'s second branch on the track x 4822 (pad (4823,16713), the poly row east): the line is driven from
+- The second branch on the track x 4822 (pad (4823,16713), the poly row east; the line `lc2` called w8450): the line is driven from
   `regs`' end, not from `lc2`: it is `eof_w16213` = NOT `rst_lat` on its way to latch B's data (`eof` run 79). The two
   port lines' directions are reversed (in at (4930,16713), out at (4822,15000)).
 - `clk_w` (the thin metal x 6754; port (6754,17000) `out`, "the thin metal on south (follower: corner (6767,18040),

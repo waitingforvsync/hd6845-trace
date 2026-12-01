@@ -1342,7 +1342,7 @@ diffusions; the node also has a load and an exit of its own, which a grounded di
 
 Restated 2026-11-24 (`eof` run 70, piece `t10484`; review round 84). Its north end is on the pad (10440,16215) of
 `eof_w16213` = NOT `rst_lat` (`eof`, piece `u16303`, firm), its south end on `regs`' end pad (10484,17994) of
-`lc2_w8450` = NOT `lc1_w7170` (the reset in the other sense). `eof` run 70 read all of it: no stretch without
+the line `lc2` called w8450 = NOT `lc1_w7170` (the reset in the other sense). `eof` run 70 read all of it: no stretch without
 metal longer than 13 px except over the west exit boxes of five units (y 16241-16277, 16500-16537, 16977-17014,
 17457-17492, 17716-17754), no contact, pad, hole or arm on it; over four of the boxes the clean shot shows the
 metal was there at mid-box, over the fifth (the latch node `eof_w16996`'s stub box) the box's interior is
@@ -1363,10 +1363,10 @@ From `eof` run 63 (Kieran Connell; the block's Ambiguity 219; review round 77). 
 north and south, field west), and the thin metal x 10476-10492 passes over it. Over the box the metal is dark
 for 39 px in both chips, with no bright centre, no widening into a pad, and tan with no green hole in the clean
 shot: trap 22's marks of a pass-over, none of a contact. Against a pass-over: a node needs an exit, and metal
-is present up to the box's edge on both sides. The metal is on the track of `regs`' `lc2_w8450` (pad
+is present up to the box's edge on both sides. The metal is on the track of `regs`' line, which `lc2` called w8450, (pad
 (10484,17994), drawn north to y 17760), and its north end is `eof_w16213` at the pad (10440,16215) (`eof` run
 67), with a poly toward `rst_lat`'s unit. Readings: (a) a contact: `eof_w16996` leaves on this metal, which
-then is not `lc2_w8450` all the way (two metals end to end somewhere, trap 33; R53); (b) a pass-over: the
+then is not the line `lc2` called w8450 all the way (two metals end to end somewhere, trap 33; R53); (b) a pass-over: the
 metal is another net and the latch's output leaves some other way not yet seen. **Drawn `?C`**: the metal
 over the box only and unnamed, the name on the node's diffusion. Nothing rests on it: both latch equations
 (`eof_w16889` = NOR(`bc2_w14955`, `eof_w16996`), `eof_w16996` = NOR(`rst_a`, `eof_w17345`, `eof_w16889`)) are
@@ -1377,7 +1377,7 @@ the thin metal both ways, stretch by stretch (a pink protected strip beside each
 shot, trap 27); finding `rst_lat`'s unit's output (probably `eof_w16213`), and what `eof_w16996` drives.
 
 Updated 2026-11-24 (`eof` run 69): the metal's north end is the output of the inverter `eof_w16213` = NOT
-`rst_lat` (piece `u16303`, firm), and its south end is `regs`' `lc2_w8450`: opposite senses of the reset, so
+`rst_lat` (piece `u16303`, firm), and its south end is `regs`' line, which `lc2` called w8450,: opposite senses of the reset, so
 the track is not one metal on one net. The break or the wrong reading is at one of the four box stretches
 y 16500-16537, 16977-17014 (this box), 17457-17492, 17716-17754; that is `eof`'s next item.
 
@@ -1393,20 +1393,20 @@ the photos of the thin metal and of this wire show no fault. What would settle i
 Updated 2026-11-28 (`bd1` run 5, piece `eol`; review rounds 3-4; R59): `rst_lat` is not a reset copy. Line X's driver
 has a second pull-down gated by the inverted latched R0 match, `rst_a_n` = NOR(`rst_a`, `h_eq_r0_q_n`), and `rst_lat` =
 NOT `rst_a_n`: high in reset and at every character but the one in which the latched R0 match is high, once per scan
-line. So `eof_w16213` = NOT `rst_lat` is not "the reset in the other sense" of `lc2_w8450` but a different signal,
+line. So `eof_w16213` = NOT `rst_lat` is not "the reset in the other sense" of the line `lc2` called w8450 but a different signal,
 high only in that character outside reset. The two names on one metal are still two nets of different kind, and the
 question (one metal with a wrong reading on one of the paths, or two metals parted inside a box) stays open in that
 form. R56's first item is answered from the driver's side; its paths are still to be re-read.
 
 Updated 2026-11-29 (`eof` run 72, piece `rl56`; review round 86): R56's first item is done: the line named `rst_lat`
 is as drawn from `bd1`'s inverter 2 to `cdp4`'s port (10789,17700), so the north end's name stands on a wire read end
-to end. Left for this entry: `lc2_w8450`'s path from `lc2`'s output box to the pad (10484,17994) and the 38 px of the
+to end. Left for this entry: the line `lc2` called w8450's path from `lc2`'s output box to the pad (10484,17994) and the 38 px of the
 thin metal over the latch node's box (y 16977-17015) (R56's other items).
 
 **Adopted 2026-11-30 (`eof` runs 78-79, merged d0c4faa and 36467df; review rounds 93, 94): one metal, and the wrong
 far reading was `lc2`'s contact (5622,8910).** Run 78 traced `lc1_w7733`, the data of latch D that makes `lc_step`, to
 the output of `lc2`'s latch B and found a contradiction of the trace with itself (the block's Ambiguity 250, proposed
-for this register and not entered, because run 79 resolved it first): latch B's data, then `lc2_w8450` = NOT
+for this register and not entered, because run 79 resolved it first): latch B's data, then the line `lc2` called w8450 = NOT
 `lc1_w7170`, was the reset two inverters late and its clear was `rst_c`, so latch D could never change and `lc_step`
 and `ral_stb` could never pulse. Run 79 found the reading that was wrong: `lc2`'s metal contact `C 5622,8910` of latch
 B's data metal (the thin metal x 5626) on the output box of the inverter NOT `lc1_w7170` (the block's Ambiguity 256).
@@ -1416,7 +1416,7 @@ of that build lie under the same thin metal 428 and 521 px south, the three are 
 blob in chip 2's stripped shot), `lc3` reads its two without a contact (its review rounds 1 and 5), and contacts on all
 three would short `lc1_w7170` to its own inverse. The contact is taken out of `trace/lc2.txt` (commit 4f4b8aa8; the
 stretch over the box is `?M`), so the inverter's output is only the ripple counter's clear `lc2_w8907` = NOT `lc1_w7170`
-(marked by `lc2`'s `?P`/`?B`, its Ambiguity 11), and the line named `lc2_w8450` has no driver in the left-centre logic.
+(marked by `lc2`'s `?P`/`?B`, its Ambiguity 11), and the line `lc2` called w8450 has no driver in the left-centre logic.
 With that the two ends of this entry's thin metal no longer carry two drivers, and the 38 px over the latch node's box
 (y 16977-17015) are drawn `?M`, like the other four boxes on the metal: **latch B's data is `eof_w16213` = NOT
 `rst_lat`**, the latched R0 match outside reset, two inverters after `rst_a_n` (`lc1_w7733` = NOT((`eof_w16213` AND

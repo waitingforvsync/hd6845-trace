@@ -44,7 +44,7 @@ only, no uncertain items:
   keep their order through two staircases (y 11491-11880 and y 12380-12772) and turn east along
   y 14916-14528, the westernmost lowest. Seven end on a poly pad (x 6320-6409) whose poly row runs east
   under the next thirty tracks: `lc3_e9798` on the row y 14567, `lc2_w9079` on 14611, `lc3_e9756` on
-  14654, **`rst_c` (the input of the inverter that drives `lc1_w7170`) on 14697**, `lc2_w8450`
+  14654, **`rst_c` (the input of the inverter that drives `lc1_w7170`) on 14697**, `lc2_w8907`
   (the ripple counter's clear) on 14740, **`lc3_w9947` (the ripple counter's clock, `lc3_w9947`) on
   14784**, and `rst_a` on 14914. The rows are drawn to the region's edge at x 7550; they run on
   240-290 px to pads at x about 7790 and 7835, the west ends of `bc1`'s 13 bus metals (seen, not drawn:
@@ -716,7 +716,7 @@ wide, drawn 14; all rows poly, 23-24 px between their edge lines):
 | 2 | `res_b` | 6126 | 11534 | 5953 | 12424 | 5888 | 14874 | turns south at x 6366; leaves the region at (6366,15000) |
 | 3 | `lpstb_b` | 6169 | 11577 | 5996 | 12466 | 5932 | 14830 | turns south at x 6408; leaves the region at (6408,15000) (the follower runs on to y 15150) |
 | 4 | `lc3_w9947` | 6212 | 11622 | 6040 | 12506 | 5975 | 14787 | pad (6406,14784); row y 14784 |
-| 5 | `lc2_w8450` | 6256 | 11664 | 6083 | 12553 | 6018 | 14744 | pad (6365,14741); row y 14740 |
+| 5 | `lc2_w8907` | 6256 | 11664 | 6083 | 12553 | 6018 | 14744 | pad (6365,14741); row y 14740 |
 | 6 | `rst_c` | 6299 | 11708 | 6126 | 12596 | 6061 | 14700 | pad (6408,14696); row y 14697 |
 | 7 | `lc3_e9756` | 6342 | 11752 | 6169 | 12640 | 6105 | 14656 | pad (6365,14655); row y 14654 |
 | 8 | `lc2_w9079` | 6386 | 11794 | 6212 | 12683 | 6148 | 14613 | pad (6409,14612); row y 14611 |
@@ -725,9 +725,9 @@ wide, drawn 14; all rows poly, 23-24 px between their edge lines):
 
 - Names are `lc3`'s at its south edge (`ports.d/lc3.txt`); line 4's `lc3_w9947` gathers the wire `lc2` called x6432.
   **Line 5 is firmly `lc2_w8907`'s metal** (`lc3`'s name for it; the gates of the ripple counter's clear
-  transistors are on that piece); it is `lc2_w8450`, the output of the inverter of `lc1_w7170`, only
+  transistors are on that piece); it is the line `lc2` called w8450, the output of the inverter of `lc1_w7170`, only
   through `lc2`'s uncertain box (`?P 5598,8899:5612,8914`, `?B 5604,8897:5614,8916`, with its
-  `@alias lc2_w8450 lc2_w8907`): `tools/unsure.py` lists `lc2_w8450` as two pieces without the uncertain
+  alias of `lc2_w8907` onto that name): `tools/unsure.py` lists the line `lc2` called w8450 as two pieces without the uncertain
   items, line 5 on the piece of `lc2_w8907` (Ambiguity 8).
 - The staircases are plain right-angle steps over field, nothing underneath (views `l9_s2.png`,
   `l9_s3.png`, overlays `l9_o1.png`, `l9_o2.png` at 1.5x). Two of `ch1`'s diagonal polys cross the second
@@ -2213,17 +2213,17 @@ arrive). Believed: the array's rows drive, i.e. eight bits of the memory address
 latches on `cdp4_ld` and what row R1 takes from channel 1.
 
 Piece `lc9`. Traced (no uncertain item of this package on any of the nine nets; line 5's name
-`lc2_w8450` rests on an uncertain box of `lc2`'s, Ambiguity 8): each line is one metal from
+the line `lc2` called w8450 rests on an uncertain box of `lc2`'s, Ambiguity 8): each line is one metal from
 `lc3`'s south edge to its end, with no contact on the way, so nothing in the field drives or loads
 them. Seven go on as poly rows toward the bottom-centre logic's bus: **the ripple counter's clock
 `lc3_w9947` (row y 14784), `rst_c`, whose inverse is `lc1_w7170` (row y 14697), the counter's
-clear `lc2_w8450` = NOT `lc1_w7170` (row y 14740), `lc2_w9079` = NOT `lc3_w9299` (row y 14611),
+clear `lc2_w8907` = NOT `lc1_w7170` (row y 14740), `lc2_w9079` = NOT `lc3_w9299` (row y 14611),
 `lc3_e9756` (14654), `lc3_e9798` (14567) and `rst_a` (14914)**; `rcs_e4` (the step logic's NOR,
 `tla`) is the row above them (14523). Two (`res_b`, `lpstb_b`) go on south into `bl0`'s ground.
 Not traced: what is at the far end of any of them (the rows' pads at x 7790/7835 and the bus metals are
 `bc1`'s; `rst_c` and `lc3_e9756`, `lc3_e9798` also have ends east of `lc3` in the northern part).
 Believed: the clock of the ripple counter and `rst_c` are driven in the bottom-centre logic, and
-`lc2_w8450` and `lc2_w9079`, which have their drivers in the left-centre strips (`lc2_w8450`'s through
+`lc2_w8907` and `lc2_w9079`, which have their drivers in the left-centre strips (`lc2_w8907`'s through
 `lc2`'s uncertain box), are inputs there.
 
 Piece `ctl`. Traced: `rsel14_buf`, `rsel15_buf`, `rsel17_buf`, `rsel16_buf` (`cdp4`'s selects 1-4) each reach, on one metal track from the south,
@@ -2297,8 +2297,8 @@ Piece `p2`. Traced (no uncertain item): the wire `bl0` called w15088 is `rst_n` 
 NOR(`lpstb_b`, `res_b`)), so **`rst_ma` = NOT `rst_n`**, firm: `bl0`'s wide inverter makes a
 fourth copy in `rst`'s sense (after `rst_a`, `rst_b`, `rst_c`), high while both pins are low; `bl0`
 follows its output to a pad (4909,15414) and a track south (loads not traced). `rst_n` also runs on
-east from `bl0`'s pad (6320,15088) (its port (6450,15088), "seen to x 6790"). And `lc2_w8450` (the
-ripple counter's clear, the data of latch B) has a branch to the track x 4822, end not read.
+east from `bl0`'s pad (6320,15088) (its port (6450,15088), "seen to x 6790"). And latch B's data line `lc2_w8450` (then read as
+also the ripple counter's clear) has a branch to the track x 4822, end not read.
 
 Pieces `fb`, `fa`. Traced (no uncertain item): two wires with no connection in the field, each from a
 poly row at the foot of the field (y 14870, y 14827, entering from `bc1`'s bus in the east) to a poly
@@ -2409,8 +2409,8 @@ here. No transistor.
 | `cdp4_bus_s7` .. `cdp4_bus_s1` | P | x 4780, y 11488, 11922, 12442, 12984, 13397, 13874, 14351 | not known | poly rows on west into the left array (`larr` draws nothing east of x 3900) |
 | `cdp4_bus_s0` | M | (5451,15000), 16 px wide | not known | the track goes on 45 px to a pad (5365,15042) on a poly row from the west (`bl0`) |
 | `cdp3_hw_c7` .. `cdp3_hw_c0` | D | x 4780, y 11338, 11815, 12291, 12768, 13247, 13725, 14202, 14894 (20 px wide) | in (driven in `cdp3`) | on west into the left array's rows; `larr` draws nothing east of x 3900 |
-| `rst_a`, `res_b`, `lpstb_b`, `lc3_w9947`, `lc2_w8450`, `rst_c`, `lc3_e9756`, `lc2_w9079`, `lc3_e9798` | M | y 10400, x 6082, 6126, 6169, 6212, 6256, 6299, 6342, 6386, 6429 (14 px wide) | `lc2_w8450`, `lc2_w9079`: in (driven in `lc2`, `lc3`; for `lc2_w8450` through `lc2`'s uncertain box, Ambiguity 8); the others not known | `lc3`'s nine metals at its south edge (its file ends them at y 10400; it calls the fifth `lc2_w8907`) |
-| `lc3_e9798`, `lc2_w9079`, `lc3_e9756`, `rst_c`, `lc2_w8450`, `lc3_w9947`, `rst_a` | P | x 7550, y 14567, 14611, 14654, 14697, 14740, 14784, 14914 (24 px wide) | as above | poly rows on east 240-290 px to pads at x about 7790 / 7835 under `bc1`'s 13-line bus metals (not drawn) |
+| `rst_a`, `res_b`, `lpstb_b`, `lc3_w9947`, `lc2_w8907`, `rst_c`, `lc3_e9756`, `lc2_w9079`, `lc3_e9798` | M | y 10400, x 6082, 6126, 6169, 6212, 6256, 6299, 6342, 6386, 6429 (14 px wide) | `lc2_w8907`, `lc2_w9079`: in (driven in `lc2`, `lc3`; for `lc2_w8907` through `lc2`'s uncertain box, Ambiguity 8); the others not known | `lc3`'s nine metals at its south edge (its file ends them at y 10400; it calls the fifth `lc2_w8907`) |
+| `lc3_e9798`, `lc2_w9079`, `lc3_e9756`, `rst_c`, `lc2_w8907`, `lc3_w9947`, `rst_a` | P | x 7550, y 14567, 14611, 14654, 14697, 14740, 14784, 14914 (24 px wide) | as above | poly rows on east 240-290 px to pads at x about 7790 / 7835 under `bc1`'s 13-line bus metals (not drawn) |
 | `res_b`, `lpstb_b` | M | (6366,15000), (6408,15000), 14 px wide | not known | tracks on south into `bl0`'s ground (line 3 seen to y 15150) |
 | `rsel14_buf`, `rsel15_buf`, `rsel17_buf`, `rsel16_buf` | P | x 7600, y 12225, 12485, 12528, 12788 (23 px wide) | in (driven from south of y 15000) | `cdp4`'s select rows, drawn there from x 7600 |
 | `rsel14_buf`, `rsel17_buf`, `rsel16_buf`, `rsel15_buf` | P | x 7550, y 13701, 13809, 13961, 14004 (24 px wide) | in | poly rows on east 40-100 px to gate bands on the diffusion column of `cdp4`'s corner gate group (not drawn; sel1's steps 12 px north at x 7548) |
@@ -2522,8 +2522,8 @@ here. No transistor.
    buried contact or a contact; or the clean shot's mark where a gap between two metals crosses a poly
    (guide, trap 2). Assumed the second: no metal is over the spot (the metal shot shows the poly bare in
    the gap) and nothing but the poly is there for a contact to join; so no connection depends on it.
-8. **Line 5's identity with `lc2_w8450`** (piece `lc9`). The line is one metal with `lc3`'s
-   `lc2_w8907`, the net of the ripple counter's clear gates. That `lc2_w8907` is `lc2_w8450` = NOT
+8. **Line 5's identity with the line `lc2` called w8450** (piece `lc9`). The line is one metal with `lc3`'s
+   `lc2_w8907`, the net of the ripple counter's clear gates. That `lc2_w8907` is the line `lc2` called w8450 = NOT
    `lc1_w7170` rests on `lc2`'s uncertain poly and buried contact at (5598-5614, 8897-8916)
    (`trace/lc2.txt`, with its alias). Readings: joined there (then row y 14740 carries the inverse of
    `lc1_w7170` to the bottom-centre logic, and the line is an output of the left-centre strips); or
@@ -2837,7 +2837,7 @@ pad on any crossing track, uniform under the wide metals; (6846,14914) at 6x in 
 (6665,14567): colour only; (7533,14784): a gap ring); the join with `lc3` at y 10400 (same x within
 1 px, metal continuous); the extraction.
 Findings, neither changes a connection, both confirmed by the tracer:
-1. Line 5's name rests on an uncertain item of `lc2`'s: `tools/unsure.py` lists `lc2_w8450` as two
+1. Line 5's name rests on an uncertain item of `lc2`'s: `tools/unsure.py` lists the line `lc2` called w8450 as two
    pieces, the line on `lc2_w8907`'s (trap 17). Tracer: confirmed (`tools/unsure.py`, the box at
    `trace/lc2.txt` lines 385-387). The notes said "no uncertain item on any of the nine nets" and gave
    the port as driven in `lc2`: both now say what they rest on (Inventory, Logic, Ports, Ambiguity 8).
@@ -3946,7 +3946,7 @@ detail; where one names something of this list as undrawn, this list is the curr
 - Piece `gd` (`rc_l3`, line 14 of the staircase bundle; the port at (7550,14339-14361), "seen as poly to x 7630; not
   drawn"): the row runs on east as line 1 of the bottom-centre 13-line bus, drawn by `eof` (run 75, piece `rcl3`), to
   the row counter's line L3 and the data of `bc2`'s latch unit a. The port line says so now.
-- "Line 5" where it is called `lc2_w8450` (the clear), and `ports.d/busl.txt`'s two lines for it at (6256,10400) and
+- "Line 5" where it carries `lc2`'s label w8450 (the clear), and `ports.d/busl.txt`'s two lines for it at (6256,10400) and
   (7550,14740): line 5 is **`lc2_w8907`** = NOT `lc1_w7170`, the ripple counter's clear. `eof` run 79 took `lc2`'s
   contact (5622,8910) out (commit 4f4b8aa8), which had joined the clear to latch B's data line, and renamed the two
   labels of line 5 in `trace/busl.txt`; the two port lines are renamed by the coordinator. This block's other line of
