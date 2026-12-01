@@ -5423,3 +5423,53 @@ uncertain outlines fewer). Coverage 74.0% traced, 99.9% in some package region, 
 
 **Not done:** the next run of the loop was not started (the owner asked for one agent). `eof` is unclaimed; its
 next item is `lc2`'s four `?M` on `clk_w` (x 5756).
+
+## 2026-12-01 11:11 UTC  Handoff: `eof` run 85 (the second agent-invoked run)
+
+The owner asked for another agent when the first was done. Started as the first was (one fresh general-purpose
+agent, `model: "fable"`, the prompt only to invoke `/trace6845`): it took `eof`, the first Queue row and unclaimed
+(claimed 10:08 UTC, merged d5ab46cd, handoff 11:06 UTC, claim released, worktree removed): 125 tool calls, about 50
+minutes. Its first reviewer (round 101) ended on a server error (HTTP 529) without a report; it started a fresh one
+with the same brief (round 102). Gate PASS, only `claude-fable-5-2` seen.
+
+One handoff file. Full extraction after it 2,468 nets, 4,970 transistors, 0 errors, 0 warnings (unchanged); 1,059
+of 1,497 equations firm (unchanged); 1,122 uncertain items (from 1,126); 105 nets joined only through uncertain
+items (from 106). Spot check of one overlay, the thin metal x 5756 over `tl1_ua`'s tie box in latch B at
+(5756, 8366-8392) (`cache/scratch/refresh/h85_a.png`, metal and clean shot at 5x): the drawn metal lies on the
+line on both sides of the box; a look at the drawing, not a second review.
+
+What it establishes (from the tracer's notes; marks as there). A re-read, no shape moved:
+
+- **`clk_w`'s thin metal** (x 5749-5762, piece `m5756`): `lc2`'s four `?M` stretches (y 8114-8548, 8932-8984,
+  9007-9110, 9140-9256) are drawn `M` (`trace/lc2.txt`, commit 1eb9f567). The metal is not 5 px off its line
+  inside latch B: its edge lines stay at x 5745 and x 5768, and the bright part of its body shifts where it lies
+  half over lengthwise edges. No contact, no pad. `clk_w` is one net without an uncertain item from the CLK
+  buffer to the NOR that drives `ral_stb` (`tools/unsure.py --names clk_w`: none).
+- **Re-read, no change** (pieces `m5974s`, `m5626s`): the metal x 5967-5981 over the inverter boxes of two
+  `tl1_ua` copies, and latch B's data metal over `lc3`'s two inverter output boxes: one metal, no contact.
+- **The user's item 1 of 2026-11-30 (the marked joins of the step logic) has no `?M` left.** Its equations still
+  wait on the cells' load ties (AMB-026: `tl5_inv`, the `tl1_ua`/`tl1_ub` copies).
+- Uncertain (the block's Ambiguities 280-283): at boxes as wide as the metal no line is certainly the metal's
+  own, so a break inside a box's outline bar is not excluded; at the upper load's tie box chip 2's stripped shot
+  is blue-green at the centre, read as a fringe; no uncovered copy of that box or of `lc3`'s boxes is known.
+- Review round 102 (one full review of the batch): no findings that change a connection; two remarks on the
+  evidence, confirmed and written into the notes; both `sameconn.py` proofs say connections identical.
+
+Applied from the handoff:
+
+- **Master list.** `eof`'s Queue row carries the new status line (it replaces run 84's). R41: `lc2`'s four on
+  x 5756 done, `lc3`'s two boxes under x 5626 and the two inverter boxes under x 5974 re-read; left under it
+  `tla`'s E, `lc2`'s `?M 5037,8150 y8067`, `tl1`'s one, `tl2`'s, `bc2`'s x 9552, `sel`'s x 14347, `cdp1`'s
+  lines, `mra`'s L1-L3. R31: no change to the row (it has `lc3` done since 2026-11-19); the handoff's note on
+  what this run's Fable re-read covered of `lc3` is in `notes/blocks/lc3.md`.
+- **AMB-072**: second part annotated as the handoff proposes; the heading says both parts are re-read and the
+  entry answered as far as these photos go. No new entry, no Re-read item, no trap.
+- **`notes/blocks/lc2.md`, `notes/blocks/lc3.md`**: a Corrections section each.
+- Floor plan and ports: no change. `notes/operation.md`: the tracer's passages are on main; not edited here.
+
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary; only `out/hd6845s.svg` changed. Coverage
+74.0% traced, 99.9% in some package region, 0.4% untraced and in no Queue row (unchanged). Progress line appended.
+
+**Not done:** no third run was started. `eof` is unclaimed; its next items are the user's 2-4: `mra`'s counter
+cell `?` items (its own prefix), `wl_h1`'s source, `bd1`'s latch of the R0 match. `clk_w` beyond `lc2` (`lc3`'s
+row 10, `busl`, `bl0`) was not re-read.

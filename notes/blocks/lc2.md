@@ -1508,3 +1508,18 @@ Round 18: no findings that change a connection.
   a dated comment block above each changed group says what changed.
 - Still open here: Ambiguity 10's four `?M` on the east thin metal x 5749-5763 (`clk_w`); the firm metal x 5974 is
   dark in both metal shots for 15 and 14 px at y 8981-8995 and y 9010-9023 (never `?M`, not looked at).
+
+## Corrections (coordinator, from the handoff of `eof` run 85, 2026-12-01)
+
+- Ambiguity 10 and every place that calls the east thin metal x 5749-5763 (`clk_w`) uncertain or "dim and 5 px west
+  of its line" inside latch B, and the correction of 2026-11-30 above ("its join to the NOR's gate is marked by this
+  block's four `?M` stretches of the thin metal x 5756"): **the four stretches are drawn `M` since `eof` run 85**
+  (commit 1eb9f567 in `trace/lc2.txt`; `notes/blocks/eof.md`, "Run 85", piece `m5756`; review round 102). The
+  metal's edge lines stay on its line (x 5745, x 5768); what moved was the bright part of its body, which lies half
+  over lengthwise edges there. No contact, no pad. `clk_w` is one net without an uncertain item from the CLK buffer
+  to the NOR that drives `ral_stb`.
+- The metal x 5967-5981 over the inverter boxes of latch C's and latch D's lower units (dark bars y 8981-8995 /
+  9010-9023 and y 8246-8258 / 8275-8286): re-read by `eof` run 85 (piece `m5974s`): one metal, no contact; the ring
+  there is the box's own arch. No change in the trace.
+- So both halves of "Still open here" in the section above are answered. Left in this block from R41:
+  `?M 5037,8150 y8067` (T1).

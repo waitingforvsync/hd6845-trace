@@ -1661,7 +1661,7 @@ of it is not a pad (the line's ordinary height, no hole in two of the three stri
 that reading (b) ended the west piece on is not there (AMB-062's resolution), so (b) would leave two free ends. Drawn plain
 `M`, as `clock` has it over the boxes of g1-g5 (the block's Ambiguities 230, 231, 233).
 
-## AMB-072: the left-centre strip's thin metals x 5967-5981 (`tl4_w4068`) and x 5756 (`clk_w`) over tie boxes (2026-11-30)  (first part re-read 2026-12-01, `eof` run 84: drawn `M`; x 5756 open)
+## AMB-072: the left-centre strip's thin metals x 5967-5981 (`tl4_w4068`) and x 5756 (`clk_w`) over tie boxes (2026-11-30)  (both parts re-read 2026-12-01, `eof` runs 84-85: drawn `M`; answered as far as these photos go)
 
 From `eof` runs 77 and 80 (richtw1's session; the block's Ambiguities 248 and 263; review rounds 92, 95; with `lc2`'s
 Ambiguity 6 and Re-read item R41). Two thin metals of the left-centre strip are read as one metal each over boxes
@@ -1694,6 +1694,19 @@ metal's own (the block's Ambiguity 276); on the 14 px bars at (5974, 8010-8018) 
 shots are black and the reading rests on the margin lines of the two fringed stripped shots (trap 27 (f)).
 **Second part (x 5756, `clk_w`): unchanged, open** (`lc2`'s four `?M`; long stretches, one 5 px off its line inside
 latch B).
+
+**Second part re-read 2026-12-01 (`eof` run 85, piece `m5756`; merged d5ab46cd; review round 102, no findings that
+change a connection): x 5756 is one metal, without a contact or a pad, through `lc2`'s four stretches, drawn `M`
+at all four.** The remark "5 px west of its line inside latch B" was the bright part of the body, which lies half
+over lengthwise edges; the edge lines stay at x 5745 and x 5768. Neither metal shot shows the body for 14 px or more
+at eleven places (latch B's two tie boxes and inverter box, the gate column's upper load tie, the gate rows' edges).
+Left of this part: at `tl1_ua`'s tie box (y 8366-8392) the box is as wide as the metal and no line on its rows is
+certainly the metal's own (the block's Ambiguity 280); at the upper load's tie box (y 8943-8974) chip 2's stripped
+shot is blue-green at the centre, read as a fringe, and the clean shot's protected strip is not evidence there
+(Ambiguity 281). `lc3`'s, `busl`'s and `bl0`'s parts of the wire are drawn without an uncertain item and were not
+re-read. With this both parts of this entry are re-read: answered as far as these photos go. What stays is what
+the photos cannot exclude: a break inside a box's own outline bar at the boxes of the block's Ambiguities 276,
+280 and 282.
 
 ## AMB-073: the two large diffusions on the inputs of the unit that drives the 4-bit counter's line L3 (2026-11-30)
 

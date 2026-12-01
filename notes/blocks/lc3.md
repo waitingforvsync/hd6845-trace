@@ -550,3 +550,14 @@ Round 5: no findings that change a connection.
   `lc2`'s the same way. **Not changed** (a task of R41 and R65 for this block).
 - `clk_w` (the thin metal x 5746-5766; "where they go is not followed"): the CLK pin through two inverters, from
   the cell row by the CUDISP pad north to the second gate of the NOR that drives `ral_stb` (`eof` runs 78, 80).
+
+## Corrections (coordinator, from the handoff of `eof` run 85, 2026-12-01)
+
+- The metal x 5615-5638 (`M 5626,9255 y9520`, latch B's data line) over the two output boxes of `lc3_inv`
+  (y 9317-9352, y 9410-9459), which the corrections of 2026-11-30 above left as a task of R41 and R65: **re-read by
+  `eof` run 85** (piece `m5626s`; `notes/blocks/eof.md`, "Run 85"; review round 102): no contact, one metal, as
+  drawn. The lower box's west interior is near neutral in the clean shot (red minus green -9 to +9 at
+  (5612-5620, 9433)), not green and without pits. No uncovered copy of these boxes exists as a control (`eof`'s
+  Ambiguities 282, 283). No change in the trace.
+- For R31: that run's Fable re-read and review covered of this block only this metal over the two boxes and, by the
+  text tools, the metal x 5756 over y 9256-9520; `clk_w`'s row 10 here was not re-read.
