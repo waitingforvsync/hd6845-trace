@@ -132,8 +132,8 @@ cdp3_cw_c2    M  5098-5112,15000    ?   track x 5105 on south; follower ends (51
 # piece p2 (run 9): the two polys from lc3 and their tracks down the west edge
 rst_n        P  5464-5486,10400    in  onto lc3's poly from rst_n's end pad (5473,10207)
 rst_n        P  5700,15078-15098   out onto bl0's poly row of bl0's w15088 (P 5700,15088 x5755): one net
-lc2_w8450    P  5530-5552,10400    out onto lc3's poly from the end pad (5540,10165); latch B's data line, driven from the south end (NOT rst_lat; eof run 79), so out of busl here
-lc2_w8450    M  4815-4829,15000    in  track x 4822 on south (bl0, regs, the thin metal x 10484): driven from that end (NOT rst_lat; eof run 79)
+eof_w16213    P  5530-5552,10400    out onto lc3's poly from the end pad (5540,10165); latch B's data line, driven from the south end (NOT rst_lat; eof run 79), so out of busl here
+eof_w16213    M  4815-4829,15000    in  track x 4822 on south (bl0, regs, the thin metal x 10484): driven from that end (NOT rst_lat; eof run 79)
 # pieces fb, fa (run 10): the foot rows y 14870, y 14827 and their tracks to the top of the northern part
 r8_b4_q   P  7550,14859-14881   ?   poly row on east to a pad at about (7836,14872) under bc1's bus metals (not drawn)
 r8_b5_q   P  7550,14816-14838   ?   poly row on east to a pad at about (7794,14826) (not drawn)

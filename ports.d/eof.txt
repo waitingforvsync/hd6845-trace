@@ -267,7 +267,7 @@ vcc            M      10722-10770,17560        -    piece ld566: the VCC rail, s
 eof_w17734     P      10880-10914,18454-18484  out  piece o734 (run 71): the end pad (10895,18468) under trunks' contact C 10900,18470; on by trunks' bus line L6 (left piece) to gate g5 of the clock block
 vss            M      10548-10598,17780        -    piece u17690: the VSS rail, drawn on from y 17590 to y 17780; it runs on south
 vcc            M      10722-10770,17780        -    piece u17690: bc2's VCC rail, drawn on from y 17560 to y 17780; it runs on south
-lc2_w8450      M      10477-10491,17760        out  piece t10484: onto regs' M 10485,17994 y17760 (its port at the same place); run 79: the driver is rst_lat's inverter in bc2's rail column (one net)
+eof_w16213      M      10477-10491,17760        out  piece t10484: onto regs' M 10485,17994 y17760 (its port at the same place); run 79: the driver is rst_lat's inverter in bc2's rail column (one net)
 # run 75: piece rcl3 (the row counter's line L3 = rc_l3)
 rc_l3      P      7550,14341-14360         in   piece rcl3: busl's row y 14350 (its port (7550,14339-14361)); the driver is tl5's strong inverter
 rc_l3      M      11640,12999-13014        out  piece rcl3: onto mra's metal M 11640,13005 x11780 (its label, the name the net now has): line L3 of the row counter

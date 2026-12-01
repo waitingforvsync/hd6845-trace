@@ -2,10 +2,10 @@
 6520,14990:15530,18320  route  read selects of R14-R17 | rsel14_buf..rsel17_buf from the select logic west along the bottom bus (three sets of poly diagonals, four hops) and north to cdp4's selector lines sel1..sel4
 6440,14990:15530,18400  route  buffered selects of R12 and R13 | rsel12_buf and rsel13_buf west along the bottom bus beside the read selects, to tracks x 6452 and 6494
 6680,10040:7615,10400  route  read gates of R12 and R13 | the tracks' north ends onto cdp3's row E and row F gate lines (row C and row H onto bus N)
-4920,16695:6430,17040  route  latch B's data line lc2_w8450 (NOT rst_lat) through the bottom-left logic | from the left bus field's track x 4822 by poly rows y 16713 and y 16800 (one gate load under the rail x 6008-6055) and the row y 17018 to the track x 6408
-6395,17000:6425,18145  route  latch B's data line lc2_w8450, track x 6408 | south to the bottom bus
-6395,18105:10500,18145  route  latch B's data line lc2_w8450 along the bottom bus | the row y 18125 east with three hops
-10120,17750:10500,18105  route  latch B's data line lc2_w8450 to the bottom-centre logic | the diagonal's corner and the thin track x 10485 north beside the east gate column
+4920,16695:6430,17040  route  latch B's data line eof_w16213 (NOT rst_lat) through the bottom-left logic | from the left bus field's track x 4822 by poly rows y 16713 and y 16800 (one gate load under the rail x 6008-6055) and the row y 17018 to the track x 6408
+6395,17000:6425,18145  route  latch B's data line eof_w16213, track x 6408 | south to the bottom bus
+6395,18105:10500,18145  route  latch B's data line eof_w16213 along the bottom bus | the row y 18125 east with three hops
+10120,17750:10500,18105  route  latch B's data line eof_w16213 to the bottom-centre logic | the diagonal's corner and the thin track x 10485 north beside the east gate column
 12770,17630:15580,17925  route  bus N column 0 to its inverter | from the bottom bus pad (12806,17907) by two hops and the row y 17648 to a gate
 15577,17370:15900,17530  logic  read buffer of bus N column 0 (d7_out_n = NOT rd_b7) | pull-down under the ground rail's south end, load at the VCC rail; south of the R13 select buffer
 15577,17630:16800,18030  route  d7_out_n east | poly under the VCC rail to a pad, the bus line y 17735, the track x 16776 south to a pad

@@ -20,8 +20,8 @@
 6430,13725:7550,13885   route  R12 and R13 selects into the selector's NOR | one pad on each track (6452,13854), (6495,13744) and a poly row east to the gate that makes cdp4_rst = NOR of the six read selects R12-R17
 5090,10400:5930,10950   route  left-centre crossing rows, staircase | cdp3_cw_c7..e9793: six diagonal metals from the left-centre logic turn south and step west in a nest of Ls; the sixth hops in poly under the fifth's arm
 5090,10950:5335,15000   route  six through lines down the west side | cdp3_cw_c7..e9793 on six tracks, no tap in the field; they run on south to the lower rows of the left array
-4805,10590:5560,10725   route  reset inverse and latch B's data line, poly rows west | rst_n and lc2_w8450: two polys from the left-centre logic, each by a diagonal to a row under the supply branch and a pad at the top of a track
-4805,10650:4925,15105   route  reset inverse down the west edge | rst_n on the track x 4909 to the pad (4909,15087) and the row y 15088 east into the wide inverter of the gate group below (rst_ma = NOT rst_n); lc2_w8450 on the track x 4822 south out of the field
+4805,10590:5560,10725   route  reset inverse and latch B's data line, poly rows west | rst_n and eof_w16213: two polys from the left-centre logic, each by a diagonal to a row under the supply branch and a pad at the top of a track
+4805,10650:4925,15105   route  reset inverse down the west edge | rst_n on the track x 4909 to the pad (4909,15087) and the row y 15088 east into the wide inverter of the gate group below (rst_ma = NOT rst_n); eof_w16213 on the track x 4822 south out of the field
 6870,13400:7010,15000   route  two foot rows' tracks | r8_b4_q and r8_b5_q: from the pads of the poly rows y 14870 and y 14827 north, one step east each (y 13421, y 13463); no connection in the field
 6935,8780:7190,13400    route  the same two lines north | tracks x 6949 and x 6992 to the diagonal bundle and its pads (7121,8797), (7163,8842)
 7100,7150:7190,8860     route  the same two lines, poly hop and north | a poly column under the staircase metals, a second pad, and a metal north to end pads (7120,7214), (7165,7170) on poly rows that go west

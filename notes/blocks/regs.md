@@ -22,7 +22,7 @@ Trace: `trace/regs.txt`. Scratch: `cache/scratch/regs/` (`survey.md`). Started 2
   Full extraction: 2374 nets, 4351 transistors, 0 errors, 0 warnings (no new net: each part lies on
   a net that exists).
 - **Piece `w8450`, "the wire of the seventh row": traced** (run 4, 2026-11-20 23:20 +0100; richtw1's
-  session, on Fable). It is not a register wire: it is **`lc2_w8450`**, the reset copy that `bl0` left
+  session, on Fable). It is not a register wire: it is **`eof_w16213`**, then read as a reset copy, the line that `bl0` left
   at a port in the bottom-left logic (4930,16713). One wire, no transistor drawn, thirteen pads with
   contacts and six poly links, from that port to a thin metal track x 10485 that goes north into the
   bottom-centre logic's east gate column (drawn to y 17760). No uncertain item on it. Full extraction:
@@ -64,7 +64,7 @@ Trace: `trace/regs.txt`. Scratch: `cache/scratch/regs/` (`survey.md`). Started 2
 | Corners and tracks | x 6668, 6626, 6582, 6538, y 16515-18299 | each row turns north (nested: the northernmost row takes the easternmost track) |
 | Vertical hop | y 16168-16558 | poly between pads under the horizontal metal rows y 16260-16480: pads (6668,16210)/(6668,16558), (6624,16168)/(6626,16515), (6581,16210)/(6582,16558), (6538,16168)/(6538,16515); five columns hop here (the fifth, x 6711, is `eof`'s `bd1_n2` track), all straight (2.7x, both shots) |
 | Tracks north | y 15000-16168 | metal to `busl`'s south edge, where `rsel14_buf`, `rsel15_buf`, `rsel17_buf`, `rsel16_buf` (`cdp4`'s selects 1-4) are drawn; six poly rows cross at y 15070-15190 without a contact |
-| `lc2_w8450`: poly row from `bl0`'s port | x 4930-5853, y 16703-16723 | straight; under a wide metal x 4950-5020, `bl0`'s six tracks and their neighbours (x 5100-5360), in the 25 px gap between two horizontal metals at x 5420-5540, open at x 5550-5720, under three tracks to a corner (2.5x in `metal`, `acid1b`, `acid`: `a1.png`, `a2.png`; the gap stretch at 3x in four shots, `a4.png`) |
+| `eof_w16213`: poly row from `bl0`'s port | x 4930-5853, y 16703-16723 | straight; under a wide metal x 4950-5020, `bl0`'s six tracks and their neighbours (x 5100-5360), in the 25 px gap between two horizontal metals at x 5420-5540, open at x 5550-5720, under three tracks to a corner (2.5x in `metal`, `acid1b`, `acid`: `a1.png`, `a2.png`; the gap stretch at 3x in four shots, `a4.png`) |
 | Corner and second row | column x 5837-5853, y 16703-16810; row y 16791-16810, x 5837-6065 | open poly between the metals x 5815 and x 5865 (orange in both metal shots: `px.py row 16760 5822 5868 2 all`, `px.py col 5845 16700 16830 4 metal,acid`); the row passes under the track x 5855-5875 without a ring, through the pad (5909,16800), and ends under the rail x 6008-6055 as a band between two diffusions (not drawn) |
 | Metal x 5910, poly row y 17018 | y 16800-17019; x 5907-6408 | thin metal (22 px wide) between pads (5909,16800) and (5907,17019), over two poly rows of other nets (y 16870-16890, 16920-16940: edge bars only); poly row straight under the rails x 6015-6065 and x 6190-6238 and the tracks x 6280, 6320 (2.2x, three shots, `o2.png`) |
 | Track x 6408 | y 17017-18126 | thin metal between pads (6408,17017) and (6408,18126); `tl5_tracks.py v 6408 17035 18108`: no stretch without metal in both chips (Ambiguities 3) |
@@ -163,7 +163,7 @@ pad (11243,10705). `cdp4`'s strobe row (`wr_r15`, drawn there to x 10600, "ends 
 is one poly row y 11824-11844 east to the pad (11243,11830) (`tl5_tracks.py rows` in the clean
 shot: poly all the way, field on both sides).
 
-### `lc2_w8450` to the bottom bus (piece `w8450`, run 4)
+### `eof_w16213` to the bottom bus (piece `w8450`, run 4)
 
 No transistor. One join, by geometry: the wire starts on `bl0`'s poly row (its port (4930,16713),
 the row of the pad (4823,16713) at the foot of the left bus field's track x 4822), so the whole wire
@@ -204,7 +204,7 @@ metal x 10485 north.
   no bright centre, no green hole and no widening, and is seen again beyond: pass-overs (traps 22,
   27), so the track goes on north past at least two units. Its loads are not found.
 
-So what this piece establishes: **the reset copy `lc2_w8450` is taken from the left bus field across
+So what this piece establishes: **the line `eof_w16213` (then read as a reset copy) is taken from the left bus field across
 the bottom of the chip into the bottom-centre logic's east gate column, with one gate load in the
 bottom-left logic on the way** (traced: the wire; believed: that the west end is a gate; open: every
 load at the east end).
@@ -272,9 +272,9 @@ beside this inverter are probably theirs. Which data bit column 0 is, is not est
 | `rsel13_buf` | metal | 6494,14990 | out | into `busl`'s region: track x 6494, undrawn there |
 | `rsel12_buf` | metal | 6690,10400 | in | from `busl`'s region: believed `rsel12_buf` |
 | `rsel13_buf` | metal | 6733,10400 | in | from `busl`'s region: believed `rsel13_buf` |
-| `lc2_w8450` | poly | (4920-4930, 16703-16723) | in | from `bl0`'s poly row (its port (4930,16713)) |
-| `lc2_w8450` | poly | (6008, 16791-16810) | out | the band under the rail x 6008-6055: believed the gate of a pull-down of the bottom-left logic (undrawn); the poly is drawn to its end, x 6065 |
-| `lc2_w8450` | metal | (10479-10491, 17760) | out | the track x 10485 on north beside the bottom-centre logic's east gate column: not followed (Not done) |
+| `eof_w16213` | poly | (4920-4930, 16703-16723) | in | from `bl0`'s poly row (its port (4930,16713)) |
+| `eof_w16213` | poly | (6008, 16791-16810) | out | the band under the rail x 6008-6055: believed the gate of a pull-down of the bottom-left logic (undrawn); the poly is drawn to its end, x 6065 |
+| `eof_w16213` | metal | (10479-10491, 17760) | out | the track x 10485 on north beside the bottom-centre logic's east gate column: not followed (Not done) |
 | `rd_b7` | poly | (10840, 10654-10674) | in | `cdp3`'s row y 10664 (its east piece of s0, drawn there to x 10850): bus N column 0 (run 6; replaces run 5's port of `rd_b7` at (12770,17907)) |
 | `rd_b7` | poly | (10840, 13323-13343) | in | `cdp4`'s row y 13333 ("s0: n out to the right", drawn there to x 10850): `cdp4_n_s0`, the same net |
 | `d7_out_n` | poly | (16800, 18003-18021) | out | the poly row y 18012 on east under `e_b`'s track and a wide rail to a pad seen at (17065,18010): not followed |
@@ -552,7 +552,7 @@ Round 7: no findings.
 ## Not done
 
 - The two open joins of piece 3 are closed (`busl` run 8: Corrections, second batch, below).
-- **`lc2_w8450`'s track x 10485 north of y 17760** (the east end of piece `w8450`; in `bc4`'s
+- **`eof_w16213`'s track x 10485 north of y 17760** (the east end of piece `w8450`; in `bc4`'s
   region). Thin metal beside the gate column on the rail x 10550-10600. Stretches without metal in
   both chips (`tl5_tracks.py v 10486 16300 17990`): y 17716-17755 and 17457-17549 (looked at: over a
   box each, pass-overs; the second also over a poly row y 17500-17525, where the metal shows 10 px
@@ -561,7 +561,7 @@ Round 7: no findings.
   stretch at 5x in four shots (a tap has a widened pad, a bright centre and a green hole), draw the
   pass-overs `?M` (trap 27), find the end and every load. Views: `c2.png`, `c3.png` (2.8x, four
   shots, y 16880-17780).
-- **The pull-down on `lc2_w8450` under the rail x 6008-6055 at y 16791-16810** (the west end; in
+- **The pull-down on `eof_w16213` under the rail x 6008-6055 at y 16791-16810** (the west end; in
   `bl1`/`bl2`'s region): gate band drawn as poly only; its two diffusions, the rail and the box
   (5953-5990,16748-16785) are not drawn (Logic, "Two ends").
 - The ninth row y 17648 is drawn (run 5, piece `r9`) and its source found (run 6, piece `n0`: bus N,
@@ -603,7 +603,7 @@ Round 7: no findings.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 63-68, 2026-11-23)
 
-- Track x 10485 ("north of that it passes over the boxes and rows of the gate column"; Not done, "`lc2_w8450`'s
+- Track x 10485 ("north of that it passes over the boxes and rows of the gate column"; Not done, "`eof_w16213`'s
   track x 10485 north of y 17760", "no metal north of y 16300, so the track ends at about y 16340"): the thin
   metal x 10476-10492 runs north to (10484,16240) and turns west to a pad (10440,16215); that north end is drawn
   by `eof` (run 67, piece `p16215`) as `eof_w16213`, on a net with a poly toward `rst_lat`'s unit. Whether it is
@@ -623,7 +623,7 @@ Round 7: no findings.
 
 ## Corrections (coordinator, from the handoff of `eof` run 70, 2026-11-24)
 
-- "Two ends ... East" and Not done ("`lc2_w8450`'s track x 10485 north of y 17760 ... no metal north of y 16300,
+- "Two ends ... East" and Not done ("`eof_w16213`'s track x 10485 north of y 17760 ... no metal north of y 16300,
   so the track ends at about y 16340"; "its loads are not found"): the track runs on north to y 16224, where it
   turns west onto the pad (10440,16215) (`eof`, pieces `p16215`, `t10484`). The stretches listed here without
   metal at y 17326-17363, 17152-17188, 16914-17074, 16805-16840, 16673-16710 are the centre-line test failing

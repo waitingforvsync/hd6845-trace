@@ -5,7 +5,7 @@
 lc3_w9299   M  5549-5571,9255  in   upper inverter's input: metal x 5560 from the pad (5560,9299) runs on north (not followed)
 vss         M  5665-5711,9255-9520  -  pull-down rail, runs on north and south (not followed)
 vcc         M  5840-5890,9255-9520  -  wide metal, the loads' rail by structure; runs on (not followed)
-lc3_m5626   M  5614-5638,9255  -    metal x 5626 passing over the pair, no contact in it; runs on north (not followed)
+eof_w16213   M  5614-5638,9255  -    metal x 5626 passing over the pair, no contact in it; runs on north (not followed)
 clk_w   M  5746-5766,9255  -    metal x 5756 passing over the pair, no contact in it; runs on north (not followed)
 
 # -- counter stages E4 and B0 (run 2). The joins to lc2 at y 9180-9256 are made by overlap with lc2's items (rails, the pads
@@ -20,7 +20,7 @@ rst_n       M  5465-5481,9233    in   rst_n's metal from lc2
 rst_n       P  5464-5486,10400   ?    the poly of its END pad (5473,10207) runs on south
 lc2_w9079   M  5509-5527,9233    out  the upper inverter's output (pad (5517,9340)) on lc2's row-3 track
 lc2_w9079   M  6379-6393,10400   out  the same net: crossing row 7 to the pad (6386,9840), metal south
-lc2_w8450   P  5530-5552,10400   ?    the poly of the END pad (5540,10165) of lc2_w8450's metal runs on south
+eof_w16213   P  5530-5552,10400   ?    the poly of the END pad (5540,10165) of eof_w16213's metal runs on south
 lc2_w9125   P  6450,9526-9548    out  lc2's AND-OR-INVERT's output: poly south and east, under the corner bundle's first metal
 clk_w   P  6450,9979-10001   ?    crossing row 10, from the END pad (5646,9992) of clk_w, east
 rst_c   M  6450,9448-9462    in   the fifth line of the corner bundle: the lower inverter's input (by crossing row 8 and the pad (6298,9884))

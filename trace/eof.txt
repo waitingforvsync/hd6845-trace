@@ -3291,7 +3291,7 @@ C 5972,15803
 # (5627,16125) (hole -9, 216 / 191; the metal bright north and south of the ring in both
 # chips: r37_h1.png, 2.7x, both metal shots), a corner (5627,16241), west along y 16237-16245,
 # a corner (5496,16241), south on x 5492-5501, a corner (5496,16693), west along y 16685-16700
-# (it lies 8 px north of lc2_w8450's poly row y 16702-16722), a corner (5409,16693), south on
+# (it lies 8 px north of eof_w16213's poly row y 16702-16722), a corner (5409,16693), south on
 # x 5405-5414 over that row (no pad, the row keeps its width: r37_h2.png, 3.4x), a corner
 # (5409,17174), west along y 17169-17179 and down an arm x 5312-5330 into a pad with a contact
 # (5320,17212) (hole -8, 207 / 213; r37_h3.png, 3x, both metal shots). Every segment one
@@ -3367,7 +3367,7 @@ P 5912,15830:5950,15868
 C 5931,15848
 # that pad's thin metal west along y 15846-15856 over bl0's poly column (no pad: 45), a corner
 # (5673,15851), south on x 5669-5677, a corner (5673,16283), west along y 16279-16287, a corner
-# (5540,16283), south on x 5536-5545 over lc2_w8450's row (46, no pad), a corner (5540,16740),
+# (5540,16283), south on x 5536-5545 over eof_w16213's row (46, no pad), a corner (5540,16740),
 # west along y 16735-16744, a corner (5453,16740), south on x 5449-5457, a corner
 # (5453,17217), west along y 17213-17222, a corner (5365,17217), south on x 5362-5368 and
 # west by an arm y 17406-17418 into a pad with a contact (5320,17410) (hole -4, 169 / 183;
@@ -4911,7 +4911,7 @@ M 10573,16945 y17054 w=50              # the VSS rail, between piece u16864's st
 # in both chips (y 16977-17015), with no bright centre and no green hole in the clean shot: by the tracing
 # guide's traps 22 and 27 a pass-over as much as a contact. No poly leaves the box (rows north and south,
 # field west), so the contact is drawn uncertain (notes, Ambiguity 219; review round 77). The metal is on
-# the track of regs' line lc2_w8450 (M 10485,17994 y17760), 700 px south: whether it is that line is not
+# the track of regs' line eof_w16213 (M 10485,17994 y17760), 700 px south: whether it is that line is not
 # shown. Drawn over the box only (PORTS at y 16960 and y 17024).
 # Run 70 (piece t10484): the `?C 10481,16996 s=14x20` and the metal `M 10482,16960 y17024 w=16` drawn here
 # are taken out. The box is the cell's unused exit, the closed stub that piece u15826 has (same size, same
@@ -5305,9 +5305,9 @@ M 10484,17456 y17494 w=14              # over ld566's box (h_eq_r1_n's row under
 M 10484,17492 y17717 w=14
 M 10484,17715 y17756 w=14              # over u17690's box (eof_w17734's neck under it); firm since run 84 (was ?M)
 M 10484,17754 y17766 w=14              # onto regs' M 10485,17994 y17760
-N M 10484,17200 lc2_w8450
-N M 10484,17600 lc2_w8450
-N M 10484,17762 lc2_w8450
+N M 10484,17200 eof_w16213
+N M 10484,17600 eof_w16213
+N M 10484,17762 eof_w16213
 # ======================================================================
 # Run 71 (2026-11-25), piece `o734`: eof_w17734 (the output of piece u17690, = NOT rst_lat) on from run 70's
 # PORT (10441,18010) to its end. Wiring only; no uncertain item.

@@ -432,7 +432,7 @@ C 6730,10317
 P 6730,10316 x7615 w=20
 N P 7000,10316 rsel13_buf
 
-# ================================================================ piece w8450 (run 4, 2026-11-20): lc2_w8450 from bl0's
+# ================================================================ piece w8450 (run 4, 2026-11-20): eof_w16213 from bl0's
 # port (4930,16713) across the bottom-left logic and east along the bottom bus to a thin metal track x 10485 that
 # goes north into the bottom-centre logic's gate column. This is "the wire of the seventh row" of the notes' Not done
 # (run 1-3): the row y 18125 between bd1_n2's row (eof) and rsel16_buf's. Wiring only: thirteen pads with contacts,
@@ -441,7 +441,7 @@ N P 7000,10316 rsel13_buf
 # --- A: bl0's poly row y 16703-16723 on east, straight, under a wide metal x 4950-5020, bl0's six tracks and their
 # neighbours, in the gap between two horizontal metals at x 5420-5540, to a corner at x 5845
 P 4920,16713 x5853 w=20
-N P 5600,16713 lc2_w8450
+N P 5600,16713 eof_w16213
 # --- B: poly column x 5837-5853 south (open poly between the metals x 5815 and x 5865), corner, row y 16791-16810 east
 # under the track x 5855-5875 (no ring, no hole: no contact) to a pad
 P 5845,16703 y16810 w=16
@@ -499,7 +499,7 @@ C 10484,17994
 # --- J: thin metal north on the track x 10485, drawn to y 17760: the dark stretch y 17716-17755 over a box
 # (no bright centre, no green hole: a pass-over, traps 22, 27) and the track beyond are not drawn (port)
 M 10485,17994 y17760 w=13
-N M 10485,17850 lc2_w8450
+N M 10485,17850 eof_w16213
 
 # ======================================================================================
 # Run 5 (2026-11-21), piece r9: the ninth row y 17648 and the inverter it gates

@@ -48,7 +48,7 @@ D 5770,9470:5812,9502
 # which is track B / B' and row 11, lc2_w8907); it is drawn plain here over the two output boxes, where
 # trap 27 would have ?M (Re-read item R41). The metal x 5756 (clk_w) is CLK through two inverters.)
 M 5626,9255 y9520 w=24
-N M 5626,9384 lc3_m5626
+N M 5626,9384 eof_w16213
 M 5756,9255 y9520 w=20
 N M 5756,9384 clk_w
 # inputs: pads on the track x 5560 (lower from the south, upper from the north)
@@ -378,7 +378,7 @@ P 5570,9870:5760,9894                       # ... whose poly arrives from the ea
 N P 5490,9429 lc1_w7170                     # (the net's own name, labelled here so that this file extracts by itself: lc1 carries the other label)
 # -- the track field south of the gate pair
 M 5756,9520 y9555 5647,9664 y9998 w=18      # clk_w on south: diagonal south-west to x 5647, to its END pad (5646,9992)
-M 5626,9520 y9600 x5604 y10078 x5540 y10172 w=18   # lc2_w8450's metal: a step west at y 9600, south, west at y 10078 to x 5540 and its END pad (5540,10165)
+M 5626,9520 y9600 x5604 y10078 x5540 y10172 w=18   # eof_w16213's metal: a step west at y 9600, south, west at y 10078 to x 5540 and its END pad (5540,10165)
 P 5524,10150:5556,10182
 C 5540,10165
 P 5530,10175:5552,10400                     # ... whose poly runs south

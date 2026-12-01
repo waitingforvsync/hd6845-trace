@@ -53,7 +53,7 @@ P 5570,8423:5600,8441
 P 5548,8422:5578,8468
 C 5558,8450
 M 5558,8436 y8480 w=22
-N P 5585,8432 lc2_w8450
+N P 5585,8432 eof_w16213
 # the box poly on Nb: a stub with a closed round end at x ~5592 (no row west); the cell's poly covers it
 N P 5615,8215 lc2_w8215
 # the inverter output (NOT data): the cell's thin metal x 5624 to the third pull-down of the upper unit
@@ -281,7 +281,7 @@ M 5558,8480 y8607 x5626 y8890 w=16          # west: latch B's data metal, south 
 # is protected cream over the box on the metal's footprint (x 5612-5644) and dark beside it; the same picture as lc3's two
 # boxes under this metal. The box is as wide as the metal: no line on its centre rows is certainly the metal's own. No shape moved.
 M 5626,8888 y8942 w=16                     # over the output box (5608-5640, 8904-8930): NO CONTACT (eof run 79, 2026-11-30: the box is the inverter's buried-contact output box, the same build and the same look in all four shots as lc3_inv's two boxes 428 and 521 px south under this same metal, which lc3 reads as no contact; one metal on all three would short lc1_w7170 to its own inverse). Both metal shots are dark over it but for a bright spot (y 8906-8916): it was uncertain metal (tracing guide, trap 27) until eof run 84
-M 5626,8940 y9256 w=16                      # ... and on south into lc3 (lc3_m5626)
+M 5626,8940 y9256 w=16                      # ... and on south into lc3 (eof_w16213)
 # The four stretches y 8114-8548, 8932-8984, 9007-9110, 9140-9256 below: firm since eof run 85 (2026-12-01; were ?M: "inside latch B it is
 # dim and 5 px west of its line", "neither metal shot passes the metal test over the load's box and over rows 2-5"). Re-read at their own
 # places (notes/blocks/eof.md, "Run 85"): the metal's two edge lines (x 5745 and x 5768) stay on their line through all four in both metal
@@ -357,8 +357,8 @@ N P 5932,9230 lc2_w9185
 # -- across the strip's south edge. lc3's drawn shapes begin at y 9255; the two rails, the two thin metals, the metal
 # x 5550-5568 and the column are drawn 23 px into lc3's strip to meet them, each seen without a break across
 # y 9233-9255: node F is the VSS box of lc3's upper inverter (contact (5680,9264)); lc3's metal x 5626 is this
-# strip's lc2_w8450 (latch B's data line); lc3's upper inverter's input is row 4's net
-@alias lc2_w8450 lc3_m5626
+# strip's eof_w16213 (latch B's data line); lc3's upper inverter's input is row 4's net
+# refresh 2026-12-01: the alias that stood here (lc3's label of the metal x 5626 onto this strip's label of latch B's data) is merged into one name
 
 # ====================================================================
 # The staircase of metals west of latch B: three lines (wiring only). A bundle of metals comes from the north-west

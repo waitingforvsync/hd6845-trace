@@ -29,7 +29,7 @@ lc2_w8474   M  5421-5437,9233  ?    the same metal runs on south into lc3
 rst_c   P  6450,8911-8936  out  the poly from latch C's clear pad (6257,8731), diagonally south-east out of the strip
 
 # Run 5: the gate column south of latch B (the inverter of latch B's data; an AND-OR-INVERT gate)
-lc2_w8450   M  5618-5634,9256  out  latch B's data: the west thin metal on south (meets lc3's metal x 5626)
+eof_w16213   M  5618-5634,9256  out  latch B's data: the west thin metal on south (meets lc3's metal x 5626)
 vss         M  5659-5705,9256  -    latch B's rail on south (meets lc3's)
 vcc         M  5840-5890,9256  -    the rail on south (meets lc3's)
 lc3_w9299   M  5550-5568,9256  out  row 4's metal on south to lc3's pad (5560,9299)

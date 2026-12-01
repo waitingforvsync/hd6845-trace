@@ -195,7 +195,7 @@ equations keep the name `lc3_w9947` for its clock (the wire `lc2` called x6432 i
 | `rst_n` | metal x 5465-5481 from `lc2`, straight south | END pad (5473,10207); its poly runs on south (x 5464-5486), drawn to y 10400 |
 | `lc2_w9079` | metal x 5509-5527 from `lc2`, pad (5517,9340) (the upper inverter's output) | END pad (5517,9838), row 7 east |
 | `rst_c` | metal x 5549-5571 south from the pad (5560,9470) | END pad (5558,9882), row 8 from the east |
-| `lc2_w8450` (latch B's data line; this block's own label of it was m5626) | metal x 5617-5635 from `lc2` over the pair, a step west at y 9600 to x 5595-5613, south to y 10078, west to x 5531-5549 | END pad (5540,10165); its poly runs on south (x 5530-5552), drawn to y 10400 |
+| `eof_w16213` (latch B's data line; this block's own label of it was m5626) | metal x 5617-5635 from `lc2` over the pair, a step west at y 9600 to x 5595-5613, south to y 10078, west to x 5531-5549 | END pad (5540,10165); its poly runs on south (x 5530-5552), drawn to y 10400 |
 | `clk_w` | metal x 5747-5765 from `lc2` over the pair, diagonal south-west (y 9555-9664) to x 5638-5656 | END pad (5646,9992), row 10 east |
 | `vss` | the pair's rail x 5665-5711 | ends at y 9530 below its contact (5680,9505) |
 | `vcc` | the wide metal x 5840-5890, diagonal south-west (y 9562-9713) to x 5689-5739, south to y 10103, diagonal south-west again to x 5340-5390 at y 10452, south | runs on south of y 10600; over stage B0's three polys with no contact (round 4) |
@@ -284,7 +284,7 @@ Review round 1 fixes (checked by the tracer at 5x, metal | metal1 | acid1b | aci
 - Boxes (5625,9432)/(5625,9335): **no metal contact**. The metal x 5615-5638 runs unbroken
   over the whole piece in both metal shots, the boxes only dark-edged; acid1b pale inside,
   no contact spot. The `?C`/`?M` pads are deleted; the track is drawn as its own net
-  `lc3_m5626` (`M 5626,9255 y9520 w=24`, ports at both ends), touching no contact. The
+  `eof_w16213` (`M 5626,9255 y9520 w=24`, ports at both ends), touching no contact. The
   boxes stay buried contacts (poly row onto the output band); outputs are separate nets.
 - Load gate tie: the load poly runs south `P 5780,9455:5812,9500` onto a buried contact
   `B 5780,9468:5812,9500` (square outline in metal and metal1, contact spots in acid1b),
@@ -343,7 +343,7 @@ before every connection could be read in two shots and the gates profiled.
 
 1. Where the wires drawn to the strip's edges go: east (rows 1-6 and 10, `lc2_w9125`'s poly, the fifth line
    `rst_c`, `lc3_e9756`, `lc3_e9798`: `busl`'s northern part) and south (every vertical of the crossing
-   field, the six diagonals, the polys of `rst_n` and `lc2_w8450`, the VCC metal, the three rails: `busl`).
+   field, the six diagonals, the polys of `rst_n` and `eof_w16213`, the VCC metal, the three rails: `busl`).
 2. `lc3_w9299`'s source (north, through `lc2` into `lc1`).
 3. West of x 4580 (`urch`'s channel and `eof`'s corner): the metal x 4420-4442, the tan boxes under track A
    (y 9099-9243 and 9573-9717 by review round 3).
@@ -363,7 +363,7 @@ checked the pair only on one 1.6x overlay, so every item was treated as unverifi
 Three findings, each then seen by the tracer on its own 5x views before it was applied:
 1. The boxes (5625,9432) and (5625,9335) are buried contacts, not metal contacts: the
    metal x 5615-5638 runs unbroken over both in both metal shots. The `?C`/`?M` items were
-   deleted and the metal drawn as a through net `lc3_m5626`. This changes connections: the
+   deleted and the metal drawn as a through net `eof_w16213`. This changes connections: the
    two outputs are not joined (two inverters, not one gate).
 2. The load's gate tie was drawn in the wrong place: it is a box x 5780-5812, y 9468-9500
    at the load poly's south end, met by a diffusion strip from the band. Redrawn, firm
@@ -484,7 +484,7 @@ Round 5: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
-- From `lc2`: the metal x 5626 is `lc2_w8450` (latch B's data); `clk_w` runs north through `lc2` and latch B
+- From `lc2`: the metal x 5626 is `eof_w16213` (latch B's data); `clk_w` runs north through `lc2` and latch B
   into `lc1` with no contact found; `lc3_w9299`'s metal x 5560 passes through the pad (5560,9166) of
   `lc2`'s gate row 4 and on north into `lc1`. `lc3`'s shapes start at y 9255: the joins are made by
   `lc2`'s items drawn to y 9256. `lc2_w9185` (x 5924-5940) enters at y 9233 and runs to about y 9540,
@@ -514,7 +514,7 @@ Round 5: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
-- The six diagonals and the two polys at y 10400 ("sources and destinations not followed"): followed through the left bus field by `busl` run 9 (pieces `e6`, `p2`; no uncertain item). `cdp3_cw_c7`..`cdp3_cw_c2` are six through lines: they keep their order through a nest of Ls and run down six tracks (x 5322 .. 5105) out of the field at y 15000 with no tap (believed from the follower: each ends at one row of the left array's lower part). `rst_n`'s poly (5475,10400) runs to the track x 4909 and down the field's west edge to `bl0`'s wide inverter: `rst_ma` = NOT `rst_n`. `lc2_w8450`'s poly (5541,10400) is a second branch of that net: by a row y 10706 to a pad (4822,10708) and the track x 4822 south out of the field. All of this package's ports at y 10400 are now met but the VCC metal.
+- The six diagonals and the two polys at y 10400 ("sources and destinations not followed"): followed through the left bus field by `busl` run 9 (pieces `e6`, `p2`; no uncertain item). `cdp3_cw_c7`..`cdp3_cw_c2` are six through lines: they keep their order through a nest of Ls and run down six tracks (x 5322 .. 5105) out of the field at y 15000 with no tap (believed from the follower: each ends at one row of the left array's lower part). `rst_n`'s poly (5475,10400) runs to the track x 4909 and down the field's west edge to `bl0`'s wide inverter: `rst_ma` = NOT `rst_n`. `eof_w16213`'s poly (5541,10400) is a second branch of that net: by a row y 10706 to a pad (4822,10708) and the track x 4822 south out of the field. All of this package's ports at y 10400 are now met but the VCC metal.
 
 ## Corrections (coordinator, from the handoffs of `busl` run 15, 2026-11-21)
 

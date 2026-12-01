@@ -599,7 +599,7 @@ N P 5300,10750 cdp3_cw_c2
 
 # =====================================================================================
 # Piece p2 (run 9, 2026-11-20): the two polys that leave lc3 south at y 10400 beside the six
-# diagonals: rst_n's (x 5475, from its end pad (5473,10207)) and lc2_w8450's (x 5541, from
+# diagonals: rst_n's (x 5475, from its end pad (5473,10207)) and eof_w16213's (x 5541, from
 # its end pad (5540,10165)). Each turns west, steps south-west along a diagonal, runs west as
 # a poly row in the open strip under the wide VCC branch, and ends on a pad at the top of a
 # track that runs south down the west edge of the field:
@@ -608,10 +608,10 @@ N P 5300,10750 cdp3_cw_c2
 #              88 px on to its END pad (4909,15087), the west end of the poly row y 15088 that
 #              trace/bl0.txt draws from x 5700 east as rst_n (drawn here from the pad to
 #              x 5700: bl0's package region, drawn by no one). So rst_n is rst_n.
-#   lc2_w8450: column to y 10641, west to x 5457, diagonal to (5394,10706), row y 10706 west to
+#   eof_w16213: column to y 10641, west to x 5457, diagonal to (5394,10706), row y 10706 west to
 #              the pad (4822,10708); the track x 4822 south, out at y 15000.
 # cdp3_cw_c2's metal x 5474 lies on rst_n's column from y 10514 to 10608 and crosses
-# lc2_w8450's row y 10641; the track x 4909 crosses lc2_w8450's row y 10706 30 px below its
+# eof_w16213's row y 10641; the track x 4909 crosses eof_w16213's row y 10706 30 px below its
 # own pad; a metal jog of another net lies on the row y 15088 at x 5400-5500: no pad, ring or
 # hole at any of them (traps 13, 15).
 # =====================================================================================
@@ -626,13 +626,13 @@ P 4909,15088 x5705 w=20               # the row y 15088 east onto bl0's piece (P
 N P 5200,10663 rst_n
 N M 4909,13000 rst_n
 N P 5200,15088 rst_n
-# lc2_w8450
+# eof_w16213
 P 5541,10395 y10641 x5457 5394,10706 x4820 w=20
 P 4805,10691:4842,10725               # the row's west end pad
 C 4822,10708 s=24x24
 M 4822,10705 y15000 w=14
-N P 5200,10706 lc2_w8450
-N M 4822,13000 lc2_w8450
+N P 5200,10706 eof_w16213
+N M 4822,13000 eof_w16213
 
 # =====================================================================================
 # Pieces fb, fa (run 10, 2026-11-20): the two foot rows y 14870 and y 14827 and their tracks,

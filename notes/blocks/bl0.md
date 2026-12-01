@@ -34,7 +34,7 @@ uncertain item; reviewed (round 13: no findings): the last two tracks from the l
 
 - **Piece `w11`** (wiring, 2,500 px). `cdp4_bus_s0` (track x 5451): 45 px south of y 15000 it turns west
   onto a pad (5364,15044), whose poly row y 15033-15053 runs west under the tracks into the left array
-  (port at x 4780). `lc2_w8450`'s second branch (track x 4822): south to a pad (4823,16713), whose poly
+  (port at x 4780). `eof_w16213`'s second branch (track x 4822): south to a pad (4823,16713), whose poly
   row y 16703-16723 goes east into the bottom-left logic (port at x 4930).
 - With this every track that `busl` hands over at y 15000 west of x 7000 is drawn to where it leaves
   this package's reach.
@@ -219,7 +219,7 @@ finding that changes a connection.
 | `cdp3_cw_c7` south | 4780-5370 | 15000-15392 | track x 5315-5329 to a contact (5345,15371) on a diffusion box (5325-5370, 15350-15392); diffusion wire y 15362-15382 west |
 | the other five through lines | 4780-5324 | 15000-17950 | tracks x 5279, 5235, 5192, 5148, 5105 to contacts (5299,15849), (5252,16496), (5211,16975), (5170,17453), (5126,17929) on diffusion boxes; diffusion wires west at y 15841-15856, 16493-16508, 16970-16985, 17447-17461, 17924-17938 |
 | `cdp4_bus_s0` south | 4780-5459 | 15000-15060 | track x 5443-5459 to y 15045, west to a pad (5364,15044); poly row y 15033-15053 west |
-| `lc2_w8450`, second branch | 4806-4930 | 15000-16730 | track x 4815-4829 to a pad (4823,16713); poly row y 16703-16723 east |
+| `eof_w16213`, second branch | 4806-4930 | 15000-16730 | track x 4815-4829 to a pad (4823,16713); poly row y 16703-16723 east |
 | six lines to the left array's lower rows | 4780-5721 | 15000-18097 | thin metals from y 15000 at x 5496, 5540, 5584, 5627, 5671, 5714, stepping west as nested L's (arms at y 15090-15308, 15438-15568, 15915-16046, 16565-16652, 17043-17086, 17521); end pads (5626,15522), (5538,15999), (5453,16649), (5322,17127), (5236,17603), (5106,18081); poly rows west at y 15522, 15999, 16649, 17126, 17603, 18081 |
 | `h_eq_r1_n` | 7103-8360 | 15550-17883 | pad (7143,15566) with a poly row east; thin metal x 7137-7151 to a pad (7143,16259); poly column to a pad (7143,16474); thin metal south, corner y 17305, x 7103 south, corner y 17866, east to a pad (7384,17866); poly row y 17855-17875 under the supply rail to a pad (7602,17866); metal east, corner x 7970, north to y 17824, east to a pad (8272,17821); poly row east |
 
@@ -610,7 +610,7 @@ from the measurement and the text maps only. The followers' contact candidates a
 to six each) were not read one by one: they lie where the tracks cross the poly rows and the diffusion
 wires of the lines before them.
 
-### Piece `w11` (run 11): `cdp4_bus_s0` and `lc2_w8450`'s second branch
+### Piece `w11` (run 11): `cdp4_bus_s0` and `eof_w16213`'s second branch
 
 `cdp4_bus_s0`. `busl`'s track x 5451 turns west 45 px south of y 15000 and runs along y 15037-15053 to a
 pad (5364,15044) (metal bright from x 5390 to 5456 at y 15045 in both chips; ring, bright centre and a
@@ -619,7 +619,7 @@ under every track of the region with no stretch of 6 px without poly colour from
 the clean shot along y 15040 and 15045) and on into the left array. The metal that lies on `rst_n`'s
 row just south (from the track x 5495, along y 15088 to x 5405 and south) is another net.
 
-`lc2_w8450`. `busl`'s track x 4822 runs south to a pad (4823,16713) (`follow.py 4822 15010 S`: end
+`eof_w16213`. `busl`'s track x 4822 runs south to a pad (4823,16713) (`follow.py 4822 15010 S`: end
 (4822,16718); metal bright to y 16688, then the ring; candidates (4823,15198), (4823,15305),
 (4823,15548), (4823,15723) not read one by one). The pad's poly row y 16703-16723 goes east (poly colour
 without a break from x 4845 to 4935). On its way the track crosses the diffusion wires of `cdp3_cw_c7`,
@@ -765,8 +765,8 @@ something east of x 8360 on the row y 17821; neither end is traced, and which en
 | `cdp3_cw_c2` | D | (4780, 17924-17938) | out | diffusion wire on west into the left array |
 | `cdp4_bus_s0` | M | (5443-5459, 15000) | in | `busl`'s track x 5451, on north |
 | `cdp4_bus_s0` | P | (4780, 15033-15053) | out | poly row on west into the left array |
-| `lc2_w8450` | M | (4815-4829, 15000) | in | `busl`'s track x 4822, on north |
-| `lc2_w8450` | P | (4930, 16703-16723) | out | poly row east of the pad (4823,16713), into the bottom-left logic |
+| `eof_w16213` | M | (4815-4829, 15000) | in | `busl`'s track x 4822, on north |
+| `eof_w16213` | P | (4930, 16703-16723) | out | poly row east of the pad (4823,16713), into the bottom-left logic |
 | `vss` | M | (7292-7342, 16925) | - | the gate column's rail, on north; it ends at y 17755 |
 | `vcc` | M | (7470-7520, 17020), (7470-7520, 17670) | - | `bc3`'s rail x 7495 |
 | `rst_n` | P | (7280, 15078-15098) | out | `rst_n`'s poly row on east: a gate band under `bc1`'s rail x 7292-7342, ending at about x 7350 |
@@ -1291,7 +1291,7 @@ Round 14: no findings.
   poly column south of y 15800 at x 5725-5745 (the bottom-left logic, `bl1`/`bl2`).
 - Beyond this package: `clk_w` south of y 17000; `rcs_mv`'s two poly rows east of x 7030 and x 7040
   (`bc1`, `bc3`); `cdp3_cw_c7`'s diffusion wire west of x 4780 (the left array).
-- Beyond this package: `cdp4_bus_s0`'s poly row west of x 4780; `lc2_w8450`'s poly row east of x 4930.
+- Beyond this package: `cdp4_bus_s0`'s poly row west of x 4780; `eof_w16213`'s poly row east of x 4930.
 - The six diffusion wires west of x 4780 (the left array's side).
 - **The six lines of piece `t6` north of y 15000** (run 12; `busl`'s region, drawn by no one): the tracks x
   5496 .. 5714 from y 15000 north. The follower runs each through one staircase (88 px east at y
@@ -1310,7 +1310,7 @@ Round 14: no findings.
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
 - G1's input ("a track x 4909 from the north reaches the west row's end; source not traced"; Not done, "its west row to the pad (4909,15088) and the track x 4909 north"): traced by `busl` run 9 (piece `p2`; firm). **The line is `rst_n`**, from `lc3`'s port (5475,10400) by a poly row y 10663, a pad (4907,10663) and the track x 4909, 4,400 px south without pad or contact. So `rst_ma` = NOT `rst_n`, a fourth copy of the reset in `rst`'s sense (high while RES and LPSTB are both low). The pad's contact is at (4909,15087); the track ends there (bare ground to y 15409, where `rst_ma`'s track begins on the same position). The port `P 5700,15078-15098` is met; `busl` drew the last 88 px of the track, the pad and the row from the pad to x 5700 inside this package's region. The label of G1's input is renamed at the next refresh.
-- Seven more tracks arrive from `busl` at y 15000 and are not followed: the six through lines `cdp3_cw_c7`..`cdp3_cw_c2` (x 5322, 5279, 5235, 5192, 5148, 5105; the follower's ends (5326,15381), (5284,15859), (5239,16506), (5194,16981), (5151,17462), (5107,17938)) and `lc2_w8450`'s second branch (x 4822; follower: to (4823,16690)). A metal jog on the row y 15088 at x 5400-5500 is another net's track (x 5495 north, x 5410 south), not followed.
+- Seven more tracks arrive from `busl` at y 15000 and are not followed: the six through lines `cdp3_cw_c7`..`cdp3_cw_c2` (x 5322, 5279, 5235, 5192, 5148, 5105; the follower's ends (5326,15381), (5284,15859), (5239,16506), (5194,16981), (5151,17462), (5107,17938)) and `eof_w16213`'s second branch (x 4822; follower: to (4823,16690)). A metal jog on the row y 15088 at x 5400-5500 is another net's track (x 5495 north, x 5410 south), not followed.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
@@ -1320,7 +1320,7 @@ Round 14: no findings.
 
 ## Corrections (coordinator, from the handoff of `regs` run 4, 2026-11-20)
 
-- Not done ("Beyond this package: ... `lc2_w8450`'s poly row east of x 4930") and the Ports row (4930, 16703-16723) "into the bottom-left logic": the row is drawn on from there by `regs` (run 4, piece `w8450`): one poly to a corner (5845,16713) with no tap on the way, then to a gate band under the rail x 6008-6055 and, from a pad (5909,16800), by the track x 6408 and the bottom bus row y 18125 to the thin track x 10485 beside the bottom-centre logic's east gate column.
+- Not done ("Beyond this package: ... `eof_w16213`'s poly row east of x 4930") and the Ports row (4930, 16703-16723) "into the bottom-left logic": the row is drawn on from there by `regs` (run 4, piece `w8450`): one poly to a corner (5845,16713) with no tap on the way, then to a gate band under the rail x 6008-6055 and, from a pad (5909,16800), by the track x 6408 and the bottom bus row y 18125 to the thin track x 10485 beside the bottom-centre logic's east gate column.
 
 ## Corrections (coordinator, from the handoff of `busl` run 14, 2026-11-21)
 

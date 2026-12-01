@@ -2517,7 +2517,7 @@ What they establish (from the tracers' notes; marks as there):
 - **A fourth copy of the reset** (`busl` run 9; firm): `rst_n` runs from `lc3` down the west edge of
   the left bus field (the track x 4909) to `bl0`'s wide inverter: `rst_ma` = NOT `rst_n`. Its loads
   are open. `lc3`'s six diagonals are six through lines out of the field at y 15000 (no tap), and
-  `lc2_w8450` has a second branch down the track x 4822.
+  `eof_w16213` has a second branch down the track x 4822.
 - **The end-of-frame lead group's NOR driver output is not CUDISP's by this route** (`eof` runs 25-26;
   wiring, firm): `disptmg_drv_in` is drawn 840 px south and 2,150 px west, the last 1,060 px on the bottom bus line y 18473,
   to the line's end pad (6322,18472) and 60 px of its poly row; it passes `cudisp_drv_in`'s label by
@@ -2578,7 +2578,7 @@ What they establish (from the tracers' notes; marks as there):
   through Gap 2 to a pad on the thin metal between the left column's rails; believed `mal`'s force
   line (a tab to `rst_ma` seen; the thin metal is at the photos' limit and not drawn).
 - **Nine tracks of the left bus field on south** (`bl0` runs 8-11): `rst_n`'s other ends, `clk_w`,
-  `rcs_mv`, `cdp4_bus_s0`, `lc2_w8450`'s second branch, and `lc3`'s six through lines, which enter
+  `rcs_mv`, `cdp4_bus_s0`, `eof_w16213`'s second branch, and `lc3`'s six through lines, which enter
   the left array as six diffusion wires about 478 px apart.
 - **The left bus field's staircase bundle is complete, fourteen lines** (`busl` runs 10-13; wiring):
   `rcs_mv` leaves the top-left logic and runs down the whole field; `tc2_r5718`, `lc1_w7780` (latch
@@ -2717,7 +2717,7 @@ count changes, the wire lies on a net that exists. Spot checks of the overlays: 
 
 What it establishes (from the tracer's notes; marks as there):
 
-- **The "seventh row's wire" on the bottom bus is `lc2_w8450`, a reset copy, not a register's wire**
+- **The "seventh row's wire" on the bottom bus is `eof_w16213`, a reset copy, not a register's wire**
   (piece `w8450`; wiring, firm: thirteen pads, six poly links, no uncertain item): from `bl0`'s port
   (4930,16713) through the bottom-left logic, where it ends as a band under the rail x 6008-6055
   (believed the gate of one pull-down; the unit is not traced), and from a pad on that row by the
@@ -2979,7 +2979,7 @@ tools/rename.py bl0_w18081 cdp3_g_c2 bl0_w17603 cdp3_g_c3 bl0_w17126 cdp3_g_c4 b
 **`operation.md`** (thirteenth): header (2,472 nets, 4,644 transistors; 917 of 1,370 equations firm; no
 equation changed status against the baseline taken before the renames). The tracers had written their own
 rows (DISPTMG's inner NOR, the two latch pairs and the NOR chain under `bc1`'s rail; the light pen flag's
-clear; the fourteen compared lines into the left array; `lc2_w8450` across the bottom; latch a's data).
+clear; the fourteen compared lines into the left array; `eof_w16213` across the bottom; latch a's data).
 Changed here: the short answers (DISPTMG traced back through two latch pairs, marked; R9's match reaches
 the bottom-centre logic through `rcs_e4`); "Not established at all" (the first latches' enable without a
 driver, and the NOR chain); two "until the rename" remarks; AMB-001 to AMB-050, R1-R51. Not on the page:
@@ -3216,7 +3216,7 @@ What they establish (from the tracer's notes; marks as there):
   `eof_w16432` from an undrawn bus metal y 18420-18440 by a 2,000 px thin metal x 10811, the row y 16432 across
   the column, and the tracks x 10439 / x 10397 (runs 66-67).
 - **`eof_w16213`** (run 67): the pad (10440,16215), the north end of the thin metal x 10476-10492 (`regs`'
-  `lc2_w8450` track) and a poly toward `rst_lat`'s unit (AMB-058's "poly at y 16256"). A contact first drawn
+  `eof_w16213` track) and a poly toward `rst_lat`'s unit (AMB-058's "poly at y 16256"). A contact first drawn
   at (10441,16260) was a metal corner lying on a poly column's foot (trap 13, review round 81).
 - The rail column's build is read: a gate row from the west, a diffusion strip x 10500-10529, a cap at the
   rail's edge, the node east under the rail to a load on `bc2`'s VCC rail. Every gate row from y 15911 to
@@ -3477,11 +3477,11 @@ of (10441,18010), the column south of y 17765, the bus metal y 18420-18440 east 
 east of x 10335, `eof_w16040`'s driver), `regs` (its port and Not done item on the track x 10485 are met),
 `bc2`-`bc4` (the unit is drawn), `busb` (lead: `eof_w17734`'s metal into the bus field) and the `rename` row
 (`eof_w17734` could take a name once its loads are read). **Re-read item R56** (a reading, not a method): the
-line `lc2_w8450` from `lc2` to the pad (10484,17994), and `rst_lat`'s poly at `cdp4`'s port (10789,17700).
+line `eof_w16213` from `lc2` to the pad (10484,17994), and `rst_lat`'s poly at `cdp4`'s port (10789,17700).
 **AMB-060 restated** (one metal or two; the first question, the node's contact, kept as history). The block's
 Ambiguity 223 is local. No traps. Corrections sections in the notes of `regs` and `bc2`. Floor plan: the two
 new fragment lines lie inside `bc4`'s coarse block, which other pieces still need; nothing trimmed. Ports:
-`lc2_w8450` meets `regs`' port (10485,17760), same name, same layer; `eof_w17734` (10441,18010) and the two
+`eof_w16213` meets `regs`' port (10485,17760), same name, same layer; `eof_w17734` (10441,18010) and the two
 ports facing each other across the undrawn 38 px have no partner. No tool proposals.
 
 `out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary, 1 open join (old name `ck_a_u`), 1,018
@@ -4137,7 +4137,7 @@ gate row claimed as run 73), `clock` (continue) (g5's bus piece's east end, line
 list**: **R62 new** (the clock block's gate row g1-g6 and the bus pieces above it, 11050-12450 x 18440-19060, from the
 stripped shots: read from the metal shot before the traps, g5's bus piece's east end missed, AMB-062 rests on g5 and
 line B; `eof` run 73 takes g5, g6, line B and line A's contact); R56's first item done (the line is right; left
-`lc2_w8450`'s path and the box y 16977-17015; the sentence "one wrong sense on the line ... explains both" now reads
+`eof_w16213`'s path and the box y 16977-17015; the sentence "one wrong sense on the line ... explains both" now reads
 "the line is right"); R4 extended (that 1x line read at 3-4x, as drawn; the bus piece's east end); R59 extended (`eof`'s
 notes at the merge read Ambiguity 226 with the new reading; the rest of `eof`'s places stand). **Guide**: trap 26
 extended (green under a metal over a buried-contact box's edge is the box's floor, not a contact; the control is
@@ -4145,7 +4145,7 @@ another metal over the same box). **Ambiguities**: **AMB-071 new** (line B acros
 Ambiguity 230, offered by the run as a possible entry and taken because AMB-062 now rests on it; working assumption one
 line, as drawn); AMB-062 updated (R56's first item done; reading (b) rests on a wire read twice and on `bd1` run 5's NOR;
 left: g5 and line B, `u17690`'s pad and corner, `h_eq_r0`'s sense); AMB-060 given a short update (R56's first item done;
-left: `lc2_w8450`'s path and the box), though the handoff called it unchanged. The block's Ambiguities 228 (settled) and
+left: `eof_w16213`'s path and the box), though the handoff called it unchanged. The block's Ambiguities 228 (settled) and
 229 stay local. Corrections section in the notes of `clock` (g5's bus piece runs east to the end pad; "neither contact
 is there" confirmed at x 11850; line B across g6, R62). Floor plan: `floorplan.d/eof.txt`'s new line (11505,18277:
 11885,18490, the east end of g5's bus piece) lies in the bus field of `floorplan.txt`, which other pieces still need;
