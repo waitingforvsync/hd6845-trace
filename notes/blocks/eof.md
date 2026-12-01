@@ -7836,7 +7836,7 @@ end pad with a contact, one poly row).
 | corner, metal north | (5256,7911); x 5249-5263 (bright x 5250-5262 at y 7700 and 7850), y 7565-7911 | `tl5_tracks.py v 5256 7500 7980`: metal y 7559-7918, no stretch without; nothing south of the corner (7919-7979). `rst_c`'s metal x 5202-5222 runs beside it, 25 px of ground between (`r81_o4.png`) |
 | corner, metal east | (5256,7565); y 7558-7572 (bright y 7560-7570 at x 5300), x 5256-5341 | `tl5_tracks.py h 7565 5200 5400`: metal x 5250-5349 only; north of the corner 31 px without metal (y 7527-7558), then `rst_c`'s metal y 7520 |
 | corner, metal north | (5341,7565); x 5334-5348 (bright x 5336-5346 in chip 2, 5338-5348 in chip 1 at y 6870 and 6900), y 6849-7565 | `tl5_tracks.py v 5341 6830 7600 --half 2`: no metal north of y 6842 or south of y 7571; between them no stretch without metal in both chips longer than 14 px: twelve of 9-14 px at y 6883-7254 (the two edges of each of six diagonal polys of the left-centre bundle), two at y 7372-7380 and 7395-7404 (`rst`'s row y 7388), two at y 7501-7512 and 7525-7533 (`rst_c`'s poly link y 7520). Chip 2 alone is dim at y 7033-7068 (a diagonal's two slanted edge bars close together: `textmap.py 5324 7024 5360 7074 2`; chip 1 is bright there). The clean shot's centre line has no stretch under 24 between y 6843 and y 7570 (no hole); `r81_v1.png`, `r81_v2.png` (3x): the metal keeps its width at every crossing, no pad. Over `rst_c`'s link: `textmap.py 5322 7495 5362 7545 2`, bars at the poly's two edges, the clean shot cream with no greener patch |
-| corner, thin metal east | (5341,6849); y 6842-6856 (bright y 6844-6854 at eight places, edge lines y 6838 and 6859: `px.py col`), x 5341-5668 | `tl5_tracks.py h 6849 5300 5700`: no metal west of x 5338; six stretches of 11-18 px without metal in both chips (x 5391-5401, 5420-5437, 5456-5474, 5491-5502, 5523-5535, 5555-5567: the two edges of each of three diagonal polys, which `busl` and this package draw: `rc_l3`, `bd1_n2`, `wl_h1`), then the pad's ring (5650-5662). `r81_m1.png` (4x, four shots): the clean shot's pink strip is unbroken from the pad to x 5400, the diagonals cream beneath it, no hole |
+| corner, thin metal east | (5341,6849); y 6842-6856 (bright y 6844-6854 at eight places, edge lines y 6838 and 6859: `px.py col`), x 5341-5668 | `tl5_tracks.py h 6849 5300 5700`: no metal west of x 5338; six stretches of 11-18 px without metal in both chips (x 5391-5401, 5420-5437, 5456-5474, 5491-5502, 5523-5535, 5555-5567: the two edges of each of three diagonal polys, which `busl` and this package draw: `rc_l3`, `bd1_n2`, `rc_eq_r7`), then the pad's ring (5650-5662). `r81_m1.png` (4x, four shots): the clean shot's pink strip is unbroken from the pad to x 5400, the diagonals cream beneath it, no hole |
 | **end pad with a contact** | (5668,6847); pad x 5654-5690, y 6830-6862 | ring and a bright centre of 12 px in both metal shots (x 5662-5672, y 6842-6852), a green hole in the clean shot (x 5660-5674, y 6838-6856: red minus green 0 or less), a pale patch in chip 2's stripped shot (x 5664-5676): `px.py row 6847 5636 5700 2 all`, `px.py col 5668 6818 6878 2 all`; `r81_r1.png` (4.6x, four shots). The metal arrives from the west only; west of the pad the clean shot under the metal is pink (no poly goes on west); the ring is closed north and south with plain ground outside |
 | poly row east | y 6837-6857 (cream y 6840-6852 between edge lines y 6832-6837 and 6855-6859 at x 5880), x 5680-6125 | onto `busl`'s stub `P 6148,6847 x6118 w=22` at its end pad (6146,6847). `px.py row 6847 5690 6130 4 all`: orange in both metal shots in every open gap (chip 2 141-167/100-130/45-61, chip 1 142-181/65-94/34-51), cream under every metal in the clean shot (205-222/160-178/105-122); the open stretch x 6030-6090 is plain poly in all four shots (`r81_r2.png`). `python3 tools/eof_tee.py h 6836 6858 5690 6120`: nothing leaves either flank. Field on both sides in the open stretch (`px.py col 6060 6800 6892 4 all`: chip 2's stripped shot red minus green 1-8), `opendiff.py 5640 6800 6160 6895`: none: no transistor |
 | **eight metals cross the row, none with a tap** | x 5713 (undrawn: `rst_c`'s branch north, `lc1`'s port (5713,6900)), x 5756 (`ral_stb`), x 5800 (`tl4_w4068`), x 5843 (`rc_stepreq_n`, `bw`'s metal), x 5887-5930 (42 px wide, undrawn), x 5974 (`clk_lc`), x 6018 (`ck_out`), x 6104 (`rst_ck`): `.venv/bin/python tools/busl_mdrawn.py h 6870 5680 6140` | each metal keeps its width over the row and shows no ring (`r81_r1.png`, `r81_r2.png`); the clean shot's holes along the row (`tl5_tracks.py h 6847 5676 6160`, and at y 6843 and 6851) all lie in the open gaps between the metals (the dark rings of trap 2 and open poly), none under a metal |
@@ -16538,7 +16538,7 @@ driver (after run 81, (e)); `clk_w`'s east branch from the port (7000,18041) to 
   (`tools/findcell.py`; protected cream against dark: review round 99); `tools/eof_greenw.py` and `tools/eof_map5.py`
   for holes, in all three stripped shots; do not argue "no pad" from the lines' spacing (W's end pad has it on a
   third of its rows only); `tools/eof_gamma.py` for a look. Then items 2-4 of the user's list: the counter cell's `?` items in `mra` (its own prefix; the scan line
-  counter's `sl#_nx_g` = NOR(`sl#_nx_n`, `sl_l3`) now depend on them alone), `wl_h1`'s source, `bd1`'s latch of the
+  counter's `sl#_nx_g` = NOR(`sl#_nx_n`, `sl_l3`) now depend on them alone), `rc_eq_r7`'s source, `bd1`'s latch of the
   R0 match as a re-read. Not on the user's list, same method: `tla`'s thin metal E, ten `?M` (x 2907-2921; no
   equation of the step logic depends on it: `tools/unsure.py --names rcs_thin_e`). For the coordinator's refresh: the
   names thin metal W's lower label (thin_w), the inverter's output label (u3288_n) (now firmly `sl_l3`) and the gate `tla` called iso2958 (now firmly `rcs_b1`) can be merged;
@@ -16559,7 +16559,7 @@ driver (after run 81, (e)); `clk_w`'s east branch from the port (7000,18041) to 
   (AMB-072); (d) **latch B's data join**: run 79's six `?M`, the thin metals x 5626 and x 10484 (AMB-060; mind R65:
   compare each box with the same build under the same metal); (e) **`lc2`'s four older `?M` on `clk_w`** (x 5756);
   then items 2-4 of the user's list: the counter cell's `?` items in `mra` (four load ties, three joins in the
-  cell's columns 3-4 and what runs 1-4 left; `mra`'s claim is released, its notes carry its Not done), `wl_h1`'s
+  cell's columns 3-4 and what runs 1-4 left; `mra`'s claim is released, its notes carry its Not done), `rc_eq_r7`'s
   source, `bd1`'s latch of the R0 match as a re-read. None of (a)-(e) lies in `tl5`'s strip (4967-5683 x 2500-6350).
   For the coordinator's refresh: the names of the wire `tl1` called w3594 (now firmly `rst_ck`) and the wire `tl1` called w4937, the label tm3955 of `tl3`'s thin metal,
   that metal's second label, tm3955_u (now firmly `tl3_e3550`) can be merged; `notes/blocks/tl3.md`'s Ambiguities 11-13 and the
@@ -16574,7 +16574,7 @@ driver (after run 81, (e)); `clk_w`'s east branch from the port (7000,18041) to 
   also what `mb` does outside reset (Ambiguity 266: the `m`/`mb` pass transistor conducts only in reset);
   (b) the edge at which `h_eq_r0_q` changes (`bd1`): `notes/operation.md` states it (the latch takes `h_eq_r0`
   through a pass transistor while `ck_out` is high and holds it while `ck_out` is low; `bd1` run 5), so it is
-  open only as a re-read of that pass transistor's gate join; (c) **`wl_h1`'s source**; (d) the marked joins of
+  open only as a re-read of that pass transistor's gate join; (c) **`rc_eq_r7`'s source**; (d) the marked joins of
   the step logic, each re-read at its own place (the list after run 77 below); (e) **`c4l_gab`'s driver** (the
   same line of the left array's counters `sl` and `c4l`, and the clear of `tl5`'s latch c): is it `rst_cnt` /
   a reset copy too? (`ur` (continue) names it); (f) `clk_w`'s east branch and the other items of the list
@@ -16586,7 +16586,7 @@ driver (after run 81, (e)); `clk_w`'s east branch from the port (7000,18041) to 
   CLK pin through the two inverters of the cell row by the CUDISP pad (pieces `s5756`, `drv1`, `drv2`). Open, in
   the user's order (each a follow task or a re-read: claim a strip): (a) **`rst_cnt`** and what `ra#_cmp` sees
   (item 2: the row west of the pad (6146,6847)); (b) **the edge at which `h_eq_r0_q` changes** (item 3, `bd1`);
-  (c) **`wl_h1`'s source** (item 4); (d) the marked joins of the step logic (item 5) and `mra`'s network (item 6),
+  (c) **`rc_eq_r7`'s source** (item 4); (d) the marked joins of the step logic (item 5) and `mra`'s network (item 6),
   as listed after run 77 below; (e) **`clk_w`'s east branch, seen and not drawn** (survey, "Run 80", with the
   commands): from the port (7000,18041) the metal y 18035-18047 to an end pad (7383,18037) (`r80_e1.png`); a poly
   row y 18028-18048 east under `bc1`'s rail RL2 to a pad (7557,18037); a metal to an end pad (7968,18037); a poly
@@ -16610,7 +16610,7 @@ driver (after run 81, (e)); `clk_w`'s east branch from the port (7000,18041) to 
   second input of the `ral_stb` NOR, which decides whether the RA latches take the count before or after the
   step: from the pad (5756,7736) south through `lc2` and `lc3`, east on `lc3`'s row 10 and down the left bus
   field's track x 6819 / 6754 to `bl0`'s port (6754,17000) ("the follower runs it to a corner (6767,18040) and
-  east"); (b) **`rst_cnt`** and what `ra#_cmp` sees (item 3: the row west of the pad (6146,6847)); (c) **`wl_h1`'s
+  east"); (b) **`rst_cnt`** and what `ra#_cmp` sees (item 3: the row west of the pad (6146,6847)); (c) **`rc_eq_r7`'s
   source** (item 4; `clk_lc`'s is found by this run); (d) the marked joins of the step logic (item 5) and
   `mra`'s network (item 6), as listed after run 77 below; (e) **what this run's result rests on and did not
   re-read** (Ambiguity 258): the thin metal x 5626 over `lc3`'s two output boxes and from `lc3`'s end pad
@@ -16638,7 +16638,7 @@ driver (after run 81, (e)); `clk_w`'s east branch from the port (7000,18041) to 
   there; (c) **`clk_w`'s driver**, the NOR's other input: the net runs from the pad (5756,7736) south
   through `lc2` and `lc3`, east on `lc3`'s row 10 and down the left bus field's track x 6819 / 6754 to
   `bl0`'s port (6754,17000) ("the follower runs it to a corner (6767,18040) and east"); (d) items (b) to (h)
-  of the list after run 77 below (`rst_cnt`, `clk_lc` and `wl_h1`, the marked joins, `mra`'s network),
+  of the list after run 77 below (`rst_cnt`, `clk_lc` and `rc_eq_r7`, the marked joins, `mra`'s network),
   of which item (b)'s question "what drives `ral_a_s0`..`ral_a_s4`" is answered as far as the strobe goes
   (`rax_o#` through a pass transistor while `ral_stb` is high: `ral`); (e) the rest of cluster E's west
   half is drawn; undrawn inside the claim: Ambiguity 255.
@@ -16651,7 +16651,7 @@ driver (after run 81, (e)); `clk_w`'s east branch from the port (7000,18041) to 
   `lc1` draws its row y 7552-7570 only east of (6240,7561) and gives its west end as a pad (5537,7561); this
   run saw the row pass under the wire's south leg at x 5713 without a contact, and did not follow it;
   (b) **how R9's comparator sees the scan line count**: what drives `ral_a_s0`..`ral_a_s4` and `rst_cnt`
-  (the row west of the pad (6146,6847), `lc1`'s band); (c) **the sources of `clk_lc` and `wl_h1`**:
+  (the row west of the pad (6146,6847), `lc1`'s band); (c) **the sources of `clk_lc` and `rc_eq_r7`**:
   `clk_lc` leaves `tl6` south at (5972,6350) (`M 5972,6193 y6350`), 170 px east of this run's wire;
   (d) the marked joins the step logic rests on, each re-read at its own place: `sl_l3` = NOT `rcs_u3288`
   (the thin metal), `tl3_e3550` onto `rcs_e4`'s gate, `rst_ck` onto `rcs_a2`'s gate, `rcs_u3425`'s feedback
@@ -17314,7 +17314,7 @@ driver (after run 81, (e)); `clk_w`'s east branch from the port (7000,18041) to 
 - Under the same rail between `g7700` and U1 (y 7849-7907): `railprof.py 7552 7598 7560 8600` gives a
   diffusion with no gate; not looked at (`cdp3` (continue)).
 - **The last two rows of `lc1`'s diagonal bundle** (y 6953 and 7040; the middle one, y 6996, is piece
-  `n2n`'s: `bd1_n2`). They come from `tl5`'s south bus polys x 5455 (`wl_h1`, latch a's data) and
+  `n2n`'s: `bd1_n2`). They come from `tl5`'s south bus polys x 5455 (`rc_eq_r7`, latch a's data) and
   x 5368 (`rc_l3`, the strong inverter's output), by diagonals at x - y = -1306 and -1439 (measured in
   run 14 with the middle one: the table of piece `n2n`; not drawn). Their pads (6188,6953), (6188,7040)
   each have a metal east along the row: the row y 6957 turns south at (7035,6957) on the track x 7035 and

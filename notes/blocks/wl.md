@@ -102,7 +102,7 @@ Horizontal poly bands at the top (all go on east over the top of the mid-right a
 | Band | y | West end | East | Net |
 |---|---|---|---|---|
 | H0 | 7030-7048 | turns north in poly at x 11345-11362, leaves at y 6930 | under the rails to x 12060, north, then east along y 6943-6962 (into `amr`) | `wl_h0` |
-| H1 | 7068-7088 | pad, contact (11155,7078): metal down, jogging west at y 7273, to a contact (11107,7972) on a poly line from the west (y 7960-7982) | pad, contact (11978,7083), metal strap north to a contact (11978,7000) on a poly going north | `wl_h1` |
+| H1 | 7068-7088 | pad, contact (11155,7078): metal down, jogging west at y 7273, to a contact (11107,7972) on a poly line from the west (y 7960-7982) | pad, contact (11978,7083), metal strap north to a contact (11978,7000) on a poly going north | `rc_eq_r7` |
 | H2 west | 7112-7132 | pad, contact (11092,7122), metal x 11080-11100 north | pad, contact (11285,7122): metal down to I1's output | `cnt_la_a_n` |
 | H2 east | 7112-7132 | pad, contact (11350,7122): metal down to I1's gate | pad, contact (12285,7124): the line x 12285 down the array | `cnt_la_a` |
 | H3 | 7158-7178 | pad, contact (11240,7168): metal down to gate a | into the wiring channel (mrach) | `rst_rc` |
@@ -148,7 +148,7 @@ here, and a signal on bus line B passes between the bus field and the upper righ
 | `cnt_la_a_n` | M | (11090,6930) | out | NOT `cnt_la_a`, leaves north |
 | `rst_cnt` | P / M | (11040,7211); (11390,6930) | ? | band H4: from the bus field, and a branch north |
 | `wl_h0` | P | (11353,6930); (12360,6952) | ? | band H0 |
-| `wl_h1` | P | (11040,7971); (11979,6930) | ? | band H1 and the poly line y 7960-7982 |
+| `rc_eq_r7` | P | (11040,7971); (11979,6930) | ? | band H1 and the poly line y 7960-7982 |
 | `cnt_bus_b` | P | (11040,7840) | ? | bus line B's line into the bus field |
 | `ck_a` | P | (11040,7882) | out | `ck_a` into the bus field |
 | `h_eq_r2` | P | (11040,8015) | out | R2 match into the bus field |
@@ -174,7 +174,7 @@ cell for each copy. The extraction of this block is unchanged.
 
 ## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
 
-- `wl_h1` ("not identified"): its west end is the data input of `tl5`'s latch a in the top-left logic (`busl`, piece `ha`).
+- `rc_eq_r7` ("not identified"): its west end is the data input of `tl5`'s latch a in the top-left logic (`busl`, piece `ha`).
 
 ## Corrections (coordinator, from the handoff of `busl` run 19, 2026-11-24)
 

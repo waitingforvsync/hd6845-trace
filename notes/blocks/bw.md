@@ -23,7 +23,7 @@ There each ends on a pad with a contact to one vertical metal.
 | bus line B's line (`cnt_bus_b`) | 7831-7849 | 7925, then 7832 | pad, contact (7466,7343) | metal x 7455-7478 **north** (seen to y 7150) |
 | `ck_a` | 7873-7891 | 7880, then 7787 | pad, contact (7419,7387) | metal x 7410-7432 **north** (seen to y 7150) |
 | `rc_stepreq_n` (row counter step, active low) | 7917-7935 | 7839, then under the wide metal at x 7753 | after y 7436 west, x 7407 south, y 7519 west through the whole crossing field, x 6300 north, y 7471 west: pad, contact (5838,7470) | metal x 5830-5852 north to a contact (5838,5585); poly west along y 5585 through a second crossing field to a contact (3518,5587); metal west and north to a contact (3283,5238); poly east, north and west along y 5018 to the output node of the step gate at (2975,5035): block `tla` |
-| `wl_h1` (band H1's line) | 7962-7980 | 7792, then x 7709 | after y 7477 west, x 7450 south, y 7562 west: pad, contact (7031,7560) | metal x 7025-7048, direction not followed |
+| `rc_eq_r7` (band H1's line) | 7962-7980 | 7792, then x 7709 | after y 7477 west, x 7450 south, y 7562 west: pad, contact (7031,7560) | metal x 7025-7048, direction not followed |
 | R2 match (`h_eq_r2`) | 8006-8024 | does not turn | pad, contact (8340,8010) | metal x 8330-8352, not followed |
 
 So the row counter's step signal is made in the **top-left logic**, by a three-input NOR
@@ -35,7 +35,7 @@ end, not down; and the whole channel has now been read in the clean shot from x 
 x 11040: there is no contact on any of the five lines on the way (cdp2 had looked at two
 slices only).
 
-Stretches that lie under metal and cannot be seen in the metal shots: `rc_stepreq_n` and `wl_h1`
+Stretches that lie under metal and cannot be seen in the metal shots: `rc_stepreq_n` and `rc_eq_r7`
 under the wide vertical metal x 7725-7775 (y 7430-7700), all crossings in the crossing
 field, and the piece of the first line of the bundle (not one of ours) that runs down
 under the metal x 7300-7322. Read with `tools/classmap.py --open`.
@@ -67,7 +67,7 @@ Everything in the survey; the far ends of the five lines (table); H4 west of x 1
 
 ## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
 
-- The table's row `wl_h1` ("metal x 7025-7048, direction not followed") and the comment in `trace/bw.txt`: the metal goes north on x 7034 to a corner (7034,6957), west along y 6957 to a pad (6188,6956), and by a poly row, a diagonal and the poly column x 5454 onto `tl5`'s poly end (5453,6350): it is the data of `tl5`'s latch a (`busl`, piece `ha`).
+- The table's row `rc_eq_r7` ("metal x 7025-7048, direction not followed") and the comment in `trace/bw.txt`: the metal goes north on x 7034 to a corner (7034,6957), west along y 6957 to a pad (6188,6956), and by a poly row, a diagonal and the poly column x 5454 onto `tl5`'s poly end (5453,6350): it is the data of `tl5`'s latch a (`busl`, piece `ha`).
 
 ## Corrections (coordinator, from the handoffs of `cdp3`, `cdp4` runs 4-15, `eof` runs 36-51 and `regs` runs 5-6, 2026-11-21)
 

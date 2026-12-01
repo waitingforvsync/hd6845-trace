@@ -323,7 +323,7 @@ M 11155,7064 y7273 x11100 y7986 w=20
 C 11107,7972
 P 11040,7960:11125,7982
 P 11090,7954:11125,7990
-N P 11400,7078 wl_h1
+N P 11400,7078 rc_eq_r7
 # H0, y 7030-7048: from x 11350 east; its west end turns north in poly (x 11345-11362).
 P 11345,7030:12060,7048             # east: under the rails, north at x 12042-12060, east along y 6943-6962 (on into amr)
 P 12042,6943:12060,7048

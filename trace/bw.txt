@@ -52,7 +52,7 @@ P 7440,7327:7492,7360
 C 7466,7343
 M 7467,7357 y7150 w=23
 
-# H1's line (wl_h1). Channel line y 7962-7980 to x 7792; north to y 7694; west under the wide
+# H1's line (rc_eq_r7). Channel line y 7962-7980 to x 7792; north to y 7694; west under the wide
 # metal to x 7709; north to y 7477; west to x 7450; south to y 7562; west to a pad with a
 # contact (7031,7560) under a vertical metal x 7025-7048 (which way it goes: not followed).
 P 11045,7971 x7792 y7694 x7709 y7477 x7450 y7562 x7020 w=18

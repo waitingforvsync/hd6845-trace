@@ -399,11 +399,11 @@ its order. Six pieces, wiring and supply metal only, no transistor, no uncertain
     second plate (x 7383-7515, y 14852-14898) and on south at x 7383-7432 out of the region. The "two wide
     metals over the foot rows" of the Next list are this one metal. It is **not** joined to `bc1`'s VCC
     rail RL2, whose top is 37 px south of the second plate with an open poly row between.
-- **The wire `tl5` called w3461, the data of latch a of the top-left logic's fifth strip, is `wl_h1`** (piece `ha`; wiring,
+- **The wire `tl5` called w3461, the data of latch a of the top-left logic's fifth strip, is `rc_eq_r7`** (piece `ha`; wiring,
   no uncertain item). The "third diagonal of `lc1`'s bundle", the row y 6953 with its pad (6190,6955), the
   metal y 6957 and the track x 7035 of the Next list are one wire, and it ends on the pad (7031,7560) that
   `bw` drew as the west end of the line from the poly band H1 above the mid-right array's counters
-  (`wl_h1`; `bw`: "metal x 7025-7048, direction not followed"). From `tl5`'s poly end (5453,6350): the
+  (`rc_eq_r7`; `bw`: "metal x 7025-7048, direction not followed"). From `tl5`'s poly end (5453,6350): the
   poly column x 5454 south under nine metals, a diagonal (x - y = -1309), the poly row y 6954 east under
   eight tracks to an end pad (6188,6956), a metal east along y 6957 over five vertical polys to a corner
   (7034,6957) and south on x 7034 over six poly rows onto `bw`'s pad. No pad or tap between the ends. The
@@ -457,7 +457,7 @@ only, no transistor, no uncertain item of this package; one join.
   x 6450 it lies under `eof`'s `rst_ck` arm and `lc1`'s `ck_out` metal (no contact, as their files say)
   and ends on a pad (5536,7432) with a metal from the west (`lc1`'s ground; not drawn). Neither end is
   identified. The two rows y 7256 and y 7300 are two more lines of the nest of poly Ls that `bw`'s
-  `rc_stepreq_n` and `wl_h1` rows belong to (believed: they go the same way, east across the datapath's
+  `rc_stepreq_n` and `rc_eq_r7` rows belong to (believed: they go the same way, east across the datapath's
   top).
 - **Found and not drawn** (Not done has each): the six poly rows `cdp3_cw_c7` .. `cdp3_cw_c2` run on east
   of `lc3`'s ports at x 6450 and no package draws them there (they were in no Next list); a wide metal
@@ -545,11 +545,11 @@ nets joined only through uncertain items, as on main, `lc2_w9125` among them as 
 the fourteen of run 14 and two that `lc3_e9798` and `lc3_e9756` are each on two unconnected nets (the
 new pieces meet piece `lc9`'s lines in `lc3`'s file, which is not loaded then).
 
-Full extraction with run 16: 2,456 nets (as main: one more, `cdp2_w6845`, and one fewer, `wl_h1` with
-`wl_h1`; `cdp2_w6845` lengthens `cdp2`'s net), 4,599 transistors, 0 errors, 0 warnings; VCC is 111
+Full extraction with run 16: 2,456 nets (as main: one more, `cdp2_w6845`, and one fewer, `rc_eq_r7` with
+`rc_eq_r7`; `cdp2_w6845` lengthens `cdp2`'s net), 4,599 transistors, 0 errors, 0 warnings; VCC is 111
 separate pieces (112 on main: the band joins two of `lc3`'s); 97 nets joined only through uncertain
 items, the same 97 names as on main (`tools/unsure.py` before and after; `cdp2_w6845` is on that list
-as on main, through `cdp2`'s own item; `wl_h1` is not); 915 of 1,356 equations firm, as on main. The
+as on main, through `cdp2`'s own item; `rc_eq_r7` is not); 915 of 1,356 equations firm, as on main. The
 package by itself: 72 nets, 0 errors, and the fourteen warnings of run 14.
 
 Full extraction with run 15, pieces `ca` .. `cd`: 2,450 nets (four fewer than with piece `xm` alone:
@@ -1898,11 +1898,11 @@ rest is on the left array's side.
 - Seen east of the region and drawn by no package: a second wide metal x 7555-7600 south of the plate
   (y 14090 to about 14760).
 
-**Piece `ha`: the wire `tl5` called w3461 = `wl_h1`.**
+**Piece `ha`: the wire `tl5` called w3461 = `rc_eq_r7`.**
 
 | | north end | poly column | diagonal | poly row | end pad | metal | south end |
 |---|---|---|---|---|---|---|---|
-| `ha` | `tl5`'s poly end `P 5453,5770 y6350 w=20` (its port `wl_h1`, in) | x 5454, y 6350-6763, 21-24 px | x - y = -1309, (5454,6763) to (5645,6954) | y 6954, x 5645-6169 | (6188,6956) | y 6957 east to a corner (7034,6957), x 7034 south, 11-13 px | `bw`'s pad (7031,7560) (`C 7031,7560`, `M 7036,7530 y7590 w=23`), the west end of its row y 7562 (`wl_h1`) |
+| `ha` | `tl5`'s poly end `P 5453,5770 y6350 w=20` (its port `rc_eq_r7`, in) | x 5454, y 6350-6763, 21-24 px | x - y = -1309, (5454,6763) to (5645,6954) | y 6954, x 5645-6169 | (6188,6956) | y 6957 east to a corner (7034,6957), x 7034 south, 11-13 px | `bw`'s pad (7031,7560) (`C 7031,7560`, `M 7036,7530 y7590 w=23`), the west end of its row y 7562 (`rc_eq_r7`) |
 
 - **The column** (`p1_col.png`, 1.9x, both stripped shots, every package's trace; overlay
   `o3_ha_col.png`): poly at every sample of x 5455 from y 6336 to y 6770 and field at x 5434 and x 5478
@@ -2374,7 +2374,7 @@ bottom-centre logic's bus. `lc3_e9756` (line 7 of piece `lc9`, the foot row y 14
 second end east of x 7600 on the row y 7300, and no driver or load of the net is drawn. `busl_y7432`
 runs from `lc1`'s ground (a pad (5536,7432), not drawn) to the row y 7256 east of x 7600; nothing is
 known about it. Believed, not traced: the rows y 7256 and y 7300 go east across the top of the central
-datapath with `bw`'s `rc_stepreq_n` and `wl_h1` rows, whose nest of poly Ls they share. No transistor.
+datapath with `bw`'s `rc_stepreq_n` and `rc_eq_r7` rows, whose nest of poly Ls they share. No transistor.
 
 Piece `w6` (run 18). Traced (no uncertain item on the six rows; `tools/unsure.py` does not list the nets,
 `tools/unsure.py --equations cdp3_cw_c7`: FIRM): **`cdp3_cw_c7` .. `cdp3_cw_c2` are `cdp3_cw_c7` ..
@@ -2460,7 +2460,7 @@ here. No transistor.
 | `vcc` | M | (4926-4980, 10590), (5340-5392, 10590); (4953-5018, 15000) | supply | piece `va`: onto the feet of `lc3`'s middle rail and wide VCC metal (its ports at y 10600); the wide metal on south into `bl0`'s ground |
 | `vss` | M | (4752-4802, 10590); (4645-4698, 10700) | supply | piece `vc`: onto the foot of `lc3`'s west rail; on south on the left array's side (`larr`) |
 | `vss` | M | (7550-7555, 14022-14075); (7383-7432, 15000) | supply | piece `vb`: onto `cdp4`'s plate; the limb on south into `bc1`'s ground |
-| the wire `tl5` called w3461 (= `wl_h1`) | P | (5443-5465, 6350) | out (toward `tl5`'s latch a) | piece `ha`: onto `tl5`'s poly column from T5's south pad; the other end is `bw`'s pad (7031,7560), inside the northern part |
+| the wire `tl5` called w3461 (= `rc_eq_r7`) | P | (5443-5465, 6350) | out (toward `tl5`'s latch a) | piece `ha`: onto `tl5`'s poly column from T5's south pad; the other end is `bw`'s pad (7031,7560), inside the northern part |
 | `rst_cnt` (piece `hb`; labelled `cdp2_w6845` until run 19) | M | (7290-7300, 6848) | out (toward the counters; believed: every drawn end east of here is a gate) | piece `hb`: onto `cdp2`'s metal west of its pad (7335,6845) |
 | `rst_cnt` (piece `hb`) | P | (6118, 6836-6858) | in (believed: the net's driver is not drawn, and every end east of here is a gate) | the end pad (6146,6847)'s row on west (`lc1`'s band): to a pad (5668,6846) and a thin metal on west along y 6849 to about x 5339, not drawn |
 | `cdp2_w6845` (one net with `cdp2_w6845` since run 19) | P | (6160, 6705-6727) | not known | piece `hc`: the row beyond its west pad (6189,6716), on west (seen to x 6040) |
@@ -3673,7 +3673,7 @@ done: pieces `qa`, `qb`; its other items stand as written and are repeated here 
    6 (`bl0` / `bl1`: the VCC metal south of y 15000), 7 (`bc1`: the VSS limb, the wide metal x 7555-7600,
    the pad (7100,15262), the sixteen foot rows east of x 7550, among them y 14567 of `lc2_w9125` and
    y 14654 of `lc3_e9756`, and `lc1_w7780`'s row y 15218), 10 (`tcw`: the top ends of pieces `ca` ..
-   `cd`), 11 (`wl`: what `wl_h1` is).
+   `cd`), 11 (`wl`: what `rc_eq_r7` is).
 
 **After run 16 (2026-11-21): what is left, and the Queue row each belongs to.** The package's own
 region is traced but for the items marked `busl`; everything else leads into or lies in another package.
@@ -3682,7 +3682,7 @@ region is traced but for the items marked `busl`; everything else leads into or 
    column x 7352-7372 (y 7380-7490)**. The rows run from the west (y 7432 from about x 6420; y 7474 from
    a pad at about (6715,7470)) under the field's tracks, among them piece `ha`'s x 7034 and piece `xn`'s
    x 7078 (plain crossings on both, read), to about x 7345-7372, where the column stands under
-   `tc2_r5718`'s corner (7360,7453); `bw`'s two Ls (`rc_stepreq_n`, `wl_h1`) are just east of them and
+   `tc2_r5718`'s corner (7360,7453); `bw`'s two Ls (`rc_stepreq_n`, `rc_eq_r7`) are just east of them and
    drawn. Ends not read (`p3_field.png`, 1.03x; `p4_east.png`, `p4_east_c.png`, 2.85x).
 2. `busl`, the northern part: **the pad (6690,8621)** with a poly column north and a metal about x 6679
    south (y 8455-8545 seen), between `eof`'s pad (6645,8580) and `tla`'s (6730,8580). Not looked at in
@@ -3713,7 +3713,7 @@ region is traced but for the items marked `busl`; everything else leads into or 
 9. `bw` / `tc2`: the tracks x 7421 (`ck_a`) and x 7467 (`cnt_bus_b`) north of y 7150, where `bw`'s
    drawing stops.
 10. `tcw` (continue): the top ends of the four lines of pieces `ca` .. `cd` (below).
-11. `wl`: what `wl_h1` is: band H1's other end, the strap north at (11978,7000) (`notes/blocks/wl.md`).
+11. `wl`: what `rc_eq_r7` is: band H1's other end, the strap north at (11978,7000) (`notes/blocks/wl.md`).
 12. `busl`, the northern part, from the master list's row (seen by `eof` runs 10-14; still undrawn by
     `tools/busl_items.py` and `tools/busl_mdrawn.py h 7700|8100 6440 7560` in run 16; not looked at):
     line Q, the track x 6731 (undrawn at y 7700 and y 8100); the poly x 6492 (`ck_a`'s, south of

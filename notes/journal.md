@@ -2857,10 +2857,10 @@ its neighbours, and `cdp2`'s upper series gate at x 8230-8630, y 7050-7270
 
 What they establish (from the tracers' notes; marks as there):
 
-- **The data of `tl5`'s latch a is `wl_h1`** (`busl` run 16, piece `ha`; wiring, firm): the third
+- **The data of `tl5`'s latch a is `rc_eq_r7`** (`busl` run 16, piece `ha`; wiring, firm): the third
   diagonal of `lc1`'s bundle, the row y 6953, the metal y 6957 and the track x 7035 are one wire from
   `tl5`'s poly end (5453,6350) onto `bw`'s pad (7031,7560), the line from the poly band H1 above the
-  mid-right array's counters. What `wl_h1` is at its other end is open.
+  mid-right array's counters. What `rc_eq_r7` is at its other end is open.
 - **The main part's supply metals** (`busl` run 16, pieces `va`, `vc`, `vb`): the wide metal
   x 4953-5018 is VCC, one metal with `lc3`'s two VCC metals; the wide metal over the foot rows is VSS
   from `cdp4`'s column-0 plate, not joined to `bc1`'s RL2.
@@ -2889,7 +2889,7 @@ follower's word or one off-centre profile). **Guide**: trap 30 extended (the sam
 ("nothing undrawn" holds only inside its cuts; a poly-colour mask of the chip-2 stripped shot takes a
 thin metal's ghost for a row). **Ambiguities**: AMB-048 new (the tie of `cdp2_b_hl`'s load; adopted:
 tied). Corrections sections in the notes of `bw`, `tl5`, `wl`, `lc1`, `lc3`, `cdp4`, `cdp2` and
-`bc1`. `notes/operation.md`: the tracer's own change stands (latch a's data is `wl_h1`). Floor plan:
+`bc1`. `notes/operation.md`: the tracer's own change stands (latch a's data is `rc_eq_r7`). Floor plan:
 no coarse block is replaced; the left bus field's line says thirty-six pieces; the new fragment
 lines' labels were not looked at.
 

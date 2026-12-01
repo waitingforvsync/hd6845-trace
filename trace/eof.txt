@@ -5775,4 +5775,4 @@ N M 5500,6849 rst_cnt
 P 11974,6814:11994,6940                # the column, onto wl's poly end
 P 11974,6814:13350,6834                # the row, onto rdp1's row
 N P 12600,6824 rc_eq_r7
-@alias rc_eq_r7 wl_h1                  # one net: R7's match is the data of latch a of the top-left logic's fifth strip
+# refresh 2026-12-01: the alias that stood here (band H1's own label in wl, onto rc_eq_r7) is merged into one name
