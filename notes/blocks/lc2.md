@@ -1490,3 +1490,21 @@ Round 18: no findings that change a connection.
   gave gate 9's output is an alias of that net in `trace/eof.txt` until the refresh renames it.
 - So gates 8 and 9 (NOT `rst_c`, and its inverse by the strong inverter: pull-down 131/21, load 68/40) buffer the
   reset for that line; both equations are firm. The reviewer of `eof` run 81 did not re-read gate 9 itself.
+
+## Corrections (coordinator, from the handoff of `eof` run 84, 2026-12-01)
+
+- Ambiguity 6 and the status text of run 4 ("The thin metal x 5967-5981 over three tie boxes: drawn uncertain, taken
+  to pass over"; "it is drawn uncertain there and taken to pass over"): **the three stretches are drawn `M` since
+  `eof` run 84** (commit 2a0e99ee in `trace/lc2.txt`; `notes/blocks/eof.md`, "Run 84", piece `m5974`; review round
+  100): one metal, no contact and no pad, read at each box by trap 27's last paragraph. `tl4_w4068` = NOT
+  `lc2_w8822` now depends only on the `?` tie of the load of the inverter below latch C (this block's copy of
+  `tl5_inv`, AMB-026).
+- The corrections of 2026-11-30 above ("The stretch of the thin metal over the box is `?M` now"; "six `?M`
+  stretches; AMB-060"): **the stretch of the metal x 5618-5634 over the inverter's output box is drawn `M` since
+  `eof` run 84** (commit 818abf5f; piece `m5626`), and so are the five on x 10484: `lc2_w8532` = NOT `eof_w16213`
+  is firm. The box is as wide as the metal (`eof`'s Ambiguity 279): the weakest of the run's eleven.
+- Not changed in `trace/lc2.txt`: the comment above the cell's output ("Over three tie boxes ... drawn uncertain;
+  notes, Ambiguity 6") and the comment of the label `N M 5974,8080 lc2_w9124` ("north of the uncertain stretches");
+  a dated comment block above each changed group says what changed.
+- Still open here: Ambiguity 10's four `?M` on the east thin metal x 5749-5763 (`clk_w`); the firm metal x 5974 is
+  dark in both metal shots for 15 and 14 px at y 8981-8995 and y 9010-9023 (never `?M`, not looked at).

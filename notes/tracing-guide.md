@@ -593,6 +593,12 @@ Traps, all of them real:
    there chip 1 rests on the clean shot and the metal shots' reading is chip 2's alone; and **a blemish on one
    chip can remove the metal's body** (38 px at (5038,3603), chip 2 only): the other chip's metal shot is the
    second look before such a stretch is called dark.
+   (f) **On a dark bar where a poly row's edge lies under the thin metal, the metal shots do not carry the
+   reading** (`eof` run 84, 2026-12-01; review round 100). On the 14 px at (5974, 8010-8018) and (5974,
+   8746-8756) both metal shots are black and `tools/eof_edgepair.py` on them does not discriminate: a pair of
+   lines moved 3-5 px fits as well or better. What carries such rows is the margin lines of the two fringed
+   stripped shots (`--layers acid,acid1 --win 4`, the lines' x read on a plain stretch of the same metal), with
+   the same lines across a real break as the control: there they break.
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far

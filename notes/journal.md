@@ -5365,3 +5365,61 @@ invoked by an agent end to end in this change.
 
 Changed: `.claude/skills/trace6845/SKILL.md`, `.claude/skills/refresh6845/SKILL.md`, `CLAUDE.md` (the Fable rule,
 the coordinator's section), `notes/workflow.md` (its opening). No trace file, tool or `out/` file changed.
+
+## 2026-12-01 10:08 UTC  Handoff: `eof` run 84, the first run of `/trace6845` invoked by an agent
+
+The owner asked for a Fable agent to run `/trace6845`. The coordinating session started one fresh agent
+(general-purpose, `model: "fable"`, no worktree isolation, no package named) with a prompt that said only to invoke
+the skill. It invoked it through the Skill tool, found this checkout's held claim on `eof` and continued it (claim
+extended 09:18 UTC, merged 65b9a6ae, handoff 10:00 UTC, claim released, worktree removed): 104 tool calls, about 44
+minutes. So the change of this morning works end to end: step 0's model check passed, the agent started its own
+reviewer one layer down, and the gate printed PASS with only `claude-fable-5-2` seen for the package.
+
+One handoff file. Full extraction after it 2,468 nets, 4,970 transistors, 0 errors, 0 warnings (unchanged); 1,059
+of 1,497 equations firm (from 1,058); 1,126 uncertain items (from 1,137); 106 nets joined only through uncertain
+items. Spot checks of the overlays at two of the eleven stretches, (5974, 8097-8136) and (10484, 16975-17017)
+(`cache/scratch/refresh/h84_a.png`, `h84_b.png`, metal and clean shot at 5x): the drawn metal lies on the thin
+metal's line on both sides of the box and no pad shows; that is a look at the drawing, not a second review.
+
+What it establishes (from the tracer's notes; marks as there). A re-read, no shape moved: eleven `?M` stretches of
+three thin metals are drawn `M` (seven in `trace/eof.txt`, four in `trace/lc2.txt`, commits 2a0e99ee and 818abf5f).
+
+- **`tl4_w4068`'s wire** (x 5967-5981, five box crossings; piece `m5974`): one metal, no contact, no pad.
+  `tl4_w4068` = NOT `lc2_w8822` still DEPENDS, now only on the `?` tie of its driver's load (`lc2`'s copy of
+  `tl5_inv`, AMB-026, in `tl5`'s claim).
+- **Latch B's data line** (x 10477-10491 over five boxes, x 5618-5634 over `lc2`'s inverter output box; pieces
+  `m10484`, `m5626`): **`lc2_w8532` = NOT `eof_w16213` is firm.**
+- Weakest: the two boxes as wide as the metal, under x 5626 and gate E1's tie box under x 5974 (the block's
+  Ambiguities 279, 276).
+- Review round 100 (one full review of the batch): no findings that change a connection; one remark, confirmed,
+  which is now trap 27 (f).
+
+Applied from the handoff:
+
+- **Master list.** `eof`'s Queue row carries the handoff's status line. R41: the eleven stretches done 2026-12-01;
+  left under it `tla`'s E, `lc2`'s four on x 5756 and `?M 5037,8150 y8067`, `lc3`'s two boxes under x 5626,
+  `tl1`'s one, `tl2`'s, `bc2`'s x 9552, `sel`'s x 14347, `cdp1`'s lines, `mra`'s L1-L3.
+- **Both rows were cut to the length rule of 2026-11-30**, being touched: `eof`'s from 53,209 characters to 706,
+  R41 from 6,894 to 1,203 (its five columns; the status alone is about 620). What went was the run-by-run record
+  (`eof` runs 1-83; R41's additions of 2026-11-27 to 2026-11-30), which the handoff entries of this journal and
+  the block notes hold (`notes/blocks/eof.md`, "Run summaries, runs 1-83"; `notes/blocks/tl5.md`, "Run 6"; trap
+  27). The rows as they were: `git show 8cbf9151:notes/work-packages.md`, lines 215 and 162. Checked before
+  cutting: every open item of the old `eof` row's "Next" list is in the notes' Not done (`tools/brief.py eof`),
+  and every item of R41's "Left of this item" is in the new row. Not compared line by line: the run summaries
+  against the journal's entries.
+- **Trap 27 (f)**, new: on a dark bar where a poly row's edge lies under the thin metal both metal shots can be
+  black and `tools/eof_edgepair.py` on them does not discriminate; the margin lines of the two fringed stripped
+  shots carry such rows, with a real break as the control. No Re-read item: the handoff proposes none, and the
+  two places it names as never looked at (`lc2`'s firm metal x 5974 at y 8981-8995 and y 9010-9023; `lc3`'s two
+  boxes under x 5626) are in R41's "Left" and in `eof`'s Not done.
+- **AMB-060**: the six stretches drawn `M`; the adopted reading no longer rests on uncertain items. **AMB-072**:
+  first part (x 5967-5981) re-read and drawn `M`; second part (x 5756, `clk_w`) open. No new entry.
+- **`notes/blocks/lc2.md`**: a Corrections section (Ambiguity 6 and the x 5626 stretch are firm since run 84).
+- Floor plan and ports: no change. `notes/operation.md`: the tracer's five passages are on main; not edited here.
+
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary; only `out/hd6845s.svg` changed (eleven
+uncertain outlines fewer). Coverage 74.0% traced, 99.9% in some package region, 0.4% untraced and in no Queue row
+(unchanged). Progress line appended to `notes/progress.tsv`.
+
+**Not done:** the next run of the loop was not started (the owner asked for one agent). `eof` is unclaimed; its
+next item is `lc2`'s four `?M` on `clk_w` (x 5756).

@@ -1338,7 +1338,7 @@ both chips. A contact would put the node on `vss`: no gate, and `rst_lat`'s tran
 diffusions; the node also has a load and an exit of its own, which a grounded diffusion would not. Rests on it:
 `bc2_w14955` = NOR(`rst_lat`, `ck_out`). Would settle it: nothing more in these photos.
 
-## AMB-060: the thin metal x 10477-10491 beside `bc2`'s VSS rail column: one metal or two? (2026-11-23; restated 2026-11-24, `eof` run 70)  (reading adopted 2026-11-30, `eof` run 79: one metal, drawn `?M`; the wrong far reading was `lc2`'s contact (5622,8910))
+## AMB-060: the thin metal x 10477-10491 beside `bc2`'s VSS rail column: one metal or two? (2026-11-23; restated 2026-11-24, `eof` run 70)  (reading adopted 2026-11-30, `eof` run 79: one metal, drawn `?M`; the wrong far reading was `lc2`'s contact (5622,8910))  (re-read 2026-12-01, `eof` run 84: the six stretches drawn `M`)
 
 Restated 2026-11-24 (`eof` run 70, piece `t10484`; review round 84). Its north end is on the pad (10440,16215) of
 `eof_w16213` = NOT `rst_lat` (`eof`, piece `u16303`, firm), its south end on `regs`' end pad (10484,17994) of
@@ -1434,6 +1434,16 @@ on the thin metal x 10484, one over `lc2`'s box) and `lc3`'s two box crossings d
 the join is an assumption, marked `?M`.** What it explains: with it `lc_step` goes low for one clock period per scan
 line (from the equations, not simulated), where the reading before could never step. Would settle it: the simulation
 (the scan line counter must step once per line), R56's remaining stretches, or another die.
+
+**Re-read 2026-12-01 (`eof` run 84, pieces `m10484`, `m5626`; merged 65b9a6ae; review round 100, no findings that
+change a connection): the six stretches are drawn `M`.** The five box crossings of the thin metal x 10477-10491 and
+the stretch of the metal x 5618-5634 over `lc2`'s inverter output box were read at their own places by trap 27's
+last paragraph; the reading adopted on 2026-11-30 (one metal, no contact on `eof_w16996`'s box or on `lc2`'s box)
+stands and no longer rests on uncertain items: `lc2_w8532` = NOT `eof_w16213` is firm. Left: the box under x 5626 is
+as wide as the metal, so no line on its centre rows is certainly the metal's own (the block's Ambiguity 279: the
+weakest of the six); `lc3`'s two boxes under x 5626 are drawn firm and have had no re-read of their own (R41);
+where the latch node `eof_w16996`'s output leaves is still not established; point (1) above (no contact at
+(5622,8910), by the build) is as it was.
 
 ## AMB-061: the dark box in the node's band of the inverters in `bc2`'s rail column (2026-11-24)
 
@@ -1651,7 +1661,7 @@ of it is not a pad (the line's ordinary height, no hole in two of the three stri
 that reading (b) ended the west piece on is not there (AMB-062's resolution), so (b) would leave two free ends. Drawn plain
 `M`, as `clock` has it over the boxes of g1-g5 (the block's Ambiguities 230, 231, 233).
 
-## AMB-072: the left-centre strip's thin metals x 5967-5981 (`tl4_w4068`) and x 5756 (`clk_w`) over tie boxes (2026-11-30)
+## AMB-072: the left-centre strip's thin metals x 5967-5981 (`tl4_w4068`) and x 5756 (`clk_w`) over tie boxes (2026-11-30)  (first part re-read 2026-12-01, `eof` run 84: drawn `M`; x 5756 open)
 
 From `eof` runs 77 and 80 (richtw1's session; the block's Ambiguities 248 and 263; review rounds 92, 95; with `lc2`'s
 Ambiguity 6 and Re-read item R41). Two thin metals of the left-centre strip are read as one metal each over boxes
@@ -1674,6 +1684,16 @@ where neither metal shot shows them (trap 27).
 
 **Adopted: one metal each, drawn `?M`** (the names gathered by `@alias`). Would settle it: the simulation (`tl4_w4068`
 must be the late inverse of `lc_step`; the RA latches must open once per scan line), or another die.
+
+**First part re-read 2026-12-01 (`eof` run 84, piece `m5974`; merged 65b9a6ae; review round 100, no findings that
+change a connection): x 5967-5981 is one metal, without a contact or a pad, across its five box crossings, drawn
+`M` at all five** (`trace/eof.txt` two, `trace/lc2.txt` three). `tl4_w4068` = NOT `lc2_w8822` still depends on an
+uncertain item, now only the `?` tie of its driver's load (`lc2`'s copy of `tl5_inv`; AMB-026). Left of this part:
+at gate E1's tie box (y 7705-7750) the box is as wide as the metal and no line on its centre rows is certainly the
+metal's own (the block's Ambiguity 276); on the 14 px bars at (5974, 8010-8018) and (5974, 8746-8756) both metal
+shots are black and the reading rests on the margin lines of the two fringed stripped shots (trap 27 (f)).
+**Second part (x 5756, `clk_w`): unchanged, open** (`lc2`'s four `?M`; long stretches, one 5 px off its line inside
+latch B).
 
 ## AMB-073: the two large diffusions on the inputs of the unit that drives the 4-bit counter's line L3 (2026-11-30)
 
