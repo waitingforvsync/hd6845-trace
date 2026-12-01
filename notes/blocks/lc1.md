@@ -438,7 +438,7 @@ Round 4: no findings that change a connection.
   `lc2_w8474`, the clear of `lc2`'s counter. `lc1_w7990` drives `lc2`'s gate 9, whose output metal
   re-enters at x 5118-5136 and runs far north. Wires crossing y 8067 with no port here: `clk_lc`
   (x 6159-6177), `lc2_w8083` (poly x 6401-6415), `lc2_w8474` (x 6332-6350), `rst_ck` (
-  x 6422-6440), `lc1_w7733` (x 5508-5524), `lc2_w9124` (thin metal x 5967-5981), row 4's metal
+  x 6422-6440), `lc1_w7733` (x 5508-5524), `tl4_w4068` (thin metal x 5967-5981), row 4's metal
   (x 5422-5438). Geometry: in the `tl1_ub` instance the pad of `lc1_w7862` has its hole at (6105,8265)
   against (6115,8272) drawn.
 

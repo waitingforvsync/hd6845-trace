@@ -125,7 +125,7 @@ Sonnet response of another session (the branch is `lc2`).
 it drives drawn** (piece E: 2 transistors, a copy of `tl5_inv`, and wiring):
 
 ```
-lc2_w9124 = NOT lc2_w8822        DEPENDS (the cell's ? load tie); the pull-down and its gate's join are firm
+tl4_w4068 = NOT lc2_w8822        DEPENDS (the cell's ? load tie); the pull-down and its gate's join are firm
 ```
 
 Latch C's output Na goes by its metal (south from the pad (6257,8822), west, south) to the inverter's gate row, and the
@@ -662,7 +662,7 @@ Run 3 (latch D's lower unit and the bus field):
 | `rst_ck` | M | 6422-6440, 8067 | ? | from the north |
 | `rst_ck` | M | 6450, 8163-8181 | ? | on east |
 | `tl3_w3982` | M | 6462-6480, 8067 | in | latch C's data, north (20 px east of the strip) |
-| `lc2_w9124` | M | 5967-5981, 8067 | out | run 4: the thin metal, NOT latch C's Na, north into `lc1` (`lc1`'s notes, Ambiguity 8: it crosses the upper unit) |
+| `tl4_w4068` | M | 5967-5981, 8067 | out | run 4: the thin metal, NOT latch C's Na, north into `lc1` (`lc1`'s notes, Ambiguity 8: it crosses the upper unit) |
 | `vcc`, `vss` | M | 5840-5890 and 5659-5705, 9256 | - | run 5: both rails drawn on to `lc3`'s pieces |
 | `clk_w` | M | 5749-5763, 8067 | ? | run 5: the east thin metal, north through latch B into `lc1`; no contact found in the strip |
 | `clk_w` | M | 5749-5763, 9256 | ? | run 5: the same metal on south (meets `lc3`'s) |
@@ -1008,7 +1008,7 @@ six metals. Findings, each checked by the tracer:
 3. Geometry only: latch C's copy of the cell's thin metal `lc2_w9005` lies at x 6096-6110 (drawn 6105-6119), its
    contacts at (6104,9002) and (6117,8600) against (6115,9008) and (6122,8602) drawn; on the same pads. The cell's
    items in this copy: not changed (as lc1's copy, round 2).
-4. Recording: `lc2_w9124` had one label, so `tools/unsure.py` did not list its dependence on the three uncertain
+4. Recording: `tl4_w4068` had one label, so `tools/unsure.py` did not list its dependence on the three uncertain
    stretches. Fixed: a second label at (5974,8080).
 Not checked by the reviewer: whether the thin metal is continuous across its three dark stretches; the pad
 (5428,8516) (ring in both chips, centre in chip 1 only, no green hole: probably a contact, not proven); which
@@ -1504,7 +1504,7 @@ Round 18: no findings that change a connection.
   `eof` run 84** (commit 818abf5f; piece `m5626`), and so are the five on x 10484: `lc2_w8532` = NOT `eof_w16213`
   is firm. The box is as wide as the metal (`eof`'s Ambiguity 279): the weakest of the run's eleven.
 - Not changed in `trace/lc2.txt`: the comment above the cell's output ("Over three tie boxes ... drawn uncertain;
-  notes, Ambiguity 6") and the comment of the label `N M 5974,8080 lc2_w9124` ("north of the uncertain stretches");
+  notes, Ambiguity 6") and the comment of the label `N M 5974,8080 tl4_w4068` ("north of the uncertain stretches");
   a dated comment block above each changed group says what changed.
 - Still open here: Ambiguity 10's four `?M` on the east thin metal x 5749-5763 (`clk_w`); the firm metal x 5974 is
   dark in both metal shots for 15 and 14 px at y 8981-8995 and y 9010-9023 (never `?M`, not looked at).

@@ -201,7 +201,7 @@ N P 6200,8474 lc2_w8474
 
 # ====================================================================
 # The inverter below latch C (x 5836-6230, y 9040-9150) and the thin metal it drives.
-#   lc2_w9124 = NOT lc2_w8822        (latch C's output Na, inverted, onto the thin metal x 5967-5981)
+#   tl4_w4068 = NOT lc2_w8822        (latch C's output Na, inverted, onto the thin metal x 5967-5981)
 # The gate group is tl5's cell tl5_inv flipped top to bottom (findcell on the clean shot: 0.86; x' = x + 933,
 # y' = 13935 - y); overlay f2.png (3.1x, clean and chip-2 metal).
 @inst tl5_inv 933,4239 mx=5082 rot=180 o=5082,4848 tag=lc
@@ -232,8 +232,8 @@ M 5974,8759 y8727 w=14
 M 5974,8727 y8136 w=14
 M 5974,8136 y8097 w=14
 M 5974,8097 y8067 w=14
-N M 5974,9000 lc2_w9124
-N M 5974,8080 lc2_w9124                      # a second label north of the uncertain stretches, so that tools/unsure.py lists them
+N M 5974,9000 tl4_w4068
+N M 5974,8080 tl4_w4068                      # a second label north of the uncertain stretches, so that tools/unsure.py lists them
 
 # ====================================================================
 # Latch B's clear and output, and the west end of lc2_w8474 (wiring only).

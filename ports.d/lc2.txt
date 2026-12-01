@@ -21,7 +21,7 @@ rst_ck   M  6450,8163-8181  ?    on east
 tl3_w3982   M  6462-6480,8067  in   latch C's data: the metal of the pad (6470,8127), 20 px east of the strip
 
 # Run 4: the inverter below latch C and its thin metal
-lc2_w9124   M  5967-5981,8067  out  the thin metal: NOT lc2_w8822 (latch C's Na), from the inverter below latch C north through latches C and D into lc1
+tl4_w4068   M  5967-5981,8067  out  the thin metal: NOT lc2_w8822 (latch C's Na), from the inverter below latch C north through latches C and D into lc1
 rst_c   M  5466-5486,8067  in   latch B's clear: lc1's metal on south to the pad (5472,8254)
 lc1_w7733   M  5508-5524,8067  out  latch B's output Na: the metal from the pad (5514,8341) runs north out of the strip
 lc2_w8474   P  5400,8509-8526  ?    drawn end: the poly from the pad (5428,8516) runs on west (seen to x 5150)

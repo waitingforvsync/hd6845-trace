@@ -7589,7 +7589,7 @@ its command in `cache/scratch/eof/survey.md` ("Run 77").
 | pad 2 with a contact | poly box x 5827-5859, y 7591-7621; contact (5841,7607) | `textmap.py 5815 7580 5868 7632 3 --acid`: ring and centre (B-D, x 5839-5845, y 7601-7610) in both metal shots, a hole x 5833-5848, y 7607-7616 in the clean shot's box; metal leaves east only (`follow.py 5870 7602 W`: ends on the pad) |
 | east run and corner | metal y 7600-7614 from the pad to x 5981; corner (5974,7607) | `tl5_tracks.py h 7607 5820 6000`: metal x 5868-5980 without a break or a hole; `px.py col 5974 7572 7604 3` and `px.py row 7607 5976 6000 3`: bare ground north and east of the corner; `r77_o2` (3.6x, overlay), `r77_t1` (2.8x, three shots) |
 | thin metal through cluster E | x 5967-5981, y 7614-8075 | `tl5_tracks.py v 5974 7590 8110`, `tl3_thin.py 5966 5982 7600 8110 --thr 176 --min 8`, `eof_mrun.py row 7680 / 7800 / 7950 / 8060` (centre x 5972-5975); bars of 8-12 px at y 7633-7641 and 7658-7665 (a poly row), 7772-7780, 7858-7862 and 7882-7890 (the two edges of a poly row y 7862-7884, salmon in the clean shot: `px.py col 5970 7852 7900 2`), 7925-7933, 8039-8046; two long stretches, drawn `?M`: Ambiguity 248 |
-| onto `lc2`'s metal | (5974, 8067-8075) | `lc2`'s `M 5974,8097 y8067 w=14` (`lc2_w9124`); the metal is bright in both chips from y 8022 to y 8097 but for the bar y 8039-8046 |
+| onto `lc2`'s metal | (5974, 8067-8075) | `lc2`'s `M 5974,8097 y8067 w=14` (`tl4_w4068`); the metal is bright in both chips from y 8022 to y 8097 but for the bar y 8039-8046 |
 
 **The net as extracted** (`.venv/bin/python tools/netlist.py`; `tools/unsure.py --equations`):
 
