@@ -24,6 +24,8 @@ them; the per-run summaries of runs 1-83 follow as the record.
   x 5974 are as wide as the metal (Ambiguities 276, 279).
 - Full extraction with run 84: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings; 1,059 of 1,497 equations firm;
   1,126 uncertain items (1,137 before the run).
+- Review of run 84: round 100, one full review of the batch: no findings that change a connection (one remark on
+  the evidence for two 14 px bars, written into "Run 84").
 
 ## Run summaries, runs 1-83 (the record; the current state is under Status above)
 
@@ -8199,6 +8201,17 @@ in chip 2.
   at `tl3_thin.py 5964 5984 7690 8890 --thr 150 --min 6` is 14 px at each (y 8007-8020, y 8744-8757), and the clean
   shot is dark on the same rows (`px.py col 5968 7980 8026 2 metal,metal1,acid1b`; salmon poly from y 8022): the bar
   of a poly row's north edge, across which neither line is missing on more than 3 rows in chip 2 and 8 in chip 1.
+  **On the bar's own rows the metal shots do not carry the reading** (review round 100, confirmed): both are black
+  there (`px.py pt 5974,8014 5974,8751 metal,metal1 --r 1`: 25/17/7 and 27/15/17; 26/11/5 and 25/16/12), chip 1 has
+  neither line on 3 of 9 and 8 of 11 rows, and in chip 2 a pair moved by -3 or -5 px fits as well or better (8 and 6
+  rows of 9 against 5; 8 and 6 of 11 against 4: `eof_edgepair.py 5963 5985 8010 8018 --brief --shifts="-5,-3,3,5"`,
+  `... 8746 8756 ...`). What carries those rows is **the margin lines of both fringed stripped shots**
+  (`eof_edgepair.py 5960 5988 8010 8018 --win 4 --brief --layers acid,acid1,acid1b --shifts="-14,-11,-8,8,11,14"`,
+  `... 8746 8756 ...`): both lines on 9 and 5 of 9 rows (chip 2's, chip 1's) and on 8 and 9 of 11, neither on no
+  row, moved pairs on 0-6 rows, and the clean shot (no margin lines) with both on no row; across the real break the
+  same lines break (`eof_edgepair.py 9084 9114 15836 15862 --win 4 --brief --layers acid,acid1`: neither on 21 of 27
+  rows in chip 2's shot, both on no row in chip 1's). With that, the clean shot's protected cream runs to the bar
+  from both sides.
   North of the bar the metal's body is there, dim and half-width: on the row y 7998 chip 2 reads 173-199/127-138/86-89
   at x 5966-5970 (blue far above open poly's 51-54) and the clean shot is protected (cream and tan) from x 5956 to
   x 5990 and dark beyond (`px.py row 7998 5950 5996 2 all`; `... 8734 ...` the same picture). This is what review
@@ -15878,6 +15891,52 @@ Both rounds' fixes change comments and notes only. Proof (after the fixes, again
 `connections identical`. Recorded 2026-11-30 16:42 +0100.
 
 Round 99: no findings that change a connection.
+
+### Round 100 (run 84: pieces `m5974`, `m10484`, `m5626`; a full review of the batch; 2026-12-01, started just after 10:37 +0100 (the commit it reviewed), reported after 16 minutes; reviewed at b45bc6f8)
+
+One fresh agent (general-purpose, Claude Fable 5.2), images in `cache/scratch/eof/review-100/` (25). **Told to
+suspect**: `m5626` (the box as wide as the metal; the dark ring with a round bright centre at (5621,8910): a contact
+after all? the metal across y 8898-8927); `m5974` at y 7705-7750 (the box as wide as the metal, its frame 5 px west
+of the metal's lines); `m5974` at y 7986-8022 and y 8727-8759 (20 px of dim orange body with a narrow bright strip,
+then a 14 px bar: one metal or two ends); `m10484`'s three green strips of the size of the end pad's hole, and the
+box of `eof_w16996` (dark for all 36 px); at every stretch two metals end to end and a pad's ring taken for a box's
+frame.
+
+**What it checked** (4-7x in four or five shots; `px.py`, `eof_map5.py`, `eof_edgepair.py --rows`, `eof_greenw.py`,
+`tl3_thin.py`, `unsure.py`) **and found correct**: (i) both stripped shots put the box's frame at x 5958/5980 and
+both metal shots their lines at x 5961-5962/5983-5984 on the centre rows; the centre solid in all three stripped
+shots (red over green +29/+23/+43, pads -8 to +13); no widening (`b1.png`). (ii), (iv): the clean shot protected
+cream x 5956-5980 to the bar, 16-18 px from either supposed end; no hole or widening on the poly row south
+(`c2.png`, `c4.png`). (iii), (v): the metal's east line (x 5984) cuts the box's bright interior in both metal shots;
+the fringed shots' green lies off-centre (`c3.png`, `c5.png`). `m10484`: the run's numbers reproduce; the clean
+shot's protected strip at x 10479 is unbroken from y 16226 to y 17764; the three green strips follow the boxes'
+north arcs, start 3 px east of the centre line, are solid in chip 1's fringed shot and dark in both metal shots
+(the end pad: bright, green in both); on `eof_w16996`'s box the east line (x 10496) cuts the interior on the centre
+rows, no hole, no bright centre (`e1.png`, `e3.png`, `g2.png`, `g4.png`, `g5.png`). `m5626`: the same picture as
+`lc3`'s box at y 9430 in all five shots (`g6.png`, `g7.png`); the centre solid cream in the clean shot (+17; the end
+pad (5540,10165) -3, `a2.png`); the spot is 8 px across and 5 px west of the centre line; the east line runs
+straight through; the protected footprint is x 5610-5644 as on plain rows. `unsure.py --equations`: `lc2_w8532` =
+NOT `eof_w16213` FIRM, 1,059 of 1,497.
+
+**Finding** (one; on the notes' evidence, no shape and no connection):
+
+1. **`m5974` (ii) and (iv), the 14 px bars y 8010-8018 and y 8746-8756**: both metal shots are black on those rows
+   and the edge-pair test does not discriminate there (a pair moved -5 px fits as well in chip 2; chip 1 has neither
+   line on 4 of 9 and 8 of 11 rows); what carries those rows, and the notes did not cite it for them, is the margin
+   lines in both fringed stripped shots. **Confirmed** (the tracer's re-run: chip 1 neither on 3 of 9 and 8 of 11;
+   chip 2 a moved pair on 6-8 rows against 5 and 4; margin lines never both missing, and they break at the real
+   break) and written into "Run 84" (the bullet on (ii), (iv)). Comment only.
+
+**Could not check** (the reviewer): `m5626`: the rows y 8898-8905 and y 8926-8934 are dark in every shot; "no
+contact" has no copy without a metal as a control and rests on the clean shot and the identical `lc3` boxes; the
+"node to its own inverse" argument of run 79 was not verified. `m5974` (i): no uncovered copy of the build. Not
+looked at: the plain stretches between, the end pads as items, `lc3`'s own boxes.
+
+The fix is to the notes only. Connections before and after it:
+`tools/t.sh eof sameconn.py b45bc6f8`: `connections identical`
+`.venv/bin/python tools/sameconn.py b45bc6f8`: `connections identical`
+
+Round 100: no findings that change a connection.
 
 ## Not done
 
