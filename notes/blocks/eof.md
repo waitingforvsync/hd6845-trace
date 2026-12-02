@@ -30,7 +30,7 @@ one Not done: each run rewrites them; the per-run summaries of runs 1-86 follow 
   So the net has no new load yet, and VSYNC's driver input is not reached.
 - Full extraction with run 87: 2,467 nets, 4,970 transistors, 0 errors, 0 warnings; 1,169 of 1,497 equations firm;
   954 uncertain items; 77 nets joined only through uncertain items (all unchanged: the wire joins nothing).
-- Review of run 87: round 104, not yet done when this was written.
+- Review of run 87: round 104, one full review: no findings (two remarks on the evidence, written into "Run 87").
 
 ## Run summaries, runs 1-86 (the record; the current state is under Status above)
 
@@ -8737,7 +8737,7 @@ net, no transistor, no uncertain item.
 
 | Part | Where | How it was read |
 |---|---|---|
-| the bus metal | y 2678-2690 (drawn y 2684, w 13), x 8345-9052, 9246-9832, 10026-10612, 10805-11111 | `tl5_tracks.py h 2684 8340 9040`, `9262 9822`, `10042 10602`, `10822 11115`: no stretch of 13 px or more without metal in both chips; the only dark stretches are the 8-10 px of each east pad's ring (x 9264-9272, 10043-10051, 10822-10832) |
+| the bus metal | y 2678-2690 (drawn y 2684, w 13), x 8345-9052, 9246-9832, 10026-10612, 10805-11111 | `tl5_tracks.py h 2684 8340 9040`, `9262 9822`, `10042 10602`, `10822 11115`: no stretch of 13 px or more without metal in both chips along the metal's body. **At each pad** (corrected after review round 104: the first tests began beyond the pad's ring): where the metal arrives from the west the ring is 9-12 px (`tl5_tracks.py h 2684 9000 9056`: x 9034-9045; `9780 9836`: 9816-9825; `10560 10616`: 10595-10606); where it leaves east there are, between the contact's centre and the metal's body, a ring of 8 px, the pad metal's rim of about 6 px and the edge bar of the poly pad's east end, 8-9 px (`h 2684 9242 9300`: 9251-9258, 9264-9272; `10022 10080`: 10032-10039, 10043-10051; `10801 10860`: 10810-10832, 22 px in one, the rim half-bright there: `px.py row 2681 10814 10838 3 metal,metal1`: 142-163 and 148-151 at x 10820-10823, against 149-180 in chip 1 at the other two). No bare ground in any: the four east pads (with (11652,3833)) are one picture; the metal's body across the 8-9 px edge bar is not seen, as at every pad's exit |
 | the six rows cross each rail straight | rails x 9133-9207, x 9908-9990, x 10690-10770 (wide metals down from the plane north of y 2500) | `tl5_tracks.py rows col 2520 2800 3` down eighteen columns across each hop (survey): under each rail the clean shot has six cream rows, at y 2550-2559, 2592-2601, 2634-2643, 2676-2688, 2718-2730, 2763-2775, at the same y on every column from the rail's west edge to its east edge. Six rows in, six out, in the same order: the fourth, y 2684, is this line at all three (trap 10). `ral` drew the sixth (`ral_stb`, y 2768) through the same three hops |
 | hop 1 | pad (9052,2684), poly row y 2676-2692 (drawn w 16), pad (9246,2684) | pads: `textmap.py 9020 2660 9084 2710 2 --acid`, `9220 2660 9290 2710 2 --acid`: each a dark ring with a bright centre about 12 px across in both metal shots (C-E) and a greener hole of 12-14 px in the clean shot inside a cream box. Row: `r87_h1.png` (4.5x; chip 2's two shots and the clean shot): orange in the open on both sides of the rail in both chip-2 shots, cream under the rail; `px.py row 2684 9196 9240 3 all` against the control `row 2706` (field): poly at x 9214-9229 in the metal shots (143-161/104-118/47-58 and 153-172/90-104/51-55; the control 145-172/111-147/72-81) and red over green in the clean shot (70-108/46-74 against 78-88/83-118) |
 | hop 2 | pad (9832,2684), row, pad (10026,2684) | `textmap.py 9800 2662 9864 2708 3`, `10010 2662 10074 2708 3`; `r87_h2.png` (4.5x, three shots): the same picture |
@@ -8745,10 +8745,10 @@ net, no transistor, no uncertain item.
 | no contact of a rail on the row; no branch | the three rows under the rails | `tl5_tracks.py h 2684 9120 9220`, `9896 10000`, `10680 10780`: no stretch of the clean shot greener than poly but 7 px at the second rail's east edge line (x 9993-9999, red minus green 14 at the least: the edge line, not a hole); `eof_tee.py h 2676 2692 9072 9228`, `9852 10008`, `10630 10788`: no poly on either flank |
 | the corner and the column | the metal turns south at x 11105-11118 (drawn x 11111, w 13), y 2684-3833 | `follow.py 10900 2684 E --trace`: corners (11112,2696) and (11117,3834); sampled with `--max 200..1000` from (11111,2760): x 11111-11112 at every 200 px (no diagonal). `tl5_tracks.py v 11111 2692 3828`: the longest stretches without metal in both chips are 10 px. View `r87/s3.png` (2.2x): of the nested corners this is the second from the inside (`ral_stb` turns at x 11068 inside it; the lines y 2641, 2597 and `c4l_l3` (y 2554) turn at x 11152, 11197, 11245; the fifth line, y 2727, ends on a pad (11062,2727) whose poly row runs east) |
 | what the column crosses | y 2710-2740; y 3576-3653 | the first: the two edge bars (y 2710-2718, 2731-2740) of the poly row from the pad (11062,2727), the end of the fifth bus line (`tc1_ns3` at `tc1`'s port; not drawn east of it). The second: four bars of 8-10 px (y 3576-3584, 3600-3609, 3619-3628, 3643-3653), the edges of `cdp4`'s two poly rows (`rst_lat`, y 3580-3600, and `cdp4_w10808`, y 3624-3646, both drawn): `textmap.py 11080 3564 11146 3664 3 --acid` shows the bars right across the metal and the bare ground beside it in both chips, the metal 12 px wide throughout, the clean shot poly (6-9) under it at y 3585-3600 and y 3627-3642 with no greener sample. No pad, no hole: no tap (trap 15) |
-| the foot | the metal turns east at y 3827-3839 onto a pad (11152,3833) | `textmap.py 11096 3806 11190 3858 3 --acid`: the arm bright from x 11105 to x 11135 in both chips, ring, a bright centre x 11147-11156, and a greener hole x 11147-11159, y 3830-3839 in the clean shot. `r87_pw.png` (4.5x, three shots). The dark blob south of the pad at (11155,3860) is in chip 2's metal shot only |
+| the foot | the metal turns east at y 3827-3839 onto a pad (11152,3833) | `textmap.py 11096 3806 11190 3858 3 --acid`: the arm bright from x 11105 to x 11135 in chip 1 (`px.py row 3833 11104 11146 3 metal,metal1,acid1b`: 196-208) and, in chip 2, dark at x 11124-11132 (99-124/73-109/31-51: a blemish of that chip, found by review round 104; the clean shot is unbroken pink under the arm, 183-186/117-123/122-124), ring (x 11138-11148), a bright centre x 11147-11156, and a greener hole x 11147-11159, y 3830-3839 in the clean shot. `r87_pw.png` (4.5x, three shots). The dark blob south of the pad at (11155,3860) is in chip 2's metal shot only |
 | the poly row under the band | y 3822-3840 (drawn y 3831, w 18), x 11152-11652 | `tl5_tracks.py rows col 3780 3880 2` at twenty-two columns: cream at y 3824-3836 under the thin vertical metal x 11190-11210 and under the wide band x 11290-11608, open poly between. In the open, x 11216-11284: `px.py row 3830 11160 11300 4 all`: orange in both metal shots (150-170/102-129/49-72; 127-153/67-88/34-49) and in chip 2's stripped shot (154-178/106-141/52-82); `px.py col 11225 3806 3856 3 all`: the row's two edges at y 3818-3824 and y 3839-3845, plain ground beyond. Under the band: `r87_band.png` (3.6x, four shots): the row's two edge lines print through the band from end to end in both chips, the clean shot is one cream row with nothing across it. `eof_tee.py h 3822 3840 11172 11634`: no poly on either flank |
 | no contact on that row | the thin metal x 11190-11210; the band | `px.py row 3831 11180 11216 3 metal,metal1,acid1b`: the thin metal 12 px wide and bright with no ring, the clean shot cream (205-212/152-169/104-118) right across; `tl5_tracks.py h 3832 11160 11640`: under the band no stretch of the clean shot with red minus green under 24; the three dark bars on the band (x 11328-11338, 11374-11381, 11429-11437) are 8-10 px and differ between the chips on `r87_band.png` (specks). Ambiguity 288 for the one place the clean shot does not read poly (a blot at x 11219-11231, in the open) |
-| the pad east of the band | (11652,3833), poly box x 11636-11676 | `textmap.py 11596 3806 11690 3858 3 --acid`: ring and bright centre x 11647-11656 in both chips, a greener hole x 11647-11659, y 3830-3839 in the clean shot; the dark ring round the poly's neck at (11625,3830) is in the clean shot only (the gap between the band's margin and the pad's: trap 2), both chip-2 shots have orange poly there. `r87_pe.png` (4.5x, four shots): poly arrives from the west only, the metal leaves east only |
+| the pad east of the band | (11652,3833), poly box x 11636-11676 | `textmap.py 11596 3806 11690 3858 3 --acid`: ring and bright centre x 11647-11656 in both chips; east of the centre 23 px fail the metal test in both chips on y 3833 (`tl5_tracks.py h 3833 11640 11700`: x 11658-11681; review round 104: the tracer's test began at x 11676): ring, the pad metal's rim (`px.py row 3829 11656 11686 3 metal,metal1`: 161-192/135-157/67-75 in chip 2 at x 11668-11671, yellow; 127-138 in chip 1), the edge bar of the poly pad's east end (x 11674-11677), the metal's body from x 11680: the picture of the three hops' east pads; a greener hole x 11647-11659, y 3830-3839 in the clean shot; the dark ring round the poly's neck at (11625,3830) is in the clean shot only (the gap between the band's margin and the pad's: trap 2), both chip-2 shots have orange poly there. `r87_pe.png` (4.5x, four shots): poly arrives from the west only, the metal leaves east only |
 | the thin metal through `tr1`'s row | y 3827-3839 (drawn y 3833, w 12), x 11652-12310 | `tl5_tracks.py h 3833 11676 12500`: west of x 12340 the stretches without metal in both chips are 8-12 px (x 11959-11969, 12028-12036, 12088-12100, 12158-12166, 12218-12229, 12287-12296, 12318-12326): the edges of the three inverters' boxes |
 | no contact on `tr1`'s inverters A, B, C | the output boxes x 11960-12035, 12090-12165, 12222-12295 | `r87_xa.png`, `r87_xc.png` (4.4x, four shots): the metal keeps its width, no pad and no ring; its upper half is dim for about 48 px over each box where the box's north edge runs lengthwise under it (`tl5_tracks.py h 3830`: x 11988-12037, 12119-12166, 12246-12296), the lower half bright; the clean shot is plain tan under it with no pit and no hole (the 8 px stretches `tl5_tracks.py` lists at x 12029, 12159, 12289 are each box's east edge line, red minus green -4 at the least). As `tr1`'s notes have it for A. A contact on any of the three would join an inverter's output to this driven net |
 | where the drawing stops | x 12310, between inverter C's box (to x 12296) and the first edge of the undrawn group (x 12318) | Ambiguity 287 |
@@ -16556,6 +16556,50 @@ The fixes are to the notes only. Connections before and after them:
 `.venv/bin/python tools/sameconn.py acbe522b`: `connections identical`
 
 Round 103: no findings that change a connection.
+
+### Round 104 (run 87: piece `w5068e`; a full review; 2026-12-02, reported 09:54 +0100 after 11 minutes; reviewed at 22a0f9fa)
+
+One fresh agent (general-purpose, Claude Fable 5.2), 22 images in `cache/scratch/eof/review-104/`. Told to suspect: a
+hop that steps one track under a rail (read from column text maps and 4.5x views of the one row); the eight pads'
+contacts and anything else on each pad; that the line of y 2684 is the one that turns south at x 11111, and the
+column as one metal with no tap; the foot (metal on south or west); the poly row y 3822-3840 in the open (the clean
+shot's blot), under the thin metal x 11190-11210 and under the band; the thin metal's dim upper half over the three
+inverter boxes; the last 50 px before x 12310.
+
+**Checked and found correct** (the reviewer; 4.2-4.5x at the hops, two shots or more at each junction): the join to
+`tc1`'s metal at x 8345-8350 and the four stretches of the bus metal (plain field beneath, no bar, no hole, no branch;
+`join_tc1`, `s1`-`s3`); the three hops, each row straight from pad to pad in the clean shot, chip 2's stripped shot
+and chip 2's metal shot (chip 1's too at hop 1), six rows at the same y under each rail down 12-13 columns, no hole
+under a rail; the six hop pads (ring, bright centre, a hole of 15-22 px in the clean shot, pits in chip 2's stripped
+shot; no second poly or metal on any; the greenish spot at (10635,2684) is the clean shot's margin bar, orange poly
+in both metal shots); the corner (a plain L, bare ground north and east of it, 14 px clear of the pad (11062,2727);
+`corner_m`); the column (one metal y 2684-3838, only the edge bars of the three poly rows, width kept, the clean
+shot cream, no hole; no metal on either flank but the foot; nothing on south or west); the poly row y 3822-3840
+(orange and unbroken through the open stretch in both chip-2 shots and chip 1's metal shot; no contact under the
+thin metal or the band; field on both sides; no branch; `open`, `band`); the pads (11152,3833) and (11652,3833) are
+contacts; the thin metal over boxes A, B, C (width kept, edge bars of 8-12 px only, the clean shot tan with no hole;
+a dark bar at x 11980-11988 over box A is in chip 1 only, chip 2 207-226 there); the port at x 12310 (plain metal
+over field, no contact or branch west of it; the metal runs on: bright to x 12340, dim over a framed block
+x 12342-12378, bright again x 12423-12468); full extraction 2,467 nets, 4,970 transistors, 0 errors, and
+`sameconn.py dfda2f04`: connections identical.
+
+**Findings**: none. **Two remarks on the notes' evidence**, both checked by the tracer and true, both a matter of the
+text only (no shape moved, so no before-and-after test is due):
+
+1. The foot's arm (11120-11138, 3833) is not "bright in both chips": chip 2 is dark at x 11124-11132 (the tracer:
+   `px.py row 3833 11104 11146 3 metal,metal1,acid1b`: 99-124 red at x 11125-11131, chip 1 196-208, the clean shot
+   unbroken pink). A blemish of chip 2; chip 2's stripped shot has the ghost as one L (the reviewer's `foot`).
+   Written into "Run 87".
+2. East of the pad (11652,3833) 21-23 px fail the metal test in both chips (x 11658-11681), which the tracer's test,
+   begun at x 11676, did not cover; the same at hop 3's east pad (x 10810-10832). Ring, the pad metal's rim, the
+   poly pad's edge bar: joined (the reviewer's `padE`). The tracer measured all eight pads the same way afterwards
+   (the commands are in "Run 87", first row of the table): the four pads the metal leaves eastwards are one
+   picture. Written into "Run 87".
+
+**Could not check** (the reviewer): chip 1's metal shot at the pads of hops 2 and 3; the block x 12342-12378 and
+the wire's end (not claimed, not drawn: Ambiguity 287).
+
+Round 104: no findings.
 
 ## Not done
 
