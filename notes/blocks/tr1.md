@@ -156,3 +156,12 @@ Round 1 (gates B and C): no findings.
 - Inverter A's input `cdp4_w10808` is driven: `cdp4_w10808` = NOT `eof_w15955` (`eof` piece `u15826`, firm),
   and `eof_w15955` = NOR(`ck_out`, `eof_w16432`), so `tr1_w11960` = NOT `cdp4_w10808` = NOR(`ck_out`,
   `eof_w16432`) (as extracted: marked, through inverter A's own uncertain items).
+
+## Corrections (coordinator, from the handoff of `eof` run 87, 2026-12-02)
+
+- Inventory, "Thin metal | y 3827-3839 | runs through the row from west of x 11850, many pieces": it is one metal
+  from the pad (11652,3833) to x 12340 at least (`tools/tl5_tracks.py h 3833 11676 12500`: no stretch over 12 px
+  without metal in both chips west of x 12340), and it carries `tl4_w5068` = NOR(`tl4_w4545`, `tl4_w4850`), the NOR
+  on the cross-coupled pair of the top-left logic that R7's match sets (`eof` piece `w5068e`, drawn to x 12310, no
+  contact over the output boxes of inverters A, B, C). Its east end, over the undrawn gate group x 12318-12500
+  (this block's "next gate east"), is not read: `notes/blocks/eof.md`, "Run 87", Ambiguity 287.

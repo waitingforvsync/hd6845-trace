@@ -1721,3 +1721,12 @@ Round 1: no findings that change a connection.
   run 18, pieces `ya`, `yb`; firm joins: end pads (6491,6759), (6538,6717), thin metals onto `bw`'s metals). So
   `tc1_o4280` = NOT `ck_a` and `tc1_o2950` = NOT `cnt_bus_b` (each inverter's own equation as marked here).
   `cnt_bus_b` has no driver drawn.
+
+## Corrections (coordinator, from the handoff of `eof` run 87, 2026-12-02)
+
+- The port `tl4_w5068 M 8350,2684` ("east end, the bus metal y 2684 going east over the datapath") is met by
+  `eof`'s piece `w5068e` (0 px, same name, same layer). The wire leads to loads in the east: three poly hops under
+  the rails, south on x 11111 and into the top-right logic's row (`tr1`), drawn to x 12310; the driver is `tl4`'s
+  NOR. The port's direction in `ports.d/tc1.txt` is `out` since this handoff. The other bus lines that end at
+  x 8350 (`c4l_l3`, `tc1_m7056`, `tc1_o4020`, `tc1_ns3`) make the same three hops and are not drawn east of it;
+  where each turns south is in `eof`'s Not done.

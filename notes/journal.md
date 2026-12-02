@@ -5710,3 +5710,80 @@ Nothing but the cost moved: a refresh changes names and the page, which none of 
 Commits: 0bb44775, 82afa6c5 (band H1's line), 46d34049, 4a0ec5af (the inverter below latch C), d4f6b150, 974ba461
 (latch B's data line), 165fc29b (the rename row), 9a4f666e (`operation.md`), a4632880 (`out/`, cost report), and
 this entry with `notes/progress.tsv`.
+
+## 2026-12-02 09:05 UTC  Handoff: `eof` run 87, the NOR on `tl4`'s pair drawn into the top-right row (the fifth agent-invoked run)
+
+The owner asked for `/trace6845` on an agent ("get an agent to do /trace6845 please"). Started as the four before it
+(one fresh general-purpose agent, `model: "fable"`, the prompt only to invoke the skill). It took `eof`, the first
+Queue row and unclaimed, at its first open follow task, "from latch a on to VSYNC" (claimed 08:26 UTC, traced
+22a0f9fa at 08:43, merged 4096edc0 at 08:56, handoff 09:00 UTC, claim released, worktree removed; times from
+`git log`): 133 tool calls, about 36 minutes. Gate PASS, only `claude-fable-5-2` seen.
+
+One handoff file. Full extraction after it **2,467 nets, 4,970 transistors, 0 errors, 0 warnings (unchanged: the
+piece adds geometry to one net)**; 1,169 of 1,497 equations firm (unchanged); 954 uncertain items (unchanged); 77
+nets joined only through uncertain items. Spot checks of three overlays of the new wire (chip 2's metal shot and the
+clean shot; `cache/scratch/refresh/h87_a.png`, `h87_b.png`, `h87_d.png`): the first poly hop, pads (9052,2684) and
+(9246,2684) with the poly row between them under the rail; the nested corners at x 11030-11250, where the drawn
+line is the innermost but one and turns south on x 11111; and the east end, where the thin metal y 3827-3839 runs
+on past x 12310 over a gate group that is not drawn. A look at the drawing, not a second review.
+
+What it establishes (from the tracer's notes; marks as there):
+
+- **What leaves `tl4`'s cross-coupled pair (the one that `tl5_w3245`, the edge of R7's match, sets) is the NOR
+  `tl4_w5068` = NOR(`tl4_w4545`, `tl4_w4850`)** (firm, unchanged); the pair's own nodes have no undrawn load.
+- Its wire is drawn from `tc1`'s open end (8350,2684) to x 12310 in the top-right logic's row (piece `w5068e`; no
+  transistor, no uncertain item): the fourth of six bus metals over the top of the central datapath, three poly
+  hops under rails, south on x 11111 over three other nets' poly rows without a tap, a poly row under the wide band
+  x 11290-11608, and a thin metal along y 3833 over `tr1`'s inverters A, B, C without a contact.
+- **Not read: its end.** The metal runs on about 160 px over an undrawn gate group of `tr1`'s row (x 12318-12500,
+  y 3700-3900), dim for 80 px, no contact seen (the block's Ambiguity 287). So the net has no new load, and
+  `vsync_drv_in` is reached from neither end. **Believed, from position only: this is the way to VSYNC.**
+- Review round 104 (one full review, 22 images): no findings. Two remarks on the notes' evidence, corrected in the
+  text only (a chip-2 blemish on the foot's arm; the metal test started beyond the ring at two pads).
+
+Applied from the handoff:
+
+- **Master list.** `eof`'s row carries the handoff's status line. `tr1`, `tr2`'s row says that `tl4_w5068` enters
+  `tr1`'s row and that the gate group at its end is what is left there first; the row was 1,564 characters and is
+  cut to 923 with this (what it no longer carries is below, whole).
+- **Corrections sections** in `notes/blocks/tr1.md` (the thin metal y 3827-3839 is one metal, not "many pieces",
+  and carries `tl4_w5068`) and `notes/blocks/tc1.md` (its port at (8350,2684) is met; the wire leads to loads in
+  the east); `ports.d/tc1.txt`: that port's direction `?` -> `out`. `tools/ports.py`: 731 meetings, 582 ports
+  without a partner.
+- Ambiguities: none for the register (the block's 287, 288). Re-read items: none.
+- **Floor plan.** `floorplan.d/eof.txt`'s three route lines replace no coarse block. The handoff remarked that the
+  block "die marking" (west edge x 11150) covers the bus corners; a view at 0.34x
+  (`cache/scratch/refresh/h87_mark.png`) shows the marking's first letter at about x 12180, the wide band and the
+  small cell west of it. The block's west edge is moved to x 12080, the east edge of the block "small cell by die
+  marking" (the handoff proposed x 11290). The strip x 11150-11600, y 2150-3000 has no coarse block now: it is the
+  wide band and the bus corners, which `eof`'s route lines mark.
+- `notes/operation.md`: the tracer's change (the VSYNC sentence under "Not established at all") is on main; not
+  edited here.
+
+`out/` rebuilt: 0 errors, 0 warnings, 0 names outside the glossary. Coverage 74.0% traced, 99.9% in some package
+region, 0.4% untraced and in no Queue row (unchanged). Progress line appended.
+
+**Found by the coordinating session while answering the owner (2026-12-01, before this run), not corrected here;
+entered in the master list's `rename` row as work for the next refresh:**
+
+- `notes/operation.md` states `tl4_w4068`'s sense backwards in the rows on `lc_step` and on `tl4`'s latch: "low for
+  the late step pulse and during reset, high otherwise". The printed equations, evaluated half clock by half clock
+  (latches B, D, C with a one-character match; a fixpoint at each half clock, not a timing simulation), give the
+  opposite: **high for the one clock of the late step pulse, low at rest and in reset** (at rest and in reset
+  latch D's `lc1_w7040` is low, so `tl3_w3982` is low and latch C's `lc2_w8822` is high). Two statements drawn from
+  it are inverted with it: `tl4`'s latch and `tl5`'s latch b are open **only during** the late step pulse (not
+  "except during"), and `rcs_bc3460` = NOR(`clk_tl`, `rcs_e3`, `rcs_e4`, `tl5_w4937`) can be high **only during**
+  it (not "only outside"). "The inverse of `lc_step`, half a clock late" is right as it stands. The same sentences
+  may stand in `notes/blocks/eof.md` (run 77) and the glossary: to be read at the refresh.
+- The same page's row on `tl4`'s latch lists "what `tl4_w4025` is" as open; the extraction has
+  `tl4_w4025` = NOT `tl4_w5068` (firm, `tl4` run 13).
+
+The `tr1`, `tr2` row's text before this entry, from "From `cdp4` runs 14-15" on (history, moved here):
+
+> **From `cdp4` runs 14-15 (2026-11-21)**: gate inputs identified: `rst_lat` (gate C) is `rst_lat`, `cdp4_w10808` (inverter A) is `cdp4_w10808`; in the row y 3690-3800 undrawn gates at about x 13822 and x 14044 take `rst_lat`, at about x 13346 and x 13560 `cdp4_w10808` (ports in `ports.d/cdp4.txt`). North ends of four other polys (the reviewer, 2.3x only): `tr1_w11960` on a pad (11958,3460) on the track y 3460; `tr1_w12090` on a pad (12087,3548) on the track y 3550; `tr1_w12220` on a pad (12218,3418) on the track y 3418; `tr1_w12135` runs on north past y 3330. **From `eof` run 69 (2026-11-24)**: `cdp4_w10808` = NOT `eof_w15955` (firm), so inverter A's output `tr1_w11960` = NOT `cdp4_w10808` = NOR(`ck_out`, `eof_w16432`) (marked through inverter A's own items). **From `bd1` runs 4-5 (2026-11-28)**: `eof_w16432` is the upper node of `bd1`'s latch on R0-half's match, so `cdp4_w10808` = NOT `eof_w15955` carries the latched R0-half match (inverted) into this row; and gate C's `rst_lat` is high in reset and except in the character of the latched R0 match (R59).
+
+**Not done:**
+
+- The correction of `notes/operation.md` above (the next refresh's; in the `rename` row).
+- No further run was started. `eof` is unclaimed. Next in it: the gate group at the wire's end (x 12318-12500,
+  y 3700-3900, with the thin metal over it), then `vsync_drv_in` south from the pre-driver (11455,2125).

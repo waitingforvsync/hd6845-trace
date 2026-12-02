@@ -69,7 +69,7 @@ r8_b6_q      P  7117-7133,2500  out  R8 bit 6 going north and west (the through 
 tl4_w5068    P  7160-7176,2500  ?    north end of the through line on the bus track y 2684
 c4l_l3    P  7201-7218,2500  ?    north end of the through line on the bus track y 2554
 c4l_l3    M  8350,2546-2560  ?    east end, the bus metal y 2554 going east over the datapath
-tl4_w5068    M  8350,2677-2691  ?    east end, the bus metal y 2684 going east over the datapath
+tl4_w5068    M  8350,2677-2691  out  east end, the bus metal y 2684 going east over the datapath (met by eof's piece w5068e, 2026-12-02: on to the top-right logic's row)
 r8_b6_q      P  9862-9882,2955  in   run 12: the track y 2897 drawn east to the pad (9874,2941) at the top of the poly cdp1 draws up from R8's bit 6 cell
 r8_b7_q      M  9497-9517,2950  in   run 12: the track y 2941 drawn east to the corner x 9507, where cdp1's metal comes up from bit 7's pad (9506,3026)
 r8_b4_q      P  8350,2976-2992  in   from cdp1 (trace/cdp1.txt draws it along y 2985 to x 8340)

@@ -77,4 +77,4 @@
 
 # --- not part of the circuit
 14900,2400:17650,3750   test    process test structures | devices labelled E, A, S, D with probe pads
-11150,2150:14700,3050   test    die marking | HD46505S and mask revision marks
+12080,2150:14700,3050   test    die marking | HD46505S and mask revision marks
