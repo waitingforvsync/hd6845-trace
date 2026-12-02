@@ -5776,3 +5776,45 @@ P 11974,6814:11994,6940                # the column, onto wl's poly end
 P 11974,6814:13350,6834                # the row, onto rdp1's row
 N P 12600,6824 rc_eq_r7
 # refresh 2026-12-01: the alias that stood here (band H1's own label in wl, onto rc_eq_r7) is merged into one name
+
+# ================================================================ run 87, piece w5068e (2026-12-02)
+# tl4_w5068 (= NOR(tl4_w4545, tl4_w4850), the NOR on tl4's cross-coupled pair) east of tc1's port (8350,2684), to the
+# top-right logic's row. The bus metal y 2684 (fourth of the six lines over the top of the central datapath) hops
+# three times in poly under the rails that come down from the plane: pad (9052,2684), poly row y 2676-2692 under the
+# rail x 9133-9207, pad (9246,2684); pad (9832,2684), under the rail x 9908-9990, pad (10026,2684); pad (10612,2684),
+# under the rail x 10690-10770, pad (10805,2684). All six rows cross each rail straight (clean shot down eighteen
+# columns per hop: tl5_tracks.py rows col), so the fourth line in is the fourth line out. The metal turns south at
+# x 11111 (the innermost but one of the nested corners), runs to y 3833 over tc1_ns3's poly row y 2715-2740 and
+# cdp4's two poly rows y 3582-3603 and y 3624-3648 (edge bars of 8-10 px, no pad, no hole), turns east onto a pad
+# (11152,3833); its poly row y 3822-3840 runs east under a thin vertical metal x 11190-11210 (no contact), 70 px in
+# the open, and under the wide band x 11290-11608 (lengthwise 318 px: no contact) to a pad (11652,3833); from it the
+# thin metal y 3827-3839 runs east through tr1's row over the output boxes of its inverters A, B, C (no pad, no ring,
+# plain tan in the clean shot: no contact). Drawn to x 12310, the west edge of an undrawn gate group (tr1's "next
+# gate east"): the metal runs on over it to about x 12468 (not drawn: notes, "Run 87"). Wiring only.
+# Views r87_h1, r87_h2, r87_h3, r87_band, r87_pw, r87_pe, r87_xa, r87_xc, r87_end; survey.md, "Run 87".
+M 8345,2684 x9052 w=13                 # from tc1's end (M 7852,2684 x8350)
+P 9035,2667:9069,2701                  # hop 1, west pad
+C 9052,2684 s=14x14
+P 9052,2684 x9246 w=16                 # under the rail x 9133-9207
+P 9229,2667:9263,2701                  # east pad
+C 9246,2684 s=14x14
+M 9246,2684 x9832 w=13
+P 9815,2667:9849,2701                  # hop 2, west pad
+C 9832,2684 s=14x14
+P 9832,2684 x10026 w=16                # under the rail x 9908-9990
+P 10009,2667:10043,2701                # east pad
+C 10026,2684 s=14x14
+M 10026,2684 x10612 w=13
+P 10595,2667:10629,2701                # hop 3, west pad
+C 10612,2684 s=14x14
+P 10612,2684 x10805 w=16               # under the rail x 10690-10770
+P 10788,2667:10822,2701                # east pad
+C 10805,2684 s=14x14
+M 10805,2684 x11111 y3833 x11152 w=13  # east, the corner, south on x 11111, the foot east onto the pad
+P 11135,3816:11169,3850                # pad at the foot
+C 11152,3833 s=14x14
+P 11152,3831 x11652 w=18               # the row under the thin metal x 11200 and the wide band x 11290-11608
+P 11635,3815:11675,3849                # pad east of the band
+C 11652,3833 s=14x14
+M 11652,3833 x12310 w=12               # the thin metal through tr1's row; drawn to x 12310, runs on (port)
+N M 9500,2684 tl4_w5068

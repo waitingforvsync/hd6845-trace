@@ -306,3 +306,6 @@ rst_cnt        P      6118-6125,6837-6857      out  piece gab: the poly row onto
 # run 86: piece h1e (R7's match line from rdp1's row to band H1: the band's line is rc_eq_r7)
 rc_eq_r7       P      11974-11994,6930-6940    out  piece h1e: onto wl's poly end (P 11968,6930:11990,6990) above the pad (11978,7000), the strap and band H1's east pad; wl has no ports file
 rc_eq_r7       P      13340-13350,6814-6834    in   piece h1e: onto rdp1's row (P 13340,6812:13556,6828: R7's match line from the comparator's strip); rdp1 has no ports file
+# run 87: piece w5068e (tl4_w5068, the NOR on tl4's pair, from tc1's bus line over the datapath to the top-right logic's row)
+tl4_w5068      M      8345-8350,2684           in   piece w5068e: from tc1's bus metal y 2684 (M 7852,2684 x8350; tc1's port at (8350,2684)); the driver is tl4's NOR
+tl4_w5068      M      12310,3827-3839          out  piece w5068e: the thin metal runs on east over an undrawn gate group of tr1's row (x 12318-12500) to about x 12468; not drawn there, its contact not read (Ambiguity 287)
