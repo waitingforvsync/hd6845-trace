@@ -964,3 +964,11 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
   of a thin metal x 8545-8558 from the north (to y 5778) on a pad with a contact (8552,6886), whose poly
   leaves east and south; the metal crosses the rows y 6456 and y 6845 without a contact. Drawn by no
   package.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- The top line of channel 2 (`tc2_sr_c`) is `rst_c` (`eof` run 99), drawn east through the channel to x 11036.
+- **Re-read R68** (from `eof` run 99, review round 119): `M 8942,6340 y7262 w=20` (track b of s3) is drawn straight
+  across channel 2's rows where both metal shots have open poly at y 6369 (x 8920-8962); the metal that crosses there
+  lies at x 8894-8908 (in no trace file) and reaches the track south of y 6398 by a jog on y 6386-6398. What
+  `cdp2_trk_s3` is joined to may be wrong; the other slices' crossings are to be read the same way.

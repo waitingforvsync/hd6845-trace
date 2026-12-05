@@ -2856,3 +2856,13 @@ Round 20: no findings.
   equations, not simulated: the inverse of `lc_step` half a clock late, so the latch is open except during the late
   step pulse.
 - `rc_l3` = NOT `tl4_w3113` (firm) is the row counter's line L3 and the data of `bc2`'s latch unit a (`eof` run 75).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- `c4l_gab` has a driver (`eof` run 99): `tl4`'s thin metal x 4929 turns east 35 px below its pad (4929,6323) onto
+  the metal y 6371, which is `rst_c` (the reset copy, NOT `rst_n`). So in each bit of `c4l` `_m` and `_mb` are joined
+  only in reset (as `rst_cnt` does in `hc`, `rc`, `hsw`); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
+  the reset. `c4l_gab` is an alias of `rst_c` in `trace/eof.txt` until the refresh. Where this file says `c4l_gab`
+  "has no driver", read this.
+- `tl4_w5068`'s one load in the top-right row is the pull-down (14870,3756) of the inverter `eof_w14845`; it has no
+  contact on the four cells of `tr1`'s row it crosses (`eof` runs 88, 89, 103; the wire has no uncertain item).

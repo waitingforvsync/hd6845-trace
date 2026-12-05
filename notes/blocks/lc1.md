@@ -522,3 +522,8 @@ Round 4: no findings that change a connection.
   run 81; the net is `rst_cnt` (as the correction after `busl` run 19 said), not `cdp2_w6845`. Still undrawn in the
   band: the row y 6716 west of `busl`'s pad (6189,6716) (`cdp2_w6845`), the metal x 5713 north of y 6900 (`rst_c`'s
   branch), the wide metal x 5887-5930.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- The port `rst_c` M (5713,6900) "followed to y 6365" is met: the metal ends on the pad (5711,6370), on `rst_c`'s
+  row along y 6371 (`eof` run 99).

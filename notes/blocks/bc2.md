@@ -1715,3 +1715,22 @@ Round 18: no findings that change a connection.
 - The thin metal x 10484 beside the VSS rail column (AMB-060): `eof` run 79 drew its 38 px over the latch node's box
   (y 16977-17015) as `?M`; the metal is one net from the inverter `eof_w16213` = NOT `rst_lat` to `regs`' end pad, and
   on to latch B's data in the left-centre logic.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- `bc2_w15388` (port `M 10353,15440`, latch copy b's data) is R6's match `rc_eq_r6` (`eof` runs 61, 105; the alias is
+  in `trace/eof.txt`, rename proposed for the refresh).
+- `bc2_w15432` (port `M 10441,15665`, copy b's enable) is followed by `eof` runs 60 and 106 to its source, an inverter
+  of `ck_out` at 10486-10770 x 18358-18548: `bc2_w15432` = `eof_w16040` = NOT `ck_out` (renames proposed:
+  `bc2_w15432`, `eof_w17866` -> `eof_w16040`; the second rests on Ambiguity 206's `?M` of `eof`).
+- **The latch under the VSS rail x 9806-9862** (a mirrored copy of `tl1_ua`/`tl1_ub`) is drawn by `eof` run 107
+  (x 9636-9940, y 15950-16470, 11 transistors): data `bc2_e15864`, enable `eof_w16040`, nodes `eof_w16477` /
+  `eof_w16303`, clear `eof_w16259` (its driver not found). The pad's poly of `bc2_e15864 P 9963,16062` is the latch's
+  data row y 16077-16095. The E rail (VSS) and the M rail (VCC) are drawn on south by `eof` to y 16470 and y 16300;
+  both run on.
+- Still undrawn there: the unit south of the latch (x about 9690-9990, y 16460-16700; gate rows under the rail at
+  y 16469-16482 and y 16687-16699, a wide plate x 9695-9788, y 16452-16518) that `eof_w16477` gates, and a VCC box
+  (9640-9692, 16335-16388) with a contact (9665,16358) feeding a load west of the VCC rail (review round 127 of
+  `eof`). `bc2_m15867`'s thin metal from (10007,15960) is seen going on south on x 10003 to y 16195, a bend to
+  x 10048 at y 16218, on south (not drawn).
+- The master list's `bc2`, `bc3`, `bc4` row was cut to its status (2026-12-05); its history is in the journal.

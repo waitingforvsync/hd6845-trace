@@ -583,3 +583,11 @@ this block's to follow.
   6400`: centre 6275), 6 px west of the drawn centre; same ends.
 - `tcw`'s and `fld`'s tracks inside `tl6`'s strip (x 6233-6363, y 2670-4425), which the master list's `tcw` rows list as
   "not re-read (from `tl6`)", are as the two files draw them (`tl6` run 2).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- `c4l_gab` has a driver (`eof` run 99): `tl4`'s thin metal x 4929 turns east 35 px below its pad (4929,6323) onto
+  the metal y 6371, which is `rst_c` (the reset copy, NOT `rst_n`). So in each bit of `c4l` `_m` and `_mb` are joined
+  only in reset (as `rst_cnt` does in `hc`, `rc`, `hsw`); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
+  the reset. `c4l_gab` is an alias of `rst_c` in `trace/eof.txt` until the refresh. Where this file says `c4l_gab`
+  "has no driver", read this.

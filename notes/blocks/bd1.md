@@ -1193,3 +1193,9 @@ Proof that the fixes changed no connection, against ea38b484 (the commit the rou
 Recorded 2026-11-28 12:04 +0000.
 
 Round 5: no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- The port `rc_eq_r6 M 13259,16738` is met by `eof`'s metal (run 105); direction `?` -> `out`. The line leads to the
+  data of `bc2`'s latch copy b, about 5,400 px away. It does not join `wr_r5`'s pad (13174,16730) or poly column
+  (x 13162-13180), over which it lies for 100 px without a contact.

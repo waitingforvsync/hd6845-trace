@@ -128,3 +128,12 @@ group does if row I is not simply the pull-down gate net.
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
 - The DISPTMG driver's input `disptmg_drv_in` has its driver traced (`eof` run 27, 2026-11-20, firm): `disptmg_drv_in` = NOR(`eof_w17338`, `eof_w17168`, `eof_w17472`), a driver in the bottom-centre logic, by a wire with no tap. Geometry only, not changed: the input poly is drawn at x 5570-5595 from y 18912; the stripe in the clean shot is x 5578-5596 there (about 5 px east).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- What feeds the sync pre-drivers: each input poly (`trace/pads_out.txt`) ends on a pad, (13214,2140) for HSYNC
+  and (11458,2096) for VSYNC, whose thin metal comes from the small cell beside the die marking (x 11690-12080,
+  y 2150-2800), drawn by `eof` run 92: `vsync_drv_in` = NOT `eof_w14708` (the VSYNC switch's line), and two inverters
+  in series make `hsync_drv_in` from `tc1_ns3`. Geometry only, not edited: the `outdrv ... tag=vsync` instance draws
+  the pre-driver's input poly south to about y 2155, where it ends on the pad at (11458,2096) (south edge y 2116;
+  `eof` run 91). Joins nothing.

@@ -3876,3 +3876,11 @@ Round 25: no findings that change a connection.
   re-read by run 82: the firm stretches between the boxes, the end pads, the pass over latch C's inverter box at
   (3955,4541) (Ambiguity 6; run 82's reviewer looked: no pad, no hole), the tie of the plate under the pad
   (3930,3614), the first metal's leg south of y 4106.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- `c4l_gab` has a driver (`eof` run 99): `tl4`'s thin metal x 4929 turns east 35 px below its pad (4929,6323) onto
+  the metal y 6371, which is `rst_c` (the reset copy, NOT `rst_n`). So in each bit of `c4l` `_m` and `_mb` are joined
+  only in reset (as `rst_cnt` does in `hc`, `rc`, `hsw`); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
+  the reset. `c4l_gab` is an alias of `rst_c` in `trace/eof.txt` until the refresh. Where this file says `c4l_gab`
+  "has no driver", read this.

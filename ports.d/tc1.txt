@@ -8,7 +8,7 @@
 
 # East side (the datapath, or the logic at its slice-0 position x 8290-8750)
 r8_b1_q      P  8350,2846-2868  ?    north end of ns5, from contact (8271,2857)
-tc1_ns3      M  8350,2720-2734  ?    ns3 arrives from the east over the top of the datapath
+tc1_ns3      M  8350,2720-2734  out  ns3 leaves east over the top of the datapath to the pad (11065,2725), the HSYNC inverter pair's input (eof run 93)
 ral_stb      M  8350,2764-2778  ?    ns4, arrives from the east over the top of the datapath
 r8_b0_q      M  8350,2807-2821  ?    ns6, arrives from the east over the top of the datapath
 cdp1_b5_a        P  8250,3348-3362  out  R3 output; runs on under ns1..ns6 without contact, in the channel between cdp1's rows A and B
@@ -22,7 +22,7 @@ r8_b0_q      P  8350,3859-3881  ?    from contact (8313,3870), the south end of 
 ras_o0_sel1  P  8250,4212-4228  out  a AND b, to the datapath just above cdp1's row C; drawn to x 8350
 tc1_x1       P  8250,4255-4275  ?    passes through (drawn to x 8350)
 db_b6        P  8250,4365-4383  ?    passes through (drawn to x 8350); see the south side, x 8075
-tc1_o4020    M  8350,2634-2648  out  the bus line y 2641, going east; NOR(tc1_g, tc1_x1); the follower gives its end at (9098,2639), not looked at
+tc1_o4020    M  8350,2634-2648  out  the bus line y 2641, going east; NOR(tc1_g, tc1_x1); drawn on by eof (run 93) past the hop's pad (9094,2641) to select A's pad (11241,3333)
 
 # South side (tc2), west to east
 tc1_o3527    M  7003-7023,4450  out  NOR(tc1_o3353, tc1_o3095), cell B's output, from contact (7011,3852); south of y 4450 it turns west along y 4465-4495 (seen, not drawn)
@@ -50,7 +50,7 @@ tc1_x1_u     M  6962-6974,3905  ?    the thin metal x 6968 (alias of tc1_x1); Am
 tc1_x1_u     M  6962-6974,4300  ?    the same
 ck_a    P  6750,4428-4448  in   input of the inverter, going west; ends on the pad (6620,4436), whose metal goes south along x 6621 (seen, not drawn)
 tc1_x1_u     P  6750,4385-4405  ?    the poly row from the thin metal x 6968's south pad (6947,4396), going west; seen to about x 6445
-tc1_m7056    M  8350,2591-2604  out  the bus line y 2598 going east: tc1_o3740 if join J6 holds (aliased across a ?M, Ambiguity 20); follower: ends at (9056,2595)
+tc1_m7056    M  8350,2591-2604  out  the bus line y 2598 going east: tc1_o3740 if join J6 holds (aliased across a ?M, Ambiguity 20); drawn on by eof (run 93) past the hop's pad (9050,2597) to select B's pad (11198,3289)
 vcc          M  6690-6742,2895  -    the supply rail at cell D; goes on north
 vss          M  6861-6932,3905  -    the same rail
 vss          M  6858-6908,4380  -    the same rail (it narrows at y 4238)
@@ -68,7 +68,7 @@ vss          M  6858-6906,2500  -    the rail x 6858-6906; it goes on north unde
 r8_b6_q      P  7117-7133,2500  out  R8 bit 6 going north and west (the through line of the bus track y 2814, once tc1's bus2814): tlb's poly, tl6's p6101, on to bc2's decode
 tl4_w5068    P  7160-7176,2500  ?    north end of the through line on the bus track y 2684
 c4l_l3    P  7201-7218,2500  ?    north end of the through line on the bus track y 2554
-c4l_l3    M  8350,2546-2560  ?    east end, the bus metal y 2554 going east over the datapath
+c4l_l3    M  8350,2546-2560  out  east end, the bus metal y 2554 going east over the datapath to tr1's gate B (eof run 93)
 tl4_w5068    M  8350,2677-2691  out  east end, the bus metal y 2684 going east over the datapath (met by eof's piece w5068e, 2026-12-02: on to the top-right logic's row)
 r8_b6_q      P  9862-9882,2955  in   run 12: the track y 2897 drawn east to the pad (9874,2941) at the top of the poly cdp1 draws up from R8's bit 6 cell
 r8_b7_q      M  9497-9517,2950  in   run 12: the track y 2941 drawn east to the corner x 9507, where cdp1's metal comes up from bit 7's pad (9506,3026)

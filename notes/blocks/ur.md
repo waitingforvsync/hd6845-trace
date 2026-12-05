@@ -184,3 +184,11 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
   `_nx_n`, `_nx_g` = NOR(`_nx_n`, L3), `_m_n` and the bit lines, in this block's nine copies as in `mra`'s nineteen
   (the cell is `mra`'s by `@inst`; `trace/ur.txt` is unchanged). Still marked: `_q_n` and `_q_buf` (load 2's tie,
   AMB-074) and `_d` (its load's tie and two `?D`).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- `c4l_gab` has a driver (`eof` run 99): `tl4`'s thin metal x 4929 turns east 35 px below its pad (4929,6323) onto
+  the metal y 6371, which is `rst_c` (the reset copy, NOT `rst_n`). So in each bit of `c4l` `_m` and `_mb` are joined
+  only in reset (as `rst_cnt` does in `hc`, `rc`, `hsw`); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
+  the reset. `c4l_gab` is an alias of `rst_c` in `trace/eof.txt` until the refresh. Where this file says `c4l_gab`
+  "has no driver", read this.

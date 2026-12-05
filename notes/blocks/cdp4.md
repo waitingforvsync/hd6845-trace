@@ -1718,3 +1718,10 @@ Round 16: no findings that change a connection.
 - The "third line" beside `d6_out_n` / `d7_out_n` (a pad (17065,17945), metal east along y 17950 to a pad
   (17430,17945), then north) is `rd_data_e` = NOR(`bd2_e_n`, `cs_d`, `bd2_rw_n`, `bd2_rs_n`) (`bd2` run 3); the pad
   (17428,17949) is the gate pad of the first stage of `d_hiz`'s driver (`busc` run 1).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- The ports `cdp4_w10808` P (13560,3675) and `rst_lat` P (14044,3675) are drawn on by `eof` (run 95) as the enable
+  of the node gate of `tr1`'s cells 3 and 4 (`eof_w13519`, `eof_w13995`), in series with gate C's column;
+  `cdp4_w10808` P (13346,3675) and `rst_lat` P (13822,3675) are gate R2 of those cells' west gates (run 96). Port
+  notes updated.

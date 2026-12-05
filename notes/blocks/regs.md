@@ -644,3 +644,8 @@ Round 7: no findings.
   (in at (10485,17760), out at (4925,16713)); the port at (6008,16791-16810), the band under the rail x 6008-6055
   believed the gate of an undrawn pull-down, is a load of that signal. The thirteen pads of the piece were not
   re-read by run 79 (R56).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- The row above (y 17862, pads (12845,17862) and (13172,17862)), "another net, undrawn" here: it is R6's match
+  `rc_eq_r6`, drawn by `eof` run 105.

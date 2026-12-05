@@ -165,3 +165,25 @@ Round 1 (gates B and C): no findings.
   on the cross-coupled pair of the top-left logic that R7's match sets (`eof` piece `w5068e`, drawn to x 12310, no
   contact over the output boxes of inverters A, B, C). Its east end, over the undrawn gate group x 12318-12500
   (this block's "next gate east"), is not read: `notes/blocks/eof.md`, "Run 87", Ambiguity 287.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- The thin metal y 3827-3839 (`tl4_w5068`) is read to its end: it runs on to an end pad (14950,3831) and its one
+  load in the row is the pull-down of the inverter `eof_w14845` at the east end (runs 88, 89); over the cells it has no
+  contact (Ambiguity 289 of `eof`, settled by run 103). The "gate group x 12318-12500" and "a repeated cell of pitch
+  240-480" are **one latch cell four times, pitch 476-478, x 12300-14208**, all drawn in `trace/eof.txt` (runs 95-102):
+  in each cell a node gate N, a west gate A (cross-coupled) and an east gate X = NOT C. Cells 1 and 3 are a master
+  and a slave on `cdp4_w10808`, cells 2 and 4 on `rst_lat`; the data of cells 1 and 2 is `tr1_w12090` = NOT `c4l_l3`
+  and A of cell 1 (2) is the data of cell 3 (4); gate Y of all four is `rst_c` (run 99). N of cells 3 and 4 feeds the
+  VSYNC switch through `eof`'s inverters (run 94). Table and evidence: `notes/blocks/eof.md`, Status and "Run 94"
+  to "Run 102".
+- Gate B's input `tr1_w12135` is `c4l_l3` (run 93: drawn north under seven metals to a pad (12130,3244); an alias
+  until the refresh). `tr1`'s three outputs are drawn on from its ports (run 101): `tr1_w12220` by the track y 3420
+  to both enables of cell 2, `tr1_w12090` by the track y 3550, a poly column x 12646-12665 and the track y 3463 to the
+  data of cells 2 and 1, `tr1_w11960` by the track y 3463 to two columns of cell 1.
+- Gate C: its source box (`D 12222,3732:12318,3782`) is one diffusion with diff A of cell 1's west gate, and its
+  contact `C 12305,3756` is that diffusion's one rail contact (`trace/eof.txt` draws it again as `C 12306,3756`,
+  so that its file extracts alone). `tr1`'s two rails meet `eof`'s at x 12330 (run 102).
+- Run 91: `vsync_drv_in` does not go to these rows; it comes from the cell beside the die marking (`eof` run 92).
+- In the row's region north of the cells, `eof` draws the VSYNC switch (wide transistors T, T2, T3, the NOR of the
+  two selects `eof_w14604`) and the two select wires (runs 89-90): in `tr2`'s part of the region.

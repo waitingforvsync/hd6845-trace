@@ -5,8 +5,8 @@ bc2_w14955    M  10441,14940   in   enable of latch unit a: metal x 10441 goes o
 bc2_w14955    M  10398,15440   in   enable of latch unit a: the same metal jogs west at y 15392 to x 10398 and runs on south (not followed)
 rst_a    M  10395,15110   in   clear of latch unit a: metal x 10395 going south from the pad: eof's piece isrc joins it to trunks' line
 bc2_w15000    M  10385,15000   out  output of latch unit a: a metal from the north-west ends on the pad (not followed)
-bc2_w15388    M  10353,15440   in   data of latch unit b: metal x 10353 from the pad (10352,15388) south (not followed)
-bc2_w15432    M  10441,15665   in   enable of latch unit b: metal x 10441 from b's two enable pads on south (not followed)
+bc2_w15388    M  10353,15440   in   data of latch unit b: metal x 10353 from the pad (10352,15388) south: followed by eof (runs 61, 105) to R6's match rc_eq_r6
+bc2_w15432    M  10441,15665   in   enable of latch unit b: metal x 10441 from b's two enable pads on south: followed by eof (runs 60, 106) to eof_w16040 = NOT ck_out
 bc2_w15565    M  10226,15515   in   clear of latch unit b: metal x 10226 from the pad (10226,15565) north (not followed)
 bc2_w15607    M  10267,15515   out  latch unit b's lower node (a's bc2_w15029 side): metal x 10267 from the pad (10267,15607) north (not followed)
 # run 2 (2026-11-27), piece inv: the three inverters on the centre block's east rail
@@ -20,8 +20,8 @@ bc2_e15690    M  10138,16300   out  NAND(bc2_e15215, r8_b7_q) (R8 bits 7,6 = 1,0
 r8_b6_q     P  7550,14393    in   busl's row (its port at the same place): on east as bus line y 14394 to the pad (9768,14393) and the thin metal x 10052
 r8_b7_q     P  7550,14437    in   busl's row (its port at the same place): on east as bus line y 14437 to the pad (9722,14438) and the thin metal x 10007 / x 9963
 # run 3, piece inv7
-bc2_m15867    M  10007,15960   in   input of the inverter bc2_e15864: thin metal south from its pad (10007,15867) (seen to about y 16190, then east)
-bc2_e15864    P  9963,16062    out  the inverter's output: the pad at the south end of its thin metal; the pad's poly is not drawn
+bc2_m15867    M  10007,15960   in   input of the inverter bc2_e15864: thin metal south from its pad (10007,15867) (seen to about y 16190, then east; eof run 107: on south on x 10003 to y 16195, a bend to x 10048 at y 16218, on south; not drawn)
+bc2_e15864    P  9963,16062    out  the inverter's output: the pad at the south end of its thin metal; the pad's poly is the data row y 16077-16095 of the latch drawn by eof (run 107)
 # run 4, pieces bus3 and w1
 lc2_w9079     P  7550,14611    in   bus line y 14611: busl's poly row (its port at the same place), by three pads and the leg x 9184 to the upper gate row of the W rail's first unit
 lc3_e9756     P  7550,14654    in   bus line y 14655: busl's poly row (its port at the same place), by three pads and the leg x 9141 to the pad (9140,14826) (bc2_e14955's input row) and the unit's lower gate row

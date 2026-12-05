@@ -1730,3 +1730,12 @@ Round 1: no findings that change a connection.
   NOR. The port's direction in `ports.d/tc1.txt` is `out` since this handoff. The other bus lines that end at
   x 8350 (`c4l_l3`, `tc1_m7056`, `tc1_o4020`, `tc1_ns3`) make the same three hops and are not drawn east of it;
   where each turns south is in `eof`'s Not done.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- The four bus lines at x 8350 are met and drawn on by `eof` (run 93): `tc1_ns3` (8350, 2720-2734) **leaves** east
+  to the pad (11065,2725), the input of the HSYNC inverter pair (direction `?` -> `out`); `tc1_o4020` goes on past
+  the first hop's west pad (9094,2641) (the follower's "end (9098,2639)") to select A's pad (11241,3333);
+  `tc1_m7056` past the hop's pad (9050,2597) to select B's pad (11198,3289); `c4l_l3` (direction `?` -> `out`) to
+  `tr1`'s gate B. Evidence: `notes/blocks/eof.md`, "Run 93". Renames proposed for the refresh: `eof_w11065` ->
+  `tc1_ns3`, `eof_w14566` -> `tc1_o4020`, `eof_w14652` -> `tc1_m7056`.

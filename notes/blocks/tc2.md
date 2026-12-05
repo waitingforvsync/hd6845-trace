@@ -1317,3 +1317,12 @@ Round 2: no findings.
 
 - `ral_stb` (piece 9; the metal y 6328 west to `tl6`): the line's driver is found (`eof` run 78): `ral_stb` =
   NOR(`lc1_w7733`, `clk_w`) (firm), in the west half of `lc1`'s cluster E, south of `tl6`'s port (5755,6350).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- `tc2_sr_c` is `rst_c` (`eof` run 99): its metal west of the port (6400,6370) ends on a pad (6187,6370); its row
+  east of the port (8250,6367) runs to x 11036 and is gate Y of `tr1`'s latch cells. So the HSYNC latch is cleared
+  by the reset copy `rst_c`.
+- The port `tc2_sr_q P 8250,6163-6180` is met by `eof`'s row (run 104) and leads to the gate of `wl_h0`'s inverter
+  at (11456,6911): `wl_h0` = NOT `tc2_sr_q`. The latch node's known loads are two (`cdp2`'s inverter that makes
+  `tc1_ns3`, and this one); its metal x 7922 south of y 6400 is still not followed.

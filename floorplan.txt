@@ -68,7 +68,6 @@
 11900,3400:16400,4210   ?logic  top-right logic rows | gates under the test structures, near the RA/HSYNC/VSYNC pads (the RA output stage below is ral)
 7000,14600:11000,18550  ?logic  bottom-centre logic | random logic below the central datapath
 4800,15800:6500,18650   ?logic  bottom-left logic | random logic near DISPTMG/CUDISP pads
-11600,2150:12080,2800   ?logic  small cell by die marking | isolated cell left of the HD46505S text
 
 # --- routing
 4850,10400:7550,15000   route   left bus field | dense wiring between the left array, the left-centre logic and the central datapath; thirty-six pieces are traced (package `busl`, fragments in floorplan.d/busl.txt), about twenty tracks and the lower bands are not
@@ -77,4 +76,4 @@
 
 # --- not part of the circuit
 14900,2400:17650,3750   test    process test structures | devices labelled E, A, S, D with probe pads
-12080,2150:14700,3050   test    die marking | HD46505S and mask revision marks
+12080,2170:14700,3050   test    die marking | HD46505S and mask revision marks

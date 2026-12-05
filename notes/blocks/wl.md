@@ -209,3 +209,13 @@ cell for each copy. The extraction of this block is unchanged.
   corner (11984,6824) and east as one row y 6814-6834 onto `rdp1`'s row from R7's comparator. So H1 comes in from
   the east and its west end is the data of `tl5`'s latch a. The band's own name (h1) was an alias until the refresh
   of 2026-12-01 renamed it. `wl_h0`'s source, north of this block's port (11353,6930), is still open.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- Band H0 (the table row, the port row and the dated paragraphs that say "turns north in poly at x 11345-11362,
+  leaves at y 6930", the port `wl_h0` (11353,6930), "no driver"): superseded by `eof` run 104. The column ends at
+  y 6942 and hooks east (y 6946-6963) into the buried-contact box (11374-11404, 6940-6966) of an inverter that `eof`
+  draws: **`wl_h0` = NOT `tc2_sr_q`** (firm). The band has its driver and one load (run 76's inverter at
+  (12360,6952)). `trace/wl.txt` was corrected by that run (commit e66d5425): `P 11345,6930:11362,7048` ->
+  `P 11345,6942:11362,7048` (the 12 px over field had joined the inverter's input to its output once its input wire
+  was drawn); nothing else of `wl` changed.

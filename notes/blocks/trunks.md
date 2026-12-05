@@ -739,3 +739,12 @@ cross-unders along bus lines L3-L6, the left bus field, the bottom trunk, each "
   (13715,16562) north to the pad (13713,15931) is read (two-chip test, both ends, by the tracer and by the
   reviewer): as drawn. This covers the stretch y 15918-16440 that `bd1` run 4 had not looked at. The route west of
   that contact (`trunks`' wide poly row y 16520-16560 and beyond) is not read.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
+
+- "A small device on `ck_out` at 10600-10710 x 18390-18525 (a poly ring round a diffusion; not traced)" (item 9 of
+  the list and the two mentions before it): drawn by `eof` run 106. It is an inverter of `ck_out`, `eof_w16040`:
+  the "ring" is the pull-down's L round the output node and the load's plate north of it; the output leaves by a
+  buried contact (10486-10520, 18412-18445) and a poly row west to the pad (10397,18427). Its gate is `ck_out` by
+  `trunks`' row `P 10345,18470 x10600` and its contact (10358,18470), looked at at 2.4x only (`eof`'s Ambiguity
+  329; R4).

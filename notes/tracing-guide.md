@@ -213,6 +213,11 @@ Traps, all of them real:
    crosses the gap. The chip-2 stripped shot's red minus green in the gap decides (field 0
    or negative, diffusion and poly positive), best on a median composite of the slices
    (2026-11-20, `cdp4` run 3; with trap 24 on medians).
+   **A dark bar under a thin metal is a margin bar only if it runs on past the features it crosses**
+   (`eof` run 95, 2026-12-05, review rounds 112-114). The bar y 3700-3704 under the thin metal y 3693-3712 in
+   `tr1`'s cells was read as the gap between two metals' margins; it stops at x 13990 and x 14118 and is the
+   north edge of the active area under the poly columns, which made two gates 67 wide where 33 was drawn.
+   Follow the bar to both its ends (`tools/eof_bright.py X0 Y0 X1 Y1 3 --layers acid1b`) before calling it a margin.
    In a 20-25 px gap between two metals the clean shot shows the same dark bar where one
    diffusion crosses the gap and where two diffusions' edges meet in it. What separates the
    two is a green strip (field) in the clean shot **and** a vertical edge line in both
@@ -281,6 +286,10 @@ Traps, all of them real:
    re-fed from somewhere else. In the mid-right array the `ck_a` rail, the master clock
    line and line L3 are each three pieces on three nets. Look at such a line at 3x at
    every channel and row-group boundary before drawing it through.
+   The same holds for a track drawn through a channel at the place it has in the other slices:
+   `cdp2`'s track b of slice s3 is drawn straight across channel 2's rows (y 6340-6400) where both metal
+   shots have open poly, and the metal that crosses there lies 40 px west and reaches the track by a jog
+   (`eof` run 99, 2026-12-05, review round 119; R68). Read each slice's crossing with `tools/px.py row`.
 12. **A line that ends in a widened foot ends *on* something.** Look at 6x for the contact
    or the turn before leaving it as a free end.
 
@@ -602,6 +611,17 @@ Traps, all of them real:
    lines moved 3-5 px fits as well or better. What carries such rows is the margin lines of the two fringed
    stripped shots (`--layers acid,acid1 --win 4`, the lines' x read on a plain stretch of the same metal), with
    the same lines across a real break as the control: there they break.
+   (g) **A thin metal on a diffusion as wide as itself, and the small tie boxes** (`eof` run 103, 2026-12-05,
+   review round 123). `tools/eof_hpair.py` counts the diffusion's own outline in the clean shot too, so its
+   counts there do not show the metal; `tools/eof_r103_flank.py` measures where the dark band north of the
+   metal begins (with the metal 3-5 px further north than the diffusion's outline alone; controls: plain metal
+   over field beside it, and a bare diffusion edge). It shows the north line only, and says nothing of a pad or
+   a contact. At a small tie box (a frame about 36 x 44 px round a bright spot) the metal shots alone cannot
+   show "no ring": the frame is a pad's size, and `eof_hpair.py --win 8` takes its north side for a line. Chip
+   2's stripped shot differs between copies of one mask feature (solid over two of four small boxes, green over
+   the other two): one copy read in it does not stand for the others. And a pad taken as the positive control
+   of a hole test must pass that test in the shot used (the end pad (14950,3831) fails the clean shot's
+   `tools/eof_hgreen.py` and passes chip 1's fringed shot's).
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far
@@ -711,6 +731,12 @@ Traps, all of them real:
    line's track; a corner reported one track off): read such a staircase on a view and by
    cuts across each arm (`tools/busl_both.py` tests both chips along a cut), not from the
    follower's corners (`busl` run 12, 2026-11-20; nothing drawn was affected).
+   **A thin metal whose centre line is dark for 80 px and which then "ends on a wide piece with no ring" has
+   not ended** (`eof` run 88, 2026-12-05). `tools/tl5_tracks.py h` on `tl4_w5068`'s centre line gave 81 px and
+   38 px "without metal in both"; the metal runs on 2,480 px. Look 300 px beyond in the clean shot's protected
+   band, and test the metal's whole width column by column (`tools/eof_hpair.py YN YS X0 X1`, the horizontal
+   form of `tools/eof_edgepair.py`): the 81 px were bars of 13, 12 and 10 px over a lengthwise edge under the
+   metal's north half.
    **A metal that runs toward a pad on the pad's own line need not end on it** (`bl0` run 3 round 4, `cdp2`
    round 4, 2026-11-20; R26). A thin metal lying lengthwise on a poly column, or running toward a pad on the
    pad's own x, was taken to end on the pad; it turned away or stopped 20-40 px short, and the pad's metal
@@ -754,6 +780,11 @@ Traps, all of them real:
    same as the strip's other edge line under the same plate; a gap between two polys is two edge lines with
    plain ground between (16-28 px in `tl4`). `?P` items "hidden by a pad's outline" elsewhere may be of this
    kind (both of `tl4`'s were, and are firm).
+   **A poly "seen and not drawn" beside a drawn box is checked for a join with a drawn poly before it is left
+   out** (`eof` run 95, 2026-12-05, review round 113): the row y 3783-3802 beside gate C's foot in `tr1`'s cell
+   was listed as another transistor "not read"; it is that foot run on, and its gate is a drawn net. Likewise a
+   diffusion added on a reviewer's word is surveyed all round before it is drawn (the west VSS box's arm had a
+   gate on its far side).
 33. **Two pads on one line of sight are not thereby on one poly, and a through line is not
    straight because it is straight further on.** `ur` joined two pads 210 px apart at the same y
    across open field (it would have joined two unrelated nets), and drew the left array's through
