@@ -5828,39 +5828,40 @@ N M 9500,2684 tl4_w5068
 # between its two end pads (11652,3833) and (14950,3831): tools/eof_hpair.py 3822 3844 11640 15000 --win 5 (the two
 # edge lines 26 px or more apart on a run of ten or more columns in both chips only at the two pads).
 # Where neither metal shot shows the metal's body anywhere across its width for 14 px or more (tools/eof_hpair.py
-# 3822 3844 12296 15000: "no shot has a bright body") the stretch is ?M (trap 27): fourteen stretches, over framed
-# boxes and poly columns of the four cells; chip 2 shows both edge lines of the metal on most columns of each
-# (notes, "Run 88"). The far part carries the name eof_w14953, so that tools/unsure.py lists the join.
+# 3822 3844 12296 15000: "no shot has a bright body") the stretch was drawn ?M by run 88 (trap 27, first tracing):
+# fourteen stretches, over framed boxes and poly columns of the four cells. Run 103 re-read each at its own place
+# (trap 27 (a)-(d): tools/eof_r103_row.py, tools/eof_r103_flank.py; notes, "Run 103") and they are plain metal
+# since: each line below says what carries it. The far part keeps the name eof_w14953 (an alias of tl4_w5068).
 # Views r88_m1, r88_m2 (3.9x, four shots), r88_moA, r88_moB (the four cells side by side), r88_f1, r88_f2 (3.4x),
 # r88_p1, r88_p2, r88_d1, r88_d2 (4.1-4.4x, four shots); survey.md, "Run 88".
 M 12308,3833 x12474 w=12               # on from run 87's end (12310); over the cell's strip x 12322-12340 and poly column x 12348-12372 (bars under 14 px)
-?M 12470,3833 x12509 w=12              # cell 1: over a framed box (12472-12497, 3820-3832) and a poly column's edge
+M 12470,3833 x12509 w=12               # was ?M (run 88): over the west gate's tie box and gate A's south column's edge: the south edge line is the metal's own (the clean shot has none), found in chip 2 on all but 2-7 columns; no pad, no hole (run 103, kind a)
 M 12505,3833 x12584 w=12
-?M 12580,3833 x12620 w=12              # cell 1: over the small framed box (12596-12612, 3816-3832); no pad: no contact (Ambiguity 289)
+M 12580,3833 x12620 w=12               # was ?M (run 88): over the lobe's end and the node gate's small tie box: both lines the metal's own west of the box's frame, the south one over the box (the clean shot has neither); no pad; the clean shot's green block is the box's floor: chip 1's fringed shot and chip 2's stripped shot are solid there (Ambiguity 289 settled; run 103, kind b)
 M 12616,3833 x12731 w=12
-?M 12727,3833 x12746 w=12
+M 12727,3833 x12746 w=12               # was ?M (run 88): over the edge of the east tie box's window and the poly column's west edge (two lines 10 px apart): the lobe beneath has lines of its own at the metal's y, so eof_hpair.py does not show the metal; the north dark band begins at y 3818 in both metal shots as on plain metal, 4-5 px north of the lobe's own line (tools/eof_r103_flank.py; Ambiguity 316; run 103, kind c)
 M 12742,3833 x12820 w=12
-?M 12816,3833 x12859 w=12              # cell 2: over the poly column (cell 1's x 12348-12372, 13-12 px there)
+M 12816,3833 x12859 w=12               # was ?M (run 88): over the poly column of the node gate's second way out: both lines the metal's own on 32 of 39-40 columns in chip 2, 31 in chip 1, none in the clean shot (run 103, kind d)
 M 12855,3833 x12952 w=12
-?M 12948,3833 x12985 w=12              # cell 2: as 12470-12509
+M 12948,3833 x12985 w=12               # was ?M (run 88): over the west gate's tie box and gate A's south column's edge: the south edge line is the metal's own (the clean shot has none), found in chip 2 on all but 2-7 columns; no pad, no hole (run 103, kind a)
 M 12981,3833 x13059 w=12
-?M 13055,3833 x13095 w=12              # cell 2: as 12580-12620
+M 13055,3833 x13095 w=12               # was ?M (run 88): over the lobe's end and the node gate's small tie box: both lines the metal's own west of the box's frame, the south one over the box (the clean shot has neither); no pad; the clean shot's green block is the box's floor: chip 1's fringed shot and chip 2's stripped shot are solid there (Ambiguity 289 settled; run 103, kind b)
 M 13091,3833 x13208 w=12
-?M 13204,3833 x13222 w=12
+M 13204,3833 x13222 w=12               # was ?M (run 88): over the edge of the east tie box's window and the poly column's west edge (two lines 10 px apart): the lobe beneath has lines of its own at the metal's y, so eof_hpair.py does not show the metal; the north dark band begins at y 3818 in both metal shots as on plain metal, 4-5 px north of the lobe's own line (tools/eof_r103_flank.py; Ambiguity 316; run 103, kind c)
 M 13218,3833 x13297 w=12
-?M 13293,3833 x13335 w=12              # cell 3: over the poly column
+M 13293,3833 x13335 w=12               # was ?M (run 88): over the poly column of the node gate's second way out: both lines the metal's own on 32 of 39-40 columns in chip 2, 31 in chip 1, none in the clean shot (run 103, kind d)
 M 13331,3833 x13427 w=12
-?M 13423,3833 x13463 w=12              # cell 3: as 12470-12509
+M 13423,3833 x13463 w=12               # was ?M (run 88): over the west gate's tie box and gate A's south column's edge: the south edge line is the metal's own (the clean shot has none), found in chip 2 on all but 2-7 columns; no pad, no hole (run 103, kind a)
 M 13459,3833 x13535 w=12
-?M 13531,3833 x13574 w=12              # cell 3: as 12580-12620
+M 13531,3833 x13574 w=12               # was ?M (run 88): over the lobe's end and the node gate's small tie box: both lines the metal's own west of the box's frame, the south one over the box (the clean shot has neither); no pad; the clean shot's green block is the box's floor: chip 1's fringed shot and chip 2's stripped shot are solid there (Ambiguity 289 settled; run 103, kind b)
 M 13570,3833 x13684 w=12
-?M 13680,3833 x13699 w=12
+M 13680,3833 x13699 w=12               # was ?M (run 88): over the edge of the east tie box's window and the poly column's west edge (two lines 10 px apart): the lobe beneath has lines of its own at the metal's y, so eof_hpair.py does not show the metal; the north dark band begins at y 3818 in both metal shots as on plain metal, 4-5 px north of the lobe's own line (tools/eof_r103_flank.py; Ambiguity 316; run 103, kind c)
 M 13695,3833 x13904 w=12               # cell 4's poly column: bars of 11 and 12 px
-?M 13900,3833 x13939 w=12              # cell 4: as 12470-12509
+M 13900,3833 x13939 w=12               # was ?M (run 88): over the west gate's tie box and gate A's south column's edge: the south edge line is the metal's own (the clean shot has none), found in chip 2 on all but 2-7 columns; no pad, no hole (run 103, kind a)
 M 13935,3833 x14014 w=12
-?M 14010,3833 x14053 w=12              # cell 4: as 12580-12620
+M 14010,3833 x14053 w=12               # was ?M (run 88): over the lobe's end and the node gate's small tie box: both lines the metal's own west of the box's frame, the south one over the box (the clean shot has neither); no pad; the clean shot's green block is the box's floor: chip 1's fringed shot and chip 2's stripped shot are solid there (Ambiguity 289 settled; run 103, kind b)
 M 14049,3833 x14163 w=12
-?M 14159,3833 x14179 w=12
+M 14159,3833 x14179 w=12               # was ?M (run 88): over the edge of the east tie box's window and the poly column's west edge (two lines 10 px apart): the lobe beneath has lines of its own at the metal's y, so eof_hpair.py does not show the metal; the north dark band begins at y 3818 in both metal shots as on plain metal, 4-5 px north of the lobe's own line (tools/eof_r103_flank.py; Ambiguity 316; run 103, kind c)
 M 14175,3833 x14950 w=12               # plain to the end pad: no stretch of 14 px without a body in both chips
 N M 14600,3833 eof_w14953
 @alias tl4_w5068 eof_w14953
@@ -6639,7 +6640,7 @@ P 13305,3876:13349,3899                # cell 3: the same at x - 477 (rows y 383
 # ================================================================ run 97, pieces ge14125, ge13647, m13773, m13296 (2026-12-05)
 # The cell's east gate and gate X's wire (Not done item 1 (a), (b) after run 96), in tr1's cells 4 and 3:
 #   eof_w14125 = NOT eof_w14088        cell 4      (eof_w13647 = NOT eof_w13610 in cell 3)
-# and that node is gate X of the cell's west gate (eof_w13773 / eof_w13296: aliases, joined through two ?M each).
+# and that node is gate X of the cell's west gate (eof_w13773 / eof_w13296: aliases; the two stretches of each, ?M until run 103, are plain metal since).
 # The drain of round 112's transistor t (14126,3792) runs on south under a load plate (an L: x 14090-14154,
 # y 3853-3905, with a wing east to x 14194) into a contact box under the lower rail (VCC by structure). Its lobe
 # east under tl4_w5068's thin metal ends in a buried-contact box through which a poly column passes north-south:
@@ -6671,9 +6672,9 @@ M 14163,3698 x14196 w=32               # the pad's metal (dark outline x 14162-1
 # lines there, and the clean shot protected (pink north of the line beneath, tan south of it). No contact between
 # the pads (eof_hgreen.py 3693 3715 13760 14205: the two pads' holes and nothing else of a hole's size).
 M 13776,3704 x13856 w=18               # from gate X's pad east over rst_lat's second column (no contact)
-?M 13854,3704 x13892 w=18              # over the west gate's north box (13858-13888, 3680-3704): trap 27, first tracing; the north edge line is the metal's own on 20 of 35 columns (chip 2), the clean shot has none there
+M 13854,3704 x13892 w=18               # was ?M (runs 97, 100, 102): over the west gate's north box: the north edge line is the metal's own (the clean shot has none there), found in one chip or the other on all but runs of at most 7 columns; no pad, no hole (run 103, kind x)
 M 13890,3704 x13988 w=18               # over the node's wide part, gate Y's column and the VSS arm (no contact), field
-?M 13986,3704 x14024 w=18              # over the node gate's box (13991-14019, 3680-3704): trap 27; north line on 23 of 35 columns (chip 2), none in the clean shot
+M 13986,3704 x14024 w=18               # was ?M (runs 97, 100, 102): over the node gate's north box: the north edge line is the metal's own (the clean shot has none there), found in one chip or the other on all but runs of at most 7 columns; no pad, no hole (run 103, kind x)
 M 14022,3704 x14170 w=18               # over rst_lat's and gate C's columns and the east VSS box's neck (no contact: u1), bright from x 14110, into the east pad
 @alias eof_w14125 eof_w13773
 # --- piece ge13647: cell 3's east gate = cell 4 at -477 (the plate at -478): read at its own place (px.py col 13707,
@@ -6693,9 +6694,9 @@ C 13700,3699 s=12x12                   # green hole (13695-13706, 3695-3706) in 
 M 13686,3698 x13719 w=32
 # --- piece m13296: cell 3's metal (eof_hpair.py 3693 3715 13323 13683 --win 2: both lines on 294 of 361 columns in chip 2)
 M 13299,3704 x13379 w=18
-?M 13377,3704 x13415 w=18              # over the west gate's north box (13381-13411)
+M 13377,3704 x13415 w=18               # was ?M (runs 97, 100, 102): over the west gate's north box: the north edge line is the metal's own (the clean shot has none there), found in one chip or the other on all but runs of at most 7 columns; no pad, no hole (run 103, kind x)
 M 13413,3704 x13511 w=18
-?M 13509,3704 x13547 w=18              # over the node gate's box (13512-13538)
+M 13509,3704 x13547 w=18               # was ?M (runs 97, 100, 102): over the node gate's north box: the north edge line is the metal's own (the clean shot has none there), found in one chip or the other on all but runs of at most 7 columns; no pad, no hole (run 103, kind x)
 M 13545,3704 x13693 w=18
 @alias eof_w13647 eof_w13296
 # ================================================================ run 98, pieces y13913, y11197, c13610, c14088 (2026-12-05)
@@ -6816,7 +6817,7 @@ D 13033,3767:13067,3800                # the node on south under the rail
 D 13041,3796:13059,3820                # the strip in the open between rail and thin metal
 D 13041,3816:13069,3850                # the lobe under tl4_w5068's thin metal (clean shot tan, c2)
 D 13065,3815:13086,3831                # the lobe's east end into the small box (interior tan x 13074-13086 at y 3823)
-B 13071,3814:13087,3832                # the small box: the load's tie (Ambiguity 289's box at +477: the thin metal's contact is not excluded there; eof_hgreen.py 3826 3840 12780 13250 --reach 6: the box's floor (13073-13085, 3826-3831), as cell 4's)
+B 13071,3814:13087,3832                # the small box: the load's tie (Ambiguity 289's box at +477: no contact of the thin metal on it: run 103, Ambiguity 289 settled; eof_hgreen.py 3826 3840 12780 13250 --reach 6: the box's floor (13073-13085, 3826-3831), as cell 4's)
 P 13007,3726:13028,3818                # gate A's column: free north end y ~3726 (a closed U in both metal shots, v1), the gate under the rail, on south to its foot
 P 12982,3807:13028,3818                # its foot west
 P 12982,3807:12999,3860                # and south under the thin metal into the west gate's plate (its east wing)
@@ -6899,9 +6900,9 @@ N D 13170,3830 eof_w13170
 # columns in chip 2, 243 in chip 1; no hole between the pads: eof_hgreen.py 3693 3715 12805 13250, two slivers at the
 # boxes' west rims as in cell 4)
 M 12821,3704 x12901 w=18               # from gate X's pad east over the second enable's column (no contact)
-?M 12899,3704 x12937 w=18              # over the west gate's north box (12903-12933): trap 27, first tracing (no shot has both lines on x 12902-12909)
+M 12899,3704 x12937 w=18               # was ?M (runs 97, 100, 102): over the west gate's north box: the north edge line is the metal's own (the clean shot has none there), found in one chip or the other on all but runs of at most 7 columns; no pad, no hole (run 103, kind x)
 M 12935,3704 x13033 w=18               # over the node's wide part, gate Y's column and the VSS arm (no contact), field
-?M 13031,3704 x13069 w=18              # over the node gate's box (13036-13064): trap 27 (no shot has both lines on x 13054-13061)
+M 13031,3704 x13069 w=18               # was ?M (runs 97, 100, 102): over the node gate's north box: the north edge line is the metal's own (the clean shot has none there), found in one chip or the other on all but runs of at most 7 columns; no pad, no hole (run 103, kind x)
 M 13067,3704 x13215 w=18               # over the enable's and gate C's columns and the east VSS box's neck (no contact), into the east pad
 @alias eof_w13170 eof_w12818
 # ================================================================ run 101, pieces e3420, d3463, t3550, e3463 (2026-12-05)
@@ -6983,7 +6984,7 @@ D 12556,3767:12590,3800                # the node on south under the rail
 D 12564,3796:12582,3820                # the strip in the open between rail and thin metal
 D 12564,3816:12592,3850                # the lobe under tl4_w5068's thin metal (clean shot tan, c2)
 D 12588,3815:12609,3831                # the lobe's east end into the small box (interior tan x 12597-12607 at y 3823)
-B 12594,3814:12610,3832                # the small box: the load's tie (run 88's box (12596-12612, 3816-3832), Ambiguity 289: the thin metal's contact is not excluded there; eof_hgreen.py 3826 3840 12303 12773 --reach 6: the box's floor (12598-12611, 3821-3830), as cell 2's)
+B 12594,3814:12610,3832                # the small box: the load's tie (run 88's box (12596-12612, 3816-3832), Ambiguity 289: no contact of the thin metal on it: run 103, Ambiguity 289 settled; eof_hgreen.py 3826 3840 12303 12773 --reach 6: the box's floor (12598-12611, 3821-3830), as cell 2's)
 P 12530,3726:12551,3818                # gate A's column: free north end y ~3726 (a closed U in both metal shots, v1), the gate under the rail, on south to its foot
 P 12505,3807:12551,3818                # its foot west
 P 12505,3807:12522,3860                # and south under the thin metal into the west gate's plate (its east wing)
@@ -7064,8 +7065,8 @@ N D 12693,3830 eof_w12693
 # the two boxes' rims and at column edges, the largest (12417-12424, 3693-3703) and (12549-12554, 3693-3709) at the
 # boxes' west rims, where cells 2 and 4 have them too, and the east pad's hole)
 M 12344,3704 x12424 w=18               # from gate X's pad east over the second enable's column (no contact)
-?M 12422,3704 x12460 w=18              # over the west gate's north box (12426-12456): trap 27, first tracing (no shot has both lines on x 12448-12456)
+M 12422,3704 x12460 w=18               # was ?M (runs 97, 100, 102): over the west gate's north box: the north edge line is the metal's own (the clean shot has none there), found in one chip or the other on all but runs of at most 7 columns; no pad, no hole (run 103, kind x)
 M 12458,3704 x12556 w=18               # over the node's wide part, gate Y's column and the VSS arm (no contact), field
-?M 12554,3704 x12592 w=18              # over the node gate's box (12559-12587): trap 27 (chip 2 lacks a line on x 12556-12563; drawn as its copies in cells 2, 3, 4)
+M 12554,3704 x12592 w=18               # was ?M (runs 97, 100, 102): over the node gate's north box: the north edge line is the metal's own (the clean shot has none there), found in one chip or the other on all but runs of at most 7 columns; no pad, no hole (run 103, kind x)
 M 12590,3704 x12738 w=18               # over the enable's and gate C's columns and the east VSS box's neck (no contact), into the east pad
 @alias eof_w12693 eof_w12341
