@@ -315,10 +315,9 @@ tl4_w5068      M      8345-8350,2684           in   piece w5068e: from tc1's bus
 vcc            M      14925,3914-3962          -    piece inv14845: the same rail runs on east
 # (run 89's ports vss M (14836,3742-3790), vcc M (14800,3914-3962), eof_w14708 M (14660,3434-3446) and eof_w14604 D (14580-14636,3740) are no ports since run 90: the rails and the thin metal are drawn on west, and eof_w14604's gate group is drawn)
 # run 90: pieces nor14604, sela, selb, t14415, t14155 (eof_w14604 = NOR(eof_w14566, eof_w14652); the wide transistors T2 and T3 on eof_w14708)
-vss            M      14506,3742-3790          -    piece nor14604: the top-right row's upper rail, drawn x 14506-14924; it runs on west (its lower edge steps up west of x 14505), not followed
-vcc            M      14590,3914-3962          -    piece nor14604: the top-right row's lower rail, drawn x 14590-14925; it runs on west
-eof_w14477     P      14383-14398,3628         in   piece t14415: T2's south side: the poly column from the pad (14387,3592) runs on south under a metal y 3628-3645 toward a box at about (14390,3695) north of the upper rail
-eof_w14149     P      14253-14267,3588         in   piece t14155: T3's south side: the poly column beside the pad (14236,3549) runs on south under two metals toward a box at about (14261,3692) north of the upper rail
+vss            M      14240,3742-3790          -    pieces nor14604, inv14149: the top-right row's upper rail, drawn x 14240-14924 (run 94: on west from x 14506, full width); it runs on west, not followed
+vcc            M      14240,3916-3964          -    pieces nor14604, inv14149: the top-right row's lower rail, drawn x 14240-14925 (run 94: on west from x 14590); it runs on west
+# (run 90's ports eof_w14477 P (14383-14398,3628) and eof_w14149 P (14253-14267,3588) are no ports since run 94: both columns are drawn into their inverters' output boxes)
 # (run 90's ports eof_w14708 M (14140,3434-3446), eof_w14566 M (14230,3327-3339) and eof_w14652 M (14230,3283-3296) are no ports since run 91: the three metals are drawn on west)
 # run 91: pieces w14708w, w14708n, vsdrv, selaw, selbw (eof_w14708 to the small cell beside the die marking, where vsync_drv_in comes out; the two selects to pads west of the wide band)
 # (run 91's ports eof_w14566 M (11212,3326-3340) and eof_w14652 M (11192-11206,3262) are no ports since run 93: both metals are drawn on to tc1's bus lines)
@@ -332,3 +331,7 @@ tc1_o4020      M      8345-8350,2641           in   piece o4020e: from tc1's bus
 tc1_m7056      M      8345-8350,2597           in   piece m7056e: from tc1's bus metal y 2597 (M 7850,2597 x8350; tc1's port (8350,2591-2604)); select B of the VSYNC switch; tc1_o3740 if tc1's join J6 holds
 c4l_l3         M      8345-8350,2554           in   piece c4l3e: from tc1's bus metal y 2554 (M 7894,2553 x8350; tc1's port (8350,2546-2560)); the driver is tl4's strong inverter
 c4l_l3         P      12126-12146,3650         out  piece c4l3s: the poly column's south end on tr1's port tr1_w12135 (P 12124-12146,3650): the input of tr1's gate B
+
+# run 94: pieces inv14149, inv14477, in14300, in14430 (the VSYNC switch's two other inputs: two inverters, and their inputs back to tr1's cells 3 and 4)
+eof_w13519     D      13514-13536,3740         in   piece in14300: the node of tr1's cell 3 south of the buried-contact box (13512-13538,3680-3704), on south under the row's upper rail between a gate column x 13486-13506 and cdp4_w10808's column x 13550-13570; its gates are not drawn
+eof_w13995     D      13994-14016,3740         in   piece in14430: the same node of tr1's cell 4 south of the box (13991-14019,3680-3704), between a gate column x 13963-13983 and rst_lat's column x 14033-14054; its gates are not drawn
