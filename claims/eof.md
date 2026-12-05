@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-05 02:11 +0000 |
-| Region | 12300-12520 x 3650-3920; 12500-15000 x 3660-3860; 14180-15000 x 3380-3660; 14780-14930 x 3860-3975; 13150-14180 x 3380-3560; 14500-14780 x 3860-3980; 14200-14600 x 3260-3380 |
-| What | eof run 90 (follow task 'from latch a on to VSYNC', item 1): eof_w14708's thin metal west along y 3440 from x 14660 with the two more wide transistors on it (gates, south sides), and the gate group under the upper rail at x 14500-14720 that drives T's gate eof_w14604, as far as a batch goes |
+| Region | 12300-12520 x 3650-3920; 12500-15000 x 3660-3860; 14180-15000 x 3380-3660; 14780-14930 x 3860-3975; 13150-14180 x 3380-3560; 14500-14780 x 3860-3980; 14200-14600 x 3260-3380; 11150-14230 x 3240-3360 |
+| What | eof run 91 (follow task 'from latch a on to VSYNC', item 1 a, d, e): eof_w14708's thin metal west of x 14140 to its end near (13210,3417); select A's and select B's thin metals (y 3333, y 3290) west of x 14230 to their ends near x 11650 and the hop under the wide band, as far as a batch goes |
 | Branch | eof |
 | Status | tracing (part merged 71ff59c at 2026-12-05 04:52 +0000) |
