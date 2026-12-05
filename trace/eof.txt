@@ -6740,7 +6740,7 @@ M 11198,3364 y6305 x11022 w=18         # the metal south: edge lines x 11187 / x
 M 11027,6305 y6334 w=28                # its foot south onto the pad (chip 1's metal shot: ring, bright centre (11018-11028, 6320-6330), crescent north-east; chip 2 has a dark blot over the whole pad)
 P 11014,6309:11042,6348                # the pad's head (clean shot: edges x 11012-11014 and x 11044-11046, top y 6306-6308)
 C 11025,6325 s=12x12                   # hole x 11018-11032, y 6318-6332 in the clean shot (neutral to green, 154-181/158-174/94-105)
-P 11019,6340:11034,6362                # its poly south into a poly row y ~6356-6376 that runs on WEST (review round 118: orange to y 6372, ground from y 6384; the row orange x 11000-11030 at y 6366, under another metal from x ~10990): port here, not followed
+P 11019,6340:11034,6368                # its poly south into the east end of the poly row y 6360-6378 (review round 118: orange to y 6372, ground from y 6384); the row is drawn on west by run 99 (piece c8250): tc2's tc2_sr_c
 N M 11198,5000 eof_w13913
 # --- piece c13610: gate C of cell 3 from cell 1
 P 13601,3497:13618,3662                # gate C's column north from run 95's port to the row (px.py col 13608 3484 3664 4: salmon under the metals y 3594, y 3550, orange between; north end y ~3496)
@@ -6761,3 +6761,28 @@ P 12901,3535:12929,3565                # the west end pad's head
 C 12910,3549 s=12x12                   # bright centre x 12905-12914 in both metal shots; hole x 12904-12918, y 3543-3557 in the clean shot
 P 12906,3558:12924,3676                # its column south (px.py col 12912 3500 3720 5) to the north band of cell 2's box: port
 N M 13200,3550 eof_w14088
+# ===== run 99 (2026-12-05): gate Y's driver. eof_w13913 is rst_c, and so are tc2_sr_c and c4l_gab =====
+# The poly row that run 98's column (11019-11034, 6340-6362) joins is the row tc2 drew as tc2_sr_c (the clear of
+# the HSYNC latch tc2_sr) to its port (8250,6367). West of tc2's other port (6400,6370) its metal ends on a pad
+# (6186,6370); a poly row goes on to a pad (5711,6370), where two metals leave: one west along y 6371 to a corner
+# (4929,6371) and north onto tl4's thin metal of c4l_gab, one south on x 5713 onto lc1's metal of rst_c (gate 7's
+# output, lc1's port (5713,6900)). Four wiring pieces, no transistor, no uncertain item.
+# --- piece c8250: the row from tc2's port east to run 98's column
+P 8244,6360:11034,6378                 # poly row, edge lines y 6354-6361 and y 6378-6385 in both metal shots (eof_edges.py v X 6340 6395 at X = 8310, 9000, 9620, 10020, 10610, 10700); one straight row, no step (st_m.png, st_c.png); no sample of eof_rowpoly.py 6357 6378 7900 11044 4 reads field or pink; 34 metals cross it without a hole (xfield.py 8240 6340 11040 6392 --rows 6368: 39-50); no branch (eof_tee.py h 6357 6378 8240 11016: two hits under the middle of wide rails, trap 1)
+N P 9500,6369 rst_c
+# --- piece c6186: tc2's metal west of its port (6400,6370), pad B, the poly row, pad A
+M 6410,6370 x6180 w=20                 # the metal y 6360-6380 on west from tc2's M 7498,6370 x6400 over five poly columns (no hole: tl5_tracks.py h 6370 6170 6410) to pad B
+P 6166,6354:6208,6386                  # pad B's head (clean shot: salmon box x 6163-6212, y 6352-6388)
+C 6187,6370 s=12x12                    # ring and bright centre in both metal shots; green hole x 6178-6196, y 6362-6380 in the clean shot, pits in chip 2's stripped shot (p2.png)
+P 5722,6361:6170,6379                  # the poly row west: edge lines y 6355-6361 / y 6379-6385 (eof_edges.py v 6130, v 6060); poly in every open stretch and salmon under seven metals x 5756-6105 (eof_rowpoly.py 6360 6381 5700 6190 4; xfield.py 5725 6345 6172 6395 --rows 6370: 42-49); no branch (eof_tee.py h 6358 6381 5722 6168)
+P 5699,6355:5730,6385                  # pad A's head (clean shot: salmon box, hole x 5704-5719)
+C 5711,6370 s=12x12                    # ring and bright centre x 5707-5716 in both metal shots; green hole in the clean shot (173-181/172-182/97-114) (p1.png)
+# --- piece c5713: pad A's metal south onto lc1's rst_c
+M 5713,6364 y6906 w=16                 # thin metal x 5705-5721 (bright body x 5707-5718 at eleven cuts: eof_xw.py v 5713 ...) south from pad A over nine poly rows to lc1's M ... x5713 y6900 (port rst_c (5713,6900)); no stretch of 20 px without metal in both chips, no green under it (tl5_tracks.py v 5713 6376 6910)
+N M 5713,6600 rst_c
+# --- piece c4929: pad A's metal west to the corner (4929,6371) and north onto tl4's c4l_gab
+M 5717,6371 x4929 y6344 w=16           # metal y 6363-6379 west 790 px (no stretch of 20 px without metal, no green but pad A's hole: tl5_tracks.py h 6371 4915 5725); from x 5020 to the corner it lies on ur's poly row of lc_step without a contact; at the corner north as the thin metal x 4922-4936 into tl4's M 4967,5984 x4929 y6350 below its pad (4929,6323): ONE shallow bar y 6354-6361 across the leg (minimum 92-95 / 80-89 at y 6357: px.py col 4929 6338 6366 1; the poly row's north edge beneath), pink protected field under the leg in the clean shot (k1.png)
+N M 5300,6371 c4l_gab
+@alias rst_c tc2_sr_c
+@alias rst_c c4l_gab
+@alias rst_c eof_w13913

@@ -10,7 +10,9 @@ stripped shot and chip 1's clean shot, and a class per shot:
                  green < 135), g plain ground (blue >= 80, green >= 135), ? neither
   chip-1 metal:  M (red > 177, green > 128), d dark (red < 100), p (green < 100), g (green >= 110), ?
   chip-2 stripped: p red - green >= 25, f red - green < 10, ? between
-  clean:         P poly under metal, cream or salmon (red > 170, red - green >= 30), o open poly, dark
+  clean:         P poly under metal, cream or salmon (red > 170, red - green >= 30, green - blue >= 18:
+                 without the last, pink field under a metal read P too and a break under a metal could
+                 not show; corrected in run 99, 2026-12-05), o open poly, dark
                  red-brown (red < 150, red - green >= 10, blue < 80), k pink (red > 170, green - blue
                  < 18), G greener than red, ? other
 A break in the row is a stretch that reads ground / field in the shots where the row is open
@@ -33,7 +35,7 @@ def main():
         r, g, b = v[0]; k2 = 'M' if r > 177 and g > 128 else 'd' if r < 115 else 'p' if b < 70 and g < 135 else 'g' if b >= 80 and g >= 135 else '?'
         r, g, b = v[1]; k1 = 'M' if r > 177 and g > 128 else 'd' if r < 100 else 'p' if g < 100 else 'g' if g >= 110 else '?'
         r, g, b = v[2]; ka = 'p' if r - g >= 25 else 'f' if r - g < 10 else '?'
-        r, g, b = v[3]; kc = 'P' if r > 170 and r - g >= 30 else 'o' if r < 150 and r - g >= 10 and b < 80 else 'k' if r > 170 and g - b < 18 else 'G' if g > r else '?'
+        r, g, b = v[3]; kc = 'P' if r > 170 and r - g >= 30 and g - b >= 18 else 'o' if r < 150 and r - g >= 10 and b < 80 else 'k' if r > 170 and g - b < 18 else 'G' if g > r else '?'
         s = k2 + k1 + ka + kc
         if (k2 in 'pM') and (k1 in 'pM') and kc in 'Po' and (ka == 'p' or k2 == 'M' or kc == 'P'):
             ok += 1; continue

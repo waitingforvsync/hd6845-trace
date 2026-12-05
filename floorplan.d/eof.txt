@@ -297,6 +297,10 @@
 11633,3352:13930,3480   route  gate Y's track for tr1's four latches (eof_w13913) | from cell 4's pad (13909,3461) west along y 3463 with a tap for cell 3 (13347,3463), north on x 13172, west along y 3376 with taps at cells 2 and 1 to an end pad (11652,3376)
 11186,3361:11640,3388   route  the same net under the wide band | a poly row y 3367-3383 between the pads (11652,3376) and (11197,3376)
 11187,3364:11209,6315   route  the same net south, east of the central datapath | a metal x 11198 from the pad (11197,3376) to y 6305
-11010,6295:11209,6365   route  the same net's south end | west along y 6305 to a pad (11025,6325) whose poly joins a row going on west: the driver is not found
+11010,6295:11209,6365   route  the same net's south end | west along y 6305 to a pad (11025,6325) whose poly joins the row of rst_c in the central datapath's channel 2
+8244,6354:11040,6384   route  the reset copy rst_c east through the central datapath (to gate Y of tr1's latches) | a poly row y 6360-6378 from tc2's row (tc2_sr_c, the HSYNC latch's clear; port (8250,6367)) to the column under the pad (11025,6325)
+5699,6354:6410,6386   route  rst_c between its two pads west of tc2 | tc2's metal y 6370 on west to a pad (6187,6370), a poly row to the pad (5711,6370)
+5705,6364:5721,6906   route  rst_c north from its driver | a metal x 5713 from lc1's gate 7 output (lc1's port (5713,6900)) to the pad (5711,6370)
+4921,6344:5717,6379   route  rst_c west to the 4-bit counter's pass-gate line (c4l_gab) | a metal y 6371 from the pad (5711,6370) to a corner (4929,6371) and north onto tl4's thin metal below its pad (4929,6323)
 12420,3490:13620,3522   route  gate C of cell 3 from cell 1 (eof_w13610) | a pad (12434,3506) over a column out of cell 1, the track y 3506, a pad (13387,3506), a poly row under the next metal to cell 3's column
 12900,3495:14102,3566   route  gate C of cell 4 from cell 2 (eof_w14088) | a pad (12910,3549) over a column out of cell 2, the track y 3550, a leg north on x 13431, the track y 3506 east to the pad (14083,3549) on cell 4's column
