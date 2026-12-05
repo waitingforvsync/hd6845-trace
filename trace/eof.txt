@@ -6558,7 +6558,7 @@ D 13512,3704:13638,3740                # cell 3 (tan x 13544, 13586-13592, 13628
 # --- piece gw13945: cell 4's west gate
 D 13734,3738:13876,3780                # the band under the rail: diff A (tan x 13736-13772, with the rail's contact), gate X, diff B (tan x 13806-13820), gate rst_lat, the node (tan x 13850-13874)
 C 13744,3760 s=14x14                   # diff A's contact to the rail: bright patch (13734-13750, 3756-3764) in a dark ring in both metal shots, a green hole in all three stripped shots (clean (13746-13754, 3744-3751))
-D 13757,3708:13876,3742                # the active area north of the rail, from diff A's north part (x 13757-13768) to the node: north edge line y 3704-3709 from x 13750 to x 13859, across both columns
+D 13752,3708:13876,3742                # the active area north of the rail, from diff A's north part (x 13757-13768) to the node: north edge line y 3704-3709 from x 13750 to x 13859, across both columns
 D 13860,3684:13902,3716                # the node's wide part under the thin metal y 3696-3712 (clean shot tan x 13862-13902 at y 3706; x 13887-13900 at y 3690), with the box's floor
 B 13858,3680:13888,3704                # the node's north box (ring y 3678-3688, centre y 3690-3698, line y 3700-3704: the same rows as the node gate's box (14005,3692))
 P 13857,3663:13885,3688                # its poly cap in the open (orange y 3668-3678 in chip 2's metal shot; free north end, field north of y 3660)
@@ -6587,7 +6587,7 @@ N P 13828,3700 rst_lat
 # --- piece gw13468: cell 3 = cell 4 at -477
 D 13257,3738:13399,3780
 C 13266,3757 s=14x14
-D 13280,3708:13399,3742
+D 13275,3708:13399,3742
 D 13383,3684:13425,3716
 B 13381,3680:13411,3704
 P 13380,3663:13408,3688
@@ -6613,3 +6613,26 @@ P 13349,3728:13366,3792
 N P 13437,3660 eof_w13436
 N P 13308,3730 eof_w13296
 N P 13351,3700 cdp4_w10808
+# --- run 96, review round 115 (2026-12-05): one finding, checked in the photos and confirmed: the west gate has a
+# THIRD pull-down. The node gate's second way out (the west pad of the metal y 3883, its foot, a poly column north)
+# is the gate of a transistor between diff A's neck (vss) and a diffusion wire that runs east under tl4_w5068's
+# thin metal into the west gate's node (the "west end" of the lobe drawn before the review was that wire's end):
+#   eof_w13945 = NOT(eof_w13913 | (eof_w13773 & rst_lat) | eof_w13995)        cell 4
+#   eof_w13468 = NOT(eof_w13436 | (eof_w13296 & cdp4_w10808) | eof_w13519)    cell 3
+# the gate's net is the node only through the tab of the node gate's load tie (Ambiguity 303)
+D 13757,3776:13768,3826                # cell 4: diff A on south out of the rail as a neck (plain 163/117/80 .. 160/135/84 at x 13759-13762, y 3808 in chip 2's metal shot; clean tan at x 13762 to y 3795)
+D 13757,3822:13777,3850                # cell 4: wider under tl4_w5068's thin metal (clean tan x 13758-13776 at y 3834-3838; no hole)
+D 13756,3846:13820,3870                # cell 4: the neck's box (x 13755-13772: chip 2 167/128/85, clean green), on east under the column (bright 213/162/86 in the clean shot, a line y 3868-3874 across it) and the pocket east of it (x 13809-13818: 164/127/91, stripped 167/129/99): closed south by the foot and east by the pad
+D 13807,3838:13820,3852                # cell 4: the pocket on north to the wire (chip 2 plain 166-172/130-135/86-94 from y 3850; clean tan y 3838-3844 at x 13813)
+D 13758,3835:13860,3847                # cell 4: THE WIRE: a diffusion y ~3835-3847 under the thin metal's south half from the neck east under the column to the west gate's node (clean tan unbroken x 13807-13872 on the row y 3838, 200/173/134 at (13830,3839) against pink 179/126/118 at y 3833; a line y 3827-3830 north of it)
+P 13782,3829:13800,3880                # cell 4: the column of the node gate's second way out: cap y ~3830 (a line y 3828, salmon y 3836-3844), orange in the open y 3852-3896 in both metal shots; channel y 3835-3870
+P 13782,3876:13826,3899                # cell 4: its foot east into the west pad (13841,3880): orange without a line x 13784-13823 on the row y 3888 in both metal shots
+D 13280,3776:13291,3826                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
+D 13280,3822:13300,3850                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
+D 13279,3846:13343,3870                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
+D 13330,3838:13343,3852                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
+D 13281,3835:13383,3847                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
+P 13305,3829:13323,3880                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
+P 13305,3876:13349,3899                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
+# geometry, same review: the active area north of the rail begins at x ~13752 (drawn 13757); the link under the
+# notch is dark for 8-10 px at x 13714-13720 in both chips (an edge beneath it), and chip 1's notch begins at x 13705
