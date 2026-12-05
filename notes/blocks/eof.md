@@ -8812,6 +8812,61 @@ of the net is seen in the row: over the four cells and the gates east of them th
 **Not known:** what the four cells are (four copies at a pitch of 477 px: a four-bit structure, by its shape
 only); nothing of them is drawn, and whether the pull-down's far side `eof_w14845` leads to VSYNC is not known.
 
+### Run 89: `eof_w14845` is the inverse of `tl4_w5068`, and goes to one side of a wide transistor (pieces `inv14845`, `t14700`, `w14604`)
+
+Claim extended to 14180-15000 x 3380-3660 and 14780-14930 x 3860-3975 (2026-12-05 03:05 UTC). Survey and every number
+with its command: `cache/scratch/eof/survey.md` ("Run 89"); images `cache/scratch/eof/r89_*.png`. Commands run as
+`tools/t.sh eof ...`. Three pieces, one batch: three nets, two transistors, no uncertain item.
+
+**What was asked** (Not done, item 1): the far side of the row's last pull-down, `eof_w14845`, to its load and to what
+else drives it.
+
+**Piece `inv14845`: the load, and the way north.**
+
+| Part | Where | How it was read |
+|---|---|---|
+| the lobe under the thin metal | x 14825-14897, y 3824-3846 | protected tan in the clean shot (196/172/135) between a dark north edge (y 3822-3826: `px.py col 14887 3818 3890 2 all`, `col 14862 3816 3926 3`) and its east end x 14896 (`px.py row 3834 14880 14912 2 metal,acid1b`: pink field under the metal beyond). **No contact of the thin metal**: chip 2's stripped shot has a greenish spot with a dark dot at (14838,3832) (113/116/72), but chip 1's two stripped shots are solid there (179/166/83; 198/170/133, the lobe's own tan), both metal shots are bright without a ring (188-238) and the metal keeps its 12 px (`px.py row 3830`, `3833`, `3836 14822 14858 3 acid,acid1,acid1b,metal,metal1`; Ambiguity 292) |
+| the load | plate x 14806-14869, y 3854-3905 over the strip x 14823-14851 (W/L 28/51) | `px.py row 3878 14796 14906 3 metal,metal1,acid,acid1b`: poly (orange, 158-171/101-124/53-64 in chip 2) from x 14808 to x 14868 with two dark lines across it at x 14820-14823 and x 14850-14853 (the strip's edges) in all four shots; `px.py col 14838 3838 3916 3 all`: the channel y 3856-3904. The plate is isolated: `px.py col 14812` and `col 14862 3816 3926 3`: both flanks end at y 3853 and y 3905, with field north of the west flank (pink under the thin metal) and under the rail south of it, and the lobe's tan (no poly) north of the east flank. Views `r89_a1.png`, `r89_a2.png` (3.5x, four shots), `r89_b1.png`, `r89_b2.png` (5.4x) |
+| the load's supply | box x 14823-14884, y 3908-3959 under the row's lower rail; contact (14848,3939) | `px.py row 3940 14812 14912 3 metal,metal1,acid,acid1b`: clean shot tan x 14827-14881 between edges x 14821 and x 14885 (grey-khaki field under the rail east of it); a ring x 14830-14868 with a centre in both metal shots, pits at x 14836-14839 and x 14851-14857 in chip 2's stripped shot; `px.py col 14848 3900 3972 3`: ring y 3924-3954, the rail's edge lines y 3912 and y 3965. The rail is drawn x 14800-14925 only and labelled `vcc` **by structure** (guide, section 3: the rail the load is on; `tr1` labels the same rail's west end `vcc` the same way). With that the upper rail, `eof_r14900` since run 88, is the pull-downs' rail: `@alias vss eof_r14900` (Ambiguity 295) |
+| the load's tie | buried-contact box, outline x 14870-14902, y 3850-3882, plain centre x 14882-14892, y 3857-3872 | **the lobe enters it from the north**: `px.py col 14887 3818 3890 2 all`: in the clean shot the lobe's tan runs on from under the metal to y 3848 and turns greenish into the box's centre with no dark line (lowest 110/123/80), where at x 14862, between the strip and the box, the lobe's south edge is a dark line at y 3846 (52/53/21: `col 14862`). **The plate enters it from the west**: `px.py row 3865 14850 14906 2` and `row 3856`: between the plate's east flank (to x 14868) and the box's centre 10-12 px of dark (31-81 in chip 2, 42-80 in chip 1) with no plain ground, and field east and south of the box. Nothing else is near the box, and the plate has no other way out (Ambiguity 293) |
+| the drain on north | under the upper rail x 14831-14853; north of it a strip x 14832-14846, y 3712-3740 | `px.py row 3760 14815 14890 3 metal,metal1,acid1b`: clean shot tan (195/173/130) from the edge line x 14827-14830 to the gate's edge x 14854-14857, grey-khaki field west of it; `px.py col 14838 3640 3830 5 all`: the same tan from y 3740 to y 3795 and the strip on either side of the rail; north of the rail `px.py row 3725 14810 14862 3 metal,metal1,acid,acid1b`: plain and pinker than field between edge lines x 14828-14831 and x 14846-14849 (chip 2 165-174/123-131/77-83 against field 157-166/136-146/79-86 and the gate poly's 146/92/49; chip 2's stripped shot 172/135/97 against field 155/151/92): diffusion, not poly. Run 88 drew the box's west edge at the rail's north edge; the strip goes on (views `r89_c1.png`, `r89_c2.png`, 3.5x, four shots) |
+| the box at its top | outline x 14808-14850, y 3676-3720; plain centre x 14822-14834, y 3684-3694 | `textmap.py 14798 3644 14858 3742 2 --acid`; `px.py row 3690 14796 14850 3 all`: the centre plain in both metal shots (157-164/125-137/76-80; 137-157/123-133/63-69), not orange; `px.py col 14828`, `14833`, `14838 3682 3724 2 all`: south of the centre a line (y 3697-3701), a sliver (y 3702-3706), a weak line (y 3708-3710) and then the strip's diffusion with no field between; at y 3716 the strip is as wide as the box's inside (x 14826-14845, `px.py row 3716 14796 14856 3 all`) and narrows below y 3722. Views `r89_d1.png`, `r89_d2.png` (4.6x, four shots). A second box of the same build stands 222 px west (piece `w14604`) |
+| the poly neck and the pad | neck x 14818-14834, y 3654-3676; pad (14822,3634), poly x 14802-14842, y 3614-3654 | `px.py row 3662 14796 14850 3 all`: orange in both metal shots (150-162/103-114/46-64; 147-162/68-86/42-49) and in chip 2's stripped shot; `px.py col 14822 3600 3740 4 all`: the pad's ring y 3616-3628 and y 3644-3652 round a bright centre (203/151/97; 211/182/82) in both metal shots, a green hole in the clean shot (161/156/95, 145/150/84, 164/181/108). `eof_tee.py v 14818 14834 3656 3674`: no branch |
+| the pad's metal | 16 px, north on x 14814-14831 to y 3529, west along y 3521-3536 to the contact (14757,3528) | `follow.py 14822 3605 N`: corner (14807,3527), end (14749,3525); `px.py row 3570 14794 14840 2 metal,metal1,acid1b`: bright x 14815-14830 in both chips over pink (field) in the clean shot; `px.py col 14790 3504 3550 2`: the arm y 3523-3535, bright in chip 1 (185-222), dim and reddish in chip 2 at x 14787-14796 (120-164/82-110/56-62), where the clean shot is pink (protected field) and chip 2's stripped shot has the metal's pale green ghost (no poly): a blemish of chip 2. No metal north of the corner or east of it (`px.py col 14822 3488 3530 3`, `row 3529 14832 14850 3`), none west of the contact pad (`px.py row 3528 14724 14800 3`). Views `r89_e1.png`, `r89_e2.png` (3.9x, four shots) |
+| the contact on T's south side | box x 14737-14783, y 3510-3549; contact (14757,3528) | `px.py row 3528 14724 14800 3 all`, `col 14757 3494 3558 3 all`: ring and a bright centre x 14748-14763 in both metal shots, two pits in chip 2's stripped shot (`r89_e2.png`), darker specks in the clean shot's tan; the clean shot's tan runs from T's south band into the box without a line (y 3509-3545; the dark line at y 3510-3516 in the metal shots is the pad metal's own edge) |
+
+**Piece `t14700`: the wide transistor T.**
+
+| Part | Where | How it was read |
+|---|---|---|
+| the box and the gate row | box x 14632-14824, y 3453-3516; gate row y 3470-3494, drawn 3472-3492 (W/L 192/20) | `px.py col 14670 3410 3530 3 metal,metal1,acid,acid1b`: north band y 3455-3466, the gate (orange, 165-169/121-124/58-62) between edge lines at y 3467-3470 and y 3494-3497, south band y 3499-3514 (170-181/132-134/83-88, plain), field from y 3521; `px.py row 3458`, `row 3481`, `row 3502`: the box's edge lines at x 14630-14634 and x 14822-14826 in all three bands; the gate's poly runs on east to a free end at x 14838 (field from x 14846) and west to its pad. Views `r89_f1.png`, `r89_f2.png` (2.5x, four shots), `r89_g1.png`, `r89_g2.png` (3x) |
+| the gate's pad | (14604,3483); poly x 14588-14622, y 3466-3499 | `px.py col 14604 3456 3520 3 all`, `row 3481 14570 14860 4`: ring and bright centre in both metal shots (198-220/172-182; 192-221/149-203), a hole in the clean shot (125/144/75 to 66/74/45) and in chip 2's stripped shot; no poly north, south or west of the pad (field in the clean shot on each side) |
+| the north side | contact box x 14694-14737, y 3417-3457; contact (14710,3438) on the end pad of a thin metal y 3434-3446 | `px.py col 14708 3402 3472 3 all`, `row 3436 14672 14746 3 all`: ring x 14690-14732, y 3414-3459 round a bright centre in both metal shots, a pit in chip 2's stripped shot (62/55/46 at y 3435), tan with a greenish centre in the clean shot; the metal arrives from the west (bright x 14672-14687) and ends on the pad (dark, then ground east of x 14741). **The metal runs on west** (`follow.py 14680 3440 W`: 1,494 px, to an end at (13210,3417), contact candidates at (14584,3441), (14397,3441), (14216,3442), (14174,3442); a view at 0.8x, `r89_n1.png`: two more wide transistors of this build, x 14050-14260 and x 14310-14520, have their north contacts on it). Drawn to x 14660 only: port |
+
+**Piece `w14604`: T's gate.**
+
+| Part | Where | How it was read |
+|---|---|---|
+| the pad's metal | 14 px, x 14598-14611, from the pad (14604,3483) south to a pad (14603,3592) | `follow.py 14602 3510 S`: end (14605,3596), no corner; `px.py row 3520 14588 14622 2 metal,metal1,acid1b`; `px.py col 14607 3500 3716 4 all`: bright but for two bars where a poly row of another net (y 3538-3560, salmon in the clean shot, 212/174/123) crosses beneath: no contact there (the metal bright between the bars in both chips, no hole). The metal ends on both pads (no metal north of the upper pad: `px.py col 14604 3456 3520 3`) |
+| the lower pad | (14603,3592); poly x 14586-14622, y 3576-3612 | `px.py row 3592 14566 14640 3 all`: ring x 14587-14596 and x 14611-14623 round a bright centre x 14599-14608 in both metal shots (161-188/130-144; 165-219/131-206); **the hole is dark, not green, in the clean shot** (82-104/68-97/39-53) and dark in chip 2's stripped shot (77-108/50-83/38-51), where the pad's poly beside it is pale in both (178-219/124-165; 179-198/148): Ambiguity 294. Plain ground west and east of the pad |
+| the poly column | x 14598-14617, y 3612-3676 | `px.py col 14607 3500 3716 4 all`: orange without a break in both metal shots and chip 2's stripped shot (150-169/100-119/44-65); `px.py row 3640 14580 14632 3`; `eof_tee.py v 14598 14617 3616 3670`: no branch |
+| the box at its foot | outline x 14590-14625, y 3676-3710; plain centre x 14600-14617, y 3684-3694 | `px.py col 14607`: below the centre (156/134/81, 149/139/70) a line (y 3696-3700), a sliver (y 3704), a weak line (y 3708) and the diffusion from y 3712: the picture of the box (14829,3691) row for row; `px.py row 3690 14576 14640 3 all`: diffusion on both sides of the box (148/118/80 at x 14585; 155/114-126/76-87 at x 14630-14633; chip 2's stripped shot red over green by 22-27). Views `r89_i1.png` (3.1x), `r89_j1.png`, `r89_j2.png` (5x, four shots) |
+| the node it stands in | a diffusion north of the upper rail, x 14580-14636, y 3682-3740, on under the rail | `px.py col 14535`, `col 14632`, `col 14690 3655 3745 5 all`: an edge line across the whole group at y 3675-3680, field north of it (chip 2 154-162/131-143; its stripped shot red over green by -3 to 14) and diffusion south of it down to the rail (160-168/125-132/80-88; red over green by 15-26); `opendiff.py 14500 3640 14960 3745`. The node lies between two poly columns that cross this diffusion and the rail, x 14555-14577 (from a pad (14553,3635)) and x 14638-14660 (the south arm of the poly row y 3538-3560): **gates of a group that is not drawn** (`tr2`'s). Drawn between the two columns' edges down to the rail's north edge: port |
+
+**Result.** `eof_w14845` = NOT `tl4_w5068` (extracted; **marked**: `tools/unsure.py --equations eof_w14845` says DEPENDS, through the fourteen
+`?M` stretches of run 88 on the way to the pull-down's gate; the inverter itself has no uncertain item): pull-down
+t (14870,3756), W/L 46/20, on the row's upper rail; load t (14837,3880), W/L 28/51, on its lower rail. The node is
+also one side of **a wide transistor T**, t (14728,3482), W/L 192/20: gate `eof_w14604`, other side `eof_w14708`.
+`eof_w14604` is a node of an undrawn gate group under the upper rail (between its gate columns x 14555-14577 and
+x 14638-14660); `eof_w14708` is a thin metal that runs west along y 3440 for about 1,500 px with the north contacts
+of two more wide transistors of T's build on it. Full extraction: 2,470 nets, 4,973 transistors, 0 errors,
+0 warnings (1 net and 2 transistors more: `eof_w14604` and `eof_w14708` new, `eof_r14900` now an alias of `vss`);
+968 uncertain items and 78 nets joined only through uncertain items (unchanged); 1,498 equations, 1,169 firm
+(one more equation, not firm).
+**Not known:** what T is for. Three wide transistors with one side each on a common thin metal read as three
+switches onto one line (believed, from the shape only: nothing of the other two is drawn, and the line is not
+followed to its end); whether that line leads to VSYNC is not known.
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -9055,8 +9110,19 @@ Run 88: two ports for piece `w5068r`:
 
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
-| `eof_w14845` | D | (14833-14849, 3800) | ? | the far side of the row's last pull-down (gate `tl4_w5068`, channel (14870,3756)); the strip runs on south under the thin metal y 3833 into undrawn units of the row |
-| `eof_r14900` | M | (14836, 3742-3790) | ? | the row's upper rail at its east end (edge lines y 3740 and y 3793, its end at x ~14926); it runs on west, not followed; believed VSS (`tr1` labels its west end `vss`, by structure) |
+| `eof_w14845` | D | (14833-14849, 3800) | - | no port since run 89 (2026-12-05): the strip is drawn on south to its load (piece `inv14845`) |
+| `eof_r14900` | M | (14836, 3742-3790) | - | since run 89 an alias of `vss` (by structure: Ambiguity 295); the port is listed under run 89 as `vss` |
+
+Run 89: ports for pieces `inv14845`, `t14700`, `w14604` (run 88's two ports are no ports now: `eof_w14845` is drawn on
+from (14833-14849, 3800) to its load and to T, and the upper rail is `vss`):
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `vss` | M | (14836, 3742-3790) | - | the row's upper rail at its east end (run 88's `eof_r14900`, now an alias of `vss` by structure); it runs on west, not followed |
+| `vcc` | M | (14800, 3914-3962) | - | the row's lower rail, drawn x 14800-14925 for the load's contact (14848,3939); it runs on west |
+| `vcc` | M | (14925, 3914-3962) | - | the same rail runs on east |
+| `eof_w14708` | M | (14660, 3434-3446) | ? | the thin metal on T's north side (end pad (14710,3438)); it runs on west about 1,500 px to (13210,3417) by the follower, with the north contacts of two more wide transistors on it (not drawn) |
+| `eof_w14604` | D | (14580-14636, 3740) | in | T's gate net: the node between two undrawn gate columns (x 14555-14577, x 14638-14660) north of the upper rail runs on south under the rail; its group is not drawn |
 
 ## Ambiguities
 
@@ -11846,6 +11912,35 @@ Run 88: two ports for piece `w5068r`:
    16 at the one where a box's own lines lie at the metal's y (x 12729-12744; its three copies were not run). Not
    done at any of them: the look for a pad and the hole test of trap 27 (c), (d). The net's one load found in the
    row, the last pull-down, hangs on all fourteen.
+292. **A spot in chip 2's stripped shot under `tl4_w5068`'s thin metal where it crosses `eof_w14845`'s lobe,
+   (14838,3832)** (run 89): greenish with a dark dot (113/116/72), the look of a contact's pit in that shot. Read as
+   no contact: chip 1's two stripped shots are solid there (179/166/83; the lobe's tan 198/170/133), neither metal
+   shot has a ring or a dimmer centre (188-238), the metal keeps its 12 px, and a contact there would join the
+   inverter's input to its output. Run 88's reviewer saw no ring over the lobe either. Settled as far as the photos
+   go; listed because one shot disagrees.
+293. **Three buried-contact boxes in the open, drawn firm** (run 89): the load's tie (centre (14887,3865)), the box
+   that joins `eof_w14845`'s drain strip to its poly neck (centre (14828,3689)) and the box at the foot of T's gate
+   column (centre (14608,3689)). None lies under a metal, so chip 1's clean shot shows them in open colours. Each
+   has a heavy outline and a plain centre (not orange) in both metal shots, a poly arriving on one side (orange up
+   to the outline) and a diffusion on another (measured as diffusion beside the box, with no field between it and the
+   outline). The two wire boxes are the same build, row for row (centre, line, sliver, weak line, diffusion on the
+   south side), and the west one stands inside its diffusion (diffusion measured on both flanks). The weaker one is
+   the tie: the plate's poly is not seen entering it (10-12 px of dark between the plate's flank and the centre, no
+   plain ground), and that the lobe enters rests on the clean shot's missing line at the lobe's south edge at
+   x 14887 against the line it has at x 14862. The other reading of the tie, a plate tied to nothing, is not a
+   circuit; another die, or a copy of the build under a metal, would settle it (guide, trap 24).
+294. **The contact of T's gate metal on its lower pad (14603,3592)** (run 89): ring and bright centre in both metal
+   shots and the metal ends on the pad, but the hole is not green in chip 1's clean shot: it is dark there
+   (82-104/68-97/39-53) and dark in chip 2's stripped shot (77-108/50-83/38-51), beside pale pad poly in both. Drawn
+   as a contact (guide, trap 26: a real contact need not show the green hole; the second look is chip 2's stripped
+   shot). Without it T's gate would hang on nothing and the column's node would have one end.
+295. **The row's two rails at its east end are named `vss` and `vcc` from structure** (run 89): the lower one because
+   the load of `eof_w14845`'s inverter has its contact on it, the upper one (`eof_r14900` in run 88, kept as an
+   alias) because the pull-down has. Neither is followed to `tr1`'s labelled west end (x 11940-12330). On the upper
+   rail the centre-line test's stretches without metal (run 88's Not done) were looked at in three places
+   (`px.py row 3766 12746 12812`, `14306 14356`, `14438 14486 3 metal,metal1,acid1b`): each is a ring about 40 px
+   across with a dimmer centre over protected tan in the clean shot, the picture of the rail's own contact on a
+   diffusion beneath, not a gap. The rest of the rail, and all of the lower rail, are not read.
 
 ## Review
 

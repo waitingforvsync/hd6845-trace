@@ -310,5 +310,10 @@ rc_eq_r7       P      13340-13350,6814-6834    in   piece h1e: onto rdp1's row (
 tl4_w5068      M      8345-8350,2684           in   piece w5068e: from tc1's bus metal y 2684 (M 7852,2684 x8350; tc1's port at (8350,2684)); the driver is tl4's NOR
 # (run 87's port at (12310, 3827-3839) is no port since run 88: the thin metal is drawn on, piece w5068r)
 # run 88: piece w5068r (tl4_w5068's thin metal on through the top-right logic's row to its end pad (14950,3831) and the row's last pull-down)
-eof_w14845     D      14833-14849,3800         ?    piece w5068r: the far side of the row's last pull-down (gate tl4_w5068, channel (14870,3756)); the diffusion strip runs on south under the thin metal y 3833 into undrawn units of the row (tr2's)
-eof_r14900     M      14836,3742-3790          ?    piece w5068r: the upper rail of the top-right row at its east end (contact (14897,3757) on the pull-down's box); the rail runs on west, not followed; believed VSS (tr1 labels this rail's west end vss, by structure)
+# (run 88's ports eof_w14845 D (14833-14849,3800) and eof_r14900 M (14836,3742-3790) are no ports since run 89: the strip is drawn on to its load, the rail is vss)
+# run 89: pieces inv14845, t14700, w14604 (eof_w14845 = NOT tl4_w5068; the wide transistor T at (14728,3482) and its gate's wire)
+vss            M      14836,3742-3790          -    piece inv14845: the top-right row's upper rail at its east end (run 88's eof_r14900, an alias of vss by structure); it runs on west, not followed
+vcc            M      14800,3914-3962          -    piece inv14845: the top-right row's lower rail, drawn x 14800-14925 for the load's contact (14848,3939); it runs on west
+vcc            M      14925,3914-3962          -    piece inv14845: the same rail runs on east
+eof_w14708     M      14660,3434-3446          ?    piece t14700: the thin metal on the wide transistor T's north side (end pad (14710,3438)); it runs on west about 1,500 px to (13210,3417) by the follower, with the north contacts of two more wide transistors on it (not drawn)
+eof_w14604     D      14580-14636,3740         in   piece w14604: T's gate net, the node between two undrawn gate columns (x 14555-14577, x 14638-14660) north of the upper rail; it runs on south under the rail into a group that is not drawn (tr2's)

@@ -5873,3 +5873,71 @@ M 14836,3766 x14924 w=48               # the upper rail's east end, edge lines y
 N M 14880,3766 eof_r14900
 D 14833,3775:14849,3800                # the drain's strip south out of the rail (x 14832-14848 at y 3788: review round 105), on under the thin metal (port at y 3800)
 N D 14845,3790 eof_w14845
+
+# ================================================================ run 89, pieces inv14845, t14700, w14604 (2026-12-05)
+# What eof_w14845 (the far side of the row's last pull-down, run 88) is: the output of an inverter on tl4_w5068,
+# and where it goes: north to the south side of a wide transistor T.
+# --- piece inv14845: the load. South of the thin metal y 3833 the drain strip widens under the metal into a lobe
+# (x 14825-14897, protected tan in the clean shot), goes on south under a load plate (poly block x 14806-14869,
+# y 3854-3905, isolated: field west, north and south of both flanks) into a contact box under the row's lower rail
+# (ring in both metal shots, pits in chip 2's stripped shot). The plate's tie: a buried-contact box (outline
+# x 14870-14902, y 3850-3882, plain centre x 14882-14892, y 3857-3872) east of the plate, directly south of the
+# lobe's east end: the clean shot's tan runs from the lobe into the box without a line (col 14887; at x 14862 the
+# lobe's south edge is a dark line y 3846); between the plate's east flank and the box's centre 10-12 px of dark
+# without plain ground. No contact of the thin metal on the lobe (a spot at (14838,3832) in chip 2's stripped shot
+# only). Views r89_a1, r89_a2 (3.5x), r89_b1, r89_b2 (5.4x).
+D 14833,3796:14849,3826                # the drain strip on south from run 88's port (y 3800) to the lobe
+D 14825,3824:14897,3846                # the lobe under the thin metal (no contact of the metal)
+D 14823,3842:14851,3912                # the load strip: from the lobe south under the plate to the box under the lower rail
+P 14806,3854:14869,3905                # the load plate; channel x 14823-14851, 28 wide, 51 long
+P 14865,3854:14898,3878                # the plate's tab into the tie box
+D 14878,3842:14896,3876                # the lobe's east end south into the tie box
+B 14874,3850:14900,3880                # the tie box (outline x 14870-14902, y 3850-3882)
+D 14823,3908:14884,3959                # the load's contact box under the lower rail (clean shot tan x 14827-14881, edges x 14821, x 14885)
+C 14848,3939 s=24x18                   # ring y 3924-3954, x 14830-14868 in both metal shots; pits (14837,3940), (14854,3940) in chip 2's stripped shot
+M 14800,3938 x14925 w=48               # the row's lower rail here (edge lines y 3912 and y 3965); it runs on west and east: ports
+N M 14900,3938 vcc                     # by structure (guide, section 3): the load's rail; tr1 labels this rail's west end vcc
+N M 14860,3766 vss                     # the upper rail is then the pull-downs' rail: eof_r14900 is VSS by the same structure
+@alias vss eof_r14900
+# --- piece inv14845: north. The drain under the upper rail (x 14831-14853, tan in the clean shot between the edge line
+# x 14828 and the gate's edge x 14855) runs on NORTH out of the rail as a strip x 14832-14846 (plain and pinker than
+# field in chip 2's two shots) to a buried-contact box (outline x 14808-14850, y 3676-3720; plain centre x 14822-14834,
+# y 3684-3694), whose poly neck (x 14818-14834, orange) goes north to a pad (14822,3634) with a contact (ring and
+# bright centre in both metal shots, green hole in the clean shot). The pad's metal (16 px) runs north to y 3529 and
+# west to a contact (14757,3528) on a box that hangs south of transistor T's south band. Views r89_c1, r89_c2 (3.5x),
+# r89_d1, r89_d2 (4.6x), r89_e1, r89_e2 (3.9x).
+D 14832,3708:14848,3737                # the strip north out of the rail (joins run 88's box D 14833,3733:14927,3779)
+D 14814,3680:14846,3716                # the box's floor: the strip widens to x 14826-14845 at y 3716
+P 14818,3650:14834,3700                # the poly neck into the box
+B 14812,3678:14848,3712                # buried contact
+P 14802,3614:14842,3654                # the pad's poly
+C 14822,3635 s=14x14
+M 14822,3640 y3529 x14752 w=16         # the pad's metal: north (x 14814-14831), corner, west (y 3521-3536) to the contact pad
+D 14737,3510:14783,3549                # the contact box south of T's south band (clean shot tan from the band into the box, no line)
+C 14757,3528 s=24x16                   # ring and bright centre in both metal shots, two pits in chip 2's stripped shot, specks in the clean shot
+# --- piece t14700: the wide transistor T. One diffusion box x 14632-14824, y 3453-3516 (edge lines x 14632, x 14824
+# across all three bands), a gate row y 3470-3494 across it (W 192, L 20 drawn to the inside of the edge lines),
+# from a pad (14604,3483) west of the box to a free end x 14838 east of it. North band y 3455-3466 with a contact
+# box (14694-14737, 3417-3457) north of it on the end pad of a thin metal that runs on west along y 3440 (port):
+# eof_w14708. South band y 3499-3514: eof_w14845. Views r89_f1, r89_f2 (2.5x), r89_g1, r89_g2 (3x).
+D 14632,3453:14824,3516                # T's box
+P 14618,3472:14838,3492                # T's gate row; east end free at x 14838 (field beyond)
+P 14588,3466:14622,3499                # the gate's pad
+C 14604,3483 s=14x14                   # ring, bright centre both metal shots; hole in the clean shot and in chip 2's stripped shot
+D 14694,3417:14737,3457                # the north contact box
+C 14710,3438 s=22x14                   # ring x 14690-14732, y 3414-3459; pit in chip 2's stripped shot (14708,3434)
+M 14660,3440 x14712 w=12               # the thin metal y 3434-3446 ends on this pad; it runs on west (port x 14660): two more wide transistors' north sides are on it (not drawn)
+N M 14670,3440 eof_w14708
+# --- piece w14604: T's gate. The pad's metal (14 px) runs south over a poly row y 3538-3560 (another net's; no
+# contact: metal bright, salmon beneath) to a pad (14603,3592), whose poly column x 14598-14617 goes south to a
+# buried-contact box (outline x 14590-14625, y 3676-3710, plain centre x 14600-14617, y 3684-3694; the same build as
+# the box (14829,3691)) in the top of a diffusion that lies north of the upper rail between two undrawn gate
+# columns (x 14555-14577 and x 14638-14660) and runs on south under the rail (port y 3740). Views r89_h1, r89_h2
+# (3.1x), r89_i1 (3.1x), r89_j1, r89_j2 (5x).
+M 14605,3483 y3592 w=14                # pad to pad, x 14598-14611
+P 14586,3576:14622,3612                # the lower pad's poly
+C 14603,3592 s=14x14                   # ring and bright centre in both metal shots; a dark hole in both stripped shots (not green in the clean shot)
+P 14598,3608:14617,3700                # the column south into the box
+B 14592,3678:14624,3710                # buried contact
+D 14580,3682:14636,3740                # the node north of the rail, between the two gate columns' edges; it runs on south under the rail (port)
+N D 14608,3725 eof_w14604
