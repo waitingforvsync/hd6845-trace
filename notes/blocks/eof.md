@@ -67,7 +67,10 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   the master of cell 3 on `cdp4_w10808` is believed from position.
 - Full extraction with run 101: 2,486 nets, 5,021 transistors, 0 errors, 0 warnings; 1,172 of 1,513 equations
   firm; 990 uncertain items.
-- Review of run 101: REVIEW-LINE-PENDING
+- Review of run 101: round 121 (full, the four pieces, 25 images): no findings. One remark on the evidence at
+  the join of the pad (12585,3464)'s head and the column beside it (the two fringed stripped shots have a margin
+  line there, as at certain pad exits: the join rests on the clean shot and the metal shots), written into "Run
+  101". Not checked at 4x: the crossings over `c4l_l3`'s column and `rst_c`'s tap x 12473-12491 (text tools and 2x).
 
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
@@ -9787,7 +9790,7 @@ before by the cell's ties and `?M`, Ambiguity 314, and now also by the load ties
 | `tr1_w11960`'s column and pad | column x 11951-11973 from `tr1`'s port north to the pad: head (11940-11978, 3444-3479), contact (11956,3463) | rows col 11961; `px.py col 11961 3506 3530 3` (orange in chip 2); `px.py row 3616 11944 11978 2`; bright centre (11950-11962, 3453-3468) in a ring, the track from x 11985, no metal west; hole x 11951-11961, y 3458-3469 (`p11956.png`, 4x); flanks: none |
 | the west metal | y 3454-3472 from the pad east to the end pad (12585,3463), 630 px | `follow.py 12300 3462 W --gap 16`: end (11956,3461); `E`: end (12590,3463). `tl5_tracks.py h 3462 11930 13170`: bars at the poly columns (`c4l_l3`'s, `tr1_w12220`'s, `rst_c`'s) and the pads' rings; `eof_hgreen.py 3452 3473 11930 12600`: only the three pads' holes. Width: `px.py col 12300 3446 3478 2` |
 | the tap pad and its column | head (12375-12410, 3445-3479), contact (12390,3463); column x 12385-12405 south to y 3655 | bright centre (12383-12395, 3455-3468) in a ring, crescent x 12400-12408, the metal on both sides; hole x 12386-12396, y 3457-3469 (`p12391.png`, 4x). Column: rows col 12395 (pink under the track y 3420 north of the pad); `px.py col 12395 3484 3504 3`; `px.py row 3616 12376 12412 2`, `row 3490`; flanks: none. By position cell 1's west gate's enable column (cell 2's x 12862-12883 at -477) |
-| the end pad and the column beside it | head (12570-12606, 3446-3478), contact (12585,3464); column x 12603-12621 from y 3450 south to y 3655 | **The column is not under the pad: it leaves the head's east side** (`j3.png`, 4x in four shots; `j2.png`). Its north end is at y ~3448, with plain ground north of it (`px.py col 12611 3384 3500 4`: chip 2 152-166/117-140/82-89 on y 3436-3444, an edge y 3448-3452, orange from y 3456), so the pad is its only way out. The join: `px.py row 3454`, `3462`, `3470` over x 12588-12628 (four shots): in the clean shot the head's salmon (194-231/159-169) to x 12602, 175-184/158-167/113-130 at x 12604, 136-140/132-143/102-115 at x 12606, the column's open poly (dark red-brown) from x 12608, its east edge x 12618-12620, green field beyond: **no dark line between head and column**; in both metal shots the pad's ring is dark to x 12602-12604 and the column orange from x 12606, no ground between; `eof_tee.py v 12603 12621 3450 3650`: salmon on the west flank y 3450-3474 (the head), nothing else. Hole x 12582-12592, y 3459-3471. By position cell 1's node gate's enable column (cell 2's x 13079-13098 at -477) |
+| the end pad and the column beside it | head (12570-12606, 3446-3478), contact (12585,3464); column x 12603-12621 from y 3450 south to y 3655 | **The column is not under the pad: it leaves the head's east side** (`j3.png`, 4x in four shots; `j2.png`). Its north end is at y ~3448, with plain ground north of it (`px.py col 12611 3384 3500 4`: chip 2 152-166/117-140/82-89 on y 3436-3444, an edge y 3448-3452, orange from y 3456), so the pad is its only way out. The join: `px.py row 3454`, `3462`, `3470` over x 12588-12628 (four shots): in the clean shot the head's salmon (194-231/159-169) to x 12602, 175-184/158-167/113-130 at x 12604, 136-140/132-143/102-115 at x 12606, the column's open poly (dark red-brown) from x 12608, its east edge x 12618-12620, green field beyond: **no dark line between head and column**; in both metal shots the pad's ring is dark to x 12602-12604 and the column orange from x 12606, no ground between; `eof_tee.py v 12603 12621 3450 3650`: salmon on the west flank y 3450-3474 (the head), nothing else. **The two fringed stripped shots have a dark line at x 12603-12608 on these rows** (`px.py row 3462 12596 12614 2 acid,acid1`: 65-86/21-62/22-41 and 60/33-70/63-86; noted by review round 121): the line at the edge of the pad metal's margin (traps 4, 32), which the same shots have across the certain south exit of the tap pad's column (`px.py col 12395 3472 3492 2 acid,acid1`: 70-76/34-47/22 and 47-65/13-27/17-28 at y 3480-3484), so they do not decide and the join rests on the clean shot and the two metal shots. Hole x 12582-12592, y 3459-3471. By position cell 1's node gate's enable column (cell 2's x 13079-13098 at -477) |
 
 **No contact of another track on any of the nine columns**: `tl5_tracks.py h 3506 11930 13170`, `h 3594`, `h 3638`: the
 clean shot's holes on those three tracks are none over these columns (y 3594: only x 12261, `rst_lat`'s tap of
@@ -18701,6 +18704,53 @@ contacts on the columns (outside the region; the next run's).
 `connections identical` (2489 nets, 5021 transistors, 0 errors, 0 warnings before and after).
 
 Round 120: no findings that change a connection.
+
+### Round 121 (full review; run 101: pieces `e3420`, `d3463`, `t3550`, `e3463`)
+
+2026-12-05 14:19-14:35 UTC, one fresh agent on Claude Fable 5.2, the trace at 25da2cf7; 25 images in
+`cache/scratch/eof/review-121/`. Region 11930-13160 x 3395-3660.
+
+**Told to suspect:** the join between the end pad's head and the column beside it at (12600-12608, 3450-3478), read
+at 4x and from row profiles (one poly or two end to end; another poly on the pad); the pads (12217,3420),
+(12087,3550), (12651,3463), (12390,3463), where a short dim stretch and a dark line lie between the contact's ring
+and the track (traps 16, 30); that the pads (12651,3463) and (12651,3550) are on one poly column, that the track
+y 3550 ends on its pad and the track y 3506 over the column has no contact; the track y 3463 as two metals with a
+gap x 12591-12645 (trap 33), each continuous; the metal on both sides of the two tap pads; every crossing of the
+three tracks over another net's column and of the tracks y 3506, 3594, 3638 over the nine columns; each column
+from its pad to y 3655 without a break or a branch, and nothing north of its pad.
+
+**Checked and found correct** (its report): the join is one poly (raw 1 px rows of the clean shot fall from the
+head's salmon, to x 12604, into the column's open poly, from x 12609, with no minimum; the column's own west edge
+line, red 62 at x 12602 on rows 3486-3490, is absent on the junction's rows; no ground between in either metal shot;
+head and column share a top edge y ~3448, field north; no other poly leaves the pad; `j3.png`, 5x, four shots). The
+five pads with a crescent: each track is on its pad (the crescent metal-coloured in both chips, the line beyond it
+5-6 px, as wide as the bars at column edges and in line with the head's outline; `p12217.png`, `p11956.png` at 8x,
+`c12091.png`, `c12395.png`; at (11956,3463) the crescent is dim in chip 2 only, 108/79/34 against chip 1's
+206/185/99; at (12217,3420) the clean shot's band is 10 px on rows 3418-3426 and 6 px on row 3414). The tap pads:
+metal on both sides (`x12872.png`). The track y 3463: two metals, nothing on x 12592-12644 in either chip, the
+column open there and 15 px of field between it and the head of the pad (12651,3463). Each track continuous
+(`tl5_tracks.py h`; strips `t3420w/e`, `t3463w/e`, `t3550`), no metal beyond the ends or leaving a pad north or
+south. The column x 12646-12665: one poly under both pads and on to y 3655, no contact under y 3506. Crossings:
+`eof_hgreen.py` over the full width of y 3420, 3463, 3550, 3506, 3594, 3638 finds holes only at the pads; two
+blemishes are not contacts (chip 2 only at (12862-12875, 3585-3597), `x12872b.png`; chip 1 only at (12956-12970,
+3450-3470), `x12959.png`). The nine columns: orange or salmon without a break from pad to y 3655 in both metal shots
+and the clean shot, field north of every pad; the taps (12000,3638) and (12261,3594) stand 15 px of pink field
+clear of them. The columns meet `tr1`'s ports and cell 2's columns straight (`b_tr1.png`, `b_cell2.png`); the three
+columns at cell 1 run on south (`b_cell1.png`). The extraction: the three equations as claimed, 0 errors, 0
+warnings; `unsure.py --names` on the six names: no join through an uncertain item. Nothing left out (the overlay
+with every package's trace, `all.png`; `opendiff.py`: only gap strips).
+
+**Findings:** none. **One remark on the notes' evidence** (no geometry): both fringed stripped shots have a dark
+line at x 12603-12608 on the join's rows, which the notes did not mention; the same line crosses the certain south
+exits of the pads (12390,3463), (11956,3463) and (12087,3550) (trap 32), so the join rests on the clean shot.
+Checked here (`px.py row 3462 12596 12614 2 acid,acid1` against `px.py col 12395 3472 3492 2 acid,acid1`: the same
+line at both) and written into "Run 101", the text only.
+
+**Not checked by it:** what the three columns at cell 1 are (cell 1 is not drawn: by position only); the crossings
+over `c4l_l3`'s column (x 12126-12146) and the column x 12473-12491 at 4x (text tools and 2x strips only);
+`tr1`'s and cell 2's own geometry.
+
+Round 121: no findings.
 
 ## Not done
 
