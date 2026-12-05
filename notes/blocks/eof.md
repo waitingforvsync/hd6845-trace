@@ -49,7 +49,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   drawn in parts, to x 13255. **Not drawn**: the thin metal east of the pad and its east pad (14177,3697); gate
   Y's and gate C's sources; the east gate's load.
 - Full extraction with run 96: 2,488 nets, 5,008 transistors, 0 errors, 0 warnings; 1,172 of 1,508 equations firm.
-- Review of run 96: REVIEWLINE (round 115, full: the third pull-down found and drawn)
+- Review of run 96: round 115 (full) found the third pull-down, confirmed and drawn; round 116 (fix check) found
+  nothing that changes a connection (the column's cap moved 12 px, connections identical).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -9397,7 +9398,7 @@ separately, last column) and is drawn as its own lines, not placed as a copy.
 | the node south of the rail | a strip x 13858-13872 through the gap (chip 2 metal plain 163-173/134-139/84-94; stripped red over green by 31-34), then **east under `tl4_w5068`'s thin metal** (clean tan x 13854-13900 on rows y 3827-3833, **no green patch: no contact of that metal**; south edge y ~3836, the west end to y 3846) to the tie box | x - 477 | `px.py col 13866 3780 3860 3 all`; `px.py row 3834 13740 13962 3 metal,acid1b`, `row 3842 13850 13934 3`; the clean shot's classes on rows y 3824-3842 |
 | **the tie box** | (13908-13932, 3805-3837): north ring y 3803-3810 and a plain centre x 13914-13926 from y 3811 in the open (chip 2 139/131/80, chip 1 138/128/62: red equal to green, trap 24), on under the thin metal (tan y 3827-3830), south ring a grey band y 3832-3837. East of the centre **one dark band of 10 px** (x 13926-13936), then gate A's foot (orange 156/110/53 from x 13938). West of it the same band and field. **The poly is not seen entering: `?P`** (Ambiguity 306) | centre x 13439-13446 (149/128/79; 153/134/67), band x 13448-13457, foot from x 13460 | `px.py row 3814 13900 13962 2 all`, `row 3814 13427 13470 3 metal,metal1`; `px.py col 13915 3800 3860 3 all`; `a1.png`, `a2.png` (5.3x) |
 | **the load** | the node's strip x 13901-13929 south from the box under a plate y 3852-3905 into the contact box under the lower rail that run 95 drew (one shallow line y 3906 at the plate's south edge, tan from y 3908). The plate is one poly x 13885-13955: west wing x 13885-13897, a line x 13897-13901, the channel (brighter salmon) x 13901-13929, a line x 13929-13934, **the east wing x 13934-13955, which is gate A's south column** (run 95's port). In the open gap y 3850-3862 the poly is dark red across all of it | x - 477 | `eof_bright.py 13846 3784 13962 3922 2 --layers acid1b,metal,acid`; the classes on row y 3884; `a1.png`, `a2.png` |
-| **the third pull-down** (found by review round 115, 2026-12-05; the run had left it as "seen, not drawn" and had drawn the wire's east end as the lobe's "west end") | diff A runs on south of the rail as a neck x 13757-13767 (chip 2 163/117/80 .. 160/135/84 at y 3808), wider under `tl4_w5068`'s thin metal (clean tan x 13758-13776), to a box x 13755-13772, y 3852-3870 (chip 2 167/128/85). The node gate's second way out, the west pad (13841,3880), has a foot west (orange without a line x 13784-13823 at y 3888 in both metal shots) and a **poly column x 13782-13800** north to a cap at y ~3830. East of the column a pocket x 13809-13818, y 3850-3870 (chip 2 164/127/91; stripped 167/129/99; closed south by the foot and east by the pad) joins north (plain from y 3850 at x 13813, tan under the metal) to **a diffusion wire y ~3835-3847 under the thin metal's south half**: clean tan unbroken x 13807-13872 on the row y 3838 (200/173/134 at (13830,3839), pink 179/126/118 at y 3833 just north of it), which runs under the column to the neck and east into the west gate's node. t (13791,3852), W 35: gate the pad's poly, source `vss`, drain the node. No hole of the thin metal on the wire | neck tan x 13282-13301, column salmon x 13307-13318, wire tan from x 13335 on the row y 3838; box x 13281-13293, column x 13305-13320, pocket x 13332-13338 at y 3860 | `px.py col 13830 3812 3860 3 all`, `col 13813 3832 3878 3`, `col 13790 3696 3908 4`; `px.py row 3860 13746 13830 3`, `row 3888 13772 13830 3 metal,metal1,acid`, `row 3860 13275 13350 3 metal,acid`; `tools/eof_rowclass.py row 13740 13880 3822 3826 3830 3834 3838 3842 3846 3850` and `row 13263 13403 3834 3838 3842` (the clean shot's colour classes); the reviewer's `railprof.py 13730 13900 3838 3847 --horizontal`; overlay `o3.png` (4.6x) |
+| **the third pull-down** (found by review round 115, 2026-12-05; the run had left it as "seen, not drawn" and had drawn the wire's east end as the lobe's "west end") | diff A runs on south of the rail as a neck x 13757-13767 (chip 2 163/117/80 .. 160/135/84 at y 3808), wider under `tl4_w5068`'s thin metal (clean tan x 13758-13776), to a box x 13755-13772, y 3852-3870 (chip 2 167/128/85). The node gate's second way out, the west pad (13841,3880), has a foot west (orange without a line x 13784-13823 at y 3888 in both metal shots) and a **poly column x 13782-13800** north to a free cap at y ~3816 (review round 116: salmon y 3818-3826 at x 13790, 204/136/99 and 209/160/115, north of the wire's edge line y 3828-3830; a dark edge y 3812-3816 and field north of it to gate X's foot, which ends at y ~3798; first drawn to y 3829). East of the column a pocket x 13809-13818, y 3850-3870 (chip 2 164/127/91; stripped 167/129/99; closed south by the foot and east by the pad) joins north (plain from y 3850 at x 13813, tan under the metal) to **a diffusion wire y ~3835-3847 under the thin metal's south half**: clean tan unbroken x 13807-13872 on the row y 3838 (200/173/134 at (13830,3839), pink 179/126/118 at y 3833 just north of it), which runs under the column to the neck and east into the west gate's node. t (13791,3852), W 35: gate the pad's poly, source `vss`, drain the node. No hole of the thin metal on the wire | neck tan x 13282-13301, column salmon x 13307-13318, wire tan from x 13335 on the row y 3838; box x 13281-13293, column x 13305-13320, pocket x 13332-13338 at y 3860 | `px.py col 13830 3812 3860 3 all`, `col 13813 3832 3878 3`, `col 13790 3696 3908 4`; `px.py row 3860 13746 13830 3`, `row 3888 13772 13830 3 metal,metal1,acid`, `row 3860 13275 13350 3 metal,acid`; `tools/eof_rowclass.py row 13740 13880 3822 3826 3830 3834 3838 3842 3846 3850` and `row 13263 13403 3834 3838 3842` (the clean shot's colour classes); the reviewer's `railprof.py 13730 13900 3838 3847 --horizontal`; overlay `o3.png` (4.6x) |
 | the upper rail | **a notch from its top at x 13713-13732** (cell 3: x 13236-13255): no metal y 3734-3779 in both chips and the clean shot dark there; a link of metal y 3781-3792 (dark for 8-10 px at x 13714-13720 in both chips, an edge beneath it, and chip 1's notch begins at x 13705: review round 115; chip 2 203/172/109, chip 1 175/108/43, pink below in the clean shot) joins the two parts. Run 95 drew the rail straight through; it is drawn in parts now (geometry: every part is `vss`) | the rail is drawn to x 13255, east of cell 3's notch | `tl5_tracks.py h 3748` / `3770` / `3784` / `3787` on `13200 13440` and `13690 13760`; `px.py col 13724 3728 3800 3 metal,metal1,acid1b`; `e1.png` (7x) |
 
 **Result.** Extracted (`tools/netlist.py`):
@@ -18013,6 +18014,34 @@ finding 1's (the two transistors new, the two equations with their third term); 
 Round 115: one finding that changes a connection (the third pull-down, both cells), confirmed and fixed; two
 geometry-only findings, one fixed and one recorded.
 Fix check: round 116.
+
+**Round 116 (fix check of round 115's fixes; geometry since commit 9523fb42; one fresh agent, Claude Fable 5.2;
+2026-12-05; images `cache/scratch/eof/review-116/`, 8; 31 tool uses).** Given the diff and the two findings fixed,
+and asked whether the wire is one diffusion from the pocket to the node and also under the column to the neck,
+whether the column ends free, whether the foot is the pad's poly, whether the neck joins diff A, whether the thin
+metal has a contact on the wire or the neck, and whether the pocket is closed. No finding that changes a
+connection. One finding, geometry only:
+
+1. **The column's cap is at y ~3816, not ~3830, in both cells** (geometry only: the poly ends free either way).
+   Poly north of the drawn cap at x 13784-13799, y 3818-3826: clean salmon 206-216/136-156/98-112 against pink
+   field 167/143/124 at x 13808-13850 on the same row, chip 2's stripped shot orange against green; cell 3 the
+   same at x 13314. The line y 3828-3830 is the wire's north edge under the poly. North of the cap is field (y
+   3803-3811), then gate X's foot ending at y ~3798; no contact, no pad. **Confirmed by the tracer** (`px.py col
+   13790 3796 3840 2 acid1b,acid,metal`: clean 204/136/99 and 209/160/115 at y 3820-3822, dark y 3812-3816,
+   stripped 152/121/99 and 175/142/101 at y 3822-3824; `px.py col 13313 3810 3834 2 acid1b,acid` the same) and
+   **fixed**: `P 13782,3817:13800,3880`, `P 13305,3817:13323,3880`. `tools/t.sh eof sameconn.py d1143f53` and
+   `.venv/bin/python tools/sameconn.py d1143f53`: `connections identical`, both.
+
+Confirmed by the reviewer in both cells: the transistor (clean row y 3838: tan neck, salmon 245/170/120 as gate X
+under the rail, tan wire); the wire unbroken x 13808-13872 (cell 3: 13334-13400) and under the column, the box's
+south edge crossing the column as one line y 3871-3873; the foot one poly with the pad; the neck joined to diff A
+(clean tan y 3744-3796); no hole and no widening of the thin metal over the neck or the wire; the pocket closed
+south and east; the active area's edge line centred at x 13752 (13275); `sameconn.py` against 9523fb42, alone and
+with all files: only the two transistors and the two equations differ. Its note: in cell 3 chip 2's stripped shot
+is dark over the wire at x 13365-13392, and the other three shots show no edge there (the wire stays drawn).
+
+Round 116: no findings that change a connection; one geometry-only finding (the column's cap), fixed, connections
+identical.
 
 ## Not done
 

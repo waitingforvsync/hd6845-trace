@@ -6625,14 +6625,14 @@ D 13757,3822:13777,3850                # cell 4: wider under tl4_w5068's thin me
 D 13756,3846:13820,3870                # cell 4: the neck's box (x 13755-13772: chip 2 167/128/85, clean green), on east under the column (bright 213/162/86 in the clean shot, a line y 3868-3874 across it) and the pocket east of it (x 13809-13818: 164/127/91, stripped 167/129/99): closed south by the foot and east by the pad
 D 13807,3838:13820,3852                # cell 4: the pocket on north to the wire (chip 2 plain 166-172/130-135/86-94 from y 3850; clean tan y 3838-3844 at x 13813)
 D 13758,3835:13860,3847                # cell 4: THE WIRE: a diffusion y ~3835-3847 under the thin metal's south half from the neck east under the column to the west gate's node (clean tan unbroken x 13807-13872 on the row y 3838, 200/173/134 at (13830,3839) against pink 179/126/118 at y 3833; a line y 3827-3830 north of it)
-P 13782,3829:13800,3880                # cell 4: the column of the node gate's second way out: cap y ~3830 (a line y 3828, salmon y 3836-3844), orange in the open y 3852-3896 in both metal shots; channel y 3835-3870
+P 13782,3817:13800,3880                # cell 4: the column of the node gate's second way out: cap y ~3816 (review round 116: salmon y 3818-3826 north of the wire's edge line y 3828-3830, a dark edge y 3812-3816, field north of it; drawn to y 3829 before), salmon y 3836-3844, orange in the open y 3852-3896 in both metal shots; channel y 3835-3870
 P 13782,3876:13826,3899                # cell 4: its foot east into the west pad (13841,3880): orange without a line x 13784-13823 on the row y 3888 in both metal shots
 D 13280,3776:13291,3826                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
 D 13280,3822:13300,3850                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
 D 13279,3846:13343,3870                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
 D 13330,3838:13343,3852                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
 D 13281,3835:13383,3847                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
-P 13305,3829:13323,3880                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
+P 13305,3817:13323,3880                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
 P 13305,3876:13349,3899                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
 # geometry, same review: the active area north of the rail begins at x ~13752 (drawn 13757); the link under the
 # notch is dark for 8-10 px at x 13714-13720 in both chips (an edge beneath it), and chip 1's notch begins at x 13705
