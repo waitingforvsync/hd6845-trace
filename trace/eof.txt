@@ -6703,7 +6703,7 @@ M 13545,3704 x13693 w=18
 #   gate Y of cell 4 (eof_w13913) and of cell 3 (eof_w13436) are ONE net (and by position cells 2 and 1 hang on it too): a
 #     metal track from a pad (13909,3461) west along y 3463, north on x 13172, west along y 3376 to an end pad (11652,3376),
 #     a poly row under the wide band to a pad (11197,3376), a metal south on x 11198 to y 6305 and west to a pad (11025,6325),
-#     whose poly goes on south (port: not followed; no driver yet);
+#     whose poly joins a row that goes on west (port: not followed; no driver yet);
 #   gate C of cell 3 (eof_w13610): a poly row west to a pad (13387,3506), the track y 3506 west to a pad (12434,3506), a
 #     poly column south into the box of cell 1 that lies where cell 4 has the west gate's north box (port: cell 1 is not drawn);
 #   gate C of cell 4 (eof_w14088): a pad (14083,3549), the track y 3506 east of x 13422, a leg south on x 13431, the track
@@ -6717,7 +6717,7 @@ P 13899,3447:13926,3478                # its pad head (clean shot salmon x 13900
 C 13909,3461 s=12x12                   # bright centre (13902-13910, 3458-3466) in a dark ring in both metal shots; green hole x 13904-13916, y 3454-3468 in the clean shot, near neutral in chip 2's stripped shot
 M 13918,3463 x13172 y3376 x11642 w=18  # track A: edge lines y 3452 / y 3474 (x 13600), x 13161 / x 13183 (y 3420), y 3365 / y 3388 (x 12700); over c4l_l3's column x 12125-12145 and every other poly column without a contact
 P 13332,3447:13363,3478                # the tap for cell 3: pad head (east side salmon x 13356-13362, top y 3448-3454)
-C 13344,3463 s=12x12                   # bright centre (13340-13350, 3458-3468) in chip 2's metal shot (chip 1 has dirt there), a dark pit in a green ring in the clean shot; the metal runs on at both sides of the ring
+C 13347,3463 s=12x12                   # bright centre (13340-13350, 3458-3468) in chip 2's metal shot (chip 1 has dirt there), a dark pit in a green ring in the clean shot (hole x 13347-13352: review round 118, moved 3 px east); the metal runs on at both sides of the ring
 P 13341,3470:13357,3579                # its column south under the tracks y 3506 and y 3550 (salmon, no hole: px.py col 13349 3470 3626 4) to the row; field south of y 3582
 P 13341,3563:13445,3579                # the row east in the gap between the tracks y 3550 and y 3592: orange in both metal shots x 13342-13442 (px.py row 3567 13330 13462 4)
 P 13427,3563:13445,3652                # cell 3: gate Y's column south from the row's east end to run 96's port (open y 3564-3578, salmon under the metals y 3594 and y 3637)
@@ -6740,7 +6740,7 @@ M 11198,3364 y6305 x11022 w=18         # the metal south: edge lines x 11187 / x
 M 11027,6305 y6334 w=28                # its foot south onto the pad (chip 1's metal shot: ring, bright centre (11018-11028, 6320-6330), crescent north-east; chip 2 has a dark blot over the whole pad)
 P 11014,6309:11042,6348                # the pad's head (clean shot: edges x 11012-11014 and x 11044-11046, top y 6306-6308)
 C 11025,6325 s=12x12                   # hole x 11018-11032, y 6318-6332 in the clean shot (neutral to green, 154-181/158-174/94-105)
-P 11019,6340:11034,6362                # its poly on south (orange x 11020-11032 at y 6358 in chip 2's metal shot): port, not followed
+P 11019,6340:11034,6362                # its poly south into a poly row y ~6356-6376 that runs on WEST (review round 118: orange to y 6372, ground from y 6384; the row orange x 11000-11030 at y 6366, under another metal from x ~10990): port here, not followed
 N M 11198,5000 eof_w13913
 # --- piece c13610: gate C of cell 3 from cell 1
 P 13601,3497:13618,3662                # gate C's column north from run 95's port to the row (px.py col 13608 3484 3664 4: salmon under the metals y 3594, y 3550, orange between; north end y ~3496)
