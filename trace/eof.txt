@@ -7314,7 +7314,7 @@ P 9750,16111:9791,16124
 #    third pull-down: gate y 16190-16210 between the node and the VSS box of the unit below; its poly turns
 #    south west of the rail into the top bar of the lower unit's plate
 D 9822,16180:9864,16220
-P 9782,16190:9868,16210
+P 9782,16190:9876,16210                # the gate ends at x 9876, 14 px east of the rail (review round 127: px.py row 16200); field east of it
 P 9781,16190:9794,16225
 # -- lower unit (tl1_ub)
 D 9819,16215:9874,16265                # rail box, VSS contact
@@ -7372,7 +7372,9 @@ N P 9940,16086 bc2_e15864
 #     metal x 10003 (bc2_m15867; no contact on either) to a pad with a contact (10048,16172); a thin metal
 #     east and south on x 10095 to a pad with a contact (10094,16475); its poly row y 16466-16484 west under
 #     the thin metals x 10050, x 10008 and x 9964 (no contact) to the rail, where it is a gate of the
-#     undrawn unit south of the latch (railprof.py: GATE y 16469-16482) and runs on west of the rail: port
+#     undrawn unit south of the latch (railprof.py: GATE y 16469-16482): port. The row ends under the rail's west
+#     margin, x about 9806-9812: the wide band west of the rail (x 9695-9788) is another poly, with field between
+#     at x 9792-9800 (review round 127; trap 25)
 P 9935,16162:10032,16182
 P 10028,16154:10068,16192
 C 10048,16172

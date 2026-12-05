@@ -82,6 +82,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   (10139,17690) with a tap pad (10094,16866); a poly row leaves each west, not followed: its source is not found.
 - Full extraction with run 107: 2,494 nets (six more), 5,047 transistors (eleven more), 0 errors, 0 warnings;
   1,174 of 1,521 equations firm; 983 uncertain items (six more: the two load ties).
+- Review of run 107: round 127, one full review of the batch: no findings that change a connection (the upper
+  node's row ends under the rail's west margin and is not the wide band west of the rail, which is another poly:
+  notes corrected; one gate's end 8 px longer).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10286,7 +10289,8 @@ column under the metal x 9964 from y 16510 (turns west at y 16672-16700); the pa
 Not done item 3(a) of run 106. One cell piece (11 transistors) and three wiring pieces. Regions: the latch
 x 9636-9940, y 15950-16470; its data x 9930-9980, y 16070-16095; the upper node's wire x 9866-10115, y 16154-16494;
 the clear's wire x 9930-10160, y 16241-17708. Images `cache/scratch/eof/r107_*.png`; every measurement with its
-command in `cache/scratch/eof/survey.md` ("Run 107"). 2026-12-05 19:28 to 20:10 +0000.
+command in `cache/scratch/eof/survey.md` ("Run 107"). 2026-12-05 19:28 to 19:55 +0000 (shipped); review round 127
+reported 20:14.
 
 **As extracted** (`.venv/bin/python tools/netlist.py`: 2,494 nets, six more, 5,047 transistors, eleven more, 0
 errors, 0 warnings; `tools/unsure.py --equations`: 1,521 equations, 1,174 firm; 983 uncertain items, six more: the
@@ -10313,8 +10317,9 @@ two ties):
 - **Only the upper node leaves the cell.** Its wire goes east to a pad (10048,16172), by a thin metal east and
   south on x 10095 to a pad (10094,16475), and back west as a poly row y 16466-16484 to the same rail, where it is
   a gate of the undrawn unit south of the latch (`railprof.py 9810 9858 16400 16700`: GATE y 16469-16482, between
-  the latch's foot VSS box and a diffusion y 16490-16552) and runs on west of the rail as a wide band (seen on
-  `r107_u1.png`; not drawn: port at the rail's east edge). The lower node's poly ends 12 px east of its box.
+  the latch's foot VSS box and a diffusion y 16490-16552; not drawn: port at the rail's east edge). The row ends
+  under the rail's west margin, x about 9806-9812: the wide band west of the rail is another poly (review round
+  127, corrected). The lower node's poly ends 12 px east of its box.
 - **The clear `eof_w16259` is a wire of at least 1,600 px with a tap**, not followed to its source: from the pad
   (10005,16258) a thin metal south, east, south, east, south to an end pad (10139,17690), whose poly row goes west
   under run 106's leg y 17692 (the row review round 126 saw: "from its pad (10138,17690) west past x 9740"); in
@@ -10363,7 +10368,7 @@ ties. The enable gates are run 106's two rows (not drawn again).
 | thin metal east and south | y 16167-16181 east to a corner (10095,16174), x 10088-10102 south | `px.py col 10075 16150 16195 3 metal,metal1` (metal y 16168-16180, dim in chip 2: 150-180); `tl5_tracks.py v 10094 16140 16520` (metal from y 16169 to the lower pad's ring, none north of the corner); `px.py row 16300 10070 10115 3` |
 | end pad with a contact | poly x 10076-10114, y 16458-16494; contact (10094,16475) | `r107_q1.png` (3.1x): ring and centre, green hole; no metal south of it (`tl5_tracks.py`: none on y 16480-16519). The next metal on the track is the clear's, from its corner (10096,16651) |
 | poly row west to the rail | y 16466-16484 from the pad to the rail's east edge | `px.py row 16475 9858 10084 3 metal,acid,acid1b`: orange in every open stretch, salmon without a hole under the thin metals x 10050 (run 106's), x 10008 (the clear's) and x 9964 (run 106's); `px.py col 9900 / 9990 / 10030 / 10070 16452 16500 3` |
-| under the rail it is a gate, and it runs on west | from x 9866 | `railprof.py 9810 9858 16400 16700`; `r107_u1.png` (2x). Not drawn: port |
+| under the rail it is a gate; it ends under the rail's west margin | x 9866 to about 9806-9812 | `railprof.py 9810 9858 16400 16700`; `r107_u1.png` (2x). Not drawn: port. **Corrected 2026-12-05 (review round 127)**: the row does not run on west as the wide band. `px.py row 16474 9772 9832 2 all`, `row 16482`: the band's east edge line x 9784-9790, then x 9792-9800 not poly (clean shot 110-130/95-124/70-78 at y 16474 and 147-168/98-130/74-88 at y 16482, green over red 0.77-0.95, against the band's salmon 182/118/53, 0.65), then the rail's edge line x 9802-9810; reviewer's `g2.png`, `n1.png` |
 | no branch | both rows | `eof_tee.py h 16162 16182 9944 10026`, `h 16466 16484 9872 10074`: none |
 
 #### Piece `clr16259`: the clear's wire (x 9930-10160, y 16241-17708)
@@ -10382,7 +10387,10 @@ ties. The enable gates are run 106's two rows (not drawn again).
 | overlay of the whole route | | `r107_pl.png` (0.8x, both chips) |
 
 Seen and not drawn: the unit south of the latch under the same rail (gate rows y 16469-16482 and y 16687-16699,
-`railprof.py`; the upper node's row is its first gate) and the wide band west of the rail at y 16460-16495;
+`railprof.py`; the upper node's row is its first gate) and the wide band west of the rail (x 9695-9788,
+y 16452-16518: a separate poly of three bars, the middle one over a strip y 16466-16490 from the VCC land with a
+contact at about (9665,16495), so probably that unit's load plate: review round 127); a VCC box (9640-9692,
+16335-16388) with a contact (9665,16358) feeding a load west of the VCC rail (round 127's `j1.png`);
 `bc2_m15867`'s metal on south (x 10003 to y 16195, a bend, x 10048 south; the follower's route beyond is not
 checked); rings in the clean shot on the rows in the gaps between thin metals at (9983,16170), (10030,16475)
 (both orange poly without a mark in chip 2: `px.py row 16172`, `row 16475`) and (10030,16865) (not measured: the
@@ -10685,7 +10693,7 @@ Run 105 (pieces `r6a`-`r6d`):
 
 | Name | Layer | Where | Dir | Note |
 |---|---|---|---|---|
-| `eof_w16477` | P | (9866, 16466-16484) | out | piece `q16477` (run 107): the upper node's row from the pad (10094,16475) west, at the east edge of the VSS rail x 9806-9862: under the rail a gate of the undrawn unit south of the latch, and on west of the rail as a wide band (not drawn) |
+| `eof_w16477` | P | (9866, 16466-16484) | out | piece `q16477` (run 107): the upper node's row from the pad (10094,16475) west, at the east edge of the VSS rail x 9806-9862: under the rail a gate of the undrawn unit south of the latch (not drawn); the row ends under the rail's west margin, x about 9806-9812 (the wide band west of the rail is another poly: review round 127) |
 | `eof_w16259` | P | (10060, 16856-16874) | ? | piece `clr16259` (run 107): the row of the tap pad (10094,16866) of the clear's metal, on west under run 106's metal x 10050: not followed |
 | `eof_w16259` | P | (10105, 17682-17698) | ? | piece `clr16259`: the row of the end pad (10139,17690) of the clear's metal, on west under run 106's leg y 17692: not followed |
 | `bc2_e15864` | P | (9948-9976, 16075) | in | piece `d16086`: the latch's data row is one poly with `bc2`'s pad (9963,16062), the south end of that inverter's thin metal |
@@ -13987,9 +13995,11 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    (x 9909-9919) it would have to run north or south along the metal's edge line: none is seen in the clean shot's
    protected strip there (`r107_t2b.png`).
 335. **The upper node's row is drawn to the rail's east edge only** (run 107, piece `q16477`): under the rail it
-   crosses a diffusion (`railprof.py`: GATE y 16469-16482; not checked on a view at 4x, trap 18) and runs on west
-   as a wide band y 16460-16495 (seen at 2x on `r107_u1.png`). The transistor it makes and the band are the unit
-   south of the latch, not drawn; so `eof_w16477` has no drawn load.
+   crosses a diffusion (`railprof.py`: GATE y 16469-16482; not checked on a view at 4x, trap 18) and ends under
+   the rail's west margin, x about 9806-9812. **It is not one poly with the wide band west of the rail**
+   (x 9695-9788, y 16452-16518; corrected 2026-12-05, review round 127: field at x 9792-9800 on five rows, trap
+   25); the band looks like the load plate of the unit south of the latch. The transistor the row makes and the
+   band are that unit, not drawn; so `eof_w16477` has no drawn load.
 336. **The clear's wire is drawn between ports** (run 107, piece `clr16259`): neither the tap pad's row nor the
    end pad's row is followed, so `eof_w16259` has no driver in the trace. A ring in the clean shot on the tap's
    row at about (10030,16865), in the gap between two thin metals, was not measured (the row is drawn to x 10060);
@@ -19852,6 +19862,66 @@ nets' features in `en432s`' region away from the wire.
 
 Round 126: no findings that change a connection.
 
+### Round 127 (full review; run 107: pieces `lat16240`, `d16086`, `q16477`, `clr16259`)
+
+2026-12-05, reported 20:14 UTC after 20 minutes, one fresh reviewer (Claude Fable 5.2) on commit 13c65fe2; 27
+images in `cache/scratch/eof/review-127/`. Regions: `lat16240` x 9636-9940, y 15950-16470; `d16086` x 9930-9980,
+y 16070-16095; `q16477` x 9866-10115, y 16154-16494; `clr16259` x 9930-10160, y 16241-17708.
+
+**Told to suspect:** in `lat16240` the copy where it was not read at its own place (the west half, the two ties),
+the thin metal x 9890-9906 where neither metal shot shows its body and a contact over the two boxes, the stack's
+diffusion east of the rail, the end of the lower node's poly, the lower unit's VSS box and node apart under the
+rail, the foot box and its contact, the strip y 16407-16421, the two slot contacts, the rings in the gap
+x 9862-9888; in `d16086` the junction of row and pad; in `q16477` the crossings under thin metals, the corner
+(10095,16174), the end pad, a second poly on either pad; in `clr16259` each corner, the tap pad, the track x 10096
+south of the corner (10096,17260), the end pad and the L-shaped metal beside it, rows crossing under the metal.
+
+**Found correct** (its measurements): `lat16240`: every shape by overlay at 4x in the metal and clean shots, the
+west half also in chip 2's stripped shot at 3.4x; the extraction and `unsure.py --equations` give the three
+equations as claimed. The thin metal: `eof_edgepair.py` reproduced (both edge lines run on over both boxes,
+shifted pairs fail, the clean shot has no pair), no pad widening and no hole over either box, against the top
+pad's hole of 12 px. The stack's diffusion is continuous through the gap to x about 9900 (`px.py col 9875`). The
+lower VSS box and the node are apart (edge lines at y 16267 and y 16295, field between). The lower node's poly
+ends at x 9936, ground on all sides. The strip y 16407-16421 is diffusion, continuous to the foot box, whose
+contact is there. The polys in line across the rail's west edge are separate, field between: the lower gate band
+and gate 2 (x 9792-9800), the upper top bar and the enable row; the second enable row stops at the rail. The
+third gate and the lower plate are one poly (`px.py col 9788`). The plate metal x 9720 has dark bars only at the
+edges underneath. The gap rings are absent from both metal shots and chip 2's stripped shot. `d16086`: pad and
+row are one poly (the clean shot salmon throughout); the next pad on x 9963 is a separate metal. `q16477` and
+`clr16259`: every leg, corner and end by `tl5_tracks.py` and views; no T at any corner, no contact at any
+crossing (the row y 17158-17180 included); the tap pad is a contact with poly leaving west only; run 106's
+corner beside the end pad is 10 px of open poly away from it; the L-shaped metal is clear of the pad.
+
+**Findings:** two, neither changes a connection.
+
+1. Notes only. The port `eof_w16477` (9866, 16466-16484) and the notes said that the row runs on west of the rail
+   as a wide band. It does not: the row's poly ends under the rail's west margin at x about 9806-9812; the band
+   (x 9695-9788, y 16452-16518) is another poly, of three bars, the middle one bright over a strip y 16466-16490
+   that comes from the VCC land with a contact at about (9665,16495), so it looks like the load plate of the
+   undrawn unit; x 9792-9800 is not poly on five rows (its `px.py row ... 9772 9832 2 all` at y 16457, 16474,
+   16482, 16490, 16508; `g2.png`, `n1.png`). "A gate under the rail" stands, and the port's place. Confirmed by
+   the tracer (`px.py row 16474 9772 9832 2 all` and `row 16482`: the band's edge line x 9784-9790, the rail's
+   x 9802-9810, and between them the clean shot 110-130/95-124/70-78 and 147-168/98-130/74-88, green over red
+   0.77-0.95 against the band's salmon 182/118/53, 0.65). Corrected in the piece's table and summary, Ambiguity
+   335, Not done 3(a), the Ports row, `ports.d/eof.txt`, the trace's comment and the glossary's row: nothing
+   drawn changes (the band and the unit are not drawn).
+2. Geometry only. The upper third pull-down's gate poly ends at x about 9876, not x 9868 (`px.py row 16200`);
+   field east of it under the thin metal, so no bypass either way. Confirmed by the tracer (`px.py row 16200 9856
+   9892 2 all`: the rail's edge line x 9862-9866, bright poly x 9870-9874 in chip 2's two shots and the clean
+   shot, the end's edge line x 9878-9880). `P 9782,16190:9868,16210` is now `P 9782,16190:9876,16210`.
+
+Connections before and after the fix:
+
+- `tools/t.sh eof sameconn.py 13c65fe2`: 1236 nets, 2163 transistors before and after; `connections identical`
+- `.venv/bin/python tools/sameconn.py 13c65fe2`: 2494 nets, 5047 transistors before and after; `connections identical`
+
+**Not checked** (its words, shortened): the two ties (not resolvable at 5x in four shots: they stay `?`,
+Ambiguity 332); a break in the thin metal shorter than the 14 px dark bars; the two slot contacts' separate ends
+(the same connection either way). Seen by it, undrawn, not part of the latch: a VCC box (9640-9692, 16335-16388)
+with a contact (9665,16358), feeding a load west of the VCC rail (`j1.png`).
+
+Round 127: no findings that change a connection.
+
 ## Not done
 
 True after run 107 (2026-12-05). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -19898,8 +19968,11 @@ latch) is the horizontal side's and comes after them.**
    - **the upper node `eof_w16477`**: its row y 16466-16484 is drawn to the rail's east edge (port (9866,
      16466-16484)). Under the rail it is a gate (`railprof.py 9810 9858 16400 16700`: GATE y 16469-16482 between
      the latch's foot VSS box y 16402-16461 and a diffusion y 16490-16552; a second gate row at y 16687-16699),
-     and west of the rail it runs on as a wide band y 16460-16495 to x 9690 and beyond (`r107_u1.png`): the unit
-     south of the latch, x about 9690-9990, y 16460-16700, not drawn (`bc2`'s region).
+     and it ends under the rail's west margin, x about 9806-9812 (review round 127). The wide band west of the
+     rail (x 9695-9788, y 16452-16518) is **another poly**, with field between at x 9792-9800: do not join the two
+     (trap 25); the band has three bars, the middle one over a strip y 16466-16490 from the VCC land (contact at
+     about (9665,16495)), so it is probably the load plate of this unit. The unit south of the latch, x about
+     9690-9990, y 16460-16700, is not drawn (`bc2`'s region).
    - **the data's source**: `bc2_e15864` = NOT `bc2_m15867`; `bc2` left `bc2_m15867`'s thin metal at (10007,15960).
      It runs south on x 10003 to y 16195, bends east to x 10048 at y 16218 and runs on south (the follower's
      route beyond, by corners at y 16615, 17217 and 17742 to (9812,17869), is not checked and ends where
