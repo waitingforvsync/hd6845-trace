@@ -6041,3 +6041,73 @@ P 14221,3533:14256,3567                # the pad (14236,3549); its poly leaves E
 C 14236,3549 s=14x14
 P 14253,3540:14267,3588                # the column x 14253-14267 beside the pad, from its head (y 3538) on south: port
 N P 14260,3580 eof_w14149
+# ================================================================ run 91, pieces w14708w, w14708n, vsdrv, selaw, selbw (2026-12-05)
+# Where the switched line eof_w14708 goes, and where the two selects come from. eof_w14708 runs west and north by
+# three poly hops to a pad (11654,2336) at the west edge of the small cell beside the die marking (x 11690-12080,
+# y 2150-2800), and vsync_drv_in, the input of the VSYNC pad's pre-driver, comes out of the same cell 46 px north
+# of it: that cell, not drawn, is what lies between. The selects are poly rows under the wide band x 11290-11608
+# from pads west of it. Survey: cache/scratch/eof/survey.md, "Run 91".
+# --- piece w14708w: the thin metal on west from run 90's port (x 14140): y 3434-3448 to a jog x 14032-14048, north
+# 21 px, y 3413-3427 west to a pad (13214,3420). The pad's poly column x 13211-13228 goes north under select A's
+# metal and select B's (no pad on either, salmon without a hole in the clean shot) to a pad (13214,3246), whose metal
+# runs west along y 3239-3253 to a corner x 12175, north to y 3203, west to x 12024, north to y 2922 and west to a
+# pad (11656,2920): 1,880 px over open field south of the die marking, no stretch of 25 px without metal in both
+# chips (tl5_tracks.py). Views r91_s1 (2x), r91_s2 (2.6x), r91_s3 (0.76x), r91_s5 (2.4x).
+M 14146,3440 x14040 y3420 x13214 w=13  # eof_w14708 on west: the jog at x 14032-14048 (px.py row 3420, row 3441 14012 14072 2)
+P 13196,3403:13236,3437                # the pad (13214,3420): the metal arrives from the east and ends on it
+C 13214,3420 s=14x14
+P 13211,3258:13228,3408                # the column north, under select A's metal (y 3327-3339) and select B's (y 3283-3296): no contact
+P 13195,3228:13235,3262                # the pad (13214,3246): the metal arrives from the west and ends on it
+C 13214,3246 s=14x14
+M 13214,3246 x12175 y3203 x12024 y2922 x11656 w=13   # west y 3239-3253, north x 12168-12182, west y 3197-3209, north x 12018-12030, west y 2916-2929
+P 11638,2903:11676,2937                # the pad (11656,2920)
+C 11656,2920 s=14x14
+# --- piece w14708n: from the pad (11656,2920) a poly column x 11650-11668 north under the arm of the wide band
+# (metal y 2830-2886; salmon without a hole in the clean shot: no contact) to a pad (11656,2792); its metal
+# x 11649-11662 north, over a poly row y 2714-2736 of another net (no contact: the metal keeps its width, salmon and
+# no hole under it), to a pad (11654,2336); the pad's poly row y 2327-2343 east under the second thin metal
+# x 11690-11705 (no contact) to the cell's edge: port at x 11735 (it runs on east across an edge line x 11742-11748:
+# a gate of the cell, not drawn). Views r91_s5 (2.4x), r91_s6 (1.65x), r91_a1, r91_a2 (4x, four shots).
+P 11650,2806:11668,2906                # the hop under the band's arm
+P 11638,2775:11676,2809                # the pad (11656,2792)
+C 11656,2792 s=14x14
+M 11656,2792 y2336 w=13                # the thin metal x 11649-11662 north
+P 11638,2319:11676,2353                # the pad (11654,2336)
+C 11654,2336 s=14x14
+P 11670,2327:11735,2343                # its row east, under the thin metal x 11690-11705 (no contact); on east into the cell: port
+# --- piece vsdrv: vsync_drv_in from the VSYNC pre-driver's input. The input poly of pads_out's instance comes down
+# from the north and ends on a pad (11458,2096) (pads_out draws the poly 40 px further, to y 2155: there is ground
+# south of the pad). The pad's metal runs east along y 2092-2104 to a corner x 11656 and south on x 11650-11662 to
+# a pad (11654,2268); the pad's poly leaves east from its lower half as a row y 2284-2299, under the second thin
+# metal (no contact), to the cell's edge: port at x 11735 (it ends at a framed box x 11738-11765: the cell's, not
+# drawn). Views r91_b1 (2.1x), r91_s6, r91_a1, r91_a2.
+P 11444,2082:11472,2116                # the pad on the pre-driver's input poly
+C 11458,2096 s=14x14
+M 11458,2098 x11656 y2268 w=13         # east along y 2092-2104, south on x 11650-11662
+P 11638,2252:11676,2300                # the pad (11654,2268); the row leaves from its lower half
+C 11654,2268 s=14x14
+P 11670,2284:11735,2299                # its row east: port
+N P 11720,2291 vsync_drv_in
+# --- piece selaw: select A, eof_w14566, on west from run 90's port (x 14230): the thin metal y 3327-3339 runs
+# 2,530 px west over field (the clean shot is pink under it at every 4 px but for two poly columns of other nets
+# that cross under it, x 13211-13228 and x 12128-12148, without a pad) to a pad (11696,3333); the pad's poly row
+# y 3324-3338 goes west under the wide band x 11290-11608 (salmon without a break or a hole in the clean shot) to a
+# pad (11241,3333), whose metal y 3326-3340 runs on west: port. A dark blot on the metal at x 13896-13910, at the
+# same place on both chips (the block's Ambiguity 298): chip 2's metal is bright through on its south 5 px.
+# Views r91_c1 (4.5x), r91_c2 (7.5x, both metal shots), r91_d1 (3.7x), r91_d2 (2.15x), r91_d3 (4x).
+M 14236,3333 x11696 w=12               # select A's metal on west
+P 11678,3317:11716,3349                # the pad (11696,3333)
+C 11696,3333 s=14x14
+P 11258,3324:11682,3338                # the row under the band
+P 11226,3317:11262,3349                # the pad (11241,3333)
+C 11241,3333 s=14x14
+M 11241,3333 x11212 w=13               # its metal on west: port
+# --- piece selbw: select B, eof_w14652, the same: the thin metal y 3283-3296 west to a pad (11653,3289), a poly row
+# y 3282-3296 under the band to a pad (11198,3289), whose metal x 11192-11206 runs on north: port.
+M 14236,3290 x11653 w=12               # select B's metal on west
+P 11636,3273:11672,3305                # the pad (11653,3289)
+C 11653,3289 s=14x14
+P 11214,3282:11640,3296                # the row under the band
+P 11182,3272:11217,3306                # the pad (11198,3289)
+C 11198,3289 s=14x14
+M 11199,3289 y3262 w=13                # its metal on north: port

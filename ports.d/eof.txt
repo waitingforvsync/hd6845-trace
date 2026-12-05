@@ -317,8 +317,11 @@ vcc            M      14925,3914-3962          -    piece inv14845: the same rai
 # run 90: pieces nor14604, sela, selb, t14415, t14155 (eof_w14604 = NOR(eof_w14566, eof_w14652); the wide transistors T2 and T3 on eof_w14708)
 vss            M      14506,3742-3790          -    piece nor14604: the top-right row's upper rail, drawn x 14506-14924; it runs on west (its lower edge steps up west of x 14505), not followed
 vcc            M      14590,3914-3962          -    piece nor14604: the top-right row's lower rail, drawn x 14590-14925; it runs on west
-eof_w14708     M      14140,3434-3446          ?    piece t14155: the thin metal with the north sides of the wide transistors T, T2 and T3 on it runs on west of T3's pad (14196,3438); by the follower to (13210,3417)
-eof_w14566     M      14230,3327-3339          in   piece sela: select A (T2's gate, one input of eof_w14604's NOR): the thin metal from the pad (14540,3397) runs on west; by the follower 2,776 px to (11648,3328)
-eof_w14652     M      14230,3283-3296          in   piece selb: select B (T3's gate, the NOR's other input): the thin metal from the pad (14279,3288) runs on west; by the follower 2,614 px to (11650,3292)
 eof_w14477     P      14383-14398,3628         in   piece t14415: T2's south side: the poly column from the pad (14387,3592) runs on south under a metal y 3628-3645 toward a box at about (14390,3695) north of the upper rail
 eof_w14149     P      14253-14267,3588         in   piece t14155: T3's south side: the poly column beside the pad (14236,3549) runs on south under two metals toward a box at about (14261,3692) north of the upper rail
+# (run 90's ports eof_w14708 M (14140,3434-3446), eof_w14566 M (14230,3327-3339) and eof_w14652 M (14230,3283-3296) are no ports since run 91: the three metals are drawn on west)
+# run 91: pieces w14708w, w14708n, vsdrv, selaw, selbw (eof_w14708 to the small cell beside the die marking, where vsync_drv_in comes out; the two selects to pads west of the wide band)
+eof_w14708     P      11735,2327-2343          out  piece w14708n: the switched line's poly row at the west edge of the small cell beside the die marking (x 11690-12080, y 2150-2800, not drawn); it runs on east across an edge line x 11742-11748
+vsync_drv_in   P      11735,2284-2299          in   piece vsdrv: the row from the pad (11654,2268) of the VSYNC pre-driver's input wire, at the same cell's edge; it meets a framed box x 11738-11765 (not read); direction believed
+eof_w14566     M      11212,3326-3340          in   piece selaw: select A west of the wide band: the metal of the pad (11241,3333) runs on west; by the follower to a corner (11160,3331), north to (11150,2635), west to (10846,2640), the bus line y 2641
+eof_w14652     M      11192-11206,3262         in   piece selbw: select B west of the wide band: the metal of the pad (11198,3289) runs on north; by the follower to a corner (11198,2597), west to (10802,2595), the bus line y 2597
