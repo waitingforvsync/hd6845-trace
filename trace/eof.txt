@@ -6648,7 +6648,7 @@ P 13305,3876:13349,3899                # cell 3: the same at x - 477 (rows y 383
 # y 3695-3713, which runs west 400 px over the east VSS box's neck, gate C's and rst_lat's columns, the node gate's
 # box, the VSS arm, gate Y's column, the west gate's node and north box and rst_lat's second column (no contact at
 # any) to gate X's pad (13777,3689). Not seen at the tie box: the poly through the box's north and south bands
-# (10 px each, as at every buried contact), Ambiguity 308. Survey: cache/scratch/eof/survey.md, "Run 97". Views
+# (10 px each, as at every buried contact): drawn ?P after review round 117, Ambiguity 308. Survey: cache/scratch/eof/survey.md, "Run 97". Views
 # cache/scratch/eof/r97/: s1, s2 (3.5x), a1, a2 (5x), b1, b2 (6x), c1, c2 (8x), d1 (5x), m1, m2 (mosaics of the
 # two cells), t1 (2.9x, the whole metal), t2, t3 (6x), u1 (6x), all four shots; o1, o2 (overlays).
 # --- piece ge14125: cell 4's east gate
@@ -6657,9 +6657,11 @@ P 14090,3853:14154,3905                # the load plate: west wing orange x 1409
 P 14150,3853:14194,3871                # the plate's wing east: orange without a line x 14142-14192 on the row y 3862 in chip 2's two shots, east edge x 14196, south edge y 3872
 D 14076,3916:14136,3958                # the contact box under the lower rail (clean shot tan x 14076-14134, edge lines x 14069-14075 and x 14138-14143)
 C 14098,3939 s=22x12                   # its contact: ring y 3924-3930 / 3948-3954 round a bright centre y 3932-3946, x 14082-14112, in both metal shots; pits in the clean shot
-D 14156,3827:14193,3843                # the lobe on east into the tie box: tan to x 14159, a shallow line x 14160-14166, a sliver of the lobe's colour x 14167-14170, a line x 14172-14176 (the column's west edge), the centre x 14178-14190 (row 3834; rows 3830, 3838 at 1 px)
+D 14156,3827:14193,3840                # the lobe on east into the tie box: tan to x 14159, a shallow line x 14160-14166, a sliver of the lobe's colour x 14167-14170, a line x 14172-14176 (the column's west edge), the centre x 14178-14190 (row 3834; rows 3830, 3838 at 1 px)
 B 14173,3825:14195,3845                # the tie box (heavy frame east x 14192-14200; bands y 3818-3827 and y 3842-3854 north and south of the centre)
-P 14175,3710:14193,3857                # the column through the box: from the pad south (orange in the gap y 3719-3734, salmon under the rail y 3746-3791 over field, orange y 3803-3815), the box's centre, into the wing (orange from y 3857): px.py col 14184. NOT SEEN: the poly through the two bands (Ambiguity 308)
+P 14175,3710:14193,3820                # the column from the pad south to the box's north band: orange in the gap y 3719-3734, salmon under the rail y 3746-3791 over field, orange y 3803-3815 (px.py col 14184)
+?P 14175,3816:14193,3833               # through the north band (y 3818-3827) into the box's centre: NOT SEEN (10 px dark in all four shots; review round 117); Ambiguity 308
+?P 14175,3837:14193,3857               # from the centre through the south band (y 3842-3854) into the wing: NOT SEEN (the load's tie); Ambiguity 308
 P 14165,3681:14194,3715                # the pad's poly (clean shot salmon x 14186-14192 beside the hole, y 3686-3714)
 C 14177,3698 s=12x12                   # bright centre x 14172-14184, y 3692-3704 in a dark ring in both metal shots; green hole x 14172-14182, y 3694-3704 in the clean shot and chip 1's fringed shot
 M 14163,3698 x14196 w=32               # the pad's metal (dark outline x 14162-14202, y 3678-3716 in chip 2's metal shot)
@@ -6681,9 +6683,11 @@ P 13612,3853:13676,3905                # the load plate (west wing x 13614-13623
 P 13672,3853:13716,3871                # its wing (orange x 13663-13711 at y 3862, edge x 13717)
 D 13599,3916:13659,3958                # the contact box (tan x 13600-13656, edges x 13592-13597 and x 13661-13666)
 C 13618,3941 s=22x12                   # ring y 3926-3930 / 3950-3954 round a bright centre in chip 2's metal shot, green pits in the clean shot
-D 13679,3827:13716,3843                # the lobe into the tie box (line x 13685, sliver x 13689-13691, line x 13697, centre x 13701-13711, frame x 13717-13721)
+D 13679,3827:13716,3840                # the lobe into the tie box (line x 13685, sliver x 13689-13691, line x 13697, centre x 13701-13711, frame x 13717-13721)
 B 13696,3825:13718,3845
-P 13698,3710:13716,3857                # the column (px.py col 13707: the same sequence as cell 4's)
+P 13698,3710:13716,3820                # the column (px.py col 13707: the same sequence as cell 4's)
+?P 13698,3816:13716,3833               # through the north band: not seen (Ambiguity 308)
+?P 13698,3837:13716,3857               # through the south band into the wing: not seen (Ambiguity 308)
 P 13688,3681:13717,3715
 C 13700,3699 s=12x12                   # green hole (13695-13706, 3695-3706) in the clean shot, 175/198/116
 M 13686,3698 x13719 w=32
