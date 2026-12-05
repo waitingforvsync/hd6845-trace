@@ -70,7 +70,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   that pair is the vertical display flip-flop and the counter counts frames for the cursor's blink.
 - Full extraction with run 105: 2,489 nets (one fewer: the two names are one net), 5,034 transistors, 0 errors, 0
   warnings; 1,173 of 1,517 equations firm; 974 uncertain items (unchanged).
-- Review of run 105: round 125 (full review of the four pieces): recorded under Review.
+- Review of run 105: round 125 (full review of the four pieces, 20 images): no findings that change a connection; one comment corrected (three thin metals over the row y 17853-17875, not four).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10141,7 +10141,7 @@ is not followed.
 
 | Part | Where | How it was read |
 |---|---|---|
-| poly row | y 17853-17875, x 12868-13157, under four thin metals and a wide one (x 12890-12985) | `eof_edges.py v 13152 / 13060 17830 17895` (edge lines y 17849-17856 and y 17871-17879); `eof_rowpoly.py 17852 17875 12872 13156 3`: 34 samples poly in every shot, no sample ground in an open shot and none pink under a metal; under the wide metal's west part (x 12899-12920) the clean shot is dark olive (135-144/103-107/62) between the row's two outline lines, which run through (`r105_b1.png`, 5x, four shots: chip 2's stripped shot has only fringes there, both metal shots the row's band under the metal); `eof_tee.py h 17851 17876 12875 13155`: none; `r105_ov2.png` (3.2x overlay, both shots) |
+| poly row | y 17853-17875, x 12868-13157, under three thin metals (x 13023, 13066, 13131: `px.py row 17840 12984 13166 3 metal,metal1`; "four" until round 125) and a wide one (x 12890-12985) | `eof_edges.py v 13152 / 13060 17830 17895` (edge lines y 17849-17856 and y 17871-17879); `eof_rowpoly.py 17852 17875 12872 13156 3`: 34 samples poly in every shot, no sample ground in an open shot and none pink under a metal; under the wide metal's west part (x 12899-12920) the clean shot is dark olive (135-144/103-107/62) between the row's two outline lines, which run through (`r105_b1.png`, 5x, four shots: chip 2's stripped shot has only fringes there, both metal shots the row's band under the metal); `eof_tee.py h 17851 17876 12875 13155`: none; `r105_ov2.png` (3.2x overlay, both shots) |
 | west pad with a contact | poly box x 12832-12868, y 17845-17881; contact (12849,17863) | ring and bright centre in both metal shots, pits in chip 2's stripped shot, a green hole x 12844-12856 in chip 1's fringed one (`r105_b4.png`, 5x, four shots; `px.py row 17863 12826 12874 3 ...`; `eof_edges.py h 17862 12790 12900`, `v 12850 17825 17900`: ground north and south, the row leaves east, the metal arrives from the west with a ring of 10 px) |
 | bus metal | y 17859-17873 from the pad west to a corner (11637,17866) | `tl5_tracks.py h 17866 11600 12860`: no stretch without metal but three bars of 8-9 px (x 11714-11723, 12727-12735, 12751-12759), no green in the clean shot between the corner and the pad; `eof_mrun.py col 12800 17820 17910 12600 ... 11660` (centre y 17865-17867 at every cut). Over the poly column x 12733-12756 (trap 15's column) the two chip-1 stripped shots are solid poly (`px.py row 17866 12724 12766 3 metal,metal1,acid1,acid1b`: 189-210/136-147 and 207-211/146-165): no contact |
 | on `rsel14_buf`'s poly for 70 px | x 11637-11705, y 17851-17871 (`regs`: `P ... 11705,17860 11552,17862`) | trap 13: solid poly on the centre line in chip 1's fringed shot (200-216/135-154) and no hole in the clean one (`px.py row 17864 11630 11720 4 metal,metal1,acid1,acid1b`), no pad; west of the corner the track has no metal for 65 px to `rsel14_buf`'s pad (11552,17862) (`tl5_tracks.py h`: no metal in both on x 11600-11632; `follow.py 12700 17865 W` runs on to x 11586 along the open poly, trap 30) |
@@ -13680,6 +13680,13 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    contact box north of it). Against: trap 38 (bands of field colour between gate rows in such a gap have been
    diffusion); there the rows were gates under the rail and no edge closed the rail's diffusion, here both are
    otherwise. Drawn as a plain row; a transistor here would have a floating island for its north side.
+324. **The smudge on bus metal 8 over the row y 16377-16400** (run 105, piece `r6d`; from review round 125):
+   chip 2 has a dark smudge at (11147-11170, 16378-16396) in both its shots (stripped shot 49-64/24-32/16-25 on
+   x 11150-11165, where the row is 130-150/90-120/40-60 on either side). Read as dirt on chip 2, no contact of
+   the bus metal on the row: chip 1's clean shot has the row's protected salmon straight through (202-210/149-160/
+   90-106 on x 11150-11165, no hole, no tan box), chip 1's metal shot an ordinary crossing with the metal at its
+   width, and chip 2's own metal shot bright metal on x 11153-11162 (`px.py row 16389 11132 11186 3 all`). One
+   chip speaks for it. Bus metal 7's crossing has a blot in the clean shot only; the other shots show nothing.
 
 
 ## Review
@@ -19424,6 +19431,57 @@ chip 2 under the metals over the long row (chip 1's clean shot alone speaks ther
 the rails north of y 6842 and y 6878.
 
 Round 124: no findings.
+
+### Round 125 (full review; run 105: pieces `r6a`-`r6d`)
+
+2026-12-05, reported 18:14 UTC after 20 minutes, one fresh reviewer (Claude Fable 5.2) on commit 91025140; 20
+images in `cache/scratch/eof/review-125/`. Regions: `r6a` x 13150-13320, y 16690-17900; `r6b` x 11310-13200,
+y 17670-17885; `r6c` x 11225-11360, y 16370-17720; `r6d` x 10330-11270, y 16370-16405.
+
+**Told to suspect:** the junction of the diagonal and the column at (13188,16811) with its dark bar, a contact
+on `wr_r5`'s poly under the column, the crossing at y 17765-17786, the end pad's east side; the row under the
+wide metal's west part, the corner (11637,17866) with another net's metal further west on the same track, the
+stretch (11637, 17838-17850), the arrival at the pad (11331,17690) (strip and second bar: traps 16 and 30); the
+blot at (11322,17575), the column's top corner and the arm's join with the pad's box, the arrival at the pad
+(11244,16389); whether the row y 16377-16400 gates anything under `bc2`'s two rails or in the open gaps beside
+them, the dark rings at x 10335-10465, a contact of the four thin metals or the nine bus metals, the join with
+run 61's stub.
+
+**Checked and found correct** (its report). Extraction: `rc_eq_r6` = NOR(`r6c_b0_x`..`r6c_b6_x`) and
+`bc2_w15352` = NOT `rc_eq_r6`, both firm. `r6a`: the junction's dark bar is 6 px in chip 2 and collinear with
+the east edge line of `wr_r5`'s poly, which runs on north of it (`a1.png`, `a2.png`, 1 px rows); no metal north
+to the pad (13174,16730), open poly in both chips; no ring or hole over `wr_r5`'s poly or on any of the sixteen
+rows; at y 17776 chip 1's fringed shot is solid where the end pad has a green hole; 6-8 px of field east of the
+end pad. `r6b`: the row unbroken, no branch (`eof_tee.py`: none); under the wide metal chip 2 has no ring and
+the row keeps its width; the corner (11637,17866) is a corner, with open poly west of it in both chips and no
+contact on `rsel14_buf`'s poly; at (11637, 17838-17850) chip 1 has bright metal between two bars (`b4.png`);
+at the pad (11331,17690) the strip is metal (chip 1 177/190/123 at (11345,17702)) and the second bar is 6 px,
+on the poly box's east edge (x 11349-11352 in the clean shot); no other metal reaches the pad (`b5.png`).
+`r6c`: the column continuous in chip 2's two shots through the clean shot's blot; the arm one poly with the
+pad's box (no ground between at 1 px), a field gap to `regs`' pad east; the thin metal x 11289 has no bar in
+1,020 px; the pad (11244,16389) is the same picture as (11331,17690) (`c1.png`, `c2.png`). `r6d`: grey-khaki
+field north and south of the row under both rails, against the contact box's tan; both open gaps are field
+(chip 2's stripped shot red minus green 0-5 in mid-area, 28 on the diffusion strip north of the edge line
+y 16334; `d3.png`); no hole or pad under the four thin metals or the nine bus metals; the row continuous through
+x 10335.
+
+**Findings:** one, a comment only. The trace's comment and the notes' table said the row y 17853-17875 runs
+under "four thin metals and a wide one"; the photos have three thin metals (x 13022, 13066, 13130) and the wide
+one (`px.py row 17840` and `17886`, both metal shots; `b1.png`). Confirmed by the tracer (`px.py row 17840 12984
+13166 3 metal,metal1`: bright metal at x 13017-13029, 13059-13071 and 13125-13137 only, both chips); the comment
+and the table row corrected. No line of geometry changed:
+
+- `tools/t.sh eof sameconn.py 91025140`: 1230 nets, 2150 transistors before and after; `connections identical`
+- `.venv/bin/python tools/sameconn.py 91025140`: 2489 nets, 5034 transistors before and after; `connections identical`
+
+**Not checked, or resting on one chip** (its words, shortened): chip 1's metal shot is murky at the poly-diagonal
+crossing (13245,16755), dim at y 17776 and blemished at (12905,17858), so those rest on chip 2; bus metal 8 over
+the `r6d` row has a dark smudge in both of chip 2's shots at (11147-11170, 16378-16396), read as no contact from
+chip 1's three shots (`d6.png`; now Ambiguity 324, with the tracer's own profile); bus metal 7 has a blot in the
+clean shot only; the two pad arrivals with the 20 px picture are argued, not seen directly (a 6 px bar leaves no
+room for two metal ends: Ambiguity 320); the full `unsure.py` and `signals.py --docs` were not run.
+
+Round 125: no findings that change a connection.
 
 ## Not done
 

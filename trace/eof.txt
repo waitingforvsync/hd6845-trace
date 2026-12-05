@@ -7151,7 +7151,7 @@ M 13262,16735 13177,16820 13175,16840 y17863 w=14
 P 13157,17845:13194,17882              # the end pad's poly box
 M 13157,17845:13194,17882              # its metal
 C 13173,17863 s=20x20
-# --- piece r6b: the pad's poly row y 17853-17875 west under four thin metals and a wide one (x 12890-12985)
+# --- piece r6b: the pad's poly row y 17853-17875 west under three thin metals (x 13023, 13066, 13131) and a wide one (x 12890-12985)
 #     to a pad with a contact (12849,17863); a bus metal y 17866 west (over the poly column x 12733-12756,
 #     bars only) to a corner (11637,17866), lying on rsel14_buf's poly (regs: P .. 11705,17860 11552,17862) for
 #     its last 70 px without a contact; north on x 11637 over three of regs' poly rows (bars only; a chip-2
