@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-05 02:11 +0000 |
-| Region | 12300-12520 x 3650-3920; 12500-15000 x 3660-3860 |
-| What | eof run 88 (follow task 'from latch a on to VSYNC', item 1): the gate group at the end of tl4_w5068's wire in tr1's row (x 12318-12500, y 3700-3900) and the thin metal over it; then, as far as a batch goes, where its output leads |
+| Region | 12300-12520 x 3650-3920; 12500-15000 x 3660-3860; 14180-15000 x 3380-3660; 14780-14930 x 3860-3975 |
+| What | eof run 89 (follow task 'from latch a on to VSYNC', item 1): the far side of the row's last pull-down, eof_w14845: its load south of the thin metal, its diffusion north to a pad, the metal to the wide transistor at x 14570-14835, y 3450-3512, and that transistor's gate and far side as far as a batch goes |
 | Branch | eof |
 | Status | tracing (part merged a76ed29 at 2026-12-05 02:59 +0000) |
