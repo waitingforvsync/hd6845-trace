@@ -6101,7 +6101,7 @@ C 11696,3333 s=14x14
 P 11258,3324:11682,3338                # the row under the band
 P 11226,3317:11262,3349                # the pad (11241,3333)
 C 11241,3333 s=14x14
-M 11241,3333 x11212 w=13               # its metal on west: port
+M 11241,3333 x11212 w=13               # its metal on west (drawn on by run 93, piece o4020e: the bus line y 2641)
 # --- piece selbw: select B, eof_w14652, the same: the thin metal y 3283-3296 west to a pad (11653,3289), a poly row
 # y 3282-3296 under the band to a pad (11198,3289), whose metal x 11192-11206 runs on north: port.
 M 14236,3290 x11653 w=12               # select B's metal on west
@@ -6110,7 +6110,7 @@ C 11653,3289 s=14x14
 P 11214,3282:11640,3296                # the row under the band
 P 11182,3272:11217,3306                # the pad (11198,3289)
 C 11198,3289 s=14x14
-M 11199,3289 y3262 w=13                # its metal on north: port
+M 11199,3289 y3262 w=13                # its metal on north (drawn on by run 93, piece m7056e: the bus line y 2597)
 # ================================================================ run 92, pieces vsinv, hsinv, hsdrv, hsin (2026-12-05)
 # The small cell beside the die marking (x 11690-12080, y 2150-2800) holds the drivers of both sync pre-drivers:
 # three inverters between two vertical rails. Unit 1 (y 2227-2411): vsync_drv_in = NOT eof_w14708. Unit 3
@@ -6213,7 +6213,129 @@ N M 12600,2140 hsync_drv_in
 # 11662, without a contact.
 P 11048,2707:11086,2745                # the pad (11065,2725)
 C 11065,2725 s=14x14
-M 11065,2725 x11040 w=14               # the bus line's metal on west: port
+M 11065,2725 x11040 w=14               # the bus line's metal on west (drawn on by run 93, piece ns3e: the bus line y 2727)
 P 11082,2717:11857,2734                # the row east to its end under the west rail's east edge
 P 11770,2715:11857,2736                # the same at the gate, to the inside of its two edge lines (y 2712, y 2739)
 N P 11400,2725 eof_w11065
+# ================================================================ run 93, pieces ns3e, o4020e, m7056e, c4l3e, c4l3s (2026-12-05)
+# The other four bus lines over the top of the central datapath, east of tc1's ports at x 8350 (run 87 drew the
+# fourth of the six, y 2684; ral drew the sixth, y 2771). Each hops three times in poly under the rails that come
+# down from the plane (x 9133-9207, x 9908-9990, x 10690-10770). The pads are staggered: the rows y 2554, 2641 and
+# 2727 hop from x 9094 to 9289, from 9875 to 10069 and from 10656 to 10850; the row y 2597, like y 2684, from 9050
+# to 9246, 9832 to 10024 and 10612 to 10806; each poly row passes between its neighbours' pads. All six rows cross
+# each rail straight (tl5_tracks.py rows col 2520 2800 3 down nineteen columns per hop): six in, six out, in order.
+# East of the third hop the lines turn south in nested corners (y 2554 at x 11241, y 2597 at x 11198, y 2641 at
+# x 11155; y 2684 at x 11111, run 87) or end (y 2727 on the pad (11065,2725), run 92). Wiring only: no transistor,
+# no uncertain item. Views r93/h1w, h1e, h2w, h2e, h3w, h3e (3.5x, three shots), c1, c2, l1, f1, f2, f3, k1, t1,
+# p1-p4, col1, col2; survey.md, "Run 93".
+# --- piece ns3e: tc1_ns3 (= NOT tc2_sr_q), the bus line y 2727, from tc1's port (8350,2727) through the three hops
+# to run 92's pad (11065,2725): the input of the HSYNC inverter pair (eof_w11065, now an alias) is tc1_ns3.
+M 8345,2727 x9094 w=13                 # from tc1's end (M 8350,2727 x8184 ...)
+P 9077,2710:9111,2744                  # hop 1, west pad
+C 9094,2727 s=14x14
+P 9094,2726 x9289 w=16                 # under the rail x 9133-9207
+P 9272,2710:9306,2744                  # east pad
+C 9289,2727 s=14x14
+M 9289,2727 x9875 w=13
+P 9858,2710:9892,2744                  # hop 2, west pad
+C 9875,2727 s=14x14
+P 9875,2726 x10068 w=16                # under the rail x 9908-9990
+P 10051,2710:10085,2744                # east pad
+C 10068,2727 s=14x14
+M 10068,2727 x10656 w=13
+P 10639,2710:10673,2744                # hop 3, west pad
+C 10656,2727 s=14x14
+P 10656,2726 x10850 w=16               # under the rail x 10690-10770
+P 10833,2710:10867,2744                # east pad
+C 10850,2727 s=14x14
+M 10850,2727 x11042 w=13               # east to run 92's port (M 11065,2725 x11040)
+N M 9500,2727 tc1_ns3
+@alias tc1_ns3 eof_w11065
+# --- piece o4020e: tc1_o4020 (= NOR(tc1_g, tc1_x1)), the bus line y 2641, through the three hops, south at x 11155
+# over eof_w11065's poly row (edge bars only) and east along y 3333 onto run 91's pad (11241,3333): select A of the
+# three-way switch (eof_w14566, now an alias) is tc1_o4020.
+M 8345,2641 x9094 w=13                 # from tc1's end (M 7888,2641 x8350)
+P 9077,2624:9111,2658                  # hop 1, west pad
+C 9094,2641 s=14x14
+P 9094,2640 x9289 w=16
+P 9272,2624:9306,2658
+C 9289,2641 s=14x14
+M 9289,2641 x9875 w=13
+P 9858,2624:9892,2658                  # hop 2
+C 9875,2641 s=14x14
+P 9875,2640 x10069 w=16
+P 10052,2624:10086,2658
+C 10069,2641 s=14x14
+M 10069,2641 x10656 w=13
+P 10639,2624:10673,2658                # hop 3
+C 10656,2641 s=14x14
+P 10656,2640 x10850 w=16
+P 10833,2624:10867,2658
+C 10850,2641 s=14x14
+M 10850,2641 x11155 y3333 x11214 w=13  # east, the corner, south on x 11155, east onto run 91's stub (M 11241,3333 x11212)
+N M 9500,2641 tc1_o4020
+@alias tc1_o4020 eof_w14566
+# --- piece m7056e: tc1_m7056 (tc1 aliases it to tc1_o3740 = NOR(tc1_ns2, tc1_x1) across its own ?M, join J6), the
+# bus line y 2597, through the three hops, south at x 11198 over eof_w11065's row onto run 91's pad (11198,3289)
+# from the north: select B of the switch (eof_w14652, now an alias) is tc1_m7056. The dark speck at (11203,3080) is
+# on chip 1 only (its metal shot and its clean shot); chip 2's metal is plain there: no contact. Chip 2's metal is
+# dark at x 11061-11080 on y 2597 (a blemish: chip 1's is bright, the clean shot unbroken pink).
+M 8345,2597 x9050 w=13                 # from tc1's end (M 7850,2597 x8350)
+P 9033,2580:9067,2614                  # hop 1, west pad
+C 9050,2597 s=14x14
+P 9050,2597 x9246 w=16
+P 9229,2580:9263,2614
+C 9246,2597 s=14x14
+M 9246,2597 x9832 w=13
+P 9815,2580:9849,2614                  # hop 2
+C 9832,2597 s=14x14
+P 9832,2597 x10024 w=16
+P 10007,2580:10041,2614
+C 10024,2597 s=14x14
+M 10024,2597 x10612 w=13
+P 10595,2580:10629,2614                # hop 3
+C 10612,2597 s=14x14
+P 10612,2597 x10806 w=16
+P 10789,2580:10823,2614
+C 10806,2597 s=14x14
+M 10806,2597 x11198 y3264 w=13         # east, the corner, south on x 11198 onto run 91's stub (M 11199,3289 y3262)
+N M 9500,2597 tc1_m7056
+@alias tc1_m7056 eof_w14652
+# --- piece c4l3e: c4l_l3 (= NOT tl4_w4243), the bus line y 2554, through the three hops, south at x 11241 over
+# eof_w11065's row onto a pad (11240,3244) from the north.
+M 8345,2554 x9094 w=13                 # from tc1's end (M 7894,2553 x8350)
+P 9077,2537:9111,2571                  # hop 1, west pad
+C 9094,2554 s=14x14
+P 9094,2554 x9289 w=16
+P 9272,2537:9306,2571
+C 9289,2554 s=14x14
+M 9289,2554 x9875 w=13
+P 9858,2537:9892,2571                  # hop 2
+C 9875,2554 s=14x14
+P 9875,2554 x10069 w=16
+P 10052,2537:10086,2571
+C 10069,2554 s=14x14
+M 10069,2554 x10656 w=13
+P 10639,2537:10673,2571                # hop 3
+C 10656,2554 s=14x14
+P 10656,2554 x10850 w=16
+P 10833,2537:10867,2571
+C 10850,2554 s=14x14
+M 10850,2554 x11241 y3244 w=13         # east, the corner, south on x 11241 onto the pad
+P 11222,3227:11258,3261                # the pad (11240,3244)
+C 11240,3244 s=14x14
+N M 9500,2554 c4l_l3
+# --- piece c4l3s: from that pad a poly row y 3237-3253 east under the wide band x 11290-11608 (no contact, no
+# branch) to a pad (11695,3244); a thin metal east over field to a pad (12130,3244), 25 px west of eof_w14708's
+# corner metal (bare ground between); the pad's poly column x 12126-12146 south under six horizontal metals (select
+# B y 3290, select A y 3333, y 3376, y 3462, y 3550, y 3593, y 3636: each keeps its width over the column, two edge
+# bars 24 px apart, cream poly without a hole in the clean shot: no contact) onto tr1's port (12135,3650): the input
+# of tr1's gate B, tr1_w12135 (now an alias), is c4l_l3, so tr1_w12090 = NOT c4l_l3 (through gate B's own tie).
+P 11240,3245 x11695 w=16               # the row east under the band x 11290-11608
+P 11677,3227:11713,3261                # the pad (11695,3244) east of the band
+C 11695,3244 s=14x14
+M 11695,3244 x12130 w=13               # thin metal east over field
+P 12113,3227:12148,3261                # the pad (12130,3244)
+C 12130,3244 s=14x14
+P 12136,3250 y3652 w=20                # the column south under six metals to tr1's port (P 12135,3650 y3795)
+@alias c4l_l3 tr1_w12135
