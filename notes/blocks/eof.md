@@ -35,7 +35,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   are the bus lines y 2641 and y 2597 over the central datapath (`tc1_o4020`, `tc1_m7056`).
 - Full extraction with run 91: 2,474 nets, 4,978 transistors, 0 errors, 0 warnings; 1,169 of 1,499 equations firm;
   970 uncertain items; 78 nets joined only through uncertain items (all as after run 90).
-- Review of run 91: REVIEW_LINE
+- Review of run 91: one full round (108), no findings (the reviewer's one caveat: at the blot on select A's
+  metal, Ambiguity 298, the metal's continuity rests on chip 2's metal shot alone).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -17193,6 +17194,45 @@ tools/t.sh eof sameconn.py d4e53ce4             connections identical
 x 14670-14850, y 3260-3420, which is in no piece.
 
 Round 107: no findings that change a connection.
+
+**Round 108 (full review of run 91's five wiring pieces `w14708w`, `w14708n`, `vsdrv`, `selaw`, `selbw`, the wires
+in 11150-14240 x 2060-3460; 2026-12-05 05:22 UTC; one fresh reviewer agent on Claude Fable 5.2, commit 92ed7371;
+18 images, `cache/scratch/eof/review-108/`).** Told the claims piece by piece (each metal's route and ends, each
+pad's contact, each "no contact" at a crossing, the two ports at the cell's edge and the two west of the band, that
+`vsync_drv_in` and `eof_w14708` are two nets) and to look hardest at: the blot on select A's metal at x 13896-13910
+(a break, a contact or a blot); the corner (12175,3246) beside the other net's pad; the jog at x 14040; the two poly
+columns under both select metals; the hop under the band's arm and the crossing of the row y 2714-2736; whether the
+thin metal x 11656 ends on the pad (11654,2336) or runs through both pads; pad and row at each of the two pads at
+the cell's edge, the second thin metal over both rows, the rows swapped or bridged; the contact (11458,2096) on the
+pre-driver's poly; the four rows under the band (a step, a stop, a contact of the band); every pad all round.
+
+What it checked, and how: the blot at 1 px in both metal shots (chip 2 bright through on y 3337-3340, red 179-227;
+round and redder than bare ground in both chips, not two square ends; `blot_m.png`, 8x) and in all three stripped
+shots (plain field: no contact; `blot_a.png`); the corner by `px.py row 3242`, `3246`, `3250` (bare ground
+x 12156-12160 in both metal shots, open ground in the clean shot; `corner_m.png`, `corner_a.png`, 5.2x); the jog in
+both chips (`jog.png`, 6x: one metal, no T on either arm); the column x 13211-13228 under both selects in the two
+chip-1 stripped shots (solid poly, red over green by 40-55, against the holes at its two pads; `col13214.png`) and
+the second column x 12128-12148 the same (the two-chip test's hit at x 12142 is its edge line, there along its
+whole length); the hop in four shots (`hop_a.png`, `hop_b.png`: one poly pad to pad, no hole, no ring) and the
+crossing of the row y 2714-2736 (no contact); the two pads at the cell's edge (no metal in either chip at
+y 2276-2331 and open ground between the pad polys: two metals end to end; each pad and its row one poly, `px.py row
+2291` against `row 2335`; no contact of the second thin metal on either row, `px.py col 11697` in five shots; the
+rows not swapped or bridged; `pads_a.png`, `pads_b.png`); the contact (11458,2096) at the foot of the poly column
+under `pads_out`'s outline, ground south of it, only the east metal on the pad (`vsdrv_a.png`, `vsdrv_route.png`),
+and the extraction with `pads_out` loaded (`vsync_drv_in` separate from `eof_w14708`); under the band four rows in
+and four out at the same y on 16 cuts (`tl5_tracks.py rows col`), no hole on either drawn row (`band.png`), the four
+pads' contacts and the side each metal arrives from (`wpads.png`, `epads.png`); `tl5_tracks.py` along every centre
+line, 18 px outside both edges of every straight piece, and across every pad and corner: no branch, no break.
+
+**Findings: none.** One remark on a comment, not on the drawing: the other net's pad beside the first corner has its
+centre nearer x 12132 than x 12128 (it is not drawn; the notes call it "the pad (12128,3245)").
+
+**Could not check:** at the blot chip 1 is dark across the metal's whole width, so the metal's continuity there
+rests on chip 2 alone (Ambiguity 298 stands as written); that the poly column at (11458,2096) is the pre-driver's
+input is `pads_out`'s claim, and only the join to it was confirmed; the cell east of x 11735 and the selects west of
+their ports were not read.
+
+Round 108: no findings.
 
 ## Not done
 
