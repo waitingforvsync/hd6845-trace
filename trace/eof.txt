@@ -6111,3 +6111,109 @@ P 11214,3282:11640,3296                # the row under the band
 P 11182,3272:11217,3306                # the pad (11198,3289)
 C 11198,3289 s=14x14
 M 11199,3289 y3262 w=13                # its metal on north: port
+# ================================================================ run 92, pieces vsinv, hsinv, hsdrv, hsin (2026-12-05)
+# The small cell beside the die marking (x 11690-12080, y 2150-2800) holds the drivers of both sync pre-drivers:
+# three inverters between two vertical rails. Unit 1 (y 2227-2411): vsync_drv_in = NOT eof_w14708. Unit 3
+# (y 2665-2785): hsync_drv_in_n = NOT eof_w11065, the poly row y 2717-2734 that comes from a bus line's pad
+# (11065,2725) under the wide band. Unit 2 (y 2444-2628, unit 1's build 217 px south): hsync_drv_in = NOT
+# hsync_drv_in_n; its output leaves north and east on a thin metal, by a poly hop under the east rail, to a pad
+# (13214,2140) on the input poly of the HSYNC pad's pre-driver. Survey: cache/scratch/eof/survey.md, "Run 92".
+# --- the rails. West rail x 11802-11856: its top end is y 2196, and it runs south into the arm of the wide band
+# (one metal past y 2870, not drawn there): the three pull-downs' sources contact it, so vss by structure. East rail
+# x 11975-12030: it hangs from the metal plane north of y 1960, whose west part is pads_out's vcc metal (x up to
+# 11630); the plane's south strip is drawn between the two (tl5_tracks.py h 1940 11560 12040 --half 8: metal from
+# x 11572 on, both chips); the rail ends at y 2782. The three loads' contacts are on it.
+M 11829,2197 y2850 w=54                # west rail
+N M 11829,2500 vss
+M 12002,1945 y2782 w=54                # east rail
+M 11600,1940 x12002 w=30               # the plane's south strip, from pads_out's vcc metal to the rail's head
+N M 12002,2400 vcc
+# --- piece vsinv: unit 1. The gate is eof_w14708's row (run 91's port at x 11735), bent like an L: east under the
+# west rail to x 11896, south to y 2390, east to x 11972. Inside the L, the output: a strip y 2305-2322 from the
+# output box west of the rail, and the block x 11896-11962, y 2298-2366 below the load. Outside it, the source,
+# with its contact to the west rail. The load: plate y 2258-2295 over the strip x 11892-11962, tied to the output
+# by a box at its west end on a tab of the strip; supply contact (12001,2250) under the east rail.
+P 11730,2284:11766,2299                # vsync_drv_in's row (run 91) on into the output box
+D 11746,2281:11783,2309                # the box's diffusion; its west edge x 11746 is the strip's and the source's
+B 11746,2281:11770,2307                # the output box (ring centres x 11744/11770, y 2281/2307)
+D 11746,2305:11895,2411                # strip y 2305-2322, the channel under the row, the source south of it
+D 11892,2227:11962,2411                # the load's strip, the output below the plate, the source's east end
+D 11962,2227:11978,2250                # the strip's arm east to the supply contact's box
+D 11976,2228:12026,2272                # the box under the east rail
+C 12001,2250 s=20x20                   # supply contact: ring y 2236-2264 in the metal shot, specks in the clean shot
+D 11854,2278:11873,2308                # the tie's tab, north from the strip
+B 11853,2277:11874,2300                # the tie box (ring x 11854/11873, top y 2278)
+P 11848,2258:11970,2295                # the load's plate, from under the rail's edge to the east rail's edge
+P 11730,2326:11896,2346                # the gate row (run 91 drew it to x 11735)
+P 11873,2326:11896,2390                # the L's leg south
+P 11873,2369:11972,2390                # the L's leg east, 10 px past the diffusion's east edge x 11962
+C 11826,2379 s=26x26                   # the source's contact to the west rail (holes y 2366-2392)
+# --- piece hsinv: units 3 and 2. Unit 3: the row y 2717-2734 crosses a diffusion under the west rail (x 11776-
+# 11845); drain north of it, out west to the output box (11758,2685) and east as a strip to the load; source south
+# with a contact (11818,2762). Load: plate x 11937-11973 across the strip, its foot west into a tie box on a tab of
+# the strip; supply contact (12001,2693). The output box's poly goes west to a pad (11697,2683), a thin metal north
+# to a pad (11697,2552), and that pad's row is unit 2's gate. Unit 2 is unit 1's build at (0,+217)
+# (findcell.py: 0.89 metal shot, 0.90 clean shot); its output box's poly goes west into a pad (11697,2486).
+D 11776,2686:11845,2757                # unit 3: drain y 2686-2713, channel, source to y 2757 west of the rail
+D 11800,2750:11845,2785                # the source's south part under the rail
+C 11818,2762 s=20x20                   # its contact to the west rail
+D 11746,2674:11780,2698                # the output box's diffusion, against the drain's west edge
+B 11746,2672:11770,2698                # the output box
+P 11715,2674:11766,2691                # the box's poly west to the pad
+P 11680,2665:11719,2701                # the pad (11697,2683)
+C 11697,2683 s=14x14
+M 11697,2552 y2683 w=14                # the thin metal x 11690-11705 between the two pads
+D 11840,2688:11900,2706                # the drain's strip east of the rail
+D 11896,2688:11920,2719                # where it widens, with the tab south
+D 11912,2682:11980,2717                # the load's strip under the plate, east to the supply box
+D 11976,2673:12026,2716                # the box under the east rail
+C 12001,2693 s=20x20                   # supply contact
+D 11896,2700:11916,2752                # the tie's tab
+B 11896,2726:11916,2752                # the tie box (ring x 11894/11916, y 2726/2752)
+P 11937,2665:11973,2747                # the load's plate
+P 11900,2727:11940,2747                # its foot west into the tie box
+P 11679,2535:11717,2569                # unit 2: the pad (11697,2552)
+C 11697,2552 s=14x14
+P 11712,2544:11896,2562                # its row east: the gate, bent as in unit 1
+P 11873,2544:11896,2607
+P 11873,2586:11972,2607
+D 11746,2498:11783,2526                # the output box's diffusion
+B 11746,2498:11770,2524                # the output box
+D 11746,2522:11895,2628
+D 11892,2444:11962,2628
+D 11962,2444:11978,2467
+D 11976,2445:12026,2489
+C 12001,2467 s=20x20
+D 11854,2495:11873,2525
+B 11853,2494:11874,2517
+P 11848,2475:11970,2512                # the load's plate
+C 11826,2596 s=26x26
+P 11690,2501:11766,2516                # the output box's poly west
+P 11680,2469:11716,2518                # into the pad (11697,2486): one poly (salmon without a break under the metal)
+C 11697,2486 s=14x14
+N M 11697,2620 hsync_drv_in_n
+# --- piece hsdrv: unit 2's output to the HSYNC pre-driver. From the pad (11697,2486) the thin metal x 11690-11705
+# north over unit 1's two rows (no contact: run 91) to a corner (11697,2140), east along y 2133-2147 to a pad
+# (11935,2140); a poly row y 2132-2148 under the east rail (salmon without a hole); a pad (12065,2140); a thin
+# metal east along y 2133-2147 for 1,130 px to a pad (13214,2140) at the foot of the pre-driver's input poly
+# (pads_out's P 13211-13236, label hsync_drv_in).
+M 11697,2486 y2140 x11935 w=14
+P 11918,2122:11955,2158                # the pad (11935,2140)
+C 11935,2140 s=14x14
+P 11950,2132:12052,2148                # the hop under the east rail
+P 12048,2122:12088,2158                # the pad (12065,2140)
+C 12065,2140 s=14x14
+M 12065,2140 x13214 w=14
+P 13200,2122:13232,2158                # the pad at the foot of the pre-driver's input poly
+C 13214,2140 s=14x14
+N M 12600,2140 hsync_drv_in
+# --- piece hsin: unit 3's input. The row y 2717-2734 comes from a pad (11065,2725) at the east end of a bus
+# line's metal (port: the metal runs on west), under four bus lines' legs (x 11100-11122, 11148-11168, 11190-11212,
+# 11232-11250: straight strips, no pad), under the wide band x 11289-11608 and under eof_w14708's metal x 11649-
+# 11662, without a contact.
+P 11048,2707:11086,2745                # the pad (11065,2725)
+C 11065,2725 s=14x14
+M 11065,2725 x11040 w=14               # the bus line's metal on west: port
+P 11082,2717:11857,2734                # the row east to its end under the west rail's east edge
+P 11770,2715:11857,2736                # the same at the gate, to the inside of its two edge lines (y 2712, y 2739)
+N P 11400,2725 eof_w11065

@@ -9050,6 +9050,103 @@ both selects (by position `c4l_l3`'s line, item 3); the row y 3375 from a pad (1
 a metal east; the second thin metal x 11690-11705 from y 2130 south past both rows at the cell's edge to pads at about
 (11690,2480), (11690,2545), (11690,2680); the poly row y 2714-2736 under `eof_w14708`'s metal.
 
+### Run 92: the small cell beside the die marking is three inverters: `vsync_drv_in` = NOT `eof_w14708`, and two in series that drive the HSYNC pre-driver (pieces `vsinv`, `hsinv`, `hsdrv`, `hsin`)
+
+Claim extended to 11680-12100 x 2100-2850, 12080-13260 x 2110-2170, 11030-11690 x 2700-2750 and 11560-12040 x
+1920-2100 (2026-12-05 UTC). Survey and every number with its command: `cache/scratch/eof/survey.md` ("Run 92");
+images `cache/scratch/eof/r92_*.png`. Commands run as `tools/t.sh eof ...`; `eof_edges.py` is `tools/eof_edges.py`
+(`h Y X0 X1` / `v X Y0 Y1`: the edge lines a cut crosses in both metal shots; a feature's edge is the middle of a
+run). One batch: three inverters of one kind (6 transistors, 2 new nets, no uncertain item) and their wires.
+
+**What was asked** (Not done, item 1): the cell between `eof_w14708`'s row and `vsync_drv_in`'s row.
+
+**What the cell is** (views `r92_s1.png` 1.5x, `r92_s2.png` 1x with every trace; `r92_a1/a2.png`, `r92_b1/b2.png`,
+`r92_c1/c2.png`: units 1, 2, 3 at 2.7x in four shots; overlays `r92_o1.png`-`r92_o4.png`). Three gate units, one
+above the other, between two vertical rails. Each is an inverter: a pull-down whose source contacts the west rail,
+a depletion load whose supply contact is under the east rail, and an output box (buried contact) west of the west
+rail from which a poly leaves west.
+
+| Unit | y | Equation (all firm) | Pull-down W/L | Load W/L |
+|---|---|---|---|---|
+| 1 | 2227-2411 | `vsync_drv_in` = NOT `eof_w14708` | 259/21 at (11884,2358) | 70/37 at (11927,2276) |
+| 2 | 2444-2628 | `hsync_drv_in` = NOT `hsync_drv_in_n` | 259/20 at (11884,2574) | 70/37 at (11927,2494) |
+| 3 | 2665-2785 | `hsync_drv_in_n` = NOT `eof_w11065` | 69/21 at (11810,2726) | 35/36 at (11955,2700) |
+
+**The rails.** West rail x 11802-11856 (`eof_edges.py h 2212 11780 11880`): its top end is y 2196 (`v 11825 2170
+2230`), and it runs south without an edge into the arm of the wide band (`v 11829 2790 2870`: metal throughout).
+Labelled `vss` **by structure** (the three pull-downs' sources contact it; the band is drawn by no package:
+Ambiguity 300). East rail x 11975-12030 (`h 2600 11960 12045`): it hangs from the metal plane north of y 1960 (`v
+12000 1930 1990`: no edge) and ends at y 2782 (`v 12000 2755 2800`). The plane's west part is `pads_out`'s `vcc`
+metal (its rectangle ends at x 11630); the plane's south strip between that and the rail's head is drawn (`M
+11600,1940 x12002 w=30`; `tl5_tracks.py h 1940 11560 12040 --half 8`: metal in both chips from x 11572 on), so the
+rail is `vcc` by a drawn join to `pads_out`'s label, and the three loads are on it. Under both rails nothing else
+lies (`railprof.py 11802 11856 2190 2850`, `railprof.py 11975 12030 1960 2790`; its "poly over field" at y
+2415-2444 under the west rail and "diffusion" at y 2327-2339 and y 2378-2392 under the east rail are field: `px.py
+row 2430 11796 11862 4 acid1b` is a pink gradient without an edge, and `px.py row 2333`, `row 2385` and the control
+`row 2360 11964 12040 4 acid1b` are the same grey-green centre between pink flanks, trap 1).
+
+**Piece `vsinv`: unit 1.**
+
+| Part | Where | How it was read |
+|---|---|---|
+| gate | `eof_w14708`'s row (run 91's port x 11735) on east, y 2326-2346, under the west rail to x 11896; a leg south x 11873-11896 to y 2390; a leg east y 2369-2390 to x 11972 | `eof_edges.py v 11770 2262 2420` (row orange y 2326-2346 between edge lines y 2322 and y 2349), `h 2335 11856 11975` and `h 2352 11856 11975` (the leg x 11873-11896 between lines x 11869 and x 11898), `v 11925 2212 2420` (the east leg y 2369-2390), `h 2380 11856 11985` (orange to x 11973, 10 px past the diffusion's east edge line x 11962). Under the rail: `px.py row 2336 11800 11858 4 acid1b` salmon 237-249/171-186 at every sample (channel, no hole) |
+| the diffusion's west edge | x 11746 from y 2281 to y 2411, under the row too | `eof_edges.py h 2291`, `h 2314`, `h 2335`, `h 2356`, `h 2402 11730 11800`: one line x 11743-11750 on every cut (run 91's "edge line x 11742-11748" across the row) |
+| output: the strip north of the row | y 2305-2322 from the box east under the rail to the leg | `eof_edges.py v 11792 2280 2330`, `v 11884 2300 2420` (plain y 2309-2318 between lines); under the rail `px.py col 11822 2290 2420 3 metal,acid1b` (tan 189-196/160-184 y 2308-2320) and `row 2314 11800 11858 4 acid1b` (tan at every sample, no hole) |
+| output: the block inside the L | x 11898-11962, y 2298-2366 (open: green in the clean shot) | `eof_edges.py v 11925` (plain y 2301-2361), `h 2335`, `h 2352 11856 11975` (plain x 11901-11959) |
+| output box | x 11746-11770, y 2281-2307; `vsync_drv_in`'s row y 2284-2299 ends in it | `eof_edges.py h 2291 11700 11800` (row orange to x 11738, ring x 11739-11749, plain centre x 11750-11763, ring x 11764-11776, the diffusion's own outline x 11782-11788), `v 11757 2262 2330` (ring y 2276-2286, centre y 2287-2302, ring y 2303-2312, strip y 2313-2318, the row's edge). Its diffusion is the strip's west end: the west edge line x 11746 runs on unbroken from the box to the source, and the box's east outline curves down into the strip's top edge (Ambiguity 301) |
+| source | x 11746-11873, y 2349-2411 and y 2393-2411 on east to x 11962; contact (11826,2379) to the west rail | `eof_edges.py h 2356`, `h 2402 11730 11800`, `h 2402 11856 11975`, `v 11884` (bottom edge line y 2411); `px.py col 11822` (tan y 2349-2407, holes 92-168 at y 2368-2392; ring y 2362-2368 and y 2392-2398 in the metal shot), `px.py row 2379 11796 11862 3 metal,acid1b` |
+| load | plate y 2258-2295, x 11848-11970, over the strip x 11892-11962 (top edge y 2227) | `eof_edges.py v 11925` (plate orange y 2258-2295 between lines y 2255 and y 2298), `h 2275 11856 11975` (the strip's two edge lines x 11892 and x 11962 cross the plate, with wings of poly outside them), `h 2244 11876 11975` (above the plate the strip runs on east without an edge) |
+| supply | arm y 2227-2250 east to a box x 11976-12026, y 2228-2272 under the east rail; contact (12001,2250) | `px.py col 12003 2214 2276 3 metal,acid1b` (tan y 2229-2271, ring y 2236-2264 round a dim centre), `px.py row 2247 11966 12040 3` (tan x 11978-12023, specks x 11987-11996), `eof_edges.py v 11968 2240 2420` |
+| tie | box x 11854-11873, y 2278-2300 at the plate's south-west corner, on a tab north from the strip | `eof_edges.py h 2285 11850 11900` (plain centre x 11860-11867, ring x 11868-11878, the plate's wing beyond), `v 11867 2246 2330`. **The tab joins the strip**: in the clean shot's protected margin of the rail, `px.py col 11860 2248 2330 2` and `px.py row 2265`, `2287`, `2296`, `2302`, `2312 11838 11880 3 acid1b`: salmon (plate) y 2260-2266, cream (box) y 2282-2292, one weak line y 2294-2296 (137/113/73, the plate's edge), tan y 2298-2304 (169-191/145-168) at x 11853-11865, where under the rail west of x 11850 the strip's dark edge line is; the strip below. Both metal shots have one dark band y 2294-2306 there (`px.py col 11863 2278 2324 2`), which does not separate the readings (Ambiguity 299). View `r92_d1.png` (5x, four shots) |
+
+**Piece `hsinv`: units 3 and 2.** Unit 2 is unit 1's build 217 px south (`findcell.py 11740 2220 11975 2415 --region
+11700,2380:12050,2700 --orient 0`: one hit at (0,217), 0.89 in the metal shot, 0.90 in the clean shot; `eof_edges.py v
+11925 2429 2637`, `h 2569 11856 11975`, `v 11757 2480 2547`: every line of unit 1 at +216 to +217; overlay
+`r92_o2.png`), drawn as unit 1's shapes moved by 217. Its tie reads as unit 1's (`px.py col 11860 2465 2547 2`,
+`col 11863 2495 2541 2`). What differs is its west end, and unit 3:
+
+| Part | Where | How it was read |
+|---|---|---|
+| unit 3's gate | the row `eof_w11065`, y 2715-2736 here, over a diffusion x 11776-11845 that lies under the west rail and 24 px west of it; the row ends at x 11857 | `eof_edges.py h 2724 11670 11800` (the diffusion's west edge line x 11776 crosses the row), `v 11787 2660 2775` (drain y 2690-2708, row y 2715-2736, source y 2742-2754); under the rail `px.py row 2724 11770 11870 4 acid1b`: channel salmon 225-252 at x 11798-11838, the diffusion's east edge dark at x 11846, poly over field 204-214 at x 11850-11854; `px.py col 11822 2660 2800 3` |
+| unit 3's drain | y 2686-2713 under the rail, on east as a strip y 2688-2706 to x 11896, where it widens to y 2682-2718 under the load | `px.py row 2700 11770 11870 4 acid1b` (bright green, open diffusion, at x 11782-11786; tan 194-200 at x 11798-11854, no edge at x 11846); `eof_edges.py v 11870 2660 2760`, `h 2697 11856 11940`, `v 11915 2650 2765` |
+| unit 3's source | x 11776-11845, y 2739-2757, and x 11800-11845 on south to y 2785; contact (11818,2762) | `eof_edges.py h 2746 11750 11800`, `v 11787`; `px.py row 2748`, `row 2765 11770 11870 4 acid1b` (tan to the edge x 11846, pink beyond), `row 2762 11796 11850 3 metal,acid1b` (ring x 11805/11830 round a bright centre, specks x 11811-11814) |
+| unit 3's output box | x 11746-11770, y 2672-2698, against the drain's west edge; its poly y 2674-2691 goes west into a pad (11697,2683) | `eof_edges.py h 2683 11670 11800`, `v 11757 2655 2765`, `h 2698 11740 11800` (the box's bottom ring ends at x 11775 and plain diffusion follows), `v 11728 2655 2712` (the neck orange y 2675-2690). Ambiguity 301 |
+| unit 3's load | plate x 11937-11973, y 2665-2747, across the strip y 2682-2718; its foot y 2727-2747 goes west into a tie box x 11896-11916, y 2726-2752, at the south end of a tab of the strip | `eof_edges.py v 11955 2645 2765` (the strip's edge lines y 2681 and y 2718 cross the plate), `h 2690`, `h 2730 11856 11985`, `h 2738`, `h 2710 11880 11940`, `v 11903 2670 2765` (plain y 2692-2720 from the strip down to the box's top ring y 2721-2731, centre y 2732-2746: **the tab is seen in the open**, the strip's bottom edge line absent at this x), `v 11896 2670 2765` (the tab's west edge and the box's west ring one line y 2706-2750) |
+| unit 3's supply | box x 11976-12026, y 2673-2716; contact (12001,2693) | `px.py col 12000 2655 2725 3 metal,acid1b`, `px.py row 2692 11966 12040 3` |
+| pad (11697,2683) and the thin metal north | poly x 11680-11719, y 2665-2701; metal x 11690-11705 from it north to a pad (11697,2552), poly x 11679-11717, y 2535-2569, whose row y 2544-2562 is unit 2's gate | `eof_edges.py v 11697 2640 2720`, `h 2552 11670 11800`, `v 11725 2470 2575`; `tl5_tracks.py v 11697 2566 2668` (no metal only at the two rings; no hole). The pad (11697,2683) and the row `eof_w11065` below it are two polys: `px.py col 11697 2690 2722 2 acid1b,acid,metal1` (pink field under the metal's margin y 2694-2700, open green y 2704-2714, the row from y 2718) |
+| unit 2's output | the box's poly y 2501-2516 west to x 11690, one poly with a pad (11697,2486), x 11680-11716, y 2469-2518 | `eof_edges.py h 2508 11670 11800`, `v 11712 2455 2530`, `h 2486 11660 11740`; `px.py col 11697 2456 2530 3 acid1b,metal1`: under the metal the contact's green hole y 2480-2492, then salmon without a pink stretch y 2498-2513 (pad and row one poly); `col 11708 2484 2526 3 acid1b` |
+| two metals end to end at x 11697 | the metal from the north ends on the pad (11697,2486); the metal to unit 3 starts on the pad (11697,2552) | `eof_edges.py v 11697 2440 2575`: plain ground y 2524-2531 between the row's edge and the lower pad's ring; `px.py col 11697 2512 2540 2 acid1b,acid,metal` (open ground in the clean shot, red equal to green in chip 2's stripped shot, 121-157/120-146 in the metal shot against 196-221 on the metal) |
+
+**Piece `hsdrv`: unit 2's output to the HSYNC pre-driver.**
+
+| Part | Where | How it was read |
+|---|---|---|
+| thin metal north | x 11690-11705 from the pad (11697,2486) to a corner at y 2140, over unit 1's two rows without a contact | `tl5_tracks.py v 11697 2150 2470`: no metal in both chips only at y 2277-2284, 2300-2309, 2319-2327, 2342-2350 (the four edge bars of the two rows, 8-10 px), no hole in the clean shot (run 91 and review round 108 read the same crossing); `eof_edges.py v 11697 2115 2165`, `h 2139 11680 11730` (the corner: no metal north of y 2133 or west of x 11690) |
+| thin metal east, first part | y 2133-2147 to a pad (11935,2140), poly x 11918-11955, y 2122-2158 | `tl5_tracks.py h 2139 11700 11925` (none); `eof_edges.py h 2139 11900 11975`, `v 11934 2105 2175`; hole in the clean shot (`r92_e1.png`, 5x, three shots) |
+| hop under the east rail | poly row y 2132-2148 from the pad to a pad (12065,2140), poly x 12048-12088 | `r92_e1.png`: salmon under the rail, the rail's metal with the row's two edge bars only; `px.py row 2139 11960 12040 4 acid1b` (209-233/155-177 at every sample: no hole); `eof_edges.py h 2139 12030 12100`, `v 12060 2105 2175` |
+| thin metal east, second part | y 2133-2147 from the pad (12065,2140) for 1,150 px to a pad (13214,2140) | `tl5_tracks.py h 2141 12085 13215`: no metal only at the two pads' rings, one hole in the clean shot (the end pad's). The follower's contact candidate (12776,2141) is plain metal over field (`r92_f2.png`, 5x, three shots) |
+| the end pad | (13214,2140), at the foot of the poly that comes down from the HSYNC pre-driver (`pads_out`'s `P` x 13211-13236 to y 2157, label `hsync_drv_in` at (13224,2142)) | `r92_f1.png` (5x): the metal arrives from the west and ends on the pad; orange poly north of it; `eof_edges.py h 2139 13180 13250`, `v 13213 2100 2175` (poly orange y 2100-2123, the ring, a bright centre y 2134-2147). With `pads_out` loaded the extraction puts the pre-driver's gate (t at (13224,1774)) on this net |
+
+**Piece `hsin`: unit 3's input row.**
+
+| Part | Where | How it was read |
+|---|---|---|
+| the row | poly y 2717-2734 from the gate west to a pad (11065,2725), 790 px | `eof_edges.py v 11135`, `v 11270`, `v 11630 2695 2755`, `v 11700`, `v 11760 2700 2755` (orange y 2717-2733 between edge lines in every open gap); `tl5_tracks.py rows row 11040 11790 4 2706 2712 2718 2722 2726 2730 2736 2742`: cream under metal or open poly at every 4 px on y 2722 and y 2726 from x 11080 to x 11790, no break |
+| what it passes under, without a contact | four bus lines' legs x 11100-11122, 11148-11168, 11190-11212, 11232-11250 (`tl4_w5068`'s on x 11111: run 87); the wide band x 11289-11608; `eof_w14708`'s metal x 11649-11662 (run 91) | `r92_g1.png` (4.6x, three shots): the four metals are straight strips without a pad, the row cream under each with no hole; the dark rings in the gaps between them are the clean shot's gap bars (trap 2: absent from both chip-2 shots, where the row is orange through). Under the band: the rows scan above (cream at every sample) |
+| the pad | (11065,2725), poly x 11048-11086, y 2707-2745; a bus line's metal arrives from the west and ends on it | `eof_edges.py h 2724 11030 11100`, `v 11065 2690 2760`; hole in the clean shot (`r92_g1.png`). **Port at x 11040**: by `follow.py 11040 2725 W` the metal runs to an end (10820,2721), by position the east pad of the third hop of the bus line y 2727, which `tc1` names `tc1_ns3` at x 8350 (not read) |
+
+**What it establishes**
+
+- **`vsync_drv_in` = NOT `eof_w14708`** (traced, firm: `tools/unsure.py --equations vsync_drv_in`; no uncertain item
+  in the cell or on either wire). With `pads_out`'s pad cell (the pad is the inverse of its `_drv_in`), **the VSYNC
+  pin carries what the three-way switch puts on `eof_w14708`**: `eof_w14477` while select A is high, `eof_w14149`
+  while select B is high, NOT `tl4_w5068` while neither is (read from the equations, not simulated; marked where
+  those are marked).
+- **`hsync_drv_in` = NOT `hsync_drv_in_n`, `hsync_drv_in_n` = NOT `eof_w11065`** (traced, firm): the HSYNC
+  pre-driver's input is a twice-inverted copy of the row `eof_w11065`. **Believed, from the follower and position
+  only**: that row's bus line is `tc1_ns3`. So where HSYNC is made is open, one bus line further on.
+- The cell is not a test structure: it is the two sync outputs' drivers, 150 px from the die marking.
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -9315,8 +9412,7 @@ rails' west ends at x 14836 and x 14800 (drawn on west, below).
 |---|---|---|---|---|
 | `vss` | M | (14506, 3742-3790) | - | the row's upper rail, drawn x 14506-14924; it runs on west (its lower edge steps up west of x 14505) |
 | `vcc` | M | (14590, 3914-3962) | - | the row's lower rail, drawn x 14590-14925; it runs on west |
-| `eof_w14708` | P | (11735, 2327-2343) | out | run 91: the switched line's row at the west edge of the small cell beside the die marking; it runs on east across an edge line x 11742-11748 (a gate of the cell, not read). No port at (14140, 3434-3446) since run 91: drawn on |
-| `vsync_drv_in` | P | (11735, 2284-2299) | in | run 91: the row from the pad (11654,2268) of the VSYNC pre-driver's input wire, at the same cell's edge; it meets a framed box x 11738-11765 (the cell's, not read). Direction believed: its drawn loads are the pre-driver's gates |
+| `eof_w11065` | M | (11040, 2718-2732) | in | run 92: the input of the HSYNC inverter pair: the metal of the pad (11065,2725) runs on west; by the follower to an end (10820,2721), by position the third hop of the bus line y 2727 (`tc1_ns3` at x 8350; not read). No ports at (11735, 2327-2343) (`eof_w14708`) and (11735, 2284-2299) (`vsync_drv_in`) since run 92: both rows are drawn into the cell, and `hsync_drv_in` ends on `pads_out`'s poly |
 | `eof_w14566` | M | (11212, 3326-3340) | in | run 91: select A west of the wide band: the metal of the pad (11241,3333) runs on west; by the follower to a corner (11160,3331), north to (11150,2635), west to (10846,2640): the bus line y 2641. No port at (14230, 3327-3339) since run 91 |
 | `eof_w14652` | M | (11192-11206, 3262) | in | run 91: select B west of the wide band: the metal of the pad (11198,3289) runs on north; by the follower to a corner (11198,2597), west to (10802,2595): the bus line y 2597. No port at (14230, 3283-3296) since run 91 |
 | `eof_w14477` | P | (14383-14398, 3628) | in | T2's south side: the poly column from the pad (14387,3592) runs on south under a metal y 3628-3645 to a box at about (14390,3695) north of the upper rail |
@@ -12183,6 +12279,37 @@ rails' west ends at x 14836 and x 14800 (drawn on west, below).
    south rows; the follower's "contact candidate (13906,3335)" is this blot (no pad, no ring, field beneath). The
    other reading (the line is cut here) would leave select A's two halves each with one end: what settles it is the
    line's far end being followed to a driver (Not done, item 3).
+
+299. **The ties of the two large inverters' loads (units 1 and 2 of the cell beside the die marking; run 92)**: the
+   tie box (11854-11873, 2278-2300) at the plate's south-west corner lies 10 px north of the output strip, and
+   between the box's centre and the strip both metal shots show one dark band of 13 px (y 2294-2306; `px.py col
+   11863 2278 2324 2 metal,metal1,acid1b,acid`), as wide as the plate's edge and the strip's edge side by side
+   where no box lies (15 px at x 11882), so the metal shots do not show the tab entering. Read from the clean
+   shot's protected margin beside the west rail (x 11853-11865): cream (box), one weak line (137/113/73 against
+   55-100 for the box's top ring), tan at y 2298-2304 where the strip's own edge line lies under the rail 10 px
+   west, then the strip (`px.py col 11860 2248 2330 2`; rows y 2287, 2296, 2302, 2312 at x 11838-11880). Unit 2
+   reads the same at +217. **Drawn firm**: the tab `D 11854,2278:11873,2308` and its copy. The other reading (a
+   field gap of under 10 px between box and strip) leaves the box on a diffusion that reaches nothing: field is
+   seen west of it under the rail (`px.py col 11822`) and the plate lies over field east of it (`eof_edges.py v
+   11882 2240 2310`: no edge inside the plate). Unit 3's tie, of the same construction, has its tab in the open and
+   is seen (`eof_edges.py v 11903 2670 2765`). The clean shot outside the margin is inverted here (dark box
+   centres, a bright band where the other shots have the ring: trap 28) and is not used.
+300. **The cell's west rail is `vss` by structure only** (run 92): it is one metal with the arm of the wide band
+   x 11289-11608 (`eof_edges.py v 11829 2790 2870`), which no package draws and which is not followed to a pad;
+   the three pull-downs' sources contact it. The east rail is `vcc` by a drawn join: the plane it hangs from is
+   `pads_out`'s `vcc` metal further west, and the strip of the plane between them is drawn from the two-chip metal
+   test along y 1940 only (not looked at on a view at more than 1x, `r92_s2.png`).
+301. **The three output boxes of that cell are joined to their diffusions through the box's ring** (run 92): each
+   buried-contact box (11746-11770 x 2281-2307, its copy at +217, and 11746-11770 x 2672-2698) has a ring of
+   10-13 px on every side, so no shot shows plain diffusion running from the box's centre into the strip (trap
+   24). What carries the join at units 1 and 2: the diffusion's west edge line x 11746 runs unbroken from the
+   box's west side down past the strip and across the gate row to the source (`eof_edges.py h 2291`, `h 2314`, `h
+   2335`, `h 2356 11730 11800`), and the box's east outline x 11782-11788 curves into the strip's top edge
+   (`r92_a1.png`); 7 px of plain strip lie under the ring's bottom (`v 11757 2262 2330`). At unit 3: the box's east
+   ring is the drain's west edge (ring x 11764-11776, plain diffusion from x 11777: `eof_edges.py h 2698 11740
+   11800`; open diffusion bright green at x 11782-11786, `px.py row 2700 11770 11870 4 acid1b`), with no room for
+   field between. **Drawn firm.** The other reading at any of them leaves an inverter without an output wire and a
+   poly ending on a box of its own.
 
 ## Review
 
