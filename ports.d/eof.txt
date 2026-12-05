@@ -246,7 +246,7 @@ rst_lat        P      10546-10598,17682-17698  out  piece rl (review round 63): 
 vcc            M      10722-10770,17120        -    piece u17170: bc2's VCC rail over the load's contact (10745,17165), drawn y 17120-17215 only; runs on north and south
 vcc            M      10722-10770,17390        -    pieces u17170, ld345: the same rail, south end of the drawn stretch (y 17120-17390)
 bc2_w15432     P      10150,16118-16138        ?    piece en432: the row of the end pad (10180,16128) of the enable metal of bc2's latch copy b; on west under a metal lying on it: not read
-bc2_w15388     P      10335,16378-16400        ?    piece d388: the row of the end pad (10268,16389) of the data line of bc2's latch copy b; on east toward the rail column: not read
+bc2_w15388     M      10353,15440              ?    piece d388: onto bc2's metal x 10353 from the pad (10352,15388) (bc2's port (10353,15440)): the data of latch copy b; the net is rc_eq_r6 since run 105 (the row east of the end pad (10268,16389) is drawn to its source)
 eof_w16560     P      9860,17767-17787         ?    piece w16560: the row of the end pad (9893,17777), on west: not read
 # piece t10484 (run 70): the ports eof_w16996 M 10476-10492,16960 and 10476-10492,17024 are gone (the metal stub and the uncertain contact over the node's box are taken out: notes, Ambiguity 219)
 vss            M      10548-10598,16800        -    pieces u16864, u16996: the VSS rail, drawn from y 16800 south to run 55's stretch
@@ -355,3 +355,5 @@ vss            M      11434-11478,6842         -    piece h0drv: wl's VSS rail d
 vss            M      11434-11478,6940         -    piece h0drv: onto wl's rail (M 11456,6930 y7895 w=44)
 vcc            M      11605-11657,6878         -    piece h0drv: wl's VCC rail drawn on north over the load's contact; runs on north
 vcc            M      11605-11657,6945         -    piece h0drv: onto wl's rail (M 11630,6930 y7895 w=50)
+# run 105: pieces r6a-r6d (R6's match rc_eq_r6 from bd1's track k4 to the data of bc2's latch copy b)
+rc_eq_r6       M      13259,16738              in   piece r6a: onto bd1's track k4 (M 13304,16490 13304,16690 13259,16738; bd1's port (13259,16738)); driver: rdp1's comparator of the row counter with R6

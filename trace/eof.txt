@@ -7137,3 +7137,53 @@ N P 8500,6174 tc2_sr_q
 N M 8727,6450 tc2_sr_q
 N P 9800,6715 tc2_sr_q
 N M 11134,6800 tc2_sr_q
+# ======================================================================
+# Run 105 (2026-12-05), pieces `r6a`-`r6d`: R6's match rc_eq_r6 from bd1's port (13259,16738) to its use. One
+# wire, no transistor: it is the data of bc2's latch copy b (the net eof run 61 drew from bc2's port as
+# bc2_w15388, to a port at (10335, 16378-16400)).
+# --- piece r6a: bd1's track k4 (M 13304,16490 13304,16690 13259,16738) runs on down its diagonal
+#     (x + y = 29997..29999) over a poly diagonal (two 9 px edge bars, salmon between in the clean shot) to
+#     (13177,16820), where it joins a column x 13175 across the east edge line of wr_r5's poly column
+#     (x 13162-13180, under it for 100 px: no pad, no ring, no hole); south over sixteen poly rows of the
+#     bottom bus (bars of 8-12 px only; solid poly on the centre line of every row in chip 1's fringed shot)
+#     to an end pad with a contact (13173,17863)
+M 13262,16735 13177,16820 13175,16840 y17863 w=14
+P 13157,17845:13194,17882              # the end pad's poly box
+M 13157,17845:13194,17882              # its metal
+C 13173,17863 s=20x20
+# --- piece r6b: the pad's poly row y 17853-17875 west under four thin metals and a wide one (x 12890-12985)
+#     to a pad with a contact (12849,17863); a bus metal y 17866 west (over the poly column x 12733-12756,
+#     bars only) to a corner (11637,17866), lying on rsel14_buf's poly (regs: P .. 11705,17860 11552,17862) for
+#     its last 70 px without a contact; north on x 11637 over three of regs' poly rows (bars only; a chip-2
+#     blemish at y 17838-17850) to a corner (11637,17692); west along y 17692 onto a pad with a contact
+#     (11331,17690)
+P 12849,17853:13173,17875
+P 12832,17845:12868,17881              # the west pad's poly box
+M 12832,17845:12868,17881
+C 12849,17863 s=20x20
+M 12849,17866 x11637 y17692 x11331 w=13
+P 11316,17670:11351,17709              # the pad's poly box
+M 11316,17670:11351,17709
+C 11331,17690 s=20x20
+# --- piece r6c: the pad's poly column x 11324-11347 north under four of regs' bus metals (no pad) to a
+#     corner at y 17431 and west as an arm y 17421-17441 into a pad with a contact (11288,17431); a thin metal
+#     x 11289 north over plain field for 1,020 px to a corner (11289,16391) and west onto a pad with a contact
+#     (11244,16389)
+P 11335,17690 y17431 x11288 w=22
+P 11271,17413:11305,17449              # the pad's poly box
+M 11271,17413:11305,17449
+C 11288,17431 s=20x20
+M 11289,17431 y16391 x11244 w=13
+P 11228,16370:11265,16408              # the pad's poly box
+M 11228,16370:11265,16408
+C 11244,16389 s=20x20
+# --- piece r6d: the pad's poly row y 16377-16400 west under the nine metals of the bus field, the VCC rail
+#     (x 10722-10770) and the VSS rail (x 10548-10598) of bc2's rail column (field north and south of the row
+#     under both: no transistor) and four thin metals (x 10485, 10440, 10397, 10353: no pad, no hole) onto
+#     run 61's row of the end pad (10268,16389) (P 10268,16389 x10335 w=22)
+P 10330,16377:11244,16400
+N M 13175,17300 rc_eq_r6
+N M 12300,17866 rc_eq_r6
+N M 11289,16900 rc_eq_r6
+N P 10800,16389 rc_eq_r6
+@alias rc_eq_r6 bc2_w15388
