@@ -1995,7 +1995,7 @@ after run 75: `hsw_l3`, line L3 of the 4-bit counter (rows r0-r3 of the mid-righ
   contact (Ambiguity 242). Believed, not traced: junction capacitors that delay the line (about 35,000 px2
   each, against about 1,100 px2 for the first pull-down's gate).
 - **`wl_h0` is not followed here**: in the whole trace it has this one gate and no driver; its other end is
-  `wl`'s port (11353,6930), going north into `amr`'s band.
+  `wl`'s port (11353,6930), going north into `amr`'s band. (2026-12-05, run 104: found. `wl_h0` = NOT `tc2_sr_q`, an inverter at the band's west end; the column ends at y 6942 and does not go north into `amr`'s band: "Run 104".)
 - **Checks**: full extraction 2,528 nets (2,527 before: `wl_h0_n` is new), 4,935 transistors (4,931), 0 errors,
   0 warnings; `tools/unsure.py --equations hsw_l3` and `wl_h0_n`: FIRM; `tools/signals.py`: 0 names outside
   the glossary, 0 open joins.
@@ -7649,12 +7649,14 @@ clean shot has it.
 `hsw_l3` has one driver and these four gates. `wl_h0` has one gate (the first inverter), the first large
 diffusion, and no driver in the trace: its row comes from `wl`'s band H0 (y 7030-7048 west of x 12060), whose
 west end leaves north at (11353,6930) into `amr`'s band. `wl_h0_n` has the second inverter's gate and the
-second large diffusion.
+second large diffusion. (2026-12-05, run 104: found. `wl_h0` = NOT `tc2_sr_q`, an inverter at the band's west end; the column ends at y 6942 and does not go north into `amr`'s band: "Run 104".)
 
 **Believed, not traced**: the two large diffusions are capacitors (Ambiguity 242), so the unit is a delay:
 the 4-bit counter's masters are loaded with 0 while `wl_h0` is high, and the line follows `wl_h0` late by
 two slowed stages. Whether `wl_h0` is the horizontal sync's start (R2's match, the counter being the sync
-width counter by `amr`'s reading) is open until `wl_h0`'s driver is found.
+width counter by `amr`'s reading) is open until `wl_h0`'s driver is found. (2026-12-05, run 104: the driver is
+found, and `wl_h0` is not R2's match but the complement of the HSYNC latch's node `tc2_sr_q`; what sets that
+latch is not followed.)
 
 ### Run 77: `tl4_w4068` is the output of the inverter below latch C (piece `s4068`; wiring only)
 
@@ -19490,11 +19492,13 @@ driver, after run 81 (e), is found: `rst_c`, run 99): `clk_w`'s east branch from
   the `?` ties of latch C's and latch D's cells (`lc2`, `lc1`); `tl1_w6022`'s buffered copy `tl1_w5936`
   north of (2380,2498), which carries the same strobe one phase later, is not followed; (g) other
   packages' undrawn ground inside this run's strips (Ambiguity 249: `lc1`'s crossing field and cluster E);
-  (h) the list after run 76 below (`wl_h0`'s driver first), which comes after the user's items.
+  (h) the list after run 76 below (its first item, `wl_h0`'s driver, is done by run 104), which comes after the
+  user's items.
 
 - **Next (after run 76)**: item (a) of the list after run 75 is done (piece `hswl3`: `hsw_l3` = NOT `wl_h0_n`,
   `wl_h0_n` = NOT `wl_h0`; the line ends on a two-inverter unit at the head of the mid-right array, each
-  inverter's input slowed by a large diffusion). Open, in order: (a) **`wl_h0`'s driver**: the net has one
+  inverter's input slowed by a large diffusion). Open, in order: (a) **`wl_h0`'s driver** (done by run 104, 2026-12-05: an
+  inverter on `tc2_sr_q` at the band's west end, "Run 104"; what follows is the task as it stood): the net has one
   gate and no driver in the trace; `wl` draws its band H0 (y 7030-7048, x 11345-12060; north at x 12042-12060;
   east along y 6943-6962) and leaves its west end going north in poly at (11353,6930) (x 11345-11362), "into
   `amr`": follow it from there (claim a strip north of (11353,6930); `bw`'s region is x 10640-11480 from y 6900 and `amr`'s begins at
