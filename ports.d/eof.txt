@@ -334,9 +334,15 @@ c4l_l3         P      12126-12146,3650         out  piece c4l3s: the poly column
 
 # run 94: pieces inv14149, inv14477, in14300, in14430 (the VSYNC switch's two other inputs: two inverters, and their inputs back to tr1's cells 3 and 4)
 eof_w13913     P      12473-12491,3650         out  piece y13913 (run 98): the tap column from the pad (12478,3375) at the place of gate Y in tr1's cell 1 (not drawn); runs on south to y ~3680
-eof_w13088     P      13079-13098,3655         in   piece g13041 (run 100): the enable column of tr1's cell 2 (node gate), on north in the open; not followed (cell 4 has rst_lat here)
-eof_w13133     P      13124-13143,3655         in   piece g13041 (run 100): gate C of cell 2 (the latch's data; also the east gate's input), on north in the open; not followed
-eof_w12872     P      12862-12883,3655         in   piece gw12990 (run 100): the enable column of cell 2's west gate, on north in the open; not followed (a pad (12865,3415) on the track y 3418 seen by run 98); perhaps one net with eof_w13088
+# (run 100's ports eof_w13088 P (13079-13098,3655), eof_w13133 P (13124-13143,3655) and eof_w12872 P (12862-12883,3655) are no ports since run 101: the three columns are drawn north to their pads and tracks)
+
+# run 101: pieces e3420, d3463, t3550, e3463 (tr1's three outputs along the tracks y 3420, y 3550 and y 3463 to cell 2's inputs and to three columns at cell 1)
+tr1_w12220    P      12210-12232,3652         in   piece e3420: the column's south end on tr1's port tr1_w12220 (P 12210-12232,3650): gate C's output, both enables of cell 2
+tr1_w12090    P      12080-12102,3652         in   piece t3550: the column's south end on tr1's port tr1_w12090 (P 12080-12102,3650): gate B's output, the data of cell 2
+tr1_w12090    P      12646-12665,3655         out  piece d3463: the poly column under the pads (12651,3463) and (12651,3550), on south at the place of cell 1's data column (cell 1 not drawn)
+tr1_w11960    P      11951-11973,3652         in   piece e3463: the column's south end on tr1's port tr1_w11960 (P 11950-11972,3650): inverter A's output
+tr1_w11960    P      12385-12405,3655         out  piece e3463: the tap pad's column, on south at the place of the enable column of cell 1's west gate (cell 1 not drawn)
+tr1_w11960    P      12603-12621,3655         out  piece e3463: the end pad's column, on south at the place of the enable column of cell 1's node gate (cell 1 not drawn)
 rst_c          P      8244-8250,6360-6378      in   piece c8250 (run 99): the west end of gate Y's row on tc2's row of tc2_sr_c (tc2's port (8250, 6358-6376)); an alias of rst_c
 rst_c          M      6400-6410,6360-6380      in   piece c6186 (run 99): on tc2's metal of tc2_sr_c (tc2's port (6400, 6360-6380)), drawn on west to the pad (6187,6370)
 rst_c          M      5705-5721,6900-6906      in   piece c5713 (run 99): on lc1's metal of rst_c from gate 7's output pad (5583,7519) (lc1's port (5713,6900)): the driver

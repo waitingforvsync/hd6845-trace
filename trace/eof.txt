@@ -6820,8 +6820,8 @@ B 13071,3814:13087,3832                # the small box: the load's tie (Ambiguit
 P 13007,3726:13028,3818                # gate A's column: free north end y ~3726 (a closed U in both metal shots, v1), the gate under the rail, on south to its foot
 P 12982,3807:13028,3818                # its foot west
 P 12982,3807:12999,3860                # and south under the thin metal into the west gate's plate (its east wing)
-P 13079,3655:13098,3792                # the enable's column from the north (orange in the open y 3650-3690 in both metal shots, v1: port) to its foot y 3792; gate salmon under the rail
-P 13124,3655:13143,3800                # gate C's column from the north (the same: port) to its foot
+P 13079,3655:13098,3792                # the enable's column from the north (orange in the open y 3650-3690 in both metal shots, v1; drawn on north by run 101, piece e3420: tr1_w12220) to its foot y 3792; gate salmon under the rail
+P 13124,3655:13143,3800                # gate C's column from the north (the same; drawn on north by run 101, piece d3463: tr1_w12090) to its foot
 D 13041,3846:13066,3914                # the load strip south from the lobe under the plate into the contact box
 P 13024,3852:13107,3905                # the load plate: west wing, channel, east wing with the pad
 P 13095,3810:13107,3856                # the plate's tab north along the box's east side (salmon x 13098-13106 at y 3823)
@@ -6868,7 +6868,7 @@ P 12827,3750:12845,3795                # and slanting east under the rail (v4) t
 P 12801,3668:12842,3704                # the pad at its north end (review round 120: its west outline is at x 12796-12798, salmon from x 12800 on the rows y 3676 and y 3688 of the clean shot; drawn from x 12811 before)
 C 12822,3689 s=12x12                   # ring and bright centre in both metal shots (v1), green hole (12813-12828, 3682-3696) in the clean shot and chip 1's fringed shot (eof_hgreen.py --layer acid1)
 M 12818,3676 y3700 w=28                # the pad's metal
-P 12862,3655:12883,3736                # the second enable's column from the north (orange in the open in both metal shots, v1: port)
+P 12862,3655:12883,3736                # the second enable's column from the north (orange in the open in both metal shots, v1; drawn on north by run 101, piece e3420: tr1_w12220)
 P 12871,3728:12888,3792                # and under the rail to its foot
 D 12802,3776:12813,3826                # the third pull-down (round 115's build): diff A on south out of the rail as a neck (c1)
 D 12802,3822:12822,3850                # wider under the thin metal
@@ -6904,3 +6904,51 @@ M 12935,3704 x13033 w=18               # over the node's wide part, gate Y's col
 ?M 13031,3704 x13069 w=18              # over the node gate's box (13036-13064): trap 27 (no shot has both lines on x 13054-13061)
 M 13067,3704 x13215 w=18               # over the enable's and gate C's columns and the east VSS box's neck (no contact), into the east pad
 @alias eof_w13170 eof_w12818
+# ================================================================ run 101, pieces e3420, d3463, t3550, e3463 (2026-12-05)
+# Cell 2's three inputs (Not done item 1 (a) after run 100) and tr1's three outputs (item 2): three metal tracks in the
+# field north of the row. tr1_w12220 (gate C: NOT rst_lat) is both enables of cell 2; tr1_w12090 (gate B: NOT c4l_l3) is
+# the data of cell 2 and, by one poly column with two pads, of cell 1; tr1_w11960 (inverter A: NOT cdp4_w10808) goes to two
+# columns at the place of cell 1's enables. Four wiring pieces, no transistor, no uncertain item. Cell 1 is not drawn.
+# --- piece e3420: tr1_w12220 to both enable columns of cell 2
+P 12210,3428:12232,3655                # tr1_w12220's column north from tr1's port (12210-12232, 3650): edge lines x 12210-12212 / x 12232-12234 (px.py row 3616 12204 12238 2); salmon under the metals y 3638, y 3594, y 3550, y 3463, orange between (tl5_tracks.py rows col 3396 3664 4 12221)
+P 12202,3401:12240,3435                # its pad's head (j1.png, 5x in four shots)
+C 12217,3420 s=12x12                   # bright centre x 12212-12222 in a ring in both metal shots, the crescent x 12230-12236 east of it (metal on the row y 3424), the track from x 12244; green hole x 12213-12221, y 3414-3425 in the clean shot (the picture of run 98's end pad (11652,3376))
+M 12206,3420 x13097 w=18               # the track: edge lines y 3408-3410 / y 3430-3432 (px.py col 12700 3400 3436 2); no stretch without metal but the pads' rings and 8-10 px bars at the poly columns x 12473-12491, x 12950-12968 (tl5_tracks.py h 3418 12180 13160); no hole but the three pads' (eof_hgreen.py 3408 3428 12190 13110); no metal east of the end pad (x 13092-13159) or west of the first (x 12180-12203)
+P 12855,3401:12885,3433                # the tap pad's head (p12867.png)
+C 12867,3420 s=12x12                   # bright centre (12860-12872, 3410-3423) in a ring in both metal shots, the metal on both sides; green hole x 12862-12873, y 3416-3426 in the clean shot
+P 12862,3425:12883,3660                # the west gate's enable column south to run 100's column (its port (12862-12883, 3655)): salmon under five metals, orange between (rows col 12872; px.py col 12872 3474 3530 3)
+P 13071,3401:13103,3435                # the end pad's head (p13085.png)
+C 13085,3421 s=12x12                   # bright centre x 13080-13090 in a ring (x 13068-13076 on the west) in both metal shots, the metal from the west only (px.py row 3418 13050 13106 2); green hole x 13078-13091, y 3418-3426 in the clean shot
+P 13079,3425:13098,3660                # the node gate's enable column south to run 100's column (its port (13079-13098, 3655)) (rows col 13088)
+N M 12700,3420 tr1_w12220
+@alias tr1_w12220 eof_w13088
+@alias tr1_w12220 eof_w12872
+# --- piece d3463: cell 2's data column to the pad (13127,3462), the metal y 3463 west to the pad (12650,3463), and the poly column under that pad
+P 13124,3468:13143,3660                # gate C's column north from run 100's port (13124-13143, 3655) to its pad (rows col 13133: salmon under the metals y 3638, y 3594, y 3550 (eof_w14088's), y 3506, orange between)
+P 13110,3446:13148,3478                # the pad's head (p13085.png); open field north of it
+C 13128,3462 s=12x12                   # bright centre (13120-13134, 3455-3468) in a ring in both metal shots, the metal from the west only (none on x 13134-13166: run 98); green hole x 13123-13133, y 3456-3468 in the clean shot
+M 13140,3463 x12636 w=18               # the east metal of the track y 3463: edge lines y 3452-3454 / y 3474 (px.py col 12900 3446 3478 2); 8-10 px bars at the three poly columns it crosses, no hole but the two pads' (tl5_tracks.py h 3462 11930 13170; eof_hgreen.py 3452 3473 12630 13150). NOT joined to the west metal of the same track: no metal in either chip on x 12591-12645, open ground at x 12624
+P 12631,3446:12670,3480                # the west end pad's head (j2.png; px.py row 3463 12628 12686 2: ring x 12636-12642, centre x 12646-12656, ring x 12658-12662, crescent x 12664-12668, line x 12670-12674, the track from x 12678)
+C 12651,3463 s=12x12                   # hole x 12646-12658, y 3458-3468 in the clean shot (red equal to green, 127-164/137-177/75-95)
+P 12646,3472:12665,3655                # the poly column south from the pad through the pad of piece t3550 and on to y 3655: edge lines x 12644-12646 / x 12666-12668 (px.py row 3616 12636 12670 2); salmon in the clean shot from one pad to the other (px.py col 12652 3438 3484 2, col 12652 3520 3574 2; rows col 12652). Port: by position cell 1's data column (cell 2's at -477); cell 1 is not drawn
+# --- piece t3550: tr1_w12090 (gate B: NOT c4l_l3) along the track y 3550 to the same column
+P 12080,3556:12102,3655                # tr1_w12090's column north from tr1's port (12080-12102, 3650): edge lines x 12080-12082 / x 12102-12104 (px.py row 3616 12074 12108 2); it ends on the pad (pink field under the metal y 3463 north of it: rows col 12091)
+P 12070,3527:12108,3568                # its pad's head (p12087.png)
+C 12087,3550 s=12x12                   # bright centre (12080-12092, 3540-3555) in a ring, crescent x 12098-12106, the track from x 12112, no metal west (x 12050-12082); green hole x 12082-12093, y 3547-3554 in the clean shot
+M 12074,3550 x12662 w=18               # the track: edge lines y 3538-3540 / y 3560-3562 (px.py col 12300 3532 3566 2); bars at the six poly columns it crosses (c4l_l3's, tr1_w12220's, tr1_w11960's two, eof_w13610's, rst_c's); no hole but the two pads' (eof_hgreen.py 3539 3560 12060 12670: two slivers 2 px wide at column edges); no metal on x 12655-12904
+P 12634,3532:12669,3567                # the east end pad's head, on the column of piece d3463 (px.py row 3550 12626 12676 2: the track bright to x 12634, ring x 12638-12642, centre x 12646-12654, dark from x 12658, no metal east)
+C 12651,3550 s=12x12                   # hole x 12646-12656, y 3546-3555 in the clean shot (175-193/175-184/111-119)
+N M 12300,3550 tr1_w12090
+@alias tr1_w12090 eof_w13133
+# --- piece e3463: tr1_w11960 (inverter A: NOT cdp4_w10808) along the west metal of the track y 3463 to two columns at cell 1
+P 11951,3468:11973,3655                # tr1_w11960's column north from tr1's port (11950-11972, 3650): edge lines x 11952 / x 11974 (px.py row 3616 11944 11978 2; px.py col 11961 3506 3530 3)
+P 11940,3444:11978,3479                # its pad's head (p11956.png)
+C 11956,3463 s=12x12                   # bright centre (11950-11962, 3453-3468) in a ring, the track from x 11985, no metal west (x 11930-11954); green hole x 11951-11961, y 3458-3469 in the clean shot
+M 11946,3463 x12594 w=18               # the west metal: edge lines y 3452 / y 3474 (px.py col 12300 3446 3478 2); bars at the poly columns it crosses; no hole but the three pads' (eof_hgreen.py 3452 3473 11930 12600); its east end is on the pad (12585,3463): no metal on x 12591-12645
+P 12375,3445:12410,3479                # the tap pad's head (p12391.png)
+C 12390,3463 s=12x12                   # bright centre (12383-12395, 3455-3468) in a ring, crescent x 12400-12408, the metal on both sides; green hole x 12386-12396, y 3457-3469 in the clean shot
+P 12385,3470:12405,3655                # its column south: edge lines x 12384 / x 12406 (px.py row 3616 12376 12412 2, row 3490); pink field north of the pad under the track y 3420 (rows col 12395). Port: by position the enable column of cell 1's west gate (cell 2's at -477); cell 1 is not drawn
+P 12570,3446:12606,3478                # the east end pad's head, with its east side on the column (j3.png, 4x in four shots)
+C 12585,3464 s=12x12                   # bright centre x 12578-12590 in a ring in both metal shots; green hole x 12582-12592, y 3459-3471 in the clean shot
+P 12603,3450:12621,3655                # the column that leaves the head's east side: edge lines x 12602 / x 12622-12624 (px.py row 3616 12596 12628 2); its north end y ~3448 with ground north of it (px.py col 12611 3384 3500 4); no line between head and column in the clean shot (px.py row 3454 / 3462 / 3470 12588 12628 2). Port: by position the enable column of cell 1's node gate; cell 1 is not drawn
+N M 12200,3463 tr1_w11960
