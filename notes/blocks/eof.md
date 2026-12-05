@@ -18040,8 +18040,10 @@ south and east; the active area's edge line centred at x 13752 (13275); `samecon
 with all files: only the two transistors and the two equations differ. Its note: in cell 3 chip 2's stripped shot
 is dark over the wire at x 13365-13392, and the other three shots show no edge there (the wire stays drawn).
 
-Round 116: no findings that change a connection; one geometry-only finding (the column's cap), fixed, connections
-identical.
+One geometry-only finding (the column's cap), fixed, with `tools/sameconn.py`'s `connections identical` for the
+package and for every file (above).
+
+Round 116: no findings that change a connection.
 
 ## Not done
 
