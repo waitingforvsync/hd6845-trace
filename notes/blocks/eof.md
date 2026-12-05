@@ -64,7 +64,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   latch's node is low. `trace/wl.txt`'s column is cut from y 6930 to y 6942 (commit e66d5425).
 - Full extraction with run 104: 2,490 nets, 5,034 transistors, 0 errors, 0 warnings; 1,173 of 1,517 equations
   firm; 974 uncertain items (unchanged).
-- Review of run 104: REVIEWLINE
+- Review of run 104: round 124 (full review, both pieces and the cut of `wl`'s column): no findings.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -19245,6 +19245,51 @@ for (the tracer's search of the die for the east tie box's build, `tools/findcel
 after ten minutes); the cells' coverage only on overlays at 2.5-2.7x of cells 1, 2 and 4.
 
 Round 123: no findings that change a connection.
+
+### Round 124 (full review; run 104: pieces `h0drv`, `h0in`)
+
+2026-12-05, reported 17:09 UTC after 12 minutes, one fresh reviewer (Claude Fable 5.2) on commit e6bf10e0; 19
+images in `cache/scratch/eof/review-124/`. Regions: `h0drv` x 11290-11670, y 6830-7000; `h0in` x 8240-8760,
+y 6150-6200, x 8700-8755, y 6150-6745, x 8700-11095, y 6690-6740 and x 11040-11345, y 6690-6935; and the one
+line of `trace/wl.txt` that the run changed (band H0's column, now from y 6942).
+
+**Told to suspect:** the box (11372-11407, 6938-6968) under `ral`'s thin metal (buried contact only, or a contact
+of `rst_cnt` too, against the known contact (11392,7210)); the neck (11410-11429, 6944-6956); the hook's join to
+`wl`'s column and the field between the column and the pad's box (y 6929-6942); the drain's way east under the
+VSS metal's edge and the tie box (drawn firm); the two supply contacts and the gate row's end; the west pad
+(11068,6714) and the dark bar x 11087-11093, and that the pad is not on one of `slbus`'s lines; the long row
+y 6707-6724 under about 40 metals; the thin metal x 8727 and the east metal's two corners; the join to `tc2`'s arm.
+
+**Checked and found correct** (its report). Full extraction 0 errors, 0 warnings; `wl_h0` = NOT `tc2_sr_q` firm.
+`h0drv`: **the box under `rst_cnt` is a buried contact only**: its centre in the clean shot is 197/175/131, as
+the protected drain, and solid in chip 1's fringed shot, while the known contact (11392,7210) has a green hole of
+14 x 10 px (133-153/162-166) in a 40 px ring; the metal's protected strip keeps its width over the box, and the
+green at y 6958-6964 is the box's south rim (`b1.png`, 6x, four shots; `textmap.py`, `px.py`). The neck is
+diffusion (chip 2: 175/136/87 against poly 163/116/54 and field 164/147/81) and joins the drain (clean shot tan
+through x 11430-11436, where the field row y 6972 is pink). Field at y 6928-6938 on x 11353 in both metal shots
+and chip 2's stripped shot: the pad's box and `wl`'s column are apart, and `wl`'s line from y 6942 is right; the
+hook's poly unbroken to x 11367, then 15 px of the box's frame. The drain east: one 6 px line (the rail's edge)
+at y 6947-6954 against 12 px at y 6972; the clean shot tan to x 11490; the strip x 11502-11511 plain down to the
+tie (`b2.png`). The tie: the column profile at x 11543 matches run 76's copy at +1322 sample for sample. The gate
+row ends at x 11488 with field on both flanks; no hole under `rst_cnt` on the row; both supply contacts have
+rings and specks (`a1`-`a3.png`); east of the VCC metal is field (`f1.png`; `opendiff.py`: nothing).
+`h0in`: the four pads each have a ring, a bright centre and a green hole, profiled on all sides (`c3.png`,
+`e1.png`); at (11068,6714) the bar x 11088-11092 is the poly box's edge under the metal, with pink protected
+ground directly after it, and 8 px of ground between the pad and `slbus`'s metal to the north. The long row:
+`eof_rowpoly.py` no pink sample under any metal, `eof_tee.py` none, `railprof.py` no gate, and its own scan of
+the flanks no diffusion (`d1.png`, `d2.png`, strips at 2x). The thin metal x 8727: the dark stretches are 8-17 px
+with the protected colour running through, and the only holes are the two pads' (`c2.png`). The east thin metal:
+no metal beyond either corner (`tl5_tracks.py`; `e2.png`). The west row is one salmon piece with `tc2`'s plate,
+column and arm (`c1.png`, `h1.png`).
+
+**Findings:** none, of either kind.
+
+**Not checked** (its words, shortened): the poly itself inside the two buried-contact boxes (the hook's entry
+rests on there being no room for a field gap, the plate's tab on the match with run 76's build: Ambiguity 318);
+chip 2 under the metals over the long row (chip 1's clean shot alone speaks there); `tc2`'s own tie and its `?P`;
+the rails north of y 6842 and y 6878.
+
+Round 124: no findings.
 
 ## Not done
 
