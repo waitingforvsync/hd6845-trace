@@ -324,11 +324,12 @@ C 11107,7972
 P 11040,7960:11125,7982
 P 11090,7954:11125,7990
 N P 11400,7078 rc_eq_r7
-# H0, y 7030-7048: from x 11350 east; its west end turns north in poly (x 11345-11362).
+# H0, y 7030-7048: from x 11350 east; its west end turns north in poly (x 11345-11362) to y 6942, where it
+# turns east into a buried-contact box (eof run 104, piece h0drv: the output of an inverter; field at y 6929-6938).
 P 11345,7030:12060,7048             # east: under the rails, north at x 12042-12060, east along y 6943-6962 (on into amr)
 P 12042,6943:12060,7048
 P 12042,6943:12360,6962
-P 11345,6930:11362,7048
+P 11345,6942:11362,7048                 # was drawn to y 6930 (eof run 104: the column's top edge is y 6939-6946 in both metal shots)
 N P 11500,7039 wl_h0
 
 # ---- inverter I1: la_n = NOT cnt_la_a
