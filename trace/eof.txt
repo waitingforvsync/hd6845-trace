@@ -5816,5 +5816,60 @@ C 11152,3833 s=14x14
 P 11152,3831 x11652 w=18               # the row under the thin metal x 11200 and the wide band x 11290-11608
 P 11635,3815:11675,3849                # pad east of the band
 C 11652,3833 s=14x14
-M 11652,3833 x12310 w=12               # the thin metal through tr1's row; drawn to x 12310, runs on (port)
+M 11652,3833 x12310 w=12               # the thin metal through tr1's row; on east: run 88, piece w5068r
 N M 9500,2684 tl4_w5068
+
+# ================================================================ run 88, piece w5068r (2026-12-05)
+# tl4_w5068's thin metal y 3827-3839 does not end over tr1's "next gate east": it runs on through the whole
+# top-right row, over four copies of an undrawn cell (pitch 476-477 px, x 12318-14250) and the gates east of them,
+# to an end pad (14950,3831). The pad's poly (x 14946-14966) runs north to y 3678, west to x 14870 and south as the
+# gate of the row's last pull-down (channel y 3733-3779 under the upper rail), between the rail's contact
+# (14897,3757) and a diffusion strip x 14833-14857 that runs on south (port). No pad and no ring on the metal
+# between its two end pads (11652,3833) and (14950,3831): tools/eof_hpair.py 3822 3844 11640 15000 --win 5 (the two
+# edge lines 26 px or more apart on a run of ten or more columns in both chips only at the two pads).
+# Where neither metal shot shows the metal's body anywhere across its width for 14 px or more (tools/eof_hpair.py
+# 3822 3844 12296 15000: "no shot has a bright body") the stretch is ?M (trap 27): fourteen stretches, over framed
+# boxes and poly columns of the four cells; chip 2 shows both edge lines of the metal on most columns of each
+# (notes, "Run 88"). The far part carries the name eof_w14953, so that tools/unsure.py lists the join.
+# Views r88_m1, r88_m2 (3.9x, four shots), r88_moA, r88_moB (the four cells side by side), r88_f1, r88_f2 (3.4x),
+# r88_p1, r88_p2, r88_d1, r88_d2 (4.1-4.4x, four shots); survey.md, "Run 88".
+M 12308,3833 x12474 w=12               # on from run 87's end (12310); over the cell's strip x 12322-12340 and poly column x 12348-12372 (bars under 14 px)
+?M 12470,3833 x12509 w=12              # cell 1: over a framed box (12472-12497, 3820-3832) and a poly column's edge
+M 12505,3833 x12584 w=12
+?M 12580,3833 x12620 w=12              # cell 1: over the small framed box (12596-12612, 3816-3832); no pad: no contact (Ambiguity 289)
+M 12616,3833 x12731 w=12
+?M 12727,3833 x12746 w=12
+M 12742,3833 x12820 w=12
+?M 12816,3833 x12859 w=12              # cell 2: over the poly column (cell 1's x 12348-12372, 13-12 px there)
+M 12855,3833 x12952 w=12
+?M 12948,3833 x12985 w=12              # cell 2: as 12470-12509
+M 12981,3833 x13059 w=12
+?M 13055,3833 x13095 w=12              # cell 2: as 12580-12620
+M 13091,3833 x13208 w=12
+?M 13204,3833 x13222 w=12
+M 13218,3833 x13297 w=12
+?M 13293,3833 x13335 w=12              # cell 3: over the poly column
+M 13331,3833 x13427 w=12
+?M 13423,3833 x13463 w=12              # cell 3: as 12470-12509
+M 13459,3833 x13535 w=12
+?M 13531,3833 x13574 w=12              # cell 3: as 12580-12620
+M 13570,3833 x13684 w=12
+?M 13680,3833 x13699 w=12
+M 13695,3833 x13904 w=12               # cell 4's poly column: bars of 11 and 12 px
+?M 13900,3833 x13939 w=12              # cell 4: as 12470-12509
+M 13935,3833 x14014 w=12
+?M 14010,3833 x14053 w=12              # cell 4: as 12580-12620
+M 14049,3833 x14163 w=12
+?M 14159,3833 x14179 w=12
+M 14175,3833 x14950 w=12               # plain to the end pad: no stretch of 14 px without a body in both chips
+N M 14600,3833 eof_w14953
+@alias tl4_w5068 eof_w14953
+P 14938,3814:14970,3850                # the end pad
+C 14950,3831 s=14x14
+P 14956,3822 y3678 x14870 y3796 w=20   # the pad's poly: north, west along y 3668-3688, south as the gate; foot at y 3796
+D 14833,3733:14927,3779                # the last pull-down's box under the upper rail
+C 14897,3757 s=16x16                   # its contact on the rail (ring in both metal shots, pits in the clean shot)
+M 14836,3766 x14918 w=38               # the upper rail's east end (drawn from x 14836; it runs on west: port)
+N M 14880,3766 eof_r14900
+D 14833,3775:14853,3800                # the drain's strip south out of the rail, on under the thin metal (port at y 3800)
+N D 14845,3790 eof_w14845

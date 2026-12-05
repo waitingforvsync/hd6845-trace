@@ -308,4 +308,7 @@ rc_eq_r7       P      11974-11994,6930-6940    out  piece h1e: onto wl's poly en
 rc_eq_r7       P      13340-13350,6814-6834    in   piece h1e: onto rdp1's row (P 13340,6812:13556,6828: R7's match line from the comparator's strip); rdp1 has no ports file
 # run 87: piece w5068e (tl4_w5068, the NOR on tl4's pair, from tc1's bus line over the datapath to the top-right logic's row)
 tl4_w5068      M      8345-8350,2684           in   piece w5068e: from tc1's bus metal y 2684 (M 7852,2684 x8350; tc1's port at (8350,2684)); the driver is tl4's NOR
-tl4_w5068      M      12310,3827-3839          out  piece w5068e: the thin metal runs on east over an undrawn gate group of tr1's row (x 12318-12500) to about x 12468; not drawn there, its contact not read (Ambiguity 287)
+# (run 87's port at (12310, 3827-3839) is no port since run 88: the thin metal is drawn on, piece w5068r)
+# run 88: piece w5068r (tl4_w5068's thin metal on through the top-right logic's row to its end pad (14950,3831) and the row's last pull-down)
+eof_w14845     D      14833-14853,3800         ?    piece w5068r: the far side of the row's last pull-down (gate tl4_w5068, channel (14870,3756)); the diffusion strip runs on south under the thin metal y 3833 into undrawn units of the row (tr2's)
+eof_r14900     M      14836,3747-3785          ?    piece w5068r: the upper rail of the top-right row at its east end (contact (14897,3757) on the pull-down's box); the rail runs on west, not followed; believed VSS (tr1 labels this rail's west end vss, by structure)

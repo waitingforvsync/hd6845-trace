@@ -8761,6 +8761,39 @@ and the row's other gates are `tr1`'s (three inverters drawn, their ties `?`). T
 `vsync_drv_in` is not followed from its end either (its label is at (11455,2125)); that the two meet in this row is
 believed from position only.
 
+### Run 88: `tl4_w5068`'s thin metal on through the top-right logic's row to its end pad and the row's last pull-down (piece `w5068r`)
+
+Claim 12300-12520 x 3650-3920, extended to the strip of the wire (2026-12-05 UTC). Survey and every number with its
+command: `cache/scratch/eof/survey.md` ("Run 88"); images `cache/scratch/eof/r88_*.png`. Commands run as
+`tools/t.sh eof ...`. New tool: `tools/eof_hpair.py` (the two edge lines and the body of a thin horizontal metal,
+column by column: the horizontal form of `tools/eof_edgepair.py` with `tools/tl3_thin.py`'s body test).
+
+**What was asked** (Not done, item 1): the gate group at the end of the wire, x 12318-12500, and the thin metal over
+it (Ambiguity 287). **What the photos show: the metal does not end there.** It runs on east along y 3827-3839 through
+the whole row, 2,640 px, to an end pad (14950,3831). One net, one transistor, fourteen uncertain items.
+
+| Part | Where | How it was read |
+|---|---|---|
+| the metal goes on beyond x 12470 | y 3821-3844 between its edge lines, x 12310-14950 | views `r88_m1.png`, `r88_m2.png` (3.9x, four shots, x 12300-12770): in the clean shot the pale protected band y 3820-3845 is unbroken; in both metal shots the metal is a row of bright pieces between dark vertical bars (edges beneath). `eof_hpair.py 3822 3844 12296 15000`: chip 2 has both edge lines of the metal on 2,333 of 2,705 columns (north line median y 3821, south y 3844, 22 px apart, as on the plain stretch x 11700-11940: 241 of 241 columns, and 0 of 241 with the pair moved by 6 px); the longest runs on which neither chip has both lines are 15 columns (x 13067-13081) and 16 (x 14873-14888, where the body is bright). The control for "no metal": the bare ground east of the end pad, `eof_hpair.py 3822 3844 14972 14984 --layers metal,metal1,acid1b`: both lines on 0, 3 and 0 of 13 columns |
+| a cell four times | x 12318-14250, pitch 476-477 px | the stretches without a bright body repeat at +477, +953, +1430 within 3 px (survey: the list of `eof_hpair.py`, cell by cell); `r88_moA.png`, `r88_moB.png` (3.5x: the two places of each cell where the metal is darkest, four cells side by side, metal shot and clean shot): the same picture four times. The cell is not drawn (it is `tr1`'s: "pairs of vertical polys with a jog" in its inventory) |
+| what lies under the metal in cell 1 | x 12318-12790 | `r88_b1.png`, `r88_b2.png` (4.4x, four shots), `r88_k1.png`, `r88_k2.png` (5.6x): a diffusion strip x 12322-12340 south out of inverter C's box (bar x 12318-12325); a poly column x 12348-12372 from y 3814 south (bars of 13 and 12 px at its edges; bright salmon over a channel y 3830-3848 in the clean shot: `px.py col 12360 3790 3856 2 all`); a diffusion along the metal's south half, x 12375-12470, north edge y 3829 (a lengthwise dark bar y 3828-3832 inside the metal in both chips, the metal's own edge lines at y 3820-3822 and 3843-3845 as on the control: `px.py col 12396 3806 3852 2 all` against `col 11920 3814 3850 2 all`; clean shot tan 204/170/136 south of the bar, as inverter C's box under the rail, 200/186/126, against pink 200/120/129 for field under this metal at (12537,3833): `px.py pt`); a framed box (12472-12497, 3820-3832) and a poly column's edge (x 12497-12503); a small framed box (12596-12612, 3816-3832) with a poly from the south; two more boxes or columns at x 12729-12768. None of these is drawn; they are named here only as what the metal crosses |
+| no pad and no contact between the end pads | x 11690-14930 | `eof_hpair.py 3822 3844 11640 15000 --win 5`: the two lines stand 26 px or more apart, on runs of 4 columns or more, at the west pad (chip 2: 26 columns of x 11643-11673; chip 1: 17 of x 11649-11670) and at the end pad (chip 2: 28 of x 14938-14965; chip 1: 10 of x 14948-14962); between the pads on runs of 4-15 columns, in chip 2 at x 12021-12031, 12152-12155, 12272-12285, 12443-12448, 12600-12603, 12937-12941, 13076-13082, 13397-13403, 13552-13556, 13663-13666, 13895-13898, 14311-14328, 14450-14455, 14870-14890 and in chip 1 at x 12751-12755, 12933-12941, 12951-12954, 13221-13233, 13280-13283, 13697-13700, 14187-14192: in both chips at one place only, x 12933-12941, the east end of the wider metal over cell 2's diffusion (Ambiguity 290; no ring there on `r88_moA.png`). Views `r88_f1.png`, `r88_f2.png` (3.4x, three shots, x 14230-14967): plain metal over diffusions and three poly columns, no ring. The clean shot is greener than its surroundings under the metal at each cell's diffusion (x 12440-12466, y 3838-3843: 143-160/161-183/96-118) and in each small framed box (x 12596-12612): Ambiguities 289, 290 |
+| the fourteen `?M` stretches | x 12472-12507, 12582-12618, 12729-12744; 12818-12857, 12950-12983, 13057-13093, 13206-13220; 13295-13333, 13425-13461, 13533-13572, 13682-13697; 13902-13937, 14012-14051, 14161-14177 | where neither metal shot has a bright body (red 176 or more) anywhere across the metal's width for 14 px or more (`eof_hpair.py 3822 3844 12296 15000`, "no shot has a bright body"; two neighbours 3-5 px apart taken as one): drawn `?M` by trap 27's rule for a first tracing. What each has, by `eof_hpair.py 3822 3844 X0 X1 --layers metal,metal1,acid1b --shifts="-6,-4,4,6"` (columns with both lines: chip 2 / chip 1 / the clean shot, of the stretch's columns): 12472-12507: 32 / 18 / 0 of 36; 12950-12983: 26 / 15 / 0 of 34; 13425-13461: 35 / 20 / 0 of 37; 13902-13937: 32 / 12 / 0 of 36 (the clean shot has the north line alone on 21-25 columns of each: a box's own line; the south line is the metal's); 12582-12618: 24 / 14 / 0 of 37; 13057-13093: 22 / 14 / 0 of 37; 13533-13572: 28 / 12 / 0 of 40; 14012-14051: 28 / 15 / 0 of 40 (the clean shot has neither line on 33-36); 12818-12857: 32 / 31 / 0 of 40; 13295-13333: 32 / 31 / 0 of 39 (over the poly column, which gives bars of 13 and 12 px in cell 1 and 11 and 12 px in cell 4: plain there); 12729-12744: 16 / 13 / 11 of 16 (the clean shot has both: the lines can be the box's own, trap 27 (b)); the other three of that kind were not run. With the pair moved by 4 or 6 px chip 2 has both lines on 0-19 columns. That is evidence for the metal, not the re-read that would make a stretch firm (no look for a pad on views at each, no hole test: trap 27 (c), (d)) |
+| the end pad | (14950,3831); poly box x 14938-14970, y 3814-3850 | `textmap.py 14916 3806 14994 3858 2 --acid`: ring and a bright centre x 14944-14954 in both metal shots, a greener hole x 14942-14958, y 3830-3838 in the clean shot and in chip 2's stripped shot; `px.py row 3832 14926 14980 3 metal,metal1,acid1b,acid`: the metal's body to x 14932, ring x 14938-14941, centre 174-179 (chip 2) and 164-181 (chip 1), dark x 14956-14971, plain ground from x 14977. `eof_edges.py v 14953 3650 3860`: the pad's ring y 3816-3824 and y 3837-3854. Views `r88_p1.png`, `r88_p2.png` (4.1x, four shots): the metal arrives from the west only; the wide metal that turns the corner at x 14985-15010 east of the pad is another one, with bare ground between |
+| the pad's poly | north on x 14946-14966 to y 3678, west along y 3668-3688, south on x 14860-14880 to its foot at y 3796 | `eof_edges.py h 3710 14836 14985`: orange between edge lines at x 14860-14878 and x 14948-14963 in both chips (152/103/57, 146/102/53; 140/80/53, 132/74/47), plain ground between and outside; `v 14910 3648 3705`: orange y 3671-3685; `v 14953 3650 3860`: orange without a break from y 3671 to the pad's ring at y 3816. `eof_tee.py v 14946 14966 3692 3810`, `h 3668 3688 14884 14942`, `v 14860 14880 3692 3728`: no poly on any flank |
+| the pull-down | channel x 14860-14880, y 3733-3779 (W/L 46/20) | `px.py col 14869 3716 3806 3 acid1b,acid,metal1`: in the clean shot the poly is bright over a channel from y 3737 to y 3770 (229-243/154-184/112-124), with the box's edges at y 3728-3734 and y 3776-3782, and paler beyond (208-218/135-165/105-110, over field) to its end at y 3796; `px.py row 3755 14828 14934 3 acid1b,acid`: diffusion x 14834-14855 (192-198/171-183/121-138), the gate x 14858-14879, diffusion x 14882-14924, the box's ends at x 14826-14832 and x 14927-14930; pink (field under the rail) west of x 14826 (`px.py row 3755 14790 14836 3`; `railprof.py` calls it diffusion there, trap 18). Views `r88_d1.png`, `r88_d2.png` (4.4x, four shots), overlay `r88_ov1.png` (3.6x) |
+| its two sides | east: the rail's contact (14897,3757); west: a strip x 14833-14853 south | the contact: a ring in both metal shots and pits in the clean shot and in chip 2's stripped shot (`r88_d1.png`, `r88_d2.png`). The strip: `px.py col 14844 3706 3812 3 acid1b,acid,metal,metal1`: tan from y 3739 on south with no edge at y 3779 (the box's south edge is there only east of x 14857, under the poly and beyond); in the open gap y 3797-3817 its two edge lines at x 14828 and x 14852 in both metal shots and in chip 2's stripped shot; under the thin metal it widens east as a lobe to x 14895 (y 3825-3850, tan under the metal; the metal keeps its width over it, no ring). Drawn to y 3800: port |
+
+**Result.** `tl4_w5068` = NOR(`tl4_w4545`, `tl4_w4850`) (FIRM, unchanged) gates the last pull-down of the top-right
+logic's row, t at (14870,3756), W/L 46/20, between `eof_r14900` (the row's upper rail, believed VSS) and `eof_w14845`
+(a diffusion that runs on south into units not drawn). **Marked**: the wire reaches it only through the fourteen `?M`
+stretches (`tools/unsure.py`: `tl4_w5068` and `eof_w14953` in two pieces without the uncertain items). No other load
+of the net is seen in the row: over the four cells and the gates east of them the metal has no pad. Full extraction:
+2,469 nets, 4,971 transistors, 0 errors, 0 warnings (2 nets and 1 transistor more: `eof_r14900`, `eof_w14845`);
+968 uncertain items (14 more); 78 nets joined only through uncertain items (1 more: this one).
+**Not known:** what the four cells are (four copies at a pitch of 477 px: a four-bit structure, by its shape
+only); nothing of them is drawn, and whether the pull-down's far side `eof_w14845` leads to VSYNC is not known.
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -8998,7 +9031,14 @@ Run 87: two ports for piece `w5068e`:
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
 | `tl4_w5068` | M | (8345-8350, 2684) | in | from `tc1`'s bus metal `M 7852,2684 x8350` (`tc1`'s port, `?`, at (8350,2684)); the driver is `tl4`'s NOR |
-| `tl4_w5068` | M | (12310, 3827-3839) | out | the thin metal runs on east over an undrawn gate group of `tr1`'s row (x 12318-12500) to about x 12468; not drawn there, its contact not read (Ambiguity 287) |
+| `tl4_w5068` | M | (12310, 3827-3839) | - | no port since run 88 (2026-12-05): the thin metal is drawn on (piece `w5068r`) |
+
+Run 88: two ports for piece `w5068r`:
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `eof_w14845` | D | (14833-14853, 3800) | ? | the far side of the row's last pull-down (gate `tl4_w5068`, channel (14870,3756)); the strip runs on south under the thin metal y 3833 into undrawn units of the row |
+| `eof_r14900` | M | (14836, 3747-3785) | ? | the row's upper rail at its east end; it runs on west, not followed; believed VSS (`tr1` labels its west end `vss`, by structure) |
 
 ## Ambiguities
 
@@ -11746,12 +11786,48 @@ Run 87: two ports for piece `w5068e`:
    none; nothing is drawn, the wire has a port at x 12310. What would settle it: tracing the group (`tr1`'s Not
    done, "the next gate east": its first reading of the two gate columns x 12338-12362 and x 12388-12410 under the
    VSS rail), with trap 27's reading for the dim stretch.
+   **Settled by run 88 (2026-12-05): the metal does not end at x 12468-12470.** East of it neither chip shows its
+   body for 36 px (over a framed box), and from x 12508 it is bright again; its two edge lines and the clean shot's
+   protected band run on, to an end pad (14950,3831) ("Run 88"). No contact is drawn in the group: Ambiguities
+   289, 290. The stretch x 12340-12421, "81 px" on the centre line, has a bright body in chip 2 across the metal's
+   width except for bars of 13, 12 and 10 px: the dark is a lengthwise edge under the metal's north half.
 288. **A blot on the clean shot over the poly row of `tl4_w5068` at x 11219-11231, y 3826-3836** (run 87, piece
    `w5068e`): red equals green there (125-129/114-123/64-69) for 12 px, where the row is in the open between the
    thin metal x 11190-11210 and the wide band. Both metal shots and chip 2's stripped shot have the row's orange
    across it without a break (`px.py row 3830 11160 11300 4 all`: 163-170/119-126/62-68, 136-150/76-80/40-46,
    157-167/117-138/72-79), and `px.py col 11225 3806 3856 3 all` has the row's two edges at y 3818-3824 and
    y 3839-3845 with plain ground beyond. Read as one poly (trap 15 (ii)); the wire's continuity depends on it.
+
+289. **The small framed box under `tl4_w5068`'s thin metal in each of the four cells: (12596-12612, 3816-3832) and
+   its copies at +476, +953, +1430** (run 88, piece `w5068r`; `r88_k1.png`, `r88_k2.png`, 5.6x, four shots;
+   `r88_moB.png`, the four copies). A heavy-framed box about 24 px across under the metal's north half, a poly
+   arriving from the south; over it both metal shots have a bright spot in the metal's north half between dark
+   bars, and the clean shot is greener inside the box (`tl5_tracks.py h 3833 12300 14400`: red minus green down to
+   -23 at x 12591, -2, -3, -11 at the copies; the end pad's hole reads -3 by the same test). Readings: a
+   buried-contact box that the metal passes over (traps 26, 27: a bright centre and green on the box's floor are
+   not a contact), or a contact of the metal on the box. Working assumption: a pass-over. The metal keeps its
+   width (`eof_hpair.py 3822 3844 11640 15000 --win 5`: the lines 26 px or more apart on 4 columns in chip 2 and
+   none in chip 1, against 28 and 10 at the end pad), and a contact of this metal has a pad about 35 px square with
+   a ring (both end pads). The stretch is drawn `?M`. What would settle it: the cell, traced, and all three stripped
+   shots through the box's centre against the end pad (`tools/eof_map5.py`; trap 26). A contact there would put
+   `tl4_w5068` on a node of each of the four cells.
+290. **The diffusion under the thin metal's south half in each cell (x 12375-12470 in cell 1), and the clean shot's
+   green strip at its south edge (x 12440-12466, y 3838-3843)** (run 88; `r88_b1.png`, `r88_b2.png`, 4.4x;
+   `r88_e2.png`, 5x; `r88_moA.png`). The metal is 16-17 px wide over the diffusion's east part (x 12420-12468;
+   `textmap.py 12300 3814 12520 3852 2 --acid`), 2-4 px more than on field, with no ring in either metal shot and
+   no pit in the clean shot or in chip 2's stripped shot (which is red far over green right across it, y 3828-3838);
+   the green strip reads on the views as the halo round the rounded top of a column south of the metal (x 12442-12468),
+   at the metal's south edge and not at its middle, where a contact's hole would be. In cell 2 both chips have the
+   metal's edge lines 26 px or more apart on 5-9 columns at the wide piece's east end (x 12933-12941), in the other
+   cells one chip or neither. Read as no contact (run 87's Ambiguity 287 had it as
+   "a contact these shots do not show" among its candidates). What would settle it: the cell, traced.
+291. **Fourteen `?M` stretches of `tl4_w5068`'s thin metal through the top-right row** (run 88, piece `w5068r`;
+   the list and what each has are in "Run 88"). Neither metal shot shows the metal's body on them (16-40 px, over
+   framed boxes and poly columns of the four cells). For the metal: chip 2 has both of its edge lines on 22-35 of
+   the 34-40 columns of the eleven stretches that were run, the clean shot (no metal) on none of ten and on 11 of
+   16 at the one where a box's own lines lie at the metal's y (x 12729-12744; its three copies were not run). Not
+   done at any of them: the look for a pad and the hole test of trap 27 (c), (d). The net's one load found in the
+   row, the last pull-down, hangs on all fourteen.
 
 ## Review
 
