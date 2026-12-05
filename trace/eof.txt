@@ -6534,8 +6534,8 @@ N D 13647,3830 eof_w13647
 #     the two columns, pink at y 3696; in the open gap y 3720-3734 chip 2's metal shot is plain (blue 79-91: trap 28)
 D 13990,3704:14116,3740                # cell 4
 D 13512,3704:13638,3740                # cell 3 (tan x 13544, 13586-13592, 13628-13634 at y 3712; blue 81-91 in the gap)
-# (3) geometry: the west VSS box runs on north past the gap under the thin metal (tan x 13931-13949, y 3692-3716;
-#     in the gap dark red in the clean shot as the node is, chip 2's metal shot blue 71-79, redder than the node:
-#     drawn through, a narrow neck). Field between it and gate A (pink x 13962-13980 at y 3696-3712): no transistor
-D 13928,3688:13955,3738                # cell 4
-D 13450,3688:13477,3738                # cell 3 (tan x 13453-13471)
+# (3) the west VSS box runs on north past the gap under the thin metal (tan x 13931-13949, y 3692-3716; cell 3
+#     x 13453-13471). Drawn after round 112 and TAKEN OUT AGAIN after round 113 (2026-12-05): that arm is the source of
+#     a transistor of the cell's west part (a poly column x 13904-13923 from the north lies against its west side,
+#     salmon y 3688-3716 with tan beyond it at x 13888-13900; cell 3 x 13428-13446), whose gate and drain are not
+#     drawn. Arm and transistor belong to the west gate's piece (notes, Not done 1 (a)): nothing of them is drawn here

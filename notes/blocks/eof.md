@@ -9316,7 +9316,7 @@ place with the commands of the third column at x - 478 (`px.py row 3755 13424 13
 
 | Part | Cell 4 (`g13995`) | Cell 3 (`g13519`) | How it was read |
 |---|---|---|---|
-| the band under the rail | y 3738-3771 (the active area runs on north of the rail to y 3704 from the node to the east box's neck x 14100-14116, and the west box to y 3688 at x 13928-13955: round 112, 2026-12-05, below): west VSS box tan x 13910-13958, gate A salmon x 13963-13981, **the node** tan x 13990-14029, `rst_lat`'s gate salmon x 14035-14050, a series node tan x 14059-14071, gate C salmon x 14080-14095, east VSS box x 14104-14143 | VSS box to x 13478, gate A x 13487-13502, node x 13511-13550, `cdp4_w10808`'s gate x 13559-13574, series node x 13583-13595, gate C x 13601-13616, VSS box x 13625-13664 | `px.py row 3755 13900 14164 3 metal,acid1b`: tan (198/179/137) and salmon (245/175/125) alternate with one edge line between; `railprof.py 13800 14260 3745 3788 --horizontal` agrees; view `d1.png` (5.4x, clean over metal). No pit and no hole on the node or the series node (`tl5_tracks.py h 3756`: holes only at the two contacts) |
+| the band under the rail | y 3738-3771 (the active area runs on north of the rail to y 3704 from the node to the east box's neck x 14100-14116, and the west box has an arm north to y 3688 at x 13928-13955, not drawn: rounds 112 and 113, 2026-12-05, below): west VSS box tan x 13910-13958, gate A salmon x 13963-13981, **the node** tan x 13990-14029, `rst_lat`'s gate salmon x 14035-14050, a series node tan x 14059-14071, gate C salmon x 14080-14095, east VSS box x 14104-14143 | VSS box to x 13478, gate A x 13487-13502, node x 13511-13550, `cdp4_w10808`'s gate x 13559-13574, series node x 13583-13595, gate C x 13601-13616, VSS box x 13625-13664 | `px.py row 3755 13900 14164 3 metal,acid1b`: tan (198/179/137) and salmon (245/175/125) alternate with one edge line between; `railprof.py 13800 14260 3745 3788 --horizontal` agrees; view `d1.png` (5.4x, clean over metal). No pit and no hole on the node or the series node (`tl5_tracks.py h 3756`: holes only at the two contacts) |
 | the two VSS contacts | (13926,3757), (14116,3750) | (13447,3757), (13640,3750) | `px.py row 3758 13904 13962 2 all`: a green hole x 13920-13928 in the clean shot, a bright centre between dark arcs in both metal shots; `col 14124 3722 3812 3 all`: hole y 3746-3752, ring (14115,3750) on `d1.png`, pits |
 | south edges | west box and gate A's channel to y 3780; east of the node the band ends at y 3772 (line y 3772-3776, pink field y 3779-3791 at x 14066); east box to y 3779 | the same (`m1.png`) | `d1.png`; `px.py col 14066 3716 3800 3`, `col 14124`. **A poly row y 3783-3802, x 14108-14156 lies against the east box's south edge** (salmon 233-245/128-183): it is gate C's foot run on east, the gate of one more transistor on this VSS box (drawn after round 112, 2026-12-05: below; run 95 first left it as seen and not drawn) |
 | gate A's poly | free north end y 3726; column x 13962-13983 through the rail; a foot west y 3807-3818 from x 13937; a column x 13937-13954 on south under the thin metal y 3833 | north end y 3727; column x 13484-13505; south column x 13459-13476 | `px.py col 13973 3636 3742 3 all`: field north of y 3726 (pink under the thin metals y 3693-3712, plain in chip 2's metal shot). `eof_bright.py 13904 3772 13996 3824 1 --layers acid1b,metal,acid`: the foot is orange in chip 2's metal shot y 3808-3816 from x 13938. `px.py col 13945 3800 3916 2 all`: salmon without a hole under the thin metal (no pad; chip 2's stripped shot red over green by 45-50) |
@@ -9340,7 +9340,7 @@ place with the commands of the third column at x - 478 (`px.py row 3755 13424 13
 | gate C's foot runs on east as a poly row: **a transistor** | row y 3783-3802 from the foot (x 14079-14102) to x 14156 over a diffusion x 14106-14146 that hangs from the east VSS box; t (14126,3792), source vss, drain `eof_w14125` | row to x 13678 over x 13628-13668; t (13648,3792), drain `eof_w13647` | `px.py row 3790 14060 14170 4 all`: clean shot pink field to x 14072, salmon x 14080-14100 (215-232/164-174/112-128), **one dark line of 8 px** (x 14104-14110), salmon x 14112-14140 (241-247/159-174/110-123), the diffusion's east edge x 14144-14148, an overhang, pink field from x 14160. The line stands in line with the diffusion's west edge north and south of the row (`eof_bright.py 14070 3770 14160 3860 2`): an edge beneath one poly (trap 32), no room for two polys' edges with ground between. `px.py col 14125 3766 3870 4 all`: tan y 3770-3778 (the box), salmon y 3786-3798, tan y 3818-3850; chip 2's metal shot plain at y 3814 (blue 87). Cell 3: `px.py row 3790 13590 13690 4 acid1b`, `col 13647 3766 3858 4 all`: the same at -478. Overlays `q1.png`, `q2.png` |
 | the drain | south x 14106-14146 to y 3842, narrower (x 14111-14135) to y 3850, where a poly plate begins (y 3852-3905: this gate's load? not drawn); a lobe east y 3826-3841 under `tl4_w5068`'s thin metal toward a small box x 14163-14195 with salmon in it (not drawn). No pit under the thin metal (tan, uniform; both metal shots bright without a ring) | lobe toward a box x 13685-13717 | `eof_bright.py 14096 3800 14250 3924 3 --layers acid1b,metal`; `px.py row 3832 14100 14250 6 acid1b`. The dark band y 3803-3816 across the drain crosses the field west of it too (the open gap between the rail and the thin metal): not a second poly. Two ports each |
 | the active area north of the rail | to y 3704 from the node (x 13990) to the east box's neck (x 14100-14116): the two series gates are 67 wide, at (14044,3738) and (14088,3738) | x 13512-13638 | `px.py row 3712 13920 14150 6 acid1b`: tan x 14022-14028, 14058-14070, 14106-14112, salmon on the columns; `row 3696`: pink between. In the open gap y 3720-3734 the clean shot is dark red and chip 2's metal shot plain: blue 80-81 at x 14026, 87 at x 14066, 78-79 at x 14110 (`px.py col X 3684 3748 4 all`; trap 28); cell 3 blue 81-91 (`px.py col 13548`, `13588`, `13632 3716 3740 4 metal`). Geometry only |
-| the west VSS box north of the rail | tan x 13931-13949, y 3692-3716 under the thin metal y 3693-3712, framed west, north (y 3684-3688) and east; joined to the box through the gap | tan x 13453-13471 | `px.py col 13940 3684 3748 4 all`; views `p1.png`, `p2.png` (6x, four shots): in the gap the clean shot is dark red as on the node, chip 2's metal shot a lighter strip x 13938-13950 (blue 76-79 in cell 4, 71-74 in cell 3: at the limit of trap 28's test, and redder than on the node), chip 1's stripped shot the same yellow-green blob as on the node's strip. Drawn through. Pink field x 13962-13980 between it and gate A: no transistor. Whether the thin metal has a contact on it was not looked at (that metal is not drawn). Geometry only |
+| the west VSS box north of the rail | tan x 13931-13949, y 3692-3716 under the thin metal y 3693-3712, framed west, north (y 3684-3688) and east; joined to the box through the gap | tan x 13453-13471 | `px.py col 13940 3684 3748 4 all`; views `p1.png`, `p2.png` (6x, four shots): in the gap the clean shot is dark red as on the node, chip 2's metal shot a lighter strip x 13938-13950 (blue 76-79 in cell 4, 71-74 in cell 3: at the limit of trap 28's test, and redder than on the node), chip 1's stripped shot the same yellow-green blob as on the node's strip. Pink field x 13962-13980 between it and gate A: no transistor on its east side. **On its west side there is one** (round 113): a poly column from the north, x 13904-13923, lies against the arm, salmon at channel brightness y 3688-3716 (238-242/169-175/118) with one dark line x 13924-13928 toward the arm and tan beyond it on the west, x 13888-13900 (`px.py row 3704 13852 13960 4 acid1b`, `col 13912 3640 3744 4 all`, `eof_bright.py 13850 3640 13962 3744 2 --layers acid1b,metal`; cell 3: column x 13428-13446, `px.py row 3704 13404 13480 4 acid1b`). Its gate (the column, from the track field: run 94's column x 13897-13920) and its drain (west, toward a box x 13860-13886) are the cell's west part and are not read. **So the arm, drawn after round 112, was taken out of the trace again after round 113: arm and transistor are left whole for the west gate's piece** (Not done 1 (a)); the west box is drawn under the rail only, as before. Whether the thin metal has a contact on the arm was not looked at |
 
 **Result.** Extracted (`tools/netlist.py`):
 
@@ -12590,8 +12590,10 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    in the open gap between the two thin metals (trap 35: not looked at in a second chip); a reddish spot on the
    rail's metal over the node at (14005,3765) in both metal shots, with plain tan and no pit in the clean shot and
    chip 2's stripped shot (no contact); the thin metal y 3693-3712 north of the rail (one metal, as run 94 wrote:
-   the clean shot's dark bar y 3700-3704 beneath it is the active area's north edge, x 13990-14118 only; whether it
-   has a contact on the west VSS box's north part (13928-13955, 3688-3718) was not looked at).
+   the clean shot's dark bar y 3700-3704 beneath it is the active area's north edge, x 13990-14118 only); **the
+   north arm of the west VSS box** (13928-13955, 3688-3738; cell 3 x 13450-13477) **and the transistor on its west
+   side** at about (13913,3702) / (13436,3702), gate a poly column x 13904-13923 / x 13428-13446 from the north,
+   drain a diffusion west of it (rounds 112 and 113: seen, measured, left for the west gate's piece).
 
 ## Review
 
@@ -17836,6 +17838,33 @@ four cells alike: this is Ambiguities 289-291's question, Not done item 6). Outs
 transistors gate `eof_w14088`: vss <-> `eof_w14125` and gate `eof_w13610`: vss <-> `eof_w13647` new). Round 112 had
 a finding that changes a connection: fix check, round 113.
 
+**Round 113 (fix check of round 112's fixes; geometry since commit 54360e23; one fresh agent, Claude Fable 5.2;
+images `cache/scratch/eof/review-113/`; 2026-12-05).** Told: the three changes, and to check whether the row is
+one poly with the foot, whether the drain is separate from everything else drawn, and whether the widened
+diffusions north of the rail touch anything they should not.
+
+- Change 1 (the transistor on gate C's foot): **right in both cells** (foot and row one poly: a single 8 px line
+  at x 14104-14110 / 13626-13632 in the clean shot and chip 2's stripped shot, in line with the drain's west edge;
+  the diffusion from the VSS box under the row with no edge line between; the drain separate: no ring or hole
+  under the thin metal, pink field west of it to the tab, the row's end at x 14157 and field east of it).
+- Change 2 (the active area to y 3704): right, geometry only, touches nothing new.
+- Change 3 (the west VSS box's north arm): **one finding, which changes a connection: the arm is the source of an
+  undrawn transistor.** A poly column from the north, x 13904-13923 (cell 3 x 13428-13446), lies against the arm's
+  west edge, salmon at channel brightness with one dark line of 6 px toward the arm and tan beyond it on the west;
+  gate at about (13913,3703) / (13436,3703), drain west toward a box x 13860-13886. **Confirmed** by the tracer
+  (`px.py row 3704 13852 13960 4 acid1b`, `col 13912 3640 3744 4 all`; cell 3 `row 3704 13404 13480 4`).
+  **Outcome: not drawn; the arm taken out of the trace again.** The transistor's gate and drain are the cell's
+  west part, which no piece has read (what the drain is, and whether the thin metal y 3693-3712 has a contact on
+  it or on the arm, is not known), and a fix check of 15 images is not the review for new ground: arm and
+  transistor are described with their measurements in "Run 95" and Ambiguity 305 and are the first thing of Not
+  done 1 (a). With the arm out, nothing drawn is on that transistor, and the west VSS box is as round 112's full
+  review saw it.
+- `sameconn.py` (both forms, against 54360e23): the two new names and two new transistors, nothing else.
+
+After taking the arm out: `tools/t.sh eof sameconn.py 547b6c16`: `connections identical`;
+`.venv/bin/python tools/sameconn.py 547b6c16`: `connections identical`. Round 113: one finding that changes a
+connection (an undrawn transistor on the arm), answered by taking the arm out; fix check of that, round 114.
+
 ## Not done
 
 True after run 95 (2026-12-05). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -17851,7 +17880,13 @@ tasks; claim the strip of the one you take.
    3800-3850; its pull-downs under the upper rail west of the box (13912-13994, 3734-3780): `rst_lat`'s second
    column or another at x 13815-13838 and x 13897-13920, see run 94's list of columns). Draw that gate as run 95
    drew this one (same build, mirrored?): `tools/eof_bright.py 13800 3720 13990 3920 2 --layers acid1b`, then
-   `tools/eof_map5.py` for contacts. The metal y 3883 passes over the poly without a contact (Ambiguity 304).
+   `tools/eof_map5.py` for contacts. **Known of it and not drawn** (review rounds 112, 113): the west VSS box has
+   an arm north of the rail, D about (13928-13955, 3688-3738) (cell 3 x 13450-13477), and a poly column from the
+   north, x 13904-13923 (x 13428-13446; run 94's column x 13897-13920, free foot y 3721-3730), is a gate between
+   that arm and a diffusion west of it (tan x 13888-13900, y 3688-3716, on west toward a box x 13860-13886, y
+   3658-3682): a transistor at about (13913,3702) / (13436,3702), W about 28. Draw the arm with it
+   (`tools/eof_bright.py 13850 3640 13962 3744 2 --layers acid1b,metal`), and look whether the thin metal y
+   3693-3712 has a contact on the arm or on that drain. The metal y 3883 passes over the poly without a contact (Ambiguity 304).
    (b) **where the node goes on the west**: the port P (13822, 3876-3899) / (13346, 3876-3899), the west side of the
    pad (13841,3880) at the west end of the metal y 3883; the poly goes on west (to a gate of the west gate: then
    the two are a cross-coupled pair, a latch that `rst_lat` / `cdp4_w10808` gates on one side).
