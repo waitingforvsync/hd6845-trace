@@ -60,7 +60,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   ports, not followed. Cell 1 is not drawn.
 - Full extraction with run 100: 2,489 nets, 5,021 transistors, 0 errors, 0 warnings; 1,172 of 1,513 equations
   firm; 990 uncertain items.
-- Review of run 100: REVIEWLINE
+- Review of run 100: round 120 (full, the three pieces, 24 images) found nothing that changes a connection:
+  gate X's pad was 10 px narrow on the west in cells 2, 4 and 3 (widened; connections identical). It could not
+  decide the three `?P` ties and the two `?M` (Ambiguity 314).
 
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
@@ -18577,6 +18579,45 @@ Findings, each checked in the photos by the tracer:
 `connections identical` (2482 nets, 5010 transistors, 0 errors, 0 warnings before and after).
 
 Round 119: no findings that change a connection.
+
+### Round 120 (full review; 2026-12-05 13:40-13:58 +0000; run 100, pieces `g13041`, `gw12990`, `ge13170`: `tr1`'s cell 2)
+
+A fresh reviewer agent (Claude Fable 5.2), briefed with the three pieces' claims, at commit 38e392ff; 24 images in
+`cache/scratch/eof/review-120/`. **Told to suspect:** any difference between cell 2 and cell 4 beyond the two
+claimed; the two boxes north of the rail (the column into the west gate's box, the free cap on the node's); the
+diffusion wire y 3835-3847 and the third pull-down's column and foot; whether the three input columns and gate Y's
+column are separate; the metals y 3695-3713 and y 3876-3890 (one metal each, no contact on the way); the three
+ties drawn `?P`; the rail's parts, link and three contacts; a dot at (13110,3725) and a curved line at
+(13140-13200, 3660-3690) in the clean shot.
+
+**What it checked** (its report): cell 2 against cell 4 by mosaics at -955 in all four shots (2.8x) and a block
+difference of its own: only the two claimed differences are layout (chip-2-only red spots on the rail at
+(13005-13016, 3746-3758) and (13076-13085, 3764) and on the thin metal at (13050, 3828-3838), plain in chip 1's
+three shots: no contact); the west box's column (orange without a line y 3652-3674 in three shots, then the ring:
+the same profile as cell 4's column into its box, `px.py col 12915` against `col 14005`); the node box's cap
+(free: edge y 3664-3666, plain ground north, field east and west under the metal: `px.py col 13050`, `row 3688`,
+`row 3696`); the third pull-down (tan, bright salmon, tan on the row y 3841; the wire tan without a break into the
+node; column and foot one poly into the pad; apart from gate X's foot, plain ground y 3804-3810); the five columns
+separate at y 3662-3672 and north to y 3560; the tab against the enable's foot, gate C's row end against the east
+column, the two plates (ground or field between); the metal y 3695-3713 (both edge lines and protected colours at
+x 13070, 13110, 13150, no pad or hole on the way); the metal y 3876-3890 (holes only at the two pads); all nine
+contacts; the rails and the link; the dot and the arc (clean shot only, plain in chip 2's shots; the dot is in cell
+4 too: not features); the extraction; `opendiff.py` (nothing). **Could not decide:** the three `?P` ties (one dark
+band of 8-10 px each), the two `?M`, Ambiguity 289's small box. **Not checked:** the tracks north of y 3650 for
+contacts on the columns (outside the region; the next run's).
+
+**Finding** (one, geometry only):
+
+1. **Gate X's pad poly is about 10 px narrow on the west** (`P 12811,3668:12842,3704`; cell 4's the same).
+   **Confirmed** (`px.py row 3688 12790 12848 2 acid1b,metal,acid`, `row 3676 12790 12848 3`: the pad's west
+   outline is dark at x 12796-12798 and the clean shot salmon from x 12800; cell 4, `row 3688 13745 13803 2`:
+   outline x 13749-13753; cell 3, `row 3688 13268 13326 2`: x 13272-13274) and **fixed** in all three cells:
+   `P 12801,3668:12842,3704`, `P 13754,3668:13797,3704`, `P 13277,3668:13320,3704`. Nothing else lies there.
+
+`tools/t.sh eof sameconn.py 38e392ff`: `connections identical`. `.venv/bin/python tools/sameconn.py 38e392ff`:
+`connections identical` (2489 nets, 5021 transistors, 0 errors, 0 warnings before and after).
+
+Round 120: no findings that change a connection.
 
 ## Not done
 

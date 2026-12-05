@@ -6575,7 +6575,7 @@ D 13901,3832:13929,3920                # the load strip south under the plate (e
 P 13884,3852:13955,3905                # the load plate: west wing x 13885-13897, channel (brighter salmon) x 13901-13929, east wing x 13934-13955 = gate A's south column; channel 28 wide, 53 long
 P 13775,3704:13793,3758                # gate X's column: from the pad to the rail (orange x 13775-13792 at y 3728; salmon x 13777-13791 at y 3742)
 P 13782,3750:13800,3795                # and slanting east under the rail (salmon x 13784-13798 at y 3775) to its foot y ~3795
-P 13766,3668:13797,3704                # the pad at its north end (salmon x 13766-13796, y 3668-3703)
+P 13754,3668:13797,3704                # the pad at its north end (salmon to x 13796, y 3668-3703; review round 120: west outline x 13749-13753 on the row y 3688 of the clean shot, drawn from x 13766 before)
 C 13777,3689 s=12x12                   # ring and bright centre (13766-13778, 3680-3692) in both metal shots, green hole (13775-13782, 3684-3697) in all three stripped shots
 M 13773,3676 y3700 w=28                # the pad's metal
 # (run 96's stub of the thin metal east of the pad, M 13776,3700 x13806 w=12, is replaced by run 97's piece m13773: the metal is 18 wide, y 3695-3713)
@@ -6604,7 +6604,7 @@ D 13424,3832:13452,3920
 P 13407,3852:13478,3905
 P 13298,3704:13316,3758
 P 13305,3750:13323,3795
-P 13289,3668:13320,3704
+P 13277,3668:13320,3704                # (review round 120: west outline x 13272-13274, drawn from x 13289 before)
 C 13300,3689 s=12x12
 M 13296,3676 y3700 w=28
 # (run 96's stub M 13299,3700 x13329 w=12: replaced by run 97's piece m13296)
@@ -6865,7 +6865,7 @@ D 12946,3832:12974,3920                # the load strip south under the plate in
 P 12929,3852:13000,3905                # the load plate; its east wing is gate A's south column
 P 12820,3704:12838,3758                # gate X's column from the pad to the rail
 P 12827,3750:12845,3795                # and slanting east under the rail (v4) to its foot
-P 12811,3668:12842,3704                # the pad at its north end
+P 12801,3668:12842,3704                # the pad at its north end (review round 120: its west outline is at x 12796-12798, salmon from x 12800 on the rows y 3676 and y 3688 of the clean shot; drawn from x 12811 before)
 C 12822,3689 s=12x12                   # ring and bright centre in both metal shots (v1), green hole (12813-12828, 3682-3696) in the clean shot and chip 1's fringed shot (eof_hgreen.py --layer acid1)
 M 12818,3676 y3700 w=28                # the pad's metal
 P 12862,3655:12883,3736                # the second enable's column from the north (orange in the open in both metal shots, v1: port)
