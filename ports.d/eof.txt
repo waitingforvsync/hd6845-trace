@@ -355,7 +355,12 @@ vcc            M      11605-11657,6945         -    piece h0drv: onto wl's rail 
 # run 105: pieces r6a-r6d (R6's match rc_eq_r6 from bd1's track k4 to the data of bc2's latch copy b)
 rc_eq_r6       M      13259,16738              in   piece r6a: onto bd1's track k4 (M 13304,16490 13304,16690 13259,16738; bd1's port (13259,16738)); driver: rdp1's comparator of the row counter with R6
 # Run 106 (pieces en432w, en432s, s356, inv16040): the ports bc2_w15432 P 10150,16118-16138, eof_w17866 M 9806-9820,17800 and eof_w17866 M 10350-10362,17885 are gone (drawn on: one net, driven by the inverter of ck_out at x 10486-10770, y 18358-18548)
-bc2_w15432     P      9812,16119-16137         out  piece en432w: the west end of the enable row y 16119-16137 under the VSS rail x 9808-9860 of bc2's centre block: gate 2 of an undrawn mirrored copy of tl1_ua/tl1_ub (findcell 7104,11625 mx=2685)
-bc2_w15432     P      9808,16329-16347         out  piece en432s: the west end of the second enable row of that copy, from the pad (9962,16344), under the same rail
 vss            M      10548-10598,18562        -    bc2's VSS rail come down over the bottom bus: its south end (no metal y 18567-18596)
 vcc            M      10722-10770,18560        -    bc2's VCC rail come down over the bottom bus: it runs on south (metal to y 18700 and on)
+# Run 107 (pieces lat16240, d16086, q16477, clr16259): the ports bc2_w15432 P 9812,16119-16137 and P 9808,16329-16347 are gone (the latch whose enable gates they are is drawn)
+eof_w16477     P      9866,16466-16484         out  piece q16477: the upper node's row from the pad (10094,16475) west, at the east edge of the VSS rail x 9806-9862 of bc2's centre block: under the rail a gate of the undrawn unit south of the latch (railprof: GATE y 16469-16482), and on west of the rail as a wide band: not drawn
+eof_w16259     P      10060,16856-16874        ?    piece clr16259: the row of the tap pad (10094,16866) of the clear's metal, on west under run 106's metal x 10050: not followed
+eof_w16259     P      10105,17682-17698        ?    piece clr16259: the row of the end pad (10139,17690) of the clear's metal, on west under run 106's leg y 17692 (seen to run past x 9740): not followed
+bc2_e15864     P      9948-9976,16075          in   piece d16086: the latch's data row y 16077-16095 is one poly with bc2's pad (9963,16062), the south end of that inverter's thin metal
+vss            M      9806-9862,16470          -    the VSS rail of bc2's centre block (bc2's E rail, drawn here from y 15950), on south over the unit below the latch
+vcc            M      9642-9698,16300          -    the VCC rail of bc2's centre block (bc2's M rail, drawn here from y 16030), on south

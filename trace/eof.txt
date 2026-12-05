@@ -7195,8 +7195,8 @@ N P 10800,16389 rc_eq_r6
 # --- piece en432w: run 60's poly row y 16119-16138 west of x 10150, under bc2_e15690's thin metal lying on it
 #     (x 10050-10138: no pad, no hole) and the thin metal x 10005, to a pad with a contact (9962,16128), and on
 #     west under a thin metal (x 9889-9900) and the VSS rail x 9808-9860 of bc2's centre block to a free end at
-#     x 9812. Under the rail the row is a gate (gate 2 of an undrawn mirrored copy of tl1_ua/tl1_ub, findcell
-#     7104,11625 mx=2685: NOT DRAWN, so no transistor here yet).
+#     x 9812. Under the rail the row is a gate (gate 2 of a mirrored copy of tl1_ua/tl1_ub, findcell
+#     7104,11625 mx=2685: drawn by run 107, piece lat16240, below; until then no transistor here).
 P 10155,16128 x9812 w=18
 P 9945,16111:9981,16145                # the pad's poly box
 M 9945,16111:9981,16145
@@ -7261,3 +7261,144 @@ P 10600,18394:10625,18405
 ?P 10601,18400:10617,18432
 ?D 10600,18414:10616,18450
 ?B 10596,18407:10620,18441
+# ======================================================================
+# Run 107 (2026-12-05), Not done item 3(a): the latch under the VSS rail x 9806-9862 of bc2's centre block
+# that eof_w16040 (bc2_w15432's rows of run 106) enables. Four pieces: lat16240 (the latch: a mirrored copy of
+# tl1's latch, drawn flat), d16086 (its data), q16477 (its upper node's wire), clr16259 (its clear's wire).
+#   eof_w15988 = NOT bc2_e15864                                              (the cell's own inverter)
+#   eof_w16477 = NOT((bc2_e15864 AND bc2_w15432) OR eof_w16303)              (upper node)
+#   eof_w16303 = NOT(eof_w16259 OR (bc2_w15432 AND eof_w15988) OR eof_w16477)  (lower node; no wire out)
+# bc2_w15432 is eof_w16040 = NOT ck_out (run 106): the latch is open while ck_out is low.
+# --- piece lat16240: the cells tl1_ua and tl1_ub mirrored (x' = 12474 - x, y' = y + 11625; findcell, clean
+#     shot: 7104,11625 mx=2685, 0.66 for both together, 0.81 for the half east of thin W) and drawn flat,
+#     because this copy's metals lie elsewhere than the cell's: the rail 20 px west, the thin metal between
+#     the two pads 13 px west (so its contacts too), and no thin metal W. Poly and diffusion are the cell's
+#     to within the edge lines; the three contacts and the thin metal are placed from this copy's photos.
+# rails over the copy (bc2 drew them to y 15950 and y 16160): the VSS rail over the stacks' boxes, the VCC
+# rail over the loads' boxes
+M 9806,15950:9862,16470                # VSS rail (bc2's E rail), on south
+N M 9834,16300 vss
+M 9642,16030:9698,16300                # VCC rail (bc2's M rail, which bc2 drew to y 16160), on south
+N M 9670,16250 vcc
+# -- upper unit (tl1_ua). The inverter: VSS box under the rail, a vertical gate x 9802-9823 (the data row's
+#    west end turned north, at the rail's west edge), the node west of it with a column north to a buried
+#    contact under the top row y 15978-15997, which is the output and the stem of the load's plate
+D 9824,16028:9874,16072
+C 9844,16050                           # ring and centre in both metal shots, specks in the clean shot
+D 9758,16028:9829,16065
+P 9802,16013:9823,16095
+D 9758,15975:9784,16031
+B 9754,15975:9786,15999
+P 9729,15978:9819,15997
+P 9729,15977:9752,16025                # stem
+P 9699,16020:9752,16085                # the inverter's load plate
+D 9684,16037:9762,16065
+D 9640,16035:9696,16105                # VCC land under the rail (bc2 drew it to y 16150)
+C 9664,16083 s=22x84                   # the slot contact (ring ends y 16038 and y 16128 in both metal shots)
+#    The stack under the rail and east of it: VSS box, gate 1 (the data row), gate 2 (run 106's enable row
+#    y 16119-16137, piece en432w: not drawn again here), the node with a buried contact east of the thin
+#    metal and the node's poly on it
+D 9824,16053:9896,16155
+P 9806,16077:9934,16095
+D 9784,16145:9874,16187
+D 9870,16158:9924,16185
+B 9897,16156:9924,16187
+P 9899,16162:9942,16182
+D 9684,16152:9790,16178                # load strip under the plate to the VCC land
+D 9636,16150:9696,16195
+P 9702,16112:9752,16193                # load plate, with the pad of the thin metal x 9720 on its top bar
+P 9750,16111:9791,16124
+?P 9769,16120:9789,16141               # the tie, uncertain as in the cell
+?D 9767,16129:9789,16155
+?B 9765,16124:9793,16145
+#    third pull-down: gate y 16190-16210 between the node and the VSS box of the unit below; its poly turns
+#    south west of the rail into the top bar of the lower unit's plate
+D 9822,16180:9864,16220
+P 9782,16190:9868,16210
+P 9781,16190:9794,16225
+# -- lower unit (tl1_ub)
+D 9819,16215:9874,16265                # rail box, VSS contact
+C 9838,16238
+D 9870,16223:9921,16241                # arm
+D 9886,16223:9921,16317                # the column: the clear's pull-down
+P 9876,16250:9934,16268                # the clear's row across the column
+B 9899,16288:9923,16317
+P 9901,16293:9936,16313                # the lower node's poly on the box: it ends at x 9936 (field beyond)
+D 9817,16295:9894,16407                # the stack: node, gate (run 106's second enable row, piece en432s: not drawn again here), gate 2, foot
+D 9772,16295:9824,16323
+P 9895,16373:9937,16413                # pad of gate 2
+C 9912,16391
+P 9849,16377:9904,16399
+P 9802,16373:9859,16395
+# the thin metal x 9890-9906 from the top pad (9902,15988) to the pad of gate 2 (9912,16391): edge lines at
+# x 9887 and x 9909 on every row between the pads in both metal shots (eof_edgepair.py), no hole between them
+M 9898,15988 y16391 w=16
+M 9889,15973:9921,16003                # the top pad's metal
+M 9895,16374:9933,16410                # the lower pad's metal
+P 9884,15972:9924,16003                # top pad
+C 9902,15988
+P 9814,15978:9894,15997                # the top pad's row west under the rail: the inverter's output
+D 9758,16276:9791,16323
+D 9758,16247:9777,16365
+D 9731,16359:9774,16422
+D 9729,16407:9834,16421
+P 9702,16308:9749,16349                # pad of the third pull-down's gate (thin metal x 9720)
+P 9702,16345:9724,16391
+P 9702,16369:9792,16391
+D 9684,16247:9777,16273                # load strip
+D 9636,16190:9696,16273                # VCC land
+C 9664,16212 s=22x80                   # second slot contact (ring ends y 16166 and y 16256)
+P 9702,16212:9752,16291                # load plate
+P 9750,16212:9796,16237
+?P 9780,16233:9798,16273               # the tie, uncertain as in the cell
+?D 9769,16249:9798,16273
+?B 9778,16245:9802,16275
+# the copy's own VSS box at the foot of the lower stack (contact: elongated ring y 16412-16448)
+D 9818,16400:9866,16460
+C 9841,16430 s=24x34
+# thin metal x 9713-9727 between the upper plate's pad (9722,16126) and the pad (9722,16325) of the lower
+# unit's third pull-down: it ends on both (tl5_tracks.py v 9722 16080 16370)
+M 9720,16126 y16325 w=14
+C 9722,16126
+C 9722,16325
+N P 9850,15988 eof_w15988
+N P 9930,16303 eof_w16303
+# --- piece d16086: the data. Gate 1's row runs east of the cell in the open to x 9975 and is one poly with
+#     the pad (9963,16062) of bc2_e15864's thin metal (bc2: P 9946,16046:9980,16080)
+P 9930,16077:9976,16095
+P 9948,16070:9976,16095
+N P 9940,16086 bc2_e15864
+# --- piece q16477: the upper node's wire. Its poly runs east under run 106's thin metal x 9964 and the thin
+#     metal x 10003 (bc2_m15867; no contact on either) to a pad with a contact (10048,16172); a thin metal
+#     east and south on x 10095 to a pad with a contact (10094,16475); its poly row y 16466-16484 west under
+#     the thin metals x 10050, x 10008 and x 9964 (no contact) to the rail, where it is a gate of the
+#     undrawn unit south of the latch (railprof.py: GATE y 16469-16482) and runs on west of the rail: port
+P 9935,16162:10032,16182
+P 10028,16154:10068,16192
+C 10048,16172
+M 10048,16174 x10095 y16475 w=14
+M 10032,16156:10066,16190              # the pad's metal
+P 10076,16458:10114,16494
+C 10094,16475
+M 10078,16460:10112,16492              # the pad's metal
+P 10080,16475 x9866 w=18
+N P 9990,16172 eof_w16477
+# --- piece clr16259: the clear. The row of the lower unit's column runs east under the thin metal x 9964
+#     (no contact) to a pad with a contact (10005,16258); a thin metal south on x 10008 to a corner
+#     (10008,16651), east to (10096,16651), south through a tap pad with a contact (10094,16866), whose poly
+#     row leaves west (port), to a corner (10096,17260), east to (10139,17260) and south to an end pad
+#     (10139,17690), whose poly row leaves west under run 106's leg y 17692 (port)
+P 9930,16250:9990,16268
+P 9986,16241:10026,16276
+C 10005,16258
+M 9989,16243:10023,16274               # the pad's metal
+M 10008,16258 y16651 x10096 y17260 x10139 y17690 w=14
+P 10076,16848:10114,16884              # tap pad
+C 10094,16866
+M 10078,16850:10112,16882
+P 10080,16865 x10060 w=18              # its row west: port
+P 10120,17673:10160,17708              # end pad
+C 10139,17690
+M 10122,17675:10158,17706
+P 10125,17690 x10105 w=18              # its row west: port
+N P 9960,16259 eof_w16259
