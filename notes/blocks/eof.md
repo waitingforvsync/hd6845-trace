@@ -74,7 +74,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
 - Full extraction with run 106: 2,488 nets (one fewer: `bc2_w15432` and `eof_w16040` are one net), 5,036
   transistors (two more), 0 errors, 0 warnings; 1,173 of 1,518 equations firm; 977 uncertain items (three more:
   the load's tie).
-- Review of run 106: REVIEWLINE
+- Review of run 106: round 126 (full, the four pieces, 31 images): no findings that change a connection. Two
+  notes-only corrections: another net's undrawn poly row lies under the whole leg y 17692 (no contact), and the
+  thin metal beside the rail is at x 9889-9900.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10228,7 +10230,7 @@ more, 0 errors, 0 warnings; `tools/unsure.py --equations eof_w16040`, `--names e
 | no contact of `bc2_e15690`'s metal, which lies on the row for 90 px (x 10050-10138), or of the thin metal x 10005 | | the metal keeps its width, no pad (`r106_s3.png`); `tl5_tracks.py h 16128 9985 10200`: no green in the clean shot between the end pad's hole (10181) and x 10027 (open poly there, minimum 16) |
 | pad with a contact | poly box x 9945-9981, y 16111-16145; contact (9962,16128) | ring and bright centre in both metal shots, a green hole in chip 1's two stripped shots between cream poly (`px.py row 16128 9944 9982 4 metal,metal1,acid,acid1,acid1b`); `r106_s3.png` |
 | no metal north of the pad | track x 9964, y 16069-16122 | `tl5_tracks.py v 9964 16040 16700`: no metal in both chips for 53 px, open ground in the clean shot; `bc2_e15864`'s pad (9963,16062) is another net's |
-| row on west | y 16119-16137, from the pad to a free end at x 9812, under a thin metal (x 9868-9882) and the VSS rail (x 9808-9860) | `px.py col 9925 16104 16150 3 ...` (open: orange in both chip-2 shots); `col 9838` (under the rail: bright salmon 236-238/148-172/113, a gate band); `px.py row 16128 9796 9832 3 metal,metal1,acid1b` (salmon to x 9814, pink field at 9811, green at 9805); `r106_s8.png` (4x, three shots) |
+| row on west | y 16119-16137, from the pad to a free end at x 9812, under a thin metal (x 9889-9900; x 9864-9882 is the open gap between it and the rail: corrected by review round 126) and the VSS rail (x 9808-9860) | `px.py col 9925 16104 16150 3 ...` (open: orange in both chip-2 shots); `col 9838` (under the rail: bright salmon 236-238/148-172/113, a gate band); `px.py row 16128 9796 9832 3 metal,metal1,acid1b` (salmon to x 9814, pink field at 9811, green at 9805); `r106_s8.png` (4x, three shots) |
 | it is a gate there, of an undrawn unit | diffusion under the rail north and south of the row, x 9825-9900 | `railprof.py 9812 9858 16000 16450` (GATE at y 16079-16101, 16124-16130, 16193-16205, 16331-16351, 16374-16393; a VSS contact (9838,16240), `r106_s10.png`); not drawn |
 | no branch | both flanks | `eof_tee.py h 16119 16137 9815 9944` and `9984 10160`: none |
 
@@ -10242,7 +10244,7 @@ more, 0 errors, 0 warnings; `tools/unsure.py --equations eof_w16040`, `--names e
 | metal on south to a corner | (9964,16691); from y 16510 another net's poly column lies under it and turns west at its foot | `r106_s6.png` (3.6x): the corner is plain bright metal, no ring, no pad (trap 13); nothing west of the corner (`tl5_tracks.py h 16691 9900 9970`: none on x 9900-9957) or south (`v 9964 16685 16740`: none on y 16699-16730; then another net's pad (9962,16735)) |
 | east, south, east, south | corners (10050,16691), (10050,17302), (10095,17302), (10095,17692) | `tl5_tracks.py h 16691 9950 10070`, `v 10050 16680 17315` (bars of 8-10 px: the edges of the rows y 16852-16877 and y 17159-17180), `h 17302 10035 10110`, `v 10095 17290 17710`: no stretch without metal on a leg; beyond each corner none (`v 10050 16600 16700`: none on y 16658-16688; `v 10095 17230 17310`: none on y 17266-17296; `h 17302 10080 10150`: none on x 10103-10130; `h 17692 10080 10150`; `v 10095 17685 17760`); `r106_s6.png`, `r106_s7.png` (4x, three shots) |
 | the track x 10050 below the corner is another metal | bare ground y 17312-17330, then a corner (10050,17341) of the metal that comes from the pad (9769,17910) (`ck_out`'s branch, piece `in350`) and goes west and north on x 9964 | `r106_s7.png`: two nested corners with 20 px of ground between, pink field in the clean shot; trap 33 |
-| west and south onto the stub | corner (9813,17692), south over three poly rows (y 17718-17740, 17765-17786, 17812-17828) to run 50's `M 9813,17866 y17800` | `tl5_tracks.py h 17692 9795 10110`, `v 9813 17675 17885` (bars of 8-10 px at the rows' edges, the pad's ring 15 px); none beyond the corner (`h 17692 9760 9830`: none on x 9778-9809; `v 9813 17620 17700`: none on y 17654-17687); the rows keep their width under the metal and the metal its width over them (`r106_s11.png`, 3x, both shots; trap 15); `follow.py 10050 16800 S --gap 16` ends on the pad (9813,17867) after 1,400 px |
+| west and south onto the stub | corner (9813,17692), south over three poly rows (y 17718-17740, 17765-17786, 17812-17828) to run 50's `M 9813,17866 y17800` | `tl5_tracks.py h 17692 9795 10110`, `v 9813 17675 17885` (bars of 8-10 px at the rows' edges, the pad's ring 15 px); none beyond the corner (`h 17692 9760 9830`: none on x 9778-9809; `v 9813 17620 17700`: none on y 17654-17687); the rows keep their width under the metal and the metal its width over them (`r106_s11.png`, 3x, both shots; trap 15); `follow.py 10050 16800 S --gap 16` ends on the pad (9813,17867) after 1,400 px. **The leg y 17692 lies on another net's poly row** (review round 126; not drawn): y 17682-17698, from that net's pad with a contact (10138,17690) (its metal comes from the north on x 10130-10148) west under the whole leg and on past the corner, under the metal x 9760-9778 to x 9740 at least. No contact with the leg (trap 13): the clean shot is salmon without a pit all along (`px.py col 9900 17664 17716 3 acid,acid1b,metal`: 198-207/149-156/90-104 under the metal, against pink 190/119/129 under the leg x 10095 over field, `px.py row 17500 10070 10120 4 ...`), both metal shots unbroken; 10-12 px of open poly (x 10108-10120) between the leg's corner (metal to x 10101) and the pad's ring (`px.py row 17691 10086 10156 4 metal,acid1b,acid`; `r106_v1.png` 3.2x and `r106_v2.png` 4x, three shots); a dark blot at (9905-9915, 17683-17692) in chip 2's stripped shot only (`px.py row 17688 9892 9926 3 metal,metal1,acid,acid1b`) |
 
 #### Piece `s356`: the T's south branch to an end pad and its row into the node (x 10340-10520, y 17860-18445)
 
@@ -19639,6 +19641,65 @@ room for two metal ends: Ambiguity 320); the full `unsure.py` and `signals.py --
 
 Round 125: no findings that change a connection.
 
+### Round 126 (full review; run 106: pieces `en432w`, `en432s`, `s356`, `inv16040`)
+
+2026-12-05, reported about 19:15 UTC after 22 minutes, one fresh reviewer (Claude Fable 5.2) on commit 3aab8f32; 31
+images in `cache/scratch/eof/review-126/`. Regions: `en432w` x 9800-10200, y 16090-16160; `en432s` x 9795-10110,
+y 16110-17880; `s356` x 10340-10525, y 17860-18447; `inv16040` x 10486-10780, y 18350-18570 and the two rails
+from y 17775.
+
+**Told to suspect:** in `inv16040` the buried-contact box (10486-10520, 18412-18445) and whether head, strip and
+rectangle are one diffusion, the east edge x 10703-10709, the strip south of the L, anything else on the node or
+the plate, the two rail contacts, the rails' continuity from y 17780 and the dark spots on them, the gate row as
+one poly with `trunks`' row and `trunks`' contact (10358,18470); in `s356` the leg x 10356 where each chip is dim,
+the corner pair (10356,18387)/(10397,18387), the crossing under the metal x 10442; in `en432s` the nested corners
+(10050,17302)/(10050,17341), the corner (9964,16691) over the poly column's foot, the pad (9962,16344) as a
+through pad, the dark stretch y 16155-16170, the leg x 9813, the step of the second row; in `en432w` a contact of
+the metal lying on the row at x 10050-10138, the row's west end, poly or diffusion.
+
+**Found correct** (its measurements): `inv16040`: the box has a plain centre and the head's east cell runs into
+the strip with no line in three shots (`px.py col 10523`); its centre reads like field in both chip-2 shots, so
+the firm `B` rests on the outline, not on colour (Ambiguity 325 stands as written); node strip, rectangle and the
+strip south of the L are diffusion (stripped shot red minus green 20-25 against 0 on field; `opendiff.py`: all
+drawn); at the east edge poly at x 10696 on the plate's and the L's rows and the edge line x 10703-10707 on all
+four rows; nothing else on the node or the plate (the plate's west column ends 12 px short of the strip); both
+rail contacts; the rails continuous from y 17760 (`c1.png`), the dark spots on one chip only and the clean shot
+uniform there; `trunks`' contact (10358,18470) has a hole in both of chip 1's stripped shots, and the row is one
+poly to the box; the extraction and `unsure.py` as stated. `s356`: the leg (an unbroken protected strip in the
+clean shot, `e1.png`, `e2.png`), the T, both corners, the pad's contact, 6 px of open ground between the pad and
+`ck_out`'s metal, no contact under x 10442 (solid in three stripped shots). `en432s`: both pads and every corner
+(none a T), the nested corners (16-18 px of bare ground between the two metals), the stretch y 16155-16170 (a
+row's edge bar), the corner (9964,16691) (no pad, no hole), the leg x 9813, the step. `en432w`: the row is poly,
+its free ends at x 9814 and x 9809 with field beyond, no contact under either metal, no branch.
+
+**Findings:** two, neither changes a connection.
+
+1. Another net's poly row lies under the whole leg y 17692 of `en432s`, and the notes did not say so: y 17682-17698
+   from that net's pad with a contact (its (10130,17690); the pad's box is x 10128-10155) west under the leg and
+   on past the corner (9813,17692), under the next metal x 9760-9778. No contact with the leg (`textmap.py 9796
+   17676 10112 17708 3`: the clean shot solid along the row, chip 2's metal unbroken; `k1.png`-`k3.png`).
+   Confirmed by the tracer (`px.py col 9900 17664 17716 3 acid,acid1b,metal`: salmon 198-207/149-156/90-104
+   under the leg, against pink 190/119/129 under the leg x 10095 over field; `px.py row 17691 10086 10156 4
+   metal,acid1b,acid`: 10-12 px of open poly between the leg's corner and the pad's ring; `r106_v1.png`,
+   `r106_v2.png`). Recorded in the piece's table, in the trace's comment and under Not done 3(e); the row is not
+   drawn (another net's).
+2. The thin metal beside the rail is at x 9889-9900, not x 9868-9882 (that stretch is the open gap; `px.py row
+   16105`, `16150`, `16260`). Confirmed by the tracer (`px.py row 16105 9856 9912 4 metal,metal1,acid1b`: the clean
+   shot dark and unprotected at x 9872-9880, protected at x 9892-9896; `row 16260`: bright metal x 9892-9900 in
+   chip 2). The trace's two comments and the table row corrected; the step of the second row (x 9864-9880) is as
+   drawn.
+
+No line of geometry changed:
+
+- `tools/t.sh eof sameconn.py 3aab8f32`: 1229 nets, 2152 transistors before and after; `connections identical`
+- `.venv/bin/python tools/sameconn.py 3aab8f32`: 2488 nets, 5036 transistors before and after; `connections identical`
+
+**Not checked** (its words, shortened): that the ring metal x 10442 is `ck_out` (taken from `trunks`); Ambiguity
+206's `?M`; the undrawn latch under the rail x 9808-9860; the tie box, which stays `?` (Ambiguity 326); other
+nets' features in `en432s`' region away from the wire.
+
+Round 126: no findings that change a connection.
+
 ## Not done
 
 True after run 106 (2026-12-05). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -19691,7 +19752,8 @@ comes after them.**
    (e) Seen beside the wires, not drawn (other nets): `bc2`'s VSS rail (drawn to y 16372) and VCC rail (to
    y 16340) run on south over the rows y 16377-16400 and y 16421-16444; the wide metal x 12890-12985 over the bottom
    bus rows at y 17830-17900; on the track x 9964 another net's pads (9962,16735) and about (9964,16954), and a
-   poly column under the metal from y 16510; the VCC rail south of y 18560; the dark spots on the two rails over
+   poly column under the metal from y 16510; another net's poly row y 17682-17698 under the whole leg y 17692,
+   from its pad (10138,17690) west past x 9740 (review round 126; no contact); the VCC rail south of y 18560; the dark spots on the two rails over
    the bus (Ambiguity 330).
 4. **Seen by run 99 and not followed**: `sl_gab`, the pass-gate line of the 5-bit counter `sl` (`ur`: a poly from the
    east along y 6520 to a contact (4087,11005)): whether it is `rst_c` or another copy of the reset is not read.

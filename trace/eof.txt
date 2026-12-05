@@ -7194,7 +7194,7 @@ N P 10800,16389 rc_eq_r6
 # and that net's branch south of the T (10356,17866) ends on the output of an inverter of ck_out.
 # --- piece en432w: run 60's poly row y 16119-16138 west of x 10150, under bc2_e15690's thin metal lying on it
 #     (x 10050-10138: no pad, no hole) and the thin metal x 10005, to a pad with a contact (9962,16128), and on
-#     west under a thin metal (x 9868-9882) and the VSS rail x 9808-9860 of bc2's centre block to a free end at
+#     west under a thin metal (x 9889-9900) and the VSS rail x 9808-9860 of bc2's centre block to a free end at
 #     x 9812. Under the rail the row is a gate (gate 2 of an undrawn mirrored copy of tl1_ua/tl1_ub, findcell
 #     7104,11625 mx=2685: NOT DRAWN, so no transistor here yet).
 P 10155,16128 x9812 w=18
@@ -7206,8 +7206,10 @@ C 9962,16128 s=20x20
 #     to (10050,16691), south to (10050,17302), east to (10095,17302), south to (10095,17692), west to
 #     (9813,17692) and south over three poly rows (no pad) onto run 50's stub of the pad (9813,17866) of
 #     eof_w17866's line. From y 16510 to the first corner another net's poly column lies under it (no contact).
-#     The pad (9962,16344) carries a second poly row west, y 16336-16354 stepping up to y 16329-16347 under the
-#     thin metal x 9868-9882, a gate under the rail (the copy's other enable row), free end at x 9808.
+#     The pad (9962,16344) carries a second poly row west, y 16336-16354 under a thin metal x 9889-9900, stepping
+#     up to y 16329-16347 in the open gap x 9864-9882, a gate under the rail (the copy's other enable row), free
+#     end at x 9808. The leg y 17692 lies for its whole length on another net's poly row y 17682-17698 (from
+#     that net's pad (10138,17690), on west past x 9740: NOT DRAWN; no contact, trap 13; review round 126).
 M 9964,16128 y16691 x10050 y17302 x10095 y17692 x9813 y17820 w=13
 P 9946,16327:9983,16359                # the pad's poly box
 M 9946,16327:9983,16359
