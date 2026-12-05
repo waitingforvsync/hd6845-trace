@@ -312,8 +312,13 @@ tl4_w5068      M      8345-8350,2684           in   piece w5068e: from tc1's bus
 # run 88: piece w5068r (tl4_w5068's thin metal on through the top-right logic's row to its end pad (14950,3831) and the row's last pull-down)
 # (run 88's ports eof_w14845 D (14833-14849,3800) and eof_r14900 M (14836,3742-3790) are no ports since run 89: the strip is drawn on to its load, the rail is vss)
 # run 89: pieces inv14845, t14700, w14604 (eof_w14845 = NOT tl4_w5068; the wide transistor T at (14728,3482) and its gate's wire)
-vss            M      14836,3742-3790          -    piece inv14845: the top-right row's upper rail at its east end (run 88's eof_r14900, an alias of vss by structure); it runs on west, not followed
-vcc            M      14800,3914-3962          -    piece inv14845: the top-right row's lower rail, drawn x 14800-14925 for the load's contact (14848,3939); it runs on west
 vcc            M      14925,3914-3962          -    piece inv14845: the same rail runs on east
-eof_w14708     M      14660,3434-3446          ?    piece t14700: the thin metal on the wide transistor T's north side (end pad (14710,3438)); it runs on west about 1,500 px to (13210,3417) by the follower, with the north contacts of two more wide transistors on it (not drawn)
-eof_w14604     D      14580-14636,3740         in   piece w14604: T's gate net, the node between two undrawn gate columns (x 14555-14577, x 14638-14660) north of the upper rail; it runs on south under the rail into a group that is not drawn (tr2's)
+# (run 89's ports vss M (14836,3742-3790), vcc M (14800,3914-3962), eof_w14708 M (14660,3434-3446) and eof_w14604 D (14580-14636,3740) are no ports since run 90: the rails and the thin metal are drawn on west, and eof_w14604's gate group is drawn)
+# run 90: pieces nor14604, sela, selb, t14415, t14155 (eof_w14604 = NOR(eof_w14566, eof_w14652); the wide transistors T2 and T3 on eof_w14708)
+vss            M      14506,3742-3790          -    piece nor14604: the top-right row's upper rail, drawn x 14506-14924; it runs on west (its lower edge steps up west of x 14505), not followed
+vcc            M      14590,3914-3962          -    piece nor14604: the top-right row's lower rail, drawn x 14590-14925; it runs on west
+eof_w14708     M      14140,3434-3446          ?    piece t14155: the thin metal with the north sides of the wide transistors T, T2 and T3 on it runs on west of T3's pad (14196,3438); by the follower to (13210,3417)
+eof_w14566     M      14230,3327-3339          in   piece sela: select A (T2's gate, one input of eof_w14604's NOR): the thin metal from the pad (14540,3397) runs on west; by the follower 2,776 px to (11648,3328)
+eof_w14652     M      14230,3283-3296          in   piece selb: select B (T3's gate, the NOR's other input): the thin metal from the pad (14279,3288) runs on west; by the follower 2,614 px to (11650,3292)
+eof_w14477     P      14383-14398,3628         in   piece t14415: T2's south side: the poly column from the pad (14387,3592) runs on south under a metal y 3628-3645 toward a box at about (14390,3695) north of the upper rail
+eof_w14149     P      14253-14267,3588         in   piece t14155: T3's south side: the poly column beside the pad (14236,3549) runs on south under two metals toward a box at about (14261,3692) north of the upper rail

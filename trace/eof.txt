@@ -5941,3 +5941,103 @@ P 14598,3608:14617,3700                # the column south into the box
 B 14592,3678:14624,3710                # buried contact
 D 14580,3682:14636,3740                # the node north of the rail, between the two gate columns' edges; it runs on south under the rail (port)
 N D 14608,3725 eof_w14604
+# ================================================================ run 90, pieces nor14604, sela, selb, t14415, t14155 (2026-12-05)
+# What drives T's gate eof_w14604, and what else is on T's far side eof_w14708: three wide transistors (T, T2, T3) put one
+# of three signals on the thin metal eof_w14708. T2's gate is eof_w14566, T3's gate is eof_w14652, and T's gate is
+# eof_w14604 = NOR(eof_w14566, eof_w14652).
+# --- piece nor14604: the gate group under the upper rail, x 14491-14763. One diffusion: a box north of the rail (edge
+# lines x 14491 and x 14763, top y 3678), on under the rail and south of it to y 3861 (edge line y 3860-3863), with a
+# west part down to y 3896. Two gate columns cross it, A x 14556-14577 and B x 14643-14663; south of the rail each turns
+# outward as a bar y 3806-3819 and south as a leg (west leg x 14513-14533 to y 3906, east leg x 14721-14741 to y 3870),
+# so each gate wraps round its end of the VSS side: the outer strips (x 14491-14513 west, x 14741-14763 east) and the
+# outer parts of the box, with a contact on the rail each (rings in chip 2's metal shot, pits in both stripped shots).
+# The node is what lies between: x 14577-14643 (run 89's D with the tie of T's gate column), south between the bars
+# (plain, not poly: px.py row 3812), the lobe under the thin metal y 3833 (no contact), east of the west leg down to
+# y 3896 with the load's tie box, and the strip x 14598-14668 south under the load plate into a contact box under the
+# lower rail. Views r90_a1, r90_a2 (2x), r90_b1, r90_b2 (4.6x), r90_c1, r90_c2 (3.7x).
+D 14491,3678:14763,3800                # the box north of the rail and the part under the rail (the diffusion under the rail runs on west of x 14491: the neighbour's VSS)
+D 14491,3796:14763,3861                # south of the rail and under the thin metal; south edge line y 3860-3863 (cols 14700, 14753)
+D 14491,3857:14576,3896                # the west part: both sides of the west leg, down to the edge line y 3896; east to the tie box's east side
+D 14598,3857:14668,3964                # the load strip (edge lines x 14598, x 14667 across the plate) and its contact box under the lower rail
+P 14556,3648:14577,3812                # column A, from its pad to the bar
+P 14513,3806:14577,3819                # A's bar west along the rail's south side
+P 14513,3806:14533,3906                # A's leg south; the diffusion's edge line crosses it at y 3896
+P 14643,3540:14663,3812                # column B, from its row (piece selb) to the bar
+P 14643,3806:14741,3819                # B's bar east
+P 14721,3806:14741,3870                # B's leg south; the diffusion's edge line crosses it at y 3861
+C 14515,3765 s=18x26                   # VSS contact west: ring x 14500-14530, y 3744-3785
+C 14709,3764 s=40x22                   # VSS contact east: ring x 14679-14740, y 3743-3784
+M 14506,3766 x14840 w=48               # the upper rail on west from run 88's piece (x 14836); it runs on west: port (west of x 14505 its lower edge steps up)
+P 14584,3868:14681,3905                # the load plate; channel x 14598-14668, 70 wide, 37 long
+?P 14566,3870:14587,3892               # the plate's tab into the tie box: NOT SEEN entering: 10 px of flat dark (x 14574-14582) between the wing's poly and the box's centre (Ambiguity 296; the build of Ambiguity 293, mirrored)
+B 14552,3862:14576,3896                # the tie box (ring x 14550-14558 west, centre x 14562-14570, band x 14574-14582 east; y 3858-3868, 3872-3884, 3886-3898)
+C 14626,3938 s=30x16                   # the load's VCC contact: ring x 14602-14650, y 3924-3951; pits in the clean shot
+M 14590,3938 x14804 w=48               # the lower rail on west from run 89's piece (x 14800); it runs on west: port
+N P 14566,3720 eof_w14566
+N P 14653,3720 eof_w14652
+# --- piece sela: where A comes from, and that it is T2's gate. Column A's pad (14559,3636); its metal x 14553-14571
+# north over B's row (no contact: metal keeps its width, salmon and no hole in the clean shot) onto the pad
+# (14538,3484), which is the east end of T2's gate row (one edge line x 14517-14522 with poly on both sides in both
+# stripped shots: the box's east edge under one poly). The pad's poly goes on north as a column x 14534-14551 under
+# the thin metal y 3440 (no pad on the metal) to a pad (14540,3397), whose metal goes north to a corner (14540,3333)
+# and west along y 3327-3339, over B's column (no contact) and on west: port. Views r90_e1, r90_e2 (4.6x), r90_f1,
+# r90_i1 (3.15x).
+P 14541,3618:14577,3654                # column A's pad
+C 14559,3636 s=14x14
+M 14562,3642 y3486 x14534 w=18         # the pad's metal x 14553-14571 north, onto the pad of T2's gate from its east side
+P 14524,3466:14558,3499                # the pad at the east end of T2's gate row
+C 14538,3484 s=14x14
+P 14534,3408:14551,3470                # the column north of the pad, under the thin metal y 3440
+P 14523,3380:14557,3414                # its north pad
+C 14540,3397 s=14x14
+M 14540,3400 y3333 x14230 w=12         # the north pad's metal: north (x 14533-14547), corner, west along y 3327-3339; on west: port
+# --- piece selb: where B comes from, and that it is T3's gate. Column B runs north to a row y 3540-3558, which goes
+# west, steps down round T2's south contact box (band y 3557-3577), up again west of it (arm y 3543-3556) and under
+# T2's south metal x 14379-14396 (no contact) to a pad (14343,3552). The pad's metal goes west and north (a rounded
+# corner, drawn square) to the pad (14278,3485), the east end of T3's gate row (one edge line x 14258-14263). That
+# pad's poly goes on north as a column x 14276-14293 under the thin metal y 3440 and under A's metal y 3333 (no
+# contact at either) to a pad (14279,3288), whose metal y 3283-3296 runs on west: port. Views r90_f1 (2.9x), r90_g1,
+# r90_g2 (4.15x), r90_h1, r90_h2 (4.6x), r90_i1.
+P [ 14355,3543 x14447 y3557 x14511 y3540 x14663 y3558 x14531 y3577 x14430 y3556 x14355 ]   # B's row: east arm, the band round the box, the west arm
+P 14327,3536:14361,3568                # the row's west pad
+C 14343,3552 s=14x14
+M 14343,3552 x14281 y3483 w=18         # the pad's metal to the pad of T3's gate (y 3541-3561 west, x 14270-14292 north)
+P 14262,3466:14298,3499                # the pad at the east end of T3's gate row
+C 14278,3485 s=14x14
+P 14276,3300:14295,3470                # the column north of the pad
+P 14262,3272:14297,3306                # its north pad
+C 14279,3288 s=14x14
+M 14281,3290 x14230 w=12               # the north pad's metal y 3283-3296; on west: port
+# --- piece t14415: the wide transistor T2, of T's build. Box x 14327-14520, y 3453-3517; gate row y 3473-3493 from a
+# free west end x 14313 to the pad (14538,3484): eof_w14566. North band with a contact box on the thin metal
+# eof_w14708, which is drawn on west from run 89's port (x 14660) through this pad and T3's to x 14140 (it runs on
+# west: port). South band with a contact box (14477,3527) hanging below it (the same picture as T's, px.py col 14472,
+# 14757 3494 3514 1); its metal goes west and south to a pad (14387,3592), whose poly column runs on south: port.
+D 14327,3453:14520,3517                # T2's box
+P 14313,3473:14530,3493                # T2's gate row, W 193, L 20; on east into the pad
+D 14390,3416:14432,3457                # the north contact box
+C 14413,3438 s=22x14
+M 14140,3440 x14664 w=12               # the thin metal y 3434-3446 on west from run 89's piece, over the two select columns (no contact) and through T2's and T3's pads; on west: port
+D 14455,3510:14498,3551                # the south contact box
+C 14477,3527 s=20x14
+M 14477,3527 x14387 y3594 w=16         # its metal: west along y 3520-3535, south on x 14379-14396 over B's row (no contact) to a pad
+P 14370,3575:14403,3609                # the pad (14387,3592)
+C 14387,3592 s=14x14
+P 14383,3605:14398,3628                # its poly column on south: port
+N P 14390,3620 eof_w14477
+# --- piece t14155: the wide transistor T3, the same. Box x 14066-14260; gate row from a free west end x 14055 to the
+# pad (14278,3485): eof_w14652. North contact box (14196,3438) on the thin metal; south contact box (14149,3527),
+# whose metal goes east to a pad (14236,3549); the pad's poly leaves east into the head of a column x 14253-14267
+# (between pad and column one line of 4 px in the stripped shots, no room for a gap; field south and west of the
+# pad, plain ground north of the column's head), which runs on south: port. Views r90_j2 (4.2x), r90_k2 (3.9x).
+D 14066,3453:14260,3517                # T3's box
+P 14055,3473:14266,3493                # T3's gate row, W 194, L 20; on east into the pad
+D 14173,3415:14216,3457                # the north contact box
+C 14196,3438 s=22x14
+D 14132,3510:14175,3551                # the south contact box
+C 14149,3527 s=20x14
+M 14149,3527 x14236 y3551 w=14         # its metal east along y 3520-3535 and south onto a pad
+P 14221,3533:14256,3567                # the pad (14236,3549); its poly leaves EAST into the head of a column (no poly south of the pad: px.py row 3582)
+C 14236,3549 s=14x14
+P 14253,3540:14267,3588                # the column x 14253-14267 beside the pad, from its head (y 3538) on south: port
+N P 14260,3580 eof_w14149
