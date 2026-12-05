@@ -56,11 +56,16 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   trap 27 (a)-(d) ("Run 103"): on eighteen a line of the metal's own (one the clean shot lacks) runs right across
   but for at most 7 columns; the four over the edge of the east tie box's window rest on where the north band
   begins (`tools/eof_r103_flank.py`; weaker: Ambiguity 316); no pad on views of all 22; no hole. **`tl4_w5068` has
-  no contact on a cell**: the green block in each small tie box is the box's floor (Ambiguity 289 settled). So the
+  no contact on a cell**: the green block in each small tie box is the box's floor (Ambiguity 289 settled, on chip
+  1's fringed shot and trap 26's control; chip 2's stripped shot and the metal shots do not decide there). So the
   wire from `tl4`'s NOR to the row's last pull-down has no uncertain item, and that pull-down is its one load there.
 - Full extraction with run 103: 2,490 nets, 5,032 transistors, 0 errors, 0 warnings; 1,172 of 1,516 equations
   firm (unchanged: every equation of the row still hangs on a load tie); 974 uncertain items (996).
-- Review of run 103: round 123: REVIEW_PLACEHOLDER
+- Review of run 103: round 123 (full, the five pieces, 35 images): no findings that change a connection and none
+  that puts a `?` back; two corrections to the recorded evidence (chip 2's stripped shot does not decide at the
+  small tie boxes; the east end pad is no control of the clean shot's hole test, and the metal shots alone do not
+  show "no ring" at the small box). Its own negative control of `tools/eof_r103_flank.py` holds. Not checked by
+  it: the south side of `m3833c` (Ambiguity 316), a copy of the small tie box with no metal over it.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -9938,12 +9943,22 @@ not shown on 13 columns only.
 
 **(c) No pad** (views; trap 27 (c)). `pad_w.png` is the control, the metal's west end pad (11652,3833): a round
 bright centre about 12 px across in a dark ring 40 px across, the metal widened, in both metal shots; a round green
-hole in a salmon pad in the three stripped shots. `aq.png`, `bq.png`, `cq.png`, `dq.png` (the four cells of each
+hole in a salmon pad in the three stripped shots. (The east end pad (14950,3831) is not a control of the clean
+shot's hole test: it gives only two slivers of 19 and 23 px beside a dark pit there; chip 1's fringed shot has a
+hole at both pads, 133 and 94 px by `eof_hgreen.py 3822 3844 11630 14990 --reach 6 --layer acid1`: review round
+123.) `aq.png`, `bq.png`, `cq.png`, `dq.png` (the four cells of each
 kind; `dq.png` has cells 1 and 4 too, drawn plain by run 88: the same picture) and `xw.png`, `xn.png` (gate X's
-metal over the west and the node boxes): at none of the 22 a ring or a widening; the metal's two edge lines run
+metal over the west and the node boxes): at none of the 22 a widening; the metal's two edge lines run
 straight across, and between them the metal shows as two bright strips with a lengthwise dark bar (an edge beneath)
-and vertical bars at the frames. The line spacing never reaches 26 px on 4 columns at a stretch (`eof_hpair.py`;
-run 88 for the whole metal).
+and vertical bars at the frames. The line spacing never reaches 26 px on 4 columns at a stretch (`eof_hpair.py`
+at its window of 3 px; run 88 for the whole metal). **At the small tie box the metal shots alone do not show "no
+ring"** (review round 123): the box's own frame round the bright spot is of a pad's size (about 36 x 44 px), and a
+column down the box reads much as one down the west pad (`px.py col 12601 3800 3856 2 metal,metal1` against `col
+11652`: dark y 3810-3822, a bright spot y 3826-3830, dark again from y 3842; with a window of 8 px the line test
+takes the box's north frame for a line and gives 26 px or more on 6-7 columns, `eof_hpair.py 3822 3844 12584 12620
+--win 8`). What is measured there is that the metal's south line stays at y 3844 across the box in both chips (at
+the pad it stands at y 3846-3848) and that chip 2 has the metal's south half bright south of the box's outline
+(123-138 on y 3836-3840). "No contact" on the box rests on the stripped shots, (d).
 
 **(d) No contact** (trap 26; trap 27 (d)). `eof_hgreen.py 3822 3844 11630 14990 --reach 6` (the clean shot; both
 end pads in the run): patches between the edge lines of 45 px or more are the west pad's hole ((11646-11659,
@@ -9958,9 +9973,15 @@ inside a ring in both metal shots):
 - **The small tie box (Ambiguity 289, settled: no contact).** `eof_map5.py 12584 3808 12624 3850` (cell 1) and
   `14013 3808 14053 3850` (cell 4): the clean shot's green is a rectangle that fills the box's frame (x 12598-12612,
   y 3824-3832; `bq.png`: a pale floor to the frame on three sides in all four cells), not a round hole in a pad;
-  **chip 1's fringed shot is red over green by 20-50 on the same pixels** (x 12594-12608, y 3824-3828; cell 4
-  x 14023-14041), where it has the hole at the pad; chip 2's stripped shot is red over the box's west half and
-  green only along its east frame (cell 1), red throughout (cell 4). Trap 26's picture of a box's floor under a
+  **chip 1's fringed shot is red over green by 20-56 on the same pixels in all four cells** (x 12594-12608,
+  y 3824-3828; cell 4 x 14023-14041; cells 2 and 3: `eof_map5.py 13061 3812 13097 3848`, `13537 3812 13573 3848`),
+  where it has the hole at both end pads. **Chip 2's stripped shot does not decide** (corrected after review round
+  123: this paragraph first said it was solid over the box): red over the box's west half and green only along
+  its east frame in cell 1, red throughout in cell 4, but green over red by 10-26 on a block of 14 x 8 px in cell
+  2 (x 13075-13089, y 3824-3830: 98-115/124-133/99-108, `px.py row 3827 13067 13093 2 acid,acid1,acid1b`) and
+  green across the box in cell 3 (x 13545-13563, y 3828-3834): four copies of one mask feature that differ in that
+  shot. The reviewer measured trap 26's control box (12034,18757) with the same signature as these boxes (a green
+  block of 16 x 8 px in the clean shot, solid in chip 1's fringed shot, a bright centre in both metal shots). Trap 26's picture of a box's floor under a
   metal that keeps its width (its controls: the box (11833-11877, 18342-18386) under two bus lines, the tie box at
   (12034,18757)). The bright spot over the box in the metal shots (run 88) lies in the metal's north half between
   the box's two side bars and its south outline: trap 26, no ring round it. Four contacts here would also join
@@ -13062,9 +13083,11 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    shots through the box's centre against the end pad (`tools/eof_map5.py`; trap 26). A contact there would put
    `tl4_w5068` on a node of each of the four cells.
    **Settled 2026-12-05 (run 103, piece `m3833b`): a pass-over, no contact.** The clean shot's green is the box's
-   floor, a rectangle to the frame; chip 1's fringed shot is red over green by 20-50 on the same pixels, and chip
-   2's stripped shot red over the box's west half (cell 4: throughout), where the metal's end pad has a hole in
-   all three; no ring and no widening at any of the four in either metal shot ("Run 103", (c), (d); `bq.png`).
+   floor, a rectangle to the frame; chip 1's fringed shot is red over green by 20-56 on the same pixels in all
+   four cells, where it has a hole at both end pads; the metal's south line stays at y 3844 across the box.
+   What does not decide (review round 123): chip 2's stripped shot (solid in cells 1 and 4, green in cells 2 and
+   3), and the metal shots' frame round the bright spot, which is of a pad's size and is the box's own. Trap 26's
+   control box (12034,18757) has the same signature ("Run 103", (c), (d); `bq.png`).
 290. **The diffusion under the thin metal's south half in each cell (x 12375-12470 in cell 1), and the clean shot's
    green strip at its south edge (x 12440-12466, y 3838-3843)** (run 88; `r88_b1.png`, `r88_b2.png`, 4.4x;
    `r88_e2.png`, 5x; `r88_moA.png`). The metal is 16-17 px wide over the diffusion's east part (x 12420-12468;
@@ -19037,6 +19060,69 @@ continuity across the seam was read); chip 1's metal shot cell against cell by m
 only).
 
 Round 122: no findings.
+
+### Round 123 (full review; run 103: the re-read pieces `m3833a`, `m3833b`, `m3833c`, `m3833d`, `m3704`)
+
+2026-12-05, reported 16:11 UTC after 15 minutes, one fresh reviewer (Claude Fable 5.2) on commit 00cfca06; 35
+images in `cache/scratch/eof/review-123/`. Region x 12300-14250, y 3660-3860: the 22 stretches of the two thin
+metals that became plain metal (`git diff 6cf64403 -- trace/eof.txt`).
+
+**Told to suspect:** `m3833c` (a diffusion with outlines of its own under the metal, neither metal shot showing
+the body on 12-13 columns, drawn plain from a new measure, `tools/eof_r103_flank.py`: whether that measure can
+show the metal, whether its controls are sound, whether a break could hide there); `m3833b` (the green block in
+each small tie box under the metal, of the size of the end pad's hole, and the bright spot over it: a contact or
+the box's floor, against the metal's two end pads in all three stripped shots and both metal shots); `m3833a`'s
+darkest stretch (cell 3: 19 columns without a body in either chip at red 130); `m3704`'s columns on which no shot
+has both lines (x 12448-12456, x 13054-13061) and a contact on either north box; a pad or contact missed anywhere
+between the pads of either metal; the place x 12933-12941 where both chips have the lines 26 px apart (Ambiguity
+290).
+
+**Checked and found correct** (its report): `sameconn.py 6cf64403`, both forms: connections identical, 22 `?M`
+became `M`. `m3833c`: the four cells at 5x in five shots (`c1`-`c4.png`): the two bars sit at the same x in all
+five shots; the flank tool reproduces the notes' numbers (metal shots y 3817-3819, the clean shot 3821-3823.5);
+**its own negative control**, a bare diffusion edge with no metal (the pilot cell's band, y 14975), puts the metal
+shots' flank 2 px *south* of the clean shot's, not north, so the 3-5 px to the north on these stretches is not an
+offset between the shots; at most 2-4 columns stay undecided; no ring, no hole. `m3833a` (`a1`-`a4.png`): chip 2
+has both lines on 26-35 of 34-37 columns, the clean shot never the south one; cell 3 has 35 of 37. `m3833d`
+(`d2.png`, `d3.png`): 32 and 31 columns, the clean shot none; the poly solid. `m3704` (`xw1`-`4.png`,
+`xn1`-`4.png`): longest runs without a line of the metal's own 1-7 columns; no ring; box centres neutral or tan.
+Ambiguity 290's place (`amb290.png`): no ring; chip 2's green patch there is trap 36's picture. No pad between the
+end pads on either metal (`eof_hpair.py --win 5`; `cell1.png`, `cell2m.png`-`cell4m.png`).
+
+**Findings** (none changes a connection, and none puts a `?` back):
+
+1. **Wording only: the comments and notes overstated chip 2's stripped shot at the small tie box** (`m3833b`).
+   The four `M ... kind b` comments, "Run 103" (d) and Ambiguity 289 said chip 2's stripped shot is solid over the
+   box. That holds for cell 1's west half and for cell 4. In cell 2 it is green over red by 10-26 on a block of
+   14 x 8 px (x 13075-13089, y 3824-3830: 98-115/124-133/99-108), larger than the west pad's hole in that shot; in
+   cell 3 green across the box (x 13545-13563, y 3828-3834). **Confirmed** (`eof_map5.py 13061 3812 13097 3848`,
+   `13537 3812 13573 3848`; `px.py row 3827 13067 13093 2 acid,acid1,acid1b`: chip 2 green over red by 10-29 on
+   x 13075-13087, chip 1's fringed shot red over green by 19-54 on the same samples). The four comments, "Run 103"
+   (d), Ambiguity 289 and the Status are corrected: chip 2's stripped shot does not decide. "No contact" stands
+   (the reviewer's reasons): chip 1's fringed shot is red over green by 20-56 in all four boxes and has a green
+   hole at both end pads (133 and 94 px, `eof_hgreen.py --layer acid1`); trap 26's control box (12034,18757),
+   measured by the reviewer, has the same signature (a green block of 16 x 8 px in the clean shot, solid in chip
+   1's fringed shot, a bright centre in both metal shots); plain ground directly north of the box's frame
+   (165/139/80 at y 3804) and the metal's south line at y 3844 across the box in both chips; and chip 2's colour
+   differing between four copies of one mask feature.
+2. **Notes only: two weak controls.** (a) The east end pad (14950,3831) fails the clean shot's hole test (two
+   slivers of 19-23 px beside a dark pit): the west pad is that test's only positive control. **Confirmed** (run
+   103's own list had the two slivers and called both pads controls). (b) At the small box "no ring" is not
+   measurable from the metal shots alone: the dark frame round the bright spot is about 36 x 44 px, a pad's size
+   (`px.py col 12601`, `col 11652`). **Confirmed** (`px.py col 12601 3800 3856 2 metal,metal1` beside `col 11652`:
+   the same sequence of dark, bright spot, dark; `eof_hpair.py 3822 3844 12584 12620 --win 8` takes the box's
+   north frame for a line and gives 26 px or more on 6-7 columns). "Run 103" (c) says so now, and says what is
+   measured instead (the south line stays at y 3844; the south half is bright south of the box in chip 2).
+
+Both are comments and text: no geometry changed. `tools/t.sh eof sameconn.py 00cfca06`: connections identical.
+`.venv/bin/python tools/sameconn.py 00cfca06`: connections identical.
+
+**Not checked by it:** `tools/unsure.py` was not run by it (the tracer's run: 974 items, 83 nets); the south side
+of `m3833c` cannot be checked (Ambiguity 316); no copy of the small tie box without a metal over it was looked
+for (the tracer's search of the die for the east tie box's build, `tools/findcell.py`, was stopped unfinished
+after ten minutes); the cells' coverage only on overlays at 2.5-2.7x of cells 1, 2 and 4.
+
+Round 123: no findings that change a connection.
 
 ## Not done
 
