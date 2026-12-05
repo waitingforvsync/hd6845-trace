@@ -7187,3 +7187,75 @@ N M 12300,17866 rc_eq_r6
 N M 11289,16900 rc_eq_r6
 N P 10800,16389 rc_eq_r6
 @alias rc_eq_r6 bc2_w15388
+# ======================================================================
+# Run 106 (2026-12-05), Not done item 3(a): the enable bc2_w15432 of bc2's latch copy b from run 60's port
+# (10150, 16118-16138). Four pieces: en432w, en432s, s356 (wiring) and inv16040 (one inverter).
+# The enable is one net with eof_w17866 (the bus line y 17866, believed eof_w16040's through run 49's ?M),
+# and that net's branch south of the T (10356,17866) ends on the output of an inverter of ck_out.
+# --- piece en432w: run 60's poly row y 16119-16138 west of x 10150, under bc2_e15690's thin metal lying on it
+#     (x 10050-10138: no pad, no hole) and the thin metal x 10005, to a pad with a contact (9962,16128), and on
+#     west under a thin metal (x 9868-9882) and the VSS rail x 9808-9860 of bc2's centre block to a free end at
+#     x 9812. Under the rail the row is a gate (gate 2 of an undrawn mirrored copy of tl1_ua/tl1_ub, findcell
+#     7104,11625 mx=2685: NOT DRAWN, so no transistor here yet).
+P 10155,16128 x9812 w=18
+P 9945,16111:9981,16145                # the pad's poly box
+M 9945,16111:9981,16145
+C 9962,16128 s=20x20
+# --- piece en432s: the pad's thin metal x 9964 south (no metal north of the pad: bare y 16069-16122) over a
+#     poly row y 16164-16180 (no box) through a pad with a contact (9962,16344) to a corner (9964,16691), east
+#     to (10050,16691), south to (10050,17302), east to (10095,17302), south to (10095,17692), west to
+#     (9813,17692) and south over three poly rows (no pad) onto run 50's stub of the pad (9813,17866) of
+#     eof_w17866's line. From y 16510 to the first corner another net's poly column lies under it (no contact).
+#     The pad (9962,16344) carries a second poly row west, y 16336-16354 stepping up to y 16329-16347 under the
+#     thin metal x 9868-9882, a gate under the rail (the copy's other enable row), free end at x 9808.
+M 9964,16128 y16691 x10050 y17302 x10095 y17692 x9813 y17820 w=13
+P 9946,16327:9983,16359                # the pad's poly box
+M 9946,16327:9983,16359
+C 9962,16344 s=20x20
+P 9962,16345 x9872 w=18
+P 9882,16338 x9808 w=18
+@alias eof_w17866 bc2_w15432
+# --- piece s356: run 50's stub south of the T (10356,17866): the metal x 10356 on south over the bottom bus
+#     rows (poly; no pad on any) to a corner (10356,18387), east to (10397,18387) and south onto an end pad
+#     with a contact (10397,18427); the pad's poly row east, y 18418-18435, under ck_out's ring metal x 10442
+#     (no contact) into a buried-contact box (10486-10520, 18412-18445)
+M 10356,17880 y18387 x10397 y18427 w=13
+P 10380,18411:10414,18443              # the pad's poly box
+M 10380,18411:10414,18443
+C 10397,18427 s=20x20
+P 10397,18427 x10516 w=17
+# --- piece inv16040: the unit trunks left as "a device at 10600-10710 x 18390-18525 (not traced)": an
+#     inverter of ck_out between bc2's two rails, which run on south over the bottom bus (VSS x 10548-10598
+#     to y ~18565, VCC x 10722-10772 on south).
+M 10573,17775 y18562 w=50              # the VSS rail, on south from run 51's piece
+N M 10573,18300 vss
+M 10746,17775 y18560 w=50              # the VCC rail, on south (it runs on past y 18700)
+N M 10746,18300 vcc
+# the node: a head with the buried-contact box of the poly row, a strip y 18441-18455 east under the VSS
+# rail to a rectangle x 10645-10702, y 18436-18496
+D 10488,18413:10528,18447
+B 10486,18412:10520,18445
+# the box under and west of the VSS rail: the node's strip, ck_out's row (trunks' P 10345,18470 x10600) as
+# the gate, the VSS part with the rail's contact
+D 10490,18441:10612,18545
+C 10570,18515 s=30x30
+# east of the rail ck_out's row goes on as an L (a bar x 10613-10640 south to y 18524, a bar y 18501-18524
+# east) round the node's rectangle; outside the L the VSS part: the box's east edge and a strip y 18530-18543
+D 10605,18441:10702,18543
+P 10592,18458:10640,18482
+P 10613,18458:10640,18524
+P 10613,18501:10708,18524
+N P 10625,18510 ck_out
+# the load: plate y 18394-18429 over the diffusion x 10642-10702 between the node's rectangle and a strip
+# y 18360-18394 that runs east under the VCC rail to its contact (10740,18386)
+D 10642,18392:10702,18445
+D 10640,18360:10768,18394
+C 10740,18386 s=24x24
+P 10621,18394:10708,18429
+# the plate's top bar west to x 10600 and, under it, a heavy box (10596-10620, 18407-18441) just north of
+# the node's strip: the tie, drawn uncertain as in the other loads (13 px of dark between the box's centre
+# and the strip)
+P 10600,18394:10625,18405
+?P 10601,18400:10617,18432
+?D 10600,18414:10616,18450
+?B 10596,18407:10620,18441

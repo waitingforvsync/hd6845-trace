@@ -239,13 +239,10 @@ eof_ypd        P      3996,18247-18263          in   the poly row east of the fo
 # piece ld566 (run 69): the port h_eq_r1_n D 10600,17484-17500 is gone (the band is drawn on east to the load: h_eq_r1_n = NOT h_eq_r1)
 vss            M      10548-10598,17054        -    pieces u17170, u17345: bc2's VSS rail, drawn over these two units (y 17054-17590); north of y 17054 another unit's contact area
 eof_w17866     M      9546-9560,17800          ?    piece bus2: the second metal of the pad (9553,17866), from the north (follower: to (9546,17645), west to (9266,17641)): not read
-eof_w17866     M      9806-9820,17800          ?    piece bus2: the second metal of the pad (9813,17866), from the north (follower: 1,800 px to (9961,16341)): not read
-eof_w17866     M      10350-10362,17885        ?    piece bus2 (review round 59): the metal x 10356 on south of the T (10356,17866) (follower: to a corner (10364,18387), east, south on x 10397 to a pad about (10397,18427)): not read
 rst_lat        P      10546-10598,17682-17698  out  piece rl (review round 63): the branch row east from rst_lat's column x 10355, under the VSS rail: the gate of an undrawn pull-down (rail diffusion with a contact (10560,17652) north of it, diffusion y 17705-17739 south of it)
 # piece u16303 (run 69): the port rst_lat P 10497-10640,16292-16314 is gone (the gate of the inverter eof_w16213 = NOT rst_lat)
 vcc            M      10722-10770,17120        -    piece u17170: bc2's VCC rail over the load's contact (10745,17165), drawn y 17120-17215 only; runs on north and south
 vcc            M      10722-10770,17390        -    pieces u17170, ld345: the same rail, south end of the drawn stretch (y 17120-17390)
-bc2_w15432     P      10150,16118-16138        ?    piece en432: the row of the end pad (10180,16128) of the enable metal of bc2's latch copy b; on west under a metal lying on it: not read
 bc2_w15388     M      10353,15440              ?    piece d388: onto bc2's metal x 10353 from the pad (10352,15388) (bc2's port (10353,15440)): the data of latch copy b; the net is rc_eq_r6 since run 105 (the row east of the end pad (10268,16389) is drawn to its source)
 eof_w16560     P      9860,17767-17787         ?    piece w16560: the row of the end pad (9893,17777), on west: not read
 # piece t10484 (run 70): the ports eof_w16996 M 10476-10492,16960 and 10476-10492,17024 are gone (the metal stub and the uncertain contact over the node's box are taken out: notes, Ambiguity 219)
@@ -357,3 +354,8 @@ vcc            M      11605-11657,6878         -    piece h0drv: wl's VCC rail d
 vcc            M      11605-11657,6945         -    piece h0drv: onto wl's rail (M 11630,6930 y7895 w=50)
 # run 105: pieces r6a-r6d (R6's match rc_eq_r6 from bd1's track k4 to the data of bc2's latch copy b)
 rc_eq_r6       M      13259,16738              in   piece r6a: onto bd1's track k4 (M 13304,16490 13304,16690 13259,16738; bd1's port (13259,16738)); driver: rdp1's comparator of the row counter with R6
+# Run 106 (pieces en432w, en432s, s356, inv16040): the ports bc2_w15432 P 10150,16118-16138, eof_w17866 M 9806-9820,17800 and eof_w17866 M 10350-10362,17885 are gone (drawn on: one net, driven by the inverter of ck_out at x 10486-10770, y 18358-18548)
+bc2_w15432     P      9812,16119-16137         out  piece en432w: the west end of the enable row y 16119-16137 under the VSS rail x 9808-9860 of bc2's centre block: gate 2 of an undrawn mirrored copy of tl1_ua/tl1_ub (findcell 7104,11625 mx=2685)
+bc2_w15432     P      9808,16329-16347         out  piece en432s: the west end of the second enable row of that copy, from the pad (9962,16344), under the same rail
+vss            M      10548-10598,18562        -    bc2's VSS rail come down over the bottom bus: its south end (no metal y 18567-18596)
+vcc            M      10722-10770,18560        -    bc2's VCC rail come down over the bottom bus: it runs on south (metal to y 18700 and on)
