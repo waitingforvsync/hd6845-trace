@@ -6740,7 +6740,7 @@ M 11198,3364 y6305 x11022 w=18         # the metal south: edge lines x 11187 / x
 M 11027,6305 y6334 w=28                # its foot south onto the pad (chip 1's metal shot: ring, bright centre (11018-11028, 6320-6330), crescent north-east; chip 2 has a dark blot over the whole pad)
 P 11014,6309:11042,6348                # the pad's head (clean shot: edges x 11012-11014 and x 11044-11046, top y 6306-6308)
 C 11025,6325 s=12x12                   # hole x 11018-11032, y 6318-6332 in the clean shot (neutral to green, 154-181/158-174/94-105)
-P 11019,6340:11034,6368                # its poly south into the east end of the poly row y 6360-6378 (review round 118: orange to y 6372, ground from y 6384); the row is drawn on west by run 99 (piece c8250): tc2's tc2_sr_c
+P 11019,6340:11036,6368                # its poly south into the east end of the poly row y 6360-6378 (review round 118: orange to y 6372, ground from y 6384); the row is drawn on west by run 99 (piece c8250): tc2's tc2_sr_c
 N M 11198,5000 eof_w13913
 # --- piece c13610: gate C of cell 3 from cell 1
 P 13601,3497:13618,3662                # gate C's column north from run 95's port to the row (px.py col 13608 3484 3664 4: salmon under the metals y 3594, y 3550, orange between; north end y ~3496)
@@ -6768,7 +6768,7 @@ N M 13200,3550 eof_w14088
 # (4929,6371) and north onto tl4's thin metal of c4l_gab, one south on x 5713 onto lc1's metal of rst_c (gate 7's
 # output, lc1's port (5713,6900)). Four wiring pieces, no transistor, no uncertain item.
 # --- piece c8250: the row from tc2's port east to run 98's column
-P 8244,6360:11034,6378                 # poly row, edge lines y 6354-6361 and y 6378-6385 in both metal shots (eof_edges.py v X 6340 6395 at X = 8310, 9000, 9620, 10020, 10610, 10700); one straight row, no step (st_m.png, st_c.png); no sample of eof_rowpoly.py 6357 6378 7900 11044 4 reads field or pink; 34 metals cross it without a hole (xfield.py 8240 6340 11040 6392 --rows 6368: 39-50); no branch (eof_tee.py h 6357 6378 8240 11016: two hits under the middle of wide rails, trap 1)
+P 8244,6360:11036,6378                 # poly row, edge lines y 6354-6361 and y 6378-6385 in both metal shots (eof_edges.py v X 6340 6395 at X = 8310, 9000, 9620, 10020, 10610, 10700); one straight row, no step (st_m.png, st_c.png); no sample of eof_rowpoly.py 6357 6378 7900 11044 4 reads field or pink; 34 metals cross it without a hole (xfield.py 8240 6340 11040 6392 --rows 6368: 39-50); no branch (eof_tee.py h 6357 6378 8240 11016: two hits under wide rails, an orange tint of the clean shot's field with no outline, field in chip 2's stripped shot: review round 119)
 N P 9500,6369 rst_c
 # --- piece c6186: tc2's metal west of its port (6400,6370), pad B, the poly row, pad A
 M 6410,6370 x6180 w=20                 # the metal y 6360-6380 on west from tc2's M 7498,6370 x6400 over five poly columns (no hole: tl5_tracks.py h 6370 6170 6410) to pad B

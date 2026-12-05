@@ -54,7 +54,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   poly); its two earlier uses (runs 79, 86) were run again and stand.
 - Full extraction with run 99: 2,482 nets, 5,010 transistors, 0 errors, 0 warnings; 1,172 of 1,510 equations firm;
   984 uncertain items.
-- Review of run 99: REVIEWLINE99
+- Review of run 99: round 119 (full, the four pieces, 29 images) found nothing that changes a connection: the
+  wording on two flank hits, two more chip-2 marks and the east foot's width (connections identical). It also
+  found another package's metal drawn where there is none (`cdp2`'s track b of slice s3 at x 8942; handoff).
 
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
@@ -9570,8 +9572,8 @@ driver. From east to west:
 
 | Stretch | Whose | Geometry |
 |---|---|---|
-| column from the pad (11025,6325) | run 98 | `P 11019,6340:11034,6368` (drawn 6 px further south, into the row) |
-| poly row, 2,790 px | **piece `c8250`** | `P 8244,6360:11034,6378` |
+| column from the pad (11025,6325) | run 98 | `P 11019,6340:11036,6368` (drawn 6 px further south, into the row, and 2 px wider: round 119) |
+| poly row, 2,790 px | **piece `c8250`** | `P 8244,6360:11036,6378` |
 | poly row to the pad (7490,6367), tap pad (7880,6368) to the latch's row C | `tc2` | `P 7495,6367 x8250 w=18`, port (8250, 6358-6376) |
 | metal y 6360-6380 | `tc2` | `M 7498,6370 x6400 w=20`, port (6400, 6360-6380) |
 | the same metal on west to pad B (6187,6370); poly row to pad A (5711,6370) | **piece `c6186`** | `M 6410,6370 x6180 w=20`; heads (6166-6208, 6354-6386), (5699-5730, 6355-6385); `P 5722,6361:6170,6379` |
@@ -9585,9 +9587,19 @@ the whole row, both shots), `j_a`-`j_d` (4x, three shots); overlays `o5`, `o6`).
 |---|---|---|
 | the row | y 6360-6378, x 8244-11034, between `wr_r11`'s row (y 6314-6334) and `amr_eq_r3`'s (y 6399-6417) | edge lines y 6354-6361 and y 6378-6385 in both metal shots at six open places (`eof_edges.py v X 6340 6395`, X = 8310, 9000, 9620, 10020, 10610, 10700). One straight row, no step and no widened pad on it (`st_m.png`, `st_c.png`) |
 | unbroken | x 7900-11044 | `eof_rowpoly.py 6357 6378 7300 11044 4` (the tool as corrected in this run, below): east of x 7900 no sample reads pink under a metal or ground in the open in any shot. The one sample greener than red, x 9616, is the dark oval of the gap beside the metal x 9622-9645 in the clean shot; both metal shots have the row's two edge lines and orange between there (`j_d.png`) |
-| no tap | 34 metals cross it | `xfield.py 8240 6340 11040 6392 --rows 6368`: the clean shot's red minus green is 39-50 at every crossing (a hole reads under 25); no pad on the row on the strips. A dark speck on the row under the ground rail at (10752-10768, 6366-6374) is chip 2's metal shot only (`textmap.py 10736 6352 10776 6384 2 --acid`: chip 1 bright, clean shot uniform) |
-| no branch | both flanks | `eof_tee.py h 6357 6378 8240 11016`: north x 10346-10367 and x 10745-10757, south none. Both hits lie under the middle of a wide rail, where the clean shot's field is not pink (195/140/100 and 196-199/133-138/102-108 on y 6341-6353 against 204/126/115 at the rail's edge: trap 1); both metal shots have bright metal without an edge line there (`px.py col 10356 6332 6390 3`, `col 10751 6338 6362 3`; `j_a.png`, `j_b.png`). The T-shaped plain areas north of the row at x 9265-9310, 9650-9690, 10040-10070, 10430-10460 are open field between two outlines, closed to the south by the row's north edge line (`j_c.png`, `j_d.png`) |
+| no tap | 34 metals cross it | `xfield.py 8240 6340 11040 6392 --rows 6368`: the clean shot's red minus green is 39-50 at every crossing (a hole reads under 25); no pad on the row on the strips. A dark speck on the row under the ground rail at (10752-10768, 6366-6374) is chip 2's metal shot only (`textmap.py 10736 6352 10776 6384 2 --acid`: chip 1 bright, clean shot uniform); so are two marks on the western pieces' metals, at (4952-4962, 6362-6372) and (6096-6106, 6364-6372) (review round 119) |
+| no branch | both flanks | `eof_tee.py h 6357 6378 8240 11016`: north x 10346-10367 and x 10745-10757, south none. Both hits lie under a wide rail, where the clean shot's field between this row and the next has an orange tint (195/140/100 and 196-199/133-138/102-108 on y 6341-6353 against 204/126/115 at the rail's edge). It is not trap 1's grey, and other rails read pink at the same place (review round 119); it is no feature all the same: no outline at 5x, both rows' edge lines cross the rail in both metal shots with bright metal between (`px.py col 10356 6332 6390 3`, `col 10751 6338 6362 3`; `j_a.png`, `j_b.png`; the reviewer's `review-119/f1.png`, `f2.png`), and chip 2's stripped shot reads as field does (`px.py pt 10356,6346 10751,6346 10340,6346 10730,6346 10356,6368 acid`: red minus green 18 and 4, field at the rails' edges -6 and -9, the row under the same rail 37). The T-shaped plain areas north of the row at x 9265-9310, 9650-9690, 10040-10070, 10430-10460 are open field between two outlines, closed to the south by the row's north edge line (`j_c.png`, `j_d.png`) |
 | the two ends | x 8244-8250 on `tc2`'s row; x 11019-11034 under run 98's column | `o6.png`: salmon through under the VCC metal x 8205-8245 and orange in the open x 8250-8262; `o5.png` and round 118's reading of the east end (orange to y 6372 on the column, the row orange x 11000-11030) |
+
+**Another package's metal over this row is drawn where there is none** (review round 119; checked: `px.py row 6369
+8884 8962 6 metal,metal1,acid1b`). `trace/cdp2.txt` line 447, `M 8942,6340 y7262 w=20` ("track b of s3"), crosses
+the row at x 8932-8952, where both metal shots have open orange poly and the clean shot open colours; the metal
+that crosses the row in this slice lies at x 8894-8908 (bright, the clean shot salmon under it on x 8890-8914; it
+is the column `xfield.py` found at x 8901; the four slices east of it have their column at track b's place, x 9335,
+9724, 10114, 10503, and this one has none at x 8942). By the reviewer's views (`review-119/b1.png`-`b3.png`) the cell's track b ends at y ~6340 and the track south
+of y 6398 is reached from the metal x 8894-8908 by a jog on y 6386-6398; that metal is in no trace file. Nothing
+of this package changes (the crossing has no contact at either place); for `cdp2` it may change what
+`cdp2_trk_s3` is joined to: in the handoff, not edited here.
 
 **Piece `c6186`: `tc2`'s metal west of its port, two pads and the row between** (views `w1`, `p1`, `p2` (5x, three
 shots); overlays `o2`, `o3`).
@@ -18438,6 +18450,53 @@ Findings, each checked in the photos by the tracer:
 `connections identical` (2485 nets, 5010 transistors, 0 errors, 0 warnings before and after).
 
 Round 118: no findings that change a connection.
+
+### Round 119 (full review; run 99, the batch of four wiring pieces `c8250`, `c6186`, `c5713`, `c4929`; 2026-12-05 12:52-13:12 UTC)
+
+One fresh reviewer (general-purpose agent, Claude Fable 5.2), commit 88ff54d0; 29 images in
+`cache/scratch/eof/review-119/`. Told to suspect: the corner (4929,6371) with one bar across the leg, and whether
+the horizontal metal ends there; pad A (read at 5x in one view): whether the south metal is the pad's own, and
+the thin metal x 5713 as one metal to `lc1`'s; pad B; on the long row a step of a track, a break under a metal's
+edge, a tap, the two flank hits, the T-shaped plain areas north of it, both of its ends; and not to rely on the
+corrected `tools/eof_rowpoly.py`.
+
+Checked and found as drawn (its own measurements): the corner at 5-7x in four shots (`k1`-`k3.png`): the leg a
+14 px body between edge lines x 4919 / 4941, the bar's minimum 101 / 90 against 70-81 / 64-69 where the thin
+metal x 5713 crosses a poly edge at y 6400, chip 2's stripped ghost reaching the row's edge, the metal ending at
+x ~4920 with open poly x 4898-4916 and nothing going south; pad A: one contact, the west ring shallow, the south
+ring 10 px with the leg's edge lines in line with the pad's, the poly on east (`pa1.png`, `o1.png`); `c5713` one
+metal to `lc1`'s corner over nine rows, no hole (`s1.png`, `s2.png`, 4x); pad B: metal from the east only, the
+row entering the head, five columns passing without a hole (`pb1.png`, `pb2.png`); the row x 5722-6170 at 5x
+(`r1.png`, `r2.png`); `c8250` at 1 px in three shots: at most 4 px running without poly evidence, edge lines at
+y 6356-6360 / 6378-6384 throughout (no step, no pad), both joins (`j1.png`, `e1.png`), the T areas like control
+field in five shots, `opendiff.py`'s hits a gap strip and the pad (8680,6325), 15 px clear; the extraction and
+`unsure.py` (none of the four names listed). Not checked: a gap under about 8 px inside the corner's bar; each of
+the 34 crossings at 4x (2.7x and measurement); `cdp2`'s metal north of y 6150.
+
+Findings, each checked in the photos by the tracer:
+
+1. **Another package's trace, not these pieces: `trace/cdp2.txt` line 447 (`M 8942,6340 y7262`) crosses the row
+   where there is no metal; the real metal is at x 8894-8908.** **Confirmed** at the row (`px.py row 6369 8884
+   8962 6 metal,metal1,acid1b`: metal and salmon x 8890-8914, open poly x 8920-8962); the rest (the jog on
+   y 6386-6398, the track's end at y ~6340) is the reviewer's reading. For this package nothing changes (no
+   contact at either place); written up under "Run 99" and passed to the coordinator in the handoff; `cdp2`'s file
+   is not edited.
+2. **Notes only: the two flank hits (x 10346-10367, x 10745-10767) are not trap 1's grey.** The patch is orange
+   and other rails read pink there. **Confirmed** (run 99's own numbers), and still no feature: no outline at 5x
+   (`review-119/f1.png`), both rows' edge lines cross the rail, chip 2's stripped shot reads as field. The
+   write-up and the trace comment say so now.
+3. **Notes only: two more chip-2-only dark marks** on the pieces' metals, (4952-4962, 6362-6372) and (6096-6106,
+   6364-6372), chip 1 bright and the clean shot uniform. Added to the write-up.
+4. **Geometry only: the east foot.** The column under the pad (11025,6325) was drawn 15 px wide and the row to
+   x 11034. **Confirmed in part** (`px.py row 6346 / 6352 10990 11052 4 all`: the column's poly x 11020-11036
+   between edge lines x 11014-11018 and x 11038-11042, ground west of x 11014 at y 6346; the width the reviewer
+   gives, x 11000-11042, is the row's own end from y ~6356) and **fixed**: `P 11019,6340:11036,6368`, the row to
+   x 11036.
+
+`tools/t.sh eof sameconn.py 88ff54d0`: `connections identical`. `.venv/bin/python tools/sameconn.py 88ff54d0`:
+`connections identical` (2482 nets, 5010 transistors, 0 errors, 0 warnings before and after).
+
+Round 119: no findings that change a connection.
 
 ## Not done
 
