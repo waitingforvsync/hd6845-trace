@@ -47,7 +47,10 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   west to x 13420. So, read from the equations, the VSYNC pin carries NOT `eof_w13995` while select A is high and
   NOT `eof_w13519` while select B is high, and each of those is now one gate back.
 - Full extraction with run 95: 2,482 nets, 4,998 transistors, 0 errors, 0 warnings; 1,172 of 1,506 equations firm.
-- Review of run 95: REVIEWLINE
+- Review of run 95: three rounds. 112 (full): gate C's foot is the gate of a second transistor in each cell
+  (drawn), and two geometry findings. 113 (fix check): the west VSS box's north arm, drawn after 112, is the source
+  of a transistor of the cell's undrawn west part: arm taken out again, both described in Not done 1 (a). 114 (fix
+  check): no findings.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -17865,6 +17868,23 @@ After taking the arm out: `tools/t.sh eof sameconn.py 547b6c16`: `connections id
 `.venv/bin/python tools/sameconn.py 547b6c16`: `connections identical`. Round 113: one finding that changes a
 connection (an undrawn transistor on the arm), answered by taking the arm out; fix check of that, round 114.
 
+**Round 114 (fix check of the arm's removal; geometry since commit 547b6c16; one fresh agent, Claude Fable 5.2;
+5 images in `cache/scratch/eof/review-114/`; 2026-12-05).** Told: the arm is out again, and to check whether
+anything still drawn touches or misstates the undrawn transistor (the column or its foot against the west VSS
+box, the strip under the rail, the rail contact, gate A's poly, the pad). Checked in both cells at 4.4x in four
+shots and 6.5x in two, with `px.py` and `eof_bright.py`: the column is salmon under the thin metal y 3688-3714,
+its foot ends at y 3721-3728 at the column's own width (south edge line about y 3731); between the foot and the
+box the clean shot is green field y 3728-3735 from x 13900 to 13932 (cell 3 x 13422-13448), running into the pink
+field under the rail west of the box; no poly at the column's x under the rail, the box's west outline one 8 px
+line, the contact (13926,3757) / (13447,3757) on tan; the diffusion west of the column ends at the rail's north
+edge and does not join the box round its corner; north of y 3688 no drawn item touches the column, and the thin
+metal over it has no contact. So nothing drawn is reached. `tools/t.sh eof sameconn.py 547b6c16`: `connections
+identical`; `.venv/bin/python tools/sameconn.py 547b6c16`: `connections identical`. One remark for the later
+piece, geometry only: the box's real north edge line is at y 3736-3740 (drawn y 3734), so the column's foot is to
+be drawn to y 3730 or less (noted in Not done 1 (a)).
+
+Round 114: no findings.
+
 ## Not done
 
 True after run 95 (2026-12-05). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -17886,7 +17906,8 @@ tasks; claim the strip of the one you take.
    that arm and a diffusion west of it (tan x 13888-13900, y 3688-3716, on west toward a box x 13860-13886, y
    3658-3682): a transistor at about (13913,3702) / (13436,3702), W about 28. Draw the arm with it
    (`tools/eof_bright.py 13850 3640 13962 3744 2 --layers acid1b,metal`), and look whether the thin metal y
-   3693-3712 has a contact on the arm or on that drain. The metal y 3883 passes over the poly without a contact (Ambiguity 304).
+   3693-3712 has a contact on the arm or on that drain (reviewer 114: none over the column; the drain ends at the
+   rail's north edge; the box's north edge line is at y 3736-3740, so draw the column's foot to y 3730 or less). The metal y 3883 passes over the poly without a contact (Ambiguity 304).
    (b) **where the node goes on the west**: the port P (13822, 3876-3899) / (13346, 3876-3899), the west side of the
    pad (13841,3880) at the west end of the metal y 3883; the poly goes on west (to a gate of the west gate: then
    the two are a cross-coupled pair, a latch that `rst_lat` / `cdp4_w10808` gates on one side).
