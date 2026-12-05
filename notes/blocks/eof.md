@@ -38,7 +38,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   in cell 4. So, read from the equations, the VSYNC pin (which carries what the switch
   puts on `eof_w14708`) carries NOT `eof_w13995` while select A is high and NOT `eof_w13519` while select B is high.
 - Full extraction with run 94: 2,474 nets, 4,988 transistors, 0 errors, 0 warnings; 1,172 of 1,504 equations firm.
-- Review of run 94: REVIEWLINE
+- Review of run 94: one full round (111), no findings that change a connection (the node's diffusion south of
+  each foot box widened in the gap, one remark on the notes; fixed; `connections identical`).
 
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
@@ -9259,20 +9260,20 @@ the west unit's box, neck and rail part), `r94_d1.png`, `r94_d2.png` (4.4x, its 
 | the west pad | (13519,3592), poly x 13505-13538, y 3577-3607 | `px.py row 3592 13494 13548 2 all`: hole x 13512-13524 (162-176/174-190/99-117), ring x 13500-13510 and x 13526-13530. **The metal of `rst_lat` on the same track ends 20 px west of the pad** (`cdp4`'s `M 12390,3592 x13475 y3550 ...`, which turns north there): `px.py row 3594 13470 13514 3`: its edge x 13485-13488, bare ground x 13491-13500 (open field, green in the clean shot), the pad's outline from x 13503 |
 | the pad's column | x 13514-13532 south from the pad to y 3676, under `cdp4_w10808`'s metal y 3628-3645 | `px.py col 13524 3570 3742 3 all`, `row 3666 13500 13548 2`: orange without a line; under the metal bright 186-190 and salmon (204-224/142-171), no hole: **no contact** (that metal's own end pad is 36 px east, (13560,3636)). Overlay `r94_o2.png` |
 | the box at its foot | ring y 3678-3687, centre y 3690-3699, a line y 3702, tan y 3705-3711; x 13512-13538 | the box lies **under a thin metal y 3693-3712 of another net**, which is dim over it; the same picture as at cell 4 (below), `r94_f1.png`, `r94_f2.png`, `r94_i1.png`, `r94_i2.png` |
-| the node south of the box | diffusion on south through the gap between that metal and the rail (y 3723-3735: a dark bar in the clean shot, plain 173-176/125-127/88-92 in chip 2's metal shot) into the rail (tan from y 3738) | `px.py col 13524`. **Drawn to y 3740: port.** It is a node of `tr1`'s cell 3, between a gate column x 13486-13506 and `cdp4_w10808`'s column x 13550-13570 (`ports.d/cdp4.txt`: P (13560,3675)): not drawn |
+| the node south of the box | diffusion on south through the gap between that metal and the rail (y 3723-3735: a dark bar in the clean shot, plain 173-176/125-127/88-92 in chip 2's metal shot) into the rail (tan from y 3738) | `px.py col 13524`; `px.py row 3728 13504 13560 3 metal,acid,acid1b`: in the gap the node is plain x 13522-13546 between edge lines x 13513-13519 and x 13549-13552, wider than the box (`D 13521,3716:13547,3740`, added after review round 111). **Drawn to y 3740: port.** It is a node of `tr1`'s cell 3, between a gate column x 13486-13506 and `cdp4_w10808`'s column x 13550-13570 (`ports.d/cdp4.txt`: P (13560,3675)): not drawn |
 
 **Piece `in14430`: the east unit's input comes from the same node of `tr1`'s cell 4**, 476 px east (the cell's pitch).
 
 | Part | Where | How it was read |
 |---|---|---|
 | the gate's pad | (14430,3636), poly x 14415-14447, y 3621-3652 | `px.py row 3636 14400 14462 2 all`, `col 14435`: ring and bright centre in both metal shots, hole x 14424-14436, y 3630-3642 (176-180/181-189/95-101). No metal east of it |
-| the metal | y 3628-3645 (edge lines y 3626 and y 3646-3648), west 435 px to a pad (13995,3637) | `tools/follow.py 14230 3637 W` (end 13992); `tl5_tracks.py h 3637 13960 14460`: no stretch of 25 px without metal in both, holes only at the end pads; `px.py col 14150 3618 3656 2`. **Chip 2's metal shot has a dark patch on the metal's body at x 14016-14030** (73-127 on y 3636-3646): both edge lines are at the control's places (y 3626, y 3648), the top third is bright (153-161), chip 1 is bright across (178-199) and the clean shot is protected pink (`px.py col 14024 3618 3656 2 all` against `col 14120`). View `r94_j3.png` (2.6x), overlay `r94_o4.png` |
+| the metal | y 3628-3645 (edge lines y 3626 and y 3646-3648), west 435 px to a pad (13995,3637) | `tools/follow.py 14230 3637 W` (end 13992); `tl5_tracks.py h 3637 13960 14460`: no stretch of 25 px without metal in both, holes only at the end pads; `px.py col 14150 3618 3656 2`. **Chip 2's metal shot is dim on the metal's body from the pad's ring to x 14032** (65-107 on the centre line x 14003-14030, `px.py row 3637 14000 14036 3 metal,metal1`; 73-127 on y 3636-3646 at x 14024; chip 1's one dark bar there, x 14015-14020, is the pad poly's east edge line, as at the other pad, x 13537-13543: review round 111): both edge lines are at the control's places (y 3626, y 3648), the top third is bright (153-161), chip 1 is bright across (178-199) and the clean shot is protected pink (`px.py col 14024 3618 3656 2 all` against `col 14120`). View `r94_j3.png` (2.6x), overlay `r94_o4.png` |
 | what it crosses | five poly columns: x 14033-14054 (`rst_lat`), 14075-14097, 14254-14269 (`eof_w14149`), 14295-14314 (`eof_w13519`, the west unit's gate), 14384-14399 (`eof_w14477`) | as above: width kept, salmon without a hole. **No contact at any.** A dark dot on the metal at (14365,3637) is on chip 2 only (pink field beneath) |
 | the west pad | (13995,3637), poly x 13980-14014, y 3620-3654 | `px.py row 3637 13972 14030 2 all`, `col 13997 3612 3662 2`: hole x 13992-14000, y 3630-3642 (135-176/141-188/78-111), rings. No metal west of it for 30 px (`cdp4_w10808`'s metal on this track ends on its pad (13560,3636)) |
 | the pad's column | x 13992-14010 south to y 3676 | `px.py col 14005 3640 3760 2 all`, `row 3666 13978 14026 2`: orange without a line. Overlay `r94_o3.png` |
 | the box at its foot | outline x 13992-14018; ring y 3678-3688, centre y 3690-3698, a line y 3700-3704, tan y 3706-3710 | `r94_g1.png`, `r94_g2.png` (6x, four shots), `tools/textmap.py 13980 3676 14030 3740 2 --acid`. **Read as a buried contact**: the column's orange ends on a 10 px ring with a plain centre behind it, as at the two output boxes above; no poly goes on south (under the rail x 13993-14017 is tan, not a gate band); the diffusion goes on. **In cells 1 and 2 the same box has a poly cap ending at y 3665 and no column** (`r94_i1.png`, `r94_i2.png`: all four cells side by side, both shots) |
 | the thin metal over the box | y 3693-3712, from a pad (13773,3690) east to a pad (14177,3697) in this cell (`r94_h1.png`, 2.5x, three shots): another net, not drawn | **no contact on the box**: `px.py row 3697 13980 14030 3 all` and `acid1`: the box's centre is 176-179/158-176/110-132 in the clean shot and 157-176/146-150/72-113 in chip 1's fringed shot (red over green in both), the metal dim (chip 2 108-135, chip 1 82-124) with no ring and no widening; the control, that metal's own east end pad (`px.py row 3697 14150 14200 3 all`, `14160 14194 3 acid1`): a hole 171-178/172-195/99-109 and 141-169/168-194/71-108 (green over red by 13-37), ring and bright centre in both metal shots (trap 26's test) |
-| the node south of the box | diffusion x 13995-14028 through the gap (dark bar y 3722-3732 in the clean shot, with a green strip, field, west of x 13990; plain 160-168/124-129/85-89 in chip 2's metal shot) into the rail | **Drawn to y 3740: port.** A node of `tr1`'s cell 4 between a gate column x 13963-13983 and `rst_lat`'s column x 14033-14054 (`ports.d/cdp4.txt`: P (14044,3675)): not drawn |
+| the node south of the box | diffusion through the gap (dark bar y 3722-3732 in the clean shot, with a green strip, field, west of x 13990; plain 160-168/124-129/85-89 in chip 2's metal shot: x 14000-14024 between edge lines x 13991-13997 and x 14027-14030, `px.py row 3728 13982 14042 3 metal,acid,acid1b`; `D 13999,3716:14026,3740`, added after review round 111) into the rail | **Drawn to y 3740: port.** A node of `tr1`'s cell 4 between a gate column x 13963-13983 and `rst_lat`'s column x 14033-14054 (`ports.d/cdp4.txt`: P (14044,3675)): not drawn |
 
 **Result.** Extracted (`tools/netlist.py`):
 
@@ -9560,8 +9561,8 @@ rails' west ends at x 14836 and x 14800 (drawn on west, below).
 | `tc1_m7056` | M | (8345-8350, 2597) | in | run 93, piece `m7056e`: from `tc1`'s bus metal y 2597 (`M 7850,2597 x8350`; `tc1`'s port (8350, 2591-2604)); `tc1_o3740` if `tc1`'s join J6 holds. No port at (11192-11206, 3262) (`eof_w14652`) since run 93 |
 | `c4l_l3` | M | (8345-8350, 2554) | in | run 93, piece `c4l3e`: from `tc1`'s bus metal y 2554 (`M 7894,2553 x8350`; `tc1`'s port (8350, 2546-2560)); the driver is `tl4`'s strong inverter |
 | `c4l_l3` | P | (12126-12146, 3650) | out | run 93, piece `c4l3s`: the poly column's south end, on `tr1`'s port `tr1_w12135` (P 12124-12146, 3650): the input of `tr1`'s gate B |
-| `eof_w13519` | D | (13514-13536, 3740) | in | run 94, piece `in14300`: the node of `tr1`'s cell 3 south of the buried-contact box (13512-13538, 3680-3704), on south under the row's upper rail between a gate column x 13486-13506 and `cdp4_w10808`'s column x 13550-13570: its gates are not drawn |
-| `eof_w13995` | D | (13994-14016, 3740) | in | run 94, piece `in14430`: the same node of `tr1`'s cell 4 south of the box (13991-14019, 3680-3704) (x 13995-14028 in the gap north of the rail), between a gate column x 13963-13983 and `rst_lat`'s column x 14033-14054: its gates are not drawn |
+| `eof_w13519` | D | (13514-13547, 3740) | in | run 94, piece `in14300`: the node of `tr1`'s cell 3 south of the buried-contact box (13512-13538, 3680-3704), on south under the row's upper rail between a gate column x 13486-13506 and `cdp4_w10808`'s column x 13550-13570: its gates are not drawn |
+| `eof_w13995` | D | (13994-14026, 3740) | in | run 94, piece `in14430`: the same node of `tr1`'s cell 4 south of the box (13991-14019, 3680-3704) (x 14000-14024 in the gap north of the rail), between a gate column x 13963-13983 and `rst_lat`'s column x 14033-14054: its gates are not drawn |
 
 No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w14149`) since run 94: both columns are drawn on into their inverters' output boxes.
 
@@ -17623,6 +17624,68 @@ y 3682 were not examined.
 
 Round 110: no findings that change a connection.
 
+**Round 111 (full review of run 94's batch: pieces `inv14149`, `inv14477`, `in14300`, `in14430`, region
+13480-14500 x 3560-3980; 2026-12-05 07:29 to 07:50 UTC; one fresh reviewer agent on Claude Fable 5.2, commit
+a35ff32b; 19 images, `cache/scratch/eof/review-111/`).** Told the claims piece by piece (each inverter: the column
+into its output box without a contact under the metals, the neck, drain strip, lobe, load, contacts, gate column
+and pad, the tie box with its `?P` tab, the equation; the rails on west to x 14240; each input wire: the metal as
+one metal between its two pads, the columns it crosses without a contact, the west pad, the pad's column, the
+buried-contact box under the thin metal y 3693-3712, the diffusion on to the port) and to look hardest at: the two
+foot boxes under that thin metal (a buried contact, a poly ending short or going on, a contact of the thin metal,
+the diffusion through the gap to the rail); the metal y 3594 at its six crossings and at x 13895-13930, the metal
+y 3637 at x 14000-14061 (one metal or two end to end, a contact at a crossing); the pad (13519,3592) against the
+neighbouring metal's corner; the column under the metal y 3637 beside the pad (13560,3636); the necks (diffusion,
+poly or field); whether each column enters its box; the gate columns under the metals and at their pads; the join
+of the east unit's VSS box with the neighbour's; anything else on either drain; the ties and the status of the
+tabs; the rails; anything undrawn in 14240-14500 x 3570-3965.
+
+What it checked, and how (4x and more in up to five shots, with `px.py`, `tl5_tracks.py`, `follow.py --gap 16`,
+`eof_tee.py`, `opendiff.py`, `unsure.py`): the foot boxes in cells 3 and 4 (`c1.png`, `c2.png`, `f1.png`,
+`f2.png`, `cells_all.png`; `px.py col 13524`, `col 14003` in five shots): the column orange to y 3672, a ring of
+10 px, a cream centre y 3690-3699, the poly's end line y 3701; no poly south of it (the gap's blue 84-95 in chip
+2's metal shot, tan under the rail); the diffusion continuous to the rail (the line at y 3712-3713 reads 131-146 in
+the clean shot against 83 for a real diffusion edge under the same metal at x 13546; the bar y 3722-3724 is in
+neither metal shot); no contact of the thin metal (no hole in the clean shot or chip 1's fringed shot, no bright
+centre, no widening, where its end pad (14177,3697) has all three; a green patch in chip 1's fringed shot at
+(13546,3695) and (14024,3695) is a pocket of field at the metal's north edge). Both long metals: the follower ends
+on the four pads; the longest stretch dark in both chips between the pads is 12 px; all twelve crossings salmon
+without a hole in both chip-1 stripped shots, the body bright in at least one chip (`s1.png`, `s2.png`, `x1.png`).
+The pad (13519,3592): 10 px of bare ground (green in the clean shot) between it and the neighbouring metal at three
+heights, nothing leaves it north. The column under the metal y 3637 beside the pad (13560,3636): no contact, pink
+field x 13538-13548 between the two polys. The inverters (`a1.png`, `a2.png`, `b1.png`, `m1.png`, `m2.png`,
+`v1.png`, `t1.png`): the build of the unit at +564; the necks diffusion (163/127/85 on the centre line in chip 2's
+metal shot, red over green by 36 in its stripped shot); the gate columns without a contact under the metals, a green
+rim beside the output boxes, feet at y 3797 and no branch; both VSS contacts; the east VSS box one tan with the
+neighbour's through x 14491; no gate or contact on either drain down to the load; the plates islands; the tabs
+12 px of dark without plain ground, `?P` the right status (`unsure.py`: DEPENDS on it alone). The rails continuous
+x 14240-14600. Nothing undrawn in 14240-14500 x 3570-3965 (`opendiff.py`: none).
+
+**Findings: two, none changes a connection; both confirmed by the tracer and fixed.**
+
+1. **Geometry only**: in the gap between the thin metal and the rail (y 3728) the node south of each foot box is
+   wider than drawn: x 13521-13547 against `D 13514,3684:13536,3740` in cell 3, x 13997-14027 against
+   `D 13994,3684:14016,3740` in cell 4. Confirmed (`px.py row 3728 13504 13560 3 metal,acid,acid1b`: plain
+   170-175/114-137/87-93 at x 13522-13546 between edge lines x 13513-13519 and x 13549-13552; `row 3728 13982
+   14042 3`: x 14000-14024 between x 13991-13997 and x 14027-14030). Added `D 13521,3716:13547,3740` and
+   `D 13999,3716:14026,3740`: the same nets, no gate touched (the columns of `cdp4` east of them end at y 3675);
+   the ports' ranges widened to x 13514-13547 and x 13994-14026, at the same edge (the tracer's judgement: a
+   width, not a port's place or side).
+2. **Notes only**: on the metal y 3637 chip 2 is dim over all of x 14005-14032, not only x 14016-14030, and chip
+   1's dark bar at x 14015-14020 is the pad poly's east edge line (the same 7 px bar at the other pad,
+   x 13537-13543). Confirmed (`px.py row 3637 14000 14036 3 metal,metal1`, `row 3592 13530 13548 2 metal1`).
+   Written into the run's table and the trace's comment.
+
+The connections are the same before and after the fixes:
+`tools/t.sh eof sameconn.py a35ff32b` ends `connections identical`;
+`.venv/bin/python tools/sameconn.py a35ff32b` ends `connections identical`.
+
+**Could not check, or weaker:** the foot boxes' centres in the metal shots (the thin metal is dim over them, so "no
+contact" rests on the two chip-1 stripped shots and the absence of a pad); that thin metal's own continuity (not
+drawn); whether each tab enters its tie box (Ambiguity 302); `tr1`'s cell beyond the two ports, and which rail is
+VSS (taken from the earlier runs: Ambiguity 295).
+
+Round 111: no findings that change a connection.
+
 ## Not done
 
 True after run 94 (2026-12-05). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -17633,8 +17696,8 @@ tasks; claim the strip of the one you take.
 1. **What makes `eof_w13519` and `eof_w13995`** (run 94): the two nodes that the VSYNC switch's inputs invert. Each
    is a diffusion of `tr1`'s cell (cell 3 and cell 4; the cell is x 12318-14250 four times at pitch 476-477, not
    drawn) with a buried-contact box at its north end under a thin metal y 3693-3712: boxes (13512-13538, 3680-3704)
-   and (13991-14019, 3680-3704), ports at y 3740 (`D 13514-13536` and `D 13994-14016`; in the gap north of the rail
-   the node is x 13995-14028 in cell 4). Seen on `r94_f1.png`, `r94_f2.png`, `r94_h1.png`, `r94_i1.png`,
+   and (13991-14019, 3680-3704), ports at y 3740 (x 13514-13547 and x 13994-14026: in the gap north of the rail
+   the node is wider than its box, plain x 13522-13546 and x 14000-14024 at y 3728). Seen on `r94_f1.png`, `r94_f2.png`, `r94_h1.png`, `r94_i1.png`,
    `r94_i2.png`, not read: under the upper rail the node (tan, about x 13990-14030, y 3714-3793 in cell 4) lies
    between a gate column x 13963-13983 and `rst_lat`'s column x 14033-14054 (`cdp4`'s port (14044,3675)); in cell 3
    between x 13486-13506 and `cdp4_w10808`'s column x 13550-13570 (port (13560,3675)); a strip goes on south from

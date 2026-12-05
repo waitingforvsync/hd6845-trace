@@ -333,5 +333,5 @@ c4l_l3         M      8345-8350,2554           in   piece c4l3e: from tc1's bus 
 c4l_l3         P      12126-12146,3650         out  piece c4l3s: the poly column's south end on tr1's port tr1_w12135 (P 12124-12146,3650): the input of tr1's gate B
 
 # run 94: pieces inv14149, inv14477, in14300, in14430 (the VSYNC switch's two other inputs: two inverters, and their inputs back to tr1's cells 3 and 4)
-eof_w13519     D      13514-13536,3740         in   piece in14300: the node of tr1's cell 3 south of the buried-contact box (13512-13538,3680-3704), on south under the row's upper rail between a gate column x 13486-13506 and cdp4_w10808's column x 13550-13570; its gates are not drawn
-eof_w13995     D      13994-14016,3740         in   piece in14430: the same node of tr1's cell 4 south of the box (13991-14019,3680-3704), between a gate column x 13963-13983 and rst_lat's column x 14033-14054; its gates are not drawn
+eof_w13519     D      13514-13547,3740         in   piece in14300: the node of tr1's cell 3 south of the buried-contact box (13512-13538,3680-3704), on south under the row's upper rail between a gate column x 13486-13506 and cdp4_w10808's column x 13550-13570; its gates are not drawn
+eof_w13995     D      13994-14026,3740         in   piece in14430: the same node of tr1's cell 4 south of the box (13991-14019,3680-3704), between a gate column x 13963-13983 and rst_lat's column x 14033-14054; its gates are not drawn

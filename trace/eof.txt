@@ -6417,11 +6417,12 @@ C 13519,3592 s=14x14                   # ring and bright centre in both metal sh
 P 13514,3603:13532,3688                # the column south (poly x 13514-13530 at y 3666), to the box's north ring
 B 13512,3680:13538,3704                # the buried-contact box (ring y 3678-3687, centre y 3690-3699, line y 3702)
 D 13514,3684:13536,3740                # the box's floor and the node's diffusion on south through the gap to the rail's edge: port
+D 13521,3716:13547,3740                # in the gap the node is wider than the box: plain x 13522-13546 between edge lines x 13513-13519 and x 13549-13552 at y 3728 (review round 111)
 N P 13523,3660 eof_w13519
 # --- piece in14430: the east unit's input, the same in tr1's cell 4. The pad (14430,3636) is the east end of a
 # metal y 3628-3645 that runs west 435 px over five poly columns (x 14033-14054 rst_lat, 14075-14097, 14254-14269
 # eof_w14149, 14295-14314 eof_w13519, 14384-14399 eof_w14477: no contact at any) to a pad (13995,3637); chip 2's
-# metal shot has a dark patch on the metal's body at x 14016-14030 (both edge lines at their places, chip 1 bright,
+# metal shot is dim on the metal's body at x 14003-14032 (both edge lines at their places, chip 1 bright,
 # the clean shot protected). The pad's poly column x 13992-14010 runs south into the box under the thin metal
 # y 3693-3712 (no contact, as above). Views r94_e1 (3.1x), r94_g1, r94_g2 (6x), r94_h1 (2.5x), r94_j3 (2.6x).
 M 14430,3637 x13995 w=16               # the metal y 3628-3645 (edge lines y 3626 and y 3646-3648 at x 14150)
@@ -6429,5 +6430,6 @@ P 13980,3620:14014,3654                # the west pad
 C 13995,3637 s=14x14                   # ring and bright centre in both metal shots, green hole in the clean shot (x 13992-14000, y 3630-3642)
 P 13992,3650:14010,3688                # the column south (poly x 13992-14008 at y 3666), to the box's north ring
 B 13991,3680:14019,3704                # the buried-contact box (outline x 13992-14018; ring y 3678-3688, centre y 3690-3698, line y 3700-3704)
-D 13994,3684:14016,3740                # the box's floor and the node's diffusion on south through the gap (x 13995-14028 there) to the rail's edge: port
+D 13994,3684:14016,3740                # the box's floor and the node's diffusion on south through the gap to the rail's edge: port
+D 13999,3716:14026,3740                # in the gap the node is wider than the box: plain x 14000-14024 between edge lines x 13991-13997 and x 14027-14030 at y 3728 (review round 111)
 N P 14001,3665 eof_w13995
