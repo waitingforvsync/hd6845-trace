@@ -6522,13 +6522,13 @@ N P 13566,3700 cdp4_w10808
 #     the east VSS box: a transistor of gate C's net, whose drain goes on south and east (the cell's east gate, not drawn)
 P 14079,3783:14156,3802                # cell 4: the foot's row; clean shot salmon x 14080-14100 and x 14112-14140 (245/168/116) with ONE dark line of 8 px between (x 14104-14110, the diffusion's west edge beneath the poly, in line with it north and south: trap 32); east end past the diffusion's east edge (x 14144-14148) to x 14156, then pink field
 D 14106,3775:14146,3842                # the east VSS box on south under the row (source) and beyond it (drain): tan y 3770-3778, salmon y 3786-3798, tan y 3818-3848 at x 14125 (px.py col 14125); chip 2 metal plain at y 3814 (blue 87)
-D 14106,3838:14138,3850                # the drain narrower on south (tan x 14111-14135 at y 3845) to the north edge of a poly plate y 3852 (not drawn): port
-D 14142,3824:14160,3842                # the drain's lobe east under tl4_w5068's thin metal (tan x 14148-14154 at y 3832, no pit) toward a small box x 14163-14195 (not drawn): port
+D 14106,3838:14138,3850                # the drain narrower on south (tan x 14111-14135 at y 3845) to the north edge of a poly plate y 3852: the load, run 97
+D 14142,3824:14160,3842                # the drain's lobe east under tl4_w5068's thin metal (tan x 14148-14154 at y 3832, no pit) into the tie box x 14173-14195: run 97
 N D 14125,3830 eof_w14125
 P 13601,3783:13678,3802                # cell 3: the same (dark line x 13626-13632; salmon x 13634-13662, 244/174/127; overhang to x 13678)
 D 13628,3775:13668,3842                # tan y 3770-3778, salmon y 3786-3798, tan y 3822-3850 at x 13647
 D 13628,3838:13660,3850
-D 13664,3824:13682,3842                # lobe toward a small box x 13685-13717 (not drawn)
+D 13664,3824:13682,3842                # lobe into the tie box: run 97
 N D 13647,3830 eof_w13647
 # (2) geometry: the active area north of the rail reaches y 3704 from the node to the east VSS box's neck (the dark bar
 #     y 3700-3704 is its north edge: it stops at x 13990 and x 14118, a gap between metals would not), so the two
@@ -6578,7 +6578,7 @@ P 13782,3750:13800,3795                # and slanting east under the rail (salmo
 P 13766,3668:13797,3704                # the pad at its north end (salmon x 13766-13796, y 3668-3703)
 C 13777,3689 s=12x12                   # ring and bright centre (13766-13778, 3680-3692) in both metal shots, green hole (13775-13782, 3684-3697) in all three stripped shots
 M 13773,3676 y3700 w=28                # the pad's metal
-M 13776,3700 x13806 w=12               # the thin metal y 3694-3706 east from the pad (to the pad (14177,3697), run 94): port
+# (run 96's stub of the thin metal east of the pad, M 13776,3700 x13806 w=12, is replaced by run 97's piece m13773: the metal is 18 wide, y 3695-3713)
 P 13817,3670:13838,3736                # rst_lat's second column from cdp4's port (13822,3675): orange x 13819-13840 at y 3728
 P 13826,3728:13843,3792                # and under the rail (salmon x 13827-13842) to its foot y ~3792
 N P 13914,3660 eof_w13913
@@ -6607,7 +6607,7 @@ P 13305,3750:13323,3795
 P 13289,3668:13320,3704
 C 13300,3689 s=12x12
 M 13296,3676 y3700 w=28
-M 13299,3700 x13329 w=12
+# (run 96's stub M 13299,3700 x13329 w=12: replaced by run 97's piece m13296)
 P 13340,3670:13361,3736
 P 13349,3728:13366,3792
 N P 13437,3660 eof_w13436
@@ -6636,3 +6636,61 @@ P 13305,3817:13323,3880                # cell 3: the same at x - 477 (rows y 383
 P 13305,3876:13349,3899                # cell 3: the same at x - 477 (rows y 3838 and y 3860 read there)
 # geometry, same review: the active area north of the rail begins at x ~13752 (drawn 13757); the link under the
 # notch is dark for 8-10 px at x 13714-13720 in both chips (an edge beneath it), and chip 1's notch begins at x 13705
+# ================================================================ run 97, pieces ge14125, ge13647, m13773, m13296 (2026-12-05)
+# The cell's east gate and gate X's wire (Not done item 1 (a), (b) after run 96), in tr1's cells 4 and 3:
+#   eof_w14125 = NOT eof_w14088        cell 4      (eof_w13647 = NOT eof_w13610 in cell 3)
+# and that node is gate X of the cell's west gate (eof_w13773 / eof_w13296: aliases, joined through two ?M each).
+# The drain of round 112's transistor t (14126,3792) runs on south under a load plate (an L: x 14090-14154,
+# y 3853-3905, with a wing east to x 14194) into a contact box under the lower rail (VCC by structure). Its lobe
+# east under tl4_w5068's thin metal ends in a buried-contact box through which a poly column passes north-south:
+# south of the box the column is the plate's wing (the load's tie), north of it it runs through the gap, under the
+# upper rail over field and through the next gap into the pad (14177,3698). The pad is the east end of the metal
+# y 3695-3713, which runs west 400 px over the east VSS box's neck, gate C's and rst_lat's columns, the node gate's
+# box, the VSS arm, gate Y's column, the west gate's node and north box and rst_lat's second column (no contact at
+# any) to gate X's pad (13777,3689). Not seen at the tie box: the poly through the box's north and south bands
+# (10 px each, as at every buried contact), Ambiguity 308. Survey: cache/scratch/eof/survey.md, "Run 97". Views
+# cache/scratch/eof/r97/: s1, s2 (3.5x), a1, a2 (5x), b1, b2 (6x), c1, c2 (8x), d1 (5x), m1, m2 (mosaics of the
+# two cells), t1 (2.9x, the whole metal), t2, t3 (6x), u1 (6x), all four shots; o1, o2 (overlays).
+# --- piece ge14125: cell 4's east gate
+D 14108,3846:14137,3918                # the strip south from the drain under the plate (ONE dark line at each edge across the plate, x 14104-14110 and x 14134-14140: px.py row 3884) into the contact box (clean tan from y 3914: px.py col 14124)
+P 14090,3853:14154,3905                # the load plate: west wing orange x 14092-14101, the channel x 14113-14131, east part x 14143-14152 (chip 2's metal shot, row 3884); field west of it (x 14071-14083 plain); channel 29 wide, 52 long
+P 14150,3853:14194,3871                # the plate's wing east: orange without a line x 14142-14192 on the row y 3862 in chip 2's two shots, east edge x 14196, south edge y 3872
+D 14076,3916:14136,3958                # the contact box under the lower rail (clean shot tan x 14076-14134, edge lines x 14069-14075 and x 14138-14143)
+C 14098,3939 s=22x12                   # its contact: ring y 3924-3930 / 3948-3954 round a bright centre y 3932-3946, x 14082-14112, in both metal shots; pits in the clean shot
+D 14156,3827:14193,3843                # the lobe on east into the tie box: tan to x 14159, a shallow line x 14160-14166, a sliver of the lobe's colour x 14167-14170, a line x 14172-14176 (the column's west edge), the centre x 14178-14190 (row 3834; rows 3830, 3838 at 1 px)
+B 14173,3825:14195,3845                # the tie box (heavy frame east x 14192-14200; bands y 3818-3827 and y 3842-3854 north and south of the centre)
+P 14175,3710:14193,3857                # the column through the box: from the pad south (orange in the gap y 3719-3734, salmon under the rail y 3746-3791 over field, orange y 3803-3815), the box's centre, into the wing (orange from y 3857): px.py col 14184. NOT SEEN: the poly through the two bands (Ambiguity 308)
+P 14165,3681:14194,3715                # the pad's poly (clean shot salmon x 14186-14192 beside the hole, y 3686-3714)
+C 14177,3698 s=12x12                   # bright centre x 14172-14184, y 3692-3704 in a dark ring in both metal shots; green hole x 14172-14182, y 3694-3704 in the clean shot and chip 1's fringed shot
+M 14163,3698 x14196 w=32               # the pad's metal (dark outline x 14162-14202, y 3678-3716 in chip 2's metal shot)
+# --- piece m13773: the metal y 3695-3713 between the two pads (edge lines y 3693 and y 3715: eof_hpair.py 3693 3715
+# 13800 14160 --win 2; it is 18-20 px wide: run 96 drew its bright north half as a 12 px stub). Not bright in either
+# metal shot for 130 px (x 13979-14108), where it lies lengthwise on the north edge of the active area: both edge
+# lines there, and the clean shot protected (pink north of the line beneath, tan south of it). No contact between
+# the pads (eof_hgreen.py 3693 3715 13760 14205: the two pads' holes and nothing else of a hole's size).
+M 13776,3704 x13856 w=18               # from gate X's pad east over rst_lat's second column (no contact)
+?M 13854,3704 x13892 w=18              # over the west gate's north box (13858-13888, 3680-3704): trap 27, first tracing; the north edge line is the metal's own on 20 of 35 columns (chip 2), the clean shot has none there
+M 13890,3704 x13988 w=18               # over the node's wide part, gate Y's column and the VSS arm (no contact), field
+?M 13986,3704 x14024 w=18              # over the node gate's box (13991-14019, 3680-3704): trap 27; north line on 23 of 35 columns (chip 2), none in the clean shot
+M 14022,3704 x14170 w=18               # over rst_lat's and gate C's columns and the east VSS box's neck (no contact: u1), bright from x 14110, into the east pad
+@alias eof_w14125 eof_w13773
+# --- piece ge13647: cell 3's east gate = cell 4 at -477 (the plate at -478): read at its own place (px.py col 13707,
+# row 3884, row 3862, row 3834; eof_rowclass.py rows 3918-3954; textmap.py 13609 3918 13664 3960 2; mosaics m1, m2)
+D 13630,3846:13659,3918                # the strip (lines x 13626-13632 and x 13656-13662 at y 3884)
+P 13612,3853:13676,3905                # the load plate (west wing x 13614-13623, channel x 13635-13653, east part x 13665-13674)
+P 13672,3853:13716,3871                # its wing (orange x 13663-13711 at y 3862, edge x 13717)
+D 13599,3916:13659,3958                # the contact box (tan x 13600-13656, edges x 13592-13597 and x 13661-13666)
+C 13618,3941 s=22x12                   # ring y 3926-3930 / 3950-3954 round a bright centre in chip 2's metal shot, green pits in the clean shot
+D 13679,3827:13716,3843                # the lobe into the tie box (line x 13685, sliver x 13689-13691, line x 13697, centre x 13701-13711, frame x 13717-13721)
+B 13696,3825:13718,3845
+P 13698,3710:13716,3857                # the column (px.py col 13707: the same sequence as cell 4's)
+P 13688,3681:13717,3715
+C 13700,3699 s=12x12                   # green hole (13695-13706, 3695-3706) in the clean shot, 175/198/116
+M 13686,3698 x13719 w=32
+# --- piece m13296: cell 3's metal (eof_hpair.py 3693 3715 13323 13683 --win 2: both lines on 294 of 361 columns in chip 2)
+M 13299,3704 x13379 w=18
+?M 13377,3704 x13415 w=18              # over the west gate's north box (13381-13411)
+M 13413,3704 x13511 w=18
+?M 13509,3704 x13547 w=18              # over the node gate's box (13512-13538)
+M 13545,3704 x13693 w=18
+@alias eof_w13647 eof_w13296

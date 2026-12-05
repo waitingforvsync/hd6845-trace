@@ -334,16 +334,10 @@ c4l_l3         P      12126-12146,3650         out  piece c4l3s: the poly column
 
 # run 94: pieces inv14149, inv14477, in14300, in14430 (the VSYNC switch's two other inputs: two inverters, and their inputs back to tr1's cells 3 and 4)
 eof_w13913     P      13904-13924,3650         in   piece gw13945 (run 96): gate Y of the gate that makes eof_w13945 (tr1's cell 4): its poly column from the track field to the north, not followed
-eof_w13773     M      13806,3694-3706          in   piece gw13945: gate X of the same gate: the thin metal east from its pad (13773,3690), to a pad (14177,3697) in the cell's east part (run 94 saw it; not drawn beyond the stub)
 rst_lat        P      13817-13838,3672         in   piece gw13945: the gate in series with gate X: on cdp4's second poly column (cdp4's port (13822,3675))
 eof_w14088     P      14079-14098,3660         in   piece g13995: gate C of the same gate (in series with rst_lat's): its poly column from the track field to the north (orange in the open y 3650-3690; under the metals y 3594 and y 3637 without a contact, run 94), not followed
 rst_lat        P      14034-14053,3672         in   piece g13995: the gate in series with gate C: on cdp4's poly column (cdp4's port (14044,3675))
 eof_w13436     P      13427-13447,3650         in   piece gw13468 (run 96): gate Y of the gate that makes eof_w13468 (tr1's cell 3), from the north, not followed
-eof_w13296     M      13329,3694-3706          in   piece gw13468: gate X of the same gate: the thin metal east from its pad (13296,3690), not drawn beyond the stub
 cdp4_w10808    P      13340-13361,3672         in   piece gw13468: the gate in series with gate X: on cdp4's poly column (cdp4's port (13346,3675))
 eof_w13610     P      13601-13620,3660         in   piece g13519: gate C of the same gate (in series with cdp4_w10808's): its poly column from the track field to the north, not followed
 cdp4_w10808    P      13556-13575,3672         in   piece g13519: the gate in series with gate C: on cdp4's poly column (cdp4's port (13560,3675))
-eof_w14125     D      14106-14138,3850         out  piece g13995 (review round 112): the drain of gate C's second transistor t (14126,3792), on south under a poly plate y 3852-3905 (the east gate's load? not drawn)
-eof_w14125     D      14160,3824-3842          out  the same node's lobe east under tl4_w5068's thin metal toward a small box x 14163-14195 (not drawn)
-eof_w13647     D      13628-13660,3850         out  piece g13519: the same in cell 3, t (13648,3792)
-eof_w13647     D      13682,3824-3842          out  its lobe east toward a box x 13685-13717 (not drawn)
