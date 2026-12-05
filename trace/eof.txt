@@ -5948,7 +5948,7 @@ N D 14608,3725 eof_w14604
 # --- piece nor14604: the gate group under the upper rail, x 14491-14763. One diffusion: a box north of the rail (edge
 # lines x 14491 and x 14763, top y 3678), on under the rail and south of it to y 3861 (edge line y 3860-3863), with a
 # west part down to y 3896. Two gate columns cross it, A x 14556-14577 and B x 14643-14663; south of the rail each turns
-# outward as a bar y 3806-3819 and south as a leg (west leg x 14513-14533 to y 3906, east leg x 14721-14741 to y 3870),
+# outward as a bar y 3806-3827 and south as a leg (west leg x 14513-14533 to y 3906, east leg x 14721-14741 to y 3870),
 # so each gate wraps round its end of the VSS side: the outer strips (x 14491-14513 west, x 14741-14763 east) and the
 # outer parts of the box, with a contact on the rail each (rings in chip 2's metal shot, pits in both stripped shots).
 # The node is what lies between: x 14577-14643 (run 89's D with the tie of T's gate column), south between the bars
@@ -5960,10 +5960,10 @@ D 14491,3796:14763,3861                # south of the rail and under the thin me
 D 14491,3857:14576,3896                # the west part: both sides of the west leg, down to the edge line y 3896; east to the tie box's east side
 D 14598,3857:14668,3964                # the load strip (edge lines x 14598, x 14667 across the plate) and its contact box under the lower rail
 P 14556,3648:14577,3812                # column A, from its pad to the bar
-P 14513,3806:14577,3819                # A's bar west along the rail's south side
+P 14513,3806:14577,3827                # A's bar west along the rail's south side (south edge y 3827 since review round 107: the clean shot's edge line y 3826-3830)
 P 14513,3806:14533,3906                # A's leg south; the diffusion's edge line crosses it at y 3896
 P 14643,3540:14663,3812                # column B, from its row (piece selb) to the bar
-P 14643,3806:14741,3819                # B's bar east
+P 14643,3806:14741,3827                # B's bar east (south edge as A's)
 P 14721,3806:14741,3870                # B's leg south; the diffusion's edge line crosses it at y 3861
 C 14515,3765 s=18x26                   # VSS contact west: ring x 14500-14530, y 3744-3785
 C 14709,3764 s=40x22                   # VSS contact east: ring x 14679-14740, y 3743-3784
