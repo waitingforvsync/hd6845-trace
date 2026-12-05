@@ -333,11 +333,12 @@ c4l_l3         M      8345-8350,2554           in   piece c4l3e: from tc1's bus 
 c4l_l3         P      12126-12146,3650         out  piece c4l3s: the poly column's south end on tr1's port tr1_w12135 (P 12124-12146,3650): the input of tr1's gate B
 
 # run 94: pieces inv14149, inv14477, in14300, in14430 (the VSYNC switch's two other inputs: two inverters, and their inputs back to tr1's cells 3 and 4)
-eof_w13913     P      13904-13924,3650         in   piece gw13945 (run 96): gate Y of the gate that makes eof_w13945 (tr1's cell 4): its poly column from the track field to the north, not followed
+eof_w13913     P      12473-12491,3650         out  piece y13913 (run 98): the tap column from the pad (12478,3375) at the place of gate Y in tr1's cell 1 (not drawn); runs on south to y ~3680
+eof_w13913     P      12950-12968,3650         out  piece y13913: the same from the pad (12954,3377), at the place of gate Y in cell 2 (not drawn)
+eof_w13913     P      11019-11034,6362         in   piece y11197 (run 98): the poly south of the pad (11025,6325) at the far end of the net's metal x 11198: toward the driver, not followed
 rst_lat        P      13817-13838,3672         in   piece gw13945: the gate in series with gate X: on cdp4's second poly column (cdp4's port (13822,3675))
-eof_w14088     P      14079-14098,3660         in   piece g13995: gate C of the same gate (in series with rst_lat's): its poly column from the track field to the north (orange in the open y 3650-3690; under the metals y 3594 and y 3637 without a contact, run 94), not followed
+eof_w14088     P      12906-12924,3676         in   piece c14088 (run 98): the column from the pad (12910,3549) at the north band of a box of tr1's cell 2 (where cell 4 has the west gate's north box): driver in cell 2, not drawn
 rst_lat        P      14034-14053,3672         in   piece g13995: the gate in series with gate C: on cdp4's poly column (cdp4's port (14044,3675))
-eof_w13436     P      13427-13447,3650         in   piece gw13468 (run 96): gate Y of the gate that makes eof_w13468 (tr1's cell 3), from the north, not followed
 cdp4_w10808    P      13340-13361,3672         in   piece gw13468: the gate in series with gate X: on cdp4's poly column (cdp4's port (13346,3675))
-eof_w13610     P      13601-13620,3660         in   piece g13519: gate C of the same gate (in series with cdp4_w10808's): its poly column from the track field to the north, not followed
+eof_w13610     P      12430-12447,3676         in   piece c13610 (run 98): the column from the pad (12434,3506) at the north band of the same box of cell 1: driver in cell 1, not drawn
 cdp4_w10808    P      13556-13575,3672         in   piece g13519: the gate in series with gate C: on cdp4's poly column (cdp4's port (13560,3675))
