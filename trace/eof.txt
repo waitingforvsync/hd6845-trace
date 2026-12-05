@@ -6515,3 +6515,27 @@ C 13365,3878 s=12x12                   # ring and bright centre in both metal sh
 N P 13494,3790 eof_w13468
 N P 13610,3700 eof_w13610
 N P 13566,3700 cdp4_w10808
+# --- run 95, review round 112 (2026-12-05): the reviewer's three findings, each checked in the photos
+# (1) gate C's foot does not end free: it runs on east as a poly row y 3783-3802 over a diffusion that hangs from
+#     the east VSS box: a transistor of gate C's net, whose drain goes on south and east (the cell's east gate, not drawn)
+P 14079,3783:14156,3802                # cell 4: the foot's row; clean shot salmon x 14080-14100 and x 14112-14140 (245/168/116) with ONE dark line of 8 px between (x 14104-14110, the diffusion's west edge beneath the poly, in line with it north and south: trap 32); east end past the diffusion's east edge (x 14144-14148) to x 14156, then pink field
+D 14106,3775:14146,3842                # the east VSS box on south under the row (source) and beyond it (drain): tan y 3770-3778, salmon y 3786-3798, tan y 3818-3848 at x 14125 (px.py col 14125); chip 2 metal plain at y 3814 (blue 87)
+D 14106,3838:14138,3850                # the drain narrower on south (tan x 14111-14135 at y 3845) to the north edge of a poly plate y 3852 (not drawn): port
+D 14142,3824:14160,3842                # the drain's lobe east under tl4_w5068's thin metal (tan x 14148-14154 at y 3832, no pit) toward a small box x 14163-14195 (not drawn): port
+N D 14125,3830 eof_w14125
+P 13601,3783:13678,3802                # cell 3: the same (dark line x 13626-13632; salmon x 13634-13662, 244/174/127; overhang to x 13678)
+D 13628,3775:13668,3842                # tan y 3770-3778, salmon y 3786-3798, tan y 3822-3850 at x 13647
+D 13628,3838:13660,3850
+D 13664,3824:13682,3842                # lobe toward a small box x 13685-13717 (not drawn)
+N D 13647,3830 eof_w13647
+# (2) geometry: the active area north of the rail reaches y 3704 from the node to the east VSS box's neck (the dark bar
+#     y 3700-3704 is its north edge: it stops at x 13990 and x 14118, a gap between metals would not), so the two
+#     series gates are 67 wide, not 33. Clean shot at y 3712: tan x 14022-14028, 14058-14070, 14106-14112, salmon on
+#     the two columns, pink at y 3696; in the open gap y 3720-3734 chip 2's metal shot is plain (blue 79-91: trap 28)
+D 13990,3704:14116,3740                # cell 4
+D 13512,3704:13638,3740                # cell 3 (tan x 13544, 13586-13592, 13628-13634 at y 3712; blue 81-91 in the gap)
+# (3) geometry: the west VSS box runs on north past the gap under the thin metal (tan x 13931-13949, y 3692-3716;
+#     in the gap dark red in the clean shot as the node is, chip 2's metal shot blue 71-79, redder than the node:
+#     drawn through, a narrow neck). Field between it and gate A (pink x 13962-13980 at y 3696-3712): no transistor
+D 13928,3688:13955,3738                # cell 4
+D 13450,3688:13477,3738                # cell 3 (tan x 13453-13471)

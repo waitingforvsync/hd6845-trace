@@ -341,3 +341,7 @@ eof_w13468     P      13459-13476,3852         in   piece g13519 (run 95): gate 
 eof_w13610     P      13601-13620,3660         in   piece g13519: gate C of the same gate (in series with cdp4_w10808's): its poly column from the track field to the north, not followed
 cdp4_w10808    P      13556-13575,3672         in   piece g13519: the gate in series with gate C: on cdp4's poly column (cdp4's port (13560,3675))
 eof_w13519     P      13346,3876-3899          out  piece g13519: the node's second way out: the west pad (13365,3880) of the metal y 3883 from the load plate's pad; its poly leaves west (not read)
+eof_w14125     D      14106-14138,3850         out  piece g13995 (review round 112): the drain of gate C's second transistor t (14126,3792), on south under a poly plate y 3852-3905 (the east gate's load? not drawn)
+eof_w14125     D      14160,3824-3842          out  the same node's lobe east under tl4_w5068's thin metal toward a small box x 14163-14195 (not drawn)
+eof_w13647     D      13628-13660,3850         out  piece g13519: the same in cell 3, t (13648,3792)
+eof_w13647     D      13682,3824-3842          out  its lobe east toward a box x 13685-13717 (not drawn)
