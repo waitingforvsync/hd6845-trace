@@ -273,7 +273,7 @@ rc_l3      P      7550,14341-14360         in   piece rcl3: busl's row y 14350 (
 rc_l3      M      11640,12999-13014        out  piece rcl3: onto mra's metal M 11640,13005 x11780 (its label, the name the net now has): line L3 of the row counter
 rc_l3      M      10390-10404,14906        out  piece rcl3: onto bc2's pad metal at (10395,14912) (the wire bc2 called w14912): the data of bc2's latch unit a
 # run 76: piece hswl3 (the 4-bit counter's line L3 = wl_h0 through two inverters)
-wl_h0          P      12355-12360,6943-6964    in   piece hswl3: onto wl's row P 12042,6943:12360,6962 (band H0); the driver lies beyond wl's other end (11353,6930)
+wl_h0          P      12355-12360,6943-6964    in   piece hswl3: onto wl's row P 12042,6943:12360,6962 (band H0); the driver is the inverter of run 104 (piece h0drv) at the band's west end
 hsw_l3         M      12580-12594,7400         out  piece hswl3: onto mra's line L3 of rows r0-r3 (M 12587,7130 y9196), at the foot of the step y 7378
 vss            M      12696-12744,6820         -    piece hswl3: the mid-right array's VSS rail over the unit, north end of the drawn stretch; runs on north
 vss            M      12696-12744,7140         -    piece hswl3: the same rail, south end of the drawn stretch; on south onto mra's rail (drawn from y 7265)
@@ -348,3 +348,10 @@ rst_lat        P      13817-13838,3672         in   piece gw13945: the gate in s
 rst_lat        P      14034-14053,3672         in   piece g13995: the gate in series with gate C: on cdp4's poly column (cdp4's port (14044,3675))
 cdp4_w10808    P      13340-13361,3672         in   piece gw13468: the gate in series with gate X: on cdp4's poly column (cdp4's port (13346,3675))
 cdp4_w10808    P      13556-13575,3672         in   piece g13519: the gate in series with gate C: on cdp4's poly column (cdp4's port (13560,3675))
+# run 104: pieces h0drv, h0in (wl_h0 = NOT tc2_sr_q: the inverter at band H0's west end and its input from tc2's latch)
+tc2_sr_q       P      8240-8250,6165-6183      in   piece h0in: onto tc2's arm P 8170,6163:8250,6180 (tc2's port (8250,6163-6180)): the node q of the latch tc2_sr
+wl_h0          P      11345-11362,6946-6963    out  piece h0drv: the hook of wl's column P 11345,6942:11362,7048 (band H0's west end) into the inverter's buried-contact box
+vss            M      11434-11478,6842         -    piece h0drv: wl's VSS rail drawn on north over the pull-down; runs on north
+vss            M      11434-11478,6940         -    piece h0drv: onto wl's rail (M 11456,6930 y7895 w=44)
+vcc            M      11605-11657,6878         -    piece h0drv: wl's VCC rail drawn on north over the load's contact; runs on north
+vcc            M      11605-11657,6945         -    piece h0drv: onto wl's rail (M 11630,6930 y7895 w=50)

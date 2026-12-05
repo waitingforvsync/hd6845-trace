@@ -23,7 +23,7 @@ has been simulated: nothing has been.
   A sixth, a five-stage ripple counter in the left-centre strips whose purpose is not known,
   is clocked by one side of a latch in the bottom-centre logic that the main clock `ck_out`
   gates (marked; the table under Counters).
-- *How is each counter reset?* **Open for every counter as a whole; the cell's part is extracted since 2026-11-30** (`notes/blocks/mra.md`, "Run 5"): the master's next value is (`_q` XOR carry-in) AND NOT L3, marked since 2026-12-01 by one load's tie only (load 2's, under `_q_n` and `_q_buf`; `_nx_n` = NOT `_nx` and `_nx_g` = NOR(`_nx_n`, L3) are firm in all 28 copies of the cell: `notes/blocks/mra.md`, "Run 6"), so a counter's line L3 loads 0 into the masters if it is high while that counter's master clock is high, and what remains open is what each L3 line and each carry-in carries and when. (For the horizontal counter the clear line L3 is traced to its source since 2026-11-29: the latched R0 match, buffered by two inverters of the clock block's gate row; firm for the wire to the foot of the line, marked for what it carries; "Reset", under Counters. For the horizontal sync width counter `hsw` the same line's driver is traced since 2026-11-30: two inverters on the band `wl_h0`, whose own source is open. For the row counter `rc` it is traced since 2026-11-30 to the strong inverter of the top-left logic's fifth strip: `rc_l3` = NOT `tl4_w3113`, firm for the wire and the equation, marked for what `tl3_e4243` and `tl4_w3178` carry. And the line that gates the `_m`/`_mb` pass transistors of `hc`, `rc` and `hsw`, taken until 2026-11-30 for a transfer line that pulses every character, is a buffered copy of the reset, `rst_cnt` = NOT `lc1_w7990`, firm: "Reset".) One candidate mechanism is known (below), and for the 4-bit
+- *How is each counter reset?* **Open for every counter as a whole; the cell's part is extracted since 2026-11-30** (`notes/blocks/mra.md`, "Run 5"): the master's next value is (`_q` XOR carry-in) AND NOT L3, marked since 2026-12-01 by one load's tie only (load 2's, under `_q_n` and `_q_buf`; `_nx_n` = NOT `_nx` and `_nx_g` = NOR(`_nx_n`, L3) are firm in all 28 copies of the cell: `notes/blocks/mra.md`, "Run 6"), so a counter's line L3 loads 0 into the masters if it is high while that counter's master clock is high, and what remains open is what each L3 line and each carry-in carries and when. (For the horizontal counter the clear line L3 is traced to its source since 2026-11-29: the latched R0 match, buffered by two inverters of the clock block's gate row; firm for the wire to the foot of the line, marked for what it carries; "Reset", under Counters. For the horizontal sync width counter `hsw` the same line is traced to its source since 2026-12-05: two inverters on the band `wl_h0`, and `wl_h0` = NOT `tc2_sr_q`, the node of the top-centre latch that feeds HSYNC's driver (firm for the three inverters and the wire: "Reset", under Counters), so the counter is held at 0 while that node is low. For the row counter `rc` it is traced since 2026-11-30 to the strong inverter of the top-left logic's fifth strip: `rc_l3` = NOT `tl4_w3113`, firm for the wire and the equation, marked for what `tl3_e4243` and `tl4_w3178` carry. And the line that gates the `_m`/`_mb` pass transistors of `hc`, `rc` and `hsw`, taken until 2026-11-30 for a transfer line that pulses every character, is a buffered copy of the reset, `rst_cnt` = NOT `lc1_w7990`, firm: "Reset".) One candidate mechanism is known (below), and for the 4-bit
   counter `c4l` the line that would do it is traced to its driver, a latch in the top-left
   logic (below, "Reset"); for the scan line counter `sl` it is traced too, to an inverter of
   the row counter's step logic (`sl_l3` = NOT `rcs_u3288`, firm since 2026-11-30: the thin metal
@@ -171,8 +171,8 @@ branch of the thin metal ends on the data pad of the latch unit a in the bottom-
 (`bc2_w14876` = NOT `rc_l3`), whose enable and output make the set input of the latch behind the
 left-centre ripple counter's clock ("Not established at all", the end-of-frame item).
 
-**For `hsw` the line's driver is traced, not yet its source** (`notes/blocks/eof.md`, run 76, piece `hswl3`,
-2026-11-30): the metal of the 4-bit counter's line L3 ends 50 px north of the top of the mid-right array on
+**For `hsw` the line is traced to its source, the latch behind HSYNC** (`notes/blocks/eof.md`, run 76, piece `hswl3`,
+2026-11-30, and run 104, pieces `h0drv` and `h0in`, 2026-12-05): the metal of the 4-bit counter's line L3 ends 50 px north of the top of the mid-right array on
 a pad whose poly is the output of a unit under the array's VSS rail that nobody had drawn: two inverters in
 series, **`hsw_l3` = NOT `wl_h0_n`, `wl_h0_n` = NOT `wl_h0`** (firm, both: no uncertain item; `tools/unsure.py
 --equations hsw_l3`), the second a strong one (pull-down 133/24, load 68/37). So `hsw#_nx_g` =
@@ -180,10 +180,19 @@ NOR(`hsw_l3`, `hsw#_nx_n`) in the four bits: while `wl_h0` is high the counter's
 (the cell's gate `hsw#_nx_g` is firm since 2026-12-01, as for the other counters). The input of each inverter
 carries a large diffusion (432 x 81 and 432 x 86 px) with no gate on it and no contact, joined by a tail and
 a buried contact; believed capacitors, which would make the unit a delay of two slowed stages (AMB-073; the block's
-Ambiguity 242; nothing in the extraction says how slow). **Open**: what `wl_h0` is. It is the poly band H0
-above the counters (`notes/blocks/wl.md`), with this one gate and no driver in the trace; its other end
-leaves north at (11353,6930). The line's own thin metal up through the four rows is as `mra` drew it
-(re-read items R63, R64).
+Ambiguity 242; nothing in the extraction says how slow). **`wl_h0` = NOT `tc2_sr_q`** (firm; run 104): the
+poly band H0 above the counters (`notes/blocks/wl.md`) does not leave north at its west end, as was read; it
+ends on the output of a third inverter there (pull-down under the same VSS rail at (11456,6911), weak load), of
+the build of the first of the two. That inverter's gate is drawn back to the top-centre logic's latch `tc2_sr`
+without an uncertain item (a thin metal, a poly row through the central datapath's channel 2 beside the five
+lines of the scan line counter's outputs, a thin metal, a poly row onto the latch's node q). So **`hsw_l3` =
+NOT `tc2_sr_q` through three inverters: the 4-bit counter's masters are loaded with 0 while `tc2_sr_q` is low,
+and the counter runs while it is high** (firm for the equations and the wire; read from the equations, not
+simulated). `tc2_sr_q` = NOT((`cdp1_lw1` AND `ck_out`) OR `rst_c` OR `tc2_sr_q_n`) (firm), and its inverse
+`tc1_ns3` is the input of HSYNC's inverter pair (marked), so the node is believed HSYNC itself and the counter
+the sync width counter, released for the length of the pulse; what sets the latch (`tc2_sr_s`) and what clears
+it (`cdp1_lw1`) is **open**. The line's own thin metal up through the four rows is as `mra` drew it (re-read
+items R63, R64).
 
 **Reset from the pins** (`notes/blocks/eof.md`, piece `x1`; the gates are `lc1`'s). The buffered
 RES and LPSTB lines run south out of the top-left logic in its poly bus and end on the two

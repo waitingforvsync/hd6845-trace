@@ -7070,3 +7070,70 @@ M 12458,3704 x12556 w=18               # over the node's wide part, gate Y's col
 M 12554,3704 x12592 w=18               # was ?M (runs 97, 100, 102): over the node gate's north box: the north edge line is the metal's own (the clean shot has none there), found in one chip or the other on all but runs of at most 7 columns; no pad, no hole (run 103, kind x)
 M 12590,3704 x12738 w=18               # over the enable's and gate C's columns and the east VSS box's neck (no contact), into the east pad
 @alias eof_w12693 eof_w12341
+# ======================================================================
+# Run 104 (2026-12-05), piece `h0drv`: the driver of wl_h0 (wl's band H0), an inverter at the band's west end:
+#     wl_h0 = NOT tc2_sr_q        (pull-down 41/20 under wl's VSS rail, weak load 22/92 east of it)
+# The same build as the first inverter of run 76's unit at the band's east end, 1,322 px east (findcell on the
+# metal shot: 0.85 at dx -1322, dy 0, for the load). wl's column P 11345,6930:11362,7048 does not leave north:
+# its top (y 6942) turns east as a hook into a buried-contact box under ral's thin metal (rst_cnt, x 11390-11402,
+# no contact), and a diffusion neck runs from the box east to the drain under the rail.
+# --- the rails on north from wl's (M 11456,6930 y7895 w=44; M 11630,6930 y7895 w=50)
+M 11456,6842 y6940 w=44
+N M 11456,6880 vss
+M 11631,6878 y6945 w=52
+N M 11631,6890 vcc
+# --- the input: the poly row y 6901-6921 from the pad (piece h0in) east under the thin metal (no contact) and
+#     under the VSS rail, over the diffusion column x 11435-11476, to its end at x 11488
+P 11340,6901:11488,6921
+N P 11365,6911 tc2_sr_q
+D 11435,6843:11476,6956                # source box with the vss contact north of the gate, drain south
+C 11448,6862 s=24x24
+# --- the drain: a neck west to the buried-contact box under the thin metal; wl's column enters the box from
+#     the west by its hook
+D 11384,6944:11440,6956
+B 11374,6940:11404,6966
+P 11345,6946:11394,6963
+N P 11353,6990 wl_h0
+# --- the drain east under the rail's edge into a strip x 11502-11514, which runs north to the load's strip and
+#     south and east into the load's tie box
+D 11470,6932:11494,6956
+D 11488,6941:11514,6958
+D 11502,6906:11514,6976
+D 11502,6958:11548,6976
+B 11526,6953:11560,6984
+P 11532,6944:11556,6980                # the plate's tab into the tie box
+P 11519,6888:11611,6951                # the load's plate
+D 11502,6905:11620,6927                # the strip under it, east to the box under the VCC metal
+D 11614,6900:11658,6956
+C 11633,6928 s=24x24
+# ======================================================================
+# Run 104, piece `h0in`: the inverter's input is tc2_sr_q (the node q of tc2's latch tc2_sr, whose inverse
+# tc1_ns3 feeds HSYNC's inverter pair), drawn from tc2's port (8250, 6163-6180) to the gate row. No transistor.
+# --- tc2's arm (P 8170,6163:8250,6180) on east: a poly row y 6165-6183 under cdp2's thin metal x 8676-8692
+#     and seven other metals (no pad, no contact) to a pad with a contact (8726,6176)
+P 8240,6165:8712,6183
+P 8705,6157:8749,6193                  # the pad's poly box
+M 8705,6157:8749,6193                  # its metal
+C 8726,6176 s=20x20
+# --- a thin metal (edge lines x 8717 and x 8739) south over the channel's rows (rst_c's row y 6361-6379,
+#     slbus's five, three others: no pad, no hole) to a pad with a contact (8727,6717)
+M 8727,6176 y6717 w=14
+P 8706,6694:8748,6739                  # the pad's poly box
+M 8706,6694:8748,6739
+C 8727,6717 s=20x20
+# --- a poly row y 6707-6724 east through the central datapath's channel 2, 40 px south of slbus's sl0 (the
+#     sixth line of that bundle), under the bus metals (no pad, no contact) to a pad with a contact (11068,6714)
+P 8740,6707:11060,6724
+P 11050,6696:11089,6734                # the pad's poly box
+M 11050,6696:11089,6734
+C 11068,6714 s=20x20
+# --- a thin metal, the outermost of the nested corners (slbus's five lie inside it): east to x 11134, south to
+#     y 6913, east onto the pad with a contact (11327,6910) at the head of the gate row
+M 11068,6717 x11134 y6913 x11327 w=13
+P 11308,6892:11347,6930                # the east pad's poly box
+M 11308,6892:11347,6930                # its metal
+C 11327,6910 s=20x20
+N P 8500,6174 tc2_sr_q
+N M 8727,6450 tc2_sr_q
+N P 9800,6715 tc2_sr_q
+N M 11134,6800 tc2_sr_q
