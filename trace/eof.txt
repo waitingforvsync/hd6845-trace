@@ -6252,7 +6252,8 @@ M 10850,2727 x11042 w=13               # east to run 92's port (M 11065,2725 x11
 N M 9500,2727 tc1_ns3
 @alias tc1_ns3 eof_w11065
 # --- piece o4020e: tc1_o4020 (= NOR(tc1_g, tc1_x1)), the bus line y 2641, through the three hops, south at x 11155
-# over eof_w11065's poly row (edge bars only) and east along y 3333 onto run 91's pad (11241,3333): select A of the
+# over eof_w11065's poly row (no contact: chip 1's metal is dark for 34 px there, chip 2's bright between the row's
+# two edge bars, all three stripped shots solid poly) and east along y 3333 onto run 91's pad (11241,3333): select A of the
 # three-way switch (eof_w14566, now an alias) is tc1_o4020.
 M 8345,2641 x9094 w=13                 # from tc1's end (M 7888,2641 x8350)
 P 9077,2624:9111,2658                  # hop 1, west pad
@@ -6334,7 +6335,7 @@ N M 9500,2554 c4l_l3
 P 11240,3245 x11695 w=16               # the row east under the band x 11290-11608
 P 11677,3227:11713,3261                # the pad (11695,3244) east of the band
 C 11695,3244 s=14x14
-M 11695,3244 x12130 w=13               # thin metal east over field
+M 11695,3247 x12130 w=13               # thin metal east over field (body y 3241-3254: eof_mrun.py col 11760/11900/12060; review round 110)
 P 12113,3227:12148,3261                # the pad (12130,3244)
 C 12130,3244 s=14x14
 P 12136,3250 y3652 w=20                # the column south under six metals to tr1's port (P 12135,3650 y3795)

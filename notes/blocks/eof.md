@@ -37,7 +37,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   the input of `tr1`'s gate B: `tr1_w12090` = NOT `c4l_l3` (marked by gate B's own load tie). `eof_w11065`,
   `eof_w14566`, `eof_w14652` and `tr1_w12135` are aliases now (renames proposed in the handoff).
 - Full extraction with run 93: 2,472 nets, 4,984 transistors, 0 errors, 0 warnings; 1,172 of 1,502 equations firm.
-- Review of run 93: REVIEWLINE
+- Review of run 93: one full round (110), no findings that change a connection (three remarks on geometry and
+  the notes, fixed; `connections identical`).
 
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
@@ -9179,10 +9180,10 @@ that come down from the plane north of y 2500 (x 9133-9207, x 9908-9990, x 10690
 | Line | Route east of its third hop | How it was read |
 |---|---|---|
 | y 2727, `tc1_ns3` (piece `ns3e`) | east to x 11042 onto run 92's stub `M 11065,2725 x11040` and its pad (11065,2725) | `tl5_tracks.py h 2727`: metal from x 10877 to the pad's ring (x 11051-11060, 10 px); `c1.png`: the line ends on the pad, its poly row (`eof_w11065`) leaves east; no other metal on the pad |
-| y 2641, `tc1_o4020` (piece `o4020e`) | corner at x 11155, south to y 3333, east onto run 91's stub `M 11241,3333 x11212` and select A's pad (11241,3333) | `eof_mrun.py row 2800 11080 11290` (and 2950, 3100, 3200, 3230, 3275, 3310): the leg at x 11154-11156 on every row; `tl5_tracks.py v 11155 2540 3345`: south of the corner nothing of 8 px or more without metal but the two edge bars of `eof_w11065`'s poly row (y 2710-2719, 2733-2741; run 92 read that crossing: no pad); `f1.png`, `f2.png`: the leg turns east at y 3327-3340 and runs to the pad's ring; an L, nothing leaves the corner west or south |
+| y 2641, `tc1_o4020` (piece `o4020e`) | corner at x 11155, south to y 3333, east onto run 91's stub `M 11241,3333 x11212` and select A's pad (11241,3333) | `eof_mrun.py row 2800 11080 11290` (and 2950, 3100, 3200, 3230, 3275, 3310): the leg at x 11154-11156 on every row; `tl5_tracks.py v 11155 2540 3345`: south of the corner nothing of 8 px or more without metal in both chips but the two edge bars of `eof_w11065`'s poly row (y 2710-2719, 2733-2741; run 92 read that crossing: no pad). **Chip 1's metal shot is dark right across the row there, 34 px (y 2708-2741), unlike the other two legs** (review round 110): `px.py col 11156 2704 2746 3 metal,metal1,acid,acid1,acid1b`: chip 2 bright at y 2719-2731 (175-206/146-194) between the two bars with the leg's width unchanged, and all three stripped shots solid poly through the centre (155-195/125-154, 153-219/127-158, 188-215/130-165): a mark on chip 1, no contact; `f1.png`, `f2.png`: the leg turns east at y 3327-3340 and runs to the pad's ring; an L, nothing leaves the corner west or south |
 | y 2597, `tc1_m7056` (piece `m7056e`) | corner at x 11198, south onto run 91's stub `M 11199,3289 y3262` and select B's pad (11198,3289), from the north | `eof_mrun.py`: x 11198-11199 on every row to y 3230; `tl5_tracks.py v 11198 2540 3345`: the row's two edge bars, then y 3264-3283 without metal and the pad's bright centre. **The 20 px between the leg's body and the pad's centre**: `px.py col 11198 3252 3296 2 metal,metal1,acid1b` against the control `row 2684 10800 10840 2` (run 87's pad (10805,2684) on its exit side): the same picture (ring, a half-bright rim, 110-121 in chip 1 at y 3274-3276 against 123-147 at the control, the edge bar of the poly pad), and the clean shot is protected pink (183-194/114-117/119-126) down to the pad box's edge at y 3270. The pad has no other metal (`f1.png`, `f2.png`) |
 | the candidate on that leg | (11199,3076): a clean-shot "hole" of 14 px on `tl5_tracks.py v 11198` | `r93/k1.png` (5x, four shots): a dark speck at (11203,3080) in chip 1's metal shot and in chip 1's clean shot; chip 2's metal is plain and 13 px wide there, chip 2's stripped shot plain: dirt on chip 1, no pad, no contact |
-| y 2554, `c4l_l3` (piece `c4l3e`) | corner at x 11241, south to a pad (11240,3244), from the north | `eof_mrun.py`: x 11241-11243 on every row to y 3200; `tl5_tracks.py v 11241 2540 3345`: the row's two edge bars, then y 3222-3241 without metal and the pad's centre; `px.py col 11241 3208 3252 2 metal,metal1,acid1b`: the control's picture again (rim 112-134 in chip 1 at y 3230-3232; the clean shot pink to y 3226). `f1.png`, `f2.png`: pad box x 11222-11258, y 3227-3261, a green hole in the clean shot, pits in chip 2's stripped shot; its poly row leaves east, nothing west or south |
+| y 2554, `c4l_l3` (piece `c4l3e`) | corner at x 11241, south to a pad (11240,3244), from the north | `eof_mrun.py`: x 11241-11243 on every row to y 3200; `tl5_tracks.py v 11241 2540 3345`: the row's two edge bars, then y 3222-3241 without metal and the pad's centre; `px.py col 11241 3208 3252 2 metal,metal1,acid1b`: the control's picture again (rim 112-134 in chip 1 at y 3230-3232; the clean shot pink to y 3226). Chip 2 has a dark smudge on the leg's west half just above the pad (y 3218-3224: `px.py row 3221 11230 11252 3 metal,metal1,acid1b`: 66-141 at x 11233-11242 where chip 1 is bright from x 11239 and the clean shot pink; review round 110). `f1.png`, `f2.png`: pad box x 11222-11258, y 3227-3261, a green hole in the clean shot, pits in chip 2's stripped shot; its poly row leaves east, nothing west or south |
 
 **`c4l_l3` beyond the pad** (piece `c4l3s`; views `r93/p1.png`-`p4.png` 3.9x, `col1.png` 2.9x three shots with every
 trace, `col2.png` 3x chip 1's metal shot and the clean shot).
@@ -9191,7 +9192,7 @@ trace, `col2.png` 3x chip 1's metal shot and the clean shot).
 |---|---|---|
 | the poly row under the band | y 3237-3253 (drawn y 3245, w 16), x 11240-11695, under the wide band x 11290-11608 | `tl5_tracks.py rows col 3200 3300 2` at twelve columns x 11250-11680: one cream row at y 3240-3248 under the band at x 11300, 11350, 11450, 11550, 11600 (select B's row y 3284-3290 below it), open poly on both sides; `px.py col 11450 3226 3262 3 metal,acid1b`: cream 209-212/158-160 between edges at y 3235 and y 3254; `tl5_tracks.py h 3244 11230 12170`: no stretch of the clean shot with red minus green under 24 between the two pads' holes; `eof_tee.py h 3236 3252 11262 11678`: no poly on either flank |
 | the pad east of the band | (11695,3244), box x 11677-11713, y 3227-3261 | `p1.png`, `p3.png`: ring and bright centre, a pitted box in chip 2's stripped shot, a hole in the clean shot; the row arrives from the west, the metal leaves east: `px.py row 3244 11662 11730 4 metal,metal1`: ring x 11702-11708, a half-bright rim x 11710-11714, the pad's edge bar x 11718, the body from x 11722 (the picture of every exit) |
-| the thin metal | y 3238-3251 (drawn y 3244, w 13), x 11695-12130, over field | `tl5_tracks.py h 3244`: nothing of 8 px or more without metal between x 11723 and x 12117; `eof_w14708`'s metal (run 91) runs 40 px north of it along y 3198 |
+| the thin metal | y 3241-3254 (drawn y 3247, w 13; first drawn 3 px north, corrected after review round 110), x 11695-12130, over field | `eof_mrun.py col 11760 3225 3270` (and 11900, 12060): centre y 3246-3248, 10-14 px, in both chips; `tl5_tracks.py h 3244`: nothing of 8 px or more without metal between x 11723 and x 12117; `eof_w14708`'s metal (run 91) runs 40 px north of it along y 3198 |
 | the pad at its east end | (12130,3244), box x 12113-12148, y 3227-3261 | `p2.png`, `p4.png`: the metal arrives from the west (ring x 12117-12124), the pad's poly leaves south. **It is not on `eof_w14708`'s corner metal 25 px east**: `px.py row 3244 12136 12176 2 metal,metal1,acid1b`: ring x 12140-12154, plain ground x 12156-12162 (133-136/113-119/78-86 in chip 2, 134-142/122-130 in chip 1: red about equal to green, not metal; the clean shot open and dark, 53-102/32-93), the other metal's edge line, its body from x 12168 |
 | the poly column | x 12124-12147 between its edge lines (drawn x 12136, w 20), y 3250-3652, onto `tr1`'s `P 12135,3650 y3795 w=22` | `tl5_tracks.py rows row 12090 12190 2` at eleven rows y 3260-3640: the column at x 12128-12140 on every one; `px.py row 3420 12112 12160 3 metal,acid` (open: orange between edges at x 12124 and x 12147) and `row 3600 ... acid1b` (under a metal: cream between the same edges); `col1.png`, `col2.png`: one column from the pad to `tr1`'s port, the bars across it in the clean shot each at the edge of a crossing metal's margin (trap 2), poly on both sides of each in chip 2's stripped shot; `eof_tee.py v 12127 12147 3262 3650`: no poly on either flank |
 | no contact at the seven crossings | metals over the column at y 3290 (select B), 3333 (select A), 3376, 3462, 3550, 3593, 3636 | `eof_mrun.py row Y 12060 12220` at each: the metal passes over the column with a body of 12-15 px; `px.py row Y 12116 12156 4 metal` at each: two edge bars at x 12124 and x 12148 (the column's own edges under the metal), bright between, no ring; `px.py pt 12136,Y all` at each against the two pads' holes: the clean shot cream (220-233/165-178/111-127; the pads' holes 123/104/55 and 180/163/100), chip 2's stripped shot solid (143-190/112-159/69-111); `tl5_tracks.py v 12137 3230 3660`: the only stretch of the clean shot with red minus green under 24 is 13 px in the open at y 3414 (least 20: open poly). No pad on any of the seven on `col1.png`, `col2.png` |
@@ -17482,6 +17483,59 @@ Ambiguity 300); `vcc` relies on `pads_out`'s rectangle and label, not re-read; t
 port's metal west of x 10860 were not followed.
 
 Round 109: no findings.
+
+**Round 110 (full review of run 93's batch: pieces `ns3e`, `o4020e`, `m7056e`, `c4l3e`, `c4l3s`, the four bus
+lines 8340-11270 x 2530-2750, their legs 11130-11270 x 2530-3345, and `c4l_l3`'s row, metal and column to
+(12136,3652); 2026-12-05 06:41 to 06:56 UTC; one fresh reviewer agent on Claude Fable 5.2, commit 93c89a94;
+27 images, `cache/scratch/eof/review-110/`).** Told the claims piece by piece (each line's metal from x 8345, its
+six hop pads and three rows, its corner, leg and end pad; the joins `tc1_ns3` with `eof_w11065`, `tc1_o4020` with
+`eof_w14566`, `tc1_m7056` with `eof_w14652`, `c4l_l3` with `tr1_w12135`; the row under the band, the two pads, the
+thin metal, the column and its seven crossings) and to look hardest at: every hop for a track step under the rail
+or between the staggered pads; the flank hit at x 9976-9989; the pads (11198,3289) and (11240,3244) against the
+legs from the north (bare ground between? another metal?); the corner (11155,3333), an L or a T; the candidate
+(11199,3076); chip 2's dark stretch on y 2597 at x 11061-11080; the pad (12130,3244) against the corner metal east
+of it; contacts at the seven crossings and under the band; the column as one poly and as `tr1`'s; the pads all
+round; the legs and the long stretches (read by the tracer with text tools only); anything undrawn that touches
+these nets.
+
+What it checked, and how (4-6x in three or four shots, with `px.py`, `railprof.py`, `tl5_tracks.py`, a scan of its
+own): all twelve hops (`h1w.png` ... `h3e.png`, `rail*.png` under the rails: each row ends on its drawn pad, passes
+its neighbours' pads with field between and crosses its rail straight; no pad, ring or hole of a rail on a row);
+the flank hit (field: green in both other stripped shots, 127-153/152-165 and 104/146); the metals between the
+hops and the legs unbroken on the two-chip test, no metal in any gap between lines or legs, every corner an L; the
+pads (11198,3289) and (11240,3244) (each leg reaches the pad's frame, the dark ring symmetric north and south, 14 px
+each, no bare ground, no metal on the other three sides, the two pads separate: `padgap.png`, `pad11240.png`); the
+candidate (11199,3076) a speck in chip 1's clean shot; the dark stretch on y 2597 a blemish of chip 2; the pad
+(12130,3244) separate from the corner metal (about 10 px of bare ground on three rows, open in the clean shot); the
+row under the band one cream row with field on both flanks, the two pads carrying nothing else; the column one poly
+from the pad to y 3682 (classed every 2 px in four shots), the same poly as `tr1`'s, solid poly at all seven
+crossings in chip 1's fringed stripped shot and the clean shot against the hole of the pad (12087,3548), no
+widening, no branch; the extraction (0 errors, the joins as claimed) and `unsure.py` (`c4l_l3` firm; the other
+three wires firm from `tc1`'s ports on).
+
+**Findings: three, none changes a connection; all confirmed by the tracer and fixed.**
+
+1. **Geometry only**: the thin metal `M 11695,3244 x12130` was drawn about 3 px north: its body is y 3241-3254 at
+   x 11900 and x 12060 in both metal shots. Confirmed (`eof_mrun.py col 11760 3225 3270`, `11900`, `12060`: centre
+   y 3246-3248 in both chips). Redrawn `M 11695,3247 x12130 w=13`; the same two pads.
+2. **Notes only**: on the leg x 11155 over `eof_w11065`'s row chip 1's metal shot is dark for 34 px (y 2708-2741),
+   which the notes' "two edge bars" did not say. Confirmed, and not a contact (`px.py col 11156 2704 2746 3
+   metal,metal1,acid,acid1,acid1b`: chip 2 bright between the bars, three stripped shots solid poly; the reviewer's
+   `cross11155.png`, 6x). Written into the run's table and the trace's comment.
+3. **Notes only**: chip 2 has a dark smudge on the west half of the leg x 11241 at y 3218-3224, just above the
+   pad; chip 1 is bright there. Confirmed (`px.py row 3221 11230 11252 3 metal,metal1,acid1b`). Written into the
+   run's table.
+
+The connections are the same before and after the fix:
+`tools/t.sh eof sameconn.py 93c89a94` ends `connections identical`;
+`.venv/bin/python tools/sameconn.py 93c89a94` ends `connections identical`.
+
+**Could not check, or weaker:** under the rails chip 2's stripped shot shows only fringes, so the rows there rest
+on the clean shot and the two metal shots (chip 1's fringed stripped shot agrees where it reads, but a residue blot
+hides the rows y 2684 and y 2727 under the second rail in it); the rails themselves and `tr1`'s poly south of
+y 3682 were not examined.
+
+Round 110: no findings that change a connection.
 
 ## Not done
 
