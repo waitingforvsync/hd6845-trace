@@ -5871,7 +5871,7 @@ D 14833,3733:14927,3779                # the last pull-down's box under the uppe
 C 14897,3757 s=16x16                   # its contact on the rail (ring in both metal shots, pits in the clean shot)
 M 14836,3766 x14924 w=48               # the upper rail's east end, edge lines y 3740 and y 3793, end x ~14926 (review round 105); drawn from x 14836; it runs on west: port
 N M 14880,3766 eof_r14900
-D 14833,3775:14849,3800                # the drain's strip south out of the rail (x 14832-14848 at y 3788: review round 105), on under the thin metal (port at y 3800)
+D 14833,3775:14849,3800                # the drain's strip south out of the rail (x 14832-14848 at y 3788: review round 105), on under the thin metal (on south: run 89, piece inv14845)
 N D 14845,3790 eof_w14845
 
 # ================================================================ run 89, pieces inv14845, t14700, w14604 (2026-12-05)
@@ -5890,7 +5890,7 @@ D 14833,3796:14849,3826                # the drain strip on south from run 88's 
 D 14825,3824:14897,3846                # the lobe under the thin metal (no contact of the metal)
 D 14823,3842:14851,3912                # the load strip: from the lobe south under the plate to the box under the lower rail
 P 14806,3854:14869,3905                # the load plate; channel x 14823-14851, 28 wide, 51 long
-P 14865,3854:14898,3878                # the plate's tab into the tie box
+?P 14865,3854:14898,3878               # the plate's tab into the tie box: NOT SEEN entering (review round 106): line x 14870, lighter stripe x 14872-14876, line x 14878-14880, no plain ground; the same at five copies of the build in this row, three of which tr1 draws ?P + ?B (Ambiguity 293)
 D 14878,3842:14896,3876                # the lobe's east end south into the tie box
 B 14874,3850:14900,3880                # the tie box (outline x 14870-14902, y 3850-3882)
 D 14823,3908:14884,3959                # the load's contact box under the lower rail (clean shot tan x 14827-14881, edges x 14821, x 14885)
