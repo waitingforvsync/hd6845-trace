@@ -6433,3 +6433,85 @@ B 13991,3680:14019,3704                # the buried-contact box (outline x 13992
 D 13994,3684:14016,3740                # the box's floor and the node's diffusion on south through the gap to the rail's edge: port
 D 13999,3716:14026,3740                # in the gap the node is wider than the box: plain x 14000-14024 between edge lines x 13991-13997 and x 14027-14030 at y 3728 (review round 111)
 N P 14001,3665 eof_w13995
+# ================================================================ run 95, pieces g13995, g13519 (2026-12-05)
+# What makes the two nodes that the VSYNC switch's inverters take (Not done item 1 after run 94): in tr1's cell 4
+# and cell 3 (one cell, 477-478 px apart) the node is the output of a gate under the row's upper rail:
+#   eof_w13995 = NOT(eof_w13945 | (eof_w14088 & rst_lat))        cell 4
+#   eof_w13519 = NOT(eof_w13468 | (eof_w13610 & cdp4_w10808))    cell 3
+# each marked by the tab of its own load's tie (Ambiguity 303). Under the rail one diffusion band: a VSS box with
+# a contact, gate A, the node, the gate of rst_lat (cell 3: cdp4_w10808), a series node, gate C, a second VSS box
+# with a contact. The node goes on south out of the rail as a strip, lies under tl4_w5068's thin metal (y 3833) as
+# a lobe with a small buried-contact box at its east end (Ambiguity 289's box: the load's tie), passes under a load
+# plate y 3852-3905 and ends in a contact box under the lower rail. The plate's east wing has a pad whose metal
+# (y 3876-3890) runs west over the plate of the cell's west gate (no contact) to a pad: the node's second way out.
+# Gate A's poly has a free north end, a foot west south of the rail and a column south that is the east wing of
+# the west gate's load plate (x 13880-13954 in cell 4: not read, port). Gate C's column comes from the track field
+# to the north (port). Survey: cache/scratch/eof/survey.md, "Run 95". Views cache/scratch/eof/r95/: d1 (5.4x),
+# c1, c2, e1, e2 (5.5x, four shots), m1, m2 (mosaics of the two cells), o1-o6 (overlays).
+# the two rails on west from run 94's ends (x 14240) across both cells: tl5_tracks.py h 3756 and h 3938,
+# x 13400-14250: no stretch of 25 px without metal in both chips (the longest, 23 px at x 13713-13736 on the upper
+# rail and 22 px at x 13894-13916 on the lower, are contact boxes: the rail's metal is bright beside them and the
+# clean shot protected); they run on west: ports
+M 13420,3766 x14244 w=48               # the upper rail (VSS by structure, Ambiguity 295)
+M 13420,3940 x14244 w=48               # the lower rail (VCC by structure)
+# --- piece g13995: cell 4
+D 13912,3738:14144,3771                # the band under the rail (row 3755: tan x 13939-13957, 13990-14029, 14059-14071, 14104-14143 between the three salmon gates; south edge line y 3772-3776 east of the node)
+D 13912,3734:13994,3780                # the west VSS box (tan x 13910-13958) and the band under gate A, to their south edge (dark line y 3780-3785)
+D 14104,3731:14144,3779                # the east VSS box (col 14124: tan y 3731-3779); a poly row y 3783-3800 lies against its south edge: not read, not drawn
+C 13926,3757 s=14x14                   # the west box's contact: green hole x 13920-13928 in the clean shot, bright centre x 13918-13934 between dark arcs in both metal shots
+C 14116,3750 s=14x14                   # the east box's contact: ring (14115,3750) in chip 2's metal shot, green hole y 3746-3752 and pits in the clean shot
+D 13988,3767:14022,3800                # the node on south under the rail (tan x 13993-14017 at y 3783), narrower than between the gates (x 13990-14029)
+D 13996,3796:14014,3820                # the strip in the open between rail and thin metal (chip 2 metal shot plain, blue 77-94; no line across it in chip 2's shots or chip 1's metal shot)
+D 13996,3816:14024,3850                # the lobe under tl4_w5068's thin metal (clean shot tan x 13996-14022, y 3816-3850; no contact of that metal)
+D 14020,3815:14041,3831                # the lobe's east end into the small box (interior tan x 14027-14040, y 3816-3829; its west side is a shallow line x 14024-14026, its other three sides a heavy frame)
+B 14026,3814:14042,3832                # the small box: the load's tie (Ambiguity 289's box)
+P 13962,3726:13983,3818                # gate A's column: free north end y ~3726 (field under the thin metals north of it), the gate under the rail (salmon x 13963-13981), on south to its foot; channel 42 wide, 21 long
+P 13937,3807:13983,3818                # its foot west (chip 2 metal shot orange y 3808-3816 from x 13938)
+P 13937,3807:13954,3852                # and south under the thin metal (salmon x 13938-13952, no hole, no pad): runs on south beside the block x 13897-13930: port
+P 14034,3670:14053,3792                # rst_lat's column on south from cdp4's piece (drawn to y 3675) to its foot y 3792; gate salmon x 14035-14050; channel 33 wide, 19 long
+P 14079,3660:14098,3800                # gate C's column from the north (orange in the open y 3650-3690: port) to its foot y 3800; gate salmon x 14080-14095
+D 13996,3846:14021,3914                # the load strip south from the lobe under the plate (single edge lines x 13990-13995 and x 14022-14026 across the plate) into the contact box
+P 13979,3852:14062,3905                # the load plate: west wing x 13979-13989, east wing x 14027-14062 with the pad; channel 25 wide, 53 long
+P 14050,3810:14062,3856                # the plate's tab north along the box's east side (free north end y ~3810; poly x 14049-14062 at y 3822)
+?P 14040,3816:14052,3830               # the tab into the tie box: NOT SEEN entering: one dark line of 8 px (x 14041-14048) between the box's interior and the tab's poly, no plain ground (Ambiguity 303)
+D 13907,3913:14021,3958                # the contact box under the lower rail (clean shot tan with pits; top edge line y 3913-3915 west of the strip, west edge line x ~13896-13900 across the rail)
+C 13955,3937 s=70x16                   # its contact: an elongated ring x 13905-14000 in both metal shots, pits in both stripped shots
+C 14042,3877 s=12x12                   # the pad on the plate's east wing: green hole in both chip-1 stripped shots, bright centre x 14036-14046 in both metal shots
+M 14030,3878 x14052 w=20               # the pad's metal
+M 13841,3883 x14042 w=14               # the metal y 3876-3890 west over the plate's west part, gate A's south column (no contact) and the block x 13897-13930 to a pad (13841,3880)
+P 13822,3862:13861,3899                # the west pad (poly bright x 13826-13858, y 3864-3894); its poly leaves west as a foot y 3876-3900: port
+C 13841,3878 s=12x12                   # ring and bright centre x 13832-13842 in chip 2's metal shot, green hole in the clean shot (tl5_tracks.py h 3883: 13841)
+N P 13972,3790 eof_w13945
+N P 14088,3700 eof_w14088
+N P 14044,3700 rst_lat
+# --- piece g13519: cell 3, the same build 477-478 px west (read at its own place: row 3755, rows 3822, 3832, 3884,
+# col 13497, tl5_tracks.py h 3883 / h 3756 / h 3938; mosaics m1, m2; overlays o3, o4, o6)
+D 13434,3738:13666,3771                # the band under the rail (row 3755: tan x 13451-13478, 13511-13550, 13583-13595, 13625-13664 between the three salmon gates)
+D 13434,3734:13516,3780                # the west VSS box and the band under gate A
+D 13626,3731:13666,3779                # the east VSS box
+C 13447,3757 s=14x14                   # the west box's contact (tl5_tracks.py h 3756: hole at x 13446; a dark pit and ring in both metal shots)
+C 13640,3750 s=14x14                   # the east box's contact (hole at x 13641)
+D 13510,3767:13544,3800                # the node on south under the rail
+D 13518,3796:13536,3820                # the strip in the open
+D 13518,3816:13546,3850                # the lobe under the thin metal (clean shot tan x 13518-13544 at y 3822)
+D 13542,3815:13563,3831                # the lobe's east end into the small box (interior x 13550-13562; west side a shallow line x 13546-13548)
+B 13548,3814:13564,3832                # the small box: the load's tie
+P 13484,3726:13505,3818                # gate A's column: free north end y ~3727 (col 13497), the gate under the rail (salmon x 13487-13502); channel 46 wide, 21 long
+P 13459,3807:13505,3818                # its foot west
+P 13459,3807:13476,3852                # and south under the thin metal (salmon x 13462-13476 at y 3832): port
+P 13556,3670:13575,3792                # cdp4_w10808's column on south from cdp4's piece (drawn to y 3675); gate salmon x 13559-13574
+P 13601,3660:13620,3800                # gate C's column from the north (port) to its foot; gate salmon x 13601-13616
+D 13518,3846:13543,3914                # the load strip under the plate into the contact box (edge lines x 13514-13518 and x 13546-13550 at y 3884)
+P 13501,3852:13584,3905                # the load plate; channel 25 wide, 53 long
+P 13572,3810:13584,3856                # the plate's tab north along the box's east side (poly x 13572-13583 at y 3822)
+?P 13562,3816:13574,3830               # the tab into the tie box: NOT SEEN entering: one dark line of 8 px (x 13564-13570), no plain ground (Ambiguity 303)
+D 13429,3913:13543,3958                # the contact box under the lower rail
+C 13477,3937 s=70x16                   # its contact: an elongated ring in both metal shots, pits in the clean shot
+C 13565,3877 s=12x12                   # the pad on the plate's east wing (tl5_tracks.py h 3883: hole at x 13565; ring and bright centre in both metal shots)
+M 13553,3878 x13575 w=20               # the pad's metal
+M 13365,3883 x13565 w=14               # the metal y 3876-3890 west over the west gate's plate and gate A's south column (no contact) to a pad (13365,3880)
+P 13346,3862:13385,3899                # the west pad; its poly leaves west: port
+C 13365,3878 s=12x12                   # ring and bright centre in both metal shots, green hole in the clean shot (hole at x 13365)
+N P 13494,3790 eof_w13468
+N P 13610,3700 eof_w13610
+N P 13566,3700 cdp4_w10808

@@ -315,8 +315,8 @@ tl4_w5068      M      8345-8350,2684           in   piece w5068e: from tc1's bus
 vcc            M      14925,3914-3962          -    piece inv14845: the same rail runs on east
 # (run 89's ports vss M (14836,3742-3790), vcc M (14800,3914-3962), eof_w14708 M (14660,3434-3446) and eof_w14604 D (14580-14636,3740) are no ports since run 90: the rails and the thin metal are drawn on west, and eof_w14604's gate group is drawn)
 # run 90: pieces nor14604, sela, selb, t14415, t14155 (eof_w14604 = NOR(eof_w14566, eof_w14652); the wide transistors T2 and T3 on eof_w14708)
-vss            M      14240,3742-3790          -    pieces nor14604, inv14149: the top-right row's upper rail, drawn x 14240-14924 (run 94: on west from x 14506, full width); it runs on west, not followed
-vcc            M      14240,3916-3964          -    pieces nor14604, inv14149: the top-right row's lower rail, drawn x 14240-14925 (run 94: on west from x 14590); it runs on west
+vss            M      13420,3742-3790          -    pieces nor14604, inv14149, g13995, g13519: the top-right row's upper rail, drawn x 13420-14924 (run 95: on west from x 14240 across tr1's cells 4 and 3); it runs on west, not followed
+vcc            M      13420,3916-3964          -    pieces nor14604, inv14149, g13995, g13519: the top-right row's lower rail, drawn x 13420-14925 (run 95: on west from x 14240); it runs on west
 # (run 90's ports eof_w14477 P (14383-14398,3628) and eof_w14149 P (14253-14267,3588) are no ports since run 94: both columns are drawn into their inverters' output boxes)
 # (run 90's ports eof_w14708 M (14140,3434-3446), eof_w14566 M (14230,3327-3339) and eof_w14652 M (14230,3283-3296) are no ports since run 91: the three metals are drawn on west)
 # run 91: pieces w14708w, w14708n, vsdrv, selaw, selbw (eof_w14708 to the small cell beside the die marking, where vsync_drv_in comes out; the two selects to pads west of the wide band)
@@ -333,5 +333,11 @@ c4l_l3         M      8345-8350,2554           in   piece c4l3e: from tc1's bus 
 c4l_l3         P      12126-12146,3650         out  piece c4l3s: the poly column's south end on tr1's port tr1_w12135 (P 12124-12146,3650): the input of tr1's gate B
 
 # run 94: pieces inv14149, inv14477, in14300, in14430 (the VSYNC switch's two other inputs: two inverters, and their inputs back to tr1's cells 3 and 4)
-eof_w13519     D      13514-13547,3740         in   piece in14300: the node of tr1's cell 3 south of the buried-contact box (13512-13538,3680-3704), on south under the row's upper rail between a gate column x 13486-13506 and cdp4_w10808's column x 13550-13570; its gates are not drawn
-eof_w13995     D      13994-14026,3740         in   piece in14430: the same node of tr1's cell 4 south of the box (13991-14019,3680-3704), between a gate column x 13963-13983 and rst_lat's column x 14033-14054; its gates are not drawn
+eof_w13945     P      13937-13954,3852         in   piece g13995 (run 95): gate A of the gate that makes eof_w13995 (tr1's cell 4): its column south of tl4_w5068's thin metal; it runs on south as the east wing of a poly x 13880-13954, y 3850-3905, by position the plate of the cell's west gate's load (not read)
+eof_w14088     P      14079-14098,3660         in   piece g13995: gate C of the same gate (in series with rst_lat's): its poly column from the track field to the north (orange in the open y 3650-3690; under the metals y 3594 and y 3637 without a contact, run 94), not followed
+rst_lat        P      14034-14053,3672         in   piece g13995: the gate in series with gate C: on cdp4's poly column (cdp4's port (14044,3675))
+eof_w13995     P      13822,3876-3899          out  piece g13995: the node's second way out: the west pad (13841,3880) of the metal y 3883 from the load plate's pad; its poly leaves west as a foot toward a column x 13780-13802 of the cell's west part (not read)
+eof_w13468     P      13459-13476,3852         in   piece g13519 (run 95): gate A of the gate that makes eof_w13519 (tr1's cell 3), as eof_w13945 in cell 4: runs on south as the east wing of a poly x 13402-13476 (not read)
+eof_w13610     P      13601-13620,3660         in   piece g13519: gate C of the same gate (in series with cdp4_w10808's): its poly column from the track field to the north, not followed
+cdp4_w10808    P      13556-13575,3672         in   piece g13519: the gate in series with gate C: on cdp4's poly column (cdp4's port (13560,3675))
+eof_w13519     P      13346,3876-3899          out  piece g13519: the node's second way out: the west pad (13365,3880) of the metal y 3883 from the load plate's pad; its poly leaves west (not read)
