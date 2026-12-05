@@ -66,7 +66,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   box of `tr1`'s gate C and shares that box's contact to the upper rail; both rails are drawn west onto `tr1`'s.
 - Full extraction with run 102: 2,490 nets, 5,032 transistors, 0 errors, 0 warnings; 1,172 of 1,516 equations
   firm; 996 uncertain items.
-- Review of run 102: round 122 (full), not yet recorded.
+- Review of run 102: round 122 (full, the three pieces, 16 images): no findings. Not checked by it: the load ties
+  and the metal over the two boxes (`?P`, `?M` stand: Ambiguity 315), a contact of `tl4_w5068` on the small tie box
+  (Ambiguity 289), chip 1's metal shot cell against cell by mosaic.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -18834,6 +18836,50 @@ over `c4l_l3`'s column (x 12126-12146) and the column x 12473-12491 at 4x (text 
 `tr1`'s and cell 2's own geometry.
 
 Round 121: no findings.
+
+### Round 122 (full review; run 102: pieces `g12564`, `gw12513`, `ge12693`: `tr1`'s cell 1)
+
+2026-12-05 15:00-15:22 UTC, one fresh reviewer (Claude Fable 5.2) on commit b89688dd; 16 images in
+`cache/scratch/eof/review-122/`. Region x 12296-12786, y 3645-3965.
+
+**Told to suspect:** that the geometry is a shifted copy of cell 2, so any difference of this cell would be missed
+(a contact, a cap where the copy has a column, an extra poly or diffusion); whether the column x 12429-12447 enters
+the box (12426-12456, 3680-3704); whether the cap on the box (12559-12587, 3680-3704) is free, and a contact of the
+metal y 3695-3713 on either box (four green patches inside its lines); the west end (one diffusion with `tr1`'s
+gate C's source box, one contact or two); the patches at x 12428 and x 12523 on the metal y 3876-3890; the feet of
+gate Y's, gate A's, gate X's and the second enable's columns (read at 2.7x only); gate X's and the second enable's
+columns as two polys; the third pull-down's diffusions as one with one gate, and the contact box under the lower
+rail as one box; the notch x 12759-12777 and its link.
+
+**Checked and found correct** (its report): the copy against cell 2 by mosaics at 2.6x in the clean shot and chip
+2's metal shot (`m1_*`, `m2_*`) and four-shot overlays of all quadrants (`q_*`): the only differences are the shared
+west end and three blemishes (chip 2 only at (12588,3766), chip 1 only at (12395,3943) and (12565,3762): no pit in
+the other chip's shots). The box (12426-12456, 3680-3704): the column is orange without a line from y 3654 to y
+3674 in both metal shots, then the ring, ground on both flanks at y 3672 (`z_westbox`, `px.py col 12438`). The box
+(12559-12587): a free cap, ground north (y 3652-3660), west and east (`z_nodebox`). The four green patches: all at
+the boxes' rims; the one at (12417-12424) is in all four cells in both chip-1 stripped shots (7 x 9 px here, 4 x 8
+in cell 2); `eof_hpair.py` finds no widening on x 12584-12680, where neither metal shot shows the metal's body (both
+edge lines on 95 of 97 columns in chip 2, 72 in chip 1, shifted pairs 0). The west end: one diffusion, flat tan
+from x 12282 to gate X, one oval ring and one dot (`z_westend`, 6x). The metal y 3876-3890: the patches at x 12428
+and x 12523 are edge rims 2-6 px wide that run past the metal, and the metal reaches both pads. The feet: gate Y
+ends at y ~3729 (green field y 3730-3733, no poly under the rail); gate A's north end is at y ~3726, its channel
+from y ~3740; gate X's and the second enable's feet end at y ~3797, with 10 px of ground before the top of the
+third pull-down's column. Gate X and the second enable: two polys at seven heights (y 3680-3794), field or diff B
+between. The third pull-down: neck, box and wire are one diffusion with one gate (the wire tan at y 3842 from
+x 12378 to x 12438, `z_sw`). The lower rail's box: one box (tan x 12474-12586 at y 3952), both strips enter. The
+notch and link (the link's 6 px bar at x 12762-12766 is the column's east edge). Also: field between node A and
+the west VSS box under the rail; the series node is diffusion; gate C's foot row is one poly; all nine contacts and
+pads; gate A's poly runs into the west gate's plate; no hole under the track y 3630-3645 on the five columns.
+
+**Findings:** none.
+
+**Not checked by it:** the three load ties (not seen entering here either: `?P` stands); the metal's body over the
+two boxes (`?M` stands); a contact of `tl4_w5068` on the small tie box (12594-12610, 3814-3832), which the photos do
+not exclude (Ambiguity 289; the same picture as cell 2); what the input columns are north of y 3645 (only their
+continuity across the seam was read); chip 1's metal shot cell against cell by mosaic (views and a difference map
+only).
+
+Round 122: no findings.
 
 ## Not done
 
