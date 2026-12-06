@@ -7404,3 +7404,97 @@ C 10139,17690
 M 10122,17675:10158,17706
 P 10125,17690 x10105 w=18              # its row west: port
 N P 9960,16259 eof_w16259
+
+# ============================================================================================
+# Run 108 (2026-12-06), pieces clr17690, tap16865, clr15826, bus14742: the clear eof_w16259 of run 107's latch,
+# followed from both its rows. One of them is a load; the other leads, by a pad, a metal on the track x 9228
+# (bc2's bc2_m16130, the clear of the cross-coupled pair under bc2's W rail), the track x 9099, line y 14742 of
+# bc1's 13-line bus, a poly hop under the three rails x 8320-8560 and the line's western metal, onto busl's
+# row of lc2_w8907 (the ripple counter's clear: lc2's inverter NOT lc2_w8474). Wiring only: no transistor.
+@alias lc2_w8907 bc2_m16130
+@alias lc2_w8907 eof_w16259
+# --- piece clr17690: the end pad's row on west (y 17681-17699) under the whole of run 106's leg y 17692, under
+#     six vertical metals and the wide metal x 9640-9690 (field on both sides: railprof.py 9645 9685 17630
+#     17750; no gate), to a pad with a contact (9509,17689) (ring and bright centre in both chips, green hole in
+#     the clean shot, pits in chip 2's stripped shot; field west of it). The pad's metal runs west on y 17693 to
+#     a corner (9228,17693) and north on x 9228: over bc4's rows y 17500-17620 and y 17070-17190 (bars of
+#     8-12 px, no pad), over the two large diffusions y 16782-16997 (no package's) and y 16434-16607 (piece
+#     cap16) without a ring, through a TAP pad with a contact (9227,16735), over bc4_m17040's row y 16640-16658,
+#     and onto bc2's metal M 9228,16100 y16160 (bc2_m16130) at its pad (9227,16130).
+#     The tap pad's poly row leaves east (y 16727-16745) under the thin metals x 9270, 9312, 9355 (no pad) and
+#     is the gate of a transistor on a strip x 9413-9443 beside bc2's W rail (a copy of the build of bc2's
+#     pull-down on bc2_m16130, 605 px north): that unit is not drawn, port at x 9402.
+P 10110,17690 x9512 w=18               # the row west, from run 107's stub
+P 9495,17675:9527,17704                # its west end pad
+C 9509,17689
+M 9493,17673:9527,17706                # the pad's metal
+P 9211,16721:9251,16753                # tap pad
+C 9227,16735
+M 9210,16719:9246,16753
+P 9245,16736 x9402 w=18                # its row east: port (the gate lies 11 px on)
+# --- piece clr15826: the same metal on north of bc2's pad (9227,16130): north on x 9228 to a corner
+#     (9228,15828), west on y 15828 to a corner (9098,15828), north on the track x 9099 (bars of 9-11 px at
+#     y 15507-15537 and y 15767-15797, no pad; this is the metal that turns east 25 px north of the corner
+#     (9097,15870) of piece in212's metal on the same track: R53) to a corner (9098,14743), where it turns
+#     west as line y 14742 of the bus (the pad (9092,14697) 45 px north is line y 14699's, another net), and
+#     west over four poly columns (bars) to an end pad with a contact (8597,14741).
+M 9509,17693 x9228 y15828 x9098 y14743 x8597 w=13   # one path, through bc2's metal M 9228,16100 y16160
+# --- piece bus14742: the pad's poly row runs west (y 14731-14749): 45 px in the open, then under the three
+#     rails x 8320-8560 over field (railprof.py on each rail: no gate), straight (it enters and leaves on the
+#     line of y 14740; line y 14699's hop 47 px north is straight too), to a pad with a contact (8251,14739),
+#     the east end of the bus line's western metal y 14743; that metal runs west to a pad with a contact
+#     (7792,14740), whose poly row runs west (y 14731-14749) under the wide verticals x 7662-7710 and
+#     x 7488-7537 (field: railprof.py) onto busl's row P 6377,14740 x7550 (lc2_w8907).
+P 8581,14725:8616,14754                # the eastern metal's end pad
+C 8597,14741
+M 8580,14724:8616,14757
+P 8590,14740 x8262 w=18                # the hop under the rails
+P 8236,14724:8274,14753                # pad at the west side of the rails
+C 8251,14739
+M 8234,14722:8270,14756
+M 8251,14743 x7792 w=13                # line y 14742's western metal
+P 7774,14726:7816,14753                # its west end pad
+C 7792,14740
+M 7775,14723:7812,14757
+P 7790,14740 x7540 w=18                # the pad's row west onto busl's row (its end x 7550)
+N M 8000,14743 lc2_w8907
+# --- piece tap16865: the tap pad (10094,16866)'s row on west (y 16856-16874) under run 106's metal x 10050 and
+#     the metals x 10000 and x 9964 (other nets; no pad) and 30 px in the open (x 9920-9950) to a gate on a
+#     strip x 9888-9920 east of bc2's E rail (bright salmon between tan above and below, under a thin metal
+#     x 9896-9904; the row ends as a cap at x 9876-9882, short of the rail's contact box): a pull-down gated
+#     by the clear. That unit is not drawn: port at x 9930.
+P 10065,16865 x9930 w=18
+# --- piece clr14699 (Not done item 3c: the clear bc2_w15565 of bc2's latch copy b, the latch that takes R6's
+#     match): line y 14699 of the same bus, the line next north of piece bus14742's and of the same build.
+#     busl's row of rst_c (P 6420,14697 x7550) runs on east (y 14688-14706) under the wide verticals x 7488-7537
+#     and x 7662-7710 (field: railprof.py) to a pad with a contact (7836,14697); the line's western metal
+#     y 14700 to a pad with a contact (8293,14696); a poly hop east under the three rails x 8320-8560 (field
+#     under each; straight) to a pad with a contact (8641,14697); the eastern metal to its end pad with a
+#     contact (9094,14697), 45 px north of the corner of piece clr15826's metal (another net); the pad's poly
+#     row east (y 14688-14706), 1,030 px under ten thin metals and bc2's four rails (field under each; no pad,
+#     no branch: eof_tee.py), to a pad with a contact (10135,14695); a metal east on y 14700 to a corner
+#     (10224,14700) and south on x 10224, 820 px without a bar, onto bc2's metal M 10226,15515 y15580 of the
+#     clear's pad (10226,15565). Wiring only.
+@alias rst_c bc2_w15565
+P 7540,14697 x7830 w=18                # busl's row on east from its drawn end x 7550
+P 7818,14683:7858,14712                # the line's west end pad
+C 7836,14697
+M 7819,14681:7855,14714
+M 7836,14700 x8293 w=13                # line y 14699's western metal
+P 8275,14681:8312,14711                # pad at the west side of the rails
+C 8293,14696
+M 8276,14679:8312,14713
+P 8300,14697 x8632 w=18                # the hop under the rails
+P 8623,14682:8660,14712                # pad at their east side
+C 8641,14697
+M 8624,14680:8660,14714
+M 8641,14700 x9094 w=13                # the eastern metal
+P 9075,14682:9112,14712                # its end pad
+C 9094,14697
+M 9077,14680:9112,14714
+P 9100,14697 x10128 w=18               # the pad's row east
+P 10120,14680:10152,14711              # its east end pad
+C 10135,14695
+M 10118,14679:10152,14712
+M 10135,14700 x10224 y15520 w=13       # metal east and south onto bc2's metal of the clear's pad
+N M 8000,14700 rst_c
