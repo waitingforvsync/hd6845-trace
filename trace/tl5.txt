@@ -472,7 +472,10 @@ C 5407,5237
 # y 3063-3082 to the pad (5364,3070) on T3. South of the gate VSS: under RC a region y 3124-3150
 # that runs on into the NOR's VSS box (5097-5140, 3148-3195; contact (5112,3168)), and east of
 # RC a wing y 3130-3147 (diffusion in the chip-2 stripped shot, field south and east of it).
-D 5068,3080:5136,3156
+D 5061,3080:5136,3147                 # run 7 (R42): was 5068-5136 x 3080-3156. In the gap between W and RC the box's west edge is the dark line x 5058-5062
+#                                       across the gate row and the VSS band in both metal shots (px.py row 3114 / 3138; absent on the node's row 3092 and on
+#                                       field, row 3156), and its bottom edge there the line y 3146-3150 (px.py col 5068)
+D 5097,3140:5136,3156                 # under RC on south into the NOR's VSS box: one tan diffusion in the clean shot down x 5105 and x 5125 (px.py col, y 3130-3176, no line); at x 5090 it ends at y ~3147
 D 5130,3084:5190,3147
 D 5152,3058:5192,3098
 B 5160,3060:5192,3094
@@ -525,7 +528,7 @@ B 5033,3054:5054,3077
 # edges of the two polys under it as dark lines; h_rc_metal.png, h_rc_acid1b.png 4x), out of the
 # strip west. Still vss by structure only.
 M 5104,5045 y5942 w=46
-M 5127,5912 x4967 w=60
+M 5127,5917 x4967 w=50                # run 7: was y 5882-5942 (w=60); the north edge is at y ~5892 (px.py col 5000 5864 5960 3: the clean shot is open khaki at y 5870 and protected only from y 5885; bare ground in chip 2 to y 5873)
 
 # ====================================================================
 # The rows under the foot, y 5400-5780: wiring only (no diffusion under any row: railprof.py 5088

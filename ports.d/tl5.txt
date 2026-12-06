@@ -38,7 +38,7 @@ rcs_mv   P  4967,5708-5727  ?    a row without a pad in the strip
 bd1_n2   P  4967,5751-5770  ?    a row without a pad in the strip; bus line x 5412
 rcs_x1   P  4967,5880-5900  ?    under RC's turned rail; bus line x 5107
 tl3_w3982   P  4967,5926-5946  ?    under RC's turned rail; bus line x 5063
-vss         M  4967,5882-5942  -    rail RC, turned west; vss by structure only
+vss         M  4967,5892-5942  -    rail RC, turned west; vss by structure only
 vss         M  5081-5127,2505  -    rail RC's north end on the wide metal band y 2180-2500 (not drawn by any block)
 c4l_gab   M  4967,5975-5989  ?    latch c's clear: T6's lower piece, the row y 5411, the metal x 5189
 
