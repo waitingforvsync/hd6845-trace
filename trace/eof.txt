@@ -7600,3 +7600,32 @@ D 9438,16703:9462,16715                # the strip's join to land 6' across the 
 P 9396,16727:9456,16745                # the clear's gate: the tap row of lc2_w8907 (piece clr17690, its end x 9402) on across the strip
 B 9402,16771:9440,16793                # buried contact of the lower node's row on the arm
 P 9290,16772:9426,16790                # the lower node's row west (port: it goes on to x 9262 and turns south)
+
+# ================================================================ Run 110 (2026-12-06), pieces en9313, en9270, q16781
+# Three wires of the two latches on the W rail (run 109's ports).
+# --- piece en9313: the second latch's enable is ck_out. Its thin metal runs on from y 16857 south on x 9314
+# (bars at the rows it crosses, no pad: tl5_tracks.py v 9314 16860 17300 and 17290 17612), turns east at
+# (9313,17605), lies lengthwise on a poly row y 17597-17613 for 290 px with no contact (no ring in either metal
+# shot: textmap.py 9300 17594 9420 17618 4 and 9416 17598 9612 17614 4; trap 13), turns south at (9596,17605) and
+# crosses the poly rows of the bottom bus to run 22's metal of the pad (9596,17909) on ck_out's line.
+@alias ck_out eof_w16604
+M 9313,16857 y17605 x9596 y17866 w=13
+# --- piece en9270: the first latch's enable bc2_m15997 is eof_w16040 (through eof_w17866's marks). bc2's thin
+# metal x 9312 (M 9312,16028 y16250) runs on south, bends west at y 16563 to x 9271, runs south lengthwise over the
+# lower node's upright (no contact: no pad, no ring, no hole; tl5_tracks.py v 9271 16575 17650), turns east at
+# (9271,17654) and south at (9553,17654) onto run 50's stub (M 9553,17866 y17800) of the pad (9553,17866).
+@alias eof_w16040 bc2_m15997
+M 9312,16250 y16563 x9271 y17654 x9553 y17800 w=13
+# --- piece q16781: the second latch's lower node eof_w16674 on from run 109's port (9290,16781): the row west to
+# x 9259, an upright south under the thin metal x 9271, a box (9254-9287, 16908-16953) in which the upright's end
+# and the west end of a row each lie on an island of diffusion (two dark lines and tan between: px.py col 9270
+# 16896 16966 3), and that row east to the W rail's edge (port: a gate under the rail, y 16946-16968). Upright and
+# row are joined only through the box: marked. Whether the island is one with the large diffusion west of it
+# (9060-9255, 16782-16997, not drawn) is not decided.
+P 9259,16772:9296,16790                # the row on west to the corner
+P 9259,16772:9281,16908                # the upright
+?P 9259,16906:9281,16921               # its end in the box
+D 9256,16912:9285,16950                # the island
+?B 9254,16908:9287,16953               # the box (buried contact)
+?P 9262,16942:9290,16961               # the row's west end in the box
+P 9284,16943:9462,16961                # the row east to the rail's west edge (port)

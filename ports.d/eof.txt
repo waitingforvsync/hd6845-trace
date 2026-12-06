@@ -121,7 +121,6 @@ vcc           M      10721-10771,14590        -    the east column's VCC rail on
 # (the port at M 8873-8889,15465 is gone: the metal is drawn on)
 ck_out        M      10245,17902-17918        in   onto the west end of trunks' ck_out #1 (M 10320,17908 x10230): the clock's driver is the clock block's buffer
 ck_out        P      8392,17898-17916         ?    the poly west of the pad (8424,17908) (seen to x 8312, where it turns north; another net's metal lies on it from x 8390 west)
-ck_out        M      9589-9604,17866          ?    the metal that ends on the pad (9596,17909) from the north (follower: west along y 17606, north on x 9315 to (9315,16818); not checked)
 ck_out        M      9762-9778,17866          ?    the metal that ends on the pad (9769,17910) from the north (follower: east along y 17649, north on x 10050, west, north on x 9965 to (9964,16950); not checked)
 # Pieces lat16, inv16 (run 19): the latch that ck_out's two pads enable, and the inverter on its data
 # Pieces lat15, cap16, w16693 (run 20): the upper latch copy, and the lower latch's two outputs on east
@@ -238,7 +237,6 @@ eof_ypd        P      3996,18247-18263          in   the poly row east of the fo
 # piece cap18b (run 49): the twin of cap18 on h_eq_r1_n; the bus line that leaves its pad east
 # piece ld566 (run 69): the port h_eq_r1_n D 10600,17484-17500 is gone (the band is drawn on east to the load: h_eq_r1_n = NOT h_eq_r1)
 vss            M      10548-10598,17054        -    pieces u17170, u17345: bc2's VSS rail, drawn over these two units (y 17054-17590); north of y 17054 another unit's contact area
-eof_w17866     M      9546-9560,17800          ?    piece bus2: the second metal of the pad (9553,17866), from the north (follower: to (9546,17645), west to (9266,17641)): not read
 rst_lat        P      10546-10598,17682-17698  out  piece rl (review round 63): the branch row east from rst_lat's column x 10355, under the VSS rail: the gate of an undrawn pull-down (rail diffusion with a contact (10560,17652) north of it, diffusion y 17705-17739 south of it)
 # piece u16303 (run 69): the port rst_lat P 10497-10640,16292-16314 is gone (the gate of the inverter eof_w16213 = NOT rst_lat)
 vcc            M      10722-10770,17120        -    piece u17170: bc2's VCC rail over the load's contact (10745,17165), drawn y 17120-17215 only; runs on north and south
@@ -363,9 +361,9 @@ eof_w16477     P      9866,16466-16484         out  piece q16477: the upper node
 lc2_w8907      P      9930,16856-16874         out  piece tap16865: the row of the tap pad (10094,16866), drawn west to here; 10 px on it is the gate of a pull-down on a strip x 9888-9920 east of bc2's E rail (the row ends as a cap at x 9876-9882): that unit is not drawn
 # run 109, piece lat2: the second latch on the W rail (the unit that row gates is drawn)
 eof_w16562     P      9392,16378-16398         in   piece lat2: the north arm of the "[" poly of the second latch's gate A; 8 px on it ends in a framed box (9400-9445, 16372-16410) on an arm of the node under the W rail at y 16357-16395: the unit between the two latches, not drawn (believed NOT bc2_w16035)
-eof_w16604     M      9307-9319,16857          in   piece lat2: the thin metal x 9313 of gates B' and D' on south (follower: corners (9324,17604) and (9596,17608) to this package's port ck_out M (9596,17866)): believed ck_out
+eof_w16040     M      9306-9318,16250          out  piece en9270 (run 110): onto bc2's thin metal of bc2_m15997 (M 9312,16028 y16250; bc2's port (9312,16250)): the first latch's enable is the bus line y 17866
 bc4_m17040     P      9372,16638-16656         out  piece lat2: the upper node's row west onto bc4's row (its port (9372,16649)), which runs to the pad (9184,16647)
-eof_w16674     P      9290,16772-16790         out  piece lat2: the lower node's row west; it goes on to x 9262, south as an upright x 9257-9279 to a box at about (9270,16930) and east as a row y 16942-16962 to the W rail: not drawn
+eof_w16674     P      9462,16943-16961         out  piece q16781 (run 110): the second latch's lower node's row at the W rail's west edge; under the rail a gate (y 16946-16968) of the unit below the latch, not drawn
 vss            M      9463-9513,16335          -    piece lat2: the W rail of bc2's centre block, drawn from bc2's end (its port (9488,16335))
 vss            M      9463-9513,17020          -    piece lat2: the same rail onto bc4's piece of it (M 9463,17020:9513,17250)
 lc2_w8907      M      9221-9235,16100-16160    in   pieces clr17690 and clr15826: the metal x 9228 is drawn through bc2's metal of bc2_m16130 (M 9228,16100 y16160) and its pad (9227,16130); bc2's ports (9228,16100) and (9228,16160)

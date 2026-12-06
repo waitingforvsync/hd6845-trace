@@ -314,10 +314,13 @@ item; the two latches' equations are marked by their ties as before). Open: what
 One of those two units is traced (2026-12-06, `notes/blocks/eof.md`, "Run 109"): a second latch of the same build
 on the west rail, 607 px south of the pair, upper node `bc4_m17040` (an input of `bc4`'s west NOR), lower node
 `eof_w16674` = NOT(`bc4_m17040` OR (`eof_w16522` AND `eof_w16604`) OR `lc2_w8907`), `eof_w16522` = NOT
-`eof_w16562` (marked: the ties, copied from the pair's). Its data, its enable and its lower node's wire end as
-ports. Believed from followers and views, not drawn: the data is the inverse of the first pair's `bc2_w16035` (a
-small unit between the two), the enable is `ck_out` and the first pair's enable `bc2_m15997` is `eof_w16040`
-(NOT `ck_out`), which would make the two a master and a slave that pass `bc2_w15739` on, cleared by `lc2_w8907`.
+`eof_w16562` (marked: the ties, copied from the pair's). Its data, its enable and its lower node's wire ended as
+ports at first; since "Run 110" the enables are drawn: the second latch's is `ck_out` (firm for the wire) and the
+first pair's `bc2_m15997` is the bus line y 17866, `eof_w16040` = NOT `ck_out` (marked as that line is). So the
+first pair is open while `ck_out` is low and the second while it is high. Believed, not drawn: the second's data
+is the inverse of the first pair's `bc2_w16035` (a small unit between the two), which would make the two a master
+and a slave that pass `bc2_w15739` on, cleared by `lc2_w8907`. The second's lower node gates one more undrawn
+unit under the same rail.
 
 ## Registers and writing
 
