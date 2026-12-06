@@ -90,11 +90,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   to a pad (9094,14697), a poly row east to a pad (10135,14695) and a metal to the clear's pad (no uncertain item).
 - Full extraction with run 108: 2,491 nets (three fewer: three placeholder names are aliases now), 5,047
   transistors, 0 errors, 0 warnings; 1,174 of 1,521 equations firm; 983 uncertain items (all unchanged).
-- Full extraction with run 107: 2,494 nets (six more), 5,047 transistors (eleven more), 0 errors, 0 warnings;
-  1,174 of 1,521 equations firm; 983 uncertain items (six more: the two load ties).
-- Review of run 107: round 127, one full review of the batch: no findings that change a connection (the upper
-  node's row ends under the rail's west margin and is not the wide band west of the rail, which is another poly:
-  notes corrected; one gate's end 8 px longer).
+- Review of run 108: round 128, one full review of the batch of five wiring pieces: no findings (two remarks on
+  the notes; not provable in the photos: the metal across the bar at each end pad's edge, Ambiguity 338).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10473,7 +10470,7 @@ box (tan from x 9860; ring (9835,16845)). `eof_tee.py h 16856 16874 9925 10060`:
 | pad with a contact, west of the rails | poly x 8236-8274, y 14724-14753; contact (8251,14739) | `r108_w2.png` (4.2x, four shots) |
 | the line's western metal | y 14743, x 7792-8251 | `tl5_tracks.py h 14742 7770 8270`: nothing between the two pads' rings; `follow.py 8200 14742 W --gap 16` ends on the pad; `px.py col 7900` and `col 8100` |
 | its west end pad with a contact | poly x 7774-7816, y 14726-14753; contact (7792,14740) | `r108_w1.png` (4.2x, four shots); Ambiguity 338 |
-| the pad's row west | y 14731-14749 to `busl`'s end x 7550 | `r108_o8.png` (3.6x): one band, salmon under the wide verticals and orange in chip 2's metal shot in the gaps; `railprof.py 7492 7533 14700 14780` and `7666 7706 ...`: poly over field; `eof_tee.py h 14731 14751 7545 7772`: none. `busl` drew its row 24 wide; it is 18 here |
+| the pad's row west | y 14731-14749 to `busl`'s end x 7550 | `r108_o8.png` (3.6x): one band, salmon under the wide verticals and orange in chip 2's metal shot in the gaps; `railprof.py 7492 7533 14700 14780` and `7666 7706 ...`: poly over field, and the same under the metal x 7578-7622 and the thin metal x 7749-7758 (`railprof.py 7582 7618 14675 14760`, `7744 7758 ...`; review round 128); `eof_tee.py h 14731 14751 7545 7772`: none. `busl` drew its row 24 wide; it is 18 here |
 
 #### Piece `clr14699`: line y 14699 from `busl`'s row of `rst_c` to `bc2_w15565` (x 7540-10250, y 14679-15520)
 
@@ -10486,7 +10483,7 @@ The same build as the line south of it, read with the same commands.
 | western metal | y 14700, x 7836-8293 | `tl5_tracks.py h 14699 7800 8320`; `px.py col 8000 14684 14716 2 metal` |
 | pad, hop, pad | contacts (8293,14696), (8641,14697); row y 14688-14706 | `r108_h1.png` (the pad (8293,14696) and the hop), `r108_n2.png` (the pad (8641,14697), its top right); `railprof.py` on the three rails, y 14672-14722: poly over field; `eof_tee.py h 14687 14705 8315 8620`: none |
 | eastern metal and end pad | y 14700, x 8641-9094; contact (9094,14697) | `tl5_tracks.py h 14699 8600 9120`; `r108_n1.png` (4.2x, four shots): the metal ends on the pad, the pad's poly leaves east |
-| the pad's row east | y 14688-14706, x 9100-10128 | `r108_b1.png` (1.15x), `r108_b2.png`, `r108_b3.png` (2.3x, no grid, three shots): one straight band in all three, under ten thin metals and `bc2`'s rails; `px.py row 14697 9100 10130 10 acid1b,acid`; `eof_tee.py h 14688 14706 9112 10118`: none; `railprof.py` for `9466 9506`, `9554 9594`, `9645 9685`, `9810 9858` at y 14670-14725: poly over field |
+| the pad's row east | y 14688-14706, x 9100-10128 | `r108_b1.png` (1.15x), `r108_b2.png`, `r108_b3.png` (2.3x, no grid, three shots): one straight band in all three, under ten thin metals and `bc2`'s rails; `px.py row 14697 9100 10130 10 acid1b,acid`; `eof_tee.py h 14688 14706 9112 10118`: none; `railprof.py` for `9466 9506`, `9554 9594`, `9645 9685`, `9810 9858` at y 14670-14725: poly over field. At x 9600-9688 the north edge of a metal foot lies on the row's centre line for 90 px with no contact (trap 13; review round 128: `px.py col 9645 14676 14722 3 metal,metal1,acid1,acid1b`, the row solid in both chip-1 stripped shots) |
 | east end pad, metal east and south | contact (10135,14695); y 14700 to (10224,14700); x 10224 south to `bc2`'s `M 10226,15515 y15580` | `r108_b4.png` (3.3x, four shots); `follow.py 10226 15500 N --gap 16`: corner (10222,14700), end (10132,14698); `tl5_tracks.py v 10224 14690 15530`: none; `px.py row 14900` and `15300` (bright x 10218-10230) |
 
 Seen and not drawn (other nets or other units): the two units that the clear's tap rows gate (above); the poly
@@ -20041,6 +20038,56 @@ Ambiguity 332); a break in the thin metal shorter than the 14 px dark bars; the 
 with a contact (9665,16358), feeding a load west of the VCC rail (`j1.png`).
 
 Round 127: no findings that change a connection.
+
+### Round 128 (full review; run 108: pieces `clr17690`, `tap16865`, `clr15826`, `bus14742`, `clr14699`)
+
+2026-12-06, reported 23:05 UTC after 15 minutes, one fresh reviewer (Claude Fable 5.2) on commit 3664a2a2; 28
+images in `cache/scratch/eof/review-128/`. A batch of five wiring pieces; regions: `clr17690` x 9205-10110,
+y 16150-17710; `tap16865` x 9930-10065, y 16856-16874; `clr15826` x 9080-9250, y 14730-16110 and the bus line to
+x 8597; `bus14742` x 7540-8616, y 14722-14757; `clr14699` x 7540-10250, y 14679-15520.
+
+**Told to suspect**: the two poly hops under the rails x 8320-8560 (a step or a swap of the two rows: trap 10);
+every pad a metal reaches from one side, for a metal that stops short (the bar, sliver and bar between the line
+and the pad's centre: traps 16, 30); the long row y 14697, read at 1.15-2.3x (trap 33); the tracks x 9098 and
+x 9228 as one metal each, other pads or contacts on them, the tap pad (9227,16735); the row y 17681-17699 under
+another net's leg and six metals, and the clean shot's rings on it (traps 2, 13); the two ports; the corner
+(9098,15828) against the corner (9097,15870), and the corner (9098,14743) against the pad (9094,14697).
+
+**Checked** (its report): both hops at 5.5x in both stripped shots (`hopW.png`, `hopE.png`) and by
+`tl5_tracks.py rows col` every 12 px: straight, the same order in and out. All nine end pads, the tap pad and
+`bc2`'s two pads at 5.5x in four shots (`padA`-`padG`, `pad16130.png`) with 1 px profiles: one build at each
+(the hole's wall, a sliver of 2-4 px of metal on the pad, a bar of 5-8 px at the poly pad's edge, then the
+line); the bars are black, never bare ground or orange, and field lies beyond every pad. The tap (9227,16735):
+a hole in both chip-1 stripped shots, the metal widened, bright metal directly outside the ring on both sides.
+The tracks x 9228, x 9098, x 10224 and all the bus metals by `tl5_tracks.py`, `follow.py --gap 16` both ways and
+a width scan: no break of 25 px or more, no T, no other pad; the bars are row crossings, solid in all three
+stripped shots. The corners: 20 px of bare ground between (9098,15828) and (9097,15870) (`corner15828.png`),
+bare ground between (9098,14743) and the pad (9094,14697) (`padD.png`). The row y 14697 from x 9100 to x 10128 at
+3.6x in four shots: one poly, orange in both metal shots in every open gap, joined to both pads; a centre-line
+scan of every drawn row finds no hole present in both chip-1 stripped shots. The row y 17690: the clean shot's
+rings at x 9578-9795 are absent from both chip-2 shots; no contact under the leg or at its corners. Both ports:
+each row becomes a gate on a strip as described (`port9402.png`, `tap16865.png`). The extraction: 2,491 nets,
+5,047 transistors, 0 errors; `unsure.py`: 0.
+
+**Findings**: none. Two remarks on the notes, neither a connection nor geometry, both checked by the tracer and
+written into the pieces' tables:
+
+1. The west rows (x 7550-7774) also pass under a metal x 7578-7622 and a thin one x 7749-7758, which the notes
+   did not name (`west7550.png`, `x7680.png`). Tracer: `railprof.py 7582 7618 14675 14760` and `7744 7758 14675
+   14760`: poly over field for both rows, field between and beside them.
+2. At x 9600-9688 a metal foot's north edge lies on the centre line of the row y 14697 for 90 px (trap 13); no
+   contact (`textmap.py 9590 14674 9704 14734 2 --acid`, `foot9645.png`: the row keeps its width, both chip-1
+   stripped shots solid). Tracer: `px.py col 9645 14676 14722 3 metal,metal1,acid1,acid1b`: metal from y 14700 in
+   chip 2, the row salmon y 14691-14700 in the clean shot and 195/148/103 at y 14700 in chip 1's fringed shot, no
+   hole.
+
+**Not checked** (its words, shortened): the metal's continuity across the outer bar of 5-8 px at each end pad
+rests on the pad's build and the bar's colour, and the photos cannot prove it (Ambiguity 338); some stretches of
+the tracks were read by the text tools only, not on views (x 9228 at y 15890-16090, 16160-16420 and 17200-17486;
+most of x 9098; x 10224; the mid-spans of the bus metals); the undrawn units beyond the two ports; `bc2`'s and
+`busl`'s own geometry.
+
+Round 128: no findings.
 
 ## Not done
 
