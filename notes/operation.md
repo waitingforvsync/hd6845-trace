@@ -311,6 +311,13 @@ clear two latches of the bottom-centre logic's centre block as well: the cross-c
 and a metal of 3,000 px down the block's west side; it also gates two units south of them that are not traced
 (`notes/blocks/eof.md`, "Run 108": firm for the wire, about 6,400 px from the left bus field with no uncertain
 item; the two latches' equations are marked by their ties as before). Open: what the bottom-left unit is.
+One of those two units is traced (2026-12-06, `notes/blocks/eof.md`, "Run 109"): a second latch of the same build
+on the west rail, 607 px south of the pair, upper node `bc4_m17040` (an input of `bc4`'s west NOR), lower node
+`eof_w16674` = NOT(`bc4_m17040` OR (`eof_w16522` AND `eof_w16604`) OR `lc2_w8907`), `eof_w16522` = NOT
+`eof_w16562` (marked: the ties, copied from the pair's). Its data, its enable and its lower node's wire end as
+ports. Believed from followers and views, not drawn: the data is the inverse of the first pair's `bc2_w16035` (a
+small unit between the two), the enable is `ck_out` and the first pair's enable `bc2_m15997` is `eof_w16040`
+(NOT `ck_out`), which would make the two a master and a slave that pass `bc2_w15739` on, cleared by `lc2_w8907`.
 
 ## Registers and writing
 
