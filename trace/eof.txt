@@ -7518,6 +7518,9 @@ M 9640,16160:9686,17100                # M rail, likewise (x 9640-9683 by tl5_tr
 D 9458,16515:9503,16741                # the column: land 5', X1', X2', land 6'
 C 9473,16524
 C 9480,16714
+D 9433,16533:9460,16663                # review round 129: the active area runs west to x 9433 from land 5' to the upper node
+                                       # (gates A' and B' are about 70 wide); gate C's west end x 9452 has field beyond it
+D 9433,16795:9460,16937                # likewise from the lower node's arm to land 7' (gates D' and E')
 P 9350,16378:9372,16572                # gate A's poly: the "[", its upright under the thin metal x 9357 (no contact)
 P 9350,16378:9392,16398                # north arm east (port: a framed box at x 9400-9445 follows)
 P 9350,16551:9524,16569                # south arm: gate A'
@@ -7543,7 +7546,7 @@ M 9600,16602 y16804 w=12               # output metal south to the pad of the fo
 ?B 9538,16599:9564,16627               # tie (buried contact), as the master's
 D 9412,16623:9460,16654                # arm west, to under the box
 B 9402,16637:9440,16659                # buried contact of the row's end on the arm
-P 9372,16638:9426,16656                # the row west, onto bc4's row (its end x 9372): bc4_m17040
+P 9366,16638:9426,16656                # the row west, onto bc4's row (its end x 9372; 6 px of overlap: review round 129): bc4_m17040
 N D 9480,16642 bc4_m17040
 P 9507,16491:9529,16557                # gate A's branch north: the pull-down's gate
 D 9500,16508:9540,16539                # channel, from land 5's east edge
@@ -7592,7 +7595,8 @@ D 9552,16725:9566,16749                # the block's tip under the box
 D 9413,16703:9443,16763                # the west strip under the thin metal x 9420
 D 9428,16757:9438,16797                # its foot
 D 9412,16771:9462,16801                # arm: east to the node, west under the box
-?D 9438,16703:9462,16715               # the strip's join to land 6' across the gap, as the master's
-P 9402,16727:9456,16745                # the clear's gate: the tap row of lc2_w8907 (piece clr17690) on across the strip
+D 9438,16703:9462,16715                # the strip's join to land 6' across the gap (the master's is ?D; here it reads as the arm at y 16786
+                                       # and not as the field at y 16760 in three stripped shots: review round 129)
+P 9396,16727:9456,16745                # the clear's gate: the tap row of lc2_w8907 (piece clr17690, its end x 9402) on across the strip
 B 9402,16771:9440,16793                # buried contact of the lower node's row on the arm
 P 9290,16772:9426,16790                # the lower node's row west (port: it goes on to x 9262 and turns south)

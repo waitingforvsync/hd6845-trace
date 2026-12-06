@@ -88,7 +88,6 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   The net gates two more units, not drawn (ports at (9402,16736) and (9930,16865)). **The clear `bc2_w15565` of the
   latch that takes R6's match is `rst_c`**: the next line of the same bus, y 14699, from `busl`'s row of `rst_c`
   to a pad (9094,14697), a poly row east to a pad (10135,14695) and a metal to the clear's pad (no uncertain item).
-- Review of run 108: round 128, one full review of the batch of five wiring pieces: no findings.
 - **Run 109** ("Run 109" under Logic; piece `lat2`, eleven transistors): **the unit beside the W rail that the
   clear gates is a second latch**, a copy of `bc2`'s pair 607 px south: upper node `bc4_m17040` =
   NOT((`eof_w16562` AND `eof_w16604`) OR `eof_w16674`), lower node `eof_w16674` = NOT(`bc4_m17040` OR
@@ -96,7 +95,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   the master's). Its data, enable and lower node end as ports; by the followers the enable is `ck_out` and the
   master's enable `bc2_m15997` is `eof_w16040`, so the two would be a master and a slave (believed).
 - Full extraction with run 109: 2,497 nets (six more), 5,058 transistors (eleven more), 0 errors, 0 warnings;
-  1,174 of 1,524 equations firm; 993 uncertain items (ten more: the copy's ties).
+  1,174 of 1,524 equations firm; 992 uncertain items (nine more: the copy's ties).
+- Review of run 109: round 129, one full review: no findings that change a connection (the active area under
+  four gates is wider than drawn; two rows lengthened to overlap; the strip's join to land 6' reads present).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10518,7 +10519,7 @@ with it low the pair holds; `lc2_w8907` high clears the lower node.
 
 | What | Where | Evidence |
 |---|---|---|
-| The body is the master's | lands 5', 6', 7' with contacts (9473,16524), (9480,16714), (9476,16897); gates A' y 16556-16568, B' y 16600-16612, C' y 16672-16683, D' y 16808-16821, E' y 16851-16879 under the rail | `railprof.py 9466 9510 16330 17025` against `railprof.py 9466 9510 15900 16335`: the same series of diffusion and gates, 607 px apart; `px.py col 9485` at y 16740-16782 and y 16133-16175: the field between land 6 and the node is the same in both. Overlays of the moved lines: `r109_a1.png`, `r109_a2.png` (clean, 3.9x), `r109_m1.png`, `r109_m2.png` (metal, 3.9x): every land, band, load block, box and contact ring under its outline; the final lines `r109_o1.png`, `r109_o2.png` |
+| The body is the master's | lands 5', 6', 7' with contacts (9473,16524), (9480,16714), (9476,16897); gates A' y 16556-16568, B' y 16600-16612, C' y 16672-16683, D' y 16808-16821, E' y 16851-16879 under the rail; the active area runs west of the rail to x 9433 from land 5' to the upper node and from the lower node's arm to land 7' (review round 129) | `railprof.py 9466 9510 16330 17025` against `railprof.py 9466 9510 15900 16335`: the same series of diffusion and gates, 607 px apart; `px.py col 9485` at y 16740-16782 and y 16133-16175: the field between land 6 and the node is the same in both. Overlays of the moved lines: `r109_a1.png`, `r109_a2.png` (clean, 3.9x), `r109_m1.png`, `r109_m2.png` (metal, 3.9x): every land, band, load block, box and contact ring under its outline; the final lines `r109_o1.png`, `r109_o2.png` |
 | VCC lands | (9638-9691, 16465-16575) with contacts (9666,16497), (9664,16545): the load of the inverter; (9635-9691, 16633-16757) with contact (9660,16655): both other loads | `r109_v1.png` (4.5x, metal and clean): tan rectangle, two specks, a ring at (9660,16545) |
 | **Gate A' has no pad** (the master's is at (9356,15955)) | its row y 16551-16569 is the south arm of a "[" of poly: upright x 9350-9372 from y 16378 to y 16572, north arm y 16378-16398 east to a framed box at x 9400-9445 | `r109_p1.png` (4.4x, four shots), `r109_p2.png` (3.6x, three shots): salmon upright in the clean shot and orange in chip 2's stripped shot, no pad box, no hole; `px.py col 9360 16300 16580 10`: clean shot 214/155/107 (protected poly) from y 16390 to y 16560, pink field north of y 16380. The thin metal x 9357 lies on the upright lengthwise (trap 13): `tl5_tracks.py v 9358 16380 16600`: no break, no hole in the clean shot. The box at the arm's end is on an arm of the node under the rail at y 16357-16395 (the unit between the two latches, not drawn): port |
 | Gate B' and gate D' | pads (9313,16605) and (9313,16822) on a thin metal x 9313 whose **north end** is the first pad | `r109_p1.png`: ring in both metal shots, green centre in the clean shot, bare ground north of the pad; `r109_w3.png` (2.6x): the second pad's ring and box; `tl5_tracks.py v 9314 16620 16805`: no break, no hole. South of the second pad the metal runs on (port) |
@@ -10530,8 +10531,8 @@ with it low the pair holds; `lc2_w8907` high clears the lower node.
 | Rails | W rail x 9463-9513 from y 16335 (`bc2`'s end) to y 17020 (`bc4`'s start); M rail x 9640-9686 from y 16160 to y 17100 | `tl5_tracks.py v 9488 16330 17025`: no metal in both chips only for 8-12 px (edges) and at y 16887-16931 (land 7's contact); `tl5_tracks.py v 9668 16150 17105`: gaps of 37-54 px at y 16220-16260, 16345-16382, 16641-16695, 16949-16991, each at a contact of a VCC land; `tl5_tracks.py h` at nine heights: the M rail's metal is x 9640-9683 |
 
 **Copied with the master's marks, not read better here**: the three ties (`?B` at (9538-9564, 16599-16627),
-(9548-9568, 16455-16475), (9532-9562, 16721-16748)) and the strip's join to land 6' (`?D` 9438-9462, 16703-16715):
-the boxes are at their places in the clean shot (`r109_a1.png`, `r109_a2.png`), and no more can be said of them
+(9548-9568, 16455-16475), (9532-9562, 16721-16748)); the strip's join to land 6' (9438-9462, 16703-16715), `?D`
+in the master, is firm here (review round 129). The boxes are at their places in the clean shot (`r109_a1.png`, `r109_a2.png`), and no more can be said of them
 than of the master's (Ambiguity 340).
 
 **What the neighbours are (seen, not drawn; next pieces).** The pair is the second latch of a chain:
@@ -14195,8 +14196,9 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    607 px north; the one east of the E rail is a mirrored copy by `findcell.py` (0.71) and is not drawn.
 340. **The second latch's ties are copied with the master's marks** (run 109, piece `lat2`): three `?B` (the load
    ties at (9538-9564, 16599-16627) and (9532-9562, 16721-16748), the inverter's tie and exit at (9548-9568,
-   16455-16475)) and one `?D` (the west strip's join to land 6' at (9438-9462, 16703-16715)). Each box is at its
-   place in the clean shot; what is inside is no clearer than in `bc2`'s pair. All three equations depend on them.
+   16455-16475)). Each box is at its place in the clean shot; what is inside is no clearer than in `bc2`'s pair
+   (the west strip's join to land 6' at (9438-9462, 16703-16715), `?D` in the master, reads present here and is
+   drawn firm: review round 129). All three equations depend on them.
    Also: the thin metal x 9357 lies lengthwise on the upright of gate A's poly for 190 px and the thin metal
    x 9270 on the lower node's upright (not drawn); no contact seen (no pad, no hole, no widening).
 ## Review
@@ -20161,6 +20163,58 @@ most of x 9098; x 10224; the mid-spans of the bus metals); the undrawn units bey
 `busl`'s own geometry.
 
 Round 128: no findings.
+
+### Round 129 (full review; run 109: piece `lat2`)
+
+2026-12-06, reported 23:40 UTC after 16 minutes, one fresh reviewer (Claude Fable 5.2) on commit d9809c87; 31
+images in `cache/scratch/eof/review-129/`. One cell, eleven transistors, x 9290-9700, y 16335-17020.
+
+**Told to suspect**: whether the unit is the master's build part for part, the lower half above all (the strip
+x 9413-9443 with its foot and arm, the block east of the rail, the foot gate, gates D' and E' in series); gate A's
+"[" poly under the thin metal x 9357 (trap 13) and no pad at (9357,16562); the pad (9313,16605) as the north end
+of its metal; the two framed boxes as buried contacts and their rows (no contact under the four thin metals, the
+row y 16772-16790 really on the lower node's arm); the clear's gate with diffusion on both sides; the rails drawn
+from text tools; anything of the unit left out.
+
+**Checked** (its report): the copy by mosaics at 0,0 and 0,607 in the clean and the metal shot (`mo_*.png`),
+`railprof.py` and paired profiles (columns 9485, 9530; rows 16840/16233, 16884/16277, 16561/15954): part for
+part; D' and E' in series, field at row 16840 between their node and the block; all three equations reproduced.
+The upright: no pad or contact (`tl5_tracks.py v 9358`: no bar from y 16380 to y 16568; three stripped shots
+solid; `w1a-c.png`; a blemish of chip 2 at (9358,16505) is in no other shot; `eof_tee.py`: no branch). The pad
+(9313,16605): the metal's north end, 24 px of bare ground to the bend (`w2a.png`, text map); both pads real, the
+metal unbroken between them. Both boxes as the master's (rows 16647, 16781, 16040), no hole, no widening of the
+metal x 9420; both rows one poly into their box with no contact under any crossing metal (`w3row.png`, both
+chip-1 stripped shots solid). The pads (9420,16469), (9407,16869), (9597,16602), (9597,16804): real; field
+between the plate and the foot pad. The clear's gate: salmon over tan on both sides (column 9424). The rails:
+continuous (`tl5_tracks.py` on three or four columns each; the bar y 16320-16336 is a contact ring and a gate
+edge, `railjoin.png`); the three land contacts and the three VCC contacts real. Nothing of the unit left out
+(`all1.png`, `all2.png`; `opendiff.py`: none). It adds: the master has a blind poly stub with a box at
+(9390-9440, 16160-16190), undrawn in `bc2` and joined to nothing.
+
+**Findings**: three, all geometry only, all checked by the tracer and fixed.
+
+1. **The active area is wider than the drawn column**: it runs west to x about 9433 at land 5' (y 16533-16548),
+   the node between gates A' and B', the node between D' and E' and land 7' (clean shot, `px.py row`: tan there,
+   pink and open ground on the field rows 16515, 16674, 16690); gate C's west end x 9452 has field beyond. The
+   master reads the same. Tracer: `textmap.py 9424 16506 9466 16622 3` and `9424 16798 9466 16905 3`: diffusion
+   values from x 9430 at those heights and a dark line at x 9433-9436 under the rows of gates D' and E'.
+   Confirmed; two rectangles added (`D 9433,16533:9460,16663`, `D 9433,16795:9460,16937`): gates A', B', D', E'
+   are about 70 wide. No connection changes.
+2. **Two rows met their neighbours' ends with no overlap** (at x 9372 `bc4`'s row, at x 9402 run 108's row; the
+   extraction joined both). Each now overlaps by 6 px.
+3. **The `?D` join (9438-9462, 16703-16715) reads present** in all four shots against the arm at y 16786 and the
+   field at y 16760 (`join.png`). Tracer: `px.py row` at y 16708, 16760, 16786 in the three stripped shots: the
+   join has the arm's colours in each (chip 1's fringed shot 157/164/97 against 148/155/91, the field 91/59/42).
+   Confirmed; drawn firm here (the master's stays `?D`: proposed to `bc2` in the handoff).
+
+`tools/t.sh eof sameconn.py d9809c8`: `connections identical` (1245 nets, 2174 transistors before and after).
+`.venv/bin/python tools/sameconn.py d9809c8`: `connections identical` (2497 nets, 5058 transistors).
+
+**Not checked** (its words, shortened): the insides of the three `?B` tie boxes (the frames are at all three
+places); the body of the metal x 9420 over the two boxes (its edge lines only); where the ports lead;
+`tools/ports.py` would not run for it.
+
+Round 129: no findings that change a connection.
 
 ## Not done
 
