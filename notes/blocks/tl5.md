@@ -36,7 +36,7 @@ inverter at the top (hand-traced), a NOR, three latches and two inverters (mirro
 signals in from `tl4`'s strip, **the thin metal W** over the column, **every track T0-T10 to both
 its ends**, **the foot** (y 5045-5440: no device), **the eight rows under it** (y 5447-5770) and
 **the poly bus going south** (y 5880-6350): wiring, no transistor south of y 5045. RC is drawn
-from the wide metal band at y 2505 to where it leaves west at y 5882-5942 (`vss` by structure
+from the wide metal band at y 2505 to where it leaves west at y 5892-5942 (`vss` by structure
 only: the band is not drawn by any block). **Latch b's enable is `tl4`'s `tl4_w4068`** (drawn
 join, all metal; `tl4_w4068` is now an alias of it) and **the clear of latches a and b is
 `tl4`'s `rst_a`** (drawn join: the row y 2940 to the north pad of the track x 4537;
@@ -125,7 +125,7 @@ pieces; a piece ends on a pad or plainly.
 | x 4967-5210, y 5045-5440 | **the column's foot**: RC and the tracks over bare field; W's south pad (5038,5237) with its row east to the pad (5407,5237) | traced: no device |
 | x 5200-5683, y 2540-5800 | the bus field: rows of the column to pads on the tracks, rows that pass east out of the strip, the pads (5623,4437), (5666,4480), (5580,4521) of three rows from the east (north ends of T9's, T10's and T8's south pieces) | traced, except T10's north part (y 3654-4402) |
 | x 4967-5683, y 5400-5780 | **the rows under the foot**: eight poly rows from the west edge (`bw`'s `rc_stepreq_n` row y 5585 the fourth), one more between two pads (y 5411); six pads at x 5493/5538, three nested corners of T8-T10 | traced: wiring |
-| x 4967-5683, y 5780-6350 | **the poly bus going south** (ten vertical polys x 5063-5497), RC's turn west (y 5882-5942), the metal x 5189 and its turn west (y 5982), the south pads of T0 (5148,6108) and T3 (5363,6108), the metal x 5627 to the pad (5667,6150); `amrw`'s four counter lines and their pads, `trunks`' pads of T1/T2, `tla`'s `rcs_e4` line (theirs) | traced: wiring |
+| x 4967-5683, y 5780-6350 | **the poly bus going south** (ten vertical polys x 5063-5497), RC's turn west (y 5892-5942), the metal x 5189 and its turn west (y 5982), the south pads of T0 (5148,6108) and T3 (5363,6108), the metal x 5627 to the pad (5667,6150); `amrw`'s four counter lines and their pads, `trunks`' pads of T1/T2, `tla`'s `rcs_e4` line (theirs) | traced: wiring |
 
 ## Logic
 
@@ -171,7 +171,7 @@ and a green hole on a salmon pad in the clean shot; where a metal "ends" on a pa
 beyond is bare in the metal shot and khaki (never under metal) in the clean shot. The rows
 that leave east were looked at at x 5610-5690 (`pc3.png`): constant width, no pad.
 
-**Rails.** RC is drawn from y 3140 to its turn west at y 5882-5942 (looked at on `n_m.png`, `a_m.png` and the
+**Rails.** RC is drawn from y 3140 to its turn west at y 5892-5942 (looked at on `n_m.png`, `a_m.png` and the
 overlays, and south of y 5045 as in the section on the foot; it runs on north unbroken into a
 large undrawn metal at y 2200-2500) and is named `vss` **from structure** (it
 carries the pull-downs' boxes); RB is `tl4`'s (drawn here only y 3232-3772, where `tl4` has not
@@ -385,15 +385,15 @@ test in both metal shots and the clean shot's green holes, and for a field of ro
 
 **The foot (y 5045-5440).** RC runs on south over bare field; no box, no contact, no poly but W's
 row y 5237. Then RC crosses the eight rows and `tla`'s `rcs_e4` row (y 5838-5857), and at
-y 5882-5942 turns west as one rail about 60 px wide, out of the strip, with two polys under it.
+y 5892-5942 turns west as one rail about 50 px wide, out of the strip, with two polys under it.
 
 | Item | Reading | Seen |
 |---|---|---|
 | under RC, y 5050-5440 | field: olive 140/146/106 without a dark line, against tan 192/161/137 on the VSS box at y 5000 | `px.py col 5105 5000 5450 10 acid1b,metal,metal1`; `f_foot.png` |
 | RC's dark specks (5090,5165), (5088,5280), (5110,5335), (5105,5370) | on the metal only: nothing under them in the clean shot (no box, no speck) | `f_foot.png`, two shots |
 | under RC at the rows | every row is poly over field (no diffusion between the rows) | `railprof.py 5088 5122 5030 5830` |
-| RC's turn | the rail's west-going part is metal from y 5882 to y 5942 at x 5000 (bare ground 160-172/142/86 at y 5868-5872 and from y 5956; the dark lines at y 5880-5892, 5900-5904, 5924 and 5940-5944 are the edges of the two polys under it; the clean shot is pink or cream, never open, from y 5872 to y 5948); its outer corner at (5128,5945) | `px.py col 5000 5856 5960 4 metal,metal1,acid1b`; `row 5920 5060 5150 5`; `h_rc_metal.png`, `h_rc_acid1b.png` 4x |
-| RC's supply | still **by structure only**: the rail leaves the strip west at (4967, 5882-5942) into `tl4`'s strip, where nothing is drawn | |
+| RC's turn | the rail's west-going part is metal from y 5882 (run 7: from y ~5892, the poly row under its margin begins at y 5880) to y 5942 at x 5000 (bare ground 160-172/142/86 at y 5868-5872 and from y 5956; the dark lines at y 5880-5892, 5900-5904, 5924 and 5940-5944 are the edges of the two polys under it; the clean shot is pink or cream, never open, from y 5872 to y 5948); its outer corner at (5128,5945) | `px.py col 5000 5856 5960 4 metal,metal1,acid1b`; `row 5920 5060 5150 5`; `h_rc_metal.png`, `h_rc_acid1b.png` 4x |
+| RC's supply | still **by structure only**: the rail leaves the strip west at (4967, 5892-5942) into `tl4`'s strip, where nothing is drawn | |
 
 **The rows under the foot (y 5400-5780).** Eight poly rows cross the west edge and run straight
 east under RC, the metal x 5189 and the tracks. None crosses a diffusion.
@@ -870,6 +870,49 @@ only at (5038,3603). Not checked: latch c's lower tie box and gate row beyond th
 lists; the trace's geometry beneath W (not re-read); chip 1's fringed shot decided nothing by itself.
 
 Round 6: no findings.
+
+### Run 7: the re-reads R43, R46, R42, R39, R61 (pieces `r43`, `r46`, `r42`, `r39`, `r61`)
+
+Round 7 (full review of the batch of five re-read pieces, 2026-12-06 10:54 -0600, one fresh agent on Claude Fable
+5.2, at commit 7638d50; 21 images in `cache/scratch/tl5/review-7/`). Two geometry items had changed since 0f3be01
+(the top inverter's box, RC's turned rail). Told to suspect: the gap between W and RC classed as field from edge
+lines and not colour (any diffusion through the gap under a gate poly; the third pull-down row y 3568-3588 in the
+gap; the two poly ends in the lower unit, one poly or two); the top inverter's new west edge x 5061 and the stub
+`D 5097,3140:5136,3156`, and its gate row's west end against W; T5's pad (5451,5759) against the row y 5708-5727;
+the pads (5190,6065), (5232,6105) northward; any stub, pad or box beside RC or W without an outline; whether a tie
+box could be a poly end beside the strip; the two `sameconn.py` commands.
+
+Checked: both `sameconn.py 0f3be01` commands (`connections identical`: 934 nets, 1669 transistors alone; 2494,
+5047 with every file); r46 at all three latches (the third pull-down's poly crosses the gap on field, the stack's
+edge line under RC at x 5085-5088 in three shots and absent on the node rows; the two poly ends of the lower unit
+8 px of plain ground apart; no further diffusion or transistor: `a_pd3.png`, `a_lowgap.png`); r42 (the top
+inverter's west edge x 5058-5061, bottom edge y 3147-3150, one tan area under RC into the NOR's VSS box, the gate
+poly's end at x ~5046 with no contact to W, field north of y 3078 under RC: `ti_4.png`, `ti_north.png`; the
+`tl5_inv` copies, the latches' inverter gates and the turned rail, y ~5890-5942, as drawn); r43 (all thirteen pads
+end their poly, field or plain ground on every side: `t5pad.png`, `southpads.png`, column profiles for the rest);
+r39 (latch b's stub ends at x ~5207-5210, pink field under T0 beyond; the clear rows stop at x ~5142-5148 with
+flat diffusion under RC; nothing undrawn along RC: `sw0`-`sw5.png` at 2.2x, `tools/opendiff.py`, `rdp3_cmp.py`
+across the latch copies); r61 (all four ties pass the flank test; at the lower ties the poly reaches the box's top
+band from the north under W).
+
+No finding. Two observations, neither in the changed items, neither an error of the trace (checked by the tracer:
+`px.py row 3486 5074 5108 2 metal,metal1,acid1b --r 0`, rows 3963, 4440; `px.py pt 5038,3600 5038,4077 5038,4554
+metal,metal1,acid1b,acid`):
+
+- The upper stack's west edge between its gates is the line x 5096-5100 at all three latches (chip 2 red 66-100,
+  chip 1 34-61), where the mirrored cell has x 5093: 4-6 px, the cell's tolerance, pink field west of it either
+  way. "Run 7", piece `r46`, said x 5085-5088 for both units; corrected there (5085-5088 is on the third
+  pull-down's rows and at the lower unit).
+- The dark patch on W at x 5030-5045, y 3590-3611 in chip 2 only (71/34/21 at (5038,3600) against 215/138/55 in
+  chip 1 and 213/198/90 at latch b) is round 6's blemish at (5038,3603): no ghost in either stripped shot.
+
+Not checked: poly inside a buried contact's top band; the gap's ground by colour (edge lines only, as the run
+did); the sweep above 2.2x; the eight row-end and north pads and the top inverter's tie by view (profiles and
+matrices only). A caution it gives on a shared tool: `tools/railprof.py` calls y 3019-3041 under RC "diffusion",
+which is a khaki stripe along the rail's centre in the clean shot (x ~5098-5112) with pink field at x 5092, 5118
+and 5130.
+
+Round 7: no findings.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
@@ -1565,7 +1608,9 @@ metal shots (`tl5_mat.py metal r 5040 5100 3 3384 3660 3`, `... 3660 3800 3`, th
   gates (latch a, chip 2: 59-96 on y 3702-3774; 79-107 on the third pull-down's rows y 3567-3585; latch b 50-117,
   latch c 36-118; chip 1 the same at x 5088: 33-73), **and is absent on the rows where the node's diffusion does
   cross the gap** (y 3540-3552: 218-227; y 3681-3690: 162-220; b y 4017-4029: 214-235; c y 4494-4506: 193-239).
-  It is the stack's west edge, where the cell has it within 4 px.
+  It is the stack's west edge on those rows, where the cell has it within 4 px. Between the upper unit's gates
+  (rows y 3486, 3963, 4440) the same edge is a line at x 5096-5100, where the cell has x 5093 (review round 7;
+  `px.py row 3486 5074 5108 2 metal,metal1,acid1b --r 0`).
 - **The upper unit's third pull-down** (gate row y 3568-3588 at a, +477 at b, +954 at c) is the one gate whose poly
   crosses the gap (orange, chip 2 137-160/93-109/blue 35-61, chip 1 green 59-95; it turns south at x 5052-5064
   into the top bar of the plate below, as the cell has it). Between the node above it and the gate the gap has a
