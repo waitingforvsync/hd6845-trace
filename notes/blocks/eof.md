@@ -131,6 +131,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   too.
 - Full extraction with run 116: 2,502 nets, 5,080 transistors, 0 errors, 0 warnings; 1,173 of 1,532 equations
   firm; 1,024 uncertain items.
+- Review of run 116: round 136, one full review: no findings.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -21007,6 +21008,48 @@ port.
 
 Round 135: no findings that change a connection.
 
+### Round 136 (full review; run 116: pieces `q17427`, `e17297`, `w17603`)
+
+2026-12-07 UTC, one fresh reviewer (Claude Fable 5.2) on commit c6770fc1; 10 images in
+`cache/scratch/eof/review-136/`. Three wiring pieces, no transistor: `q17427` x 9682-9982, y 17450-17612;
+`e17297` x 9950-10026, y 17150-17316; `w17603` x 9120-9190, y 17200-17621.
+
+**Told to suspect**: `q17427`: the row's east end in the open (one poly to the turn; a branch east or south),
+the pad (9790,17560) and its contact, the crossing of the thin metal x 9720-9733, the join with run 115's stub,
+the second pad and the column north (poly joined to it; the metal on east of it). `e17297`: the widening under
+`ck_out`'s metal (contact or not, in all stripped shots and both metal shots), the pale strip beside that metal,
+the metal's dim stretch y 17132-17185, the end pad, the row west and other branches. `w17603`: the jog's two
+corners, the separation from the pads (9186,17516) and (9141,17171), the end pad, that the metal ends there.
+
+**Checked and found correct** (its report): `q17427`: the row one poly from x 9655 to its end at x 9803-9806
+(salmon under metal, orange in both metal shots in the open); at the east end an edge line x 9804-9808, plain
+ground x 9810-9815 in both metal shots, then the ring of the pad (9838,17603): no branch east or south
+(`eof_tee.py`, col 9795); the poly continuous into the pad (9790,17560), ring and centre in both metal shots, a
+hole in both other stripped shots (the clean shot's hole about 8 px east of the metal's centre); no contact at
+the crossing of the thin metal x 9720-9733 (solid in two stripped shots, the metal 14 px wide, pink field
+between that pad and the row); the metal y 17562 without a break from x 9815 to 9944, ending on the pad
+(9962,17560) with 33 px without metal east of it; the second pad's hole in all three stripped shots; the column
+orange without a break y 17429-17541 in both metal shots, no flank branch. `e17297`: one metal from the north
+pad (bright in both chips at y 17148-17152 and from 17184; the dark stretches are the ring and the row's two
+edges; no hole on the row); no contact at (10009,17263) (a dark spot in chip 2's metal shot only); the widening
+under `ck_out`: no contact, solid in all three stripped shots against a clear hole in each at the end pad, the
+metal 14 px wide as elsewhere; the pale strip x 9973-9988 is in the clean shot only; the end pad's contact real,
+the metal ends there; the row one poly from the pad to the widening. `w17603`: no break on the three legs,
+neither corner a T, field beneath; the pad (9186,17516) separate from the jog (clearance 12-14 px, not the 25
+the brief said: 6-8 px of plain ground in both metal shots, green in the clean shot); the end pad's contact real
+(weak in chip 2's stripped shot), the metal ends there, the row east one poly with the pad.
+`.venv/bin/python tools/sameconn.py dadd0be2`: `connections identical`.
+
+**Findings**: none.
+
+**Not checked** (its words): `e17297`'s port at x 9950 lies in a dark band x 9942-9956 whose two lines look the
+same on rows off the row (y 17255, 17320), so the band cannot show whether the row is one poly through it (west
+of it there is orange poly of the same height, x 9890-9938); `q17427`: an outlined strip inside the U (x
+9932-9947, y 17450-17512), 9 px from the column's west edge, redder than field in both metal shots, was not
+classed; nothing beyond the three ports; the dark spot of Ambiguity 346.
+
+Round 136: no findings.
+
 ## Not done
 
 True after run 116 (2026-12-06). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -21018,7 +21061,9 @@ NOR `eof_w17427`). **Next: the unit east of the E rail where the three NORs' out
 9790-9990, y 17250-17530; a cell: survey it first: `r116_d1.png`, `d2.png`, `e1.png`, `e2.png`; the rail's metal is
 at x about 9834-9882 there, so redo `railprof.py` on its middle). Its inputs as far as drawn: `bc4_e17127`'s row
 y 17284-17306 (port (9950,17295)); `eof_w17427`'s inverted-U poly (port (9967,17450): top band y 17420-17445,
-left leg x 9903-9928 to y 17497); a row y 17375-17395 from a pad (10008,17385). **And `bc4_w17127`'s way to that
+left leg x 9903-9928 to y 17497); a row y 17375-17395 from a pad (10008,17385). Review round 136 left two things for that cell: whether
+`bc4_e17127`'s row is one poly through the dark band x 9942-9956 at its port, and what the outlined strip inside
+the U is (x 9932-9947, y 17450-17512). **And `bc4_w17127`'s way to that
 pad** (port (9172,17602); the route believed is in "Run 116": each part to be read, with `eof_tee.py` on the
 rows and the crossing (9186,17602) of Ambiguity 346). Beside them and undrawn: the pad (9728,17560) with a poly
 column north and a thin metal south; the M rail south of y 17560. Then item 4 (`sl_gab`);
