@@ -7938,3 +7938,47 @@ D 9756,16520:9792,16546                # the strip's foot, west into the box
 ?P 9742,16513:9760,16542               # the load poly's tab south into the box
 ?P 9758,16522:9774,16540
 ?B 9740,16518:9792,16550               # tie (buried contact), as the master's
+
+# ------------------------------------------------------------------------------------------------------------
+# Run 115, piece n17427: the NOR that u3's output gates, under the W rail south of u3 (x 9340-9705, y 17332-17612)
+#     eof_w17427 = NOR(eof_w17290, bc2_e15343)                                      (the tie of its load: ?)
+# A unit of bc2's west-rail build (cell bc2_wnor of trace/bc2.txt; bc4's copy 300 px north), 2,385 px south of
+# the cell, drawn flat because it is a wider variant: the gate rows run on under the rail to x 9518 and the
+# diffusion between the lands is one region from the column in the gap (x 9440-9462) to x 9512, so each
+# pull-down is about 72 px wide. Under the rail by tools/railprof.py 9467 9509 17300 17600: diffusion y
+# 17338-17378 (land, contact), GATE 17379-17392, diffusion 17400-17459 (the node), GATE 17466-17478, diffusion
+# 17487-17531 (land, contact). The dark line x 9452-9456 of the clean shot between column and rail is on every
+# row, arms and node alike (px.py rows 17360-17495): the rail's margin bar; chip 2's metal shot has the column
+# plain from x 9440 to the rail's edge.
+M 9463,17250:9510,17535                # W rail on south from bc4's piece to its END at y 17535 (r115_g1.png: bright x 9463-9510 in both
+                                       # chips; the lines across it are edges beneath, 8 px at most by tl5_tracks.py v 9488 but at the rings)
+D 9458,17332:9512,17357                # land above (pits in the clean shot)
+C 9480,17348                           # ring in both chips
+D 9440,17355:9512,17520                # the column in the gap and the diffusion under the rail: one region, cut by the two rows
+D 9458,17518:9512,17533                # land below
+C 9479,17505                           # ring in both chips, a pit in the clean shot
+P 9460,17376:9520,17394                # the upper row (run 112's, eof_w17290) on east under the rail to its rounded end
+P 9397,17462:9526,17480                # the lower row: from its west end under the thin metal x 9402 (no contact: salmon, no hole,
+                                       # the metal 15 px wide: px.py row 17471) east under the rail onto bc4's poly column
+                                       # (P 9524,17467:9540,17546, from the pad (9554,17518) of bc2_e15343's thin metal)
+D 9416,17416:9442,17438                # the column's tongue west into the box
+B 9408,17412:9442,17442                # buried contact (frame x 9412-9440, y 17412-17442 in chip 2's metal shot)
+P 9370,17419:9432,17436                # the middle row: from the box west under the thin metal x 9402 (its ?M stretch; salmon, no hole)
+P 9340,17410:9378,17444                # pad (clean shot: olive hole y 17424-17436; bright centre in both chips)
+C 9357,17428 s=20x20
+N P 9385,17428 eof_w17427
+M 9357,17428 y17562 x9597 w=13         # thin metal south (x 9352-9364) and east (y 17556-17568) to its end pad; tools/follow.py 9357
+                                       # 17480 S --gap 20: corner (9361,17564), end (9601,17560); it crosses run 113's row y 17508-17523
+P 9580,17545:9615,17577                # end pad (olive hole x 9590-9602, y 17552-17568; ring and centre in both chips)
+C 9597,17560 s=20x20
+P 9613,17550:9672,17572                # the pad's poly east, under the M rail (salmon, no hole; a dark gap bar at x 9618-9630)
+P 9657,17570:9672,17612                # south (salmon y 17552-17608 by px.py col 9661)
+P 9670,17592:9684,17612                # onto the row y 17592-17612 that runs east from here: not followed (port)
+D 9510,17414:9640,17448                # the strip east: under the thin metal x 9548 (bc2_e15343's; tan beneath, no hole) and the load
+P 9567,17396:9605,17468                # the load's gate (orange x 9566-9603 in chip 2's metal shot, y 17398-17466 at x 9585)
+D 9632,17405:9705,17455                # VCC land under the M rail (it runs on north and south: one land with pits)
+C 9662,17432                           # ring with a bright centre in chip 2's metal shot; pits in the clean shot
+M 9640,17312:9690,17560                # M rail on south (x 9640-9686 at y 17530; wider, to x 9697-9705, over the land: px.py rows)
+D 9530,17365:9562,17416                # lobe of the strip north, west of the load: to the tie box
+?P 9552,17372:9585,17398               # the load poly's tab into the box
+?B 9548,17365:9588,17399               # tie (buried contact): the framed box (9553-9585, 17365-17395), north-west of the load here

@@ -362,8 +362,11 @@ eof_w16040     M      9306-9318,16250          out  piece en9270 (run 110): onto
 bc4_m17040     P      9372,16638-16656         out  piece lat2: the upper node's row west onto bc4's row (its port (9372,16649)), which runs to the pad (9184,16647)
 eof_w17000     M      10002-10014,15960        out  piece m15867 (run 113): onto bc2's metal of bc2_m15867 (M 10007,15860 y15960; bc2's port (10007,15960)): the input of the inverter bc2_e15864; one net with it (@alias)
 bc2_w15739     M      9350-9362,15975          in   piece m9357 (run 112): bc2's metal of the six-input NOR, from bc2's port at the same place south to the pad (9357,17257) and u3's gate
-eof_w17290     P      9462,17376-17394         out  piece u3 (run 112): u3's output row at the W rail's west edge: the gate of the next unit, not drawn, whose channel begins at about x 9436 (west of the rail) and runs on under it
 vcc            M      9640-9686,17180          -    piece u3 (run 112): the M rail on south from bc4's end (its port (9662,17180)) to y 17312, over u3's land
+eof_w17427     P      9684,17592-17612         out  piece n17427 (run 115): the NOR's output: from the end pad (9597,17560) a poly east under the M rail and south onto the row y 17592-17612, which runs east from here: not followed
+bc2_e15343     P      9526,17462-17480         in   piece n17427 (run 115): the NOR's lower gate row onto bc4's poly column (P 9524,17467:9540,17546) of the pad (9554,17518)
+vss            M      9463-9510,17250          -    piece n17427 (run 115): the W rail on south from bc4's piece (M 9463,17020:9513,17250) to its end at y 17535
+vcc            M      9640-9690,17560          -    piece n17427 (run 115): the M rail drawn on south from y 17312 to here; it runs on south, not followed
 vss            M      9463-9513,16335          -    piece lat2: the W rail of bc2's centre block, drawn from bc2's end (its port (9488,16335))
 vss            M      9463-9513,17020          -    piece lat2: the same rail onto bc4's piece of it (M 9463,17020:9513,17250)
 lc2_w8907      M      9221-9235,16100-16160    in   pieces clr17690 and clr15826: the metal x 9228 is drawn through bc2's metal of bc2_m16130 (M 9228,16100 y16160) and its pad (9227,16130); bc2's ports (9228,16100) and (9228,16160)

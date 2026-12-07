@@ -341,3 +341,5 @@
 9641,16508:9982,17067   logic  fourth latch: bc4_m17062 | under the E rail, open while ck_out is high, cleared by lc2_w8907; data eof_w16518 from the unit north of it
 9764,16738:10058,17866  route  ck_out to the fourth latch | from the pad (9769,17910) north, east on y 17650, north on x 10052, west on y 17347, north on x 9965 to the pads of gates D' and B'
 9680,16452:9944,16550   logic  inverter u4: eof_w16518 | NOT eof_w16477 (the third latch's upper node): the fourth latch's data
+9340,17332:9705,17535   logic  NOR: eof_w17427 | NOR(eof_w17290, bc2_e15343) under the W rail south of u3: bc2_w15739 for R8 bits 7,6 = 0,0
+9350,17545:9684,17612   route  eof_w17427 | from the pad (9357,17428) south and east to the pad (9597,17560), its poly onto the row y 17592-17612

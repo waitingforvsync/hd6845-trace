@@ -335,6 +335,11 @@ y 16508-17067), open while `ck_out` is high and cleared by `lc2_w8907`; its uppe
 of `bc4`'s east NOR (`bc4_e17127` = NOR(`bc4_m17062`, `bc2_e15690`)), as the second latch's `bc4_m17040` is of the
 west one. Its data `eof_w16518` = NOT `eof_w16477` ("Run 115": an inverter of the third latch's upper node, marked
 by its load's tie), so the four latches are two master-slave pairs in series (by the equations, not simulated).
+"Run 115" also has the unit that `eof_w17290` (NOT `bc2_w15739`) gates: `eof_w17427` = NOR(`eof_w17290`,
+`bc2_e15343`) (marked by its load's tie). With `bc4`'s two NORs that makes three gates on R8's bits 7,6:
+`bc2_w15739` itself for 0,0 (`eof_w17427`), the second latch's state for 0,1 (`bc4_w17127`), the fourth latch's
+for 1,0 (`bc4_e17127`): the shape of the datasheet's skew by none, one or two characters. Where the three meet
+is not traced (open).
 
 ## Registers and writing
 
