@@ -115,6 +115,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   `?M`) and the third latch (run 107) takes the second latch's state: a chain of three, by the equations.
 - Full extraction with run 113: 2,496 nets, 5,064 transistors, 0 errors, 0 warnings; 1,173 of 1,527 equations
   firm; 1,007 uncertain items.
+- Review of run 113: round 133, one full review of the three pieces: no findings (the crossing of Ambiguity 346
+  is no contact by its reading too; why the clean shot is dark there is not explained).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -20647,6 +20649,46 @@ clean shot (dark there; read in chip 2's shots and chip 1's metal shot only); a 
 outline bars of the `?M` stretches cannot be excluded.
 
 Round 132: no findings that change a connection.
+
+### Round 133 (full review; run 113: pieces `h17515`, `h17733`, `m15867`)
+
+2026-12-07 UTC, one fresh reviewer (Claude Fable 5.2) on commit 8b6f04f7; 20 images in
+`cache/scratch/eof/review-133/`. Three wiring pieces, one wire: `h17515` x 9172-9490, y 17500-17751; `h17733`
+x 9488-9875, y 17717-17750; `m15867` x 9856-10190, y 15958-17743.
+
+**Told to suspect**: the crossing at (9186,17602), where the clean shot is dark under the metal (a contact to
+the row y 17592-17612?); the third pad's east side (one metal, or two ending there) and the second pad's west
+side; the west pad's north side (the L-shaped metal separate?); each corner and jog of `m15867` (turns as drawn,
+runs on, or tees; the same metal all the way among parallel neighbours; the vertical on x 10051, which chip 1
+reads badly); the join onto `bc2`'s metal; the two poly rows (one poly each, no branch, no contact to a crossing
+metal); anything the wire touches that the trace leaves out.
+
+**Checked and found correct** (its report): the crossing (9186,17602): no contact (the metal keeps its width,
+x 9180-9192, with no ring in both metal shots, as the next metal east at x 9230 does; the poly solid in the
+chip-1 stripped shot with fringes, 166/65/37, and in chip 2's, 181/153/92; the clean shot's patch dark brown
+85/70/44, "not an olive hole"; chip 1's metal dimmer and oranger there, chip 2's normal). The west pad's north
+side: separate (bare ground at y 17491-17498 in both metal shots, an unbroken green band in the clean shot from
+x 9155 to 9215; the pad's metal leaves south only). The second pad's west side: one metal (ring 11-13 px, then
+full metal, pink up to the pad); the neck one open poly. The third pad's east side: one metal (the strip
+x 9868-9872 between the ring and the line of 4-6 px is yellow in chip 1, red minus green 0-20 against 50-80 for
+open poly west of the pad; the line sits on the pad's poly outline, x 9874-9878; the dark stretch 18-19 px
+against 16-17 px at two certain exits); nothing leaves west, north or south. Both poly rows: one poly each, no
+hole under any crossing metal, no branch by `eof_tee.py`. `m15867`: one metal, no tee (`tl5_tracks.py` 60 px or
+more past every corner: 28-34 px without metal beyond each; both flanks scanned at 13 and 16 px off every
+straight: no metal leaving). The nearby pads (10180,17167) and (10046,16172) are not joined (9 and 12 px of bare
+ground). The four poly crossings: no contact (solid in the chip-1 stripped shots, the metal's width unchanged;
+chip 1's dim metal at (10008,16128) is debris, chip 2 whole). The two flagged spots: blemishes over field. The
+join to `bc2`: metal unbroken from y 15891 to 16112, the pad (10007,15867) with a ring of 17 px. Extraction:
+2,496 nets, 0 errors, `bc2_e15864` = NOT `eof_w17000`.
+
+**Findings**: none ("Nothing changes a connection, and I found no geometry worth a fix").
+
+**Not checked** (its words): chip 2's stripped shot does not decide the crossings (they rest on the two chip-1
+stripped shots and the metal shots); why the clean shot is dark at (9186,17602) is not explained; it did not
+run `tools/unsure.py`, did not re-read run 112's `?M` stretches upstream, and took the inverter beyond `bc2`'s
+pad from the extraction.
+
+Round 133: no findings.
 
 ## Not done
 
