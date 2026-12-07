@@ -195,8 +195,14 @@ NOT `tc2_sr_q` through three inverters: the 4-bit counter's masters are loaded w
 and the counter runs while it is high** (firm for the equations and the wire; read from the equations, not
 simulated). `tc2_sr_q` = NOT((`cdp1_lw1` AND `ck_out`) OR `rst_c` OR `tc2_sr_q_n`) (firm), and its inverse
 `tc1_ns3` is the input of HSYNC's inverter pair (marked), so the node is believed HSYNC itself and the counter
-the sync width counter, released for the length of the pulse; what sets the latch (`tc2_sr_s`) and what clears
-it (`cdp1_lw1`) is **open**. The line's own thin metal up through the four rows is as `mra` drew it (re-read
+the sync width counter, released for the length of the pulse; what clears it (`cdp1_lw1`) is **open**, and what sets it (`tc2_sr_s`) is **open with a contradiction**
+(`notes/blocks/eof.md`, "Run 123"): the set line is drawn from the latch south and east to `cdp2`'s thin metal
+x 8336, which runs through the register cell of R10's bit 6 (`cdp2`'s row C, slice 1) and on south to the pad of
+the R2 match `h_eq_r2`. `cdp2`'s cell has a contact of that metal on the bit's output, so the extraction says
+`tc2_sr_s` = that bit's output; the stretch to `h_eq_r2`'s pad is not drawn, because with the contact it would put
+two driven outputs on one wire. The reading that fits the data sheet (HSYNC starts at the R2 match, so
+`tc2_sr_s` = `h_eq_r2` and no contact in slice 1) is believed, not adopted: the photos show slice 1's contact
+like the other six. The line's own thin metal up through the four rows is as `mra` drew it (re-read
 items R63, R64).
 
 **Reset from the pins** (`notes/blocks/eof.md`, piece `x1`; the gates are `lc1`'s). The buffered

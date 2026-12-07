@@ -7,7 +7,7 @@ images are in `cache/scratch/eof/`.
 
 ## Status
 
-Current to run 122 (2026-12-07; runs 88-107 Tom Seddon's loop, runs 108-122 Matt Godbolt's session; Claude Fable 5.2). One Status and one Not done: each run
+Current to run 123 (2026-12-07; runs 88-107 Tom Seddon's loop, runs 108-123 Matt Godbolt's session; Claude Fable 5.2). One Status and one Not done: each run
 rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-107: under Logic).
 
 - `eof` is not a region: it is the lead group's follow tasks and re-reads across the die (the end-of-frame
@@ -168,7 +168,12 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   `eof_w16889`, firm), brought by a 2,400 px thin metal. `bc2_p15520` = NOT `eof_w15300`: unit X, the next unit of
   column B after W. Unit Y below it: `eof_w16000` = NOR(`bc2_p15520`, `eof_w16560`), the data of the upper latch
   copy. Both units' equations are marked by their load ties (`?B`), as V's and W's are.
-- Full extraction with run 122: 2,499 nets, 5,089 transistors, 0 errors, 0 warnings; 1,173 of 1,535 equations
+- **Run 123** ("Run 123" under Logic; one wiring piece; item 2): the HSYNC latch's set line `tc2_sr_s` is drawn
+  from `tc2`'s port to `cdp2`'s pad (8332,6954). `cdp2`'s thin metal from that pad runs through its row C's
+  slice 1, where its cell contacts it to the slice's output (R10's bit 6), and on south to the pad of the R2
+  match `h_eq_r2` (not drawn). **The two cannot both hold** (two driven outputs on one wire): Ambiguity 356. The
+  extraction now says `tc2_sr_s` = NOT `cdp2_a_c_s1_n2`; believed instead `tc2_sr_s` = `h_eq_r2`.
+- Full extraction with run 123: 2,498 nets, 5,089 transistors, 0 errors, 0 warnings; 1,172 of 1,535 equations
   firm; 1,030 uncertain items.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
@@ -11187,6 +11192,43 @@ pull-downs are about 69 wide; the dark shapes at (8745-8775, 15655-15690) and (8
 corners). Not drawn by any package: the two thin metals that cross both units (x 8632-8655 and x 8786-8804;
 the east one ends on a pad with a contact at (8838,15822), believed `eof_w17212`'s). The row y 15781 between the pad (9010,15781) and `bc2`'s port is the stretch `bc2` left.
 
+### Run 123: the HSYNC latch's set line `tc2_sr_s` (piece `srs`)
+
+2026-12-07 13:57 -0600 (Matt Godbolt's session, Claude Fable 5.2). One wiring piece, no transistor. Full
+extraction: 2,498 nets, 5,089 transistors, 0 errors, 0 warnings. `tools/sameconn.py 0b99cd50` (every file):
+`tc2_sr_s` and `cdp2_a_c_s1_q` become one net; nothing else differs.
+
+**Merged equation, changed**: `cdp2`'s `cdp2_a_c_s1_q` = NOT `cdp2_a_c_s1_n2` (firm) now reads `tc2_sr_s` = NOT
+`cdp2_a_c_s1_n2` and is no longer firm (the net now holds `cdp2`'s `?M` stretches of the thin metal x 8336 and
+`tc2`'s `?` poly). `tc2_sr_q_n` = NOT((`ck_out` AND `tc2_sr_s`) OR `tc2_sr_q`) is unchanged.
+
+| Piece | What | What decides it |
+|---|---|---|
+| `srs` (wiring): `tc2_sr_s` to `cdp2`'s pad (8332,6954) | `tc2`'s metal (M 7791,6250 y6400) on south, x 7785-7797, to an end pad (7790,6953); the pad's poly row y 6943-6962 east under seven metals onto `cdp2`'s stub (P 8270,6942:8334,6962) of its pad (8332,6954) | the metal: `follow.py 7791 6410 S --gap 20` (width 11, end (7791,6958)); `tl5_tracks.py v 7791 6410 6935` (no fail of 20 px in either chip; dark bars of 8-14 px at a 21 px pitch, the edges of the poly rows beneath); `eof_marm.py v 7791 6410 6935` (no flank; weak evidence); under it pink field between the rows and salmon on them (`px.py row 6447/6468/6490 7764 7836 3 metal,metal1,acid1b`; view `r123_e1.png`: the ringed green patches of the clean shot stand in the gap west of the metal, x 7762-7780, not under it). The pad: `px.py row 6953 7764 7816 3 metal,metal1,acid1b` (ring x 7776-7782 and 7800-7806, bright centre 7785-7797, a green-tan hole x 7788-7800 in the clean shot), `col 7790 6926 6980 3 metal,acid1b`; view `r123_a1.png`. The row: `px.py col 7870/8000/8130/8240 6930 6976 3 acid1b,acid` (poly y 6945-6960), `row 6952 7800 8280 8 acid1b`, `row 6952 7812 8270 6 metal,metal1`, `eof_tee.py h 6938 6966 7815 8265` (no flank). The metals over it (x 7830-7842; 7920-7926, `tc2_sr_q`'s; 7986-7992, `rst_b`'s; 8030-8072, wide; 8112-8118, `db_b6`'s; 8154-8166; 8203-8253, `cdp2`'s wide VCC): no ring in either chip and no hole in the clean shot under any. A dark notch at (8222-8232, 6955-6962) on the VCC metal in both chips has nothing under it in the clean shot or in chip 2's stripped shot (`px.py row 6948/6954/6958/6962 8204 8248 3 metal,metal1,acid1b,acid`; `r123_d1.png`). Views `r123_a2.png`; overlays `r123_o1.png`, `o2.png` |
+
+**Where the line goes from there, and the contradiction.** `cdp2` drew the thin metal x 8336 from the pad
+(8332,6954) south (M 8336,6954 y7100, two `?M` stretches, M 8338,7395 y7565) into track c of its row C's
+slice 1 (cell `cdp2_lat`, instance `c_s1`: the track at x 8338, y 7560-7814), and the cell has a long contact of
+track c on the slice's output (C 9508,6222 s=14x40, here (8337,7698)). So the extraction joins `tc2_sr_s` to
+`cdp2_a_c_s1_q`, the output of R10's bit 6 (`@alias tc2_sr_s cdp2_a_c_s1_q`).
+
+The same metal does not stop at the cell's foot: `follow.py 8337 7740 S --gap 20` runs 302 px to (8336,8022);
+`tl5_tracks.py v 8337 7745 7985` has no fail of 20 px (nine dark bars of 8-12 px, the edges of channel 3's poly
+lines beneath); `eof_marm.py v 8337 7830 7985` no flank; view `r123_c1.png`. It ends on `bw`'s pad (8340,8010)
+(`trace/bw.txt`: C 8340,8010, M 8341,7990 y8030, "under a vertical metal x 8330-8352 (not followed)"), the west
+end of the line of the R2 match, `h_eq_r2` = NOR of R2's eight bit comparators (firm). **The stretch y 7814-7990
+is not drawn**: with `cdp2`'s contact it would put `h_eq_r2` and the output of R10's bit 6 on one wire, two
+driven outputs, and change `h_eq_r2`'s firm equation and everything after it on a reading that cannot hold.
+
+Which of the two is wrong is not decided in these photos. `cache/scratch/eof/cellcmp.py` compares the contact's
+place in all seven slices of row C (each aligned to slice 4 by the metal shot; mean, spread, red minus green
+and minimum inside the 14 x 40 box, and the flanks, in all five shots, and the column profile through the box):
+slice 1 lies inside the other six's spread everywhere (of 35 values one at +2.3 standard deviations, chip 2's
+stripped shot, the rest within 1.8). So either the contact is absent in slice 1 and does not show, or what
+`cdp2` reads as the long contact is not one in any slice (its Ambiguity 7; row A's outputs would then not reach
+their tracks). **Believed** (the data sheet: HSYNC starts when the horizontal counter matches R2): `tc2_sr_s` =
+`h_eq_r2`, no contact in slice 1. Ambiguity 356; proposed to the coordinator in the handoff.
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -11518,6 +11560,8 @@ Run 105 (pieces `r6a`-`r6d`):
 | `bc2_p15781` | P | (9160, 15772-15790) | out | piece `w15781` (run 122): onto `bc2`'s row, gate 5 of `bc2_w15739`; the net is `eof_w16560` |
 | `bc2_p15520` | P | (9160, 15512-15531) | out | piece `ux` (run 122): unit X's output onto `bc2`'s row, gate 1 of `bc2_w15739` |
 | `vcc` | M | (8510-8558, 15736) | - | piece `uy` (run 122): R2 over unit Y's VCC box |
+| `tc2_sr_s` | M | (7785-7797, 6400) | out | piece `srs` (run 123): onto `tc2`'s metal, the set input of the latch `tc2_sr` |
+| `tc2_sr_s` | P | (8270, 6943-6962) | in | piece `srs` (run 123): onto `cdp2`'s stub of its pad (8332,6954) |
 | `rst_b` | M | (5288-5310, 6900) | in | the T (run 120, review round 141): the south arm of the thin metal y 6717 onto `lc1`'s metal V4 of `rst_b` (its port at the same place): the driver, gate 6 |
 | `sl_gab` | P | (4260, 6510-6530) | out | piece `g6520` (run 120): onto `ur`'s poly row (P 3980,6510:4260,6530) of the contact (3968,6520): the pass gates of `sl`'s five bits (`ur` has no port line there) |
 | `cdp2_w6845` | P | (6160, 6706-6723) | ? | piece `g6716` (run 120): `sl_gab`'s row onto `busl`'s stub of the end pad (6189,6716) (its port `cdp2_w6845` P (6160, 6705-6727)): one net, `@alias`; beyond it `cdp2`'s pad (7878,8315): a load |
@@ -14968,6 +15012,14 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
      there. (d) The thin metal's neck at y 16672-16713 beside the box B 9066,16672:9092,16708: the metal is taken
      as continuous from the pink under it and its bright 8 px; a 40 px dark stretch in both chips. (e) Unit Y's
      VCC box is read from the clean shot alone (tan with a dip at its middle; the rail R2 above hides a ring).
+356. **Run 123: `tc2_sr_s` on the output of R10's bit 6, or on the R2 match.** `cdp2`'s thin metal x 8336 joins
+     three things: north, the pad (8332,6954) and so `tc2_sr_s` (run 123); in row C's slice 1, the slice's output by
+     the cell's long contact (8337,7698) (`cdp2`'s Ambiguity 7 doubts it); south, by a stretch y 7814-7990 that
+     no package draws, `bw`'s pad (8340,8010) of `h_eq_r2`. All three cannot hold. Drawn: the first two (the
+     second is `cdp2`'s). Not drawn: the third. The photos show slice 1's contact like the other six
+     (`cellcmp.py`). Believed: no contact in slice 1, `tc2_sr_s` = `h_eq_r2`. What would settle it: a sharper
+     photo of (8337,7698); the simulation (a set input that is a register bit makes no sync pulse); where the
+     poly line L2 takes the bit's output (`cdp2`'s port (7990,7513)).
 
 **Round 1: full review** (2026-11-19 00:05 +0000; one fresh reviewer agent on Claude Fable 5.2, read
 from the photos alone; trace at commit 576ed4d; its images in `cache/scratch/eof/review-1/`, 22
@@ -21609,16 +21661,18 @@ Round 144: no findings that change a connection.
 
 ## Not done
 
-True after run 122 (2026-12-07). The user's list of 2026-11-30 is worked through as far as this package reaches
+True after run 123 (2026-12-07). The user's list of 2026-11-30 is worked through as far as this package reaches
 (items 1, 3 and 4 done by runs 82-86; item 2 is `mra`'s: load 2's tie and `_d`'s load, AMB-074; left of item 4:
 `trunks`' route of `ck_out` west of the contact (13715,16562), read at 1x only, R4). What is open now is follow
 tasks; claim the strip of the one you take. **Item 3(a), what the two latches on the W rail feed and their twin, is done as far as
 the pin** (runs 113-119): the three NORs on R8's bits 7,6 meet at the NOR `cudisp_drv_in`, whose output is drawn to
 the CUDISP pad cell's input. Open on that way: Ambiguities 350 (the NOR's tie, a box, a dark bar), 351 (the
 bar's west pad, the row's dark stretch) and 352 (a stain on the wide poly); the M rail south of y 17560 is
-undrawn. Items 4 and 5 are done as far as this package goes (runs 121, 122). **Take next: item 2 (what sets and clears
-the HSYNC latch `tc2_sr`)**: three wires, below. After it nothing bounded is left on this list: the rest is
-undecidable in these photos, another package's, or waits for the simulation.
+undrawn. Items 4 and 5 are done as far as this package goes (runs 121, 122). Item 2's set line is drawn and **ends in a
+contradiction that is `cdp2`'s to settle** (run 123, Ambiguity 356): do not build on `tc2_sr_s`'s equation.
+**Take next: item 2's other two wires** (the clear `cdp1_lw1`; `tc2_sr_q`'s metal x 7922), below. After them
+nothing bounded is left on this list: the rest is undecidable in these photos, another package's, or waits for
+the simulation.
 
 1. **`tr1`'s row of four cells: all four are drawn** (runs 95-102; Status has the table), and the two thin metals
    over them are plain metal (run 103). What is left in the row:
@@ -21635,8 +21689,12 @@ undecidable in these photos, another package's, or waits for the simulation.
    `cdp4_w10808` and on `rst_lat`, and the VSYNC switch chooses): it wants the simulation, and what the selects
    `tc1_o4020` and `tc1_m7056` carry (`tc1`'s).
 2. **The HSYNC latch `tc2_sr`** (its node `tc2_sr_q` is drawn to both of its known loads: `cdp2`'s inverter that
-   makes `tc1_ns3`, and since run 104 the inverter that makes `wl_h0`, so `hsw_l3` = NOT `tc2_sr_q`). Not
-   followed: what sets it (`tc2_sr_s`: `tc2`'s metal x 7791 going south past y 6400), what clears it (`cdp1_lw1`:
+   makes `tc1_ns3`, and since run 104 the inverter that makes `wl_h0`, so `hsw_l3` = NOT `tc2_sr_q`). **The
+   set line `tc2_sr_s` is drawn** (run 123) to `cdp2`'s pad (8332,6954); from there `cdp2`'s thin metal x 8336
+   runs through its row C's slice 1 (contacted there to R10's bit 6 by `cdp2`'s cell) and on south, y 7814-7990
+   undrawn, to the pad (8340,8010) of `h_eq_r2`: Ambiguity 356. When `cdp2`'s contact (8337,7698) is settled:
+   draw `M 8338,7810 y7992 w=12` and the line is `h_eq_r2`'s, or leave it and say why the R2 match's line ends
+   on a metal that goes nowhere. Not followed: what clears it (`cdp1_lw1`:
    from `tc2`'s pad (8031,5520) a thin metal x 8022-8040 north, `tc2` piece 7), and `tc2_sr_q`'s other wire
    (`tc2`'s metal x 7922 south of y 6400; its follower's end (7922,7046)). `tc1_ns3` = NOT `tc2_sr_q` is marked
    by two `?B` of `cdp2`'s inverter (`notes/blocks/cdp2.md`, piece `ga`). `hsw`'s carry-in and what its match

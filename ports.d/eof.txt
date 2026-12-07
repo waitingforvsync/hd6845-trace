@@ -387,3 +387,6 @@ cdp2_w6845     P      7862,8312-8329           in   piece p8315 (run 121): onto 
 bc2_p15781     P      9160,15772-15790         out  piece w15781: the row onto bc2's row (P 9160,15772:9242,15790; its port at the same place): gate 5 of bc2_w15739; the net is eof_w16560 (@alias)
 bc2_p15520     P      9160,15512-15531         out  piece ux: unit X's output row onto bc2's row (P 9160,15511:9320,15530; its port at the same place): gate 1 of bc2_w15739; bc2_p15520 = NOT eof_w15300
 vcc            M      8510-8558,15736          -    piece uy: R2 (bc1's M 8534,14990 y16300) over unit Y's VCC box (8514-8566, 15714-15758), which is not one of bc1's lands
+# run 123: piece srs (the HSYNC latch's set line)
+tc2_sr_s       M      7785-7797,6400           out  piece srs: onto tc2's metal M 7791,6250 y6400 (tc2's port (7782-7800,6400)): the set input of the latch tc2_sr
+tc2_sr_s       P      8270,6943-6962           in   piece srs: onto cdp2's stub P 8270,6942:8334,6962 of its pad (8332,6954), whose thin metal x 8336 runs south (cdp2 has no port line there)

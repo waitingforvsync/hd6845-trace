@@ -362,3 +362,5 @@
 8680,15770:9162,15792    route  bc2_p15781 (eof_w16560) | gate 5's row of bc2_w15739, west to unit Y's second gate, with a pad (9010,15781)
 9004,15781:9105,17786    route  eof_w16560 south | thin metal from the pad (9010,15781) by three jogs to y 17780
 9093,17762:9862,17794    route  eof_w16560 east | the metal's last leg to a pad (9509,17778) and a poly row to run 62's end pad
+7783,6390:7799,6955      route  tc2_sr_s south | the HSYNC latch's set line: thin metal from tc2's port (7791,6400) to an end pad (7790,6953)
+7773,6936:8272,6970      route  tc2_sr_s east | the pad's poly row under seven metals onto cdp2's pad (8332,6954)
