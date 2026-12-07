@@ -155,7 +155,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   141). So `sl`'s `m` and `mb` are joined only in reset, as `c4l`'s are by `rst_c`. The net's other end,
   `cdp2`'s pad (7878,8315), leads west and south into a structure that is not drawn (x 7780-7900, y 8300-8700):
   one more load of `rst_b`.
-- Review of run 120: round 141 (full: one finding, the T, fixed), round 142 (fix check).
+- Review of run 120: round 141 (full: one finding, the T, fixed), round 142 (fix check: no findings).
 - Full extraction with run 120: 2,500 nets, 5,084 transistors, 0 errors, 0 warnings; 1,173 of 1,533 equations
   firm; 1,025 uncertain items.
 
@@ -21396,6 +21396,24 @@ west arm's join rests on chip 1 and the edge lines; chip 1 has a blemish on the 
 where chip 2 is bright; no overlay of the pieces was rendered.
 
 Round 141: one finding, fixed.
+
+### Round 142 (fix check; run 120: round 141's fix, the T)
+
+2026-12-07 06:26 +0000; one fresh reviewer agent on Claude Fable 5.2; the changes since commit 173669c5 (trace at
+45ffb049); its images in `cache/scratch/eof/review-142/`, 4 used.
+
+Checked: the south arm one unbroken metal onto `lc1`'s (`px.py col 5300`: chip 2 bright from y 6726 to 6843,
+chip 1 from y 6714 to 6741 and 6756 to 6843, its dark place y 6744-6753 a blemish where chip 2 is bright and
+the clean shot pink; the bars at y 6846-6852, 6879-6888, 6909-6918 the diagonal polys' edges in both chips;
+rows 6790 to 6970 the same track x 5294-5306, no pad, no step, no end at y 6900; no hole beneath); the
+junction a T (chip 2's blot hides it, with metal up to x 5288 and from x 5310; chip 1 bright on both sides with
+a 6 px line at x 5290-5294 that is the poly column's east edge, the same in the open and under the next
+metal north; no edge line between arm and horizontal metal); nothing else attached (bare ground north, no
+contact to the poly x 5274-5290). `.venv/bin/python tools/sameconn.py 173669c5`: 2,501 to 2,500 nets, 19
+differences, all the intended merge; `tools/t.sh eof sameconn.py 173669c5`: `connections identical` (the
+names of that net are not in the package's own load).
+
+Round 142: no findings.
 
 ## Not done
 
