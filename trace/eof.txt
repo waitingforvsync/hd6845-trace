@@ -7644,25 +7644,30 @@ P 9284,16943:9462,16961                # the row east to the rail's west edge (p
 # south; R-G 18-25 against 5-8 in chip 2's stripped shot; bare ground and no orange in both metal shots: not poly)
 # into a framed box under and east of bc2_e15343's thin metal x 9553. The load: a poly block x 9572-9628 over a band
 # of diffusion that runs east onto a VCC land under the M rail (pit in the clean shot, ring in the metal shots).
-# Under the thin metal (x 9546-9570) the clean shot is salmon over the band's west end and on south to the box:
-# whether the band turns south to the box as diffusion or the gate's poly carries the node to the band's end is not
-# resolved there, and the netlist is the same either way (load from VCC to the node, gate on the node): `?` items.
+# Review round 131: the band comes out west of the thin metal into a block of diffusion in the gap (x 9526-9547),
+# which runs south into the tongue: the node reaches the load's channel end in the open. Under the thin metal the
+# load's poly lies over the band's end and runs on south over field to the box: only the gate's tie there is `?`.
 #
 # --- piece u1 (x 9345-9691, y 16322-16420): eof_w16562 = NOT bc2_w16035
 P 9345,16336:9462,16354                # bc2_w16035's row on east from bc2's port (9345,16345), under the thin metal x 9357 with no
                                        # contact (tl5_tracks.py v 9357 16322 16368: edge lines only); pink field between it and the
                                        # "[" poly under that metal (px.py col 9360: y 16359-16374)
-P 9452,16335:9523,16355                # the gate under the rail; end cap at x 9523 (chip 1's metal shot: a line x 9524-9528)
+P 9452,16335:9520,16355                # the gate under the rail; end cap at about x 9519 (review round 131: the line x 9524-9528 in chip 1's
+                                       # metal shot is the west edge of the node's block in the gap, a few px of field between)
 D 9458,16328:9508,16397                # the column on south from bc2's land 7 (vss): the gate, the node (y 16357-16397)
 D 9408,16376:9462,16394                # the node's arm west, to under the box (px.py col 9447: edge lines y 16374-16377, 16392-16395)
 B 9399,16372:9438,16408                # buried contact of the "[" poly's north arm on the arm (px.py row 16387: frames x 9399-9411, 9432-9438)
 P 9388,16378:9428,16398                # the north arm's end in the box: eof_w16562
-D 9502,16376:9550,16404                # the node's tongue east across the gap, to under the thin metal x 9553
-D 9546,16337:9645,16363                # the load's band, east onto the VCC land
-P 9572,16322:9628,16385                # the load's gate (three orange bands in chip 2's shots: north of the band, over it, south of it)
+D 9502,16376:9530,16404                # the node's tongue east from under the rail
+D 9526,16338:9547,16404                # the node's block in the gap (review round 131: one diffusion from the band's height down to the
+                                       # tongue; px.py col 9533 16324 16410 3: both metal shots flat y 16342-16405, edge y 16333-16336)
+D 9544,16337:9645,16363                # the load's band: out of the block in the gap, east onto the VCC land
+P 9572,16322:9638,16385                # the load's gate (three orange bands in chip 2's shots: north of the band, over it, south of it)
+P 9549,16335:9574,16388                # its west part under the thin metal: over the band (salmon x 9548-9568) and on south over field
+                                       # toward the box (review round 131: the channel is x 9548-9638, about 92 px)
 D 9638,16337:9691,16393                # VCC land under the M rail
 C 9666,16359
-?D 9548,16361:9568,16412               # finger: from the band's west end south into the box (under the thin metal: not resolved)
+D 9540,16390:9576,16416                # the node in the box: tan inside (px.py row 16408 9512 9600 4), out of the block in the gap
 ?P 9572,16383:9590,16412               # the gate's neck south into the box
 ?P 9558,16392:9574,16410               # its end on the diffusion in the box
 ?B 9540,16388:9592,16420               # tie (buried contact), as the latches'
@@ -7670,19 +7675,21 @@ C 9666,16359
 # --- piece u2 (x 9384-9691, y 16929-17030): eof_w17000 = NOT eof_w16674. The east side is u1's 607 px south (px.py col 9558,
 # col 9530, col 9600 at +607: the same sequences within 6 px). The west side differs: no buried box; the node's arm
 # ends on a contact land, the north end of a thin metal.
-P 9452,16942:9523,16962                # the gate under the rail, from run 110's row end (its port (9462,16952)); end cap x 9523
+P 9452,16942:9520,16962                # the gate under the rail, from run 110's row end (its port (9462,16952)); end cap x 9519
 D 9458,16935:9508,17004                # the column on south from the second latch's land 7' (vss): the gate, the node (y 16964-17004)
 D 9426,16978:9462,16999                # the node's arm west (px.py col 9447: edge lines y 16975 and y 17001), onto the land
 D 9386,16978:9430,17022                # contact land: a rounded box x 9384-9430, tan inside with pits (px.py row 16994, col 9408)
 C 9402,16996                           # metal bright x 9396-9408 at y 16994 in chip 2
 M 9402,16996 y17030 w=12               # the thin metal south from the land (port: tools/follow.py 9404 17030 S runs to (9398,17282))
 N M 9402,17015 eof_w17000
-D 9502,16983:9550,17011                # the node's tongue east across the gap
-D 9546,16944:9645,16970                # the load's band, east onto the VCC land
-P 9572,16929:9628,16992                # the load's gate
+D 9502,16983:9530,17011                # the node's tongue east from under the rail
+D 9526,16945:9547,17011                # the node's block in the gap (px.py col 9533 16931 17017 3: flat y 16949-17012 in three shots)
+D 9544,16944:9645,16970                # the load's band: out of the block in the gap, east onto the VCC land
+P 9572,16929:9638,16992                # the load's gate
+P 9549,16942:9574,16995                # its west part under the thin metal, over the band and on south toward the box
 D 9638,16946:9691,16998                # VCC land under the M rail (px.py col 9660, col 9668: tan y 16946-16994)
 C 9664,16967
-?D 9548,16968:9568,17019               # finger, as u1's
+D 9540,16997:9576,17023                # the node in the box, out of the block in the gap
 ?P 9572,16990:9590,17019               # the gate's neck south into the box
 ?P 9558,16999:9574,17017               # its end on the diffusion in the box
 ?B 9540,16995:9592,17027               # tie (buried contact)

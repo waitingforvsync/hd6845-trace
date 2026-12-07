@@ -103,9 +103,12 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   the first's upper node, so the two latches are a master and a slave: `bc4_m17040` = NOT `bc2_w15739` as it stood
   when `ck_out` last rose, by the equations) and `eof_w17000` = NOT `eof_w16674`, out by a thin metal south from
   a contact land (9402,16996) (port; measured on to a box at (9400-9437, 17278-17314), not drawn). Both marked
-  by their load ties, which lie under a thin metal (Ambiguity 343).
+  by their loads' gate ties, which lie under a thin metal (Ambiguity 343).
 - Full extraction with run 111: 2,496 nets, 5,062 transistors, 0 errors, 0 warnings; 1,174 of 1,526 equations
-  firm; 1,003 uncertain items (eight more: the two ties).
+  firm; 1,001 uncertain items (six more: the two ties).
+- Review of run 111: round 131, one full review of the two cells: no findings that change a connection (the
+  load's band comes out west of the thin metal into the gap, so the node reaches the load firmly; the load's
+  poly is 92 px long).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10617,8 +10620,8 @@ diffusion too.
 
 ### Run 111: the two inverters under the W rail (pieces `u1`, `u2`)
 
-2026-12-06 18:44 -0600 (Matt Godbolt's session, Claude Fable 5.2). Two cells of one build, four transistors, eight
-uncertain items (the two load ties, four marks each). Full extraction: 2,496 nets, 5,062 transistors, 0 errors,
+2026-12-06 18:44 -0600 (Matt Godbolt's session, Claude Fable 5.2). Two cells of one build, four transistors, six
+uncertain items (the two load ties, three marks each). Full extraction: 2,496 nets, 5,062 transistors, 0 errors,
 0 warnings.
 
     eof_w16562 = NOT bc2_w16035       u1 (x 9345-9691, y 16322-16420), between the two latches
@@ -10640,9 +10643,9 @@ acid1b`: one hit, +0,+607, score 0.72, and three column profiles of `u2` repeat 
 | gate | the row y 16336-16354 under the rail, end cap at x 9523 | salmon under the rail; chip 1's metal shot has the end line at x 9524-9528, y 16354-16368 (`textmap.py 9506 16354 9566 16424 2`) |
 | node | y 16357-16397 under the rail; pink field below y 16400 | clean shot, `r111_k1.png` |
 | arm west | y 16376-16394, from the rail's edge to under a framed box (9399-9438, 16372-16408) | `px.py col 9447 16353 16420 3`: edge lines y 16374-16377 and 16392-16395; the arm has the colours of the second latch's arm at y 16647 in chip 2's two shots (`px.py row 16387` against `row 16647`) |
-| tongue east | y 16376-16404 across the gap x 9513-9546, to under the thin metal x 9553 | `px.py col 9530 16322 16430 4`: clean 145-170/99-119/62-94 at y 16378-16402 against dark olive north of it and olive south; chip 2 stripped R-G 18-25 there against 5-8 on the field; both metal shots bare ground, no orange: diffusion, not poly. Its south-west edge is a curve from (9518,16400) to the box's bottom (chip 1's metal map) |
-| tie box | (9540-9592, 16388-16420), under and east of the thin metal | tan inside (`px.py row 16408 9512 9600 4`: x 9540-9568), a heavy frame east (x 9575-9590); `bc4` has the thin metal `?M` over it (y 16381-16420) |
-| load | a poly block x 9572-9628, y 16322-16385 over a band of diffusion y 16337-16363 | three orange bands in chip 2's two shots at x 9562-9628 (y 16322-16332, 16339-16358, 16368-16385): the block north of the band, over it and south of it; clean shot: one dark red block with a green rim |
+| tongue and block east | a tongue y 16376-16404 from under the rail into a block of diffusion in the gap, (9526-9547, 16338-16404), which is also where the load's band comes out west of the thin metal x 9553 (review round 131) | `px.py col 9533 16324 16410 3`: both metal shots flat (150-173/122-136) from y 16342 to 16405, an edge at y 16333-16336 and one at y 16408, no line between the band's height and the tongue; chip 2 stripped R-G 14-25 against under 10 on field; no orange in the metal shots: diffusion, not poly. Only the clean shot is olive at the band's height there (a 13 px open strip between two margins). West edge x 9524-9528 (chip 1's metal map), a few px east of the gate's end cap |
+| tie box | (9540-9592, 16388-16420), under and east of the thin metal | tan inside (`px.py row 16408 9512 9600 4`: x 9540-9568: the node, out of the block in the gap), a heavy frame east (x 9575-9590); `bc4` has the thin metal `?M` over it (y 16381-16420) |
+| load | a poly block x 9572-9638, y 16322-16385 and its west part x 9549-9574, y 16335-16388 under the thin metal, over a band of diffusion y 16337-16363: a channel about 92 px long | three orange bands in chip 2's two shots at x 9562-9628 (y 16322-16332, 16339-16358, 16368-16385): the block north of the band, over it and south of it; clean shot: one dark red block with a green rim, salmon over the band at x 9548-9568 and x 9628-9636 (`px.py row 16350 9540 9650 4`), salmon on south under the thin metal to y 16386 with the band's edge line at y 16364-16370 across it |
 | VCC land | (9638-9691, 16337-16393) under the M rail, contact (9666,16359) | `px.py col 9666 16320 16400 3`: tan y 16338-16392, a pit y 16356-16362; a ring in chip 2's metal shot |
 
 **`u1`'s input and output.** The gate row is `bc2_w16035`'s second exit (`bc2`'s port P (9345,16345)), drawn on
@@ -10665,7 +10668,7 @@ row y 17245-17265, and is dark for 54 px at x 9404, y 17268-17322, where a box (
 inner square lies under it: whether it contacts there is not read. South of the box a metal on the same line
 runs to (9404,17494) (`follow.py 9404 17326 S`).
 
-**Not resolved: the loads' ties under the thin metal** (Ambiguity 343). **Images**: `r111_j1.png`, `r111_k1.png`,
+**Not resolved: the loads' gate ties in the boxes under the thin metal** (Ambiguity 343). **Images**: `r111_j1.png`, `r111_k1.png`,
 `r111_k2.png` (the gap and the tie box at 5.6x, four shots), `r111_o1.png`, `r111_o2.png` (the drafts over the
 clean and metal shots), `r111_e1.png`-`e3.png` (the metal south of `u2`'s land); `r109_i1.png`, `r109_n1.png`.
 
@@ -14331,15 +14334,13 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    net is not drawn.
 ## Review
 
-343. **The ties of the two inverters' loads lie under a thin metal** (run 111, pieces `u1`, `u2`; (9540-9592,
-   16388-16420) and 607 px south). Under `bc2_e15343`'s metal the clean shot is salmon over the band's west end
-   (y 16337-16362), has an edge line at y 16364-16370, is salmon again to y 16386 and tan inside the box
-   (`px.py col 9558 16322 16440 4`); the metal shots show nothing under the metal. Two readings: the band turns
-   south to the box as diffusion and the gate's neck meets it there (as drawn: `?D` finger, `?P` neck, `?B`); or
-   the gate's poly covers the band's end and runs south into the box, carrying the node to the band's end
-   through two buried contacts. The nets are the same in both (load from VCC to the node, gate on the node),
-   and the node cannot rise without one of them. Also open: the dark line x 9429-9432 in the clean shot between
-   `u2`'s arm and its contact land (taken for the land's own outline; chip 2's metal shot has no line there).
+343. **The gate ties of the two inverters' loads lie under a thin metal** (run 111, pieces `u1`, `u2`; the boxes
+   (9540-9592, 16388-16420) and 607 px south). Since review round 131 the node is firm up to the load's channel
+   end (the band comes out into the gap) and into the box (tan inside). What is marked is only how the load's
+   poly meets the node in the box: its west part runs south under `bc2_e15343`'s metal to the box's frame
+   (salmon to y 16386, `px.py col 9558 16322 16440 4`) and a neck leaves the block's south-west corner into the
+   box's heavy east frame; the metal shots show nothing under the metal, so the contact is drawn `?P`, `?P`,
+   `?B`. Without it the load's gate would float, which no gate of this build does.
 
 **Round 1: full review** (2026-11-19 00:05 +0000; one fresh reviewer agent on Claude Fable 5.2, read
 from the photos alone; trace at commit 576ed4d; its images in `cache/scratch/eof/review-1/`, 22
@@ -20404,6 +20405,59 @@ it, no contact under x 9314 or x 9357, a gate under the rail.
 `?M`.
 
 Round 130: no findings that change a connection.
+
+### Round 131 (full review; run 111: pieces `u1`, `u2`)
+
+2026-12-07, reported 00:55 UTC after 14 minutes, one fresh reviewer (Claude Fable 5.2) on commit 9b5adb9e; 11
+images in `cache/scratch/eof/review-131/`. Two cells of one build; regions: `u1` x 9345-9691, y 16322-16420;
+`u2` x 9384-9691, y 16929-17030.
+
+**Told to suspect**: the tongue across the gap (diffusion, poly, or short of the box; anything else crossing the
+gap, such as the gate row running on into the load's poly); the tie box and what is under the thin metal (is the
+load's gate on the node at all, does its poly leave the block anywhere); the band (one piece, no second gate);
+the VCC lands' contacts; the source column's continuity from the land above; `u1`'s west box (buried contact,
+drawn firm); `u2`'s west side (land, contact, the line between arm and land, the metal leaving south); the 607 px
+copy, drawn by shifting; anything not drawn that touches these nets.
+
+**Checked and found correct** (its report): the source columns (tan without a break from land to gate in both
+cells, one gate each, no pit or ring on either node); the nodes' south edges (y 16392-16396 and 16999-17005,
+field before `bc4`'s land at y 17025); the gate rows (neither runs on east, no branch by `eof_tee.py`; no contact
+under the thin metal x 9357: solid salmon, no widening, pink field to the "[" poly); `u1`'s west box (a buried
+contact: poly orange to x 9396, a plain centre, the arm east of it diffusion); `u2`'s west side (arm and land are
+one diffusion: the clean shot's bars at x 9431 and x 9455 are margin bars, absent in three shots; the pad has a
+ring and a bright centre in both chips; the metal leaves south only); the load's poly (no exit north, east or
+south but the neck); the VCC contacts (rings in both metal shots, a pit or specks in the clean shot; each land
+its own, pink field north and south); the thin metal x 9553 over both tie boxes (no contact); the copy, read in
+place: every edge at +607.
+
+**Findings**: two, both in both cells, neither a connection; both checked by the tracer.
+
+1. **The load's band comes out west of the thin metal into the gap and turns south into the tongue; the `?D`
+   finger under the thin metal is not there.** The trace had field in the gap at the band's height and joined
+   band and tongue by the finger. The photos: one diffusion, about (9527-9546, 16338-16376) in `u1` and 607 px
+   south in `u2`, continuous with the tongue: both metal shots flat at x 9533 from y 16342 to 16405, no edge
+   line at y 16366-16378, a black edge at y 16333-16336 in line with the band's north edge and one at
+   x 9524-9528; chip 2's stripped shot R-G 14-17 (`u1`), 20-28 (`u2`) against -9 to 10 on field; chip 2's blue
+   74-84 against 49-58 on poly; only the clean shot reads olive there, in a 13 px open strip between two margins
+   (traps 2, 28). The finger: the band's south edge line (y 16365-16368) crosses it at x 9553 and x 9564 in the
+   clean shot, salmon poly over field south of it. Tracer: `px.py col 9533 16324 16410 3 metal,metal1,acid`:
+   chip 2 65/46/19 and 37/26/11 at y 16333-16336, then 150-173/122-136/74-86 without a line to y 16405, 123/94 at
+   16408; chip 1 the same; `col 9533 16931 17017 3` likewise for `u2`. Confirmed. Fixed: a block of diffusion in
+   the gap (firm) in place of the finger, the tongue cut back to it, the node's diffusion in the box drawn firm.
+   The node now reaches the load's channel end without an uncertain item; only the gate's tie stays `?`.
+2. **The load's poly is about x 9546-9638 along the band, not x 9572-9628.** Clean shot, band rows: salmon
+   228-247/151-175 at x 9548-9568 under the thin metal and 242/173/116 at x 9628-9636, a dark line at
+   x 9640-9644, then the tan land. Tracer: `px.py row 16350 9540 9650 4` and `row 16957`: the same values.
+   Confirmed. Fixed: the block drawn to x 9638 and a west part x 9549-9574 over the band and on south toward the
+   box; the channel is about 92 px long.
+
+`tools/t.sh eof sameconn.py 9b5adb9e`: `connections identical`.
+`.venv/bin/python tools/sameconn.py 9b5adb9e`: `connections identical` (2496 nets, 5062 transistors).
+
+**Not checked** (its words): the tie itself under the thin metal ("`?` is right"); `findcell.py` was not run;
+`u2`'s metal south of y 17040.
+
+Round 131: no findings that change a connection.
 
 ## Not done
 
