@@ -340,3 +340,4 @@
 9856,15958:10190,17743  route  eof_w17000 to bc2_e15864's input | a metal east on y 17736 and north by x 10182, 10138, 10051, 10008 onto bc2's metal (10007,15960)
 9641,16508:9982,17067   logic  fourth latch: bc4_m17062 | under the E rail, open while ck_out is high, cleared by lc2_w8907; data eof_w16518 from the unit north of it
 9764,16738:10058,17866  route  ck_out to the fourth latch | from the pad (9769,17910) north, east on y 17650, north on x 10052, west on y 17347, north on x 9965 to the pads of gates D' and B'
+9680,16452:9944,16550   logic  inverter u4: eof_w16518 | NOT eof_w16477 (the third latch's upper node): the fourth latch's data

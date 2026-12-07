@@ -7911,3 +7911,30 @@ N D 9850,16920 eof_w16920
 # x 9776-9844 on y 17650 (a row y 17635-17655 beneath: the metal 9 px wide there as at x 9900) and y 17272-17308
 # on x 9965 (36 px of poly beneath: width x 9958-9972 as at y 17243): no contact at either.
 M 9965,16738 y17347 x10052 y17650 x9771 y17866 w=13
+
+# ============================================================================================================
+# Run 115 (2026-12-06), piece u4: the inverter under the E rail between the third and the fourth latch
+# (x 9680-9944, y 16452-16550). A mirrored copy of u1 (run 111; lines "bc2_w16035's row ..." to its tie, moved by
+# tools/eof_shift.py ... 302 130 --mx 9515: x -> 19332 - x, y -> y + 130):
+#     eof_w16518 = NOT eof_w16477                                                   (the tie of its load: ?)
+# Its gate is the third latch's upper node (run 107's row y 16466-16484, drawn to x 9866); its source the land
+# north of the gate (run 107's D 9818,16400:9866,16460, VSS); its node's box is where the "[" poly of the fourth
+# latch's gate A' starts (run 114's port (9940,16508-16528)). Under the rail by tools/railprof.py 9810 9858 16390
+# 16625: diffusion y 16402-16462, GATE 16469-16482, diffusion 16490-16523, then field (pink, no outline; a dot at
+# (9822,16545) in both chips, over field under the VSS rail: no connection).
+P 9812,16465:9880,16485                # the gate: run 107's row (P 10080,16475 x9866) on west under the rail (poly x 9812-9870 by
+                                       # px.py row 16480, bright over the channel x 9832-9864)
+D 9824,16458:9874,16527                # the column: from the land north, the channel, the node
+D 9870,16506:9924,16524                # the node's arm east, to under the box
+B 9894,16502:9933,16538                # buried contact (box x 9892-9932 by px.py row 16516)
+P 9904,16508:9944,16528                # the "[" poly's end in the box (run 114's arm from x 9940)
+D 9802,16506:9830,16534                # the node west, onto the strip (joined at its south-west corner: tan at (9804-9808,16524) and
+                                       # (9788-9796,16532); the dark line x 9800 is the rail's margin bar)
+D 9785,16468:9806,16534                # the strip north (edges y 16464-16468 and 16540-16544 by px.py col 9795)
+D 9680,16467:9788,16493                # the band west under the load onto the VCC land (run 109's D 9638,16465:9691,16575)
+P 9694,16452:9760,16515                # the load's gate (poly y 16456-16512 by px.py col 9730; the band's edge lines y 16466, 16494)
+P 9758,16465:9783,16518                # its east part
+D 9756,16520:9792,16546                # the strip's foot, west into the box
+?P 9742,16513:9760,16542               # the load poly's tab south into the box
+?P 9758,16522:9774,16540
+?B 9740,16518:9792,16550               # tie (buried contact), as the master's
