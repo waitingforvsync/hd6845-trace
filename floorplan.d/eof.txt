@@ -356,3 +356,9 @@
 4960,6695:6170,6738     route  sl_gab east | thin metal y 6717 to the pad (5667,6716), its row east onto busl's end pad (6189,6716): cdp2_w6845
 5290,6717:5312,6902     route  rst_b T | the south arm of sl_gab's thin metal onto lc1's metal of rst_b: the line's driver
 7786,8308:7900,8527     route  rst_b into cdp3's cluster | from cdp2's pad (7878,8315): a row west, a column x 7790-7806 south, a row y 8507-8523 east to the cluster's edge
+8560,15455:8860,15540    logic  unit X: bc2_p15520 = NOT eof_w15300 | column B's next unit after W: load plate at bc1's VCC land, one pull-down under the VSS rail, output box and pad (8838,15520)
+8510,15640:8860,15840    logic  unit Y: eof_w16000 = NOR(bc2_p15520, eof_w16560) | two pull-downs under the VSS rail, a plate across the node strip, own VCC box under R2
+8856,15510:9162,15533    route  bc2_p15520 to bc2 | unit X's output row east to gate 1 of bc2_w15739
+8680,15770:9162,15792    route  bc2_p15781 (eof_w16560) | gate 5's row of bc2_w15739, west to unit Y's second gate, with a pad (9010,15781)
+9004,15781:9105,17786    route  eof_w16560 south | thin metal from the pad (9010,15781) by three jogs to y 17780
+9093,17762:9862,17794    route  eof_w16560 east | the metal's last leg to a pad (9509,17778) and a poly row to run 62's end pad

@@ -107,8 +107,7 @@ bd1_n2     P      5403-5421,6345           out  onto tl5's poly end (its port bd
 lc3_w9947     P      7550,14772-14796         out  onto busl's row end (its port there): the ripple counter's clock, driven by the inverter U at (8733,15000)
 vss           M      8687-8737,14900          -    column B's VSS rail north of the inverter (it turns west as a band y 14816-14878 to the rail x 8510-8560)
 # Piece vw (run 16): the units V and W, the latch that makes eof_w15127 (the clock inverter's input)
-eof_w15300    P      8818-8854,15440-15472    out  W's output at the pad (8836,15456), the south end of its metal; the pad's poly is the next unit's (not drawn)
-vss           M      8687-8737,15465          -    column B's VSS rail on south
+# (run 122: the ports eof_w15300 P 8818-8854,15440-15472 and vss M 8687-8737,15465 are gone: the pad's row is the gate of unit X, and the rail is drawn through to y 15872)
 vcc           M      8510-8558,15340          -    R2 (bc1's M 8534,14990 y16300), drawn again over the VCC boxes
 # Pieces in390 and in172 (run 17): two of the latch's inputs followed to bc2's east gate column
 # (the ports eof_w15172 P 9150,14645-14662 and the one at P 9002-9020,14790 are gone: the wires are drawn on)
@@ -126,9 +125,8 @@ ck_out        P      8392,17898-17916         ?    the poly west of the pad (842
 # (gone: eof_w16388 M 9004-9018,16340 and eof_w16693 M 9006-9018,16850 and eof_w16823 P 9062,16724-16745: the wires are drawn on;
 #  rst_a P 8930,16728-16746 and P 8930,16163-16181: the rows are the two latch copies' clear rows, drawn;
 #  the rails' ports at y 16300 moved to y 15870)
-eof_w16000    P      8800,15727-15745         in   the upper latch's data: the poly row west of the pad (8880,15738), into a heavy-outlined box (8762-8795,15722-15757) at column B's east edge (not read)
+# (run 122: the port eof_w16000 P 8800,15727-15745 is gone: the box is the output of unit Y, eof_w16000 = NOR(bc2_p15520, eof_w16560))
 eof_w16000    M      8831-8845,16030          ?    the track x 8838 on south of the data pad (8838,16000) (follower: to (8838,17306); not checked)
-vss           M      8686-8732,15870          -    column B's VSS rail, drawn over the two latch copies and the inverter only (y 15870-16985); it runs on north
 vcc           M      8510-8560,15870          -    R2 (bc1's M 8534,14990 y16300, drawn again from y 15870) over the VCC boxes of the two latch copies and the inverter
 # Pieces inv17, nor17, in212 (run 21): the two gates south of the second latch, and the NOR's second input to a pad
 # (gone: eof_w16823 P 8760,16986-17003 and eof_w16693 P 8800,17116-17135: the unit they entered is drawn;
@@ -241,7 +239,7 @@ rst_lat        P      10546-10598,17682-17698  out  piece rl (review round 63): 
 vcc            M      10722-10770,17120        -    piece u17170: bc2's VCC rail over the load's contact (10745,17165), drawn y 17120-17215 only; runs on north and south
 vcc            M      10722-10770,17390        -    pieces u17170, ld345: the same rail, south end of the drawn stretch (y 17120-17390)
 bc2_w15388     M      10353,15440              ?    piece d388: onto bc2's metal x 10353 from the pad (10352,15388) (bc2's port (10353,15440)): the data of latch copy b; the net is rc_eq_r6 since run 105 (the row east of the end pad (10268,16389) is drawn to its source)
-eof_w16560     P      9860,17767-17787         ?    piece w16560: the row of the end pad (9893,17777), on west: not read
+# (run 122: the port eof_w16560 P 9860,17767-17787 is gone: the row is drawn on west, piece w15781)
 # piece t10484 (run 70): the ports eof_w16996 M 10476-10492,16960 and 10476-10492,17024 are gone (the metal stub and the uncertain contact over the node's box are taken out: notes, Ambiguity 219)
 vss            M      10548-10598,16800        -    pieces u16864, u16996: the VSS rail, drawn from y 16800 south to run 55's stretch
 vcc            M      10722-10770,16810        -    pieces u16864, u16996: bc2's VCC rail over these units only (y 16810-17000)
@@ -385,3 +383,7 @@ cdp2_w6845     P      6160,6706-6723           ?    piece g6716 (run 120): sl_ga
 rst_b          M      5288-5310,6900           in   the T (run 120, review round 141): the south arm of the thin metal y 6717 onto lc1's metal V4 of rst_b: the driver, gate 6
 rst_b          P      7900,8507-8523           out  piece p8315 (run 121): the row east into cdp3's gate cluster beside row A (not drawn: AMB-047, R51)
 cdp2_w6845     P      7862,8312-8329           in   piece p8315 (run 121): onto cdp2's pad (7878,8315) (its port there): the net is rst_b
+# run 122: pieces w15781, ux, uy (the two open inputs of bc2's six-input NOR bc2_w15739)
+bc2_p15781     P      9160,15772-15790         out  piece w15781: the row onto bc2's row (P 9160,15772:9242,15790; its port at the same place): gate 5 of bc2_w15739; the net is eof_w16560 (@alias)
+bc2_p15520     P      9160,15512-15531         out  piece ux: unit X's output row onto bc2's row (P 9160,15511:9320,15530; its port at the same place): gate 1 of bc2_w15739; bc2_p15520 = NOT eof_w15300
+vcc            M      8510-8558,15736          -    piece uy: R2 (bc1's M 8534,14990 y16300) over unit Y's VCC box (8514-8566, 15714-15758), which is not one of bc1's lands

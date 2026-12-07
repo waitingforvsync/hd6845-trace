@@ -8236,3 +8236,64 @@ P 5680,6706:6165,6723
 P 7790,8312:7862,8329
 P 7790,8312:7806,8523
 P 7790,8507:7900,8523                  # row east: port at x 7900
+
+# ============================================================================================================
+# Run 122 (2026-12-07), piece w15781: bc2_p15781, the fifth gate's row of bc2's six-input NOR bc2_w15739, is
+# eof_w16560.
+# bc2's row (P 9160,15772:9242,15790) runs on west to a pad (9010,15781) with a metal contact (ring and bright
+# centre in both chips, a hole in the clean shot) and on west of it (port: toward the VSS rail x 8690-8745, not
+# drawn). From the pad a thin metal south on x 9012 to y 15958, east to x 9056, south for 1,300 px to y 17260
+# (8 px wide and 5 px west of its line at y 16672-16713, beside the box B 9066,16672:9092,16708: pink under it,
+# no ring), east to x 9099, south to y 17780 and east to an end pad (9509,17778). From that pad a poly row
+# y 17768-17786 east under about ten thin metals with no contact (dark dots in the gaps only) onto run 62's stub
+# (P 9898,17777 x9860) of the end pad (9898,17777) of eof_w16560.
+@alias eof_w16560 bc2_p15781
+P 9028,15772:9162,15790                # the row from bc2's port west to the pad
+P 8992,15764:9030,15798                # pad (9010,15781); the row goes on west (port at x 8992)
+C 9010,15781 s=20x20
+M 9012,15781 y15958 x9056 y17260 x9099 y17780 x9509 w=12
+P 9492,17762:9526,17794                # end pad (9509,17778)
+C 9509,17778 s=20x20
+P 9524,17768:9862,17786                # the row east onto run 62's stub
+
+# ------------------------------------------------------------------------------------------------------------
+# Run 122, pieces ux and uy: the two units of column B south of W (the same build as V and W), which drive
+# bc2_p15520 and eof_w16000.
+# column B's VSS rail between its two drawn pieces (x 8687-8737)
+M 8712,15460 y15872 w=50
+# ---- unit X (y 15455-15540): bc2_p15520 = NOT eof_w15300 ----
+D 8697,15458:8742,15514              # under the rail: W's ground (C 8722,15440) on south, gate A, the node
+P 8684,15466:8850,15486              # gate A: the row of W's output pad (8836,15456); west end x 8684, over field west of x 8697
+D 8560,15490:8700,15514              # node west: the strip from the rail to bc1's VCC land (D 8505,15422:8562,15531, C 8531,15458)
+D 8560,15490:8626,15526              # full height under the plate (edge lines at y 15489 and 15526 across the plate)
+P 8568,15457:8606,15538              # the plate (channel 38 long, 36 wide)
+?P 8600,15457:8644,15475             # the plate's north part east into the tie box
+?D 8630,15458:8652,15492             # the tail up from the strip
+?B 8630,15455:8652,15490             # the tie: plate to node (heavy box 8630-8652, 15453-15490, tan inside)
+D 8738,15494:8770,15514              # the node east of the rail, through the open gap
+D 8760,15492:8800,15532              # the pad round the box
+B 8766,15497:8802,15530              # the output's buried contact
+P 8770,15510:8822,15529              # output row east
+P 8818,15503:8858,15537              # pad (8838,15520)
+C 8838,15520
+P 8856,15512:9162,15531              # the row on east to bc2's port (P 9160,15511:9320,15530): gate 1 of bc2_w15739
+M 8838,15520 y15695 w=16             # metal south, x 8830-8848, to the pad of Y's first gate
+N M 8838,15600 bc2_p15520
+# ---- unit Y (y 15640-15840): eof_w16000 = NOR(bc2_p15520, bc2_p15781) ----
+P 8820,15678:8856,15712              # pad (8838,15695)
+C 8838,15695
+P 8682,15683:8824,15702              # gate 1: the pad's row west across the rail's diffusion; west end x 8682
+D 8697,15640:8742,15834              # under the rail: VSS box, gate 1, the node, gate 2, VSS box
+C 8717,15655
+C 8717,15815
+P 8682,15772:8994,15790              # gate 2: bc2_p15781's row on west from the pad (9010,15781); west end x 8682
+D 8560,15720:8700,15756              # node west: the strip to the VCC box, under the thin metal x 8628-8650 and the plate
+D 8514,15714:8566,15758              # VCC box under R2 (tan with pits; not one of bc1's lands)
+C 8534,15736 s=24x30
+P 8600,15703:8634,15802              # the plate: a poly across the strip (channel 34 long, 36 wide)
+?D 8636,15752:8660,15806             # the tail down from the strip under the thin metal
+?B 8615,15776:8660,15808             # the tie: plate to node (heavy box at the plate's south end)
+D 8738,15724:8762,15754              # the node east of the rail
+D 8752,15720:8798,15758              # the pad round the box
+B 8758,15724:8800,15754              # the output's buried contact
+P 8764,15727:8802,15745              # eof_w16000's row (P 8800,15727:8866,15745) on west into the box

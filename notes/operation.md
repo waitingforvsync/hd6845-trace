@@ -352,7 +352,12 @@ the cell's input poly; no uncertain item on the wire). So the CUDISP pin, the in
 (`pads_out`: `cudisp_pu` = NOT `cudisp_drv_in`, firm), is high while the chosen one of `bc2_w15739`, its copy
 one master-slave pair later and its copy two pairs later is high, and stays low while R8's bits 7,6 are 1,1
 (marked, with the NOR; by the equations, not simulated): the datasheet's cursor skew. That makes `bc2_w15739`
-the cursor signal before the skew (an assumption from the datasheet: its six inputs are not followed).
+the cursor signal before the skew (an assumption from the datasheet). Its six inputs (`notes/blocks/eof.md`, "Run
+122"): `bc2_w15042` and `bc2_w15216` (two NORs of `bc2`), the bus lines `busl_x7122` and `tc2_r5718` (not followed),
+`eof_w16560` = NOT `eof_w16692` = `bc2_w14955` OR `eof_w16889` (firm; a 2,400 px thin metal brings it from the
+south), and `bc2_p15520` = NOT `eof_w15300` (marked by the load's tie), the inverse of the output of the latch
+pair V, W of column B. The same two also make `eof_w16000` = NOR(`bc2_p15520`, `eof_w16560`) (marked), the data of
+the upper latch copy under column B's rail: high while `eof_w15300` is high and `eof_w16560` is low.
 
 ## Registers and writing
 
