@@ -380,3 +380,5 @@ bc2_e15864     P      9948-9976,16075          in   piece d16086: the latch's da
 vss            M      9806-9862,17000          -    the VSS rail of bc2's centre block (bc2's E rail, drawn here from y 15950; run 114: on south over the fourth latch) onto bc4's piece of it (M 9810,17000:9858,17265)
 bc4_m17062     P      9930,16768-16786         out  piece lat4 (run 114): the fourth latch's upper node, onto bc4's row y 16767-16788 (bc4's port (9930,16777)): the input of bc4's east NOR
 vcc            M      9640-9686,17100          -    the VCC rail of bc2's centre block (bc2's M rail, drawn here from y 16030; since run 109 to y 17100, where bc4's piece of it begins)
+sl_gab         P      4260,6510-6530           out  piece g6520 (run 120): onto ur's poly row (P 3980,6510:4260,6530) of the contact (3968,6520): the pass gates of sl's five bits
+cdp2_w6845     P      6160,6706-6723           ?    piece g6716 (run 120): sl_gab's row onto busl's stub of the end pad (6189,6716) (busl's port there): one net with sl_gab (@alias)

@@ -8174,3 +8174,37 @@ M 8512,18863 x7730 w=12
 P 7714,18842:7746,18886                # pad
 C 7730,18861 s=20x20
 P 7721,18884:7742,18920                # neck, onto pads_out's poly
+
+# ============================================================================================================
+# Run 120 (2026-12-07), pieces g6520, m6717, g6716: sl_gab (the pass-gate line of the 5-bit counter sl) from
+# ur's poly end (P 3980,6510:4260,6530 in trace/ur.txt) east onto busl's stub of cdp2_w6845: one net.
+#
+# --- piece g6520: the poly on east, south and east to a pad
+# Row y 6510-6530 on east under three vertical metals to x 4402 (px.py cols 4290, 4330, 4368: salmon
+# y 6514-6526; tools/eof_tee.py h 6510 6530 4262 4372: no flank); a column x 4385-4400 south between two
+# vertical metals (rows 6560, 6620, 6680: salmon x 4387-4396, pink on both sides; a dark oval blot at
+# y 6638-6672 in the clean shot only: the column is whole in both metal shots, and no metal lies over it); a
+# second row y 6706-6723 east under about a dozen vertical metals (cols 4500, 4700, 4880; eof_tee.py h 6702
+# 6722 4402 4940: no flank), in the open from x 4900, to a pad with a contact (4972,6716) (ring and bright
+# centre in both chips, a green hole in the clean shot).
+P 4258,6510:4402,6530
+P 4385,6510:4401,6723
+P 4385,6706:4960,6723
+P 4953,6699:4995,6733                  # pad
+C 4972,6716 s=20x20
+#
+# --- piece m6717: thin metal east
+# tools/follow.py 5000 6712 E --gap 20: width 10, end (5672,6717), 692 px; it passes over vertical polys
+# x 5010-5300 (their edges are the bars tl5_tracks.py finds every 21 px) with no pad; chip 2 is dark at
+# x 5287-5312 where chip 1 is bright, chip 1 at x 5438-5457 and 5477-5500 where chip 2 is bright: no break.
+M 4972,6717 x5667 w=10
+#
+# --- piece g6716: the east pad and its row onto busl's stub
+# Pad with a contact (5667,6716) (ring, centre, olive hole: px.py row 6716, col 5665); a poly row y 6706-6723
+# east under vertical metals (col 5900: salmon y 6710-6719; eof_tee.py h 6705 6725 5700 6440: no flank before
+# x 6273), in the open at x 6040-6080 and 6120-6160, onto busl's stub (P 6191,6716 x6160 w=22) of the end pad
+# (6189,6716): busl's port cdp2_w6845 P (6160,6716).
+P 5656,6699:5690,6735                  # pad
+C 5667,6716 s=20x20
+P 5680,6706:6165,6723
+@alias sl_gab cdp2_w6845
