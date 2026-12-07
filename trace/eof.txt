@@ -8321,15 +8321,15 @@ P 7806,6943:8272,6962                # the row east under seven metals, no conta
 # ------------------------------------------------------------------------------------------------------------
 # Run 124, piece lw1e: the east end of cdp1_lw1 (the clear line of the HSYNC latch tc2_sr). bust's metal
 # (M 11655,5088 x13289 y5110 x15584) ends on a pad (15580,5108); the pad's poly column runs 560 px south, under
-# two of bust's lines and the supply metal, to an end pad (15581,5680), on which rdp1's metal of the R3
-# comparator's counter track (M 15580,5640 y6385 ...) starts.
-@alias hsw0 cdp1_lw1
+# two of bust's lines and the supply metal, into a buried-contact box (15573-15597, 5665-5690) on a neck of the
+# diffusion strip of the R3 match (rdp1's D 15416,5704:17012,5726, hsw_eq_r3): the build of sl_eq_r5's end
+# (rdp1's D 13535,5667:13557,5710, B 13533,5665:13558,5688). rdp1's metal x 15580 (hsw0, the comparator's counter
+# track of bit 0) passes over the box without a contact (no hole in the clean shot; review round 146).
+@alias hsw_eq_r3 cdp1_lw1
 P 15563,5092:15598,5124              # pad (15580,5108)
 C 15580,5108 s=20x20
 M 15560,5110 x15590 w=20             # the end of bust's metal (M ... y5110 x15584) over the pad
 N M 15565,5110 cdp1_lw1
-P 15574,5120:15592,5670              # the column, x 15575-15591
-P 15564,5664:15598,5696              # end pad (15581,5680)
-C 15581,5680 s=20x20
-M 15581,5672 y5712 w=20              # the start of rdp1's metal (M 15580,5640 y6385 ...) on the pad
-N M 15581,5705 hsw0
+P 15574,5120:15592,5686              # the column, x 15575-15591, into the box
+D 15576,5667:15596,5710              # the neck, down onto the strip (tan x 15577-15596 at y 5704)
+B 15573,5665:15597,5690

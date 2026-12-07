@@ -173,10 +173,11 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   slice 1, where its cell contacts it to the slice's output (R10's bit 6), and on south to the pad of the R2
   match `h_eq_r2` (not drawn). **The two cannot both hold** (two driven outputs on one wire): Ambiguity 356. The
   extraction now says `tc2_sr_s` = NOT `cdp2_a_c_s1_n2`; believed instead `tc2_sr_s` = `h_eq_r2`.
-- **Run 124** ("Run 124" under Logic; one wiring piece; item 2): the latch's clear line `cdp1_lw1` is `hsw0`,
-  bit 0 of the sync width counter (firm): from the east end of `bust`'s line a poly column south onto the top
-  of the R3 comparator's bit-0 track. Not the counter's match with R3, as was believed (Ambiguity 357).
-  `tc2_sr_q`'s metal x 7922 was already drawn by `cdp2` (to the inverter of `tc1_ns3`).
+- **Run 124** ("Run 124" under Logic; one wiring piece; item 2): the latch's clear line `cdp1_lw1` is
+  `hsw_eq_r3`, the sync width counter's match with R3 (firm): from the east end of `bust`'s line a poly column
+  south into a buried contact on a neck of the match line's diffusion. (First read as a metal contact onto the
+  counter track of bit 0, `hsw0`; review round 146 corrected it.) `tc2_sr_q`'s metal x 7922 was already drawn by
+  `cdp2` (to the inverter of `tc1_ns3`).
 - Full extraction with run 124: 2,497 nets, 5,089 transistors, 0 errors, 0 warnings; 1,172 of 1,535 equations
   firm; 1,030 uncertain items.
 
@@ -10202,8 +10203,8 @@ HSYNC's inverter pair, run 93) and what `tc2`'s metal x 7922 south of y 6400 lea
 **Believed, from the equations and not simulated**: the latch is HSYNC itself (the pin carries `tc2_sr_q`, run
 93), the counter is the sync width counter and is released for the length of the pulse; `cdp1_lw1` would then be
 its end (the count's match with R3's low nibble) and `tc2_sr_s` its start (R2's match). Neither is traced.
-(2026-12-07, run 124: the clear is traced and is `hsw0`, the counter's bit 0, not the match; run 123: the set
-line ends in Ambiguity 356. "Run 123", "Run 124".)
+(2026-12-07, run 124: the clear is traced and is the match, `hsw_eq_r3`; run 123: the set line ends in
+Ambiguity 356. "Run 123", "Run 124".)
 
 ### Run 105: R6's match is the data of `bc2`'s latch copy b (pieces `r6a`-`r6d`)
 
@@ -11238,28 +11239,30 @@ strip at x 8334-8336 is the east outline of `cdp2`'s buried-contact box in every
 contact in any slice and does not decide it. **Believed** (the data sheet: HSYNC starts when the horizontal counter matches R2): `tc2_sr_s` =
 `h_eq_r2`, no contact in slice 1. Ambiguity 356; proposed to the coordinator in the handoff.
 
-### Run 124: the HSYNC latch's clear line `cdp1_lw1` is `hsw0` (piece `lw1e`)
+### Run 124: the HSYNC latch's clear line `cdp1_lw1` is `hsw_eq_r3` (piece `lw1e`)
 
-2026-12-07 14:30 -0600 (Matt Godbolt's session, Claude Fable 5.2). One wiring piece, no transistor. Full
+2026-12-07 14:30 -0600 (Matt Godbolt's session, Claude Fable 5.2); corrected after review round 146 (the same
+day): the first reading had a metal contact at the column's south end onto `rdp1`'s counter track of bit 0, so
+`cdp1_lw1` = `hsw0`. It is a buried contact onto the R3 match line. One wiring piece, no transistor. Full
 extraction: 2,497 nets, 5,089 transistors, 0 errors, 0 warnings. `tools/sameconn.py fa8f5f95` (every file):
-`cdp1_lw1` and `hsw0` become one net; nothing else differs.
+`cdp1_lw1` and `hsw_eq_r3` become one net (the latch's gate and the match line's four pull-downs and load on
+it); nothing else differs.
 
-**Merged equation, changed by a name only**: `tc2_sr_q` = NOT((`ck_out` AND `hsw0`) OR `rst_c` OR `tc2_sr_q_n`)
-(firm; `tc2`'s latch, its input `cdp1_lw1` now named for its driver). `hsw0` = NOT `hsw0_m_n` (firm) is unchanged.
+**Merged equation, changed by a name only**: `tc2_sr_q` = NOT((`ck_out` AND `hsw_eq_r3`) OR `rst_c` OR
+`tc2_sr_q_n`) (firm; `tc2`'s latch, its input `cdp1_lw1` now named for its driver). `hsw_eq_r3` =
+NOR(`r3c_b0_x`, `r3c_b1_x`, `r3c_b2_x`, `r3c_b3_x`) (firm) is unchanged.
 
 | Piece | What | What decides it |
 |---|---|---|
-| `lw1e` (wiring): `cdp1_lw1` is `hsw0` | `bust`'s metal (M 11655,5088 x13289 y5110 x15584: the line between `db_b5` and `db_b6` of the bus to R3) ends on a pad (15580,5108); the pad's poly column x 15575-15591 runs 560 px south, under `bust`'s lines y 5153 and y 5196 and under the supply metal (y 5245-5560), in the open from y 5575, to an end pad (15581,5680); `rdp1`'s metal x 15580 (M 15580,5640 y6385 15522,6420 15522,6570: the R3 comparator's counter track of bit 0, down to the contact (15520,6558) on the counter's poly line) starts on that pad | the north pad: `px.py row 5108 15550 15606 3 metal,metal1,acid1b` (ring x 15565-15571 and 15589-15598, bright centre 15574-15583 in both chips, a green-tan hole in the clean shot); view `r124_a1.png`. The column: `px.py col 15580 5090 5700 10 acid1b,metal` (salmon to y 5570, open poly y 5575-5655; dark at y 5170-5180 and 5220-5240, the gaps between the metals), `row 5140/5175/5228/5300/5450/5540/5610 15556 15606 3 acid1b,metal` (poly x 15577-15589 at each; at y 5175 a dark bar right across it, a gap between two metals), `eof_tee.py v 15566 15596 5130 5655` (no flank); a dark spot on the supply metal at (15570-15582, 5404-5416) is in chip 2 only, the clean shot salmon through it (`px.py row 5404/5410/5416 15564 15600 3 metal,metal1,acid1b,acid`, `col 15583 5396 5424 2 acid1b`); views `r124_a2.png`, `a3.png`. The end pad: `px.py col 15581 5630 5720 3 metal,metal1,acid1b` (ring y 5663-5672 and 5690-5693, bright centre 5675-5687 in both chips, tan in the clean shot, the metal bright again from y 5705), `row 5678 15552 15612 3` (ring x 15564-15570 and 15591-15597, centre 15576-15588); the other three counter tracks' tops (x 14712, 15102, 15970) are plain metal ends over pink field with no ring (`px.py col 14712/15102/15970 5630 5714 4 metal,acid1b`; `r124_b15580.png` against `r124_b15970.png`); views `r124_a4.png`, `a5.png`. Overlay `r124_o1.png`. `rdp1` draws its metal from y 5640, 30 px north of where it starts (over the column, no contact: harmless) |
+| `lw1e` (wiring): `cdp1_lw1` is `hsw_eq_r3` | `bust`'s metal (M 11655,5088 x13289 y5110 x15584: the line between `db_b5` and `db_b6` of the bus to R3) ends on a pad (15580,5108); the pad's poly column x 15575-15591 runs 560 px south, under `bust`'s lines y 5153 and y 5196 and under the supply metal (y 5245-5560), in the open from y 5575, into a buried-contact box (15573-15597, 5665-5690) on a neck (x 15576-15596, y 5667-5710) of the diffusion strip of the R3 match (`rdp1`'s D 15416,5704:17012,5726, `hsw_eq_r3`) | the north pad: `px.py row 5108 15550 15606 3 metal,metal1,acid1b` (ring x 15565-15571 and 15589-15598, bright centre 15574-15583 in both chips, a green-tan hole in the clean shot: red minus green -5 to -15); view `r124_a1.png`. The column: `px.py col 15580 5090 5700 10 acid1b,metal` (salmon to y 5570, open poly y 5575-5655; dark at y 5170-5180 and 5220-5240, the gaps between the metals), `row 5140/5175/5228/5300/5450/5540/5610 15556 15606 3 acid1b,metal` (poly x 15577-15589 at each), `eof_tee.py v 15566 15596 5130 5655` (no flank); a dark spot on the supply metal at (15570-15582, 5404-5416) is in chip 2 only (`px.py row 5404/5410/5416 15564 15600 3 metal,metal1,acid1b,acid`); views `r124_a2.png`, `a3.png`. **The box** (review round 146, confirmed): no contact hole (the clean shot's interior 196-200/175-176/124-138, red minus green +9 to +37; chip 2's stripped shot solid at the centre); the neck: tan under the metal from y 5692 to the strip (`px.py row 5704 15556 15610 3 metal,acid1b`: 177-182/159-169/124-134 at x 15577-15596, where the sister track x 15970 has pink field, `row 5704 15946 16000`; `row 5716`: the strip's tan under the metal at x 15574-15596); the heavy edge line that the sister tracks have at y 5712-5714 is missing here in both metal shots; **the same build** at (13545,5677), the end of `sl_eq_r5`'s poly (`rdp1`: D 13535,5667:13557,5710, B 13533,5665:13558,5688), has the same column profile in the metal and clean shots (`px.py col 13545 5630 5730 4 metal,acid1b` against `col 15583 5630 5730 4`; views `r124_c1.png`, `c2.png`). The ring and bright centre that the metal shots show at (15581,5680) are the box under `rdp1`'s metal x 15580 (the counter track of bit 0, `hsw0`), which passes over it and ends at y about 5668 as its three sisters do (trap 26). Overlays `r124_o1.png`, `o2.png` |
 
 `tc2_sr_q`'s second wire (`tc2`'s metal x 7922 south of y 6400) needed nothing: `cdp2` drew it (M 7922,6400
 y7040 to the pad (7922,7040), the gate row of the inverter that makes `tc1_ns3`); the follower ends on that pad.
 
-What it means (by the equations, not simulated). Run 104 believed the clear to be the counter's match with R3.
-It is the counter's bit 0: with `ck_out` high and `hsw0` high the latch's node `tc2_sr_q` is pulled low, and
-`hsw_l3` = NOT `tc2_sr_q` loads the counter's masters with 0 while the node is low. So the node cannot stay
-high for R3's count by this latch alone; either the node is not the whole HSYNC pulse, or the counter's sense or
-its clocking is not what run 104 read from the equations. `hsw_eq_r3`'s wire is not followed (`rdp1`). Ambiguity
-357.
+What it means (by the equations, not simulated). With `ck_out` high and the sync width counter equal to R3's
+low nibble the latch's node `tc2_sr_q` is pulled low; `hsw_l3` = NOT `tc2_sr_q` then loads the counter's
+masters with 0 (run 104). That is the end of the pulse, as run 104 believed. Its start (`tc2_sr_s`) is
+Ambiguity 356.
 
 ## Ports
 
@@ -11594,8 +11597,8 @@ Run 105 (pieces `r6a`-`r6d`):
 | `vcc` | M | (8510-8558, 15736) | - | piece `uy` (run 122): R2 over unit Y's VCC box |
 | `tc2_sr_s` | M | (7785-7797, 6400) | out | piece `srs` (run 123): onto `tc2`'s metal, the set input of the latch `tc2_sr` |
 | `tc2_sr_s` | P | (8270, 6943-6962) | in | piece `srs` (run 123): onto `cdp2`'s stub of its pad (8332,6954) |
-| `cdp1_lw1` | M | (15560, 5100-5120) | in | piece `lw1e` (run 124): onto the end of `bust`'s metal; the net is `hsw0` |
-| `hsw0` | M | (15571-15591, 5712) | in | piece `lw1e` (run 124): onto `rdp1`'s counter track of bit 0 |
+| `cdp1_lw1` | M | (15560, 5100-5120) | in | piece `lw1e` (run 124): onto the end of `bust`'s metal; the net is `hsw_eq_r3` |
+| `hsw_eq_r3` | D | (15576-15596, 5710) | in | piece `lw1e` (run 124): the neck onto `rdp1`'s strip of the R3 match |
 | `rst_b` | M | (5288-5310, 6900) | in | the T (run 120, review round 141): the south arm of the thin metal y 6717 onto `lc1`'s metal V4 of `rst_b` (its port at the same place): the driver, gate 6 |
 | `sl_gab` | P | (4260, 6510-6530) | out | piece `g6520` (run 120): onto `ur`'s poly row (P 3980,6510:4260,6530) of the contact (3968,6520): the pass gates of `sl`'s five bits (`ur` has no port line there) |
 | `cdp2_w6845` | P | (6160, 6706-6723) | ? | piece `g6716` (run 120): `sl_gab`'s row onto `busl`'s stub of the end pad (6189,6716) (its port `cdp2_w6845` P (6160, 6705-6727)): one net, `@alias`; beyond it `cdp2`'s pad (7878,8315): a load |
@@ -15054,11 +15057,9 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
      (`tools/eof_cellcmp.py`). Believed: no contact in slice 1, `tc2_sr_s` = `h_eq_r2`. What would settle it: a sharper
      photo of (8337,7698); the simulation (a set input that is a register bit makes no sync pulse); where the
      poly line L2 takes the bit's output (`cdp2`'s port (7990,7513)).
-357. **Run 124: the latch `tc2_sr` is cleared by `hsw0`, not by the match with R3.** The wire is firm (no
-     uncertain item; both pads with ring, centre and hole). What is in doubt is what was believed of the latch
-     (run 104: HSYNC itself, the counter released for the pulse's length): with this clear the node falls as
-     soon as the counter leaves 0. Open: what `tc2_sr_q` is; where `hsw_eq_r3` goes (`rdp1`'s, not followed);
-     whether `hsw`'s masters are loaded with 0 or the count's sense is the other way (the simulation).
+357. **Run 124 (withdrawn the same day).** The first reading of piece `lw1e` put the latch's clear on `hsw0`,
+     which did not fit what was believed of the latch. Review round 146 showed the reading wrong: the column
+     ends in a buried contact on the R3 match line, and the clear is `hsw_eq_r3`. Nothing is open here.
 
 **Round 1: full review** (2026-11-19 00:05 +0000; one fresh reviewer agent on Claude Fable 5.2, read
 from the photos alone; trace at commit 576ed4d; its images in `cache/scratch/eof/review-1/`, 22
@@ -21728,6 +21729,41 @@ recorded under "Run 123" (no pits in any of the seven boxes in the clean shot). 
 
 Round 145: no findings.
 
+### Round 146 (full review; run 124: piece `lw1e`)
+
+2026-12-07 20:49 +0000; one fresh reviewer agent on Claude Fable 5.2, read from the photos alone; trace at commit
+9e9ead8d; its images in `cache/scratch/eof/review-146/`.
+
+Told to suspect: the end pad (15581,5680) (a metal contact on the poly column, or something else: a diffusion,
+a buried contact; whether the metal x 15580 starts on it; the three sister tracks' tops); the north pad
+(15580,5108); the column's continuity, a contact to the two bus metals or the supply metal, a branch; whether
+the metal on the north pad is the line y 5110.
+
+Checked (4x or more, two shots or more, `px.py`, `textmap.py`, `follow.py`, 5x mosaics of the box, the R5 copy
+and a sister track in four shots): the north pad with ring, centre and hole in the clean shot and chip 2's
+stripped shot, the metal y 5110 ending there (followed west to (11650,5089)), nothing leaving north or east;
+the column one poly from pad to box (both edge lines on every 4 px row from y 5124 to 5664 in both metal shots,
+salmon under the supply metal), no branch, no pad; no contact to the metals y 5153 and y 5196 or the supply
+metal (dark spots at (15585,5196), (15585,5322), (15576,5410) in chip 2 only); the metal x 7922 one piece from
+y 6400 to the pad (7922,7040), as `cdp2` draws it. Not checked: whether the neck's diffusion is continuous east
+along the strip (`rdp1`'s); the follower's contact candidates on `bust`'s line west of x 15540.
+
+Finding, confirmed by the tracer, **changes a connection**:
+
+1. **The "end pad" (15581,5680) is not a metal contact onto `hsw0`: it is a buried-contact box on a neck of the
+   R3 match line's diffusion.** The trace had a pad, `C 15581,5680` and `@alias hsw0 cdp1_lw1`. The photos: tan
+   under the metal from the box down to the strip, where the sister tracks have pink field and an edge line; no
+   contact hole in the box in the clean shot or chip 2's stripped shot; the same build at (13545,5677), which
+   `rdp1` draws as a tab and a buried contact for `sl_eq_r5`. Confirmed: `px.py col 13545 5630 5730 4
+   metal,acid1b` against `col 15583` (the same profile in both shots), `row 5704` and `row 5716` at x 15556 and
+   at the sister x 15946 (tan against pink; the strip's tan under the metal); views `r124_c1.png`, `c2.png`.
+   The tracer had compared only the three sisters without a box, and took a ring and a bright centre for a
+   contact without the hole (trap 26). Fixed: the pad, the contact, the metal stub and the alias removed; the
+   column drawn into `B 15573,5665:15597,5690` on a neck `D 15576,5667:15596,5710`; `@alias hsw_eq_r3
+   cdp1_lw1`. The equation is now `tc2_sr_q` = NOT((`ck_out` AND `hsw_eq_r3`) OR `rst_c` OR `tc2_sr_q_n`).
+
+Round 146: one finding that changes a connection, fixed; a fix check follows.
+
 ## Not done
 
 True after run 124 (2026-12-07). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -21737,11 +21773,10 @@ tasks; claim the strip of the one you take. **Item 3(a), what the two latches on
 the pin** (runs 113-119): the three NORs on R8's bits 7,6 meet at the NOR `cudisp_drv_in`, whose output is drawn to
 the CUDISP pad cell's input. Open on that way: Ambiguities 350 (the NOR's tie, a box, a dark bar), 351 (the
 bar's west pad, the row's dark stretch) and 352 (a stain on the wide poly); the M rail south of y 17560 is
-undrawn. Items 4 and 5 are done as far as this package goes (runs 121, 122). Item 2 is done as far as wires go (runs 123, 124): the set line
-**ends in a contradiction that is `cdp2`'s to settle** (Ambiguity 356: do not build on `tc2_sr_s`'s equation),
-and the clear is `hsw0` (Ambiguity 357). **Nothing bounded is left on this list**: what remains is undecidable
-in these photos, another package's (`cdp2`'s contact (8337,7698); `rdp1`'s `hsw_eq_r3`), or waits for the
-simulation.
+undrawn. Items 4 and 5 are done as far as this package goes (runs 121, 122). Item 2 is done as far as wires go (runs 123, 124): the clear is
+`hsw_eq_r3` (firm), and the set line **ends in a contradiction that is `cdp2`'s to settle** (Ambiguity 356: do
+not build on `tc2_sr_s`'s equation). **Nothing bounded is left on this list**: what remains is undecidable in
+these photos, another package's (`cdp2`'s contact (8337,7698)), or waits for the simulation.
 
 1. **`tr1`'s row of four cells: all four are drawn** (runs 95-102; Status has the table), and the two thin metals
    over them are plain metal (run 103). What is left in the row:
@@ -21763,12 +21798,11 @@ simulation.
    runs through its row C's slice 1 (contacted there to R10's bit 6 by `cdp2`'s cell) and on south, y 7814-7990
    undrawn, to the pad (8340,8010) of `h_eq_r2`: Ambiguity 356. When `cdp2`'s contact (8337,7698) is settled:
    draw `M 8338,7810 y7992 w=12` and the line is `h_eq_r2`'s, or leave it and say why the R2 match's line ends
-   on a metal that goes nowhere. **The clear `cdp1_lw1` is `hsw0`** (run 124: the
-   bus line's east end, a poly column, the top of the R3 comparator's bit-0 track), which does not fit the
-   belief that the node is HSYNC of R3's width (Ambiguity 357). `tc2_sr_q`'s metal x 7922 is `cdp2`'s, drawn.
+   on a metal that goes nowhere. **The clear `cdp1_lw1` is `hsw_eq_r3`** (run 124:
+   the bus line's east end, a poly column, a buried contact on the R3 match line's neck). `tc2_sr_q`'s metal
+   x 7922 is `cdp2`'s, drawn.
    `tc1_ns3` = NOT `tc2_sr_q` is marked
-   by two `?B` of `cdp2`'s inverter (`notes/blocks/cdp2.md`, piece `ga`). `hsw`'s carry-in and what its match
-   with R3 does (`hsw_eq_r3`, `notes/blocks/rdp1.md`) are open too.
+   by two `?B` of `cdp2`'s inverter (`notes/blocks/cdp2.md`, piece `ga`). `hsw`'s carry-in is open too.
    Left at run 104's inverter: `ral`'s thin metal (`rst_cnt`, x 11390-11402) is drawn plain across the
    buried-contact box (11372-11407, 6938-6968) and was not re-read there (Ambiguity 317; proposed for R41).
 3. **The latch that takes R6's match (`bc2`'s copy b)**: its data (run 105) and its enable (run 106:

@@ -391,5 +391,5 @@ vcc            M      8510-8558,15736          -    piece uy: R2 (bc1's M 8534,1
 tc2_sr_s       M      7785-7797,6400           out  piece srs: onto tc2's metal M 7791,6250 y6400 (tc2's port (7782-7800,6400)): the set input of the latch tc2_sr
 tc2_sr_s       P      8270,6943-6962           in   piece srs: onto cdp2's stub P 8270,6942:8334,6962 of its pad (8332,6954), whose thin metal x 8336 runs south (cdp2 has no port line there)
 # run 124: piece lw1e (the east end of the HSYNC latch's clear line)
-cdp1_lw1       M      15560,5100-5120          in   piece lw1e: onto the end of bust's metal (M 11655,5088 x13289 y5110 x15584) at the pad (15580,5108); the net is hsw0 (@alias)
-hsw0           M      15571-15591,5712         in   piece lw1e: onto rdp1's metal (M 15580,5640 y6385 ...), the R3 comparator's counter track of bit 0, which starts on the pad (15581,5680)
+cdp1_lw1       M      15560,5100-5120          in   piece lw1e: onto the end of bust's metal (M 11655,5088 x13289 y5110 x15584) at the pad (15580,5108); the net is hsw_eq_r3 (@alias)
+hsw_eq_r3      D      15576-15596,5710         in   piece lw1e: the neck onto rdp1's strip of the R3 match (D 15416,5704:17012,5726), from the buried-contact box (15573-15597, 5665-5690)
