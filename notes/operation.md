@@ -339,9 +339,10 @@ by its load's tie), so the four latches are two master-slave pairs in series (by
 `bc2_e15343`) (marked by its load's tie). With `bc4`'s two NORs that makes three gates on R8's bits 7,6:
 `bc2_w15739` itself for 0,0 (`eof_w17427`), the second latch's state for 0,1 (`bc4_w17127`), the fourth latch's
 for 1,0 (`bc4_e17127`): the shape of the datasheet's skew by none, one or two characters. They meet at a NOR
-under the E rail's south end ("Run 117"): `eof_e17560` = NOR(`bc4_e17127`, `eof_e17385`, `eof_w17427`) (marked by
-its load's tie), three wide pull-downs; `eof_e17385` is believed, not traced, to be `bc4_w17127` (its wire is
-drawn to a pad (9139,17603), "Run 116"). Where `eof_e17560` goes is open: a thin metal south from (9727,17560).
+under the E rail's south end ("Run 117"): `eof_e17560` = NOR(`bc4_e17127`, `bc4_w17127`, `eof_w17427`) (marked by
+its load's tie), three wide pull-downs; each of the three is traced to its gate ("Run 116", "Run 118").
+Where `eof_e17560` goes is open: it is drawn ("Run 118") by a thin metal south, a poly bar under the M rail and
+a thin metal west to a pad (8641,18470), from which a wide poly runs south and west under the bottom band.
 
 ## Registers and writing
 

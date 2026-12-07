@@ -8036,13 +8036,13 @@ M 9184,17200 y17478 x9140 y17603 w=13
 N M 9184,17300 bc4_w17127
 P 9120,17586:9160,17621                # pad (ring y 17588-17594 and 17612-17618, bright centre between: px.py col 9139)
 C 9139,17603 s=20x20
-P 9158,17592:9172,17612                # the row east (port)
+P 9158,17592:9172,17612                # the row east (run 118 draws it on)
 
 # ============================================================================================================
 # Run 117 (2026-12-06), piece nor3: the unit under and beside the E rail's south end where the three NORs on
 # R8's bits 7,6 meet (x 9668-10028, y 17220-17650): three wide pull-downs on one big diffusion, a load on the
 # west, the output by a poly column to a pad and a thin metal south.
-#   eof_e17560 = NOR(bc4_e17127, eof_e17385, eof_w17427)
+#   eof_e17560 = NOR(bc4_e17127, bc4_w17127, eof_w17427)
 # Clearest view: chip 2's stripped shot (cache/scratch/eof/r117_f1.png).
 #
 # --- the E rail on south from bc4's drawn end, and its contacts
@@ -8066,11 +8066,11 @@ P 9790,17284:9952,17306                # the row: across the open diffusion, und
 P 9790,17237:9812,17306                # north on the west side
 P 9722,17237:9812,17262                # the band west; its end overhangs the diffusion's edge (x 9735) by 13 px
 #
-# --- second gate: eof_e17385, from a pad (10008,17385) whose thin metal goes south (port)
+# --- second gate: bc4_w17127, from a pad (10008,17385) whose thin metal goes south (run 118: and west to bc4_w17127's pad (9838,17603))
 P 9988,17368:10028,17403               # pad: ring x 9990-10026, bright centre x 10002-10010 (px row 17385)
 C 10008,17385 s=20x20
-M 10008,17385 y17425 w=13              # the metal's start (port)
-N P 9965,17387 eof_e17385
+M 10008,17385 y17425 w=13              # the metal's start (run 118 draws it on, to bc4_w17127's pad (9838,17603))
+N P 9965,17387 bc4_w17127
 P 9890,17376:9990,17399                # the row west, in over the diffusion's east edge
 P 9873,17328:9904,17399                # right leg
 P 9806,17328:9904,17350                # top band (railprof: GATE y 17331-17345)
@@ -8096,4 +8096,50 @@ P 9720,17400:9739,17545                # the column south (px rows 17450, 17520)
 P 9706,17540:9748,17578                # pad: ring x 9709-9748, bright centre x 9721-9730, y 17556-17564
 C 9727,17560 s=20x20
 N P 9729,17470 eof_e17560
-M 9727,17560 y17650 w=11               # thin metal south (follow.py 9727 17602 S: width 11, on to (9726,18476)): port at y 17650
+M 9727,17560 y17650 w=11               # thin metal south (follow.py 9727 17602 S: width 11, on to (9726,18476)): run 118 draws it on from y 17650
+
+# ============================================================================================================
+# Run 118 (2026-12-06), pieces w17640, o17650, bar18468, w18470: bc4_w17127 on to the NOR's second gate (the
+# net of the pad (10008,17385) is bc4_w17127: it had a placeholder until this run), and the NOR's output eof_e17560 south and west to a pad (8641,18470).
+#
+# --- piece w17640: bc4_w17127 from run 116's port (9172,17602) to run 117's pad (10008,17385)
+# The row y 17592-17612 east: under three crossing thin metals (x 9186 eof_w17000, x 9228, x 9271: none widened,
+# no ring: Ambiguity 346 for the first) and lengthwise under ck_out's thin metal x 9313-9596 (no contact: run
+# 113), to x 9632 (tools/eof_tee.py h 17592 17612 9175 9620: no flank). Pink field x 9638-9652 lies between its
+# end and eof_w17427's row of the same height. A column x 9614-9632 south to a second row y 17637-17656, east
+# under the M rail, eof_e17560's thin metal and ck_out's metal (eof_tee.py h 17638 17655 9640 9820: no flank) to
+# x 9848; a stem north to a pad with a contact (9838,17603); a thin metal east on y 17604 and north on x 10008
+# (tools/follow.py 9870 17605 E --gap 20: corner (10014,17599), end (10006,17383); tl5_tracks.py: no break; pink
+# field beneath) to the pad (10008,17385).
+P 9170,17592:9632,17612                # the row east from run 116's stub
+P 9614,17592:9632,17656                # column south (px.py row 17625: x 9614-9632; col 9623: to y 17650)
+P 9614,17637:9848,17656                # second row east (px.py cols 9680, 9760, 9810: salmon y 17640-17652)
+P 9828,17616:9848,17640                # stem north (px.py row 17625: salmon x 9830-9845)
+P 9820,17586:9852,17618                # pad (ring and bright centre x 9831-9837; olive beneath)
+C 9838,17603 s=20x20
+M 9838,17604 x10008 y17423 w=12        # thin metal east and north, onto run 117's stub
+#
+# --- piece o17650: eof_e17560's thin metal on south from run 117's port (9727,17650)
+# One metal x 9721-9733 to a pad at (9727,18468): tools/eof_edgepair.py 9717 9737 17655 18445: both edge lines on
+# all 791 rows, spacing 21 (the bars tl5_tracks.py finds every 21 px are the bus rows' edges beneath). The
+# follower's candidates (9728,18165), (9724,18209), (9728,18338): the metal 10-12 px wide at each, no ring: none.
+M 9727,17650 y18468 w=11
+#
+# --- piece bar18468: a poly bar under the M rail
+# Pad (ring x 9712-9745, bright centre x 9722-9732, y 18460-18475; a dark hole in the clean shot) on the east
+# end of a poly bar x 9580-9746, y 18454-18500 (one outline in chip 2's stripped shot; salmon under the M rail
+# x 9640-9690 and beside it), whose west end has a second contact (9596,18468) (ring x 9581-9587 and 9605-9611,
+# centre x 9593-9599, bright in chip 1's metal shot; olive beneath).
+P 9580,18454:9746,18500
+C 9727,18468 s=20x20
+C 9596,18468 s=20x20
+#
+# --- piece w18470: the thin metal west from the bar's west contact
+# follow.py 9550 18468 W --gap 20: width 13, end (8638,18471), 932 px; tl5_tracks.py h 18470 8650 9570: no break
+# but the end pad's ring; pink field beneath all the way. It ends on a pad (8624-8674, 18454-18500), contact
+# (8641,18470) (ring x 8625-8634, hole olive x 8634-8650 in the clean shot), from which a poly column x 8638-8672
+# runs south (port at y 18540).
+M 9596,18472 x8641 w=13
+P 8630,18454:8674,18500                # pad (salmon from x 8632 in the clean shot; the metal's ring x 8625-8634)
+C 8641,18470 s=20x20
+P 8638,18498:8672,18540                # poly south (port)
