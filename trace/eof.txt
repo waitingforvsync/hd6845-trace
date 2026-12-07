@@ -8047,12 +8047,14 @@ P 9158,17592:9172,17612                # the row east (port)
 #
 # --- the E rail on south from bc4's drawn end, and its contacts
 M 9830,17225:9884,17530                # bright x 9840-9880, edge lines 9828-9836 and 9884 (px rows 17255, 17320, 17510); ends y 17530
+N M 9857,17480 vss                      # named here too: without bc4's file this piece meets no labelled rail (review round 137)
 C 9853,17256 s=24x26                   # on bc4's land: ring x 9835-9870, y 17240-17270 in both metal shots, pits in the clean shot
 C 9862,17432 s=28x30                   # the inside's contact: ring x 9845-9878, y 17415-17450; pits in the clean shot
 #
 # --- the big diffusion (outline in chip 2's stripped shot: west x 9748, south y 17515, east x 9947)
 D 9735,17220:9830,17265                # north-west: the strip north of the first gate's band (joins bc4's land), the band's channel
 D 9815,17240:9947,17290                # north-east, under the rail and in the open east of it (open diffusion x 9900-9935: opendiff.py)
+D 9892,17222:9947,17242                # the open part runs on north to an edge at y 17212-17220 (px.py col 9905, 9920, 9938; review round 137)
 D 9722,17264:9752,17310                # the output's tab into the box at the north-west corner
 D 9750,17262:9947,17378                # the body, above the slot
 D 9750,17378:9770,17458                # west of the slot

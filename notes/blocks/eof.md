@@ -14730,8 +14730,9 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    shows poly colour. Something must separate them (else the output is VSS), and any reading of it gives the
    same transistors. (c) A box (9920-9950, 17328-17358) inside the output's diffusion east of the rail: dark
    outline, light centre, nested lines around it in the clean shot, no metal, and no poly seen leading to it
-   (`r117_e1.png`, 8x): not understood, not drawn. (d) A dark bar x 9816-9828, y 17235-17280 between the first
-   gate's north part and the rail's diffusion: not understood; the drawing has diffusion there. (e) The load
+   (`r117_e1.png`, 8x): not understood, not drawn (review round 137: isolated). (d) A dark bar x 9816-9828, y 17235-17280 between the first
+   gate's north part and the rail's diffusion: not understood; the drawing has diffusion there (review round
+   137: open diffusion). (e) The load
    poly's salmon part x 9704-9720 is taken for one poly with its red-brown part (a dark line x 9720 between
    them along its length); if it is not, the load's channel is 22 px long, not 38.
 
@@ -21099,6 +21100,58 @@ of it there is orange poly of the same height, x 9890-9938); `q17427`: an outlin
 classed; nothing beyond the three ports; the dark spot of Ambiguity 346.
 
 Round 136: no findings.
+
+### Round 137 (full review; run 117: piece `nor3`)
+
+2026-12-07 04:48 UTC, one fresh reviewer (Claude Fable 5.2) on commit 690d333d; 15 images in
+`cache/scratch/eof/review-137/`. One cell, x 9668-10028, y 17220-17650.
+
+**Told to suspect**: whether the three gates are three polys (the two stubs and the outline around their ends)
+and whether the gap between them is closed toward the west; whether each gate crosses the diffusion whole (the
+first gate's north part and band, the strip north of it; the east edge x 9947); whether the output's band
+y 17306-17328 joins the west part; the load (the band under the wide poly, its join with the VCC land, the poly
+being one, the tie box, the first gate's band not joining the box); the column and pad; the two rail contacts
+and contacts the trace might lack; the box (9920-9950, 17328-17358) and the dark bar x 9816-9828; the rail.
+
+**Checked and found correct** (its report): three separate gate polys: between the stub ends (9781,
+17413-17419) both chip-2 shots read field (stripped: green over red by 9-34) against orange stub ends; the
+finger east of the line x 9789 is about 15 redder on the same rows and tan into the inside in the clean shot;
+the slot's west wall dark at x 9766-9776. The east edge x 9947: one 7-8 px line crossing the second gate's row
+and the third's band, poly on both sides. The second gate's row reaches its pad, hole at (10008,17385), bare
+ground between the pad and `ck_out`'s metal. The rail one metal to y 17528, joined north; rings and pits at
+both contacts, none on either output band (`textmap.py`). The output band y 17306-17328 joins the west part (no
+line at x 9776-9821). The load's plate one poly (the line x 9709-9712 in both metal shots is the VCC rail's
+edge; the clean shot solid salmon across it); the load's band (one edge line at the plate's east side against
+two on control rows; tan under the rail down to the land's contact (9662,17432)). The column and output pad
+(the line at y 17400 matches the control at y 17330; ring, centre and hole at (9727,17560); the thin metal
+crosses the rows y 17596-17610 and y 17638-17653 without contact). The first gate's band end rounded at x 9722,
+a plain tab between it and the box. Not drawn, correctly: the box (9920-9950, 17328-17358) is isolated, pink
+field under `ck_out`'s metal beside it; the dark bar x 9816-9828 is open diffusion (blue 83-87 in chip 2's
+metal shot). Also seen, unmeasured, at 2.9x: the metal from (10008,17385) appears to end on a pad at
+(9836,17602), which is not on the row y 17592-17612 (bare ground x 9810-9814); its poly leaves south.
+
+**Findings**:
+
+1. `D 9815,17240:9947,17290`: east of the rail the diffusion's north edge is at y 17215-17221, not 17240.
+   Geometry only (the same VSS part). **Confirmed** (`px.py col 9905`, `9920`, `9938 17200 17250 4
+   acid1b,acid`: an edge at y 17212-17220, from y 17228 green in the clean shot and red over green by about 17
+   in chip 2's stripped shot). Fixed: `D 9892,17222:9947,17242` added.
+2. The rail `M 9830,17225:9884,17530` has no `vss` label of its own: it is named only through its overlap with
+   `bc4`'s rail, and with this package's file alone it is unnamed and the gate has no equation. **Confirmed**
+   (the guide, section 3: supply metal is labelled). Fixed: `N M 9857,17480 vss`. With every file loaded
+   nothing changes; with this package alone the three pull-downs' source becomes `vss`, so by the rule it
+   counts as a change of connection and gets a fix check.
+
+`.venv/bin/python tools/sameconn.py 690d333d`: `connections identical`.
+`tools/t.sh eof sameconn.py 690d333d`: `CONNECTIONS DIFFER (6 differences)`: the three pull-downs' source, an
+unnamed net before, is `eof_r14900+vss` after (the label; before it, fix 1 alone gave `connections identical`
+both ways).
+
+**Not checked** (its words): the tie box's inside (whether poly and diffusion meet: `?B` should stay; the
+isolated box looks alike); under the rail's own edge lines (clean shot only); the rails' identities and runs
+115-116's geometry, taken as given; beyond the ports; `acid1` not used.
+
+Round 137: two findings, fixed.
 
 ## Not done
 
