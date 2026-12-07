@@ -94,7 +94,6 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   (`eof_w16522` AND `eof_w16604`) OR `lc2_w8907`), `eof_w16522` = NOT `eof_w16562` (all marked by the ties, as
   the master's). Its data, enable and lower node end as ports; by the followers the enable is `ck_out` and the
   master's enable `bc2_m15997` is `eof_w16040`, so the two would be a master and a slave (believed).
-- Review of run 109: round 129, one full review: no findings that change a connection.
 - **Run 110** ("Run 110" under Logic; three wiring pieces): **the second latch's enable is `ck_out`** (its thin
   metal to the pad (9596,17909), no uncertain item) **and the first latch's enable `bc2_m15997` is the bus line
   y 17866, `eof_w16040`** (NOT `ck_out`, through that line's old mark), so the first is open while `ck_out` is low
@@ -102,6 +101,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   to a gate under the W rail below the latch.
 - Full extraction with run 110: 2,495 nets (two fewer: two names are aliases now), 5,058 transistors, 0 errors,
   0 warnings; 1,174 of 1,524 equations firm; 995 uncertain items (three more: the box).
+- Review of run 110: round 130, one full review of the batch: no findings that change a connection (the box is
+  10 px wider; no poly line between the two legs, as the notes had it; the island is probably a tab of the
+  large diffusion, Ambiguity 341).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10590,7 +10592,7 @@ first's upper node (not drawn: Not done).
 |---|---|
 | x 9312 from `bc2`'s end (9312,16250) south to the bend, the bend west on y 16557-16570 to x 9271 | `tl5_tracks.py v 9312 16250 16560`: bars at y 16328-16361 only (`bc2_w16035`'s row); `r109_w2.png` (3.1x, both metal shots): one metal round the bend; 24 px of bare ground between the bend and the pad (9313,16605) south-east of it (review round 129) |
 | x 9271 south from the bend to the corner (9271,17654), 1,090 px; over the second latch's two rows, the lower node's upright (lengthwise, y 16772-16908) and its box | `tl5_tracks.py v 9271 16575 17650`: bars of 7-18 px at the rows; dark in chip 2 at y 16908-16928 and y 16950-16969 and in chip 1 at y 16935-16968: the box's frames and the row under it. No contact to the upright or the box: `tl5_tracks.py v 9271 16780 16910`: no hole in the clean shot; `r110_d1.png` (7x, four shots) and `textmap.py 9240 16892 9302 16972 3 --acid`: no ring with a bright centre in either metal shot, the metal not widened (a `g` of 3 px by 9 px at (9267,16937) lies on the box's lower frame). `r109_w3.png`, `r110_a1.png`, `r110_a2.png` for the rest: no pad |
-| The corner (9271,17654), the leg east on y 17643-17662 to the corner (9553,17654), south on x 9553 to run 50's stub (`M 9553,17866 y17800`) | `tl5_tracks.py h 17655 9270 9558`: no break; `v 9553 17650 17805`: six bars (the bus's poly rows); `r110_b1.png`, `r110_c1.png`. No poly under this leg (green and tan in chip 2's stripped shot). The old note of a "pad with a hole at about (9553,17627)" does not hold: `textmap.py 9529 17606 9580 17670 3 --acid`: bare ground between the two legs in both metal shots; what lies there is a thin poly line y 17627-17634 nested between the two metals (it turns south at x 9570; not drawn, nobody's yet) |
+| The corner (9271,17654), the leg east on y 17643-17662 to the corner (9553,17654), south on x 9553 to run 50's stub (`M 9553,17866 y17800`) | `tl5_tracks.py h 17655 9270 9558`: no break; `v 9553 17650 17805`: six bars (the bus's poly rows); `r110_b1.png`, `r110_c1.png`. No poly under this leg (green and tan in chip 2's stripped shot). The old note of a "pad with a hole at about (9553,17627)" does not hold: `textmap.py 9529 17606 9580 17670 3 --acid`: bare ground between the two legs in both metal shots (chip 2's stripped shot is orange there: its ghost of the gap, trap 40; review round 130) |
 
 **Piece `q16781`: the second latch's lower node on to the W rail.** From run 109's port (9290,16781) the row
 runs on west to x 9259 and turns south as an upright x 9259-9281 under the thin metal x 9271 (`r109_w3.png`,
@@ -14261,7 +14263,10 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    the upright's end and the west end of the row y 16943-16961 each lie on an island of diffusion and are joined
    through it (`?P`, `?B`): the insides of the frames are not resolved. And a dark line x 9248-9254, lighter at
    the island's height than above and below, lies between the island and the large diffusion west of it
-   (9060-9255, 16782-16997, not drawn): whether the node carries that diffusion is open.
+   (9060-9255, 16782-16997, not drawn): whether the node carries that diffusion is open. Review round 130:
+   probably it does (the island's tan reaches the line, which is one edge line of 6 px and no field strip, in the
+   clean shot; chip 2's shots are dark for 12 px there, as beside the upright): to be settled when the large
+   diffusion is drawn.
 342. **The second latch's enable lies on a poly row for 283 px** (run 110, piece `en9313`; the leg y 17598-17612,
    x 9313-9596, on the row y 17597-17613): no ring in either metal shot and no hole, so no contact; chip 1 has
    dirt on the leg at x 9335-9395, where only chip 2's metal shot and the two stripped shots speak. The row's
@@ -20281,6 +20286,57 @@ places); the body of the metal x 9420 over the two boxes (its edge lines only); 
 
 Round 129: no findings that change a connection.
 
+### Round 130 (full review; run 110: pieces `en9313`, `en9270`, `q16781`)
+
+2026-12-07, reported 00:15 UTC after 21 minutes, one fresh reviewer (Claude Fable 5.2) on commit 303dc023; 19
+images in `cache/scratch/eof/review-130/`. A batch of three wiring pieces; regions: `en9313` x 9300-9610,
+y 16850-17870; `en9270` x 9255-9565, y 16250-17800; `q16781` x 9250-9470, y 16770-16970.
+
+**Told to suspect**: a contact between the east leg y 17598-17612 and the poly row under it (trap 13; chip 1's
+blob, the clean shot's fringes); x 9271 over the upright and the box; the box itself (is the upright joined to
+the row at all; what lies between the island and the large diffusion); the long runs read by text tools (pads,
+breaks, branches, a change of track: traps 30, 33); the four corners and the bend against the pad (9313,16605);
+the ends on the two pads' metals and on `bc2`'s metal; the row y 16943-16961.
+
+**Checked** (its report): the long runs by `tl5_tracks.py` and 3.5x views (`run1`-`run4.png`): bars of 8-12 px
+at rows only, no pad, branch or change of track; on six rows the gap between x 9271 and x 9314 holds open poly
+and no metal bridge. The east leg at 7x and 6x in five shots: one metal 13 px wide, no ring, no pad; under chip
+1's blob chip 2 is bright throughout; the follower's candidates (9339,17606), (9406,17606) are solid salmon in
+chip 1's fringed shot; the green at (9314,17584) is a fringe, chip 2's blot at (9318,17573) is not on chip 1. The
+corners (9313,17605), (9596,17605), (9271,17654), (9553,17654): plain L's with bare ground or open poly beyond;
+the pad (9595,17560) is not joined; the bend is apart from the pad (9313,16605) by a bare strip in both chips
+(`bend.png`); both wires end on their pads' rings; x 9553 has no contact to the bus row beside the pad
+(9509,17690). x 9271 over the upright and the box: no widening, no hole in either chip-1 stripped shot;
+`eof_edgepair.py`: both edge lines on 70 of 76 rows. The row y 16943-16961: one poly to x 9458, field north of
+it, no contact under x 9314 or x 9357, a gate under the rail.
+
+**Findings**: three, none a connection; all checked by the tracer.
+
+1. **Notes only: there is no "thin poly line y 17627-17634"** between the two legs (the notes had read one from
+   chip 2's stripped shot): `px.py col 9480 17612 17646`: bare ground in both metal shots; it is the clean
+   shot's gap strip (trap 2) and chip 2's ghost (trap 40). Tracer: the same profile, 172/147/87 and 178/146/84
+   in chip 2 at y 17627-17630 (bare ground, not poly). Confirmed; the notes corrected.
+2. **The box.** (a) Geometry: both metal shots outline a lobe east of it (x 9283-9297, y 16908-16938), so it is
+   about 10 px wider than drawn; field under x 9314's metal beyond. Tracer: `px.py row 16924 9278 9308 3`: a
+   frame x 9278-9287, a lighter inside x 9290-9299 in both metal shots. Confirmed; the box widened to x 9299.
+   (b) For Ambiguity 341, nothing drawn changes: the island is **probably a tab of the large diffusion**: its
+   tan reaches west to x 9256 at y 16926-16940 and one line of 6 px (x 9248-9254, min 63/54/46 against 38-55
+   above and below) lies between, which a field strip does not fit; against it, chip 2's two shots are dark for
+   12 px at x 9253-9265 there as at the control heights (`box9_chip1.png`, `box9_chip2.png`, `west.png`).
+   Written into the ambiguity. Its words on the marks: "the upright and the row both overlap its ring, so they
+   are joined either way; the `?` marks are right".
+3. **A comment**: `bc2_m15997` lands firmly on `eof_w17866`'s piece; that it is `eof_w16040` rests on run 49's
+   `?M` as before. The notes said so, the trace's comment did not: comment corrected.
+
+`tools/t.sh eof sameconn.py 303dc023`: `connections identical`.
+`.venv/bin/python tools/sameconn.py 303dc023`: `connections identical` (2495 nets, 5058 transistors).
+
+**Not checked** (its words, shortened): what lies inside the box's frames; a break of under 20 px beneath chip
+1's blob (that stretch rests on chip 2 alone); the large diffusion, the poly row under the east leg and run 49's
+`?M`.
+
+Round 130: no findings that change a connection.
+
 ## Not done
 
 True after run 110 (2026-12-06). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -20810,7 +20866,7 @@ drawn: run 105; `eof_w17866`'s two stubs at (9813,17800) and (10356,17885) and `
   `ck_out`'s metal from the pad (9769,17910): read with a two-chip test and cuts, the follower may have
   changed track). There is a pad with a hole at about (9553,17627) north of the first one's corner. **2026-12-06,
   run 110: the first is drawn (piece `en9270`: it is `bc2_m15997`'s metal, the first latch's enable); there is no
-  pad at (9553,17627), only bare ground and a thin poly line y 17627-17634.**
+  pad at (9553,17627), only bare ground.**
   And the third branch (review round 59): from the port (10356,17885) the metal x 10356 south (two-chip test:
   bars only to y 18393; single-chip dim stretches at y 18092-18113, 18254-18298 in chip 2 and
   y 18145-18167, 18187-18209 in chip 1, not examined), a corner (10364,18387), east, south on x 10397 to a

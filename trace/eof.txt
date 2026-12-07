@@ -7610,7 +7610,8 @@ P 9290,16772:9426,16790                # the lower node's row west (port: it goe
 # crosses the poly rows of the bottom bus to run 22's metal of the pad (9596,17909) on ck_out's line.
 @alias ck_out eof_w16604
 M 9313,16857 y17605 x9596 y17866 w=13
-# --- piece en9270: the first latch's enable bc2_m15997 is eof_w16040 (through eof_w17866's marks). bc2's thin
+# --- piece en9270: the first latch's enable bc2_m15997 is the bus line y 17866, eof_w17866 (firm for this wire);
+# that line is one net with eof_w16040 only through run 49's ?M, as before (review round 130). bc2's thin
 # metal x 9312 (M 9312,16028 y16250) runs on south, bends west at y 16563 to x 9271, runs south lengthwise over the
 # lower node's upright (no contact: no pad, no ring, no hole; tl5_tracks.py v 9271 16575 17650), turns east at
 # (9271,17654) and south at (9553,17654) onto run 50's stub (M 9553,17866 y17800) of the pad (9553,17866).
@@ -7626,6 +7627,7 @@ P 9259,16772:9296,16790                # the row on west to the corner
 P 9259,16772:9281,16908                # the upright
 ?P 9259,16906:9281,16921               # its end in the box
 D 9256,16912:9285,16950                # the island
-?B 9254,16908:9287,16953               # the box (buried contact)
+?B 9254,16908:9299,16953               # the box (buried contact); review round 130: both metal shots outline a lobe east of it,
+                                       # x 9283-9299, y 16908-16938, so it is wider than first drawn; field under x 9314's metal beyond
 ?P 9262,16942:9290,16961               # the row's west end in the box
 P 9284,16943:9462,16961                # the row east to the rail's west edge (port)
