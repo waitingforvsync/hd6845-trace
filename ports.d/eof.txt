@@ -363,7 +363,6 @@ bc4_m17040     P      9372,16638-16656         out  piece lat2: the upper node's
 eof_w17000     M      10002-10014,15960        out  piece m15867 (run 113): onto bc2's metal of bc2_m15867 (M 10007,15860 y15960; bc2's port (10007,15960)): the input of the inverter bc2_e15864; one net with it (@alias)
 bc2_w15739     M      9350-9362,15975          in   piece m9357 (run 112): bc2's metal of the six-input NOR, from bc2's port at the same place south to the pad (9357,17257) and u3's gate
 vcc            M      9640-9686,17180          -    piece u3 (run 112): the M rail on south from bc4's end (its port (9662,17180)) to y 17312, over u3's land
-eof_e17560     P      8638-8672,18540          out  piece w18470 (run 118): the NOR's output: a wide poly south from the pad (8641,18470) under the bottom band; it turns west at y about 18650: not followed
 vss            M      9830-9884,17225          -    piece nor3 (run 117): the E rail on south from bc4's drawn end (M 9810,17000:9858,17265), to its end at y 17530
 bc4_e17127     M      10008,17150              in   piece e17297 (run 116): bc4's thin metal on south from its port to the pad (10006,17300)
 bc4_w17127     M      9184,17200               in   piece w17603 (run 116): bc4's thin metal on south from its port, by a jog west at y 17478, to the pad (9139,17603)

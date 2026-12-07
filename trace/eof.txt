@@ -8042,7 +8042,7 @@ P 9158,17592:9172,17612                # the row east (run 118 draws it on)
 # Run 117 (2026-12-06), piece nor3: the unit under and beside the E rail's south end where the three NORs on
 # R8's bits 7,6 meet (x 9668-10028, y 17220-17650): three wide pull-downs on one big diffusion, a load on the
 # west, the output by a poly column to a pad and a thin metal south.
-#   eof_e17560 = NOR(bc4_e17127, bc4_w17127, eof_w17427)
+#   cudisp_drv_in = NOR(bc4_e17127, bc4_w17127, eof_w17427)
 # Clearest view: chip 2's stripped shot (cache/scratch/eof/r117_f1.png).
 #
 # --- the E rail on south from bc4's drawn end, and its contacts
@@ -8095,19 +8095,19 @@ P 9704,17290:9720,17314                # the salmon part runs on north beside th
 P 9720,17400:9739,17545                # the column south (px rows 17450, 17520)
 P 9706,17540:9748,17578                # pad: ring x 9709-9748, bright centre x 9721-9730, y 17556-17564
 C 9727,17560 s=20x20
-N P 9729,17470 eof_e17560
+N P 9729,17470 cudisp_drv_in
 M 9727,17560 y17650 w=11               # thin metal south (follow.py 9727 17602 S: width 11, on to (9726,18476)): run 118 draws it on from y 17650
 
 # ============================================================================================================
 # Run 118 (2026-12-06), pieces w17640, o17650, bar18468, w18470: bc4_w17127 on to the NOR's second gate (the
-# net of the pad (10008,17385) is bc4_w17127: it had a placeholder until this run), and the NOR's output eof_e17560 south and west to a pad (8641,18470).
+# net of the pad (10008,17385) is bc4_w17127: it had a placeholder until this run), and the NOR's output cudisp_drv_in south and west to a pad (8641,18470).
 #
 # --- piece w17640: bc4_w17127 from run 116's port (9172,17602) to run 117's pad (10008,17385)
 # The row y 17592-17612 east: under three crossing thin metals (x 9186 eof_w17000, x 9228, x 9271: none widened,
 # no ring: Ambiguity 346 for the first) and lengthwise under ck_out's thin metal x 9313-9596 (no contact: run
 # 113), to x 9632 (tools/eof_tee.py h 17592 17612 9175 9620: no flank). Pink field x 9638-9652 lies between its
 # end and eof_w17427's row of the same height. A column x 9614-9632 south to a second row y 17637-17656, east
-# under the M rail, eof_e17560's thin metal and ck_out's metal (eof_tee.py h 17638 17655 9640 9820: no flank) to
+# under the M rail, cudisp_drv_in's thin metal and ck_out's metal (eof_tee.py h 17638 17655 9640 9820: no flank) to
 # x 9848; a stem north to a pad with a contact (9838,17603); a thin metal east on y 17604 and north on x 10008
 # (tools/follow.py 9870 17605 E --gap 20: corner (10014,17599), end (10006,17383); tl5_tracks.py: no break; pink
 # field beneath) to the pad (10008,17385).
@@ -8119,7 +8119,7 @@ P 9820,17586:9852,17618                # pad (ring and bright centre x 9831-9837
 C 9838,17603 s=20x20
 M 9838,17604 x10008 y17423 w=12        # thin metal east and north, onto run 117's stub
 #
-# --- piece o17650: eof_e17560's thin metal on south from run 117's port (9727,17650)
+# --- piece o17650: cudisp_drv_in's thin metal on south from run 117's port (9727,17650)
 # One metal x 9721-9733 to a pad at (9727,18468): tools/eof_edgepair.py 9717 9737 17655 18445: both edge lines on
 # all 791 rows, spacing 21 (the bars tl5_tracks.py finds every 21 px are the bus rows' edges beneath). The
 # follower's candidates (9728,18165), (9724,18209), (9728,18338): the metal 10-12 px wide at each, no ring: none.
@@ -8142,4 +8142,35 @@ C 9596,18468 s=20x20
 M 9596,18472 x8641 w=13
 P 8630,18454:8674,18500                # pad (salmon from x 8632 in the clean shot; the metal's ring x 8625-8634)
 C 8641,18470 s=20x20
-P 8638,18498:8672,18540                # poly south (port)
+P 8638,18498:8672,18540                # poly south (run 119 draws it on)
+
+# ============================================================================================================
+# Run 119 (2026-12-06), pieces p18540, w18862, p18880: the NOR's output on from run 118's port (8638-8672,18540)
+# to the CUDISP pad driver's input poly (trace/pads_out.txt, instance tag=cudisp): one net.
+#
+# --- piece p18540: the wide poly under the bottom band
+# North leg x 8639-8675 on south to y 18672 (px.py row 18580: salmon x 8642-8672); a band y 18637-18672 west to
+# x 8506 (row 18655: salmon x 8510-8672; col 8600: salmon y 18642-18666); a column x 8506-8544 south out of the
+# band (row 18700: salmon x 8510-8540), under trunks' thin metal y 18760-18780 with no contact (salmon, row
+# 18775), open between (rows 18750, 18820: red-brown x 8514-8538), to a pad with a contact (8512,18861) (px.py
+# row 18860 metal,metal1,acid1b: ring x 8496-8504 and 8520-8528, bright centre, olive hole beneath; col 8514).
+# A diagonal olive-brown smear across the north leg at (8645-8668, 18592-18622) is in chip 1 only, with no ring
+# in either metal shot: a stain, not a contact.
+P 8639,18538:8675,18672
+P 8506,18637:8675,18672
+P 8506,18637:8544,18850
+P 8498,18844:8542,18880                # pad
+C 8512,18861 s=20x20
+#
+# --- piece w18862: thin metal west
+# tools/follow.py 8480 18860 W --gap 20: width 12, end (7756,18864), 744 px; tl5_tracks.py h 18862 7760 8490: no
+# break in either chip; pink field beneath all the way.
+M 8512,18863 x7730 w=12
+#
+# --- piece p18880: the west pad and its neck onto the pad driver's input
+# Pad (ring x 7712-7720 and 7740-7752, y 18841-18881; bright centre; a dark hole in the clean shot), a neck
+# x 7722-7742 south (px.py row 18900: open poly x 7727-7739 with its rims) onto pads_out's poly of the CUDISP
+# driver (its label cudisp_drv_in).
+P 7714,18842:7746,18886                # pad
+C 7730,18861 s=20x20
+P 7721,18884:7742,18920                # neck, onto pads_out's poly
