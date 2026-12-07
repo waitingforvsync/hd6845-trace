@@ -7928,9 +7928,10 @@ D 9824,16458:9874,16527                # the column: from the land north, the ch
 D 9870,16506:9924,16524                # the node's arm east, to under the box
 B 9894,16502:9933,16538                # buried contact (box x 9892-9932 by px.py row 16516)
 P 9904,16508:9944,16528                # the "[" poly's end in the box (run 114's arm from x 9940)
-D 9802,16506:9830,16534                # the node west, onto the strip (joined at its south-west corner: tan at (9804-9808,16524) and
+D 9796,16506:9830,16534                # the node west, onto the strip (joined at its south-west corner: tan at (9804-9808,16524) and
                                        # (9788-9796,16532); the dark line x 9800 is the rail's margin bar)
-D 9785,16468:9806,16534                # the strip north (edges y 16464-16468 and 16540-16544 by px.py col 9795)
+D 9785,16468:9800,16534                # the strip north (edges y 16464-16468 and 16540-16544 by px.py col 9795; its east edge x 9800
+                                       # north of the join: px.py row 16485, review round 135)
 D 9680,16467:9788,16493                # the band west under the load onto the VCC land (run 109's D 9638,16465:9691,16575)
 P 9694,16452:9760,16515                # the load's gate (poly y 16456-16512 by px.py col 9730; the band's edge lines y 16466, 16494)
 P 9758,16465:9783,16518                # its east part
@@ -7971,14 +7972,18 @@ M 9357,17428 y17562 x9597 w=13         # thin metal south (x 9352-9364) and east
                                        # 17480 S --gap 20: corner (9361,17564), end (9601,17560); it crosses run 113's row y 17508-17523
 P 9580,17545:9615,17577                # end pad (olive hole x 9590-9602, y 17552-17568; ring and centre in both chips)
 C 9597,17560 s=20x20
-P 9613,17550:9672,17572                # the pad's poly east, under the M rail (salmon, no hole; a dark gap bar at x 9618-9630)
-P 9657,17570:9672,17612                # south (salmon y 17552-17608 by px.py col 9661)
-P 9670,17592:9684,17612                # onto the row y 17592-17612 that runs east from here: not followed (port)
+P 9613,17550:9675,17572                # the pad's poly east, under the M rail (salmon, no hole; a dark gap bar at x 9618-9630)
+P 9654,17570:9675,17612                # south (salmon y 17552-17608 by px.py col 9661; x 9654-9675 by px.py row 17585 9644 9682 2)
+P 9673,17592:9684,17612                # onto the row y 17592-17612 that runs east from here: not followed (port)
 D 9510,17414:9640,17448                # the strip east: under the thin metal x 9548 (bc2_e15343's; tan beneath, no hole) and the load
 P 9567,17396:9605,17468                # the load's gate (orange x 9566-9603 in chip 2's metal shot, y 17398-17466 at x 9585)
 D 9632,17405:9705,17455                # VCC land under the M rail (it runs on north and south: one land with pits)
 C 9662,17432                           # ring with a bright centre in chip 2's metal shot; pits in the clean shot
+D 9655,17453:9712,17500                # the land on south (review round 135)
+C 9681,17467 s=18x32                   # its second, oval contact: ring y 17444-17488, x 9672-9692 in both metal shots (px.py col 9680,
+                                       # row 17470), pits in the clean shot
 M 9640,17312:9690,17560                # M rail on south (x 9640-9686 at y 17530; wider, to x 9697-9705, over the land: px.py rows)
-D 9530,17365:9562,17416                # lobe of the strip north, west of the load: to the tie box
+D 9530,17365:9562,17392                # lobe of the strip north, west of the load: its head in the tie box
+D 9530,17390:9546,17416                # its neck down to the strip, x 9530-9546 (field under the thin metal there: review round 135)
 ?P 9552,17372:9585,17398               # the load poly's tab into the box
 ?B 9548,17365:9588,17399               # tie (buried contact): the framed box (9553-9585, 17365-17395), north-west of the load here

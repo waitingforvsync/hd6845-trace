@@ -124,7 +124,10 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   the unit under the W rail south of `u3`: with `bc4`'s two NORs, three gates on R8's bits 7,6 that pass
   `bc2_w15739` (0,0), the second latch's state (0,1) or the fourth's (1,0). Its output is drawn to a row
   y 17592-17612 east of x 9684 (port).
-- Full extraction with run 115: 2,502 nets, 5,080 transistors, 0 errors, 0 warnings.
+- Full extraction with run 115: 2,502 nets, 5,080 transistors, 0 errors, 0 warnings; 1,173 of 1,532 equations
+  firm; 1,024 uncertain items.
+- Review of run 115: round 135, one full review: no findings that change a connection (a second contact on
+  the NOR's supply land added; three edges moved). The output metal's corner (9358,17562) is read in chip 2 only.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10924,8 +10927,9 @@ the rail's east side, so the pull-downs are about 72 px wide instead of 38.
 | the tie | `?P`, `?B`: a framed box (9553-9585, 17365-17395) north-west of the load, on a lobe of the strip (9530-9562, 17365-17416) | `r115_e4.png`: the box in all four shots, the lobe tan under the thin metal's margin; in the cell the tie is south-west. Not read further |
 | the W rail | on south to its end at y 17535 | `r115_g1.png`; `tl5_tracks.py v 9488 17250 17600` |
 
-Not explained: the clean shot is green (113-133/156-174/82-88) under the output's thin metal at (9357,
-17530-17550), beside its corner; no outline, and the metal is plain there (`px.py col 9357 17490 17550 4`).
+The clean shot is green (113-133/156-174/82-88) under the output's thin metal at (9357, 17530-17550), beside its
+corner: interference colours of that shot there (review round 135; chip 1's metal shot is stained at the corner,
+so the corner is read in chip 2 only: `px.py col 9357 17490 17550 4`, `follow.py`).
 
 **Images**: `r115_a1.png`, `b1.png`, `b2.png`, `c1.png`, `o1.png` (`u4`); `d1.png`, `d2.png`, `e1.png`-`e4.png`,
 `f1.png`, `g1.png`, `h1.png`, `o2.png`, `o3.png` (`n17427`).
@@ -20899,6 +20903,64 @@ contacts); the undrawn unit at the port (9940,16508). **Outside the pieces**: th
 pad (10003,17297) runs west past x 9800 under this metal and is undrawn.
 
 Round 134: no findings that change a connection.
+
+### Round 135 (full review; run 115: pieces `u4`, `n17427`)
+
+2026-12-07, reported 03:28 UTC after 23 minutes, one fresh reviewer (Claude Fable 5.2) on commit 4422006c;
+19 images in `cache/scratch/eof/review-135/`. Two cells, five transistors, and a wire: `u4` x 9680-9944,
+y 16452-16550; `n17427` x 9340-9705, y 17332-17612.
+
+**Told to suspect**: `u4`: whether the node joins the strip x 9785-9806 (the clean shot's dark line x 9800-9802
+between them), whether the strip is diffusion and reaches the band and the tie box, plate and gate as two polys,
+the gate's end, the arm and box east, anything else leaving the node (the dot (9822,16545)). `n17427`: the lower
+gate's identity (one poly with `bc4`'s column and pad; a contact from the thin metal x 9396-9408; a join to the
+bottom land); the diffusion between the lands as one region with both rows crossing it whole, the lands'
+contacts and the rail from the north; the two dark lines across the strip at x 9525 and x 9536 (a gate?), the
+thin metal x 9548-9560 over strip, lobe and tie box; the load, its tie box, the supply land's contact; the
+output (box, the pass under the thin metal, pad, corner, row crossing, end pad, poly under the supply rail,
+which row it joins); the green at (9357, 17530-17550); anything left out.
+
+**Checked and found correct** (its report): `u4`, node to strip: on y 16505-16530 the clean shot is tan at
+x 9806-9809 and the metal shots show only the rail's own edge line (64-89, as over field); on y 16465-16500 the
+line is black (18-37), a real edge (`px.py col 9801/9806/9809`; `u4_a.png`, `u4_b.png`). The strip is diffusion
+(blue 76-86, no crossing) and meets the band; plate and gate are two polys, the gate ends at x about 9812; arm,
+box and "[" poly as drawn; the dot is dark in chip 2 only. `n17427`: the lower gate is one poly from x 9395
+through the rail's edge into the column and pad (`n_join.png`, `px.py row 17471`, `col 9531`), no hole under the
+thin metal x 9396-9408, field to the strip, the bottom land and the rows above and below; column and under-rail
+diffusion one region, both rows across it whole; both land contacts have rings; the rail continuous, protected
+field beneath at y 17300-17325 (`n_rail.png`); the strip plain in both metal shots and chip 2's stripped shot at
+x 9520-9540: no gate; no contact of the thin metal x 9548-9560 to strip, lobe or tie box (its dark bars 13, 9, 9,
+9 px; `tl3_thin.py`, `n_tie.png`); the output's box, pass-under (no hole in either chip-1 stripped shot, the
+metal not widened), pad, corner and row crossing as drawn; the metal separate from the W rail's end and from the
+pad (9554,17518); no contact to the supply rail; the row west of the port is another wire (it runs on to
+x about 9628 and turns south, field at x 9630-9652 and y 17576-17588).
+
+**Findings**: four, all geometry only; confirmed and fixed.
+
+1. **The supply land's second contact, an oval at about (9680,17470), was not drawn.** Tracer: `px.py col 9680
+   17440 17504 4 metal,metal1,acid1b`: ring lines at y 17444 and 17488, bright between in both chips; `row 17470
+   9650 9712 4`: bright x 9674-9690. Added `D 9655,17453:9712,17500` and `C 9681,17467 s=18x32`: the same land
+   and the same rail as `C 9662,17432`.
+2. **The lobe is narrow south of the tie box** (x 9530-9546 at y 17390-17414, field under the thin metal to the
+   plate's edge). Tracer: `px.py row 17402 9520 9572 3 metal,acid1b`: plain x 9532-9538 in the metal shot, tan
+   x 9538-9544 in the clean shot, an edge at x 9547-9550. Now `D 9530,17365:9562,17392` and
+   `D 9530,17390:9546,17416`. (The upper row's end cap lies about 5 px from the lobe's west edge; the lobe is
+   plain in both metal shots: no poly on it.)
+3. **The output poly's south leg is wider** (x about 9652-9676). Tracer: `px.py row 17585 9644 9682 2`: salmon
+   x 9658-9670, edge lines to 9654 and 9676. Now `P 9654,17570:9675,17612`.
+4. **`u4`'s strip has its east edge at x about 9800 north of the join** (drawn 9806). Tracer: `px.py row 16485
+   9780 9812 2`: bright x 9792-9798 in the metal shot, dark from x 9800. Now `D 9785,16468:9800,16534`, the
+   join `D 9796,16506:9830,16534`.
+
+`tools/t.sh eof sameconn.py 4422006c`: `connections identical`.
+`.venv/bin/python tools/sameconn.py 4422006c`: `connections identical` (2502 nets, 5080 transistors).
+
+**Not checked** (its words): the two load ties (left `?`); the output metal's corner in chip 1 (stained in its
+metal shot, interference colours in the clean shot, which is the green at (9357, 17530-17550): the corner rests
+on chip 2 alone; `n_corner.png`, `n_corner2.png`); the rails' identities beyond the regions; the row east of the
+port.
+
+Round 135: no findings that change a connection.
 
 ## Not done
 
