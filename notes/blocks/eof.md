@@ -21764,6 +21764,27 @@ Finding, confirmed by the tracer, **changes a connection**:
 
 Round 146: one finding that changes a connection, fixed; a fix check follows.
 
+### Round 147 (fix check; run 124: the south end of the column of piece `lw1e`)
+
+2026-12-07 20:57 +0000; one fresh reviewer agent on Claude Fable 5.2; the changes since commit 9e9ead8d (trace at b175de8f);
+its images in `cache/scratch/eof/review-147/` (7).
+
+Checked (4x-6x in all five shots, `px.py`, `textmap.py`, both `sameconn.py` commands): the box a buried contact
+(interior diffusion tan in the clean shot, 200/176/136 against 196/178/136 on the strip, a heavy north band
+where the poly arrives; identical to `rdp1`'s box at (13545,5677) in every shot); no metal contact (no hole,
+red minus green 25-31, where the contact (15580,5108) of the same column has a 12 px hole; the metal not
+widened; its end at y about 5674 is the track's top, as the sister track's over plain field); the neck one
+diffusion with no gate (tan from y 5677 to 5734 at x 15582-15586, two thin dips at the box's ring); the strip
+continuous east through the gap x 15598-15612 and west through x 15554-15566, not an island;
+`tools/t.sh eof sameconn.py 9e9ead8d` and `.venv/bin/python tools/sameconn.py 9e9ead8d`: every difference the
+intended one (`cdp1_lw1` leaves `hsw0` and joins `hsw_eq_r3`), 5,089 transistors both, 0 errors.
+
+No finding. Two observations that change nothing here: `rdp1` draws the strip straight at y 5704-5726 where it
+steps at the neck (about y 5716-5736 west of it, 5694-5713 east; `rdp1`'s file, geometry); chip 1's fringed
+stripped shot has a 6 px green rim at y 5674-5680 inside both boxes, absent in the clean shot (a fringe).
+
+Round 147: no findings.
+
 ## Not done
 
 True after run 124 (2026-12-07). The user's list of 2026-11-30 is worked through as far as this package reaches
