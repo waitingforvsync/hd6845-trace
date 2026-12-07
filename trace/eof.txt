@@ -8198,6 +8198,13 @@ C 4972,6716 s=20x20
 # x 5010-5300 (their edges are the bars tl5_tracks.py finds every 21 px) with no pad; chip 2 is dark at
 # x 5287-5312 where chip 1 is bright, chip 1 at x 5438-5457 and 5477-5500 where chip 2 is bright: no break.
 M 4972,6717 x5667 w=10
+# Review round 141: a T at x 5300. lc1's metal of rst_b (M ... x5299 y6900 w=22, its port (5288-5310,6900):
+# "followed to y 6720, where it turns east") comes north on x 5293-5308 and joins this metal from the south
+# (tools/follow.py 5299 6890 N --gap 16: corner (5305,6720) east, end (5671,6718); px.py col 5300 metal,metal1:
+# chip 1 bright without a bar from y 6712 to 6739, chip 2 from y 6724, its dark place at the junction a blot;
+# rows 6745, 6800, 6860: the arm 14-16 px wide, no pad). The west arm is whole through the junction in chip 1.
+# So the line is rst_b, as the 4-bit counter's is rst_c.
+M 5300,6717 y6902 w=14
 #
 # --- piece g6716: the east pad and its row onto busl's stub
 # Pad with a contact (5667,6716) (ring, centre, olive hole: px.py row 6716, col 5665); a poly row y 6706-6723
@@ -8207,4 +8214,5 @@ M 4972,6717 x5667 w=10
 P 5656,6699:5690,6735                  # pad
 C 5667,6716 s=20x20
 P 5680,6706:6165,6723
+@alias rst_b sl_gab
 @alias sl_gab cdp2_w6845

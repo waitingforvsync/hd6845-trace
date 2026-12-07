@@ -133,9 +133,11 @@ vertical sync" state; what sets and clears it is open. The same counter's pass-g
 clears `tl5`'s latch c: firm for the join. **Its driver is the reset copy `rst_c`** (2026-12-05, `eof` run 99, piece `c4929`; `notes/blocks/eof.md`, "Run 99"; firm: wiring without an uncertain item, one corner read from a single bar across it, the block's Ambiguity 313): so in each bit of `c4l`, as in the mid-right counters under `rst_cnt`, `_m` and `_mb` are joined only while the RES and LPSTB pins are both low, and `tl5`'s latch c is cleared by the reset. `sl_l3`, the 5-bit
 counter's line, is **not** `rcs_thin_e`,
 which `ur`'s drawing had joined to it by a poly that is not there.
-The 5-bit counter's pass-gate line `sl_gab` is another net: one wire with `cdp2_w6845` (`notes/blocks/eof.md`,
-"Run 120": followed east to `busl`'s end pad (6189,6716); firm for the wire), which ends on `cdp2`'s pad
-(7878,8315); what drives it is open.
+The 5-bit counter's pass-gate line `sl_gab` is the reset copy `rst_b` (`notes/blocks/eof.md`, "Run 120": its
+wire runs east to a thin metal y 6717 that `lc1`'s metal of `rst_b` joins at a T (5300,6717), and on to
+`busl`'s and `cdp2`'s wire `cdp2_w6845`; firm for the wire, the T's west arm read in chip 1): `m` and `mb` of
+each bit are joined only in reset here too. The same net ends on `cdp2`'s pad (7878,8315); what it gates
+there is not drawn.
 
 **For `sl` the line's source is traced too** (`notes/blocks/tla.md`, "Run 13", 2026-11-28): the poly that
 feeds `sl_l3`'s pad (3757,6410) from the west runs 1,050 px, under the VCC link and a VSS rail without a
