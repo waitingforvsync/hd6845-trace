@@ -7693,3 +7693,67 @@ D 9540,16997:9576,17023                # the node in the box, out of the block i
 ?P 9572,16990:9590,17019               # the gate's neck south into the box
 ?P 9558,16999:9574,17017               # its end on the diffusion in the box
 ?B 9540,16995:9592,17027               # tie (buried contact)
+
+# ============================================================================================================
+# Run 112 (2026-12-06), pieces m9357, u3, q17000: what the chain on the W rail (x 9463-9513) feeds, south of bc4's
+# unit. A third unit of the inverters' family (tools/findcell.py 9385 16325 9700 16450 --region
+# 9300,17150:9760,17600: +1,+908, score 0.51: read in place, not copied) takes bc2_w15739 itself:
+#     eof_w17290 = NOT bc2_w15739        (u3; its output gates the next unit south under the same rail: port)
+# and u2's output eof_w17000 passes it on a thin metal to a pad further south.
+#
+# --- piece m9357: bc2_w15739's thin metal on south from bc2's port (9356,15975) to its end pad, and the pad's row
+# tools/follow.py 9357 16000 S --gap 16: end (9358,17234), 1250 px. tools/tl5_tracks.py v 9357 15975 17250: edge
+# lines of under 10 px at the rows it crosses, no hole in the clean shot; chip 2 fails y 16948-16968 and chip 1
+# y 16804-16847 (over rows of the second latch). The follower's contact candidate (9358,16458) is none (px.py rows
+# 16440-16480: the metal is narrower there, the clean shot salmon with no pit). It lies lengthwise on the "[" poly
+# x 9350-9372, y 16378-16572 (run 109) with no contact.
+M 9357,15975 y17257 w=13
+P 9340,17238:9376,17276                # end pad: ring y 17235-17277 with a bright centre y 17253-17262 in both metal shots,
+C 9357,17257 s=20x20                   # a greenish hole in the clean shot (px.py col 9357 17205 17285 3)
+P 9370,17246:9462,17264                # the pad's row east, under eof_w17000's thin metal x 9402 (no contact: px.py row 17255
+                                       # 9330 9470 4: salmon without a pit, metal of normal width) to the rail
+#
+# --- piece u3 (x 9374-9691, y 17223-17394): eof_w17290 = NOT bc2_w15739
+P 9452,17246:9522,17265                # the gate under the rail (px.py col 9485: salmon y 17250-17262); end cap at about x 9522
+D 9458,17238:9508,17293                # the column on south from bc4's land (D 9458,17188:9502,17240, contact (9479,17210): vss):
+                                       # the gate, the node (tan y 17268-17292); field below
+D 9408,17284:9462,17295                # the node's arm west (px.py col 9447: y 17284-17294), to under the box
+B 9400,17278:9438,17314                # buried contact (framed box, a tan inner square x 9410-9420): the arm and a poly from the south
+P 9374,17292:9424,17308                # the poly's north end, east into the box (clean shot: salmon x 9389-9396 at y 17296-17304)
+P 9374,17292:9390,17392                # the poly column south (px.py col 9384 17270 17404 4: dark red y 17294-17390, orange in chip 2;
+                                       # px.py row 17340: x 9375-9388, 8 px west of the thin metal x 9396-9408: not under it)
+P 9374,17376:9462,17394                # its row east to the rail (port: under the rail it is the gate of the next unit, not drawn)
+N P 9382,17340 eof_w17290
+D 9502,17279:9550,17294                # the node's tongue east across the gap (px.py col 9533: metal shots R-G 31-53 at y 17286-17290
+                                       # between edges y 17274-17278 and 17294-17298; field north of it: no block in the gap here)
+D 9546,17233:9578,17294                # block of diffusion under bc2_e15343's thin metal x 9553 (px.py col 9558: tan y 17234-17290)
+D 9572,17278:9645,17304                # the load's band, east onto the VCC land (px.py row 17290 9500 9650 5)
+P 9580,17257:9633,17321                # the load's gate: three orange bands in chip 2 (y 17260-17271, 17281-17299, 17309-17319)
+D 9640,17244:9691,17302                # VCC land under the M rail
+M 9640,17180:9686,17312                # the M rail on south from bc4's end (M 9638,17100:9686,17180): px.py rows 17200, 17235, 17300:
+                                       # bright x 9642-9682 in both chips (at y 17235 metal joins it from the east as well)
+C 9664,17275                           # ring in both metal shots, pits in the clean shot (px.py col 9666 17226 17330 4)
+?D 9572,17233:9596,17247               # the block's north-east corner into the tie box (tan to x 9575 at y 17240)
+?P 9580,17236:9596,17259               # the gate's neck north into the box
+?B 9563,17223:9604,17256               # tie box in the open north-east of the block: heavy frames in both shots (px.py row 17240,
+                                       # col 9588), inside x 9580-9594, y 17237-17245
+#
+# --- piece q17000: eof_w17000's thin metal on south from (9402,17030) to its end pad
+# Past bc4's unit of bc4_w17127 (px.py col 9398 and col 9403 17098 17172 3: metal throughout at x 9398 with edge lines
+# of under 10 px; its east half dark at y 17110-17143 over the west frame of that unit's box; no pit, no widening),
+# over m9357's row, over u3's west box (tools/textmap.py 9380 17262 9450 17334 2: dark at y 17284-17292 and
+# 17310-17318 over the frame, a narrow line x 9394-9398 between and a full-width stretch y 17274-17282; no ring with
+# a bright centre in either chip, no pit in the clean shot: px.py rows 17280-17312), over the rows y 17376-17394
+# and y 17460-17480 and past a second box (9405-9440, 17410-17445) in the same way (textmap.py 9386 17360 9422
+# 17490 2), to a pad with a ring and a bright centre.
+M 9402,17030 y17110 w=12
+?M 9400,17108 y17146 w=10              # east half dark over the frame of bc4_w17127's box (trap 27)
+M 9402,17144 y17272 w=12
+?M 9399,17270 y17324 w=10              # over u3's west box
+M 9402,17322 y17412 w=12
+?M 9400,17410 y17450 w=10              # beside the second box
+M 9402,17448 y17516 w=12
+P 9384,17498:9420,17534                # end pad (px.py col 9402 17468 17545 3: ring y 17498-17507 and 17525-17537, centre
+C 9402,17516 s=20x20                   # y 17510-17522; an olive hole in the clean shot)
+P 9376,17508:9390,17523                # the pad's row west (port: px.py row 17512 9240 9345 5 has it on west under the thin
+                                       # metals x 9357, x 9314 and x 9271, past x 9240)

@@ -322,7 +322,10 @@ under the rail are drawn, inverters of one build: the second's data `eof_w16562`
 load's gate tie under a thin metal), so the two latches are a master and a slave: `bc4_m17040` = NOT `bc2_w15739` as
 it stood when `ck_out` last rose, and `lc2_w8907` sets it to 1 (by the equations; not simulated). The second
 inverter gives `eof_w17000` = NOT `eof_w16674`, a copy of `bc4_m17040` on a thin metal going south. Open: where
-that metal ends, and what `bc2_w15739` is.
+that metal ends, and what `bc2_w15739` is. Since "Run 112": `bc2_w15739` (a six-input NOR of `bc2`, firm) also
+drives, by its thin metal x 9357, a third unit under the same rail further south, `eof_w17290` = NOT `bc2_w15739`
+(marked: the tie), whose output gates the next unit there (not drawn); and `eof_w17000`'s metal passes that unit
+(marked: three stretches over box frames) to a pad (9402,17516) whose row runs west (not followed).
 
 ## Registers and writing
 

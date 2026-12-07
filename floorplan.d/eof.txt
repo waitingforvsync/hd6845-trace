@@ -332,3 +332,6 @@
 9254,16772:9462,16961   route  the second latch's lower node eof_w16674 to a gate under the W rail | a row west from the box on the node's arm, an upright x 9259-9281 south, a box on an island of diffusion (marked) and a row y 16943-16961 east
 9345,16322:9691,16420   logic  inverter u1: eof_w16562 = NOT bc2_w16035 | under the W rail between the two latches; the second latch's data
 9384,16929:9691,17030   logic  inverter u2: eof_w17000 = NOT eof_w16674 | under the W rail below the second latch; out by a thin metal south from the land (9402,16996)
+9374,17223:9691,17394   logic  unit u3: eof_w17290 = NOT bc2_w15739 | under the W rail south of bc4's unit; its output gates the next unit south
+9340,15975:9376,17276   route  bc2_w15739 to u3's gate | bc2's thin metal x 9357 south over both latches to a pad (9357,17257); the pad's row east to the W rail
+9384,17030:9420,17534   route  eof_w17000 from u2 south | a thin metal x 9402 past bc4's unit and u3 (no contact) to a pad (9402,17516); the pad's row west
