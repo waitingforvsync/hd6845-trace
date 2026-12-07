@@ -7799,3 +7799,114 @@ C 9856,17735 s=20x20                   # 9836 9886 3, col 9857 17706 17760 3)
 # and (10049,16322) (chip 2's metal dim for 9 px, chip 1's whole).
 M 9856,17736 x10182 y17217 x10138 y16608 x10051 y16217 x10008 y15958 w=13
 @alias eof_w17000 bc2_m15867
+
+# ============================================================================================================
+# Run 114 (2026-12-06), pieces lat4, en9965: the fourth latch of this build, under the E rail (x 9806-9862), and
+# its enable. A mirrored copy of bc2's pair under the W rail (tools/findcell.py: `301,737 mx=9515`, 0.71 in the
+# clean shot): drawn as run 109's lines of the second latch moved by tools/eof_shift.py (trace/eof.txt lines
+# 7518-7603, `302 130 --mx 9515`: x -> 19332 - x, y -> y + 130) and corrected here. Eleven transistors:
+#     bc4_m17062 = NOT( eof_w16920 OR (eof_w16518 AND ck_out) )                     (the tie of its load: ?B)
+#     eof_w16652 = NOT eof_w16518                                                   (its tie and exit: ?)
+#     eof_w16920 = NOT( bc4_m17062 OR lc2_w8907 OR (ck_out AND eof_w16652) )        (the tie ?B)
+# What differs from the second latch is on the east side (the second latch's west):
+#   the pads of gates B' and D' are at x 9965, not 53 px further out, and ONE thin metal x 9965 joins them and
+#     runs on south (piece en9965): the enable;
+#   the lower node has no exit: its arm ends in a framed tab (9898-9942, 16893-16928) with a poly stub;
+#   the pads of the thin metal x 9899 and of gate E' lie 13 px west of the copy's.
+# The column under the rail by tools/railprof.py 9810 9858 16600 17080: land 5' y 16622-16679, gate A'
+# 16683-16705, 16708-16722, gate B' 16725-16745, the upper node 16751-16793, gate C' 16797-16817, land 6'
+# 16822-16882, field 16883-16910, the lower node 16911-16931, gate D' 16935-16958, 16959-16974, gate E'
+# 16978-17007, land 7' 17008-17050 (bc4's land and contact).
+#
+# --- piece lat4
+M 9806,16470:9862,17000                # E rail, from run 106's end to bc4's start (bright x 9810-9860 in both chips at every height
+                                       # looked at; tl5_tracks.py v 9834 16470 17000: gaps of under 45 px over the gates and lands)
+D 9829,16645:9874,16871                # the column: land 5', X1', X2', land 6'
+C 9856,16657                           # ring in both metal shots (r114_b3.png)
+C 9840,16845                           # ring at (9833-9845, 16835-16855) (r114_g2.png)
+D 9872,16663:9899,16793                # the active area's east part, from land 5' to the upper node (under the thin metal x 9899)
+D 9872,16925:9899,17067                # likewise from the lower node's arm to land 7'
+P 9957,16508:9979,16702                # gate A's poly: the "[", its upright (salmon x 9955-9980: r114_g1.png, r114_ub.png)
+P 9940,16508:9979,16528                # north arm west (port: the framed box (9875-9930, 16500-16535) of the unit under the rail)
+P 9808,16681:9979,16699                # south arm: gate A'
+N P 9968,16600 eof_w16518
+P 9947,16721:9982,16751                # pad of gate B' (clean shot: olive hole x 9957-9973, y 16729-16747 in salmon x 9947-9981)
+C 9965,16738 s=20x20                   # bright centre (9960-9970, 16731-16745) in both chips
+P 9820,16725:9965,16741                # gate B'
+P 9783,16797:9880,16811                # gate C'
+P 9783,16797:9802,16843                # south
+P 9754,16825:9802,16843                # west, to the plate's east edge
+D 9687,16759:9832,16785                # X2's strip: gap, thin metal x 9732, under the load, onto the VCC land
+D 9641,16750:9695,16887                # VCC land under the M rail, on south from run 109's (one long land in the clean shot)
+C 9658,16786                           # ring at (9645-9670, 16770-16800) in chip 2's metal shot (r114_g3.png)
+P 9704,16717:9753,16801                # the load's gate
+P 9704,16715:9792,16730                # the pad's top band
+C 9735,16732 s=16x16
+M 9732,16732 y16931 w=12               # output metal south to the pad of the foot gate
+?D 9771,16733:9791,16761               # finger: from the strip north into the box
+?P 9771,16727:9791,16751               # the top band's tab south over it
+?B 9768,16729:9794,16757               # tie (buried contact), as the master's
+D 9872,16753:9920,16784                # arm east, to under the box
+B 9892,16767:9930,16789                # buried contact of the row's end on the arm
+P 9906,16768:9966,16786                # the row east, onto the row and pad (10007,16777) drawn before: bc4_m17062
+P 9803,16621:9825,16687                # gate A's branch north: the pull-down's gate
+D 9792,16638:9832,16669                # channel, from land 5's west edge
+D 9758,16635:9796,16671                # the node
+N D 9777,16652 eof_w16652
+D 9680,16644:9762,16671                # band west under the load onto the VCC land (run 109's D 9635,16633:9691,16679)
+P 9704,16627:9753,16693                # load gate
+P 9732,16587:9753,16629                # its stem north
+?D 9765,16599:9779,16637               # finger north into the box
+?P 9750,16587:9770,16603               # the stem's tab east into the box
+?P 9776,16587:9794,16603               # the row's end in the box
+?B 9764,16585:9784,16605               # tie and exit (buried contact), as the master's
+P 9792,16586:9899,16602                # the row east: under the rail (over field) and the gap, to its pad
+P 9884,16584:9918,16614                # pad (clean shot: olive hole x 9894-9906, y 16596-16608)
+C 9899,16601 s=20x20
+M 9899,16601 y16657 w=13               # thin metal x 9889-9909 south: plain to y 16657
+?M 9899,16655 y16998 x9913 w=11        # on south to the pad of gate E': its east half lies on the active area's east edge and on
+                                       # the boxes and is dark (tl5_tracks.py v 9898 16612 16990 fails y 16659-16800, 16891-16989);
+                                       # tools/eof_edgepair.py 9888 9908: both edge lines on, spacing 21-22, never 25 or more
+D 9824,16907:9874,17067                # the column: node, D', node, E', land 7' (bc4's D and contact there)
+D 9787,16903:9832,16925                # the lower node's neck west, into the block
+P 9947,16938:9982,16964                # pad of gate D' (olive hole x 9957-9973, y 16944-16960)
+C 9965,16952 s=20x20
+P 9872,16941:9965,16959                # row west
+P 9818,16935:9882,16953                # gate D'
+P 9902,16986:9930,17014                # pad of gate E' (olive hole x 9904-9922, y 16994-17010)
+C 9913,17001 s=20x20
+P 9850,16987:9913,17007                # row west
+P 9818,16981:9864,17001                # gate E'
+P 9707,16917:9752,16952                # poly pad of the foot gate
+C 9731,16931 s=16x16                   # ring at (9728,16930) in chip 2 (r114_g2.png)
+D 9758,16903:9792,16925                # the block: its wide part, where the neck enters
+D 9758,16857:9776,17029                # the block north to the strip, and south under the row to the arm
+D 9758,16879:9781,16903
+D 9736,16959:9776,17025                # the block widens west under the row
+D 9740,17005:9832,17025                # land 7's arm west
+P 9710,16947:9732,16999                # the pad's poly south
+P 9710,16980:9787,16999                # its foot east: the gate
+D 9692,16853:9768,16879                # the strip under the plate, onto the VCC land
+P 9701,16825:9754,16895                # the plate (gate C's poly)
+?P 9772,16837:9798,16873               # tab of the row south
+?B 9770,16851:9800,16878               # tie (buried contact) on the block's tip, as the master's
+D 9766,16855:9780,16879                # the block's tip under the box
+D 9889,16833:9919,16893                # the east strip under the thin metal x 9899
+D 9894,16887:9904,16927                # its foot
+D 9870,16901:9920,16931                # arm: west to the node, east under the tab
+D 9870,16833:9894,16845                # the strip's join to land 6'
+P 9876,16857:9936,16875                # the clear's gate: run 108's tap row of lc2_w8907 (its end x 9930) on across the strip
+?B 9892,16901:9930,16923               # the tab (9898-9942, 16893-16928): a framed end as the second latch's box, in the open at
+?P 9906,16902:9940,16920               # its east end: poly x 9929-9940, y 16899-16917 (px.py col 9932 16872 16946 3: orange in chip
+                                       # 2, dark red in the clean shot), rounded at x 9942, field beyond: a stub, no row leaves it
+N D 9850,16920 eof_w16920
+#
+# --- piece en9965: the enable of gates B' and D', from ck_out's pad (9769,17910)
+# Review round 22's stub (M 9770,17910 y17866) on north: x 9771 to y 17650, east to x 10052, north to y 17347, west
+# to x 9965, north through the pad of gate D' to the pad of gate B', where it ends (north of that pad both metal
+# shots are dark for 24 px and the clean shot is green at y 16712-16716; the L-shaped metal there is another's).
+# tools/follow.py 9964 16810 S --gap 20; tl5_tracks.py on each straight: no break. Under it the clean shot is
+# field but at rows it crosses (salmon, no pit, the width unchanged) and two places where it lies along poly:
+# x 9776-9844 on y 17650 (a row y 17635-17655 beneath: the metal 9 px wide there as at x 9900) and y 17272-17308
+# on x 9965 (36 px of poly beneath: width x 9958-9972 as at y 17243): no contact at either.
+M 9965,16738 y17347 x10052 y17650 x9771 y17866 w=13

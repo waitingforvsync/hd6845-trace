@@ -7,7 +7,7 @@ images are in `cache/scratch/eof/`.
 
 ## Status
 
-Current to run 113 (2026-12-06; runs 88-107 Tom Seddon's loop, runs 108-113 Matt Godbolt's session; Claude Fable 5.2). One Status and one Not done: each run
+Current to run 114 (2026-12-06; runs 88-107 Tom Seddon's loop, runs 108-114 Matt Godbolt's session; Claude Fable 5.2). One Status and one Not done: each run
 rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-107: under Logic).
 
 - `eof` is not a region: it is the lead group's follow tasks and re-reads across the die (the end-of-frame
@@ -113,10 +113,13 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   by a poly row west, a metal south and east, a second poly row east under the centre block's metals and a metal
   of 2,280 px east and north to `bc2`'s inverter, so `bc2_e15864` = NOT `eof_w17000` (now marked: run 112's three
   `?M`) and the third latch (run 107) takes the second latch's state: a chain of three, by the equations.
-- Full extraction with run 113: 2,496 nets, 5,064 transistors, 0 errors, 0 warnings; 1,173 of 1,527 equations
-  firm; 1,007 uncertain items.
-- Review of run 113: round 133, one full review of the three pieces: no findings (the crossing of Ambiguity 346
-  is no contact by its reading too; why the clean shot is dark there is not explained).
+- **Run 114** ("Run 114" under Logic; a cell of eleven transistors and a wire): **the fourth latch, under the
+  E rail (x 9641-9982, y 16508-17067), a mirrored copy of the second**: open while `ck_out` is high (its enable
+  metal is drawn from `ck_out`'s pad (9769,17910)), cleared by `lc2_w8907`; its upper node is `bc4_m17062`, the
+  input of `bc4`'s east NOR; its data `eof_w16518` is a port at the box of the undrawn unit under the rail north
+  of it (gate: `eof_w16477`'s row). The E rail is drawn y 16470-17000.
+- Full extraction with run 114: 2,501 nets, 5,075 transistors, 0 errors, 0 warnings; 1,173 of 1,530 equations
+  firm; 1,019 uncertain items (twelve more).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10793,6 +10796,63 @@ and north onto `bc2`'s metal (`M 10007,15860 y15960`, from the pad (10007,15867)
 
 **Images**: `r113_a1.png`-`a5.png`, `r113_b1.png`, `r113_b2.png`, `r113_c1.png`-`c4.png`, `r113_o1.png`-`o3.png`.
 
+### Run 114: the fourth latch, under the E rail, and its enable `ck_out` (pieces `lat4`, `en9965`)
+
+2026-12-06 20:21 -0600 (Matt Godbolt's session, Claude Fable 5.2). One cell of eleven transistors and one wire;
+twelve uncertain items (three load ties as the master's, the tab at the lower node, one stretch of thin metal).
+Full extraction: 2,501 nets, 5,075 transistors, 0 errors, 0 warnings; no merged equation changed
+(`tools/sameconn.py 6beeabbe`: three names, eleven transistors and these three equations added, nothing else).
+
+    bc4_m17062 = NOT( eof_w16920 OR (eof_w16518 AND ck_out) )                 upper node (marked: the load's tie)
+    eof_w16652 = NOT eof_w16518                                               the cell's inverter (marked: its tie)
+    eof_w16920 = NOT( bc4_m17062 OR lc2_w8907 OR (ck_out AND eof_w16652) )    lower node (marked: the load's tie)
+
+- **A fourth latch of `tl1`'s build, open while `ck_out` is high** (as the second latch on the W rail), cleared
+  by `lc2_w8907`. While open the upper node is the inverse of its data `eof_w16518` (by the equations, not
+  simulated).
+- **Its upper node is `bc4_m17062`**: `bc4`'s row y 16767-16788 (its port (9930,16777)), the input of `bc4`'s east
+  NOR, `bc4_e17127` = NOR(`bc4_m17062`, `bc2_e15690`): the twin of the second latch, whose upper node
+  `bc4_m17040` feeds `bc4`'s west NOR.
+- **Its data `eof_w16518` is a port**: the "[" poly of gate A' ends at a framed box (9875-9930, 16500-16535) of an
+  undrawn unit under the same rail, whose gate (y 16466-16484) is `eof_w16477`'s row, the third latch's upper
+  node (run 107). If that unit is the inverter its place suggests (the mirror of `u1`), the fourth latch takes the
+  third's state: not traced.
+- **The lower node has no exit**: its arm ends in a framed tab with a poly stub.
+
+**Piece `lat4`** (x 9641-9982, y 16508-17067). A mirrored copy of `bc2`'s pair under the W rail (`findcell.py
+9390 15880 9640 16300 ... --layer acid1b`: `301,737 mx=9515`, score 0.71), drawn as the second latch's lines
+(run 109, `trace/eof.txt` lines 7518-7603) moved by `tools/eof_shift.py ... 302 130 --mx 9515` and corrected.
+What was read in place, and how:
+
+| Part | Reading | Evidence |
+|---|---|---|
+| the column under the rail | land 5' (contact (9856,16657)), gate A', X1', gate B', upper node, gate C', land 6' (contact (9840,16845)), field, lower node, gate D', node, gate E', land 7' (`bc4`'s land and contact) | `railprof.py 9810 9858 16600 17080`: diffusion y 16622-16679, GATE 16690-16707, diffusion 16708-16722, GATE 16729-16742, diffusion 16751-16793, GATE 16800-16813, diffusion 16822-16882, field 16883-16910, diffusion 16911-16931, GATE 16938-16958, diffusion 16959-16974, GATE 16989-17007, diffusion 17008-17050; the copy's gates within 3 px of these; the two contacts' rings in chip 2 (`r114_b3.png`, `r114_g2.png`, `r114_o3.png`) |
+| the E rail y 16470-17000 | one metal, drawn here (nobody had) | bright x 9810-9860 in both chips at nine heights; `tl5_tracks.py v 9834 16470 17000`: no stretch of 45 px or more without metal in both (the gaps lie over the gates and lands) |
+| pads of gates B' and D' | at (9965,16738) and (9965,16952), 53 px nearer the rail than the copy's | clean shot: olive holes x 9957-9973 at y 16729-16747 and y 16944-16960 in salmon pads x 9947-9981; bright centres in the metal shots (B': both chips; D': chip 1 only, chip 2 dim) |
+| pad of gate E' | (9913,17001) | olive hole x 9904-9922, y 16994-17010; bright centre (9908-9917, 16996-17004) in both chips. A dark line at x 9900 crosses the row between gate and pad in the clean shot (`px` row 17000: 88/42/36 between salmon): taken for the edge of the thin metal above; not decided |
+| the inverter's row and pad | row y 16586-16602 from the tie box east under the rail to a pad (9884-9918, 16584-16614), contact (9899,16601) | olive hole x 9894-9906, y 16596-16608; `r114_g1.png` |
+| the thin metal x 9889-9909 from that pad to gate E's pad | one track; `M` to y 16657, `?M` beyond | bright in both chips only at y 16599-16657; south of that its east half lies on the active area's east edge (x 9900-9905) and on the boxes and is dark (`tl5_tracks.py v 9898 16612 16990` fails y 16659-16800 and 16891-16989). `eof_edgepair.py 9888 9908` on y 16657-16800, 16800-16892, 16892-16990: the west line (median x 9888-9889) on 126 of 144, 91 of 93 and 82 of 99 rows, the east line (x 9909-9910) on 114, 93 and 91; spacing 21-22, never 25 or more |
+| gate A's "[" | upright x 9957-9979 from row A' north to y 16508, arm west to x 9940 (port) | salmon column and the box west of its top in `r114_g1.png`; `r114_ub.png` |
+| the upper node's exit | arm, buried box (9892-9930, 16767-16789), row east onto `bc4`'s row | `r114_ub.png`, `r114_o1.png`: the box where the copy has it, the row salmon to `bc4`'s port |
+| the lower node's tab | `?B`, `?P`: arm and a framed tab (9898-9942, 16893-16928) with a poly stub that ends at x 9940 | `px.py row 16910 9866 9960 3`: tan x 9884-9914 (diffusion under the thin metal), dark red 109-111/63-76/38-47 at x 9929-9932; `col 9932 16872 16946 3`: chip 2 orange 147-150/113-122/58-73 at y 16899-16917 between edge lines, field above and below; pink field under the metal x 9965 beyond; a rounded outline in both metal shots and chip 2's stripped shot (`r114_e2.png`). `bc2`'s master has an arm and no box here; the second latch has the box and a row |
+| the clear's gate | run 108's tap row of `lc2_w8907` (drawn to x 9930) on west across the strip (9889-9919, 16833-16893) | `r114_o2.png`: salmon y 16857-16875 from x 9880 |
+| the west side: three loads, their ties, the plate, the block, the foot gate, the output metal x 9732 | as the copy; checked by overlay only | `r114_ua.png`, `r114_uc.png` (clean shot, 5.4x), `r114_o3.png` (metal shot): the load blocks' three bands, the pads with their rings (9735,16732) and (9731,16931), the thin metal between them; the three ties `?` as the master's (not read here) |
+| the VCC land | one long diffusion under the M rail; `D 9641,16750:9695,16887` added south of run 109's, contact (9658,16786) | `r114_g3.png`: tan x 9645-9690 from y 16628 to 16885 in the clean shot, a ring (9645-9670, 16770-16800) in chip 2 |
+
+**Piece `en9965`** (x 9764-10058, y 16738-17866). `ck_out`'s metal from review round 22's stub (9770,17866)
+north on x 9771 to y 17650, east to x 10052, north to y 17347, west to x 9965 and north through the pad of gate
+D' to the pad of gate B'.
+
+| Where | Reading | Evidence |
+|---|---|---|
+| the route | one metal, 1,650 px | `follow.py 9964 16810 S --gap 20`: corners (9971,17352), (10057,17350), (10045,17650), end (9765,17651), where it turns south (the follower stops at an edge line; `r114_f1.png`); `tl5_tracks.py` on the five straights: only edge lines under 12 px (chip 2 fails 17109-17128, chip 1 17261-17280, each whole in the other) |
+| its north end | the pad of gate B'; the L-shaped metal north of it is another wire | `px.py col 9965 16680 16760 4`: both metal shots dark y 16704-16728, the clean shot green (131-135/148-161) at y 16712-16716 |
+| the pad of gate D' | the metal passes through it with a contact | bright again from y 16973 south in both chips |
+| contacts on the way | none | field under it in the clean shot but at rows crossed (salmon, no pit) and two stretches along poly: x 9776-9844 on y 17650 (the metal y 17646-17654 there as at x 9900) and y 17272-17308 on x 9965 (width x 9958-9972 as at y 17243; `px.py col 9965 17226 17340 4`); the follower's candidate (9965,17243) is plain metal over field |
+
+**Images**: `r114_a1.png`-`a4.png`, `b1.png`-`b3.png` (the copy's draft overlaid), `ta.png`-`td.png`, `ua.png`-`ud.png`,
+`e1.png`, `e2.png`, `f1.png`, `g1.png`-`g3.png`, `o1.png`-`o3.png` (the trace as drawn).
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -11095,6 +11155,9 @@ Run 105 (pieces `r6a`-`r6d`):
 | `eof_w16562` | P | (9392, 16378-16398) | - | piece `lat2` (run 109): the north arm of the "[" poly; drawn on by piece `u1` (run 111) into the box on `u1`'s node: no port any more |
 | `bc2_w16035` | P | (9345, 16336-16354) | in | piece `u1` (run 111): `u1`'s gate row, from `bc2`'s port at the same place (its second exit) |
 | `eof_w17000` | metal | (10002-10014, 15960) | out | piece `m15867` (run 113): onto `bc2`'s metal of `bc2_m15867` (`M 10007,15860 y15960`; its port (10007,15960)): the input of the inverter `bc2_e15864`. The two names are one net |
+| `eof_w16518` | P | (9940, 16508-16528) | in | piece `lat4` (run 114): the fourth latch's data: the north arm of gate A's poly, at the framed box (9875-9930, 16500-16535) of the undrawn unit under the E rail (its gate is `eof_w16477`'s row) |
+| `bc4_m17062` | P | (9930-9966, 16768-16786) | out | piece `lat4` (run 114): the fourth latch's upper node, onto `bc4`'s row (its port (9930,16777)) |
+| `vss` | metal | (9806-9862, 17000) | - | piece `lat4` (run 114): the E rail drawn from y 16470 onto `bc4`'s piece of it |
 | `bc2_w15739` | metal | (9350-9362, 15975) | in | piece `m9357` (run 112): from `bc2`'s port at the same place, south to the pad (9357,17257) and `u3`'s gate |
 | `eof_w17290` | P | (9462, 17376-17394) | out | piece `u3` (run 112): `u3`'s output row at the W rail's west edge: the gate of the next unit, not drawn, whose channel begins at about x 9436, west of the rail |
 | `vcc` | metal | (9640-9686, 17180) | - | piece `u3` (run 112): the M rail on south from `bc4`'s end to y 17312 (over `u3`'s land) |
@@ -14479,6 +14542,12 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    salmon under the next metal east. Read as no contact: the metal is 22 px edge to edge there as above and
    below, with no ring in either chip, and the row is 17 px wide with no pad. A contact would tie `eof_w17000`
    to the row's net (from a pad (9140,17600), the end of an L-shaped metal from the north; not drawn).
+
+347. **The fourth latch's ties, tab and thin metal** (run 114, piece `lat4`): the three load ties are `?` as the
+   master's and were not read in this copy; the lower node's framed tab (9898-9942, 16893-16928) is drawn `?B`
+   with a poly stub `?P` (no row leaves it: nothing depends on it); the thin metal x 9899 is `?M` from y 16655
+   to gate E's pad (dark over the active area's edge and the boxes; both edge lines run on); a dark line at
+   x 9900 across gate E's row beside its pad is not explained.
 
 **Round 1: full review** (2026-11-19 00:05 +0000; one fresh reviewer agent on Claude Fable 5.2, read
 from the photos alone; trace at commit 576ed4d; its images in `cache/scratch/eof/review-1/`, 22
@@ -20692,13 +20761,14 @@ Round 133: no findings.
 
 ## Not done
 
-True after run 112 (2026-12-06). The user's list of 2026-11-30 is worked through as far as this package reaches
+True after run 114 (2026-12-06). The user's list of 2026-11-30 is worked through as far as this package reaches
 (items 1, 3 and 4 done by runs 82-86; item 2 is `mra`'s: load 2's tie and `_d`'s load, AMB-074; left of item 4:
 `trunks`' route of `ck_out` west of the contact (13715,16562), read at 1x only, R4). What is open now is follow
 tasks; claim the strip of the one you take. **Take next: item 3(a), what the two latches on the W rail feed and
-their twin: (i) done (run 113: it is the third latch's data); (ii) the mirrored latch east of the E rail
-(`findcell.py`: `301,737 mx=9515`, 0.71) with its two enables, which by the followers are `ck_out`'s metal from
-the pad (9769,17910) and `eof_w17866`'s from the pad (9813,17866), and the units under the E rail; (iii) the
+their twin: (i) done (run 113: it is the third latch's data); (ii) the unit under the E rail north of the fourth latch (x about 9690-9990, y 16460-16600: its gate is
+`eof_w16477`'s row y 16466-16484, port (9866,16466-16484); its node's framed box (9875-9930, 16500-16535) is the
+fourth latch's data, port (9940,16508-16528); by its place the mirror of `u1`: read it in place), and the other
+gate row under that rail at y 16600-16607 if it is not the latch's; (iii) the
 block of units under the W rail south of `u3` (x 9340-9700, y 17330-17560: the next unit's gate is `eof_w17290`'s
 row, port (9462,17385), its channel from about x 9436 with diffusion beside the rail at y 17356-17372 and
 y 17402-17454; a pad (9357,17425) with a row east into a box (9405-9440, 17410-17445); rows y 17460-17480

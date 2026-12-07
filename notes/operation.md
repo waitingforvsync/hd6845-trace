@@ -330,6 +330,11 @@ on (two poly rows and two metals, 3,400 px) to `bc2`'s inverter, `bc2_e15864` = 
 same three stretches), which is the data of the third latch of this build (x 9636-9940, y 15950-16470, open
 while `ck_out` is low). So the three latches are a chain on `bc2_w15739`: open on `ck_out` low, high, low (by the
 equations, not simulated).
+Since "Run 114": a fourth latch of the build lies under the E rail south of the third (x 9641-9982,
+y 16508-17067), open while `ck_out` is high and cleared by `lc2_w8907`; its upper node is `bc4_m17062`, the input
+of `bc4`'s east NOR (`bc4_e17127` = NOR(`bc4_m17062`, `bc2_e15690`)), as the second latch's `bc4_m17040` is of the
+west one. Its data `eof_w16518` comes from an undrawn unit gated by the third latch's upper node `eof_w16477`: if
+that is an inverter, the four latches are two master-slave pairs in series (open).
 
 ## Registers and writing
 
