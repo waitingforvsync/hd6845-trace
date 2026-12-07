@@ -1,26 +1,26 @@
 {
  "who": "Matt Godbolt",
- "generated": "2026-12-07T06:56:08+00:00",
+ "generated": "2026-12-07T19:42:07+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 13644,
+ "responses": 13821,
  "first": "2026-11-17T14:25:20.582000+00:00",
- "last": "2026-12-07T06:55:57.101000+00:00",
- "total_cost": 2237.12,
- "review_cost": 898.91,
+ "last": "2026-12-07T19:41:34.795000+00:00",
+ "total_cost": 2264.87,
+ "review_cost": 910.66,
  "tokens": {
-  "input": 28034,
-  "output": 18276606,
-  "cache_write_5m": 36500820,
-  "cache_write_1h": 33917832,
-  "cache_read": 3391637349
+  "input": 28396,
+  "output": 18488355,
+  "cache_write_5m": 36839925,
+  "cache_write_1h": 34420637,
+  "cache_read": 3430819833
  },
  "by_model": {
   "claude-fable-5-2": {
-   "cost": 2167.12,
-   "responses": 12559
+   "cost": 2194.87,
+   "responses": 12736
   },
   "claude-sonnet-5-5": {
    "cost": 16.12,
@@ -37,22 +37,22 @@
  },
  "by_package": {
   "(coordination)": {
-   "cost": 433.39,
+   "cost": 442.51,
    "review_cost": 52.55,
-   "responses": 2984,
+   "responses": 3061,
    "models": {
-    "claude-fable-5-2": 1899,
+    "claude-fable-5-2": 1976,
     "claude-sonnet-5-5": 554,
     "<synthetic>": 3,
     "claude-opus-5-5": 528
    }
   },
   "eof": {
-   "cost": 250.04,
-   "review_cost": 133.03,
-   "responses": 1516,
+   "cost": 268.67,
+   "review_cost": 144.78,
+   "responses": 1616,
    "models": {
-    "claude-fable-5-2": 1516
+    "claude-fable-5-2": 1616
    }
   },
   "lc2": {
@@ -254,6 +254,6 @@
   "2026-11-29": 61.52,
   "2026-11-30": 18.08,
   "2026-12-06": 74.9,
-  "2026-12-07": 182.19
+  "2026-12-07": 209.93
  }
 }
