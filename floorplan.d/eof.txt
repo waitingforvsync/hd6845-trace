@@ -330,3 +330,5 @@
 9305,16850:9605,17870   route  ck_out to the second latch's enable | a thin metal from the pad (9596,17909) on ck_out's line north on x 9596, west on y 17605 (lengthwise on a poly row, no contact) and north on x 9314 to the pads (9313,16822) and (9313,16605)
 9262,16250:9562,17800   route  eof_w16040 (the bus line y 17866) to the first latch's enable | a thin metal from the pad (9553,17866) north on x 9553, west on y 17654, north on x 9271 over the second latch, a bend east at y 16563 and north on x 9312 to bc2's pads (9313,16215) and (9312,15997)
 9254,16772:9462,16961   route  the second latch's lower node eof_w16674 to a gate under the W rail | a row west from the box on the node's arm, an upright x 9259-9281 south, a box on an island of diffusion (marked) and a row y 16943-16961 east
+9345,16322:9691,16420   logic  inverter u1: eof_w16562 = NOT bc2_w16035 | under the W rail between the two latches; the second latch's data
+9384,16929:9691,17030   logic  inverter u2: eof_w17000 = NOT eof_w16674 | under the W rail below the second latch; out by a thin metal south from the land (9402,16996)

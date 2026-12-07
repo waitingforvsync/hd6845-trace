@@ -360,10 +360,10 @@ eof_w16477     P      9866,16466-16484         out  piece q16477: the upper node
 # run 108 (pieces clr17690, tap16865, clr15826, bus14742): the clear of run 107's latch is lc2_w8907 (it was eof_w16259; bc2's bc2_m16130 is the same net)
 lc2_w8907      P      9930,16856-16874         out  piece tap16865: the row of the tap pad (10094,16866), drawn west to here; 10 px on it is the gate of a pull-down on a strip x 9888-9920 east of bc2's E rail (the row ends as a cap at x 9876-9882): that unit is not drawn
 # run 109, piece lat2: the second latch on the W rail (the unit that row gates is drawn)
-eof_w16562     P      9392,16378-16398         in   piece lat2: the north arm of the "[" poly of the second latch's gate A; 8 px on it ends in a framed box (9400-9445, 16372-16410) on an arm of the node under the W rail at y 16357-16395: the unit between the two latches, not drawn (believed NOT bc2_w16035)
+bc2_w16035     P      9345,16336-16354         in   piece u1 (run 111): the gate row of the inverter between the two latches, from bc2's port at the same place (its second exit)
 eof_w16040     M      9306-9318,16250          out  piece en9270 (run 110): onto bc2's thin metal of bc2_m15997 (M 9312,16028 y16250; bc2's port (9312,16250)): the first latch's enable is the bus line y 17866
 bc4_m17040     P      9372,16638-16656         out  piece lat2: the upper node's row west onto bc4's row (its port (9372,16649)), which runs to the pad (9184,16647)
-eof_w16674     P      9462,16943-16961         out  piece q16781 (run 110): the second latch's lower node's row at the W rail's west edge; under the rail a gate (y 16946-16968) of the unit below the latch, not drawn
+eof_w17000     M      9396-9408,17030          out  piece u2 (run 111): the thin metal south from u2's contact land (9402,16996); measured on to a box (9400-9437, 17278-17314) and a metal beyond to (9404,17494), not drawn
 vss            M      9463-9513,16335          -    piece lat2: the W rail of bc2's centre block, drawn from bc2's end (its port (9488,16335))
 vss            M      9463-9513,17020          -    piece lat2: the same rail onto bc4's piece of it (M 9463,17020:9513,17250)
 lc2_w8907      M      9221-9235,16100-16160    in   pieces clr17690 and clr15826: the metal x 9228 is drawn through bc2's metal of bc2_m16130 (M 9228,16100 y16160) and its pad (9227,16130); bc2's ports (9228,16100) and (9228,16160)
