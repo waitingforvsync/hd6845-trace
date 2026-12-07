@@ -7987,3 +7987,53 @@ D 9530,17365:9562,17392                # lobe of the strip north, west of the lo
 D 9530,17390:9546,17416                # its neck down to the strip, x 9530-9546 (field under the thin metal there: review round 135)
 ?P 9552,17372:9585,17398               # the load poly's tab into the box
 ?B 9548,17365:9588,17399               # tie (buried contact): the framed box (9553-9585, 17365-17395), north-west of the load here
+
+# ============================================================================================================
+# Run 116 (2026-12-06), pieces q17427, e17297, w17603: the three NORs on R8's bits 7,6, each output's wire on
+# toward the unit they all gate, east of the E rail at y 17250-17530 (not drawn: a cell, the next piece).
+#
+# --- piece q17427: eof_w17427 from run 115's port (9684,17602)
+# The row y 17592-17612 east (under a thin metal x 9720-9733: salmon, no hole; in the open from x 9750,
+# red-brown) to x 9803, north on x 9785-9806 to a pad (9773-9812, 17540-17578); from its contact a thin metal
+# east on y 17562 (tools/follow.py 9830 17560 E --gap 20: width 12, end (9968,17562); tl5_tracks.py h 17562 9812
+# 9950: no break; pink field beneath all the way) to a pad (9946-9982, 17540-17577); from that pad a poly column
+# x 9958-9976 north (orange in chip 2's metal shot, red-brown in the clean shot, y 17440-17535 by px.py col 9966).
+# At y 17420-17445 the column turns west as an inverted U whose left leg (x 9903-9928) ends at y 17497
+# (r116_e2.png): a gate of the undrawn unit. Drawn to y 17450 (port).
+P 9682,17592:9806,17612                # the row east from run 115's stub
+P 9785,17576:9806,17594                # north to the pad
+P 9773,17540:9812,17578                # pad (clean shot: olive x 9796-9805 at y 17560; ring and centre in both metal shots)
+C 9790,17560 s=20x20
+M 9790,17561 x9962 w=12                # thin metal east
+P 9946,17540:9982,17577                # pad (olive x 9958-9970; bright centre x 9958-9967 between ring lines)
+C 9962,17560 s=20x20
+P 9958,17450:9976,17542                # the column north (port at y 17450)
+#
+# --- piece e17297: bc4_e17127 from bc4's port (10008,17150)
+# The thin metal x 10002-10014 on south to its end on a pad (9988-10026, 17280-17316) (follow.py 10007 17225 S:
+# end (10007,17305); tl5_tracks.py v 10008 17127 17300: gaps of 14, 11 and 8 px where it leaves the north pad's
+# ring and crosses bc2_e15690's row y 17159-17180, then the end pad's ring; eof_edgepair.py 9998 10018 17136
+# 17200: both edge lines on 59 of 65 rows, spacing 21). The clean shot beneath is field but that row (salmon, no
+# hole); the follower's candidate (10009,17263) is plain metal 10-12 px wide over pink field. The pad's poly row
+# y 17284-17306 runs west, with a widening north to y 17268 at x 9953-9978 that lies under ck_out's thin metal
+# x 9959-9971 (no hole in any stripped shot, the metal no wider there: no contact; review round 134 read the
+# same), to a dark line at x 9944-9950 in both the clean and the metal shot, beyond which the row is in the
+# open over what is probably the unit's diffusion. Drawn to x 9950 (port).
+M 10008,17150 y17300 w=13
+N M 10008,17225 bc4_e17127
+P 9988,17280:10026,17316               # pad (a dark pit at (10006,17300) in the clean shot)
+C 10006,17300 s=20x20
+P 9950,17284:9990,17306                # the row west (port at x 9950)
+P 9953,17268:9978,17286                # its widening north, under ck_out's metal: no contact
+#
+# --- piece w17603: bc4_w17127 from bc4's port (9184,17200)
+# The thin metal x 9178-9190 on south to y 17478, west to x 9140, south to its end on a pad (9120-9160,
+# 17586-17621) (follow.py 9184 17210 S --gap 20: corners (9178,17476), (9136,17476), end (9141,17608);
+# tl5_tracks.py v 9185 17200 17470, h 17478 9142 9180, v 9139 17485 17595: no break; pink field beneath on all
+# three). The pad's poly row y 17592-17612 runs east: not followed (port); it passes under eof_w17000's thin
+# metal at (9186,17602), the dark spot of Ambiguity 346.
+M 9184,17200 y17478 x9140 y17603 w=13
+N M 9184,17300 bc4_w17127
+P 9120,17586:9160,17621                # pad (ring y 17588-17594 and 17612-17618, bright centre between: px.py col 9139)
+C 9139,17603 s=20x20
+P 9158,17592:9172,17612                # the row east (port)

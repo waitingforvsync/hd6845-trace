@@ -343,3 +343,6 @@
 9680,16452:9944,16550   logic  inverter u4: eof_w16518 | NOT eof_w16477 (the third latch's upper node): the fourth latch's data
 9340,17332:9705,17535   logic  NOR: eof_w17427 | NOR(eof_w17290, bc2_e15343) under the W rail south of u3: bc2_w15739 for R8 bits 7,6 = 0,0
 9350,17545:9684,17612   route  eof_w17427 | from the pad (9357,17428) south and east to the pad (9597,17560), its poly onto the row y 17592-17612
+9682,17450:9982,17612   route  eof_w17427 east | the row to the pad (9790,17560), thin metal to the pad (9962,17560), poly column north into the unit east of the E rail
+9950,17150:10026,17316  route  bc4_e17127 | thin metal south to the pad (10006,17300), its row west into the unit east of the E rail
+9120,17200:9190,17621   route  bc4_w17127 | thin metal south, west at y 17478, south to the pad (9139,17603)

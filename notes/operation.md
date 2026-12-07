@@ -339,7 +339,8 @@ by its load's tie), so the four latches are two master-slave pairs in series (by
 `bc2_e15343`) (marked by its load's tie). With `bc4`'s two NORs that makes three gates on R8's bits 7,6:
 `bc2_w15739` itself for 0,0 (`eof_w17427`), the second latch's state for 0,1 (`bc4_w17127`), the fourth latch's
 for 1,0 (`bc4_e17127`): the shape of the datasheet's skew by none, one or two characters. Where the three meet
-is not traced (open).
+is not traced (open): since "Run 116" each output's wire is drawn on toward one undrawn unit east of the E rail
+(x about 9790-9990, y 17250-17530), `eof_w17427`'s and `bc4_e17127`'s into it, `bc4_w17127`'s to a pad (9139,17603).
 
 ## Registers and writing
 
