@@ -136,6 +136,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   metal south (to (9726,18476) by `follow.py`; drawn to y 17650).
 - Full extraction with run 117: 2,504 nets, 5,084 transistors, 0 errors, 0 warnings; 1,173 of 1,533 equations
   firm; 1,025 uncertain items.
+- Review of run 117: round 137 (full: two findings, fixed: the diffusion's north edge east of the rail, a `vss`
+  label on the rail's south piece; nothing changed with every file loaded), round 138 (fix check: no findings).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -21152,6 +21154,27 @@ isolated box looks alike); under the rail's own edge lines (clean shot only); th
 115-116's geometry, taken as given; beyond the ports; `acid1` not used.
 
 Round 137: two findings, fixed.
+
+### Round 138 (fix check; run 117: round 137's two fixes)
+
+2026-12-07 04:53 UTC, one fresh reviewer (Claude Fable 5.2) on commit 2a970558, told the two findings and
+`git diff 690d333d -- trace/eof.txt`; 6 images in `cache/scratch/eof/review-138/`.
+
+**Checked and found correct** (its report): `D 9892,17222:9947,17242` is diffusion (`px.py` cols 9905, 9920,
+9938: a north edge line centred on y 17218 in all four shots, plain ground y 17226-17262 with no line across),
+the same diffusion as the part south of it (row 17232 reads as the control row 17252: chip 2's stripped shot red
+over green by 14-20, against -2 to -11 on the field north of it; edges at x about 9885 and 9946 on both rows);
+no poly lies in it, `bc4`'s column ends at y 17202 and its land at x 9880; `opendiff.py`: 100% drawn.
+`N M 9857,17480 vss`: both metal shots show one metal from north of y 17150 to its end near y 17530, stepping
+east at y 17185-17225, unbroken through the step (bright at x 9860-9870 on every row y 17196-17236 in both
+chips); south of y 17265 every dark bar across it is 6-8 rows over a drawn edge or a contact's ring; it is the
+rail labelled at (9834,16300). Extraction: with every file loaded, identical to 690d333d; with this package
+alone only the three pull-downs' source goes from unnamed to `eof_r14900+vss`, as intended.
+
+**Findings**: none. A remark, not a finding (its word: optional): the sliver x 9880-9892, y 17222-17240 under
+the rail's east edge reads as diffusion and is undrawn; it is enclosed by the same net. Left as it is.
+
+Round 138: no findings.
 
 ## Not done
 
