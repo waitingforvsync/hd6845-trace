@@ -8264,13 +8264,16 @@ M 8712,15460 y15872 w=50
 # ---- unit X (y 15455-15540): bc2_p15520 = NOT eof_w15300 ----
 D 8697,15458:8742,15514              # under the rail: W's ground (C 8722,15440) on south, gate A, the node
 P 8684,15466:8850,15486              # gate A: the row of W's output pad (8836,15456); west end x 8684, over field west of x 8697
-D 8560,15490:8700,15514              # node west: the strip from the rail to bc1's VCC land (D 8505,15422:8562,15531, C 8531,15458)
+D 8560,15490:8658,15514              # node west: the strip from the rail to bc1's VCC land (D 8505,15422:8562,15531, C 8531,15458)
+D 8654,15502:8700,15515              # its neck in the open gap x 8656-8690 (px.py col 8668: lines at y 15496-15502 and 15514-15522; review round 144)
 D 8560,15490:8626,15526              # full height under the plate (edge lines at y 15489 and 15526 across the plate)
 P 8568,15457:8606,15538              # the plate (channel 38 long, 36 wide)
 ?P 8600,15457:8644,15475             # the plate's north part east into the tie box
 ?D 8630,15458:8652,15492             # the tail up from the strip
 ?B 8630,15455:8652,15490             # the tie: plate to node (heavy box 8630-8652, 15453-15490, tan inside)
 D 8738,15494:8770,15514              # the node east of the rail, through the open gap
+D 8738,15458:8766,15514              # the rail's diffusion on east through the gap to an edge line at x 8766-8770 (both chips), as in V and W: gate A is
+                                     #   one gate about 69 wide (review round 144)
 D 8760,15492:8800,15532              # the pad round the box
 B 8766,15497:8802,15530              # the output's buried contact
 P 8770,15510:8822,15529              # output row east
@@ -8296,6 +8299,8 @@ P 8600,15703:8634,15802              # the plate: a poly across the strip (chann
 ?D 8636,15752:8660,15806             # the tail down from the strip under the thin metal
 ?B 8615,15776:8660,15808             # the tie: plate to node (heavy box at the plate's south end)
 D 8738,15724:8762,15754              # the node east of the rail
+D 8738,15655:8766,15830              # the rail's diffusion on east through the gap to the edge line at x 8766-8770 (px.py rows 15670, 15692, 15735,
+                                     #   15781, 15810, both chips): gates 1 and 2 are about 69 wide (review round 144)
 D 8752,15720:8798,15758              # the pad round the box
 B 8758,15724:8800,15754              # the output's buried contact
 P 8764,15727:8802,15745              # eof_w16000's row (P 8800,15727:8866,15745) on west into the box

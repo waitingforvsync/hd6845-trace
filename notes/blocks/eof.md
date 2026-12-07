@@ -11182,9 +11182,10 @@ What it means (by the equations, not simulated). `eof_w15300` is the output of t
 high and `eof_w16560` (= `bc2_w14955` OR `eof_w16889`) is low, besides its four other inputs. `eof_w16000`, the
 data of the upper latch copy under the rail (run 20), is the AND of the same two conditions alone.
 
-Not drawn, seen: dark outlined shapes east of the rail at (8745-8775, 15655-15690) and (8740-8770, 15795-15830),
-beside Y's two VSS boxes (taken for the boxes' ends in the open gap, as W's foot is; they would widen nothing
-that a gate crosses); the row y 15781 between the pad (9010,15781) and `bc2`'s port is the stretch `bc2` left.
+The rail's diffusion runs on east through the open gap to x 8766 in both units (review round 144: the three
+pull-downs are about 69 wide; the dark shapes at (8745-8775, 15655-15690) and (8740-8770, 15795-15830) are its
+corners). Not drawn by any package: the two thin metals that cross both units (x 8632-8655 and x 8786-8804;
+the east one ends on a pad with a contact at (8838,15822), believed `eof_w17212`'s). The row y 15781 between the pad (9010,15781) and `bc2`'s port is the stretch `bc2` left.
 
 ## Ports
 
@@ -21563,6 +21564,49 @@ The fixes change geometry only: `tools/t.sh eof sameconn.py e26b65ab`: `connecti
 
 Round 143: no findings that change a connection.
 
+### Round 144 (full review; run 122: pieces `w15781`, `ux`, `uy`)
+
+2026-12-07 19:40 +0000; one fresh reviewer agent on Claude Fable 5.2, read from the photos alone; trace at commit
+5ddf677f; its images in `cache/scratch/eof/review-144/`.
+
+Told to suspect: a contact, pad or branch along the 2,400 px metal (above all at y 16540-16560, 16670-16730,
+16890-16910 and the jogs), its end on the pad (9509,17778), both pads' contacts, the lower poly row's continuity;
+in unit X the gate row's dark stretches, a second gate across the strip or the node, the output box; in unit Y
+the two gate rows' identity and continuity, the two VSS contacts, the VCC box, the plate, the output box, the two
+dark shapes east of the rail; anything undrawn that belongs to the two gates.
+
+Checked (4x-6x, two shots or more, with `px.py`, `textmap.py`, `eof_tee.py`, `eof_marm.py`, `tl5_tracks.py`,
+`eof_band.py` and the extraction): both pads of the wire with ring, bright centre and hole, on their rows; the
+metal ending on the pad (9509,17778) (open poly at x 9527-9542 in both chips, no metal ghost in the stripped
+shot); no arm, pad or contact along it, bare ground beyond the first three corners, field between it and the
+pads (9097,17210) and (9141,17601); a bright strip x 9048-9055 continuous in both chips at y 16673-16712; both
+poly rows continuous, no branch, no contact; one gate in X and two in Y between the VSS contacts (field at
+y 15520-15636 under the rail); each row one poly from its pad to x about 8680; both strips from the rail to VCC,
+crossed only by their plates; both output boxes joining node to row; the metal x 8838 pad to pad; Y's VCC and
+both VSS contacts. Not fully checked: the two thin metals that cross both units and that no package draws here
+(x 8632-8655 and x 8786-8804; the east one ends on an undrawn pad with a contact at (8838,15822), apart from gate
+2's row by field at y 15797-15803): no contact of either on the units was read, by comparison with the same
+boxes of the units above only; the ties stay `?` (6x views added nothing); a chip-2 blot at (9645,17773) on the
+lower row, read from chip 1 and the stripped shots.
+
+Findings, both confirmed by the tracer, neither changing a connection:
+
+1. **The three pull-downs are about 69 wide, drawn 45**: the rail's diffusion runs on east through the gap to an
+   edge line at x 8766-8770 in both units (as in V and W); the two dark shapes at (8745-8775, 15655-15690) and
+   (8740-8770, 15795-15830) are that extension's corners on the VSS side of Y's gates. Geometry only (the same
+   nets on every terminal). Confirmed: `px.py row 15477/15670/15692/15735/15781/15810 8738 8782 2 metal,metal1`
+   (the edge line at x 8766-8770 at every height, both chips). Fixed: `D 8738,15458:8766,15514` and
+   `D 8738,15655:8766,15830` added.
+2. **X's strip necks in the gap x 8656-8690** to y about 15502-15515, drawn y 15490-15514. Geometry only.
+   Confirmed (`px.py col 8668 15486 15526 2 acid1b`: lines at y 15496-15502 and 15514-15522); the strip is drawn
+   in two parts.
+
+The fixes change geometry only: `tools/t.sh eof sameconn.py 5ddf677f`: `connections identical`;
+`.venv/bin/python tools/sameconn.py 5ddf677f`: `connections identical` (2,499 nets, 5,089 transistors, 0 errors,
+0 warnings before and after).
+
+Round 144: no findings that change a connection.
+
 ## Not done
 
 True after run 122 (2026-12-07). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -21652,7 +21696,8 @@ undecidable in these photos, another package's, or waits for the simulation.
 5. **The six inputs of `bc2_w15739`: the two open ones are driven** (run 122): `bc2_p15781` is `eof_w16560`,
    `bc2_p15520` = NOT `eof_w15300`. Left: `busl_x7122` and `tc2_r5718`, bus lines whose far ends are `busl`'s and
    `tc2`'s (neither end read: their glossary rows); what `eof_w16889` and `bc2_w14955` are; the ties of units X
-   and Y (Ambiguity 355). What the cursor NOR computes wants those and the simulation.
+   and Y (Ambiguity 355); the two thin metals over both units (x 8632-8655 and x 8786-8804) are drawn by no
+   package there. What the cursor NOR computes wants those and the simulation.
 
 Left by runs 84-85, at coordinates:
 
