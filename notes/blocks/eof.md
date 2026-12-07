@@ -11204,7 +11204,7 @@ extraction: 2,498 nets, 5,089 transistors, 0 errors, 0 warnings. `tools/sameconn
 
 | Piece | What | What decides it |
 |---|---|---|
-| `srs` (wiring): `tc2_sr_s` to `cdp2`'s pad (8332,6954) | `tc2`'s metal (M 7791,6250 y6400) on south, x 7785-7797, to an end pad (7790,6953); the pad's poly row y 6943-6962 east under seven metals onto `cdp2`'s stub (P 8270,6942:8334,6962) of its pad (8332,6954) | the metal: `follow.py 7791 6410 S --gap 20` (width 11, end (7791,6958)); `tl5_tracks.py v 7791 6410 6935` (no fail of 20 px in either chip; dark bars of 8-14 px at a 21 px pitch, the edges of the poly rows beneath); `eof_marm.py v 7791 6410 6935` (no flank; weak evidence); under it pink field between the rows and salmon on them (`px.py row 6447/6468/6490 7764 7836 3 metal,metal1,acid1b`; view `r123_e1.png`: the ringed green patches of the clean shot stand in the gap west of the metal, x 7762-7780, not under it). The pad: `px.py row 6953 7764 7816 3 metal,metal1,acid1b` (ring x 7776-7782 and 7800-7806, bright centre 7785-7797, a green-tan hole x 7788-7800 in the clean shot), `col 7790 6926 6980 3 metal,acid1b`; view `r123_a1.png`. The row: `px.py col 7870/8000/8130/8240 6930 6976 3 acid1b,acid` (poly y 6945-6960), `row 6952 7800 8280 8 acid1b`, `row 6952 7812 8270 6 metal,metal1`, `eof_tee.py h 6938 6966 7815 8265` (no flank). The metals over it (x 7830-7842; 7920-7926, `tc2_sr_q`'s; 7986-7992, `rst_b`'s; 8030-8072, wide; 8112-8118, `db_b6`'s; 8154-8166; 8203-8253, `cdp2`'s wide VCC): no ring in either chip and no hole in the clean shot under any. A dark notch at (8222-8232, 6955-6962) on the VCC metal in both chips has nothing under it in the clean shot or in chip 2's stripped shot (`px.py row 6948/6954/6958/6962 8204 8248 3 metal,metal1,acid1b,acid`; `r123_d1.png`). Views `r123_a2.png`; overlays `r123_o1.png`, `o2.png` |
+| `srs` (wiring): `tc2_sr_s` to `cdp2`'s pad (8332,6954) | `tc2`'s metal (M 7791,6250 y6400) on south, x 7785-7797, to an end pad (7790,6953); the pad's poly row y 6943-6962 east under seven metals onto `cdp2`'s stub (P 8270,6942:8334,6962) of its pad (8332,6954) | the metal: `follow.py 7791 6410 S --gap 20` (width 11, end (7791,6958)); `tl5_tracks.py v 7791 6410 6935` (no fail of 20 px in either chip; dark bars of 8-14 px at a 21 px pitch, the edges of the poly rows beneath); `eof_marm.py v 7791 6410 6935` (no flank; weak evidence); under it pink field between the rows and salmon on them (`px.py row 6447/6468/6490 7764 7836 3 metal,metal1,acid1b`; view `r123_e1.png`: the ringed green patches of the clean shot stand in the gap west of the metal, x 7762-7780, not under it). The pad: `px.py row 6953 7764 7816 3 metal,metal1,acid1b` (ring x 7776-7782 and 7800-7806, bright centre 7785-7797, a green-tan hole x 7788-7800 in the clean shot), `col 7790 6926 6980 3 metal,acid1b`; view `r123_a1.png`. The row: `px.py col 7870/8000/8130/8240 6930 6976 3 acid1b,acid` (poly y 6945-6960), `row 6952 7800 8280 8 acid1b`, `row 6952 7812 8270 6 metal,metal1`, `eof_tee.py h 6938 6966 7815 8265` (no flank). The metals over it (x 7830-7842; 7920-7926, `tc2_sr_q`'s; 7986-7992, `rst_b`'s; 8030-8072, wide; 8112-8118, `db_b6`'s; 8154-8166; 8203-8253, `cdp2`'s wide VCC): no ring in either chip and no hole in the clean shot under any. A dark notch at (8222-8232, 6955-6962) on the VCC metal in both chips has no bright centre and no hole under it in the clean shot; chip 2's stripped shot dips there (review round 145: red minus green 13-28 against 60-80 beside), chip 1's two stripped shots are solid poly (`px.py row 6948/6954/6958/6962 8204 8248 3 metal,metal1,acid1b,acid`; `r123_d1.png`). Views `r123_a2.png`; overlays `r123_o1.png`, `o2.png` |
 
 **Where the line goes from there, and the contradiction.** `cdp2` drew the thin metal x 8336 from the pad
 (8332,6954) south (M 8336,6954 y7100, two `?M` stretches, M 8338,7395 y7565) into track c of its row C's
@@ -11213,8 +11213,8 @@ track c on the slice's output (C 9508,6222 s=14x40, here (8337,7698)). So the ex
 `cdp2_a_c_s1_q`, the output of R10's bit 6 (`@alias tc2_sr_s cdp2_a_c_s1_q`).
 
 The same metal does not stop at the cell's foot: `follow.py 8337 7740 S --gap 20` runs 302 px to (8336,8022);
-`tl5_tracks.py v 8337 7745 7985` has no fail of 20 px (nine dark bars of 8-12 px, the edges of channel 3's poly
-lines beneath); `eof_marm.py v 8337 7830 7985` no flank; view `r123_c1.png`. It ends on `bw`'s pad (8340,8010)
+`tl5_tracks.py v 8337 7745 7985` has no fail of 20 px (nine dark bars of 8-12 px, the edges of the poly lines beneath: four of channel 3's between y 7814 and 7990,
+the strobe line north of them); `eof_marm.py v 8337 7830 7985` no flank; view `r123_c1.png`. It ends on `bw`'s pad (8340,8010)
 (`trace/bw.txt`: C 8340,8010, M 8341,7990 y8030, "under a vertical metal x 8330-8352 (not followed)"), the west
 end of the line of the R2 match, `h_eq_r2` = NOR of R2's eight bit comparators (firm). **The stretch y 7814-7990
 is not drawn**: with `cdp2`'s contact it would put `h_eq_r2` and the output of R10's bit 6 on one wire, two
@@ -11226,7 +11226,10 @@ and minimum inside the 14 x 40 box, and the flanks, in all five shots, and the c
 slice 1 lies inside the other six's spread everywhere (of 35 values one at +2.3 standard deviations, chip 2's
 stripped shot, the rest within 1.8). So either the contact is absent in slice 1 and does not show, or what
 `cdp2` reads as the long contact is not one in any slice (its Ambiguity 7; row A's outputs would then not reach
-their tracks). **Believed** (the data sheet: HSYNC starts when the horizontal counter matches R2): `tc2_sr_s` =
+their tracks). Review round 145 adds: in the clean shot none of the seven boxes has pits (least luminance
+115-131), while the cell's three certain diffusion contacts have pits in 18 of 21 copies (40-98), and the green
+strip at x 8334-8336 is the east outline of `cdp2`'s buried-contact box in every copy; that leans towards no
+contact in any slice and does not decide it. **Believed** (the data sheet: HSYNC starts when the horizontal counter matches R2): `tc2_sr_s` =
 `h_eq_r2`, no contact in slice 1. Ambiguity 356; proposed to the coordinator in the handoff.
 
 ## Ports
@@ -21658,6 +21661,36 @@ The fixes change geometry only: `tools/t.sh eof sameconn.py 5ddf677f`: `connecti
 0 warnings before and after).
 
 Round 144: no findings that change a connection.
+
+### Round 145 (full review; run 123: piece `srs` and two readings of its notes)
+
+2026-12-07 20:18 +0000; one fresh reviewer agent on Claude Fable 5.2, read from the photos alone; trace at commit
+4b4e2eff; its images in `cache/scratch/eof/review-145/` (22).
+
+Told to suspect: a contact or branch along the metal x 7791 (the ringed green patches beside it), its end on the
+pad (7790,6953) and the pad's contact; the poly row's continuity, a contact to any of the seven metals over it
+(the notch on the VCC metal, a chip-1 spot on the metal x 8030-8072), a branch, the join to `cdp2`'s stub, the
+thin metal x 8283-8297 beside the pad; reading A (the thin metal x 8336 from y 7814 to `bw`'s pad (8340,8010),
+undrawn); reading B (the long contact (8337,7698) in slice 1 against the other six).
+
+Checked (4x or more, two shots or more, `textmap.py`, `px.py`, mosaics of the seven copies, the extraction): the
+metal one piece in both chips, dark bars of 9 px or less only at the poly rows' edges, no pad, ring, widening or
+arm, pink under it between the rows; the green patches are field in the open gap; the pad (7790,6953) with a
+bright centre in a ring in both chips, a hole in the clean shot and a cream box in chip 2's stripped shot, bare
+ground south and no poly west; the row with poly colour in every open stretch and in the join gap x 8256-8280,
+ground on both flanks; no contact under any metal (both chip-1 stripped shots solid poly under each; the notch
+without a bright centre; the chip-1 spot a blemish, chip 2 bright there); the thin metal x 8283-8297 passes over
+without ring or hole and stops 10 px short of the east pad; the pad (8332,6954) has a contact;
+`sameconn.py 0b99cd50` shows only the join of `tc2_sr_s` and `cdp2_a_c_s1_q`. Reading A: the metal continuous
+from y 7780 to the pad (8340,8010), no hole, pad or arm; the pad with a contact; no metal leaves it south.
+Reading B: slice 1 not distinguishable from the other six in any of the five shots. Not checked: `cdp2`'s thin
+metal x 8336 between y 6975 and 7730 (its `?M` stretches), and whether the long contact is real in any slice.
+
+No finding. Two remarks on the notes' wording, taken (the notch does dip in chip 2's stripped shot; four of
+channel 3's poly rows lie between y 7814 and 7990, the fifth line crossed is north of it), and one observation
+recorded under "Run 123" (no pits in any of the seven boxes in the clean shot). No geometry changed.
+
+Round 145: no findings.
 
 ## Not done
 
