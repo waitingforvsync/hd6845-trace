@@ -383,3 +383,5 @@ vcc            M      9640-9686,17100          -    the VCC rail of bc2's centre
 sl_gab         P      4260,6510-6530           out  piece g6520 (run 120): onto ur's poly row (P 3980,6510:4260,6530) of the contact (3968,6520): the pass gates of sl's five bits
 cdp2_w6845     P      6160,6706-6723           ?    piece g6716 (run 120): sl_gab's row onto busl's stub of the end pad (6189,6716) (busl's port there): one net with sl_gab (@alias)
 rst_b          M      5288-5310,6900           in   the T (run 120, review round 141): the south arm of the thin metal y 6717 onto lc1's metal V4 of rst_b: the driver, gate 6
+rst_b          P      7900,8507-8523           out  piece p8315 (run 121): the row east into cdp3's gate cluster beside row A (not drawn: AMB-047, R51)
+cdp2_w6845     P      7862,8312-8329           in   piece p8315 (run 121): onto cdp2's pad (7878,8315) (its port there): the net is rst_b

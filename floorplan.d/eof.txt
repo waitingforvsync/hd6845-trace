@@ -355,3 +355,4 @@
 4255,6505:5000,6738     route  sl_gab | from ur's poly end (4260,6520): a row east, a column x 4385-4401 south, a row y 6706-6723 east to the pad (4972,6716)
 4960,6695:6170,6738     route  sl_gab east | thin metal y 6717 to the pad (5667,6716), its row east onto busl's end pad (6189,6716): cdp2_w6845
 5290,6717:5312,6902     route  rst_b T | the south arm of sl_gab's thin metal onto lc1's metal of rst_b: the line's driver
+7786,8308:7900,8527     route  rst_b into cdp3's cluster | from cdp2's pad (7878,8315): a row west, a column x 7790-7806 south, a row y 8507-8523 east to the cluster's edge

@@ -8216,3 +8216,18 @@ C 5667,6716 s=20x20
 P 5680,6706:6165,6723
 @alias rst_b sl_gab
 @alias sl_gab cdp2_w6845
+
+# ============================================================================================================
+# Run 121 (2026-12-07), piece p8315: rst_b (cdp2's cdp2_w6845) on from cdp2's pad (7878,8315) into cdp3's
+# cluster beside row A.
+# From the pad (trace/cdp2.txt: P 7860,8298:7896,8332, C 7878,8315) a poly row y 8312-8329 west under cdp3's
+# thin metal x 7826-7848 (px.py cols 7830, 7850: salmon y 8316-8324) to x 7790; a column x 7790-7806 south
+# (rows 8380, 8450, 8490: open poly x 7794-7803 between its rims; chip 2's stripped shot orange from y 8316 to
+# 8520 on col 7797; tools/eof_tee.py v 7789 7806 8335 8495: no flank); from its foot a row y 8507-8523 east,
+# under the same thin metal and the next one (x 7870-7888) with no pad, into the cluster (not drawn: cdp3's,
+# AMB-047): port at x 7900, before the first diffusion it crosses (x about 7925).
+# The column on the same line south of y 8570 is another net (cdp3_w8063, from the pad (7838,8582)): field
+# between, y 8525-8565.
+P 7790,8312:7862,8329
+P 7790,8312:7806,8523
+P 7790,8507:7900,8523                  # row east: port at x 7900

@@ -7,7 +7,7 @@ images are in `cache/scratch/eof/`.
 
 ## Status
 
-Current to run 120 (2026-12-07; runs 88-107 Tom Seddon's loop, runs 108-120 Matt Godbolt's session; Claude Fable 5.2). One Status and one Not done: each run
+Current to run 121 (2026-12-07; runs 88-107 Tom Seddon's loop, runs 108-121 Matt Godbolt's session; Claude Fable 5.2). One Status and one Not done: each run
 rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-107: under Logic).
 
 - `eof` is not a region: it is the lead group's follow tasks and re-reads across the die (the end-of-frame
@@ -156,7 +156,12 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   `cdp2`'s pad (7878,8315), leads west and south into a structure that is not drawn (x 7780-7900, y 8300-8700):
   one more load of `rst_b`.
 - Review of run 120: round 141 (full: one finding, the T, fixed), round 142 (fix check: no findings).
-- Full extraction with run 120: 2,500 nets, 5,084 transistors, 0 errors, 0 warnings; 1,173 of 1,533 equations
+- **Run 121** ("Run 121" under Logic; one wiring piece and a re-read; item 4): `rst_b`'s wire is drawn on from
+  `cdp2`'s pad (7878,8315): a row west, a column x 7790-7806 south and a row y 8507-8523 east into **`cdp3`'s
+  gate cluster beside row A**, which is not drawn (`cdp3`'s, AMB-047, R51): port (7900, 8507-8523). The
+  re-read: every thin metal of this package (380 segments) scanned for an arm leaving a flank
+  (`tools/eof_marm.py`, new, after round 141's T): the two drawn T's and three places that are not arms.
+- Full extraction with run 121: 2,500 nets, 5,084 transistors, 0 errors, 0 warnings; 1,173 of 1,533 equations
   firm; 1,025 uncertain items.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
@@ -11099,6 +11104,37 @@ read), not east into `cdp3`'s cluster as `cdp2`'s port line says: a load of `rst
 | the T (review round 141) | `M 5300,6717 y6902 w=14`: from the thin metal south on x 5293-5308 onto `lc1`'s metal of `rst_b` (`M ... x5299 y6900 w=22`; its port (5288-5310, 6900)) | `tools/follow.py 5299 6890 N --gap 16`: corner (5305,6720) east, end (5671,6718); `px.py col 5300 6700 6770 4 metal,metal1,acid1b`: chip 1 bright from y 6712 to 6740 without a bar, chip 2 from y 6724 (its dark place x 5287-5312 on the thin metal is a blot: the tracer had read it as one and missed the arm below it), pink beneath; `rows 6745, 6800, 6860`: the arm 14-16 px, no pad, chip 1 dark at y 6742-6754 where chip 2 is bright. The west arm through the junction: chip 1 bright throughout, the reviewer's `eof_hpair.py 6707 6727 5262 5322` (north edge line on all 61 columns). `r120_d1.png` (3.6x, both metal shots and the clean shot), overlay `r120_o5.png` |
 | `g6716`: the east pad and its row | pad (5656-5690, 6699-6735), contact (5667,6716); row y 6706-6723 east to x 6165, onto `busl`'s stub (P 6191,6716 x6160 w=22) of the end pad (6189,6716) | pad: `px.py row 6716 5630 5710 4 metal,metal1,acid1b` (ring x 5654-5658 and 5678-5686, bright centre, olive hole x 5662-5674), `col 5665`; row: `px.py col 5900` (salmon y 6710-6719), `eof_tee.py h 6705 6725 5700 6440`: no flank before x 6273 (beyond the end), `px.py row 6715 5690 6200 10 acid1b` (salmon with the gap marks; in the open at x 6040-6080 and 6120-6160) and `row 6715 6040 6200 6 acid` (orange throughout, two edge lines of a crossing metal at x 6090 and 6118). Views `r120_a4.png`, `a5.png`; overlays `r120_o3.png`, `o4.png` |
 
+### Run 121: `rst_b` on into `cdp3`'s cluster (piece `p8315`), and a re-read of the thin metals for arms
+
+2026-12-07 00:37 -0600 (Matt Godbolt's session, Claude Fable 5.2). One wiring piece and one re-read, no
+transistor. Full extraction: 2,500 nets, 5,084 transistors, 0 errors, 0 warnings; `tools/sameconn.py 78351f79`
+(every file): `connections identical` (the piece adds poly to `rst_b`'s net and joins nothing new).
+
+| Piece | Route | What decides it |
+|---|---|---|
+| `p8315`: `rst_b` (`cdp2_w6845`) on from `cdp2`'s pad (7878,8315) | poly row y 8312-8329 west from the pad (`trace/cdp2.txt`: P 7860,8298:7896,8332) to x 7790; column x 7790-7806 south to y 8523; row y 8507-8523 east to x 7900: port, at the edge of `cdp3`'s gate cluster beside row A (not drawn) | row 1: `px.py col 7830/7850 8296 8340 4 acid1b,acid` (salmon y 8316-8324 under `cdp3`'s thin metal x 7826-7848, no hole); column: `px.py row 8380/8450/8490 7770 7830 3 acid1b` (open poly x 7794-7803 between its rims), `col 7797 8300 8540 8 acid` (orange from y 8316 to 8520, edge lines at 8308 and 8524), `tools/t.sh eof eof_tee.py v 7789 7806 8335 8495` and `h 8308 8328 7812 7858`: no flank; row 2: `px.py col 7798/7834/7860/7895 8486 8536 4 acid1b,acid` (salmon y 8510-8518 under the two thin metals, open poly between them at x 7860; nothing west of the column: `row 8505 acid`). The column on the same line south of y 8570 is `cdp3_w8063`'s (`cdp3`'s port (7790,8578)): khaki field between at y 8525-8565 (`px.py row 8540 7764 7830 3 acid`). Views `r120_c1.png`, `c2.png`, `r121_b1.png`, `b3.png`, `b4.png`; overlay `r121_o1.png` |
+
+What the row gates (seen, `r121_b4.png`, not read): east of the port it crosses tan areas at x about 7925-7975
+and 7985-8045 inside `cdp3`'s cluster and ends at x about 8045; the cluster is `cdp3`'s to draw.
+
+**Re-read: an arm leaving a thin metal's flank** (the lesson of review round 141). `tools/eof_marm.py` (new;
+its docstring has the test) looks across a thin metal: a flank with no dark edge line for 6 px or more, in
+either chip, where the body is bright. It finds the T of run 120 (`eof_marm.py h 6717 4995 5650 --w 10`: south
+flank 5295-5305, chip 1). Run over every thin metal path of `trace/eof.txt` (width 14 or less, segments over
+60 px, 20 px trimmed at each end: 380 segments; the driver script is `cache/scratch/eof/marm_all.py`, not
+committed), it prints five segments:
+
+| Segment (trace line) | Hit | Reading |
+|---|---|---|
+| `M 4972,6717 x5667` (run 120) | south, x 5295-5305, chip 1 | the T with `rst_b`'s metal: drawn (round 141) |
+| `M 9724,14352 x10094 y14569 x10504` | south, x 10392-10404, both chips | the T (10397,14569): drawn (its branch `M 10397,14569 y14906`) |
+| `?M 9899,16655 y16998` (run 114) | west, y 16734-16739, chip 1 | not an arm: `px.py row 16725/16736/16748 9872 9916 2 metal,metal1`: west of the wire the red value is 155-168 (bare ground), and chip 1's edge line is weak (116-126) in the 15 px between two dark bars; the stretch is the `?M` of Ambiguity 347 |
+| `M 8468,16768 y16985` | east, y 16837-16891, mostly chip 1 | not an arm: the metal is dim over a poly plate (x 8450-8500) whose orange east of the wire is as bright as the dim body; no bright metal east of x 8478 (`r121_a1.png`, 5x, both chips) |
+| `M 8468,16161 y16378` | east, y 16262-16272, 16296-16302, chip 1 | the same, over the plate of the unit above (`r121_a2.png`) |
+
+So no thin metal of this package has an undrawn arm that the scan can see. Its limits (an arm under a blot in
+both chips, an arm narrower than 6 px, a centre line more than 3 px off) are in the docstring.
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -11425,6 +11461,8 @@ Run 105 (pieces `r6a`-`r6d`):
 | `vcc` | M | (10722-10770, 18560) | - | `bc2`'s VCC rail come down over the bottom bus: it runs on south |
 | `rc_eq_r6` | M | (13259, 16738) | in | piece `r6a`: onto `bd1`'s track k4 (`M 13304,16490 13304,16690 13259,16738`; its port (13259,16738)); driver: `rdp1`'s comparator of the row counter with R6 |
 
+| `rst_b` | P | (7900, 8507-8523) | out | piece `p8315` (run 121): the row east into `cdp3`'s gate cluster beside row A (not drawn: AMB-047, R51); it crosses the cluster's first diffusion at x about 7925 |
+| `cdp2_w6845` | P | (7862, 8312-8329) | in | piece `p8315` (run 121): onto `cdp2`'s pad (7878,8315) (its port there): `rst_b` |
 | `rst_b` | M | (5288-5310, 6900) | in | the T (run 120, review round 141): the south arm of the thin metal y 6717 onto `lc1`'s metal V4 of `rst_b` (its port at the same place): the driver, gate 6 |
 | `sl_gab` | P | (4260, 6510-6530) | out | piece `g6520` (run 120): onto `ur`'s poly row (P 3980,6510:4260,6530) of the contact (3968,6520): the pass gates of `sl`'s five bits (`ur` has no port line there) |
 | `cdp2_w6845` | P | (6160, 6706-6723) | ? | piece `g6716` (run 120): `sl_gab`'s row onto `busl`'s stub of the end pad (6189,6716) (its port `cdp2_w6845` P (6160, 6705-6727)): one net, `@alias`; beyond it `cdp2`'s pad (7878,8315): a load |
@@ -21417,15 +21455,15 @@ Round 142: no findings.
 
 ## Not done
 
-True after run 120 (2026-12-07). The user's list of 2026-11-30 is worked through as far as this package reaches
+True after run 121 (2026-12-07). The user's list of 2026-11-30 is worked through as far as this package reaches
 (items 1, 3 and 4 done by runs 82-86; item 2 is `mra`'s: load 2's tie and `_d`'s load, AMB-074; left of item 4:
 `trunks`' route of `ck_out` west of the contact (13715,16562), read at 1x only, R4). What is open now is follow
 tasks; claim the strip of the one you take. **Item 3(a), what the two latches on the W rail feed and their twin, is done as far as
 the pin** (runs 113-119): the three NORs on R8's bits 7,6 meet at the NOR `cudisp_drv_in`, whose output is drawn to
 the CUDISP pad cell's input. Open on that way: Ambiguities 350 (the NOR's tie, a box, a dark bar), 351 (the
 bar's west pad, the row's dark stretch) and 352 (a stain on the wide poly); the M rail south of y 17560 is
-undrawn. **Take next: item 4, second part: `rst_b`'s load at the pad (7878,8315)** (below).
-After it, item 5 (new: the six inputs of `bc2_w15739`, the cursor signal before the skew);
+undrawn. Item 4 is done as far as this package goes (run 121). **Take next: item 5 (the six inputs of
+`bc2_w15739`, the cursor signal before the skew);**
 item 2 (what sets and clears the HSYNC latch) is the horizontal side's and comes after them.
 
 1. **`tr1`'s row of four cells: all four are drawn** (runs 95-102; Status has the table), and the two thin metals
@@ -21495,11 +21533,9 @@ item 2 (what sets and clears the HSYNC latch) is the horizontal side's and comes
    rail south of y 18560; the dark spots on the two rails over the bus (Ambiguity 330).
 4. **`sl_gab`, the pass-gate line of the 5-bit counter `sl`, is `rst_b`** (run 120: its wire from `ur`'s contact
    (3968,6520) east onto `busl`'s and `cdp2`'s wire `cdp2_w6845`, with `lc1`'s metal of `rst_b` joining at a T
-   (5300,6717)). **Next**: the net's other end, `cdp2`'s pad (7878,8315): its poly leaves west on y about
-   8305-8328 and turns south at x about 7780-7800 into nested outlines at x 7780-7900, y 8300-8700
-   (`r120_c1.png`, `c2.png`; `cdp2`'s port line calls it an input of `cdp3`'s cluster, which the photo does not
-   show): a cell that `rst_b` gates, so survey it first (which outlines are poly and which diffusion; the pads
-   (7830,8430), (7830,8575), (7822,8645) that `cdp3` and others drew beside it). Left from run 99: `rst_c`'s other end
+   (5300,6717)), and the net's other end is drawn from `cdp2`'s pad (7878,8315) into the edge of `cdp3`'s gate
+   cluster beside row A (run 121: port (7900, 8507-8523)). What `rst_b` gates there is `cdp3`'s to draw (its
+   Queue row; AMB-047; R51): not this package's. Left from run 99: `rst_c`'s other end
    in `tcw` (the pad (6230,2875) with a poly east to the rail's west edge, `trace/tcw.txt`) is `tcw`'s; the
    wide metal x 5887-5930 that crosses run 99's row y 6361-6379 is undrawn (also in the list after run 81, (g)).
 
