@@ -146,6 +146,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   `bc2_w15739` directly, one master-slave pair later or two pairs later as R8's bits 7,6 are 0,0, 0,1 or 1,0,
   and stays low for 1,1 (by the equations, not simulated). What `bc2_w15739` (a six-input NOR of `bc2`) is
   made from is not followed.
+- Review of run 119: round 140 (full: no findings).
 - Full extraction with run 119: 2,502 nets, 5,084 transistors, 0 errors, 0 warnings; 1,173 of 1,533 equations
   firm; 1,025 uncertain items.
 
@@ -21284,6 +21285,37 @@ to y 18560; runs 116 and 117 not re-read.
 
 Round 139: no findings.
 
+### Round 140 (full review; run 119: pieces `p18540`, `w18862`, `p18880`)
+
+2026-12-07 05:55 +0000; one fresh reviewer agent on Claude Fable 5.2, read from the photos alone; trace at commit
+35828af0; its images in `cache/scratch/eof/review-140/`, 10 used.
+
+Told to suspect: the smear on the north leg (8645-8668, 18592-18622) as a contact from the band or a break; the
+poly's edges and two corners under the band, a diffusion crossing it or a contact onto it there; the column's
+open stretches and the features beside it at y 18740-18850; the crossing under `trunks`' thin metal; the pad
+(8512,18861) and what leaves it; a contact or a break on the 780 px metal and its end; the neck's continuity
+onto `pads_out`'s poly and the pad's contact.
+
+Checked (4x and 5x, two shots or more, with `px.py`, `textmap.py`, `eof_tee.py`, `tl5_tracks.py`, `follow.py`
+and the extraction of every file): the smear is in both of chip 1's stripped shots, with no frame in either
+metal shot (control: the band's contact (7331,18624), a dark frame round a bright centre in both chips), and
+both poly edge lines run through it: a stain; one poly outline under the band in both metal shots and the clean
+shot, both corners solid, field on every flank (no crossing, no transistor), the leg closed at y 18676; the
+column's open stretches continuous in chip 2's stripped and metal shots, the boxes and strips beside it open
+field; no contact at `trunks`' metal, whose own pad (8596-8600,18773) is apart by field; the pad (8512,18861)
+with ring, bright centre and a hole in two stripped shots, field west, south and east; the thin metal without
+a break in either chip, ending at (7756,18864) on the pad (7730,18861), a 40 px ring with a hole in three
+stripped shots and no other metal; the neck one poly through y 18912-18920 onto `pads_out`'s in all four
+shots; `cudisp_drv_in` = NOR(`bc4_e17127`, `bc4_w17127`, `eof_w17427`), `cudisp_pu` = NOT `cudisp_drv_in`.
+
+No finding. Not checked or weak, by its own account: chip 2's stripped shot is fringes under the band, so "no
+contact, no crossing" there rests on the other four shots, and the control was a band-to-diffusion contact,
+not a band-to-poly one (Ambiguity 352a); a metal gap under about 12 px at the west pad's ring would not show
+in the clean shot, so that join rests on the two metal shots. Its remark on tools: `TRACE= tools/t.sh` loads
+only `eof`; every file needs `env -u TRACE .venv/bin/python tools/...`.
+
+Round 140: no findings.
+
 ## Not done
 
 True after run 119 (2026-12-06). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -21294,8 +21326,8 @@ the pin** (runs 113-119): the three NORs on R8's bits 7,6 meet at the NOR `cudis
 the CUDISP pad cell's input. Open on that way: Ambiguities 350 (the NOR's tie, a box, a dark bar), 351 (the
 bar's west pad, the row's dark stretch) and 352 (a stain on the wide poly); the M rail south of y 17560 is
 undrawn. **Take next: item 4 (`sl_gab`).** After it, item 5 (new: the six inputs of `bc2_w15739`, the cursor
-signal before the skew); 
-item 2 (what sets and clears the HSYNC latch) is the horizontal side's and comes after them.**
+signal before the skew);
+item 2 (what sets and clears the HSYNC latch) is the horizontal side's and comes after them.
 
 1. **`tr1`'s row of four cells: all four are drawn** (runs 95-102; Status has the table), and the two thin metals
    over them are plain metal (run 103). What is left in the row:
