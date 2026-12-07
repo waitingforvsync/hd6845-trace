@@ -363,7 +363,7 @@ lc2_w8907      P      9930,16856-16874         out  piece tap16865: the row of t
 bc2_w16035     P      9345,16336-16354         in   piece u1 (run 111): the gate row of the inverter between the two latches, from bc2's port at the same place (its second exit)
 eof_w16040     M      9306-9318,16250          out  piece en9270 (run 110): onto bc2's thin metal of bc2_m15997 (M 9312,16028 y16250; bc2's port (9312,16250)): the first latch's enable is the bus line y 17866
 bc4_m17040     P      9372,16638-16656         out  piece lat2: the upper node's row west onto bc4's row (its port (9372,16649)), which runs to the pad (9184,16647)
-eof_w17000     P      9376,17508-17523         out  piece q17000 (run 112): the row west from the end pad (9402,17516) of u2's output metal; on west under three thin metals past x 9240, not followed
+eof_w17000     M      10002-10014,15960        out  piece m15867 (run 113): onto bc2's metal of bc2_m15867 (M 10007,15860 y15960; bc2's port (10007,15960)): the input of the inverter bc2_e15864; one net with it (@alias)
 bc2_w15739     M      9350-9362,15975          in   piece m9357 (run 112): bc2's metal of the six-input NOR, from bc2's port at the same place south to the pad (9357,17257) and u3's gate
 eof_w17290     P      9462,17376-17394         out  piece u3 (run 112): u3's output row at the W rail's west edge: the gate of the next unit, not drawn, whose channel begins at about x 9436 (west of the rail) and runs on under it
 vcc            M      9640-9686,17180          -    piece u3 (run 112): the M rail on south from bc4's end (its port (9662,17180)) to y 17312, over u3's land

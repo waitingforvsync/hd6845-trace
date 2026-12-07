@@ -7760,3 +7760,42 @@ P 9384,17498:9420,17534                # end pad (px.py col 9402 17468 17545 3: 
 C 9402,17516 s=20x20                   # y 17510-17522; an olive hole in the clean shot)
 P 9376,17508:9390,17523                # the pad's row west (port: px.py row 17512 9240 9345 5 has it on west under the thin
                                        # metals x 9357, x 9314 and x 9271, past x 9240)
+
+# ============================================================================================================
+# Run 113 (2026-12-06), pieces h17515, h17733, m15867: eof_w17000 (u2's output) on from its row's port (9376,17515)
+# to bc2's inverter bc2_e15864, whose input bc2 left as bc2_m15867 at (10007,15960): one wire, 3,400 px, by two
+# poly rows (cross-unders) and two metals. So
+#     bc2_e15864 = NOT eof_w17000        (bc2's inverter; the data of the third latch, run 107)
+#
+# --- piece h17515: the row west to a pad, the pad's metal south and east to a second pad
+P 9200,17508:9378,17523                # the row (px.py col 9374 17488 17540 3: salmon y 17509-17521; row 17512 9240 9345 5 and
+                                       # row 17515 9040 9260 6: salmon under the thin metals x 9357, 9312, 9270, 9223, dark bars in
+                                       # the gaps between them; tools/eof_tee.py h 17506 17524 9200 9380: no branch on either flank)
+P 9172,17500:9202,17531                # west pad: ring y 17500-17508 and 17528-17536, x 9169-9175 and 9193-9199, centre bright
+C 9186,17516 s=20x20                   # (px.py col 9186 17440 17600 4, row 17515 9160 9216 3). The metal north of it (x 9178-9195,
+                                       # y 17440-17480, an L that turns west) is not this pad's: 16 px of no metal between
+                                       # (y 17484-17500), the clean shot green (open) there
+M 9186,17516 y17736 x9466 w=13         # south and east (tools/follow.py 9186 17540 S --gap 16; tl5_tracks.py v 9186 17535 17745 and
+                                       # h 17735 9195 9452: no break; field under it but for one poly row y 17592-17612, crossed
+                                       # at (9186,17602) with no contact: the metal's edges x 9174-9196 there as at y 17560 and
+                                       # y 17640, no ring; the clean shot is dark under it there, not salmon: Ambiguity 346)
+P 9453,17717:9490,17751                # second pad: ring x 9452-9456 and 9476-9484, centre x 9460-9472 (px.py row 17735 9436 9520 4);
+C 9466,17735 s=20x20                   # an olive hole in the clean shot
+#
+# --- piece h17733: the second pad's poly row east, under the vertical metals of the centre block, to a third pad
+P 9488,17726:9537,17739                # neck, in the open (dark red y 17726-17738)
+P 9535,17723:9847,17741                # the row (px.py col 9560 and col 9700 17708 17756 3; tools/eof_tee.py h 17723 17741 9495 9845:
+                                       # no branch; salmon without a pit under each metal, dark bars in the gaps, as on the rows
+                                       # y 17670-17700 and y 17765-17785 beside it)
+P 9845,17717:9875,17750                # third pad: ring x 9842-9848 and 9863-9866, y 17715-17727 and 17742-17751 (px.py row 17733
+C 9856,17735 s=20x20                   # 9836 9886 3, col 9857 17706 17760 3)
+#
+# --- piece m15867: the third pad's metal east and north to bc2's metal of bc2_m15867
+# tools/follow.py 9890 17735 E --gap 16: 2,280 px to (10007,15891). The pad's own metal runs on east over the pad's
+# east edge (a dark line of 6 px at x 9874-9878 in both metal shots; the clean shot's green rim, which outlines the
+# metal, is open to the east: r113_c4.png). Field under all of it in the clean shot but for four poly rows, each
+# crossed without a contact (salmon, no pit, the metal's width unchanged): y 17162-17178 at x 10138, y 16466-16484
+# at x 10051 (run 107's row), y 16164-16180 and y 16120-16136 at x 10008. Two blemishes over field: (10183,17340)
+# and (10049,16322) (chip 2's metal dim for 9 px, chip 1's whole).
+M 9856,17736 x10182 y17217 x10138 y16608 x10051 y16217 x10008 y15958 w=13
+@alias eof_w17000 bc2_m15867

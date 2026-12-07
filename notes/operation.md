@@ -325,7 +325,11 @@ inverter gives `eof_w17000` = NOT `eof_w16674`, a copy of `bc4_m17040` on a thin
 that metal ends, and what `bc2_w15739` is. Since "Run 112": `bc2_w15739` (a six-input NOR of `bc2`, firm) also
 drives, by its thin metal x 9357, a third unit under the same rail further south, `eof_w17290` = NOT `bc2_w15739`
 (marked: the tie), whose output gates the next unit there (not drawn); and `eof_w17000`'s metal passes that unit
-(marked: three stretches over box frames) to a pad (9402,17516) whose row runs west (not followed).
+(marked: three stretches over box frames) to a pad (9402,17516). Since "Run 113": from that pad `eof_w17000` runs
+on (two poly rows and two metals, 3,400 px) to `bc2`'s inverter, `bc2_e15864` = NOT `eof_w17000` (marked, by the
+same three stretches), which is the data of the third latch of this build (x 9636-9940, y 15950-16470, open
+while `ck_out` is low). So the three latches are a chain on `bc2_w15739`: open on `ck_out` low, high, low (by the
+equations, not simulated).
 
 ## Registers and writing
 
