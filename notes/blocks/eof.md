@@ -111,6 +111,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   `?M` over box frames, Ambiguity 344) to a pad (9402,17516), whose row runs west (port).
 - Full extraction with run 112: 2,497 nets, 5,064 transistors, 0 errors, 0 warnings; 1,174 of 1,527 equations
   firm; 1,007 uncertain items (six more).
+- Review of run 112: round 132, one full review of the three pieces: no findings that change a connection
+  (`eof_w17000`'s metal does not contact `u3`'s box; the next unit's channel begins west of the rail, at x 9436).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10708,7 +10710,7 @@ row y 17246-17264 runs east to the W rail and is `u3`'s gate.
 | node | y 17268-17292 under the rail (24 px); field below | tan 181-197/149-177 at y 17270-17290 |
 | arm west | y 17284-17295, to under a framed box (9400-9438, 17278-17314) | `px.py col 9447`: 152/124/89 at y 17286-17290 between dark lines; the arm's colours in chip 2's metal shot (164-181/132-135/80-91) |
 | the box and its poly | a buried contact: the north end of a poly column x 9374-9390, y 17292-17392, which turns east into the box | `px.py rows 17280`-`17312 9386 9446 3`: clean shot salmon x 9389-9396 at y 17296-17304 (pink field at y 17280), a tan inner square x 9410-9420, heavy frames; `px.py col 9384 17270 17404 4`: dark red y 17294-17390 in the clean shot, orange 150-175/109-129/44-66 in chip 2's metal shot; `px.py row 17340 9362 9412 3`: the column is x 9375-9388, 8 px west of the thin metal x 9396-9408 |
-| the column's row | y 17376-17394 east to the rail (port): under the rail a gate of the next unit | `r112_b1.png`, `r112_o1.png`; `textmap.py 9386 17360 9422 17490 2`: no pit under the thin metal x 9402 |
+| the column's row | y 17376-17394 east to the rail (port): the gate of the next unit, whose channel begins west of the rail at about x 9436 (review round 132) | `r112_b1.png`, `r112_o1.png`; `textmap.py 9386 17360 9422 17490 2`: no pit under the thin metal x 9402 |
 | tongue east | y 17279-17294 across the gap; no block in the gap here | `px.py col 9533`: both metal shots field-coloured and flat y 17226-17270, edges y 17274-17278 and 17294-17298, R-G 31-53 between |
 | block under the thin metal | (9546-9578, 17233-17294), diffusion | `px.py col 9558`: clean tan 149-198/122-174/101-129 from y 17234 to 17290 (no salmon: no poly under the metal here) |
 | load | a poly block x 9580-9633, y 17257-17321 over a band y 17278-17304 | `px.py col 9600`: three orange bands in chip 2 (y 17260-17271, 17281-17299, 17309-17319); `px.py row 17290 9500 9650 5`: poly x 9580-9630, the band out at x 9635 |
@@ -11035,7 +11037,7 @@ Run 105 (pieces `r6a`-`r6d`):
 | `bc2_w16035` | P | (9345, 16336-16354) | in | piece `u1` (run 111): `u1`'s gate row, from `bc2`'s port at the same place (its second exit) |
 | `eof_w17000` | P | (9376, 17508-17523) | out | piece `q17000` (run 112): the row west from the end pad (9402,17516) of `u2`'s output metal; on west under three thin metals past x 9240, not followed |
 | `bc2_w15739` | metal | (9350-9362, 15975) | in | piece `m9357` (run 112): from `bc2`'s port at the same place, south to the pad (9357,17257) and `u3`'s gate |
-| `eof_w17290` | P | (9462, 17376-17394) | out | piece `u3` (run 112): `u3`'s output row at the W rail's west edge; under the rail it is a gate of the next unit, not drawn |
+| `eof_w17290` | P | (9462, 17376-17394) | out | piece `u3` (run 112): `u3`'s output row at the W rail's west edge: the gate of the next unit, not drawn, whose channel begins at about x 9436, west of the rail |
 | `vcc` | metal | (9640-9686, 17180) | - | piece `u3` (run 112): the M rail on south from `bc4`'s end to y 17312 (over `u3`'s land) |
 | `eof_w16040` | M | (9306-9318, 16250) | out | piece `en9270` (run 110): onto `bc2`'s thin metal of `bc2_m15997` (`M 9312,16028 y16250`; its port (9312,16250)) |
 | `bc4_m17040` | P | (9372, 16638-16656) | out | piece `lat2`: the upper node's row west onto `bc4`'s row (its port (9372,16649)), which runs to the pad (9184,16647) |
@@ -20530,6 +20532,59 @@ place: every edge at +607.
 
 Round 131: no findings that change a connection.
 
+### Round 132 (full review; run 112: pieces `m9357`, `u3`, `q17000`)
+
+2026-12-07, reported 01:33 UTC after 17 minutes, one fresh reviewer (Claude Fable 5.2) on commit ad4b6276;
+images in `cache/scratch/eof/review-132/`. Two wiring pieces and one cell; regions: `m9357` x 9340-9376,
+y 15975-17276 and its row to x 9462; `u3` x 9374-9691, y 17223-17394; `q17000` x 9376-9420, y 17030-17534.
+
+**Told to suspect**: `q17000` over `u3`'s west box (one metal through, or two ending on the box; ring, widening,
+hole) and at the two other boxes; `u3`'s west box (a buried contact, drawn firm; the column one poly from the box
+to its row, no branch; the green patch north of the column: field, or the column running on into `m9357`'s row);
+the row y 17376-17394; `u3`'s east side, read by profiles and two views (more diffusion in the gap, the block,
+the band, the load poly's extent, the tie box, the land and contact, the M rail's continuity y 17180-17312); the
+source column; `m9357` (the end pad, the last 30 px, pads or branches along 1,280 px, the join onto `bc2`'s
+metal, the row east); `q17000`'s end pad and row.
+
+**Checked and found correct** (its report): `q17000` over the three boxes: no contact, so `eof_w17000` and
+`eof_w17290` stay apart (`eof_edgepair.py 9392 9413`: at `u3`'s west box both edge lines on 57 of 57 rows in chip
+2 and 39 of 57 in chip 1, spacing 21 and never 25 or more; 45-53 of 53 rows at the other two; no ring or bright
+centre in either chip; the poly under the metal salmon with no hole, `px.py row 17298`; the green strip
+(9401-9418, 17310-17318) runs beyond the metal's east line along the box's bottom and both metal shots are dark
+there: the window's floor, not a hole); "`?M` is appropriate for all three stretches". `u3`'s west box: the poly
+widens east only on the box's rows and meets the ring with no room for a field gap; the column is one poly to
+its row (`px.py col 9381`), field north of it (y 17272-17284) and south of the row, no branch by `eof_tee.py`.
+The source: tan from `bc4`'s land to the single gate; the gate ends at about x 9524, field to x 9540. The east
+side: tongue and arm diffusion (blue 82-93, no edge line in the gap); the block tan under the thin metal, no
+poly, no contact; the load poly ends at about y 17320 and does not run under the M rail; band, land and contact
+as drawn. The tie: the box's south band has poly hue, one line of 4-6 px between it and the block: "consistent
+with the tie; `?` is right". The M rail: continuous in chip 2 (the bar at y 17162-17168 is `bc4`'s land's
+outline; chip 1 has a blemish at y 17160-17192). `m9357`: no gap of 20 px or more in both chips, no widening or
+side metal by its own scans, holes only at `bc2`'s pad and the end pad (`eof_greenw.py`); the dim spot at
+(9356,16955) is chip 2 only; the end pad a real contact, metal from the north only, the row one poly to the rail.
+`q17000`'s end pad: a real contact, the row leaves west only; the horizontal metal at y 17557-17570 is another
+wire (bare ground at y 17542-17548).
+
+**Findings**: one, not a connection; checked by the tracer.
+
+1. **The port row y 17376-17394 is already a gate west of the rail.** The undrawn next unit's channel begins at
+   about x 9436, not at the rail's edge: an edge line across the row at x 9432-9436 in both metal shots, and
+   diffusion west of the rail on both sides of the row, (9438-9460, 17356-17372) and (9440-9460, 17402-17454)
+   (chip 2's metal R-G 41-48 against 23 on field; `port.png`, `s_a.png`). Its words: "the port stands". Tracer:
+   `px.py row 17385 9416 9466 3`: 59/52/11 and 64/37/7 at x 9434-9437 in chip 2, 48/33 and 39/20 in chip 1,
+   orange poly on both sides; `px.py col 9446 17350 17460 5`: 148-182/131-141/88-97 at y 17360-17365 and
+   174-182/135-138/85-92 at y 17410-17450. Confirmed. Nothing drawn changes (the poly is there, and the port
+   stays at the rail's edge); the trace's comment, the port's note and Not done say it now.
+
+`tools/t.sh eof sameconn.py ad4b6276`: `connections identical`.
+`.venv/bin/python tools/sameconn.py ad4b6276`: `connections identical` (2497 nets, 5064 transistors).
+
+**Not checked** (its words): the row west of x 9364 and anything beyond the port at the rail; the tie box in the
+clean shot (dark there; read in chip 2's shots and chip 1's metal shot only); a break hidden inside the 8-12 px
+outline bars of the `?M` stretches cannot be excluded.
+
+Round 132: no findings that change a connection.
+
 ## Not done
 
 True after run 112 (2026-12-06). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -20541,7 +20596,8 @@ west under the thin metals x 9357, x 9314, x 9271, past x 9240); (ii) the mirror
 (`findcell.py`: `301,737 mx=9515`, 0.71) with its two enables, which by the followers are `ck_out`'s metal from
 the pad (9769,17910) and `eof_w17866`'s from the pad (9813,17866), and the units under the E rail; (iii) the
 block of units under the W rail south of `u3` (x 9340-9700, y 17330-17560: the next unit's gate is `eof_w17290`'s
-row, port (9462,17385); a pad (9357,17425) with a row east into a box (9405-9440, 17410-17445); rows y 17460-17480
+row, port (9462,17385), its channel from about x 9436 with diffusion beside the rail at y 17356-17372 and
+y 17402-17454; a pad (9357,17425) with a row east into a box (9405-9440, 17410-17445); rows y 17460-17480
 and y 17508-17523; lands with contacts at about (9478,17345) and (9483,17503); view `r112_b1.png`): it is in
 `bc4`'s ground and nobody has drawn it: a package of its own rather than a follow task. Then item 4 (`sl_gab`);
 item 2 (what sets and clears the HSYNC latch) is the horizontal side's and comes after them.**

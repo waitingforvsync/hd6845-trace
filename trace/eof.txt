@@ -7722,7 +7722,10 @@ B 9400,17278:9438,17314                # buried contact (framed box, a tan inner
 P 9374,17292:9424,17308                # the poly's north end, east into the box (clean shot: salmon x 9389-9396 at y 17296-17304)
 P 9374,17292:9390,17392                # the poly column south (px.py col 9384 17270 17404 4: dark red y 17294-17390, orange in chip 2;
                                        # px.py row 17340: x 9375-9388, 8 px west of the thin metal x 9396-9408: not under it)
-P 9374,17376:9462,17394                # its row east to the rail (port: under the rail it is the gate of the next unit, not drawn)
+P 9374,17376:9462,17394                # its row east to the rail (port: the gate of the next unit, not drawn). Review round 132: that
+                                       # unit's channel begins at about x 9436, west of the rail (an edge line across the row at
+                                       # x 9432-9437 in both metal shots; diffusion beside the rail above and below the row, px.py
+                                       # col 9446 17350 17460 5): the last 26 px of this row already lie on its undrawn diffusion
 N P 9382,17340 eof_w17290
 D 9502,17279:9550,17294                # the node's tongue east across the gap (px.py col 9533: metal shots R-G 31-53 at y 17286-17290
                                        # between edges y 17274-17278 and 17294-17298; field north of it: no block in the gap here)
