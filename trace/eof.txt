@@ -2272,9 +2272,12 @@ M 8013,16604 y17155 w=12
 # hole in the clean shot at both (eof_cchk.py; r29_tm471.png, 4x, three shots); between them
 # bars of 9-11 px only (tl3_thin.py 8462 8478 16780 16975 --thr 176 --min 8), the clean shot
 # pink under it where it lies over field (y 16845-16870, 16945-16965).
-M 8468,16768 y16985 w=12
-C 8468,16776
-C 8468,16977
+# 2026-12-07 (review round 143): the wire's body is x 8469-8481 (px.py row 16876 8454 8494 2 metal,metal1: edge
+# lines at 8464 and 8486, both chips), 7 px east of where it was drawn; its two pads are centred on x 8470
+# (rows 16776, 16977: bright centre 8467-8473, the clean shot's hole 8464-8476). Same ends.
+M 8470,16768 y16790 x8475 y16965 x8470 y16985 w=12
+C 8470,16776
+C 8470,16977
 # ---- the upper node (eof_w17124): the track x 8186 north of the port, 240 px, to a pad with a
 # contact (8186,16823) (ring and bright centre in both chips, pitted box in the chip-2 stripped
 # shot, a hole in the clean shot's cream pad: r29_p823.png, 4x, four shots; eof_cchk -13,
@@ -2453,9 +2456,11 @@ N M 8360,16150 vss
 # thin metal x 8462-8475 between the upper unit's plate (contact (8468,16169)) and the pad of the
 # lower unit's third pull-down (contact (8468,16370)): ring and bright centre in both chips and a
 # hole in the clean shot at both (eof_cchk -31, 151 / 217 and -24, 219 / 206).
-M 8468,16161 y16378 w=12
-C 8468,16169
-C 8468,16370
+# 2026-12-07 (review round 143): body x 8469-8481 (px.py row 16284 8454 8494 2 metal,metal1), pads centred
+# on x 8470 (rows 16169, 16370), as the unit below. Same ends.
+M 8470,16161 y16183 x8475 y16358 x8470 y16378 w=12
+C 8470,16169
+C 8470,16370
 # ---- the data: bc1_g6_out. bc1's metal x 8229 from the north ends on a pad with a contact
 # (8229,16107) (bc1's C; ring and bright centre in both chips, a green hole in the clean shot's
 # cream pad: r30_w1.png, 5x, four shots; eof_cchk -14, 216 / 201). The pad's poly widens south

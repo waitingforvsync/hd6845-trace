@@ -159,8 +159,10 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
 - **Run 121** ("Run 121" under Logic; one wiring piece and a re-read; item 4): `rst_b`'s wire is drawn on from
   `cdp2`'s pad (7878,8315): a row west, a column x 7790-7806 south and a row y 8507-8523 east into **`cdp3`'s
   gate cluster beside row A**, which is not drawn (`cdp3`'s, AMB-047, R51): port (7900, 8507-8523). The
-  re-read: every thin metal of this package (380 segments) scanned for an arm leaving a flank
-  (`tools/eof_marm.py`, new, after round 141's T): the two drawn T's and three places that are not arms.
+  re-read: every thin metal of this package (393 segments) scanned for an arm leaving a flank
+  (`tools/eof_marm.py`, new, after round 141's T): only the two drawn T's; weak evidence (the scan finds 2 of
+  4 known T's; Ambiguity 354). Two thin metals at x 8475 (y 16161-16378, 16768-16985) redrawn 7 px east, on
+  their bodies (round 143; connections identical).
 - Full extraction with run 121: 2,500 nets, 5,084 transistors, 0 errors, 0 warnings; 1,173 of 1,533 equations
   firm; 1,025 uncertain items.
 
@@ -11118,22 +11120,40 @@ What the row gates (seen, `r121_b4.png`, not read): east of the port it crosses 
 and 7985-8045 inside `cdp3`'s cluster and ends at x about 8045; the cluster is `cdp3`'s to draw.
 
 **Re-read: an arm leaving a thin metal's flank** (the lesson of review round 141). `tools/eof_marm.py` (new;
-its docstring has the test) looks across a thin metal: a flank with no dark edge line for 6 px or more, in
-either chip, where the body is bright. It finds the T of run 120 (`eof_marm.py h 6717 4995 5650 --w 10`: south
-flank 5295-5305, chip 1). Run over every thin metal path of `trace/eof.txt` (width 14 or less, segments over
-60 px, 20 px trimmed at each end: 380 segments; the driver script is `cache/scratch/eof/marm_all.py`, not
-committed), it prints five segments:
+its docstring has the test and its limits) looks across a thin metal: a flank with no dark edge line for 6 px
+or more, in either chip, where the body is bright. It first finds the body within 9 px of the drawn centre
+line, since a path can be drawn off its metal (below). `tools/t.sh eof eof_marm.py --all trace/eof.txt` runs it
+over every thin metal path of the trace outside its cells (width 14 or less, segments over 60 px, 20 px trimmed
+at each end: 393 segments). It prints two hits, the two T's that are drawn:
 
 | Segment (trace line) | Hit | Reading |
 |---|---|---|
-| `M 4972,6717 x5667` (run 120) | south, x 5295-5305, chip 1 | the T with `rst_b`'s metal: drawn (round 141) |
-| `M 9724,14352 x10094 y14569 x10504` | south, x 10392-10404, both chips | the T (10397,14569): drawn (its branch `M 10397,14569 y14906`) |
-| `?M 9899,16655 y16998` (run 114) | west, y 16734-16739, chip 1 | not an arm: `px.py row 16725/16736/16748 9872 9916 2 metal,metal1`: west of the wire the red value is 155-168 (bare ground), and chip 1's edge line is weak (116-126) in the 15 px between two dark bars; the stretch is the `?M` of Ambiguity 347 |
-| `M 8468,16768 y16985` | east, y 16837-16891, mostly chip 1 | not an arm: the metal is dim over a poly plate (x 8450-8500) whose orange east of the wire is as bright as the dim body; no bright metal east of x 8478 (`r121_a1.png`, 5x, both chips) |
-| `M 8468,16161 y16378` | east, y 16262-16272, 16296-16302, chip 1 | the same, over the plate of the unit above (`r121_a2.png`) |
+| `M 4972,6717 x5667` (run 120) | south, x 5296-5307, chip 1 (chip 2 has a blot on the junction) | the T with `rst_b`'s metal: drawn (round 141) |
+| `M 9724,14352 x10094 y14569 x10504` | south, x 10391-10404, both chips | the T (10397,14569): drawn (its branch `M 10397,14569 y14906`) |
 
-So no thin metal of this package has an undrawn arm that the scan can see. Its limits (an arm under a blot in
-both chips, an arm narrower than 6 px, a centre line more than 3 px off) are in the docstring.
+The first version of the tool (no search for the body, a fixed test) also printed three places that are not
+arms; review round 143 checked each and corrected two of the reasons first written here:
+
+| Place | Reading (as corrected 2026-12-07, round 143) |
+|---|---|
+| `?M 9899,16655 y16998` (run 114), west flank, y 16734-16739 | not an arm: an open poly row y 16726-16744 crosses under the wire there (`px.py col 9875 16716 16752 3 metal,metal1,acid1b`: orange in both chips, 166-180/127-133/55-66, unprotected in the clean shot), which raised the flank's level; the stretch is the `?M` of Ambiguity 347 |
+| the thin metal x 8475, y 16768-16985, east flank, y 16837-16891 | a false hit: the wire was drawn 7 px west of its body (x 8469-8481, edge lines at 8464 and 8486: `px.py row 16876 8454 8494 2 metal,metal1`), so the flank's window lay on the body. Redrawn on its body (below); on the true centre line both flanks have their edge lines (`eof_marm.py v 8468 16788 16965`: body found at 8475, none) |
+| the thin metal x 8475, y 16161-16378, east flank, y 16262-16302 | the same (`px.py row 16284 8454 8494 2 metal,metal1`; `eof_marm.py v 8468 16181 16358`: body at 8476, none) |
+
+**Geometry corrected (round 143, same ends, connections identical):** the two thin metals `M 8468,16768 y16985`
+and `M 8468,16161 y16378` are redrawn on their bodies, x 8475, with a 5 px jog at each end onto their pads,
+which are centred on x 8470 (`px.py row 16169/16370/16776/16977 8446 8504 3 metal,metal1,acid1b`: bright centre
+x 8467-8473, the clean shot's hole x 8464-8476); the four contacts moved from x 8468 to x 8470. Overlay
+`r121_f1.png`. The sweep also names four segments drawn 4-5 px off their bodies and not moved (a 13 px path
+still covers its metal; nothing else is within reach): the legs x 8103 (y 16717-17281) of trace line 486,
+y 17777 (x 8032-8318) and y 16647 (x 8077-8123) of line 1830, and x 9312 (y 16270-16543) of line 7619.
+
+**What the sweep is worth.** Little as proof: `eof_marm.py --ts` finds 2 of the 4 T's that its own definition
+takes from all trace files (both of this package's; it misses `ras`'s (7381,5132) and `bust`'s (13541,5632)),
+and the reviewer, counting T's more widely, measured 3 of 17 with the first version; it misses an arm dimmer
+than its host at the junction, one with an edge line or blot of its own in the window, and most contact tabs;
+and where the body is dark in a chip (long stretches of the wires that cross poly) it says nothing. So "no
+hit" does not show that a wire has no arm (Ambiguity 354); a hit is a place to look at.
 
 ## Ports
 
@@ -14898,6 +14918,11 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    breaks. Chip 2's dark place at x 5287-5312 is a blot too, but it sits on the T with `rst_b`'s metal from
    the south (review round 141): the join of the west arm through it rests on chip 1's metal shot and on the
    edge lines. If the west arm were not joined, `cdp2_w6845` would still be `rst_b` and `sl_gab` would not.
+354. **Run 121.** (a) `rst_b`'s poly column x 7790-7806: chip 1's metal shot has a blot on it at y 8352-8370;
+     the other three shots carry that stretch. (b) The row y 8507-8523 is drawn only to x 7900: what it gates in
+     `cdp3`'s cluster is not read. (c) The flank sweep (`tools/eof_marm.py`) is weak evidence: it finds 2 of 4
+     known T's by its own count (3 of 17 by the reviewer's, first version), so a hidden arm on a thin metal of
+     this package is not excluded by it; a T under a blot in both chips cannot be seen at all.
 
 **Round 1: full review** (2026-11-19 00:05 +0000; one fresh reviewer agent on Claude Fable 5.2, read
 from the photos alone; trace at commit 576ed4d; its images in `cache/scratch/eof/review-1/`, 22
@@ -21452,6 +21477,47 @@ differences, all the intended merge; `tools/t.sh eof sameconn.py 173669c5`: `con
 names of that net are not in the package's own load).
 
 Round 142: no findings.
+
+### Round 143 (full review; run 121: piece `p8315` and the re-read of the thin metals)
+
+2026-12-07 06:54 +0000; one fresh reviewer agent on Claude Fable 5.2, read from the photos alone; trace at commit
+e26b65ab; its images in `cache/scratch/eof/review-143/`, 12 used.
+
+Told to suspect: whether the column x 7790-7806 is one poly with both rows, whether the inner outline beside it
+touches it, whether the first row joins `cdp2`'s pad, a contact under either thin metal on the second row, a
+diffusion under the second row west of x 7900; the three "not an arm" readings of the re-read; whether the
+tool's test could miss an ordinary arm in a way its docstring did not admit.
+
+Checked (4x-6x, two shots or more, with `px.py`, `eof_tee.py`, `opendiff.py`, `eof_marm.py` and the
+extraction): row 1 salmon without a break from x 7828 into the pad's hole at 7874, nothing else leaving the pad;
+the column one poly y 8316-8520, orange without a break in both of chip 2's shots, both corners one outline, no
+flank, the inner outline a gap artefact of the clean shot; the pad (7836,8430) apart from the column (a plain
+cell x 7812-7816); field south of the column at y 8532-8560; no contact at the three crossings under the thin
+metals (control: the pad's green hole); no diffusion under row 2 west of x 7900 (the first from x about 7932);
+the piece on `rst_b`. Not checked: `cdp3`'s cluster east of x 7900; arms where both chips are dark.
+
+Findings, all confirmed by the tracer, none changing a connection:
+
+1. **The thin metals `M 8468,16768 y16985` and `M 8468,16161 y16378` were drawn 7 px west of their bodies**
+   (body x 8469-8481, edge lines x 8464-8466 and 8484-8488 in both chips). Geometry only: the same two contacts
+   each. Confirmed (`px.py row 16284` and `16876 8454 8494 2 metal,metal1`); redrawn at x 8475 with jogs onto
+   the pads (centred on x 8470), the contacts moved to x 8470. The re-read's "dim over a plate" for the hits
+   there was wrong: the window lay on the body; on the true centre line both flanks have edge lines.
+2. **(9899, 16734-16739): "not an arm" stands, for another reason**: an open poly row crosses under the wire,
+   not bare ground. Notes only. Confirmed (`px.py col 9875 16716 16752 3 metal,metal1,acid1b`); corrected.
+3. **`eof_marm.py` misses arms in ways its docstring did not admit** (an arm dimmer than 72 % of the host;
+   most contact tabs; 3 of 17 drawn T's; the driver skipped 13 paths written with full coordinates, which the
+   reviewer ran: none; five segments drawn 4 px or more off their bodies, re-run at the measured centres:
+   none; the driver was not committed). Tool and notes only. Confirmed; the tool now finds the body first,
+   takes its threshold from the stretch's own edge-line level, reads both ways of writing a path, skips cells,
+   has the sweep (`--all`) and a test against drawn T's (`--ts`: 2 of 4) built in, and its docstring and the
+   run's notes say what a "none" is worth.
+
+The fixes change geometry only: `tools/t.sh eof sameconn.py e26b65ab`: `connections identical`;
+`.venv/bin/python tools/sameconn.py e26b65ab`: `connections identical` (2,500 nets, 5,084 transistors, 0 errors,
+0 warnings before and after).
+
+Round 143: no findings that change a connection.
 
 ## Not done
 
