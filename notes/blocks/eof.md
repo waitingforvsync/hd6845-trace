@@ -11220,7 +11220,7 @@ end of the line of the R2 match, `h_eq_r2` = NOR of R2's eight bit comparators (
 is not drawn**: with `cdp2`'s contact it would put `h_eq_r2` and the output of R10's bit 6 on one wire, two
 driven outputs, and change `h_eq_r2`'s firm equation and everything after it on a reading that cannot hold.
 
-Which of the two is wrong is not decided in these photos. `cache/scratch/eof/cellcmp.py` compares the contact's
+Which of the two is wrong is not decided in these photos. `tools/eof_cellcmp.py` compares the contact's
 place in all seven slices of row C (each aligned to slice 4 by the metal shot; mean, spread, red minus green
 and minimum inside the 14 x 40 box, and the flanks, in all five shots, and the column profile through the box):
 slice 1 lies inside the other six's spread everywhere (of 35 values one at +2.3 standard deviations, chip 2's
@@ -15017,7 +15017,7 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
      the cell's long contact (8337,7698) (`cdp2`'s Ambiguity 7 doubts it); south, by a stretch y 7814-7990 that
      no package draws, `bw`'s pad (8340,8010) of `h_eq_r2`. All three cannot hold. Drawn: the first two (the
      second is `cdp2`'s). Not drawn: the third. The photos show slice 1's contact like the other six
-     (`cellcmp.py`). Believed: no contact in slice 1, `tc2_sr_s` = `h_eq_r2`. What would settle it: a sharper
+     (`tools/eof_cellcmp.py`). Believed: no contact in slice 1, `tc2_sr_s` = `h_eq_r2`. What would settle it: a sharper
      photo of (8337,7698); the simulation (a set input that is a register bit makes no sync pulse); where the
      poly line L2 takes the bit's output (`cdp2`'s port (7990,7513)).
 

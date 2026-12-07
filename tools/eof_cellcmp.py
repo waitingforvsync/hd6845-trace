@@ -1,3 +1,21 @@
+#!/usr/bin/env python3
+"""Compare one place of cdp2's latch cell in the seven slices of its row C, as numbers.
+
+usage: .venv/bin/python tools/eof_cellcmp.py     (from the repository's root; reads cache/*.npy)
+
+The place is the long contact of track c on the slice's output (trace/cdp2.txt, cell cdp2_lat:
+C 9508,6222 s=14x40; in row C at y + 1476 and x - 1171, -781, -391, 0, 390, 781, 1171). Each slice is first
+aligned to slice 4 by the chip-2 metal shot (the shift of best correlation of a 121 x 121 patch, within 7 px).
+Then, for each of the five shots: the mean of R, G and B, the spread of R, the mean of R - G and the least R
+inside the 15 x 41 box, and the mean R of two 7 px flanks 14 px either side; and slice 1's distance from the
+mean of slices 2-7 in their standard deviations. Last, the column profile through the box for both metal
+shots and R - G of the clean shot.
+
+Why: eof run 123 found that track c of slice 1 carries a through line (from the pad of the R2 match to the
+HSYNC latch's set input), so its contact to the slice's output cannot be there; the question was whether the
+photos show slice 1 different from the other six. They do not (2026-12-07: one of 35 values at +2.3, the rest
+within 1.8). It says nothing about whether the feature is a contact in any slice.
+"""
 import numpy as np, sys
 names = ['metal', 'metal1', 'acid1b', 'acid', 'acid1']
 A = {n: np.load(f'cache/{n}.npy', mmap_mode='r') for n in names}
