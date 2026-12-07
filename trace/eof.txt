@@ -8037,3 +8037,61 @@ N M 9184,17300 bc4_w17127
 P 9120,17586:9160,17621                # pad (ring y 17588-17594 and 17612-17618, bright centre between: px.py col 9139)
 C 9139,17603 s=20x20
 P 9158,17592:9172,17612                # the row east (port)
+
+# ============================================================================================================
+# Run 117 (2026-12-06), piece nor3: the unit under and beside the E rail's south end where the three NORs on
+# R8's bits 7,6 meet (x 9668-10028, y 17220-17650): three wide pull-downs on one big diffusion, a load on the
+# west, the output by a poly column to a pad and a thin metal south.
+#   eof_e17560 = NOR(bc4_e17127, eof_e17385, eof_w17427)
+# Clearest view: chip 2's stripped shot (cache/scratch/eof/r117_f1.png).
+#
+# --- the E rail on south from bc4's drawn end, and its contacts
+M 9830,17225:9884,17530                # bright x 9840-9880, edge lines 9828-9836 and 9884 (px rows 17255, 17320, 17510); ends y 17530
+C 9853,17256 s=24x26                   # on bc4's land: ring x 9835-9870, y 17240-17270 in both metal shots, pits in the clean shot
+C 9862,17432 s=28x30                   # the inside's contact: ring x 9845-9878, y 17415-17450; pits in the clean shot
+#
+# --- the big diffusion (outline in chip 2's stripped shot: west x 9748, south y 17515, east x 9947)
+D 9735,17220:9830,17265                # north-west: the strip north of the first gate's band (joins bc4's land), the band's channel
+D 9815,17240:9947,17290                # north-east, under the rail and in the open east of it (open diffusion x 9900-9935: opendiff.py)
+D 9722,17264:9752,17310                # the output's tab into the box at the north-west corner
+D 9750,17262:9947,17378                # the body, above the slot
+D 9750,17378:9770,17458                # west of the slot
+D 9790,17378:9947,17458                # east of the slot (the slot x 9770-9790, y 17378-17458 is field: the two stubs end on it)
+D 9750,17458:9947,17515                # below the slot
+#
+# --- first gate: bc4_e17127 (run 116's row, on west)
+P 9790,17284:9952,17306                # the row: across the open diffusion, under the rail (railprof: GATE y 17288-17302)
+P 9790,17237:9812,17306                # north on the west side
+P 9722,17237:9812,17262                # the band west; its end overhangs the diffusion's edge (x 9735) by 13 px
+#
+# --- second gate: eof_e17385, from a pad (10008,17385) whose thin metal goes south (port)
+P 9988,17368:10028,17403               # pad: ring x 9990-10026, bright centre x 10002-10010 (px row 17385)
+C 10008,17385 s=20x20
+M 10008,17385 y17425 w=13              # the metal's start (port)
+N P 9965,17387 eof_e17385
+P 9890,17376:9990,17399                # the row west, in over the diffusion's east edge
+P 9873,17328:9904,17399                # right leg
+P 9806,17328:9904,17350                # top band (railprof: GATE y 17331-17345)
+P 9806,17328:9838,17401                # left leg
+P 9772,17379:9838,17401                # stub west, ending on the slot
+#
+# --- third gate: eof_w17427 (run 116's column, on north)
+P 9958,17418:9976,17452                # the column's top
+P 9903,17418:9976,17446                # the band west, in over the diffusion's east edge
+P 9903,17418:9930,17497                # right leg
+P 9806,17475:9930,17497                # bottom band (railprof: GATE y 17476-17498)
+P 9806,17425:9838,17497                # left leg
+P 9772,17425:9838,17450                # stub west, ending on the slot
+#
+# --- load and output
+D 9668,17330:9752,17402                # the load's band: from under the M rail (tan x 9668-9700) under the wide poly to the big diffusion
+D 9668,17400:9700,17407                # one with run 115's VCC land (px col 9678: tan y 17384-17426, no edge)
+P 9704,17312:9742,17402                # the load's gate: salmon x 9706-9718 (rail's margin), red-brown x 9722-9742; dark lines across at y 17330, 17400
+P 9716,17288:9742,17314                # its top end, in the box
+P 9704,17290:9720,17314                # the salmon part runs on north beside the box to y 17290 (clean shot)
+?B 9714,17278:9754,17316               # tie: box x 9722-9747, y 17282-17312, heavy outline and light centre in all four shots; inside not resolved
+P 9720,17400:9739,17545                # the column south (px rows 17450, 17520)
+P 9706,17540:9748,17578                # pad: ring x 9709-9748, bright centre x 9721-9730, y 17556-17564
+C 9727,17560 s=20x20
+N P 9729,17470 eof_e17560
+M 9727,17560 y17650 w=11               # thin metal south (follow.py 9727 17602 S: width 11, on to (9726,18476)): port at y 17650

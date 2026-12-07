@@ -7,7 +7,7 @@ images are in `cache/scratch/eof/`.
 
 ## Status
 
-Current to run 116 (2026-12-06; runs 88-107 Tom Seddon's loop, runs 108-116 Matt Godbolt's session; Claude Fable 5.2). One Status and one Not done: each run
+Current to run 117 (2026-12-06; runs 88-107 Tom Seddon's loop, runs 108-117 Matt Godbolt's session; Claude Fable 5.2). One Status and one Not done: each run
 rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-107: under Logic).
 
 - `eof` is not a region: it is the lead group's follow tasks and re-reads across the die (the end-of-frame
@@ -129,9 +129,13 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   pad to a poly that wraps into it; `bc4_e17127` by its thin metal to a pad (10006,17300) and a row west into
   it; `bc4_w17127` by its thin metal to a pad (9139,17603), whose row east is believed (not drawn) to reach it
   too.
-- Full extraction with run 116: 2,502 nets, 5,080 transistors, 0 errors, 0 warnings; 1,173 of 1,532 equations
-  firm; 1,024 uncertain items.
-- Review of run 116: round 136, one full review: no findings.
+- **Run 117** ("Run 117" under Logic; one cell): **`eof_e17560` = NOR(`bc4_e17127`, `eof_e17385`,
+  `eof_w17427`)** (marked: the load's tie): the unit under the E rail's south end, three wide pull-downs
+  (W/L about 257/25) on one diffusion and a load from the M rail's VCC land. `eof_e17385` is the pad
+  (10008,17385)'s net, believed `bc4_w17127` (not traced). The output leaves by a pad (9727,17560) and a thin
+  metal south (to (9726,18476) by `follow.py`; drawn to y 17650).
+- Full extraction with run 117: 2,504 nets, 5,084 transistors, 0 errors, 0 warnings; 1,173 of 1,533 equations
+  firm; 1,025 uncertain items.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10972,6 +10976,39 @@ stem to a pad (9838,17603), from there by a thin metal east on y 17605 to x abou
 (10008,17385), whose poly row y 17375-17395 runs west into the unit. On the way the row crosses `eof_w17000`'s
 metal at (9186,17602), the dark spot of Ambiguity 346.
 
+### Run 117: the gate where the three NORs on R8's bits 7,6 meet (piece `nor3`)
+
+2026-12-06 22:21 -0600 (Matt Godbolt's session, Claude Fable 5.2). One cell, x 9668-10028, y 17220-17650: four transistors.
+Full extraction: 2,504 nets, 5,084 transistors, 0 errors, 0 warnings; `tools/sameconn.py b08a486b`: only the
+four transistors, the two names and the one equation below are new; no merged equation changed.
+
+**`eof_e17560` = NOR(`bc4_e17127`, `eof_e17385`, `eof_w17427`)** (marked: the load's tie `?B`).
+`eof_e17385` is the net of the pad (10008,17385); it is believed, not traced, to be `bc4_w17127` ("Run 116").
+If so the gate is the NOR of the three NORs on R8's bits 7,6, so `eof_e17560` would be low while the chosen
+one of `bc2_w15739`, its copy one master-slave pair later, or two pairs later, is high (an assumption about
+what it is for is not made here). Its output leaves by a thin metal that runs 894 px south.
+
+Clearest view: chip 2's stripped shot, `r117_f1.png`; overlays `r117_o1.png` (chip 2 stripped), `o2.png`
+(clean), `o3.png`, `o4.png`.
+
+| Item | Where | Evidence |
+|---|---|---|
+| E rail on south | `M 9830,17225:9884,17530` | bright x 9840-9880 between edge lines 9828-9836 and 9884 (`px.py row 17255`, `17320`, `17510 9796 9900 4 metal,metal1`); north of y 17215 it is `bc4`'s x 9812-9858, with a step east at y 17215-17225 (`r117_j1.png`, rows 17100, 17180, 17225); it ends at y 17530. `tl5_tracks.py v 9856 17240 17528` gives ten short stretches without metal: each is an edge beneath or a contact's ring (the two edge lines run unbroken in `r117_a1.png`) |
+| Contacts to it | (9853,17256) on `bc4`'s land; (9862,17432) | rings with bright centres in both metal shots (x 9835-9870, y 17240-17270; x 9845-9878, y 17415-17450), pits in the clean shot at both (`r117_a1.png`, `a2.png`, `c1.png`, `c2.png`) |
+| The big diffusion | outline x 9748 (west), y 17515 (south), x 9947 (east: run 116's "dark line"), one line with rounded corners in chip 2's stripped shot; drawn as seven rectangles | under the rail: `railprof.py 9840 9872 17240 17545`: diffusion y 17240-17287, GATE 17288-17302, diffusion 17310-17330, GATE 17331-17345, diffusion 17354-17475, GATE 17476-17498, diffusion 17499-17530. In the open: `opendiff.py 9690 17240 10030 17545 --min 40`: x 9900-9935, y 17240-17273; x 9753-9800, y 17300-17391; x 9761-9814, y 17467-17511; `px.py row 17507 9770 9960 6 acid1b,acid`: green / red over green from x 9770 to 9938 but under the rail (tan); `col 9770 17494 17530 3`: green to y 17509, edge 17512-17521 |
+| North strip | y 17220-17235, x 9735-9830, onto `bc4`'s land | `px.py col 9745` and `col 9775 17200 17284 4 acid1b,acid,metal`: chip 2's stripped shot red over green by 14-19 at y 17224-17228, by -2 north of it; `row 17227 9786 9846 4`: tan (protected diffusion) from x 9810 east |
+| First gate, `bc4_e17127` | run 116's row on west y 17284-17306 to x 9790, north on x 9790-9812, a band west y 17237-17262 to x 9722 | one orange L with one outline in `r117_h1.png` (chip 2 stripped); `px.py row 17250`, `17275 9786 9846 4`: poly x 9790-9810; the band's west end overhangs a diffusion edge at x 9735 that crosses it as a dark line (`r117_h2.png`, four shots at 8x) |
+| Second gate, `eof_e17385` | pad (9988-10028, 17368-17403), contact (10008,17385); row y 17376-17399 west; a ∩: right leg x 9873-9904, top band y 17328-17350, left leg x 9806-9838 to y 17401; stub west y 17379-17401 to x 9772 | pad: `px.py row 17385 9950 10034 4 metal,acid1b` (ring x 9990-10026, centre 10002-10010, olive beneath); its metal runs south (`col 10008 17360 17440 5 metal`: bright from y 17410): port. Poly: `r117_f1.png`, `c1.png`, `c2.png`; `px.py row 17365 9770 9960 6`: leg 9812-9830 (open) and salmon 9830, tan 9842-9872, salmon 9878-9884 |
+| Third gate, `eof_w17427` | run 116's column on north to y 17418; band west y 17418-17446 to x 9903; a U: right leg x 9903-9930, bottom band y 17475-17497, left leg x 9806-9838 up to y 17425; stub west y 17425-17450 to x 9772 | `r117_f1.png`, `c2.png`, `c3.png`; `px.py row 17460 9770 9960 6` |
+| What keeps the output from the inside on the west | a slot of field x 9770-9790, y 17378-17458, on which both stubs end | `r117_e3.png` (four shots at 7x): one rounded outline around both stub ends; `px.py row 17390`, `17412`, `17436 9752 9840 4 acid1b,acid,metal`: wall x 9768-9772 dark in all three shots, the stub ends poly-coloured in chip 2 (x 9776-9786), the middle green over red in chip 2's stripped shot (field), a dark line x 9788-9792 across both stubs (a diffusion edge). See Ambiguity 350 |
+| Load | band y 17330-17402 from under the M rail (x 9668) to the big diffusion, under a poly x 9704-9742 | `r117_g2.png`, `i1.png`; `px.py row 17350`, `17385 9688 9756 4 acid1b,acid,metal`: tan under the rail to x 9700, salmon 9706-9718, red-brown 9722-9742, the big diffusion from 9752; `col 9710`, `col 9730 17306 17420 6`: dark lines across the poly at y 17330 and 17396-17402 (the band's edges). The band is one with run 115's VCC land: `px.py col 9678 17384 17428 3 acid1b`: tan throughout, no edge |
+| Tie and output | `?B` box (9722-9747, 17282-17312) on the load poly's top end and a tab of the output diffusion; the same poly on south as a column x 9720-9739 to a pad (9706-9748, 17540-17578), contact (9727,17560); thin metal south | box: heavy outline, light centre, in all four shots (`r117_g1.png`, 8x); the diffusion's edge runs from (9735,17265) diagonally to its corner (`r117_h2.png`). Column: `px.py row 17450`, `17520 9704 9756 3 acid1b,acid`. Pad: `px.py row 17560 9700 9756 3`, `col 9728 17520 17600 4 metal,acid1b` (ring, bright centre x 9721-9730, olive beneath). Metal: `follow.py 9727 17602 S --gap 20`: width 11, end (9726,18476), 894 px, candidates (9728,18165), (9724,18209), (9728,18338): drawn to y 17650 (port) |
+
+Sizes by the extraction: the three pull-downs W/L 257/23, 256/26, 259/26; the load 72/38.
+
+**Not drawn**: a box (9920-9950, 17328-17358) east of the rail inside the output's diffusion, and a dark bar
+x 9816-9828, y 17235-17280 between the first gate and the rail (Ambiguity 350).
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -11275,8 +11312,8 @@ Run 105 (pieces `r6a`-`r6d`):
 | `bc2_w16035` | P | (9345, 16336-16354) | in | piece `u1` (run 111): `u1`'s gate row, from `bc2`'s port at the same place (its second exit) |
 | `eof_w17000` | metal | (10002-10014, 15960) | out | piece `m15867` (run 113): onto `bc2`'s metal of `bc2_m15867` (`M 10007,15860 y15960`; its port (10007,15960)): the input of the inverter `bc2_e15864`. The two names are one net |
 | `eof_w16518` | P | (9940, 16508-16528) | - | closed by run 115 (piece `u4`): the node of the inverter of `eof_w16477` |
-| `eof_w17427` | P | (9958-9976, 17450) | out | piece `q17427` (run 116): the poly column north from the pad (9962,17560); at y 17420-17445 it turns west as an inverted U whose left leg (x 9903-9928) ends at y 17497: a gate of the undrawn unit east of the E rail |
-| `bc4_e17127` | P | (9950, 17284-17306) | out | piece `e17297` (run 116): the row west from the pad (10006,17300), at a dark line x 9944-9950; beyond it the row is in the open over the undrawn unit (a gate under the rail by `railprof.py`) |
+| `eof_e17385` | M | (10008, 17425) | in | piece `nor3` (run 117): the thin metal south from the second gate's pad (10008,17385): not followed (believed `bc4_w17127`'s wire, by the pads (9838,17603) and (9139,17603): "Run 116") |
+| `eof_e17560` | M | (9727, 17650) | out | piece `nor3` (run 117): the NOR's output, thin metal south from the pad (9727,17560); it runs on to (9726,18476) by `follow.py` |
 | `bc4_w17127` | P | (9172, 17592-17612) | out | piece `w17603` (run 116): the row east from the pad (9139,17603): not followed (believed to reach the same unit's row y 17375-17395: "Run 116") |
 | `bc2_e15343` | P | (9526, 17462-17480) | in | piece `n17427` (run 115): the NOR's lower gate row, onto `bc4`'s poly column of the pad (9554,17518) (its port (9532,17467)) |
 | `vss` | metal | (9463-9510, 17250) | - | piece `n17427` (run 115): the W rail from `bc4`'s piece to its end at y 17535 |
@@ -14684,6 +14721,19 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    in the clean shot beside that metal (9973-9988, 17195-17280) is in neither metal shot and is taken for a
    remnant. The dark line x 9944-9950 across `bc4_e17127`'s row is not identified (probably the undrawn unit's
    diffusion edge).
+
+350. **Run 117** (piece `nor3`). (a) The tie `?B` (9722-9747, 17282-17312): a box with a heavy outline and a
+   light centre in every shot, read as the buried contact of the load poly's top end on a tab of the output's
+   diffusion; its inside is not resolved, so the equation is marked. (b) What separates the output's diffusion
+   from the inside (VSS) between the west ends of the two wrapped gates is read as a slot of field x 9770-9790,
+   y 17378-17458 with the two stubs ending on it; the clean shot shows green inside that outline where chip 2
+   shows poly colour. Something must separate them (else the output is VSS), and any reading of it gives the
+   same transistors. (c) A box (9920-9950, 17328-17358) inside the output's diffusion east of the rail: dark
+   outline, light centre, nested lines around it in the clean shot, no metal, and no poly seen leading to it
+   (`r117_e1.png`, 8x): not understood, not drawn. (d) A dark bar x 9816-9828, y 17235-17280 between the first
+   gate's north part and the rail's diffusion: not understood; the drawing has diffusion there. (e) The load
+   poly's salmon part x 9704-9720 is taken for one poly with its red-brown part (a dark line x 9720 between
+   them along its length); if it is not, the load's channel is 22 px long, not 38.
 
 **Round 1: full review** (2026-11-19 00:05 +0000; one fresh reviewer agent on Claude Fable 5.2, read
 from the photos alone; trace at commit 576ed4d; its images in `cache/scratch/eof/review-1/`, 22
@@ -21052,21 +21102,19 @@ Round 136: no findings.
 
 ## Not done
 
-True after run 116 (2026-12-06). The user's list of 2026-11-30 is worked through as far as this package reaches
+True after run 117 (2026-12-06). The user's list of 2026-11-30 is worked through as far as this package reaches
 (items 1, 3 and 4 done by runs 82-86; item 2 is `mra`'s: load 2's tie and `_d`'s load, AMB-074; left of item 4:
 `trunks`' route of `ck_out` west of the contact (13715,16562), read at 1x only, R4). What is open now is follow
 tasks; claim the strip of the one you take. **Take next: item 3(a), what the two latches on the W rail feed and
 their twin: (i) done (run 113: it is the third latch's data); (ii) done (run 115: the inverter `u4`); (iii) its first unit is done (run 115: the
-NOR `eof_w17427`). **Next: the unit east of the E rail where the three NORs' outputs meet** (x about
-9790-9990, y 17250-17530; a cell: survey it first: `r116_d1.png`, `d2.png`, `e1.png`, `e2.png`; the rail's metal is
-at x about 9834-9882 there, so redo `railprof.py` on its middle). Its inputs as far as drawn: `bc4_e17127`'s row
-y 17284-17306 (port (9950,17295)); `eof_w17427`'s inverted-U poly (port (9967,17450): top band y 17420-17445,
-left leg x 9903-9928 to y 17497); a row y 17375-17395 from a pad (10008,17385). Review round 136 left two things for that cell: whether
-`bc4_e17127`'s row is one poly through the dark band x 9942-9956 at its port, and what the outlined strip inside
-the U is (x 9932-9947, y 17450-17512). **And `bc4_w17127`'s way to that
-pad** (port (9172,17602); the route believed is in "Run 116": each part to be read, with `eof_tee.py` on the
-rows and the crossing (9186,17602) of Ambiguity 346). Beside them and undrawn: the pad (9728,17560) with a poly
-column north and a thin metal south; the M rail south of y 17560. Then item 4 (`sl_gab`);
+NOR `eof_w17427`). **Next, two wiring pieces of item 3(a)**: (1) `bc4_w17127`'s way from its port (9172,17602) to the port
+of `eof_e17385` (10008,17425): believed the row y 17592-17612 east to x about 9615, a column x 9617-9630 south
+to the row y 17640-17658, east to x 9848, a stem north to a pad (9838,17603), a thin metal east on y 17605 to
+x 10008 and north to the pad (10008,17385): each part to be read, with `eof_tee.py` on the rows and the
+crossing (9186,17602) of Ambiguity 346. (2) `eof_e17560`'s thin metal south from its port (9727,17650): to
+(9726,18476) by `follow.py`, candidates (9728,18165), (9724,18209), (9728,18338); it crosses the row
+y 17640-17658. Open in the cell (Ambiguity 350): the tie's inside, the box (9920-9950, 17328-17358), the dark
+bar x 9816-9828. Beside it and undrawn: the M rail south of y 17560. Then item 4 (`sl_gab`);
 item 2 (what sets and clears the HSYNC latch) is the horizontal side's and comes after them.**
 
 1. **`tr1`'s row of four cells: all four are drawn** (runs 95-102; Status has the table), and the two thin metals

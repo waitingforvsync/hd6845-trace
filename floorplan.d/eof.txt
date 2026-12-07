@@ -346,3 +346,4 @@
 9682,17450:9982,17612   route  eof_w17427 east | the row to the pad (9790,17560), thin metal to the pad (9962,17560), poly column north into the unit east of the E rail
 9950,17150:10026,17316  route  bc4_e17127 | thin metal south to the pad (10006,17300), its row west into the unit east of the E rail
 9120,17200:9190,17621   route  bc4_w17127 | thin metal south, west at y 17478, south to the pad (9139,17603)
+9668,17220:10028,17578  logic  eof_e17560 NOR3 | NOR(bc4_e17127, eof_e17385, eof_w17427): three wide pull-downs under the E rail's south end, load from the M rail, output pad (9727,17560)

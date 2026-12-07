@@ -363,9 +363,10 @@ bc4_m17040     P      9372,16638-16656         out  piece lat2: the upper node's
 eof_w17000     M      10002-10014,15960        out  piece m15867 (run 113): onto bc2's metal of bc2_m15867 (M 10007,15860 y15960; bc2's port (10007,15960)): the input of the inverter bc2_e15864; one net with it (@alias)
 bc2_w15739     M      9350-9362,15975          in   piece m9357 (run 112): bc2's metal of the six-input NOR, from bc2's port at the same place south to the pad (9357,17257) and u3's gate
 vcc            M      9640-9686,17180          -    piece u3 (run 112): the M rail on south from bc4's end (its port (9662,17180)) to y 17312, over u3's land
-eof_w17427     P      9958-9976,17450          out  piece q17427 (run 116): the poly column north from the pad (9962,17560); at y 17420-17445 it turns west as an inverted U (left leg x 9903-9928 to y 17497): a gate of the undrawn unit east of the E rail
+eof_e17385     M      10008,17425              in   piece nor3 (run 117): the thin metal south from the second gate's pad (10008,17385): not followed (believed bc4_w17127's wire)
+eof_e17560     M      9727,17650               out  piece nor3 (run 117): the NOR's output, thin metal south from the pad (9727,17560); on to (9726,18476) by follow.py
+vss            M      9830-9884,17225          -    piece nor3 (run 117): the E rail on south from bc4's drawn end (M 9810,17000:9858,17265), to its end at y 17530
 bc4_e17127     M      10008,17150              in   piece e17297 (run 116): bc4's thin metal on south from its port to the pad (10006,17300)
-bc4_e17127     P      9950,17284-17306         out  piece e17297 (run 116): the pad's row west, at a dark line x 9944-9950; beyond, in the open over the undrawn unit east of the E rail
 bc4_w17127     M      9184,17200               in   piece w17603 (run 116): bc4's thin metal on south from its port, by a jog west at y 17478, to the pad (9139,17603)
 bc4_w17127     P      9172,17592-17612         out  piece w17603 (run 116): the pad's row east: not followed (believed to reach the same unit by the rows y 17592-17612 and 17640-17658, the pad (9838,17603), a thin metal and the pad (10008,17385))
 bc2_e15343     P      9526,17462-17480         in   piece n17427 (run 115): the NOR's lower gate row onto bc4's poly column (P 9524,17467:9540,17546) of the pad (9554,17518)
