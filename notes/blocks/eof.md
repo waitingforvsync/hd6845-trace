@@ -140,6 +140,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   (9727,18468), a poly bar under the M rail to a pad (9596,18468), a thin metal 955 px west to a pad
   (8641,18470), and a wide poly south from it under the bottom band (port (8638-8672, 18540); it turns west at
   y about 18650). No transistor yet on that net beyond the NOR.
+- Review of run 118: round 139 (full: no findings).
 - Full extraction with run 118: 2,503 nets, 5,084 transistors, 0 errors, 0 warnings; 1,173 of 1,533 equations
   firm; 1,025 uncertain items.
 
@@ -21211,6 +21212,40 @@ alone only the three pull-downs' source goes from unnamed to `eof_r14900+vss`, a
 the rail's east edge reads as diffusion and is undrawn; it is enclosed by the same net. Left as it is.
 
 Round 138: no findings.
+
+### Round 139 (full review; run 118: pieces `w17640`, `o17650`, `bar18468`, `w18470`)
+
+2026-12-07 05:29 +0000; one fresh reviewer agent on Claude Fable 5.2, read from the photos alone; trace at commit
+ce45ee0a; its images in `cache/scratch/eof/review-139/`, 14 used.
+
+Told to suspect: whether the bar's two pads stand on one poly (the west pad olive-tan in the clean shot, a dark
+bar across at x 9618-9628); a contact from any of the three crossing metals to the row y 17592-17612, or a break
+in its dark stretch x 9174-9258; the corner (9614-9632, 17592-17656) and the row's end at x 9632; a branch of the
+second row or a touch of the ring-like marks it passes; the pad (9838,17603); a contact or a break on the 800 px
+metal (the follower's candidates) and its end on the pad (9727,18468); the same on the 950 px metal west (chip 2
+dim at x 9198-9218); the pad (8641,18470) and the poly south across the dark stretch y 18498-18512.
+
+Checked (4x and more, two shots or more, with `px.py` profiles, `eof_edgepair.py`, `eof_hpair.py` and the
+extraction): the bar is one poly (chip 2's metal shot orange with no edge line on row 18496 from x 9593 to 9632;
+one outline in both metal shots; salmon under the rail; the west pad a contact on it, ring x 9582-9608, bright
+centre in both chips; field north and south; no contact from the rail); the three crossings have no widening and
+no ring, chip 1's fringed stripped shot solid red under each; nothing under `ck_out`'s metal; the row ends at
+x about 9630 with field x 9634-9652 in three stripped shots; the corner column one poly; the second row without
+a branch or a join, `eof_e17560`'s metal crossing it without a contact; the pad (9838,17603) isolated (field
+x 9806-9820 in four shots); the metal to (10008,17385) with both edge lines throughout, apart from the pad
+(10006,17300); the long metal with both lines on all 791 rows, no pad at y 18165, 18209, 18250, 18338, ending on
+the pad (9727,18468); the metal west with both lines on all 881 columns in both chips over field; the pad
+(8641,18470) with a hole in all three stripped shots, the poly south continuous, nothing else leaving it; the
+equation `eof_e17560` = NOR(`bc4_e17127`, `bc4_w17127`, `eof_w17427`), 0 errors.
+
+No finding. A remark, within tolerance and left as drawn: the pad (9820-9852, 17586-17618) has its east edge
+at about x 9855. Weak or not checked, by its own account: under the crossings x 9186 and 9228 the clean shot is
+dark, so "no hole" rests on chip 1's fringed shot and the metal shots (Ambiguity 351a); at (9727,18250) the
+metal's body is orange in both chips and the clean shot dark, "no contact" resting on the unwidened edge lines;
+the field beside the bar under the rail's centre from the absence of edge lines; the poly beyond the port only
+to y 18560; runs 116 and 117 not re-read.
+
+Round 139: no findings.
 
 ## Not done
 
