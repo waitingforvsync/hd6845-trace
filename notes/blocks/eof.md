@@ -120,6 +120,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   of it (gate: `eof_w16477`'s row). The E rail is drawn y 16470-17000.
 - Full extraction with run 114: 2,501 nets, 5,075 transistors, 0 errors, 0 warnings; 1,173 of 1,530 equations
   firm; 1,019 uncertain items (twelve more).
+- Review of run 114: round 134, one full review, the west side part by part: no findings that change a
+  connection (the output metal and its two contacts moved 10 px west). Seen beside it and undrawn: a poly row
+  y 17280-17306 from the pad (10003,17297) west past x 9800.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -10836,7 +10839,7 @@ What was read in place, and how:
 | the upper node's exit | arm, buried box (9892-9930, 16767-16789), row east onto `bc4`'s row | `r114_ub.png`, `r114_o1.png`: the box where the copy has it, the row salmon to `bc4`'s port |
 | the lower node's tab | `?B`, `?P`: arm and a framed tab (9898-9942, 16893-16928) with a poly stub that ends at x 9940 | `px.py row 16910 9866 9960 3`: tan x 9884-9914 (diffusion under the thin metal), dark red 109-111/63-76/38-47 at x 9929-9932; `col 9932 16872 16946 3`: chip 2 orange 147-150/113-122/58-73 at y 16899-16917 between edge lines, field above and below; pink field under the metal x 9965 beyond; a rounded outline in both metal shots and chip 2's stripped shot (`r114_e2.png`). `bc2`'s master has an arm and no box here; the second latch has the box and a row |
 | the clear's gate | run 108's tap row of `lc2_w8907` (drawn to x 9930) on west across the strip (9889-9919, 16833-16893) | `r114_o2.png`: salmon y 16857-16875 from x 9880 |
-| the west side: three loads, their ties, the plate, the block, the foot gate, the output metal x 9732 | as the copy; checked by overlay only | `r114_ua.png`, `r114_uc.png` (clean shot, 5.4x), `r114_o3.png` (metal shot): the load blocks' three bands, the pads with their rings (9735,16732) and (9731,16931), the thin metal between them; the three ties `?` as the master's (not read here) |
+| the west side: three loads, their ties, the plate, the block, the foot gate, the output metal x 9722 | as the copy; checked by overlay only | `r114_ua.png`, `r114_uc.png` (clean shot, 5.4x), `r114_o3.png` (metal shot): the load blocks' three bands, the pads with their contacts (9724,16733) and (9725,16934) and the thin metal x 9716-9728 between them (placed by review round 134: the copy's were 10 px east); the three ties `?` as the master's (not read here) |
 | the VCC land | one long diffusion under the M rail; `D 9641,16750:9695,16887` added south of run 109's, contact (9658,16786) | `r114_g3.png`: tan x 9645-9690 from y 16628 to 16885 in the clean shot, a ring (9645-9670, 16770-16800) in chip 2 |
 
 **Piece `en9965`** (x 9764-10058, y 16738-17866). `ck_out`'s metal from review round 22's stub (9770,17866)
@@ -20758,6 +20761,61 @@ run `tools/unsure.py`, did not re-read run 112's `?M` stretches upstream, and to
 pad from the extraction.
 
 Round 133: no findings.
+
+### Round 134 (full review; run 114: pieces `lat4`, `en9965`)
+
+2026-12-07, reported 02:38 UTC after 18 minutes, one fresh reviewer (Claude Fable 5.2) on commit eba2b3f1;
+images in `cache/scratch/eof/review-134/`. One cell of eleven transistors and one wire: `lat4` x 9641-9982,
+y 16508-17067; `en9965` x 9764-10058, y 16738-17866.
+
+**Told to suspect**: the latch's west side (x 9690-9800), which was the copy's geometry checked by overlay only:
+every part in place; the lower node's tab (a box with a stub, plain diffusion, or a wire that leaves; a contact
+of the thin metal x 9899); the thin metal x 9889-9909 between y 16657 and y 16990 (one metal; contacts to the
+upper node's box, the strip, the clear's row, the tab); gate E's row at the dark line x 9900; the pads of gates
+B' and D' (one metal through both, its end at B's pad, the L-shaped metal north of it, gate A's upright beside
+them); the upper node's exit; the column under the rail and the rail itself; the inverter's output row;
+`en9965`'s corners, its two stretches along poly, any pad on it, the meeting with the stub.
+
+**Checked and found correct** (its report): the west side part by part against the mirrored copy at 4x in the
+clean shot and chip 2's metal shot: three loads, plate, block, foot gate (channel x 9735-9773), ties ("same build
+as the copy; still `?`"); the three strips join the VCC land (no green at x 9688-9692 on the strip rows, green
+between); the neck continuous in both chip-2 shots on row 16914 (the clean shot's dark line at x 9800 is a margin
+bar, also on the field row 16890). The tab: a frame as the upper node's box, a poly stub at x 9927-9936 by both
+metal shots; field north (row 16886), south (row 16932) and east (col 9946): nothing leaves; no hole under the
+thin metal. The thin metal x 9899: protected colours x 9885-9912 at seven heights, no hole over box, strip,
+clear's row or tab; `eof_edgepair.py` reproduces the notes' counts. Gate E's row: the dark line x 9897-9902 is
+one edge line of 6 px, the same as on rows A', B', D'; poly both sides in chip 2's stripped shot. Pads B' and D':
+holes and bright centres; bare ground y 16702-16714 between pad B' and the L metal; gate A's upright solid salmon
+y 16516-16696, 19 px of field to pad B'. The upper node's exit: row 16777 one poly from the box frame
+(x 9919-9925) to x 10000. The rail column: the order as claimed, both contact rings, gate C' ends at x 9877 with
+field beyond, the strip joins land 6' at y 16832-16842, the clear's row starts at x 9872 and does not cross
+land 6', the inverter's row is over field under the rail, the rail continuous in both chips. `en9965`: every
+corner, `tl5_tracks.py` on all five straights; 30 px of bare ground and a green strip between it and
+`bc2_w15432`'s corner (10050,17302); at y 17268-17308 a pad-sized poly widening lies under it, solid in all
+three stripped shots where the pad (10004,17297) beside it has a hole in each: no contact; no contact at the
+corner (9771,17650); continuous to the pad (9769,17910).
+
+**Findings**: one, geometry only; confirmed and fixed.
+
+1. **The thin metal "x 9732" lies at x 9716-9728**, and its two contacts 10 px west of the copy's place. The trace
+   had `M 9732,16732 y16931 w=12`, `C 9735,16732`, `C 9731,16931` and the foot gate's pad x 9707-9752. Its
+   evidence: `px.py row 16860`: bright x 9716-9728 in both chips, dark at 9731; the holes x 9719-9731 at y 16733
+   and y 16931; the pad x 9705-9742; no hole over the load gate or the plate (`px.py col 9722 16712 16960`).
+   Tracer: `px.py rows 16860, 16905 9704 9746 3`: bright x 9716-9725 (187-213 in chip 2, 153-225 in chip 1), dark
+   at x 9731; clean shot row 16733: olive 139-171/145-165/65-97 at x 9718-9730, col 9725: y 16728-16737; row
+   16931: olive x 9718-9730, col 9725: y 16927-16942; the pad's poly salmon x 9709-9739. Confirmed. Now
+   `M 9722,16733 y16934`, `C 9724,16733`, `C 9725,16934`, pad `P 9705,16917:9742,16952`. The same two pads
+   joined.
+
+`tools/t.sh eof sameconn.py eba2b3f1`: `connections identical`.
+`.venv/bin/python tools/sameconn.py eba2b3f1`: `connections identical` (2501 nets, 5075 transistors).
+
+**Not checked** (its words): the three ties beyond likeness to the copy; a break under about 20 px in the `?M`
+where both metal shots are dark; the VCC contact (9658,16786) (a ring in chip 1 only; the land has other
+contacts); the undrawn unit at the port (9940,16508). **Outside the pieces**: the poly row y 17280-17306 from the
+pad (10003,17297) runs west past x 9800 under this metal and is undrawn.
+
+Round 134: no findings that change a connection.
 
 ## Not done
 

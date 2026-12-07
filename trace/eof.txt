@@ -7836,13 +7836,14 @@ P 9820,16725:9965,16741                # gate B'
 P 9783,16797:9880,16811                # gate C'
 P 9783,16797:9802,16843                # south
 P 9754,16825:9802,16843                # west, to the plate's east edge
-D 9687,16759:9832,16785                # X2's strip: gap, thin metal x 9732, under the load, onto the VCC land
+D 9687,16759:9832,16785                # X2's strip: gap, thin metal x 9722, under the load, onto the VCC land
 D 9641,16750:9695,16887                # VCC land under the M rail, on south from run 109's (one long land in the clean shot)
 C 9658,16786                           # ring at (9645-9670, 16770-16800) in chip 2's metal shot (r114_g3.png)
 P 9704,16717:9753,16801                # the load's gate
 P 9704,16715:9792,16730                # the pad's top band
-C 9735,16732 s=16x16
-M 9732,16732 y16931 w=12               # output metal south to the pad of the foot gate
+C 9724,16733 s=16x16                   # review round 134: the hole is x 9718-9730, y 16728-16737 in the clean shot (px.py row 16733)
+M 9722,16733 y16934 w=12               # output metal south to the pad of the foot gate: bright x 9716-9725 in both chips (px.py rows
+                                       # 16860, 16905), 10 px west of the copy's place (review round 134)
 ?D 9771,16733:9791,16761               # finger: from the strip north into the box
 ?P 9771,16727:9791,16751               # the top band's tab south over it
 ?B 9768,16729:9794,16757               # tie (buried contact), as the master's
@@ -7877,8 +7878,8 @@ P 9902,16986:9930,17014                # pad of gate E' (olive hole x 9904-9922,
 C 9913,17001 s=20x20
 P 9850,16987:9913,17007                # row west
 P 9818,16981:9864,17001                # gate E'
-P 9707,16917:9752,16952                # poly pad of the foot gate
-C 9731,16931 s=16x16                   # ring at (9728,16930) in chip 2 (r114_g2.png)
+P 9705,16917:9742,16952                # poly pad of the foot gate (x 9706-9740: px.py row 16931; review round 134)
+C 9725,16934 s=16x16                   # the hole is x 9718-9730, y 16927-16942 in the clean shot (px.py col 9725 16912 16956 3)
 D 9758,16903:9792,16925                # the block: its wide part, where the neck enters
 D 9758,16857:9776,17029                # the block north to the strip, and south under the row to the arm
 D 9758,16879:9781,16903
