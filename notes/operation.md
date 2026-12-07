@@ -193,9 +193,15 @@ without an uncertain item (a thin metal, a poly row through the central datapath
 lines of the scan line counter's outputs, a thin metal, a poly row onto the latch's node q). So **`hsw_l3` =
 NOT `tc2_sr_q` through three inverters: the 4-bit counter's masters are loaded with 0 while `tc2_sr_q` is low,
 and the counter runs while it is high** (firm for the equations and the wire; read from the equations, not
-simulated). `tc2_sr_q` = NOT((`cdp1_lw1` AND `ck_out`) OR `rst_c` OR `tc2_sr_q_n`) (firm), and its inverse
+simulated). `tc2_sr_q` = NOT((`hsw0` AND `ck_out`) OR `rst_c` OR `tc2_sr_q_n`) (firm), and its inverse
 `tc1_ns3` is the input of HSYNC's inverter pair (marked), so the node is believed HSYNC itself and the counter
-the sync width counter, released for the length of the pulse; what clears it (`cdp1_lw1`) is **open**, and what sets it (`tc2_sr_s`) is **open with a contradiction**
+the sync width counter, released for the length of the pulse; what clears it is **traced, and not what was expected**
+(`notes/blocks/eof.md`, "Run 124"): the line `cdp1_lw1` is `hsw0`, bit 0 of that same counter (firm, no
+uncertain item on the wire: a poly column from the top of the R3 comparator's bit-0 track up to the bus line that
+runs west between `db_b5` and `db_b6`), not the counter's match with R3 (`hsw_eq_r3`, whose use is still open).
+By the equations the latch is then cleared as soon as the counter it releases leaves 0, so the node cannot be an
+HSYNC pulse of R3's width by itself: what `tc2_sr_q` is, and where `hsw_eq_r3` goes, wants the simulation and
+the match's wire. What sets it (`tc2_sr_s`) is **open with a contradiction**
 (`notes/blocks/eof.md`, "Run 123"): the set line is drawn from the latch south and east to `cdp2`'s thin metal
 x 8336, which runs through the register cell of R10's bit 6 (`cdp2`'s row C, slice 1) and on south to the pad of
 the R2 match `h_eq_r2`. `cdp2`'s cell has a contact of that metal on the bit's output, so the extraction says

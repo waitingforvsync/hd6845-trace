@@ -8317,3 +8317,19 @@ M 7791,6390 y6953 w=12               # x 7785-7797 (tc2's M 7791,6250 y6400 w=18
 P 7773,6936:7808,6970                # end pad (7790,6953)
 C 7790,6953 s=20x20
 P 7806,6943:8272,6962                # the row east under seven metals, no contact, onto cdp2's stub
+
+# ------------------------------------------------------------------------------------------------------------
+# Run 124, piece lw1e: the east end of cdp1_lw1 (the clear line of the HSYNC latch tc2_sr). bust's metal
+# (M 11655,5088 x13289 y5110 x15584) ends on a pad (15580,5108); the pad's poly column runs 560 px south, under
+# two of bust's lines and the supply metal, to an end pad (15581,5680), on which rdp1's metal of the R3
+# comparator's counter track (M 15580,5640 y6385 ...) starts.
+@alias hsw0 cdp1_lw1
+P 15563,5092:15598,5124              # pad (15580,5108)
+C 15580,5108 s=20x20
+M 15560,5110 x15590 w=20             # the end of bust's metal (M ... y5110 x15584) over the pad
+N M 15565,5110 cdp1_lw1
+P 15574,5120:15592,5670              # the column, x 15575-15591
+P 15564,5664:15598,5696              # end pad (15581,5680)
+C 15581,5680 s=20x20
+M 15581,5672 y5712 w=20              # the start of rdp1's metal (M 15580,5640 y6385 ...) on the pad
+N M 15581,5705 hsw0
