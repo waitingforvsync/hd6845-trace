@@ -3196,10 +3196,18 @@ N P 7120,16000 eof_w15998
 # the poly column's west edge (x 7003-7007) from two metals 9 px apart (review round 43).
 # Read as one metal (neither piece has a pad or a hole to end on; the south edge line
 # y 16270-16274 is continuous over x 6990-7022 and the arm ends flush with it), and the 16 px
-# at the corner drawn uncertain so that tools/unsure.py lists the join. Drawn west to
-# x 6990: port
+# at the corner were drawn uncertain (?M) from run 36 to run 128.
+# Run 129, re-read at its own place, drawn plain: the metal's south edge line y 16272 is on
+# every column x 6960-7020 in both metal shots, also on x 7003-7010 where two metals would
+# leave bare ground, and the clean shot has no line there on x 7000-7008 (eof_hpair.py 16250
+# 16272 6960 7030 --str --min 3 --win 4, and --layers acid1b); on the corner's rows the dark
+# vertical line is the one bar of the poly column's west edge (chip 2: at x 7006-7007, where
+# that edge lies in the open south of the metal, not at x 7004 as north of the corner, where
+# the arm's own west edge lies on it: eof_edgepair.py 7004 7024 16225 16280 --win 4 --rows).
+# Not explained: a red-brown shoulder x 7009-7013, y 16257-16263 (Ambiguity 138).
+# Drawn west to x 6990 (run 36: port; run 37 draws the metal on west)
 M 7014,16000 y16268 w=13
-?M 6999,16262 x7017 w=13
+M 6999,16262 x7017 w=13
 M 6990,16262 x7001 w=13
 N M 6994,16262 eof_w15998
 # the load: a poly plate over the node's area, x 7366-7461, y 15994-16036 (r33_dark.py
@@ -3602,9 +3610,15 @@ C 4608,11757
 # pink at y 11656: px.py row 11612 / 11636 / 11656 4586 4634 3) and ends at y 11522 (its edge
 # line is dark y 11518-11526, the metal bright from y 11528: px.py col 4605 11512 11532 2;
 # review round 47) on a poly band y 11527-11545 (no hole, no pad: eof_cchk.py 4605,11536: 43). Over the heavy-outlined
-# box north of the diffusion neither metal shot shows it for 38 px (trap 27): uncertain there
+# box north of the diffusion neither metal shot shows its body for 38 px (trap 27): drawn ?M from run 39 to
+# run 128. Run 129, re-read in each of the fourteen rows and drawn plain: the metal's two edge lines (x 4595
+# and x 4618; one px east in rows s7-s13) run on over the box in chip 2 on 33-43 of its 43 rows in every row of
+# the array, with no row without a line, and the clean shot has no such pair on any row (tools/eof_r129_w.py
+# --win 4, --layers acid1b, --own, --shifts); 22 px apart, as on the plain metal, against 34 at the strap's own
+# pad (4608,11757). No contact is read at the box (a green strip 7 px wide along the box's west side in the
+# clean shot, not a hole: Ambiguity 152)
 M 4605,11522 y11662 w=16
-?M 4605,11662 y11700 w=16
+M 4605,11662 y11700 w=16
 M 4605,11700 y11898 w=16
 C 4607,11881
 D 4592,11857:4628,11897
