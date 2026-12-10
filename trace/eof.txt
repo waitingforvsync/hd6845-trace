@@ -8383,11 +8383,13 @@ P 8568,17300:8624,17364
 ?D 8634,17290:8650,17324
 ?B 8600,17268:8652,17297
 # ---- piece u6: a NOR of the build of nor17: pull-downs under the rail and on a diffusion column east of it.
-# Under the rail (railprof.py 8690 8732 17200 17620): VSS box 17347-17420 | row 2 | node 17444-17507 | row 3 |
-# VSS box 17533-17575. Contacts on the rail at (8714,17385) (eof_cchk: centres 244/238, ringed) and
-# (8714,17555) (228/221).
-D 8700,17347:8745,17575
-C 8714,17385 s=22x40
+# Under the rail (railprof.py 8690 8732 17200 17620): VSS box 17375-17420 | row 2 | node 17444-17507 | row 3 |
+# VSS box 17533-17575. Contacts on the rail at (8714,17395) (ring y 17371-17386 and 17404-17419 and a bright
+# centre in both metal shots) and (8714,17555) (228/221). The upper box begins at y 17375, not at the dark line
+# under u5's node: px.py col 8714 has grey-khaki (146/150/107: field under the rail's middle, trap 1) at
+# y 17347-17365 and a second edge line at y 17368-17374 (review round 148; railprof calls the stretch diffusion).
+D 8700,17375:8745,17575
+C 8714,17395
 C 8714,17555
 # the east column x 8742-8766: a band from the upper box (y 17403-17414), the column under both rows, a band
 # back into the lower box (y 17536-17548) (px.py col 8758, rows 17410, 17458, 17490, 17542)
@@ -8418,10 +8420,10 @@ P 8776,17468:8826,17488
 P 8820,17460:8856,17494
 C 8838,17477
 # load: the node west through the gap (y 17458-17490) as a strip under the thin metal x 8643 and the plate
-# (x 8600-8630) to the VCC diffusion under R2 (D 8510,17448:8538,17478 of run 23, contact (8528,17477))
+# (x 8600-8636) to the VCC diffusion under R2 (D 8510,17448:8538,17478 of run 23, contact (8528,17477))
 D 8668,17458:8705,17490
 D 8534,17461:8674,17489
-P 8600,17440:8630,17493
+P 8600,17440:8636,17493              # east edge x 8636 (px.py row 17474: salmon to x 8634, edge line 8636-8640; review round 148)
 # the tie: the diffusion turns north in the gap (x 8658-8673, to y 17410: px.py col 8666, chip-2 metal blue
 # 84-92), the plate has an arm north on its west side (x 8602-8613, to y 17414: px.py col 8610, row 17430),
 # and between them, under the thin metal, is a box dark in every shot (8614-8656, 17410-17442). Uncertain.
