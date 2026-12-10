@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | mattgodbolt |
 | Claimed | 2026-12-09 18:30 -0600 |
-| Region | 8200-8600 x 17550-17670; 8770-9000 x 14850-15840; 8820-8855 x 16000-17320; 8490-8870 x 17230-17620; 8610-8680 x 14890-17560 |
-| What | eof run 126: eof_w17517, the thin metal x 8643 along column B from the port (8643,17520) north to bc1's pad (8642,14910) of bc1_dec00_n, each stretch over a tie box re-read at its own place |
+| Region | 8200-8600 x 17550-17670; 8770-9000 x 14850-15840; 8820-8855 x 16000-17320; 8490-8870 x 17230-17620; 8610-8680 x 14890-17560; 8480-8770 x 14850-14890 |
+| What | eof run 127: eof_w17212 (nor17's second input): the row y 15822 to the pad (8838,15822), the thin metal x 8795 north to the pad (8792,14870), that pad's row west to bc1's end of bc1_dec10_n (8500,14870) |
 | Branch | eof |
 | Status | tracing (part merged 05d8fb6 at 2026-12-09 20:05 -0600) |
