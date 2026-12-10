@@ -8340,7 +8340,7 @@ B 15573,5665:15597,5690
 # y 17307-17470, an end pad with a hole at (8838,17477)), and between them stand two more units of column B:
 #     eof_w17430 = NOT eof_w16000                     (unit u5, the build of inv17 flipped north-south)
 #     eof_w17472 = NOR(eof_w17430, eof_w17517)        (unit u6, the build of nor17)
-# Both rest on the units' load ties (?). eof_w17517 is the thin metal x 8643 from the north (not followed: port).
+# Both rest on the units' load ties (?). eof_w17517 is the thin metal x 8643 from the north: bc1_dec00_n (run 126, piece dec00).
 #
 # ---- piece s16000: eof_w16000's metal on south of the data pad to its end pad, and the pad's row ----
 # eof_mrun.py: centre x 8838-8840, 11-14 wide; eof_marm.py v 8838 16040 17270 --w 14: no arm; it crosses the
@@ -8403,7 +8403,8 @@ P 8681,17421:8826,17440
 # poly in the three stripped shots, no hole: no contact; r125_u5.png, 6x); west over the east column and the
 # rail, then south as a column x 8663-8677 to y 17589 (px.py col 8669), with a pad with a contact
 # (8643,17560) on its west flank (eof_cchk -27, 201/200; eof_tee.py v 8663 8677 17530 17586: the one hit).
-# On that pad a thin metal from the north ends (x 8636-8650): not followed, a port at y 17520.
+# On that pad a thin metal from the north ends (x 8636-8650): drawn from y 17520 by run 125, on north by run 126
+# (piece dec00, at the end of this file).
 P 8663,17507:8790,17526
 P 8782,17503:8806,17530
 P 8663,17507:8677,17589
@@ -8455,3 +8456,36 @@ M 8231,17607 x8403 w=14
 P 8214,17590:8248,17624
 C 8231,17607
 P 8226,17555:8242,17595
+
+# ============================================================================================
+# Piece dec00 (run 126, 2026-12-09): eof_w17517 is bc1_dec00_n. The thin metal that ends on the pad
+# (8643,17560) of the NOR u6's second gate is bc1's thin metal x 8642 down column B (bc1: C 8642,14910 and
+# M 8642,14898 y15060, from gate 2's output poly): one metal, 2,650 px, edge lines x 8633 and x 8654, body
+# x 8637-8650, no pad, no contact and no arm between its two end pads (eof_vstrip.py 8643 14600 17575 8;
+# eof_marm.py v 8643 15060 17535 --w 14; eof_greenw.py 8633 8654 14895 17575: no green patch between the
+# lines as wide and as bright as the end pads' holes; strips r126_ta.png .. r126_ti.png, five shots, 3x).
+# It is dark in both metal shots for 14 px or more at fourteen places south of bc1's end, each over a box
+# of column B's units (tl3_thin.py 8637 8650 15050 17545 --thr 176 --min 8). Each was re-read at its own
+# place (tracing guide, trap 27; eof_r126_w.py):
+#   plain, by the metal's own two edge lines on the box's rows in both metal shots, with none there in the
+#     clean shot (eof_r126_w.py --own: 27-45 rows of 35-45, longest run without one 0-5):
+#     y 15268-15312, 15775-15814, 16037-16074, 16144-16179, 16428-16464, 16644-16680, 16754-16788,
+#     17034-17073, 17403-17441;
+#   plain, by the clean shot's protected colour at the centre of the latch copies' node box against the
+#     cell's eighteen copies (eof_copies.py tl1.txt:279: 193-196/167-170/135-137 here, 174-206/152-170/113-139
+#     at the eleven with a metal over them, 61-88/42-58/40-56 at the seven with none), the box being as wide
+#     as the metal (its own lines at the metal's x in the clean shot too): y 15886-15924, 16493-16531;
+#   uncertain (?M), where the box is as wide as the metal and no copy of its build stands in the open:
+#     y 15161-15194 (V's tie box), 15449-15488 (X's tie box), 17203-17246 (the tie box 8628-8662,
+#     17196-17238). Notes, Ambiguity 359.
+# So eof_w17472 = NOR(eof_w17430, bc1_dec00_n): DISPTMG's third term passes eof_w16000 while R8's bits 5,4
+# are 0,0 (bc1's decode; through the three ?M).
+M 8643,15050 y15161 w=14
+?M 8643,15157 y15198 w=14            # over V's tie box (8626-8650, 15160-15187)
+M 8643,15194 y15449 w=14
+?M 8643,15445 y15492 w=14            # over X's tie box (8630-8652, 15455-15490)
+M 8643,15488 y17203 w=14
+?M 8643,17199 y17250 w=14            # over the tie box (8628-8662, 17196-17238)
+M 8643,17246 y17526 w=14
+N M 8643,15100 bc1_dec00_n
+@alias bc1_dec00_n eof_w17517
