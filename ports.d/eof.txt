@@ -286,7 +286,6 @@ clk_lc      M      5553-5567,8067           out  piece en: onto lc2's M 5560,806
 clk_lc      M      5967-5979,6350           out  piece en: onto tl6's M 5972,6193 y6350 (its port at the same place; the wire tl5 called w3505): one net with latch C's enable
 # run 80: pieces s5756, drv1, drv2 (clk_w's driver: the CLK pin through two inverters)
 clk_w      M      6748-6761,17000          out  piece s5756: onto bl0's thin metal (M 6754,16562 y17000; its port at the same place); the driver is south (unit 1 of the cell row by CUDISP)
-clk_w      M      7000,18035-18047         out  piece s5756: the metal on east of the pad (6950,18038), to the end pad (7383,18037) and on to gates under bc1's rail RL3 (seen, not drawn)
 clk            M      7513,18773               in   piece drv2: the pad of trunks' metal (M 8613,18772 x7487; its C 7500,18772)
 vcc            M      6930,18580-18732         -    the upper supply band, drawn only over the row; runs on west and east
 vcc            M      7560,18580-18732         -    the same, east end of the drawn part
@@ -395,3 +394,6 @@ hsw_eq_r3      D      15576-15596,5710         in   piece lw1e: the neck onto rd
 # Run 125: the units u5, u6 at column B's foot
 bc1_dec00_n   M      8636-8650,15055          in   run 126: the thin metal x 8643 down column B (to the pad (8643,17560) of the NOR u6's second gate) onto bc1's thin metal end (8642,15060); the driver is bc1's gate 2
 bc1_dec10_n   P      8494,14860-14879         in   run 127: the row of the pad (8792,14870) (the thin metal x 8795 down column B's east flank to the pad (8837,15823), whose row is nor17's second gate) onto bc1's end of the row (8500,14870); the driver is bc1's gate 3
+# run 130: pieces e1, c7970, pb (clk_w's east branch, drawn from the former port (7000,18041) to bc1's unit under RL3)
+clk_w      P      7745,15861-15877         out  piece pb: bc1's "poly B" west of the pad (7795,15868): on under a thin metal and bc1's rail RL3 (a gate at y 15860-15883 by railprof; bc1's undrawn unit)
+clk_w      P      7745,15643-15661         out  piece pb: the row west of the end pad (7794,15653): on under a thin metal and bc1's rail RL3 (a gate at y 15651-15674 by railprof; the same unit)

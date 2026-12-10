@@ -8607,3 +8607,45 @@ P 8776,14853:8812,14885
 C 8792,14870
 N P 8650,14869 bc1_dec10_n
 @alias bc1_dec10_n eof_w17212
+
+# ================================================================ run 130, piece e1 (2026-12-09)
+# clk_w's east branch (Not done 7(a)), first part: the metal y 18030-18051 on east from the port (7000,18041) to an end
+# pad (7384,18038); the pad's poly row y 18029-18047 east under bc1's rail RL2 (x 7463-7520; field under the rail above and
+# below the row: no transistor) to a pad (7557,18038); a metal east to an end pad (7968,18037).
+M 6995,18041 x7390 w=12
+P 7366,18021:7402,18056                # the end pad (7384,18038)
+C 7384,18038 s=20x20
+P 7398,18029:7545,18047                # the row under RL2
+P 7540,18021:7580,18056                # the pad (7557,18038)
+C 7557,18038 s=20x20
+M 7550,18040 x7975 w=14
+P 7953,18021:7985,18056                # the end pad (7968,18037)
+C 7968,18037 s=20x20
+
+# ================================================================ run 130, piece c7970 (2026-12-09)
+# From the end pad a poly column x 7963-7980 north under three metals of other nets (bl0's rst_ma lies on it for y 17815-17870
+# without a contact) to a pad (7968,17776); a thin metal (edge lines x 7958 / 7981) north, over the east part of the
+# buried-contact box (7932-7975, 16540-16588) of another net without a contact (Ambiguity 262: both edge lines on every
+# row), to a corner (7970,16370), east to x 8012 and north (edge lines x 8001 / 8024; over rst_a's row y 16292-16310
+# without a contact) to an end pad (8011,15868).
+P 7971,18040 y17778 w=17
+P 7954,17759:7986,17794                # the pad (7968,17776)
+C 7968,17776 s=20x20
+M 7970,17782 y16370 x8012 y15862 w=16
+P 7995,15850:8030,15886                # the end pad (8011,15868)
+C 8011,15868 s=20x20
+
+# ================================================================ run 130, piece pb (2026-12-09)
+# bc1's "poly B": the end pad's row y 15861-15877 west under three tracks of other nets (x 7881, 7925, 7968; no pad)
+# through a pad (7795,15868) to x 7745 (port: on west it runs under a thin metal and bc1's rail RL3, bc1's undrawn unit);
+# from the pad a metal x 7795 north over two rows of other nets (bl0_w17687 y 15682-15702, bc1_ld_in1 y 15811-15833; no contact) to an end pad
+# (7794,15653), whose row y 15643-15661 runs west to x 7745 (port: the same unit).
+P 7745,15861:8000,15877
+P 7777,15850:7813,15887                # the pad (7795,15868)
+C 7795,15868 s=20x20
+M 7795,15874 y15648 w=16
+P 7778,15634:7812,15670                # the end pad (7794,15653)
+C 7794,15653 s=20x20
+P 7745,15643:7782,15661
+N P 7760,15869 clk_w
+N P 7760,15652 clk_w
