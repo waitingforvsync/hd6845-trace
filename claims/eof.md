@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | mattgodbolt |
 | Claimed | 2026-12-09 18:30 -0600 |
-| Region | 8200-8600 x 17550-17670; 8770-9000 x 14850-15840; 8820-8855 x 16000-17320 |
-| What | eof run 125, a wiring batch on DISPTMG's open inputs: eof_w17472's west leg from its port (8234,17560) to its driver; eof_w17212's row west of (8990,15822) and the thin metal x 8792 to its driver; eof_w16000's track x 8838 south of (8838,16030) |
+| Region | 8200-8600 x 17550-17670; 8770-9000 x 14850-15840; 8820-8855 x 16000-17320; 8490-8870 x 17230-17620 |
+| What | eof run 125, a wiring batch on DISPTMG's third input: eof_w16000's metal to its end, the two units of column B's foot between the two metals of track x 8838, and eof_w17472 from their output to the DISPTMG NOR |
 | Branch | eof |
 | Status | tracing |
