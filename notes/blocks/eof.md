@@ -216,9 +216,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   file are plain metal**, each read at its own place: the strap of cell `eof_ld` over the box north of its
   gate, in each of the left array's fourteen rows (the metal's two edge lines run on over the box in chip 2 in
   every row; no pad, and no contact is read: Ambiguity 152), and the corner (7014,16262) of `eof_w15998`'s
-  metal, between the inverter's output and the bus metal to those fourteen gates (the metal's south edge line
-  runs across the corner in both chips where two metals would leave bare ground; Ambiguity 138 for what is
-  not explained there). No connection changed; `eof_w15998` = NOT `eof_w15781` stays marked by the
+  metal, between the inverter's output and the bus metal to the gates of rows s0-s6 (on the corner's rows the
+  dark line is the one bar of the poly edge beneath, not a metal's edge line, and the arm's own edge line
+  stops at the inner corner; Ambiguity 138 for what is not explained there). No connection changed; `eof_w15998` = NOT `eof_w15781` stays marked by the
   inverter's ties (Ambiguities 136, 137).
 - Review of run 129: round 152 (full: no findings that change a connection; two corrections to the notes:
   what the south edge line at the corner excludes, and what the green strip beside the box is).
@@ -11803,7 +11803,8 @@ Views: `r129_b0.png` (3x, four shots), `r129_b2.png` (3x, the whole strap with t
 **Piece `corner`: the corner (7014,16262) of `eof_w15998`'s metal** (x 6999-7017, y 16254-16270; was `?M
 6999,16262 x7017 w=13`, Ambiguity 138, drawn uncertain by review round 43). The thin metal from the upper
 inverter's output pad runs south on x 7014 and turns west there into the bus metal y 16254-16270 that leads
-to the left array's fourteen gates; at the corner neither chip passes the metal test for 14 px (x 7001-7015
+to the gates of the left array's rows s0-s6 (seven of the fourteen `eof_ld` transistors; `eof_w16218` has
+the other seven); at the corner neither chip passes the metal test for 14 px (x 7001-7015
 on row 16262: `tl5_tracks.py h 16262 6900 7040`, run 36), where the corner lies over the west edge of the
 lower unit's poly column. Read again:
 
@@ -11856,8 +11857,8 @@ lower unit's poly column. Read again:
 
 Views: `r129_a1.png` (4.4x, brightened, four shots), `r129_a2.png` (4x, with the trace, two shots).
 
-What it means: nothing new in logic. The wire from the upper inverter's output row to the fourteen gates of
-the left array's rows has no uncertain item; the inverter's own equation is marked by its ties as before.
+What it means: nothing new in logic. The wire from the upper inverter's output row to the seven gates of
+the left array's rows s0-s6 has no uncertain item; the inverter's own equation is marked by its ties as before.
 
 ## Ports
 
@@ -13393,7 +13394,7 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
     round 152 measured both independently); and the bus metal's south edge line is found on every column
     across the corner in both metal shots where the clean shot has none (weaker: it excludes bare ground
     between two ends, not two ends whose edge lines touch). (The bus
-    metal's other end is known since run 37: the gates of the fourteen transistors of cell `eof_ld`; it has
+    metal's other end is known since run 37: the gates of seven of the transistors of cell `eof_ld`, rows s0-s6; it has
     no driver of its own.) **Still not explained**: the red-brown shoulder x 7009-7013, y 16257-16263 in
     both chips, east of the bar. A hairline break inside the bar itself (5 px) is not excluded by a line.
 139. **Two metals over the two output rows without contact** (pieces `u15960`, `u16175`; traps 13, 22; no `?`
