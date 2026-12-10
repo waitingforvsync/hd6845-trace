@@ -159,7 +159,7 @@ M 6727,4870 y4996 w=49
 # ===== Piece 4 (2026-11-17): the latch at x 7760-8250, y 5960-6300 (two cross-coupled gates
 # ===== with their loads), its five lines in and two out.
 #
-#   tc2_sr_q   = NOR(tc2_sr_q_n, tc2_sr_c, ck_out AND cdp1_lw1)
+#   tc2_sr_q   = NOR(tc2_sr_q_n, rst_c, ck_out AND cdp1_lw1)
 #   tc2_sr_q_n = NOR(tc2_sr_q,             ck_out AND tc2_sr_s)
 #
 # Build: one diffusion x 7977-8073 (its west 47 px in the open, the rest under the ground
@@ -260,7 +260,7 @@ B 7973,6090:8006,6122
 M 7922,6100 y6400 w=18
 N M 7922,6300 tc2_sr_q
 
-# --- row C (tc2_sr_c): pad (7880,6155), poly east y 6137-6163 across the open strip only; it
+# --- row C (rst_c): pad (7880,6155), poly east y 6137-6163 across the open strip only; it
 #     ends at x 8036 over field (pink under the rail west of the ground box). Metal from the pad
 #     south to the pad (7880,6368) on the top line of cdp2's channel 2 (poly y 6358-6376), which
 #     runs from the pad (7490,6367) east past x 8250 (g1_crow.png 1.5x, both stripped shots; to
@@ -276,7 +276,7 @@ P 7495,6367 x8250 w=18
 P 7478,6353:7510,6381
 C 7490,6367
 M 7498,6370 x6400 w=20
-N P 7700,6367 tc2_sr_c
+N P 7700,6367 rst_c
 
 # --- row E (tc2_sr_s): pad (7790,6258), poly east y 6228-6250, ends at x 8072. Metal from the
 #     pad south past y 6400 (follower: end (7791,6958)).
@@ -529,7 +529,7 @@ N M 7749,5900 ral_stb
 #   - poly west along y 6140-6160 to x 7745, south along x 7745-7765 under the wide metal to
 #     y 6335, west along y 6315-6335 (e_p9a.png, e_p9b.png 4.2x, e_p10a.png second tile: the
 #     corner) to the pad (7530,6324) (e_p10a.png third tile: contact);
-#   - metal x 7522-7544 south over tc2_sr_c's row y 6367 (no pad there: run 2, g1_cpadw.png)
+#   - metal x 7522-7544 south over rst_c's row y 6367 (no pad there: run 2, g1_cpadw.png)
 #     past y 6400.
 P 7776,5702:7812,5736
 C 7791,5718
@@ -633,7 +633,7 @@ N M 7661,6300 tc1_ns3
 #   - metal west along y 6274-6292 (follow.py 7310 6284 W: end (6834,6280); tc2_runs.py row
 #     6284: edges of the polys underneath only) to
 #   - the pad (6840,6282) (r89_wend.png 4.3x four shots: ring, bright centre; the metal ends);
-#   - poly south x 6835-6851 under ral_stb's and tc2_sr_c's metals, past y 6400 (px.py rows
+#   - poly south x 6835-6851 under ral_stb's and rst_c's metals, past y 6400 (px.py rows
 #     y 6340, 6398, 6440: still there at y 6440).
 P 8230,5246:8268,5279
 C 8248,5262
@@ -693,7 +693,7 @@ P 8290,4850 x8352 w=20
 #   - pad (6404,6107) (p6404.png 3.6x, four shots: ring, bright centre in both metal shots,
 #     hole in the pad): the metal ends on it;
 #   - poly south x 6395-6415, in the open to y 6190 (orange-brown in both metal shots), then
-#     under the ground metal y 6198-6243, ral_stb's metal y 6316-6340 and tc2_sr_c's metal
+#     under the ground metal y 6198-6243, ral_stb's metal y 6316-6340 and rst_c's metal
 #     y 6360-6380, past y 6400. No contact to any of the three: textmap.py 6376 6186 6432 6256
 #     and 6384 6300 6426 6390 (each metal bright B-E across the poly between the poly's two
 #     edge lines in both chips, no ring; the clean shot poly-coloured 3-A with no hole; the

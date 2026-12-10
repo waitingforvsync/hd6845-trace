@@ -1334,7 +1334,7 @@ True after run 7 (2026-12-10), in the order that would pay most.
 2. With `_mb` on vss ("Run 7", G5) the reset clears the master through `rst_cnt`'s transistor, and the master's
    feedback device is the slave's build (gate on vss): AMB-002 decides whether those two devices conduct, and so
    whether master and slave are static. The 28 names `<bit>_mb` are aliases of vss: the refresh retires them. Not
-   simulated; `ur`'s reset lines (`sl_gab`, `c4l_gab`) do the same in `sl` and `c4l`.
+   simulated; `ur`'s reset lines (`sl_gab`, `rst_c`) do the same in `sl` and `c4l`.
 3. The carry-in of each counter's bit 0 (`rc_ci`, `hc_ci`, `hsw_ci` with A1; in `ur` the chain poly of `sl0` and
    `c4l0`): it is the count enable, so its source says when a step pulse counts and when it only reloads.
 4. **R63 for the thin line x 12767-12782**: its stretch over `mgate`'s box (12755-12782 x 10047-10068) in each of the

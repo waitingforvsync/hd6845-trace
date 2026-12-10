@@ -6602,8 +6602,8 @@ D 13512,3704:13638,3740                # cell 3 (tan x 13544, 13586-13592, 13628
 # ================================================================ run 96, pieces gw13945, gw13468 (2026-12-05)
 # What makes gate A of the two node gates (Not done item 1 (a) after run 95): the cell's west gate, the node
 # gate's build mirrored, under the upper rail west of the west VSS box:
-#   eof_w13945 = NOT(eof_w13913 | (eof_w13773 & rst_lat))        cell 4
-#   eof_w13468 = NOT(eof_w13436 | (eof_w13296 & cdp4_w10808))    cell 3
+#   eof_w13945 = NOT(rst_c | (eof_w13773 & rst_lat))        cell 4
+#   eof_w13468 = NOT(rst_c | (eof_w13296 & cdp4_w10808))    cell 3
 # each marked by its own load's tie (Ambiguity 306). Under the rail one band: diff A with its own contact to the
 # rail, gate X, diff B, gate R2 (cdp4's second column of rst_lat; cell 3: cdp4_w10808), the node. The active area
 # reaches north of the rail to y 3708 (X and R2 are 79 wide). The node goes north to a buried-contact box with a
@@ -6639,7 +6639,7 @@ M 13773,3676 y3700 w=28                # the pad's metal
 # (run 96's stub of the thin metal east of the pad, M 13776,3700 x13806 w=12, is replaced by run 97's piece m13773: the metal is 18 wide, y 3695-3713)
 P 13817,3670:13838,3736                # rst_lat's second column from cdp4's port (13822,3675): orange x 13819-13840 at y 3728
 P 13826,3728:13843,3792                # and under the rail (salmon x 13827-13842) to its foot y ~3792
-N P 13914,3660 eof_w13913
+N P 13914,3660 rst_c
 N P 13785,3730 eof_w13773
 N P 13828,3700 rst_lat
 # --- piece gw13468: cell 3 = cell 4 at -477
@@ -6668,15 +6668,15 @@ M 13296,3676 y3700 w=28
 # (run 96's stub M 13299,3700 x13329 w=12: replaced by run 97's piece m13296)
 P 13340,3670:13361,3736
 P 13349,3728:13366,3792
-N P 13437,3660 eof_w13436
+N P 13437,3660 rst_c
 N P 13308,3730 eof_w13296
 N P 13351,3700 cdp4_w10808
 # --- run 96, review round 115 (2026-12-05): one finding, checked in the photos and confirmed: the west gate has a
 # THIRD pull-down. The node gate's second way out (the west pad of the metal y 3883, its foot, a poly column north)
 # is the gate of a transistor between diff A's neck (vss) and a diffusion wire that runs east under tl4_w5068's
 # thin metal into the west gate's node (the "west end" of the lobe drawn before the review was that wire's end):
-#   eof_w13945 = NOT(eof_w13913 | (eof_w13773 & rst_lat) | eof_w13995)        cell 4
-#   eof_w13468 = NOT(eof_w13436 | (eof_w13296 & cdp4_w10808) | eof_w13519)    cell 3
+#   eof_w13945 = NOT(rst_c | (eof_w13773 & rst_lat) | eof_w13995)        cell 4
+#   eof_w13468 = NOT(rst_c | (eof_w13296 & cdp4_w10808) | eof_w13519)    cell 3
 # the gate's net is the node only through the tab of the node gate's load tie (Ambiguity 303)
 D 13757,3776:13768,3826                # cell 4: diff A on south out of the rail as a neck (plain 163/117/80 .. 160/135/84 at x 13759-13762, y 3808 in chip 2's metal shot; clean tan at x 13762 to y 3795)
 D 13757,3822:13777,3850                # cell 4: wider under tl4_w5068's thin metal (clean tan x 13758-13776 at y 3834-3838; no hole)
@@ -6758,7 +6758,7 @@ M 13545,3704 x13693 w=18
 @alias eof_w13647 eof_w13296
 # ================================================================ run 98, pieces y13913, y11197, c13610, c14088 (2026-12-05)
 # The sources of gate Y and gate C of tr1's cells 4 and 3 (Not done item 1 (a) after run 97): three nets, wiring only.
-#   gate Y of cell 4 (eof_w13913) and of cell 3 (eof_w13436) are ONE net (and by position cells 2 and 1 hang on it too): a
+#   gate Y of cell 4 and of cell 3 are ONE net (rst_c) (and by position cells 2 and 1 hang on it too): a
 #     metal track from a pad (13909,3461) west along y 3463, north on x 13172, west along y 3376 to an end pad (11652,3376),
 #     a poly row under the wide band to a pad (11197,3376), a metal south on x 11198 to y 6305 and west to a pad (11025,6325),
 #     whose poly joins a row that goes on west (port: not followed; no driver yet);
@@ -6787,9 +6787,8 @@ C 12478,3375 s=12x12                   # the same picture; hole x 12470-12484, y
 P 12473,3385:12491,3650                # its column south (px.py col 12480 3385 3700 5): port at y 3650
 P 11633,3361:11671,3392                # the end pad's head
 C 11652,3376 s=12x12                   # bright centre and crescent in a ring in both metal shots; hole x 11644-11660, y 3368-3384 in the clean shot
-N M 13600,3463 eof_w13913
-N P 13436,3600 eof_w13436
-@alias eof_w13913 eof_w13436
+N M 13600,3463 rst_c
+N P 13436,3600 rst_c
 # --- piece y11197: the same net on west and south: the row under the wide band, the pad (11197,3376), the metal x 11198
 P 11215,3367:11640,3383                # the poly row: open x 11614-11637 (orange in both metal shots) and x 11221-11287, salmon under the band x 11290-11608 (tl5_tracks.py rows row 11150 11660 5 3376); no hole under the band (eof_hgreen.py 3366 3388 11150 11640)
 P 11186,3361:11219,3388                # the west pad's head
@@ -6798,8 +6797,8 @@ M 11198,3364 y6305 x11022 w=18         # the metal south: edge lines x 11187 / x
 M 11027,6305 y6334 w=28                # its foot south onto the pad (chip 1's metal shot: ring, bright centre (11018-11028, 6320-6330), crescent north-east; chip 2 has a dark blot over the whole pad)
 P 11014,6309:11042,6348                # the pad's head (clean shot: edges x 11012-11014 and x 11044-11046, top y 6306-6308)
 C 11025,6325 s=12x12                   # hole x 11018-11032, y 6318-6332 in the clean shot (neutral to green, 154-181/158-174/94-105)
-P 11019,6340:11036,6368                # its poly south into the east end of the poly row y 6360-6378 (review round 118: orange to y 6372, ground from y 6384); the row is drawn on west by run 99 (piece c8250): tc2's tc2_sr_c
-N M 11198,5000 eof_w13913
+P 11019,6340:11036,6368                # its poly south into the east end of the poly row y 6360-6378 (review round 118: orange to y 6372, ground from y 6384); the row is drawn on west by run 99 (piece c8250): tc2's rst_c
+N M 11198,5000 rst_c
 # --- piece c13610: gate C of cell 3 from cell 1
 P 13601,3497:13618,3662                # gate C's column north from run 95's port to the row (px.py col 13608 3484 3664 4: salmon under the metals y 3594, y 3550, orange between; north end y ~3496)
 P 13400,3498:13618,3515                # the row west under the east piece of the track y 3506 (salmon x 13424-13604: tl5_tracks.py rows; no green patch: eof_hgreen.py 3496 3516 13405 13630), open x 13408-13418
@@ -6819,11 +6818,11 @@ P 12901,3535:12929,3565                # the west end pad's head
 C 12910,3549 s=12x12                   # bright centre x 12905-12914 in both metal shots; hole x 12904-12918, y 3543-3557 in the clean shot
 P 12906,3558:12924,3676                # its column south (px.py col 12912 3500 3720 5) to the north band of cell 2's box: port
 N M 13200,3550 eof_w14088
-# ===== run 99 (2026-12-05): gate Y's driver. eof_w13913 is rst_c, and so are tc2_sr_c and c4l_gab =====
-# The poly row that run 98's column (11019-11034, 6340-6362) joins is the row tc2 drew as tc2_sr_c (the clear of
+# ===== run 99 (2026-12-05): gate Y's driver. gate Y's wire is rst_c, and so are the HSYNC latch's clear and c4l's pass-gate line (three names until the refresh of 2026-12-10) =====
+# The poly row that run 98's column (11019-11034, 6340-6362) joins is the row tc2 drew as rst_c (the clear of
 # the HSYNC latch tc2_sr) to its port (8250,6367). West of tc2's other port (6400,6370) its metal ends on a pad
 # (6186,6370); a poly row goes on to a pad (5711,6370), where two metals leave: one west along y 6371 to a corner
-# (4929,6371) and north onto tl4's thin metal of c4l_gab, one south on x 5713 onto lc1's metal of rst_c (gate 7's
+# (4929,6371) and north onto tl4's thin metal of the 4-bit counter's pass-gate line, one south on x 5713 onto lc1's metal of rst_c (gate 7's
 # output, lc1's port (5713,6900)). Four wiring pieces, no transistor, no uncertain item.
 # --- piece c8250: the row from tc2's port east to run 98's column
 P 8244,6360:11036,6378                 # poly row, edge lines y 6354-6361 and y 6378-6385 in both metal shots (eof_edges.py v X 6340 6395 at X = 8310, 9000, 9620, 10020, 10610, 10700); one straight row, no step (st_m.png, st_c.png); no sample of eof_rowpoly.py 6357 6378 7900 11044 4 reads field or pink; 34 metals cross it without a hole (xfield.py 8240 6340 11040 6392 --rows 6368: 39-50); no branch (eof_tee.py h 6357 6378 8240 11016: two hits under wide rails, an orange tint of the clean shot's field with no outline, field in chip 2's stripped shot: review round 119)
@@ -6838,12 +6837,9 @@ C 5711,6370 s=12x12                    # ring and bright centre x 5707-5716 in b
 # --- piece c5713: pad A's metal south onto lc1's rst_c
 M 5713,6364 y6906 w=16                 # thin metal x 5705-5721 (bright body x 5707-5718 at eleven cuts: eof_xw.py v 5713 ...) south from pad A over nine poly rows to lc1's M ... x5713 y6900 (port rst_c (5713,6900)); no stretch of 20 px without metal in both chips, no green under it (tl5_tracks.py v 5713 6376 6910)
 N M 5713,6600 rst_c
-# --- piece c4929: pad A's metal west to the corner (4929,6371) and north onto tl4's c4l_gab
+# --- piece c4929: pad A's metal west to the corner (4929,6371) and north onto tl4's rst_c
 M 5717,6371 x4929 y6344 w=16           # metal y 6363-6379 west 790 px (no stretch of 20 px without metal, no green but pad A's hole: tl5_tracks.py h 6371 4915 5725); from x 5020 to the corner it lies on ur's poly row of lc_step without a contact; at the corner north as the thin metal x 4922-4936 into tl4's M 4967,5984 x4929 y6350 below its pad (4929,6323): ONE shallow bar y 6354-6361 across the leg (minimum 92-95 / 80-89 at y 6357: px.py col 4929 6338 6366 1; the poly row's north edge beneath), pink protected field under the leg in the clean shot (k1.png)
-N M 5300,6371 c4l_gab
-@alias rst_c tc2_sr_c
-@alias rst_c c4l_gab
-@alias rst_c eof_w13913
+N M 5300,6371 rst_c
 # ================================================================ run 100, pieces g13041, gw12990, ge13170 (2026-12-05)
 # tr1's cell 2 (Not done item 1 (b) after run 99): the cell of runs 95-97 a third time, 955 px west of cell 4
 # (dbus_localmatch.py 13740 3700 13960 3920 -954 0 8: -955,0, 0.89 in the metal shot, 0.93 in the clean shot):
@@ -7521,7 +7517,7 @@ N M 8000,14743 lc2_w8907
 #     x 9896-9904; the row ends as a cap at x 9876-9882, short of the rail's contact box): a pull-down gated
 #     by the clear. That unit is not drawn: port at x 9930.
 P 10065,16865 x9930 w=18
-# --- piece clr14699 (Not done item 3c: the clear bc2_w15565 of bc2's latch copy b, the latch that takes R6's
+# --- piece clr14699 (Not done item 3c: the clear rst_c of bc2's latch copy b, the latch that takes R6's
 #     match): line y 14699 of the same bus, the line next north of piece bus14742's and of the same build.
 #     busl's row of rst_c (P 6420,14697 x7550) runs on east (y 14688-14706) under the wide verticals x 7488-7537
 #     and x 7662-7710 (field: railprof.py) to a pad with a contact (7836,14697); the line's western metal
@@ -7532,7 +7528,6 @@ P 10065,16865 x9930 w=18
 #     no branch: eof_tee.py), to a pad with a contact (10135,14695); a metal east on y 14700 to a corner
 #     (10224,14700) and south on x 10224, 820 px without a bar, onto bc2's metal M 10226,15515 y15580 of the
 #     clear's pad (10226,15565). Wiring only.
-@alias rst_c bc2_w15565
 P 7540,14697 x7830 w=18                # busl's row on east from its drawn end x 7550
 P 7818,14683:7858,14712                # the line's west end pad
 C 7836,14697

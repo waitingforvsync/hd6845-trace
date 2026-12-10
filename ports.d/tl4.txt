@@ -24,7 +24,7 @@ rst_ck       P  4250,5621-5641  ?    the row y 5631 (rst_ck), across the whole s
 tc1_o3527   P  4250,5708-5727  ?    the row of the pad (4497,5720), the south end of the jumper x 4497: on west
 rcs_x1      M  4250,5889-5901  in   tl3's metal of its latch C's clear (rcs_x1), east to the pad (4629,5891)
 tl3_w3982   M  4250,5933-5945  ?    the metal of the pad (4583,5936), on west
-c4l_gab   P  4250,6313-6333  ?    the row of the pad (4929,6323), on west
+rst_c   P  4250,6313-6333  ?    the row of the pad (4929,6323), on west
 
 # East side (x 4967)
 sl_eq_r5_n   P  4967,2542-2560  ?    the row of the pad (4908,2551), the east end of bus line 1
@@ -43,7 +43,7 @@ rcs_mv      P  4967,5708-5728  out  the row y 5718's east piece, from the pad (4
 bd1_n2   P  4967,5752-5772  in   the row of the pad (4626,5762) at the south end of the metal x 4538/4583 (bd1_n2)
 rcs_x1      P  4967,5880-5900  out  the row of the pad (4629,5891): rcs_x1, tl5's bus line x 5107
 tl3_w3982   P  4967,5926-5946  ?    the row of the pad (4583,5936): tl5's bus line x 5063
-c4l_gab   M  4967,5977-5991  ?    tl5's thin metal (the clear of its latch c), in along y 5984
+rst_c   M  4967,5977-5991  ?    tl5's thin metal (the clear of its latch c), in along y 5984
 vss         M  4967,5891-5942  -    tl5's rail RC, turned west (top edge y 5891); it turns south at x 4841-4888
 vss         M  4967,2938-2997  -    RA's supply: the wide foot (y 2938-2997), on east
 
@@ -52,7 +52,7 @@ vss         M  4910-4967,2500  -    RA's supply: the vertical x 4949-4995 and th
 tl4_w4068   P  4534-4550,2500  ?    the poly column north of pad E (4539,2768), on north under the wide band to y ~2165
 
 # South side (y 6350)
-c4l_gab   M  4922-4936,6350  ?    the thin metal x 4929, on south past its pad (4929,6323)
+rst_c   M  4922-4936,6350  ?    the thin metal x 4929, on south past its pad (4929,6323)
 vss         M  4667-4715,6350  -    RA's leg, on south
 vcc         M  4754-4801,6350  -    RB's leg, on south
 vss         M  4841-4888,6350  -    RC's leg, on south

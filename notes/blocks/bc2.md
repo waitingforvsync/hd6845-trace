@@ -135,7 +135,7 @@ across them in the clean shot are the gaps between metals). **b's inputs are not
 |---|---|---|---|---|
 | `bc2_w15388` data (inverter and upper AND) | master 4452-4470 | y 15381-15399 (`px.py col 10420`) | round, (10352,15388) | metal x 10353 south (not followed); the pad is NOT on the horizontal metal y 15392 just east of it (x 10374-10384 reads as poly under oxide: R+G ~270 like the bare row at x 10462-10480, metal 320-400) |
 | `bc2_w15432` enable (both ANDs) | 4492-4510 and 4708-4728 | y 15423-15441 and 15640-15658 (`px.py col 10466` acid) | (10441,15432), (10441,15650) | one metal x 10441 from y 15418 south past both pads, on south beyond y 15718 (not followed) |
-| `bc2_w15565` clear | 4625-4643 | y 15555-15573 (`col 10300`) | (10226,15565), x 10212-10246 | metal x 10226 north (not followed); it ends on the pad |
+| `rst_c` clear | 4625-4643 | y 15555-15573 (`col 10300`) | (10226,15565), x 10212-10246 | metal x 10226 north (not followed); it ends on the pad |
 | `bc2_w15607` lower gate's node (output) | 4668-4688 (buried contact at x 10492 in the cell) | y 15599-15617 | (10267,15607), x 10250-10288 | metal x 10267 from the north (crosses the clear row with no contact) ends on it |
 
 The upper gate's node (`bc2_w15476`, the cell's stub x 10473-10516, y 15467-15487) ends in a rounded
@@ -157,7 +157,7 @@ previous drawing, one metal y 15180-15665, joined them).
 Equations (`unsure.py --equations`: the inverter FIRM, the two gates DEPENDS only by feedback, as for a):
 - `bc2_w15352` = NOT `bc2_w15388`
 - `bc2_w15476` = NOT( `bc2_w15388` AND `bc2_w15432` OR `bc2_w15607` )
-- `bc2_w15607` = NOT( `bc2_w15565` OR `bc2_w15432` AND `bc2_w15352` OR `bc2_w15476` )
+- `bc2_w15607` = NOT( `rst_c` OR `bc2_w15432` AND `bc2_w15352` OR `bc2_w15476` )
 
 Sizes: the cells' (the master's). Checked against unit a rather than drawn anew: per transistor, the
 normalised correlation of a 100x60 patch around each of b's 11 gates with the same patch of unit a
@@ -1741,7 +1741,7 @@ Round 18: no findings that change a connection.
   (port (9228,16100) `in` stands; port (9228,16160) is `out`: the metal runs on south to a tap pad (9227,16735) and
   a pad (9509,17689), drawn by `eof`). "North of here it turns west at y 15826" is right for 130 px only: the metal
   then runs north on the track x 9099 to line y 14742 of `bc1`'s 13-line bus.
-- **`bc2_w15565`, the clear of latch unit b, is `rst_c`** (run 108): from the pad (10135,14695), the east end of
+- **the wire `bc2` called w15565, the clear of latch unit b, is `rst_c`** (run 108): from the pad (10135,14695), the east end of
   the poly row y 14696 whose west end is the pad (9092,14697); that row is drawn now.
 - **`bc2_m15997`, the enable of the pair under the W rail, is `eof_w16040` = NOT `ck_out`** (run 110): the port
   M (9312,16250) is met by `eof`'s metal, the bus line y 17866's second metal from the pad (9553,17866); the pair's

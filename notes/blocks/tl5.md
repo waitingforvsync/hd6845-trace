@@ -58,7 +58,7 @@ tl5_w4027 = NOT( tl5_w3680 AND tl4_w4068  OR  tl5_w4160 )            firm (run 4
 tl5_w4160 = NOT( rst_a  OR  tl4_w4068 AND tl5_w3841  OR  tl5_w4027 )   firm (run 4)
 tl5_w4318 = NOT tcw_m6320                                            firm
 tl5_w4503 = NOT( tcw_m6320 AND tl3_e4243  OR  tcw_c )            firm (run 4)
-tcw_c = NOT( c4l_gab  OR  tl3_e4243 AND tl5_w4318  OR  tl5_w4503 )   firm (run 4)
+tcw_c = NOT( rst_c  OR  tl3_e4243 AND tl5_w4318  OR  tl5_w4503 )   firm (run 4)
 ras_o0_alt2 = NOT tl5_w4503                                            firm (run 3: the load's tie read at its own place)
 tl5_w4937 = NOT tl4_w4068                                            firm likewise
 ```
@@ -72,7 +72,7 @@ tl5_w4937 = NOT tl4_w4068                                            firm likewi
   (`tl5_w3680`: the track T8 joins a's output pad to b's data pad), cleared by the same
   `rst_a` (one metal, T0, with both clear pads). Output `tl5_w4160`.
 - **Latch c** (y 4297-4757): open while `tl3_e4243` is high, takes `tcw_m6320`, cleared by
-  `c4l_gab`. Output `tcw_c` and inverse output `tl5_w4503` both leave the strip east.
+  `rst_c`. Output `tcw_c` and inverse output `tl5_w4503` both leave the strip east.
 
 - **The NOR** (y 3142-3352) takes latch b's output (`tl5_w4160`, by the track T9) and latch a's
   inverse output (`tl5_w3550`, by T8): `tl5_w3245` is high only while b's output is low and a's
@@ -273,7 +273,7 @@ those listed):
 | T5 x 5451 | y 2888-3257 | (5452,2900), (5452,3245) | `tl5_w3245` |
 | T5 | y 3450-5771 | (5452,3461), (5451,5759) | `rc_eq_r7` |
 | T6 x 5494 | y 2973-3734 | (5494,2985), (5494,3505), (5494,3722) | `clk_lc` |
-| T6 | y 3860-5423 | (5492,3872), (5492,4590), (5493,5411) | `c4l_gab` |
+| T6 | y 3860-5423 | (5492,3872), (5492,4590), (5493,5411) | `rst_c` |
 | T7 x 5538 | from the arm at y 2769 to y 4992 | (5452,2767), (5538,3982), (5538,4200), (5538,4980) | `tl4_w4068` |
 | T8 x 5581 | y 2843-3125 | (5580,2855), (5580,3113) | `tl4_w3113` |
 | T8 | y 3278-3562 | (5580,3290), (5580,3550) | `tl5_w3550` |
@@ -283,7 +283,7 @@ those listed):
 | T9 | y 4425-5501, a corner (5625,5501) and west | (5623,4437), (5493,5500) | `tl4_w5068` |
 | T10 x 5667 | from the strip's east edge along y 3650-3668 to a corner (5668,3659), south to y 4407 | (5665,4395) | `tcw_m6320` |
 | T10 | y 4468-5545, a corner (5667,5545) and west | (5666,4480), (5538,5544) | `tc1_o3527` |
-| x 5189 | y 5399-5982, a corner (5189,5982) and west out of the strip | (5190,5411) | `c4l_gab` |
+| x 5189 | y 5399-5982, a corner (5189,5982) and west out of the strip | (5190,5411) | `rst_c` |
 | x 5627 | from the pad (5493,5674) east along y 5676, a corner (5627,5676), south, a corner (5627,6150), east | (5493,5674), (5667,6150) | `ck_out` |
 
 T1 (`res_b`) and T2 (`lpstb_b`) are `trunks`' (to their pads (5190,6065) and (5232,6105)); T7 ends on
@@ -400,7 +400,7 @@ east under RC, the metal x 5189 and the tracks. None crosses a diffusion.
 
 | Row | West | East end | Then | Net |
 |---|---|---|---|---|
-| y 5402-5421 | starts on a pad (5190,5411), the north end of the metal x 5189 (bare ground north and west of the pad) | pad (5493,5411), the south end of T6's lower piece (bare ground south and east) | the metal x 5189 south to a corner (5189,5982), west along y 5975-5989 out of the strip (`follow.py 5187 5500 S`: on to (4924,5992), south, east along y 6370) | `c4l_gab` (latch c's clear) |
+| y 5402-5421 | starts on a pad (5190,5411), the north end of the metal x 5189 (bare ground north and west of the pad) | pad (5493,5411), the south end of T6's lower piece (bare ground south and east) | the metal x 5189 south to a corner (5189,5982), west along y 5975-5989 out of the strip (`follow.py 5187 5500 S`: on to (4924,5992), south, east along y 6370) | `rst_c` (latch c's clear) |
 | y 5447-5467 | edge | pad (5538,5457) | metal east, corner (5581,5457), north as T8's south piece to its north pad (5580,4521); that pad's row east along y 4510-4530 out of the strip | `c4l_l3` |
 | y 5490-5510 | edge | pad (5493,5500) | metal east, corner (5625,5501), T9's south piece north to its pad (5623,4437); row east along y 4427-4447 out of the strip | `tl4_w5068` |
 | y 5534-5553 | edge | pad (5538,5544) | metal east, corner (5667,5545), T10's south piece north to its pad (5666,4480), which lies on the strip's east edge (x 5650-5690); its poly leaves east | `tc1_o3527` |
@@ -565,7 +565,7 @@ lies outside it).
 | `clk_lc` | poly | (4967, 2975-2994) | ? | latch a's enable (T6) |
 | `clk_lc` | poly | (5683, 3712-3732) | ? | latch a's enable: the row of its second pad runs on east |
 | `tcw_m6320` | metal | (5683, 3650-3668) | in | latch c's data: T10's north piece leaves east |
-| `c4l_gab` | poly | (5683, 3862-3882) | ? | latch c's clear: the row from the north pad of T6's lower piece |
+| `rst_c` | poly | (5683, 3862-3882) | ? | latch c's clear: the row from the north pad of T6's lower piece |
 | `tl5_w4503` | poly | (5683, 4580-4600) | out | latch c's inverse output |
 | `tcw_c` | poly | (5683, 4623-4643) | out | latch c's output |
 | `ras_o0_alt2` | poly | (5683, 4798-4818) | out | inverter 1's output |
@@ -591,7 +591,7 @@ lies outside it).
 | `tl3_w3982` | poly | (5053-5073, 6350) | ? | the same line, bus line x 5063 |
 | `vss` | metal | (4967, 5892-5942) | - | RC, turned west; vss by structure only (north edge y ~5892: run 7) |
 | `vss` | metal | (5081-5127, 2505) | - | RC's north end, on the lower edge of the wide metal band y 2180-2500 (not drawn by any block) |
-| `c4l_gab` | metal | (4967, 5975-5989) | ? | latch c's clear: from T6's lower piece by the row y 5411 and the metal x 5189 |
+| `rst_c` | metal | (4967, 5975-5989) | ? | latch c's clear: from T6's lower piece by the row y 5411 and the metal x 5189 |
 | `rst_a` | poly | (5140-5160, 6350) | ? | the clear of latches a and b: bus line x 5150 from T0's south pad |
 | `res_b` | poly | (5182-5202, 6350) | in | bus line x 5193 from `trunks`' pad |
 | `lpstb_b` | poly | (5227-5247, 6350) | in | bus line x 5237 from `trunks`' pad |
@@ -930,7 +930,7 @@ From `tl6`: latch c's outputs reach `ras_o0_alt2` (through its inverter) and `tc
 - `c4l_l3` (NOT `tl4_w4243`); the wire `tl5` called w5500 = `tl4_w5068` (NOR(`tl4_w4545`,
   `tl4_w4850`)); the wire `tl5` called w5674 = `ck_out`; this file's bus line x 5717 is `rcs_mv`; the bus line x 5412 of tl5 = `bd1_n2`.
 - The bus line x 5107 is `rcs_x1` (renamed 2026-11-19); `tl3_w3982` (bus line x 5063) comes from a pad (4583,5936)
-  and a metal on west along y 5939; `c4l_gab`'s metal x 5189 / y 5982 turns south at x 4929 to a pad
+  and a metal on west along y 5939; `rst_c`'s metal x 5189 / y 5982 turns south at x 4929 to a pad
   (4929,6323) and a row on west.
 - Geometry only: RC's turned rail `M 5127,5912 x4967 w=60` and the port `vss M 4967,5912` give
   y 5882-5942; its top edge is y 5891. The comment at the row y 2930-2950 ("no metal over the row at
@@ -944,7 +944,7 @@ From `tl6`: latch c's outputs reach `ras_o0_alt2` (through its inverter) and `tc
 
 - `rst_a` (the clear of four latches) is a buffered copy of the reset
   NOR(`lpstb_b`, `res_b`) (`rst_a`); `rcs_x1`'s driver is `lc1`'s gate 2 (`eof` run 2).
-- This file's clear of latch c is also the 4-bit counter's pass-gate line `c4l_gab`; `tl3_w3982` is
+- This file's clear of latch c is also the 4-bit counter's pass-gate line `rst_c`; `tl3_w3982` is
   `tl3_w3982` (`tl3` run 11).
 - R43: the south bus's pads T0, T3, T5 (y 5759-6108): the polys go on below them (`eof`).
 
@@ -1703,7 +1703,7 @@ metal shots (`tl5_mat.py metal r 5040 5100 3 3384 3660 3`, `... 3660 3800 3`, th
 
 The undrawn tap on `rst_a` (pad (4540,3462), row y 3452-3472), the track x 4581 that brings `tl5_w3245` to
 `tl4`'s pair, and `tl4_w4068`'s second metal west of the pad (4910,2767) are drawn in `trace/tl4.txt` (its later
-runs); the row y 2552 is `sl_eq_r5_n` (`tl4`, `eof`'s link C); `c4l_gab` has its driver (`eof` run 99). RC's
+runs); the row y 2552 is `sl_eq_r5_n` (`tl4`, `eof`'s link C); `rst_c` has its driver (`eof` run 99). RC's
 turned rail is corrected above. Every port of the strip meets another package's geometry.
 
 ### Ambiguities (run 7)
@@ -1721,8 +1721,8 @@ the gap is classed from its edge lines, not its colour (trap 38). The sweep's li
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
 
-- `c4l_gab` has a driver (`eof` run 99): `tl4`'s thin metal x 4929 turns east 35 px below its pad (4929,6323) onto
-  the metal y 6371, which is `rst_c` (the reset copy, NOT `rst_n`). So in each bit of `c4l` `_m` and `_mb` are joined
-  only in reset (as `rst_cnt` does in `hc`, `rc`, `hsw`); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
-  the reset. `c4l_gab` is an alias of `rst_c` in `trace/eof.txt` until the refresh. Where this file says `c4l_gab`
-  "has no driver", read this.
+- The pass-gate line of `c4l` (this file's gab line of the 4-bit counter) has a driver (`eof` run 99): `tl4`'s thin metal x 4929 turns east 35 px below its pad (4929,6323) onto
+  the metal y 6371, which is `rst_c` (the reset copy, NOT `rst_n`). So in each bit of `c4l` the reset pulls `_m` to vss
+  (as `rst_cnt` does in `hc`, `rc`, `hsw`; the cell's node b is vss: `mra` run 7, 2026-12-10); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
+  the reset. The line had a name of its own until the refresh of 2026-12-10 merged it into `rst_c`: where this file
+  says that line "has no driver", read this.

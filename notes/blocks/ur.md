@@ -58,7 +58,7 @@ Mosaics of the nine row boundaries (`lk1.png`, `lk2.png`, `tb1.png`, `tb2.png`):
 | master clock, L1 (x 3693) | `lc_ck_m` | the same line, unbroken through the channel |
 | slave clock, rail x 4218 | `lc_ck_s` | the same rail, unbroken through the channel |
 | L3 (second pull-down of `_nx_g`, x 3780) | `c4l_l3`: from the north, ends plainly at y 8500 | `sl_l3`: the line that passes the 4-bit rows on the L2 position steps right in the channel onto L3 |
-| pass-gate line "gab" (x 4095) | `c4l_gab`: from the north, ends plainly at y 8505 | `sl_gab`: the line that passes the 4-bit rows at x 3968 turns east in the channel and comes down the gab position |
+| pass-gate line "gab" (x 4095) | `rst_c`: from the north, ends plainly at y 8505 | `sl_gab`: the line that passes the 4-bit rows at x 3968 turns east in the channel and comes down the gab position |
 
 So unlike the three counters of the mid-right array, **these two share one master and one
 slave clock**; they differ in their L3 and gab lines.
@@ -123,7 +123,7 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
 - From `tl3` run 11 (trace corrected, a1c5d8b): the 5-bit counter's L3 line is fed only from the west
   (the poly along y 6410 west of the pad (3757,6410)); the pad (3968,6410) is `rcs_thin_e`'s, with a poly
   leaving east. The 4-bit counter's L3 is `c4l_l3` (`tl4`'s latch inverted), its gab is
-  `c4l_gab`. `c4l_l3` and `c4l_gab` are drawn 10-21 px off north of y 6700 in the old reading
+  `rst_c`. `c4l_l3` and `rst_c` are drawn 10-21 px off north of y 6700 in the old reading
   (corrected); `sl_l3`'s metal steps at y ~6665-6700 (drawn at 6560) and the `vcc` line x 3630 has no
   metal from y 6330 to about 6570 (not corrected: R44).
 
@@ -173,8 +173,8 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
 - `sl_l3` = NOT `rcs_u3288` is firm since `eof` run 83 (thin metal W's nineteen uncertain stretches drawn firm; the
   correction of 2026-11-28/29 above has "marked: W's nineteen `?M`, AMB-033"). It still rests on this block's
   reading that the metal from (3757,6410) is the counter's L3 line (R44).
-- `c4l_gab`: the line of the same kind in the mid-right array, `rst_cnt`, is a copy of the reset (`eof` run 81: NOT
-  `lc1_w7990`, firm). Whether `c4l_gab` is that net too is not known: its driver is not drawn.
+- `rst_c`: the line of the same kind in the mid-right array, `rst_cnt`, is a copy of the reset (`eof` run 81: NOT
+  `lc1_w7990`, firm). Whether `rst_c` is that net too is not known: its driver is not drawn.
 
 ## Corrections (coordinator, from the handoff of `mra` run 6, 2026-12-01)
 
@@ -187,11 +187,11 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
 
-- `c4l_gab` has a driver (`eof` run 99): `tl4`'s thin metal x 4929 turns east 35 px below its pad (4929,6323) onto
-  the metal y 6371, which is `rst_c` (the reset copy, NOT `rst_n`). So in each bit of `c4l` `_m` and `_mb` are joined
-  only in reset (as `rst_cnt` does in `hc`, `rc`, `hsw`); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
-  the reset. `c4l_gab` is an alias of `rst_c` in `trace/eof.txt` until the refresh. Where this file says `c4l_gab`
-  "has no driver", read this.
+- The pass-gate line of `c4l` (this file's gab line of the 4-bit counter) has a driver (`eof` run 99): `tl4`'s thin metal x 4929 turns east 35 px below its pad (4929,6323) onto
+  the metal y 6371, which is `rst_c` (the reset copy, NOT `rst_n`). So in each bit of `c4l` the reset pulls `_m` to vss
+  (as `rst_cnt` does in `hc`, `rc`, `hsw`; the cell's node b is vss: `mra` run 7, 2026-12-10); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
+  the reset. The line had a name of its own until the refresh of 2026-12-10 merged it into `rst_c`: where this file
+  says that line "has no driver", read this.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 

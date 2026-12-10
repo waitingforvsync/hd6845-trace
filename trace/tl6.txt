@@ -53,7 +53,7 @@ P 5955,6176:5990,6210
 C 5972,6193
 M 5972,6193 y6350
 
-# ---- c4l_gab (latch c's clear) = c4l_gab: the row y 3872 east under U0 (no pad: a_w.png)
+# ---- rst_c (latch c's clear): the row y 3872 east under U0 (no pad: a_w.png)
 # and U3..U11 into tcw's lower pad (6232,3870) of its track x 6232 (t6.png)
 P 5676,3872 x6225 w=20
 

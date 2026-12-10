@@ -1,5 +1,5 @@
 # tl6: top-left random logic, sixth strip (a track field; no gate)
-5700,3640:6230,3890   route  latch c's data and clear from tcw | rows y 3659 (tcw_m6320) and y 3872 (c4l_gab) from tl5's ports to tcw's pads
+5700,3640:6230,3890   route  latch c's data and clear from tcw | rows y 3659 (tcw_m6320) and y 3872 (rst_c) from tl5's ports to tcw's pads
 5700,3700:5725,6210   route  track U0: latch a's enable | clk_lc from the row y 3722 south to the row y 6195 and out south at x 5972
 5743,3990:6400,4015   route  rst_ck row | from fld's pad (6400,4005) west to the track U1 (x 5755), which runs south to y 6065
 5786,4120:6320,4650   route  latch c's output to tcw_c | tl5's row y 4633, track U2's upper piece, row y 4134 to fld's pad

@@ -136,7 +136,7 @@ lc1_w7040  = NOT((ck_out & lc1_w7862) | lc1_w7928 | rst_c)
 lc1_w7928  = NOT((ck_out & lc1_w7780) | lc1_w7040)
 tc2_r5589  = NOT((ck_out & lc1_w7170) | (lc1_w7170 & rst_ck))
 tc2_sr_q_n = NOT((ck_out & tc2_sr_s) | tc2_sr_q)
-tc2_sr_q   = NOT((cdp1_lw1 & ck_out) | tc2_sr_c | tc2_sr_q_n)
+tc2_sr_q   = NOT((cdp1_lw1 & ck_out) | rst_c | tc2_sr_q_n)
 ```
 
 No transistor is added or removed and no other net is joined (whole-die extraction: 2458 nets, 4590
@@ -185,7 +185,7 @@ three pads). No gate changed and no equation prints differently. One join: **`rc
 to `tl5`** (`rcs_x1`, its bus line x 5107): `tl3`'s metal of latch C's clear (`rcs_x1`)
 runs east along y 5895 to a pad (4629,5891) whose row is `tl5`'s. A second metal from the west
 (y 5939, source in `tl3`'s strip, not followed) ends on a pad (4583,5936) of `tl5`'s row
-y 5936 (`tl3_w3982`, bus line x 5063). `tl5`'s thin metal `c4l_gab` (the clear of its latch
+y 5936 (`tl3_w3982`, bus line x 5063). `tl5`'s thin metal `rst_c` (the clear of its latch
 c) comes in along y 5984, turns south at x 4929, has a contact on a pad (4929,6323) whose row
 runs west across the whole strip, and goes on south. The legs of the rails RA, RB and RC run
 south out of the strip (no contact on them here).
@@ -820,7 +820,7 @@ another name for one net:
 | `rcs_e3` (`tla`'s bus line E; this file's inverter output, formerly a placeholder) | `rcs_e3` = NOT `bd1_n2` (was printed under the placeholder): the input `rcs_e3` of `rcs_in3` and `rcs_bc3460` has its driver |
 | `ck_out` = the wire `tl3` called e3028 | `tl3_w3373` = NOT `ck_out` (was NOT the wire `tl3` called e3028) |
 | the wire `tl4` called w4718 = `tl5_w3245` | `tl4_w4686` = NOT(`ck_out` AND `tl5_w3245` OR `tl4_w4850`); `tl5_w3245` = NOR(`tl5_w3550`, `tl5_w4160`) is unchanged |
-| `tl3_e4243` = the wire `tl5` called w4458 | `tcw_c` = NOT(`c4l_gab` OR `tl3_e4243` AND `tl5_w4318` OR `tl5_w4503`); `tl5_w4503` = NOT(`tcw_c` OR `tcw_m6320` AND `tl3_e4243`) (both had the wire `tl5` called w4458) |
+| `tl3_e4243` = the wire `tl5` called w4458 | `tcw_c` = NOT(`rst_c` OR `tl3_e4243` AND `tl5_w4318` OR `tl5_w4503`); `tl5_w4503` = NOT(`tcw_c` OR `tcw_m6320` AND `tl3_e4243`) (both had the wire `tl5` called w4458) |
 | `tl4_w3113` = the wire `tl5` called w2855 | `rc_l3` = NOT `tl4_w3113` (was NOT the wire `tl5` called w2855) |
 
 So `tl5`'s latch c is open while `tl3_e4243` = NOR(`rcs_mv`, `rst_ck`) is high, the same signal
@@ -837,7 +837,7 @@ and the thin metal's corner, four shots); overlays `oh1.png`, `oh2.png`, `oh3.pn
 |---|---|---|
 | `rcs_x1` | `tl3`'s metal crosses x 4250 at y 5889-5901 and runs east to the pad (4629,5891); the pad's row (y 5880-5900) runs east under the legs of RA and RB and under RC's turned rail to x 4967 = `tl5`'s row to its bus line x 5107 | `tl5_tracks.py h 5893 4250 4640`: no stretch without metal over 15 px, one hole, at x 4626; `px.py col 4400 5870 5950 3 metal,acid1b`: metal y 5888-5902; pad: ring with a bright centre in both metal shots, green hole in the clean shot, nothing west of it in poly |
 | `tl3_w3982` | a metal from the west along y 5939 (y 5933-5945) to the pad (4583,5936); row (y 5926-5946) east to x 4967 = `tl5`'s row to its bus line x 5063 | `tl5_tracks.py h 5935 4250 4600`: one hole, at x 4583; `oh3.png`: the metal goes on west of x 4250 |
-| `c4l_gab` | `tl5`'s thin metal (the clear of its latch c) enters at (4967,5984), turns south at x 4929 (x 4922-4936), has a contact on the pad (4929,6323) and runs on south across y 6350; the pad's row (y 6313-6333) runs west across the whole strip and x 4250, nothing east of the pad | `tl5_tracks.py v 4927 5975 6340`: no stretch without metal in both chips over 16 px, one hole, at y 6326; `px.py col 4600 6296 6344 3 acid1b`: row y 6314-6332; `tl5_tracks.py h 6320 4250 4930`: no metal along the row (poly) |
+| `rst_c` | `tl5`'s thin metal (the clear of its latch c) enters at (4967,5984), turns south at x 4929 (x 4922-4936), has a contact on the pad (4929,6323) and runs on south across y 6350; the pad's row (y 6313-6333) runs west across the whole strip and x 4250, nothing east of the pad | `tl5_tracks.py v 4927 5975 6340`: no stretch without metal in both chips over 16 px, one hole, at y 6326; `px.py col 4600 6296 6344 3 acid1b`: row y 6314-6332; `tl5_tracks.py h 6320 4250 4930`: no metal along the row (poly) |
 | RA (vss) | the leg x 4667-4715 from the block at y 5715-5768 south across y 6350 | `px.py row 6050 4650 4960 3 metal` |
 | RB (vcc) | from the rail (x 4906-4950) west along y 5806-5856 to x 4754, south as a leg x 4754-4801 across y 6350. The horizontal piece lies on `tla`'s row y 5838-5858 for 200 px without a contact (the dark line at y 5835-5838 in the metal shots is the row's north edge under the metal: review round 10) | `px.py col 4850 5796 5866 3 metal1,acid1b`: chip-1 metal bright at y 5808-5832 and 5841-5850, the row cream (under metal) in the clean shot, against dark red (open) at x 4735; `tl5_tracks.py h 5826 4750 4960`, `v 4778 5800 6350`: no hole |
 | RC (vss) | `tl5`'s rail RC, turned west along y 5891-5942, turns south at x 4841-4888 across y 6350; no contact to the rows y 5890 and y 5936 under it | `px.py row 5915 4830 4966 4 metal,metal1`; `px.py col 4910 5868 5952 3 metal,metal1,acid1b` (top edge y 5891: review round 10); `tl5_tracks.py v 4866 5880 6350`: no hole |
@@ -1752,11 +1752,11 @@ The wires drawn to the strip's edges (the same list is `ports.d/tl4.txt`; `tools
 | `tl5_w3245` | poly | (4967, 2890-2909) | in | the row of the pad (4648,2898): `tl5_w3245`, from `tl5`'s NOR |
 | `rcs_x1` | metal | (4250, 5889-5901) | in | `tl3`'s metal of its latch C's clear (`rcs_x1`), to the pad (4629,5891) |
 | `tl3_w3982` | metal | (4250, 5933-5945) | ? | the metal of the pad (4583,5936), on west |
-| `c4l_gab` | poly | (4250, 6313-6333) | ? | the row of the pad (4929,6323), on west |
+| `rst_c` | poly | (4250, 6313-6333) | ? | the row of the pad (4929,6323), on west |
 | `rcs_x1` | poly | (4967, 5880-5900) | out | the row of the pad (4629,5891): `rcs_x1` |
 | `tl3_w3982` | poly | (4967, 5926-5946) | ? | the row of the pad (4583,5936) |
-| `c4l_gab` | metal | (4967, 5977-5991) | ? | `tl5`'s thin metal, in along y 5984 |
-| `c4l_gab` | metal | (4922-4936, 6350) | ? | the same metal, on south past the pad (4929,6323) |
+| `rst_c` | metal | (4967, 5977-5991) | ? | `tl5`'s thin metal, in along y 5984 |
+| `rst_c` | metal | (4922-4936, 6350) | ? | the same metal, on south past the pad (4929,6323) |
 | `vss` | metal | (4667-4715, 6350) | - | RA's leg, on south |
 | `vcc` | metal | (4754-4801, 6350) | - | RB's leg, on south |
 | `vss` | metal | (4841-4888, 6350) | - | RC's leg, on south |
@@ -2799,8 +2799,8 @@ Round 20: no findings.
   band, `g8_col.png`). East of x 4967: the row y 2542-2560 of bus line 1 (`sl_eq_r5_n`).
 - RA's supply east of x 4967 and north of y 2500: the east part of the vertical metal
   (x 4967-4995, `tl5`'s strip) and the band (y 2180-2507).
-- South of y 6350: the three rails' legs and `c4l_gab`'s thin metal go on. West of x 4250:
-  the metal y 5939 (`tl3_w3982`) and the row y 6323 (`c4l_gab`).
+- South of y 6350: the three rails' legs and `rst_c`'s thin metal go on. West of x 4250:
+  the metal y 5939 (`tl3_w3982`) and the row y 6323 (`rst_c`).
 - The bus field's crossings were looked at only where a wire of the seventh or eighth run
   passes; the tracks between y 4320 and y 5440 were tested as each unit's run needed them.
 
@@ -2859,10 +2859,10 @@ Round 20: no findings.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
 
-- `c4l_gab` has a driver (`eof` run 99): `tl4`'s thin metal x 4929 turns east 35 px below its pad (4929,6323) onto
-  the metal y 6371, which is `rst_c` (the reset copy, NOT `rst_n`). So in each bit of `c4l` `_m` and `_mb` are joined
-  only in reset (as `rst_cnt` does in `hc`, `rc`, `hsw`); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
-  the reset. `c4l_gab` is an alias of `rst_c` in `trace/eof.txt` until the refresh. Where this file says `c4l_gab`
-  "has no driver", read this.
+- The pass-gate line of `c4l` (this file's gab line of the 4-bit counter) has a driver (`eof` run 99): `tl4`'s thin metal x 4929 turns east 35 px below its pad (4929,6323) onto
+  the metal y 6371, which is `rst_c` (the reset copy, NOT `rst_n`). So in each bit of `c4l` the reset pulls `_m` to vss
+  (as `rst_cnt` does in `hc`, `rc`, `hsw`; the cell's node b is vss: `mra` run 7, 2026-12-10); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
+  the reset. The line had a name of its own until the refresh of 2026-12-10 merged it into `rst_c`: where this file
+  says that line "has no driver", read this.
 - `tl4_w5068`'s one load in the top-right row is the pull-down (14870,3756) of the inverter `eof_w14845`; it has no
   contact on the four cells of `tr1`'s row it crosses (`eof` runs 88, 89, 103; the wire has no uncertain item).

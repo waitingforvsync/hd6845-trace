@@ -1071,7 +1071,7 @@ That is three images for five transistors, against six or more by views alone.
 The two shots not used there before (chip 1's metal shot and its fringed stripped shot)
 gave three joins, all drawn as uncertain items (AMB-015): the two upper stacks are one
 gate; the inverter below them has its load; its output goes back up a bus metal to the
-middle gate of the first stack. Extracted: `tcw_o3550` = NOT `c4l_gab`; `tcw_o3326` low
+middle gate of the first stack. Extracted: `tcw_o3550` = NOT `rst_c`; `tcw_o3326` low
 through `tcw_m6362a`, `lc3_w9947`, or `tcw_o3550` AND `tcw_m6320`. 2,041 nets, 3,423
 transistors. Not found: the top node's connection, the load of `tcw_o3326`, where it goes.
 
@@ -1099,11 +1099,11 @@ bus, look at the metal shots; the profile is not evidence either way.
 
 1. East of the rail for the whole column (loads, output arms), now that every node on
    the rail is named: start with pair 3's middle node and stretch B's big gate.
-2. The sources of `lc3_w9947`, `tcw_m6320`, `tc1_m7100`, `c4l_gab` (their far ends).
+2. The sources of `lc3_w9947`, `tcw_m6320`, `tc1_m7100`, `rst_c` (their far ends).
 3. The second column; then the standing list (R8, `ras_o0_alt2`, `r9m`, `ral`, `bd2`).
 
 **Same day, later.** The bus metals followed south: the common enable `lc3_w9947` comes up
-from the vertical poly field under the six bus metals (pad (6275,4405)); `c4l_gab`'s
+from the vertical poly field under the six bus metals (pad (6275,4405)); `rst_c`'s
 lower pad sends a poly to the rail at the height where the profile had reported a dull
 poly, right beside `fld_a_in`'s node (AMB-014 extended: possibly a third pull-down). A
 third metal on the x 6362 track gates the column's last pull-down. 2,050 nets, 3,430
@@ -1642,7 +1642,7 @@ nets, 4,282 transistors, 0 errors, 0 warnings. No active claims.
   line counter's step latch is a candidate for counting the first cycles of a line (believed only).
   R31 done for `lc2`.
 - **`tl3` run 11**: the 4-bit counter's L3 line is `tl4`'s strong inverter (`c4l_l3`; the first counter
-  L3 with a traced driver), its gab is `c4l_gab`; `rcs_thin_e` is not `sl_l3` (`trace/ur.txt`
+  L3 with a traced driver), its gab is `rst_c`; `rcs_thin_e` is not `sl_l3` (`trace/ur.txt`
   corrected).
 - **Master list.** The `eof` row gives the lead group's state and next steps in order: `tlb` (moved up
   to third), `rst_a`'s source, the gate group at `rst_ck`'s tap (7540-7780, 7600-7820), `lc3` (the
@@ -4070,9 +4070,9 @@ in the notes of `tl4` (the third copy of the strong inverter's load is `tl5`'s t
 `tl1` (a second saddle at `tl1_ua`'s master, for the record; its saddle ties under R61), `tcw` (three geometry items and
 the tracks inside `tl6`'s strip) and `r9m` (two metals 6 px off). Floor plan: no fragment changed
 (`floorplan.d/tl4.txt`, `tl5.txt`, `tl6.txt` as they were); nothing trimmed. Ports (`tools/ports.py --prefix`, on main
-as it stands): `tl4` 94 meetings, 5 without a partner (the supply legs and `c4l_gab` south of y 6350, RA's supply north
+as it stands): `tl4` 94 meetings, 5 without a partner (the supply legs and `rst_c` south of y 6350, RA's supply north
 of y 2500); `tl5` 92, 2 (`tl4_w4068`'s other metal at (4898,2767), RC's north end on the undrawn band); `tl6` 66, 6
-(`ral_stb`, `tl4_w4068` and the ground leg south of y 6350 into `lc1`'s band; `c4l_gab`, `tcw_c`, `rst_ck` onto drawn
+(`ral_stb`, `tl4_w4068` and the ground leg south of y 6350 into `lc1`'s band; `rst_c`, `tcw_c`, `rst_ck` onto drawn
 pads of `tcw` and `fld`); as the handoffs say.
 
 **Not applied, for the owner**: (1) edits to other packages' files, written into their rows and notes: `trace/tcw.txt`
@@ -4947,7 +4947,7 @@ and `lc2_w#`, and the pattern rows that no longer match a net are removed. In `t
   equations the glossary gives, like `lc1_w7170` and `eof_w17734`, which the earlier refreshes left; no run proposed a
   name for either. **For the owner**: whether the firm inverse of a named signal is to get an `_n` or `clk_*` name of
   its own (it would be `rst_cnt_n` and something like `clk_tl3`).
-- `c4l_gab` (the left array's line of the same kind as `rst_cnt`): its driver is not drawn, so whether it is the same
+- `rst_c` (the left array's line of the same kind as `rst_cnt`): its driver is not drawn, so whether it is the same
   net is not known.
 - `tl4_w4068` and the label of the inverter below latch C; `eof_w16213` and the two labels of latch B's data line;
   `lc2_w8907`; `hsw_l3`, `wl_h0`, `wl_h0_n`; `rst_a_n`, `rst_ck`, `rst_rc`, `rst_lat`, `eof_w17734`, `ck_g5`, `ck_g6`,
@@ -5149,7 +5149,7 @@ coordinate and commit of the old row was searched for in the journal and in `not
 > transistors: two latches, a set/reset pair, three NORs, three inverters, and all the strip's wiring and rails
 > [...]); no uncertain item left in `trace/tl4.txt` ([...] AMB-034's marks (2) and (3) are undrawn and were not
 > looked at again). Open ends, all outside the strip (`ports.d/tl4.txt`): [...] bus lines 1 (`sl_eq_r5_n`), 4 and
-> 5 west into `tl3`; `tl4_w4068`'s poly north of y 2500; `tl3_w3982` and `c4l_gab` west and south.
+> 5 west into `tl3`; `tl4_w4068`'s poly north of y 2500; `tl3_w3982` and `rst_c` west and south.
 >
 > **`tl5`** (4967-5683) done (dp111 runs 1-2; Matt Godbolt runs 3-5, 2026-11-29, **claim kept**; 42 transistors:
 > three latches, a NOR, six inverters, joins to `tl4` [...]); every load tie read at its own place and firm (runs
@@ -5646,7 +5646,7 @@ refresh (22,371 characters to 687), and two rows said band H1's source was open 
   gets a name of its own.
 - `eof_w16213` itself (= NOT `rst_lat`, firm) and `tl4_w4068` (= NOT `lc2_w8822`, marked by one tie) stay
   placeholders by position: the nets are consolidated, not identified beyond their equations.
-- `wl_h0`, `wl_h0_n`, `hsw_l3` (band H0's source is open); `c4l_gab` (driver open); `lc2_w8907` (marked by `lc2`'s
+- `wl_h0`, `wl_h0_n`, `hsw_l3` (band H0's source is open); `rst_c` (driver open); `lc2_w8907` (marked by `lc2`'s
   `?P`/`?B`); the 27 nets joined only through uncertain items (`names.py candidates`, section 2, as at the last
   refresh); the template pin names and kept aliases (`ar#_q`, `d#_in`, `hc#_tab`, `rc#_tab`, `cdp4_n_s#`,
   `eof_mx*_s#`, `larr_h_s#`, `cdp4_a_s#`, `cdp1_fx_b`, `cdp1_fy_b`, `bc4_w17127`, `larr_cin_s10`): as before.
@@ -5811,7 +5811,7 @@ What the twenty runs establish (from the tracers' notes; marks as there; the sum
 - **`tr1`'s row is four copies of one latch cell** (runs 94-102), two master-slave chains passing NOT `c4l_l3`:
   cells 1 and 3 on `cdp4_w10808`, cells 2 and 4 on `rst_lat`, all cleared by `rst_c`; N of cells 3 and 4 feeds the
   switch through two inverters. The cells' equations are marked by their load ties.
-- **`rst_c` is also `tc2_sr_c` (the HSYNC latch's clear) and `c4l_gab`** (run 99), so `c4l_gab` has its driver.
+- **`rst_c` is also the HSYNC latch's clear (`tc2`'s row C) and the pass-gate line of the 4-bit counter `c4l`** (run 99), so that line has its driver.
 - Run 103: 22 `?M` stretches over `tr1`'s row re-read and drawn plain (R41).
 - Run 104: **`wl_h0` = NOT `tc2_sr_q`** (firm); `wl`'s column for band H0 was 12 px long over field and is cut
   (commit e66d5425, in `trace/wl.txt`; it joined the new inverter's input to its output).
@@ -5895,7 +5895,7 @@ What the runs establish (from the tracers' notes; marks as there; nothing simula
   NOT `ck_out`, `ck_out`, NOT `ck_out`, `ck_out`; all cleared by `lc2_w8907`, the ripple counter's clear). Three
   NORs on R8's bits 7,6 (`eof_w17427`, `bc4_w17127`, `bc4_e17127`) pass it undelayed or after one or two pairs
   and meet at `cudisp_drv_in` = NOR of the three (marked by its load's tie), drawn to the CUDISP pad cell.
-  `bc2_m16130` = `lc2_w8907`; `bc2_w15565` = `rst_c`; `bc2_m15997` = `eof_w16040`; `bc2_m15867` = `eof_w17000`.
+  `bc2_m16130` = `lc2_w8907`; the wire `bc2` called w15565 = `rst_c`; `bc2_m15997` = `eof_w16040`; `bc2_m15867` = `eof_w17000`.
 - **`sl_gab`, `cdp2_w6845` and `rst_b` are one net** (run 120; the T at (5300,6717) was found by review round
   141), drawn on into the edge of `cdp3`'s cluster beside row A (run 121).
 - **The cursor NOR's two open inputs** (run 122): `bc2_p15781` = `eof_w16560`, `bc2_p15520` = NOT `eof_w15300`,

@@ -129,7 +129,7 @@ N P 5120,3842 tl5_w3841
 @inst tl1_ub 2361,-43 mx=2691 tag=c
 #   tl5_w4318 = NOT tcw_m6320
 #   tl5_w4503 = NOT( tcw_m6320 AND tl3_e4243  OR  tcw_c )
-#   tcw_c = NOT( c4l_gab  OR  tl3_e4243 AND tl5_w4318  OR  tl5_w4503 )
+#   tcw_c = NOT( rst_c  OR  tl3_e4243 AND tl5_w4318  OR  tl5_w4503 )
 # Overlays c_ua.png, c_ub.png (3.6x clean); pads pc1.png, pc2.png, pc3.png (4x, chip-2 metal and clean shot).
 # RC over the latch (RB is drawn by tl4 here); the VSS box below the stack with its contact
 M 5104,4310 y4790 w=46
@@ -177,7 +177,7 @@ M 5494,3860 y5423                     # south of the pad (5492,4590) one metal w
 P 5474,3855:5514,3890
 C 5492,3872
 P 5508,3862:5683,3882
-N M 5494,4250 c4l_gab
+N M 5494,4250 rst_c
 # output: the lower node's box poly east along y 4623-4643, under every track without a pad,
 # out of the strip
 P 5195,4623:5683,4643

@@ -29,7 +29,7 @@ y 4787, `ral_stb`. Piece 2: the tracks U8-U11, the five undrawn polys of the cro
 the six metals south of it with their nest of corners, `tcw`'s track x 6276 north of y 2700.
 Piece 3: the row y 5045 / y 5173, the row y 6238, the wide ground metal. **Eleven joins between
 named nets, all without a `?` item** (`tools/unsure.py`): the wire `tl5` called w4395 = `tcw_m6320`,
-`c4l_gab`, the wire `tl5` called w4633 = `tcw_c`, `tl5_w4503` = the wire `tl5` called w4850, `ras_o0_alt2` =
+`rst_c`, the wire `tl5` called w4633 = `tcw_c`, `tl5_w4503` = the wire `tl5` called w4850, `ras_o0_alt2` =
 `ras_o0_alt2`, the wire `tl5` called w5544 = `tc1_o3527`, `rst_ck`, `lc3_w9947` (`tcw`'s gate line and `tc2`'s metal x 6447),
 `ck_a` = the wire `tc2` called m6490, `tc2_o5175` = the wire `r9m` called l3, and U11 = `r8_b5_q`; `ral_stb` is taken
 from `tc2`'s port to the south edge. Full extraction: 2299 nets, 4085 transistors (none
@@ -87,7 +87,7 @@ No transistor. What the wiring joins (every join below is drawn without a `?` it
 |---|---|---|
 | `tcw_m6320`, metal y 3659 (latch c's data) | the metal runs on 115 px to a pad (5800,3658); the pad's poly east along y 3650-3668 under U3-U11 and `tcw`'s track x 6233 onto `tcw`'s drawn poly (from x 6205) and its pad (6315,3655) | **the wire `tl5` called w4395 = `tcw_m6320`** |
 | `clk_lc`, row y 3722 (latch a's enable) | ends on a pad (5712,3722), the north end of U0; U0 south to its pad (5712,6192); poly east along y 6195 to a pad (5972,6193); metal south across y 6350 | leaves south at (5972,6350) |
-| `c4l_gab`, row y 3872 (latch c's clear) | east under U0 (no pad) and U3-U11 into `tcw`'s pad (6232,3870) | **`c4l_gab`** |
+| `rst_c`, row y 3872 (latch c's clear) | east under U0 (no pad) and U3-U11 into `tcw`'s pad (6232,3870) | **`rst_c`** |
 | `tl4_w5068`, row y 4437 | pad (5928,4437), U5's north piece north to its pad (5928,2680); poly north across y 2500 | leaves north at (5928,2500) |
 | `tc1_o3527`, pad (5666,4480) | poly east to a pad (6010,4480), the west end of the bus metal y 4482, which crosses the field to `tc2`'s port | **the wire `tl5` called w5544 = `tc1_o3527`** |
 | `c4l_l3`, row y 4521 | pad (5886,4522), U4's north piece north to its pad (5887,2722); poly north across y 2500 | leaves north at (5887,2500) |
@@ -110,7 +110,7 @@ And from the east:
 names joined here):
 
 ```
-latch c (tl5):   tcw_c = NOT( c4l_gab  OR  tl3_e4243 AND NOT tcw_m6320  OR  tl5_w4503 )     = tcw_c
+latch c (tl5):   tcw_c = NOT( rst_c  OR  tl3_e4243 AND NOT tcw_m6320  OR  tl5_w4503 )     = tcw_c
                  tl5_w4503 = NOT( tcw_m6320 AND tl3_e4243  OR  tcw_c )
 inverter 1:      ras_o0_alt2 = NOT tl5_w4503
 tcw / fld:       fld_y_b = NOT tcw_c ;  tcw_o3820 = NOT( fld_a_in OR (rst_ck AND tcw_c) ) ;  fld_a_in = NOT( (rst_ck AND tcw_b) OR tcw_o3820 )
@@ -120,7 +120,7 @@ tcw / fld:       fld_y_b = NOT tcw_c ;  tcw_o3820 = NOT( fld_a_in OR (rst_ck AND
   when R9's bit 0 is clear, is latch c of `tl5`'s column, buffered**: `ras_o0_alt2` = NOT
   `tl5_w4503`, and `tl5_w4503` is the latch's inverse output. Latch c is open while
   `tl3_e4243` is high, takes `tcw_m6320` (from `tcw`'s gate column) and is cleared by
-  `c4l_gab`.
+  `rst_c`.
 - **The same latch's output is `tcw_c`**: the data of `tcw`'s latch (the cross-coupled pair
   `fld_a_in` / `tcw_o3820`, gated by `rst_ck`) and, inverted, `fld_y_b`, the second input of the
   XOR that makes `ras_o0_alt1`. So both sources of row address bit 0 in that mode come from
@@ -284,7 +284,7 @@ westmost tracks and each of their pads has its metal seen leaving it at 4x; the 
 (5886,4522) is on U4 and (5928,4437) on U5 (`t2.png`: the metal over each pad, U3 `r9m`'s
 drawn line beside the first).
 *Joins to other blocks.* `tcw`'s poly `P 6315,3655 x6205` (its pad (6315,3655), net
-`tcw_m6320`); `tcw`'s pad `P 6214,3853:6250,3888` (`c4l_gab`); `fld`'s pads
+`tcw_m6320`); `tcw`'s pad `P 6214,3853:6250,3888` (`rst_c`); `fld`'s pads
 `P 6383,3988:6418,4022` (`rst_ck`) and `P 6300,4118:6336,4152` (`tcw_c`); `tc2`'s metals
 `M 6400,4482...` (`tc1_o3527`), its `ras_o0_alt2` row metal and `M 7489,6274 y6328 x6400`
 (`ral_stb`); `tl5`'s rows and pads at x 5683. `tools/amr_at.py` gives the joined name on every
@@ -447,7 +447,7 @@ The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (al
 |---|---|---|---|---|
 | `tcw_m6320` | metal | (5683, 3652-3666) | ? | = `tcw_m6320`; latch c's data |
 | `clk_lc` | poly | (5683, 3712-3732) | ? | latch a's enable, to U0 |
-| `c4l_gab` | poly | (5683, 3862-3882) | ? | = `c4l_gab`; latch c's clear |
+| `rst_c` | poly | (5683, 3862-3882) | ? | latch c's clear |
 | `tl4_w5068` | poly | (5683, 4427-4447) | ? | to U5's north piece |
 | `tc1_o3527` | poly | (5683, 4470-4490) | ? | = `tc1_o3527` |
 | `c4l_l3` | poly | (5683, 4511-4531) | ? | to U4's north piece |
@@ -461,7 +461,7 @@ The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (al
 | `c4l_l3` | poly | (5877-5897, 2500) | ? | north from U4's north pad |
 | `tl4_w5068` | poly | (5922-5942, 2500) | ? | north from U5's north pad |
 | `tcw_m6320` | poly | (6212, 3649-3667) | ? | onto `tcw`'s poly |
-| `c4l_gab` | poly | (6225, 3862-3882) | ? | into `tcw`'s pad (6232,3870) |
+| `rst_c` | poly | (6225, 3862-3882) | ? | into `tcw`'s pad (6232,3870) |
 | `rst_ck` | poly | (6392, 3994-4012) | ? | into `fld`'s pad (6400,4005) |
 | `tcw_c` | poly | (6310, 4125-4143) | ? | into `fld`'s pad (6318,4135) |
 | `tc1_o3527` | metal | (6400, 4472-4492) | in | bus metal y 4482 |
@@ -619,7 +619,7 @@ Round 3: no findings that change a connection.
 
 - `ports.d/tl6.txt`, `rst_ck M 6099-6111,6350 ?`: driven from the south (`rst_ck`, `eof` run 2): `in`.
   the wire `tl4` called w4590 (x 6016 at y 6350) is probably the wire `tc2` called sr_g (it is, and the net is `ck_out`: `tl4` runs 11-12) (`lc1`: "followed straight to y 6150"): not checked.
-- The net that clears `tl5`'s latch c is also the 4-bit counter's pass-gate line `c4l_gab` (`tl3` run 11).
+- The net that clears `tl5`'s latch c is also the 4-bit counter's pass-gate line `rst_c` (`tl3` run 11).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, fourth batch)
 

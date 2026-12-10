@@ -132,7 +132,7 @@ N M 3780,9700 sl_l3
 # 2026-11-18: px.py row Y 4066 4110 4 metal,metal1 for Y = 6352..7300; r11_gabstep.png, 5x). It
 # was drawn straight at x 4095 from y 6330. Its north end is tl3's pad (4083,6327).
 M 4084,6330 y6602 x4095 y8505 w=13
-N M 4095,7300 c4l_gab
+N M 4095,7300 rst_c
 # the 5-bit counter's: the line that passes the 4-bit rows at x 3958-3978 (no contact there)
 # turns east in the channel (y 8525-8548) and comes down the gab position. Top: contact
 # (3968,6520), fed by a poly from the east along y 6510-6530. Bottom: contact (4087,11005).

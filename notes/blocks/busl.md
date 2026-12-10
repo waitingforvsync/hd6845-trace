@@ -1802,7 +1802,7 @@ views and with the text tools named below. No transistor, no contact, no pad bet
   green rim in the clean shot. (The same tool calls them "diffusion" at y 6420-6800 where it reads under
   or beside a metal; it is for open columns only.)
 - **Sixteen metals cross the columns and none has a pad** (`tools/busl_mdrawn.py v 6302 6330 7330` and
-  `v 6345 6300 7150`): y 6329 (`tl6`'s `ral_stb`), 6373 (undrawn here; `tc2_sr_c`'s by its port), 6415
+  `v 6345 6300 7150`): y 6329 (`tl6`'s `ral_stb`), 6373 (undrawn here; `rst_c`'s by its port), 6415
   (`amrw`), 6459 (undrawn), 6502, 6546, 6589, 6632, 6675 (`slbus`), 6805, 6848 (undrawn), 6913
   (`rcs_mv`), 6957 (undrawn), 7000 (`eof`), 7043 (`rc_l3`, piece `gd`), 7086 (`tla`). For each,
   `tools/busl_padscan.py h Y 6255 6440`: no ring; `tools/tl5_tracks.py h Y 6255 6440`: no stretch
@@ -3649,7 +3649,7 @@ done: pieces `qa`, `qb`; its other items stand as written and are repeated here 
    seen to x 7500). `busl` / `lc1`: the rows west of the pads (6146,6847) and (6189,6716) (pieces `hb`,
    `hc`; the run-16 list's item 3). Not looked at in run 17.
 4. `busl`, the old item (f), the strip y 6400-6750 (in the package's northern region since the run-16
-   handoff): the horizontal metals y 6373 ((6185,6370) to (7493,6369); `tc2_sr_c`'s by `tc2`'s port
+   handoff): the horizontal metals y 6373 ((6185,6370) to (7493,6369); `rst_c`'s by `tc2`'s port
    (6400,6370)) and y 6459 ((6185,6455) to (7491,6458)), follower only; the tracks x 7421 (`ck_a`) and
    x 7467 (`cnt_bus_b`) north of y 7150, where `bw`'s drawing stops (both cross the rows y 7256 and y 7300
    of run 17 as plain crossings). Not looked at in run 17.
@@ -3708,7 +3708,7 @@ region is traced but for the items marked `busl`; everything else leads into or 
    package); the pad (7100,15262); the foot rows east of x 7550 (sixteen rows, y 14350-14914: pieces
    `lc9`, `fa`-`fe`, `ga`-`gd`); `lc1_w7780`'s row y 15218 east of x 7170.
 8. `tc2` / `lc1` (not in any part of this package): the horizontal metals y 6373 (from about (6185,6370)
-   to (7493,6369); `tc2_sr_c`'s by `tc2`'s port (6400,6370)) and y 6459 ((6185,6455) to (7491,6458); a
+   to (7493,6369); `rst_c`'s by `tc2`'s port (6400,6370)) and y 6459 ((6185,6455) to (7491,6458); a
    contact candidate (6251,6459)): `tools/follow.py` only, ends not read. Both lie north of y 6750.
 9. `bw` / `tc2`: the tracks x 7421 (`ck_a`) and x 7467 (`cnt_bus_b`) north of y 7150, where `bw`'s
    drawing stops.
@@ -3766,7 +3766,7 @@ detail; where one names something of this list as undrawn, this list is the curr
   followed; `r8_b5_q`'s metal "ends on a pad at about (6413,2617), not drawn"); believed the lines of
   `cdp1`'s nest at (8350, 2814-3027), R8's outputs. Their south ends: the foot rows east of x 7550 (`bc1`
   (continue)). Seen beside the pieces and drawn by no package: the track x 7035 over the rows y 7171 and
-  y 7214 (the one named under piece `xn`); four horizontal metals over the columns, y 6373 (`tc2_sr_c`'s
+  y 7214 (the one named under piece `xn`); four horizontal metals over the columns, y 6373 (`rst_c`'s
   by `tc2`'s port (6400,6370)), y 6459, y 6805, y 6848, and y 6957 (the metal of the pad (6190,6955)).
 - Piece `a6`'s ends: the six poly rows of the left array's lower rows west of x 4780 (y 15522 .. 18081, `bl0`'s
   ports there; `larr` (continue)), where the lines' driver is believed to be; `bc1`'s contacts on the six

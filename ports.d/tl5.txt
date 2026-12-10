@@ -15,7 +15,7 @@ clk_lc   P  4967,2975-2994  ?    latch a's enable: the row of the pad (5494,2985
 # East side (x 5683)
 clk_lc   P  5683,3712-3732  ?    latch a's enable: the row of T6's lower pad (5494,3722) runs on east
 tcw_m6320   M  5683,3650-3668  in   latch c's data: T10's north piece, from the pad (5665,4395) north to a corner (5668,3659) and east
-c4l_gab   P  5683,3862-3882  ?    latch c's clear: the row from the pad (5492,3872), north end of T6's lower piece
+rst_c   P  5683,3862-3882  ?    latch c's clear: the row from the pad (5492,3872), north end of T6's lower piece
 tl5_w4503   P  5683,4580-4600  out  latch c's inverse output
 tcw_c   P  5683,4623-4643  out  latch c's output
 ras_o0_alt2   P  5683,4798-4818  out  inverter 1's output
@@ -40,7 +40,7 @@ rcs_x1   P  4967,5880-5900  ?    under RC's turned rail; bus line x 5107
 tl3_w3982   P  4967,5926-5946  ?    under RC's turned rail; bus line x 5063
 vss         M  4967,5892-5942  -    rail RC, turned west; vss by structure only
 vss         M  5081-5127,2505  -    rail RC's north end on the wide metal band y 2180-2500 (not drawn by any block)
-c4l_gab   M  4967,5975-5989  ?    latch c's clear: T6's lower piece, the row y 5411, the metal x 5189
+rst_c   M  4967,5975-5989  ?    latch c's clear: T6's lower piece, the row y 5411, the metal x 5189
 
 # South side (y 6350): the poly bus
 tl3_w3982   P  5053-5073,6350  ?    bus line x 5063

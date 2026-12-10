@@ -5,7 +5,7 @@
 # West side (x 5683): tl5's east ports, under tl5's names (each is an alias of the net named in the note)
 tcw_m6320    M  5683,3652-3666  ?    = tcw_m6320: tl5's T10 metal (latch c's data) runs on east to the pad (5800,3658)
 clk_lc    P  5683,3712-3732  ?    latch a's enable: the row ends on U0's north pad (5712,3722)
-c4l_gab    P  5683,3862-3882  ?    = c4l_gab: tl5's row y 3872 (latch c's clear)
+rst_c    P  5683,3862-3882  ?    tl5's row y 3872 (latch c's clear)
 tl4_w5068    P  5683,4427-4447  ?    the row to U5's pad (5928,4437)
 tc1_o3527    P  5683,4470-4490  ?    = tc1_o3527: tl5's pad (5666,4480): the row to the pad (6010,4480) of the bus metal y 4482
 c4l_l3    P  5683,4511-4531  ?    the row to U4's pad (5886,4522)
@@ -30,7 +30,7 @@ r8_b4_q    M  6400,2567-2579  ?    U10's north end, from the east
 r8_b5_q    M  6400,2613-2625  ?    U11's north end; ends on a pad at about (6413,2617), not drawn
 tc1_m7100    M  6400,2659-2671  ?    tcw's track x 6276 from its corner (6276,2665)
 tcw_m6320    P  6212,3649-3667  ?    onto tcw's poly west of its pad (6315,3655)
-c4l_gab    P  6225,3862-3882  ?    into tcw's pad (6232,3870)
+rst_c    P  6225,3862-3882  ?    into tcw's pad (6232,3870)
 rst_ck        P  6392,3994-4012  ?    into fld's pad (6400,4005)
 tcw_c        P  6310,4125-4143  ?    into fld's pad (6318,4135)
 tc1_o3527    M  6400,4472-4492  in   the bus metal y 4482, on east as tc2's piece

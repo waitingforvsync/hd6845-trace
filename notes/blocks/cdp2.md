@@ -967,7 +967,7 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
 
-- The top line of channel 2 (`tc2_sr_c`) is `rst_c` (`eof` run 99), drawn east through the channel to x 11036.
+- The top line of channel 2 (the HSYNC latch's clear line) is `rst_c` (`eof` run 99), drawn east through the channel to x 11036.
 - **Re-read R68** (from `eof` run 99, review round 119): `M 8942,6340 y7262 w=20` (track b of s3) is drawn straight
   across channel 2's rows where both metal shots have open poly at y 6369 (x 8920-8962); the metal that crosses there
   lies at x 8894-8908 (in no trace file) and reaches the track south of y 6398 by a jog on y 6386-6398. What

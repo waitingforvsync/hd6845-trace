@@ -366,12 +366,12 @@ at y 3905; that the dark spot (6548,4188) is not a contact (if it were, `fld_y_b
 would sit on the rail). **Adopted** as drawn: `fld_a_in` = NAND(`rst_ck`, `tcw_b`),
 `fld_y_b` = NOT `tcw_c`. Settle when the region west of the island is traced as a block.
 
-Added 2026-11-16: a poly from the lower pad (6232,3870) of the bus metal `c4l_gab` runs
+Added 2026-11-16: a poly from the lower pad (6232,3870) of the bus metal `rst_c` runs
 east along y 3912 and reaches the rail at y 3910-3934, between the rail contact
 (6535,3905) and the node of `fld_a_in` (which starts at y 3956 below a strip of field at
 y 3948-3956; the clean shot is dull tan at y 3935-3947). If diffusion is continuous
-under that poly, `fld_a_in` has a third pull-down gated by `c4l_gab`
-(`fld_a_in` = NOT(`c4l_gab` OR (`rst_ck` AND `tcw_b`))); if the poly only passes over
+under that poly, `fld_a_in` has a third pull-down gated by `rst_c`
+(`fld_a_in` = NOT(`rst_c` OR (`rst_ck` AND `tcw_b`))); if the poly only passes over
 field there, it goes on to the east side. Not decided; the trace stops the poly at the
 rail's west edge.
 
@@ -382,14 +382,14 @@ tan-green there (the contact box reaches down to about y 3925). Across the rail 
 y 3920 the bright salmon of the poly is at x 6480-6489 only, then dark, then the box. So
 the poly **does not cross the rail and gates nothing under it**: the third pull-down is
 out. It ends at the rail's west edge, 30 px above the end of `fld_a_in`'s poly. What it
-ends on is open: if on the same node as `fld_a_in`'s poly, the bus net `c4l_gab` *is*
+ends on is open: if on the same node as `fld_a_in`'s poly, the bus net `rst_c` *is*
 `fld_a_in` (and `tcw_o3550` its inverse). Not drawn; next thing to read there, at 5x in
 the chip-2 stripped shot.
 
 Updated 2026-11-17 by `tcw` (run 2): the loads of `fld_a_in` and `fld_y_b` are traced
 (`trace/tcw.txt`, on the east rail, as the assumed supply assignment requires), and
 `fld_a_in` has a third pull-down, gate `tcw_o3820` (a latch with `tcw_o3820`). Still open:
-whether `c4l_gab`'s poly (ending at the rail's west edge at y 3912) is on `fld_a_in`'s node.
+whether `rst_c`'s poly (ending at the rail's west edge at y 3912) is on `fld_a_in`'s node.
 
 Updated 2026-11-18 by `tc2` (dp111): `fld`'s VCC rail is joined by drawn metal to `tcw`'s, and its VSS
 rail to `tc1`'s east ground rail. The supply identity of both is still by the layout rule.
@@ -416,7 +416,7 @@ by drawing (the branch y 2606-2670 turns south into it). Whatever supports `tc1`
    of the poly from the pad (6385,3567). Both ends are seen (class map); the buried
    contact is not.
 
-**Adopted as drawn.** With them: `tcw_o3550` = NOT `c4l_gab`, and it is the middle gate
+**Adopted as drawn.** With them: `tcw_o3550` = NOT `rst_c`, and it is the middle gate
 of the first stack. Settle 1 with a profile across the strip in the chip-2 shots at
 several y, and by finding the load of `tcw_o3326` (one load or two decides it).
 
@@ -494,7 +494,7 @@ What stays local to the block (`notes/blocks/eof.md`, Ambiguities 264-266; nothi
 of other nets' polys and metals read as no contact (264: a contact at `rst`'s row (5341,7388) would change what the
 net carries, one at `rst_c`'s link (5341,7520) would not; both chip-1 stripped shots show solid poly there against a
 hole at the control pad (5300,7520)); the name (265: the refresh's); what `_mb` does outside reset, and whether
-`c4l_gab` in `ur` is this net too (266: `mra`'s and `ur`'s questions; AMB-002's update of this date). The reviewer
+`rst_c` in `ur` is this net too (266: `mra`'s and `ur`'s questions; AMB-002's update of this date). The reviewer
 could not check `lc2`'s gate 9 itself, `busl`'s wire east of (6146,6847), and which nets the eight crossing metals
 are.
 

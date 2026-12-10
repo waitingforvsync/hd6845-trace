@@ -124,7 +124,7 @@ P 10240,15555:10484,15573
 P 10212,15549:10246,15580
 C 10226,15565
 M 10226,15515 y15580 w=16
-N P 10300,15564 bc2_w15565
+N P 10300,15564 rst_c
 # the lower gate's node row (cell row y 15598-15618, buried contact at x 10492 in the cell) west to a
 # pad (10267,15607), x 10250-10288; metal x 10267 from the north (over the clear row, no contact
 # there) ends on it. Between this row and the enable pad (10441,15650) the clean shot shows a dark V

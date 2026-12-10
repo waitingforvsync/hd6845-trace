@@ -961,7 +961,7 @@ M 4250,5939 x4582
 P 4573,5921:4602,5949
 C 4583,5936
 P 4596,5926:4967,5946
-# --- tl5's thin metal (c4l_gab, the clear of its latch c) comes from the east along y 5984,
+# --- tl5's thin metal (rst_c, the clear of its latch c) comes from the east along y 5984,
 # turns south at x 4929, has a contact on the pad (4929,6323) and runs on south out of the
 # strip; the pad's row runs west across the whole strip (y 6313-6333)
 M 4967,5984 x4929 y6350 w=14

@@ -1223,9 +1223,9 @@ N M 4000,6133 vcc
 # under the L3 metal and the VSS leg (no hole), to a pad with a contact (3973,6329); its metal
 # x 3967-3979 runs south out of the strip to ur's pad (3968,6410). Bare ground from x 4004 to
 # x 4064 (no edge line in either metal shot, field in both stripped shots). East piece: a pad with
-# a contact (4083,6327), whose thin metal x 4077-4089 runs south out of the strip (ur's c4l_gab)
+# a contact (4083,6327), whose thin metal x 4077-4089 runs south out of the strip (ur's rst_c)
 # and whose poly runs east under the VCC leg (no hole) to x 4250, where tl4 draws it on
-# (P 4250,6313:4920,6333) to the pad (4929,6323) of c4l_gab
+# (P 4250,6313:4920,6333) to the pad (4929,6323) of rst_c
 # (textmap 3533 6300 3790 6346 4; 3812 6300 3970 6348 4 --acid; 3930 6290 4262 6352 4 --acid;
 # 3948 6296 4002 6548 3; 4056 6296 4128 6356 3 --acid)
 P 3533,6317:3966,6337
