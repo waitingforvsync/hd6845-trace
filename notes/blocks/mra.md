@@ -24,24 +24,135 @@ x 12285 = `cnt_la_a/b/c`, group lines A and B = `rc_lo4_set`, `hc_lo4_set`.
 
 ## Status
 
-Current to run 6 (2026-12-01, richtw1's session, Claude Fable 5.2). One Status and one Not done: each run rewrites them.
+Current to run 7 (2026-12-10, richtw1's session, Claude Fable 5.2). One Status and one Not done: each run rewrites them.
 
 - **What it is**: 19 rows of one counter bit cell (four cells per row: `mra_chain`, `mra_col2`, `mra_col3`, `mra_col4`),
   three counters (`hsw` r0-r3, `rc` r4-r10, `hc` r11-r18); `ur` places the same cells nine times (`sl`, `c4l`). 648
   transistors in this file, extraction clean. The cell's equations are in "Run 5"; the lines through the rows, the
   routing channels and the clocks in the sections of runs 1-4.
-- **Run 6: five of the cell's `?` items re-read at their places and drawn firm** (section "Run 6"): the tie of
-  `_ci_n`'s load (the stem drawn `?P` is not there: the load's plate is one poly with the n2 trunk), load 3's tie
-  (`_nx_g`), load 4's arm (`_nx_n`), the join of `_m` to the gate of `_m_n`'s pull-down (`?P` and `?B`), and the
-  jog of the `_q_buf` strip under the vss rail (`?D`). No connection changed (`tools/sameconn.py`: identical).
-  **Firm now** in every one of the 28 copies: `_ci_n` = NOT carry, `_co`, `_nx_n` = NOT `_nx`, `_nx_g` =
-  NOR(`_nx_n`, L3), `_m_n` = NOT `_m`, the bit's output. **Still marked**: `_q_n` = NOT `_q` and `_q_buf` (load 2's
-  tie, re-read and not decided between two readings that give the same nets: "Run 6", F5), `_d` = NOT `_m_n` (its
-  load's tie and one `?D`).
-- Full extraction with run 6: 2,468 nets, 4,970 transistors, 0 errors, 0 warnings; 1,169 of 1,497 equations firm
-  (1,059 before); 954 uncertain items (1,122); 77 nets joined only through uncertain items (105: the 28 `_q_buf`).
-- Review of run 6: round 3, one full review of the batch: no findings that change a connection; three geometry
-  or comment findings, confirmed and fixed (two comments, the west edge of na's diffusion); connections identical.
+- **One `?` item is left in the file: load 2's tie** (`?B 12306,10301:12324,10332`; "Run 6", F5; AMB-074: two readings
+  with the same nets). Everything else of the cell is drawn firm: runs 6 and 7 re-read the other ten items at their
+  places. **Firm in every one of the 28 copies**: `_ci_n`, `_co`, `_nx_n`, `_nx_g` = NOR(`_nx_n`, L3), `_m_n` = NOT
+  `_m`, `_d` = NOT `_m_n` (run 7), the bit's output; and `hc_lo4_set`'s load (run 7). **Still marked**: `_q_n` = NOT
+  `_q` and `_q_buf`, by load 2's tie alone.
+- **Run 7** (section "Run 7"): `_d`'s load tie and the neck of `_d` across the gap between the two rails; the second
+  channel of `_d`'s pull-down under its gate's left leg; the foot of group line B's load; the two pieces of the thin
+  line x 12767-12782 in rows r11-r18, which are floating (free top ends, widened feet on field, no contact); and,
+  found on the way, the east tongue of each row's vss box under that line (drawn; nothing crosses it) and that the
+  left leg of `_mb`'s poly lies on field all its length (no transistor). No connection changed
+  (`tools/sameconn.py`: identical, twice).
+- Full extraction with run 7: 2,502 nets, 5,101 transistors, 0 errors, 0 warnings; 1,203 of 1,538 equations firm
+  (1,174 before); 931 uncertain items (1,018).
+
+## Run 7 (2026-12-10): the last `?` items but one, and the thin line x 12767-12782
+
+Claimed region 11700-13045 x 6850-17050. A batch of four re-reads. Read with `tools/px.py` on the 19-row median
+(`--comp mrarow`) and on single rows; every command is in `cache/scratch/mra/survey.md` (not committed), the
+load-bearing ones in the comments of `trace/mra.txt`. Images `cache/scratch/mra/r7_*.png`. The standard is run 6's:
+a tie is drawn firm when its box and the poly reaching it are read at its own place against a firm tie of the same
+cell; poly is not seen through the 8-12 px band where it enters a box.
+
+| Piece | Was | Is | Net |
+|---|---|---|---|
+| `dtie` (`mra_col4`) | `?B 12984,10219:13024,10270`, `?D 12988,10238:13014,10280`, `P 12925,10222:13020,10254` | `B 12993,10236:13014,10259`, `D 12996,10240:13024,10282`, `D 12986,10268:13014,10282`, `P 12925,10222:13008,10254` | `_d` |
+| `dleg` (`mra_col4`) | `?D 12725,10225:12760,10262`; leg and band from x 12742, leg to x 12757 | `D 12725,10220:12772,10266`; leg `P 12746,10225:12765,10296`, band from x 12746 | vss, `_d`, gate `_m_n` |
+| `footb` (outside the cells) | `?P 11815,17066:11870,17086`, `D 11805,17055:11832,17086`, `B 11803,17058:11834,17088` | `P 11822,17068:11888,17090`, `D 11808,17055:11834,17090`, `B 11810,17064:11840,17094` | `hc_lo4_set` |
+| `l775` (outside the cells; `mra_col3`) | `?M 12775,13045 y14970`, `?M 12775,15015 y16940` | `M 12775,13040 y14950` with foot `M 12763,14928:12797,14968`; `M 12775,15012 y16920` with foot `M 12763,16895:12799,16940`; new `D 12750,10320:12776,10353`, `D 12774,10340:12791,10352` in the cell | two floating metals; vss |
+
+**`dtie`: the tie of `_d`'s load and the neck of `_d`.** The load's gate band (y 10223-10252) runs east from under the
+wide vcc rail into the 26 px gap between that rail (east edge line x 12983-12984 on every row) and the ck_a rail
+(west edge line x 13010-13011).
+- The neck. `px.py row 10275 12972 13026 1 all --r 0 --comp mrarow` against the two firm crossings of the same gap
+  (`row 10090`, the ck_a pass gate's inner diffusion; `row 10329`, the hold device's strip) and the field row
+  `row 10160`, the same command. The neck row is the two crossings position by position in all four shots: chip 2
+  172-179/121-143/84-90 at x 12990-13004 (field: 159-166/117-146, red over green by 7-22 against 30-44); chip 1
+  163-168/111-127 (141-148/113-131); chip 2 stripped red over green by 10-22 (0 to -11); the clean shot's bump
+  between the two margin bars reddish, 136-147/103-117/71-81 (green, 111-122/128-138/64-81), and the tan under the
+  ck_a rail's margin from x 13009 (on the field row green, then pink, then the strip's edge line at x 13016-13018).
+  The same on single rows (`row 10275 12984 13016 2 all` in rc5; `row 12270 12985 13017 2 all` in rc1 with its field
+  row 12155; `row 9886 4166 4218 2 all` at `ur`'s `sl2`). Height: `px.py col 12998 10222 10288 1 all --r 0 --comp
+  mrarow`: plain y 10272-10278 between edges that rise from 10268 and fall to 10283.
+- The box. `px.py row 10248 12966 13026 1` and `col 13003 10222 10288 1 all --r 0 --comp mrarow`: a window x
+  12999-13007, y 10244-10253, plain in both metal shots (chip 2 131-162/89-136/52-83, chip 1 113-146/101-139) and in
+  chip 2's stripped shot (134-146/110-123/70-78), dark in the clean shot (the open build of trap 28); lines north
+  (y 10233-10242), south (10255-10259) and west (x 12995-12997); the east side merges with the ck_a rail's edge line.
+- The poly reaching it. Clean shot under the wide rail's margin, `row 10248`: the load strip's east edge under the
+  poly (x 12976-12980), then salmon 188-214/153-168/89-110 at x 12982-12988 (`px.py col 12985 10212 10290 2`: salmon
+  y 10224-10250): the band runs on past the strip over field. Between x 12988 and the window (11 px) the metal shots
+  have the rail's edge line and the box's west line with a dim shoulder between, and chip 2's stripped shot is red
+  over green by 22-27 with no field: the band where a poly enters a box, as at the cell's firm ties.
+- The box's own diffusion. `px.py col 13009 10222 10288 1` (clean shot, under the ck_a rail's margin): green field to
+  y 10231, tan y 10241-10253 and 10258-10263, a weak dip at 10265-10268 (126-131/129-132/93-95), the neck to y 10278,
+  green from 10281; the same on single rows (`col 13009 10224 10288 3 acid1b` in rc5, `col 13011 16752 16816 3
+  acid1b` in hc0). `row 10262`: tan x 13004-13018 unbroken. So the strip has a bulge west under the box from about
+  y 10240 to the neck.
+
+**`dleg`: the second channel of `_d`'s pull-down.** The left leg of the gate (`_m_n`) lies in the 20 px gap between the
+vss rail (east edge x 12744) and the thin line (west edge x 12765): open orange poly x 12748-12761 in both metal
+shots (`px.py row 10236`, `row 10255`, `row 10285 12690 12790 3 all --comp mrarow`). It had been drawn 4-8 px west.
+- Diffusion against both its edges: clean shot, `row 10255` and `row 10262 12730 12784 2 all --r 0`: tan
+  196-200/166-186/128-138 under the rail up to x 12741 (the rail column, vss: contact (12714,10237); `col 12736 10196
+  10304 3`: one tan stretch y 10211-10262 with no line across, so the vss band and the column are one), the leg's
+  west edge x 12742-12744, salmon x 12746-12752, the leg's east edge x 12765-12768, `_d`'s tan from x 12772.
+- One edge line crosses the leg, at y 10265-10271, in both metal shots (`col 12755 10196 10304 3 all --r 0 --comp
+  mrarow`: 38/32/0 and 38/22/15 between orange 156-172/130-140 above and 153-161/117-122 below) and in the clean shot
+  (`col 12748`: 92/69/41): the south end of the active area, in line with the south edge of `_d`'s band (`col 12776`).
+  Under the rail's margin the leg is redder north of that line (229-232/160-167) than south of it (194-204/156-164),
+  the difference between poly over a channel and poly over field. The same line at `ur`'s `sl2` (`col 3948 9836 9912
+  3 metal,metal1`: y 9875-9881).
+- So the gate wraps the corner of `_d`'s band: W/L 110/21 as extracted (106/21 with the `?D`).
+
+**`footb`: the foot of group line B's load.** One instance. `px.py row 17078 11796 11912 2 all`: the box's interior
+x 11820-11830 (clean cream 167-199/146-187/82-127), a greenish fall x 11830-11832 (165/175/123, 125/137/100), one
+minimum x 11834, the red outline x 11836-11840, bright poly from x 11842-11844: 12 px, the sequence of load 1's and
+load 3's ties ("Run 6", `tie3`). Orange poly x 11842-11886 in both metal shots (chip 2 123-179/81-126/46-67) and in
+chip 2's stripped shot, which has no green between interior and poly (field there 56/83/50). `col 11821 17030 17104
+2 all`: the clean shot is tan from the strip down to y 17066, cream y 17072-17080. The foot is the lower part of the
+load's block (poly over field, y 17068-17090), not a separate stem; the box is at about 11810-11838 x 17064-17094.
+
+**`l775`: the thin line x 12767-12782 in rows r11-r18, and what lies under it at each row's foot.**
+- `tools/follow.py` does not see the line (trap 19) and `tools/tl5_tracks.py v 12773 12990 15030` fails on 40-70 px
+  in every row, the same on the r4-r10 piece (`v 12774 9860 10380`): the line is narrow (bright body 8-12 px) and
+  dark over every edge it crosses.
+- The ends (mosaic `r7_ends_all.png`: the top of rows r11, r12, r5, r15, r16 in both metal shots and the clean shot;
+  `r7_l775_midbot.png`: the two bottom ends in four shots at 4x). Each piece begins with a plain rounded end over
+  the n1 poly of its first row (y about 13038 and 15012), with no pad and no pit in the clean shot, where the passing
+  rows have the line running on north; each ends in a widened foot (x 12763-12797, to y about 14968 and 16940) over
+  ground that is plain pink in the clean shot (field under metal), with no ring in either metal shot. So both pieces
+  are **floating**: the array's feed-through track, used in rows r0-r3 (bus line A) and r4-r10 (the slave clock on
+  its way north) and cut off in the horizontal counter's rows.
+- The row's foot, local (12778,10345): the line is dark for y 10326-10340, bright at (12774-12783, 10342-10351) and
+  dark again for y 10353-10359 in both metal shots, and `tl5_tracks.py` lists 40 px of low red minus green there in
+  every row. It is not a contact: beside the certain contact of the same line on diffusion, (12784,12940), a 40 px
+  square pad with a 20 px bright centre, a pit in the clean shot and a pitted box in chip 2's stripped shot, the
+  place has no pad, no ring and no pit in any of three rows (`r7_tap_all.png`: rc5, the contact, rc4, rc1, in four
+  shots at 5x). It is trap 36's picture: a diffusion under the thin metal, bright between its two outline bars.
+- That diffusion is **the east end of the row's vss box**, which was drawn to x 12752 (`D 12689,10304:12752,10363`,
+  rail contact (12713,10340) with pits): it runs on under the thin line as a tongue in two steps, x 12752-12775 from
+  y 10320 to 10353 and x 12776-12793 at y 10340-10351 (`px.py row 10345 12754 12834 2 all --r 0 --comp mrarow` and
+  `col 12786 10300 10372 2`: clean tan 191-203/171-176/117-133, the tan of the box under the rail; outline north
+  y 10332-10338, east x 12794-12800, south y 10352-10358; pink field north of it; the same at `ur`'s `sl2`, `row
+  9956 3947 4027 3 all`). Drawn in `mra_col3`. Nothing crosses it.
+- **The left leg of `_mb`'s poly** (x 12797-12812, to y 10355, "purpose not known" since the fourth run) passes 6-8 px
+  east of the tongue and beside the `_m` box (west outline x 12814-12825). It is not a gate: `px.py col 12806 10296
+  10372 2 all --r 0 --comp mrarow` has the same salmon (213-223/159-174/106-117) and the same dim orange in chip 2
+  from y 10296, where pink field lies west of it, to its end at y 10352-10356, and no edge line crosses it. So there
+  is no pull-down of `_m` gated by `_mb`; what the leg is for is still not known (Not done 2).
+
+**Ambiguities of run 7.**
+
+- G1, `dtie` (x 12988-12999, y 10240-10254): the poly is not seen through the 11 px band where it enters the box, in
+  the open gap between two rails. If it did not enter, the load's gate, which has no other connection, would float.
+- G2, `dtie` (x 13012-13024, y 10240-10266): two weak lines in the clean shot under the ck_a rail (x about 13015 and
+  13022; 112-153, against 80/57/46 for the strip's field edge on row 10160) between the box's diffusion and the
+  strip. Not resolved; drawn as one diffusion. The same net either way: the bulge joins the neck south of the box
+  (`col 13009`), and the neck joins the strip.
+- G3, `l775`: a weak line (124-129/110-120/74-80, against 59-76 for an outline) at x 12774-12776 between the two
+  steps of the vss tongue. Drawn as one diffusion; nothing depends on it (the east step touches nothing).
+- G4, `l775`: the two pieces are drawn plain `M` on the strength of their ends and of the row-foot comparison. Where
+  the line passes over each row's `mgate` box (12755-12782 x 10047-10068) it has not been re-read by trap 27's
+  rule in any of the nineteen rows, for any of its four pieces (R63). A contact there would join the `_m` of
+  several bits, and in rows r4-r10 the slave clock, so none is expected.
 
 ## Run 6 (2026-12-01): five of the cell's `?` items re-read at their places (master row r5 = rc5)
 
@@ -1101,32 +1212,30 @@ Round 3: no findings that change a connection.
 
 ## Not done
 
-True after run 6 (2026-12-01), in the order that would pay most.
+True after run 7 (2026-12-10), in the order that would pay most.
 
-1. **The cell's remaining `?` items** (`grep -n '^?' trace/mra.txt`; claim the row's full width, 11700-13045 x
-   9880-10400):
-   - **load 2's tie `?B 12306,10301:12324,10332`** (`_q_n`, and with it `_q_buf` and the selector's two inputs): read in
-     run 6 and not decided between two readings with the same nets ("Run 6", F5). Take it first: it is the one item
-     that keeps `_q_n` = NOT `_q` marked in all 28 copies. Wanted: a copy of the corner (12300-12330 x 10270-10310)
-     in the open without line A (none of the 28 is; `sl0` is under a wide metal), or `tools/findcell.py` for the same
-     build of load elsewhere on the die.
-   - `_d`'s load: `?B 12984,10219:13024,10270` with `?D 12988,10238:13014,10280` (the tie and the piece of `_d` under
-     the plate's end), and `?D 12725,10225:12760,10262` (the channel under the left leg of `_d`'s pull-down gate):
-     `_d` = NOT `_m_n` depends on these alone. Not looked at in run 6.
-   - Outside the cell: `?P 11815,17066:11870,17086` (the foot of group line B's load, `hc_lo4_set`) and the two
-     `?M 12775` pieces (rows r11-r14, r15-r18: no contact found, ends not looked at closely).
-2. `_mb` and the feedback device outside reset (`rst_cnt` is a reset copy): what the node's large poly and its left
-   leg (x 12797-12812 to y 10355, "purpose unknown") do; AMB-002 decides whether the master is static.
+1. **Load 2's tie `?B 12306,10301:12324,10332`** (`_q_n`, and with it `_q_buf` and the selector's two inputs): the one
+   `?` item left in the file, and the one item that keeps `_q_n` = NOT `_q` marked in all 28 copies. Read in run 6
+   and not decided between two readings with the same nets ("Run 6", F5; AMB-074). Wanted: a copy of the corner
+   (12300-12330 x 10270-10310) in the open without line A (none of the 28 is; `sl0` is under a wide metal), or
+   `tools/findcell.py` for the same build of load elsewhere on the die. Not looked at in run 7.
+2. `_mb` and the feedback device outside reset (`rst_cnt` is a reset copy): what the node's large poly does. Its left
+   leg (x 12797-12812 to y 10355) crosses no active area ("Run 7", `l775`): it is not a gate. AMB-002 decides whether
+   the master is static.
 3. The carry-in of each counter's bit 0 (`rc_ci`, `hc_ci`, `hsw_ci` with A1; in `ur` the chain poly of `sl0` and
    `c4l0`): it is the count enable, so its source says when a step pulse counts and when it only reloads.
-4. Where `_q_buf` goes east of x 13050 in the wiring channel (`mrach`): what uses the slaves' values (the strip to
-   the row's east edge is firm since run 6). The line x 12285 (`cnt_la_*`, R8), R63 (L3 over each row's box; **and
-   the thin line x 12767-12782 over `mgate`'s box (12755-12782 x 10047-10068) in every row**, seen in run 6), R64,
-   the undrawn rails at the array's head, the wiring channel and the routing channels: as below and in the
-   Corrections sections.
-5. Geometry seen and not redrawn: the chain column's VCC rail is at about x 11882-11936 (drawn 11893-11941); load
-   2's plate begins its channel at x 12326 (drawn 12315) and has a stub west at y 10276-10288 (F5).
-6. `ports.d/mra.txt` was first written in run 5 from the drawn ends; the Ports table above is the third run's and
+4. **R63 for the thin line x 12767-12782**: its stretch over `mgate`'s box (12755-12782 x 10047-10068) in each of the
+   nineteen rows, by trap 27's rule (`tools/eof_edgepair.py`, with the box's rows in `ur`'s copies, where no such
+   line runs, as the control); and L3 over each row's box, R64, the line x 12285 (`cnt_la_*`, R8).
+5. Where `_q_buf` goes east of x 13050 in the wiring channel (`mrach`): what uses the slaves' values. The undrawn
+   rails at the array's head, the wiring channel and the routing channels: as below and in the Corrections sections.
+   Seen in run 7 below the contact (12784,12940): the clean shot shows the diffusion box under that pad running on
+   south to about y 13015 (drawn `D 12770,12920:12806,12965`), with a speck at (12798,12985); not read.
+6. Geometry seen and not redrawn: the chain column's VCC rail is at about x 11882-11936 (drawn 11893-11941); load
+   2's plate begins its channel at x 12326 (drawn 12315) and has a stub west at y 10276-10288 (F5); the vss box of
+   each row has its north edge at about y 10316 (drawn 10304); the thin line's body at each row's foot lies at
+   x 12774-12783 (drawn 12767-12783).
+7. `ports.d/mra.txt` was first written in run 5 from the drawn ends; the Ports table above is the third run's and
    partly superseded by the fourth run (`_q`, `_m_n`, `_m`, `_mb` are internal): bring the table into line with the file.
 
 ## Older not-done lists (the record: kept for their coordinates)
