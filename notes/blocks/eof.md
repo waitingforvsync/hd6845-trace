@@ -254,7 +254,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   `eof_w16009` = NOT `eof_w15912` (marked: the box's `?B`, `?P`, `?D`; Ambiguity 362 (e)). So `bl0_w17687`
   is pulled low while `clk_w` AND NOT `eof_w15912`, and `bc1_ld_in1` while `eof_w15775` OR (`clk_w` AND
   `eof_w15912`).
-- Review of run 131: REVIEW131
+- Review of run 131: round 154 (full: one finding that changes a connection, gate C's poly turning south onto a
+  sixth transistor, fixed; one of geometry), round 155 (fix check: two more, the island's load and its tie
+  box, drawn, the box uncertain), round 156 (fix check: no findings).
 - Full extraction with run 131: 2,502 nets, 5,101 transistors, 0 errors, 0 warnings; 1,174 of 1,538 equations
   firm; 1,018 uncertain items; 82 nets joined only through uncertain items (seven transistors, one equation
   and three uncertain items more than with run 130).
@@ -23118,6 +23120,99 @@ No geometry changed since the round's commit (the notes only). `tools/t.sh eof s
 `connections identical`; `.venv/bin/python tools/sameconn.py 40332028`: `connections identical`.
 
 Round 153: no findings.
+
+### Round 154 (full review; run 131: the three pieces `us`, `ls`, `m7729`)
+
+2026-12-09 23:40 -0600 to 2026-12-10 00:01. A fresh agent (Claude Fable 5.2), at commit 05957ab1, images in
+`cache/scratch/eof/review-154/` (15). Told to suspect: the two framed boxes as buried contacts (a row ending
+short of the node, or crossing it as a gate); "no contact" of the thin metal x 7718-7740 at the boxes and
+along its run, its continuity and its two ends; the diffusion's extent east of the rail (one piece through
+the gap x 7700-7712? field between the stacks?); the west ends of the rows of X, `clk_w` (twice) and C, gate
+A's row and the two strips west of the rail; the two ground contacts and the join to `bc1`'s land; gate C's
+row, pad, metal and south pad; the row y 16001-16018 under the rail; anything left out, the poly end
+(7632-7648, 15938-15964) named.
+
+**Finding 1 (changes a connection): gate C's row does not end at x 7631.** The trace had `P
+7631,15902:7826,15920` and took the patch (7632-7648, 15938-15964) for another net's poly end. The reviewer:
+the poly turns south at x 7628-7652 to y ~15982 and crosses an active area y 15936-15970 between the ground
+land and an open diffusion west of the rail (x 7588-7622): a sixth transistor, gate `eof_w15912`. Its
+evidence: the line between row and patch (y 15928-15936, `px.py col 7642 15922 15942 1 --r 0`) has the shape
+of the diffusion edge under gate C (`row 15911 7650 7674 1`), not of a gap between two polys (`col 7795 15662
+15690 1`); `eof_tee.py h 15903 15936 7626 7826` gives 7635-7650 on the south flank (this run's scan covered
+x 7750-7815 only); chip 2's stripped shot is red over green by 20-36 on the west diffusion against 8-15 on
+field; `patch.png` (4.2x). **Confirmed** (`px.py col 7640 / 7633 15894 15996 3`, `eof_map5.py 7572 15924
+7664 16032 3`: the two lines across the column are the island's north and south edges running on under the
+poly; `r131_f1.png`) **and fixed** (commit 99f70981: the column, the channel, the island and its stem; the
+row y 16001-16018 drawn on to its end at x 7618). Its lead, that the island's stem and that row meet in a
+framed box (7590-7616, 15996-16022), was left as two ports in that commit.
+
+**Geometry only**: the diffusion's east edge at gates B and C is x 7732-7734, drawn 7729. Confirmed, fixed
+in the same commit (`D 7662,15856:7732,15930`).
+
+What it checked and found as drawn: the thin metal (both edge lines y 15596-16024 in both chips, spacing 22 /
+21, no hole-sized green between the lines but at the end pads, nothing leaving either pad); the diffusion
+(no edge across X, `clk_w` upper, B or C in the gap; the edge x 7706 under gate A; field y 15704-15726 under
+rail, gap and thin metal; the join to `bc1`'s land); the ends of X, `clk_w` upper and B at x 7637-7647, gate
+A running on, both strips diffusion; both ground contacts; gate C's row to its pad, the metal x 7839, the pad
+(7838,16086); the row y 16009 over field; the five transistors in the extraction.
+
+What it could not check: the two boxes as buried contacts (no copy free of metal; chip 2's stripped shot
+differs between them); west of x 7620 (gate A's row beyond x 7617; a poly-like column x 7605-7617,
+y 15608-15675 ending at U's strip); the row y 16077-16094 ends at a framed box (7735-7752, 16075-16095) just
+past the port. These are in Not done 7 (a).
+
+Round 154: one finding that changes a connection, fixed.
+
+### Round 155 (fix check of round 154's fixes)
+
+2026-12-10 00:07 -0600 to 00:16. A fresh agent (Claude Fable 5.2), given `git diff 05957ab1 -- trace/eof.txt`
+at commit 99f70981 and the three fixes, images in `cache/scratch/eof/review-155/` (6). It confirmed the fixes
+(the column one poly with gate C's row, single edge lines y ~15932 and ~15971 with poly on both sides; the
+transistor with one end on ground, no field either side; the column's end y ~15982 with 10 px of field before
+the row; the stem to y ~15988; the row's end x ~7616; the edge x 7733-7734) and both `sameconn` runs (only
+the new net and the new transistor), and reported two things the fixes had left out:
+
+**Finding 1 (changes a connection): the island is not closed on the west.** An undrawn poly plate (x
+7526-7582, y 15910-15960; orange in both metal shots, blue 52-69 against the island's 83-91: `px.py row
+15946`, `15948`) meets it behind one 8 px line, the island's edge lines run on across the plate (cols 7545,
+7566) to tan diffusion under RL2 with an undrawn contact at about (7487,15927): a depletion load.
+**Confirmed** (`px.py col 7545 / 7572`, `col 7490 / 7512`, `row 15946`; `r131_g1.png`) **and drawn** (commit
+227fe5c8: the land, its contact, the channel, the plate).
+
+**Finding 2 (changes a connection): leaving the box undrawn is not defensible.** The plate's leg (x
+7562-7582, y 15962-16018) ends against the box's west side and the plate has no other exit; the box is
+closed all round; its centre is green at x 7600-7608 in both fringed stripped shots; read as the load's tie
+box joining stem, plate and `eof_w16009`, which is otherwise undriven; "draw it `?B` at least" (which poly
+enters cannot be seen: trap 17). **Confirmed as a reading, and drawn uncertain** (the leg plain; `?P`, `?D`,
+`?B` for what the box hides; Ambiguity 362 (e)): `eof_w16009` = NOT `eof_w15912`, depending on the three.
+
+Round 155: two findings that change a connection, fixed.
+
+### Round 156 (fix check of round 155's fixes)
+
+2026-12-10 00:22 -0600 to 00:32. A fresh agent (Claude Fable 5.2), given `git diff 99f70981 -- trace/eof.txt`
+at commit 227fe5c8 and the two fixes, images in `cache/scratch/eof/review-156/` (6). Asked of each: the land
+(diffusion, contact, separate from its neighbours, nothing else leaving it); the load (one plate over one
+channel reaching the land, the clean shot's dull stretch x 7526-7540, the plate's other exits); the leg; the
+box (anything against the reading); anything left out within 40 px.
+
+What it checked: both `sameconn.py 99f70981` runs give the five expected differences and nothing else. The
+land: tan in the clean shot x 7476-7522, y 15902-15953, closed north (one line y 15896) and south (y
+15959-15962) with pink field beyond (`px.py` cols 7510, 7482), its west outline at x 7472 with field to the
+end of `eof_w15781`'s band; the contact a ring in both metal shots with pits in the clean shot, like
+(7490,16040). The load: the two edge lines cross the plate at x 7532 as at x 7545 in three shots; the clean
+shot's dullness at x 7526-7540 is the rail's margin; no outline between land and plate on row 15946 (one on
+row 15922); the island's north edge continues the channel's; no exit of the plate north (green field y
+15892-15906, col 7527), west or east. The leg: one poly with the plate (no line across at y 15975), bright to
+y 16014, nothing on it. The box: its inside is not seen, so uncertain items are right; nothing contradicts
+the reading; no diffusion leaves it south (field from y 16030), so it is not a transistor; in the clean shot
+the row's north rim (y 15996-16002) is the same inside the box at x 7600 as at x 7628. The undrawn block
+north of it (7525-7610, 15848-15893) does not touch land or plate; gate C's foot stays clear of the row.
+
+It reported **no findings**. No geometry changed since the round's commit. `tools/t.sh eof sameconn.py
+227fe5c8`: `connections identical`; `.venv/bin/python tools/sameconn.py 227fe5c8`: `connections identical`.
+
+Round 156: no findings.
 
 ## Not done
 
