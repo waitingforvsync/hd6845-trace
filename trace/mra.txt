@@ -196,11 +196,16 @@ M 11993,14722 x11970 y14804 x11979 y14975 w=22   # strip of r14: ends above r15
 N M 11979,14900 hc4_md
 M 11983,15008 y15110 w=24                 # separate strip over r15's H1 blob and H2
 N M 11983,15060 hc3_mt
-D 11780,17018:11955,17062                 # load strip: line B | channel | VCC box
+D 11780,17018:11845,17062                 # load strip: line B's box |
+D 11838,17032:11902,17060                 # channel (the strip under the block is y ~17032-17060: px.py col 11870 17006 17070 2
+                                          # metal,metal1,acid: edge lines y 17030-17032 and 17058-17062 across the poly; drawn
+                                          # y 17018-17062 until review round 4, so W is about 28, not 44) |
+D 11895,17018:11955,17062                 # VCC box
 C 11805,17040 s=30x32                     # line B to the load strip
 C 11925,17040 s=30x32                     # VCC rail
 P 11845,17008:11895,17072                 # load gate block
-P 11822,17068:11888,17090                 # its foot: the block's lower part, over field, west into the box. Firm since run 7
+P [ 11822,17068 11888,17068 11888,17078 11872,17087 11822,17087 ]   # (south edge y ~17087, cut at the south-east corner: review round 4)
+                                          # its foot: the block's lower part, over field, west into the box. Firm since run 7
                                           # (was ?P 11815,17066:11870,17086): px.py row 17078 11796 11912 2 all: box interior
                                           # x 11820-11830 (clean cream 167-199/146-187), greenish fall 11830-11832, one minimum
                                           # 11834, red outline 11836-11840, bright poly from 11842-11844 (12 px: the sequence of
@@ -592,11 +597,21 @@ P 12626,10300:12649,10381                 # gate, ends free at y 10300
 D 12610,10319:12690,10349                 # nb | channel | open (mauve) diffusion
 D 12689,10304:12752,10363                 # ... under the rail
 D 12750,10320:12776,10353                 # ... and on east under the thin line x 12767-12782 (run 7; undrawn before): a tongue
-D 12774,10340:12791,10352                 # in two steps, to x ~12793 at y 10340-10351 (px.py row 10345 12754 12834 2 and col
+D 12774,10340:12802,10352                 # in two steps, to x ~12793 at y 10340-10351 (px.py row 10345 12754 12834 2 and col
                                           # 12786 10300 10372 2 all --r 0 --comp mrarow: clean tan 191-203/171-176/117-133 as the
                                           # box under the rail, heavy outline N y 10332-10338, E x 12794-12800, S y 10352-10358;
                                           # pink field north of it). The thin line is dark over its outline bars and bright
-                                          # between (trap 36); no pad, no pit: no contact. Nothing crosses the tongue.
+                                          # between (trap 36); no pad, no pit: no contact.
+?B 12775,10335:12803,10356                # the east step is a closed box (heavy lines N y 10332-10338, E x 12794-12801, S y
+                                          # 10352-10358, a weak line x 12774-12776 on its diffusion side) at the foot of the leg
+                                          # of {}_mb's poly (mra_col4, P 12797,10285:12812,10355), and its east line lies ON the
+                                          # leg's west 6 px: px.py row 10325 and row 10345 12786 12828 1 all --r 0 --comp mrarow:
+                                          # open orange poly x 12795-12801 in both metal shots and clean salmon from x 12798 on
+                                          # the upper row; on the box's rows those columns are dark in all four shots and the
+                                          # salmon begins at x 12803, one band of 8-9 px between the box's tan (to x 12792) and
+                                          # the leg, with no field. Read as a buried contact of the leg on the vss tongue
+                                          # ({}_mb = vss) and drawn uncertain: the overlap is not seen (review round 4; notes,
+                                          # "Run 7", G5).
 C 12713,10340
 
 # --- vertical poly under the rail's right half: gate between the rail's diffusion and node d2
@@ -878,3 +893,36 @@ N D 12900,9940 {}_q_buf                  # (old name {}_z: the strip and its pol
 @inst mra_col4 1,5574 tag=hc2
 @inst mra_col4 1,6051 tag=hc1
 @inst mra_col4 2,6528 tag=hc0
+
+# --- {}_mb and vss (run 7, review round 4; notes, "Run 7", G5): the leg of every bit's _mb poly ends on the east step of
+# the row's vss tongue, read as a buried contact and drawn ?B in mra_col3. The join is through that uncertain item
+# only (tools/unsure.py lists it). The names stay, as aliases of vss, until the tie is firm; the last nine are the
+# copies trace/ur.txt places (sl, c4l).
+@alias vss hsw3_mb
+@alias vss hsw2_mb
+@alias vss hsw1_mb
+@alias vss hsw0_mb
+@alias vss rc6_mb
+@alias vss rc5_mb
+@alias vss rc4_mb
+@alias vss rc3_mb
+@alias vss rc2_mb
+@alias vss rc1_mb
+@alias vss rc0_mb
+@alias vss hc7_mb
+@alias vss hc6_mb
+@alias vss hc5_mb
+@alias vss hc4_mb
+@alias vss hc3_mb
+@alias vss hc2_mb
+@alias vss hc1_mb
+@alias vss hc0_mb
+@alias vss c4l3_mb
+@alias vss c4l2_mb
+@alias vss c4l1_mb
+@alias vss c4l0_mb
+@alias vss sl4_mb
+@alias vss sl3_mb
+@alias vss sl2_mb
+@alias vss sl1_mb
+@alias vss sl0_mb
