@@ -11186,7 +11186,7 @@ found the T. Three wiring pieces, no transistor. Full extraction: 2,500 nets, 5,
 0 warnings. `tools/sameconn.py f4c42fa9` (every file): three nets are now one: `sl_gab`, `cdp2_w6845` (with
 `cdp2`'s alias `cdp2_w6845s`) and `rst_b` (two nets fewer). **Merged equation, changed by what it drives only**:
 `rst_b` = NOT `rst_n` (`lc1`'s gate 6, firm) is unchanged, and its net now holds the gates of the five pass
-transistors `sl0_m`-`sl0_mb` ... `sl4_m`-`sl4_mb` and `cdp2`'s pad (7878,8315). No other equation changes.
+transistors on `sl0_m` ... `sl4_m` (each between `_m` and the cell's node b, which is vss: `mra` run 7) and `cdp2`'s pad (7878,8315). No other equation changes.
 
 **`sl_gab` is `rst_b`** (`@alias rst_b sl_gab`, `@alias sl_gab cdp2_w6845` in `trace/eof.txt`): the pass-gate
 line of the 5-bit counter is the second buffered copy of the reset, as the 4-bit counter's is the third

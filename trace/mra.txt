@@ -755,7 +755,7 @@ P 12882,10022:12916,10050                 # pad of the gate under the second ck_
 C 12896,10035
 C 12857,10087                             # strap B on the inner box
 N D 12850,10000 {}_m
-N D 12860,10080 {}_mb
+# (the label {}_mb stood here, at D 12860,10080, until the refresh of 2026-12-10: the net is vss, by the buried contact of the leg)
 # A's finger to the top of the gb poly: buried contact, so gb = A. The poly end and the box
 # lie in the gap between the vss rail and the line x 12767-12782, where the clean shot only
 # shows "not field" (reddish dark at y 10058, green field at y 10040 and y 10196).
@@ -902,33 +902,5 @@ N D 12900,9940 {}_q_buf                  # (old name {}_z: the strip and its pol
 @inst mra_col4 2,6528 tag=hc0
 
 # --- {}_mb and vss (run 7, review round 4; notes, "Run 7", G5): the leg of every bit's _mb poly ends on the east step of
-# the row's vss tongue in a buried contact (B 12775,10335:12803,10356 in mra_col3). The names stay as aliases of vss
-# until the coordinator's refresh retires them; the last nine are the copies trace/ur.txt places (sl, c4l).
-@alias vss hsw3_mb
-@alias vss hsw2_mb
-@alias vss hsw1_mb
-@alias vss hsw0_mb
-@alias vss rc6_mb
-@alias vss rc5_mb
-@alias vss rc4_mb
-@alias vss rc3_mb
-@alias vss rc2_mb
-@alias vss rc1_mb
-@alias vss rc0_mb
-@alias vss hc7_mb
-@alias vss hc6_mb
-@alias vss hc5_mb
-@alias vss hc4_mb
-@alias vss hc3_mb
-@alias vss hc2_mb
-@alias vss hc1_mb
-@alias vss hc0_mb
-@alias vss c4l3_mb
-@alias vss c4l2_mb
-@alias vss c4l1_mb
-@alias vss c4l0_mb
-@alias vss sl4_mb
-@alias vss sl3_mb
-@alias vss sl2_mb
-@alias vss sl1_mb
-@alias vss sl0_mb
+# the row's vss tongue in a buried contact (B 12775,10335:12803,10356 in mra_col3). The 28 names <bit>_mb were aliases of vss
+# until the refresh of 2026-12-10 retired them (19 here, 9 in the copies trace/ur.txt places: sl, c4l).
