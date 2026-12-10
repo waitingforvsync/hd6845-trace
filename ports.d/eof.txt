@@ -136,7 +136,6 @@ bc1_g6_in     M      8136-8150,16292          out  eof_w17040's metal x 8143 ont
 # Piece g174 (run 23): the pull-down column that eof_w17168 gates (the port eof_w17168 P 8245,17419-17440 is gone: the row is drawn on to the hairpin)
 # (run 125: the port eof_w17472 P 8226-8242,17560 is gone: the leg ends on a pad (8231,17607); the net is the output of the NOR u6)
 vss           M      8338-8382,16300          -    column A's VSS rail, bc1's R1, drawn on south from bc1's end to the rail's end at y 17568
-eof_w17212    P      8990,15812-15832         in   the NOR's second input: the poly row west of the pad (9053,15822) (believed: to the pad (8838,15822) of the thin metal x 8792)
 # (run 125: the port vss M 8686-8732,17300 is gone: column B's VSS rail is drawn to its end at y 17578)
 # Piece g174e (run 24): the east side of the same unit; the six ports of piece g174 on the rail's east edge (x 8368-8372) are gone: drawn on
 vcc           M      8488-8558,17560          -    R2 on south of the NOR's VCC box and past this unit's load (drawn y 15870-17560; x 8488-8558 south of y 17236; it runs on)
@@ -395,3 +394,4 @@ cdp1_lw1       M      15560,5100-5120          in   piece lw1e: onto the end of 
 hsw_eq_r3      D      15576-15596,5710         in   piece lw1e: the neck onto rdp1's strip of the R3 match (D 15416,5704:17012,5726), from the buried-contact box (15573-15597, 5665-5690)
 # Run 125: the units u5, u6 at column B's foot
 bc1_dec00_n   M      8636-8650,15055          in   run 126: the thin metal x 8643 down column B (to the pad (8643,17560) of the NOR u6's second gate) onto bc1's thin metal end (8642,15060); the driver is bc1's gate 2
+bc1_dec10_n   P      8494,14860-14879         in   run 127: the row of the pad (8792,14870) (the thin metal x 8795 down column B's east flank to the pad (8837,15823), whose row is nor17's second gate) onto bc1's end of the row (8500,14870); the driver is bc1's gate 3

@@ -1709,14 +1709,24 @@ N P 8900,17212 eof_w17212
 # (9053,15870) and north to a pad with a contact (9053,15822) (ring and bright centre in both
 # metal shots, a hole in the clean shot: eof_cchk -16, centres 248/194; r21_k2.png 3.6x,
 # r21_k3.png 5x, three shots). The pad's poly row runs west along y 15812-15832 (stub: port).
+# (Run 127, 2026-12-09: the row is drawn on west to its pad and the pad's thin metal north to bc1's row of
+# bc1_dec10_n: pieces p15822, dec10, r14870 at the end of this file. The net is bc1_dec10_n.)
 # At y 16671-16717 the track lies with its west part over the east edge of the pad of eof_w16823's
 # buried contact (piece cap16) and fails the metal test at x 9099 in both chips: in chip 2 it keeps
 # its width, a strip at x 9096 stays bright (197/177/95) and the rest is dim (126-148); chip 1's
 # darkness is a blemish 60 x 50 px over both tracks and the box (review round 27). Read as no
 # contact in run 20 (not widened; notes, Ambiguity 72); drawn ?M there (trap 27). It crosses the large diffusion
 # of piece cap16 (y 16477-16607) with no contact.
+# Run 127 (2026-12-09): the stretch y 16666-16718 re-read at its own place and drawn plain (it was ?M since
+# run 21). In chip 2 it is not dark at all (tl3_thin.py 9092 9106 16640 16740 --thr 176 --min 8: dark in
+# chip 1 only, the blemish): the body is a bright strip x 9092-9098 (164-221) with the pad's east edge line
+# under its east half, and the metal's east line x 9110 is found on 71 of 71 rows, its west line x 9087 on
+# 64, where the clean shot has no line at x 9110 on any row (eof_edgepair.py 9088 9110 16656 16726 --win 3
+# --layers metal,metal1,acid1b; pairs moved 5-11 px: both on 0-2 rows). The clean shot's protected strip
+# east of the pad's edge (x 9104-9110, pink 158-181/115-139/118-125: px.py col 9107 16650 16730 6) runs
+# through. No contact, as before (Ambiguity 72; the metal is not widened: line spacing 21-25).
 M 9099,17210 y16712 w=13
-?M 9099,16718 y16666 w=13
+M 9099,16718 y16666 w=13
 M 9099,16672 y15870 x9053 y15822 w=14
 P 9038,15805:9072,15840
 C 9053,15822
@@ -8489,3 +8499,51 @@ M 8643,15488 y17203 w=14
 M 8643,17246 y17526 w=14
 N M 8643,15100 bc1_dec00_n
 @alias bc1_dec00_n eof_w17517
+
+# ============================================================================================
+# Pieces p15822, dec10 and r14870 (run 127, 2026-12-09): eof_w17212, the second input of the NOR nor17,
+# is bc1_dec10_n. Wiring only, no transistor.
+#   eof_w17168 = NOR(eof_w16693, bc1_dec10_n)       (nor17; marked by its load's tie, as before)
+#
+# ---- p15822: the row of the pad (9053,15822) on west from piece in212's end (P 8990,15812:9045,15832)
+# under the tracks x 8968 (rst_a), 8925 (eof_w16040) and 8880 (eof_w16000), no contact at any (the metal
+# keeps its width over the row and has no ring: r127_a1.png, 4x; the row is salmon under each in the
+# clean shot, px.py row 15822 8780 9050 6), to a pad with a contact (8837,15823): ring and bright centre
+# in both metal shots, a green hole in the clean shot (textmap.py 8776 15790 8866 15850 3; eof_cchk -27,
+# centres 207/202). Edge lines y 15812-15816 and y 15834-15838 (px.py col 8862, 8903, 8946). No poly
+# leaves the pad on another side (pink field under the metal west of it, open field north and south).
+P 8852,15814:8996,15834
+P 8822,15806:8858,15840
+C 8837,15823
+# ---- dec10: the pad's metal. It leaves the pad WEST as an arm y 15817-15835 (the only metal on the
+# pad: dark ring N, S and E) to a corner at x 8788-8803 and runs north as a thin metal, body x 8788-8802,
+# edge lines x 8784 and x 8806 (eof_edgepair.py 8785 8805 15552 15672 --brief), 950 px along column B's
+# east flank to a pad with a contact (8792,14870) (ring and bright centre in both metal shots, a green
+# hole in all three stripped shots: eof_map5.py 8768 14850 8820 14892 2; eof_cchk -20, centres 212/167).
+# One metal: eof_edgepair.py 8784 8806 14895 15800 has both lines on 839 (chip 2) and 818 (chip 1) of 906
+# rows and neither on 0 and 10 (longest run 4); no arm (eof_marm.py v 8795 14890 15805 --w 14); no
+# widening (strips r127_s0.png, s1, s2: four shots, 3x, brightened). From y 15120 to 15424 its body lies
+# lengthwise on the east edge (x 8797) of column B's diffusion strip (piece vw): west half dim, east
+# half bright, the metal test fails on the centre line (trap 19) and both edge lines are found.
+# It is dark in both metal shots for 14 px or more at seven places (tl3_thin.py 8788 8802 14885 15810
+# --thr 176 --min 8), five of them over the output boxes of the units U, V, W, X and Y (buried contacts,
+# x 8758/8768-8802: the metal lies over each box's east half), two on the strip's edge between gate
+# rows. Each re-read at its own place (tracing guide, trap 27; tools/eof_r127_w.py --own): the metal's
+# own two lines (found in a metal shot, none there in the clean shot) on 58/58, 52/52, 30/30, 40/41,
+# 29/29, 43/43 and 37/37 rows; the clean shot has the pair on 0 rows at every stretch; drawn plain.
+# No contact at a box is drawn: notes, Ambiguity 360 (X's box (8790,15519) has a bright centre in both
+# metal shots and a green centre in chip 2's stripped shot; U's is the same picture in chip 1's three
+# shots and solid in chip 2's; chip 1's two stripped shots have no hole at either).
+M 8837,15826 x8795 w=16
+M 8795,15833 y14868 w=14
+# ---- r14870: the north pad and its poly row west, y 14860-14879, through the open gap x 8740-8775 and
+# under the VSS band y 14818-14878 (x 8508-8731; no contact: the band is bright through over the row,
+# the row salmon through in the clean shot, its two edge lines in both metal shots: textmap.py 8660
+# 14846 8790 14894 3 --acid; px.py row 14869 8484 8812 4; r127_n1.png 3.5x three shots, r127_n2.png 8x)
+# onto bc1's end of bc1_dec10_n (P 8090,14913 x8210 y14870 x8500 w=20). Nothing else leaves the pad
+# (textmap.py 8764 14834 8842 14904 3 --acid).
+P 8494,14860:8782,14879
+P 8776,14853:8812,14885
+C 8792,14870
+N P 8650,14869 bc1_dec10_n
+@alias bc1_dec10_n eof_w17212
