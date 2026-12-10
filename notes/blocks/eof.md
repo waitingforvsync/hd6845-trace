@@ -231,6 +231,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   rows end as ports at x 7745: beyond, each is seen (not drawn) to be a gate on the diffusion under RL3, in
   `bc1`'s undrawn unit that makes `bc1_ld_in1`. No net is joined to another and no equation changes: `clk_w`
   has no new load in the trace until that unit is drawn.
+- Review of run 130: round 153 (full: no findings; one remark adopted in Ambiguity 262: the clean shot does
+  not separate a hole from the poly foot under the thin metal, so "no contact" there rests on the missing
+  pad and on chip 2's stripped shot).
 - Full extraction with run 130: 2,497 nets, 5,094 transistors, 0 errors, 0 warnings; 1,174 of 1,537 equations
   firm; 1,015 uncertain items; 82 nets joined only through uncertain items (all as with run 129).
 
@@ -14880,10 +14883,17 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
    7992): no patch of a hole's size under the metal, and the clean shot is cream (x 7960-7972) and then
    neutral on east with no green. The same command on the metal's own end pad (7968,17776) (`eof_map5.py
    7940 17750 7996 17800 2`) has a near-neutral hole in chip 2's shot (2, -, 1 at the centre, in a ring of
-   B-F) and a drop to 3-4 in the clean shot. **Not explained**: chip 1's fringed shot has a green strip on the foot's north half, y
+   B-F). **The clean shot does not separate a hole from the foot here** (review round 153, measured again:
+   `px.py pt 7968,17776 8011,15868 7384,18038 7557,18038 7966,16563 7964,16566 acid1b,acid,acid1`: red over
+   green 41-49 at the centres of four pads of this wire and 27-33 on the foot in the clean shot; 17-44 against
+   82-89 in chip 2's stripped shot; 1-7 against 1-23 in chip 1's fringed shot): **"no contact" rests on the
+   missing pad** (the lines 20-24 px apart on every row, against 28-31 across the end pad's ring, and no metal
+   beyond x 7956 or x 7983 on the foot's rows: the reviewer's measure) **and on chip 2's stripped shot**. **Not explained**: chip 1's fringed shot has a green strip on the foot's north half, y
    16558-16564, x 7962-7982 (6 rows, 20 px, reaching the metal's east line); the fringed shot is green or
-   neutral on box centres with or without a metal (trap 27 (d)), and it was not controlled here. A break of
-   the metal inside one of the two 11 px bars is not excluded by a line (as Ambiguity 316).
+   neutral on box centres with or without a metal (trap 27 (d)), and it was not controlled here (round 153
+   saw it too: green over red by up to 34 at y 16561). A break of the metal inside one of the two 11 px
+   bars is not excluded by a line (as Ambiguity 316); round 153 adds the margin lines of the two fringed
+   stripped shots, on 69 (chip 2) and 66 (chip 1) of the 71 rows.
 
 263. **The join of the driver to the `ral_stb` NOR's gate is marked, by `lc2`'s stretches** (run 80; trap 17). `tools/unsure.py`
    lists `clk_w` as three pieces without the uncertain items: `lc2` draws the thin metal x 5756 with four `?M`
@@ -22855,6 +22865,53 @@ No geometry changed since the round's commit (a comment in the trace file, and t
 4f1789ba`: `connections identical`.
 
 Round 152: no findings that change a connection.
+
+### Round 153 (full review; run 130: the three wiring pieces `e1`, `c7970`, `pb`)
+
+2026-12-09 23:07 -0600. A fresh agent (Claude Fable 5.2), at commit 40332028, images in
+`cache/scratch/eof/review-153/` (19). Told to suspect: the thin metal over the box (7932-7975, 16540-16588)
+(continuous? a contact to the poly foot or to the diffusion east of it? the clean shot's green north and south
+of the foot); whether the metal from the east ends on the pad (7557,18038) (trap 16); the corner (7970,16370)
+(a branch, metal up to `rst_a`'s pad (7968,16300)); `bl0`'s arm lying on the poly column at y 17815-17870
+(trap 13); the thin metal at y 16600-16700 (east half dark in both chips) and at chip 1's blemish y
+16800-16840; the metal x 7795 over the rows y 15811-15833 and y 15682-15702; every pad all round, the four
+end pads first (trap 32); field or diffusion beside the row under the rail x 7463-7520; poly B cut under one
+of its three tracks; either row ending short of x 7745.
+
+What it checked: `sameconn.py 360c787` for this file and for all files (identical), and a probe that put
+twelve points along the new wire on one net with the driver. `e1`: both metals by `eof_hpair.py` (both lines
+on every column, no widening); the row under the rail (one poly over field: 205/154/100 between grey-khaki
+field north and south); the pad (7557,18038) at 7.4x (`pad7557.png`: the crescent lies inside the pad's own
+frame; the metal lands on it); the row to the south (8 px of bare ground between the metals). The poly
+column: one poly, no tee, 22 px wide throughout; no contact under `bl0`'s arm or `tl4`'s metal (both chip-1
+stripped shots solid; `arm.png`). The thin metal: both edge lines on 1,375 of 1,377 rows in chip 2, no
+pad-like widening; the dark stretches at y 16600-16700 fall at different y in the two chips. The box: both
+lines on 71 of 71 rows in chip 2, the margin lines on 69 (chip 2's stripped shot) and 66 (chip 1's fringed
+one) of 71; spacing 20-24 px on every row against 28-31 across the end pad's ring; no metal beyond x 7956 or
+x 7983 on the foot's rows; chip 2's stripped shot solid on the foot (red over green 60-88, against 12-24 in
+the pads' holes); the box's floor green west of the metal too (`box_metal.png`, `box_acid.png`). The corner:
+no T, bare ground up to `rst_a`'s pad in all four shots; the north leg over `rst_a`'s row without a hole or
+a pad. `pb`: poly B one poly under all three tracks (cream 208-216 / 166-176 / 112-118, orange in each gap;
+`polyB_row.png`); the metal x 7795 with both lines on 177 of 177 rows in both chips and no contact on either
+row; both rows run on west of x 7745, under the thin metal and the rail, to about x 7650 (`pb_west.png`).
+All seven pads all round: nothing else leaves any of them.
+
+It reported **no findings**, and one remark on the notes for Ambiguity 262, checked here: **the clean shot
+does not separate a contact's hole from the poly foot under the metal** (this wire's own pad holes read red
+over green 6-31 there, the foot 22-27), so "no contact" rests on the missing pad and on chip 2's stripped
+shot; it also sees the green strip in chip 1's fringed shot (not explained). **Confirmed and adopted**
+(`px.py pt 7968,17776 8011,15868 7384,18038 7557,18038 7966,16563 7964,16566 acid1b,acid,acid1`: the clean
+shot 41-49 at the pads' centres against 27-33 on the foot; chip 2's stripped shot 17-44 against 82-89):
+Ambiguity 262 says so now. Notes only: no item of the trace is changed.
+
+What it could not check: the metal's body on the box's centre rows (a break inside one of the two 11 px
+bars is excluded only by the absence of end pads); chip 1's metal shot at y 16806-16838 (a blemish: that
+stretch rests on chip 2 and the clean shot's pink strip); `bc1`'s unit west of x 7745 (seen, not read).
+
+No geometry changed since the round's commit (the notes only). `tools/t.sh eof sameconn.py 40332028`:
+`connections identical`; `.venv/bin/python tools/sameconn.py 40332028`: `connections identical`.
+
+Round 153: no findings.
 
 ## Not done
 
