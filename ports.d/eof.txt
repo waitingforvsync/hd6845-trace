@@ -131,8 +131,8 @@ vcc           M      8510-8560,15870          -    R2 (bc1's M 8534,14990 y16300
 # Pieces inv17, nor17, in212 (run 21): the two gates south of the second latch, and the NOR's second input to a pad
 # (gone: eof_w16823 P 8760,16986-17003 and eof_w16693 P 8800,17116-17135: the unit they entered is drawn;
 #  the rails' ports at y 16985 / 16960 moved to y 17300 / 17240)
-# Pieces o040, o168 (run 22): the two outputs followed (the ports eof_w17040 M 9001-9015,17610 and eof_w17168 M 9050-9064,17600 are gone)
-bc1_g6_in     M      8136-8150,16292          out  eof_w17040's metal x 8143 onto bc1's metal end (8143,16300) of bc1_g6_in: the input of bc1's inverter 6
+# Pieces o040, o168 (run 22): the two outputs followed (the ports bc1_g6_in M 9001-9015,17610 and eof_w17168 M 9050-9064,17600 are gone)
+bc1_g6_in     M      8136-8150,16292          out  the wire eof called w17040's metal x 8143 onto bc1's metal end (8143,16300) of bc1_g6_in: the input of bc1's inverter 6
 # Piece g174 (run 23): the pull-down column that eof_w17168 gates (the port eof_w17168 P 8245,17419-17440 is gone: the row is drawn on to the hairpin)
 # (run 125: the port eof_w17472 P 8226-8242,17560 is gone: the leg ends on a pad (8231,17607); the net is the output of the NOR u6)
 vss           M      8338-8382,16300          -    column A's VSS rail, bc1's R1, drawn on south from bc1's end to the rail's end at y 17568
@@ -347,16 +347,16 @@ vcc            M      11605-11657,6878         -    piece h0drv: wl's VCC rail d
 vcc            M      11605-11657,6945         -    piece h0drv: onto wl's rail (M 11630,6930 y7895 w=50)
 # run 105: pieces r6a-r6d (R6's match rc_eq_r6 from bd1's track k4 to the data of bc2's latch copy b)
 rc_eq_r6       M      13259,16738              in   piece r6a: onto bd1's track k4 (M 13304,16490 13304,16690 13259,16738; bd1's port (13259,16738)); driver: rdp1's comparator of the row counter with R6
-# Run 106 (pieces en432w, en432s, s356, inv16040): the ports bc2_w15432 P 10150,16118-16138, eof_w17866 M 9806-9820,17800 and eof_w17866 M 10350-10362,17885 are gone (drawn on: one net, driven by the inverter of ck_out at x 10486-10770, y 18358-18548)
+# Run 106 (pieces en432w, en432s, s356, inv16040): the ports the wire bc2 called w15432 P 10150,16118-16138, eof_w16040 M 9806-9820,17800 and eof_w16040 M 10350-10362,17885 are gone (drawn on: one net, driven by the inverter of ck_out at x 10486-10770, y 18358-18548)
 vss            M      10548-10598,18562        -    bc2's VSS rail come down over the bottom bus: its south end (no metal y 18567-18596)
 vcc            M      10722-10770,18560        -    bc2's VCC rail come down over the bottom bus: it runs on south (metal to y 18700 and on)
-# Run 107 (pieces lat16240, d16086, q16477, clr16259): the ports bc2_w15432 P 9812,16119-16137 and P 9808,16329-16347 are gone (the latch whose enable gates they are is drawn)
-# run 108 (pieces clr17690, tap16865, clr15826, bus14742): the clear of run 107's latch is lc2_w8907 (it was eof_w16259; bc2's bc2_m16130 is the same net)
+# Run 107 (pieces lat16240, d16086, q16477, clr16259): the ports eof_w16040 P 9812,16119-16137 and P 9808,16329-16347 are gone (the latch whose enable gates they are is drawn)
+# run 108 (pieces clr17690, tap16865, clr15826, bus14742): the clear of run 107's latch is lc2_w8907 (it was the wire eof called w16259; bc2's the wire bc2 called m16130 is the same net)
 # run 109, piece lat2: the second latch on the W rail (the unit that row gates is drawn)
 bc2_w16035     P      9345,16336-16354         in   piece u1 (run 111): the gate row of the inverter between the two latches, from bc2's port at the same place (its second exit)
-eof_w16040     M      9306-9318,16250          out  piece en9270 (run 110): onto bc2's thin metal of bc2_m15997 (M 9312,16028 y16250; bc2's port (9312,16250)): the first latch's enable is the bus line y 17866
+eof_w16040     M      9306-9318,16250          out  piece en9270 (run 110): onto bc2's thin metal of eof_w16040 (M 9312,16028 y16250; bc2's port (9312,16250)): the first latch's enable is the bus line y 17866
 bc4_m17040     P      9372,16638-16656         out  piece lat2: the upper node's row west onto bc4's row (its port (9372,16649)), which runs to the pad (9184,16647)
-eof_w17000     M      10002-10014,15960        out  piece m15867 (run 113): onto bc2's metal of bc2_m15867 (M 10007,15860 y15960; bc2's port (10007,15960)): the input of the inverter bc2_e15864; one net with it (@alias)
+eof_w17000     M      10002-10014,15960        out  piece m15867 (run 113): onto bc2's metal of eof_w17000 (M 10007,15860 y15960; bc2's port (10007,15960)): the input of the inverter bc2_e15864; one net with it (@alias)
 bc2_w15739     M      9350-9362,15975          in   piece m9357 (run 112): bc2's metal of the six-input NOR, from bc2's port at the same place south to the pad (9357,17257) and u3's gate
 vcc            M      9640-9686,17180          -    piece u3 (run 112): the M rail on south from bc4's end (its port (9662,17180)) to y 17312, over u3's land
 vss            M      9830-9884,17225          -    piece nor3 (run 117): the E rail on south from bc4's drawn end (M 9810,17000:9858,17265), to its end at y 17530
@@ -367,7 +367,7 @@ vss            M      9463-9510,17250          -    piece n17427 (run 115): the 
 vcc            M      9640-9690,17560          -    piece n17427 (run 115): the M rail drawn on south from y 17312 to here; it runs on south, not followed
 vss            M      9463-9513,16335          -    piece lat2: the W rail of bc2's centre block, drawn from bc2's end (its port (9488,16335))
 vss            M      9463-9513,17020          -    piece lat2: the same rail onto bc4's piece of it (M 9463,17020:9513,17250)
-lc2_w8907      M      9221-9235,16100-16160    in   pieces clr17690 and clr15826: the metal x 9228 is drawn through bc2's metal of bc2_m16130 (M 9228,16100 y16160) and its pad (9227,16130); bc2's ports (9228,16100) and (9228,16160)
+lc2_w8907      M      9221-9235,16100-16160    in   pieces clr17690 and clr15826: the metal x 9228 is drawn through bc2's metal of lc2_w8907 (M 9228,16100 y16160) and its pad (9227,16130); bc2's ports (9228,16100) and (9228,16160)
 lc2_w8907      P      7540-7550,14731-14749    in   piece bus14742: the row of the west end pad (7792,14740) of bus line y 14742, onto busl's row P 6377,14740 x7550 (busl's port (7550,14728-14752)): from lc2's inverter NOT lc1_w7170
 # run 108, piece clr14699: the clear of bc2's latch copy b (the wire bc2 called w15565) is rst_c
 rst_c          P      7540-7550,14688-14706    in   piece clr14699: the row of the west end pad (7836,14697) of bus line y 14699, onto busl's row P 6420,14697 x7550 (busl's port (7550,14685-14709))
@@ -382,7 +382,7 @@ rst_b          M      5288-5310,6900           in   the T (run 120, review round
 rst_b          P      7900,8507-8523           out  piece p8315 (run 121): the row east into cdp3's gate cluster beside row A (not drawn: AMB-047, R51)
 cdp2_w6845     P      7862,8312-8329           in   piece p8315 (run 121): onto cdp2's pad (7878,8315) (its port there): the net is rst_b
 # run 122: pieces w15781, ux, uy (the two open inputs of bc2's six-input NOR bc2_w15739)
-bc2_p15781     P      9160,15772-15790         out  piece w15781: the row onto bc2's row (P 9160,15772:9242,15790; its port at the same place): gate 5 of bc2_w15739; the net is eof_w16560 (@alias)
+eof_w16560     P      9160,15772-15790         out  piece w15781: the row onto bc2's row (P 9160,15772:9242,15790; its port at the same place): gate 5 of bc2_w15739; the net is eof_w16560
 bc2_p15520     P      9160,15512-15531         out  piece ux: unit X's output row onto bc2's row (P 9160,15511:9320,15530; its port at the same place): gate 1 of bc2_w15739; bc2_p15520 = NOT eof_w15300
 vcc            M      8510-8558,15736          -    piece uy: R2 (bc1's M 8534,14990 y16300) over unit Y's VCC box (8514-8566, 15714-15758), which is not one of bc1's lands
 # run 123: piece srs (the HSYNC latch's set line)

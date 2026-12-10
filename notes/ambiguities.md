@@ -1191,7 +1191,7 @@ band 9-10 px tall in both metal shots with its own lower edge line, absent at a 
 without a gap; the clean shot protected under it; the chip-2 stripped shot's ghost unbroken; the next two
 lines of the bundle step by the same kind of L. Against: chip 1's dark notch 6 px wide at x 8046-8051; the
 arm thinner than the tracks and dimmer than the ground in chip 2. **Adopted: (a)**, drawn `?M`, names held
-by `@alias bc1_dec01_n eof_w17207`. Rests on it: which decode line of `bc1` selects DISPTMG's delayed term.
+by an `@alias` line until the refresh of 2026-12-10. Rests on it: which decode line of `bc1` selects DISPTMG's delayed term.
 Would settle it: a sharper metal shot, or the logic (each of `bc1`'s decode lines reaching one gate of
 this group). Looked at by the coordinator at 6x in both metal shots (`cache/scratch/refresh/h9_neck.png`):
 the reading is as described; it does not decide it.
@@ -1306,7 +1306,7 @@ the chip-2 stripped shot's ghost band at the line's height; the follower from th
 the other reading the line would end 6-8 px from the pad's metal. Reading A: the line ends on the column,
 short of the pad. For it: chip 1's metal shot is dark from x 8646 to 8686, where both control pads show their
 line bright right after the ring. **Adopted: B.** Rests on it: that the line `eof` runs 50-51 drew east
-(`eof_w17866`, gate of `eof_w17345`'s second pull-down) is `eof_w16040`. Would settle it: the line's east end
+(the bus line y 17866, gate of `eof_w17345`'s second pull-down) is `eof_w16040`. Would settle it: the line's east end
 logic; a sharper chip-1 view.
 
 ## AMB-058: is the cap of `rst_lat`'s north gate row tied to the box north of it? (2026-11-21)  (settled as far as the photos go 2026-11-24; what is left is AMB-061)
@@ -1540,9 +1540,9 @@ Would settle it: a sharper metal shot; nothing else on the column joins the boxe
 ## AMB-064: the ties of the latch on `bc2`'s W rail (2026-11-27)
 
 From `bc2` runs 7-9 (Matt Godbolt; the block's Ambiguities 12, 14, 15, 16; review rounds 10-15). Three gates under
-the centre block's W rail make, as extracted, a latch of the six-input NOR `bc2_w15739`, enabled by `bc2_m15997`:
-`bc2_w16035` = NOT(`bc2_p16067` OR (`bc2_w15739` AND `bc2_m15997`)), `bc2_p16067` = NOT(`bc2_w16035` OR `bc2_m16130`
-OR (`bc2_m15997` AND `bc2_w15915`)), `bc2_w15915` = NOT `bc2_w15739`. **All three depend on uncertain items**:
+the centre block's W rail make, as extracted, a latch of the six-input NOR `bc2_w15739`, enabled by `eof_w16040`:
+`bc2_w16035` = NOT(`bc2_p16067` OR (`bc2_w15739` AND `eof_w16040`)), `bc2_p16067` = NOT(`bc2_w16035` OR `lc2_w8907`
+OR (`eof_w16040` AND `bc2_w15915`)), `bc2_w15915` = NOT `bc2_w15739`. **All three depend on uncertain items**:
 (12) the tie of `bc2_w16035`'s load, a framed box (9538-9564, 15992-16020) whose inside cannot be resolved (`?D`,
 `?P`, `?B`); (14) the box (9548-9568, 15848-15868) where `bc2_w15915`'s node finger, its load block's stem and a
 poly row from the pad (9420,15862) meet: drawn with both joined (the stem makes the block a tied load, the row
@@ -1551,7 +1551,7 @@ by something else; (15) the tie of `bc2_p16067`'s pull-up, a framed box (9532-95
 metal x 9552 ("probably a tie, not provable"; without it the node has a pull-up gated by a net with no driver);
 (16) the west pull-down's source (`?D 9438,16096:9462,16108`; review round 15 reads it as joined). **Adopted: as
 drawn** (each tie where the build puts it; nothing measured contradicts it). Would settle it: the latch's place in
-the chip once its inputs are identified (`bc2_m15997`, `bc2_m16130`, `bc2_p15520`, `bc2_p15781`), or a sharper shot.
+the chip once its inputs are identified (`eof_w16040`, `lc2_w8907`, `bc2_p15520`, `eof_w16560`), or a sharper shot.
 
 ## AMB-065: `bc2_e15343`'s thin metal x 9552 over boxes and edges, `bc2` to `bc4` (2026-11-27)
 

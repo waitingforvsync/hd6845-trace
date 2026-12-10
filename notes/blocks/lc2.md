@@ -1528,5 +1528,5 @@ Round 18: no findings that change a connection.
 
 - `lc2_w8907` (NOT `lc1_w7170`, the ripple counter's clear) has loads outside the ripple counter (runs 107-114):
   it clears the four latches on the two rails of the bottom-centre logic's centre block (`bc2`'s pair under the W
-  rail, under the name `bc2_m16130`, and the three `eof` drew), by line y 14742 of `bc1`'s 13-line bus and the
+  rail, under the name `lc2_w8907`, and the three `eof` drew), by line y 14742 of `bc1`'s 13-line bus and the
   track x 9099.

@@ -1602,11 +1602,11 @@ P 8800,17116:9028,17135
 # which take the latch's two outputs, and the NOR's second input back to a pad. bc3's ground
 # (free), under column B's rail x 8686-8731.
 #
-#   eof_w17040 = NOT eof_w16823                     (inv17: an inverter, a copy of inv16's build 607 px lower)
-#   eof_w17168 = NOR(eof_w16693, eof_w17212)        (nor17: two pull-downs on one column east of the rail)
+#   bc1_g6_in = NOT eof_w16823                     (inv17: an inverter, a copy of inv16's build 607 px lower)
+#   eof_w17168 = NOR(eof_w16693, bc1_dec10_n)        (nor17: two pull-downs on one column east of the rail)
 # Both equations rest on their load's tie (?), like every unit of this build; inv17's output wire
 # (a thin metal down the column's east side) also on three stretches over other units' boxes (?M),
-# and eof_w17212's track on one stretch over the edge of piece cap16's pad (?M).
+# and bc1_dec10_n's track on one stretch over the edge of piece cap16's pad (?M).
 # Views r21_*.png in cache/scratch/eof/; survey.md, run 21; notes, pieces inv17 and nor17.
 #
 # ---- the rails on south over the unit (continuous on r21_a1.png, r21_b1.png, 3x)
@@ -1682,7 +1682,7 @@ P 8805,17551:9000,17569
 P 8992,17545:9030,17578
 C 9008,17560
 M 9008,17560 y17610 w=14            # piece o040 (run 22) takes it on
-N M 8798,17120 eof_w17040
+N M 8798,17120 bc1_g6_in
 # ---- nor17: by hand (r21_b1.png 3x; r21_c1.png 5x, r21_c2.png 6x, four shots; r21_g1.png 4x).
 # VSS box under the rail (y 17074-17111; px col 8722: its foot edge at y 17112-17118, field south of it; contact (8722,17092): eof_cchk -9, centres 195/235), a
 # narrow diffusion band east from its north part (y 17097-17110) into the top of a diffusion
@@ -1707,7 +1707,7 @@ P 8741,17116:8805,17135
 P 8740,17203:9090,17222
 P 9082,17195:9114,17226
 C 9098,17210
-N P 8900,17212 eof_w17212
+N P 8900,17212 bc1_dec10_n
 # ---- in212: row 3's track to the pad it comes from. The track x 9099 runs north from the pad,
 # straight (tl5_tracks.py v 9099 14700 17200: between y 15880 and y 17195 no stretch without
 # metal but the 8-11 px bars of the two large diffusions' edges and 47 px at y 16671-16717),
@@ -1778,7 +1778,7 @@ N P 8900,17169 eof_w17168
 # tl5_tracks.py v 9057 17500 17700: no metal south of y 17652; bare ground south of the pad).
 P 9037,17630:9073,17665
 C 9055,17648
-# The pad's poly row y 17638-17656 west under the tracks x 9011 (eof_w17040), 8968 (rst_a),
+# The pad's poly row y 17638-17656 west under the tracks x 9011 (bc1_g6_in), 8968 (rst_a),
 # 8925 (eof_w16040) and, from x 8890 to x 8588, under ck_out's metal y 17649 of piece in350,
 # which lies on it for 300 px with no contact (notes, Ambiguity 63: no ring, no hole;
 # eof_cchk at (9011,17647), (8968,17647), (8925,17647), (8882,17649): clean R-G 27-35).
@@ -1812,7 +1812,7 @@ P 8172,17410:8210,17446
 C 8185,17428
 P 8200,17419:8306,17441
 
-# Piece o040 (run 22, 2026-11-20): the inverter inv17's output eof_w17040 on from the pad
+# Piece o040 (run 22, 2026-11-20): the inverter inv17's output bc1_g6_in on from the pad
 # (9008,17560) to the net it is: bc1's bc1_g6_in, the input of bc1's inverter 6. Wiring only,
 # no uncertain item. r22_g1.png (3.6x, three shots), r22_g2.png (4.2x, three shots), r22_h1.png
 # (4.2x, four shots), r22_h2.png (3.3x, four shots), r22_h3.png (4.5x, four shots), r22_h4.png
@@ -1846,7 +1846,6 @@ C 8338,17777
 # (8186,15910), the west end of the gate row of bc1's inverter 6 (r22_h3.png, r22_h4.png).
 M 8338,17777 x8012 y17259 x8057 y16647 x8143 y16292 w=13
 N M 8057,17000 bc1_g6_in
-@alias bc1_g6_in eof_w17040
 
 # ======================================================================================
 # Piece g174 (run 23, 2026-11-20): the pull-down column that eof_w17168 gates, under column
@@ -2136,7 +2135,7 @@ N P 5587,18880 disptmg_drv_in
 # g174): a two-input NOR under column A's VSS rail at y 17054-17250 (bc3's ground, free), the
 # mirror image of nor17 about the VCC rail x 8510-8560 (the two units share that rail's VCC box),
 # drawn by hand from this unit's own measurements; and the wire from its output to row 1.
-#     eof_w17338 = NOR(eof_w17124, eof_w17207)
+#     eof_w17338 = NOR(eof_w17124, bc1_dec01_n)
 # Views r28_*.png in cache/scratch/eof/; survey.md, run 28; notes, piece n338 and Ambiguities 97-101.
 #
 # ---- the wire. Row 1 (P 8245,17331:8413,17351, piece g174) runs on west under ck_out's track
@@ -2192,7 +2191,7 @@ C 8184,17105
 P 8176,17115:8334,17135
 M 8185,17105 y17060 w=13
 N P 8260,17125 eof_w17124
-# row B (eof_w17207): from a pad with a contact (8010,17210) (ring and bright centre in both
+# row B (bc1_dec01_n): from a pad with a contact (8010,17210) (ring and bright centre in both
 # metal shots, a pitted box in the chip-2 stripped shot, pits in the clean shot's cream pad:
 # r28_bw.png, 4.2x, four shots), east under the tracks x 8057 (bc1_g6_in), 8100, 8143, 8186
 # (this piece's own metal) and 8229 (ck_out) with no contact at any (tl5_tracks.py v: bars of
@@ -2203,7 +2202,7 @@ P 7998,17198:8030,17224
 C 8010,17210
 P 8022,17202:8334,17222
 M 8013,17210 y17150 w=12
-N P 8260,17212 eof_w17207
+N P 8260,17212 bc1_dec01_n
 # the node: the column between the two gates; the output row ends in a heavy-outlined box on it
 # (outline x 8274-8310, y 17153-17192, a plain centre: px.py row 17171), a buried contact; a
 # strip runs east from the node (y 17162-17184) under the rail (clean shot: tan, no gate: px.py
@@ -2222,7 +2221,7 @@ P 8450,17142:8505,17237              # the plate
 ?B 8410,17198:8446,17240
 
 # ======================================================================================
-# Piece in207 (run 29, 2026-11-21): eof_w17207, gate B of the NOR that makes eof_w17338 (piece
+# Piece in207 (run 29, 2026-11-21): bc1_dec01_n, gate B of the NOR that makes eof_w17338 (piece
 # n338), followed north from its port (8013,17150): it is bc1's bc1_dec01_n (bc1's gate 5
 # output, `M 8198,15823 x8143 y16170 x8056 y16300`). Wiring only; bc3's ground (free). The
 # track x 8013 runs 545 px north to a rounded head at (8013,16610), with no pad and no contact
@@ -2264,7 +2263,6 @@ M 8054,16614 x8016 w=9
 # with chip 1 dim 15 px higher (8012,16948), and a blemish of chip 1 at y 16806-16824 where
 # chip 2 is whole (textmap.py 7986 16924 8042 16972 3 --acid, 7986 16770 8042 16836 3).
 M 8013,16604 y17155 w=12
-@alias bc1_dec01_n eof_w17207
 
 # ======================================================================================
 # Piece lat17 (run 29, 2026-11-21): eof_w17124, gate A of the NOR that makes eof_w17338 (piece
@@ -4520,8 +4518,7 @@ N M 8800,17988 eof_w17969
 # (px.py col 9099 15826 15874 2) the same shot is open for 14 px.
 M 8643,17866 x8708 w=12
 M 8704,17866 x8760 w=12
-N M 8740,17866 eof_w17866
-@alias eof_w16040 eof_w17866
+N M 8740,17866 eof_w16040
 
 # ===== Run 50, piece bus2 (2026-11-21): the two bottom bus lines east of x 8760 =====
 # Wiring only. Both lines run east as thin metal to a pad, cross under six vertical metals
@@ -4549,7 +4546,7 @@ M 9857,17823 x10311 y17474 w=13
 P 10296,17459:10332,17489            # pad (10311,17474)
 C 10311,17474
 N P 10326,17474 h_eq_r1_n
-# --- eof_w17866 (believed eof_w16040's): the line y 17866 ---
+# --- the bus line y 17866 (believed eof_w16040's): the line y 17866 ---
 # tl5_tracks.py h 17866 8600 9800: metal unbroken from x 8705 to the ring x 9535-9548 of the
 # pad (9553,17866); poly row y 17855-17871 to the pad (9813,17866); metal east
 # (tl5_tracks.py h 17866 9770 10380: unbroken from the ring x 9818-9837 to x 10364), corner
@@ -4568,7 +4565,7 @@ C 9813,17866
 M 9813,17866 x10356 y17649 x10397 y17410 w=13
 P 10382,17395:10416,17425            # pad (10397,17410)
 C 10397,17410
-N P 10410,17410 eof_w17866
+N P 10410,17410 eof_w16040
 # Each of this line's two hop pads carries a second metal, from the north (as ck_out's pads
 # one line south do, piece D): tl5_tracks.py v 9553 17600 17880 and v 9813: metal between the
 # rows from y 17645 down to a ring of 15 px (y 17843-17858) at the pad, the bars of the rows'
@@ -4592,7 +4589,7 @@ M 10356,17866 y17885 w=13
 # y 17064-17104, both chips show the metal through an oval contact ring: r51_g1.png, r51_g2.png).
 # Two poly rows cross the column in full (end caps in the open to x 10596, beyond the
 # diffusion's east edge x 10588): y 17293-17306, the poly of h_eq_r1_n's pad (10311,17474),
-# and y 17380-17394, the poly of eof_w17866's pad (10397,17410). The rail has a contact on
+# and y 17380-17394, the poly of eof_w16040's pad (10397,17410). The rail has a contact on
 # the diffusion north of the first row (10562,17255) and south of the second (10562,17422)
 # (ring and bright centre in both metal shots, green hole in the clean shot). The diffusion
 # between the rows is the node eof_w17345: two pull-downs to vss side by side.
@@ -4663,7 +4660,7 @@ D 10506,17496:10546,17548
 P 10440,17540 y17602 w=16
 P 10432,17602 x10946 w=20
 # rl: rst_lat's poly from cdp4's port (10789,17700): the column on south to a row y 17806-17826, west
-# under both rails and three thin metals (no contact), north as a column x 10346-10364 (eof_w17866's metal
+# under both rails and three thin metals (no contact), north as a column x 10346-10364 (eof_w16040's metal
 # x 10356 lies on it from y 17643 south: no contact) to a pad (10352,17604); a thin metal north from the
 # pad (port at y 17540; it runs on to a tap (10353,17128) and an end pad (10353,16343))
 P 10789,17695 y17816 x10355 y17604 w=18
@@ -4811,7 +4808,7 @@ N M 10311,16400 ck_out
 # leaves the rail's east edge at y 17327-17365 into a column x 10613-10636, y 17327-17415, and runs on east
 # as a strip under a plate x 10645-10688, y 17309-17411 into a box under the VCC rail x 10722-10770 with a
 # contact (10745,17340); the plate's SW corner is tied to a tab of the column by a buried contact box
-# (10645-10672, 17387-17411). So eof_w17345 = NOR(h_eq_r1_n, eof_w17866) has its depletion load.
+# (10645-10672, 17387-17411). So eof_w17345 = NOR(h_eq_r1_n, eof_w16040) has its depletion load.
 D 10585,17327:10716,17365
 D 10613,17327:10636,17415
 D 10630,17389:10670,17415
@@ -4841,7 +4838,7 @@ M 10441,15660 y15788 x10393 y15828 x10180 y16128 w=14
 P 10163,16111:10197,16145            # end pad (10180,16128)
 C 10180,16128 s=20x20
 P 10180,16128 x10150 w=20
-N M 10300,15828 bc2_w15432
+N M 10300,15828 eof_w16040
 # ======================================================================
 # Run 61 (2026-11-23), piece `d388`: the data of bc2's latch copy b followed south from bc2's port
 # (10353,15440). bc2's metal x 10353 of the pad (10352,15388) runs on south to a corner (10353,15698), west
@@ -7241,9 +7238,9 @@ N M 11289,16900 rc_eq_r6
 N P 10800,16389 rc_eq_r6
 @alias rc_eq_r6 bc2_w15388
 # ======================================================================
-# Run 106 (2026-12-05), Not done item 3(a): the enable bc2_w15432 of bc2's latch copy b from run 60's port
+# Run 106 (2026-12-05), Not done item 3(a): the enable eof_w16040 of bc2's latch copy b from run 60's port
 # (10150, 16118-16138). Four pieces: en432w, en432s, s356 (wiring) and inv16040 (one inverter).
-# The enable is one net with eof_w17866 (the bus line y 17866, believed eof_w16040's through run 49's ?M),
+# The enable is one net with the bus line y 17866 (believed eof_w16040's through run 49's ?M),
 # and that net's branch south of the T (10356,17866) ends on the output of an inverter of ck_out.
 # --- piece en432w: run 60's poly row y 16119-16138 west of x 10150, under bc2_e15690's thin metal lying on it
 #     (x 10050-10138: no pad, no hole) and the thin metal x 10005, to a pad with a contact (9962,16128), and on
@@ -7258,7 +7255,7 @@ C 9962,16128 s=20x20
 #     poly row y 16164-16180 (no box) through a pad with a contact (9962,16344) to a corner (9964,16691), east
 #     to (10050,16691), south to (10050,17302), east to (10095,17302), south to (10095,17692), west to
 #     (9813,17692) and south over three poly rows (no pad) onto run 50's stub of the pad (9813,17866) of
-#     eof_w17866's line. From y 16510 to the first corner another net's poly column lies under it (no contact).
+#     eof_w16040's line. From y 16510 to the first corner another net's poly column lies under it (no contact).
 #     The pad (9962,16344) carries a second poly row west, y 16336-16354 under a thin metal x 9889-9900, stepping
 #     up to y 16329-16347 in the open gap x 9864-9882, a gate under the rail (the copy's other enable row), free
 #     end at x 9808. The leg y 17692 lies for its whole length on another net's poly row y 17682-17698 (from
@@ -7269,7 +7266,6 @@ M 9946,16327:9983,16359
 C 9962,16344 s=20x20
 P 9962,16345 x9872 w=18
 P 9882,16338 x9808 w=18
-@alias eof_w17866 bc2_w15432
 # --- piece s356: run 50's stub south of the T (10356,17866): the metal x 10356 on south over the bottom bus
 #     rows (poly; no pad on any) to a corner (10356,18387), east to (10397,18387) and south onto an end pad
 #     with a contact (10397,18427); the pad's poly row east, y 18418-18435, under ck_out's ring metal x 10442
@@ -7316,12 +7312,12 @@ P 10600,18394:10625,18405
 ?B 10596,18407:10620,18441
 # ======================================================================
 # Run 107 (2026-12-05), Not done item 3(a): the latch under the VSS rail x 9806-9862 of bc2's centre block
-# that eof_w16040 (bc2_w15432's rows of run 106) enables. Four pieces: lat16240 (the latch: a mirrored copy of
+# that eof_w16040 (the wire bc2 called w15432's rows of run 106) enables. Four pieces: lat16240 (the latch: a mirrored copy of
 # tl1's latch, drawn flat), d16086 (its data), q16477 (its upper node's wire), clr16259 (its clear's wire).
 #   eof_w15988 = NOT bc2_e15864                                              (the cell's own inverter)
-#   eof_w16477 = NOT((bc2_e15864 AND bc2_w15432) OR eof_w16303)              (upper node)
-#   eof_w16303 = NOT(eof_w16259 OR (bc2_w15432 AND eof_w15988) OR eof_w16477)  (lower node; no wire out)
-# bc2_w15432 is eof_w16040 = NOT ck_out (run 106): the latch is open while ck_out is low.
+#   eof_w16477 = NOT((bc2_e15864 AND eof_w16040) OR eof_w16303)              (upper node)
+#   eof_w16303 = NOT(lc2_w8907 OR (eof_w16040 AND eof_w15988) OR eof_w16477)  (lower node; no wire out)
+# the wire bc2 called w15432 is eof_w16040 = NOT ck_out (run 106): the latch is open while ck_out is low.
 # --- piece lat16240: the cells tl1_ua and tl1_ub mirrored (x' = 12474 - x, y' = y + 11625; findcell, clean
 #     shot: 7104,11625 mx=2685, 0.66 for both together, 0.81 for the half east of thin W) and drawn flat,
 #     because this copy's metals lie elsewhere than the cell's: the rail 20 px west, the thin metal between
@@ -7422,7 +7418,7 @@ P 9930,16077:9976,16095
 P 9948,16070:9976,16095
 N P 9940,16086 bc2_e15864
 # --- piece q16477: the upper node's wire. Its poly runs east under run 106's thin metal x 9964 and the thin
-#     metal x 10003 (bc2_m15867; no contact on either) to a pad with a contact (10048,16172); a thin metal
+#     metal x 10003 (eof_w17000; no contact on either) to a pad with a contact (10048,16172); a thin metal
 #     east and south on x 10095 to a pad with a contact (10094,16475); its poly row y 16466-16484 west under
 #     the thin metals x 10050, x 10008 and x 9964 (no contact) to the rail, where it is a gate of the
 #     undrawn unit south of the latch (railprof.py: GATE y 16469-16482): port. The row ends under the rail's west
@@ -7456,16 +7452,14 @@ P 10120,17673:10160,17708              # end pad
 C 10139,17690
 M 10122,17675:10158,17706
 P 10125,17690 x10105 w=18              # its row west: port
-N P 9960,16259 eof_w16259
+N P 9960,16259 lc2_w8907
 
 # ============================================================================================
-# Run 108 (2026-12-06), pieces clr17690, tap16865, clr15826, bus14742: the clear eof_w16259 of run 107's latch,
+# Run 108 (2026-12-06), pieces clr17690, tap16865, clr15826, bus14742: the clear lc2_w8907 of run 107's latch,
 # followed from both its rows. One of them is a load; the other leads, by a pad, a metal on the track x 9228
-# (bc2's bc2_m16130, the clear of the cross-coupled pair under bc2's W rail), the track x 9099, line y 14742 of
+# (bc2's lc2_w8907, the clear of the cross-coupled pair under bc2's W rail), the track x 9099, line y 14742 of
 # bc1's 13-line bus, a poly hop under the three rails x 8320-8560 and the line's western metal, onto busl's
 # row of lc2_w8907 (the ripple counter's clear: lc2's inverter NOT lc2_w8474). Wiring only: no transistor.
-@alias lc2_w8907 bc2_m16130
-@alias lc2_w8907 eof_w16259
 # --- piece clr17690: the end pad's row on west (y 17681-17699) under the whole of run 106's leg y 17692, under
 #     six vertical metals and the wide metal x 9640-9690 (field on both sides: railprof.py 9645 9685 17630
 #     17750; no gate), to a pad with a contact (9509,17689) (ring and bright centre in both chips, green hole in
@@ -7473,10 +7467,10 @@ N P 9960,16259 eof_w16259
 #     a corner (9228,17693) and north on x 9228: over bc4's rows y 17500-17620 and y 17070-17190 (bars of
 #     8-12 px, no pad), over the two large diffusions y 16782-16997 (no package's) and y 16434-16607 (piece
 #     cap16) without a ring, through a TAP pad with a contact (9227,16735), over bc4_m17040's row y 16640-16658,
-#     and onto bc2's metal M 9228,16100 y16160 (bc2_m16130) at its pad (9227,16130).
+#     and onto bc2's metal M 9228,16100 y16160 (lc2_w8907) at its pad (9227,16130).
 #     The tap pad's poly row leaves east (y 16727-16745) under the thin metals x 9270, 9312, 9355 (no pad) and
 #     is the gate of a transistor on a strip x 9413-9443 beside bc2's W rail (a copy of the build of bc2's
-#     pull-down on bc2_m16130, 605 px north): that unit is not drawn, port at x 9402.
+#     pull-down on lc2_w8907, 605 px north): that unit is not drawn, port at x 9402.
 P 10110,17690 x9512 w=18               # the row west, from run 107's stub
 P 9495,17675:9527,17704                # its west end pad
 C 9509,17689
@@ -7555,9 +7549,9 @@ N M 8000,14700 rst_c
 # A copy of bc2's pair under the W rail (trace/bc2.txt, runs 7-9: bc2_w16035 / bc2_p16067 / bc2_w15915), 607 px
 # south (tools/findcell.py: 0.92 in the clean shot, 0.91 in the metal shot; the master is drawn flat, so this is
 # its lines moved by tools/eof_shift.py and then corrected here, each part looked at in place). Eleven transistors:
-#     bc4_m17040 = NOT( eof_w16674 OR (eof_w16562 AND eof_w16604) )                 (the tie of its load: ?B)
+#     bc4_m17040 = NOT( eof_w16674 OR (eof_w16562 AND ck_out) )                 (the tie of its load: ?B)
 #     eof_w16522 = NOT eof_w16562                                                   (its tie and exit: ?)
-#     eof_w16674 = NOT( bc4_m17040 OR lc2_w8907 OR (eof_w16604 AND eof_w16522) )    (the tie ?B, one ?D)
+#     eof_w16674 = NOT( bc4_m17040 OR lc2_w8907 OR (ck_out AND eof_w16522) )    (the tie ?B, one ?D)
 # What differs from the master is all on the west side:
 #   gate A' has no pad: its row is the south arm of a "[" of poly (x 9350-9372, y 16378-16572) whose north arm
 #     runs east to a framed box at x 9400 beside the rail (port: the unit there is not drawn);
@@ -7581,7 +7575,7 @@ P 9295,16587:9329,16621                # pad of gate B'
 C 9312,16604 s=20x20
 P 9312,16595:9512,16611                # gate B'
 M 9313,16604 y16857 w=12               # thin metal x 9313 from its north end through gate D's pad (port: it runs on south)
-N M 9313,16700 eof_w16604
+N M 9313,16700 ck_out
 P 9452,16667:9549,16681                # gate C'
 P 9530,16667:9549,16713                # south
 P 9530,16695:9578,16713                # east, to the plate's west edge
@@ -7660,14 +7654,12 @@ P 9290,16772:9426,16790                # the lower node's row west (port: it goe
 # (9313,17605), lies lengthwise on a poly row y 17597-17613 for 290 px with no contact (no ring in either metal
 # shot: textmap.py 9300 17594 9420 17618 4 and 9416 17598 9612 17614 4; trap 13), turns south at (9596,17605) and
 # crosses the poly rows of the bottom bus to run 22's metal of the pad (9596,17909) on ck_out's line.
-@alias ck_out eof_w16604
 M 9313,16857 y17605 x9596 y17866 w=13
-# --- piece en9270: the first latch's enable bc2_m15997 is the bus line y 17866, eof_w17866 (firm for this wire);
+# --- piece en9270: the first latch's enable (the wire bc2 called m15997) is the bus line y 17866, eof_w16040 (firm for this wire);
 # that line is one net with eof_w16040 only through run 49's ?M, as before (review round 130). bc2's thin
 # metal x 9312 (M 9312,16028 y16250) runs on south, bends west at y 16563 to x 9271, runs south lengthwise over the
 # lower node's upright (no contact: no pad, no ring, no hole; tl5_tracks.py v 9271 16575 17650), turns east at
 # (9271,17654) and south at (9553,17654) onto run 50's stub (M 9553,17866 y17800) of the pad (9553,17866).
-@alias eof_w16040 bc2_m15997
 M 9312,16250 y16563 x9271 y17654 x9553 y17800 w=13
 # --- piece q16781: the second latch's lower node eof_w16674 on from run 109's port (9290,16781): the row west to
 # x 9259, an upright south under the thin metal x 9271, a box (9254-9287, 16908-16953) in which the upright's end
@@ -7824,7 +7816,7 @@ P 9376,17508:9390,17523                # the pad's row west (port: px.py row 175
 
 # ============================================================================================================
 # Run 113 (2026-12-06), pieces h17515, h17733, m15867: eof_w17000 (u2's output) on from its row's port (9376,17515)
-# to bc2's inverter bc2_e15864, whose input bc2 left as bc2_m15867 at (10007,15960): one wire, 3,400 px, by two
+# to bc2's inverter bc2_e15864, whose input bc2 left as eof_w17000 at (10007,15960): one wire, 3,400 px, by two
 # poly rows (cross-unders) and two metals. So
 #     bc2_e15864 = NOT eof_w17000        (bc2's inverter; the data of the third latch, run 107)
 #
@@ -7851,7 +7843,7 @@ P 9535,17723:9847,17741                # the row (px.py col 9560 and col 9700 17
 P 9845,17717:9875,17750                # third pad: ring x 9842-9848 and 9863-9866, y 17715-17727 and 17742-17751 (px.py row 17733
 C 9856,17735 s=20x20                   # 9836 9886 3, col 9857 17706 17760 3)
 #
-# --- piece m15867: the third pad's metal east and north to bc2's metal of bc2_m15867
+# --- piece m15867: the third pad's metal east and north to bc2's metal of eof_w17000
 # tools/follow.py 9890 17735 E --gap 16: 2,280 px to (10007,15891). The pad's own metal runs on east over the pad's
 # east edge (a dark line of 6 px at x 9874-9878 in both metal shots; the clean shot's green rim, which outlines the
 # metal, is open to the east: r113_c4.png). Field under all of it in the clean shot but for four poly rows, each
@@ -7859,7 +7851,6 @@ C 9856,17735 s=20x20                   # 9836 9886 3, col 9857 17706 17760 3)
 # at x 10051 (run 107's row), y 16164-16180 and y 16120-16136 at x 10008. Two blemishes over field: (10183,17340)
 # and (10049,16322) (chip 2's metal dim for 9 px, chip 1's whole).
 M 9856,17736 x10182 y17217 x10138 y16608 x10051 y16217 x10008 y15958 w=13
-@alias eof_w17000 bc2_m15867
 
 # ============================================================================================================
 # Run 114 (2026-12-06), pieces lat4, en9965: the fourth latch of this build, under the E rail (x 9806-9862), and
@@ -8299,7 +8290,7 @@ P 7790,8312:7806,8523
 P 7790,8507:7900,8523                  # row east: port at x 7900
 
 # ============================================================================================================
-# Run 122 (2026-12-07), piece w15781: bc2_p15781, the fifth gate's row of bc2's six-input NOR bc2_w15739, is
+# Run 122 (2026-12-07), piece w15781: eof_w16560, the fifth gate's row of bc2's six-input NOR bc2_w15739, is
 # eof_w16560.
 # bc2's row (P 9160,15772:9242,15790) runs on west to a pad (9010,15781) with a metal contact (ring and bright
 # centre in both chips, a hole in the clean shot) and on west of it (port: toward the VSS rail x 8690-8745, not
@@ -8308,7 +8299,6 @@ P 7790,8507:7900,8523                  # row east: port at x 7900
 # no ring), east to x 9099, south to y 17780 and east to an end pad (9509,17778). From that pad a poly row
 # y 17768-17786 east under about ten thin metals with no contact (dark dots in the gaps only) onto run 62's stub
 # (P 9898,17777 x9860) of the end pad (9898,17777) of eof_w16560.
-@alias eof_w16560 bc2_p15781
 P 9028,15772:9162,15790                # the row from bc2's port west to the pad
 P 8992,15764:9030,15798                # pad (9010,15781); the row goes on west (port at x 8992)
 C 9010,15781 s=20x20
@@ -8343,14 +8333,14 @@ C 8838,15520
 P 8856,15512:9162,15531              # the row on east to bc2's port (P 9160,15511:9320,15530): gate 1 of bc2_w15739
 M 8838,15520 y15695 w=16             # metal south, x 8830-8848, to the pad of Y's first gate
 N M 8838,15600 bc2_p15520
-# ---- unit Y (y 15640-15840): eof_w16000 = NOR(bc2_p15520, bc2_p15781) ----
+# ---- unit Y (y 15640-15840): eof_w16000 = NOR(bc2_p15520, eof_w16560) ----
 P 8820,15678:8856,15712              # pad (8838,15695)
 C 8838,15695
 P 8682,15683:8824,15702              # gate 1: the pad's row west across the rail's diffusion; west end x 8682
 D 8697,15640:8742,15834              # under the rail: VSS box, gate 1, the node, gate 2, VSS box
 C 8717,15655
 C 8717,15815
-P 8682,15772:8994,15790              # gate 2: bc2_p15781's row on west from the pad (9010,15781); west end x 8682
+P 8682,15772:8994,15790              # gate 2: eof_w16560's row on west from the pad (9010,15781); west end x 8682
 D 8560,15720:8700,15756              # node west: the strip to the VCC box, under the thin metal x 8628-8650 and the plate
 D 8514,15714:8566,15758              # VCC box under R2 (tan with pits; not one of bc1's lands)
 C 8534,15736 s=24x30
@@ -8406,7 +8396,7 @@ B 15573,5665:15597,5690
 # ---- piece s16000: eof_w16000's metal on south of the data pad to its end pad, and the pad's row ----
 # eof_mrun.py: centre x 8838-8840, 11-14 wide; eof_marm.py v 8838 16040 17270 --w 14: no arm; it crosses the
 # rows of the units of column B with no pad (bars of 8-14 px at their edges). End pad (8838,17301): eof_cchk
-# -19, 235/207, ring on all four sides. The pad's row y 17292-17309 runs west under eof_w17040's thin metal
+# -19, 235/207, ring on all four sides. The pad's row y 17292-17309 runs west under bc1_g6_in's thin metal
 # (bright over it: no contact) and the VSS rail to its end at x 8678.
 M 8838,16024 y17301 w=14
 P 8820,17284:8856,17318
@@ -8421,7 +8411,7 @@ M 8709,17294 y17578 w=46
 D 8700,17285:8745,17337
 N D 8722,17326 eof_w17430
 # the node east out of the rail (y 17326-17338, px.py col 8760) into a heavy-outlined box (8770-8800,
-# 17324-17350) under eof_w17040's thin metal (the ?M 8796,17318 y17368 of run 21): a buried contact onto a
+# 17324-17350) under bc1_g6_in's thin metal (the ?M 8796,17318 y17368 of run 21): a buried contact onto a
 # poly that leaves the box east (y 17337-17350) and turns south as a column x 8811-8826 (px.py col 8817:
 # poly y 17339-17438; eof_tee.py v 8811 8826 17352 17418: no branch) into row 2 of unit u6.
 D 8738,17325:8776,17339
@@ -8457,10 +8447,10 @@ C 8714,17555
 D 8740,17403:8766,17414
 D 8742,17403:8766,17548
 D 8740,17536:8766,17548
-# row 2 (eof_w17430): from the loop column west under eof_w17040's thin metal (bright over it: no contact),
+# row 2 (eof_w17430): from the loop column west under bc1_g6_in's thin metal (bright over it: no contact),
 # over the east column and the rail to its end at x 8681
 P 8681,17421:8826,17440
-# row 3 (eof_w17517): its east end is a block (8782-8806, 17503-17530) under eof_w17040's thin metal (solid
+# row 3 (eof_w17517): its east end is a block (8782-8806, 17503-17530) under bc1_g6_in's thin metal (solid
 # poly in the three stripped shots, no hole: no contact; r125_u5.png, 6x); west over the east column and the
 # rail, then south as a column x 8663-8677 to y 17589 (px.py col 8669), with a pad with a contact
 # (8643,17560) on its west flank (eof_cchk -27, 201/200; eof_tee.py v 8663 8677 17530 17586: the one hit).
@@ -8473,7 +8463,7 @@ P 8625,17541:8667,17580
 C 8643,17560
 M 8643,17520 y17560 w=14
 N P 8670,17550 eof_w17517
-# output: a heavy-outlined box (8770-8800, 17460-17492) on the east column's node, under eof_w17040's thin
+# output: a heavy-outlined box (8770-8800, 17460-17492) on the east column's node, under bc1_g6_in's thin
 # metal (the ?M 8794,17454 y17497 of run 21): a buried contact onto a poly neck east to the end pad
 # (8838,17477) of the south metal of track x 8838 (eof_cchk -29, 245/225)
 D 8762,17462:8798,17490
@@ -8552,7 +8542,7 @@ N M 8643,15100 bc1_dec00_n
 @alias bc1_dec00_n eof_w17517
 
 # ============================================================================================
-# Pieces p15822, dec10 and r14870 (run 127, 2026-12-09): eof_w17212, the second input of the NOR nor17,
+# Pieces p15822, dec10 and r14870 (run 127, 2026-12-09): bc1_dec10_n, the second input of the NOR nor17,
 # is bc1_dec10_n. Wiring only, no transistor.
 #   eof_w17168 = NOR(eof_w16693, bc1_dec10_n)       (nor17; marked by its load's tie, as before)
 #
@@ -8601,7 +8591,6 @@ P 8494,14860:8782,14879
 P 8776,14853:8812,14885
 C 8792,14870
 N P 8650,14869 bc1_dec10_n
-@alias bc1_dec10_n eof_w17212
 
 # ================================================================ run 130, piece e1 (2026-12-09)
 # clk_w's east branch (Not done 7(a)), first part: the metal y 18030-18051 on east from the port (7000,18041) to an end

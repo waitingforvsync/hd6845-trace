@@ -106,7 +106,7 @@ C 10441,15650
 # on south (metal shot continuous to y 15718 at least; not followed). NOT joined to unit a's enable
 # metal: see below.
 M 10441,15418 y15665 w=20
-N P 10470,15432 bc2_w15432
+N P 10470,15432 eof_w16040
 # unit a's enable metal x 10441 does not go on to copy b's pads. Coming south from a's pad (10441,15172)
 # it is continuous to y 15398 (stripe test, metal and metal1: the line 2-3x brighter than its own edges
 # down to y 15386, the dark band 15376-15384 being the data row's top edge), and there turns west
@@ -334,7 +334,7 @@ C 9722,14438 s=20x20
 M 9715,14437 x10007 y14660 w=13         # east and south: the thin metal x 10007 of piece inv
 
 # ================================================================ run 3, piece inv7 (2026-11-27): the inverter below the decode on the E rail
-#     bc2_e15864 = NOT (the wire on the thin metal x 10007 from the pad (10007,15867) south: bc2_m15867)
+#     bc2_e15864 = NOT (the wire on the thin metal x 10007 from the pad (10007,15867) south: eof_w17000)
 # Built like bc2_einv but with a longer load and the tie below it. Under the rail: VSS land (contact 9843,15838), band
 # y 15856-15872, output land y 15872-15908, which widens west to the rail's edge at y 15896-15912. Load: poly block
 # x 9698-9782, y 15845-15912 over the band y 15862-15882 from the VCC land under M (contact 9665,15877): three orange
@@ -351,7 +351,7 @@ P 9805,15856:10007,15879               # gate band, and east to its pad (review 
 P 9990,15851:10024,15885               # pad: the north end of a thin metal x 10007
 C 10007,15867 s=20x20
 M 10007,15860 y15960 w=12              # south (port)
-N M 10007,15930 bc2_m15867
+N M 10007,15930 eof_w17000
 D 9866,15898:9902,15914                # the output land's tab east of the rail
 D 9898,15900:9926,15926                # under the box
 B 9898,15898:9928,15928                # output box
@@ -501,7 +501,7 @@ P 9222,15208:9402,15225                # middle row: the output, from the cell w
 P 9222,15208:9240,15300                # south in the open (port)
 
 # ================================================================ run 5 (2026-11-27), piece w3: a six-input NOR under the W rail
-#     bc2_w15739 = NOR(bc2_p15520, busl_x7122, tc2_r5718, bc2_w15216, bc2_p15781, bc2_w15042)
+#     bc2_w15739 = NOR(bc2_p15520, busl_x7122, tc2_r5718, bc2_w15216, eof_w16560, bc2_w15042)
 # South of the second unit the pull-downs lie UNDER the rail (readable in the clean shot): one diffusion column
 # x 9462-9506 from y 15382 to y 15830 with four lands that have a contact to the rail (y 15382-15418, 15508-15547,
 # 15638-15680, 15795-15830) and six gate bands between them, two to each of three nodes N1 (y 15440-15482),
@@ -569,7 +569,7 @@ P 9415,15612:9520,15628
 P 9160,15772:9242,15790                # from the west (port)
 P 9222,15685:9242,15790
 P 9222,15685:9520,15702
-N P 9170,15781 bc2_p15781
+N P 9170,15781 eof_w16560
 # gate 6 (y 15770-15786): the first unit's output. Its metal x 9185 runs on south from y 15130 to y 15784 and east to
 # a pad (9271,15784); its row east
 M 9185,15130 y15784 x9271 w=12
@@ -633,7 +633,7 @@ C 9552,14785 s=20x20
 M 9552,14785 y15842 w=13               # south; drawn on in run 11, piece dec1
 
 # ================================================================ run 7 (2026-11-27), piece w5: an AND-OR-INVERT under the W rail
-#     bc2_w16035 = NOT( bc2_p16067 OR (bc2_w15739 AND bc2_m15997) )          (the tie of its load is uncertain: ?B)
+#     bc2_w16035 = NOT( bc2_p16067 OR (bc2_w15739 AND eof_w16040) )          (the tie of its load is uncertain: ?B)
 # The column under the rail goes on south of the hop row's field (y 15866-15900): land 5 (y 15908-15942, contact
 # 9473,15917), gate A (y 15946-15960), node X1 (y 15964-15986, no contact), gate B (y 15988-16004), node X2
 # (y 16008-16058, no contact: bright unringed metal over it in both chips), gate C (y 16060-16074), land 6
@@ -657,7 +657,7 @@ P 9356,15946:9524,15960                # gate A
 P 9295,15980:9329,16014                # pad
 C 9312,15997 s=20x20
 M 9312,15997 y16028 w=12               # south (port)
-N M 9312,16020 bc2_m15997
+N M 9312,16020 eof_w16040
 P 9312,15988:9512,16004                # gate B
 # gate C (review round 10: the band's west end is closed at x 9452; it runs on EAST of the rail): band x 9452-9549,
 # a column south on x 9530-9549 (orange, unbroken in both metal shots) and a row y 16088-16106 east under the thin
@@ -729,7 +729,7 @@ M 9421,15862 y15900 w=13               # thin metal x 9420 south (port: to about
 # Only what is firm. Under the rail south of land 6 and a stretch of field (y 16138-16168): a node (y 16170-16195,
 # no contact; it has no name of its own: see below), gate D (y 16198-16216), a node (y 16220-16242), gate E (y 16244-16264,
 # stepped), land 7 (y 16268-16330; contact 9476,16290). So the node is pulled to ground through D AND E.
-#   gate D is bc2_m15997: the thin metal x 9312 passes through a pad (9313,16215), whose row runs east
+#   gate D is eof_w16040: the thin metal x 9312 passes through a pad (9313,16215), whose row runs east
 #   gate E is bc2_w15915 (through run 8's ?B): the thin metal x 9420 ends on a pad (9407,16262), whose row runs east
 # The node leaves east by a neck (y 16166-16188) across the gap into a diffusion block under and beside the thin
 # metal x 9552; the block, the node's two further pull-downs and its pull-up are drawn below (review round 14).
@@ -738,7 +738,7 @@ M 9463,16140:9513,16335                # W rail, on south
 D 9458,16170:9508,16330                # the column: node, D, node, E, land 7
 C 9476,16290
 D 9500,16166:9545,16188                # the upper node's neck east, into the block (review round 14: y 16166-16188)
-M 9312,16028 y16250 w=12               # bc2_m15997's thin metal, on south through its pad (port: it runs on far south)
+M 9312,16028 y16250 w=12               # eof_w16040's thin metal, on south through its pad (port: it runs on far south)
 P 9296,16198:9330,16232                # pad
 C 9313,16215 s=20x20
 P 9313,16204:9460,16222                # row east
@@ -758,7 +758,7 @@ C 9270,16345 s=20x20
 P 9270,16336:9345,16354                # its row east (port; review round 14: it runs on to the rail, the band y 16338-16352 under it)
 
 # ---------------------------------------------------------------- run 9, after review round 14: the rest of the node's gate
-#     bc2_p16067 = NOT( bc2_w16035 OR bc2_m16130 OR (bc2_m15997 AND bc2_w15915) )      (through the tie ?B and one ?D)
+#     bc2_p16067 = NOT( bc2_w16035 OR lc2_w8907 OR (eof_w16040 AND bc2_w15915) )      (through the tie ?B and one ?D)
 # The node under the rail has two more pull-downs and a pull-up (found by the reviewer; measured again by the tracer):
 # (1) East: the block (tan under and east of the thin metal x 9552, x 9556-9574, y 16120-16238, one region with
 #     the neck) ends on a poly row y 16243-16262, south of which a diffusion arm y 16268-16288 comes east from land 7
@@ -766,7 +766,7 @@ P 9270,16336:9345,16354                # its row east (port; review round 14: it
 #     x 9600-9622: a pull-down gated by bc2_w16035.
 # (2) West: under the thin metal x 9415-9430 (no contact) a diffusion strip x 9413-9443, y 16096-16156, crossed by
 #     a poly row y 16119-16137 that comes from a pad (9227,16130) on a thin metal x 9221-9236 passing through it
-#     (placeholder bc2_m16130: that metal comes from the west along y 15826 and goes on far south). South of the
+#     (placeholder lc2_w8907: that metal comes from the west along y 15826 and goes on far south). South of the
 #     row the strip narrows (x 9428-9438, to y 16184) and an arm y 16166-16194 crosses the gap east to the node.
 #     North of the row the strip meets land 6 through the gap at y 16096-16108: probable, ?D.
 # (3) Pull-up: the block's north end is the west end of the strip y 16116-16142 under the plate (9578-9631,
@@ -796,7 +796,7 @@ P 9227,16119:9456,16137                # the gate's row, from its pad
 P 9210,16113:9244,16147                # pad
 C 9227,16130 s=20x20
 M 9228,16100 y16160 w=13               # thin metal x 9228 through the pad (ports: north, where it comes from the west along y 15826; south)
-N M 9228,16156 bc2_m16130
+N M 9228,16156 lc2_w8907
 
 # ================================================================ run 10, piece dec3 (2026-11-27): the third decode line leaves south
 # bc2_e15690's metal runs on from y 15830: south on x 10050 to a corner at y 16130, east along y 16124-16137

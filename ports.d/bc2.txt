@@ -6,7 +6,7 @@ bc2_w14955    M  10398,15440   in   enable of latch unit a: the same metal jogs 
 rst_a    M  10395,15110   in   clear of latch unit a: metal x 10395 going south from the pad: eof's piece isrc joins it to trunks' line
 bc2_w15000    M  10385,15000   out  output of latch unit a: a metal from the north-west ends on the pad (not followed)
 bc2_w15388    M  10353,15440   in   data of latch unit b: metal x 10353 from the pad (10352,15388) south: followed by eof (runs 61, 105) to R6's match rc_eq_r6
-bc2_w15432    M  10441,15665   in   enable of latch unit b: metal x 10441 from b's two enable pads on south: followed by eof (runs 60, 106) to eof_w16040 = NOT ck_out
+eof_w16040    M  10441,15665   in   enable of latch unit b: metal x 10441 from b's two enable pads on south: followed by eof (runs 60, 106) to eof_w16040 = NOT ck_out
 rst_c    M  10226,15515   in   clear of latch unit b: metal x 10226 from the pad (10226,15565) north: followed by eof (run 108) to rst_c on line y 14699 of bc1's bus
 bc2_w15607    M  10267,15515   out  latch unit b's lower node (a's bc2_w15029 side): metal x 10267 from the pad (10267,15607) north (not followed)
 # run 2 (2026-11-27), piece inv: the three inverters on the centre block's east rail
@@ -20,7 +20,7 @@ bc2_e15690    M  10138,16300   out  NAND(bc2_e15215, r8_b7_q) (R8 bits 7,6 = 1,0
 r8_b6_q     P  7550,14393    in   busl's row (its port at the same place): on east as bus line y 14394 to the pad (9768,14393) and the thin metal x 10052
 r8_b7_q     P  7550,14437    in   busl's row (its port at the same place): on east as bus line y 14437 to the pad (9722,14438) and the thin metal x 10007 / x 9963
 # run 3, piece inv7
-bc2_m15867    M  10007,15960   in   input of the inverter bc2_e15864: thin metal south from its pad (10007,15867) (seen to about y 16190, then east; eof run 107: on south on x 10003 to y 16195, a bend to x 10048 at y 16218, on south; not drawn)
+eof_w17000    M  10007,15960   in   input of the inverter bc2_e15864: thin metal south from its pad (10007,15867) (seen to about y 16190, then east; eof run 107: on south on x 10003 to y 16195, a bend to x 10048 at y 16218, on south; not drawn)
 bc2_e15864    P  9963,16062    out  the inverter's output: the pad at the south end of its thin metal; the pad's poly is the data row y 16077-16095 of the latch drawn by eof (run 107)
 # run 4, pieces bus3 and w1
 lc2_w9079     P  7550,14611    in   bus line y 14611: busl's poly row (its port at the same place), by three pads and the leg x 9184 to the upper gate row of the W rail's first unit
@@ -32,15 +32,15 @@ lc2_w9125     P  7550,14567    in   bus line y 14568: busl's poly row (its port 
 bc2_w15739    M  9356,15975    out  the six-input NOR: its metal through the pad (9356,15955) (gate A of bc2_w16035) and on south past y 16150
 vss           M  9463-9513,16335  -    the W rail, on south
 bc2_p15520    P  9160,15520    in   gate 1 of bc2_w15739: poly row from the west
-bc2_p15781    P  9160,15781    in   gate 5 of bc2_w15739: poly row from the west, lengthwise under bc2_w15042's metal
+eof_w16560    P  9160,15781    in   gate 5 of bc2_w15739: poly row from the west, lengthwise under bc2_w15042's metal
 tc2_r5718     P  7550,14524    in   bus line y 14524: busl's poly row (its port at the same place), to gate 3 of bc2_w15739
 busl_x7122    P  7550,14480    in   bus line y 14481: busl's poly row (its port at the same place), to gate 2 of bc2_w15739
 # run 7, piece w5
-bc2_m15997    M  9312,16250    in   thin metal x 9312 from the south (follower: from (9552,17868)): gate D of the gate bc2_p16067 at its pad (9313,16215), gate B of bc2_w16035 at its north end
+eof_w16040    M  9312,16250    in   thin metal x 9312 from the south (follower: from (9552,17868)): gate D of the gate bc2_p16067 at its pad (9313,16215), gate B of bc2_w16035 at its north end
 bc2_w16035    P  9345,16345    out  second exit: the poly row y 16336-16354 east from the pad (9270,16345)
 # run 8, piece w6
 # run 9, piece w7 (bc2_w15915 has no port any more: its thin metal ends on gate E's pad)
 # run 9 after review round 14 (bc2_p16067 has no port any more: its gate is drawn; bc2_w16035's pad at (9597,16197) feeds the gate's row)
-bc2_m16130    M  9228,16100    in   thin metal x 9228 through the pad (9227,16130) (gate of a pull-down of bc2_p16067); north of here it turns west at y 15826 for 130 px, then north on the track x 9099 to line y 14742 of bc1's bus (eof run 108): lc2_w8907
-bc2_m16130    M  9228,16160    out  the same metal, on south to a tap pad (9227,16735) and a pad (9509,17689): drawn by eof run 108; the net is lc2_w8907
+lc2_w8907    M  9228,16100    in   thin metal x 9228 through the pad (9227,16130) (gate of a pull-down of bc2_p16067); north of here it turns west at y 15826 for 130 px, then north on the track x 9099 to line y 14742 of bc1's bus (eof run 108): lc2_w8907
+lc2_w8907    M  9228,16160    out  the same metal, on south to a tap pad (9227,16735) and a pad (9509,17689): drawn by eof run 108; the net is lc2_w8907
 vcc           M  9642-9698,16160  -  the M rail, on south
