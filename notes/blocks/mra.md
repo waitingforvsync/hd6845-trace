@@ -30,24 +30,25 @@ Current to run 7 (2026-12-10, richtw1's session, Claude Fable 5.2). One Status a
   three counters (`hsw` r0-r3, `rc` r4-r10, `hc` r11-r18); `ur` places the same cells nine times (`sl`, `c4l`). 648
   transistors in this file, extraction clean. The cell's equations are in "Run 5"; the lines through the rows, the
   routing channels and the clocks in the sections of runs 1-4.
-- **Two `?` items are left in the file.** Load 2's tie (`?B 12306,10301:12324,10332`; "Run 6", F5; AMB-074: two
-  readings with the same nets), and, new in run 7, **`?B 12775,10335:12803,10356` in `mra_col3`: the foot of the leg
-  of `_mb`'s poly read as a buried contact on the east end of the row's vss box, which puts `_mb` on vss** ("Run 7",
-  G5; found by review round 4). With it the reset's transistor (gate `rst_cnt`) joins `_m` to vss, and the master's
-  feedback device has its gate on vss like the slave's. The 28 names `<bit>_mb` are kept as aliases of vss. Runs 6
-  and 7 re-read the cell's other ten items at their places and drew them firm. **Firm in every one of the 28
-  copies**: `_ci_n`, `_co`, `_nx_n`, `_m_n` = NOT `_m`, `_d` = NOT `_m_n` (run 7), the bit's output; and
-  `hc_lo4_set`'s load (run 7). **Marked**: `_q_n` = NOT `_q` and `_q_buf` (load 2's tie); `_nx_g`, which is
-  NOR(`_nx_n`, L3) without the new item and has one more path to vss with it (through the master clock's pass
-  transistor and the reset's: on only in reset).
+- **One `?` item is left in the file: load 2's tie** (`?B 12306,10301:12324,10332`; "Run 6", F5; AMB-074: two readings
+  with the same nets). Runs 6 and 7 re-read the cell's other ten items at their places and drew them firm.
+- **New in run 7, found by its review: `_mb` is vss.** The foot of the leg of `_mb`'s poly is a buried contact on the
+  east end of the row's vss box (`B 12775,10335:12803,10356` in `mra_col3`; "Run 7", G5). So the reset's transistor
+  (gate `rst_cnt`) joins `_m` to vss, and the master's feedback device has its gate on vss like the slave's. The 28
+  names `<bit>_mb` are kept as aliases of vss for the coordinator's refresh to retire.
+- **Firm in every one of the 28 copies**: `_ci_n`, `_co`, `_nx_n`, `_m_n` = NOT `_m`, `_d` = NOT `_m_n` (run 7), the
+  bit's output, and `_nx_g` = NOT(`_nx_n` | L3 | (master clock AND reset line)), which is NOR(`_nx_n`, L3) outside
+  reset; and `hc_lo4_set`'s load (run 7). **Marked**: `_q_n` = NOT `_q` and `_q_buf`, by load 2's tie alone.
 - **Run 7** (section "Run 7"): `_d`'s load tie and the neck of `_d` across the gap between the two rails; the second
   channel of `_d`'s pull-down under its gate's left leg; the foot of group line B's load; the two pieces of the thin
   line x 12767-12782 in rows r11-r18, which are floating (free top ends, widened feet on field, no contact); and,
   found on the way, the east tongue of each row's vss box under that line (drawn; nothing crosses it) and that the
-  left leg of `_mb`'s poly crosses no active area (no transistor) but ends on that tongue (the `?B` above). The
-  four re-reads changed no connection; the `?B` does (`_mb` on vss).
-- Full extraction with run 7: 2,474 nets, 5,101 transistors, 0 errors, 0 warnings; 1,175 of 1,538 equations firm
-  (1,174 before: 29 more by the re-reads, 28 fewer by `_nx_g`'s new path); 959 uncertain items (1,018).
+  left leg of `_mb`'s poly crosses no active area (no transistor) but ends on that tongue in a buried contact. The
+  four re-reads changed no connection; the tie does (`_mb` on vss).
+- Full extraction with run 7: 2,474 nets, 5,101 transistors, 0 errors, 0 warnings; 1,203 of 1,538 equations firm
+  (1,174 before); 931 uncertain items (1,018).
+- Review of run 7: round 4 (full review of the batch: one finding that changes a connection, the tie of `_mb`; one
+  geometry finding) and round 5 (fix check: no findings that change a connection; connections identical).
 
 ## Run 7 (2026-12-10): the last `?` items but one, and the thin line x 12767-12782
 
@@ -62,7 +63,7 @@ cell; poly is not seen through the 8-12 px band where it enters a box.
 | `dtie` (`mra_col4`) | `?B 12984,10219:13024,10270`, `?D 12988,10238:13014,10280`, `P 12925,10222:13020,10254` | `B 12993,10236:13014,10259`, `D 12996,10240:13024,10282`, `D 12986,10268:13014,10282`, `P 12925,10222:13008,10254` | `_d` |
 | `dleg` (`mra_col4`) | `?D 12725,10225:12760,10262`; leg and band from x 12742, leg to x 12757 | `D 12725,10220:12772,10266`; leg `P 12746,10225:12765,10296`, band from x 12746 | vss, `_d`, gate `_m_n` |
 | `footb` (outside the cells) | `?P 11815,17066:11870,17086`, `D 11805,17055:11832,17086`, `B 11803,17058:11834,17088` | `P 11822,17068:11888,17090`, `D 11808,17055:11834,17090`, `B 11810,17064:11840,17094` | `hc_lo4_set` |
-| `l775` (outside the cells; `mra_col3`) | `?M 12775,13045 y14970`, `?M 12775,15015 y16940` | `M 12775,13040 y14950` with foot `M 12763,14928:12797,14968`; `M 12775,15012 y16920` with foot `M 12763,16895:12799,16940`; new `D 12750,10320:12776,10353`, `D 12774,10340:12802,10352` and `?B 12775,10335:12803,10356` in the cell | two floating metals; vss; `_mb` joined to vss by `?B 12775,10335:12803,10356` (review round 4) |
+| `l775` (outside the cells; `mra_col3`) | `?M 12775,13045 y14970`, `?M 12775,15015 y16940` | `M 12775,13040 y14950` with foot `M 12763,14928:12797,14968`; `M 12775,15012 y16920` with foot `M 12763,16895:12799,16940`; new `D 12750,10320:12776,10353`, `D 12774,10340:12802,10352` and `B 12775,10335:12803,10356` in the cell | two floating metals; vss; `_mb` joined to vss by `B 12775,10335:12803,10356` (review rounds 4 and 5) |
 
 **`dtie`: the tie of `_d`'s load and the neck of `_d`.** The load's gate band (y 10223-10252) runs east from under the
 wide vcc rail into the 26 px gap between that rail (east edge line x 12983-12984 on every row) and the ck_a rail
@@ -156,8 +157,12 @@ extracted (it was 44/50); the two end boxes are drawn at their old height.
   the leg there is one band of 8-9 px with a single minimum (x 12797-12798) and no field: the sequence at the
   cell's firm ties. The step is a closed box of the tie build: heavy lines north, east and south and a weak line on
   its diffusion side (x 12774-12776), brighter inside than the tongue west of it; the reviewer read it so in five
-  copies, two of them `ur`'s (`c4l3`, `sl0`). Drawn `?B 12775,10335:12803,10356`, with the tongue run on under the
-  leg's edge (`D 12774,10340:12802,10352`) and the 28 names `<bit>_mb` aliased to vss (G5).
+  copies, two of them `ur`'s (`c4l3`, `sl0`). Drawn `?B 12775,10335:12803,10356` after round 4, with the tongue run
+  on under the leg's edge (`D 12774,10340:12802,10352`) and the 28 names `<bit>_mb` aliased to vss; **firm since
+  round 5**, whose reviewer read the band at 1 px in the clean shot in all 28 copies (one minimum 8-9 px wide, tan to
+  x 12792, salmon from x 12803; the leg's own west edge line, at x 12792.5 on rows 10305-10328, absent on the box's
+  rows) against the leg's east flank beside strap A's box on row 10340, where two lines with a cell between are
+  seen in all 28 (G5).
 
 **Ambiguities of run 7.**
 
@@ -174,21 +179,20 @@ extracted (it was 44/50); the two end boxes are drawn at their old height.
   the line passes over each row's `mgate` box (12755-12782 x 10047-10068) it has not been re-read by trap 27's
   rule in any of the nineteen rows, for any of its four pieces (R63). A contact there would join the `_m` of
   several bits, and in rows r4-r10 the slave clock, so none is expected.
-- **G5, the tie of `_mb` to vss** (`?B 12775,10335:12803,10356`, `mra_col3`; all 28 copies). Reading (a), drawn:
-  the leg's foot overlaps the east end of the vss tongue inside a buried-contact window, so `_mb` is vss: the
-  transistor gated by `rst_cnt` (121/21) then pulls `_m` to vss in reset, the long device from `_d` to `_m` (19/82)
-  has its gate on vss exactly as the slave's from `_q` to `_q_buf` (16/82) has, and `_mb` is no longer a node that
-  nothing drives outside reset. Reading (b): the leg narrows by 6 px at its foot and stops 2-3 px short of the
-  step's outline, with field under the dark band; `_mb` is then as before (joined to `_m` in reset, isolated
-  otherwise). For (a): the leg's west edge is seen 6 px further west directly above the step than the salmon on
-  the step's rows; one band with one minimum and no room for a strip of field and two outlines; the box's build
-  (window with a weak line on the diffusion side); the tongue and the leg have no other purpose. Against calling
-  it firm: the overlap itself is not seen (it is not seen at any tie of this cell: F1-F3, G1), and the reviewer
-  who found it called it not proven. Drawn uncertain; `tools/unsure.py` lists the join, and `_nx_g`'s equation
-  depends on it (with it: NOT(`_nx_n` | L3 | (master clock AND `rst_cnt`)); without: NOR(`_nx_n`, L3)). What would
-  settle it: the same band at a copy where no metal lies beside the leg (in the 19 rows strap A's column covers
-  the leg's east half; `ur`'s copies have other metal), read at 1 px in both chips' metal shots against `mgate`'s
-  band and against the leg's side that faces the `_m` box, where field is seen.
+- **G5, the tie of `_mb` to vss** (`B 12775,10335:12803,10356`, `mra_col3`; all 28 copies). Drawn, firm: the leg's
+  foot overlaps the east end of the vss tongue inside a buried-contact window, so `_mb` is vss: the transistor
+  gated by `rst_cnt` (121/21) pulls `_m` to vss in reset, the long device from `_d` to `_m` (19/82) has its gate on
+  vss exactly as the slave's from `_q` to `_q_buf` (16/82) has, and `_mb` is no longer a node that nothing drives
+  outside reset. The other reading: the leg narrows by 6 px at its foot and stops 2-3 px short of the step's
+  outline, with field under the dark band. What carries the tie: the leg's west edge is seen 6 px further west
+  directly above the step than the salmon on the step's rows; one band with one minimum in all 28 copies, with no
+  room for a strip of field and two outlines, where the leg's other flank shows two lines and a cell beside the
+  `_m` box; the box's build (a window with a weak line on its diffusion side); the tongue and the leg have no other
+  purpose. What is not seen: the overlap itself (it is not seen at any tie of this cell: F1-F3, G1). The reviewer
+  of round 4, who found it, called it not proven and asked for `?B`; the reviewer of round 5, asked which state is
+  right, read all 28 copies with the control and would make it firm. Drawn firm on the cell's standard (the top of
+  this section), which `mgate`, `tie3` and `dtie` are drawn by. If it were wrong, `_mb` would be as before run 7
+  (joined to `_m` in reset, isolated otherwise) and `_nx_g` would lose its reset path.
 
 ## Run 6 (2026-12-01): five of the cell's `?` items re-read at their places (master row r5 = rc5)
 
@@ -1283,6 +1287,41 @@ Findings:
 
 Round 4: one finding that changes a connection, drawn as an uncertain item; one geometry finding, fixed.
 
+### Run 7 (2026-12-10): round 5, a fix check
+
+Commit before the round's fixes: 37936546 (the changes checked were those since 1799079d). One fresh reviewer (Claude
+Fable 5.2), images in `cache/scratch/mra/review-5/` (six). Told what changed: the tongue's east step run on to
+x 12802, `?B 12775,10335:12803,10356` and the 28 aliases; the foot's polygon and the load strip in three pieces; and
+asked whether `?B` is the right state.
+
+What it checked: `tools/sameconn.py 1799079d` over every trace file shows only the intended differences (28 reset
+devices now `_m` <-> vss, 28 hold gates on vss, 28 `_nx_g` equations, the names); transistor counts unchanged;
+`tools/unsure.py` lists the vss join through the `?B` only. Change 1 right: the box and step sit on the photo (frame
+north y 10332-10338, south 10352-10358, east minimum x 12798, the weak west line x 12774-12776 in all 28 copies, no
+field there); one minimum 8-9 px wide between tan and salmon in all 28 copies and the leg's own west edge line
+absent on the box's rows; control: the leg's east flank against strap A's box shows two lines with a cell between
+in all 28; the overlap makes no transistor and no other join. Change 2: the strip's height right at x 11870, 11890
+and 11900; the load one transistor, gate `hc_lo4_set`, `hc_lo4_set` <-> vcc.
+
+Findings, none changing a connection:
+
+1. State of the tie: "I would make it firm; `?B` is cautious, not wrong. The overlap itself is not seen." **Taken:
+   drawn `B`** (G5 says on what, and what the two reviewers each said).
+2. The gate block's east edge is x about 11905, not 11895, and the VCC box is full height only from x about 11910.
+   Confirmed (`px.py row 17024 11826 11918 2 all`; the west edge is at about 11854 likewise): block redrawn
+   `P 11854,17016:11905,17072`, VCC box `D 11910,17021:11955,17068`. Geometry only.
+3. The west box is full height only to x about 11832. Confirmed; `D 11780,17021:11832,17064`. Geometry only.
+4. Both boxes' edge lines are at y about 17021 and 17070 (drawn 17018-17062). Confirmed for the north edges and the
+   VCC box's south edge (`px.py col 11815` and `col 11925 17008 17080 2 acid1b,metal1`); redrawn. Geometry only.
+5. The foot's cut is larger: south edge y about 17080 from x 11876 east. Confirmed (`px.py row 17083 11850 11892 2
+   metal,metal1,acid`); the polygon redrawn. Geometry only.
+
+After these fixes, against 37936546:
+`tools/t.sh mra sameconn.py 37936546`: 336 nets, 648 transistors, 0 errors, 1 warnings before and after; connections identical.
+`.venv/bin/python tools/sameconn.py 37936546`: 2474 nets, 5101 transistors, 0 errors, 0 warnings before and after; connections identical.
+
+Round 5: no findings that change a connection.
+
 ## Not done
 
 True after run 7 (2026-12-10), in the order that would pay most.
@@ -1292,11 +1331,10 @@ True after run 7 (2026-12-10), in the order that would pay most.
    and not decided between two readings with the same nets ("Run 6", F5; AMB-074). Wanted: a copy of the corner
    (12300-12330 x 10270-10310) in the open without line A (none of the 28 is; `sl0` is under a wide metal), or
    `tools/findcell.py` for the same build of load elsewhere on the die. Not looked at in run 7.
-2. **The tie of `_mb` to vss, `?B 12775,10335:12803,10356` ("Run 7", G5)**: drawn uncertain in run 7 on the word of
-   review round 4. Take it first: it decides what the reset does in all five counters (a clear of the master through
-   `rst_cnt`'s transistor) and whether the master's feedback device is the slave's build (gate on vss); `_nx_g`'s
-   equation is marked by it in 28 copies. G5 says what would settle it. AMB-002 still decides whether the feedback
-   devices conduct.
+2. With `_mb` on vss ("Run 7", G5) the reset clears the master through `rst_cnt`'s transistor, and the master's
+   feedback device is the slave's build (gate on vss): AMB-002 decides whether those two devices conduct, and so
+   whether master and slave are static. The 28 names `<bit>_mb` are aliases of vss: the refresh retires them. Not
+   simulated; `ur`'s reset lines (`sl_gab`, `c4l_gab`) do the same in `sl` and `c4l`.
 3. The carry-in of each counter's bit 0 (`rc_ci`, `hc_ci`, `hsw_ci` with A1; in `ur` the chain poly of `sl0` and
    `c4l0`): it is the count enable, so its source says when a step pulse counts and when it only reloads.
 4. **R63 for the thin line x 12767-12782**: its stretch over `mgate`'s box (12755-12782 x 10047-10068) in each of the
