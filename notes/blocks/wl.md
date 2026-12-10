@@ -198,8 +198,9 @@ cell for each copy. The extraction of this block is unchanged.
   driver drawn, AMB-017"): the driver is drawn (`eof` run 81, piece `gab`): gate 9 of the left-centre gate column,
   `rst_cnt` = NOT `lc1_w7990` (firm), the reset buffered. So H4 comes in from the west at (11040,7211) (`in`), and
   its branch north at (11390,6930) goes to the RA latches' force line. The band carries a copy of the reset, low
-  outside it: it is not a per-character transfer line, and the pass transistor between `_m` and `_mb` that it gates
-  in the nineteen bits of the mid-right array conducts only in reset. AMB-017 is resolved.
+  outside it: it is not a per-character transfer line, and the pass transistor that it gates
+  in the nineteen bits of the mid-right array (between `_m` and the cell's node b, which is vss: `mra` run 7,
+  2026-12-10) conducts only in reset. AMB-017 is resolved.
 
 ## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
 

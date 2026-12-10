@@ -2368,7 +2368,7 @@ of the `ral_stb` NOR.
 
 Run 81 (richtw1's session, Claude Fable 5.2; 2026-11-30 13:19 +0100). One piece, wiring only: no transistor, no
 uncertain item. The user's priority of 2026-11-30, item 1: **what drives `rst_cnt`** (AMB-017), the force line of
-the five RA latch cells and the gate line of the `m`/`mb` pass transistors of the nineteen bits of `hc`, `rc` and
+the five RA latch cells and the gate line of the reset transistors (`_m` to vss) of the nineteen bits of `hc`, `rc` and
 `hsw`, so that the path from the scan line counter to R9's comparator is complete with its strobes.
 
 - **`rst_cnt` is the reset, buffered: the output of gate 9 of the left-centre gate column** (traced; piece `gab`).
@@ -8130,14 +8130,15 @@ end pad with a contact, one poly row).
     rst_n     = NOT rst
     rst       = NOR(lpstb_b, res_b)
     ral_n1_s# = NOR(rst_cnt, ral_a_s#)     (# = 0-4; ra#_drv_in = NOT ral_n1_s#, ra#_cmp = NOT ra#_drv_in)
-    the pass transistor hc#_m <-> hc#_mb, rc#_m <-> rc#_mb, hsw#_m <-> hsw#_mb: gate rst_cnt (19 bits)
+    the pass transistor hc#_m <-> vss, rc#_m <-> vss, hsw#_m <-> vss: gate rst_cnt (19 bits; the cell's node b,
+    a net of its own when this was written, is vss: mra run 7, 2026-12-10)
 
 So `rst_cnt` = `rst` four inverters later: high while the RES and LPSTB pins are both low. **Believed, from the
 equations (nothing is simulated)**: outside reset the RA latches' force is off and the path from the scan line
 counter to R9's comparator is `sl#` -> the selector (`ras_o#`) -> `rax_o#` = NOT `ras_o#` -> node a of the RA latch
 while `ral_stb` is high -> `ra#_drv_in` = `ral_a_s#` -> `ra#_cmp` = NOT `ra#_drv_in`, with the one strobe `ral_stb` =
 NOR(`lc1_w7733`, `clk_w`) (runs 78 and 80); in reset all five `ra#_cmp` are low whatever the latches hold. In
-the counters of the mid-right array the `m`/`mb` pass transistor conducts only in reset; `tools/unsure.py` does
+the counters of the mid-right array the transistor this line gates (`_m` to vss) conducts only in reset; `tools/unsure.py` does
 not list `rst_cnt` among the nets joined only through uncertain items, so the statement "the line x 12902 is the
 reset" rests on firm geometry of `lc1`, `lc2`, this piece, `busl`, `cdp2`, `wl`, `mra` and `ral` (the last five
 not re-read here).
@@ -9835,7 +9836,7 @@ Extraction (`tools/netlist.py`, every trace file): **2,482 nets (three fewer: fo
 transistors, 0 errors, 0 warnings**; 1,172 of 1,510 equations firm and 984 uncertain items (both unchanged); 80 nets
 joined only through uncertain items (unchanged). `rst_c` = NOT `rst_n` (firm) now gates fifteen transistors:
 
-- the `m`/`mb` pass transistors of the four bits of `c4l` (t at (4017,6741), +477, +955, +1432);
+- the reset transistors (`_m` to vss) of the four bits of `c4l` (t at (4017,6741), +477, +955, +1432);
 - the clears of four latches: `lc1_w7040` = NOT((`ck_out` & `lc1_w7862`) | `lc1_w7928` | `rst_c`), `lc2_w8215`,
   `lc2_w8688` (as before), `tcw_c` = NOT(`rst_c` | (`tl3_e4243` & `tl5_w4318`) | `tl5_w4503`) (firm; `tl5`'s latch c);
 - **the HSYNC latch**: `tc2_sr_q` = NOT((`hsw_eq_r3` & `ck_out`) | `rst_c` | `tc2_sr_q_n`) (firm);
@@ -23429,7 +23430,8 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   (piece `gab`), so nothing but `ral_stb` gates the path from `rax_o#` to `ra#_cmp` outside reset. Open, in the
   user's order (each a follow task or a re-read: claim a strip): (a) **the counter cell's next-value network on
   node `m`** (`mra` (continue), its own prefix): what the master holds between steps, when L3 loads 0, and now
-  also what `mb` does outside reset (Ambiguity 266: the `m`/`mb` pass transistor conducts only in reset);
+  also what `mb` does outside reset (Ambiguity 266: the `m`/`mb` pass transistor conducts only in reset; answered 2026-12-10, `mra` run 7: node b is
+  vss);
   (b) the edge at which `h_eq_r0_q` changes (`bd1`): `notes/operation.md` states it (the latch takes `h_eq_r0`
   through a pass transistor while `ck_out` is high and holds it while `ck_out` is low; `bd1` run 5), so it is
   open only as a re-read of that pass transistor's gate join; (c) **`rc_eq_r7`'s source**; (d) the marked joins of

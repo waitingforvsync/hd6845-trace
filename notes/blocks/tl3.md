@@ -1044,7 +1044,7 @@ item drawn):
     tl3_w4373 = NOT tc1_o3527                    the inverter's input too      (marked as before: its load tie)
     c4l#_nx_g = NOR(c4l#_nx_n, c4l_l3)        # = 0..3: the 4-bit counter's L3 line   (the cells are marked, as before)
     c4l_l3 = NOT tl4_w4243                    (tl4's strong inverter; marked: its load tie)
-    c4l#_m <-> c4l#_mb through gate rst_c    the 4-bit counter's pass gates ("gab")
+    c4l#_m <-> vss through gate rst_c        the 4-bit counter's pass gates ("gab"; the cell's node b is vss: mra run 7, 2026-12-10)
 
 - **the wire `tl3` called w4763 is `tc1_o3527`** = NOR(`tc1_o3095`, `tc1_o3353`), cell B of the top-centre gate
   column (`notes/blocks/tc1.md`), which `tl6` and `tl5` had followed west as far as `tl4`'s pad

@@ -1485,8 +1485,8 @@ Round 18: no findings that change a connection.
   of `lc1` there)"), and Not done, "Its output's metal north of y 8067": drawn by `eof` run 81 (piece `gab`;
   `notes/blocks/eof.md`, "Run 81"). The metal runs north by `lc1`'s V5 to a plain corner (5341,6849), by a thin
   metal along y 6849 to an end pad with a contact (5668,6847) and by a poly row onto `busl`'s end pad (6146,6847):
-  gate 9's output is `rst_cnt`, the force line of the five RA latches and the gate line of the `_m`/`_mb` pass
-  transistors of the mid-right counters. `eof`'s port M (5126,8067) meets this block's (0 px). The label this block
+  gate 9's output is `rst_cnt`, the force line of the five RA latches and the gate line of the reset
+  transistors (`_m` to vss) of the mid-right counters. `eof`'s port M (5126,8067) meets this block's (0 px). The label this block
   gave gate 9's output is an alias of that net in `trace/eof.txt` until the refresh renames it.
 - So gates 8 and 9 (NOT `rst_c`, and its inverse by the strong inverter: pull-down 131/21, load 68/40) buffer the
   reset for that line; both equations are firm. The reviewer of `eof` run 81 did not re-read gate 9 itself.

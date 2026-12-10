@@ -173,8 +173,9 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
 - `sl_l3` = NOT `rcs_u3288` is firm since `eof` run 83 (thin metal W's nineteen uncertain stretches drawn firm; the
   correction of 2026-11-28/29 above has "marked: W's nineteen `?M`, AMB-033"). It still rests on this block's
   reading that the metal from (3757,6410) is the counter's L3 line (R44).
-- `rst_c`: the line of the same kind in the mid-right array, `rst_cnt`, is a copy of the reset (`eof` run 81: NOT
-  `lc1_w7990`, firm). Whether `rst_c` is that net too is not known: its driver is not drawn.
+- The pass-gate line of the 4-bit counter: the line of the same kind in the mid-right array, `rst_cnt`, is a copy of
+  the reset (`eof` run 81: NOT `lc1_w7990`, firm). This line's own driver was not drawn then; it is `rst_c`, the
+  same signal two inverters earlier (`eof` run 99: the correction of 2026-12-05 below).
 
 ## Corrections (coordinator, from the handoff of `mra` run 6, 2026-12-01)
 

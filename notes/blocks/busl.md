@@ -516,7 +516,7 @@ to `trace/cdp2.txt` (a commit of its own):
   pad (7987,6845); the clean shot has field between (y 6845, x 7835-7847). The row turns south to y 6888,
   runs round that pad in a U, back up to y 6845 at x 8080, through channel 2 (its line "y 6844") to
   x 11050, south as an open poly column and, by an L corner, onto `wl`'s band H4, which is `rst_cnt` (the
-  gate line of the 19 counter bits' `_m`/`_mb` pass transistors and the force line of the RA latches,
+  gate line of the 19 counter bits' reset transistors (`_m` to vss) and the force line of the RA latches,
   "source not traced"). So **`rst_cnt` comes from the west**: by piece `hb`'s metal y 6848 from the end pad
   (6146,6847), whose poly row runs on west into `lc1`'s band (to a pad (5668,6846) and a thin metal; not
   followed: Not done). Piece `hb`'s label is changed from `cdp2_w6845` to `rst_cnt`.

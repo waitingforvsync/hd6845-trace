@@ -971,6 +971,20 @@ Traps, all of them real:
    "none" proves little. It also prints segments drawn 4 px or more off their metal's body; a flank or
    contact test run on such a centre line tests the wrong pixels. Re-read item R69.
 
+42. **A poly leg that "ends free" beside the end of a diffusion may end in a buried contact.** The counter
+   cell's node b (`mra`, 28 copies with `ur`'s) was drawn from 2026-11-15 as a poly leg ending free over field
+   beside a tongue of the row's vss box, "purpose not known". `mra` run 7 (2026-12-10) read it so again: the
+   tracer took the box at the leg's foot for the plain end of the tongue, and the one dark band of 8 px
+   between poly and diffusion for two outlines side by side. It is a tie box (`B 12775,10335:12803,10356`,
+   found by review round 4): its east line lies on the leg, so node b is vss and the transistor the reset
+   gates pulls the master node to ground. What shows it: the leg's edge line 20 px above the foot runs into
+   the box's line with no field between (`tools/px.py row` through the leg above the box and through the
+   box's rows), while on the leg's other flank field is seen. So: **a poly that ends beside the end of a
+   diffusion with one dark band of 8-10 px between is a tie until field is seen in the band**; two outlines
+   with a gap between them are wider and have ground colour in the middle (trap 32). The overlap inside such
+   a box is not seen (poly cannot be told from the box's own line in the 8-12 px where it enters), so the
+   box and the poly are read at their place against a firm tie of the same cell. Re-read item R71.
+
 **When a trap turns out to affect work already done**, add the affected blocks to the
 "Re-read list" in `notes/work-packages.md` in the same commit that records the finding.
 A remark in a journal entry or a report is not enough: nobody re-reads those when

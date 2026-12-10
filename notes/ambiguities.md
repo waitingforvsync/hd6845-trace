@@ -51,6 +51,15 @@ _q_buf` with its gate on `vss` (W/L 16/82; `mra` run 5's review, re-read item R9
 a depletion device, as the register cell's above. Neither is visible in the photos; the simulation needs both
 marked.
 
+2026-12-10 (`mra` run 7): (a) is superseded where it turns on `_mb` being an isolated node. Node b is vss: the leg
+of its poly ends in a buried contact on the east tongue of the row's vss box (`B 12775,10335:12803,10356` in
+`mra_col3`, 28 copies; `notes/blocks/mra.md`, "Run 7", G5). The tie is drawn firm on the cell's standard for ties
+(box and poly read at their place against a firm tie of the same cell; the overlap inside the box is seen at no tie
+of the cell): review round 4 called it not proven and asked for an uncertain item, round 5 read all 28 copies
+against a control and would make it firm. So the reset's transistor pulls `_m` to vss, and the master's feedback
+device (`_d` to `_m`, 19/82) and the slave's hold device (`_q` to `_q_buf`, 16/82) are one build with the gate on
+vss. Whether they conduct (depletion) is the one question for both; the simulation needs both marked.
+
 ## AMB-003  Data pad cell  (resolved 2026-11-17)
 
 Where: D0 master, 17780-18760 x 7150-7560 (and the same place in D1-D7).
@@ -487,8 +496,8 @@ x 5126 onto `lc2`'s pad (5127,8080), gate 9's output. The extraction prints `rst
 a copy of the reset in `rst`'s sense: high while the RES and LPSTB pins are both low, low otherwise. Reading A (a
 contact under wide metal) and reading B are both struck: the driver lay beyond the net as it was then drawn. The
 update of 2026-11-17 is decided: **the line is low in normal use, and band H4 and the line x 12902 are not a
-per-character transfer line**: the pass transistor between `_m` and `_mb` in the nineteen bits of `hc`, `rc` and
-`hsw` conducts only in reset, and the RA latches' force acts only in reset.
+per-character transfer line**: the pass transistor between `_m` and the cell's node b (vss: `mra` run 7, 2026-12-10)
+in the nineteen bits of `hc`, `rc` and `hsw` conducts only in reset, and the RA latches' force acts only in reset.
 
 What stays local to the block (`notes/blocks/eof.md`, Ambiguities 264-266; nothing is drawn `?`): nineteen crossings
 of other nets' polys and metals read as no contact (264: a contact at `rst`'s row (5341,7388) would change what the
@@ -497,6 +506,11 @@ hole at the control pad (5300,7520)); the name (265: the refresh's); what `_mb` 
 `rst_c` in `ur` is this net too (266: `mra`'s and `ur`'s questions; AMB-002's update of this date). The reviewer
 could not check `lc2`'s gate 9 itself, `busl`'s wire east of (6146,6847), and which nets the eight crossing metals
 are.
+
+2026-12-10: both questions of 266 are answered. Node b is vss (`mra` run 7; AMB-002's update of that date), so
+outside reset nothing of the master hangs on this line. The 4-bit counter's line in `ur` is not this net: it is
+`rst_c`, the same signal two inverters earlier (`eof` run 99); the 5-bit counter's is `sl_gab`, one net with `rst_b`
+(`eof` run 120).
 
 ## AMB-018: the `ral` cell: latch, and its device sizes (2026-11-17)  (resolved 2026-11-17)
 

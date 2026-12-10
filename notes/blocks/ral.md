@@ -188,7 +188,7 @@ kept apart, did ("Inverter 1: how it was read" above).
 |---|---|---|---|---|
 | `vcc` | metal | top rail y 4220-4268 (drawn from x 13960: its west end in s0 is at x 13955) | supply | by device orientation, not followed to a labelled rail |
 | `vss` | metal | middle rail y 4397-4446 | supply | same |
-| `rst_cnt` | metal | y 4346-4362, x 13895-16258 | in | the reset's copy for the counters and the RA latches (`eof` run 81; it is also the gate line of the counters' `_m`/`_mb` pass transistors): drawn back to `wl`'s band H4 (glossary); the two names this line had before are in the glossary's former names |
+| `rst_cnt` | metal | y 4346-4362, x 13895-16258 | in | the reset's copy for the counters and the RA latches (`eof` run 81; it is also the gate line of the counters' reset transistors, `_m` to vss): drawn back to `wl`'s band H4 (glossary); the two names this line had before are in the glossary's former names |
 | `ral_stb` | metal | y 4540-4556, x 13990-15910 (ends on s4's pad) | in | the sixth line of rab's bundle; drawn back 9,000 px to x 8350, where it is `tc1`'s nested metal ns4 (renamed; the old name is in the glossary's former names) |
 | `rax_o0` | poly | (14000,4500), from rab | in | s0's input, onto the strip by a buried contact (the same heavy-outlined square in all five copies and both stripped shots, 4x mosaics `bin.png`, `bin2.png`) |
 | `rax_o1` ... `rax_o4` | poly | up x 13995 + dx from pads at (14430,4590), (14863,4635), (15425,4675), (15860,4632) to the buried contact on each strip | in | s1-s4's inputs; s2's and s4's pads at the ends of rab's metals (s4's goes on east along y 4722 to x 15862 and north) |
