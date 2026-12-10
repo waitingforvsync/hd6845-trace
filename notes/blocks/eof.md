@@ -211,6 +211,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   metal over three boxes (the first pair's output to the second pair's data, `bc1_g6_in`); run 112's three
   on `eof_w17000`'s metal (`bc2_e15864` = NOT `eof_w17000` is firm); the fourth latch's thin metal x 9899.
   No connection changed. Read, not proved: no contact where those metals pass over a box (Ambiguity 361).
+- Review of run 128: round 151 (full: no findings that change a connection; three corrections to the notes).
 - Full extraction with run 128: 2,497 nets, 5,094 transistors, 0 errors, 0 warnings; 1,174 of 1,537 equations
   firm; 1,030 uncertain items; 82 nets joined only through uncertain items.
 
@@ -11687,7 +11688,9 @@ or more (`tl3_thin.py 9892 9906 16610 17000 --thr 176 --min 8`): y 16741-16754, 
 | y 16977-17000 (24) | 13 / 11 / 0 / 0 | 9 / 11 / 4 / 0 | E on 10 | 24 | 0 |
 
 On y 16800-16914, where the clean shot has lines of its own under the metal (the active area's edge), the
-body is never dark for more than 10 px. Spacing 20-23 px (25 or more on 4 of 336 rows in chip 2, none in chip
+body is never dark for more than 10 px. On rows that are dark right across (y 16762-16770, 16786-16797)
+`eof_edgepair.py` still reports "both": that is not evidence there (review round 151); the reading rests on
+the rows between and beside them, and on the clean shot. Spacing 20-23 px (25 or more on 4 of 336 rows in chip 2, none in chip
 1). `eof_greenw.py 9888 9909 16650 16980`: the clean shot has two patches of 2-4 px between the lines and no
 more; the two pads' holes are blocks of 11 x 10 and 13 x 13 (`eof_greenw.py 9888 9909 16585 16620`, `9902 9924
 16984 17016`). The south end is the metal's end pad on gate E's pad: a ring x 9885-9935, y 16982-17018 round
@@ -15480,12 +15483,22 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
      along the east rim of each box's pale centre (x 8788-8798; `eof_greenw.py 8785 8806 Y0 Y1`), and the
      same strip lies under the metal where there is no box (y 17097-17113, y 17228-17244): the line of the
      diffusion's east edge, as under `bc1_dec10_n`'s metal on the same track further north (Ambiguity 360);
-     at `u3`'s west box it is a band along the box's south frame that runs on beyond the metal and is solid
-     in chip 1's fringed shot; (d) a contact would tie `inv17`'s output to `nor17`'s or to another unit's
+     and, at the middle box, a band 20 x 7 px at (8783-8802, 17355-17361) inside the lines, greener than the
+     end pad's hole (104-131 / 133-161 / 82-108; review round 151, which this entry first left out): it lies
+     on the box's south frame, both metal shots are dark there (30-84, no bright centre) and chip 1's fringed
+     shot is red (160-175 / 96-106) (`px.py row 17358 8780 8806 4 metal,metal1,acid1b,acid1`); at `u3`'s west
+     box it is likewise a band along the box's south frame that runs on beyond the metal and is solid in
+     chip 1's fringed shot; (d) a contact would tie `inv17`'s output to `nor17`'s or to another unit's
      node, and `u2`'s output to `u3`'s. Against, and not decided: at the third box chip 2's stripped shot has
      a green block (8786-8796, 17466-17482) where chip 1's two have a strip 2-4 samples wide (`eof_map5.py
      8772 17452 8814 17500 2`); that shot differs between copies of one feature (trap 27 (g)). No copy of
      these boxes free of metal was looked for. What would settle it: another die, or such a copy.
+     **The fourth latch's thin metal x 9899 (piece `lat4m`) has one such place too** (review round 151): over
+     the tie box `B 9892,16767:9930,16789` chip 1's metal shot has a bright spot (9900-9907, 16770-16785; red
+     182-197) in a dark surround. Read as no contact: chip 2 has no bright centre there (135-141), the clean
+     shot is flat cream with no green (142-150 / 123-127 / 80-89), and the metal's east line crosses the box
+     at x 9908-9910 (`px.py col 9903 16760 16792 4 metal,metal1,acid1b,acid1`). Chip 1's fringed shot is
+     yellow-green there as on the south pad's hole and does not separate the two.
 
 ## Review
 
@@ -22466,6 +22479,57 @@ No geometry changed (one comment in `trace/eof.txt`). `tools/t.sh eof sameconn.p
 identical`; `.venv/bin/python tools/sameconn.py 5e2574c1`: `connections identical`.
 
 Round 150: no findings that change a connection.
+
+### Round 151 (full review; run 128: the five re-reads `neck`, `en17866`, `q17040`, `q17000r`, `lat4m`)
+
+2026-12-09 21:34 -0600. A fresh agent (Claude Fable 5.2), at commit 180832e4, images in
+`cache/scratch/eof/review-151/` (15). Told to suspect: in `neck`, chip 1's notch at x 8046-8051 and chip 2's
+dim stretch x 8030-8044 (is the arm metal, is it joined to the foot, or do two tracks at neighbouring
+positions end beside each other), a missed contact or pad at head or foot, either track running on; in
+`en17866`, whether the line reaches the pad's metal or ends on the poly column short of it, whether it is the
+pad's own arm, a contact on the column; in `q17040`, the bright spot at the middle box and chip 2's green at
+the third as contacts, two metals end to end; in `q17000r`, the box at y 17283-17321; in `lat4m`, a break, a
+second metal, a contact on a box or an arm anywhere on the 343 px, and how the metal reaches the end pad; and
+for all, whether the edge-line method and its controls carry the claims.
+
+What it checked and found correct (6x-10x views, `px.py`, `eof_hpair.py`, `eof_edgepair.py`, `eof_greenw.py`,
+the extraction). `neck` (`n1`, `n3.png`): one metal; chip 2 has no line across the arm (row 16613: lowest red
+125, and 177-193 at x 8046-8056, where chip 1 has its notch); chip 1 is metal-yellow on x 8030-8044 where
+chip 2 is dim; chip 1's sliver y 16600-16604 runs into the track with no dip (row 16602); the line test and
+its controls reproduced; no ring, hole or widening at head or foot, no continuation of either track.
+`en17866` (`e1`, `e2.png`): the pad's own arm; at x 8670 chip 2 has a bright body (188-216) between both edge
+lines; the clean shot is pink on x 8664-8676 with no bar or olive strip; no contact on the column (metal not
+widened, both chip-1 stripped shots solid). `q17040` (`q1`-`q4.png`): continuous; at the middle and third
+boxes the west line (x 8784-8786) lies where the clean shot is flat cream; the middle box's centre is solid in
+all three stripped shots (clean 200/184/141 against 166/168/104 in the end pad's hole); the third box has no
+bright centre in either chip (at most 148). `q17000r` (`r2.png`): both lines on nearly every row; no ring,
+centre or hole at `u3`'s box. `lat4m` (`l0`-`l5.png`): continuous, no arm; it enters the pad from the north on
+its west half, across a bar that is the poly row's edge; no metal leaves the pad south or east.
+`sameconn.py 705381f2`: identical; `unsure.py --equations`: 1,174 of 1,537 firm, the two equations FIRM.
+
+Findings (none changes a connection or the geometry; all three are corrections to what was written):
+
+1. **Ambiguity 361 (c) said the clean shot's green between `q17040`'s lines is only strips 4-8 px wide**;
+   `eof_greenw.py 8785 8806 17020 17580` also lists a band 20 x 7 px at (8783-8802, 17355-17361), inside the
+   lines and greener than the end pad's hole. Not a hole: both metal shots are dark there, chip 1's fringed
+   shot is red, and it lies on the box's south frame. Checked: `px.py row 17358 8780 8806 4
+   metal,metal1,acid1b,acid1` (clean 104-131 / 133-161, metal shots 30-84 and 39-100, fringed shot 160-175 /
+   96-106). Confirmed (the Logic section named the band; the Ambiguity left it out): Ambiguity 361 corrected.
+2. **`lat4m`: a bright spot in chip 1 (9900-9907, 16770-16785) in a dark surround on the tie box
+   `B 9892,16767:9930,16789`, which the notes did not mention.** No contact: chip 2 has no bright centre there,
+   the clean shot is flat cream, the east line crosses the box at x 9908-9910. Checked: `px.py col 9903 16760
+   16792 4 metal,metal1,acid1b,acid1` (chip 1 182-197, chip 2 135-141, clean 142-150 / 123-127 / 80-89).
+   Confirmed; written into Ambiguity 361.
+3. **`eof_edgepair.py` reports "both" on rows that are dark right across** (`lat4m`, y 16762-16770,
+   16786-16797): not evidence; the reading holds without it. Confirmed; said in "Run 128", piece `lat4m`.
+
+What it could not check: what chip 1's notch at x 8046-8051 is; a hairline break inside a box's outline bar
+(8-12 rows); copies of these boxes without metal over them.
+
+No geometry changed since the round's commit (notes only). `tools/t.sh eof sameconn.py 180832e4`:
+`connections identical`; `.venv/bin/python tools/sameconn.py 180832e4`: `connections identical`.
+
+Round 151: no findings that change a connection.
 
 ## Not done
 
