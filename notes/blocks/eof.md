@@ -7,7 +7,7 @@ images are in `cache/scratch/eof/`.
 
 ## Status
 
-Current to run 127 (2026-12-09; runs 88-107 Tom Seddon's loop, runs 108-127 Matt Godbolt's sessions; Claude Fable 5.2). One Status and one Not done: each run
+Current to run 128 (2026-12-09; runs 88-107 Tom Seddon's loop, runs 108-128 Matt Godbolt's sessions; Claude Fable 5.2). One Status and one Not done: each run
 rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-107: under Logic).
 
 - `eof` is not a region: it is the lead group's follow tasks and re-reads across the die (the end-of-frame
@@ -64,8 +64,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
 - **Run 106** ("Run 106" under Logic; pieces `en432w`, `en432s`, `s356`, `inv16040`): **that latch's enable
   `bc2_w15432` is `eof_w16040`, and `eof_w16040` = NOT `ck_out`.** The enable's row leads by two pads and a thin
   metal of 2,400 px onto the bus line `eof_w17866` (firm; `@alias eof_w17866 bc2_w15432`), the line believed
-  since run 49 to be an arm of `eof_w16040`, the enable of the first latch of each DISPTMG latch pair (still
-  through one uncertain metal, Ambiguity 206). The line's branch south of the T (10356,17866) ends on the output
+  since run 49 to be an arm of `eof_w16040`, the enable of the first latch of each DISPTMG latch pair (by
+  plain metal since run 128: Ambiguity 206's stretch is re-read). The line's branch south of the T (10356,17866) ends on the output
   of an inverter of `ck_out` between `bc2`'s two rails at the south edge of the bottom bus (x 10486-10770,
   y 18358-18548; pull-down 254/24, depletion load 61/34; the equation marked by the load's tie, Ambiguity 326). So
   latch copy b takes R6's match while `ck_out` is low, and each DISPTMG latch pair is a master on NOT `ck_out`
@@ -111,8 +111,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   `?M` over box frames, Ambiguity 344) to a pad (9402,17516), whose row runs west (port).
 - **Run 113** ("Run 113" under Logic; three wiring pieces): **`eof_w17000` is `bc2_m15867`**: `u2`'s output goes
   by a poly row west, a metal south and east, a second poly row east under the centre block's metals and a metal
-  of 2,280 px east and north to `bc2`'s inverter, so `bc2_e15864` = NOT `eof_w17000` (now marked: run 112's three
-  `?M`) and the third latch (run 107) takes the second latch's state: a chain of three, by the equations.
+  of 2,280 px east and north to `bc2`'s inverter, so `bc2_e15864` = NOT `eof_w17000` (firm since run 128: run 112's three
+  `?M` are re-read and plain) and the third latch (run 107) takes the second latch's state: a chain of three, by the equations.
 - **Run 114** ("Run 114" under Logic; a cell of eleven transistors and a wire): **the fourth latch, under the
   E rail (x 9641-9982, y 16508-17067), a mirrored copy of the second**: open while `ck_out` is high (its enable
   metal is drawn from `ck_out`'s pad (9769,17910)), cleared by `lc2_w8907`; its upper node is `bc4_m17062`, the
@@ -203,8 +203,16 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
 - Review of run 127: round 150 (full: no findings that change a connection; two corrections to the notes: chip
   1's stripped shots do not show the poly inside the band's west edge bar (8504-8510, 14860-14879), and X's
   gate A row was missing from the crossings named).
-- Full extraction with run 127: 2,497 nets, 5,094 transistors, 0 errors, 0 warnings; 1,172 of 1,537 equations
-  firm; 1,039 uncertain items.
+- **Run 128** ("Run 128" under Logic; five re-reads, no new geometry): **nine `?M` of the DISPTMG and cursor
+  wiring are plain metal**, each read at its own place: `bc1_dec01_n`'s neck (8016-8054,16614), so DISPTMG's
+  second term hangs on `bc1`'s decode line by a wire with no uncertain item; the bus line y 17866 from the pad
+  (8643,17865) over the poly column, so `eof_w16040` = NOT `ck_out` reaches the enable of the first latch of
+  each DISPTMG pair by plain metal (`eof_w17345` = NOR(`eof_w16040`, `h_eq_r1_n`) is firm); `inv17`'s output
+  metal over three boxes (the first pair's output to the second pair's data, `bc1_g6_in`); run 112's three
+  on `eof_w17000`'s metal (`bc2_e15864` = NOT `eof_w17000` is firm); the fourth latch's thin metal x 9899.
+  No connection changed. Read, not proved: no contact where those metals pass over a box (Ambiguity 361).
+- Full extraction with run 128: 2,497 nets, 5,094 transistors, 0 errors, 0 warnings; 1,174 of 1,537 equations
+  firm; 1,030 uncertain items; 82 nets joined only through uncertain items.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -11546,6 +11554,152 @@ upper node of its second latch) for a skew of one character and is off for the o
 and 126: DISPTMG = (`eof_w16000` while bits 5,4 = 0,0) OR (the first pair's value while 0,1) OR (the second
 pair's value while 1,0), and low for 1,1: the datasheet's skew table (`notes/operation.md`, "The DISPTMG pin").
 
+### Run 128: nine `?M` re-read at their own places and drawn plain (pieces `neck`, `en17866`, `q17040`, `q17000r`, `lat4m`)
+
+2026-12-09 21:10 -0600 (Matt Godbolt's session, an agent run; Claude Fable 5.2). Five re-reads, no new
+geometry and no transistor: Not done item 6 (a) to (d). Each uncertain metal is read where it lies and the `?`
+taken off; no path, width or end moved (`tools/sameconn.py`: connections identical, with every trace file and
+with this one alone). Full extraction: 2,497 nets, 5,094 transistors, 0 errors, 0 warnings; 1,030 uncertain
+items (nine fewer); 82 nets joined only through uncertain items (four fewer: `bc1_dec01_n`, `bc1_g6_in`,
+`eof_w16040`, `eof_w17000`); 1,174 of 1,537 equations firm (two more).
+
+**Equations** (none changed; two no longer depend on an uncertain item):
+
+    bc2_e15864 = NOT eof_w17000                    FIRM (was marked by run 112's three ?M; alias bc2_m15867)
+    eof_w17345 = NOR(eof_w16040, h_eq_r1_n)        FIRM (was marked by run 49's ?M)
+
+`eof_w17338` = NOR(`bc1_dec01_n`, `eof_w17124`) (DISPTMG's second term) stays marked, by its unit's tie only:
+`bc1_dec01_n` now reaches gate B without an uncertain item.
+
+**Piece `neck`: `bc1_dec01_n`'s neck between the tracks x 8056 and x 8013** (x 8016-8066, y 16596-16620; was
+`?M 8054,16614 x8016 w=9`, Ambiguity 102). What run 29 had against the join was chip 1's dark notch at
+x 8046-8051 and the arm's 9-10 px. Read again:
+
+- **The arm's south edge line is the metal's own and runs from the head to the foot in both chips.**
+  `eof_hpair.py 16607 16619 8016 8072 --str --min 3`: chip 2 has both lines (y 16607 and y 16619) on every
+  column x 8028-8064; chip 1 on x 8029-8046 and x 8052-8065 (on the notch's five columns the south one only,
+  and weakly: the column is flat dark there). `--layers acid1b`: the clean shot has the north line on 42
+  columns (it is the edge of the area beneath, Ambiguity 32, which runs on east) and the south line on 0 of
+  57. Control on the same rows where there is no metal, `eof_hpair.py 16607 16619 8060 8130`: east of the
+  foot the south line is on 0 of 65 columns in both chips, the north one on all. Pairs moved by 5-12 px
+  (`--shifts="-8,-5,5,8,12"`): both lines on 0-1 columns in chip 2 (chip 1: on 9 at -8, on none at the others).
+- **Chip 2 has no line across the arm.** `px.py row 16613 8018 8072 2 metal,metal1` (and rows 16611, 16615):
+  from the head to the foot no sample is under red 121 on row 16613 (96 on row 16611), where an edge line of
+  these metals reads 38-90 (the track's west line at x 8044-8046 on rows 16560 and 16580: 56-87; its east
+  line: 38-66). At x 8046-8056 chip 2 is at its brightest on the arm (169-186): at chip 1's notch, and at the
+  x where the track's west edge line would run on south if the foot were a separate metal.
+- **Chip 1's notch is that die's alone.** It is 6 px wide (red 58-77), lies at the x of the track's west edge
+  line (x 8046 on rows 16560, 16580) and only on the arm's rows y 16608-16620 (`px.py col 8048` and `col 8050
+  16598 16630 2`: 90-95 at y 16622, as on the columns beside it). The same die's clean shot has nothing there
+  (`px.py col 8040 / 8048 / 8050 / 8058 16598 16630 2 acid1b`: the four columns alike, 162-200 / 139-182 /
+  124-134 on y 16612-16620). A space of 6 px between two metals is not layout on this die (25 px or more
+  everywhere in this bundle); what the notch is (a step, a flaw of that die) is not decided.
+- **The arm is not thinner than the tracks.** The head's top edge line is y 16596-16598 (`px.py col 8013
+  16586 16612 2`), and the edge beneath lies lengthwise under the arm's north part at y 16604-16608: the 9-10
+  px of run 29 are the part south of it. The arm of the next line of the bundle (y 16640-16661) is 20 px
+  between its lines (`px.py col 8090 16634 16660 2`). The drawn `M` keeps run 29's place (the part south of
+  the edge beneath).
+- Not classed: the sliver y 16599-16604 north of that edge (in chip 1 red 131-218 from x 8032 to the track
+  with no dip at the notch's x; a dark line x 8024-8028 parts it from the head's rounded corner).
+
+Views: `r128_a1.png` (6x, four shots), `r128_a2.png` (10x, both metal shots).
+
+**Piece `en17866`: the bus line y 17866 from the pad (8643,17865) over the poly column** (x 8643-8708; was
+`?M 8643,17866 x8708 w=12`, Ambiguities 206 and 331). Reading A of Ambiguity 206 (the line ends on the
+column, 19 px short of the pad's metal) rested on chip 1's metal shot, dark from the ring to x 8687.
+
+- **The line's two edge lines run from the pad's ring to the column in both chips.** On the plain stretch
+  x 8710-8760 they are y 17855-17856 and y 17876, 20-21 px apart (`eof_hpair.py 17856 17877 8710 8760`).
+  `eof_hpair.py 17856 17877 8600 8760 --str --min 3`: chip 2 has both on every column from x 8659 east, chip
+  1 on x 8660-8661 and on every column from x 8664 east. `--layers acid1b`: on x 8666-8680 the clean shot has
+  neither (on x 8660-8665 it has the north one: the pad box's corner). `eof_hpair.py 17856 17877 8663 8681
+  --shifts="-9,-6,6,9"`: a moved pair has both lines on 0 of 19 columns in either chip.
+- **Chip 1's clean shot is protected there, in a strip of the line's own height.** `px.py col 8667` and `col
+  8671 17842 17890 2 metal,metal1,acid1b,acid`: pink (176-206 / 115-134 / 121-137) on y 17854-17876 only, open
+  green north of it (y 17842-17850: 131-150 / 162-170 / 79-101) and south (y 17880-17884), which is the strip
+  at x 8720 where the metal is bright in both chips; so the margin beyond the metal's edge is under 3 px here.
+  `px.py row 17866 8640 8716 2`: pink without a break on x 8664-8676, from the pad poly's outline (x 8658-8662)
+  to the column's (x 8678-8680). Control, a real break: on the track x 9099 between two metal ends 20 px apart
+  (`px.py col 9099 15826 15874 2 metal,metal1,acid1b`) the same shot is open (88-97 / 86-127 / 63-89) on
+  y 15840-15854 and pink to within 2 px of each end.
+- Chip 2's body is bright on x 8668-8672 (189-212 / 151-177 / 93-110) and has no line between the pad's ring
+  (x 8650-8652: 78-93) and there (114-143): the arm is the pad's own (run 49 and round 57 read the same).
+- No contact with the column, as before (Ambiguity 206 (1)): not re-read.
+
+View: `r128_b1.png` (5.7x, four shots).
+
+**Piece `q17040`: `inv17`'s output metal over three boxes** (x 8785-8806, y 17144-17497; were `?M 8798,17144
+y17210`, `?M 8796,17318 y17368`, `?M 8794,17454 y17497`, Ambiguity 76). The metal's edge lines are x 8785 and
+x 8806-8807 (`eof_edgepair.py 8789 8806 Y0 Y1 --win 5 --brief` on y 17256-17286, 17372-17440, 17500-17540:
+both on every row, 21-22 px apart). The stretches dark in both chips for 14 px or more (`tl3_thin.py 8791 8804
+17095 17560 --thr 176 --min 8`) are y 17148-17205 (`nor17`'s output box), y 17322-17365 (the node box
+(8770-8800, 17325-17352)), y 17457-17493 (the box (8780-8800, 17460-17490)) and the end pad's ring. The loop
+`tools/eof_r128_w.py` (new; run 126's loop with these stretches):
+
+| stretch | chip 2: both / W only / E only / neither | chip 1 | clean shot (`--layers acid1b`) | rows with a line the clean shot lacks (`--own`) | longest run with none |
+|---|---|---|---|---|---|
+| y 17148-17205 (58 rows) | 52 / 0 / 4 / 2 | 40 / 3 / 15 / 0 | pair on 0; E on 5 | 58 | 0 |
+| y 17322-17365 (44) | 21 / 0 / 23 / 0 | 36 / 3 / 1 / 4 | pair on 0; E on 3 | 44 | 0 |
+| y 17457-17493 (37) | 32 / 0 / 5 / 0 | 31 / 0 / 6 / 0 | none | 37 | 0 |
+
+Spacing 20-22 px, 25 or more on no row, against 26-27 on 15-24 of 29 rows of the end pad (`eof_edgepair.py
+8785 8806 17546 17574 --win 7 --brief`). Pairs moved by 5 px have both lines on 0-3 rows; by 8 px on 0-12 (the
+box's own lines at the middle box, chip 1); by 11 px west on up to 21 (`--shifts="-11,-8,-5,5,8,11"`). The
+boxes are narrower than the metal's pair (east edge x 8800 against the line x 8806), so trap 27 (b) does not
+apply. The margin lines of the two fringed stripped shots (`--xw 8781 --xe 8810 --layers acid,acid1 --win 4`;
+on the plain stretch y 17372-17440 both on 69 and 66 of 69 rows) are weaker over the boxes: both on 31 and 31
+of 58 rows, 23 and 11 of 44, 30 and 12 of 37, one of the two on most others. Views `r128_c0.png` (2.5x with
+the trace), `r128_c1.png`-`r128_c3.png` (6x). No contact is read at the boxes: Ambiguity 361.
+
+**Piece `q17000r`: `eof_w17000`'s thin metal, run 112's three stretches** (x 9392-9413; were `?M 9400,17108
+y17146`, `?M 9399,17270 y17324`, `?M 9400,17410 y17450`, Ambiguity 344). Edge lines x 9391-9392 and x
+9412-9413, both on every row of the plain stretches in both chips (`eof_edgepair.py 9392 9412 Y0 Y1 --win 5
+--brief` on y 17040-17100, 17150-17265, 17330-17405, 17455-17495). `tl3_thin.py 9396 9408 17030 17500 --thr 176
+--min 8`: the only stretch dark for 14 px or more is y 17283-17321 (39 px, over `u3`'s west box); on the other
+two the body is never dark for more than 11 px (its west half shows through, as run 112 wrote).
+`eof_edgepair.py 9392 9413 Y0 Y1 --brief`, with `--layers acid1b` and the own-line count of
+`eof_r126_w.own(9392, 9413, 0)` on the three:
+
+| stretch | chip 2: both / W / E / neither | chip 1 | clean shot | rows with a line the clean shot lacks | longest run with none |
+|---|---|---|---|---|---|
+| y 17108-17146 (39 rows) | 31 / 0 / 8 / 0 | 39 / 0 / 0 / 0 | E on 39 (the box's frame), W on 2 | 37 (the west line) | 2 |
+| y 17270-17324 (55) | 55 / 0 / 0 / 0 | 37 / 15 / 2 / 1 | W on 8 | 55 | 0 |
+| y 17410-17450 (41) | 41 / 0 / 0 / 0 | 41 / 0 / 0 / 0 | E on 26 | 41 (the west line) | 0 |
+
+Spacing 20-22 px, 25 or more on no row. In the clean shot the only hole-sized green between the lines from
+y 17030 to the end pad is a band y 17310-17318, x 9401-9418, 17 px wide and running 5 px beyond the east line
+(`eof_greenw.py 9392 9413 17030 17496`): the south frame of `u3`'s west box, solid red-over-green in chip 1's
+fringed shot (`eof_map5.py 9380 17268 9426 17328 2`); the end pad's hole is a block 14 x 7 inside the lines.
+
+**Piece `lat4m`: the fourth latch's thin metal from the inverter's pad to gate E's pad** (x 9888-9910,
+y 16655-16998; was `?M 9899,16655 y16998 x9913 w=11`, Ambiguity 347). Edge lines x 9887-9888 and x 9909-9910
+(`eof_edgepair.py 9888 9908 16618 16652 --win 4 --brief`: both on 35 of 35 rows). Dark in both chips for 14 px
+or more (`tl3_thin.py 9892 9906 16610 17000 --thr 176 --min 8`): y 16741-16754, 16759-16774, 16781-16799,
+16915-16929 and from y 16977 (the end pad's ring). `eof_edgepair.py 9888 9909 Y0 Y1 --brief` by stretch:
+
+| stretch | chip 2: both / W / E / neither | chip 1 | clean shot | rows with a line the clean shot lacks | longest run with none |
+|---|---|---|---|---|---|
+| y 16655-16740 (86 rows) | 86 / 0 / 0 / 0 | 63 / 21 / 0 / 2 | W on 1 | 86 | 0 |
+| y 16741-16799 (59) | 59 / 0 / 0 / 0 | 39 / 4 / 12 / 4 | W on 9 | 59 | 0 |
+| y 16800-16914 (115) | 105 / 2 / 8 / 0 | 110 / 2 / 3 / 0 | pair on 15, W on 32 more | 99 | 8 |
+| y 16915-16943 (29) | 27 / 0 / 2 / 0 | 19 / 0 / 10 / 0 | none | 29 | 0 |
+| y 16944-16976 (33) | 33 / 0 / 0 / 0 | 31 / 0 / 2 / 0 | none | 33 | 0 |
+| y 16977-17000 (24) | 13 / 11 / 0 / 0 | 9 / 11 / 4 / 0 | E on 10 | 24 | 0 |
+
+On y 16800-16914, where the clean shot has lines of its own under the metal (the active area's edge), the
+body is never dark for more than 10 px. Spacing 20-23 px (25 or more on 4 of 336 rows in chip 2, none in chip
+1). `eof_greenw.py 9888 9909 16650 16980`: the clean shot has two patches of 2-4 px between the lines and no
+more; the two pads' holes are blocks of 11 x 10 and 13 x 13 (`eof_greenw.py 9888 9909 16585 16620`, `9902 9924
+16984 17016`). The south end is the metal's end pad on gate E's pad: a ring x 9885-9935, y 16982-17018 round
+a bright centre (9905-9918, 16992-17006), entered by the metal from the north at its west side (`r128_d2.png`,
+7x, four shots). The dark line at x 9900 across gate E's row in the clean shot (Ambiguity 347) is not re-read.
+
+What it means: nothing new in logic. The second term of DISPTMG's NOR now hangs on `bc1`'s decode line "01"
+by a wire with no uncertain item; the enable of the first latch of each DISPTMG pair is `eof_w16040` = NOT
+`ck_out` by plain metal from the inverter (run 106) to the pad (8643,17865); the first pair's output reaches
+the second pair's data (`bc1_g6_in`) and the second latch's state reaches the third latch's data
+(`bc2_e15864` = NOT `eof_w17000`) without an uncertain wire. The units' load ties still mark their equations.
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -12523,6 +12677,9 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
     Its continuity over the boxes cannot be shown from these photos: the three stretches are `?M`, so
     that `eof_w17040`'s join from the inverter's pad to the pad (8792,17561) is marked. What would settle
     it: a shot with the metal intact at higher resolution, or the wire's use (its load is not found yet).
+    **2026-12-09, run 128 (piece `q17040`): the three stretches are re-read and drawn plain** (the metal's
+    two edge lines run on over each box, a line the clean shot lacks on every row; "Run 128" under Logic).
+    That no contact lies at the boxes is read as before, not proved: Ambiguity 361.
 77. **The pad (9008,17560) shows no green hole** (piece `inv17`; trap 26's converse). Both metal shots show
     a ring and a bright centre there and the pad's own metal leaving south; chip 1's clean shot shows the
     pad vivid red with no hole (`eof_cchk.py 9007,17560`: 27), as at the pad (6513,7889) (Ambiguity 38,
@@ -12765,6 +12922,11 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
     the logic (`bc1`'s three decode lines each reaching one NOR of this group). The clean shot's blob at
     (8010-8040, 16622-16655), which Ambiguity 32 left unread, is in that shot only (no ring, no pad in either
     metal shot; the track is whole there in both): not a contact.
+    **2026-12-09, run 128 (piece `neck`): re-read and drawn plain.** The arm's south edge line is the metal's
+    own from head to foot in both chips and absent east of the foot; chip 2 has no line across the arm and is
+    at its brightest at the notch's x; the notch is chip 1's alone, on the arm's rows only, with nothing under
+    it in that die's clean shot; and the arm is not thin (its north part lies on the edge beneath). Left open:
+    what chip 1's notch is. "Run 128" under Logic.
 103. **A nick in the track x 8186 at y 16984-16993** (piece `lat17`). Chip 2: a dark wedge from the east,
     leaving a bright sliver 4-6 px wide at the west edge (red 160-185 at x 8180); chip 1: a dark blob over
     the whole track at y 16981-16999 with a small ring west of it at (8165,17005); the clean shot (chip 1)
@@ -13803,6 +13965,11 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
     east end (follower: (9556,17863)), and a sharper look at chip 1 at (8662-8682, 17860-17873). If B
     holds, piece `en18`'s "every end is a gate" misses this arm, and the driver of `eof_w16040` is to
     be looked for along it (Not done).
+    **2026-12-09, run 128 (piece `en17866`): reading B holds for (2), and the stretch is drawn plain.** The
+    line's two edge lines run from the pad's ring to the column in both chips where the clean shot has
+    neither, and the clean shot (chip 1, the die whose metal shot is dark there) is protected in a strip of
+    the line's own height without a break, where a real break of 20 px shows 14 px of open ground. (1), no
+    contact with the column, stands as read. "Run 128" under Logic.
 207. **`ck_out`'s bus line y 17908 over the gate's column at (8755,17908)** (piece `cap18b`; no `?` item):
     read as a plain crossing: two bars at the column's edges with bright metal between in both chips, no
     widening of the 20 px column, no hole in the clean shot. A contact would put the device on `ck_out`.
@@ -15163,6 +15330,9 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
    without bright metal on x 8648-8682, chip 2's on x 8646-8666). Run 106 printed `textmap.py 8626 17846 8722
    17888 2` and did not re-read it: the join of `bc2_w15432` and the inverter to the bus line is firm, the join
    of the bus line to `eof_w16040`'s pad is as it was.
+   **2026-12-09, run 128: that metal is re-read and plain** (Ambiguity 206; "Run 128" under Logic, piece
+   `en17866`): the inverter `eof_w16040` = NOT `ck_out` reaches the DISPTMG latches' enable with no uncertain
+   item on the wire.
 
 332. **The latch under the centre block's VSS rail is drawn flat from the cell's shapes, and its two load ties
    are uncertain as in the cell** (run 107, piece `lat16240`; AMB-026). Poly and diffusion were checked against
@@ -15297,6 +15467,26 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
      would settle the contact question: another die, or a copy of the units' output box in the open (none
      stands in column B: all five lie under this metal; column A's were not looked at).
 
+361. **Run 128: no contact is read where the re-read thin metals pass over a box; read, not proved** (pieces
+     `q17040`, `q17000r`; traps 22, 26, 27). `inv17`'s output metal (x 8789-8803) lies over the east half of
+     three buried-contact boxes (`nor17`'s output box, y 17150-17190; (8770-8800, 17325-17352); (8780-8800,
+     17460-17490)), and `eof_w17000`'s (x 9396-9408) over `u3`'s west box (y 17283-17321). The middle box of
+     the first has a contact's look in the metal shots: a bright spot (8786-8794, 17334-17348) in a dark
+     surround in both chips. Read as no contact because: (a) the metal is not widened at any of the four
+     (spacing of its lines 20-22 px, on no row 25 or more; 26-27 across its end pad); (b) under the bright
+     spot all three stripped shots are solid, red over green (`eof_map5.py 8772 17318 8814 17366 2`), where
+     the end pad (8792,17561) has a green block under its bright centre in both chip-1 shots (`eof_map5.py
+     8772 17540 8814 17582 2`); (c) the green the clean shot has between the lines is a strip 4-8 px wide
+     along the east rim of each box's pale centre (x 8788-8798; `eof_greenw.py 8785 8806 Y0 Y1`), and the
+     same strip lies under the metal where there is no box (y 17097-17113, y 17228-17244): the line of the
+     diffusion's east edge, as under `bc1_dec10_n`'s metal on the same track further north (Ambiguity 360);
+     at `u3`'s west box it is a band along the box's south frame that runs on beyond the metal and is solid
+     in chip 1's fringed shot; (d) a contact would tie `inv17`'s output to `nor17`'s or to another unit's
+     node, and `u2`'s output to `u3`'s. Against, and not decided: at the third box chip 2's stripped shot has
+     a green block (8786-8796, 17466-17482) where chip 1's two have a strip 2-4 samples wide (`eof_map5.py
+     8772 17452 8814 17500 2`); that shot differs between copies of one feature (trap 27 (g)). No copy of
+     these boxes free of metal was looked for. What would settle it: another die, or such a copy.
+
 ## Review
 
 343. **The gate ties of the two inverters' loads lie under a thin metal** (run 111, pieces `u1`, `u2`; the boxes
@@ -15312,6 +15502,10 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
    bright centre, no pit, and the west half shows through: drawn `?M` (trap 27), read as passing without a
    contact. The second, over `u3`'s west box, is the one that matters: a contact there would tie `u2`'s output
    to `u3`'s.
+   **2026-12-09, run 128 (piece `q17000r`): the three are re-read and drawn plain** (on the first and third
+   the body is never dark for more than 11 px and the west line is the metal's own; over `u3`'s west box both
+   lines run on, a line the clean shot lacks on every row; "Run 128" under Logic). The contact question at
+   `u3`'s west box: Ambiguity 361.
 345. **`u3`'s tie** (run 112; the box (9563-9604, 17223-17256)): in the open, heavy frames in both shots; the
    gate's neck into it from the block's top is not seen apart from the frame: `?D`, `?P`, `?B`.
 
@@ -15326,6 +15520,9 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
    with a poly stub `?P` (no row leaves it: nothing depends on it); the thin metal x 9899 is `?M` from y 16655
    to gate E's pad (dark over the active area's edge and the boxes; both edge lines run on); a dark line at
    x 9900 across gate E's row beside its pad is not explained.
+   **2026-12-09, run 128 (piece `lat4m`): the thin metal is re-read and drawn plain** (where its body is dark
+   for 14 px or more a line the clean shot lacks is on every row; no hole in the clean shot between its two
+   pads; "Run 128" under Logic). The ties, the tab and the line at x 9900 are as they were.
 
 348. **Run 115's ties and two marks** (pieces `u4`, `n17427`): `u4`'s load tie is `?` as the master's; the NOR's
    tie is a framed box north-west of its load (9553-9585, 17365-17395), `?P`/`?B`, not read further. A dot at
@@ -22272,7 +22469,7 @@ Round 150: no findings that change a connection.
 
 ## Not done
 
-True after run 127 (2026-12-09). The user's list of 2026-11-30 is worked through as far as this package reaches
+True after run 128 (2026-12-09). The user's list of 2026-11-30 is worked through as far as this package reaches
 (items 1, 3 and 4 done by runs 82-86; item 2 is `mra`'s: load 2's tie and `_d`'s load, AMB-074; left of item 4:
 `trunks`' route of `ck_out` west of the contact (13715,16562), read at 1x only, R4). What is open now is follow
 tasks; claim the strip of the one you take. **Item 3(a), what the two latches on the W rail feed and their twin, is done as far as
@@ -22341,8 +22538,9 @@ these photos, another package's (`cdp2`'s contact (8337,7698)), or waits for the
      `eof_w17866`'s pad is: read it before believing it).
    Left in the latch itself: the two load ties, in the open in this copy and not read (Ambiguity 332); the thin
    metal between its pads across two boxes (Ambiguity 333).
-   (b) The net's third end is drawn (run 110, piece `en9270`: it is the first latch's enable). Left: Ambiguity 206's uncertain metal east of the pad
-   (8643,17865), which is all that stands between the inverter and the DISPTMG latches' enable (Ambiguity 331).
+   (b) The net's third end is drawn (run 110, piece `en9270`: it is the first latch's enable). Ambiguity 206's uncertain metal east of the pad
+   (8643,17865) is re-read and plain (run 128): nothing uncertain stands between the inverter and the DISPTMG
+   latches' enable.
    (c) The latch's clear `bc2_w15565` is `rst_c` (run 108, piece `clr14699`). The other loads of its output
    `bc2_w15607` beyond piece `vw`'s stack, if any: not looked for.
    (d) Believed only: `eof_w15127` as the vertical display flip-flop and the ripple counter as the frame counter
@@ -22369,22 +22567,20 @@ these photos, another package's (`cdp2`'s contact (8337,7698)), or waits for the
 
 6. **DISPTMG's three terms are each traced back to a latch pair and a decode line of R8's bits 5,4** (runs
    29, 125, 126, 127): `eof_w17472` = NOR(NOT `eof_w16000`, `bc1_dec00_n`), `eof_w17168` = NOR(`eof_w16693`,
-   `bc1_dec10_n`), `eof_w17338` = NOR(`eof_w17124`, `bc1_dec01_n`). Left on them, each a re-read at its own
-   place (the method of runs 126 and 127: `tools/eof_edgepair.py`, the loops `tools/eof_r126_w.py` /
-   `tools/eof_r127_w.py`, `tools/eof_greenw.py`; claim the strip):
-   (a) **`bc1_dec01_n`'s neck, `?M 8054,16614 x8016 w=9`** (piece `in207`, Ambiguity 102: 9 px wide, a notch in
-   chip 1): the one uncertain item between `bc1`'s decode and the second term. **Take this next.**
-   (b) **`?M 8643,17866 x8708 w=12`** (run 49, Ambiguities 206, 331): all that stands between the inverter
-   `eof_w16040` = NOT `ck_out` and the enable of the first latch of each DISPTMG pair.
-   (c) `inv17`'s output wire over three boxes (`?M` at y 17144-17210, 17318-17368, 17454-17497 on x 8794-8798;
-   Ambiguity 76): the join from the first pair to the second pair's data (`bc1_g6_in`).
-   (d) run 112's three `?M` on `eof_w17000`'s thin metal x 9400 (Ambiguity 344); `?M 9899,16655 y16998 x9913`
-   (run 114); `?M 6999,16262 x7017` (Ambiguity 138); `?M 4605,11662 y11700`.
-   Not decidable by a line in these photos: the three `?M` of `bc1_dec00_n` over boxes as wide as the metal
-   (y 15161-15194, 15449-15488, 17203-17246; Ambiguity 359); `bc1`'s own plain stretch over U's tie box
-   (y 14969-15021; proposed for R41); the contact question at the five output boxes under `bc1_dec10_n`'s
-   metal (Ambiguity 360). What the display enable before the skew is made from is drawn (`eof_w16000` =
-   NOR(`bc2_p15520`, `eof_w16560`), item 5); what it means wants the simulation.
+   `bc1_dec10_n`), `eof_w17338` = NOR(`eof_w17124`, `bc1_dec01_n`). **The single `?M` items on their wiring
+   are re-read and plain** (run 128: `bc1_dec01_n`'s neck; the bus line y 17866 at the pad (8643,17865);
+   `inv17`'s three; run 112's three on x 9400; the fourth latch's x 9899). Left of that kind in this file
+   (`grep -n '^?M' trace/eof.txt`: five), each a re-read at its own place by the same method
+   (`tools/eof_edgepair.py` / `tools/eof_hpair.py` with `--layers acid1b` and `--shifts`, the loop
+   `tools/eof_r128_w.py`, `tools/eof_greenw.py`; claim the strip):
+   (a) `?M 6999,16262 x7017` (Ambiguity 138) and `?M 4605,11662 y11700`: single stretches, not yet looked at
+   by this method. **Take these next.**
+   (b) Not decidable by a line in these photos: the three `?M` of `bc1_dec00_n` over boxes as wide as the
+   metal (y 15161-15194, 15449-15488, 17203-17246; Ambiguity 359); `bc1`'s own plain stretch over U's tie box
+   (y 14969-15021; proposed for R41); the contact question at the boxes under the thin metals (Ambiguities
+   360, 361); what chip 1's notch on `bc1_dec01_n`'s neck is (Ambiguity 102).
+   What the display enable before the skew is made from is drawn (`eof_w16000` = NOR(`bc2_p15520`,
+   `eof_w16560`), item 5); what it means wants the simulation.
 
 Left by runs 84-85, at coordinates:
 
