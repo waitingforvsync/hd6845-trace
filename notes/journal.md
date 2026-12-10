@@ -6050,3 +6050,115 @@ The row cut down, as it stood (history, moved here):
 `larr` (continue):
 
 > what the package's row above leaves (added to the queue 2026-11-19; a partial package with no queue row is picked by no one): x 3900-4720 of the row (two passes gave no consistent circuit: the reload path), left-column cells, bit numbering (MA8 and MA9 lines reach the left column, rows not fixed), the 9 upper rows. **Next for the vertical logic**: the left column beside the nine upper rows (x 2480-2860, y 6700-10900) and those rows: the strobe `clk_tl` of the step logic ends at (2552,7872) beside upper row 2. See `notes/blocks/larr.md`, Not done From `bl0` (2026-11-20): two cells of the left column are drawn by `bl0` (x 2405-2876, y 14090-14770: the NOR `bl0_w14308` on `larr_l0_g0` and `lpstb_nres`, the pull-down it gates on `larr_l0_g1`, the inverter that makes `larr_cin_s7`); `larr_l0_g0` leaves its contact (2893,14114) west as a **diffusion** wire y 14105-14122; the band y 14425-14447 of Gap 1 is `lpstb_nres`'s poly; the rails are vss x 2605-2655 and vcc x 2783-2832 as further north. Open there: the pull-ups of `larr_l0_g0` and `larr_l0_g1`; a poly row y 14165-14182 from a pad (2567,14177); a pad (2708,14077) just north of the diffusion wire; a thin metal x 2688-2712 south from a pad (2700,14785) (it carries `rst_ma` from a pad (2700,15995)); re-read item R50 for the gaps' other bands From `bl0` runs 7-11 (2026-11-20): **seven wires enter the array from the east at x 4780**: six **diffusion** wires at y 15362-15382, 15841-15856, 16493-16508, 16970-16985, 17447-17461, 17924-17938 (`cdp3_cw_c7`, `cdp3_cw_c6`, `cdp3_cw_c5`, `cdp3_cw_c4`, `cdp3_cw_c3`, `cdp3_cw_c2`: the six through lines of `lc3`, about 478 px apart, believed one per row of the lower part) and `cdp4_bus_s0`'s poly row y 15033-15053. `rst_ma` (= NOT `rst_n`) is drawn across Gap 2 (a poly row from the pad (4868,16086), no transistor) to a pad (2700,15999) on the thin metal x 2690-2710 between the left column's rails: **that thin metal is the next thing to read** (believed `mal`'s force line, the unconnected `mal_frc_m#` pads: a tab to `rst_ma`'s pad (2728,15583) is seen at y 15575-15581; `follow.py` passes it from y 15960 to 14782, `tl5_tracks.py v 2697 14700 18700` fails on long stretches where the metal is about 8 px wide, y 15852-15900 reads at bare-ground level in chip 2 and the metal runs over a diffusion strip of its own width at y 15845-15895: views at 6x, with the left column's cell). The pull-ups of `larr_l0_g0` and `larr_l0_g1` are still not found **From `bl0` run 12 (2026-11-20)**: six more poly rows arrive at x 4780, one into each of the array's six lower rows (y 15522, 15999, 16649, 17126, 17603, 18081; `cdp3_g_c7`..`cdp3_g_c2`, ports P; each 150 px south of that row's `lc3` diffusion wire; believed `cdp3_g_c7`..`cdp3_g_c2`): to be followed into the rows. **From `busl` run 14 (2026-11-21)**: those six rows are `cdp3_g_c7` (y 15522)..`cdp3_g_c2` (y 18081), firm; with `cdp4_bus_s7`..`s0` on the eight rows above, the array's fourteen rows carry the fourteen lines compared with R15 and R14. No drawn end drives `cdp3_g_c#` (only R14's comparator gates and row D's latch inputs load them): **their driver is expected in the array's rows; find it** (believed, not traced: the rows are the memory address). **From `busl` run 16 (2026-11-21)**: a thin track on the east boundary, not in any trace: the track x 4736 from the north (seen from y 11600) ends on a pad (4737,14160) with a poly west into the array; a metal from the pad runs 40 px east and south on x 4780 to about (4780,17190) (follower; candidates for its end (4779,15224), (4778,15380), (4780,15482), not read); it crosses `busl`'s row y 14202 and `bl0`'s row y 14436 (no ring at 3x). And the VSS foot x 4645-4698 south of y 10700 (`busl` draws `lc3`'s west rail's foot to there). **From `eof` runs 37-48 (2026-11-21)**: the thin track x 4780 and the track x 4736 on the east boundary are `eof_w15998` / `eof_w16218` (drawn by `eof`), one line into every row (fourteen pads, y 11292 .. 17885). **Most of the east column x 3874-4720 of the fourteen lower rows is drawn by `eof`**: the line's pass transistor (cell `eof_ld`), the two-way selector (`eof_mx`, with its select lines `eof_ga` x 4510-4527 and `eof_gb` x 4338-4354 the full height of the array), two depletion loads on rail G = `vcc` (`eof_ol`), their pull-downs on rail F = `vss` (`eof_pd`), an inverter of line Y (`eof_yi`) and a pull-down on Y (`eof_yg`, gate line `eof_ypd` x 3957). **Line H is the compared line of the row above** (eleven rows firm: `larr_h_s#` aliased to `cdp4_bus_s#` / `cdp3_g_c#`); H3 ends on the foot of a poly column x 4152-4164, not at x 4277. In the Ambiguities, line H's candidate (b) (H tied to VSS under rail E) would ground eleven compared lines: keep (a). Left of the column: the knot at rail F's fifth ring (4012,11872), the strip west from the strap's south box (to Z?), `eof_nbox_s#`, the three gap rows' west rows (ports (4095, 14375-14393), (4096, 16023-16041), (4096, 18105-18123)) and gap 1 under rail E; Vm6 has a second pad at about (3912,18070) and its end pad at about (3915,18208). The channel below the array (x 4290-6200, y 18130-18480) is drawn by no one but for `eof_ga`, `eof_gb` and `eof_ypd`'s foot. **From `busl` runs 17-18 (2026-11-24)**: `busl`'s Not done list still hands this row the thin track x 4736 / x 4780 from the pad (4737,14160) (drawn since as `eof_w15998` by `eof` runs 37-43; check what is left against `notes/blocks/eof.md`) and the run-16 list's item 5 (the west rail's foot, the rows west of x 4780). **Seen by `bd1`'s audit of `trunks` (2026-11-27, not reviewed)**: a thin metal x 2453-2465 from y 8549 to past y 12598, 35 px west of `ck_out`'s left-edge trunk, drawn by no package. **From `tla` runs 4 and 12 (2026-11-28)**: the driver of `clk_tl` at (2615,7908), beside upper row 2, is drawn in `trace/tla.txt` (a rail gate 66 wide with a second part west of its rail, R23; its input pad (2500,7910) on `ck_out`'s trunk joined as drawn, R11); the thin metal between the two rails at x ~2685-2710, y 7820-8020 that no file draws is the left column's ground; rail gates of the same build beside the upper rows (x 2600-2652, y 7800-8000 and on), if drawn as rail gates, are to be read with R23's test. **From `tl1` runs 6-8 (2026-11-29)**: the left column's thin metal on the track x 2690-2705 is the MA force line `rst_ma` = NOT `rst_n`, drawn by `tl1` from a pad (2697,7780) to its end (2699,18731) with a detour at x 2279-2292, y 13852-14785 (not the left column's ground, as the `tla` item above had it). Undrawn by any package (`notes/blocks/larr.md`, Corrections of this date): a small unit east of the line 267-317 px south of each MA copy's force pad (north of it for m11-m13), x 2664-2760, fourteen places; at y 10300-10380 and 11540-11640 nothing but the line is drawn; four thin metals across the detour's rows (x 2320-2465 at y 13850, two at y 14785); the wide rail x 2608-2658 at y 13850 (`bl0` draws it from y 14560) and its L-shaped arm y 18777-18822 below MA13.
+
+## 2026-12-10 16:34 UTC  Refresh
+
+The twenty-second refresh (run by an agent the coordinating session started, on Fable 5.2; coordination, no tracing),
+the first since 2026-12-01 21:56 UTC: it takes in `eof` runs 87-131, `tl5` run 7 and `mra` run 7. Active claim: `eof`
+(mattgodbolt; the package is closed, the claim his to release). **One handoff waits and was not applied here**:
+`handoffs/mra-20261210-155809-8da8eec.md` (the coordinator's follow-up; only its request "for the refresh", the
+`_mb` names, was taken). Nothing was pushed by anyone else while it ran: every push was a fast-forward.
+
+Renames, in four commits, each checked with `tools/names.py compare` against a snapshot taken before the first (16
+nets renamed in all, only names changed; `tools/unsure.py --equations` before and after is the same file). Before each
+rename the sentences that named two names of one net were reworded so that none reads "A is A" (the old wire is
+described: "the wire `bc2` called w15565", "the bus line y 17866", "the pass-gate line of `c4l`", "the latch's
+clocked clear line"). Old names are under the glossary's Former names.
+
+- The counter cell's node b, vss in all 28 bits by the buried contact of its poly's leg (`mra` run 7, G5): the label `{}_mb` of cell `mra_col4` and the 28 `@alias vss <bit>_mb` lines are taken out of `trace/mra.txt` (`hc0_mb`..`hc7_mb`, `rc0_mb`..`rc6_mb`, `hsw0_mb`..`hsw3_mb`, `sl0_mb`..`sl4_mb`, `c4l0_mb`..`c4l3_mb` -> vss).
+- The reset copy `rst_c` (`eof` runs 98, 99, 108; firm, no uncertain item): `bc2_w15565` -> `rst_c`, `eof_w13913` -> `rst_c`, `eof_w13436` -> `rst_c`, `c4l_gab` -> `rst_c`, `tc2_sr_c` -> `rst_c`.
+- The bottom-centre logic (`eof` runs 106-127; the two decode lines and `bc1_g6_in` firm since the `?M` of runs 128-129 were re-read): `bc2_m15997` -> `eof_w16040`, `bc2_w15432` -> `eof_w16040`, `eof_w17866` -> `eof_w16040`, `bc2_m16130` -> `lc2_w8907`, `eof_w16259` -> `lc2_w8907`, `bc2_m15867` -> `eof_w17000`, `bc2_p15781` -> `eof_w16560`, `eof_w16604` -> `ck_out`, `eof_w17040` -> `bc1_g6_in`, `eof_w17207` -> `bc1_dec01_n`, `eof_w17212` -> `bc1_dec10_n`.
+- Two matches at the latches they feed, and `tr1`'s row (`eof` runs 88, 93, 101, 105, 124): `bc2_w15388` -> `rc_eq_r6`, `cdp1_lw1` -> `hsw_eq_r3`, `tr1_w12135` -> `c4l_l3`, `eof_w12872` -> `tr1_w12220`, `eof_w13088` -> `tr1_w12220`, `eof_w13133` -> `tr1_w12090`, `eof_w14953` -> `tl4_w5068`.
+
+Glossary: the row of `*_mb` is folded into `*_m`'s; the rows that were headed by a renamed name are headed by the
+net's name with its place ("`rst_c` (in `tr1`'s row)", "`rst_c` (at `tc2`'s latch)", "`hsw_eq_r3` (at `tc2`'s
+latch)", "`ck_out` (at the fourth latch)", "`lc2_w8907` (at the third latch)", "`eof_w16560` (at `bc2`'s NOR)",
+"`tl4_w5068` (in the top-right logic's row)", "`tr1_w12220` / `tr1_w12090` (at `tr1`'s cell 2)"); the rows
+`bc2_m#` and the pattern `cdp1_lw#` are removed (no net left under them); the row of the pass-gate lines is
+`sl_gab`'s alone. Three lines of the glossary carry the words "old name" or "former name" and are passed over by
+`tools/rename.py`: they were renamed by hand. The Corrections paragraphs on the 4-bit counter's pass-gate line in the
+notes of `tcw`, `ur`, `tl3`, `tl4`, `tl5` and three sentences of `notes/operation.md` said "`_m` and `_mb` are joined
+only in reset" and say that the reset pulls `_m` to vss (the handoff's correction, made where the sentence was
+reworded anyway; the same sentence in `notes/blocks/eof.md` (run 81), `notes/blocks/wl.md` and the glossary's row of
+`rst_cnt` is left for the handoff pass).
+
+**Left unrenamed on purpose**, each for a reason:
+
+- **`sl_gab` and `cdp2_w6845` (with `rst_b`), which the handoff pass of 12:40 UTC listed for this refresh.**
+  `names.py candidates` has the net in section 2 (the command's rule: never section 2). `tools/unsure.py` shows why
+  and how far: the three names `rst_b`, `sl_gab`, `cdp2_w6845` are in one piece without the uncertain items, and only
+  `cdp2_w6845s` (behind `cdp2`'s `?M`) is in another. So the join the runs found is firm and the tool's list is
+  coarser than the pieces; an earlier refresh (2026-11-30) left two names of one firm piece for the same reason.
+  **For the owner**: whether names that share a firm piece are consolidated when the net has an uncertain branch
+  elsewhere (then also `eof_w11065` with `tc1_ns3`, `eof_w14566` with `tc1_o4020`, `eof_w14652` with `tc1_m7056`,
+  and the older `clk_p`, `cdp1_b#_b`, `cdp2_trk_s#`, `lc2_w9185` / `lc3_e9798`, `lc1_w7170`'s three, `tc1_a` /
+  `r9_b0_m6`), and `names.py candidates` changed to judge by piece.
+- `eof_w17517` (with `bc1_dec00_n`: three `?M` over boxes as wide as the metal between them), `cdp2_a_c_s1_q` (with
+  `tc2_sr_s`: AMB-075), `eof_w16432` / `h_eq_r0half_q_n` and the rest of section 2 (28 nets; 27 at the last refresh).
+- The template pin names and kept aliases, as before (`ar#_q`, `d#_in`, `hc#_tab`, `rc#_tab`, `cdp4_n_s#`,
+  `eof_mx*_s#`, `larr_h_s#`, `cdp4_a_s#`, `cdp1_fx_b`, `cdp1_fy_b`, `bc2_w17127`, `larr_cin_s10`), the supply
+  aliases `areg_rail_r` and `eof_r14900`, and the single-name latch outputs no run has named (`lc1_w7990`,
+  `tl3_w3373`, `tl5_w3680`: still the owner's to say).
+
+**Catch-up for branches in flight** (`eof`, any other): after merging main, run (pairs: old -> new) `tools/rename.py bc2_w15565 rst_c eof_w13913 rst_c eof_w13436 rst_c c4l_gab rst_c tc2_sr_c rst_c bc2_m15867 eof_w17000 bc2_m15997 eof_w16040 bc2_w15432 eof_w16040 eof_w17866 eof_w16040 bc2_m16130 lc2_w8907 eof_w16259 lc2_w8907 bc2_p15781 eof_w16560 eof_w16604 ck_out eof_w17040 bc1_g6_in eof_w17207 bc1_dec01_n eof_w17212 bc1_dec10_n bc2_w15388 rc_eq_r6 cdp1_lw1 hsw_eq_r3 tr1_w12135 c4l_l3 eof_w12872 tr1_w12220 eof_w13088 tr1_w12220 eof_w13133 tr1_w12090 eof_w14953 tl4_w5068` (-> the nets above),
+then check that no `@alias` line aliases a name to itself, drop any label `<bit>_mb` and any `@alias vss <bit>_mb`
+line the branch still has, and take this journal's, the master list's and the glossary's rename records from main as
+they stand. A branch older than 2026-12-01 runs the commands of the entry of 2026-12-01 21:56 UTC first.
+
+`notes/operation.md`: header (2026-12-10; 2,474 nets, 5,101 transistors; twenty-second refresh); **1,203 of 1,538
+equations firm** (1,169 of 1,497 at the last refresh). Against that refresh's equations (extracted again from a4632880
+in a temporary worktree, the renames applied to them): 42 are new (5 firm: `vsync_drv_in` = NOT `eof_w14708`,
+`hsync_drv_in` and its inverse, `wl_h0` = NOT `tc2_sr_q`, `eof_w15988`), one is gone under its name (`cdp2_a_c_s1_q`,
+now `tc2_sr_s`), 30 changed from marked to firm (the 28 copies of `_d` = NOT `_m_n` and `hc_lo4_set`, `mra` run 7;
+`eof_w17345`), none stopped being firm, and the 28 copies of `_nx_g` say more (one more path to vss, the master
+clock AND the reset line; firm). The rows on those were written on the branches; the equations cited in what this
+refresh changed were checked against `tools/unsure.py --equations`. Changed by the refresh:
+
+- **The two corrections the entry of 2026-12-02 left for it.** `tl4_w4068` is high for the one clock of the late
+  step pulse and low at rest and in reset (the page had it the other way round); checked again here from the printed
+  equations (at rest and in reset `rst_lat` is high, so latch B's `lc1_w7733` is high, latch D's `lc1_w7040` low,
+  `tl3_w3982` low, latch C's `lc2_w8822` high; not simulated). With it: `tl4`'s latch is open only during the late
+  step pulse, and `rcs_bc3460` can be high only during it. And `tl4_w4025` = NOT `tl4_w5068` (firm) is no longer
+  listed as open. The same backwards sentence was looked for in the glossary and in the notes of `eof`, `tl4`, `tl5`,
+  `lc1`, `lc2`, `tl1` and not found.
+- "Not established at all": VSYNC's wires are drawn from R7's match to the pre-driver (it said "only a first step
+  is traced"); DISPTMG's three terms each end on a latch pair and one decode line of R8's bits 5,4; of the six
+  decode lines all are followed to what they gate (it said only `bc1_dec01_n`).
+- The counter cell: the open question on reset and the two rows that name the line of `rst_cnt` say that the pass
+  transistor pulls `_m` to vss. `eof_w17345` is firm. Closing ranges: AMB-001 to AMB-075, R1-R70 (R71 is the `mra`
+  handoff's proposal, not yet in the list).
+
+`out/` rebuilt: 2,474 nets, 5,101 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins,
+1,171 floor-plan blocks (299 labels in place, 872 numbered). Three route lines of `floorplan.d/eof.txt` whose
+labels held a renamed name are reworded. Crops of the bottom-centre logic and of the band round the HSYNC latch
+(`cache/scratch/refresh/fp22_bc.png`, `fp22_tc2.png`) show no misplaced block. Coverage: 74.9% traced; in some
+package region 99.9%; untraced and in no Queue row 0.4%. `tools/signals.py`: 2,119 named nets, 0 not in the
+glossary; `tools/signals.py --docs`: no former names in the documents. `tools/ports.py`: 807 meetings, 545 ports
+without a partner (as before). The cost report was regenerated.
+
+**Progress line** (`tools/progress.py --append`, `notes/progress.tsv`), the handoff pass's and this pass's:
+
+```
+utc               commit    transistors  nets  errors  warnings  firm  equations  uncertain  open_ends  undriven  rereads_open  rereads  queue_open  queue  handoffs  cost
+2026-12-10 12:43  aafd1c25  5101         2502  0       0         1174  1538       1018       96         57        63            70       33          40     0         9234
+2026-12-10 16:34  30b4d52e  5101         2474  0       0         1203  1538       931        96         57        63            70       32          40     1         9290
+```
+
+What moved between the two is `mra` run 7 (28 nets fewer: node b is vss; 29 more firm equations, 87 fewer uncertain items), not
+the refresh, which changes names and the page.
+
+**Not done, for the owner:**
+
+- The `mra` handoff (above): its status line, R71, the note on AMB-002, the corrections to `eof.md`, `wl.md` and
+  the glossary's row of `rst_cnt`.
+- The question on names that share a firm piece (`sl_gab` / `cdp2_w6845` / `rst_b` first).
+- **Old run texts were not all read.** Where an older text uses the pass-gate line's former label for "the line
+  that has no driver", or a former label of `bc2` for a wire "not yet followed", it now reads the net's name; the
+  Corrections sections of the blocks say which is which. The journal's own lines before today were renamed by the
+  tool as always (lines with a rename arrow are kept).
+- The master list's `rename` row is about 1,200 characters (the renames listed pair by pair); rows touched by the
+  renames were not cut.
+
+Commits: 9ebb9abf (`_mb`), 68b81cce (`rst_c`), 21d32117 (the bottom-centre logic), a620c736 (the matches and
+`tr1`'s row), 10a83503 (the rename row), aae42ebc (`operation.md`), 30b4d52e (`out/`, cost report), and this entry
+with `notes/progress.tsv`.
