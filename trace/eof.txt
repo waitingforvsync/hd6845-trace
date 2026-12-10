@@ -8542,6 +8542,10 @@ M 8795,15833 y14868 w=14
 # 14846 8790 14894 3 --acid; px.py row 14869 8484 8812 4; r127_n1.png 3.5x three shots, r127_n2.png 8x)
 # onto bc1's end of bc1_dec10_n (P 8090,14913 x8210 y14870 x8500 w=20). Nothing else leaves the pad
 # (textmap.py 8764 14834 8842 14904 3 --acid).
+# Review round 150: inside the band's west edge bar (x 8504-8510) chip 1's stripped shots do NOT show the
+# poly (clean shot neutral, fringed shot black; chip 2's red). The row is taken through the 6 px on the
+# bar running on north over field (the band's edge, not a gap), the row's edge lines at the same y on
+# both sides (px.py col 8492, col 8520) and the orange hue inside the bar in both metal shots: notes.
 P 8494,14860:8782,14879
 P 8776,14853:8812,14885
 C 8792,14870

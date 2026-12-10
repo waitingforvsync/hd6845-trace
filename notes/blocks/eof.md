@@ -200,6 +200,9 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   equations, not simulated). The wire has no uncertain item (the seven dark stretches of the thin metal are
   drawn plain by its own edge lines; run 21's `?M` on the track x 9099 was re-read and is plain); the equation
   is marked by `nor17`'s tie as before. Ambiguity 360 for what is read as no contact at the boxes.
+- Review of run 127: round 150 (full: no findings that change a connection; two corrections to the notes: chip
+  1's stripped shots do not show the poly inside the band's west edge bar (8504-8510, 14860-14879), and X's
+  gate A row was missing from the crossings named).
 - Full extraction with run 127: 2,497 nets, 5,094 transistors, 0 errors, 0 warnings; 1,172 of 1,537 equations
   firm; 1,039 uncertain items.
 
@@ -11452,6 +11455,18 @@ y14868 w=14`. What shows it is one metal:
   `tools/eof_vstrip.py 8795 14800 15900 8`); both edge lines are found there, and the clean shot has tan
   (diffusion under metal) west of the edge and a pink strip x 8800-8808 (field under the metal's margin) east
   of it (`r127_s1.png`, `r127_o3.png`).
+- **The fourteen polys under it** (listed after review round 150, which found X's gate A row missing from
+  what was named): nine gate rows, at y 14990-15010 (U), 15163-15187 and 15204-15228 (V's rows A and B),
+  15251-15270, 15335-15355 and 15378-15398 (W's), 15466-15486 (X's gate A), 15683-15702 and 15772-15790 (Y's),
+  and the five output polys inside the boxes (below). No contact at a gate row: on each, chip 2 has both edge
+  lines on every row and a spacing of 20-24, chip 1 a spacing of 19-23 but for 5 rows of 25 at y 15157-15193
+  (`eof_edgepair.py 8784 8806 Y0 Y1 --brief` over each row with 6 px either side); the four rows outside the
+  strip (y 15000, 15476, 15692, 15781) are solid salmon under the body in both chip-1 stripped shots (clean
+  shot 212-230 / 161-176 / 110-126 at x 8790-8800) with `eof_cchk.py`'s hole number +26 to +36 (the two pads:
+  -20 and -27); the five on the strip (y 15175, 15216, 15260, 15345, 15388) have the strip's lengthwise edge
+  line under the body's middle (clean shot 89-98 / 50-58 / 32-38 at x 8795, tan west and salmon east of it),
+  the same on the rows and between them, and no bright centre (`eof_cchk.py`: 100-132 in chip 2, 91-113 in
+  chip 1; hole number -11 to -16, that line).
 
 **The seven dark stretches** (`tools/tl3_thin.py 8788 8802 14885 15810 --thr 176 --min 8`: dark in both metal
 shots for 14 px or more, the pieces over one box taken as one), each re-read by trap 27 (`tools/eof_r127_w.py`,
@@ -11493,9 +11508,20 @@ with its two edge lines y 14858-14861 and y 14876-14879 in both metal shots at e
 `8708`, `8716`); chip 2's stripped shot is neutral on the row at x 8711-8720 (interference fringes round
 (8727,14885), under the wide metal: trap 5). The band has no contact on the row: bright through over it, no
 ring (`r127_n1.png`, 3.5x, three shots; `r127_n2.png`, 8x, both metal shots: a notch 10 px long in the row's
-north edge line at (8690,14862), nothing in the clean shot there). The dark bars across the row at x 8504-8508
-and x 8732-8736 are the band's two ends (its edge line in the metal shots; the stripped shots have poly colour
-through both).
+north edge line at (8690,14862), nothing in the clean shot there). The dark bars across the row at x 8504-8510
+and x 8732-8738 are the band's two ends (its edge line in the metal shots). At the east bar the clean shot has
+the row's salmon through (207-219 / 160-169 / 106-111 at x 8732-8734). **At the west bar chip 1's stripped
+shots do not show the poly** (corrected after review round 150; the sentence here said both stripped shots had
+poly colour through both bars): the clean shot is neutral in the bar on the row (140/140/96 and 105/110/90 at
+x 8504-8506, y 14866; 96-112 / 99-114 / 80-90 down `px.py col 8506 14860 14876`), chip 1's fringed shot black
+(21/26/21, 16/15/17), and only chip 2's stripped shot is red there (88/53/27, 83/27/19), beside the band's
+ghost. That the row goes through the 6 px of the bar onto `bc1`'s end rests on: the bar is the band's west
+edge line and runs on north over the field (x 8504-8510, y 14840-14858: `px.py col 8506 14840 14900 4`), so
+it is not a gap of the row's own; the row's two edge lines stand at the same y on both sides of it (y 14858-
+14860 and 14878-14882: `px.py col 8492` and `col 8520 14852 14886 2 acid1b,acid`); and both metal shots keep
+the poly's orange hue inside the bar on the row (chip 1: 74-102 / 44-46 / 21-32 at y 14864-14872 against
+76/65/43 on the field at y 14852; chip 2: 68-86 / 48-49 / 17-20 against 89/70/32). Not seen: poly colour inside
+the bar in a chip-1 stripped shot.
 
 **Re-read: run 21's `?M` on the track x 9099 (y 16666-16718), now plain.** With the pieces above the net's two
 parts were joined only through this stretch (`tools/unsure.py --names bc1_dec10_n`), where the track lies with
@@ -22185,6 +22211,64 @@ After the fix: `tools/t.sh eof sameconn.py f330e43e`: `connections identical`;
 `.venv/bin/python tools/sameconn.py f330e43e`: `connections identical`.
 
 Round 149: no findings that change a connection.
+
+### Round 150 (full review; run 127: pieces `p15822`, `dec10`, `r14870` and the re-read on the track x 9099)
+
+2026-12-09 20:48 -0600. A fresh agent (Claude Fable 5.2), at commit 5e2574c1, images in
+`cache/scratch/eof/review-150/` (21). Told to suspect: a real contact of the thin metal on one of the five
+output boxes (above all X's and U's bright centres), on the diffusion strip or on a poly row; a break in one of
+the seven dark stretches, a pad or tap in the half-dim stretch y 15120-15424, an arm from a flank; whether the
+metal ends on each end pad (the arm from the west, the corner as a T, the north pad all round); in `r14870` a
+break under the VSS band, at its two end bars or in the open gap, a contact of the band onto the row (the
+notch (8690,14862)), whether the row at x 8500 is `bc1`'s poly, a second poly on the pad; in `p15822` a
+contact at the three tracks, a break, a second poly; the track x 9099 as one metal through y 16666-16718 and
+the green under its west part as a hole.
+
+What it checked and found correct: both end pads are real contacts, with no second poly and no other metal;
+the arm reaches the south pad from the west only, the corner is not a T, the north pad's metal comes from the
+south (`b1`, `b2`, `n1`, `n2.png`). The thin metal is one: the edge-pair counts reproduced; the ghost lines
+of chip 2's stripped shot are missing on only 3 of the 906 rows; the clean shot's east strip has no gap over
+6 px at V, W, Y and the two strip stretches; no arm; no widening (`s0`-`s2.png`). No contact at the boxes U-Y:
+the clean shot's interiors are alike at all five; W's and Y's are as green as the north pad's hole, so the
+colour does not mark a hole; in chip 1's fringed shot X and U are the reddest (red minus green +30 to +46
+against -37 to -54 in the pads' holes); chip 2's stripped shot is green at Y as well as at X and bright yellow
+in the pads' holes; chip 2's east line stays at x 8805-8806 over X (`t1`, `bX1`, `bX2`, `bU1.png`). On the
+diffusion strip and at the row crossings the green is the edge line only, 2-11 px (`eof_greenw.py`, both
+chip-1 shots). The row y 14869 is one poly x 8480-8782 with no hole under the band, the notch and the dull
+zone included, and no branch (`eof_tee.py`). The row y 15822 is continuous, with no hole at x 8880, 8925 or
+8968. The track x 9099 at y 16666-16718: chip 2's body is bright through (153-221), the clean shot's east
+strip pink through, the green lobe mirrored under the track x 9056 and solid orange in chip 1's fringed shot
+(`c1`, `c2.png`). The full extraction (2,497 nets, 0 errors); `bc1_dec10_n` has one driver and one gate.
+
+Findings (neither changes a connection or the geometry; both are corrections to what was written):
+
+1. **The west bar (8504-8510, 14860-14879): chip 1's stripped shots do not show the poly there**, and the
+   notes said "the stripped shots have poly colour through both" bars. The clean shot is neutral at
+   (8504-8506, 14866) (140/140/96, 105/110/90), chip 1's fringed shot black; only chip 2's stripped shot is red,
+   beside the band's ghost. The reviewer holds the join to `bc1`'s end on other evidence: the bar is 6 px wide
+   and runs on north over the field (the band's edge: `w1`, `w2.png`, 6x); the row's edge lines at y 14858-
+   14860 and 14878-14882 stand on both sides of it (`px.py col 8492`, `col 8520`); chip 1's metal shot keeps
+   an orange hue in the bar over the row (85/48/19) against 76/65/43 over the field at y 14852. Checked:
+   `px.py row 14866 8496 8516 2 acid1b,acid1,acid,metal1` (its numbers), `px.py col 8506 14840 14900 4
+   metal,metal1,acid1b` (the bar from y 14840; neutral on the row, pink north of it; orange in both metal
+   shots on the row), `px.py col 8492` and `col 8520` (the edge lines). Confirmed; the sentence in "Run 127",
+   piece `r14870`, is corrected and says what is not seen, and the trace file's comment says the same.
+2. **X's gate A row (y 15466-15486) was not among the crossings named**; the reviewer counts fourteen polys
+   under the metal, none with a contact. Checked: the drawn poly under x 8788-8802, y 14890-15806 is nine gate
+   rows and the five output polys; `px.py row 15476 8776 8812 2` (solid salmon in both chip-1 stripped shots),
+   `eof_edgepair.py 8784 8806 15460 15492 --brief` (both lines on 33 of 33 rows in each chip, spacing 20-24),
+   `eof_cchk.py 8795,15476` (+26: no hole), and the same three at the other eight rows. Confirmed (the row was
+   drawn by run 122 and is under the metal as drawn; only the list lacked it); "Run 127", piece `dec10`, now
+   lists the fourteen with the numbers.
+
+What it could not check: a contact at X or U by a copy free of metal (none exists; Ambiguity 360 stands); the
+poly under the 6-8 px end bars of the band; a metal break shorter than about 10 px inside a box's outline;
+chip 1's metal at x 9099 (the blemish); chip 2's stripped shot under the band's corner (fringes).
+
+No geometry changed (one comment in `trace/eof.txt`). `tools/t.sh eof sameconn.py 5e2574c1`: `connections
+identical`; `.venv/bin/python tools/sameconn.py 5e2574c1`: `connections identical`.
+
+Round 150: no findings that change a connection.
 
 ## Not done
 
