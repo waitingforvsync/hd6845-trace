@@ -8296,7 +8296,7 @@ C 8534,15736 s=24x30
 M 8534,15706 y15766 w=48             # R2 (bc1's M 8534,14990 y16300 w=48), the piece over this VCC box
 N M 8534,15720 vcc
 P 8600,15703:8634,15802              # the plate: a poly across the strip (channel 34 long, 36 wide)
-?D 8636,15752:8660,15806             # the tail down from the strip under the thin metal
+?D 8636,15752:8672,15806             # the tail down from the strip under the thin metal and in the open gap east of it (to the edge line x 8673-8680; review round 149)
 ?B 8615,15776:8660,15808             # the tie: plate to node (heavy box at the plate's south end)
 D 8738,15724:8762,15754              # the node east of the rail
 D 8738,15655:8766,15830              # the rail's diffusion on east through the gap to the edge line at x 8766-8770 (px.py rows 15670, 15692, 15735,

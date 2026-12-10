@@ -189,6 +189,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   NOR(`eof_w17430`, `bc1_dec00_n`) = `eof_w16000` AND (bits 5,4 = 0,0): with no skew DISPTMG takes the first latch
   pair's data directly (by the equations, not simulated). Marked: the units' ties as before, and three `?M` where
   the metal crosses a box as wide as itself (Ambiguity 359); eleven other dark stretches are drawn plain.
+- Review of run 126: round 149 (full: no findings that change a connection; unit Y's tail widened 12 px).
 - Full extraction with run 126: 2,498 nets, 5,094 transistors, 0 errors, 0 warnings; 1,172 of 1,537 equations
   firm; 1,040 uncertain items.
 
@@ -21985,6 +21986,48 @@ port (over `u6`'s tie box it is dark for 36 px in both metal shots: Ambiguity 35
 21's `?M` stretches over the boxes.
 
 Round 148: no findings that change a connection.
+
+### Round 149 (full review; run 126: piece `dec00`)
+
+2026-12-09 20:00 -0600. A fresh agent (Claude Fable 5.2), at commit f330e43e, images in
+`cache/scratch/eof/review-149/` (23). Told to suspect: a real contact (a tap) on a box or a poly row the metal
+crosses, above all the bright spot over V's tie box (8641,15177); a break inside a stretch drawn plain, above
+all the two latch node boxes and the narrow body at y 15699-15815; a step or a turn; the joins at `bc1`'s end
+and at the stub; the pad (8642,14910) and `bc1`'s plain stretch over U's tie box.
+
+What it checked: the two edge lines over all 2,606 rows y 14935-17540 (longest run with neither in either
+metal shot 5 rows, y 17191-17195; lines steady at x 8632-8633 and 8654); no arm (`eof_marm.py`); V's box beside
+the real pad (8592,15168) (`k_v_wide.png`: the pad has a green hole with a pit, V's box a cream interior with
+none); the green at U's and X's boxes (an east-rim gradient, as at `tl5`'s reviewed pass-over copy (5023-5055,
+3830-3854)); the other boxes (no bright centre) and every poly row and plate (solid salmon under the metal);
+the `--own` counts (reproduced); the two latch node boxes (chip 2 also bright at both centres, red 200 and 194
+against 123-131 on uncovered copies; chip 1's fringed shot has both margin lines on 39 of 39 rows at `l16`'s);
+chip 1's dark stretch y 16737-16752 (a blemish: chip 2 bright, the clean shot protected); both end pads (real
+contacts; bare ground between the top pad and the bus line, y 14886-14892, and between the bottom pad and the
+metal south of it, y 17584-17590); the joins at y 15050-15060 and 17520-17526; the extraction and
+`tools/unsure.py`.
+
+Findings:
+
+1. **Unit Y's tail is about 12 px too narrow** (run 122's `?D 8636,15752:8660,15806`, not this piece's): in the
+   open gap east of the thin metal, x 8659-8672, y 15757-15806 is diffusion and was undrawn. **Geometry only**
+   (the same node). Checked: `px.py col 8664 15716 15836 6 acid,metal,acid1b` (chip 2's stripped shot red minus
+   green 21-40 there, 15-25 on the drawn node strip, -5 to 6 on the field south of y 15812; chip 2's metal shot
+   blue 82-89), `px.py row 15796 8652 8700 3` and `row 15762` (the strip x 8660-8671 between the metal's edge
+   line and a dark line x 8673-8680; pink field under the rail's margin x 8682-8691 beyond). Confirmed and
+   fixed: `?D 8636,15752:8672,15806`.
+
+Not findings, recorded: X's stretch shows the same picture as U's and the two node boxes and "could be plain
+by the same argument"; kept `?M` (no control of its build). V's and y 17203-17246 "rightly `?M`".
+
+What it could not check: a break inside the outline bars of the boxes as wide as the metal (Ambiguity 359
+stands); chip 1's fringed shot at Y's tie and `l15`'s node box (a dirt blot, y 15800-15900); holes in chip 2's
+stripped shot (fringed green under the whole metal); the units' own `?B` ties (not re-reviewed).
+
+After the fix: `tools/t.sh eof sameconn.py f330e43e`: `connections identical`;
+`.venv/bin/python tools/sameconn.py f330e43e`: `connections identical`.
+
+Round 149: no findings that change a connection.
 
 ## Not done
 
