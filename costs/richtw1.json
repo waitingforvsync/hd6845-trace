@@ -1,26 +1,26 @@
 {
  "who": "richtw1",
- "generated": "2026-12-10T12:46:51+00:00",
+ "generated": "2026-12-10T14:54:35+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 16769,
+ "responses": 16973,
  "first": "2026-11-14T17:52:50.853000+00:00",
- "last": "2026-12-10T12:46:22.881000+00:00",
- "total_cost": 2626.54,
- "review_cost": 389.52,
+ "last": "2026-12-10T14:54:23.309000+00:00",
+ "total_cost": 2661.33,
+ "review_cost": 407.04,
  "tokens": {
-  "input": 34024,
-  "output": 20691144,
-  "cache_write_5m": 41917955,
-  "cache_write_1h": 34576755,
-  "cache_read": 4412346155
+  "input": 34436,
+  "output": 21024477,
+  "cache_write_5m": 42495483,
+  "cache_write_1h": 34975779,
+  "cache_read": 4458789701
  },
  "by_model": {
   "claude-fable-5-2": {
-   "cost": 2506.31,
-   "responses": 15779
+   "cost": 2541.1,
+   "responses": 15983
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -37,11 +37,11 @@
  },
  "by_package": {
   "(coordination)": {
-   "cost": 816.99,
+   "cost": 819.2,
    "review_cost": 6.53,
-   "responses": 5089,
+   "responses": 5097,
    "models": {
-    "claude-fable-5-2": 4100,
+    "claude-fable-5-2": 4108,
     "<synthetic>": 19,
     "claude-opus-5-5": 962,
     "claude-haiku-5-5": 8
@@ -64,20 +64,20 @@
     "<synthetic>": 1
    }
   },
+  "mra": {
+   "cost": 157.74,
+   "review_cost": 42.87,
+   "responses": 1045,
+   "models": {
+    "claude-fable-5-2": 1045
+   }
+  },
   "tla": {
    "cost": 133.59,
    "review_cost": 16.62,
    "responses": 625,
    "models": {
     "claude-fable-5-2": 625
-   }
-  },
-  "mra": {
-   "cost": 125.17,
-   "review_cost": 25.35,
-   "responses": 849,
-   "models": {
-    "claude-fable-5-2": 849
    }
   },
   "trunks": {
@@ -496,7 +496,7 @@
   "2026-11-30": 339.3,
   "2026-12-01": 128.79,
   "2026-12-02": 25.07,
-  "2026-12-10": 10.71
+  "2026-12-10": 45.5
  },
  "excused": {
   "msg_011ChQTNrjx6BCpr52cKA3w4": "eof run 72: one read-only measurement on Opus 5.5 after a reviewer returned; repeated on Fable 5.2",
