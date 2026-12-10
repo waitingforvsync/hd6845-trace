@@ -136,7 +136,18 @@ reads the guide and calibrates its eye on the colours before it looks at anythin
 reviewer used about 250,000 tokens on a three-transistor NOR. Measured on 2026-11-30 over ten
 rounds of one small piece each (a wire, or a few transistors): a round cost about 27 dollars
 at API prices whatever the size of the piece, 53% of it the review, 37% the tracing, the rest
-reading in and the merge. So a round of small pieces is a batch with one full review:
+reading in and the merge. So work is taken **by region, in pieces as large as a review can
+hold** (user, 2026-12-10, after `eof`: 131 runs of one wire or one unit each, 54 transistors in
+its last 24 runs, every run starting cold in a new place):
+
+- **a gate group** is the normal piece in random logic: every unit between two rails, or one
+  column of a block, with the wires between its units, surveyed once (`tools/undrawn.py`,
+  `tools/railprof.py`) and drawn whole before the review: up to about 30 transistors. A wire that
+  leaves the group ends as a port; its far end belongs to the group it reaches. A group of more
+  than about a dozen transistors has its full review in two halves: two reviewers at once, each
+  on one half of the region with its own image budget, counted as one round.
+
+Pieces smaller than a group are a batch with one full review:
 
 - **small cells of the same build** (the same kind of gate in one column or row, read by the
   same method): at most three pieces and about a dozen transistors in one review;
@@ -146,9 +157,8 @@ reading in and the merge. So a round of small pieces is a batch with one full re
   wire against the photos by itself.
 
 Each piece is still shipped to the branch as it is finished; only the review and the merge
-wait. The one brief lists every piece: its region, its claims, and its own suspicions. Do not
-batch a cell whose reading another cell's depends on (review the first before copying it), or
-a piece large enough to fill a review by itself. Stop a batch at once when a piece shows the
+wait. The one brief lists every piece: its region, its claims, and its own suspicions. A cell
+master that will be placed as copies is reviewed before the copies are placed. Stop a batch at once when a piece shows the
 trace contradicting itself, and review and merge what there is. Do not hold finished pieces
 back at the end of a session to fill a batch.
 
@@ -270,9 +280,16 @@ pull request template below). It goes to `handoffs/` on main, and the coordinato
 when next on; nothing waits for that. In the same commit your claim is either kept
 (`--continue`: you carry on with this package soon, e.g. the next round of a loop) or released
 (the package is finished, or you are stopping; the rest is free to take from the notes' Not
-done list). A package is often done in several merges this way. Right after a merge and
-handoff is the point to compact a long session or start a fresh one: everything is in the
-notes, the trace and the handoff, and nothing is half-drawn.
+done list). A package is often done in several merges this way.
+
+**One handoff for a session (or an agent's run), not one for each merge** (user, 2026-12-10:
+twenty-four handoffs of `eof` waited for one coordinator pass, each status line replacing the
+one before). Each batch is merged through the gate and pushed as it passes its review; the
+tracer keeps what it has for the coordinator in a running file and runs `tools/claim.py done`
+once, when it stops: the package or its group finished, its context filling, the session over,
+or the claim released. An agent's run is one group or up to three batches. Right after a merge
+is the point to compact a long session or start a fresh one: everything is in the notes and
+the trace, and nothing is half-drawn.
 
 Without write access, or for work that needs discussion first, open a pull request
 instead. Run, on your branch, after merging main:

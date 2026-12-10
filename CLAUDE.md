@@ -23,16 +23,17 @@ access: typed, or invoked through the Skill tool by an agent started for one run
    touching only your own files (among them `ports.d/PREFIX.txt`, the package's ports, which
    `tools/ports.py` joins up); ship each finished piece with `tools/ship.sh`.
 4. Read `notes/tracing-guide.md` before tracing; follow it.
-5. **Independent review** against the photos by a fresh reviewer agent: one full review (two
-   or three small cells of the same build share it, and so do up to five wiring pieces or
-   re-reads: a round of small pieces is a batch), then short fix checks of only what
+5. **Independent review** against the photos by a fresh reviewer agent: one full review (of a
+   whole gate group, in two halves by two reviewers when it has more than about a dozen
+   transistors; two or three small cells of the same build share one, and so do up to five
+   wiring pieces or re-reads: a round of small pieces is a batch), then short fix checks of only what
    changed, at most three rounds in all; only findings that change a connection count against
    that limit (geometry-only ones are fixed and shown harmless with `tools/sameconn.py`);
    recorded in the block notes.
 6. Merge main into the branch, pass `tools/mergecheck.py PREFIX` (run it unpiped, read `PASS`, and only
-   then push, in a separate command: a pipe such as `| tail` hides a failing gate from `&&`), push to main, and hand
-   off with `tools/claim.py done` (proposals for the coordinator's files go there, not in
-   those files). Without write access: a pull request with the template instead.
+   then push, in a separate command: a pipe such as `| tail` hides a failing gate from `&&`), push to main, go on
+   with the next piece, and hand off with `tools/claim.py done` once, when you stop (proposals for the
+   coordinator's files go there, not in those files). Without write access: a pull request with the template instead.
 
 ## Standing rules from the user
 
@@ -46,6 +47,13 @@ access: typed, or invoked through the Skill tool by an agent started for one run
   (`.claude/settings.local.json`).
   Work merged anyway from another model (dp111's Opus pieces, 2026-11-18) stays on main
   but gets a Fable review (re-read item R31); no more such merges (user, 2026-11-18).
+
+- **Trace by region, in bigger pieces** (user, 2026-12-10, on Matt Godbolt's "the eof thing is
+  splintering into tiny pieces ... 130+ iterations"): the follow-task package `eof` is closed and
+  what it left is in the rows of the regions it lies in; a piece in random logic is a whole gate
+  group, surveyed once and drawn before its review (about 30 transistors, the full review in two
+  halves); a wire that leaves a group ends as a port; and a session hands off once, when it
+  stops, not after each merge. `/trace6845` steps 5, 6 and 8; `notes/workflow.md`.
 
 - Trace independently. Do not open Lance Ewing's HD6845 reverse-engineering work (on
   GitHub) or any other 6845 netlist/schematic effort until our own trace of the

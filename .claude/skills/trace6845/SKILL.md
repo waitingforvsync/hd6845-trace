@@ -31,9 +31,9 @@ started for one run. The steps are the same. For an agent:
   says to stop and report, stop, and make the report your final message; where it says to ask,
   stop and report the question. Do not wait for an answer, and do not decide for them what these
   instructions leave to the user.
-- **One invocation is one run of one package**: as far as the handoff (step 8) and the report
-  (step 9), or a stop. Do not take a second package afterwards; whoever started you starts the
-  next run.
+- **One invocation is one run of one package**: one gate group, or up to three batches of small
+  pieces (step 5), each reviewed and merged, then one handoff (step 8) and the report (step 9),
+  or a stop. Do not take a second package afterwards; whoever started you starts the next run.
 
 **Starting an agent for it** (the coordinating session, a loop, a workflow): one fresh agent for
 each run, started with `model: "fable"` and without `isolation: "worktree"` (the run makes its
@@ -90,18 +90,25 @@ known about them.
 
 **If you already hold a claim** (`tools/claim.py list` shows you as Who), continue that package:
 its notes' Not done list is where to start, and steps 3 and 4 resume your claim and worktree.
-This is the normal case in a loop. Otherwise, if a PREFIX was given (typed after the command, or
+This is the normal case in a loop. One exception: if the package you hold is closed in the Queue
+(`tools/brief.py` marks its row `[done]`; `eof` since 2026-12-10), finish the review and merge of
+anything of it still on your branch, hand off, release the claim (`tools/claim.py release PREFIX
+--note "package closed"`) and choose again: what it left is in the rows of the regions it lies in.
+Otherwise, if a PREFIX was given (typed after the command, or
 passed as the skill's arguments by whoever started you), take that; if not, the first row of the **Queue** in
 `notes/work-packages.md` that:
 
 - is not claimed (`tools/claim.py list`), and whose region does not overlap a claim whose
   status is not "merged";
+- is not done or closed (`tools/brief.py` marks such a row `[done]`);
 - is tracing work: skip `rename` and `verification`, which are the coordinator's;
 - for a row of several parts (`tl1`-`tl6` "in six parts"): the lowest-numbered free part.
   Divide the row's region into that many equal strips across its longer side unless the
   row says otherwise; your region is your strip;
 - for a `(continue)` row or a `partial` package: the existing prefix, files and notes. Start
-  from the notes' "Not done" list. Do not survey again.
+  from the notes' "Not done" list. Do not survey again, unless the row says to survey first (the
+  notes are then older than what other packages drew in the region): that survey is the run's
+  first piece, and it rewrites the notes' Not done.
 
 Say which package you chose and why, in one line, and go on. Do not ask. Then:
 
@@ -174,7 +181,19 @@ tools/ship.sh "Subject" trace/PREFIX.txt notes/blocks/PREFIX.md floorplan.d/PREF
   exact, and go to step 6 with what is finished. Reviewed, finished pieces are worth
   merging; a half-drawn piece is not (leave it out of the trace and describe it in Not
   done).
-- **Small pieces: a round is a batch, with one review.** A full review has a large fixed cost
+- **Work by region, in pieces as large as a review can hold** (user, 2026-12-10). The normal
+  piece in random logic is a **gate group**: every unit between two rails, or one column of a
+  block, as the package's row names it, with the wires between its units. Survey it once
+  (`.venv/bin/python tools/undrawn.py X0 Y0 X1 Y1` shows where nothing is drawn yet, run without
+  `TRACE`; `tools/railprof.py` down each rail lists the gates under it), then draw all of it
+  before the review: up to about 30 transistors. Take a larger group in halves along a rail.
+  Do not stop after each unit, and do not follow a wire out of the group to draw one unit
+  somewhere else: a wire that leaves the group ends as a port, and its far end belongs to the
+  group it reaches. (Why: `eof` was 131 runs of one wire or one unit each, every one starting
+  cold in a new place with its own review, merge and handoff; runs 108-131 drew 54 transistors
+  in 24 runs.) Units of one build inside a group are each read in place and go to the review
+  together.
+- **Pieces smaller than a group are batched: a round is a batch, with one review.** A full review has a large fixed cost
   (reading the guide, calibrating colours): one reviewer used about 250,000 tokens to check a
   three-transistor NOR, and on 2026-11-30 ten rounds of one small piece each spent more than half
   of what they cost on review and a fifth on reading in. So trace several small pieces, shipping
@@ -187,12 +206,14 @@ tools/ship.sh "Subject" trace/PREFIX.txt notes/blocks/PREFIX.md floorplan.d/PREF
     wire leads to, then that driver's input): the reviewer checks each wire against the photos by
     itself, so a chain does not weaken the review.
 
-  Stop the batch sooner when you have used about 50 images (guide, section 12), and at once when
-  a piece shows the trace contradicting itself (a signal that could never change, two readings
-  that cannot both hold): review and merge what you have and say it in the report, so that the
-  next pieces are not built on it. Do not batch a *cell* whose reading the next cell's depends on
-  (review the first before copying it), or a piece big enough to fill a review by itself; and
-  never leave finished pieces unreviewed at the end of a session to fill a batch.
+  Stop a batch of small pieces sooner when you have used about 50 images (guide, section 12); a
+  group may take more (the survey and draft files carry it across a compaction), but stop adding
+  units when the review would not hold them. Stop at once when a piece shows the trace
+  contradicting itself (a signal that could never change, two readings that cannot both hold):
+  review and merge what you have and say it in the report, so that the next pieces are not built
+  on it. A **cell master** that will be placed as copies is the exception to batching: review it
+  before you place the copies (a misread master is copied with its error). Never leave finished
+  pieces unreviewed at the end of a session to fill a batch.
 - **Notes: the current state first, and short.** `notes/blocks/PREFIX.md` has one **Status**
   section at its top (what is traced and what is not, in a few lines) and one **Not done** section
   (what is left, with coordinates, and what to take next). **Rewrite both** at the end of the run
@@ -203,15 +224,16 @@ tools/ship.sh "Subject" trace/PREFIX.txt notes/blocks/PREFIX.md floorplan.d/PREF
   measurement), the equations, the ambiguities. It is not the story of how the piece was found. A
   reading of an earlier run that is now known to be wrong is corrected where it stands, with a
   dated line; it is not retold in the new section.
-- **When to compact or start a fresh session**: right after a merge and handoff (step 8),
-  when everything is in the notes, the trace and the handoff. Not in the middle of a piece.
+- **When to compact or start a fresh session**: right after a merge (step 7), when everything
+  is in the notes and the trace and the handoff's running file is on disk. Not in the middle of
+  a piece.
 
 ## 6. Independent review: one full round, then fix checks
 
 The review is required: it is what catches wrong connections, which cost far more later than a
 review costs now. It is kept proportionate: the first round reads the whole package (or the
-batch of small pieces, step 5), later rounds read only what changed. At most three rounds, and
-only findings that change a connection count against them (below).
+group or the batch of small pieces, step 5), later rounds read only what changed. At most three
+rounds, and only findings that change a connection count against them (below).
 
 Every round is **one fresh agent** (Agent tool, general-purpose, `model: "fable"`), started for
 that round only, by you whether you are a session or an agent yourself. Wait for its report and
@@ -220,6 +242,15 @@ an earlier reviewer's conclusions. Note the commit before each round (`git rev-p
 Each round has its own image folder, `cache/scratch/PREFIX/review-N/`: N is the next number
 not yet used in `cache/scratch/PREFIX/` (`ls -d cache/scratch/PREFIX/review-*`), counted
 through the whole package, not restarted for each run. Put that number in the brief.
+
+**A group of more than about a dozen transistors gets its full review in two halves**: two fresh
+agents started together, each with the round-1 brief below for one half of the group's region
+(split along a rail or between two units), its own round number and image folder, and the budget
+of about 40 images. Each brief lists the claims of its half and every wire that crosses the
+split, which both check where it crosses. Wait for both. Together they are one full review: they
+count once against the limit of three rounds, their findings are handled together, and the record ends with one
+verdict line under the higher number (`Round N+1: ...`), which speaks for both. A reviewer's
+image budget is what limits a review, so a group is not made larger than two halves can hold.
 
 **Round 1: full review.** Brief it with this, filled in (keep its first sentence as it is:
 `tools/costs.py` knows a reviewer by it):
@@ -396,13 +427,29 @@ If the push is rejected, main has moved: go back to the top of this step. **Neve
 or through `tools/claim.py`: a rejected push is how the repository keeps two merges from
 overwriting each other.
 
-## 8. Hand off to the coordinator
+**After the push: the next piece, or the handoff.** A merge is not the end of the run. Add what
+this batch gives the coordinator to do to the running file `cache/scratch/PREFIX/handoff.md`
+(step 8). Then, if you have room (a session: its context; an agent: this was not a whole group
+and it has merged fewer than three batches) and the package has more, go back to step 5 for the
+next piece in the same worktree, which has main merged in. Go on to step 8 when you stop.
 
-Write `cache/scratch/PREFIX/handoff.md` with these headings. It is a list of what the coordinator
-must do, each proposal written out once and in full; it does not repeat the notes:
+## 8. Hand off to the coordinator: once, when you stop
 
-- **Summary**: what is traced (transistors, nets), the main findings, each marked
-  traced or believed: at most about 150 words, pointing to the notes' sections for the rest.
+**One handoff for the session (an agent: for the run), covering every batch merged since your
+last one; not one for each merge** (user, 2026-12-10: twenty-four handoffs of `eof` waited for
+one coordinator pass, each status line replacing the one before). The batches are on main as
+they are merged, with the notes' Status and Not done current, so nobody waits for a handoff.
+You stop when the package or its group is finished, when your context is getting full, when the
+session ends, or when you release the claim. Never stop with merged work that has no handoff.
+
+`cache/scratch/PREFIX/handoff.md` is a running file: after each merge add that batch's proposals
+under the headings below; when you stop, make it one text (one Summary, one status line, each
+list merged, an empty heading left out) and send it. It is a list of what the coordinator must
+do, each proposal written out once and in full; it does not repeat the notes:
+
+- **Summary**: what is traced (transistors, nets), by batch in a line or two each, the main
+  findings, each marked traced or believed: at most about 150 words for one batch and 300 for
+  several, pointing to the notes' sections for the rest.
 - **Status line for the master list**: what the package is at now and what is left, in at most
   about 600 characters (about 150 if the package shares its row with others, as `tl1`-`tl6`
   do). It replaces the row's status; the runs' history is in your notes and in the journal,
@@ -421,11 +468,11 @@ must do, each proposal written out once and in full; it does not repeat the note
 tools/claim.py done PREFIX --merged $(git rev-parse HEAD) --handoff cache/scratch/PREFIX/handoff.md [--continue]
 ```
 
-This writes the handoff to `handoffs/` on main for the coordinator, who applies it whenever they
+`--merged` is your last merge. This writes the handoff to `handoffs/` on main for the coordinator, who applies it whenever they
 are next on; nothing waits for that. In the same commit it either **keeps your claim**
 (`--continue`) or **releases it**:
 
-- `--continue` when you will carry on with this package soon: the next round of a loop, or a
+- `--continue` when you will carry on with this package soon: the next run of a loop, or a
   session later today. The package's name stays yours, so nobody starts on it from under you.
 - No `--continue` when the package is finished, or you are stopping: the claim is released at
   once and anyone can take the rest from the notes' Not done list.

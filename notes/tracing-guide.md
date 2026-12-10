@@ -1293,8 +1293,8 @@ top), CLK, R/W, E, RS, CS bottom right, RES and LPSTB top. Table: `notes/pads.md
 - What a brief says "is known" about a block's structure is the coordinator's belief
   from a low-zoom look and may be wrong (one brief's "one unit per bit" was). Check
   it with one view before building on it.
-- **When to compact or start a fresh session: right after a merge and handoff.** Everything
-  is then in the notes, the trace and the handoff, and nothing is half-drawn. In the middle
+- **When to compact or start a fresh session: right after a merge.** Everything
+  is then in the notes and the trace (and the handoff's running file on disk), and nothing is half-drawn. In the middle
   of a piece a compaction loses the images and the reasoning; if one happens anyway, the
   survey and draft in `cache/scratch/BLOCK/` (section 6, step 1) are what you resume from.
 - Ship often. If you run out of room, everything shipped so far is safe, and your notes
