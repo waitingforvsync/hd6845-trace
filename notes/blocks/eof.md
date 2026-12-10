@@ -7,7 +7,7 @@ images are in `cache/scratch/eof/`.
 
 ## Status
 
-Current to run 124 (2026-12-07; runs 88-107 Tom Seddon's loop, runs 108-124 Matt Godbolt's session; Claude Fable 5.2). One Status and one Not done: each run
+Current to run 125 (2026-12-09; runs 88-107 Tom Seddon's loop, runs 108-125 Matt Godbolt's sessions; Claude Fable 5.2). One Status and one Not done: each run
 rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-107: under Logic).
 
 - `eof` is not a region: it is the lead group's follow tasks and re-reads across the die (the end-of-frame
@@ -178,8 +178,12 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   south into a buried contact on a neck of the match line's diffusion. (First read as a metal contact onto the
   counter track of bit 0, `hsw0`; review round 146 corrected it.) `tc2_sr_q`'s metal x 7922 was already drawn by
   `cdp2` (to the inverter of `tc1_ns3`).
-- Full extraction with run 124: 2,497 nets, 5,089 transistors, 0 errors, 0 warnings; 1,172 of 1,535 equations
-  firm; 1,030 uncertain items.
+- **Run 125** ("Run 125" under Logic; two wiring pieces and two units): **DISPTMG's third term has a driver**.
+  The track x 8838 is two metals end to end; between their end pads stand two more units of column B:
+  `eof_w17430` = NOT `eof_w16000` and `eof_w17472` = NOR(`eof_w17430`, `eof_w17517`) (both marked by their load
+  ties). `eof_w17517` is the thin metal x 8643 from the north, not followed (a port at (8643,17520)).
+- Full extraction with run 125: 2,499 nets, 5,094 transistors, 0 errors, 0 warnings; 1,172 of 1,537 equations
+  firm; 1,037 uncertain items.
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -11264,6 +11268,33 @@ low nibble the latch's node `tc2_sr_q` is pulled low; `hsw_l3` = NOT `tc2_sr_q` 
 masters with 0 (run 104). That is the end of the pulse, as run 104 believed. Its start (`tc2_sr_s`) is
 Ambiguity 356.
 
+### Run 125: DISPTMG's third term `eof_w17472` back to the first latch pair's data (pieces `s16000`, `u5`, `u6`, `w17472`)
+
+2026-12-09 19:00 -0600 (Matt Godbolt's session, an agent run; Claude Fable 5.2). Two open ends of
+`tools/openports.py` closed on each other: `eof_w16000`'s metal south of its data pad and the west leg of the
+DISPTMG NOR's lower poly. Region 8200-8870 x 17250-17670 and the track x 8838 from y 16030. Five transistors.
+Full extraction: 2,499 nets, 5,094 transistors, 0 errors, 0 warnings.
+
+**Equations** (both marked: `tools/unsure.py --equations` DEPENDS, through each unit's load tie):
+
+    eof_w17430 = NOT eof_w16000
+    eof_w17472 = NOR(eof_w17430, eof_w17517)        that is eof_w16000 AND NOT eof_w17517
+
+No merged equation changed (`disptmg_drv_in` = NOR(`eof_w17168`, `eof_w17338`, `eof_w17472`) stays firm).
+
+| Piece | What | What decides it |
+|---|---|---|
+| `s16000` (wiring) | `eof_w16000`'s metal on x 8838 from the data pad (8838,16000) 1,300 px south, over the rows of column B's units, to an end pad with a contact (8838,17301); the pad's poly row y 17292-17309 west under `eof_w17040`'s thin metal and the VSS rail to its end at x 8678. Column B's VSS rail is drawn on to its end at y 17578. | **The track is two metals**: `tl5_tracks.py v 8838 15990 17625` has metal in one chip or the other everywhere from y 16019 to 17279 (bars of 8-14 px at row edges), the pad's ring y 17279-17295 and hole at y 17301, and **no metal in either chip from y 17307 to 17470**; rows `px.py row 17272` (metal x 8834-8843) and `row 17312` (none). End pad: `eof_cchk.py` hole -19, centres 235/207, ring on all four sides. No arm (`eof_marm.py v 8838 16040 17270 --w 14`). No contact at `eof_w17040`'s thin metal over the row (bright over it in both chips, no pad). The clean shot's green at y 16790-16900 on the track is interference colour over field (r125_w1.png, 3.2x, four shots). |
+| `u5` (inverter, 2 transistors) | Source: `nor17`'s second VSS box under the rail; gate: the row above (W/L 45/17); node y 17314-17337, east as a band into a heavy-outlined box (8770-8800, 17324-17350) under `eof_w17040`'s thin metal: a buried contact onto a poly that leaves the box east and runs south on x 8811-8826 into row 2 of `u6`. Load west: the node through the gap, a strip y 17321-17347 under the thin metal x 8643 and the plate (8568-8624, 17300-17364) to a VCC box (8510-8563, 17288-17347) with a contact on R2 at (8535,17316). Tie: a heavy box (8598-8632, 17266-17297) on the plate's north-east corner, drawn `?`. | `findcell` (clean shot): `tl5_inv` flipped, 0.77 at (8685,17306). `railprof.py 8690 8732 17200 17620`. The node is parted from the next VSS box by a dark line y 17338-17345 right across the rail (`px.py col 8714`, `row 17343`). The box: tan inside in the clean shot (x 8780-8793, y 17334-17347), the poly leaves it at y 17337-17350 (`px.py col 8817`: poly y 17339-17438, field north of 17327). The VCC contact: ring and centre in both metal shots, two specks in the clean shot (r125_v1.png, 4x, three shots). Overlay r125_o1.png. |
+| `u6` (NOR, 3 transistors) | Under the rail: VSS box (17347-17420, contact (8714,17385)), row 2, node (17444-17507), row 3, VSS box (17533-17575, contact (8714,17555)); the same four on a diffusion column east of the rail (x 8742-8766) joined to the boxes by bands (y 17403-17414, 17536-17548): each row is one gate 66 wide. Row 2 is `eof_w17430` (from `u5`'s loop column). Row 3 is `eof_w17517`: its east end is a poly block (8782-8806, 17503-17530) under `eof_w17040`'s thin metal with no contact; west of the rail it turns south as a column x 8663-8677 to y 17589 with a pad with a contact (8643,17560) on its west flank, on which a thin metal from the north ends (x 8636-8650): **port**. Output: a heavy-outlined box (8770-8800, 17460-17492) on the node, a buried contact onto a poly neck east to the end pad (8838,17477). Load: the node west through the gap, a strip y 17461-17489 under the thin metal and the plate (8600-8630, 17440-17493) to the VCC diffusion under R2 (run 23's, contact (8528,17477)). Tie: the diffusion turns north in the gap (x 8658-8673 to y 17410), the plate has an arm north (x 8602-8613 to y 17414), and between them under the thin metal is a box dark in every shot (8614-8656, 17410-17442): drawn `?`. | `px.py col 8758`, rows 17410, 17458, 17490, 17542 (the east column and its bands; field east of the rail at y 17356-17390 and south of y 17560). Row 3's block: solid poly in the three stripped shots, no hole (r125_u5.png, 6x); 10 px of field between it and `eof_w17040`'s end pad (`px.py col 8795`). The pad (8643,17560): `eof_cchk.py` hole -27, centres 201/200; no ground between its box and the column (`px.py row 17560`; `eof_tee.py v 8663 8677 17530 17586`: the one hit). The thin metal: a pink strip x 8636-8650 down to the pad in the clean shot (r125_o1.png). Output box: tan inside (x 8778-8797, y 17467-17479); end pad `eof_cchk.py` -29, 245/225. Strip: `px.py col 8583` (diffusion y 17462-17488, chip-2 stripped red minus green 22; field north and south of it). Gap column: `px.py col 8666` (chip-2 metal blue 84-92, stripped red minus green about 30). |
+| `w17472` (wiring) | From the end pad (8838,17477) the south metal of track x 8838 to a corner (8838,17605), west along y 17605 south of the VSS rail's end to a pad with a contact (8597,17605); the pad's poly west (y 17596-17613) under the narrow VCC rail, south under it on x 8528-8545, west along y 17634-17656 under `disptmg_drv_in`'s metal x 8469 with no contact, north on x 8397-8416 into a pad with a contact (8403,17603); a metal strap y 17600-17614 west to a pad with a contact (8231,17607), into which the lower poly's west leg (x 8226-8242) runs. | `px.py row 17498` (metal x 8834-8846 south of the pad), `col 8838`, `row 17605` (the corner: the metal ends at y 17614 and x 8848); `tl5_tracks.py h 17604 8560 9000` (unbroken x 8625-8847); pads: `eof_cchk.py` (8597,17605) -29, 231/185; (8403,17603) -5, 184/148, and a hole in chip 2's stripped shot; (8231,17607) -17, 213/199. The L under the rail: salmon in the clean shot (`px.py col 8533`, `row 17625`: poly x 8530-8541, field either side; `row 17602`, `row 17644`); no hole under `disptmg_drv_in`'s metal and 16 px of field to that net's pad (`px.py col 8469`); 20 px of field to the pad (8355,17649)'s box. `eof_tee.py` on the row and the columns: no branch. The leg into the pad: `px.py col 8234`. Views r125_a3.png (4x), a4-a6, overlay r125_o2.png. |
+
+What it means (by the equations, not simulated). The first latch pair's data `eof_w16000` =
+NOR(`bc2_p15520`, `eof_w16560`) (run 122) does not only go through the two latch pairs to DISPTMG's second term:
+gated by `eof_w17517` it also reaches the pad's NOR directly, as its third term. DISPTMG is high while
+`eof_w16000` is high and `eof_w17517` low, whatever the latches hold. What `eof_w17517` is decides what this
+path is for: the thin metal x 8643 runs north along column B's units (over each unit's tie box).
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -11624,6 +11655,8 @@ No port at (13904-13924, 3650), (13427-13447, 3650) (gate Y), (14079-14098, 3660
 No port at (13514-13547, 3740) (`eof_w13519`) or (13994-14026, 3740) (`eof_w13995`) since run 95: each node's gate is drawn. The rails' ports moved west to x 13420 (`vss` M (13420, 3742-3790), `vcc` M (13420, 3916-3964)).
 
 No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w14149`) since run 94: both columns are drawn on into their inverters' output boxes.
+
+No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) or (8686-8732, 17300) (`vss`) since run 125: the metal ends on the gate pad of unit `u5`, the leg on the pad (8231,17607) of unit `u6`'s output wire, and the rail is drawn to its end. New: `eof_w17517` M (8636-8650, 17520), `in`: the thin metal x 8643 from the north onto the pad (8643,17560) of `u6`'s second gate.
 
 ## Ambiguities
 
@@ -14950,6 +14983,23 @@ No port at (14383-14398, 3628) (`eof_w14477`) or (14253-14267, 3588) (`eof_w1414
    x 9313-9596, on the row y 17597-17613): no ring in either metal shot and no hole, so no contact; chip 1 has
    dirt on the leg at x 9335-9395, where only chip 2's metal shot and the two stripped shots speak. The row's
    net is not drawn.
+358. **Run 125.** (a) The two units' ties (`u5`: box (8598-8632, 17266-17297); `u6`: box (8614-8656, 17410-17442))
+     lie partly under the thin metal x 8643 and are drawn `?P`/`?D`/`?B` as in the units north of them (AMB-050):
+     both equations are marked. `u6`'s differs in shape from the others: the plate reaches the box by a narrow arm
+     on its west side and the diffusion by a column in the gap. (b) The thin metal x 8643 is dark in both chips over
+     every unit's tie box (108 px at y 17403-17511, 52 px at y 17195-17246, and more further north:
+     `tl5_tracks.py v 8643 15300 17575`): its run north of the pad (8643,17560) is not shown by the metal test and
+     is not drawn; whether it contacts a tie box on the way is the same question as (a). (c) Row 3's east block
+     under `eof_w17040`'s thin metal (8782-8806, 17503-17530): the metal is orange, not yellow, over it in both
+     metal shots; the block is solid poly with no hole in the three stripped shots and the metal is not widened:
+     read as no contact (run 21 read it so too). With a contact `eof_w17517` would be `eof_w17040`. (d) The two
+     output boxes (8770-8800, 17324-17350) and (8770-8800, 17460-17492) are read as buried contacts under
+     `eof_w17040`'s thin metal, which is dark over them (run 21's `?M` stretches, Ambiguity 76): a metal contact
+     there instead would put `eof_w17040` on the node. (e) The node of `u6` under the rail and the east column are
+     drawn as one diffusion from y 17403 to 17548 (no field seen between them: `px.py row 17458`, `row 17490`);
+     with field between them the nets are the same, by the two bands. (f) `u5`'s plate ends at y 17364 in chip 2's
+     shots and at about y 17352 in the clean shot (`px.py col 8600`); drawn as chip 2 has it.
+
 ## Review
 
 343. **The gate ties of the two inverters' loads lie under a thin metal** (run 111, pieces `u1`, `u2`; the boxes
@@ -21787,7 +21837,7 @@ Round 147: no findings.
 
 ## Not done
 
-True after run 124 (2026-12-07). The user's list of 2026-11-30 is worked through as far as this package reaches
+True after run 125 (2026-12-09). The user's list of 2026-11-30 is worked through as far as this package reaches
 (items 1, 3 and 4 done by runs 82-86; item 2 is `mra`'s: load 2's tie and `_d`'s load, AMB-074; left of item 4:
 `trunks`' route of `ck_out` west of the contact (13715,16562), read at 1x only, R4). What is open now is follow
 tasks; claim the strip of the one you take. **Item 3(a), what the two latches on the W rail feed and their twin, is done as far as
@@ -21881,6 +21931,14 @@ these photos, another package's (`cdp2`'s contact (8337,7698)), or waits for the
    `tc2`'s (neither end read: their glossary rows); what `eof_w16889` and `bc2_w14955` are; the ties of units X
    and Y (Ambiguity 355); the two thin metals over both units (x 8632-8655 and x 8786-8804) are drawn by no
    package there. What the cursor NOR computes wants those and the simulation.
+
+6. **DISPTMG's third term** (run 125): `eof_w17472` = NOR(NOT `eof_w16000`, `eof_w17517`), drawn from
+   `eof_w16000`'s pad to the NOR's lower poly. **Next: `eof_w17517`**, the thin metal x 8643 north of the port
+   (8643,17520): it runs along column B's units and is dark over each tie box (Ambiguity 358 (b)), so it wants
+   the clean shot's protected strip and a view at each box, not the metal test alone; its north end is not known
+   (the metal test loses it for 116 px at y 15699-15815). Then **`eof_w17212`** (the NOR `nor17`'s second input:
+   the poly row west of (8990,15822), believed to the pad (8838,15822) of the thin metal x 8792 north to
+   (8792,14870); port P (8990, 15812-15832)).
 
 Left by runs 84-85, at coordinates:
 

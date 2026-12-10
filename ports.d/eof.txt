@@ -126,7 +126,7 @@ ck_out        P      8392,17898-17916         ?    the poly west of the pad (842
 #  rst_a P 8930,16728-16746 and P 8930,16163-16181: the rows are the two latch copies' clear rows, drawn;
 #  the rails' ports at y 16300 moved to y 15870)
 # (run 122: the port eof_w16000 P 8800,15727-15745 is gone: the box is the output of unit Y, eof_w16000 = NOR(bc2_p15520, eof_w16560))
-eof_w16000    M      8831-8845,16030          ?    the track x 8838 on south of the data pad (8838,16000) (follower: to (8838,17306); not checked)
+# (run 125: the port eof_w16000 M 8831-8845,16030 is gone: the metal ends on a pad (8838,17301), whose row is the gate of the inverter u5)
 vcc           M      8510-8560,15870          -    R2 (bc1's M 8534,14990 y16300, drawn again from y 15870) over the VCC boxes of the two latch copies and the inverter
 # Pieces inv17, nor17, in212 (run 21): the two gates south of the second latch, and the NOR's second input to a pad
 # (gone: eof_w16823 P 8760,16986-17003 and eof_w16693 P 8800,17116-17135: the unit they entered is drawn;
@@ -134,10 +134,10 @@ vcc           M      8510-8560,15870          -    R2 (bc1's M 8534,14990 y16300
 # Pieces o040, o168 (run 22): the two outputs followed (the ports eof_w17040 M 9001-9015,17610 and eof_w17168 M 9050-9064,17600 are gone)
 bc1_g6_in     M      8136-8150,16292          out  eof_w17040's metal x 8143 onto bc1's metal end (8143,16300) of bc1_g6_in: the input of bc1's inverter 6
 # Piece g174 (run 23): the pull-down column that eof_w17168 gates (the port eof_w17168 P 8245,17419-17440 is gone: the row is drawn on to the hairpin)
-eof_w17472    P      8226-8242,17560          ?    the lower poly's west leg on south (poly to y 17585; not followed)
+# (run 125: the port eof_w17472 P 8226-8242,17560 is gone: the leg ends on a pad (8231,17607); the net is the output of the NOR u6)
 vss           M      8338-8382,16300          -    column A's VSS rail, bc1's R1, drawn on south from bc1's end to the rail's end at y 17568
 eof_w17212    P      8990,15812-15832         in   the NOR's second input: the poly row west of the pad (9053,15822) (believed: to the pad (8838,15822) of the thin metal x 8792)
-vss           M      8686-8732,17300          -    column B's VSS rail on south of the NOR's second VSS box (drawn y 15870-17300)
+# (run 125: the port vss M 8686-8732,17300 is gone: column B's VSS rail is drawn to its end at y 17578)
 # Piece g174e (run 24): the east side of the same unit; the six ports of piece g174 on the rail's east edge (x 8368-8372) are gone: drawn on
 vcc           M      8488-8558,17560          -    R2 on south of the NOR's VCC box and past this unit's load (drawn y 15870-17560; x 8488-8558 south of y 17236; it runs on)
 # Piece n338 (run 28): eof_w17338's port at (8245,17341) is gone: the row is drawn on to its driver, a NOR; its two inputs
@@ -393,3 +393,5 @@ tc2_sr_s       P      8270,6943-6962           in   piece srs: onto cdp2's stub 
 # run 124: piece lw1e (the east end of the HSYNC latch's clear line)
 cdp1_lw1       M      15560,5100-5120          in   piece lw1e: onto the end of bust's metal (M 11655,5088 x13289 y5110 x15584) at the pad (15580,5108); the net is hsw_eq_r3 (@alias)
 hsw_eq_r3      D      15576-15596,5710         in   piece lw1e: the neck onto rdp1's strip of the R3 match (D 15416,5704:17012,5726), from the buried-contact box (15573-15597, 5665-5690)
+# Run 125: the units u5, u6 at column B's foot
+eof_w17517    M      8636-8650,17520          in   the thin metal x 8643 from the north onto the pad (8643,17560) of the NOR u6's second gate (dark in both chips over each unit's tie box: not followed)

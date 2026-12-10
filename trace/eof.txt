@@ -8333,3 +8333,123 @@ N M 15565,5110 cdp1_lw1
 P 15574,5120:15592,5686              # the column, x 15575-15591, into the box
 D 15576,5667:15596,5710              # the neck, down onto the strip (tan x 15577-15596 at y 5704)
 B 15573,5665:15597,5690
+
+# ------------------------------------------------------------------------------------------------------------
+# Run 125 (2026-12-09): DISPTMG's third input eof_w17472 has a driver. The track x 8838 is two metals end to
+# end (tl5_tracks.py v 8838 15990 17625: an end pad with a hole at (8838,17301), no metal in either chip
+# y 17307-17470, an end pad with a hole at (8838,17477)), and between them stand two more units of column B:
+#     eof_w17430 = NOT eof_w16000                     (unit u5, the build of inv17 flipped north-south)
+#     eof_w17472 = NOR(eof_w17430, eof_w17517)        (unit u6, the build of nor17)
+# Both rest on the units' load ties (?). eof_w17517 is the thin metal x 8643 from the north (not followed: port).
+#
+# ---- piece s16000: eof_w16000's metal on south of the data pad to its end pad, and the pad's row ----
+# eof_mrun.py: centre x 8838-8840, 11-14 wide; eof_marm.py v 8838 16040 17270 --w 14: no arm; it crosses the
+# rows of the units of column B with no pad (bars of 8-14 px at their edges). End pad (8838,17301): eof_cchk
+# -19, 235/207, ring on all four sides. The pad's row y 17292-17309 runs west under eof_w17040's thin metal
+# (bright over it: no contact) and the VSS rail to its end at x 8678.
+M 8838,16024 y17301 w=14
+P 8820,17284:8856,17318
+C 8838,17301
+P 8678,17292:8826,17309
+# ---- column B's VSS rail on south to its end (railprof.py 8690 8732 17200 17620; px.py col 8725: the
+# metal's end line y 17576-17580, open field south of it)
+M 8709,17294 y17578 w=46
+# ---- piece u5: an inverter (findcell, clean shot: tl5_inv flipped, 0.77). Source: nor17's second VSS box
+# (D 8700,17231:8747,17290); gate: the row above, under the rail; node y 17314-17337 (px.py col 8714: a dark
+# line y 17338-17345 right across the rail, px.py row 17343, parts it from the next VSS box).
+D 8700,17285:8745,17337
+N D 8722,17326 eof_w17430
+# the node east out of the rail (y 17326-17338, px.py col 8760) into a heavy-outlined box (8770-8800,
+# 17324-17350) under eof_w17040's thin metal (the ?M 8796,17318 y17368 of run 21): a buried contact onto a
+# poly that leaves the box east (y 17337-17350) and turns south as a column x 8811-8826 (px.py col 8817:
+# poly y 17339-17438; eof_tee.py v 8811 8826 17352 17418: no branch) into row 2 of unit u6.
+D 8738,17325:8776,17339
+D 8770,17326:8798,17349
+B 8768,17322:8802,17352
+P 8776,17336:8826,17350
+P 8810,17336:8826,17440
+# load, west of the rail: the node through the gap, as a strip (y 17321-17347) under the thin metal x 8643
+# and the plate to a VCC box (8510-8563, 17286-17347) with a contact on the rail R2 (ring and bright centre
+# (8534,17316) in both metal shots, two specks in the clean shot: r125_v1.png, 4x, three shots)
+D 8668,17322:8705,17340
+D 8556,17321:8672,17347
+D 8510,17288:8563,17347
+C 8535,17316 s=22x34
+P 8568,17300:8624,17364
+# the tie: a heavy-outlined box (8598-8632, 17266-17297) on the plate's north-east corner, its east part
+# under the thin metal x 8643. Drawn uncertain, as inv17's.
+?P 8602,17270:8630,17304
+?D 8624,17276:8650,17295
+?D 8634,17290:8650,17324
+?B 8600,17268:8652,17297
+# ---- piece u6: a NOR of the build of nor17: pull-downs under the rail and on a diffusion column east of it.
+# Under the rail (railprof.py 8690 8732 17200 17620): VSS box 17347-17420 | row 2 | node 17444-17507 | row 3 |
+# VSS box 17533-17575. Contacts on the rail at (8714,17385) (eof_cchk: centres 244/238, ringed) and
+# (8714,17555) (228/221).
+D 8700,17347:8745,17575
+C 8714,17385 s=22x40
+C 8714,17555
+# the east column x 8742-8766: a band from the upper box (y 17403-17414), the column under both rows, a band
+# back into the lower box (y 17536-17548) (px.py col 8758, rows 17410, 17458, 17490, 17542)
+D 8740,17403:8766,17414
+D 8742,17403:8766,17548
+D 8740,17536:8766,17548
+# row 2 (eof_w17430): from the loop column west under eof_w17040's thin metal (bright over it: no contact),
+# over the east column and the rail to its end at x 8681
+P 8681,17421:8826,17440
+# row 3 (eof_w17517): its east end is a block (8782-8806, 17503-17530) under eof_w17040's thin metal (solid
+# poly in the three stripped shots, no hole: no contact; r125_u5.png, 6x); west over the east column and the
+# rail, then south as a column x 8663-8677 to y 17589 (px.py col 8669), with a pad with a contact
+# (8643,17560) on its west flank (eof_cchk -27, 201/200; eof_tee.py v 8663 8677 17530 17586: the one hit).
+# On that pad a thin metal from the north ends (x 8636-8650): not followed, a port at y 17520.
+P 8663,17507:8790,17526
+P 8782,17503:8806,17530
+P 8663,17507:8677,17589
+P 8625,17541:8667,17580
+C 8643,17560
+M 8643,17520 y17560 w=14
+N P 8670,17550 eof_w17517
+# output: a heavy-outlined box (8770-8800, 17460-17492) on the east column's node, under eof_w17040's thin
+# metal (the ?M 8794,17454 y17497 of run 21): a buried contact onto a poly neck east to the end pad
+# (8838,17477) of the south metal of track x 8838 (eof_cchk -29, 245/225)
+D 8762,17462:8798,17490
+B 8768,17458:8802,17494
+P 8776,17468:8826,17488
+P 8820,17460:8856,17494
+C 8838,17477
+# load: the node west through the gap (y 17458-17490) as a strip under the thin metal x 8643 and the plate
+# (x 8600-8630) to the VCC diffusion under R2 (D 8510,17448:8538,17478 of run 23, contact (8528,17477))
+D 8668,17458:8705,17490
+D 8534,17461:8674,17489
+P 8600,17440:8630,17493
+# the tie: the diffusion turns north in the gap (x 8658-8673, to y 17410: px.py col 8666, chip-2 metal blue
+# 84-92), the plate has an arm north on its west side (x 8602-8613, to y 17414: px.py col 8610, row 17430),
+# and between them, under the thin metal, is a box dark in every shot (8614-8656, 17410-17442). Uncertain.
+D 8658,17410:8673,17465
+P 8602,17414:8613,17444
+?P 8608,17414:8646,17437
+?D 8636,17414:8662,17434
+?B 8632,17410:8652,17438
+# ---- piece w17472: unit u6's output to the DISPTMG NOR's lower poly. The south metal of track x 8838 from
+# the end pad (8838,17477) to a corner (8838,17605) (px.py col 8838, row 17605: it ends there), west along
+# y 17605 (tl5_tracks.py h 17604 8560 9000: unbroken x 8625-8847), south of the VSS rail's end, to a pad with
+# a contact (8597,17605) (eof_cchk -29, 231/185).
+M 8838,17477 y17605 x8597 w=14
+P 8578,17588:8615,17621
+C 8597,17605
+# the pad's poly west (y 17596-17613) under the narrow VCC rail, south under it on x 8528-8545 (px.py col
+# 8533, row 17625), west along y 17634-17656 under disptmg_drv_in's metal x 8469 (no hole: px.py col 8469)
+# to a column x 8397-8416 north into a pad with a contact (8403,17603) (eof_cchk -5, 184/148; a hole in
+# chip 2's stripped shot). eof_tee.py on the row and both columns: no branch.
+P 8528,17596:8582,17613
+P 8528,17596:8545,17656
+P 8397,17634:8545,17656
+P 8397,17600:8416,17656
+P 8386,17587:8421,17620
+C 8403,17603
+# a metal strap y 17600-17614 west to a pad with a contact (8231,17607) (clean hole, ring and centre in both
+# metal shots), into which the lower poly's west leg runs (px.py col 8234: poly to the pad's box)
+M 8231,17607 x8403 w=14
+P 8214,17590:8248,17624
+C 8231,17607
+P 8226,17555:8242,17595
