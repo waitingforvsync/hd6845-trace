@@ -6162,3 +6162,76 @@ the refresh, which changes names and the page.
 Commits: 9ebb9abf (`_mb`), 68b81cce (`rst_c`), 21d32117 (the bottom-centre logic), a620c736 (the matches and
 `tr1`'s row), 10a83503 (the rename row), aae42ebc (`operation.md`), 30b4d52e (`out/`, cost report), and this entry
 with `notes/progress.tsv`.
+
+## 2026-12-10 16:47 UTC  Handoff: `mra` run 7, the counter cell's node b is vss
+
+One handoff file, applied on the owner's word ("process the mra handoff when it's done", after the refresh of 16:34
+UTC; coordinator on Claude Fable 5.2, no tracing): `mra` run 7 (the owner's own session, 2026-12-10, merged 8da8eecc,
+claim released). The refresh had already taken the handoff's request "for the refresh" (the 28 names `<bit>_mb`
+retired) and reworded the sentence on the 4-bit counter's pass-gate line in five blocks' notes and in
+`notes/operation.md`; this pass does the rest.
+
+Full extraction on main, unchanged by the pass: **2,474 nets, 5,101 transistors, 0 errors, 0 warnings**; 1,203 of
+1,538 equations firm; 931 uncertain items; 0 names outside the glossary, no former name in the documents. Spot check
+(a look at the drawing, not a second review): the tie box of node b at two copies that are not the master, a row of
+the horizontal counter (12776-12804 x 14412-14433) and a row of `ur`'s copies (3968-3996 x 8428-8449), metal shot
+and clean shot at 6x with the trace outlined (`cache/scratch/refresh/hmra7_tie_hc.png`, `hmra7_tie_ur.png`): in
+both the drawn box lies on a closed dark-outlined box at the east end of the vss tongue, and the leg of the cell's
+poly comes down onto its east line.
+
+What the run establishes (from the tracer's notes; nothing simulated):
+
+- `_d` = NOT `_m_n` is firm in all 28 copies (the load's tie and the neck of `_d` across the gap between the two
+  rails; the second channel of the pull-down under its gate's left leg); `hc_lo4_set`'s load is firm (28/51).
+- The two pieces of the thin line x 12767-12782 in rows r11-r18 float: free top ends, feet on field, no contact.
+  The bright spot on the line at each row's foot is the line over an east tongue of the row's vss box.
+- **Node b of the counter cell (`_mb`) is vss**, found by the run's review (round 4) and confirmed by its fix check
+  (round 5): the leg of its poly, a free leg over field since the fourth run (2026-11-15), ends in a buried contact
+  on that tongue (`B 12775,10335:12803,10356` in `mra_col3`; notes "Run 7", G5). So the transistor the reset line
+  gates joins `_m` to vss, the master's feedback device has its gate on vss like the slave's hold device, and
+  `_nx_g` = NOT(`_nx_n` | L3 | (master clock AND reset line)). The tie is drawn firm on the cell's standard for
+  ties; the overlap inside the box is seen at no tie of the cell, and round 4's reviewer called it not proven
+  (round 5's read all 28 copies against a control and would make it firm). Recorded under AMB-002, not as an entry
+  of its own.
+
+Applied:
+
+- **Master list**: the Queue row `mra` (continue) carries the handoff's status line (cut to the row's length). R63:
+  the thin line's two pieces in rows r11-r18 are read and float; the stretch over each row's `mgate` box is still
+  not re-read for any of the line's four pieces. **R71 is new**: poly legs and stubs drawn as ending free beside the
+  end of a diffusion, the arrays first (`mra`'s sections of runs 1-4, `ur`, `larr`, `cdp1`-`cdp4`, `rdp2`,
+  `rdp3`).
+- **Tracing guide**: trap 42 is new (a poly that ends beside the end of a diffusion with one dark band of 8-10 px
+  between is a tie until field is seen in the band).
+- **Ambiguities**: AMB-002 has an update of this date (its point (a), which turned on `_mb` being an isolated node
+  outside reset, is superseded; the master's feedback device and the slave's hold device are one build with the gate
+  on vss, and whether they conduct is the one question for both). AMB-017 (resolved): its sentence on the pass
+  transistor names node b as vss, and a dated line answers both questions of `eof`'s Ambiguity 266 (node b; the
+  4-bit counter's line in `ur` is `rst_c`, the same signal two inverters earlier, the 5-bit counter's is
+  `sl_gab`). AMB-074 unchanged.
+- **Other blocks' notes**, corrected where they stand: `eof` (run 81's equations and three more sentences; the
+  old list item on "what `mb` does outside reset" is marked answered), `wl`, `ur` (a sentence the renames had
+  left reading "whether `rst_c` is that net too"), `ral`, `lc2`, `tl3`, `busl`: "the pass transistor between
+  `_m` and `_mb`" is the reset transistor between `_m` and vss. Left as written: `ral`'s and `busl`'s
+  sentences that quote the old title of AMB-017, and the heading of AMB-017 itself.
+- **Glossary**: the row of `rst_cnt` (its loads are the reset transistors, each between `_m` and vss; the lines of
+  the same kind in the left array are other nets) and its former name's row.
+- `notes/operation.md`: the closing range of the Re-read list is R1-R71. The rest was written on the branch and by
+  the refresh.
+- Floor plan: no change (`floorplan.d/mra.txt` still describes the cell's column with "second ck_b gate a -> b":
+  the package's own file, to be corrected at its next run). Ports: unchanged. `out/` rebuilt: no file changed
+  (the refresh's build already held run 7). Coverage as at the refresh: 74.9% traced, 99.9% in some package region,
+  untraced and in no Queue row 0.4%.
+
+**Progress line** (`tools/progress.py --append`, `notes/progress.tsv`):
+
+```
+utc               commit    transistors  nets  errors  warnings  firm  equations  uncertain  open_ends  undriven  rereads_open  rereads  queue_open  queue  handoffs  cost
+2026-12-10 16:34  30b4d52e  5101         2474  0       0         1203  1538       931        96         57        63            70       32          40     1         9290
+2026-12-10 16:48  8a0aa2dc  5101         2474  0       0         1203  1538       931        96         57        64            71       32          40     0         9290
+```
+
+Only the Re-read list moved (R71 added) and the handoff is gone; the run's own numbers were in the refresh's line.
+
+**Not done, for the owner:** the refresh's two open points stand (names that share a firm piece, `sl_gab` /
+`cdp2_w6845` / `rst_b` first; the `rename` row's length). The Queue row `mra` is about 740 characters.
