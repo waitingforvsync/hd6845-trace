@@ -395,5 +395,12 @@ hsw_eq_r3      D      15576-15596,5710         in   piece lw1e: the neck onto rd
 bc1_dec00_n   M      8636-8650,15055          in   run 126: the thin metal x 8643 down column B (to the pad (8643,17560) of the NOR u6's second gate) onto bc1's thin metal end (8642,15060); the driver is bc1's gate 2
 bc1_dec10_n   P      8494,14860-14879         in   run 127: the row of the pad (8792,14870) (the thin metal x 8795 down column B's east flank to the pad (8837,15823), whose row is nor17's second gate) onto bc1's end of the row (8500,14870); the driver is bc1's gate 3
 # run 130: pieces e1, c7970, pb (clk_w's east branch, drawn from the former port (7000,18041) to bc1's unit under RL3)
-clk_w      P      7745,15861-15877         out  piece pb: bc1's "poly B" west of the pad (7795,15868): on under a thin metal and bc1's rail RL3 (a gate at y 15860-15883 by railprof; bc1's undrawn unit)
-clk_w      P      7745,15643-15661         out  piece pb: the row west of the end pad (7794,15653): on under a thin metal and bc1's rail RL3 (a gate at y 15651-15674 by railprof; the same unit)
+# run 131: pieces us, ls, m7729 (bc1's unit under its rail RL3 that clk_w gates; run 130's two ports of clk_w at x 7745 are drawn on and gone)
+bl0_w17687   D      7636,15684-15700         ?    piece us: the node U of the upper stack runs on west of the rail as a diffusion strip y 15684-15701 (seen to x 7590, turning north at x ~7578-7600): probably to its load; not followed
+bl0_w17687   P      7790,15683-15701         out  piece us: onto bl0's poly row (its port at the same place); the row ends on U by a buried contact (7722-7750, 15684-15702)
+bc1_ld_in1   D      7636,15823-15843         ?    piece ls: the node N1 of the lower stack runs on west of the rail as a diffusion strip y 15823-15843 towards a poly block (7525-7580, 15822-15845) and the VCC land under RL2: probably its load; not followed
+bc1_ld_in1   P      7753,15813-15833         out  piece ls: onto bc1's poly row (P 7750,15811:7848,15833), which ends on N1 by a buried contact (7722-7750, 15814-15836); bc1's NAND input
+eof_w15775   P      7626,15770-15790         in   piece ls: gate A's row on west of the rail (orange at x 7612; bc1's "poly A"): its driver is west, not followed
+eof_w15912   P      7770,16077-16094         ?    piece ls: gate C's wire: the poly row west of the end pad (7838,16086), orange to x 7764, a dark edge at x 7752-7761; beyond not read
+eof_w16009   P      7632,16001-16018         in   piece m7729: gate X's wire: the poly row west of the end pad (7730,16007), under RL3 over field, orange at x 7619-7631; x 7607-7616 dark, not read
+vss          D      7690,15588               ?    piece us: the upper stack's ground end is bc1's land (D 7637,15442:7699,15598, its contact (7674,15560))

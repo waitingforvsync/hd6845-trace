@@ -7,7 +7,7 @@ images are in `cache/scratch/eof/`.
 
 ## Status
 
-Current to run 130 (2026-12-09; runs 88-107 Tom Seddon's loop, runs 108-130 Matt Godbolt's sessions; Claude Fable 5.2). One Status and one Not done: each run
+Current to run 131 (2026-12-09; runs 88-107 Tom Seddon's loop, runs 108-131 Matt Godbolt's sessions; Claude Fable 5.2). One Status and one Not done: each run
 rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-107: under Logic).
 
 - `eof` is not a region: it is the lead group's follow tasks and re-reads across the die (the end-of-frame
@@ -230,12 +230,27 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   pad to an end pad (7794,15653) with a second row west. About 3,300 px, seven pads, no uncertain item. Both
   rows end as ports at x 7745: beyond, each is seen (not drawn) to be a gate on the diffusion under RL3, in
   `bc1`'s undrawn unit that makes `bc1_ld_in1`. No net is joined to another and no equation changes: `clk_w`
-  has no new load in the trace until that unit is drawn.
+  has no new load in the trace until that unit is drawn (run 131, below, draws it).
 - Review of run 130: round 153 (full: no findings; one remark adopted in Ambiguity 262: the clean shot does
   not separate a hole from the poly foot under the thin metal, so "no contact" there rests on the missing
   pad and on chip 2's stripped shot).
-- Full extraction with run 130: 2,497 nets, 5,094 transistors, 0 errors, 0 warnings; 1,174 of 1,537 equations
-  firm; 1,015 uncertain items; 82 nets joined only through uncertain items (all as with run 129).
+- **Run 131** ("Run 131" under Logic; pieces `us`, `ls`, `m7729`; five transistors): **the unit under `bc1`'s
+  rail RL3 that `clk_w` gates is drawn**, and run 130's two ports of `clk_w` are gone. It is two stacks of
+  pull-downs on one column of diffusion. Upper: from `bc1`'s ground land, gate X (`eof_w16009`) and `clk_w`'s
+  upper row in series to a node that `bl0`'s row of `bl0_w17687` ends on by a buried contact: **`bl0_w17687`,
+  the second clear of the light pen flag, is pulled low while `eof_w16009` AND `clk_w`**. Lower: a ground box,
+  gate A (`eof_w15775`), the node, then `clk_w`'s "poly B" and gate C (`eof_w15912`) in series to a ground
+  land; `bc1`'s row of `bc1_ld_in1` ends on the node by a buried contact of the same build: **`bc1_ld_in1`,
+  an input of the NAND that strobes `cdp4`'s latch rows, is pulled low while `eof_w15775` OR (`clk_w` AND
+  `eof_w15912`)**. Neither node's load is drawn: each node runs on west of the rail as a diffusion strip
+  (ports), so the extraction has no equation for either yet. Gate X's wire is a thin metal x 7718-7740 from
+  its pad (7742,15605) south over both boxes (no contact read: Ambiguity 362) to an end pad (7730,16007) and
+  a poly row west under the rail (port); gate C's is a pad (7837,15912), a metal south to an end pad
+  (7838,16086) and a poly row west (port); gate A's row runs on west of the rail (port). No uncertain item.
+- Review of run 131: REVIEW131
+- Full extraction with run 131: 2,502 nets, 5,099 transistors, 0 errors, 0 warnings; 1,174 of 1,537 equations
+  firm; 1,015 uncertain items; 82 nets joined only through uncertain items (five transistors more than with
+  run 130; the rest as before).
 
 ## Run summaries, runs 1-88 (the record; the current state is under Status above)
 
@@ -11933,6 +11948,107 @@ south of `rst_a`'s end pad (7968,16300), down to the box (7932-7975, 16540-16588
 starts on that pad's poly was not looked at); the pale outlined area east of the thin metal from y 16610
 (`bc3`'s "diffusion-coloured area"); `bl0_w17687`'s row west of `bl0`'s port (7790, 15682-15702), orange in the open to at least x 7755.
 
+### Run 131: the unit under `bc1`'s rail RL3 that `clk_w` gates (pieces `us`, `ls`, `m7729`)
+
+2026-12-09 23:34 -0600 (Matt Godbolt's session, an agent run; Claude Fable 5.2). Not done item 7 (a): three
+pieces of one small cell, five transistors, drawn in this file because `clk_w`'s two rows (run 130) are its
+gates; `bc1` has the rail and the two rows that leave it east. Full extraction: 2,502 nets, 5,099
+transistors, 0 errors, 0 warnings; 1,015 uncertain items and 1,174 of 1,537 equations firm, both as before.
+No item of the three pieces is uncertain. The survey with every measurement's command is
+`cache/scratch/eof/survey.md` ("Run 131"); views `r131_o1.png`-`r131_o4.png` (overlays, 3.3-3.7x, metal and
+clean shot), `r131_mo.png` (the two boxes and two control pads, four shots), `r131_c1.png` (the pad
+(7838,16086)).
+
+**Where it is.** `bc1`'s ground rail RL3 (x 7641-7691) with a thin metal 30 px east of it (edge lines
+x 7718 and x 7740; an open gap x 7700-7712 between the two). One column of diffusion lies under the rail and
+runs east under the thin metal to a lengthwise edge at x 7728-7732. `railprof.py 7655 7695 15590 16000`
+(clean shot under the rail): gate 15599-15629, diffusion, gate 15651-15674, diffusion 15675-15712, field
+15713-15732, diffusion 15733-15772, gate 15773-15797, diffusion, gate 15860-15883, diffusion, gate
+15904-15926, diffusion to 15989. The field band at y 15713-15732 parts the column into two stacks.
+
+**Piece `us`, the upper stack** (x 7636-7760, y 15588-15703). From `bc1`'s ground land (`bc1`'s `D
+7637,15442:7699,15598` with its contact (7674,15560); at y 15590 the land is tan at x 7638-7696 and
+x 7714-7724, wider than `bc1` drew it) south:
+
+- gate X, `eof_w16009`: a poly row y 15598-15616 (6 px lower, y 15603-15622, west of x 7672) from its end
+  at the rail's west edge (x 7639; plain ground at x 7628) to a pad (7742,15605) at its east end (bright
+  centre in both metal shots, a green hole x 7738-7751, y 15597-15613 in the clean shot: `eof_greenw.py
+  7731 7753 15590 15622`). Channel x 7652-7727, 80/18;
+- the node between (y 15624-15644), with nothing on it;
+- **`clk_w`'s upper row** (run 130's port (7745,15652), drawn on west): y 15642-15660, 5 px lower west of
+  x 7700, to its end at x 7639. Channel the same width, 80/18;
+- the node U (y 15668-15700): tan under the rail, **running on west of the rail as a strip y 15684-15701**
+  (`px.py row 15693`: red over the field row 15716 by 20-25 in both chip-2 shots, no edge line between
+  x 7590 and the rail's own; it turns north at x 7578-7600; not followed: port), and east into a framed box
+  under the thin metal (frame lines x 7722, 7730-7732, 7748-7752; y 15684-15702), in which **`bl0`'s poly row
+  of `bl0_w17687` (y 15682-15702, drawn by `bl0` to x 7790) ends on U: a buried contact** (cream centre
+  x 7736-7746, y 15688-15698 in the clean shot; chip 2's stripped shot red over green by 45-70 on it; no
+  field between the row's end and U's tan: `px.py row 15692 7694 7772 2 metal,metal1,acid1b,acid,acid1`;
+  `eof_map5.py 7710 15676 7756 15708 2`).
+
+The diffusion is one piece through the open gap: both gate rows are orange there in chip 2's metal shot
+(`px.py row 15608 / 15651 7686 7724 2`: 170-180 / 109-142 / 53-59 at x 7698-7710, the colour of poly on a
+channel; the nodes' rows 15690 and 15832 are 166-174 / 127-143 / 79-86) and no lengthwise edge crosses
+them between the rail's edge line (x 7690-7694) and the thin metal's (x 7716-7718).
+
+`bl0_w17687` is pulled to ground through X and `clk_w` in series: **low while `eof_w16009` AND `clk_w`**. Its
+load is not drawn (the strip west), so the extraction gives no equation; `bl0`'s equation `bl0_w17610` =
+NOT(`bl0_w17440` OR `rst` OR (`bl0_w17337` AND `bl0_w17687`)) is unchanged.
+
+**Piece `ls`, the lower stack** (x 7626-7856, y 15726-16103). South of the field band:
+
+- a ground box x 7660-7706, y 15726-15768 with a contact (7678,15747) to the rail (`textmap.py 7650 15722
+  7716 15772 3`: bright centre in both metal shots, green hole in the clean shot);
+- gate A, `eof_w15775`: a poly row y 15770-15790 from west of the rail (orange at x 7628 and x 7612: port)
+  to its end at x 7722 over field. Channel x 7662-7704 (a lengthwise edge at x 7706 on y 15722-15812:
+  `px.py col 7706 15590 15996 3`), 42/20. `bc1`'s notes call it "poly A";
+- the node N1 (y 15792-15858): x 7662-7704 down to y 15816, then on east under the thin metal to x 7729;
+  **a strip west of the rail, y 15823-15843** (`px.py col 7650`: tan y 15824-15842 between pink field; plain
+  to x 7590, toward a poly block (7525-7580, 15822-15845) and the VCC land under RL2 that run 33 drew; not
+  followed: port); and east into a framed box of the same build as U's (x 7722-7750, y 15814-15836), in
+  which **`bc1`'s poly row of `bc1_ld_in1` (`bc1`: `P 7750,15811:7848,15833`) ends on N1: a buried contact**
+  (cream centre x 7736-7746, y 15818-15832; `px.py row 15826 7694 7772 2 ...`; `eof_map5.py 7710 15808 7756
+  15842 2`);
+- **gate B, `clk_w`'s "poly B"** (run 130's port (7745,15869), drawn on west): y 15858-15876 to its end at
+  x 7647. Channel x 7662-7729, 67/18;
+- the node between (y 15882-15898);
+- gate C, `eof_w15912`: a poly row y 15902-15920 from its end at x 7631 east to an end pad (7837,15912)
+  (bright centre x 7832-7841, y 15906-15916 in both metal shots, green hole; `px.py row 15913 7736 7872 3`,
+  `col 7838 15886 15950 2`; no branch on either flank between x 7750 and x 7815: `eof_tee.py h 15903 15921
+  7750 7815`). Channel 67/18. From the pad a metal south (edge lines x 7828 / 7851 on 125 of 125 rows
+  y 15936-16060 in both chips, spacing 21-23: `eof_edgepair.py 7828 7848 15936 16060 --win 4`) to an end
+  pad (7838,16086) (bright centre y 16082-16090, green hole; no metal south of y 16092: `follow.py 7838
+  15945 S`), whose poly row y 16077-16094 runs west (orange x 7764-7818: `px.py row 16084 7740 7870 3`; a
+  dark edge at x 7752-7761, beyond not read): port (7770, 16077-16094);
+- a ground land y 15926-15972 (x 7656-7729 to y 15940, then x 7656-7706) with a contact (7680,15949)
+  (`textmap.py 7646 15926 7716 15980 3`).
+
+`bc1_ld_in1` is pulled to ground by A, and by B and C in series: **low while `eof_w15775` OR (`clk_w` AND
+`eof_w15912`)**: with its load that is `bc1_ld_in1` = NOT(`eof_w15775` OR (`clk_w` AND `eof_w15912`)). The
+load is not drawn (the strip west), so the extraction gives no equation for it; `bc1_ld_n` =
+NAND(`bc1_ld_in1`, `bc1_ld_in2`) is unchanged. `bc1`'s notes ("Source of `bc1_ld_in1`") had the two ground
+contacts, the three polys and the buried contact as seen; this run draws them and finds the upper stack.
+
+**Piece `m7729`, gate X's wire** (x 7632-7760, y 15590-16024). From the pad (7742,15605) a thin metal south:
+edge lines x 7718 and x 7740 on 364 of 431 rows y 15580-16010 in chip 2 and 352 in chip 1, spacing median
+22 / 21, one row with 25 or more (`eof_edgepair.py 7717 7739 15580 16010 --win 4`); on the plain stretch
+y 15720-15800 both lines on 81 of 81 rows in both chips. Its body is dim over most of the unit, because
+the diffusion's lengthwise edge at x ~7730 lies under it (`tl5_tracks.py v 7728 15560 16020`: bright only
+y 15716-15807 and y 15947-15985). It crosses both gates of the upper stack, both framed boxes and gates B
+and C without a contact (Ambiguity 362) and ends on a pad (7730,16007) (bright centre x 7727-7733,
+y 16002-16012 with a ring all round; a green hole x 7726-7739, y 16004-16015 in the clean shot; no metal
+south of y 16012). The pad's poly row y 16001-16018 runs west under RL3 as poly over field (`railprof.py
+7655 7695 15985 16080`: "16000-21 poly over field") and is orange at x 7619-7631 west of the rail: port
+(7632, 16001-16018); x 7607-7616 is dark and not read.
+
+**Names.** `eof_w16009` (gate X, by the y of its wire's row at the port), `eof_w15775` (gate A),
+`eof_w15912` (gate C), each by the y of its row; glossary rows added. The two nodes carry the names of the
+rows that end on them.
+
+**Seen, not drawn**: a poly end (7632-7648, 15938-15964) against the lower ground land's west edge, another
+net's; the group between RL2 and RL3 (poly blocks at x 7525-7580, a thin metal x 7545-7560, a box
+(7605-7640, 15705-15755)), where both loads must be.
+
 ## Ports
 
 The net is driven outside the package (by `rdp2`'s NOR). `in` marks the port beyond which the
@@ -12143,8 +12259,14 @@ Run 80: four ports for pieces `s5756` and `drv2`:
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
 | `clk_w` | M | (6748-6761, 17000) | out | onto `bl0`'s thin metal (`M 6754,16562 y17000`); the net's driver is south of here (unit 1) |
-| `clk_w` | P | (7745, 15861-15877) | out | run 130, piece `pb` (the port (7000, 18035-18047) of run 80 is drawn on): `bc1`'s "poly B" west of the pad (7795,15868), on under a thin metal and `bc1`'s rail RL3: a gate at y 15860-15883 of `bc1`'s undrawn unit |
-| `clk_w` | P | (7745, 15643-15661) | out | run 130, piece `pb`: the row west of the end pad (7794,15653), on under the same thin metal and RL3: a gate at y 15651-15674 of the same unit |
+| `bl0_w17687` | D | (7636, 15684-15700) | ? | run 131, piece `us` (run 130's two ports of `clk_w` at x 7745 are drawn on): the upper stack's node runs on west of RL3 as a diffusion strip y 15684-15701, seen to x 7590 and turning north at x 7578-7600: probably to its load; not followed |
+| `bl0_w17687` | P | (7790, 15683-15701) | out | run 131, piece `us`: onto `bl0`'s poly row (its port at the same place); the row ends on the node by a buried contact (7722-7750, 15684-15702) |
+| `bc1_ld_in1` | D | (7636, 15823-15843) | ? | run 131, piece `ls`: the lower stack's node runs on west of RL3 as a diffusion strip towards a poly block (7525-7580, 15822-15845) and the VCC land under RL2: probably its load; not followed |
+| `bc1_ld_in1` | P | (7753, 15813-15833) | out | run 131, piece `ls`: onto `bc1`'s poly row (`P 7750,15811:7848,15833`), which ends on the node by a buried contact (7722-7750, 15814-15836) |
+| `eof_w15775` | P | (7626, 15770-15790) | in | run 131, piece `ls`: gate A's row on west of RL3 (`bc1`'s "poly A"); its driver is west, not followed |
+| `eof_w15912` | P | (7770, 16077-16094) | ? | run 131, piece `ls`: gate C's wire, the poly row west of the end pad (7838,16086); orange to x 7764, a dark edge at x 7752-7761, beyond not read |
+| `eof_w16009` | P | (7632, 16001-16018) | in | run 131, piece `m7729`: gate X's wire, the poly row west of the end pad (7730,16007), under RL3 over field; orange at x 7619-7631, x 7607-7616 dark, not read |
+| `vss` | D | (7690, 15588) | ? | run 131, piece `us`: the upper stack's ground end is `bc1`'s land (`D 7637,15442:7699,15598`, its contact (7674,15560)) |
 | `clk` | M | (7513, 18773) | in | the pad of `trunks`' metal `M 8613,18772 x7487` (its `C 7500,18772`) |
 | `vcc`, `vss` | M | (6930, 18580-18732), (6930, 18777-18822), (7560, 18580-18732) | - | the two supply bands, drawn only over the row; they run on west and (the upper one) east |
 
@@ -15778,6 +15900,34 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
      shot is flat cream with no green (142-150 / 123-127 / 80-89), and the metal's east line crosses the box
      at x 9908-9910 (`px.py col 9903 16760 16792 4 metal,metal1,acid1b,acid1`). Chip 1's fringed shot is
      yellow-green there as on the south pad's hole and does not separate the two.
+
+362. **Run 131: the unit under RL3: the two buried contacts and the thin metal that crosses them; read, not
+     proved** (pieces `us`, `ls`, `m7729`; traps 24, 26, 27). (a) **The two framed boxes** (7722-7750,
+     15684-15702) and (7722-7750, 15814-15836) are read as buried contacts of the rows of `bl0_w17687` and
+     `bc1_ld_in1` onto the nodes of the two stacks: each row ends in its box, the box's centre is cream in
+     the clean shot (the look of poly on diffusion without a gate band), chip 2's stripped shot is red over
+     green there, and no field lies between the row's end and the node's tan. Both boxes lie under the thin
+     metal x 7718-7740, so neither is seen free of metal, and the two are the same build (`r131_mo.png`):
+     one reading for both. The alternative, the row ending as a gate over the node's east tongue, would
+     need diffusion east of the box, and there is none (plain ground east of x 7752 on both rows). (b)
+     **No contact of the thin metal at either box.** Both metal shots have a small dim spot at
+     (7733,15692) and (7733,15826) (two samples wide, red 112-181, against six samples of 190-230 on the
+     end pad (7730,16007): `eof_map5.py 7710 15676 7756 15708 2`, `7710 15808 7756 15842 2`, control `7708
+     15990 7754 16024 2`); the metal is not widened (spacing 21-22, one row of 431 with 25 or more); the
+     clean shot's green at the boxes is a band along each box's south frame that runs beyond the metal's
+     lines (`eof_greenw.py 7718 7740 15612 15990`: y 15695-15702 x 7714-7748, y 15828-15835 x 7734-7748),
+     where the end pads have a hole inside the lines. Against, not decided: chip 2's stripped shot has a
+     green patch at (7728-7738, 15822-15836) inside the lines (that shot has no green hole at the control
+     pad either: trap 27 (g)), and chip 1's fringed shot a green stripe x 7720-7722 along the whole metal
+     through both boxes (it runs on where there is no box: a fringe along the metal's west line). A
+     contact there would tie gate X's wire to `bl0_w17687` or to `bc1_ld_in1`. (c) **The diffusion in the
+     open gap x 7700-7712**: read as one piece from under the rail to the edge at x 7728-7732 at the three
+     gates X, `clk_w` upper, B and C (orange on the gate rows in chip 2's metal shot, no lengthwise edge),
+     so each gate is one transistor 67-80 wide; were there a field strip in the gap the transistors would
+     be narrower, with the same connections, except that the nodes' tongues to the boxes would be cut off
+     from the stacks. (d) The west ends of the rows of X, `clk_w` (twice) and C lie under the rail's west
+     margin (x 7631-7647), read from the clean shot under metal; a row that ran on west would be a port
+     missed (gate A's does run on, and is a port).
 
 ## Review
 
@@ -22915,7 +23065,7 @@ Round 153: no findings.
 
 ## Not done
 
-True after run 130 (2026-12-09). The user's list of 2026-11-30 is worked through as far as this package reaches
+True after run 131 (2026-12-09). The user's list of 2026-11-30 is worked through as far as this package reaches
 (items 1, 3 and 4 done by runs 82-86; item 2 is `mra`'s: load 2's tie and `_d`'s load, AMB-074; left of item 4:
 `trunks`' route of `ck_out` west of the contact (13715,16562), read at 1x only, R4). What is open now is follow
 tasks; claim the strip of the one you take. **Item 3(a), what the two latches on the W rail feed and their twin, is done as far as
@@ -23027,20 +23177,18 @@ these photos, another package's (`cdp2`'s contact (8337,7698)), or waits for the
    `eof_w16560`), item 5); what it means wants the simulation.
 
 7. **What a next run can take** (each a bounded follow task or a re-read; claim its strip):
-   (a) **The unit of `bc1` that `clk_w` gates, under `bc1`'s rail RL3** (x about 7640-7760, y 15620-15960;
-   `bc1`'s Queue row "`bc1` (continue)", the group x 7190-7860, y 15570-16300 that makes `bc1_ld_in1`).
-   `clk_w`'s east branch is drawn (run 130) and ends as two ports at x 7745: `bc1`'s "poly B" (y 15861-15877)
-   and the row y 15643-15661. West of the ports each runs under a thin metal (edge lines at about x 7717 and
-   x 7738; under it the clean shot has both rows as bright as a gate band: trap 23), through an open gap
-   (x 7700-7712) and under RL3 (x about 7648-7700), where `railprof.py 7655 7695 15620 15960` has four gates
-   on one diffusion: y 15651-15674 (`clk_w`'s upper row), y 15773-15797 (`bc1`'s "poly A"), y 15860-15883
-   (poly B, `clk_w`), y 15904-15926 ("poly C", from the pad (7838,15915)); `bc1`'s notes ("Source of
-   `bc1_ld_in1`") have VSS contacts at (7677,15745) and (7672,15945), a narrow strip (7706-7730, 15790-15855)
-   where `bc1_ld_in1`'s row (drawn to x 7750, y 15811-15833) is taken to end in a buried contact, and no load
-   found. `bl0_w17687`'s row y 15682-15702 enters the same group (`bl0`'s port (7790,15692); it runs on west
-   under this run's metal x 7795). Views: `r130_c1.png` (3.1x, four shots), `r130_c2.png`, `r130_c3.png`
-   (5x, grid too fine), `r130_s2.png` (1.5x, the whole corner). A small cell: survey it once, then every part
-   in place. Take this next.
+   (a) **The loads and the three inputs of the unit under `bc1`'s rail RL3** (run 131 drew the unit: two
+   stacks of pull-downs that `clk_w` gates; `bc1`'s Queue row "`bc1` (continue)", the group x 7190-7860,
+   y 15570-16300). Open, each a port of this package: **the two nodes' loads**: `bl0_w17687`'s diffusion
+   strip west of the rail (port D (7636, 15684-15700); seen to x 7590, turning north at x 7578-7600) and
+   `bc1_ld_in1`'s (port D (7636, 15823-15843); toward a poly block (7525-7580, 15822-15845) and the VCC land
+   x 7470-7522 under RL2 that run 33 drew, `D 7470,15728:7522,15846`); the group between RL2 and RL3 has
+   also a thin metal x 7545-7560 and a box (7605-7640, 15705-15755). With the loads the extraction gives
+   both equations. **The three inputs**: gate A's row `eof_w15775` west of (7626, 15770-15790); gate X's
+   wire `eof_w16009`, the poly row west of (7632, 16001-16018) (x 7607-7616 dark); gate C's wire
+   `eof_w15912`, the poly row west of (7770, 16077-16094) (a dark edge at x 7752-7761). All five lead west
+   into the same group: survey it once (x 7440-7640, y 15580-16110), then every part in place. Views:
+   `r131_o1.png`-`r131_o4.png`, `r131_s1.png`. Take this next.
    (b) **The fourteen open ends `eof_nbox_s#`**: the box (x 4600-4635, y 11662-11692 in row s1) at the north
    end of each `eof_ld` transistor and the poly column x 4607-4625 from it north to the VSS-tied band
    y 11527-11545 are not drawn (Ambiguities 152, 156; run 129's views `r129_b0.png`-`r129_b3.png` show

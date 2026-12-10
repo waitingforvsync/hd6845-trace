@@ -8649,3 +8649,98 @@ C 7794,15653 s=20x20
 P 7745,15643:7782,15661
 N P 7760,15869 clk_w
 N P 7760,15652 clk_w
+
+# ================================================================ run 131, piece us (2026-12-10)
+# bc1's unit under its ground rail RL3 that clk_w gates (Not done 7(a)), upper stack: two pull-downs in series from
+# bc1's ground land (its contact (7674,15560)) to a node U. Gate X (y 15598-15622), from the pad (7742,15605) at its east
+# end; the node between; clk_w's upper row (run 130's port (7745,15652)) as the second gate; U (y 15668-15700). The
+# channels run from x 7652 (dark line x 7648-7652, field pink west of it under the rail) to x ~7729 (dark line
+# x 7728-7732 under the thin metal x 7718-7740): 77 wide, through the open gap x 7700-7712 between the rail and the
+# thin metal (orange in chip 2's metal shot on both rows, px.py col 7706; no edge line crosses them there: trap 38).
+# Both rows bend 6 px south between x 7690 and x 7655 and end at the rail's west edge (x ~7639; plain ground at x 7628).
+# Clean shot under the rail: px.py col 7655 / 7685 / 7724 15586 15720 2; rows 15590, 15608, 15634, 15656, 15680, 15692.
+# bc1's rail (bc1: M 7666,14900 y16300 w=50) over the unit, for this file's own extraction
+M 7666,15580 y15990 w=50
+N M 7666,15985 vss
+D [ 7652,15588 x7727 y15700 x7636 y15684 x7652 ]
+N D 7690,15592 vss                     # bc1's land: its contact (7674,15560) is in trace/bc1.txt
+# gate X: the row and its pad (bright centre in both metal shots, green hole x 7738-7746 in the clean shot)
+P 7639,15603:7672,15622
+P 7664,15598:7740,15616
+P 7732,15588:7760,15622
+C 7742,15605 s=20x20
+N P 7650,15612 eof_w16009
+# clk_w's upper row on west from run 130's port
+P 7692,15642:7750,15660
+P 7639,15647:7700,15666
+# U's east side: a framed box x 7722-7750, y 15684-15702 under the thin metal, in which bl0's row of bl0_w17687
+# (y 15682-15702, bl0's port (7790,15692)) ends on U's diffusion: a buried contact (cream centre x 7736-7746,
+# y 15688-15698 in the clean shot, red over green by 45-70 in chip 2's stripped shot; no field between the row's end
+# and U's tan: px.py row 15692 7694 7772 2 metal,metal1,acid1b,acid,acid1). The same build stands at N1 (piece ls).
+D 7722,15686:7748,15700
+B 7720,15682:7750,15703
+P 7726,15683:7795,15701
+N P 7770,15692 bl0_w17687
+N D 7680,15690 bl0_w17687
+# U runs on west of the rail as a diffusion strip y 15684-15701 (row 15693: redder than the field row 15716 by 20-25
+# in both chip-2 shots, no edge line between x 7590 and the rail's own): port (7636, 15684-15700); not followed.
+
+# ================================================================ run 131, piece ls (2026-12-10)
+# The lower stack under RL3: ground box with a contact (7678,15747); gate A (y 15770-15790; channel x 7662-7704, the
+# box's width); the node N1 (y 15792-15858); clk_w's row "poly B" as gate B (y 15858-15876) and gate C (y 15902-15920)
+# in series, 67 wide (x 7662-7729), the node between them; ground land with a contact (7680,15949).
+# N1 = the pull-downs' node of A and of (B and C). Clean shot: px.py col 7650 / 7680 / 7722 15712 15996 2;
+# rows 15781, 15805, 15822, 15840, 15869, 15890, 15914, 15934, 15956, 15975; contacts: textmap.py 7650 15722 7716 15772 3,
+# 7646 15926 7716 15980 3; the open gap: px.py col 7706 15590 15996 3 metal,metal1,acid1b,acid (a lengthwise edge at
+# x ~7706 on y 15722-15812: the box, gate A and N1's upper part end there; south of y 15816 the active area runs on
+# east under the thin metal to x ~7730).
+D 7662,15726:7704,15860
+D 7700,15816:7729,15860
+D 7662,15856:7729,15930
+D 7656,15926:7729,15942
+D 7656,15938:7706,15972
+C 7678,15747 s=26x22
+C 7680,15949 s=26x22
+# N1's strip west of the rail, y 15823-15843 (col 7650: tan y 15824-15842, pink field above and below; row 15832
+# west of the rail plain to x 7590): port (7636, 15823-15843); not followed (it leads toward a poly block
+# x 7525-7580 and the VCC land under RL2)
+D 7636,15823:7666,15843
+# N1's east side: the same framed box as U's (x 7722-7750, y 15814-15836), where bc1's row of bc1_ld_in1
+# (bc1: P 7750,15811:7848,15833) ends on N1: buried contact (cream centre x 7736-7746, y 15818-15832;
+# px.py row 15826 7694 7772 2 metal,metal1,acid1b,acid,acid1; col 7741)
+D 7722,15816:7748,15834
+B 7720,15812:7750,15836
+P 7726,15813:7756,15833
+N P 7742,15823 bc1_ld_in1
+N D 7680,15830 bc1_ld_in1
+# gate A: from west of the rail (orange at x 7628 and x 7612, px.py col) to its end x ~7722 over field
+P 7626,15770:7722,15790
+N P 7640,15780 eof_w15775
+# gate B: clk_w's row on west from run 130's port to its end at the rail's west edge
+P 7647,15858:7750,15876
+# gate C: from its end under the rail's west margin (x ~7631) east to an end pad (7837,15912) (bright centre x 7832-7841,
+# y 15906-15916 in both metal shots, green hole; px.py row 15913 7736 7872 3, col 7838 15886 15950 2; plain ground north
+# of the pad: bc1_ld_in1's metal on the same track ends on its own pad 90 px north). The pad's metal (edge lines x 7828 /
+# 7851 on 125 of 125 rows y 15936-16060 in both chips: eof_edgepair.py 7828 7848 15936 16060 --win 4) runs south to an
+# end pad (7838,16086) (bright centre y 16082-16090, green hole; px.py col 7837 16056 16112 2), whose poly row
+# y 16077-16094 runs west (orange x 7764-7818, px.py row 16084 7740 7870 3; a dark edge at x 7752-7761, beyond not read):
+# port at x 7770.
+P 7631,15902:7826,15920
+P 7820,15895:7856,15930
+C 7837,15912 s=20x20
+M 7839,15905 y16094 w=17
+P 7822,16068:7856,16103
+C 7838,16086 s=20x20
+P 7770,16077:7826,16094
+N P 7780,15911 eof_w15912
+
+# ================================================================ run 131, piece m7729 (2026-12-10)
+# Gate X's wire: from its pad (7742,15605) a thin metal (edge lines x 7718 / 7740 on 364 of 431 rows y 15580-16010 in
+# chip 2, 352 in chip 1: eof_edgepair.py 7717 7739 15580 16010 --win 4) south over the unit, over both framed boxes
+# without a contact, to an end pad (7730,16007) (bright centre y 16002-16012, green hole), whose poly row
+# y 16001-16018 runs west under RL3 over field (railprof.py 7655 7695 15985 16080) to a port at x 7632.
+M 7729,15612 y16010 w=16
+M 7727,15605 x7752 w=26
+P 7714,15990:7748,16024
+C 7730,16007 s=20x20
+P 7632,16001:7716,16018
