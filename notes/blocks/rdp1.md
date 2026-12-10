@@ -119,7 +119,7 @@ Listed under Status. The routing zone deserves a full pass at 2.5x (about forty 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
 - `hsw_eq_r3` has its use (run 124): by a buried contact (15573-15597, 5665-5690) on a neck of the strip
-  and a poly column north to `bust`'s pad (15580,5108) it is `cdp1_lw1`, the clear of the HSYNC latch `tc2_sr`.
+  and a poly column north to `bust`'s pad (15580,5108) it is `hsw_eq_r3`, the clear of the HSYNC latch `tc2_sr`.
 - Geometry only, not edited: `trace/rdp1.txt` `M 15580,5640 ...` starts at y about 5668, not 5640 (it lies 30 px
   over the poly column, no contact); `D 15416,5704:17012,5726` steps at the neck (about y 5716-5736 west of
   x 15576, y 5694-5713 east of x 15596; review round 147).

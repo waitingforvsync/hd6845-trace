@@ -59,7 +59,7 @@ gate's equation in the names above.
   makes `rcs_x1` (`rcs_x1` = NOT `lc1_w7170`) and holds `lc2`'s ripple counter clear while low;
   `ck_out` is the enable of latch D (`lc1_w7040` = NOT(`rst_c` OR `ck_out` AND `lc1_w7862` OR
   `lc1_w7928`), whose inverse is `lc_step`); `ck_out` gates both sides of `tc2`'s latch
-  (`tc2_sr_q` = NOR(`tc2_sr_q_n`, `rst_c`, `ck_out` AND `cdp1_lw1`), `tc2_sr_q_n` =
+  (`tc2_sr_q` = NOR(`tc2_sr_q_n`, `rst_c`, `ck_out` AND `hsw_eq_r3`), `tc2_sr_q_n` =
   NOR(`tc2_sr_q`, `ck_out` AND `tc2_sr_s`)); `tc2_r5589` runs through `tc2` to a pad (8248,5262)
   whose poly goes on east (no load drawn yet: no extracted gate has it as an input).
 - Believed, not traced: nothing about what the gate is for. `lc1`'s notes believe this gate line to be

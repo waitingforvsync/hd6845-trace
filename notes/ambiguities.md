@@ -723,15 +723,15 @@ its own place (R35).
 ## AMB-027: the two `?P` joins of `tc2`'s set/reset latch `tc2_sr` (2026-11-18)
 
 Proposed by `tc2` (dp111, `notes/blocks/tc2.md`). The latch at x 7760-8250, y 5960-6300 (reset
-`cdp1_lw1`) is cross-coupled through two joins drawn `?P`, dark in every shot; the evidence is edge
+`hsw_eq_r3`) is cross-coupled through two joins drawn `?P`, dark in every shot; the evidence is edge
 lines and the opening of the buried contact's rings. The latch rests on them (marked, not firm).
 `q_n`'s join to its pad poly is one of them. **Drawn `?P`.** Not resolvable in these photos.
 
-## AMB-028: `tc1_ns3`'s metal over `rax`'s five boxes, and `cdp1_lw1` through `rax` (2026-11-18)
+## AMB-028: `tc1_ns3`'s metal over `rax`'s five boxes, and `hsw_eq_r3` through `rax` (2026-11-18)
 
 Proposed by `tc2` (dp111). (1) `tc1_ns3`'s metal crosses `rax`'s five unit boxes; drawn `?M` at the
 five crossings, resting partly on the electrical argument (as AMB-011). (2) North of (8031,5468) the
-follower takes `cdp1_lw1`'s thin metal 440 px through `rax`'s units 3-5 over six contact-like spots,
+follower takes `hsw_eq_r3`'s thin metal 440 px through `rax`'s units 3-5 over six contact-like spots,
 while `rax`'s own profile says short straps: nothing drawn there. (3) `tc2_rxl`'s load tie (box
 x 8021-8048, y +38..+61 per unit) is under metal in units 2-4 and flush under the band in units 0
 and 1 (consistent, not proven); it decides the load's gate, not the equation. Also seen once: the

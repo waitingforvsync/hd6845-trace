@@ -38,7 +38,7 @@ C 11988,3938 s=36x24
 ?B 12006,3853:12022,3877
 
 # ---- gate B, x 12065-12200, drawn from cache/scratch/tr1/b5.png (3x, clean/stripped/metal):
-#      tr1_w12090 = NOT tr1_w12135 (if the load tie holds)
+#      tr1_w12090 = NOT c4l_l3 (if the load tie holds)
 M 12065,3766 x12200 w=38
 N M 12190,3766 vss
 M 12065,3942 x12200 w=44
@@ -48,7 +48,7 @@ D 12092,3732:12195,3782
 C 12165,3755
 # input poly from the north; px col 12135: channel y 3738-3778 bright in both shots, poly end ~3795
 P 12135,3650 y3795 w=22
-N P 12135,3660 tr1_w12135
+N P 12135,3660 c4l_l3
 # output strip west of the gate, north to a buried contact and a poly north
 D 12095,3705:12113,3850
 D 12077,3672:12116,3705

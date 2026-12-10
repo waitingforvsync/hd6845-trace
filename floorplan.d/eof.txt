@@ -366,7 +366,7 @@
 9093,17762:9862,17794    route  eof_w16560 east | the metal's last leg to a pad (9509,17778) and a poly row to run 62's end pad
 7783,6390:7799,6955      route  tc2_sr_s south | the HSYNC latch's set line: thin metal from tc2's port (7791,6400) to an end pad (7790,6953)
 7773,6936:8272,6970      route  tc2_sr_s east | the pad's poly row under seven metals onto cdp2's pad (8332,6954)
-15560,5092:15598,5712    route  hsw_eq_r3 north to the bus | a poly column from a buried contact on the R3 match line's neck (15573-15597, 5665-5690) to the pad (15580,5108) of bust's line cdp1_lw1: the HSYNC latch's clear
+15560,5092:15598,5712    route  hsw_eq_r3 north to the bus | a poly column from a buried contact on the R3 match line's neck (15573-15597, 5665-5690) to the pad (15580,5108) of bust's line hsw_eq_r3: the HSYNC latch's clear
 8831,16024:8845,17318    route  eof_w16000 south to the foot of column B | the first latch pair's data on track x 8838 from its pad (8838,16000) to an end pad (8838,17301)
 8508,17266:8856,17364  logic  inverter on the latch pair's data | eof_w17430 = NOT eof_w16000: its gate is the end pad's row under the rail; output by a buried contact onto a poly loop into the NOR below
 8508,17366:8856,17594  logic  DISPTMG term 3: eof_w16000 AND NOT eof_w17517 | eof_w17472 = NOR(eof_w17430, eof_w17517): pull-downs under the rail and on a column east of it; eof_w17517 is the thin metal x 8643 from the north

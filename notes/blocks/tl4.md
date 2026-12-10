@@ -136,7 +136,7 @@ lc1_w7040  = NOT((ck_out & lc1_w7862) | lc1_w7928 | rst_c)
 lc1_w7928  = NOT((ck_out & lc1_w7780) | lc1_w7040)
 tc2_r5589  = NOT((ck_out & lc1_w7170) | (lc1_w7170 & rst_ck))
 tc2_sr_q_n = NOT((ck_out & tc2_sr_s) | tc2_sr_q)
-tc2_sr_q   = NOT((cdp1_lw1 & ck_out) | rst_c | tc2_sr_q_n)
+tc2_sr_q   = NOT((hsw_eq_r3 & ck_out) | rst_c | tc2_sr_q_n)
 ```
 
 No transistor is added or removed and no other net is joined (whole-die extraction: 2458 nets, 4590

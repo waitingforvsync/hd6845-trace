@@ -133,7 +133,7 @@ across them in the clean shot are the gaps between metals). **b's inputs are not
 
 | Net | Cell row | Row (drawn) | Pad | Metal at the pad |
 |---|---|---|---|---|
-| `bc2_w15388` data (inverter and upper AND) | master 4452-4470 | y 15381-15399 (`px.py col 10420`) | round, (10352,15388) | metal x 10353 south (not followed); the pad is NOT on the horizontal metal y 15392 just east of it (x 10374-10384 reads as poly under oxide: R+G ~270 like the bare row at x 10462-10480, metal 320-400) |
+| `rc_eq_r6` data (inverter and upper AND) | master 4452-4470 | y 15381-15399 (`px.py col 10420`) | round, (10352,15388) | metal x 10353 south (not followed); the pad is NOT on the horizontal metal y 15392 just east of it (x 10374-10384 reads as poly under oxide: R+G ~270 like the bare row at x 10462-10480, metal 320-400) |
 | `eof_w16040` enable (both ANDs) | 4492-4510 and 4708-4728 | y 15423-15441 and 15640-15658 (`px.py col 10466` acid) | (10441,15432), (10441,15650) | one metal x 10441 from y 15418 south past both pads, on south beyond y 15718 (not followed) |
 | `rst_c` clear | 4625-4643 | y 15555-15573 (`col 10300`) | (10226,15565), x 10212-10246 | metal x 10226 north (not followed); it ends on the pad |
 | `bc2_w15607` lower gate's node (output) | 4668-4688 (buried contact at x 10492 in the cell) | y 15599-15617 | (10267,15607), x 10250-10288 | metal x 10267 from the north (crosses the clear row with no contact) ends on it |
@@ -155,8 +155,8 @@ bottom edge accounts for y 15400-15406 only. So b's enable `eof_w16040` is a net
 previous drawing, one metal y 15180-15665, joined them).
 
 Equations (`unsure.py --equations`: the inverter FIRM, the two gates DEPENDS only by feedback, as for a):
-- `bc2_w15352` = NOT `bc2_w15388`
-- `bc2_w15476` = NOT( `bc2_w15388` AND `eof_w16040` OR `bc2_w15607` )
+- `bc2_w15352` = NOT `rc_eq_r6`
+- `bc2_w15476` = NOT( `rc_eq_r6` AND `eof_w16040` OR `bc2_w15607` )
 - `bc2_w15607` = NOT( `rst_c` OR `eof_w16040` AND `bc2_w15352` OR `bc2_w15476` )
 
 Sizes: the cells' (the master's). Checked against unit a rather than drawn anew: per transistor, the
@@ -1023,7 +1023,7 @@ pads on one metal touching no other pad; 4x overlays (every contact on a ring; b
 rings on their rails); the output row on the lower node `bc2_w15607`; the thin metal
 x 10682 absent between y 15256 and 15412 (units a and b rightly separate there);
 `tools/sameconn.py c4baf0a`: only additions, unit a's connections identical; extraction
-0 errors; `bc2_w15352 = NOT bc2_w15388` firm, the two latch equations depend only on the
+0 errors; `bc2_w15352 = NOT rc_eq_r6` firm, the two latch equations depend only on the
 master cell's `?` load ties. Geometry only: t1898/t1899 are drawn W 72 and read about 66
 (the 38 px reading in the notes is the clean shot's margin effect beside the rail); it is
 the tl1 master cell's width, unit a reads the same. Not checked: the gate widths of t1893
@@ -1681,7 +1681,7 @@ Round 18: no findings that change a connection.
   followed by `eof` run 60 (piece `en432`) through the pad (10441,15650), corners (10441,15788), (10393,15788),
   (10393,15828), (10180,15828) to an end pad (10180,16128), whose row runs west (no driver yet). The port
   (10441,15665) is met.
-- Copy b's data `bc2_w15388` ("metal x 10353 from the pad south (not followed)"): followed by `eof` run 61
+- Copy b's data `rc_eq_r6` ("metal x 10353 from the pad south (not followed)"): followed by `eof` run 61
   (piece `d388`): corners (10353,15698), (10311,15698), (10311,15740), a pad (10268,15738), a poly hop to a pad
   (10268,15868), a metal x 10268 to an end pad (10268,16389), whose row runs east toward the rail column (no
   driver yet). The port (10353,15440) is met.
@@ -1718,7 +1718,7 @@ Round 18: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
 
-- `bc2_w15388` (port `M 10353,15440`, latch copy b's data) is R6's match `rc_eq_r6` (`eof` runs 61, 105; the alias is
+- the wire `bc2` called w15388 (port `M 10353,15440`, latch copy b's data) is R6's match `rc_eq_r6` (`eof` runs 61, 105; the alias is
   in `trace/eof.txt`, rename proposed for the refresh).
 - `eof_w16040` (port `M 10441,15665`, copy b's enable) is followed by `eof` runs 60 and 106 to its source, an inverter
   of `ck_out` at 10486-10770 x 18358-18548: the wire `bc2` called w15432 = `eof_w16040` = NOT `ck_out` (renames proposed:

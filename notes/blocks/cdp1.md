@@ -264,8 +264,8 @@ every vertical line):
   west of the step they lie at y 4850 (c2), 4893 (c1), 4937 (a0), 4981, 5024, 5068 (a2),
   east of it at 4893 .. 5110. Three more start east of the step, at c3's, c4's and c5's
   contacts. So at the east edge the order from the top is c5, c4, c3, c2, c1, a0,
-  `cdp1_lw1`, `db_b6`, a2.
-- `cdp1_lw1` (west y 4981, east y 5024) and `db_b6` (west y 5024, east y 5068) cross the
+  `hsw_eq_r3`, `db_b6`, a2.
+- `hsw_eq_r3` (west y 4981, east y 5024) and `db_b6` (west y 5024, east y 5068) cross the
   whole block, west edge to east edge, with no contact in it.
 - The a0 line (track y 4937 west of the step) has a second contact at (8727,4937): a
   metal line goes down from it at x 8727 into rows D and E's slice-0 position (drawn
@@ -273,7 +273,7 @@ every vertical line):
 
 Believed, not traced: these are the internal data bus, c5..c1 = five adjacent data bits
 in order and a0, a3, a2 the other three (a3 reaching its bus line west of the block,
-perhaps as `cdp1_lw1` or `db_b6`). Which end is bit 0 is not established here: the lines
+perhaps as `hsw_eq_r3` or `db_b6`). Which end is bit 0 is not established here: the lines
 have to be followed east.
 
 ## Ports
@@ -298,7 +298,7 @@ have to be followed east.
 | `ra_eq_r9` | P | 8340,4459 going west (unbroken to x 7900 by colour scan) | out | 1 when row C equals the compare value |
 | `c4l0`, `_l4588`, `_l4632`, `_l4676`, `_l4719` | P | 8340 and 10850 at those y | - | pass through |
 | `db_b0`, `_c4_bl`, `_c3_bl`, `_c2_bl`, `_c1_bl`, `_a0_bl` | P | 10850, y 4764, 4806, 4850, 4893, 4937, 4981 | in/out | bus lines of the bit lines (c1, c4, c5 also serve a1, a4, a5) |
-| `cdp1_lw1`, `db_b6` | P | 8340, y 4981 and 5024; 10850, y 5024 and 5068 | - | pass through, one track lower on the east |
+| `hsw_eq_r3`, `db_b6` | P | 8340, y 4981 and 5024; 10850, y 5024 and 5068 | - | pass through, one track lower on the east |
 | `db_b7` | P | 10850,5110 | in/out | bus line of a2's bit line |
 | `cdp1_cK_bl` (K = 1..5) | M | x 8857, 9247, 9637, 10027, 10417 at y 5150 (drawn to there), going down through rows D and E to cdp2 (`cdp2_a_sK_bus` at y 5700) | - | continuity through rows D and E seen in the metal median of slices 3-5 only |
 | `db_b5` | M | 8727,5150 going down (the tap at 8727,4937) | - | not followed |
@@ -416,7 +416,7 @@ have to be followed east.
   that bundle down the east edge of cdp2-cdp4. Until then neither row is tied to a
   register number by its strobe.
 - East ends of the bus lines, of the five compare lines and of the five pass-through
-  lines (x 10850); west ends of `ra_eq_r9`, `db_b6`, `cdp1_lw1` and the five
+  lines (x 10850); west ends of `ra_eq_r9`, `db_b6`, `hsw_eq_r3` and the five
   pass-through lines (x 8340).
 - The metal of a2's bus line below its contact (jog to x 9335, on down through rows D
   and E), and the tap of a0's bus line at x 8727 below y 5150.

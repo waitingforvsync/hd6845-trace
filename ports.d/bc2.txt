@@ -5,7 +5,7 @@ bc2_w14955    M  10441,14940   in   enable of latch unit a: metal x 10441 goes o
 bc2_w14955    M  10398,15440   in   enable of latch unit a: the same metal jogs west at y 15392 to x 10398 and runs on south (not followed)
 rst_a    M  10395,15110   in   clear of latch unit a: metal x 10395 going south from the pad: eof's piece isrc joins it to trunks' line
 bc2_w15000    M  10385,15000   out  output of latch unit a: a metal from the north-west ends on the pad (not followed)
-bc2_w15388    M  10353,15440   in   data of latch unit b: metal x 10353 from the pad (10352,15388) south: followed by eof (runs 61, 105) to R6's match rc_eq_r6
+rc_eq_r6    M  10353,15440   in   data of latch unit b: metal x 10353 from the pad (10352,15388) south: followed by eof (runs 61, 105) to R6's match rc_eq_r6
 eof_w16040    M  10441,15665   in   enable of latch unit b: metal x 10441 from b's two enable pads on south: followed by eof (runs 60, 106) to eof_w16040 = NOT ck_out
 rst_c    M  10226,15515   in   clear of latch unit b: metal x 10226 from the pad (10226,15565) north: followed by eof (run 108) to rst_c on line y 14699 of bc1's bus
 bc2_w15607    M  10267,15515   out  latch unit b's lower node (a's bc2_w15029 side): metal x 10267 from the pad (10267,15607) north (not followed)

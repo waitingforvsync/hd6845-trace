@@ -34,7 +34,7 @@ default gap bridges). East of the staircase: metal, `tools/follow.py` from each 
 | `db_b3` | 4959 / 4981 | 14630 | **`db_b3`** |
 | `db_b4` | 5002 / 5024 | 15020 | **`db_b4`** |
 | `db_b5` | 5045 / 5068 | 15280 | `amr` c1's inner line (data bit 5 into R3); **`db_b5`**: poly to a pad (15275,5628), metal down x 15277 to a pad (15277,6826), poly east under the VCC rail to a pad (15405,6826), `db_b5`'s metal south (3x, `b5.png`) |
-| `cdp1_lw1` | 5088 / 5110 | 15584 | a poly south at x 15580 (not drawn) |
+| `hsw_eq_r3` | 5088 / 5110 | 15584 | a poly south at x 15580 (not drawn) |
 | `db_b6` | 5131 / 5153 | 16146 | `amr` c2's inner line (data bit 6 into R3); **`db_b6`**: poly to a pad (16146,5625), metal down x 16144 and west to a pad (16005,6825), poly west under the VCC rail to a pad (15870,6825), metal to `db_b6` (2.5x, `b6.png`) |
 | `db_b7` | 5175 / 5196 | 16926 | `amr` c3's inner line (data bit 7 into R3); **`db_b7`**: poly to a pad (16922,5625), metal down x 16926, west to x 16839 and south: the through line on slice s7's strap track that `rdp2`/`rdp3` already identified as `db_b7`'s branch "to the upper array" (drawn from y 9440) |
 
@@ -59,7 +59,7 @@ default gap bridges). East of the staircase: metal, `tools/follow.py` from each 
 ## Not done
 
 1. The east ends left as ports (table).
-2. `cdp1_lw1` (east end 15584, a poly south at x 15580): not followed.
+2. `hsw_eq_r3` (east end 15584, a poly south at x 15580): not followed.
    Bit 7 of the upper array not identified. (R3's low-nibble data lines: drawn by `r3d`, data bits 0-3.)
 3. Renaming the bus as data bus bits once the coordinator agrees on names (aliases are
    used for now).
@@ -244,6 +244,6 @@ photographed pads (real: x ~6490 and ~6447); connectivity unaffected
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
-- The table row `cdp1_lw1` ("a poly south at x 15580 (not drawn)") and Not done 2: drawn by `eof` run 124. The
+- The table row `hsw_eq_r3` ("a poly south at x 15580 (not drawn)") and Not done 2: drawn by `eof` run 124. The
   metal ends on a pad (15580,5108); a poly column runs 560 px south under the supply metal into a buried-contact
   box (15573-15597, 5665-5690) on a neck of `rdp1`'s diffusion strip of the match: the line is `hsw_eq_r3`.

@@ -30,11 +30,11 @@ Inverter A, x 11940-12065 (drawn; `tr1_w11960 = NOT cdp4_w10808`; `unsure.py --e
 | pull-down | `cdp4_w10808` | `vss` - `tr1_w11960` | 47/22 | channel (12005,3758): diffusion box 11966-12062 x 3735-3782, source contact (12042,3758) on the upper rail |
 | load (depletion) | `tr1_w11960` (?) | `tr1_w11960` - `vcc` | 21/52 | channel (11972,3879): textured poly 11942-12003 x 3853-3905 over the strip x 11962-11983; drain in the box 11960-12020 x 3912-3962, contact (11988,3938) on the lower rail |
 
-Gate B, x 12065-12200 (drawn by hand from `b5.png`, 3x clean / chip-2 stripped / metal; `tr1_w12090 = NOT tr1_w12135`; DEPENDS on its own two `?` tie items):
+Gate B, x 12065-12200 (drawn by hand from `b5.png`, 3x clean / chip-2 stripped / metal; `tr1_w12090 = NOT c4l_l3`; DEPENDS on its own two `?` tie items):
 
 | Transistor | Gate | Between | W/L | Where |
 |---|---|---|---|---|
-| pull-down | `tr1_w12135` | `vss` - `tr1_w12090` | 50/22 | channel (12135,3757): box 12092-12195 x 3732-3782, source contact (12165,3755) (ring in the metal shot); `px.py col 12135 3715 3805`: bright y 3740-3775, poly end about 3795 |
+| pull-down | `c4l_l3` | `vss` - `tr1_w12090` | 50/22 | channel (12135,3757): box 12092-12195 x 3732-3782, source contact (12165,3755) (ring in the metal shot); `px.py col 12135 3715 3805`: bright y 3740-3775, poly end about 3795 |
 | load (depletion) | `tr1_w12090` (?) | `tr1_w12090` - `vcc` | 21/52 | channel (12102,3879): textured poly 12072-12133 x 3853-3905 over the strip x 12092-12113; drain box 12090-12150 x 3912-3962, contact (12117,3937) |
 
 B's extra box: 12168-12195 x 3850-3905, east of the tie lobe and separated from it by a dark edge
@@ -177,7 +177,7 @@ Round 1 (gates B and C): no findings.
   and A of cell 1 (2) is the data of cell 3 (4); gate Y of all four is `rst_c` (run 99). N of cells 3 and 4 feeds the
   VSYNC switch through `eof`'s inverters (run 94). Table and evidence: `notes/blocks/eof.md`, Status and "Run 94"
   to "Run 102".
-- Gate B's input `tr1_w12135` is `c4l_l3` (run 93: drawn north under seven metals to a pad (12130,3244); an alias
+- Gate B's input the wire `tr1` called w12135 is `c4l_l3` (run 93: drawn north under seven metals to a pad (12130,3244); an alias
   until the refresh). `tr1`'s three outputs are drawn on from its ports (run 101): `tr1_w12220` by the track y 3420
   to both enables of cell 2, `tr1_w12090` by the track y 3550, a poly column x 12646-12665 and the track y 3463 to the
   data of cells 2 and 1, `tr1_w11960` by the track y 3463 to two columns of cell 1.

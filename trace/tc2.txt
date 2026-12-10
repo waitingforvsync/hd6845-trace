@@ -159,7 +159,7 @@ M 6727,4870 y4996 w=49
 # ===== Piece 4 (2026-11-17): the latch at x 7760-8250, y 5960-6300 (two cross-coupled gates
 # ===== with their loads), its five lines in and two out.
 #
-#   tc2_sr_q   = NOR(tc2_sr_q_n, rst_c, ck_out AND cdp1_lw1)
+#   tc2_sr_q   = NOR(tc2_sr_q_n, rst_c, ck_out AND hsw_eq_r3)
 #   tc2_sr_q_n = NOR(tc2_sr_q,             ck_out AND tc2_sr_s)
 #
 # Build: one diffusion x 7977-8073 (its west 47 px in the open, the rest under the ground
@@ -230,7 +230,7 @@ P 7850,6183:8073,6203
 M 7880,6012 y6111 x7837 y6400 w=20
 N M 7837,6300 ck_out
 
-# --- row B (cdp1_lw1): pad (7837,6064), poly east y 6055-6081, ends rounded at x 8088. The
+# --- row B (hsw_eq_r3): pad (7837,6064), poly east y 6055-6081, ends rounded at x 8088. The
 #     pad's metal comes from the north (x 7826-7846, follower: end (7835,5520); g1_bnorth.png
 #     2.1x: no pad on the ten rows it crosses) from the pad (7836,5520), whose poly goes east
 #     (below). The L's metal passes 18 px south of the pad (g1_wpads.png: no metal between
@@ -248,7 +248,7 @@ P 7845,5510:8020,5530
 #     hole; the poly ends there). From the pad a thin metal x 8022-8040 runs north: piece 7.
 P 8014,5504:8048,5537
 C 8031,5520
-N M 7836,5800 cdp1_lw1
+N M 7836,5800 hsw_eq_r3
 
 # --- node q (tc2_sr_q): poly from the pad (7922,6108) east, ending on the strip between rows
 #     B and C in a box of nested rings (buried contact, 7975-8005 x 6090-6122: g1_W1.png).
@@ -381,9 +381,9 @@ M 6838,4858:6926,4905
 M 6882,4899:6926,4996
 N M 6862,4700 vss
 
-# ===== Piece 7 (2026-11-18, run 3): cdp1_lw1 north of the pad (8031,5520): one thin metal
+# ===== Piece 7 (2026-11-18, run 3): hsw_eq_r3 north of the pad (8031,5520): one thin metal
 # ===== x 8022-8040 over rax's units 2, 3, 4 to the pad (8031,5066), a poly row east, a pad, a
-# ===== metal to the west end of cdp1_lw1. The latch's reset line IS cdp1_lw1.
+# ===== metal to the west end of cdp1's line through the data bus channel. The latch's reset line IS that line: hsw_eq_r3 (eof run 124).
 # The metal is one piece (e_line8031.png 2.6x, both metal shots and the clean shot: both edge
 # lines unbroken from y 5080 to 5505; under it the clean shot has protected colours throughout,
 # where the same features of units 0 and 1, which have no metal there, have open colours). Over
@@ -407,7 +407,7 @@ N M 6862,4700 vss
 # gap, x 8092-8108, 8172-8188, 8220-8268) to the pad (8291,5066) (contact; field east of it).
 # Metal x 8282-8300 north over db_b6's row y 5024 (no pad) to y 4980, east along y 4970-4990
 # to the pad (8353,4981) (contact: e_pads_r.png; textmap 8328 4958 8384 5004), the west end of
-# the poly that cdp1 draws from x 8340 as cdp1_lw1 (e_pad8290.png 3.9x). The last 100 px lie
+# the poly that cdp1 draws from x 8340 as hsw_eq_r3 (e_pad8290.png 3.9x). The last 100 px lie
 # east of this package's region (x 8250), drawn so that the line is one piece.
 M 8031,5528 y5058 w=18
 P 8016,5050:8048,5082
@@ -480,15 +480,15 @@ M 8205,5754:8248,5965
 #   - the metal runs on south to its end, the pad (8204,5672) (follow.py 8205 5000 S: end
 #     (8203,5680); e_rail.png 0.82x; segs.py: x 8199-8211 at every y sampled). It crosses the
 #     rows of the bus field, the L of sl_eq_r5_n's row (y 4707-4725), db_b6's row y 5024 and
-#     cdp1_lw1's row y 5066 without a contact (textmap 8180 4694 8226 4736, 8192 5046 8222 5088:
+#     hsw_eq_r3's row y 5066 without a contact (textmap 8180 4694 8226 4736, 8192 5046 8222 5088:
 #     metal whole between two edge bars, the row uniform under it), and has ONE contact on the
 #     way, (8204,5371), on the west end pad of a poly that runs east along y 5359-5379 past
 #     x 8250 (e_pads_e.png 4x four shots, first tile; e_east2.png 2.4x: on to x 8425 through
 #     what stands east of the region, not drawn there). A scan of the clean shot down the
 #     metal (green over red) finds only the two contacts and a weak 15 px at y 4888-4902.
 #   - pad (8204,5672) (e_pads_e.png second tile: ring and bright centre, green hole): a poly
-#     row y 5663-5683 west under the VCC rail, db_b6's metal, cdp1_lw1's thin metal, the ground
-#     rail, tc1_ns3's and cdp1_lw1's metals (no pad on it: e_rows56.png 2.7x; the clean-shot
+#     row y 5663-5683 west under the VCC rail, db_b6's metal, hsw_eq_r3's thin metal, the ground
+#     rail, tc1_ns3's and hsw_eq_r3's metals (no pad on it: e_rows56.png 2.7x; the clean-shot
 #     scan along it finds nothing between its end pads) to the pad (7748,5673) (e_rows56w.png
 #     2.65x: ring and bright centre; ras's notes: "a pad at the channel's west end").
 #   - metal x 7742-7757 south (follow.py 7748 5700 S: end (7749,6070)) to the pad (7750,6065)
@@ -520,7 +520,7 @@ N M 7749,5900 ral_stb
 # ===== Piece 10 (2026-11-18, run 3): the line of the pad (7790,6152) (wiring only), named
 # ===== tc2_r5718 for its row. From the east:
 #   - a poly row y 5708-5728 from past x 8250 west under the VCC rail's east leg, db_b6's
-#     metal, the ground rail and cdp1_lw1's metal (e_p10row.png 2.5x, three shots: one poly, no
+#     metal, the ground rail and hsw_eq_r3's metal (e_p10row.png 2.5x, three shots: one poly, no
 #     pad) to the pad (7791,5718) (e_p10a.png 4x, three shots: ring and bright centre, green
 #     hole; field west of it; ras's notes: "a pad at the channel's west end");
 #   - metal x 7783-7799 south over ras's comb rows without a pad (follow.py 7794 5760 S: end
@@ -561,7 +561,7 @@ N M 7791,5900 tc2_r5718
 #     Five contacts would also short rax_o0..rax_o4.
 #   - pad (7899,5633): n3_pad.png (4.6x, four shots): ring, bright centre, green hole; the
 #     metal ends on it; field east of it.
-#   - poly row y 5622-5643 west (n3_rowW.png 4x, three shots; under cdp1_lw1's metal x 7836 and
+#   - poly row y 5622-5643 west (n3_rowW.png 4x, three shots; under hsw_eq_r3's metal x 7836 and
 #     under rax_o4's metal, which lies ON the row from x 7705 to 7792 without a contact: the
 #     clean-shot scan along the row finds no hole; the dark rings on the row at x 7645, 7687,
 #     7812 stand where the gaps between the vertical metals cross it and are not in the chip-2
@@ -610,8 +610,8 @@ N M 7661,6300 tc1_ns3
 #   - the pad (8246,5589) (r89_pads.png: ring, bright centre, green hole; field east of it;
 #     bare ground south of it).
 #   - poly row y 5578-5598 west (r89_E.png 3.3x four shots, n3_rowW.png 4x three shots,
-#     r89_W.png 4x three shots) under ral_stb's metal, the VCC rail, db_b6's metal, cdp1_lw1's
-#     thin metal, the ground rail, tc1_ns3's and cdp1_lw1's metals and ras's nest of metals;
+#     r89_W.png 4x three shots) under ral_stb's metal, the VCC rail, db_b6's metal, hsw_eq_r3's
+#     thin metal, the ground rail, tc1_ns3's and hsw_eq_r3's metals and ras's nest of metals;
 #     rax_o3's metal lies ON it from x 7662 to 7750 without a contact. The clean-shot scan
 #     along it (green over red, y 5584-5592, x 7460-8270) finds only the east pad's hole; the
 #     dark rings on it at x 7600, 7643, 7773, 7812, 7860, 7880, 7925, 8052, 8100, 8180 stand in

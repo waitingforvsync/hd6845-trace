@@ -479,7 +479,7 @@ P 9290,5068 x9412 9455,5110 x10850 w=12
 # Two more lines come from the west edge and also step down: tracks y 4981 -> 5024 and 5024 -> 5068
 P 8340,4981 x9462 9505,5024 x10850 w=12
 P 8340,5024 x9437 9480,5068 x10850 w=12
-N P 8345,4981 cdp1_lw1
+N P 8345,4981 hsw_eq_r3
 N P 8345,5024 db_b6
 N P 10845,4764 db_b0
 N P 10845,4806 db_b1
