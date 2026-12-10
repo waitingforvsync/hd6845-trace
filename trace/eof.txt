@@ -3197,14 +3197,17 @@ N P 7120,16000 eof_w15998
 # Read as one metal (neither piece has a pad or a hole to end on; the south edge line
 # y 16270-16274 is continuous over x 6990-7022 and the arm ends flush with it), and the 16 px
 # at the corner were drawn uncertain (?M) from run 36 to run 128.
-# Run 129, re-read at its own place, drawn plain: the metal's south edge line y 16272 is on
-# every column x 6960-7020 in both metal shots, also on x 7003-7010 where two metals would
-# leave bare ground, and the clean shot has no line there on x 7000-7008 (eof_hpair.py 16250
-# 16272 6960 7030 --str --min 3 --win 4, and --layers acid1b); on the corner's rows the dark
-# vertical line is the one bar of the poly column's west edge (chip 2: at x 7006-7007, where
-# that edge lies in the open south of the metal, not at x 7004 as north of the corner, where
-# the arm's own west edge lies on it: eof_edgepair.py 7004 7024 16225 16280 --win 4 --rows).
-# Not explained: a red-brown shoulder x 7009-7013, y 16257-16263 (Ambiguity 138).
+# Run 129, re-read at its own place, drawn plain (review round 152 agrees). What carries it:
+# on the corner's rows the dark vertical line is the one bar of the poly column's west edge
+# and no edge line of a metal: 5 px under red 100 at x 7004-7008 with a minimum of 61-79 in
+# chip 2, as where the same metal crosses the same kind of edge at x 6962, against 8 px at
+# 40-47 north of the corner, where the arm's own west edge lies on that edge (px.py row
+# 16260 / 16240 6996 7012 1 metal,metal1); and the arm's west edge line stops at the inner
+# corner (x 7000-7002 is bright from y 16252). The bus metal's south edge line y 16272 runs
+# on across the corner in both chips where the clean shot has none (eof_hpair.py 16250 16272
+# 6960 7030 --str --min 3 --win 4, and --layers acid1b): that excludes a gap of bare ground,
+# not two ends whose edge lines touch. A slit inside the 5 px bar is not excluded by a line.
+# Not explained: a red-brown pocket x 7009-7013, y 16257-16263 (Ambiguity 138).
 # Drawn west to x 6990 (run 36: port; run 37 draws the metal on west)
 M 7014,16000 y16268 w=13
 M 6999,16262 x7017 w=13

@@ -220,6 +220,8 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   runs across the corner in both chips where two metals would leave bare ground; Ambiguity 138 for what is
   not explained there). No connection changed; `eof_w15998` = NOT `eof_w15781` stays marked by the
   inverter's ties (Ambiguities 136, 137).
+- Review of run 129: round 152 (full: no findings that change a connection; two corrections to the notes:
+  what the south edge line at the corner excludes, and what the green strip beside the box is).
 - Full extraction with run 129: 2,497 nets, 5,094 transistors, 0 errors, 0 warnings; 1,174 of 1,537 equations
   firm; 1,015 uncertain items; 82 nets joined only through uncertain items.
 
@@ -11781,11 +11783,17 @@ row's offset gives 37-39 px dark in both chips, in one piece or in two. Read in 
   to +53) and in chip 2's stripped shot (+3 to +32), where the pad's hole in the same row is green in both
   chip-1 shots (-10 to -37 in the fringed one, greenest 5x5; 0 to -19 in the clean one) and in chip 2's in
   thirteen rows of fourteen (`eof_r129_w.py --patch`; searched for its greenest 5x5 like the pad, the strip
-  is -9 to +10 in chip 2's shot and -22 to +20 in chip 1's fringed one, olive with blue 44-76 where the
-  hole's green has blue 75-115). The box's centre (x 4610-4622) is cream in the clean
+  is -9 to +10 in chip 2's shot and -22 to +20 in chip 1's fringed one, there olive with blue 39-76 where
+  the hole's green has blue 75-115). The box's centre (x 4610-4622) is cream in the clean
   shot (poly on the box's floor) and has a green patch (4610-4618, 11670-11678) in chip 2's stripped shot
-  (trap 27 (d), (g)). What the green strip is (the box's floor west of its poly, or the clean shot's residue
-  beside a frame under a metal, as under `inv17`'s metal: Ambiguity 361) is not decided.
+  (trap 27 (d), (g)). What the green strip is: read by review round 152 as **the floor of the buried-contact
+  window west of its poly** (trap 26: it hugs the poly's west edge, greenest at x 4604-4607, is pink-brown in
+  chip 2's stripped shot and runs past the metal's west line in some rows); adopted, nothing is drawn from
+  it.
+- From round 152, for chip 1: the clean shot's margin bar west of the metal (x 4588-4590) runs straight past
+  the box's rows, and both fringed stripped shots have the west line on 37-43 of the 43 rows in every copy
+  (the reviewer's measurement, without a control). Chip 1's metal shot has a diagonal dark streak over the
+  box's west cell in most copies, with no ring.
 - Not re-read: the strap's north end on the VSS-tied poly band (Ambiguity 156); the box itself and the poly
   column north of it, which are not drawn (the open ends `eof_nbox_s#`).
 
@@ -11809,7 +11817,10 @@ lower unit's poly column. Read again:
   pink (185-193 / 115-119 / 121-124) from y 16262 to y 16272 and turns to open ground from y 16276, with no
   line; both metal shots have the line at y 16270-16274 (red 32-35 in chip 2, 36-39 in chip 1) between
   ground of 81-91 north of it and 75-87 south of it. A line that both metal shots have and the clean shot
-  lacks is the metal's. (In chip 2 a weak line at y 16250-16254 is also found on the arm's columns x
+  lacks is the metal's. **What this excludes is less than this run first wrote** (review round 152): two
+  ends whose bright bodies are 9 px apart have their own edge lines meeting on those columns and would be
+  dark there too; the line excludes a gap with bare ground in it, not that. The next point and the
+  reviewer's (below) carry the reading. (In chip 2 a weak line at y 16250-16254 is also found on the arm's columns x
   7007-7020; the clean shot has one there on x 7016-7019, an edge beneath: not read as an edge of the metal.) The control for what a line does at a metal's end is run
   82's real break (the track x 9099, y 15839-15860: neither line on 17 and 22 rows running across 20 px of
   bare ground), read then with the vertical form of the same test.
@@ -11822,7 +11833,17 @@ lower unit's poly column. Read again:
   `px.py row 16262 6934 7022 1 metal,metal1`: the bar is under red 100 on 5 px in chip 2 (x 7004-7008) and
   6 px in chip 1 (x 7004-7009), like the bars where the same metal crosses the edges of three other poly
   columns (x 6940-6944, 6961-6964, 6985-6987: 5, 4 and 3 px in chip 2; 4, 3 and 3 in chip 1).
-- **Not explained: a red-brown shoulder east of the bar**, x 7009-7013 on y 16257-16263 (chip 2 114-138 /
+- **No edge line of a metal lies between the two bodies** (review round 152, checked here). The bar on the
+  corner's rows has a minimum of 61-79 in chip 2 (y 16254-16268), like the bar at x 6962 (58-69, the same
+  west flank); one edge line of this metal is 7 px at 25-45, and the arm's west edge on the column's edge
+  north of the corner 8-11 px at 24-47 (`px.py row 16240 6996 7012 1 metal,metal1`: under red 100 on x
+  7000-7007, minimum 40; `row 16260`: on x 7004-7008, minimum 76). And **the arm's west edge line stops at
+  the inner corner**: it lies at x 7001-7003 down to y 16250 and turns west into the bus metal's north line;
+  from y 16252, x 7000-7002 is bright (137-190). Two metals would need the arm to narrow by 5 px or more
+  exactly there.
+- **Not explained: a red-brown shoulder east of the bar** (round 152: a pocket of about 5 x 5 px at
+  (7011,16261), part of a faint band y 16259-16263 across the arm in both chips; the clean shot is solid
+  salmon there, so no contact; not an edge line), x 7009-7013 on y 16257-16263 (chip 2 114-138 /
   48-80 on row 16262; chip 1 a dim band across the whole arm on y 16258-16262, 98-148 / 67-81), which makes
   the stretch under red 150 12 px here in both chips against 6-9 px at the other three bars. The bars at x 6961-6964 and
   x 6985-6987 have a red-brown east shoulder too (chip 2 107-152 / 44-83 on x 6965-6967), shorter. It is in
@@ -13366,11 +13387,12 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
     would settle it: the bus metal's other end (if it has a driver of its own, (b)); nothing more at the
     corner in these photos. `tools/unsure.py` lists the join.
     **2026-12-09, run 129: re-read and drawn plain** ("Run 129" under Logic, piece `corner`). Two things
-    this entry did not have: the bus metal's south edge line is found on every column across the corner in
-    both metal shots, also on x 7003-7010 where reading (b) has bare ground, and the clean shot has no line
-    there (the arm "ends flush with it" above was the same line, seen and not measured against the clean
-    shot); and on the corner's rows the dark line is the one bar of the poly column's west edge, at that
-    edge's own x and of the width of the bars at three other such edges under the same metal. (The bus
+    this entry did not have: on the corner's rows the dark line is the one bar of the poly column's west
+    edge, at that edge's own x, of the width and depth of the bars at three other such edges under the same
+    metal and not of a metal's edge line, and the arm's own west edge line stops at the inner corner (review
+    round 152 measured both independently); and the bus metal's south edge line is found on every column
+    across the corner in both metal shots where the clean shot has none (weaker: it excludes bare ground
+    between two ends, not two ends whose edge lines touch). (The bus
     metal's other end is known since run 37: the gates of the fourteen transistors of cell `eof_ld`; it has
     no driver of its own.) **Still not explained**: the red-brown shoulder x 7009-7013, y 16257-16263 in
     both chips, east of the bar. A hairline break inside the bar itself (5 px) is not excluded by a line.
@@ -22683,6 +22705,62 @@ No geometry changed since the round's commit (notes only). `tools/t.sh eof samec
 
 Round 151: no findings that change a connection.
 
+### Round 152 (full review; run 129: the two re-reads `strapbox`, `corner`)
+
+2026-12-09 22:18 -0600. A fresh agent (Claude Fable 5.2), at commit 4f1789ba, images in
+`cache/scratch/eof/review-152/` (12). Told to suspect: in `corner`, one metal or two metals ending a few
+pixels apart (the dark bar x 7004-7008, the red-brown stretch x 7009-7013 on y 16257-16263, chip 1's dim band
+across the arm), a pad or a contact at the corner or on either leg, either metal running on past the corner,
+the horizontal metal belonging to something else; in `strapbox`, a contact of the strap on the box in any of
+the fourteen rows (the clean shot's green strip between the lines, the bright cells inside the box), a break
+over the box (whose are the two edge lines: the metal's, the box's or the poly column's; chip 1 weaker), a
+pad or a widening, rows that differ from the master.
+
+What it checked: `corner` on 4x and larger views in the metal shots and the clean shot (`c2.png`-`c4.png`)
+and by `px.py` rows and columns: the bar's width and depth on the corner's rows against the same metal's bar
+at x 6962, against one edge line of this metal and against the arm's edge north of the corner; where the
+arm's west edge line goes at the inner corner; the pocket at (7011,16261) in the clean shot; what lies south
+of y 16272 (open poly down to another net's pad (7012,16303)) and east of x 7024 (bare ground); no pad on
+either leg; no contact of the bus metal on the poly column x 6963-6985 (chip 2's stripped shot is green
+there, both chip-1 shots are solid, no ring or pad). `strapbox`: the loop's table re-run (it reproduces),
+the real gap on the track x 9099 as the control (14-17 rows with neither line), moved pairs and the clean
+shot in the master row, the lines' spacing in every copy against the strap's pad, the green strip in three
+stripped shots, the box's centre, the clean shot's margin bar and the fringed shots' west line in every
+copy, and all fourteen copies in four shots at 3.2x (`m_metal.png`, `m_metal1.png`, `m_acid1b.png`,
+`m_acid.png`, `m_metal_4.png`). `sameconn.py 09ccaec2`: identical.
+
+It reported **no finding that changes a connection** and two remarks on the notes, each checked here:
+
+1. **`corner`: the south edge line's continuity excludes less than the comment said.** Two ends 9 px apart
+   (between their bright bodies) would be dark on those columns too. Geometry and notes only (no item
+   changed). **Confirmed**: with an edge line of 3-4 px beyond each bright body, bodies 9 px apart leave
+   no bare ground to show a missing line. The trace's comment, "Run 129" under Logic and Ambiguity 138 now
+   put the reading on the two points the reviewer measured and this run re-measured: no edge line of a metal
+   between the bodies (`px.py row 16260 6996 7012 1 metal,metal1`: under red 100 on x 7004-7008, minimum 76;
+   `row 16240`: x 7000-7007, minimum 40) and the arm's west edge line stopping at the inner corner. The
+   reviewer's verdict on the piece: the photos support joined; plain `M` with Ambiguity 138 kept; `?M` only
+   if a line of a metal edge's strength appeared in the bar. A slit inside the 5 px bar is not excludable,
+   as at any crossing of a poly edge.
+2. **`strapbox`: the green strip is the floor of the buried-contact window west of its poly** (trap 26), not
+   "not decided": it hugs the poly's west edge (greenest x 4604-4607), is pink-brown in chip 2's stripped
+   shot and runs past the metal's west line in some rows. Comment only. **Adopted** in "Run 129" (it agrees
+   with `eof_r129_w.py --patch`: the strip's mean is red over green by 3-32 in chip 2's stripped shot);
+   nothing is drawn from it.
+
+What it found correct: both metals continuous as drawn; no pad and no contact at the box in any of the
+fourteen rows; no pad, contact or continuation at the corner.
+
+What it could not check: the strap outside y 11650-11710 beyond one column profile; its north end
+(Ambiguity 156); an undrawn tan strip under the strap's west half (x 4592-4606, y 11598-11646; the notes of
+piece `ld1` have it as "tan diffusion at x 4595-4604" under the metal, not drawn); a copy of the box with no
+metal over it (none exists).
+
+No geometry changed since the round's commit (a comment in the trace file, and the notes).
+`tools/t.sh eof sameconn.py 4f1789ba`: `connections identical`; `.venv/bin/python tools/sameconn.py
+4f1789ba`: `connections identical`.
+
+Round 152: no findings that change a connection.
+
 ## Not done
 
 True after run 129 (2026-12-09). The user's list of 2026-11-30 is worked through as far as this package reaches
@@ -22807,7 +22885,9 @@ these photos, another package's (`cdp2`'s contact (8337,7698)), or waits for the
    end of each `eof_ld` transistor and the poly column x 4607-4625 from it north to the VSS-tied band
    y 11527-11545 are not drawn (Ambiguities 152, 156; run 129's views `r129_b0.png`-`r129_b3.png` show
    them): if the box is a buried contact onto that column, each transistor pulls its strap to VSS. One cell,
-   fourteen copies; the box's entry side wants trap 24's test.
+   fourteen copies; the box's entry side wants trap 24's test. With it: the tan strip under the strap's west
+   half north of the box (x 4592-4606, y 11598-11646: piece `ld1` read it as diffusion under the metal;
+   not drawn; review round 152 could not check it).
    (c) The other far open ends (`tools/openports.py --prefix eof`): `rst_lat`'s branch row east of
    (10572,17690) (the gate of an undrawn pull-down under `bc2`'s VSS rail; `bc4`'s ground), `eof_ypd`'s row
    east of the foot pad (3957,18255), the three rows west of the column's foot in rows s6, s9 and s13 of the
