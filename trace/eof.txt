@@ -8736,16 +8736,39 @@ N P 7780,15911 eof_w15912
 # Review round 154: gate C's poly does not end at x 7631: it turns south there as a column x 7630-7651 to an end at
 # y ~15982, and crosses an active area y 15936-15968 between the ground land (east, from x 7654) and a diffusion island
 # west of the rail (x 7590-7624, y 15936-15968; a stem x 7594-7606 south to y ~15988): a sixth transistor, gate
-# eof_w15912, vss to the island (eof_w15950). The two dark lines across the column (y 15930-15936, y 15969-15972:
+# eof_w15912, vss to the island (eof_w16009). The two dark lines across the column (y 15930-15936, y 15969-15972:
 # px.py col 7640 / 7633 15894 15996 3 metal,metal1,acid1b,acid) are the island's north and south edges running on
 # under the poly (the island's own outline in chip 2's metal shot: eof_map5.py 7572 15924 7664 16032 3); the column
 # is salmon in the clean shot from x 7630 to x 7650 on rows 15944 and 15962, the land's tan from x 7656, no field
-# between. The stem ends at a dark-outlined box (7585-7616, 15994-16022) that the row of eof_w16009 also ends
-# against: not read, not drawn (port).
+# between.
 P 7630,15902:7651,15982
 D 7590,15936:7660,15968
 D 7594,15964:7606,15988
-N D 7606,15950 eof_w15950
+# Review round 155: the island is the output of an inverter. Its load: a VCC land under bc1's rail RL2 (tan in the
+# clean shot x 7476-7522, y 15903-15956: px.py col 7512 / 7490 15892 15972 4, row 15946 7456 7600 4) with a contact
+# (7490,15928) (bright centre y 15916-15940 in chip 2's metal shot, a green and dark pit y 15932-15940 in the clean
+# shot), and a channel y 15934-15956 from the land east to the island under a poly plate x 7526-7582, y 15914-15975
+# (px.py col 7545 / 7572 15896 15990 3: the plate orange in chip 2's metal shot from y 15917 to y 15971 with two
+# single dark lines y 15929-15932 and y 15956-15962, the channel's edges; between them the clean shot is bright
+# orange, poly on a channel, and red-brown outside them, poly over field). 22 wide, 54 long: a depletion load.
+D 7474,15903:7524,15957
+C 7490,15928 s=20x26
+M 7495,15896 y15966 w=50
+N M 7495,15900 vcc
+D 7520,15934:7592,15956
+P 7526,15914:7582,15975
+# The plate's tie: a leg from its south-east corner south (x 7564-7582, to y ~16015: px.py col 7572 15896 16030 3),
+# whose foot meets the dark-outlined box (7584-7616, 15994-16022) from the west; the island's stem enters the box
+# from the north and the row of eof_w16009 ends against it from the east. Read as the load's tie box: one poly from
+# the leg's foot through the box to the row, on the stem by a buried contact. Hidden under the box's outline
+# (12 px dark bands either side of a small centre (7597-7603, 16002-16012)): drawn uncertain. For it: the clean shot
+# is dark red-brown without a break along y 16009 from the leg (x 7576) to the row (x 7620) (px.py row 16009 7576
+# 7640 3), where at y 15995 the leg has khaki ground east of it (px.py row 15995 7548 7600 3); the three have no
+# other end.
+P 7564,15962:7582,16015
+?P 7578,16001:7622,16016
+?D 7594,15984:7606,16012
+?B 7590,15998:7610,16016
 
 # ================================================================ run 131, piece m7729 (2026-12-10)
 # Gate X's wire: from its pad (7742,15605) a thin metal (edge lines x 7718 / 7740 on 364 of 431 rows y 15580-16010 in

@@ -402,6 +402,4 @@ bc1_ld_in1   D      7636,15823-15843         ?    piece ls: the node N1 of the l
 bc1_ld_in1   P      7753,15813-15833         out  piece ls: onto bc1's poly row (P 7750,15811:7848,15833), which ends on N1 by a buried contact (7722-7750, 15814-15836); bc1's NAND input
 eof_w15775   P      7626,15770-15790         in   piece ls: gate A's row on west of the rail (orange at x 7612; bc1's "poly A"): its driver is west, not followed
 eof_w15912   P      7770,16077-16094         ?    piece ls: gate C's wire: the poly row west of the end pad (7838,16086), orange to x 7764, a dark edge at x 7752-7761; beyond not read
-eof_w16009   P      7618,16001-16018         in   piece m7729: gate X's wire: the poly row west of the end pad (7730,16007), under RL3 over field, to its end at x 7618 against a dark-outlined box (7585-7616, 15994-16022), not read: if it is a buried contact, the wire is the node eof_w15950
-eof_w15950   D      7594-7606,15988         ?    piece ls (review round 154): the drain of the sixth transistor (gate eof_w15912, to vss): an island (7590-7624, 15936-15968) and a stem south, into the same box; not read
 vss          D      7690,15588               ?    piece us: the upper stack's ground end is bc1's land (D 7637,15442:7699,15598, its contact (7674,15560))
