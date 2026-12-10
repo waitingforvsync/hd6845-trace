@@ -8696,7 +8696,7 @@ N D 7680,15690 bl0_w17687
 # east under the thin metal to x ~7730).
 D 7662,15726:7704,15860
 D 7700,15816:7729,15860
-D 7662,15856:7729,15930
+D 7662,15856:7732,15930                # east edge x 7732-7734 at gates B and C (review round 154)
 D 7656,15926:7729,15942
 D 7656,15938:7706,15972
 C 7678,15747 s=26x22
@@ -8733,14 +8733,28 @@ P 7822,16068:7856,16103
 C 7838,16086 s=20x20
 P 7770,16077:7826,16094
 N P 7780,15911 eof_w15912
+# Review round 154: gate C's poly does not end at x 7631: it turns south there as a column x 7630-7651 to an end at
+# y ~15982, and crosses an active area y 15936-15968 between the ground land (east, from x 7654) and a diffusion island
+# west of the rail (x 7590-7624, y 15936-15968; a stem x 7594-7606 south to y ~15988): a sixth transistor, gate
+# eof_w15912, vss to the island (eof_w15950). The two dark lines across the column (y 15930-15936, y 15969-15972:
+# px.py col 7640 / 7633 15894 15996 3 metal,metal1,acid1b,acid) are the island's north and south edges running on
+# under the poly (the island's own outline in chip 2's metal shot: eof_map5.py 7572 15924 7664 16032 3); the column
+# is salmon in the clean shot from x 7630 to x 7650 on rows 15944 and 15962, the land's tan from x 7656, no field
+# between. The stem ends at a dark-outlined box (7585-7616, 15994-16022) that the row of eof_w16009 also ends
+# against: not read, not drawn (port).
+P 7630,15902:7651,15982
+D 7590,15936:7660,15968
+D 7594,15964:7606,15988
+N D 7606,15950 eof_w15950
 
 # ================================================================ run 131, piece m7729 (2026-12-10)
 # Gate X's wire: from its pad (7742,15605) a thin metal (edge lines x 7718 / 7740 on 364 of 431 rows y 15580-16010 in
 # chip 2, 352 in chip 1: eof_edgepair.py 7717 7739 15580 16010 --win 4) south over the unit, over both framed boxes
 # without a contact, to an end pad (7730,16007) (bright centre y 16002-16012, green hole), whose poly row
-# y 16001-16018 runs west under RL3 over field (railprof.py 7655 7695 15985 16080) to a port at x 7632.
+# y 16001-16018 runs west under RL3 over field (railprof.py 7655 7695 15985 16080) to its end at x 7618 (orange
+# x 7618-7630, px.py row 16009 7576 7640 3), against the dark-outlined box (7585-7616, 15994-16022): port.
 M 7729,15612 y16010 w=16
 M 7727,15605 x7752 w=26
 P 7714,15990:7748,16024
 C 7730,16007 s=20x20
-P 7632,16001:7716,16018
+P 7618,16001:7716,16018
