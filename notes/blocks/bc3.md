@@ -153,3 +153,17 @@ Round 1: no findings in what is drawn; one undrawn tap on the output listed in N
 
 - The survey's `findcell` list (`tl1_ua` 0.76 at 8414,16750 (5729,12275), and the copy 607 px above it): both copies are drawn in `trace/eof.txt` (`lat17` at 5729,12276, `lat18` at 5729,11669), with the inverter between them (`dinv17`); with `n338` column A's rail is drawn from y 16015 to y 17560.
 - The nest of Ls south of column B ("at least three other nets with pads at about (8640,17862), (8690,17815), (8720,17778)"): the pad (8643,17865) is `eof_w16040`'s (drawn); the pad (8688,17820) is the east end of `h_eq_r1_n`'s poly row y 17821 (seen, not drawn), with a poly south and east to the gate of the twin of `cap18` at about (8730,17970).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- The poly column x 7962-7983 from the pad (7968,17778) is `clk_w`'s (run 130, piece `c7970`): from the end pad
+  (7968,18037) to the pad (7968,17776); the 44 px arm on it is `bl0`'s wire of `rst_ma` (no contact, read again).
+  The thin metal north of that pad on x 7970 to the jog (7970,16370) and the metal x 8012 to the pad (8011,15868)
+  are `clk_w` too.
+- Two units at column B's foot (8500-8860 x 17260-17595) are drawn by `eof` (run 125): `eof_w17430` = NOT
+  `eof_w16000` and `eof_w17472` = NOR(`eof_w17430`, `bc1_dec00_n`), DISPTMG's third term.
+- Seen, not drawn: a poly column x 7938-7958 in the open from about y 16335, just south of `rst_a`'s end pad
+  (7968,16300), down to the box (7932-7975, 16540-16588); whether it starts on that pad's poly was not looked at.
+  And the gate column between RL2 and RL3 and east of RL3, x 7520-7900, y 16150-17500 (the "left gate group" of
+  Not done): no poly or diffusion of it is drawn by any package (coordinator's view
+  `cache/scratch/refresh/h131_bc3_block.png`, 2026-12-10).

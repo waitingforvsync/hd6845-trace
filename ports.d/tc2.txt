@@ -12,7 +12,7 @@ cnt_bus_b    M  6789-6805,4450   out  to tc1's foot (6797,4372), 70 px north of 
 cnt_bus_b    P  6524-6544,6400   in   poly from the pad (6533,6152) going on south
 vcc          M  6687-6737,4450   -    tcw's VCC rail
 ck_out     M  7827-7847,6400   in   the latch's gate line (rows A and D), going on south (follower: end (7835,7218))
-tc2_sr_s     M  7782-7800,6400   in   row E's line, going on south (follower: end (7791,6958))
+tc2_sr_s     M  7782-7800,6400   in   row E's line, going on south to an end pad (7790,6953) and a poly row east onto cdp2's pad (8332,6954): drawn by eof run 123 (AMB-075)
 tc2_sr_q     M  7913-7931,6400   out  the latch's node q, going on south (follower: end (7922,7046))
 tc2_sr_q     P  8250,6163-6180   out  the arm of q's load poly, going on east under the VCC rail: drawn on by eof (run 104) to the gate of wl_h0's inverter (11456,6911)
 cdp1_lw1     P  8340-8375,4975-4987  ?    the pad (8353,4981): cdp1_lw1 (an alias) meets cdp1's poly; the line goes on east through cdp1 to x 15584

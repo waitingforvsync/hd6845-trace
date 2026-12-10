@@ -1982,3 +1982,10 @@ Round 10: no findings that change a connection.
   line is certainly the metal's own on the centre rows (`eof`'s Ambiguity 273); the box's centre reads green or
   neutral in the two fringed stripped shots with or without a metal over it (the build's own look, not a hole:
   Ambiguity 275; trap 27).
+
+## Corrections (coordinator, from the handoff of `tl5` run 7, 2026-12-10)
+
+- From `tl5` run 7 (2026-12-06, review round 7), cells `tl1_ua` / `tl1_ub`, not edited (within tolerance): in
+  `tl5`'s mirrored copies the lower unit's first series gate poly is drawn to x 5063 where it ends at x about 5071
+  (8 px of poly over field, nothing near it), and the upper stack's west edge is drawn at x 5093 where the line is
+  at x 5096-5100 between the gates and at x 5085-5088 on the third pull-down's rows.

@@ -192,3 +192,9 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
   only in reset (as `rst_cnt` does in `hc`, `rc`, `hsw`); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
   the reset. `c4l_gab` is an alias of `rst_c` in `trace/eof.txt` until the refresh. Where this file says `c4l_gab`
   "has no driver", read this.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- **`sl_gab`, the pass-gate line of the 5-bit counter `sl`, is `rst_b`** (`eof` run 120): from the contact
+  (3968,6520) east by two poly rows, a column and the thin metal y 6717, which `lc1`'s metal of `rst_b` joins at a
+  T (5300,6717). `eof`'s port `sl_gab` P (4260, 6510-6530) meets this package's poly end, which has no port line.

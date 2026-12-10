@@ -376,6 +376,10 @@ Traps, all of them real:
    shots, and it called 145 px of open field north of a unit "diffusion, dark 100%" (`tools/opendiff.py`
    and `px.py pt` settled it). A box's end, or a unit's extent, under a rail is not taken from
    `railprof.py` alone. Neither reading joined anything.
+   Likewise it calls a pale stripe along a rail's centre "diffusion" where the ground under the rail is
+   field: y 3019-3041 under `tl5`'s rail RC (a khaki stripe at x about 5098-5112 in the clean shot, pink field
+   at x 5092, 5118 and 5130; `tl5` run 7, review round 7) and 25 px under the VSS rail at (8700-8745,
+   17347-17372) (`eof` run 125, review round 148). Both were caught by review; geometry only.
 19. **The metal test misses thin metal.** The follower's test (R > 177, G > 128) does not
    see thin, dim lines (under about 16 px): it reports breaks or no line at all. For those,
    profile along and across the line and compare with a known stretch of the same line.
@@ -622,6 +626,15 @@ Traps, all of them real:
    the other two): one copy read in it does not stand for the others. And a pad taken as the positive control
    of a hole test must pass that test in the shot used (the end pad (14950,3831) fails the clean shot's
    `tools/eof_hgreen.py` and passes chip 1's fringed shot's).
+   **`tools/eof_edgepair.py` reports "both" on rows that are dark right across** (`eof` run 128, review
+   round 151: y 16762-16770 and 16786-16797 of the metal x 9899): such rows are not evidence, and its counts
+   are read with the per-row strings beside them. **At a corner of a thin metal a continuous outer edge line
+   does not show a join** (`eof` run 129, review round 152): two ends whose bright bodies are 9 px apart are
+   dark on those columns too. What showed the join at (7014,16262) was the bar's width and depth against the
+   same metal's bar over another poly edge and against one edge line of the metal, and the inner edge line
+   stopping at the corner. For (b)'s control, `tools/eof_copies.py FILE:LINE` lists every copy of a cell's box
+   with the clean shot's colour at its centre and whether a metal runs over it (`eof` run 126: eleven covered
+   copies of `tl1`'s node box against seven uncovered).
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far
@@ -675,6 +688,10 @@ Traps, all of them real:
    other three shots have plain diffusion, and has a bright strip where they have the ring's two weak lines;
    `tl3`'s copy of the build in the open reads the same. Compare it with the same build in the open
    elsewhere before reading anything from it there.
+   And **in such a gap of about 33 px the clean shot showed olive, read as field, over what is diffusion**
+   (`eof` run 111, review round 131, 2026-12-06): both metal shots and chip 2's stripped shot show the
+   diffusion, and the tracer drew field (the nets were the same). In the gap the metal shots' edge lines and
+   chip 2's stripped shot decide, not the clean shot's colour.
 29. **A wire is not finished where it goes under a rail or a thin metal.** A stripe of diffusion
    colour under a thin metal is a diffusion until both its ends are found (`tl3`: 170 px of tan
    beside a load strip was a diffusion wire that turned under the rail to another transistor; a
@@ -785,6 +802,12 @@ Traps, all of them real:
    was listed as another transistor "not read"; it is that foot run on, and its gate is a drawn net. Likewise a
    diffusion added on a reviewer's word is surveyed all round before it is drawn (the west VSS box's arm had a
    gate on its far side).
+   **A poly row's flank scan covers the row's whole length, its ends included, and a "poly end of another
+   net" seen beside a row's end is scanned before it is set aside** (`eof` run 131, review round 154,
+   2026-12-10): gate C's row of the unit under `bc1`'s rail RL3 turned south at its west end under the rail's
+   margin and gated one more transistor; the tracer had run `tools/eof_tee.py` on the open stretch only
+   (x 7750-7815) and taken the turn for another net's poly end (found with `eof_tee.py h 15903 15936 7626
+   7826`). No earlier block is known to be affected.
 33. **Two pads on one line of sight are not thereby on one poly, and a through line is not
    straight because it is straight further on.** `ur` joined two pads 210 px apart at the same y
    across open field (it would have joined two unrelated nets), and drew the left array's through
@@ -889,6 +912,9 @@ Traps, all of them real:
    `tools/px.py col` down the gap in both metal shots shows orange without a break, against plain ground
    between the rows. Read every such gap before calling a row's end a stub. Found 2026-11-23 (`eof` run 64);
    no earlier block is known to be affected.
+   Where a rail lies over the stack (`tl5` run 7, 2026-12-06), the stack's west edge shows as a second line
+   8-12 px inside the rail's own edge line on the stack's rows and is absent on the rows where a node does
+   cross the gap: that pair of readings decides the gap without the gap's colour.
 39. **A long row under rails and tracks is not poly because it is pale there.** In the clean shot a
    diffusion wire and a poly row are both pale under metal, and at 1-2x a row that crosses a rail
    field looks like every poly row beside it. The row y 14105-14122 in the left array's left column
@@ -927,6 +953,23 @@ Traps, all of them real:
    (blue under about 62 on poly against 72-91 on ground). And that shot has a line along a thin metal's edge
    that crosses whatever lies under it (field, a poly arm, a poly row): a line there is a poly's end only if
    it is absent over field beside it (`tl4` run 17).
+   `tools/textmap.py --acid` map 4 likewise reads `F` (poly) on chip 2's ghost of a 25 px gap between two
+   parallel metals (`eof` run 110, review round 130, 2026-12-06): both metal shots show bare ground there.
+   And a cell search is a cut too: `tools/findcell.py` with a region that stopped at y 17150 hid the third
+   unit of a family under one rail (`eof` runs 111-112); search a rail's whole length for a unit's family.
+41. **A branch of a thin metal can hide under one chip's blot, and the tests that look along a wire say
+   nothing of an arm leaving it.** `eof` run 120 (2026-12-07, found by review round 141) drew the thin metal
+   y 6717 straight through x 5300, where `tools/follow.py` had printed "wide from 5300,6720 to 5302,6720" and
+   `tools/tl5_tracks.py` "chip 2 fails 5287-5312"; the tracer read both as a blot, because chip 1 was bright
+   there. A blot it is, but it sat on a T: `lc1`'s metal of `rst_b` joins from the south just below it, so
+   `sl_gab`, `cdp2_w6845` and `rst_b` are one net. What would have caught it: `tools/ports.py --near` along the
+   wire (`lc1`'s port line 185 px away said its metal "turns east" at y 6720), and a look across the wire at
+   every place a follower reports "wide" or one chip fails (a `tools/px.py` column a few pixels off each
+   flank, or `tools/eof_tee.py` on the metal's flanks). `tools/eof_marm.py` scans a file's thin metals for
+   such arms, but finds only 2 of the 4 T's it takes from all trace files (it misses an arm dimmer than its
+   host and most contact tabs, and says nothing where the wire's body is dark): a hit is a place to look at,
+   "none" proves little. It also prints segments drawn 4 px or more off their metal's body; a flank or
+   contact test run on such a centre line tests the wrong pixels. Re-read item R69.
 
 **When a trap turns out to affect work already done**, add the affected blocks to the
 "Re-read list" in `notes/work-packages.md` in the same commit that records the finding.

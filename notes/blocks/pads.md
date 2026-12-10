@@ -137,3 +137,11 @@ group does if row I is not simply the pull-down gate net.
   in series make `hsync_drv_in` from `tc1_ns3`. Geometry only, not edited: the `outdrv ... tag=vsync` instance draws
   the pre-driver's input poly south to about y 2155, where it ends on the pad at (11458,2096) (south edge y 2116;
   `eof` run 91). Joins nothing.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- `cudisp_drv_in` has its driver (`eof` runs 115-119): a three-input NOR under the E rail's south end of the
+  bottom-centre logic (`cudisp_drv_in` = NOR(`bc4_e17127`, `bc4_w17127`, `eof_w17427`), marked by its load's tie),
+  drawn to the pad (7730,18861) on the CUDISP driver's input poly. The join is by overlap at (7721-7742,
+  18912-18920): `pads_out` has no port line for a driver's input. Proposed by the tracer: a port line for each
+  `*_drv_in` poly end, so that the next such join shows in `tools/ports.py`.

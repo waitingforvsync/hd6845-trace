@@ -527,3 +527,10 @@ Round 4: no findings that change a connection.
 
 - The port `rst_c` M (5713,6900) "followed to y 6365" is met: the metal ends on the pad (5711,6370), on `rst_c`'s
   row along y 6371 (`eof` run 99).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- `ports.d/lc1.txt`, `rst_b` M (5288-5310, 6900), "followed to y 6720, where it turns east": it is a T, not a
+  turn (`eof` run 120, review round 141): the thin metal y 6717 runs both ways from (5300,6717), west to `ur`'s
+  `sl_gab` and east to `busl`'s end pad (6189,6716) of `cdp2_w6845`. All three are `rst_b`. The ports note is
+  corrected.

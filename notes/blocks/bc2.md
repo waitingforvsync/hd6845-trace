@@ -1734,3 +1734,35 @@ Round 18: no findings that change a connection.
   `eof`). `bc2_m15867`'s thin metal from (10007,15960) is seen going on south on x 10003 to y 16195, a bend to
   x 10048 at y 16218, on south (not drawn).
 - The master list's `bc2`, `bc3`, `bc4` row was cut to its status (2026-12-05); its history is in the journal.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- **`bc2_m16130` is `lc2_w8907`**, the ripple counter's clear (run 108; firm for the wire): driven from the north
+  (port (9228,16100) `in` stands; port (9228,16160) is `out`: the metal runs on south to a tap pad (9227,16735) and
+  a pad (9509,17689), drawn by `eof`). "North of here it turns west at y 15826" is right for 130 px only: the metal
+  then runs north on the track x 9099 to line y 14742 of `bc1`'s 13-line bus.
+- **`bc2_w15565`, the clear of latch unit b, is `rst_c`** (run 108): from the pad (10135,14695), the east end of
+  the poly row y 14696 whose west end is the pad (9092,14697); that row is drawn now.
+- **`bc2_m15997`, the enable of the pair under the W rail, is `eof_w16040` = NOT `ck_out`** (run 110): the port
+  M (9312,16250) is met by `eof`'s metal, the bus line y 17866's second metal from the pad (9553,17866); the pair's
+  equations read `eof_w16040` for it. The follower's route in the port's note holds.
+- `bc2_w16035`'s second exit (port P (9345,16345), out) is the gate of `eof`'s inverter `u1` under the W rail and
+  nothing else: no branch, no contact under the thin metal x 9357 (run 111). The pair and the latch `eof` drew
+  607 px south of it (run 109) are a master and a slave on `bc2_w15739`.
+- `bc2_w15739`'s thin metal x 9357 runs from the port (9356,15975) south over both latches to a pad (9357,17257),
+  the gate of `eof`'s unit `u3` (`eof_w17290` = NOT `bc2_w15739`; run 112).
+- **`bc2_m15867` is `eof_w17000`**, the output of `eof`'s inverter `u2` below the second latch (run 113, piece
+  `m15867`: the port's "seen to about y 16190, then east ... not drawn" is drawn). So `bc2_e15864` = NOT
+  `eof_w17000`, firm since run 128.
+- **`bc2_p15781` is one net with `eof_w16560`, and `bc2_p15520` = NOT `eof_w15300`** (run 122; `ports.d/bc2.txt`,
+  "poly row from the west": both rows meet `eof`'s ports at x 9160). The six-input NOR reads `bc2_w15739` =
+  NOR(`bc2_p15520`, `bc2_w15042`, `bc2_w15216`, `busl_x7122`, `eof_w16560`, `tc2_r5718`) (firm).
+- `bc2_e15343`'s load at its south end is `eof`'s NOR `eof_w17427` = NOR(`eof_w17290`, `bc2_e15343`) (run 115).
+- From review round 129 (run 109), **not edited here, to be read at the master's own place**: (1) the
+  `?D 9438,16096:9462,16108` (the west strip's join to land 6) reads present in the copy 607 px south in three
+  stripped shots and is drawn firm there: the master's is probably firm too. (2) The active area under the W rail
+  is wider than the column `D 9458,...`: in the copy it runs west to x 9433 at land 5, at the node between gates A
+  and B, at the node between D and E and at land 7, and the reviewer says the master reads the same at its D/E
+  node (row 16234): geometry only (gate widths about 70, not 45-56). (3) The master has a blind poly stub with a
+  box at (9390-9440, 16160-16190), undrawn.
+- `ports.d/bc2.txt`: `vss` M (9488,16335), "the W rail, on south", is met by `eof`'s rail (run 109).

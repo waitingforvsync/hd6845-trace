@@ -972,3 +972,14 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
   across channel 2's rows where both metal shots have open poly at y 6369 (x 8920-8962); the metal that crosses there
   lies at x 8894-8908 (in no trace file) and reaches the track south of y 6398 by a jog on y 6386-6398. What
   `cdp2_trk_s3` is joined to may be wrong; the other slices' crossings are to be read the same way.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- **Track c of row C's slice 1 does not stop at the foot of row C** (run 123): the thin metal x 8336 runs on
+  south (y 7814-7990, drawn by no one) to `bw`'s pad (8340,8010) of the R2 match, and north to the pad
+  (8332,6954), whose poly row west ("not traced" in Status) is drawn by `eof`: it is `tc2_sr_s`, the HSYNC latch's
+  set line. With the cell's long contact at (8337,7698) that puts R10's bit 6 and the R2 match on one wire:
+  **AMB-075**, and Re-read item R70 for that contact in all fourteen copies. Do not build on `tc2_sr_s`'s equation.
+- `cdp2_w6845` is `rst_b` (run 120), and the pad (7878,8315) is, as `ports.d/cdp2.txt` says, an input of `cdp3`'s
+  gate cluster beside its row A: its poly leaves west, turns south at x 7790-7806 and runs east along
+  y 8507-8523 to x 7900 (run 121; run 120's doubt is withdrawn).

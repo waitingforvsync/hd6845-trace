@@ -7,7 +7,7 @@ rst_a    M  10395,15110   in   clear of latch unit a: metal x 10395 going south 
 bc2_w15000    M  10385,15000   out  output of latch unit a: a metal from the north-west ends on the pad (not followed)
 bc2_w15388    M  10353,15440   in   data of latch unit b: metal x 10353 from the pad (10352,15388) south: followed by eof (runs 61, 105) to R6's match rc_eq_r6
 bc2_w15432    M  10441,15665   in   enable of latch unit b: metal x 10441 from b's two enable pads on south: followed by eof (runs 60, 106) to eof_w16040 = NOT ck_out
-bc2_w15565    M  10226,15515   in   clear of latch unit b: metal x 10226 from the pad (10226,15565) north (not followed)
+bc2_w15565    M  10226,15515   in   clear of latch unit b: metal x 10226 from the pad (10226,15565) north: followed by eof (run 108) to rst_c on line y 14699 of bc1's bus
 bc2_w15607    M  10267,15515   out  latch unit b's lower node (a's bc2_w15029 side): metal x 10267 from the pad (10267,15607) north (not followed)
 # run 2 (2026-11-27), piece inv: the three inverters on the centre block's east rail
 lc3_e9756    P  9872,14823    in   input of the inverter bc2_e14955: poly row from the west, under the E rail
@@ -41,6 +41,6 @@ bc2_w16035    P  9345,16345    out  second exit: the poly row y 16336-16354 east
 # run 8, piece w6
 # run 9, piece w7 (bc2_w15915 has no port any more: its thin metal ends on gate E's pad)
 # run 9 after review round 14 (bc2_p16067 has no port any more: its gate is drawn; bc2_w16035's pad at (9597,16197) feeds the gate's row)
-bc2_m16130    M  9228,16100    in   thin metal x 9228 through the pad (9227,16130) (gate of a pull-down of bc2_p16067); north of here it turns west at y 15826 (from bc1's side)
-bc2_m16130    M  9228,16160    ?    the same metal, on south (follower: to y 17694, then east)
+bc2_m16130    M  9228,16100    in   thin metal x 9228 through the pad (9227,16130) (gate of a pull-down of bc2_p16067); north of here it turns west at y 15826 for 130 px, then north on the track x 9099 to line y 14742 of bc1's bus (eof run 108): lc2_w8907
+bc2_m16130    M  9228,16160    out  the same metal, on south to a tap pad (9227,16735) and a pad (9509,17689): drawn by eof run 108; the net is lc2_w8907
 vcc           M  9642-9698,16160  -  the M rail, on south

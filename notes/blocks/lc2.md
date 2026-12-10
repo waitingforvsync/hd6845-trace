@@ -1523,3 +1523,10 @@ Round 18: no findings that change a connection.
   there is the box's own arch. No change in the trace.
 - So both halves of "Still open here" in the section above are answered. Left in this block from R41:
   `?M 5037,8150 y8067` (T1).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- `lc2_w8907` (NOT `lc1_w7170`, the ripple counter's clear) has loads outside the ripple counter (runs 107-114):
+  it clears the four latches on the two rails of the bottom-centre logic's centre block (`bc2`'s pair under the W
+  rail, under the name `bc2_m16130`, and the three `eof` drew), by line y 14742 of `bc1`'s 13-line bus and the
+  track x 9099.

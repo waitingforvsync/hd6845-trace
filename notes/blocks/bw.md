@@ -90,3 +90,9 @@ Everything in the survey; the far ends of the five lines (table); H4 west of x 1
 
 - The table's row of band H1's line and "Stretches that lie under metal": the line is R7's match, `rc_eq_r7` (`eof` run 86,
   piece `h1e`; firm); its source is R7's comparator in `rdp1`, by the row y 6814-6834 and `wl`'s band H1.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- `trace/bw.txt`, the comment "under a vertical metal x 8330-8352 (not followed)" at the R2 match's pad
+  (8340,8010): the metal is track c of `cdp2`'s row C, slice 1, followed north to the pad (8332,6954) and from
+  there to the HSYNC latch's set input (`eof` run 123). Whether it is joined to R10's bit 6 on the way is AMB-075.

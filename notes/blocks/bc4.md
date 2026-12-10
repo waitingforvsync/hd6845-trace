@@ -432,3 +432,27 @@ Connections before and after (commit fe6a495 against the fixed tree):
 Recorded 2026-11-27 16:05 -0600.
 
 Round 6: no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- **`bc4_m17040` has its driver** (run 109): the port (9372,16649) is met by `eof`'s row from the buried-contact
+  box (9402-9440, 16637-16659); it is the upper node of the second latch, a copy of `bc2`'s pair 607 px south
+  ("a structure against the west rail, not read" no longer holds). **`bc4_m17062` is the upper node of the fourth
+  latch** (run 114): `bc4_m17062` = NOT(`eof_w16920` OR (`eof_w16518` AND `ck_out`)).
+- `M 9463,17020:9513,17250` (W rail) and `M 9638,17100:9686,17180` (M rail) are one metal with `bc2`'s rails
+  through `eof`'s pieces: `vss` / `vcc` by the metal, not only by the gate's build.
+- The port `bc2_e15343` P (9532,17467), "north end: a framed patch (9526-9540, 17466-17482), not read": it is
+  where the lower gate row (y 17462-17480) of `eof`'s NOR `eof_w17427` joins the pad's poly column (run 115,
+  review round 135). The first unit of the block under the W rail south of y 17330 is that NOR (x 9340-9705,
+  y 17332-17612).
+- **`bc4_w17127` and `bc4_e17127` are drawn to their load** (runs 116-118): the ports M (9184,17200) and
+  M (10008,17150) run on to the second and first gates of `eof`'s NOR under the E rail's south end, which with
+  `eof_w17427` makes `cudisp_drv_in` (run 119: drawn to the CUDISP pad cell's input).
+- `M 9810,17000:9858,17265` (E rail): south of a step at y 17215-17225 the rail's metal is x 9830-9884, and the
+  land `D 9828,17188:9880,17260` has a second contact at (9853,17256), drawn by `eof` run 117. Geometry only.
+- Seen in this ground and drawn by no package (runs 108-117): the large diffusion (9060-9255, 16782-16997),
+  under the metal x 9228 with no contact, probably a tab of `eof_w16674` (its Ambiguity 341); the row
+  y 17590-17612 west of x 9615 with a thin metal on it and its poly column x 9617-9630 south to the row
+  y 17640-17658; a pad (9357,17432), the north end of a metal going south; an isolated box (9920-9950,
+  17328-17358) inside the NOR's output diffusion; the M rail south of y 17560; the unit that `rst_lat`'s branch
+  row gates east of (10572,17690).

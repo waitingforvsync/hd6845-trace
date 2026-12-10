@@ -807,3 +807,10 @@ Round 5: no findings that change a connection.
   row to `lc3`'s port at x 6450 (`cdp3_cw_c7` .. `cdp3_cw_c2`), and by `lc3`, `busl` (piece `e6`), `bl0` and `eof`
   to the left array's rows s8-s13, onto the selector's upper pass transistor (gate `eof_ga`) (`busl` run 18,
   piece `w6`; firm). `cdp3` has no ports line for them at x 7600.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- The cluster beside row A (AMB-047, R51): one of its inputs is now a named port, `rst_b` P (7900, 8507-8523)
+  (`eof` runs 120-121: `cdp2_w6845` is `rst_b`, drawn from `cdp2`'s pad (7878,8315)). East of the port the row
+  crosses tan areas at x about 7925-7975 and 7985-8045 and ends at x about 8045 (seen on
+  `cache/scratch/eof/r121_b4.png`, not read).

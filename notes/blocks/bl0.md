@@ -1375,3 +1375,10 @@ Round 14: no findings.
   (6755,18041) and east; a pad (6950,18038) in its run has a poly column south into the cell row by the CUDISP pad,
   where **`clk_w` = NOT `clk_w_n`, `clk_w_n` = NOT `clk`** (firm). The follower's end (7417,18035) is 34 px past the
   metal's end pad (7383,18037), and the corner is at x 6755.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- The port `bl0_w17687` P (7790,15692) lies under `eof`'s metal x 7787-7803 of `clk_w` (no contact: both edge
+  lines on every row, no green patch; run 130). The net's source "in `bc1`'s gate group" is the upper stack of the
+  unit under `bc1`'s rail RL3 (run 131): it is pulled low while `eof_w16009` AND `clk_w`, with `eof_w16009` = NOT
+  `eof_w15912` (marked); its load, a diffusion strip west of the rail, is not yet followed.

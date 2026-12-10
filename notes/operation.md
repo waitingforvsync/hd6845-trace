@@ -499,6 +499,9 @@ So that silence is not read as knowledge:
   (`eof` run 106, 2026-12-05; marked: the row on `ck_out` under Clocks); it is also an input of a chain of NORs under `bc1`'s west rail with the step term `rcs_e4`,
   latch D's data `lc1_w7780`, `rcs_mv` and a reset copy, whose output is driven by two wide inverters along
   two wires to the fourteen rows of the left array, seven rows each (`eof` runs 37 and 38); in each row it gates one transistor between two nodes of the array's east column (`eof` run 39), one of which is the common end of two more pass transistors, from the row's diffusion line and from its south band (`eof` run 40), chosen by `rcs_mv` (`eof_ga` = NOT `rcs_mv`, `eof_gb` = NOT `eof_ga`: `eof` run 42, marked): R13's inverted bit (rows s0-s7; a line `lc3_e#` in s8-s13) while `rcs_mv` is low, the row's compared line while it is high (`eof` run 43, firm joins); what the other node is is not traced.
+  **CUDISP's last steps are traced** (`eof` runs 108-119, 2026-12-06/07; the paragraph on `bc2_w15739`'s latches): from the
+  six-input NOR `bc2_w15739` through two master-slave latch pairs and three NORs on R8's bits 7,6 to `cudisp_drv_in` and the
+  pin (marked by the gates' load ties). Open there is what `bc2_w15739`'s six inputs stand for.
 - The end-of-frame sequence (R4, then R5 extra lines, then restart) and the interlace
   odd/even logic. What is traced towards it (the `eof` lead group, 2026-11-19): R4's match reaches
   a transparent latch gated by `rst_lat` (complete since `eof`'s piece `r4lat`: open while `rst_lat` is

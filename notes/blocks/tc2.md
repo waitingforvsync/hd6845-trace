@@ -1326,3 +1326,11 @@ Round 2: no findings.
 - The port `tc2_sr_q P 8250,6163-6180` is met by `eof`'s row (run 104) and leads to the gate of `wl_h0`'s inverter
   at (11456,6911): `wl_h0` = NOT `tc2_sr_q`. The latch node's known loads are two (`cdp2`'s inverter that makes
   `tc1_ns3`, and this one); its metal x 7922 south of y 6400 is still not followed.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- `tc2_sr_s` (`ports.d/tc2.txt`: "going on south (follower: end (7791,6958))") is met by `eof`'s port and drawn
+  to an end pad (7790,6953) and by a poly row east onto `cdp2`'s pad (8332,6954) (run 123). What drives it is
+  AMB-075 (R10's bit 6 by `cdp2`'s contact, or the R2 match; believed the R2 match).
+- The latch's clear `cdp1_lw1` is `hsw_eq_r3` (run 124, firm): `tc2_sr_q` = NOT((`ck_out` AND `hsw_eq_r3`) OR
+  `rst_c` OR `tc2_sr_q_n`). `tc2_sr_q`'s metal x 7922 south of y 6400 is `cdp2`'s, drawn.

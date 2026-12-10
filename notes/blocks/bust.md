@@ -241,3 +241,9 @@ photographed pads (real: x ~6490 and ~6447); connectivity unaffected
   x 8331 in a C-shaped poly that is the gate of an inverter (`eof`): `sl_eq_r5_n` = NOT `sl_eq_r5`. The row
   that turns south at x 8190 and the pad (8246,4716) are that inverter's output, not `sl_eq_r5`; the
   metal from the pad (7782,4766) is another net, not looked at.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- The table row `cdp1_lw1` ("a poly south at x 15580 (not drawn)") and Not done 2: drawn by `eof` run 124. The
+  metal ends on a pad (15580,5108); a poly column runs 560 px south under the supply metal into a buried-contact
+  box (15573-15597, 5665-5690) on a neck of `rdp1`'s diffusion strip of the match: the line is `hsw_eq_r3`.

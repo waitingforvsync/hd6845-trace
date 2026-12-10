@@ -1214,6 +1214,13 @@ of this build, `eof`'s cell `eof_sdrv` (x 7260-7325, y 16515-16570 and 325 px so
 `eof_ga` = NOT `rcs_mv` and `eof_gb` = NOT `eof_ga`, are drawn with the same pair of ties (`?D` / `?B`). If the
 west tie is not there the select line has no driver.
 
+**Annotated 2026-12-10** (from `eof` runs 125-127; the block's Ambiguities 358-360): the units of column B
+(x 8508-8940) are of this build and carry the same ties. The thin metal x 8636-8650 over their tie boxes is
+drawn since `eof` run 126 (`bc1_dec00_n`, from `bc1`'s pad (8642,14910) to the pad (8643,17560)); three
+stretches are `?M`, over boxes as wide as the metal (the block's Ambiguity 359). Column B's output boxes
+under the thin metal x 8788-8802 (`bc1_dec10_n`, drawn since `eof` run 127) are read as passed over, with
+no copy of the box free of metal to compare (the block's Ambiguity 360).
+
 ## AMB-051: the devices of `cap18`'s build (2026-11-21)
 
 From `eof` runs 37-38 (Tom Seddon; the block's Ambiguities 116, 144, 150). Four devices of one build:
@@ -1731,3 +1738,23 @@ geometry of the tie. Drawn `?B 12306,10301:12324,10332` (unchanged). `_q_n` = NO
 this item alone in the 19 copies of `mra` and the 9 of `ur`. Would settle it: a copy of the corner in the open
 without line A over it (none of the 28 is; `sl0` lies under a wide metal), or the same build of load elsewhere on
 the die (`tools/findcell.py`).
+
+## AMB-075: `tc2_sr_s`, the HSYNC latch's set line: the output of R10's bit 6, or the R2 match (2026-12-07)
+
+From `eof` run 123 (Matt Godbolt's session; the block's Ambiguity 356; review round 145). `cdp2`'s thin metal
+x 8336 joins three things. North: the pad (8332,6954), and by `eof` run 123's poly row and metal the set input
+`tc2_sr_s` of the latch `tc2_sr` (firm geometry, reviewed). In `cdp2`'s row C, slice 1: the slice's output
+`cdp2_a_c_s1_q`, by the cell's long contact at (8337,7698). South: by a stretch y 7814-7990 that no package draws
+(continuous, no contact, in both chips: `follow.py 8337 7740 S`, `tl5_tracks.py v 8337 7745 7985`, review round
+145), `bw`'s pad (8340,8010), the west end of `h_eq_r2`'s line. A register bit's inverter and a comparator's NOR
+cannot drive one wire. The photos show slice 1 like the other six (`tools/eof_cellcmp.py`), and the reviewer
+found no pits in any of the seven boxes in the clean shot (least luminance 115-131) where the cell's three
+certain diffusion contacts have them in 18 of 21 copies (40-98): the contact may be in none of them (Re-read
+item R70). **Working assumption, not adopted in the trace** (the data sheet: HSYNC starts at the R2 match; the
+clear is `hsw_eq_r3`, `eof` run 124): no contact in slice 1, `tc2_sr_s` = `h_eq_r2`. As drawn, the extraction
+has `tc2_sr_s` = NOT `cdp2_a_c_s1_n2` (`@alias tc2_sr_s cdp2_a_c_s1_q`), and the stretch y 7814-7990 is left
+undrawn so that `h_eq_r2`'s firm equation is not joined to the bit's: **do not build on `tc2_sr_s`'s
+equation**. To adopt the assumption (`cdp2`'s edit): give row C's slice 1 a copy of `cdp2_lat` without
+`C 9508,6222` (or mark it `?C` there), add `M 8338,7810 y7992 w=12`, and replace the alias by
+`@alias h_eq_r2 tc2_sr_s`. Would settle it: a sharper photo of (8337,7698); the simulation; where `cdp2`'s poly
+line L2 (port (7990,7513)) takes the bit's output.

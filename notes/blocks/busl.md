@@ -3978,3 +3978,12 @@ detail; where one names something of this list as undrawn, this list is the curr
 - Piece `ha` ("What ... is is not ..."; the row of band H1's line "believed" to go east across the datapath): **band H1's line
   is R7's match, `rc_eq_r7`** (`eof` run 86, piece `h1e`; firm): from `wl`'s band H1 its poly runs north to
   (11984,6824) and east along y 6814-6834 onto `rdp1`'s row from R7's comparator.
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- The ports `rst_c` (7550,14685-14709) and `lc2_w8907` (7550,14728-14752) are met and drawn on by `eof` (run 108:
+  lines y 14699 and y 14742 of `bc1`'s 13-line bus, end to end): "to a pad ... (not drawn)" no longer holds, and
+  `rst_c`'s direction is `out` (`ports.d/busl.txt` corrected). Both rows are drawn 24 wide and are 18
+  (y 14688-14706, y 14731-14749): geometry only, not changed.
+- `cdp2_w6845` (the end pad (6189,6716)'s wire) is `rst_b`, and so is `ur`'s `sl_gab` (run 120): `lc1`'s metal of
+  `rst_b` joins the thin metal y 6717 at a T (5300,6717).

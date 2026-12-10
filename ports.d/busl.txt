@@ -59,8 +59,8 @@ lc3_e9798    M  6422-6436,10400    ?   joins lc3's metal x 6428
 lc3_e9798    P  7550,14555-14579   ?   poly row on east to a pad (7790,14567) under bc1's bus metal (not drawn)
 lc2_w9079    P  7550,14599-14623   in  poly row on east to a pad (7835,14610) (not drawn)
 lc3_e9756    P  7550,14642-14666   ?   poly row on east to a pad (7790,14654) (not drawn)
-rst_c    P  7550,14685-14709   ?   poly row on east to a pad (7835,14697) (not drawn)
-lc2_w8907    P  7550,14728-14752   in  poly row on east to a pad (7790,14740) (not drawn); line 5 of the 13-line bus, the ripple counter's clear (under the label of latch B's data line here until eof run 79)
+rst_c    P  7550,14685-14709   out poly row on east to a pad (7835,14697): drawn on by eof run 108 (line y 14699 of bc1's bus, to the clear of bc2's latch unit b)
+lc2_w8907    P  7550,14728-14752   in  poly row on east to a pad (7790,14740): drawn on by eof run 108; line 5 of the 13-line bus, the ripple counter's clear (under the label of latch B's data line here until eof run 79)
 lc3_w9947    P  7550,14772-14796   ?   poly row on east to a pad (7835,14784) (not drawn)
 rst_a    P  7550,14902-14926   ?   poly row on east past x 7860 (end not seen)
 res_b    M  6359-6373,15000    ?   track on south into bl0's ground

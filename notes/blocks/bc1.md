@@ -460,3 +460,32 @@ Round 1: no findings that change a connection.
   x 7972 from the south. They are the gates of two pull-downs under rail RL3 (y 15651-15674 and y 15860-15883) in the
   undrawn group that makes `bc1_ld_in1`. Believed until the branch is drawn (the block's Ambiguity 262 of `eof`: the
   metal passes over a buried-contact box at (7932-7975, 16540-16588), read as no contact).
+
+## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
+
+- **The 13-line bus**: the lines y 14699 (`rst_c`) and y 14742 (`lc2_w8907`) are drawn end to end by `eof` (run
+  108): pads (7836,14697), (8293,14696), (8641,14697), (9094,14697) and (7792,14740), (8251,14739), (8597,14741);
+  both hops under the rails x 8320-8560 are straight. The line y 14742 does not end at x 9000: it turns south at
+  (9098,14743) onto the track x 9099.
+- **The thin metal x 8642 (`bc1_dec00_n`) has no tap on column B's units** (run 126): it ends on the pad
+  (8643,17560), the second gate of `eof`'s NOR `u6` (`eof_w17472` = NOR(`eof_w17430`, `bc1_dec00_n`), DISPTMG's
+  third term). The boxes under it are the units' load ties (buried contacts, drawn `?` by `eof`). This answers
+  the Inventory's "only its first gate is understood", Logic's "its taps not traced", the Ports row "continues
+  down column B" and Not done's "buried contacts or taps of `bc1_dec00_n`?". `M 8642,14898 y15060` over inverter
+  U's tie box (8626-8650, 14973-15003) is drawn plain and is on the Re-read list (R41).
+- **`bc1_dec10_n`'s row does not end at x 8500** (run 127): the poly runs on east under the VSS band (metal
+  y 14818-14878, x 8508-8731) with no contact from it, to a pad with a contact (8792,14870); the pad's thin metal
+  x 8788-8802 runs 950 px south along column B's east flank to the pad (8837,15823), the second gate row of `eof`'s
+  NOR `nor17` (`eof_w17168` = NOR(`eof_w16693`, `bc1_dec10_n`), DISPTMG's first term). Not seen: inside the band's
+  west edge bar (8504-8510, 14860-14879) chip 1's stripped shots do not show the poly (review round 150;
+  `notes/blocks/eof.md`, "Run 127", piece `r14870`).
+- **"Source of `bc1_ld_in1`"**: "poly B" and the row of the pad (7794,15653) are `clk_w` (CLK in the pin's sense,
+  two inverters late; run 130), and the unit under RL3 is drawn in `trace/eof.txt` (run 131): `bc1_ld_in1` is
+  pulled low while `eof_w15775` OR (`clk_w` AND `eof_w15912`); its load is a diffusion strip west of RL3
+  (y 15823-15843), not yet followed, so "no load found" stands for now. A second stack north of it on the same
+  column pulls `bl0_w17687` low while `eof_w16009` AND `clk_w`, with `eof_w16009` = NOT `eof_w15912` (marked).
+  What is left of the group is in the master list's row `bc1` (continue).
+- Unit Y's VCC box (8514-8566, 15714-15758) under R2 is not one of this package's lands; `eof` draws it with its
+  contact and R2's piece over it (run 122).
+- Geometry only, not edited: the land `D 7637,15442:7699,15598` is wider at its south end than drawn (tan at
+  x 7638-7696 and x 7714-7724 on row 15590; run 131).
