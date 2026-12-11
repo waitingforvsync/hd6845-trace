@@ -923,7 +923,8 @@ N D 10900,12050 vcc
 
 # --- lower load: VCC -> channel under the plate -> strip; the plate's leg ends in the tie box on the strip's
 # east flank; the same poly runs on south as rc_ci's column
-D 11340,12195:11368,12345                 # strip x 11340-11368 from the end piece down to its closed foot y 12345
+D 11340,12195:11371,12262                 # the strip under the plate: edge lines x 11340 and 11371 (review round 6; was 11368)
+D 11340,12255:11368,12345                 # strip x 11340-11368 below the plate, down to its closed foot y 12345
 P 11318,12203:11392,12262                 # plate (frame y 12200-12262 in both metal shots): channel 28 x 59
 P 11372,12255:11396,12297                 # leg under wr_r12's metal, down into the box
 P 11388,12236:11407,12284                 # the leg's part in the open gap east of the metal (top end y ~12236)
@@ -942,18 +943,18 @@ P 11321,11808:11342,11845                 # west leg under wr_r14's metal, up in
 D 11320,11798:11350,11822                 # the box's floor, one piece with the strip
 B 11316,11795:11347,11825                 # tie box
 D 11347,11738:11692,11757                 # band y 11738-11757 east under seven metals (diffusion: clean tan 200/171/131)
-D 11674,11610:11692,11757                 # strip north along the west side of line A's metal into the tab box
+D 11675,11610:11691,11757                 # strip north along the west side of line A's metal into the tab box
 N D 11500,11747 rc_lo4_set
 
 # --- hc_ci on east to its load under the VCC feed (notes "Run 8", J): the row's poly is one piece with the plate
 # of a depletion load whose strip is tied back to the row by a box on the row's south edge
 @block mra_hcciload
 P 12205,17005:12390,17028                 # the row on east from mra's drawn end (x 12215) to its rounded end x ~12388
-P 12340,17020:12398,17040                 # the row's end runs on south under the feed's north edge (no edge line between row
+P 12346,17020:12398,17040                 # the row's end runs on south under the feed's north edge (no edge line between row
                                           # and plate block: px.py col 12366 and col 12376 16996 17060 3 metal,metal1,acid,acid1b)
 P 12357,17035:12410,17092                 # plate x 12357-12410 (px.py row 17063 12270 12500 4 acid1b: gate salmon 12358-12408)
 D 12281,17048:12488,17081                 # strip: output end x 12281-12357, channel, VCC end x 12410-12488
-D 12412,17030:12450,17095                 # the VCC end's taller part (closed at y ~17095)
+D 12415,17030:12450,17095                 # the VCC end's taller part (closed at y ~17095); clear of the plate's east edge x 12410
 D 12321,17024:12338,17052                 # the tie box's floor, one piece with the strip's output end
 B 12316,17019:12343,17048                 # tie box on the row's south edge (outline x 12316-12343, y 17020-17048)
 C 12453,17058 s=26x26                     # VCC end to the feed

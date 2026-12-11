@@ -45,7 +45,8 @@ Current to run 8 (2026-12-11, Tom Seddon's session, Claude Fable 5.2). One Statu
   `rc_lo4_set` and `hc_lo4_set` with their loads. **Marked**: `_q_n` = NOT `_q` and `_q_buf`, by load 2's tie alone.
 - Full extraction with run 8: 2,474 nets, 5,104 transistors, 0 errors, 0 warnings; 1,206 of 1,541 equations firm;
   929 uncertain items.
-- Review of run 8: see the Review section's last round.
+- Review of run 8: round 6 (full review of the batch of two pieces): no findings that change a connection; three
+  geometry findings fixed, connections identical.
 
 
 ## Run 8 (2026-12-11): the carry-ins of `rc` and `hc`, and group line A's load
@@ -80,12 +81,12 @@ stands at its north and at its south end, the lower one the upper one turned 180
 | | upper load (line A's) | lower load (`rc_ci`'s) |
 |---|---|---|
 | plate (poly) | x 11318-11392, y 11838-11895 | x 11318-11392, y 12203-12262 |
-| channel: the strip under the plate | x 11347-11377 (edge lines at x 11345 and 11375 inside the plate, clean shot 6x) | x 11340-11368 (edge lines x 11340 and 11370) |
-| extracted W/L | 30/57 | 28/58 |
+| channel: the strip under the plate | x 11347-11377 (edge lines at x 11345 and 11375 inside the plate, clean shot 6x) | x 11340-11371 (edge lines x 11340 and 11371; drawn to 11368 until review round 6) |
+| extracted W/L | 30/57 | 30/61 |
 | output strip (diffusion) | x 11347-11377 north to y 11738 | x 11340-11368 south to a closed foot y 12345 |
 | the plate's leg | west, x 11321-11342 under `wr_r14`'s metal, up to the box | east, x 11372-11396 under `wr_r12`'s metal and x 11388-11407 in the gap beyond it, down to the box |
 | tie box (buried contact) | outline x 11316-11347, y 11795-11825, on the strip's west flank | outline x 11362-11397, y 12278-12312, on the strip's east flank |
-| where the output goes | the strip turns east at its head as a diffusion band y 11738-11757 to x 11692, then north as a strip x 11674-11692 into the diffusion box of line A's contact in row r8 (`mra_tabx` rc2, `D 11681,11573:11723,11618`) | the leg's poly runs on south as `rc_ci`'s column (H1) |
+| where the output goes | the strip turns east at its head as a diffusion band y 11738-11757 to x 11692, then north as a strip x 11675-11691 into the diffusion box of line A's contact in row r8 (`mra_tabx` rc2, `D 11681,11573:11723,11618`) | the leg's poly runs on south as `rc_ci`'s column (H1) |
 
 Evidence, lower load (`cache/scratch/mra/s_bot_1.png`, `s_bot_2.png` at 6x, `s_bot_3.png` sharpened 7x, not
 committed; the measurements are the commands):
@@ -1498,6 +1499,55 @@ After these fixes, against 37936546:
 `.venv/bin/python tools/sameconn.py 37936546`: 2474 nets, 5101 transistors, 0 errors, 0 warnings before and after; connections identical.
 
 Round 5: no findings that change a connection.
+
+**Round 6, full review of run 8's batch** (2026-12-11; one fresh agent, Claude Fable 5.2; commit before the round
+12d61685; images `cache/scratch/mra/review-6/`, 18 of them). Pieces: H (`rc_ci`, the two loads on the VCC diffusion,
+the diffusion wire to `rc_lo4_set`, and the removal of `regs`'s two contacts, commit 22981bda) and J (`hc_ci` and its
+load).
+
+- **Told to suspect**: first, whether the metals at (11378,12297) and (11331,11810) contact the tie boxes (it was told
+  that an earlier package drew the first firm and the second uncertain, and to decide for each box from the photos
+  against certain contacts of the same metals); whether `rc_ci`'s column joins the lower plate's leg under the edge
+  of the metal x 11369-11385, ends on the box, or passes and ends free; whether the row turns north at x 11391 or
+  runs on west; whether each tie box is open to its strip and each leg reaches its box; whether the band y 11738-11757
+  and the strip north of it are diffusion, what crosses them, and the join into the tab box; the channel widths; the
+  VCC diffusion as one piece and the count of its contacts; in J the join of row to plate, the tie box, the contact
+  (12453,17058) and the feed as one metal; anything in either region that the trace leaves out.
+- **What it checked** (4x or more in two shots or by profile; its words shortened). The contact question, each box
+  separately: the metal's bright body keeps its width in both metal shots (lower box x 11372-11382 on y 12296 against
+  11372-11384 on y 12320 in chip 2, chip 1 about 4 px wider at the box; upper box 11324-11336 against 11324-11338);
+  the clean shot's protected zone is no wider at the lower box than 40 px north of it; the three certain contacts of
+  these metals ((13386,17302), (10935,9532), (10893,8819)) have a heavy round ring about 40 px across with pits and
+  the boxes have none; the lower box's green patch (173/181/123, y 12296-12299) is the interior's south rim, and the
+  upper box and piece J's tie box go near-neutral at the same rim (193/187 at (12328, 17038-17040)), chip 1's fringed
+  shot reading the same neutral centre at all three. **It agrees: no contact on either box; not excluded: a hole
+  inside the 12 px interior.** `rc_ci`'s column into the leg: on y 12244, 12256 and 12270 the clean shot falls
+  steadily from salmon to open poly with no dip, field at y 12218 (the join rests on the clean shot alone: the
+  metal's edge line hides it in the other three). Column and row: poly in both metal shots at 4 px steps, field under
+  both flanking metals, nothing west of x 11390 or south of the row. The tie boxes open to their strips (the strip's
+  edge line fades on the box rows: red about 105 against 55 above the lower box), each leg into its box through one
+  dark band with no field. The band and the north strip: diffusion (tan under metals, blue 93 in the open), nothing
+  crosses, into the tab box with no line (x 11686: minimum 162/136). The VCC diffusion: six contacts, body and end
+  piece one, no poly and no contact across sixteen bus metals. Piece J: poly to y 17032 at x 12370 where a control
+  column x 12295 has field; the strip's edge line absent under the box (148-161 against 70-80); the contact
+  (12453,17058) real; the feed one metal west to the rail x 11917. Extraction: 0 errors in full, the three equations
+  FIRM.
+- **Findings, all geometry only, all confirmed and fixed**: (1) the lower channel's edge lines are at x 11340 and
+  11371 (drawn 11340-11368; my own reading had 11370): the strip under the plate is drawn to 11371 (W/L 30/61, was
+  28/58). (2) The north strip is about x 11675-11690 (drawn 11674-11692): drawn 11675-11691. (3) Two gaps of 2 px in
+  piece J between shapes that must stay apart: the row's south part against the box's floor (now from x 12346, floor
+  to 12338) and the plate's east edge against the strip's taller part (now from x 12415, plate to 12410).
+- **Its observations, nothing drawn**: a blot in the clean shot on the row under the metal x 11413-11429 at
+  (11420-11426, 12914-12922) with chip 2's metal dim; chip 1's metal is bright with no ring and the other two stripped
+  shots have solid poly: not a tap. `wr_r14`'s metal is dark at (11331, 12086-12098) in both metal shots with nothing
+  beneath in the clean shot, no ring or hole: unexplained, `regs`'s metal (in the handoff).
+- **Not checked by it**: the rest of the bus field in H's rectangle; `regs`'s `?M` (y 11757-11905); the row east of
+  x 11700 and `hc_ci`'s row west of x 12262 (earlier runs); that `cdp4`'s rail is VCC (taken from its label).
+- Proof that the fixes changed no connection (commit before the fixes 12d61685):
+  `tools/t.sh mra sameconn.py 12d61685`: `connections identical`;
+  `.venv/bin/python tools/sameconn.py 12d61685`: `connections identical`.
+
+Round 6: no findings that change a connection.
 
 ## Not done
 
