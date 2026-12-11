@@ -51,7 +51,8 @@ Current to run 9 (2026-12-11, Tom Seddon's session, Claude Fable 5.2). One Statu
   = NOT `rc0_q_buf`. **Marked**: `_q_n` = NOT `_q` and `_q_buf`, by load 2's tie alone.
 - Full extraction with run 9: 2,453 nets (21 fewer: the names the two pieces join), 5,104 transistors, 0 errors,
   0 warnings; 1,206 of 1,541 equations firm; 929 uncertain items.
-- Review of run 9: not yet reviewed (round 7).
+- Review of run 9: round 7 (full review of the batch of two pieces): no findings that change a connection; one
+  note on a cited command's coverage, corrected in the text, connections identical.
 
 
 
@@ -86,7 +87,8 @@ strips" over the H1 blob of r0, r11, r15 (`<bit>_mt`); A2: "dead metal".
   beneath). The longer ones between the two contacts: r6 y 10086-10106 (21 px: at 6x the band of INV1's bottom
   edge, dark right across x 11940-12010, and 8 dim px; the clean shot protected through), and at the jog r3
   10242-10263 (22), r4 10244-10261 (18), r6 10242-10259 (18), where other rows have two bars (10241-10250,
-  10257-10264). `tools/tl3_thin.py 11964 11994 7150 17100 --thr 176 --min 13` down the whole column: nothing longer
+  10257-10264); these lengths are the tool's window, which begins at x 11964: the metal's west half above the jog
+  (x 11956-11960) is bright through them in both chips (review round 7). `tools/tl3_thin.py 11964 11994 7150 17100 --thr 176 --min 13` down the whole column: nothing longer
   than 23 px except y 7150-7277 (above the line's top), **y 12880-13043 and y 14965-15017 (the two real gaps)** and
   below y 16938.
 - **Head and jog** (6x, three shots, r5; a mosaic of six rows): the neck comes down x about 11982 to y 10160, the
@@ -94,8 +96,9 @@ strips" over the H1 blob of r0, r11, r15 (`<bit>_mt`); A2: "dead metal".
   y 10235 with a dark line down its middle: it lies half on a poly edge) and steps east under the bar y 10270-10279
   to x 11970-11985. The clean shot has pink, protected field, at x 11950-11975, y 10230-10275, and green west of
   x 11948. Run 1's strap is drawn 5 px east of this above the jog and jogs at y 10250: geometry, not redrawn. Row
-  r17 only: chip 1 has a blot at the jog (its metal shot dark-spotted, the clean shot green there); chip 2 is as in
-  the other rows.
+  r17 only: chip 1 has a blot at the jog and over the neck (y 16151-16214; its metal shot dark-spotted, the clean
+  shot green there); chip 2 is as in the other rows. Row r12 has a dirt blot at (11985,13640), not a contact (review
+  round 7).
 - **So three lines**: r0-r10 (top end rounded over r0's H1 blob, y 7264; foot on r10's pad, y 12890), r11-r14
   (y 13035-14975) and r15-r18 (y 15008-16940).
 - **The contacts** (a mosaic of the pad at the foot of r3, r6, r10, r14, r18 in the metal shot and the clean shot;
@@ -118,7 +121,8 @@ strips" over the H1 blob of r0, r11, r15 (`<bit>_mt`); A2: "dead metal".
     picture in the rows where the line passes and where it begins. A1's foot contact in r4 does not exist and is
     not needed.
 - **No arm**: `tools/mra_strap.py --flanks --y0 9900 --y1 10520` (metal's yellow in both chips on x 11951 and
-  x 12000, every row and the channels below r3, r6, r10, r14): nothing but the VCC feed below r18. It finds line
+  x 12000, every row and the channels below r6, r10, r14) and `--flanks --y0 10400 --y1 10660 r3` (the channel below
+  r3, y 9185-9445, which the first leaves out at y 9306-9422: review round 7): nothing but the VCC feed below r18. It finds line
   A's arm (M) by the same test; it would miss an arm dimmer than that.
 - **Result (traced)**: `hsw_ci` = `rc_ci`, a constant 1 (`rc_ci` ends on its depletion load: run 8). The carry into
   `hsw0` is the row counter's. The lines of r11-r14 and r15-r18 touch nothing (unused artwork of the cell: the
@@ -147,7 +151,8 @@ strips" over the H1 blob of r0, r11, r15 (`<bit>_mt`); A2: "dead metal".
   the pink column is not the arm's margin. In r9 the same band is green right across. Drawn firm on that.
 - **No other arm on any of the three pieces**: `tools/mra_strap.py --flanks --x0 12272 --x1 12308 --fw 12264 --fe
   12312 --y0 9900 --y1 10520` lists this arm (r10, y 9929-9932 of the master; the same place from r9's range) and
-  nothing else but the VCC feed below r18. The five free ends (y 12885, 13030, 14965, 15010, 16940; a mosaic, metal
+  nothing else but the VCC feed below r18; the same with `--y0 10400 --y1 10660 r3` for the channel below r3:
+  nothing (review round 7). The five free ends (y 12885, 13030, 14965, 15010, 16940; a mosaic, metal
   and clean shot) are plain stubs over field, without pad or ring. So `cnt_la_b` and `cnt_la_c` touch nothing.
 - **Continuity north of the arm**: not re-read stretch by stretch. `tools/mra_strap.py --min 9 --x0 12272 --x1 12308
   --y0 9900 --y1 10400`: every row has one longer dark stretch at master y 10102-10139, where the tongue and the
@@ -1668,6 +1673,47 @@ load).
   `.venv/bin/python tools/sameconn.py 12d61685`: `connections identical`.
 
 Round 6: no findings that change a connection.
+
+### Run 9 (2026-12-11): round 7, a full review of the batch
+
+One fresh agent (general-purpose, Claude Fable 5.2), 2026-12-11, on commit 2a2a759f; images in
+`cache/scratch/mra/review-7/` (28 read). It covered the two pieces of run 9: L (the metal over the chain poly, the
+necks, the contact at r10's pad) and M (line A's arm at the top of r10).
+
+- **Told to suspect**: L: whether the neck is metal at all, and its dark stretches (r6 y 10563-10583; the jogs of
+  r3, r4, r6); a row without the neck; the new contact (11980,12875); the absence of a contact at r6's pad and over
+  r4's H1 blob and H2; whether the two gaps are real. M: the leg's 16 px dark band; a contact of the arm to the poly
+  row under it; the T at line A; the arm against line B's pad; an arm in another row.
+- **Checked and found correct** (4x-6x, both metal shots and the clean shot, text maps, its own column
+  classification and flank scans): the neck is metal in all 19 rows (yellow body in both metal shots, the clean shot
+  protected under it; in r4 the body shows on both sides of the bar y 10002-10012 of the master); r6's 21 px are the
+  same structure as r5's, dimmer, the clean shot pink through; at the jogs of r4 and r6 the metal's west half is
+  bright in both chips (the "18 px" is the tool's window); the contact (11980,12875) is real (ring and bright centre
+  in both metal shots, a hole in the clean shot, near neutral and not green, and in chip 2's stripped shot; the same
+  picture as r3's) and its pad is one poly with `rc_ci`'s row (`px.py col 11981`: no field between); r6's pad has no
+  contact (no ring, the clean shot solid with two specks), nor r14's and r18's; no hole or ring over an H1 blob or H2
+  in any row (r4 at 5x); both gaps are real, with open poly and field between, and the top end is free at y 7262; no
+  arm. M: the T is joined (line A's east edge line is absent on the arm's rows in both chips and present in r9); the
+  leg is joined to line C's head (at y 12420-12424 both metal shots have a dim column between two dark edge lines,
+  x about 12359 and 12380, which r9 lacks; line C's head is bright at y 12430-12438 in r10 only; the clean shot's
+  pink column agrees); no contact to the poly row on x 12266-12384 (both chip-1 stripped shots solid at the corner;
+  chip 2's has a neutral stripe, as at r6's pad); line B's pad is 25 px clear; the five free ends are plain stubs; no
+  other row has an arm; both equations FIRM by `tools/unsure.py --equations`.
+- **Its one note that called for a change** (a cited command, not geometry; no connection): the flank scan cited
+  for "no arm" (`--y0 9900 --y1 10520`) leaves out y 9306-9422, the channel below r3, for both lines; its own scan of
+  y 9150-9440 found nothing. Confirmed (r3's range ends at y 9305, r4's begins at 9423); the tracer's scan of the
+  missing stretch (`tools/mra_strap.py --flanks --y0 10400 --y1 10660 r3`, and the same with line A's columns):
+  none. The tool's docstring, the comment in the trace and "Run 9" L and M say so now. Its other notes (r17's blot
+  reaches the neck; a dirt blot in r12) are in L.
+- **Not checked by it**: a break hidden wholly inside a bar of 8-13 px; line A from `wl`'s contact down to r10
+  stretch by stretch (r0's 36 px read by text map, r6's and r7's by threshold only: the notes' Not done, 2); `wl`'s
+  side of `cnt_la_a`; `ur`'s copies; the necks of r11-r18 and the heads other than r4 at 4x (text and low-zoom
+  mosaics only).
+- Proof that the corrections changed no connection (commit before them 2a2a759f):
+  `tools/t.sh mra sameconn.py 2a2a759f`: `connections identical`;
+  `.venv/bin/python tools/sameconn.py 2a2a759f`: `connections identical`.
+
+Round 7: no findings that change a connection.
 
 ## Not done
 

@@ -29,7 +29,9 @@ or bare ground bright in both chips. Like `tools/eof_marm.py` it finds only an a
 its host, and none where it is dark over an edge on the flank column: "none" proves little.
 
 --y0 and --y1 give another range of master y (default 9950-10430); a row's range runs into the
-row below, so `--y0 9900 --y1 10520` covers the routing channels below r3, r6, r10 and r14 too.
+row below, so `--y0 9900 --y1 10520` covers the routing channels below r6, r10 and r14 too; the
+channel below r3 is wider (y 9306-9422 is in neither r3's range nor r4's): add `--y0 10400 --y1
+10660 r3` for it.
 
 The same works for any vertical metal through the rows, e.g. line A (x 12276-12294; it lies
 10 px further east at y 10200-10300 of each row): `--x0 12272 --x1 12308 --fw 12264 --fe 12312`.

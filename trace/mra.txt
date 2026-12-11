@@ -361,7 +361,8 @@ N M 12285,9950 cnt_la_a
 # `rc0_q_buf`). Both metal shots: metal's yellow on the row y 12404 from x 12280 to 12375 (px.py row 12404 12270
 # 12400 5 metal,metal1,acid1b: chip 2 180-227/131-207, chip 1 mostly 150-204/113-180), where every other row has
 # open poly, orange (mosaic of six rows; `tools/mra_strap.py --flanks --x0 12272 --x1 12308 --fw 12264 --fe 12312
-# --y0 9900 --y1 10520` finds this arm and no other on line A's three pieces). The leg south crosses 16 px that are
+# --y0 9900 --y1 10520`, and `--y0 10400 --y1 10660 r3` for the channel below r3, finds this arm and no other on
+# line A's three pieces). The leg south crosses 16 px that are
 # dark in both metal shots (y 12414-12430: the poly row's south edge and the box's north outline); the clean shot
 # shows it: pink, protected field, on x 12362-12378 and y 12418-12426 only, with open field, green, west of
 # x 12360 and east of x 12384 on the same rows (textmap.py 12340 12394 12404 12444 2, third map), where the row
