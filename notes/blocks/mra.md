@@ -24,30 +24,141 @@ x 12285 = `cnt_la_a/b/c`, group lines A and B = `rc_lo4_set`, `hc_lo4_set`.
 
 ## Status
 
-Current to run 8 (2026-12-11, Tom Seddon's session, Claude Fable 5.2). One Status and one Not done: each run rewrites them.
+Current to run 9 (2026-12-11, Tom Seddon's session, Claude Fable 5.2). One Status and one Not done: each run rewrites them.
 
 - **What it is**: 19 rows of one counter bit cell (four cells per row: `mra_chain`, `mra_col2`, `mra_col3`, `mra_col4`),
   three counters (`hsw` r0-r3, `rc` r4-r10, `hc` r11-r18); `ur` places the same cells nine times (`sl`, `c4l`). 651
   transistors in this file, extraction clean. The cell's equations are in "Run 5"; the lines through the rows, the
   routing channels and the clocks in the sections of runs 1-4.
-- **New in run 8: the carry into bit 0 of `rc` and of `hc` is a constant 1.** `rc_ci` and `hc_ci` each end on a
-  depletion load and on nothing else (`rc_ci`'s 600 px west of the array in `bw`'s bus field, on a diffusion fed from
-  `cdp4`'s VCC rail; `hc_ci`'s under the VCC feed at the array's foot), so by the cell's equations those two counters
-  increment on every pulse of their own master clock on which L3 is low (not simulated). Beside `rc_ci`'s load stands its twin, the load group line A (`rc_lo4_set`) lacked. `regs`'s two
-  contacts of `wr_r12` and `wr_r14` on the two tie boxes are removed (pass-overs; "Run 8", H3). `hsw_ci` is still
-  open (A1; "Run 8", K).
+- **New in run 9: the carry into bit 0 of `hsw` is the row counter's constant 1** (`hsw_ci` is `rc_ci`; "Run 9", L).
+  The metal over the chain poly, drawn since run 1 as a separate strap in each row, is one line per stretch of rows
+  (r0-r10, r11-r14, r15-r18): a thin neck joins each strap to the next (cell `mra_neck`). The first line has two
+  contacts, at the pad at the foot of r3 (the chain poly of `hsw0`) and at the pad at the foot of r10 (`rc_ci`'s
+  poly, new); the other two touch nothing. So all three counters have a carry-in of 1 (`rc_ci`, `hc_ci`: run 8), and
+  each increments on every pulse of its own master clock on which its L3 is low (not simulated). The block's A1 and
+  A2 are answered.
+- **New in run 9: line A's top piece is `rc0_q_buf`** (`cnt_la_a`; "Run 9", M; re-read item R8): an arm of metal at
+  the top of row r10 joins it to the head of that row's line C. So `cnt_la_a_n` (the inverter I1 in `wl`) = NOT
+  `rc0_q_buf`: the low bit of the row counter, which `fld`'s gates XOR with `tc1_g` (`fld_b_in`). The line's other
+  two pieces (`cnt_la_b`, `cnt_la_c`) touch nothing.
 - **One `?` item is left in the file: load 2's tie** (`?B 12306,10301:12324,10332`; "Run 6", F5; AMB-074: two readings
   with the same nets).
 - **Node b of the cell is vss** (run 7): the reset's transistor (gate `rst_cnt`) joins `_m` to vss, and the master's
   feedback device has its gate on vss like the slave's.
 - **Firm in every one of the 28 copies**: `_ci_n`, `_co`, `_nx_n`, `_m_n` = NOT `_m`, `_d` = NOT `_m_n`, the bit's
-  output, and `_nx_g` = NOT(`_nx_n` | L3 | (master clock AND reset line)); firm too: `rc_ci` = 1, `hc_ci` = 1,
-  `rc_lo4_set` and `hc_lo4_set` with their loads. **Marked**: `_q_n` = NOT `_q` and `_q_buf`, by load 2's tie alone.
-- Full extraction with run 8: 2,474 nets, 5,104 transistors, 0 errors, 0 warnings; 1,206 of 1,541 equations firm;
-  929 uncertain items.
-- Review of run 8: round 6 (full review of the batch of two pieces): no findings that change a connection; three
-  geometry findings fixed, connections identical.
+  output, and `_nx_g` = NOT(`_nx_n` | L3 | (master clock AND reset line)); firm too: `rc_ci` = 1 (now also the carry
+  into `hsw0`: `hsw0_ci_n` = NOT `rc_ci`), `hc_ci` = 1, `rc_lo4_set` and `hc_lo4_set` with their loads, `cnt_la_a_n`
+  = NOT `rc0_q_buf`. **Marked**: `_q_n` = NOT `_q` and `_q_buf`, by load 2's tie alone.
+- Full extraction with run 9: 2,453 nets (21 fewer: the names the two pieces join), 5,104 transistors, 0 errors,
+  0 warnings; 1,206 of 1,541 equations firm; 929 uncertain items.
+- Review of run 9: not yet reviewed (round 7).
 
+
+
+## Run 9 (2026-12-11): the chain column's metal is one line, and line A's arm
+
+Tom Seddon's session, Claude Fable 5.2; written 2026-12-11 21:50 +0000. Two wiring pieces, no transistor. Both are
+metals that the first two runs (2026-11-15, not reviewed) drew in pieces with "no contact seen", and both turn out
+to be wires with two ends. Measurements row by row: `tools/mra_strap.py` (new; its docstring). Full extraction with
+the run: 2,453 nets, 5,104 transistors, 0 errors, 0 warnings; `hsw0_ci_n = NOT rc_ci` and `cnt_la_a_n = NOT
+rc0_q_buf` are FIRM (`tools/unsure.py --equations`).
+
+### L. The metal over the chain poly (x 11956-11990): one line per stretch of rows; `hsw_ci` is `rc_ci`
+
+What run 1 drew: in each row a strap `M 11992,10168 x11969 y10250 x11978 y10470 w=22` (master row r5; cell
+`mra_link`, `<bit>_md`), from the row's band-2 stub down over the chain poly to H2 of the row below, explicit ones
+for r3 (`hsw_ci`: its pad (11976,9187) has the block's one contact of this metal), r6, r10, r14, r18, and "separate
+strips" over the H1 blob of r0, r11, r15 (`<bit>_mt`); A2: "dead metal".
+
+- **The neck** (cell `mra_neck`, `M 11978,9985 y10095 x11982 y10170 w=12`, placed in all 19 rows). Between a
+  strap's foot (master y 9993) and the head of the next strap (y 10168) the metal runs on, thin, down the east side
+  of INV1's load gate. Both metal shots: `px.py row 10040 11950 12010 3 metal,metal1,acid1b,acid` (and y 10075,
+  10130): metal's yellow, chip 2 215/181/101 and chip 1 180/154/89 at x 11977, between dark lines at x 11968-11971
+  and 11983-11992 (poly beside it is orange, 149-176/115-132; ground 177/135/93); `tools/mra_strap.py --centres r5`:
+  the bright body is x 11975-11981 at y 10016-10082 and x 11976-11988 at y 10112-10154. Clean shot: protected under
+  it (cream poly x 11968-11978, tan x 11986-11995, and INV1's load gate in the open, dark red-brown, at x
+  11959-11965 west of it; below INV1 pink field under it with green open field west of x 11965). Views at 5x and 6x
+  of r5 and r6, three shots.
+- **Every row the same** (`tools/mra_strap.py --min 8`: per row, in master coordinates, where neither metal shot is
+  bright anywhere across x 11964-11994). All 19 rows have the same bars of 8-13 px (y 9959-9967, 10002-10012,
+  10086-10097, 10117-10125, 10140-10147, 10156-10164, 10226-10234, 10241-10250, 10257-10264, 10270-10279,
+  10323-10332, 10420-10428: the edges of H2, INV1's strip, the poly rows, band-2, band-3 and INV2's channel
+  beneath). The longer ones between the two contacts: r6 y 10086-10106 (21 px: at 6x the band of INV1's bottom
+  edge, dark right across x 11940-12010, and 8 dim px; the clean shot protected through), and at the jog r3
+  10242-10263 (22), r4 10244-10261 (18), r6 10242-10259 (18), where other rows have two bars (10241-10250,
+  10257-10264). `tools/tl3_thin.py 11964 11994 7150 17100 --thr 176 --min 13` down the whole column: nothing longer
+  than 23 px except y 7150-7277 (above the line's top), **y 12880-13043 and y 14965-15017 (the two real gaps)** and
+  below y 16938.
+- **Head and jog** (6x, three shots, r5; a mosaic of six rows): the neck comes down x about 11982 to y 10160, the
+  head runs west along y 10160-10172 to x 11958, the metal goes south at x 11956-11972 to y about 10270 (below
+  y 10235 with a dark line down its middle: it lies half on a poly edge) and steps east under the bar y 10270-10279
+  to x 11970-11985. The clean shot has pink, protected field, at x 11950-11975, y 10230-10275, and green west of
+  x 11948. Run 1's strap is drawn 5 px east of this above the jog and jogs at y 10250: geometry, not redrawn. Row
+  r17 only: chip 1 has a blot at the jog (its metal shot dark-spotted, the clean shot green there); chip 2 is as in
+  the other rows.
+- **So three lines**: r0-r10 (top end rounded over r0's H1 blob, y 7264; foot on r10's pad, y 12890), r11-r14
+  (y 13035-14975) and r15-r18 (y 15008-16940).
+- **The contacts** (a mosaic of the pad at the foot of r3, r6, r10, r14, r18 in the metal shot and the clean shot;
+  r10 and r18 at 6x in three shots). The chain poly widens into a pad at the foot of each of these five rows.
+  - r3, (11976,9187): ring, bright centre, green hole. Drawn by run 1.
+  - **r10, `C 11980,12875`: new.** Both metal shots: a dark ring about 45 px across (x 11960-12005, y 12855-12895)
+    round a bright centre of 12 px, the metal widened into the pad. `px.py row 12871 11962 12000 3 all` (and
+    12877): clean shot 160-185/137-179 at x 11977-11983 (red over green by 2-23), chip 1's other stripped shot
+    167-177/165-175; chip 2's 164-187/124-160. The pad is the chain poly of r10 (`P 11963,12852:11997,12900`, cream
+    in the clean shot), which turns west below it as `rc_ci`'s row.
+  - r6, (11980,10880): the pad, **no contact**: the metal is plain bright through in both shots, no ring; `px.py row
+    10870 11970 11990 3 all` (to 10888): clean cream 217-231/160-172 with two dark specks (140-177/106-118, not
+    green), chip 1's other stripped shot solid 195-208/137-151. (Chip 2's stripped shot is near neutral there,
+    119-144/123-143, and at r14's pad, where the line simply ends: it decides nothing here, trap 15.) A contact
+    would join group line A's poly to `rc_ci`.
+  - r14, (11980,14955) and r18, (11980,16927): the line ends on a plain bright pad, no ring; clean shot
+    215-237/153-177, chip 1's other stripped shot 193-226/131-149 (`px.py row 16920 11962 12000 3 all`, to 16932;
+    `row 14947 11970 11990 3 all`, to 14959).
+  - Heads (a mosaic of r0, r4, r5, r7, r11, r15 over the H1 blob and H2): no ring and no hole in any; the same
+    picture in the rows where the line passes and where it begins. A1's foot contact in r4 does not exist and is
+    not needed.
+- **No arm**: `tools/mra_strap.py --flanks --y0 9900 --y1 10520` (metal's yellow in both chips on x 11951 and
+  x 12000, every row and the channels below r3, r6, r10, r14): nothing but the VCC feed below r18. It finds line
+  A's arm (M) by the same test; it would miss an arm dimmer than that.
+- **Result (traced)**: `hsw_ci` = `rc_ci`, a constant 1 (`rc_ci` ends on its depletion load: run 8). The carry into
+  `hsw0` is the row counter's. The lines of r11-r14 and r15-r18 touch nothing (unused artwork of the cell: the
+  horizontal counter's carry-in has its own load beside r18).
+- Names: the joined names are gathered by `@alias` (`rc_ci`: `hsw_ci`, `hsw3_mt`, `hsw3_md` ... `rc0_md`; `hc7_mt`:
+  the straps of r11-r14; `hc3_mt`: of r15-r18). `mra_link` is not changed, because `ur` places it seven times; the
+  necks are a cell of their own, placed here only.
+- **For `ur`** (not looked at): its copies of the strap (`c4l3`-`c4l1`, `sl4`-`sl1`) are probably one line too, and
+  the carry-ins of `c4l0` and `sl0` ("not followed") may be given the same way: look for the neck beside INV1's
+  load gate (x 3165-3180) and for a ring at the pad at the foot of rows u3 and u8.
+
+### M. Line A (x 12276-12294): the arm at the top of row r10; `cnt_la_a` is `rc0_q_buf` (re-read item R8)
+
+- **The arm** (`M 12285,12404 x12370 y12446 w=12`). At the top of r10 a thin metal leaves line A east along
+  y 12398-12410, lying on the row's top poly row for 90 px, and turns south at x 12363-12377 onto the head of r10's
+  line C (`M 12376,9964 y10116 w=28` of the cell: the pad of the contact (12375,12454) on the upper box of
+  `rc0_q_buf`). `px.py row 12404 12270 12400 5 metal,metal1,acid1b`: metal's yellow from x 12280 to 12375 (chip 2
+  180-227/131-207; chip 1 150-204/113-180 with two dim samples at x 12340-12345), where every other row has the
+  poly row in the open, orange (a mosaic of r3, r6, r9, r10, r14, r18 in three shots; views at 4x with the trace,
+  5.5x and 6x).
+- **The leg south** crosses 16 px that are dark in both metal shots (y 12414-12430: the poly row's south edge and
+  the box's north outline; r9 is as dark there without any metal, `px.py col 12372 11931 11963 2`). What shows the
+  metal across them is the clean shot: `textmap.py 12340 12394 12404 12444 2`, third map: pink, protected field
+  (red over green by 40-56), on x 12362-12378 and y 12418-12426 only, with green, open field, west of x 12360 and
+  east of x 12384 on the same rows; under the arm itself the open field begins 4-6 px south of the arm's edge, so
+  the pink column is not the arm's margin. In r9 the same band is green right across. Drawn firm on that.
+- **No other arm on any of the three pieces**: `tools/mra_strap.py --flanks --x0 12272 --x1 12308 --fw 12264 --fe
+  12312 --y0 9900 --y1 10520` lists this arm (r10, y 9929-9932 of the master; the same place from r9's range) and
+  nothing else but the VCC feed below r18. The five free ends (y 12885, 13030, 14965, 15010, 16940; a mosaic, metal
+  and clean shot) are plain stubs over field, without pad or ring. So `cnt_la_b` and `cnt_la_c` touch nothing.
+- **Continuity north of the arm**: not re-read stretch by stretch. `tools/mra_strap.py --min 9 --x0 12272 --x1 12308
+  --y0 9900 --y1 10400`: every row has one longer dark stretch at master y 10102-10139, where the tongue and the
+  neck of `_q_buf` lie under the line's east edge (R8's "45 px"): 36 px in r0 and r7, 33 in r13 and r17, 20 + 25 in
+  r6, and only 13 + 9 in r5, 11 in r12, 10 in r18, over the same structure. The line stays as run 2 drew it (firm);
+  R63's rule (trap 27) has not been applied to these nineteen stretches.
+- **Result (traced)**: `cnt_la_a` = `rc0_q_buf`, so `wl`'s inverter I1 gives `cnt_la_a_n` = NOT `rc0_q_buf`, and
+  with `fld`'s two gates (`cdp1_fx_n2` = NOR(`cnt_la_a_n`, `tc1_g`); `fld_b_in` = NOT(`cdp1_fx_n2` | (`cnt_la_a_n` &
+  `tc1_g`))) `fld_b_in` = `cnt_la_a_n` XOR `tc1_g`: the row counter's bit 0 (inverted) XOR `tc1_g` (`fld_b_in`'s own
+  equation is marked: it depends on uncertain items of `fld`'s pair; `cdp1_fx_n2` is firm). What that is for
+  is `fld`'s and `tc1`'s to say (R8's note: the bit-0 input of R9's compare in interlace sync and video).
 
 ## Run 8 (2026-12-11): the carry-ins of `rc` and `hc`, and group line A's load
 
@@ -175,6 +286,9 @@ Views `s_hcci_2.png` (5x), `s_hcci_3.png`, overlay `o_hcci.png`. Flanks of the r
 12330`, none.
 
 ### K. `hsw_ci` (A1): looked at, nothing drawn
+
+(2026-12-11, run 9: answered. The strap does not end at y 9518: a thin neck carries it on through rows r4-r10 to a
+contact at r10's pad, on `rc_ci`. "Run 9", L.)
 
 - Bus line A (y 9178-9195, drawn from x 12700 east) does not reach the pad (11976,9187) of r3's chain poly: `px.py row
   9186 11950 12720 10 acid1b,metal` is open ground (clean 152-164/138-145/97-103, metal 158-165/129-135/78-86) or
@@ -819,7 +933,7 @@ Chain (`cin` of each row), unchanged from the first run:
 | Row | cin is | How |
 |---|---|---|
 | r0-r2, r4, r5, r7-r9, r11-r13, r15-r17 | x of the row below | poly straight down from band-3 into the next row's H1 blob |
-| r3 | `hsw_ci`, undetermined | chain poly ends in a pad with a metal contact (11976,9187); see A1 |
+| r3 | `hsw_ci` = `rc_ci`: a constant 1 (2026-12-11, "Run 9", L) | chain poly ends in a pad with a metal contact (11976,9187); the metal over the chain column runs on down through r4-r10 to a contact at r10's pad (11980,12875), on `rc_ci`'s poly |
 | r6 | group line A | poly y 10893-10910 from the contact at (11699,10899) |
 | r10 | `rc_ci`: a constant 1 (2026-12-11, "Run 8", H: the poly ends on a depletion load 600 px west and on nothing else) | poly y 12902-12925 leaving left at x 11700 |
 | r14 | group line B | poly y 14962-14985 from the contact at (11699,14972) |
@@ -852,7 +966,7 @@ What the traced logic shows, and what it does not:
 
 The table is `ports.d/mra.txt` line for line (brought into step in run 8, 2026-12-11; the third run's table, which
 listed nodes that are internal since the fourth run, is in the history). X,Y is where the drawn wire ends. `rc_ci`
-and `hc_ci` are no longer ports: their loads are drawn ("Run 8").
+and `hc_ci` are no longer ports: their loads are drawn ("Run 8"); nor is `hsw_ci`, which is `rc_ci` ("Run 9", L).
 
 | Name | Layer | X,Y | Dir | Note |
 |---|---|---|---|---|
@@ -863,8 +977,7 @@ and `hc_ci` are no longer ports: their loads are drawn ("Run 8").
 | vcc | M | 10548-10592,12178 | - | the same piece, south end |
 | vss | M | 12056-12106,7130 | - | VSS rail x 12055-12105 leaves north |
 | `rc0` | P | 11690,12448-12470 | out | row r10 only: the bit's line runs on west to a contact (11590,12460) on a metal x 11580-11600 |
-| `hsw_ci` | M | 11967-11989,9518 | ? | the strap's drawn end over row r4's H1 blob and H2: no contact seen (ambiguity A1) |
-| `cnt_la_a` | M | 12276-12294,7265 | ? | drawn top end; the metal runs on to the contact (12285,7124) drawn in wl |
+| `cnt_la_a` | M | 12276-12294,7265 | out | drawn top end; the metal runs on to the contact (12285,7124) drawn in wl. It is `rc0_q_buf` (run 9: the arm at the top of row r10) |
 | `rst_cnt` | P | 11690,7200-7225 | in | the poly row above row r0 that feeds the line x 12902 at (12889,7214); west end as drawn |
 | `hsw_l3` | M | 12580-12594,7130 | in | drawn top end of L3 of rows r0-r3; the real metal north of y 7378 is eof's piece hswl3 (R64) |
 | `rc_l3` | M | 11640,12995-13015 | in | west end of the metal along y 13005; eof's piece rcl3 runs on west |
@@ -979,7 +1092,10 @@ lines start inside the chain column.
 
 ## Ambiguities
 
-- A1 (11978, 9187-9518). The chain poly of r3 cannot go straight down (six poly bus lines
+- A1: **answered 2026-12-11 (run 9, "Run 9", L)**: neither candidate. The strap runs on from y 9518 by a thin neck
+  and through rows r4-r10 to a contact at r10's pad (11980,12875) on `rc_ci`; there is no contact at r4. The text
+  below is the record.
+  (11978, 9187-9518). The chain poly of r3 cannot go straight down (six poly bus lines
   cross the channel), so it ends in a pad with a metal contact at (11976,9187) and a
   metal strap (x 11967-11989) carries on down to r4, over r4's H1 blob (y 9431-9468) and
   H2 (y 9488-9511), ending at y 9518. For the chain to continue the strap must contact
@@ -1000,7 +1116,11 @@ lines start inside the chain column.
   strap is the only possible source of cin(r3) and must end on a driven node. A foot contact
   in r4 therefore exists; H1 blob (x of r4, reading (a)) is the reading that continues the
   chain, H2 (n1 of r4) the alternative. Still not drawn, `hsw_ci` stays an open port.
-- A2. The same metal strap exists in every row (from the band-2 stub of row N, y 10160,
+- A2: **answered 2026-12-11 (run 9, "Run 9", L)**: the straps are not separate. The "thin strip (x 11985-11996)
+  along the right edge of the INV1 load gate" is beside a thin neck of the same metal (bright body x 11975-11981)
+  that joins each strap to the next: one line for r0-r10, with contacts at r3's and r10's pads, and two unconnected
+  lines for r11-r14 and r15-r18. The text below is the record.
+  The same metal strap exists in every row (from the band-2 stub of row N, y 10160,
   down to H2 of row N+1, y 9995+477), lying exactly over the chain poly, with no contact
   visible at either end. Drawn as isolated metal (`<bit>_md`; `hsw3_mt/r11/r15` where
   only the lower part exists). If it does connect to anything unseen, the candidates are
@@ -1551,34 +1671,39 @@ Round 6: no findings that change a connection.
 
 ## Not done
 
-True after run 8 (2026-12-11), in the order that would pay most.
+True after run 9 (2026-12-11), in the order that would pay most.
 
-1. **`hsw_ci`** (A1; "Run 8", K): the one carry-in still without a source. By `rc_ci` and `hc_ci` look for a load on
-   its net, not for a contact to row r4: follow the strap x 11967-11989 south of its drawn end y 9518 (chip 2 has
-   metal again there), and look all round r4's H1 blob and H2 (11940-12020 x 9420-9620) for a tie box. Bus line A
-   does not reach the pad (11976,9187).
-2. **Load 2's tie `?B 12306,10301:12324,10332`** (`_q_n`, and with it `_q_buf` and the selector's two inputs): the one
+1. **Load 2's tie `?B 12306,10301:12324,10332`** (`_q_n`, and with it `_q_buf` and the selector's two inputs): the one
    `?` item left in the file ("Run 6", F5; AMB-074). Wanted: a copy of the corner (12300-12330 x 10270-10310) in the
    open without line A (none of the 28 is; `sl0` is under a wide metal), or `tools/findcell.py` for the same build of
    load elsewhere on the die.
+2. **Line A's top piece north of the arm** ("Run 9", M): `cnt_la_a_n` = NOT `rc0_q_buf` rests on run 2's line being
+   one metal from y 12404 to its top contact (12285,7124). In each of rows r0-r9 it has one dark stretch at master
+   y 10102-10139 (10-36 px by row: `tools/mra_strap.py --min 9 --x0 12272 --x1 12308 --y0 9900 --y1 10400`), over
+   the tongue and the neck of `_q_buf`: re-read them by trap 27's rule (`tools/eof_edgepair.py`; `ur`'s `sl0`, over
+   which no line A runs, as the control), with R63's stretches.
 3. AMB-002 decides whether the master's feedback device and the slave's hold device (gates on vss) conduct, and so
    whether master and slave are static. Not simulated; `ur`'s reset lines (`sl_gab`, `rst_c`) do the same in `sl`
-   and `c4l`. In `ur` the chain poly of `sl0` and `c4l0` (their carry-ins) is not followed: by run 8, look for a load.
+   and `c4l`. **In `ur` the carry-ins of `sl0` and `c4l0` are not followed: by run 9 ("Run 9", L) look first at
+   `ur`'s copies of the strap** (a neck beside INV1's load gate, x 3165-3180, and a ring at the pad at the foot of
+   rows u3 and u8).
 4. **R63 for the thin line x 12767-12782**: its stretch over `mgate`'s box (12755-12782 x 10047-10068) in each of the
    nineteen rows, by trap 27's rule (`tools/eof_edgepair.py`, with the box's rows in `ur`'s copies, where no such
-   line runs, as the control); and L3 over each row's box, R64, the line x 12285 (`cnt_la_*`, R8).
+   line runs, as the control); and L3 over each row's box, R64.
 5. Where `_q_buf` goes east of x 13050 in the wiring channel (`mrach`): what uses the slaves' values. The undrawn
    rails at the array's head, the wiring channel and the routing channels: as below and in the Corrections sections.
    Below the contact (12784,12940) the clean shot shows the diffusion box under that pad running on south to about
    y 13015 (drawn `D 12770,12920:12806,12965`), with a speck at (12798,12985); not read.
-6. Around the new loads, seen and not drawn: the branch of the VCC feed north at x 12405-12445 from y 17037 and the
-   feed east of x 12510; the salmon patch over `rc_ci`'s column at y 12550-12595 in the clean shot ("Run 8", H1);
+6. Around the loads of run 8, seen and not drawn: the branch of the VCC feed north at x 12405-12445 from y 17037 and
+   the feed east of x 12510; the salmon patch over `rc_ci`'s column at y 12550-12595 in the clean shot ("Run 8", H1);
    the six contact rings on `cdp4`'s rail are read from one column profile (`regs` counted seven).
-7. Geometry seen and not redrawn: the chain column's VCC rail is at about x 11882-11936 (drawn 11893-11941); load
-   2's plate begins its channel at x 12326 (drawn 12315) and has a stub west at y 10276-10288 (F5); the vss box of
-   each row has its north edge at about y 10316 (drawn 10304); the thin line's body at each row's foot lies at
-   x 12774-12783 (drawn 12767-12783); row r10's chain poly west of x 11987 is y 12902-12925 (drawn 12897-12925 east
-   of x 11700).
+7. Geometry seen and not redrawn: the chain column's VCC rail is at about x 11882-11936 (drawn 11893-11941); the
+   chain column's metal above its jog lies at x 11956-11972 and jogs at y about 10275 (drawn x 11958-11980, jog at
+   y 10250), and its bright body is 10-12 px wide everywhere (drawn 22); load 2's plate begins its channel at
+   x 12326 (drawn 12315) and has a stub west at y 10276-10288 (F5); the vss box of each row has its north edge at
+   about y 10316 (drawn 10304); the thin line's body at each row's foot lies at x 12774-12783 (drawn 12767-12783);
+   row r10's chain poly west of x 11987 is y 12902-12925 (drawn 12897-12925 east of x 11700).
+
 
 
 ## Older not-done lists (the record: kept for their coordinates)
