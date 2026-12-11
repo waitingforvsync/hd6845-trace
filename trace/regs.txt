@@ -20,11 +20,12 @@ P 12788,17285:12822,17319
 C 12805,17302
 M 12805,17303 x11463 y14785 x11376 y11905
 N M 11463,16000 wr_r12
-# Contact onto the box of the bottom unit of an undrawn structure (notes, Ambiguities 1):
-# bright centre in a dark ring in both metal shots, green hole in the clean shot. The box
-# joins that unit's poly plate (y 12205-12260), which is not drawn.
-P 11373,12283:11392,12300
-C 11378,12297
+# No contact at (11378,12297) (removed by `mra` run 8, 2026-12-11; was `P 11373,12283:11392,12300`,
+# `C 11378,12297`): the box there is the tie box of a depletion load (trace/mra.txt, block
+# mra_ciload: the load on rc_ci), a buried contact 35 x 34 px over which this metal passes at its
+# own width (12 px bright at the box and 25 px south of it); the three stripped shots have no hole
+# at one place (notes/blocks/mra.md, "Run 8", H3). With the contact the extraction joined wr_r12
+# to rc_ci.
 # y 11757-11905: over the top unit the metal's interior is dim in both metal shots (its two
 # edge lines are there, x 11364 and 11386); continuity cannot be shown. Drawn uncertain.
 ?M 11376,11905 y11757 w=14
@@ -49,11 +50,11 @@ P 12833,17328:12867,17362
 C 12850,17345
 M 12850,17346 x11418 y14824 x11331 11331,10709 10895,10273 10895,8819
 N M 11418,16000 wr_r14
-# Possible contact onto the box of the top unit (mirror of wr_r12's): ring and bright centre
-# in both metal shots, but the clean shot has no green hole (red minus green +6 to +30) and the
-# chip-2 stripped shot is poly-red there: it leans toward a pass-over (trap 26). Uncertain.
-?P 11325,11798:11343,11820
-?C 11331,11810
+# No contact at (11331,11810) (removed by `mra` run 8, 2026-12-11; was `?P 11325,11798:11343,11820`,
+# `?C 11331,11810`): the box is the tie box of group line A's load (rc_lo4_set; trace/mra.txt, block
+# mra_ciload), the same build as the box under wr_r12's metal 487 px south, turned 180 degrees: ring
+# and bright centre in both metal shots, no hole in any stripped shot, the metal at its own width
+# (notes/blocks/mra.md, "Run 8", H3). With the contact the extraction joined wr_r14 to rc_lo4_set.
 P 10876,8802:10910,8836
 C 10893,8819
 P 10835,8818 x10893 w=16
