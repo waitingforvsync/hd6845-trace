@@ -137,8 +137,10 @@ P 11932,10207:11962,10228                 # ... and joins the INV2 load gate blo
 # ---------------------------------------------------------------------------
 # Link from row N down to row N+1 where the two rows are 477 apart and in the same
 # chain group: the chain poly runs straight down into the next row's H1 end blob.
-# A metal strip lies over it from the band-2 stub of row N to H2 of row N+1; no contact
-# to it is visible anywhere except in row r3 (below).
+# A metal strip lies over it from the band-2 stub of row N to H2 of row N+1. Run 9 (2026-12-11): the strips are
+# not separate: a thin neck (cell mra_neck, below) joins each to the strip of the row above, so the metal is ONE
+# line per stretch of rows (r0-r10, r11-r14, r15-r18). It has a contact only at the pad at the foot of row r3
+# and at the pad at the foot of row r10 (both below); the same pad at the foot of r6, r14 and r18 has none.
 @cell mra_link tag=rc5
 P 11963,10328:11986,10425                 # chain poly, lower part
 M 11992,10168 x11969 y10250 x11978 y10470 w=22
@@ -157,6 +159,61 @@ N M 11978,10350 {}_md
 @inst mra_link 1,5097 tag=hc3
 @inst mra_link 1,5574 tag=hc2
 @inst mra_link 1,6051 tag=hc1
+
+# --- The neck of the chain column's metal (run 9, 2026-12-11): from the foot of the strip of row N-1 (master
+# y 9993, over H2) down the east side of INV1's load gate to the head of row N's own strip (11992,10168). Body
+# bright in both metal shots, x 11975-11981 at y 10000-10085 and x 11976-11988 at y 10100-10160
+# (`tools/mra_strap.py --centres r5`; px.py row 10040 / 10075 / 10130 11950 12010 3 metal,metal1,acid1b,acid:
+# chip 2 215/181/101, chip 1 180/154/89, metal's yellow, between two dark lines); the clean shot is protected
+# under it (cream poly x 11968-11978, tan 11986-11995, with open poly, dark red-brown, at x 11959-11965 west of
+# it; below INV1 pink field under it and green open field west of x 11965). In every row the metal is dark in
+# both shots only on bars of 8-13 px at the same master y (the edges beneath: `tools/mra_strap.py --min 8`);
+# the longest, 21 px in r6 (y 10563-10583), is the band of INV1's bottom edge, dark right across x 11940-12010.
+# No cell tag and no label: the nets it joins are named by their own labels and gathered by the aliases below.
+# `ur` places mra_link too (seven copies); this cell is placed only here, so `ur`'s copies are as they were.
+@cell mra_neck
+M 11978,9985 y10095 x11982 y10170 w=12
+@end
+@inst mra_neck 0,-2646
+@inst mra_neck 0,-2169
+@inst mra_neck 0,-1692
+@inst mra_neck 0,-1215
+@inst mra_neck 0,-477
+@inst mra_neck 0,477
+@inst mra_neck 0,1040
+@inst mra_neck 1,1518
+@inst mra_neck 1,1995
+@inst mra_neck 1,2472
+@inst mra_neck 1,3123
+@inst mra_neck 1,3601
+@inst mra_neck 1,4077
+@inst mra_neck 1,4554
+@inst mra_neck 1,5097
+@inst mra_neck 1,5574
+@inst mra_neck 1,6051
+@inst mra_neck 2,6528
+# The line of rows r0-r10 is `rc_ci` (the contact at r10's pad, below): the carry into bit 0 of `hsw` is the
+# row counter's, a constant 1. The lines of r11-r14 and of r15-r18 touch nothing.
+@alias rc_ci hsw_ci
+@alias rc_ci hsw3_mt
+@alias rc_ci hsw3_md
+@alias rc_ci hsw2_md
+@alias rc_ci hsw1_md
+@alias rc_ci rc6_md
+@alias rc_ci rc5_md
+@alias rc_ci rc4_md
+@alias rc_ci rc3_md
+@alias rc_ci rc2_md
+@alias rc_ci rc1_md
+@alias rc_ci rc0_md
+@alias hc7_mt hc7_md
+@alias hc7_mt hc6_md
+@alias hc7_mt hc5_md
+@alias hc7_mt hc4_md
+@alias hc3_mt hc3_md
+@alias hc3_mt hc2_md
+@alias hc3_mt hc1_md
+@alias hc3_mt hc0_md
 
 # Drain tab of the spare finger, extended left to a contact on a group line (rows r7-r10
 # and r15-r18 only).
@@ -182,7 +239,11 @@ P 11683,10883:11716,10915                 # poly pad under the top contact
 C 11699,10899 s=28x28
 P 11700,10893:11986,10910                 # poly to the chain poly of r6
 P 11963,10805:11986,10910                 # chain poly of r6, lower part (turns left here)
-M 11992,10645 x11969 y10727 x11978 y11035 w=22   # strip r6 -> r7: continuous, no contact seen
+M 11992,10645 x11969 y10727 x11978 y11035 w=22   # strip r6 -> r7: continuous. It widens into a pad over the chain poly's
+                                          # corner at (11980,10880), the pad of r3's and r10's contacts, with NO contact here: the
+                                          # metal is plain bright through in both shots, no ring; px.py row 10870..10888 11970
+                                          # 11990 3 all: clean cream 217-231/160-172 (two dark specks, not green), chip 1's other
+                                          # stripped shot solid 195-208/137-151 (run 9; a contact would join line A to rc_ci)
 N M 11978,10850 rc4_md
 
 # --- group line B (x 11700, y 14960-17051): wired NOR of g1 of rows r15-r18; top end to
@@ -193,7 +254,8 @@ P 11682,14955:11716,14990                 # poly pad under the top contact
 C 11699,14972 s=28x28
 P 11700,14962:11987,14985                 # poly to the chain poly of r14
 P 11964,14882:11987,14985                 # chain poly of r14, lower part
-M 11993,14722 x11970 y14804 x11979 y14975 w=22   # strip of r14: ends above r15
+M 11993,14722 x11970 y14804 x11979 y14975 w=22   # strip of r14: ends above r15 on a plain pad, no ring and no hole (run 9:
+                                          # px.py row 14947..14959 11970 11990 3 all)
 N M 11979,14900 hc4_md
 M 11983,15008 y15110 w=24                 # separate strip over r15's H1 blob and H2
 N M 11983,15060 hc3_mt
@@ -222,7 +284,8 @@ B 11810,17064:11840,17094                 # load gate tied to line B: the box dr
 
 # --- row r3 -> r4 across the wide channel: the chain poly of r3 ends in a pad with a
 # metal contact; the strip carries on down across six poly bus lines to r4's H1 blob and
-# H2, where NO contact is visible (see notes, ambiguity A1).
+# H2, where there is no contact, and (run 9) on by r4's neck through rows r4-r10 to the contact at r10's pad:
+# notes "Run 9", L; the block's A1 is answered.
 P 11963,9113:11986,9200                   # chain poly of r3, lower part
 P 11958,9168:11998,9207                   # pad
 C 11976,9187 s=28x28
@@ -233,7 +296,14 @@ N M 11978,9300 hsw_ci
 P 11964,12800:11987,12925
 P 11690,12897:11987,12925
 N P 11700,12911 rc_ci
-M 11993,12640 x11970 y12722 x11979 y12890 w=22   # strip of r10: ends above the poly
+M 11993,12640 x11970 y12722 x11979 y12890 w=22   # strip of r10: ends on the pad above the poly row
+P 11963,12852:11997,12900                 # the chain poly widened into a pad above its corner (clean shot cream x 11965-11995,
+                                          # y 12855-12897; view at 6x, three shots)
+C 11980,12875 s=28x28                     # run 9: the line of rows r0-r10 on rc_ci. Both metal shots: a dark ring about 45 px
+                                          # across (x 11960-12005, y 12855-12895) round a bright centre of 12 px, the metal widened
+                                          # into the pad; px.py row 12871 / 12877 11962 12000 3 all: clean shot 160-185/137-179
+                                          # (red over green by 2-23, against 55-65 on the same pad without a contact at r6, r14 and
+                                          # r18), chip 1's other stripped shot 167-177/165-175. The same picture as r3's (11976,9187).
 N M 11979,12800 rc0_md
 M 11983,13035 y13120 w=24                 # separate strip over r11's H1 blob and H2
 N M 11983,13080 hc7_mt
@@ -242,7 +312,9 @@ N M 11983,13080 hc7_mt
 P 11967,16856:11992,17026
 P 11967,17005:12215,17028                 # continues right beyond x 12215 (not followed)
 N P 12200,17016 hc_ci
-M 11994,16696 x11971 y16778 x11980 y16940 w=22   # strip of r18: ends at y 16940
+M 11994,16696 x11971 y16778 x11980 y16940 w=22   # strip of r18: ends at y 16940 on a plain pad, no ring and no hole (run 9:
+                                          # px.py row 16920..16932 11962 12000 3 all: clean 215-237/153-177, chip 1's other
+                                          # stripped shot 193-226/131-149)
 N M 11980,16850 hc0_md
 
 # --- row r0 (top): separate strip over r0's H1 blob and H2
@@ -278,10 +350,24 @@ M 12437,7265 y16940 w=50
 N M 12437,9950 vcc
 # The line x 12276-12294 is three pieces, not one (found 2026-11-15 from block wl, at 3x in both
 # shots): it is cut at the routing channels y 12885-13030 and y 14965-15010, and passes straight
-# over the channels y 9182-9435 and y 10874-10952. No contact was found on any piece in the rows;
-# the top piece's only known connection is its top contact (12285,7124), drawn in wl.txt.
+# over the channels y 9182-9435 and y 10874-10952. The top piece has its top contact (12285,7124), drawn in
+# wl.txt, and (run 9) the arm at the top of row r10, below. The other two pieces touch nothing: no arm
+# (the flank scan below) and five free ends over field, without pad or ring (run 9, a mosaic of the ends).
 M 12285,7265 y12885 w=18
 N M 12285,9950 cnt_la_a
+# Run 9 (2026-12-11; re-read item R8): the top piece's one connection in the rows is an ARM at the top of row r10.
+# A thin metal leaves line A east along y 12398-12410, lying on the row's top poly row for 90 px, and turns south
+# at x 12363-12377 onto the head of r10's line C (the pad of the contact (12375,12454) on the upper box of
+# `rc0_q_buf`). Both metal shots: metal's yellow on the row y 12404 from x 12280 to 12375 (px.py row 12404 12270
+# 12400 5 metal,metal1,acid1b: chip 2 180-227/131-207, chip 1 mostly 150-204/113-180), where every other row has
+# open poly, orange (mosaic of six rows; `tools/mra_strap.py --flanks --x0 12272 --x1 12308 --fw 12264 --fe 12312
+# --y0 9900 --y1 10520` finds this arm and no other on line A's three pieces). The leg south crosses 16 px that are
+# dark in both metal shots (y 12414-12430: the poly row's south edge and the box's north outline); the clean shot
+# shows it: pink, protected field, on x 12362-12378 and y 12418-12426 only, with open field, green, west of
+# x 12360 and east of x 12384 on the same rows (textmap.py 12340 12394 12404 12444 2, third map), where the row
+# above has green right across in every other row (px.py col 12372 11931 11963 2: r9). So cnt_la_a is rc0_q_buf.
+M 12285,12404 x12370 y12446 w=12
+@alias rc0_q_buf cnt_la_a
 M 12285,13030 y14965 w=18
 N M 12285,14000 cnt_la_b
 M 12285,15010 y16940 w=18
