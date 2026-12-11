@@ -3,11 +3,11 @@
 # NAME        LAYER  X,Y              DIR  note
 vcc           M      11893-11941,7130   -    VCC rail x 11893-11942 leaves north
 vcc           M      12935-12979,7130   -    wide rail x 12936-12978 leaves north (named vcc: drain of two loads per row)
-vcc           M      12230,17038-17066  -    VCC feed of the rails, on east (not followed here)
+vcc           M      12510,17037-17079  -    VCC feed of the rails (y 17037-17079), on east past hc_ci's load; a branch x 12405-12445 leaves it north at y 17037 (not drawn)
+vcc           M      10548-10592,11925  -    cdp4's VCC rail over the six contacts of the diffusion of the two loads (run 8): drawn again here for y 11925-12178 only; the rail is cdp4's `M 10570,11480 y13650`
+vcc           M      10548-10592,12178  -    the same piece, south end
 vss           M      12056-12106,7130   -    VSS rail x 12055-12105 leaves north
 rc0           P      11690,12448-12470  out  row r10 only: the bit's line runs on west to a contact (11590,12460) on a metal x 11580-11600
-rc_ci         P      11690,12897-12925  in   carry-in of the row counter's bit 0, from the west
-hc_ci         P      12215,17005-17028  in   carry-in of hc's bit 0; the poly runs on east (not followed here)
 hsw_ci        M      11967-11989,9518   ?    the strap's drawn end over row r4's H1 blob and H2: no contact seen (ambiguity A1)
 cnt_la_a      M      12276-12294,7265   ?    drawn top end; the metal runs on to the contact (12285,7124) drawn in wl
 rst_cnt       P      11690,7200-7225    in   the poly row above row r0 that feeds the line x 12902 at (12889,7214); west end as drawn

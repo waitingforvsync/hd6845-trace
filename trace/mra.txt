@@ -174,7 +174,8 @@ C 11700,11117 s=30x32
 @inst mra_tabx 2,5488 tag=hc0
 
 # --- group line A (x 11700, y 10888-12575): wired NOR of g1 of rows r7-r10 through the
-# spare fingers; its top end goes by poly to the chain input of row r6. No load found on it.
+# spare fingers; its top end goes by poly to the chain input of row r6. Its load is west of the array
+# (block mra_ciload, run 8): a diffusion band from row r8's tab box.
 M 11700,10888 y12575 w=22
 N M 11700,11300 rc_lo4_set
 P 11683,10883:11716,10915                 # poly pad under the top contact
@@ -904,3 +905,57 @@ N D 12900,9940 {}_q_buf                  # (old name {}_z: the strip and its pol
 # --- {}_mb and vss (run 7, review round 4; notes, "Run 7", G5): the leg of every bit's _mb poly ends on the east step of
 # the row's vss tongue in a buried contact (B 12775,10335:12803,10356 in mra_col3). The 28 names <bit>_mb were aliases of vss
 # until the refresh of 2026-12-10 retired them (19 here, 9 in the copies trace/ur.txt places: sl, c4l).
+
+# ===== Run 8 (2026-12-11): rc_ci to its driver, and the pair of loads on the VCC diffusion west of the array =====
+# (in bw's bus field, x 10550-11700, y 11738-12925; notes "Run 8"). Two depletion loads, turned 180 degrees to
+# each other, at the east end of a wide diffusion on cdp4's VCC rail: the upper one is group line A's load
+# (rc_lo4_set), the lower one pulls rc_ci up. The metals of wr_r14 (x 11331) and wr_r12 (x 11376) pass over the
+# two tie boxes without a contact (H3).
+@block mra_ciload
+
+# --- the VCC diffusion: six contacts on cdp4's rail x 10548-10592, body under the bus lines, a wider end piece
+D 10551,11919:11322,12183                 # body (edge lines y 11919 and 12183: px.py col 10572 11900 12200 4 metal,acid1b)
+D 11318,11899:11400,12202                 # end piece, x 11320-11400 (corners cut; drawn square)
+C 10570,11944 10570,11986 10570,12028 10570,12073 10570,12115 10570,12159 s=26x26
+M 10570,11925 y12178 w=44                   # the rail over the contacts: cdp4's `M 10570,11480 y13650 w=44`, drawn again so that this file extracts alone
+N M 10570,12050 vcc
+N D 10900,12050 vcc
+
+# --- lower load: VCC -> channel under the plate -> strip; the plate's leg ends in the tie box on the strip's
+# east flank; the same poly runs on south as rc_ci's column
+D 11340,12195:11368,12345                 # strip x 11340-11368 from the end piece down to its closed foot y 12345
+P 11318,12203:11392,12262                 # plate (frame y 12200-12262 in both metal shots): channel 28 x 59
+P 11372,12255:11396,12297                 # leg under wr_r12's metal, down into the box
+P 11388,12236:11407,12284                 # the leg's part in the open gap east of the metal (top end y ~12236)
+D 11360,12283:11394,12309                 # the box's floor, one piece with the strip
+B 11362,12280:11397,12312                 # tie box (outline x 11362-11397, y 12278-12312 in both metal shots)
+P 11397,12275:11407,12330                 # column beside the box (x 11398-11407 there)
+P 11391,12320:11405,12925                 # column in the gap between wr_r12's metal and wr_r10's, x 11391-11405
+P 11391,12902:11700,12925                 # row y 12902-12925 east under the bus metals onto row r10's chain poly
+N P 11398,12600 rc_ci
+
+# --- upper load: VCC -> channel under the plate -> strip north -> band east -> strip north into line A's tab box
+# of row r8 (mra_tabx rc2: D 11681,11573:11723,11618)
+D 11347,11738:11377,11905                 # strip x 11347-11377 from the band down through the channel into the end piece
+P 11318,11838:11392,11895                 # plate: channel 30 x 57
+P 11321,11808:11342,11845                 # west leg under wr_r14's metal, up into the box
+D 11320,11798:11350,11822                 # the box's floor, one piece with the strip
+B 11316,11795:11347,11825                 # tie box
+D 11347,11738:11692,11757                 # band y 11738-11757 east under seven metals (diffusion: clean tan 200/171/131)
+D 11674,11610:11692,11757                 # strip north along the west side of line A's metal into the tab box
+N D 11500,11747 rc_lo4_set
+
+# --- hc_ci on east to its load under the VCC feed (notes "Run 8", J): the row's poly is one piece with the plate
+# of a depletion load whose strip is tied back to the row by a box on the row's south edge
+@block mra_hcciload
+P 12205,17005:12390,17028                 # the row on east from mra's drawn end (x 12215) to its rounded end x ~12388
+P 12340,17020:12398,17040                 # the row's end runs on south under the feed's north edge (no edge line between row
+                                          # and plate block: px.py col 12366 and col 12376 16996 17060 3 metal,metal1,acid,acid1b)
+P 12357,17035:12410,17092                 # plate x 12357-12410 (px.py row 17063 12270 12500 4 acid1b: gate salmon 12358-12408)
+D 12281,17048:12488,17081                 # strip: output end x 12281-12357, channel, VCC end x 12410-12488
+D 12412,17030:12450,17095                 # the VCC end's taller part (closed at y ~17095)
+D 12321,17024:12338,17052                 # the tie box's floor, one piece with the strip's output end
+B 12316,17019:12343,17048                 # tie box on the row's south edge (outline x 12316-12343, y 17020-17048)
+C 12453,17058 s=26x26                     # VCC end to the feed
+M 12220,17058 x12510 w=42                 # the VCC feed on east, y 17037-17079 (mra's M 11917,17052 x12230 w=28 is its west part)
+N M 12400,17058 vcc
