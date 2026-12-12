@@ -55,7 +55,7 @@ Current to run 10 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Stat
   = NOT `rc0_q_buf`. **Marked**: `_q_n` = NOT `_q` and `_q_buf`, by load 2's tie alone.
 - Full extraction with run 10: 2,453 nets, 5,104 transistors, 0 errors, 0 warnings, as with run 9 (run 10 changes
   no connection).
-- Review of run 10: round 8 (a full review of the batch of four pieces), recorded in the Review section.
+- Review of run 10: round 8 (one full review of the batch of four pieces): no findings.
 
 
 
@@ -1882,6 +1882,50 @@ necks, the contact at r10's pad) and M (line A's arm at the top of r10).
   `.venv/bin/python tools/sameconn.py 2a2a759f`: `connections identical`.
 
 Round 7: no findings that change a connection.
+
+### Run 10 (2026-12-12): round 8, a full review of the batch
+
+One fresh agent (general-purpose, Claude Fable 5.2), 2026-12-12, on commit 3461872e; images in
+`cache/scratch/mra/review-8/` (49 files). It covered the four pieces of run 10: N (line A over the tongue and neck),
+O (the thin line over `mgate`'s box), P (L3 over `_nx_n`'s box, and L2 along the diffusion edge) and Q (L1-L3
+redrawn: the cell `mra_l123`, the two channels, the ends, the three moved ports).
+
+- **Told to suspect**: Q: whose the contact (12567,13005) is (L3's foot, L2's top end south of it, or `ck_b` west
+  of it), and whether L2's piece and the pad are separate; `ck_b`'s two turns and `rc_ck_m`'s free end above the
+  second; the free ends at y 9196, 9438, 13038, 14965, 15020, 16938; whether L2 is cut below r14 while L1 and L3 run
+  through; rows at a channel whose diagonals differ from the cell's; the spot in r11; a contact under an east
+  position or a diagonal; the three ports. N, O, P: a break, pad, ring or hole at each stretch in several rows (r16
+  and r6 for N, r17 for O, r18 for P), and whether the thin line of O is drawn on its metal.
+- **Checked and found correct**. Q: all 19 copies of `mra_l123` by overlay of the whole column at 2x, and each row
+  against the median of the 19 in both metal shots (only the feet of r3, r6, r10, r14, r18 differ, and single-chip
+  blemishes); no pad under an east position or a diagonal (4.2x, metal and clean). **The contact (12567,13005) is on
+  L3's foot** (4.5x and 7x, four shots): the foot's north and south edge lines run straight into the pad's frame;
+  one bar of 5-6 px (x 12585-12590) between pad and foot, on the poly pad's east edge, where the pad's free sides
+  have 10-14 px; in both stripped shots of chip 2 and chip 1 one margin outline encloses pad and foot; south of the
+  pad 10 px of bare ground before L2's top, green in the clean shot; west of it open orange poly at x 12540-12548
+  in both chips, and `ck_b` has no pad or hole where it crosses the poly row. `ck_b`'s two turns are plain in both
+  chips; `rc_ck_m`'s end has its edge at y 12886-12890, bare ground y 12892-12904, then the turn's edge; the free
+  ends are rounded, without pad or hole; below r14 L2 is cut and L1 and L3 run through; in the gap r6/r7 all three
+  are bright throughout in both chips; the spot in r11 is dark in chip 2's metal shot only; the three ports lie on
+  real metal where `eof`'s and trunks' metal meets them; `tools/bd1_audit.py`: no undrawn metal; both `sameconn.py`
+  runs against ee92ceb9: connections identical. N: the edge-line counts reproduce, `sl0` has none; chip 2 shows
+  the west half of line A bright and chip 1 the east half, with a lengthwise edge between, and chip 1 is bright on
+  chip 2's bar at y about 10141; r16's smear is in chip 2 only. O: the line keeps its 14 px body over the box's
+  centre (x 12766-12779) against a 36 px pad at its real contact (12784,9275); the box is cream in the clean shot
+  in all rows. P: the body's width at the box is that of the plain stretch, against a 42 px pad at (12592,10113);
+  the centre is bright in all 19 rows and dull in `sl0`, no hole. L2 shows as two slivers beside the diffusion
+  edge in every row and is absent in `sl0`.
+- **Seen by it, not errors** (recorded here, nothing changed): in r17 under line A a green stain at (12288-12296,
+  16157-16173) in the clean shot only; under `ck_b` at (12566-12576, 12884-12894) the protected colour is eaten in
+  the clean shot, both metal shots plain; the thin line x 12775 is drawn 3-5 px east of its body in the upper half
+  of each row (geometry, in O and in Not done 5). It gives `cnt_l2_c`'s top end as y 15012 where Q says "about
+  15020": the end's edge line is y 15010-15020 and the metal bright from y 15024 (`px.py col 12567 14996 15034 2
+  metal,metal1,acid1b`), the same end.
+- **Not checked by it**: a break shorter than one outline bar (12-16 px) in O and P (the limit stated there); O has
+  no uncovered copy; `tools/unsure.py` not run; rows other than r5, r11 and r16 were not viewed singly above 3.5x
+  (mosaics and text for the others).
+
+Round 8: no findings that change a connection.
 
 ## Not done
 
