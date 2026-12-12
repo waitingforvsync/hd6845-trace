@@ -267,7 +267,8 @@ counter. Not drawn yet" (2026-11-16) is this.
   at 1,2472, at (2852,10611)). It lies in the open just east of the left column's VCC rail (x 2786-2834).
   - *Drain on VCC*: the diffusion box of `mal`'s contact (2802,8060) (`mal`: `D 2714,8030:2814,8090`, under the
     rail) runs on east under the rail's margin: `px.py col 2826 8020 8120 4 metal,acid1b`: clean tan 190-207 /
-    164-178 for y 8028-8100, where the control row y 8300 is pink (field). East of the rail it is an open diffusion
+    164-178 for y 8028-8100, where the control row y 8300 is pink (field). Its edge lines at x 2826 are at y ~8022
+    and ~8102 (the copy's at y ~10494 and ~10574): drawn y 8026-8100 since review round 1 (y 8053-8090 before). East of the rail it is an open diffusion
     x 2838-2907, y 8050-8104 (green in the clean shot; red over green by 18 in chip 2's stripped shot: `px.py row
     8072 2776 2916 4`).
   - *Strip*: x 2840-2862 (edge lines x 2833-2839 and 2863-2866: `px.py row 8120 / 8160 / 8175 / 8228`) from that
@@ -314,7 +315,10 @@ next row's.
 - **`sl`'s line**: from a rounded top end at y ~8578 over `sl4`'s H1 blob down `sl0`'s strap into the lobe of
   `larr`'s VCC line at `sl0`'s foot (`larr`: `M 3105,10984:3178,11022`): bright without a bar from y 10966 to 11016
   on x 3173 in both metal shots, where the lobe's own north edge line is at y 10984-10988 on x 3150 (`px.py col
-  3150 / 3168 / 3173 / 3177 10966 11024 2 metal,metal1,acid1b`; `textmap.py 3126 10950 3200 11030 2`). So it is
+  3150 / 3168 / 3173 / 3177 10966 11024 2 metal,metal1,acid1b`; `textmap.py 3126 10950 3200 11030 2`). x 3173 is
+  the strap's own centre; across the join itself (`px.py row 11006 / 11009 / 11012 / 11015 3148 3186 2
+  metal,metal1`; review round 1) chip 1 is bright right through (R 193-220) and chip 2 dims to R 148-171 at
+  x 3160-3168, a blot and not a gap (an edge line there is under 110): the join rests on chip 1. So it is
   **on `vcc`** (the four rows' `_md` are aliases of `vcc`); it has no contact anywhere, and the lobe has none on
   the poly row under it (the clean shot is uniform salmon there). A spur of the supply over the chain poly.
 - Nothing changes in the logic: neither line has a contact. (In the mid-right array the same metal carries
@@ -361,3 +365,34 @@ Not drawn until this run (cell `ur_rowa`, the piece of one row, placed in eight 
 
 Not listed: the nine outputs at the east edge (Not done 2), the metal of the pad (3968,6410) (`rcs_thin_e`: `tl3`'s
 and `busl`'s ports), the rails' south ends at y 10920 and the VCC rail x 3630's north end (Not done 3, 4).
+
+## Review
+
+Round 1 (2026-12-12, run 2; pieces A, B and C at commit f6a10181; one reviewer, 23 images in
+`cache/scratch/ur/review-1/`). No finding that changes a connection. Three notes:
+
+1. **B, the join of `sl`'s line to the VCC lobe**: the trace's comment cited column x 3173, the strap's own centre,
+   which does not test the join. Across it chip 1 is bright right through and chip 2 dims at x 3160-3168 (a blot):
+   the join rests on chip 1. Checked (`px.py row 11009 3148 3186 2 metal,metal1`: chip 1 R 193-220, chip 2 R
+   148-171 at x 3162-3170) and written into the comment and section B. No geometry change.
+2. **A, the VCC diffusion under the rail's margin**: edge lines at x 2826 at y ~8022 and ~8102, drawn y 8053-8090.
+   Checked at both copies and redrawn (`D 2806,8026:2840,8100`); connections identical
+   (`tools/t.sh ur sameconn.py f6a10181`: connections identical).
+3. **C, line A's body** is dim in both chips for about 35 px per row (master y 10101-10135), where its east half
+   lies over a box: the same in three rows here and two of the master's; continuity there is not shown
+   independently and nothing depends on it. No change.
+
+Checked and found correct: both tie boxes (one band of 10-12 px from strip to interior and from leg to interior in
+four shots, no ground colour; the same build as `mra`'s tie under metal); the VCC end (clean tan to the margin bar;
+`mal`'s contact has its hole at both copies); the plate's west end (field x 2797-2815 at both copies); rows and
+columns (`tools/eof_tee.py`: only the expected hits; no hole or break under either rail on either row; nothing
+crosses the column; both foot jogs one poly); the copy of the load by overlay; nine necks; no contact at `c4l0`'s
+foot (clean shot R-G 56-65, like `mra`'s r6 pad and unlike r10's contact), at `sl0`'s foot or at either top end; 10
+px of open poly between `tla`'s pad and `c4l`'s top end; line A's four free ends, bare ground through the channel,
+no metal on the track over `sl0`, no arm. Not checkable: the overlap of poly and diffusion inside the tie boxes;
+line A and the necks on their dark bars; the join of note 1 in chip 2.
+
+The two geometry and comment fixes above are the round's only changes (`tools/t.sh ur sameconn.py f6a10181`:
+connections identical).
+
+Round 1: no findings that change a connection.

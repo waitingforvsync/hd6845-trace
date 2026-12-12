@@ -211,9 +211,11 @@ P 3355,6368 x5012 y6900 w=20
 # All of it lies in the open east of the left column's VCC rail (x 2786-2834); read in both metal shots and
 # chip 2's stripped shot (the clean shot is inverted over the tie box: tracing guide, trap 28).
 @cell ur_ciload
-D 2806,8053:2840,8090                     # the VCC diffusion under the rail's east margin: the box of mal's contact (2802,8060)
+D 2806,8026:2840,8100                     # the VCC diffusion under the rail's east margin: the box of mal's contact (2802,8060)
                                           # (mal: D 2714,8030:2814,8090) runs on east (px.py col 2826 8020 8120 4 metal,acid1b: clean
                                           # tan 190-207/164-178 for y 8028-8100; the control row y 8300 is pink, field)
+                                          # review round 1: the box's edge lines at x 2826 are at y ~8022 and ~8102 (px.py col 2826
+                                          # 8010 8116 4 metal,metal1,acid1b; the copy: col 2827 10486 10586 4: y ~10494 and ~10574); drawn y 8053-8090 before
 D 2836,8053:2905,8069                     # ... its open part: outline top y ~8050, east edge x ~2907 down to the step at y ~8069-8075
 D 2836,8053:2889,8104                     # ... and x 2838-2889 down to the plate's top edge (px.py row 8072 2776 2916 4 all four;
                                           # green in the clean shot, red over green by 18 in chip 2's stripped shot)
@@ -258,7 +260,10 @@ N P 2950,11010 larr_cin_s0
 #   sl:  from a rounded top end over sl4's H1 blob (y ~8578) down into the lobe of the VCC line at sl0's foot
 #        (larr: `M 3105,10984:3178,11022`): bright without a bar from y 10966 to 11016 on x 3173 in both metal
 #        shots, where the lobe's own north edge line is at y 10984-10988 on x 3150 (px.py col 3150 / 3168 / 3173 /
-#        3177 10966 11024 2 metal,metal1,acid1b). So this line is on vcc; it has no contact anywhere.
+#        3177 10966 11024 2 metal,metal1,acid1b). Review round 1: x 3173 is the strap's own centre; across the join
+#        (px.py row 11006 / 11009 / 11012 / 11015 3148 3186 2 metal,metal1) chip 1 is bright right through (R 193-220)
+#        and chip 2 dims to R 148-171 at x 3160-3168 (a blot, not the dark of a gap: an edge line is under 110): the
+#        join rests on chip 1. So this line is on vcc; it has no contact anywhere.
 @inst mra_neck -8807,-3339
 @inst mra_neck -8807,-2862
 @inst mra_neck -8807,-2384
