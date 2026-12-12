@@ -24,27 +24,30 @@ x 12285 = `cnt_la_a/b/c`, group lines A and B = `rc_lo4_set`, `hc_lo4_set`.
 
 ## Status
 
-Current to run 10 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Status and one Not done: each run rewrites them.
+Current to run 11 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Status and one Not done: each run rewrites them.
 
 - **What it is**: 19 rows of one counter bit cell (four cells per row: `mra_chain`, `mra_col2`, `mra_col3`, `mra_col4`),
   three counters (`hsw` r0-r3, `rc` r4-r10, `hc` r11-r18); `ur` places the same cells nine times (`sl`, `c4l`). 651
   transistors in this file, extraction clean. The cell's equations are in "Run 5"; the lines through the rows, the
   routing channels and the clocks in the sections of runs 1-4 and, for where the lines L1-L3 really lie, "Run 10", Q.
+- **New in run 11: the master row (r5, all four cells) has had its full independent review** (re-read item R71;
+  rounds 9 and 10, two halves, 29 transistors): nothing that changes a connection. Its geometry findings are drawn
+  ("Run 11", T): INV1's pull-down is about 200 wide (W/L 239/22 in the extraction), and the thin line x 12764-12789
+  is on its metal in all 19 rows (cell `mra_thin`; R63/R64's remainder for that line).
+- **New in run 11: the poly of `_q_buf` east of the rail x 13013-13037 is a stub** in all 28 copies ("Run 11", R): it
+  ends free at x ~13058 with no contact, as `mrach` read it. The 19 `_q_buf` ports are removed; the package has
+  **no open ends** (`tools/openports.py --prefix mra`: 0; 33 signal ports, 3 meetings). `_q_buf` is used inside
+  the cell only (the selector's input, the hold device's far side) and, for `rc0`, by line A.
 - **All three counters have a carry-in of 1** (`rc_ci`, `hc_ci`: run 8; `hsw_ci` is `rc_ci`: run 9, the metal over
   the chain poly is one line per stretch of rows). Each increments on every pulse of its own master clock on which
   its L3 is low (not simulated).
 - **Line A's top piece is `rc0_q_buf`** (`cnt_la_a`; run 9: the arm at the top of row r10), so `cnt_la_a_n` (I1 in
   `wl`) = NOT `rc0_q_buf`. Its one dark stretch per row, over the tongue and neck of `_q_buf`, is re-read in all
   19 rows by trap 27 (run 10, N): one metal, both edge lines its own.
-- **New in run 10: L1, L2 and L3 are drawn on their metal** (re-read item R64; "Run 10", Q): each row's piece is the
-  cell `mra_l123` (three foot diagonals 22-24 px east, three back west in the top of the next row), and the pieces
-  in the two routing channels and at the array's ends are drawn where they lie. No connection changed
-  (`tools/sameconn.py`: connections identical). The contact (12567,13005) is on L3's foot (`rc_l3`), not on L2's
-  top end, which stops 10 px south of the pad.
-- **New in run 10: R63's stretches are re-read in all 19 rows** ("Run 10", O and P): the thin line x 12760-12783
-  over `mgate`'s box and L3 over `_nx_n`'s box are pass-overs, no contact and no pad; both stay plain `M`. For L3
-  the box is as wide as the metal (trap 27 (b)), so what shows the metal is the box's centre against `ur`'s
-  uncovered copy `sl0`; a break inside one of the box's two outline bars (13-16 px) is not excluded by the photos.
+- **L1, L2 and L3 are drawn on their metal** (run 10, Q; cell `mra_l123`). The contact (12567,13005) is on L3's
+  foot (`rc_l3`). The thin line over `mgate`'s box and L3 over `_nx_n`'s box are pass-overs in all 19 rows (run 10,
+  O and P; round 10 again for the master row); a break inside one of a box's two outline bars (13-16 px) is not
+  excluded by the photos.
 - **One `?` item is left in the file: load 2's tie** (`?B 12306,10301:12324,10332`; "Run 6", F5; AMB-074: two readings
   with the same nets).
 - **Node b of the cell is vss** (run 7): the reset's transistor (gate `rst_cnt`) joins `_m` to vss, and the master's
@@ -53,10 +56,10 @@ Current to run 10 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Stat
   output, and `_nx_g` = NOT(`_nx_n` | L3 | (master clock AND reset line)); firm too: `rc_ci` = 1 (also the carry
   into `hsw0`: `hsw0_ci_n` = NOT `rc_ci`), `hc_ci` = 1, `rc_lo4_set` and `hc_lo4_set` with their loads, `cnt_la_a_n`
   = NOT `rc0_q_buf`. **Marked**: `_q_n` = NOT `_q` and `_q_buf`, by load 2's tie alone.
-- Full extraction with run 10: 2,453 nets, 5,104 transistors, 0 errors, 0 warnings, as with run 9 (run 10 changes
-  no connection).
-- Review of run 10: round 8 (one full review of the batch of four pieces): no findings.
-
+- Full extraction with run 11: 2,453 nets, 5,104 transistors, 0 errors, 0 warnings, as with run 10 (run 11 changes
+  no connection: `tools/sameconn.py 9957ed01`, connections identical).
+- Review of run 11: rounds 9 and 10 (one full review of the master row in two halves): no findings that change a
+  connection.
 
 
 ## Run 11 (2026-12-12): the master row re-read whole, and `_q_buf`'s poly east of the rail is a stub
@@ -64,8 +67,9 @@ Current to run 10 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Stat
 Tom Seddon's session (an unattended run), Claude Fable 5.2; written 2026-12-12 04:10 +0000. One gate group: the master
 row r5 of the counter bit cell (x 11700-13065, y 9900-10400; the cells `mra_chain`, `mra_col2`, `mra_col3`,
 `mra_col4`, 29 transistors), whose parts drawn in runs 1-4 had no independent review (the old Not done 7; re-read item
-R71). No transistor and no net is new; the trace changes in three places (R, and two gate ends in S), and
-`tools/t.sh mra sameconn.py 9957ed01` ends `connections identical`. The review is rounds 9 and 10 (two halves).
+R71). No transistor and no net is new: before the review the trace changed in three places (R, and two gate ends
+in S), after it in the geometry of T; `tools/sameconn.py 9957ed01` ends `connections identical` for the package alone
+and for every trace file. The review is rounds 9 and 10 (two halves, one full review): nothing that changes a connection.
 
 ### R. `_q_buf`'s poly out of the row (`P 12962,9955:13060,9977`, `mra_col4`) is a stub: no port
 
@@ -121,6 +125,42 @@ under the rails and y ~10125-10140 in the open (`px.py col 11828 / 11917 / 12081
 11952 / 12020 10086 10150 3`), and under the VSS rail one dark band y 10132-10144 separates it from the diffusion
 above G1, whose north edge is y ~10148 (drawn 10138); `tools/bd1_audit.py` lists three "poly gap" spots on the drawn
 band's north rows for that reason.
+
+### T. What the review found (rounds 9 and 10): geometry only, fixed
+
+Neither half found anything that changes a connection. Each geometry finding was checked in the photos before it was
+drawn; `tools/t.sh mra sameconn.py e9ffe89b` and `.venv/bin/python tools/sameconn.py e9ffe89b` both end `connections
+identical` (and so does each against 9957ed01, the run's start).
+
+- **INV1's pull-down is about 200 wide, not 109** (round 9). The active area runs on north-east under the gate's
+  diagonal and under its horizontal part, to an edge line that crosses the bare poly at x 12212-12217 (`px.py row 9983
+  12096 12232 4 metal,metal1,acid`: 64/36/12 between orange poly on both sides; the reviewer read it in all 28 copies).
+  The output side is a band along the north-west flank of the diagonal, tan under the VSS rail with pink field
+  north-west of it and the gate's salmon south-east (`px.py row 9958 .. 10005 12050 12136 4 acid1b`: tan x 12066-12078
+  at y 9995, x 12074-12090 at y 9985, x 12082-12098 at y 9975, x 12090-12122 at y 9968), which runs on east as a strip
+  y ~9958-9969 north of the horizontal part, with an outline of its own (`px.py col 12140 / 12180 / 12205 9944 10030
+  3 all` against `col 12225`, east of the edge, which has plain field there). South of the poly the vss diffusion
+  begins at the poly's edge and has a tongue east of the land to x ~12212. Drawn as one polygon `D [ 12055,10008
+  12092,9960 12212,9960 12212,10022 12190,10022 12190,10008 ]`; the extraction gives W/L 239/22 (its width is the
+  channel's area over its length; the gate's own path is about 210 long). Gate `_m_n`, the bit's line to vss: as before.
+- The NOR load's tie box is x ~11772-11799 (drawn 11748-11795, with the poly through to x 11750): `px.py row 10316`
+  and `row 10330 11738 11812 3 metal,acid`. The poly enters from the east.
+- INV2's drain west of the chain poly has its south edge at y ~10305 (drawn 10321): `px.py col 11950 10290 10330 3`.
+- The master pass gate's poly runs 12 px past its diffusion to x ~12623 (drawn 12612).
+- The poly strip of `_m_n` from its tie down to `_d`'s gate is about 21 wide below the box, x ~12834-12855 (drawn
+  12834-12849), so the small second channel of `_d`'s pull-down is 20/20; `_d`'s column begins at x ~12858.
+- The diffusion of L3's pull-down has its north edge at y ~10142 beside and under the gate (drawn 10152): W about 50.
+- **The thin line is drawn on its metal** (the old Not done 5; the reviewer measured 8 px at the row's top, more than
+  the 3-5 px listed): in every row its body is x ~12777-12788 down to master y ~9975, a dogleg west at y 9978-9996,
+  x ~12764-12777 to y ~10148, x ~12770-12781 from y ~10160, and a step east at y ~10380-10392 (`tools/t.sh mra
+  mra_strap.py --centres --x0 12752 --x1 12800 --y0 9900 --y1 10400 r0 r3 r5 r9 r12 r18`); x ~12777-12789 in the
+  channels. New cell `mra_thin` in sixteen rows; r0, r11 and r15, whose top ends are free, are drawn out (top ends
+  y ~7280, ~13045, ~15017), with the pieces in the channels. No contact at the dogleg.
+- Smaller: the poly of `_m_n` east of x ~12600 lies at y ~10223-10238 (drawn 10231-10246 throughout); `_m_n`'s load
+  block begins at y ~10118 (drawn 10110); the box of `_m` has its north edge at y ~9991; the metal bar of `_nx_n`'s
+  strap is shorter at its east part (south edge y ~10179).
+- **Not redrawn** (3-4 px, same nets): the band from R's top to node X lies at y ~10149-10163 (drawn 10153-10166),
+  north of the g1 metal's jog and not under it between x 12152 and 12180, where it rests on the clean shot alone.
 
 ## Run 10 (2026-12-12): three re-reads by trap 27, and L1-L3 drawn on their metal
 
@@ -1973,42 +2013,97 @@ redrawn: the cell `mra_l123`, the two channels, the ends, the three moved ports)
 
 Round 8: no findings that change a connection.
 
+### Run 11 (2026-12-12): rounds 9 and 10, one full review of the master row in two halves
+
+Two fresh agents (general-purpose, Claude Fable 5.2), started together on commit e9ffe89b, 2026-12-12: round 9 on
+the west half (x 11700-12470: `mra_chain`, `mra_col2`, `mra_link`, `mra_neck`; 15 transistors; 20 images in
+`cache/scratch/mra/review-9/`), round 10 on the east half (x 12470-13065: `mra_col3`, `mra_col4`, the row's piece of
+`mra_l123`; 14 transistors; 17 images in `cache/scratch/mra/review-10/`). Each was given the claims of its half
+(every gate with its equation, every contact and buried contact, every route) and the wires that cross x 12470.
+
+- **Told to suspect**, west: every junction of INV1; the NOR's narrow diffusion wire, its load's tie and the strap's
+  two contacts; the gaps between polys of different nets (the two trunks, band-2 and band-3 against the riser under
+  the g1 strip, the `_q` gate against the `_nx` line, band-1 against the diffusion south of it); band-2's stub into
+  INV2's load block; R's three joins; the hold device's gate link under M1; each contact's existence and layer; the
+  poly ends drawn free; anything left out. East: the `_m` band through the two gaps between metals and any poly
+  across it; the two joins to the rail column across the gap at the rail's west edge; gate and poly ends near other
+  features, the stub's end; the large poly on vss with its contact, leg and tie; each contact and buried contact,
+  the box under the thin line, the four loads' ties; the poly of `_q` beside the diffusion of `_q_buf` for 500 px and
+  at the jog; the poly of `_m_n` under the rail; anything left out. Both were told the geometry already listed in
+  Not done, so as not to spend images on it.
+- **Round 9 checked and found as drawn** (`px.py` profiles, views at 3-7x): the NOR's gates, source and strap
+  contacts and the narrow wire past the tie box; the spare finger's tab without a contact; INV2 with band-2's stub
+  through the link, its tie and its output across the rail gap; H1's blob and H2 apart by 16-18 px of field; no
+  contact of the chain's metal or its neck; INV1's buried contact with H2, H1' and the output diffusion (28 copies)
+  and all its contacts; R's edge across both bands, both bands ending free before the riser; the g1 route's pads,
+  riser and tie; the `_q_n` inverter and X's pull-down, their source strip one diffusion down to VSS; the hold
+  device's link continuous from the vss pad; the tongue and neck (in `sl0`); load 1's tie, without a contact to
+  line B; all contacts of lines B and C, M1 and VCC; the five crossings at x 12470; the extraction, and
+  `tools/unsure.py`: 0 nets joined only through uncertain items.
+- **Round 10 checked and found as drawn**: every gate crossing, free poly end and field separation of its ten
+  claims; the contacts (12493,10041), (12592,10113), (12629,10271), (12655,10124), (12896,10035), (12857,10087),
+  (12858,10292), (12840,10340), (13017,10043), each real and on the layer claimed, and no other on L1-L3, the thin
+  line, `rst_cnt`, the rails or the rail x 13013-13037; the pass-overs (L2 and L3 over `_nx_n`'s box, the thin line
+  over the box 12755-12782 in all 28 copies, strap A over the leg) without contact; `_m` one diffusion over
+  x 12606-12830; `_d`'s strip under the rail joined by the neck, the hold strip and the slave's inner diffusion;
+  the vss tongue reaching the leg's box; the poly of `_q` and the strip of `_q_buf` not joined anywhere (field at the
+  jog in about half the copies); **the stub ends free at x ~13058**; the seven crossings at x 12470.
+- **Findings**: none that changes a connection. Geometry only, each checked by the tracer and fixed ("Run 11", T):
+  round 9: INV1's pull-down's active area under the gate's horizontal part (W about 200); the NOR load's tie box
+  27 px narrower; INV2's drain strip's south edge; the band from R to X 3-4 px north (not redrawn). Round 10: the
+  master pass gate's poly 12 px longer; the strip of `_m_n` 21 wide; the north edge of L3's pull-down's diffusion;
+  the thin line's dogleg at the top of every row; four smaller offsets.
+- **The proof for the geometry fixes**: `tools/t.sh mra sameconn.py e9ffe89b`: `connections identical` (315 nets,
+  651 transistors before and after); `.venv/bin/python tools/sameconn.py e9ffe89b`: `connections identical` (2453
+  nets, 5104 transistors, 0 errors, 0 warnings before and after).
+- **Not checked by them**. Round 9: load 2's `?B` tie (not resolved: AMB-074 stands); line A only in places; the
+  neck under line A only in `sl0`; rows other than r5 only by two 28-copy profiles; the patch (12385-12400,
+  10257-10296), read as field from its outline, its colour intermediate. Round 10: metal continuity where merged
+  edge bars are dark in both metal shots (the pad (12655,10124) to the bar, y 10138-10158; `_m`'s contact pad to
+  strap A; strap A onto the pad of (12840,10340); `rst_cnt` at y 10280-10297); the overlap of poly and diffusion
+  inside the tie boxes, each of which shows one dark band with no field. These are in Not done.
+
+Round 10: no findings that change a connection.
+
 ## Not done
 
-True after run 10 (2026-12-12), in the order that would pay most.
+True after run 11 (2026-12-12), in the order that would pay most.
 
-1. **Load 2's tie `?B 12306,10301:12324,10332`** (`_q_n`, and with it `_q_buf` and the selector's two inputs): the one
-   `?` item left in the file ("Run 6", F5; AMB-074). Wanted: a copy of the corner (12300-12330 x 10270-10310) in the
-   open without line A (none of the 28 is; `sl0` is under a wide metal), or `tools/findcell.py` for the same build of
-   load elsewhere on the die.
-2. AMB-002 decides whether the master's feedback device and the slave's hold device (gates on vss) conduct, and so
+1. **Next piece: the routing channels and the lines outside the rows, never independently reviewed** (what R71
+   leaves; drawn in runs 1-4, 2026-11-15). One group, to be re-read and then reviewed in two halves: the channel
+   between r3 and r4, bus lines A-G at y 9182-9435 with the contacts (12783,9178), (12784,9275), (13021,9276),
+   (13021,9340); the channels below r6 (y ~10866-10960), r10 (y ~12860-13045) and r14 (y ~14930-15020); the
+   cross-under (13021,12939) to (12784,12940), whose diffusion box runs on south to about y 13015 in the clean shot
+   (drawn `D 12770,12920:12806,12965`), with a speck at (12798,12985); the rail x 13025's three pieces; the top rows
+   y 7162-7225; group lines A and B and `mra_tabx`. Rows other than r5 rest on the row comparisons
+   (`mra_rows_px.py`, `cellcheck.py`) and on the reviewers' 28-copy profiles, not on a review of each.
+2. **Load 2's tie `?B 12306,10301:12324,10332`** (`_q_n`, and with it `_q_buf` and the selector's two inputs): the one
+   `?` item left in the file ("Run 6", F5; AMB-074; round 9 could not resolve it either). Wanted: a copy of the
+   corner (12300-12330 x 10270-10310) in the open without line A (none of the 28 is; `sl0` is under a wide metal),
+   or `tools/findcell.py` for the same build of load elsewhere on the die.
+3. AMB-002 decides whether the master's feedback device and the slave's hold device (gates on vss) conduct, and so
    whether master and slave are static. Not simulated; `ur`'s reset lines (`sl_gab`, `rst_c`) do the same in `sl`
    and `c4l`. **In `ur` the carry-ins of `sl0` and `c4l0` are not followed: by run 9 ("Run 9", L) look first at
    `ur`'s copies of the strap** (a neck beside INV1's load gate, x 3165-3180, and a ring at the pad at the foot of
    rows u3 and u8).
-3. Where `_q_buf` goes east of x 13050 in the wiring channel (`mrach`): what uses the slaves' values. The undrawn
-   rails at the array's head, the wiring channel and the routing channels: as below and in the Corrections sections.
-   Below the contact (12784,12940) the clean shot shows the diffusion box under that pad running on south to about
-   y 13015 (drawn `D 12770,12920:12806,12965`), with a speck at (12798,12985); not read.
-4. Around the loads of run 8, seen and not drawn: the branch of the VCC feed north at x 12405-12445 from y 17037 and
+4. **What rounds 9 and 10 could not check in the master row** (for simulation or a better photograph, not for more
+   of the same views): metal continuity where two merged edge bars are dark in both metal shots: the pad
+   (12655,10124) to the bar at y 10138-10158, `_m`'s contact pad to strap A, strap A onto the pad of (12840,10340),
+   `rst_cnt` at y 10280-10297; the overlap of poly and diffusion inside the tie boxes (12755-12782, 12775-12803,
+   load 4's arm, the box of `_q_buf`, 12993-13014), each one dark band without field; line A along its whole
+   length; the neck under line A other than in `sl0`; the patch (12385-12400, 10257-10296), read as field from its
+   outline, its colour intermediate.
+5. Around the loads of run 8, seen and not drawn: the branch of the VCC feed north at x 12405-12445 from y 17037 and
    the feed east of x 12510; the salmon patch over `rc_ci`'s column at y 12550-12595 in the clean shot ("Run 8", H1);
    the six contact rings on `cdp4`'s rail are read from one column profile (`regs` counted seven).
-5. **What R63 and R64 leave** ("Run 10"): the thin line x 12775 is drawn 3-5 px east of its metal at master
-   y 10036-10112 (edge lines x 12760 and 12783 there, 12765 and 12787 further south), and its body at each row's
-   foot lies at x 12774-12783 (drawn 12767-12783): the line wants the same redraw as L1-L3 got (a cell per row;
-   `tools/mra_strap.py --centres --x0 12750 --x1 12800`), with its ends in the two channels; line A steps 10 px
-   east at master y 10200-10300 (x 12287-12305 for y 10210-10270) and line B lies at x 12333-12350 from y 10138
-   (the trace jogs it at y 10152): drawn straight still. Geometry only, as far as known. The limit of "Run 10", O
-   and P (a break inside a 12-16 px outline bar cannot be seen) is one for simulation, not for more photographs.
-6. Geometry seen and not redrawn: the chain column's VCC rail is at about x 11882-11936 (drawn 11893-11941); the
-   chain column's metal above its jog lies at x 11956-11972 and jogs at y about 10275 (drawn x 11958-11980, jog at
-   y 10250), and its bright body is 10-12 px wide everywhere (drawn 22); load 2's plate begins its channel at
-   x 12326 (drawn 12315) and has a stub west at y 10276-10288 (F5); the vss box of each row has its north edge at
-   about y 10316 (drawn 10304); row r10's chain poly west of x 11987 is y 12902-12925 (drawn 12897-12925 east of
-   x 11700).
-7. Runs 1-4 (2026-11-15) had no independent review beyond what has been re-read since (R71): the cells `mra_chain`,
-   `mra_col3`, `mra_col4` as drawn then, the bus lines of the channel y 9182-9435, the rail x 13025's three pieces.
-
+6. Geometry seen and not redrawn (same nets): line A steps 10 px east at master y 10200-10300 (x 12287-12305 for
+   y 10210-10270) and line B lies at x 12333-12350 from y 10138 (the trace jogs it at y 10152); the band from R's
+   top to node X is at y ~10149-10163 (drawn 10153-10166); the chain column's VCC rail is at about x 11882-11936
+   (drawn 11893-11941); the chain column's metal above its jog lies at x 11956-11972 and jogs at y about 10275
+   (drawn x 11958-11980, jog at y 10250), and its bright body is 10-12 px wide everywhere (drawn 22); load 2's plate
+   begins its channel at x 12326 (drawn 12315) and has a stub west at y 10276-10288 (F5); the vss box of each row
+   has its north edge at about y 10316 (drawn 10304) and the vss band north of it at about y 10213; row r10's chain
+   poly west of x 11987 is y 12902-12925 (drawn 12897-12925 east of x 11700).
 
 
 ## Older not-done lists (the record: kept for their coordinates)

@@ -46,6 +46,20 @@ B 12003,9960:12035,9998                   # buried contact: H2 + H1' poly to n1 
 D 12005,9962:12033,10006                  # n1 diffusion up into the buried contact
 P 12020,9978 y9934 x12130 w=21            # H1': n1 leaving to the right at y 9924-9945
 P 12200,9982 x12112 12034,10060 y10098 w=22   # p3: from the right, diagonal, then gate of the pull-down
+D [ 12055,10008 12092,9960 12212,9960 12212,10022 12190,10022 12190,10008 ]
+                                          # run 11 (review round 9): the active area runs on north-east under the gate's diagonal and
+                                          # under its horizontal part as far as an edge line that crosses the bare poly at
+                                          # x 12212-12217 (px.py row 9983 12096 12232 4 metal,metal1,acid: orange poly on both
+                                          # sides of 64/36/12; there in all 28 copies), so the pull-down is about 200 wide, not
+                                          # 109. The output side is a band along the north-west flank of the diagonal (clean shot
+                                          # under the rail: tan x 12066-12078 at y 9995, x 12074-12090 at y 9985, x 12082-12098 at
+                                          # y 9975, pink field north-west of it and the gate's salmon south-east: px.py row
+                                          # 9958..10005 12050 12136 4 acid1b) that runs on east as a strip y ~9958-9969 north of
+                                          # the horizontal part (px.py col 12140 / 12180 / 12205 9944 10030 3 all: its own outline
+                                          # at y 9953-9956, where col 12225, east of the edge, has plain field from y 9950); south
+                                          # of the poly the vss diffusion begins at the poly's edge (clean tan from y 9998) and
+                                          # has a tongue east of the land to x ~12212, y 10003-10022. Same nets: gate {}_m_n,
+                                          # {} to vss.
 N P 12125,9934 {}
 N P 12190,9982 {}_m_n
 
@@ -67,9 +81,13 @@ D 11790,10138:11855,10165                 # above G1
 D 11798,10137:11855,10300                 # column under the VSS rail, through G1 and G2
 D 11760,10160:11778,10345                 # narrow wire down the left side
 D 11760,10286:11800,10300                 # joins the region below G2
-D 11745,10300:11793,10340                 # bulge under the buried contact
-B 11748,10303:11795,10338                 # buried contact: x to its load gate poly
-P 11750,10306:11862,10326                 # load gate poly, horizontal part
+D 11760,10300:11797,10340                 # bulge under the buried contact
+B 11772,10305:11799,10340                 # buried contact: x to its load gate poly. Run 11 (review round 9): the box is x ~11772-11799
+                                          # (px.py row 10316 and row 10330 11738 11812 3 metal,acid: field to x 11753, the narrow
+                                          # wire x 11760-11770, one dark band x 11771-11777, the interior x 11780-11792, a band
+                                          # x 11795-11804, orange poly from x 11807); drawn 11748-11795 with the poly through to
+                                          # x 11750 until then. The poly enters from the east; the overlap is not seen.
+P 11778,10306:11862,10326                 # load gate poly, horizontal part
 P 11838,10306:11862,10340                 # ... down to the block
 P 11820,10333:11862,10378                 # load gate block
 D 11762,10340:11932,10372                 # load strip: x | channel | VCC box
@@ -100,7 +118,10 @@ P 11875,10282:11908,10300                 # trunk foot into the buried contact
                                           # between the trunk's red outline and n2's west edge (x 11895-11898), and n2's tan from
                                           # x 11901. The load's gate is on n2 through the trunk and its foot, both drawn firm.
 P 11783,10254:11882,10276                 # G2
-D 11938,10268:11998,10321                 # pull-down channel strip under the chain poly
+D 11938,10268:11966,10305                 # the drain west of the chain poly: its south edge is y ~10305 (px.py col 11950 10290 10330
+                                          # 3 metal: plain to y 10302; review round 9; drawn to y 10321 until run 11)
+D 11960,10268:11998,10321                 # pull-down channel strip under the chain poly (under the poly the clean shot is bright
+                                          # salmon to y ~10320: px.py col 11975)
 D 11985,10303:12075,10322                 # to the VSS contact
 D 12045,10300:12100,10356                 # VSS box; continues right as the bottom band (mra_col2)
 N D 11925,10285 {}_ci_n
@@ -678,7 +699,9 @@ N M 12720,9950 vss
 M 12478,10027:12510,10058                 # metal pad round the contact
 P 12480,10028:12510,10058                 # poly pad
 C 12493,10041
-P 12505,10036:12612,10057                 # gate band (bright = over channel at x 12547-12610)
+P 12505,10036:12622,10057                 # gate band (bright = over channel at x 12547-12610); it runs 12 px past the diffusion's
+                                          # edge to x ~12623 (px.py col 12619 10028 10064 3 and row 10046 12600 12636 3
+                                          # metal,metal1,acid: orange on y 10040-10055; review round 10; drawn to x 12612 until run 11)
 D 12547,10012:12610,10088                 # node u above the band | channel | node na below it
                                           # u (third run's name) is node A: the band runs on right to A's contact box (mra_col4)
 
@@ -689,6 +712,10 @@ P 12578,10093:12619,10131                 # poly pad
 C 12592,10113
 P 12578,10125:12600,10203                 # gate
 D 12543,10152:12684,10192                 # na | channel | diffusion under the strap bar
+D 12564,10142:12622,10156                 # beside and under the gate its north edge is y ~10142 (px.py col 12588 / 12570 / 12615
+                                          # 10128 10160 2 acid1b,metal: bright salmon from y 10144 under L3, plain from y 10144-10146
+                                          # on both sides; review round 10), so the gate is about 50 wide; under the poly pad at
+                                          # x 12650 field (pink) reaches y ~10160
 D 12535,10163:12546,10190                 # ... and its join to load 3's strip (review round 3: na's west edge is x 12543 above
                                           # y 10163; these two rectangles and the one below were drawn from x 12535. Same nets)
 D 12546,10080:12564,10160                 # na: column from under the ck_b band down to the gate
@@ -747,7 +774,9 @@ C 12629,10271
 # strap: nb pad -> bar -> pad at (12655,10124); the bar stops 28 px short of the rail
 M 12612,10254:12648,10290                 # metal pad round the contact
 M 12632,10260 y10173 w=17
-M 12622,10159:12668,10188
+M 12622,10162:12645,10190                 # the bar, west part
+M 12640,10160:12668,10179                 # ... its east part is shorter: south edge y ~10179 (px.py col 12630 / 12660 10150 10198 3
+                                          # metal,metal1; review round 10; one rectangle 12622,10159:12668,10188 until run 11)
 M 12655,10108 y10165 w=30
 P 12638,10105:12676,10146                 # poly pad
 C 12655,10124
@@ -792,8 +821,9 @@ D 12700,10120:12770,10182                 # rail column | channel | d2 (x 12752-
                                           # (the third run's d2: it is p3, see mra_col4)
 
 # --- p3: along y 10231-10246, down at x 12670-12689, on to the right under the rail at y 10277-10296
-P 12470,10231:12689,10246
-P 12670,10231:12689,10296
+P 12470,10231:12600,10246
+P 12590,10223:12689,10239                 # east of x ~12600 the row is y ~10223-10238 (px.py col 12560 / 12620 / 12660 10212 10256 3
+P 12670,10223:12689,10296                 # metal,acid1b; review round 10; drawn y 10231-10246 throughout until run 11)
 P 12670,10277:12765,10296                 # continues right
 
 # --- q: along y 9977-9997, up at x 12762-12784, on to the right at y 9957-9974
@@ -860,7 +890,9 @@ D 12770,12920:12806,12965
 D 12800,12932:13010,12948                 # diffusion cross-under (pale, heavy outline, in both stripped shots)
 D 13003,12918:13049,12965
 C 12784,12940
-M 12775,9262 y12955 w=16                  # line x 12767-12782, rows r4-r10 piece
+M 12783,9262 y9438 w=16                   # the thin line, rows r4-r10 piece: from bus line C down to r4 (the rows: cell mra_thin, below)
+M 12783,10869 y10956 w=16                 # ... across the gap between r6 and r7
+M 12784,12864 y12955 w=16                 # ... and from r10's foot to the contact (12784,12940)
 C 12784,9275
 M 13025,7268 y9290 w=21                   # rail, north piece (rows r0-r3)
 C 13021,9276
@@ -875,12 +907,40 @@ C 13021,9340
 # bright stretch at each row's foot (local (12778,10345)) is the line over the vss box's east tongue, not a contact
 # (mra_col3; compared with the certain contact (12784,12940)). Where the line crosses each row's box (12755-12782 x
 # 10047-10068) is not re-read (R63).
-M 12775,7275 y9192 w=16
+M 12783,7280 y7330 12771,7348 y7504 12775,7514 y7734 12783,7746 y7750 w=16   # r0, whose top end is free at y ~7280 (px.py col
+                                          # 12783 7250 7296 3 metal,metal1: open poly y 7259-7265, bright metal from y 7289)
+M 12783,9176 y9192 w=16                   # from r3's foot onto bus line A
 C 12783,9178
-M 12775,13040 y14950 w=16
+M 12784,13045 y13099 12772,13117 y13273 12776,13283 y13503 12784,13515 y13519 w=16   # r11 (top end free, y ~13040-13048)
 M 12763,14928:12797,14968                 # foot of the r11-r14 piece, on field
-M 12775,15012 y16920 w=16
+M 12784,15017 y15073 12772,15091 y15247 12776,15257 y15477 12784,15489 y15493 w=16   # r15 (top end free, y ~15012-15020)
 M 12763,16895:12799,16940                 # foot of the r15-r18 piece, on field
+
+# Run 11 (2026-12-12; review round 10, and the old Not done 5): the thin line drawn on its metal. In every row
+# (tools/mra_strap.py --centres --x0 12752 --x1 12800 --y0 9900 --y1 10400 r0 r3 r5 r9 r12 r18, both metal shots) its
+# bright body is x ~12777-12788 down to master y ~9975, steps west by a dogleg at y 9978-9996, is x ~12764-12777 down
+# to y ~10148, x ~12770-12781 from y ~10160, and steps east again at y ~10380-10392; in the channels it is x ~12777-12789.
+# No contact at the dogleg (no ring in either metal shot; the reviewer's z7_jog.png). The first row of each piece
+# (r0, r11, r15) is drawn out above and below, with its free top end; the other rows are this cell.
+@cell mra_thin
+M 12783,9912 y9976 12771,9994 y10150 12775,10160 y10380 12783,10392 y10396 w=16
+@end
+@inst mra_thin 0,-2169
+@inst mra_thin 0,-1692
+@inst mra_thin 0,-1215
+@inst mra_thin 0,-477
+@inst mra_thin 0,0
+@inst mra_thin 0,477
+@inst mra_thin 0,1040
+@inst mra_thin 1,1518
+@inst mra_thin 1,1995
+@inst mra_thin 1,2472
+@inst mra_thin 1,3601
+@inst mra_thin 1,4077
+@inst mra_thin 1,4554
+@inst mra_thin 1,5574
+@inst mra_thin 1,6051
+@inst mra_thin 2,6528
 
 # Bus lines of the routing channel between rows r3 and r4 (poly, straight, from the west edge
 # of the array; all five were followed from x 11640 in the clean shot). West of x 11640: B, D
@@ -912,7 +972,7 @@ D 12636,10052:12692,10100                 # flare | channel under nb's poly (x 1
 D 12606,10012:12830,10027                 # the gap x 12790-12826 between the two metal lines is dark and reddish (not field)
 
 # --- node A, the ck_b gate between A and B, node B
-D 12825,9988:12875,10034                  # A: box with the strap contact
+D 12825,9992:12875,10034                  # A: box with the strap contact (north edge y ~9991: px.py col 12850 9976 10002 2 acid1b)
 C 12847,10006
 D 12797,10022:12880,10108                 # A above the bar and left of the leg | gate | B inside
 P 12813,10033:12886,10052                 # gate: bar (bright = over channel)
@@ -980,14 +1040,18 @@ D 12752,10131:12820,10150
 D 12815,10131:12920,10168                 # node | load channel under the block | vcc
 B 12830,10138:12853,10170                 # buried contact: the poly strip ends in the node (nested arcs in the clean shot)
 P 12834,10142:12849,10247                 # strip down to the pull-down gate of D
+P 12834,10172:12855,10247                 # below the box it is about 21 wide, x ~12834-12855 (px.py row 10192 / 10214 / 10236 12822
+                                          # 12874 2 acid1b,metal: open poly x 12836-12846, salmon under strap B's margin
+                                          # x 12848-12854, one edge x 12856-12858, D's tan from x 12860; review round 10)
 P 12846,10175:12912,10196                 # bar
-P 12872,10110:12912,10196                 # load gate block (bright y 10136-10164 down x 12899)
+P 12872,10118:12912,10196                 # load gate block (bright y 10136-10164 down x 12899); top y ~10118 (px.py col 12885 10100
+                                          # 10128 2 acid1b; review round 10; drawn from y 10110 until run 11)
 D 12915,10131:12987,10172                 # vcc under the wide rail
 C 12957,10161
 D 12940,10168:12980,10258                 # vcc | channel of D's load | D
 
 # --- inverter D = NOT p3: gate wraps the end of a vss band (band + strip + left leg)
-P 12746,10225:12849,10247                 # gate band (bright x 12752-12830)
+P 12746,10225:12855,10247                 # gate band (bright x 12752-12830)
 P 12746,10225:12765,10296                 # left leg, down into the p3 line of mra_col3 (y 10277-10296). In the 20 px gap between
                                           # the vss rail and the thin line: open orange poly x 12748-12761 in both metal shots
                                           # (px.py row 10255 12690 12790 3 all --comp mrarow); drawn x 12742-12757 until run 7.
@@ -1002,7 +1066,7 @@ D 12725,10220:12772,10266                 # channel under the left leg. Firm sin
                                           # above and below): the south end of the active area. Under the rail's margin the leg
                                           # is redder above that line (col 12748: 229-232/160-167) than below it (194-204/156-164).
 D 12757,10248:12882,10270                 # D: band below the gate
-D 12849,10208:12880,10270                 # D: column right of the strip
+D 12855,10208:12880,10270                 # D: column right of the strip
 D [ 12878,10248 12900,10252 12925,10264 12940,10256 12992,10256 12992,10280 12925,10282 12905,10282 12880,10271 ]
 # D's load: gate band under the wide rail, tied to D at its right end
 P 12925,10222:13008,10254                 # (drawn to x 13020 until run 7: it ends in the box)
