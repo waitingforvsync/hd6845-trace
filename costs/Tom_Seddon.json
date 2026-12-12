@@ -1,21 +1,21 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-12T14:19:16+00:00",
+ "generated": "2026-12-12T14:49:32+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 24618,
+ "responses": 24693,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-12T14:18:52.295000+00:00",
- "total_cost": 3521.43,
- "review_cost": 1247.49,
+ "last": "2026-12-12T14:49:06.035000+00:00",
+ "total_cost": 3531.66,
+ "review_cost": 1255.41,
  "tokens": {
-  "input": 49998,
-  "output": 31959634,
-  "cache_write_5m": 42160683,
-  "cache_write_1h": 53863130,
-  "cache_read": 5032975924
+  "input": 50150,
+  "output": 32070924,
+  "cache_write_5m": 42435448,
+  "cache_write_1h": 53910365,
+  "cache_read": 5044368557
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -23,8 +23,8 @@
    "responses": 1329
   },
   "claude-fable-5-2": {
-   "cost": 3418.02,
-   "responses": 23286
+   "cost": 3428.25,
+   "responses": 23361
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -41,12 +41,12 @@
    }
   },
   "(coordination)": {
-   "cost": 564.26,
+   "cost": 564.38,
    "review_cost": 14.17,
-   "responses": 4793,
+   "responses": 4794,
    "models": {
     "claude-opus-5-5": 1329,
-    "claude-fable-5-2": 3462,
+    "claude-fable-5-2": 3463,
     "<synthetic>": 2
    }
   },
@@ -132,11 +132,11 @@
    }
   },
   "lc2": {
-   "cost": 43.43,
-   "review_cost": 15.2,
-   "responses": 281,
+   "cost": 53.55,
+   "review_cost": 23.12,
+   "responses": 355,
    "models": {
-    "claude-fable-5-2": 281
+    "claude-fable-5-2": 355
    }
   },
   "dlat": {
@@ -231,6 +231,6 @@
   "2026-11-30": 9.3,
   "2026-12-05": 470.85,
   "2026-12-11": 48.17,
-  "2026-12-12": 338.01
+  "2026-12-12": 348.25
  }
 }
