@@ -261,13 +261,13 @@ sync width (it needs `c4l` to be that counter, which the photos do not say by th
 | Piece | Where | What |
 |---|---|---|
 | band | y 6504-6523 inside a slice, y 6514-6535 between slices and under the VSS rails, y 6527-6547 west of x 11692; x 11438 to 13042 | one diffusion; both ends closed and rounded under a VSS rail, no contact (as `amr_eq_r3`'s line) |
-| pull-down b5, b6, b7 (`amr_zpd`) | gate row y 6478-6498, x 12390-12617 in b6 (b7: +390, b5: -391) | source box y 6441-6473 north of the row, one diffusion with the land of the VSS contact (12627,6438) under the next rail east; the band south of the row. W/L 225/22 as drawn |
-| pull-down b4 | gate row y 6478-6498, x 11655-11838 | the same in another layout: the arm of the gate lies in the open east of the VCC rail, beside the box; VSS contact (11850,6440). W/L 145/20 |
+| pull-down b5, b6, b7 (`amr_zpd`) | gate row y 6478-6498, x 12390-12617 in b6 (b7: +390, b5: -391) | source box y 6441-6473 north of the row, one diffusion with the land of the VSS contact (12627,6438) under the next rail east; the band south of the row and, as a strip x 12370-12390, up the west side of the arm to y 6441 (review round 7). W/L 254/20 as drawn |
+| pull-down b4 | gate row y 6478-6498, x 11655-11859 | the same in another layout: the arm of the gate lies in the open east of the VCC rail, beside the box; the active area ends at x 11846 and the row 13 px further east, under the middle of the VSS rail (round 7; 20 px further in than in b5-b7); VSS contact (11850,6440). W/L 165/20 |
 | q poly | b6: column x 12558-12581 from the slice's pad (12567,6348), west along y 6412-6429, arm x 12390-12409 south under the VCC rail, into the row | b4: column x 11778-11800, west along y 6415-6432, arm x 11655-11672 |
 | load | plate x 11537-11575, y 6400-6497 (poly in the open); diffusion x 11513-11645, y 6412-6481 | VCC contact (11615,6444) on the jogged VCC rail of column b4; the strip x 11513-11530 down to the band; W/L 69/38 |
 | tie | box (11529-11561, 6501-6539) at the plate's foot | heavy outline, lighter centre, no pits; in the open |
 | exit | `busl`'s box (11690-11716, 6540-6578) | the band turns south at x 11683-11714 onto `busl`'s tongue |
-| rails | VSS x 12628 - 390k (48) and x 13021; VCC x 12804 - 390k (52) below the jog y 6362-6410 | ports at y 6600 |
+| rails | VSS x 12628 - 390k (48) and x 13021; VCC x 12804 - 390k (52) below the jog y 6362-6418 (y 6362-6410 in b4) | ports at y 6600 |
 
 **What decides each connection** (views in `cache/scratch/amr/`: `s1_w`, `s1_e` 1.55x three shots; `s2_b6` 2.9x;
 `s3_b6w`, `s3_b6e` 4.2x three shots; `s4_b4` 2.75x; `s5_b4load` 4x; `s6_tie`, `s6_tie1` 5.2x five shots; `s7_b4gate`,
@@ -282,8 +282,9 @@ sync width (it needs `c4l` to be that counter, which the photos do not say by th
    arm into the gate row. Across the arm both metal shots have ONE dark line, y 6436-6442, and are bright at
    y 6428-6434, where 24 px further east (beside the arm) the row's south edge and the box's north edge make
    14 px of dark (`px.py col` at x 12009, 12400, 12790 against x + 24, in the three slices). So the poly is one
-   piece from the row into the arm, and the line under the arm is the box's north edge running on west: the arm
-   lies on the box's west end and is gate too (the clean shot is brighter on the arm, 248/176/130, than on the
+   piece from the row into the arm, and the line under the arm is the active area's north edge running on west (it
+   ends 22 px west of the arm, where the band's strip closes: round 7): the arm
+   lies on active area and is gate too (the clean shot is brighter on the arm, 248/176/130, than on the
    row over field, 222/166/118). `tools/eof_tee.py` on the row, the arm, the gate row and the column: no hit but
    the drawn joins.
 3. *q poly to the gate (b4).* All in the open: orange in both chip-2 shots from the column round the corner
@@ -312,8 +313,7 @@ sync width (it needs `c4l` to be that counter, which the photos do not say by th
    no ring, and the clean shot has no hole. A row's end cap is 14 px of poly under the rail's edge (dark, a sliver,
    dark in the metal shots: the rail's edge and the poly's end).
 
-**Geometry not settled (no connection depends on it).** Whether the active area ends at the arm's west edge in
-b5-b7 (drawn so); the line inside each row's end cap (x 12606-12609 in b6), read as the active area's east edge;
+**Geometry not settled (no connection depends on it).** The line inside each row's end cap (x 12606-12609 in b6), read as the active area's east edge;
 the strip's width beside the plate (it is about 6 px wider below y 6470).
 
 ## Ports
@@ -381,6 +381,40 @@ lines throughout); the extraction has 0 errors and prints `tla_w3417 = NOT((amr_
 tla_w3505) | (rcs_thin_e & c4l3_co))`, FIRM; no other net merged.
 
 Round 6: no findings.
+
+Round 7 (full review, 2026-12-12 17:16 +0000; one fresh agent on Claude Fable 5.2; images `cache/scratch/amr/review-7/`, 19 used).
+Covered: run 2's gate group, the band at the foot of the slices (x 11400-13050, y 6400-6600; commit 9554386f).
+Told to suspect: the q poly's continuity into the arm under the VCC rail (b5-b7) and round b4's open corner; each
+source box's join to its VSS land at the rail's edge; the band at each step, under each rail and at its two ends;
+the load (tie box, strip, plate, VCC contact); the rows' end caps; the copies b5, b7 and b4's box; anything left
+out. It checked at 4x in two to four shots with `tools/px.py`, `tools/amr_band.py`, `tools/eof_tee.py`,
+`tools/opendiff.py` and overlays of the copies, and found correct: the q poly one piece into the arm in the three
+copies (one line at y 6436-6442, salmon on both sides) and round b4's corner; b4's arm over field; all four source
+boxes one diffusion with their lands; the band unbroken at every step and under every rail, both ends closed with
+no ring or pits; the turn onto `busl`'s box; the load, its strip (a jog of 8 px at y 6464-6476), its contact and
+its tie; four VSS contacts and no other contact on any rail; the copies' overlays; the outlined areas field; no
+thin metal; the equation FIRM. Findings, all confirmed by the tracer in the photos, all geometry only:
+
+1. *b5-b7: the active area runs on about 22 px west of the arm* (a closed outline at x 12362-12370 from y 6440 down
+   into the band's north edge, a plain strip x 12372-12382 inside it; chip 2's stripped shot red minus green 11-26
+   on the strip against -14..0 on field rows at the same x: `px.py row 6470/6490/6420/6570 12352 12394 3`, `px.py col
+   12376 6426 6540 4`; the same at b5 and b7, `px.py row 6480`). It is drain, one piece with the band. Fixed:
+   `D 12370,6441:12392,6510` in the cell (W 254 for 225). Same nets.
+2. *b4: the gate row's east end was about 20 px short* (`px.py row 6487 11806 11872 3 metal,metal1,acid1b`: channel
+   to x 11842, the active edge line at x 11844-11848, poly over field to x 11857, against x 12607 and 12618 in b6).
+   Fixed: the diffusion to x 11846, the row to x 11859 (W 165 for 145). Same nets, no contact.
+3. *The VCC block's south edge* is at y 6418 in b5, b6, b7 (`px.py col` at x 12071, 12462, 12850: the poly row's
+   north edge line at y 6406-6410, dim metal, the metal's edge at y 6416-6420), drawn 6410; b4's is at y 6410
+   (`px.py col 11682`), left. Fixed.
+
+Could not check: the 8-10 px of band under the tie box's south frame (y 6534-6544; dim in all shots), and that the
+band enters `busl`'s box, which rests on the standard reading of a tie box (as at every tie of the trace).
+
+Connections before and after the fixes (commit 9554386f against the fixed files):
+`tools/t.sh amr sameconn.py 9554386f`: `connections identical`;
+`.venv/bin/python tools/sameconn.py 9554386f`: `connections identical`.
+
+Round 7: no findings that change a connection.
 
 ## Not done
 

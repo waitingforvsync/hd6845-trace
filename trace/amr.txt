@@ -361,8 +361,8 @@ C 11350,6347
 # 4.2x in three shots and by profiles (notes, "Run 2"). The q poly goes round the west end of the
 # source box under the VCC rail. Under the arm both metal shots have ONE dark line (y 6436-6442,
 # the box's north edge running on west) and no line where the row y 6412-6429 has its south
-# edge east of the arm: the poly is one piece from the row into the arm, and the arm lies on the
-# box's west end (gate too). The box is one diffusion with the VSS land: the only lines at x 12593-12605
+# edge east of the arm: the poly is one piece from the row into the arm, and the arm lies on
+# active area (gate too: the box east of it, a strip of the band west of it). The box is one diffusion with the VSS land: the only lines at x 12593-12605
 # are the rail's edge (both chip-2 shots) and the bar of its margin (clean shot), 8 px apart.
 @cell amr_zpd tag=b6
 P 12558,6395:12581,6429                 # q poly on south (the slice's piece above y 6400 is drawn about 5 px east of it)
@@ -373,6 +373,8 @@ D 12390,6441:12607,6523                 # source box (y 6441-6473; west end unde
 D 12600,6412:12655,6465                 # VSS land under the rail, one diffusion with the source box
 C 12627,6438 s=30x30
 D 12362,6504:12392,6535                 # band: step at the VCC rail's west edge
+D 12370,6441:12392,6510                 # the band runs up the arm's west side to y 6441 (strip x 12371-12382 in the open gap
+                                        # beside the rail; outline x 12364-12370; found by review round 7): drain on the arm's west flank
 D 12578,6512:12652,6536                 # band: step down, and under the VSS rail
 @end
 @inst amr_zpd 390,0 tag=b7
@@ -390,8 +392,8 @@ N D 12320,6525 rcs_thin_e
 P 11778,6395:11800,6432                 # q poly on south
 P 11655,6415:11800,6432                 # west
 P 11655,6415:11672,6498                 # arm south
-P 11655,6478:11838,6498                 # gate row
-D 11681,6442:11826,6523                 # source box, channel, band strip
+P 11655,6478:11859,6498                 # gate row; its end under the middle of the VSS rail (20 px further in than in b5-b7)
+D 11681,6442:11846,6523                 # source box, channel, band strip; the active area's east edge is the line x 11844-11848
 D 11819,6412:11876,6465                 # VSS land
 C 11850,6440 s=30x30
 D 11797,6512:11871,6536                 # band east, under the VSS rail
@@ -413,11 +415,11 @@ B 11529,6501:11561,6539                 # tie: heavy-outlined box in the corner 
 # --- supply metals through the band. The VCC rail of each slice (x 12816-12870 above) widens west at
 # y 6362-6410 and goes on south 46 px further west; no contact on it here but the load's. The VSS rails
 # go straight on; the two east ones end at y 6575. Ports at y 6600 (ports.d/amr.txt).
-M 12778,6362:12872,6410                 # VCC rail's jog west (b7), and the rail on south
+M 12778,6362:12872,6418                 # VCC rail's jog west (b7), and the rail on south; the block's south edge lies on the q row (y 6418)
 M 12804,6400 y6600 w=52
-M 12388,6362:12482,6410
+M 12388,6362:12482,6418
 M 12414,6400 y6600 w=52
-M 11997,6362:12091,6410
+M 11997,6362:12091,6418
 M 12023,6400 y6600 w=52
 M 11607,6362:11701,6410
 M 11633,6400 y6600 w=52
