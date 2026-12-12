@@ -103,7 +103,11 @@ P 12383,5679 x12263 y5636 x11981 w=22
 P 11981,5625 y5690 w=22
 P 11992,5679 x11872 y5636 x11591 w=22
 P 11591,5625 y5690 w=22
-?P 11602,5679 x11482 y5636 x11445 w=22
+# Run 3 (2026-12-12): the bottom run and west corner of the column at x 11490, read at 3.3x in three shots
+# beside b5's (cache/scratch/amr/r3_D1.png) and by profiles: salmon unbroken down the corner leg (px.py col
+# 11481), the stub's end at x 11446 with the rail's field west of it (px.py row 5636), the active edge at
+# x 11492-11502 as in b5. Firm (was ?P).
+P 11602,5679 x11482 y5636 x11445 w=22
 N P 12000,5636 wr_r3
 
 # =====================================================================================
@@ -124,7 +128,8 @@ N M 12843,6100 vcc
 M 12735,5627 y6312 w=20                 # thin metal on n2; one contact only (below)
 M 12910,5750 y6348 x12968 w=24          # q line; at the bottom an arm east to a pad
 M 12887,5714:12932,5752                 #   its pad at the top
-M 12957,5627 y5880 w=22                 # short metal over the q diffusion (one contact, ?C below)
+M 12957,5627 y5880 w=22                 # short metal over the q diffusion: no contact on it (run 3, below); it floats
+N M 12957,5680 r3_{}_mfloat
 
 # --- pass transistor T1: data line -> a, gate wr_r3 (W 73, L 23)
 D 12673,5622:12714,5668                 # land under the data line
@@ -179,12 +184,15 @@ A 12795,5824:12872,5848 kind=hold
 
 # --- q to the comparator: a poly (PE) runs south in the open gap east of the slice from the
 # east arm of the q land. Its head lies on the arm in a box with a heavy outline (4x median,
-# z8.png, there at x 12548-12578): a buried contact, ?B. The short metal x 12957 has a bright
-# block between dark bars over the same box (mo1, mo34.png; pale in the chip-2 stripped shot in
-# two copies of three): a contact on the box, ?C. A second such block at y 5857-5877 shows no
-# contact patch in the clean shot and is not drawn. Either one alone makes PE = q.
-?B 12946,5824:12976,5850
-?C 12957,5837 s=20x20 butt=1
+# z8.png, there at x 12548-12578): a buried contact. Run 3 (2026-12-12; r3_A.png, all four copies in
+# four shots at 4.6x): firm. The box's centre is tan in the clean shot at every copy (193-200/174-178/
+# 127-130, px.py row 5837), as the centre of the tie box under the data line (12701,6120) is, and
+# the short metal x 12957 has NO contact on it: no hole or pits in any of the three stripped shots
+# at any copy (a contact on poly is green there: (12782,5928); one on diffusion has pits:
+# (12906,5822)), the metal keeps its width, and its bright block between two dark bars is what a
+# metal over a box shows (trap 27). The ?C of 2026-11-17 is removed; that metal has no contact
+# anywhere (plain over the q diffusion y 5705-5760, r3_A2.png) and floats.
+B 12946,5824:12976,5850
 P 12950,5826:12973,5960                 # PE: q poly, in the open (orange in both chip-2 shots)
 P 12950,5932:12993,5960
 P 12972,5932:12993,6097
@@ -211,15 +219,29 @@ P 12825,5942:12896,5996                 # load gate block (L 54); east part in t
 D 12722,5888:12870,5904                 # strip west
 D 12722,5888:12762,5958                 # To1 column (W 40)
 D 12846,5888:13000,5926                 # arm east, through PE, to the next slice's VSS land
-P 12876,5920:12896,5946                 # the block's poly goes on north into the arm:
-?B 12874,5918:12898,5928                #   the gate tie (green box with a ring at (12882,5927))
-?P 12897,5932:12926,5964                # box with a heavy outline under the q line, beside it
+# The gate tie (run 3, 2026-12-12; r3_B1.png, four copies in four shots; px.py col 12887, col 12910,
+# row 5949). In the open gap between the VCC rail and the q line: the arm's diffusion to y 5917, a
+# line, a framed cell y 5926-5936 (plain between two dark bands in both metal shots, green in the
+# clean shot: a buried contact's centre in the open), a line, the block's poly from y 5942. Under
+# the q line beside it: the arm's tan to y 5928, a ring of 12 px (line, tan sliver, line: no field),
+# a framed box with a tan centre y 5944-5957, no hole in any stripped shot at any copy (no contact
+# of the q line). Drawn as one buried contact in two lobes; whether it is one window or two is not
+# seen, and both join the block's poly to the arm. Field between the box and PE (x 12929-12944).
+P 12876,5920:12896,5946                 # the block's poly goes on north into the arm
+B 12874,5918:12898,5942                 #   west lobe: the framed cell in the gap
+D 12876,5922:12898,5940
+P 12892,5942:12922,5960                 # the block's tab under the q line
+D 12900,5922:12922,5960                 # tongue of the arm south under the q line
+B 12897,5930:12926,5964                 #   east lobe: the box under the q line
 N D 12800,5896 r3c_{}_nor
 P 12700,5906:12768,5932                 # To1 gate (L 26): poly from the pad west
 P 12764,5906:12801,5946                 # pad
 C 12782,5928
-?D 12710,5938:12726,5958                # To1's source joins the VSS arm in the gap between two
-                                        # metals (dark bar): by elimination, it has no other exit
+D 12710,5938:12726,5958                 # To1's source joins the VSS arm in the gap between two metals. Run 3: firm.
+                                        # px.py row 5948: the gap's ground is plain with no edge line of its own in both
+                                        # metal shots and the clean shot is tan up to both margins, as on the row where
+                                        # T1's wide diffusion crosses the same gap (y 5657); where field lies in the gap
+                                        # (y 5892) the clean shot is green and an edge line stands in the gap
 P 12638,5964:12830,5989                 # nor poly west from the load block: gate of Tx
 
 # --- node x: Tx (W 38, L 25) from the VSS arm; load L4 from the VCC land west
@@ -233,8 +255,10 @@ B 12661,6054:12695,6088                 # gate tie
 D 12652,6046:12692,6110                 # x column south
 D 12652,6090:12758,6110                 # x arm east
 N D 12670,6100 r3c_{}_x
-?D 12754,6072:12770,6110                # arm joins the strip in the gap between two metals (dark
-                                        # bar y 6070-6115; open field below it is green)
+D 12752,6076:12770,6110                 # arm joins the strip in the gap between two metals. Run 3: firm. px.py col
+                                        # 12760: one plain piece y 6077-6108 with no line across it in both metal shots,
+                                        # an edge line and green field (clean shot) above and below; the arm's tan
+                                        # reaches it at y 6101, the strip's at y 6081
 D 12766,6072:12900,6093                 # strip east under the VCC rail
 D 12897,6022:13000,6092                 # widens under the q line: series pair, to the next VSS column
 P 12930,6002:12951,6124                 # PF: c poly north from the band (Tc2, W 70, L 21)
@@ -247,7 +271,9 @@ C 12784,6112
 # x 11490 and is drawn after the instances.
 D 12612,6153:12662,6206                 # VSS land
 C 12630,6182 s=30x30
-?D 12656,6176:12684,6208                # joined under the gap beside the rail (outline seen)
+D 12656,6183:12684,6208                 # joined in the gap beside the rail. Run 3: firm. px.py col 12670: diffusion in
+                                        # the open y 6186-6206 (chip 2's stripped shot red over green by 11-27, field
+                                        # 0 above it in the same column); row 6192: no line but the two metals' own edges
 D 12680,6174:12812,6272                 # inside the gate: VSS; south of it: the line
 P 12689,6107:12713,6169                 # x: buried contact at the foot of the x arm
 B 12688,6106:12714,6135
@@ -274,20 +300,24 @@ P 12815,6142:12881,6169
 P 12858,6142:12881,6241
 P 12815,6215:12881,6241
 D 12808,6174:12856,6272
-?D 12852,6176:12906,6250                # east of the gate's east side, in the open gap: outline
-                                        # seen, colour not readable (adds W 38 round the corner)
+D 12852,6181:12898,6250                 # east of the gate's east side: a strip x 12886-12897 in the gap beside the q
+                                        # line, down into the line. Run 3: firm (r3_C3.png; px.py col 12892: an edge
+                                        # line at y 6175-6180, one piece to y 6270, brighter than the field north of it in
+                                        # chip 1's metal shot, red over green in chip 2's stripped shot; field under the
+                                        # q line; the east side's poly is as bright as the channel side in the clean shot).
+                                        # Adds W 38 round the corner
 D 12816,6246:13010,6272
 P 12425,6142:12491,6169
 P 12468,6142:12491,6241
 P 12425,6215:12491,6241
 D 12418,6174:12466,6272
-?D 12462,6176:12516,6250
+D 12462,6181:12508,6250
 D 12426,6246:12620,6272
 P 12034,6142:12100,6169
 P 12077,6142:12100,6241
 P 12034,6215:12100,6241
 D 12027,6174:12075,6272
-?D 12071,6176:12125,6250
+D 12071,6181:12117,6250
 D 12035,6246:12230,6272
 D 13006,6250:13047,6273                 # the line ends (rounded) under the rail east of the last slice
 N D 12900,6259 amr_eq_r3
@@ -296,18 +326,26 @@ N D 12900,6259 amr_eq_r3
 # the line's load and its gate tie (single-shot views c0b, c0c, c0d.png, 3-4x, clean shot and
 # both chip-2 shots; one copy only, so no median).
 P 11645,6142:11663,6246                 # gate's east side, under the VCC rail's west edge
-?D 11636,6248:11662,6284                # the line steps down about 12 px here (gap between two metals)
+D 11628,6264:11662,6284                 # the line steps down here, in the gap between the outer line and the VCC rail.
+                                        # Run 3: firm. The west piece (y 6248-6276) ends at x 11636 (edge line, green
+                                        # field east of it: px.py row 6257), the east piece's north edge is y 6264 from
+                                        # x 11638 (row 6264, col 11641); rows 6269 and 6273 and col 11631 have no line
+                                        # between them. The cell's D reaches 15 px into that field corner (not redrawn)
 D 11656,6262:11800,6284                 # the line, east
 D 11677,6150:11718,6221                 # VCC land east of the rail: contact with a ring in both metal shots
 M 11690,6150:11713,6221                 #   the rail's pad over it
 C 11690,6186 s=24x30
-?D 11714,6152:11728,6220                # dark bar in the 17 px gap between the pad and the q line
+D 11714,6152:11728,6220                 # the 17 px gap between the pad and the q line. Run 3: firm. px.py col 11720:
+                                        # the land's two edge lines cross the gap (y 6150-6155, 6220-6225), plain between
+                                        # them and unlike the field above and below (clean shot green there)
 D 11724,6152:11814,6221                 # band east through the load gate (W 69)
 D 11790,6215:11814,6284                 # down to the line
 D 11796,6248:11840,6274                 # the line, east to the next column
 P 11746,6136:11782,6252                 # load gate block (L 36): orange in both chip-2 shots
 P 11762,6250:11786,6278                 # its foot on the line
-?B 11760,6249:11790,6280                # gate tie: outlined box in the chip-2 stripped shot (c0d.png)
+B 11760,6247:11790,6288                 # gate tie: framed box 11760-11788 x 6247-6288 at the block's foot, on the line, in
+                                        # the open, in all four shots (run 3, r3_D3.png at 6x): firm. The same build as
+                                        # the west lobe of L3's tie
 
 # --- east of the last slice: a VSS rail with the two lands that the slice's T3, Tq1 and series
 # pair end on (east.png, 2.3x, clean shot and metal)
@@ -335,9 +373,11 @@ D 12996,5940:13022,6095
 # that poly; c0's outer line has no third connection (its metal just ends over the box,
 # 10 px short of where it ends on field in the other columns). Views: cache/scratch/amr/
 # b5a, b5b (5x, four shots), z1 (8x), cmp1 (the box beside known contacts of each kind), f1.
-# The diffusion between the line and the box is ?D because the two dark lines across it are
-# not explained in full; the box touches the line's diffusion under either reading of them.
-?D 11604,6266:11626,6305
+# The diffusion between the line and the box was ?D because the two dark lines across it were
+# not explained in full. Run 3 (2026-12-12): firm. They are the ring of the box's entry side
+# (px.py col 11612 and col 11622 in the clean shot: a dip at y 6277, a sliver that is tan and not
+# the pink of field under metal, a dip at y 6286, the tan centre), 12 px in all.
+D 11604,6266:11626,6305
 B 11601,6286:11628,6307
 P 11613,6292 y6347 x11345 w=18         # south, then west under the VSS rail and under rst_cnt's metal
                                         # x 11396 (no pad, no patch, metal unbroken: cache/scratch/amr/z2.png at 6x)

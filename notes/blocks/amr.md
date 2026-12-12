@@ -2,16 +2,20 @@
 
 ## Status
 
-As of 2026-12-12 16:55 +0000 (run 2, Tom Seddon's session, unattended; Claude Fable 5.2).
+As of 2026-12-12 17:45 +0000 (run 3, Tom Seddon's session, unattended; Claude Fable 5.2).
 
 - **The slices** (y 5540-6440; `trace/amr.txt`, cell `amr_slice` four times; 57 transistors): R3 bits 4-7, the
   4-bit comparator against `c4l0`..`c4l3`, and the match line `amr_eq_r3` with its route to `tla`
-  (`trace/amrw.txt`). Done 2026-11-17, review rounds 1-6. Several joins in it are `?` (Ambiguities).
+  (`trace/amrw.txt`). Traced 2026-11-17 (review rounds 1-6). **No uncertain item is left in `trace/amr.txt`**
+  (run 3: the fifteen `?` items re-read at their own places, at every copy, with controls: fourteen are firm
+  as drawn or redrawn, and one is gone, the contact of the short metal x 12957 on q's box, which is not there;
+  "Run 3" below). `amr_eq_r3` and the equations of bits 4 and 5 are FIRM (`tools/unsure.py --equations`); those
+  of bits 6 and 7 depend only on `bust`'s two `?P` rows, which carry `c4l2` and `c4l3` to the slices.
 - **The band at the foot of the slices** (y 6400-6600; run 2, 5 transistors, no `?` item): one diffusion band
   under all four slices with one pull-down per slice, gated by the slice's stored bit, and a depletion load at
-  its west end: **`rcs_thin_e` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`)**, firm
-  (`tools/unsure.py --equations rcs_thin_e`). It joins `busl`'s buried contact (11703,6556), so the select of
-  `tla`'s selector is "R3's high nibble is zero" ("Run 2" below). The supply rails are drawn through to y 6600.
+  its west end: **`rcs_thin_e` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`)**, firm. It joins `busl`'s
+  buried contact (11703,6556), so the select of `tla`'s selector is "R3's high nibble is zero" ("Run 2" below).
+  The supply rails are drawn through to y 6600.
 - The whole region of the package is drawn. What is left is under Not done.
 
 ## The slice and its two ends: summary of the first runs (2026-11-17 19:25 +0000, contributor session; reviewed, Rounds 1-5)
@@ -38,7 +42,7 @@ high nibble (vertical sync width).
   ("Where `amr_eq_r3` leaves", below) and runs 12,000 px west and north to a gate in the
   top-left logic (`tla`'s first cluster, west side, at (2625,3461)).
 
-Several joins are marked `?` (Ambiguities).
+(Several joins were marked `?` until run 3, 2026-12-12: none is now; "Run 3" below.)
 
 **Images.** Views of the slice are in `cache/scratch/amrc/`, views of the exit and of the
 routes in `cache/scratch/amr/` (`z1.png`, `z2.png`, `z3.png` and `k1.png` exist in both and
@@ -91,7 +95,7 @@ Tx    38/25            gate r3c_b7_nor   r3c_b7_x <-> vss
 Tc2   70/21            gate c (PF, from the outer line's pad (12784,6112))   r3c_b7_x <-> mid
 Tq2   70/21            gate r3_b7_q (PE)                        mid <-> vss (next slice)
 L4    30/32   load                       r3c_b7_x     (gate tie: box (12661-12695,6054-6088))
-big  241/25            gate r3c_b7_x     amr_eq_r3 <-> vss     (132/26 in c0: its gate's east side is 42 px further west)
+big  236/25            gate r3c_b7_x     amr_eq_r3 <-> vss     (132/26 in c0: its gate's east side is 42 px further west; 241/25 until run 3 redrew the east corner)
 load  69/36   (c0 only)                  amr_eq_r3
 ```
 
@@ -139,13 +143,15 @@ are not explained in full); the buried contact is drawn firm.
 
 `tools/unsure.py --equations`: the latch equations (`n2`, `q`) are FIRM for c1..c3 (c0's
 `r3_b4_n2` DEPENDS on its `?P` gate run, which the review saw plainly at 3.4x); `nor`, `x` and
-`amr_eq_r3` DEPEND on `?` items (Ambiguities 1-5).
+`amr_eq_r3` DEPEND on `?` items (Ambiguities 1-5). (2026-12-12, run 3: all of these are FIRM now but
+bits 6 and 7's `nor` and `x`, which depend on `bust`'s two `?P` rows only.)
 
 Traced: the outer lines are the 4-bit counter `c4l` (the section "The inputs and the match line's route" below). Believed: that
 this counter is the datasheet's vertical sync width counter, which makes `amr_eq_r3` "sync
 width reached". Two metals look like
 leftovers of a through-track layout: the metal x 12735 has one contact (to `n2`,
-(12742,5759)) and the metal x 12957 one (Ambiguity 3); neither takes its net anywhere.
+(12742,5759)) and the metal x 12957 one (Ambiguity 3); neither takes its net anywhere. (2026-12-12, run 3:
+the metal x 12957 has no contact at all and floats: `r3_b#_mfloat`, "Run 3", piece A.)
 
 ## The column at x 11490: the line's load
 
@@ -175,6 +181,7 @@ the open gaps the chip-2 shots decide: poly is orange in both. Views: `cache/scr
    field, `j12.png`); the big pull-down's VSS diffusion to its land beside the rail
    ((12656-12684, 6176-6208): outline seen). All `?D`. What would settle them: the same
    spots in a shot of a die with the metal stripped and no residue, or the simulation.
+   **Resolved 2026-12-12 (run 3, pieces B and C): all three are one diffusion, firm.**
 2. **L3's gate tie.** The load block's poly goes north in the open gap into a green box with a
    ring at (12882,5927) on the edge of the `nor` arm, and beside it, under the q line, is a box
    with a heavy outline (12900-12925, 5932-5962). One of them is the buried contact: `?B` on
@@ -182,18 +189,22 @@ the open gaps the chip-2 shots decide: poly is orange in both. Views: `cache/scr
    second box in both metal shots, but the clean shot has neither the green patch of a poly
    contact nor the specks of a diffusion contact there (`k34.png`): read as no contact. If it
    were one, the load's gate would be q, which gives no sensible gate.
+   **Resolved 2026-12-12 (run 3, piece B): both are lobes of the tie, firm; no contact of the q line.**
 3. **How q reaches PE.** PE's head lies on the east arm of the q land in an outlined box
    (4x median, `cache/scratch/amrc/z8.png`): `?B`; the short metal x 12957 has a bright block over the same box
    (`mo1.png`, `mo34.png`): `?C` (butting). Either alone makes PE = q. A second bright block
    on that metal at y 5857-5877 has no contact patch in the clean shot: not drawn.
+   **Resolved 2026-12-12 (run 3, piece A): the box is a buried contact, firm; the contact is not there.**
 4. **East of the big pull-down's east side** (x 12881-12906, y 6176-6250, open gap): an
    outline that runs down into the line; its colour is not readable. `?D`; without it the
    pull-down is 203/25 instead of 241/25.
+   **Resolved 2026-12-12 (run 3, piece C): a diffusion strip x 12886-12897, firm; the pull-down is 236/25.**
 5. **In c0, is PF separate from the load block below it?** Both are at x 11757-11782; PF's
    foot (y 6124) and the block's head (y 6136) are 12 px apart, with PF's green end-rim between
    (`c0d.png`). Drawn separate. If they were one poly, c0's outer line would be `amr_eq_r3`
    itself, and the comparator would have three bits and a feedback, which fits nothing.
 6. c0's bottom run of `wr_r3` (T1's gate there) and its west corner are seen only at 1.4x: `?P`.
+   **Resolved 2026-12-12 (run 3, piece D): seen at 3.3x and by profiles, firm.**
 7. The VCC rail is drawn as one straight path x 12816-12870; between y 5705 and 5770 its east
    edge is cut back diagonally to x 12852 (`mt.png`). No contact is affected.
 
@@ -316,6 +327,125 @@ sync width (it needs `c4l` to be that counter, which the photos do not say by th
 **Geometry not settled (no connection depends on it).** The line inside each row's end cap (x 12606-12609 in b6), read as the active area's east edge;
 the strip's width beside the plate (it is about 6 px wider below y 6470).
 
+## Run 3 (2026-12-12): the slices' fifteen uncertain items, re-read at their own places
+
+A batch of re-reads in four pieces (2026-12-12 17:45 +0000; Tom Seddon's session, unattended; Claude Fable 5.2).
+The items were read on 2026-11-17 from sub-pixel medians of three copies; here each is read in single copies, at
+every copy, in up to five shots, against a control of the same kind in the same cell. Coordinates are bit 7's
+(the master); the copies are at -390, -781, -1171. Views are in `cache/scratch/amr/` (`r3_*.png`;
+`tools/amr_grid.py` makes them: one rectangle at several copies in several shots). The metals of the master
+slice, west to east: VSS rail x 12604-12652, data line 12687-12699, n2 metal 12725-12745, outer line
+12776-12788, VCC rail 12816-12870, q line 12898-12922, the short metal 12946-12968.
+
+**Result: no `?` item is left in `trace/amr.txt`. Fourteen items are firm; one is removed.** The one change of
+a connection: the short metal x 12957 is no longer part of `r3_b#_q` (its contact is not there), and is a net of
+its own that touches nothing, `r3_b#_mfloat`. No equation changes. The big pull-down is 236/25 (was 241/25).
+
+### Piece A: how q reaches PE (Ambiguity 3)
+
+`?B 12946,5824:12976,5850` is `B`; `?C 12957,5837` is removed. `r3_A.png` (the four copies in four shots, 4.6x).
+
+- The box: a heavy frame x 12945-12973, y 5822-5850 at the end of the q land's east arm, PE's poly leaving it
+  south, in all four shots at all four copies. Its centre in the clean shot is tan at every copy
+  (193-200/174-178/127-130; `tools/t.sh amr px.py row 5837 12938 12982 3 metal,metal1,acid,acid1,acid1b`, and
+  the same at each copy's x), as the centre of the cell's firm tie box under the data line is (200-202/174-180/
+  123-136; `px.py row 6120 12680 12722 3 ...`).
+- No contact of the short metal on it: a contact on poly has a green hole in both chip-1 stripped shots (the
+  outer line's pad (12782,5928): clean 176-181/188/111, the fringed shot 152-162/197-202/110; `px.py row 5928
+  12766 12800 3 ...`), a contact on diffusion has pits in chip 2's stripped shot (the q line's (12906,5822):
+  44-75; `px.py row 5822 12890 12924 3 ...`). The box has neither at any copy (the fringed shot 180-189/155-172/
+  110-127; chip 2's stripped shot varies by copy, pale to orange, without pits; b6's dark speck in the clean
+  shot is absent from the fringed shot of the same die). The metal keeps its width (18 px bright at the box as
+  beside it), and bright between two dark bars is what a metal over a box shows (trap 27).
+- The metal has no contact elsewhere: over the q diffusion (y 5705-5760) the stripped shots are plain, and what
+  dims the metal there is the east outline of L2's tie box under its west half (`r3_A2.png`); its top end at
+  y 5620 is over `wr_r3`'s poly with no pad (`r3_A_short.png`). So it floats: `r3_b#_mfloat`.
+
+### Piece B: L3's gate tie and To1's source (Ambiguities 2 and 1)
+
+`?B 12874,5918:12898,5928` and `?P 12897,5932:12926,5964` are the two lobes of one tie, `B 12874,5918:12898,5942`
+and `B 12897,5930:12926,5964`; `?D 12710,5938:12726,5958` is `D`. `r3_B1.png` (four copies, four shots, 3.9x).
+
+- In the open gap between the VCC rail and the q line (`px.py col 12887 5892 5974 3 metal,metal1,acid,acid1,acid1b`):
+  the `nor` arm's diffusion to y 5917 (chip 2's metal shot plain, blue 84-89), a line, a framed cell y 5926-5936
+  (plain between two dark bands in both metal shots, 150/148/85; green in the clean shot, 101-129/112-164/66-74),
+  a line, the load block's poly from y 5942 (orange, blue under 60). No poly colour lies on the cell: it is a
+  buried contact's centre in the open (trap 24), between the block's end and the arm.
+- Under the q line beside it (`px.py col 12910 ...`): the arm's tan to y 5928, a ring of 12 px (dark, a sliver
+  167/144/108 that is not the pink of field under metal, dark), a framed box with a tan centre y 5944-5957
+  (183-187/163-173/108-122), a line, pink field from y 5970. Across it (`px.py row 5949 12866 12932 3 ...`): the
+  block's poly to x 12893, a line, the centre x 12908-12917 with no hole in any stripped shot (clean
+  195-203/171-175/121-129, the fringed shot 186-194/162-168; the q line 18 px bright as at y 5928: no contact of
+  the q line), a line, then **field** x 12929-12944 and PE from x 12950 (`px.py row 5949 12920 12998 3
+  metal,metal1,acid,acid1b`): PE does not reach the box. The copies' centres: clean 201-212/178-180/125-143.
+- Drawn as one buried contact in two lobes, with a tongue of the arm and a tab of the block under the q line.
+  Whether it is one window or two is not seen; both lobes join the block's poly to the arm, and nothing else
+  touches either. The same build as b4's load tie (piece D).
+- To1's source (the gap between the data line and the n2 metal): `px.py row 5948 12686 12740 3
+  metal,metal1,acid,acid1b` has plain ground x 12713-12722 with no edge line of its own in both metal shots and
+  the clean shot tan up to both margins, as on the row where T1's wide diffusion certainly crosses the same gap
+  (`row 5657`); where field lies in that gap (`row 5892`, west of To1's column) the clean shot is green
+  (104-145/148/92-118) and an edge line stands in the gap. `px.py col 12712 5860 6030 4`: green field above and
+  below the join in the same gap. The copies read the same (`row 5948` at each).
+
+### Piece C: the x arm, the pull-down's land, the pull-down's east corner (Ambiguities 1 and 4)
+
+`?D 12754,6072:12770,6110` is `D 12752,6076:12770,6110`; `?D 12656,6176:12684,6208` is `D 12656,6183:12684,6208`;
+the three `?D 12852,6176:12906,6250` are `D 12852,6181:12898,6250` (and at -390, -781). `r3_C3.png`.
+
+- The x arm (gap between the n2 metal and the outer line): `px.py col 12760 6050 6134 3 metal,metal1,acid,acid1b`
+  has green field (clean shot) to y 6068, an edge line, one plain piece y 6077-6108 with no line across it in
+  either metal shot (148-181/134-143/77-89), an edge line, green field. The arm's tan under the n2 metal reaches
+  it at its own height (`row 6101`), the strip's tan under the outer line at its own (`row 6081`). The same at
+  the three copies (`col` at each).
+- The land (gap between the VSS rail and the data line, 35 px, so open ground shows): `px.py col 12670 6110 6230 4`
+  has field y 6122-6170 and diffusion y 6186-6206 in the same column (chip 2's stripped shot red over green by
+  -9..8 against 11-27; clean shot red equal to green against red over green by 30-55; chip 2's metal shot by 20
+  against 40), an edge line between. `row 6192`: the only lines in the gap are the two metals' own edges (the
+  rail's as wide as on the field row `row 6130`). The same at the three copies.
+- The east corner: east of the gate's east side a strip x 12886-12897 lies in the gap beside the q line.
+  `px.py col 12892 6130 6290 5 metal,metal1,acid,acid1b`: field to y 6170, an edge line y 6175-6180 in both metal
+  shots, one piece y 6185-6270 down into the line with no line across it (chip 1's metal shot 159-170 against
+  141-148 on the field north of it; chip 2's stripped shot red over green by 15-25 against 0; the clean shot red
+  over green against green), an edge line y 6275-6280, field. Under the q line the clean shot is pink (field).
+  The gate's east side is channel: its poly is as bright in the clean shot (R 229-245, `px.py col 12866`) as the
+  channel side (236-238, `px.py col 12782`), where the top side over field is 201-225. The same at b6 and b5.
+  The strip's east edge is the q line's edge line (x 12898), 8 px short of where it was drawn.
+
+### Piece D: the column at x 11490 (Ambiguity 6; the load's tie, the line's step, two joins)
+
+- `?P 11602,5679 x11482 y5636 x11445` (the strobe's bottom run and west corner, T1's gate in b4) is `P`:
+  `r3_D1.png` (b4 beside b5, three shots, 3.3x, trace outlined); `px.py col 11481 5616 5700 4 acid1b,acid` has
+  salmon without a break down the corner leg; `row 5636 11434 11500 3` the stub's end at x 11446 with the rail's
+  field west of it; `row 5679` the active area's edge at x 11492-11502, as b5's at x 11887.
+- `?D 11636,6248:11662,6284` (the line's step) is `D 11628,6264:11662,6284`. In the gap between the outer line
+  and the VCC rail the west piece (y 6248-6276) ends at x 11636: an edge line in both metal shots and green
+  field east of it (`px.py row 6257 11598 11668 3 metal,metal1,acid,acid1b`); the east piece's north edge is
+  y 6264 from x 11638 (`row 6264 11622 11658 2`, `col 11641 6240 6296 3`); between the two there is no line
+  (`row 6269`, `row 6273`, `col 11631 6226 6300 4`). One diffusion with a step. The cell's own `D` reaches
+  15 px into the field corner there (the cell is shared; not redrawn; same net).
+- `?D 11714,6152:11728,6220` (the VCC land to the load's band, a 17 px gap between the rail's pad and the q line)
+  is `D`: `px.py col 11720 6120 6250 5 metal,metal1,acid,acid1,acid1b` has the land's two edge lines crossing the
+  gap (y 6150-6155, 6220-6225), plain ground between them (chip 2's stripped shot red over green by 40-50
+  against 5-30 on the field above and below; the clean shot not green, where the field is).
+- `?B 11760,6249:11790,6280` (the load's gate tie) is `B 11760,6247:11790,6288`: a framed box x 11760-11788,
+  y 6247-6288 at the block's foot, on the line, in the open, in all four shots (`r3_D3.png`, 6x). Inside it a
+  cell that is plain between two dark bands (y 6255-6264) below the block's end: the build of the west lobe of
+  L3's tie. One copy.
+- `?D 11604,6266:11626,6305` (the line to the exit box under the outer line's foot) is `D`: the "two dark lines
+  not explained" are the ring of the box's entry side. `px.py col 11612 6238 6322 3 ...` (under the metal) and
+  `col 11622 6260 6316 3 acid1b,acid1,acid` (its east margin): the line's tan, a dip at y 6277, a sliver that is
+  tan (178/167/127) and not the pink of field under metal, a dip at y 6286, the tan centre, 12 px in all. The
+  cell's firm tie box under the data line has one dip there (`col 12695 6086 6142 3`); L3's box under the q
+  line has the same two with a sliver.
+
+### After run 3
+
+Extraction, `amr` by itself: 42 nets, 62 transistors (the 4 errors are the contacts whose metal is in
+`trace/bust.txt` and `trace/amrw.txt`); every file: 2,449 nets, 5,113 transistors, 0 errors, 0 warnings.
+`tools/unsure.py --equations`: 1,234 of 1,544 firm; `amr_eq_r3`, `r3c_b4_nor`, `r3c_b4_x`, `r3c_b5_nor`,
+`r3c_b5_x` FIRM; `r3c_b6_*`, `r3c_b7_*` DEPEND only for the names `c4l2`, `c4l3` (`bust`'s two `?P` rows).
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -418,16 +548,16 @@ Round 7: no findings that change a connection.
 
 ## Not done
 
-Nothing of the package's region is undrawn (run 2, 2026-12-12).
+Nothing of the package's region is undrawn, and `trace/amr.txt` has no uncertain item (run 3, 2026-12-12).
 
-1. The 15 uncertain items of the slices (`grep -n '^?' trace/amr.txt`; Ambiguities 1-4 and 6, and in column b4
-   the load's tie `?B 11760,6249:11790,6280`, the line's step and two bars in gaps): three joins in gaps between
-   two metals per slice, L3's tie, the q poly's head, the big pull-down's east corner. They were read on
-   2026-11-17, before traps 27, 28 and 42 were written: a re-read at their own places, with the chip-2 shots in
-   the gaps, is the next piece for the package (one batch of re-reads).
+1. Nothing in the region; `trace/amrw.txt` (the route of `amr_eq_r3` and the counter's four lines) has no
+   uncertain item either. The two `?P` rows of `bust` (y 4657, 4700) that bits 6 and 7's names depend on are
+   `bust`'s (the Queue row says they can be made firm).
 2. Outside the region: the horizontal VCC metal y 6620-6660 (x 12390-12840) that the two east VCC rails run into,
    and the rails south of y 6600 (the strip y 6600-6850 above `mra`'s region; `slbus` draws its poly rows).
-3. Where the selector's output `tla_w3417` goes on from `tl4_w4545` is `tl4`'s; nothing here.
+3. Not re-read by run 3, because they are not `?` items: Ambiguity 5 (b4's PF and the load block are drawn as
+   two polys 12 px apart) and Ambiguity 7 (the VCC rail's cut-back east edge).
+4. Where the selector's output `tla_w3417` goes on from `tl4_w4545` is `tl4`'s; nothing here.
 
 ## The inputs and the match line's route (`trace/amrw.txt`)
 

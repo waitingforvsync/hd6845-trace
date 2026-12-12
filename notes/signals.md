@@ -303,6 +303,7 @@ Eleven pass transistors between the scan line counter and five output nodes.
 | `r#c_b#_nor`, `r#c_b#_x` | comparator of R#, bit #: NOR(counter bit, register bit), and x = counter bit XOR register bit |
 | `r#hc_s#_nor`, `r#hc_s#_x` | comparator of the horizontal counter against R0 shifted one place (R0/2), by slice |
 | `sl_eq_r#` | high when the scan line counter equals R5 (vertical total adjust). Leaves the comparator northwards; not followed |
+| `r3_b#_mfloat` | (`amr`'s slice, bits 4-7) a short metal x 12946-12968 (bit 7's; -390 per bit), y 5627-5880, that lies over the slice's q diffusion and over the buried contact of q's poly (12946-12976, 5824-5850) and has no contact: it touches nothing (`amr` run 3, 2026-12-12: no hole in any stripped shot at any of the four copies; drawn until then with an uncertain contact on that box, which made it part of `r3_b#_q`) |
 | `amr_eq_r#` | high when the 4-bit counter `c4l0`..`c4l3` (on the lines `c4l0`..`cdp1_l4676`) equals R3 bits 4-7: the wired NOR of `r3c_b4_x` ... `r3c_b7_x` on a diffusion line y 6246-6272 through `amr`'s four slices, load in the first column. It leaves through a buried contact at c0 and runs west to a gate in `tla`'s first cluster (`notes/blocks/amr.md`). Named for the block until its use is traced |
 | `hsw_eq_r#` | high when the horizontal sync width counter equals R3's nibble (the end of HSYNC). Not followed |
 | `h_eq_r#` | high when the horizontal counter equals R# (R0: end of line; R1: displayed width; R2: sync position) |
