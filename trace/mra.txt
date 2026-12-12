@@ -923,8 +923,8 @@ N M 12957,9950 vcc
 # The rail x 13013-13037 (taps: the ck_a gate pads of mra_col4) is in three pieces. The south
 # piece (rows r11-r18) is ck_a from the clock block (trace/trunks.txt) and ends on a contact at
 # (13021,12939). From there a diffusion strip runs west to a contact at (12784,12940) on the
-# line x 12775, which carries ck_a north past rows r10-r4 (no tap) to a contact on bus line C,
-# and line C feeds the north piece of the rail (rows r0-r3) at (13021,9276). The middle piece
+# line x 12775, which carries ck_a north past rows r10-r4 (no tap) to a contact on bus line C's track
+# east of the vss rail, a strap of poly that feeds the north piece of the rail (rows r0-r3) at (13021,9276). The middle piece
 # (rows r4-r10) hangs on bus line D: the slave clock of the 7-bit counter comes from the west.
 C 13021,12939
 D 12770,12920:12806,12965
@@ -940,8 +940,8 @@ C 13021,9276
 M 13025,9326 y12887 w=21                  # rail, middle piece (rows r4-r10)
 N M 13025,9950 rc_ck_s
 C 13021,9340
-# the other pieces of the line x 12775: rows r0-r3 (free top end, bottom contact on bus line A),
-# rows r11-r14 and r15-r18: two floating pieces. Run 7 (was ?M 12775,13045 y14970 and ?M 12775,15015 y16940): each has
+# the other pieces of the line x 12775: rows r0-r3 (free top end; its bottom end over bus line A's poly has no contact:
+# run 12, below) and rows r11-r14 and r15-r18: three floating pieces. Run 7 (was ?M 12775,13045 y14970 and ?M 12775,15015 y16940): each has
 # a plain rounded top end over the n1 poly of its first row (y ~13038, ~15012: mosaic of r11, r12, r5, r15, r16 in three
 # shots: no pad, no pit) and a widened foot at the bottom (x 12763-12797, to y ~14968 and ~16940) that lies on field
 # (clean shot: plain pink under the whole foot, no pit; no ring in either metal shot). No contact at either end. The
