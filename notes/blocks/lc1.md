@@ -487,7 +487,7 @@ tools/t.sh lc1 sameconn.py 51889ca            -> connections identical
 
 Round 4: no findings that change a connection.
 
-### Round 5: full review of the batch of run 3 (2026-12-12 12:05 +0000)
+### Round 5: full review of the batch of run 3 (2026-12-12 11:47 +0000)
 
 One full review of four pieces (S1, the three rail legs; S2, `tl6`'s ground leg and the strap; C, `lc3_w9299`'s
 source side; R43, the six row-end pads), `trace/lc1.txt` at commit 93fb5733. Reviewer: a fresh Claude Fable 5.2
