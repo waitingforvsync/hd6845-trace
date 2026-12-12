@@ -796,6 +796,25 @@ The thin metal `clk_w` (x 5749-5762) passes over the box; no contact (`notes/blo
 | the node's strip into the box | on the box's rows (y 8734-8742): strip 175-202 (x 5974-5978), saddle 107-116 at x 5982 (129-144 at x 5980), interior 141-189 (x 5984-5990); north of the box the strip's east outline reads 53-78 (x 5986-5994, y 8712-8720) | `lc1_mat.py acid1b r 5966 6012 2 8712 8760 2 --r 0` |
 | chip 2 | a line x 5984-5986 on the box's rows, 81-91 (60-87 one column on): within the thin metal's margin lines beside it (60-95; trap 4); `lc1`'s copy has 45-57 there | `lc1_mat.py acid r 5966 6012 2 8722 8752 2` |
 
+**The saddles against the strip's own edge line under the same metal** (review round 21, note 1; confirmed by the
+tracer). The lines "beside the box" in the tables above lie in the open gap between the rail's and the thin metal's
+margins at `btua`'s west side (x 5731-5741) and `ctua`'s east side (x 5993-6001), where the clean shot is dark anyway:
+they are poor controls. Against an edge line of the same strip under the same metal the saddle is still the weaker
+and narrower line: `btua` 112-124 on two rows (y 8366-8367) against 82-93 with five rows under 110 (y 8334-8337,
+`lc1_mat.py acid1b r 5745 5759 2 8328 8342 1 --r 0`); `ctua` 113-125 against 88-91 (y 8812, `r 5977 5989 2 8806 8816
+1`); `ctub` 107-116 at x 5982 against 80-91 at x 5978-5980 (y 8636-8660, `r 5972 5990 2 8636 8660 6`). The firm ties
+they are compared with read the same way (latch D's 117-126, `lc1`'s copy 107-114; the masters turned: `tl1_ua`
+142-156, `tl1_ub` 108-139). `btua` has two more shots (chip 2's stripped shot, saddle 95-106; chip 1's fringed shot
+88-114), `ctua` one (chip 1's fringed shot: saddle 90-118 at y 8844-8846, flanks 2-45); **`ctub` rests on the clean
+shot alone** (note 2: chip 1's fringed shot has 30-45 at x 5986-5988 on the box's rows, and the same line over field
+north of it, 28-56 on y 8628-8668: it shows nothing either way; in the clean shot the strip's edge line at x 5980,
+42-54 north of the box, is absent on the box's rows, 129-135, and the interior is cream, 186-193/162-172, where field
+under the same margin is 126/153/100). `ctub`'s "tab" is the cell's poly column from the lower unit's third pull-down
+row (open orange poly x 5990-6001, unbroken y 8758-8800 in both metal shots: `px.py col 5996 8752 8804 4`); its join
+to the bar under the metal's edge is seen in the clean shot only (salmon to red-brown, no outline): the same net
+(note 3). At `btua` the plate's foot begins at x 5769 on y 8386-8394 (`px.py row 8390 5757 5793 3`), where the cell
+draws x 5781: the same poly (note 4).
+
 **Not firm: latch B's upper unit (`tl1_ub`) and the `tl5_inv` copy below latch C.** At both the shots disagree; the
 cells' `?` items stay, and the numbers are in Ambiguity 18. They mark `lc2_w8215` (and with it `lc1_w7733`, the same
 latch's other node) and `tl4_w4068`.
@@ -1013,6 +1032,10 @@ the fifth staircase line). `tools/openports.py --prefix lc2` listed the four as 
    (`lc1_mat.py LAYER r 5925 5983 2 9049 9099 2 --r 0` against `r 4992 5050 2 4836 4886 2 --r 0`; `metal1 r 5945 5983 2
    9053 9095 2` against `r 5012 5050 2 4840 4882 2`.) The tail lies x 5965-5981 here, 6-8 px east of where the cell
    has it, as `tl5` found at its own inverters.
+   Review round 21 found nothing that decides either: at (a) the two lines sit at the master's positions and both
+   fringed shots show bright strip where the clean shot is green; at (b) chip 2's band on the box's rows (44-62) is no
+   darker than its margin line over field north of the box (28-51 at x 5959-5963, y 9043-9047), so it is not evidence
+   against the tie, but the master's does fade.
 
 ## Not done
 
@@ -1035,7 +1058,8 @@ True after run 12 (2026-12-12). Nothing in the strip is known to be undrawn but 
    may be y 8889-8935 (drawn 8911-8940); t132's poly is about 18 long (the cell gives 12); the copy of `tl1_ua` in latch
    D lies 5-7 px north of where the cell puts it (the firm tie of run 11 is drawn at its own place); a strip under the
    VCC rail at (5857-5878, 8110-8152) reads as diffusion and is not drawn (VCC to VCC); the thin metal of the cell
-   `tl1_ub` lies 8-10 px east of the real one at `lc1`'s copy (R35(b), for the pass over the masters); the clear's row
+   `tl1_ub` lies 8-10 px east of the real one at `lc1`'s copy (R35(b), for the pass over the masters); at latch B's `tl1_ua` the plate's foot begins at x 5769 (the cell
+   draws 5781); the clear's row
    of `lc2_ff` measures y 8590-8614 between its edge lines (drawn 8596-8612); what is under the ringed box at the head
    of K4's long poly (Ambiguity 16 (b)) and whether K3's strip x 4818-4838 is a gate as drawn (Ambiguity 15) are as
    they were.
@@ -1626,6 +1650,38 @@ beside the rail and the pad box); that the open diffusion joins the stack under 
 shot's margin colours alone); the clear's row's far ends and pads at the copies (unchanged in this run).
 
 Round 20: no findings that change a connection.
+
+### Run 12's second batch (pieces `btua`, `ctua`, `ctub`: three cell ties drawn firm at their own places)
+
+Round 21 (full review of the batch, 2026-12-12 14:31-14:48 +0000, a fresh agent on claude-fable-5-2, commit 55834fc9,
+changes since da7f866a; images `cache/scratch/lc2/review-21/`, 8 files). Told as most likely wrong: `ctub`'s entry
+from the west (the shallowest saddle; chip 2's line), `ctua` (the clean shot alone), `btua` (the thin metal over the
+box, the bar's way to the plate), and the boxes' places. Also asked, as secondary: whether anything decides the two
+ties of Ambiguity 18. No finding that changes a connection, and none that changes the geometry: the trace was not
+changed after the review (`trace/lc2.txt` is as at 55834fc9; both `sameconn.py da7f866a` runs: `connections
+identical`). Four notes, each checked in the photos by the tracer and taken into "Run 12", second batch:
+
+1. **`btua`, `ctua`, evidence only: the flank controls are poor** (they lie in the open gap between two metals'
+   margins, dark anyway). Against the strip's certain edge under the same metal the saddle is still a distinct, weaker
+   line (112-124 against 82-93; 113-125 against 81-92; `ctub` 104-116 against 75-79). Confirmed
+   (`lc1_mat.py acid1b r 5745 5759 2 8328 8342 1 --r 0`, `r 5977 5989 2 8806 8816 1`, `r 5972 5990 2 8636 8660 6`).
+2. **`ctub` rests on the clean shot alone**: chip 1's fringed shot has its line over field too. Recorded.
+3. **`ctub`'s tab** is the cell's column from the lower unit's third pull-down row; its join to the bar is seen in the
+   clean shot only. The same net. Confirmed (`px.py col 5996 8752 8804 4`).
+4. **`btua`, geometry of the cell only**: the plate's foot begins at x 5769, the cell draws 5781. The same poly.
+   Confirmed (`px.py row 8390 5757 5793 3`); in Not done 4.
+
+Checked and found correct: both `sameconn.py da7f866a` runs `connections identical`; `unsure.py --equations`:
+`lc2_w8688`, `lc2_w8822` firm; the boxes' positions and closed sides at all three, no second diffusion or poly into
+any; the bars unbroken to their plates (rows 8399 and 8876; open orange poly in both metal shots); `btua`: no green
+hole under `clk_w`, chip 2's stripped shot and chip 1's fringed shot agree (saddle 95-106 and 88-114); `ctua`: chip
+1's fringed shot agrees (saddle 90-118, flanks 2-45); the comparisons (latch D's tie number for number, `lc1`'s copy,
+the masters turned). Ambiguity 18: nothing decides either tie; both stay uncertain.
+
+Not checked: poly through any box's band (the standing limit); `ctua` in chip 2 (dark); `clk_w`'s continuity over
+`btua`'s box (`eof`'s piece).
+
+Round 21: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, second batch)
 
