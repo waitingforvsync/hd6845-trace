@@ -16,6 +16,15 @@ M 11917,7130 y17060 w=48
 N M 11917,9950 vcc
 M 12081,7130 y16945 w=50
 N M 12081,9950 vss
+# Run 13 (2026-12-12): the two rails north of y 7130, to the region's edge. Neither has a contact up there (the dark
+# dots on them lie at different places on the two chips; the clean shot is pink, field, under both).
+M 11917,7130 y6999 x11690 w=52            # the VCC rail turns WEST at y ~7025 as a strap y 6973-7026 (px.py col 11800 6960 7040 3
+                                          # metal,metal1: edge lines y 6972 and 7026-7029; rounded east end x ~11942). It runs on west
+                                          # onto wl's VCC rail x 11605-11655 (px.py row 7000 11590 11720 5: metal right through)
+M 12081,7130 y6912 x11850 y6850 w=52      # the VSS rail turns WEST at y ~6938 as a strap y 6887-6938 (px.py col 11920 6872 6950 3) and
+                                          # NORTH again at x 11825-11876 (px.py row 6860 11810 11890 3), on past y 6820. It passes
+                                          # over wl's poly column x 11977-11993 (rc_eq_r7) without a contact: the column keeps its
+                                          # width, no pad, no hole in the clean shot (run 13, a view at 5x in four shots)
 
 # ---------------------------------------------------------------------------
 # Chain column, one per row: x(N) = NOR(g1(N), NOT x(N+1)); plus inverter n1 = NOT p3.
@@ -164,7 +173,10 @@ P 11932,10207:11962,10228                 # ... and joins the INV2 load gate blo
 # and at the pad at the foot of row r10 (both below); the same pad at the foot of r6, r14 and r18 has none.
 @cell mra_link tag=rc5
 P 11963,10328:11986,10425                 # chain poly, lower part
-M 11992,10168 x11969 y10250 x11978 y10470 w=22
+M 11992,10166 x11965 y10276 x11976 y10470 w=16   # run 13: on its metal (mra_strap.py --centres --x0 11946 --x1 12000 r5 r12:
+                                          # head y 10160-10172, body x 11958-11972 to y ~10270, x 11970-11982 from y ~10282, 12 px
+                                          # bright; drawn x 11958-11980 with the jog at y 10250 and 22 wide until then). The five
+                                          # strips drawn out below (r3, r6, r10, r14, r18) likewise.
 N M 11978,10350 {}_md
 @end
 @inst mra_link 0,-2646 tag=hsw3
@@ -260,7 +272,7 @@ P 11683,10883:11716,10915                 # poly pad under the top contact
 C 11699,10899 s=28x28
 P 11700,10893:11986,10910                 # poly to the chain poly of r6
 P 11963,10805:11986,10910                 # chain poly of r6, lower part (turns left here)
-M 11992,10645 x11969 y10727 x11978 y11035 w=22   # strip r6 -> r7: continuous. It widens into a pad over the chain poly's
+M 11992,10643 x11965 y10753 x11976 y11035 w=16   # strip r6 -> r7: continuous. It widens into a pad over the chain poly's
                                           # corner at (11980,10880), the pad of r3's and r10's contacts, with NO contact here: the
                                           # metal is plain bright through in both shots, no ring; px.py row 10870..10888 11970
                                           # 11990 3 all: clean cream 217-231/160-172 (two dark specks, not green), chip 1's other
@@ -279,7 +291,7 @@ P 11682,14955:11716,14990                 # poly pad under the top contact
 C 11699,14972 s=28x28
 P 11700,14962:11987,14985                 # poly to the chain poly of r14
 P 11964,14882:11987,14985                 # chain poly of r14, lower part
-M 11993,14722 x11970 y14804 x11979 y14975 w=22   # strip of r14: ends above r15 on a plain pad, no ring and no hole (run 9:
+M 11993,14720 x11966 y14830 x11977 y14975 w=16   # strip of r14: ends above r15 on a plain pad, no ring and no hole (run 9:
                                           # px.py row 14947..14959 11970 11990 3 all)
 N M 11979,14900 hc4_md
 M 11983,15008 y15110 w=24                 # separate strip over r15's H1 blob and H2
@@ -314,14 +326,14 @@ B 11810,17064:11840,17094                 # load gate tied to line B: the box dr
 P 11963,9113:11986,9200                   # chain poly of r3, lower part
 P 11958,9168:11998,9207                   # pad
 C 11976,9187 s=28x28
-M 11992,8953 x11969 y9035 x11978 y9518 w=22
+M 11992,8951 x11965 y9061 x11976 y9518 w=16
 N M 11978,9300 hsw_ci
 
 # --- row r10: chain poly turns left and leaves the region at x 11700, y 12911
 P 11964,12800:11987,12925
-P 11690,12897:11987,12925
+P 11690,12902:11987,12925                 # (edge lines y 12902-12908 and 12926-12929: px.py col 11850 12884 12936 3; drawn from y 12897 until run 13)
 N P 11700,12911 rc_ci
-M 11993,12640 x11970 y12722 x11979 y12890 w=22   # strip of r10: ends on the pad above the poly row
+M 11993,12638 x11966 y12748 x11977 y12890 w=16   # strip of r10: ends on the pad above the poly row
 P 11963,12852:11997,12900                 # the chain poly widened into a pad above its corner (clean shot cream x 11965-11995,
                                           # y 12855-12897; view at 6x, three shots)
 C 11980,12875 s=28x28                     # run 9: the line of rows r0-r10 on rc_ci. Both metal shots: a dark ring about 45 px
@@ -337,7 +349,7 @@ N M 11983,13080 hc7_mt
 P 11967,16856:11992,17026
 P 11967,17005:12215,17028                 # continues right beyond x 12215 (not followed)
 N P 12200,17016 hc_ci
-M 11994,16696 x11971 y16778 x11980 y16940 w=22   # strip of r18: ends at y 16940 on a plain pad, no ring and no hole (run 9:
+M 11994,16694 x11967 y16804 x11978 y16940 w=16   # strip of r18: ends at y 16940 on a plain pad, no ring and no hole (run 9:
                                           # px.py row 16920..16932 11962 12000 3 all: clean 215-237/153-177, chip 1's other
                                           # stripped shot 193-226/131-149)
 N M 11980,16850 hc0_md
@@ -371,9 +383,11 @@ N P 11700,12459 rc0
 # Second column, x 12000-12470 (second run). Lines through all rows, drawn once:
 # x 12412-12462: VCC rail (drains of the two loads of every row; contacts in the cell).
 # x 12276-12294: "line A", a signal line that runs through every row with no contact in
-#   the rows (it jogs 10 px right at y 10200-10300 of each row; drawn straight).
-M 12437,7130 y17045 w=50                  # run 12: the rail runs on north over the three poly rows above r0 (drawn from y 7265 until then;
-                                          # px.py col 12437 7216 7272 4; textmap.py 12402 7100 12472 7250 3): a port at y 7130. Review round 12: its south
+#   the rows (it jogs 10 px right at y 10200-10300 of each row: drawn so since run 13, cell mra_rowm).
+M 12437,6850 y17045 w=50                  # run 13: drawn north to the region's edge y 6850 (px.py col 12437 6850 7134 4 metal,metal1: bars
+                                          # only where edges lie beneath, y 6930-6942, 6962-6966, 6998, 7082; no ring: no contact on eof's
+                                          # two large diffusions or on wl_h0's row). Run 12: the rail runs on north over the three poly rows above r0 (drawn from y 7265 until then;
+                                          # px.py col 12437 7216 7272 4; textmap.py 12402 7100 12472 7250 3). Review round 12: its south
                                           # end runs on into the feed (px.py col 12437 16900 17100 10: metal to y ~17024, a dark line
                                           # of 5 px at y 17026-17030, the feed from y 17032; drawn to y 16940 until then)
 N M 12437,9950 vcc
@@ -382,7 +396,12 @@ N M 12437,9950 vcc
 # over the channels y 9182-9435 and y 10874-10952. The top piece has its top contact (12285,7124), drawn in
 # wl.txt, and (run 9) the arm at the top of row r10, below. The other two pieces touch nothing: no arm
 # (the flank scan below) and five free ends over field, without pad or ring (run 9, a mosaic of the ends).
-M 12285,7265 y12885 w=18
+# Run 13 (2026-12-12): line A is drawn on its metal. In every row it steps 10 px east for master y 10210-10298 (the
+# cell mra_rowm, below, holds one row's piece); these are the pieces outside the rows.
+M 12285,7265 y7273 w=18                   # top end of the drawn line (wl draws it on north to the contact (12285,7124))
+M 12285,9184 y9442 w=18                   # the channel between r3 and r4
+M 12285,10876 y10959 w=18                 # the gap between r6 and r7
+M 12286,12871 y12885 w=18                 # the top piece's end below r10
 N M 12285,9950 cnt_la_a
 # Run 9 (2026-12-11; re-read item R8): the top piece's one connection in the rows is an ARM at the top of row r10.
 # A thin metal leaves line A east along y 12398-12410, lying on the row's top poly row for 90 px, and turns south
@@ -398,10 +417,43 @@ N M 12285,9950 cnt_la_a
 # above has green right across in every other row (px.py col 12372 11931 11963 2: r9). So cnt_la_a is rc0_q_buf.
 M 12285,12404 x12370 y12446 w=12
 @alias rc0_q_buf cnt_la_a
-M 12285,13030 y14965 w=18
+M 12286,13030 y13042 w=18                 # the second piece: free ends y 13030 and y 14965, rows r11-r14 in the cell mra_rowm
+M 12286,14953 y14965 w=18
 N M 12285,14000 cnt_la_b
-M 12285,15010 y16940 w=18
+M 12286,15010 y15016 w=18                 # the third piece: free ends y 15010 and y 16940, rows r15-r18 in the cell
+M 12287,16927 y16940 w=18
 N M 12285,16000 cnt_la_c
+# One row's piece of line A, and the wider part of the chain column's VCC rail (run 13, 2026-12-12), master row r5,
+# y 9915-10403 (one row period and 11 px of overlap, as mra_l123). Placed only here: `ur`'s copies of the cells have
+# their own lines.
+#   Line A: bright body x 12279-12291 down to y ~10198, a diagonal to x 12288-12301 by y ~10210, there to y ~10296,
+#       back to x 12280-12292 by y ~10314 (`tools/mra_strap.py --centres --x0 12262 --x1 12318 --thr 170 r5`, and
+#       `--y0 10186 --y1 10324 r0 r12 r18`: the same in all four rows, both metal shots). Drawn straight until run 13.
+#   The VCC rail x 11893-11941 is about 9 px wider on its west side through the body of each row: its west edge
+#       line is at x 11889-11891 at the row's ends (y 9960, 10380, 10410; and at y 7080 and y 15000) and at
+#       x 11880-11883 for y 10000-10320 (px.py row Y 11868 11900 3 metal,metal1).
+@cell mra_rowm
+M 12285,9915 y10196 12295,10210 y10298 12285,10314 y10403 w=18
+M 11882,9995:11900,10340
+@end
+@inst mra_rowm 0,-2646
+@inst mra_rowm 0,-2169
+@inst mra_rowm 0,-1692
+@inst mra_rowm 0,-1215
+@inst mra_rowm 0,-477
+@inst mra_rowm 0,477
+@inst mra_rowm 0,1040
+@inst mra_rowm 1,1518
+@inst mra_rowm 1,1995
+@inst mra_rowm 1,2472
+@inst mra_rowm 1,3123
+@inst mra_rowm 1,3601
+@inst mra_rowm 1,4077
+@inst mra_rowm 1,4554
+@inst mra_rowm 1,5097
+@inst mra_rowm 1,5574
+@inst mra_rowm 1,6051
+@inst mra_rowm 2,6528
 
 @cell mra_col2 tag=rc5
 @s 30x32
@@ -425,8 +477,18 @@ B 12279,10281:12313,10312                 # buried contact: g1 poly to the inver
 D 12205,10283:12312,10336                 # VSS strip | channel under the q gate | output node y
 P 12227,10270:12251,10343                 # q gate (ends at y 10343, does not reach the line below)
 D 12300,10305:12412,10328                 # load strip: y | channel | VCC box
-P 12315,10276:12375,10338                 # load 2 gate block
-?B 12306,10301:12324,10332                # its tie to the output (position approximate; the corner at 12312-12327 x 10277-10297 is not resolved)
+P 12326,10276:12379,10338                 # load 2 gate block. Run 13: drawn to its outline (px.py row 10293 and row 10318 12296 12394 3
+                                          # metal,metal1,acid1b,acid: poly's orange x 12326-12377, edge lines x 12320-12323 and
+                                          # 12380-12383; on the channel row plain diffusion x 12311-12317 west of it). Drawn
+                                          # x 12315-12375 until then.
+P 12318,10276:12330,10288                 # its stub west along the top (px.py row 10282: orange from x 12314, ONE dark band x 12302-12311
+                                          # west of it; drawn from x 12318, clear of the g1 box above, so that the join is the ?B's)
+?B 12306,10279:12324,10300                # its tie to the output: not resolved (AMB-074), both readings on {}_q_n: a window at the
+                                          # notch (12313-12325 x 10289-10298) on the output bar's north end, or the stub's end on the
+                                          # east ring of the g1 box (B 12279,10281:12313,10312). The box covers both places. Run 13:
+                                          # no other copy of this build of load on the die (findcell.py, clean shot, eight
+                                          # orientations: the 28 known copies 0.85-1.00, nothing else over 0.61). Was
+                                          # ?B 12306,10301:12324,10332 on the plate's old west part until run 13.
 D 12405,10282:12473,10332                 # VCC box under the rail
 C 12433,10305
 N D 12270,10320 {}_q_n
@@ -482,7 +544,9 @@ C 12374,9982
 P 12195,9972:12312,9994
 P 12308,9964:12345,9999                   # pad
 C 12325,9982
-M 12329,9966 y10152 x12340 y10256 w=18    # line B (jogs 11 px right at y 10152)
+M 12329,9966 y10138 x12341 y10256 w=18    # line B (jogs 12 px right at y ~10138, over load 1's tie box: body x 12325-12333 to
+                                          # y ~10124, x 12337-12347 from y ~10148, mra_strap.py --centres --x0 12312 --x1 12362 r5 r12;
+                                          # drawn with the jog at y 10152 until run 13)
 P 12322,10226:12358,10254                 # pad
 C 12337,10240
 P 12350,10231:12470,10248                 # p3 arriving from the right (continues beyond x 12470)
@@ -801,7 +865,8 @@ P 12626,10305:12649,10381                 # gate, ends free at y ~10306 (px.py c
                                           # y 10284, pink to 10292, open field, bright green 110-125/136-164/81-96, y 10296-10304,
                                           # orange poly from y 10306; drawn from y 10300 until run 11)
 D 12610,10319:12690,10349                 # nb | channel | open (mauve) diffusion
-D 12689,10304:12752,10363                 # ... under the rail
+D 12689,10318:12752,10363                 # ... under the rail (north edge line y 10316, pink field north of it: px.py col 12712 10196
+                                          # 10372 4 acid1b,metal1,metal; drawn from y 10304 until run 13)
 D 12750,10320:12776,10353                 # ... and on east under the thin line x 12767-12782 (run 7; undrawn before): a tongue
 D 12774,10340:12802,10352                 # in two steps, to x ~12793 at y 10340-10351 (px.py row 10345 12754 12834 2 and col
                                           # 12786 10300 10372 2 all --r 0 --comp mrarow: clean tan 191-203/171-176/117-133 as the
@@ -1263,5 +1328,10 @@ D 12415,17030:12450,17095                 # the VCC end's taller part (closed at
 D 12321,17024:12338,17052                 # the tie box's floor, one piece with the strip's output end
 B 12316,17019:12343,17048                 # tie box on the row's south edge (outline x 12316-12343, y 17020-17048)
 C 12453,17058 s=26x26                     # VCC end to the feed
-M 12220,17058 x12510 w=42                 # the VCC feed on east, y 17037-17079 (mra's M 11917,17052 x12230 w=28 is its west part)
+M 12220,17064 x12934 w=44                 # the VCC feed on east, y ~17042-17086 (px.py col X 17010 17110 4 metal,metal1,acid1b, X = 12300,
+                                          # 12480, 12560, 12700, 12850; drawn y 17037-17079 and only to x 12510 until run 13). It ends in the
+                                          # trunk below. Nothing under it east of the load: the clean shot is pink and interference
+                                          # green, no tan; eof's poly column x 12733-12756 crosses under it without a pad
+M 12890,17040:12978,17100                 # the rail x 12957 widens at its foot into a trunk x ~12890-12977, which takes the feed and
+                                          # runs on SOUTH through the bottom bus field (seen to y 17340; not drawn beyond y 17100)
 N M 12400,17058 vcc

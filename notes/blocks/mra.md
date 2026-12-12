@@ -63,6 +63,97 @@ Current to run 12 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Stat
 - Full extraction with run 12: 2,454 nets, 5,104 transistors, 0 errors, 0 warnings (one net more than run 11:
   `cnt_bus_c` leaves `ck_a`, the thin line's piece leaves bus line A, `cnt_bus_a` and `cnt_bus_b` become one).
 
+## Run 13 (2026-12-12): the supply metals to the region's edges, and the lines drawn on their metal
+
+Tom Seddon's session (an unattended run), Claude Fable 5.2; written 2026-12-12 06:25 +0000. A batch of five small
+pieces from the Not done list of run 12 (its items 2, 5 and 6): no transistor, no net and no connection changes
+(`tools/t.sh mra sameconn.py 8f59f479` and `.venv/bin/python tools/sameconn.py 8f59f479`: connections identical).
+The survey with every command is `cache/scratch/mra/survey-run13.md` (not committed); images `r13_*.png` there.
+
+### X. Load 2's tie (AMB-074): no other copy of the build on the die; the plate drawn to its outline
+
+- **The search AMB-074 asked for finds nothing.** `tools/t.sh mra findcell.py 12296 10262 12420 10346 --min 0.55
+  --layer acid1b --orient 0,m0,180,m180,90,m90,270,m270 --cell x`: 43 hits, of which the 28 known copies of the
+  cell score 0.85-1.00 (19 at x 12357-12359, 9 at x 3551, `ur`'s) and the best of the rest 0.61. So neither way of
+  settling the tie is open: no copy of the corner lies in the open without line A, and no other load of this build
+  exists. The item stays `?B`, with both readings on `_q_n` (F5 of run 6).
+- **The plate is drawn to its outline** (geometry; the old Not done 6). `px.py row 10282`, `row 10293` and `row 10318
+  12296 12394 3 metal,metal1,acid1b,acid`: on the channel row the poly's orange is x 12326-12377 between edge lines
+  x 12320-12323 and x 12380-12383, with plain diffusion (blue 85-89 in chip 2's metal shot) at x 12311-12317 west
+  of it; on the stub's row (y 10282) the orange begins at x 12314, with one dark band x 12302-12311 west of it and
+  no green in the clean shot there; on the notch's row (y 10293) x 12314-12323 is greenish in the clean shot
+  (105-114/142-147/77-83). Drawn `P 12326,10276:12379,10338` (it was x 12315-12375) and the stub `P 12318,10276:
+  12330,10288` (from x 12318, clear of the g1 box, so that the tie is the `?B`'s alone); the `?B` is moved onto the
+  corner both readings name, `?B 12306,10279:12324,10300` (it was `12306,10301:12324,10332`, on the old plate's west
+  part). Load 2's channel is now 53 long (it was 60).
+
+### Y. The VCC feed runs east into a trunk at the foot of the rail x 12957 (the old Not done 5)
+
+- The feed's metal is y ~17042-17086 (`px.py col X 17010 17110 4 metal,metal1,acid1b`, X = 12300, 12480, 12560,
+  12700, 12850: edge lines y 17034-17038 and 17086-17090) and runs on east from x 12510, where run 8 stopped, to
+  x ~12890. There the rail x 12957 has widened into a trunk x ~12890-12978 (from y ~17040), which takes the feed
+  and runs on south through the bottom bus field over its poly rows (seen to y 17340; views `r13_feed_e.png` 2.2x,
+  `r13_feed_s.png` 2.4x, metal and clean shot, every trace outlined). Drawn `M 12220,17064 x12934 w=44` and the
+  trunk's head `M 12890,17040:12978,17100`; the port is the trunk at y 17100.
+- Nothing under the feed east of `hc_ci`'s load: the clean shot is pink (field) and interference green, with no
+  tan. `eof`'s poly column x 12733-12756 crosses under it: two edge bars of 7 px (x 12730-12736, 12752-12758) with
+  bright metal between in both metal shots and the column's salmon, without a pad, in the clean shot (`px.py row
+  17064 12720 12772 2 metal,metal1,acid1b`). The dark spots on the feed are at different places on the two chips.
+
+### Z. The supply metals north of y 7130, to the region's edge (they ended as ports at y 7130)
+
+Views `r13_top.png` (0.95x), `r13_topl_m.png` (2.9x), `r13_topvcc.png`, `r13_topx.png` (5x) and `r13_topvss.png`
+(four shots); overlay `r13_o_top.png`.
+
+- **The chain column's VCC rail (x 11893-11941) turns west** at y ~7025 as a strap y 6973-7025 (`px.py col 11800
+  6960 7040 3 metal,metal1`: edge lines y 6972 and 7026-7029; rounded east end at x ~11942) and runs on west onto
+  `wl`'s VCC rail x 11605-11655 (`px.py row 7000 11590 11720 5`: metal right through). Drawn to x 11690.
+- **The VSS rail x 12055-12105 turns west** at y ~6938 as a strap y 6887-6938 (`px.py col 11920 6872 6950 3`) and
+  north again at x 11825-11876 (`px.py row 6860 11810 11890 3`), on past y 6820. Drawn to y 6850.
+- **The VCC rail x 12412-12462 runs straight on north** past y 6850 (`px.py col 12437 6850 7134 4 metal,metal1`).
+- **No contact on any of them up there.** The dark dots on the two straps lie at different places in chip 2's and
+  chip 1's metal shot, and the clean shot is plain pink (field) under both straps. The VSS strap passes over `wl`'s
+  poly column x 11977-11993 (the wire of `rc_eq_r7`): the column keeps its width, no pad, no hole in the clean shot;
+  a ring-like spot at (12008,6912) in chip 2 is absent in chip 1. The VSS strap's east end and the rail x 12437 lie
+  over `eof`'s two large diffusions (x 12094-12525) and `wl_h0`'s row: no ring (the rail's column profile has bars
+  only at the edges beneath, y 6930-6942, 6962-6966, 6998, 7082), as `eof` run 76 read them.
+- **The rail x 11893-11941 is about 9 px wider on its west side through the body of every row**: its west edge
+  line is at x 11889-11891 at a row's ends (master y 9960, 10380, 10410; also at y 7080 and y 15000) and at
+  x 11880-11883 for master y 10000-10320 (`px.py row Y 11868 11900 3 metal,metal1`). That is the "rail at
+  x 11882-11936" of run 6; the rail itself is where it was drawn. The wider part is in the new cell `mra_rowm`.
+
+### AA. Lines seen off their drawing and redrawn (the old Not done 6); all the same nets
+
+- **Line A** steps 10 px east in every row: body x 12279-12291 down to master y ~10198, a diagonal to x 12288-12301
+  by y ~10210, there to y ~10296, back by y ~10314 (`tools/mra_strap.py --centres --x0 12262 --x1 12318 --thr 170
+  r5`, and `--y0 10186 --y1 10324 r0 r12 r18`: the same in the four rows, both metal shots). New cell `mra_rowm`
+  (one row's piece of line A and the rail's wider part), 19 copies, with the pieces outside the rows drawn out: the
+  three pieces of line A end where they did (y 7265; 12885; 13030 and 14965; 15010 and 16940).
+- **Line B** jogs at master y ~10138, over load 1's tie box (`mra_strap.py --centres --x0 12312 --x1 12362 r5 r12`:
+  x 12325-12333 to y ~10124, dark y 10130-10142, x 12337-12347 from y ~10148). It was drawn with the jog at y 10152.
+- **The chain column's metal** (`mra_link`, and the five strips drawn out for r3, r6, r10, r14, r18): head y 10160-
+  10172, body x 11958-11972 to y ~10270, x 11970-11982 from y ~10282, 12 px bright (`mra_strap.py --centres --x0
+  11946 --x1 12000 r5 r12`; `r13_rail917.png`). Drawn 16 wide with the jog at y 10276 (it was 22 wide, jog at
+  y 10250). `ur`'s seven copies of `mra_link` change with it (overlay at `sl2`: `r13_o_ur_chain.png`).
+- **The row's vss box under the rail x 12720** has its north edge line at y 10316, with pink field north of it
+  (`px.py col 12712 10196 10372 4 acid1b,metal1,metal`; the same at r12): `D 12689,10318:12752,10363` (from y 10304
+  until now).
+- **Row r10's chain poly west of the array** is y 12902-12925 (`px.py col 11850` and `col 11760 12884 12936 3`):
+  drawn from y 12902 (it was 12897).
+- Left as drawn, within 4 px: the band from R's top to node X (y ~10149-10163, drawn 10153-10166), and the vss
+  band east of the rail x 12720 (edge line y 10201-10207, drawn from y 10205).
+
+### BB. Looked at, nothing to draw
+
+- **The six contacts on `cdp4`'s rail over the loads' VCC diffusion** (run 8, H4): six rings, on the six drawn
+  contacts, in all four shots (`r13_rings.png`, 2.7x). `regs`'s "seven" is a miscount.
+- **The salmon patch on `rc_ci`'s column at y 12548-12596** (run 8, H1): only chip 1's clean shot has it. Both metal
+  shots and chip 2's stripped shot show the same open orange poly along the column on and off the patch (`px.py
+  col 11398 12500 12640 6 metal,metal1,acid1b,acid`); the column lies in a 28 px gap between two bus metals whose
+  protected margins nearly meet (`px.py row 12572 11360 11430 3`). An artefact of that shot (trap 2).
+- **Seen in `ur`, not mine**: at `ur`'s copy `sl2` a bright metal lies where line A lies here (about x 3478-3495,
+  y 9820-9900) and no trace outlines it (`r13_o_ur_ab.png`, one view at 3x). A lead for `ur`'s row.
+
 ## Run 12 (2026-12-12): the wiring outside the rows re-read; bus lines B and C step a track under the vss rail
 
 Tom Seddon's session (an unattended run), Claude Fable 5.2; written 2026-12-12 05:30 +0000. One group: the routing
@@ -1380,17 +1471,18 @@ listed nodes that are internal since the fourth run, is in the history). X,Y is 
 and `hc_ci` are no longer ports: their loads are drawn ("Run 8"); nor is `hsw_ci`, which is `rc_ci` ("Run 9", L). The nineteen
 `_q_buf` rows (P, x 13050-13052, "east into the wiring channel") are gone since run 11: that poly is a stub which ends on
 field at x ~13062 in every row ("Run 11", R). Run 12 (2026-12-12): `cnt_bus_a`'s row is `cnt_bus_b`'s now and `cnt_bus_c` has two
-new rows ("Run 12", U); two rails' north ends are added.
+new rows ("Run 12", U); two rails' north ends are added. Run 13 (2026-12-12): three rails' north ends are at the region's
+edge or where they leave it, and the feed's port is the trunk's ("Run 13", Y and Z).
 
 | Name | Layer | X,Y | Dir | Note |
 |---|---|---|---|---|
-| vcc | M | 11893-11941,7130 | - | VCC rail x 11893-11942 leaves north |
+| vcc | M | 11690,6973-7025 | - | the chain column's VCC rail x 11893-11941 turns west at y ~7025 as a strap y 6973-7025 (run 13); the strap runs on west onto wl's VCC rail x 11605-11655 (metal right through on y 7000) |
 | vcc | M | 12935-12979,7130 | - | wide rail x 12936-12978 leaves north (named vcc: drain of two loads per row) |
-| vcc | M | 12510,17037-17079 | - | VCC feed of the rails (y 17037-17079), on east past hc_ci's load; its branch north at x 12412-12462 is the rail x 12437 (drawn into the feed in run 12) |
+| vcc | M | 12890-12978,17100 | - | the VCC trunk: the rail x 12957 widened at its foot to x 12890-12978, where the feed of the rails (y 17042-17086) joins it (run 13); it runs on south through the bottom bus field (seen to y 17340), not drawn beyond y 17100 |
 | vcc | M | 10548-10592,11925 | - | cdp4's VCC rail over the six contacts of the diffusion of the two loads (run 8): drawn again here for y 11925-12178 only; the rail is cdp4's `M 10570,11480 y13650` |
 | vcc | M | 10548-10592,12178 | - | the same piece, south end |
-| vss | M | 12056-12106,7130 | - | VSS rail x 12055-12105 leaves north |
-| vcc | M | 12412-12462,7130 | - | VCC rail x 12412-12462 leaves north (run 12: drawn to here; it runs on over the three poly rows above r0) |
+| vss | M | 11824-11876,6850 | - | the VSS rail x 12055-12105 turns west at y ~6938 as a strap y 6887-6938 and north again at x 11825-11876 (run 13); it runs on north past y 6820 |
+| vcc | M | 12412-12462,6850 | - | VCC rail x 12412-12462 leaves north (run 13: drawn to the region's edge; no contact between y 6850 and r0) |
 | vss | M | 12696-12744,7140 | - | VSS rail x 12696-12744: eof draws it on north from here (M 12720,6820 y7140) |
 | `rc0` | P | 11690,12448-12470 | out | row r10 only: the bit's line runs on west to a contact (11590,12460) on a metal x 11580-11600 |
 | `cnt_la_a` | M | 12276-12294,7265 | out | drawn top end; the metal runs on to the contact (12285,7124) drawn in wl. It is rc0_q_buf (run 9: the arm at the top of row r10) |

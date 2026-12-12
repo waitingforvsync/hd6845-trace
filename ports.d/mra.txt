@@ -1,13 +1,13 @@
 # Ports of mra (the mid-right array: the counters hc, rc, hsw). First written 2026-11-30 (run 5) from the drawn ends in
 # trace/mra.txt; the prose is the Ports table of notes/blocks/mra.md. Only wires with a definite drawn end.
 # NAME        LAYER  X,Y              DIR  note
-vcc           M      11893-11941,7130   -    VCC rail x 11893-11942 leaves north
+vcc           M      11690,6973-7025    -    the chain column's VCC rail x 11893-11941 turns west at y ~7025 as a strap y 6973-7025 (run 13); the strap runs on west onto wl's VCC rail x 11605-11655 (metal right through on y 7000)
 vcc           M      12935-12979,7130   -    wide rail x 12936-12978 leaves north (named vcc: drain of two loads per row)
-vcc           M      12510,17037-17079  -    VCC feed of the rails (y 17037-17079), on east past hc_ci's load; its branch north at x 12412-12462 is the rail x 12437 (drawn into the feed in run 12)
+vcc           M      12890-12978,17100  -    the VCC trunk: the rail x 12957 widened at its foot to x 12890-12978, where the feed of the rails (y 17042-17086) joins it (run 13); it runs on south through the bottom bus field (seen to y 17340), not drawn beyond y 17100
 vcc           M      10548-10592,11925  -    cdp4's VCC rail over the six contacts of the diffusion of the two loads (run 8): drawn again here for y 11925-12178 only; the rail is cdp4's `M 10570,11480 y13650`
 vcc           M      10548-10592,12178  -    the same piece, south end
-vss           M      12056-12106,7130   -    VSS rail x 12055-12105 leaves north
-vcc           M      12412-12462,7130   -    VCC rail x 12412-12462 leaves north (run 12: drawn to here; it runs on over the three poly rows above r0)
+vss           M      11824-11876,6850   -    the VSS rail x 12055-12105 turns west at y ~6938 as a strap y 6887-6938 and north again at x 11825-11876 (run 13); it runs on north past y 6820
+vcc           M      12412-12462,6850   -    VCC rail x 12412-12462 leaves north (run 13: drawn to the region's edge; no contact between y 6850 and r0)
 vss           M      12696-12744,7140   -    VSS rail x 12696-12744: eof draws it on north from here (M 12720,6820 y7140)
 rc0           P      11690,12448-12470  out  row r10 only: the bit's line runs on west to a contact (11590,12460) on a metal x 11580-11600
 cnt_la_a      M      12276-12294,7265   out  drawn top end; the metal runs on to the contact (12285,7124) drawn in wl. It is rc0_q_buf (run 9: the arm at the top of row r10)
