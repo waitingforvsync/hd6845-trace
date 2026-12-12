@@ -505,9 +505,15 @@ strip (`notes/blocks/lc1.md`, "Run 4"):
   y 8095-8131: the drain's east edge) and one band 19 px wide and 8 rows high at the box's south edge (y 8138-8145,
   88/132/98). **It is the band `lc1` read at the boxes of gates 7 and 8 under this same metal** (`eof_greenw.py 5028 5050
   7840 8030`: y 7878-7885, 17 wide, 94/136/100; y 8008-8015, 18 wide, 91/137/97): the box's floor at its edge (trap 26).
-  `tools/px.py row 8143 5028 5050 2 acid,acid1,acid1b` against rows 8018 and 7886: chip 2's stripped shot 111-137 /
-  76-124 here, 114-141 / 62-113 there; chip 1's fringed shot 149-168 / 106-124 (solid) here, 137-149 / 106-144 there.
-  A contact here would join `lc1_w7170` to `rst_cnt`.
+  **On the band's own rows chip 2's stripped shot is not the same at gate 9 as at gates 7 and 8** (review round 19;
+  the rows first compared here, 8143 against 8018 and 7886, lie off the band): `tools/lc1_mat.py acid rg 5030 5050 2
+  8134 8146 2` gives red minus green -19 to +7 at x 5036-5044, y 8138-8142, where gate 8's band (`... 8004 8018 2`,
+  y 8010-8014) reads +51 to +86 and gate 7's (`... 7874 7888 2`, y 7880-7884) +19 to +64 (gate 7 has such a greenish
+  row too, 4 px south of its band: y 7888, -7 to -14). It is not taken for a contact: `tools/px.py row 8140 5028 5052
+  2 acid,acid1` against rows 8011 and 7881 has chip 1's fringed shot solid at all three (red minus green +51 to +71
+  at x 5036-5044; +47 to +69; +42 to +81), the clean shot's green band is the same at all three, and both metal shots
+  have the two edge lines 20-22 px apart through the rows with no pad. Chip 2's stripped shot alone differs, and it
+  differs from place to place under thin metals (trap 27 (g)). A contact here would join `lc1_w7170` to `rst_cnt`.
 - Dark body in both metal shots (`tools/tl3_thin.py 5030 5048 8067 8160 --thr 176 --min 8`): 10, 11, 12 and 19 px, the
   last two over the box's two outline bars.
 - Drawn `M 5039,8150 y8067 w=16`, centred as `lc1`'s T1 (it was at x 5037); the leg along y 8172 ends at x 5039.
@@ -607,22 +613,36 @@ box, the second box and the tie of the `tl5_inv` copy, in four shots), `r11_ov_c
   the centre 159/131/70, 159/141/77, chip 1's metal shot 139/125/68): the end of the plate's poly in a buried-contact
   box, the mirror image of `tl5_inv`'s tie as `tl5` draws it firm. The tail (x 5774-5792) ends at y 9044 beside the
   box, and the frame's north band (y 9040-9046) runs from x 5774 to x 5818: one outline round the tail's top and the
-  box, field north of it (stripped shot 141-153, plain). **The tail's east edge line (x 5790-5792) reads 23-31 in
-  chip 2's metal shot and 22-33 in its stripped shot south of the box (y 9066-9080) and fades to 49-67 and 43-74 on
-  the box's rows (y 9048-9056).** The control, `tl5`'s inverter 1 (`B 4996,4857:5027,4882`; `lc1_mat.py acid r 4994
-  5050 2 4836 4888 2`): 26-48 beside the box, 49-101 (minimum 52-69) on its rows. Between box and plate chip 2 shows a
-  line, a sliver and a line (y 9058-9069), as at every tie whose box lies north of its plate (trap 28). By structure
-  the tail has no other end and the plate no other tie. Redrawn: the tail `D 5775,9044:5791,9145`, its tongue `D
+  box, field north of it (stripped shot 141-153, plain). **Between the tail and the box's centre there is one dark band
+  and no ground**: `lc1_mat.py metal r 5780 5800 2 9044 9088 2` on the box's rows (y 9048-9056): the tail 92-118 at
+  x 5780, one band x 5786-5792 (49-71), the centre from x 5796 (92-162); the stripped shot: one band x 5790-5794
+  (43-74). A poly's end beside a diffusion's end behind one band of 8-10 px is a tie (trap 42); a tail passing an
+  untied poly would have its edge line, ground and the poly's edge line. **Withdrawn (review round 19): that the tail's
+  east edge line fades beside the box.** The 23-31 and 22-33 first given for "south of the box" are rows y 9066-9070,
+  the corner of the box's own south band. Beside the plate's neck (y 9074-9088) the line (x 5790-5792) reads 51-58 in
+  chip 2's metal shot, 36-44 in its stripped shot and 45-52 in chip 1's metal shot; on the box's rows 49-64, 43-50 and
+  40-54: the same. `tl5`'s inverter 1 (`B 4996,4857:5027,4882`; `lc1_mat.py acid r 4994 5050 2 4836 4888 2`) does fade
+  (26-48 beside, 49-101 on the box's rows; the reviewer: 29-41 against 52-72), so this tie is not shown the way `tl5`'s
+  is. Between box and plate chip 2 shows a line, a sliver and a line (y 9058-9069), as at every tie whose box lies
+  north of its plate (trap 28). By structure the tail has no other end and the plate no other tie, and the output
+  could not rise without it (`lc2_w9125` gates `bc2`'s transistor at (9427,15174)). Redrawn: the tail `D 5775,9044:5791,9145`, its tongue `D
   5786,9047:5808,9058`, the poly's end `P 5793,9040:5820,9066`, `B 5790,9040:5819,9066`. In the open the clean shot
   shows the box dark with a pale dot (72/60/52 at its centre): how that shot renders the build (trap 28).
 - Not seen: the poly through the box's band, and the overlap inside the box. This tie is the weakest of the run's four:
-  its fade is by half (tl5's is by more), and it has no copy of its own build to stand beside it.
+  it rests on the one band, the common outline and the structure, with no fade of the tail's edge line and no copy of
+  its own build to stand beside it.
 - **(c) The second ringed box, (5810-5834, 9157-9180), is not drawn.** `px.py row 9168 5794 5852 2` and `col 5822 9146
   9200 2` in four shots: a frame with a plain centre (clean shot 71/68/50, chip 2's stripped shot 150/151/81, the metal
   shots 151/139/80 and 141/135/78: the tie box's centre reads 72/60/52, 159/141/77, 159/131/70, 139/125/68), poly on
   its west, north and south sides, and on the east the pink of field under the VCC rail's margin (187-194 / 115-118 /
   120-128 from x 5834). It reads as a second buried-contact box on the same poly with no diffusion entering it; if so
-  it joins nothing. What it is for is not known (Not done 3).
+  it joins nothing. **Or it is a notch of field in the poly block** (review round 19): on row 9168 in chip 2's two shots
+  its centre (x 5822-5826: 146-159 / 138-144 / 80-82 and 144-157 / 149-157 / 79-84) has the colour of the ground west of
+  the block (x 5780-5784: 156-160 / 133-139 / 82 and 130-141 / 131-139 / 66), not the poly's (x 5798-5806: 148-154 /
+  98-111 / 50-56) and not quite the tie box's centre (red over green by 28 and 18); its east side is one thin line at
+  the rail's edge. In the clean shot it is dark (77-83 / 71-75), where that ground reads 121-130 / 121-123. Either way
+  nothing enters it (pink field east at x 5836-5848 on rows 9160 and 9168; the line y 9140-9148 unbroken north of it)
+  and the poly passes it on the west, so no connection depends on it. Not drawn (Not done 3).
 
 ## Ports
 
@@ -825,7 +845,7 @@ True after run 11 (2026-12-12). Nothing in the strip is known to be undrawn but 
    `tl4_w4068`. One batch of small cells of the same build (two reviews' worth: three `tl1` ties, then two and the inverter).
 3. **Two boxes seen and not drawn**, neither joining anything that is seen: the box on node D under the west thin metal,
    (5594-5652, 9108-9138) (Ambiguity 9); the second ringed box inside the output's poly block, (5810-5834, 9157-9180)
-   ("Run 11", `ltie`: it reads like the tie box in all four shots, with poly on three sides and field on the fourth).
+   ("Run 11", `ltie` (c): a second box on the poly, or a notch of field in it: nothing enters it either way).
 4. **The diffusion under tracks A, B, C** west of K1's contact column (Ambiguity 13): tan under the three tracks from
    y 8340 to y 8430 (C), 8540 (B) and on south (A); what it joins is not read. A diffusion under track A from y 9083 south
    (review round 14) likewise.
@@ -1355,6 +1375,41 @@ After the fix: `tools/t.sh lc2 sameconn.py ed86acc`: `connections identical`;
 `.venv/bin/python tools/sameconn.py ed86acc`: `connections identical`.
 
 Round 18: no findings that change a connection.
+
+### Run 11's batch (pieces `t1`, `a11`, `utie`, `dtie`, `ltie` and the four removed port lines)
+
+Round 19 (full review of the batch, 2026-12-12 13:07-13:25 +0000, a fresh agent on claude-fable-5-2, commit fc4a29b1,
+changes since c03c8f53; images `cache/scratch/lc2/review-19/`, 20 files). No finding that changes a connection; three
+notes, each checked in the photos by the tracer and taken into the section "Run 11". The trace was not changed after
+the review (`trace/lc2.txt` is as at fc4a29b1; both `sameconn.py c03c8f53` runs: `connections identical`).
+
+1. **`ltie` (b), evidence only: the tail's edge line does not fade beside the box.** The notes' 23-31 / 22-33 were rows
+   y 9066-9070, the corner of the box's south band; beside the neck (y 9074-9084) against the box's rows the line reads
+   51-56 against 55-64 (chip 2 metal), 34-44 against 43-50 (stripped), 45-50 against 46-47 (chip 1 metal); `tl5`'s
+   control 29-41 against 52-72. Confirmed (`lc1_mat.py metal|acid|metal1 r 5780 5800 2 9044 9088 2`); the claim is
+   withdrawn in "Run 11". The reviewer holds the tie on: one top band y 9040-9044 from x 5774 to x 5816 in four shots;
+   one band x 5784-5794 between tail and centre with no room for field (trap 42); the gate's only way out. The box is
+   at (5790-5819, 9040-9066), not at the old place; the transistor list is unchanged (the load 38/36).
+2. **`t1`, notes only: chip 2's stripped shot differs at gate 9.** On the band's rows (y 8138-8142, x 5036-5048) red
+   minus green is -19 to +7; gates 8 and 7 read +45 to +89 on theirs; the notes had compared rows off the band.
+   Confirmed and corrected in "Run 11". Not a contact: chip 1's fringed shot solid at all three, the clean shot's green
+   band the same at all three, both metal shots the same (dim body 84-128, edge lines 20-22 px apart, no pad).
+3. **`ltie` (c), geometry only (nothing is drawn there): the second "box" may be a notch of field**: its centre has the
+   ground's colour in both chip-2 shots. Confirmed on row 9168; both readings are now in "Run 11" and Not done 3.
+   Nothing enters it either way.
+
+Checked and found correct: `ltie` (a) (one line of 8-10 px in line with the strip's south edge outside the poly, poly
+on both sides); `a11` (rows 8907, 9429, 9340 one sequence; no hole or pad; the box joins the arm east); `utie` (one
+band x 5776-5782 in chip 1, none in chip 2, no field; `tla`'s copy the same picture; no hole under `clk_w`); `dtie`
+(saddle 123-144 against 43-98 beside it; the bar continuous, orange at x 5946-5958 in both metal shots; the master
+turned, about 5 px north); `t1` (edge lines 5028 / 5050 on every row in chip 2); the four removed port lines (each
+place inside a drawn wire that goes on; `openports.py`: 0 open; full extraction 0 errors).
+
+Not checked: the poly inside any box; `dtie` in chip 2 (dark there; both metal shots have a heavy band y 8098-8106 on
+the box's north side, as at the master); `tl1`'s own firm copies and `lc1`'s gate E1 tie (the controls of `dtie` and
+`utie` in the notes).
+
+Round 19: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, second batch)
 
