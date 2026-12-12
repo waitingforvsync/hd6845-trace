@@ -862,7 +862,11 @@ in `cache/scratch/lc2/survey.md`.
   box (the output row leaves from the plate, piece `ltie` of run 11), so the poly is a stub, like the one on latch B's
   box.
 - Not seen: the contact itself (the box's centre is under the thin metal; the clean shot is cream there, 146-203 at
-  x 5624-5636, with no hole: run 5's and its reviewer's "no contact of the metal" stands). If the stub were not tied,
+  x 5624-5636, with no hole: run 5's and its reviewer's "no contact of the metal" stands; review round 22: the metal
+  keeps its width, x 5622-5634, over and beside the box, and the box's centre is solid in all three stripped shots
+  against the hole of the metal's own pad (5558,8450)). Over the box's north half the thin metal's centre is dim
+  orange in chip 2's metal shot (`px.py col 5628 9110 9134 4 metal,metal1`: 126-142 / 78-89 / 52-54 on y 9114-9118)
+  and bright in chip 1's (176-207 / 142-187): 8 px, a pass over the box's outline (trap 22), not a break. If the stub were not tied,
   it would be a poly island on node D's edge: no net depends on it either way.
 
 ### Piece `k3g`: the strip x 4818-4838 is a gate (Ambiguity 15 closed)
@@ -872,21 +876,27 @@ No geometry change. Run 9 inferred the channel (N has no other way out); it is n
 - `.venv/bin/python tools/lc1_mat.py metal r 4796 4872 2 8804 8950 4 --r 0` (and `metal1 r`): along the strip the
   rail's metal ends at x 4812; then a line at x 4814-4816, a sliver x 4818-4822 (83-176), a line x 4824-4826 (66-102),
   the body (x 4830-4836: 115-169), a line x 4840-4844 (68-116), and X plain from x 4848 (135-174 at x 4848-4854). The outer two lines
-  are 27 px apart, a gate's length; the middle one is the rail metal's own edge over the poly (at the turned copy the
-  metal reaches 8 px further and that line with it, the outer two staying 27 px apart).
+  are 27 px apart, a gate's length, and the first of them is the rail's edge. **The sliver is open poly, not metal**
+  (review round 22; `tools/t.sh lc2 px.py row 8868 4808 4846 2 metal,metal1`: 111-136 / 76-103 / 30-59 and 130-166 /
+  80-110 / 36-51, orange), so the poly begins at the rail's edge. The middle line is as deep over field as over the
+  channel (66-102 on every row from y 8816 to y 8940) and decides nothing; what it is, is not known (at the turned
+  copy it lies 8 px further from the rail, the outer two staying 27 px apart).
 - **E's two edge lines cross the poly.** Row 8832: dark right across, from under the rail to x 4842 (13-43 on the
   strip in chip 2, 25-67 in chip 1), X plain beyond (93-163 from x 4846). Rows 8900-8904: dark right across the strip
   (19-62; 24-51) and on across X's foot. Between them the body reads 115-169 on every row; south of them, where the
   strip runs over field to its end (rows 8908-8940), no row is dark. A diffusion edge under a poly is such a dip
   (trap 38); a strip lying in a field gap between two diffusions would have E's edge turn at its west flank.
 - **One line on each flank.** E (under the rail's east part) lies against the strip's west line and X against its east
-  line (x 4840-4844, 4-6 px) with no second line and no ground between.
+  line (x 4840-4844, 4-6 px) with no second line and no ground between. The west flank is under the rail's edge, so the
+  metal shots show it only as that one line: there the reading is the clean shot's (review round 22: E tan on y
+  8838-8894 down x 4808, pink north and south of it, no outline east of it before the poly; the east line single on
+  the channel's rows and doubled north of y 8836, where X's edge and the poly's part).
 - **The copies.** `eof`'s `s3` (`lc1_mat.py metal r 4800 4860 2 9600 9692 4 --r 0`, `metal1 r`): dark across on row
   9616 (22-41; 32-46) and row 9684 (27-45; 24-40). The turned copy (`metal r 5052 5112 2 8642 8734 4 --r 0 --rot180`):
   row 8722 (24-54) and rows 8654-8650 (28-52 on the part of the strip that the rail's metal does not cover, x
   5070-5078). `lc3`'s E4 (`metal r 5052 5112 2 9424 9516 4 --r 0 --rot180`): row 9504 (26-62) and row 9432 (23-74).
 - The clean shot's peach on the strip (run 9's doubt) is the rail's protected margin, which covers the strip's west
-  half; chip 2's stripped shot was not read again.
+  half; chip 2's stripped shot was not read again. The copies were read by these profiles, not by overlay.
 
 ### Piece `a3`: `rst_ck`'s metal on latch C's data poly: no contact, one metal (Ambiguities 3 and 5 closed)
 
@@ -904,7 +914,10 @@ and `tl3_w3982`.
   `lc1_mat.py acid rg 6414 6448 2 8116 8184 4 --r 0` and `acid1 rg` (under the metal): chip 1's fringed shot 25-89 at
   every sample of x 6424-6436 from y 8120 to y 8184; chip 2's low only on two patches 4 px wide at the poly's west edge (x 6424-6426: 0-21
   at y 8128-8132, run 3's "paler spot", and 7-16 at y 8144-8148), where chip 1's is solid (37-57). No hole of a
-  contact's size in either, and the metal keeps its width (run 3).
+  contact's size in either, and the metal keeps its width (run 3). **A third pale place in chip 2's stripped shot**
+  (review round 22): a band across the poly at y 8156-8162, red over green by 13-33 at x 6428-6436 (`lc1_mat.py acid rg
+  6424 6440 2 8152 8166 2 --r 0`), which runs on east along the north edge of the horizontal metal: the edge of the
+  metal's ghost, not a hole (chip 1's fringed shot 33-73 on the same samples; no ring in either metal shot).
 - **The line across the east turn is the poly's east edge** (Ambiguity 5). `lc1_mat.py metal r 6424 6470 2 8140 8200 4
   --r 0` (and `metal1 r`): on the turn's rows 8168-8176 the line's minimum is at x 6444 (52-68; 45-69), about 8 px
   wide with bright metal on both sides (183-214 and 166-234 in chip 2); south of the metal, in the open, the poly's
@@ -1812,6 +1825,52 @@ Not checked: poly through any box's band (the standing limit); `ctua` in chip 2 
 `btua`'s box (`eof`'s piece).
 
 Round 21: no findings that change a connection.
+
+### Run 13's batch (pieces `boxd`, `k3g`, `a3`, `a13`)
+
+Round 22 (full review of the batch, 2026-12-12 15:22-15:37 +0000, a fresh agent on claude-fable-5-2, commit 32c7d99a,
+changes since 3fa60834; images `cache/scratch/lc2/review-22/`). Told as most likely wrong: `boxd` (a buried contact
+on node D, or a poly tab on or beside the diffusion, or a box cut off by field; the stub's closed west end; a poly
+leaving north or south; a contact of the thin metal; the `P`'s extent under the metal, from colour only); `k3g` (what
+the dark rows across the strip are; a field strip between E and the poly under the rail's edge; read from matrices
+with no image); `a3` (whether the pad is a fair control; the pale patches at the poly's west edge; the turn); `a13`
+(the green patches, classed from profiles only). The reviewer reported no findings: nothing that changes a
+connection, and no geometry to move. The trace was not changed after the review (`trace/lc2.txt` is as at 32c7d99a;
+`tools/t.sh lc2 sameconn.py 3fa60834`: `connections identical`; `.venv/bin/python tools/sameconn.py 3fa60834`:
+`connections identical`). Three notes, each checked in the photos by the tracer and taken into "Run 13":
+
+1. **`a3`, evidence only: a third pale place in chip 2's stripped shot**, a band across the poly at y 8156-8162 that
+   runs on east along the horizontal metal's north edge; chip 1's fringed shot is solid there and neither metal shot
+   has a ring: the ghost's edge line. Confirmed (`lc1_mat.py acid rg` and `acid1 rg 6424 6440 2 8152 8166 2 --r 0`:
+   13-33 against 33-73).
+2. **`k3g`, a wrong sentence of the write-up**: the sliver x 4818-4822 is open poly (orange in both metal shots), not
+   the rail's metal, so the rail's edge is the line x 4814-4816 and the middle line, as deep over field as over the
+   channel, decides nothing. Confirmed (`px.py row 8868 4808 4846 2 metal,metal1`) and corrected where it stood; the
+   gate does not rest on it.
+3. **`boxd`, evidence only**: chip 2's metal shot is dim orange on the thin metal's centre over the box's north half,
+   chip 1's bright. Confirmed (`px.py col 5628 9110 9134 4 metal,metal1`); recorded.
+
+Checked and found correct (the reviewer's zooms and files: 4-6x, four shots; `boxd_q1.png`, `boxd_ctx.png`,
+`boxd_copy.png`, `k3g_q1.png`, `k3g_q2.png`, `a3_q1.png`, `a3_ov.png`, `a13_green.png`, `a13_vcc.png`). `boxd`: the
+stub is poly (151-165 / 99-124 / 53-57 against ground with blue 78-82), its west end closed, ground beyond in both
+metal shots and chip 2's stripped shot; no poly leaves north or south, in the open or under the metal; the box lies in
+node D (the column's west edge is under the thin metal's west line, no edge crosses rows 3 and 4 at x 5642-5658, the
+rail plain over node D); no contact of the thin metal. `k3g`: bars at y 8830-8836 and y 8900-8906 across the whole
+strip (down x 4833: 31-43, 8 px, poly on both sides); the east line single on the channel's rows (68-93) and doubled
+north of y 8836; E tan on y 8838-8894 with no east outline before the poly; row c ends at x 4797 with pink field to
+x 4814; bars at the three copies (y 9612-9618 / 9682-9688, 8648-8656 / 8718-8726, 9430-9436 / 9502-9508); the
+extraction gives the equation. `a3`: the pad is a fair control (the same poly, the same metal width, a hole in both
+fringed shots); the column solid in chip 1; the west-edge patches lie on the metal's edge; the line at the turn is
+5-6 px at x 6442-6444 with metal on both sides, at the open poly's edge. `a13`: tan under track C at y 8390 and pink
+at y 8450, C's east line the same on field and on diffusion rows, the north and south edge lines cross the gap
+between B and C; both green patches are rims of 6-8 px, the plain areas field against controls; the VCC strip
+grey-khaki with no outline.
+
+Not checked: the buried contact itself under the thin metal (no net depends on it); `k3g`'s copies by overlay
+(column profiles only) and its west flank in the metal shots (the clean shot only); the extraction tools were not
+re-run by the reviewer (the tracer's runs are above).
+
+Round 22: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, second batch)
 
