@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-11 20:26 +0000 |
-| Region | 11700-13040 x 6850-17050; 10500-11700 x 11700-12950 |
-| What | mra run 8: rc_ci followed west and north to its driver, the pair of loads on the VCC diffusion at x 10530-11400, y 11740-12350 (in bw's region), and that pair's other output; then hc_ci, hsw_ci, the ports table |
+| Region | 11700-13040 x 6850-17050; 10500-11700 x 11700-12950; 13040-13065 x 7130-16600 |
+| What | mra run 11: the master row of the counter cell re-read whole (cells of runs 1-4, R71) and reviewed in two halves; the _q_buf poly east of the rail is a stub |
 | Branch | mra |
 | Status | tracing (part merged ea3c832 at 2026-12-12 03:57 +0000) |
