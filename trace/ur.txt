@@ -199,3 +199,83 @@ M 3347,6264 y6384 w=22
 P 3326,6352:3364,6386
 C 3345,6368
 P 3355,6368 x5012 y6900 w=20
+
+# ====================================================================
+# Run 2 (2026-12-12), piece A: the carry-ins of the two counters, each a constant 1 from a depletion load of its
+# own west of the rows, as rc_ci's and hc_ci's are in the mid-right array (notes/blocks/mra.md, "Run 8").
+# The chain poly of the bottom row of each counter (c4l0, sl0) comes down out of the row, shifts about 8 px east
+# at the end of the metal over it, and turns west as a poly row, which runs under the VCC rail x 3110 and the
+# VSS rail x 3021 to x ~2888 and turns north as a column x 2888-2905 into the load's plate.
+
+# --- the load (master: c4l0's; the copy for sl0 is 2472 px south and 1 px east, as mal's cells are: s_load_mos_m.png, s_load_mos_a.png).
+# All of it lies in the open east of the left column's VCC rail (x 2786-2834); read in both metal shots and
+# chip 2's stripped shot (the clean shot is inverted over the tie box: tracing guide, trap 28).
+@cell ur_ciload
+D 2806,8053:2840,8090                     # the VCC diffusion under the rail's east margin: the box of mal's contact (2802,8060)
+                                          # (mal: D 2714,8030:2814,8090) runs on east (px.py col 2826 8020 8120 4 metal,acid1b: clean
+                                          # tan 190-207/164-178 for y 8028-8100; the control row y 8300 is pink, field)
+D 2836,8053:2905,8069                     # ... its open part: outline top y ~8050, east edge x ~2907 down to the step at y ~8069-8075
+D 2836,8053:2889,8104                     # ... and x 2838-2889 down to the plate's top edge (px.py row 8072 2776 2916 4 all four;
+                                          # green in the clean shot, red over green by 18 in chip 2's stripped shot)
+N D 2870,8062 vcc
+D 2840,8100:2862,8245                     # the strip: edge lines x 2833-2839 and 2863-2866 (px.py row 8120 / 8160 / 8175 / 8228),
+                                          # through the plate, closed foot y ~8245 (px.py col 2851 8076 8262 3: plain y 8175-8241)
+P 2819,8113:2888,8165                     # the plate: edge lines y 8106-8112 and 8166-8172 across the strip (col 2851); its west end
+                                          # is under the rail's east edge at x ~2818 (px.py row 8122 / 8132 / 8142 / 8156 2752 2846 4
+                                          # acid1b,metal,metal1: salmon x 2824-2828, field x 2792-2812: 38 px short of mal's poly row)
+P 2868,8113:2888,8200                     # the plate's leg down into the tie box (px.py col 2877 8094 8236 3: orange poly y 8115-8178,
+                                          # ONE dark band y 8181-8190, the box's interior y 8193-8200, its south line y 8202-8211)
+P 2868,8137:2905,8184                     # the wider part: the poly's east edge is x ~2888 down to y ~8136 and x ~2906 from there
+                                          # (row 8120: edge line x 2887-2890; rows 8160, 8175: poly x 2869-2902 without a line)
+P 2888,8137:2905,8546                     # the column south (col 2897: top edge line y 8133-8139; rows 8300, 8400, 8480: edge lines
+                                          # x 2884-2886 and 2906-2908)
+B 2858,8184:2890,8209                     # the tie box, on the strip's east flank (px.py row 8198 2828 2916 2 all four: strip plain
+                                          # x 2842-2852, ONE dark band x 2855-2868 with no ground colour in it, interior x 2868-2880,
+                                          # east line x 2882-2888, the column's poly x 2890-2904)
+D 2850,8188:2880,8205                     # the strip's tongue into the box
+@end
+@inst ur_ciload 1,2472
+
+# --- c4l0: chain poly, lower part, its foot and the row west to the column
+P 3156,8421:3179,8510                     # under the metal (clean shot salmon x 3162-3177 at y 8480)
+P 3168,8500:3188,8546                     # the foot, about 8 px east (px.py row 8515 3144 3202 3: poly x 3171-3186)
+P 2888,8528:3188,8546                     # the row: edge lines y 8524-8528 and 8546-8550 (px.py col 2940 8506 8560 2); open poly
+                                          # x 2890-2990, 3060-3070 and 3150-3186, salmon under the rails (px.py row 8534 2560 3180 10)
+N P 2950,8537 c4l_ci
+# --- sl0: the same; its row is the one larr draws as larr_cin_s0 (`P 2897,11010 x3262 w=24`, with the corner
+# `P 2885,10945:2910,11022` "leaves upward (not followed)"): drawn again here so that this file extracts alone.
+P 3156,10894:3179,10985
+P 3164,10965:3184,11022
+P 2888,10998:3184,11022
+N P 2950,11010 larr_cin_s0
+
+# ====================================================================
+# Piece B: the metal over the chain poly (the mid-right array's "strap": notes/blocks/mra.md, "Run 9", L) is ONE
+# line per counter here too: a thin neck (cell mra_neck) joins each row's strap to the next.
+#   c4l: from a rounded top end over c4l3's H1 blob (y ~6582; tla's pad (3175,6542) of c4l3_co is another metal,
+#        with open poly y 6564-6573 between: px.py col 3176 6528 6600 3) to a plain rounded end at y ~8505 over
+#        c4l0's chain poly: no pad, no ring, no contact. It touches nothing.
+#   sl:  from a rounded top end over sl4's H1 blob (y ~8578) down into the lobe of the VCC line at sl0's foot
+#        (larr: `M 3105,10984:3178,11022`): bright without a bar from y 10966 to 11016 on x 3173 in both metal
+#        shots, where the lobe's own north edge line is at y 10984-10988 on x 3150 (px.py col 3150 / 3168 / 3173 /
+#        3177 10966 11024 2 metal,metal1,acid1b). So this line is on vcc; it has no contact anywhere.
+@inst mra_neck -8807,-3339
+@inst mra_neck -8807,-2862
+@inst mra_neck -8807,-2384
+@inst mra_neck -8807,-1907
+@inst mra_neck -8807,-1343
+@inst mra_neck -8807,-866
+@inst mra_neck -8807,-389
+@inst mra_neck -8807,88
+@inst mra_neck -8807,566
+M 3175,6582 y6652 w=16                    # top piece over c4l3's H1 blob and H2
+M 3185,8259 x3158 y8369 x3171 y8505 w=16  # c4l0's strap (no mra_link in a counter's bottom row)
+M 3175,8578 y8648 w=16                    # top piece over sl4's H1 blob and H2
+M 3185,10732 x3158 y10842 x3171 y11002 w=16   # sl0's strap, into the VCC lobe
+N M 3171,10960 vcc
+@alias c4l3_md c4l2_md
+@alias c4l3_md c4l1_md
+@alias vcc sl4_md
+@alias vcc sl3_md
+@alias vcc sl2_md
+@alias vcc sl1_md
