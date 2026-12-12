@@ -395,3 +395,104 @@ M 3478,8490 y8506 w=18                    # the c4l piece's bottom end
 M 3478,10485 y10502 w=18                  # the sl piece's bottom end
 N M 3478,7300 c4l_la
 N M 3478,9300 sl_la
+
+# ====================================================================
+# Run 4 (2026-12-12), piece D: sl_gab's branch from its foot contact (4087,11005), and piece E: the column it gates,
+# five wide pull-downs east of the sl rows (x 4185-4500, y 8656-10950; none at the c4l rows). notes/blocks/ur.md, "Run 4".
+#
+# Piece D. The foot pad's poly runs on EAST as a row y 10998-11018: under the VCC rail x 4128-4172 and its lobe
+# (eof: M 4128,11040 x4217 w=36; the lobe's north edge line lies on the row's upper half for x 4178-4218, so both
+# metal shots are dark there: px.py row 11007 4100 4250 3 metal,metal1,acid,acid1b; the clean shot is salmon
+# without a line across from x 4121 to 4217), in the open x 4222-4254 (plain poly in both chip-2 shots and chip 1's
+# metal shot; the clean shot's dark ring at (4220-4245, 10995-11012) is the artefact of the 34 px gap between two
+# metals, trap 2: r4_knot.png, 7x), under the metal x 4255-4305 that leaves the band south, and in the open just
+# south of the band to a rounded corner at x ~4535 (eof_tee.py h 10999 11017 4225 4535: no branch). A column
+# x 4510-4531 north under the band (salmon in the clean shot; field at x 4495: px.py col 4495 10935 11000 4 acid1b)
+# to a pad (4518,10879) with a contact; a thin metal y 10877-10889 west (ur_runs.py --h 4424 4530 8 10860-10900)
+# to a corner at x 4432, which is the foot of the gate line of piece E.
+P 4100,10998:4535,11018
+P 4510,10895:4531,11018
+P 4498,10858:4540,10900
+C 4518,10879 s=24x24
+M 4432,10883 x4518 w=13
+# Piece E. The gate line: a thin metal x 4425-4440 from a free top end at y ~8656 (35 px above sl4's pad; bare ground
+# between it and urch's pad (4420,8590)) down to the corner (4432,10883), through a pad with a contact in each sl
+# row. Its footprint in the clean shot is protected without a break from y 8657 to 10900 (bl0_edges.py col 4430
+# 8640 10900 acid1b --half 2; col 4425 9600 10900 --half 1: only pink, tan, the pads' salmon and edge bars).
+# South of each pad it lies on the source box (sl4, sl3: wholly; sl2-sl0: on its east edge x ~4435, so both metal
+# shots show only its west third bright: px.py row 10700 4392 4452 3). No contact but the five pads'.
+M 4432,8658 y10886 w=14
+# The wide metal x 4344-4390: from a free north end at y ~9640 (over sl2's gate row; the row is salmon without a
+# hole under it) south into the band y 10945-10997 (one thin dark line at y ~10947 on its centre line, the edge of
+# the tab beneath: px.py col 4366 10822 10960 3 metal,metal1,acid1b; r4_wjoin.png, 6x). The band runs east into the
+# VSS vertical x 4650-4700 (busl: N M 4672,10630 vss, drawn to y 10700) with no edge line between (r4_band_e.png):
+# not drawn beyond x 4652 (port), so it is on vss by name. Its west end (x 4255-4305) runs on south (port).
+M 4367,9640 y10950 w=46
+M 4255,10971 x4652 w=52
+M 4280,10990 y11040 w=50
+N M 4500,10971 vss
+# The five rows, each read in place (eof_edges.py v/h for the edge lines in the open, bl0_edges.py on the clean shot
+# under the metals; survey.md). One build: a neck of diffusion y 10568-10585 (sl0's coordinates) from the east end
+# of the top arm of the cell's outer diffusion (sl#_q; the cell draws the arm to x 4191), under lc_ck_s's metal and
+# (sl1-sl4) under sl0's bit track, into a strip along the north side of a gate row; the row y 10598-10619 from a
+# rounded west end at x ~4253 (11 px west of the diffusion's edge x 4265) east to its pad on the gate line; the
+# source box south of the row, with a notch at its north-east corner (east of x 4384 it begins at y ~10648, 26 px
+# below the row, so the pad lies on field). W 119, L 21.
+# --- sl4 (dy -1908)
+D 4185,8660:4268,8677                 # neck from the cell's arm (sl4_q)
+D [ 4265,8660 4278,8660 4290,8671 4384,8671 4384,8744 4265,8744 ]   # strip | gate | top of the box
+P 4254,8690:4414,8711                 # gate row
+P 4412,8686:4452,8728                 # pad
+C 4432,8706 s=24x24
+D 4265,8740:4452,9016                 # source box
+# --- sl3 (dy -1432)
+D 4185,9136:4268,9153                 # neck from the cell's arm (sl3_q)
+D [ 4265,9136 4278,9136 4290,9147 4384,9147 4384,9220 4265,9220 ]   # strip | gate | top of the box
+P 4254,9166:4414,9187                 # gate row
+P 4412,9162:4452,9204                 # pad
+C 4432,9182 s=24x24
+D 4265,9216:4452,9493                 # source box
+# --- sl2 (dy -954)
+D 4185,9614:4268,9631                 # neck from the cell's arm (sl2_q)
+D [ 4265,9614 4278,9614 4290,9625 4384,9625 4384,9698 4265,9698 ]   # strip | gate | top of the box
+P 4254,9644:4414,9665                 # gate row
+P 4412,9640:4452,9682                 # pad
+C 4432,9660 s=24x24
+D 4265,9694:4435,9972                 # source box
+# --- sl1 (dy -476)
+D 4185,10092:4268,10109                 # neck from the cell's arm (sl1_q)
+D [ 4265,10092 4278,10092 4290,10103 4384,10103 4384,10176 4265,10176 ]   # strip | gate | top of the box
+P 4254,10122:4414,10143                 # gate row
+P 4412,10118:4452,10160                 # pad
+C 4432,10138 s=24x24
+D 4265,10172:4435,10448                 # source box
+# --- sl0 (dy 0)
+D 4185,10568:4268,10585                 # neck from the cell's arm (sl0_q)
+D [ 4265,10568 4278,10568 4290,10579 4384,10579 4384,10652 4265,10652 ]   # strip | gate | top of the box
+P 4254,10598:4414,10619                 # gate row
+P 4412,10594:4452,10636                 # pad
+C 4432,10614 s=24x24
+D 4265,10648:4435,10924                 # source box
+# --- the sources' way to VSS. sl2, sl1, sl0: seven contacts each on the wide metal, the last on a tab of the box
+#     south of its bottom edge (rings in both metal shots, pits in the clean shot: r4_o_box_sl0/1/2.png).
+D 4338,9968:4398,9994
+D 4338,10444:4398,10470
+D 4338,10920:4398,10946
+C 4366,9706 4366,9751 4366,9796 4366,9841 4366,9883 4366,9928 4366,9970 s=28x26
+C 4366,10184 4366,10229 4366,10274 4366,10319 4366,10361 4366,10406 4366,10448 s=28x26
+C 4366,10660 4366,10705 4366,10750 4366,10795 4366,10837 4366,10882 4366,10924 s=28x26
+#     sl4 and sl3 have no metal of their own: each box runs on south as a tail under the gate line (to y ~9120 /
+#     ~9597, field from there to the next row's pad: pink under the metal), turns east by a neck into a side box
+#     under track A (lc1_w7170's metal x 4466-4484: lc2, eof; no contact: textmap.py 4452 9076 4502 9256 3 --acid,
+#     the metal keeps its width and the clean shot is plain tan), and the side box's foot joins the next row's box
+#     below that row's pad by a second neck (r4_link3.png, r4_link2.png, 7x four shots: in the 26 px gap between the
+#     two metals the ground is diffusion between the box's top edge line and the side box's bottom edge line, field
+#     above). So sl4's source reaches VSS through sl3's box, and sl3's through sl2's.
+D 4420,9012:4452,9120                 # sl4: tail under the gate line
+D 4448,9085:4460,9120                 # neck east
+D 4457,9085:4497,9248                 # side box under track A
+D 4448,9218:4460,9248                 # neck west into sl3's box
+D 4420,9490:4452,9597                 # sl3: tail
+D 4448,9565:4460,9597
+D 4457,9565:4497,9725                 # side box under track A
+D 4432,9696:4460,9725                 # neck west into sl2's box

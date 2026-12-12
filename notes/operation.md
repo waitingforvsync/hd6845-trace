@@ -137,9 +137,12 @@ The 5-bit counter's pass-gate line `sl_gab` is the reset copy `rst_b` (`notes/bl
 wire runs east to a thin metal y 6717 that `lc1`'s metal of `rst_b` joins at a T (5300,6717), and on to
 `busl`'s and `cdp2`'s wire `cdp2_w6845`; firm for the wire, the T's west arm read in chip 1): `_m` of
 each bit is pulled to vss in reset here too. The same net runs on from `cdp2`'s pad (7878,8315) into `cdp3`'s
-gate cluster beside row A ("Run 121"), which is not drawn: what `rst_b` gates there is open. And at the foot of
-the counter the line does not end on its contact (4087,11005): the contact's poly runs on east and north to a
-pad at about (4518,10878) (`notes/blocks/ur.md`, "Run 3", E; seen, not drawn: open).
+gate cluster beside row A ("Run 121"), which is not drawn: what `rst_b` gates there is open. At the foot of
+the counter the line runs on from its contact (4087,11005), east and north to a thin metal east of the sl rows
+that gates **five wide pull-downs, one per bit, from the slave node `sl#_q` to vss** (`notes/blocks/ur.md`,
+"Run 4", 2026-12-12; traced; `vss` there is by name, from a band that runs into `busl`'s VSS
+vertical over 245 px that are not drawn: marked). So in reset both nodes of each bit of the scan line counter
+are pulled low; the VSYNC width counter `c4l` has no such column, only the pull-down of `_m`.
 
 **For `sl` the line's source is traced too** (`notes/blocks/tla.md`, "Run 13", 2026-11-28): the poly that
 feeds `sl_l3`'s pad (3757,6410) from the west runs 1,050 px, under the VCC link and a VSS rail without a

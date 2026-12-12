@@ -5,3 +5,4 @@
 2262,6719:2837,7729  logic  clock generator of the scan line and VSYNC width counters | second copy of the row counter's generator: two non-overlapping clocks from one step pulse lc_step, which comes from the left-centre logic
 2806,8053:2905,8245  logic  carry-in load of the VSYNC width counter | one depletion load (ur_ciload) whose tied gate and source are the poly column x 2888-2905 and row y 8528-8546 to c4l0's chain poly: c4l_ci, a constant 1
 2807,10525:2906,10717  logic  carry-in load of the scan line counter | the same load 2472 px south: larr_cin_s0, a constant 1, the carry into sl0 and into the row s0 of the counter below (larr)
+4245,8656:4500,10950  logic  reset pull-downs of the scan line counter | five wide transistors (W 119), one per bit, gate rst_b (the counter's pass-gate line sl_gab run on from its foot): each pulls the bit's slave node sl#_q to vss in reset; the VSYNC width counter has none
