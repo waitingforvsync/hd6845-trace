@@ -10,7 +10,7 @@ south bundle; no transistor). 40 transistors in this file's own drawing (4 in th
 drawing, 18 in B0).
 Run 3 read stage B0's five uncertain diffusions at their own place, as `lc2` run 12 read the cell's: four are firm
 and the fifth (a second strip of K3's load) is not there and is removed; no net changed, and B0's four equations are
-firm. The texts of runs 1-2b are at the end of the file ("Record: the status texts of runs 1-2b").
+firm (review round 6: no findings that change a connection). The texts of runs 1-2b are at the end of the file ("Record: the status texts of runs 1-2b").
 
 ## The counter: order of the stages (traced)
 
@@ -310,7 +310,7 @@ The class by colour is weaker here than at the master (+21.1): +15.9 lies betwee
 in four shots. Not seen: the strip's own edges against the two polys beside it, and what lies under the ringed box
 at the head of the long poly (`lc2`'s Ambiguity 16 (b)).
 
-### Piece `k3g`: the strip x 5075-5095 is a gate here too (read, no geometry)
+### Piece `k3g`: K3's gate strip is a gate here too (read; the strip redrawn x 5072-5093 after review round 6, it was x 5075-5095)
 
 `lc2` run 13 read K3's channel at the cell's four placements; here: `.venv/bin/python tools/lc1_mat.py metal r 5041
 5117 2 10167 10313 4 --r 0 --rot180` (and `metal1 r`). E's two edge lines cross the strip: rows 10283-10287 are dark
@@ -465,8 +465,10 @@ in `trace/lc3.txt`; `tools/openports.py --prefix lc3`: no open end.
 2. Standing notes on stage B0, as at the cell (`lc2`'s Ambiguities 14 and 16 (b)): what lies under the ringed box at
    the head of K4's long poly is not seen, as at every buried contact; the two outlined shapes east of the west rail
    (the strip west of K2's tongue, the ringed end of the gate of K1's third pull-down) are taken as field.
-3. Geometry noted and left (same nets): at B0 the VCC box's outline and the poly's edge beside K3's load are 8 px
-   apart, 15 at the master ("Run 3", `k3s`); the rail's metal covers the west third of K3's gate strip (`k3g`).
+3. Geometry noted (same nets): at B0 the VCC box's outline and the poly's edge beside K3's load are 8 px apart, 15
+   at the master ("Run 3", `k3s`); the rail's metal covers the west third of K3's gate strip (`k3g`). Review round 6's
+   two remarks (the strip's place, the tie box's north side) are fixed here; the cell `lc2_ff` has the same tie box
+   drawn 9 px past its frame (`lc2`'s file).
 4. R41 names this strip for the gate pair's two thin metals (x 5626, x 5756), which `eof` run 85 re-read
    (Corrections of 2026-12-01, below). The thin metals of stages E4 and B0 are the cell's own lines, drawn plain as
    in `lc2_ff`; they were not re-read by trap 27's last paragraph here.
@@ -600,6 +602,55 @@ For the fixes: `tools/t.sh lc3 sameconn.py a9f60e4` ends `connections identical`
 `.venv/bin/python tools/sameconn.py a9f60e4` ends `connections identical`.
 
 Round 5: no findings that change a connection.
+
+### Run 3's batch (pieces `col`, `k3s`, `k4s`, `k3g` and the old Not done 3-5)
+
+Round 6 (run 3, Fable; full review of the batch, one reviewer; 2026-12-12 16:23 +0000; commit before the round 0dc7cd1b; images in
+`cache/scratch/lc3/review-6/`, 20 used). Told to suspect: whether the neck under the clear's row exists at all (if
+field, the transistor of `lc2_w8907` is not there), a line across the strip east of the output box, the bands
+between the gate rows west of the rail, where the row ends; at `k3s` that outline and poly edge are 8 px apart and
+read in chip 1's stripped shots alone; at `k4s` an edge line across either end of the 14 px strip; at `k3g` the two
+edge lines across the poly and both flanks, the rail's metal covering the strip's west third; under the rails a
+contact or diffusion read as field, and anything undrawn.
+
+What it checked (2.7x to 6x in the four shots; `tools/lc1_mat.py` single pixels in both metal shots and chip 2's
+stripped shot; `tools/eof_band.py` and `tools/eof_edgepair.py` re-run with the same figures; the extraction and
+`sameconn.py ccf4ed9b`): `col`: the x 4700 line dark on every row y 10007-10301 in both metal shots, with an outline
+corner at (4697,10003); no edge across rows 1, 2, a or b between x 4705 and the rail; the x 4738 line y 10127-10178,
+the output node's south edge turned south, field east of it (clean shot pink at x 4755-4761, y 10144); the strip
+x 4730-4734 bright on every row y 10097-10145 in three shots; the band y 10184-10190 plain to the rail; the row ends
+at about x 4756 with ground between its end and the VSS box's outline (x 4764-4768) in chip 1's two stripped shots,
+no contact hole. `k3s`: in both chip-1 stripped shots the box's tan ends at x 4972-4976 on rows 10283-10301 and runs
+to x 4984 on rows 10250-10268; the line between plate and block (y 10272-10279) is a single edge in both metal
+shots. `k4s`: the strip bright on every row y 10081-10156 in three shots; the channel's own edge lines under the
+plate (x 5007, x 5036) run on as the strip's two edges. `k3g`: both edge lines (y 10212-10215, y 10281-10287) cross
+the open part of the poly in both metal shots; X against a single line, and salmon, one line, tan E on the rail's
+side in the clean shot. The old Not done: nothing undrawn in x 5470-5810, y 10090-10410; the patches at E4, W3, B0's
+top and E4's foot: metal whole, no ring, no outline of their own; three one-chip blemishes that are not features
+(chip 2's metal shot (4768,9968); chip 1 (5108,10180); chip 1's metal shot (5635,10387)).
+
+Findings, both geometry only, neither in the round's diff, both confirmed and fixed:
+
+1. K3's gate strip `P 5075,10174:5095,10305`: its edge lines are at x 5068 and x 5095 in three shots. Confirmed
+   (`tools/t.sh lc3 px.py row 10250 5056 5104 2 metal,metal1`: minima at x 5068 and x 5096, chip 1 x 5068 and x 5094).
+   Now `P 5072,10174:5093,10305`, inside the two lines.
+2. The tie box of K3's load, `B 5015,10281:5050,10316`: the frame's north line is at about y 10290. Confirmed
+   (`px.py col 5032 10262 10322 2 all`: the strip's edge y 10272-10278, poly y 10282-10288, the frame's line y
+   10290-10300, the interior y 10302-10310, the south line y 10312-10318). Now `B 5015,10290:5050,10316`, and the
+   diffusion under it from the frame (`D 5017,10292:5071,10312`, was from y 10283). The cell `lc2_ff` draws its box
+   the same 9 px past the frame (the master: `px.py col 4881 8797 8853 2 metal,metal1`, frame y 8817-8827, box drawn
+   to y 8836): passed on in the handoff, not changed here.
+
+`tools/t.sh lc3 sameconn.py 0dc7cd1b`: `connections identical`. `.venv/bin/python tools/sameconn.py 0dc7cd1b`:
+`connections identical` (2,449 nets, 5,108 transistors, 0 errors, 0 warnings before and after). Overlay
+`r3_ov_fix.png` (4x).
+
+Not checked by the reviewer: what lies under the west rail's own edge line (x 4750-4754) in the metal shots (the
+clean shot alone has tan through it); `k3s` in chip 2's stripped shot (only the rail's etch line there); the clean
+shot in the open at `col` and `k4s` (dark or inverted, not used); the patch at (4780,9186) (in `lc2`'s strip);
+`tools/unsure.py` (run by the tracer: "Run 3").
+
+Round 6: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 

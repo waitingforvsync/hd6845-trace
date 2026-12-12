@@ -200,18 +200,18 @@ P 5161,10237:5253,10262   # row d; under the rail it steps down ...
 P 5124,10227:5167,10253   # ... and ends at x 4789 in a plain end cap (round 12: no hook)
 #N M 5265,10317 lc2_w8475
 # the strip and X
-P 5075,10174:5095,10305   # the vertical poly strip; it ends at y 8943 (round 12) ...
+P 5072,10174:5093,10305   # the vertical poly strip; it ends at y 10174 (the master's y 8943, round 12) ... (review round 6: its edge lines are x 5068 and x 5095 in both metal shots; it was drawn x 5075-5095)
 P 5037,10172:5095,10192   # ... and leaves by an arm east, under the output's thin metal (no contact), to the ringed box at the head of gate K4's load (K4's section)
 #N P 5085,10187 lc2_w8692
 D 5065,10217:5103,10279   # the diffusion under it, from E to X
 D 5047,10217:5071,10312   # X
-D 5017,10283:5071,10312   # ... and under the tie box
+D 5017,10292:5071,10312   # ... and under the tie box (review round 6: from the frame's north line; it was drawn from y 10283)
 # (run 3: no second strip of the load under the poly west of the tie box, as at the cell's four placements (lc2 run 12): the VCC box's east
 # outline, x 4982-4988, is closed along y 10277-10309 in both chip-1 stripped shots and open only along the plate's strip, y 10249-10271;
 # the uncertain D 4981,10281:5019,10312 is removed)
 # load: one poly: tie box, the plate over the strip y 8846-8868, and the pad (4882,8890) of a thin metal that runs south
 P 4988,10279:5047,10314
-B 5015,10281:5050,10316
+B 5015,10290:5050,10316                     # (review round 6: the frame's north line is y 10290-10300, px.py col 5032 10262 10322 2 all; the box was drawn from y 10281, over 9 px of the poly between the strip's edge and the frame)
 P 4988,10241:5045,10281
 D 4981,10249:5051,10271
 D 4928,10232:4983,10312
