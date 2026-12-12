@@ -1,21 +1,21 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-12T17:17:00+00:00",
+ "generated": "2026-12-12T18:10:29+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 25112,
+ "responses": 25272,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-12T17:16:35.360000+00:00",
- "total_cost": 3593.05,
- "review_cost": 1279.24,
+ "last": "2026-12-12T18:10:07.181000+00:00",
+ "total_cost": 3618.68,
+ "review_cost": 1290.75,
  "tokens": {
-  "input": 50994,
-  "output": 32618949,
-  "cache_write_5m": 43204400,
-  "cache_write_1h": 54874425,
-  "cache_read": 5126125988
+  "input": 51316,
+  "output": 32858927,
+  "cache_write_5m": 43541909,
+  "cache_write_1h": 55218773,
+  "cache_read": 5161808021
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -23,8 +23,8 @@
    "responses": 1329
   },
   "claude-fable-5-2": {
-   "cost": 3489.65,
-   "responses": 23780
+   "cost": 3515.27,
+   "responses": 23940
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -41,12 +41,12 @@
    }
   },
   "(coordination)": {
-   "cost": 571.17,
+   "cost": 574.14,
    "review_cost": 14.17,
-   "responses": 4842,
+   "responses": 4859,
    "models": {
     "claude-opus-5-5": 1329,
-    "claude-fable-5-2": 3511,
+    "claude-fable-5-2": 3528,
     "<synthetic>": 2
    }
   },
@@ -139,6 +139,14 @@
     "claude-fable-5-2": 478
    }
   },
+  "amr": {
+   "cost": 42.56,
+   "review_cost": 20.75,
+   "responses": 284,
+   "models": {
+    "claude-fable-5-2": 284
+   }
+  },
   "dlat": {
    "cost": 38.47,
    "review_cost": 19.07,
@@ -166,14 +174,6 @@
   "tl6": {
    "cost": 20.15,
    "review_cost": 10.35,
-   "responses": 141,
-   "models": {
-    "claude-fable-5-2": 141
-   }
-  },
-  "amr": {
-   "cost": 19.9,
-   "review_cost": 9.25,
    "responses": 141,
    "models": {
     "claude-fable-5-2": 141
@@ -247,6 +247,6 @@
   "2026-11-30": 9.3,
   "2026-12-05": 470.85,
   "2026-12-11": 48.17,
-  "2026-12-12": 409.64
+  "2026-12-12": 435.26
  }
 }
