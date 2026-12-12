@@ -1,12 +1,12 @@
 # ur: upper rows of the left array (x 2918-4240, y 6543-10924): two more counters
 
 First traced 2026-11-16 (serial work). Trace: `trace/ur.txt` (the counter cell is `trace/mra.txt`'s, the clock
-generator's cell `trace/wl.txt`'s). Views: `cache/scratch/ur/`. Tools: `tools/ur_strap.py` (run 2), `tools/ur_runs.py` (run 3), `tools/ur_colmap.py` (run 4).
+generator's cell `trace/wl.txt`'s). Views: `cache/scratch/ur/`. Tools: `tools/ur_strap.py` (run 2), `tools/ur_runs.py` (run 3), `tools/ur_colmap.py` (run 4), `tools/ur_rowlayer.py` and `tools/ur_rowgaps.py` (run 5).
 
 ## Status
 
-(Rewritten 2026-12-12, run 4. The sections below this and Not done are the record, oldest first; the newest are
-"Run 2", "Run 3" and "Run 4" at the end.)
+(Rewritten 2026-12-12, run 5. The sections below this and Not done are the record, oldest first; the newest are
+"Run 2" to "Run 5" at the end.)
 
 The nine rows are **nine copies of the counter bit cell of the mid-right array** (`trace/mra.txt`,
 `notes/blocks/mra.md`), placed by `@inst`, with their supply rails and through-lines drawn:
@@ -38,41 +38,43 @@ their pass-gate line (`rst_c`, `sl_gab` = `rst_b`).
   the cell's top arm. So in reset both nodes of each bit of `sl` are pulled low: `sl#_m` by the cell's own
   pass-gate (as in `c4l` and the mid-right counters) and `sl#_q` by this column. There is no such column at the
   c4l rows.
+- **The pull-downs' `vss` is traced** (run 5, "Run 5" below): the band below the column runs into the VSS vertical
+  x 4645-4695, drawn from `busl`'s foot; and the strip of diffusion from `sl4`'s box runs north under track A into
+  a tongue of `lc2`'s `vss` box.
+- **The rails' ends are read** (run 5). The VCC rail x 3630 has no metal north of y ~6585 and none south of
+  y ~10897: it is fed only from its foot, an arm west into the top of `larr`'s rail C. The VSS band below `sl0`
+  (y 10930-10978) is one metal from `larr`'s rail D to the rail x 3913. The rails x 3021, 3110 and 3283 (drawn at
+  x 3274 until run 5) run on south into `larr`'s.
+- **The five poly rows from the left column and over the top of the counters are poly, each without a break**
+  (run 5: R44 and R50 for this block), and the nine copies' contacts lie where the cell puts them (R34).
 - A ports file (`ports.d/ur.txt`), with the nine outputs since run 3.
 
 Extraction (`tools/t.sh ur netlist.py`): 0 errors. Not traced: Not done, below.
 
 ## Not done
 
-(What is left, most useful first. Coordinates in metal-shot pixels.)
+(What is left, most useful first. Coordinates in metal-shot pixels. Rewritten 2026-12-12, run 5.)
 
-1. **The VSS path of run 4's column beyond the drawn band**: the band y 10945-10997 is drawn to x 4652 and named
-   `vss` there because it runs, without an edge line, into the vertical metal x 4650-4700 that `busl` has as `vss`
-   down to y 10700 (`N M 4672,10630 vss`); the vertical between y 10700 and 10945 is drawn by no package (`larr`'s
-   region), and the band's west end (x 4255-4305) runs on south of y 11040 undrawn. So is the strip of diffusion
-   under track A north of y 8640 (x 4459-4494, to y ~8340) with the wide diffusion it joins there (top edge
-   y ~8343, a tongue x 4437-4580, y 8343-8540 that no package draws, on east into `lc2`'s `vss`
-   `D 4588,8354:4756,8424`): `urch`'s channel. Ports for all three. Geometry only,
-   seen and left: `sl1`'s source box has a cut south-west corner and `sl0`'s south-east corner ends at y ~10912.
-2. **Top ends, R44**: the poly row y 6445-6465 (slave clock, `P 3560,6445:4205,6465`) is seen in every open stretch
-   from x 3665 to the pad (4212,6455) in the metal shot (`s_top_m.png`); under the rails it is not checked in the
-   clean shot. The row y 6510-6530 east of the pad (3968,6520) is seen to x 4255. Not checked: dark spots on the
-   VSS rail x 3913 at about (3912,6368), (3912,6408), (3905,6443), (3905,6510), a small ring at (3917,8508) on
-   the same rail in the channel, and the rail's shape at y 8555-8605 (`r3_chan.png`). The VCC rail x 3630 is still
-   drawn from y 6330 (no metal north of about y 6570).
-3. **The rails' south ends** (all drawn to y 10920 or so, not read): the VSS band below `sl0` (`eof` draws its east
-   part, `M 3895,10990 x4022 w=48`): from x ~3650 to ~3860 it is y ~10950-10975 with a second strip y ~10928-10945
-   above it from x ~3650 to ~3845 (one metal over an edge, or two: not read; `r3_bot_m.png`), legs south at
-   x 3650-3700 and x 3995-4045; the foot of the VCC rail x 3630 turns west (x 3487-3605, y 10854-10896) into
-   `larr`'s VCC line x 3480-3530. `tools/bd1_audit.py 2900 6300 4260 11100 --only ur` lists the undrawn metal:
-   (3582-3599, 10872-10892), (3091-3106, 10942-10961), (3849-3883, 10933-10976).
-4. **Re-read items that name this block**: R34 (two or three contacts of each copy by `tools/textmap.py`), R50
-   (the poly rows from the left column: y 6268-6290, 6355-6380, 6445-6465, 6490-6510), R71 (legs drawn as ending
-   free: the cell's are `mra`'s; run 4 found one that does not end, the top arm's east end in the sl rows), R63
-   (the thin line over each row's `mgate` box: `mra`'s cell `mra_thin`, which this block places in eight rows; in
-   the c4l rows the line is `sl_gab`).
-5. Geometry from `tla`'s run 14, not edited: the slave clock's poly column `P 2686,6455 y6580 w=20` lies about
-   14 px east of its drawing; the rails x 3021 and x 3274 are 5-10 px off at y 6565-6575.
+1. **R63 for this block**: the thin line's stretch over each row's `mgate` box (`mra`'s cell `mra_thin`; here
+   x 3956-3976, the box at (3948-3975, 10047-10068 + the row's dy); in the c4l rows the line is `sl_gab`, in the
+   sl rows a spur of `vss`). Nine stretches, drawn plain. A first look at `sl3`'s (run 5:
+   `tools/eof_edgepair.py 3955 3973 9168 9214 --rows`): the west line is found on 44 of 47 rows in chip 1 and the
+   east line on 21, none of them on the box's rows y 9176-9199: the case of trap 27 (b), which wants the clean
+   shot's controls and a copy with no metal. Best taken after `mra` has read its master's stretch, with that as the
+   control.
+2. **R71 for this block**: the cell's legs are `mra`'s (its master is re-read there). Of this block's own geometry
+   nothing is drawn as a leg ending free beside a diffusion; run 4 found the one end of the cell that does not
+   end here (the top arm's east end in the sl rows). Not looked at in place: the same arm's east end in the four
+   c4l rows beyond what `r4_mos9a.png` showed (no neck, `urch`'s channel east of it).
+3. **`larr`'s side of this block's south edge** (not this package's): rail H (x 4259-4301), on which the
+   pull-downs' band ends in the west, and the VSS vertical x 4645-4695 south of y 11030 run into an undrawn gate
+   group of `larr` at x 4200-4720, y 11040-11260 (contacts on the vertical at about (4665,11065) and (4662,11130));
+   `larr` draws its rail A from y 10900 at x 2955-3003, where the metal north of y ~10985 is this block's rail
+   (x 2997-3045): geometry only.
+4. Seen and left, geometry only: `sl1`'s source box has a cut south-west corner and `sl0`'s south-east corner ends
+   at y ~10912; the VSS band's top edge east of x 3845 lies about 5 px lower than drawn; `lc2`'s `vss` box
+   (`D 4588,8354:4756,8424`) is drawn inside the clean shot's green, and its outline in the metal shots is
+   y ~8343-8430.
 
 ## How it was found
 
@@ -537,13 +539,124 @@ master node `sl#_m` is by the cell's own pass-gate.
 - **The neck's join with the cell's arm** at x 4185-4200 lies under the gap between the VCC rail x 4150 and
   `lc_ck_s`'s metal; the arm's own east end is `mra`'s cell (R71 for that cell).
 
+## Run 5 (2026-12-12): the supply paths that were by name, the rails' ends, three re-reads
+
+2026-12-12 10:10 +0000. A batch of four wiring pieces and re-reads; no transistor and no new name. Result:
+`tools/t.sh ur sameconn.py` and `.venv/bin/python tools/sameconn.py` against the commit before (7082e38) both end
+`connections identical` (supplies are joined by name), and the full extraction's supplies have fewer separate
+pieces: `vss` 160 -> 158, `vcc` 114 -> 113. The claim was extended for the three places outside the block's
+region (`larr`'s and `urch`'s). Views `cache/scratch/ur/r5_*.png`.
+
+### A. The VSS vertical x 4645-4695 (the pull-downs' band is on `vss` by geometry)
+
+One metal from `busl`'s foot (its polygon ends at y 10700; `N M 4672,10630 vss`) south past the band
+y 10945-10997, which runs into its west side. `tools/t.sh ur tl5_tracks.py v 4675 10600 11500`: metal in both chips
+without a break from y 10600 to 11041. `px.py col 4652 10930 11040 6 metal,metal1,acid1b` (the junction's column):
+bright in both chips across the band's rows, but for chip 2's blot at y 10942-10954 and chip 1's corner at
+y 10996-11002. Three shots at 2.6x (`r5_a1.png`): no edge line between the band and the vertical in either chip;
+the dots on the metal lie at different places on the two chips; the clean shot under all of it is pink and
+grey-khaki field with no feature. Drawn to y 11030, a port: it runs on south into an undrawn unit of `larr`
+(a contact at about (4665,11065), where the two-chip test loses the metal for 43 px).
+
+The band's west end (x 4255-4305, run 4's port at y 11040) is `larr`'s **rail H** (x 4259-4301 in
+`trace/larr.txt`'s header): `tl5_tracks.py v 4280 10990 13000` has metal to y 13000 at least. `larr` does not
+draw it yet; the port stays.
+
+### C. The diffusion under track A north of y 8640: a tongue of `lc2`'s `vss` box
+
+The strip (x 4459-4494; run 4 drew it from `sl4`'s neck to y 8640) runs north into the foot of a **tongue
+x 4440-4527, y 8430-8538**, the south part of a **wide diffusion x 4440-4598 and on east, y 8344-8430**, which is
+one diffusion with `lc2`'s `vss` box (`D 4588,8354:4756,8424`). It lies under three vertical metals (track A
+x 4466-4486, `lc1_w7170`; a second x 4510-4526; a third x 4554-4568) and in the gaps between them.
+
+- Under the metals, clean shot (`px.py col 4476|4518|4562 8318 8560 6 metal,acid1b`): flat tan
+  (196-203/171-182/132-139) from y ~8346 down to y ~8428 under the third, to y ~8536 under the second, and without
+  an end under track A; pink (field) north of y 8343 under all three and south of those ends. Metal bright down
+  each centre line; no hole, no pit: no contact.
+- In the gaps (x 4448-4460, 4492-4504, 4536-4548) the clean shot has only the dark bar of a gap between two
+  protected margins (trap 2), which says nothing. What says diffusion: both metal shots are plain there with no
+  edge line but the metals' own (`px.py row 8390 4420 4620 4 metal,metal1,acid1b,acid`), red over green by 22-25
+  where the field north and south of the diffusion in the same gaps has 11-14; and chip 2's stripped shot is red
+  over green by 5 to 25 on the diffusion's rows and -1 to -17 on the field's (`px.py col 4456|4499|4543 8300 8600 8
+  all`; the third gap is the weakest: +5 against -6). The field in the same gap, above and below, is the control.
+- East: no edge line between the third metal's own (x 4572-4576) and the open bright green of `lc2`'s box
+  (row 8390, x 4576-4620: plain 171-175/131-137/88-93 in chip 2). The clean shot's rounded dark outline at x ~4583
+  is the edge of the metal's protected margin.
+- Outline: west edge x ~4440 (dark x 4434-4446 with the edge of the thin metal x 4424-4432, which lies on field
+  west of it: clean shot pink); top y ~8343, with a tab up to y ~8331 under track A (the edge line is 12 px higher
+  there in chip 2's metal shot and in the clean shot); the tongue's east edge x ~4527, under the second metal's
+  east margin (the metal looks 10 px narrow there in chip 2; field in the gap east of it: green in the clean shot,
+  `px.py row 8480 4436 4540 3 all`); foot y ~8538, below it field in the gaps and under the second metal
+  (`px.py row 8545 4436 4540 3 all`) and the strip alone under track A. No poly crosses it. `r5_c1c.png`,
+  `r5_c1m.png` (2.1x, every package outlined), `r5_c2.png` (3.6x, two shots, with the drawing).
+
+So `sl4`'s source box reaches `vss` two ways: south through `sl3`'s and `sl2`'s boxes (run 4) and north through
+this tongue.
+
+### D. The rails' south ends
+
+- **The VSS band below `sl0`** is one metal y ~10930-10978 from `larr`'s rail D (x 3648-3697) to the rail x 3913.
+  Its north 15 px lie on the poly row `sl0_nx` (y 10925-10945): the dark line along y ~10947 is the row's south
+  edge under the metal, 6 px wide, with metal on both sides in both chips; the clean shot is protected right
+  across (salmon on the row, grey-khaki under the band's middle, pink at its south margin:
+  `px.py col 3740|3800 10908 10992 3 metal,metal1,acid1b`). `tl5_tracks.py h 10962 3600 4080`: metal in both chips
+  from x 3653 to 3938; `h 10934 3560 3900`: from x 3689 to 3880 (the top edge east of x 3845 is a few px lower:
+  `px.py row 10940 3830 3945 5`, metal to the rail at y 10940). No contact: the dots on it are chip 2's only.
+  `r5_d2.png`, `r5_d4.png`.
+- **The VCC rail x 3630 ends at y ~10897**, below its last contact (3620,10870), and its foot runs **west as an
+  arm into the top of `larr`'s rail C** (x 3482-3528): y ~10853-10896 east of x 3524, y ~10870-10896 west of it.
+  `tl5_tracks.py v 3630 10860 11010`: no metal from y 10892 on. `tl5_tracks.py h 10874|10884 3450 3615 --half 2`:
+  metal in both chips from x 3507/3484 to 3597, the rest to the rail being its contact's dark box;
+  `v 3485 10840 10930 --half 2` and `v 3503 10800 11010`: metal from y 10878 on south with one bar of 9 px at
+  y 10896-10905, the south edge of the cell's diffusion beneath (the clean shot has that outline there; a break is
+  25 px in both chips). The poly and diffusion under the arm are the cell's, with no contact under it.
+  `r5_d5.png` (4x, three shots). **This arm is the rail's only supply** (E, below).
+- The rails x 3021 (vss), x 3110 (vcc) and x 3283 (vss) run on south past y 10920 into `larr`'s rail A, rail B and
+  trunk, which `larr` draws from y 10900 (`tl5_tracks.py v X 10860 11010`: edge bars of 7-14 px only in both).
+- Geometry corrected, connections the same: the rail drawn at x 3274 is x 3260-3308 (`px.py row` at y 7000 ...
+  10890; `mra`'s master rail `M 12090 w=52` is x 3283 here): drawn at x 3283; the slave clock's poly column is
+  x 2690-2710 (`px.py row 6490|6540|6570 2664 2724 4 metal,acid1b`), drawn 14 px west before (`tla` run 13).
+
+### E. The top ends, and three re-read items for this block
+
+- **The VCC rail x 3630 has no metal north of y ~6585** (`tl5_tracks.py v 3630|3612|3648 6320 6640`; R44): a plain
+  squared top end with bare ground north of it in both metal shots and nothing joining from a side (`r5_e4.png`,
+  4x three shots; `r5_e1.png`). Drawn from y 6588 (from y 6330 before). No contact lay under the removed stretch.
+- **The dark spots on the VSS rail x 3913** at about (3912,6368), (3915,6405), (3905,6443), (3905,6508) and the ring
+  at (3915,8506) are on chip 2 only; chip 1 has spots of its own at other places ((3922,6430), (3918,8522)), and
+  the clean shot under the rail is pink field and the two poly rows, plain (`r5_e2.png`, 4x four shots;
+  `r5_e3.png`). Not contacts.
+- **R44, the rows drawn between pads from a survey view**: each is poly without a break in the clean shot
+  (`tools/ur_rowgaps.py X0 X1 Y ...`, which lists what `tools/tl5_tracks.py rows` does not class as poly: only
+  stretches of 6-10 px where a metal's edge crosses): the slave clock's row on y 6453-6455 from x 2700 to the pad
+  (4212,6455); `sl_gab`'s row on y 6518-6520 from the pad (3968,6520) to x 4262; `lc_step`'s two rows (y 6278-6280,
+  x 2434-3326; y 6366-6368, x 3366-5004); the master clock's row (y 6498-6500, x 2736-3566).
+- **R50, poly or diffusion**: `tools/ur_rowlayer.py Y X0 X1` reads each row's open stretches in both metal shots
+  and the clean shot. All five rows read poly on every open stretch (chip 2 blue 45-64, chip 1 green 50-99, clean
+  shot red-brown; 144 to 1,048 px of open row each; one stretch of 12 px at `lc_step`'s corner, x 4986-4994, is
+  not classed: it lies under the edge of a horizontal metal and is salmon in the clean shot), like the control row (`tla`'s y 6411, firm poly), and unlike
+  the control diffusion (`lc2`'s box on y 8390: chip 2 blue 86, chip 1 green 116, clean shot green).
+- **R34, the copies' contacts**: `tools/dbus_localmatch.py` with a 64 px square round four contacts of the master
+  cell ((11765,10137), (12240,10254), (12629,10271), (12896,10035)) at each of the nine placements, in both metal
+  shots: the best offset is within 2 px of the placement in x and in y at all 72 (scores 0.78-0.97). The
+  copies are rigid and not mirrored; what differs per row (the through-lines, line A, the necks) was read in place
+  in runs 2-4.
+
+### Ambiguities
+
+- The tongue's gaps are read from the metal shots and chip 2's stripped shot, not from the clean shot (C). If a
+  gap were field, the diffusion would be cut into strips under the metals; the strip under track A would still
+  reach the wide part, which is cut from `lc2`'s box only if the third gap or the open stretch east of it were
+  field.
+- That the vertical and `larr`'s rail H are `vss` further south is `busl`'s and `larr`'s reading.
+
 ## Ports
 
 `ports.d/ur.txt` (first written in run 2). In prose:
 
 | Net | Where | Dir | What |
 |---|---|---|---|
-| `vss`, `vcc` | M, the rails' north ends: x 3021, 3110, 3274 at y 6560; x 3913, 4150 at y 6330 | - | `tla`'s links and `tl3`'s legs take over |
+| `vss`, `vcc` | M, the rails' north ends: x 3021, 3110, 3283 at y 6560; x 3913, 4150 at y 6330 | - | `tla`'s links and `tl3`'s legs take over |
 | `vss` | M 3889-3937, 10975 | - | the rail x 3913 in the wide band y 10930-10975 |
 | `vcc` | D (2806, 8053-8090) and (2807, 10525-10562) | - | the two loads' drains: one diffusion with `mal`'s contact boxes under the rail x 2786-2834 |
 | `vcc` | M 3105-3178, 10984 | - | the sl rows' chain metal into `larr`'s VCC lobe |
@@ -556,12 +669,15 @@ master node `sl#_m` is by the cell's own pass-gate.
 | `larr_cin_s0` | P 3184, 10998-11022 | out | the constant 1 of `sl0`'s load, on east as `larr`'s row into its row s0 |
 | `c4l3` ... `c4l0`, `sl4` ... `sl0` | P 4245, the cell's output row: y 6578-6599, 7055-7076, 7533-7554, 8010-8031, 8574-8595, 9051-9072, 9528-9549, 10005-10026, 10483-10504 | out | the nine bits (run 3: listed; `urch` draws each on from x 4244) |
 | `vss` | M 3968-3984, 10975 | - | run 3: the sl rows' thin line into the VSS band (`eof`'s port (3971,10960)) |
-| `vss` | M 4652, 10945-10997 | - | run 4: the band below the column of pull-downs, into the vertical x 4650-4700 (`busl`: `vss`, drawn to y 10700; y 10700-10945 undrawn) |
-| `vss` | M 4255-4305, 11040 | - | run 4: the band's west end runs on south (undrawn) |
-| `vss` | D 4457-4497, 8640 | - | run 4 (round 3): the strip under track A from `sl4`'s box runs on north to a wide diffusion that is `lc2`'s `vss` (undrawn between) |
+| `vss` | M 4646-4694, 11030 | - | run 5: the VSS vertical east of the band (`busl`'s foot at y 10700; the band joins its west side) runs on south into `larr`'s undrawn unit |
+| `vss` | M 4255-4305, 11040 | - | run 4: the band's west end runs on south: `larr`'s rail H (undrawn) |
+| `vss` | M 3660, 10932-10978 | - | run 5: the VSS band below `sl0` into `larr`'s rail D |
+| `vcc` | M 3482-3528, 10910 | - | run 5: the foot arm of the VCC rail x 3630 into `larr`'s rail C: the rail's only supply |
+| `vss`, `vcc`, `vss` | M 2997-3045, 3086-3134, 3258-3308 at y 10920 | - | run 5: the rails x 3021, 3110, 3283 run on into `larr`'s rail A, rail B and trunk |
 
-Not listed: the metal of the pad (3968,6410) (`rcs_thin_e`: `tl3`'s and `busl`'s ports), the rails' south ends at
-y 10920 and the VCC rail x 3630's north end (Not done 2, 3).
+Not listed: the metal of the pad (3968,6410) (`rcs_thin_e`: `tl3`'s and `busl`'s ports). The VCC rail x 3630 has no
+north port: its metal begins at y ~6585 (run 5). Gone in run 5: `vss` M (4652, 10945-10997) and `vss` D (4457-4497,
+8640), both drawn through.
 
 ## Review
 
