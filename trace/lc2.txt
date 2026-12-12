@@ -517,7 +517,7 @@ N P 4900,8298 lc2_w8298
 # y 8493-8515, row 2, the output node y 8539-8564.
 @cell lc2_ff
 D 4752,8440:4800,8566
-?D 4702,8444:4756,8540                      # the column seems to run on west of the rail to x 4702 (chip-2 stripped: diffusion-like above row 1, mixed between the rows): uncertain; it only widens the two channels
+D 4702,8444:4756,8540                       # the column runs on west of the rail to its own edge line at x 4700 (run 12: that line is unbroken y 8444-8751 in all four shots, field west of it; read at all four placements)
 P 4634,8459:4664,8490                       # row 1's pad, on the thin metal x 4641-4655
 C 4648,8474
 M 4648,8468 y8700 w=14                      # that thin metal south, through K2's row a's pad (on south: gate K3's section)
@@ -561,16 +561,18 @@ B 4828,8553:4868,8589
 P 4873,8588:4897,8656
 P 4817,8630:4876,8658                       # round 11: its west end is at x 4817 (a poly stripe x 4817-4826 beside the tongue)
 # K1's fourth pull-down (a clear): the row from track B's pad (4517,8604) crosses the column west of the rail between
-# K1's output box and K2's VSS node, and ends at x 4758. The column there is drawn uncertain (as above).
+# K1's output box and K2's VSS node, and ends at x 4756. The column is a neck there, x 4702-4737 (run 12: its east edge
+# line x 4738 runs y 8567-8615; it joins K1's output node by a strip east of the output box, x 4729-4735, and the row
+# ends 18 px past it over field).
 P 4530,8596:4756,8612
 N P 4640,8604 lc2_w8907
-?D 4702,8570:4740,8634
+D 4702,8564:4738,8634
 # K2, under the west rail (railprof.py 4756 4768 8590 8950): VSS node y 8594-8638 (contact (4783,8605)), row a
 # y 8639-8660, a node, row b y 8681-8703, the output node y 8704-8747
 D 4764,8594:4800,8630
 C 4783,8605
 D 4752,8618:4788,8741
-?D 4702,8630:4756,8712                      # as in K1: the column seems to run on west of the rail; uncertain, only widens the channels
+D 4702,8630:4756,8712                       # as in K1: the column runs on west of the rail to the edge line x 4700 (run 12)
 P 4634,8632:4666,8662                       # row a's pad, on the thin metal x 4641-4655 (lc2_w8475)
 C 4648,8647
 P 4660,8637:4800,8660                       # row a
@@ -626,7 +628,8 @@ N P 4828,8930 lc2_w8692
 D 4810,8838:4848,8900                       # the diffusion under it, from E to X
 D 4842,8805:4866,8900                       # X
 D 4842,8805:4896,8834                       # ... and under the tie box
-?D 4894,8805:4932,8836                      # the poly east of the tie box is as red as the plate below (clean shot; px.py col 4912): a second strip of the load, uncertain (it only strengthens the load)
+# (run 12: no second strip of the load under the poly east of the tie box: the VCC box's west outline is closed along
+# y 8807-8837 in both chip-1 stripped shots and open only along the plate's strip, at all four placements; removed)
 # load: one poly: tie box, the plate over the strip y 8846-8868, and the pad (4882,8890) of a thin metal that runs south
 P 4866,8803:4925,8838
 B 4863,8801:4898,8836
@@ -674,7 +677,7 @@ P 4735,9133:4825,9152
 # diffusion strip runs SOUTH between the pad box and that poly to the load's plate (round 14)
 D 4750,8956:4900,8972
 D 4884,8924:4902,8972
-?D 4886,8970:4900,9020                      # the strip beside the pad box: 14 px between two poly edges (uniform down its length in all four shots; tan in the clean shot at its east side): uncertain
+D 4886,8970:4900,9020                       # the strip beside the pad box, between two poly edges (run 12: one bright strip x 4888-4898 from T's band to the open diffusion above the plate with no line across at either end, four shots, four placements)
 D 4878,9018:4900,9104                       # ... and on under the plate to the VCC open diffusion
 P 4904,8925:4926,9100                       # the gate poly: over FIELD from the ringed box south (round 14) ...
 P 4857,9040:4926,9098                       # ... to the load's plate, one poly with it (round 15: its west edge is x 4857)
