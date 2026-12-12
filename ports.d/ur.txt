@@ -30,5 +30,5 @@ sl3           P      4245,9051-9072   out  the bit's line, east into urch's chan
 sl2           P      4245,9528-9549   out  the bit's line, east into urch's channel (urch: P 4244,...)
 sl1           P      4245,10005-10026   out  the bit's line, east into urch's channel (urch: P 4244,...)
 sl0           P      4245,10483-10504   out  the bit's line, east into urch's channel (urch: P 4244,...)
-vss           M      3968-3984,10975  -    run 3: the thin line of the sl rows (x 3960-3984, top end y ~8590) runs into the wide VSS band below sl0 (eof: M 3895,10990 x4022 w=48; eof's port vss M 3971,10960)
+vss           M      3968-3984,10975  -    run 3: the thin line of the sl rows (x 3960-3984, top end y ~8578) runs into the wide VSS band below sl0 (eof: M 3895,10990 x4022 w=48; eof's port vss M 3971,10960)
 sl_gab        P      4108,10997-11015 ?    run 3: the poly of the foot contact (4087,11005) leaves the pad east: a row y ~10998-11017 under the VCC rail x 4150, seen on to x ~4532 where it turns north to a pad with a contact at about (4518,10878); not drawn (the stretch x 4178-4222 is not read)

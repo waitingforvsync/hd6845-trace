@@ -401,13 +401,15 @@ position and the thin line have none in any row (the same bars in the sl rows as
 
 ### C. Two lines of the sl rows that were not drawn
 
-- **`sl_l2`, the L2 position in `sl4`-`sl1`: touches nothing.** A rounded top end at y ~8581, below `sl_l3`'s
+- **`sl_l2`, the L2 position in `sl4`-`sl1`: touches nothing.** A rounded top end at y ~8577 (review round 2; first drawn at 8581), below `sl_l3`'s
   horizontal (`px.py col 3760 8540 8600 3 metal,metal1,acid1b`: the horizontal to y 8548, bare ground y 8555-8570,
   green in the clean shot, a dark end line y 8573-8579, bright metal from y 8585); the cell's shape through four
   rows; a plain end at y ~10500 at `sl0`'s top (`px.py col 3760 10480 10512 3`: metal to y ~10498, salmon poly
   under its margin to 10504, open field from 10507; no pad: `r3_sl0_l123.png`). No contact (the cell has none on
   L2). Like `mra`'s `cnt_l2_a`..`c`.
-- **The thin line's position in `sl4`-`sl0`: a spur of `vss`.** A plain top end at y ~8590, below `sl4`'s top poly
+- **The thin line's position in `sl4`-`sl0`: a spur of `vss`.** A plain top end at y ~8578 (review round 2: the clean shot is
+  protected from y 8574 at x 3976 and chip 1 yellowish at y 8580-8584; y 8585-8590 is a bar over an edge beneath; first
+  drawn at 8590), below `sl4`'s top poly
   row (`px.py col 3977 8540 8610 3`: `sl_gab`'s horizontal to y 8548, open poly y 8561-8570 (chip 2 147/111/44),
   dark y 8573-8588, bright metal from y ~8592); the cell's shape through all five rows; at `sl0`'s foot **it runs
   into the wide VSS band** (`eof`: `M 3895,10990 x4022 w=48`, y 10966-11014; `eof`'s port "`vss` M 3971,10960: an
@@ -497,3 +499,42 @@ The two geometry and comment fixes above are the round's only changes (`tools/t.
 connections identical).
 
 Round 1: no findings that change a connection.
+
+Round 2 (2026-12-12, run 3; a full review of the batch of four wiring pieces, "Run 3" A-D, at commit 793d1ea6; one
+reviewer, about 31 images in `cache/scratch/ur/review-2/`). Told to suspect: the join of the sl rows' thin line to
+the VSS band (chip 1's blot); the two free top ends at (3759,8581) and (3976,8590) and `sl_l2`'s south end (a pad, a
+contact, a join to the horizontals above); the channel (`c4l_l3`'s and `rst_c`'s ends against the corners of
+`sl_l3` and `sl_gab`, a T or contact on the horizontals); `sl_gab`'s pad (3968,6520) (trap 16); that L1 and `sl_l3`
+end on their pads in `sl0`; any row off the cell's shape, any contact or arm in the sl rows. No finding that changes
+a connection. Two geometry notes:
+
+1. **The top ends of the two new lines in `sl4`** were drawn low: the thin line's at y 8590 where the metal begins at
+   about y 8576 (clean shot protected pink at x 3976 for y 8574-8582 against open green at x 3999; chip 1 yellowish
+   at y 8580-8584; y 8586-8590 an edge bar), `sl_l2`'s at y 8581 where it is about y 8574. Still two nets with the
+   horizontals above: open poly (thin line) and bare ground (`sl_l2`) at y 8556-8570. Checked (`px.py col 3977 8540
+   8610 3`, `px.py col 3760 8568 8590 2 metal,metal1,acid1b`: edge line y 8572-8580, protected from y 8572) and
+   redrawn from y 8578 and y 8577. Geometry only.
+2. The undrawn wide metal (3697-3889, 10930-10977), which joins the VSS rail's foot to `larr`'s rail D: Not done 3
+   has it. No change.
+
+Checked and found correct (4-6x, two or three shots, profiles and text maps): the foot join (no dark row between
+line and band in either chip; chip 2 bright across the full width; chip 1's blot at x 3960-3974, y 10948-10956
+with bright metal at x 3976-3984 beside it; clean shot pink throughout; the band's edge line stops where the line
+enters); `sl_l2`'s two free ends (bare ground y 8556-8570 in three shots; no pad, ring or hole at y ~10499); the
+channel (bare ground y 8512-8526 between each end and the corner below it, chip 2 167/142/85 like the controls; no
+T, ring or hole on either horizontal); `sl_gab`'s pad (a south ring of 12-14 px against 10-12 on L1's pad, the
+protected pink continuous into the line, no other metal near) and the other four top ends; `sl0` (bare ground
+south of L1's pad in three shots; open orange poly south of `sl_l3`'s pad where `sl1` has metal on the same poly;
+`sl_gab` to its contact (4087,11005)); the rows (bright-run centres on the cells' centre lines every 4 px in both
+chips in all nine rows, `tools/ur_strap.py`'s bars the same in all rows, no undrawn metal on the lines by the
+audit; overlays viewed for `c4l3`, `sl4`, `sl0`, the other six rows checked numerically); the extraction's nets as
+claimed. Single-chip blemishes that are not breaks: chip 1, L1 dim for about 38 px at (3690-3712, 8053-8092) and
+the clean shot green under intact metal at (4091-4109, 8712-8772) and (4084-4099, 7978-7993), a blot at the thin
+line's `sl1` foot; chip 2, the thin line dark at (3958-3972, 10700-10714). Not checked: `tools/unsure.py` (the
+diff has no `?` item); the cell's own pass-overs (the thin line over the `mgate` box and the two bars at each row's
+foot) beyond comparing the rows (R63).
+
+The fix of note 1 is the round's only change: `tools/t.sh ur sameconn.py 793d1ea6`: connections identical;
+`.venv/bin/python tools/sameconn.py 793d1ea6`: connections identical.
+
+Round 2: no findings that change a connection.

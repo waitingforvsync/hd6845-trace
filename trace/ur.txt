@@ -161,13 +161,13 @@ M 3758,6396 y6580 w=14
 M 3759,8490 y8540 x3803 y8578 w=14        # the channel
 M 3803,8572 y8671 3779,8693 y8980 3803,8996 y9060 w=14   # sl4 (the cell's L3, drawn out)
 M 3803,10481 y10580 3779,10602 y10692 w=14   # sl0: the diagonal, the body, the end on the pad (no metal below y ~10697)
-# The L2 position in the sl rows: a piece of its own, not drawn until run 3. A rounded top end at y ~8581, 30 px
+# The L2 position in the sl rows: a piece of its own, not drawn until run 3. A rounded top end at y ~8577, 30 px
 # south of sl_l3's horizontal (px.py col 3760 8540 8600 3 metal,metal1,acid1b: bare ground y 8555-8570, green in the
-# clean shot; bright metal from y 8585), through sl4-sl1 with the cell's shape, and a plain end at y ~10500 at
+# clean shot; bright metal from y 8585; its end line y 8572-8580), through sl4-sl1 with the cell's shape, and a plain end at y ~10500 at
 # sl0's top (px.py col 3760 10480 10512 3: metal to y ~10498, no pad). No contact (the cell has none on L2; the same
 # bars in the sl rows as in the c4l rows: tools/ur_strap.py --min 8 --x0 12531 --x1 12576 --y0 9915 --y1 10403 --thr
 # 170). It touches nothing, like the mid-right array's cnt_l2_a..c.
-M 3759,8581 y8635 3736,8657 y9004 3759,9020 y9060 w=14   # sl4, from its top end
+M 3759,8577 y8635 3736,8657 y9004 3759,9020 y9060 w=14   # sl4, from its top end (review round 2: y ~8574-8578; drawn from y 8581 before)
 M 3759,10485 y10499 w=14                  # the end below sl1's foot
 N M 3736,9700 sl_l2
 P 3740,6393:3776,6428
@@ -208,7 +208,7 @@ M 3975,6520 y6578 w=16
 M 3976,8483 y8539 x4085 y8578 w=14        # the channel
 M 4085,10960 y11019 w=14                  # from sl0's foot to the contact
 # The thin line's position in the sl rows: a piece of its own, not drawn until run 3, and it is on VSS. A plain top end
-# at y ~8590 below sl4's top poly row (px.py col 3977 8540 8610 3 metal,metal1,acid1b: sl_gab's horizontal to y 8548,
+# at y ~8578 below sl4's top poly row (px.py col 3977 8540 8610 3 metal,metal1,acid1b: sl_gab's horizontal to y 8548,
 # open poly y 8561-8570, metal from y ~8592), through all five rows with the cell's shape (tools/ur_strap.py --min 8
 # --x0 12760 --x1 12792 --y0 9915 --y1 10403 --thr 170: the same bars in all nine rows), and at sl0's foot it runs
 # into the wide VSS band (eof: M 3895,10990 x4022 w=48, y 10966-11014; eof's port "vss M 3971,10960: an arm north
@@ -217,7 +217,9 @@ M 4085,10960 y11019 w=14                  # from sl0's foot to the contact
 # (R 196-237) from y 10948 to 10980 (the line is at x 3976-3984 after the cell's step east at y 10946-10958; chip 1
 # has a blot at x 3964-3972, y 10950-10956); the clean shot's protected pink runs from y 10932 to 10976 without a
 # bar (view r3_thinfoot.png, 6x, three shots). No contact in the rows (the cell has none on this line).
-M 3976,8590 y8633 3964,8651 y8807 3968,8817 y9037 3976,9049 y9053 w=16   # sl4, from its top end (mra_thin's shape)
+M 3976,8578 y8633 3964,8651 y8807 3968,8817 y9037 3976,9049 y9053 w=16   # sl4, from its top end (mra_thin's shape); review round 2: the end is
+                                          # at y ~8576-8580 (clean shot protected from y 8574 at x 3976, chip 1 yellowish at y 8580-8584; y 8585-8590 is a bar
+                                          # over an edge beneath), drawn from y 8590 before; open poly y 8556-8570 between it and sl_gab's horizontal
 M 3976,10955 y10975 w=16                  # sl0's foot, into the band
 N M 3964,9700 vss
 P 3950,6503:3988,6538
