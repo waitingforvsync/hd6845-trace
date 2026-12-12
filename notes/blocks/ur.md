@@ -634,7 +634,7 @@ The fix of note 1 is the round's only change: `tools/t.sh ur sameconn.py 793d1ea
 Round 2: no findings that change a connection.
 
 Round 3 (2026-12-12, run 4; a full review of the gate group "Run 4", D and E, at commit 6ee12fbe; one reviewer,
-about 30 images in `cache/scratch/ur/review-3/`). Told to suspect: the four necks in the gap between the gate line
+23 images in `cache/scratch/ur/review-3/`). Told to suspect: the four necks in the gap between the gate line
 and track A, the side boxes (diffusion, no contact to the track) and any other way out of `sl4`'s and `sl3`'s
 boxes; the wide metal's join with the band at (4366,10947) and the band's east end; the neck's join with the
 cell's arm at x 4185-4200 in all five rows; the stretch x 4178-4254 of `sl_gab`'s row; the corner (4432,10883) (a

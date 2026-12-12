@@ -140,7 +140,7 @@ each bit is pulled to vss in reset here too. The same net runs on from `cdp2`'s 
 gate cluster beside row A ("Run 121"), which is not drawn: what `rst_b` gates there is open. At the foot of
 the counter the line runs on from its contact (4087,11005), east and north to a thin metal east of the sl rows
 that gates **five wide pull-downs, one per bit, from the slave node `sl#_q` to vss** (`notes/blocks/ur.md`,
-"Run 4", 2026-12-12; traced; `vss` there is by name, from a band that runs into `busl`'s VSS
+"Run 4", 2026-12-12; traced, review round 3; `vss` there is by name, from a band that runs into `busl`'s VSS
 vertical over 245 px that are not drawn: marked). So in reset both nodes of each bit of the scan line counter
 are pulled low; the VSYNC width counter `c4l` has no such column, only the pull-down of `_m`.
 
