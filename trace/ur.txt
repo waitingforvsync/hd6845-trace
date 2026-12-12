@@ -97,6 +97,11 @@ N M 4150,7300 vcc
 # (y 8440-8660) and through sl0 (y 10440-11030), and with tools/bd1_audit.py for the rows between; views at 2.5-6x.
 # What is drawn out, not by a cell: the pieces above c4l3 and in the channel, and the rows sl4 and sl0, where
 # lines begin and end.
+# Run 6 (2026-12-12): where these lines cross the cell's boxes (the thin line over mgate's box and over the tie box
+# at the row's foot, L3 over _nx_n's box, line A over _q_buf's neck, the L2 position along its diffusion edge) each
+# stretch is re-read in every row here (re-read item R63: tools/mra_rows_edgepair.py --ur, tools/mra_rows_px.py,
+# tools/eof_greenw.py, tools/ur_rows_grid.py; notes "Run 6"): pass-overs, no contact, no pad; plain M as the cells
+# draw them. Not seen in any shot: the metal inside a box's own outline bars (12-16 px).
 @inst mra_l123 -8807,-3339
 @inst mra_l123 -8807,-2862
 @inst mra_l123 -8807,-2384

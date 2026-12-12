@@ -1,12 +1,12 @@
 # ur: upper rows of the left array (x 2918-4240, y 6543-10924): two more counters
 
 First traced 2026-11-16 (serial work). Trace: `trace/ur.txt` (the counter cell is `trace/mra.txt`'s, the clock
-generator's cell `trace/wl.txt`'s). Views: `cache/scratch/ur/`. Tools: `tools/ur_strap.py` (run 2), `tools/ur_runs.py` (run 3), `tools/ur_colmap.py` (run 4), `tools/ur_rowlayer.py` and `tools/ur_rowgaps.py` (run 5).
+generator's cell `trace/wl.txt`'s). Views: `cache/scratch/ur/`. Tools: `tools/ur_strap.py` (run 2), `tools/ur_runs.py` (run 3), `tools/ur_colmap.py` (run 4), `tools/ur_rowlayer.py` and `tools/ur_rowgaps.py` (run 5), `tools/ur_rows_grid.py` (run 6).
 
 ## Status
 
-(Rewritten 2026-12-12, run 5. The sections below this and Not done are the record, oldest first; the newest are
-"Run 2" to "Run 5" at the end.)
+(Rewritten 2026-12-12, run 6. The sections below this and Not done are the record, oldest first; the newest are
+"Run 2" to "Run 6" at the end.)
 
 The nine rows are **nine copies of the counter bit cell of the mid-right array** (`trace/mra.txt`,
 `notes/blocks/mra.md`), placed by `@inst`, with their supply rails and through-lines drawn:
@@ -47,35 +47,38 @@ their pass-gate line (`rst_c`, `sl_gab` = `rst_b`).
   x 3274 until run 5) run on south into `larr`'s.
 - **The five poly rows from the left column and over the top of the counters are poly, each without a break**
   (run 5: R44 and R50 for this block), and the nine copies' contacts lie where the cell puts them (R34).
+- **The thin lines over the cell's boxes are pass-overs in all nine rows** (run 6, "Run 6" below: re-read item R63
+  for this block, each stretch read at its own place with `mra` run 10's reading of the master as the method): the
+  thin line x 3955-3976 over each row's `mgate` box and over the tie box at each row's foot (in the c4l rows the
+  line is `sl_gab`, in the sl rows a spur of `vss`), L3 over `_nx_n`'s box (`c4l_l3`, `sl_l3`), line A over
+  `_q_buf`'s neck and the line on the L2 position (`sl_l3` through the c4l rows). No contact, no pad; the metal is
+  shown on both sides of each box and over its centre. Not excluded by any shot: a break inside one of a box's
+  outline bars (12-16 px), as in the mid-right array.
+- **The top arm's east end in the four c4l rows ends on field** (run 6: R71 for this block): no neck, no tie.
 - A ports file (`ports.d/ur.txt`), with the nine outputs since run 3.
 
 Extraction (`tools/t.sh ur netlist.py`): 0 errors. Not traced: Not done, below.
 
 ## Not done
 
-(What is left, most useful first. Coordinates in metal-shot pixels. Rewritten 2026-12-12, run 5.)
+(What is left. Coordinates in metal-shot pixels. Rewritten 2026-12-12, run 6. **Nothing of the package's own tracing
+is left**: the items below are a neighbour's side, geometry remarks and a limit of the photos.)
 
-1. **R63 for this block**: the thin line's stretch over each row's `mgate` box (`mra`'s cell `mra_thin`; here
-   x 3956-3976, the box at (3948-3975, 10047-10068 + the row's dy); in the c4l rows the line is `sl_gab`, in the
-   sl rows a spur of `vss`). Nine stretches, drawn plain. A first look at `sl3`'s (run 5:
-   `tools/eof_edgepair.py 3955 3973 9168 9214 --rows`): the west line is found on 44 of 47 rows in chip 1 and the
-   east line on 21, none of them on the box's rows y 9176-9199: the case of trap 27 (b), which wants the clean
-   shot's controls and a copy with no metal. Best taken after `mra` has read its master's stretch, with that as the
-   control.
-2. **R71 for this block**: the cell's legs are `mra`'s (its master is re-read there). Of this block's own geometry
-   nothing is drawn as a leg ending free beside a diffusion; run 4 found the one end of the cell that does not
-   end here (the top arm's east end in the sl rows). Not looked at in place: the same arm's east end in the four
-   c4l rows beyond what `r4_mos9a.png` showed (no neck, `urch`'s channel east of it).
-3. **`larr`'s side of this block's south edge** (not this package's): rail H (x 4259-4301), on which the
+1. **`larr`'s side of this block's south edge** (not this package's): rail H (x 4259-4301), on which the
    pull-downs' band ends in the west, and the VSS vertical x 4645-4695 south of y 11030 run into an undrawn gate
    group of `larr` at x 4200-4720, y 11040-11260 (contacts on the vertical at about (4665,11065) and (4662,11130));
    `larr` draws its rail A from y 10900 at x 2955-3003, where there is no metal north of y ~11003 (this block's
    rail x 3021 comes down beside it and widens onto it there: drawn, review round 4), and its rail B at
    x 3112-3148, where the metal is x 3088-3135 down to y ~11035: geometry only.
-4. Seen and left, geometry only: `sl1`'s source box has a cut south-west corner and `sl0`'s south-east corner ends
+2. Seen and left, geometry only: `sl1`'s source box has a cut south-west corner and `sl0`'s south-east corner ends
    at y ~10912; the VSS band's top edge east of x 3845 lies about 5 px lower than drawn; `lc2`'s `vss` box
    (`D 4588,8354:4756,8424`) is drawn inside the clean shot's green, and its outline in the metal shots is
-   y ~8343-8430.
+   y ~8343-8430; in the sl rows the top arm's north edge lies about 5 px north of the cell's (y 9999 against 10004
+   in the master's coordinates: run 6, E).
+3. What the photos do not give (run 6): whether a thin metal is whole inside the 12-16 px outline bars of a box as
+   wide as itself (the thin line over `mgate`'s box, L3 over `_nx_n`'s box: nine and eight stretches); the thin
+   line's box has no copy on the die without the line over it. Nothing suggests a break.
+
 
 ## How it was found
 
@@ -652,6 +655,153 @@ this tongue.
   reach the wide part, which is cut from `lc2`'s box only if the third gap or the open stretch east of it were
   field.
 - That the vertical and `larr`'s rail H are `vss` further south is `busl`'s and `larr`'s reading.
+
+## Run 6 (2026-12-12): the thin lines over the cell's boxes in the nine rows (R63), the c4l rows' arm ends (R71)
+
+2026-12-12 10:43 +0000. A batch of five re-reads, each at its own places in the nine copies; **no geometry changed**
+(the stretches are `mra`'s cells `mra_thin` and `mra_l123`, plain `M` since `mra` run 10's re-read of its nineteen
+rows; this run reads `ur`'s copies the same way, with their own controls). Coordinates below are the master's
+(row r5 of `trace/mra.txt`) where it says "master": a copy's are x - 8807 and y + dy (`c4l3` -3339, `c4l2` -2862,
+`c4l1` -2384, `c4l0` -1907, `sl4` -1343, `sl3` -866, `sl2` -389, `sl1` 88, `sl0` 566). Tools: `mra`'s
+(`tools/mra_rows_edgepair.py --ur`, `tools/mra_rows_px.py`), `tools/eof_greenw.py`, and `tools/ur_rows_grid.py`
+(new: one place of the cell in the nine copies, one line of panels per shot, a control beside them). Views
+`cache/scratch/ur/r6_*.png`; the long outputs `r6_thin_ep.txt`, `r6_foot_ep.txt`, `r6_l3_ep.txt` there.
+
+What a contact at each place would do: A and B, in the c4l rows join `sl_gab` (= `rst_b`) to the bit's `mgate`
+node or to `vss`, in the sl rows join `mgate` to `vss`; C, join `c4l_l3` or `sl_l3` to the bit's `_nx_n`; D, join
+line A to `_q_buf`. A break would cut `sl_gab`, `c4l_l3`, `sl_l3` or `lc_ck_m` between two rows.
+
+### A. The thin line over `mgate`'s box (master `B 12755,10047:12782,10068`, y 10036-10082): a pass-over, nine rows
+
+- The line's edge lines here: x 3954-3956 and 3976-3977 in every row (`tools/t.sh ur mra_rows_edgepair.py 12760
+  12782 10082 10112 --ur`: both lines on 24-31 of 31 rows in both chips, spacing 20-22). Run 5's first look at
+  `sl3` had the east line 3 px west of this and so lost it.
+- `tools/t.sh ur mra_rows_edgepair.py 12762 12783 10036 10082 --ur --full --shifts="-6,-4,4,6"`: **chip 2 has both
+  lines on 45-47 of the 47 rows in all nine rows**, chip 1 on 33-46, "neither" on no row of any; the pair moved by
+  -6: 0 rows, by -4: 0-8, by +4: 0-21 (chip 1, `sl1`), by +6: 0-5.
+- Whose lines: `... --ur --full --layers acid1b`: the clean shot has the west line on 5-11 of the first rows, both
+  on the box's 16-19 rows, neither on the last 12-15. So south of the box both lines are the metal's own, north of
+  it the east one, and on the box's rows they coincide with the box's own (the box is as wide as the metal: trap
+  27 (b)). No copy of this box on the die is without the line (`mra`, O).
+- On the box's rows (`r6_thin_grid.png`: nine rows by four shots at 2.8x, the line's own pad (3968,6520) beside
+  them): the same picture in every row, a bright centre the width of the line between two dark bars (the box's
+  north and south outline), no widening, no ring. The pad is a square about 40 px across with a dark ring and a
+  round centre. `tools/t.sh ur mra_rows_px.py 12771,10046,3,2 12771,10058,3,3 12771,10070,3,2 metal,metal1,acid1b`:
+  the centre is 140-222 red in chip 2 and 162-194 in chip 1 in the nine rows, the clean shot there cream
+  (167-192 / 141-169 / 101-117: protected), the two bars 43-122 red.
+- **No hole**: `tools/t.sh ur eof_greenw.py 3955 3976 Y0 Y1` on each row's stretch: none in `c4l0`, `sl4`, `sl0`;
+  in the other six a strip in the box's lower half (master y 10059-10068), 3-10 rows tall and 6-23 px wide (19-104
+  px; `c4l3`'s runs 11 px beyond the east line), green over red by 9-38, against the pad's hole of 13 x 13 px
+  (`eof_greenw.py 3955 3980 6500 6540`: 141 px, 147/177/93). (Also listed, not in the box: the open field west of
+  the line at the stretch's north end in `c4l2` and `sl1`, and a grey patch on `c4l3`'s north bar, 103/117/104.) The
+  strip is the box's floor at its south edge (trap 26): the other two stripped shots are solid there
+  (`mra_rows_px.py 12771,10055,3,2 12771,10062,3,2 acid1b,acid1,acid`: chip 1's fringed shot 99-162 / 82-131 /
+  39-75 and chip 2's 147-190 / 90-146 / 42-102 on the lower patch, red over green in every row), and it varies
+  from row to row where a contact's hole would not. Chip 2's stripped shot has a diagonal mark in `sl0`'s box
+  (147/90/42): a blemish, absent in the other three shots.
+
+### B. The same line at each row's foot (master y 10318-10372): over the `vss` tongue and node b's tie box, no contact
+
+The bright spot between two bars at master (12777,10346), which `mra` reads as the line over the east tongue of the
+row's `vss` box (`D 12750,10320:12776,10353`, `B 12775,10335:12803,10356`). In the c4l rows the line is `sl_gab`,
+so a contact here would ground it.
+
+- Edge lines x 3957-3959 and 3980-3981 (`mra_rows_edgepair.py 12765 12787 10270 10320 --ur`). On the stretch
+  (`... 12766 12788 10318 10372 --ur --full --shifts="-6,-4,4,6"`): chip 2 both on 40-53 of 55 rows, "neither" 0
+  (`c4l2`: 3); the rows with the west line only are the tie box's (master y 10343-10355), where the box lies
+  against the line's east edge. Spacing: median 20-23, 25 or more on 0-3 rows.
+- `r6_foot_grid.png` (nine rows by four shots at 2.3x, the pad beside them): the same picture in all nine; the
+  line keeps its width, no ring.
+- **No hole, in chip 1's two stripped shots** (trap 26's test): `tools/t.sh ur mra_rows_px.py 12777,10346,3,3
+  acid1b,acid1,acid` at the bright spot: the clean shot 131-147 / 118-133 / 78-90 and chip 1's fringed shot
+  110-124 / 96-114 / 67-82 in the nine rows (red over green in every one), the same as the master's rows r5 and
+  r12 (139/132/87, 153/133/88), where the line is `ck_a`'s feed-through and a floating piece; the pad's hole is
+  green over red in both (`px.py pt 3975,6523 3976,6521`: 153-169 / 175-179 / 100-109 and 141-146 / 162-173 /
+  80-93). Chip 2's stripped shot is dark at the spot (72-127 red) and reads either way from row to row, and its
+  pad's hole is not green either (99/93/67): not used.
+- **The green under the line's east side is the tie box's floor** (traps 26 and 27 (d)): `eof_greenw.py 3958 3980`
+  on each stretch lists inside the lines only two slivers 5-6 px wide (`sl4`, `sl1`) and, in `c4l3`, `c4l2`,
+  `sl3`, `sl2`, patches of 163-300 px that run 4-24 px beyond the edge lines, greenest at the box's south-west
+  part (master (12783,10351): 104/147/103 in `sl2`). `mra_rows_px.py 12783,10351,2,2 12770,10351,2,2
+  acid1b,acid1,acid` over all 28 copies: the clean shot there runs from red over green by 25 (`c4l1`) to green over
+  red by 34 (`sl2`; `mra`'s r4 33, r10 28), row by row, while chip 1's fringed shot is solid in every copy but
+  r18 (103-184 / 89-138, red over green by 10-62): a floor's colour that varies, not a hole of a contact's size.
+
+### C. L3 over `_nx_n`'s box (master `B 12577,10267:12599,10299`, y 10250-10312): a pass-over, eight rows
+
+`c4l_l3` in the c4l rows, `sl_l3` in `sl4`-`sl1`; `sl0` has no metal here (L3 ends on its pad north of the box)
+and is the uncovered control.
+
+- Edge lines x 3768-3769 and 3790-3792 on a plain stretch (`mra_rows_edgepair.py 12575 12597 10146 10186 --ur`:
+  both on 41 of 41 rows in both chips in every covered row).
+- `mra_rows_edgepair.py 12576 12598 10250 10312 --ur --full --shifts="-8,-5,-3,-2,2,3,5,8"`: chip 2 both on 56-62
+  of 63 rows in the eight rows, chip 1 on 43-62, "neither" 0 (chip 1, `sl4`: 1); `sl0`: both on 31 and 21 (the
+  box's rows), "neither" on 23 (the 10 rows north and 13 south of the box). The clean shot (`--layers acid1b`) has
+  both on the box's 25-33 rows and neither north and south of it, in all nine. So the metal's own lines are shown
+  north and south of the box in the eight rows; on the box's rows the test does not tell (a pair moved by -2 fits
+  as well), as in the master.
+- **The box's centre** (`tools/t.sh ur mra_rows_px.py 12587,10280,3,4 metal,metal1,acid1b,acid,acid1` and
+  `... 12587,10280,6,6 metal,metal1 --max`): the clean shot is protected in the eight rows (171-186 / 155-159 /
+  123-128) and etched dark in `sl0` (77/67/56); the brightest spot over the centre is 221-243 red in chip 1 against
+  156 in `sl0`, and 193-248 in chip 2 against 170, **except `c4l2`: 122**. There chip 2 has no bright metal from
+  y 7401 to 7437 (`px.py col 3780 7392 7446 3 metal,metal1,acid1b`: 79-122 on the centre rows y 7413-7422, where
+  `c4l1` has 157-192 on its own, `px.py col 3780 7870 7924 3`), chip 1 is bright on the centre rows (169-214,
+  y 7413-7419) and the clean shot protected (178-195 / 136-166): a blemish of chip 2 (trap 27 (e)); chip 2's edge
+  lines are found on 58 of that row's 63 rows.
+  `r6_l3_grid.png` (nine rows by three shots at 2.5x, L3's own contact pad beside them): a bright blob between the
+  two bars in the eight rows (dim in chip 2's `c4l2`), `sl0` dull with none.
+- **No contact**: `eof_greenw.py 3769 3791` on each stretch: slivers of 6-17 px on an edge line, nothing in the
+  box's middle (the wide patches of `sl2` and `sl0` lie outside the lines, at the stretch's ends); L3's own contact
+  170 px north in the same test: 143 px, 14 wide, 141/177/102 (`eof_greenw.py 3769 3795 6754 6794`). No pad, no
+  ring, no widening in any row (the grid).
+
+### D. Line A, the L2 position and L1 in the rows
+
+- **Line A over the tongue and neck of `_q_buf`** (master y 10096-10148; `c4l_la`, `sl_la`):
+  `mra_rows_edgepair.py 12274 12297 10096 10148 --ur --shifts="-6,-4,4,6"`: chip 2 both lines on 31-53 of 53 rows
+  and the west line on every row, chip 1 both on 34-53, "neither" 0 (chip 1, `c4l3`: 5); the clean shot has both on
+  0 rows in all nine; `sl0`, with no line A: both on 0 rows in the metal shots. `eof_greenw.py 3467 3490`: slivers
+  of 7-22 px, 1-6 px wide, at the east edge line. One metal, no contact, eight rows.
+- **The L2 position** (master y 10000-10078, along the west edge of the diffusion `D 12547,10012:12610,10088`;
+  `sl_l3` through the c4l rows, `sl_l2` in `sl4`-`sl1`): `mra_rows_edgepair.py 12533 12553 10000 10078 --ur --win
+  4`: both on 61-68 of 79 rows in chip 2 and 61-73 in chip 1, "neither" 0-2; `sl0`: both on 0. `eof_greenw.py 3726
+  3746`: slivers of 2-3 px. One metal, no contact.
+- **L1** (`lc_ck_m`): `tools/t.sh ur tl3_thin.py 3686 3722 6600 10640 --thr 176 --min 14` lists 21 stretches of
+  14-27 px without bright metal in both chips. They are three places of the cell: the ring of L1's own contact
+  (master y 10021-10040 and 10047-10066; `sl0`'s is the line's end pad, 27 px); the top of the row, where the line
+  crosses two poly edges about 10 px apart with a strip of field between (master y 9942-9959: two bars with a dim
+  sliver between, then the bright diagonal; and the next poly edge at y 9968-9982 in `c4l2` and `sl2`;
+  `r6_l1_top.png`, 4x, `c4l3`, `c4l2`, `sl2`: the same picture in the three, the clean shot poly, field, poly); and,
+  in `c4l1` and `sl3` only, master y 10324-10347, where two bars of about 10 px (a poly band's south edge and an
+  edge line) have a sliver of metal between that is dim in chip 2 and bright in chip 1 in those two rows and
+  bright in both in the others (`r6_l1_foot.png`, 4x, `c4l1`, `c4l0`, `sl3`, `sl2`). No box under L1 at any of
+  them but its own contact; the clean shot is the same from row to row.
+
+### E. The top arm's east end in the four c4l rows (R71): it ends on field
+
+The east end of the top arm of the cell's outer diffusion (`mra`'s `D 12927,10004:12998,10107`), from which the
+sl rows' necks leave east (run 4). In the c4l rows: `px.py row Y 4172 4244 3 acid1b,metal,acid` at master y 10019
+(y 6680, 7157, 7635, 8112): the arm's tan (188-197 / 177-190 / 133-143) to x ~4181, its end outline x 4187-4196
+(47-98, one band), **open field x 4196-4202** (green over red in the clean shot, 84-101 / 112-135 / 56-61; chip 2
+plain, 142-163 / 127-138 / 71-79, not orange: no poly in the gap), then **pink field under `lc_ck_s`'s metal
+x 4205-4229** (183-202 / 115-127 / 124-133) and open ground beyond. In `sl4` the same columns under the same
+metal are tan (201-205 / 174-178 / 126-133 on y 8668): the neck. `r6_arm_grid.png` (2.5x, three shots, the four
+rows and `sl4`): a closed end with a dark outline in each c4l row, nothing leaving it, no box and no poly beside
+it. So nothing is tied or joined at the arm's end in the c4l rows; R71's case (a poly end beside a diffusion's
+end) does not occur here. Seen: the arm's north edge is at master y ~10004 in the c4l rows, as in `mra`'s rows,
+and about 5 px further north (y ~9999) in the sl rows (`mra_rows_px.py 12985,9994,2,1 ... 12985,10029,2,1
+acid1b`): geometry, not redrawn.
+
+### Ambiguities
+
+- A and C: on the rows of a box as wide as the metal no line is certainly the metal's own, and a break inside one
+  of the box's two outline bars (12-16 px) is seen in no shot. The reading rests on the metal's lines north and
+  south of the box, the bright centre of the line's width between the bars, the clean shot's protected centre
+  (against `sl0`'s etched one for C; no uncovered copy exists for A) and the absence of a pad, a ring and a hole
+  against the line's own pad. The same limit as `mra`'s O and P.
+- B: the clean shot at the foot's spot is dull (131-147 / 118-133 / 78-90), neither the cream of a protected box
+  centre nor the green of a hole; it is the same in all 9 + 19 copies, among them the rows where the line is a
+  clock phase's feed-through.
 
 ## Ports
 
