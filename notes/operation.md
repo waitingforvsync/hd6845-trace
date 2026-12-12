@@ -28,7 +28,7 @@ has been simulated: nothing has been.
   logic (below, "Reset"); for the scan line counter `sl` it is traced too, to an inverter of
   the row counter's step logic (`sl_l3` = NOT `rcs_u3288`, firm since 2026-11-30: the thin metal
   on the way was re-read across the nineteen places where neither metal shot shows its body,
-  `notes/blocks/eof.md`, "Run 83"; marked still for `ur`'s reading of the line below the pad, R44).
+  `notes/blocks/eof.md`, "Run 83"; the line below the pad re-read by `ur` run 3, 2026-12-12).
 - *What happens when each comparator fires?* **Open for every comparator.** Each
   comparator's output is traced some way; none is traced into the logic that uses it,
   except that the row counter's step logic is partly known (since 2026-11-30 every equation from R9's match to the step pulse is firm: `rcs_mu`, `tl3_e3550`, `rcs_e4`, `rcs_in2`, `rcs_in3`, `rc_stepreq_n`, `rc_step`; the comparator's own output and what the other terms stand for are not: Counters), that R0's match, latched, is traced
@@ -137,7 +137,9 @@ The 5-bit counter's pass-gate line `sl_gab` is the reset copy `rst_b` (`notes/bl
 wire runs east to a thin metal y 6717 that `lc1`'s metal of `rst_b` joins at a T (5300,6717), and on to
 `busl`'s and `cdp2`'s wire `cdp2_w6845`; firm for the wire, the T's west arm read in chip 1): `_m` of
 each bit is pulled to vss in reset here too. The same net runs on from `cdp2`'s pad (7878,8315) into `cdp3`'s
-gate cluster beside row A ("Run 121"), which is not drawn: what `rst_b` gates there is open.
+gate cluster beside row A ("Run 121"), which is not drawn: what `rst_b` gates there is open. And at the foot of
+the counter the line does not end on its contact (4087,11005): the contact's poly runs on east and north to a
+pad at about (4518,10878) (`notes/blocks/ur.md`, "Run 3", E; seen, not drawn: open).
 
 **For `sl` the line's source is traced too** (`notes/blocks/tla.md`, "Run 13", 2026-11-28): the poly that
 feeds `sl_l3`'s pad (3757,6410) from the west runs 1,050 px, under the VCC link and a VSS rail without a
@@ -151,8 +153,10 @@ not seen in either metal shot at nineteen places where it passes over boxes and 
 run on in both metal shots and the lines of its margin in chip 1's fringed stripped shot, with no pad and no
 hole between them (on the centre rows of seven boxes as wide as the metal no line is certainly the metal's own;
 there the clean shot's protected colour over the box's centre, dark on copies without a metal, shows it: the
-block's Ambiguity 273). **Marked** still: that the metal from the pad (3757,6410) is the counter's L3 line
-is `ur`'s reading at survey zoom (re-read item R44). Believed, not
+block's Ambiguity 273). That the metal from the pad (3757,6410) is the counter's L3 line was `ur`'s reading at survey zoom (re-read
+item R44) until 2026-12-12: `ur` run 3 drew the line on its metal (from the pad down the L2 position through the
+four rows of `c4l` without a contact, east in the channel at y 8530-8550 onto the L3 position, through `sl4`-`sl1`,
+to its end on the pad of `sl0`'s contact (3785,10679); `notes/blocks/ur.md`, "Run 3"; firm). Believed, not
 traced: that this is what restarts the scan line count when the row counter steps.
 
 **For `rc` the line's source is traced** (`notes/blocks/eof.md`, run 75, piece `rcl3`, 2026-11-30): the metal

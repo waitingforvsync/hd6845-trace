@@ -1,8 +1,8 @@
 # Ports of ur (upper rows of the left array: the counters c4l and sl, their clock generator). First written
 # 2026-12-12 (run 2) from the drawn ends in trace/ur.txt; the prose is the Ports table of notes/blocks/ur.md.
-# Only wires with a definite drawn end. Not here: the nine outputs east of the rows (not followed: Not done 2),
-# the metal of the pad (3968,6410) (rcs_thin_e's: tl3 and busl list it), the VCC rail x 3630's north end (drawn to
-# y 6330, where R44 found no metal: Not done 4) and the four rails' south ends at y 10920 (not read: Not done 4).
+# Only wires with a definite drawn end. Not here: the metal of the pad (3968,6410) (rcs_thin_e's: tl3 and busl list
+# it), the VCC rail x 3630's north end (drawn to y 6330, where R44 found no metal: Not done 2) and the four rails'
+# south ends at y 10920 (not read: Not done 3).
 # NAME        LAYER  X,Y              DIR  note
 vss           M      2997-3045,6560   -    VSS rail x 3021, north end: tla's link takes over (tla: M 3024,6570)
 vcc           M      3086-3134,6560   -    VCC rail x 3110, north end: tla's link takes over (tla: M 3111,6570)
@@ -20,3 +20,15 @@ sl_gab        P      4260,6510-6530   in   the row of the contact (3968,6520), f
 lc_step       P      5003-5022,6900   in   the step input of the clock generator: from the output of lc1's gate 1 (lc1: P 5021,6890)
 c4l3_co       P      3169-3187,6569   out  the top row's carry out: the H1 end blob's north edge, where tla's neck from the pad (3175,6542) comes on
 larr_cin_s0   P      3184,10998-11022 out  run 2: the row of sl0's chain poly and of larr's s0 (larr draws it as P 2897,11010 x3262 w=24): a constant 1 from the load at (2852,10612), the carry into sl0 and into larr's row s0 alike
+# run 3 (2026-12-12): the nine bits, each at the east end of the cell's output row as drawn (the bit's line, NOT _m_n); urch draws each on from x 4244
+c4l3          P      4245,6578-6599   out  the bit's line, east into urch's channel (urch: P 4244,...)
+c4l2          P      4245,7055-7076   out  the bit's line, east into urch's channel (urch: P 4244,...)
+c4l1          P      4245,7533-7554   out  the bit's line, east into urch's channel (urch: P 4244,...)
+c4l0          P      4245,8010-8031   out  the bit's line, east into urch's channel (urch: P 4244,...)
+sl4           P      4245,8574-8595   out  the bit's line, east into urch's channel (urch: P 4244,...)
+sl3           P      4245,9051-9072   out  the bit's line, east into urch's channel (urch: P 4244,...)
+sl2           P      4245,9528-9549   out  the bit's line, east into urch's channel (urch: P 4244,...)
+sl1           P      4245,10005-10026   out  the bit's line, east into urch's channel (urch: P 4244,...)
+sl0           P      4245,10483-10504   out  the bit's line, east into urch's channel (urch: P 4244,...)
+vss           M      3968-3984,10975  -    run 3: the thin line of the sl rows (x 3960-3984, top end y ~8590) runs into the wide VSS band below sl0 (eof: M 3895,10990 x4022 w=48; eof's port vss M 3971,10960)
+sl_gab        P      4108,10997-11015 ?    run 3: the poly of the foot contact (4087,11005) leaves the pad east: a row y ~10998-11017 under the VCC rail x 4150, seen on to x ~4532 where it turns north to a pad with a contact at about (4518,10878); not drawn (the stretch x 4178-4222 is not read)
