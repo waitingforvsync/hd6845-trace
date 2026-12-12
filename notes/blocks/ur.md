@@ -1,36 +1,78 @@
 # ur: upper rows of the left array (x 2918-4240, y 6543-10924): two more counters
 
-Serial work, 2026-11-16. Trace: `trace/ur.txt` (the clock generator's cell is defined in
-`trace/wl.txt`). Views: `cache/scratch/ur/`.
+First traced 2026-11-16 (serial work). Trace: `trace/ur.txt` (the counter cell is `trace/mra.txt`'s, the clock
+generator's cell `trace/wl.txt`'s). Views: `cache/scratch/ur/`. Tool: `tools/ur_strap.py` (run 2).
 
 ## Status
 
-The nine rows are **nine more copies of the counter bit cell of the mid-right array**
-(`trace/mra.txt`, `notes/blocks/mra.md`). Instanced, with their supply rails and clock
-lines drawn: 252 transistors, plus 16 for the clock generator; extraction clean. They form
+(Rewritten 2026-12-12, run 2. The sections below this and Not done are the record, oldest first; the newest is
+"Run 2" at the end.)
 
-- a **4-bit counter**, rows u0-u3 (y 6543-8452): `c4l3` ... `c4l0` from the top;
-- a **5-bit counter**, rows u4-u8 (y 8539-10924): `sl4` ... `sl0` from the top;
+The nine rows are **nine copies of the counter bit cell of the mid-right array** (`trace/mra.txt`,
+`notes/blocks/mra.md`), placed by `@inst`, with their supply rails and through-lines drawn:
 
-with an 87 px channel between them (y 8452-8539).
+- a **4-bit counter**, rows u0-u3 (y 6543-8452): `c4l3` ... `c4l0` from the top, the **VSYNC width counter** (its
+  outputs are compared with R3 bits 4-7 in `amr`);
+- a **5-bit counter**, rows u4-u8 (y 8539-10924): `sl4` ... `sl0` from the top, the **scan line counter** (its
+  outputs are drawn to the comparator of R5: `notes/blocks/slbus.md`, `notes/blocks/rdp1.md`);
 
-**The 5-bit counter is the scan line counter** (`sl0`-`sl4`; its rows were first tagged
-c5l): its five outputs are drawn all the way to the comparator of R5, vertical total
-adjust, in the upper right datapath, bit for bit (`notes/blocks/slbus.md`,
-`notes/blocks/rdp1.md`). The 4-bit counter (`c4l0`-`c4l3`) is not identified: it shares
-the scan line counter's clocks, so it counts scan lines too (the vertical sync width
-counter is the obvious candidate; its four outputs leave east along y 6157-6280 and are
-not followed).
+with a channel between them (y 8452-8539), and **their clock generator**, a second copy of the row counter's
+(`wl_ckgen`), in the left column beside rows u0-u2. The two counters share one master clock (`lc_ck_m`) and one
+slave clock (`lc_ck_s`), made from the step pulse `lc_step`; they differ in their L3 line (`c4l_l3`, `sl_l3`) and
+their pass-gate line (`rst_c`, `sl_gab` = `rst_b`).
 
-Also traced: **their clock generator**, a second copy of the row counter's
-(`notes/blocks/wl.md`), in the left column beside rows u0-u2 (16 transistors by
-instancing; see below).
+Traced in run 2 (2026-12-12), review round 1:
 
-Not done: the carry-ins of `c4l0` and `sl0` (they enter from the left column at rows u3
-and u8), where the nine master outputs go (they leave the rows to the east), the sources
-of the six clock and control lines, the pieces of the line x 3478 (the mid-right array's
-"la" line), and everything the mid-right array's cell itself still lacks (the unresolved
-branch of the next-value network).
+- **Both carry-ins are a constant 1**, each from a depletion load of its own west of the rows and nothing else
+  (cell `ur_ciload`, 2 transistors): `c4l_ci` = 1 and `larr_cin_s0` = 1, both firm (`tools/unsure.py --equations`).
+  `larr_cin_s0` is one poly row for `sl0`'s chain poly and for the carry into the row s0 of `larr`'s counter below:
+  the two counters' bit 0 share it. So, by the cell's equations, `c4l` and `sl` increment on every pulse of
+  `lc_ck_m` on which their L3 line is low (read from the equations, not simulated).
+- **The metal over the chain poly is one line per counter** (as in the mid-right array): `c4l`'s touches nothing,
+  `sl`'s runs into `larr`'s VCC lobe at `sl0`'s foot and has no contact (a spur of `vcc`).
+- **Line A (x 3478) is two pieces that touch nothing** (`c4l_la`, `sl_la`); none over `sl0`.
+- A ports file (`ports.d/ur.txt`).
+
+Extraction (`tools/t.sh ur netlist.py`): 0 errors. Not traced: Not done, below.
+
+## Not done
+
+(What is left, most useful first. Coordinates in metal-shot pixels.)
+
+1. **The through-lines are drawn straight and lie off their metal** (L1 x 3693, the L2 position x 3736, L3 x 3780,
+   the thin line x 3968, the reset line x 4095): `.venv/bin/python tools/bd1_audit.py 2900 6760 4260 11100 --only
+   ur` lists 79 stretches. Surveyed in run 2, not drawn (a piece of its own; connections are as drawn wherever they
+   were read). What to draw: per row the diagonals of `mra`'s cells `mra_l123`, `mra_rstl` and `mra_thin` (place
+   them with dx -8807 and the nine rows' dy; `tools/ur_strap.py --centres --x0 .. --x1 ..` gives a line's place row
+   by row in the master's coordinates), and
+   - **top** (one metal view at 2.6x, `s_top_m.png`): L1 stays at x 3708-3722 from its pad (3715,6497) to y ~6615
+     and goes west by a diagonal (drawn stepping at y 6560); `sl_l3`'s line stays at x 3750-3765 to y ~6640 (R44);
+   - **channel** (one metal view, `s_chan_m.png`): L1 unbroken at its east position x 3708-3722; `sl_l3` comes down
+     at x 3752-3768 to y ~8530, east along y 8530-8550 to x ~3810 and south at x 3795-3812; `c4l_l3` and `rst_c`
+     end rounded at y ~8507; `sl_gab` turns east along y 8528-8550 to x ~4095 and goes south;
+   - **undrawn metal in the sl rows**: a line on the L2 position (x 3731-3744, rounded top end y ~8572) and one on
+     the thin line's position (x 3960-3977, top end y ~8573). Their south ends and whether they touch anything are
+     not read (the pieces of the same lines float in the mid-right array: `cnt_l2_*`, the thin line outside r4-r10);
+   - **`sl0`** (`s_sl0_l123.png`, `s_bot_l123.png`, metal and clean at 3.4x; not measured): L1 seems to end on the
+     pad of its contact (3686,10607) and L3 on the pad of its contact (3785,10679); no thin metal is seen between
+     x 3670 and 3835 from y ~10700 to the VSS band (y 10930). The drawn L1 and `sl_l3` run on to y 10915 over bare
+     ground (163 px by the audit). `sl_gab` comes down x 4080-4097 to its contact (4087,11005) as drawn
+     (`s_bot_gab.png`).
+2. **The outputs' port lines.** The nine rows' output poly ends at the east edge (x ~4245-4262) are not in
+   `ports.d/ur.txt`; `slbus` and `busl` draw them on. `c4l`'s four were "not followed" in this file's first run.
+3. **Top ends, R44**: the poly row y 6445-6465 (slave clock, `P 3560,6445:4205,6465`) is seen in every open stretch
+   from x 3665 to the pad (4212,6455) in the metal shot (`s_top_m.png`); under the rails it is not checked in the
+   clean shot. The row y 6510-6530 east of the pad (3968,6520) is seen to x 4255. Not checked: dark spots on the
+   VSS rail x 3913 at about (3912,6368), (3912,6408), (3905,6443), (3905,6510), and a small ring at (3917,8508) on
+   the same rail in the channel. The VCC rail x 3630 is still drawn from y 6330 (no metal north of about y 6570).
+4. **The rails' south ends** (all drawn to y 10920 or so, not read): a VSS band y ~10930-10975 runs from x ~3640
+   to ~4010 with legs south at x 3640-3690 and x 3990-4030; the foot of the VCC rail x 3630 turns west (x 3487-3605,
+   y 10854-10896) into `larr`'s VCC line x 3480-3530. Neither is drawn.
+5. **Re-read items that name this block**: R34 (two or three contacts of each copy by `tools/textmap.py`), R50
+   (the poly rows from the left column: y 6268-6290, 6355-6380, 6445-6465, 6490-6510), R71 (legs drawn as ending
+   free: the cell's are `mra`'s).
+6. Geometry from `tla`'s run 14, not edited: the slave clock's poly column `P 2686,6455 y6580 w=20` lies about
+   14 px east of its drawing; the rails x 3021 and x 3274 are 5-10 px off at y 6565-6575.
 
 ## How it was found
 
@@ -49,7 +91,8 @@ Mosaics of the nine row boundaries (`lk1.png`, `lk2.png`, `tb1.png`, `tb2.png`):
 - no row has the drain-tab extension: there are **no look-ahead lines** here. The 5-bit
   counter is a plain ripple chain;
 - at u3 and u8 a poly arrives from the left (the left column): the carry-in of each
-  counter. Not drawn yet.
+  counter. Not drawn yet. (2026-12-12: drawn in run 2, A: each ends on a depletion load of its own, a
+  constant 1.)
 
 ## Clock and control lines (read in the metal shot at 2.1x at both ends and in the channel)
 
@@ -199,3 +242,122 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
 - **`sl_gab`, the pass-gate line of the 5-bit counter `sl`, is `rst_b`** (`eof` run 120): from the contact
   (3968,6520) east by two poly rows, a column and the thin metal y 6717, which `lc1`'s metal of `rst_b` joins at a
   T (5300,6717). `eof`'s port `sl_gab` P (4260, 6510-6530) meets this package's poly end, which has no port line.
+
+## Run 2 (2026-12-12): the two carry-ins, the chain column's metal, line A
+
+Three pieces, read with the text tools (`tools/px.py`, `tools/textmap.py`, `tools/ur_strap.py`, which is
+`tools/mra_strap.py` on this block's rows: every x and y it takes and prints is the master's, row r5 of the
+mid-right array; a row's own place is the master's plus dx -8807 and the row's dy) and checked in views at 3.4-5x
+in both metal shots and the clean shot. Each trace line in `trace/ur.txt` carries the command that gave it.
+
+### A. The carry-ins of `c4l0` and `sl0`: a constant 1 each, from a depletion load west of the rows
+
+What "How it was found" has as "at u3 and u8 a poly arrives from the left (the left column): the carry-in of each
+counter. Not drawn yet" (2026-11-16) is this.
+
+- **Route** (`c4l0`; `sl0`'s is the same 2472 px south). The chain poly (x 3160-3179) comes down out of the row,
+  shifts about 8 px east at the end of the metal over it (foot `P 3168,8500:3188,8546`; `px.py row 8515 3144 3202
+  3`: poly x 3171-3186) and turns west as a **row y 8528-8546** (edge lines y 8524-8528 and 8546-8550: `px.py col
+  2940 8506 8560 2`), open at x 2890-2990, 3060-3070 and 3150-3186 and salmon in the clean shot under the VSS rail
+  x 3021 and the VCC rail x 3110 (`px.py row 8534 2560 3180 10 metal,acid1b,acid`; ground at x 2880). It turns
+  north at x 2888-2905 as a **column** (`px.py row 8300 / 8400 / 8480`: edge lines x 2884-2886 and 2906-2908) up to
+  the load's plate. Nothing else is on the row or the column: no pad, no contact, no gate (the rails over the row
+  have no ring; the column lies in open ground from y 8546 up to the load).
+- **The load** (cell `ur_ciload`; `c4l0`'s at x 2806-2905, y 8053-8245, W/L 22/52 at (2851,8139); `sl0`'s the copy
+  at 1,2472, at (2852,10611)). It lies in the open just east of the left column's VCC rail (x 2786-2834).
+  - *Drain on VCC*: the diffusion box of `mal`'s contact (2802,8060) (`mal`: `D 2714,8030:2814,8090`, under the
+    rail) runs on east under the rail's margin: `px.py col 2826 8020 8120 4 metal,acid1b`: clean tan 190-207 /
+    164-178 for y 8028-8100, where the control row y 8300 is pink (field). East of the rail it is an open diffusion
+    x 2838-2907, y 8050-8104 (green in the clean shot; red over green by 18 in chip 2's stripped shot: `px.py row
+    8072 2776 2916 4`).
+  - *Strip*: x 2840-2862 (edge lines x 2833-2839 and 2863-2866: `px.py row 8120 / 8160 / 8175 / 8228`) from that
+    diffusion south to a closed foot at y ~8245 (`px.py col 2851 8076 8262 3`: plain y 8175-8241).
+  - *Plate* (the gate): poly y 8113-8165 across the strip (edge lines y 8106-8112 and 8166-8172 on `col 2851`).
+    **Its west end is under the rail's east edge at x ~2818** and is 38 px short of `mal`'s poly row there (`px.py
+    row 8122 / 8132 / 8142 / 8156 2752 2846 4 acid1b,metal,metal1`: salmon x 2824-2828, field x 2792-2812): it joins
+    nothing in the left column.
+  - *The plate's leg and the tie*: the plate's east part (x 2868-2888) runs down into a buried-contact box on the
+    strip's east flank (`B 2858,8184:2890,8209`) and is the same poly as the column (east edge x ~2888 down to
+    y ~8136, x ~2906 from there: `row 8120`, `row 8160`, `col 2897`). `px.py col 2877 8094 8236 3`: orange poly
+    y 8115-8178, ONE dark band y 8181-8190, the box's interior y 8193-8200, its south line y 8202-8211. `px.py row
+    8198 2828 2916 2` (all four shots): the strip plain x 2842-2852, ONE dark band x 2855-2868 with no ground
+    colour in it, the interior x 2868-2880, the east line x 2882-2888, the column's poly x 2890-2904. One band on
+    each of the two sides that matter, so the strip's tongue and the leg both reach the interior: **the load's
+    source and its gate are tied, and the node is the column, that is the carry-in**. The clean shot is inverted
+    over the box (tracing guide, trap 28) and was not used for it.
+  - *Same build twice*: a mosaic of the two places in both metal shots and chip 2's stripped shot
+    (`s_load_mos_m.png`, `s_load_mos_a.png`); the copy's offset 1,2472 is `mal`'s own between its cells there.
+- **Equations**: `c4l_ci` = 1 and `larr_cin_s0` = 1 ("load only, no pull-down found"), both FIRM by
+  `tools/unsure.py --equations` (no uncertain item is used). So `c4l0_ci_n` = NOT `c4l_ci` = 0 always and, by the
+  cell's equations (`notes/blocks/mra.md`, "Run 5"), each counter increments on every pulse of `lc_ck_m` on which
+  its L3 line is low, as `hc` and `rc` do (`mra` run 8). Not simulated.
+- **`larr_cin_s0` is `sl0`'s carry-in and `larr`'s**: `sl0`'s row y 10998-11022 is the row `larr` draws as
+  `P 2897,11010 x3262 w=24`, which bends down at x 3258-3295 into `larr`'s row s0 as its carry-in; `larr`'s corner
+  `P 2885,10945:2910,11022` "leaves upward (not followed)" is the column to this load. The row is drawn again in
+  `trace/ur.txt` (x 2888-3184) so that the file extracts alone. One load holds both counters' bit-0 carry-ins high.
+- **Limits** (trap 42): the overlap of poly and diffusion inside the box is not seen; the tie is read from the two
+  single bands. If the leg did not reach the strip, the column would have no driver at all and the plate would be a
+  gate on a floating node, which fits nothing; if there were a second diffusion on the node it would show as a
+  contact or a tongue on the 2,400 px of row and column, and none is seen in the open stretches.
+
+### B. The metal over the chain poly: one line per counter (the mid-right array's "strap")
+
+`mra`'s run 9 (L) found the straps of its rows to be one line, joined row to row by a thin neck (cell `mra_neck`).
+Here too: `tools/ur_strap.py --min 8` lists only bars of 8-18 px in all nine rows (39 px at the jog, master
+y 10241-10279, as in the master), so the neck is placed in all nine and each row's strap is the same metal as the
+next row's.
+
+- **`c4l`'s line** (net `c4l3_md`, with `c4l2_md`, `c4l1_md` as aliases): from a rounded top end at y ~6582 over
+  `c4l3`'s H1 blob to a plain rounded end at y ~8505 over `c4l0`'s chain poly. `tla`'s pad (3175,6542) of
+  `c4l3_co` is another metal: open poly y 6564-6573 between the two (`px.py col 3176 6528 6600 3`). No pad, ring
+  or hole at either end (`s_u3junc.png`, 5x). **It touches nothing.**
+- **`sl`'s line**: from a rounded top end at y ~8578 over `sl4`'s H1 blob down `sl0`'s strap into the lobe of
+  `larr`'s VCC line at `sl0`'s foot (`larr`: `M 3105,10984:3178,11022`): bright without a bar from y 10966 to 11016
+  on x 3173 in both metal shots, where the lobe's own north edge line is at y 10984-10988 on x 3150 (`px.py col
+  3150 / 3168 / 3173 / 3177 10966 11024 2 metal,metal1,acid1b`; `textmap.py 3126 10950 3200 11030 2`). So it is
+  **on `vcc`** (the four rows' `_md` are aliases of `vcc`); it has no contact anywhere, and the lobe has none on
+  the poly row under it (the clean shot is uniform salmon there). A spur of the supply over the chain poly.
+- Nothing changes in the logic: neither line has a contact. (In the mid-right array the same metal carries
+  `rc_ci` to `hsw0`; here each carry-in has its own load.)
+
+### C. Line A (x 3469-3487; this block's "line x 3478"): two pieces that touch nothing
+
+Not drawn until this run (cell `ur_rowa`, the piece of one row, placed in eight rows; master in `sl1`).
+
+- `c4l_la`: rounded top end y ~6580 over `c4l3`'s top poly row (`px.py col 3478 6560 6600 3 metal,metal1`: edge
+  line y 6575-6584), rounded bottom end y ~8506 over field in the channel (`col 3478 8490 8590 4`).
+- `sl_la`: rounded top end y ~8576, rounded bottom end y ~10503 just above `sl0` (`col 3478 10480 10520 3`).
+  **No piece over `sl0`**: the foot of the VCC rail x 3630 lies there (and node `_q_buf` in the open, as `mra`'s
+  review found).
+- No pad, ring or hole at any of the four ends (`s_la_ends_m.png`, `s_la_ends_c.png`); the metal keeps its width
+  through all eight rows (`s_la_rows_m.png`); no arm (`tools/ur_strap.py --flanks --x0 12272 --x1 12308 --fw 12264
+  --fe 12312 --y0 9900 --y1 10520`: none in `c4l3`-`sl1`). The mid-right array's arm at the top of r10, which puts
+  `rc0_q_buf` on its line A, has no copy here. In every row the line steps 10 px east for master y 10210-10298, as
+  in the mid-right array.
+
+### Ambiguities
+
+- The tie of each load (A, Limits): drawn firm on the two single bands; the first thing for a reviewer.
+- The through-lines' metal (Not done 1) is not redrawn; the undrawn L2-position and thin-line pieces of the sl rows
+  are not in the trace.
+
+## Ports
+
+`ports.d/ur.txt` (first written in run 2). In prose:
+
+| Net | Where | Dir | What |
+|---|---|---|---|
+| `vss`, `vcc` | M, the rails' north ends: x 3021, 3110, 3274 at y 6560; x 3913, 4150 at y 6330 | - | `tla`'s links and `tl3`'s legs take over |
+| `vss` | M 3889-3937, 10975 | - | the rail x 3913 in the wide band y 10930-10975 |
+| `vcc` | D (2806, 8053-8090) and (2807, 10525-10562) | - | the two loads' drains: one diffusion with `mal`'s contact boxes under the rail x 2786-2834 |
+| `vcc` | M 3105-3178, 10984 | - | the sl rows' chain metal into `larr`'s VCC lobe |
+| `c4l_l3` | M 3794-3808, 6330 | in | from `tl3`'s pad (3801,6286) |
+| `rst_c` | M 4077-4091, 6330 | in | from `tl3`'s pad (4083,6327) |
+| `sl_l3` | P 3560, 6400-6420 | in | `tla`'s row from the pad (2697,6413) |
+| `sl_gab` | P 4260, 6510-6530 | in | `eof`'s row: `rst_b` |
+| `lc_step` | P 5003-5022, 6900 | in | the output of `lc1`'s gate 1 |
+| `c4l3_co` | P 3169-3187, 6569 | out | the top row's carry out, onto `tla`'s neck and pad (3175,6542) |
+| `larr_cin_s0` | P 3184, 10998-11022 | out | the constant 1 of `sl0`'s load, on east as `larr`'s row into its row s0 |
+
+Not listed: the nine outputs at the east edge (Not done 2), the metal of the pad (3968,6410) (`rcs_thin_e`: `tl3`'s
+and `busl`'s ports), the rails' south ends at y 10920 and the VCC rail x 3630's north end (Not done 3, 4).

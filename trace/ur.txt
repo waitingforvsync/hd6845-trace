@@ -279,3 +279,29 @@ N M 3171,10960 vcc
 @alias vcc sl3_md
 @alias vcc sl2_md
 @alias vcc sl1_md
+
+# ====================================================================
+# Piece C: line A (the mid-right array's line x 12276-12294, here x 3469-3487; this block's "line x 3478"). Not drawn
+# until run 2. Two pieces, one per counter, and no piece over sl0 (the foot of the VCC rail x 3630 lies there):
+#   c4l: rounded top end y ~6580 over c4l3's top poly row (px.py col 3478 6560 6600 3 metal,metal1: edge line
+#        y 6575-6584), rounded bottom end y ~8506 over field in the channel (col 3478 8490 8590 4)
+#   sl:  rounded top end y ~8576, rounded bottom end y ~10503 just above sl0 (col 3478 10480 10520 3)
+# No pad, ring or hole at any of the four ends (s_la_ends_m.png, s_la_ends_c.png), no contact in the rows (the
+# metal keeps its width in all eight: s_la_rows_m.png), no arm (tools/ur_strap.py --flanks --x0 12272 --x1 12308
+# --fw 12264 --fe 12312 --y0 9900 --y1 10520: none in c4l3-sl1; the mid-right array's arm at the top of r10 has no
+# copy here). Both pieces touch nothing. In every row the line steps 10 px east for master y 10210-10298, as in the
+# mid-right array (ur_strap.py --centres --x0 12262 --x1 12318 --thr 170 --y0 10180 --y1 10324 c4l2 sl3).
+@cell ur_rowa
+M 3478,10003 y10284 3488,10298 y10386 3478,10402 y10491 w=18   # master: row sl1
+@end
+@inst ur_rowa 0,-3427
+@inst ur_rowa 0,-2950
+@inst ur_rowa 0,-2472
+@inst ur_rowa 0,-1995
+@inst ur_rowa 0,-1431
+@inst ur_rowa 0,-954
+@inst ur_rowa 0,-477
+M 3478,8490 y8506 w=18                    # the c4l piece's bottom end
+M 3478,10485 y10502 w=18                  # the sl piece's bottom end
+N M 3478,7300 c4l_la
+N M 3478,9300 sl_la

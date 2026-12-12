@@ -1,0 +1,22 @@
+# Ports of ur (upper rows of the left array: the counters c4l and sl, their clock generator). First written
+# 2026-12-12 (run 2) from the drawn ends in trace/ur.txt; the prose is the Ports table of notes/blocks/ur.md.
+# Only wires with a definite drawn end. Not here: the nine outputs east of the rows (not followed: Not done 2),
+# the metal of the pad (3968,6410) (rcs_thin_e's: tl3 and busl list it), the VCC rail x 3630's north end (drawn to
+# y 6330, where R44 found no metal: Not done 4) and the four rails' south ends at y 10920 (not read: Not done 4).
+# NAME        LAYER  X,Y              DIR  note
+vss           M      2997-3045,6560   -    VSS rail x 3021, north end: tla's link takes over (tla: M 3024,6570)
+vcc           M      3086-3134,6560   -    VCC rail x 3110, north end: tla's link takes over (tla: M 3111,6570)
+vss           M      3249-3299,6560   -    VSS rail x 3274, north end: runs on north (tla: M 3284,6570)
+vss           M      3889-3937,6330   -    VSS rail x 3913, north end: tl3's leg (tl3: M 3911,6350)
+vcc           M      4128-4172,6330   -    VCC rail x 4150, north end: tl3's leg (tl3: M 4150,6350)
+vss           M      3889-3937,10975  -    VSS rail x 3913, south end: in the wide band y 10930-10975 (eof lists the band's metal at (3885,10957) and (3971,10960))
+vcc           D      2806,8053-8090   -    run 2: the VCC diffusion of c4l_ci's load, one piece with the box of mal's contact (2802,8060) under the left column's VCC rail x 2786-2834
+vcc           D      2807,10525-10562 -    run 2: the same at larr_cin_s0's load (the copy 1,2472)
+vcc           M      3105-3178,10984  -    run 2: the chain column's metal of the sl rows (x 3163-3179) runs into the north edge of larr's VCC lobe (larr: M 3105,10984:3178,11022); no contact on the line
+c4l_l3        M      3794-3808,6330   in   the 4-bit counter's L3 line, from tl3's pad (3801,6286)
+rst_c         M      4077-4091,6330   in   the 4-bit counter's pass-gate line, from tl3's pad (4083,6327)
+sl_l3         P      3560,6400-6420   in   the row from tla's pad (2697,6413) (tla: P 3566,6412), to the pad (3757,6410) at the top of sl's L3 line
+sl_gab        P      4260,6510-6530   in   the row of the contact (3968,6520), from the east (eof run 120: rst_b)
+lc_step       P      5003-5022,6900   in   the step input of the clock generator: from the output of lc1's gate 1 (lc1: P 5021,6890)
+c4l3_co       P      3169-3187,6569   out  the top row's carry out: the H1 end blob's north edge, where tla's neck from the pad (3175,6542) comes on
+larr_cin_s0   P      3184,10998-11022 out  run 2: the row of sl0's chain poly and of larr's s0 (larr draws it as P 2897,11010 x3262 w=24): a constant 1 from the load at (2852,10612), the carry into sl0 and into larr's row s0 alike
