@@ -300,8 +300,8 @@ P 12815,6142:12881,6169
 P 12858,6142:12881,6241
 P 12815,6215:12881,6241
 D 12808,6174:12856,6272
-D 12852,6181:12898,6250                 # east of the gate's east side: a strip x 12886-12897 in the gap beside the q
-                                        # line, down into the line. Run 3: firm (r3_C3.png; px.py col 12892: an edge
+D 12852,6181:12904,6250                 # east of the gate's east side: a strip x 12886-12903 in the gap beside the q
+                                        # line and under its edge (east edge x ~12904: review round 8), down into the line. Run 3: firm (r3_C3.png; px.py col 12892: an edge
                                         # line at y 6175-6180, one piece to y 6270, brighter than the field north of it in
                                         # chip 1's metal shot, red over green in chip 2's stripped shot; field under the
                                         # q line; the east side's poly is as bright as the channel side in the clean shot).
@@ -311,13 +311,13 @@ P 12425,6142:12491,6169
 P 12468,6142:12491,6241
 P 12425,6215:12491,6241
 D 12418,6174:12466,6272
-D 12462,6181:12508,6250
+D 12462,6181:12514,6250
 D 12426,6246:12620,6272
 P 12034,6142:12100,6169
 P 12077,6142:12100,6241
 P 12034,6215:12100,6241
 D 12027,6174:12075,6272
-D 12071,6181:12117,6250
+D 12071,6181:12123,6250
 D 12035,6246:12230,6272
 D 13006,6250:13047,6273                 # the line ends (rounded) under the rail east of the last slice
 N D 12900,6259 amr_eq_r3
@@ -341,8 +341,9 @@ D 11714,6152:11728,6220                 # the 17 px gap between the pad and the 
 D 11724,6152:11814,6221                 # band east through the load gate (W 69)
 D 11790,6215:11814,6284                 # down to the line
 D 11796,6248:11840,6274                 # the line, east to the next column
-P 11746,6136:11782,6252                 # load gate block (L 36): orange in both chip-2 shots
-P 11762,6250:11786,6278                 # its foot on the line
+P 11746,6136:11782,6246                 # load gate block (L 36): orange in both chip-2 shots; its orange ends at y ~6243 (review round 8)
+P 11762,6242:11786,6268                 # its foot in the tie box: the plain centre x 11766-11784, y 6252-6266 (the poly in the
+                                        # 10 px band between the plate's end and the centre is not seen: as at every tie)
 B 11760,6247:11790,6288                 # gate tie: framed box 11760-11788 x 6247-6288 at the block's foot, on the line, in
                                         # the open, in all four shots (run 3, r3_D3.png at 6x): firm. The same build as
                                         # the west lobe of L3's tie

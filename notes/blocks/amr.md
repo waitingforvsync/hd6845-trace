@@ -198,7 +198,7 @@ the open gaps the chip-2 shots decide: poly is orange in both. Views: `cache/scr
 4. **East of the big pull-down's east side** (x 12881-12906, y 6176-6250, open gap): an
    outline that runs down into the line; its colour is not readable. `?D`; without it the
    pull-down is 203/25 instead of 241/25.
-   **Resolved 2026-12-12 (run 3, piece C): a diffusion strip x 12886-12897, firm; the pull-down is 236/25.**
+   **Resolved 2026-12-12 (run 3, piece C): a diffusion strip x 12886-12903, firm; the pull-down is 236/25.**
 5. **In c0, is PF separate from the load block below it?** Both are at x 11757-11782; PF's
    foot (y 6124) and the block's head (y 6136) are 12 px apart, with PF's green end-rim between
    (`c0d.png`). Drawn separate. If they were one poly, c0's outer line would be `amr_eq_r3`
@@ -391,7 +391,7 @@ and `B 12897,5930:12926,5964`; `?D 12710,5938:12726,5958` is `D`. `r3_B1.png` (f
 ### Piece C: the x arm, the pull-down's land, the pull-down's east corner (Ambiguities 1 and 4)
 
 `?D 12754,6072:12770,6110` is `D 12752,6076:12770,6110`; `?D 12656,6176:12684,6208` is `D 12656,6183:12684,6208`;
-the three `?D 12852,6176:12906,6250` are `D 12852,6181:12898,6250` (and at -390, -781). `r3_C3.png`.
+the three `?D 12852,6176:12906,6250` are `D 12852,6181:12904,6250` (and at -390, -781). `r3_C3.png`.
 
 - The x arm (gap between the n2 metal and the outer line): `px.py col 12760 6050 6134 3 metal,metal1,acid,acid1b`
   has green field (clean shot) to y 6068, an edge line, one plain piece y 6077-6108 with no line across it in
@@ -403,14 +403,16 @@ the three `?D 12852,6176:12906,6250` are `D 12852,6181:12898,6250` (and at -390,
   -9..8 against 11-27; clean shot red equal to green against red over green by 30-55; chip 2's metal shot by 20
   against 40), an edge line between. `row 6192`: the only lines in the gap are the two metals' own edges (the
   rail's as wide as on the field row `row 6130`). The same at the three copies.
-- The east corner: east of the gate's east side a strip x 12886-12897 lies in the gap beside the q line.
+- The east corner: east of the gate's east side a strip x 12886-12903 lies in the gap beside the q line and under its edge.
   `px.py col 12892 6130 6290 5 metal,metal1,acid,acid1b`: field to y 6170, an edge line y 6175-6180 in both metal
   shots, one piece y 6185-6270 down into the line with no line across it (chip 1's metal shot 159-170 against
   141-148 on the field north of it; chip 2's stripped shot red over green by 15-25 against 0; the clean shot red
   over green against green), an edge line y 6275-6280, field. Under the q line the clean shot is pink (field).
   The gate's east side is channel: its poly is as bright in the clean shot (R 229-245, `px.py col 12866`) as the
   channel side (236-238, `px.py col 12782`), where the top side over field is 201-225. The same at b6 and b5.
-  The strip's east edge is the q line's edge line (x 12898), 8 px short of where it was drawn.
+  The strip's east edge is at x ~12904, under the q line's west edge (the clean shot has a tan stripe x 12898-12900
+  and a dark line x 12904-12906 before the pink of field, `px.py row 6205 12884 12914 2 acid1b,acid1,metal --r 0`;
+  first drawn here to x 12898, corrected by review round 8).
 
 ### Piece D: the column at x 11490 (Ambiguity 6; the load's tie, the line's step, two joins)
 
@@ -430,7 +432,8 @@ the three `?D 12852,6176:12906,6250` are `D 12852,6181:12898,6250` (and at -390,
   against 5-30 on the field above and below; the clean shot not green, where the field is).
 - `?B 11760,6249:11790,6280` (the load's gate tie) is `B 11760,6247:11790,6288`: a framed box x 11760-11788,
   y 6247-6288 at the block's foot, on the line, in the open, in all four shots (`r3_D3.png`, 6x). Inside it a
-  cell that is plain between two dark bands (y 6255-6264) below the block's end: the build of the west lobe of
+  cell that is plain between two dark bands (x 11766-11784, y 6252-6266) below the plate's end, whose orange stops at
+  y ~6243 (the plate is drawn to y 6246 and its foot into the cell since review round 8): the build of the west lobe of
   L3's tie. One copy.
 - `?D 11604,6266:11626,6305` (the line to the exit box under the outer line's foot) is `D`: the "two dark lines
   not explained" are the ring of the box's entry side. `px.py col 11612 6238 6322 3 ...` (under the metal) and
@@ -546,6 +549,44 @@ Connections before and after the fixes (commit 9554386f against the fixed files)
 
 Round 7: no findings that change a connection.
 
+Round 8 (full review of a batch of four pieces of re-reading, 2026-12-12 18:05 +0000; one fresh agent on Claude
+Fable 5.2; images `cache/scratch/amr/review-8/`, 26 used). Covered: run 3's fifteen items (commit dc78e180; pieces A,
+the q box and the short metal; B, L3's tie and To1's source; C, the x arm, the land, the east corner; D, the column
+at x 11490), at the master and the copies. Told to suspect: the removed contact (the box, the second bright block,
+the q diffusion, the metal's two ends; b6's speck); whether the box under the q line is a contact of the q line,
+whether PE's jog reaches it, the west lobe, the poly tab; the joins read from profiles only (x arm, land, the 17 px
+gap); the east strip (diffusion or not, its reach to the line, the east side over active area); the step, the foot
+of b4's gate side, the load's tie and PF against the plate, the two lines north of the exit box. It checked at 6-7x
+in three to four shots with `tools/px.py` (at 1 px on the rings), `tools/unsure.py`, `tools/opendiff.py` and the
+extraction, and found correct: no pits or hole on the q box at any copy in any stripped shot against the control
+contact (12906,5822), the speck in one shot only, no hole at the short metal's head on `wr_r3`'s poly (control
+(13125,5628)), over the q diffusion, at the second block or at its south end; the east box of L3's tie without pits
+at four copies, its ring's sliver tan with lines that dip to 137/163 against 76 for a real field edge, the block's
+poly meeting the box across one line, field x 12930-12942 before PE's jog at all copies, the west lobe red over
+green by 12-21 in chip 2's stripped shot against 0 for field; To1's source (the column's west edge line absent on
+y 5940-5952 at four copies); the x arm and the land at four copies; the east strip one piece from y 6184 to 6270 with
+no line where it meets the line, the gate's poly 240/173 over channel against 215/155 over field at b7, b6, b5, and
+b4's east side over field; the stub's end without a hole; the step (the edge line at x ~11637 on y 6247-6265, gone on
+y 6268-6277 in both chips; the foot gates nothing); the 17 px gap; 8 px of field between PF and the plate; the exit
+box's sliver tan (186/171/126). Findings, both confirmed by the tracer in the photos, both geometry only:
+
+1. *The load's plate ends at y ~6243, not 6252*, and the tie's plain centre is x 11766-11784, y 6252-6266
+   (`px.py col 11775 6236 6290 2 metal,acid,acid1b --r 0`: orange to y 6242, dark y 6244-6252, plain y 6256-6264).
+   Fixed: the plate to y 6246, its foot `P 11762,6242:11786,6268`. Same nets.
+2. *The east strip's east edge is at x ~12902-12906, under the q line's edge, not 12898* (`px.py row 6205 12884 12914
+   2 acid1b,acid1,metal --r 0`; b6 the same). Fixed at the three columns (to x 12904, 12514, 12123). Same nets, W 236.
+
+Could not check: the poly inside the 10 px band between the plate's end and the tie's centre (as at every tie; the
+plate has no other tie). Outside the fifteen items it noted that b4's q line has no bright body on y 6145-6235 in
+either metal shot (`tools/follow.py` stops at (11737,6182)) while its two edge lines and both stripped shots'
+footprint run on: read as present (trap 19); it is drawn as plain metal in the cell, and is not re-read here.
+
+Connections before and after the fixes (commit dc78e180 against the fixed files):
+`tools/t.sh amr sameconn.py dc78e180`: `connections identical`;
+`.venv/bin/python tools/sameconn.py dc78e180`: `connections identical`.
+
+Round 8: no findings that change a connection.
+
 ## Not done
 
 Nothing of the package's region is undrawn, and `trace/amr.txt` has no uncertain item (run 3, 2026-12-12).
@@ -557,7 +598,10 @@ Nothing of the package's region is undrawn, and `trace/amr.txt` has no uncertain
    and the rails south of y 6600 (the strip y 6600-6850 above `mra`'s region; `slbus` draws its poly rows).
 3. Not re-read by run 3, because they are not `?` items: Ambiguity 5 (b4's PF and the load block are drawn as
    two polys 12 px apart) and Ambiguity 7 (the VCC rail's cut-back east edge).
-4. Where the selector's output `tla_w3417` goes on from `tl4_w4545` is `tl4`'s; nothing here.
+4. b4's q line (x 11727-11751) has no bright body on y 6145-6235 in either metal shot, beside the rail's pad
+   (review round 8; its edge lines and the stripped shots' footprint run on): drawn plain, in the cell; a re-read of
+   that stretch by trap 27's tests would settle it (the q line carries `r3_b4_q` to the foot's pull-down).
+5. Where the selector's output `tla_w3417` goes on from `tl4_w4545` is `tl4`'s; nothing here.
 
 ## The inputs and the match line's route (`trace/amrw.txt`)
 
