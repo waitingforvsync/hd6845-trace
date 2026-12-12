@@ -123,9 +123,12 @@ N P 12000,5636 wr_r3
 @cell amr_slice tag=b7
 M 12628,5545 y6440 w=48                 # VSS rail (hangs from the wide metal y 5450-5545)
 N M 12628,6100 vss
-M [ 12816,5627 x12870 y5676 x12860 y5772 x12870 y6335 x12816 ]   # VCC rail (x 12816-12870; its jog west at the foot is drawn after the
-                                        # instances). Its east edge is cut back 10-12 px on y 5676-5772, where L2's block and pad lie in
-                                        # the open beside it (run 4: px.py col 12866, row 5735 at all four copies; corners drawn square)
+M [ 12816,5627 x12870 y5705 x12860 y5772 x12870 y6335 x12824 y5828 x12816 ]   # VCC rail; its jog west at the foot is drawn
+                                        # after the instances. Two steps in its outline (run 4 and review round 9, at all four
+                                        # copies, corners drawn square): the east edge is cut back 10-12 px on y ~5705-5772, where
+                                        # L2's pad lies in the open beside it (px.py row 5716, 5740; on y 5676-5700 the rail has its
+                                        # full width over the west end of L2's block: row 5688); the west edge steps 8-10 px east
+                                        # at y ~5828 (edge line x 12810 above, x 12820 below and down to the foot: rows 5815, 5840, 6345)
 N M 12843,6100 vcc
 M 12735,5627 y6312 w=20                 # thin metal on n2; one contact only (below)
 M 12910,5750 y6348 x12968 w=24          # q line; at the bottom an arm east to a pad. In b4 its body is dim on y 6145-6235, where it
@@ -471,10 +474,10 @@ M 11997,6362:12091,6418
 M 12023,6400 y6600 w=52
 M 11607,6362:11701,6410
 M 11633,6400 y6600 w=52
-M 12843,6330 y6370 w=54
-M 12453,6330 y6370 w=54
-M 12062,6330 y6370 w=54
-M 11672,6330 y6370 w=54
+M 12824,6330:12870,6370
+M 12434,6330:12480,6370
+M 12043,6330:12089,6370
+M 11653,6330:11699,6370
 M 11457,6430 y6600 w=48                 # VSS rails on south
 M 11847,6430 y6600 w=48
 M 12238,6430 y6600 w=48

@@ -2,7 +2,7 @@
 
 ## Status
 
-As of 2026-12-12 18:30 +0000 (run 4, Tom Seddon's session, unattended; Claude Fable 5.2). **The package is finished:
+As of 2026-12-12 18:39 +0000 (run 4, Tom Seddon's session, unattended; Claude Fable 5.2). **The package is finished:
 its region is drawn, with no uncertain item.**
 
 - **The slices** (y 5540-6440; `trace/amr.txt`, cell `amr_slice` four times; 57 transistors): R3 bits 4-7, the
@@ -10,7 +10,7 @@ its region is drawn, with no uncertain item.**
   (`trace/amrw.txt`). Traced 2026-11-17 (review rounds 1-6); run 3 re-read its fifteen `?` items at their own
   places (fourteen firm, one removed: the short metal x 12957 has no contact and floats; "Run 3" below), and run
   4 the three places that were doubted without a `?` (b4's q line beside the rail's pad: present, no contact;
-  b4's PF and the load plate: two polys; the VCC rail's east edge: a notch, now drawn; "Run 4" below).
+  b4's PF and the load plate: two polys; the VCC rail's outline: two steps, now drawn; "Run 4" below).
   `amr_eq_r3` and the equations of bits 4 and 5 are FIRM (`tools/unsure.py --equations`); those of bits 6 and 7
   depend only on `bust`'s two `?P` rows, which carry `c4l2` and `c4l3` to the slices.
 - **The band at the foot of the slices** (y 6400-6600; run 2, 5 transistors, no `?` item): one diffusion band
@@ -209,7 +209,7 @@ the open gaps the chip-2 shots decide: poly is orange in both. Views: `cache/scr
    **Resolved 2026-12-12 (run 3, piece D): seen at 3.3x and by profiles, firm.**
 7. The VCC rail is drawn as one straight path x 12816-12870; between y 5705 and 5770 its east
    edge is cut back diagonally to x 12852 (`mt.png`). No contact is affected.
-   **Resolved 2026-12-12 (run 4): a notch x 12860-12870 on y 5676-5772 at all four copies, drawn.** Geometry only.
+   **Resolved 2026-12-12 (run 4, review round 9): a notch x 12860-12870 on y 5705-5772, and a step of the west edge at y 5828, at all four copies; drawn.** Geometry only.
 
 ## The two lines of each slice north to the bus (first survey; the outer line turned out to be an input)
 
@@ -499,16 +499,32 @@ salmon, a red outline at y 6116-6118, **pink field on y 6120-6134** (192-199/102
 y 6136-6138, salmon. Two edge lines with ground between, in the open and under the metal: two polys (trap 32).
 The load's gate is tied to the line (`amr_eq_r3`) by its own box and nothing else.
 
-### 3. The VCC rail's east edge (Ambiguity 7): a notch, drawn
+### 3. The VCC rail's outline (Ambiguity 7): two steps, drawn
 
-`px.py col 12866 5630 5800 4 metal,metal1,acid1b`: metal on y 5646-5670, a line at y 5674-5678, then orange open
-poly in both chips on y 5682-5746 (108-168/68-135/37-69; L2's block and its pad), lines, and metal again from
-y 5774; `col 12855` is metal throughout. Rows 5690-5750 (`px.py row Y 12838 12884 3`): the bright body ends at
-x 12856-12858 and the edge line stands at x 12862, against x 12874 on rows 5650, 5780, 5800 and 5860. The same at
-the three copies (`px.py row 5735`). So the rail's east edge is cut back 10-12 px on y 5676-5772: the rail is
-drawn as a polygon with that notch (its corners are not resolved and are drawn square). L2's block and pad lie in
-the open beside the rail there, not under it. No contact, no net and no transistor is touched
-(`tools/t.sh amr sameconn.py c0ae0fdc` and `.venv/bin/python tools/sameconn.py c0ae0fdc`: `connections identical`).
+The rail is drawn as a polygon, `M [ 12816,5627 x12870 y5705 x12860 y5772 x12870 y6335 x12824 y5828 x12816 ]`
+(corners not resolved, drawn square). The same at all four copies:
+
+- **East edge, a notch on y ~5705-5772.** Rows 5716 and 5740 (`px.py row Y 12852 12882 2 metal,metal1,acid1b --r 0`,
+  and the same at -390, -781, -1171): the bright body ends at x 12856-12858, the edge line stands at x 12862, and
+  east of it is orange open poly in both chips (L2's pad), with no line at x 12874, where the edge line stands on
+  rows 5650, 5780, 5800 and 5860. The clean shot is open (dark red-brown) from x 12864 on row 5716.
+  *Corrected 2026-12-12 (review round 9): the notch begins at y ~5705, not y 5676 as first drawn.* On y 5676-5700
+  the rail has its full width over the west 10 px of L2's block: the edge line is still at x 12874, the sliver
+  x 12864-12870 west of it is metal in chip 1 at the three copies (row 5688: 147-223/122-192/52-100, against orange
+  poly 107-162/53-97 east of the line), and the clean shot is protected salmon out to x 12878. The master's sliver
+  is the dimmest (chip 1 120-132/52-58), which `px.py col 12866` had read as open poly. The line at x 12861 on
+  those rows is the land's and the block's edge under the metal. No contact there (salmon, no hole).
+- **West edge, a step east at y ~5828** (found by review round 9). The edge line is at x 12810-12812 from the top
+  to y ~5824 (body from x 12815) and at x 12818-12821 from y ~5830 to the foot (body from x 12824-12827):
+  `px.py row 5815`, `5840`, `5870`, `5980`, `6320`, `6345`, `6358` `12800 12832 2 metal,metal1,acid1b --r 0`, and
+  `col 12820 5806 5850 2` (metal to y 5822, the edge line running lengthwise from y 5830). The clean shot's
+  protected colour begins at x 12808 on row 5815 and at x 12816-12818 on row 5870. So the rail is 54 wide above
+  and 46 below; the four pieces at the foot (y 6330-6370) are drawn 46 wide too.
+
+No contact, no net and no transistor is touched: the rail's two contacts lie inside both outlines
+(`C 12825,5680`, x 12810-12840, above the step; `C 12847,6028`, x 12832-12862, below it), and
+`tools/t.sh amr sameconn.py c0ae0fdc` and `.venv/bin/python tools/sameconn.py c0ae0fdc` both end
+`connections identical`.
 
 ### After run 4
 
@@ -652,6 +668,41 @@ Connections before and after the fixes (commit dc78e180 against the fixed files)
 `.venv/bin/python tools/sameconn.py dc78e180`: `connections identical`.
 
 Round 8: no findings that change a connection.
+
+Round 9 (full review of a batch of three re-reads, 2026-12-12 18:39 +0000; one fresh agent on Claude Fable 5.2;
+images `cache/scratch/amr/review-9/`, 7 used). Covered: run 4's three pieces (commit 8b6ed832): b4's q line beside
+the rail's pad, b4's PF band against the load plate, the VCC rail's east edge at the master and the copies. Told to
+suspect: a break of the q line on y 6140-6240, a contact of it on the band or the plate, a bridge to the rail's
+pad, edge lines that are a feature's; the plate reaching the band at either end, a poly going on undrawn; where the
+notch begins and ends and how deep it is, anything uncovered by the new outline, a step elsewhere in the rail's
+outline. It checked with `tools/px.py`, `tools/eof_edgepair.py`, `tools/sameconn.py` and views of the copies, and
+found correct: the clean shot's protected stripe unbroken at x 11737 and x 11748 through y 6124-6250 apart from the
+band's two edge bars, the edge-pair counts (88 of 91 rows in both chips, none in the clean shot); every clean-shot
+pixel in x 11730-11740, y 6157-6212 with red of 180 or more, where the q line's own contact (11735,5822) goes down
+to 60 and the pad's to 112, no hole over the plate, and chip 2's teal stripe under the line also over the
+series-pair diffusion (y 6022-6092), so no contact signature; bare ground on `col 11721` through y 6130-6250 in
+both metal shots (no bridge); field between band and plate at x 11749, 11764, 11772 and 11779, and at x 11737 and
+x 11785 (neither poly goes on undrawn); the notch, about 11 px deep with its bottom at y ~5770; nothing undrawn
+in the regions of pieces 1 and 2. Findings, both confirmed by the tracer in the photos, both geometry only:
+
+1. *The notch begins at y ~5705, not y 5676*: on y 5676-5704 the rail keeps its full width over the west end of
+   L2's block (the edge line at x 12874, the sliver x 12864-12870 metal in chip 1 at b6, b5, b4, the clean shot
+   protected to x 12878; `px.py row 5688` and `5694` at the four copies against rows 5716 and 5740). Fixed: `y5676`
+   to `y5705` in the polygon. No contact there; same nets.
+2. *The rail's west edge steps about 10 px east at y ~5830* and stays there to the foot (the edge line at x
+   12810-12812 above, x 12818-12821 below; `px.py row 5815`, `5840`, `5870`, `5980`, `6320`-`6358`, `col 12820`,
+   at the copies too). Fixed: the polygon's west side at x 12824 below y 5828, and the four pieces at the foot
+   (y 6330-6370) 46 wide. No contact in x 12816-12824 below the step; same nets.
+
+Could not check: a break of the q line inside the band's two edge bars (6-10 rows each); the q line outside
+y 6090-6270 and the plate's tie box (not part of this batch); it did not run `tools/unsure.py` (no `?` item is in
+the batch) and compared the copies by measurement and mosaics, not by a trace overlay.
+
+Connections before and after the fixes (commit 8b6ed832 against the fixed files):
+`tools/t.sh amr sameconn.py 8b6ed832`: `connections identical`;
+`.venv/bin/python tools/sameconn.py 8b6ed832`: `connections identical`.
+
+Round 9: no findings that change a connection.
 
 ## Not done
 
