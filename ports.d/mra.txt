@@ -10,10 +10,10 @@ vss           M      12056-12106,7130   -    VSS rail x 12055-12105 leaves north
 rc0           P      11690,12448-12470  out  row r10 only: the bit's line runs on west to a contact (11590,12460) on a metal x 11580-11600
 cnt_la_a      M      12276-12294,7265   out  drawn top end; the metal runs on to the contact (12285,7124) drawn in wl. It is rc0_q_buf (run 9: the arm at the top of row r10)
 rst_cnt       P      11690,7200-7225    in   the poly row above row r0 that feeds the line x 12902 at (12889,7214); west end as drawn
-hsw_l3        M      12580-12594,7130   in   drawn top end of L3 of rows r0-r3; the real metal north of y 7378 is eof's piece hswl3 (R64)
+hsw_l3        M      12579-12593,7400   in   L3 of rows r0-r3, where eof's piece hswl3 ends on it (run 10: r0's piece of the cell mra_l123 lies on eof's metal, x 12603-12617, from y 7269 down the step to here)
 rc_l3         M      11640,12995-13015  in   west end of the metal along y 13005; eof's piece rcl3 runs on west
-ck_g6         M      12580-12594,16940  in   foot of L3 of rows r11-r18; eof's piece l3h joins it there
-ck_b          M      12493-12532,16893-16922  in   L1 meets the ck_b metal of trunks below row r18
+ck_g6         M      12605-12619,16931  in   foot of L3 below row r18 (run 10: drawn on its metal); eof's piece l3h lies on it from y 16832 and runs on to the pad (12634,16952)
+ck_b          M      12517-12531,16931  in   foot of L1 below row r18 (run 10: drawn on its metal): its diagonal lands on the ck_b metal of trunks (x 12514-12532, y 16900-16996)
 cnt_bus_a     P      13050,9178-9195    ?    bus line A, on east into the wiring channel
 cnt_bus_b     P      11640,9222-9240    ?    bus line B, west end as drawn (a contact at about (11656,9230), not drawn)
 cnt_bus_b     P      13050,9222-9240    ?    bus line B, on east into the wiring channel

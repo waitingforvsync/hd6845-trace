@@ -538,39 +538,50 @@ B 12306,10136:12332,10162                 # tie box (outline 12306-12332 x 10136
 @inst mra_col2 2,6528 tag=hc0
 
 # ---------------------------------------------------------------------------
-# Third column, x 12470-12770 (third run). Lines through all rows, drawn once and
-# straight at their position in the body of a row (y 10045-10290 of the master):
-# x 12493-12507 "L1", x 12536-12550 "L2", x 12580-12594 "L3": three thin lines. In the top
-#   160 px of every row they run 0-22 px further right and wiggle (T1 12496-12528,
-#   T2 12559-12572, T3 12606-12615); no contact lies under them there.
+# Third column, x 12470-12770 (third run). Three thin lines through all rows, "L1", "L2", "L3": in the body of a
+# row (y 10045-10320 of the master) at x 12493-12507, 12536-12550, 12579-12593; at the foot of every row each
+# steps 22-24 px east by a diagonal, runs on at x 12515-12529, 12559-12573, 12603-12617 through the top of the
+# next row, and steps back west by a second diagonal (L3 first to go east and last to come back). No contact lies
+# under them there. Until run 10 they were drawn straight at their body positions through all rows (re-read item
+# R64); since run 10 (2026-12-12) each row's piece of the three is the cell mra_l123 below, on the metal, and the
+# pieces in the routing channels and at the two ends of the array are drawn where they are.
 #   L1 is believed ck_b and L3 ck_a (bottom-end routes in notes/blocks/trunks.md); the
 #   bottom ends are not drawn, so they carry local names here.
 # x 12696-12744: wide rail. Named vss from structure: it is the source of two pull-downs
 #   whose drains have depletion loads to the VCC rail x 12412-12462 (nodes na and nb).
 # Fourth run: the three thin lines are NOT continuous. They are cut and re-arranged in the
 # routing channels between the counters (y 9182-9435 and y 12869-13035), so that each
-# counter has its own clocks. Drawn straight at their body positions in the rows; in the
-# channels they run about 20 px further right (12520, 12568, 12612), which the jogs below
-# only approximate.
+# counter has its own clocks. In the channels they run at their east positions (x 12522, 12566, 12610, plus the
+# row's dx), where every row's foot leaves them.
 # ck_b: L1 of rows r0-r3; at y 9242-9258 it steps right onto the L2 position and runs through
 #   rows r4-r10 without a tap; at y 12907-12927 it steps back left and is L1 of rows r11-r18.
-M 12500,7275 y9250 x12543 y12917 x12500 y16940 w=14
+#   Run 10: in the channel below r3 the metal runs on south from r3's foot at x 12516-12529 to y 9258, turns east
+#   along y 9244-9258 and south again at x 12560-12572 (L2's east position) into r4; in the channel below r10 it
+#   comes out of r10's foot at x 12561-12574, turns west along y 12912-12928 and runs south at x 12517-12530 into
+#   r11 (L1's east position); below r14 it runs straight on. Below r18 the foot's diagonal lands on the ck_b metal
+#   of trace/trunks.txt (x 12514-12532, drawn there from y 16996 up to y 16900).
+M 12522,9184 y9251 x12566 y9442 w=14
+M 12567,12867 y12920 x12523 y13042 w=14
+M 12523,14949 y15016 w=14
 N M 12500,8000 ck_b
-M 12493,16893:12532,16922                 # below row r18 the line steps right to x 12519-12532 (diagonal on the die) and meets
-                                          # the ck_b metal of trace/trunks.txt (x 12514-12532, drawn there up to y 16900)
 # L1 of rows r4-r10: starts on a contact on bus line E, ends free at y 12885. The master clock
 #   of the 7-bit counter.
-M 12521,9346 y9420 x12500 y12885 w=14
-N M 12500,9950 rc_ck_m
+#   Run 10: from the contact's pad the metal runs south at x 12516-12528 (L1's east position) into r4; it ends
+#   free below r10's foot at y ~12885, x 12515-12530, with a rounded end (28 px north of ck_b's turn).
+M 12522,9346 y9442 w=14
+M 12523,12867 y12885 w=14
+N M 12500,10100 rc_ck_m
 C 12521,9360
 # L2: a feed-through position, used only in rows r4-r10 (by ck_b, above). The other pieces have
 #   no contact: rows r0-r3 (y 7275-9196), r11-r14 (y 13037-14970), r15-r18 (y 15012-16940).
-M 12543,7275 y9196 w=14
+#   Run 10: each piece's two ends are at the line's east position: rounded ends at y ~7265 and ~9196 (x 12559-12573),
+#   ~13038 and ~14965 (x 12560-12574), ~15020 (under a poly row's edge bar) and ~16938 (x 12562-12574).
+M 12566,9184 y9196 w=14
 N M 12543,8000 cnt_l2_a
-M 12543,13037 y14970 w=14
-N M 12543,13500 cnt_l2_b
-M 12543,15012 y16940 w=14
-N M 12543,16000 cnt_l2_c
+M 12567,14949 y14967 w=14
+N M 12544,13323 cnt_l2_b
+M 12568,16923 y16940 w=14
+N M 12544,15774 cnt_l2_c
 # L3 (gate of the second pull-down of na: na = NOR(L3, nb), so na is valid only while L3 is
 #   low). For r11-r18 L3 is ck_a (verified in the clean shot); what the other two carry is
 #   not known. One piece per counter:
@@ -587,18 +598,75 @@ N M 12543,16000 cnt_l2_c
 #     the west along y 12996-13014.
 #   rows r11-r18: from the contact (12631,16954); notes/blocks/trunks.md takes the poly behind it
 #     for a second ck_a route (seen at 0.9x only). To be checked: see notes/blocks/mra.md.
-M 12587,7130 y9196 w=14
+#   Run 10 (R64): rows r0-r3: the metal north of r0 is eof's piece hswl3 (x 12603-12615 from the pad (12651,7083) down
+#     to the step at y 7372-7384); r0's piece of the cell lies on it from y 7269. Its south end is a rounded end
+#     at y ~9196, x 12603-12616, below r3's foot.
+#   rows r4-r10: free top end at y ~9438 at x 12603-12616. The foot below r10: the metal comes down at x 12604-12618
+#     to y 13016 and its west half runs on west as a foot y 12993-13016 onto the pad of the contact (12567,13005).
+#     Foot and pad are one metal (px.py row 13004 12544 12624 2 metal,metal1,acid1b): pad centre bright x 12562-12570,
+#     ring x 12574-12578, 4 px of half-bright metal, ONE dark band x 12584-12590 (7 px), the foot bright from
+#     x 12592; the band lies on the east edge of the contact's poly pad (clean shot: the poly's red outline at
+#     x 12584-12587, salmon west of it, pink protected field east of it right across the foot), an edge beneath
+#     the metal (tracing guide, trap 3), not a gap: two edge lines and ground do not fit in 7 px. The control is
+#     the pad's south side (px.py col 12566 12976 13056 2 metal,metal1,acid1b): ring and edge to y 13024, 10 px of
+#     bare ground (y 13026-13034: plain in both metal shots, green in the clean shot), then the edge line of L2's
+#     top end (y 13036-13046): two metals. So the contact is L3's, not L2's (as the fourth run read it).
+#   rows r11-r18: free top end at y ~13040 at x 12604-12618; below r18's foot the metal is eof's piece l3h (x 12606-12618
+#     down to the pad (12634,16952)), which the foot of the cell lies on from y 16867.
+M 12610,9184 y9196 w=14
 N M 12587,8000 hsw_l3
-M 12587,9440 y13005 x12556 w=14
-N M 12587,9950 rc_l3
+M 12611,12867 y13005 x12556 w=14
+M 12590,12993:12618,13016                 # the foot
+N M 12586,10100 rc_l3
 C 12567,13005
 P 12550,12990:12585,13020
 P 11760,12996:12585,13014
 P 11750,12990:11790,13020                 # west end: pad with a contact to a metal line that comes from the west along y 12995-13015
 C 11765,13005
 M 11640,13005 x11780 w=20                 # (west of x 11690 not followed) -- followed by eof run 75 (piece rcl3): to rc_l3
-M 12587,13040 y16940 w=14
-N M 12587,14000 ck_g6
+M 12611,14949 y15016 w=14
+N M 12587,13801 ck_g6
+# The gap between r6 and r7 (86 px more than a row's pitch): the three lines run straight on at their east positions.
+M 12522,10872 y10959 w=14
+M 12566,10872 y10959 w=14
+M 12610,10872 y10959 w=14
+
+# One row's piece of L1, L2 and L3 (run 10, 2026-12-12; re-read item R64), master row r5, y 9915-10403: one row
+# period (477) and 11 px of overlap with the next row's piece. Read in both metal shots in rows r5 and r12
+# (bright runs every 4 px of y; `tools/mra_strap.py --centres --x0 12485 --x1 12531`, `--x0 12531 --x1 12576`,
+# `--x0 12576 --x1 12622` with `--y0 9860 --y1 10340 --thr 170 r5` prints them every 6 px) and on views at 3.4-4.2x:
+#   L1: x 12515-12529 from the row above down to y ~9952, a diagonal to x 12493-12507 at y ~9976, the body (its
+#       contact pad at (12493,10041), mra_col3), a diagonal east at y 10381-10399.
+#   L2: x 12559-12573 down to y ~9978, a diagonal to x 12536-12550 at y ~10000, the body (dim for y 10000-10045,
+#       where it lies along the west edge of the diffusion D 12547,10012:12610,10088), a diagonal east at y 10347-10363.
+#   L3: x 12603-12617 down to y ~10014, a diagonal to x 12579-12593 at y ~10036, the body (its contact pad at
+#       (12592,10113)), a diagonal east at y 10323-10339.
+# Every row has the three foot diagonals, also the last row of each counter (r3, r6, r10, r14, r18: the channels
+# and the array's foot were read row by row, above). No label and no tag: each piece takes its net from the labels
+# above (in rows r4-r10 the cell's L2 is ck_b and its L1 is rc_ck_m).
+@cell mra_l123
+M 12522,9915 y9952 12500,9976 y10381 12522,10399 y10403 w=14
+M 12566,9915 y9978 12543,10000 y10347 12566,10363 y10403 w=14
+M 12610,9915 y10014 12586,10036 y10323 12610,10339 y10403 w=14
+@end
+@inst mra_l123 0,-2646
+@inst mra_l123 0,-2169
+@inst mra_l123 0,-1692
+@inst mra_l123 0,-1215
+@inst mra_l123 0,-477
+@inst mra_l123 0,477
+@inst mra_l123 0,1040
+@inst mra_l123 1,1518
+@inst mra_l123 1,1995
+@inst mra_l123 1,2472
+@inst mra_l123 1,3123
+@inst mra_l123 1,3601
+@inst mra_l123 1,4077
+@inst mra_l123 1,4554
+@inst mra_l123 1,5097
+@inst mra_l123 1,5574
+@inst mra_l123 1,6051
+@inst mra_l123 2,6528
 M 12720,7265 y16940 w=48
 N M 12720,9950 vss
 
