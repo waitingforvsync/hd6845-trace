@@ -1,9 +1,11 @@
 # lc1: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
-# The package's region is x 4400-6450, y 6900-8067.
+# The package's region is x 4400-6450, y 6900-8067, and the band above it, y 6350-6900.
 
-# North side (y 6900)
-vcc         M  4755-4803,6900   -    rail 1 (VCC by structure), runs on north
-vss         M  4842-4893,6900   -    rail 2's arm north
+# North side: the supply legs at the band's top (y 6350, run 3), the signals at y 6900
+vss         M  4668-4716,6350   -    RA's leg from tl4 (its M 4691,5785 y6350): straight through the band and the strip to y 8067, no contact
+vcc         M  4755-4803,6350   -    RB's leg from tl4: rail 1
+vss         M  4842-4890,6350   -    RC's leg from tl4: rail 2's arm
+vss         M  5884-5932,6350   -    the west leg of tl6's wide ground metal (its M 5908,5977 y6350): south into the strap y 7518-7566 of cluster E's VSS rails
 lc_step     P  5012-5030,6890   out  gate 1's output; joins ur's poly, which ends at (5012,6900)
 rcs_x1   M  5070-5090,6900   out  gate 2's output on the metal M_a; still metal at y 6840
 rst_a   M  5117-5133,6900   out  gate 5's output on the metal M_b; followed to y 6800
@@ -14,11 +16,13 @@ rst_c   M  5705-5721,6900   out  gate 7's output, the branch north from the pad 
 ck_out   M  6007-6025,6900   in   latch D's enable, from the north (followed straight to y 6150)
 
 # South side (y 8067)
+vss         M  4668-4716,8067   -    RA, on south: lc2's west rail feed (its port vss M 4668-4712,8067)
 vcc         M  4755-4803,8067   -    rail 1, runs on south
 vss         M  4928-4980,8067   -    rail 2, runs on south
 lc1_w7170   M  5030-5046,8067   in   thin metal T1: gate 2's input, from the south
 rst_n   M  5073-5093,8067   out  metal M_c2: NOT rst, runs on south
 lc1_w7990   P  5072-5092,8067   out  poly under M_c2 (no contact): NOT rst_c, to the ninth gate of the column (lc2)
+lc3_w9299   M  5423-5437,8067   ?    run 3, piece C: lc2's row 4 metal, north by x 5387 and east along y 7434 to the end pad (5537,7432) of the row y 7431; driven from beyond busl's east end (the net has only gates here and in lc2/lc3)
 rst_c   M  5466-5486,8067   out  gate 7's output, south; followed to y 8262
 vcc         M  5840-5892,8067   -    cluster E's VCC rail, runs on south
 lc1_w7928   M  5918-5932,8067   in   thin metal from the pad (5929,7929): from latch D's lower unit in lc2 (believed its output plate, pad about (5934,8133))
@@ -30,6 +34,7 @@ lc1_w7780   M  6287-6307,8067   out  gate E1's output, south from the pad (6296,
 
 # East side (x 6450)
 rst   P  6450,7379-7397   out  gate 3's output on a long poly row; seen to x 6710
+lc3_w9299   P  6450,7421-7441   in   run 3, piece C: the row y 7431 from the pad (5537,7432), onto busl's piece qb (busl_y7432, its port at the same place): one net
 lc1_w7780   P  6450,7772-7788   out  gate E1's output row; seen to x 6710
 
 # Drawn ends inside the strip (the wires go on; not traced yet)
