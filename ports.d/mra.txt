@@ -6,7 +6,7 @@ vcc           M      12935-12979,7130   -    wide rail x 12936-12978 leaves nort
 vcc           M      12890-12978,17100  -    the VCC trunk: the rail x 12957 widened at its foot to x 12890-12978, where the feed of the rails (y 17042-17086) joins it (run 13); it runs on south through the bottom bus field (seen to y 17340), not drawn beyond y 17100
 vcc           M      10548-10592,11925  -    cdp4's VCC rail over the six contacts of the diffusion of the two loads (run 8): drawn again here for y 11925-12178 only; the rail is cdp4's `M 10570,11480 y13650`
 vcc           M      10548-10592,12178  -    the same piece, south end
-vss           M      11824-11876,6850   -    the VSS rail x 12055-12105 turns west at y ~6938 as a strap y 6887-6938 and north again at x 11825-11876 (run 13); it runs on north past y 6820
+vss           M      11824-11876,6850   -    the VSS rail x 12064-12116 turns west at y ~6938 as a strap y 6887-6938 and north again at x 11825-11876 (run 13); it runs on north past y 6820
 vcc           M      12412-12462,6850   -    VCC rail x 12412-12462 leaves north (run 13: drawn to the region's edge; no contact between y 6850 and r0)
 vss           M      12696-12744,7140   -    VSS rail x 12696-12744: eof draws it on north from here (M 12720,6820 y7140)
 rc0           P      11690,12448-12470  out  row r10 only: the bit's line runs on west to a contact (11590,12460) on a metal x 11580-11600

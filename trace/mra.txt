@@ -9,19 +9,21 @@
 # x 11803-11852: VSS for the chain column (sources of the NOR pull-downs). Ends at both
 #   ends of the array (top y 7265, bottom y 16940).
 # x 11893-11942: VCC (drains of the depletion loads). Leaves the region at top and bottom.
-# x 12055-12105: VSS (INV1/INV2 pull-down sources). Leaves at the top, ends at y 16945.
+# x 12064-12116: VSS (INV1/INV2 pull-down sources). Leaves at the top, ends at y 16945.
 M 11828,7265 y16940 w=48
 N M 11828,9950 vss
 M 11917,7130 y17060 w=48
 N M 11917,9950 vcc
-M 12081,7130 y16945 w=50
+M 12090,7130 y16945 w=52                  # review round 13: the rail is x ~12064-12116 (edge lines x 12061-12064 and 12115-12118 in both
+                                          # metal shots: px.py row Y 12046 12126 3 metal,metal1, Y = 6975, 7060, 7100, 9300, 12950, 15000,
+                                          # 16900); drawn x 12056-12106 until then
 N M 12081,9950 vss
 # Run 13 (2026-12-12): the two rails north of y 7130, to the region's edge. Neither has a contact up there (the dark
 # dots on them lie at different places on the two chips; the clean shot is pink, field, under both).
 M 11917,7130 y6999 x11690 w=52            # the VCC rail turns WEST at y ~7025 as a strap y 6973-7026 (px.py col 11800 6960 7040 3
                                           # metal,metal1: edge lines y 6972 and 7026-7029; rounded east end x ~11942). It runs on west
                                           # onto wl's VCC rail x 11605-11655 (px.py row 7000 11590 11720 5: metal right through)
-M 12081,7130 y6912 x11850 y6850 w=52      # the VSS rail turns WEST at y ~6938 as a strap y 6887-6938 (px.py col 11920 6872 6950 3) and
+M 12090,7130 y6912 x11850 y6850 w=52      # the VSS rail turns WEST at y ~6938 as a strap y 6887-6938 (px.py col 11920 6872 6950 3) and
                                           # NORTH again at x 11825-11876 (px.py row 6860 11810 11890 3), on past y 6820. It passes
                                           # over wl's poly column x 11977-11993 (rc_eq_r7) without a contact: the column keeps its
                                           # width, no pad, no hole in the clean shot (run 13, a view at 5x in four shots)
@@ -487,7 +489,8 @@ P 12318,10276:12330,10288                 # its stub west along the top (px.py r
                                           # notch (12313-12325 x 10289-10298) on the output bar's north end, or the stub's end on the
                                           # east ring of the g1 box (B 12279,10281:12313,10312). The box covers both places. Run 13:
                                           # no other copy of this build of load on the die (findcell.py, clean shot, eight
-                                          # orientations: the 28 known copies 0.85-1.00, nothing else over 0.61). Was
+                                          # orientations: 27 of the 28 known copies 0.85-1.00, `ur`'s sl0, under a wide metal, below
+                                          # 0.55; the best other hit, 0.61, is a different load, mirrored, beside sl0). Was
                                           # ?B 12306,10301:12324,10332 on the plate's old west part until run 13.
 D 12405,10282:12473,10332                 # VCC box under the rail
 C 12433,10305
