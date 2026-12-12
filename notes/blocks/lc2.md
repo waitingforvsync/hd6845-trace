@@ -2,7 +2,7 @@
 
 ## Status
 
-True after run 12 (2026-12-12 14:30 +0000, Tom Seddon's session, an unattended run; Claude Fable 5.2). One
+True after run 13 (2026-12-12 15:20 +0000, Tom Seddon's session, an unattended run; Claude Fable 5.2). One
 Status and one Not done: each run rewrites them. What stood here for runs 1-10 is at the end of the file ("Record: the
 status texts of runs 1-10").
 
@@ -11,17 +11,19 @@ status texts of runs 1-10").
   below latch C (a copy of `tl5_inv`), the gate column south of latch B (an inverter and an AND-OR-INVERT), gate 9 of `lc1`'s
   column, the west gate cluster (two toggle flip-flops, the third and fourth stages of the five-stage ripple counter: the
   cell `lc2_ff` and its turned copy), the staircase of metals west of latch B, the bus fields and the through lines. In the
-  strip `eof` drew or re-read the thin metals x 5626, 5756 and 5974, and `ur` the metal x 4425-4439 at the west edge.
-- **Run 12: the cell `lc2_ff` has no uncertain item left.** Its five `?D` were read at the master and at the cell's three
-  other placements (this file's turned copy, `lc3`'s stage E4, `eof`'s `s3`): the column west of the rail is diffusion and
-  the clear's transistor on each master is there (Ambiguity 12 closed); the strip from node T to the plate of K4's load is
-  diffusion (Ambiguity 16 (a) closed); the "second strip" of K3's load is not there and is removed (one parallel load
-  transistor fewer at each placement; no net changed). Section "Run 12".
-- **Run 12, second batch: the cells' ties at this file's copies** (R35(b)): latch C's two and latch B's lower one read
-  as their masters and are drawn firm; latch B's upper one and the `tl5_inv` copy's do not (the shots disagree) and stay
-  the cells' `?` (Ambiguity 18).
-- Run 11 (five re-reads: T1's last stretch plain metal, the inverter's output box and three load ties firm): section
-  "Run 11".
+  strip `eof` drew or re-read the thin metals x 5626, 5756 and 5974, and `ur` the metal x 4425-4439 at the west edge and
+  the VSS diffusion under tracks A, B and C (`trace/ur.txt`, its run 5, piece C).
+- **The strip is traced.** No `?` item is in this file; nothing in the strip is known to be undrawn but one ringed box
+  inside a poly block that joins nothing either way (Not done 2). What is uncertain is two ties of other packages'
+  cells at their copies here (Not done 1).
+- **Run 13** (section "Run 13"): node D's output box and its poly stub are drawn (Ambiguity 9: a buried contact that
+  joins nothing new); the gate of K3 is read from the edge lines that cross its poly, at all four placements of
+  `lc2_ff` (Ambiguity 15 closed: it was inferred); `rst_ck`'s metal has no contact on latch C's data poly (Ambiguity 3
+  closed, by the three stripped shots against the pad 40 px east) and is one metal through its east turn (Ambiguity 5
+  closed); the diffusion under tracks A, B and C is `ur`'s drawing (Ambiguity 13 closed); the "strip under the VCC
+  rail" of the old Not done is field. No net changed.
+- Runs 11 and 12 (re-reads of T1's last stretch, the inverter's output box, five load ties, the five `?D` of `lc2_ff`):
+  sections "Run 11", "Run 12".
 
 ```
 lc2_w8552, lc2_w8725, lc2_w8298, lc2_w8692 (the flip-flop: K1-K4)      firm since run 12 (K2, K3 before)
@@ -38,8 +40,8 @@ lc1_w7733, lc2_w8215 (latch B); tl4_w4068 = NOT lc2_w8822             marked: th
   `lc2_w9210`; `eof_w9332`, `eof_w9472`, `eof_w9505`, `lc2_w8475`); of the counter's five stages only `lc3`'s folded
   stage B0 has marked equations left (`lc3_w10123`, `lc3_w10210`: `lc3`'s own items).
 - Full extraction with every trace file: 2,449 nets, 5,109 transistors, 0 errors, 0 warnings. `tools/unsure.py
-  --equations`: 1,223 of 1,543 firm (1,215 before the run); 902 uncertain items (922). `tools/openports.py --prefix lc2`:
-  no open end. No `?` item is left in this file; what is uncertain in the strip is the cells' own ties (Not done 1).
+  --equations`: 1,225 of 1,543 firm; 902 uncertain items. `tools/openports.py --prefix lc2`: no open end.
+
 
 ## Inventory (from `cache/scratch/lc2/survey.png` 0.62x, `sv_[abcd]_[am].png` 1.25x; coordinates +-20)
 
@@ -224,7 +226,7 @@ plate's top bar (the tie; the mirror image, about x 5868, of the tie of the inve
 shot, a pit in the chip-2 stripped shot). From the block a poly row runs east under the VCC rail (y 9176-9194) to
 x 5940 and south on x 5924-5940 through the strip's edge (`tl5_tracks.py rows row 5790 5960 4 9184`, `rows col 9160
 9270 4 5928 5936`). It is labelled `lc2_w9185` and joined to the plate, and so to node D, by one uncertain poly
-(Ambiguity 8). Node D also has a box on its west lobe under the west thin metal (Ambiguity 9).
+(Ambiguity 8). Node D also has a box on its west lobe under the west thin metal (Ambiguity 9; drawn in run 13).
 
 **Across the south edge.** `lc3`'s shapes begin at y 9255. Six items are drawn 23 px into `lc3`'s strip to meet them,
 each seen without a break across y 9233-9255: the two rails, the two thin metals, the column (one diffusion
@@ -821,6 +823,120 @@ latch's other node) and `tl4_w4068`.
 
 Not seen at any of the five: poly through a box's band (the standing of every buried contact).
 
+## Run 13 (2026-12-12): node D's box drawn; four standing readings checked by measurement (Ambiguities 3, 5, 9, 13, 15)
+
+One new pair of shapes (piece `boxd`) and four re-reads that change no geometry. No net changed: `tools/t.sh lc2
+sameconn.py 3fa60834` and `.venv/bin/python tools/sameconn.py 3fa60834`: `connections identical` (the stub has no
+name and no other end). Full extraction 2,449 nets, 5,109 transistors, 0 errors, 0 warnings; `tools/unsure.py
+--equations`: 1,225 of 1,543 firm, 902 uncertain items (as before). Every tool cited is in git; views `r13_boxd.png`
+(3.2x, four shots), `r13_boxd_copy.png` (the mirror box, the same), `r13_noded.png` (2.1x), `r13_sv1.png`,
+`r13_sw1.png` (1.6x, 1.9x), overlay `r13_ov_boxd.png` in `cache/scratch/lc2/`; the measurements with their commands
+in `cache/scratch/lc2/survey.md`.
+
+### Piece `boxd`: node D's output box and its poly stub (Ambiguity 9): drawn
+
+`P 5596,9112:5634,9134`, `B 5616,9106:5652,9140`.
+
+- **What is there.** A rounded rectangle x 5592-5652, y 9108-9138, half under the west thin metal (x 5619-5633).
+  `.venv/bin/python tools/lc1_mat.py metal r 5586 5660 2 9102 9144 2 --r 0`: the outline's west end x 5590-5596
+  (65-88) on y 9112-9134, its north side y 9108-9112 (17-90) and south side y 9134-9140 from x 5596 east; on the east,
+  dark from the thin metal's edge line to x 5650 on rows 9112-9132 (23-73), rising at x 5652-5654, where the rows of
+  node D above and below the box read plain ground in that gap (125-162 at x 5644-5658 on rows 9100 and 9146;
+  `lc1_mat.py metal r 5606 5670 2 Y Y 1`, chip 1's metal shot the same: 35-73 against 132-152).
+- **Its west part is poly, and the poly runs on under the thin metal.** Interior x 5598-5610, y 9114-9132: red 99-167
+  with blue 42-71 in chip 2's metal shot (`lc1_mat.py metal b 5586 5622 2 9102 9144 2 --r 0`; the ground west of it,
+  x 5586-5588: blue 73-85). Under the thin metal, chip 2's stripped shot is red over green by 51-79 at x 5622-5628 on
+  rows 9116-9132 and -42 to 6 at the same x on node D's rows north and south of the box (y 9102-9106, 9140-9144;
+  `lc1_mat.py acid rg`, same window): poly on the box's rows only. It falls to 8-37 at x 5632 and to -9..20 at
+  x 5634-5642.
+- **The stub is closed.** West of the end's outline the clean shot has the green rim of open poly (x 5592-5596, red
+  minus green -18 to -34) and field beyond; rows 3 and 4 (y 9068-9090, 9156-9176) are apart from it, with plain ground
+  between on rows 9102-9104 and 9142-9144 (chip 2's metal shot 131-169 from x 5586 to x 5606).
+- **The box lies inside node D.** Node D's diffusion is north, east and south of it: tan under the thin metal on rows
+  9100 and 9146 (clean shot 144-193 at x 5624-5640) and plain between the box's east outline and the rail (x
+  5654-5658, 116-153 on the box's rows, as on the rows above and below). A closed outline with diffusion on three
+  sides and poly entering from the fourth is a buried contact's window.
+- **The build.** It is the mirror image, about x 5869.5, of the output box of the inverter below latch C (the
+  `tl5_inv` copy: the cell's `B 5161,4794:5205,4830` lands at (6094-6138, 9105-9141), its poly leaves east to a pad),
+  as the AND-OR-INVERT's load and tie are the mirror image of that inverter's. Here nothing takes the output from the
+  box (the output row leaves from the plate, piece `ltie` of run 11), so the poly is a stub, like the one on latch B's
+  box.
+- Not seen: the contact itself (the box's centre is under the thin metal; the clean shot is cream there, 146-203 at
+  x 5624-5636, with no hole: run 5's and its reviewer's "no contact of the metal" stands). If the stub were not tied,
+  it would be a poly island on node D's edge: no net depends on it either way.
+
+### Piece `k3g`: the strip x 4818-4838 is a gate (Ambiguity 15 closed)
+
+No geometry change. Run 9 inferred the channel (N has no other way out); it is now read.
+
+- `.venv/bin/python tools/lc1_mat.py metal r 4796 4872 2 8804 8950 4 --r 0` (and `metal1 r`): along the strip the
+  rail's metal ends at x 4812; then a line at x 4814-4816, a sliver x 4818-4822 (83-176), a line x 4824-4826 (66-102),
+  the body (x 4830-4836: 115-169), a line x 4840-4844 (68-116), and X plain from x 4848 (135-174 at x 4848-4854). The outer two lines
+  are 27 px apart, a gate's length; the middle one is the rail metal's own edge over the poly (at the turned copy the
+  metal reaches 8 px further and that line with it, the outer two staying 27 px apart).
+- **E's two edge lines cross the poly.** Row 8832: dark right across, from under the rail to x 4842 (13-43 on the
+  strip in chip 2, 25-67 in chip 1), X plain beyond (93-163 from x 4846). Rows 8900-8904: dark right across the strip
+  (19-62; 24-51) and on across X's foot. Between them the body reads 115-169 on every row; south of them, where the
+  strip runs over field to its end (rows 8908-8940), no row is dark. A diffusion edge under a poly is such a dip
+  (trap 38); a strip lying in a field gap between two diffusions would have E's edge turn at its west flank.
+- **One line on each flank.** E (under the rail's east part) lies against the strip's west line and X against its east
+  line (x 4840-4844, 4-6 px) with no second line and no ground between.
+- **The copies.** `eof`'s `s3` (`lc1_mat.py metal r 4800 4860 2 9600 9692 4 --r 0`, `metal1 r`): dark across on row
+  9616 (22-41; 32-46) and row 9684 (27-45; 24-40). The turned copy (`metal r 5052 5112 2 8642 8734 4 --r 0 --rot180`):
+  row 8722 (24-54) and rows 8654-8650 (28-52 on the part of the strip that the rail's metal does not cover, x
+  5070-5078). `lc3`'s E4 (`metal r 5052 5112 2 9424 9516 4 --r 0 --rot180`): row 9504 (26-62) and row 9432 (23-74).
+- The clean shot's peach on the strip (run 9's doubt) is the rail's protected margin, which covers the strip's west
+  half; chip 2's stripped shot was not read again.
+
+### Piece `a3`: `rst_ck`'s metal on latch C's data poly: no contact, one metal (Ambiguities 3 and 5 closed)
+
+No geometry change. The metal x 6422-6440 lies on the poly x 6420-6443 for y 8117-8181; a contact would join `rst_ck`
+and `tl3_w3982`.
+
+- **The three stripped shots through the centre, against a certain contact of the same poly** (trap 26): the pad
+  (6470,8127), 40 px east, where the poly's top ends under the metal x 6462-6480. `tools/t.sh lc2 px.py col 6470 8100
+  8154 3 acid,acid1,acid1b,metal,metal1`: a hole on y 8121-8130, chip 2's stripped shot 157-177 / 156-163 (red equal
+  to green), chip 1's fringed shot 97-161 / 90-153; the clean shot is vivid orange there with no green (trap 26's
+  converse). `px.py col 6431 8096 8190 3` (same shots): solid poly from y 8123 to y 8180, 161-208 / 108-155 and
+  202-223 / 133-174, red over green by 30 or more and by 49 or more on every row.
+- The same as maps: `.venv/bin/python tools/lc1_mat.py acid rg 6454 6488 2 8112 8144 4 --r 0` and `acid1 rg` (the
+  pad): -14 to 17 at x 6468-6474, y 8124-8128, and -59 to -24 at the hole's centre (x 6472-6476, y 8124-8128), inside 40-90.
+  `lc1_mat.py acid rg 6414 6448 2 8116 8184 4 --r 0` and `acid1 rg` (under the metal): chip 1's fringed shot 25-89 at
+  every sample of x 6424-6436 from y 8120 to y 8184; chip 2's low only on two patches 4 px wide at the poly's west edge (x 6424-6426: 0-21
+  at y 8128-8132, run 3's "paler spot", and 7-16 at y 8144-8148), where chip 1's is solid (37-57). No hole of a
+  contact's size in either, and the metal keeps its width (run 3).
+- **The line across the east turn is the poly's east edge** (Ambiguity 5). `lc1_mat.py metal r 6424 6470 2 8140 8200 4
+  --r 0` (and `metal1 r`): on the turn's rows 8168-8176 the line's minimum is at x 6444 (52-68; 45-69), about 8 px
+  wide with bright metal on both sides (183-214 and 166-234 in chip 2); south of the metal, in the open, the poly's
+  east edge line has its minimum at the same x 6444 (rows 8188-8200: 44-70; 58-72), and north of the turn it runs under the metal's
+  east edge. One line in line with an edge beneath, not two metals' edges with ground between.
+
+### Piece `a13`: the diffusion under tracks A, B and C is `ur`'s drawing (Ambiguity 13, old Not done 3); two notes
+
+No geometry in this file (a comment at `D 4588,8354:4756,8424`).
+
+- `ur` run 5 (piece C; reviewed there, its round 4) and run 4 drew it in `trace/ur.txt`: the wide part `D
+  4440,8344:4598,8430`, which overlaps this file's box by 10 px, the tongue `D 4440,8425:4527,8538`, the strip under
+  track A `D 4459,8533:4494,8645` and `D 4457,8640:4497,8770` to `sl4`'s source box, and the side box under track A
+  from y 9085 (review round 14's "diffusion under track A from y 9083 south"). `vss` to `vss`; no poly across, no
+  contact of a track.
+- This run's own cuts agree: `tools/t.sh lc2 railprof.py 4468 4482 8300 9233` (and `4510 4524`, `4555 4569`): diffusion
+  under A y 8337-8778, under B y 8352-8546, under C y 8352-8438; `px.py row 8320`, `8390`, `8480` (`4440 4600 4 all`):
+  the clean shot under each track pink at y 8320 and tan (200 / 179 / 133) at y 8390, at y 8480 tan under A and B and
+  pink under C; in the gaps at y 8390 the clean shot has the dark bar of trap 2 (63-73 / 49-67 / 46-67) where at
+  y 8320 it has the olive strip of field (92-110 / 102-123 / 48-58); no edge line between track C and the open green
+  of this file's box (x 4576-4600).
+- **Two green patches of the clean shot in the south-west corner are not diffusions** (`.venv/bin/python
+  tools/opendiff.py 4400 8300 4760 9233`): (4535-4590, 9006-9027) is the 8 px rim between the outline of track C's end
+  pad and the row y 9020-9034 (`px.py col 4560 9000 9120 4 all`: green only on y 9018-9026, an edge in the metal
+  shots); (4603-4633, 9092-9110) is 12 x 16 px of ground between the ring of the pad (4604,9080) and the L metal
+  (`lc1_mat.py acid1b rg 4580 4670 4 9056 9140 4`), touching nothing. The plain areas south of them ((4560,9085),
+  (4640,9180), (4660,9160)) are field: clean shot 158 / 142 / 100, chip 2's stripped shot red equal to green.
+- **The "strip under the VCC rail" (5857-5878, 8110-8152) of the old Not done is field** (trap 1). `lc1_mat.py acid1b r
+  5836 5900 4 8092 8168 4` (and `rg`): on rows 8116-8148 pink within 12 px of the rail's two edges (179-202, red over
+  green by 57-88) and grey-khaki along its centre (x 5860-5868: 137-164, -6 to 25); the VCC boxes north (to y 8104) and
+  south (from y 8160) are flat tan (173-204, red over green by 15-49) behind a dark line each.
+
 ## Ports
 
 `ports.d/lc2.txt` (kept in step with this). Latch B: enable `clk_lc` north on metal x 5560 at y 8067 (into
@@ -900,6 +1016,10 @@ the fifth staircase line). `tools/openports.py --prefix lc2` listed the four as 
    the metal is yellowish and speckled, not salmon (the clear's cross-under is the same colour under A and B,
    where a contact is impossible), and the chip-2 stripped shot has a small paler spot at (6426,8130), 6 x 9 px,
    at the poly's west edge. Working assumption: no contact. `e2.png` (4.6x, four shots), `e4.png`.
+   **2026-12-12, run 13: closed, no contact. All three stripped shots through the centre line against the pad
+   (6470,8127) of the same poly 40 px east: the pad has a hole in chip 2's and in chip 1's fringed shot, the poly under
+   this metal has none along y 8120-8180 ("Run 13", `a3`). The paler spot at (6426,8130) is 4 px at the poly's west
+   edge in chip 2 only.**
 4. `lc1_w7928` and its row `lc2_w8083` are one net only through the `?` tie of the unit's load plate (the metal
    is on the plate, the row on the node's box): an alias, as `tl1`'s `tl1_w4287` / the wire `tl1` called w4095.
    **2026-12-12, run 11: the tie is read at this copy's own place and drawn firm outside the cell ("Run 11", `dtie`); the
@@ -907,6 +1027,9 @@ the fifth staircase line). `tools/openports.py --prefix lc2` listed the four as 
 5. The dark line 8 px wide at x 6439-6447 across the east turn of the metal x 6422-6440 (both chips) is read as
    the edge of the poly underneath, not a gap between two metals (bare ground between metals is 15 px or more
    here and 9-A in the chip-2 map; this is 3). If it were a gap, the piece east of it would be another net.
+   **2026-12-12, run 13: closed. The line's minimum (x 6444) is in line with the poly's east edge line as it shows in
+   the open south of the metal (x 6442-6446, y 8188-8200) and north of the turn: the poly's edge under one metal
+   ("Run 13", `a3`).**
 
 6. **The thin metal x 5967-5981 over three tie boxes: drawn uncertain, taken to pass over** (run 4). `tl5_tracks.py
    v 5972 8060 9215` finds no metal in either chip at y 8097-8136 (over the `?` tie box of latch D's lower unit, copy
@@ -949,6 +1072,8 @@ the fifth staircase line). `tools/openports.py --prefix lc2` listed the four as 
    mirror image of the inverter below latch C has its output's buried contact, so it is probably node D's output
    box with a poly stub on it and no row leaving (as the stub on latch B's box). The thin metal over it is bright
    between two bars of 10-13 px with no hole and no widening: no contact (tracer and reviewer).
+   **2026-12-12, run 13: drawn (`P 5596,9112:5634,9134`, `B 5616,9106:5652,9140`): the mirror image of the output box of
+   the inverter below latch C, with a stub where that one has its row ("Run 13", `boxd`). It joins nothing new.**
 10. **The east thin metal x 5749-5763** (`clk_w`) is drawn uncertain inside latch B (y 8114-8548: dim and 5 px
    west of its line, `textmap.py 5738 8108 5774 8206`) and over three stretches south of it where neither chip
    passes the metal test (`tl5_tracks.py v 5757 8920 9245 --half 6`). No contact was found on it anywhere in the
@@ -981,6 +1106,10 @@ the fifth staircase line). `tools/openports.py --prefix lc2` listed the four as 
    the rail's etch line lies between them). **It is larger than drawn**: in the clean shot the area under tracks C
    (to y 8430), B (to y 8540) and A (the whole way south) is the pale tan of diffusion under metal, and the chip-2
    stripped shot has interference fringes there (`y16.png`, `y16_c.png`): not drawn, not understood (Not done).
+   **2026-12-12, run 13: the diffusion under the tracks is drawn, by `ur` (its run 5, piece C, and run 4; `trace/ur.txt`):
+   a wide part x 4440-4598, y 8344-8430 that is one with this file's box, a tongue x 4440-4527 down to y 8538 and a
+   strip under track A on south to `sl4`'s source box; `vss` to `vss`, no poly across it, no contact of a track on it.
+   This run's own profiles agree ("Run 13", `a13`). The rail's feed from the north is as it was.**
 14. **Latch K, east of the rail** (run 8): two outlined shapes are taken as field: the strip (4812-4832, 8655-8705)
    west of K2's tongue (an outline that hooks from row a's end down to y 8708: `y9_m.png`), and the ringed end
    (4822-4842, 8466-8492) of the gate of K1's third pull-down, drawn as that poly's end over field. If either were a
@@ -991,6 +1120,9 @@ the fifth staircase line). `tools/openports.py --prefix lc2` listed the four as 
    (y 8834, 8904) run on under the strip. But the strip is peach there in the clean shot, not the orange-red of the
    other gates, and the chip-2 stripped shot is mixed (`px.py row 8855 4776 4876`). Drawn firm; if it is wrong, X has
    no pull-down at all. Also the second load strip (`?D`), above (run 12: not there, removed).
+   **2026-12-12, run 13: closed, a gate. E's two edge lines (y 8832 and y 8900-8904) run on across the poly to X's west
+   edge in both metal shots, at all four placements of the cell, and E and X each lie against the poly behind one
+   line ("Run 13", `k3g`). The clean shot's peach is the rail's protected margin over the strip's west half.**
 
 16. **Gate K4** (run 9, after review round 14). **(a) is closed, run 12 (2026-12-12): the strip is diffusion, firm
    ("Run 12", piece `k4s`); (b) stands.** (a) The diffusion strip from T's band south to the plate is 14 px wide
@@ -1039,34 +1171,31 @@ the fifth staircase line). `tools/openports.py --prefix lc2` listed the four as 
 
 ## Not done
 
-True after run 12 (2026-12-12). **To take next: item 3** (one batch of re-reads: what the diffusion under tracks A, B
-and C joins, by edge lines and band classing as in "Run 12", piece `col`), then item 2's two boxes. Nothing in the strip is known to be undrawn but the two boxes of item 2
-(`tools/undrawn.py 4400 8067 6450 9233 --layers DPM`: 1 %). The lists of runs 1-10 are at the end of the file
-("Record: the Not done lists of runs 1-10"); what is still open of them is here.
+True after run 13 (2026-12-12). **The strip is traced; nothing here is ready to be taken next.** What is left waits for
+another direction (item 1) or joins nothing (item 2). `tools/undrawn.py 4400 8067 6450 9233 --layers DPM`: 1 %. The
+lists of runs 1-10 are at the end of the file ("Record: the Not done lists of runs 1-10"); what is still open of them
+is here.
 
 1. **Two cell ties are still the cells' `?` items** (Ambiguity 18; they mark `lc1_w7733`, `lc2_w8215` and `tl4_w4068`):
    latch B's upper unit (`tl1_ub`, box about (5731-5754, 8254-8274)) and the `tl5_inv` copy below latch C (box
    (5929-5960, 9053-9078)). Both were read in run 12 and the shots disagree: not to be read again from these five
    shots; they wait for another direction (the pass over the masters, R35(b), or simulation). The other three ties of
    this file's copies are firm ("Run 12", second batch).
-2. **Two boxes seen and not drawn**, neither joining anything that is seen: the box on node D under the west thin metal,
-   (5594-5652, 9108-9138) (Ambiguity 9); the second ringed box inside the output's poly block, (5810-5834, 9157-9180)
-   ("Run 11", `ltie` (c): a second box on the poly, or a notch of field in it: nothing enters it either way).
-3. **The diffusion under tracks A, B, C** west of K1's contact column (Ambiguity 13): tan under the three tracks from
-   y 8340 to y 8430 (C), 8540 (B) and on south (A); what it joins is not read. A diffusion under track A from y 9083 south
-   (review round 14) likewise.
-4. Geometry noted and left (same nets): latch B's VSS box's diffusion runs on north of y 8062; the upper load's channel
-   may be y 8889-8935 (drawn 8911-8940); t132's poly is about 18 long (the cell gives 12); the copy of `tl1_ua` in latch
-   D lies 5-7 px north of where the cell puts it (the firm tie of run 11 is drawn at its own place); a strip under the
-   VCC rail at (5857-5878, 8110-8152) reads as diffusion and is not drawn (VCC to VCC); the thin metal of the cell
-   `tl1_ub` lies 8-10 px east of the real one at `lc1`'s copy (R35(b), for the pass over the masters); at latch B's `tl1_ua` the plate's foot begins at x 5769 (the cell
-   draws 5781); the clear's row
-   of `lc2_ff` measures y 8590-8614 between its edge lines (drawn 8596-8612); what is under the ringed box at the head
-   of K4's long poly (Ambiguity 16 (b)) and whether K3's strip x 4818-4838 is a gate as drawn (Ambiguity 15) are as
-   they were.
-5. Not this package's: where the through lines and the staircase's metals go beyond the strip is in `lc1`, `lc3`, `busl`,
+2. **One box seen and not drawn**, joining nothing that is seen: the second ringed box inside the output's poly block,
+   (5810-5834, 9157-9180) ("Run 11", `ltie` (c): a second box on the poly, or a notch of field in it: nothing enters
+   it either way). Read by run 11 and its reviewer; not to be read again without a new shot.
+3. Geometry noted and left (same nets): latch B's VSS box's diffusion runs on north of y 8062 (`lc1`'s strip); the upper
+   load's channel may be y 8889-8935 (drawn 8911-8940); t132's poly is about 18 long (the cell gives 12); the copy of
+   `tl1_ua` in latch D lies 5-7 px north of where the cell puts it (the firm tie of run 11 is drawn at its own place);
+   the thin metal of the cell `tl1_ub` lies 8-10 px east of the real one at `lc1`'s copy (R35(b), for the pass over the
+   masters); at latch B's `tl1_ua` the plate's foot begins at x 5769 (the cell draws 5781); the clear's row of `lc2_ff`
+   measures y 8590-8614 between its edge lines (drawn 8596-8612, inside the lines as the guide asks); what is under
+   the ringed box at the head of K4's long poly (Ambiguity 16 (b)) is not seen, as at every buried contact; the two
+   outlined shapes of Ambiguity 14 are taken as field.
+4. Not this package's: where the through lines and the staircase's metals go beyond the strip is in `lc1`, `lc3`, `busl`,
    `eof` and `ur` (`tools/ports.py --prefix lc2`: 93 meetings, 10 ports without a partner, all through lines and rails at
-   the south and east edges whose neighbours have no port line there; the extraction joins them).
+   the south and east edges whose neighbours have no port line there; the extraction joins them). Two small green
+   patches of the clean shot in the south-west corner are not diffusions ("Run 13", `a13`).
 
 ## Review
 

@@ -382,6 +382,15 @@ N P 5560,9210 lc2_w9210
 # diffusion runs east as the lower load's strip under the plate to the inverter's VCC box
 N D 5688,9125 lc2_w9125
 D 5750,9104:5848,9142
+# Run 13 (2026-12-12): node D's output box and its poly stub (the notes' Ambiguity 9; seen in run 5, not drawn until now). A rounded
+# rectangle x 5592-5652, y 9108-9138 under the west thin metal (which passes over it without a contact: run 5, review round 5): the mirror
+# image, about x 5869.5, of the output box of the inverter below latch C (the tl5_inv copy: B at (6094-6138, 9105-9141), its poly on east to
+# a pad). Here the poly is a stub: orange in chip 2's metal shot at x 5598-5610 (blue 42-71 against 73-85 on the ground west of it), red over
+# green by 51-79 in chip 2's stripped shot under the thin metal (x 5622-5628; -42 to 6 on node D's rows north and south of the box), a
+# closed round west end at x 5594 with field beyond, and no row leaving. The box lies inside node D (its diffusion north, east and south of
+# it). Not seen: the contact itself, under the thin metal. It joins nothing new: the stub has no other end.
+P 5596,9112:5634,9134                       # the stub (closed west end; under the thin metal to where the poly colour ends)
+B 5616,9106:5652,9140                       # the box, on node D's west side
 # lower load: a tail north from the strip to a ringed box under the plate's top bar (the tie, uncertain; the mirror
 # image of the tie of the inverter below latch C); the plate, its neck and top bar
 # Run 11 (2026-12-12): the tie redrawn on what the photos show and firm (it was a top bar P 5778,9034:5820,9062 lying on the tail's top inside ?B 5773,9036:5797,9078).
@@ -743,6 +752,8 @@ D 4752,8352:4800,8445  # [the master's own part]
 C 4775,8362
 C 4775,8420 s=24x44
 D 4588,8354:4756,8424                       # a large open diffusion west of the contact column (opendiff.py), taken as one with it
+# (2026-12-12: it runs on west under tracks C, B and A as a wide diffusion with a tongue and a strip south under track A to sl4's source box:
+# drawn by ur, run 5 piece C and run 4, in trace/ur.txt (D 4440,8344:4598,8430 and the items after it): vss to vss, no poly across it, no contact of a track on it. The notes' Ambiguity 13.)
 M 4562,8330 y8520 w=18  # track C south, through the pad of row 2 (drawn to y 8700: it runs on) [the master's own part]
 M 4517,8330 y8700 w=18                      # track B south, through the pad (drawn to y 8700: it runs on)
 P 4503,8590:4533,8618
