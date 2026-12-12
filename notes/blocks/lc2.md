@@ -2,7 +2,7 @@
 
 ## Status
 
-True after run 12's first batch (2026-12-12 14:05 +0000, Tom Seddon's session, an unattended run; Claude Fable 5.2). One
+True after run 12 (2026-12-12 14:30 +0000, Tom Seddon's session, an unattended run; Claude Fable 5.2). One
 Status and one Not done: each run rewrites them. What stood here for runs 1-10 is at the end of the file ("Record: the
 status texts of runs 1-10").
 
@@ -17,6 +17,9 @@ status texts of runs 1-10").
   the clear's transistor on each master is there (Ambiguity 12 closed); the strip from node T to the plate of K4's load is
   diffusion (Ambiguity 16 (a) closed); the "second strip" of K3's load is not there and is removed (one parallel load
   transistor fewer at each placement; no net changed). Section "Run 12".
+- **Run 12, second batch: the cells' ties at this file's copies** (R35(b)): latch C's two and latch B's lower one read
+  as their masters and are drawn firm; latch B's upper one and the `tl5_inv` copy's do not (the shots disagree) and stay
+  the cells' `?` (Ambiguity 18).
 - Run 11 (five re-reads: T1's last stretch plain metal, the inverter's output box and three load ties firm): section
   "Run 11".
 
@@ -27,7 +30,8 @@ lc2_w8907 = NOT lc1_w7170                                             firm since
 lc2_w9125 = NOT( lc2_w9034 & lc2_w9079 | lc2_w9210 & lc3_w9299 )      firm since run 11; lc2_w9185 is the same net without a ? item
 lc1_w7928 = NOT( ck_out & lc1_w7780 | lc1_w7040 )                     firm since run 11 (latch D, lower unit)
 lc1_w7862 = NOT lc1_w7780      rst_cnt = NOT lc1_w7990      lc2_w8532 = NOT eof_w16213      lc2_w9005 = NOT tl3_w3982      firm
-lc1_w7733, lc2_w8215 (latch B); lc2_w8688, lc2_w8822 (latch C); tl4_w4068 = NOT lc2_w8822      marked: the cells' ? ties (R35(b)), not yet read at these copies
+lc2_w8688, lc2_w8822 (latch C)                                        firm since run 12 (both ties read at their own places)
+lc1_w7733, lc2_w8215 (latch B); tl4_w4068 = NOT lc2_w8822             marked: the cell's ? tie at latch B's upper unit and at the tl5_inv copy (Ambiguity 18)
 ```
 
 - The same cell's equations at `lc3`'s E4 and `eof`'s `s3` are firm with it (`lc3_w9644`, `lc3_w9696`, `lc3_w9774`,
@@ -749,6 +753,55 @@ Not seen: the strip's own edges against the two polys beside it (each a single d
 poly's edge), and what lies under the ringed box's outline at the head of the long poly (Ambiguity 16 (b), as
 before).
 
+### Second batch: the cells' ties read at this file's copies (R35(b)): three firm, two left uncertain (Ambiguity 18)
+
+The five load ties that this file has only as the cells' `?` items (`tl1_ua`, `tl1_ub`, `tl5_inv`), each read at its
+own place by the method of "Run 11", piece `dtie`: number matrices of the copy against the master turned the same way
+(`tools/lc1_mat.py`), colour profiles down and across the box (`tools/px.py`), in the clean shot and, where they read,
+in the two fringed stripped shots and the metal shots. A tie is drawn firm, outside the cell and on the cell's
+uncertain items, where the copy reads as the master does; two do not, and stay the cells' `?`. `tools/sameconn.py
+da7f866a` (the package alone, and every file): `connections identical`. `tools/unsure.py --equations`: 1,225 of 1,543
+firm (1,223): `lc2_w8688` and `lc2_w8822` (latch C) are firm. Overlays on the clean shot, 8x: `r12_ov_btua.png`,
+`r12_ov_ctua.png`, `r12_ov_ctub.png`; every command and number in `cache/scratch/lc2/survey.md`, "Run 12, batch 2".
+
+**Piece `ctua`: latch C's lower unit (`tl1_ua`), firm.** Latch D's copy 736 px north, number for number.
+`P 5975,8848:5992,8883`, `D 5977,8834:5991,8860`, `B 5973,8841:5994,8866`.
+
+| What | Reading | Command |
+|---|---|---|
+| the node's strip into the box | strip 170-195 (y 8832-8840); a saddle of 113-125 on y 8842-8843 at x 5979-5987 where its edge line would close the box; the same line beside the box 44-59 (x 5963-5967) and 30-51 (x 5993-6001) | `lc1_mat.py acid1b r 5961 6005 2 8832 8856 1 --r 0` |
+| the box | interior cream x 5979-5987, y 8846-8858 (186-208/151-177/118-130), no green hole; outlines x 5972-5975 (68-90) and x 5993-5999 (49-63); green field east (x 6002-6008) | `px.py col 5985 8826 8886 2`, `row 8858 5951 6017 3` |
+| the plate's bar on the south band | salmon y 8872-8880, x 5957-5989; orange poly in the open at x 5949-5957 in both metal shots | `px.py row 8877 5941 6011 4 acid1b,metal,metal1` |
+| chip 2 | dark throughout (28-97) under the ghost of the thin metal, as at latch D: the reading is chip 1's clean shot | `px.py col 5985 ... acid` |
+
+**Piece `btua`: latch B's lower unit (`tl1_ua`), firm.** The master flipped north-south ((x + 3059, 12893 - y)).
+`P 5744,8372:5762,8405`, `D 5745,8358:5761,8384`, `B 5741,8365:5765,8390`.
+
+| What | Reading | Command |
+|---|---|---|
+| the node's strip into the box | strip 150-180 (y 8356-8364, x 5741-5761); saddle 120-130 on y 8366-8367 at x 5747-5755; the same line beside the box 25-51 (x 5731-5741) and 40-66 (x 5761-5769) | `lc1_mat.py acid1b r 5731 5775 2 8356 8380 1 --r 0` |
+| the box | interior cream x 5747-5757, y 8369-8384 (182-204/151-175/113-128), no green hole; side lines x 5739-5743 and x 5761-5765 (41-75); green field on both sides (x 5719-5722, x 5770-5776). About 5 px north of where the cell puts it | `px.py col 5751 8350 8410 2`, `row 8382 5719 5785 3` |
+| the bar | salmon y 8396-8402, x 5745-5793, without a break east to the plate | `px.py row 8401 5725 5795 4` |
+| chip 2 | reads here: strip 185-192, saddle 104, interior 154-198, south band 61-93, bar 170-197 | `px.py col 5751 ... acid` |
+
+The thin metal `clk_w` (x 5749-5762) passes over the box; no contact (`notes/blocks/eof.md`, piece `m5756`).
+
+**Piece `ctub`: latch C's upper unit (`tl1_ub`), firm.** `lc1`'s copy (latch D's upper unit; `notes/blocks/lc1.md`,
+"Run 4", piece `tie`) 736 px south. `P 5990,8733:6003,8769`, `D 5977,8733:5999,8746`, `B 5982,8730:6005,8750`.
+
+| What | Reading | Command |
+|---|---|---|
+| the tab | the bar's tab comes north out of the thin metal's cover as orange poly in the open, x 5990-5998 (141-179/105-138/58-70; chip 1 110-151/75-99/40-59), end x 6000-6002 | `px.py row 8763 5966 6010 2 metal,metal1,acid1b` |
+| the box under it | down x 5998: field y 8706-8721; dark band y 8724-8733; plain centre y 8736-8742 (poly on bare silicon 135-137/109/49-54); dark band y 8745-8757; the bar from y 8760 | `px.py col 5998 8706 8770 3 all` |
+| the node's strip into the box | on the box's rows (y 8734-8742): strip 175-202 (x 5974-5978), saddle 107-116 at x 5982 (129-144 at x 5980), interior 141-189 (x 5984-5990); north of the box the strip's east outline reads 53-78 (x 5986-5994, y 8712-8720) | `lc1_mat.py acid1b r 5966 6012 2 8712 8760 2 --r 0` |
+| chip 2 | a line x 5984-5986 on the box's rows, 81-91 (60-87 one column on): within the thin metal's margin lines beside it (60-95; trap 4); `lc1`'s copy has 45-57 there | `lc1_mat.py acid r 5966 6012 2 8722 8752 2` |
+
+**Not firm: latch B's upper unit (`tl1_ub`) and the `tl5_inv` copy below latch C.** At both the shots disagree; the
+cells' `?` items stay, and the numbers are in Ambiguity 18. They mark `lc2_w8215` (and with it `lc1_w7733`, the same
+latch's other node) and `tl4_w4068`.
+
+Not seen at any of the five: poly through a box's band (the standing of every buried contact).
+
 ## Ports
 
 `ports.d/lc2.txt` (kept in step with this). Latch B: enable `clk_lc` north on metal x 5560 at y 8067 (into
@@ -935,17 +988,43 @@ the fifth staircase line). `tools/openports.py --prefix lc2` listed the four as 
    its fit is to within 4-10 px. Not separately read: every transistor of the copy. Read separately: its pads, its
    contacts, its clock, its clears' pads, its output's way out, the bottom of its column.
 
+18. **Two cell ties whose shots disagree at this file's copies** (run 12, second batch; R35(b)). Both stay the
+   cells' `?P`/`?D`/`?B`; a load's gate has no other way to its node at either, so the tie is believed, not read.
+   **(a) Latch B's upper unit (`tl1_ub`; the cell's box at about (5731-5754, 8254-8274)).** The tab and box read as
+   at the master (`px.py col 5738`: field north of y 8245, dark band y 8248-8257, plain centre y 8260-8266, dark band
+   y 8269-8281, the bar from y 8284). On the side where the node's strip must enter, the clean shot has a line as dark
+   as an outline and a green patch: interior x 5741-5749 (160-207), x 5753-5755 47-76, x 5757-5761 82-125 and green
+   (93/109/79, 104/109/81 on row 8264), tan from x 5765; the master has a saddle of 92-136 at x 2694 and the strip
+   137-197 at x 2698-2700, with a dip of 102-149 at x 2702-2704 (`lc1_mat.py acid1b r 5725 5771 2 8240 8288 2 --r 0`
+   against `r 2672 2716 2 4615 4645 2 --r 0`). Chip 1's fringed shot, of the same die, reads as the master does:
+   interior 144-172, saddle 84-115 at x 5751-5753, strip 138-193 (master 118-172, 86-115, 120-181;
+   `lc1_mat.py acid1 r 5737 5771 2 8252 8276 2 --r 0` against `r 2678 2712 2 4617 4641 2 --r 0`); chip 2's stripped
+   shot has a dip of about 20 where the master has none (63-80 at x 5753-5755 between 80-107 and 90-166). The thin
+   metal `clk_w` (x 5749-5762) lies over the place, and `eof`'s piece `m5756` read the green patch as the outline
+   between the tie box and the strip under that metal. What would settle it: nothing more in these five shots.
+   **(b) The `tl5_inv` copy below latch C (`tl5`'s firm items of its own inverter map to a box (5929-5960, 9053-9078),
+   a tongue (5945-5967, 9058-9071) and the tail x 5963-5980).** The clean shot reads as the master number for number
+   (on the box's rows y 9059-9067: interior 102-144, a salmon patch 162-204 at x 5957-5961, a dip to 141-153 at
+   x 5963-5965, the tail 171-209 from x 5967, no dark line between tail and box; the rows beside the band, y 9075-9095,
+   31-83 dark and green; master 160-183, 143-149, 168-205 and 49-108). But two of the three supports of `tl5`'s own
+   reading are absent here: chip 2's stripped shot does not fade on the box's rows (44-76 at x 5955-5965 against 18-49
+   beside; the master 117-141 with nothing under 109), and chip 1's metal shot does not either (x 5963: 40-53 against
+   36-50; the master x 5028: 90-98 against 48-60). Chip 1's fringed shot is dark at both (20-37; master 8-21).
+   (`lc1_mat.py LAYER r 5925 5983 2 9049 9099 2 --r 0` against `r 4992 5050 2 4836 4886 2 --r 0`; `metal1 r 5945 5983 2
+   9053 9095 2` against `r 5012 5050 2 4840 4882 2`.) The tail lies x 5965-5981 here, 6-8 px east of where the cell
+   has it, as `tl5` found at its own inverters.
+
 ## Not done
 
-True after run 12's first batch (2026-12-12). Nothing in the strip is known to be undrawn but the two boxes of item 2
+True after run 12 (2026-12-12). Nothing in the strip is known to be undrawn but the two boxes of item 2
 (`tools/undrawn.py 4400 8067 6450 9233 --layers DPM`: 1 %). The lists of runs 1-10 are at the end of the file
 ("Record: the Not done lists of runs 1-10"); what is still open of them is here.
 
-1. **The cells' ties not yet read at this file's copies** (R35(b)), each the cell's `?P`/`?D`/`?B`; the method is "Run 11",
-   piece `dtie`, and `notes/blocks/lc1.md`, "Run 4", for `tl1_ub`: latch B's `tl1_ub` (box about (5731-5754, 8254-8274))
-   and `tl1_ua` (5742-5765, 8371-8393), latch C's `tl1_ub` (5982-6005, 8730-8750) and `tl1_ua` (5971-5994, 8847-8869), the
-   `tl5_inv` copy below latch C (5929-5960, 9053-9078). They mark `lc1_w7733`, `lc2_w8215`, `lc2_w8688`, `lc2_w8822`,
-   `tl4_w4068`. One batch of re-reads (five ties, each at its own place). To take next.
+1. **Two cell ties are still the cells' `?` items** (Ambiguity 18; they mark `lc1_w7733`, `lc2_w8215` and `tl4_w4068`):
+   latch B's upper unit (`tl1_ub`, box about (5731-5754, 8254-8274)) and the `tl5_inv` copy below latch C (box
+   (5929-5960, 9053-9078)). Both were read in run 12 and the shots disagree: not to be read again from these five
+   shots; they wait for another direction (the pass over the masters, R35(b), or simulation). The other three ties of
+   this file's copies are firm ("Run 12", second batch).
 2. **Two boxes seen and not drawn**, neither joining anything that is seen: the box on node D under the west thin metal,
    (5594-5652, 9108-9138) (Ambiguity 9); the second ringed box inside the output's poly block, (5810-5834, 9157-9180)
    ("Run 11", `ltie` (c): a second box on the poly, or a notch of field in it: nothing enters it either way).

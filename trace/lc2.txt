@@ -12,6 +12,16 @@
 # the copy's own VSS box above the stack of tl1_ub (contact ring in the rail, speck in the clean shot)
 D 5659,8062:5714,8115
 C 5680,8088
+# ---- tl1_ua's load tie at latch B, read at this copy's own place (run 12, 2026-12-12; R35(b)). The cell keeps its uncertain tab, tail and box; what follows is
+# the same tie drawn firm here, outside the cell, lying on the cell's uncertain items and joining the same two nets. The master flipped north-south, by numbers
+# (tools/lc1_mat.py acid1b r 5731 5775 2 8356 8380 1 --r 0; px.py col 5751 8350 8410 2 and row 8382 5719 5785 3, four shots): the node's strip (150-180,
+# y 8356-8364) has only a saddle where its edge line would close the box, 120-130 on y 8366-8367 at x 5747-5755, where the same line beside the box reads 25-51
+# (west) and 40-66 (east); interior cream x 5747-5757, y 8369-8384, no green hole; side outlines x 5739-5743 and x 5761-5765 (41-75), green field beyond both;
+# the plate's bar (salmon, y 8396-8402) on its south band, unbroken east to the plate (x 5745-5793). Chip 2's stripped shot reads here too (saddle 104, interior
+# 154-198, bar 170-197). The thin metal clk_w (x 5749-5762) passes over it without a contact (eof, piece m5756). Not seen: poly through the box's band.
+P 5744,8372:5762,8405                       # the bar's west end up into the box
+D 5745,8358:5761,8384                       # the tail: from the node's strip down into the box
+B 5741,8365:5765,8390
 # thin metal x 5801 between the plate of tl1_ua's gate and the third pull-down's gate of tl1_ub
 M 5801,8179 y8409 w=12
 P 5784,8381:5821,8411
@@ -67,6 +77,24 @@ N M 5624,8300 lc2_w8532
 # contact ring in both metal shots at about (6048,8566), specks in the clean shot)
 D 6026,8543:6076,8592
 C 6048,8566
+# ---- latch C's two load ties, read at their own places (run 12, 2026-12-12; R35(b)); drawn firm outside the cells as at latches B and D, on the cells' uncertain
+# items, joining the same two nets each.
+# tl1_ua (the lower unit): latch D's copy 736 px north, number for number (run 11's `dtie`; tools/lc1_mat.py acid1b r 5961 6005 2 8832 8856 1 --r 0; px.py col 5985
+# 8826 8886 2, row 8858 5951 6017 3, row 8877 5941 6011 4): the node's strip (170-195, y 8832-8840) has a saddle of 113-125 on y 8842-8843 at x 5979-5987 where
+# the same line beside the box reads 44-59 (west) and 30-51 (east); interior cream x 5979-5987, y 8846-8858, no green hole; outlines x 5972-5975 and x 5993-5999,
+# green field east; the bar (salmon, y 8872-8880) on the south band, orange poly in the open at x 5949-5957 in both metal shots. Chip 2 is dark here under the
+# ghost of the thin metal, as at latch D: the reading is chip 1's clean shot.
+P 5975,8848:5992,8883                       # the bar's east end up into the box
+D 5977,8834:5991,8860                       # the tail: from the node's strip down into the box
+B 5973,8841:5994,8866
+# tl1_ub (the upper unit): lc1's copy (latch D's upper unit, lc1 run 4, piece `tie`) 736 px south (tools/lc1_mat.py acid1b r 5966 6012 2 8712 8760 2 --r 0; px.py
+# col 5998 8706 8770 3 all, row 8763 5966 6010 2): the bar's tab comes north out of the thin metal's cover as orange poly in the open (x 5990-5998) and stands on
+# a box of two dark bands (y 8724-8733, y 8745-8757) with a plain centre (y 8736-8742), field north of it; on the box's rows the node's strip (175-202, x 5974-5978)
+# meets the interior (141-189, x 5984-5990) across a saddle of 107-116 at x 5982, where the strip's east outline north of the box reads 53-78. Chip 2's line on
+# the box's rows (81-91) is within the thin metal's margin lines beside it (60-95; trap 4).
+P 5990,8733:6003,8769                       # the tab: from the bar north into the box
+D 5977,8733:5999,8746                       # the node's strip east into the box
+B 5982,8730:6005,8750
 # rails, named by structure only (pull-down boxes on the east one, loads on the west one, as latch B):
 # east rail x 6019-6061, bright in both metal shots from y 8525 to 9025 apart from the dark bands
 # where it steps over poly (px.py rows 8560-9010: dark edge at x 6065 every row)
