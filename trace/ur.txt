@@ -488,6 +488,14 @@ C 4366,10660 4366,10705 4366,10750 4366,10795 4366,10837 4366,10882 4366,10924 s
 #     below that row's pad by a second neck (r4_link3.png, r4_link2.png, 7x four shots: in the 26 px gap between the
 #     two metals the ground is diffusion between the box's top edge line and the side box's bottom edge line, field
 #     above). So sl4's source reaches VSS through sl3's box, and sl3's through sl2's.
+#     Review round 3 (2026-12-12): sl4's box has a second way, north-east. From its top-east corner a neck
+#     (x 4448-4460, y 8744-8768: px.py col 4455 8722 8800 4 metal,metal1,acid, diffusion between two edge lines,
+#     field above; the box's east edge line is absent on rows 8746-8762 and present on 8778-8794) joins the foot
+#     of a strip of diffusion under track A (x 4459-4494, clean shot tan from y ~8340 to 8760: px.py col 4476
+#     8300 8800 12 metal,acid1b; no contact), the same build as the two side boxes below. The strip runs on north
+#     of y 8640 to a wide diffusion (top edge y ~8343) that lc2 has as vss further east: drawn to y 8640 (port).
+D 4448,8744:4460,8768                 # sl4: neck east from the box's top-east corner
+D 4457,8640:4497,8770                 # strip under track A, on north (port)
 D 4420,9012:4452,9120                 # sl4: tail under the gate line
 D 4448,9085:4460,9120                 # neck east
 D 4457,9085:4497,9248                 # side box under track A

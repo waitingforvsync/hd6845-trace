@@ -49,7 +49,10 @@ Extraction (`tools/t.sh ur netlist.py`): 0 errors. Not traced: Not done, below.
 1. **The VSS path of run 4's column beyond the drawn band**: the band y 10945-10997 is drawn to x 4652 and named
    `vss` there because it runs, without an edge line, into the vertical metal x 4650-4700 that `busl` has as `vss`
    down to y 10700 (`N M 4672,10630 vss`); the vertical between y 10700 and 10945 is drawn by no package (`larr`'s
-   region), and the band's west end (x 4255-4305) runs on south of y 11040 undrawn. Ports for both. Geometry only,
+   region), and the band's west end (x 4255-4305) runs on south of y 11040 undrawn. So is the strip of diffusion
+   under track A north of y 8640 (x 4459-4494, to y ~8340) with the wide diffusion it joins there (top edge
+   y ~8343, a tongue x 4437-4580, y 8343-8540 that no package draws, on east into `lc2`'s `vss`
+   `D 4588,8354:4756,8424`): `urch`'s channel. Ports for all three. Geometry only,
    seen and left: `sl1`'s source box has a cut south-west corner and `sl0`'s south-east corner ends at y ~10912.
 2. **Top ends, R44**: the poly row y 6445-6465 (slave clock, `P 3560,6445:4205,6465`) is seen in every open stretch
    from x 3665 to the pad (4212,6455) in the metal shot (`s_top_m.png`); under the rails it is not checked in the
@@ -515,11 +518,18 @@ master node `sl#_m` is by the cell's own pass-gate.
   `r4_link2.png`, 7x four shots: in the 26 px gap between the two metals the ground is diffusion between the
   box's top edge line and the side box's bottom edge line, and field above). So `sl4`'s source reaches VSS
   through `sl3`'s box and `sl3`'s through `sl2`'s.
+- **`sl4`'s box has a second way, north-east** (review round 3): from its top-east corner a neck (x 4448-4460,
+  y 8744-8768: `px.py col 4455 8722 8800 4 metal,metal1,acid`, diffusion between two edge lines and field above;
+  the box's east edge line is missing on rows 8746-8762) joins the foot of a strip of diffusion under track A
+  (x 4459-4494, clean shot tan from y ~8340 to 8760: `px.py col 4476 8300 8800 12 metal,acid1b`; no contact;
+  `r4_f1.png`, `r4_o_f1.png`). The strip runs on north of this block's rows to a wide diffusion with its top edge
+  at y ~8343, which `lc2` has as `vss` east of x 4588 (`D 4588,8354:4756,8424`); drawn to y 8640, a port.
 
 ### Ambiguities
 
 - **`vss` of the band is by name**, from the look of its east end; the vertical it runs into is undrawn for 245 px
-  (Not done 1). If the band were not VSS the five sources would be on an unknown net.
+  (Not done 1). If the band were not VSS the five sources would be on an unknown net. The strip from `sl4`'s box
+  north to `lc2`'s `vss` diffusion (round 3) says the same from the other end, over a stretch that is also undrawn.
 - **The necks in the gaps**: each tail-to-side-box neck (y 9085-9120, 9565-9597) and each side-box-to-box neck
   (y 9218-9248, 9696-9725) is read in a gap of 8-26 px between the gate line and track A. If a neck were field,
   `sl4`'s (or `sl3`'s) source would float and that transistor would do nothing.
@@ -548,6 +558,7 @@ master node `sl#_m` is by the cell's own pass-gate.
 | `vss` | M 3968-3984, 10975 | - | run 3: the sl rows' thin line into the VSS band (`eof`'s port (3971,10960)) |
 | `vss` | M 4652, 10945-10997 | - | run 4: the band below the column of pull-downs, into the vertical x 4650-4700 (`busl`: `vss`, drawn to y 10700; y 10700-10945 undrawn) |
 | `vss` | M 4255-4305, 11040 | - | run 4: the band's west end runs on south (undrawn) |
+| `vss` | D 4457-4497, 8640 | - | run 4 (round 3): the strip under track A from `sl4`'s box runs on north to a wide diffusion that is `lc2`'s `vss` (undrawn between) |
 
 Not listed: the metal of the pad (3968,6410) (`rcs_thin_e`: `tl3`'s and `busl`'s ports), the rails' south ends at
 y 10920 and the VCC rail x 3630's north end (Not done 2, 3).
@@ -621,3 +632,41 @@ The fix of note 1 is the round's only change: `tools/t.sh ur sameconn.py 793d1ea
 `.venv/bin/python tools/sameconn.py 793d1ea6`: connections identical.
 
 Round 2: no findings that change a connection.
+
+Round 3 (2026-12-12, run 4; a full review of the gate group "Run 4", D and E, at commit 6ee12fbe; one reviewer,
+about 30 images in `cache/scratch/ur/review-3/`). Told to suspect: the four necks in the gap between the gate line
+and track A, the side boxes (diffusion, no contact to the track) and any other way out of `sl4`'s and `sl3`'s
+boxes; the wide metal's join with the band at (4366,10947) and the band's east end; the neck's join with the
+cell's arm at x 4185-4200 in all five rows; the stretch x 4178-4254 of `sl_gab`'s row; the corner (4432,10883) (a
+T), the gate line's continuity and its free top end; the diffusion's east edge and the notch under each pad, the
+gate rows' west ends; a contact of the wide metal on a strip or a gate row; the c4l rows. No finding that changes
+a connection. One finding, geometry only:
+
+1. **A diffusion that joins `sl4`'s source box was not drawn**: a neck at x 4446-4460, y 8742-8770 from the box's
+   top-east corner into the foot of a strip under track A (x 4457-4497, y ~8327-8770), which is one with a wide
+   diffusion to the north that `lc2` draws as `vss` (the reviewer: 1 px profiles on rows 8746-8762, the box's
+   east edge line absent there and present on rows 8778-8794; the gap's ground 170/132/85 as at the drawn necks;
+   clean shot tan from y 8340 to 8760 at x 4476). `vss` to `vss`. Checked (`px.py row 8754 / 8786 4436 4500 2`,
+   `px.py col 4455 8722 8800 4 metal,metal1,acid`: 170/138/80 between edge lines at y 8738-8742 and 8770-8774;
+   `px.py col 4476 8300 8800 12 metal,acid1b`; `r4_f1.png`, overlay `r4_o_f1.png` 6x): confirmed. Drawn: the neck
+   and the strip from y 8640 (the claim was extended by x 4460-4500, y 8540-9730), with a port for its north end
+   and the rest in Not done 1. The new port is a supply diffusion's undrawn continuation: no net, transistor,
+   contact or equation changes, so it is taken as geometry only.
+
+Checked and found correct (4x and more in two or three shots, profiles and text maps): the row, the column, the
+pad and the corner of D (the clean shot's ring at x 4220-4245 is open poly, orange in both chip-2 shots; no
+branch, no T); the gate line's free top end at y ~8658 in both chips, its metal along `sl2`-`sl0` by cross
+profiles, contacts only at the five pads; each gate row's west end 9-13 px beyond the diffusion's edge in all five
+rows, the east edge at x 4381-4386 with field beyond, the pads on field; no edge line at x 4182-4200 in any row,
+tan under `lc_ck_s`'s metal, no contact; seven contacts per box; the dark line at y ~10948 is the tab's edge
+(U-shaped in both stripped shots); the band into the vertical without an edge line at x 4600-4690; all four necks
+(text maps of both metal shots), the side boxes closed on the east and without a contact to track A; no contact
+of the wide metal on a strip or a gate row (a 5 px speck at (4356,9657) has no ring, pad or hole); no transistor
+at the c4l rows. Not checked: `tools/unsure.py` (no `?` item); the cell's arm as `sl#_q` (`mra`'s cell); `sl1`'s
+top at 4x (profiles and 1.45x); chip 1 reads the gate line dim for 14-21 px in places in `sl2`-`sl0`, where chip 2
+and the clean shot carry it.
+
+The drawing of finding 1 is the round's only change: `tools/t.sh ur sameconn.py 6ee12fbe`: connections identical;
+`.venv/bin/python tools/sameconn.py 6ee12fbe`: connections identical.
+
+Round 3: no findings that change a connection.

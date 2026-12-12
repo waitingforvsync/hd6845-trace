@@ -34,3 +34,4 @@ vss           M      3968-3984,10975  -    run 3: the thin line of the sl rows (
 # run 4 (2026-12-12): sl_gab's foot branch is drawn (the open end P 4108,10997-11015 is gone); the VSS of the five pull-downs
 vss           M      4652,10945-10997 -    run 4: the band y 10945-10997 below the column of pull-downs runs east into the vertical x 4650-4700 (busl: N M 4672,10630 vss, drawn to y 10700; y 10700-10945 drawn by no package)
 vss           M      4255-4305,11040  -    run 4: the band's west end (x 4255-4305) runs on south; not drawn beyond
+vss           D      4457-4497,8640   -    run 4 (review round 3): the strip of diffusion under track A that sl4's source box joins by a neck (4448-4460, 8744-8768) runs on north to y ~8340 and a wide diffusion that lc2 has as vss (lc2: D 4588,8354:4756,8424); undrawn north of y 8640
