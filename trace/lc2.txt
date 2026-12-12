@@ -567,6 +567,7 @@ P 4817,8630:4876,8658                       # round 11: its west end is at x 481
 P 4530,8596:4756,8612
 N P 4640,8604 lc2_w8907
 D 4702,8564:4738,8634
+D 4736,8618:4754,8632                       # K2's VSS band runs unbroken from the neck to the rail on y 8619-8629: the x 4738 line stops at y 8615 (review round 20; both metal shots, row 8623 against row 8582)
 # K2, under the west rail (railprof.py 4756 4768 8590 8950): VSS node y 8594-8638 (contact (4783,8605)), row a
 # y 8639-8660, a node, row b y 8681-8703, the output node y 8704-8747
 D 4764,8594:4800,8630

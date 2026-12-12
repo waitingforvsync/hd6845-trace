@@ -664,6 +664,10 @@ is in git; views `r12_col_m2.png` (4.2x, four shots), `r12_k3load.png` (4.6x, fo
 ### Piece `col`: the column west of the rail is diffusion, and the clear's transistor is there (Ambiguity 12 closed)
 
 `D 4702,8444:4756,8540`, `D 4702,8564:4738,8634` (was `?D 4702,8570:4740,8634`), `D 4702,8630:4756,8712`.
+After review round 20 also `D 4736,8618:4754,8632`: K2's VSS band (y 8619-8629) runs unbroken from the neck to the rail, the
+x 4738 line stopping at y 8615 (red on row 8623 at x 4738: chip 2 152, chip 1 176, against 60 and 41 on row 8582; the
+same at `e` row 8931, 141-148 against 51 on row 8972, at `s3` row 9403, 147-150, and at E4 row 9713, 141-144). The same
+node, no poly there.
 
 - **The column has an edge line of its own at x 4700, unbroken from y 8444 to y 8751**, across the five rows and the
   bands between them alike, in all four shots. `.venv/bin/python tools/eof_edgepair.py 4700 4737 8430 8760 --layers
@@ -1512,6 +1516,37 @@ the box's north side, as at the master); `tl1`'s own firm copies and `lc1`'s gat
 `utie` in the notes).
 
 Round 19: no findings that change a connection.
+
+### Run 12's first batch (pieces `col`, `k3s`, `k4s`: the five `?D` items of the cell `lc2_ff`)
+
+Round 20 (full review of the batch, 2026-12-12 14:02-14:17 +0000, a fresh agent on claude-fable-5-2, commit e559889e,
+changes since 7ef03dbe; images `cache/scratch/lc2/review-20/`, 18 files). Told as most likely wrong: the neck's east
+line and the strip east of K1's output box (`col`), the removal of K3's second strip (`k3s`), the classing of the
+strip `k4s` (trap 38). No finding that changes a connection; one geometry-only note.
+
+1. **`col`, geometry only: the corner (4738-4752, 8618-8630) was left undrawn.** K2's VSS band runs unbroken from
+   x 4705 to the rail on y 8621-8627 in both metal shots; the x 4738 line is absent there. Confirmed by the tracer
+   (`px.py row 8623` against `row 8582`: red 152 / 176 against 60 / 41 at x 4738; `px.py col 4745`: the band y 8620-8628
+   between lines at y 8616 and 8631; the same at the three other placements, piece `col`). Fixed: `D 4736,8618:4754,8632`
+   added to the cell. `tools/t.sh lc2 sameconn.py e559889e` and `tools/sameconn.py e559889e`: `connections identical`
+   (959 nets, 1748 transistors; 2449 nets, 5109 transistors, 0 errors, 0 warnings).
+
+Checked and found correct, at the master, `e`, E4 and `s3`: `col`: the x 4700 line continuous through rows and bands in
+both metal shots, crossing every gate row, field west of it; the x 4738 line crosses the clear's row, a single 8 px
+line with plain ground east of it; the strip east of K1's output box unbroken at every placement (chip 2 red 112-160
+against 40-60 for an edge; E4 chip 1 94-124); the row ends at x 4752-4756 against the VSS box, no poly north or under
+the rail; full extraction 0 errors, the four equations as claimed, `unsure.py --equations` firm. `k3s`: the VCC box's
+west outline (x 4932) dark on y 8808-8838 and open on y 8844-8866 in all five shots at the master and `s3` (in both
+metal shots too, 8 px inside the rail's edge), at `e` and E4 in chip 1's two stripped shots; x 4928 is field between
+poly and box; block, plate and foot one poly. `k4s`: the column profile down the strip (x 4893, y 8960-9032) uniform in
+both metal shots and both fringed stripped shots, no line at either end, blue 75-89 in chip 2 (not poly); the same at
+the three copies.
+
+Not checked: the strip east of the output box and the strip `k4s` in the clean shot (dark or inverted there in the open
+beside the rail and the pad box); that the open diffusion joins the stack under the rail's edge line (rests on the clean
+shot's margin colours alone); the clear's row's far ends and pads at the copies (unchanged in this run).
+
+Round 20: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, second batch)
 
