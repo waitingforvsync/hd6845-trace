@@ -1039,7 +1039,8 @@ the fifth staircase line). `tools/openports.py --prefix lc2` listed the four as 
 
 ## Not done
 
-True after run 12 (2026-12-12). Nothing in the strip is known to be undrawn but the two boxes of item 2
+True after run 12 (2026-12-12). **To take next: item 3** (one batch of re-reads: what the diffusion under tracks A, B
+and C joins, by edge lines and band classing as in "Run 12", piece `col`), then item 2's two boxes. Nothing in the strip is known to be undrawn but the two boxes of item 2
 (`tools/undrawn.py 4400 8067 6450 9233 --layers DPM`: 1 %). The lists of runs 1-10 are at the end of the file
 ("Record: the Not done lists of runs 1-10"); what is still open of them is here.
 
