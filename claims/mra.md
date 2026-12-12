@@ -10,4 +10,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 11700-13040 x 6850-17050; 10500-11700 x 11700-12950 |
 | What | mra run 8: rc_ci followed west and north to its driver, the pair of loads on the VCC diffusion at x 10530-11400, y 11740-12350 (in bw's region), and that pair's other output; then hc_ci, hsw_ci, the ports table |
 | Branch | mra |
-| Status | tracing (part merged 1fbf686 at 2026-12-11 21:27 +0000) |
+| Status | tracing (part merged f3fb325 at 2026-12-12 03:08 +0000) |
