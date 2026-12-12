@@ -123,10 +123,15 @@ N P 12000,5636 wr_r3
 @cell amr_slice tag=b7
 M 12628,5545 y6440 w=48                 # VSS rail (hangs from the wide metal y 5450-5545)
 N M 12628,6100 vss
-M 12843,5627 y6335 w=54                 # VCC rail (x 12816-12870; goes on south with a jog west, not drawn)
+M [ 12816,5627 x12870 y5676 x12860 y5772 x12870 y6335 x12816 ]   # VCC rail (x 12816-12870; its jog west at the foot is drawn after the
+                                        # instances). Its east edge is cut back 10-12 px on y 5676-5772, where L2's block and pad lie in
+                                        # the open beside it (run 4: px.py col 12866, row 5735 at all four copies; corners drawn square)
 N M 12843,6100 vcc
 M 12735,5627 y6312 w=20                 # thin metal on n2; one contact only (below)
-M 12910,5750 y6348 x12968 w=24          # q line; at the bottom an arm east to a pad
+M 12910,5750 y6348 x12968 w=24          # q line; at the bottom an arm east to a pad. In b4 its body is dim on y 6145-6235, where it
+                                        # lies half on the load plate's west edge beside the rail's pad: two slivers between three lines.
+                                        # Run 4: present (both edge lines on 88 of 91 rows in both metal shots, absent in the clean shot;
+                                        # protected tan and salmon under it), no contact (no pit, no hole, no pad)
 M 12887,5714:12932,5752                 #   its pad at the top
 M 12957,5627 y5880 w=22                 # short metal over the q diffusion: no contact on it (run 3, below); it floats
 N M 12957,5680 r3_{}_mfloat
@@ -341,7 +346,9 @@ D 11714,6152:11728,6220                 # the 17 px gap between the pad and the 
 D 11724,6152:11814,6221                 # band east through the load gate (W 69)
 D 11790,6215:11814,6284                 # down to the line
 D 11796,6248:11840,6274                 # the line, east to the next column
-P 11746,6136:11782,6246                 # load gate block (L 36): orange in both chip-2 shots; its orange ends at y ~6243 (review round 8)
+P 11746,6136:11782,6246                 # load gate block (L 36): orange in both chip-2 shots; its orange ends at y ~6243 (review round 8).
+                                        # A poly of its own: 8 px of plain ground between two edge lines (y 6119, 6136) part it from
+                                        # PF's band north of it, in five shots (run 4; px.py col 11764, 11772, and 11749 under the q line)
 P 11762,6242:11786,6268                 # its foot in the tie box: the plain centre x 11766-11784, y 6252-6266 (the poly in the
                                         # 10 px band between the plate's end and the centre is not seen: as at every tie)
 B 11760,6247:11790,6288                 # gate tie: framed box 11760-11788 x 6247-6288 at the block's foot, on the line, in
