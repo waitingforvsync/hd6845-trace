@@ -3,7 +3,7 @@
 # NAME        LAYER  X,Y              DIR  note
 vcc           M      11893-11941,7130   -    VCC rail x 11893-11942 leaves north
 vcc           M      12935-12979,7130   -    wide rail x 12936-12978 leaves north (named vcc: drain of two loads per row)
-vcc           M      12510,17037-17079  -    VCC feed of the rails (y 17037-17079), on east past hc_ci's load; a branch x 12405-12445 leaves it north at y 17037 (not drawn)
+vcc           M      12510,17037-17079  -    VCC feed of the rails (y 17037-17079), on east past hc_ci's load; its branch north at x 12412-12462 is the rail x 12437 (drawn into the feed in run 12)
 vcc           M      10548-10592,11925  -    cdp4's VCC rail over the six contacts of the diffusion of the two loads (run 8): drawn again here for y 11925-12178 only; the rail is cdp4's `M 10570,11480 y13650`
 vcc           M      10548-10592,12178  -    the same piece, south end
 vss           M      12056-12106,7130   -    VSS rail x 12055-12105 leaves north

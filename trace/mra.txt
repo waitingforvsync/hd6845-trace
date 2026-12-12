@@ -356,9 +356,10 @@ N M 11983,7300 hsw3_mt
 @alias hc_lo4_set hc1_tab
 @alias hc_lo4_set hc0_tab
 
-# VCC rail x 11917 is fed at the bottom from a horizontal metal bus (y 17038-17066) that
-# runs on to the right beyond x 12230 (not followed).
-M 11917,17052 x12230 w=28
+# VCC rail x 11917 is fed at the bottom from a horizontal metal bus that runs on to the right: its east part is
+# M 12220,17058 x12510 (run 8, below). Review round 12: this part is y ~17041-17086 (px.py col 11975 / col 12200 17026 17096 4;
+# drawn y 17038-17066 until then).
+M 11917,17064 x12230 w=44
 
 # Row r10 only: the n1 stub (H2) is extended left, under group line A, and leaves the
 # region at x 11700; it ends at a contact at (11590,12460) on a vertical metal line
@@ -371,8 +372,10 @@ N P 11700,12459 rc0
 # x 12412-12462: VCC rail (drains of the two loads of every row; contacts in the cell).
 # x 12276-12294: "line A", a signal line that runs through every row with no contact in
 #   the rows (it jogs 10 px right at y 10200-10300 of each row; drawn straight).
-M 12437,7130 y16940 w=50                  # run 12: the rail runs on north over the three poly rows above r0 (drawn from y 7265 until then;
-                                          # px.py col 12437 7216 7272 4; textmap.py 12402 7100 12472 7250 3): a port at y 7130
+M 12437,7130 y17045 w=50                  # run 12: the rail runs on north over the three poly rows above r0 (drawn from y 7265 until then;
+                                          # px.py col 12437 7216 7272 4; textmap.py 12402 7100 12472 7250 3): a port at y 7130. Review round 12: its south
+                                          # end runs on into the feed (px.py col 12437 16900 17100 10: metal to y ~17024, a dark line
+                                          # of 5 px at y 17026-17030, the feed from y 17032; drawn to y 16940 until then)
 N M 12437,9950 vcc
 # The line x 12276-12294 is three pieces, not one (found 2026-11-15 from block wl, at 3x in both
 # shots): it is cut at the routing channels y 12885-13030 and y 14965-15010, and passes straight
@@ -883,7 +886,8 @@ D 12398,9957:12750,9969
 # bright body is x 12895-12908 only in the body of a row (master y ~9962-10336) and x 12885-12898 at each row's top and foot and in
 # the channels, with a dogleg of 10 px at master y ~9950-9962 and ~10336-10350 (tools/mra_strap.py --centres --x0 12872 --x1 12918
 # --y0 9880 --y1 10400 --thr 170 r5; --y0 10330 --y1 10660 r3 for the channel below r3; r6 r10 r14 r18 for the others); from the
-# contact's pad it runs south at x 12884-12897 (textmap.py 12864 7190 12924 7300 2). No pad and no contact on it below its top one.
+# contact's pad it runs south at x 12884-12897 (textmap.py 12864 7190 12924 7300 2). Below its top contact the only contacts
+# on it are each row's C 12896,10035 of mra_col4 (the poly of the row's reset transistor); none in the channels (review round 11).
 M 12891,7200 y7273 w=13                   # from the pad down to r0's piece
 C 12889,7214                              # contact on the poly row: ring x 12876-12908, y 7198-7226, bright centre x 12886-12894 in both
                                           # metal shots, hole x 12882-12896, y 7210-7222 in the clean shot (textmap.py, as above, --acid)
@@ -896,7 +900,8 @@ M 12893,12867 y13042 w=13                 # the channel below r10
 M 12893,14949 y15016 w=13                 # the channel below r14
 M 12894,16923 y16940 w=13                 # the free end below r18
 @cell mra_rstl
-M 12892,9915 y9950 12902,9962 y10336 12892,10350 y10403 w=13
+M 12892,9915 y9940 x12902 y10336 12892,10350 y10403 w=13   # review rounds 11 and 12: the top dogleg is a square jog, a bar
+                                          # x 12886-12908, y ~9933-9947 (mra_strap.py --centres ... --y0 9920 --y1 9972 r5), not a diagonal
 @end
 @inst mra_rstl 0,-2646
 @inst mra_rstl 0,-2169

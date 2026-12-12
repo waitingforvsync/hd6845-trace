@@ -44,7 +44,8 @@ Current to run 12 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Stat
 - **New in run 12: the rest of the wiring outside the rows is re-read** ("Run 12", W): the other channels, the
   cross-under, the group lines and the top rows are as drawn; the reset line `rst_cnt` and group line B's bottom run
   are redrawn on their metal (cell `mra_rstl`), the rails x 12437 and x 12720 drawn north to the region's edge.
-- The master row r5 had its full review in run 11 (rounds 9 and 10); `_q_buf`'s poly east of the rail x 13025 is a
+- The wiring outside the rows had its full review in run 12 (rounds 11 and 12: no finding that changes a
+  connection). The master row r5 had its full review in run 11 (rounds 9 and 10); `_q_buf`'s poly east of the rail x 13025 is a
   stub in all 28 copies. `tools/openports.py --prefix mra`: 0 open ends (34 joined).
 - **All three counters have a carry-in of 1** (`rc_ci`, `hc_ci`: run 8; `hsw_ci` is `rc_ci`: run 9). Each increments
   on every pulse of its own master clock on which its L3 is low (not simulated).
@@ -169,8 +170,9 @@ net changes: the piece had no other connection.
   body is x 12895-12908 only in the body of a row (master y ~9962-10336) and x 12885-12898 at every row's top and
   foot and through the channels, with a dogleg of 10 px (`tools/mra_strap.py --centres --x0 12872 --x1 12918 --y0
   9880 --y1 10400 --thr 170 r5`; `--y0 10330 --y1 10660 r3`; `--y0 10330 --y1 10500 r6 r10 r14 r18`). Cell
-  `mra_rstl`, 19 copies, with the top piece from the pad and the channel pieces. Its width does not change and
-  nothing on it has a ring: no contact below the top one. Its bottom end is free at y ~16940, as drawn.
+  `mra_rstl`, 19 copies, with the top piece from the pad and the channel pieces. Below its top contact the only
+  contacts on it are each row's `C 12896,10035` of `mra_col4` (the poly of the row's reset transistor); none in the
+  channels. (Review rounds 11 and 12: the top dogleg is a square jog, a bar x 12886-12908 at master y ~9933-9947.) Its bottom end is free at y ~16940, as drawn.
 - **The channels below r6, r10 and r14** (`textmap.py` under each rail a row crosses; `r12_c6w.png`,
   `r12_c14w.png`, `r12_c10w.png`, 3.5x): group line A's and B's top pads with their contacts (11699,10899) and
   (11699,14972) (ring and bright centre, hole in a cream pad) and the poly rows from them to the chain poly of r6
@@ -193,7 +195,8 @@ net changes: the piece had no other connection.
   from the south-west: the same contact as before.
 - **r10's line west** (`r12_rc0w.png`): `rc0`'s row passes under group line A, which keeps its width there, and
   runs on to the pad (11590,12460) outside the block. As drawn.
-- **The rails x 12437 (vcc) and x 12720 (vss)** are drawn north to y 7130 and y 7140 (they began at y 7265): both
+- **The rails x 12437 (vcc) and x 12720 (vss)** are drawn north to y 7130 and y 7140 (they began at y 7265), and
+  the rail x 12437 south into the VCC feed (review round 12; the feed's west part redrawn at y 17042-17086): both
   run on over the three poly rows above r0 (`px.py col 12437 7216 7272 4`, `col 12716 7216 7272 4`); `eof`'s piece
   of the vss rail ends at y 7140. Supplies by name: no connection changes.
 
@@ -1383,7 +1386,7 @@ new rows ("Run 12", U); two rails' north ends are added.
 |---|---|---|---|---|
 | vcc | M | 11893-11941,7130 | - | VCC rail x 11893-11942 leaves north |
 | vcc | M | 12935-12979,7130 | - | wide rail x 12936-12978 leaves north (named vcc: drain of two loads per row) |
-| vcc | M | 12510,17037-17079 | - | VCC feed of the rails (y 17037-17079), on east past hc_ci's load; a branch x 12405-12445 leaves it north at y 17037 (not drawn) |
+| vcc | M | 12510,17037-17079 | - | VCC feed of the rails (y 17037-17079), on east past hc_ci's load; its branch north at x 12412-12462 is the rail x 12437 (drawn into the feed in run 12) |
 | vcc | M | 10548-10592,11925 | - | cdp4's VCC rail over the six contacts of the diffusion of the two loads (run 8): drawn again here for y 11925-12178 only; the rail is cdp4's `M 10570,11480 y13650` |
 | vcc | M | 10548-10592,12178 | - | the same piece, south end |
 | vss | M | 12056-12106,7130 | - | VSS rail x 12055-12105 leaves north |
@@ -2210,6 +2213,69 @@ the west half (x 11700-12470: `mra_chain`, `mra_col2`, `mra_link`, `mra_neck`; 1
 
 Round 10: no findings that change a connection.
 
+### Run 12 (2026-12-12): rounds 11 and 12, one full review of the wiring outside the rows in two halves
+
+Two fresh agents (general-purpose, Claude Fable 5.2), started together on commit 34077ffd, 2026-12-12 05:33 UTC:
+round 11 on the north half (x 11640-13070: the rows above r0, y 7100-7290, the channel between r3 and r4,
+y 9150-9450, and `mra_rstl` in rows r0-r6; 18 images in `cache/scratch/mra/review-11/`), round 12 on the south half
+(the gaps below r6 and r14, the channel below r10, the foot, group lines A and B with `mra_tabx`, `mra_rstl` in rows
+r7-r18; 29 images in `cache/scratch/mra/review-12/`). Each was given the claims of its half (every join, contact,
+free end and route of "Run 12") and the lines that cross the split (line A, L1-L3, the thin line, `rst_cnt`, the
+rails, the chain column's strip).
+
+- **Told to suspect**, north: the two poly legs under the vss rail and the gap in track B between them (could B run
+  straight through, and A simply start there?); the gap in track C at x 12752-12764 (if C from the west reaches the
+  pad of (12784,9275), `cnt_bus_c` is `ck_a`); the missing contact at (12783,9178) against the real one 90 px south;
+  whether track A has poly west of x 12693; the contact (12889,7214) and the reset line's metal into r0; the break
+  of the rail x 13025; whether D and F are straight where B and C step. South: line B's bottom run across the dark
+  line at x ~11785; the cross-under's two contacts, its strip under the wide rail and the reset line, the "box south
+  to y 13015"; the poly rows under the wide rails (trap 10); the chain column's pads without a contact against
+  (11980,12875); the patches on the group lines; the reset line's free end.
+- **Round 11 checked and found as drawn** (clean shot at 7x, both metal shots, `px.py`, `textmap.py`, a centre-line
+  scan of every track for holes): both legs, with field between them on B's rows (x 12714-12732; edge lines at
+  x ~12710 and ~12731 in chip 1's metal shot); no poly on track A from x 11640 to 12690; **x 12756-12764 on C's rows
+  plain ground in both metal shots (117-138/112-133) and green in the clean shot, green at or above red in chip 1's
+  other stripped shot, where A, B and D are poly in the same columns, the leg's east edge line unbroken past C's
+  rows: `cnt_bus_c` is not `ck_a`**; solid poly at (12783,9187) in both of chip 1's stripped shots against a hole at
+  (12784,9275), chip 2's green patch there also where the line passes over D and F; the rail's break (bare ground
+  and open poly y 9293-9323 in three shots) and both its contacts; E's pad and contact, the step from G to F, D and
+  F straight under the vss rail, all the rows straight under the other rails; the chain strip, line A, L1-L3, the
+  thin line and `rst_cnt` crossing the channel with no hole; the contact (12889,7214) in four shots and the metal
+  from it into r0 (its dark stretch of 14 px is the same in r1 and r5); the free tops of the strip x 11983, the
+  rail x 13025, the thin line, L1 and L2; `mra_rstl` in r0-r6.
+- **Round 12 checked and found as drawn** (4x or more in two or more shots, `textmap.py`, `px.py`, `opendiff.py` on
+  the four gaps, `bd1_audit.py` on both group lines, `unsure.py`: 0 joins through uncertain items): line B's bottom
+  run one metal with its vertical, the bar at x 11786-11790 (4-6 px) on the box's outline, the run joining the pad
+  of (11805,17040); the cross-under's two contacts, its strip continuous under `rst_cnt` and the VCC rail with no
+  ring, pit or poly on it, **the "box south to y 13015" field**; the rail's middle piece ending free at y ~12885;
+  the rows of `rc_lo4_set`, `rc_ci`, `rc_l3` and `hc_lo4_set` straight under each rail; no contact on the chain
+  column's pads at r6, r14 and r18, the real one at (11980,12875), the free tops at r11 and r15; all eight tab
+  contacts and both top-pad contacts of the group lines, the three patches not contacts (and three more candidates,
+  (11700,11810), (11702,15935), (11703,16470): blemishes of chip 1's shot); `rc0`'s row under line A; `rst_cnt`'s
+  free bottom end (20 px of ground above the poly of the `ck_b` contact); the thin line's ends and feet; the
+  contacts (11765,13005) and (12567,13005).
+- **Findings**: none that changes a connection. Geometry and wording only, each checked by the tracer and fixed:
+  both rounds: `mra_rstl`'s top dogleg is a square jog, a bar x 12886-12908 at master y ~9933-9947 (22 px of metal,
+  no ring, the stripped shots uniform through it), not a diagonal at y 9950-9962 (`tools/mra_strap.py --centres
+  --x0 12872 --x1 12918 --y0 9920 --y1 9972 --thr 170 r5`: bright x 12886-12907 at y 9938-9944 in both shots);
+  redrawn, overlay `r12_fix_jog.png`. Round 11: "no contact on the reset line below its top one" is wrong as
+  worded: every row has `mra_col4`'s `C 12896,10035` on it (drawn and extracted since run 4); the comment and
+  "Run 12", W, are corrected. Round 12: the VCC rail x 12437 runs on south into the feed (drawn to y 16940; now to
+  y 17045: `px.py col 12437 16900 17100 10`), and the feed's west part is y ~17041-17086 (drawn y 17038-17066; now
+  `M 11917,17064 x12230 w=44`: `px.py col 11975 17026 17096 4`, `col 12200`; overlay `r12_fix_feed.png`). Both are
+  vcc by name.
+- **The proof for the geometry fixes**: `tools/t.sh mra sameconn.py 34077ffd`: `connections identical` (316 nets,
+  651 transistors before and after); `.venv/bin/python tools/sameconn.py 34077ffd`: `connections identical` (2454
+  nets, 5104 transistors, 0 errors, 0 warnings before and after).
+- **Not checked by them**. Round 11: chip 2's stripped shot is unreadable at the thin line's end and in C's gap
+  (the other shots carry those readings); only r0's copy of `mra_rstl` by overlay, r1-r6 by numbers and one mosaic;
+  inside the rows the thin line's box crossings and the taps of the rail x 13025 (the reviews of runs 10 and 11).
+  Round 12: the tie boxes of line B's load and of `hc_ci`'s load (one view and one profile each, no control of the
+  same build; reviewed in runs 7 and 8); the chain strip at r7's top rests on chip 2's shot and the clean shot
+  (chip 1 has a blot there); of the rail's south piece (`trunks`) only its end on the contact.
+
+Round 12: no findings that change a connection.
+
 ## Not done
 
 True after run 12 (2026-12-12), in the order that would pay most.
@@ -2238,8 +2304,9 @@ True after run 12 (2026-12-12), in the order that would pay most.
    load 4's arm, the box of `_q_buf`, 12993-13014), each one dark band without field; line A along its whole
    length; the neck under line A other than in `sl0`; the patch (12385-12400, 10257-10296), read as field from its
    outline, its colour intermediate.
-5. Around the loads of run 8, seen and not drawn: the branch of the VCC feed north at x 12405-12445 from y 17037 and
-   the feed east of x 12510; the salmon patch over `rc_ci`'s column at y 12550-12595 in the clean shot ("Run 8", H1);
+5. Around the loads of run 8, seen and not drawn: the VCC feed east of x 12510 (its branch north at x 12405-12445
+   is the rail x 12437, drawn into it in run 12; the feed's east part, `M 12220,17058 x12510 w=42`, lies about 5 px
+   north of its metal, y ~17042-17086); the salmon patch over `rc_ci`'s column at y 12550-12595 in the clean shot ("Run 8", H1);
    the six contact rings on `cdp4`'s rail are read from one column profile (`regs` counted seven).
 6. Geometry seen and not redrawn (same nets): line A steps 10 px east at master y 10200-10300 (x 12287-12305 for
    y 10210-10270) and line B lies at x 12333-12350 from y 10138 (the trace jogs it at y 10152); the band from R's
