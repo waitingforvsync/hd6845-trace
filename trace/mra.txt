@@ -673,7 +673,8 @@ N M 12720,9950 vss
 @cell mra_col3 tag=rc5
 @s 30x32
 
-# --- L1 (ck_b): contact to a poly pad; the poly runs right as the gate of a wide transistor
+# --- L1 (the counter's master clock: rc_ck_m in rows r4-r10; "ck_b" in the notes of runs 1-4): contact to a poly pad;
+#     the poly runs right as the gate of a wide transistor
 M 12478,10027:12510,10058                 # metal pad round the contact
 P 12480,10028:12510,10058                 # poly pad
 C 12493,10041
@@ -681,7 +682,8 @@ P 12505,10036:12612,10057                 # gate band (bright = over channel at 
 D 12547,10012:12610,10088                 # node u above the band | channel | node na below it
                                           # u (third run's name) is node A: the band runs on right to A's contact box (mra_col4)
 
-# --- L3 (ck_a): contact to a poly pad; the poly runs down as a gate between na and the vss rail's diffusion
+# --- L3 (the counter's clear line: rc_l3 in rows r4-r10; "ck_a" in the notes of runs 1-4): contact to a poly pad; the
+#     poly runs down as a gate between na ({}_nx_g) and the vss rail's diffusion
 M 12572,10095:12610,10130
 P 12578,10093:12619,10131                 # poly pad
 C 12592,10113
@@ -749,11 +751,17 @@ M 12622,10159:12668,10188
 M 12655,10108 y10165 w=30
 P 12638,10105:12676,10146                 # poly pad
 C 12655,10124
-P 12653,10030:12680,10108                 # its poly goes up, in the open (orange): a gate, what it crosses is not resolved
+P 12653,10036:12680,10108                 # its poly goes up, in the open (orange): the gate of C4 (the flare of mra_col4), and it
+                                          # ends free at y ~10037, 10 px south of the {}_m band (D 12606,10012:12830,10027, mra_col4):
+                                          # px.py col 12666 9996 10062 3 all (run 11): the band plain y 10014-10024, its edge line
+                                          # y 10026-10029, field y 10032-10035 (clean shot green over red by 28-33, chip 2 red at or
+                                          # under green), orange poly from y 10038. Drawn from y 10030 until run 11.
 
 # --- m: the row's bottom line ends by turning up as the gate of nb's pull-down
 P 12470,10364:12649,10381                 # m (poly continuous along y 10372 to x 12645)
-P 12626,10300:12649,10381                 # gate, ends free at y 10300
+P 12626,10305:12649,10381                 # gate, ends free at y ~10306 (px.py col 12638 10280 10312 2 all, run 11: the pad's salmon to
+                                          # y 10284, pink to 10292, open field, bright green 110-125/136-164/81-96, y 10296-10304,
+                                          # orange poly from y 10306; drawn from y 10300 until run 11)
 D 12610,10319:12690,10349                 # nb | channel | open (mauve) diffusion
 D 12689,10304:12752,10363                 # ... under the rail
 D 12750,10320:12776,10353                 # ... and on east under the thin line x 12767-12782 (run 7; undrawn before): a tongue
@@ -824,13 +832,15 @@ D 12398,9957:12750,9969
 # ---------------------------------------------------------------------------
 # Fourth column, x 12750-13045 (serial session, 2026-11-15). Read from the median of the
 # 19 rows in the clean shot with tools/classmap.py and colour profiles; see
-# notes/blocks/mra.md "Fourth column". What it shows: the row is a two-phase counter bit.
-#   na = NOR(ck_a, nb)            (nb's pull-down of na, C4, is drawn here)
-#   A  <- na while ck_b           (A = the node the third run called u; latch, see below)
-#   p3 = NOT A,  D = NOT p3,  n1 = NOT p3 (chain column)
-#   q  <- D  while ck_a
-# Lines through all rows, drawn once: the second ck_b line x 12896-12908 and the wide
-# VCC rail x 12936-12978. The ck_a rail x 13013-13037 is in trace/trunks.txt.
+# notes/blocks/mra.md "Fourth column". What it shows: the row is a two-phase counter bit. In the names the
+# cell has now (the letters are those of runs 1-4, which the comments below still use):
+#   na = {}_nx_g = NOT(nb | L3 | (master clock AND rst_cnt))    (nb = {}_nx_n; its pull-down of na, C4, is drawn here)
+#   A  = {}_m    <- na while the counter's master clock (L1) is high   (A = the node the third run called u)
+#   p3 = {}_m_n  = NOT A,   D = {}_d = NOT p3,   n1 = the bit's line = NOT p3 (chain column)
+#   q  = {}_q    <- D while the counter's slave clock (the rail x 13013-13037) is high
+#   B  = vss (the inner box of the gate under the line x 12896-12908: run 7), so that gate pulls A to vss
+# Lines through all rows, drawn once: the reset line rst_cnt x 12896-12908 (the fourth run's "second ck_b line") and the
+# wide VCC rail x 12936-12978. The rail x 13013-13037 (the slave clocks; the fourth run's "ck_a rail") is drawn below.
 M 12902,7200 y16943 w=13                  # gate line of the a <-> b pass gates of all 19 rows. Bottom end free at y 16943
                                           # (it does NOT reach trunks' ck_b contact 55 px below). Fed at the top:
 C 12889,7214                              # contact on a poly line that comes from the west along y 7200-7225
@@ -1034,7 +1044,13 @@ D 12742,9932:12754,9969                   # the jog. Firm since run 6 (was ?D 12
 D 12752,9932:12990,9948
 D 12962,9932:12990,9978
 B 12960,9950:12992,9980
-P 12962,9955:13050,9977
+P 12962,9955:13060,9977                   # a STUB (run 11): it ends closed at x ~13062, 25 px east of the rail x 13013-13037, on
+                                          # field, with no metal over it and nothing beyond, in all 19 rows and in `ur`'s nine
+                                          # (tools/mra_rows_mosaic.py 13022 9938 88 54 --scale 3 --cols 5 --layer acid, and
+                                          # --layer metal; tools/mra_rows_px.py 13046,9966,3,3 13058,9966,2,3 13072,9966,3,3
+                                          # acid,metal: orange poly at x 13046, the end's dark line at x 13058, ground at
+                                          # x 13072, where chip 2's stripped shot has red = green, in every row). Drawn to
+                                          # x 13050 as a port "east into the wiring channel" until run 11.
 N D 12900,9940 {}_q_buf                  # (old name {}_z: the strip and its poly east carry the slave restored)
 @end
 

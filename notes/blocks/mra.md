@@ -59,6 +59,69 @@ Current to run 10 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Stat
 
 
 
+## Run 11 (2026-12-12): the master row re-read whole, and `_q_buf`'s poly east of the rail is a stub
+
+Tom Seddon's session (an unattended run), Claude Fable 5.2; written 2026-12-12 04:10 +0000. One gate group: the master
+row r5 of the counter bit cell (x 11700-13065, y 9900-10400; the cells `mra_chain`, `mra_col2`, `mra_col3`,
+`mra_col4`, 29 transistors), whose parts drawn in runs 1-4 had no independent review (the old Not done 7; re-read item
+R71). No transistor and no net is new; the trace changes in three places (R, and two gate ends in S), and
+`tools/t.sh mra sameconn.py 9957ed01` ends `connections identical`. The review is rounds 9 and 10 (two halves).
+
+### R. `_q_buf`'s poly out of the row (`P 12962,9955:13060,9977`, `mra_col4`) is a stub: no port
+
+The slave's restored copy leaves each row east of its buried contact (12960-12992, 9950-9980) as a poly row, drawn
+to x 13050 since the fourth run as a port "east into the wiring channel" (19 open ends in `tools/openports.py`;
+the old Not done 3). It does not go on: the poly passes under the rail x 13013-13037 and **ends closed at x ~13062**,
+25 px east of the rail, on field, with no metal over it and nothing beyond, in all 19 rows and in `ur`'s nine copies.
+
+- `tools/t.sh mra mra_rows_mosaic.py 13022 9938 88 54 --scale 3 --cols 5 --tick 20 --layer acid --out
+  r11_stub_acid.png` and the same with `--layer metal`: in every row a rounded end with its outline on three sides,
+  open orange poly inside, plain ground east of it up to the track T0's edge (x ~13077; rows r3, r17, r18 and `sl0`
+  have no track there and show bare ground).
+- `tools/t.sh mra mra_rows_px.py 13046,9966,3,3 13058,9966,2,3 13072,9966,3,3 13062,9950,3,1 acid,metal`: at x 13046
+  poly (chip 2's stripped shot 141-163/97-124/48-63 in r0-r18), at x 13058 the end's dark line (59-93), at x 13072
+  ground with red = green (148-154/142-152 where no track is near, 73-110/69-104 in the track's margin), and ground
+  on the north flank (13062,9950) in every row.
+- Nothing is beside the end that it could tie to (trap 42): field on all three sides; `mrach`'s nearest poly is the
+  one hidden under T0, 22 px east, with bare ground between in chip 2's stripped shot.
+
+So `_q_buf` is used inside the cell only (the selector's input, the hold device's far side) and, for `rc0`, by line
+A. **What the rest of the chip sees of a counter bit is the bit's line** (`hc#`, `rc#`, `hsw#` = NOT `_m_n`, the
+buffered master), which `mrach` draws east from x 13045. The nineteen ports are removed from `ports.d/mra.txt` and
+the Ports table; `tools/openports.py --prefix mra`: 0 open ends (19 before).
+
+### S. The row's gaps and joins that decide a connection, measured (all as drawn)
+
+Single row r5, `tools/t.sh mra px.py ...`, `all` = both metal shots and both stripped shots of the two chips. In the
+metal shots open diffusion is plain with red over green by 26-45 and blue 75-95, field has red about equal to green,
+open poly is orange with blue under 70; under metal the clean shot is tan on diffusion, pink on field, salmon on
+poly.
+
+| | What | Command | Reading |
+|---|---|---|---|
+| A | the `_m` band `D 12606,10012:12830,10027` from the pass transistor to A's box: one diffusion | `row 10019 12600 12842 5 all` | plain diffusion in both metal shots in each open stretch (x 12625-12685: 175/134/89; x 12750-12755: 170/130/85; x 12790-12825: 168-182/121-143/75-89, chip 1 155-163/116-121/64-73), tan under the rail (clean 188-192/170-175/127); no line across it but the metals' own edges. The clean shot is dark red in the gap x 12790-12825 (trap 28: not used) |
+| B | the gate of C4 (`_nx_n`'s poly, `P 12653,10036:12680,10108`) ends free south of the `_m` band | `col 12666 9996 10062 3 all` | band y 10014-10024, its edge y 10026-10029, field y 10032-10035 (clean green over red by 28-33; chip 2 red at or under green), poly from y 10038. **Redrawn** from y 10036 (was 10030, 3 px from the band) |
+| C | the far side of L3's pull-down reaches the rail column: `D 12680,10154:12702,10190` | `row 10172 12600 12730 4 all`; control `row 10212 12660 12712 4 all` | tan under the strap bar; in the 12 px between the bar's and the rail's edge lines both metal shots are diffusion (169/130/90 and 168/141/95; chip 1 156/114/82, 153/122/74: red over green by 27-42) where the same gap 40 px south is field (165/141/79, chip 1 121/107/79: by 6-25); tan under the rail from x 12692. Two samples wide |
+| D | C4's source reaches the rail column | `row 10076 12640 12730 4 all` | flare, channel x 12656-12672 (orange), plain x 12684-12688 (163/134/95), the rail's edge, tan x 12692-12708 |
+| E | the vertical gate `P 12730,10050:12747,10194` ends free north of the vss band | `col 12738 10176 10232 3 all` | clean: bright salmon to y 10179 (the channel), a line y 10185-10188, duller salmon y 10191-10194, dark y 10197-10206, **pink field y 10209-10212** (175/113/116), tan from y 10215 (the band's north edge is 8 px south of the drawn 10205 here) |
+| F | `_nx`'s gate `P 12626,10305:12649,10381` ends free south of `_nx_n`'s pad | `col 12638 10280 10312 2 all` | pad salmon to y 10284, pink, open field bright green y 10296-10304 (110-125/136-164/81-96), poly from y 10306. **Redrawn** from y 10305 (was 10300) |
+| G | the `_q` gate ends north of the `_nx` line | `col 12239 10334 10372 2 all` | poly to y 10346, ground y 10352-10358 (117-119/121-123/71-77), poly from y 10366 |
+| H | the g1 trunk and the n2 trunk are two polys | `col 11871 10180 10216 2 all` | poly to y 10190, ground y 10198-10204 (124-136/136-137/75-87), poly from y 10214 |
+| I | band-2 and band-3 end west of the g1 strip, field under the strip | `row 10186 12136 12200 3 all`, `row 10245 12136 12200 3 all` | poly to x ~12150, an edge, clean pink under the strip x 12157-12172 (177-204/114-120/107-130), the riser's salmon x 12175-12187 on the lower row |
+
+Also: `.venv/bin/python tools/bd1_audit.py 11700 9900 13100 10400 --only mra`: no undrawn metal; its break candidates
+are the stretches of line A, line B, L1-L3 and the reset line over edges and boxes (runs 9 and 10 and the list
+below); its hole list is of no use in the rows (the tan of a diffusion under a thin metal passes its test). No poly
+lies along the top of the first row of a group (`tools/t.sh mra mra_rows_px.py 12400,9895,3,2 acid,metal`: orange in
+the rows that have the row above's `_nx` line there, plain ground in r0, r7, r15; r4 and r11 have the channels' bus
+lines), which the section "Row-to-row differences" had left unchecked.
+
+**Seen and not redrawn** (geometry; the nets are the same): band-1 (`P 11800,10112:12130,10133`) lies at y ~10118-10132
+under the rails and y ~10125-10140 in the open (`px.py col 11828 / 11917 / 12081 10100 10146 2 acid1b,metal`, `col
+11952 / 12020 10086 10150 3`), and under the VSS rail one dark band y 10132-10144 separates it from the diffusion
+above G1, whose north edge is y ~10148 (drawn 10138); `tools/bd1_audit.py` lists three "poly gap" spots on the drawn
+band's north rows for that reason.
+
 ## Run 10 (2026-12-12): three re-reads by trap 27, and L1-L3 drawn on their metal
 
 Tom Seddon's session, Claude Fable 5.2; written 2026-12-12 03:30 +0000. A batch of four re-reads, no transistor and
@@ -1135,7 +1198,9 @@ What the traced logic shows, and what it does not:
 
 The table is `ports.d/mra.txt` line for line (brought into step in run 8, 2026-12-11; the third run's table, which
 listed nodes that are internal since the fourth run, is in the history). X,Y is where the drawn wire ends. `rc_ci`
-and `hc_ci` are no longer ports: their loads are drawn ("Run 8"); nor is `hsw_ci`, which is `rc_ci` ("Run 9", L).
+and `hc_ci` are no longer ports: their loads are drawn ("Run 8"); nor is `hsw_ci`, which is `rc_ci` ("Run 9", L). The nineteen
+`_q_buf` rows (P, x 13050-13052, "east into the wiring channel") are gone since run 11: that poly is a stub which ends on
+field at x ~13062 in every row ("Run 11", R).
 
 | Name | Layer | X,Y | Dir | Note |
 |---|---|---|---|---|
@@ -1178,25 +1243,6 @@ and `hc_ci` are no longer ports: their loads are drawn ("Run 8"); nor is `hsw_ci
 | `hc2` | P | 13053,15491-15512 | out | the bit's line (NOT _m_n), east into the wiring channel |
 | `hc1` | P | 13053,15968-15989 | out | the bit's line (NOT _m_n), east into the wiring channel |
 | `hc0` | P | 13054,16445-16466 | out | the bit's line (NOT _m_n), east into the wiring channel |
-| `hsw3_q_buf` | P | 13050,7309-7331 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hsw2_q_buf` | P | 13050,7786-7808 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hsw1_q_buf` | P | 13050,8263-8285 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hsw0_q_buf` | P | 13050,8740-8762 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `rc6_q_buf` | P | 13050,9478-9500 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `rc5_q_buf` | P | 13050,9955-9977 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `rc4_q_buf` | P | 13050,10432-10454 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `rc3_q_buf` | P | 13050,10995-11017 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `rc2_q_buf` | P | 13051,11473-11495 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `rc1_q_buf` | P | 13051,11950-11972 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `rc0_q_buf` | P | 13051,12427-12449 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hc7_q_buf` | P | 13051,13078-13100 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hc6_q_buf` | P | 13051,13556-13578 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hc5_q_buf` | P | 13051,14032-14054 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hc4_q_buf` | P | 13051,14509-14531 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hc3_q_buf` | P | 13051,15052-15074 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hc2_q_buf` | P | 13051,15529-15551 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hc1_q_buf` | P | 13051,16006-16028 | out | NOT _q_n (the slave restored), east into the wiring channel |
-| `hc0_q_buf` | P | 13052,16483-16505 | out | NOT _q_n (the slave restored), east into the wiring channel |
 
 **Vertical lines through the rows, third run** (x measured on the median of the rows with
 `tools/mra_runs.py`, body of the row y 10045-10290; ends measured on the die at y 7200-7330
