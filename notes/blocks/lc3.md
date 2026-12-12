@@ -2,24 +2,15 @@
 
 ## Status
 
-2026-11-19 08:15 -0600, run 2b: **the gate pair's wires, the track field and the crossing field are drawn** (wiring only, no
-transistor; section "The wiring east of the counter"), reviewed with the gate pair (round 5, which is the pair's
-Fable review: R31 done for `lc3`). **The strip is drawn but for its edges.** Three joins come out of it: the pair's lower inverter drives `lc1_w7170`, its upper
-inverter drives `lc2_w9079`, and stage B0's clock is `lc2`'s through line `lc3_w9947`.
-
-2026-11-19 07:44 -0600, run 2 (Matt Godbolt, on Claude Fable 5.2). **Two stages of `lc2`'s ripple counter are drawn
-here**: stage E4 (a copy of `lc2`'s flip-flop cell `lc2_ff`, turned) and stage B0 (the same four
-gates folded over both columns, drawn by hand), both reviewed (rounds 3 and 4), 37 new transistors (E4's top one is also in `lc2`'s drawing). With `eof`'s piece `ff3` (stage
-W3, on main since 2026-11-19) the counter has five stages and its order is known. What was open then (everything east of x 5480) is run 2b's.
-
-Split with `eof` (Tom Seddon, run 6, whose claim covers the corner x 4400-4750, y 9100-9700): the west copy,
-stage W3, was drawn by both of us within minutes; `eof`'s `ff3` reached its branch first, so this file's drawing of
-it was removed (it was in this package's review round 1, which found it as `eof` has it). What is kept from it
-here: track B from `lc2`'s end to its END pad, and the middle rail.
-
-Run 1 (dp111, 2026-11-18 04:48 +0100): the gate pair drawn on claude-opus (section "Gate pair at 6x"), reviewed
-on claude-opus, and on Fable in round 5. The inventory below was read at 0.62x and
-1.22x; everything in it that is not in a later section is "seen", not traced.
+True after run 3 (2026-12-12 16:10 +0000, Tom Seddon's session, on Claude Fable 5.2). **The strip is traced and has no
+`?` item**: the gate pair (two inverters: `lc1_w7170` = NOT `rst_c`, `lc2_w9079` = NOT `lc3_w9299`), two stages of the
+five-stage ripple counter (E4, a turned copy of `lc2_ff`; B0, the same four gates folded over both columns and drawn
+by hand; stage W3 between them is `eof`'s), and the wiring east of them (track field, corner bundle, crossing field,
+south bundle; no transistor). 40 transistors in this file's own drawing (4 in the pair, 18 in E4's copy, of which the top one is also in `lc2`'s
+drawing, 18 in B0).
+Run 3 read stage B0's five uncertain diffusions at their own place, as `lc2` run 12 read the cell's: four are firm
+and the fifth (a second strip of K3's load) is not there and is removed; no net changed, and B0's four equations are
+firm. The texts of runs 1-2b are at the end of the file ("Record: the status texts of runs 1-2b").
 
 ## The counter: order of the stages (traced)
 
@@ -71,6 +62,8 @@ NOT(`lc3_w9774` OR `lc2_w9034` AND `lc3_w9644`); `lc2_w9210` = NOT(`lc3_w9644` A
 `lc3_w9644` = NOT(`lc1_w7170` AND `lc2_w9210` AND (`lc3_w9774` OR `lc2_w9034`)). `tools/unsure.py --equations`, as
 for `lc2`'s stages: the second and third FIRM; the first DEPENDS for its clear term (the cell's uncertain
 diffusion beside the rail) and the fourth DEPENDS on the cell's uncertain strip to its load.
+(2026-12-12: all four are FIRM since `lc2` run 12 read the cell's five uncertain diffusions at its four placements,
+this one among them; `notes/blocks/lc2.md`, "Run 12".)
 
 - **Its top is what `lc2` drew by hand south of its east column** (`lc2`'s round 16: node `lc2_w9171`, the gate
   of `lc2_w9034`, the VSS contact (5124,9224), the strip x 5062-5078): that is this stage's gate K4, its lower
@@ -239,6 +232,123 @@ six staircase metals (x 6038, 5995, 5952, 5909, 5865, 5822) turn diagonal south-
 6212, 6257, 6299, 6342, 6386, 6428) run straight on south of y 10400 (over `busl`'s rows from y 10361). The field
 x 5950-6240, y 9250-9530 is empty.
 
+## Run 3 (2026-12-12): stage B0's five `?D` items read at their own place; the old Not done 3-5
+
+Stage B0 is the one place where the flip-flop is not a placement of the cell `lc2_ff` but a drawing by hand, so
+`lc2` run 12, which read the cell's five uncertain diffusions at its four placements, did not cover it. This run
+reads the same five items here by the same measurements (west column: the master's coordinates + (0, 1561); east
+column: a master point (x, y) at (9913 - x, 19117 - y)). Four are firm, the fifth is not there. No net changed:
+`tools/t.sh lc3 sameconn.py ccf4ed9b` and `.venv/bin/python tools/sameconn.py ccf4ed9b` both end `connections
+identical` (one transistor fewer, 5,109 to 5,108: the second strip of K3's load lay in parallel with the load on the
+same three nets). Full extraction 2,449 nets, 5,108 transistors, 0 errors, 0 warnings; `tools/unsure.py --equations`:
+1,227 of 1,543 firm (1,225), 897 uncertain items (902); B0's four equations and `eof_w9255` are FIRM. Views in
+`cache/scratch/lc3/`: `r3_col.png` (4x, three shots), `r3_k4s.png`, `r3_k3s.png` (4.5x, four shots), overlays
+`r3_ov_col.png`, `r3_ov_east.png`; the measurements with their commands also in `cache/scratch/lc3/survey.md`.
+
+### Piece `col`: the column west of the west rail is diffusion, and the clear's transistor is there
+
+`D 4702,10005:4756,10101`, `D 4702,10125:4738,10195` (was `?D 4702,10131:4740,10195`), `D 4736,10179:4754,10193`
+(new, the corner `lc2`'s review round 20 found at the master), `D 4702,10191:4756,10273`.
+
+- **The column's own edge line at x 4700 is unbroken from y 10006 to y 10302** across the five rows and the bands
+  between them. `.venv/bin/python tools/eof_edgepair.py 4700 4737 9991 10321 --layers metal,metal1,acid,acid1b`:
+  the west line on 297, 295, 297 and 311 of 331 rows; in both metal shots on every row y 10006-10302.
+- **On the bands (no poly) it is field west of the line and one plain diffusion from the line to the rail.**
+  `tools/t.sh lc3 px.py row 10056 4684 4764 2 metal,acid1b` (and rows 10185, 10229): chip 2's metal shot 158-165 /
+  154-165 / 73-87 west of the line (green at or over red) and 159-177 / 140-149 / 84-96 east of it (red over green by
+  16-33), plain from x 4708 to the rail's edge line (x 4750-4754) with no line between; the clean shot's last 4 px
+  before the rail are tan (147-183 / 116-154 / 72-104).
+- **The bands class with diffusion** (trap 38's measure over the whole band, controls in the same call).
+  `.venv/bin/python tools/eof_band.py h B12 4708 4746 10045 10073 Bclr_n 4708 4732 10131 10161 Bclr_s 4708 4732 10167
+  10203 Bab 4708 4746 10215 10249 F12 4668 4694 10045 10073 Fclr_n 4668 4694 10131 10161 Fclr_s 4668 4694 10167 10203
+  Fab 4668 4694 10215 10249 T_w 5163 5185 10137 10167 K4n1 5163 5201 10093 10127 K4n2 5163 5201 10049 10083 K3N 5175
+  5203 10247 10292`, chip 2's metal shot, red minus green: the column's four bands +27.1, +21.6 (5 px), +25.6, +25.1;
+  the same rows west of the line (field) +14.7, +12.3, +14.8, +13.3; bands of this stage's east column that are
+  certainly diffusion (node T west of the rail, K4's two nodes, K3's node N) +38.2, +19.7, +21.1, +17.4. Chip 2's
+  stripped shot separates less, as at the master (+12.5, -0.3, +5.7, +0.9 against +10.9, -6.2, +3.3, +1.0).
+- **The clear's row crosses a neck.** `px.py row 10165 4670 4830 4 all`: the line x 4698-4702, the poly (178 / 111 /
+  68), a second line at x 4738 (47 / 24 / 1; chip 1 37 / 20 / 12), then 8 px of poly over field (130 / 71 / 38, 149 /
+  114 / 62; chip 1 144 / 76 / 35: orange) to the rail's edge. The second line is the neck's east edge:
+  `eof_edgepair.py` finds it on y 10130-10177 (79 and 62 rows of the metal shots); `px.py row 10144` (the band north
+  of the row) has it at x 4738-4740 (65 / 36 / 16), `px.py row 10185` (the band south of it) is plain to the rail:
+  there the neck opens into K2's VSS node.
+- **North of the row the neck joins K1's output node by a strip east of the output box.** `.venv/bin/python
+  tools/lc1_mat.py metal r 4694 4762 2 10093 10199 2 --r 0` (single pixels; `metal1` the same): the box's interior
+  x 4706-4716, y 10111-10129, its east ring x 4718-4728; **at x 4730-4732 every row from y 10097 to y 10145 reads
+  103-184** (chip 1 107-151; chip 2's stripped shot, `lc1_mat.py acid r 4716 4748 2 10097 10149 4 --r 0`, 127-169 at
+  x 4732), where the lines here read 30-65: no line crosses the strip between the node and the band above the row.
+  The node's south edge line (y 10123-10129) is there only east of x 4738, where it turns south as the neck's east
+  line. So the transistor is K1's output to VSS, gate `lc2_w8907`, W 36: as at the master.
+- Not seen, as at the master: what lies under the rail's own edge line (x 4750-4754); the clean shot in the open
+  part of the column is dark.
+
+### Piece `k3s`: K3's load has no second strip (the `?D 4981,10281:5019,10312` is removed)
+
+The strip would enter the VCC box under the middle rail on that box's east side, and that side is closed there.
+`.venv/bin/python tools/lc1_mat.py acid1b r 4962 5000 2 10229 10321 4 --rot180` (and `acid1 r`): the box is tan to
+x 4978; on rows 10277-10309 its east outline is a line at x 4982-4988 (clean shot 42-85; chip 1's other stripped
+shot 9-45), and on the plate's rows, 10249-10269, the same columns read 149-197 (open), with only the poly's own
+edge at x 4990-4994. The master by the same command (`lc1_mat.py acid1b r 4913 4951 2 8796 8888 4`): outline
+x 4929-4933 on the upper block's rows, open on the plate's. **One difference from the master**: there 8-10 px of
+pink field lie between the outline and the poly's edge; here the two lines are 8 px apart (x 4982-4984 and x 4990:
+two minima with a bump of 75-85 between on rows 10285-10293, one band on the rows beside) and no field column is
+resolved between them. What carries the reading here is the line at x 4982-4988 itself: present on the upper
+block's rows, absent on the plate's rows 12 px south, in both chip-1 stripped shots (the metal shots show only the
+rail's edge there). View `r3_k3s.png`.
+
+### Piece `k4s`: the strip from node T to the plate of K4's load is diffusion
+
+`D 5013,10097:5027,10147`. `.venv/bin/python tools/lc1_mat.py metal r 4995 5045 2 10065 10169 4 --r 0 --rot180`
+(and `metal1 r`, `acid r`, `acid1b r`): one bright strip, x 5015-5021, on every row from node T's band (y 10149-10157)
+to the open diffusion at the plate's foot (y 10085-10093): chip 2's metal shot 136-175, chip 1's 133-172, chip 2's
+stripped shot 124-164 at x 5017, the clean shot a stripe x 5011-5013 of 106-154, **with no line across it at either
+end** (the band's own edge beside the strip reads 29-68 at x 5025-5031, y 10141-10145). Classed over its whole width
+(`.venv/bin/python tools/eof_band.py v -p strip 5009 5031 10105 10137`): chip 2's metal shot 146 / 130 / 75, red
+minus green +15.9, running from +46 at x 5012 to -11 at x 5023 (trap 38: the two flanks); the stripped shot +31.1.
+The class by colour is weaker here than at the master (+21.1): +15.9 lies between this stage's field bands (+12 to
++15) and its diffusion bands (+17 to +38). The reading rests on the unbroken strip with no edge line at either end
+in four shots. Not seen: the strip's own edges against the two polys beside it, and what lies under the ringed box
+at the head of the long poly (`lc2`'s Ambiguity 16 (b)).
+
+### Piece `k3g`: the strip x 5075-5095 is a gate here too (read, no geometry)
+
+`lc2` run 13 read K3's channel at the cell's four placements; here: `.venv/bin/python tools/lc1_mat.py metal r 5041
+5117 2 10167 10313 4 --r 0 --rot180` (and `metal1 r`). E's two edge lines cross the strip: rows 10283-10287 are dark
+right across from under the rail to x 5067 (27-67; chip 1 15-60), X plain beyond (102-175); row 10215 is dark right
+across (16-49; 33-78) and on across X's foot; between them the strip's body (x 5071-5077) reads 101-143 on every row
+10223-10279, and where the strip runs on over field (rows 10177-10209) no row is dark. The outer two lines are at
+x 5068 and x 5095, 27 px apart. **Here the rail's metal covers the strip's west third**: `tools/t.sh lc3 px.py row
+10231 5060 5104 2 metal,metal1,acid1b` (and rows 10251, 10267): x 5084-5090 is yellow in both metal shots (203-223 /
+131-187 / 91-113; chip 1 196 / 144 / 79), where the master has a sliver of open poly; the rail's edge line is
+x 5078-5082 and the rail is drawn x 5084-5150. The clean shot under the rail's margin: salmon x 5072-5088 (218-243 /
+135-178 / 99-131, the poly over the channel), one line x 5090-5094, tan from x 5096 (E): one line on that flank,
+no ground between. `D 5065,10217:5103,10279` stands.
+
+### The old Not done 3, 4 and 5 (read, no geometry)
+
+- **3 (west of x 4580)**: drawn by `ur` (`trace/ur.txt`): the metal x 4420-4442 is `M 4432,8658 y10886 w=14` with
+  its pads; the tan boxes under track A are the side boxes `D 4457,9085:4497,9248` and `D 4457,9565:4497,9725` with
+  their necks into the boxes of `sl3` and `sl2` (round 3 gave y 9099-9243 and y 9573-9717).
+- **4 (green patches under the rails)**: two places of the cell, each seen at every copy, neither a feature.
+  (i) Under the rail's east part south of E and east of box S ((4795,9712) at stage W3, (5112,9408) at E4): the clean
+  shot's red minus green (`.venv/bin/python tools/lc1_mat.py acid1b rg 4778 4814 6 8900 8956 8` at the master; the
+  same rectangle at W3 (+780), and turned at `lc2`'s `e` (`5096 5132 6 8598 8654 8 --rot180`), E4 (`5092 5128 6 9380
+  9436 8 --rot180`) and B0 (`5099 5135 6 10161 10217 8 --rot180`)) is green over part of the patch at all five and
+  pink over the rest: rows 8932-8948 at the master (pink 8908-8924), 9688-9728 at W3, 8614-8654 at `e`, 9388-9436 at
+  E4, 10201-10217 at B0 (pink 10169-10185). No line lies between the pink part and the green part; the lines round
+  the patch are box S's edge, the rail's edge, E's end and the next row's edge (`lc1_mat.py metal r 4766 4822 4 9680
+  9744 4`, `5090 5134 4 9376 9440 4`, and `metal1`: the metal 174-245 and whole over the patch in both chips, no
+  ring). `eof` reads W3's the same way (`notes/blocks/eof.md`, "under the rail east of box S"). View `r3_gp_e4.png`.
+  (ii) The field gap under the rail between one stage's node Z and the next stage's VSS node of K1 ((4780,9186),
+  (5125,9932)): a green rim one sample (8 px) high in the middle of the gap, at W3's top (y 9186), B0's top (y 9967),
+  E4's foot (y 9930-9938) and `e`'s foot (y 9148-9156) (`lc1_mat.py acid1b rg 4758 4806 6 9951 9991 8` and the same
+  at the others). View `r3_gp_b0.png`: no outline, no ring.
+- **5 (x 5480-5800, y 10100-10400)**: bare ground between the wide VCC metal's diagonal, the six thin diagonals and
+  the polys of `eof_w16213` (x 5530-5552) and `rst_n` (x 5464-5486), with every package's trace outlined
+  (`.venv/bin/python tools/quad.py 5470 10090 340 320 --scale 1.85 --grid 50 --traceall`, `r3_nd5.png`: nothing that
+  is not drawn). `.venv/bin/python tools/opendiff.py 4400 9233 6450 10400`: no green group wider than 12 px but the
+  patches of item 4 and rims beside pads.
+
 ## Inventory (seen, not traced)
 
 | Piece | x | y | What it looks like |
@@ -256,7 +366,11 @@ x 5950-6240, y 9250-9530 is empty.
 
 ## Logic
 
-Nothing traced. **Believed** for the lower gate of the pair (3.4x in metal, acid1b, acid; not
+(2026-12-12: this section is run 1's, before anything was drawn. The traced logic is in the sections above: the
+gate pair in "The wiring east of the counter" (`lc1_w7170` = NOT `rst_c`, `lc2_w9079` = NOT `lc3_w9299`), stage E4's
+four equations in its section, stage B0's in its section; all firm since run 3.)
+
+Run 1: **believed** for the lower gate of the pair (3.4x in metal, acid1b, acid; not
 drawn because two points were not resolved): an inverter. Input poly from a contact pad
 (5560,9470) east along y 9458-9482 to an end near x 5733, crossing a diffusion column
 x about 5655-5708 between the contact (5680,9505) and a band y 9428-9450; the band runs east
@@ -341,16 +455,21 @@ before every connection could be read in two shots and the gates profiled.
 
 ## Not done
 
-1. Where the wires drawn to the strip's edges go: east (rows 1-6 and 10, `lc2_w9125`'s poly, the fifth line
-   `rst_c`, `lc3_e9756`, `lc3_e9798`: `busl`'s northern part) and south (every vertical of the crossing
-   field, the six diagonals, the polys of `rst_n` and `eof_w16213`, the VCC metal, the three rails: `busl`).
-2. `lc3_w9299`'s source (north, through `lc2` into `lc1`).
-3. West of x 4580 (`urch`'s channel and `eof`'s corner): the metal x 4420-4442, the tan boxes under track A
-   (y 9099-9243 and 9573-9717 by review round 3).
-4. Green patches under the rails in the clean shot at about (4780,9186), (4795,9712), (5112,9408), (5125,9932)
-   (review round 3: no outline or ring in either metal shot; read as field; `eof` reads the second the same way).
-5. The area x 5480-5800, y 10100-10400 between the diagonals: looked at on `p6b_metal.png` and `sb_acid1b.png`
-   (bare ground and the wires drawn); not searched at higher zoom.
+True after run 3 (2026-12-12). **The strip is traced; nothing here is ready to be taken next.** No `?` item is left
+in `trace/lc3.txt`; `tools/openports.py --prefix lc3`: no open end.
+
+1. Not this package's: `lc3_w9299`'s driver (the select of the counter's fourth or fifth output) lies east of
+   x 7930 in `cdp2` (`lc1`: `lc3_w9299` = `busl_y7432`); the wires drawn to the strip's east and south edges are
+   followed by `busl`, `bl0` and `eof` (the Corrections sections below); the wide VCC metal south of y 10600 is
+   `busl`'s piece `va`.
+2. Standing notes on stage B0, as at the cell (`lc2`'s Ambiguities 14 and 16 (b)): what lies under the ringed box at
+   the head of K4's long poly is not seen, as at every buried contact; the two outlined shapes east of the west rail
+   (the strip west of K2's tongue, the ringed end of the gate of K1's third pull-down) are taken as field.
+3. Geometry noted and left (same nets): at B0 the VCC box's outline and the poly's edge beside K3's load are 8 px
+   apart, 15 at the master ("Run 3", `k3s`); the rail's metal covers the west third of K3's gate strip (`k3g`).
+4. R41 names this strip for the gate pair's two thin metals (x 5626, x 5756), which `eof` run 85 re-read
+   (Corrections of 2026-12-01, below). The thin metals of stages E4 and B0 are the cell's own lines, drawn plain as
+   in `lc2_ff`; they were not re-read by trap 27's last paragraph here.
 
 ## Review
 
@@ -561,3 +680,24 @@ Round 5: no findings that change a connection.
   Ambiguities 282, 283). No change in the trace.
 - For R31: that run's Fable re-read and review covered of this block only this metal over the two boxes and, by the
   text tools, the metal x 5756 over y 9256-9520; `clk_w`'s row 10 here was not re-read.
+
+## Record: the status texts of runs 1-2b
+
+2026-11-19 08:15 -0600, run 2b: **the gate pair's wires, the track field and the crossing field are drawn** (wiring only, no
+transistor; section "The wiring east of the counter"), reviewed with the gate pair (round 5, which is the pair's
+Fable review: R31 done for `lc3`). **The strip is drawn but for its edges.** Three joins come out of it: the pair's lower inverter drives `lc1_w7170`, its upper
+inverter drives `lc2_w9079`, and stage B0's clock is `lc2`'s through line `lc3_w9947`.
+
+2026-11-19 07:44 -0600, run 2 (Matt Godbolt, on Claude Fable 5.2). **Two stages of `lc2`'s ripple counter are drawn
+here**: stage E4 (a copy of `lc2`'s flip-flop cell `lc2_ff`, turned) and stage B0 (the same four
+gates folded over both columns, drawn by hand), both reviewed (rounds 3 and 4), 37 new transistors (E4's top one is also in `lc2`'s drawing). With `eof`'s piece `ff3` (stage
+W3, on main since 2026-11-19) the counter has five stages and its order is known. What was open then (everything east of x 5480) is run 2b's.
+
+Split with `eof` (Tom Seddon, run 6, whose claim covers the corner x 4400-4750, y 9100-9700): the west copy,
+stage W3, was drawn by both of us within minutes; `eof`'s `ff3` reached its branch first, so this file's drawing of
+it was removed (it was in this package's review round 1, which found it as `eof` has it). What is kept from it
+here: track B from `lc2`'s end to its END pad, and the middle rail.
+
+Run 1 (dp111, 2026-11-18 04:48 +0100): the gate pair drawn on claude-opus (section "Gate pair at 6x"), reviewed
+on claude-opus, and on Fable in round 5. The inventory below was read at 0.62x and
+1.22x; everything in it that is not in a later section is "seen", not traced.

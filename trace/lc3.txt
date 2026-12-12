@@ -1,8 +1,9 @@
-# lc3: left-centre random logic, part 3 (x 4400-6450, y 9233-10400). Only the gate pair
-# x 5540-5900, y 9260-9520 is drawn: two inverters, mirror images about y 9384.5
+# lc3: left-centre random logic, part 3 (x 4400-6450, y 9233-10400): the gate pair, two stages of the ripple
+# counter (E4, B0) and the wiring east of them (notes/blocks/lc3.md).
+# The gate pair x 5540-5900, y 9260-9520: two inverters, mirror images about y 9384.5
 # (findcell 0.85), each a pull-down on the metal x 5665-5712 and a depletion load to the wide
 # metal x 5840-5890. Coordinates from the survey (3.4x) and 6x views bc_3, ld_3, bx_6 (acid1b,
-# acid, metal); traced on claude-opus. Rail names from the load's side (not followed to a pad).
+# acid, metal); traced on claude-opus, reviewed on Fable (round 5). Rail names from the load's side.
 @block lc3
 @requires lc2
 @w M=22 P=22
@@ -97,7 +98,7 @@ N P 5252,9644 lc3_w9644                     # the copy's lc2_w8692 (slave, secon
 # joined by five poly rows that cross under the two rails south of both. Drawn by hand from the cell's lines.
 # -- west column: latch K
 D 4752,10001:4800,10127
-?D 4702,10005:4756,10101   # the column seems to run on west of the rail to x 4702 (chip-2 stripped: diffusion-like above row 1, mixed between the rows): uncertain; it only widens the two channels
+D 4702,10005:4756,10101   # the column runs on west of the rail to its own edge line at x 4700 (run 3, read at this place as lc2 run 12 read the cell: the line is unbroken y 10006-10302 in both metal shots, field west of it, the bands between the rows diffusion)
 P 4634,10020:4664,10051   # row 1's pad, on the thin metal x 4641-4655
 C 4648,10035
 M 4648,10029 y10423 w=14                    # the thin metal x 4641-4655 from row 1's pad through row a's pad, south to the pad of crossing row H2
@@ -141,16 +142,19 @@ B 4828,10114:4868,10150
 P 4873,10149:4897,10217
 P 4817,10191:4876,10219   # round 11: its west end is at x 4817 (a poly stripe x 4817-4826 beside the tongue)
 # K1's fourth pull-down (a clear): the row from track B's pad (4517,8604) crosses the column west of the rail between
-# K1's output box and K2's VSS node, and ends at x 4758. The column there is drawn uncertain (as above).
+# K1's output box and K2's VSS node, and ends at x 4756. The column is a neck there, x 4702-4737 (run 3: its east edge
+# line x 4738 runs y 10129-10177; it joins K1's output node by a strip east of the output box, x 4729-4735, with no line
+# across it in either metal shot or chip 2's stripped shot, and the row ends 18 px past the neck over field).
 P 4530,10157:4756,10173
 #N P 4640,10165 lc2_w8907
-?D 4702,10131:4740,10195
+D 4702,10125:4738,10195
+D 4736,10179:4754,10193                     # K2's VSS band runs unbroken from the neck to the rail on y 10181-10191: the x 4738 line stops at y 10177 (both metal shots, rows 10183-10191 against row 10144)
 # K2, under the west rail (railprof.py 4756 4768 8590 8950): VSS node y 8594-8638 (contact (4783,8605)), row a
 # y 8639-8660, a node, row b y 8681-8703, the output node y 8704-8747
 D 4764,10155:4800,10191
 C 4783,10166
 D 4752,10179:4788,10302
-?D 4702,10191:4756,10273   # as in K1: the column seems to run on west of the rail; uncertain, only widens the channels
+D 4702,10191:4756,10273   # as in K1: the column runs on west of the rail to the edge line x 4700 (run 3)
 P 4634,10193:4666,10223   # row a's pad, on the thin metal x 4641-4655 (lc2_w8475)
 C 4648,10208
 P 4660,10198:4800,10221   # row a
@@ -202,7 +206,9 @@ P 5037,10172:5095,10192   # ... and leaves by an arm east, under the output's th
 D 5065,10217:5103,10279   # the diffusion under it, from E to X
 D 5047,10217:5071,10312   # X
 D 5017,10283:5071,10312   # ... and under the tie box
-?D 4981,10281:5019,10312   # the poly east of the tie box is as red as the plate below (clean shot; px.py col 4912): a second strip of the load, uncertain (it only strengthens the load)
+# (run 3: no second strip of the load under the poly west of the tie box, as at the cell's four placements (lc2 run 12): the VCC box's east
+# outline, x 4982-4988, is closed along y 10277-10309 in both chip-1 stripped shots and open only along the plate's strip, y 10249-10271;
+# the uncertain D 4981,10281:5019,10312 is removed)
 # load: one poly: tie box, the plate over the strip y 8846-8868, and the pad (4882,8890) of a thin metal that runs south
 P 4988,10279:5047,10314
 B 5015,10281:5050,10316
@@ -241,7 +247,7 @@ P 5088,9965:5178,9984
 # diffusion strip runs SOUTH between the pad box and that poly to the load's plate (round 14)
 D 5013,10145:5163,10161
 D 5011,10145:5029,10193
-?D 5013,10097:5027,10147   # the strip beside the pad box: 14 px between two poly edges (uniform down its length in all four shots; tan in the clean shot at its east side): uncertain
+D 5013,10097:5027,10147   # the strip beside the pad box, between two poly edges (run 3: one bright strip x 5015-5021 from T's band to the open diffusion at the plate's foot with no line across at either end, four shots; as the cell's, lc2 run 12)
 D 5013,10013:5035,10099   # ... and on under the plate to the VCC open diffusion
 P 4987,10017:5009,10192   # the gate poly: over FIELD from the ringed box south (round 14) ...
 P 4987,10019:5056,10077   # ... to the load's plate, one poly with it (round 15: its west edge is x 4857)
