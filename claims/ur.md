@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-12 06:52 +0000 |
-| Region | 2918-4240 x 6330-10924; 2780-2920 x 8030-8560; 2780-2920 x 10500-11030 |
-| What | ur (continue): the carry-ins of c4l0 and sl0, the chain column's strips and line A (x 3478) in the nine rows, the R44 re-reads at the top ends, the ports file |
+| Region | 2918-4240 x 6330-10924; 2780-2920 x 8030-8560; 2780-2920 x 10500-11030; 4100-4560 x 10850-11030 |
+| What | ur (continue) run 4: sl_gab's foot branch east of the VCC rail (in larr's region), R44's rest at the top ends, the rails' south ends |
 | Branch | ur |
 | Status | tracing (part merged d97b123 at 2026-12-12 08:32 +0000) |
