@@ -8,7 +8,7 @@ as a pull request).
 
 ## Status
 
-2026-12-12 12:40 +0000 (run 4). **The strip and the band above it (x 4400-6450, y 6350-8067) are drawn, by this
+2026-12-12 12:33 +0000 (run 4). **The strip and the band above it (x 4400-6450, y 6350-8067) are drawn, by this
 package and by `eof`, `busl`, `urch`, `tla`, `lc2`'s cell copy, and this package's re-reads are done but for
 one** (Not done). This package's own: gate column W (x 4750-5100, y 6940-8067: eight gates, 17 transistors) and
 where its wires go, gate E1 of cluster E (2 transistors), latch D's upper unit (5 transistors, a copy of
@@ -328,8 +328,9 @@ side by side in four shots), `tools/lc1_mat.py` (one channel of a rectangle as n
   `r4_t1_a.png`, `r4_t1_b.png` (2.9x, both metal shots and the clean shot, the whole run), `r4_t1_boxes_a.png`,
   `r4_t1_boxes_b.png` (4x, four shots, the eight boxes side by side), `r4_t1_ov.png` (4.5x, the trace outlined).
 - **No contact**: `tools/eof_greenw.py 5028 5050 7226 8067` in the clean shot finds lengthwise lines 3-6 px wide
-  (the column's edge, the boxes' side lines) and, at the south edge of five boxes, a band 16-18 px wide and 5-8
-  rows high (91-100 / 128-137 / 93-100). The control, M_c2's six pad contacts 45 px east (`eof_greenw.py 5072
+  (the column's edge, the boxes' side lines), patches 10-14 px wide on the boxes' outlines (all dark: red
+  55-118, where a hole's is 146-164) and, at the south edge of five boxes, a band 16-18 px wide and 5-8 rows
+  high (91-100 / 128-137 / 93-100). The control, M_c2's six pad contacts 45 px east (`eof_greenw.py 5072
   5094 7280 7850`): 96-165 px2, 12-15 px wide, 10-14 rows, 146-164 / 179-196 / 94-117. The bands are solid in
   the other two stripped shots (`px.py row 7751 5024 5054 2`: chip 2's 150-188 / 59-107, chip 1's fringed shot
   131-171 / 79-101, red over green by 60-90) where the contact (5082,7692) is green in chip 1's and near neutral
@@ -406,12 +407,16 @@ both sides of the gap. The stack's east edge is the line x 6100-6102.
 
 ### The west channel (x 4400-4660): `urch`'s six tracks carry no contact inside the strip (re-read; no change)
 
-`tools/tl5_tracks.py v` down each track (`4410 6350 7095`, `4455 6650 8010`, `4498 6565 8060`, `4543 6520 8067`,
-`4587 6485 8067`, `4632 6605 8067`): the clean shot has a hole only at each track's own end pad ((4400,7068),
-(4453,6672), (4495,6585), (4540,6540), (4627,6625); the track x 4587 has its contact east of its corner) and
-beyond two metal ends. The 34 and 40 px "without metal in both" at y 6698-6737 on x 4587 and x 4632 are the
-metal dim over the poly row y 6705-6727 (`px.py col 4587 6686 6746 3`: 146-172 between two edge bars; the clean
-shot salmon, no hole).
+`trace/urch.txt` draws the tracks 2-7 px east of their bodies (`px.py row 7400 4396 4650 2 metal`: bodies
+x 4446-4460, 4488-4502, 4532-4546, 4576-4588, 4618-4632, drawn centred 4455, 4498, 4543, 4587, 4632; found by
+review round 6, after this run's first scan had been made on the drawn centres), so the scan is on the measured
+centres: `tools/tl5_tracks.py v 4409 6350 7095`, `v 4453 6650 8010`, `v 4496 6565 8060`, `v 4539 6520 8067`,
+`v 4583 6485 8067`, `v 4626 6605 8067`. The clean shot has a hole only at each track's own end pad ((4400,7068),
+(4453,6672), (4495,6585), (4540,6540), (4627,6625); the track x 4583 has its contact east of its corner) and
+beyond two metal ends (y 7087, y 6608). No stretch without metal in both chips is longer than 21 px outside the
+pads: the bars of 8-19 px at y 6354-6733 are the band's poly rows' edges. A grey speck of 10 x 8 px at
+(4412,6963) on the first track (clean shot 103 / 110 / 87) has plain bright metal in both metal shots and no
+ring: not a contact (the reviewer's; `px.py pt 4412,6963`).
 
 ## Ports
 
@@ -686,6 +691,49 @@ Findings: none. Not checked: the rails' and the leg's whole lengths by eye at 4x
 `?` item).
 
 Round 5: no findings.
+
+### Round 6: full review of the batch of run 4 (2026-12-12 12:33 +0000)
+
+One fresh reviewer (Claude Fable 5.2), commit 141198a2, images in `cache/scratch/lc1/review-6/`. Pieces: T1; the
+thin metal of `lc1_w7862`; the thin metal of `lc1_w7928`; the load tie of latch D's upper unit drawn firm, with
+R46 at that unit; the west channel's six tracks. Told to suspect: the tie box's west side (whether an outline
+separates it from the node's strip; chip 2's stripped shot has a line there) and whether drawing the tie firm is
+supported, the tab's end, anything else touching the box; a pad, a contact or a break of T1 at gate 3's column
+and the six boxes, the width of its north part, an arm leaving it; the 40 px without a body on `lc1_w7862`'s
+metal and a contact onto the node box or the column; taps on the channel's tracks where they are dim over poly
+rows.
+
+What it checked, at 4x or more in two or more shots and by measurement: T1's edge lines at x 5028 / 5050 from
+y 7229 to y 8067 (chip 2 762 of 864 rows, the clean shot 2), no step at y 7380 (the clean shot's protected zone
+begins at x 5022 at y 7350 as at y 7650), the west line on 75 of 75 rows of y 7264-7338, no pad, hole or arm at
+the column or the six boxes (`t1_north.png`, `t1_mid.png`, `t1_south.png`, `t1_boxes_a.png`, `t1_boxes_b.png`,
+`t1_ov.png`); `lc1_w7862`'s metal joined to its pad, both lines on 54 of 56 rows of y 7925-7980 in chip 2 with
+shifts of 5 and 8 px giving 0-2, the node box's centre cream and without a hole (`m6103_top.png`);
+`lc1_w7928`'s metal (no dark stretch over 11 px, both lines on 118 of 126 rows, no green; `m5925.png`); R46 (no
+line crosses either gate row in the gap in either metal shot, channel-bright poly on both sides; the clean
+shot's ring at (6077,7886) is absent from chip 2; `gap_r46.png`); the cell copy by overlay (`latchD_ov.png`);
+the channel (`ch_north.png`, `ch_south.png`). **The tie**: in the clean shot at 1 px the strip's east outline
+(44-50 at x 5988, y 7962-7992) is absent on y 7996-8006, where tan runs 200, a saddle of 107-116 (5 px, x
+5981-5982), 170-188, with no room for field; chip 2's line is the thin metal's margin line (over gate E1's
+one-diffusion band 51-79 at x 5988 against 47-57 at the box, 3x3 means; chip 1's fringed shot 42-53 against
+37-43; the clean shot has no line at either place); at `tl1`'s copies 1,345 px south and 608 px north, where W's
+edge is off the saddle, chip 2's stripped shot has only a saddle (110-135 between 150-186); the tab down x 5998
+has two 12 px dark bands round a centre redder than field in three shots, field north of it; east of the box
+15 px of pink field before the VSS box's outline at x 6021 (`tie_a.png`, `tie_b.png`, `tie_mos_c.png`,
+`tie_mos_a.png`). Its verdict on the tie: drawing it firm is supported. Extraction 0 errors, `sameconn.py
+28e676f5` identical, `unsure.py --equations`: `lc1_w7040` FIRM.
+
+Findings: none. Three observations, none of them about a connection or about this file's geometry:
+
+| Observation | Changes a connection? | Outcome |
+|---|---|---|
+| `trace/urch.txt` draws the channel's tracks 2-6 px east of their bodies ("x 4632" has its body at x 4619-4633), so the tracer's `tl5_tracks.py v 4632` ran off-centre; rescanned by the reviewer on the measured centres: only the five end-pad holes, the ground beyond two ends and a grey speck at (4412,6963) with no ring | no (another package's file; geometry only) | confirmed (`px.py row 7400 4396 4650 2 metal`: bodies 4446-4460 ... 4618-4632); the scan was run again on the measured centres with the same result and the notes' section on the channel rewritten; `urch`'s geometry goes to the coordinator in the handoff |
+| the notes said `eof_greenw.py` finds only lines 3-6 px wide and the south bands under T1; it also lists patches 10-18 px wide at the boxes, all dark (red 55-109), on outlines or south bands; gate 8's band is solid in the other two stripped shots where the pad (5082,7823) has its hole | no (notes only) | confirmed; the sentence in "Run 4", T1, corrected |
+| could not check: poly through the tie box's own bands; the tie's open side in chip 2 at this copy; a break of T1 or of `lc1_w7862`'s metal inside a box's outline band (8-20 rows): over the boxes of gates 4, 5 and 7 the box's own lines coincide with T1's, so continuity there rests on the clean shot's cream centres against the uncovered boxes of gates 1 and 2 | - | as the notes have it (Ambiguity 9; "Run 4", T1, the table and the control) |
+
+No change to `trace/lc1.txt` after the round.
+
+Round 6: no findings.
 
 ## Not done
 
