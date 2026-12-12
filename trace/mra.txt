@@ -269,7 +269,11 @@ N M 11978,10850 rc4_md
 
 # --- group line B (x 11700, y 14960-17051): wired NOR of g1 of rows r15-r18; top end to
 # the chain input of row r14; depletion load to VCC at the bottom end.
-M 11700,14960 y17051 x11822 w=22
+M 11700,14960 y17064 w=22
+M 11700,17064 x11806 y17040 w=18          # run 12: the horizontal run is at y ~17057-17073 in both metal shots (drawn y 17040-17062
+                                          # until then: px.py row 17050 11690 11830 4 has no metal x 11718-11782), over the west edge
+                                          # of the load strip's box at x ~11785 (a dark line of 6 px across it: an edge beneath) and
+                                          # up into the pad of the contact (textmap.py 11740 17016 11834 17086 2)
 N M 11700,15400 hc_lo4_set
 P 11682,14955:11716,14990                 # poly pad under the top contact
 C 11699,14972 s=28x28
@@ -367,7 +371,8 @@ N P 11700,12459 rc0
 # x 12412-12462: VCC rail (drains of the two loads of every row; contacts in the cell).
 # x 12276-12294: "line A", a signal line that runs through every row with no contact in
 #   the rows (it jogs 10 px right at y 10200-10300 of each row; drawn straight).
-M 12437,7265 y16940 w=50
+M 12437,7130 y16940 w=50                  # run 12: the rail runs on north over the three poly rows above r0 (drawn from y 7265 until then;
+                                          # px.py col 12437 7216 7272 4; textmap.py 12402 7100 12472 7250 3): a port at y 7130
 N M 12437,9950 vcc
 # The line x 12276-12294 is three pieces, not one (found 2026-11-15 from block wl, at 3x in both
 # shots): it is cut at the routing channels y 12885-13030 and y 14965-15010, and passes straight
@@ -688,7 +693,8 @@ M 12610,9915 y10014 12586,10036 y10323 12610,10339 y10403 w=14
 @inst mra_l123 1,5574
 @inst mra_l123 1,6051
 @inst mra_l123 2,6528
-M 12720,7265 y16940 w=48
+M 12720,7140 y16940 w=48                  # run 12: drawn from y 7140, where eof's piece of the rail (M 12720,6820 y7140) ends (from y 7265
+                                          # until then; the metal is continuous: px.py col 12716 7216 7272 4, textmap.py 12684 7100 12766 7250 3)
 N M 12720,9950 vss
 
 @cell mra_col3 tag=rc5
@@ -871,11 +877,46 @@ D 12398,9957:12750,9969
 #   B  = vss (the inner box of the gate under the line x 12896-12908: run 7), so that gate pulls A to vss
 # Lines through all rows, drawn once: the reset line rst_cnt x 12896-12908 (the fourth run's "second ck_b line") and the
 # wide VCC rail x 12936-12978. The rail x 13013-13037 (the slave clocks; the fourth run's "ck_a rail") is drawn below.
-M 12902,7200 y16943 w=13                  # gate line of the a <-> b pass gates of all 19 rows. Bottom end free at y 16943
-                                          # (it does NOT reach trunks' ck_b contact 55 px below). Fed at the top:
-C 12889,7214                              # contact on a poly line that comes from the west along y 7200-7225
-P 11690,7200:12910,7225                   # (crosses the whole array above row r0; west end not followed)
-N M 12902,9950 rst_cnt
+# The reset line rst_cnt: the gate line of the reset transistors of all 19 rows (the fourth run's "a <-> b pass gates"). Bottom end
+# free at y ~16940 (it does NOT reach trunks' ck_b contact 55 px below). Fed at the top by a contact on a poly row that comes from
+# the west along y 7200-7225. Run 12 (2026-12-12): drawn on its metal (it was one straight line M 12902,7200 y16943 w=13). Its
+# bright body is x 12895-12908 only in the body of a row (master y ~9962-10336) and x 12885-12898 at each row's top and foot and in
+# the channels, with a dogleg of 10 px at master y ~9950-9962 and ~10336-10350 (tools/mra_strap.py --centres --x0 12872 --x1 12918
+# --y0 9880 --y1 10400 --thr 170 r5; --y0 10330 --y1 10660 r3 for the channel below r3; r6 r10 r14 r18 for the others); from the
+# contact's pad it runs south at x 12884-12897 (textmap.py 12864 7190 12924 7300 2). No pad and no contact on it below its top one.
+M 12891,7200 y7273 w=13                   # from the pad down to r0's piece
+C 12889,7214                              # contact on the poly row: ring x 12876-12908, y 7198-7226, bright centre x 12886-12894 in both
+                                          # metal shots, hole x 12882-12896, y 7210-7222 in the clean shot (textmap.py, as above, --acid)
+P 11690,7200:12910,7225                   # (crosses the whole array above row r0, straight under the four rails: textmap.py over each;
+                                          # west end not followed)
+N M 12902,10100 rst_cnt
+M 12892,9184 y9442 w=13                   # the channel below r3
+M 12892,10872 y10959 w=13                 # the gap between r6 and r7
+M 12893,12867 y13042 w=13                 # the channel below r10
+M 12893,14949 y15016 w=13                 # the channel below r14
+M 12894,16923 y16940 w=13                 # the free end below r18
+@cell mra_rstl
+M 12892,9915 y9950 12902,9962 y10336 12892,10350 y10403 w=13
+@end
+@inst mra_rstl 0,-2646
+@inst mra_rstl 0,-2169
+@inst mra_rstl 0,-1692
+@inst mra_rstl 0,-1215
+@inst mra_rstl 0,-477
+@inst mra_rstl 0,0
+@inst mra_rstl 0,477
+@inst mra_rstl 0,1040
+@inst mra_rstl 1,1518
+@inst mra_rstl 1,1995
+@inst mra_rstl 1,2472
+@inst mra_rstl 1,3123
+@inst mra_rstl 1,3601
+@inst mra_rstl 1,4077
+@inst mra_rstl 1,4554
+@inst mra_rstl 1,5097
+@inst mra_rstl 1,5574
+@inst mra_rstl 1,6051
+@inst mra_rstl 2,6528
 M 12957,7130 y17060 w=44
 N M 12957,9950 vcc
 
@@ -909,8 +950,14 @@ C 13021,9340
 # 10047-10068) is not re-read (R63).
 M 12783,7280 y7330 12771,7348 y7504 12775,7514 y7734 12783,7746 y7750 w=16   # r0, whose top end is free at y ~7280 (px.py col
                                           # 12783 7250 7296 3 metal,metal1: open poly y 7259-7265, bright metal from y 7289)
-M 12783,9176 y9192 w=16                   # from r3's foot onto bus line A
-C 12783,9178
+M 12783,9176 y9196 w=16                   # from r3's foot to its end over bus line A's poly: a rounded end at y ~9197, NO contact
+                                          # (run 12, 2026-12-12; C 12783,9178 was drawn here since run 4): the line keeps its 16 px
+                                          # (px.py row 9160 12750 12810 3: bright x 12766-12784; over the poly x 12777-12790), no pad,
+                                          # and all three stripped shots have solid poly through the centre (px.py row 9187 12756
+                                          # 12810 3 metal,metal1,acid,acid1,acid1b: clean 215-225/163-173/118-122, acid1 208-218/
+                                          # 152-161, where the contact (12784,9275) has a hole: row 9276, clean 155-167/152-172, acid1
+                                          # 143-172/143-167). The bright spot between two dark bars is what every row shows where the
+                                          # line passes over the next row's top poly (mosaic of the 19 feet). So this piece floats.
 M 12784,13045 y13099 12772,13117 y13273 12776,13283 y13503 12784,13515 y13519 w=16   # r11 (top end free, y ~13040-13048)
 M 12763,14928:12797,14968                 # foot of the r11-r14 piece, on field
 M 12784,15017 y15073 12772,15091 y15247 12776,15257 y15477 12784,15489 y15493 w=16   # r15 (top end free, y ~15012-15020)
@@ -942,14 +989,32 @@ M 12783,9912 y9976 12771,9994 y10150 12775,10160 y10380 12783,10392 y10396 w=16
 @inst mra_thin 1,6051
 @inst mra_thin 2,6528
 
-# Bus lines of the routing channel between rows r3 and r4 (poly, straight, from the west edge
-# of the array; all five were followed from x 11640 in the clean shot). West of x 11640: B, D
-# (and probably G) end on contacts at x 11656, C and E run on.
-P 12700,9178:13050,9195                   # A: from under the vss rail (west end not resolved) east into the wiring channel
+# Bus lines of the routing channel between rows r3 and r4 (poly, from the west edge of the array; all were
+# followed from x 11640 in the clean shot). West of x 11640: B, D and G end on contacts at x 11656 (wl's metals
+# mD and mB; D's is not drawn), C on wl's contact (11608,9272), E runs on.
+# Run 12 (2026-12-12): UNDER THE VSS RAIL x 12696-12744 LINES B AND C EACH STEP UP ONE TRACK (tracing guide, trap 10; drawn
+# straight since run 4). The clean shot under the rail (textmap.py 12684 9168 12766 9292 2; views at 4x in three shots):
+#   - the row of B from the west (y 9222-9240) ends at x ~12710 and turns north as a leg x 12693-12710 into the row
+#     y 9178-9196, which runs on east as line A: A has no part west of the rail (open field there: px.py col 12674);
+#   - the row of C from the west (y 9266-9284) ends at x ~12750 and turns north as a leg x 12733-12750 into the row
+#     y 9222-9240, which runs on east as line B's east part;
+#   - field under the rail between the legs (x 12712-12732) on B's rows and between C's end and the pad of the contact
+#     (12784,9275) (x 12752-12764: green in the clean shot and dark in both metal shots on C's rows, where A's and B's
+#     rows have poly in the same gap: px.py col 12757 9166 9300 3 all);
+#   - so line C east of the rail is a strap of its own from the thin line's contact to the rail's: ck_a for rows r0-r3,
+#     and the line that comes from the west on C's track (wl's mC) is not ck_a. D and F run straight under the rail;
+#     under the other rails all the rows are straight (textmap.py over each rail).
+P 12693,9178:13050,9196                   # A: from the leg under the vss rail east into the wiring channel
+P 12693,9178:12710,9240                   # the leg from B's row up to A's (its east edge line x 12708-12712 in chip 1's metal shot)
 N P 12900,9186 cnt_bus_a
-P 11640,9222:13050,9240                   # B: on east into the wiring channel
+P 11640,9222:12710,9240                   # B from the west: ends under the vss rail, on the leg
 N P 12300,9231 cnt_bus_b
-P 11640,9266:13040,9284                   # C: ck_a for rows r0-r3 (contacts to the line x 12775 and to the rail)
+@alias cnt_bus_b cnt_bus_a
+P 12733,9222:13050,9240                   # B's track east of the rail: from the second leg east into the wiring channel
+P 12733,9222:12750,9284                   # the leg from C's row up to B's (its west edge line x 12730-12734 in chip 1's metal shot)
+P 11640,9266:12750,9284                   # C from the west: ends under the vss rail's east edge, on the second leg
+N P 12300,9275 cnt_bus_c
+P 12767,9266:13040,9284                   # C's track east of the rail: the strap of ck_a (contacts to the thin line and to the rail)
 P 12767,9258:12802,9292
 P 13003,9258:13042,9292
 P 11640,9310:13040,9328                   # D: slave clock of rows r4-r10
