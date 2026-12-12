@@ -37,6 +37,6 @@ vss           M      4255-4305,11040  -    run 4: the band's west end (x 4255-43
 vss           M      4646-4694,11030  -    run 5: the VSS vertical east of the pull-downs' band (busl's foot at y 10700; the band joins its west side at y 10945-10997) runs on south into larr's undrawn unit (a contact at (4665,11065))
 vss           M      3660,10932-10978 -    run 5: the VSS band below sl0 (y 10930-10978, east to the rail x 3913) runs west into larr's rail D (larr: M 3648,10950:3697,18130)
 vcc           M      3482-3528,10910  -    run 5: the foot of the VCC rail x 3630 (its metal ends at y ~10897) runs west as an arm y ~10853-10896 into the top of larr's rail C (larr: M 3478,10900:3528,18525): the rail's only supply, it has no metal north of y ~6585
-vss           M      2997-3045,10920  -    run 5: VSS rail x 3021, south end: runs on south and widens west at y ~10985 into larr's rail A (larr: M 2955,10900:3003,18135)
-vcc           M      3086-3134,10920  -    run 5: VCC rail x 3110, south end: runs on south into larr's rail B (larr: M 3112,10900:3148,18525)
+vss           M      2958-3004,11036  -    run 5: VSS rail x 3021, south end: the metal x 2998-3048 runs to y ~11036 and widens west from y ~11003 onto larr's rail A (larr: M 2955,10900:3003,18135, whose metal begins at y ~11003), which runs on south
+vcc           M      3105-3134,11035  -    run 5: VCC rail x 3110, south end: x 3088-3135 to y ~11035, into larr's VCC lobe (larr: M 3105,10984:3178,11022) and rail B
 vss           M      3258-3308,10920  -    run 5: VSS rail x 3283, south end: runs on south as larr's trunk (larr: M 3259,10900:3310,11000)

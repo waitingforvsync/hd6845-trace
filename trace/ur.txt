@@ -69,12 +69,14 @@
 
 # supply rails (wide; seen unbroken through the channel for the three right-hand ones). Their ends (runs 4, 5):
 # north, x 3021 and x 3110 begin at tla's links (y ~6505, ~6411), x 3274 and x 3913 run on north, x 4150 into tl3's
-# leg, and x 3630 begins at y ~6585 with nothing north of it; south, x 3021, 3110 and 3283 run into larr's rails A,
-# B and its trunk (drawn from y 10900 there; tl5_tracks.py v X 10860 11010: edge bars only), x 3630 ends at y ~10897
+# leg, and x 3630 begins at y ~6585 with nothing north of it; south, x 3021 runs to y ~11036 and widens west there onto larr's rail A
+# (larr draws rail A from y 10900, on bare ground north of y ~11003), x 3110 to y ~11035 into larr's VCC lobe, x 3283 on
+# as larr's trunk (tl5_tracks.py v X 10860 11010: edge bars only), x 3630 ends at y ~10897
 # and turns west into larr's rail C, x 3913 into the band y 10930-10978, x 4150 into eof's lobe.
-M 3021,6560 y10920 w=48
+M 3021,6560 y11036 w=48                   # review round 4: the metal runs on at x 2998-3048 to y ~11036 (drawn to y 10920 before)
+M 2958,11003:3046,11036                   # ... and its foot widens west onto larr's rail A, whose metal begins at y ~11003 (tl5_tracks.py v 2979|3024 10880 11200; h 11010|11030|11050 2930 3170)
 N M 3021,7300 vss
-M 3110,6560 y10920 w=48
+M 3110,6560 y11035 w=48                   # review round 4: x 3088-3135 to y ~11035, into larr's VCC lobe (larr: M 3105,10984:3178,11022); drawn to y 10920 before
 N M 3110,7300 vcc
 M 3283,6560 y10920 w=50                  # run 5: the metal is x 3260-3308 (px.py row at six heights; the cell's master rail is M 12090 w=52 = x 3283 here); drawn at x 3274 before
 N M 3283,7300 vss

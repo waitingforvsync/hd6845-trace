@@ -69,8 +69,9 @@ Extraction (`tools/t.sh ur netlist.py`): 0 errors. Not traced: Not done, below.
 3. **`larr`'s side of this block's south edge** (not this package's): rail H (x 4259-4301), on which the
    pull-downs' band ends in the west, and the VSS vertical x 4645-4695 south of y 11030 run into an undrawn gate
    group of `larr` at x 4200-4720, y 11040-11260 (contacts on the vertical at about (4665,11065) and (4662,11130));
-   `larr` draws its rail A from y 10900 at x 2955-3003, where the metal north of y ~10985 is this block's rail
-   (x 2997-3045): geometry only.
+   `larr` draws its rail A from y 10900 at x 2955-3003, where there is no metal north of y ~11003 (this block's
+   rail x 3021 comes down beside it and widens onto it there: drawn, review round 4), and its rail B at
+   x 3112-3148, where the metal is x 3088-3135 down to y ~11035: geometry only.
 4. Seen and left, geometry only: `sl1`'s source box has a cut south-west corner and `sl0`'s south-east corner ends
    at y ~10912; the VSS band's top edge east of x 3845 lies about 5 px lower than drawn; `lc2`'s `vss` box
    (`D 4588,8354:4756,8424`) is drawn inside the clean shot's green, and its outline in the metal shots is
@@ -611,8 +612,10 @@ this tongue.
   y 10896-10905, the south edge of the cell's diffusion beneath (the clean shot has that outline there; a break is
   25 px in both chips). The poly and diffusion under the arm are the cell's, with no contact under it.
   `r5_d5.png` (4x, three shots). **This arm is the rail's only supply** (E, below).
-- The rails x 3021 (vss), x 3110 (vcc) and x 3283 (vss) run on south past y 10920 into `larr`'s rail A, rail B and
-  trunk, which `larr` draws from y 10900 (`tl5_tracks.py v X 10860 11010`: edge bars of 7-14 px only in both).
+- The rails x 3021 (vss), x 3110 (vcc) and x 3283 (vss) run on south past y 10920
+  (`tl5_tracks.py v X 10860 11010`: edge bars of 7-14 px only in both). Review round 4: x 3021 runs to y ~11036 and
+  widens west from y ~11003 onto `larr`'s rail A (x 2958-3004), whose metal begins only there (`larr` draws it from
+  y 10900); x 3110 runs to y ~11035 into `larr`'s VCC lobe; x 3283 runs on as `larr`'s trunk. Drawn so.
 - Geometry corrected, connections the same: the rail drawn at x 3274 is x 3260-3308 (`px.py row` at y 7000 ...
   10890; `mra`'s master rail `M 12090 w=52` is x 3283 here): drawn at x 3283; the slave clock's poly column is
   x 2690-2710 (`px.py row 6490|6540|6570 2664 2724 4 metal,acid1b`), drawn 14 px west before (`tla` run 13).
@@ -673,7 +676,7 @@ this tongue.
 | `vss` | M 4255-4305, 11040 | - | run 4: the band's west end runs on south: `larr`'s rail H (undrawn) |
 | `vss` | M 3660, 10932-10978 | - | run 5: the VSS band below `sl0` into `larr`'s rail D |
 | `vcc` | M 3482-3528, 10910 | - | run 5: the foot arm of the VCC rail x 3630 into `larr`'s rail C: the rail's only supply |
-| `vss`, `vcc`, `vss` | M 2997-3045, 3086-3134, 3258-3308 at y 10920 | - | run 5: the rails x 3021, 3110, 3283 run on into `larr`'s rail A, rail B and trunk |
+| `vss`, `vcc`, `vss` | M 2958-3004 at y 11036, 3105-3134 at y 11035, 3258-3308 at y 10920 | - | run 5: the rails x 3021, 3110, 3283 into `larr`'s rail A (the foot widens west), VCC lobe and trunk |
 
 Not listed: the metal of the pad (3968,6410) (`rcs_thin_e`: `tl3`'s and `busl`'s ports). The VCC rail x 3630 has no
 north port: its metal begins at y ~6585 (run 5). Gone in run 5: `vss` M (4652, 10945-10997) and `vss` D (4457-4497,
@@ -786,3 +789,58 @@ The drawing of finding 1 is the round's only change: `tools/t.sh ur sameconn.py 
 `.venv/bin/python tools/sameconn.py 6ee12fbe`: connections identical.
 
 Round 3: no findings that change a connection.
+
+### Round 4 (2026-12-12 10:28 +0000): full review of run 5's batch (pieces A, C, D, E)
+
+One fresh reviewer (Claude Fable 5.2), commit dfa377ea, images `cache/scratch/ur/review-4/` (27). Told to suspect:
+the junction of the band and the vertical and the dots on both (A); the three gaps between the metals over the
+tongue, the join with `lc2`'s box, the tongue's east edge and foot, a contact of a metal on the diffusion, a poly
+hidden under a metal, three small marks (C); the dark line along y ~10947 in the VSS band, the band's two ends, the
+arm's join with rail C across the bar at y ~10896-10905, a contact under the arm, where the rail x 3630 ends (D);
+the rail's top and the spots on the rail x 3913 (E).
+
+Checked and found as drawn (the reviewer's words, shortened): A, one metal through the junction at 5x in both chips;
+chip 2's blot at (4632-4647, 10955-10964) is absent in chip 1; the dots differ between the chips, field beneath.
+C, the tan under the metals is uniform from the strip through the tongue and the wide part to `lc2`'s box; the top
+and foot edge lines cross all three gaps in both metal shots with no other edge line; chip 2's stripped shot red
+minus green 13-25, 7-27 and 0-9 on the diffusion's rows of the three gaps against negative on field; no edge line at
+x 4578-4600; no contact hole under any track, no poly across; the mark at (4512-4518, 8497) is a 7 px bar in chip 2
+and a dash in the clean shot, chip 1's metal continuous, no ring or pad. D, the line y ~10947 in the band is 6-8 px
+and stops where the poly row ends (x 3843); both ends continuous; a spot at (3896-3904, 10950) is on both chips with
+field beneath and no hole; the arm is continuous into rail C, the 9 px bar is the diffusion's edge, no contact; the
+rail x 3630 ends at y ~10897; the rail x 3283 is x 3260-3308. E, the rail x 3630's top is free at y ~6587; the spots
+on x 3913 have solid poly and field in chip 1's two stripped shots; the rows' three longest unclassed stretches are
+open poly in both chips; the poly column is x 2692-2708; all 342 contact places of the nine copies match within
+3 px in both metal shots. Not checked: whether `lc2`'s box, `busl`'s foot and `larr`'s rails are supplies further
+on; the rows end to end at high zoom; each copy by an overlay of its own; chip 2's stripped shot under the wide
+rails; the third gap rests mainly on the metal shots.
+
+Findings, both geometry only:
+
+1. **The rails x 3021 and x 3110 at their south ends**: drawn to y 10920, where `larr`'s rails A and B are drawn from
+   y 10900, but `larr`'s rail A (x 2955-3003) lies on bare ground down to y ~11003 and the join was a 6 px sliver.
+   **Confirmed** (`tl5_tracks.py v 2979 10880 11200`: no metal in either chip from y 10880 to 11003;
+   `v 3024`: edge bars only to y 11036, none beyond; `h 11010|11030 2930 3170 --half 2`: metal from x 2958 to 3046;
+   `h 11050`: x 2959-3004 only; `v 3095|3120`: to y ~11035; `v 3142`: none from y 10880 to 11010). **Fixed**: the
+   rail x 3021 is drawn to y 11036 with its foot `M 2958,11003:3046,11036` onto rail A, the rail x 3110 to y 11035
+   into `larr`'s VCC lobe; the two ports moved. The double bar on x 3021 at y 10931-10953 is in every row at the
+   same place of the cell (the reviewer): not a break.
+2. **The arm's west part**: both chips bright at (3484-3496, 10857-10861), so the arm "probably also covers
+   x 3482-3524 above y 10872". **Refuted**: the spot is 10 px by 5 px; `tl5_tracks.py h 10855|10863 3470 3530
+   --half 1` has no metal in either chip from x 3470 to 3529, and on y 10859 both chips are dark from x 3498 to
+   3518 between the spot and the arm; in the clean shot only the spot is tan (177-190/157-165/119-124 at
+   x 3486-3494 on y 10859), with dark and open colours round it on y 10851 and 10865 and open poly east of it,
+   where the arm's own rows (y 10884) are flat protected tan from x 3478 on (`px.py row 10851|10859|10865|10884
+   3466 3500 4 acid1b,metal,metal1`). It is the centre of the cell's tie box in the open (trap 27: an uncovered
+   box centre is as bright). No contact either way.
+
+The fix of finding 1 against the commit before it (dfa377ea):
+
+```
+tools/t.sh ur sameconn.py dfa377ea             ->  connections identical
+.venv/bin/python tools/sameconn.py dfa377ea    ->  connections identical
+```
+
+The whole batch against the commit before the run (7082e38), the reviewer's own run of both: connections identical.
+
+Round 4: no findings that change a connection.
