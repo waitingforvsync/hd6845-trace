@@ -1223,8 +1223,8 @@ P 6496,6395 y6742 w=18                # the poly column from tc2's port, south t
 P 6472,6740:6510,6778                 # the end pad
 C 6491,6759 s=24x24
 M 6491,6760 x7424 y7155 w=13          # metal y 6762 east, corner, track x 7424 south onto bw's metal
-N M 7000,6760 ck_a
-N P 6496,6600 ck_a
+N M 7000,6760 cnt_bus_c
+N P 6496,6600 cnt_bus_c
 # =====================================================================================
 # Piece yb: tc1 wire m6817 is cnt_bus_b. tc2's poly from its pad (6533,6152)
 # (`P 6534,6152 y6400 w=20`) runs on south from y 6400 as a straight poly column (cream

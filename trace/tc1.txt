@@ -599,7 +599,7 @@ D 6803,4270:6835,4293              # the strip's west end under the thin metal x
 # line, on which shm already draws an inverter: notes, Ambiguity 17. Left open on purpose.
 P 6856,4298:7002,4320
 P 6988,4298:7002,4400              # it turns south at x 6988-7002 (review round 3)
-N P 6975,4309 ck_a
+N P 6975,4309 cnt_bus_c
 
 # ---- the strip's node has a load of its own (run 4, 2026-11-17): a weak load of the island's
 #      kind. The supply rail x 6688-6736 contacts a diffusion pad (6690-6742, 4250-4322; ring
