@@ -19,7 +19,7 @@ ck_out   M  6007-6025,6900   in   latch D's enable, from the north (followed str
 vss         M  4668-4716,8067   -    RA, on south: lc2's west rail feed (its port vss M 4668-4712,8067)
 vcc         M  4755-4803,8067   -    rail 1, runs on south
 vss         M  4928-4980,8067   -    rail 2, runs on south
-lc1_w7170   M  5030-5046,8067   in   thin metal T1: gate 2's input, from the south
+lc1_w7170   M  5031-5047,8067   in   thin metal T1: gate 2's input, from the south (edge lines x 5028, x 5050)
 rst_n   M  5073-5093,8067   out  metal M_c2: NOT rst, runs on south
 lc1_w7990   P  5072-5092,8067   out  poly under M_c2 (no contact): NOT rst_c, to the ninth gate of the column (lc2)
 lc3_w9299   M  5423-5437,8067   ?    run 3, piece C: lc2's row 4 metal, north by x 5387 and east along y 7434 to the end pad (5537,7432) of the row y 7431; driven from beyond busl's east end (the net has only gates here and in lc2/lc3)

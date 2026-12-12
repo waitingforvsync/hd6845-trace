@@ -52,7 +52,11 @@ C 5082,7170 s=24x24
 N P 5040,7170 lc1_w7170
 M 5082,7160 y7226 w=18                      # from the pad south,
 M 5091,7215 x5035 w=22                      # west,
-M 5043,7204 y7380 x5038 y8067 w=16          # and south as thin metal T1 (steps 5 px west at y 7380; leaves the strip south)
+M 5039,7204 y8067 w=16                      # and south as thin metal T1, straight (leaves the strip south). Its two edge lines are at x 5028 and x 5050 from y 7226
+# to y 8067 in both metal shots and absent from the clean shot (run 4, 2026-12-12: eof_edgepair.py 5028 5050 7226 8067; lc1_r4_thin.py t1): there is no
+# step at y 7380. North of it the west half of the metal lies on gate 3's diffusion column (whose east edge, x 5037-5040, is the dark line down the metal's
+# middle, in the clean shot too) and is dim; only the east half, x 5040-5047, is the bright body there. Over gate 3's column and the six output boxes of
+# gates 3-8: no pad (the two lines stay 22 px apart), no contact (no hole in the clean shot; the uncovered boxes of gates 1 and 2 are the control). R41.
 D 5008,7118:5046,7152                       # under the output box
 P 5008,7116:5048,7156                       # output box
 B 5006,7114:5050,7157
@@ -320,11 +324,26 @@ C 6213,7908 s=26x26
 M 6016,6900 y7430 x6213 y8067 w=18          # its east-west piece lies lengthwise on the poly row y 7431 (lc3_w9299's, drawn in run 3) for all its length: no contact (no ring, no hole)
 N M 6213,7700 ck_out
 # the series gate under the rail (row y 7859-7881): its pad (6117,7862) and the thin metal south are the cell's
-M 6103,7868 y8067 w=14                      # the copy's thin metal measures x 6096-6110, 8 px west of the cell's (px.py row 7980, 8030)
+M 6103,7868 y8067 w=14                      # the copy's thin metal: edge lines x 6090 and x 6112, body x 6092-6110, 8-10 px west of the cell's (px.py row 7890-8055). Run 4 (R41, R35(a)): both lines on 179 of 184 rows in chip 2 (163 in chip 1), the east one absent from the clean shot on every row; over the stack's east end, the west half of the node box and the column: no pad, no hole
 N M 6103,8040 lc1_w7862
+# ---- the load's tie, read at this copy's own place (run 4, 2026-12-12; R35(b)). The cell tl1_ub keeps its uncertain tab, tail and box (other files place
+# copies, and each copy's tie is read where it is: trace/tl1.txt, run 9); what follows is the same tie drawn firm here, outside the cell, lying on the
+# cell's uncertain items and joining the same two nets (the load's plate and the node lc1_w7040). tl1's `tub` turned by 180 degrees.
+# The plate's top bar (y 8021-8046) runs east under the thin metal x 5967-5981 and 20 px on in the open (orange in both metal shots to x ~6002, px.py row
+# 8027). Down x 5998 it goes on north as the tab: 10 px of dark (y 8009-8018), poly on bare silicon y 8000-8006 (plain: chip 2 138-140/106-119/53-57),
+# 12 px of dark (y 7985-7997), field north of that (px.py col 5998 7970 8032 3): a poly ending in a buried-contact box, nothing goes on north. The box's
+# interior west of the tab, x 5984-5988, is inside the thin metal's protected margin: in the clean shot it reads 143-188 on the rows y 7996-8006, with
+# only a saddle (107-119, 3-4 px, at x 5981-5982) between it and the node's strip under the metal (195-204), where the strip's own east outline on the
+# rows north of the box reads 38-52 (at x 5988) and the box's north outline 29-47 (lc1_mat.py acid1b r 5966 6012 2 7960 8030 2; the same numbers at lc2's
+# copy 736 px south and at tl1's master turned). Chip 2's two shots cannot show that side: the thin metal's east edge line lies on it, and its stripped
+# shot has the line of the metal's margin there (45-57; 60-95 where the same edge crosses gate E1's band, one diffusion): Ambiguity 9.
+# Not seen: poly through the box's own band (the standing of every buried contact).
+P 5990,7997:6003,8033                       # the bar's east part on north (the tab) into the box
+D 5977,7997:5999,8010                       # the node's strip widened east into the box
+B 5982,7994:6005,8014
 # third pull-down: the pad (5929,7929) and a thin metal south to the lower unit's output plate
 C 5929,7929 s=26x26
-M 5925,7918 y8067 w=14                      # measured x 5918-5932 (px.py row 7980, 8030)
+M 5925,7918 y8067 w=14                      # measured x 5918-5932 (edge lines x 5913, x 5935). Run 4 (R41, R35(a)): over the load's plate (three salmon bars, y 7967-8046) its body is bright all the way, both lines on 118 of 126 rows in each chip, no hole in the clean shot
 N M 5925,8030 lc1_w7928
 
 # ================================================================ run 3 (2026-12-12): what the strip's survey left
