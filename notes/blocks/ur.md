@@ -775,7 +775,14 @@ and is the uncovered control.
   in `c4l1` and `sl3` only, master y 10324-10347, where two bars of about 10 px (a poly band's south edge and an
   edge line) have a sliver of metal between that is dim in chip 2 and bright in chip 1 in those two rows and
   bright in both in the others (`r6_l1_foot.png`, 4x, `c4l1`, `c4l0`, `sl3`, `sl2`). No box under L1 at any of
-  them but its own contact; the clean shot is the same from row to row.
+  them but its own contact. The clean shot is the same from row to row **except at `c4l0`'s top** (corrected
+  2026-12-12, review round 5): chip 1 is disturbed at about x 3660-3800, y 8000-8095, so on the field strip under
+  L1 (master (12523,9950), here (3716,8043)) the clean shot is green (85/131/87 against 123-141 / 91-102 / 80-92
+  in the other eight rows) and chip 1's fringed shot magenta (127/69/79 against 55-76 / 73-100 / 29-53)
+  (`tools/t.sh ur mra_rows_px.py 12523,9950,2,2 acid1b,acid1,acid,metal,metal1`). Not a contact: both metal shots
+  have the same two bars and sliver there as in the other rows, with no pad or ring, and chip 2's stripped shot is
+  as in the other rows (95/82/54 against 73-108 / 64-86 / 35-49). `c4l0`'s reading at the top rests on chip 2's two
+  shots and chip 1's metal shot.
 
 ### E. The top arm's east end in the four c4l rows (R71): it ends on field
 
@@ -994,3 +1001,52 @@ tools/t.sh ur sameconn.py dfa377ea             ->  connections identical
 The whole batch against the commit before the run (7082e38), the reviewer's own run of both: connections identical.
 
 Round 4: no findings that change a connection.
+
+### Round 5 (2026-12-12 11:02 +0000): full review of run 6's batch (pieces A-E, re-reads; no geometry changed)
+
+One fresh reviewer (Claude Fable 5.2), commit 5dd3bec5, images `cache/scratch/ur/review-5/` (23). Told to suspect:
+a contact hidden in "a bright centre between two bars", the greenish strip in the box's lower half, a pad in any of
+the nine rows, a break (A); the dull spot and the vivid green under the line's east side at the foot, above all in
+the c4l rows (B); chip 2's dark stretch over `c4l2`'s box, a contact in any of the eight rows (C); line A's east
+edge line where chip 2 loses it, L1's stretch (iii) in `c4l1` and `sl3` (D); a narrow neck, a poly or a small box
+at the arm's end at another y than the tracer's one row profile (E).
+
+Checked and found as claimed (the reviewer's words, shortened): A, nine rows at 3.6x in four shots with the pad
+beside: no pad, ring or widening (the lines' spacing 22-25 against 30 on the pad); no hole (the box's centre cream
+in the clean shot and red over green in chip 1's fringed shot, the pad's hole 147/180/99); the lower-half "green"
+is dark pixels of the south outline (91-132 red). B, nine rows in five shots and `px.py col 3971` in the four c4l
+rows: the spot is red over green in chip 1's fringed shot in every row; the vivid green in `c4l3` and `c4l2` is a
+strip along the tie box's south edge, centred on the metal's east edge and running beyond it, absent in `c4l1` and
+`c4l0`; all 28 copies give the same picture. C, eight rows: `c4l2`'s centre in chip 2 (72-99 red) is darker than
+`sl0`'s bare box, so it is a blot and not missing metal; chip 1 is bright (214-221) and the edge lines are there;
+no hole or pad against L3's own pad. D, line A in eight rows (the west line on every row in chip 2, slivers only);
+the L2 position in nine rows (`c4l1`'s 30 px at y 7634-7663 is dim metal, 160-170, with edge lines on every row);
+L1's stretch (iii) at 4.6x: both bars run on beyond the metal on both sides; L1's own pads show what a contact
+looks like here. E, four c4l rows, profiles at master y 10006-10023: the end line at x 4187-4190 in both metal
+shots, plain ground east of it, no horizontal line down the gap (the sl rows have two), no orange, a single
+outline. Not checked: the metal inside a box's own outline bars (A, B, C); B in chip 2's stripped shot (dark at the
+spot and at the pad's hole alike); E in chip 2's stripped shot (it does not separate the sl rows' neck from field
+in that gap, so E rests on the metal shots' edge lines).
+
+Findings, neither changes a connection:
+
+1. **D, L1 at `c4l0`'s top: a sentence of the notes.** "The clean shot is the same from row to row" does not hold
+   there: chip 1 is disturbed at about x 3660-3800, y 8000-8095 (the clean shot green, chip 1's fringed shot
+   magenta on the field strip under L1). **Confirmed** (`mra_rows_px.py 12523,9950,2,2
+   acid1b,acid1,acid,metal,metal1`: `c4l0` 85/131/87 and 127/69/79 against 123-141 / 91-102 and 55-76 / 73-100 in
+   the other eight; chip 2's stripped shot and both metal shots as in the other rows). **Fixed**: the sentence in
+   "Run 6", D, with what `c4l0`'s reading rests on. A comment; no contact either way.
+2. **The cell `mra_thin` (`trace/mra.txt`) is drawn about 2 px west of the thin line's edge lines** (16 wide; the
+   lines at x 3955/3977 at the `mgate` box and 3959/3981 at the foot). **Confirmed** from this run's own numbers
+   (the cell's centre line is the master's x 12771 and 12775, here 3964 and 3968; the edge lines' mid is 3966 and
+   3970). Geometry only, and `mra`'s cell: not changed here; in the handoff for `mra`.
+
+Nothing of the trace's geometry changed in the round (the notes' sentence only). Against the commit before it
+(5dd3bec5):
+
+```
+tools/t.sh ur sameconn.py 5dd3bec5             ->  connections identical
+.venv/bin/python tools/sameconn.py 5dd3bec5    ->  connections identical
+```
+
+Round 5: no findings that change a connection.
