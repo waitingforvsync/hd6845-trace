@@ -145,6 +145,17 @@ P 6130,8161:6290,8180
 P 6282,8153:6314,8187
 C 6297,8170
 M 6297,8067 y8184 w=20
+# ---- the load's tie, read at this copy's own place (run 11, 2026-12-12; R35(b)). The cell tl1_ua keeps its uncertain tab, tail and box (trace/tl1.txt, run 9:
+# each copy's tie is read where it is); what follows is the same tie drawn firm here, outside the cell, lying on the cell's uncertain items and joining the same
+# two nets (the load's plate with lc1_w7928's thin metal on it, and the node, lc2_w8083's row). tl1's `tua` turned by 180 degrees, by numbers (tools/lc1_mat.py
+# acid1b r 5956 6006 2 8092 8152 2, and 5962 6002 2 8098 8116 1 --r 0; the master turned: 2670 2720 2 4481 4541 2 --rot180). The box lies about 5 px north of
+# where the cell puts it: interior x 5980-5988, y 8109-8124 (cream, no green hole), heavy outlines west (x 5966-5970: 38-53) and east (x 5996-6000: 24-34). The
+# plate's bar (salmon, y 8136-8146) lies on its south band from x 5960 to x 5990. On its north side the node's strip (176-200) has only a saddle where its edge
+# line would close the box: 116-135 on three rows (y 8105-8107) at x 5978-5988, where the same line beside the box reads 55-64 (master 142-150 against 25-73).
+# Chip 2's two shots are dark here under the ghost of the thin metal x 5963-5985: the reading is chip 1's clean shot alone. Not seen: poly through the box's band.
+P 5974,8112:5991,8147                       # the bar's east end up into the box
+D 5976,8098:5990,8124                       # the tail: from the node's strip down into the box
+B 5972,8105:5993,8130
 
 # ====================================================================
 # The bus field east of the latches (x 6140-6490, y 8067-8560): wiring only.
@@ -312,8 +323,14 @@ D 5770,8911:5848,8940
 P 5776,8909:5800,8942
 P 5798,8887:5837,8972
 P 5780,8945:5800,8972
-?P 5757,8945:5782,8972
-?B 5755,8943:5779,8974
+# The tie: firm since run 11 (2026-12-12; was ?P / ?B on the same rectangles). The tail (cream under the thin metal clk_w, x 5760-5772) ends in a closed box
+# (interior y 8946-8968, a saddle of 111-140 on its north side where the tail enters, heavy lines west, south and east); the plate's foot (open poly from
+# x 5784, y 8950-8972) ends on the box's east line: ONE dark band x 5776-5782 between them in the clean shot (43-66), dim orange in chip 2's stripped shot, no
+# field in it in any shot (tools/px.py row 8960 5752 5806 2 in four shots; trap 42). The same build is drawn with a firm tie by tla (B 2716,7896:2738,7928;
+# findcell 0.89, 3059 px west and 1040 px north) and by lc1 (gate E1's load, B 5959,7711:5983,7745; 0.74, turned 180): px.py row 7920 2693 2747 2 and row
+# 7729 5929 5983 2 give the same sequence (interior, one band of 6-8 px, poly). Not seen: the poly inside the box.
+P 5757,8945:5782,8972
+B 5755,8943:5779,8974
 # -- node B (VSS): east edge x 5710 above y 9005, the full column below
 D 5640,8962:5712,9010
 D 5620,9005:5756,9027
@@ -339,11 +356,19 @@ N D 5688,9125 lc2_w9125
 D 5750,9104:5848,9142
 # lower load: a tail north from the strip to a ringed box under the plate's top bar (the tie, uncertain; the mirror
 # image of the tie of the inverter below latch C); the plate, its neck and top bar
-D 5775,9040:5791,9145
+# Run 11 (2026-12-12): the tie redrawn on what the photos show and firm (it was a top bar P 5778,9034:5820,9062 lying on the tail's top inside ?B 5773,9036:5797,9078).
+# The box is a frame x 5790-5818, y 9040-9066 with a plain centre (x 5796-5810, y 9048-9056) in both chip-2 shots and chip 1's metal shot: the end of the plate's
+# poly (the mirror image of tl5_inv's tie, as tl5 draws it firm at its two inverters). The tail (x 5774-5792) ends at y 9044 beside the box, and the frame's north
+# band runs from the tail's west edge to the box's east side: one outline round both. The tail's east edge line (x 5790-5792) reads 23-31 in chip 2's metal shot
+# and 22-33 in its stripped shot south of the box (y 9066-9080) and fades to 49-67 and 43-74 on the box's rows (tools/lc1_mat.py metal / acid r 5764 5826 2 9030
+# 9080 2); tl5's firm tie reads 26-48 against 49-101 (acid r 4994 5050 2 4836 4888 2). North of the frame is field. Between box and plate chip 2 has a line, a
+# sliver and a line (y 9058-9069; trap 28: not doubted for that). Not seen: poly through the box's band, and the overlap inside the box.
+D 5775,9044:5791,9145                       # the tail (its top is y 9044)
+D 5786,9047:5808,9058                       # its tongue east into the box
 P 5795,9060:5831,9146
 P 5793,9050:5815,9085
-P 5778,9034:5820,9062
-?B 5773,9036:5797,9078
+P 5793,9040:5820,9066                       # the poly's end in the box
+B 5790,9040:5819,9066
 # the output: below the plate a poly block with a second ringed box (5813-5831, 9156-9178), from which a row runs
 # east under the VCC rail (y 9176-9194) and south on x 5924-5940 into lc3. How the block joins node D (a continuation
 # of the plate across the dark line y 9143, or the box on a tab of the strip) is not resolved: drawn as an uncertain
@@ -352,7 +377,12 @@ P 5797,9150:5838,9198
 P 5830,9176:5940,9194
 P 5924,9176:5940,9256
 N P 5932,9230 lc2_w9185
-?P 5797,9143:5831,9152
+# Run 11 (2026-12-12): the block below the plate IS the plate's continuation (was ?P; notes' Ambiguity 8). The dark line y 9140-9148 between them is one line of
+# 8-10 px with poly colour directly on both sides in all four shots, as wide and deep as the line y 9102-9108 where the strip's upper edge lies under the same
+# plate (tools/px.py col 5804 9086 9160 2: minima 28 / 31 / 66 / 54 against 30 / 38 / 85 / 60): the strip's lower edge under one poly (trap 32). The second
+# ringed box (5810-5834, 9157-9180) reads like the tie box in all four shots (a frame, a plain centre), has poly on three sides and field under the rail's
+# margin on the fourth, and no diffusion is seen to enter it: not drawn (it would join nothing; notes).
+P 5797,9143:5831,9152
 @alias lc2_w9125 lc2_w9185
 # -- across the strip's south edge. lc3's drawn shapes begin at y 9255; the two rails, the two thin metals, the metal
 # x 5550-5568 and the column are drawn 23 px into lc3's strip to meet them, each seen without a break across
@@ -375,8 +405,13 @@ M 5083,8067 y8128 x5387 y8340 x5425 y8430 x5473 y9233 w=16
 # (5232,8214) in its run (the pad's poly leaves west along y 8205-8220, drawn to x 5196: it runs on); from the pad
 # north to y 8172, west along y 8164-8180 to x 5037 and north as lc1's thin metal T1 (x 5030-5046, dim: it fails the
 # metal test, as in lc1): lc2_w8474 is lc1_w7170, the input of lc1's gate 2
-M 5385,8442 y8385 x5341 y8214 x5232 y8172 x5037 y8150 w=16
-?M 5037,8150 y8067 w=16                     # T1 here is bright only at x 5032-5037 and dark for 19 px at y 8130-8148 over an undrawn box (review round 7): uncertain
+M 5385,8442 y8385 x5341 y8214 x5232 y8172 x5039 y8150 w=16
+# T1's last stretch, y 8150-8067: firm since run 11 (2026-12-12; was ?M 5037,8150 y8067 from review round 7; tracing guide, trap 27; R41). Re-read at its own
+# place as lc1 run 4 read T1 north of the strip: its two edge lines are x 5028 / 5050 from the corner to the strip's edge in both metal shots (tools/eof_edgepair.py
+# 5028 5050 8067 8145), also on the rows of gate 9's output box (y 8104-8142: chip 2 both lines or the east one on every row), where the clean shot has no such
+# pair; no pad (the lines 21-22 px apart), no hole: the clean shot's green band at the box's south edge (y 8138-8145) is the band lc1 read at the boxes of gates
+# 7 and 8 under this metal (the box's floor at its edge: trap 26). Centre x 5039, as lc1 draws it (it was drawn at x 5037).
+M 5039,8150 y8067 w=16
 @alias lc1_w7170 lc2_w8474
 P 5218,8199:5260,8229
 C 5232,8214
@@ -398,8 +433,13 @@ P 5377,8898:5401,8962
 P 5240,8941:5380,8958                       # fix check, round 8: the pad's poly also leaves west as a row y 8941-8958 under the metals x 5342, 5300, 5258 (drawn to x 5240: it runs on into the gate cluster at x 5150-5240)
 P 5377,8898:5604,8915
 N P 5500,8907 lc2_w8907
-?P 5598,8899:5612,8914
-?B 5604,8897:5614,8916
+# The row's end on the box: firm since run 11 (2026-12-12; was ?P 5598,8899:5612,8914 / ?B 5604,8897:5614,8916, notes' Ambiguity 11). The box is the build of
+# lc3_inv's output box (trace/lc3.txt: P 5540,9418:5640,9440 with B 5606,9414:5645,9448, and its mirrored copy), 522 and 433 px south under the same thin metal:
+# tools/px.py row 8907 / 9429 / 9340 5580 5648 2 in five shots give the same sequence at all three (poly to x 5598, one dark band x 5600-5608 in the clean shot
+# with no field in it, the box's cream interior from x 5612), and px.py col 5620 the same box (an upper compartment in line with the row, a line, a lower cell).
+# A poly that ends on a box behind one band of 8 px is a tie (tracing guide, trap 42). Not seen, as at every buried contact: the poly inside the box.
+P 5598,8899:5640,8916
+B 5604,8897:5642,8932
 # (eof run 79: the alias of lc2_w8907 onto latch B's data label is taken out. The row and the fourth line are the inverter's OUTPUT, lc2_w8907 = NOT lc1_w7170, the ripple counter's clear; latch B's data metal passes over the box without a contact and is another net)
 
 # ====================================================================

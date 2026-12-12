@@ -24,7 +24,6 @@ tl3_w3982   M  6462-6480,8067  in   latch C's data: the metal of the pad (6470,8
 tl4_w4068   M  5967-5981,8067  out  the thin metal: NOT lc2_w8822 (latch C's Na), from the inverter below latch C north through latches C and D into lc1
 rst_c   M  5466-5486,8067  in   latch B's clear: lc1's metal on south to the pad (5472,8254)
 lc1_w7733   M  5508-5524,8067  out  latch B's output Na: the metal from the pad (5514,8341) runs north out of the strip
-lc2_w8474   P  5400,8509-8526  ?    drawn end: the poly from the pad (5428,8516) runs on west (seen to x 5150)
 lc2_w8474   M  5421-5437,9233  ?    the same metal runs on south into lc3
 rst_c   P  6450,8911-8936  out  the poly from latch C's clear pad (6257,8731), diagonally south-east out of the strip
 
@@ -33,17 +32,18 @@ eof_w16213   M  5618-5634,9256  out  latch B's data: the west thin metal on sout
 vss         M  5659-5705,9256  -    latch B's rail on south (meets lc3's)
 vcc         M  5840-5890,9256  -    the rail on south (meets lc3's)
 lc3_w9299   M  5550-5568,9256  out  row 4's metal on south to lc3's pad (5560,9299)
-clk_w   M  5749-5763,8067  ?    the east thin metal, north through latch B into lc1; no contact found on it in the strip
+clk_w   M  5749-5763,8067  ?    the east thin metal, north through latch B into lc1 (to the NOR that drives ral_stb: eof run 78); no contact on it in the strip (eof run 85)
 clk_w   M  5749-5763,9256  ?    the same metal on south (meets lc3's)
 lc2_w9125   P  5924-5940,9256  out  the AND-OR-INVERT's output poly (label lc2_w9185), south into lc3
 
+# Run 11 (2026-12-12): four lines "drawn end" inside the strip are taken out, each wire being drawn on since run 10 (the rows of lc2_w8474 and lc2_w8907 into the
+# east column's copy of lc2_ff, track B and the fifth staircase line south of y 8330)
 # Run 6: three lines of the staircase west of latch B
-lc1_w7170   M  5030-5046,8067  ?    lc2_w8474's metal north as lc1's thin metal T1 (the input of lc1's gate 2)
+lc1_w7170   M  5031-5047,8067  ?    lc2_w8474's metal north as lc1's thin metal T1 (the input of lc1's gate 2); firm metal since run 11 (edge lines x 5028 / 5050)
 rst_n   M  5073-5093,8067  in   lc1's metal M_c2, down the staircase
 rst_n   M  5465-5481,9233  out  the same metal on south into lc3 (no contact in the strip)
 lc3_w9299   M  5422-5438,8067  in   row 4's metal, north into lc1
 lc2_w8907   M  5378-5394,9233  ?    the staircase's fourth line, on south into lc3 (the ripple counter's clear; this port carried latch B's data label until the refresh of 2026-12-01: eof run 79 took out the contact that had joined the two)
-lc2_w8907   P  5240,8941-8958  ?    drawn end: the second poly of the pad (5386,8951) runs on west into the gate cluster
 
 # Run 7: gate 9 of lc1's gate column
 rst_cnt   M  5118-5136,8067  out  gate 9's output: metal from the pad (5127,8080) north into lc1
@@ -51,8 +51,6 @@ lc1_w7990   P  5072-5092,8067  in   gate 9's input: lc1's poly under M_c2
 vcc         M  4755-4803,8067  -    rail 1 from lc1
 
 # Run 7: the three rows above the west cluster and their tracks
-lc2_w8907   M  4508-4526,8330  ?    drawn end: row B's track runs on south (to about y 9360)
-lc2_w8298   M  5249-5265,8334  ?    drawn end: the fifth staircase line runs on south (to about y 9056)
 vss         M  4928-4980,8067  -    rail 2 from lc1
 
 # Run 8: the west cluster's supplies and latch K
