@@ -487,6 +487,53 @@ tools/t.sh lc1 sameconn.py 51889ca            -> connections identical
 
 Round 4: no findings that change a connection.
 
+### Round 5: full review of the batch of run 3 (2026-12-12 12:05 +0000)
+
+One full review of four pieces (S1, the three rail legs; S2, `tl6`'s ground leg and the strap; C, `lc3_w9299`'s
+source side; R43, the six row-end pads), `trace/lc1.txt` at commit 93fb5733. Reviewer: a fresh Claude Fable 5.2
+agent, images in `cache/scratch/lc1/review-5/` (20).
+
+Told to suspect: in C, a break, a turn or a second row hidden in a gap between two metals on the 900 px of the row
+y 7431 (the dark bars at x 5558-5567, 5597-5600, 5819-5825, 5858-5873, 5990-5999, 6227, 6446), a tap at a crossing
+(under the metal y 7430 that lies on it, at x 5836 and x 5973), whether it is `busl`'s row at x 6445-6450; the pad
+(5537,7432) (whose metal, and what else leaves it); the thin metal's corner (5387,7434), its jog at y 8041 and the
+join to `lc2`'s metal; a contact where it crosses the row y 7505-7525; the follower's candidate (5385,7644). In
+S2, where the strap's north edge is, a contact of the strap on either row under it, whether leg and strap are one
+metal, a contact of the leg on any of the 23 rows. In S1, a contact of a rail on a row of the band, a break or
+step of RB or RC at y 6900, anything under RA. In R43, the south side of the pad (5126,7866) and the covered east
+sides of (5124,7605) and (5126,7735).
+
+It checked (4-5.5x in the metal shots, chip 2's stripped shot and the clean shot; `px.py`, `tl5_tracks.py`,
+`eof_tee.py`, `eof_marm.py`; the extraction):
+
+- C, the row: one poly from the pad to x 6480; in every gap between metals (x 5564, 5604, 5821, 5866, 5949, 5995,
+  6449) both metal shots have orange poly on the row and plain ground above and below (`px.py col`); `eof_tee.py`
+  finds nothing on either flank; no hole under the metal y 7430 or `eof`'s arm, and neither has a ring; the
+  crossing at x 5836 is solid in both chip-1 stripped shots (red minus green 40-65) against its own pad
+  (5840,7470), which has a green hole; x 5582, 5628, 5973 and the leg solid salmon, the metal keeping its width.
+- C, the pad: ring, bright centre, green hole, pits in chip 2's stripped shot; pink field west under the metal,
+  open poly east at x 5558-5570, plain ground north and south.
+- C, the thin metal: an L corner at (5387,7434), no metal beyond it west or north; no contact on the row
+  y 7505-7525 (salmon, no hole), 10 px of open poly between it and the pad (5429,7520); (5385,7644) is a speck on
+  chip 1 over pink field; the jog at y 8041 is 29 px clear of `rst_c`'s jog and joins `lc2`'s metal; no arm
+  (`eof_marm.py`).
+- S2: every dark bar on the leg pairs with a row's edge, the hole test on five lines hits only the grey centre
+  stripe over field; leg and strap one metal; the strap's north edge has minima at y 7506 and 7515, as drawn; no
+  hole on either row under the strap; the band between the two rows is grey-khaki field (154-163 / 126-135 / 108),
+  not tan diffusion. An observation, no change: a dark oval of about 15 x 18 px on the leg at (5908,7093) in both
+  chips' metal shots, without ring or bright centre, the clean shot plain pink field beneath: not a contact.
+- S1: no contact on the nine rows for any of the three rails (hole test on 15 lines; the dark spots are in one
+  chip only); no step of RB or RC at y 6900 (edge profiles y 6860-6945); under RA south of y 6730 only the centre
+  stripe (`railprof.py`'s "diffusion").
+- R43 (4.2x, three shots): all six pads end their poly as drawn; the three metal-covered sides are pink field.
+- Full extraction: 0 errors, 0 warnings; the new pieces are on `vss`, `vcc` and `lc3_w9299`.
+
+Findings: none. Not checked: the rails' and the leg's whole lengths by eye at 4x (text tools and views at
+2.2-2.5x); chip 2's stripped shot under the wide metals (fringes only); `tools/unsure.py` (the new pieces have no
+`?` item).
+
+Round 5: no findings.
+
 ## Not done
 
 True after run 3 (2026-12-12). Nothing in the strip is known to be undrawn (`tools/undrawn.py 4400 6350 6450
