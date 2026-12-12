@@ -1,6 +1,20 @@
-# amr: R3's high nibble and its 4-bit comparator (x 11400-13060, y 5540-6450)
+# amr: R3's high nibble, its 4-bit comparator and its zero detector (x 11400-13060, y 5540-6600)
 
-## Status (2026-11-17 19:25 +0000, contributor session; the slice, its exit and its inputs independently reviewed, Rounds 1-5)
+## Status
+
+As of 2026-12-12 16:55 +0000 (run 2, Tom Seddon's session, unattended; Claude Fable 5.2).
+
+- **The slices** (y 5540-6440; `trace/amr.txt`, cell `amr_slice` four times; 57 transistors): R3 bits 4-7, the
+  4-bit comparator against `c4l0`..`c4l3`, and the match line `amr_eq_r3` with its route to `tla`
+  (`trace/amrw.txt`). Done 2026-11-17, review rounds 1-6. Several joins in it are `?` (Ambiguities).
+- **The band at the foot of the slices** (y 6400-6600; run 2, 5 transistors, no `?` item): one diffusion band
+  under all four slices with one pull-down per slice, gated by the slice's stored bit, and a depletion load at
+  its west end: **`rcs_thin_e` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`)**, firm
+  (`tools/unsure.py --equations rcs_thin_e`). It joins `busl`'s buried contact (11703,6556), so the select of
+  `tla`'s selector is "R3's high nibble is zero" ("Run 2" below). The supply rails are drawn through to y 6600.
+- The whole region of the package is drawn. What is left is under Not done.
+
+## The slice and its two ends: summary of the first runs (2026-11-17 19:25 +0000, contributor session; reviewed, Rounds 1-5)
 
 **The slice is traced** (`trace/amr.txt`, cell `amr_slice`, placed four times; 57 transistors;
 the full extraction has 0 errors, 0 warnings). Each slice is
@@ -228,6 +242,80 @@ west corner `?P` (Ambiguity 6). `tools/unsure.py` no longer lists `wr_r3`.
 y 6157-6280: open field there. It arrives on the four outer lines, through `cdp1`'s through
 lines: the section "The inputs and the match line's route" below.)
 
+## Run 2 (2026-12-12): the band at the foot of the slices, `rcs_thin_e`'s driver
+
+Region x 11400-13050, y 6400-6600: the Queue row's "band at the foot of the slices" (`busl` run 19 found it
+undrawn). One gate group, 5 transistors, drawn whole (`trace/amr.txt`, the section "Run 2"; cell `amr_zpd`
+with master b6 and copies b7, b5; column b4 by itself). Full extraction with it: 2,449 nets, 5,113 transistors,
+0 errors, 0 warnings.
+
+**What it is (traced).** `rcs_thin_e` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`): high when R3's bits 4-7
+are all 0. FIRM by `tools/unsure.py --equations rcs_thin_e`. With `tla`'s selector (`tla_w3417` =
+NOT((`amr_eq_r3` AND NOT `rcs_thin_e`) OR (`c4l3_co` AND `rcs_thin_e`)), firm there but for the thin metal's `?M`
+stretches) this is: with R3's high nibble zero the selector passes the 4-bit counter's carry out, otherwise its
+match with the nibble. **Believed, not traced:** that this is the data sheet's "0 means 16" for the vertical
+sync width (it needs `c4l` to be that counter, which the photos do not say by themselves).
+
+**Inventory.**
+
+| Piece | Where | What |
+|---|---|---|
+| band | y 6504-6523 inside a slice, y 6514-6535 between slices and under the VSS rails, y 6527-6547 west of x 11692; x 11438 to 13042 | one diffusion; both ends closed and rounded under a VSS rail, no contact (as `amr_eq_r3`'s line) |
+| pull-down b5, b6, b7 (`amr_zpd`) | gate row y 6478-6498, x 12390-12617 in b6 (b7: +390, b5: -391) | source box y 6441-6473 north of the row, one diffusion with the land of the VSS contact (12627,6438) under the next rail east; the band south of the row. W/L 225/22 as drawn |
+| pull-down b4 | gate row y 6478-6498, x 11655-11838 | the same in another layout: the arm of the gate lies in the open east of the VCC rail, beside the box; VSS contact (11850,6440). W/L 145/20 |
+| q poly | b6: column x 12558-12581 from the slice's pad (12567,6348), west along y 6412-6429, arm x 12390-12409 south under the VCC rail, into the row | b4: column x 11778-11800, west along y 6415-6432, arm x 11655-11672 |
+| load | plate x 11537-11575, y 6400-6497 (poly in the open); diffusion x 11513-11645, y 6412-6481 | VCC contact (11615,6444) on the jogged VCC rail of column b4; the strip x 11513-11530 down to the band; W/L 69/38 |
+| tie | box (11529-11561, 6501-6539) at the plate's foot | heavy outline, lighter centre, no pits; in the open |
+| exit | `busl`'s box (11690-11716, 6540-6578) | the band turns south at x 11683-11714 onto `busl`'s tongue |
+| rails | VSS x 12628 - 390k (48) and x 13021; VCC x 12804 - 390k (52) below the jog y 6362-6410 | ports at y 6600 |
+
+**What decides each connection** (views in `cache/scratch/amr/`: `s1_w`, `s1_e` 1.55x three shots; `s2_b6` 2.9x;
+`s3_b6w`, `s3_b6e` 4.2x three shots; `s4_b4` 2.75x; `s5_b4load` 4x; `s6_tie`, `s6_tie1` 5.2x five shots; `s7_b4gate`,
+`s8_b4band` 4x three shots; `s9_wend`, `s9_eend`; overlays `o1_b4`, `o1_b6`, `o2_b5`, `o2_b7`):
+
+1. *The classes.* `tools/px.py col 12520 6400 6600 3 acid1b,acid,metal`: chip 2's stripped shot has red minus
+   green 19-22 on the source box, 28-47 on the row (orange; blue 57-63 in the metal shot), 14-25 on the band,
+   -5..0 on the large area south of the band. The outlined areas north and south of the band between the rails
+   (`busl`'s "outlined areas") are field: `px.py pt` at eight of them gives red minus green 1-5 in that shot against
+   18-24 on box, band and strip; `tools/opendiff.py 11400 6400 13060 6600`: none.
+2. *q poly to the gate (b5-b7).* Under the VCC rail the clean shot has salmon from the row y 6412-6429 down the
+   arm into the gate row. Across the arm both metal shots have ONE dark line, y 6436-6442, and are bright at
+   y 6428-6434, where 24 px further east (beside the arm) the row's south edge and the box's north edge make
+   14 px of dark (`px.py col` at x 12009, 12400, 12790 against x + 24, in the three slices). So the poly is one
+   piece from the row into the arm, and the line under the arm is the box's north edge running on west: the arm
+   lies on the box's west end and is gate too (the clean shot is brighter on the arm, 248/176/130, than on the
+   row over field, 222/166/118). `tools/eof_tee.py` on the row, the arm, the gate row and the column: no hit but
+   the drawn joins.
+3. *q poly to the gate (b4).* All in the open: orange in both chip-2 shots from the column round the corner
+   (11655-11672, 6415-6432) into the row (`s7_b4gate`). Between the arm and the box 15 px of dark (two lines:
+   `px.py row 6457 11645 11700 3`), and the box's west corners are rounded at x 11680: the arm is over field.
+4. *Source box to VSS land.* `px.py row 6457 12380 12670 4`: diffusion from x 12416 to 12652. At the rail's west
+   edge the clean shot has one bar at x 12593-12598 (the margin's) and tan from x 12600; chip 2's metal shot is
+   plain to x 12600 and has the rail's edge line at x 12601-12607: no room for a gap. `tools/amr_band.py h 6457 ...`
+   in the four slices shows the same pair and nothing else (b7: a blot at x 12931-12938 in the clean shot only).
+5. *The band is one piece.* `tools/amr_band.py` along its centre line in eleven runs (h 6524 11430 11520; h 6537
+   11505 11700; v 11698 6495 6585; h 6513 / h 6524 alternately east to x 13050): the only lines across it are the
+   rails' edges (chip 2) with their margin bars 8-10 px outside (clean shot), the tie box's own outline, and the
+   top line of `busl`'s box (y 6540-6549 in chip 2, y 6533-6537 in the clean shot, which lies about 5 px north of
+   chip 2 here).
+6. *The turn onto `busl`'s box.* The strip's south edge line turns south at (11715,6527) and runs down as the box's
+   east side; the west band's north edge turns north at x 11680 and ends at the strip's; `px.py row 6532 11664
+   11722 3`: plain diffusion from x 11667 to 11709 in both chip-2 shots.
+7. *The load.* VCC contact (11615,6444): polygonal ring in both metal shots, pits in the clean shot, rainbow ring in
+   chip 2's stripped shot. The plate is orange in both chip-2 shots and has the diffusion's south edge across it at
+   y 6480; west of it the strip (red minus green 14-23, `px.py col 11524`) runs down to the band
+   (`tools/amr_band.py v 11520 6405 6550`: clear from y 6442 to 6545). The tie box is seen in all five shots with a
+   closed heavy outline and a lighter centre; it stands in the corner of strip and band, the band's south edge line
+   running on 8 px below it.
+8. *No contact at the band's ends, the row's end caps or on the q poly under the rail.* `tools/textmap.py 11430
+   6500 11500 6548 2` and `12990 6470 13052 6546 2`: the rail is bright across the band between its two edge lines,
+   no ring, and the clean shot has no hole. A row's end cap is 14 px of poly under the rail's edge (dark, a sliver,
+   dark in the metal shots: the rail's edge and the poly's end).
+
+**Geometry not settled (no connection depends on it).** Whether the active area ends at the arm's west edge in
+b5-b7 (drawn so); the line inside each row's end cap (x 12606-12609 in b6), read as the active area's east edge;
+the strip's width beside the plate (it is about 6 px wider below y 6470).
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -235,10 +323,11 @@ lines: the section "The inputs and the match line's route" below.)
 | `db_b5` ... `db_b7` (aliases of the data lines, `notes/blocks/bust.md`); c0's is `db_b4` | metal | x 11916, 12304, 12693 (c0: 11522), y 5585-6312 | in | data bus bits 5, 6, 7 (c0: bit 4): written into R3 bits 4-7 through T1 |
 | `c4l1`, `amr_ob_c2` (= `c4l1`, `cdp1_l4632`), `cdp1_l4676`, c0's `c4l0` | metal | x 12001, 12390, 12782 (c0: 11611), y 5585-6312 | **in** | the four bits compared with R3 bits 4-7: `c4l1`, `c4l2`, `c4l3` and c0's `c4l0`, the 4-bit counter of the left array (the section "The inputs and the match line's route" below) |
 | `wr_r3` | poly | y 5636, x 11445-13125 | in | R3's write strobe, from `rdp1`'s x 13327 line |
-| `r3_b4_q` ... `r3_b7_q` | poly | (12965 - 390k, 6400), going south from the pad (12957 - 390k, 6348) | out | the stored bits leave the slice south; in c3 the poly joins a band y 6405-6425 running west under the VCC rail (`b5.png`). Not followed |
+| `r3_b4_q` ... `r3_b7_q` | poly | from the pad (12957 - 390k, 6348) south | internal since run 2 | each is the gate of its slice's pull-down on `rcs_thin_e`'s band ("Run 2"); no other end |
 | `amr_eq_r3` | diffusion; poly from the buried contact (11601-11628, 6286-6307) | y 6246-6272, x 11445-13047; pad (11350,6347) | out | to the top-left logic (the section "The inputs and the match line's route" below) |
-| `vss` | metal | x 12628 - 390k and x 13021, y 5545 (to the wide metal above) and y 6440 (goes on south; contact to a land at (12625,6435)) | | rails |
-| `vcc` | metal | x 12843 - 390k, y 6335 | | goes on south with a jog west |
+| `vss` | metal | x 12628 - 390k and x 13021: y 5545 (to the wide metal above); y 6600 for the three west rails (x 11433-11481, 11823-11871, 12214-12262), which run on south; the two east ones end at y 6575 | | rails; each has the contact of a pull-down's source land at (12627 - 390k, 6438), the last at (13017,6438) |
+| `vcc` | metal | x 12804 - 390k (52 wide), y 6600 | | each slice's VCC rail widens west at y 6362-6410 and goes on south 46 px further west; the two east ones (x 12388-12440, 12778-12830) run into a horizontal metal y 6620-6660, not drawn; the west one carries the contact of the band's load (11615,6444) |
+| `rcs_thin_e` | diffusion | the band y 6504-6547, x 11438-13042; `busl`'s buried contact (11703,6556) | out | joined to `busl`'s poly by overlap with its tongue (`D 11692,6510:11714,6566`): no port |
 
 ## Review
 
@@ -295,18 +384,20 @@ Round 6: no findings.
 
 ## Not done
 
-1. (Done: `amr_eq_r3` leaves by the buried contact under c0's outer metal; the section "The inputs and the match line's route" below.
-   The line's two closed ends, under c0's VSS rail and under the rail east of c3, stay as
-   they were read: no contact seen on either.)
-2. (Done: the four outer lines are `c4l0` ... `c4l3`; the section "The inputs and the match line's route" below.)
-3. Where the four q polys go south of y 6400.
-4. The rails south of y 6440 and the VCC rail's jog.
-5. The `?` items (Ambiguities): the three joins in metal gaps need a shot that shows them.
-6. The bus lines y 4657-5177 are in `trace/bust.txt`; nothing more to do here.
+Nothing of the package's region is undrawn (run 2, 2026-12-12).
+
+1. The 15 uncertain items of the slices (`grep -n '^?' trace/amr.txt`; Ambiguities 1-4 and 6, and in column b4
+   the load's tie `?B 11760,6249:11790,6280`, the line's step and two bars in gaps): three joins in gaps between
+   two metals per slice, L3's tie, the q poly's head, the big pull-down's east corner. They were read on
+   2026-11-17, before traps 27, 28 and 42 were written: a re-read at their own places, with the chip-2 shots in
+   the gaps, is the next piece for the package (one batch of re-reads).
+2. Outside the region: the horizontal VCC metal y 6620-6660 (x 12390-12840) that the two east VCC rails run into,
+   and the rails south of y 6600 (the strip y 6600-6850 above `mra`'s region; `slbus` draws its poly rows).
+3. Where the selector's output `tla_w3417` goes on from `tl4_w4545` is `tl4`'s; nothing here.
 
 ## The inputs and the match line's route (`trace/amrw.txt`)
 
-### Status (2026-11-17 14:14 +0000, contributor session; independently reviewed, Rounds 1-5)
+### State of the route (2026-11-17 14:14 +0000, contributor session; independently reviewed, Rounds 1-5)
 
 Wiring drawn (`trace/amrw.txt`; about the first 320 px of the result's route, from the box to the pad
 (11350,6347), are in `trace/amr.txt`),
@@ -428,7 +519,7 @@ pit), so c4l0's line is not joined to `amr_eq_r3`; the four counter rows have no
 any corner; the 12,000 px route's every pad and the channel-2 row at 3x confirmed. Its
 wording fixes are in.
 
-### Not done
+### Left of the route (2026-11-17)
 
 1. Where the selector's output `tla_w3417` goes (`notes/blocks/tla.md`: to the right
    cluster, not followed) and its other data input `c4l3_co`.

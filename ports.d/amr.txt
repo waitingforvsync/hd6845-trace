@@ -1,0 +1,32 @@
+# amr: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# The package's region is x 11400-13060, y 5540-6600, with the routes of trace/amrw.txt. File made in run 2
+# (2026-12-12); the lines of the slices are from the notes' Ports tables of 2026-11-17.
+
+# -- run 2: the band at the foot of the slices. rcs_thin_e leaves through busl's buried contact (11703,6556):
+# joined by overlap with busl's tongue, no port.
+vss  M  11433-11481,6600  -  VSS rail of column b4, runs on south (seen to y 6660; not followed)
+vcc  M  11607-11659,6600  -  VCC rail of column b4 (the load's contact is on it), runs on south (seen to y 6660)
+vss  M  11823-11871,6600  -  runs on south (seen to y 6660)
+vcc  M  11997-12049,6600  -  runs on south (seen to y 6660)
+vss  M  12214-12262,6600  -  runs on south (seen to y 6660)
+vcc  M  12388-12440,6600  -  runs into a horizontal metal y 6620-6660 (x 12390-12840), not drawn
+vcc  M  12778-12830,6600  -  runs into the same horizontal metal
+
+# -- the slices (2026-11-17)
+vss  M  11433-11481,5545  -  the rail hangs from the wide metal y 5450-5545
+vss  M  11823-11871,5545  -  the same
+vss  M  12214-12262,5545  -  the same
+vss  M  12604-12652,5545  -  the same
+vss  M  12998-13044,5545  -  the same (the rail east of the last slice)
+wr_r3  M  13320-13334,6390  in  R3's write strobe: the metal x 13327 from rdp1's pad (13310,6385)
+db_b7  M  12650-12720,5177  in  pad on the bus line y 5177 (bust)
+db_b6  M  12260-12330,5135  in  pad on the bus line y 5135 (bust)
+db_b5  M  11870-11940,5047  in  pad on the bus line y 5047 (bust)
+c4l1   M  11960-12040,4657  in  pad on the bus line y 4657 (bust)
+amr_ob_c2  M  12350-12430,4696  in  pad on the bus line y 4696 (bust); an alias of c4l2
+# -- the routes (trace/amrw.txt)
+amr_eq_r3  P  2596,3461  out  poly east under tla's rail R1: a gate in tla's west column (joined)
+c4l0  P  4715,6157  in  from urch
+c4l1  P  4715,6197  in  from urch
+c4l2  P  4715,6239  in  from urch
+c4l3  P  4715,6281  in  from urch
