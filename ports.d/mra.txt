@@ -7,16 +7,19 @@ vcc           M      12510,17037-17079  -    VCC feed of the rails (y 17037-1707
 vcc           M      10548-10592,11925  -    cdp4's VCC rail over the six contacts of the diffusion of the two loads (run 8): drawn again here for y 11925-12178 only; the rail is cdp4's `M 10570,11480 y13650`
 vcc           M      10548-10592,12178  -    the same piece, south end
 vss           M      12056-12106,7130   -    VSS rail x 12055-12105 leaves north
+vcc           M      12412-12462,7130   -    VCC rail x 12412-12462 leaves north (run 12: drawn to here; it runs on over the three poly rows above r0)
+vss           M      12696-12744,7140   -    VSS rail x 12696-12744: eof draws it on north from here (M 12720,6820 y7140)
 rc0           P      11690,12448-12470  out  row r10 only: the bit's line runs on west to a contact (11590,12460) on a metal x 11580-11600
 cnt_la_a      M      12276-12294,7265   out  drawn top end; the metal runs on to the contact (12285,7124) drawn in wl. It is rc0_q_buf (run 9: the arm at the top of row r10)
-rst_cnt       P      11690,7200-7225    in   the poly row above row r0 that feeds the line x 12902 at (12889,7214); west end as drawn
+rst_cnt       P      11690,7200-7225    in   the poly row above row r0 that feeds the reset line at its top contact (12889,7214); west end as drawn
 hsw_l3        M      12579-12593,7400   in   L3 of rows r0-r3, where eof's piece hswl3 ends on it (run 10: r0's piece of the cell mra_l123 lies on eof's metal, x 12603-12617, from y 7269 down the step to here)
 rc_l3         M      11640,12995-13015  in   west end of the metal along y 13005; eof's piece rcl3 runs on west
 ck_g6         M      12605-12619,16931  in   foot of L3 below row r18 (run 10: drawn on its metal); eof's piece l3h lies on it from y 16832 and runs on to the pad (12634,16952)
 ck_b          M      12517-12531,16931  in   foot of L1 below row r18 (run 10: drawn on its metal): its diagonal lands on the ck_b metal of trunks (x 12514-12532, y 16900-16996)
-cnt_bus_a     P      13050,9178-9195    ?    bus line A, on east into the wiring channel
-cnt_bus_b     P      11640,9222-9240    ?    bus line B, west end as drawn (a contact at about (11656,9230), not drawn)
-cnt_bus_b     P      13050,9222-9240    ?    bus line B, on east into the wiring channel
+cnt_bus_b     P      13050,9178-9196    ?    track A east of the vss rail: the line that comes from the west on track B (run 12: it steps up one track under the rail x 12696-12744; cnt_bus_a is an alias); on east into the wiring channel, where mrach draws it to (13425,9406)
+cnt_bus_b     P      11640,9222-9240    ?    track B, west end as drawn: wl draws the contact (11655,9228) of its metal mD there
+cnt_bus_c     P      11640,9266-9284    ?    track C, west end as drawn: wl draws its pad and the contact (11608,9272) of its metal mC there. Not ck_a (run 12)
+cnt_bus_c     P      13050,9222-9240    ?    track B east of the vss rail: the line that comes from the west on track C (run 12: it steps up one track under the rail); on east into the wiring channel, where mrach draws it to (13425,9447)
 rc_ck_s       P      11640,9310-9328    in   bus line D: the row counter's slave clock, from the west
 rc_ck_m       P      11640,9351-9369    in   bus line E: the row counter's master clock, from the west
 h_eq_r2       P      11640,9397-9413    ?    bus line G, west end as drawn
