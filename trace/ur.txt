@@ -67,15 +67,18 @@
 # Each was looked at in the metal shot at 2.1x at the top end (y 6330-6580), in the channel
 # between the groups (y 8410-8590) and at the bottom end (y 10880-11130).
 
-# supply rails (wide; continue north of y 6330; seen unbroken through the channel for the
-# three right-hand ones)
+# supply rails (wide; seen unbroken through the channel for the three right-hand ones). Their ends (runs 4, 5):
+# north, x 3021 and x 3110 begin at tla's links (y ~6505, ~6411), x 3274 and x 3913 run on north, x 4150 into tl3's
+# leg, and x 3630 begins at y ~6585 with nothing north of it; south, x 3021, 3110 and 3283 run into larr's rails A,
+# B and its trunk (drawn from y 10900 there; tl5_tracks.py v X 10860 11010: edge bars only), x 3630 ends at y ~10897
+# and turns west into larr's rail C, x 3913 into the band y 10930-10978, x 4150 into eof's lobe.
 M 3021,6560 y10920 w=48
 N M 3021,7300 vss
 M 3110,6560 y10920 w=48
 N M 3110,7300 vcc
-M 3274,6560 y10920 w=50
-N M 3274,7300 vss
-M 3630,6330 y10920 w=50
+M 3283,6560 y10920 w=50                  # run 5: the metal is x 3260-3308 (px.py row at six heights; the cell's master rail is M 12090 w=52 = x 3283 here); drawn at x 3274 before
+N M 3283,7300 vss
+M 3630,6588 y10897 w=50
 N M 3630,7300 vcc
 M 3913,6330 y10975 w=48
 N M 3913,7300 vss
@@ -251,8 +254,8 @@ N M 2802,7000 vcc
 M 2696,6576 y7722 w=20
 P 2676,6572:2714,6608
 C 2695,6590
-P 2686,6455 y6580 w=20
-P 2686,6445:3570,6465
+P 2700,6455 y6580 w=20                    # run 5: the column is x 2690-2710 (px.py row 6490 / 6540 / 6570 2664 2724 4 metal,acid1b); drawn 14 px west before (tla run 13)
+P 2690,6445:3570,6465
 # master clock: metal x 2730-2752 from a contact (2742,6630) (poly north and east along
 # y 6490-6510 to the counters' line L1) down past the generator's contact (2739,7451) to y 7722
 M 2740,6616 y7722 w=22
@@ -504,3 +507,53 @@ D 4420,9490:4452,9597                 # sl3: tail
 D 4448,9565:4460,9597
 D 4457,9565:4497,9725                 # side box under track A
 D 4432,9696:4460,9725                 # neck west into sl2's box
+
+# ====================================================================
+# Run 5 (2026-12-12): supply paths that were by name only, and the ends of the rails. notes/blocks/ur.md, "Run 5".
+# No transistor, no new name; the extraction's connections are the same (tools/sameconn.py), the supplies' pieces
+# are fewer (vss 160 -> 158, vcc 114 -> 113).
+#
+# Piece A. The VSS vertical x 4645-4695 east of the pull-downs' band: one metal from busl's foot (busl: polygon to
+# y 10700, N M 4672,10630 vss) south past the band y 10945-10997, which runs into its west side with no edge line
+# in either metal shot (tl5_tracks.py v 4675 10600 11500: metal in both chips without a break from y 10600 to 11041;
+# px.py col 4652 10930 11040 6: bright through the junction in both; r5_a1.png, three shots 2.6x). Field under all
+# of it (clean shot pink and grey-khaki, no feature); the dots on the metal differ between the two chips. It runs
+# on south into larr's undrawn unit (a contact at (4665,11065)): drawn to y 11030, a port.
+M 4670,10690 y11030 w=48
+M 4640,10945:4660,10997                # the band's east end, into the vertical (run 4 drew the band to x 4652)
+# Piece C. The strip of diffusion under track A (run 4, review round 3: drawn to y 8640) runs north into the foot of
+# a tongue x 4440-4527, y 8430-8538, which is the south part of a wide diffusion x 4440-4598+, y 8344-8430: one
+# diffusion with lc2's vss box (lc2: D 4588,8354:4756,8424), under the three tracks x 4466-4486, 4510-4526,
+# 4554-4568 and in the gaps between them. Clean shot: tan under each track from y ~8346 to 8428 (track 3), to 8536
+# (track 2) and on south (track A), pink below (px.py col 4476|4518|4562 8318 8560 6 metal,acid1b); in the gaps the
+# clean shot has only the dark bar (trap 2), both metal shots are plain with no edge line between the tracks' own
+# (px.py row 8390 4420 4620 4 all), and chip 2's stripped shot is red over green by 5-15 where field north and
+# south of the diffusion in the same gaps is -5 to -15 (px.py col 4456|4499|4543 8300 8600 8 all). No edge line
+# between track 3 and the open green of lc2's box (row 8390, x 4576-4620). No contact of any track on it (metal
+# bright and clean shot plain tan down each centre line) and no poly across it. Outline: west x ~4440, top y ~8343
+# (under track A a tab up to y ~8331), tongue's east edge x ~4527 under track 2's east margin (field in the gap
+# east of it: green in the clean shot, px.py row 8480 4436 4540 3 all), foot y ~8538. r5_c2.png (3.6x, two shots).
+D 4440,8344:4598,8430                 # the wide part, into lc2's box
+D 4440,8425:4527,8538                 # the tongue
+D 4459,8533:4494,8645                 # the strip under track A, from the tongue's foot to run 4's piece
+D 4460,8331:4495,8348                 # tab at the top under track A
+# Piece D. The rails' south ends.
+# The VSS band below sl0, from larr's rail D (larr: M 3648,10950:3697,18130) east to the rail x 3913: one metal
+# y ~10930-10978. Its north part lies on the poly row sl0_nx (y 10925-10945): the dark line along y ~10947 is the
+# row's south edge under the metal, 6 px wide with metal on both sides in both chips, and the clean shot is
+# protected right across (salmon on the row, grey-khaki and pink south of it: px.py col 3740|3800 10908 10992 3
+# metal,metal1,acid1b). Metal in both chips from x 3653 to 3938 on y 10962 and from x 3689 to 3880 on y 10934
+# (tl5_tracks.py h); no contact (the dots on it are chip 2's only). Views r5_d2.png, r5_d4.png.
+M 3660,10932:3895,10978
+# The VCC rail x 3630 does not run on south: its metal ends at y ~10897, below its last contact (3620,10870), and
+# its foot runs WEST as an arm (y ~10853-10896 east of x 3524, y ~10870-10896 west of it) into the top of larr's
+# rail C (larr: M 3478,10900:3528,18525; metal x 3482-3528 from y ~10878). tl5_tracks.py h 10874|10884 3450 3615
+# --half 2: metal in both chips from x 3484/3507 to 3597; v 3485 10840 10930: from y 10878 on south, with a 9 px bar
+# at y 10896-10905 (the south edge of the cell's diffusion beneath: the clean shot has its outline there). The
+# poly and diffusion under the arm are the cell's; no contact under it (clean shot plain). r5_d5.png (4x, three
+# shots). And the rail has NO metal north of y ~6585 (a plain squared top end, bare ground beyond in both chips:
+# tl5_tracks.py v 3630 6320 6640, r5_e4.png): so this arm is the rail's only supply. Drawn from y 6330 to 10920
+# before (R44).
+M 3482,10872:3612,10896
+M 3482,10890:3528,10910                # ... onto rail C's top
+M 3524,10853:3612,10876

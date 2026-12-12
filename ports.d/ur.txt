@@ -1,12 +1,12 @@
 # Ports of ur (upper rows of the left array: the counters c4l and sl, their clock generator). First written
 # 2026-12-12 (run 2) from the drawn ends in trace/ur.txt; the prose is the Ports table of notes/blocks/ur.md.
 # Only wires with a definite drawn end. Not here: the metal of the pad (3968,6410) (rcs_thin_e's: tl3 and busl list
-# it), the VCC rail x 3630's north end (drawn to y 6330, where R44 found no metal: Not done 2) and the four rails'
-# south ends at y 10920 (not read: Not done 3).
+# it). Run 5 (2026-12-12): the VCC rail x 3630 has no north port (its metal begins at y ~6585, a free top end;
+# it is fed from its foot, below); the rails' south ends are read (the lines of run 5 at the end).
 # NAME        LAYER  X,Y              DIR  note
 vss           M      2997-3045,6560   -    VSS rail x 3021, north end: tla's link takes over (tla: M 3024,6570)
 vcc           M      3086-3134,6560   -    VCC rail x 3110, north end: tla's link takes over (tla: M 3111,6570)
-vss           M      3249-3299,6560   -    VSS rail x 3274, north end: runs on north (tla: M 3284,6570)
+vss           M      3258-3308,6560   -    VSS rail x 3283 (drawn at x 3274 before run 5), north end: runs on north (tla: M 3284,6570)
 vss           M      3889-3937,6330   -    VSS rail x 3913, north end: tl3's leg (tl3: M 3911,6350)
 vcc           M      4128-4172,6330   -    VCC rail x 4150, north end: tl3's leg (tl3: M 4150,6350)
 vss           M      3889-3937,10975  -    VSS rail x 3913, south end: in the wide band y 10930-10975 (eof lists the band's metal at (3885,10957) and (3971,10960))
@@ -32,6 +32,11 @@ sl1           P      4245,10005-10026   out  the bit's line, east into urch's ch
 sl0           P      4245,10483-10504   out  the bit's line, east into urch's channel (urch: P 4244,...)
 vss           M      3968-3984,10975  -    run 3: the thin line of the sl rows (x 3960-3984, top end y ~8578) runs into the wide VSS band below sl0 (eof: M 3895,10990 x4022 w=48; eof's port vss M 3971,10960)
 # run 4 (2026-12-12): sl_gab's foot branch is drawn (the open end P 4108,10997-11015 is gone); the VSS of the five pull-downs
-vss           M      4652,10945-10997 -    run 4: the band y 10945-10997 below the column of pull-downs runs east into the vertical x 4650-4700 (busl: N M 4672,10630 vss, drawn to y 10700; y 10700-10945 drawn by no package)
-vss           M      4255-4305,11040  -    run 4: the band's west end (x 4255-4305) runs on south; not drawn beyond
-vss           D      4457-4497,8640   -    run 4 (review round 3): the strip of diffusion under track A that sl4's source box joins by a neck (4448-4460, 8744-8768) runs on north to y ~8340 and a wide diffusion that lc2 has as vss (lc2: D 4588,8354:4756,8424); undrawn north of y 8640
+vss           M      4255-4305,11040  -    run 4: the band's west end (x 4255-4305) runs on south: it is larr's rail H (x 4259-4301 through its rows: trace/larr.txt's header; tl5_tracks.py v 4280 10990 13000 has metal to y 13000 at least), which larr does not draw yet
+# run 5 (2026-12-12): the band's vss is traced (the vertical x 4645-4695 is drawn from busl's foot to y 11030, and the strip under track A north into lc2's box: the ports M 4652,10945-10997 and D 4457-4497,8640 are gone); the rails' south ends
+vss           M      4646-4694,11030  -    run 5: the VSS vertical east of the pull-downs' band (busl's foot at y 10700; the band joins its west side at y 10945-10997) runs on south into larr's undrawn unit (a contact at (4665,11065))
+vss           M      3660,10932-10978 -    run 5: the VSS band below sl0 (y 10930-10978, east to the rail x 3913) runs west into larr's rail D (larr: M 3648,10950:3697,18130)
+vcc           M      3482-3528,10910  -    run 5: the foot of the VCC rail x 3630 (its metal ends at y ~10897) runs west as an arm y ~10853-10896 into the top of larr's rail C (larr: M 3478,10900:3528,18525): the rail's only supply, it has no metal north of y ~6585
+vss           M      2997-3045,10920  -    run 5: VSS rail x 3021, south end: runs on south and widens west at y ~10985 into larr's rail A (larr: M 2955,10900:3003,18135)
+vcc           M      3086-3134,10920  -    run 5: VCC rail x 3110, south end: runs on south into larr's rail B (larr: M 3112,10900:3148,18525)
+vss           M      3258-3308,10920  -    run 5: VSS rail x 3283, south end: runs on south as larr's trunk (larr: M 3259,10900:3310,11000)
