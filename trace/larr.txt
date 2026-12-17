@@ -470,7 +470,7 @@ M 3428,11045:3448,18350             # Vm1: clear.  Ends on a contact at 3438,183
 N M 3438,14400 larr_vm1
 M 3552,11045:3575,18436             # Vm2: gate of Pv2 (take the incremented value).  Turns right at y 18430
 N M 3563,14400 larr_vm2
-M 3599,11045:3621,18410             # Vm3: gate of Pv3 (take NOT ld).  Turns right at y 18405
+M 3599,11045:3621,18398             # Vm3: gate of Pv3 (take NOT ld).  Turns right at y 18388
 N M 3610,14400 larr_vm3
 M 3648,10950:3697,18130             # rail D = VSS (pull-downs); joins a wide band at y 10935-10985
 N M 3672,14400 vss
