@@ -2,7 +2,7 @@
 tc2_sr_q     M  7913-7931,6400    in   onto tc2's metal of tc2_sr_q (M 7922,6100 y6400): the gate row of piece ga
 db_b6        M  8107-8121,7000    ?    db_b6's thin metal runs on north (it passes over piece ga without contact)
 rst_cnt      M  7290,6840-6856    ?    the metal west of the pad (7335,6845) (follower: to (6142,6847)): rst_cnt (busl run 19: the row y 6845 is two nets; port renamed by the coordinator, 2026-11-24)
-cdp2_w6845   P  7860-7896,8315    ?    the through line's south end, the pad (7878,8315): an input of cdp3's gate cluster beside its row A
+rst_b   P  7860-7896,8315    ?    the through line's south end, the pad (7878,8315): an input of cdp3's gate cluster beside its row A
 tc1_ns3      M  7652-7670,6400    out  onto tc2's metal of tc1_ns3 (M 7661,6185 y6400): the inverter's output (alias tc1_ns3)
 # run of 2026-12-17
 cdp2_w7128   D  9040,5168-5184    in   the row-long line of cdp1's rows D and E (drawn: cdp1, 2026-12-17): pulled low there, its load is here (piece hl)

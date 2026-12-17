@@ -509,7 +509,7 @@ are.
 
 2026-12-10: both questions of 266 are answered. Node b is vss (`mra` run 7; AMB-002's update of that date), so
 outside reset nothing of the master hangs on this line. The 4-bit counter's line in `ur` is not this net: it is
-`rst_c`, the same signal two inverters earlier (`eof` run 99); the 5-bit counter's is `sl_gab`, one net with `rst_b`
+`rst_c`, the same signal two inverters earlier (`eof` run 99); the 5-bit counter's is `sl_gab` (old name), one net with `rst_b`
 (`eof` run 120).
 
 ## AMB-018: the `ral` cell: latch, and its device sizes (2026-11-17)  (resolved 2026-11-17)
@@ -1164,18 +1164,18 @@ driver). What would settle it: the driver of the row y 14480 (`bc1`) or the far 
 
 ## AMB-046: the row y 8863 under `cdp3`'s column 0 rail, x 7550-7600 (2026-11-20)
 
-Proposed by `busl` (richtw1, run 11; its Ambiguity 17), with the correction of `cdp3_k_a` it led to.
+Proposed by `busl` (richtw1, run 11; its Ambiguity 17), with the correction of `db_b7` it led to.
 The poly row y 8863 from the pad (7423,8863) runs east under the wide rail. Its two edge lines run on
 under the rail in all four shots, but the clean shot's colour between them is dark red, not the cream
 of poly under metal, up to a slanted boundary at x 7600-7608 (the clean shot is anomalous over that
 patch). **Assumed one poly row through, drawn `?P`** (42 px in `trace/busl.txt`; east of x 7592 the row
 is `cdp3`'s `?P` to the contact pad (7835,8862), drawn by the first run of `cdp3` from a single
 observation). If the row is broken under the rail, `busl_x7122` ends there on nothing and the pad
-(7835,8862) with its metal north is a separate net. **`cdp3_k_a` is not on this row either way**
+(7835,8862) with its metal north is a separate net. **`db_b7` is not on this row either way**
 (coordinator, 2026-11-20, from `busl`'s handoff, both metal shots, `cache/scratch/refresh/h_k_a.png`):
 `cdp3`'s first run had the pad's metal going south at x 7835 to the contact (7833,9165); there is no
 metal at x 7835 between y 8880 and y 9160, the pad's metal goes north to a pad at about (7834,8645),
-and `cdp3_k_a`'s metal starts at (7833,9165). `trace/cdp3.txt` corrected (`tools/sameconn.py`:
+and `db_b7`'s metal starts at (7833,9165). `trace/cdp3.txt` corrected (`tools/sameconn.py`:
 connections identical; no transistor is on either net there). What would settle the row: the pad's
 metal north and what it reaches (`cdp3` (continue)).
 
@@ -1206,7 +1206,7 @@ heavy-outlined boxes under a thin metal were twice read as metal contacts in `cd
 contacts with the metal passing over (found by its reviewer). The two boxes at (7937,8474) and (7935,8648)
 are very probably the same: no contact to the metal x 7927-7957. Re-read item R51 gives the test (pad or
 land, hole or pits, widened ring; trap 27's addition). And the pad (7878,8315)'s metal from (7987,6845) is
-`cdp2_w6845`, a through line from the west (a metal along y 6848), not the output of `cdp2`'s inverter.
+`rst_b`, a through line from the west (a metal along y 6848), not the output of `cdp2`'s inverter.
 
 **Annotated 2026-11-21 (evening)** (from `cdp3`'s handoff, merged 0d349fe): a poly row arrives at the box (7935,8648) from the west: the pad (7834,8647) at the end of `busl_x7122`'s metal x 7835 carries a row east (y 8637-8658) under the x 7880 metal to x 7918, 15 px short of the box. A row arriving there fits the box being a poly pad of this row with a contact from the metal x 7927-7957 rather than a diffusion: a lead, not a finding (views `cache/scratch/cdp3/x7835_a.png`, `ov_x7835.png`; `tools/px.py row 8647 7790 7960 6 metal,metal1,acid1b`).
 

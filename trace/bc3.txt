@@ -214,8 +214,7 @@ D 8008,16556:8027,16612
 D 7975,16607:8167,16780
 # I1 -> eof_w15912: the poly between the output box and eof's port
 P 7765,16077:7775,16094
-# The gate row that eof called eof_w15775 is n1's plate of L0: n1's tie joins it to bl0_w17687 (traced, firm).
-@alias bl0_w17687 eof_w15775
+# The gate row that eof called bl0_w17687 is n1's plate of L0: n1's tie joins it to bl0_w17687 (traced, firm).
 N D 7680,17165 bc3_w17165
 N P 7850,17300 bc3_w17299
 N P 7660,17483 bc3_w17483

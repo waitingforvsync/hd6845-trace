@@ -215,7 +215,7 @@ contact (8178,9275) under a wide VCC metal that becomes c1's VCC rail.
   below and unlike the pads (7940,8300), (7945,8750), (7878,9228), whose holes are round and green in the same
   shot (`tools/cdp3_mos.py`, five shots, 7x; `tools/px.py row 9234`); both edge lines of the metal run on over
   it (chip 2, 58 of 61 rows).
-- A piece of `db_b7` (`cdp3_k_a` in older notes) only passes: metal at x 7835 from a contact (7833,9165) on the poly line y 9168 (east end: the
+- A piece of `db_b7` (`cdp3_k_a` (old name) in older notes) only passes: metal at x 7835 from a contact (7833,9165) on the poly line y 9168 (east end: the
   contact (8290,9165)) down to a contact (7835,9401), a poly cross-under below the metal bar of `bus_eq_r15` (no
   metal over it, checked at 4x in both metal shots), contact (7835,9490), metal west and then down at x 7772 to the
   contact (7771,10143): "Data bus bit 7" below.
@@ -350,11 +350,11 @@ stretches over 14 px are the ring of the contact at y 7789 ON the line (bright c
 | bit line | x | is |
 |---|---|---|
 | `db_b5` | 8466 | `db_b5` |
-| `cdp3_bl_c3` | 8857 | `cdp2_c_s3_bus` = `db_b4` |
-| `cdp3_bl_c4` | 9248 | `cdp2_c_s4_bus` = `db_b3` |
-| `cdp3_bl_c5` | 9638 | `cdp2_c_s5_bus` = `db_b2` |
-| `cdp3_bl_c6` | 10028 | `cdp2_c_s6_bus` = `db_b1` |
-| `cdp3_bl_c7` | 10419 | `cdp2_c_s7_bus` = `db_b0` |
+| `cdp3_bl_c3` (old name) | 8857 | `cdp2_c_s3_bus` = `db_b4` |
+| `cdp3_bl_c4` (old name) | 9248 | `cdp2_c_s4_bus` = `db_b3` |
+| `cdp3_bl_c5` (old name) | 9638 | `cdp2_c_s5_bus` = `db_b2` |
+| `cdp3_bl_c6` (old name) | 10028 | `cdp2_c_s6_bus` = `db_b1` |
+| `cdp3_bl_c7` (old name) | 10419 | `cdp2_c_s7_bus` = `db_b0` |
 
 No gate's equation changes: six bus equations (`db_b#` = NOT `dl#_q_n`) gain the alias, and 108 transistor
 terminals in this package now read `db_b#`. c1's line e (x 8076) is `db_b6` and c0's is `db_b7` (2026-12-17:
@@ -771,12 +771,12 @@ Round 6: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
-- "`cdp3_k_a` only passes: metal at x 7835 from channel B (contact on the y 8864 poly from the west edge ...) down to a contact (7833,9165)", and the two table rows for `cdp3_k_a`: the poly y 8864 and its contact pad (7835,8862) are there, but the pad's metal goes **north**, to a pad at about (7834,8645); there is no metal at x 7835 between y 8880 and about y 9160 (`busl` run 11 and its reviewer; the coordinator's view of both metal shots, `cache/scratch/refresh/h_k_a.png`). So `cdp3_k_a`'s metal starts at its contact (7833,9165), and the row y 8864 is another net, `busl_x7122` (through the uncertain stretch under the rail: AMB-046). `trace/cdp3.txt` is corrected (2026-11-20): the metal starts at y 9150; the `?P` is lengthened 8 px west to meet `busl`'s row; a 76 px stub of the pad's metal north is drawn. `tools/sameconn.py HEAD`: connections identical (no transistor is on either net there).
+- "`db_b7` only passes: metal at x 7835 from channel B (contact on the y 8864 poly from the west edge ...) down to a contact (7833,9165)", and the two table rows for `db_b7`: the poly y 8864 and its contact pad (7835,8862) are there, but the pad's metal goes **north**, to a pad at about (7834,8645); there is no metal at x 7835 between y 8880 and about y 9160 (`busl` run 11 and its reviewer; the coordinator's view of both metal shots, `cache/scratch/refresh/h_k_a.png`). So `db_b7`'s metal starts at its contact (7833,9165), and the row y 8864 is another net, `busl_x7122` (through the uncertain stretch under the rail: AMB-046). `trace/cdp3.txt` is corrected (2026-11-20): the metal starts at y 9150; the `?P` is lengthened 8 px west to meet `busl`'s row; a 76 px stub of the pad's metal north is drawn. `tools/sameconn.py HEAD`: connections identical (no transistor is on either net there).
 - The proposed register entry for the cluster beside row A is AMB-047.
 
 ## Corrections (coordinator, from the handoffs of `cdp2`, 2026-11-20)
 
-- Not done (the cluster beside row A): its "line from the north" onto the pad (7878,8315) is `cdp2_w6845`, a through line whose source is west of the pad (7335,6845) (a metal along y 6848, follower to (6142,6847)); it is not the output of `cdp2`'s inverter.
+- Not done (the cluster beside row A): its "line from the north" onto the pad (7878,8315) is `rst_b`, a through line whose source is west of the pad (7335,6845) (a metal along y 6848, follower to (6142,6847)); it is not the output of `cdp2`'s inverter.
 - The cluster's two "contacts" under the metal x 7927-7957, at (7937,8474) and (7935,8648), are very probably buried-contact boxes with the metal passing over (re-read item R51; trap 27's addition of 2026-11-21): that would remove the contradiction recorded here. Nothing of the cluster is drawn.
 
 ## Corrections (coordinator, from the handoffs of `cdp3`, `cdp4` runs 4-15, `eof` runs 36-51 and `regs` runs 5-6, 2026-11-21)
@@ -799,6 +799,6 @@ Round 6: no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
 - The cluster beside row A (AMB-047, R51): one of its inputs is now a named port, `rst_b` P (7900, 8507-8523)
-  (`eof` runs 120-121: `cdp2_w6845` is `rst_b`, drawn from `cdp2`'s pad (7878,8315)). East of the port the row
+  (`eof` runs 120-121: `cdp2_w6845` (old name) is `rst_b`, drawn from `cdp2`'s pad (7878,8315)). East of the port the row
   crosses tan areas at x about 7925-7975 and 7985-8045 and ends at x about 8045 (seen on
   `cache/scratch/eof/r121_b4.png`, not read).

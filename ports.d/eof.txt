@@ -78,10 +78,10 @@ bd1_n2        D      13868,15712-15728        out  piece r4lat: the lower half's
 bd1_n2        P      13895-13909,15618        in   from bd1's gate G4 block (bd1's bd1_q) to the band, the load's gate
 vcc           D      14004,15659-15689        -    the load's strip onto bd1's VCC land
 
-# Pieces n2out, n2w: the latch's output bd1_n2 (bd1's bd1_k) to the left bus field (run 8)
-bd1_n2        D      13795,15712-15736        in   piece n2out: N2 in the gap onto the lower segment of bd1's strip (bd1's bd1_k)
+# Pieces n2out, n2w: the latch's output bd1_n2 (bd1's bd1_n2) to the left bus field (run 8)
+bd1_n2        D      13795,15712-15736        in   piece n2out: N2 in the gap onto the lower segment of bd1's strip (bd1's bd1_n2)
 vss           D      13832,15638-15652        -    piece n2out: the strip's top segment onto bd1's ground diffusion (bd1 has the link as ?D)
-bd1_n2        M      13515-13527,16260        in   piece n2w: from bd1's metal x 13521 (its bd1_k, drawn to y 16273)
+bd1_n2        M      13515-13527,16260        in   piece n2w: from bd1's metal x 13521 (its bd1_n2, drawn to y 16273)
 bd1_n2        M      6705-6718,15000          out  piece n2w: on north up the left bus field into busl's region; read there by text (run 14: x 6711 to a corner (6711,13249), east to (6777,13249), north), not drawn; it comes out at bd1_n2's port (6775,10400)
 
 # Piece isrc5: line X (the first through line of the left-centre strips) is `rst_a` (run 10). The poly south of rst_a's pad (5147,6803) is drawn on to lc2's metal end.
@@ -304,17 +304,17 @@ tl4_w5068      M      8345-8350,2684           in   piece w5068e: from tc1's bus
 # run 89: pieces inv14845, t14700, w14604 (eof_w14845 = NOT tl4_w5068; the wide transistor T at (14728,3482) and its gate's wire)
 vcc            M      14925,3914-3962          -    piece inv14845: the same rail runs on east
 # (run 89's ports vss M (14836,3742-3790), vcc M (14800,3914-3962), eof_w14708 M (14660,3434-3446) and eof_w14604 D (14580-14636,3740) are no ports since run 90: the rails and the thin metal are drawn on west, and eof_w14604's gate group is drawn)
-# run 90: pieces nor14604, sela, selb, t14415, t14155 (eof_w14604 = NOR(eof_w14566, eof_w14652); the wide transistors T2 and T3 on eof_w14708)
+# run 90: pieces nor14604, sela, selb, t14415, t14155 (eof_w14604 = NOR(eof_w14566, tc1_m7056); the wide transistors T2 and T3 on eof_w14708)
 vss            M      12330,3742-3790          -    the top-right row's upper rail, drawn x 12296-14924 in parts (a notch from its top at x 13713-13732 with a link y 3781-3792 under it, the same at x 13236-13255 and at x 12759-12777): since run 102 on tr1's rail (M 12195,3766 x12330), which runs on west
 vcc            M      12330,3916-3964          -    the top-right row's lower rail, drawn x 12325-14925: since run 102 on tr1's rail (M 12195,3942 x12330), which runs on west
 # (run 102: cell 1 is drawn, so the ports tr1_w12090 P (12646-12665,3655), tr1_w11960 P (12385-12405,3655) and (12603-12621,3655), rst_c P (12473-12491,3650) and eof_w13610 P (12430-12447,3676) are no ports now; the rails' ports moved from x 12777 / 12780 onto tr1's rails)
 # (run 90's ports eof_w14477 P (14383-14398,3628) and eof_w14149 P (14253-14267,3588) are no ports since run 94: both columns are drawn into their inverters' output boxes)
-# (run 90's ports eof_w14708 M (14140,3434-3446), eof_w14566 M (14230,3327-3339) and eof_w14652 M (14230,3283-3296) are no ports since run 91: the three metals are drawn on west)
+# (run 90's ports eof_w14708 M (14140,3434-3446), eof_w14566 M (14230,3327-3339) and tc1_m7056 M (14230,3283-3296) are no ports since run 91: the three metals are drawn on west)
 # run 91: pieces w14708w, w14708n, vsdrv, selaw, selbw (eof_w14708 to the small cell beside the die marking, where vsync_drv_in comes out; the two selects to pads west of the wide band)
-# (run 91's ports eof_w14566 M (11212,3326-3340) and eof_w14652 M (11192-11206,3262) are no ports since run 93: both metals are drawn on to tc1's bus lines)
+# (run 91's ports eof_w14566 M (11212,3326-3340) and tc1_m7056 M (11192-11206,3262) are no ports since run 93: both metals are drawn on to tc1's bus lines)
 # (run 91's ports eof_w14708 P (11735,2327-2343) and vsync_drv_in P (11735,2284-2299) are no ports since run 92: both rows are drawn into the cell)
-# run 92: pieces vsinv, hsinv, hsdrv, hsin (the cell beside the die marking: vsync_drv_in = NOT eof_w14708; hsync_drv_in = NOT hsync_drv_in_n = NOT NOT eof_w11065; hsync_drv_in ends on pads_out's poly)
-# (run 92's port eof_w11065 M (11040,2718-2732) is no port since run 93: the bus line is drawn on west to tc1's port)
+# run 92: pieces vsinv, hsinv, hsdrv, hsin (the cell beside the die marking: vsync_drv_in = NOT eof_w14708; hsync_drv_in = NOT hsync_drv_in_n = NOT NOT tc1_ns3; hsync_drv_in ends on pads_out's poly)
+# (run 92's port tc1_ns3 M (11040,2718-2732) is no port since run 93: the bus line is drawn on west to tc1's port)
 
 # run 93: pieces ns3e, o4020e, m7056e, c4l3e, c4l3s (the other four bus lines over the top of the central datapath, from tc1's ports at x 8350 to their ends)
 tc1_ns3        M      8345-8350,2727           in   piece ns3e: from tc1's bus metal y 2727 (M 8350,2727 x8184 ...; tc1's port (8350,2720-2734)); ends on the HSYNC inverter pair's pad (11065,2725); tc1_ns3 = NOT tc2_sr_q
@@ -376,11 +376,11 @@ bc2_e15864     P      9948-9976,16075          in   piece d16086: the latch's da
 vss            M      9806-9862,17000          -    the VSS rail of bc2's centre block (bc2's E rail, drawn here from y 15950; run 114: on south over the fourth latch) onto bc4's piece of it (M 9810,17000:9858,17265)
 bc4_m17062     P      9930,16768-16786         out  piece lat4 (run 114): the fourth latch's upper node, onto bc4's row y 16767-16788 (bc4's port (9930,16777)): the input of bc4's east NOR
 vcc            M      9640-9686,17100          -    the VCC rail of bc2's centre block (bc2's M rail, drawn here from y 16030; since run 109 to y 17100, where bc4's piece of it begins)
-sl_gab         P      4260,6510-6530           out  piece g6520 (run 120): onto ur's poly row (P 3980,6510:4260,6530) of the contact (3968,6520): the pass gates of sl's five bits
-cdp2_w6845     P      6160,6706-6723           ?    piece g6716 (run 120): sl_gab's row onto busl's stub of the end pad (6189,6716) (busl's port there): one net with sl_gab (@alias)
+rst_b         P      4260,6510-6530           out  piece g6520 (run 120): onto ur's poly row (P 3980,6510:4260,6530) of the contact (3968,6520): the pass gates of sl's five bits
+rst_b     P      6160,6706-6723           ?    piece g6716 (run 120): rst_b's row onto busl's stub of the end pad (6189,6716) (busl's port there): one net with rst_b (@alias)
 rst_b          M      5288-5310,6900           in   the T (run 120, review round 141): the south arm of the thin metal y 6717 onto lc1's metal V4 of rst_b: the driver, gate 6
 rst_b          P      7900,8507-8523           out  piece p8315 (run 121): the row east into cdp3's gate cluster beside row A (a gate of the cursor match latch, cdp3)
-cdp2_w6845     P      7862,8312-8329           in   piece p8315 (run 121): onto cdp2's pad (7878,8315) (its port there): the net is rst_b
+rst_b     P      7862,8312-8329           in   piece p8315 (run 121): onto cdp2's pad (7878,8315) (its port there): the net is rst_b
 # run 122: pieces w15781, ux, uy (the two open inputs of bc2's six-input NOR bc2_w15739)
 eof_w16560     P      9160,15772-15790         out  piece w15781: the row onto bc2's row (P 9160,15772:9242,15790; its port at the same place): gate 5 of bc2_w15739; the net is eof_w16560
 bc2_p15520     P      9160,15512-15531         out  piece ux: unit X's output row onto bc2's row (P 9160,15511:9320,15530; its port at the same place): gate 1 of bc2_w15739; bc2_p15520 = NOT eof_w15300

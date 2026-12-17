@@ -19,7 +19,7 @@ The nine rows are **nine copies of the counter bit cell of the mid-right array**
 with a channel between them (y 8452-8539), and **their clock generator**, a second copy of the row counter's
 (`wl_ckgen`), in the left column beside rows u0-u2. The two counters share one master clock (`lc_ck_m`) and one
 slave clock (`lc_ck_s`), made from the step pulse `lc_step`; they differ in their L3 line (`c4l_l3`, `sl_l3`) and
-their pass-gate line (`rst_c`, `sl_gab` = `rst_b`).
+their pass-gate line (`rst_c`, `sl_gab` (old name) = `rst_b`).
 
 - **Both carry-ins are a constant 1** (run 2), each from a depletion load of its own west of the rows (cell
   `ur_ciload`): `c4l_ci` = 1 and `larr_cin_s0` = 1, both firm; `larr_cin_s0` is also the carry into `larr`'s row
@@ -32,7 +32,7 @@ their pass-gate line (`rst_c`, `sl_gab` = `rst_b`).
   nothing (`sl_l2`); the thin line's position in the sl rows is a spur of `vss`. L1 (`lc_ck_m`) and `sl_l3` end on
   their contact pads in `sl0`.
 - **The scan line counter has a second reset path that the VSYNC width counter has not** (run 4, "Run 4" below):
-  `sl_gab` (= `rst_b`) runs on from its foot contact (4087,11005) east and north to a thin metal x 4425-4440 east
+  `sl_gab` (old name) (= `rst_b`) runs on from its foot contact (4087,11005) east and north to a thin metal x 4425-4440 east
   of the sl rows, which is the gate of **five wide pull-downs (W 119, L 21), one per sl row, each from the bit's
   slave node `sl#_q` to `vss`**. The slave node reaches the transistor by a neck of diffusion from the east end of
   the cell's top arm. So in reset both nodes of each bit of `sl` are pulled low: `sl#_m` by the cell's own
@@ -50,7 +50,7 @@ their pass-gate line (`rst_c`, `sl_gab` = `rst_b`).
 - **The thin lines over the cell's boxes are pass-overs in all nine rows** (run 6, "Run 6" below: re-read item R63
   for this block, each stretch read at its own place with `mra` run 10's reading of the master as the method): the
   thin line x 3955-3976 over each row's `mgate` box and over the tie box at each row's foot (in the c4l rows the
-  line is `sl_gab`, in the sl rows a spur of `vss`), L3 over `_nx_n`'s box (`c4l_l3`, `sl_l3`), line A over
+  line is `rst_b`, in the sl rows a spur of `vss`), L3 over `_nx_n`'s box (`c4l_l3`, `sl_l3`), line A over
   `_q_buf`'s neck and the line on the L2 position (`sl_l3` through the c4l rows). No contact, no pad; the metal is
   shown on both sides of each box and over its centre. Not excluded by any shot: a break inside one of a box's
   outline bars (12-16 px), as in the mid-right array.
@@ -107,14 +107,14 @@ Mosaics of the nine row boundaries (`lk1.png`, `lk2.png`, `tb1.png`, `tb2.png`):
 | master clock, L1 (x 3693) | `lc_ck_m` | the same line, unbroken through the channel |
 | slave clock, rail x 4218 | `lc_ck_s` | the same rail, unbroken through the channel |
 | L3 (second pull-down of `_nx_g`, x 3780) | `c4l_l3`: from the north, ends plainly at y 8500 | `sl_l3`: the line that passes the 4-bit rows on the L2 position steps right in the channel onto L3 |
-| pass-gate line "gab" (x 4095) | `rst_c`: from the north, ends plainly at y 8505 | `sl_gab`: the line that passes the 4-bit rows at x 3968 turns east in the channel and comes down the gab position |
+| pass-gate line "gab" (x 4095) | `rst_c`: from the north, ends plainly at y 8505 | `rst_b`: the line that passes the 4-bit rows at x 3968 turns east in the channel and comes down the gab position |
 
 So unlike the three counters of the mid-right array, **these two share one master and one
 slave clock**; they differ in their L3 and gab lines.
 
 (2026-12-12, run 3: the five lines are drawn on their metal, "Run 3". L1 and `sl_l3` do not run to the bottom of
 row u8: each ends in `sl0` on the pad of that row's contact. Two more lines lie in the sl rows: the L2 position's
-piece `sl_l2`, which touches nothing, and the thin line's piece, a spur of `vss`. The pad of `sl_gab`'s foot contact
+piece `sl_l2`, which touches nothing, and the thin line's piece, a spur of `vss`. The pad of `rst_b`'s foot contact
 (4087,11005) has a poly that runs on east: Not done 1.)
 
 Top ends (y 6330-6580): four horizontal poly lines come from the west along y 6365, 6410,
@@ -125,7 +125,7 @@ Top ends (y 6330-6580): four horizontal poly lines come from the west along y 63
 - y 6410: contact (3757,6410) at the top of the line that becomes the 5-bit counter's L3;
   and a second contact (3968,6410) under a metal that arrives from the north.
 - y 6365: not looked at.
-- `sl_gab`'s line starts on a contact (3968,6520) fed by a poly from the east along
+- `rst_b`'s line starts on a contact (3968,6520) fed by a poly from the east along
   y 6510-6530, and ends at the bottom on a contact (4087,11005).
 
 The supply rails are named by structure (the cells are identical to the mid-right
@@ -250,9 +250,9 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
-- **`sl_gab`, the pass-gate line of the 5-bit counter `sl`, is `rst_b`** (`eof` run 120): from the contact
+- **`sl_gab` (old name), the pass-gate line of the 5-bit counter `sl`, is `rst_b`** (`eof` run 120): from the contact
   (3968,6520) east by two poly rows, a column and the thin metal y 6717, which `lc1`'s metal of `rst_b` joins at a
-  T (5300,6717). `eof`'s port `sl_gab` P (4260, 6510-6530) meets this package's poly end, which has no port line.
+  T (5300,6717). `eof`'s port `rst_b` P (4260, 6510-6530) meets this package's poly end, which has no port line.
 
 ## Run 2 (2026-12-12): the two carry-ins, the chain column's metal, line A
 
@@ -399,13 +399,13 @@ position and the thin line have none in any row (the same bars in the sl rows as
 - **Top.** L1 from its pad (3715,6497), `sl_l3` from its pad (3757,6410), `c4l_l3` (x 3794-3808, from `tl3`'s pad)
   and `rst_c` (x 4077-4091) each run straight down into `c4l3`'s piece at the line's east (the reset line's west)
   place: what `tl3` run 11 found as "steps" at y 6674-6698 and y ~6602 are the cell's own diagonal and dogleg.
-  `sl_gab`'s pad (3968,6520): ring x 3956-3990, y 6506-6540, bright centre x 3968-3976, y 6516-6526, the clean
+  `rst_b`'s pad (3968,6520): ring x 3956-3990, y 6506-6540, bright centre x 3968-3976, y 6516-6526, the clean
   shot's hole x 3970-3982 (`textmap.py 3944 6496 3996 6584 2`); the line leaves it south at x 3968-3982, the thin
   line's east place (the ring's south side is 12 px of dark, as on L1's pad: `ur_runs.py` y 6510-6516).
 - **Channel** (`r3_chan.png`, both metal shots at 3x; `ur_runs.py 8440 8660 5 ...`). L1 runs straight on at its
   east place. `sl_l3` comes out of `c4l0`'s foot at x 3755-3766 (the L2 position), runs to y ~8548, east along
   y 8530-8550 and south at x 3797-3810 (L3's east place) into `sl4`. `c4l_l3` ends rounded at y ~8504 (25 px of
-  ground to `sl_l3`'s horizontal), `rst_c` at y ~8504. `sl_gab` comes out of `c4l0`'s foot at x 3971-3984 (the thin
+  ground to `sl_l3`'s horizontal), `rst_c` at y ~8504. `rst_b` comes out of `c4l0`'s foot at x 3971-3984 (the thin
   line's east place), runs to y ~8548, east along y 8528-8550 and south at x 4078-4093 (the reset line's west
   place) into `sl4`.
 
@@ -420,7 +420,7 @@ position and the thin line have none in any row (the same bars in the sl rows as
 - **The thin line's position in `sl4`-`sl0`: a spur of `vss`.** A plain top end at y ~8578 (review round 2: the clean shot is
   protected from y 8574 at x 3976 and chip 1 yellowish at y 8580-8584; y 8585-8590 is a bar over an edge beneath; first
   drawn at 8590), below `sl4`'s top poly
-  row (`px.py col 3977 8540 8610 3`: `sl_gab`'s horizontal to y 8548, open poly y 8561-8570 (chip 2 147/111/44),
+  row (`px.py col 3977 8540 8610 3`: `rst_b`'s horizontal to y 8548, open poly y 8561-8570 (chip 2 147/111/44),
   dark y 8573-8588, bright metal from y ~8592); the cell's shape through all five rows; at `sl0`'s foot **it runs
   into the wide VSS band** (`eof`: `M 3895,10990 x4022 w=48`, y 10966-11014; `eof`'s port "`vss` M 3971,10960: an
   arm of the same metal north from the band; not followed" is this line). `px.py col 3970 10900 10990 4
@@ -438,13 +438,13 @@ position and the thin line have none in any row (the same bars in the sl rows as
 cell's diagonal (y 10518-10542) and **ends on the pad of the row's contact (3686,10607)** (no metal in its window
 below y ~10622). `sl_l3` takes its diagonal (y 10580-10602) and **ends on the pad of the row's contact
 (3785,10679)** (none below y ~10697). Both were drawn on to y 10915 over bare ground. The metal x 3812-3828,
-y 10727-10830 east of L3 is the cell's own (`mra_col3`). The reset line (`sl_gab`) has the cell's shape in `sl0`
+y 10727-10830 east of L3 is the cell's own (`mra_col3`). The reset line (`rst_b`) has the cell's shape in `sl0`
 and runs on from the row's foot at x 4079-4093 to its contact (4087,11005), as drawn before.
 
-### E. Seen, not drawn: `sl_gab` runs on from its foot contact
+### E. Seen, not drawn: `rst_b` runs on from its foot contact
 
 The pad's poly leaves east (three shots, `r3_gabfoot.png`). (2026-12-12, run 4: drawn, with what it reaches; the
-45 px "not read" are one poly. "Run 4", D and E. The port `sl_gab` P (4108, 10997-11015) is gone.)
+45 px "not read" are one poly. "Run 4", D and E. The port `rst_b` P (4108, 10997-11015) is gone.)
 
 ### Ambiguities
 
@@ -452,10 +452,10 @@ The pad's poly leaves east (three shots, `r3_gabfoot.png`). (2026-12-12, run 4: 
   thing for a reviewer. If it did not join, the line would float, as in the mid-right array: no connection of a
   transistor depends on it.
 - The thin line's dark bars of 12-17 px in each row (over the row's `mgate` box and at the foot) are `mra`'s
-  (re-read item R63): in the c4l rows the line is `sl_gab`, so `sl_gab`'s continuity from its pad (3968,6520) to
+  (re-read item R63): in the c4l rows the line is `rst_b`, so `rst_b`'s continuity from its pad (3968,6520) to
   the sl rows rests on the cell `mra_thin` there, as it did on the straight line before.
 
-## Run 4 (2026-12-12): `sl_gab`'s foot branch and the column it gates, five pull-downs on the slave nodes
+## Run 4 (2026-12-12): `rst_b`'s foot branch and the column it gates, five pull-downs on the slave nodes
 
 2026-12-12 09:05 +0000. One gate group: five transistors and their wiring, east of the sl rows (x 4185-4500,
 y 8656-10950) and south-east of `sl0` (x 4100-4652, y 10858-11040). It lies in `urch`'s and `larr`'s regions (the
@@ -466,11 +466,11 @@ tool: `tools/ur_colmap.py` (the chip-2 stripped shot along a cut as one characte
 Result (`tools/t.sh ur sameconn.py` against the commit before: 15 differences, all meant):
 
 ```
-five transistors   gate sl_gab : sl#_q <-> vss        (# = 4 .. 0; W 119, L 21)
-sl#_d = NOT((lc_ck_s & sl_gab) | sl#_m_n)             (was NOT sl#_m_n: the path to vss through the slave gate)
+five transistors   gate rst_b : sl#_q <-> vss        (# = 4 .. 0; W 119, L 21)
+sl#_d = NOT((lc_ck_s & rst_b) | sl#_m_n)             (was NOT sl#_m_n: the path to vss through the slave gate)
 ```
 
-`sl_gab` is `rst_b`. While it is high the slave node of each bit of the scan line counter is held at vss, as its
+`sl_gab` (old name) is `rst_b`. While it is high the slave node of each bit of the scan line counter is held at vss, as its
 master node `sl#_m` is by the cell's own pass-gate.
 
 ### D. The branch: from the foot contact (4087,11005) to the gate line's foot
@@ -635,7 +635,7 @@ this tongue.
 - **R44, the rows drawn between pads from a survey view**: each is poly without a break in the clean shot
   (`tools/ur_rowgaps.py X0 X1 Y ...`, which lists what `tools/tl5_tracks.py rows` does not class as poly: only
   stretches of 6-10 px where a metal's edge crosses): the slave clock's row on y 6453-6455 from x 2700 to the pad
-  (4212,6455); `sl_gab`'s row on y 6518-6520 from the pad (3968,6520) to x 4262; `lc_step`'s two rows (y 6278-6280,
+  (4212,6455); `rst_b`'s row on y 6518-6520 from the pad (3968,6520) to x 4262; `lc_step`'s two rows (y 6278-6280,
   x 2434-3326; y 6366-6368, x 3366-5004); the master clock's row (y 6498-6500, x 2736-3566).
 - **R50, poly or diffusion**: `tools/ur_rowlayer.py Y X0 X1` reads each row's open stretches in both metal shots
   and the clean shot. All five rows read poly on every open stretch (chip 2 blue 45-64, chip 1 green 50-99, clean
@@ -667,9 +667,9 @@ rows; this run reads `ur`'s copies the same way, with their own controls). Coord
 (new: one place of the cell in the nine copies, one line of panels per shot, a control beside them). Views
 `cache/scratch/ur/r6_*.png`; the long outputs `r6_thin_ep.txt`, `r6_foot_ep.txt`, `r6_l3_ep.txt` there.
 
-What a contact at each place would do: A and B, in the c4l rows join `sl_gab` (= `rst_b`) to the bit's `mgate`
+What a contact at each place would do: A and B, in the c4l rows join `sl_gab` (old name) (= `rst_b`) to the bit's `mgate`
 node or to `vss`, in the sl rows join `mgate` to `vss`; C, join `c4l_l3` or `sl_l3` to the bit's `_nx_n`; D, join
-line A to `_q_buf`. A break would cut `sl_gab`, `c4l_l3`, `sl_l3` or `lc_ck_m` between two rows.
+line A to `_q_buf`. A break would cut `rst_b`, `c4l_l3`, `sl_l3` or `lc_ck_m` between two rows.
 
 ### A. The thin line over `mgate`'s box (master `B 12755,10047:12782,10068`, y 10036-10082): a pass-over, nine rows
 
@@ -703,7 +703,7 @@ line A to `_q_buf`. A break would cut `sl_gab`, `c4l_l3`, `sl_l3` or `lc_ck_m` b
 ### B. The same line at each row's foot (master y 10318-10372): over the `vss` tongue and node b's tie box, no contact
 
 The bright spot between two bars at master (12777,10346), which `mra` reads as the line over the east tongue of the
-row's `vss` box (`D 12750,10320:12776,10353`, `B 12775,10335:12803,10356`). In the c4l rows the line is `sl_gab`,
+row's `vss` box (`D 12750,10320:12776,10353`, `B 12775,10335:12803,10356`). In the c4l rows the line is `rst_b`,
 so a contact here would ground it.
 
 - Edge lines x 3957-3959 and 3980-3981 (`mra_rows_edgepair.py 12765 12787 10270 10320 --ur`). On the stretch
@@ -823,7 +823,7 @@ acid1b`): geometry, not redrawn.
 | `c4l_l3` | M 3794-3808, 6330 | in | from `tl3`'s pad (3801,6286) |
 | `rst_c` | M 4077-4091, 6330 | in | from `tl3`'s pad (4083,6327) |
 | `sl_l3` | P 3560, 6400-6420 | in | `tla`'s row from the pad (2697,6413) |
-| `sl_gab` | P 4260, 6510-6530 | in | `eof`'s row: `rst_b` |
+| `sl_gab` (old name) | P 4260, 6510-6530 | in | `eof`'s row: `rst_b` |
 | `lc_step` | P 5003-5022, 6900 | in | the output of `lc1`'s gate 1 |
 | `c4l3_co` | P 3169-3187, 6569 | out | the top row's carry out, onto `tla`'s neck and pad (3175,6542) |
 | `larr_cin_s0` | P 3184, 10998-11022 | out | the constant 1 of `sl0`'s load, on east as `larr`'s row into its row s0 |
@@ -874,7 +874,7 @@ Round 2 (2026-12-12, run 3; a full review of the batch of four wiring pieces, "R
 reviewer, about 31 images in `cache/scratch/ur/review-2/`). Told to suspect: the join of the sl rows' thin line to
 the VSS band (chip 1's blot); the two free top ends at (3759,8581) and (3976,8590) and `sl_l2`'s south end (a pad, a
 contact, a join to the horizontals above); the channel (`c4l_l3`'s and `rst_c`'s ends against the corners of
-`sl_l3` and `sl_gab`, a T or contact on the horizontals); `sl_gab`'s pad (3968,6520) (trap 16); that L1 and `sl_l3`
+`sl_l3` and `rst_b`, a T or contact on the horizontals); `rst_b`'s pad (3968,6520) (trap 16); that L1 and `sl_l3`
 end on their pads in `sl0`; any row off the cell's shape, any contact or arm in the sl rows. No finding that changes
 a connection. Two geometry notes:
 
@@ -892,10 +892,10 @@ line and band in either chip; chip 2 bright across the full width; chip 1's blot
 with bright metal at x 3976-3984 beside it; clean shot pink throughout; the band's edge line stops where the line
 enters); `sl_l2`'s two free ends (bare ground y 8556-8570 in three shots; no pad, ring or hole at y ~10499); the
 channel (bare ground y 8512-8526 between each end and the corner below it, chip 2 167/142/85 like the controls; no
-T, ring or hole on either horizontal); `sl_gab`'s pad (a south ring of 12-14 px against 10-12 on L1's pad, the
+T, ring or hole on either horizontal); `rst_b`'s pad (a south ring of 12-14 px against 10-12 on L1's pad, the
 protected pink continuous into the line, no other metal near) and the other four top ends; `sl0` (bare ground
 south of L1's pad in three shots; open orange poly south of `sl_l3`'s pad where `sl1` has metal on the same poly;
-`sl_gab` to its contact (4087,11005)); the rows (bright-run centres on the cells' centre lines every 4 px in both
+`rst_b` to its contact (4087,11005)); the rows (bright-run centres on the cells' centre lines every 4 px in both
 chips in all nine rows, `tools/ur_strap.py`'s bars the same in all rows, no undrawn metal on the lines by the
 audit; overlays viewed for `c4l3`, `sl4`, `sl0`, the other six rows checked numerically); the extraction's nets as
 claimed. Single-chip blemishes that are not breaks: chip 1, L1 dim for about 38 px at (3690-3712, 8053-8092) and
@@ -913,7 +913,7 @@ Round 3 (2026-12-12, run 4; a full review of the gate group "Run 4", D and E, at
 23 images in `cache/scratch/ur/review-3/`). Told to suspect: the four necks in the gap between the gate line
 and track A, the side boxes (diffusion, no contact to the track) and any other way out of `sl4`'s and `sl3`'s
 boxes; the wide metal's join with the band at (4366,10947) and the band's east end; the neck's join with the
-cell's arm at x 4185-4200 in all five rows; the stretch x 4178-4254 of `sl_gab`'s row; the corner (4432,10883) (a
+cell's arm at x 4185-4200 in all five rows; the stretch x 4178-4254 of `rst_b`'s row; the corner (4432,10883) (a
 T), the gate line's continuity and its free top end; the diffusion's east edge and the notch under each pad, the
 gate rows' west ends; a contact of the wide metal on a strip or a gate row; the c4l rows. No finding that changes
 a connection. One finding, geometry only:

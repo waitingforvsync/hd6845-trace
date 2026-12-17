@@ -16,7 +16,7 @@ M 7622,3105 y4250 w=50             # centre rail, down into the VCC bus
 N M 7622,3120 vcc
 M 7795,3000 y4000 w=48             # right rail
 N M 7795,3010 vss
-M 7420,2975:7820,3040              # strap joining the left and right rails; the poly lines of ras_shift and tc1_a run west under it
+M 7420,2975:7820,3040              # strap joining the left and right rails; the poly lines of ras_shift and r9_b0_q run west under it
 
 # =====================================================================================
 # Right half, top: R1 (inverter) and R2 (2-input NOR)
@@ -84,7 +84,7 @@ C 8010,3028 8009,3204 8009,3286 s=24x24
 P 7369,3020:8029,3038              # poly west from the top contact (continues; not yet followed). Ends 15 px short of the r8_b5_q hairpin at x 8047
 P 8004,3290:8025,3402
 P 8004,3387:8290,3402              # runs on right under the datapath's vertical metals (seen to x 8290)
-N M 8012,3100 tc1_a
+N M 8012,3100 r9_b0_q
 # V2: metal from above, ends on R2's band b; poly on down, right, down to contact
 #     (8009,3549) and the metal V3-lower going down.
 M 7850,2988 x7967 y3386 w=20       # from contact (7859,2984) along y 2978-2998, then down
@@ -437,7 +437,6 @@ N P 8300,4265 tc1_x1
 M 7890,2771 x8097 y3659 x8140 y3716 w=15
 C 8139,3704 s=24x24
 P 8125,3691:8350,3712
-@alias tc1_w1 tc1_ns1
 # ns2: bus line y 2720-2734. From the west: poly along y 2867-2883 (seen from x 7180; not followed further), north at
 #      x 7247-7267, east along y 2717-2737 to contact (7403,2727); metal east to contact (7707,2725); poly under the
 #      right VSS rail to contact (7901,2724); metal east, then south (x 8132-8148) to contact (8139,3567);

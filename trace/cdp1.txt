@@ -368,7 +368,7 @@ P 10660,3340:10694,3364                # pad on the upper line
 P 8285,3351 x10692 w=22                # upper line (cdp1_b5_a): west to meet tc1's poly (its output cdp1_b5_a, drawn to x 8290)
 C 10634,3396 s=24x26
 P 10612,3384:10652,3410                # pad on the lower line
-P 8285,3396 x10650 w=22                # lower line (= r9_b0_q): west to meet tc1's poly (its input tc1_a, drawn to x 8290)
+P 8285,3396 x10650 w=22                # lower line (= r9_b0_q): west to meet tc1's poly (its input r9_b0_q, drawn to x 8290)
 N P 8345,3351 cdp1_b5_a
 N P 8345,3396 r9_b0_q
 

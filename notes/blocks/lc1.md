@@ -811,7 +811,7 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
 ## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
 
 - "Left: the rows y 6953 and 7040" and "the north-east one (x - y = -1306 ...) is not followed": both rows are drawn by `busl` (y 7041: piece `gd`; y 6954 with the north-east diagonal: piece `ha`, the wire the wire `tl5` called w3461 = `rc_eq_r7`).
-- New for the band, undrawn: a thin metal along y 6849 from a pad (5668,6846) west over the three diagonals to about x 5339, and the poly row from that pad east to `busl`'s pad (6146,6847) (`cdp2_w6845`'s west end); the poly row west of the pad (6189,6716) (`cdp2_w6845`).
+- New for the band, undrawn: a thin metal along y 6849 from a pad (5668,6846) west over the three diagonals to about x 5339, and the poly row from that pad east to `busl`'s pad (6146,6847) (`rst_b`'s west end); the poly row west of the pad (6189,6716) (`rst_b`).
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
@@ -853,8 +853,8 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
   control pad (5300,7520); chip 2's stripped shot decides nothing there: trap 15).
 - The Corrections line "New for the band, undrawn: a thin metal along y 6849 from a pad (5668,6846) west over the
   three diagonals to about x 5339, and the poly row from that pad east to `busl`'s pad (6146,6847)": drawn by `eof`
-  run 81; the net is `rst_cnt` (as the correction after `busl` run 19 said), not `cdp2_w6845`. Still undrawn in the
-  band: the row y 6716 west of `busl`'s pad (6189,6716) (`cdp2_w6845`), the metal x 5713 north of y 6900 (`rst_c`'s
+  run 81; the net is `rst_cnt` (as the correction after `busl` run 19 said), not `rst_b`. Still undrawn in the
+  band: the row y 6716 west of `busl`'s pad (6189,6716) (`rst_b`), the metal x 5713 north of y 6900 (`rst_c`'s
   branch), the wide metal x 5887-5930.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
@@ -866,7 +866,7 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
 
 - `ports.d/lc1.txt`, `rst_b` M (5288-5310, 6900), "followed to y 6720, where it turns east": it is a T, not a
   turn (`eof` run 120, review round 141): the thin metal y 6717 runs both ways from (5300,6717), west to `ur`'s
-  `sl_gab` and east to `busl`'s end pad (6189,6716) of `cdp2_w6845`. All three are `rst_b`. The ports note is
+  `sl_gab` (old name) and east to `busl`'s end pad (6189,6716) of `cdp2_w6845`. All three are `rst_b`. The ports note is
   corrected.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)

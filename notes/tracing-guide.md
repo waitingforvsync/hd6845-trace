@@ -988,7 +988,7 @@ Traps, all of them real:
    y 6717 straight through x 5300, where `tools/follow.py` had printed "wide from 5300,6720 to 5302,6720" and
    `tools/tl5_tracks.py` "chip 2 fails 5287-5312"; the tracer read both as a blot, because chip 1 was bright
    there. A blot it is, but it sat on a T: `lc1`'s metal of `rst_b` joins from the south just below it, so
-   `sl_gab`, `cdp2_w6845` and `rst_b` are one net. What would have caught it: `tools/ports.py --near` along the
+   `sl_gab` (old name), `cdp2_w6845` and `rst_b` are one net. What would have caught it: `tools/ports.py --near` along the
    wire (`lc1`'s port line 185 px away said its metal "turns east" at y 6720), and a look across the wire at
    every place a follower reports "wide" or one chip fails (a `tools/px.py` column a few pixels off each
    flank, or `tools/eof_tee.py` on the metal's flanks). `tools/eof_marm.py` scans a file's thin metals for

@@ -481,7 +481,7 @@ Round 1: no findings that change a connection.
   `notes/blocks/eof.md`, "Run 127", piece `r14870`).
 - **"Source of `bc1_ld_in1`"**: "poly B" and the row of the pad (7794,15653) are `clk_w` (CLK in the pin's sense,
   two inverters late; run 130), and the unit under RL3 is drawn in `trace/eof.txt` (run 131): `bc1_ld_in1` is
-  pulled low while `eof_w15775` OR (`clk_w` AND `eof_w15912`); its load is a diffusion strip west of RL3
+  pulled low while `bl0_w17687` OR (`clk_w` AND `eof_w15912`); its load is a diffusion strip west of RL3
   (y 15823-15843), not yet followed, so "no load found" stands for now. A second stack north of it on the same
   column pulls `bl0_w17687` low while `eof_w16009` AND `clk_w`, with `eof_w16009` = NOT `eof_w15912` (marked).
   What is left of the group is in the master list's row `bc1` (continue).

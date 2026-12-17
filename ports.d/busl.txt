@@ -142,7 +142,7 @@ rcs_mv       P  6227-6247,6350     in  onto tl6's poly column from the corner of
 rcs_mv       M  6964-6978,15000    out track x 6971 on south into bl0's ground; follower ends (6970,15282), candidate (6971,15098), not read
 tc2_r5718    M  7526-7540,6400     ?   onto tc2's metal from the pad (7530,6324) (tc2's port tc2_r5718 there)
 tc2_r5718    P  7550,14513-14535   ?   poly row y 14524 on east toward bc1's bus pads (seen as poly to x 7580; not drawn)
-busl_x7122   P  7592,8852-8874     ?   the row y 8863 on east under the wide rail; NOT joined to cdp3's ?P row (cdp3_k_a) that starts at x 7600: notes, Ambiguities 17, 18
+busl_x7122   P  7592,8852-8874     ?   the row y 8863 on east under the wide rail; NOT joined to cdp3's ?P row (db_b7) that starts at x 7600: notes, Ambiguities 17, 18
 busl_x7122   P  7550,14469-14491   ?   poly row y 14480 on east toward bc1's bus pads (seen as poly to x 7580; not drawn)
 # pieces ga, gb, gc (run 12): lines 11-13 of the staircase bundle, from the northern part to the rows y 14480, 14437, 14393
 lc1_w7780    P  6450,7770-7790     in  onto lc1's row of gate E1's output at its port (lc1's port lc1_w7780 there)
@@ -184,11 +184,11 @@ vss          M  7550-7555,14022-14075  -   onto cdp4's plate at the foot of its 
 vss          M  7383-7432,15000    -   the wide metal on south into bc1's ground (not followed)
 # piece ha (run 16): the wire tl5 called w3461 = rc_eq_r7
 rc_eq_r7    P  5443-5465,6350     out onto tl5's poly column from T5's south pad (its port rc_eq_r7 there): the wire comes from bw's pad (7031,7560), the west end of rc_eq_r7's row y 7562
-# piece hb (run 16): the metal west of cdp2's pad (7335,6845): rst_cnt since run 19 (it was labelled cdp2_w6845)
-rst_cnt      M  7290-7300,6842-6854  out onto cdp2's metal west of its pad (7335,6845) (cdp2's port there is still named cdp2_w6845: the pad's row is rst_cnt, run 19)
+# piece hb (run 16): the metal west of cdp2's pad (7335,6845): rst_cnt since run 19 (it was labelled rst_b)
+rst_cnt      M  7290-7300,6842-6854  out onto cdp2's metal west of its pad (7335,6845) (cdp2's port there is still named rst_b: the pad's row is rst_cnt, run 19)
 rst_cnt      P  6118,6836-6858     in  the end pad (6146,6847)'s poly row on west: drawn by eof run 81 (piece gab) under eight metals to the end pad (5668,6847), the thin metal y 6849 and lc1's metal V5 onto lc2's pad (5127,8080), gate 9's output: the reset buffered (in is traced, 2026-11-30)
-# piece hc (run 16): cdp2_w6845, the metal north of it
-cdp2_w6845   P  6160,6705-6727     ?   the end pad (6189,6716)'s poly row on west (seen as a row to x 6040; not followed: lc1's band)
+# piece hc (run 16): rst_b, the metal north of it
+rst_b   P  6160,6705-6727     ?   the end pad (6189,6716)'s poly row on west (seen as a row to x 6040; not followed: lc1's band)
 # piece qc (run 17): lc2_w9125's poly onto lc2_w9125's metal (canonical lc2_w9125; @alias until the rename)
 lc2_w9125    P  6450,9526-9546     in  onto lc3's poly at its port (lc2's AND-OR-INVERT's output; marked in lc2): on east to an end pad (6514,9535)
 lc2_w9125    M  6450,9791-9805     out onto lc3's metal y 9798 at its port: the wire comes from the pad (6514,9535) of lc2_w9125's poly
@@ -219,8 +219,8 @@ cnt_bus_b    M  7462-7474,7150     ?   onto bw's metal x 7467 (drawn there from 
 # piece yc (run 19): rcs_thin_e's line from ur's pad to the buried-contact box south of amr's slices
 rcs_thin_e   P  3975-3988,6402-6422  out onto ur's pad (3968,6410), whose metal goes north to tl3's pad (3973,6329) on rcs_thin_e's row
 rcs_thin_e   D  11692-11714,6510   in  the tongue under the buried-contact box (11703,6556): north of it a diffusion band y 6507-6522 along the foot of amr's slices, amr's NOR of R3 bits 4-7, its driver (amr run 2, firm)
-# piece yd (run 19): cdp2_w6845's row through the knot onto cdp2's pad (canonical cdp2_w6845; @alias)
-cdp2_w6845   P  7975,6837-6857     ?   onto cdp2's pad (7987,6845), whose metal goes south to the pad (7878,8315)
+# piece yd (run 19): rst_b's row through the knot onto cdp2's pad (canonical rst_b; @alias)
+rst_b   P  7975,6837-6857     ?   onto cdp2's pad (7987,6845), whose metal goes south to the pad (7878,8315)
 # piece ye (run 19): rst_cnt from cdp2's west row round the pad (7987,6845), through channel 2, onto wl's band H4
 rst_cnt      P  7790-7800,6838-6856  out onto cdp2's row from its pad (7335,6845) (drawn there to x 7800 since run 19)
 rst_cnt      P  11041-11060,7202-7220  out onto the west end of wl's band H4 (P 11040,7200:11700,7222)

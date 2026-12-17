@@ -2441,7 +2441,7 @@ item says what it waits for.
    this build exists (findcell, run 13) and none of the 28 corners lies in the open; round 13's lead from `sl0`
    speaks for the stub's end on the g1 box's ring and proves nothing. Waits for a sharper stripped shot.
 3. AMB-002 decides whether the master's feedback device and the slave's hold device (gates on vss) conduct, and so
-   whether master and slave are static. Waits for the simulation; `ur`'s reset lines (`sl_gab`, `rst_c`) do the same
+   whether master and slave are static. Waits for the simulation; `ur`'s reset lines (`rst_b`, `rst_c`) do the same
    in `sl` and `c4l`. **In `ur` the carry-ins of `sl0` and `c4l0` are not followed: by run 9 ("Run 9", L) look
    first at `ur`'s copies of the strap** (a neck beside INV1's load gate, x 3165-3180, and a ring at the pad at
    the foot of rows u3 and u8). Two more leads for `ur` are in "Run 13", BB (undrawn metal at `sl2` and over

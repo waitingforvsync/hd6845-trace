@@ -17,7 +17,6 @@
 # cdp1 (top of the central datapath) and tc1 (the nine-gate island left of it): the
 # register bit of the comparator's last slice goes west to the island, and the island's
 # output comes back as that slice's comparator input. Both blocks drew the lines to meet.
-@alias r9_b0_q tc1_a
 @alias r9_b0_q r9_b0_m6
 
 # bd1's line X is the input of the lone inverter in the pad buffer row (inrow gate 0),

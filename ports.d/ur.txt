@@ -16,7 +16,7 @@ vcc           M      3105-3178,10984  -    run 2: the chain column's metal of th
 c4l_l3        M      3794-3808,6330   in   the 4-bit counter's L3 line, from tl3's pad (3801,6286)
 rst_c         M      4077-4091,6330   in   the 4-bit counter's pass-gate line, from tl3's pad (4083,6327)
 sl_l3         P      3560,6400-6420   in   the row from tla's pad (2697,6413) (tla: P 3566,6412), to the pad (3757,6410) at the top of sl's L3 line
-sl_gab        P      4260,6510-6530   in   the row of the contact (3968,6520), from the east (eof run 120: rst_b)
+rst_b        P      4260,6510-6530   in   the row of the contact (3968,6520), from the east (eof run 120: rst_b)
 lc_step       P      5003-5022,6900   in   the step input of the clock generator: from the output of lc1's gate 1 (lc1: P 5021,6890)
 c4l3_co       P      3169-3187,6569   out  the top row's carry out: the H1 end blob's north edge, where tla's neck from the pad (3175,6542) comes on
 larr_cin_s0   P      3184,10998-11022 out  run 2: the row of sl0's chain poly and of larr's s0 (larr draws it as P 2897,11010 x3262 w=24): a constant 1 from the load at (2852,10612), the carry into sl0 and into larr's row s0 alike
@@ -31,7 +31,7 @@ sl2           P      4245,9528-9549   out  the bit's line, east into urch's chan
 sl1           P      4245,10005-10026   out  the bit's line, east into urch's channel (urch: P 4244,...)
 sl0           P      4245,10483-10504   out  the bit's line, east into urch's channel (urch: P 4244,...)
 vss           M      3968-3984,10975  -    run 3: the thin line of the sl rows (x 3960-3984, top end y ~8578) runs into the wide VSS band below sl0 (eof: M 3895,10990 x4022 w=48; eof's port vss M 3971,10960)
-# run 4 (2026-12-12): sl_gab's foot branch is drawn (the open end P 4108,10997-11015 is gone); the VSS of the five pull-downs
+# run 4 (2026-12-12): rst_b's foot branch is drawn (the open end P 4108,10997-11015 is gone); the VSS of the five pull-downs
 vss           M      4255-4305,11040  -    run 4: the band's west end (x 4255-4305) runs on south: it is larr's rail H (x 4259-4301 through its rows: trace/larr.txt's header; tl5_tracks.py v 4280 10990 13000 has metal to y 13000 at least), which larr does not draw yet
 # run 5 (2026-12-12): the band's vss is traced (the vertical x 4645-4695 is drawn from busl's foot to y 11030, and the strip under track A north into lc2's box: the ports M 4652,10945-10997 and D 4457-4497,8640 are gone); the rails' south ends
 vss           M      4646-4694,11030  -    run 5: the VSS vertical east of the pull-downs' band (busl's foot at y 10700; the band joins its west side at y 10945-10997) runs on south into larr's undrawn unit (a contact at (4665,11065))

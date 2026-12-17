@@ -175,7 +175,7 @@ Channel west of the island, the four lines that serve it (all metal, about 20 wi
 | W1 | 7174-7194 | 2976-3952 (ends on its lower contact; bare field below, measured) | `tc1_w1` |
 | W2 upper | 7223-7240 | 2987-3128 (then east along y 2978-2995 to x 7350) | `ras_shift` |
 | W2 lower | 7220-7240 | 3170 to beyond 4450 | `ras_straight` |
-| W3 upper | 7265-7284 | 3032-3386 (from the east along y 3022-3042) | `tc1_a` |
+| W3 upper | 7265-7284 | 3032-3386 (from the east along y 3022-3042) | `r9_b0_q` |
 | W3 lower | 7265-7284 | 3427-4070, then east along y 4060-4081 to contact (7336,4070) | `ras_o0_sel2` |
 | W4 upper | 7307-7325 | 3062-3648 | `tc1_r1_out` |
 | W4 lower | 7307-7325 | 3690-4026, then east along y 4014-4037 to a contact at (7379,4026) | `ras_o0_sel1` |
@@ -186,20 +186,20 @@ like one continuous line with two contacts. Each break was measured (`tc1_px.py 
 bare field in the metal shot, unprotected colours in `acid1b`).
 
 A wide metal strap, y 2975-3040, joins the two VSS rails (x 7420-7820; drawn). The
-poly lines of `ras_shift` (y 2977-2994) and `tc1_a` (y 3020-3038) run west under it; their
+poly lines of `ras_shift` (y 2977-2994) and `r9_b0_q` (y 3020-3038) run west under it; their
 edges print through the metal as dark lines and make the strap look like three metal
 lines. The metal that brings each of them is separate from the strap: a 20 px gap at
-x 7822-7842 (`ras_shift`, measured) and at x 7397-7420 (`tc1_a`, seen at 2x).
+x 7822-7842 (`ras_shift`, measured) and at x 7397-7420 (`r9_b0_q`, seen at 2x).
 
 ## Logic (traced; extraction: 26 transistors, 25 nets, no errors)
 
 ```
-tc1_r1_out = NOT tc1_a
+tc1_r1_out = NOT r9_b0_q
 ras_straight = NOT ras_shift
-ras_o0_sel2 = NOR(tc1_a, ras_straight)        = NOT a . b        (driver)
+ras_o0_sel2 = NOR(r9_b0_q, ras_straight)        = NOT a . b        (driver)
 ras_o0_sel1 = NOR(tc1_r1_out, ras_straight)   = a . b            (driver)
 tc1_l4_out = NOR(ras_o0_sel2, tc1_w1)
-tc1_r2_out = NOR(tc1_a, ras_shift)
+tc1_r2_out = NOR(r9_b0_q, ras_shift)
 tc1_r5_out = NOT(tc1_g.ras_o0_sel2 + tc1_i.ras_o0_sel1)
 tc1_r4_out = NOT tc1_r5_out                = b . (g.NOT a + i.a)
 cdp1_b5_a      = NOR(tc1_r2_out, tc1_r4_out)   = (a + b) . NOT(b.(g.NOT a + i.a))   (driver)
@@ -218,13 +218,13 @@ puts `res_b` and `lpstb_b` at x 5265-5330, west of this region.
 
 | Input | Used by | Route back from the island | Leaves the region at |
 |---|---|---|---|
-| `tc1_a` | R1, R2, L2 | metal V3, poly east | east: poly y 3387-3402 at x 8250, in the datapath channel between cdp1's rows A and B (cdp1's notes: that line runs the full width, contact at 10615,3385) |
+| `r9_b0_q` | R1, R2, L2 | metal V3, poly east | east: poly y 3387-3402 at x 8250, in the datapath channel between cdp1's rows A and B (cdp1's notes: that line runs the full width, contact at 10615,3385) |
 | `ras_shift` | L1, R2 | metal V2/V3-lower, corner (8100,3725), metal south x 8088-8105, contact (8139,4090), poly east y 4079-4101, contact (8313,4090), metal south x 8307-8321 and west along y 4411-4426, contact (8247,4417), poly west y 4408-4427, contact (7859,4417), metal west y 4411-4426, contact (7511,4417), poly south | south: poly x 7503-7522 at y 4450 |
 | `tc1_g` | R5 | metal x 8045-8063 south, west along y 4151-4167, contact (7685,4158), poly west y 4144-4167; contact (7317,4158) on the way, metal south to contact (7315,4395), poly west y 4385-4403, south at x 7134-7153 | south: poly x 7134-7153 at y 4450. The other end of the y 4144-4167 poly (north at x 7177-7202, west along y 3995-4014, under the channel metals without contact) is the **gate** of transistors in a big structure at x 6750-6940, y 3930-4200 (Not done), so `g` is not driven there |
 | `tc1_i` | R5 | track T3, metal south x 7265-7284, contact (7270,4437), poly west y 4424-4443, south at x 7179-7196 | south: poly x 7179-7196 at y 4450 |
 | `tc1_w1` | L4 | metal W1 up to contact (7186,2986), poly east and north (x 7290-7308) to contact (7362,2770), bus line y 2764-2778 east, cross-under at the right VSS rail (contacts 7663,2769 and 7858,2769), on east and south as **ns1** (x 8089-8104), jog east at y 3651-3667, contact (8139,3704), poly east | east: poly y 3691-3712 at x 8250 (seen to x 8350), into the random logic at the datapath's slice-0 position |
 
-So `w1` and ns1 are one net (`@alias tc1_w1 tc1_ns1`): the line has exactly two ends, L4's
+So `w1` and ns1 are one net (`@alias tc1_w1 tc1_ns1` (old name)): the line has exactly two ends, L4's
 gate and the poly at (8350,3700). The bus line carries no other contact (its metal run
 is unbroken in `sel_tracks.py h 2771` between the contacts named).
 
@@ -967,7 +967,7 @@ East side (into the datapath, or the random logic at its slice-0 position x 8290
 | `ral_stb` | M | x 8350, y 2764-2778 | ? | ns4, the same |
 | `r8_b0_q` | M | x 8350, y 2807-2821 | ? | ns6, the same |
 | `cdp1_b5_a` | P | x 8250, y 3348-3362 | out | R3 output; runs on under ns1..ns6 without contact, in the channel between cdp1's rows A and B |
-| `tc1_a` | P | x 8250, y 3387-3402 | in (believed) | same channel, 40 px below `cdp1_b5_a` |
+| `r9_b0_q` | P | x 8250, y 3387-3402 | in (believed) | same channel, 40 px below `cdp1_b5_a` |
 | `r8_b0_q` | P | x 8350, y 3516-3539 | ? | from contact (8313,3527) |
 | `tc1_ns2` | P | x 8250, y 3556-3578; reaches x 8332 and turns south there | ? | from contact (8139,3567) |
 | `tc1_w1` (= ns1) | P | x 8250, y 3691-3712 (seen to x 8350) | **in** (its only other end is L4's gate) | from contact (8139,3704) |
@@ -1044,7 +1044,7 @@ North side:
 
 Seen while following these in run 2 (**all four drawn in run 11**, see "The bus fan and the top bus field"): `r8_b5_q` (poly from the
 datapath at y 3017-3040) turns north at x 8047-8072 and west again along y 2930-2950; it
-passes 15 px from the `tc1_a` contact pad at (8010,3028) **without touching it** (field
+passes 15 px from the `r9_b0_q` contact pad at (8010,3028) **without touching it** (field
 gap at x 8030-8046, measured with `tc1_px.py row 3029`). `r8_b4_q` (poly, y 2978-2993)
 turns north at x 8094-8112 up to y 2893 and west along y 2893-2907; two more polys of
 the same kind (y 2850-2864 down x 8134-8152 to y 2935-2950; y 2805-2821 down
@@ -1737,8 +1737,8 @@ Round 1: no findings that change a connection.
   to the pad (11065,2725), the input of the HSYNC inverter pair (direction `?` -> `out`); `tc1_o4020` goes on past
   the first hop's west pad (9094,2641) (the follower's "end (9098,2639)") to select A's pad (11241,3333);
   `tc1_m7056` past the hop's pad (9050,2597) to select B's pad (11198,3289); `c4l_l3` (direction `?` -> `out`) to
-  `tr1`'s gate B. Evidence: `notes/blocks/eof.md`, "Run 93". Renames proposed for the refresh: `eof_w11065` ->
-  `tc1_ns3`, `eof_w14566` -> `tc1_o4020`, `eof_w14652` -> `tc1_m7056`.
+  `tr1`'s gate B. Evidence: `notes/blocks/eof.md`, "Run 93". Renames proposed for the refresh: `tc1_ns3` ->
+  `tc1_ns3`, `eof_w14566` -> `tc1_o4020`, `eof_w14652` (old name) -> `tc1_m7056`.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
