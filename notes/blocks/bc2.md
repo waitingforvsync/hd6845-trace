@@ -1766,3 +1766,8 @@ Round 18: no findings that change a connection.
   node (row 16234): geometry only (gate widths about 70, not 45-56). (3) The master has a blind poly stub with a
   box at (9390-9440, 16160-16190), undrawn.
 - `ports.d/bc2.txt`: `vss` M (9488,16335), "the W rail, on south", is met by `eof`'s rail (run 109).
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- `busl_x7122`, an input of the NOR `bc2_w15739`, is the latched cursor match, active low (`cdp3`, 2026-12-17; marked only under one rail, AMB-046);
+  `lc2_w9125` on `bc2_w15216` is the ripple counter's fourth or fifth output, chosen by R10's bit 5, and `lc3_e9756` (the inverter `bc2_e14955`) R10's bit 6 (`cdp2`).

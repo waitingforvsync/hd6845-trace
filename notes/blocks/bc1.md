@@ -489,3 +489,8 @@ Round 1: no findings that change a connection.
   contact and R2's piece over it (run 122).
 - Geometry only, not edited: the land `D 7637,15442:7699,15598` is wider at its south end than drawn (tan at
   x 7638-7696 and x 7714-7724 on row 15590; run 131).
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- Status ("Not traced: the sources of `bc1_ld_in1` / `bc1_ld_in2`") and Not done, first item: traced by `bc3` (2026-12-17): two nodes of the latches of the light
+  pen synchroniser in the gate column x 7440-7960 (`notes/blocks/bc3.md`).

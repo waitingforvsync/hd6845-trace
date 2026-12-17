@@ -1490,3 +1490,7 @@ Round 10: no findings that change a connection.
   y 2899 to `rst_ck` "(AMB-033)": both joins are firm since `eof` run 82 (the twelve uncertain stretches drawn firm;
   review round 97). "Thin metal E over this file's boxes is `tla`'s (its uncertain stretches: AMB-032)": as it was;
   E's ten `?M` were not re-read.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- Line 1425, Not done "`rcs_thin_e`'s row east (towards its driver)": the driver is traced, NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2).

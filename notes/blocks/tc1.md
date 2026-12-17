@@ -1739,3 +1739,11 @@ Round 1: no findings that change a connection.
   `tc1_m7056` past the hop's pad (9050,2597) to select B's pad (11198,3289); `c4l_l3` (direction `?` -> `out`) to
   `tr1`'s gate B. Evidence: `notes/blocks/eof.md`, "Run 93". Renames proposed for the refresh: `eof_w11065` ->
   `tc1_ns3`, `eof_w14566` -> `tc1_o4020`, `eof_w14652` -> `tc1_m7056`.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- The wire this file calls `ck_a` from the counters to the top-centre logic is **`cnt_bus_c`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. So "The inverter of `ck_a`" is the inverter of `cnt_bus_c`: `tc1_o4280` = NOT
+  `cnt_bus_c` (lines 27-28, 344-348, 385, 446-481, 1011, 1151-1155, 1269, 1302, 1720-1722; AMB-020).
+- `tc1_ns2` and `tc1_w1` (= ns1), "poly east", source open: driven by two gates of `cdp1` (2026-12-17, firm): `tc1_ns2` = NOT `r8_b0_q`, `tc1_w1` =
+  NOR(`tc1_ns2`, `r8_b1_q`), high for R8 bits 1,0 = 01.
+- `cnt_la_a_n` is NOT `rc0_q_buf` (`mra` run 9).

@@ -983,3 +983,11 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
 - `cdp2_w6845` is `rst_b` (run 120), and the pad (7878,8315) is, as `ports.d/cdp2.txt` says, an input of `cdp3`'s
   gate cluster beside its row A: its poly leaves west, turns south at x 7790-7806 and runs east along
   y 8507-8523 to x 7900 (run 121; run 120's doubt is withdrawn).
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- **Rows D and E are drawn** (`cdp1`, 2026-12-17: R11's comparator with the row address). Status, "o2 below", the pieces `hl` and `cin`, the Ports rows
+  of `vss` and `cdp2_w7128` and Not done say they are not. `cdp2_w7128` = NOT(OR over the five bits of `_p1` AND `_y`), high while RA <= R11. Ambiguities 6
+  and 8 (the `_p1` join, that inverter's load tie) are settled, firm (`notes/blocks/cdp1.md`, pieces `de`, `p1`).
+- The Ports rows of `cdp2_trk_s3` are `db_b7`'s. `rax_o4` **is** joined to row A: line y 5826 is s3's through track by the metal x 8900 (`cdp3`; R68;
+  `trace/cdp2.txt` corrected in 3e2c6b13). `cdp2_trk_s1` (metal x 8165) is `db_b7`, and so is the thin metal x 8152-8166 left out of piece `ga`.

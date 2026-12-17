@@ -63,3 +63,11 @@ not followed.
 - From `lc2`: `sl4`'s horizontal is drawn 10 px south of the metal (photo y 8164-8180). A vertical metal
   x 4420-4442 with pads (4432,8708) and (4432,9186) lies just south of `sl4`'s pad (4420,8590); the
   upper pad's poly leaves west along y 8693-8710. Drawn by neither package.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- The metal x 4420-4442 with pads (4432,8708), (4432,9186) is the gate line of `ur`'s five reset pull-downs on `sl#_q` (`sl_gab`, = `rst_b`; run 4); its top
+  end is free at y ~8656 and does not reach the pad (4420,8590). The column x 4245-4500, y 8656-10950, the diffusion under track A and the
+  tongue x 4437-4580, y 8343-8540 into `lc2`'s `vss` box are drawn by `ur` (runs 4-5).
+- Geometry (not edited): inside `lc1`'s strip the six tracks of the west channel are drawn 2-7 px east of their metal (bodies at y 7400: x 4446-4460,
+  4488-4502, 4532-4546, 4576-4588, 4618-4632), so a tool run on the drawn centre line of x 4632 tests the track's edge (trap 41).

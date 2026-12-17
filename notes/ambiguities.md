@@ -580,6 +580,11 @@ pads (6962,4268) and (6968,3905).
 
 Updated 2026-11-18: `tc1_x1` has a further gate, an input of `tc2_o5175` (`tc2`).
 
+Updated 2026-12-17 (from `mra` run 12, 2026-12-12, review round 11): `tc1_o4280` is NOT `cnt_bus_c`, not NOT `ck_a`. Bus
+lines B and C of the channel below the mid-right array's row r3 step one track under the vss rail, so the wire that comes
+west to `tc1`'s gate is the counter bus line `cnt_bus_c`, which has no driver in the trace (its east end is `mrach`'s at
+(13425,9447)). The three joins of this entry, J1 to J3, stand as they are.
+
 ## AMB-021: a contact from pin D6's input line to the `d0_out_n` inverter? (2026-11-17)
 
 Proposed by `dbus` (Tom Seddon, the notes' Ambiguity 9). A possible contact between `d6_in`'s
@@ -733,6 +738,13 @@ the pair's two joins under pads' outlines, one of them the upper load's plate to
 is read (the flank test; a light side or the ring's sliver is no evidence) is R61 and trap 24. **Left of this
 entry**: the copies in `lc1`, `lc2`, `bc2` (`tl1_ua`, `tl1_ub`) and in `bc3`, `lc2` (`tl5_inv`), each to be read at
 its own place (R35).
+
+Updated 2026-12-17 (from the handoffs of 2026-12-12 and 2026-12-17): `lc1`'s copy of `tl1_ub` is firm since `lc1` run 4, read in
+chip 1's clean shot alone; chip 2's stripped shot has a line of 45-57 on the open side, 60-95 at its controls
+(`notes/blocks/lc1.md`, Ambiguity 9). Of `lc2`'s six copies four are firm (latch D's lower unit, on the same standing; latch
+C's two and latch B's `tl1_ua`); latch B's `tl1_ub` and the `tl5_inv` copy were read and not decided: the shots disagree
+(`notes/blocks/lc2.md`, Ambiguity 18). `bc3`'s copy of `tl5_inv` is firm, read at its own place. **Left**: `bc2`'s copies, and
+those two of `lc2` (R35).
 
 ## AMB-027: the two `?P` joins of `tc2`'s set/reset latch `tc2_sr` (2026-11-18)
 
@@ -1061,6 +1073,12 @@ the top unit is `?M` (x 11376, y 11757-11905), so `wr_r12` = row C's write line 
 what would settle them: `notes/blocks/regs.md`, Ambiguities 1. Settled by tracing the structure (`bw`
 (continue)).
 
+Updated 2026-12-17 (from `mra` run 8, 2026-12-11, review round 6): the structure is drawn. It is two depletion loads on a VCC
+diffusion (`trace/mra.txt`, block `mra_ciload`): the bottom one is the load of the counters' carry-in `rc_ci` (a constant
+1), the top one that of the group line `rc_lo4_set`. The two boxes are their tie boxes and **neither write strobe contacts
+them**: `regs`'s firm contact (11378,12297) and the `?C` at (11331,11810) are removed. What stays open is `wr_r12`'s metal
+over the top unit (`?M 11376,11905 y11757`), on which `wr_r12` = row C's write line rests.
+
 ## AMB-041: the reset copy's track over latch C's data row, at (6558,7886) (2026-11-19)
 
 Proposed by `eof` (Tom Seddon, runs 10-11; its Ambiguity 33). Where `rst_a`'s track x 6558 crosses the
@@ -1161,7 +1179,12 @@ and `cdp3_k_a`'s metal starts at (7833,9165). `trace/cdp3.txt` corrected (`tools
 connections identical; no transistor is on either net there). What would settle the row: the pad's
 metal north and what it reaches (`cdp3` (continue)).
 
-## AMB-047: the gate cluster beside `cdp3`'s row A (2026-11-20)
+Updated 2026-12-17 (from `cdp3`, merged c896c8b): from x 7592 to the pad (7834,8862) the row is one poly with a contact, firm.
+Under the rail (x 7550-7592) it is still `busl`'s `?P`. For one poly: both edges are unbroken in all four shots, and the row
+now has a driver at its east end (the cursor match latch, AMB-047) and a gate at its other; a break would leave the cursor
+match unused and a gate of `bc2_w15739` floating.
+
+## AMB-047: the gate cluster beside `cdp3`'s row A (2026-11-20)  (resolved 2026-12-17, `cdp3`: the latch that holds the cursor match)
 
 Proposed by `cdp3` (Matt Godbolt, closing handoff 740bfe3). x 7780-8200, y 8260-8800: three gates on the
 rail x 7986-8030 with three loads, about 14 transistors; inputs from U1 (`cdp3_w8063`, a buffered
@@ -1186,6 +1209,13 @@ land, hole or pits, widened ring; trap 27's addition). And the pad (7878,8315)'s
 `cdp2_w6845`, a through line from the west (a metal along y 6848), not the output of `cdp2`'s inverter.
 
 **Annotated 2026-11-21 (evening)** (from `cdp3`'s handoff, merged 0d349fe): a poly row arrives at the box (7935,8648) from the west: the pad (7834,8647) at the end of `busl_x7122`'s metal x 7835 carries a row east (y 8637-8658) under the x 7880 metal to x 7918, 15 px short of the box. A row arriving there fits the box being a poly pad of this row with a contact from the metal x 7927-7957 rather than a diffusion: a lead, not a finding (views `cache/scratch/cdp3/x7835_a.png`, `ov_x7835.png`; `tools/px.py row 8647 7790 7960 6 metal,metal1,acid1b`).
+
+**Resolved 2026-12-17** (`cdp3`, Matt Godbolt, merged c896c8b). The two boxes under the metal x 7927-7957, (7938,8474) and
+(7938,8650), are buried contacts with the metal passing over (no hole, against round holes at the metal's two end pads, in
+five shots); the first is a closed stub, as in `tl4`'s latch. All five boundaries between diffusions are joined (clean shot,
+red minus green +13 to +16, against -14 and -15 on field in the same gap: `tools/cdp3_gap.py`). The cluster is **the latch
+that holds the cursor match** (the NAND of R14's and R15's match lines): `cur_eq_n`, `cur_eq`, `cur_eq_q`, `busl_x7122`, with
+`rst_b` (the reset) on one gate; its equations and evidence: `notes/blocks/cdp3.md`.
 
 ## AMB-048: the tie of `cdp2_b_hl`'s load (2026-11-21)
 
@@ -1753,7 +1783,14 @@ this item alone in the 19 copies of `mra` and the 9 of `ur`. Would settle it: a 
 without line A over it (none of the 28 is; `sl0` lies under a wide metal), or the same build of load elsewhere on
 the die (`tools/findcell.py`).
 
-## AMB-075: `tc2_sr_s`, the HSYNC latch's set line: the output of R10's bit 6, or the R2 match (2026-12-07)
+2026-12-12, `mra` run 13: `tools/findcell.py` over the whole die in the clean shot, eight orientations, finds the 28 known copies
+(0.85-1.00) and nothing else over 0.61: no other load of this build exists. With no copy of the corner in the open either, the
+photos at hand cannot settle it; the `?B` is now `?B 12306,10279:12324,10300`, on the corner both readings name (the plate is drawn
+to its outline: channel from x 12326). A lead from the run's reviewer, which proves nothing: at `ur`'s `sl0`, under the foot of
+`ur`'s VCC rail, the notch's centre reads as field under metal (dim pink) in the clean shot, which speaks for reading (b),
+the stub's end on the g1 box's ring. Would settle it, now: a sharper stripped shot only.
+
+## AMB-075: `tc2_sr_s`, the HSYNC latch's set line: the output of R10's bit 6, or the R2 match (2026-12-07)  (resolved 2026-12-17, `cdp2`: the R2 match; marked by two `?M`)
 
 From `eof` run 123 (Matt Godbolt's session; the block's Ambiguity 356; review round 145). `cdp2`'s thin metal
 x 8336 joins three things. North: the pad (8332,6954), and by `eof` run 123's poly row and metal the set input
@@ -1772,3 +1809,10 @@ equation**. To adopt the assumption (`cdp2`'s edit): give row C's slice 1 a copy
 `C 9508,6222` (or mark it `?C` there), add `M 8338,7810 y7992 w=12`, and replace the alias by
 `@alias h_eq_r2 tc2_sr_s`. Would settle it: a sharper photo of (8337,7698); the simulation; where `cdp2`'s poly
 line L2 (port (7990,7513)) takes the bit's output.
+
+**Resolved 2026-12-17** (`cdp2`, Matt Godbolt, merged f23f9ed; R70 done). There is no contact at (8337,7698), nor in the other
+eleven copies: smooth diffusion in the clean shot where the cell's certain contacts have pits or a hole, and the metal is not
+widened. The contact is out of the cell, `M 8338,7810 y8010 w=14` is drawn, and the alias is `@alias h_eq_r2 tc2_sr_s`: **the HSYNC
+latch's set line is the R2 match**, the working assumption above. The join is still marked, by `cdp2`'s older `?M` stretches
+(8336, 7096-7150) and (8336, 7268-7326), read as continuous.
+

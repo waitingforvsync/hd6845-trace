@@ -423,3 +423,13 @@ traced.
   a poly row y 13885-13900), 2365-2378, 2410-2423, 2452-2465 at y 13850 and at x about 2372 and 2416 at y 14785;
   the wide rail x 2608-2658 at y 13850 (`bl0` draws it from y 14560) and its L-shaped arm y 18777-18822 below copy
   m13, where the rail turns east.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- "Carry-in of s0 (`larr_cin_s0`) ... turns up, not followed" and its Ports row: followed (`ur` run 2, 2026-12-12). It ends on a depletion load at
+  (2852,10611) and nothing else: **the carry into row s0, and into `ur`'s `sl0`, is one constant 1**, firm. The argument that a contact would ground it
+  stands. The lobe `M 3105,10984:3178,11022` runs into the chain poly's north edge without a contact.
+- Geometry (not edited; `ur`'s review round 4): rail A is drawn from y 10900 at x 2955-3003, where no metal lies north of y ~11003; rail B is drawn at
+  x 3112-3148, its metal down to y ~11035 is x 3088-3135; rail H (x 4259-4301) is not drawn, its top is the west end of `ur`'s band y 10945-10997.
+- Undrawn: the gate group x 4200-4720, y 11040-11260 (contacts about (4665,11065), (4662,11130)); row `larr` (continue), group (4). `sl_gab`'s
+  pull-down column x 4245-4500, y 8656-10950, partly in this region, is `ur`'s.

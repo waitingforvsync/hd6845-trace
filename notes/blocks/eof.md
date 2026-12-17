@@ -24425,3 +24425,19 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
 - `floorplan.d/eof.txt`, the line `10474,16238:10494,17766`: its text said "drawn in two parts, the 38 px over the
   latch node's box not drawn (two names)"; the 38 px are drawn `?M` since run 79 (one net, marked: AMB-060).
   Corrected there.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- **`tc2_sr_s` is `h_eq_r2`** (line 174; "Run 123"; Ambiguity 356; the Not done items on `cdp2`'s contact): settled by `cdp2` (2026-12-17;
+  R70 done, AMB-075 resolved): none of the twelve copies has the contact.
+- Ports: `vss` M 3971,10960 ("an arm ... north from the band; not followed") is the thin line of the scan line counter's rows, a spur to a
+  free end at y ~8578 (`ur` run 3). `rst_b` P (7900, 8507-8523) meets a gate of the cursor match latch (`cdp3`). `hsw_l3`'s "`M 12587,7130
+  y9196`" is gone: `mra` draws L3 on its metal (cell `mra_l123`), on the same metal as piece `hswl3`; the list after run 76 and line 2122
+  are answered by `mra` run 10. `eof_w15775` is `bl0_w17687`, and `eof_w15912` = NOT `bc3_w16217`: both are drawn to their drivers (`bc3`).
+- Ambiguity 362 (e), the tie of `eof_w16009`'s load: firm (`bc3`; three identical copies 737-738 px apart). Ambiguity 32 (the area
+  x 8000-8168, y 16600-16780): a plain diffusion on `bc3_w16217`, a capacitor.
+- Piece `ff3` (stage W3, `lc2`'s cell `lc2_ff`): the cell has no uncertain item since `lc2` run 12, so `eof_w9332`, `eof_w9472`, `eof_w9505` are
+  firm; K3's load is 51/29, not 70/32 (its second strip is not there).
+- `eof_gb` (x 4338-4354) and `eof_ga` (x 4510-4527) begin 28 px south of `sl_gab`'s row y 10998-11018: no join (`ur` run 4). Pieces `cap18`, `cap998`,
+  `cap218`, `cap18b`: two more of the build are drawn by `rdp1`, and four are undrawn: (4927,17300), (4927,17690), (1951,14784), (14272,18642).
+- Geometry: the strap "y 7508-7566" begins at y 7518 (the poly row's edge is at y 7506.5; `lc1` draws y 7518-7542).

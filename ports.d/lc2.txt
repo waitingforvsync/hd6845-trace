@@ -77,3 +77,4 @@ lc3_w9947   M  6450,9165       ?    through line, east edge
 lc3_w9947   M  6432,9233       ?    through line, south edge
 lc2_w9079   M  5509-5527,9233  in   row 3's thin metal from its pad (5520,9081), south into lc3
 lc2_w9210   M  5334-5350,9233  in   row 5's metal from its pad (5341,9211), south into lc3
+lc1_w7862   M  6104-6118,8067  out  the cell copy's thin metal of latch D's lower unit, north to lc1's pad (6117,7862)

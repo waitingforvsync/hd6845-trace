@@ -75,7 +75,7 @@ N M 12001,6000 c4l1
 N M 11916,6000 db_b5
 
 # --- R3's write strobe reaches amr. rdp1: "wr_r3: the line from the north at x 13327 ends on
-# a pad with a contact (13310,6385)". The same metal goes on north (tools/follow.py from
+# a pad with a contact (13310,6385)" (it is at (13323,6391): rdp1 run 2). The same metal goes on north (tools/follow.py from
 # (13327,6300) north: corner at y 5628, west to x 13123) to a pad with a contact
 # (13125,5628) (ring in the metal shot, poly pad in the stripped shot, 2.2x:
 # wr3.png, image not kept), from which a poly runs west across all four slices. It is NOT

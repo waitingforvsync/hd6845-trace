@@ -1382,3 +1382,8 @@ Round 14: no findings.
   lines on every row, no green patch; run 130). The net's source "in `bc1`'s gate group" is the upper stack of the
   unit under `bc1`'s rail RL3 (run 131): it is pulled low while `eof_w16009` AND `clk_w`, with `eof_w16009` = NOT
   `eof_w15912` (marked); its load, a diffusion strip west of the rail, is not yet followed.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- The far ends of `bl0_w17610` and `bl0_w17687`, "drawn by no one": both are drawn (`bc3`, 2026-12-17). `bl0_w17610`, the light pen flag, is the data of the first of
+  three latches; `bl0_w17687`, the last one's output, clears the flag.

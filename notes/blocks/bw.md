@@ -96,3 +96,10 @@ Everything in the survey; the far ends of the five lines (table); H4 west of x 1
 - `trace/bw.txt`, the comment "under a vertical metal x 8330-8352 (not followed)" at the R2 match's pad
   (8340,8010): the metal is track c of `cdp2`'s row C, slice 1, followed north to the pad (8332,6954) and from
   there to the HSYNC latch's set input (`eof` run 123). Whether it is joined to R10's bit 6 on the way is AMB-075.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- The wire this file calls `ck_a` from the counters to the top-centre logic is **`cnt_bus_c`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Lines 24 and 84: the pad (7419,7387) and the metal
+  north of it are `cnt_bus_c`'s.
+- Line 98: the line x 8336 is not joined to R10's bit 6 (`cdp2`, 2026-12-17: there is no contact at (8337,7698); R70, AMB-075).
+- Not done, "From `regs` run 1: an undrawn structure": drawn by `mra` run 8; no write strobe contacts it (AMB-040).

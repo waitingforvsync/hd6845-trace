@@ -752,3 +752,9 @@ here: track B from `lc2`'s end to its END pad, and the middle rail.
 Run 1 (dp111, 2026-11-18 04:48 +0100): the gate pair drawn on claude-opus (section "Gate pair at 6x"), reviewed
 on claude-opus, and on Fable in round 5. The inventory below was read at 0.62x and
 1.22x; everything in it that is not in a later section is "seen", not traced.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- `lc3_w9299`'s source (line 461, item 1; line 699; "north, not followed"): the row `busl_y7432` (`lc1` run 3), driven by R10's bit 5; `lc3_e9756` is R10's bit 6
+  (`cdp2`, 2026-12-17). So the blink bits choose: `lc2_w9125` takes the ripple counter's fourth or fifth output by R10 bit 5.
+- Stage E4 (a copy of `lc2_ff`): the cell has no uncertain item since `lc2` run 12; K3's load is 51/29, not 70/32. `lc3_w9644`, `lc3_w9696`, `lc3_w9774` are firm.

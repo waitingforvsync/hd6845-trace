@@ -102,3 +102,9 @@ confirmed, and no two lines are swapped. The identity `rcK` rests on `mrach`'s a
 
 - Not done, "the bars of L0/L2 at y 9663 and of L2/L7 at y 9920": drawn by `eof` (piece `r4`); the bar
   is at y 9916-9934, the contacts at (13433,9665), (13432,9925), (13650,9925).
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- Lines 43-46 and 84: the wire called `cnt_bus_b` here (y 9447, `mrach`'s "bus line B", north at x 13613) is **`cnt_bus_c`**, and the one called
+  `cnt_bus_a` (y 9406, north at x 13590) is **`cnt_bus_b`** (`mra` run 12: both step one track under the vss rail west of here;
+  `cnt_bus_a` is no net of its own). Neither has a driver in the trace: following them north through the nest is in row `rdp2` (continue).

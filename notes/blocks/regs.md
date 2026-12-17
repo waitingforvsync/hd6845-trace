@@ -649,3 +649,13 @@ Round 7: no findings.
 
 - The row above (y 17862, pads (12845,17862) and (13172,17862)), "another net, undrawn" here: it is R6's match
   `rc_eq_r6`, drawn by `eof` run 105.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- Status (lines 10-12) and Ambiguity 1: the "undrawn structure" at x 10530-11400, y 11740-12350 is drawn (`mra` run 8,
+  block `mra_ciload`): two depletion loads on a VCC diffusion, of the counters' carry-in `rc_ci` and of the group line
+  `rc_lo4_set`. The two boxes are their tie boxes and **neither `wr_r12` nor `wr_r14` contacts them**: the firm contact
+  (11378,12297) and the `?C` (11331,11810) were wrong and are removed from `trace/regs.txt` (22981bda). `wr_r12`'s `?M 11376,11905
+  y11757` stays (AMB-040). The contacts are six, at x 10570 (y 11944, 11986, 12028, 12073, 12115, 12159), not seven at x 10540.
+- For the next run here or in `bw`: `wr_r14`'s metal is dark at (11331, 12086-12098) in both metal shots, with nothing beneath it in the
+  clean shot, no ring and no hole: not explained. Other contacts of this kind in this file: R72.

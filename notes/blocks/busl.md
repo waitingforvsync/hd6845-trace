@@ -3987,3 +3987,15 @@ detail; where one names something of this list as undrawn, this list is the curr
   (y 14688-14706, y 14731-14749): geometry only, not changed.
 - `cdp2_w6845` (the end pad (6189,6716)'s wire) is `rst_b`, and so is `ur`'s `sl_gab` (run 120): `lc1`'s metal of
   `rst_b` joins the thin metal y 6717 at a T (5300,6717).
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- The wire this file calls `ck_a` from the counters to the top-centre logic is **`cnt_bus_c`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Piece `ya` and what follows from it (lines 422, 486, 493, 535, 536,
+  1990, 2110, 2115, 2392, 2394, 2475, 2476) are its; the piece's geometry is not in question.
+- `rcs_thin_e`'s driver ("After run 19"; line 511; the Ports row, line 2483) is traced: `rcs_thin_e` = NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2,
+  2026-12-12). The "second heavy-outlined box (11544,6520)" is the tie box of the band's load, the poly from the north its plate, and the
+  "outlined areas south of it" are field.
+- `busl_y7432` and `lc3_e9756` east of x 7600 are driven by `cdp2`'s row C (piece `r10`): R10's bit 5 and bit 6. West, `busl_y7432` is
+  drawn to the pad (5536,7432) and on (`lc1` run 3): it is `lc3_w9299`.
+- Ambiguities 17, 18 and the Ports row (7592, 8852-8874): the east end of the row y 8863 is the output `busl_x7122` of the cursor match latch
+  (`cdp3`, 2026-12-17; AMB-047). Only the 42 px under the rail, this file's `?P` at x 7550-7592, stay marked (AMB-046).

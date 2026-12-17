@@ -2589,3 +2589,11 @@ Wiring channel, from the second run: seven vertical metal lines
   of the rail in every row of the wiring channel. Not re-read; Not done 4 stands.
 - Runs 1-4 of this block (629 transistors, 2026-11-15) have had no independent review; run 5's two rounds covered
   its own piece (said in the handoff; in the master list's `mra` (continue) row).
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- The leads left for `ur` (its straps, its line A) are answered by `ur` run 2: neither carries a signal there; both of its counters' carry-ins are a
+  constant 1 from loads of their own. `ur` run 6 read the thin line, L3 and line A over their boxes in its nine rows as here (R63 closed).
+- Geometry: the cell `mra_thin` is drawn about 2 px west of its edge lines (`ur`'s review round 5).
+- To look at in the rows here: whether any row's top arm (`D 12927,10004:12998,10107`) runs on east past x 12998, as it does in five rows of
+  `ur` (R75).

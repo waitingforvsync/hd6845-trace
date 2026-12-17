@@ -868,3 +868,7 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
   turn (`eof` run 120, review round 141): the thin metal y 6717 runs both ways from (5300,6717), west to `ur`'s
   `sl_gab` and east to `busl`'s end pad (6189,6716) of `cdp2_w6845`. All three are `rst_b`. The ports note is
   corrected.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- `lc3_w9299`'s driver (line 746, item 2; "east of x 7930") is R10's bit 5 (`cdp2`, 2026-12-17, piece `r10`).

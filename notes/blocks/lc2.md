@@ -2273,3 +2273,10 @@ Run 3 (2026-11-18 16:28 -0600):
 
 Tool note: `view.py` has no `--notrace`; images wider than about 1300 px (6x of 130 px in two
 panels) are downscaled and wasted.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- `lc1_w7040`'s equation is firm since `lc1` run 4 (the upper unit's tie). `lc3_w9299`'s source is the row `busl_y7432`, and its driver R10's bit 5 (`cdp2`).
+- "Run 12", the cell's five items read "at all four placements": `lc3`'s stage B0 is a fifth, drawn by hand, read with the same result (`lc3` run 3).
+- Geometry of the cell `lc2_ff` (not edited): K3's tie box `B 4863,8801:4898,8836` and the diffusion under it are drawn 9 px past their frame on the plate's side.
+  The `vss` box `D 4588,8354:4756,8424` has its outline at y ~8343-8430 and runs on west to x 4440 (drawn by `ur` run 5).

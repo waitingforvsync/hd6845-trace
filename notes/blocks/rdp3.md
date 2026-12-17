@@ -487,3 +487,7 @@ seen) and not drawn.
 - `rc_eq_r4` (lines 297, 381, 415) is `rc_eq_r4` (`eof`): its top is the contact (13650,9925); the
   bar comes from L2's upper piece, which starts at the contact (13433,9665). The contact (13736,12826)
   at the top of L9 is on that path (AMB-036).
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- The capacitor device on `h_eq_r1`'s row at (14066,11661) lies in this region and is drawn in `trace/rdp1.txt` (2026-12-17).

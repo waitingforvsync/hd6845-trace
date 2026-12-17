@@ -388,7 +388,7 @@ P 11180,7824:11216,7858
 C 11197,7842
 M 11199,7828 y8498 11245,8562 y9205 11268,9229 x11668 w=20
 C 11655,9228
-# mC: poly line y 7872-7893 <-> bus line C (ck_a, from the counters' ck_a line)
+# mC: poly line y 7872-7893 <-> bus line C (cnt_bus_c: mra run 12; not ck_a)
 P 11040,7872:11145,7893
 P 11137,7866:11174,7900
 C 11155,7882

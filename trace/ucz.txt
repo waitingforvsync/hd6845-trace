@@ -107,7 +107,7 @@ M 13693,9480 y10705
 # x 13697, west along y 9445 to a pad with a contact (13647,9445). The pad's metal goes
 # south on x 13650 (bundle track L7's position; one piece, follower and both shots) to a
 # pad with a contact (13652,9750) at the east end of the poly row y 9750, which is rc6
-# from mrach's channel (x 13425). cnt_bus_b's poly passes this pad to the north-west
+# from mrach's channel (x 13425). cnt_bus_c's poly (mra run 12; was read as cnt_bus_b) passes this pad to the north-west
 # (it turns north at x 13613, east along y 9400, north again at x 13655) with field
 # between: not joined.
 M 15882,9060 y9151

@@ -82,3 +82,8 @@ The other three lines; R8's bit lines to the data pads (the bit order).
   metal y 2641 east of the VSS rail carries `tc1_o4020` from (7900,2640) to about (9098,2639).
 - This block's `?B` joining its third inverter's output to the `tc1_x1` poly is one of the
   three joins of AMB-020 (J3): to be looked at again (R12).
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- "The four buried contacts are marked `?`" and the third gate's "(`?`)": read at their places, firm (`cdp1`, 2026-12-17, piece `g0`). The three load ties
+  had been guessed at the plates' west ends; they are boxes on the plates' north edges. Equations unchanged.

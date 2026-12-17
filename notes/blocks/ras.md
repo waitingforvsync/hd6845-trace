@@ -192,3 +192,7 @@ of the selector (`notes/blocks/fld.md`).
    are listed in `notes/blocks/trunks.md`).
 3. `ras_o0_alt1`, `ras_o0_alt2`, `fld_a_in`, `fld_b_in` to their sources (`notes/blocks/fld.md`).
 4. What is under the pad (7577,5262).
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- The table row of `ras_o4`, "in `cdp2`, slice s3 is wired differently": it is wired like the others, by the metal x 8900 (`cdp3`, 2026-12-17; R68).

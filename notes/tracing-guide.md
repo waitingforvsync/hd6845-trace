@@ -99,6 +99,15 @@ tools/t.sh BLOCK netlist.py
     as at an earlier commit, sizes and positions aside (the proof for a geometry-only fix,
     `notes/workflow.md` step 6).
   - `tools/ports.py`: the ports of all packages and which of them meet (section 8).
+  Three more, written for one block and useful in any (2026-12-17):
+  - `tools/cdp1_ring.py`: a buried contact hidden under metal, in a cell that repeats, copy by copy: two dark lines with a
+    grey sliver where a poly enters a box, one line or a pink sliver where it does not. **The band's width decides**
+    (11-13 px with two lines in it leaves no room for a poly end, field and a box edge), with a second control on the box's
+    field-facing side; the sliver's colour alone does not (`notes/blocks/cdp1.md`, piece `p1`). For the `?B` and `?P`
+    that are left in repeating cells.
+  - `tools/rdp1_rings.py`: how far each contact of a placed cell lies from its ring at every copy, for any cell and file (R34).
+  - `tools/cdp3_gap.py`: red minus green of the clean shot in a 20-25 px gap between two metals, against field in the same gap:
+    whether two diffusions are joined there.
   The per-block tools these came from stay, because notes cite them: `tc1_px.py`,
   `larr_px.py` (profiles), `tc1_hex.py` (text maps), `tc1_green.py` (open diffusion). Still
   per-block, useful anywhere: `tc1_edge.py` (the runs along a cut where a colour test
@@ -281,6 +290,13 @@ Traps, all of them real:
    logic; `bust`'s rows all step one track at `cdp1`'s west edge (x 8215-8345). Read each
    hop at 4x or more in both stripped shots, and check that the number of rows entering
    equals the number leaving at the same order.
+   **A row may step exactly one track under a rail, so that both sides fit a straight overlay.** Two of the six
+   bus lines in the channel below the mid-right array's row r3 do, under one vss rail, each landing exactly on
+   the next track; drawn straight from a 1x view of the clean shot they carried two wrong names across the rail
+   for four weeks (`mra` run 12, 2026-12-12, review round 11: `cnt_bus_a` was `cnt_bus_b`, and the wire named
+   `ck_a` into the top-centre logic is `cnt_bus_c`). So text-map the rail's width for every row that crosses a
+   rail of 40 px or more (`tools/textmap.py X0 Y0 X1 Y1 2`: the clean shot's map, and chip 1's metal map for a
+   leg's edge lines under the metal), and look at the gap beside the rail with `tools/px.py col`. R74.
 11. **"Drawn once, at full length" is a claim about every crossing.** A rail or clock line
    that looks continuous through an array at 1x may be cut at each routing channel and
    re-fed from somewhere else. In the mid-right array the `ck_a` rail, the master clock
@@ -290,6 +306,12 @@ Traps, all of them real:
    `cdp2`'s track b of slice s3 is drawn straight across channel 2's rows (y 6340-6400) where both metal
    shots have open poly, and the metal that crosses there lies 40 px west and reaches the track by a jog
    (`eof` run 99, 2026-12-05, review round 119; R68). Read each slice's crossing with `tools/px.py row`.
+   **And a metal through repeated rows that has no contact in the row you read may have it in another row.**
+   Two wires of the mid-right array were drawn from 2026-11-15 as metal with one end or none ("dead", "purpose
+   not known"); each had its second end in ONE row of nineteen, an arm or a contact at a pad that the other rows
+   have without it (`mra` run 9, 2026-12-11: a carry-in and line A). Before calling such a metal dead or loose,
+   compare the same rectangle in every row side by side (`tools/mosaic.py`) and scan both flanks for metal's
+   colour in both chips (`tools/mra_strap.py --flanks`). R73.
 12. **A line that ends in a widened foot ends *on* something.** Look at 6x for the contact
    or the turn before leaving it as a free end.
 
@@ -926,6 +948,10 @@ Traps, all of them real:
    (tan, 206/170/134). A row's layer decides what its ends are (a pad or a buried contact, a contact
    box) and what a poly crossing it would be (a transistor). Found 2026-11-20 by a reviewer (`bl0`;
    R50).
+   Numbers under a rail's metal (`rdp1` run 2, 2026-12-17): in the clean shot red over green is about 23 for
+   diffusion and about 50 for poly (`tools/px.py pt X,Y acid1b --r 2`); always beside a certain poly row.
+   `wr_r3`'s row (y 6391, x 13320-15442) had been drawn as poly from a 3x view since the first week and is
+   diffusion with a buried contact at its end, found by the reviewer. R78.
 40. **"Nothing is undrawn here" holds only inside the cuts it was made from, and a poly-colour mask of the
    chip-2 stripped shot finds rows that are not there.** `busl` run 15 (2026-11-21) said the main part of
    the left bus field had no undrawn signal track; its column cuts began at x 4800 and its row cuts at
@@ -984,6 +1010,26 @@ Traps, all of them real:
    with a gap between them are wider and have ground colour in the middle (trap 32). The overlap inside such
    a box is not seen (poly cannot be told from the box's own line in the 8-12 px where it enters), so the
    box and the poly are read at their place against a firm tie of the same cell. Re-read item R71.
+
+   The other way round, a tie need not show everything a good tie shows: the fade of the tail's edge line beside
+   the box is absent at `lc2`'s AND-OR-INVERT, whose tie stands on other grounds (`lc2` run 11, 2026-12-12).
+   **The same holds for a diffusion that ends at the edge of a cell**: the top arm of the counter cell's outer
+   diffusion ends there in `mra` and in four rows of `ur`, and in `ur`'s five scan line counter rows runs on as a
+   neck to a reset pull-down that the cell does not have (`ur` run 4, 2026-12-12). After placing a cell with
+   `@inst` in another array, look 40 px past its edge at every copy. R75.
+
+43. **A cell copied as text from another block keeps the marks its source had that day.** `rdp2_xor` was copied
+   from `rdp3_xor` with a `?D` that the source settled soon after; the copy kept it for a month, and 90
+   equations depended on it (`rdp1` run 2, 2026-12-17). Place another block's cell with `@inst`; where a cell was
+   copied, its comment names the source: compare the `?` items of the two before reading anything anew. R77.
+
+44. **A load whose gate tie is hidden is not tied at the plate's nearest corner because it must be tied
+   somewhere.** In `cdp2_cmp` and in `shm`'s three gates `?B` ties had been drawn where a dark structure touches
+   the plate, as "the only way it can be a load"; none was there (`cdp2` and `cdp1`, 2026-12-17). One was a
+   buried-contact box at the far end of the plate's own poly, one the box at the end of a diffusion arm that
+   "has no other purpose", three were boxes on the plate's north edge. Where a guessed tie stands beside an unexplained arm or a
+   gate poly with a free end, look there first, then round all four sides of the plate. The net is usually the
+   same, so nothing warns you. R79.
 
 **When a trap turns out to affect work already done**, add the affected blocks to the
 "Re-read list" in `notes/work-packages.md` in the same commit that records the finding.

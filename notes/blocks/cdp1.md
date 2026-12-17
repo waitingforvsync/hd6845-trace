@@ -509,3 +509,8 @@ The fixes change no connection, against the reviewed commit:
     .venv/bin/python tools/sameconn.py 3092667a       connections identical
 
 Round 2: no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- "Not traced" and Not done of the early runs: the slice-0 logic at y 4740-5800 is drawn by `cdp2` (pieces `cin`, `s0l`, `hl`, with slice 0's two rails and
+  slice 1's VCC rail from y 4600 to 5180). `db_b7`'s metal below (9290,5070) is drawn by `cdp3`.

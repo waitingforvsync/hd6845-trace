@@ -3468,3 +3468,9 @@ y 6570 show no partner.
 - Thin metal E's ten `?M` (AMB-032) are untouched, among them its stretch over the tie box of `rcs_b1`'s load plate.
   The older comments beside the nineteen lines ("drawn uncertain", "... only through `?M`") are left as this block
   wrote them, under `eof`'s dated block.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- Run 13 ("this file draws none of the chain column's metal strips"): `ur` draws the one that begins on the top row (run 2); it ends free at y ~8505, and
+  10 px of open poly lie between it and the pad (3175,6542).
+- `rcs_thin_e`, the select of the step logic's selector, is NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2): it passes `c4l3_co` when R3's high nibble is zero.

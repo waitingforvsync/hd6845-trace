@@ -1334,3 +1334,12 @@ Round 2: no findings.
   AMB-075 (R10's bit 6 by `cdp2`'s contact, or the R2 match; believed the R2 match).
 - The latch's clocked clear line is `hsw_eq_r3` (run 124, firm): `tc2_sr_q` = NOT((`ck_out` AND `hsw_eq_r3`) OR
   `rst_c` OR `tc2_sr_q_n`). `tc2_sr_q`'s metal x 7922 south of y 6400 is `cdp2`'s, drawn.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- The wire this file calls `ck_a` from the counters to the top-centre logic is **`cnt_bus_c`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Lines 23, 59, 217, 221, 502, 514, 934, 1022-1035, 1127-1132 and
+  1304-1305 are its.
+- Line 1334: the line x 8336 is not R10's bit 6 but the R2 match, so the set line `tc2_sr_s` of the latch `tc2_sr` is `h_eq_r2`
+  (`cdp2`, 2026-12-17; AMB-075 resolved, marked by two `?M`). The driver of `tc2_r5718` (the cursor raster latch) and the loads of `tc2_r5589`
+  and `ral_stb` east of x 8250 are `cdp2`'s piece `s0l`.
+- `cnt_la_a_n` is NOT `rc0_q_buf` (`mra` run 9).

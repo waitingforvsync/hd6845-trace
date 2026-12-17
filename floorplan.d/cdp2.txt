@@ -10,6 +10,6 @@
 8578,7352:8745,7432  logic  load of the comparator's line cdp2_b_hl | a depletion load between the VCC metal and the line's metal; its plate is also the second gate row of cdp2_w7272
 8272,4782:8726,6997  route  the series gate's wires north | cdp2_w7092 on a thin metal x 8290 to a pad (8290,5327); cdp2_w7128 on a metal x 8683 from a contact (8705,4810)
 8334,5300:8622,5722  logic  cursor raster latch (tc2_r5718) | a latch on ral_stb: cdp2_w7092 passes onto cdp2_s0_a, cdp2_s0_n = NOR(it, tc2_r5589), tc2_r5718 = NOT cdp2_s0_n goes to the cursor's NOR bc2_w15739. Believed low while the raster is between R10 and R11
-8940,4757:9075,4842  logic  load of the line cdp2_w7128 | a depletion load of the row-long line of cdp1's rows D and E (believed R11's comparator)
+8940,4757:9075,4842  logic  load of the line cdp2_w7128 | a depletion load of the row-long line of cdp1's rows D and E (R11's comparator, cdp1)
 8332,5104:8760,7266  route  the comparators' chain input, vss | a poly, a thin metal and a diffusion wire from R10's comparator north to a contact (8420,5177) on the VSS rail; a branch east to cdp1's rows D and E
 7595,7247:7995,7526  route  R10 bits 5 and 6 west | two poly rows from row C's two left cells to the crossing field (lc3_w9299, lc3_e9756)

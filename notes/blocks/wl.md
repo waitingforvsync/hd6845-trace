@@ -220,3 +220,14 @@ cell for each copy. The extraction of this block is unchanged.
   (12360,6952)). `trace/wl.txt` was corrected by that run (commit e66d5425): `P 11345,6930:11362,7048` ->
   `P 11345,6942:11362,7048` (the 12 px over field had joined the inverter's input to its output once its input wire
   was drawn); nothing else of `wl` changed.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- The wire this file calls `ck_a` from the counters to the top-centre logic is **`cnt_bus_c`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Line 117 (bus line C, contact (11608,9272)), the
+  sentence after the table and the port (11040,7882) are its. The comment in `trace/wl.txt` is corrected.
+- `cnt_la_a` (H2 east, inverter I1's input) has its driver: it is `rc0_q_buf`, by an arm at the top of row r10 (`mra` run 9, R8), so `cnt_la_a_n` = NOT
+  `rc0_q_buf`. Its bottom end is that arm; what runs on to y 16942 is two other pieces, unconnected.
+- The VCC rail x 11605-11655 (`M 11630,6930 y7895 w=50`) takes a strap from the east at y 6973-7025, the north end of `mra`'s
+  chain-column VCC rail (`mra` run 13, drawn there to x 11690).
+- Not drawn: bus line D's contact at about (11656,9317) and G's west end (row `bw` (continue)). The bus lines' west ends under the rails
+  x 11560-11700 are to be re-read (R74).

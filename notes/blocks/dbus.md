@@ -1248,3 +1248,8 @@ there).
 
 - Chain 7's c tap ("west out of the region ... not followed further"; the Ports row `d7_c`, "probably to a capacitor; not followed"; the Not done line "`d7_c`'s metal west of x 16950"): followed by `bd2` run 11 (`notes/blocks/bd2.md`, "Run 11"): west along y 16750-16766 to a corner (16841,16758), south along x 16833-16849, to a contact (16860,17297) on a capacitor rectangle x 16824-16933, y 17213-17343, as for `d0_c`. `ports.d/dbus.txt` gives the port's direction as `?`: it is `out` (driven here; not changed, this block's file).
 - Chains 6 and 7's b taps, whose metal "ends on nothing": the two unstrapped rectangles a strap would have reached are drawn by `bd2` (x 16868-16976, y 16780-16909, contact (16947,16865), and x 16847-16954, y 16997-17126, contact (16905,17060); nets `bd2_cap16865`, `bd2_cap17060`; which is which buffer's is not known). The glossary's `dbus_cap#b` row covers # = 0-5 only.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- Geometry (not checked by the coordinator; `rdp1`'s reviewer, 2026-12-17): the two boxes east of the rail x 16905 (`dbus_cap0b` and the one below, y about 8450-8580 and
+  8752-8885) begin at x about 16932, at the rail's edge, and are drawn from x 16959.

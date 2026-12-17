@@ -286,3 +286,10 @@ rc_eq_r4  = NOR(the seven x)              high when the seven uc lines equal RE
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
 - Not done, the left bundle's L2 piece and the bar to L7: drawn by `eof` (piece `r4`), as `rc_eq_r4`.
+
+## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
+
+- "Inherited from `rdp3`'s cells: AMB-7 (T7's diffusion, `?D`)": firm at all 45 copies (`rdp1` run 2, `tools/rdp1_t7.py`; `trace/rdp2.txt`, a21e60fe). The VSS land at
+  (16121,8171) is read and firm (3cd1307b).
+- Not done, "x 16160-16950, y 8100-9440: vertical metal lines right of the upper array": all drawn (`r3d`, `bust`, `rdp1`).
+- New here: the drivers of `cnt_bus_b` and `cnt_bus_c` (row `rdp2` (continue)); R77, R78.
