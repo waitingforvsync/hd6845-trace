@@ -8353,11 +8353,10 @@ P 8764,15727:8802,15745              # eof_w16000's row (P 8800,15727:8866,15745
 # ------------------------------------------------------------------------------------------------------------
 # Run 123, piece srs: the HSYNC latch's set line tc2_sr_s on south from tc2's port (7791,6400) to an end pad
 # (7790,6953), and that pad's poly row east onto cdp2's stub (P 8270,6942:8334,6962) of its pad (8332,6954).
-# cdp2's thin metal x 8336 from that pad runs south into track c of its row C's slice 1, which its cell contacts to
-# the slice's q (C 9508,6222 s=14x40 of cdp2_lat, here (8337,7698)): so the extraction makes tc2_sr_s that q.
-# The same metal runs on south to bw's pad (8340,8010) of the R2 match h_eq_r2 (y 7814-7990, NOT drawn: with
-# cdp2's contact it would join two driven outputs; notes, Ambiguity 356).
-@alias tc2_sr_s cdp2_a_c_s1_q
+# cdp2's thin metal x 8336 from that pad runs south through track c of its row C's slice 1 to bw's pad (8340,8010)
+# of the R2 match: tc2_sr_s = h_eq_r2. (Corrected 2026-12-17, cdp2's piece r70, re-read R70: until then cdp2's cell
+# had a contact of that track on the slice's q, here (8337,7698), and a line "@alias tc2_sr_s cdp2_a_c_s1_q" stood
+# here. There is no contact. Notes, Ambiguity 356.)
 M 7791,6390 y6953 w=12               # x 7785-7797 (tc2's M 7791,6250 y6400 w=18 on south); ends on the pad
 P 7773,6936:7808,6970                # end pad (7790,6953)
 C 7790,6953 s=20x20
