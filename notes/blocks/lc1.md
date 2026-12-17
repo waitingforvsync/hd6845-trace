@@ -13,7 +13,7 @@ package and by `eof`, `busl`, `urch`, `tla`, `lc2`'s cell copy, and this package
 one** (Not done). This package's own: gate column W (x 4750-5100, y 6940-8067: eight gates, 17 transistors) and
 where its wires go, gate E1 of cluster E (2 transistors), latch D's upper unit (5 transistors, a copy of
 `tl1_ub`; the lower unit is `lc2`'s), the supply metals of run 3 and `lc3_w9299`'s source side (one net with
-`busl_y7432`). **Run 4 re-read the three thin metals that were drawn plain over boxes (R41, R35(a)) and the
+`lc3_w9299`). **Run 4 re-read the three thin metals that were drawn plain over boxes (R41, R35(a)) and the
 copy's load tie (R35(b), R46)**: T1 (`lc1_w7170`) and the thin metals of `lc1_w7862` and `lc1_w7928` stay plain
 metal, each with its two edge lines read row by row and no pad and no hole; T1 does not step at y 7380 (redrawn
 straight, geometry only); **the load tie of latch D's upper unit is drawn firm at its own place, so
@@ -226,11 +226,11 @@ east rail x 6015-6063). Edge lines x 5881.5 / 5935.5 at y 6780, 7090 and 7495 in
   shots and the clean shot), no hole on `tools/tl5_tracks.py h 7519 5760 6060`. The strap's ends: edge lines
   x 5752 and x 6065 (`px.py row 7535`).
 
-### C. `lc3_w9299`'s source side: one net with `busl_y7432` (x 5370-6450, y 7410-8067), traced
+### C. `lc3_w9299`'s source side: one net with `busl_y7432` (old name) (x 5370-6450, y 7410-8067), traced
 
 `lc2`'s row 4 metal (`M 5430,8067 y8303 ...`: the upper input of `lc3`'s inverter pair, `lc2_w9079` = NOT
 `lc3_w9299`, and a gate of `lc2`'s AND-OR-INVERT `lc2_w9125`) was a port "north into lc1" with nothing drawn
-beyond, and `busl`'s row `busl_y7432` a port "on west ... to a pad (5536,7432) with a metal from the west (lc1's
+beyond, and `busl`'s row `lc3_w9299` a port "on west ... to a pad (5536,7432) with a metal from the west (lc1's
 ground; not drawn)". They are the two ends of one wire:
 
 - **The thin metal** `M 5549,7434 x5387 y8041 x5430 y8067 w=14`: from `lc2`'s metal at x 5423-5436 (`px.py row
@@ -259,7 +259,7 @@ ground; not drawn)". They are the two ends of one wire:
   through (`c3_x5836.png`, `c3_x5973.png`, 4.5x, four shots; `tools/bd1_audit.py`'s patch (5973,7437) is the
   row's cream south edge, as on the whole row at y 7435). The others from `c2_row_w.png`, `c2_row_e.png`.
 
-`@alias lc3_w9299 busl_y7432`. `tools/sameconn.py HEAD` (every trace file) before the commit: the two names on
+`@alias lc3_w9299 busl_y7432` (old name). `tools/sameconn.py HEAD` (every trace file) before the commit: the two names on
 one net, the two gates it feeds renamed with it, nothing else (2,450 -> 2,449 nets). **What it gives**: the
 select of `lc2`'s AND-OR-INVERT (`lc2_w9125` chooses between the ripple counter's fourth and fifth outputs by
 `lc3_w9299` and its inverse) comes from east of the left bus field: `busl`'s row y 7256 runs on east of x 7600
@@ -431,7 +431,7 @@ stops.
 | `vss` | M | x 4842-4890 at y 6350; x 4928-4980 at y 8067 | - | rail 2; its arm north is `tl4`'s leg RC (run 3: drawn from y 6350) |
 | `vss` | M | x 5884-5932 at y 6350 | - | the west leg of `tl6`'s wide ground metal, south into the strap of cluster E's VSS rails (run 3) |
 | `lc3_w9299` | M | x 5423-5437 at y 8067 | ? | `lc2`'s row 4 metal; north to the end pad (5537,7432) of the row y 7431 (run 3, piece C) |
-| `lc3_w9299` | P | (6450, 7421-7441) | in | the row y 7431, onto `busl`'s piece qb (`busl_y7432`): one net (run 3, piece C) |
+| `lc3_w9299` | P | (6450, 7421-7441) | in | the row y 7431, onto `busl`'s piece qb (`busl_y7432` (old name)): one net (run 3, piece C) |
 | `vcc` | M | x 5840-5892 at y 8067 | - | cluster E's VCC rail (its top is at y 7682), runs on south |
 | `vss` | M | x 6015-6063 at y 8067 | - | cluster E's east VSS rail, runs on south; its top is the strap y 7518-7566 (run 3) |
 | `lc_step` | P | (5012-5030, 6890) | out | joins `ur`'s poly, which ends at (5012,6900) |
@@ -769,9 +769,9 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
   at (6212,8128) and the metal runs on through it, south and east along y 8250-8268; `rst_c` ends on
   the pad (6254,8214) and is latch C's (and B's) clear; **latch D's data is `lc1_w7780`**. `lc1_w7170`'s
   metal T1 runs on to a pad (5232,8214) and a row west to a track down `lc2`'s west cluster: it is
-  `lc2_w8474`, the clear of `lc2`'s counter. `lc1_w7990` drives `lc2`'s gate 9, whose output metal
+  `lc1_w7170`, the clear of `lc2`'s counter. `lc1_w7990` drives `lc2`'s gate 9, whose output metal
   re-enters at x 5118-5136 and runs far north. Wires crossing y 8067 with no port here: `clk_lc`
-  (x 6159-6177), `lc2_w8083` (poly x 6401-6415), `lc2_w8474` (x 6332-6350), `rst_ck` (
+  (x 6159-6177), `lc1_w7928` (poly x 6401-6415), `lc1_w7170` (x 6332-6350), `rst_ck` (
   x 6422-6440), `lc1_w7733` (x 5508-5524), `tl4_w4068` (thin metal x 5967-5981), row 4's metal
   (x 5422-5438). Geometry: in the `tl1_ub` instance the pad of `lc1_w7862` has its hole at (6105,8265)
   against (6115,8272) drawn.
@@ -780,9 +780,9 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
 
 - Ports, `lc1_w7780` P (6450, 7772-7788) "seen to x 6710" (`eof` run 5): the row ends on a pad with a
   contact (6815,7778), whose metal goes south (drawn by nobody). The poly one track down at
-  (6450, 7812-7832) is another net: row 3 of `eof`'s gate `g7700` (`eof_w7777`).
+  (6450, 7812-7832) is another net: row 3 of `eof`'s gate `g7700` (`lc1_w7170`).
 - That poly runs on west inside this strip to a pad with a contact (6339,7824), whose metal x 6333-6349
-  goes south onto `lc2`'s metal of `lc2_w8474`: drawn by `eofw` (`trace/eofw.txt`, wire 3). So the gate
+  goes south onto `lc2`'s metal of `lc1_w7170`: drawn by `eofw` (`trace/eofw.txt`, wire 3). So the gate
   on `rst_ck`'s tap row is one more load of `lc1_w7170`.
 - **The wire this block called w7908, latch D's enable, is the gate line of `tc2`'s latch** (and that net is `ck_out`: `tl4` runs 11-12) (`eofw`: a metal
   staircase from `lc2`'s end (6450,8259) to a T (7273,8710), north to row 2 of `eof`'s gate and on to
@@ -811,7 +811,7 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
 ## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
 
 - "Left: the rows y 6953 and 7040" and "the north-east one (x - y = -1306 ...) is not followed": both rows are drawn by `busl` (y 7041: piece `gd`; y 6954 with the north-east diagonal: piece `ha`, the wire the wire `tl5` called w3461 = `rc_eq_r7`).
-- New for the band, undrawn: a thin metal along y 6849 from a pad (5668,6846) west over the three diagonals to about x 5339, and the poly row from that pad east to `busl`'s pad (6146,6847) (`cdp2_w6845`'s west end); the poly row west of the pad (6189,6716) (`cdp2_w6845`).
+- New for the band, undrawn: a thin metal along y 6849 from a pad (5668,6846) west over the three diagonals to about x 5339, and the poly row from that pad east to `busl`'s pad (6146,6847) (`rst_b`'s west end); the poly row west of the pad (6189,6716) (`rst_b`).
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 75-80, 2026-11-30)
 
@@ -853,8 +853,8 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
   control pad (5300,7520); chip 2's stripped shot decides nothing there: trap 15).
 - The Corrections line "New for the band, undrawn: a thin metal along y 6849 from a pad (5668,6846) west over the
   three diagonals to about x 5339, and the poly row from that pad east to `busl`'s pad (6146,6847)": drawn by `eof`
-  run 81; the net is `rst_cnt` (as the correction after `busl` run 19 said), not `cdp2_w6845`. Still undrawn in the
-  band: the row y 6716 west of `busl`'s pad (6189,6716) (`cdp2_w6845`), the metal x 5713 north of y 6900 (`rst_c`'s
+  run 81; the net is `rst_cnt` (as the correction after `busl` run 19 said), not `rst_b`. Still undrawn in the
+  band: the row y 6716 west of `busl`'s pad (6189,6716) (`rst_b`), the metal x 5713 north of y 6900 (`rst_c`'s
   branch), the wide metal x 5887-5930.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
@@ -866,7 +866,7 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
 
 - `ports.d/lc1.txt`, `rst_b` M (5288-5310, 6900), "followed to y 6720, where it turns east": it is a T, not a
   turn (`eof` run 120, review round 141): the thin metal y 6717 runs both ways from (5300,6717), west to `ur`'s
-  `sl_gab` and east to `busl`'s end pad (6189,6716) of `cdp2_w6845`. All three are `rst_b`. The ports note is
+  `sl_gab` (old name) and east to `busl`'s end pad (6189,6716) of `cdp2_w6845`. All three are `rst_b`. The ports note is
   corrected.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)

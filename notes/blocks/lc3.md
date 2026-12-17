@@ -79,7 +79,7 @@ this one among them; `notes/blocks/lc2.md`, "Run 12".)
   without metal at y 9215-9233 is the pad's ring, as at the other pads: round 1 agreed).
 - **Track B'** (x 5378-5394, `lc2`'s staircase line `lc2_w8907`): from `lc2` through the pad (5386,9735) of the
   clear row (`tools/textmap.py 5366 9706 5418 9760 3`) to its END pad (5386,9990) (stage B0's section).
-- **Track A'** (x 5422-5438, `lc1_w7170`, `lc2`'s staircase line `lc2_w8474`): from `lc2` through the pad
+- **Track A'** (x 5422-5438, `lc1_w7170`, `lc2`'s staircase line `lc2_w8474` (old name)): from `lc2` through the pad
   (5430,9298) of K4's row and **a second pad (5428,9428)** (`textmap.py 5404 9404 5456 9452 3`: a contact), whose
   poly leaves east along y 9418-9440 (read: it is the lower inverter's output row; not drawn yet), to its END pad
   (5428,10080) on stage B0's row.
@@ -161,7 +161,7 @@ the cell's four equations, with `lc3_w9947` as the clock.
 
 - `lc1_w7170` = NOT `rst_c`. The lower inverter's output row (y 9418-9440) runs west from its box under the
   tracks x 5509-5527 and x 5465-5481 (no pad on either; both metals whole) to the second pad (5428,9428) of track
-  A' (`gp_*.png`, 4x, three shots). Track A' is `lc1_w7170` (`lc2`'s staircase line `lc2_w8474`): **this inverter
+  A' (`gp_*.png`, 4x, three shots). Track A' is `lc1_w7170` (`lc2`'s staircase line `lc2_w8474` (old name)): **this inverter
   is the driver of `lc1_w7170`** (`eof`'s task (f)), the line that gates the slaves of all five counter stages,
   whose inverse `lc2_w8907` clears their masters and whose other inverse is `rcs_x1`. Its input `rst_c`: the
   metal x 5549-5571 runs south from the pad (5560,9470) to an END pad (5558,9882); the pad's poly is crossing row
@@ -176,7 +176,7 @@ the cell's four equations, with `lc3_w9947` as the clock.
   `lc2_w9125`'s own poly (x 5922-5944 from `lc2`) runs south to y 9537 and east along y 9526-9548, under the first
   metal of the corner bundle from x 6070 (`xp2.png`, 4x, three shots), and leaves east.
 
-Equations on main: `lc3_w9432 = NOT rst_c` and `lc2_w9079 = NOT lc3_w9299` now print as `lc1_w7170 = NOT
+Equations on main: `lc3_w9432 (old name) = NOT rst_c` and `lc2_w9079 = NOT lc3_w9299` now print as `lc1_w7170 = NOT
 rst_c` and `lc2_w9079 = NOT lc3_w9299` (**outputs identified; no logic changed**, no transistor added or
 removed: `tools/sameconn.py 74d0d5a` lists only the three name joins and their consequences). Stage B0's four
 equations keep the name `lc3_w9947` for its clock (the wire `lc2` called x6432 is its alias).
@@ -206,7 +206,7 @@ in from the east edge.
 | `lc3_w9947` | (6430,9233) | y 9410 to x 6386 | 9669 | 6212 | (6211,9948): row 9, **stage B0's clock** |
 | `rst_c` (the fifth line) | (6450,9455) | to x 6429 | 9712 | 6299 | (6298,9884): row 8, the lower inverter's input |
 | `lc3_e9756` | (6450,9756) | - | - | 6342 | none |
-| `lc3_e9798` | (6450,9798) | - | - | 6428 | none |
+| `lc2_w9125` | (6450,9798) | - | - | 6428 | none |
 
 The metal runs on through each of the two pads (`xp1.png`, 4x: metal north and south of both), so
 the wire `lc2` called x6432/`lc3_w9947` and `rst_c` also leave south. The vacated track positions north of each step read as
@@ -381,7 +381,7 @@ x 5612-5640.
 ## Ports
 
 `ports.d/lc3.txt` has every port with its place. Gate pair: inputs `rst_c` (metal x 5560, south edge y 9520)
-and `lc3_w9299` (metal x 5560, north edge y 9255); outputs `lc3_w9432`, `lc2_w9079` (poly rows at x 5540); `vss`
+and `lc3_w9299` (metal x 5560, north edge y 9255); outputs `lc1_w7170`, `lc2_w9079` (poly rows at x 5540); `vss`
 (x 5665-5712), `vcc` (wide metal x 5840-5890, named from the loads). Counter stages: the joins to `lc2` at
 y 9180-9256 and to `eof`'s `ff3` (track C at y 9970-9990, track B) are made by overlapping metal; stage B0's
 clock and the clear cross the field east to their pads; the wires that leave the strip east (x 6450) and south
@@ -390,7 +390,7 @@ clock and the clear cross the field east to their pads; the wires that leave the
 ## Gate pair at 6x (2026-11-18, claude-opus)
 
 Drawn as one cell `lc3_inv` (the lower gate) and its mirror about y 9384.5. Extraction
-(4 transistors): `lc3_w9432 = NOT rst_c`, `lc2_w9079 = NOT lc3_w9299`;
+(4 transistors): `lc1_w7170 = NOT rst_c`, `lc2_w9079 = NOT lc3_w9299`;
 `unsure.py --equations`: both FIRM after review round 1 (0 `?` items).
 
 Review round 1 fixes (checked by the tracer at 5x, metal | metal1 | acid1b | acid, `fix1.png`
@@ -459,7 +459,7 @@ True after run 3 (2026-12-12). **The strip is traced; nothing here is ready to b
 in `trace/lc3.txt`; `tools/openports.py --prefix lc3`: no open end.
 
 1. Not this package's: `lc3_w9299`'s driver (the select of the counter's fourth or fifth output) lies east of
-   x 7930 in `cdp2` (`lc1`: `lc3_w9299` = `busl_y7432`); the wires drawn to the strip's east and south edges are
+   x 7930 in `cdp2` (`lc1`: `lc3_w9299` = `busl_y7432` (old name)); the wires drawn to the strip's east and south edges are
    followed by `busl`, `bl0` and `eof` (the Corrections sections below); the wide VCC metal south of y 10600 is
    `busl`'s piece `va`.
 2. Standing notes on stage B0, as at the cell (`lc2`'s Ambiguities 14 and 16 (b)): what lies under the ringed box at
@@ -657,7 +657,7 @@ Round 6: no findings that change a connection.
 - From `lc2`: the metal x 5626 is `eof_w16213` (latch B's data); `clk_w` runs north through `lc2` and latch B
   into `lc1` with no contact found; `lc3_w9299`'s metal x 5560 passes through the pad (5560,9166) of
   `lc2`'s gate row 4 and on north into `lc1`. `lc3`'s shapes start at y 9255: the joins are made by
-  `lc2`'s items drawn to y 9256. `lc2_w9185` (x 5924-5940) enters at y 9233 and runs to about y 9540,
+  `lc2`'s items drawn to y 9256. `lc2_w9125` (x 5924-5940) enters at y 9233 and runs to about y 9540,
   then east along y 9525-9545 (undrawn here). At y 9233: `lc2_w9034` (x 5255), `lc2_w9210` (x 5342),
   `lc2_w9079` (x 5518) and the rails have ports in `ports.d/lc2.txt`; the stack under the east rail at
   y 9160-9300 has its top gate in `lc2` (`lc2_w9034`, node `lc2_w9171`), its second gate and load here.
@@ -674,13 +674,13 @@ Round 6: no findings that change a connection.
 
 - Line 1 of the nine metals at y 10400 (x 6082) **is `rst_a`** (`eof` run 9; renamed by the refresh
   of 2026-11-19).
-- `lc3_e9798`, "a metal from the east" at (6450,9798) (`ports.d/lc3.txt`): the metal runs east only to
+- `lc2_w9125`, "a metal from the east" at (6450,9798) (`ports.d/lc3.txt`): the metal runs east only to
   x about 6515 and turns north there on a track x 6514 (followed to y 9532, end not read;
   `tools/follow.py 6480 9798 E --gap 16`). It does not touch `rcs_e4`'s metal x 6552-6564 (`busl`, run 3).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, fourth batch)
 
-- The fifth corner-bundle line ("comes from a metal that enters from the east at (6450,9455)") is `rst_c` (`eof` run 13, piece `rc`); the ripple counter's clock comes from `lc3_w9947` (piece `ck5`). The lines 2 and 3 of the nine that leave south are `res_b` and `lpstb_b`, the first is `rst_a` (`eof` runs 10-11). `lc3_e9756` and `lc3_e9798` are still not followed east of x 6450 (R26).
+- The fifth corner-bundle line ("comes from a metal that enters from the east at (6450,9455)") is `rst_c` (`eof` run 13, piece `rc`); the ripple counter's clock comes from `lc3_w9947` (piece `ck5`). The lines 2 and 3 of the nine that leave south are `res_b` and `lpstb_b`, the first is `rst_a` (`eof` runs 10-11). `lc3_e9756` and `lc2_w9125` are still not followed east of x 6450 (R26).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
@@ -696,7 +696,7 @@ Round 6: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `busl` runs 17-18, 2026-11-24)
 
-- `lc3_e9798` and `lc3_e9756` (metals that turn south on x 6428 / x 6342, "east ends not followed"): `lc3_e9798`
+- `lc2_w9125` and `lc3_e9756` (metals that turn south on x 6428 / x 6342, "east ends not followed"): `lc2_w9125`
   comes from the end pad (6514,9535) of `lc2_w9125`'s own poly (the row `lc3` draws to its port (6450,9537)), by a
   metal south on x 6514 over six poly rows without a tap and west along y 9798: one net with `lc2_w9125`, the
   stage-select gate's output (`busl` run 17, piece `qc`; the wire firm, the name resting on `lc2`'s Ambiguity 8).
@@ -755,6 +755,6 @@ on claude-opus, and on Fable in round 5. The inventory below was read at 0.62x a
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- `lc3_w9299`'s source (line 461, item 1; line 699; "north, not followed"): the row `busl_y7432` (`lc1` run 3), driven by R10's bit 5; `lc3_e9756` is R10's bit 6
+- `lc3_w9299`'s source (line 461, item 1; line 699; "north, not followed"): the row `busl_y7432` (old name) (`lc1` run 3), driven by R10's bit 5; `lc3_e9756` is R10's bit 6
   (`cdp2`, 2026-12-17). So the blink bits choose: `lc2_w9125` takes the ripple counter's fourth or fifth output by R10 bit 5.
 - Stage E4 (a copy of `lc2_ff`): the cell has no uncertain item since `lc2` run 12; K3's load is 51/29, not 70/32. `lc3_w9644`, `lc3_w9696`, `lc3_w9774` are firm.

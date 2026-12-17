@@ -431,5 +431,5 @@ traced.
   stands. The lobe `M 3105,10984:3178,11022` runs into the chain poly's north edge without a contact.
 - Geometry (not edited; `ur`'s review round 4): rail A is drawn from y 10900 at x 2955-3003, where no metal lies north of y ~11003; rail B is drawn at
   x 3112-3148, its metal down to y ~11035 is x 3088-3135; rail H (x 4259-4301) is not drawn, its top is the west end of `ur`'s band y 10945-10997.
-- Undrawn: the gate group x 4200-4720, y 11040-11260 (contacts about (4665,11065), (4662,11130)); row `larr` (continue), group (4). `sl_gab`'s
+- Undrawn: the gate group x 4200-4720, y 11040-11260 (contacts about (4665,11065), (4662,11130)); row `larr` (continue), group (4). `rst_b`'s
   pull-down column x 4245-4500, y 8656-10950, partly in this region, is `ur`'s.

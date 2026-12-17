@@ -368,7 +368,7 @@ P 10660,3340:10694,3364                # pad on the upper line
 P 8285,3351 x10692 w=22                # upper line (cdp1_b5_a): west to meet tc1's poly (its output cdp1_b5_a, drawn to x 8290)
 C 10634,3396 s=24x26
 P 10612,3384:10652,3410                # pad on the lower line
-P 8285,3396 x10650 w=22                # lower line (= r9_b0_q): west to meet tc1's poly (its input tc1_a, drawn to x 8290)
+P 8285,3396 x10650 w=22                # lower line (= r9_b0_q): west to meet tc1's poly (its input r9_b0_q, drawn to x 8290)
 N P 8345,3351 cdp1_b5_a
 N P 8345,3396 r9_b0_q
 
@@ -561,8 +561,8 @@ N M 10503,5690 cdp1_s5_mfloat
 # =====================================================================================
 # The slice-0 column below R8's row (x 8300-8650, y 3440-3790): two gates on R8's bits 0 and 1 (run of 2026-12-17,
 # piece g0). They stand in one column with trace/shm.txt's three gates (y 3770-4280) and are of the same build.
-#   tc1_ns2 = NOT r8_b0_q                   gate g1
-#   tc1_w1  = NOR(tc1_ns2, r8_b1_q)         gate g2:  bit 0 AND NOT bit 1
+#   r8_b0_q_n = NOT r8_b0_q                   gate g1
+#   tc1_w1  = NOR(r8_b0_q_n, r8_b1_q)         gate g2:  bit 0 AND NOT bit 1
 # =====================================================================================
 # the two rails, between this file's pieces above and shm's and eof's below
 M 8440,3425 y3760 w=52                 # VSS: the rail steps east at y 3440
@@ -589,7 +589,7 @@ D 8594,3512:8643,3576
 C 8616,3543 s=26x34
 D 8354,3549:8403,3586                  # west end of the band
 B 8354,3551:8391,3588                  # output box
-P 8290,3558:8387,3582                  # tc1_ns2: west to tc1's row,
+P 8290,3558:8387,3582                  # r8_b0_q_n: west to tc1's row,
 P 8308,3558:8333,3667                  #   and south, under r8_b0_q's metal without a contact,
 P 8308,3645:8421,3667                  #   east as g2's upper gate
 # --- g2

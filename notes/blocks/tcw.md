@@ -545,7 +545,7 @@ strips between the rails as runs of `d`), then one view of both stripped shots a
 Two poly rows enter this region from `tc1` at x 6750: y 4385-4405 (`tc1_x1_u`, seen to about
 x 6445, passing under the ground rail x 6505-6560, not checked for a channel there) and
 y 4428-4448 (`ck_a`, ending on a pad with a contact at (6620,4436); metal south along
-x 6621). `tc1_ns2` comes down a poly under the supply rail's edge at x 6725-6740. These are
+x 6621). `r8_b0_q_n` comes down a poly under the supply rail's edge at x 6725-6740. These are
 this block's to follow.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)

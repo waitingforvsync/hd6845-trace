@@ -15,7 +15,7 @@ Trace: `trace/bd1.txt` (`@requires sel`, `@requires bd3`). Coordinates are metal
   since drawn by `eof`), the gate column at y 15850-16125 (run 5) and 16280-16900 (run 4), and the
   lower ends of several channel lines. See Not done.
 - Tracks k7, k8, k9, k11, k15 are traced from the north edge to their first contact (k8: as
-  far as it runs straight); `rst_lat` and `bd1_k` are followed through the channel.
+  far as it runs straight); `rst_lat` and `bd1_n2` are followed through the channel.
 - **Run 4 (2026-11-28): the gate column y 16340-16815 is traced** (11 transistors): a second copy of
   the latch on R4's match, 955 px south of it, on **R0-half's match** (`h_eq_r0half`), enabled by
   `ck_out` and cleared by `rst_a`; its upper node's wire is followed 4,900 px to `eof`'s wire
@@ -62,7 +62,7 @@ and is the quickest check.
 | Inverter pair on X | x 13765-14050, y 15120-15350 | two inverters, one ground contact between them (13838,15237) |
 | Inverter A | x 13860-14045, y 15385-15512 | `bd1_an` = NOT `rc_eq_r4`; pull-down east of the rail (gate P4), load block x 13936-13992 |
 | Latch, upper half | x 13700-14050, y 15468-15690 | node `bd1_n1`; pull-downs under the rail (P2, P3, G4), load block x 13938-13992, y 15523-15608 |
-| Pull-down of `bd1_k` | x 13773-13804, y 15634-15730 | strip under `bd1_an`'s metal, gate = `rst_a` |
+| Pull-down of `bd1_n2` | x 13773-13804, y 15634-15730 | strip under `bd1_an`'s metal, gate = `rst_a` |
 | Latch, lower half | x 13797-13990, y 15705-15852 | node `bd1_n2`; pull-downs G5, G6 under the rail and a third (gate `bd1_n1`) east of it |
 | (not traced) | x 13876-13995, y 15640-15705 | N2's load and the driver of `bd1_q` |
 | Latch on R0's match (run 5) | x 13740-14055, y 15860-16135 | pass transistor on `ck_out` (pad (13713,15931), an L-shaped gate), storage node `h_eq_r0_q`, inverter (G1 under the rail, load at x 13954-13991), hold device (a plate tied to the rail by the contact (13870,15900)); the load's plate runs south as gate G2 of X's driver |
@@ -131,7 +131,7 @@ rst_lat = NOT rst_a_n       lower inverter, gate bar y 15271-15291
   (13629,15673): a poly goes east into the gate column along y 15671, crosses a 30 px
   wide diffusion strip (x 13772-13802, lying under the metal line on x 13782) and ends
   at x 13805 (5x view): so g is the **gate** of a small transistor there (the pull-down of
-  `bd1_k`, next section), not an output.
+  `bd1_n2`, next section), not an output.
   Bottom end, (13629,16150): the line ducks under X's horizontal metal in poly to a pad
   with a second contact, (13629,16235). From that pad the gate poly of X's driver runs
   east, and a metal runs south on x 13630 to a contact at (13631,16758); poly east
@@ -166,7 +166,7 @@ the latched R0 match gated off by the reset: clock-like after all, once per scan
 bd1_an = NOT rc_eq_r4
 bd1_n1 = NOT( rc_eq_r4 . rst_lat  +  bd1_q )                     upper half, complete
 bd1_n2 : pull-downs  bd1_an . rst_lat  +  bd1_n1  to vss       lower half; its load is not traced
-bd1_k  : pull-down  rst_a  to vss (source connection uncertain; its load is not in view)
+bd1_n2  : pull-down  rst_a  to vss (source connection uncertain; its load is not in view)
 ```
 
 Under the ground rail one diffusion column carries, top to bottom: vss contact (13832,15461),
@@ -216,7 +216,7 @@ gate P2 (y 15488-15508, `rc_eq_r4`), a strip 18 px tall with no contact, gate P3
 - **`rst_a`'s transistor.** The poly along y 15671 crosses a diffusion strip x 13773-13804
   that lies under `bd1_an`'s metal without touching it (31/20) and ends at x 13805. Below
   the gate the strip has a buried contact (13768-13792, 15699-15733) to a poly that goes west
-  along y 15713 to a contact at (13674,15715): `bd1_k`, a metal line on x 13674 south to a
+  along y 15713 to a contact at (13674,15715): `bd1_n2`, a metal line on x 13674 south to a
   contact at (13674,15973). Above the gate the strip is a closed box (y 15634-15660) with
   no contact; it is read as joined to the ground diffusion under the rail through the gap
   between the two metals (`?`, Ambiguities).
@@ -261,8 +261,8 @@ positions therefore carry other nets than at the top edge:
 |---|---|---|
 | x 13435 | h_eq_r0, then **rst_lat** | k7 to (13432,15888). A new line starts at contact (13432,15955) and runs south (scan: to y 16769, lower end not traced): it is `rst_lat`, see below |
 | x 13478 | h_eq_r1 | from the jog south |
-| x 13521 | hc2, then **rst_lat**, then **bd1_k** | k9 to (13520,15390). Break. (13520,15458) to (13520,15931): `rst_lat`. Break. (13522,15999) south (scan: to y 16273, lower end not traced; a further piece y 16445-16805 is wr_r3's): `bd1_k` |
-| x 13674 | bd1_k | (13674,15715) to (13674,15975) |
+| x 13521 | hc2, then **rst_lat**, then **bd1_n2** | k9 to (13520,15390). Break. (13520,15458) to (13520,15931): `rst_lat`. Break. (13522,15999) south (scan: to y 16273, lower end not traced; a further piece y 16445-16805 is wr_r3's): `bd1_n2` |
+| x 13674 | bd1_n2 | (13674,15715) to (13674,15975) |
 
 **Where `rst_lat` goes** (all traced except the last line's lower end): contact (13695,15325),
 metal to (13700,15452); one arm south on x 13716 to the latch's gates P3 and G5; the other
@@ -270,7 +270,7 @@ arm contact (13655,15453), poly west, contact (13520,15458), metal south on x 13
 contact (13520,15931), poly pad with a tail west along y 15959 under k8's line, contact
 (13432,15955), metal south on x 13435 towards y 16769.
 
-**Where `bd1_k` goes**: contact (13674,15975), poly west along y 15997 under `rst_a`'s and
+**Where `bd1_n2` goes**: contact (13674,15975), poly west along y 15997 under `rst_a`'s and
 X's lines, contact (13522,15999), metal south on x 13521 to about y 16273.
 
 ## Ports
@@ -292,7 +292,7 @@ X's lines, contact (13522,15999), metal south on x 13521 to about y 16273.
 | hc2 | metal | 13478,14700 (north) | ? | track k9; ends at contact (13520,15390) |
 | hc2 | poly | 13035,15497 (west) | ? | k9's poly, into the mid-right array (`?`: route from the first run) |
 | rst_lat | metal | 13435,16769 (drawn to there) | out | NOT X going south on k8's position; lower end not traced |
-| bd1_k | metal | 13521,16273 (drawn to there) | ? | going south on k10's position; lower end not traced |
+| bd1_n2 | metal | 13521,16273 (drawn to there) | ? | going south on k10's position; lower end not traced |
 | wr_r4 | metal | 13521,14700 (north) | out | track k10 |
 | hc1 | metal | 13565,14700 (north) | ? | track k11; jogs to x 13608 at y 15005, ends at a contact at (13609,15608), poly west then diagonally down-left to counter row r17's n1 (drawn by `hcj`) |
 | wr_r2 | metal | 13608,14700 (north) | out | track k12 |
@@ -306,7 +306,7 @@ X's lines, contact (13522,15999), metal south on x 13521 to about y 16273.
 | wr_r8 | poly | 12985,17125 (west) | out | goes on west below the array's bottom row |
 | rst_a_n | metal | 13672,16610 (drawn to there) | out | line X; trunks.txt draws it from y 16600 south. Not labelled in trunks.txt: it reaches inrow's `rst_a_n` |
 | rst_a_n | metal | 13926,15917 | - | from the driver's node north to a contact on a diffusion box, the east end of the latch's hold device (run 5; inside the block) |
-| rst_a | poly | 13805,15671 | - | ends as the gate of `bd1_k`'s pull-down (inside the block) |
+| rst_a | poly | 13805,15671 | - | ends as the gate of `bd1_n2`'s pull-down (inside the block) |
 | rst_a | poly | 13480,17150 (south) | in (believed) | X = NOT g; g has no driver in this region. Seen to y 17145, going south |
 | bd1_q | poly | 13996,15640 | in (believed) | east end of the band y 15630-15650; driver not traced (believed `bd1_n2`) |
 | bd1_n2 | diffusion | 13930,15705 | ? | N2's arm east of the rail, continuing north to its load (not traced) |
@@ -358,13 +358,13 @@ X's lines, contact (13522,15999), metal south on x 13521 to about y 16273.
   The poly arm's shape is not resolved. Other reading: the block is a pull-up driven from
   the line's other end; nothing was seen that would drive it. Working assumption: tied
   (drawn `?`). To settle: follow the poly from the pad at (13957,15740).
-- **Source of `bd1_k`'s pull-down** (13800-13830, 15634-15650). The strip segment above
+- **Source of `bd1_n2`'s pull-down** (13800-13830, 15634-15650). The strip segment above
   `rst_a`'s gate has no contact (metal 19 px wide there, no ring, `acid1b` smooth). In the
   28 px gap between `bd1_an`'s metal and the rail, at y 15634-15650 the colour map shows
   khaki with a dark blob and no green strip, as at the strip between P2 and P3 where
   diffusion certainly crosses the same gap; from y 15652 down the green strip of open field
   appears. So the segment is read as joined to the ground diffusion (drawn `?D`). If it is
-  not, the device is only a capacitor between `rst_a` and `bd1_k`.
+  not, the device is only a capacitor between `rst_a` and `bd1_n2`.
 - **The dead-end poly on N1's west buried contact** (13749-13799, 15575-15597). Poly in
   the open, 24 x 27, with nothing leaving it (three shots at 6x). A C-shaped outline round
   it reaches up to P3's lower edge at (13768,15560); P3 is `rst_lat`, an inverter output,
@@ -411,7 +411,7 @@ Channel:
 
 - Lower ends, all in or near the diagonals at y 16560-16900: k4 (x 13304, past y 16700),
   k8 (x 13478; scan: metal to y 16594, break, to y 16797), `rst_lat` on x 13435 (to y 16769),
-  `bd1_k` on x 13521 (to y 16273). Scan of x 13435 also shows metal at y 16812-16836 and
+  `bd1_n2` on x 13521 (to y 16273). Scan of x 13435 also shows metal at y 16812-16836 and
   16899-16964.
 - k11's poly from (13609,15608). (k7's poly, `h_eq_r0`, ends on the buried contact of the pass transistor's
   land: run 5.) (k5's poly, `h_eq_r0half`, is the data of the lower latch: run 4.)
@@ -456,7 +456,7 @@ Not traced then; these were observations to start from (views `g1a/g1m/g1o/g1b`,
 - Below, y 15960-16050: a stack of three or four horizontal poly fingers across the rail's
   diffusion column (x 13790-13878): the latch's inverters. East of it a load block
   x 13945-13990 and the VCC land x 14000-14050 with a contact (14020,16025).
-- `bd1_k` arrives at the contact (13674,15973) west of the group.
+- `bd1_n2` arrives at the contact (13674,15973) west of the group.
 
 What to settle first when this is traced: whether `ck_out`'s poly and the VSS-tied bar are
 two pieces (they must be: one is a clock, the other is at VSS, yet at 5.6x they touch at
@@ -481,7 +481,7 @@ x 13806), which means a gap of field or a diffusion edge is being misread there.
   ties): a transparent latch of R4's match, open while `rst_lat` is high.
 - Not done, "the features of the two chips do not line up within 10 px there": they do. The clean shot
   is inverted as a whole in that open group (tracing guide, trap 28; R42).
-- Ambiguities, "Source of `bd1_k`'s pull-down": one reading is excluded: the strip's top segment is not
+- Ambiguities, "Source of `bd1_n2`'s pull-down": one reading is excluded: the strip's top segment is not
   joined to N1 from above (pink field under `bd1_an`'s metal at x 13770-13800, y 15602-15630 in the
   clean shot). Whether it reaches the ground diffusion is as open as before.
 - Trace: the band `P 13896,15630:13996,15650` ends at x 13993, not 13996 (`eof`'s review round 9; field
@@ -491,14 +491,14 @@ x 13806), which means a gap of field or a diffusion edge is being misread there.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
-- Logic ("`bd1_k` : pull-down `rst_a` to vss (source connection uncertain; its load is not in view)";
-  "`rst_a`'s transistor ... `bd1_k`, a metal line on x 13674"), Inventory ("Pull-down of `bd1_k`") and
-  Ambiguities ("Source of `bd1_k`'s pull-down ... If it is not, the device is only a capacitor"): the
-  strip is **N2's third pull-down, and `bd1_k` is `bd1_n2`, the latch's output** (`eof` run 8, piece
+- Logic ("`bd1_n2` : pull-down `rst_a` to vss (source connection uncertain; its load is not in view)";
+  "`rst_a`'s transistor ... `bd1_n2`, a metal line on x 13674"), Inventory ("Pull-down of `bd1_n2`") and
+  Ambiguities ("Source of `bd1_n2`'s pull-down ... If it is not, the device is only a capacitor"): the
+  strip is **N2's third pull-down, and `bd1_k` (old name) is `bd1_n2`, the latch's output** (`eof` run 8, piece
   `n2out`). The strip's lower segment (with the buried contact) is one diffusion with N2 through the gap
   at y 15712-15736, and its top segment reaches the ground diffusion through the gap at y 15638-15652.
   `bd1_n2` = NOT((`bd1_an` AND `rst_lat`) OR `bd1_n1` OR `rst_a`).
-- "Where `bd1_k` goes: ... metal south on x 13521 to about y 16273" and Not done ("`bd1_k` on x 13521 (to
+- "Where `bd1_n2` goes: ... metal south on x 13521 to about y 16273" and Not done ("`bd1_n2` on x 13521 (to
   y 16273)", "Lines on ... x 13565 at y 16251-16572 (scan only)"): the metal turns east at y 16264 and
   runs south on x 13564 to a pad (13562,16604); the line on x 13565 is this net (`eof`, piece `n2w`, which
   follows it 11,900 px to (6711,15000)).
@@ -533,10 +533,10 @@ the four shots of each listed spot side by side so that a list is looked at in o
    hole of 100 px2 or more is a drawn contact. Eight smaller spots (30-103 px2) with no drawn contact were looked
    at (sheets `sh1`, `sh2`): (13127,14877), (13127,15398), (13520,15895), (13178,15918), (13589,16188),
    (13618,16182), (13215,16434) are a notch or speck on a poly band's edge, a gap ring between two metals, or
-   dust, with the metal bright and unringed in both chips; (13630,15999), where `bd1_k`'s poly row passes under
+   dust, with the metal bright and unringed in both chips; (13630,15999), where `bd1_n2`'s poly row passes under
    `rst_a`'s metal, has an olive-brown band in the clean shot (150/128/52), but the clean shot's colour does not discriminate on
    this row (plain crossings at (13630,16195) and (13716,16628) are olive too; the salmon 215/159/112 forty px
-   east that this note first cited as the control is `bd1_k`'s own pad, not a crossing: corrected by review
+   east that this note first cited as the control is `bd1_n2`'s own pad, not a crossing: corrected by review
    round 1). What decides it: the band is not widened into a pad in any of the four shots, chip 2's metal shot
    shows only the row's two edge bars (y 15985-15988, y 16009-16012) as at the next crossing west, and neither
    chip has a ring: **no contact**, as drawn. Four drawn contacts had no olive hole,
@@ -988,7 +988,7 @@ the nested jogs. It took its own sample.
 **No finding changes a connection.** Two findings on wording, both confirmed and fixed (a trace comment and the
 notes; no geometry changed):
 
-1. (13630,15999): the notes' control was mislabelled (the salmon patch cited is `bd1_k`'s own pad), and the clean
+1. (13630,15999): the notes' control was mislabelled (the salmon patch cited is `bd1_n2`'s own pad), and the clean
    shot's colour does not discriminate on that row. No contact stands on the other evidence (no widening in any
    shot, edge bars only). Notes corrected.
 2. (13716,16628): the trace comment said "the same [salmon]" for the tap row under `ck_out`'s metal; the clean

@@ -66,7 +66,7 @@ not followed.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- The metal x 4420-4442 with pads (4432,8708), (4432,9186) is the gate line of `ur`'s five reset pull-downs on `sl#_q` (`sl_gab`, = `rst_b`; run 4); its top
+- The metal x 4420-4442 with pads (4432,8708), (4432,9186) is the gate line of `ur`'s five reset pull-downs on `sl#_q` (`sl_gab` (old name), = `rst_b`; run 4); its top
   end is free at y ~8656 and does not reach the pad (4420,8590). The column x 4245-4500, y 8656-10950, the diffusion under track A and the
   tongue x 4437-4580, y 8343-8540 into `lc2`'s `vss` box are drawn by `ur` (runs 4-5).
 - Geometry (not edited): inside `lc1`'s strip the six tracks of the west channel are drawn 2-7 px east of their metal (bodies at y 7400: x 4446-4460,

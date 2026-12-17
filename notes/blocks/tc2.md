@@ -203,9 +203,9 @@ the load: a poly block x 6650-6702 over the band's continuation (y 5170-5197), w
 the VCC contact box of `fld`'s lower inverter; the block's lower west corner has a tab into a
 heavy-outlined box on a widening of the band (the tie).
 
-**Believed, not traced**: with `fld`'s equations `fld_b_in` = `cnt_la_a_n` XOR `tc1_g`, and
+**Believed, not traced**: with `fld`'s equations `fld_b_in` = `rc0_q_buf_n` XOR `tc1_g`, and
 `tc1_x1` = NOT `ras_o0_sel1` (`shm`; and see AMB-020: `tcw` drives the same line), so
-`tc2_o5175` = `ras_o0_sel1` AND NOT (`cnt_la_a_n` XOR `tc1_g`) = `ras_o0_sel1` AND `tc1_i`.
+`tc2_o5175` = `ras_o0_sel1` AND NOT (`rc0_q_buf_n` XOR `tc1_g`) = `ras_o0_sel1` AND `tc1_i`.
 Where `tc2_o5175` goes (west along y 5173 past x 6400) is not followed.
 
 ### Routes (each with its ends)
@@ -1342,4 +1342,4 @@ Round 2: no findings.
 - Line 1334: the line x 8336 is not R10's bit 6 but the R2 match, so the set line `tc2_sr_s` of the latch `tc2_sr` is `h_eq_r2`
   (`cdp2`, 2026-12-17; AMB-075 resolved, marked by two `?M`). The driver of `tc2_r5718` (the cursor raster latch) and the loads of `tc2_r5589`
   and `ral_stb` east of x 8250 are `cdp2`'s piece `s0l`.
-- `cnt_la_a_n` is NOT `rc0_q_buf` (`mra` run 9).
+- `rc0_q_buf_n` is NOT `rc0_q_buf` (`mra` run 9).

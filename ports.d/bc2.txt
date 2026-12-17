@@ -26,13 +26,13 @@ bc2_e15864    P  9963,16062    out  the inverter's output: the pad at the south 
 lc2_w9079     P  7550,14611    in   bus line y 14611: busl's poly row (its port at the same place), by three pads and the leg x 9184 to the upper gate row of the W rail's first unit
 lc3_e9756     P  7550,14654    in   bus line y 14655: busl's poly row (its port at the same place), by three pads and the leg x 9141 to the pad (9140,14826) (bc2_e14955's input row) and the unit's lower gate row
 # run 4, piece w2
-lc2_w9125     P  7550,14567    in   bus line y 14568: busl's poly row (its port lc3_e9798 at the same place), by three pads and the leg x 9226 to the upper gate row of the W rail's second unit
+lc2_w9125     P  7550,14567    in   bus line y 14568: busl's poly row (its port lc2_w9125 at the same place), by three pads and the leg x 9226 to the upper gate row of the W rail's second unit
 # run 5, pieces w3 and bus4 (bc2_w15042 and bc2_w15216 have no port any more: both end on gates of bc2_w15739)
 bc2_w15739    M  9356,15975    out  the six-input NOR: its metal through the pad (9356,15955) (gate A of bc2_w16035) and on south past y 16150
 bc2_p15520    P  9160,15520    in   gate 1 of bc2_w15739: poly row from the west
 eof_w16560    P  9160,15781    in   gate 5 of bc2_w15739: poly row from the west, lengthwise under bc2_w15042's metal
 tc2_r5718     P  7550,14524    in   bus line y 14524: busl's poly row (its port at the same place), to gate 3 of bc2_w15739
-busl_x7122    P  7550,14480    in   bus line y 14481: busl's poly row (its port at the same place), to gate 2 of bc2_w15739
+cur_eq_q_n    P  7550,14480    in   bus line y 14481: busl's poly row (its port at the same place), to gate 2 of bc2_w15739
 # run 7, piece w5
 eof_w16040    M  9312,16250    in   thin metal x 9312 from the south (follower: from (9552,17868)): gate D of the gate bc2_p16067 at its pad (9313,16215), gate B of bc2_w16035 at its north end
 bc2_w16035    P  9345,16345    out  second exit: the poly row y 16336-16354 east from the pad (9270,16345)

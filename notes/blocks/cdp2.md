@@ -365,7 +365,7 @@ x 7975-8105 with a source box and rail contact (8043,7008) (ring and bright cent
   hole of a contact (`px.py pt 8116,7088,2 7988,7086,2 7662,7084,2 acid1b`: 184/165/104 and 136/148/109
   against 168/186/110 on the real pad of the same row); the boxes are 20 px, the pads of these wires
   35 px. One is `db_b6`'s metal x 8107-8121 (continuous to row C's piece at y 7395, and on north). The
-  other, x 7978-8000, is a through line, `cdp2_w6845`: north it ends on a pad (7987,6845) whose poly row
+  other, x 7978-8000, is a through line, `rst_b`: north it ends on a pad (7987,6845) whose poly row
   y 6836-6858 runs west to a pad (7335,6845), where a metal from the west ends (`follow.py 7300 6848 W`:
   to (6142,6847); not drawn); south it runs by two jogs (x 7950 from y 7388 to 8212) to the pad
   (7878,8315) in `cdp3`'s ground, an input of the gate cluster beside `cdp3`'s row A.
@@ -528,7 +528,7 @@ on a diffusion line y 5168-5184, the row-long line of `cdp1`'s rows D and E (por
 those rows are drawn; the build of the row is that of rows B's `cdp2_b_hl`.
 
 **`r10`: lines L1 and L2 on west** (wiring, no uncertain item): s2's output (L1, y 7474) turns north at x 7928 to the row
-y 7257, which is `busl`'s `busl_y7432` = `lc3_w9299`; s1's (L2, y 7517) turns north at x 7884 to the row y 7301, `busl`'s
+y 7257, which is `busl`'s `busl_y7432` (old name) = `lc3_w9299`; s1's (L2, y 7517) turns north at x 7884 to the row y 7301, `busl`'s
 `lc3_e9756`. The two supply metals they cross (VSS x 7598/7576, VCC x 7728/7750) have no contact on them. With the
 bit numbers of `notes/blocks/rde.md`: **`lc3_w9299` = R10 bit 5, `lc3_e9756` = R10 bit 6**, the datasheet's blink mode
 bits: they go to the ripple counter's tap (`lc2_w9125`) and to the NORs `bc2_w15042`, `bc2_w15216` (by `bc2_e14955`) in front
@@ -570,7 +570,7 @@ of rows B are the same as before; those of `_y`, `_ne`, `_x` are now firm.
 | `cdp2_trk_s7` | poly | line y 6000: x 8480 west to the row address units, east past x 10518 (first read as its end: wrong) to a pad (10975,6000) | `rax_o0`, `notes/blocks/rab.md` | |
 | `cdp2_trk_s1` | metal | x 8165, y 7395 going up | ? | through track of row C's s1 |
 | `rax_o4` | poly | line y 5826: x 8480 and x 10850; band at y 5730 to x 9086, then up across y 5700 at x 9080 (`?`) | unknown | not connected to row A |
-| `lc3_w9299` (R10 bit 5) | poly | x 7600, y 7246-7266, onto `busl`'s row y 7256 (`busl_y7432`) | out | output of row C's s2, line L1 (piece `r10`) |
+| `lc3_w9299` (R10 bit 5) | poly | x 7600, y 7246-7266, onto `busl`'s row y 7256 (`busl_y7432` (old name)) | out | output of row C's s2, line L1 (piece `r10`) |
 | `lc3_e9756` (R10 bit 6) | poly | x 7600, y 7290-7310, onto `busl`'s row y 7300 | out | output of row C's s1, line L2 (piece `r10`) |
 | `tc2_sr_s` = `h_eq_r2` | metal | x 8338, through row C's s1 from the pad (8332,6954) to `bw`'s pad (8340,8010) | through | no contact on the bit (piece `r70`) |
 | `cdp2_b_hl` | metal | x 8725, y 7400: ends on its load (piece `gh`) | inside | comparator's wired line: low when (believed) enable and N > register |
@@ -648,7 +648,7 @@ Run of 2026-11-20:
   a heavy outline, tan inside, no hole at the centre, metal not widened. They are read as buried
   contacts (the load's tie; the output onto the poly row) with the metal passing over, and drawn `?B`.
   The other reading (metal contacts) would put `db_b6` on the gate of a wide pull-up and the node on the
-  through line `cdp2_w6845`; the photos do not exclude it outright.
+  through line `rst_b`; the photos do not exclude it outright.
 - **The tie of `cdp2_b_hl`'s load** (the box 8690-8715, 7352-7372 at the plate's north-east corner): drawn
   `?B`. It decides that row 2 of the lower series gate is `cdp2_b_hl` (and so `cdp2_w7272`'s equation).
 
@@ -687,7 +687,7 @@ Findings:
    pass-overs, which look like these). The east box abuts the neck. Confirmed (`px.py` rows across both
    metals at the boxes and away from them; the clean shot's centres). Fixed: both contacts removed,
    both boxes drawn `?B`; the gate is `tc1_ns3` = NOT `tc2_sr_q`, and the two thin metals are no
-   longer on it (`db_b6`; the through line renamed `cdp2_w6845`).
+   longer on it (`db_b6`; the through line renamed `rst_b`).
 2. Geometry: the block's west edge is x 8169 (drawn 8160) and the diffusion's about 8149 (drawn 8140).
    Fixed.
 3. Left out, no connection here: a thin metal x 8152-8166 crossing the gate (row C's track b's line).
@@ -706,13 +706,13 @@ under the rail); block and tail touch only the box; nothing left unconnected; th
 (diffusion edge x 8148, poly edge 8169-8170). `.venv/bin/python tools/sameconn.py bdab944`: exactly the
 four intended differences. One marking item, no connection change: the through line's metal is dark for
 19 px over the node's box (y 7087-7105), which trap 27 wants drawn `?M` with an alias: done
-(`cdp2_w6845s` aliased to `cdp2_w6845`). Outside the diff: a third thin metal (x 8154-8170, y 6714-7658)
+(`cdp2_w6845s` aliased to `rst_b`). Outside the diff: a third thin metal (x 8154-8170, y 6714-7658)
 passes over the load's strip and tail without contact; noted in the trace and in Not done.
 
 The marking's effect, measured against the commit before it: with the `?M` stretch alone (the second
 label and the alias line left out) `tools/t.sh cdp2 sameconn.py 64ffb1b` and `.venv/bin/python
 tools/sameconn.py 64ffb1b` both end: connections identical. With the label and alias in, the only
-differences are the two "names on one net" lines for `cdp2_w6845` / `cdp2_w6845s`.
+differences are the two "names on one net" lines for `rst_b` / `cdp2_w6845s`.
 
 Round 2: no findings that change a connection.
 
@@ -919,7 +919,7 @@ line of channel 2 steps down one position by nested bends (6714 to 6756, 6756 to
 6802 to 6844, and by the same rule 6844 to 6888), and east of the knot the top position
 (y 6714) carries other nets (a piece between pads at x 8165 and 8320; from x 8700 the line
 of `wl_h0`, which ends on a pad (11060,6712)). Identified so far, east of the knot: y 6756
-`rc0_n`, y 6802 `cnt_la_a_n`. The line at y 6888 that this block traced as its
+`rc0_n`, y 6802 `rc0_q_buf_n`. The line at y 6888 that this block traced as its
 comparator's chain output is, west of the knot, the line at y 6844, which goes to a pad
 (7330,6845) and on west and north along x 6840 (not drawn).
 
@@ -935,7 +935,7 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
 
 ## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
 
-- `cdp2_w6845`, "the metal west of the pad (7335,6845) (follower: to (6142,6847))": drawn by `busl` (piece `hb`) to an end pad (6146,6847); the wire goes on west in poly to a pad (5668,6846) and in metal along y 6849 to about x 5339 (`lc1`'s band, undrawn).
+- `rst_b`, "the metal west of the pad (7335,6845) (follower: to (6142,6847))": drawn by `busl` (piece `hb`) to an end pad (6146,6847); the wire goes on west in poly to a pad (5668,6846) and in metal along y 6849 to about x 5339 (`lc1`'s band, undrawn).
 
 ## Corrections (coordinator, from the handoffs of `cdp3`, `cdp4` runs 4-15, `eof` runs 36-51 and `regs` runs 5-6, 2026-11-21)
 
@@ -949,15 +949,15 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
   `P 7335,6836:7800,6858`). The pad (7335,6845), its row (to x 7800 in this file) and the metal from the
   west (piece `hb`) are `rst_cnt`: the row turns south at x 7821 to y 6888, comes back up at x 8080 and
   runs east through channel 2 on y 6845 to `wl`'s band H4. The pad (7987,6845), its metal south and the
-  pad (7878,8315) are `cdp2_w6845`, whose row comes from the west on y 6802 (`cdp2_w6845`), stepping
+  pad (7878,8315) are `rst_b`, whose row comes from the west on y 6802 (`rst_b`), stepping
   down at x 7861. Evidence: field on y 6845 at x 7835-7847 in the clean shot (re-read items R54, R55).
 - "Channel 2 west of the slices: a knot": the rule "6844 to 6888 by the same rule" and "the line y 6888
   that this block traced as its comparator's chain output is, west of the knot, the line at y 6844" are
   wrong: the west row goes down to y 6888 and back up to y 6845 at x 8080; the chain output's row y 6888
   starts at x 8672 and has no row west of it to x 8086 (R55).
-- Ports: `ports.d/cdp2.txt`'s line `cdp2_w6845 M 7290,6840-6856` is `rst_cnt`'s (renamed by the
+- Ports: `ports.d/cdp2.txt`'s line `rst_b M 7290,6840-6856` is `rst_cnt`'s (renamed by the
   coordinator).
-- "Channel 2 lines ... not drawn": the lines y 6456 (`rcs_thin_e`) and y 6844 east of x 8080 (`rst_cnt`)
+- "Channel 2 lines ... not drawn": the lines y 6456 (`r3_hi_zero`) and y 6844 east of x 8080 (`rst_cnt`)
   are drawn by `busl` (pieces `yc`, `ye`). With `amrw`'s y 6410, `slbus`'s five, `fld`'s two and the
   chain output, what is left undrawn of channel 2 is the line y 6366 and pieces of the line y 6714.
 - Seen by `busl`'s round-19 reviewer: the "contact (8548,6885) on a poly pad beside line 6888" is the end
@@ -980,7 +980,7 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
   (8332,6954), whose poly row west ("not traced" in Status) is drawn by `eof`: it is `tc2_sr_s`, the HSYNC latch's
   set line. With the cell's long contact at (8337,7698) that puts R10's bit 6 and the R2 match on one wire:
   **AMB-075**, and Re-read item R70 for that contact in all fourteen copies. Do not build on `tc2_sr_s`'s equation.
-- `cdp2_w6845` is `rst_b` (run 120), and the pad (7878,8315) is, as `ports.d/cdp2.txt` says, an input of `cdp3`'s
+- `cdp2_w6845` (old name) is `rst_b` (run 120), and the pad (7878,8315) is, as `ports.d/cdp2.txt` says, an input of `cdp3`'s
   gate cluster beside its row A: its poly leaves west, turns south at x 7790-7806 and runs east along
   y 8507-8523 to x 7900 (run 121; run 120's doubt is withdrawn).
 

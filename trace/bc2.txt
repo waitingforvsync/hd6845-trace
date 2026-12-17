@@ -462,12 +462,12 @@ B 9544,15078:9562,15106                # tie (buried contact)
 @end
 
 # ================================================================ run 4, piece w2 (2026-11-27): the W rail's second unit and its inputs
-#     bc2_w15216 = NOR(lc3_e9798, bc2_e14955)
+#     bc2_w15216 = NOR(lc2_w9125, bc2_e14955)
 # A copy of the first unit 174 px south (rows y 15165-15182, 15208-15225, 15252-15269; the same edge line
 # x 9445-9448 across both gate rows and both stretches between, absent on the arms and at the strip). Its upper
 # arm is land 2's (drawn with unit 1), its lower arm the next land's (contact 9479,15292); its strip ends on the
 # VCC land of the inverter bc2_e15215 under the M rail.
-# Upper gate row: from a pad (9227,15173), the south end of the leg x 9226 of bus line y 14568 (busl's lc3_e9798;
+# Upper gate row: from a pad (9227,15173), the south end of the leg x 9226 of bus line y 14568 (busl's lc2_w9125;
 #   pads (7794,14569), (8250,14568), (8597,14567), built like the other lines).
 # Lower gate row: from a pad (9312,15261), the south end of a thin metal x 9313 from the pad (9314,14870), which is
 #   the west end of the inverter bc2_e14955's output row y 14860-14878.
@@ -489,7 +489,7 @@ M 8597,14568 x9226 y15173 w=14         # east, corner, south
 P 9210,15156:9244,15190                # pad
 C 9227,15173 s=20x20
 P 9227,15165:9402,15182                # upper gate row, to the cell
-N M 8000,14568 lc3_e9798
+N M 8000,14568 lc2_w9125
 P 9314,14860:9872,14878                # bc2_e14955's output row, on west from its drawn end
 P 9297,14853:9331,14887                # pad
 C 9314,14870 s=20x20
@@ -501,7 +501,7 @@ P 9222,15208:9402,15225                # middle row: the output, from the cell w
 P 9222,15208:9240,15300                # south in the open (port)
 
 # ================================================================ run 5 (2026-11-27), piece w3: a six-input NOR under the W rail
-#     bc2_w15739 = NOR(bc2_p15520, busl_x7122, tc2_r5718, bc2_w15216, eof_w16560, bc2_w15042)
+#     bc2_w15739 = NOR(bc2_p15520, cur_eq_q_n, tc2_r5718, bc2_w15216, eof_w16560, bc2_w15042)
 # South of the second unit the pull-downs lie UNDER the rail (readable in the clean shot): one diffusion column
 # x 9462-9506 from y 15382 to y 15830 with four lands that have a contact to the rail (y 15382-15418, 15508-15547,
 # 15638-15680, 15795-15830) and six gate bands between them, two to each of three nodes N1 (y 15440-15482),
@@ -579,7 +579,7 @@ P 9271,15770:9520,15786
 
 # ---------------------------------------------------------------- run 5, piece bus4: bus lines y 14524 and y 14481 end to end
 # Built like the other lines: y 14524 (busl's tc2_r5718): pads (7837,14524), (8294,14524), (8641,14525), corner
-# x 9270, south to the pad (9270,15566); y 14481 (busl's busl_x7122): pads (7794,14481), (8250,14481),
+# x 9270, south to the pad (9270,15566); y 14481 (busl's cur_eq_q_n): pads (7794,14481), (8250,14481),
 # (8597,14481), corner x 9357, south to the pad (9357,15522).
 P 7545,14514:7837,14533
 P 7820,14507:7854,14541                # pad
@@ -602,7 +602,7 @@ P 8250,14471:8597,14490                # underpass
 P 8580,14464:8614,14498                # pad
 C 8597,14481 s=20x20
 M 8597,14481 x9357 y15522 w=14
-N M 8000,14481 busl_x7122
+N M 8000,14481 cur_eq_q_n
 
 # ================================================================ run 6 (2026-11-27), piece dec: where two of the three decode lines go
 # bc2_e15517: its metal x 10181 on north to a corner at y 14740 and west onto a pad (10092,14740); a poly row

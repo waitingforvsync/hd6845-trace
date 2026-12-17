@@ -509,7 +509,7 @@ are.
 
 2026-12-10: both questions of 266 are answered. Node b is vss (`mra` run 7; AMB-002's update of that date), so
 outside reset nothing of the master hangs on this line. The 4-bit counter's line in `ur` is not this net: it is
-`rst_c`, the same signal two inverters earlier (`eof` run 99); the 5-bit counter's is `sl_gab`, one net with `rst_b`
+`rst_c`, the same signal two inverters earlier (`eof` run 99); the 5-bit counter's is `sl_gab` (old name), one net with `rst_b`
 (`eof` run 120).
 
 ## AMB-018: the `ral` cell: latch, and its device sizes (2026-11-17)  (resolved 2026-11-17)
@@ -853,7 +853,7 @@ it: `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`), i.e. R9's match in the row counter
 (AMB-013). Would settle it: a third chip's metal shot; the simulation.
 
 Updated 2026-11-28 (`tla` run 6; `notes/blocks/tla.md`, "Run 6", Ambiguity 2): `tla`'s thin metal E
-(`rcs_thin_e`, x 2904-2924, y 2986-5400; 14 wide) is the same question: drawn `?M` at ten places (eight
+(`r3_hi_zero`, x 2904-2924, y 2986-5400; 14 wide) is the same question: drawn `?M` at ten places (eight
 load-tie boxes and the two gate-row ends of the step gate), where neither metal shot shows it; no pad,
 widening or hole at any. The select of the selector `tla_w3417` reaches the wire from the far side of the
 die (`busl`) only through them. Thin metal W is entered under AMB-033.
@@ -1051,7 +1051,7 @@ gate group (`cdp4` (continue)).
 **2026-11-19, later**: `regs` (run 3) reads row y 13744 as the read select of R13 (`rsel13_buf`), tapped at
 (6492,13744) from the track x 6494 (read, not drawn). Under reading (b) latch D's enable would be on a
 register read select: a further reason for (a). Still open until the row is drawn.
-**2026-11-20, later**: the row has a second dim crossing, `busl_x7122`'s track 87 px west (AMB-045); the resolution below stands.
+**2026-11-20, later**: the row has a second dim crossing, `cur_eq_q_n`'s track 87 px west (AMB-045); the resolution below stands.
 **2026-11-20**: `cdp4` (run 2) drew the row's east end: it is gate 2 of the NOR that makes `cdp4_rst`,
 with no other contact (the open join `rsel13_buf`). Under reading (b) latch D's enable would also be an
 input of `cdp4_rst`. Not settled: the row west of x 7550 is `busl`'s and is not drawn.
@@ -1147,13 +1147,13 @@ greenish patch of about 10 x 12 px in chip 2's stripped shot; chip 1's metal is 
 row's edge bars with no ring, the clean shot has no hole, the row is not widened. Read as a mark on
 chip 2, a plain crossing, no `?` item. A one-chip mark, so weaker than this entry's two-chip one.
 
-## AMB-045: `busl_x7122`'s track over the poly row y 13744, at (7058,13727-13761) (2026-11-20)
+## AMB-045: `cur_eq_q_n`'s track over the poly row y 13744, at (7058,13727-13761) (2026-11-20)
 
 Proposed by `busl` (richtw1, run 11; its Ambiguity 16). The same kind as AMB-039 and AMB-044, and the
 second dim crossing on AMB-039's row (`rsel13_buf`'s tap row; AMB-039 was 87 px east). Neither metal shot
 passes the metal test for 18 px and again for 14 px where the track x 7058 crosses the row. Readings:
 (a) a plain crossing with a dim surface in both chips; (b) a contact, which would put R13's read select
-on `busl_x7122` (the row y 8863 under `cdp3`'s column 0 rail to the row y 14480 of the bottom-centre
+on `cur_eq_q_n` (the row y 8863 under `cdp3`'s column 0 rail to the row y 14480 of the bottom-centre
 bus); (c) a break. **Assumed (a), drawn as a plain metal, no `?` item**: the track's edge lines run
 through unbroken, neither metal nor row is widened, the clean shot is protected cream without a hole,
 and the row's real tap 560 px west has pad, ring, bright centre and hole. The reviewer found the same
@@ -1164,18 +1164,18 @@ driver). What would settle it: the driver of the row y 14480 (`bc1`) or the far 
 
 ## AMB-046: the row y 8863 under `cdp3`'s column 0 rail, x 7550-7600 (2026-11-20)
 
-Proposed by `busl` (richtw1, run 11; its Ambiguity 17), with the correction of `cdp3_k_a` it led to.
+Proposed by `busl` (richtw1, run 11; its Ambiguity 17), with the correction of `db_b7` it led to.
 The poly row y 8863 from the pad (7423,8863) runs east under the wide rail. Its two edge lines run on
 under the rail in all four shots, but the clean shot's colour between them is dark red, not the cream
 of poly under metal, up to a slanted boundary at x 7600-7608 (the clean shot is anomalous over that
 patch). **Assumed one poly row through, drawn `?P`** (42 px in `trace/busl.txt`; east of x 7592 the row
 is `cdp3`'s `?P` to the contact pad (7835,8862), drawn by the first run of `cdp3` from a single
-observation). If the row is broken under the rail, `busl_x7122` ends there on nothing and the pad
-(7835,8862) with its metal north is a separate net. **`cdp3_k_a` is not on this row either way**
+observation). If the row is broken under the rail, `cur_eq_q_n` ends there on nothing and the pad
+(7835,8862) with its metal north is a separate net. **`db_b7` is not on this row either way**
 (coordinator, 2026-11-20, from `busl`'s handoff, both metal shots, `cache/scratch/refresh/h_k_a.png`):
 `cdp3`'s first run had the pad's metal going south at x 7835 to the contact (7833,9165); there is no
 metal at x 7835 between y 8880 and y 9160, the pad's metal goes north to a pad at about (7834,8645),
-and `cdp3_k_a`'s metal starts at (7833,9165). `trace/cdp3.txt` corrected (`tools/sameconn.py`:
+and `db_b7`'s metal starts at (7833,9165). `trace/cdp3.txt` corrected (`tools/sameconn.py`:
 connections identical; no transistor is on either net there). What would settle the row: the pad's
 metal north and what it reaches (`cdp3` (continue)).
 
@@ -1206,15 +1206,15 @@ heavy-outlined boxes under a thin metal were twice read as metal contacts in `cd
 contacts with the metal passing over (found by its reviewer). The two boxes at (7937,8474) and (7935,8648)
 are very probably the same: no contact to the metal x 7927-7957. Re-read item R51 gives the test (pad or
 land, hole or pits, widened ring; trap 27's addition). And the pad (7878,8315)'s metal from (7987,6845) is
-`cdp2_w6845`, a through line from the west (a metal along y 6848), not the output of `cdp2`'s inverter.
+`rst_b`, a through line from the west (a metal along y 6848), not the output of `cdp2`'s inverter.
 
-**Annotated 2026-11-21 (evening)** (from `cdp3`'s handoff, merged 0d349fe): a poly row arrives at the box (7935,8648) from the west: the pad (7834,8647) at the end of `busl_x7122`'s metal x 7835 carries a row east (y 8637-8658) under the x 7880 metal to x 7918, 15 px short of the box. A row arriving there fits the box being a poly pad of this row with a contact from the metal x 7927-7957 rather than a diffusion: a lead, not a finding (views `cache/scratch/cdp3/x7835_a.png`, `ov_x7835.png`; `tools/px.py row 8647 7790 7960 6 metal,metal1,acid1b`).
+**Annotated 2026-11-21 (evening)** (from `cdp3`'s handoff, merged 0d349fe): a poly row arrives at the box (7935,8648) from the west: the pad (7834,8647) at the end of `cur_eq_q_n`'s metal x 7835 carries a row east (y 8637-8658) under the x 7880 metal to x 7918, 15 px short of the box. A row arriving there fits the box being a poly pad of this row with a contact from the metal x 7927-7957 rather than a diffusion: a lead, not a finding (views `cache/scratch/cdp3/x7835_a.png`, `ov_x7835.png`; `tools/px.py row 8647 7790 7960 6 metal,metal1,acid1b`).
 
 **Resolved 2026-12-17** (`cdp3`, Matt Godbolt, merged c896c8b). The two boxes under the metal x 7927-7957, (7938,8474) and
 (7938,8650), are buried contacts with the metal passing over (no hole, against round holes at the metal's two end pads, in
 five shots); the first is a closed stub, as in `tl4`'s latch. All five boundaries between diffusions are joined (clean shot,
 red minus green +13 to +16, against -14 and -15 on field in the same gap: `tools/cdp3_gap.py`). The cluster is **the latch
-that holds the cursor match** (the NAND of R14's and R15's match lines): `cur_eq_n`, `cur_eq`, `cur_eq_q`, `busl_x7122`, with
+that holds the cursor match** (the NAND of R14's and R15's match lines): `cur_eq_n`, `cur_eq`, `cur_eq_q`, `cur_eq_q_n`, with
 `rst_b` (the reset) on one gate; its equations and evidence: `notes/blocks/cdp3.md`.
 
 ## AMB-048: the tie of `cdp2_b_hl`'s load (2026-11-21)

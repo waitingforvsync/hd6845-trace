@@ -307,13 +307,13 @@ P 6421,14611 x7550 w=24
 N M 6386,10800 lc2_w9079
 N P 7400,14611 lc2_w9079
 
-# line 9: lc3_e9798
+# line 9: lc2_w9125
 M 6429,10394 y11838 x6256 y12726 x6191 y14570 x6371 w=14
 P 6343,14550:6385,14586
 C 6363,14568 s=24x24
 P 6375,14567 x7550 w=24
-N M 6429,10800 lc3_e9798
-N P 7400,14567 lc3_e9798
+N M 6429,10800 lc2_w9125
+N P 7400,14567 lc2_w9125
 
 # ---- piece ctl: cdp4's six control rows (the four selects, the reset gate line, the row C strobe)
 # from x 7600 across the field. Each row runs west to a pad at its end and a metal track from it.
@@ -705,9 +705,9 @@ N M 7164,8000 r8_b5_q
 #       diagonal (7338,8844)-(7078,9104), track x 7078, arm y 13550, track x 7014, a jog east
 #       at y 14308 to x 7058, a jog east at y 14438 to x 7100, a pad (7098,14525) on the row
 #       y 14524, which runs east out of the region at x 7550.
-#   busl_x7122 (fe): a poly row y 8863 that comes in from the east under the wide rail
+#   cur_eq_q_n (fe): a poly row y 8863 that comes in from the east under the wide rail
 #       x 7550-7645 (drawn ?P under the rail, to x 7592: Ambiguity 17; it is NOT joined to
-#       cdp3's ?P row of cdp3_k_a, which starts at x 7600: the row runs on east to a pad
+#       cdp3's ?P row of db_b7, which starts at x 7600: the row runs on east to a pad
 #       (7835,8862) whose metal goes north to (7834,8645), and cdp3's metal x 7835 south of
 #       that pad is not there between y 8880 and y 9150: notes, Ambiguity 18) west to a pad (7423,8863);
 #       metal west along y 8862 to (7385,8862), the diagonal to (7122,9125), track x 7122, arm
@@ -746,7 +746,7 @@ N M 7360,8000 tc2_r5718
 N P 7342,8730 tc2_r5718
 N M 7078,11000 tc2_r5718
 N P 7300,14524 tc2_r5718
-# fe: busl_x7122
+# fe: cur_eq_q_n
 P 7550,8863 x7423 w=22                # the row from the wide rail's west edge to the pad
 ?P 7592,8863 x7550 w=22               # under the wide rail (x 7550 on): Ambiguity 17; kept 8 px short of cdp3's ?P (Ambiguity 18)
 P 7406,8845:7442,8882                 # the pad
@@ -755,9 +755,9 @@ M 7425,8862 x7385 7122,9125 y13594 x7058 y14267 x7100 y14396 x7144 y14479 w=14
 P 7127,14464:7161,14498               # the foot pad, the west end of the row
 C 7143,14481 s=24x24
 P 7143,14480 x7550 w=22               # the row y 14480 east to the region's edge
-N P 7500,8863 busl_x7122
-N M 7122,11000 busl_x7122
-N P 7300,14480 busl_x7122
+N P 7500,8863 cur_eq_q_n
+N M 7122,11000 cur_eq_q_n
+N P 7300,14480 cur_eq_q_n
 
 # =====================================================================================
 # Pieces ga, gb, gc (run 12, 2026-11-20): three more lines of the staircase bundle of piece lc9,
@@ -775,7 +775,7 @@ N P 7300,14480 busl_x7122
 #       (6775,8692)-(6602,8865), track x 6602, arm y 9886, track x 6516, arm y 11923, track
 #       x 6343, arm y 12813, track x 6278, east along y 14483 to a pad (6364,14482); the poly
 #       row y 14480 east to a pad (7057,14480) (the row's WEST part: its east part, from the
-#       pad (7143,14481), is busl_x7122's, piece fe; field between); metal south on x 7058, a
+#       pad (7143,14481), is cur_eq_q_n's, piece fe; field between); metal south on x 7058, a
 #       jog east at y 14588, south on x 7100 out of the region at (7100,15000) to a pad
 #       (7100,15175); a poly leaves the pad south and turns east as a row y 15218 (drawn to
 #       x 7170; it runs on east under ck_out's track toward bc1's rail x 7292-7342).
@@ -1091,7 +1091,7 @@ N P 5900,6954 rc_eq_r7
 N M 6700,6957 rc_eq_r7
 N M 7034,7300 rc_eq_r7
 # =====================================================================================
-# Piece hb: cdp2_w6845 west of cdp2's port. The metal that cdp2 draws from its pad
+# Piece hb: rst_b west of cdp2's port. The metal that cdp2 draws from its pad
 # (7335,6845) west to x 7290 (`M 7290,6848 x7335 w=16`) runs on west along y 6848 over eofw's
 # poly column (x 6843) and six poly columns (x 6451, 6410, 6367, 6324, 6280, 6237), no pad or
 # tap, to an end pad (6146,6847); the pad's poly row runs on west (drawn as a stub to x 6118;
@@ -1101,8 +1101,8 @@ P 6127,6828:6165,6866                 # the end pad
 C 6146,6847 s=24x24
 P 6148,6847 x6118 w=22                # the poly row on west: a stub
 M 6144,6848 x7300 w=13                # metal east along y 6848 onto cdp2's metal
-N M 6700,6848 rst_cnt                 # was labelled cdp2_w6845 until run 19: that name is the pad (7987,6845)'s net (piece ye)
-# Piece hc: cdp2_w6845, the metal north of it. From an end pad (6189,6716) of a poly row
+N M 6700,6848 rst_cnt                 # was labelled rst_b until run 19: that name is the pad (7987,6845)'s net (piece ye)
+# Piece hc: rst_b, the metal north of it. From an end pad (6189,6716) of a poly row
 # from the west (seen to x 6040; a stub to x 6160) a metal runs south on x 6191 to a plain
 # corner (6191,6805) and east along y 6805 over the same seven polys, no pad or tap, to a
 # pad (7380,6802) whose poly row runs on east (seen to x 7500; a stub to x 7410). Neither
@@ -1114,17 +1114,17 @@ M 6191,6714 y6805 x7382 w=13          # metal south on x 6191, corner, east alon
 P 7361,6783:7399,6821                 # the east pad
 C 7380,6802 s=24x24
 P 7378,6802 x7410 w=22                # the poly row on east: drawn on by piece yd (run 19)
-N M 6700,6805 cdp2_w6845
+N M 6700,6805 rst_b
 # =====================================================================================
 # Run 17 (2026-11-21): the northern part's leftovers. Items (a), (b) and line Q of the Next
 # list are three wires: pieces qc, qa, qb.
 # =====================================================================================
-# Piece qc: lc3_e9798 is lc2_w9125 (the output of lc2's AND-OR-INVERT). lc3's poly
+# Piece qc: lc2_w9125 is lc2_w9125 (the output of lc2's AND-OR-INVERT). lc3's poly
 # `P 5933,9250 y9537 x6450 w=22` (lc2_w9125) runs on east under Q's track x 6472 (plain) to
 # an END pad (6514,9535): ring and bright centre in both chips, green hole in the clean
 # shot, field east. The pad's metal leaves SOUTH on x 6514 over six poly rows (y 9577 ..
 # 9793: bar pairs only, no pad) to a corner (6514,9798) and west along y 9798 onto lc3's
-# metal end `M 6450,9798 x6428 y10400` (lc3_e9798, line 9 of piece lc9: the foot row
+# metal end `M 6450,9798 x6428 y10400` (lc2_w9125, line 9 of piece lc9: the foot row
 # y 14567). The track x 6516 that comes from the north toward this pad is piece qa's: it
 # turns west at y 9495, and between its arm's south edge (y 9502-9506) and the pad's ring
 # (from y 9516) lie 8 px of open ground (olive in both metal shots, green = unprotected in
@@ -1138,8 +1138,7 @@ P 6495,9516:6533,9554                 # the end pad
 C 6514,9535 s=24x24
 M 6514,9535 y9798 x6445 w=13          # metal south on x 6514, corner, west onto lc3's metal y 9798
 N P 6480,9536 lc2_w9125
-N M 6514,9700 lc3_e9798
-@alias lc2_w9125 lc3_e9798
+N M 6514,9700 lc2_w9125
 # =====================================================================================
 # Piece qa: line Q is lc3_e9756 (line 7 of piece lc9: the foot row y 14654). From lc3's
 # metal end `M 6450,9756 x6342 y10400` the metal runs on east to a plain corner (6472,9756),
@@ -1170,7 +1169,7 @@ C 6731,7474 s=24x24
 P 6731,7474 x7362 y7300 x7600 w=20    # row y 7474 east, column x 7362 north, row y 7300 east to the region's edge
 N M 6731,7800 lc3_e9756
 # =====================================================================================
-# Piece qb: busl_y7432, the poly row y 7431 of the crossing field. It arrives from the west
+# Piece qb: lc3_w9299, the poly row y 7431 of the crossing field. It arrives from the west
 # (lc1's ground: under eof's rst_ck arm y 7432 and lc1's ck_out metal y 7430, which lie on
 # it without a contact as their files say; its west end is a pad (5536,7432), not drawn),
 # runs east from the region's edge x 6450 under eighteen tracks (no pad: the end pad of
@@ -1180,8 +1179,8 @@ N M 6731,7800 lc3_e9756
 # east under the same tracks as piece qa's row y 7300 (no pad), drawn to x 7600. It goes
 # on to x about 7930 and turns south, outside piece qa's L. Neither end identified.
 P 6445,7431 x7318 y7256 x7600 w=20    # row y 7431 east, column x 7318 north (under eof's metal), row y 7256 east
-N P 7000,7431 busl_y7432
-N P 7500,7256 busl_y7432
+N P 7000,7431 lc3_w9299
+N P 7500,7256 lc3_w9299
 # =====================================================================================
 # Piece w6 (run 18, 2026-11-24): the six poly rows cdp3_cw_c7 .. cdp3_cw_c2 east of lc3's
 # ports at x 6450. Each is one straight poly row (no step: centres within 5 px along the
@@ -1215,7 +1214,7 @@ N P 7000,9796 cdp3_cw_c2
 # y 6690, to an END pad (6491,6759): ring and bright centre in both chips, pits, poly from
 # the north only, metal east only. The pad's thin metal runs east along y 6762 over field,
 # over eofw's poly column x 6843 (plain) and, from x 7040, lying on fld's poly row y 6756
-# (cnt_la_a_n's line) for 380 px (no contact: no ring or widening in either metal shot, no hole in the clean
+# (rc0_q_buf_n's line) for 380 px (no contact: no ring or widening in either metal shot, no hole in the clean
 # shot; trap 13), to a plain corner (7424,6762), and south on x 7424 over five poly rows
 # (y 6802, 6847, 7214, 7256, 7300: no pad) onto bw's metal `M 7421,7400 y7150 w=22`, which
 # ends on bw's pad (7419,7387) of ck_a.
@@ -1242,9 +1241,9 @@ M 6538,6717 x7468 y7155 w=13          # metal y 6718 east, corner, track x 7468 
 N M 7000,6717 cnt_bus_b
 N P 6539,6600 cnt_bus_b
 # =====================================================================================
-# Piece yc (run 19, 2026-11-24): the horizontal metal y 6459 is a link of rcs_thin_e's line,
+# Piece yc (run 19, 2026-11-24): the horizontal metal y 6459 is a link of r3_hi_zero's line,
 # which is drawn here from ur's pad (3968,6410) (trace/ur.txt: the pad whose metal comes from
-# tl3's pad (3973,6329) on the row of rcs_thin_e) east for 7,700 px to a buried-contact box
+# tl3's pad (3973,6329) on the row of r3_hi_zero) east for 7,700 px to a buried-contact box
 # (11703,6556) south of amr's slices. Built like amrw's line (y 6410) and slbus's five
 # (y 6498 ..) beside it: poly / metal / poly / metal / poly, a pad with a contact at each
 # change. No tap, no pad and no tee between the ends:
@@ -1286,7 +1285,7 @@ C 11352,6455 s=24x24
 P 11352,6455 x11398 y6606 x11703 y6560 w=16   # east, south under ral's metal, east, north into the box
 D 11692,6510:11714,6566               # the band's tongue under the box (the band itself is undrawn)
 B 11692,6548:11714,6566
-N P 9000,6456 rcs_thin_e
+N P 9000,6456 r3_hi_zero
 # =====================================================================================
 # Pieces yd, ye (run 19, 2026-11-24): the knot x 7800-8090, where cdp2 drew one straight row
 # y 6845 from its pad (7335,6845) to its pad (7987,6845) (trace/cdp2.txt, corrected in a
@@ -1295,10 +1294,10 @@ N P 9000,6456 rcs_thin_e
 # (198/118/122, where the rows y 6802 and y 6889 read cream 213/166/110 at the same x), and
 # down the column x 7838 both metal shots stay bright from y 6825 to y 6865, with the dark
 # edge lines of a row only at y 6802 and y 6888. Three rows enter the knot from
-# the west (y 6757, 6802, 6845) and three leave (fld's cnt_la_a_n from y 6757 to y 6800; the
+# the west (y 6757, 6802, 6845) and three leave (fld's rc0_q_buf_n from y 6757 to y 6800; the
 # two below).
 #
-# Piece yd: busl wire y6805 is cdp2_w6845. The row y 6802 from the pad (7380,6802) (piece hc) runs
+# Piece yd: busl wire y6805 is rst_b. The row y 6802 from the pad (7380,6802) (piece hc) runs
 # east under the tracks x 7424, 7468, 7533 and cdp2's and eofw's metals (plain crossings, no
 # pad) to x 7868, turns south as a column x 7855-7868 (open poly, orange in both metal
 # shots) to y 6845 and runs east along y 6845 to cdp2's pad (7987,6845), whose metal x 7988

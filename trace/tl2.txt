@@ -76,7 +76,7 @@ P 2954,6098:3125,6120
 # c4l3_co: tla's metal x 2871 on south from y 5975 (follow.py 2870 6100 N runs to y 5498, S to
 # y 6374): out of the strip at y 6350
 M 2871,5970 y6350 w=12
-# rcs_thin_e: tla's thin metal E on south from y 5400 to a pad with a contact (2913,6327)
+# r3_hi_zero: tla's thin metal E on south from y 5400 to a pad with a contact (2913,6327)
 # (bright centre in a dark ring in both metal shots, green hole in the clean shot); poly row
 # east along y 6316-6337 out of the strip
 M 2913,5395 y6334 w=14

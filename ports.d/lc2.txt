@@ -7,7 +7,7 @@ vcc         M  5840-5890,8067  -    rail runs on north
 
 # Run 3: latch D's lower unit and the bus field east of the latches (x 6140-6490, y 8067-8560)
 lc1_w7928   M  5918-5932,8067  out  the lower unit's node, by the thin metal from its plate's pad (5927,8131) to lc1's upper unit
-lc1_w7928   P  6401-6415,8067  out  the same node's row (label lc2_w8083), north out of the strip
+lc1_w7928   P  6401-6415,8067  out  the same node's row (label lc1_w7928), north out of the strip
 vss         M  6015-6063,8067  -    the east rail, one metal from lc1's piece to latch C's
 clk_lc   M  6159-6177,8067  in   latch C's enable: the metal runs north out of the strip (lc1 has no port there)
 clk_lc   M  6450,8292-8310  ?    its branch east (metal B)
@@ -15,7 +15,7 @@ ck_out   M  6203-6221,8067  in   latch D's enable, through the pad (6212,8128)
 ck_out   M  6450,8250-8268  out  on east (metal A)
 rst_c   M  6248-6264,8067  in   latch D's clear, and by a cross-under and a metal latch C's
 lc1_w7780   M  6287-6307,8067  in   latch D's data, to the pad (6297,8170)
-lc2_w8474   M  6332-6350,8067  ?    the metal of the pad (6341,8214)
+lc1_w7170   M  6332-6350,8067  ?    the metal of the pad (6341,8214)
 rst_ck   M  6422-6440,8067  ?    a metal from the north that turns east
 rst_ck   M  6450,8163-8181  ?    on east
 tl3_w3982   M  6462-6480,8067  in   latch C's data: the metal of the pad (6470,8127), 20 px east of the strip
@@ -24,7 +24,7 @@ tl3_w3982   M  6462-6480,8067  in   latch C's data: the metal of the pad (6470,8
 tl4_w4068   M  5967-5981,8067  out  the thin metal: NOT lc2_w8822 (latch C's Na), from the inverter below latch C north through latches C and D into lc1
 rst_c   M  5466-5486,8067  in   latch B's clear: lc1's metal on south to the pad (5472,8254)
 lc1_w7733   M  5508-5524,8067  out  latch B's output Na: the metal from the pad (5514,8341) runs north out of the strip
-lc2_w8474   M  5421-5437,9233  ?    the same metal runs on south into lc3
+lc1_w7170   M  5421-5437,9233  ?    the same metal runs on south into lc3
 rst_c   P  6450,8911-8936  out  the poly from latch C's clear pad (6257,8731), diagonally south-east out of the strip
 
 # Run 5: the gate column south of latch B (the inverter of latch B's data; an AND-OR-INVERT gate)
@@ -34,12 +34,12 @@ vcc         M  5840-5890,9256  -    the rail on south (meets lc3's)
 lc3_w9299   M  5550-5568,9256  out  row 4's metal on south to lc3's pad (5560,9299)
 clk_w   M  5749-5763,8067  ?    the east thin metal, north through latch B into lc1 (to the NOR that drives ral_stb: eof run 78); no contact on it in the strip (eof run 85)
 clk_w   M  5749-5763,9256  ?    the same metal on south (meets lc3's)
-lc2_w9125   P  5924-5940,9256  out  the AND-OR-INVERT's output poly (label lc2_w9185), south into lc3
+lc2_w9125   P  5924-5940,9256  out  the AND-OR-INVERT's output poly (label lc2_w9125), south into lc3
 
-# Run 11 (2026-12-12): four lines "drawn end" inside the strip are taken out, each wire being drawn on since run 10 (the rows of lc2_w8474 and lc2_w8907 into the
+# Run 11 (2026-12-12): four lines "drawn end" inside the strip are taken out, each wire being drawn on since run 10 (the rows of lc1_w7170 and lc2_w8907 into the
 # east column's copy of lc2_ff, track B and the fifth staircase line south of y 8330)
 # Run 6: three lines of the staircase west of latch B
-lc1_w7170   M  5031-5047,8067  ?    lc2_w8474's metal north as lc1's thin metal T1 (the input of lc1's gate 2); firm metal since run 11 (edge lines x 5028 / 5050)
+lc1_w7170   M  5031-5047,8067  ?    lc1_w7170's metal north as lc1's thin metal T1 (the input of lc1's gate 2); firm metal since run 11 (edge lines x 5028 / 5050)
 rst_n   M  5073-5093,8067  in   lc1's metal M_c2, down the staircase
 rst_n   M  5465-5481,9233  out  the same metal on south into lc3 (no contact in the strip)
 lc3_w9299   M  5422-5438,8067  in   row 4's metal, north into lc1

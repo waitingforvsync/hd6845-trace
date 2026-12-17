@@ -59,7 +59,7 @@ C 5560,9299
 M 5560,9255 y9311
 N M 5560,9500 rst_c
 N M 5560,9270 lc3_w9299
-N P 5560,9429 lc3_w9432
+N P 5560,9429 lc1_w7170
 N P 5560,9340 lc2_w9079
 
 # ====================================================================
@@ -380,7 +380,6 @@ M 5560,9458 y9890 w=22                      # the lower inverter's input track r
 P 5543,9867:5575,9897
 C 5558,9882
 P 5570,9870:5760,9894                       # ... whose poly arrives from the east as a row (the crossing field; drawn to x 5760)
-@alias lc1_w7170 lc3_w9432                  # the lower inverter's output is on track A': it DRIVES lc1_w7170
 N P 5490,9429 lc1_w7170                     # (the net's own name, labelled here so that this file extracts by itself: lc1 carries the other label)
 # -- the track field south of the gate pair
 M 5756,9520 y9555 5647,9664 y9998 w=18      # clk_w on south: diagonal south-west to x 5647, to its END pad (5646,9992)
@@ -408,7 +407,7 @@ M 6450,9455 x6429 y9712 x6299 y10400 w=14   # the fifth line: to x 6299, through
 M 6450,9756 x6342 y10400 w=14               # to x 6342
 M 6450,9798 x6428 y10400 w=14               # to x 6428
 N M 6342,10200 lc3_e9756
-N M 6428,10200 lc3_e9798
+N M 6428,10200 lc2_w9125
 # -- the crossing field: eleven poly rows under the vertical metals, pads only at their ends (railprof.py 6160 6178 9550 10060: poly
 # over field at each; tl5_tracks.py v down every metal; textmap.py of each pad; xf_*.png, xp1.png). Rows 1-6 come from the east edge and
 # each ends on a pad at the top of a vertical metal (a staircase); those six metals run south and turn diagonal south-west (sb_*.png,

@@ -229,7 +229,6 @@ M 11978,9985 y10095 x11982 y10170 w=12
 @inst mra_neck 2,6528
 # The line of rows r0-r10 is `rc_ci` (the contact at r10's pad, below): the carry into bit 0 of `hsw` is the
 # row counter's, a constant 1. The lines of r11-r14 and of r15-r18 touch nothing.
-@alias rc_ci hsw_ci
 @alias rc_ci hsw3_mt
 @alias rc_ci hsw3_md
 @alias rc_ci hsw2_md
@@ -329,7 +328,7 @@ P 11963,9113:11986,9200                   # chain poly of r3, lower part
 P 11958,9168:11998,9207                   # pad
 C 11976,9187 s=28x28
 M 11992,8951 x11965 y9061 x11976 y9518 w=16
-N M 11978,9300 hsw_ci
+N M 11978,9300 rc_ci
 
 # --- row r10: chain poly turns left and leaves the region at x 11700, y 12911
 P 11964,12800:11987,12925
@@ -404,7 +403,7 @@ M 12285,7265 y7273 w=18                   # top end of the drawn line (wl draws 
 M 12285,9184 y9442 w=18                   # the channel between r3 and r4
 M 12285,10876 y10959 w=18                 # the gap between r6 and r7
 M 12286,12871 y12885 w=18                 # the top piece's end below r10
-N M 12285,9950 cnt_la_a
+N M 12285,9950 rc0_q_buf
 # Run 9 (2026-12-11; re-read item R8): the top piece's one connection in the rows is an ARM at the top of row r10.
 # A thin metal leaves line A east along y 12398-12410, lying on the row's top poly row for 90 px, and turns south
 # at x 12363-12377 onto the head of r10's line C (the pad of the contact (12375,12454) on the upper box of
@@ -416,9 +415,8 @@ N M 12285,9950 cnt_la_a
 # dark in both metal shots (y 12414-12430: the poly row's south edge and the box's north outline); the clean shot
 # shows it: pink, protected field, on x 12362-12378 and y 12418-12426 only, with open field, green, west of
 # x 12360 and east of x 12384 on the same rows (textmap.py 12340 12394 12404 12444 2, third map), where the row
-# above has green right across in every other row (px.py col 12372 11931 11963 2: r9). So cnt_la_a is rc0_q_buf.
+# above has green right across in every other row (px.py col 12372 11931 11963 2: r9). So rc0_q_buf is rc0_q_buf.
 M 12285,12404 x12370 y12446 w=12
-@alias rc0_q_buf cnt_la_a
 M 12286,13030 y13042 w=18                 # the second piece: free ends y 13030 and y 14965, rows r11-r14 in the cell mra_rowm
 M 12286,14953 y14965 w=18
 N M 12285,14000 cnt_la_b
@@ -595,7 +593,7 @@ D 12079,10153:12222,10166                 # band along the top from R to the dif
 
 # --- node X = {}_q_buf (run 5): the diffusion north of the g1 poly's run is one region from R's top to load 1.
 # West of x 12250 it is the D above; east of M1 it runs on under the gap (no edge line between M1's and line A's own,
-# px.py col 12262), under line A (tan, no ring, no specks: no contact of cnt_la_a) and, beyond line A's single edge
+# px.py col 12262), under line A (tan, no ring, no specks: no contact of rc0_q_buf) and, beyond line A's single edge
 # line x 12293-12301, as load 1's output diffusion (px.py row 10173 12284 12332 2: plain in both metal shots to line B).
 # In `ur`'s row sl0 no line A covers the cell: there the region is one plain area in both metal shots from M1's edge
 # to line B, no line across it (px.py row 10739 3477 3525 3 at that row = y 10173 here); a sliver of field (y 10184-10190
@@ -1079,10 +1077,9 @@ M 12783,9912 y9976 12771,9994 y10150 12775,10160 y10380 12783,10392 y10396 w=16
 #     under the other rails all the rows are straight (textmap.py over each rail).
 P 12693,9178:13050,9196                   # A: from the leg under the vss rail east into the wiring channel
 P 12693,9178:12710,9240                   # the leg from B's row up to A's (its east edge line x 12708-12712 in chip 1's metal shot)
-N P 12900,9186 cnt_bus_a
+N P 12900,9186 cnt_bus_b
 P 11640,9222:12710,9240                   # B from the west: ends under the vss rail, on the leg
 N P 12300,9231 cnt_bus_b
-@alias cnt_bus_b cnt_bus_a
 P 12733,9222:13050,9240                   # B's track east of the rail: from the second leg east into the wiring channel
 P 12733,9222:12750,9284                   # the leg from C's row up to B's (its west edge line x 12730-12734 in chip 1's metal shot)
 P 11640,9266:12750,9284                   # C from the west: ends under the vss rail's east edge, on the second leg

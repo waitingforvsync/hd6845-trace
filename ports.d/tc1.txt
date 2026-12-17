@@ -14,7 +14,7 @@ r8_b0_q      M  8350,2807-2821  ?    ns6, arrives from the east over the top of 
 cdp1_b5_a        P  8250,3348-3362  out  R3 output; runs on under ns1..ns6 without contact, in the channel between cdp1's rows A and B
 r9_b0_q      P  8250,3387-3402  in   believed; same channel, 40 px below cdp1_b5_a
 r8_b0_q      P  8350,3516-3539  ?    from contact (8313,3527)
-tc1_ns2      P  8250,3556-3578  ?    from contact (8139,3567); reaches x 8332 and turns south there
+r8_b0_q_n      P  8250,3556-3578  ?    from contact (8139,3567); reaches x 8332 and turns south there
 tc1_w1       P  8250,3691-3712  in   = ns1 (seen to x 8350); its only other end is L4's gate; from contact (8139,3704)
 r8_b1_q      P  8350,3728-3751  ?    from contact (8270,3739)
 r8_b1_q      P  8350,3822-3844  ?    from contact (8270,3833)

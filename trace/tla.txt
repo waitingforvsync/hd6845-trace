@@ -284,8 +284,8 @@ M 2914,4954 y4991 w=14
 M 2914,5033 y5233 w=14
 ?M 2914,5231 y5275 w=14               # over rcs_in3's tie box: dark y 5233-5245 and y 5259-5273 (chip 1: y 5233-5273)
 M 2914,5273 y5400 w=14
-N M 2913,5100 rcs_thin_e              # (label at y 5000 before run 6: that stretch is ?M now)
-N M 2800,2986 rcs_thin_e              # the north piece carries the name too, so that tools/unsure.py lists the join through the ?M pieces
+N M 2913,5100 r3_hi_zero              # (label at y 5000 before run 6: that stretch is ?M now)
+N M 2800,2986 r3_hi_zero              # the north piece carries the name too, so that tools/unsure.py lists the join through the ?M pieces
 
 # ---- load of m2 (the standard one: see rcs_c1's; tie read at its own place in run 6): the same construction one unit up. Strip west under the VSS rail
 # (y 4755-4772) to a box under the thin metal, strip under the plate x 2842-2897 (y 4742-4832)
@@ -1133,7 +1133,7 @@ N M 2370,7000 ck_out
 # contacts between y 3600 and y 4590 belong to units not yet traced).
 M 2625,3000 y4600 w=50
 
-# ---- the mux unit, y 3255-3590: tla_w3417 = NOT( rcs_thin_e . c4l3_co + tla_w3505 . amr_eq_r3 )
+# ---- the mux unit, y 3255-3590: tla_w3417 = NOT( r3_hi_zero . c4l3_co + tla_w3505 . amr_eq_r3 )
 # One diffusion x 2558-2693 under R1 and on both sides of it, between two VSS boxes of the
 # rail (contacts (2620,3277) and (2612,3550)). Four gate polys cross all of it; the node is the
 # part between gate 2 and gate 3 (y 3388-3449). From the top: VSS, gate 1 (y 3319-3343), gate 2
@@ -1227,7 +1227,7 @@ P 2735,3375:2772,3452
 P 2735,3342:2757,3380
 B 2712,3334:2759,3362
 
-# ---- the inverter above it, y 3170-3255: tla_w3505 = NOT rcs_thin_e. A "rail gate" like
+# ---- the inverter above it, y 3170-3255: tla_w3505 = NOT r3_hi_zero. A "rail gate" like
 # rcs_w2's: the node is the diffusion under R1 at y 3207-3233 with a part west of the rail
 # (one outline: its top edge runs on east as the top edge of the part under the rail); below
 # the gate is the VSS box it shares with the mux unit. Gate: poly y 3234-3252 from a pad with a

@@ -293,7 +293,7 @@ Traps, all of them real:
    **A row may step exactly one track under a rail, so that both sides fit a straight overlay.** Two of the six
    bus lines in the channel below the mid-right array's row r3 do, under one vss rail, each landing exactly on
    the next track; drawn straight from a 1x view of the clean shot they carried two wrong names across the rail
-   for four weeks (`mra` run 12, 2026-12-12, review round 11: `cnt_bus_a` was `cnt_bus_b`, and the wire named
+   for four weeks (`mra` run 12, 2026-12-12, review round 11: `cnt_bus_a` (old name) was `cnt_bus_b`, and the wire named
    `ck_a` into the top-centre logic is `cnt_bus_c`). So text-map the rail's width for every row that crosses a
    rail of 40 px or more (`tools/textmap.py X0 Y0 X1 Y1 2`: the clean shot's map, and chip 1's metal map for a
    leg's edge lines under the metal), and look at the gap beside the rail with `tools/px.py col`. R74.
@@ -797,7 +797,7 @@ Traps, all of them real:
    nobody has drawn is not yet a source (`tl3` took the two ends of one L in `tl4`'s strip for two
    wires). Found 2026-11-18 (`lc1`, `tl4`).
 32. **Look all round every pad.** A pad is not the end of what reaches it. A metal can run on
-   through a pad (the follower stops at the ring: `lc2_w8474` had two pads in its run, `ck_out`
+   through a pad (the follower stops at the ring: `lc1_w7170` had two pads in its run, `ck_out`
    one); a pad can carry a second poly (`lc2`'s pad (5386,8951)); a poly drawn as ending on a pad
    whose metal carries the net on can go on below the pad (`eof`: RES, LPSTB and a reset copy ran on
    south into `lc1`'s bundle); a copy's pad can have a poly on a side the master's pad has none
@@ -988,7 +988,7 @@ Traps, all of them real:
    y 6717 straight through x 5300, where `tools/follow.py` had printed "wide from 5300,6720 to 5302,6720" and
    `tools/tl5_tracks.py` "chip 2 fails 5287-5312"; the tracer read both as a blot, because chip 1 was bright
    there. A blot it is, but it sat on a T: `lc1`'s metal of `rst_b` joins from the south just below it, so
-   `sl_gab`, `cdp2_w6845` and `rst_b` are one net. What would have caught it: `tools/ports.py --near` along the
+   `sl_gab` (old name), `cdp2_w6845` and `rst_b` are one net. What would have caught it: `tools/ports.py --near` along the
    wire (`lc1`'s port line 185 px away said its metal "turns east" at y 6720), and a look across the wire at
    every place a follower reports "wide" or one chip fails (a `tools/px.py` column a few pixels off each
    flank, or `tools/eof_tee.py` on the metal's flanks). `tools/eof_marm.py` scans a file's thin metals for
@@ -1073,7 +1073,7 @@ A 100,100:150,150 kind=clamp           # mark a transistor here: clamp, field (b
   2026-11-19: when a wire joins two nets that each have aliases in other packages' files, one line
   `@alias CANON-OF-ONE CANON-OF-THE-OTHER` in your file is enough). Where you can, alias the
   new name to the canonical name the net already has (`eofw`: `lc2` had `@alias lc1_w7170
-  lc2_w8474`, so the third name went in as `@alias lc1_w7170 eof_w7777`). A net whose labels in your
+  lc2_w8474`, so the third name went in as `@alias lc1_w7170 eof_w7777` (old name)). A net whose labels in your
   file are all aliases gives the same error when the file is extracted by itself, because the
   canonical name's label is in a file that is not loaded: put one label of the canonical name on
   your own geometry (`lc3`: `N P 5490,9429 lc1_w7170`). The renames are the refresh's (`/refresh6845`).

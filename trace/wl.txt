@@ -286,17 +286,17 @@ P 11372,7192:11412,7230
 C 11392,7210
 M 11390,7224 y6930 w=22
 # H2, y 7112-7132, is two pieces. East piece (H2b): from a pad with the contact (11350,7122)
-# east to mra's line x 12285 (cnt_la_a). The metal x 11315-11338 hangs from the pad and ends on
+# east to mra's line x 12285 (rc0_q_buf). The metal x 11315-11338 hangs from the pad and ends on
 # the gate pad of inverter I1.
 P 11330,7103:11370,7140
 C 11350,7122
 P 11360,7112:12275,7132
-P 12265,7104:12305,7142             # pad at the top of mra's line x 12285 (cnt_la_a)
+P 12265,7104:12305,7142             # pad at the top of mra's line x 12285 (rc0_q_buf)
 C 12285,7124
 M 12285,7110 y7270 w=18
 M 11333,7108:11368,7136
 M 11326,7108 y7332 w=22
-N P 11600,7122 cnt_la_a
+N P 11600,7122 rc0_q_buf
 # West piece (H2a): between two pads, contacts (11092,7122) and (11285,7122). The metal
 # x 11277-11297 brings I1's output up to it; the metal x 11080-11100 takes it on north.
 P 11072,7103:11112,7140
@@ -306,7 +306,7 @@ C 11285,7122
 P 11100,7112:11275,7132
 M 11287,7108 y7372 w=20
 M 11090,7136 y6930 w=20
-N M 11090,7000 cnt_la_a_n
+N M 11090,7000 rc0_q_buf_n
 # H1, y 7068-7088: from a pad with the contact (11155,7078) east. The metal x 11145-11165
 # runs down from the pad, jogs west at y 7262-7284 and goes on down at x 11090-11110 to a
 # contact (11107,7972) at the end of a poly line from the west (y 7960-7982).
@@ -332,7 +332,7 @@ P 12042,6943:12360,6962
 P 11345,6942:11362,7048                 # was drawn to y 6930 (eof run 104: the column's top edge is y 6939-6946 in both metal shots)
 N P 11500,7039 wl_h0
 
-# ---- inverter I1: la_n = NOT cnt_la_a
+# ---- inverter I1: la_n = NOT rc0_q_buf
 D 11428,7268:11470,7358
 C 11447,7285
 P 11302,7300:11342,7336

@@ -151,7 +151,7 @@ undrawn contacts (see Not done).
 | x 3004-3063, y 4504-4530 | **run 4, piece 4**: the top of `tla`'s column above the band of `tl3_w3982`: a diffusion band west to piece 2's VSS box; no tie to the pad above (AMB-009) |
 | y 2500-2960 | horizontal metal tracks and rows north of the cluster: `tla`'s (y 2728), run 2's (y 2640, 2812 and the rows), and **run 5, piece 5**: `tl4_w4068`'s metal y 2554 with its east pad (3453,2553) and the poly north from it; `sl_eq_r5_n`'s pad (2868,2596) and metal y 2598 / x 3503 / y 2509; the VSS arm y 2893-2948 onto R3's top; the VSS plane's lower edge (y 2507, to x 3388) |
 | x 2817-3180, y 5900-6300 | the small cluster's east half: **this piece** |
-| x 2890-3533, y 6300-6350 | `rcs_thin_e`'s pad (2913,6327) and its poly row east (drawn); `lc_step`'s row y 6268-6290 is `ur`'s |
+| x 2890-3533, y 6300-6350 | `r3_hi_zero`'s pad (2913,6327) and its poly row east (drawn); `lc_step`'s row y 6268-6290 is `ur`'s |
 
 ## Logic
 
@@ -201,7 +201,7 @@ Evidence (commands in `cache/scratch/tl2/survey.md`):
 - `c4l3_co`'s metal x 2865-2877: one line from `tla`'s pad (2870,5502) south through the
   cluster and out of the strip at y 6350 (`follow.py 2870 6100 N` runs to y 5498, `S` to
   y 6374). Dim over the upper tie box (y 5981-6010), no pad, no bright centre.
-- `rcs_thin_e` (thin metal E, x 2906-2920): on south from `tla`'s piece (y 5400) to a pad with
+- `r3_hi_zero` (thin metal E, x 2906-2920): on south from `tla`'s piece (y 5400) to a pad with
   a contact (2913,6327): bright centre in a dark ring in both metal shots and a green hole in
   the clean shot (`textmap.py 2886 6296 2946 6350 3`). From the pad a poly row runs east along
   y 6316-6337, under the VSS metal x 3257-3305 and `ur`'s metal x 3347, out of the strip at
@@ -863,7 +863,7 @@ clear of it; the pull-down stays 52/19.
 | `tl1_w6022` | P | x 2817, y 6187-6203 | in | the third latch's output (`tl1`): the lower inverter's gate |
 | `tl1_w5936` | P | x 2817, y 6228-6247 | out | the upper inverter's output, on to `tl1`'s row and the metal x 2500 |
 | `c4l3_co` | M | x 2865-2877, y 6350 | ? | thin metal on south |
-| `rcs_thin_e` | P | x 3533, y 6316-6337 | ? | row east from the pad (2913,6327) |
+| `r3_hi_zero` | P | x 3533, y 6316-6337 | ? | row east from the pad (2913,6327) |
 | `vss` | M | x 3257-3305, y 6350 | - | the metal from R3's foot, on south |
 | `rcs_mn3852` | P | x 2817, y 2848-2866 | out | row y 2857 to tl1's gates; comes through the strip from the east |
 | `rst_ck` | P | x 2817, y 2890-2908 | out | row y 2899 to tl1's gates; pad (3410,2899) of track H's upper piece on it |
@@ -910,9 +910,9 @@ clear of it; the pull-down stays 52/19.
 ## Ambiguities
 
 1. **The lower unit's tie box under thin metal E** (2895-2927, 6042-6062). Thin E is dark
-   over it for 30 px. Read as a pass-over (see above). If it were a contact, `rcs_thin_e`
+   over it for 30 px. Read as a pass-over (see above). If it were a contact, `r3_hi_zero`
    would be `tl2_w6070`; if the metal were cut there, the pad (2913,6327) and its row would be
-   on another net than `tla`'s `rcs_thin_e`. Working assumption: one metal, no contact.
+   on another net than `tla`'s `r3_hi_zero`. Working assumption: one metal, no contact.
 2. **The upper unit's node lies under thin metal E** (x 2897-2930, y 5935-6005) and
    `follow.py` gives a contact candidate (2912,5983). The metal dims there only from C-D to
    9-A (chip 2) with no ring, and not at all in chip 1; the clean shot is protected tan with
@@ -1422,7 +1422,7 @@ Round 10: no findings that change a connection.
   as the follower shows (`cache/scratch/tl2/pieces_AE.txt`), except track B's two contacts above.
 - The rows under the foot east of x 2817 are done (y 5371, 5458 by run 2; the others by `tla`,
   `bw`, `amrw`).
-- `rcs_thin_e`'s row east of x 3533 (towards its driver) and `c4l3_co`'s metal south of
+- `r3_hi_zero`'s row east of x 3533 (towards its driver) and `c4l3_co`'s metal south of
   y 6350.
 - The VSS metal south of (3281,6350).
 
@@ -1442,7 +1442,7 @@ Round 10: no findings that change a connection.
 
 - `sl_eq_r5_n` is NOT `sl_eq_r5` (`sl_eq_r5_n`), driven from the east (`eof`); "follow.py: on to x 3752"
   was the follower turning onto the wide metal x 3648-3760; the metal ends on the pad (3606,2510).
-- `rcs_thin_e`'s row east of x 3533 ends on the pad (3973,6329), whose metal goes south to `ur`'s pad
+- `r3_hi_zero`'s row east of x 3533 ends on the pad (3973,6329), whose metal goes south to `ur`'s pad
   (3968,6410) (`tl3` run 11); `tl3_w3982`'s driver "on track J's arm": the arm leads to `tl3_w3982`;
   the wire `tl3` called w4763 is `tc1_o3527`.
 
@@ -1493,4 +1493,4 @@ Round 10: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- Line 1425, Not done "`rcs_thin_e`'s row east (towards its driver)": the driver is traced, NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2).
+- Line 1425, Not done "`r3_hi_zero`'s row east (towards its driver)": the driver is traced, NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2).
