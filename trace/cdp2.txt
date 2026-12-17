@@ -188,9 +188,9 @@ C 10113,5740 s=22x22
 M 10506,5730 y5990 w=22              # s7: line 6000
 C 10502,6000 s=22x22
 C 10502,5740 s=22x22
-?P 9711,5728:9740,5752               # pads under the top contacts; the poly goes on right and up
-?P 10099,5728:10128,5752             #   (seen at 1x only), into the row above
-?P 10488,5728:10517,5752
+P 9711,5728:9740,5752               # pads under the top contacts; the poly goes on right and up:
+P 10099,5728:10128,5752             #   cdp1's rows D and E (input t of each comparator cell)
+P 10488,5728:10517,5752
 # s3 is different: its track b is the metal x 8900 below, on line 5826. The metal at track b's place in
 # channel 1 is data bus bit 7 on its way from cdp1 (the metal that comes down in s4's column, a poly jumper)
 # to line 6042, and ends there: bare ground at y 6066-6078 in both metal shots. Corrected 2026-12-17 (R68):
@@ -218,15 +218,15 @@ M 8900,5730 y6392 x8942 w=16
 C 8900,5825 s=20x20
 C 8900,5739 s=20x20
 P 8886,5730 x9086 w=16               # band from the pad to the right,
-?P 9080,5700 y5747 w=18              #   turning up at x 9080 (seen at 1.4x only)
+P 9080,5700 y5747 w=18              #   turning up at x 9080 (on: cdp1's rows D and E)
 
 # --- output metal (q) of each slice: up from the cell to a contact at y 5740
 C 9118,5740 9508,5740 9897,5740 10287,5740 10677,5740 s=22x22
-?P 9104,5728:9133,5752               # what the contact lands on and where it goes: not traced
-?P 9494,5728:9523,5752
-?P 9883,5728:9912,5752
-?P 10273,5728:10302,5752
-?P 10663,5728:10692,5752
+P 9104,5728:9133,5752               # pads; the poly goes up: cdp1's rows D and E (input q)
+P 9494,5728:9523,5752
+P 9883,5728:9912,5752
+P 10273,5728:10302,5752
+P 10663,5728:10692,5752
 
 # =====================================================================================
 # Row C (y 7500-7825): seven more copies of the latch cell, slices s1..s7 (found by
@@ -393,12 +393,11 @@ D 9251,7176:9279,7262                # o2
 D 9251,7170:9305,7194                #   and its arm to the right under m3 (no contact to m3),
 D 9272,7214:9350,7245                # load strip of o2, to the VCC land
 P 9282,7201:9345,7258                # load gate block
-?P 9281,7189:9306,7203               #   its join to the box: a light strip y 7193-7200 lies between (review round 10)
-B 9272,7170:9306,7197                # the box at the arm's end: the load's tie (2026-12-17; until then assumed at the
-                                     #   block's lower left corner, where there is none)
-?P 9296,7157:9309,7178               # p1's corner lies on the same box (notes, piece p1): two lines between p1 and the
-                                     #   box's inside, where a separate poly needs three
-# (o2, the output node: one net with p1 by the ?P above, so it has no name of its own)
+P 9284,7192:9306,7203                #   its upper edge, on into the box from the south: the load's tie
+B 9272,7166:9309,7201                # the box at the arm's end
+P 9284,7157:9309,7173                # p1's corner, into the same box from the north (this join and the tie are firm since
+                                     #   2026-12-17, read on ten copies: notes/blocks/cdp1.md, piece p1)
+# (o2, the output node: one net with p1 by that box, so it has no name of its own)
 
 # --- net y = NOR(q, c): pull-down gated by c beside the VSS tab land, pull-down gated by
 # q under the next slice's VSS rail, load from the VCC land extension
