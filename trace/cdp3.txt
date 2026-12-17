@@ -624,7 +624,7 @@ C 7835,9401 s=24x24
 P 7826,9390:7848,9502                 # cross-under: no metal over it between the two contacts (4x, both chips)
 C 7835,9490 s=24x24
 M 7848,9490 x7772 y10146 w=18
-N M 7835,9300 cdp3_k_a
+N M 7835,9300 db_b7
 
 # ======================================================================
 # Row A (y 8040-8830; run of 2026-11-19): six copies of cdp4's comparator cell over six
@@ -942,8 +942,7 @@ C 8182,8580
 # Columns c0 and c1 have no cell in rows A and C, so bit 7 goes round the west logic: a metal, a poly
 # jumper and line 6042 (both cdp2's), a metal x 8335, a poly hop under the VCC metal, a metal x 8162 through
 # row C's slice s1 (cdp2's "track b" there), a second hop, the metal x 8291, the poly y 9168, the metals
-# x 7835 and x 7772 (drawn above as cdp3_k_a), a poly under the VCC metal and the metal x 7687.
-N P 9300,5069 db_b7
+# x 7835 and x 7772 (drawn above; named cdp3_k_a until this run), a poly under the VCC metal and the metal x 7687.
 M 9291,5070 y5109 x9335 y5710 w=16    # from cdp1's pad, the jog, down to cdp2's piece in s4's column
 M 8335,6055 y6714 w=16                # from line 6042's west end down across channel 2
 P 8318,6697:8352,6731                 # pad
@@ -965,4 +964,3 @@ P 7676,10255:7705,10287               # pad
 C 7687,10272
 M 7687,10272 y10690 w=18              # c0's bit line, into the row H cell
 @alias db_b7 cdp3_bl_c0
-@alias db_b7 cdp3_k_a

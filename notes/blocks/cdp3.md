@@ -215,10 +215,10 @@ contact (8178,9275) under a wide VCC metal that becomes c1's VCC rail.
   below and unlike the pads (7940,8300), (7945,8750), (7878,9228), whose holes are round and green in the same
   shot (`tools/cdp3_mos.py`, five shots, 7x; `tools/px.py row 9234`); both edge lines of the metal run on over
   it (chip 2, 58 of 61 rows).
-- `cdp3_k_a` only passes: metal at x 7835 from a contact (7833,9165) on the poly line y 9168 (east end: the
+- A piece of `db_b7` (former name `cdp3_k_a`) only passes: metal at x 7835 from a contact (7833,9165) on the poly line y 9168 (east end: the
   contact (8290,9165)) down to a contact (7835,9401), a poly cross-under below the metal bar of `bus_eq_r15` (no
   metal over it, checked at 4x in both metal shots), contact (7835,9490), metal west and then down at x 7772 to the
-  contact (7771,10143). It is a piece of data bus bit 7 ("Data bus bit 7" below).
+  contact (7771,10143): "Data bus bit 7" below.
 
 ### The cursor match latch beside row A (2026-12-17; traced; AMB-047 resolved)
 
@@ -290,7 +290,7 @@ Columns c0 and c1 have no cell in rows A and C, so bit 7 goes round the west log
 | metal | x 8162, over `cdp2`'s piece `ga` and through row C's slice s1, to the pad (8162,8060) | both |
 | poly | y 8060 east to the pad (8291,8060) | `cdp3` |
 | metal | x 8291 to the contact (8290,9165) | `cdp3` |
-| poly, metal | `cdp3_k_a`: y 9168, x 7835, the cross-under, x 7772 to the pad (7771,10143) | `cdp3` |
+| poly, metal | y 9168, x 7835, the cross-under, x 7772 to the pad (7771,10143) | `cdp3` |
 | poly | y 10141 west, x 7692 south to the pad (7687,10272) | `cdp3` |
 | metal | x 7687 into the row H cell of c0 | `cdp3` |
 
