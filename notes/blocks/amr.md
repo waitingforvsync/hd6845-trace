@@ -2,22 +2,19 @@
 
 ## Status
 
-As of 2026-12-12 18:39 +0000 (run 4, Tom Seddon's session, unattended; Claude Fable 5.2). **The package is finished:
-its region is drawn, with no uncertain item.**
+As of 2026-12-17 15:56 -0600 (run 5, a run of Matt Godbolt's loop; Claude Fable 5.2). **The package is finished: its region and the
+strip south of it are drawn, with no uncertain item.**
 
 - **The slices** (y 5540-6440; `trace/amr.txt`, cell `amr_slice` four times; 57 transistors): R3 bits 4-7, the
   4-bit comparator against `c4l0`..`c4l3`, and the match line `amr_eq_r3` with its route to `tla`
-  (`trace/amrw.txt`). Traced 2026-11-17 (review rounds 1-6); run 3 re-read its fifteen `?` items at their own
-  places (fourteen firm, one removed: the short metal x 12957 has no contact and floats; "Run 3" below), and run
-  4 the three places that were doubted without a `?` (b4's q line beside the rail's pad: present, no contact;
-  b4's PF and the load plate: two polys; the VCC rail's outline: two steps, now drawn; "Run 4" below).
-  `amr_eq_r3` and the equations of bits 4 and 5 are FIRM (`tools/unsure.py --equations`); those of bits 6 and 7
-  depend only on `bust`'s two `?P` rows, which carry `c4l2` and `c4l3` to the slices.
-- **The band at the foot of the slices** (y 6400-6600; run 2, 5 transistors, no `?` item): one diffusion band
-  under all four slices with one pull-down per slice, gated by the slice's stored bit, and a depletion load at
-  its west end: **`rcs_thin_e` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`)**, firm. It joins `busl`'s
-  buried contact (11703,6556), so the select of `tla`'s selector is "R3's high nibble is zero" ("Run 2" below).
-  The supply rails are drawn through to y 6600.
+  (`trace/amrw.txt`). All their equations are FIRM (`tools/unsure.py --equations`), bits 6 and 7 since run 5
+  re-read the two rows that carry `c4l2` and `c4l3` (R76).
+- **The band at the foot of the slices** (y 6400-6600; run 2, 5 transistors):
+  **`rcs_thin_e` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`)**, firm: "R3's high nibble is zero".
+- **The supplies** (`trace/amrs.txt`, run 5; metal only): the strip y 6600-6850 between the slices and `mra`'s
+  columns, the VSS plane over the slices, the trunk x 11290-11610 it hangs from, the band along the top and the
+  metal round the VSS pad. `mra`'s, `rdp1`'s, `cdp1`'s and `tlb`'s VSS rails are now one drawn metal with the VSS
+  pad, not joined by their label only ("Run 5" below).
 
 ## The slice and its two ends: summary of the first runs (2026-11-17 19:25 +0000, contributor session; reviewed, Rounds 1-5)
 
@@ -531,6 +528,78 @@ No contact, no net and no transistor is touched: the rail's two contacts lie ins
 Extraction unchanged: `amr` by itself 42 nets, 62 transistors (4 errors: the contacts whose metal is in
 `trace/bust.txt` and `trace/amrw.txt`); every file 2,449 nets, 5,113 transistors, 0 errors, 0 warnings.
 
+## Run 5 (2026-12-17): the supplies round the slices, and R76
+
+Four wiring pieces, no transistor. Edges from cuts across every stretch in both metal shots (`tools/px.py row` /
+`col` at 4 px; metal is red over 165 and green over 118 on the mean of 17 px across the cut), each stretch seen in
+a view with the trace outlined (metal shot and clean shot at 1.6-2.3x; the trunk also at 0.4x in chip 1's metal shot).
+Drawn to the dark edge lines, about 3 px. None of these metals has a contact in the stretches drawn: the dark
+blots on them lie at different places on the two chips, and the clean shot shows field (pink, green) and the
+crossing polys, without a hole or pits.
+
+### s1: the strip y 6600-6850 (`trace/amrs.txt`)
+
+The seven rails that leave the slices are the seven rails below. Three go straight, four step east by a strap:
+
+| Rail at y 6600 | Route | Rail at y 6850 |
+|---|---|---|
+| VSS x 11433-11481 (b4) | straight | x 11434-11478 (`eof` run 104, `wl`) |
+| VCC x 11607-11659 (b4) | straight | x 11605-11657 (`eof` run 104, `wl`) |
+| VSS x 11825-11873 (b5) | straight | x 11824-11876 (`mra` run 13) |
+| VCC x 11997-12049 (b5) | strap y 6800-6853 east to x 12462 | x 12412-12462 (`mra`) |
+| VSS x 12214-12262 (b6) | strap y 6714-6766 east to x 12744, then south | x 12696-12744 (`eof`, the unit over `mra`) |
+| VCC x 12388-12440 (b6) | strap y 6628-6680 east onto the next VCC rail; ends there | (none of its own) |
+| VCC x 12778-12830 (b7) | through that strap to the strap y 6714-6766, east to x 12982, then south | x 12930-12982 (`eof`, `mra`) |
+
+Between the VSS strap y 6714-6766 and the VCC strap at the same height lies open ground, x 12746-12776, in both
+metal shots (the poly row y 6735 is orange there). `slbus`'s five poly rows and the row of `rc_eq_r7`
+(y 6814-6834) pass under rails and straps with no pad.
+
+### s2: the VSS plane and its trunk
+
+The plane of `rdp1` (y 5246-5562, east of x 13350) goes on west over the slices: south edge y 5565 to x 12826, then
+y 5545; north edge y 5247 to x 13150, then y 5226. Its west edge is x 11290. There it turns **north as a trunk
+x 11290-11610 up to y 2190**. 34 poly rows of the bus fields (y 2717-5183) pass under the trunk, eight poly columns
+under the plane; none has a pad there. Two arms leave the trunk east: y 2833-2882 to x 11856, the foot of the VSS
+rail of the VSYNC and HSYNC inverters (`eof`'s `M 11829,2197 y2850`), and y 3743-3793 to `tr1`'s upper rail
+(x 11940).
+
+### s3: the band along the top, and the VSS pad
+
+`tlb`'s plane (drawn to x 7240) goes on east as a band y 2190-2506 to the trunk. Between x 8344 and x 10544 the band
+is one with the metal round the **VSS pad** (8950,1100): the block y 1515-2200, the columns west and east of the
+pad's four cut-outs and the pad's own four arms. The bond ball hides the pad's middle; its arms are seen on all four
+sides. East of it that metal is one with the VSS strip of VSYNC's output driver (`trace/pads_out.txt`). From the band hang
+four rails: x 7747-7816 (`tc1`'s strap y 2975-3040), x 9138-9207, 9917-9986 and 10698-10766 (`cdp1`'s rails, from y
+about 2950). The ground rail of the RES and LPSTB buffers (`trace/pads_in_top.txt`, y 1834-1886) turns south at x
+7987-8033 into the band. Not drawn: the peripheral ring north of y 690 and what hangs from it (`padring`).
+
+What it settles: `tools/amr_supply.py` follows drawn metal alone, without the rule that all metal labelled `vss` is one
+net. One piece now holds the VSS pad, `tlb`'s plane, `tc1`'s, `cdp1`'s, `tr1`'s, `rdp1`'s and `mra`'s rails and the left
+array's: 168 of the trace's `vss` labels. Before, those lay on 18 pieces. Still apart and joined by label only: 113
+more `vss` pieces and 91 `vcc` pieces (`tools/amr_supply.py --list vss`), most of them output drivers and the lower
+halves of rails. No drawn VCC metal reaches the VCC pad (9000,19850).
+
+### r76: `c4l2`'s and `c4l3`'s rows across the crossing field x 6450-6970 (`trace/bust.txt`)
+
+Both `?P` rows are poly from pad to pad and are drawn firm. `tools/px.py row 4654` and `row 4699`, x 6400-7000: in each
+gap between the five metals that cross (x 6537-6583, 6613-6633, 6687-6737, 6789-6805, 6840-6884) both metal shots are
+orange (chip 2 green 93-135, blue 38-65; plain ground beside it has blue 80-95) and the stripped shots red-brown; under
+the metals the clean shot is salmon (212-227/163-178/113-128) without a line across but the metals' own edges. The rows
+keep their height: y 4655 and y 4699 on both sides of every metal, with the rows above and below (y 4612, y 4740) at the
+same spacing. No pad under any of the five metals.
+
+The four end pads were drawn 5-33 px off their places and are moved: (6492,4655) and (6970,4655) for the upper row
+(`c4l2`), (6447,4699) and (6928,4698) for the lower (`c4l3`). Each has a ring in the metal shot and a hole in the clean
+shot; the metals that end on them are lengthened or shortened to match. The connections are the same.
+
+With this `r3c_b6_nor`, `r3c_b6_x`, `r3c_b7_nor`, `r3c_b7_x` are FIRM; no equation changed.
+
+### After run 5
+
+Every file: 2,516 nets, 5,240 transistors, 0 errors, 0 warnings, as before the run; `.venv/bin/python
+tools/sameconn.py 44bacdb`: `connections identical`.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -540,8 +609,8 @@ Extraction unchanged: `amr` by itself 42 nets, 62 transistors (4 errors: the con
 | `wr_r3` | poly | y 5636, x 11445-13125 | in | R3's write strobe, from `rdp1`'s x 13327 line |
 | `r3_b4_q` ... `r3_b7_q` | poly | from the pad (12957 - 390k, 6348) south | internal since run 2 | each is the gate of its slice's pull-down on `rcs_thin_e`'s band ("Run 2"); no other end |
 | `amr_eq_r3` | diffusion; poly from the buried contact (11601-11628, 6286-6307) | y 6246-6272, x 11445-13047; pad (11350,6347) | out | to the top-left logic (the section "The inputs and the match line's route" below) |
-| `vss` | metal | x 12628 - 390k and x 13021: y 5545 (to the wide metal above); y 6600 for the three west rails (x 11433-11481, 11823-11871, 12214-12262), which run on south; the two east ones end at y 6575 | | rails; each has the contact of a pull-down's source land at (12627 - 390k, 6438), the last at (13017,6438) |
-| `vcc` | metal | x 12804 - 390k (52 wide), y 6600 | | each slice's VCC rail widens west at y 6362-6410 and goes on south 46 px further west; the two east ones (x 12388-12440, 12778-12830) run into a horizontal metal y 6620-6660, not drawn; the west one carries the contact of the band's load (11615,6444) |
+| `vss` | metal | x 12628 - 390k and x 13021: y 5545 (to the wide metal above); the three west rails (x 11433-11481, 11823-11871, 12214-12262) run on south through the strip ("Run 5"); the two east ones end at y 6575 | | rails; each has the contact of a pull-down's source land at (12627 - 390k, 6438), the last at (13017,6438) |
+| `vcc` | metal | x 12804 - 390k (52 wide), y 6600 | | each slice's VCC rail widens west at y 6362-6410 and goes on south 46 px further west, through the strip ("Run 5"); the west one carries the contact of the band's load (11615,6444) |
 | `rcs_thin_e` | diffusion | the band y 6504-6547, x 11438-13042; `busl`'s buried contact (11703,6556) | out | joined to `busl`'s poly by overlap with its tongue (`D 11692,6510:11714,6566`): no port |
 
 ## Review
@@ -706,17 +775,13 @@ Round 9: no findings that change a connection.
 
 ## Not done
 
-Nothing in the package's region (x 11400-13050, y 5250-6600): it is drawn, `trace/amr.txt` and `trace/amrw.txt`
-have no uncertain item, and the places doubted without a `?` are re-read (run 4, 2026-12-12). What is left lies
-outside it and is other rows' work:
+Nothing in the package's region (x 11400-13050, y 5250-6850). `trace/amr.txt`, `trace/amrw.txt` and `trace/amrs.txt`
+have no uncertain item. What is left lies outside it and is other rows' work:
 
-1. `bust`'s two `?P` rows (`trace/bust.txt`: `?P 6460,4657 x6960` and `?P 6470,4700 x6923`), on which the names
-   of bits 6 and 7's compared lines (`c4l2`, `c4l3`) depend: a re-read at their own place (x 6460-6960, in the
-   regions of `fld` and `tc2`), not `amr`'s file.
-2. The strip between `amr` and `mra` (x 11400-13050, y 6600-6850) is in no Queue row: the seven supply rails
-   that leave `amr` at y 6600, and the horizontal VCC metal y 6620-6660 (x 12390-12840) that the two east VCC
-   rails run into (`slbus` draws the strip's poly rows).
-3. Where the selector's output `tla_w3417` goes on from `tl4_w4545` is `tl4`'s.
+1. The supplies that are joined by label only (run 5, "What it settles"): the peripheral VSS ring north of y 690 with
+   the output drivers' strips (`padring`), and VCC, which no package has followed to its pad (9000,19850).
+   `tools/amr_supply.py --list vss` (or `vcc`) lists the pieces.
+2. Where the selector's output `tla_w3417` goes on from `tl4_w4545` is `tl4`'s.
 
 ## The inputs and the match line's route (`trace/amrw.txt`)
 
@@ -832,7 +897,7 @@ vertical sync width counter) and `amr_eq_r3` after it is left to the coordinator
    under it is `?D`.
 2. `bust`'s west pads of the crossing field for `c4l2` and `c4l3` are drawn about 30 px from
    where the pads are ((6492,4655) and (6452,4700) in `cf2.png`, drawn at (6460,4657) and
-   (6470,4702)); the connections are the same.
+   (6470,4702)); the connections are the same. (Moved to their places by run 5, 2026-12-17.)
 
 ### Review
 

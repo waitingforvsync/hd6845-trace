@@ -4,20 +4,8 @@
 
 # -- run 2: the band at the foot of the slices. rcs_thin_e leaves through busl's buried contact (11703,6556):
 # joined by overlap with busl's tongue, no port.
-vss  M  11433-11481,6600  -  VSS rail of column b4, runs on south (seen to y 6660; not followed)
-vcc  M  11607-11659,6600  -  VCC rail of column b4 (the load's contact is on it), runs on south (seen to y 6660)
-vss  M  11823-11871,6600  -  runs on south (seen to y 6660)
-vcc  M  11997-12049,6600  -  runs on south (seen to y 6660)
-vss  M  12214-12262,6600  -  runs on south (seen to y 6660)
-vcc  M  12388-12440,6600  -  runs into a horizontal metal y 6620-6660 (x 12390-12840), not drawn
-vcc  M  12778-12830,6600  -  runs into the same horizontal metal
 
 # -- the slices (2026-11-17)
-vss  M  11433-11481,5545  -  the rail hangs from the wide metal y 5450-5545
-vss  M  11823-11871,5545  -  the same
-vss  M  12214-12262,5545  -  the same
-vss  M  12604-12652,5545  -  the same
-vss  M  12998-13044,5545  -  the same (the rail east of the last slice)
 wr_r3  M  13320-13334,6390  in  R3's write strobe: the metal x 13327 from rdp1's pad (13310,6385)
 db_b7  M  12650-12720,5177  in  pad on the bus line y 5177 (bust)
 db_b6  M  12260-12330,5135  in  pad on the bus line y 5135 (bust)
@@ -30,3 +18,13 @@ c4l0  P  4715,6157  in  from urch
 c4l1  P  4715,6197  in  from urch
 c4l2  P  4715,6239  in  from urch
 c4l3  P  4715,6281  in  from urch
+# -- the supplies (trace/amrs.txt, run 5)
+vss    M  7240,2190-2506       -    the band, one with tlb's plane
+vss    M  8344-10600,690       -    the metal round the VSS pad goes on north into the peripheral ring (not drawn)
+vss    M  13350,5247-5565      -    the plane, one with rdp1's
+vss    M  11434-11478,6850     -    VSS rail of b4, on south as wl's (joined)
+vcc    M  11605-11657,6880     -    VCC rail of b4, on south as wl's (joined)
+vss    M  11824-11876,6850     -    VSS rail of b5, on south as mra's (joined)
+vcc    M  12412-12462,6850     -    VCC rail of b5, on south as mra's (joined)
+vss    M  12696-12744,6825     -    VSS rail of b6, on south through eof's unit as mra's (joined)
+vcc    M  12930-12982,6835     -    VCC rail of b7, on south through eof's unit as mra's (joined)

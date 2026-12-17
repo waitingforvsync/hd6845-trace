@@ -22,3 +22,9 @@
 5440,5790:5940,5950    route  c4l0-c4l3 rows | four poly rows between the nested metals
 5880,4560:6500,5800    route  c4l0, c4l1 north | two nested metals to the crossing field (beside bust's two for c4l2, c4l3)
 6440,4482:7882,4625    route  c4l0, c4l1 to cdp1 | rows across the crossing field, metals east and north to the pads of the rows that enter cdp1 as c4l0 / c4l1
+# the supplies (trace/amrs.txt, run 5)
+11400,6600:13050,6850  route  supply strip, amr to mra | the seven rails of R3's high nibble go on as the rails of the counters below: three straight, four stepped east by straps y 6628-6680, 6714-6766, 6800-6853; slbus's poly rows cross under them
+11290,5226:13350,5565  power  VSS plane, west part | over the slices; their VSS rails hang from it
+11290,2190:11610,5226  power  VSS trunk | from the band along the top down to the plane; arms to the VSYNC/HSYNC inverters (y 2833-2882) and to the selection logic's rail (y 3743-3793)
+7240,2190:11290,2506   power  VSS band along the top | one with the metal round the VSS pad; tc1's and cdp1's rails hang from it
+8344,690:10544,2190    power  metal round the VSS pad | pad (8950,1100) with four cut-outs

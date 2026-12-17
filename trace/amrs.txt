@@ -1,0 +1,59 @@
+# amrs: supply metal round R3's high nibble (run 5, 2026-12-17). notes/blocks/amr.md, "Run 5". Metal only: no
+# transistor and no contact. Edges from cuts across each piece in both metal shots (px.py row / col at 4-8 px),
+# each piece looked at in a view with the trace outlined; the clean shot shows field and other nets' polys
+# under all of it (pink and green; no hole, no pits).
+@block amrs
+
+# =====================================================================================
+# s1: the strip between amr and mra, y 6600-6850. The seven rails that leave amr at y 6600 go on as the seven
+# rails of mra / wl / eof below. Three go straight, four step east by a horizontal strap. slbus's five poly
+# rows and rc_eq_r7's row pass under them without a pad.
+# =====================================================================================
+M 11457,6590 y6850 w=48                 # VSS, b4: straight, onto eof's M 11456,6842 y6940 (wl's rail)
+M 11633,6590 y6890 w=52                 # VCC, b4: straight, onto eof's M 11631,6878 y6945 (wl's rail)
+M 11849,6590 y6860 w=48                 # VSS, b5: straight, onto mra's M ... x11850 y6850
+M 12023,6590 y6853 w=52                 # VCC, b5: south to the strap y 6800-6853 ...
+M [ 11997,6800 12462,6800 12462,6860 12412,6860 12412,6853 11997,6853 ]   # ... east, onto mra's VCC rail M 12437,6850 ...
+M 12238,6590 y6766 w=48                 # VSS, b6: south to the strap y 6714-6766 ...
+M [ 12214,6714 12744,6714 12744,6830 12696,6830 12696,6766 12214,6766 ]   # ... east, and south onto eof's M 12720,6820 y7140
+M 12414,6590 y6680 w=52                 # VCC, b6: south to the strap y 6628-6680 ...
+M 12388,6628:12830,6680                 # ... which joins it to the next slice's VCC rail
+M 12804,6590 y6766 w=52                 # VCC, b7: south through that strap to the strap y 6714-6766 ...
+M [ 12778,6714 12982,6714 12982,6840 12930,6840 12930,6766 12778,6766 ]   # ... east, and south onto eof's M 12956,6830 y7135
+N M 12238,6650 vss
+N M 12500,6740 vss
+N M 12600,6655 vcc
+N M 12880,6740 vcc
+N M 12200,6826 vcc
+
+# =====================================================================================
+# s2: the VSS plane over amr, and the trunk it hangs from. The plane is rdp1's (trace/rdp1.txt, x 13350-17158)
+# west of x 13350; it ends at x 11290 and turns north there as a trunk 320 px wide.
+# =====================================================================================
+M 11290,5188:11610,5548                 # the corner
+M 11600,5226:13155,5548                 # the plane: north edge y 5226 to x 13150, then y 5247
+M 13145,5247:13360,5565
+M 12826,5540:13360,5565                 # south edge y 5545 to x 12826, then y 5565
+M 11290,2190:11610,5200                 # the trunk north; 34 poly rows of the bus fields pass under it, none with a pad on it
+M 11600,2833:11856,2882                 # an arm to the VSS rail of VSYNC's and HSYNC's inverters (eof: M 11829,2197 y2850)
+M 11600,3743:11955,3793                 # an arm: tr1's upper rail (M 11940,3766 x12065)
+N M 11450,3000 vss
+N M 12100,5450 vss
+
+# =====================================================================================
+# s3: the band along the top, from tlb's plane (x 7240) to the trunk, the metal round the VSS pad, and the
+# rails that hang from the band. The peripheral ring north of y 690 is not drawn (padring).
+# =====================================================================================
+M 7230,2190:11300,2506                  # the band
+M 8344,1515:10544,2200                  # the block between the band and the VSS pad (8950,1100)
+M 8344,690:8550,1525                    # west of the pad's four cut-outs
+M 9383,690:10600,1645                   # east of them, to vsync's VSS strip (trace/pads_out.txt)
+M 8780,690:9135,1525                    # the pad, and the metal north and south of it between the cut-outs
+M 8540,932:9390,1270                    # the pad, and the metal east and west of it
+M 7987,1870:8033,2200                   # the ground rail of the RES and LPSTB buffers (M 6950,1834:8050,1886) turns south here
+M 7747,2496:7816,2990                   # four rails south: tc1's (its strap y 2975-3040)
+M 9138,2496:9207,3040                   # cdp1's, slice by slice
+M 9917,2496:9986,3040
+M 10698,2496:10766,2960
+N M 8950,1400 vss
+N M 9500,2350 vss
