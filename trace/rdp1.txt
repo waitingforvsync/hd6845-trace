@@ -218,7 +218,7 @@ M 15016,5640 y6905 w=24
 # below or onto four rails that run south beside the upper array to the rails of the lower array's last two slices
 # (rdp2's, y 9540). Drawn whole on 2026-12-17 (edges from tools/rdp1_mruns.py in both metal shots, the steps at
 # 1.5x: su1.png, su2.png, east.png, east2.png); until then they ended at y 6400 and were named by structure.
-M 15430,5562 y6397 w=52
+M 15430,5562 y6358 w=52
 N M 15430,5800 vss
 M [ 15621,5667 15672,5667 15672,6600 15584,6686 15584,6910 15534,6910 15534,6661 15621,6572 ]   # onto the rail x 15552
 N M 15646,5800 vcc
@@ -325,14 +325,17 @@ M 13174,6330 y7135 w=20
 P 13150,6328:13192,6362
 C 13170,6345
 P 13180,6336:13425,6354               # to the foot of sm1's strobe loop; the cells carry the line on
-# wr_r3: the line from the north at x 13327 ends on a pad with a contact (13310,6385); poly east
-# along y 6377-6395 below the row to x 15437, north into the strobe loop of slice t0. (The left
-# group's strobe poly ends, rounded, at x 15355: 3x view stb1.png.)
+# wr_r3: the line from the north at x 13327 ends on a diffusion box with a contact (13323,6391); a DIFFUSION wire runs
+# east from it along y 6383-6399 below the row (drawn as poly until review round 1 of run 2, 2026-12-17: under the rails
+# tan, red over green 23, where the poly rows beside it are salmon, 50; in the open chip 2 blue 85-92 against 46-63; no
+# poly crosses it) to a closed buried-contact box (15411-15453, 6370-6411), from which the poly goes north into the
+# strobe loop of slice t0 (f1.png, 4.2x, four shots). (The left group's strobe poly ends, rounded, at x 15355: stb1.png.)
 M 13327,6370 y7135 w=20
-P 13292,6366:13345,6408
-C 13310,6387
-P 13320,6377:15450,6395
-P 15425,6336:15450,6395               # up to the foot of t0's strobe loop
+D 13304,6370:13344,6412
+C 13323,6391
+D 13340,6383:15443,6399
+B 15412,6371:15452,6410
+P 15424,6348:15442,6399               # up to the foot of t0's strobe loop
 P 15416,6336:15464,6354
 
 # ---- the four outputs of the mid-right 4-bit counter: mrach's tracks T0, T1, T3, T4 continued

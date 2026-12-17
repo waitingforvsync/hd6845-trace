@@ -43,9 +43,10 @@ pitch of the array below and four more, 477 px (not 390) further right.
 - **R5** (the five latches): the wiring channel's track T2 (`wr_r5`) ends on a contact
   (13170,6345); its poly runs east along y 6335-6355 into the first latch's strobe loop.
   The strobe line ends, rounded, at x 15355, after the fifth latch (3x view `stb1.png`).
-- **R3** (the four latches): the line `wr_r3` from the north at x 13327 ends on a contact
-  (13310,6387); its poly runs east along y 6377-6395 *below* the row to x 15437 and turns
-  up into the strobe loop of the first of the four latches (`stb1.png`, `stb2.png`).
+- **R3** (the four latches): the line `wr_r3` from the north at x 13327 ends on a diffusion box with a
+  contact (13323,6391); a **diffusion** wire runs east along y 6383-6399 *below* the row to a buried contact
+  (15412-15452, 6371-6410), from which poly goes up into the strobe loop of the first of the four latches
+  (`f1.png`; corrected 2026-12-17: it was drawn as poly from a 3x view).
 
 R5 shares the data lines `db_b0`-`db_b4` with R7, R6 and R4 (one metal each from
 y 5632 to y 8815). R3 has four data lines of its own.
@@ -173,4 +174,25 @@ Nothing in the region. Outside it, seen from here: the four undrawn copies of th
 of x 13350 (over `amr`) and its band east of x 17200, y 6634-6710; the uncertain pieces of `sl3`'s and `sl4`'s lines.
 
 ## Review
+
+### Round 1 (2026-12-17, full review of run 2's batch, sections A-E; one fresh agent on Fable 5.2)
+
+Told to suspect: a tie of either island to its gate; the join of the gate column (14066,11661) to its row; contacts or
+branches on the row y 9144 and the metal x 16449; contacts of the poly lines under the VSS plane; the VCC rails' tops;
+the arm steps; breaks in the four long rails. Checked at 4x and more in two to four shots and with the text tools, and
+found correct: all of A (the rails, 100 px of bare ground north of every VCC rail and T2 piece, the long rails to y
+9640 with edge bars of 8-12 px only, no contact under the plane); all of B; C (by the tool at 45 copies, by eye at the
+master); D; E. Not checked: an island's tie by anything but the stripped shots; chip 2 alone does not settle the
+column's join at (14066,11692), where the island's edge and the row's coincide; T7 by eye at the other 44 copies.
+
+1. `wr_r3`'s row (x 13320-15442, y 6383-6399) is diffusion with a contact box at its west end and a buried contact at
+   its east end; drawn as poly (since run 1). **Confirmed** (`px.py` at three rails and three open places, `f1.png`).
+   No transistor and no net changes, but a buried contact is added and a contact lands on another layer, so it is
+   counted as a change of a connection. Fixed. The other rows drawn from the same views (`wr_r5`, `wr_r6`, `wr_r7`,
+   `rc_eq_r6`, `rc_eq_r7`) were measured the same way at x 13352 and 13383: poly, all five.
+2. The VSS rail x 15430 ends at y 6358, not 6397: confirmed, fixed; geometry only.
+3. `dbus`'s two boxes east of the rail x 16905 (y 8450-8580, 8752-8885) begin at x 16932, drawn from 16959: not this
+   package's file; to the handoff. Geometry only.
+
+Round 1: one finding that changes a connection, fixed.
 
