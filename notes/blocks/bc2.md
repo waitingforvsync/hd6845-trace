@@ -174,20 +174,6 @@ x 10528-10536: a question for `tl1`'s master, the same in a and b).
 Not drawn: a dark V in the clean shot at x 10420-10445, y 15615-15635, between the row `bc2_w15607` and
 the enable pad (10441,15650); acid reads bare field there (`b_v8.png`, 8x), so no poly joins them.
 
-## Not done
-
-In order:
-1. Where the latch units' wires go: north of y 14940 on the metal x 10441 (a's enable), the metal
-   x 10398 south of y 15440 (a's enable again), the metals at a's data, clear and output pads, and
-   b's metals x 10353 (data, south of y 15440), x 10441 (enable, south of y 15665), x 10226 (clear,
-   north of y 15515), x 10267 (output, north of y 15515). None is followed.
-2. Test the east column above y 14800 and below y 15750 for further copies; overlay the copy
-   at 6857,11495 on the metal shot and the mirrored candidate at all.
-3. The channel widths of the latch cell (the master's, see "Latch unit b"); not re-profiled here.
-4. West gate column; the routing (bus, L bundles, vertical tracks, among them the thin metals
-   x 10310, 10355, 10398 west of unit b); joins to `bc1`'s bus ends at x 9000, to `bw` and to `cdp4`;
-   floor-plan fragment.
-
 ## Run 2 (2026-11-27): the centre block, piece `inv`
 
 Matt Godbolt, on Claude Fable 5.2, 2026-11-27 08:11 -0600. The centre block of the bottom-centre logic (x 9100-10250,
@@ -272,14 +258,6 @@ x 9300: the two inputs come off that bus.
 2. **The framed boxes** (three output boxes, three ties) are drawn `B`: heavy outline, lighter interior, at the
    end of a poly with no other driver (the load's gate) or of the output poly.
 3. **W's supply** is not decided; nothing drawn rests on it.
-
-### Not done (run 2)
-
-- The rest of the block: the E rail's units below y 15300 (two more of another build at about y 15400 and
-  y 15570, and on), the W rail's units, the M rail's other loads, the nested wires on both sides and the bus
-  rows y 14690-14880 east of x 9870.
-- The six wires of this piece beyond its edges (ports).
-- The two supply bands.
 
 ## Run 2, piece `nand` (2026-11-27): three two-input NANDs on the E rail
 
