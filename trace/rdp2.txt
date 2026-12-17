@@ -70,7 +70,8 @@ P 14825,10393:14859,10419            # tab into the tie
 D 14837,10395:14872,10449            # diffusion under the tie, down to the nor node
 B 14831,10391:14861,10423
 D 14651,10459:14809,10474            # nor: band to the left, to T6
-?D 14807,10437:14944,10473           # nor: to the right, under the q poly (T7), to the next VSS land
+D 14807,10437:14944,10473            # nor: to the right, under the q poly (T7), to the next VSS land. Diffusion in all 45
+                                     # copies of this cell (tools/rdp1_t7.py, 2026-12-17), as rdp3 run 3 settled for its 16
 N D 14789,10449 {}_nor
 # --- T6: c pulls nor down. Gate = poly from the lower contact on the c track
 D 14619,10399:14692,10425            # VSS arm from the land
