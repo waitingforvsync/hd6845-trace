@@ -1,0 +1,9 @@
+# rdp1: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py). Made in run 2 (2026-12-17).
+vss           M  13350,5246-5562      -    the VSS plane, on west over amr
+vss           M  17200,6634-6710      -    a band of the plane, on east
+sl_eq_r5      P  13533-13556,5450     out  R5's match, north under the plane (bust draws it on)
+rc_eq_r7      P  13340,6814-6834      out  R7's match, west (eof draws it on)
+rc_eq_r6      P  13290,7572-7588      out  R6's match, to the wiring channel (mrach)
+wr_r7         P  13290,7529-7545      in   R7's write strobe, from the wiring channel (mrach)
+h_eq_r0half   M  16449,9546           in   from comparator D's match strip (rdp2) to the gate of the device (16018,9210)
+h_eq_r1       P  14052-14080,11700    in   from rdp3's row of the R1 match to the gate of the device (14066,11661)

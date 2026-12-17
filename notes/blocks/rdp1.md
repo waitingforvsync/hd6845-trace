@@ -4,26 +4,25 @@ Serial work, 2026-11-16. Trace: `trace/rdp1.txt`. Views: `cache/scratch/rdp1/`.
 
 ## Status
 
-All five rows are built from the cells of the rows below (`rdp3_lat`, `rdp2_xor`,
-`rdp3_mpd`, `rdp3_mpd1`) and are instanced, wired and extracted: 284 transistors, no
-errors. From the top:
+Rewritten 2026-12-17 11:00 -0600 (run 2, an agent's run; run 1 was the serial work of 2026-11-16). Everything in the
+region is drawn: five rows of cells (`rdp3_lat`, `rdp2_xor`, `rdp3_mpd`, `rdp3_mpd1`, instanced), every wire of the
+routing zone, the supplies, and two devices on match lines that no package had. No uncertain item of its own; the
+cells' hold device (`?D`, AMB-002) is the only `?` in the region's copies. From the top:
 
 | y | What | Slices | Compared with |
 |---|---|---|---|
-| 5710-6090 | comparator of **R5** (5 bits) and, 477 px to its right, comparator of **R3** (4 bits) | 5 + 4 | scan line counter `sl0`-`sl4`; horizontal sync width counter `hsw0`-`hsw3` |
-| 6095-6365 | register **R5** (5 latches) and register **R3**, one nibble (4 latches) | 5 + 4 | |
+| 5246-5562 | the VSS plane (poly lines cross under it) | | |
+| 5710-6090 | comparator of **R5** (5 bits) and, 477 px to its right, comparator of **R3**'s low nibble (4 bits) | 5 + 4 | scan line counter `sl0`-`sl4`; horizontal sync width counter `hsw0`-`hsw3` |
+| 6095-6365 | register **R5** (5 latches) and register **R3**, bits 0-3 (4 latches) | 5 + 4 | |
 | 6365-6900 | routing zone | | |
-| 6902-7282 | comparator of **R7** | 7 | the seven counter lines `rc0`-`rc6` of the array below |
+| 6902-7282 | comparator of **R7** | 7 | the row counter `rc0`-`rc6` |
 | 7289-7559 | register **R7** (7 latches) | 7 | |
 | 7662-8042 | comparator of **R6** (its register row is rdp2's, below) | 7 | `rc0`-`rc6` |
 
-Results: `sl_eq_r5`, `hsw_eq_r3`, `rc_eq_r7`, `rc_eq_r6` (each high when all its bits
-match: a row-wide NOR of the per-bit XORs, as in the rows below).
-
-Not done: where `sl_eq_r5` (leaves north), `hsw_eq_r3` and `rc_eq_r7` (leaves west along
-y 6820) go; the data lines of R3 below their latch row; the tops of the data lines
-(they go north in poly under the wide supply metal y 5450-5545); the tops of `db_b5`
-and `db_b6`; the strap tracks that tap single register bits (below).
+Results: `sl_eq_r5`, `hsw_eq_r3`, `rc_eq_r7`, `rc_eq_r6` (each high when all its bits match: a row-wide NOR of the
+per-bit XORs), all firm, and all followed to their uses by `bust`, `eof` and `mrach` (see `notes/operation.md`,
+Comparators). Every bit equation is firm but those of `r5c_b3` and `r5c_b4`, whose
+counter lines (`sl3`, `sl4`) have uncertain pieces on their way (`slbus`, outside this region).
 
 ## How the rows were found and checked
 
@@ -73,53 +72,105 @@ y 5632 to y 8815). R3 has four data lines of its own.
 One slip on the way, kept for the record: the first extraction gave "x = NOT nor" for the
 last slice of each group. The last slice's series pair ends on a VSS land that belongs to
 the *next* slice's rail; at the right end of a group that land is separate and had not
-been placed. The two right-end lands (and the latch rows') are placed by analogy with the
-rows below and marked uncertain in the trace.
+been placed. The two right-end lands (and the latch rows') were placed by analogy with the
+rows below and marked uncertain; they were read one by one in run 2 (below) and are firm.
 
-## The routing zone (y 6365-6900): what was read
+## The routing zone (y 6365-6900)
 
-Ten horizontal poly lines enter from the west: `hsw3` (y 6430), `hsw2` (6472), `hsw1`
-(6515), `hsw0` (6560), then `sl3` (6603), `sl2` (6645), `sl1` (6690), `sl4` (6732), `sl0`
-(6775), and one more at y 6820 (R7's match line going out west, by the cell's exit; not
-followed).
+Ten horizontal poly lines enter from the west: `hsw3` (y 6430), `hsw2` (6472), `hsw1` (6515), `hsw0` (6560), then `sl3`
+(6603), `sl2` (6645), `sl1` (6690), `sl4` (6732), `sl0` (6775), and R7's match going out (y 6814-6834; `eof` run 86:
+the data of latch a of `tl5`). The other wires in it are in other packages' files: R3's four data lines (`r3d`), the
+tops of `db_b0` and `db_b5`-`db_b7` (`bust`). The seven `rc` lines end at y 6861-6868, above R7's comparator; they are
+fed in `rdp2`'s routing zone (`ucz`).
 
-Seen, not drawn:
+## Run 2 (2026-12-17)
 
-- The right group's rails shift 88 px west by diagonals at y 6560-6680 to become the
-  rails of the array below.
-- R3's four data lines below the latch row: drawn by `r3d` to the data bus (bits 0-3).
-  `db_b0` and `db_b1` end on contacts (15490,6775) and (15880,6735) on poly lines east;
-  `db_b2` turns east as metal to a contact (16362,6688); `db_b3` runs straight on. The
-  metals south are x 16274, 16404, 16620, 16664 (`notes/blocks/r3d.md`).
-- A thin metal on the strap track of the last R5 slice (x 15250-15277) comes down to a
-  contact (15255,6815); poly east to a contact (15385,6815) at the top of a metal at
-  x 15390 (`db_b5`'s position). So that track may be how `db_b5` reaches the north.
-- The seven `uc` lines end at y 6864-6872, just above R7's comparator: nothing in this
-  block drives them. They are fed in the routing zone of `rdp2` (y 9080-9560).
+### A. Supplies (metal only)
+
+Edges from `tools/rdp1_mruns.py` (metal runs along a cut in both metal shots), the steps on 1.5x views; overlay at 1x.
+
+- **The VSS plane**, y 5246-5562, from west of x 13350 to x 17158: every VSS rail of both groups hangs from it. Its east
+  part runs down beside the rows to y 6710, sends a band east (y 6634-6710, port at x 17200) and, by a step at y
+  6780-6828, the rail x 16905. The VCC rails' tops are at y 5664-5667: nine were drawn 100 px too far north, into the
+  plane's edge.
+- **The right group's rails** (R3's slices) step west in the zone: VCC x 15646 onto the rail x 15552, VSS x 15819 onto
+  x 15735, VCC x 16036 onto x 15942, each by a 45 degree diagonal at y 6572-6686; VSS x 16210 straight to y 6960 and by
+  an arm onto the rail x 16125; VCC x 16426, VSS x 16600, VCC x 16819 and the plane by square steps onto four rails
+  x 16340, 16513, 16730, 16905 that run south beside the upper array, one piece each, onto the rails of `rdp2`'s lower
+  array at y 9540 (its slices s6 and s7). Until now those were joined by name only.
+- The plain metal piece ("T2") of each slice runs on through the latch rows: y 5667-6358 in the top rows (not drawn
+  before), y 6861-7549 in R7's, y 7621-8309 in R6's. No contact on any.
+
+### B. The two devices on `h_eq_r0half` and `h_eq_r1`
+
+Both were in no package. One build (`tools/findcell.py` on the clean shot: 0.91), that of `eof`'s `cap18`, `cap998`,
+`cap218` and `cap18b` (its Ambiguities 116, 144): a diffusion box from a contact under a VCC rail, a poly column
+across it, and a closed far end with one metal contact, under a metal island that also covers the gate.
+
+| | on `h_eq_r0half` | on `h_eq_r1` |
+|---|---|---|
+| channel | (16018,9210), 47/27 | (14066,11661), 50/28 |
+| VCC contact, rail | (15945,9209), x 15942 | (13994,11659), x 13990 |
+| far end's contact | (16053,9208) | (14101,11659) |
+| island | x 16002-16074, y 9183-9237; net `rdp1_w9208` | x 14050-14124, y 11630-11691; net `rdp1_w11659` |
+| gate comes from | a tab of comparator D's match strip (contact (16448,9532), diffusion x 16430-16474, y 9513-9567), a thin metal x 16449 north, a pad (16447,9144), a poly row y 9135-9153 west to x 16010, a corner south | a branch north of the poly row y 11693-11713 (`rdp3`'s row of the R1 match) |
+
+- **Traced**: each is a transistor with its gate on the match line, one end on VCC and the other on the island's net,
+  which nothing else reaches. No tie of island and gate: the island's outline is closed all round, and over the gate
+  no shot shows a ring or a hole (`tools/t.sh rdp1 px.py row 9208 15984 16084 2 acid,acid1,acid1b`: solid poly at x
+  16006-16030 in the three stripped shots, the ring and hole only at x 16042-16064). 3.5x, four shots (`dev5.png`,
+  `cap2q.png`).
+- The second device's gate joins the row: on x 14060 and 14070 both chip-1 stripped shots have poly at y 11688-11694
+  (clean 230/146/105, fringed 196/156/87) where x 14100 and 14115 have field (fringed 108/146/77) and then the row's
+  edge line (y 11696: 32/52/35) (`tools/t.sh rdp1 px.py col X 11682 11704 2 acid1b,acid1,metal1`).
+- The thin metal x 16449 crosses the poly rows y 9210, 9313, 9357, 9487 and the row y 9144 crosses under two rails and
+  bit 0's metal x 16274: no pad at any of them (1.8x, two shots).
+- **Believed, not traced**: a capacitor on the match line, i.e. a delay of it by its layout. The island is as it would
+  be had a contact to the gate been taken out (with it the device would be a second, stronger pull-up).
+- **Four more copies with nothing drawn** (seen at 0.9x in two shots, `capfam.png`; not followed): (4927,17300) and
+  (4927,17690), mirrored, under the VCC rail x 4953-5018; (1951,14784); (14272,18642). None turned by 90 degrees.
+
+### C. T7 of the XOR cell is diffusion
+
+`rdp2_xor` is a text copy of `rdp3_xor` taken before `rdp3`'s run 3 settled T7's strip, and kept its `?`; 88 equations
+of seven comparators rested on it. `tools/rdp1_t7.py` repeats `rdp3`'s measure at all 45 copies: red minus green of
+the strip +15..+31 in chip 2's stripped shot (the two field points at most +12) and +35..+42 in its metal shot (field
+at most +32). Made firm in `trace/rdp2.txt` (a commit of its own). The bit equations: nor = NOR(counter, register),
+x = counter XOR register.
+
+### D. The right-end lands
+
+The eight `?` items (a VSS land and its contact for the last comparator pair and the last latch pull-down, in both
+groups) are read at 2.9x in chip 1 and 2.6x in chip 2 (`re5.png`, `re3.png`, `ch2.png`): each a closed outline with the contact's ring in both metal shots
+and its specks or pits in both stripped ones. `r5_b4_q`, `r3_b3_q` and `r3c_b3` are firm by them. The same
+land at the end of R6's register row (`rdp2`'s file, (16121,8171)) reads the same and is made firm there.
+
+### E. Geometry of the match strips, and R34
+
+- All four strips have the same steps (edge lines in both metal shots and the clean shot at 27 places,
+  `nk_all.png`): 22 px higher between the neck and the load than in the slices' west ends, 12 px down again at x
+  13730-13742 (R7's numbers). Redrawn; the row y 6814-6834 likewise.
+- **R34 (contacts of the upside-down copies)**: `tools/rdp1_rings.py rdp3_lat rdp1` finds the ring at each contact of
+  the 16 latch copies in both metal shots: they lie 3-6 px north of where they are drawn, the same at every copy (sd
+  1-2 px; the two long or small contacts scatter more), 0-5 px in x. Position only; no contact is missing. The
+  comparator cells' contacts (not turned) are within 3 px.
+- The westmost latch of each group has a shorter VSS land than the cell (the cell's corner for "the previous cell's
+  pull-down" lies on field there: (15400-15428, 6247-6276) for R3): supply only, left.
+
+## Ports
+
+In `ports.d/rdp1.txt`. Signals all meet drawn wires; the two supply ports are the plane's ends.
+
+## Ambiguities
+
+1. **Is the island of either device tied to its gate?** (with `eof`'s Ambiguities 116 and 144). Read: no. If it were, the
+   device would be a load on the match line, and the line the same wired NOR. What would settle it: a photograph
+   through the island.
 
 ## Not done
 
-Listed under Status. The routing zone deserves a full pass at 2.5x (about forty wires).
+Nothing in the region. Outside it, seen from here: the four undrawn copies of the device (section B); the VSS plane west
+of x 13350 (over `amr`) and its band east of x 17200, y 6634-6710; the uncertain pieces of `sl3`'s and `sl4`'s lines.
 
-## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
+## Review
 
-- Status, "Not done: where ... `rc_eq_r7` (leaves west along y 6820) go", and the routing zone, "one more at y 6820
-  (R7's match line going out west, by the cell's exit; not followed)": **followed by `eof` run 86** (piece `h1e`;
-  `notes/blocks/eof.md`, "Run 86"; review round 103). The row runs west as one poly, y 6814-6834, to a corner
-  (11984,6824), then south onto `wl`'s band H1, and is the data of latch a of `tl5` (`tl5_w3364` = NOT `rc_eq_r7`,
-  `tl5_w3550` = NOT((`clk_lc` AND `rc_eq_r7`) OR `tl5_w3680`), both firm). Still not followed: `sl_eq_r5` beyond
-  its first gate, `hsw_eq_r3`.
-- The exit box of R7's comparator lies under the top end of `rc0`'s line: re-read by that run, no contact (by
-  comparison with R6's box and the absence of a hole: `eof`'s Ambiguity 285).
-- Geometry, not changed in `trace/rdp1.txt` (review round 103, confirmed; no connection differs; a task in this
-  package's Queue row): R7's comparator strip `D 13378,6896:16144,6918` is drawn straight; west of the exit's neck
-  the diffusion lies at y ~6910-6927 (x 13425-13562), east of x 13562 at y ~6888-6903. The row `P
-  13340,6812:13556,6828` is 6 px narrow on its south side (the row is y 6814-6834). R6's strip was not looked at.
-
-## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
-
-- `hsw_eq_r3` has its use (run 124): by a buried contact (15573-15597, 5665-5690) on a neck of the strip
-  and a poly column north to `bust`'s pad (15580,5108) it is `hsw_eq_r3`, the clear of the HSYNC latch `tc2_sr`.
-- Geometry only, not edited: `trace/rdp1.txt` `M 15580,5640 ...` starts at y about 5668, not 5640 (it lies 30 px
-  over the poly column, no contact); `D 15416,5704:17012,5726` steps at the neck (about y 5716-5736 west of
-  x 15576, y 5694-5713 east of x 15596; review round 147).

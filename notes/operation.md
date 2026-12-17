@@ -414,10 +414,13 @@ the upper latch copy under column B's rail: high while `eof_w15300` is high and 
 
 ## Comparators
 
-All are bit-by-bit equality (XOR per bit, NOR over the bits) unless noted. For the first
-seven rows of the table the NOR is firm and each XOR has one uncertain link inside its
-cell, so the bit equations are marked. R9's and R10's comparators are marked
-throughout.
+All are bit-by-bit equality (XOR per bit, NOR over the bits) unless noted. For the right
+datapath's rows (R0 to R7) the NOR and the bit equations are firm (the XOR cell's one uncertain
+link is diffusion at all 45 copies: `notes/blocks/rdp1.md`, run 2, 2026-12-17), but for bits 3
+and 4 of R5's and bits 6 and 7 of R3's, whose counter lines have uncertain pieces on their way.
+R9's and R10's comparators are marked throughout. **`h_eq_r0half` and `h_eq_r1` (and `h_eq_r1_n`) each
+also carry the gate of a device whose one end is VCC and whose other end is a closed box under a metal
+island** (firm as drawn; `rdp1` run 2, `eof` piece `cap18b`): believed a capacitor that delays the line.
 
 | Output | Compares | Counter inputs | Where the output goes |
 |---|---|---|---|

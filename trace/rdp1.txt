@@ -126,42 +126,62 @@ M 15492,6868 y8300 w=22
 M 15882,6868 y8300 w=22
 
 # ---- comparator of R6: eq line (row-wide diffusion strip), its exit in sm1, right end, T2 pieces
-D 13378,7656:16144,7678
-N D 15000,7667 rc_eq_r6
+# (the strip's steps: see R7's below)
+D 13376,7655:13427,7678
+D [ 13535,7643 x13730 13742,7655 y7677 x13726 y7666 x13535 ]
+D 13738,7655:13812,7677
+D 14046,7655:14202,7677
+D 14436,7655:14593,7677
+D 14827,7655:14983,7677
+D 15217,7655:15374,7677
+D 15608,7655:15764,7677
+D 15998,7655:16144,7677
+N D 14900,7667 rc_eq_r6
 D 13535,7619:13557,7662
 B 13533,7617:13558,7640
 P 13533,7572:13556,7640
 D 16105,7970:16159,8047
 C 16122,8007 s=24x40
-M 13501,7618 y8080 w=22
-M 13891,7618 y8080 w=22
-M 14281,7618 y8080 w=22
-M 14671,7618 y8080 w=22
-M 15062,7618 y8080 w=22
-M 15452,7618 y8080 w=22
-M 15842,7618 y8080 w=22
+M 13498,7621 y8309 w=22
+M 13888,7621 y8309 w=22
+M 14278,7621 y8309 w=22
+M 14668,7621 y8309 w=22
+M 15059,7621 y8309 w=22
+M 15449,7621 y8309 w=22
+M 15840,7621 y8309 w=22
 
 # ---- comparator of R7: eq line (row-wide diffusion strip), its exit in sm1, right end, T2 pieces
-D 13378,6896:16144,6918
-N D 15000,6907 rc_eq_r7
+# The strip (run of 2026-12-17; edge lines in both metal shots and the clean shot at 27 places, the same in all four
+# rows to 2 px): a box at its west end, 12 px lower under the bus, T2 and c tracks (that part is the cell's); from
+# the neck east it lies 22 px higher as far as the load and steps down 12 px at x 13730-13742.
+D 13376,6896:13427,6919
+D [ 13535,6884 x13730 13742,6896 y6918 x13726 y6907 x13535 ]
+D 13738,6896:13812,6918
+D 14046,6896:14202,6918
+D 14436,6896:14593,6918
+D 14827,6896:14983,6918
+D 15217,6896:15374,6918
+D 15608,6896:15764,6918
+D 15998,6896:16144,6918
+N D 14900,6907 rc_eq_r7
 D 13535,6859:13557,6902
 B 13533,6857:13558,6880
 P 13533,6812:13556,6880
 D 16105,7210:16159,7287
 C 16122,7247 s=24x40
-M 13501,6858 y7320 w=22
-M 13891,6858 y7320 w=22
-M 14281,6858 y7320 w=22
-M 14671,6858 y7320 w=22
-M 15062,6858 y7320 w=22
-M 15452,6858 y7320 w=22
-M 15842,6858 y7320 w=22
+M 13498,6861 y7549 w=22
+M 13888,6861 y7549 w=22
+M 14278,6861 y7549 w=22
+M 14668,6861 y7549 w=22
+M 15059,6861 y7549 w=22
+M 15449,6861 y7549 w=22
+M 15840,6861 y7549 w=22
 
 # R6's match line leaves west: poly along y 7572-7588 under the rail x 13393 to the wiring
 # channel, where mrach.txt draws it from (13425,7585) to track T5 (bd1's k4)
 P 13290,7572:13556,7588
-# R7's match line leaves west along y 6812-6828 (not followed beyond x 13340)
-P 13340,6812:13556,6828
+# R7's match line leaves west along y 6814-6834 (followed on by eof run 86: the data of tl5's latch a)
+P 13340,6814:13556,6834
 
 # ---- register R7: strobe (from mrach's poly at (13425,7541)), right-end VSS land
 P 13290,7529:13425,7545
@@ -182,11 +202,11 @@ M 14174,5560 y6905 w=60
 M 14565,5560 y6905 w=60
 M 14955,5560 y6905 w=60
 M 15345,5560 y6905 w=60
-M 13600,5655 y6905 w=56            # top at y 5655 (was 5560: bust found no metal above, both metal shots, cache/scratch/bust/rail.png)
-M 13990,5560 y6905 w=56
-M 14381,5560 y6905 w=56
-M 14772,5560 y6905 w=56
-M 15162,5560 y6905 w=56
+M 13600,5664 y6905 w=56            # the VCC rails' tops are at y 5664-5667, 100 px short of the VSS plane (both metal shots)
+M 13990,5667 y6905 w=56
+M 14381,5667 y6905 w=56
+M 14772,5667 y6905 w=56
+M 15162,5667 y6905 w=56
 # data lines of R5 = db_b0 .. db_b4, up to their top contacts (y 5620-5632), from where each
 # goes on north in poly under the wide supply metal (not drawn)
 M 13455,5640 y6905 w=24
@@ -194,26 +214,33 @@ M 13845,5640 y6905 w=24
 M 14235,5640 y6905 w=24
 M 14625,5640 y6905 w=24
 M 15016,5640 y6905 w=24
-# right group (R3, slices t0..t3): its own rails (they shift west by diagonals in the routing zone
-# to join the rails of the rows below; drawn straight to y 6400 and named by structure)
-M 15433,5560 y6400 w=56
-N M 15433,5800 vss
-M 15823,5560 y6400 w=56
-N M 15823,5800 vss
-M 16213,5560 y6400 w=56
-N M 16213,5800 vss
-M 16604,5560 y6400 w=56
-N M 16604,5800 vss
-M 16994,5560 y6400 w=56
-N M 16994,5800 vss
-M 15640,5560 y6400 w=54
-N M 15640,5800 vcc
-M 16030,5560 y6400 w=54
-N M 16030,5800 vcc
-M 16420,5560 y6400 w=54
-N M 16420,5800 vcc
-M 16811,5560 y6400 w=54
-N M 16811,5800 vcc
+# right group (R3, slices t0..t3): its own rails. In the routing zone they step west onto the rails of the rows
+# below or onto four rails that run south beside the upper array to the rails of the lower array's last two slices
+# (rdp2's, y 9540). Drawn whole on 2026-12-17 (edges from tools/rdp1_mruns.py in both metal shots, the steps at
+# 1.5x: su1.png, su2.png, east.png, east2.png); until then they ended at y 6400 and were named by structure.
+M 15430,5562 y6397 w=52
+N M 15430,5800 vss
+M [ 15621,5667 15672,5667 15672,6600 15584,6686 15584,6910 15534,6910 15534,6661 15621,6572 ]   # onto the rail x 15552
+N M 15646,5800 vcc
+M [ 15793,5562 15844,5562 15844,6600 15759,6684 15759,6910 15707,6910 15707,6661 15793,6573 ]   # onto the rail x 15735
+N M 15819,5800 vss
+M [ 16011,5667 16063,5667 16063,6600 15976,6686 15976,6910 15924,6910 15924,6661 16011,6572 ]   # onto the rail x 15942
+N M 16036,5800 vcc
+M 16210,5562 y6960 w=52                # ends on an arm west to the rail x 16125, whose top is at y 6861
+M 16098,6909:16236,6960
+M 16123,6861 y6915 w=52
+N M 16210,5800 vss
+M [ 16401,5667 16452,5667 16452,6786 16366,6786 16366,9545 16314,9545 16314,6736 16401,6736 ]   # rail x 16340
+N M 16426,5800 vcc
+M [ 16575,5562 16626,5562 16626,6702 16539,6702 16539,9545 16488,9545 16488,6650 16575,6650 ]   # rail x 16513
+N M 16600,5800 vss
+M [ 16794,5667 16844,5667 16844,6656 16755,6656 16755,9545 16705,9545 16705,6605 16794,6605 ]   # rail x 16730
+N M 16819,5800 vcc
+# The VSS plane: the wide metal north of the rows (y 5246-5562; every VSS rail of both groups hangs from it, no VCC
+# rail reaches it) and its part east of the rows down to y 6710, with the last slice's rail, the step at y 6780-6828
+# and the rail x 16905. It goes on west of x 13350 (over amr) and, as a band y 6634-6710, east of x 17200 (ports).
+M [ 13350,5246 17158,5246 17158,6634 17200,6634 17200,6710 17015,6710 17015,6828 16930,6828 16930,9545 16880,9545 16880,6779 16968,6779 16968,5562 13350,5562 ]
+N M 17060,5800 vss
 # data lines of R3: drawn to the foot of the latch row only. Below it each shifts sideways and ends
 # in the routing zone on a poly that goes east and south (seen in rz3m/rz4m.png, not followed)
 M 15494,5660 y6400 w=22
@@ -227,41 +254,64 @@ N M 16665,6000 db_b3
 
 # ---- counter tracks of the R5 comparator: each runs down through the latch row into the routing
 # zone and jogs west onto a contact on one of five horizontal poly lines (the scan line counter)
-M 13541,5640 y6775 x13486 w=22
+M 13541,5666 y6775 x13486 w=22
 P 13478,6758:13520,6792
 C 13498,6775
-M 13931,5640 y6690 x13866 w=22
+M 13931,5666 y6690 x13866 w=22
 P 13858,6673:13900,6707
 C 13878,6690
-M 14321,5640 y6645 x14256 w=22
+M 14321,5666 y6645 x14256 w=22
 P 14248,6628:14290,6662
 C 14268,6645
-M 14712,5640 y6603 x14648 w=22
+M 14712,5666 y6603 x14648 w=22
 P 14640,6586:14682,6620
 C 14660,6603
-M 15102,5640 y6732 x15038 w=22
+M 15102,5666 y6732 x15038 w=22
 P 15030,6715:15072,6749
 C 15050,6732
 # ---- counter tracks of the R3 comparator: each runs down to y 6400 and by a short diagonal onto a
 # contact on one of the four poly lines of the mid-right 4-bit counter
-M 15580,5640 y6385 15522,6420 15522,6570 w=20
+M 15580,5666 y6385 15522,6420 15522,6570 w=20
 P 15500,6541:15542,6575
 C 15520,6558
-M 15970,5640 y6500 x15900 w=20
+M 15970,5666 y6500 x15900 w=20
 P 15892,6498:15934,6532
 C 15912,6515
-M 16360,5640 y6477 x16312 w=20                # hsw2: the metal hooks west to a ring at (16314,6477), not to x 16258
+M 16360,5666 y6477 x16312 w=20                # hsw2: the metal hooks west to a ring at (16314,6477), not to x 16258
 P 16296,6460:16334,6494                       # (both metal shots and acid1b at 2.4x, cache/scratch/r3d/b2top.png):
 C 16315,6477                                  # x 16258-16290 is R3 bit 2's data line db_b2, which passes it
-M 16751,5640 y6415 x16700 w=20
+M 16751,5666 y6415 x16700 w=20
 P 16692,6411:16734,6445
 C 16712,6428
 
+# ---- the T2 pieces of the top rows: a plain metal in each slice, from the comparator's top through the latch row to
+# y 6358, with no contact (as in the rows below)
+M 13497,5667 y6358 w=22
+M 13887,5667 y6358 w=22
+M 14278,5667 y6358 w=22
+M 14669,5667 y6358 w=22
+M 15059,5667 y6358 w=22
+M 15535,5667 y6358 w=22
+M 15925,5667 y6358 w=22
+M 16315,5667 y6358 w=22
+M 16706,5667 y6358 w=22
+
 # ---- match lines of the top comparators (row-wide diffusion strips; the two groups are separate)
-D 13378,5704:15364,5726
+D 13376,5703:13427,5726
+D [ 13535,5691 x13730 13742,5703 y5725 x13726 y5714 x13535 ]
+D 13738,5703:13812,5725
+D 14046,5703:14202,5725
+D 14436,5703:14593,5725
+D 14827,5703:14983,5725
+D 15217,5703:15364,5725
 N D 14500,5715 sl_eq_r5
-D 15416,5704:17012,5726
-N D 16300,5715 hsw_eq_r3
+D 15413,5703:15464,5726
+D [ 15572,5691 x15767 15779,5703 y5725 x15763 y5714 x15572 ]
+D 15775,5703:15849,5725
+D 16083,5703:16239,5725
+D 16473,5703:16630,5725
+D 16864,5703:17012,5725
+N D 16150,5715 hsw_eq_r3
 # R5's leaves north from slice sm1: tab, buried contact, poly north at x 13527-13545 under the wide
 # supply metal (seen to y 5450; not followed)
 D 13535,5667:13557,5710
@@ -305,15 +355,51 @@ C 13245,6430
 P 13255,6430 x16702 w=18
 
 # ---- right ends of the two groups in the top rows: the VSS lands that the last slice's series
-# pair (comparator) and second pull-down (latch) end on, under the rails x 15345 and x 16994.
-# Placed as in the rows below (rdp2's right-end lands, shifted); not looked at one by one.
-?D 15324,6018:15378,6095
-?C 15341,6055 s=24x40
-?D 16972,6018:17026,6095
-?C 16989,6055 s=24x40
-?D 15316,6190:15364,6250
-?D 15316,6246:15343,6275
-?C 15336,6218 s=30x40
-?D 16964,6190:17012,6250
-?D 16964,6246:16991,6275
-?C 16984,6218 s=30x40
+# pair (comparator) and second pull-down (latch) end on, under the rail x 15345 and the VSS plane (x 16969 on).
+# Read one by one on 2026-12-17 (until then placed by analogy, `?`): each is a closed outline with the ring of
+# a contact in both metal shots and the contact's specks in the clean shot (re5.png, re3.png, 2.9x).
+D 15324,6020:15371,6092
+C 15341,6058 s=24x40
+D 16973,6020:17019,6092
+C 16990,6058 s=24x40
+D 15320,6194:15370,6246
+D 15316,6225:15343,6271
+C 15340,6220 s=28x28
+D 16969,6194:17018,6246
+D 16965,6225:16992,6271
+C 16989,6220 s=28x28
+
+# =====================================================================================
+# Two devices on match lines (2026-12-17), both of one build, the build of eof's cap18, cap998, cap218 and cap18b:
+# a diffusion box from a contact under a VCC rail, a poly column across it, and beyond the column a closed end with
+# one metal contact under a metal ISLAND that also covers the gate. The island's dark outline is closed all round (no
+# metal leaves it) and no shot shows a ring or a hole over the gate (tools/t.sh rdp1 px.py row 9208 15984 16084 2
+# acid,acid1,acid1b: solid poly in all three), so the island and the closed end are a net of their own.
+# =====================================================================================
+# ---- on h_eq_r0half (device at (16018,9210); dev5.png, 3.5x, four shots; w9143m.png, w9143c.png, 1.8x)
+# From a tab of the match strip of comparator D (rdp2's, slice s6) a contact, a thin metal north (no pad where it
+# crosses the poly rows y 9210-9487), a pad, a poly row west (it crosses under the rails x 16340, 16125 and bit 0's
+# metal x 16274 without a pad) and a corner south into the gate.
+D 16430,9513:16474,9567
+C 16448,9532 s=28x28
+M 16449,9136 y9546 w=18
+P 16431,9127:16465,9161
+C 16447,9144
+P 16449,9144 x16010 w=18
+P 16010,9135:16031,9180
+P 16004,9172:16031,9240
+D 15926,9187:16078,9234
+C 15945,9209 s=28x28                   # under the VCC rail x 15942
+M 16002,9183:16074,9237                # the island
+C 16053,9208 s=22x24
+N M 16062,9230 rdp1_w9208
+# ---- on h_eq_r1 (device at (14066,11660); cap2q.png, 3.6x, four shots; rdp3's region, which left it undrawn)
+# The column is a branch north of the row y 11693-11713 (rdp3's, the R1 match on its way out): tools/t.sh rdp1 px.py
+# col at x 14060 and 14070, y 11682-11704, has poly in both chip-1 stripped shots on y 11688-11694, where x 14100 and
+# 14115 have field and the row's edge line.
+P 14052,11627:14080,11700
+D 13976,11636:14128,11686
+C 13994,11659 s=28x28                  # under the VCC rail x 13990
+M 14050,11630:14124,11691              # the island
+C 14101,11659 s=22x24
+N M 14110,11684 rdp1_w11659
