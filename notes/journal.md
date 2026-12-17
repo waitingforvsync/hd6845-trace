@@ -6384,3 +6384,106 @@ Rows replaced or cut in this pass, as they stood before (history):
 | R50 | every long horizontal row drawn as poly through a field of rails and tracks without an open stretch of it being read: first `larr`'s gap rows (Gap 1 y 14333-14549 and Gap 2 y 15981-16154, "horizontal poly bands"; `larr_cout_g0`'s band y 14389), then rows that `ur`, `mal`, `urch` and the bus fields carry to or from the left array; **and `larr`'s H3 in the eleven rows x 3345-4100** (added 2026-11-21 from `eof` run 44: they now carry eleven joins of the compared lines; one row, s2's, was sampled every 20 px, the other ten and the crossings under the rails and Vm lines are not read; AMB-054). In gap 1, whether the carry's band and the compared line's west row are one poly under rail E (`eof`'s Ambiguity 184; assumed two) | - | one open stretch of each row in the chip-2 metal shot (poly orange, blue under 75; diffusion plain, blue 85-95) and the clean shot (poly red-brown, diffusion green), and under a rail its colour against a known gate band and a known diffusion (trap 39) | `bl0` (2026-11-20, found by the reviewer): the row y 14105-14122 in the left column was drawn as poly from its pale colour under metal at 1-2x and is a diffusion wire, one piece with `larr_l0_g0`'s contact box; as poly it had a port where it has an end, and a join by overlap where there is a buried contact. `busl`'s ports already tell the two apart (`cdp3_hw_c#` D, `cdp4_bus_s#` P); `larr_cin_s7`'s row is checked (poly) | open |
 
 | R65 | every metal contact of a thin metal on a small diffusion or buried-contact box that was read from a bright spot in a dark ring in the two metal shots and a patch in chip 2's stripped shot (traps 26, 36): first `trace/lc2.txt`, `trace/lc3.txt`, `trace/lc1.txt`, every `C` drawn under about 20 px on a thin metal over a box (`grep 'C .*s=1[0-9]x1'`); then any other block's contact kept on that description | the left-centre strips, 4400-6450 x 6900-10400; elsewhere by the grep | the same build elsewhere under the same metal (`tools/findcell.py`, a mosaic of the copies in all the shots); all three stripped shots through the centre against a certain pad of the same metal, with a control of the same kind (`tools/eof_map5.py`) | `eof` runs 78-79 (2026-11-30): `lc2`'s review round 5 removed four such contacts in the gate column south of latch B and kept one, (5622,8910), as "a pad, a cream box, a pit"; it was the same build as two boxes 428 and 521 px south that `lc3` reads without a contact, and it joined latch B's data to the ripple counter's clear, so that as extracted `lc_step` and `ral_stb` could never pulse (found only because the extraction contradicted itself). Proposed by run 79 as "R66" (run 78's proposed R65, "what the net of the line `lc2` called w8450 / `lc1_w7170` carries", was answered by run 79 before it was entered and has no row: what is left of it is in R56) | open (the one known case is fixed, commit 4f4b8aa8) |
+
+## 2026-12-17 22:45 UTC  Refresh
+
+The twenty-third refresh (richtw1's session, the owner's main checkout, Claude Fable 5.2; coordination, no tracing),
+the first since 2026-12-10 16:34 UTC. It takes in `mra` runs 8-13, `ur` runs 2-6, `lc1`-`lc3`, `amr` runs 2-5,
+`rdp1`, `cdp1`-`cdp3` and `bc3` (their handoffs were applied by the pass of 21:43 UTC; `amr` run 5's,
+`handoffs/amr-20261217-160838-d568cd6.md`, waits and is not applied here). Active claims: `bc2` (mattgodbolt).
+
+**Rule change, same day** (commit 930c4a3d; user: "please make a change so that anyone, not just me, can perform
+/refresh6845"): step 0 of the command no longer asks for the owner's checkout. Anyone with write access may run a
+refresh in their own main checkout; for the run they act as the coordinator for the files its steps name. One
+refresh at a time: the claim `rename` (region `0-1 x 0-1`, a corner no package covers) is the lock, taken in step
+0 and released in step 5. `CLAUDE.md`, `notes/workflow.md`, `/trace6845` step 2, the guide and the messages of
+`tools/build.py` and `tools/ship.sh` say so. The lock was used at once: this run took it at 21:32 UTC and the
+handoff pass's own refresh stopped on it. Main moved three times under the run (that pass, `amr` run 5's merge,
+claims), so the rename batches were made from scripts (`cache/scratch/refresh/replay.sh`, `mark_old.py`) and
+replayed on the new main, each batch with its checks.
+
+Renames, in four commits, each checked with `tools/names.py compare` against a snapshot taken before the first (23
+nets renamed in all, only names changed; 2,516 nets, 5,240 transistors, 0 errors, 0 warnings throughout). Before
+each rename, every line of the notes that named both names of a pair was marked as a record ("`A` (old name) is
+`B`"), so that the tool leaves it readable; a glossary row headed by an old name is headed by the net's name with
+"the wire once labelled ...". Old names are under the glossary's Former names.
+
+- The counters (`mra` runs 9 and 12; firm): `hsw_ci` -> `rc_ci`, `cnt_la_a` -> `rc0_q_buf`, `cnt_la_a_n` -> `rc0_q_buf_n`, `cnt_bus_a` -> `cnt_bus_b`.
+- The left-centre wires, firm since `lc1`-`lc3`'s runs of 2026-12-12: `eof_w7777` -> `lc1_w7170`, `lc2_w8474` -> `lc1_w7170`, `lc3_w9432` -> `lc1_w7170`, `lc2_w8083` -> `lc1_w7928`, `lc2_w9185` -> `lc2_w9125`, `lc3_e9798` -> `lc2_w9125`, `busl_y7432` -> `lc3_w9299`.
+- Other names on one firm piece with a named net: `sl_gab` -> `rst_b`, `cdp2_w6845` -> `rst_b`, `cdp3_bl_c7` -> `db_b0`, `cdp3_bl_c6` -> `db_b1`, `cdp3_bl_c5` -> `db_b2`, `cdp3_bl_c4` -> `db_b3`, `cdp3_bl_c3` -> `db_b4`, `cdp3_bl_c0` -> `db_b7`, `cdp3_k_a` -> `db_b7` (in the documents only: the label was gone), `tc1_a` -> `r9_b0_q`, `eof_w15775` -> `bl0_w17687`, `bd1_k` -> `bd1_n2`, `eof_w11065` -> `tc1_ns3`, `eof_w14652` -> `tc1_m7056`, `tc1_ns1` -> `tc1_w1` (an alias line with no label behind it).
+- Three signals named for what they are, each on a firm equation: `rcs_thin_e` -> `r3_hi_zero` (NOR of R3's bits 4-7; `amr` run 2), `busl_x7122` -> `cur_eq_q_n` (the other output of the cursor match latch pair; `cdp3`), `tc1_ns2` -> `r8_b0_q_n` (NOT `r8_b0_q`; `cdp1`, piece `g0`).
+
+**The question the last refresh left for the owner is taken as answered by the owner's word of 2026-11-19** ("rename /
+consolidate any signals which are known to be the same with their proper name"): names that lie in one piece without
+the uncertain items are consolidated even when the net has an uncertain branch elsewhere (old names: `sl_gab` and
+`cdp2_w6845` with `rst_b`, `eof_w11065`, `eof_w14652`, `bd1_k`: old names all). `tools/names.py candidates` still puts
+such nets in section 2; the pieces were taken from `tools/unsure.py` (`cache/scratch/refresh/aliasfirm.py`). A
+name behind the uncertain item stays an alias (`cdp2_w6845s`, now of `rst_b`).
+
+Glossary: the pattern row of the unidentified tracks of `bd1`'s channel is removed (no net left under it, and its
+pattern collided with the former name of the latch node); the five alias lines of `cdp3`'s bit lines onto
+`cdp2`'s bus names are taken out of `trace/cdp3.txt` (the labels are `db_b#` themselves now).
+
+**Left unrenamed on purpose**, each for a reason:
+
+- **R10's and R11's bits** (`cdp2`'s handoff: `lc3_w9299` is R10's bit 5, `lc3_e9756` bit 6; the rest are the
+  template names `cdp2_a_c_s#_*` and `cdp2_a_s#_*`): a register is renamed whole, by changing the cell's template
+  and every instance's tag, with the row's write strobe checked for each row. Not done in this run; it is the first
+  item for the next.
+- **The light pen flag and its three latches** (`bc3`'s handoff: `bl0_w17610`; `bc3_w17299` / `bc3_w17165`,
+  `bc1_ld_in2` / `bc3_w16430`, `bc1_ld_in1` / `bl0_w17687`; a stem such as `lp_flag`, `lp_q1`..`lp_q3`): the
+  equations are firm, but which side of each pair is the true one has to be read from `bc3`'s notes before seven
+  nets are named for it. The owner's, or the next refresh's.
+- `cdp2_w7128` (`cdp1`'s handoff: "RA <= R11", with `cdp2_w7272` when AMB-048 is settled); `tc1_w1` (R8's bit 0
+  AND NOT bit 1: a name for the interlace mode would rest on the datasheet); `larr_cin_s0` (a constant 1, the
+  carry-in of the scan line counter and of the address counter's row s0: `ur`'s handoff proposes `sl_ci`).
+- **`cdp3_bl_c1` is not drawn onto `db_b6`**: the alias line joins the names, not the nets (renamed, the name
+  `db_b6` stood on two unconnected nets, a warning; the batch was undone and redone without it). A tracing task
+  for `cdp3`: draw the join, or say where the metal is one.
+- Names joined only through an uncertain item (`names.py candidates`, section 2, 19 nets; `cdp2_trk_s#` with
+  `rax_o#`, `tc2_sr_s` with `h_eq_r2` (AMB-075), `eof_w17517`, `eof_w16432`, the `bd2` and `cdp1_b#_b`
+  names, `clk_p`, `tl1_w5978`, `cdp3_c_wr`, `amr_ob_c2` and the `cdp1_l#` lines of `c4l2`, `c4l3`).
+- Template pin names and kept aliases, as before (`ar#_q`, `d#_in`, `hc#_tab`, `rc#_tab`, `cdp4_n_s#`,
+  `eof_mx*_s#`, `larr_h_s#`, `cdp4_a_s#`, `cdp1_fx_b`, `cdp1_fy_b`, `bc2_w17127`, `larr_cin_s10`,
+  `larr_cout_g#`, `r9_b#_m6`, `cdp2_a_s#_bus`, `cdp2_c_s#_bus`, `cdp2_a_c_s#_q`), new among them the strap
+  labels `<bit>_md` / `<bit>_mt` of the cell `mra_link` (aliases of `rc_ci`, `hc3_mt`, `hc7_mt`, `c4l3_md`
+  and, for `sl1`..`sl4`, of vcc); the supply aliases `areg_rail_r` and `eof_r14900`.
+
+**Catch-up for branches in flight** (`bc2`, any other): after merging main, run (pairs: old -> new) `tools/rename.py hsw_ci rc_ci cnt_la_a rc0_q_buf cnt_la_a_n rc0_q_buf_n cnt_bus_a cnt_bus_b eof_w7777 lc1_w7170 lc2_w8474 lc1_w7170 lc3_w9432 lc1_w7170 lc2_w8083 lc1_w7928 lc2_w9185 lc2_w9125 lc3_e9798 lc2_w9125 busl_y7432 lc3_w9299 tc1_a r9_b0_q eof_w15775 bl0_w17687 tc1_ns1 tc1_w1 bd1_k bd1_n2 sl_gab rst_b cdp2_w6845 rst_b eof_w11065 tc1_ns3 eof_w14652 tc1_m7056 cdp3_bl_c0 db_b7 cdp3_bl_c3 db_b4 cdp3_bl_c4 db_b3 cdp3_bl_c5 db_b2 cdp3_bl_c6 db_b1 cdp3_bl_c7 db_b0 cdp3_k_a db_b7 rcs_thin_e r3_hi_zero busl_x7122 cur_eq_q_n tc1_ns2 r8_b0_q_n`,
+then check that no `@alias` line aliases a name to itself or puts a `db_b#` second, and take this journal's, the
+master list's and the glossary's rename records from main as they stand.
+
+`notes/operation.md`: header (2026-12-17; 2,516 nets, 5,240 transistors; twenty-third refresh); **1,397 of 1,584
+equations firm** (1,203 of 1,538 at the last refresh). Against that refresh's equations
+(`cache/scratch/refresh/eq_after.txt` of 2026-12-10): 54 are new (53 firm: R11's comparator in `cdp1`'s rows D
+and E, the cursor match and its latch, `bc3`'s latches, the counters' carry-ins `rc_ci`, `hc_ci`, `c4l_ci`,
+`r3_hi_zero`), 8 are gone under their names, **138 changed from marked to firm** (the right datapath's comparator
+cells of R0, R3-R7 and of R0's half, 76 bit equations and their XORs, by `rdp1` run 2's reading of the cell's one
+uncertain link; fourteen of the left-centre strips; R9's and R10's comparator cells; `ra_eq_r9`, `ras_shift`,
+`amr_eq_r3`), none stopped being firm, and 13 read differently. The rows on these were written on the branches and
+by the handoff pass. Changed by the refresh: the comparator section's sentence "R9's and R10's comparators are marked
+throughout" (R9's and R11's are firm, bit 4's input line of R9's still marked; R10's firm but for the load of its
+"greater" line) and the same in R9's row; closing ranges AMB-001 to AMB-075, R1-R79. **Not re-read from end to
+end**: the page is long, and the rows on the counters' carry-ins, the light pen and the cursor were checked only
+where a search for the changed equations led.
+
+`out/` rebuilt: 2,516 nets, 5,240 transistors, 0 errors, 0 warnings, 0 names outside the glossary, 0 open joins,
+1,197 floor-plan blocks (303 labels in place, 894 numbered). A crop of the central datapath
+(`cache/scratch/refresh/fp23_cdp2.png`) shows `cdp2`'s new blocks in place and no label over another. Coverage:
+76.4% traced; in some package region 99.9%; untraced and in no Queue row 0.3%. `tools/signals.py`: 2,132 named
+nets, 0 not in the glossary; `tools/signals.py --docs`: no former names in the documents. `tools/ports.py`: 878
+meetings, 510 ports without a partner. The cost report was regenerated.
+
+**Progress line** (`tools/progress.py --append`, `notes/progress.tsv`), the handoff pass's and this pass's:
+
+```
+utc               commit    transistors  nets  errors  warnings  firm  equations  uncertain  open_ends  undriven  rereads_open  rereads  queue_open  queue  handoffs  cost
+2026-12-17 21:42  1673af87  5240         2516  0       0         1393  1584       728        46         33        68            79       25          40     0         9889
+2026-12-17 22:43  0a95bd65  5240         2516  0       0         1397  1584       726        46         33        68            79       25          40     1         9914
+```
+
+Four more firm equations and two fewer uncertain items than the handoff pass's line are `amr` run 5 and a commit
+of `bust` merged between the two, not the refresh.
+
+**Not done, for the owner:** `amr` run 5's handoff; R10's and R11's bits and the light pen names (above); the
+join of `cdp3_bl_c1`; `tools/names.py candidates` judging by piece; the `rename` row is about 1,050 characters.
