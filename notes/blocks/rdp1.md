@@ -133,11 +133,11 @@ across it, and a closed far end with one metal contact, under a metal island tha
 
 ### C. T7 of the XOR cell is diffusion
 
-`rdp2_xor` is a text copy of `rdp3_xor` taken before `rdp3`'s run 3 settled T7's strip, and kept its `?`; 88 equations
-of seven comparators rested on it. `tools/rdp1_t7.py` repeats `rdp3`'s measure at all 45 copies: red minus green of
-the strip +15..+31 in chip 2's stripped shot (the two field points at most +12) and +35..+42 in its metal shot (field
-at most +32). Made firm in `trace/rdp2.txt` (a commit of its own). The bit equations: nor = NOR(counter, register),
-x = counter XOR register.
+`rdp2_xor` is a text copy of `rdp3_xor` taken before `rdp3`'s run 3 settled T7's strip, and kept its `?`; the 90 bit
+equations of seven comparators rested on it (86 are firm now; `r5c_b3`'s and `r5c_b4`'s wait for their counter lines).
+`tools/rdp1_t7.py` repeats `rdp3`'s measure at all 45 copies: red minus green of the strip +15..+31 in chip 2's
+stripped shot (the two field points at most +12) and +35..+42 in its metal shot (field at most +32). Made firm in
+`trace/rdp2.txt` (a commit of its own). The bit equations: nor = NOR(counter, register), x = counter XOR register.
 
 ### D. The right-end lands
 
