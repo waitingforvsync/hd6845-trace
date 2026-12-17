@@ -8741,6 +8741,8 @@ P 7526,15914:7582,15975
 # is dark red-brown without a break along y 16009 from the leg (x 7576) to the row (x 7620) (px.py row 16009 7576
 # 7640 3), where at y 15995 the leg has khaki ground east of it (px.py row 15995 7548 7600 3); the three have no
 # other end.
+# 2026-12-17: read firm. Two identical copies of the unit (bc3's latches L1, L2, 738 and 1475 px south) have the same box; in both
+# chip-2 shots the poly's lower edge runs straight from the leg through the box to the row (notes/blocks/bc3.md).
 P 7564,15962:7582,16015
 P 7578,16001:7622,16016
 D 7594,15984:7606,16012
