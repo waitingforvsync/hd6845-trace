@@ -975,6 +975,10 @@ M 8778,19400:9143,19760
 M 8774,19740:9290,20226                # the VCC pad (9030,19980), under its bond
 N M 9000,18900 vcc
 
+# The VCC end of the island device on ck_out's branch W (trunks' strip x 10438-10497, whose contact "was not looked for"):
+# the strip's north end lies under the plane with a ring on it in both metal shots (review round 19).
+D 10438,18731:10497,18810
+C 10463,18753 s=28x28
 # ================================================================ run 13, piece cap16b: the diffusion rectangle x 9036-9250, y 16781-16996
 # Solid diffusion under five thin metals (x 9056, 9099, 9142, 9185, 9228), no poly on it and no contact: like eof's cap16
 # 300 px north, a capacitor (junction and metal overlap). Its east edge meets the box (9254-9299, 16908-16953) of

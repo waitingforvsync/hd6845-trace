@@ -961,9 +961,10 @@ So all three decode lines of R8's bits 7,6 cross the centre block without a load
 
 Survey: `tools/undrawn.py` on x 9000-11000, y 14050-18550 (poly and diffusion, then metal), and views of every gate
 column at 1.25x with all traces outlined (x 9000-10000, y 14580-17650; x 10250-10950, y 14560-18630:
-`w1`-`w3`, `ee1`, `ee2`). Undrawn: the items below, and an outline at (9920-9952, 17328-17364) in the open part of
-`eof`'s NOR `cudisp_drv_in`: a framed patch with the ground's khaki inside and no poly on it (`r3`, 4.4x), read as a
-notch of field in the diffusion, not a device; not drawn.
+`w1`-`w3`, `ee1`, `ee2`). Undrawn: the items below, and an empty frame at about (9917-9960, 17326-17363) over the east edge of
+`eof`'s NOR `cudisp_drv_in` (its diffusion ends at x 9947): a closed double outline, dark on every side in both metal shots
+(`r3`, 4.4x; `v2`, 5x), plain inside, with no poly and no metal on it. It looks like a buried-contact frame without a poly: not a device, joins
+nothing; not drawn.
 
 ### Piece `dline`: the data of R16's latch bits s3 to s6
 
@@ -997,6 +998,10 @@ R16's latch row D are the lines `cdp3_g_c2` .. `cdp3_g_c7`**, firm (`notes/opera
 - Every wide metal was joined to the labelled rail at each end and the extraction has no short: a rail on the wrong
   supply would be one. `tools/amr_supply.py --list`: 98 separate pieces of `vss` (114 before) and 67 of `vcc` (91);
   the VCC pad now reaches the central datapath's, the bottom-centre logic's and the clock driver's VCC.
+
+- **The VCC contact of the island device on `ck_out`'s branch W** (`trunks`' strip x 10438-10497): the strip's north end
+  (y 18731) lies under the plane with a contact at (10463,18753), a ring with a bright centre in both metal shots on tan
+  diffusion in the clean shot (`v1`, 3x). `trunks` had the strip's supply by label only.
 
 ### Piece `pairw`: three points at the pair under the W rail (from `eof`'s review round 129)
 
@@ -1694,6 +1699,23 @@ Connections before and after the fix (commit 6a13e86 against the fixed tree):
 Recorded 2026-11-27 14:21 -0600.
 
 Round 18: no findings that change a connection.
+
+### Round 19 (full review), 2026-12-17: run 13, the five pieces
+
+A fresh Claude Fable 5.2 agent, on commit dcbe71a6, images in `cache/scratch/bc2/review-19/`. Told to suspect: the steps of
+`dline` under the rails and contacts to the straps it runs under, the four end pads; the gaps between opposite straps, three
+steps of the rails, the rails across the channel; the joins at the plane; the diffusion beside the W rail; the join of `cap16b`.
+
+Findings: (1) **an undrawn contact under the plane at (10463,18753)**, on the north end of `trunks`' strip x 10438-10497:
+confirmed at 3x in both metal shots and the clean shot, drawn (a contact more: **changes a connection**, though the strip was
+already `vcc` by label). (2) The outline near (9936,17345) is a closed frame and not an open notch: confirmed, notes reworded.
+(3) The VCC pad's metal on east is undrawn: known, a port and in Not done. (4) `clock`'s two rails are drawn off their
+metal (lines 305 and 308): geometry of another package, proposed in the handoff.
+Checked and found as claimed: all 14 steps of `dline`, order and count on both sides of every rail, no tap, the four pads
+(2.5x, clean and metal); every strap (a two-chip scan of each rectangle); the thirteen rails; the plane's joins, trunk and arms; the three
+points of `pairw`; `cap16b` (`?` right). Not checked: the metal under the bond; the gate columns for undrawn items.
+
+Round 19: one finding that changes a connection, fixed.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
