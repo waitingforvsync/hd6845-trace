@@ -2,13 +2,14 @@
 
 ## Status
 
-Inverter A, gates B and C drawn (2026-11-18, traced on claude-opus): `trace/tr1.txt`, 6 transistors,
-extraction 0 errors 0 warnings (`TRACE=tr1` and full). Gate B (x 12065-12200) read at 3x in three
-shots, its extra box (isolated, read at 5x) not drawn. Gate C (x 12195-12330) read at 2.5x and its east end at 5x; the
-diffusion east of its source contact (next gate's) not drawn. All three load ties are `?`. Survey views:
-`cache/scratch/tr1/survey.png` (0.57x), `row_11900.png`, `row_12650.png`, `row_13400.png`
-(1.65x), `cellA*.png`; drawing views `a.png` (3.5x, clean / chip-2 stripped / chip-2 metal),
-`a_tr.png` (3x, trace over clean and stripped shots).
+The whole row `tr1`, `tr2` (x 11900-16400, y 3400-4500) is drawn (run 2, 2026-12-17 17:40 -0600, Matt Godbolt's session, Claude Fable 5.2):
+this file's inverter A and gates B, C (6 transistors, `trace/tr1.txt`), `eof`'s four latch cells, VSYNC switch and inverters
+(`trace/eof.txt`, runs 88-103), and `ral`'s and `r9c`'s lines south of the lower rail. East of x 14970 and north of y 3900 the
+row is empty field up to the test squares (`teststr`'s). Run 2 drew no new transistor: it re-read the row's 26 uncertain
+items, all of them load ties, and **18 are now firm** (this file's three ties redrawn at their place; twelve `?P` of
+`trace/eof.txt` plain), by a width measure with controls (`tools/tr1_band.py`; "The ties of the row" below). Ten more
+equations of the row are firm (16 of 20). Left uncertain: the east gate's tie box in the four cells (8 `?P`, `eof`'s
+Ambiguity 308). A, B and C had their Fable review (R31) in round 2.
 
 ## Inventory
 
@@ -23,19 +24,19 @@ diffusion east of its source contact (next gate's) not drawn. All three load tie
 
 ## Logic
 
-Inverter A, x 11940-12065 (drawn; `tr1_w11960 = NOT cdp4_w10808`; `unsure.py --equations`: DEPENDS on the two `?` items of the load tie, not firm):
+Inverter A, x 11940-12065 (drawn; `tr1_w11960 = NOT cdp4_w10808`; firm since run 2: "The ties of the row"):
 
 | Transistor | Gate | Between | W/L | Where |
 |---|---|---|---|---|
 | pull-down | `cdp4_w10808` | `vss` - `tr1_w11960` | 47/22 | channel (12005,3758): diffusion box 11966-12062 x 3735-3782, source contact (12042,3758) on the upper rail |
-| load (depletion) | `tr1_w11960` (?) | `tr1_w11960` - `vcc` | 21/52 | channel (11972,3879): textured poly 11942-12003 x 3853-3905 over the strip x 11962-11983; drain in the box 11960-12020 x 3912-3962, contact (11988,3938) on the lower rail |
+| load (depletion) | `tr1_w11960` | `tr1_w11960` - `vcc` | 21/52 | channel (11972,3879): textured poly 11942-12003 x 3853-3905 over the strip x 11962-11983; drain in the box 11960-12020 x 3912-3962, contact (11988,3938) on the lower rail |
 
-Gate B, x 12065-12200 (drawn by hand from `b5.png`, 3x clean / chip-2 stripped / metal; `tr1_w12090 = NOT c4l_l3`; DEPENDS on its own two `?` tie items):
+Gate B, x 12065-12200 (drawn by hand from `b5.png`, 3x clean / chip-2 stripped / metal; `tr1_w12090 = NOT c4l_l3`; firm since run 2):
 
 | Transistor | Gate | Between | W/L | Where |
 |---|---|---|---|---|
 | pull-down | `c4l_l3` | `vss` - `tr1_w12090` | 50/22 | channel (12135,3757): box 12092-12195 x 3732-3782, source contact (12165,3755) (ring in the metal shot); `px.py col 12135 3715 3805`: bright y 3740-3775, poly end about 3795 |
-| load (depletion) | `tr1_w12090` (?) | `tr1_w12090` - `vcc` | 21/52 | channel (12102,3879): textured poly 12072-12133 x 3853-3905 over the strip x 12092-12113; drain box 12090-12150 x 3912-3962, contact (12117,3937) |
+| load (depletion) | `tr1_w12090` | `tr1_w12090` - `vcc` | 21/52 | channel (12102,3879): textured poly 12072-12133 x 3853-3905 over the strip x 12092-12113; drain box 12090-12150 x 3912-3962, contact (12117,3937) |
 
 B's extra box: 12168-12195 x 3850-3905, east of the tie lobe and separated from it by a dark edge
 at x 12162-12170 (`px.py row 3865 12120 12200 4`: bright x 12172-12192 in both shots, dark
@@ -49,17 +50,17 @@ the drain box (y 3900-3905). The clean-shot dot at (12183,3880) is about 5 px an
 in every shot (C's at (12305,3756): clean 50), so it is not a contact. Layer unsettled (an isolated
 diffusion or a field opening); either way it joins nothing of B, so it is NOT drawn. Open.
 
-Gate C, x 12195-12330 (drawn by hand from `c5.png` 2.5x and `c_east.png` 5x, clean / chip-2 stripped / metal; overlay `c_tr.png`; `tr1_w12220 = NOT rst_lat`; DEPENDS on its own two `?` tie items):
+Gate C, x 12195-12330 (drawn by hand from `c5.png` 2.5x and `c_east.png` 5x, clean / chip-2 stripped / metal; overlay `c_tr.png`; `tr1_w12220 = NOT rst_lat`; firm since run 2):
 
 | Transistor | Gate | Between | W/L | Where |
 |---|---|---|---|---|
 | pull-down | `rst_lat` | `vss` - `tr1_w12220` | 50/22 | channel (12265,3757): box 12222-12318 x 3732-3782, source contact (12305,3756) (dark dot, clean shot 5x); `px.py col 12265 3720 3805 5 acid1b,acid`: bright y 3740-3775 in both, poly end about 3795 |
-| load (depletion) | `tr1_w12220` (?) | `tr1_w12220` - `vcc` | 21/52 | channel (12232,3879): textured poly 12202-12263 x 3853-3905 over the strip x 12222-12243; drain box 12220-12280 x 3912-3962, contact (12245,3937) |
+| load (depletion) | `tr1_w12220` | `tr1_w12220` - `vcc` | 21/52 | channel (12232,3879): textured poly 12202-12263 x 3853-3905 over the strip x 12222-12243; drain box 12220-12280 x 3912-3962, contact (12245,3937) |
 
 5x crops of B's and C's buried contacts and ties (`b_bc5.png`, `b_tie5.png`, `c_bc5.png`,
 `c_tie5.png`, clean and chip-2 stripped, trace over): the buried contacts' dark rings fill the drawn
 boxes 12077-12116 / 12207-12246 x 3672-3705; the ties are dark patches beside the load poly's
-north-east corner as in A, nothing sharper than at 3x, so the ties stay `?`.
+north-east corner as in A, nothing sharper than at 3x (run 2, 2026-12-17: those patches are the box's west band; the box is 10 px further east, and the ties are firm: "The ties of the row").
 
 C's diffusion east: at 5x (`c_east.png`) the pull-down box runs on east past the source contact
 to x 12340, where a poly x 12340-12365 (orange in the clean shot) crosses it, and turns south along
@@ -69,7 +70,7 @@ Tie: `px.py row 3865 12255 12315 4`: dark x 12271-12279 (clean) / 12267-12275 (c
 place relative to the gate as A's and B's.
 
 Bit cell's gates in full: one enhancement pull-down to VSS and one depletion load to VCC whose
-gate is (believed) tied to the output: an inverter.
+gate is tied to the output by a buried-contact box east of the plate (run 2): an inverter.
 
 Wires: the output diffusion runs north from the gate's west side along x 11965-11983 to a
 buried contact 11945-11988 x 3672-3705 and a poly x 11950-11972 north to y 3650 (end of
@@ -81,28 +82,90 @@ about y 3795, dark field from y 3800.
 Rings/boxes in the piece with no drawn item: the two dark lines at y 3800-3812 crossing the
 output strip (thin metal or a field edge; not a contact on the strip, not drawn); the bright
 poly at x 11960-11975 north of y 3650 and the poly x 12000 north of y 3650 (not followed).
+## The ties of the row (run 2, 2026-12-17; re-read, firm but for K5)
+
+Every uncertain item of the row was a load's tie: a buried-contact box that the load's diffusion certainly enters, and a poly
+(the plate's tab or wing, a gate's foot) that faces the box's centre across one dark band, in which poly cannot be seen
+(`eof`'s Ambiguities 293, 296, 302, 303, 306, 308, 314, 315; this file's three `?P` + `?B`). Runs 89-102 left them
+"not decidable in these photos". Since then the guide has trap 42 (a poly beside the end of a diffusion with one dark band
+between is a tie until field is seen in the band) and the width test of `cdp1`'s piece `p1` and of AMB-022. Run 2 applied
+that test to each kind, with controls of the same build in the same shots.
+
+**The measure.** `tools/tr1_band.py row|col C A B --offsets "..."` cuts from one bright feature to the other and prints the
+dark band's width at half depth, per copy and shot, and the median. Compared: (a) the band in question, between the poly
+and the box's centre; (b) the same box's outline where no poly can enter (field or the box's own diffusion beyond);
+(c) a lone poly edge of the same poly; (d) for K1, a buried contact of the same units where the poly certainly enters
+(the output box at the head of each unit: the poly column ends in it and nothing else is there). A poly that ended beside
+the box would need at least (b) + (c), with no field between at all. Medians in px, `metal` / `metal1` / `acid` unless said:
+
+| Kind | Copies | (a) band in question | (b) box outline, no poly | (c) lone poly edge | (d) certain entry | (b) + (c) |
+|---|---|---|---|---|---|---|
+| **K1** plate's tab, the tie box east of the plate: this file's A, B, C; `eof`'s `eof_w14149`, `eof_w14477`, `eof_w14845` | 6 | 12.5 / 14.8 / 11.7 (row 3864, x 14860-14887) | east 11.0 / 9.3 / 11.8 (row 3864, x 14886-14910); south 11.5 / 9.6 / 11.4 (col 14887, y 3864-3892) | 7.5 / 7.5 / 6.9 (row 3892, x 14858-14884) | 11.8 / 14.5 / 11.3 (col 14828, y 3662-3691) | 18.5 / 16.8 / 18.3 |
+| **K2** the NOR `eof_w14604`'s plate wing, box west of it | 1 | 11.1 / 11.3 / 10.4 (row 3878, x 14566-14590) | west 11.7 / 12.0 / 7.7 (row 3878, x 14541-14566); north 10.1 / 11.1 / 11.4 (col 14566, y 3853-3877) | 7.6 / 7.3 / 7.4 (col 14630, y 3856-3876) | K1's | 17.7 / 18.4 / 15.1 |
+| **K3** the node gate's tab beside the small box under `tl4_w5068`'s metal, four cells (`acid1b` / `acid1`: the metal shots show the metal) | 4 | 8.1 / 8.7 (row 3822, x 14033-14057) | north 9.8 / 9.8 (col 14032, y 3800-3821); south 9.2 / 9.2 (col 14030, y 3824-3842) | 6.0 / 5.3 (row 3822, x 14056-14072) | - | 15.2 / 14.5 |
+| **K4** gate A's foot beside the west gate's tie box, four cells | 4 | 11.3 / 10.8 / 10.5 (row 3814, x 13918-13946) | west 10.4 / 13.3 / 11.5 (row 3814, x 13894-13921) | 8.5 / 7.0 / 6.5 (row 3800, x 13948-13972) | - | 18.9 / 20.3 / 18.0 |
+
+Offsets of the copies: K1 `"0,0 -434,0 -564,0 -2603,0 -2733,0 -2863,0"`; K3 `"0,0 -478,0 -955,0 -1432,0"`; K4 `"0,0 -477,0
+-955,0 -1432,0"`. The ranges over the copies are 1-2 px (the tool prints them); the copies agree.
+
+**What it shows.**
+- **K1**: the band between plate and centre is the band of a certain poly entry, in width and in shape, in all three
+  shots: two minima 6-9 px apart, the first shallow and the second deep (question: x 14872 at 70-77 and x 14879 at 40-54 in
+  chip 2; control: y 3676 at 44-52 and y 3681 at 32-40), where the box's field-facing sides have one. It is 4-6 px (chip 2)
+  and 2 px (chip 1) narrower than a box outline and a poly edge side by side. In the views (`k1.png`, 5x, four shots) the
+  plate's east edge line stops at the box's south-west corner and the box's west side is the plate's side: one outline.
+- **K2**: the band is no wider than the box's two rings beyond which its own diffusion lies, where no poly is.
+- **K3**: one line of 8 px between the box's tan floor and the tab's salmon under the metal (clean shot), **narrower than
+  the box's own outline** where it faces field (9-10 px) and 2-3 px wider than a lone poly edge: the tab's edge lies inside
+  the box's outline.
+- **K4**: the band between the centre and the foot is as wide as the box's west outline, which faces field.
+
+So the poly lies on the box at K1-K4 and these ties are drawn firm: `trace/tr1.txt` (A, B, C: the tie redrawn where the
+box is, `B 12011,3850:12037,3880` and its copies at +130, +260, with the plate's tab; the old `?B` was a 16 px box on the
+plate's edge, 10 px west of the box's centre) and twelve lines of `trace/eof.txt` (`?P` to `P`, no coordinate changed:
+lines 5946, 6025, 6424, 6445, 6528, 6559, 6623, 6652, 6874, 6909, 7038, 7071). No connection changed
+(`tools/sameconn.py`: Review, round 2).
+
+**What it does not show** (as at any buried contact, and as AMB-022 says of its own): poly inside the band; a poly end
+that abuts the box's outline with no gap at all and no edge line of its own is not excluded by a width. The alternative at
+each place is a load plate tied to nothing.
+
+**K5, not decided**: the east gate's tie box in the four cells, a poly column from the north through the box into the
+plate's wing (`eof`'s Ambiguity 308). `tools/cdp1_ring.py 14184 3811 3833 --half 2 --offsets "0,0 -477,0 -955,0 -1432,0"`
+gives two lines (y 3819, y 3825) with a grey sliver between (y 3822, G/R 0.80-0.87) north of the centre in all four cells,
+the picture of an entry; the band is 10.3 px (`acid1b`) against 8.4 for the box's east frame (row 3834, x 14184-14206). But
+south of the centre the clean shot has a greenish strip y 3838-3843 (180/182/120 falling to 98/103/53 on x 14184) before
+the wing's band (two lines y 3845 and y 3852-3854, a reddish sliver y 3848, 12.9 px): the strip is the one that lies along
+the thin metal's south edge over field and over the lobe alike (`eof`'s Ambiguity 290), and under it neither poly nor field
+is shown. The metal shots show the metal there, chip 1's fringed shot its margin line (trap 4) on the north band. Left `?P`.
+
 ## Ports
 
-`ports.d/tr1.txt`: `cdp4_w10808` (in) and `tr1_w11960` (out), both poly ends at y 3650 where the drawing stops; neither followed north.
+`ports.d/tr1.txt`: six poly ends at y 3650, the inputs and outputs of A, B and C; all six are met by `eof`'s and `cdp4`'s
+drawing (Corrections, below). The two rails run on east into `eof`'s pieces at x 12330.
 
 ## Ambiguities
 
-- Which rail is which is from structure only.
-- The load's gate tie is drawn as `?P 12000,3855:12020,3875` and `?B 12006,3853:12022,3877`.
-  `px.py row 3865 11995 12030 3`: both stripped shots dark at x 12004-12019 (clean 44-86,
-  chip-2 81-149), lighter both sides; the lobe 12008-12036 x 3825-3878 has its own dark ring
-  in both shots. A dark spot in a diffusion lobe beside the load's poly fits a buried contact,
-  and a depletion load's gate is normally tied to its source, but this was not confirmed at
-  5x. If wrong, the load's gate is something else and the gate is not a plain inverter.
+- Which rail is which is from structure only (`eof`'s Ambiguity 295).
+- The three load ties: firm since run 2 ("The ties of the row", K1). Not seen, as at any buried contact: the poly inside
+  the 12 px between the plate and the box's centre.
+- The "extra box" east of each tie box (B's: 12170-12195 x 3850-3905): open field enclosed by outlines (round 1 of B and
+  C); not drawn.
 
 ## Not done
 
-Gate B is drawn (its extra box 12140-12195 x 3850-3900 is not: read at 5x, isolated, open field (review round 1 of B and C: not diffusion, not a transistor)). Gate C is drawn. Resume with the next gate east (x 12318-12450, view `d5.png` 2.5x, not read closer: shares C's VSS contact (12305,3756); two vertical polys x about 12338-12362 and 12388-12410 cross diffusion at y 3730-3785 (the survey's pair with a jog at 12340-12400), the diffusion turns south at x 12318-12340, a textured box about 12395-12425 x 3855-3895, and no VCC contact box seen on x 12300-12450 at y 3912-3965 in the clean shot; `px.py row 3757 12315 12440 5 acid1b,acid`: diffusion x 12320-12337, poly-over-diffusion x 12343-12366, diffusion 12375-12387, poly 12393-12412, diffusion 12420-12440+, dark edges at 12370 and 12415; `col 12397 3690 3810 6`: that channel bright y 3738-3782 (crop `d_top.png`, 3x); so two transistors in series along the box unless the dark edges are breaks; lower half `d_bot.png` (3x): a round contact at about (12400,3870) seen in all three shots, inside a box about 12385-12430 x 3850-3900, a textured (load?) region about 12345-12385 x 3875-3900, and the lower rail y 3905-3965 with no contact on x 12315-12445; draw by hand),
-then A's copies at +130 and +260 (read each copy's inputs on the photo), then follow
-the two polys north into the track field; then the gates east of x 12330, the track
-field's ends and contacts, the thin metal y 3827-3839, the rails' supplies, and the
-strip y 3400-3650 north boundary to `pads_in_top` / `inprot`. `tools/findcell.py` with
-`ral_cell`, the pad-driver cells and those of `tl1`, `tl5` was not tried.
+Nothing is undrawn in the row. What is left, all in `trace/eof.txt` (the region's claim holder corrects it as a named fix):
+
+- **The east gate's tie box in the four cells** (centres (14184,3834), (13707,3834), (13229,3834), (12752,3834); two `?P`
+  each, `eof`'s Ambiguity 308): a poly column from the north and the load plate's wing from the south, with the box under
+  `tl4_w5068`'s thin metal between them. Not decided by run 2: north of the centre the clean shot has two lines with a grey
+  sliver (the picture of a poly entering a box, `tools/cdp1_ring.py 14184 3811 3833`), but south of it a greenish strip
+  y 3838-3843 lies between the centre and the wing's band, the same strip that runs along the metal's south edge over field
+  and diffusion elsewhere, and what it covers is not seen ("The ties of the row", K5). Four equations depend on it
+  (`eof_w12693`, `eof_w13170`, `eof_w13647`, `eof_w14125` = NOT of each cell's data node), and the four west gates through
+  the name of their gate X. What would settle it: another die, or the simulation (without the tie the east gate has no load).
+- `eof_w14604`'s NOR depends on an uncertain item that is not in this row (`tc1_m7056`'s alias with `tc1_o3740`).
+- The rails' names are structural (`eof`'s Ambiguity 295); the lower rail is joined to `vcc` and the upper to `vss` by label.
 
 ## Review
 
