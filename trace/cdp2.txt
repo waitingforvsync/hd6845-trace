@@ -381,7 +381,8 @@ P 9506,7240:9545,7272                #   which wraps round the land of m4,
 P 9510,7194:9544,7240                #   up into the box: the gate tie
 B 9506,7186:9548,7228
 N D 9510,7160 cdp2_b_{}_x
-P 9520,7243:9634,7262                # x on to the right under the next VSS rail: gate of the next slice's inverter
+P 9520,7243:9576,7262                # x to the right, under the next VSS rail. On from there to the next slice's inverter: drawn per copy below
+                                     #   the @inst lines, because R11's last copy (cdp1) ends here
 
 # --- inverter of the previous slice's x: gate (S1) between the VSS land and node o2
 D 9160,7180:9225,7228                # VSS land
@@ -449,6 +450,12 @@ N M 9289,7200 cdp2_b_{}_ne
 @inst cdp2_cmp 390,0 tag=s5
 @inst cdp2_cmp 780,0 tag=s6
 @inst cdp2_cmp 1170,0 tag=s7
+# x on from each slice to the next slice's inverter gate (s7's too runs on past x 10808)
+P 9184,7243:9244,7262
+P 9574,7243:9634,7262
+P 9964,7243:10024,7262
+P 10354,7243:10414,7262
+P 10744,7243:10804,7262
 
 # --- per-slice lines through channel 2 and rows B (x of slice s4 + 390 k)
 # VSS rails, bus lines (one line from row A to row C: it only looks narrow where it runs

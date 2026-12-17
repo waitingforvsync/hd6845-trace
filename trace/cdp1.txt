@@ -258,8 +258,9 @@ D 9000,3572:9048,3640
 C 9012,3605 s=28x34
 D 9040,3570:9136,3638                  # under the bar to its right side (one outline round the whole: notes, piece nl)
 D 9116,3503:9140,3640                  # right side, up to the line
-P 9075,3508:9110,3648                  # gate bar
-B 9070,3505:9112,3546
+P 9074,3546:9117,3648                  # gate bar
+P 9092,3512:9117,3550                  #   its neck north to the tie
+B 9086,3508:9121,3546
 # output tap: buried contact on a tab of the line, poly up and left to a pad, metal down
 D 8932,3490:8975,3526
 P 8932,3437:8958,3506
@@ -502,6 +503,11 @@ N P 10845,5110 db_b7
 @inst cdp2_cmp 390,-1778 tag=r11_s5
 @inst cdp2_cmp 780,-1778 tag=r11_s6
 @inst cdp2_cmp 1170,-1778 tag=r11_s7
+# x on from each slice to the next slice's inverter gate; s7's ends under the last rail, at x 10746
+P 9184,5465:9244,5484
+P 9574,5465:9634,5484
+P 9964,5465:10024,5484
+P 10354,5465:10414,5484
 # the row-long line: cdp2 draws its west end (x 8799-9040) and its load; on east to a closed end under the last rail
 D 9030,5168:10746,5186
 # the chain: in from cdp2's VSS wire; out of s7 as a stub that ends under the last rail
