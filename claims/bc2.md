@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | mattgodbolt |
 | Claimed | 2026-12-17 16:10 -0600 |
-| Region | 9000-11000 x 14050-16300 |
-| What | finish the part: its supply rails to the plane, the pair's three points under the W rail, what else a survey finds undrawn; then the same rails and bc4's known undrawn items below |
+| Region | 9000-11000 x 14050-16300; 7400-9000 x 13950-14900 |
+| What | supply strip y 14050-14560 over the bottom-centre logic and the four data lines under it (cdp3_g_c4-c7 to row D); the pair's three points under the W rail; the rails' gaps and bc4's known undrawn items |
 | Branch | bc2 |
 | Status | tracing |
