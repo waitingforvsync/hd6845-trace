@@ -22,12 +22,11 @@ P 8340,3821:8495,3844                 # from ns5's contact (8270,3833); trace/tc
 P 8340,3861:8500,3884                 # from ns6's contact (8313,3870)
 D 8405,3888:8650,3925                 # output band east to the load and the VCC contact
 P 8535,3878:8585,3932                 # load gate
-P 8515,3890:8540,3923
-?B 8512,3886:8542,3927                # its tie to the band: placed by the dark structure at the block's west end
+@inst cdp1_g1tie 0,352 tag=nand         # its tie: the box north of the plate (2026-12-17; until then assumed at the plate's west end)
 C 8618,3897
-D 8370,3890:8410,3925                 # the band's west end
-?B 8370,3896:8400,3928
-P 8398,3912 x8312 y4047 x8492 w=18    # the C-shaped poly: west, south along x 8312, east as the inverter's gate
+D 8356,3900:8410,3925                 # the band's west end
+B 8356,3902:8393,3939
+P 8389,3912 x8312 y4047 x8492 w=18    # the C-shaped poly: west, south along x 8312, east as the inverter's gate
 N D 8450,3905 ras_shift_n
 
 # --- the inverter: VSS box, gate (y 4038-4056), output band
@@ -36,12 +35,11 @@ C 8432,4010
 D 8405,4028:8490,4095
 D 8405,4060:8650,4095
 P 8535,4052:8585,4102
-P 8515,4062:8540,4093
-?B 8512,4058:8542,4097
+@inst cdp1_g1tie 0,521 tag=inv          # its tie
 C 8618,4070
-D 8370,4064:8410,4095
-?B 8370,4068:8400,4097
-P 8398,4090 x8318 w=18                # west to the contact (8313,4090) of the mode line's metal
+D 8354,4070:8410,4095
+B 8354,4072:8391,4109
+P 8387,4090 x8318 w=18                # west to the contact (8313,4090) of the mode line's metal
 
 # ===== the NAND's two inputs: the island's metals ns5 and ns6 are the outputs of two bits of R8 =====
 # Two of five horizontal metals above R8's row (y 2768-2945), each crossing under two slice rails
@@ -94,11 +92,10 @@ D 8405,4203:8490,4270
 D 8405,4238:8650,4270
 P 8340,4212:8490,4232
 P 8535,4225:8585,4278
-P 8515,4237:8540,4268
-?B 8512,4233:8542,4272
+@inst cdp1_g1tie 0,694 tag=x1           # its tie
 C 8618,4240
-D 8370,4240:8410,4270
-?B 8365,4243:8400,4272
-P 8340,4255:8398,4275
+D 8354,4243:8410,4270
+B 8354,4245:8391,4282
+P 8340,4255:8387,4275
 M 8440,4130 y4300 w=50
 M 8622,4130 y4300 w=55
