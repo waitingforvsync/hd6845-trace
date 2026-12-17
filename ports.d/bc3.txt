@@ -1,7 +1,7 @@
 # bc3: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
-# Drawn ends of the one piece traced so far (inverter at x 7475-7775, y 17575-17705).
-bc3_w17605  M  7783-7806,17150  out  inverter output metal, drawn end; goes on north
-ck_out  M  7828-7850,16640  in   inverter input metal, drawn north end; goes on north
-ck_out  M  7828-7850,17660  in   inverter input metal, drawn south end; goes on south
-vcc         M  7470-7520,16290   -    bc1's RL2 carried on south to y 17700
-vss         M  7641-7691,16290   -    bc1's RL3 carried on south to y 17705
+ck_out      M  7828-7850,17660  in   the clock's metal x 7838 arrives from the south; two loads further north, pads (7838,16606), (7838,16388)
+bl0_w17610  P  7760,17378-17397 in   the light pen flag: L2's data gate, on bl0's poly row
+bc1_ld_in2  M  7874-7890,16300  out  L1's output, north on bc1's metal x 7882 to the NAND of the strobe driver
+eof_w15912  P  7770,16077-16094 out  I1's output, on eof's poly row to L0's data gates
+vcc         M  7470-7520,16290  -    bc1's RL2 carried on south to y 17700
+vss         M  7641-7691,16290  -    bc1's RL3 carried on south to y 17705

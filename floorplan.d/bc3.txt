@@ -1,6 +1,11 @@
 # bc3: bottom-centre random logic (x 7000-9000, y 16300-18550)
 7475,17575:7860,17705  logic  inverter (copy of tl5_inv) | bc3_w17605 = NOT ck_out; output and input each end in a contact to metal at x 7795 and 7840
-7050,16350:7850,17575  ?logic  left gate group | gate units on both sides of the rails x 7463 and x 7641; not traced
+7470,17035:7900,17520  logic  Light pen latch 1 | takes the light pen flag while CLK is high
+7470,16785:7900,17035  logic  Light pen inverters | two inverters from latch 1 to latch 2
+7470,16300:7900,16785  logic  Light pen latch 2 | takes it on while CLK is low; its output starts the strobe of R16/R17
+7470,16045:7900,16300  logic  Light pen inverters | two inverters from latch 2 to latch 3
+7470,15560:7860,16045  logic  Light pen latch 3 | while CLK is high again: ends the strobe and clears the flag
+7960,16595:8180,16790  logic  Delay capacitor | plain diffusion on the node between the inverters of latches 2 and 3
 8150,16350:8950,17650  ?logic  right gate group | gate units on both sides of the rails x ~8350 and ~8540; not traced
 7000,17710:9000,18550  ?route  routing field | horizontal rows at pitch ~45, contact columns at x ~7400, 7550, 8380, 8600; not traced
 7470,16290:7520,17700  route  VCC rail RL2 | bc1's rail carried on south

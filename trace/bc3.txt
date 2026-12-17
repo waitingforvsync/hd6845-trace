@@ -42,3 +42,202 @@ M 7795,17150 y17617 w=22
 M 7839,16640 y17660 w=22
 N P 7760,17605 bc3_w17605
 N P 7760,17646 ck_out
+
+# ================================================================ run of 2026-12-17: the gate column between RL2 and RL3
+# (x 7470-7970, y 15560-17500): three D latches of one build 737-738 px apart (L0, L1, L2) and two pairs of inverters.
+# Every copy was read in its own place (mosaics of the copies at 3.6-5x, metal, clean and chip-2 stripped shots; tools/px.py
+# rows through the tie boxes at each copy): notes, "The gate column".
+# The latch is tl1's pair tl1_ua + tl1_ub turned 180 degrees (on L1: x' = 10305 - x, y' = 21113 - y), whose ties tl1, lc1,
+# lc2 and lc3 read firm at their places; it is drawn here from these photos, not placed from tl1's cells.
+#   D -> inv = NOT D;  n1 = NOT((inv AND en) OR n2);  n2 = NOT(n1 OR (en AND D))          so n2 = NOT D, held
+# Cell bc3_latw: the west half (the third pull-down, n1's column, the two loads and their ties, the thin metal x 7552).
+# Coordinates are L1's.
+@cell bc3_latw tag=L1
+# the third pull-down (gate n2): an arm from the rail's VSS box west, then south as a column 43 wide across the gate
+D 7563,16317:7662,16334
+D 7563,16317:7606,16384
+P 7537,16343:7620,16365               # the gate, a rounded end at x 7620
+P 7537,16343:7560,16402               # south to the pad of the thin metal
+P 7537,16395:7571,16425
+C 7553,16410 s=20x20
+M 7552,16402 y16619 w=17              # n2's thin metal, over both loads' plates, to the pad on the lower plate
+C 7554,16611 s=20x20
+# n1's column on south, joined east to the node under the rail (y 16420-16442) and to the strip of its load
+D 7583,16378:7606,16495
+D 7600,16420:7660,16442
+D 7515,16463:7606,16492               # load strip of n1, from the VCC box under RL2
+P 7525,16444:7584,16519               # its plate
+P 7580,16499:7617,16519               # the plate's lower bar on east: the gate row of n2's first pull-down
+P 7614,16499:7642,16530
+# n1's tie: a box beside the column, the column's diffusion entering from the west, the row's poly from the south
+P 7616,16470:7639,16505
+D 7600,16475:7635,16492
+B 7611,16468:7640,16497
+# the load of n2: strip y 16558-16586 from the VCC box to the node under the rail, plate, tie box below the strip
+D 7515,16558:7668,16586
+P 7525,16538:7584,16626
+P 7580,16604:7626,16626
+P 7604,16586:7626,16612
+D 7605,16580:7624,16608
+B 7602,16582:7628,16611
+@end
+# Cell bc3_late: the east half (the stacks under RL3, the inverter and its load, the output boxes, the thin metal x 7728).
+@cell bc3_late tag=L1
+D 7652,16314:7731,16442               # VSS land, gate inv, node, gate en, n1
+P 7641,16344:7677,16362               # gate inv (bends 7 px, x 7665-7680), from the pad at the top of the thin metal x 7728
+P 7667,16337:7737,16355
+P 7729,16327:7765,16359
+C 7746,16343 s=20x20
+P 7641,16388:7704,16407               # gate en (bends the same way at x 7695-7705)
+P 7692,16381:7742,16399
+D 7725,16422:7752,16441               # n1's east box: a buried contact on a poly stub that ends free at x 7770
+B 7732,16418:7760,16446
+P 7746,16421:7770,16443
+D 7662,16462:7706,16600               # VSS box, gate n1, n2
+C 7680,16485 s=26x26
+P 7636,16509:7724,16529               # gate n1, ends free at x 7724
+D 7700,16555:7733,16600
+D 7664,16588:7733,16684               # n2, gate en, node, gate D, VSS
+D 7725,16556:7752,16576               # n2's output box
+B 7732,16551:7760,16579
+P 7746,16555:7778,16574
+P 7650,16597:7742,16615               # gate en
+P 7632,16641:7742,16660               # gate D; its west end turns south as the gate of the inverter
+P 7632,16641:7651,16716
+D 7653,16656:7706,16710
+C 7680,16685 s=26x26
+D 7588,16674:7656,16706               # the inverter's node, its load strip and the tail to its tie
+D 7515,16671:7592,16695
+D 7591,16674:7607,16754
+P 7526,16648:7583,16713               # plate, a leg south, the output row through the tie box to the thin metal's lower pad
+P 7563,16700:7583,16756
+P 7563,16736:7722,16756
+B 7585,16732:7615,16763
+P 7716,16725:7750,16760
+C 7733,16742 s=20x20
+M 7729,16336 y16750 w=17              # the thin metal x 7728: inv, from its output pad north to its gate's pad
+M 7725,16335:7754,16352
+@end
+# bc1's rails RL2 and RL3 over the part north of y 16290, for this file's own extraction
+M 7495,15690 y16300 w=50
+M 7666,15580 y16300 w=50
+@inst bc3_latw 0,0 tag=L1
+@inst bc3_late 0,0 tag=L1
+@inst bc3_latw 0,737 tag=L2
+@inst bc3_late 0,737 tag=L2
+@inst bc3_latw 0,-738 tag=L0
+# Cell bc3_inv: an inverter between the rails, its output a buried contact east of RL3. Coordinates are I1's.
+@cell bc3_inv tag=I1
+D 7515,16114:7637,16140               # load strip from the VCC box
+D 7620,16066:7637,16140               # the node's column, west of RL3
+D 7588,16067:7637,16081               # its top, west into the tie box
+D 7622,16085:7704,16108               # the node, under RL3
+P 7523,16090:7613,16151               # plate
+P 7577,16064:7600,16096               # its tie
+B 7574,16060:7604,16087
+D 7655,16098:7702,16190               # node, gate, VSS box
+C 7669,16165 s=20x26
+P 7641,16119:7706,16139               # gate
+D 7698,16086:7752,16107               # output strip
+B 7730,16073:7760,16105
+P 7746,16078:7772,16096
+@end
+@inst bc3_inv 0,0 tag=I1
+@inst bc3_inv 0,130 tag=I2
+@inst bc3_inv 0,737 tag=I1b
+@inst bc3_inv 0,867 tag=I2b
+# VCC boxes that no other package has drawn
+D 7474,16084:7522,16144               # I1
+C 7491,16110 s=20x30
+D 7474,16637:7520,16699               # L1's inverter
+C 7491,16665 s=20x30
+D 7474,16952:7522,17014               # I2b
+C 7491,16981 s=20x30
+# ---- wires, from the bottom up
+# L2: gate en on bc3_w17605's metal x 7795 (two pads: the tap (7795,17337) and the metal's north end), gate D on bl0's row
+P 7736,17118:7785,17136
+P 7778,17108:7812,17142
+C 7795,17125 s=20x20
+M 7795,17116 y17160 w=22
+P 7736,17334:7785,17352
+P 7778,17320:7812,17354
+C 7795,17337 s=20x20
+P 7736,17378:7775,17397
+# L2's n2 -> I2b: poly row, pad, metal x 7882 north, pad, poly row
+P 7770,17292:7870,17311
+P 7866,17283:7900,17318
+C 7883,17300 s=20x20
+M 7882,17308 y16987 w=17
+P 7866,16979:7900,17013
+C 7881,16996 s=20x20
+P 7700,16986:7870,17006
+# I2b -> I1b: the output's poly turns north and is I1b's gate row
+P 7766,16944:7787,16963
+P 7767,16856:7787,16963
+P 7700,16856:7787,16876
+# I1b -> L1's gate D: row, pad, metal x 7882 north, pad, row
+P 7766,16815:7870,16833
+P 7866,16805:7900,16839
+C 7883,16822 s=20x20
+M 7882,16830 y16640 w=17
+P 7866,16631:7900,16665
+C 7882,16648 s=20x20
+P 7736,16641:7870,16660
+# L1's two gates en on ck_out's metal x 7838, which ends on the upper pad
+P 7736,16597:7826,16615
+P 7821,16590:7855,16624
+C 7838,16606 s=20x20
+P 7736,16380:7826,16398
+P 7821,16372:7855,16406
+C 7838,16388 s=20x20
+M 7838,16380 y16650 w=18
+# L1's n2 -> bc1's metal x 7882 (bc1_ld_in2): the metal runs on from bc1's y 16300 to an end pad
+P 7770,16555:7870,16574
+P 7866,16546:7900,16580
+C 7882,16563 s=20x20
+M 7882,16290 y16571 w=17
+# I2's gate on the same metal at bc1's pad (7880,16252)
+P 7700,16249:7870,16269
+P 7863,16238:7900,16272
+# I2 -> I1, and a branch east
+P 7766,16208:7787,16226
+P 7767,16119:7787,16226
+P 7700,16119:7787,16139
+P 7780,16208:7936,16226
+P 7917,16208:7936,16355
+P 7917,16337:7957,16355
+P 7938,16337:7957,16572
+# the branch's end: a buried contact on a diffusion wire that enters a plain diffusion area, with no poly over it and no
+# contact in it, 195 x 173 px: a capacitor to the substrate on I2's output (eof's Ambiguity 32)
+P 7938,16552:7970,16572
+B 7934,16543:7976,16585
+D 7950,16556:8027,16570
+D 8008,16556:8027,16612
+D 7975,16607:8167,16780
+# I1 -> eof_w15912: the poly between the output box and eof's port
+P 7765,16077:7775,16094
+# The gate row that eof called eof_w15775 is n1's plate of L0: n1's tie joins it to bl0_w17687 (traced, firm).
+@alias bl0_w17687 eof_w15775
+N D 7680,17165 bc3_w17165
+N P 7850,17300 bc3_w17299
+N P 7660,17483 bc3_w17483
+N P 7777,16900 bc3_w16952
+N P 7850,16824 bc3_w16822
+N P 7660,16746 bc3_w16746
+N D 7680,16430 bc3_w16430
+N P 7850,16564 bc1_ld_in2
+N P 7850,16217 bc3_w16217
+N P 7768,16086 eof_w15912
+# The tie of the inverter at y 17575-17705 (cell tl5_inv), read at its own place on 2026-12-17 and drawn firm outside the
+# cell, on the cell's uncertain items, as tl5 does at its two copies (same offset): box (7558-7589, 17654-17679) below the
+# plate's lower band; the tail's diffusion enters it from the east (clean shot, row 17662: tan 169-174/141-149/98-101 at
+# x 7586-7588 between the box's inner line and the tail, no field); four more copies of the box (cell bc3_inv) beside it.
+D 7592,17623:7609,17677
+D 7574,17661:7596,17674
+P 7562,17645:7581,17672
+B 7558,17654:7589,17679
+# The two VCC rails on south to the supply plane below y 18540 (both metal bright at y 17800, 18100, 18480: px.py row; every
+# row that crosses them ducks under in poly between two pads)
+M 7495,17690 y18590 w=50
+M 8533,17550 y18590 w=48
+N M 8533,18300 vcc
