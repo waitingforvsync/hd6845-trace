@@ -1,0 +1,17 @@
+# bl1: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+rst_n       P  5725-5745,15800   in   bl0's poly column from the pad (5737,15759); gates units A and F
+eof_w16213  P  6008,16800        in   regs' gate band under the VSS rail; gates unit E
+ck_out      P  6151,18948        in   trunks' tap; gates CK1
+larr_vm1    M  3438,18343        out  the foot of larr's Vm1 (clear): NOT rst_n
+larr_vm2    M  3563,18432        out  the foot of larr's Vm2 (take the incremented value): rst_lat's sense, delayed
+larr_vm3    M  3610,18388        out  the foot of larr's Vm3 (take the loaded value): NOT larr_vm2
+larr_vm5    M  3783,18168        out  the foot of larr's Vm5: the phase in which ck_out is low
+larr_vm6    M  3913,18213        out  the foot of larr's Vm6: the phase in which ck_out is high
+eof_ypd     P  3996,18254        out  the row east of eof's foot pad (3957,18255): NOT rst_n
+vcc         M  4953-5017,14990   -    busl's VCC metal on south
+vss         M  6275-6327,15800   -    the east limb of bl0's U on south, then east
+vss         M  7200,16346-16394  -    the same metal, onto eof's end
+vcc         M  6930,18517-18732  -    the VCC band, onto eof's piece
+vss         M  6930,18775-18825  -    the VSS band, onto eof's piece
+vcc         M  4640,18517-18732  -    the VCC band on west below the left array
+vss         M  4640,18775-18825  -    the VSS band on west
