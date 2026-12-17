@@ -470,7 +470,9 @@ the plate's foot (8522-8540, 3745-3768) running into it. With this and the west 
   sliver (G/R 0.73-0.94) in all ten. Positive controls, certain buried contacts under the same metal: (9247,
   3638-3668) and (8857, 3196-3218), same picture, G/R 0.75-0.87. Negative controls: the `_ne` row beside the VSS strip
   (9332, 5286-5309), one line, no sliver; `_p1` beside the VCC land (9385, 5390-5418), a pink field sliver, G/R
-  0.61-0.75, or none. The tie: strip y 5416-5421 has poly's colour and the box's east outline runs past it unbroken.
+  0.61-0.75, or none. The two G/R ranges touch, so the
+  sliver's colour alone does not decide: the width does (round 2): the band is 11-13 px where the poly enters, with two lines in it,
+  no room for a poly end, field and a box edge; field-facing sides show one line of 13-14 px. The tie: strip y 5416-5421 has poly's colour and the box's east outline runs past it unbroken.
 - **`pt`** (register cell): `cdp1_ring.py 9116 3070 3107`, eleven copies: two lines, sliver G/R 0.76-0.87. Firm.
 - **`xl`** (XOR, the passage y 3689-3695 at x 9261-9296): in the super-resolved median both metal shots are smooth
   there with no line across, and the clean shot shows no field (150/154/102; field there is 192/116/118). Firm.
@@ -483,4 +485,27 @@ the plate's foot (8522-8540, 3745-3768) running into it. With this and the west 
 
 ## Review
 
-(none yet for the pieces before 2026-12-17: the block was traced before reviews were recorded)
+The runs of 2026-11-14/15 had no recorded review. The rounds below cover the run of 2026-12-17 (one full review in two halves,
+two fresh agents started together on commit 3092667a), and the items of the older cells re-read in it.
+
+**Round 1 (full review, west half: slices s3, s4, the line's west end, `db_b7`'s jog; piece `g0` and `shm`'s gates), 2026-12-17.**
+Told to suspect: copies differing from the master, the jog, the line's join to `cdp2`'s piece, s4's t input, contacts of the thin
+metals x 8314 and x 8509, `tc1_ns2`'s corner, the four north-edge ties. Checked by views at 2.3-5.5x in four or five shots,
+correlation, profiles, the full extraction. One finding, geometry only: `shm`'s output bands were drawn 3-10 px too far north at the
+loads (NAND: drawn from y 3888, edges y 3897 and 3927 under the plate). Confirmed by my own profiles at x 8497 and 8560 in `metal`
+and `acid` and fixed in `trace/shm.txt`: all five loads of the column now extract at W 30.
+
+**Round 2 (full review, east half: slices s5-s7, the line's and the chain's east ends, the floating metals; pieces `p1`, `pt`,
+`xl`, `nl`, `b5`), 2026-12-17.** Told to suspect: copies differing from the master, the ends at x 10746, contacts under the floating
+metals, whether the ring test proves the `p1` joins, the XOR's passage. Checked at 3.6-5x in four shots, `cellcheck`, medians,
+profiles. Two findings, both geometry only, both confirmed and fixed: (1) s7's chain stub was drawn to x 10804, over field; it ends at
+x 10746 (the cell's poly now stops at the rail and each copy that goes on has its own piece); (2) the tie of `ra_eq_r9`'s load was
+drawn 10-16 px too far west: the box is (9086-9121, 3508-3546), the neck x 9092-9117. A caveat on the ring test is worked into piece
+`p1`. Not fully checked: that the bit lines go on unbroken over the `_ne` ties in chip 1 (edges seen in chip 2).
+
+The fixes change no connection, against the reviewed commit:
+
+    tools/t.sh cdp1 sameconn.py 3092667a              connections identical
+    .venv/bin/python tools/sameconn.py 3092667a       connections identical
+
+Round 2: no findings that change a connection.
