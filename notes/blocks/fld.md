@@ -45,14 +45,14 @@ Rails: west VSS x 6575-6625, VCC x 6800-6840, east VSS x 6978-7028 with the cont
 the next slice provides in the comparator rows ((7005,5615) and (7005,5962), rings in the
 metal shot). 14 transistors. From the extraction:
 
-    fld_b_in    = cnt_la_a_n XOR tc1_g         (first cell)      tc1_i = NOT fld_b_in
+    fld_b_in    = rc0_q_buf_n XOR tc1_g         (first cell)      tc1_i = NOT fld_b_in
     ras_o0_alt1 = rc0_n XOR fld_y_b       (second cell)
 
 Ports:
 
 | Cell | Input B (metal x 6754, two pads) | Input A (poly x 6919-6942) | Output "ne" |
 |---|---|---|---|
-| first | `tc1_g`: its metal from the pad (6660,4958) comes down x 6665, a diagonal, x 6753 onto the upper pad (6752,5428) | `cnt_la_a_n`: pad (6925,5718), metal west and south along x 6885 to a pad (6880,6062), poly south along x 6882 | a poly comes down x 6665 from the line along y 5345 (`fld_b_in`, the lower inverter's gate line) onto the cell's output diffusion |
+| first | `tc1_g`: its metal from the pad (6660,4958) comes down x 6665, a diagonal, x 6753 onto the upper pad (6752,5428) | `rc0_q_buf_n`: pad (6925,5718), metal west and south along x 6885 to a pad (6880,6062), poly south along x 6882 | a poly comes down x 6665 from the line along y 5345 (`fld_b_in`, the lower inverter's gate line) onto the cell's output diffusion |
 | second | `fld_y_b`: the metal goes on south to y 6085 and west to a pad (6660,6085), poly west | `rc0_n`: the poly goes on south along x 6930 | a poly comes down from the pad (6662,5712) at the end of `ras_o0_alt1`'s metal |
 
 **Assumption (trap 17), both cells**: the buried contact between the poly that arrives
@@ -63,12 +63,12 @@ cell's output diffusion carries no label of its own).
 
 So, as traced: the line that can become row address bit 0 when R9's bit 0 is set is
 the XOR of two signals, and the comparator's bit-0 input for the same case is the XOR of
-the upper inverter's output with a third signal. None of `cnt_la_a_n`, `rc0_n`,
+the upper inverter's output with a third signal. None of `rc0_q_buf_n`, `rc0_n`,
 `fld_y_b`, `fld_a_in`, `ras_o0_alt2` is traced to its source.
 
 ## The XOR cells' A inputs, traced to their sources (2026-11-16; drawn, extracted)
 
-    fld_b_in    = cnt_la_a_n XOR tc1_g           tc1_i = NOT fld_b_in
+    fld_b_in    = rc0_q_buf_n XOR tc1_g           tc1_i = NOT fld_b_in
     ras_o0_alt1 = rc0_n XOR fld_y_b              rc0_n = NOT rc0
 
 **Row address bit 0, in shift mode with R9's bit 0 set, is the XOR of the inverted bit 0
@@ -94,8 +94,8 @@ Route of both inputs (views `fxs.png`, `fxs2.png`, `ch2lines.png`, `l6714a.png`,
    x 8700 the line of `wl_h0`.
 3. East of the knot both lines run through the channel unbroken (strips at 1.2-1.5x) to
    pads at its east end: (11085,6800) and (11020,6755).
-4. From (11085,6800) a metal south along x 11088 onto the metal of `cnt_la_a_n`
-   (`trace/wl.txt`: the inverter I1's output, NOT `cnt_la_a`). From (11020,6755) a metal
+4. From (11085,6800) a metal south along x 11088 onto the metal of `rc0_q_buf_n`
+   (`trace/wl.txt`: the inverter I1's output, NOT `rc0_q_buf`). From (11020,6755) a metal
    south along x 11025 to a pad (11022,7432) at the west end of the output poly of the
    inverter I2 of `wl`.
 5. I2's input: from the pad (11022,7495) a metal runs south one track east of `wr_r8`
@@ -106,7 +106,7 @@ Route of both inputs (views `fxs.png`, `fxs2.png`, `ch2lines.png`, `l6714a.png`,
 The extraction made exactly three joins (2,029 to 2,026 nets); `tools/unsure.py` finds
 no `?` item on any of them.
 
-**`cnt_la_a` is the open end.** It is the top piece of the metal x 12285 through the
+**`rc0_q_buf` is the open end.** It is the top piece of the metal x 12285 through the
 counter rows (re-read item R8: no contact found on it). That piece runs from y 7110 to
 y 12885, which is the bottom edge of row r10, the row of `rc0`; in the same row the cell's
 node `rc0_q_n` lies under it. If its source is in that row (the slave side of bit 0),
@@ -121,7 +121,7 @@ look at the row in three shots (`la_r10.png`) does not show a pad on the metal.
   (6540,5095), (6540,5255) with a poly foot beside each (from a pad (6447,5045) with a
   metal from the north, and from the south along x 6435), a buried contact box at
   (6495,5180) between them, polys under the thin metals x 6400 and x 6660.
-- `cnt_la_a_n` south of (6882,6220), `rc0_n` south of (6930,6220), `fld_y_b` west of
+- `rc0_q_buf_n` south of (6882,6220), `rc0_n` south of (6930,6220), `fld_y_b` west of
   (6560,6085), `fld_b_in`'s line west of (6560,5345), `fld_a_in`'s line (y 4910) west.
 
 ## Read on the way, not drawn (2026-11-16)
@@ -246,5 +246,5 @@ at y 6042-6096. `fld`'s VCC rail is joined by metal to `tcw`'s, its VSS rail to 
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- "`cnt_la_a` is the open end": closed. It is `rc0_q_buf`, the row counter's bit 0 buffered (`mra` run 9, 2026-12-11, R8), so the first cell's
-  input `cnt_la_a_n` is NOT `rc0_q_buf`, and `fld_b_in` = (NOT `rc0_q_buf`) XOR `tc1_g`.
+- "`cnt_la_a` (old name) is the open end": closed. It is `rc0_q_buf`, the row counter's bit 0 buffered (`mra` run 9, 2026-12-11, R8), so the first cell's
+  input `rc0_q_buf_n` is NOT `rc0_q_buf`, and `fld_b_in` = (NOT `rc0_q_buf`) XOR `tc1_g`.

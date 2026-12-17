@@ -86,7 +86,7 @@ M 6665,4954 6665,5300 6735,5368 6753,5368 6753,5430 w=13
 P 6908,5701:6942,5735
 C 6925,5718
 M 6925,5720 x6885 y6070 w=11
-N M 6885,5900 cnt_la_a_n
+N M 6885,5900 rc0_q_buf_n
 # output: the cell's diffusion "ne" at (6623-6689, 5436-5456). In the comparator a buried contact
 # there takes it to the NOR's gate; here a poly comes down x 6665 to that spot from the line along
 # y 5345, which is the gate line of the lower inverter above (fld_b_in). The buried contact itself
@@ -123,7 +123,7 @@ N P 6600,6085 fld_y_b
 # input A: the cell's poly goes on south along x 6930 (route below)
 P 6930,6060 y6220 w=18
 N P 6930,6150 rc0_n
-# the first cell's input A (cnt_la_a_n): its metal ends on a pad (6880,6062); poly south along x 6882
+# the first cell's input A (rc0_q_buf_n): its metal ends on a pad (6880,6062); poly south along x 6882
 # (NOT DRAWN beyond y 6220)
 P 6863,6045:6897,6079
 C 6880,6062
@@ -142,7 +142,7 @@ P 6662,5712 y5800 w=16
 # break (strips ch2lines.png, l6802.png) to pads at its east end (ch2e.png, ch2e_m.png).
 @requires wl
 # first cell's input A: line 6756 west = line 6802 east; pad (11085,6800); metal south along
-# x 11088 onto the metal of cnt_la_a_n (trace/wl.txt: band H2's west contact (11092,7122))
+# x 11088 onto the metal of rc0_q_buf_n (trace/wl.txt: band H2's west contact (11092,7122))
 P 6882,6220 6882,6605 7032,6756 7908,6756 7908,6800 11085,6800 w=18
 P 11068,6783:11102,6817
 C 11085,6800

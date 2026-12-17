@@ -1215,7 +1215,7 @@ N P 7000,9796 cdp3_cw_c2
 # y 6690, to an END pad (6491,6759): ring and bright centre in both chips, pits, poly from
 # the north only, metal east only. The pad's thin metal runs east along y 6762 over field,
 # over eofw's poly column x 6843 (plain) and, from x 7040, lying on fld's poly row y 6756
-# (cnt_la_a_n's line) for 380 px (no contact: no ring or widening in either metal shot, no hole in the clean
+# (rc0_q_buf_n's line) for 380 px (no contact: no ring or widening in either metal shot, no hole in the clean
 # shot; trap 13), to a plain corner (7424,6762), and south on x 7424 over five poly rows
 # (y 6802, 6847, 7214, 7256, 7300: no pad) onto bw's metal `M 7421,7400 y7150 w=22`, which
 # ends on bw's pad (7419,7387) of ck_a.
@@ -1295,7 +1295,7 @@ N P 9000,6456 rcs_thin_e
 # (198/118/122, where the rows y 6802 and y 6889 read cream 213/166/110 at the same x), and
 # down the column x 7838 both metal shots stay bright from y 6825 to y 6865, with the dark
 # edge lines of a row only at y 6802 and y 6888. Three rows enter the knot from
-# the west (y 6757, 6802, 6845) and three leave (fld's cnt_la_a_n from y 6757 to y 6800; the
+# the west (y 6757, 6802, 6845) and three leave (fld's rc0_q_buf_n from y 6757 to y 6800; the
 # two below).
 #
 # Piece yd: busl wire y6805 is cdp2_w6845. The row y 6802 from the pad (7380,6802) (piece hc) runs

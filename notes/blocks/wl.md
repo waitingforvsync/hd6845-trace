@@ -74,11 +74,11 @@ row counter steps on a low pulse of `b`.
 ## The two inverters
 
 ```
-la_n     = NOT cnt_la_a      (42/22, load 30/38)   y 7265-7380
+la_n     = NOT rc0_q_buf      (42/22, load 30/38)   y 7265-7380
 i2_out   = NOT i2_in       (42/22, load 30/38)   y 7440-7550, mirror image
 ```
 
-- `cnt_la_a` is the metal x 12276-12294 in the counter array. mra drew it as one line through
+- `rc0_q_buf` is the metal x 12276-12294 in the counter array. mra drew it as one line through
   all nineteen rows with no contact. Looked at again from here at 3x: it is **three
   pieces**, cut at the routing channels y 12885-13030 and y 14965-15010 (it passes over the
   other two channels unbroken), each with plain rounded ends, and the bottom end at y 16940
@@ -103,8 +103,8 @@ Horizontal poly bands at the top (all go on east over the top of the mid-right a
 |---|---|---|---|---|
 | H0 | 7030-7048 | turns north in poly at x 11345-11362, leaves at y 6930 | under the rails to x 12060, north, then east along y 6943-6962 (into `amr`) | `wl_h0` |
 | H1 | 7068-7088 | pad, contact (11155,7078): metal down, jogging west at y 7273, to a contact (11107,7972) on a poly line from the west (y 7960-7982) | pad, contact (11978,7083), metal strap north to a contact (11978,7000) on a poly going north | `rc_eq_r7` |
-| H2 west | 7112-7132 | pad, contact (11092,7122), metal x 11080-11100 north | pad, contact (11285,7122): metal down to I1's output | `cnt_la_a_n` |
-| H2 east | 7112-7132 | pad, contact (11350,7122): metal down to I1's gate | pad, contact (12285,7124): the line x 12285 down the array | `cnt_la_a` |
+| H2 west | 7112-7132 | pad, contact (11092,7122), metal x 11080-11100 north | pad, contact (11285,7122): metal down to I1's output | `rc0_q_buf_n` |
+| H2 east | 7112-7132 | pad, contact (11350,7122): metal down to I1's gate | pad, contact (12285,7124): the line x 12285 down the array | `rc0_q_buf` |
 | H3 | 7158-7178 | pad, contact (11240,7168): metal down to gate a | into the wiring channel (mrach) | `rst_rc` |
 | H4 | 7200-7222 | runs on west into the bus field | feed of mra's line x 12902 (`rst_cnt`); on the way a pad with a contact (11392,7210) under a metal that leaves north (x 11380-11400) | `rst_cnt` |
 
@@ -145,7 +145,7 @@ here, and a signal on bus line B passes between the bus field and the upper righ
 | `rc_ck_m` | P | (11640,9360) | out | master clock of the row counter |
 | `rc_stepreq_n` | P | (11040,7926) | in | from the bus field: NOT (row counter step), while `a` is low |
 | `rc0`, `rc0_n` | P | (11040,7497), (11040,7451) | in, out | inverter I2 |
-| `cnt_la_a_n` | M | (11090,6930) | out | NOT `cnt_la_a`, leaves north |
+| `rc0_q_buf_n` | M | (11090,6930) | out | NOT `rc0_q_buf`, leaves north |
 | `rst_cnt` | P / M | (11040,7211); (11390,6930) | ? | band H4: from the bus field, and a branch north |
 | `wl_h0` | P | (11353,6930); (12360,6952) | ? | band H0 |
 | `rc_eq_r7` | P | (11040,7971); (11979,6930) | ? | band H1 and the poly line y 7960-7982 |
@@ -158,7 +158,7 @@ here, and a signal on bus line B passes between the bus field and the upper righ
 ## Not done
 
 - Sources and sinks of everything in the Ports table that ends at x 11040 or y 6930.
-- The bottom end of `cnt_la_a` (y 16942).
+- The bottom end of `rc0_q_buf` (y 16942).
 - The leftmost vertical metals (x 11010-11080) are bus-field lines and are not drawn.
 
 Tools: `tools/wl_net.py` (extraction report restricted to a box), `tools/wl_px.py` (patch
@@ -225,7 +225,7 @@ cell for each copy. The extraction of this block is unchanged.
 
 - The wire this file calls `ck_a` from the counters to the top-centre logic is **`cnt_bus_c`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Line 117 (bus line C, contact (11608,9272)), the
   sentence after the table and the port (11040,7882) are its. The comment in `trace/wl.txt` is corrected.
-- `cnt_la_a` (H2 east, inverter I1's input) has its driver: it is `rc0_q_buf`, by an arm at the top of row r10 (`mra` run 9, R8), so `cnt_la_a_n` = NOT
+- `cnt_la_a` (old name) (H2 east, inverter I1's input) has its driver: it is `rc0_q_buf`, by an arm at the top of row r10 (`mra` run 9, R8), so `cnt_la_a_n` = NOT
   `rc0_q_buf`. Its bottom end is that arm; what runs on to y 16942 is two other pieces, unconnected.
 - The VCC rail x 11605-11655 (`M 11630,6930 y7895 w=50`) takes a strap from the east at y 6973-7025, the north end of `mra`'s
   chain-column VCC rail (`mra` run 13, drawn there to x 11690).

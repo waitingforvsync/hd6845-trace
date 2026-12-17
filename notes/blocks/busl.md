@@ -488,7 +488,7 @@ joins.
   straight poly columns under seven horizontal metals (no tap) to two end pads, (6491,6759) and
   (6538,6717) (the "pad (6492,6760)" and "pad (6539,6719)" of the Not done list). Each pad's thin metal
   runs east (y 6762; y 6718) over field, over `eofw`'s poly column x 6843 and, for the last 380 / 420 px,
-  lying on one of `fld`'s two poly rows (y 6756, `cnt_la_a_n`'s; y 6712, `rc0_n`'s) without a contact, to a plain corner
+  lying on one of `fld`'s two poly rows (y 6756, `rc0_q_buf_n`'s; y 6712, `rc0_n`'s) without a contact, to a plain corner
   ((7424,6762); (7468,6718)) and south over the rows y 6802 .. 7300 onto the metal that `bw` draws from
   y 7150 down to its pad of `ck_a` (7419,7387) / of `cnt_bus_b` (7466,7343): the "tracks x 7421 and
   x 7467 north of y 7150" of the Not done list are these wires. So the clock phase `ck_a` is the input
@@ -2185,7 +2185,7 @@ centre in both metal shots and a green hole in the clean shot: `o19_pads.png`, 4
 | `yd`: column | x 7855-7868, y 6796 to 6852, open poly | `tools/px.py col 7861 6790 6862 6 metal` (orange 150-168/108-124/53-62), `row 6824 7840 7880 4 metal`; col map x 7852, 7862 |
 | `yd`: row y 6845 to the pad | x 7855 to `cdp2`'s pad (7987,6845) (`P 7970,6828:8004,6862`) | `o19_knot.png`; east of the pad field at x 8029-8041 (`tools/tl5_tracks.py rows row 7990 8130 3 6845`) |
 
-- **Rows in, rows out** (trap 10): from the west y 6757, 6802, 6845 enter; `fld`'s `cnt_la_a_n` (from
+- **Rows in, rows out** (trap 10): from the west y 6757, 6802, 6845 enter; `fld`'s `rc0_q_buf_n` (from
   y 6757, stepping to y 6800 at x 7901-7919), the pad (7987,6845) (from y 6802) and the row y 6845 east of
   x 8086 (from y 6845, by the U) leave. The row y 6888 east of x 8672 is `cdp2`'s chain output
   (`cdp2_b_s7_x`), another net: between x 8086 and x 8672 there is no row on y 6888 (`s19_k3.png`).
@@ -2717,7 +2717,7 @@ here. No transistor.
 
 23. **The metals of pieces `ya` and `yb` lie on `fld`'s poly rows without a contact** (run 18; guide, trap
    13). The metal y 6762 (`ck_a`) lies on the row y 6756 for 380 px (x 7040-7424) and the metal y 6718
-   (`cnt_bus_b`) on the row y 6712 for 420 px (x 7050-7468); the rows are `fld`'s two polys (`trace/fld.txt` 146, 152: the row y 6756 is `cnt_la_a_n`'s line and the
+   (`cnt_bus_b`) on the row y 6712 for 420 px (x 7050-7468); the rows are `fld`'s two polys (`trace/fld.txt` 146, 152: the row y 6756 is `rc0_q_buf_n`'s line and the
    row y 6712 `rc0_n`'s, each from the logic west of the selector to the counter channel), which come from
    the north-west by diagonals and run on east beyond the corners. Read as two nets each: no ring and no widening of
    either metal in either chip, no hole in the clean shot's salmon row (`y_mid2.png`, 2.7x; `y_corners.png`,
@@ -2733,7 +2733,7 @@ here. No transistor.
    (202-208/160-166, no hole; the control pad (6538,6717) reads 169/167 and 138/171 at its centre on the
    same command, `tools/px.py row`), and the metal keeps its width: read as a plain corner (found by the
    round-18 reviewer; its `y_corner7468.png`, 9.5x). The candidate reading, a contact
-   somewhere along the overlap, would join `ck_a` to `cnt_la_a_n` or `cnt_bus_b` to `rc0_n` (each of those has a driver of its own in
+   somewhere along the overlap, would join `ck_a` to `rc0_q_buf_n` or `cnt_bus_b` to `rc0_n` (each of those has a driver of its own in
    the extraction, so the join would show as two drivers on one net).
 
 24. **The box (11703,6556) is read as a buried contact onto the band north of it** (run 19, piece `yc`;

@@ -1746,4 +1746,4 @@ Round 1: no findings that change a connection.
   `cnt_bus_c` (lines 27-28, 344-348, 385, 446-481, 1011, 1151-1155, 1269, 1302, 1720-1722; AMB-020).
 - `tc1_ns2` and `tc1_w1` (= ns1), "poly east", source open: driven by two gates of `cdp1` (2026-12-17, firm): `tc1_ns2` = NOT `r8_b0_q`, `tc1_w1` =
   NOR(`tc1_ns2`, `r8_b1_q`), high for R8 bits 1,0 = 01.
-- `cnt_la_a_n` is NOT `rc0_q_buf` (`mra` run 9).
+- `rc0_q_buf_n` is NOT `rc0_q_buf` (`mra` run 9).

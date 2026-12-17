@@ -389,7 +389,7 @@ Serial. Blocks `wl` (new, complete) and `bw` (new, wiring part-way). Full extrac
 
 **Corrections**
 
-- mra's line x 12285 (`cnt_la_a`), "one metal through all nineteen rows, no contact", is
+- mra's line x 12285 (`rc0_q_buf`), "one metal through all nineteen rows, no contact", is
   three pieces cut at two of the four routing channels. The top piece feeds an inverter in
   `wl` and nothing found drives it: a contact has been missed in the rows (re-read R8).
 - cdp2's note that the channel-3 lines "turn down" at their west end: they turn north.
@@ -412,7 +412,7 @@ earlier work goes on that list in the same commit; a remark in a report does not
 - A crossing of a poly line under a metal in the clean shot shows a dark ring at each metal
   edge. That is the metal's margin, not a contact: a contact has a widened pad and a green
   dot. All five channel-3 lines cross twenty metals this way with no contact.
-- Trap 11 struck again within the hour (`cnt_la_a`). Any line longer than one row group gets
+- Trap 11 struck again within the hour (`rc0_q_buf`). Any line longer than one row group gets
   looked at where it crosses each routing channel before it is used.
 
 **Open, in the order I would take them**
@@ -987,12 +987,12 @@ the four nets of the write-strobe latch in `bd2`.
 - Their A inputs traced end to end, 4,000-10,000 px each, through the central datapath's
   channel 2: `ras_o0_alt1` = `rc0_n` XOR `fld_y_b`, where `rc0_n` is the inverter I2 of
   the west logic and its input is **the character row counter's bit 0**; and the
-  comparator's bit-0 input `tc1_i` = NOT(`cnt_la_a_n` XOR `tc1_g`).
+  comparator's bit-0 input `tc1_i` = NOT(`rc0_q_buf_n` XOR `tc1_g`).
 - Channel 2 has a knot at x 7860-7960 where every line steps down one position. Taking
   each y for one line gave the wrong sources at first; caught by looking at an apparent
   gap in one line (R10 extended).
 
-Open ends on this path: `cnt_la_a` (R8: the metal x 12285 through the counter rows; its
+Open ends on this path: `rc0_q_buf` (R8: the metal x 12285 through the counter rows; its
 top piece ends at the bottom edge of `rc0`'s row), `fld_y_b`, `fld_a_in`, `ras_o0_alt2`.
 
 **Open, in the order I would take them**
@@ -1024,7 +1024,7 @@ Method: before joining the line along y 4937/4915 I looked at its unclear 80 px 
 **Open, in the order I would take them**
 
 1. `tcw` as a block.
-2. R8 in row r10 (`cnt_la_a`); `ras_o0_alt2`.
+2. R8 in row r10 (`rc0_q_buf`); `ras_o0_alt2`.
 3. R9's match (`r9m`, AMB-013); the `ral` cell; `bd2` (R12).
 
 ## 2026-11-16 17:31  first gate of the column west of the island
@@ -1043,7 +1043,7 @@ Method: before joining the line along y 4937/4915 I looked at its unclear 80 px 
 **Open, in the order I would take them**
 
 1. `tcw`: calibrate the class map, then the column in tiles from y 3690 up.
-2. R8 (`cnt_la_a`), `ras_o0_alt2`; `r9m` (AMB-013); the `ral` cell; `bd2` (R12).
+2. R8 (`rc0_q_buf`), `ras_o0_alt2`; `r9m` (AMB-013); the `ral` cell; `bd2` (R12).
 
 ## 2026-11-16 17:40  the gate column as text; its middle stretch drawn
 
@@ -6252,11 +6252,11 @@ clean shots: every drawn feature on its own. The one yellow metal in `cdp1`'s vi
 What the runs establish (from the tracers' notes and reviews; nothing simulated):
 
 - **The counters are done** as far as the photos go (`mra`, `ur`): all five carry-ins are a constant 1, each a depletion load with
-  nothing else on it (`rc_ci` = `hc_ci` = `hsw_ci`, `c4l_ci`, `larr_cin_s0`, the last shared by `sl0` and `larr`'s row s0); line A's
+  nothing else on it (`rc_ci` = `hc_ci` = `rc_ci`, `c4l_ci`, `larr_cin_s0`, the last shared by `sl0` and `larr`'s row s0); line A's
   top piece, the input of `wl`'s inverter I1, is `rc0_q_buf` (an arm at the top of row r10; R8); `_q_buf`'s poly east of the rail
   is a stub in all 28 copies; `ur`'s scan line counter has five reset pull-downs on `sl#_q`, gated by `sl_gab` (= `rst_b`), that the
   cell does not carry (x 4245-4500, y 8656-10950). The one `?` item left is load 2's tie (AMB-074; no other copy of the build exists).
-- **Bus lines B and C of the channel below `mra`'s row r3 step one track under the vss rail**: `cnt_bus_a` was `cnt_bus_b`, and the
+- **Bus lines B and C of the channel below `mra`'s row r3 step one track under the vss rail**: `cnt_bus_b` was `cnt_bus_b`, and the
   wire that the refresh of 2026-11-24 named `ck_a` from the counters to the top-centre logic is `cnt_bus_c`. So `tc1_o4280` =
   NOT `cnt_bus_c`, `tc1_o2950` = NOT `cnt_bus_b`, and neither bus line has a driver in the trace (row `rdp2` (continue)).
 - `regs`'s firm contact of `wr_r12` (11378,12297) and its `?C` of `wr_r14` lay on the tie boxes of two loads nobody had drawn
@@ -6325,7 +6325,7 @@ Open ends down from 96 to 46 and undriven nets from 57 to 33; 190 more firm equa
 grew by eight and lost four.
 
 **Left for the refresh (richtw1's, under way: its lock `rename` is held)**, proposed in the handoffs: `hsw_ci` -> `rc_ci`, `cnt_la_a` ->
-`rc0_q_buf` (and `cnt_la_a_n`), `cnt_bus_a` retired (`cnt_bus_b`), the strap labels `<bit>_md` / `<bit>_mt` of `mra`'s rows (aliases now;
+`rc0_q_buf` (and `rc0_q_buf_n`), `cnt_bus_b` retired (`cnt_bus_b`), the strap labels `<bit>_md` / `<bit>_mt` of `mra`'s rows (aliases now;
 the cell `mra_link` is `ur`'s too), `larr_cin_s0` -> e.g. `sl_ci`, `rcs_thin_e` -> e.g. `r3_hi_zero`, `busl_x7122` -> `cur_eq_q_n`,
 `cdp3_bl_c1` -> `db_b6`, `cdp3_bl_c0` and `cdp3_k_a` -> `db_b7` (`cdp3_k_a` is used only in documents now), `cdp2_trk_s3` -> `rax_o4`,
 `lc3_w9299` / `busl_y7432` -> `r10_b5_q`, `lc3_e9756` -> `r10_b6_q` (and R10's and R11's other bits, `cdp2_a_c_s#_q`, `cdp2_a_s#_q`),

@@ -293,7 +293,7 @@ Traps, all of them real:
    **A row may step exactly one track under a rail, so that both sides fit a straight overlay.** Two of the six
    bus lines in the channel below the mid-right array's row r3 do, under one vss rail, each landing exactly on
    the next track; drawn straight from a 1x view of the clean shot they carried two wrong names across the rail
-   for four weeks (`mra` run 12, 2026-12-12, review round 11: `cnt_bus_a` was `cnt_bus_b`, and the wire named
+   for four weeks (`mra` run 12, 2026-12-12, review round 11: `cnt_bus_a` (old name) was `cnt_bus_b`, and the wire named
    `ck_a` into the top-centre logic is `cnt_bus_c`). So text-map the rail's width for every row that crosses a
    rail of 40 px or more (`tools/textmap.py X0 Y0 X1 Y1 2`: the clean shot's map, and chip 1's metal map for a
    leg's edge lines under the metal), and look at the gap beside the rail with `tools/px.py col`. R74.
