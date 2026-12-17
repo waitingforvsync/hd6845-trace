@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | mattgodbolt |
 | Claimed | 2026-12-17 15:47 -0600 |
-| Region | 11400-13350 x 6600-6850; 11280-11900 x 2180-5560; 11900-13350 x 5180-5570 |
-| What | the supply strip between amr and mra (y 6600-6850); the VSS plane over amr (y 5190-5560) and its trunk north to y 2180 with its arms |
+| Region | 11400-13350 x 6600-6850; 11280-11900 x 2180-5560; 11900-13350 x 5180-5570; 6440-6990 x 4630-4725 |
+| What | supply metal: the strip between amr and mra (y 6600-6850), the VSS plane over amr (y 5190-5560) and its trunk north to y 2180 with its arms; R76: bust's two ?P rows |
 | Branch | amr |
 | Status | tracing |
