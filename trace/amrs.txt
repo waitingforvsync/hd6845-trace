@@ -48,8 +48,11 @@ M 7230,2190:11300,2506                  # the band
 M 8344,1515:10544,2200                  # the block between the band and the VSS pad (8950,1100)
 M 8344,690:8550,1525                    # west of the pad's four cut-outs
 M 9383,690:10600,1645                   # east of them, to vsync's VSS strip (trace/pads_out.txt)
-M 8780,690:9135,1525                    # the pad, and the metal north and south of it between the cut-outs
-M 8540,932:9390,1270                    # the pad, and the metal east and west of it
+M 8708,842:9223,1358                    # the pad's square; its corners stick out into the four cut-outs
+M 8771,690:9138,850                     # its four arms: north,
+M 8795,1350:9155,1525                   # south,
+M 8540,928:8720,1292                    # west,
+M 9210,907:9390,1268                    # east (edges from review round 10)
 M 7987,1870:8033,2200                   # the ground rail of the RES and LPSTB buffers (M 6950,1834:8050,1886) turns south here
 M 7747,2496:7816,2990                   # four rails south: tc1's (its strap y 2975-3040)
 M 9138,2496:9207,3040                   # cdp1's, slice by slice

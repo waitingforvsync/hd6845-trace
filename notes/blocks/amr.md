@@ -568,7 +568,7 @@ rail of the VSYNC and HSYNC inverters (`eof`'s `M 11829,2197 y2850`), and y 3743
 
 `tlb`'s plane (drawn to x 7240) goes on east as a band y 2190-2506 to the trunk. Between x 8344 and x 10544 the band
 is one with the metal round the **VSS pad** (8950,1100): the block y 1515-2200, the columns west and east of the
-pad's four cut-outs and the pad's own four arms. The bond ball hides the pad's middle; its arms are seen on all four
+pad's four cut-outs, and the pad's square (x 8708-9223, y 842-1358) with an arm on each side. The bond ball hides the pad's middle; its arms are seen on all four
 sides. East of it that metal is one with the VSS strip of VSYNC's output driver (`trace/pads_out.txt`). From the band hang
 four rails: x 7747-7816 (`tc1`'s strap y 2975-3040), x 9138-9207, 9917-9986 and 10698-10766 (`cdp1`'s rails, from y
 about 2950). The ground rail of the RES and LPSTB buffers (`trace/pads_in_top.txt`, y 1834-1886) turns south at x
@@ -772,6 +772,30 @@ Connections before and after the fixes (commit 8b6ed832 against the fixed files)
 `.venv/bin/python tools/sameconn.py 8b6ed832`: `connections identical`.
 
 Round 9: no findings that change a connection.
+
+### Round 10 (2026-12-17 16:03 -0600, full review of run 5's batch, one fresh agent on Fable 5.2; commit 9ef65454)
+
+Pieces: s1, s2, s3 (`trace/amrs.txt`) and r76 (`trace/bust.txt`). Told to suspect: the strap corners and a short of VSS
+to VCC at x 12744-12780 (s1); the plane's north-west corner, breaks and contacts in the trunk's striped part, the arm over
+the poly column x 11650-11668 (s2); the south ends of the four rails, the join to VSYNC's strip, the metal x 7987-8033
+(s3); the moved pads and a swap of the two rows (r76). 18 images (3.2-4.5x, two or three shots) and measurements in
+both metal shots.
+
+Finding (geometry only): the VSS pad was drawn as a plain cross; the photos show a square body whose corners stick out
+into the cut-outs, the west arm down to y 1294 and the east arm up to y 906. Confirmed (`tools/px.py` and a view of
+chip 1's metal shot) and fixed: body x 8708-9223, y 842-1358, with four arms.
+
+Checked and found right: all seven routes of s1, the open gap x 12746-12776 and the strap y 6800-6853 over the large
+diffusion (no contact); no run of 11 px without metal across the trunk in either chip, 34 rows in photo and trace, no
+contact hole on them; both arms; the band, the block, the four rails and the metal x 7987-8033 at both ends; no
+further arm but the ring north of y 690; both rows of r76 continuous, without a track step, pads and pairing right,
+"firm" supported. Not checked: the metal under the bond ball and its residue; the ring; the trunk's crossings but for y
+4220-4420 in a view (the rest by a colour scan of the clean shot).
+
+Connections before and after the fix (commit 9ef65454 against the fixed files): `tools/t.sh amr sameconn.py 9ef65454`:
+`connections identical`; `.venv/bin/python tools/sameconn.py 9ef65454`: `connections identical`.
+
+Round 10: no findings that change a connection.
 
 ## Not done
 
