@@ -65,7 +65,7 @@ D 9046,3099:9092,3144                  # q contact land
 P 8776,3066:9040,3092                  # grounded poly
 P 8776,3066:8815,3098
 P 8958,3066:9040,3128                  # ... widened over the diffusion: the gate
-?B 9096,3096:9134,3126                 # pt joined to the arm (inferred: see notes)
+B 9096,3092:9134,3126                  # pt joined to the arm (firm since 2026-12-17: notes, piece pt)
 P 9100,3040:9126,3112                  # pt: q leaves upward
 
 # --- second inverter
@@ -256,7 +256,7 @@ D 8962,3503:8975,3542
 # slice 1: the load. VCC contact, gate bar tied to the line by the buried contact above it
 D 9000,3572:9048,3640
 C 9012,3605 s=28x34
-?D 9040,3575:9140,3640                 # under the bar to its right side (left part inferred)
+D 9040,3570:9136,3638                  # under the bar to its right side (one outline round the whole: notes, piece nl)
 D 9116,3503:9140,3640                  # right side, up to the line
 P 9075,3508:9110,3648                  # gate bar
 B 9070,3505:9112,3546
@@ -302,7 +302,7 @@ P 9521,3684:9543,3842                  # gate 2: lower transistor of the series 
 # --- ne: the output diffusion
 D 9204,3678:9243,3836                  # down the left side: ne | gate n2 | VSS land
 D 9204,3678:9270,3698                  # top, under cdp1_nor's buried contact
-?D 9258,3680:9308,3696                 # link to the band going right (junction at x 9262-9272 not clear: see notes)
+D 9258,3680:9308,3696                  # link to the band going right (the passage y 3689-3695: notes, piece xl)
 D 9300,3680:9318,3712
 D 9304,3699:9452,3712                  # band under the B line and the VCC rail
 D 9449,3699:9556,3768                  # ne | gate 1 (B) | middle | gate 2 (A) | VSS strip under the next rail
@@ -488,3 +488,120 @@ N P 10845,4893 db_b3
 N P 10845,4937 db_b4
 N P 10845,4981 db_b5
 N P 10845,5110 db_b7
+
+# =====================================================================================
+# Rows D and E (y 5150-5700): the comparator of R11 (cdp2's row A, below channel 1) with the row address.
+# Run of 2026-12-17. It is cdp2's comparator cell (cdp2_cmp, rows B1/B2) 1,778 px further north, five copies in
+# cdp2's slices s3..s7 (this file's slices 1..5; correlation 0.80-0.93 in four shots). The tag is r11_sK with
+# cdp2's slice number, so the nets are cdp2_b_r11_sK_*. Nothing in the cell differs; what joins it does:
+# the two inputs come up from channel 1's pads, the chain starts on cdp2's VSS wire and its end is not used.
+# =====================================================================================
+@requires cdp2
+@inst cdp2_cmp -390,-1778 tag=r11_s3
+@inst cdp2_cmp 0,-1778 tag=r11_s4
+@inst cdp2_cmp 390,-1778 tag=r11_s5
+@inst cdp2_cmp 780,-1778 tag=r11_s6
+@inst cdp2_cmp 1170,-1778 tag=r11_s7
+# the row-long line: cdp2 draws its west end (x 8799-9040) and its load; on east to a closed end under the last rail
+D 9030,5168:10746,5186
+# the chain: in from cdp2's VSS wire; out of s7 as a stub that ends under the last rail
+P 8750,5465:8765,5484
+# the last rail's contact on the foot of s7's series pair
+C 10740,5653 s=30x36
+# input q (R11's bit): poly down from the cell to the pad of row A's output metal (cdp2, channel 1)
+P 9110,5640:9132,5752
+P 9500,5640:9522,5752
+P 9890,5640:9912,5752
+P 10280,5640:10302,5752
+P 10670,5640:10692,5752
+# input t (the through track: NOT of the row-address bit, rax_o#): poly down, then west to the pad
+P 9066,5640:9087,5750
+P 9456,5640:9477,5796                  # s4: straight down to the pad (9463,5782)
+P 9846,5640:9867,5750
+P 9711,5730:9867,5750
+P 10236,5640:10257,5750
+P 10099,5730:10257,5750
+P 10626,5640:10647,5750
+P 10488,5730:10647,5750
+# supply rails through the rows, from the big channel to channel 1
+M 8796,4520 y5980 w=50
+M 9187,4520 y5980 w=50
+M 9577,4520 y5980 w=50
+M 9967,4520 y5980 w=50
+M 10357,4520 y5980 w=50
+M 10738,4520 y5980 w=52
+M 9008,5170 y5980 w=48
+M 9400,4520 y5980 w=50
+M 9790,4520 y5980 w=50
+M 10180,4520 y5980 w=50
+M 10570,4520 y5980 w=50
+# bit lines through the rows
+M 8857,5140 y5720 w=16
+M 9247,5140 y5720 w=16
+M 9637,5140 y5720 w=16
+M 10027,5140 y5720 w=16
+M 10417,5140 y5720 w=16
+# the metal on the through track's place: in s4 db_b7, from its bus line by a jog, over the cell without a contact;
+# in s3 the end of cdp2_w7128's metal; in s5..s7 a piece on nothing
+M 9290,5070 y5111 x9334 y5720 w=20
+M 8943,5132 y5698 w=20
+M 9723,5153 y5698 w=20
+M 10113,5153 y5698 w=20
+M 10503,5153 y5698 w=20
+N M 9723,5690 cdp1_s3_mfloat
+N M 10113,5690 cdp1_s4_mfloat
+N M 10503,5690 cdp1_s5_mfloat
+
+# =====================================================================================
+# The slice-0 column below R8's row (x 8300-8650, y 3440-3790): two gates on R8's bits 0 and 1 (run of 2026-12-17,
+# piece g0). They stand in one column with trace/shm.txt's three gates (y 3770-4280) and are of the same build.
+#   tc1_ns2 = NOT r8_b0_q                   gate g1
+#   tc1_w1  = NOR(tc1_ns2, r8_b1_q)         gate g2:  bit 0 AND NOT bit 1
+# =====================================================================================
+# the two rails, between this file's pieces above and shm's and eof's below
+M 8440,3425 y3760 w=52                 # VSS: the rail steps east at y 3440
+M 8620,3520 y3760 w=50                 # VCC
+M 8440,4290 y4420 w=52                 # VSS south of shm's gates, with the step back west at y 4380-4415
+M 8421,4382 y4715 w=48
+M 8620,4290 y4715 w=50
+# --- the load's tie of this build: a tab of the output band goes north under the thin metal x 8509, an arm east to a
+# box at the plate's north-west corner. shm's three gates use it too.
+@cell cdp1_g1tie tag=g1
+D 8506,3500:8524,3576                  # tab
+D 8506,3502:8556,3521                  # arm
+P 8534,3522:8588,3592                  # load plate
+B 8529,3498:8560,3529                  # tie
+@end
+@inst cdp1_g1tie 0,0 tag=g1
+# --- g1
+D 8415,3468:8463,3550                  # VSS box, on through the gate
+C 8435,3492
+P 8340,3515:8482,3539                  # gate: r8_b0_q, tc1's row from the pad (8313,3527)
+D 8390,3547:8530,3570                  # output band
+D 8506,3546:8600,3576                  #   wider under the plate, on to the VCC box
+D 8594,3512:8643,3576
+C 8616,3543 s=26x34
+D 8354,3549:8403,3586                  # west end of the band
+B 8354,3551:8391,3588                  # output box
+P 8290,3558:8387,3582                  # tc1_ns2: west to tc1's row,
+P 8308,3558:8333,3667                  #   and south, under r8_b0_q's metal without a contact,
+P 8308,3645:8421,3667                  #   east as g2's upper gate
+# --- g2
+D 8412,3598:8465,3646                  # upper VSS box
+C 8436,3617
+D 8367,3622:8415,3646
+D 8367,3622:8405,3779                  # the column: VSS | gate | output | gate | VSS
+D 8367,3758:8415,3779                  #   to shm's VSS box (contact (8432,3800))
+P 8340,3731:8421,3755                  # lower gate: r8_b1_q, tc1's row from the pad (8270,3739)
+D 8390,3692:8530,3713                  # output band
+D 8500,3692:8600,3722
+D 8594,3692:8643,3739                  # VCC box
+C 8616,3715 s=26x30
+P 8534,3673:8588,3768                  # load plate
+P 8522,3745:8540,3768                  #   its foot west into the tie
+D 8500,3692:8522,3769
+B 8497,3738:8527,3772                  # tie, under the thin metal x 8509 (no contact)
+B 8354,3686:8392,3719                  # output box
+P 8290,3690:8387,3712                  # tc1_w1: west to tc1's row
+N P 8400,3527 r8_b0_q
+N P 8360,3743 r8_b1_q

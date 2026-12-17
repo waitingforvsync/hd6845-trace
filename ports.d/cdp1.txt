@@ -1,0 +1,12 @@
+# cdp1: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+r8_b5_q      P  8340,3015-3033    out  row A, slice 0, west to tc1
+r8_b4_q      P  8340,2976-2994    out  row A, slice 1, west to tc1
+r9_b0_q      P  8285,3387-3405    out  row C's fifth bit, west to tc1
+cdp1_b5_a    P  8285,3342-3360    in   the A input of slice 5's XOR, from tc1
+r8_b0_q      P  8350,3516-3539    in   piece g0: g1's gate, from tc1's contact (8313,3527)
+tc1_ns2      P  8290,3558-3582    out  piece g0: g1's output NOT r8_b0_q, onto tc1's row y 3567
+tc1_w1       P  8290,3690-3712    out  piece g0: g2's output, onto tc1's row y 3701
+r8_b1_q      P  8350,3731-3755    in   piece g0: g2's lower gate, from tc1's contact (8270,3739)
+db_b6        P  8340,4363-4381    ?    the bit line of a3, west to tc1
+cdp2_w7128   D  9040,5168-5186    out  piece de: the output line of R11's comparator, pulled low here; its load is cdp2's (piece hl)
+vss          P  8765,5465-5484    -    piece de: the chain input of R11's comparator, cdp2's wire (piece cin)
