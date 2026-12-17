@@ -451,11 +451,11 @@ N P 14850,8299 wr_r6
 # --- strobe: from the foot of sm1's loop the poly runs WEST along y 8287-8303, under
 # the rail x 13393, out of the region
 P 13340,8287:13425,8303
-# right end: VSS land for s5's second pull-down under the rail x 16125. Placed as RE's;
-# not looked at.
-?D 16097,8143:16145,8203
-?D 16097,8199:16124,8228
-?C 16117,8171 s=30x40
+# right end: VSS land for s5's second pull-down under the rail x 16125
+# (read in both chips' metal shots and the clean shot on 2026-12-17, rdp1 run 2: closed outline, ring, specks; until then `?`)
+D 16100,8147:16152,8197
+D 16097,8176:16124,8224
+C 16121,8171 s=28x28
 # --- rails through RF (bus, c and strap tracks are the cells' own pieces here)
 M 13393,8040 y8300 w=56
 M 13783,8040 y8300 w=60
