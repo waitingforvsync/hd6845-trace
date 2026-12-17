@@ -106,19 +106,33 @@ the box would need at least (b) + (c), with no field between at all. Medians in 
 | **K4** gate A's foot beside the west gate's tie box, four cells | 4 | 11.3 / 10.8 / 10.5 (row 3814, x 13918-13946) | west 10.4 / 13.3 / 11.5 (row 3814, x 13894-13921) | 8.5 / 7.0 / 6.5 (row 3800, x 13948-13972) | - | 18.9 / 20.3 / 18.0 |
 
 Offsets of the copies: K1 `"0,0 -434,0 -564,0 -2603,0 -2733,0 -2863,0"`; K3 `"0,0 -478,0 -955,0 -1432,0"`; K4 `"0,0 -477,0
--955,0 -1432,0"`. The ranges over the copies are 1-2 px (the tool prints them); the copies agree.
+-955,0 -1432,0"`. The tool prints the range over the copies with each median. For K1 and K3 the copies agree within 1-2 px.
+**For K4 they do not in chip 2's stripped shot** ((a) 6.7-12.6 px), and K4's lone-edge cut (row 3800) starts on dim ground
+(plateau 74-97), so its widths scatter (3.4-12.1): K4 rests on the two metal shots ((a) 10.5-11.9 and 10.6-11.2; (b) 9.6-10.6
+and 13.1-13.9), and the lone poly edge to hold against it is K1's and K2's (7-7.6 px). K3's north control (col 14032) also
+starts on dark open ground (59-86); its south control (col 14030, 9.0-9.4 px, from the tan floor) is the clean one. (Review
+round 2.)
+
+**(e) A negative control** (review round 2, re-run): a poly and a box that are certainly not joined, at the closest the
+row has them: A's, B's and C's gate poly beside the unit's own output box (the output and the input of an inverter).
+`tools/tr1_band.py row 3690 11966 12006 --offsets "0,0 130,0 260,0"`: **21.6 / 23.0 / 22.1 px, with three lines** (x 11978,
+11985, 11993) and a field shoulder at x 11990. K1's band has two lines in 12.5 / 14.8 / 11.7 px.
 
 **What it shows.**
-- **K1**: the band between plate and centre is the band of a certain poly entry, in width and in shape, in all three
-  shots: two minima 6-9 px apart, the first shallow and the second deep (question: x 14872 at 70-77 and x 14879 at 40-54 in
-  chip 2; control: y 3676 at 44-52 and y 3681 at 32-40), where the box's field-facing sides have one. It is 4-6 px (chip 2)
-  and 2 px (chip 1) narrower than a box outline and a poly edge side by side. In the views (`k1.png`, 5x, four shots) the
-  plate's east edge line stops at the box's south-west corner and the box's west side is the plate's side: one outline.
+- **K1**: the band between plate and centre is as wide as the band of a certain poly entry (d) in all three shots, has
+  two lines where the not-joined pair (e) has three, and is 9-10 px narrower than (e); it is 4-6 px (chip 2) and 2 px
+  (chip 1) narrower than a box outline and a poly edge side by side. **The width and the count of lines carry it; the
+  shape of the band does not**: "two minima where the box's field-facing sides have one" (this run's first text) is wrong,
+  the tie box's east side has two in chip 2's stripped shot (x 14896, 14902), its south side two in chip 2's metal shot,
+  and the output box's field-facing west wall is double and 15 px wide (review round 2). In the views (`k1.png`, 5x, four
+  shots) the plate's east edge line stops at the box's south-west corner and the box's west side is the plate's side:
+  one outline.
 - **K2**: the band is no wider than the box's two rings beyond which its own diffusion lies, where no poly is.
 - **K3**: one line of 8 px between the box's tan floor and the tab's salmon under the metal (clean shot), **narrower than
   the box's own outline** where it faces field (9-10 px) and 2-3 px wider than a lone poly edge: the tab's edge lies inside
   the box's outline.
-- **K4**: the band between the centre and the foot is as wide as the box's west outline, which faces field.
+- **K4**: in the two metal shots the band between the centre and the foot is as wide as the box's west outline, which
+  faces field, and the foot's end is in line with the box's centre; chip 2's stripped shot scatters and adds nothing.
 
 So the poly lies on the box at K1-K4 and these ties are drawn firm: `trace/tr1.txt` (A, B, C: the tie redrawn where the
 box is, `B 12011,3850:12037,3880` and its copies at +130, +260, with the plate's tab; the old `?B` was a 16 px box on the
@@ -127,8 +141,9 @@ lines 5946, 6025, 6424, 6445, 6528, 6559, 6623, 6652, 6874, 6909, 7038, 7071). N
 (`tools/sameconn.py`: Review, round 2).
 
 **What it does not show** (as at any buried contact, and as AMB-022 says of its own): poly inside the band; a poly end
-that abuts the box's outline with no gap at all and no edge line of its own is not excluded by a width. The alternative at
-each place is a load plate tied to nothing.
+that abuts the box's outline with no gap at all and no edge line of its own is not excluded by a width: at K1 the plate's
+straight east edge (x 14871.5 below the box) is in line with the box's outer line, which is what such an abutment would
+also give (review round 2). The alternative at each place is a load plate tied to nothing.
 
 **K5, not decided**: the east gate's tie box in the four cells, a poly column from the north through the box into the
 plate's wing (`eof`'s Ambiguity 308). `tools/cdp1_ring.py 14184 3811 3833 --half 2 --offsets "0,0 -477,0 -955,0 -1432,0"`
@@ -206,6 +221,52 @@ ring or two edges). Not drawn, nobody's yet: the thin metal y 3827-3839 across t
 the next gate's diffusion at x 12318-12338.
 
 Round 1 (gates B and C): no findings.
+
+### Run 2: the ties of the row and the Fable review of A, B, C (R31)
+
+Round 2 (full review of a batch of five pieces at commit eb958352; 2026-12-17, reported 17:52 -0600; a fresh agent on Claude
+Fable 5.2; images `cache/scratch/tr1/review-2/`, 25 used). Pieces: (1) inverter A and gates B, C, all of `trace/tr1.txt`, a
+full review (R31); (2) K1, the load tie of six units (A, B, C redrawn; `eof_w14149`, `eof_w14477`, `eof_w14845`); (3) K2,
+the NOR `eof_w14604`'s tie; (4) K3, the node gate's tie in the four cells; (5) K4, the west gate's tie in the four cells.
+Told to suspect: that a width decides a join (the measurements, what each control really is, any place where a poly and a
+box that are not joined give the same band, a field stripe at any copy); K3 read in two chip-1 shots only; the redrawn tab,
+box and lobe at A, B, C; the output boxes; a contact of the thin metal y 3827-3839 on an arm or lobe; whether each gate
+crosses its diffusion; the source and drain contacts; the "extra box"; C's east end.
+
+Checked: every figure of "The ties of the row" re-run with `tools/tr1_band.py` (all reproduce); the certain-entry control
+at 4.8x (the poly column's edge lines run on through the output box); the lobe entering each tie box from the north; the
+overlay of the boxes, tabs and lobes at A, B, C (lobe x 12013-12030 at y 3843-3847); the six rail contacts (rings and
+pits); each gate poly across its whole box; no contact of the thin metal on any arm or lobe (a dark spot at (11983,3833)
+is in chip 1's metal shot only, the stripped shots solid); the "extra box" is field (chip 2's stripped shot 151/151/91);
+the lines y 3800-3812 are the clean shot's margin bars; C's east end joins `eof`'s drawing with no gate between; the
+extraction (6 transistors, 3 inverters; `tools/unsure.py` lists only the four K5 nets in the row).
+
+The reviewer's reading of the ties: K1 firm is supportable, K2 firm, K3 firm (the strongest: one line of 7.8-8.3 px in
+all four cells, tan floor west, salmon tab east, pink field beyond), K4 firm on the two metal shots.
+
+Findings, all three in the notes only (no geometry changed after the review), each checked against this run's own
+output and confirmed:
+1. K1's "two minima = entry, the field-facing sides have one" is wrong: the tie box's east side has two in chip 2's
+   stripped shot, its south side two in chip 2's metal shot. Confirmed (this run's own `tr1_band.py` output: `acid` east
+   minima x 14896-14897 and x 14902; `metal` south y 3874 and y 3878). Text corrected: the width and the count of lines
+   carry K1. Does not change a connection.
+2. "The ranges over the copies are 1-2 px" is false for K4 (chip 2's stripped shot 6.7-12.6; the lone-edge cut starts on
+   a dark plateau, 3.4-12.1), and K3's north control starts dark. Confirmed; text corrected, K4 said to rest on the two
+   metal shots. Does not change a connection.
+3. A zero-gap abutment is not excluded at K1 (the plate's straight edge coincides with the box's outer line). Confirmed,
+   and it was said in general; now said of K1. Does not change a connection.
+The reviewer added a negative control the notes lacked (the gate poly beside the output box at A, B, C: 21.6 / 23.0 /
+22.1 px, three lines), re-run here with the same result and added as (e).
+
+Not checked by the reviewer: poly inside any band; K3 in chip 2 (the metal covers it); the overlays of the K3 and K4
+copies and the row east of x 12330 above 0.8x.
+
+Connections before and after: the run's geometry against main before it, and the notes-only fixes after the review:
+`tools/t.sh tr1 sameconn.py 0fb6480f`: `connections identical`; `.venv/bin/python tools/sameconn.py 0fb6480f`:
+`connections identical`; `tools/t.sh tr1 sameconn.py eb958352`: `connections identical`; `.venv/bin/python
+tools/sameconn.py eb958352`: `connections identical`.
+
+Round 2: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `cdp3`, `cdp4` runs 4-15, `eof` runs 36-51 and `regs` runs 5-6, 2026-11-21)
 
