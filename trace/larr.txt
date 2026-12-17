@@ -477,7 +477,8 @@ N M 3672,14400 vss
 M 3727,11045:3750,18243             # Vm4: gate of Pv8.  Its only other connection is the strip below
 M 3771,11045:3795,18180             # Vm5: N5 -> Y.  Ends on a contact at 3783,18166 (not followed)
 N M 3783,14400 larr_vm5
-M 3823,11041:3873,18525             # VCC rail of the X2 loads; top end at y 11041, bottom into the VCC band
+M 3823,11041:3873,18348             # VCC rail of the X2 loads; top end at y 11041; at its foot it turns east (y 18298-18348, drawn in
+#                                     bl1.txt) and goes down to the VCC band on x 3931-4004, not straight: Vm2's and Vm3's lines pass below it
 N M 3848,14400 vcc
 M 3903,11045:3922,18215             # Vm6: Z -> g6.  Ends on a contact at 3913,18207 (not followed)
 N M 3912,14400 larr_vm6
