@@ -4,22 +4,24 @@ Scratch: `cache/scratch/bc2/`. Coordinates are metal-shot pixels.
 
 ## Status
 
-2026-11-18 09:56 +0100: **two latch units traced** (east gate column: unit a, `tl1_ua` + `tl1_ub` at
-7940,10454, and unit b at 7941,10930; 11 transistors each, 22 in all), traced on claude-opus.
-Unit b is active (unit a's VSS box got its south edge 15279, which let copy b in with 0 errors), with
-its own input and output rows to their pads. Unit a's enable metal x 10441 does **not** reach unit b's
-enable pads (a break at y 15400-15414; it jogs west to x 10398 instead): units a and b have separate
-enables. Not reviewed.
-Everything else in the region is still survey only (below).
+**Nothing undrawn is left in the part** (run 13, 2026-12-17): every gate under its three centre rails and in the
+east gate column, the wires between them and the supply metal above and below are drawn, here or in `trace/eof.txt`
+and `trace/bc1.txt`. The same sweep took in `bc4`'s region (x 9000-11000, y 16300-18600): its gates and wires are
+drawn too. Traced here: the latch units a and b (traced on claude-opus; their Fable review is R31), the inverters and
+NANDs on the E rail, the six-input NOR `bc2_w15739` and the pair `bc2_w16035` / `bc2_p16067` on the W rail, the bus
+lines into them, the four data lines of R16's latch row over the top of the part, and the supplies from the central
+datapath down to the VCC pad.
 
-Earlier (2026-11-18 04:48 +0100, survey):
-2026-11-18 04:48 +0100: **survey only. Nothing is traced; there is no trace file, no ports file and no
-floor-plan fragment yet.** The run was stopped (budget) after the survey and the cell search.
-Everything below was read at 0.57-0.9x (`survey.png`, `colL.png`, `colR.png`: metal and
-clean shot side by side) unless a zoom is given: positions are to about 10 px and nothing
-here is a connection.
+## Not done
+
+- The uncertain items: the load ties and the thin metal over them in the pair under the W rail (`?B`, `?M`; runs 7 to
+  11), and the join of the capacitor `cap16b` to its node (Ambiguity 10).
+- Re-reads that name the part: R31 (latch units a and b, traced on claude-opus), R35, R41, R46, R53.
+- Supplies: VCC from the pad east along y 19950-20226 and west along y 19104-19402 (the ring: `padring`).
 
 ## Inventory
+
+(From the survey of 2026-11-18, read at 0.57-0.9x. What it calls not drawn has been drawn since.)
 
 **Known cells (the result worth resuming from).** `tools/findcell.py` on the clean shot,
 region 9000,14050:11000,16300, masters `tl1_ua` (2532-2838 x 4350-4600) and `tl1_ub`
@@ -339,7 +341,7 @@ metal is a plain crossing (the row not widened, salmon, no hole). The test's fla
    west of the rail. If it had an exit the gate would not be a plain NAND.
 5. The boxes are drawn `B` as in piece `inv`.
 
-### Not done (piece `nand`)
+### Left over by piece `nand` (all drawn since)
 
 - The three outputs beyond their ports; the next unit down the E rail (from y 15830); the W rail's units; the M
   rail's west-side loads; the bus rows.
@@ -414,12 +416,6 @@ dies, not a contact (Ambiguity 6).
    a contact.
 9. **(8940,14398)**: a dark notch on line A's metal in both chips; the metal is continuous beside it and the clean
    shot is plain field beneath: not a break or a tap.
-
-### Not done (run 3)
-
-- The wire `tl6` called p6187 / the wire `bc1` called s1 (the lead above); the other bus lines east of x 9300.
-- The centre block's east rail from y 15800 (first look in `cache/scratch/bc2/n3/notes.md`: an inverter at
-  y 15805-15935 fed from a pad (10008,15866), then an irregular group).
 
 ## Run 3, piece `inv7` (2026-11-27): the inverter below the decode on the E rail
 
@@ -982,6 +978,72 @@ is a wire there, not a gate.
 
 So all three decode lines of R8's bits 7,6 cross the centre block without a load in it and leave south:
 `bc2_e15343` at (9551,16370), `bc2_e15517` at (9142,16370), `bc2_e15690` at (10138,16300).
+
+## Run 13 (2026-12-17): the part's survey, and what it found undrawn (wiring and supply metal; 1 uncertain item)
+
+Survey: `tools/undrawn.py` on x 9000-11000, y 14050-18550 (poly and diffusion, then metal), and views of every gate
+column at 1.25x with all traces outlined (x 9000-10000, y 14580-17650; x 10250-10950, y 14560-18630:
+`w1`-`w3`, `ee1`, `ee2`). Undrawn: the items below, and an outline at (9920-9952, 17328-17364) in the open part of
+`eof`'s NOR `cudisp_drv_in`: a framed patch with the ground's khaki inside and no poly on it (`r3`, 4.4x), read as a
+notch of field in the diffusion, not a device; not drawn.
+
+### Piece `dline`: the data of R16's latch bits s3 to s6
+
+`bc1` drew its lines 3-6 (`cdp3_g_c4` .. `cdp3_g_c7`) to x 8040. They go on east as four poly rows under the supply
+metal to the feet of `cdp4`'s four data tracks:
+
+| Line | Steps up one track (43 px) at x | Ends on the pad |
+|---|---|---|
+| 3, `cdp3_g_c4` | 8169, 8516 | (8855,14090): `cdp4_in6_s3` |
+| 4, `cdp3_g_c5` | 8210, 8559, 8908 | (9245,14090): `cdp4_in6_s4` |
+| 5, `cdp3_g_c6` | 8256, 8601, 8952, 9297 | (9635,14090): `cdp4_in6_s5` |
+| 6, `cdp3_g_c7` | 8299, 8646, 8995, 9341, 9688 | (10025,14090): `cdp4_in6_s6` |
+
+At every foot the northernmost row ends on the pad and the rest step up just east of it, as lines 1 and 2 do at
+x 8075 and 8465. Read at 1.25x in the metal, stripped and clean shots (`st_a`, `st_b`, overlays `o1`, `o2`) and at 2.2x
+in the metal shot (`k4`): the rows are orange in the open, salmon under the rails; some steps lie under a rail
+(x 8210, 8256, 8299, 8601) and show in the clean shot. No row has a pad before its end. So **all six data inputs of
+R16's latch row D are the lines `cdp3_g_c2` .. `cdp3_g_c7`**, firm (`notes/operation.md` had the last four as believed).
+
+### Pieces `sup` and `supb`: the supplies
+
+- **Between the central datapath and this logic** (y 14050-14980): the datapath's rails join in straps, and each strap
+  feeds one rail of the gate columns. VCC: x 7795 to `bc1`'s RL2; x 8228 and 8623 to the rail x 8535; x 9011, 9401,
+  9793 to the M rail; x 10181 and 10572 to the rail x 10746. VSS: x 7882 to `bc1`'s RL3; x 8011 to the rail x 8360;
+  x 8793 to the rail x 8710 and the W rail; x 9963 to the E rail and the rail x 10572. The other VSS rails (x 8403, 9185,
+  9572, 10355) end at y 14062. Views `s_a`-`s_e`, `k1`-`k4` (0.8-2.4x); overlays `o3`, `o4`.
+- **Across the routing channel between `cdp2` and `cdp3`** (y 7820-8045): thirteen rails, each straight (`g12`).
+- **At the foot**: the rails x 10572 and x 10746 between their drawn stretches; the M rail (x 9642-9694), the rail x 10746 and the rail x 8535
+  run onto the VCC plane under the bottom bus (y 18517-18794), from which a trunk x 8646-9292 goes down to the VCC pad
+  (about (9030,19980)), with arms to the clock driver (y 19099-19148) and to CUDISP's driver (y 19104). Views `k7`-`k11`, `o5`, `o6`.
+- Every wide metal was joined to the labelled rail at each end and the extraction has no short: a rail on the wrong
+  supply would be one. `tools/amr_supply.py --list`: 98 separate pieces of `vss` (114 before) and 67 of `vcc` (91);
+  the VCC pad now reaches the central datapath's, the bottom-centre logic's and the clock driver's VCC.
+
+### Piece `pairw`: three points at the pair under the W rail (from `eof`'s review round 129)
+
+1. The strip's join to land 6 (9438-9462, 16096-16107) is firm: at y 16098-16104 it reads as the arm at y 16176-16188
+   does in both metal shots and chip 2's stripped shot (`px.py col` 9447 and 9451), with an edge line on each side.
+2. The active area runs west of the rail to x 9433 from land 5 (y 15927) to the upper node and from the lower node to
+   land 7 (y 16288): `px.py row` at y 15974, 16012 and 16234, the same profile as the copy's at y 16581 and 16841
+   (`p2`, `p3`, 3.7x). Gates A, B, D, E are about 70 wide. Geometry only.
+3. The lower node's arm has a framed box (9402-9440, 16164-16186) with a stub of poly that ends at x 9390: the place
+   where the copy's row `eof_w16674` leaves. Here nothing is on it (`p1`, 5x).
+
+### Piece `cap16b`: a large diffusion beside `eof_w16674`'s box
+
+The rectangle x 9036-9250, y 16781-16996 is solid diffusion (flat tan in the clean shot, an outline all round) under five
+thin metals, without a poly or a contact (`r1`, 2.2x): no transistor. It is like `eof`'s `cap16` 300 px north, on the same
+node of the neighbouring latch. Its east edge meets the buried-contact box (9254-9299, 16908-16953) that joins `eof_w16674`'s
+two polys.
+
+### Ambiguities (run 13)
+
+10. **Is `cap16b` joined to `eof_w16674`?** On the box's rows (y 16925-16940) the clean shot has one edge line of about
+   7 px between the rectangle's tan and the island's (red 160 at x 9246, 63 at x 9252, 190 at x 9258: `px.py row 16932`);
+   above and below it the dark is 14 px and more (under 60 from x 9249 to x 9262 at y 16880). No field is seen between
+   them, and two diffusions 5 px apart would be no layout. Read as joined, drawn `?D`. If not, the rectangle is an unconnected island. Either way it
+   only loads the node.
 
 ## Review
 

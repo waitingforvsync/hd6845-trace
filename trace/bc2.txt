@@ -791,7 +791,7 @@ D 9552,16118:9566,16142                # the block's tip under the box
 D 9413,16096:9443,16156                # the west strip under the thin metal x 9420
 D 9428,16150:9438,16190                # its foot
 D 9428,16166:9462,16194                # arm east to the node
-?D 9438,16096:9462,16108               # the strip's join to land 6 across the gap
+D 9438,16096:9462,16107                # the strip's join to land 6 across the gap (firm since run 13: see piece pairw)
 P 9227,16119:9456,16137                # the gate's row, from its pad
 P 9210,16113:9244,16147                # pad
 C 9227,16130 s=20x20
@@ -840,3 +840,145 @@ P 9185,15860:9369,15880                # the row west
 P 9167,15852:9201,15886                # pad
 C 9184,15869 s=20x20
 M 9184,15871 x9142 y16370 w=14         # west and south (port)
+
+# ================================================================ run 13 (2026-12-17), piece pairw: three points at the pair under the W rail
+# (from eof's review round 129, read at the master's own place; its copy 607 px south is eof's piece lat2)
+# (1) the strip's join to land 6 (D 9438,16096:9462,16107, above) is firm: px.py col 9447 and 9451, y 16086-16200: at
+#     y 16098-16104 all shots read as on the arm at y 16176-16188 (metal 160-181/129-136/64-91), an edge line each side.
+# (2) the active area runs west of the rail to x 9433, from land 5 to the upper node and from the lower node to land 7
+#     (the edge line in all shots: px.py row at y 15974, 16012, 16234; chip 1's clean shot shows it best): gates A, B, D
+#     and E are about 70 wide, not 45.
+# (3) a framed box on the lower node's arm, with a stub of poly that ends 12 px west of it: the place where the copy's
+#     row eof_w16674 leaves. Here nothing leaves.
+D 9433,15927:9460,16018                # gates A and B on west
+D 9433,16190:9460,16288                # gates D and E on west
+D 9412,16164:9440,16188                # the arm under the box
+B 9402,16164:9440,16186                # the box
+P 9390,16164:9426,16184                # the stub (edge x 9390, plain ground beyond)
+
+# ================================================================ run 13, piece dline: four data lines of cdp4's latch row D (R16)
+# bc1's lines 3-6 (drawn there to x 8040) go on east as poly. At each metal foot of cdp4's data tracks (x 8075, 8465,
+# 8855, 9245, 9635, 10025, pitch 390) the northernmost line ends on a pad, and the others step up one track just
+# east of it. So line 3 ends on cdp4_in6_s3's foot, 4 on s4's, 5 on s5's, 6 on s6's. One poly each, no other contact.
+P 8030,14175 x8169 y14132 x8516 y14089 x8860 w=19                          # line 3
+P 8030,14218 x8210 y14175 x8559 y14132 x8908 y14089 x9250 w=19              # line 4
+P 8030,14261 x8256 y14219 x8601 y14176 x8952 y14133 x9297 y14090 x9640 w=19  # line 5
+P 8030,14304 x8299 y14263 x8646 y14219 x8995 y14176 x9341 y14133 x9688 y14090 x10030 w=19   # line 6
+P 8838,14073:8872,14107                # the four pads
+P 9228,14073:9262,14107
+P 9618,14073:9652,14107
+P 10008,14073:10042,14107
+C 8855,14090 9245,14090 9635,14090 10025,14090 s=22x22
+M 8855,14045 y14102 w=20               # the feet of the four tracks
+M 9245,14045 y14102 w=20
+M 9635,14045 y14102 w=20
+M 10025,14045 y14102 w=20
+N P 8400,14132 cdp3_g_c4
+N P 8700,14132 cdp3_g_c5
+N P 9150,14133 cdp3_g_c6
+N P 9500,14133 cdp3_g_c7
+@alias cdp3_g_c4 cdp4_in6_s3
+@alias cdp3_g_c5 cdp4_in6_s4
+@alias cdp3_g_c6 cdp4_in6_s5
+@alias cdp3_g_c7 cdp4_in6_s6
+
+# ================================================================ run 13, piece sup: the supply metal between the central datapath and the
+# bottom-centre logic, y 14050-14980 (metal only, no contact on it; the polys under it pass). Each datapath rail that does
+# not end at y 14062 joins a horizontal strap, and each strap feeds one rail below:
+#   VCC x 7795 -> bc1's RL2 (x 7495)            VSS x 7882 -> bc1's RL3 (x 7666)
+#   VSS x 8011 -> the rail x 8360               VCC x 8228, 8623 -> the rail x 8535
+#   VSS x 8793 -> the rail x 8710 and the W rail (x 9488)     VCC x 9011, 9401, 9793 -> the M rail (x 9663)
+#   VSS x 9963 -> the E rail (x 9835) and the rail x 10572    VCC x 10181, 10572 -> the rail x 10746
+M 7770,14050:7820,14162
+M 7573,14108:7820,14162
+M 7574,14108:7625,14814
+M 7552,14760:7625,14814
+M 7552,14760:7603,14979
+M 7467,14933:7603,14979
+N M 7600,14400 vcc
+M 7857,14050:7907,14249
+M 7661,14197:7907,14249
+M 7661,14197:7712,14897
+M 7641,14850:7712,14897
+M 7641,14850:7692,14950
+N M 7686,14400 vss
+M 7986,14050:8036,14312
+M 7986,14262:8386,14312
+M 8336,14262:8386,14900
+N M 8360,14500 vss
+M 8203,14050:8253,14227
+M 8598,14050:8648,14227
+M 8203,14174:8648,14227
+M 8422,14174:8474,14990
+M 8422,14935:8562,14996
+N M 8448,14500 vcc
+M 8768,14050:8818,14312
+M 8505,14262:9512,14312
+M 8508,14262:8561,14879
+M 8508,14826:8736,14879
+M 8684,14826:8736,14910
+M 9462,14262:9512,14870
+N M 9000,14290 vss
+M 8986,14050:9037,14185
+M 8986,14130:9819,14185
+M 9376,14050:9426,14185
+M 9768,14050:9819,14185
+M 9548,14130:9600,14748
+M 9548,14696:9689,14748
+M 9638,14696:9689,14760
+N M 9574,14400 vcc
+M 9937,14050:9989,14270
+M 9635,14216:10598,14270
+M 9635,14216:9687,14553
+M 9635,14501:9862,14553
+M 9809,14501:9862,14575
+M 10545,14216:10598,14600
+N M 10200,14243 vss
+M 10157,14050:10206,14183
+M 10157,14130:10772,14183
+M 10720,14130:10772,14600
+M 10547,13640:10598,14140              # cdp4's rail of the last slice, on south to the strap
+N M 10400,14156 vcc
+M 10330,13290:10379,13700              # cdp4's last VSS rail between its two drawn parts (it ends at y 14062)
+# the thirteen rails of cdp2 / cdp3 across the routing channel y 7820-8045: each straight, poly rows under it, no contact
+M 8401,7815 y8050 w=44
+M 8793,7815 y8050 w=44
+M 9184,7815 y8050 w=44
+M 9575,7815 y8050 w=44
+M 9966,7815 y8050 w=44
+M 10357,7815 y8050 w=44
+M 10745,7815 y8050 w=44
+M 8621,7815 y8050 w=44
+M 9011,7815 y8050 w=44
+M 9402,7815 y8050 w=44
+M 9793,7815 y8050 w=44
+M 10181,7815 y8050 w=44
+M 10572,7815 y8050 w=44
+
+# ================================================================ run 13, piece supb: the rails' gaps and the VCC plane at the foot, to the VCC pad
+M 10547,16050:10598,16240              # the rail x 10572 (vss) between the drawn stretches
+M 10547,16360:10598,16450
+M 10720,16010:10772,16240              # the rail x 10746 (vcc), likewise
+M 10720,16330:10772,16490
+M 10720,16990:10772,17130
+M 10720,18550:10772,18655              # ... and onto the plane
+M 9642,17540:9694,18520                # the M rail on over the bottom bus onto the plane
+M 7545,18517:10013,18730               # the plane under the bottom bus
+M 10008,18517:10224,18794
+M 10008,18650:10994,18794
+M 10858,18517:10994,18794              # onto clock's VCC M 10862,18512
+M 10680,18785:10720,18812              # onto clock's VCC rail
+M 8646,18720:9292,19405                # the trunk to the pad
+M 8600,19104:8650,19402                # west: CUDISP's VCC (pads_out), and the ring beyond it
+M 9285,19099:9390,19148                # east: the clock driver's VCC
+M 8778,19400:9143,19760
+M 8774,19740:9290,20226                # the VCC pad (9030,19980), under its bond
+N M 9000,18900 vcc
+
+# ================================================================ run 13, piece cap16b: the diffusion rectangle x 9036-9250, y 16781-16996
+# Solid diffusion under five thin metals (x 9056, 9099, 9142, 9185, 9228), no poly on it and no contact: like eof's cap16
+# 300 px north, a capacitor (junction and metal overlap). Its east edge meets the box (9254-9299, 16908-16953) of
+# eof_w16674: on the box's rows one edge line of 7 px lies between the two, no field; above and below 14 px and more of
+# dark field gap. Joined, uncertain.
+D 9036,16781:9250,16996
+?D 9245,16922:9262,16942

@@ -9,3 +9,8 @@
 9250,15895:9700,16140  logic  AND-OR-INVERT (centre block, under the west rail) | bc2_w16035 = NOT(bc2_p16067 OR (bc2_w15739 AND eof_w16040))
 9400,15840:9700,15945  logic  inverter (centre block, east of the west rail) | bc2_w15915 = NOT bc2_w15739 (tie uncertain)
 9210,16085:9640,16335  logic  latch half (centre block, west rail) | bc2_p16067 = NOT(bc2_w16035 OR lc2_w8907 OR (eof_w16040 AND bc2_w15915)), cross-coupled with bc2_w16035 (tie uncertain)
+8030,14070:10045,14315  route  cdp3_g_c4-c7 to R16's latches | four poly rows that step up one track at each data track of cdp4's latch row D
+7550,14050:10775,14980  power  supply straps, datapath to bottom-centre logic | the datapath's rails join in horizontal straps, each feeding one rail of the gate columns
+7545,18517:10994,18794  power  VCC plane under the bottom bus | the gate columns' VCC rails end on it
+8646,18720:9292,19740   power  VCC trunk | from the plane to the VCC pad; arms to the clock driver and to CUDISP's driver
+9036,16781:9250,16996  ?logic  capacitor | a large diffusion with no gate and no contact, at the buried contact of eof_w16674
