@@ -196,3 +196,19 @@ column's join at (14066,11692), where the island's edge and the row's coincide; 
 
 Round 1: one finding that changes a connection, fixed.
 
+
+### Round 2 (2026-12-17, fix check of round 1's fixes; one fresh agent on Fable 5.2)
+
+Told to suspect: a break of the diffusion row under a rail, poly across it, a branch or contact on it, the buried
+contact's join of row and column, the column's join to the strobe loop, other diffusion beside the row. Checked in the
+open, under every rail and at both ends, and found correct: one wire from box to box, nothing across it, both ends
+joined as drawn, field between it and the boxes at (13460,6358) and (15470,6362); the VSS rail x 15430 ends at y 6358.
+
+1. The west box's east side is at x 13349, drawn at 13344. Confirmed (`px.py row 6391`: the clean shot's tan falls
+   from 190/176/132 at x 13346 to 117/116/99 at 13350); fixed; geometry only.
+
+Connections before and after this fix (commit fa6e5d17 against the fix):
+`tools/t.sh rdp1 sameconn.py fa6e5d17`: `connections identical`;
+`.venv/bin/python tools/sameconn.py fa6e5d17`: `connections identical`.
+
+Round 2: no findings that change a connection.

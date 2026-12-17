@@ -331,7 +331,7 @@ P 13180,6336:13425,6354               # to the foot of sm1's strobe loop; the ce
 # poly crosses it) to a closed buried-contact box (15411-15453, 6370-6411), from which the poly goes north into the
 # strobe loop of slice t0 (f1.png, 4.2x, four shots). (The left group's strobe poly ends, rounded, at x 15355: stb1.png.)
 M 13327,6370 y7135 w=20
-D 13304,6370:13344,6412
+D 13304,6370:13349,6412
 C 13323,6391
 D 13340,6383:15443,6399
 B 15412,6371:15452,6410
