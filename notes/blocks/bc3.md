@@ -10,9 +10,9 @@ RL2 (VCC, x 7470-7520) and RL3 (VSS, x 7641-7691) with its continuation north in
 synchroniser**, three D latches and two pairs of inverters from the flag `bl0_w17610` to the strobe of R16's and R17's latches
 (31 transistors, "The gate column" below), the inverter that makes its clock `bc3_w17605` = NOT `ck_out` (2 transistors,
 2026-11-18, reviewed again), a capacitor on one node, and the two VCC rails to the supply plane. No uncertain item except the cell
-`tl5_inv`'s own tie items, which lie under a firm tie. The rest of the region is in `trace/eof.txt` and `trace/bl0.txt`.
+`tl5_inv`'s own tie items, which lie under a firm tie. Reviewed (rounds 2 and 3, no findings). The rest of the region is in `trace/eof.txt` and `trace/bl0.txt`.
 
-## Inventory
+## Inventory (the survey of 2026-11-18; what has been traced since is in Status and in the Corrections at the end)
 
 Survey: `cache/scratch/bc3/survey.png` (0.57x, metal and clean shot side by side, with
 every block's geometry). Read at 0.57x only: the coordinates below are within about 20 px.
