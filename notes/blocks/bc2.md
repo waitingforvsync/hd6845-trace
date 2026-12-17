@@ -1717,6 +1717,16 @@ points of `pairw`; `cap16b` (`?` right). Not checked: the metal under the bond; 
 
 Round 19: one finding that changes a connection, fixed.
 
+### Round 20 (fix check), 2026-12-17: the contact (10463,18753)
+
+A fresh Claude Fable 5.2 agent, on commit cdec8a23, 6 images in `cache/scratch/bc2/review-20/`. The contact: a closed ring at about
+x 10448-10478, y 18738-18767 with a bright centre in both metal shots (5x), and its centre differs from the strip 27 px
+south in all three stripped shots. The diffusion's outline closes at y 18730 in all five shots and runs on into `trunks`' strip. No
+neighbour disturbed; `sameconn.py dcbe71a6` says `connections identical` for `bc2` and for all files (the strip was `vcc` by label). The
+frame near (9936,17345) is as the notes now describe it.
+
+Round 20: no findings.
+
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
 - "Latch unit a", row `rc_l3` ("goes west, not followed"): the pad (10395,14912) is the south end of a thin metal x 10397 that comes from north of y 14570 (`eof` run 17, at 1.28x and by `tools/eof_mrun.py col 10395 14640 15030`; not read at high zoom).
