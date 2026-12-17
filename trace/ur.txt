@@ -187,7 +187,7 @@ C 3757,6410
 # textmap 3700 6384 4012 6440 4 --acid: no edge line at y 6400 or y 6424 in either metal shot
 # from x 3780 to x 3950, open field in the clean shot and in the chip-2 stripped shot at
 # x 3820-3880, field under the L3 metal x 3794-3808 and under the VSS leg). The pad (3968,6410)
-# is another net: its metal comes from tl3's pad (3973,6329) on the row y 6327 (rcs_thin_e), and
+# is another net: its metal comes from tl3's pad (3973,6329) on the row y 6327 (r3_hi_zero), and
 # its poly leaves EAST along y 6402-6422 (seen to x 4256; not drawn).
 P 3560,6400:3760,6420
 P 3950,6393:3988,6428

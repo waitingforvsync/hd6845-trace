@@ -1,6 +1,6 @@
 # Ports of ur (upper rows of the left array: the counters c4l and sl, their clock generator). First written
 # 2026-12-12 (run 2) from the drawn ends in trace/ur.txt; the prose is the Ports table of notes/blocks/ur.md.
-# Only wires with a definite drawn end. Not here: the metal of the pad (3968,6410) (rcs_thin_e's: tl3 and busl list
+# Only wires with a definite drawn end. Not here: the metal of the pad (3968,6410) (r3_hi_zero's: tl3 and busl list
 # it). Run 5 (2026-12-12): the VCC rail x 3630 has no north port (its metal begins at y ~6585, a free top end;
 # it is fed from its foot, below); the rails' south ends are read (the lines of run 5 at the end).
 # NAME        LAYER  X,Y              DIR  note

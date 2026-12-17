@@ -501,7 +501,7 @@ P 9222,15208:9402,15225                # middle row: the output, from the cell w
 P 9222,15208:9240,15300                # south in the open (port)
 
 # ================================================================ run 5 (2026-11-27), piece w3: a six-input NOR under the W rail
-#     bc2_w15739 = NOR(bc2_p15520, busl_x7122, tc2_r5718, bc2_w15216, eof_w16560, bc2_w15042)
+#     bc2_w15739 = NOR(bc2_p15520, cur_eq_q_n, tc2_r5718, bc2_w15216, eof_w16560, bc2_w15042)
 # South of the second unit the pull-downs lie UNDER the rail (readable in the clean shot): one diffusion column
 # x 9462-9506 from y 15382 to y 15830 with four lands that have a contact to the rail (y 15382-15418, 15508-15547,
 # 15638-15680, 15795-15830) and six gate bands between them, two to each of three nodes N1 (y 15440-15482),
@@ -579,7 +579,7 @@ P 9271,15770:9520,15786
 
 # ---------------------------------------------------------------- run 5, piece bus4: bus lines y 14524 and y 14481 end to end
 # Built like the other lines: y 14524 (busl's tc2_r5718): pads (7837,14524), (8294,14524), (8641,14525), corner
-# x 9270, south to the pad (9270,15566); y 14481 (busl's busl_x7122): pads (7794,14481), (8250,14481),
+# x 9270, south to the pad (9270,15566); y 14481 (busl's cur_eq_q_n): pads (7794,14481), (8250,14481),
 # (8597,14481), corner x 9357, south to the pad (9357,15522).
 P 7545,14514:7837,14533
 P 7820,14507:7854,14541                # pad
@@ -602,7 +602,7 @@ P 8250,14471:8597,14490                # underpass
 P 8580,14464:8614,14498                # pad
 C 8597,14481 s=20x20
 M 8597,14481 x9357 y15522 w=14
-N M 8000,14481 busl_x7122
+N M 8000,14481 cur_eq_q_n
 
 # ================================================================ run 6 (2026-11-27), piece dec: where two of the three decode lines go
 # bc2_e15517: its metal x 10181 on north to a corner at y 14740 and west onto a pad (10092,14740); a poly row

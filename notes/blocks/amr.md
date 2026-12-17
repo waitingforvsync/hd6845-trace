@@ -10,7 +10,7 @@ strip south of it are drawn, with no uncertain item.**
   (`trace/amrw.txt`). All their equations are FIRM (`tools/unsure.py --equations`), bits 6 and 7 since run 5
   re-read the two rows that carry `c4l2` and `c4l3` (R76).
 - **The band at the foot of the slices** (y 6400-6600; run 2, 5 transistors):
-  **`rcs_thin_e` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`)**, firm: "R3's high nibble is zero".
+  **`r3_hi_zero` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`)**, firm: "R3's high nibble is zero".
 - **The supplies** (`trace/amrs.txt`, run 5; metal only): the strip y 6600-6850 between the slices and `mra`'s
   columns, the VSS plane over the slices, the trunk x 11290-11610 it hangs from, the band along the top and the
   metal round the VSS pad. `mra`'s, `rdp1`'s, `cdp1`'s and `tlb`'s VSS rails are now one drawn metal with the VSS
@@ -253,16 +253,16 @@ west corner `?P` (Ambiguity 6). `tools/unsure.py` no longer lists `wr_r3`.
 y 6157-6280: open field there. It arrives on the four outer lines, through `cdp1`'s through
 lines: the section "The inputs and the match line's route" below.)
 
-## Run 2 (2026-12-12): the band at the foot of the slices, `rcs_thin_e`'s driver
+## Run 2 (2026-12-12): the band at the foot of the slices, `r3_hi_zero`'s driver
 
 Region x 11400-13050, y 6400-6600: the Queue row's "band at the foot of the slices" (`busl` run 19 found it
 undrawn). One gate group, 5 transistors, drawn whole (`trace/amr.txt`, the section "Run 2"; cell `amr_zpd`
 with master b6 and copies b7, b5; column b4 by itself). Full extraction with it: 2,449 nets, 5,113 transistors,
 0 errors, 0 warnings.
 
-**What it is (traced).** `rcs_thin_e` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`): high when R3's bits 4-7
-are all 0. FIRM by `tools/unsure.py --equations rcs_thin_e`. With `tla`'s selector (`tla_w3417` =
-NOT((`amr_eq_r3` AND NOT `rcs_thin_e`) OR (`c4l3_co` AND `rcs_thin_e`)), firm there but for the thin metal's `?M`
+**What it is (traced).** `r3_hi_zero` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`): high when R3's bits 4-7
+are all 0. FIRM by `tools/unsure.py --equations r3_hi_zero`. With `tla`'s selector (`tla_w3417` =
+NOT((`amr_eq_r3` AND NOT `r3_hi_zero`) OR (`c4l3_co` AND `r3_hi_zero`)), firm there but for the thin metal's `?M`
 stretches) this is: with R3's high nibble zero the selector passes the 4-bit counter's carry out, otherwise its
 match with the nibble. **Believed, not traced:** that this is the data sheet's "0 means 16" for the vertical
 sync width (it needs `c4l` to be that counter, which the photos do not say by themselves).
@@ -607,11 +607,11 @@ tools/sameconn.py 44bacdb`: `connections identical`.
 | `db_b5` ... `db_b7` (aliases of the data lines, `notes/blocks/bust.md`); c0's is `db_b4` | metal | x 11916, 12304, 12693 (c0: 11522), y 5585-6312 | in | data bus bits 5, 6, 7 (c0: bit 4): written into R3 bits 4-7 through T1 |
 | `c4l1`, `amr_ob_c2` (= `c4l1`, `cdp1_l4632`), `cdp1_l4676`, c0's `c4l0` | metal | x 12001, 12390, 12782 (c0: 11611), y 5585-6312 | **in** | the four bits compared with R3 bits 4-7: `c4l1`, `c4l2`, `c4l3` and c0's `c4l0`, the 4-bit counter of the left array (the section "The inputs and the match line's route" below) |
 | `wr_r3` | poly | y 5636, x 11445-13125 | in | R3's write strobe, from `rdp1`'s x 13327 line |
-| `r3_b4_q` ... `r3_b7_q` | poly | from the pad (12957 - 390k, 6348) south | internal since run 2 | each is the gate of its slice's pull-down on `rcs_thin_e`'s band ("Run 2"); no other end |
+| `r3_b4_q` ... `r3_b7_q` | poly | from the pad (12957 - 390k, 6348) south | internal since run 2 | each is the gate of its slice's pull-down on `r3_hi_zero`'s band ("Run 2"); no other end |
 | `amr_eq_r3` | diffusion; poly from the buried contact (11601-11628, 6286-6307) | y 6246-6272, x 11445-13047; pad (11350,6347) | out | to the top-left logic (the section "The inputs and the match line's route" below) |
 | `vss` | metal | x 12628 - 390k and x 13021: y 5545 (to the wide metal above); the three west rails (x 11433-11481, 11823-11871, 12214-12262) run on south through the strip ("Run 5"); the two east ones end at y 6575 | | rails; each has the contact of a pull-down's source land at (12627 - 390k, 6438), the last at (13017,6438) |
 | `vcc` | metal | x 12804 - 390k (52 wide), y 6600 | | each slice's VCC rail widens west at y 6362-6410 and goes on south 46 px further west, through the strip ("Run 5"); the west one carries the contact of the band's load (11615,6444) |
-| `rcs_thin_e` | diffusion | the band y 6504-6547, x 11438-13042; `busl`'s buried contact (11703,6556) | out | joined to `busl`'s poly by overlap with its tongue (`D 11692,6510:11714,6566`): no port |
+| `r3_hi_zero` | diffusion | the band y 6504-6547, x 11438-13042; `busl`'s buried contact (11703,6556) | out | joined to `busl`'s poly by overlap with its tongue (`D 11692,6510:11714,6566`): no port |
 
 ## Review
 
@@ -662,7 +662,7 @@ Round 6 (fix check of that join, 2026-11-17 19:27 +0000, a fresh agent on claude
 lie on one metal x 2239-2240 from the contact (2240,5632) to the contact (2240,3463)
 (4x quads at four places, follower end to end; the metals x 2199 and x 2283 are separate
 lines throughout); the extraction has 0 errors and prints `tla_w3417 = NOT((amr_eq_r3 &
-tla_w3505) | (rcs_thin_e & c4l3_co))`, FIRM; no other net merged.
+tla_w3505) | (r3_hi_zero & c4l3_co))`, FIRM; no other net merged.
 
 Round 6: no findings.
 
@@ -824,7 +824,7 @@ no transistors; the full extraction has 0 errors, 0 warnings and the same transi
 - **`amr_eq_r3` is followed to `tla`**: 12,000 px of wire to a poly crossing of the west
   column of `tla`'s first cluster, read as the gate of one transistor of a series pair under rail R1 at
   (2625,3461). `tla` has since traced that column: the line is its `amr_eq_r3`, a data input
-  of the inverting selector `tla_w3417 = NOT(rcs_thin_e·c4l3_co + tla_w3505·amr_eq_r3)`
+  of the inverting selector `tla_w3417 = NOT(r3_hi_zero·c4l3_co + tla_w3505·amr_eq_r3)`
   (alias in `trace/amrw.txt`; the extraction prints that equation, FIRM).
 
 ### Route of `amr_eq_r3` (east to west)
@@ -938,7 +938,7 @@ wording fixes are in.
 
 ## Corrections (coordinator, from the handoff of `busl` run 19, 2026-11-24)
 
-- The row "y 6452" beside this block's lines (the top rows y 6365, 6409, 6452) is `rcs_thin_e`'s
+- The row "y 6452" beside this block's lines (the top rows y 6365, 6409, 6452) is `r3_hi_zero`'s
   (`busl` piece `yc`). It ends on a buried-contact box (11703,6556) on a diffusion band y 6507-6522
   at the foot of the slices, which no package has drawn; the band, its poly row y 6485-6497, the
   outlined areas south of it and a second box (11544,6520) are now in this block's Queue row

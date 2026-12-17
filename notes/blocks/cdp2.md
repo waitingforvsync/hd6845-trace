@@ -957,7 +957,7 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
   starts at x 8672 and has no row west of it to x 8086 (R55).
 - Ports: `ports.d/cdp2.txt`'s line `rst_b M 7290,6840-6856` is `rst_cnt`'s (renamed by the
   coordinator).
-- "Channel 2 lines ... not drawn": the lines y 6456 (`rcs_thin_e`) and y 6844 east of x 8080 (`rst_cnt`)
+- "Channel 2 lines ... not drawn": the lines y 6456 (`r3_hi_zero`) and y 6844 east of x 8080 (`rst_cnt`)
   are drawn by `busl` (pieces `yc`, `ye`). With `amrw`'s y 6410, `slbus`'s five, `fld`'s two and the
   chain output, what is left undrawn of channel 2 is the line y 6366 and pieces of the line y 6714.
 - Seen by `busl`'s round-19 reviewer: the "contact (8548,6885) on a poly pad beside line 6888" is the end

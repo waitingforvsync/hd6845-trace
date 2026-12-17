@@ -203,7 +203,7 @@ Traced, extracting (69 transistors of its own, 0 errors), the west column and pi
   that leaves `tl5`'s strip south, so still no driver). **The 4-bit counter's L3 line `c4l_l3` is
   `c4l_l3`** = NOT `tl4_w4243`, the inverse of `tl4`'s latch (firm for the join; the inverter
   and the counter cells are marked as before). **The 4-bit counter's pass-gate line `rst_c` is
-  `rst_c`**, the clear of `tl5`'s latch c (firm for the join). **`rcs_thin_e`'s row y 6327
+  `rst_c`**, the clear of `tl5`'s latch c (firm for the join). **`r3_hi_zero`'s row y 6327
   ends on a pad whose metal goes south to `ur`'s pad (3968,6410); that pad is not on the 5-bit
   counter's L3 line** as `ur` had drawn it: three corrections to `trace/ur.txt` (a commit of
   their own, a1c5d8b).
@@ -1033,7 +1033,7 @@ shots and a green hole in the clean shot.
 | S2 | The metal x 3602-3614 of `tl3_w3982` (`tl2`'s track J arm) ends on a pad with a contact (3607,5938). Its poly row, y 5926-5946, runs east under the west rail, `amrw`'s metal and the VCC rail to a second pad with a contact (3954,5938); the poly ends there, and a thin metal runs on east along y 5933-5945 to x 4250, where `tl4` draws it on to the pad (4583,5936) of `tl3_w3982` | `textmap.py 3585 5915 3632 5960 3 --acid` (chip 2's centre is only 9-B, chip 1's B-C; hole x 3600-3615); `3930 5912 3990 5962 3 --acid`; `3616 5916 3948 5960 4 --acid`; `3960 5922 4262 5956 4` |
 | S3 | The metal x 4036-4048 from the pad (4040,5458) (`c4l_l3`) runs south over the row y 5718 and `tla`'s row y 5848 to y 5882, west along y 5866-5882 to x 3904, and south at x 3904-3920 over the rows y 5936 and y 5979 to a pad with a contact (3910,6068). The pad's poly runs west under the VCC rail to x 3797, turns south (x 3797-3817), passes under the horizontal part of the VSS rail's L and ends on a pad with a contact (3801,6286). From that pad a thin metal x 3794-3808 runs south out of the strip: `ur`'s `c4l_l3` | `textmap.py 3890 5856 4060 5896 3`; `3780 6030 3945 6102 3 --acid`; `3770 6096 3850 6262 4 --acid`; `3760 6250 3850 6356 3 --acid`; the crossings `3594 5826 3624 5872 3`, `4028 5826 4058 5866 3`, `3896 5958 3930 6002 3` |
 | S4 | The west rail (VSS) runs on south to y 6244, turns east along y 6198-6244 to x 3934 and goes south as a leg x 3888-3934 out of the strip (`ur`'s `vss` x 3913). The VCC rail runs on south to y 6157, turns east along y 6109-6157 to x 4174 and goes south as a leg x 4126-4174 (`ur`'s `vcc` x 4150). No contact on either | `px.py row 5900 3630 3710 4`, `row 6222 3630 3960 6`, `col 3670 6170 6270 4`, `col 3800 6180 6260 4`, `col 3910 6170 6360 6`, `row 6000 3806 3886 4`, `col 4000 6090 6180 4`, `row 6300 4110 4190 4` (all `metal`); `follow.py 3846 5680 S`; `r11_Ls.png` |
-| S5 | The row y 6317-6337. West piece: `tl2`'s row of `rcs_thin_e` runs on east from x 3533, under the L3 metal and the VSS leg, to a pad with a contact (3973,6329) (pad A); its metal x 3967-3979 runs south out of the strip to `ur`'s pad (3968,6410). Bare ground from x 4004 to x 4064. East piece: a pad with a contact (4083,6327) (pad B), whose thin metal x 4077-4089 runs south out of the strip (`ur`'s `rst_c`) and whose poly runs east under the VCC leg to x 4250, where `tl4` draws it on to the pad (4929,6323) of `rst_c` | `textmap.py 3533 6300 3790 6346 4`; `3812 6300 3970 6348 4 --acid`; `3930 6290 4262 6352 4 --acid`; `3948 6296 4002 6548 3`; `4056 6296 4128 6356 3 --acid` |
+| S5 | The row y 6317-6337. West piece: `tl2`'s row of `r3_hi_zero` runs on east from x 3533, under the L3 metal and the VSS leg, to a pad with a contact (3973,6329) (pad A); its metal x 3967-3979 runs south out of the strip to `ur`'s pad (3968,6410). Bare ground from x 4004 to x 4064. East piece: a pad with a contact (4083,6327) (pad B), whose thin metal x 4077-4089 runs south out of the strip (`ur`'s `rst_c`) and whose poly runs east under the VCC leg to x 4250, where `tl4` draws it on to the pad (4929,6323) of `rst_c` | `textmap.py 3533 6300 3790 6346 4`; `3812 6300 3970 6348 4 --acid`; `3930 6290 4262 6352 4 --acid`; `3948 6296 4002 6548 3`; `4056 6296 4128 6356 3 --acid` |
 
 What follows, in the full extraction (2,342 nets, 4,200 transistors, 0 errors, 0 warnings; four
 nets fewer than before the run; `tools/sameconn.py dc5aba1` lists exactly these four joins and
@@ -1067,7 +1067,7 @@ item drawn):
 - **The 4-bit counter's pass-gate line is the net that clears `tl5`'s latch c**: the gate line of that counter's
   pass gates on `_m` is that net (`tl6`'s join) and is the input of
   `tcw_o3550`. No uncertain item. Its driver was not found by this run: it is the reset copy `rst_c` (`eof` run 99; one name since the refresh of 2026-12-10).
-- **`rcs_thin_e` does not reach the 5-bit counter's L3 line.** Its row ends on pad A, whose metal
+- **`r3_hi_zero` does not reach the 5-bit counter's L3 line.** Its row ends on pad A, whose metal
   runs south to `ur`'s pad with a contact (3968,6410) (seen: `textmap.py 3948 6296 4002 6548 3`:
   one metal x 3967-3979 from pad A over `ur`'s row y 6362-6374 to the pad's centre (3973,6413);
   no metal from there to `ur`'s next pad (3973,6521)). `ur` had that pad on one poly with the
@@ -2346,8 +2346,8 @@ cbd88fb4`: connections identical.
 | `vss` | metal | (3648-3762, 2500) | - | run 19: the supply feed down to the link along y 2596-2648; north of the strip it is `tlb`'s tab (`tlb`'s port `vss` (3707,2500)) |
 | `vss` | metal | (3888-3934, 6350) | - | the west rail's leg, after its turn east along y 6198-6244; on south as `ur`'s `vss` x 3913 |
 | `vcc` | metal | (4126-4174, 6350) | - | the VCC rail's leg, after its turn east along y 6109-6157; on south as `ur`'s `vcc` x 4150 |
-| `rcs_thin_e` | poly | (3533, 6317-6337) | ? | the row y 6327 from `tl2`'s pad (2913,6327) at the south end of thin metal E, on east to pad A (3973,6329) |
-| `rcs_thin_e` | metal | (3967-3979, 6350) | ? | pad A's metal, south out of the strip to `ur`'s pad (3968,6410), whose poly leaves east along y 6402-6422 (seen to x 4256, not drawn) |
+| `r3_hi_zero` | poly | (3533, 6317-6337) | ? | the row y 6327 from `tl2`'s pad (2913,6327) at the south end of thin metal E, on east to pad A (3973,6329) |
+| `r3_hi_zero` | metal | (3967-3979, 6350) | ? | pad A's metal, south out of the strip to `ur`'s pad (3968,6410), whose poly leaves east along y 6402-6422 (seen to x 4256, not drawn) |
 | `rst_c` | metal | (4077-4089, 6350) | ? | pad B's (4083,6327) thin metal, south out of the strip: `ur`'s thin metal, the 4-bit counter's pass-gate line |
 | `rst_c` | poly | (4250, 6316-6336) | ? | pad B's row, east out of the strip: `tl4`'s row to the pad (4929,6323) of `rst_c` (the clear of `tl5`'s latch c) |
 | `tl5_w4937` (`tl2`'s w3722 until the refresh of 2026-11-20) | poly | (3533, 2630-2648) and (4250, 2630-2648) | through | the row y 2639, `tl2`'s stub to `tl4`'s pad (4279,2640) |
@@ -2515,13 +2515,13 @@ cbd88fb4`: connections identical.
     a third chip's metal shot; the source of `rst_ck` (if it is found driving a clock-like enable,
     the reading fits); the simulation.
 
-14. **Pad A's contact (3973,6329), on the row y 6327 of `rcs_thin_e`.** Working assumption: a
+14. **Pad A's contact (3973,6329), on the row y 6327 of `r3_hi_zero`.** Working assumption: a
     contact (drawn firm). In the chip-2 metal shot the centre is dim, 5-8 of 16 (80-140) inside a
     ring of 2-3, where the other pads of this piece have B-D; in chip 1 it is B-D, x 3969-3975,
     y 6326-6329, and the clean shot has a hole x 3969-3981, y 6326-6335 (`textmap.py 3948 6296
     4002 6548 3`). The metal that leaves the pad south is plain in both chips, and a metal that
     ends on a pad makes contact there (trap 14). If it were not a contact, the row of
-    `rcs_thin_e` would end on nothing and `ur`'s pad (3968,6410) would be fed from pad A's metal
+    `r3_hi_zero` would end on nothing and `ur`'s pad (3968,6410) would be fed from pad A's metal
     alone. Pad (3607,5938) is a milder case of the same (chip 2's centre 9-B).
 
 15. **Run 13: what is not seen at the five ties drawn firm** (Logic, "The west column's load ties"). (a) Poly
@@ -3089,7 +3089,7 @@ metal steps west at y ~6665-6700, not at y 6560 as drawn (`l3run.png`); not chan
 in the handoff, with `ur`'s `vcc` line x 3630).
 
 It could not check: where the pad (3968,6410)'s poly goes east of x 4260 (not drawn:
-`rcs_thin_e`'s far end); `ur`'s cells south of y 6700; and a dark mark in the chip-2 metal shot
+`r3_hi_zero`'s far end); `ur`'s cells south of y 6700; and a dark mark in the chip-2 metal shot
 at (3536-3545, 5704-5716), beside S1's pad, which it judged from chip 1 and the clean shot only.
 The last, checked after the round: `tools/t.sh tl3 px.py pt 3540,5710 3540,5760 3540,5680
 acid,acid1b,metal,metal1`: chip-2 metal 52/34/15 at the mark against 152-158/128-131/77-87 beside
@@ -3773,7 +3773,7 @@ Round 25: no findings that change a connection.
 - (Done, run 12: the rows above y 2890.) (Done by `tl4` runs 11-12: the driver of the net with five loads is the clock buffer; the net is `ck_out`.)
 - (Done, run 11: south of the foot, y 5660-6350.) Left from it, all outside the strip: the poly
   that leaves `ur`'s pad (3968,6410) east along y 6402-6422 (seen to x 4256: `urch`'s region),
-  which is where `rcs_thin_e` goes; `tl3_w3982`'s bus line south of y 6350 (the source of
+  which is where `r3_hi_zero` goes; `tl3_w3982`'s bus line south of y 6350 (the source of
   `tl3_w3982`); `rst_c`'s driver. In `ur` (not changed): `sl_l3`'s metal is drawn stepping
   west at y 6560 and is still at x ~3757 at y 6650; `ur`'s `vcc` line x 3630 is drawn from
   y 6330, with no metal there down to y ~6570; the poly that reaches the pad (3757,6410) from the
@@ -3824,9 +3824,9 @@ Round 25: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoff of `busl` run 19, 2026-11-24)
 
-- `rcs_thin_e`: `ur`'s pad (3968,6410)'s poly, "seen to x 4256, not drawn", is drawn end to end by
+- `r3_hi_zero`: `ur`'s pad (3968,6410)'s poly, "seen to x 4256, not drawn", is drawn end to end by
   `busl` (piece `yc`) to a buried-contact box (11703,6556) on a diffusion band at the foot of `amr`'s
-  slices (undrawn; believed where `rcs_thin_e` is driven: every other end of the net is a gate).
+  slices (undrawn; believed where `r3_hi_zero` is driven: every other end of the net is a gate).
 
 ## Corrections (coordinator, from the handoffs of `bd1` run 5, 2026-11-28)
 
@@ -3889,4 +3889,4 @@ Round 25: no findings that change a connection.
 
 - Run 11, the "steps" of `c4l_l3` (y 6674-6698), `rst_c` (y ~6602) and `sl_l3` (y ~6665-6700) are right as measured; each is the counter cell's own
   step, which every row has (`ur` run 3; R44 done for `ur`).
-- Line 3829: `rcs_thin_e`'s driver is traced, NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2).
+- Line 3829: `r3_hi_zero`'s driver is traced, NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2).

@@ -9433,7 +9433,7 @@ run 92, the four joins; `tools/unsure.py --equations`: 1,172 of 1,502 firm).
   `tc2`'s to say; this package does not draw it.
 - **Select A is `tc1_o4020` = NOR(`tc1_g`, `tc1_x1`)** (FIRM; `@alias tc1_o4020 eof_w14566`), the wide driver of
   `tc1`'s column. **Select B is `tc1_m7056`** (`@alias tc1_m7056 eof_w14652` (old name)), which `trace/tc1.txt` aliases to
-  `tc1_o3740` = NOR(`tc1_ns2`, `tc1_x1`) across an uncertain metal of its own (`tc1`'s Ambiguity 20, join J6;
+  `tc1_o3740` = NOR(`r8_b0_q_n`, `tc1_x1`) across an uncertain metal of its own (`tc1`'s Ambiguity 20, join J6;
   DEPENDS). So `eof_w14604` = NOR(`tc1_o3740`, `tc1_o4020`) (DEPENDS: J6 and the NOR's own tie, Ambiguity 296), and
   the VSYNC pin carries `eof_w14477` while `tc1_o4020` is high, `eof_w14149` while `tc1_o3740` is high, NOT
   `tl4_w5068` while neither is. Both selects have `tc1_x1` as an input, so both are low while `tc1_x1` is high
@@ -11263,7 +11263,7 @@ build (five transistors). Full extraction: 2,499 nets, 5,089 transistors, 0 erro
 changes only in that input's name; five new transistors; nothing else differs.
 
 **Merged equation, changed by a name only**: `bc2_w15739` = NOR(`bc2_p15520`, `bc2_w15042`, `bc2_w15216`,
-`busl_x7122`, `eof_w16560`, `tc2_r5718`) (firm; `bc2`'s gate, its fifth input now named for its driver).
+`cur_eq_q_n`, `eof_w16560`, `tc2_r5718`) (firm; `bc2`'s gate, its fifth input now named for its driver).
 
 | Piece | What | What decides it |
 |---|---|---|
@@ -23308,7 +23308,7 @@ these photos, another package's (`cdp2`'s contact (8337,7698)), or waits for the
    wide metal x 5887-5930 that crosses run 99's row y 6361-6379 is undrawn (also in the list after run 81, (g)).
 
 5. **The six inputs of `bc2_w15739`: the two open ones are driven** (run 122): the wire `bc2` called p15781 is `eof_w16560`,
-   `bc2_p15520` = NOT `eof_w15300`. Left: `busl_x7122` and `tc2_r5718`, bus lines whose far ends are `busl`'s and
+   `bc2_p15520` = NOT `eof_w15300`. Left: `cur_eq_q_n` and `tc2_r5718`, bus lines whose far ends are `busl`'s and
    `tc2`'s (neither end read: their glossary rows); what `eof_w16889` and `bc2_w14955` are; the ties of units X
    and Y (Ambiguity 355); the two thin metals over both units (x 8632-8655 and x 8786-8804) are drawn by no
    package there. What the cursor NOR computes wants those and the simulation.
@@ -23371,7 +23371,7 @@ Left by runs 84-85, at coordinates:
   die, or the simulation, would settle these.
 
 Not on the user's list, same method: `tla`'s thin metal E, ten `?M` (x 2907-2921; no equation of the step logic
-depends on it: `tools/unsure.py --names rcs_thin_e`); R67 (run 82's twelve stretches looked at again for a pad);
+depends on it: `tools/unsure.py --names r3_hi_zero`); R67 (run 82's twelve stretches looked at again for a pad);
 the rest of R41's list (`lc2`'s `?M 5037,8150 y8067`, `tl1`'s one, `tl2`'s, `bc2`'s x 9552, `sel`'s x 14347,
 `cdp1`'s lines, `mra`'s L1-L3).
 
@@ -23399,7 +23399,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   third of its rows only); `tools/eof_gamma.py` for a look. Then items 2-4 of the user's list: the counter cell's `?` items in `mra` (its own prefix; the scan line
   counter's `sl#_nx_g` = NOR(`sl#_nx_n`, `sl_l3`) now depend on them alone), `rc_eq_r7`'s source, `bd1`'s latch of the
   R0 match as a re-read. Not on the user's list, same method: `tla`'s thin metal E, ten `?M` (x 2907-2921; no
-  equation of the step logic depends on it: `tools/unsure.py --names rcs_thin_e`). For the coordinator's refresh: the
+  equation of the step logic depends on it: `tools/unsure.py --names r3_hi_zero`). For the coordinator's refresh: the
   names thin metal W's lower label (thin_w), the inverter's output label (u3288_n) (now firmly `sl_l3`) and the gate `tla` called iso2958 (now firmly `rcs_b1`) can be merged;
   the comments beside the twenty lines in `trace/tla.txt` and `notes/blocks/tla.md`'s text on W and on the foot
   still describe them as uncertain (the run added a dated comment block above each group and changed nothing else).

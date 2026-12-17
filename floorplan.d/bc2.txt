@@ -5,7 +5,7 @@
 9640,15805:10030,15945  logic  inverter (centre block, east rail) | bc2_e15864 = NOT eof_w17000, a wire that comes up a thin metal from the south
 9140,14940:9640,15170  logic  NOR (centre block, west rail, unit 1) | bc2_w15042 = NOR(lc2_w9079, lc3_e9756): two wires from the left-centre strips by bus lines y 14611 and y 14655
 9210,15140:9640,15330  logic  NOR (centre block, west rail, unit 2) | bc2_w15216 = NOR(lc2_w9125, bc2_e14955)
-9210,15370:9640,15840  logic  six-input NOR (centre block, under the west rail) | bc2_w15739 = NOR of the two units above it, two bus lines (tc2_r5718, busl_x7122) and two rows from the west
+9210,15370:9640,15840  logic  six-input NOR (centre block, under the west rail) | bc2_w15739 = NOR of the two units above it, two bus lines (tc2_r5718, cur_eq_q_n) and two rows from the west
 9250,15895:9700,16140  logic  AND-OR-INVERT (centre block, under the west rail) | bc2_w16035 = NOT(bc2_p16067 OR (bc2_w15739 AND eof_w16040))
 9400,15840:9700,15945  logic  inverter (centre block, east of the west rail) | bc2_w15915 = NOT bc2_w15739 (tie uncertain)
 9210,16085:9640,16335  logic  latch half (centre block, west rail) | bc2_p16067 = NOT(bc2_w16035 OR lc2_w8907 OR (eof_w16040 AND bc2_w15915)), cross-coupled with bc2_w16035 (tie uncertain)

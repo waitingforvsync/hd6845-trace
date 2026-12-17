@@ -584,7 +584,7 @@ in the clean, metal and chip-2 stripped shots, 5x; `b_c`, `b_a`: y 15590-15830; 
 
 ### Piece `w3`: the NOR (7 transistors, no uncertain item)
 
-    bc2_w15739 = NOR(bc2_p15520, busl_x7122, tc2_r5718, bc2_w15216, eof_w16560, bc2_w15042)
+    bc2_w15739 = NOR(bc2_p15520, cur_eq_q_n, tc2_r5718, bc2_w15216, eof_w16560, bc2_w15042)
 
 - **Under the rail** (x 9463-9513; the clean shot is reliable there: `tools/bd2_umap.py 9440 15330 9580 15560 4 5`,
   `... 15560 ... 15750 4 4`, `... 15750 9660 15990 4 5`): one diffusion column x 9462-9506 from y 15382 to
@@ -625,7 +625,7 @@ in the clean, metal and chip-2 stripped shots, 5x; `b_c`, `b_a`: y 15590-15830; 
   15781`):
   1. y 15422-15440: a poly row from the west along y 15511-15530 (port at x 9160, placeholder `bc2_p15520`) to
      x 9320, north on x 9300-9320, east. It ends 20 px short of gate 2's pad (9357,15522).
-  2. y 15482-15499: `busl_x7122`: bus line y 14481's leg x 9357 ends on the pad (9357,15522); its row east to
+  2. y 15482-15499: `cur_eq_q_n`: bus line y 14481's leg x 9357 ends on the pad (9357,15522); its row east to
      x 9440, north on x 9412-9440, east.
   3. y 15552-15570: `tc2_r5718`: bus line y 14524's leg x 9270 ends on the pad (9270,15566); its row east.
   4. y 15612-15628: `bc2_w15216`: the second unit's output column x 9222-9240 runs on south to a pad
@@ -642,7 +642,7 @@ in the clean, metal and chip-2 stripped shots, 5x; `b_c`, `b_a`: y 15590-15830; 
 
 Built like the others (`tools/tl5_tracks.py h 14524 7540 9380`, `h 14481 ...`, `rows row ...`, `v 9270 14515
 15575`, `v 9357 14472 15535`; `padc` on each pad): y 14524 is `busl`'s `tc2_r5718` (pads (7837,14524),
-(8294,14524), (8641,14525); corner x 9270; south to the pad (9270,15566)); y 14481 is `busl_x7122` (pads
+(8294,14524), (8641,14525); corner x 9270; south to the pad (9270,15566)); y 14481 is `cur_eq_q_n` (pads
 (7794,14481), (8250,14481), (8597,14481); corner x 9357; south to the pad (9357,15522)). Nine of the 13 lines
 are now drawn end to end.
 
@@ -1756,7 +1756,7 @@ Round 18: no findings that change a connection.
   `eof_w17000`, firm since run 128.
 - **The wire `bc2` called p15781 is one net with `eof_w16560`, and `bc2_p15520` = NOT `eof_w15300`** (run 122; `ports.d/bc2.txt`,
   "poly row from the west": both rows meet `eof`'s ports at x 9160). The six-input NOR reads `bc2_w15739` =
-  NOR(`bc2_p15520`, `bc2_w15042`, `bc2_w15216`, `busl_x7122`, `eof_w16560`, `tc2_r5718`) (firm).
+  NOR(`bc2_p15520`, `bc2_w15042`, `bc2_w15216`, `cur_eq_q_n`, `eof_w16560`, `tc2_r5718`) (firm).
 - `bc2_e15343`'s load at its south end is `eof`'s NOR `eof_w17427` = NOR(`eof_w17290`, `bc2_e15343`) (run 115).
 - From review round 129 (run 109), **not edited here, to be read at the master's own place**: (1) the
   `?D 9438,16096:9462,16108` (the west strip's join to land 6) reads present in the copy 607 px south in three
@@ -1769,5 +1769,5 @@ Round 18: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- `busl_x7122`, an input of the NOR `bc2_w15739`, is the latched cursor match, active low (`cdp3`, 2026-12-17; marked only under one rail, AMB-046);
+- `cur_eq_q_n`, an input of the NOR `bc2_w15739`, is the latched cursor match, active low (`cdp3`, 2026-12-17; marked only under one rail, AMB-046);
   `lc2_w9125` on `bc2_w15216` is the ripple counter's fourth or fifth output, chosen by R10's bit 5, and `lc3_e9756` (the inverter `bc2_e14955`) R10's bit 6 (`cdp2`).

@@ -12,7 +12,7 @@ this block (x 7600-8340 is random logic and belongs to tc1 / tc2).
 Everything seen in the region is drawn and extracts without an error (2026-12-17): R8 (row A), R9's
 comparator (row B), R9 (row C), the channels and the bus lines, and since the run of 2026-12-17 **rows D
 and E, R11's comparator** (70 transistors), and the two gates of the slice-0 column on R8's bits 0 and 1
-(5 transistors: `tc1_ns2`, `tc1_w1`). The block has no uncertain item left; what is not certain in
+(5 transistors: `r8_b0_q_n`, `tc1_w1`). The block has no uncertain item left; what is not certain in
 geometry only is under Ambiguities. Other blocks' drawings inside the region: `shm` (slice 0, y 3770-4280),
 `eof` (slice 0, y 4700-4880), `cdp2`, `rde` and `wrs` (the wires through rows D and E and down the east edge).
 
@@ -283,8 +283,8 @@ have to be followed east.
 | `r8_b6_q` | P | 9872,2950 (pad with metal contact at 9865,2940 just above) | out | row A bit, slice 3 |
 | `r8_b1_q` | M | 10275,2950 going up | out | row A bit, slice 4 |
 | `r8_b0_q` | P | 10665,2950 (pad with metal contact at 10655,2940 just above) | out | row A bit, slice 5 |
-| `tc1_ns2` | P | 8290,3570 going west to `tc1`'s row (8250,3567) | out | NOT `r8_b0_q`, piece `g0` |
-| `tc1_w1` | P | 8290,3701 going west to `tc1`'s row (8250,3701) | out | NOR(`tc1_ns2`, `r8_b1_q`), piece `g0` |
+| `r8_b0_q_n` | P | 8290,3570 going west to `tc1`'s row (8250,3567) | out | NOT `r8_b0_q`, piece `g0` |
+| `tc1_w1` | P | 8290,3701 going west to `tc1`'s row (8250,3701) | out | NOR(`r8_b0_q_n`, `r8_b1_q`), piece `g0` |
 | `cdp2_w7128` | D | 9040,5168-5186, joined to `cdp2`'s piece | out | R11's comparator, its output line |
 | `vss` | P | 8750-8765,5465-5484, joined to `cdp2`'s wire | in | the chain input of R11's comparator |
 | `wr_r8` | P | 10850,3311 going east; contact (10890,3308) to metal south at x 10894, shifting to x 10937 at y 4420-4440; that line is at x 10937 at y 5700 | in | row A write line. Not followed to its strobe |
@@ -372,7 +372,7 @@ have to be followed east.
   looked at and are field). East of the last rail three metals (x 10808, 10850, 10894) pass; they are other blocks'.
 - **Floating metals**: m3 and m6 of the register cell (Ambiguities 1), and the three pieces on track b of
   slices s3-s5 in rows D and E (`cdp1_s3_mfloat`..`cdp1_s5_mfloat`). None would change the logic.
-- The wires `tc1_ns2` and `tc1_w1` go on in `tc1`; their use is in its notes.
+- The wires `r8_b0_q_n` and `tc1_w1` go on in `tc1`; their use is in its notes.
 
 ## Method notes for whoever continues
 
@@ -447,8 +447,8 @@ It was "load only" in the extraction before. By the same reasoning as for R10's 
 
 | Gate | Where | Equation |
 |---|---|---|
-| g1 | VSS contact (8435,3492), gate y 3515-3539, output band y 3547-3570, load plate (8534-8588, 3522-3592), VCC (8616,3543) | `tc1_ns2` = NOT `r8_b0_q` |
-| g2 | a column x 8367-8405, y 3622-3779 with VSS at both ends (contacts (8436,3617) and `shm`'s (8432,3800)), gates y 3645-3667 and y 3731-3755, output between them on the band y 3692-3713, load plate (8534-8588, 3673-3768), VCC (8616,3715) | `tc1_w1` = NOR(`tc1_ns2`, `r8_b1_q`) = `r8_b0_q` AND NOT `r8_b1_q` |
+| g1 | VSS contact (8435,3492), gate y 3515-3539, output band y 3547-3570, load plate (8534-8588, 3522-3592), VCC (8616,3543) | `r8_b0_q_n` = NOT `r8_b0_q` |
+| g2 | a column x 8367-8405, y 3622-3779 with VSS at both ends (contacts (8436,3617) and `shm`'s (8432,3800)), gates y 3645-3667 and y 3731-3755, output between them on the band y 3692-3713, load plate (8534-8588, 3673-3768), VCC (8616,3715) | `tc1_w1` = NOR(`r8_b0_q_n`, `r8_b1_q`) = `r8_b0_q` AND NOT `r8_b1_q` |
 
 So `tc1_w1` is high in interlace mode 1 (interlace sync only), as `ras_shift` is in mode 3 (interlace sync and
 video). g1's output box (8354-8391, 3551-3588) takes the poly that goes west to `tc1`'s row y 3567 and, from x 8308,
@@ -490,7 +490,7 @@ two fresh agents started together on commit 3092667a), and the items of the olde
 
 **Round 1 (full review, west half: slices s3, s4, the line's west end, `db_b7`'s jog; piece `g0` and `shm`'s gates), 2026-12-17.**
 Told to suspect: copies differing from the master, the jog, the line's join to `cdp2`'s piece, s4's t input, contacts of the thin
-metals x 8314 and x 8509, `tc1_ns2`'s corner, the four north-edge ties. Checked by views at 2.3-5.5x in four or five shots,
+metals x 8314 and x 8509, `r8_b0_q_n`'s corner, the four north-edge ties. Checked by views at 2.3-5.5x in four or five shots,
 correlation, profiles, the full extraction. One finding, geometry only: `shm`'s output bands were drawn 3-10 px too far north at the
 loads (NAND: drawn from y 3888, edges y 3897 and 3927 under the plate). Confirmed by my own profiles at x 8497 and 8560 in `metal`
 and `acid` and fixed in `trace/shm.txt`: all five loads of the column now extract at W 30.

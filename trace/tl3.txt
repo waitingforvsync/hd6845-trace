@@ -1219,7 +1219,7 @@ M 3846,5655 y6157 w=45
 M 3824,6133 x4174 w=48
 M 4150,6109 y6350 w=48
 N M 4000,6133 vcc
-# ---- S5: the row y 6317-6337. West piece: tl2's row of rcs_thin_e (P 2925,6327 x3533) on east,
+# ---- S5: the row y 6317-6337. West piece: tl2's row of r3_hi_zero (P 2925,6327 x3533) on east,
 # under the L3 metal and the VSS leg (no hole), to a pad with a contact (3973,6329); its metal
 # x 3967-3979 runs south out of the strip to ur's pad (3968,6410). Bare ground from x 4004 to
 # x 4064 (no edge line in either metal shot, field in both stripped shots). East piece: a pad with
@@ -1232,7 +1232,7 @@ P 3533,6317:3966,6337
 P 3960,6308:3996,6344
 C 3973,6329 s=20x20
 M 3973,6320 y6350 w=13
-N P 3740,6327 rcs_thin_e
+N P 3740,6327 r3_hi_zero
 P 4069,6306:4107,6343
 C 4083,6327 s=20x20
 M 4083,6319 y6350 w=13

@@ -34,7 +34,7 @@ vss           M  9463-9513,16335  -    the W rail, on south
 bc2_p15520    P  9160,15520    in   gate 1 of bc2_w15739: poly row from the west
 eof_w16560    P  9160,15781    in   gate 5 of bc2_w15739: poly row from the west, lengthwise under bc2_w15042's metal
 tc2_r5718     P  7550,14524    in   bus line y 14524: busl's poly row (its port at the same place), to gate 3 of bc2_w15739
-busl_x7122    P  7550,14480    in   bus line y 14481: busl's poly row (its port at the same place), to gate 2 of bc2_w15739
+cur_eq_q_n    P  7550,14480    in   bus line y 14481: busl's poly row (its port at the same place), to gate 2 of bc2_w15739
 # run 7, piece w5
 eof_w16040    M  9312,16250    in   thin metal x 9312 from the south (follower: from (9552,17868)): gate D of the gate bc2_p16067 at its pad (9313,16215), gate B of bc2_w16035 at its north end
 bc2_w16035    P  9345,16345    out  second exit: the poly row y 16336-16354 east from the pad (9270,16345)

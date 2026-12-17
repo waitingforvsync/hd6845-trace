@@ -609,7 +609,7 @@ C 7878,9297
 # cache/scratch/refresh/h_k_a.png): the metal does not come from channel B. There is no metal at
 # x 7835 between y 8880 and y 9160 (only the poly rows of the field); the metal starts at the contact
 # (7833,9165). The poly row y 8864 and its contact pad (7834,8862) are another net, busl's
-# busl_x7122 (its row is drawn to x 7592, uncertain west of there under the wide rail: busl's
+# cur_eq_q_n (its row is drawn to x 7592, uncertain west of there under the wide rail: busl's
 # Ambiguity 17). That pad's metal goes NORTH to the pad (7834,8647), below. Re-read 2026-12-17:
 # salmon poly between two unbroken edges from x 7610 to the pad, a round green hole at (7836,8862).
 P 7592,8864 x7848 w=18
@@ -831,7 +831,7 @@ D 7530,8750:7550,8764                 # neck west from the node
 D 7497,8750:7535,8790
 B 7495,8762:7533,8792
 P 7400,8768:7522,8790                 # poly row west onto the pad (7400,8778): U1's input net clk_lc
-# busl_x7122's metal on north of the stub (run of 2026-11-21): from the pad (7835,8862) it runs north on
+# cur_eq_q_n's metal on north of the stub (run of 2026-11-21): from the pad (7835,8862) it runs north on
 # x 7835 over U1's second row (no contact) to its end on a pad (7834,8647) (65 px south of cdp3_w8063's pad
 # (7838,8582): two metals end to end, bare ground between). The pad's poly row runs east (y 8637-8658) under
 # the x 7880 metal (no contact) toward the box (7935,8648) of the gate cluster beside row A (AMB-047): drawn to
@@ -847,7 +847,7 @@ P 7834,8647 x7905 w=20
 # The build of tl4's latch at (4646-4961, 3217-3757) and of tl1's units, offset 3254,5053. With ck = cdp3_w8063:
 #   cur_eq     = NOT cur_eq_n                              (unit a: one pull-down, load L1)
 #   cur_eq_q   = NOT(cur_eq_n AND ck OR rst_b OR Q)        (unit b: load L2)
-#   Q = busl_x7122 = NOT(cur_eq_q OR ck AND cur_eq)      (unit c: load L3)
+#   Q = cur_eq_q_n = NOT(cur_eq_q OR ck AND cur_eq)      (unit c: load L3)
 # The metal x 7942 carries cur_eq from unit a's pad to unit c's pad over two buried-contact boxes, with no
 # contact on either (five shots against the metal's two end pads: notes).
 # --- supplies
@@ -904,8 +904,8 @@ N M 8121,8530 cur_eq_q
 P 8104,8643:8145,8681
 C 8121,8664
 # --- unit c
-P 7842,8647 x7951 w=20                # busl_x7122's row on into the box
-N P 7900,8647 busl_x7122
+P 7842,8647 x7951 w=20                # cur_eq_q_n's row on into the box
+N P 7900,8647 cur_eq_q_n
 D 7930,8636:7970,8665                 # box with the buried contact
 B 7926,8632:7959,8666
 D 7942,8660:8012,8724                 # two gates in series on the west side: ck,

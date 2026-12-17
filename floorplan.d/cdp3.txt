@@ -12,5 +12,5 @@
 7296,8062:7860,8800  route  U1's clock wires | input by a metal x 7316 and a poly column to a pad (7400,8778); output by a metal x 7837 to pads (7836,8430) and (7838,8582)
 7475,8640:7780,8850   logic  clock inverter (NOT ck_out) | a wide inverter of ck_out under the VSS rail and the VCC metal; its output is the enable of lc2's latch C (by a staircase line) and the input of U1
 6450,8292:7420,8790   route  NOT ck_out to lc2's latch C | the staircase line from the clock inverter's pad (7400,8778) west and north to lc2's metal at (6450,8301)
-7780,8240:8260,8830  logic  cursor match latch | cur_eq_n and its inverse into a cross-coupled pair open while ck_out is high, cleared by rst_b; its active-low output busl_x7122 leaves by the row y 8647 and a metal x 7835 for the cursor's six-input NOR in the bottom-centre logic
-7815,8800:7860,8880  route  busl_x7122, the latched cursor match | from the latch by a thin metal south to a pad on the row y 8863 of the left bus field
+7780,8240:8260,8830  logic  cursor match latch | cur_eq_n and its inverse into a cross-coupled pair open while ck_out is high, cleared by rst_b; its active-low output cur_eq_q_n leaves by the row y 8647 and a metal x 7835 for the cursor's six-input NOR in the bottom-centre logic
+7815,8800:7860,8880  route  cur_eq_q_n, the latched cursor match | from the latch by a thin metal south to a pad on the row y 8863 of the left bus field

@@ -7,7 +7,7 @@ db_b1    M      10019-10037,7556     in   the bit line of column c6 onto cdp2's 
 db_b0    M      10410-10428,7556     in   the bit line of column c7 onto cdp2's bus-line metal (cdp2_c_s7_bus): one net (alias)
 clk_lc     M      6450,8292-8310   out  the staircase line from the clock inverter's pad (7400,8778) onto lc2's metal B (latch C's enable): one net
 ck_out        P      7475,8722-8745   in   the poly of eofw's corner pad (7446,8732): the gate of the clock inverter
-busl_x7122    P      7592,8853-8875   out  the cursor match latch's output (active low): the row y 8864 from the pad (7834,8862), onto busl's row under the wide rail
+cur_eq_q_n    P      7592,8853-8875   out  the cursor match latch's output (active low): the row y 8864 from the pad (7834,8862), onto busl's row under the wide rail
 rst_b         P      7900,8505-8525   in   eof's row from the pad (7878,8315): a gate of the cursor match latch beside row A
 db_b6         M      8066-8086,7825   in   c1's bit line (cdp3_bl_c1) onto cdp2's bus-line metal: one net (alias)
 db_b7         M      9291,5070        in   cdp1's pad of db_b7: from here the bus line runs round the west logic to c0's bit line (db_b7)

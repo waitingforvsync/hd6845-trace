@@ -61,7 +61,7 @@ metal W over them (R41, y 3020-3540).** The two uncertain ties are as drawn in t
 the top unit's (a box under thin W at (2685-2710, 3052-3076), open to the node's strip on its south side, the
 plate's band on its north edge), so **`sl_l3` = NOT `rcs_u3288` is firm**, and the inverter's (**a box on the
 plate's bottom edge**, x 2712-2748, y 3250-3277, with a tongue of the tail into it from the west: the build of runs
-6 and 7 upside down), so **`tla_w3505` = NOT `rcs_thin_e` is firm**. The selector's load is as drawn (it is 35/37,
+6 and 7 upside down), so **`tla_w3505` = NOT `r3_hi_zero` is firm**. The selector's load is as drawn (it is 35/37,
 was drawn 43/42) and its diffusion is one piece through the gap between R1 and thin W. Thin W is uncertain (`?M`) at
 four places. No connection changed. See "Run 8" at the end.
 
@@ -104,8 +104,8 @@ over `tl1`'s third latch (four more uncertain stretches) to a pad with a contact
 860 px east into the piece `ur` draws to the top of the scan line counter's L3 line: **`sl_l3` = NOT `rcs_u3288`,
 through W's uncertain stretches only**. `c4l3_co`'s thin metal ends 20 px south of `tl2`'s piece on a pad, a poly row
 and a second thin metal lead to a pad whose poly lands on the carry blob of the 4-bit counter's top row: **`c4l3_co`
-is `c4l3_co`, with no uncertain item, so the selector is `tla_w3417` = NOT((`rcs_thin_e` AND `c4l3_co`) OR (NOT
-`rcs_thin_e` AND `amr_eq_r3`))**. See "Run 13" at the end.
+is `c4l3_co`, with no uncertain item, so the selector is `tla_w3417` = NOT((`r3_hi_zero` AND `c4l3_co`) OR (NOT
+`r3_hi_zero` AND `amr_eq_r3`))**. See "Run 13" at the end.
 
 **Run 14 (2026-11-29): the outlines "seen in passing" in runs 4-8 are measured, and the supply metal at the foot of
 the cluster's rails is drawn.** Of the outlines, three are changed (thin metal E is 14 wide, not 20; the arm of
@@ -125,8 +125,8 @@ b1         = NOR(x1, a2, rcs_u3425)      east column; third pull-down west of th
 rcs_u3425  = NOR(rcs_bc3460, rcs_b1) inverter; its output goes by a strap to b1's third gate. rcs_b1 is a
                                          gate poly with no connection found (2958,3481): see "The west column" below
                                          (run 5: its feed is believed to be rcs_b1's load plate: NOR(rcs_bc3460, rcs_b1))
-tla_w3417  = NOT(rcs_thin_e AND c4l3_co OR tla_w3505 AND amr_eq_r3)   west column, selector (2626,3418)
-tla_w3505  = NOT rcs_thin_e              west column, rail gate under R1               (2626,3243)
+tla_w3417  = NOT(r3_hi_zero AND c4l3_co OR tla_w3505 AND amr_eq_r3)   west column, selector (2626,3418)
+tla_w3505  = NOT r3_hi_zero              west column, rail gate under R1               (2626,3243)
 sl_l3 = NOT rcs_u3288              west column, top unit: rail gate with a strong load; drives thin metal W (2626,3112)
 rcs_bc3460 = NOR(e3, e4)                 a second copy of in3's function               (3046,3892)
 rcs_cond_n = NOR(in2, in3)               "m2": the step condition inverted              (3046,4765)
@@ -324,14 +324,14 @@ one diffusion x 2558-2693, y 3300-3535. Four poly lines from the west cross all 
 (W/L 135/22 each); the part between the second and the third (y 3388-3449) is the node:
 
 ```
-VSS (2620,3277) - gate rcs_thin_e (y 3319-3343) - gate c4l3_co (y 3364-3387) - NODE
+VSS (2620,3277) - gate r3_hi_zero (y 3319-3343) - gate c4l3_co (y 3364-3387) - NODE
                 - gate amr_eq_r3 (y 3451-3473) - gate tla_w3505 (y 3494-3515) - VSS (2612,3550)
 
-tla_w3417 = NOT( rcs_thin_e AND c4l3_co  OR  tla_w3505 AND amr_eq_r3 )      firm
-tla_w3505 = NOT rcs_thin_e                                                    firm since run 8 (was marked: load tie)
+tla_w3417 = NOT( r3_hi_zero AND c4l3_co  OR  tla_w3505 AND amr_eq_r3 )      firm
+tla_w3505 = NOT r3_hi_zero                                                    firm since run 8 (was marked: load tie)
 ```
 
-So the unit is an inverting **two-way selector**: while `rcs_thin_e` is high the output is
+So the unit is an inverting **two-way selector**: while `r3_hi_zero` is high the output is
 NOT `c4l3_co`, while it is low NOT `amr_eq_r3`.
 
 - Between the gates of each pair there is plain diffusion only (no contact, three shots).
@@ -360,7 +360,7 @@ The four gate lines:
 
 | Gate | Line | Followed to |
 |---|---|---|
-| 1, y 3331 | `rcs_thin_e` | pad contact (2326,3333) at the bottom of a metal x 2326 (y 2754-3347). The same metal has a contact (2326,3243) on the pad of the inverter's gate poly, and its top contact (2326,2768) is on a poly that runs east along y 2759-2777 to a pad with a contact (2695,2768). From there a thin metal goes south at x 2688-2705 and at y 2975-2997 turns east: **it is thin metal E** (one bright L at 4x; the earlier trace began E at x 2740 and said it came from the west). So thin E's north end is these two gates. Its driver is not found: thin E runs south over the east loads to about y 6036 (follow.py; contact candidate (2912,5983)), into the small cluster below |
+| 1, y 3331 | `r3_hi_zero` | pad contact (2326,3333) at the bottom of a metal x 2326 (y 2754-3347). The same metal has a contact (2326,3243) on the pad of the inverter's gate poly, and its top contact (2326,2768) is on a poly that runs east along y 2759-2777 to a pad with a contact (2695,2768). From there a thin metal goes south at x 2688-2705 and at y 2975-2997 turns east: **it is thin metal E** (one bright L at 4x; the earlier trace began E at x 2740 and said it came from the west). So thin E's north end is these two gates. Its driver is not found: thin E runs south over the east loads to about y 6036 (follow.py; contact candidate (2912,5983)), into the small cluster below |
 | 2, y 3376 | `c4l3_co` | pad contact (2239,3376); metal west to x 2199 and south to a contact (2199,5502); poly east along y 5492-5508, straight under R1 and R2 (3.5x, 5.6x), to a pad with a contact (2870,5502); metal south at x 2865-2877 to about y 5977 (follow.py; that end not looked at): from the small cluster below |
 | 3, y 3462 | `amr_eq_r3` | pad contact (2239,3463); metal x 2239 south to a contact (2239,5632) on the pad of a poly that leaves east along y 5622-5642 (seen to x 3450 at 1.45x, drawn only at the pad). **Believed** to be the vertical sync width match `amr_eq_r3`: an unmerged branch follows that line here from `amr`. Not joined on this branch, so the name is a place name |
 | 4, y 3505 | `tla_w3505` | pad contact (2283,3506) at the bottom of a metal x 2283 (y 3188-3518); its top contact (2283,3202) is on the output poly of the inverter |
@@ -756,7 +756,7 @@ in `cache/scratch/tla/review-8/`; the brief is `cache/scratch/tla/brief-8.txt`).
   shows the poly band at YT+6 to YT+18 as at the other four, and the plate's east edge line is there at y 4796 in
   both metal shots. **Confirmed** (`px.py col 2904 4794 4832 3 metal1,metal,acid`: red over green by 31-66 at
   y 4812-4824, red equal to green at y 4794-4800). Ambiguity 3 is answered; nothing redrawn.
-- Finding 3, **a record only**: `ports.d/tla.txt` had no line for `rcs_thin_e` at (2914,5400), where this file's
+- Finding 3, **a record only**: `ports.d/tla.txt` had no line for `r3_hi_zero` at (2914,5400), where this file's
   metal ends and `tl2`'s `M 2913,5395` takes it on. **Confirmed**; the line is added (direction `?`) and is in
   "Ports of run 6" below. The wire is not redrawn.
 - Checked and found correct, at 5-8x in four shots and by `px.py`, `textmap.py`, `opendiff.py`, the extraction:
@@ -1236,7 +1236,7 @@ Each is in the named block's notes in full; the trace fixes are on main.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
-- `rcs_thin_e`'s south end: its row y 6327 ends on the pad (3973,6329), whose metal goes south to `ur`'s
+- `r3_hi_zero`'s south end: its row y 6327 ends on the pad (3973,6329), whose metal goes south to `ur`'s
   pad (3968,6410) and a poly east along y 6402-6422 (`tl3` run 11; not `sl_l3`).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, fourth batch)
@@ -1555,7 +1555,7 @@ warnings.
 | step gate, (2964,5010) | `rcs_in2` | 52/19 | 69/19 | the same box |
 | step gate, (3004,5065) | `rcs_in3` | 38/20 | 70/20 | a second part east of R3 (R23) |
 | `rcs_w2`, (2626,5066) | `rcs_c1` | 54/18 | 44/18 | the box's east edge is 12 px inside R1's edge line |
-| `tla_w3505`, (2626,3243) | `rcs_thin_e` | 57/18 | 44/18 | the same |
+| `tla_w3505`, (2626,3243) | `r3_hi_zero` | 57/18 | 44/18 | the same |
 | `clk_tl`'s driver, (2615,7908) | `ck_out` | 52/24 | 66/24 | a second part west of its rail (R23); east edge as `rcs_w2`'s |
 
 ### The rails' own edge lines
@@ -1854,7 +1854,7 @@ tab's top as drawn: 3158, 3331, 4631, 4806, 5240) and `mat.py` the matrices, bot
 **Result.** No connection changed (`tools/sameconn.py b2b4a85b`: connections identical, package alone and every
 trace file). One load redrawn: `rcs_bc3460`'s (27/50, was 27/55). Ten stretches of thin metal E are `?M`. Full
 extraction 2,546 nets, 4,931 transistors, 0 errors, 0 warnings; `tools/unsure.py --equations`: 1,002 of 1,464 firm,
-as before; 1,245 uncertain items (ten more, the `?M`); `tools/unsure.py` lists `rcs_thin_e` as joined only
+as before; 1,245 uncertain items (ten more, the `?M`); `tools/unsure.py` lists `r3_hi_zero` as joined only
 through uncertain items (Ambiguity 2).
 Review round 8 (full): no finding that changes a connection; one `?M` lengthened and a port line added
 (`tools/sameconn.py e405a349`: connections identical, package alone and every trace file).
@@ -1958,7 +1958,7 @@ bars round a half-bright centre, lie at ten places, now drawn `?M` (the metal be
 At none of them is there a pad, a widening of the metal or a green hole in the clean shot (the box centres are
 tan: 199-213/150-179), and a contact on any tie box would short that gate's output to the select line. The reading
 stays "one metal that passes over"; the photos do not show it there. Over `rcs_bc3460`'s tongue and island E is
-not dark (8 px at y 3835-3842 only). The label `rcs_thin_e` moved from y 5000 (now inside a `?M`) to y 5100, and
+not dark (8 px at y 3835-3842 only). The label `r3_hi_zero` moved from y 5000 (now inside a `?M`) to y 5100, and
 the north piece carries the name too (`N M 2800,2986`), so that `tools/unsure.py` lists the join and the
 selector's equation keeps its form without the uncertain items.
 
@@ -1966,7 +1966,7 @@ selector's equation keeps its form without the uncertain items.
 
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
-| `rcs_thin_e` | M | (2914,5400) | ? | thin metal E, the south end of this file's drawn length; `tl2` draws it on (`M 2913,5395 y6334`) to the pad (2913,6327). Every end in this file is a gate |
+| `r3_hi_zero` | M | (2914,5400) | ? | thin metal E, the south end of this file's drawn length; `tl2` draws it on (`M 2913,5395 y6334`) to the pad (2913,6327). Every end in this file is a gate |
 
 ### Ambiguities of run 6
 
@@ -1978,7 +1978,7 @@ selector's equation keeps its form without the uncertain items.
 2. **Thin metal E at ten places** (`?M`; AMB-032 and AMB-033 are the same question on `tl3`'s two thin metals):
    that it is one metal without a contact from its north end (the selector's gates, by the metal x 2696, the poly
    y 2768 and the metal x 2326) to `tl2`'s piece south of y 5400 is believed, not seen. `tools/unsure.py` lists
-   `rcs_thin_e` as three pieces joined only through uncertain items (the north piece; the piece y 5033-5231; and the
+   `r3_hi_zero` as three pieces joined only through uncertain items (the north piece; the piece y 5033-5231; and the
    south end with `tl2`'s, `tl3`'s and `busl`'s stretches of the wire). What rests on it: that the selector
    `tla_w3417`'s select and the gate of `tla_w3505` are the wire `busl` followed to the far side of the die
    (`notes/operation.md`). What would settle it: nothing more in these photos; a contact would show a pad.
@@ -2181,7 +2181,7 @@ trace file). Two ties lost their `?` (five uncertain items fewer), four stretche
 (the VCC box beside the selector's load has two contacts, not one; `tools/sameconn.py b815f896`: connections
 identical, package alone and every trace file). Full extraction 2,546 nets, 4,931 transistors, 0 errors, 0 warnings;
 `tools/unsure.py --equations`: **1,005 of 1,464 firm (was 1,003): `sl_l3` = NOT `rcs_u3288` and `tla_w3505` =
-NOT `rcs_thin_e` are firm**; `tla_w3417`'s equation was firm and stays so. `tools/unsure.py` lists `sl_l3` as
+NOT `r3_hi_zero` are firm**; `tla_w3417`'s equation was firm and stays so. `tools/unsure.py` lists `sl_l3` as
 two pieces joined only through uncertain items (the inverter's node, and thin W south of y 3527).
 
 ### Piece `tu`: the top unit's tie (traced; as drawn, now firm)
@@ -2261,7 +2261,7 @@ matrices over x 2679-2763, y 3223-3292):
 So this is the build of `rcs_bc3460`'s and the step gate's ties (a box on an edge of the plate, a tongue of the
 node's diffusion into it from the side) upside down: the box hangs below the plate. Not seen: poly through the
 10-12 px of dark between the band (to y 3247) and the box's centre (from y 3260). Drawn firm: the tail, the tongue,
-the plate's poly down into the box, the box. `tla_w3505` = NOT `rcs_thin_e` is firm.
+the plate's poly down into the box, the box. `tla_w3505` = NOT `r3_hi_zero` is firm.
 
 ### Piece `sel`: the selector's load (as drawn; outlines corrected)
 
@@ -2348,7 +2348,7 @@ stopped in 2026-11-17, not a port: Not done.)
    settle the first.
 4. The node's strip of the top unit under W: 11 or 17 px tall (above). Geometry. Review round 10 read the same
    (tan at y 3078-3086 only, joined to the strip east of W); not redrawn.
-5. The 4 px between the end of the selector's gate 1 (`rcs_thin_e`) and the frame of the selector's box at
+5. The 4 px between the end of the selector's gate 1 (`r3_hi_zero`) and the frame of the selector's box at
    y 3339-3343, x 2708-2714: the reviewer saw green field at y 3329-3337 and could not check the last 4 px. Read
    as no join (a line at x 2712-2718 lies between; a join would tie the select line to the selector's output).
 
@@ -3097,7 +3097,7 @@ no transistor. Full extraction 2,543 nets (two fewer), 4,931 transistors, 0 erro
 `sl_l3`'s now, in five pieces); `tools/unsure.py --equations`: 1,004 of 1,464 firm (was 1,005: the inverter's own
 equation is unchanged and has no uncertain item, but it carries the name `sl_l3` now, which reaches it only through
 W's `?M`, so the tool lists `sl_l3` = NOT `rcs_u3288` as depending; `tla_w3417` = NOT((`amr_eq_r3` AND `tla_w3505`) OR
-(`c4l3_co` AND `rcs_thin_e`)) is firm). Review round 15 (full, of both pieces): no findings.
+(`c4l3_co` AND `r3_hi_zero`)) is firm). Review round 15 (full, of both pieces): no findings.
 
 ### Piece `ws`: thin W from y 5640 to its pad
 
@@ -3227,11 +3227,11 @@ Drawn: `M 2871,6345 y6374`, pads A, B, C with their contacts, the row, `M 3175,6
 ### What piece `w33` says
 
 **The wire `tla` called w3376 = `c4l3_co`** = NOR(`c4l3_ci_n`, `c4l3_q_n`) (`ur`'s cell, marked there by the cell's items): the carry
-out of the top bit of the 4-bit counter `c4l`. So the selector reads **`tla_w3417` = NOT((`rcs_thin_e` AND `c4l3_co`)
-OR (NOT `rcs_thin_e` AND `amr_eq_r3`))**: by `rcs_thin_e` it passes either the 4-bit counter's carry out or the match of
+out of the top bit of the 4-bit counter `c4l`. So the selector reads **`tla_w3417` = NOT((`r3_hi_zero` AND `c4l3_co`)
+OR (NOT `r3_hi_zero` AND `amr_eq_r3`))**: by `r3_hi_zero` it passes either the 4-bit counter's carry out or the match of
 the same counter with R3's bits 4-7. Traced: the wire, with no uncertain item from the selector's gate to the blob
 (this file's part to y 5975, `tl2`'s to y 6350, this piece). Believed, not traced: if `c4l` is the vertical sync width
-counter (`amr`'s reading), this is the data sheet's "0 means 16" for the vertical sync width, and `rcs_thin_e` would
+counter (`amr`'s reading), this is the data sheet's "0 means 16" for the vertical sync width, and `r3_hi_zero` would
 say that R3's high nibble is zero (its driver lies at the foot of R3's comparator slices: `busl`, the queue's row
 `amr`).
 
@@ -3473,4 +3473,4 @@ y 6570 show no partner.
 
 - Run 13 ("this file draws none of the chain column's metal strips"): `ur` draws the one that begins on the top row (run 2); it ends free at y ~8505, and
   10 px of open poly lie between it and the pad (3175,6542).
-- `rcs_thin_e`, the select of the step logic's selector, is NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2): it passes `c4l3_co` when R3's high nibble is zero.
+- `r3_hi_zero`, the select of the step logic's selector, is NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2): it passes `c4l3_co` when R3's high nibble is zero.

@@ -397,15 +397,15 @@ C 11350,6347
 # it goes on west in trace/amrw.txt
 
 # =====================================================================================
-# Run 2 (2026-12-12): the band at the foot of the slices, y 6400-6600: rcs_thin_e's driver.
+# Run 2 (2026-12-12): the band at the foot of the slices, y 6400-6600: r3_hi_zero's driver.
 # notes/blocks/amr.md, "Run 2". One diffusion band runs east-west under all four slices,
 # from a rounded end under the VSS rail x 11433-11481 to a rounded end under the VSS rail
 # x 12998-13044. Each slice has one pull-down on it, gated by the slice's q (the poly that
 # leaves the q line's pad (12957,6348) south), from a source box that is one diffusion with
 # the land of the VSS contact at the foot of the next rail east. The band's load stands at
 # its west end (plate in the open, VCC contact on the jogged VCC rail of the column at
-# x 11490), and busl's buried-contact box (11703,6556) takes it into rcs_thin_e's poly:
-#   rcs_thin_e = NOR(r3_b4_q, r3_b5_q, r3_b6_q, r3_b7_q)
+# x 11490), and busl's buried-contact box (11703,6556) takes it into r3_hi_zero's poly:
+#   r3_hi_zero = NOR(r3_b4_q, r3_b5_q, r3_b6_q, r3_b7_q)
 # =====================================================================================
 
 # --- the pull-down of the three full columns. Master = column b6 (x 12360-12660); read at 2.9x and
@@ -436,7 +436,7 @@ D 12578,6512:12652,6536                 # band: step down, and under the VSS rai
 D 12648,6514:12756,6535
 D 12257,6514:12366,6535
 D 11867,6514:11975,6535
-N D 12320,6525 rcs_thin_e
+N D 12320,6525 r3_hi_zero
 
 # --- the column at x 11490 (b4): the same pull-down in another layout. The arm lies in the open
 # east of the VCC rail and over field (the box's west end is rounded, at x 11680).

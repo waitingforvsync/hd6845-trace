@@ -175,7 +175,7 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
 - From `tl3` run 11 (trace corrected, a1c5d8b): the 5-bit counter's L3 line is fed only from the west
-  (the poly along y 6410 west of the pad (3757,6410)); the pad (3968,6410) is `rcs_thin_e`'s, with a poly
+  (the poly along y 6410 west of the pad (3757,6410)); the pad (3968,6410) is `r3_hi_zero`'s, with a poly
   leaving east. The 4-bit counter's L3 is `c4l_l3` (`tl4`'s latch inverted), its gab is
   `rst_c`. `c4l_l3` and `rst_c` are drawn 10-21 px off north of y 6700 in the old reading
   (corrected); `sl_l3`'s metal steps at y ~6665-6700 (drawn at 6560) and the `vcc` line x 3630 has no
@@ -184,7 +184,7 @@ What is left of the left column near the generator: the cell at y 7790-8000 is t
 ## Corrections (coordinator, from the handoff of `busl` run 19, 2026-11-24)
 
 - The pad (3968,6410)'s poly, "leaves east along y 6402-6422 (seen to x 4256; not drawn)", is drawn end to
-  end by `busl` (piece `yc`): `rcs_thin_e`'s line, 7,700 px east by three poly rows and two metals (the
+  end by `busl` (piece `yc`): `r3_hi_zero`'s line, 7,700 px east by three poly rows and two metals (the
   metal y 6459) to a buried-contact box (11703,6556) on a diffusion band at the foot of `amr`'s slices.
 
 ## Corrections (coordinator, from the handoffs of `tla` runs 13-14, 2026-11-28/29)
@@ -835,7 +835,7 @@ acid1b`): geometry, not redrawn.
 | `vcc` | M 3482-3528, 10910 | - | run 5: the foot arm of the VCC rail x 3630 into `larr`'s rail C: the rail's only supply |
 | `vss`, `vcc`, `vss` | M 2958-3004 at y 11036, 3105-3134 at y 11035, 3258-3308 at y 10920 | - | run 5: the rails x 3021, 3110, 3283 into `larr`'s rail A (the foot widens west), VCC lobe and trunk |
 
-Not listed: the metal of the pad (3968,6410) (`rcs_thin_e`: `tl3`'s and `busl`'s ports). The VCC rail x 3630 has no
+Not listed: the metal of the pad (3968,6410) (`r3_hi_zero`: `tl3`'s and `busl`'s ports). The VCC rail x 3630 has no
 north port: its metal begins at y ~6585 (run 5). Gone in run 5: `vss` M (4652, 10945-10997) and `vss` D (4457-4497,
 8640), both drawn through.
 

@@ -2,7 +2,7 @@
 # The package's region is x 11400-13060, y 5540-6600, with the routes of trace/amrw.txt. File made in run 2
 # (2026-12-12); the lines of the slices are from the notes' Ports tables of 2026-11-17.
 
-# -- run 2: the band at the foot of the slices. rcs_thin_e leaves through busl's buried contact (11703,6556):
+# -- run 2: the band at the foot of the slices. r3_hi_zero leaves through busl's buried contact (11703,6556):
 # joined by overlap with busl's tongue, no port.
 
 # -- the slices (2026-11-17)
