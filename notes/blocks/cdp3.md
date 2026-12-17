@@ -730,6 +730,35 @@ Not checked by it: how the row meets the box (7935,8648) (out of scope: AMB-047)
 
 Round 5: no findings that change a connection.
 
+### The cursor match latch, data bus bit 7 and `cdp2`'s slice s3 (run of 2026-12-17)
+
+Round 6 (full review, 2026-12-17 09:58 -0600; a fresh Fable reviewer, images in `cache/scratch/cdp3/review-6/`, about 35;
+commit before the round 6cbb2524). Pieces: 1 the latch (11 transistors); 2 the NAND's tie box and the metal x 8076;
+3 the route of `db_b7`; 4 `cdp2_trk_s3` in `trace/cdp2.txt`; 5 the row y 8864 from x 7592 to its pad. Told to suspect:
+the boxes (7941,8474), (7942,8649), (8092,9233) (contact or not); the diffusion across the gaps x 7960-7985 and
+x 8046-8058; the row y 8505-8525 as two polys; the three load ties; the metal x 8066-8086 over the ties; the
+crossings of x 8161-8165 and x 9335; three pads of piece 3; the free piece's ends, the boxes under the metal x 8900
+and its jog; the dark patch at x 7592-7610.
+
+It checked, at 4x or more in two to five shots with profiles and the metal tests, and found correct: both boxes and the
+NAND's tie without a hole, with holes in the end pads in both chip-1 stripped shots; the gaps joined where drawn and
+field between (clean shot); the two polys; the ties of L2 and L3, the gates and the supply contacts; the metal x 8076
+as one piece with no contact; every pad of piece 3 with ring and hole, no metal running on past one, the crossings
+passing over; bare ground at both ends of `cdp2`'s free piece, the jog continuous, no contact under x 8900; both edges
+of the row y 8864 unbroken through x 7580-7640 in both metal shots and chip 2's stripped shot; the extraction.
+
+Weaker: L1's tie (8110,8400) lies under residue in the clean shot (it rests on the other shots and the build); over
+the tie boxes the metal x 8076 shows both edge lines mainly in chip 2 (NAND box, chip 1: 15 of 51 rows). Not opened by
+it: `tl4`'s latch, the inside of the row H cell.
+
+No finding that changes a connection. Comments only, fixed: two stale remarks in `trace/cdp3.txt` ("not followed" at
+the metal x 7835, "port at x 7790"), and three more of the same kind found with them.
+
+`tools/t.sh cdp3 sameconn.py 6cbb2524`: connections identical.
+`.venv/bin/python tools/sameconn.py 6cbb2524`: connections identical.
+
+Round 6: no findings that change a connection.
+
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
 - "Row I (y 11050-11200+) ... not traced" and Not done: it is the top of `cdp4`'s comparator row (the bus lines against R15), traced in `cdp4` run 3; lines e and f pass through it with no contact. The uncertain metal pieces of the bit lines and line f at y 11048-11200 were removed from `trace/cdp3.txt` (`cdp4` draws the same metals firm; `tools/sameconn.py`: connections identical).

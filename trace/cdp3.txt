@@ -614,7 +614,7 @@ C 7878,9297
 # salmon poly between two unbroken edges from x 7610 to the pad, a round green hole at (7836,8862).
 P 7592,8864 x7848 w=18
 C 7834,8862 s=24x24
-M 7835,8876 y8800 w=24                # stub of that pad's metal north (both metal shots); not followed
+M 7835,8876 y8800 w=24                # that pad's metal north (both metal shots); on to the pad (7834,8647) below
 M 7835,9150 y9414 w=24
 C 7833,9165 s=24x24
 P 7820,9168 x8305 w=18
@@ -766,18 +766,18 @@ M 7330,8757 x7400 y8778 w=16           # a metal from the west along y 8749-8765
 # y 8452, north at x 6467 onto lc2's metal B (M 6168,8301 x6450: the branch of latch C's enable metal).
 M 7330,8757 x7146 y8713 x7012 y8621 x6843 y8541 x6667 y8452 x6467 y8301 x6450 w=14
 # output: a metal x 7826-7848 from the foot's pad south through a pad (7836,8430) to a pad
-# (7838,8582), where it ends. The two pads' polys are gates of the cluster beside row A (ports).
+# (7838,8582), where it ends. The two pads' polys are gates of the latch beside row A (below).
 M 7837,8062 y8582 w=20
 P 7818,8413:7855,8447                 # pad (7836,8430)
 C 7836,8430
 P 7836,8419:7950,8441                 # its poly row east, into the cluster 
 P 7820,8566:7856,8598                 # pad (7838,8582)
 C 7838,8582
-P 7790,8566:7838,8590                 # its poly west (port at x 7790)
+P 7790,8566:7838,8590                 # its poly west, then the column x 7788-7806 (unit c of the latch below)
 
 # ---- the line of the gate beside row C (its output, the upper piece of the x 7880 line): the metal runs
 # on north from y 9150 to a pad (7878,8385), where it ends; the pad's poly row goes east into the
-# cluster beside row A (port). A second metal on the same x comes from the north and ends on a pad
+# latch beside row A. A second metal on the same x comes from the north and ends on a pad
 # (7878,8315), 70 px further north: another net (bare ground between the two pads).
 M 7880,8385 y9150 w=22
 P 7860,8368:7896,8402                 # pad
@@ -840,7 +840,7 @@ P 7400,8768:7522,8790                 # poly row west onto the pad (7400,8778): 
 # x 7835 over U1's second row (no contact) to its end on a pad (7834,8647) (65 px south of cdp3_w8063's pad
 # (7838,8582): two metals end to end, bare ground between). The pad's poly row runs east (y 8637-8658) under
 # the x 7880 metal (no contact) toward the box (7935,8648) of the gate cluster beside row A (AMB-047): drawn to
-# x 7905 (port); how it meets that box is not read.
+# x 7905 here, on into the box's buried contact with the latch below.
 M 7835,8810 y8640 w=14
 P 7817,8630:7851,8660
 C 7834,8647 s=20x20
