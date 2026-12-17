@@ -392,7 +392,8 @@ P 9150,7243:9248,7262
 D 9251,7176:9279,7262                # o2
 D 9251,7170:9305,7194                #   and its arm to the right under m3 (no contact to m3),
 D 9272,7214:9350,7245                # load strip of o2, to the VCC land
-P 9282,7193:9345,7258                # load gate block: its top edge lies along the box
+P 9282,7201:9345,7258                # load gate block
+?P 9281,7189:9306,7203               #   its join to the box: a light strip y 7193-7200 lies between (review round 10)
 B 9272,7170:9306,7197                # the box at the arm's end: the load's tie (2026-12-17; until then assumed at the
                                      #   block's lower left corner, where there is none)
 ?P 9296,7157:9309,7178               # p1's corner lies on the same box (notes, piece p1): two lines between p1 and the
@@ -417,7 +418,8 @@ P 9500,7375:9522,7432                # q: poly up from the row C latch
 P 9498,7375:9565,7397                #   head, on to the right
 P 9543,7302:9563,7397                #   and up under the next slice's VSS rail: the q gate of y
 D 9366,7296:9386,7372                # load strip of y, from the VCC land extension down to the foot
-P 9333,7303:9401,7359                # load gate block: from under track b to the U of field beside y's strip
+P 9346,7303:9401,7359                # load gate block: to the U of field beside y's strip,
+P 9333,7341:9401,7359                #   and its foot, from under track b
 # its tie is at the foot (2026-12-17; until then assumed at the block's east edge, where a U of field parts the
 # two): y's gate poly (below) is one poly with the block and ends in a box on y's foot
 B 9350,7374:9390,7404
@@ -430,7 +432,7 @@ C 9185,7430 s=30x36
 D 9225,7415:9270,7447                # under the y gate
 P 9245,7385:9368,7403                # y gate poly: along, from the box on y's foot,
 P 9246,7385:9260,7455                #   down under the bus line (the gate),
-P 9333,7302:9352,7403                #   and up under track b, where it is one poly with the load block
+P 9333,7341:9352,7403                #   and up under track b, where it is one poly with the load block
 D 9265,7410:9312,7452                # land of m3's bottom contact
 C 9288,7430 s=24x30
 D 9300,7442:9445,7462                # band under track b and the VCC rail to the pair
@@ -532,7 +534,7 @@ N D 9300,6957 cdp2_b_hl
 # x 8650, not followed further), leaves s7 to the right under the sixth VSS rail and
 # turns up at x 10811 (poly under a narrow metal line) to channel 2's lowest line, y 6888
 P 8650,7243:8765,7262
-# (the row was called cdp2_b_cin until 2026-12-17: it is vss, piece cin below)
+# (this row is vss: piece cin below)
 P 10800,7243:10817,7262
 P 10806,6880:10817,7262
 C 10745,7430 s=30x36                 # sixth VSS rail to its land at the foot of s7's series pair (ring seen)
@@ -740,7 +742,7 @@ C 8705,4810
 # logic left of rows B lead (the slice-0 position, x 8330-8640, y 4760-5800, in cdp1's region), and row C's two
 # poly outputs on west
 # ---- piece cin: the chain input of rows B is VSS
-# The row y 7243-7262 (cdp2_b_cin) comes down a poly column from a pad (8552,6886); a thin metal goes from that pad
+# The row y 7243-7262 comes down a poly column from a pad (8552,6886); a thin metal goes from that pad
 # north to a contact (8552,5783) on a diffusion wire that runs east, north under two thin metals, west along
 # y 5112 and round a hook to a contact on the VSS rail, (8420,5177). On the way a buried contact (8706,5480) takes
 # a poly row east: the chain input of the comparator in cdp1's rows D and E (port).

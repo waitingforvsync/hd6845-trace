@@ -28,15 +28,15 @@ State at the end of the run of 2026-12-17 (159 transistors, 118 nets in `trace/c
 - **Traced, nothing open in them**: row A (R11, five latch bits s3..s7), row C (R10, seven latch bits s1..s7),
   channel 1 (x 8480-10850), the chain output's line of channel 2, the supply rails.
 - **Rows B1/B2, the 5-bit comparator of R10 with the row address**: one cell, five copies. Its two loads that
-  had guessed ties are re-read and firm. Marked by one `?P` per slice: that the chain's inverter output and the
-  node `_p1` are one net (Ambiguities 6). **The chain input is VSS** (piece `cin`): no enable.
+  had guessed ties are re-read: one firm, one marked. Marked by two `?P` per slice: that the chain's inverter output and the node
+  `_p1` are one net, and that inverter's load tie (Ambiguities 6, 8). **The chain input is VSS** (piece `cin`): no enable.
 - **The logic left of rows B** (x 7645-8750): the inverter `ga` (marked: two `?B`), the two series gates
   `gl`, `gu`, the load `gh` (marked: one `?B`).
 - **The slice-0 position above it** (x 8330-9075, y 4757-5800, in `cdp1`'s region): the latch `s0l` (firm), the load
   `hl` of `cdp2_w7128` (firm).
 - **Row C's two outputs to the west** (piece `r10`, firm): R10's bit 5 is `lc3_w9299`, bit 6 is `lc3_e9756`.
 - **Track c has no contact on the q drain** in any copy of the latch cell (piece `r70`): the HSYNC latch's set line
-  `tc2_sr_s` is the R2 match `h_eq_r2`.
+  `tc2_sr_s` is the R2 match `h_eq_r2` (marked by two `?M` stretches of the thin metal north of the cell).
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
   `cdp2_w7272` is high while RA >= R10; `cdp2_w7128`, the line of the undrawn comparator of R11 in `cdp1`'s rows D
   and E, is high while RA <= R11; `cdp2_w7092` = their NAND is latched by `ral_stb` (the RA latches' strobe), and
@@ -332,7 +332,7 @@ How the nets are made (coordinates of the master):
   the ninth rail and up at x 10806-10817 to channel 2's line y 6888.
 - `o2`: diffusion x 9251-9279, y 7176-7262 (the dark line seen inside it at x 9262 is
   the bus line's margin artefact) with an arm to the right under m3 (to x 9305). Its
-  load's gate tie is the box at the arm's end (9272-9306 x 7170-7197; 2026-12-17).
+  load's gate tie is read at the box at the arm's end (9272-9306 x 7170-7197; `?P`, 2026-12-17).
 - VCC: land 9345-9435 x 7185-7260 (contact about 9395,7235) with an extension down
   (9362-9400 x 7250-7302) and left under track b (9320-9368 x 7265-7300); all four
   loads hang from it. The VCC metal is drawn narrow (x 9405-9425) for y 7255-7380; it
@@ -524,7 +524,7 @@ rail. On the way a buried contact (8706,5480) takes a poly row y 5470-5489 east:
 **`hl`: `cdp2_w7128`'s load** (x 8940-9075, y 4757-4842; 1 transistor, no uncertain item). The band east of (8705,4810)
 runs under a plate to a box with a contact (9050,4797) on the tab of `cdp1`'s VCC rail x 8985-9032 (drawn here from
 y 4600 to 5180); tie (8953,4830). From the band a contact (8933,4797) and a thin metal x 8944 go south to a contact (8943,5132)
-on a diffusion line y 5168-5184, the row-long line of `cdp1`'s rows D and E (port). It extracts as a load only until
+on a diffusion line y 5168-5184, the row-long line of `cdp1`'s rows D and E (port; a gate row at y 5195 runs along its south edge, the first of two in series). It extracts as a load only until
 those rows are drawn; the build of the row is that of rows B's `cdp2_b_hl`.
 
 **`r10`: lines L1 and L2 on west** (wiring, no uncertain item): s2's output (L1, y 7474) turns north at x 7928 to the row
@@ -540,12 +540,14 @@ certain contact beside it, (9460,6135), has pits or a hole; the metal is not wid
 the outline of the gate tie's box and tab (x 9500-9506), which may be the strip the first run read as speckled. The contact is
 out of the cell. In row
 C's s1 the track is a through metal x 8331-8345 from the pad (8332,6954) to `bw`'s pad (8340,8010), drawn whole: **`tc2_sr_s` =
-`h_eq_r2`** (firm). In s2..s7 it is a piece of metal on nothing (`cdp2_c_sK_mfloat`). `eof`'s alias that joined `tc2_sr_s` to
+`h_eq_r2`** (marked: between the pad and the cell the metal passes two stretches drawn `?M`, y 7096-7150 and
+y 7268-7326, over piece `gu`'s and `gl`'s boxes; read as continuous and without contact, also by review round 10). In s2..s7 it is a piece of metal on nothing (`cdp2_c_sK_mfloat`). `eof`'s alias that joined `tc2_sr_s` to
 the bit is taken out of `trace/eof.txt` (a commit of its own).
 
-**`cmp2`: the cell of rows B, its `?` items read again** (coordinates of the master). o2's load: the plate's top edge
-(y 7193) lies along the box at the arm's end (9272-9306 x 7170-7197), the tie. y's load: the plate is one poly from
-x 9333 to 9401; on its east side a U-shaped strip of field (x 9402-9408, with a pocket at (9401,7364)) parts it from y's
+**`cmp2`: the cell of rows B, its `?` items read again** (coordinates of the master). o2's load: the tie is read
+at the box at the arm's end (9272-9306 x 7170-7197), marked `?P`: the plate's top edge is at y 7201, with a light strip
+y 7193-7200 between it and the box, where a firm tie (8556,5430) shows one dark band; x 9275-9287 is dark in all shots. y's load: the plate is one poly, x 9346 to 9401,
+and from x 9333 at its foot (y 7341-7359); on its east side a U-shaped strip of field (x 9402-9408, with a pocket at (9401,7364)) parts it from y's
 strip, so the tie first assumed there does not exist; the plate's gate poly goes down to the row y 7385-7403, whose east end
 lies on a box on y's foot (9350-9390 x 7374-7404): the tie. y's neck (9440-9460 x 7285-7300): the dark line at x 9435 is the
 west edge of m4's metal, the same over the uninterrupted VSS strip at y 7060; the diffusion is one piece. The equations
@@ -572,7 +574,7 @@ of rows B are the same as before; those of `_y`, `_ne`, `_x` are now firm.
 | `lc3_e9756` (R10 bit 6) | poly | x 7600, y 7290-7310, onto `busl`'s row y 7300 | out | output of row C's s1, line L2 (piece `r10`) |
 | `tc2_sr_s` = `h_eq_r2` | metal | x 8338, through row C's s1 from the pad (8332,6954) to `bw`'s pad (8340,8010) | through | no contact on the bit (piece `r70`) |
 | `cdp2_b_hl` | metal | x 8725, y 7400: ends on its load (piece `gh`) | inside | comparator's wired line: low when (believed) enable and N > register |
-| `vss` (chain input, piece `cin`) | poly | x 8760, y 5470-5489, going east: the chain input of the comparator in `cdp1`'s rows D and E | out | that of rows B is the same wire (it was `cdp2_b_cin` here until 2026-12-17) |
+| `vss` (chain input, piece `cin`) | poly | x 8760, y 5470-5489, going east: the chain input of the comparator in `cdp1`'s rows D and E | out | that of rows B is the same wire |
 | `cdp2_w7128` | diffusion | x 9040, y 5168-5184, going east: the wired line of `cdp1`'s rows D and E | in | pulled low there (undrawn); load here (piece `hl`) |
 | `cdp2_b_s7_x` | metal | x 8685, y 7300 (seen to there; goes on down into the logic left of rows B). Route: poly up at x 10811, west along channel 2's line y 6888 across the whole array, down at x 8672-8692, contact (8683,7018) | out | chain output: low when (believed) enable and N == register |
 | `wr_r10` | poly | y 7800, x 10850 (east edge). Ends 46 px beyond on a contact (10894,7801) to a metal line that goes south at x 10894 (metal unbroken to y 9400 at least by profile). West end: poly colour to about x 7650, not examined | in | load strobe of row C |
@@ -623,9 +625,8 @@ of rows B are the same as before; those of `_y`, `_ne`, `_x` are now firm.
 
 6. **Rows B: is `p1` the net of `o2`** (per slice; re-read 2026-12-17). p1 (the poly of bar 1 and of the lower NAND
    gate) has no other contact along its length, and o2 (the inverter of the left neighbour's x) would drive nothing.
-   o2's arm ends in a buried-contact box (9272-9306 x 7170-7197), which takes the top edge of o2's own load plate from
-   the south: that is the load's tie (until 2026-12-17 drawn `?` at the plate's lower left corner, where there is
-   none). p1's poly (row y 7142-7162, a step at x 9303-9312, row y 7158-7177) wraps the same box's north-east corner.
+   o2's arm ends in a buried-contact box (9272-9306 x 7170-7197), 8 px north of the top edge of o2's own load
+   plate: read as the load's tie too (8 below). p1's poly (row y 7142-7162, a step at x 9303-9312, row y 7158-7177) wraps the same box's north-east corner.
    Measured on the median of the five copies (`tools/cdp2_medprof.py`): between p1's body and the box's inside there
    is one dark band of 10-12 px, on the north side (x 9293, y 7164-7175) and on the east (y 7168, x 9302-9312), as wide
    as the box's own edge where it faces plain field (y 7184); p1's edge line facing field is about 7 px, so a separate
@@ -635,9 +636,9 @@ of rows B are the same as before; those of `_y`, `_ne`, `_x` are now firm.
    is high, and the cell is then "all bits to the left are equal". Would settle it: a sharper photo of (9300,7168).
 7. **Track c and q: closed 2026-12-17** (re-read R70, piece `r70`): no contact in any copy. (First run: long contact
    at 9508,6222 to the q drain.)
-8. **Loads of rows B: closed 2026-12-17** (piece `cmp2`): o2's tie is the box at its arm's end, y's is the box on its
-   foot, y's neck is plain diffusion under the edge of m4's metal. (Until then four `?` items, one for each place
-   where a tie was assumed under a metal-gap line.)
+8. **Loads of rows B** (piece `cmp2`, 2026-12-17): y's tie is the box on its foot and y's neck is plain diffusion under
+   the edge of m4's metal (both firm). **o2's tie is open**: read at the box at its arm's end, the only box the plate
+   comes near, and drawn `?P` (a light strip parts plate and box at x 9288-9304; x 9275-9287 is dark in all shots).
 
 Run of 2026-11-20:
 
@@ -780,7 +781,7 @@ both pads; `db_b5`'s metal stopping at its corner with about 20 px of open poly 
 poly row y 6314-6334 continuous between its pads, no contact under the metals crossing it, ending at the
 pad (8680,6324) (bare ground and field east of it), that pad's metal from the north only; row 1 of `gl`
 continuous from x 8540 to its pad, no contact to either crossing metal; the metal x 8675-8695 from the
-pad (8683,7018) to the new pad, across `cdp2_b_cin` without contact, bare ground south of y 7324; row 2
+pad (8683,7018) to the new pad, across the row y 7252 without contact, bare ground south of y 7324; row 2
 parted from row 1 and the pad by field; the geometry. `.venv/bin/python tools/sameconn.py c30b7f3`:
 exactly the expected differences. Weaker evidence, recorded: the pad (8530,6955) has no bright centre in
 chip 2 and the pad (8682,7300) none in chip 1 (each has the clean shot's hole and the other chip's
@@ -854,6 +855,29 @@ y 6226 to 7060: x 7656-7669 in both chips, no jog, branch or pad; in line with `
 south of it; extraction and `sameconn.py 30c94a3` (only the two names joined and their consequences).
 
 Round 9: no findings.
+
+Round 10 (full review of the run of 2026-12-17: pieces `cin`, `s0l`, `hl`, `r10`, `r70`, `cmp2`; fresh Fable 5.2 reviewer; 2026-12-17
+10:45 -0600; commit 995b1d43; images `cache/scratch/cdp2/review-10/`). Told to suspect: in `s0l` node a's box under the VSS rail, the
+strap's join and its south end, each buried contact, the gate rows' reach; in `cin` the buried contact (8706,5480) and the metal's
+crossings; in `hl` the tie and the contact (8933,4797); in `r70` the place in every copy and the through metal; in `r10` the corners and
+the supply metals; in `cmp2` the join of `_p1` to the box and the two ties. Checked, at 4x or more and by profile, and found correct: all
+seven transistors and five buried contacts of `s0l` (box (8440,5330) without hole or pits; the strap joined; its end (8488,5718) on solid
+poly, no contact), the whole of `cin`, `hl` and `r10`, no contact in any of `r70`'s twelve copies nor on s1's metal y 7395-8010, y's foot tie and
+neck in `cmp2`. Not checked: wires beyond the ports; the foot tie closely on one copy and the median only. Findings, each checked again in
+the photos by the tracer:
+
+1. `cmp2`, the tie of the load at (9314,7230), drawn firm: the plate's top edge is at y 7201, not 7193, with a light strip between it and
+   the box; a join there is neither shown nor excluded. **Confirmed** (`cdp2_medprof.py v 9297` and `v 9320`): the plate redrawn from y 7201, its
+   join to the box a `?P`. No net changes; the tie is marked.
+2. `r70`: `tc2_sr_s` = `h_eq_r2` was called firm, but the metal passes two `?M` stretches (y 7096-7150, 7268-7326). **Confirmed**: called marked
+   here, in `notes/operation.md` and in the glossary. No geometry.
+3. `cmp2`, y's load plate covered field at x 9333-9345, y 7303-7340. **Confirmed** (`cdp2_medprof.py h 7320` against `h 7350`), redrawn.
+   Geometry only.
+
+After the fixes, `tools/t.sh cdp2 sameconn.py 995b1d43`: connections identical; `.venv/bin/python tools/sameconn.py 995b1d43`:
+connections identical.
+
+Round 10: no findings that change a connection.
 
 ## Correction from the coordinating session (2026-11-15)
 
