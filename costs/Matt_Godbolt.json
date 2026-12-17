@@ -1,26 +1,26 @@
 {
  "who": "Matt Godbolt",
- "generated": "2026-12-17T16:46:14+00:00",
+ "generated": "2026-12-17T17:18:58+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 15786,
+ "responses": 15906,
  "first": "2026-11-17T14:25:20.582000+00:00",
- "last": "2026-12-17T16:46:00.075000+00:00",
- "total_cost": 2554.4,
- "review_cost": 1012.83,
+ "last": "2026-12-17T17:18:29.574000+00:00",
+ "total_cost": 2572.85,
+ "review_cost": 1019.31,
  "tokens": {
-  "input": 32402,
-  "output": 20765712,
-  "cache_write_5m": 47627359,
-  "cache_write_1h": 35271564,
-  "cache_read": 3815397409
+  "input": 32650,
+  "output": 20883590,
+  "cache_write_5m": 48548916,
+  "cache_write_1h": 35277027,
+  "cache_read": 3837564291
  },
  "by_model": {
   "claude-fable-5-2": {
-   "cost": 2484.4,
-   "responses": 14699
+   "cost": 2502.85,
+   "responses": 14819
   },
   "claude-sonnet-5-5": {
    "cost": 16.12,
@@ -37,11 +37,11 @@
  },
  "by_package": {
   "(coordination)": {
-   "cost": 536.27,
+   "cost": 538.53,
    "review_cost": 64.82,
-   "responses": 3745,
+   "responses": 3762,
    "models": {
-    "claude-fable-5-2": 2658,
+    "claude-fable-5-2": 2675,
     "claude-sonnet-5-5": 554,
     "<synthetic>": 5,
     "claude-opus-5-5": 528
@@ -95,20 +95,20 @@
     "claude-fable-5-2": 774
    }
   },
+  "cdp2": {
+   "cost": 95.4,
+   "review_cost": 41.37,
+   "responses": 488,
+   "models": {
+    "claude-fable-5-2": 488
+   }
+  },
   "tl5": {
    "cost": 92.59,
    "review_cost": 42.08,
    "responses": 532,
    "models": {
     "claude-fable-5-2": 532
-   }
-  },
-  "cdp2": {
-   "cost": 83.06,
-   "review_cost": 38.13,
-   "responses": 385,
-   "models": {
-    "claude-fable-5-2": 385
    }
   },
   "bl0": {
@@ -231,6 +231,14 @@
     "claude-fable-5-2": 59
    }
   },
+  "cdp1": {
+   "cost": 3.85,
+   "review_cost": 3.24,
+   "responses": 51,
+   "models": {
+    "claude-fable-5-2": 51
+   }
+  },
   "tl2": {
    "cost": 2.78,
    "review_cost": 0.0,
@@ -272,6 +280,6 @@
   "2026-12-06": 74.9,
   "2026-12-07": 242.02,
   "2026-12-10": 201.71,
-  "2026-12-17": 55.73
+  "2026-12-17": 74.18
  }
 }
