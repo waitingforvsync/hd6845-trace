@@ -6,7 +6,8 @@
 7470,16045:7900,16300  logic  Light pen inverters | two inverters from latch 2 to latch 3
 7470,15560:7860,16045  logic  Light pen latch 3 | while CLK is high again: ends the strobe and clears the flag
 7960,16595:8180,16790  logic  Delay capacitor | plain diffusion on the node between the inverters of latches 2 and 3
-8150,16350:8950,17650  ?logic  right gate group | gate units on both sides of the rails x ~8350 and ~8540; not traced
-7000,17710:9000,18550  ?route  routing field | horizontal rows at pitch ~45, contact columns at x ~7400, 7550, 8380, 8600; not traced
 7470,16290:7520,17700  route  VCC rail RL2 | bc1's rail carried on south
 7641,16290:7691,17705  route  VSS rail RL3 | bc1's rail carried on south
+7470,17700:7520,18550  route  VCC rail RL2 | on south to the supply plane
+8509,17550:8557,18550  route  VCC rail | on south to the supply plane
+7000,17710:9000,18550  route  routing field | horizontal rows at pitch ~45, changing between metal and poly in contact columns at x ~7400, 7550, 8380, 8600

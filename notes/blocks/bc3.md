@@ -5,11 +5,11 @@ Trace: `trace/bc3.txt`. Scratch: `cache/scratch/bc3/`. Coordinates are metal-sho
 ## Status
 
 2026-12-17 11:45 -0600 (Matt Godbolt, on Claude Fable 5.2). **The region x 7000-9000, y 16300-18550 has nothing undrawn that
-can be seen** (views of the whole region with every package's trace outlined). This file holds the gate column between the rails
+can be seen** (views at 0.65x of the whole region with every package's trace outlined, and `tools/undrawn.py` on x 7440-7960). This file holds the gate column between the rails
 RL2 (VCC, x 7470-7520) and RL3 (VSS, x 7641-7691) with its continuation north into `bc1`'s region: the **light pen
 synchroniser**, three D latches and two pairs of inverters from the flag `bl0_w17610` to the strobe of R16's and R17's latches
 (31 transistors, "The gate column" below), the inverter that makes its clock `bc3_w17605` = NOT `ck_out` (2 transistors,
-2026-11-18, re-read), a capacitor on one node, and the two VCC rails to the supply plane. No uncertain item except the cell
+2026-11-18, reviewed again), a capacitor on one node, and the two VCC rails to the supply plane. No uncertain item except the cell
 `tl5_inv`'s own tie items, which lie under a firm tie. The rest of the region is in `trace/eof.txt` and `trace/bl0.txt`.
 
 ## Inventory
@@ -87,7 +87,7 @@ once the light pen strobe is low). This reading is from the equations, not simul
 | tie of the inverter's load, box (7585-7615, 16732-16763) | one poly from the plate's leg through the box to the output row (its lower edge line y 16757 runs straight through), the node's tail from the north | `t3.png`, three copies; so `eof`'s `?` tie at L0 (its Ambiguity 362) is firm |
 | ties of the inverters, box (7574-7604, 16060-16087) | above the plate; the node's column bends west into it | `t4.png`, four copies |
 | output boxes, (7730-7760, 16073-16105) and (7732-7760, 16418-16446 / 16551-16579) | buried contacts; n1's carries only a poly stub that ends free at x 7770 | `ob.png`, eight places |
-| thin metals x 7719-7740 (gate inv) and x 7541-7563 (n2) | from pad to pad, over the output boxes and plates without a contact | `eof_edgepair.py 7717 7740 16355 16735 --win 4` (and 17092 17472), `7541 7564 16424 16598` (and 15686 15862, 17161 17335): neither line missing on more than 2 rows; `--shifts` -9, -6, +6: no row with both over the boxes; clean shot: no green patch inside the lines at the boxes |
+| thin metals x 7719-7740 (gate inv) and x 7541-7563 (n2) | from pad to pad, over the output boxes and plates without a contact | `eof_edgepair.py 7717 7740 16355 16735 --win 4` (and 17092 17472), `7541 7564 16424 16598` (and 15686 15862, 17161 17335): never more than 2 rows running with neither line; `--shifts` -9, -6, +6: no row with both over the boxes; clean shot: no green patch inside the lines at the boxes |
 | x 7882: three separate metals | `bc1`'s metal ends on the pad (7882,16563); the next runs (7882,16648)-(7883,16822), the next (7881,16996)-(7883,17300), the next is `bl0`'s from (7882,17389) | `follow.py` both ways from each; open khaki ground at y 16585-16625, 16845-16975, 17325-17365 in the clean shot |
 | x 7838 | `ck_out`'s metal runs on from y 16640 to its end pad (7838,16388), with a tap (7838,16606) | the same |
 | x 7795 | `bc3_w17605`'s metal has a tap (7795,17337) and ends on the pad (7795,17125) | the same; this is the "undrawn tap" of 2026-11-18 |
@@ -102,15 +102,10 @@ Inverter i1 (x 7475-7775, y 17575-17705), `@inst tl5_inv 2562,12797 tag=i1`:
 (contact (7490,17620): dot in the clean shot, ring in metal; `w5.png`, 5x three shots);
 pull-down to the box under the VSS rail x 7641-7691 (contact (7676,17681); `e5.png`, 5x three
 shots). Overlay `i1.png` (3x, metal and clean). The cell's tab tie (buried contact
-7551-7599 x 17649-17685) stays `?` as in the master. The output poly ends in a pad with a
-contact (7795,17605) to metal, the gate row in a pad with a contact (7840,17648) to metal
-(`x5.png`, 5x, three shots); only the metal over each contact is drawn. `follow.py` takes
-the output's metal north along x 7795 (to y 17328 at least) and the input's along a vertical
-x 7839. Both metals are drawn as far as seen continuous (`v1.png`, `v2.png`, 2x, two
-metal shots, plus a metal profile: no gap over 19 px): the output's x 7783-7806 north to
-y 17150, the input's x 7828-7850 north to y 16640. Their contacts on the way (a ring at
-(7795,17335)), their ends (a box near (7795,17130); pads near (7835,16590)) and the input
-metal south of y 17660 are not drawn.
+7551-7599 x 17649-17685) is `?` in the cell; since 2026-12-17 it is drawn firm over it (the table above). The output poly ends in a
+pad with a contact (7795,17605) to metal, the gate row in a pad with a contact (7840,17648) to metal (`x5.png`, 5x, three
+shots). Both metals are drawn to their ends: the output's x 7783-7806 north to the pad (7795,17125), with a contact (7795,17337);
+the input's x 7828-7850 north to the pad (7838,16388), with a contact (7838,16606), and south from y 17660 by `tl4`.
 
 ## Ports
 
@@ -154,6 +149,24 @@ tie (as in the master), the chip-2 stripped shot, gate edges by profile.
 
 Round 1: no findings in what is drawn; one undrawn tap on the output listed in Not done.
 
+**Rounds 2 and 3 are one full review in two halves** (2026-12-17 11:44 -0600; two fresh agents on Claude Fable 5.2, at commit `737493da`).
+Pieces: the gate column, the capacitor, the clock inverter of 2026-11-18 (so this is also its Fable review: R31), the two VCC rails,
+and `eof`'s tie of `eof_w16009`'s load made firm.
+
+- **Round 2**, north half (x 7440-7960, y 15560-16790: L0, I1, I2, L1). Told to suspect: the tie boxes at each place, the gap on the track
+  x 7882 at y 16580-16630, the thin metal over the output boxes, the stub at (7760,16432), the bent rows y 16337-16407, the L-shaped gate,
+  the rail's arms, the end of the metal x 7838, taps left out. Checked at 2.1-7x in four shots with profiles, 23 images: all as drawn.
+  The thin metal x 7719-7740 has neither edge line on 6 of 426 rows (at most 2 running), x 7541-7563 on 1 and 5 of 226. Not fully
+  checkable: the thin metal's body over the two output boxes (its edge lines carry the reading), the overlap of poly and diffusion
+  inside the tie boxes (the copies agree).
+- **Round 3**, south half (x 7440-7960, y 16790-17720: I1b, I2b, L2, the clock inverter; the branch x 7900-8180, y 16200-16790; the VCC rails).
+  Told to suspect: the tie boxes, the branch's turns, its buried contact and the junction at (8018,16605), the area's blob and residue,
+  the gaps on the track x 7882, the thin metal, the stub at (7760,17169), taps left out, the clock inverter's tie. Checked at 4x in
+  three shots with profiles, 25 images: all as drawn. The blob (8020,16630) and the residue (8125,16668) are in no other shot: dirt on
+  chip 1's clean shot. Two comments of 2026-11-18 were out of date (the clock inverter's metals and tie): corrected, no geometry changed.
+
+Round 3: no findings.
+
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
 - Survey, "Centre, x 7850-8150: vertical metal tracks": the tracks step one position east going north
@@ -165,7 +178,7 @@ Round 1: no findings in what is drawn; one undrawn tap on the output listed in N
 
 - Inventory, "Vertical metal rails ... x ~8350-8390 and x ~8520-8560 (whole height)": the rail x 8338-8382 steps west to x 8316-8362 at y 17240-17270 and ends at y 17568 (20 px of bare ground to the metal y 17599-17614; `eof`, piece `g174`).
 - Inventory, "Right gate group ... a big diffusion area x 8250-8400, y 17450-17620": it is the active area of `eof`'s piece `g174`, x 8258-8368, y 17266-17560, with three gates on it.
-- Under the rail x 8686-8732 `eof` draws everything from y 15886 to y 17290 (two copies of `tl1`'s latch in series, two inverters, a NOR); the `findcell` hit `tl5_inv` at (8687,17305) is still undrawn.
+- Under the rail x 8686-8732 `eof` draws everything from y 15886 to y 17290 (two copies of `tl1`'s latch in series, two inverters, a NOR); the `findcell` hit `tl5_inv` at (8687,17305) is `eof_w17430`'s inverter, drawn by `eof` run 125.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, second batch)
 
@@ -173,8 +186,8 @@ Round 1: no findings in what is drawn; one undrawn tap on the output listed in N
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
-- Survey, "left gate group": the gate column under the rail x 7292-7342, y 16941-17755, is drawn in full in `trace/bl0.txt` (`bl0` runs 2-4; five units; the rail ends at y 17755): the strobe gate `bl0_w17085` and its inverter `bl0_w17210`, `bl0_w17337` = NOT `bl0_w17210`, and the cross-coupled pair `bl0_w17440` / `bl0_w17610`, the light pen flag. The band y 16866-16884 north of it is not drawn.
-- The gate column east of the supply rail x 7470-7520 takes the flag `bl0_w17610` on the poly row y 17378-17398 from the pad (7882,17389) (`bl0`'s port (7760,17378-17398)); `rcs_mv` arrives on a poly row east of the pad (6968,16780) (port (7040,16770-16790)). Neither unit is drawn.
+- Survey, "left gate group": the gate column under the rail x 7292-7342, y 16941-17755, is drawn in full in `trace/bl0.txt` (`bl0` runs 2-4; five units; the rail ends at y 17755): the strobe gate `bl0_w17085` and its inverter `bl0_w17210`, `bl0_w17337` = NOT `bl0_w17210`, and the cross-coupled pair `bl0_w17440` / `bl0_w17610`, the light pen flag. The band y 16866-16884 north of it is drawn by `eof` (the select driver `eof_ga`).
+- The gate column east of the supply rail x 7470-7520 takes the flag `bl0_w17610` on the poly row y 17378-17398 from the pad (7882,17389) (`bl0`'s port (7760,17378-17398)); `rcs_mv` arrives on a poly row east of the pad (6968,16780) (port (7040,16770-16790)). Both units are drawn (2026-12-17: the first is latch L2 above, the second `eof`'s select driver `eof_ga`).
 - The pad (7840,17648) of the track x 7840 is on the buffered clock (`tl4` runs 11-12: a branch of the clock's metal from the pad (7641,17908) north, east along y 17824 and north on x 7840): the inverter of that pad is NOT `ck_out`. The track north of the pad (drawn here to y 16640; follower to (7837,16386)) leads to more loads of the clock.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 28-35, 2026-11-21)
@@ -192,6 +205,7 @@ Round 1: no findings in what is drawn; one undrawn tap on the output listed in N
   `eof_w16000` and `eof_w17472` = NOR(`eof_w17430`, `bc1_dec00_n`), DISPTMG's third term.
 - Seen, not drawn: a poly column x 7938-7958 in the open from about y 16335, just south of `rst_a`'s end pad
   (7968,16300), down to the box (7932-7975, 16540-16588); whether it starts on that pad's poly was not looked at.
+  (2026-12-17: drawn; it is `bc3_w16217`'s branch to the capacitor and does not touch that pad.)
   And the gate column between RL2 and RL3 and east of RL3, x 7520-7900, y 16150-17500 (the "left gate group" of
   Not done): no poly or diffusion of it is drawn by any package (coordinator's view
-  `cache/scratch/refresh/h131_bc3_block.png`, 2026-12-10).
+  `cache/scratch/refresh/h131_bc3_block.png`, 2026-12-10). (2026-12-17: drawn, "The gate column".)
