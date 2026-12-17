@@ -123,6 +123,42 @@ None open: every line ends on another package's drawn net inside the region.
 
 ## Review
 
+### Rounds 1 and 2 (one full review in two halves), 2026-12-17: run 1, the whole package
+
+Two fresh Claude Fable 5.2 agents, started together on commit 40b586d7; 38 and 33 images in
+`cache/scratch/bl1/review-1/` and `review-2/`.
+
+**First half** (units A-F, the two large diffusions, the lines `larr_vm1`, `larr_vm2`, `larr_vm3`, `eof_ypd`, and
+the foot of `larr`'s VCC rail). Told to suspect: which line lands on which of `larr`'s metals, every hop pad, the
+plate and stem, the gates of B and C that turn under the load, the ties, the ends of D's and E's gate rows, a gate
+or second contact on the large diffusions, the hop (5823,16022-16153). Two findings, geometry only, both confirmed
+at 4.5x in the metal and the clean shot, and fixed:
+
+1. Unit C had B's gate pad (5894-5926, 16440-16472) copied with the cell. Only the plain gate row passes there. The
+   pad is now drawn for B alone.
+2. `larr`'s Vm3 was drawn to y 18410; its turn's south edge is at y 18398. Corrected in `trace/larr.txt`.
+
+Found correct: all six units' ties (A, B, F at 4x, D and E at 4.2x, C at 2.7x), the large diffusions (one contact
+each, no gate), the `rst_n` route, the four lines and their landings, the plate and stem (4x); nothing undrawn in
+x 5480-6260, y 15850-17060. Read at less than 4x: the hop pads (2.1-3x, in four shots).
+
+**Second half** (the driver, CK1, CK2, P1, P2, cap3, cap4, `larr_vm5`, `larr_vm6`). Told to suspect: which output
+goes to which feedback pair and back, the crossing of x 4696 with y 18212, the field islands, g1-g9, the jog, CK2's
+second box, the link x 6069-6088. No findings. Found correct: all of the claims; the islands at 5.5x in four shots
+(red minus green -9 to 12 inside, 15-22 on the diffusion beside); the three tie boxes at 4x; the feedback taps at
+4.4x. Read at less than 4x: cap4 (2.2x), most plain crossings (1.7-2.8x), the feet west of x 4640 (1.45x; the
+tracer looked again at the feet (3783,18168), (3913,18213) and the pads (4563,18169), (4607,18213) at 2.7-3.2x in
+the metal and the clean shot: contacts as drawn).
+
+Connections (commit 40b586d7 against the tree with both fixes):
+
+    tools/t.sh bl1 sameconn.py 40b586d7            ->  connections identical
+    .venv/bin/python tools/sameconn.py 40b586d7    ->  connections identical
+
+Recorded 2026-12-17 17:15 -0600.
+
+Round 2: no findings that change a connection.
+
 ## Not done
 
 Nothing in the region. For whoever takes `larr` next: its vertical lines have their drivers now, and the rows that
