@@ -44,44 +44,19 @@ Which columns each row occupies:
 
 ## Status
 
-- Traced, extracted (0 errors, no open nets) and overlay-checked:
-  - row C: the register cell `cdp3_reg`, placed in c2..c7 (10 transistors each), with the
-    VSS diffusion of each rail and the write line that loops through the cells;
-  - row H: the same cell upside down in c0..c7, with its own write line;
-  - the one gate beside row C in c0-c1 (a two-input NAND whose output is c1's line e),
-    with the lines around it;
-  - the three through lines to both ends, the VSS rails, the bit lines to both edges;
-  - rows E and F (two pass transistors per column), their two gate lines, the tracks of
-    channels D and G and the vertical metal joining them;
-  - channel B: six tracks onto line g, six poly links from line f to the "x 9893" line.
-- **Row A (y 8040-8830), traced** (run of 2026-11-19 22:35 -0600; 91 transistors, no uncertain item):
-  six copies of `cdp4`'s comparator cell over six copies of `cdp4`'s latch cell: **R14 and its
-  comparator with line g.** `g_eq_r14` = NOR of the six cells' "not equal" nodes. With every file loaded:
-  2439 nets, 4541 transistors, 0 errors, 0 warnings. See "Row A" under Logic.
-- **West logic, run of 2026-11-20 13:32 -0600** (Matt Godbolt's session, Claude Fable 5.2; 2 transistors and
-  wiring, no uncertain item): **U1 of the gate column** (y 7940-8060), `cdp3_w8063` = NOT the wire `cdp3` called w7996 (now `clk_lc`), with
-  its input wire (from a staircase metal of the bus field, by two poly hops) and its output wire (a metal
-  x 7826-7848 to two pads whose polys go into the cluster beside row A); and **the output line of the gate
-  beside row C** (the x 7880 line) drawn up to its end pad (7878,8385). See "West logic" under Logic.
-- **A clock inverter west of the gate column** (run of 2026-11-20 13:55 -0600; piece `ckb`, 2 transistors and
-  1,300 px of wire, no uncertain item): **`clk_lc` = NOT `ck_out`**, a wide inverter (pull-down W about 260)
-  at x 7475-7780, y 8660-8845 whose gate is the poly of `eofw`'s corner pad (7446,8732). Its output is
-  U1's input (so `cdp3_w8063` = NOT `clk_lc`, a buffered copy of `ck_out` into the cluster beside row
-  A) and, by a staircase line of the bus field, **the enable of `lc2`'s latch C**. The first handoff's name for U1's input
-  (`cdp3`'s w7996) was an alias of `clk_lc` until the refresh of 2026-11-20 renamed it. See "The clock inverter" under Logic.
-- **The bit lines are the data bus** (run of 2026-11-20 13:40 -0600; wiring, six joins, no uncertain item):
-  each of the six bit lines of columns c2..c7 runs on north of y 8040 as the same metal as `cdp2`'s bus
-  line of that slice (drawn y 7556-8040): **the bit lines of c2..c7 (`cdp3`'s bl_c2 and `cdp3_bl_c3`..`c7`) = `db_b5`, `db_b4`, `db_b3`, `db_b2`, `db_b1`,
-  `db_b0`.** So R14's six latch cells (row A) and the register cells of rows C and H in these columns
-  are written from data bus bits 5-0. See "The bit lines north of row A" under Logic.
-- NOT traced: the gate cluster beside row A (x 7780-8200, y 8260-8800): surveyed, with a draft, and
-  left out of the trace because five diffusion boundaries in it cannot be decided from the photos
-  (Not done).
+(2026-12-17.) Everything this package holds is traced: 0 errors, no open net, no uncertain item on the parts of
+the run of 2026-12-17.
 
-Run of 2026-11-21 18:37 -0600 (one small item of the Left list; wiring only, one pad with a contact, no transistor): **the
-metal north of the pad (7835,8862)** (the east end of `busl_x7122`'s row y 8863): it ends on a pad
-(7834,8647), whose poly row runs east toward the second box of the cluster beside row A (AMB-047); drawn to
-x 7905 (port). See "`busl_x7122`'s metal north" under Logic.
+- **Registers**: row C (R12, c2..c7) and row H (R13, c0..c7), cell `cdp3_reg`, with their write lines and the
+  read gates of rows E and F onto bus N; row A (c2..c7), R14's latch and its comparator with line g,
+  match line `g_eq_r14`.
+- **The cursor match**: `cur_eq_n` = NAND(`bus_eq_r15`, `g_eq_r14`) beside row C, and the latch beside row A
+  that holds it while `ck_out` is low: `cur_eq_q`, and its inverse `busl_x7122`, which goes to the six-input NOR
+  `bc2_w15739` at the head of the cursor's path (AMB-047 resolved; R51 done for the cluster).
+- **The bit lines are the data bus**, all eight: c2..c7 are `db_b5`..`db_b0`, c1 is `db_b6`, c0 is `db_b7`.
+- **Clocks**: `clk_lc` = NOT `ck_out` (the wide inverter x 7475-7780, y 8640-8850) and U1, `cdp3_w8063` = NOT
+  `clk_lc`, the latch's enable.
+- The channels B, D and G with their tracks to both edges.
 
 ## Inventory
 
@@ -222,7 +197,7 @@ Where row C has no cells there is one gate. Its pull-down chain is a diffusion
 rail at the bottom (8000,9378); its load is a poly block 8116-8150 over a strip to a VCC
 contact (8178,9275) under a wide VCC metal that becomes c1's VCC rail.
 
-    out = NAND(bus_eq_r15, g_eq_r14)        extracted as cdp3_bl_c1 (see below)
+    cur_eq_n = NAND(bus_eq_r15, g_eq_r14)        (until 2026-12-17 extracted as cdp3_bl_c1: see below)
 
 - `bus_eq_r15` (gate 1, y 9279-9300): poly from the west edge along y 9450 to a contact
   (7765,9448), a metal bar east along y 9451, up the lower piece of the x 7880 line to
@@ -230,22 +205,108 @@ contact (8178,9275) under a wide VCC metal that becomes c1's VCC rail.
 - `g_eq_r14` (gate 2, y 9328-9348): the gate poly runs down the left side and east along
   y 9423 to a contact (8335,9428) on a metal line at x 8327 that comes down from above
   y 9150 (not followed).
-- Output: (1) a buried contact at the top left of the chain (7924-7958 x 9238-9271) to a
-  poly strip and pad, contact 7878,9228, and up the upper piece of the x 7880 line past
-  y 9150 (not followed; the two pieces of that line are separate, poly lies between the
-  two contacts); (2) the load block's pad (8081-8105 x 9221-9254), on which **line e of
-  c1** lands (contact 8080,9234). The pad is read as joining metal, load gate and output
-  strip in one box (`?B`), which makes the gate's output and c1's line e one net.
-- So, as traced, c1's line e (the "bit line" of the row H cell in c1, running on up past
-  y 9150 and down to the bottom edge) is driven by this gate. What that means for the
-  row H bit in c1 is open: see Ambiguities.
-- `cdp3_k_a` only passes: metal at x 7835 from channel B (contact on the y 8864 poly from
-  the west edge: seen by the first run, not re-checked, drawn `?`) down to a contact
-  (7833,9165) on a poly line y 9168 that runs east to a contact at (8290,9165) (metal
-  there not followed), on down to a contact (7835,9401), a poly cross-under below the
-  metal bar of `bus_eq_r15` (no metal over it, checked at 4x in both metal shots), contact
-  (7835,9490), metal west and then down at x 7772 to a contact at about (7770,10135)
-  between rows E and F, which is not traced.
+- Output: a buried contact at the top left of the chain (7924-7958 x 9238-9271) to a poly strip and pad, contact
+  7878,9228, and up the upper piece of the x 7880 line to the pad (7878,8385) (the two pieces of that line are
+  separate, poly lies between the two contacts). The load's plate is tied to the output strip by a buried
+  contact at (8092,9233).
+- **Line e of c1 only passes over that tie box** (corrected 2026-12-17; the first run read a metal contact there,
+  "`?B`, one box joining metal, load gate and output strip", which put the NAND's output on c1's bit line). The box
+  (8084-8105 x 9222-9250) has a flat tan floor in the clean shot and no hole, like the two boxes of the latch
+  below and unlike the pads (7940,8300), (7945,8750), (7878,9228), whose holes are round and green in the same
+  shot (`tools/cdp3_mos.py`, five shots, 7x; `tools/px.py row 9234`); both edge lines of the metal run on over
+  it (chip 2, 58 of 61 rows).
+- `cdp3_k_a` only passes: metal at x 7835 from a contact (7833,9165) on the poly line y 9168 (east end: the
+  contact (8290,9165)) down to a contact (7835,9401), a poly cross-under below the metal bar of `bus_eq_r15` (no
+  metal over it, checked at 4x in both metal shots), contact (7835,9490), metal west and then down at x 7772 to the
+  contact (7771,10143). It is a piece of data bus bit 7 ("Data bus bit 7" below).
+
+### The cursor match latch beside row A (2026-12-17; traced; AMB-047 resolved)
+
+x 7780-8260, y 8240-8830: three units on the VSS rail x 7990-8036, 11 transistors, with ck = `cdp3_w8063` (a
+buffered `ck_out`):
+
+```
+cur_eq     = NOT cur_eq_n                                            unit a, y 8317-8411
+cur_eq_q   = NOT(busl_x7122 OR (cdp3_w8063 AND cur_eq_n) OR rst_b)   unit b, y 8356-8594
+busl_x7122 = NOT(cur_eq_q OR (cdp3_w8063 AND cur_eq))                unit c, y 8577-8808
+```
+
+A cross-coupled pair gated by ck: while `ck_out` is high `busl_x7122` follows `cur_eq_n`, and it holds when
+`ck_out` falls; `rst_b` high forces `cur_eq_q` low. So `busl_x7122` is the cursor match, active low, held.
+(That the comparators' lines are the memory address, so that this is the cursor, is believed as before.)
+
+- **The same latch is drawn elsewhere, firm**: `tools/findcell.py` on the cluster's metal finds `tl4`'s latch
+  (4646-4961 x 3217-3757) at offset (-3254,-5053), score 0.72, with the same devices, the same equations and the
+  same closed poly stub on a buried contact that leads nowhere ((7938,8474) here).
+- **The metal x 7927-7957 is `cur_eq`'s** and has two contacts, its end pads (7941,8301) and (7945,8752). The boxes
+  under it at (7938,8474) and (7938,8650), on which the earlier runs' readings failed, are buried contacts with
+  the metal passing over: no pad ring, no hole, a flat tan floor in the clean shot, against a round green hole in
+  both end pads (`tools/cdp3_mos.py OUT 7940,8300 7938,8474 7938,8650 7945,8750 8092,9232`). The first is the closed
+  stub; the second joins `busl_x7122`'s row y 8647 to unit c's node.
+- **The diffusion is one across each of the gaps between two metals** the earlier runs left open
+  (`tools/cdp3_gap.py`, mean red minus green; field controls in the same gap):
+
+  | gap x 7970-7980 | metal | clean shot | |
+  |---|---|---|---|
+  | 8466-8486 (stub box, unit b's node) | +30 | +13 | joined |
+  | 8542-8550 (west finger, lower VSS box) | +11 | +15 | joined |
+  | 8662-8672 (unit c's box, its node) | +17 | +14 | joined |
+  | 8706-8716 (unit c's west side, its middle node) | +13 | +16 | joined |
+  | 8570-8600 and 8600-8628 (controls) | +1, +14 | -14, -15 | field |
+
+  The clean shot separates them; the metal shot alone does not (+14 on field). The two crossings of the
+  other gap, x 8046-8058 at y 8480-8490 and 8616-8628, read +18 and +20 in the clean shot (field at
+  y 8180-8270 and 8690-8730: -1, +1).
+- Loads: L1 (8103-8157 x 8317-8384) tied at (8110,8400), L2 (8103-8157 x 8429-8518) at (8073,8457), L3
+  (8103-8157 x 8548-8620) at (8065,8584); VCC contacts (8185,8362), (8183,8480), (8182,8580).
+- Gate polys: `cur_eq_n`'s row from the pad (7878,8385) is unit b's first gate and, turning north east of the
+  rail, unit a's; ck's row from the pad (7836,8430) is unit b's second gate, and its second row (pad (7838,8582),
+  a column x 7788-7806, row y 8677-8698) unit c's first; the row y 8505-8525 is two polys, `rst_b` on unit b's
+  west finger and `busl_x7122` (L3's plate) on its east finger, with the gap x 7979-7997 between them; `cur_eq_q`
+  goes by a metal from the pad (8120,8448) to the pad (8121,8664) and unit c's gate.
+- `busl_x7122` leaves west on the row y 8637-8658 to the pad (7834,8647), the metal x 7835 and the row y 8863
+  (`busl_x7122`'s section below). The row's `?` from x 7592 to the pad (7834,8862) is removed (2026-12-17): salmon
+  between two unbroken edges from x 7610 in the clean shot, a round hole at (7836,8862). West of x 7592, under the
+  wide rail, it is `busl`'s `?P` (AMB-046): the clean shot's dark red patch there has both edges unbroken in all
+  four shots, and the latch gives the row the driver that the broken reading would deny it.
+
+**c1's line e is `db_b6`**: the metal x 8064-8087 runs through the cluster from `cdp2`'s bus line (y 7825) to row D.
+Both its edge lines are there on every plain row tested (y 8120-8230, both chips) and on most rows over the ties
+of L2 and L3 and over the NAND's box; `tools/tl5_tracks.py v 8076 7500 7840` gives only bars of 20 px or less.
+
+### Data bus bit 7: from `cdp1` to the bit line of c0 (2026-12-17; traced, wiring only)
+
+Columns c0 and c1 have no cell in rows A and C, so bit 7 goes round the west logic. From `cdp1`'s contact
+(9290,5070) on the line `db_b7` (firm there), north to south:
+
+| Piece | Where | Drawn in |
+|---|---|---|
+| metal | from the pad south, a jog on y 5101-5117 to x 9335, down to the pad (9332,5782) | `cdp3`, last 94 px `cdp2` |
+| poly | the jumper y 5783 west to the pad (8943,5782) | `cdp2` |
+| metal | x 8946 to the pad (8943,6044), where it ends | `cdp2` |
+| poly | line y 6042 west to the contact (8335,6042) | `cdp2` |
+| metal | x 8335 to the pad (8335,6714) | `cdp3` |
+| poly | y 6715 west to the pad (8161,6716) | `cdp3` |
+| metal | x 8162, over `cdp2`'s piece `ga` and through row C's slice s1, to the pad (8162,8060) | both |
+| poly | y 8060 east to the pad (8291,8060) | `cdp3` |
+| metal | x 8291 to the contact (8290,9165) | `cdp3` |
+| poly, metal | `cdp3_k_a`: y 9168, x 7835, the cross-under, x 7772 to the pad (7771,10143) | `cdp3` |
+| poly | y 10141 west, x 7692 south to the pad (7687,10272) | `cdp3` |
+| metal | x 7687 into the row H cell of c0 | `cdp3` |
+
+- Pads: each of the six drawn here has a hole in the clean shot and a ring with a bright centre in both metal
+  shots (`tools/cdp3_mos.py OUT 8335,6714 8161,6716 8162,8060 8291,8060 7771,10143 7687,10272`).
+- Each metal is one piece: `tools/follow.py` from (8335,6650) N ends at y 6042, (8161,6760) S at y 8066, (8291,8100)
+  S at y 9170, (9335,5130) S at y 5788, with `--gap` 40 or 60.
+- Crossings without a contact, at the follower's candidates: (8161,7050), (8163,7610), (8165,7685), (8165,7735),
+  (8292,8735), (9335,5536): no hole (same tool); the metal is narrow there because it runs over poly.
+- **What made `cdp2_trk_s3` look like this wire was an error in `cdp2`** (R68): its slice s3's through track was drawn
+  straight from the pad (8943,6044) to row B. The metal ends on that pad (bare ground at y 6066-6078 in both metal
+  shots, open poly at y 6340-6380); the track is another metal, x 8900, on line y 5826 (`rax_o4`), which jogs east
+  at y 6386-6397 to x 8942. Corrected in `trace/cdp2.txt`, its own commit.
+
+So `db_b7` writes bit 7 of R13 (row H, c0) and R15 (`cdp4`'s slice s0), and the same eight lines write R12-R15. The
+widths agree with the data sheet, and c0 lies next to c1 = `db_b6`.
 
 ### West logic: U1 and the lines into the cluster beside row A (2026-11-20; traced)
 
@@ -296,10 +357,8 @@ stretches over 14 px are the ring of the contact at y 7789 ON the line (bright c
 | `cdp3_bl_c7` | 10419 | `cdp2_c_s7_bus` = `db_b0` |
 
 No gate's equation changes: six bus equations (`db_b#` = NOT `dl#_q_n`) gain the alias, and 108 transistor
-terminals in this package now read `db_b#`. **Not joined**: c1's line e (x 8076). Its metal north of
-y 9150 fails the metal test on long stretches inside the cluster beside row A (y 8377-8768, narrow and
-dim); `cdp2` names the bus line at x 8075 `db_b6`. If they are one metal, the gate beside row C has
-`db_b6` on its load's pad (the `?B` there): not established.
+terminals in this package now read `db_b#`. c1's line e (x 8076) is `db_b6` and c0's is `db_b7` (2026-12-17:
+"The cursor match latch", "Data bus bit 7").
 
 ### The clock inverter (piece `ckb`, 2026-11-20; traced)
 
@@ -340,8 +399,8 @@ cdp3_w8063 = NOT clk_lc                                  U1
 
 ### `busl_x7122`'s metal north of its pad (2026-11-21; traced, wiring only)
 
-The pad (7835,8862) at the east end of `busl_x7122`'s row y 8863 (the row and the pad's contact are marked
-uncertain where the row lies under the wide rail: `busl`'s Ambiguity 17) carries a thin metal (12 px) that
+The pad (7835,8862) at the east end of `busl_x7122`'s row y 8863 (uncertain west of x 7592, under the wide rail:
+`busl`'s Ambiguity 17) carries a thin metal (12 px) that
 runs north on x 7835:
 
 - from the stub drawn before (to y 8800) on north to its end on a pad with a contact at (7834,8647)
@@ -357,10 +416,8 @@ runs north on x 7835:
   box (7935,8648) under the metal x 7927-7957 (`tools/px.py row 8647 7790 7960 6`; `x7835_a.png`,
   `ov_x7835.png`). Nothing leaves the pad west or north (field).
 
-The row is drawn to x 7905 (port). **How it meets the box (7935,8648) is not read here**: that box is one of
-the two "contacts" of the metal x 7927-7957 that AMB-047 turns on. This row arriving at it from the west fits
-the reading that the box is a poly pad (a pad of this row with a contact from that metal) rather than a
-diffusion: a lead for whoever reads the cluster, not a finding.
+The row runs on to the box (7938,8650), a buried contact on unit c's node of the cursor match latch, which drives
+it (2026-12-17).
 
 ### Channel B (traced, wiring only)
 
@@ -420,7 +477,7 @@ West edge, x 7600 (all poly, all continue west beyond x 7540):
 | Name | y | Direction | What |
 |---|---|---|---|
 | cdp3_g_c7 .. cdp3_g_c2 | 8907, 8950, 8994, 9037, 9080, 9123 | ? | one line into each row A cell |
-| cdp3_k_a | 8864 | ? | poly to the x 7835 metal (first run's observation, drawn `?`); passes the gate beside row C and ends at about (7770,10135). The y 9168 poly on the same net starts at x 7820, not at the west edge |
+| busl_x7122 | 8864 | out | the cursor match latch's output (active low), from the pad (7834,8862) |
 | bus_eq_r15 | 9450 | in | gate 1 of the NAND beside row C |
 | cdp3_cw_c7 .. cdp3_cw_c2 | 9581, 9624, 9668, 9711, 9754, 9797 | out | row C register outputs (true), each from a 26/16 load |
 | rsel12_buf | 10057 | in | read row C onto N |
@@ -445,25 +502,17 @@ Top edge (y 8450) and bottom edge (y 11200), per column (x for c5):
 | Line | x | What |
 |---|---|---|
 | VSS rail | 9548-9596 | contacts at 9568,8437 and 9568,8500 (row A), 9570,11200 |
-| cdp3_bl_cN | 9628-9648 | bit line. Top edge: c2..c7 (through channel B; through the row A cells drawn `?`, each with a contact at about y 8782 that is not drawn). c1 runs on up past y 9500, not followed; c0 seen only from y 10684. Bottom edge: c0..c7, drawn `?` through row I (metal present all the way, profile) |
+| cdp3_bl_cN | 9628-9648 | bit line. Top edge: c2..c7 (through channel B; through the row A cells drawn `?`, each with a contact at about y 8782 that is not drawn). (c1 is `db_b6`, one metal with `cdp2`'s x 8076; c0 is `db_b7`, which comes in by the pads of "Data bus bit 7".) Bottom edge: c0..c7, drawn `?` through row I (metal present all the way, profile) |
 | cdp3_f_cN (N 2..7) | 9675-9692 | from the row A cell (via the link in channel B); no contact in rows C-H; drawn `?` through row I to the bottom edge |
 | VCC rail | 9765-9815 at the top, 9770-9815 at the bottom | |
 
-Into parts not yet traced (the labels sit on the stubs):
-
-| Name | Layer | Where | To |
-|---|---|---|---|
-| g_eq_r14 | metal | x 8327, y 9150, going up | gate 2 of the NAND; source above not followed |
-| cdp3_bl_c1 | metal | x 7880, y 9150, going up (output of the NAND) and x 8076, y 9150, going up (line e of c1) | logic beside row A |
-| cdp3_k_a | metal | stub at (8290,9150-9178); and x 7772, y 10150 | not followed |
-| cdp3_g_cN (N 2..7) | metal | x 9731 + 390 (N-5), y 8790 | row A cell |
-| x 9893 line (same net as cdp3_f_cN) | metal | x 9893 + 390 (N-5), y 8790 | row A cell |
-
-Into the cluster beside row A (run of 2026-11-21):
+Other ports:
 
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
-| `busl_x7122` | poly | (7905, 8637-8658) | from `busl`'s row (through its uncertain stretch under the wide rail) | the poly row east of the pad (7834,8647) at the north end of the metal x 7835; runs on 15 px to the box (7935,8648) of the cluster (AMB-047), not read |
+| `rst_b` | poly | (7900, 8505-8525) | in | `eof`'s row from the pad (7878,8315): gate of the cursor match latch |
+| `db_b7` | metal | (9291, 5070) | in | from `cdp1`'s pad of `db_b7` |
+| `db_b6` | metal | (8066-8086, 7825) | in | c1's bit line onto `cdp2`'s bus line |
 
 ## Ambiguities
 
@@ -482,18 +531,8 @@ Into the cluster beside row A (run of 2026-11-21):
   9287-9312 (between the two edges of the strip under it), in all six cells. Read as no
   contact: the line is no wider than elsewhere, and the clean shot shows unbroken poly
   below. A contact there would put line f on the grounded poly.
-- **Pad of the NAND's load** (8079-8107 x 9241-9258, `?B`). In the clean shot the pad is a
-  pale box with a heavy outline directly above the output strip, with a thin dark line
-  between them at 1.85x; line e's contact ring sits on it. Readings: (a) one box joining
-  metal, poly and diffusion (adopted: a depletion load needs its gate on its output, and
-  no other tie is visible); (b) metal to poly only, the load being a pull-up gated by
-  line e. Needs a 5x look at 8060-8110 x 9215-9280.
-- **A gate driving a bit line.** With reading (a) c1's line e is the NAND's output, yet
-  the same line is the bit line of the row H register cell in c1 and runs on south. Either
-  line e of c0/c1 is not a data-bus bit line below (the row H bits in c0, c1 would then
-  be loaded from logic), or it is cut somewhere between y 9560 and 10690 (seen unbroken
-  only at 0.95x), or the reading is wrong. Not resolved; the c2..c7 bit lines are not
-  affected.
+- (Closed 2026-12-17: "Pad of the NAND's load" and "A gate driving a bit line". The box is the load's tie with
+  line e passing over it, no contact; c1's line e is `db_b6` and the NAND's output is `cur_eq_n`.)
 - Rail identity. The rails are labelled from structure (loads hang from "rail a", pull-
   downs end on "rail d") and from their x matching the VSS / VCC rails that `cdp1`
   followed to the VSS pad plane at y 4530. Not followed through cdp2 here.
@@ -510,92 +549,12 @@ Into the cluster beside row A (run of 2026-11-21):
 
 ## Not done
 
-- **The gate cluster beside row A** (x 7780-8200, y 8260-8800; run of 2026-11-20): surveyed at 5-9x and
-  drafted, **not in the trace**. Survey and draft: `cache/scratch/cdp3/survey.md`, `draft-ku.txt`; views
-  `ka_*`, `kb_*`, `cm_a`, `cm_b`, `k1_*`, `kB`, `kC1`-`kC3`, `kL1`, `kL2`, `j1`-`j5`. What is read:
-  - Three gates on the rail x 7986-8030 (`vss`: contacts (7998,8338), (7995,8562), (7992,8788)) with
-    three loads east of it under a wide metal x 8160-8200 (boxes with contacts (8187,8362), (8185,8480),
-    (8173,8575)); each load's plate has a buried contact to its node.
-  - Their gate polys: the row of the pad (7878,8385) (the gate beside row C's output), which crosses the
-    rail's diffusion at y 8383-8405 and turns north east of the rail to cross a strip y 8335-8375; the
-    row of U1's output (pad (7836,8430)) at y 8428-8452; an L from the pad (7878,8315) to a row
-    y 8502-8525 over two fingers (x 7932-7966, x 8003-8040), which runs on east and south into the third
-    load's plate; U1's second row y 8675-8697; a row y 8730-8752 from a pad (7945,8750); a row
-    y 8645-8668 from a pad (8118,8660) east of the rail.
-  - A metal x 7927-7957 from a pad (7940,8300) (the poly of the first load's plate) contacts two
-    diffusions, at (7937,8474) and (7935,8648), and goes on.
-  - **Undecided**: five boundaries between diffusions lie in the 25 px gaps between two metals (x 7960-7985
-    and x 8040-8060), where the clean shot shows a dark bar whether the diffusion is continuous or two
-    edges meet, and the chip-2 stripped shot is fringes: the contact box (7930-7966, 8457-8498) against
-    the node east of it; the box (7930-7968, 8527-8560) against the rail box (7985-8035, 8537-8592); the
-    stem (7945-7968, 8660-8672) against the arm x 7985-8010; the box (7945-7968, 8700-8722) against the
-    node east of it; the band y 8612-8632 (x 7985-8045) against the diffusion x 8060-8095. With all five
-    joined the third gate would gate its own node; with none joined two transistors hang on closed
-    boxes. Which are joined decides whether there are two or three separate gate outputs. One reading
-    that makes sense throughout (second and fourth joined, first separate): `P` = NOT(row C gate's
-    output OR `A` OR `cdp3_w8063` AND row y 8740), `N` = NOT(`A` OR row C gate's output AND `cdp3_w8063`),
-    `A` = the third node. Believed at most.
-  - **Review round 2's independent reading** (2026-11-20): all five boundaries are one diffusion each
-    (controls in the same gap: field shows a green strip at x 7968-7974 in the clean shot and an edge
-    line in both metal shots; two diffusions, at the box (7935,8648), show the box's edge and green
-    field; the five pairs show neither). And: the row y 8502-8525 may not be continuous under the rail at
-    x 7984-8005 (pink in the clean shot there, an orange patch inside a dark ring in both metal
-    shots). If it is two polys, the west one (from the pad (7878,8315)) and the east one (into the
-    third load's plate) are different nets, which may remove the contradiction. Start there.
-  - **Checked 2026-11-20 13:52: the row is two polys.** At y 8502-8525 the west poly (from the pad
-    (7878,8315)) ends at about x 7977 and the east poly starts at about x 7995: between them the clean
-    shot is pink (field under metal) and chip 2's metal shot grey bare ground, in a notch of the rail
-    (`cache/scratch/cdp3/j6.png`, 9x, three shots; `textmap.py 7960 8490 8050 8536 3`). The east poly
-    crosses the east finger (x 8003-8040) and runs on east and south (x 8058-8072, y 8505-8545) into the
-    third load's plate. With all five boundaries joined this still leaves a transistor whose gate and
-    drain are one net (the east finger: gate = the third load's plate, which is tied to its node, which
-    by boundaries (e), (c) and the metal x 7927-7957 is the node above the finger). So one of these is
-    still misread: the two contacts of that metal ((7937,8474), (7935,8648)), the plates' ties, or a
-    boundary. Not resolved; nothing of the cluster is drawn.
-  - A last observation (2026-11-20 14:12): in the chip-2 stripped shot the box of the first contact
-    (7930-7950, 8455-8485) reads orange, red far over green, like poly (`textmap.py 7918 8452 7964 8496 2
-    --acid`; `cache/scratch/cdp3/c1.png`, 10x), where the clean shot has it tan like diffusion; it lies
-    under the 30 px metal, where the stripped shot may be fringes. If that box (and its twin at
-    (7935,8648)) is a poly pad and not a contact to diffusion, the metal x 7927-7957 joins three polys and
-    the contradiction goes away. Whoever takes this up: settle those two boxes first.
-  - Known inputs of the cluster: `cdp3_w8063` (a buffered `ck_out`, two rows), the gate beside row C's
-    output line (`cdp3_bl_c1` as extracted), and a line from a pad (7987,6845) by a metal to the pad
-    (7878,8315) (source west of (7335,6845), not followed).
-  - Also there and not drawn: two thin metals at x 8050-8058 and x 8076-8084 (narrow, in pieces), the
-    metal from the pad (8118,8448) south, the metal from the north onto the pad (7878,8315) (follower:
-    a corner (7989,7386), end (7986,6844)).
-- (Done 2026-11-19: row A, y 8040-8830, and what the notes called row I, which is `cdp4`'s comparator
-  row, traced there in its run 3. The items below on the row A cell and row I are superseded by "Row A"
-  under Logic.) Left from row A: (done 2026-11-20: the bit lines join `cdp2`'s bus lines; they are `db_b5`..`db_b0`;
-  c1's line e at x 8076 is not followed north of y 9150); the logic beside row A (x 7600-8300, y 8040-8800), through which `g_eq_r14`'s
-  thin metal only passes.
+Nothing of this package's circuits is left. Around it:
 
-- Row A cell (c2..c7, y about 8400-8790, cut by the top edge): not a copy of `cdp3_reg` in
-  any orientation (findcell finds nothing above 0.5 in y 8250-8900). Not traced.
-- Row I (y 11050-11200+): not a copy of `cdp3_reg` (nothing above 0.5 in y 10950-11600),
-  nor of cdp2's latch. It is the top of the tall cell row that `cdp4` lists as its row R1
-  (y about 11100-11800), so it belongs with that block; lines e and f run into it.
-- The logic beside row A, x 7600-8400, y 8440-8800 (contacts at about 7840,8480;
-  7880,8480; 7790,8560; 7850,8600; 7960,8640; 8060,8620; 8140,8590), and where the lines
-  from the gate beside row C go in it (x 7880, 8076, 8327 and 8290 at y 9150).
-- What is known of the row A cell (c5 coordinates, from a 1.5x view): spans y about
-  8330-8790 and probably further up (cdp2 calls y 7980-8450 its row D); contacts on the
-  VSS rail at 9568,8437 / 9568,8510 / 9570,8635 / 9565,8780; a bit-line contact on a
-  diffusion box 9615-9680 x 8752-8812 (9636,8782), 30 px above `wr_r14`; other metal
-  contacts at about 9716,8427 / 9838,8537 / 9828,8622 / 9760,8687 / 9872,8750; line g
-  (from the west, channel B) and the x 9893 line (to line f, going south to cdp4) end
-  in it. *Believed:* a second 6-bit register on the same bit lines, with more logic per
-  bit (comparator?), whose per-bit output is line f.
-- The VCC rails are drawn in channel B, in the register rows and between them (c2..c7);
-  not through rows A and I, and not for c0, c1 in rows D-G (next item).
-- c0 in rows D-G is not standard: a wide rail at x 7680-7728 from the top of row D to
-  y 10150, which jogs right (y 10150-10400, contacts at about 7770,10135 and 7685,10280)
-  to the usual VCC position x 7775-7822 above row H; a thin line at x 7772 comes down from
-  the logic above and ends at the 7770,10135 contact. c1's VCC rail starts at y 9750 with
-  a tab to x 8255; above it a narrower line at x 8215-8255 comes down from the logic.
-
-- From the run of 2026-11-21: `busl_x7122`'s row east of (7905,8647): its meeting with the box (7935,8648) under
-  the metal x 7927-7957 (part of the cluster's question, AMB-047).
+- `busl_x7122`'s row under the wide rail, x 7550-7592 (`busl`'s `?P`, AMB-046): the readings above speak for one
+  poly; the mark is `busl`'s to remove.
+- The bit lines of c3..c7 carry `db_b4`..`db_b0` by `cdp2`'s narrow necks (AMB-019).
+- The gate lines' east ends of rows E and F, seen at 0.85x only (no connection depends on them).
 
 ## Tools and method notes
 

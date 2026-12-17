@@ -7,7 +7,7 @@ cdp3_bl_c6    M      10019-10037,7556     in   the bit line of column c6 onto cd
 cdp3_bl_c7    M      10410-10428,7556     in   the bit line of column c7 onto cdp2's bus-line metal (cdp2_c_s7_bus): one net (alias)
 clk_lc     M      6450,8292-8310   out  the staircase line from the clock inverter's pad (7400,8778) onto lc2's metal B (latch C's enable): one net
 ck_out        P      7475,8722-8745   in   the poly of eofw's corner pad (7446,8732): the gate of the clock inverter
-cdp3_w8063    P      7950,8419-8441   out  U1's output: the poly row of the pad (7836,8430), into the cluster beside row A
-cdp3_w8063    P      7790,8566-8590   out  U1's output: the poly of the pad (7838,8582), west and round into a row y 8675-8697 of the cluster
-cdp3_bl_c1    P      7950,8377-8400   out  the gate beside row C's output line: the poly row of the pad (7878,8385), into the cluster
-busl_x7122    P      7905,8637-8658   out  the poly row east of the pad (7834,8647) at the north end of the metal x 7835 (from the pad (7835,8862) of busl's row y 8863); runs on 15 px to the box (7935,8648) of the cluster beside row A (AMB-047): not read
+busl_x7122    P      7592,8853-8875   out  the cursor match latch's output (active low): the row y 8864 from the pad (7834,8862), onto busl's row under the wide rail
+rst_b         P      7900,8505-8525   in   eof's row from the pad (7878,8315): a gate of the cursor match latch beside row A
+db_b6         M      8066-8086,7825   in   c1's bit line (cdp3_bl_c1) onto cdp2's bus-line metal: one net (alias)
+db_b7         M      9291,5070        in   cdp1's pad of db_b7: from here the bus line runs round the west logic to c0's bit line (cdp3_bl_c0)

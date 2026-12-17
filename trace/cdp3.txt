@@ -439,6 +439,7 @@ N P 9650,10757 wr_r13
 # of the row H cell lies in the open, so no line f passes there). Seen at 0.95x in c1, 1.6x in c4.
 M 8076,9555 y10690 w=20
 N M 8076,9600 cdp3_bl_c1
+@alias db_b6 cdp3_bl_c1                # (2026-12-17: one metal, see the NAND's section below)
 M 8466,9555 y10690 w=20
 N M 8466,9600 db_b5
 M 8857,9555 y10690 w=20
@@ -574,15 +575,16 @@ N M 8327,9160 g_eq_r14
 D 8055,9248:8215,9273
 D 8148,9250:8212,9300
 P 8116,9240:8150,9302                 # block over the strip
-P 8081,9221:8150,9246                 # its top, west to the pad that line e of c1 lands on
-P 8083,9240:8105,9254
-C 8080,9234 s=24x24
-?B 8079,9241:8107,9258                # pad on the output strip too (metal, poly and diffusion in one box)? see notes
+P 8084,9221:8150,9244                 # its top, west to its tie: a buried contact on a tab of the output strip,
+D 8079,9221:8105,9252                 #   the build of the ties of the latch at y 8300-8800. Corrected 2026-12-17: line e of c1
+B 8077,9217:8108,9249                 #   (x 8064-8087) passes over its west half without a contact (no hole in any stripped
+                                      #   shot, no pad: notes, "The cursor match latch"); until then a C joined the two here
 M 8160,9150:8250,9395                 # VCC metal: wide here, narrower below, joins c1's rail at y 9750
 M 8228,9390 y9760 w=44
 N M 8200,9200 vcc
 C 8178,9275
-M 8076,9150 y9560 w=20                # line e of c1: runs on up past y 9150
+M 8076,7825 y9560 w=20                # line e of c1: data bus bit 6, one metal with cdp2's bus line of slice s1
+                                      #   (M 8075,7519 y7556 and its latch cell); over the latch below without a contact
 # --- output also leaves on a poly strip from a buried contact at the top left of the body to a
 # pad, and up from there on the upper piece of the x 7880 line
 D 7926,9240:7956,9270
@@ -591,6 +593,7 @@ P 7895,9247:7955,9265
 P 7866,9212:7902,9252
 C 7878,9228
 M 7880,9150 y9242 w=22                # upper piece: runs on up past y 9150
+N M 7880,9180 cur_eq_n
 # --- gate 1 input: poly from the west edge along y 9450, contact, metal bar, up the lower piece
 # of the x 7880 line to the pad of gate 1
 P 7600,9450 x7785 w=18
@@ -601,26 +604,26 @@ M 7880,9285 y9462 w=22
 C 7878,9297
 # --- a line that only passes: x 7835 metal from a contact on the y 9168 poly (which runs east to a
 # contact at 8290,9165) to a poly cross-under below the metal bar; then west and down on the x 7772
-# line, which ends at a contact at about (7770,10135) that is not traced.
+# line, which ends at a contact (7771,10143). It is data bus bit 7 (2026-12-17, "Data bus bit 7" below).
 # Corrected 2026-11-20 (coordinator, from busl run 11's handoff; both metal shots,
 # cache/scratch/refresh/h_k_a.png): the metal does not come from channel B. There is no metal at
 # x 7835 between y 8880 and y 9160 (only the poly rows of the field); the metal starts at the contact
 # (7833,9165). The poly row y 8864 and its contact pad (7834,8862) are another net, busl's
-# busl_x7122 (its row is drawn to x 7592; this ?P is lengthened 8 px west to meet it, still
-# uncertain under the wide rail: busl's Ambiguity 17). That pad's metal goes NORTH to a pad at about
-# (7834,8645): not drawn.
-?P 7592,8864 x7848 w=18
-?C 7834,8862 s=24x24
+# busl_x7122 (its row is drawn to x 7592, uncertain west of there under the wide rail: busl's
+# Ambiguity 17). That pad's metal goes NORTH to the pad (7834,8647), below. Re-read 2026-12-17:
+# salmon poly between two unbroken edges from x 7610 to the pad, a round green hole at (7836,8862).
+P 7592,8864 x7848 w=18
+C 7834,8862 s=24x24
 M 7835,8876 y8800 w=24                # stub of that pad's metal north (both metal shots); not followed
 M 7835,9150 y9414 w=24
 C 7833,9165 s=24x24
 P 7820,9168 x8305 w=18
 C 8290,9165 s=24x24
-M 8290,9150 y9178 w=24                # stub: the metal on this contact was not followed
+M 8291,8060 y9178 w=22                # the metal on this contact: up to a pad at y 8060 (see "Data bus bit 7" below)
 C 7835,9401 s=24x24
 P 7826,9390:7848,9502                 # cross-under: no metal over it between the two contacts (4x, both chips)
 C 7835,9490 s=24x24
-M 7848,9490 x7772 y10150 w=18
+M 7848,9490 x7772 y10146 w=18
 N M 7835,9300 cdp3_k_a
 
 # ======================================================================
@@ -767,7 +770,7 @@ M 7330,8757 x7146 y8713 x7012 y8621 x6843 y8541 x6667 y8452 x6467 y8301 x6450 w=
 M 7837,8062 y8582 w=20
 P 7818,8413:7855,8447                 # pad (7836,8430)
 C 7836,8430
-P 7836,8419:7950,8441                 # its poly row east, into the cluster (port at x 7950)
+P 7836,8419:7950,8441                 # its poly row east, into the cluster 
 P 7820,8566:7856,8598                 # pad (7838,8582)
 C 7838,8582
 P 7790,8566:7838,8590                 # its poly west (port at x 7790)
@@ -779,7 +782,7 @@ P 7790,8566:7838,8590                 # its poly west (port at x 7790)
 M 7880,8385 y9150 w=22
 P 7860,8368:7896,8402                 # pad
 C 7878,8385
-P 7878,8377:7950,8400                 # its poly row east (port at x 7950)
+P 7878,8377:7950,8400                 # its poly row east 
 
 # ================================================================ run of 2026-11-20: the bit lines are cdp2's bus lines
 # cdp2 draws each slice's bus-line metal up... down to y 7556; this file's bit lines start at y 8040.
@@ -842,3 +845,124 @@ M 7835,8810 y8640 w=14
 P 7817,8630:7851,8660
 C 7834,8647 s=20x20
 P 7834,8647 x7905 w=20
+
+# =====================================================================================
+# The cursor match latch beside row A (x 7780-8260, y 8240-8830; run of 2026-12-17; AMB-047 resolved)
+# =====================================================================================
+# The build of tl4's latch at (4646-4961, 3217-3757) and of tl1's units, offset 3254,5053. With ck = cdp3_w8063:
+#   cur_eq     = NOT cur_eq_n                              (unit a: one pull-down, load L1)
+#   cur_eq_q   = NOT(cur_eq_n AND ck OR rst_b OR Q)        (unit b: load L2)
+#   Q = busl_x7122 = NOT(cur_eq_q OR ck AND cur_eq)      (unit c: load L3)
+# The metal x 7942 carries cur_eq from unit a's pad to unit c's pad over two buried-contact boxes, with no
+# contact on either (five shots against the metal's two end pads: notes).
+# --- supplies
+M 8013,7825 y8455 w=46                # the VSS rail: cdp2's piece above, this file's below
+N M 8013,8250 vss
+M 8229,7825 y8260 w=50                # the VCC metal from cdp2's piece,
+M 8157,8246:8254,9155                 #   wide from y 8246, down to the NAND's piece
+N M 8200,8300 vcc
+# --- unit a
+D 7982,8317:8030,8380                 # VSS box
+C 7998,8338
+D 8025,8337:8092,8367                 # strip east: the pull-down's channel, the node,
+D 8092,8337:8165,8367                 #   under the plate
+D 8075,8337:8092,8411                 # the node's stem down to the tie
+D 8088,8388:8124,8411
+D 8157,8334:8215,8389                 # VCC box
+C 8185,8362
+P [ 7945,8377 7993,8377 8008,8386 8040,8386 8040,8323 8064,8323 8064,8408 8003,8408 7988,8398 7945,8398 ]
+P 8103,8317:8157,8384                 # L1's plate,
+P 8097,8368:8157,8384                 #   its foot
+P 8098,8380:8122,8410                 #   down into the tie
+B 8093,8386:8127,8415
+P 8103,8283:8123,8320                 #   and north to the row
+P 7940,8283:8123,8303                 # west over the rail (bare ground between it and the box)
+P 7925,8283:7966,8321                 # pad
+C 7941,8301
+M 7942,8300 y8752 w=30                # cur_eq's metal to unit c's pad
+N M 7942,8400 cur_eq
+P 7930,8733:7970,8771
+C 7945,8752
+# --- unit b
+D 7959,8356:8028,8480                 # VSS box's column: two gates in series (cur_eq_n, ck), then the node
+D 7959,8462:8046,8494                 # the node, across the gap x 7960-7985
+D 7930,8462:7972,8560                 # its west finger (gate rst_b) down to
+D 7965,8541:8046,8550                 #   the lower VSS box, across the same gap
+D 8009,8490:8046,8550                 # its east finger (gate Q)
+D 7982,8541:8030,8594                 # lower VSS box
+C 7998,8565
+P [ 7945,8419 7972,8419 7986,8431 8038,8431 8038,8451 7980,8451 7966,8441 7945,8441 ]
+P 7900,8505:7979,8525                 # rst_b's row (eof's port): ends in the gap
+P 7916,8460:7951,8487                 # a closed poly stub on the node's buried contact (goes nowhere; tl4 has the same)
+B 7926,8458:7957,8491
+D 8040,8476:8082,8494                 # the node east
+D 8078,8476:8165,8505                 #   under L2's plate
+D 8060,8447:8082,8480                 #   and up into the tie
+B 8056,8442:8086,8471
+P 8062,8446:8106,8466                 # L2's plate, its arm to the tie
+P 8103,8429:8157,8518
+D 8162,8453:8217,8508                 # VCC box
+C 8183,8480
+C 8120,8448                           # pad on the plate
+M 8121,8448 y8664 w=30                # to unit c's gate
+N M 8121,8530 cur_eq_q
+P 8104,8643:8145,8681
+C 8121,8664
+# --- unit c
+P 7842,8647 x7951 w=20                # busl_x7122's row on into the box
+N P 7900,8647 busl_x7122
+D 7930,8636:7970,8665                 # box with the buried contact
+B 7926,8632:7959,8666
+D 7942,8660:8012,8724                 # two gates in series on the west side: ck,
+D 7989,8612:8012,8665                 #   (the node's link north
+D 7989,8612:8060,8632                 #   and east to the node under L3)
+P 7788,8566:7806,8698                 # cdp3_w8063's column south (its own ends: y 8566 and this corner)
+P 7788,8677:8023,8698
+D 7979,8712:8048,8780                 # cur_eq,
+P 7965,8733:8062,8755
+D 7979,8755:8032,8808                 # lowest VSS box
+C 7999,8787
+D 8056,8577:8097,8688                 # the node under L3, the gate of cur_eq_q, and
+P 8045,8643:8110,8664
+D 8076,8680:8097,8785                 #   a strip down
+D 8040,8764:8097,8785                 #   to the VSS box
+P 7997,8505:8073,8526                 # Q's gate on unit b's east finger,
+P 8051,8499:8073,8572                 #   column
+P 8055,8548:8158,8575                 # L3's plate
+P 8103,8548:8158,8620
+P 8056,8560:8076,8597                 # its tie
+B 8053,8570:8084,8604
+D 8090,8577:8168,8607
+D 8162,8552:8217,8613                 # VCC box
+C 8182,8580
+
+# =====================================================================================
+# Data bus bit 7, from cdp1's contact (9290,5070) to the bit line of column c0 (run of 2026-12-17)
+# =====================================================================================
+# Columns c0 and c1 have no cell in rows A and C, so bit 7 goes round the west logic: a metal, a poly
+# jumper and line 6042 (both cdp2's), a metal x 8335, a poly hop under the VCC metal, a metal x 8162 through
+# row C's slice s1 (cdp2's "track b" there), a second hop, the metal x 8291, the poly y 9168, the metals
+# x 7835 and x 7772 (drawn above as cdp3_k_a), a poly under the VCC metal and the metal x 7687.
+N P 9300,5069 db_b7
+M 9291,5070 y5109 x9335 y5710 w=16    # from cdp1's pad, the jog, down to cdp2's piece in s4's column
+M 8335,6055 y6714 w=16                # from line 6042's west end down across channel 2
+P 8318,6697:8352,6731                 # pad
+C 8335,6714
+P 8160,6715 x8335 w=20                # poly west under db_b5's thin metal, the VCC metal
+P 8143,6699:8178,6733                 # pad
+C 8161,6716
+M 8161,6716 y7405 w=14                # down over the gate of tc1_ns3 (cdp2's piece ga) without a contact to row C's s1
+M 8163,7815 y8060 w=16                # out of row C's s1, across channel 3
+P 8145,8043:8180,8077                 # pad
+C 8162,8060
+P 8162,8060 x8291 w=20                # poly east under the VCC metal
+P 8274,8043:8308,8077                 # pad
+C 8291,8060
+P 7754,10126:7789,10158               # the pad at the foot of the metal x 7772
+C 7771,10143
+P 7771,10141 x7692 y10260 w=18        # poly west under the VCC metal and south beside it
+P 7676,10255:7705,10287               # pad
+C 7687,10272
+M 7687,10272 y10690 w=18              # c0's bit line, into the row H cell
+@alias db_b7 cdp3_bl_c0
+@alias db_b7 cdp3_k_a
