@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | mattgodbolt |
 | Claimed | 2026-12-17 15:47 -0600 |
-| Region | 11400-13350 x 6600-6850; 11280-11900 x 2180-5560 |
-| What | the supply strip between amr and mra: the seven rails leaving amr at y 6600, the VCC metal y 6620-6660, the west part of the VSS plane |
+| Region | 11400-13350 x 6600-6850; 11280-11900 x 2180-5560; 11900-13350 x 5180-5570 |
+| What | the supply strip between amr and mra (y 6600-6850); the VSS plane over amr (y 5190-5560) and its trunk north to y 2180 with its arms |
 | Branch | amr |
 | Status | tracing |
