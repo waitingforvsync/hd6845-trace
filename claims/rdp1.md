@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | mattgodbolt |
 | Claimed | 2026-12-17 09:00 -0600 |
-| Region | 13350-17050 x 5450-8050 |
-| What | the routing zone y 6365-6900 in full (R3's data lines, tops of db_b5/b6, single-bit taps), the ends of sl_eq_r5/hsw_eq_r3, data lines north of y 5450; geometry of R7's and R6's comparator strips |
+| Region | 13350-17050 x 5450-8050; 15840-17050 x 8050-9600; 13350-17200 x 5200-5450; 13970-14140 x 11610-11720 |
+| What | supply rails of the upper right datapath down to rdp2's lower array; the undrawn device (16018,9210) on h_eq_r0half and its wire; right-end lands, T7 firm, match strips' geometry |
 | Branch | rdp1 |
 | Status | tracing |
