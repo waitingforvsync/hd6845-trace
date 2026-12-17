@@ -92,12 +92,18 @@ P 9172,6082:9431,6103                # band along the cell top
 # poly ends on a pad with a contact to the output metal, which also runs up.
 @cell cdp2_lat_top tag=s4
 M 9246,5700 y6080 w=16               # bus line, up to the top of the region (no contact in channel 1)
-M 9336,5985 y6080 w=22               # track b (n2); its upper end differs per slice, see channel 1
 P 9499,6029:9523,6058                # contact pad of the output poly
 P 9502,6050:9520,6082                # output poly strip
 C 9508,6044 s=24x24
 M 9509,5730 y6070 w=20               # output metal (q), up to its contact at y 5740
 @end
+# track b of s4..s7 (its upper end differs per slice, see channel 1). Not in s3: there the cell's metal at track
+# b's place (M 8946,6075 y6345) is a free piece, bare ground at both ends (R68, corrected 2026-12-17)
+M 9336,5985 y6080 w=22
+M 9726,5985 y6080 w=22
+M 10116,5985 y6080 w=22
+M 10506,5985 y6080 w=22
+N M 8946,6200 cdp2_a_s3_mfloat
 @inst cdp2_lat_top -390,0 tag=s3
 @inst cdp2_lat_top 390,0 tag=s5
 @inst cdp2_lat_top 780,0 tag=s6
@@ -185,9 +191,11 @@ C 10502,5740 s=22x22
 ?P 9711,5728:9740,5752               # pads under the top contacts; the poly goes on right and up
 ?P 10099,5728:10128,5752             #   (seen at 1x only), into the row above
 ?P 10488,5728:10517,5752
-# s3 is different: its track b has no contact to line 5826. It meets line 6042 and, at
-# its top end, a poly jumper to the track that comes down in s4's column.
-M 8946,5772 y5990 w=22
+# s3 is different: its track b is the metal x 8900 below, on line 5826. The metal at track b's place in
+# channel 1 is data bus bit 7 on its way from cdp1 (the metal that comes down in s4's column, a poly jumper)
+# to line 6042, and ends there: bare ground at y 6066-6078 in both metal shots. Corrected 2026-12-17 (R68):
+# until then it was drawn through to row B as one track.
+M 8946,5772 y6062 w=22
 C 8943,6044 s=22x22                  # to line 6042
 C 8943,5782 s=22x22                  # to the jumper
 P 8930,5783 x9346 w=18               # jumper
@@ -200,11 +208,13 @@ C 9463,5782 s=20x20
 P 9463,5700 y5794 w=18               # poly going up out of the region
 # line 6042 (s3's n2) ends at the left on a contact to a metal line going down
 C 8335,6042 s=22x22
-M 8335,6032 y6066 w=20               # continues down into the logic left of row A: not traced
+M 8335,6032 y6066 w=20               # data bus bit 7 goes on down: trace/cdp3.txt
 
 # --- extra metal line e in s3 (x 8892-8908): contacts to a poly pad at y 5739 and to
-# line 5826; its lower part is a stub that ends at y 6115 over field, no contact.
-M 8900,5730 y6115 w=16
+# line 5826. It is track b of s3: it runs on through row A's cell at x 8900 (over the cell's two tie boxes at
+# (8912,6126) and (8906,6200) without a contact), jogs east between lines 6368 and 6408 and goes on down at
+# x 8942 to row B (R68, 2026-12-17; until then drawn as a stub to y 6115).
+M 8900,5730 y6392 x8942 w=16
 C 8900,5825 s=20x20
 C 8900,5739 s=20x20
 P 8886,5730 x9086 w=16               # band from the pad to the right,
@@ -444,9 +454,10 @@ N M 9289,7200 cdp2_b_{}_ne
 M 8794,6345 y7430 w=46
 N M 8794,6500 vss
 M 8856,6340 y7430 w=16               # bus line of s3
-M 8942,6340 y7262 w=20               # track b of s3
+M 8942,6384 y7262 w=20               # track b of s3, from its jog at y 6392
 M 8947,7248 y7430 w=20
 N M 8942,6500 cdp2_trk_s3
+@alias rax_o4 cdp2_trk_s3             # by the metal x 8900 and its contact on line 5826 (2026-12-17)
 M 9000,6345 y6900 w=46               # VCC rail of s3: channel 2,
 M 9010,6890 y7195 w=50               #   rows B top,
 M 8958,7186:9035,7262               #   pad over the VCC land,
