@@ -6239,8 +6239,8 @@ Only the Re-read list moved (R71 added) and the handoff is gone; the run's own n
 
 ## 2026-12-17 21:43 UTC  25 handoffs applied: `mra` runs 8-13, `ur` runs 2-6, `lc1`-`lc3`, `amr`, `rdp1`, `cdp1`-`cdp3`, `bc3`
 
-Coordinator pass (Tom Seddon's session, at the owner's request; `/refresh6845` was asked for too and stopped at its step 0, owner
-check: not this checkout's to run, so no names changed; see the end). Handoffs from Tom Seddon (2026-12-11/12: `mra` runs 8-13
+Coordinator pass (Tom Seddon's session, at the owner's request; `/refresh6845` was asked for too and stops at its step 0: richtw1 took the
+lock, the claim `rename`, at 21:32 UTC, while this pass ran, so no names changed here; see the end). Handoffs from Tom Seddon (2026-12-11/12: `mra` runs 8-13
 merged 1fbf686 to e6a1a8c, `ur` runs 2-6 84348a4 to 95207e9, `lc1` runs 3-4, `lc2` runs 11-13, `lc3` run 3, `amr` runs 2-4)
 and Matt Godbolt (2026-12-17: `rdp1` run 2 6d6cac8, `cdp3` c896c8b, `cdp2` f23f9ed, `cdp1` 5746470, `bc3` 2279ab0). All claims
 released; none is held. Checked: full extraction (no `TRACE`) 2,516 nets, 5,240 transistors, 0 errors, 0 warnings; `unsure.py`
@@ -6324,7 +6324,7 @@ utc               commit    transistors  nets  errors  warnings  firm  equations
 Open ends down from 96 to 46 and undriven nets from 57 to 33; 190 more firm equations, 203 fewer uncertain items. The Re-read list
 grew by eight and lost four.
 
-**Left for the refresh (richtw1's: `/refresh6845` stops here at step 0)**, proposed in the handoffs: `hsw_ci` -> `rc_ci`, `cnt_la_a` ->
+**Left for the refresh (richtw1's, under way: its lock `rename` is held)**, proposed in the handoffs: `hsw_ci` -> `rc_ci`, `cnt_la_a` ->
 `rc0_q_buf` (and `cnt_la_a_n`), `cnt_bus_a` retired (`cnt_bus_b`), the strap labels `<bit>_md` / `<bit>_mt` of `mra`'s rows (aliases now;
 the cell `mra_link` is `ur`'s too), `larr_cin_s0` -> e.g. `sl_ci`, `rcs_thin_e` -> e.g. `r3_hi_zero`, `busl_x7122` -> `cur_eq_q_n`,
 `cdp3_bl_c1` -> `db_b6`, `cdp3_bl_c0` and `cdp3_k_a` -> `db_b7` (`cdp3_k_a` is used only in documents now), `cdp2_trk_s3` -> `rax_o4`,
