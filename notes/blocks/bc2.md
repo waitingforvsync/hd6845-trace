@@ -536,7 +536,7 @@ stripped shots, 7x), `ld_*` (the load end, 8x, four shots), `x9399`, overlay `ov
 2026-11-27 10:07 -0600. Views in `cache/scratch/bc2/w2/`: `west` (the rows' west ends, 4x), `p568a`, `p568c` (pads of the bus
 line), overlay `ov_m`; unit 1's views `col2`, `u2k` in `w1/`.
 
-    bc2_w15216 = NOR(lc2_w9125, bc2_e14955)        (lc2_w9125 is the wire busl also calls lc3_e9798)
+    bc2_w15216 = NOR(lc2_w9125, bc2_e14955)        (lc2_w9125 is the wire busl also calls lc3_e9798 (old name))
 
 With `bc2_e14955` = NOT `lc3_e9756`: high when `lc3_e9756` is high and `lc2_w9125` is low.
 
@@ -554,7 +554,7 @@ With `bc2_e14955` = NOT `lc3_e9756`: high when `lc3_e9756` is high and `lc2_w912
 - **Load.** The strip ends on the VCC land of the inverter `bc2_e15215` under the M rail (contact (9668,15223),
   piece `inv`): `tools/bd2_umap.py 9626 15196 9704 15250 3 3`.
 - **Upper gate row** from a pad (9227,15173), the south end of the leg x 9226 of **bus line y 14568**, built like
-  the others: `busl`'s row `lc3_e9798` (port (7550,14567)) to a pad (7794,14569), a metal east, a pad
+  the others: `busl`'s row `lc2_w9125` (port (7550,14567)) to a pad (7794,14569), a metal east, a pad
   (8250,14568), an underpass under the three wide metals, a pad (8597,14567), a metal east over field (nothing
   under it: `tools/tl5_tracks.py rows row 7540 9240 12 14568`) to the corner x 9226 and south
   (`tools/tl5_tracks.py h 14568 7540 9240`, `v 9226 14560 15180`: metal in both chips but for the pads, the

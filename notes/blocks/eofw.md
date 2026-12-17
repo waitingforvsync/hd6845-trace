@@ -18,7 +18,7 @@ port is followed to a net another package drew.
   ```
 
   with the wire `eof` called w7818 = `tc2_r5589` (the output), the wire `eof` called w7718 = `ck_out` = the wire `lc1` called w7908 (row 2) and
-  `eof_w7777` = `lc2_w8474` = `lc1_w7170` (row 3).
+  `eof_w7777` (old name) = `lc2_w8474` = `lc1_w7170` (row 3).
 - **`ck_out` and the wire `lc1` called w7908 are one net**: the gate line of `tc2`'s latch (`tc2_sr_q`,
   `tc2_sr_q_n`) is the enable of latch D, the latch that makes `lc_step`.
 - Two open ends are left, both at a corner pad (7446,8732) on the same net, leading into `cdp3`
@@ -43,17 +43,17 @@ Extraction: the package by itself 4 nets, 0 transistors, 0 errors, 0 warnings. E
 | 2, north branch | `eof`'s poly row y 7204-7225 east of the pad (7313,7215), at x 7400 | the row east under `bw`'s metals x 7410-7432 and 7456-7478, a metal x 7520-7540, the VSS rail (x 7572-7620) and the VCC rail (x 7725-7775), no pad; a pad with a contact (7836,7215); metal x 7829-7843 north (820 px) | `tc2`'s metal `M ... x7837 y6400` (`ck_out`) |
 | 2, south branch | `eof`'s metal south of row 2's pad (7267,7736), x 7266-7280 | metal south to a T (7273,8710) on a horizontal metal y 8703-8716; west of the T a staircase: (7190,8710), (7190,8672), (7060,8672), (7060,8585), (6883,8585), (6883,8498), (6710,8498), (6710,8411), (6515,8411), (6515,8259), west | `lc2`'s metal `M 6212,8067 y8259 x6450` (`ck_out`) |
 | 2, east of the T | the T (7273,8710) | metal y 8703-8715 east to a corner pad x 7426-7476, y 8703-8750 with a contact (7446,8732) on a poly pad x 7428-7482, y 8716-8750 | two open ends: the poly on east at (7490,8722-8745); the metal on south at (7458-7474,8800) |
-| 3 | `eof`'s poly row y 7812-7832 at `lc1`'s edge x 6450 | the row west (110 px); a pad with a contact (6339,7824); metal x 6333-6349 south (245 px) | `lc2`'s metal `M 6341,8067 y8228` (`lc2_w8474`, the pad (6341,8214)) |
+| 3 | `eof`'s poly row y 7812-7832 at `lc1`'s edge x 6450 | the row west (110 px); a pad with a contact (6339,7824); metal x 6333-6349 south (245 px) | `lc2`'s metal `M 6341,8067 y8228` (`lc1_w7170`, the pad (6341,8214)) |
 
 ## Logic
 
 No transistor. Traced: the four joins, each by one drawn wire with no `?` item, and with them the
 gate's equation in the names above.
 
-- `tools/unsure.py --equations tc2_r5589`: **DEPENDS**, "without ?: NOT((eof_w7777 & rst_ck) |
-  (eof_w7777 & ck_out))". The gate and the joins to `tc2_r5589`, `ck_out` and `lc2_w8474` are
+- `tools/unsure.py --equations tc2_r5589`: **DEPENDS**, "without ?: NOT((lc1_w7170 & rst_ck) |
+  (lc1_w7170 & ck_out))". The gate and the joins to `tc2_r5589`, `ck_out` and `lc1_w7170` are
   firm; only the *name* `lc1_w7170` for row 3's net depends on uncertain items, and they are `lc2`'s
-  (`trace/lc2.txt` aliases `lc2_w8474` to `lc1_w7170` across `?` geometry of its staircase).
+  (`trace/lc2.txt` aliases `lc2_w8474` (old name) to `lc1_w7170` across `?` geometry of its staircase).
 - With `rst_ck` high the output is NOT `lc1_w7170`; with it low, NAND(`lc1_w7170`, `ck_out`).
 - From other packages' notes (not traced here): `lc1_w7170` is the input of `lc1`'s inverter that
   makes `rcs_x1` (`rcs_x1` = NOT `lc1_w7170`) and holds `lc2`'s ripple counter clear while low;
@@ -102,8 +102,8 @@ four packages' traces: `join1.png`, `join2.png` (3-4x, metal and chip-2 stripped
 | `ck_out` | M | (6445,8252-8266) | not known | onto `lc2`'s metal (6450,8259) |
 | `ck_out` | P | (7490,8722-8745) | not known | **open end**: the poly east of the corner pad, into `cdp3` (continue)'s ground |
 | `ck_out` | M | (7458-7474,8800) | not known | **open end**: the corner pad's metal on south, `cdp3` (continue)'s ground |
-| `lc2_w8474` | P | (6455,7812-7832) | not known | `eof`'s row at `lc1`'s edge (`eof_w7777`): a gate input |
-| `lc2_w8474` | M | (6333-6349,8072) | not known | onto `lc2`'s metal (6341,8067) |
+| `lc1_w7170` | P | (6455,7812-7832) | not known | `eof`'s row at `lc1`'s edge (`lc1_w7170`): a gate input |
+| `lc1_w7170` | M | (6333-6349,8072) | not known | onto `lc2`'s metal (6341,8067) |
 
 `tools/ports.py --prefix eofw`: thirteen meetings. Four with `eof` (names differ: the aliases), four
 with `tc2` and `lc2` at 5 px with the same name; the other five are neighbouring tracks 24-29 px or
@@ -138,7 +138,7 @@ more away (`lc1_w7780` at (6297,8067) and (6450,7780), `clk_lc` at (6450,8301), 
    from y 6400 to 7200 (`tl5_tracks.py`, the follower from both ends, one 1.5x view in three shots).
    A hop onto a neighbouring line at a corner would show as metal beyond the corner or a break.
 6. **The name `lc1_w7170` for row 3's net** is `lc2`'s alias across `lc2`'s own uncertain items
-   (above, Logic); the join here is to `lc2_w8474`.
+   (above, Logic); the join here is to `lc1_w7170`.
 
 ## Review
 

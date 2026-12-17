@@ -327,7 +327,7 @@ In order of value:
   x 7448 north to y 13982, east to x 7556, north over a box to the pad (7556,12983) on `cdp4_ld`'s row.
   Marked (one `?M`; AMB-038).
 - "the 13 bus lines at their left ends (x 7790)": the poly rows arriving there are identified for seven
-  (`busl`, piece `lc9`): row y 14567 `lc3_e9798`, 14611 `lc2_w9079`, 14654 `lc3_e9756`, 14697 `rst_c`,
+  (`busl`, piece `lc9`): row y 14567 `lc2_w9125`, 14611 `lc2_w9079`, 14654 `lc3_e9756`, 14697 `rst_c`,
   14740 `lc2_w8907`, 14784 `lc3_w9947` (the ripple counter's clock), 14914 `rst_a`; row y 14523 is two
   nets (`rcs_e4` to the pad (7012,14522), another from the pad (7100,14522) east), as R10 says.
 - Survey ("Not traced: track 7969 (from a contact at (7880,14910) via a horizontal at y 14912, down the

@@ -325,13 +325,13 @@ Run 5 (richtw1's session, Claude Fable 5.2; 2026-11-19 13:05 +0100 on). One piec
 no uncertain items.
 
 - **Task (c), the gate group at the end of `rst_ck`'s tap row: traced** (piece `g7700`). It is one
-  gate under the VSS rail of the central datapath's column 0: **`tc2_r5589` = NOT(`eof_w7777` AND
+  gate under the VSS rail of the central datapath's column 0: **`tc2_r5589` = NOT(`lc1_w7170` AND
   (`rst_ck` OR `ck_out`))** (firm). Rows 1 and 2 are **not** two fingers of `rst_ck` (run 2's
   guess from a 2.7x view): their ends lie on a field island and are apart; row 2 is its own net.
   All three wires are followed to pads, none yet to a known net: the output goes west and north
   (two pads, a metal x 7272) to a pad (7272,6912) whose poly goes on north; `ck_out` has a pad
   (7267,7736) with two metals (north to a pad (7313,7215) with a poly row east; south, a long
-  run); `eof_w7777` runs 1,180 px west through the crossing field, steps one track at (6886,7777)
+  run); `lc1_w7170` runs 1,180 px west through the crossing field, steps one track at (6886,7777)
   and enters `lc1`'s strip at (6450,7821). **It is not `lc1_w7780`**, which runs beside it one
   track up and ends on a pad (6815,7778).
 
@@ -480,9 +480,9 @@ uncertain items.
   above it (U3), and U3's from the unit above that (U2): two inverters of a larger build with a long load
   (plate 96 long against 56). U2's gate row is one poly with a band that turns west at y 8040 and runs
   1,010 px west under twenty-one tracks, with no pad and no contact, to a corner (6408,8040) and south
-  onto **`lc2`'s poly `lc2_w8083`, the node of latch D's lower unit** (`lc1_w7928` through that cell's
+  onto **`lc2`'s poly `lc2_w8083` (old name), the node of latch D's lower unit** (`lc1_w7928` through that cell's
   uncertain tie). So **`tl3_w3982` = NOT `eof_w8298`, `eof_w8298` = NOT `eof_w8168`, `eof_w8168` = NOT
-  `lc1_w7928`** (the first two firm, the third firm as NOT `lc2_w8083`): the net that holds the row
+  `lc1_w7928`** (the first two firm, the third firm as NOT `lc2_w8083` (old name)): the net that holds the row
   counter's step condition low and is latch C's data is **the inverse of latch D's second output, three
   gate delays later**. Latch D's first output is the inverse of `lc_step`, the step pulse of the scan line
   counter.
@@ -2272,7 +2272,7 @@ which makes `lc_step`; and with it most of item 2 (**what drives the strobe of t
   run's geometry** (each join was read in three or four shots; the review below). The candidates, each a
   re-read at its own place (Not done, and Ambiguity 250): (i) what latch B's data really is: the net
   the line `lc2` called w8450 / `lc1_w7170` (the "reset two inverters late") may have a second driver or a misread join
-  (`lc3`'s lower inverter, `eof`'s piece `rc`, the staircase line `lc2_w8474`); (ii) latch B's cell copy
+  (`lc3`'s lower inverter, `eof`'s piece `rc`, the staircase line `lc1_w7170`); (ii) latch B's cell copy
   (which row is data and which enable, the `?` ties); (iii) gate E1 and the two pads on the track x 6297
   (`lc1`); (iv) latch D's data row in `lc2`. Until one of them gives, **the provisional reading "`lc_step`
   is high in the clock after the latched R0 match" has no support in the trace: as extracted, nothing
@@ -2564,10 +2564,10 @@ Run 88 (Tom Seddon's loop, Claude Fable 5.2; 2026-12-05; merged a76ed290), as it
 | `w5936`, to the box | x 6494-7522, y 7868-8444 | the pad's poly row y 7878-7898 east under seventeen tracks to a pad with a contact (7401,7888); metal south on x 7396-7408 to a pad with a contact (7401,8425); poly y 8417-8439 east to the west edge of a heavy-outlined box (7490-7520, 8410-8442), not drawn |
 | `d3982`, U4 | x 7440-7778, y 8330-8448 | the inverter that drives `tl3_w3982` (cell `eof_dinv`, `tl5_inv` turned 180 degrees, drawn from this copy): VSS box y 8330-8373 with a contact (7568,8348) under the rail x 7552-7598, gate row y 8376-8396 directly below it (from the band x 7416-7440 to a rounded end at x 7614), node y 8398-8426; the node west on a strip y 8404-8428 to the output's buried contact (box 7490-7520, 8410-8442), on which piece `w5936`'s poly ends; east on a strip y 8405-8432 under the plate (x 7666-7722, y 8383-8448) to the VCC box (7728-7778, 8374-8432, contact (7750,8408)) under the wide metal x 7722-7776; a tail x 7640-7660 from the strip up to a hook under the tie box (7655-7697, 8352-8385), into which the plate's tab comes |
 | `d3982`, U2 and U3 | x 7416-7778, y 8068-8196 and 130 px lower | two inverters of a larger build (cell `eof_dly`, master U2; U3 = `@inst eof_dly 0,130`, findcell 0.93): VSS box y 8068-8110, contact (7568,8086), gate row y 8114-8136 (to x 7606), node y 8137-8180; west on a strip y 8156-8176 to the output's buried contact (box 7487-7523, 8153-8187); east out from under the rail at y 8154-8174, a diffusion arm x 7612-7628 north to y 8118, the load's strip y 8118-8145 east under a long plate (x 7634-7730, y 8100-8166) to the VCC box (7736-7778, 8112-8175, contact (7748,8143)); the node also on east to the tie box (7645-7680, 8170-8195) under the plate's tab. The output's poly: from the box a row y 8158-8180 west to a band x 7416-7440, south, and east as the next unit's gate row (U3's y 8244-8266, U4's y 8376-8396) |
-| `d3982`, the input | x 6401-7440, y 8030-8136 | from `lc2`'s poly (`P 6401,8067:6415,8092`, `lc2_w8083`) north on x 6401-6416 to a corner, the row y 8030-8050 east 1,010 px under twenty-one tracks (x 6430 `rst_ck`, 6471 `tl3_w3982`, 6514 `rst_a`, 6601 `res_b`, 6645 `lpstb_b`, 6688, 6731, 6775 `rcs_e4`, 6818, 6861, 6905, 6948, 6991, 7078, 7121, 7164, 7208, 7273, 7316, 7359, 7403 `tl3_w3982`), the band x 7416-7440 south from y 8030 into U2's gate row |
+| `d3982`, the input | x 6401-7440, y 8030-8136 | from `lc2`'s poly (`P 6401,8067:6415,8092`, `lc1_w7928`) north on x 6401-6416 to a corner, the row y 8030-8050 east 1,010 px under twenty-one tracks (x 6430 `rst_ck`, 6471 `tl3_w3982`, 6514 `rst_a`, 6601 `res_b`, 6645 `lpstb_b`, 6688, 6731, 6775 `rcs_e4`, 6818, 6861, 6905, 6948, 6991, 7078, 7121, 7164, 7208, 7273, 7316, 7359, 7403 `tl3_w3982`), the band x 7416-7440 south from y 8030 into U2's gate row |
 | `d3982`, the rails | x 7552-7598 and 7722-7776, y 7855-8460 | piece `g7700`'s VSS rail and wide VCC metal on south over the four units |
 
-| `g7700`, the gate | x 7541-7775, y 7585-7860 | VSS rail x 7552-7598 over a diffusion column x 7541-7611, y 7613-7820, with one contact (7572,7684); three poly rows across it: row 1 y 7638-7656 (`rst_ck`), row 2 y 7708-7728 (`ck_out`), row 3 y 7767-7787 (`eof_w7777`); a diffusion ring east of the rail (top strip y 7613-7628, strap x 7637-7654, bottom strip y 7745-7757) round a field island x 7612-7636 on which rows 1 and 2 end; the output node south of row 3: east by a T-shaped diffusion wire (arm y 7803-7817, vertical x 7643-7658, y 7783-7854) to the load's strip (y 7783-7809) and the tie box (7664-7690, 7832-7854); load plate x 7666-7721, y 7761-7827; VCC box x 7726-7773, y 7759-7808 with contact (7748,7779) under the wide metal x 7725-7775 |
+| `g7700`, the gate | x 7541-7775, y 7585-7860 | VSS rail x 7552-7598 over a diffusion column x 7541-7611, y 7613-7820, with one contact (7572,7684); three poly rows across it: row 1 y 7638-7656 (`rst_ck`), row 2 y 7708-7728 (`ck_out`), row 3 y 7767-7787 (`lc1_w7170`); a diffusion ring east of the rail (top strip y 7613-7628, strap x 7637-7654, bottom strip y 7745-7757) round a field island x 7612-7636 on which rows 1 and 2 end; the output node south of row 3: east by a T-shaped diffusion wire (arm y 7803-7817, vertical x 7643-7658, y 7783-7854) to the load's strip (y 7783-7809) and the tie box (7664-7690, 7832-7854); load plate x 7666-7721, y 7761-7827; VCC box x 7726-7773, y 7759-7808 with contact (7748,7779) under the wide metal x 7725-7775 |
 | `g7700`, the output | x 7254-7545, y 6875-7839 | diffusion wire west from the column (y 7803-7822) to a buried contact (7490-7518, 7805-7832); poly row y 7812-7831 west to a pad with contact (7402,7822); thin metal x 7401 north to a pad with contact (7401,7606); poly west along y 7604 under two metals to a pad with contact (7273,7606); thin metal x 7272 north to a pad with contact (7272,6912); the pad's poly on north (drawn to y 6875) |
 | `g7700`, row 2 | x 7244-7632, y 7198-7800 | poly y 7726-7745 west (a widened step at x 7500-7527) to a pad with contact (7267,7736); from the pad a metal east and north (corner (7315,7736)) to a pad with contact (7313,7215), whose poly row leaves east (drawn to x 7400), and a metal south (x 7268, drawn to y 7800) |
 | `g7700`, row 3 | x 6450-7634, y 7767-7831 | poly y 7767-7787 west from its end cap (x 7634) across the crossing field to a corner (6886,7777), south one track, west along y 7812-7830 to `lc1`'s east edge x 6450 |
@@ -3000,7 +3000,7 @@ trace on this path (Not done). **Traced since run 12: piece `d3982`, next.**
 ### Piece `d3982`: the driver of `tl3_w3982`, three inverters from latch D's lower node (traced)
 
 ```
-eof_w8168 = NOT lc1_w7928      U2  x 7416-7778, y 8068-8196   load 27/96   DEPENDS (lc2's tie); without it: NOT lc2_w8083
+eof_w8168 = NOT lc1_w7928      U2  x 7416-7778, y 8068-8196   load 27/96   DEPENDS (lc2's tie); without it: NOT lc2_w8083 (old name)
 eof_w8298 = NOT eof_w8168      U3  the same 130 px lower      load 27/96   FIRM
 tl3_w3982 = NOT eof_w8298      U4  x 7440-7778, y 8330-8448   load 27/56   FIRM
 lc1_w7928 = NOT(lc1_w7040 | (lc1_w7780 & ck_out))          latch D's lower unit (lc2; marked, as before)
@@ -3008,10 +3008,10 @@ lc1_w7040 = NOT((lc1_w7862 & ck_out) | lc1_w7928 | rst_c)  latch D's upper unit 
 ```
 
 From the full extraction and `tools/unsure.py --equations` (run for each of the three). The pull-downs
-are 57/22, 57/22 and 57/20. `lc2_w8083` is `lc2`'s label on the poly this piece joins: the node of latch
+are 57/22, 57/22 and 57/20. `lc1_w7928` is `lc2`'s label on the poly this piece joins: the node of latch
 D's lower unit, which is `lc1_w7928` (the plate's metal north to the upper unit) only through that cell's
-uncertain tie (`lc2`'s `@alias lc1_w7928 lc2_w8083`; `tools/unsure.py` lists the net on main already). The
-piece's label is `lc2_w8083`.
+uncertain tie (`lc2`'s `@alias lc1_w7928 lc2_w8083` (old name); `tools/unsure.py` lists the net on main already). The
+piece's label is `lc1_w7928`.
 
 The column (x 7460-7800) stands between the VSS rail x 7552-7598 (the central datapath's column-0 rail,
 piece `g7700`'s) and the wide VCC metal x 7722-7776. South of `g7700` it holds four units at a pitch of 130:
@@ -3099,7 +3099,7 @@ x 7722-7770. So `rst_ck` is a gate there. Nothing of it is drawn.
 ### Piece `g7700`: the gate on `rst_ck`'s tap row (traced)
 
 ```
-tc2_r5589 = NOT( eof_w7777 AND (rst_ck OR ck_out) )        firm (tools/unsure.py --equations tc2_r5589)
+tc2_r5589 = NOT( lc1_w7170 AND (rst_ck OR ck_out) )        firm (tools/unsure.py --equations tc2_r5589)
 ```
 
 Four transistors (full extraction): the load 26/55 (gate and source on `tc2_r5589`, drain VCC),
@@ -3107,8 +3107,8 @@ row 3's pull-down 70/19 between the output and the inner node, and two pull-down
 (gates `rst_ck`, `ck_out`) from the inner node to VSS, side by side with one source contact
 between them. Traced: the equation, and that `rst_ck` is one of its inputs (the tap row of piece
 `tcwa` is the gate's row 1: one poly from the pad (6427,7648)). Believed, not traced: nothing about
-what the gate is for. With `rst_ck` high the output is NOT `eof_w7777`; with it low,
-NAND(`eof_w7777`, `ck_out`).
+what the gate is for. With `rst_ck` high the output is NOT `lc1_w7170`; with it low,
+NAND(`lc1_w7170`, `ck_out`).
 
 | Part | What the photos show | Evidence |
 |---|---|---|
@@ -3130,7 +3130,7 @@ NAND(`eof_w7777`, `ck_out`).
 |---|---|---|
 | `tc2_r5589` (output) | pad (7402,7822); a thin metal x 7395-7407 north over rows 3, 2 and 1 (bars only) to a pad with a contact (7401,7606), no metal beyond; that pad's poly west along y 7596-7612 under the metals x 7309-7322 (row 2's) and x 7345-7362 without a contact, to a pad with a contact (7273,7606); a thin metal x 7266-7278 north for 690 px (over four rows of the crossing field at y 7420-7570, then over bare field from about y 7410) to a pad with a contact (7272,6912); **the pad's poly goes on north** towards a row y ~6862 (drawn to y 6875; `bw`'s crossing field, not followed) | `follow.py 7400 7818 N` (end 7403,7602), `7270 7560 N --gap 16` (end 7272,6910); `textmap.py 7372 7570 7436 7640 3`, `7228 7576 7300 7630 3`, `7243 7480 7300 7582 3`, `7237 6868 7309 6934 3`; `tl5_tracks.py v 7272 6930 7590` (bars of 8-13 px, no hole); `px.py row 7604 7285 7400 5`; `t18.png`, `t20.png` |
 | `ck_out` (row 2) | west under the output's metal x 7401 and the metal x 7345-7362 (no ring) to a pad with a contact (7267,7736). **Two metals on the pad** (Ambiguity 14): one east along the row and north (corner (7315,7736)) to a pad with a contact (7313,7215), whose poly row leaves east along y 7203-7221 (drawn to x 7400); one south from the pad (x 7262-7274), which `follow.py` takes 2,160 px to (6514,8254) (not checked, drawn to y 7800) | `t14.png` (3.1x, four shots), `t19.png`; `textmap.py 7222 7696 7336 7800 3`, `7285 7180 7345 7240 3`; `follow.py 7290 7735 E --gap 16`, `7270 7780 N --gap 16`, `7270 7780 S --gap 16` |
-| `eof_w7777` (row 3) | west across the crossing field, no pad, to x 6877, where the poly turns south (x 6878-6895) and joins the row y 7812-7830, which runs on west to `lc1`'s edge x 6450 and beyond. **`lc1_w7780` is another poly**: its row y 7770-7790 ends from the west on a pad with a contact (6815,7778) (pad's east edge x 6835; field to 6877), whose metal goes south (not drawn by anyone) | `t12.png`, `t17.png` (1.9x, three shots: the whole row), `t13.png` (3.7x, the pad), `t15.png` (4.2x, the corner), `t16.png` (2.4x, the row y 7820); `px.py col 6886 7752 7846 3 metal1,acid1b` (one poly from y 7770 to 7828), `row 7777 6830 6900 3`, `row 7800 6860 6912 3`, `row 7820 6444 6900 6`, `col 6660 7795 7845 3` |
+| `lc1_w7170` (row 3) | west across the crossing field, no pad, to x 6877, where the poly turns south (x 6878-6895) and joins the row y 7812-7830, which runs on west to `lc1`'s edge x 6450 and beyond. **`lc1_w7780` is another poly**: its row y 7770-7790 ends from the west on a pad with a contact (6815,7778) (pad's east edge x 6835; field to 6877), whose metal goes south (not drawn by anyone) | `t12.png`, `t17.png` (1.9x, three shots: the whole row), `t13.png` (3.7x, the pad), `t15.png` (4.2x, the corner), `t16.png` (2.4x, the row y 7820); `px.py col 6886 7752 7846 3 metal1,acid1b` (one poly from y 7770 to 7828), `row 7777 6830 6900 3`, `row 7800 6860 6912 3`, `row 7820 6444 6900 6`, `col 6660 7795 7845 3` |
 
 ### Piece `ff3`: the flip-flop that clocks `lc2`'s ripple counter (traced: a cell copy)
 
@@ -12129,7 +12129,7 @@ driver lies; the other three lead to the loads.
 | `lpstb_b` | metal | (6450, 8749-8763) | to loads | piece `rl`: the same for the poly south of the pad (5237,6803) (a port at (5232-5248, 6872) until then), onto `lc2`'s third through line `lpstb_b`: one net |
 | `tl3_w3982` | poly | (5053-5073, 6345) | ? | from `tl5`'s bus line x 5063 |
 | `tl3_w3982` | metal | (6465-6477, 8067) | to loads | piece `w5936` (run 11): `tl3_w3982`'s poly is drawn on from (5063,6880) (a port until then); here the net's metal runs onto `lc2`'s metal x 6471 of `tl3_w3982`, latch C's data: one net |
-| `lc1_w7928` | poly | (6401-6416, 8067) | in | piece `d3982` (run 12): from `lc2`'s poly `P 6401,8067:6415,8092` (its port `lc1_w7928 P 6408,8067 out`; the poly's label in both files is `lc2_w8083`, an alias of `lc1_w7928` through `lc2`'s uncertain tie): the node of latch D's lower unit, the input of the three inverters that drive `tl3_w3982`. (The port `tl3_w3982` poly (7492, 8417-8439) of run 11 is gone: the box it ended on is U4's output) |
+| `lc1_w7928` | poly | (6401-6416, 8067) | in | piece `d3982` (run 12): from `lc2`'s poly `P 6401,8067:6415,8092` (its port `lc1_w7928 P 6408,8067 out`; the poly's label in both files is `lc2_w8083` (old name), an alias of `lc1_w7928` through `lc2`'s uncertain tie): the node of latch D's lower unit, the input of the three inverters that drive `tl3_w3982`. (The port `tl3_w3982` poly (7492, 8417-8439) of run 11 is gone: the box it ended on is U4's output) |
 | `vss` | metal | (7552-7598, 8460) | - | piece `d3982`: the gate column's VSS rail on south (it widens at y 8555 into the metal `cdp3` labels `vss`: piece `g7700`) |
 | `vcc` | metal | (7722-7776, 8460) | - | piece `d3982`: the wide metal east of the column on south (VCC by the four loads' contacts; not followed to a supply) |
 
@@ -12146,7 +12146,7 @@ driver lies; the other three lead to the loads.
 | `rst_a` | poly | (8930, 15248-15266) | out | the row west of the end pad (8966,15260): no longer a port, it is row C of piece `vw` (the gate of W's clear, at (8776,15260)) |
 | `rst_a` | poly | (7550, 14904-14924) | in | piece `isrc4`: onto the east end of `busl`'s poly row of `rst_a` (its port (7550,14902-14926)); the driver lies beyond it: `lc1`'s gate 5, `rst_a` (piece `isrc5`) |
 
-| `eof_w7777` | poly | (6450, 7812-7830) | in | row 3, on west into `lc1`'s strip (cluster E's undrawn west half) |
+| `lc1_w7170` | poly | (6450, 7812-7830) | in | row 3, on west into `lc1`'s strip (cluster E's undrawn west half) |
 | `ck_out` | poly | (7400, 7203-7221) | ? | the poly row east of the pad (7313,7215) |
 | `ck_out` | metal | (7262-7274, 7800) | ? | the metal south of the pad (7267,7736) |
 | `tc2_r5589` | poly | (7272-7285, 6875) | out | the poly north of the pad (7272,6912), towards a row y ~6862 |
@@ -14902,7 +14902,7 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
    `lc1_w7170` is not only the reset**: `lc1_w7170` = NOT `rst_c` rests on `lc3`'s lower inverter of the gate
    pair (x 5540-5900, y 9255-9520), on the identification of its input as `rst_c` (`eof`'s piece `rc`: the
    poly from latch C's clear pad under another net's metal for 225 px to the pad (6469,9209)), and on the
-   staircase line `lc2_w8474`; a second pull-down on `lc1_w7170`, or a per-line signal where `rst_c` was read,
+   staircase line `lc2_w8474` (old name); a second pull-down on `lc1_w7170`, or a per-line signal where `rst_c` was read,
    would make the line `lc2` called w8450 pulse (it would also pulse the "clear" of the left-centre ripple counter's stages
    and `rcs_x1`, the "clear" of the step logic's five latches: both would then be something else than a
    reset); (b) **latch B's data pad**: `lc2` puts the line `lc2` called w8450 on the L-shaped pad (5558,8450), whose metal
@@ -23494,7 +23494,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   three shots, every trace outlined; nothing measured beyond that view): draw it, look all round both pads,
   and read the pad (6162,7650) as a through pad or an end; (b) **latch B's data, re-read at its own place**:
   candidate (a) of Ambiguity 250 first (`lc1_w7170`'s driver: `lc3`'s lower inverter and its input's
-  identification as `rst_c` by piece `rc`; any second pull-down on `lc1_w7170` / `lc2_w8474`), then (b)-(e)
+  identification as `rst_c` by piece `rc`; any second pull-down on `lc1_w7170` / `lc2_w8474` (old name)), then (b)-(e)
   there; (c) **`clk_w`'s driver**, the NOR's other input: the net runs from the pad (5756,7736) south
   through `lc2` and `lc3`, east on `lc3`'s row 10 and down the left bus field's track x 6819 / 6754 to
   `bl0`'s port (6754,17000) ("the follower runs it to a corner (6767,18040) and east"); (d) items (b) to (h)
@@ -24145,7 +24145,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
 - **The gate at the end of `rst_ck`'s tap row is traced** (piece `g7700`); its three wires go on:
   (1) the output `tc2_r5589`: the poly north of the pad (7272,6912), towards a row y ~6862 in `bw`'s
   crossing field; (2) `ck_out`: the poly row east of (7400,7212) and the metal south of
-  (7268,7800) (the follower runs it to (6514,8254): unchecked); (3) `eof_w7777`: the row y 7821 west
+  (7268,7800) (the follower runs it to (6514,8254): unchecked); (3) `lc1_w7170`: the row y 7821 west
   of x 6450, into the undrawn west half of `lc1`'s cluster E. Also undrawn there: `lc1_w7780`'s row
   from x 6450 to its pad (6815,7778) and that pad's metal south.
 - An undrawn poly under row 2's metal x 7308-7327, y ~7250-7428 (no contact onto the metal; field between
@@ -24200,7 +24200,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   to x 7470: `n_q5.png`, 3.1x). **The track x 7359** (the one that ends south on its own pad (7358,8662),
   beside U1's wires) has its north end at y 7447, over this poly's corner (7362,7470): whether there is a
   contact was not read (`n_q4.png`, 5.5x, four shots: a bright patch x 7353-7372, y 7450-7490, no clear
-  ring). South of y 9540 the line is one of `lc3`'s `lc3_e9756` / `lc3_e9798` (not checked).
+  ring). South of y 9540 the line is one of `lc3`'s `lc3_e9756` / `lc2_w9125` (not checked).
 - **The driver of the ripple counter's clock `lc3_w9947`: found** (run 15, piece `ck6`: the inverter U),
   **the latch behind it traced** (run 16, piece `vw`: the units V and W) **and two of the latch's three inputs
   followed to their sources** (run 17: `eof_w15172` = NOR(`bc2_w14955`, `bc2_w15000`), piece `in172`;

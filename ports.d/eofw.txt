@@ -15,5 +15,5 @@ ck_out   P  7490,8722-8745     ?    open end: the poly east of the corner pad (7
 ck_out   M  7458-7474,8800     ?    open end: the corner pad's metal on south (seen to y 8850), cdp3 (continue)'s ground
 
 # Wire 3: the gate's row 3
-lc2_w8474   P  6455,7812-7832     ?    eof's poly row at lc1's east edge (its name eof_w7777): a gate input, no driver this way
-lc2_w8474   M  6333-6349,8072     ?    onto lc2's metal M 6341,8067 (lc2_w8474, the pad (6341,8214))
+lc1_w7170   P  6455,7812-7832     ?    eof's poly row at lc1's east edge (its name lc1_w7170): a gate input, no driver this way
+lc1_w7170   M  6333-6349,8072     ?    onto lc2's metal M 6341,8067 (lc1_w7170, the pad (6341,8214))

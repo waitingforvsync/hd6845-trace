@@ -797,7 +797,7 @@ Traps, all of them real:
    nobody has drawn is not yet a source (`tl3` took the two ends of one L in `tl4`'s strip for two
    wires). Found 2026-11-18 (`lc1`, `tl4`).
 32. **Look all round every pad.** A pad is not the end of what reaches it. A metal can run on
-   through a pad (the follower stops at the ring: `lc2_w8474` had two pads in its run, `ck_out`
+   through a pad (the follower stops at the ring: `lc1_w7170` had two pads in its run, `ck_out`
    one); a pad can carry a second poly (`lc2`'s pad (5386,8951)); a poly drawn as ending on a pad
    whose metal carries the net on can go on below the pad (`eof`: RES, LPSTB and a reset copy ran on
    south into `lc1`'s bundle); a copy's pad can have a poly on a side the master's pad has none
@@ -1073,7 +1073,7 @@ A 100,100:150,150 kind=clamp           # mark a transistor here: clamp, field (b
   2026-11-19: when a wire joins two nets that each have aliases in other packages' files, one line
   `@alias CANON-OF-ONE CANON-OF-THE-OTHER` in your file is enough). Where you can, alias the
   new name to the canonical name the net already has (`eofw`: `lc2` had `@alias lc1_w7170
-  lc2_w8474`, so the third name went in as `@alias lc1_w7170 eof_w7777`). A net whose labels in your
+  lc2_w8474`, so the third name went in as `@alias lc1_w7170 eof_w7777` (old name)). A net whose labels in your
   file are all aliases gives the same error when the file is extracted by itself, because the
   canonical name's label is in a file that is not loaded: put one label of the canonical name on
   your own geometry (`lc3`: `N P 5490,9429 lc1_w7170`). The renames are the refresh's (`/refresh6845`).

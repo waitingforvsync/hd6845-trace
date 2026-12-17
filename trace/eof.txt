@@ -507,9 +507,9 @@ N P 7700,14914 rst_a
 # Piece g7700 (run 5): the gate at the end of rst_ck's tap row (task (c) of the queue row).
 #   One gate between the VSS rail of the central datapath's column 0 (here x 7552-7598) and the
 #   wide metal x 7725-7775 (VCC, by the load):
-#       tc2_r5589 = NOT( eof_w7777 AND (rst_ck OR ck_out) )
+#       tc2_r5589 = NOT( lc1_w7170 AND (rst_ck OR ck_out) )
 #   A diffusion column under the rail (x 7541-7611, y 7613-7820) is crossed by three poly rows:
-#   row 1 (rst_ck, the tap row), row 2 (ck_out) and row 3 (eof_w7777). Between rows 1 and 2
+#   row 1 (rst_ck, the tap row), row 2 (ck_out) and row 3 (lc1_w7170). Between rows 1 and 2
 #   the rail's one contact (7572,7684): the source of both. The drain north of row 1 and the
 #   drain south of row 2 are joined east of the rail by a diffusion ring (top strip, strap
 #   x 7637-7654, bottom strip) round a field island on which rows 1 and 2 end (they are NOT
@@ -542,7 +542,7 @@ P 7262,7735 x7527 w=19               # row 2 west (y 7726-7745) to its pad
 N P 7400,7735 ck_out
 P 7634,7777 x6886 y7821 x6450 w=19   # row 3: west through the crossing field, a corner (6886,7777), down one
                                      # track, west on the row y 7812-7830 to lc1's east edge (not followed further)
-N P 7300,7777 eof_w7777
+N P 7300,7777 lc1_w7170
 D 7600,7803:7658,7817                # the output node C east: west arm of the T
 D 7643,7783:7658,7854                # the T's vertical arm
 D 7643,7832:7690,7854                # its foot, under the tie box
@@ -987,7 +987,7 @@ M 7749,7855 y8460 w=54               # the wide VCC metal on south (x 7722-7776)
 P 6401,8030:6416,8072
 P 6401,8040 x7440 w=20
 P 7416,8030:7440,8136
-N P 7000,8040 lc2_w8083                  # lc2's name for this poly: latch D's lower node (lc1_w7928 through that cell's ? tie)
+N P 7000,8040 lc1_w7928                  # lc2's name for this poly: latch D's lower node (lc1_w7928 through that cell's ? tie)
 N P 7428,8220 eof_w8168
 N P 7428,8350 eof_w8298
 # ============================================================================================
@@ -7453,7 +7453,7 @@ N P 9960,16259 lc2_w8907
 # followed from both its rows. One of them is a load; the other leads, by a pad, a metal on the track x 9228
 # (bc2's lc2_w8907, the clear of the cross-coupled pair under bc2's W rail), the track x 9099, line y 14742 of
 # bc1's 13-line bus, a poly hop under the three rails x 8320-8560 and the line's western metal, onto busl's
-# row of lc2_w8907 (the ripple counter's clear: lc2's inverter NOT lc2_w8474). Wiring only: no transistor.
+# row of lc2_w8907 (the ripple counter's clear: lc2's inverter NOT lc1_w7170). Wiring only: no transistor.
 # --- piece clr17690: the end pad's row on west (y 17681-17699) under the whole of run 106's leg y 17692, under
 #     six vertical metals and the wide metal x 9640-9690 (field on both sides: railprof.py 9645 9685 17630
 #     17750; no gate), to a pad with a contact (9509,17689) (ring and bright centre in both chips, green hole in

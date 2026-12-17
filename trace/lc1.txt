@@ -375,7 +375,7 @@ M 5756,7530 x6062 w=24                      # the strap's north part, y 7518-754
 # eof's poly column x 5403-5417 (not over it), over rst_c's row y 7505-7525 without a contact (two edge bars of 11
 # and 8 px, no hole), turns east at y 7428-7441 and ends on the end pad (5537,7432) of the poly row y 7421-7441:
 # ring and bright centre in both metal shots, a green hole x 5530-5546 in the clean shot, a pitted box in chip 2's
-# stripped shot. The row runs east from the pad, 900 px, to busl's piece qb at x 6445 (busl_y7432): under the metals
+# stripped shot. The row runs east from the pad, 900 px, to busl's piece qb at x 6445 (lc3_w9299): under the metals
 # x 5582, 5628, 5836, the ground leg x 5908, tl4_w4068's x 5973, lengthwise under ck_out's piece y 7430 (x 6016-6213)
 # and eof's rst_ck arm (x 6290-6435), in the open at x 5640-5810 and x 6222-6285 (orange in both chip-2 shots). No
 # pad and no ring at any crossing; in every gap between two metals chip 2's metal shot has open poly (blue 45-58).
@@ -384,4 +384,3 @@ P 5519,7415:5557,7449                       # the end pad (5537,7432)
 C 5538,7433 s=22x22
 P 5550,7431 x6450 w=20                      # the row east onto busl's P 6445,7431 ...
 N M 5387,7700 lc3_w9299
-@alias lc3_w9299 busl_y7432

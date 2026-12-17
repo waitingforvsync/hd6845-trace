@@ -462,12 +462,12 @@ B 9544,15078:9562,15106                # tie (buried contact)
 @end
 
 # ================================================================ run 4, piece w2 (2026-11-27): the W rail's second unit and its inputs
-#     bc2_w15216 = NOR(lc3_e9798, bc2_e14955)
+#     bc2_w15216 = NOR(lc2_w9125, bc2_e14955)
 # A copy of the first unit 174 px south (rows y 15165-15182, 15208-15225, 15252-15269; the same edge line
 # x 9445-9448 across both gate rows and both stretches between, absent on the arms and at the strip). Its upper
 # arm is land 2's (drawn with unit 1), its lower arm the next land's (contact 9479,15292); its strip ends on the
 # VCC land of the inverter bc2_e15215 under the M rail.
-# Upper gate row: from a pad (9227,15173), the south end of the leg x 9226 of bus line y 14568 (busl's lc3_e9798;
+# Upper gate row: from a pad (9227,15173), the south end of the leg x 9226 of bus line y 14568 (busl's lc2_w9125;
 #   pads (7794,14569), (8250,14568), (8597,14567), built like the other lines).
 # Lower gate row: from a pad (9312,15261), the south end of a thin metal x 9313 from the pad (9314,14870), which is
 #   the west end of the inverter bc2_e14955's output row y 14860-14878.
@@ -489,7 +489,7 @@ M 8597,14568 x9226 y15173 w=14         # east, corner, south
 P 9210,15156:9244,15190                # pad
 C 9227,15173 s=20x20
 P 9227,15165:9402,15182                # upper gate row, to the cell
-N M 8000,14568 lc3_e9798
+N M 8000,14568 lc2_w9125
 P 9314,14860:9872,14878                # bc2_e14955's output row, on west from its drawn end
 P 9297,14853:9331,14887                # pad
 C 9314,14870 s=20x20

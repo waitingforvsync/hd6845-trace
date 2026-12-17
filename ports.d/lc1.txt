@@ -34,7 +34,7 @@ lc1_w7780   M  6287-6307,8067   out  gate E1's output, south from the pad (6296,
 
 # East side (x 6450)
 rst   P  6450,7379-7397   out  gate 3's output on a long poly row; seen to x 6710
-lc3_w9299   P  6450,7421-7441   in   run 3, piece C: the row y 7431 from the pad (5537,7432), onto busl's piece qb (busl_y7432, its port at the same place): one net
+lc3_w9299   P  6450,7421-7441   in   run 3, piece C: the row y 7431 from the pad (5537,7432), onto busl's piece qb (lc3_w9299, its port at the same place): one net
 lc1_w7780   P  6450,7772-7788   out  gate E1's output row; seen to x 6710
 
 # Drawn ends inside the strip (the wires go on; not traced yet)

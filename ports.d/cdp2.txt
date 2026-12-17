@@ -7,7 +7,7 @@ tc1_ns3      M  7652-7670,6400    out  onto tc2's metal of tc1_ns3 (M 7661,6185 
 # run of 2026-12-17
 cdp2_w7128   D  9040,5168-5184    in   the row-long line of cdp1's rows D and E (drawn: cdp1, 2026-12-17): pulled low there, its load is here (piece hl)
 vss          P  8760,5470-5489    -    piece cin: the chain input of the comparator in cdp1's rows D and E, held at VSS by this wire
-lc3_w9299    P  7600,7246-7266    out  piece r10: R10's bit 5 (row C, s2), onto busl's row y 7256 (busl_y7432)
+lc3_w9299    P  7600,7246-7266    out  piece r10: R10's bit 5 (row C, s2), onto busl's row y 7256 (lc3_w9299)
 lc3_e9756    P  7600,7290-7310    out  piece r10: R10's bit 6 (row C, s1), onto busl's row y 7300
 tc2_r5718    P  8250,5708-5728    out  piece s0l: the cursor range latch's output, onto tc2's row y 5718
 tc2_r5589    P  8275,5252-5271    in   piece s0l: the latch's force input, from tc2's pad (8248,5262)

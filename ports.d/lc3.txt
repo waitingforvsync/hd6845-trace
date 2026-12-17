@@ -32,8 +32,8 @@ lpstb_b   M  6162-6176,10400   ?    lc2's third through line, south on x 6169
 lc2_w8907   M  6250-6264,10400   ?    the clear: crossing row 11 to the pad (6257,10036), metal south
 lc3_e9756   M  6450,9749-9763    ?    a metal from the east, south on x 6342
 lc3_e9756   M  6335-6349,10400   ?    the same
-lc3_e9798   M  6450,9791-9805    ?    a metal from the east, south on x 6428
-lc3_e9798   M  6421-6435,10400   ?    the same
+lc2_w9125   M  6450,9791-9805    ?    a metal from the east, south on x 6428
+lc2_w9125   M  6421-6435,10400   ?    the same
 cdp3_cw_c7   P  6450,9566-9588    ?    crossing row 1, to the pad (6037,9581)
 cdp3_cw_c7   M  5915,10400        ?    its metal x 6038, diagonal south-west from y 10277
 cdp3_cw_c6   P  6450,9610-9632    ?    crossing row 2, to the pad (5993,9623)

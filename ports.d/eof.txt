@@ -57,7 +57,7 @@ rst_a     P  9770,18072-18090   ?    link H: from trunks' pad (9770,18081)
 rst_a     P  7550,14904-14924   in   onto the east end of busl's poly row of rst_a (one net); the driver is beyond it: lc1's gate 5, rst_a (piece isrc5)
 
 # Piece g7700: the gate on rst_ck's tap row (run 5)
-eof_w7777   P  6450,7812-7830    in   row 3 of the gate, on west into lc1's strip (cluster E's undrawn west half)
+lc1_w7170   P  6450,7812-7830    in   row 3 of the gate, on west into lc1's strip (cluster E's undrawn west half)
 ck_out   P  7400,7203-7221    ?    the poly row east of the pad (7313,7215)
 ck_out   M  7262-7274,7800    ?    the metal south of row 2's pad (7267,7736)
 tc2_r5589   P  7272-7285,6875    out  the gate's output: the poly north of the pad (7272,6912)
@@ -92,7 +92,7 @@ res_b       M  6450,8685-8699     out  onto lc2's metal end (its second through 
 lpstb_b     M  6450,8749-8763     out  onto lc2's metal end (its third through line, lpstb_b: its port (6450,8756)): one net, to (6408,15000)
 tl3_w3982   M  6465-6477,8067     out  onto lc2's metal x 6471 of tl3_w3982 (pad (6470,8127)): latch C's data
 # Piece d3982 (run 12): the three inverters that drive tl3_w3982 (the port tl3_w3982 P 7492,8417-8439 is gone: U4's output box)
-lc1_w7928   P  6401-6416,8067     in   from lc2's poly P 6401,8067:6415,8092 (its port there; both label the poly lc2_w8083, an alias): latch D's lower node, the input of the three inverters
+lc1_w7928   P  6401-6416,8067     in   from lc2's poly P 6401,8067:6415,8092 (its port there; both label the poly lc1_w7928, an alias): latch D's lower node, the input of the three inverters
 vss         M  7552-7598,8460     -    the gate column's VSS rail on south (cdp3's c0 rail)
 vcc         M  7722-7776,8460     -    the wide metal east of the column on south (VCC by the loads' contacts)
 # Pieces ck5 and rc (run 13): the ripple counter's clock, and the fifth corner-bundle line of `lc3` on to `rst_c`

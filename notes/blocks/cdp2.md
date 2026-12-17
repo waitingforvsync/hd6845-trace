@@ -528,7 +528,7 @@ on a diffusion line y 5168-5184, the row-long line of `cdp1`'s rows D and E (por
 those rows are drawn; the build of the row is that of rows B's `cdp2_b_hl`.
 
 **`r10`: lines L1 and L2 on west** (wiring, no uncertain item): s2's output (L1, y 7474) turns north at x 7928 to the row
-y 7257, which is `busl`'s `busl_y7432` = `lc3_w9299`; s1's (L2, y 7517) turns north at x 7884 to the row y 7301, `busl`'s
+y 7257, which is `busl`'s `busl_y7432` (old name) = `lc3_w9299`; s1's (L2, y 7517) turns north at x 7884 to the row y 7301, `busl`'s
 `lc3_e9756`. The two supply metals they cross (VSS x 7598/7576, VCC x 7728/7750) have no contact on them. With the
 bit numbers of `notes/blocks/rde.md`: **`lc3_w9299` = R10 bit 5, `lc3_e9756` = R10 bit 6**, the datasheet's blink mode
 bits: they go to the ripple counter's tap (`lc2_w9125`) and to the NORs `bc2_w15042`, `bc2_w15216` (by `bc2_e14955`) in front
@@ -570,7 +570,7 @@ of rows B are the same as before; those of `_y`, `_ne`, `_x` are now firm.
 | `cdp2_trk_s7` | poly | line y 6000: x 8480 west to the row address units, east past x 10518 (first read as its end: wrong) to a pad (10975,6000) | `rax_o0`, `notes/blocks/rab.md` | |
 | `cdp2_trk_s1` | metal | x 8165, y 7395 going up | ? | through track of row C's s1 |
 | `rax_o4` | poly | line y 5826: x 8480 and x 10850; band at y 5730 to x 9086, then up across y 5700 at x 9080 (`?`) | unknown | not connected to row A |
-| `lc3_w9299` (R10 bit 5) | poly | x 7600, y 7246-7266, onto `busl`'s row y 7256 (`busl_y7432`) | out | output of row C's s2, line L1 (piece `r10`) |
+| `lc3_w9299` (R10 bit 5) | poly | x 7600, y 7246-7266, onto `busl`'s row y 7256 (`busl_y7432` (old name)) | out | output of row C's s2, line L1 (piece `r10`) |
 | `lc3_e9756` (R10 bit 6) | poly | x 7600, y 7290-7310, onto `busl`'s row y 7300 | out | output of row C's s1, line L2 (piece `r10`) |
 | `tc2_sr_s` = `h_eq_r2` | metal | x 8338, through row C's s1 from the pad (8332,6954) to `bw`'s pad (8340,8010) | through | no contact on the bit (piece `r70`) |
 | `cdp2_b_hl` | metal | x 8725, y 7400: ends on its load (piece `gh`) | inside | comparator's wired line: low when (believed) enable and N > register |
