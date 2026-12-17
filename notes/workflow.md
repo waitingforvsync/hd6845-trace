@@ -323,7 +323,8 @@ transistor count, which stopped measuring the work once the arrays were in.
 ## The master list
 
 `notes/work-packages.md` is the list of all tracing work: the queue, the status of every
-package, the Re-read list and the open joins. Only the coordinator edits it. The aim is
+package, the Re-read list and the open joins. Only the coordinator edits it (and a `/refresh6845`
+run, which anyone with write access may make, its `rename` row). The aim is
 that its regions cover the whole die, because every transistor must be traced (`PLAN.md`,
 M7); an area of the die that no package covers is a gap in the list, and should be
 reported to the coordinator, not traced on the side.

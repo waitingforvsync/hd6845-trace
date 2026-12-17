@@ -138,7 +138,8 @@ coordinating session, the owner's.
 - The coordinator alone edits `notes/work-packages.md` (the master list of tracing
   tasks, which must cover the whole die), `notes/ambiguities.md`, `notes/journal.md`,
   `floorplan.txt`, `PLAN.md`, this file and the shared tools, and alone runs
-  `HD_COORD=1 tools/build.py` on main and commits `out/`. It commits on main with
+  `HD_COORD=1 tools/build.py` on main and commits `out/` (except in a `/refresh6845` run, below,
+  which anyone with write access may make). It commits on main with
   `HD_COORD=1 tools/ship.sh ...`.
 - Its own tracing follows the workflow too: claim the package first (`tools/claim.py
   take`), so that collaborators do not start on it. **While unsupervised it works
@@ -158,9 +159,13 @@ coordinating session, the owner's.
 - **`/refresh6845`** (`.claude/skills/refresh6845/`): rename placeholders the trace has
   identified (checked with `tools/names.py compare`: only names may change), bring
   `notes/operation.md` up to date, rebuild `out/`, journal. Run it after a batch of merges.
+  **Anyone with write access may run it** (user, 2026-12-17: "anyone, not just me, can perform
+  /refresh6845"): for that run they act as the coordinator for the files its steps name, and the
+  claim `rename` is the lock that keeps it to one refresh at a time. Handoffs and the rest of the
+  coordinator's files stay the coordinator's.
 - **Both commands can be invoked by agents** (user, 2026-12-01), not only typed: each has a section
-  "Who runs this" on how to start an agent for it and what changes for one. `/refresh6845` stays
-  the coordinator's: its step 0 stops anywhere but the owner's main checkout.
+  "Who runs this" on how to start an agent for it and what changes for one. `/refresh6845` runs
+  in the main checkout of whoever runs it, never in a package's working tree.
 - **Progress and length** (2026-11-30, from the cost analysis of that day: a round cost about
   27 dollars whatever the piece's size, and the long notes were paid for at every start). At
   the end of every pass run `.venv/bin/python tools/progress.py --append` and commit

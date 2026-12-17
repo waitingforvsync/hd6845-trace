@@ -1,20 +1,28 @@
 ---
 name: refresh6845
-description: Coordinator housekeeping for the HD6845S die trace - rename placeholder signals whose identity the trace now establishes, bring notes/operation.md up to date with the extraction, regenerate out/, and push. The coordinator's job only: run by the repository owner's coordinating session, or by an agent that session starts for it, on main in the owner's main checkout. Invoke it only when the owner asks for a refresh or the coordinating session that started you tells you to run it; never on your own judgement, and never in a tracing run or a collaborator's checkout.
+description: Coordinator housekeeping for the HD6845S die trace - rename placeholder signals whose identity the trace now establishes, bring notes/operation.md up to date with the extraction, regenerate out/, and push. Run by anyone with write access to the shared repository (the owner or a collaborator), or by an agent their session starts for it, on main in their own main checkout, one refresh at a time. Invoke it only when the user asks for a refresh or the session that started you tells you to run it; never on your own judgement, and never inside a tracing run or a package's working tree.
 argument-hint: "[--no-renames]  (optional: only operation.md and out/)"
 ---
 
 # /refresh6845: renames, operation.md, out/
 
-This is the coordinator's job (`CLAUDE.md`, "Parallel work and the coordinator"): it
+This is coordinator's work (`CLAUDE.md`, "Parallel work and the coordinator"): it
 edits files across every block, `notes/operation.md` and `out/`, and writes the journal.
-Run it in the main checkout, on main. Do the steps in order. Each step ends in a commit,
+**Anyone with write access may run it** (user, 2026-12-17: "anyone, not just me, can perform
+/refresh6845"), the owner or a collaborator: for the length of the run you act as the
+coordinator for the files these steps name (trace labels and notes in every block, the
+glossary, the master list's `rename` row, `notes/operation.md`, `out/`, the journal, your cost
+report), with `HD_COORD=1` where a tool asks for it, and for nothing else. Handoffs, the rest of
+the master list, `notes/ambiguities.md`, `floorplan.txt` beyond a misplaced label, `PLAN.md`,
+`CLAUDE.md` and the shared tools stay the coordinator's. Only one refresh runs at a time: step 0
+takes the claim `rename` as a lock and step 5 releases it.
+Run it in your main checkout, on main. Do the steps in order. Each step ends in a commit,
 so a failure later leaves the earlier steps done and pushed. If a check fails and these
 instructions do not say what to do, stop and report. Never push a failing state.
 
 ## Who runs this
 
-The owner types `/refresh6845`, or the coordinating session or an agent it starts invokes it
+A person with write access types `/refresh6845`, or their session or an agent it starts invokes it
 through the Skill tool (`--no-renames`, if wanted, as the skill's arguments). For an agent, "the
 user" in this file is whoever started you: you cannot ask them anything, so "stop and report"
 means stop and make the report your final message, and one invocation is one refresh.
@@ -22,17 +30,23 @@ means stop and make the report your final message, and one invocation is one ref
 **Starting an agent for it**: without `isolation: "worktree"` (it works on main, in the main
 checkout), with a prompt that says to invoke `/refresh6845` and no more. It commits and pushes
 main at every step: commit nothing in this checkout, and start no second refresh, until it has
-reported. The coordinator may use any model for this (`CLAUDE.md`); it is not tracing.
+reported. It is not tracing, so the rule that tracing is done with Fable 5.2 does not cover it
+(`CLAUDE.md`); the checkout's default model is Fable 5.2 all the same, and the renames are decisions
+about what the trace establishes, so do not run it on a smaller model.
 
 ## 0. Start
 
 Stop, having changed nothing, unless all of these hold:
 
-- **This is the owner's checkout**: `gh api user -q .login` prints the owner in
-  `git remote get-url origin` (the name before `/hd6845-trace`). A collaborator's session does not
-  refresh; what it wants renamed goes into its handoff.
-- You are in the main checkout (`git rev-parse --git-dir` prints `.git`), on main after the pull
-  below.
+- **You can push to the shared repository's main** (write access: the owner, or a collaborator the
+  owner has given it; `tools/claim.py list` runs, and the lock below proves the push). Without
+  write access, what you want renamed goes into your handoff or pull request.
+- You are in the main checkout of your clone (`git rev-parse --git-dir` prints `.git`), not a
+  package's working tree, on main after the pull below, and `cache/` is built (`cache/metal.npy`
+  exists: step 4 draws on the photos).
+- **No one else is refreshing**: `tools/claim.py list` shows no claim `rename` held by someone
+  else. A stale one (its holder's session is gone) is released by its holder or, after asking them,
+  by the owner.
 - `git status --short` shows no modified tracked file: step 2 undoes a failed batch with
   `git checkout -- .`, which would take someone's uncommitted work with it.
 
@@ -43,7 +57,13 @@ pushed first: pull, re-check, push again.
 ```
 git switch main && git pull --ff-only
 tools/claim.py list
+tools/claim.py take rename --region "0-1 x 0-1" --what "refresh: renames, operation.md, out/"
 ```
+
+The claim is the lock (its region is a corner of the die that no package covers, so it blocks no
+tracer). **Release it when you stop, however the run ends**, finished or stopped at a failed check:
+`tools/claim.py release rename --note "refresh done"` (or what stopped it). Every step ends in a
+commit, so there is never a reason to keep it over a stop.
 
 Run `tools/claim.py handoffs`: unprocessed handoffs in `handoffs/` are a separate job
 (the coordinator's follow-up), but their notes are input to step 2. Find the last journal
@@ -199,5 +219,7 @@ git add out floorplan.txt floorplan.d costs && git commit -m "Refresh: out/ rebu
 Append a journal entry `## YYYY-MM-DD HH:MM UTC  Refresh` (time from `date -u '+%Y-%m-%d %H:%M'`): the renames
 (old -> new, by batch), what changed in `operation.md`, the extraction and coverage
 figures, and anything left unrenamed on purpose, with the reason. Commit and push it
-(`HD_COORD=1 tools/ship.sh "Refresh: journal" notes/journal.md`). Then report to the
-user (an agent: as its final message) in under 250 words.
+(`HD_COORD=1 tools/ship.sh "Refresh: journal" notes/journal.md`), then release the lock
+(`tools/claim.py release rename --note "refresh done"`). Then report to the
+user (an agent: as its final message) in under 250 words. A collaborator's entry says who ran the
+refresh (the git name), as a handoff does.

@@ -101,7 +101,8 @@ passed as the skill's arguments by whoever started you), take that; if not, the 
 - is not claimed (`tools/claim.py list`), and whose region does not overlap a claim whose
   status is not "merged";
 - is not done or closed (`tools/brief.py` marks such a row `[done]`);
-- is tracing work: skip `rename` and `verification`, which are the coordinator's;
+- is tracing work: skip `rename` (it is `/refresh6845`'s, and a claim `rename` is a refresh in
+  progress, not a package) and `verification`, which is the coordinator's;
 - for a row of several parts (`tl1`-`tl6` "in six parts"): the lowest-numbered free part.
   Divide the row's region into that many equal strips across its longer side unless the
   row says otherwise; your region is your strip;

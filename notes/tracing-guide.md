@@ -1030,7 +1030,7 @@ A 100,100:150,150 kind=clamp           # mark a transistor here: clamp, field (b
   lc2_w8474`, so the third name went in as `@alias lc1_w7170 eof_w7777`). A net whose labels in your
   file are all aliases gives the same error when the file is extracted by itself, because the
   canonical name's label is in a file that is not loaded: put one label of the canonical name on
-  your own geometry (`lc3`: `N P 5490,9429 lc1_w7170`). The renames are the coordinator's refresh.
+  your own geometry (`lc3`: `N P 5490,9429 lc1_w7170`). The renames are the refresh's (`/refresh6845`).
 - **Follow tasks** (a queue row that says "follow X to its driver" or "to its loads"): a wire is
   finished when it reaches a net another package has drawn, or the edge of a claimed package's
   region, not at the first pad whose continuation leaves the neighbourhood. `tools/ports.py --near
