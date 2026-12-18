@@ -414,6 +414,24 @@ Findings, all geometry only, all confirmed and fixed:
 
 Round 1: no findings that change a connection.
 
+**Round 2, full review of the 13 copies of `larr_rl`** (2026-12-17 19:32 -0600; commit 1966105c; images
+`cache/scratch/larr/review-2/`, 28). Told to suspect: a row whose layout differs from the master (the rows beside
+the two gaps and s13 first), row s0's top edge, row s7 under the stain, the `ld` band x 3960-4336 in each row,
+the join onto `eof_ld`'s diffusion in each row. Checked in all 14 rows: the overlays on the clean shot at 1.9x
+and on chip 2's metal shot at 1.45x; the extraction (0 errors, 28 equations, 14 hold devices, none of the nets
+in `unsure.py`); the six contacts (`eof_cchk.py` at the 84 places and 3x montages) and no other hole or ring on
+the three wide or the three thin metals (`larr_rows.py col` at 12 places); the `ld` band as one poly from
+x 3940 to the head (under rail F at five places, the step under rail G at 4x, plain ground on both flanks in
+the open); the join onto `eof_ld` in three shots at 3.6x; s0's top (15 px of plain ground to `ur`'s poly row);
+s7's stain at 4x in four shots (outlines as in s8, chip 2 unstained); the cell's edges (nothing runs past
+them). Not checked: the neck in each row other than in the metal shots (a strip between edge lines in every
+row); the overlap inside the buried-contact boxes; `eof_strap`'s metal over T2's column; the rail H and VCC
+contacts were measured in three shots but viewed at 1.9x only. Outside the cell, for `eof`: rail F's metal has a
+dim stripe (x 4016-4032, master y 11572-11586) just south of the band in s7 and s10 in both chips; the clean
+shot has field there and the band has no hole: not a contact.
+
+Round 2: no findings.
+
 ## Not done
 
 - **What the Queue row lists and no run of `larr` has looked at**: the three gap rows' west rows (ports
