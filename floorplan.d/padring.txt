@@ -47,3 +47,8 @@
 18509,839:19028,1358  pad  RA2 bond pad | pin 36; a stepped tab west to its driver
 18509,2510:19028,3028  pad  RA3 bond pad | pin 35; a stepped neck south to its driver
 18509,4461:19028,4980  pad  RA4 bond pad | pin 34; a neck south to its driver
+280,18895:12900,20711  power  VSS ring, west side and bottom | one metal from the VSS pad round the die's top-left and bottom-left corners; the ground strips of the MA12, MA13, DISPTMG and CUDISP drivers hang from it
+1592,19105:7572,19668  power  VCC inner band, bottom | a block at the foot of the west side and a bar east through the MA13, DISPTMG and CUDISP pre-drivers to the VCC pad's trunk
+9285,19147:12937,20229  power  VCC metal east of the VCC pad | from the pad's square east, then a leg north into the band of the bottom input pins and the east side
+2830,18518:4645,18733  power  VCC band at the core's foot | takes the VCC rails of the left array and the bottom-left logic
+2845,18773:4645,18826  power  VSS band at the core's foot | from the foot of the MA output band's ground rail east to the inverter by the CUDISP pad

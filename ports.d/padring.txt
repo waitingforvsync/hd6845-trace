@@ -25,8 +25,6 @@ vss           P  17474,19215        -    the same for the CS cell; contact (1699
 vss           M  17650,18950-18998  -    inprot's rail runs on east into this file's piece, which is the foot of dpad's VSS rail
 vss           M  17690-17765,18850  -    the rail's corner meets dpad's VSS rail (trace/dpad.txt, M 17690,6068:17765,18850)
 vcc           M  17900-18200,19150  -    the wide band south of the cells is the foot of dpad's VCC band (trace/dpad.txt, M 17900,6000:18200,19150)
-vcc           M  12900,19147-19427  -    the band runs on west (not drawn beyond the claimed region)
-vcc           M  12900-12937,19427  -    the band's metal turns south along the die's west of the CLK pad (bright to y 19760 at x 12915; review round 3), not drawn
 # Run 3 (2026-12-18): the top band west of x 5000 and the west band. The drivers are trace/pads_out.txt's (no ports file).
 ma2           M  848-940,1860       in   the MA2 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma2), which drives it
 ma1           M  3264,921-1013      in   the MA1 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma1), which drives it
@@ -63,7 +61,6 @@ vss           M  553,18339-18394    -    the ring's narrow part meets the MA12 d
 vss           M  3289-3366,691      -    the ring's top meets a ground strap of the MA1 driver (pads_out)
 vss           M  3858-3941,691      -    the ring's top meets a ground strap of the MA1 driver (pads_out)
 vss           M  4828-4905,691      -    the ring's top meets a ground strap of the MA0 driver (pads_out)
-vss           M  280-484,18900      -    the ring's west side runs on south (not drawn beyond the claimed strip)
 vcc           M  1592-1894,1495     -    the band's west side meets pads_out's piece of it over the MA2 pre-driver
 vcc           M  1592-1894,3100     -    the band's west side meets pads_out's piece of it over the MA3 pre-driver
 vcc           M  1592-1894,4748     -    the band's west side meets pads_out's piece of it over the MA4 pre-driver
@@ -77,7 +74,6 @@ vcc           M  1592-1894,16603    -    the band's west side meets pads_out's p
 vcc           M  1592-1894,18328    -    the band's west side meets pads_out's piece of it over the MA12 pre-driver
 vcc           M  2899,1665-1969     -    the top band meets pads_out's piece of it over the MA1 pre-driver (x 2899-3949)
 vcc           M  4438,1665-1969     -    the piece between the MA1 and MA0 drivers meets pads_out's piece over the MA0 pre-driver (x 4438-5488); east of that the band is not drawn
-vcc           M  1592-1894,18900    -    the band's west side runs on south (not drawn beyond the claimed strip)
 bl0_w14308    P  2405,14687-14708   in   the capacitor's gate row meets bl0's row P 2405,14687:2662,14708 (its port there: "runs on west, not read")
 ma12          M  851-943,19013      in   the MA12 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma12), which drives it
 ma13          M  3831,20057-20149   in   the MA13 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma13), which drives it
@@ -90,3 +86,24 @@ ra1           M  16297,919-1011     in   the RA1 bond pad's neck ends on the pad
 ra2           M  18120,919-1011     in   the RA2 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ra2), which drives it
 ra3           M  18856-18948,3420   in   the RA3 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ra3), which drives it
 ra4           M  18856-18948,5176   in   the RA4 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ra4), which drives it
+# Run 4 (2026-12-18): the bottom band west of x 12900: the ring, the VCC inner band, the VCC metal east of the VCC pad, the two bands at the core's foot.
+vss           M  12900,20381-20711  -    the ring runs on east along the bottom (not drawn beyond the claimed region)
+vss           M  553,18926-18981    -    the ring's west side meets the MA12 driver's second ground strap through this file's piece M 478,18926:560,18981 (pads_out's begins at x 553)
+vss           M  3856-3933,20381    -    the ring's north edge meets a ground strip of the MA13 driver (pads_out)
+vss           M  4430-4508,20381    -    the ring's north edge meets a ground strip of the MA13 driver (pads_out)
+vss           M  5809-5886,20381    -    the ring's north edge meets a ground strip of the DISPTMG driver (pads_out)
+vss           M  6385-6461,20381    -    the ring's north edge meets a ground strip of the DISPTMG driver (pads_out)
+vss           M  7956-8033,20381    -    the ring's north edge meets a ground strip of the CUDISP driver (pads_out)
+vss           M  8530-8608,20381    -    the ring's north edge meets a ground strip of the CUDISP driver (pads_out)
+vcc           M  1592-1894,19378    -    the block at the foot of the band's west side meets pads_out's piece over the MA12 pre-driver
+vcc           M  3466,19105-19408   -    the bar meets pads_out's piece of it over the MA13 pre-driver (x 3466-4516)
+vcc           M  4516,19105-19408   -    the piece between the MA13 and DISPTMG drivers meets pads_out's piece over the MA13 pre-driver
+vcc           M  5419,19105-19408   -    ... and pads_out's piece over the DISPTMG pre-driver (x 5419-6469)
+vcc           M  6469,19105-19408   -    the piece between the DISPTMG and CUDISP drivers meets pads_out's piece over the DISPTMG pre-driver
+vcc           M  7566,19105-19408   -    ... and pads_out's piece over the CUDISP pre-driver (x 7566-8616), which bc2 joins to the VCC pad's trunk
+vcc           M  9290,19950-20229   -    the metal east of the VCC pad meets the pad's square (trace/bc2.txt, M 8774,19740:9290,20226)
+vcc           M  12088-12140,19950  -    the metal east of the VCC pad meets clock's VCC metal (trace/clock.txt, M 12088,19156:12140,19960)
+vcc           M  4640,18518-18733   -    the upper band at the core's foot meets bl1's piece of it (trace/bl1.txt, M 4640,18517:6940,18732)
+vcc           M  2830,18518-18733   -    the upper band's west part: mal's VCC rail x 2788-2836 comes into it here; its end at x 2780 lies over mal's cell (not drawn west of x 2830)
+vss           M  4640,18773-18826   -    the lower band at the core's foot meets bl1's piece of it (trace/bl1.txt, M 4640,18775:6940,18825)
+vss           M  2845,18773-18826   -    the lower band runs on west to the foot of mal's VSS rail x 2610-2659; not drawn there (mal's copy m13 draws its VCC rail piece across it, 2788-2836 down to y 18793)

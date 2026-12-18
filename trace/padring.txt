@@ -318,3 +318,51 @@ M [ 18509,2510 x19028 y3028 x18919 y3224 x19028 y3419 x18948 y3430 x18856 y3397 
 N M 18800,3300 ra3
 M [ 18509,4461 x19028 y5176 x18948 y5185 x18856 y5176 x18835 y4980 x18509 ]    # RA4: square 18509-19028 x 4461-4980, neck south
 N M 18900,5080 ra4
+
+# =====================================================================================================================
+# Run 4 (2026-12-18 UTC): the bottom band west of x 12900: the VSS ring's west side below y 18900, its bottom-left corner
+# and its bottom part; the VCC inner band's corner block and its bar along the bottom to the VCC pad's trunk
+# (trace/bc2.txt); the VCC metal east of the VCC pad with its leg up to run 2's band; and the two supply bands of the
+# core's foot (y 18518-18826) west of bl1's pieces. Metal only, but for one contact. Edges are the centres of edge lines
+# by tools/padring_runs.py (notes/blocks/padring.md, "The bottom band west of x 12900 (run 4)").
+# =====================================================================================================================
+
+# ---- piece ringb: the VSS ring. West side x 280-484 on from run 3's piece (5 px of overlap), round the inner corner
+# (484,20506), and along the bottom: north edge y 20506 as far as x 3381, y 20381 from there east; south edge y 20711.
+# The stripes outside it (y 20716-20860, the die's edge) are not drawn. One metal: no bare stretch on three long cuts
+# along each part; chip 2's blob at (3659-3760, 20450) is metal in chip 1. The six ground strips of the MA13, DISPTMG
+# and CUDISP drivers (trace/pads_out.txt, drawn to y 20447) run into its north edge; nothing else does. Runs on east.
+M [ 280,18895 x484 y20506 x3381 y20381 x12900 y20711 x280 ]
+N M 6000,20550 vss
+M 478,18926:560,18981               # the MA12 driver's second ground strap leaves the ring here (pads_out's piece begins at x 553)
+
+# ---- piece vccb: the VCC inner band. The west side (run 3; over the MA12 pre-driver pads_out's piece, to y 19378)
+# widens into a block x 1593-2743, y 19366-19668, and from the block's north-east part the bar y 19105-19408 runs east
+# along the bottom. pads_out draws the bar over each pre-driver (x 3466-4516, 5419-6469, 7566-8616); bc2 joins the last
+# to the VCC pad's trunk (M 8600,19104:8650,19402). Plain metal over field: nothing under it, nothing joins it but the
+# drivers' own pieces.
+M [ 1592,19366 x2435 y19105 x3472 y19408 x2743 y19668 x1592 ]
+M 4510,19105:5425,19408             # between the MA13 driver's piece and DISPTMG's
+M 6463,19105:7572,19408             # between DISPTMG's and CUDISP's
+N M 2200,19500 vcc
+
+# ---- piece vcce: the VCC metal east of the VCC pad. The pad's square (trace/bc2.txt, M 8774,19740:9290,20226) is open
+# to the east: a band y 19950-20229 runs from it to x 12937, and from its east end a leg x 12656-12937 goes north into
+# the west end of run 2's band (M 12900,19147:18208,19427). On it: clock's VCC metal M 12088,19156:12140,19960, the two
+# contacts of clock's islands T1, T2 under the leg, (12700,19185) and (12700,19337), and the foot of clock's strip
+# D 12435,19640:12495,19960, which runs on under the band to y 20008 and has its contact there (a ring in both metal
+# shots, pits in the clean shot).
+M [ 9285,19950 x12656 y19147 x12937 y20229 x9285 ]
+N M 11000,20100 vcc
+D 12435,19950:12495,20008           # the strip's foot under the band
+C 12461,19985 s=26x26
+
+# ---- piece b188: the two supply bands along the core's foot, west of bl1's pieces (trace/bl1.txt, M 4640,18517:6940,18732
+# and M 4640,18775:6940,18825). The VCC band y 18518-18733 ends west at x 2780 under mal's last cell (drawn here from
+# x 2830, where mal's rail x 2788-2836 comes into it); the rails of larr and bl1 come into its north edge. The VSS band
+# y 18773-18826 runs on west to the foot of mal's VSS rail x 2610-2659: drawn from x 2845 only, because mal's copy m13
+# of ral's cell draws its VCC rail piece 60 px too long, to y 18793, across the gap and into this band (a port).
+M 2830,18518:4645,18733
+N M 3700,18620 vcc
+M 2845,18773:4645,18826
+N M 3700,18800 vss
