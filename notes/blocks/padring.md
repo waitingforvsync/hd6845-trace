@@ -395,9 +395,11 @@ joins it**: a cut 10-13 px outside each edge, every stretch of metal or poly on 
   6385-6463, 7953-8027, 8530-8598, the ground strips of the MA13, DISPTMG and CUDISP drivers, which `pads_out` draws
   down to y 20447; each runs into the ring as a T with no line across (`s4_j3895.png`, `s4_j7994.png`, 3x, both
   chips). `row 20494 492 3376`: nothing. `col 510 18880 20498` (26 px east of the west side): one metal, y 18930-18977,
-  **the MA12 driver's second ground strap**: a neck y 18926-18981 from the ring's edge to x 553, where `pads_out`'s
-  piece (y 18911-18988) begins (`s4_strap.png`, both chips; `o4_ring_top.png`). Drawn `M 478,18926:560,18981`, like
-  run 3's piece at y 18339-18394.
+  **the MA12 driver's second ground strap**: a neck y 18926-18981 from the ring's edge to x 535, where the metal
+  widens to y 18908-18994 (`row 18918|18988 480 620`: line 531-538; `col 545 18880 19020`: lines 18904-18911,
+  18991-18997); `pads_out`'s piece (y 18911-18988) begins at x 553 (`s4_strap.png`, both chips; `o4_ring_top.png`).
+  Drawn `M 478,18926:540,18981` and `M 535,18908:560,18994` (the widening was drawn 18 px too far east until review
+  round 6), like run 3's piece at y 18339-18394.
 - Under it: the clean shot has only interference colours (`c_ring.png`, four strips, 0.4x).
 - Outside it: a stripe y 20716-20753 and lines to y 20860, as along the other edges (Ambiguity 12). Not drawn.
 - It runs on east of x 12900 (`col 12880`: the same edges): a port.
@@ -421,8 +423,9 @@ joins it**: a cut 10-13 px outside each edge, every stretch of metal or poly on 
 - **What joins it**: `row 19095 2440 8600` and `row 19419 2750 8650`: only the pre-drivers' polys, inside the cells'
   pieces. `col 2752 19415 19670`, `row 19678 1585 2750`, `col 1584 19385 19672`, `row 19357 1900 2430`, `col 2426 19100
   19360`: nothing.
-- Under it: interference colours only (`c_bands.png`, first two strips); a blob of residue on chip 1 at (2940-3060,
-  19260-19350) that chip 2's metal shot does not have.
+- Under it: interference colours only (`c_bands.png`, first two strips); a blob of residue on chip 1 at (3296-3437,
+  19290-19392) that neither of chip 2's shots has (`px.py row 19340 3260 3460 20 metal,acid,acid1b`; its place
+  corrected in review round 6).
 
 ### Piece `vcce`: the VCC metal east of the VCC pad
 
@@ -461,7 +464,8 @@ a 30 px sliver of the upper one (`M 2770,18520:4780,18550`) and nobody the lower
 
 - **Which is which.** The upper band takes the VCC rails of `mal`'s last cell (x 2785-2831), of `larr` (x 3480-3527,
   4431-4479, and one at x 3131-3180: `row 18440 3090 3210`; `larr` draws it `M 3112,10900 .. 3148,18525`, 20 px
-  west and narrower, which still reaches the band) and `bl1`'s plate (x 3977-4003) on its north edge (`row 18508 2780 4640`). The
+  west and narrower, which still reaches the band) and `bl1`'s plate (x 3933-4003: `row 18480 3900 4030`; a pit splits it on the cut at y 18508) on its north edge
+  (`row 18508 2780 4640`). The
   lower band is the foot of `mal`'s VSS rail x 2610-2659, which turns east into it (`s4_bw_end.png`), and it ends east
   on the VSS contact (7398,18797) of `eof`'s inverter by the CUDISP pad (`s4_be_end.png`): it has no other feed.
 - Nothing between or beside them from x 2850 to x 4640: `row 18751 2850 4640` (the gap), `row 18836 2600 4640`
@@ -578,9 +582,9 @@ and the band at y 18900, where both run on south (not drawn); `bl0_w14308` (P, (
 (`pads_out` has no ports file). `tools/openports.py --prefix padring`: no open end; `bl0`'s open end at (2405,14697)
 is closed.
 
-Run 4 (`ports.d/padring.txt`, 20 lines added, 4 removed): the ring at x 12900, where it runs on east; the six places
+Run 4 (`ports.d/padring.txt`, 21 lines added, 4 removed): the ring at x 12900, where it runs on east; the six places
 where the drivers' ground strips run into the ring's north edge and MA12's second strap; the bar at each cell's piece
-of it (x 3466, 4516, 5419, 6469, 7566); the VCC pad's square at x 9290; `clock`'s rail at (12088-12140,19950); the
+of it (x 3466, 4516, 5419, 6469, 7566); the VCC pad's square at x 9290; `clock`'s rail at (12088-12140,19950) and its strip's diffusion at (12435-12495,19950); the
 two bands at the core's foot at x 4640 (`bl1`'s pieces) and the lower one's west end at x 2845 (it runs on, not
 drawn: `mal`'s rail piece). Gone: run 3's "runs on south" for the ring and the band at y 18900, and run 2's two
 lines for the band's west end and its leg at x 12900 (all drawn now). `tools/ports.py --prefix padring`: 9 meetings; new: the VCC
@@ -788,6 +792,47 @@ joins have no 4x image and rest on two-chip profiles and overlays.
 `.venv/bin/python tools/sameconn.py bf432a75`: `connections identical`.
 
 Round 5: no findings that change a connection.
+
+### Round 6: full review of run 4's batch (2026-12-18 23:54 +0000)
+
+One fresh reviewer (Claude Fable 5.2; commit 7c2e7c2c; images `cache/scratch/padring/review-6/`, 31 used). Covered:
+the four wiring pieces `ringb`, `vccb`, `vcce`, `b188`. Told to suspect: a break or a second net among chip 2's pits
+and blobs on the ring, the step at x 3381, the six strips' and the strap's junctions, anything joining or under the
+ring that the cuts missed; the block's join to the west side, the bar's edges, the "pits" at x 4884 and the residue;
+the contact (12461,19985), the pad's junction with the band (chip 1 only), the leg's west edge and top, its join to
+run 2's band; the lower band's identity and its two ends, anything bridging the gap between the two bands, the upper
+band's west part; and whether `mal`'s metal x 2788-2836 is really absent at y 18737-18769.
+
+What it checked and found as drawn: the ring is one metal (a scan of both chips for any stretch of 8 px or more with
+under 40% metal across the width; strips of chip 1's metal shot and the clean shot at 0.5x), the step in three shots,
+all six strips open T's in both chips (five column cuts each), cuts 9 px outside the north edge and 19 px east of the
+west side (only the six strips and the strap), nothing under it; the block's join at y 19366-19378 at 3.5x in three
+shots (a chip-2 pit at (1603-1615, 19367-19379)), the bar's edges on 11 cuts, both pits at x 4884 chip 2 only; the
+contact (12461,19985) at 5x in four shots (ring and bright centre in both metal shots, pits in the clean shot, a pitted
+box in chip 2's stripped shot, inside the strip's outline, the foot at y about 20012), no line at x 9290 in either chip
+(column medians), 27 px of bare ground between the leg and `clock`'s metals, the leg one metal with run 2's band, both
+island contacts; `mal`'s metal x 2788-2836 absent at y 18740-18768 in both chips at 4.5x (150-157/129-133/83, ground),
+the lower band one metal with `mal`'s rail x 2610-2659 (metal over the poly row that crosses there, 191-212/135-186
+against 154-175/91-116 for open poly beside it; the clean shot salmon), nothing in the gap from x 2580 to x 7480 but
+poly columns east of x 4640. Not checked: that the rails are VCC or VSS beyond their junctions (taken from `mal`,
+`larr`, `bl1`, `eof`); features under about 15 px beneath the bands; the die edge's stripes and the alignment mark;
+`pads_out`'s own pieces.
+
+Findings, all confirmed by the tracer, none changing a connection:
+
+1. **The strap's widening** is at x 535 (line 531-538 on `row 18918|18988 480 620`), to y 18908-18994, not at x 553:
+   the neck was drawn narrow 18 px too far. Geometry only. Fixed: `M 478,18926:540,18981`, `M 535,18908:560,18994`.
+2. **The residue on chip 1** under the bar is at (3296-3437, 19290-19392), not (2940-3060, 19260-19350) (a grid misread
+   on `c_bands.png`). The notes' text; corrected.
+3. **`bl1`'s plate** meets the upper band on x 3933-4003, not 3977-4003 (a pit split the cut at y 18508). The notes'
+   text; corrected.
+4. **No port line** for the strip's diffusion at (12435-12495,19950) and `clock`'s contacts under the leg. A line
+   added to `ports.d/padring.txt` (documentation: no port moved).
+
+After the fixes: `tools/t.sh padring sameconn.py 7c2e7c2c`: connections identical. `.venv/bin/python
+tools/sameconn.py 7c2e7c2c`: connections identical.
+
+Round 6: no findings that change a connection.
 
 ## Not done
 

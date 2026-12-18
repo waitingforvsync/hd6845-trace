@@ -103,6 +103,7 @@ vcc           M  6469,19105-19408   -    the piece between the DISPTMG and CUDIS
 vcc           M  7566,19105-19408   -    ... and pads_out's piece over the CUDISP pre-driver (x 7566-8616), which bc2 joins to the VCC pad's trunk
 vcc           M  9290,19950-20229   -    the metal east of the VCC pad meets the pad's square (trace/bc2.txt, M 8774,19740:9290,20226)
 vcc           M  12088-12140,19950  -    the metal east of the VCC pad meets clock's VCC metal (trace/clock.txt, M 12088,19156:12140,19960)
+vcc           D  12435-12495,19950  -    the foot of clock's strip (trace/clock.txt, D 12435,19640:12495,19960) runs on under the metal to this file's D 12435,19950:12495,20008 and contact (12461,19985); clock's two island contacts (12700,19185), (12700,19337) lie under the leg
 vcc           M  4640,18518-18733   -    the upper band at the core's foot meets bl1's piece of it (trace/bl1.txt, M 4640,18517:6940,18732)
 vcc           M  2830,18518-18733   -    the upper band's west part: mal's VCC rail x 2788-2836 comes into it here; its end at x 2780 lies over mal's cell (not drawn west of x 2830)
 vss           M  4640,18773-18826   -    the lower band at the core's foot meets bl1's piece of it (trace/bl1.txt, M 4640,18775:6940,18825)

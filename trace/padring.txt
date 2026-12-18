@@ -334,7 +334,8 @@ N M 18900,5080 ra4
 # and CUDISP drivers (trace/pads_out.txt, drawn to y 20447) run into its north edge; nothing else does. Runs on east.
 M [ 280,18895 x484 y20506 x3381 y20381 x12900 y20711 x280 ]
 N M 6000,20550 vss
-M 478,18926:560,18981               # the MA12 driver's second ground strap leaves the ring here (pads_out's piece begins at x 553)
+M 478,18926:540,18981               # the MA12 driver's second ground strap leaves the ring here as a neck,
+M 535,18908:560,18994               # which widens at x 535 to y 18908-18994 (pads_out's piece, y 18911-18988, begins at x 553)
 
 # ---- piece vccb: the VCC inner band. The west side (run 3; over the MA12 pre-driver pads_out's piece, to y 19378)
 # widens into a block x 1593-2743, y 19366-19668, and from the block's north-east part the bar y 19105-19408 runs east
