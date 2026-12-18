@@ -1,0 +1,4 @@
+# bustop: the top bus field (supply metal only; the rest of the region is other packages')
+14915,3914:15216,4232  power  VCC feed of the RA latch band | the sync row's VCC rail on east and a feed south into the RA latches' top rail
+16294,4222:18197,4815  power  RA latch band's supply rails, east end | VCC round two corners into the east side's wide VCC metal; VSS inside it, round four corners down to the RA comparator column's rail
+17448,5890:17491,6640  power  VSS rail of the RA comparator column, south end | on south into the data pad column's VSS band

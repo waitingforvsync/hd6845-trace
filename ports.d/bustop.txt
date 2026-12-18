@@ -1,0 +1,16 @@
+# bustop: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+vcc   M  14920,3914-3964     -   piece vccn: the sync row's lower rail; eof's piece ends at x 14925
+vcc   M  15164-15216,4226    -   piece vccn: the feed enters ral's top rail (cell s2's piece)
+vcc   M  15315,4222-4266     -   piece gap: top rail, west side of the gap between ral's cells s2 and s3
+vcc   M  15395,4222-4266     -   piece gap: the same, east side
+vss   M  15315,4399-4444     -   piece gap: middle rail, west side of the gap
+vss   M  15432,4399-4444     -   piece gap: the same, east side
+vss   M  13996,4399-4444     -   piece gap: the middle rail's west end meets ral's piece of cell s0
+vcc   M  16310,4222-4266     -   piece vcce: the top rail on east of ral's last piece (which ends at x 16317)
+vcc   M  17616-17666,4610    -   piece vcce: dbus's rail joins the band from the south
+vcc   M  17901-18197,4811    -   piece vcce: the wide metal meets pads_out's piece
+vcc   M  17895-18197,4585    -   piece vcce: the wide VCC metal of the east side runs on north, undrawn from here to pads_out's piece at y 4105 (padring)
+vss   M  16310,4399-4444     -   piece vsse: the middle rail on east of ral's last piece
+vss   M  17448-17491,5155    -   piece vsse: into r9c's VSS rail (drawn from y 5150)
+vss   M  17448-17491,5895    -   piece vsss: r9c's rail's drawn south end (y 5900)
+vss   M  17448-17491,6630    -   piece vsss: into dpad's VSS band y 6625-6708

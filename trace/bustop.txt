@@ -1,0 +1,48 @@
+# bustop: the top bus field, x 11000-17000, y 3000-5300, and east of it to x 18210 at y 4550-5200.
+# The logic and the wiring of the region are other packages' (bust, tr1, eof, r9c, ral, rab, amr):
+# notes/blocks/bustop.md, Inventory. This file holds what they left: supply metal.
+@block bustop
+
+# ---- piece vccn: the VCC rail of the row y 3700-3970 (tr1's and eof's lower rail, y 3914-3964) runs on
+# east of eof's piece (which ends at x 14925) to x 15216, over r9c's two poly rows (y 3899-3916 and
+# y 3945-3962), and a feed x 15164-15216 goes south from it into the RA latches' top rail (y 4220).
+# Join at the top: on the row y 3968 the rail's lower edge line (red 48-64 from x 14900 to 15164) is
+# absent over x 15170-15218 (red 112-176, both metal shots); the bars across the feed at y 3990/4014,
+# 4034/4058 and 4078/4102 are the edges of three poly rows of r9c and rab passing under it.
+M 14915,3914:15216,3964
+M 15164,3914:15216,4232
+N M 15190,4100 vcc
+
+# ---- piece gap: ral draws its rails one piece per cell; between cells s2 and s3 (a gap of 563 px
+# instead of 434) both run on (bright in both metal shots across x 15296-15440; the bars are the edges
+# of the poly columns under them).
+M 15310,4222:15400,4266                # top rail, VCC
+N M 15355,4244 vcc
+M 15310,4399:15437,4444                # middle rail, VSS
+N M 15355,4421 vss
+M 13958,4399:14000,4444                # the middle rail's west end in s0 (ral draws it from x 13996; metal from x 13960)
+N M 13975,4421 vss
+
+# ---- piece vcce: the top rail runs on east of ral's last piece (x 16317) and round two corners into
+# the wide VCC metal x 17893-18195 of the east side (pads_out draws it from y 4811).
+M 16300,4222:16729,4266                # east along the rail's own y
+M 16686,4222:16729,4635                # south
+M 16686,4592:17905,4635                # east; dbus's rail (x 17616-17666) joins it from the south
+M 17895,4585:18197,4815                # the wide metal between the band and pads_out's piece; it runs on north: port
+N M 17000,4613 vcc
+
+# ---- piece vsse: the middle rail ends at x 16340; from its end a band goes north, east (y 4310-4352,
+# inside the VCC L), south, east (y 4678-4721) and south again into r9c's VSS rail (x 17441-17495 from y 5150).
+M 16300,4399:16340,4444                # the rail's last 23 px (its end: x 16340)
+M 16294,4310:16340,4444                # north, over the poly column x 16289-16308 (its east edge is the bar x 16308-16314)
+M 16294,4310:16641,4354                # east
+M 16599,4310:16641,4721                # south
+M 16599,4678:17491,4721                # east
+M 17448,4678:17491,5165                # south into r9c's rail
+N M 17000,4700 vss
+
+# ---- piece vsss: r9c's VSS rail (drawn to y 5900) runs on south, over the poly row y 5924-5946 between
+# the pads (17378,5935) and (17512,5935) (no contact: bright between the row's two edge bars in both
+# metal shots), into dpad's VSS band y 6625-6708.
+M 17448,5890:17491,6640
+N M 17468,6300 vss
