@@ -2,7 +2,6 @@
 # Run 1 (2026-12-17): the top band's middle, x 5000-9800.
 lpstb         M  7380,1655          out  the LPSTB pin's node (pad, series strip, left protection cell) on its thin metal; ends on pads_in_top's metal M 7381,1640 y1697 and contact (7381,1684), the buffer's input gate
 res           M  7879,1655          out  the RES pin's node (right protection cell); ends on pads_in_top's copy of that metal and contact (7879,1684)
-vss           M  5000,280-691       -    the VSS ring along the top edge runs on west (not drawn beyond the claimed strip)
 vss           M  9800,280-691       -    the ring runs on east (not drawn)
 vss           M  8771-9138,691      -    the ring meets the north arm of the VSS pad (trace/amrs.txt, M 8771,690:9138,850)
 vss           M  9383-9800,691      -    the ring meets the metal east of the VSS pad's cut-outs (trace/amrs.txt, M 9383,690:10600,1645)
@@ -28,3 +27,55 @@ vss           M  17690-17765,18850  -    the rail's corner meets dpad's VSS rail
 vcc           M  17900-18200,19150  -    the wide band south of the cells is the foot of dpad's VCC band (trace/dpad.txt, M 17900,6000:18200,19150)
 vcc           M  12900,19147-19427  -    the band runs on west (not drawn beyond the claimed region)
 vcc           M  12900-12937,19427  -    the band's metal turns south along the die's west of the CLK pad (bright to y 19760 at x 12915; review round 3), not drawn
+# Run 3 (2026-12-18): the top band west of x 5000 and the west band. The drivers are trace/pads_out.txt's (no ports file).
+ma2           M  848-940,1860       in   the MA2 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma2), which drives it
+ma1           M  3264,921-1013      in   the MA1 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma1), which drives it
+ma0           M  4803,921-1013      in   the MA0 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma0), which drives it
+ma4           M  848-940,5113       in   the MA4 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma4), which drives it
+ma5           M  848-940,7196       in   the MA5 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma5), which drives it
+ma6           M  849-941,8757       in   the MA6 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma6), which drives it
+ma7           M  849-941,10319      in   the MA7 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma7), which drives it
+ma8           M  849-941,12054      in   the MA8 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma8), which drives it
+ma9           M  850-942,14156      in   the MA9 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma9), which drives it
+ma10          M  850-942,15717      in   the MA10 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma10), which drives it
+ma11          M  850-942,17288      in   the MA11 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma11), which drives it
+vss           M  618,1885-1962      -    the ring's west side meets a ground strap of the MA2 driver (pads_out)
+vss           M  618,2454-2537      -    the ring's west side meets a ground strap of the MA2 driver (pads_out)
+vss           M  618,3490-3567      -    the ring's west side meets a ground strap of the MA3 driver (pads_out)
+vss           M  618,4059-4142      -    the ring's west side meets a ground strap of the MA3 driver (pads_out)
+vss           M  618,5138-5215      -    the ring's west side meets a ground strap of the MA4 driver (pads_out)
+vss           M  618,5707-5790      -    the ring's west side meets a ground strap of the MA4 driver (pads_out)
+vss           M  618,7221-7298      -    the ring's west side meets a ground strap of the MA5 driver (pads_out)
+vss           M  618,7790-7873      -    the ring's west side meets a ground strap of the MA5 driver (pads_out)
+vss           M  618,8782-8859      -    the ring's west side meets a ground strap of the MA6 driver (pads_out)
+vss           M  618,9351-9434      -    the ring's west side meets a ground strap of the MA6 driver (pads_out)
+vss           M  618,10344-10421    -    the ring's west side meets a ground strap of the MA7 driver (pads_out)
+vss           M  618,10913-10996    -    the ring's west side meets a ground strap of the MA7 driver (pads_out)
+vss           M  618,12079-12156    -    the ring's west side meets a ground strap of the MA8 driver (pads_out)
+vss           M  618,12648-12731    -    the ring's west side meets a ground strap of the MA8 driver (pads_out)
+vss           M  618,13479-13562    -    the ring's west side meets a ground strap of the MA9 driver (pads_out)
+vss           M  618,14054-14131    -    the ring's west side meets a ground strap of the MA9 driver (pads_out)
+vss           M  618,15040-15123    -    the ring's west side meets a ground strap of the MA10 driver (pads_out)
+vss           M  618,15615-15692    -    the ring's west side meets a ground strap of the MA10 driver (pads_out)
+vss           M  618,16611-16694    -    the ring's west side meets a ground strap of the MA11 driver (pads_out)
+vss           M  618,17186-17263    -    the ring's west side meets a ground strap of the MA11 driver (pads_out)
+vss           M  553,18339-18394    -    the ring's narrow part meets the MA12 driver's ground strap through this file's piece M 478,18339:560,18394 (pads_out's begins at x 553)
+vss           M  3289-3366,691      -    the ring's top meets a ground strap of the MA1 driver (pads_out)
+vss           M  3858-3941,691      -    the ring's top meets a ground strap of the MA1 driver (pads_out)
+vss           M  4828-4905,691      -    the ring's top meets a ground strap of the MA0 driver (pads_out)
+vss           M  280-484,18900      -    the ring's west side runs on south (not drawn beyond the claimed strip)
+vcc           M  1592-1894,1495     -    the band's west side meets pads_out's piece of it over the MA2 pre-driver
+vcc           M  1592-1894,3100     -    the band's west side meets pads_out's piece of it over the MA3 pre-driver
+vcc           M  1592-1894,4748     -    the band's west side meets pads_out's piece of it over the MA4 pre-driver
+vcc           M  1592-1894,6831     -    the band's west side meets pads_out's piece of it over the MA5 pre-driver
+vcc           M  1592-1894,8392     -    the band's west side meets pads_out's piece of it over the MA6 pre-driver
+vcc           M  1592-1894,9954     -    the band's west side meets pads_out's piece of it over the MA7 pre-driver
+vcc           M  1592-1894,11689    -    the band's west side meets pads_out's piece of it over the MA8 pre-driver
+vcc           M  1592-1894,13471    -    the band's west side meets pads_out's piece of it over the MA9 pre-driver
+vcc           M  1592-1894,15032    -    the band's west side meets pads_out's piece of it over the MA10 pre-driver
+vcc           M  1592-1894,16603    -    the band's west side meets pads_out's piece of it over the MA11 pre-driver
+vcc           M  1592-1894,18328    -    the band's west side meets pads_out's piece of it over the MA12 pre-driver
+vcc           M  2899,1665-1969     -    the top band meets pads_out's piece of it over the MA1 pre-driver (x 2899-3949)
+vcc           M  4438,1665-1969     -    the piece between the MA1 and MA0 drivers meets pads_out's piece over the MA0 pre-driver (x 4438-5488); east of that the band is not drawn
+vcc           M  1592-1894,18900    -    the band's west side runs on south (not drawn beyond the claimed strip)
+bl0_w14308    P  2405,14687-14708   in   the capacitor's gate row meets bl0's row P 2405,14687:2662,14708 (its port there: "runs on west, not read")

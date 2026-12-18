@@ -17,3 +17,22 @@
 16882,19090:18017,19795  route  RS series strip | diffused resistor from the pad's box north, west, diagonally north-west and north to the RS cell's node
 17556,19092:18698,19537  route  CS series strip | diffused resistor from the pad's box east, north and west to the CS cell's node
 12900,19147:18208,19427  power  VCC band, bottom (part) | the foot of the VCC band that runs down the east side over the data pads' pre-drivers; lies over the input protection cells' lower halves and the series strips with no contact to either
+# Run 3: the top band west of x 5000 and the west band.
+280,280:5000,691  power  VSS ring, top edge (west part) | the peripheral ground ring from the die's top-left corner to x 5000; the MA1 and MA0 drivers' ground straps hang from it
+280,280:618,18900  power  VSS ring, west edge | the ground ring down the west side (inner edge x 618, x 484 south of y 17327); every MA driver's two ground straps reach it
+1592,1124:2370,1665  power  VCC band, top-left corner | the corner square of the inner supply band
+2067,1665:5488,1969  power  VCC band, top (west part) | the inner supply band over the MA1 and MA0 pre-drivers
+1592,1426:1894,18900  power  VCC band, west side | the inner supply band over the pre-drivers of MA2-MA12
+4085,841:4606,1361  pad  MA0 bond pad | pin 4; a tab east onto the driver's pad metal
+2544,841:3066,1361  pad  MA1 bond pad | pin 5; a tab east onto the driver's pad metal
+767,1145:1287,1665  pad  MA2 bond pad | pin 6; a neck south onto the driver's pad metal
+767,4399:1287,4919  pad  MA4 bond pad | pin 8; a neck south to its driver
+768,6481:1288,7000  pad  MA5 bond pad | pin 9; a neck south to its driver
+768,8043:1288,8562  pad  MA6 bond pad | pin 10; a neck south to its driver
+769,9604:1288,10125  pad  MA7 bond pad | pin 11; a neck south to its driver
+769,11339:1288,11860  pad  MA8 bond pad | pin 12; a neck south to its driver
+769,14355:1289,14874  pad  MA9 bond pad | pin 13; a neck north to its driver (the drivers below the blank pad site are turned over)
+770,15917:1289,16436  pad  MA10 bond pad | pin 14; a neck north to its driver
+770,17653:1290,18171  pad  MA11 bond pad | pin 15; a wide neck north to its driver
+745,800:925,960  test  alignment mark | a nested L in several layers, joined to nothing
+1871,14687:2029,14822  logic  ?capacitor on bl0_w14308 | one transistor: gate the line, one end on VCC, the other a closed diffusion end under a metal island

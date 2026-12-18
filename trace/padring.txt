@@ -218,3 +218,71 @@ C 17037,18752 s=16x16
 M 15918,18741:17050,18764
 C 15929,18751 s=16x16
 P 15920.5,18530:15944,18765
+
+# =====================================================================================================================
+# Run 3 (2026-12-18 UTC): the top band west of x 5000 and the west band (x 0-2400, y 2650-18900): the VSS ring's top-west
+# part, corner and west side; the VCC inner band's corner and west side; the MA0, MA1, MA2 and MA4-MA11 bond pads, each
+# with its neck to the driver cell's pad metal (trace/pads_out.txt; MA3's pad is drawn there); and a capacitor of eof's
+# cap18 build on bl0_w14308, east of the band at y 14784. Edges are the centres of edge lines: pads by
+# tools/padring_pad.py, the rest by tools/padring_runs.py (notes/blocks/padring.md, "The top band's west and the west
+# band (run 3)").
+# =====================================================================================================================
+@requires pads_out
+
+# ---- the VSS ring: one metal round the die's top-left corner (chip 2 only: chip 1's photo lacks the corner). The die
+# edge's stripes outside it (y 110-277, x 103-277) are not drawn.
+M 280,280:5000,691                  # top; run 1's piece goes on east from x 5000
+M 280,280:618,17327                 # west side, inner edge x 618
+M 280,17320:484,18900               # ... narrower south of y 17327 (inner edge x 484); runs on south
+M 478,18339:560,18394               # MA12's ground strap leaves the narrow part here (pads_out's piece begins at x 553)
+N M 450,5000 vss
+
+# ---- the VCC inner band: the corner square (x 1592-2370 from y 1124), the top band y 1665-1969 from x 2067 east to
+# MA1's driver (whose cell draws it from x 2899), and the west side x 1592-1894 down past all the drivers (the cells
+# draw only the part over each pre-driver). The notch x 1894-2067 south of y 1426 is bare ground with the MA2
+# driver's gate straps in it.
+M [ 1592,1124 x2370 y1665 x2905 y1969 x2067 y1426 x1894 y18900 x1592 ]
+M 3943,1665:4444,1969               # the top band between MA1's driver and MA0's (their cells draw x 2899-3949 and 4438-5488)
+N M 1740,12950 vcc
+
+# ---- bond pads. Each is one metal: the 520 px square and its neck (MA2, MA4-MA11) or tab (MA1, MA0) to the pad metal of
+# the driver cell, drawn with a lip of 8-10 px over the cell's own neck. The ball hides the middle of every square.
+M [ 767,1145 x1287 y1665 x963 y1859 x940 y1868 x848 y1859 x767 ]          # MA2: square 767-1287 x 1145-1665, neck south
+N M 800,1700 ma2
+M [ 2544,841 x3262 y921 x3272 y1013 x3262 y1036 x3066 y1361 x2544 ]       # MA1: square 2544-3066 x 841-1361, tab east
+N M 3150,900 ma1
+M [ 4085,841 x4800 y921 x4810 y1013 x4800 y1036 x4606 y1361 x4085 ]       # MA0: square 4085-4606 x 841-1361, tab east
+N M 4690,900 ma0
+M [ 767,4399 x1287 y4919 x964 y5113 x940 y5122 x848 y5113 x767 ]          # MA4
+N M 800,4960 ma4
+M [ 768,6481 x1288 y7000 x963 y7195 x940 y7204 x848 y7195 x768 ]          # MA5
+N M 800,7040 ma5
+M [ 768,8043 x1288 y8562 x963 y8758 x941 y8766 x849 y8758 x768 ]          # MA6
+N M 800,8600 ma6
+M [ 769,9604 x1288 y10125 x963 y10320 x941 y10328 x849 y10320 x769 ]      # MA7
+N M 800,10160 ma7
+M [ 769,11339 x1288 y11860 x962 y12056 x941 y12063 x849 y12056 x769 ]     # MA8
+N M 800,11900 ma8
+# south of the blank pad site (y 12720-13380, no metal) the drivers are turned over and the neck leaves the square north
+M [ 769,14160 x850 y14150 x942 y14160 x964 y14355 x1289 y14874 x769 ]     # MA9
+N M 800,14300 ma9
+M [ 769,15722 x850 y15710 x942 y15722 x964 y15917 x1289 y16436 x769 ]     # MA10
+N M 800,15860 ma10
+# MA11: the neck is wide (x 770-1072) from y 17283 to 17456 and x 878-1072 from there to the square
+M [ 770,17283 x850 y17276 x942 y17283 x1072 y17653 x1290 y18171 x770 y17653 x878 y17456 x770 ]
+N M 950,17400 ma11
+
+# ---- a capacitor on bl0_w14308, the build of eof's piece cap18 and rdp1's two: a diffusion box from a contact under a
+# tab of the VCC band, the line's poly across it, and beyond the gate a closed end with one contact under a metal island
+# that also covers the gate (no contact to the gate: solid poly in the clean shot; the island's outline is closed).
+# The poly is bl0's row y 14687-14708 run on west from its port (2405,14697), under four thin metals with no contact
+# (x 2241 mal's, 2285 tl1's, 2372 and 2415 drawn by no package here), to a corner at x 1951-1976 and south over the box.
+P 1951,14687:2410,14708
+P 1951,14687:1976,14822
+N P 2100,14697 bl0_w14308
+D 1871,14763:2029,14810
+M 1880,14762:1914,14808             # the band's tab over the contact
+C 1897,14785 s=28x28
+M 1947,14759:2020,14813             # the island
+C 2001,14786 s=22x24
+N M 2010,14800 padring_isl14786
