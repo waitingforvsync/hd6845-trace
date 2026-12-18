@@ -231,7 +231,7 @@ P 15920.5,18530:15944,18765
 
 # ---- the VSS ring: one metal round the die's top-left corner (chip 2 only: chip 1's photo lacks the corner). The die
 # edge's stripes outside it (y 110-277, x 103-277) are not drawn.
-M 280,280:5000,691                  # top; run 1's piece goes on east from x 5000
+M 280,280:5005,691                  # top; run 1's piece goes on east from x 5000 (5 px of overlap)
 M 280,280:618,17327                 # west side, inner edge x 618
 M 280,17320:484,18900               # ... narrower south of y 17327 (inner edge x 484); runs on south
 M 478,18339:560,18394               # MA12's ground strap leaves the narrow part here (pads_out's piece begins at x 553)
@@ -278,12 +278,12 @@ N M 950,17400 ma11
 # The poly is bl0's row y 14687-14708 run on west from its port (2405,14697), under four thin metals with no contact
 # (x 2241 mal's, 2285 tl1's, 2372 and 2415 drawn by no package here), to a corner at x 1951-1976 and south over the box.
 P 1951,14687:2410,14708
-P 1951,14687:1976,14822
+P 1951,14687:1976,14824
 N P 2100,14697 bl0_w14308
 D 1871,14763:2029,14810
 M 1880,14762:1914,14808             # the band's tab over the contact
 C 1897,14785 s=28x28
-M 1947,14759:2020,14813             # the island
+M 1947,14756:2022,14818             # the island
 C 2001,14786 s=22x24
 N M 2010,14800 padring_isl14786
 
@@ -293,8 +293,8 @@ N M 2010,14800 padring_isl14786
 M [ 770,19018 x851 y19006 x943 y19018 x1073 y19387 x1290 y19906 x770 y19387 x878 y19192 x770 ]
 N M 950,19100 ma12
 # MA13: square 2918-3439 x 19712-20231; a long tab east in two steps (top y 19926 to x 3636, y 19950 from there; bottom
-# y 20123 to x 3634, y 20231 from there) to x 3795-3806, and on at the neck's height onto the cell's neck (from x 3831)
-M [ 2918,19712 x3439 y19926 x3636 y19950 x3806 y20059 x3840 y20152 x3795 y20231 x3634 y20123 x3439 y20231 x2918 ]
+# y 20123 to x 3634, y 20231 from there) to x 3806 above the neck's height and x 3828 below it; the cell's neck goes on from x 3831
+M [ 2918,19712 x3439 y19926 x3636 y19950 x3806 y20059 x3840 y20152 x3828 y20231 x3634 y20123 x3439 y20231 x2918 ]
 N M 3700,20000 ma13
 M [ 5064,19712 x5585 y20037 x5781 y20057 x5792 y20149 x5781 y20231 x5064 ]     # DISPTMG: square 5064-5585 x 19712-20231, tab east
 N M 5680,20190 disptmg
