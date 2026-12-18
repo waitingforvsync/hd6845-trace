@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | mattgodbolt |
 | Claimed | 2026-12-17 21:21 -0600 |
-| Region | 0-5000 x 0-2650 |
-| What | pad ring, run 3: the top band west of x 5000: the MA0, MA1 and MA2 pad squares with the metal to their drivers (pads_out), the VSS ring's west part and its corner, the supply metal between ring and drivers |
+| Region | 0-5000 x 0-2650; 0-2400 x 2650-18900 |
+| What | pad ring, run 3: the top band west of x 5000 and the west band: the MA0-MA2 and MA4-MA11 pad squares with the metal to their drivers (pads_out), the VSS ring's top-west part, corner and west side, the VCC inner band's corner and west side |
 | Branch | padring |
 | Status | tracing |
