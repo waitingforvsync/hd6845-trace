@@ -20,7 +20,7 @@ the top band's middle, x 5000-9800, y 0-2180** (2 transistors, no new net, no un
 - the part of the **VSS ring** along the top edge between x 5000 and x 9800, with the cells' two rail strips; it
   meets the VSS pad's metal (`trace/amrs.txt`).
 
-Everything else of the package is untouched: the other 37 pad squares (MA3's and the VSS pad's are drawn by `pads_out`
+Everything else of the package is untouched: the other 36 pad squares (MA3's and the VSS pad's are drawn by `pads_out`
 and `amrs`), the rest of the supply rings, the die edge's stripes, and the bands' other undrawn spots (Not done).
 
 ## Inventory
@@ -112,9 +112,12 @@ No merged gate equation changes: no net is added, and `lpstb` and `res` gain a d
 | `vss` | M | (9800, 280-691) | - | the ring runs on east |
 | `vss` | M | (8771-9138, 691) | - | the VSS pad's north arm (`trace/amrs.txt`) |
 | `vss` | M | (9383-9800, 691) | - | the metal east of the VSS pad's cut-outs (`trace/amrs.txt`) |
+| `vss` | M | (5402-5480, 691) | - | the VSS strap of the MA0 driver (`trace/pads_out.txt:124`, metal 5397-5480 x 623-1648) |
+| `vss` | M | (8344-8550, 691) | - | the metal west of the VSS pad (`trace/amrs.txt`, `M 8344,690:8550,1525`) |
 
-`tools/ports.py --prefix padring`: 3 meetings (all with `amr`'s port (9472,690), same name), 3 ports without a
-partner (`pads_in_top` has no ports file; the ring's west end).
+`tools/ports.py --prefix padring`: 3 meetings (all with `amr`'s port (9472,690), same name); the others have no
+partner (`pads_in_top` and `pads_out` have no ports file; the ring's west end). Every `vss` line is a place where
+the ring's metal overlaps a metal another file draws: the full extraction joins them there.
 
 ## Ambiguities
 
@@ -139,7 +142,44 @@ partner (`pads_in_top` has no ports file; the ring's west end).
 
 ## Review
 
-Round 1 (full review, in two halves by two reviewers: rounds 1 and 2), 2026-12-17: see below.
+**Round 1, full review, 2026-12-17 20:16 -0600** (one fresh reviewer, Claude Fable 5.2; commit 3b3b66b6; images
+`cache/scratch/padring/review-1/`, 18 used). Covered: the whole group x 5000-9800, y 280-2180. Told to suspect:
+which pad serves which cell and which node metal goes to which buffer; the comb's slots (node diffusion, buried
+contacts or poly); the plate as one poly and its tie contact (6882,1446); whether the tie's north leg reaches the RES
+strip; the RES strip under the right rail strip and by the tie's column; the LPSTB pad's edges (chip 1 only) and the
+line across the RES tab; the dim patch (6883,1296); chip 2's dark stretches on the right node's metal; the
+follower's dismissed contact candidates; anything left out, and the line under the ring.
+
+Checked at 4x or more in two or more shots, with cuts and colour profiles, and found as traced: the slots are node
+diffusion (clean shot, row 1204: one cream from the window into the slot on both sides, no outline at the mouth;
+poly-end lines at x 6566-6571 on the finger rows only); one plate over two active areas (poly unbroken on x 6648
+from y 833 to 1300; the active edges cross x 6625, 6670 and both outer arms, not x 6648); the tie contact (ring and
+bright centre in both metal shots, hole in both of chip 1's stripped shots, pits in chip 2's); the tie's poly
+unbroken in three shots and ending at y about 1427, field between it and the RES strip's edge at y 1391; the RES
+strip unbroken under the right rail strip with no ring (a mark at (6878,1381) in chip 2 is not in chip 1); no
+contact at (6648,1577), (6886,1577), (6886,1512), (6972,1512), (7877,1550), (6994,1512), (7701,1514), (7756,1512);
+LPSTB's strip into the left foot and RES's into the right, no poly across any segment of either; both node metals
+to their buffer contacts with no branch in either chip, and no metal north of the corner (7879,1502); both boxes,
+tabs and contacts; the patch (6883,1296) a pit; the ring unbroken and joined to both rail strips and to `amrs`'s
+metal, nothing but metal reaching it from the south; in the full extraction `lpstb` and `res` each reach one clamp
+and one buffer gate.
+
+Could not check: the die edge's metal north of y 280; the pad squares under the bond balls (the LPSTB pad's join to
+its tab rests on the clean shot's footprint and chip 1's metal shot); the ground under the ring along its whole
+length (medians only; chip 1's metal shot is dark at x 5000-5330, y 300-500, so that stretch is chip 2's alone).
+
+One finding, **geometry only** (no net, transistor or equation changes; no drawn item changes):
+
+1. The ports file and table left out two places where metal hangs from the ring: x 5402-5482 (a VSS strap) and
+   x 8339-8549 (`amrs`'s `M 8344,690:8550,1525`). **Confirmed** (`padring_runs.py row 708 5350 5540`: metal
+   5402-5483; `row 708 8300 8600`: metal 8339-8550; `col 5442 660 1100`: metal unbroken from the ring to y 836). Both
+   are drawn by other files, which the ring's rectangle overlaps (the strap is `trace/pads_out.txt:124`, metal
+   5397-5480 x 623-1648), so the full extraction already joined them. Fixed: two `vss` lines added to
+   `ports.d/padring.txt` and the table. The trace file is unchanged since the reviewed commit:
+   `tools/t.sh padring sameconn.py 3b3b66b6`: `connections identical`
+   `.venv/bin/python tools/sameconn.py 3b3b66b6`: `connections identical`
+
+Round 1: no findings that change a connection.
 
 ## Not done
 
@@ -151,7 +191,7 @@ field (x 7930-8344 between RES's box and the VSS pad's block; round the LPSTB st
 The package's other parts, none looked at yet (`tools/undrawn.py 0 0 19838 2650 --cell 500 --layers DPM` shows the
 top band 62% undrawn):
 
-1. **The other pad squares**: 37 of 40 (drawn: MA3's by `pads_out`, the VSS pad by `amrs`, LPSTB and RES here), each
+1. **The other pad squares**: 36 of 40 (drawn: MA3's by `pads_out`, the VSS pad by `amrs`, LPSTB and RES here), each
    with the metal to its driver (`pads_out`, `dpad`) or protection cell (`inprot`: "the pad-side strips ... are not
    drawn"). Pad centres: `notes/pads.md`. The squares are 519 px; the ball hides part of each in both chips, in
    different places: read each edge in the chip that shows it.

@@ -6,3 +6,5 @@ vss           M  5000,280-691       -    the VSS ring along the top edge runs on
 vss           M  9800,280-691       -    the ring runs on east (not drawn)
 vss           M  8771-9138,691      -    the ring meets the north arm of the VSS pad (trace/amrs.txt, M 8771,690:9138,850)
 vss           M  9383-9800,691      -    the ring meets the metal east of the VSS pad's cut-outs (trace/amrs.txt, M 9383,690:10600,1645)
+vss           M  5402-5480,691      -    the ring meets the VSS strap of the MA0 driver (trace/pads_out.txt:124, metal 5397-5480 x 623-1648)
+vss           M  8344-8550,691      -    the ring meets the metal west of the VSS pad (trace/amrs.txt, M 8344,690:8550,1525)
