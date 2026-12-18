@@ -11,7 +11,7 @@ lines to and from it by `r9c`, `rab`, `rad`, `r9m`, `r3d`, `amr`, `wrs`. This fi
 ## Status
 
 Run 1 (2026-12-18): the survey of the region, and the five things it found undrawn, all of them supply metal: no
-transistor, no contact, no signal net. Reviewed (round 1, full: see Review).
+transistor, no contact, no signal net. Reviewed (round 1, full: no finding that changes a connection).
 
 - **Piece `vccn`**: the VCC rail of the sync row (y 3914-3964) runs on east of `eof`'s piece to x 15216, and a
   feed x 15164-15216 goes south from it into the RA latches' top rail.
@@ -36,7 +36,8 @@ this package's region:
 
 - **The wide VCC metal of the east side north of y 4585** (x 17893-18195; port): undrawn up to `pads_out`'s piece
   at y 4105. `padring`'s.
-- The test squares at (16005-16095, 3599-3690) and (16556-16726, 3402-3572) and those north of y 3160: `teststr`'s.
+- The test squares at (16005-16095, 3599-3690) and (16556-16726, 3402-3572) and the pad-like metal north of
+  y 3160 (x 14890-16640: it begins 110 px west of `teststr`'s region, x 15000): `teststr`'s.
 - West 32 px of `tr1`'s VCC rail (metal from x 11908, drawn from x 11940): the rail ends there, nothing joins it;
   not drawn (geometry of `tr1`'s).
 
@@ -78,11 +79,14 @@ None: supply metal. What each piece joins (all `M`, no contact; widths and edges
 - The sync row's lower rail (edge lines y 3912 and y 3966) is one metal from `eof`'s piece (to x 14925) to its
   east end at x 15216: chip 1's metal shot is bright on its rows from x 14900 to 15212
   (`tools/t.sh bustop textmap.py 14900 3896 15232 3984 6`), dimmer on y 3926-3932 and y 3950 where `r9c`'s two poly
-  rows (y 3899-3916 and y 3945-3962) lie under it. Nothing north of it at x 15164-15216.
+  rows (y 3907-3927 and y 3951-3972 in the clean shot, `px.py col 15100 3896 3980 3 acid1b`; `r9c` draws them at
+  y 3906-3924 and y 3953-3971) lie under it. Nothing north of it at x 15164-15216.
 - The feed x 15164-15216 (`px.py row 4130 15130 15240 4 metal,metal1`: edge lines at x 15162 and x 15218) runs
   from the rail to the RA latches' top rail (y 4220). **Top join**: on the row y 3968 the rail's lower edge line
   (red 48-64 from x 14900 to 15164) is absent over x 15170-15218 (red 112-176; same text map); the clean shot is
-  protected right across the junction. **Bottom join**: on the row y 4218 the top rail's upper edge line (red about
+  protected right across the junction. The one bar that does cross the feed there, 6 px at y 3970-3974, is the lower
+  edge of `r9c`'s second poly row: the open poly east of the rail's end (x 15228) has the same bar at y 3972, and
+  west of the feed the rail's edge and the row's edge together are 12 px (y 3964-3976; review round 1). **Bottom join**: on the row y 4218 the top rail's upper edge line (red about
   50 west of x 15164) is absent over x 15168-15208 (`textmap.py 15140 3890 15250 4230 4`).
 - Three poly rows pass under the feed (y 3990-4010, 4035-4055, 4080-4100: `r9c`'s and `rab`'s, between their pads
   west and east of it), each as a pair of dark bars that run on beyond the feed's flanks. Between the bars the
@@ -156,4 +160,47 @@ with what `ral` and `r9c` took from the devices under the rails.
 
 ## Review
 
-(to be written when the review is in)
+### Round 1: full review, 2026-12-18 (a fresh Fable reviewer; the trace at commit ac5470cc)
+
+Covered: the batch of five pieces (`vccn`, `gap`, `vcce`, `vsse`, `vsss`) and the survey's claim. Told to suspect:
+the feed's join to the rail at (15164-15216, 3962-3980) and whether the feed is metal over the three poly rows; a
+break of either rail in the gap; the entry into the wide metal at (17893, 4592-4635) and `dbus`'s T; the corner at the
+middle rail's end and the join to `r9c`'s rail; the stretch over the poly row y 5914-5952 and the entry into `dpad`'s
+band; an arm or T leaving either band. 28 images in `cache/scratch/bustop/review-1/`, junctions at 4x or more in two
+shots, with `px.py` columns and rows, `textmap.py` and `bd1_audit.py`.
+
+Findings:
+
+1. **The y of `r9c`'s two poly rows under the rail** (the comment of piece `vccn` and these notes had y 3899-3916 and
+   y 3945-3962; `trace/r9c.txt` draws them at y 3906-3924 and y 3953-3971 and the clean shot has them at about
+   3907-3927 and 3951-3972). Geometry only (a comment). Confirmed (`px.py col 15100 3896 3980 3 acid1b`: salmon on
+   y 3909-3925 and y 3951-3967) and corrected in both places; the corrected figures put the second row's lower edge
+   on the bar at y 3972, which is the join's argument.
+2. Outside this package: a poly labelled `ra4_drv_in` (through `rad`) is drawn about 40 px west of the pad
+   (17755,4972) over plain field in the metal shot and the clean shot (`review-1/stub.png`); it joins nothing. Not
+   this package's file: passed on in the handoff.
+
+Checked and found as drawn: the feed's top join (bright to y 3966 inside the feed at x 15178, 15190, 15204; one 6 px
+bar at y 3970-3974, the same as on the open poly at x 15228; the rail's edge band west of the feed is 12 px) and its
+foot (bright to y 4216, where the top rail's edge line lies on both sides; the bar y 4220-4223 is the outline of
+`ral`'s diffusion box); the rail over the poly column x 14950-14960 and the feed over the three rows (yellow metal
+against orange open poly, the clean shot protected, no ring or hole); both rails across the gap (bars of 6-9 px at
+the poly columns' edges only) and the west end at x 13957 on field; no edge line at (17893, 4592-4635) or at `dbus`'s
+T, the wide metal one piece from y 4530 to 4811; the band's join to the middle rail (the line at x 16286 on y 4410 and
+4425 is one 7 px poly edge with metal on both sides), the rail's end at x 16341 with 14 px of open poly before the pad
+(16295,4478), 43-45 px between the two bands throughout, the last corner and the join at y 5150; the metal over the
+row y 5934 (yellow in chip 2, the rail's edge lines crossing the row in both chips, the poly solid in chip 2's
+stripped shot) and no edge at y 6625; every dark spot on the bands differs between the chips or has nothing under
+it. The survey: `bd1_audit.py` list 2 on all eight tiles gives only the stated items; two overviews at 0.42x show
+nothing else; `tr1`'s rail end is plain.
+
+Not checked by the reviewer: the test squares (it notes that the pad-like metal north of y 3160 begins at x 14890,
+west of `teststr`'s x 15000: the Not done line says so now); undrawn poly or diffusion beyond its two overviews; the
+wide metal north of y 4585.
+
+After the correction (comments and notes only), against the commit before it:
+
+- `tools/t.sh bustop sameconn.py ac5470cc`: `connections identical`
+- `.venv/bin/python tools/sameconn.py ac5470cc`: `connections identical`
+
+Round 1: no findings that change a connection.

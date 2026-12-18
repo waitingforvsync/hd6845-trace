@@ -4,10 +4,11 @@
 @block bustop
 
 # ---- piece vccn: the VCC rail of the row y 3700-3970 (tr1's and eof's lower rail, y 3914-3964) runs on
-# east of eof's piece (which ends at x 14925) to x 15216, over r9c's two poly rows (y 3899-3916 and
-# y 3945-3962), and a feed x 15164-15216 goes south from it into the RA latches' top rail (y 4220).
+# east of eof's piece (which ends at x 14925) to x 15216, over r9c's two poly rows (y 3907-3927 and
+# y 3951-3972 in the clean shot; r9c draws them at y 3906-3924 and y 3953-3971), and a feed x 15164-15216 goes south from it into the RA latches' top rail (y 4220).
 # Join at the top: on the row y 3968 the rail's lower edge line (red 48-64 from x 14900 to 15164) is
-# absent over x 15170-15218 (red 112-176, both metal shots); the bars across the feed at y 3990/4014,
+# absent over x 15170-15218 (red 112-176, both metal shots); the one 6 px bar there at y 3970-3974 is the
+# lower edge of r9c's second row, as beside the rail's end at x 15228; the bars across the feed at y 3990/4014,
 # 4034/4058 and 4078/4102 are the edges of three poly rows of r9c and rab passing under it.
 M 14915,3914:15216,3964
 M 15164,3914:15216,4232
