@@ -1,26 +1,26 @@
 {
  "who": "Matt Godbolt",
- "generated": "2026-12-18T00:24:09+00:00",
+ "generated": "2026-12-18T01:09:16+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 16683,
+ "responses": 16870,
  "first": "2026-11-17T14:25:20.582000+00:00",
- "last": "2026-12-18T00:23:56.912000+00:00",
- "total_cost": 2690.71,
- "review_cost": 1056.63,
+ "last": "2026-12-18T01:08:53.678000+00:00",
+ "total_cost": 2717.98,
+ "review_cost": 1067.96,
  "tokens": {
-  "input": 34266,
-  "output": 21688023,
-  "cache_write_5m": 53855666,
-  "cache_write_1h": 35543634,
-  "cache_read": 3979245160
+  "input": 34646,
+  "output": 21928881,
+  "cache_write_5m": 54759277,
+  "cache_write_1h": 35547212,
+  "cache_read": 4021922924
  },
  "by_model": {
   "claude-fable-5-2": {
-   "cost": 2620.71,
-   "responses": 15596
+   "cost": 2647.98,
+   "responses": 15783
   },
   "claude-sonnet-5-5": {
    "cost": 16.12,
@@ -37,11 +37,11 @@
  },
  "by_package": {
   "(coordination)": {
-   "cost": 608.74,
+   "cost": 617.66,
    "review_cost": 82.46,
-   "responses": 4222,
+   "responses": 4290,
    "models": {
-    "claude-fable-5-2": 3135,
+    "claude-fable-5-2": 3203,
     "claude-sonnet-5-5": 554,
     "<synthetic>": 5,
     "claude-opus-5-5": 528
@@ -175,6 +175,14 @@
     "claude-fable-5-2": 289
    }
   },
+  "larr": {
+   "cost": 26.07,
+   "review_cost": 17.8,
+   "responses": 179,
+   "models": {
+    "claude-fable-5-2": 179
+   }
+  },
   "tcw": {
    "cost": 19.31,
    "review_cost": 6.84,
@@ -221,14 +229,6 @@
    "responses": 57,
    "models": {
     "claude-fable-5-2": 57
-   }
-  },
-  "larr": {
-   "cost": 7.93,
-   "review_cost": 6.47,
-   "responses": 61,
-   "models": {
-    "claude-fable-5-2": 61
    }
   },
   "tlb": {
@@ -312,11 +312,11 @@
    }
   },
   "busb": {
-   "cost": 0.57,
+   "cost": 0.78,
    "review_cost": 0.0,
-   "responses": 8,
+   "responses": 9,
    "models": {
-    "claude-fable-5-2": 8
+    "claude-fable-5-2": 9
    }
   },
   "bc3": {
@@ -345,6 +345,6 @@
   "2026-12-07": 242.02,
   "2026-12-10": 201.71,
   "2026-12-17": 165.43,
-  "2026-12-18": 26.61
+  "2026-12-18": 53.88
  }
 }
