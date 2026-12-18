@@ -1,0 +1,3 @@
+# busb: the bottom bus field
+12893,17095:12981,18522  power  VCC trunk of the mid-right array | from the VCC band under the bottom bus north over the field's poly rows to the foot of the array's rails; no contact on the way
+6889,18030:6937,18587  power  VCC diffusion stub | a diffusion strip from a contact on the VCC band north under the bus metals to a free end; nothing crosses it
