@@ -10,7 +10,7 @@ The field's signal wiring was drawn before this package opened, by the packages 
 ## Status
 
 Run 1 (Matt Godbolt's session, Claude Fable 5.2; 2026-12-17 18:06 -0600): the survey of the region and the four things it found
-undrawn, all of them supply: no transistor, no signal net, one contact. Not reviewed yet.
+undrawn, all of them supply: no transistor, no signal net, one contact. Reviewed (round 1, full: no findings).
 
 - **Piece `vt`**: the VCC trunk x 12893-12981 from `mra`'s rail foot (y 17100) south over the field's poly rows
   to the VCC band (y 18517). Plain metal, no contact on the way. The supply of the mid-right array's rails comes
@@ -140,4 +140,41 @@ None.
 
 ## Review
 
-Not reviewed yet.
+**Round 1** (full review, 2026-12-17 18:23 -0600; one fresh reviewer on Claude Fable 5.2; commit 619e12fa; images in
+`cache/scratch/busb/review-1/`). Pieces: `vt`, `bw`, `s6912`, `be`, one batch.
+
+Told to suspect: for `s6912`, diffusion or poly, the north end under `clk_w`'s metal, whether one of the eleven
+lines over it is poly there (the one dark in chip 2 at y 18418-18438), whether the strip is one piece, the contact;
+for `vt`, a contact hidden on the trunk, the foot beside the pad (13022,18469), the two junctions; for `bw` and
+`be`, that they are plain band with nothing in contact from below.
+
+Checked, and found as drawn:
+
+- `s6912`: diffusion (open gap y 18064: blue 84 and 79 in the two metal shots against 39-51 for the poly column;
+  under the metal y 18084: tan 205/170/137 against salmon 223/175/122); into the box with no boundary (5x, four
+  shots). North end free: `px.py row 18041` under `clk_w`'s metal reads like row 18084 under the next metal in the
+  clean shot and in chip 1's fringed shot, no hole where the pad (6950,18038) has one, the metal keeps its width,
+  field north of it and towards the pad (5x). Nothing crosses it: columns at x 6889 and x 6931 are pink field
+  under all eleven metals and open ground in every gap. The dark stretch y 18422-18431 is chip 2's alone (chip 1
+  bright, plain diffusion in all three stripped shots). The contact: ring in both metal shots, pits in the clean
+  shot and in chip 2's stripped shot.
+- `vt`: one metal from the rail foot to the band, no line across at either junction (`textmap.py`; 2.5x, three
+  shots); no metal bridges the gap on either side of the trunk at any y in either chip (the reviewer's own
+  script); the foot pad is separate (27 px between the metals, open orange poly between: `px.py row 18469`); no
+  contact (no ring in either chip; the largest dark spot common to both chips is 41 px2 and is two different
+  blots; the ground between the rows fades from pink to green with no outline).
+- `bw`, `be`: band continuous with its neighbours, edges as drawn (3.9x and 2.5x), no ring or hole beneath; the
+  port's metal runs on to x 13440 at least. Under `be` the column x 13192-13212 is stained in the clean shot at
+  y 18520-18570: solid in chip 1's fringed shot, no ring or widening in chip 2's metal shot.
+- Nothing undrawn found: eight views at 0.8x of the whole region with every trace outlined, two at 1.6x east of
+  the trunk, edge-line cuts along eleven open gap rows (y 18062-18500); the blobs looked at are residue on chip 1.
+- Full extraction: 0 errors, 0 warnings.
+
+Not checked: the clean shot is stained over the poly rows under the trunk's east half (y 17853-18436, x
+12940-12990), so "no contact" there rests on both metal shots and chip 1's fringed shot; chip 2's stripped shot
+shows only fringes under the trunk and the band; the logic in the north of the region was seen at 0.8x only; no
+horizontal feature was cut-tested above y 18000; thin dim metals were covered by views only.
+
+Findings: none.
+
+Round 1: no findings.
