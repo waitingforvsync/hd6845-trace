@@ -1,0 +1,2 @@
+# busb: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+vcc           M  13300,18517-18665  -   the VCC band under the bottom bus runs on east of the region (metal seen to about x 13640 at y 18560)

@@ -1,0 +1,28 @@
+@block busb
+# busb: the bottom bus field, x 6500-13300, y 17000-18600. The field's signal wiring is drawn by the packages
+# whose wires cross it (regs, eof, trunks, tl4, bl0, bc2, bc3, bc4, cdp4, wrs, bd1); this file holds what they left.
+
+# ================================================================ run 1, piece vt (2026-12-17)
+# The VCC trunk: mra's rail foot (x 12890-12978, to y 17100) on south over the field's poly rows to the VCC band
+# (clock's, from y 18512). Plain metal x 12893-12981, no contact on the way.
+M 12893,17095:12981,18522
+N M 12937,17800 vcc
+
+# ================================================================ run 1, piece bw (2026-12-17)
+# The VCC band under the bottom bus, its top part between bl1's (to x 6940), eof's (from y 18580) and bc2's
+# (from x 7545): north edge y 18517. Drawn from x 6880 so that the strip's contact has its metal in this file.
+M 6880,18517:7550,18585
+N M 7200,18550 vcc
+
+# ================================================================ run 1, piece s6912 (2026-12-17)
+# A diffusion strip on VCC: from a box with a metal contact to the band, north under the eleven bus metals to a
+# free end under clk_w's metal (no contact there, nothing crosses it: no transistor).
+D 6901,18030:6920,18545                # the strip
+D 6889,18536:6937,18587                # its box under the band
+C 6909,18559 s=24x26                   # contact to the band
+N D 6911,18300 vcc
+
+# ================================================================ run 1, piece be (2026-12-17)
+# The VCC band east of clock's piece (which stops at x 13050): on east past x 13300 (port).
+M 13045,18517:13300,18665
+N M 13200,18600 vcc

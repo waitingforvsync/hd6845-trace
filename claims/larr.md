@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | mattgodbolt |
 | Claimed | 2026-12-17 18:09 -0600 |
-| Region | 4200-4720 x 11040-11260 |
-| What | larr (continue) group (4): the gate group south-east of ur's sl0, between rail H and the VSS vertical x 4645-4695, surveyed once and drawn whole |
+| Region | 4200-4720 x 11040-11260; 3960-4720 x 11260-18520; 3960-4200 x 11040-11260 |
+| What | larr (continue) group (4), which is one cell in all 14 rows (the reload latch between the ld band and eof's load transistor): master in s1, then the copies, and the three wide metals through them |
 | Branch | larr |
 | Status | tracing |
