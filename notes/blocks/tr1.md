@@ -261,6 +261,11 @@ The reviewer added a negative control the notes lacked (the gate poly beside the
 Not checked by the reviewer: poly inside any band; K3 in chip 2 (the metal covers it); the overlays of the K3 and K4
 copies and the row east of x 12330 above 0.8x.
 
+Cost record (`tools/costs.py` books a response to the next commit under the same git name): this run's tracing before
+17:33 -0600 is booked to `eof` (the named fix to `trace/eof.txt` was shipped a second before this file) and its review to
+"coordination" (a second run's claim commit, `busb`, same git name, came between the review and its record). All of it was
+Claude Fable 5.2; the first gate run failed check 8b on "models seen: none" for that reason alone.
+
 Connections before and after: the run's geometry against main before it, and the notes-only fixes after the review:
 `tools/t.sh tr1 sameconn.py 0fb6480f`: `connections identical`; `.venv/bin/python tools/sameconn.py 0fb6480f`:
 `connections identical`; `tools/t.sh tr1 sameconn.py eb958352`: `connections identical`; `.venv/bin/python
