@@ -1,4 +1,4 @@
-# Pad ring (padring). Run 1 (2026-12-18): the top band's middle, x 5000-9800, y 0-2180: the VSS ring's part there, the
+# Pad ring (padring). Run 1 (2026-12-17): the top band's middle, x 5000-9800, y 0-2180: the VSS ring's part there, the
 # LPSTB and RES bond pads, the diffused series strip from each pad, the two protection cells between the pads (one poly
 # plate over two active areas: a grounded-gate device from each input node to VSS) and the metal from each node to its
 # input buffer (trace/pads_in_top.txt). notes/blocks/padring.md. Edges are the centres of the edge lines, from cuts with
@@ -85,3 +85,136 @@ M 6578.5,1260 y1577 x7380 y1655 w=20   # and a thin metal south, east and south 
 M 6727,888:6775,1268                # right node,
 M 6697,1154:6775,1268
 M 6708.5,1260 y1512.5 x7879 y1655 w=20  # to the RES buffer's input contact (7879,1684)
+
+# ==== Run 2 (2026-12-18): the bottom band's five input pins, CLK, R/W, E, RS, CS (x 12900-19300, y 18520-20230).
+# Each: bond pad, tab, a contact on a diffusion box, a diffused series strip to the node of its protection cell
+# (trace/inprot.txt: one grounded-gate device from the node to the rail), the tie of the cell's poly plate to the rail,
+# and the wire from the node to the pin's input buffer (trace/inrow.txt). The pin is one net from the pad to the
+# buffer's gate; inprot labels the node NAME_p.
+@requires inprot
+@requires inrow
+@requires clock
+@alias rw rw_p
+@alias e e_p
+@alias rs rs_p
+@alias cs cs_p
+
+# ---- supplies. The cells' rail (trace/inprot.txt, y 18950-18998) ends in the foot of dpad's VSS rail
+# (trace/dpad.txt, M 17690,6068:17765,18850): one metal, an L (b_railE.png; the two lines across it at y 18935 and
+# y 18958 are the edges of a poly row that passes under, x 17590-17830, not read).
+M 17640,18950:17772,18998
+M 17690,18840:17772,18960
+# The wide metal south of the cells, y 19147-19427, is the foot of dpad's VCC band (trace/dpad.txt,
+# M 17900,6000:18200,19150): no edge line between them along x 18130 (y 19002-19425) or along y 19200 (x 17584-18206).
+# It lies over the cells' slots and over the strips with no contact to either. Drawn from x 12900; it runs on west.
+M 12900,19147:18208,19427
+M 17906,19100:18208,19160
+N M 15250,19300 vcc
+
+# ---- CLK: pad, tab north, box, strip east, north and west into the node's east end
+M 13154.5,19709:13674,20229         # bond pad
+M 13154.5,19515:13327,19715         # tab
+M 13166,19462:13227,19520           # ... and its end over the box
+D 13157,19448.5:13243.5,19536       # the box
+C 13197,19490 s=32x32
+D 13235,19492.5 x14417 y19101.5 x14258 w=19
+N M 13400,19950 clk
+
+# ---- R/W: pad, tab east, box, strip east, south, east, north and west into the node
+M 14153.5,19709.5:14674,20229
+M 14668,19710.5:14869.5,19882.5
+M 14860,19723.5:14921.5,19783.5
+D 14853,19709.5:14937.5,19795.5
+C 14889,19751 s=32x32
+D 14930,19752.5 x15110 y19968.75 x15348.75 y19101.5 x15104 w=19
+N M 14400,19950 rw
+
+# ---- E: pad, tab north, box, strip north, west, north, east, north and west into the node
+M 16278,19710:16798,20228.5
+M 16623.5,19536:16797.5,19716
+M 16635,19462:16698,19540
+D 16626,19448.5:16714,19535.5
+C 16666,19491 s=32x32
+D 16669,19456 y19360 x16130 y19209 x16303 y19101 x15992 w=19
+N M 16500,19950 e
+
+# ---- RS: pad, tab east, box, strip north, west, a diagonal to the north-west, north and west into the node
+M 17212.5,19709.5:17732,20228
+M 17726,19709.5:17926.5,19903
+M 17920,19722.5:18000.5,19782.5
+D 17931,19708.5:18017,19795
+C 17969.5,19750 s=32x32
+D 17974,19716 y19514 x17025 w=19
+D [ 17030,19523.5 17030,19504.5 17023,19504.5 16965,19446.5 16965,19440 16946,19440 16946,19454.5 17015,19523.5 ]
+D 16955.5,19446 y19100 x16882 w=19
+N M 17450,19950 rs
+
+# ---- CS: pad, tab north, box, strip east, north, west, north and west into the node
+M 18207,19709:18730,20230
+M 18382,19536.5:18555.5,19715
+M 18393,19460:18456,19540
+D 18384,19448.5:18471.5,19537
+C 18424,19490 s=32x32
+D 18462,19492 x18688 y19275 x18039 y19101 x17556 w=19
+N M 18500,19950 cs
+
+# ---- the plates' ties to the rail. Each: a piece south from the cell's bottom bar, a strip west under the cell
+# (y 19242-19261), a column north past the cell's west side to a contact under the rail.
+P 14165,19210:14191,19262           # CLK
+P 13733,19242:14191,19262
+P 13733,18945:13755,19262
+C 13740,18970 s=20x20
+P 15035,19210:15060,19262           # R/W
+P 14513,19242:15060,19262
+P 14513,18945:14536,19262
+C 14523,18969 s=20x20
+P 15901,19210:15924,19262           # E
+P 15424,19242:15924,19262
+P 15424,18945:15450,19262
+C 15434,18969 s=20x20
+P 16791,19210:16824,19262           # RS: its column passes under the rail with no contact, turns west north of it
+P 16378,19242:16824,19262           # and comes back south to its contact under the rail
+P 16378,18914:16405,19262
+P 16265,18914:16405,18941
+P 16265,18914:16290,18982
+C 16277,18969 s=20x20
+P 17463,19210:17486,19262           # CS
+P 16987,19242:17486,19262
+P 16987,18945:17010,19262
+C 16996,18969 s=20x20
+
+# ---- the nodes' wires to the input row (trace/inrow.txt). CLK's is in trace/clock.txt.
+# R/W: the node's metal runs on west over the plate's left arm to a contact; poly north under the rail; metal north
+M 14597,19090:14725,19114
+C 14609,19100 s=22x22
+P 14599,18848:14623,19114
+C 14608,18860 s=20x20
+M 14609,18600 y18872 w=22
+# E: an arm of the node's metal east over the band to a contact on a wide poly; poly north under the rail; metal east and north
+M 15921,19047:15988,19080
+M 15921,19047:16138,19070
+C 16124,19057 s=16x14
+P 16094,18826:16140,19072
+C 16124,18838 s=16x14
+M 16110,18829.5:17266,18852
+M 17255,18600 y18852 w=23
+# RS: a piece north from the node's metal and an arm east over the band to a contact; poly north under the rail, under
+# E's metal and under CS's metal to a contact; metal west; poly north as the gate of the RS buffer
+M 16785,19026:16809,19080
+M 16785,19026:16962,19048
+C 16948,19034 s=18x14
+P 16941.5,18696:16964.5,19048
+C 16949,18708 s=16x16
+M 15290,18698.5:16962,18721.5
+C 15300,18708 s=16x16
+P 15292.5,18530:15316,18722
+# CS: the node's metal runs west over the left arm and north to a contact; poly north under the rail and under E's
+# metal to a contact; metal west; poly north (under RS's metal and two metals of trunks) as the gate of the CS buffer
+M 17024,19090:17180,19114
+M 17024,19022:17050,19114
+C 17036,19034 s=18x14
+P 17028.5,18740:17052,19048
+C 17037,18752 s=16x16
+M 15918,18741:17050,18764
+C 15929,18751 s=16x16
+P 15920.5,18530:15944,18765

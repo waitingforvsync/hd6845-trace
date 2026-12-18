@@ -5,3 +5,15 @@
 6380,829:6912,1293  io  LPSTB and RES input protection | one poly plate, tied to VSS, over two active areas: a grounded-gate device from each pin's node to VSS (off in normal operation); the node's diffusion is a comb of ten fingers between poly fingers
 6039,1265:6549,1956  route  LPSTB series strip | diffused resistor from the pad's box to the left cell's node
 6746,1265:7926,1564  route  RES series strip | diffused resistor from the pad's box to the right cell's node
+# Run 2: the bottom band's input pins.
+13154,19709:13674,20229  pad  CLK bond pad | pin 21; a tab north to a contact on a diffusion box, from which a diffused series strip runs to its protection cell
+14153,19709:14674,20229  pad  R/W bond pad | pin 22; a tab east to a contact on a diffusion box, then the series strip
+16278,19710:16798,20229  pad  E bond pad | pin 23; a tab north to its box, then the series strip
+17212,19709:17732,20228  pad  RS bond pad | pin 24; a tab east to its box, then the series strip
+18207,19709:18730,20230  pad  CS bond pad | pin 25; a tab north to its box, then the series strip
+13157,19092:14427,19536  route  CLK series strip | diffused resistor from the pad's box east and north to the CLK cell's node
+14853,19092:15358,19978  route  R/W series strip | diffused resistor from the pad's box round a loop to the south and north to the R/W cell's node
+15992,19092:16714,19536  route  E series strip | diffused resistor from the pad's box north and west, with a jog, to the E cell's node
+16882,19090:18017,19795  route  RS series strip | diffused resistor from the pad's box north, west, diagonally north-west and north to the RS cell's node
+17556,19092:18698,19537  route  CS series strip | diffused resistor from the pad's box east, north and west to the CS cell's node
+12900,19147:18208,19427  power  VCC band, bottom (part) | the foot of the VCC band that runs down the east side over the data pads' pre-drivers; lies over the input protection cells' lower halves and the series strips with no contact to either
