@@ -79,3 +79,14 @@ vcc           M  2899,1665-1969     -    the top band meets pads_out's piece of 
 vcc           M  4438,1665-1969     -    the piece between the MA1 and MA0 drivers meets pads_out's piece over the MA0 pre-driver (x 4438-5488); east of that the band is not drawn
 vcc           M  1592-1894,18900    -    the band's west side runs on south (not drawn beyond the claimed strip)
 bl0_w14308    P  2405,14687-14708   in   the capacitor's gate row meets bl0's row P 2405,14687:2662,14708 (its port there: "runs on west, not read")
+ma12          M  851-943,19013      in   the MA12 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma12), which drives it
+ma13          M  3831,20057-20149   in   the MA13 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma13), which drives it
+disptmg       M  5784,20057-20149   in   the DISPTMG bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv disptmg), which drives it
+cudisp        M  7931,20057-20149   in   the CUDISP bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv cudisp), which drives it
+vsync         M  11265,920-1012     in   the VSYNC bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv vsync), which drives it
+hsync         M  13022,920-1012     in   the HSYNC bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv hsync), which drives it
+ra0           M  14736,920-1012     in   the RA0 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ra0), which drives it
+ra1           M  16297,919-1011     in   the RA1 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ra1), which drives it
+ra2           M  18120,919-1011     in   the RA2 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ra2), which drives it
+ra3           M  18856-18948,3420   in   the RA3 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ra3), which drives it
+ra4           M  18856-18948,5176   in   the RA4 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ra4), which drives it

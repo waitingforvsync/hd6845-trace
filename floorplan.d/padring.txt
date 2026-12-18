@@ -36,3 +36,14 @@
 770,17653:1290,18171  pad  MA11 bond pad | pin 15; a wide neck north to its driver
 745,800:925,960  test  alignment mark | a nested L in several layers, joined to nothing
 1871,14687:2029,14822  logic  ?capacitor on bl0_w14308 | one transistor: gate the line, one end on VCC, the other a closed diffusion end under a metal island
+770,19387:1290,19906  pad  MA12 bond pad | pin 16; a wide neck north to its driver
+2918,19712:3439,20231  pad  MA13 bond pad | pin 17; a long tab east to its driver
+5064,19712:5585,20231  pad  DISPTMG bond pad | pin 18; a tab east to its driver
+7212,19711:7732,20231  pad  CUDISP bond pad | pin 19; a tab east to its driver
+11461,840:11980,1360  pad  VSYNC bond pad | pin 40; a tab west to its driver
+13215,840:13735,1359  pad  HSYNC bond pad | pin 39; a tab west to its driver
+14930,839:15450,1359  pad  RA0 bond pad | pin 38; a tab west to its driver
+16686,839:17208,1358  pad  RA1 bond pad | pin 37; a stepped tab west to its driver
+18509,839:19028,1358  pad  RA2 bond pad | pin 36; a stepped tab west to its driver
+18509,2510:19028,3028  pad  RA3 bond pad | pin 35; a stepped neck south to its driver
+18509,4461:19028,4980  pad  RA4 bond pad | pin 34; a neck south to its driver

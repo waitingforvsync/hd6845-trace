@@ -286,3 +286,35 @@ C 1897,14785 s=28x28
 M 1947,14759:2020,14813             # the island
 C 2001,14786 s=22x24
 N M 2010,14800 padring_isl14786
+
+# ---- the other eleven output pads (run 3, second piece): squares and necks only; the ring and the band beside them
+# are not drawn yet. Squares by tools/padring_pad.py, necks and tabs by tools/padring_runs.py.
+# MA12: as MA11, the neck in two widths (x 770-1073 from y 19018 to 19192, x 878-1073 from there to the square)
+M [ 770,19018 x851 y19006 x943 y19018 x1073 y19387 x1290 y19906 x770 y19387 x878 y19192 x770 ]
+N M 950,19100 ma12
+# MA13: square 2918-3439 x 19712-20231; a long tab east in two steps (top y 19926 to x 3636, y 19950 from there; bottom
+# y 20123 to x 3634, y 20231 from there) to x 3795-3806, and on at the neck's height onto the cell's neck (from x 3831)
+M [ 2918,19712 x3439 y19926 x3636 y19950 x3806 y20059 x3840 y20152 x3795 y20231 x3634 y20123 x3439 y20231 x2918 ]
+N M 3700,20000 ma13
+M [ 5064,19712 x5585 y20037 x5781 y20057 x5792 y20149 x5781 y20231 x5064 ]     # DISPTMG: square 5064-5585 x 19712-20231, tab east
+N M 5680,20190 disptmg
+M [ 7212,19711 x7732 y20037 x7926 y20057 x7940 y20149 x7926 y20231 x7212 ]     # CUDISP: square 7212-7732 x 19711-20231, tab east
+N M 7830,20190 cudisp
+# top row east of the VSS pad: the drivers are turned the other way, the tab leaves the square west
+M [ 11265,840 x11980 y1360 x11461 y1035 x11265 y1012 x11255 y920 x11265 ]      # VSYNC: square 11461-11980 x 840-1360
+N M 11360,880 vsync
+M [ 13021,840 x13735 y1359 x13215 y1034 x13021 y1012 x13011 y920 x13021 ]      # HSYNC: square 13215-13735 x 840-1359
+N M 13120,880 hsync
+M [ 14736,840 x15450 y1359 x14930 y1034 x14736 y1012 x14726 y920 x14736 ]      # RA0: square 14930-15450 x 839-1359
+N M 14830,880 ra0
+# RA1 and RA2: the square lies 197 px further from its driver; the tab is a piece y 840-1122 for 194 px, then y 948-1142
+M [ 16296,840 x16490 y948 x16686 y839 x17208 y1358 x16686 y1142 x16490 y1122 x16318 y1013 x16286 y921 x16296 ]   # RA1: square 16686-17208 x 839-1358
+N M 16400,1060 ra1
+M [ 18118,840 x18313 y948 x18509 y839 x19028 y1358 x18509 y1142 x18313 y1121 x18141 y1013 x18108 y921 x18118 ]   # RA2: square 18509-19028 x 839-1358
+N M 18220,1060 ra2
+# RA3: square 18509-19028 x 2510-3028 (197 px further from the driver, like RA1's); neck x 18726-18919 to y 3224, then
+# a piece x 18747-19028 down to y 3397 (west of the cell's neck) and y 3419 (east of it)
+M [ 18509,2510 x19028 y3028 x18919 y3224 x19028 y3419 x18948 y3430 x18856 y3397 x18747 y3224 x18726 y3028 x18509 ]
+N M 18800,3300 ra3
+M [ 18509,4461 x19028 y5176 x18948 y5185 x18856 y5176 x18835 y4980 x18509 ]    # RA4: square 18509-19028 x 4461-4980, neck south
+N M 18900,5080 ra4
