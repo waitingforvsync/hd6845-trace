@@ -1,7 +1,7 @@
 # tr1: top-right logic rows, part 1 (x 11900-14150, y 3400-4500)
 # Gate row y 3650-3980: upper rail y 3747-3785 (vss), lower rail y 3920-3964 (vcc), both named
 # from structure only (pull-down source contacts on the upper, load drains on the lower).
-# Traced on claude-opus. View: cache/scratch/tr1/a.png (3.5x, clean / chip-2 stripped / metal).
+# A, B, C traced on claude-opus (2026-11-18); re-read, their ties redrawn and reviewed on Claude Fable 5.2 (run 2, 2026-12-17: R31).
 @block tr1
 @w M=24 P=20
 
@@ -25,17 +25,19 @@ B 11945,3672:11988,3705
 P 11961,3650 y3700 w=22
 N P 11961,3660 tr1_w11960
 # arm east to the load's gate tie
-D 11965,3825:12030,3848
-D 12008,3825:12036,3878
+D 11965,3825:12034,3848
+D 12015,3842:12033,3876                # the lobe's east end south into the tie box
 # load: depletion transistor, poly over the strip x 11962-11983, drain in the VCC box
 D 11962,3850:11983,3912
 P 11942,3853:12003,3905
 D 11960,3912:12020,3962
 C 11988,3938 s=36x24
-# gate tie: the load poly is believed to reach the box at x 12003-12010 (dark at x 12005-12017
-# on the y 3865 profile): uncertain
-?P 12000,3855:12020,3875
-?B 12006,3853:12022,3877
+# gate tie (run 2, 2026-12-17; was ?P + ?B on x 12000-12022): the box is east of the plate, directly south of the
+# lobe's east end (outline x 12007-12039, y 3850-3882, plain centre x 12020-12027); the plate's tab lies on it:
+# the band between plate and centre (x 12006-12018) is as wide as the band of the output box above, where the poly
+# certainly enters (tools/tr1_band.py; notes, "The ties of the row"). The build of eof's inv14845 at -2863.
+P 12000,3854:12035,3878                # the plate's tab into the tie box
+B 12011,3850:12037,3880                # the tie box
 
 # ---- gate B, x 12065-12200, drawn from cache/scratch/tr1/b5.png (3x, clean/stripped/metal):
 #      tr1_w12090 = NOT c4l_l3 (if the load tie holds)
@@ -56,19 +58,18 @@ B 12077,3672:12116,3705
 P 12091,3650 y3700 w=22
 N P 12091,3660 tr1_w12090
 # arm east to the load's gate tie
-D 12095,3825:12160,3848
-D 12138,3825:12166,3878
+D 12095,3825:12164,3848
+D 12145,3842:12163,3876                # the lobe's east end south into the tie box
 # load: textured poly over the strip, drain box on the lower rail
 D 12092,3850:12113,3912
 P 12072,3853:12133,3905
 D 12090,3912:12150,3962
 C 12117,3937 s=36x24
-# gate tie as in A: px row 3865 dark x 12136-12148 in both stripped shots: uncertain
-?P 12130,3855:12150,3875
-?B 12136,3853:12152,3877
-# NOT drawn: B's extra box 12168-12195 x 3850-3905 (bright in both stripped shots at y 3865,
-# x 12172-12192, a dot at (12183,3880) in the clean shot); separated from the tie lobe by a
-# dark edge at x 12162-12170. Unresolved: diffusion or poly stub, and whether the dot is a contact.
+# gate tie as in A (run 2; was ?P + ?B): box outline x 12137-12169, centre x 12150-12157
+P 12130,3854:12165,3878                # the plate's tab into the tie box
+B 12141,3850:12167,3880                # the tie box
+# NOT drawn: the "extra box" 12170-12195 x 3850-3905 east of the tie box: open field enclosed by the tie box, the
+# neighbouring unit and the rail (round 1 of B and C; run 2: the same ground east of every copy of the tie).
 
 # ---- gate C, x 12195-12330, drawn from cache/scratch/tr1/c5.png (2.5x) and c_east.png (5x):
 #      tr1_w12220 = NOT rst_lat (if the load tie holds)
@@ -91,13 +92,13 @@ B 12207,3672:12246,3705
 P 12221,3650 y3700 w=22
 N P 12221,3660 tr1_w12220
 # arm east to the load's gate tie
-D 12225,3825:12290,3848
-D 12268,3825:12296,3878
+D 12225,3825:12294,3848
+D 12275,3842:12293,3876                # the lobe's east end south into the tie box
 # load: textured poly over the strip, drain box on the lower rail (contact dot (12245,3937))
 D 12222,3850:12243,3912
 P 12202,3853:12263,3905
 D 12220,3912:12280,3962
 C 12245,3937 s=36x24
-# gate tie as in A and B: px row 3865 dark x 12271-12279 (clean), 12267-12275 (chip-2): uncertain
-?P 12260,3855:12280,3875
-?B 12266,3853:12282,3877
+# gate tie as in A and B (run 2; was ?P + ?B): box outline x 12267-12299, centre x 12280-12287
+P 12260,3854:12295,3878                # the plate's tab into the tie box
+B 12271,3850:12297,3880                # the tie box
