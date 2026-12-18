@@ -1,0 +1,8 @@
+# padring: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# Run 1 (2026-12-17): the top band's middle, x 5000-9800.
+lpstb         M  7380,1655          out  the LPSTB pin's node (pad, series strip, left protection cell) on its thin metal; ends on pads_in_top's metal M 7381,1640 y1697 and contact (7381,1684), the buffer's input gate
+res           M  7879,1655          out  the RES pin's node (right protection cell); ends on pads_in_top's copy of that metal and contact (7879,1684)
+vss           M  5000,280-691       -    the VSS ring along the top edge runs on west (not drawn beyond the claimed strip)
+vss           M  9800,280-691       -    the ring runs on east (not drawn)
+vss           M  8771-9138,691      -    the ring meets the north arm of the VSS pad (trace/amrs.txt, M 8771,690:9138,850)
+vss           M  9383-9800,691      -    the ring meets the metal east of the VSS pad's cut-outs (trace/amrs.txt, M 9383,690:10600,1645)

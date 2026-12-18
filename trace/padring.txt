@@ -1,0 +1,87 @@
+# Pad ring (padring). Run 1 (2026-12-18): the top band's middle, x 5000-9800, y 0-2180: the VSS ring's part there, the
+# LPSTB and RES bond pads, the diffused series strip from each pad, the two protection cells between the pads (one poly
+# plate over two active areas: a grounded-gate device from each input node to VSS) and the metal from each node to its
+# input buffer (trace/pads_in_top.txt). notes/blocks/padring.md. Edges are the centres of the edge lines, from cuts with
+# tools/padring_runs.py (the notes give the cut for each).
+@block padring
+
+# ---- the VSS ring along the top edge (its part in x 5000-9800). South edge y 691; drawn from y 280 (a dark line across the metal at y 272-277, and the die edge stripes north of it, are not read); continuous along
+# y 400 and y 620 (no stretch of bare ground); joined to the VSS pad's north arm (trace/amrs.txt, M 8771,690:9138,850).
+# The narrow metals north of y 290 (the die's edge) and what lies under the ring (a line along y 535) are not drawn.
+M 5000,280:9800,691
+N M 7000,500 vss
+
+# ---- the two rail strips of the protection cells hang from the ring
+M 6380,680:6432,1263                # left: ends at the foot of its diffusion
+M 6856,680:6909,1473                # right: runs on south to the contact of the plate's poly (below)
+
+# ---- LPSTB: bond pad, tab south, contact on a diffusion box, and the series strip (a diffused resistor) to the left node
+M 5627,840:6146,1361                # bond pad (the ball hides its middle in both chips)
+M 5930,1350:6124,1512               # tab
+M 6045,1500:6113,1585               # ... and its end over the box
+D 6039,1509:6125,1598               # the box
+C 6080,1553 s=32x32
+D 6085,1590 y1946 x6323 y1381.5 x6539.5 y1265 w=19   # the strip: south, east, north, east, and north into the node's foot
+N M 5700,900 lpstb
+
+# ---- RES: bond pad, tab east, box, series strip to the right node
+M 7165,840:7684,1360                # bond pad
+M 7675,1165:7836,1360               # tab
+M 7826,1280:7910,1348               # ... and its end over the box (the box's west edge shows as a line across it at x 7838)
+D 7840,1271:7926,1358               # the box
+C 7879,1314 s=32x32
+D 7882.5,1350 y1554.5 x6972 y1381.5 x6755.5 y1265 w=19   # the strip: south (under the node metal's last leg, no contact), west, north, west, north
+N M 7300,900 res
+
+# ---- the protection cells. Each: an active area y 857-1272 (its edges cross the poly as dark lines), with a VSS
+# diffusion on the outside (nine contacts to the rail strip), the input node on the inside (eight contacts to the node
+# metal) and the poly plate between and round them. The node's diffusion has ten fingers (slots in the poly, x 6569-6615
+# and 6680-6726) between poly fingers: the plate lies on active ground all round the node, so each cell extracts as ONE
+# transistor, gate = the plate, from the node to VSS. The two active areas are 20 px apart under the plate.
+D 6383,857:6638,1272                # left active area
+D 6658,857:6912,1272                # right active area
+P 6467,829:6829,878                 # the plate: top arm,
+P 6467,829:6510,1293                # left arm (the gate between the left VSS diffusion and the left node), with its foot,
+P 6786,829:6829,1293                # right arm,
+P 6615,829:6680,1293                # the band between the cells (over both areas' inner edges and the field between),
+P 6567,1272:6728,1293               # the bottom bar (under both thin metals; the node windows are open below, x 6510-6567 and 6728-6786)
+P 6569,895.5:6620,919               # the poly fingers between the slots, left cell
+P 6569,935:6620,958.5
+P 6569,974.5:6620,997.5
+P 6569,1013.5:6620,1037.5
+P 6569,1053.5:6620,1076.5
+P 6569,1092.5:6620,1116
+P 6569,1132:6620,1156
+P 6569,1172:6620,1195
+P 6569,1211:6620,1234
+P 6567,1250:6620,1280
+P 6675,895.5:6726,919               # ... and right cell
+P 6675,935:6726,958.5
+P 6675,974.5:6726,997.5
+P 6675,1013.5:6726,1037.5
+P 6675,1053.5:6726,1076.5
+P 6675,1092.5:6726,1116
+P 6675,1132:6726,1156
+P 6675,1172:6726,1195
+P 6675,1211:6726,1234
+P 6675,1250:6728,1280
+A 6383,857:6638,1272 kind=clamp     # grounded gate, thin oxide: off in normal operation
+A 6658,857:6912,1272 kind=clamp
+C 6405,892 6405,936 6405,981 6405,1024 6405,1067 6405,1110 6405,1153 6405,1197 6405,1240 s=30x30   # left VSS diffusion to its rail
+C 6881.5,894 6881.5,937.5 6881.5,980.5 6881.5,1023 6881.5,1067 6881.5,1110 6881.5,1153.5 6881.5,1197 6881.5,1240.5 s=30x30
+C 6535,909 6535,957 6535,1004 6535,1051 6535,1098 6535,1145 6535,1192 6535,1240 s=30x30            # left node
+C 6751.5,911 6751.5,957 6751.5,1005 6751.5,1051 6751.5,1099 6751.5,1145 6751.5,1192 6751.5,1240 s=30x30   # right node
+
+# ---- the plate's tie: a poly line from the bottom bar south (under the left node's metal, no contact), east and north
+# (under both node metals, no contact) to a contact under the end of the right rail strip: the plate is on VSS
+P 6648,1285 y1640 x6886 y1428 w=24
+P 6868,1428:6898,1470                # its end pad under the contact
+C 6882,1446 s=30x30
+
+# ---- node metals to the input buffers (trace/pads_in_top.txt: M 7381,1640 y1697 and its copy 498 px east)
+M 6511,885:6559,1266                # left node: the strip over its contacts,
+M 6511,1154:6590,1266               # widened over the last three fingers,
+M 6578.5,1260 y1577 x7380 y1655 w=20   # and a thin metal south, east and south to the LPSTB buffer's input contact (7381,1684)
+M 6727,888:6775,1268                # right node,
+M 6697,1154:6775,1268
+M 6708.5,1260 y1512.5 x7879 y1655 w=20  # to the RES buffer's input contact (7879,1684)

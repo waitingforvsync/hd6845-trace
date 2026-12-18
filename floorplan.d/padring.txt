@@ -1,0 +1,7 @@
+# padring: the pad ring. Run 1: the top band's middle.
+5000,280:9800,691  power  VSS ring, top edge (part) | the peripheral ground ring between MA0's driver and the VSS pad; the two protection cells' rail strips and the VSS pad's north arm hang from it
+5627,840:6146,1361  pad  LPSTB bond pad | pin 3; a tab south to a contact on a diffusion box, from which a diffused series strip runs to the left protection cell
+7165,840:7684,1360  pad  RES bond pad | pin 2; a tab east to a contact on a diffusion box, from which a diffused series strip runs to the right protection cell
+6380,829:6912,1293  io  LPSTB and RES input protection | one poly plate, tied to VSS, over two active areas: a grounded-gate device from each pin's node to VSS (off in normal operation); the node's diffusion is a comb of ten fingers between poly fingers
+6039,1265:6549,1956  route  LPSTB series strip | diffused resistor from the pad's box to the left cell's node
+6746,1265:7926,1564  route  RES series strip | diffused resistor from the pad's box to the right cell's node
