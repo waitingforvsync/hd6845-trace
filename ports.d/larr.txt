@@ -1,0 +1,6 @@
+# Ports of larr (left array). First written 2026-12-17 (third run) for the reload latch (cell larr_rl) and the
+# three wide metals through it; the Ports table of the first two runs in notes/blocks/larr.md is not in here yet.
+# NAME        LAYER  X,Y              DIR  note
+eof_nbox_s1   D      4602-4634,11694  in   the reload latch's heavy box in row s1 lies on the north end of eof_ld's diffusion (eof: D 4599,11694)
+vss           M      4257-4303,11040  -    rail H, north end: the west end of ur's band (ur: M 4280,11040)
+vss           M      4647-4693,11030  -    the VSS vertical east of the reload latches, north end: ur's piece (ur: M 4670,11030)

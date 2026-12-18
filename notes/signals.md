@@ -413,7 +413,8 @@ Row tags `s0` ... `s13` are rows from the top; which MA bit each is has not been
 | `larr_n#_s#` | inverters of the row: `_n2` = the stored bit Q, `_n3` = NOT(carry-in XOR Q), `_n4`, `_n5` = the value sampled into the latch part |
 | `larr_g#_s#` | storage node of the bit (`g6`) |
 | `larr_x#_s#` | `_x1` dynamic node that takes the incremented or the loaded value; `_x2` = NOT `larr_ld` |
-| `larr_ld_s#` | value offered for loading, from the right |
+| `larr_ld_s#` | value offered for loading, from the right: the output of the row's reload latch (cell `larr_rl`, `notes/blocks/larr.md`, "Reload latch"), = NOT `larr_rlq_s#` = `eof_nbox_s#` latched (a hold device, gate `vss`, joins it back to `eof_nbox_s#`) |
+| `larr_rlq_s#` | the inner node of the row's reload latch: NOT `eof_nbox_s#` (pull-down under `eof_nbox`'s poly column, load under `eof_ga`'s metal); the gate of the pull-down of `larr_ld_s#` |
 | `larr_y_s#`, `larr_z_s#` | new value leaving to the right; value written back to the bit |
 | `larr_a_s#`, `larr_mid_s#` | internal nodes of the incrementer |
 | `larr_cin_s#`, `larr_cout_s#` | carry in and out of a row |

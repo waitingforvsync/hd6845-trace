@@ -4,14 +4,16 @@ Region x 2400-4780, y 6450-18550. Trace file `trace/larr.txt`.
 
 ## Status
 
-The lower section is a 14-bit counter, one row per bit, in three carry groups of 7, 3
-and 4 rows. Traced, placed on all 14 rows and extracted clean (350 transistors, 0
-errors, 0 warnings): x 2860-3480, the incrementer and the static pair that holds the
-bit (cell `larr_bit`, first run), and x 3480-3900, the latch part (cell `larr_lat`,
-second run). Rail E is settled: VSS. Two `maN_drv_in` lines were followed to the left
-column (MA8 to the cell at the s4|s5 row boundary, MA9 to the one at s8|s9); the bit
-order is still not confirmed, see "Bit numbering". Not traced: the rest of the row (x 3900-4720), the
-left column, the upper section, the logic in the two gaps. See Not done.
+The lower section is a 14-bit counter, one row per bit, in three carry groups of 7, 3 and 4 rows. Traced on all
+14 rows: x 2860-3480, the incrementer and the static pair that holds the bit (cell `larr_bit`), and x 3480-3900,
+the latch part (cell `larr_lat`). Rail E is VSS. Third run (2026-12-17): the **reload latch** (cell `larr_rl`,
+5 transistors), the gate group at the top of the east column of every lower row, x 4250-4700. The Queue row's
+group (4), group (1)'s "cell north of each `eof_ld` transistor" and the reload path of group (2) east of x 4250
+are this one cell: a static latch of `eof_nbox_s#` (two inverters and a hold device) whose output is the row's
+`larr_ld_s#`. **The master (row s1) is drawn; the copies on the other 13 rows are not placed yet.** The three
+wide metals through the cells are drawn at full length: rail H (VSS), the VCC metal x 4430-4480 and the VSS
+vertical x 4647-4693. The bit order is still not confirmed ("Bit numbering"). Most of the rest of the east
+column (x 3900-4720) is `eof`'s (`notes/blocks/eof.md`). What is left: Not done.
 
 ## Inventory
 
@@ -99,7 +101,9 @@ Per row (net names carry the row tag):
 - `larr_x1` <- `larr_x2` through Pv3, gate Vm3 (`larr_vm3`).
   `larr_x2` = NOT `larr_ld`: an inverter (pull-down Pv5 onto rail D, load on the VCC
   rail x 3823-3873) whose input `larr_ld` is a poly band (y 11553-11568) that arrives
-  from the right. So this takes a value offered from the right (not yet followed).
+  from the right. So this takes a value offered from the right: the output of the row's
+  reload latch (2026-12-17, third run: "Reload latch" below), which holds what `eof`'s load transistor
+  put on `eof_nbox_s#`.
 - `larr_x1` is a dynamic node: the gate of Pv7 and two pass-gate drains, nothing else.
 - `larr_n5` = NOR(`larr_x1`, Vm4). Load L5 on rail C, pull-downs Pv7 and Pv8 on the
   two sides of a rail D box. Vm4 is tied to VSS (below), so `larr_n5` = NOT `larr_x1`:
@@ -122,6 +126,52 @@ at the top of s0 and ends at 3737,18229 on a diffusion strip (y 18201-18222, tan
 under the metal lines, green in the open; nothing crosses it) whose other end is the
 contact at the bottom end of rail E (3330,18212). Rail E is VSS, so Pv8 never
 conducts: an unused clear of the X1 inverter.
+
+### Reload latch, x 3965-4700, top of each lower row (cell `larr_rl`, third run; master row s1)
+
+A static latch of the value that `eof`'s load transistor (cell `eof_ld`, gate `eof_w15998` / `eof_w16218`) puts
+on `eof_nbox_s#`. Extracted (`tools/t.sh larr netlist.py`):
+
+```
+larr_rlq_s1 = NOT eof_nbox_s1        T2 47/22 at (4619,11624), load T3 22/50 at (4514,11663)
+larr_ld_s1  = NOT larr_rlq_s1        T1 47/19 at (4326,11668), load T5 24/53 at (4416,11712)
+eof_nbox_s1 <-> larr_ld_s1           hold device T4 17/84 at (4472,11566), gate vss
+```
+
+So `larr_ld` is `eof_nbox` latched, in true sense: the load transistor overpowers the weak hold device (the same
+17/84 device with its gate on VSS as the one on the stored bit, `larr_bit`), and when it is off the two inverters
+keep the value. `larr_lat` then takes NOT `larr_ld` under Vm3. Whether the hold device is a depletion device is
+not visible (AMB-002's question).
+
+Read from 14-row medians (`tools/larr_rows.py`: the same profile in every row at master coordinates; `row`,
+`col`, `pt`; classes for the clean shot: P poly, G poly over a channel, D diffusion, f field under metal) and
+super-resolved medians of the 14 copies (`tools/cdp1_sr.py`), then on views of row s1. Master coordinates:
+
+| Part | Where | Evidence |
+|---|---|---|
+| `ld` band | poly y 11553-11569 from `larr_lat`'s end (x 3965) under rail F, steps up under rail G (x 4173-4219) to y 11546-11561, under rail H to the head | orange in both chip-2 shots in the open stretches, salmon under the three rails (`larr_rows.py col X 11530 11584 2` at 13 places; `row` at y 11544-11574 over x 4130-4262 for the step) |
+| head and its buried contact | poly 4336-4362 x 11520-11581 under `eof_gb`'s metal (no contact: `eof`); window 4342-4358 x 11556-11576, tan 204/178/130 inside a heavy outline | `px.py col 4349 11490 11600 4` |
+| neck | diffusion 4358-4376 x 11556-11576 from the window to box A | at (4363,11566) all 14 rows 125-181/93-149/74-106 (median 161/131/94) between dark lines y 11552-11558 and 11576-11584; green open field at (4363,11592) and pink under the thin metal (`larr_rows.py pt`, `col 4363 11540 11600 2 --rgb`) |
+| box A and the pad metal | diffusion 4373-4423 x 11554-11606, contact (4393,11580); metal x 4379-4408 down to the pad contact (4407,11668) on the poly pad 4390-4443 x 11652-11695 | both contacts: clean hole R-G -8 / -27, ring dark all round in both chips (`tools/eof_cchk.py`); the metal between them has three dark stretches of 10-12 px only (the edges it crosses) and no hole over the `rlq` band (`tl5_tracks.py v 4393 11560 11700`): no contact on the band |
+| T5 (load of `ld`) | the pad's poly runs on south as a block to y 11732 over a strip y 11700-11724 from the VCC diffusion (4448-4530 x 11700-11746, contact (4473,11722) on the wide metal) west to x 4386 | poly over channel 245/175/122 at x 4430-4442 under the wide metal; orange block in the open |
+| gate tie of T5 | the pad's west end on a box 4362-4382 x 11653-11681 (window tan, 4367-4379 x 11659-11666); the diffusion E1 (4339-4362 x 11645-11692) runs on under the box (tan x 4343-4376 at y 11675-11678, the box's west outline is open there) and down x 4368-4386 to the strip | chip-2 stripped shot at x 4372, y 11692-11719: R-G 9-28 (field below it: 1), chip-2 metal R-G 33-47 (field 27) |
+| T1 | poly column 4317-4336, y 11612-11707, between the VSS diffusion under rail H (contact (4280,11638)) and E1; channel y 11645-11692 | orange in the open gap in both chip-2 shots; D1 and E1 tan under the metals |
+| `rlq` band and block | poly y 11612-11629 from T1's column east to a block 4465-4495 x 11612-11690 under the wide metal | salmon under the metals, orange in the open bits between them (`larr_rows.py row 11621 ... --layer metal`) |
+| block = T3's gate | the block and the gate 4493-4547 x 11638-11688 are read as one poly: one dark bar x 4495-4503 between them, which is the bar the clean shot shows all the way down the gap between the wide metal and `eof_ga`'s metal (over the VSS band, over the strip, over the VCC diffusion); chip-2 stripped shot at y 11660: orange R-G 35 at x 4500-4504 between the two metal-edge lines, where the field row y 11598 has R-G 2-18 | `px.py row 11650 / 11670 4456 4550 3`; `larr_rows.py row 11660 4476 4516 2 --rgb --layer acid` |
+| T3 (load of `rlq`) | strip 4503-4525 under `eof_ga`'s metal, from the arm (y 11614-11632) south to the VCC diffusion; gate y 11638-11688 | `larr_rows.py col 4514` at 1 px: tan to y 11633, no dark line, bright 241/153/119 from y 11640; at the south end a dim line 5 px, tan from y 11693 |
+| gate tie of T3 (box 2) | the gate's poly runs east to a box (outer 4542-4582 x 11628-11663, inner 4554-4573 x 11635-11657); a tongue of the arm comes down into it | `j3.png` (6x, four shots) |
+| arm | diffusion y 11614-11632 from T3's strip east, in the open from x 4535, to T2's drain strip 4592-4606 | at x 4562: chip-2 stripped R-G 18-24 (the field 15 px north: -17 to 2), chip-2 metal R-G 34-40 (`larr_rows.py col 4562 11588 11640 3 --rgb`) |
+| T2 | `nbox`'s poly column 4608-4630 over the box 4592-4699 x 11600-11647; source east of it, contact (4670,11620) on the VSS vertical | bright poly over channel x 4611-4627, one dark line where the column crosses the box's top edge (`j5.png`) |
+| `nbox` | heavy box 4602-4634 x 11662-11694 (window tan y 11674-11684) on the north end of `eof_ld`'s diffusion; column up to a band y 11563-11586 that runs west to box 1 (inner 4544-4563 x 11565-11584) on a diffusion island 4518-4541 | `j2.png`, `j5.png` |
+| hold device T4 | strip y 11558-11575 from box A east to the island, under a poly x 4430-4514 that is the south part of the VSS-tied band (band y 11527-11549, x 4432-4688, contact (4670,11541) on the VSS vertical, clean hole -16) | poly over channel 245/169/112 from x 4434 to 4512 (plain poly 225/164/119 in the band above); box A's tan to x 4414 and 4426-4428; island tan from x 4520 (`larr_rows.py row 11566 4408 4444 2 --rgb`, `row 11566 4480 4546 2 --rgb`) |
+
+The three wide metals (drawn outside the cell, at full length): rail H x 4257-4303 is VSS (it is the south end of
+`ur`'s band, port (4280,11040); free end y 18135); the metal x 4430-4480 is VCC (free top end y 11044; it runs
+into the wide VCC band below the array at y 18520, `bot2_metal.png`; inside a cell its east edge is 7 px further
+east and its west edge steps clear of the pad); the VSS vertical x 4647-4693 comes from `ur`'s piece (y 11030)
+and ends free at y 18135 (no hole, field under it: `bot_vss.png`). `tools/tl5_tracks.py`'s metal test fails on
+all three where they cross the edges of `eof`'s devices between the cells; on the views the metal is whole
+(`wm1.png`).
 
 ### Groups and carry (traced)
 
@@ -210,7 +260,7 @@ traced.
 | `larr_vm3` | metal x 3599-3621 | turns right at y 18405 | in | X1 <- NOT ld |
 | `larr_vm5` | metal x 3771-3795 | bottom contact 3783,18166 | in | Y <- N5 |
 | `larr_vm6` | metal x 3903-3922 | bottom contact 3913,18207 | in | g6 <- Z |
-| `larr_ld_sN` | poly y 11553-11568 | 3965,11561 (master), goes on right | in | value to load |
+| `larr_ld_sN` | poly y 11553-11568 | 3965,11561 (master), goes on right | in | value to load. 2026-12-17: no longer a port, it is the output of the reload latch (cell `larr_rl`) |
 | `larr_y_sN` | diffusion y 11805-11824 | 3895,11815 (master), goes on right | out | new value, after Vm5 |
 | `larr_z_sN` | diffusion y 11913-11933 | 3940,11923 (master), goes on right and turns down at x 3950-3972 | in | value written to the bit |
 | `larr_cin_s0` | poly | 2897,10945 going up | in | carry into bit 0 |
@@ -222,6 +272,16 @@ traced.
 | `larr_cout_s13` | metal x 3063-3085 | leaves the last row at 3074,18070, contact about 3070,18122 | out | carry out of the counter |
 | `larr_h_sN`, 11 rows (H1) | poly y top+31..51 | 2860,11511 in the master; rows s1-s6, s8, s9, s11-s13 | ? | row-boundary line; on s2 it goes on to the bundle contact 2283,11833 |
 | `larr_h_sN` (H3) | poly y top+38..60 | drawn to x 4100, seen to x 4277, goes on right | in (believed) | the same line; its source is in the cells at x > 4250 |
+
+Third run (`ports.d/larr.txt` holds these; the table above is not in the file yet):
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `eof_nbox_s#` | diffusion | 4602-4634,11694 (master) | in | onto the north end of `eof_ld`'s diffusion (`eof`'s port there) |
+| `vss` rail H | metal x 4257-4303 | 4280,11040 | - | `ur`'s band (its port) |
+| `vss` vertical | metal x 4647-4693 | 4670,11030 | - | `ur`'s piece (its port) |
+
+The VCC metal x 4430-4480 ends in `larr`'s own band below the array (y 18520): not a port.
 
 ## Ambiguities
 
@@ -299,9 +359,52 @@ traced.
 - **Bridge 3100-3122 x 11645-11685** from the carry-out drain to its load strip: open
   diffusion by colour in both chip-2 shots (R/G 1.18; field 1.03).
 
+- **Reload latch (third run), the readings that decide a connection and rest on one line or one colour**:
+  (a) the block under the wide metal and T3's gate as one poly (one dark bar x 4495-4503, read as the bar of
+  the gap between two metals; if they were two polys the block and T1's gate would have no driver);
+  (b) E1, the box and the strip's west end as one diffusion (a 6 px line y 11680-11686 at the box's foot;
+  apart, T5 would end on nothing); (c) the neck between the head's window and box A; (d) the two ends of the
+  hold device's strip (a dark line x 4418-4424 that is also there below the strip, where it is box A's edge;
+  a dim line x 4514-4518); (e) the VSS band and the poly over the strip as one body (a single 6 px line
+  y 11550-11556). Each is read the same in all 14 rows (`tools/larr_rows.py`).
+- **An edge line at y 11589-11593 across the wide metal** in both metal shots, 12 px south of the hold
+  device's poly, has nothing under it in the clean shot (pink 175-208/115-138/95-115 from x 4435 to 4510; a
+  narrow diffusion under metal reads 195/157-186/133). Read as field.
+- **Hold device: depletion or not** is not visible; as for the one on the stored bit.
+
 ## Not done
 
-- **Rest of the lower row, x 3900-4720.** Readings, master coordinates, none drawn:
+- **The reload latch on the other 13 rows**: `larr_rl` is drawn in row s1 only. Place it (`@inst`, offsets as
+  `eof_ld`'s: `tools/larr_rows.py` OFFS) and check every copy against the photos; row s0 is under `ur`'s `sl0`
+  (its north edge is `ur`'s `vss` ports), rows s6, s7, s12, s13 showed blemishes at x 4455 in the clean shot.
+- **What the Queue row lists and no run of `larr` has looked at**: the three gap rows' west rows (ports
+  (4095,14384), (4096,16032), (4096,18114)); the knot at rail F's fifth ring (4012,11872); `eof_ypd`'s row east
+  of the foot pad (3957,18255); the channel below the array (x 4290-6200, y 18130-18480); what `eof` leaves of
+  x 3900-4250 (`.venv/bin/python tools/undrawn.py 3900 11470 4250 11950`) and `cdp3_g_c#`'s driver; a small
+  unit east of the force line at fourteen places (x 2664-2760); the pull-ups of `larr_l0_g0` and `larr_l0_g1`.
+- `ports.d/larr.txt` holds the third run's ports only; the first runs' Ports table is not in it.
+- **Gaps 1 and 2** (y 14333-14549, 15981-16154): two poly bands per gap along the
+  whole width, plus thin lines; they carry the group carries to logic further right.
+- **Left column** x 2480-2860: not traced. There is a cell at every row boundary
+  looked at (2550-2720 x 11880-12010 at s1|s2; 2545-2860 x 13247-13420 at s4|s5;
+  the same at s8|s9), each crossed by the H feed poly (114 px above the row top) and
+  entered by a second poly about 30 px above the row top (at s1|s2 the one from
+  2197,11923). The bundle x 2150-2520 has nine vertical metal lines at y 11800-12050
+  (centres 2157, 2199, 2241, 2283, 2326, 2371, 2413, 2458, 2501); they step from
+  track to track. See "Bit numbering" for the three followed so far. Horizontal
+  metal lines cross the whole bundle at y 16078-16101, 17380-17403 and 18031-18053.
+- **L0 of group 0**: find its pull-up and where it is read (look along x 2860-2905,
+  y 11300-14140, and at the poly that crosses under it).
+- **Upper section** (9 rows) and the block at 4450-4780 x 8250-10500.
+- The lines right of Vm6 at full length; where Vm1, Vm2, Vm3, Vm5, Vm6 go in the
+  routing channel below the array (y 18100-18480); the trunk of rail E up to a pad.
+
+
+## Earlier readings of x 3900-4720 (first two runs, never drawn by `larr`)
+
+`eof` has since drawn most of this column (`notes/blocks/eof.md`); kept as the record of what was seen.
+
+Readings, master coordinates:
   Y's diffusion (3899-3926 x 11775-11890) ends at the top in a buried contact
   (U-shaped box 3901-3939 x 11772-11800) onto a poly that runs up 3915-3933, right
   along y 11705-11737 and up again 3949-3974 to a block at y 11660-11697. Z's strip
@@ -327,23 +430,8 @@ traced.
   (inner box 4072-4095 x 11777-11803), the strap's diffusion 4092-4147 x 11604-11652
   (contact 4116,11633), a gate 4096-4121 x 11658-11774 under the strap, a poly in the
   open gap x 4151-4162 the full height of the row, rail G's diffusion 4188-4225 x
-  11619-11915 (contact 4197,11885). Two honest passes did not give a circuit here;
+  11619-11915 (contact 4197,11885). Two passes did not give a circuit here;
   it needs 4x views in three layers, about ten of them.
-- **Gaps 1 and 2** (y 14333-14549, 15981-16154): two poly bands per gap along the
-  whole width, plus thin lines; they carry the group carries to logic further right.
-- **Left column** x 2480-2860: not traced. There is a cell at every row boundary
-  looked at (2550-2720 x 11880-12010 at s1|s2; 2545-2860 x 13247-13420 at s4|s5;
-  the same at s8|s9), each crossed by the H feed poly (114 px above the row top) and
-  entered by a second poly about 30 px above the row top (at s1|s2 the one from
-  2197,11923). The bundle x 2150-2520 has nine vertical metal lines at y 11800-12050
-  (centres 2157, 2199, 2241, 2283, 2326, 2371, 2413, 2458, 2501); they step from
-  track to track. See "Bit numbering" for the three followed so far. Horizontal
-  metal lines cross the whole bundle at y 16078-16101, 17380-17403 and 18031-18053.
-- **L0 of group 0**: find its pull-up and where it is read (look along x 2860-2905,
-  y 11300-14140, and at the poly that crosses under it).
-- **Upper section** (9 rows) and the block at 4450-4780 x 8250-10500.
-- The lines right of Vm6 at full length; where Vm1, Vm2, Vm3, Vm5, Vm6 go in the
-  routing channel below the array (y 18100-18480); the trunk of rail E up to a pad.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, second batch)
 

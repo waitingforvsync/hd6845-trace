@@ -490,3 +490,75 @@ C 3330,18212
 D 3312,18201:3752,18222
 D 3722,18201:3752,18246
 C 3737,18229
+
+# ----------------------------------------------------------------------
+# Reload latch, x 3965-4700, at the top of each lower row (master = row s1).  See notes, "Reload latch".
+# A static latch of the value that eof's load transistor (cell eof_ld) puts on eof_nbox:
+#   rlq = NOT nbox   (T2 under the nbox column, load T3 under eof_ga's thin metal)
+#   ld  = NOT rlq    (T1 beside rail H, load T5 under the poly block below the pad)
+#   ld <-> nbox through the long device under the VSS-tied poly (hold)
+# The thin metals over the cell (eof_gb x 4338-4354, eof_ga x 4510-4526, eof_strap x 4597-4613) are eof's and
+# have no contact here.
+@cell larr_rl tag=s1
+# --- net ld: the band from the latch part, its head on a buried contact, box A, the pad metal, the pad
+P 3960,11553:4219,11569             # the ld band on from larr_lat's piece (x 3965), under rails F and G
+P 4173,11546:4340,11561             # ... a step up under rail G, then under rail H to the head
+P 4336,11520:4362,11581             # head under eof_gb's metal
+B 4338,11553:4363,11580
+D 4342,11556:4376,11576             # the window and the neck to box A
+D 4373,11554:4423,11606             # box A
+C 4393,11580
+M 4379,11566:4408,11690             # pad metal: box A down to the poly pad.  It crosses the rlq band without a contact
+M 4387,11652:4425,11687
+C 4407,11668
+P 4390,11652:4443,11732             # pad (to y 11695) and, as one poly, the gate of T5 over the strip y 11700-11724
+P 4364,11655:4392,11680             # pad's west end onto the box
+B 4362,11653:4382,11681
+# --- hold device: box A to the island of box 1 under the VSS poly
+D 4420,11558:4522,11575
+D 4518,11558:4566,11586             # island, with the buried contact of the nbox band
+A 4432,11554:4514,11579 kind=hold
+# --- the VSS-tied poly: band y 11527-11549 with its contact on the VSS vertical, and its body over the strip
+P 4432,11527:4690,11549
+P 4430,11545:4514,11578
+C 4670,11541
+# --- T1 and its load T5 (output = ld)
+D [ 4264,11622 x4306 y11645 x4362 y11692 x4292 y11666 x4264 ]   # VSS under rail H | T1 | E1
+C 4280,11638
+D 4360,11655:4381,11692             # E1 on under the box
+D 4368,11688:4386,11724             # down to the west end of T5's strip
+D 4384,11700:4450,11724             # T5's strip under the poly block
+D 4448,11700:4530,11746             # VCC diffusion, under the wide metal and on under eof_ga's
+C 4473,11722
+M 4441,11595:4487,11750             # the wide VCC metal inside the cell: its east edge 7 px further east, its west edge clear of the pad
+# --- net rlq
+P 4317,11612:4336,11707             # T1's gate
+P 4317,11612:4484,11629             # band
+P 4465,11612:4495,11690             # block under the wide metal
+P 4493,11638:4547,11688             # T3's gate (one poly with the block: a single dark bar x 4495-4503)
+P 4540,11636:4575,11659             # into box 2
+B 4550,11634:4577,11661
+D 4552,11626:4575,11659             # tongue from the arm into box 2
+D 4503,11614:4594,11632             # arm: T3's north end to T2's drain
+D 4503,11614:4525,11705             # T3's strip, south onto the VCC diffusion
+D 4592,11600:4699,11647             # T2: drain strip west of the gate, source east of it
+C 4670,11620
+# --- net nbox: eof's diffusion, the heavy box, the column (T2's gate), the band to box 1
+P 4608,11563:4630,11692
+P 4542,11563:4630,11586
+B 4540,11561:4568,11588
+D 4602,11662:4634,11698             # onto eof_ld's diffusion (its top edge y 11694)
+B 4606,11660:4632,11694
+N P 4100,11561 larr_ld_{}
+N P 4400,11620 larr_rlq_{}
+N P 4619,11575 eof_nbox_{}
+N P 4560,11538 vss
+@end
+
+# ---- the three wide metals through the reload latches, drawn once at full length
+M 4280,11040 y18135 w=46            # rail H = VSS: from ur's band at the top (its port 4280,11040); free end
+N M 4280,14400 vss
+M 4455,11044 y18525 w=50            # VCC: free top end; into the wide band below the array (its body inside a cell is in the cell)
+N M 4455,14400 vcc
+M 4670,11030 y18135 w=46            # VSS vertical: on from ur's piece (to y 11030); free end
+N M 4670,14400 vss
