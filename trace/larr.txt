@@ -557,6 +557,22 @@ N P 4619,11575 eof_nbox_{}
 N P 4560,11538 vss
 @end
 
+# the reload latch on the other 13 rows (offsets as eof_ld's, which it joins: residuals against the master
+# measured in the clean shot are 0-2 px in every row)
+@inst larr_rl 0,-478 tag=s0
+@inst larr_rl 0,477 tag=s2
+@inst larr_rl 0,954 tag=s3
+@inst larr_rl 0,1431 tag=s4
+@inst larr_rl 0,1909 tag=s5
+@inst larr_rl 0,2385 tag=s6
+@inst larr_rl 1,3079 tag=s7
+@inst larr_rl 1,3557 tag=s8
+@inst larr_rl 1,4034 tag=s9
+@inst larr_rl 1,4684 tag=s10
+@inst larr_rl 1,5162 tag=s11
+@inst larr_rl 1,5639 tag=s12
+@inst larr_rl 1,6116 tag=s13
+
 # ---- the three wide metals through the reload latches, drawn once at full length
 M 4280,11040 y18135 w=46            # rail H = VSS: from ur's band at the top (its port 4280,11040); free end
 N M 4280,14400 vss

@@ -10,7 +10,7 @@ the latch part (cell `larr_lat`). Rail E is VSS. Third run (2026-12-17): the **r
 5 transistors), the gate group at the top of the east column of every lower row, x 4250-4700. The Queue row's
 group (4), group (1)'s "cell north of each `eof_ld` transistor" and the reload path of group (2) east of x 4250
 are this one cell: a static latch of `eof_nbox_s#` (two inverters and a hold device) whose output is the row's
-`larr_ld_s#`. **The master (row s1) is drawn; the copies on the other 13 rows are not placed yet.** The three
+`larr_ld_s#`. It is placed on all 14 rows (70 transistors; every copy checked against the photos). The three
 wide metals through the cells are drawn at full length: rail H (VSS), the VCC metal x 4430-4480 and the VSS
 vertical x 4647-4693. The bit order is still not confirmed ("Bit numbering"). Most of the rest of the east
 column (x 3900-4720) is `eof`'s (`notes/blocks/eof.md`). What is left: Not done.
@@ -127,7 +127,7 @@ under the metal lines, green in the open; nothing crosses it) whose other end is
 contact at the bottom end of rail E (3330,18212). Rail E is VSS, so Pv8 never
 conducts: an unused clear of the X1 inverter.
 
-### Reload latch, x 3965-4700, top of each lower row (cell `larr_rl`, third run; master row s1)
+### Reload latch, x 3965-4700, top of each lower row (cell `larr_rl`, third run; master row s1, on all 14 rows)
 
 A static latch of the value that `eof`'s load transistor (cell `eof_ld`, gate `eof_w15998` / `eof_w16218`) puts
 on `eof_nbox_s#`. Extracted (`tools/t.sh larr netlist.py`):
@@ -164,6 +164,21 @@ super-resolved medians of the 14 copies (`tools/cdp1_sr.py`), then on views of r
 | T2 | `nbox`'s poly column 4608-4630 over the box 4592-4699 x 11600-11647; source east of it, contact (4670,11620) on the VSS vertical | bright poly over channel x 4611-4627, one dark line where the column crosses the box's top edge (`j5.png`) |
 | `nbox` | heavy box 4602-4634 x 11662-11694 (window tan y 11674-11684) on the north end of `eof_ld`'s diffusion; column up to a band y 11563-11586 that runs west to box 1 (inner 4544-4563 x 11565-11584) on a diffusion island 4518-4541 | `j2.png`, `j5.png` |
 | hold device T4 | strip y 11558-11575 from box A east to the island, under a poly x 4430-4514 (to y 11588: its endcap) that is the south part of the VSS-tied band (band y 11527-11549, x 4432-4688, contact (4670,11541) on the VSS vertical, clean hole -16) | poly over channel 245/169/112 from x 4434 to 4512 (plain poly 225/164/119 in the band above); box A's tan to x 4414 and 4426-4428; island tan from x 4520 (`larr_rows.py row 11566 4408 4444 2 --rgb`, `row 11566 4480 4546 2 --rgb`) |
+
+**The 13 copies** (`@inst`, the offsets of `eof_ld`, whose diffusion each copy's heavy box lies on; rows s6
+and s11 differ by 1 px from `larr_lat`'s offsets, which the 5 px overlap of the `ld` band takes up). Each row
+extracts as the master does (`larr_rlq_s# = NOT eof_nbox_s#`, `larr_ld_s# = NOT larr_rlq_s#`, the hold device,
+`larr_x2_s# = NOT larr_ld_s#`; with every package loaded 13 new nets and 65 new transistors, 0 errors). Checked
+in every row: the overlay on the clean shot (`cp_a.png`, `cp_b.png`, `cp_c.png`); the residual shift against the
+master, 0-2 px (correlation of four clean-shot profiles per row); the six contacts (`tools/eof_cchk.py` at the 84
+places: clean hole R-G -41 to +5, a pad without a hole is 40-70); the three profiles `larr_rows.py row 11566 4330
+4580 3`, `row 11622 4250 4704 3`, `row 11662 4250 4560 3` (the same classes in all rows); the `ld` band at seven
+places in the open (two edge lines with orange or neutral between them in every row) and under the three rails
+(poly in every row; under rail F's middle the clean shot is grey in s6, poly at x 4006-4038). Rows that differ
+in a photo, not in the layout: s7's two poly bands under the VCC metal are stained yellow-green in the clean
+shot, with their outlines, and orange in chip 2's stripped shot (`s7_hold.png`); s6, s12, s13 have patches on
+the hold device's gate. Row s0: the head's poly does not run on north into `ur`'s poly row y 10998-11018
+(neutral, not orange, at y 11026-11036, x 4322-4358 in both chip-2 shots).
 
 The three wide metals (drawn outside the cell, at full length): rail H x 4257-4303 is VSS (it is the south end of
 `ur`'s band, port (4280,11040); free end y 18135); the metal x 4430-4480 is VCC (free top end y 11044; it runs
@@ -277,7 +292,7 @@ Third run (`ports.d/larr.txt` holds these; the table above is not in the file ye
 
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
-| `eof_nbox_s#` | diffusion | 4602-4634,11694 (master) | in | onto the north end of `eof_ld`'s diffusion (`eof`'s port there) |
+| `eof_nbox_s#` | diffusion | 4602-4634,11694 (master; all 14 rows) | in | onto the north end of `eof_ld`'s diffusion (`eof`'s port there) |
 | `vss` rail H | metal x 4257-4303 | 4280,11040 | - | `ur`'s band (its port) |
 | `vss` vertical | metal x 4647-4693 | 4670,11030 | - | `ur`'s piece (its port) |
 
@@ -401,9 +416,6 @@ Round 1: no findings that change a connection.
 
 ## Not done
 
-- **The reload latch on the other 13 rows**: `larr_rl` is drawn in row s1 only. Place it (`@inst`, offsets as
-  `eof_ld`'s: `tools/larr_rows.py` OFFS) and check every copy against the photos; row s0 is under `ur`'s `sl0`
-  (its north edge is `ur`'s `vss` ports), rows s6, s7, s12, s13 showed blemishes at x 4455 in the clean shot.
 - **What the Queue row lists and no run of `larr` has looked at**: the three gap rows' west rows (ports
   (4095,14384), (4096,16032), (4096,18114)); the knot at rail F's fifth ring (4012,11872); `eof_ypd`'s row east
   of the foot pad (3957,18255); the channel below the array (x 4290-6200, y 18130-18480); what `eof` leaves of
