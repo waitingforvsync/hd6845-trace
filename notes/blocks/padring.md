@@ -251,11 +251,11 @@ become one net each.
 partner (`pads_in_top` and `pads_out` have no ports file; the ring's west end). Every `vss` line is a place where
 the ring's metal overlaps a metal another file draws: the full extraction joins them there.
 
-Run 2 (`ports.d/padring.txt`, 18 lines): the five strips' ends in `inprot`'s nodes (D, x 14261, 15107, 15995, 16885,
+Run 2 (`ports.d/padring.txt`, 19 lines): the five strips' ends in `inprot`'s nodes (D, x 14261, 15107, 15995, 16885,
 17559 at y 19101); the four node wires' ends in `inrow` (`rw` M (14609,18600), `e` M (17255,18600), `rs` P
 (15304,18540), `cs` P (15932,18540)); the five ties where they leave `inprot`'s bottom bars (P, y 19215); the
-rail's east end and its corner at `dpad`'s VSS rail; the VCC band at `dpad`'s band and its west end (x 12900, not
-followed). `tools/openports.py --prefix padring`: no open end.
+rail's east end and its corner at `dpad`'s VSS rail; the VCC band at `dpad`'s band, its west end (x 12900, not
+followed) and its leg south at x 12900-12937. `tools/openports.py --prefix padring`: no open end.
 
 ## Ambiguities
 
@@ -289,7 +289,9 @@ Run 2:
    and the clean shot's hole are there in both. Drawn as a contact; without it the RS cell's plate would float,
    alone of the five.
 10. **The VCC band's identity** rests on `dpad`'s (its band is identified by the loads contacted to it). The band
-    makes no contact in this group, so nothing here depends on it.
+    makes no contact in the cells or on the strips, so nothing drawn here depends on it. It does make three contacts
+    west of the CLK cell, at (13586,19188), (13630,19187), (13672,19187), on a diffusion that is not drawn (Not done
+    2; review round 3).
 11. **Dark dots at the slots' mouths in the clean shot** (y 19131-19140, one per slot): the unprotected gap between
     the node's metal and the band, on diffusion. Not contacts (no ring or centre in the metal shots, which have no
     metal there).
@@ -335,6 +337,50 @@ One finding, **geometry only** (no net, transistor or equation changes; no drawn
 
 Round 1: no findings that change a connection.
 
+### Rounds 2 and 3: full review of run 2's group, in two halves (2026-12-17 21:12 -0600)
+
+One full review by two fresh reviewers (Claude Fable 5.2) of commit 590e86e5: round 2 the west half (x 12900-15400:
+the cell master, the CLK copy, the CLK and R/W pads, strips and ties, R/W's node wire, the band), round 3 the east
+half (x 15400-18750: the E, RS and CS copies, pads, strips, ties and node wires, the rail's corner, the band's join
+to `dpad`'s). Told to suspect: the slots' mouths and the comb as buried contacts, the plate as one poly, the active
+area under the bottom bar; every tie contact and each piece's join to its bar; the strips' layer and the mouths;
+the RS tie (no contact on its column, the row north of the rail, the contact (16277,18969)); E's arm against the
+node's metal; every crossing claimed to have no contact and every end contact; the gate polys; the rail's corner and
+the band's join. Checked at 4-5x in two to four shots with `px.py`, `textmap.py`, `padring_cls.py`, `opendiff.py`,
+the extraction and overlays of all four copies (27 and 31 images, `cache/scratch/padring/review-2/`, `review-3/`).
+
+Both reported no finding that changes a connection. Findings:
+
+1. (both) `ports.d/padring.txt`: the two ports with y 19101.5 were refused by `tools/ports.py` ("bad coordinate").
+   Confirmed, fixed (y 19101). Not geometry.
+2. (round 2) The band does make contacts in the region: three, west of the CLK cell, on an undrawn diffusion;
+   Ambiguity 10 said it made none. Confirmed (`padring_hole.py 13586,19188 13630,19187 13672,19187`). Nothing drawn
+   changes; Ambiguity 10 and Not done 2 corrected.
+3. (round 2) The band's metal turns south at x <= 12937 (bright to y 19700). Confirmed (`col 12915 19380 19760`,
+   `row 19600 12880 13000`: metal's edge at x 12937). Not drawn, at the claim's west edge: a port and Not done 5.
+4. (both) Undrawn diffusion rectangles at y 18570-18790 (x 15349-16409), under RS's and CS's metals with no contact:
+   `inrow`'s region, in no file. Not done 4 and the handoff.
+5. (round 3) The E copy's fingers measure 3-4 px east of the drawn ones, RS's 2-3 px. Refuted as a fault of the
+   copies: along y 19160 the slots of E and RS, less their offsets, fall on the master's within 2 px
+   (`padring_cls.py row 19160` across each); the fingers are drawn to edge-line centres, about 2 px outside the
+   salmon. No change.
+6. (round 2) A blemish on the R/W strip under the band at (15348,19222), chip 1 only. Not a contact. No change.
+
+Found correct: the ten open slots and nine poly fingers of all five cells (chip 2's blue 76-86 at the mouths
+against 55-67 on the fingers), the plate one poly, the active edges; all five tie contacts and the RS tie's route;
+the strips diffusion throughout with open mouths and nothing crossing; all end contacts and all crossings; E's
+arm one metal with the node's (minimum red 87 on the line against 66 at a free edge); the gate polys into `inrow`;
+the rail unbroken and its corner one metal; the band one metal, joined to `dpad`'s band. Not checkable: the centre
+of contact (16277,18969) in chip 2 (ring and widened pad there, centre dim; chip 1 certain: Ambiguity 9); pad edges
+under the bond balls; the supplies' identity beyond the region; at the slots' mouths the clean shot is a dark bar,
+so "open" rests on the other three shots.
+
+No geometry changed after the review (the ports file and the notes only):
+`tools/t.sh padring sameconn.py 590e86e5`: `connections identical`.
+`.venv/bin/python tools/sameconn.py 590e86e5`: `connections identical`.
+
+Round 3: no findings that change a connection.
+
 ## Not done
 
 The two groups drawn (top band's middle; bottom band's input pins) leave these in their regions:
@@ -343,13 +389,18 @@ The two groups drawn (top band's middle; bottom band's input pins) leave these i
    14200,19040:14225,19100`, `?C 14440,19051`, `?P 14412,18845:14452,19065`, `?C 14440,18858`, `?M
    14438,18600:14462,18872`). Both contacts pass the test here (holes at (14455,19059), (14455,18860)) and the
    metal runs x 14168-14460 along y 19059: they can be redrawn to measure and made firm.
-2. **West of the CLK cell, under the VCC band**: a diffusion box x 13655-13700, y 19000-19215 with contacts near
-   (13600-13650,19170), and a thin line round it from (13560,18800) to y 19230. Not read.
+2. **West of the CLK cell, under the VCC band**: a diffusion x 13570-13697 that runs north past y 19000, with three
+   contacts to the band at (13586,19188), (13630,19187), (13672,19187) (`padring_hole.py`: ring and centre in chip
+   1's metal shot for all three), and a thin line round it from (13560,18800) to y 19230. Not read. The CLK tie's
+   column is 20 px clear of it.
 3. **The poly row under the rail's corner** (y 18940-18958, x 17590-17830) and the two metals of `trunks` that
    cross the RS and CS gate polys (y 18610-18628, y 18650-18672): theirs, not followed here.
-4. The VCC band west of x 12900; the outer ring metal y 20350-20650 south of the pads; the alignment mark near
+4. **Four diffusion rectangles with tabs, contacts and tap metals in no trace file**, x 15349-15479, 15522-15653,
+   16001-16131, 16279-16409, y 18570-18790 (`inrow`'s region; it draws only the R/W group's pair). RS's and CS's
+   metals cross them with no contact (review round 3).
+5. The VCC band west of x 12900 and its leg south at x 12900-12937 (bright metal to y 19760 at x 12915; a port); the outer ring metal y 20350-20650 south of the pads; the alignment mark near
    (18900,20150); the die edge's stripes.
-5. In the top group: the two buffer rails of `pads_in_top` ("extent approximate").
+6. In the top group: the two buffer rails of `pads_in_top` ("extent approximate").
 
 The package's other parts, none looked at yet:
 

@@ -9,8 +9,8 @@ vss           M  9383-9800,691      -    the ring meets the metal east of the VS
 vss           M  5402-5480,691      -    the ring meets the VSS strap of the MA0 driver (trace/pads_out.txt:124, metal 5397-5480 x 623-1648)
 vss           M  8344-8550,691      -    the ring meets the metal west of the VSS pad (trace/amrs.txt, M 8344,690:8550,1525)
 # Run 2 (2026-12-18): the bottom band's five input pins. The cells are trace/inprot.txt's, the buffers trace/inrow.txt's.
-clk           D  14261,19101.5      out  the CLK pin's series strip ends in the node of inprot's CLK cell (its east end); from the node trace/clock.txt and trace/dpad.txt go on
-rw            D  15107,19101.5      out  the R/W strip ends in the node of inprot's master cell
+clk           D  14261,19101        out  the CLK pin's series strip ends in the node of inprot's CLK cell (its east end); from the node trace/clock.txt and trace/dpad.txt go on
+rw            D  15107,19101        out  the R/W strip ends in the node of inprot's master cell
 e             D  15995,19101        out  the E strip ends in the node of inprot's E cell
 rs            D  16885,19100        out  the RS strip ends in the node of inprot's RS cell
 cs            D  17559,19101        out  the CS strip ends in the node of inprot's CS cell
@@ -27,3 +27,4 @@ vss           M  17650,18950-18998  -    inprot's rail runs on east into this fi
 vss           M  17690-17765,18850  -    the rail's corner meets dpad's VSS rail (trace/dpad.txt, M 17690,6068:17765,18850)
 vcc           M  17900-18200,19150  -    the wide band south of the cells is the foot of dpad's VCC band (trace/dpad.txt, M 17900,6000:18200,19150)
 vcc           M  12900,19147-19427  -    the band runs on west (not drawn beyond the claimed region)
+vcc           M  12900-12937,19427  -    the band's metal turns south along the die's west of the CLK pad (bright to y 19760 at x 12915; review round 3), not drawn
