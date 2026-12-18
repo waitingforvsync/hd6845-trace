@@ -511,7 +511,7 @@ C 4393,11580
 M 4379,11566:4408,11690             # pad metal: box A down to the poly pad.  It crosses the rlq band without a contact
 M 4387,11652:4425,11687
 C 4407,11668
-P 4390,11652:4443,11732             # pad (to y 11695) and, as one poly, the gate of T5 over the strip y 11700-11724
+P 4390,11652:4443,11737             # pad (to y 11695) and, as one poly, the gate of T5 over the strip y 11700-11724 (endcap y 11729-11737)
 P 4364,11655:4392,11680             # pad's west end onto the box
 B 4362,11653:4382,11681
 # --- hold device: box A to the island of box 1 under the VSS poly
@@ -520,7 +520,7 @@ D 4518,11558:4566,11586             # island, with the buried contact of the nbo
 A 4432,11554:4514,11579 kind=hold
 # --- the VSS-tied poly: band y 11527-11549 with its contact on the VSS vertical, and its body over the strip
 P 4432,11527:4690,11549
-P 4430,11545:4514,11578
+P 4430,11545:4514,11588             # over the strip (its south edge y 11577 under the poly) and its endcap on field y 11580-11588
 C 4670,11541
 # --- T1 and its load T5 (output = ld)
 D [ 4264,11622 x4306 y11645 x4362 y11692 x4292 y11666 x4264 ]   # VSS under rail H | T1 | E1
@@ -530,11 +530,12 @@ D 4368,11688:4386,11724             # down to the west end of T5's strip
 D 4384,11700:4450,11724             # T5's strip under the poly block
 D 4448,11700:4530,11746             # VCC diffusion, under the wide metal and on under eof_ga's
 C 4473,11722
-M 4441,11595:4487,11750             # the wide VCC metal inside the cell: its east edge 7 px further east, its west edge clear of the pad
+M 4432,11595:4487,11637             # the wide VCC metal inside the cell: its east edge 7 px further east
+M 4448,11637:4487,11745             # ... and its west edge at x 4448 beside the pad (the straight line drawn outside the cell keeps x 4430)
 # --- net rlq
 P 4317,11612:4336,11707             # T1's gate
 P 4317,11612:4484,11629             # band
-P 4465,11612:4495,11690             # block under the wide metal
+P [ 4465,11612 x4495 y11690 x4487 4465,11661 ]   # block under the wide metal; its south-west corner is cut off
 P 4493,11638:4547,11688             # T3's gate (one poly with the block: a single dark bar x 4495-4503)
 P 4540,11636:4575,11659             # into box 2
 B 4550,11634:4577,11661
@@ -542,6 +543,7 @@ D 4552,11626:4575,11659             # tongue from the arm into box 2
 D 4503,11614:4594,11632             # arm: T3's north end to T2's drain
 D 4503,11614:4525,11705             # T3's strip, south onto the VCC diffusion
 D 4592,11600:4699,11647             # T2: drain strip west of the gate, source east of it
+D 4579,11630:4594,11648             # the drain's foot reaches west round box 2's east side
 C 4670,11620
 # --- net nbox: eof's diffusion, the heavy box, the column (T2's gate), the band to box 1
 P 4608,11563:4630,11692

@@ -163,7 +163,7 @@ super-resolved medians of the 14 copies (`tools/cdp1_sr.py`), then on views of r
 | arm | diffusion y 11614-11632 from T3's strip east, in the open from x 4535, to T2's drain strip 4592-4606 | at x 4562: chip-2 stripped R-G 18-24 (the field 15 px north: -17 to 2), chip-2 metal R-G 34-40 (`larr_rows.py col 4562 11588 11640 3 --rgb`) |
 | T2 | `nbox`'s poly column 4608-4630 over the box 4592-4699 x 11600-11647; source east of it, contact (4670,11620) on the VSS vertical | bright poly over channel x 4611-4627, one dark line where the column crosses the box's top edge (`j5.png`) |
 | `nbox` | heavy box 4602-4634 x 11662-11694 (window tan y 11674-11684) on the north end of `eof_ld`'s diffusion; column up to a band y 11563-11586 that runs west to box 1 (inner 4544-4563 x 11565-11584) on a diffusion island 4518-4541 | `j2.png`, `j5.png` |
-| hold device T4 | strip y 11558-11575 from box A east to the island, under a poly x 4430-4514 that is the south part of the VSS-tied band (band y 11527-11549, x 4432-4688, contact (4670,11541) on the VSS vertical, clean hole -16) | poly over channel 245/169/112 from x 4434 to 4512 (plain poly 225/164/119 in the band above); box A's tan to x 4414 and 4426-4428; island tan from x 4520 (`larr_rows.py row 11566 4408 4444 2 --rgb`, `row 11566 4480 4546 2 --rgb`) |
+| hold device T4 | strip y 11558-11575 from box A east to the island, under a poly x 4430-4514 (to y 11588: its endcap) that is the south part of the VSS-tied band (band y 11527-11549, x 4432-4688, contact (4670,11541) on the VSS vertical, clean hole -16) | poly over channel 245/169/112 from x 4434 to 4512 (plain poly 225/164/119 in the band above); box A's tan to x 4414 and 4426-4428; island tan from x 4520 (`larr_rows.py row 11566 4408 4444 2 --rgb`, `row 11566 4480 4546 2 --rgb`) |
 
 The three wide metals (drawn outside the cell, at full length): rail H x 4257-4303 is VSS (it is the south end of
 `ur`'s band, port (4280,11040); free end y 18135); the metal x 4430-4480 is VCC (free top end y 11044; it runs
@@ -367,10 +367,37 @@ The VCC metal x 4430-4480 ends in `larr`'s own band below the array (y 18520): n
   hold device's strip (a dark line x 4418-4424 that is also there below the strip, where it is box A's edge;
   a dim line x 4514-4518); (e) the VSS band and the poly over the strip as one body (a single 6 px line
   y 11550-11556). Each is read the same in all 14 rows (`tools/larr_rows.py`).
-- **An edge line at y 11589-11593 across the wide metal** in both metal shots, 12 px south of the hold
-  device's poly, has nothing under it in the clean shot (pink 175-208/115-138/95-115 from x 4435 to 4510; a
-  narrow diffusion under metal reads 195/157-186/133). Read as field.
+- **The edge line at y 11589-11593 across the wide metal** (both metal shots) is the south end of the hold
+  device's poly: the heavy line at y 11577 is the strip's south edge under the poly, and the stripe y 11580-11588
+  is the gate's endcap on field (clean shot 176-183/123-127/93-103, chip-2 stripped R-G 23-42 at y 11584-11586;
+  found by the review, round 1). T5's gate has the same endcap, y 11729-11737.
 - **Hold device: depletion or not** is not visible; as for the one on the stored bit.
+
+## Review
+
+**Round 1, full review of the cell master `larr_rl` (row s1) and the three wide metals** (2026-12-17 19:08 -0600; commit
+a8288607; images `cache/scratch/larr/review-1/`, 22). Told to suspect: the block and T3's gate as one poly;
+the tie box of T5 with E1 and the strip's west end as one diffusion; the neck; T4's channel, its two ends and
+its poly as one body with the VSS band, and the edge line y 11589-11593; boxes 1 and 2; the arm in the open; the
+step of the `ld` band under rail G; the `nbox` column; anything undrawn in x 4250-4700, y 11515-11750. Checked
+at 4-6x in two or more shots with profiles and 14-row medians: all five transistors and both equations, the six
+contacts (none where the pad metal crosses `rlq`, none under the three thin metals), the band from x 3960, the
+three wide metals (no dark stretch over 15 px across the full width, ends as claimed). Not checked: the other
+13 rows one by one; the wide metals between the cells by eye along their whole length; the thin metal's end at
+(4605,11536) is read as no contact from the two chip-1 stripped shots (chip 2's is greenish on its east half).
+
+Findings, all geometry only, all confirmed and fixed:
+1. T4's poly ends at y 11588, not 11578 (the endcap; the same on T5, to y 11737). `larr_rows.py col 4460
+   11570 11600 2 --rgb --layer acid` / `acid1b`; `col 4410 11716 11746 2 --rgb --layer acid` / `metal`.
+2. The `rlq` block's south-west corner is cut off (field at x 4466-4476, y 11684): drawn as a polygon.
+3. T2's drain reaches west to x 4579 at y 11630-11648, round box 2's east side (`review-1/sr_boxes.png`).
+4. The VCC metal's west edge beside the pad is x 4448, not 4441 (`larr_rows.py row 11668 4430 4470 2 --rgb
+   --layer metal`: bright from x 4450).
+
+`tools/t.sh larr sameconn.py a8288607`: `connections identical`.
+`.venv/bin/python tools/sameconn.py a8288607`: `connections identical`.
+
+Round 1: no findings that change a connection.
 
 ## Not done
 
