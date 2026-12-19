@@ -831,7 +831,8 @@ Review round 8's observation, and `busb`'s port "the VCC band ... runs on east o
   the diagonal. `s7_diag_vssne.png`, `s7_diag_vssne4.png`.
 - **Nothing crosses the VCC one, and neither has a contact on it**: `tools/padring_diag.py 13340,18600 13690,18250
   -55,-35,-15,0,15,35,55` (seven lengthwise cuts, both chips' metal shots): no stretch dark in both chips on any cut;
-  the blobs on it lie at different places on the two dies (`s7_diag_sw.png`). `tools/padring_diag.py 13390,18776
+  the blobs on it lie at different places on the two dies (`s7_diag_sw.png`), but for one between the cuts, found by
+  review round 9: (13710,18173), about 12 px, dark in both chips, without ring, centre or hole (Ambiguity 37). `tools/padring_diag.py 13390,18776
   13715,18451 -18,-9,0,9,18`: one line on all five cuts in both chips, y 18761, the north edge of `trunks`' poly row
   of `rst_ck` (y 18762-18784), which passes under the metal (the cuts' own control); and one spot dark in both chips
   on one cut, (13697,18456), 8-10 px: H: no ring and no hole; chip 1 is marked all round it (`s7_diag_vssne4.png`);
@@ -1163,10 +1164,20 @@ Run 6:
 35. **The spot (13697,18456) on the VSS diagonal**, 8-10 px, dark in both metal shots, 17 px inside the north-west
     edge where the diagonal runs into the rail: no ring, no bright centre, no hole in the clean shot, and field under
     it; chip 1's metal is marked all round it. Read as debris on both dies; a contact there would land on field.
+    Chip 1's metal is damaged over x 13690-13725, y 18428-18460, so the diagonal's join to the rail rests on chip 2's
+    metal shot (R col 13720: unbroken) and on the clean shot's protected colour (review round 9).
 36. **Other files' pieces a few pixels off, seen in run 7** (geometry only, not changed): `inrow`'s VCC band is drawn
     to y 18258 where its metal runs to y 18277 at x 13760 (R col 13760 18100 18300); its VSS rail has a tab at gate 0
     (x 13734-13790, to y 18456) that it does not draw (drawn here with the diagonal); `busb`'s band ends at x 13300
     where the metal runs on (drawn here); `clock`'s rail ends at x 13380 likewise.
+    So the metal x 13732-13745, y 18258-18278, east of the diagonal's vertical side, is in no file (review round 9:
+    R row 18264|18272|18284 13700 13800, R col 13738 18230 18320): it is the foot of `inrow`'s band, on the same metal.
+37. **A spot at (13710,18173) on the VCC diagonal, inside `inrow`'s band** (review round 9): about 12 px, dark and
+    reddish in both metal shots at the same place within 2-3 px (`px.py row 18173 13696 13724 2 metal,metal1,acid1b`:
+    chip 2 61-97 red at x 13706-13716, chip 1 61-87), with no ring and no bright centre (H 13710,18173 --r 20: none
+    in either), and the clean shot plain there (interference green, no hole). Read as a pit, not a contact (a contact
+    of this metal is 16 px or more with a bright centre); nothing is drawn under it, so no net depends on it. The
+    reviewer's scan of both diagonals for pixels dark in both chips found no other within 6 px.
 
 ## Review
 
@@ -1424,6 +1435,48 @@ tools/sameconn.py c17149dc`: `connections identical` (2537 nets, 5356 transistor
 after).
 
 Round 8: no findings that change a connection.
+
+### Round 9: full review of run 7's batch (2026-12-19 05:12 +0000)
+
+One fresh agent (Claude Fable 5.2), a full review of the batch of three pieces (`clkw`, `rect`, `diag`) at commit
+33201344; 30 images in `cache/scratch/padring/review-9/`. Told to suspect: in `rect`, each tab's join to its rectangle
+(the line at the tab's foot, at a different y in each shot), each tap box's join to its bar and to the right bar,
+a difference between the four, a contact of a crossing metal, a poly at a rectangle's edge, the `rs_b` tap box where
+it stands 10 px west of its bar's end; in `clkw`, the arm's join with the cell's node metal, the poly under the VSS
+rail, both contacts, the stub's join, the metal's north end, the spot (14457,18625-18640); in `diag`, all four ends,
+the vertical side x 13732, the spot (13697,18456), blobs at the same place on both dies, what lies under the VCC one,
+the diffusion's corner (13572,18623).
+
+Checked by it and found correct (3-4x in two to four shots, text maps, `padring_runs.py`, `padring_hole.py`, a scan
+of both polygons for pixels dark in both chips): `clkw`: the arm and the node's metal one metal (the line between
+them 4-6 px on the plate's south edge, E's joint identical; chip 1 alone does not separate it from a free edge), no
+contact on the plate, both contacts (ring, centre, hole), no ring or hole under the rail, the stub's join (row 18882
+against row 18912) and its free end, the metal north at constant width to `inrow`'s, the spot on chip 1 only.
+`rect`: all four taps and three tabs viewed (`rs_b`'s tab in part); each tap one poly with the bar named, the bar
+ends measured on row 18511 (6-8 px of field between `rs_a`'s bar end and `rs_b`'s tap in three shots); all eight
+contacts; each rectangle's top edge line open over exactly its tab's width in both chips (row 18581); no poly on any
+flank; no contact of a crossing metal on either chip. `diag`: all four ends continuous; the lines at x 13750 and
+x 13210 are poly edges under the bands; no contact on `rst_ck`'s row, at the diffusion's corner or at
+(13697,18456); 40 px to the thin diagonals and 83 px between the two. The extraction: nets as claimed, nothing joined
+through uncertain items. Not checked by it: what lies under the VCC diagonal beyond the absence of edge lines in both
+metal shots; `busb`'s, `trunks`' and `inrow`'s own geometry.
+
+Findings:
+
+1. **A spot (13710,18173) on the VCC diagonal, dark in both chips**, where the notes said the blobs lie at different
+   places on the two dies. Confirmed (`px.py row 18173 13696 13724 2`; `padring_hole.py`: no ring, no hole). The
+   notes' sentence is corrected and Ambiguity 37 added; the trace is unchanged. **Geometry only** (a comment).
+2. **Metal x 13732-13745, y 18258-18278 in neither the polygon nor `inrow`'s band.** Confirmed (R row 18264: metal
+   to x 13745; R col 13738: metal to y 18275): it is the foot of `inrow`'s band, which that file draws 20 px short
+   (Ambiguity 36, extended; in the handoff as a proposal for `inrow`). The trace is unchanged. **Geometry only.**
+3. A remark: chip 1's metal is damaged where the VSS diagonal meets the rail; the join rests on chip 2 and the clean
+   shot. Into Ambiguity 35.
+
+No fix touched the trace: `tools/t.sh padring sameconn.py 33201344`: `connections identical`; `.venv/bin/python
+tools/sameconn.py 33201344`: `connections identical` (2537 nets, 5356 transistors, 0 errors, 0 warnings before and
+after).
+
+Round 9: no findings that change a connection.
 
 ## Not done
 
