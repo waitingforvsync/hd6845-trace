@@ -1,21 +1,21 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-18T23:55:01+00:00",
+ "generated": "2026-12-19T03:27:07+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>"
  ],
- "responses": 25755,
+ "responses": 25909,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-18T23:54:34.997000+00:00",
- "total_cost": 3685.32,
- "review_cost": 1312.72,
+ "last": "2026-12-19T03:26:41.873000+00:00",
+ "total_cost": 3704.61,
+ "review_cost": 1318.51,
  "tokens": {
-  "input": 52296,
-  "output": 33367225,
-  "cache_write_5m": 44285046,
-  "cache_write_1h": 57165698,
-  "cache_read": 5253331933
+  "input": 52604,
+  "output": 33484214,
+  "cache_write_5m": 44480996,
+  "cache_write_1h": 57638805,
+  "cache_read": 5278687109
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -23,12 +23,12 @@
    "responses": 1387
   },
   "claude-fable-5-2": {
-   "cost": 3569.08,
-   "responses": 24365
+   "cost": 3588.36,
+   "responses": 24518
   },
   "<synthetic>": {
    "cost": 0.0,
-   "responses": 3
+   "responses": 4
   }
  },
  "by_package": {
@@ -41,13 +41,13 @@
    }
   },
   "(coordination)": {
-   "cost": 600.61,
+   "cost": 612.35,
    "review_cost": 14.17,
-   "responses": 5030,
+   "responses": 5103,
    "models": {
     "claude-opus-5-5": 1387,
-    "claude-fable-5-2": 3641,
-    "<synthetic>": 2
+    "claude-fable-5-2": 3713,
+    "<synthetic>": 3
    }
   },
   "tla": {
@@ -171,20 +171,20 @@
     "claude-fable-5-2": 240
    }
   },
+  "padring": {
+   "cost": 26.12,
+   "review_cost": 14.13,
+   "responses": 237,
+   "models": {
+    "claude-fable-5-2": 237
+   }
+  },
   "tl6": {
    "cost": 20.15,
    "review_cost": 10.35,
    "responses": 141,
    "models": {
     "claude-fable-5-2": 141
-   }
-  },
-  "padring": {
-   "cost": 18.58,
-   "review_cost": 8.33,
-   "responses": 156,
-   "models": {
-    "claude-fable-5-2": 156
    }
   },
   "lc3": {
@@ -267,6 +267,7 @@
   "2026-12-13": 0.4,
   "2026-12-14": 0.61,
   "2026-12-17": 9.44,
-  "2026-12-18": 40.42
+  "2026-12-18": 40.51,
+  "2026-12-19": 19.19
  }
 }
