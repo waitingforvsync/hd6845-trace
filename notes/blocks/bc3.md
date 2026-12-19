@@ -7,7 +7,7 @@ Trace: `trace/bc3.txt`. Scratch: `cache/scratch/bc3/`. Coordinates are metal-sho
 2026-12-17 11:45 -0600 (Matt Godbolt, on Claude Fable 5.2). **The region x 7000-9000, y 16300-18550 has nothing undrawn that
 can be seen** (views at 0.65x of the whole region with every package's trace outlined, and `tools/undrawn.py` on x 7440-7960). This file holds the gate column between the rails
 RL2 (VCC, x 7470-7520) and RL3 (VSS, x 7641-7691) with its continuation north into `bc1`'s region: the **light pen
-synchroniser**, three D latches and two pairs of inverters from the flag `bl0_w17610` to the strobe of R16's and R17's latches
+synchroniser**, three D latches and two pairs of inverters from the flag `lp_flag` to the strobe of R16's and R17's latches
 (31 transistors, "The gate column" below), the inverter that makes its clock `bc3_w17605` = NOT `ck_out` (2 transistors,
 2026-11-18, reviewed again), a capacitor on one node, and the two VCC rails to the supply plane. No uncertain item except the cell
 `tl5_inv`'s own tie items, which lie under a firm tie. Reviewed (rounds 2 and 3, no findings). The rest of the region is in `trace/eof.txt` and `trace/bl0.txt`.
@@ -61,21 +61,21 @@ every block's geometry). Read at 0.57x only: the coordinates below are within ab
 **Equations (traced, all firm in `tools/unsure.py --equations`)**, from the flag on:
 
 ```
-bc3_w17483 = NOT bl0_w17610                                   L2  (open while bc3_w17605 = NOT ck_out is high)
-bc3_w17165 = NOT(bc3_w17299 OR (bc3_w17605 AND bc3_w17483))
-bc3_w17299 = NOT(bc3_w17165 OR (bc3_w17605 AND bl0_w17610))
-bc3_w16952 = NOT bc3_w17299        bc3_w16822 = NOT bc3_w16952      I2b, I1b
+bc3_w17483 = NOT lp_flag                                   L2  (open while bc3_w17605 = NOT ck_out is high)
+lp_q1 = NOT(lp_q1_n OR (bc3_w17605 AND bc3_w17483))
+lp_q1_n = NOT(lp_q1 OR (bc3_w17605 AND lp_flag))
+bc3_w16952 = NOT lp_q1_n        bc3_w16822 = NOT bc3_w16952      I2b, I1b
 bc3_w16746 = NOT bc3_w16822                                   L1  (open while ck_out is high)
-bc3_w16430 = NOT(bc1_ld_in2 OR (ck_out AND bc3_w16746))
-bc1_ld_in2 = NOT(bc3_w16430 OR (ck_out AND bc3_w16822))
-bc3_w16217 = NOT bc1_ld_in2        eof_w15912 = NOT bc3_w16217      I2, I1
+lp_q2_n = NOT(lp_q2 OR (ck_out AND bc3_w16746))
+lp_q2 = NOT(lp_q2_n OR (ck_out AND bc3_w16822))
+bc3_w16217 = NOT lp_q2        eof_w15912 = NOT bc3_w16217      I2, I1
 eof_w16009 = NOT eof_w15912                                   L0  (open while clk_w is high)
-bl0_w17687 = NOT(bc1_ld_in1 OR (clk_w AND eof_w16009))
-bc1_ld_in1 = NOT(bl0_w17687 OR (clk_w AND eof_w15912))
+lp_q3 = NOT(lp_q3_n OR (clk_w AND eof_w16009))
+lp_q3_n = NOT(lp_q3 OR (clk_w AND eof_w15912))
 ```
 
-With `bc1_ld_n` = NAND(`bc1_ld_in1`, `bc1_ld_in2`) (`bc1`): the latches' strobe is given from the fall of CLK after the flag was seen in a
-CLK-high half until CLK rises again, once for each setting of the flag; then `bl0_w17687` clears the flag (with `bl0_w17337`:
+With `bc1_ld_n` = NAND(`lp_q3_n`, `lp_q2`) (`bc1`): the latches' strobe is given from the fall of CLK after the flag was seen in a
+CLK-high half until CLK rises again, once for each setting of the flag; then `lp_q3` clears the flag (with `bl0_w17337`:
 once the light pen strobe is low). This reading is from the equations, not simulated.
 
 **What decides the connections** (coordinates on L1 and I1; the copies alike):
@@ -114,8 +114,8 @@ As `ports.d/bc3.txt`:
 | Net | Where | Dir | Note |
 |---|---|---|---|
 | `ck_out` | M x 7828-7850, y 17660 | in | the clock's metal from the south (`tl4`) |
-| `bl0_w17610` | P y 17378-17397, x 7760 | in | the light pen flag, on `bl0`'s row |
-| `bc1_ld_in2` | M x 7874-7890, y 16300 | out | on `bc1`'s metal to the strobe's NAND |
+| `lp_flag` | P y 17378-17397, x 7760 | in | the light pen flag, on `bl0`'s row |
+| `lp_q2` | M x 7874-7890, y 16300 | out | on `bc1`'s metal to the strobe's NAND |
 | `eof_w15912` | P y 16077-16094, x 7770 | out | on `eof`'s row to L0 |
 | vcc, vss | M x 7470-7520, x 7641-7691, y 16290 | - | `bc1`'s RL2 and RL3 |
 
@@ -186,8 +186,8 @@ Round 3: no findings.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
-- Survey, "left gate group": the gate column under the rail x 7292-7342, y 16941-17755, is drawn in full in `trace/bl0.txt` (`bl0` runs 2-4; five units; the rail ends at y 17755): the strobe gate `bl0_w17085` and its inverter `bl0_w17210`, `bl0_w17337` = NOT `bl0_w17210`, and the cross-coupled pair `bl0_w17440` / `bl0_w17610`, the light pen flag. The band y 16866-16884 north of it is drawn by `eof` (the select driver `eof_ga`).
-- The gate column east of the supply rail x 7470-7520 takes the flag `bl0_w17610` on the poly row y 17378-17398 from the pad (7882,17389) (`bl0`'s port (7760,17378-17398)); `rcs_mv` arrives on a poly row east of the pad (6968,16780) (port (7040,16770-16790)). Both units are drawn (2026-12-17: the first is latch L2 above, the second `eof`'s select driver `eof_ga`).
+- Survey, "left gate group": the gate column under the rail x 7292-7342, y 16941-17755, is drawn in full in `trace/bl0.txt` (`bl0` runs 2-4; five units; the rail ends at y 17755): the strobe gate `bl0_w17085` and its inverter `bl0_w17210`, `bl0_w17337` = NOT `bl0_w17210`, and the cross-coupled pair `bl0_w17440` / `lp_flag`, the light pen flag. The band y 16866-16884 north of it is drawn by `eof` (the select driver `eof_ga`).
+- The gate column east of the supply rail x 7470-7520 takes the flag `lp_flag` on the poly row y 17378-17398 from the pad (7882,17389) (`bl0`'s port (7760,17378-17398)); `rcs_mv` arrives on a poly row east of the pad (6968,16780) (port (7040,16770-16790)). Both units are drawn (2026-12-17: the first is latch L2 above, the second `eof`'s select driver `eof_ga`).
 - The pad (7840,17648) of the track x 7840 is on the buffered clock (`tl4` runs 11-12: a branch of the clock's metal from the pad (7641,17908) north, east along y 17824 and north on x 7840): the inverter of that pad is NOT `ck_out`. The track north of the pad (drawn here to y 16640; follower to (7837,16386)) leads to more loads of the clock.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 28-35, 2026-11-21)

@@ -348,11 +348,11 @@ P 7143,17636:7295,17656                            # poly row east: gate band C 
 P 7285,17629:7350,17651                            #   under the rail it lies 6 px further north
 
 # ================================================================ piece u45 (run 4): the fourth and fifth units, a cross-coupled pair
-#     bl0_w17440 = NOT( bl0_w17210 OR bl0_w17610 )                     bl0_w17210 on two bands in series (A, B: one poly)
-#     bl0_w17610 = NOT( bl0_w17440 OR rst OR (bl0_w17337 AND bl0_w17687) )
+#     bl0_w17440 = NOT( bl0_w17210 OR lp_flag )                     bl0_w17210 on two bands in series (A, B: one poly)
+#     lp_flag = NOT( bl0_w17440 OR rst OR (bl0_w17337 AND lp_q3) )
 # The pull-downs are wide: their diffusion runs from an edge line x 7240 to the rail's east side. Unit 4
 # (top node bl0_w17440, bands A and B, the box of the rail contact (7322,17560)) and unit 5 (row
-# rst over the open column, the node bl0_w17610 with its buried contact, bands C and D, the box
+# rst over the open column, the node lp_flag with its buried contact, bands C and D, the box
 # of the rail contact (7308,17727)) each have a load east of the rail and one more pull-down there,
 # gated by the other's output.
 M 7317,17350 y17755 w=50                           # the rail on south to its end
@@ -389,7 +389,7 @@ P 7412,17630:7460,17646                            # the plate runs on south of 
 P 7368,17578:7410,17598                            # the plate's finger west onto a buried contact
 B 7366,17574:7402,17614
 D 7368,17576:7400,17616                            # diffusion under it, down into the block
-N P 7424,17550 bl0_w17610
+N P 7424,17550 lp_flag
 # ---- unit 5
 D 7243,17528:7330,17546                            # strip below band B (on the rail by the box)
 D 7243,17528:7278,17602                            # the open column: under R3 its east edge is x 7278 (a field pocket x 7278-7305)
@@ -409,7 +409,7 @@ D 7468,17570:7522,17660
 C 7495,17615
 P 7139,17676:7295,17698                            # row D, from the pad (7142,17713) (piece w5)
 P 7285,17672:7350,17696                            #   under the rail, a few px further north
-N P 7225,17687 bl0_w17687
+N P 7225,17687 lp_q3
 D 7290,17700:7347,17752                            # box with the rail contact
 C 7308,17727
 D 7243,17703:7420,17722                            # strip along the bottom
@@ -431,7 +431,7 @@ C 6842,16562
 M 6842,16562 y17085 x6970 y17561 w=14
 P 6954,17545:6988,17578                            # pad
 C 6970,17561
-# ---- bl0_w17687 (band D): its row ends west on a pad (7142,17713); a thin metal runs south, east at a
+# ---- lp_q3 (band D): its row ends west on a pad (7142,17713); a thin metal runs south, east at a
 # corner (7151,17829) to a pad (7424,17822), whose poly row goes on east (port).
 P 7126,17690:7160,17732                            # pad, one poly with the row's west end
 C 7142,17713
@@ -439,13 +439,13 @@ M 7144,17713 y17826 x7424 w=14
 P 7408,17803:7441,17838                            # pad
 C 7424,17822
 P 7424,17821 x7925 w=20                            # poly row east, under the supply rail and on (piece w6)
-# ---- bl0_w17610: the end of its metal, a pad (7384,17779) whose poly row goes on east (port).
+# ---- lp_flag: the end of its metal, a pad (7384,17779) whose poly row goes on east (port).
 P 7367,17758:7401,17795                            # pad
 C 7384,17779
 P 7384,17776 x7555 w=23                            # poly row east, under the supply rail, to a pad (piece w6)
 
 # ================================================================ piece w6 (run 6): both wires on east and north
-# ---- bl0_w17610: pad (7555,17778), metal east to a pad (7795,17778), poly east under the track x 7840
+# ---- lp_flag: pad (7555,17778), metal east to a pad (7795,17778), poly east under the track x 7840
 # to a pad (7880,17777), a track x 7875-7889 north to a pad (7882,17389), whose poly row goes west into
 # the gate column east of the supply rail (port).
 P 7539,17762:7572,17794
@@ -460,7 +460,7 @@ M 7882,17777 y17389 w=14
 P 7866,17373:7899,17405
 C 7882,17389
 P 7760,17378:7884,17398                            # poly row west (port at x 7760)
-# ---- bl0_w17687: its poly row runs east (for 300 px under a metal of another net that lies along it,
+# ---- lp_q3: its poly row runs east (for 300 px under a metal of another net that lies along it,
 # x 7545-7845) to a pad (7925,17821); a track x 7918-7932 runs north 2,125 px to a pad (7925,15696),
 # whose poly row goes west into bc1's gate group (port).
 P 7909,17805:7942,17838

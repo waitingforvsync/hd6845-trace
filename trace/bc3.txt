@@ -189,7 +189,7 @@ P 7736,16380:7826,16398
 P 7821,16372:7855,16406
 C 7838,16388 s=20x20
 M 7838,16380 y16650 w=18
-# L1's n2 -> bc1's metal x 7882 (bc1_ld_in2): the metal runs on from bc1's y 16300 to an end pad
+# L1's n2 -> bc1's metal x 7882 (lp_q2): the metal runs on from bc1's y 16300 to an end pad
 P 7770,16555:7870,16574
 P 7866,16546:7900,16580
 C 7882,16563 s=20x20
@@ -214,15 +214,15 @@ D 8008,16556:8027,16612
 D 7975,16607:8167,16780
 # I1 -> eof_w15912: the poly between the output box and eof's port
 P 7765,16077:7775,16094
-# The gate row that eof called bl0_w17687 is n1's plate of L0: n1's tie joins it to bl0_w17687 (traced, firm).
-N D 7680,17165 bc3_w17165
-N P 7850,17300 bc3_w17299
+# The gate row that eof called lp_q3 is n1's plate of L0: n1's tie joins it to lp_q3 (traced, firm).
+N D 7680,17165 lp_q1
+N P 7850,17300 lp_q1_n
 N P 7660,17483 bc3_w17483
 N P 7777,16900 bc3_w16952
 N P 7850,16824 bc3_w16822
 N P 7660,16746 bc3_w16746
-N D 7680,16430 bc3_w16430
-N P 7850,16564 bc1_ld_in2
+N D 7680,16430 lp_q2_n
+N P 7850,16564 lp_q2
 N P 7850,16217 bc3_w16217
 N P 7768,16086 eof_w15912
 # The tie of the inverter at y 17575-17705 (cell tl5_inv), read at its own place on 2026-12-17 and drawn firm outside the

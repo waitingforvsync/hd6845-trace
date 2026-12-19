@@ -1027,7 +1027,7 @@ C 8317,17863
 
 # ---- the branch at the pad (7641,17908) (review round 12): the metal on that pad does not start free
 # west of it. At (7558,17908) it turns north, runs x 7551-7566 to a corner (7557,17824), east along
-# y 17812-17832 (lengthwise on bl0's poly row of bl0_w17687: no contact) to x 7840, and north on the
+# y 17812-17832 (lengthwise on bl0's poly row of lp_q3: no contact) to x 7840, and north on the
 # track x 7828-7850 onto the pad (7840,17648) that bc3 draws with the track north of it as ck_out,
 # the gate of bc3's inverter. So ck_out is ck_out.
 M 7558,17908 y17824 x7840 y17655 w=14

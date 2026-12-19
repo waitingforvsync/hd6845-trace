@@ -119,7 +119,7 @@ looked at but not decided.
   x 8312, where it turns north"). The second pad 60 px east, (8380,17860), is another net: field between
   them (`cache/scratch/tl4/c7.png`, 7x).
 - **A branch at the pad (7641,17908)** (found by review round 12): the metal on that pad turns north at
-  (7558,17908), east along y 17824 (lengthwise on `bl0_w17687`'s poly row, no contact) and north on the
+  (7558,17908), east along y 17824 (lengthwise on `lp_q3`'s poly row, no contact) and north on the
   track x 7840 onto the pad (7840,17648) that `bc3` draws as `ck_out`, the gate of its inverter
   (`tl5_tracks.py v 7558 17832 17900`, `h 17824 7566 7836`, `v 7840 17668 17812`: bars of 11 px or less).
   So `bc3_w17605` = NOT `ck_out`.
@@ -2408,7 +2408,7 @@ metal lying on the row has no contact and belongs to the pad (8380,17860), which
 pad (8317,17863) (field between); the row ends at x 8310. **The branch to `ck_out`**: metal continuous
 from the pad's ring west to x 7551, north to y 17817, east to x 7845 and north to the pad (7840,17648),
 every bar 8-11 px on a poly edge; no metal west, south or past either corner; no contact to
-`bl0_w17687`'s row; the pad (7840,17648) a real contact. `.venv/bin/python tools/sameconn.py 76eb307`:
+`lp_q3`'s row; the pad (7840,17648) a real contact. `.venv/bin/python tools/sameconn.py 76eb307`:
 118 differences, all of them the four names on one net and the equations that change by that name; no
 other net joined or split.
 
@@ -2832,7 +2832,7 @@ Round 20: no findings.
 
 ## Corrections (coordinator, from the handoff of `bl0` run 12, 2026-11-20)
 
-- For the record (nothing here was wrong): the thin metal inside the L of the clock's metal at x 7103, y 17305-17866 and along y 17866, and the metal along y 17866 / 17824 between the pads (7602,17866) and (8272,17821), south of `bl0_w17687`'s row and north of the clock's, are one wire, `h_eq_r1_n` (`bl0` run 12).
+- For the record (nothing here was wrong): the thin metal inside the L of the clock's metal at x 7103, y 17305-17866 and along y 17866, and the metal along y 17866 / 17824 between the pads (7602,17866) and (8272,17821), south of `lp_q3`'s row and north of the clock's, are one wire, `h_eq_r1_n` (`bl0` run 12).
 
 ## Corrections (coordinator, from the handoffs of `bd1` run 5, 2026-11-28)
 

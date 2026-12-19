@@ -396,8 +396,8 @@ bc1_dec00_n   M      8636-8650,15055          in   run 126: the thin metal x 864
 bc1_dec10_n   P      8494,14860-14879         in   run 127: the row of the pad (8792,14870) (the thin metal x 8795 down column B's east flank to the pad (8837,15823), whose row is nor17's second gate) onto bc1's end of the row (8500,14870); the driver is bc1's gate 3
 # run 130: pieces e1, c7970, pb (clk_w's east branch, drawn from the former port (7000,18041) to bc1's unit under RL3)
 # run 131: pieces us, ls, m7729 (bc1's unit under its rail RL3 that clk_w gates; run 130's two ports of clk_w at x 7745 are drawn on and gone)
-bl0_w17687   D      7636,15684-15700         ?    piece us: the node U of the upper stack runs on west of the rail as a diffusion strip y 15684-15701 (seen to x 7590, turning north at x ~7578-7600): probably to its load; not followed
-bl0_w17687   P      7790,15683-15701         out  piece us: onto bl0's poly row (its port at the same place); the row ends on U by a buried contact (7722-7750, 15684-15702)
-bc1_ld_in1   D      7636,15823-15843         ?    piece ls: the node N1 of the lower stack runs on west of the rail as a diffusion strip y 15823-15843 towards a poly block (7525-7580, 15822-15845) and the VCC land under RL2: probably its load; not followed
-bc1_ld_in1   P      7753,15813-15833         out  piece ls: onto bc1's poly row (P 7750,15811:7848,15833), which ends on N1 by a buried contact (7722-7750, 15814-15836); bc1's NAND input
+lp_q3   D      7636,15684-15700         ?    piece us: the node U of the upper stack runs on west of the rail as a diffusion strip y 15684-15701 (seen to x 7590, turning north at x ~7578-7600): probably to its load; not followed
+lp_q3   P      7790,15683-15701         out  piece us: onto bl0's poly row (its port at the same place); the row ends on U by a buried contact (7722-7750, 15684-15702)
+lp_q3_n   D      7636,15823-15843         ?    piece ls: the node N1 of the lower stack runs on west of the rail as a diffusion strip y 15823-15843 towards a poly block (7525-7580, 15822-15845) and the VCC land under RL2: probably its load; not followed
+lp_q3_n   P      7753,15813-15833         out  piece ls: onto bc1's poly row (P 7750,15811:7848,15833), which ends on N1 by a buried contact (7722-7750, 15814-15836); bc1's NAND input
 vss          D      7690,15588               ?    piece us: the upper stack's ground end is bc1's land (D 7637,15442:7699,15598, its contact (7674,15560))

@@ -8,7 +8,7 @@ As of 2026-12-19 15:40 +0000 (run 2: a run of Tom Seddon's loop, Claude Fable 5.
 of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests on).
 
 - **This file's own part** (`trace/bc1.txt`, drawn 2026-11-15 and 2026-11-27; 22 transistors): the strobe driver of
-  `cdp4`'s 6-bit latch row D (`bc1_ld_n` = NAND(`bc1_ld_in1`, `bc1_ld_in2`), `cdp4_ld6` = NOT `bc1_ld_n`, its twin
+  `cdp4`'s 6-bit latch row D (`bc1_ld_n` = NAND(`lp_q3_n`, `lp_q2`), `cdp4_ld6` = NOT `bc1_ld_n`, its twin
   `bc1_ld_a`), column A's decode of R8's bits 5 and 4 (`r8_b5_q_n`, `r8_b4_q_n`, `bc1_dec00_n`, `bc1_dec10_n`,
   `bc1_dec01_n`), the weak inverter `bc1_g6_out` = NOT `bc1_g6_in`, the six data lines of row D and the channel's
   metals. All nine equations are FIRM (`tools/unsure.py --equations`). One uncertain item: the thin metal of
@@ -94,7 +94,7 @@ The block has three parts.
   output node between them, tall load poly 7395-7435 x 15231-15322, VCC contacts
   (7490,15215), (7500,15255)); a wider structure at y 15400-15560.
 - **Lower part (x 7190-7860, y 15570-16300)**: dense, large gates (`LL_a.png`, stripped
-  shot at 1.5x). Not traced. `bc1_ld_in1` and the tap of `bc1_ld_in2` enter it as polys
+  shot at 1.5x). Not traced. `lp_q3_n` and the tap of `lp_q2` enter it as polys
   going left from (7838,15820) and (7880,16252).
 - Wiring between the two groups (x 7700-7990): verticals x 7727 (from a contact at
   (7745,15610)), x 7795 (contact (7793,15655) down to contact (7793,15865)), x 7838
@@ -107,12 +107,12 @@ The block has three parts.
 ### Strobe driver (traced)
 
 ```
-bc1_ld_n = NAND(bc1_ld_in1, bc1_ld_in2)      gate under RL3, y 15442-15598
+bc1_ld_n = NAND(lp_q3_n, lp_q2)      gate under RL3, y 15442-15598
 cdp4_ld6 = NOT bc1_ld_n                      inverter cell 2 (y 15196-15381)
 bc1_ld_a = NOT bc1_ld_n                      inverter cell 1 (y 14978-15163)
 ```
 
-So the row D latches of `cdp4` are transparent while `bc1_ld_in1` and `bc1_ld_in2`
+So the row D latches of `cdp4` are transparent while `lp_q3_n` and `lp_q2`
 are both high, and `bc1_ld_a` is an identical, separately buffered copy.
 
 - **NAND.** VSS contact (7674,15560) on RL3; diffusion column x 7637-7752 (corrected 2026-12-19, run 2: it was
@@ -158,13 +158,13 @@ its 8-bit row C latch (`bc1_ld_a`), so that rows C and D form one 14-bit registe
 by one event; `cdp4.md` reports a contact near that strobe line at (7557,12975). The
 six data lines of row D arrive on the poly lines y 14089-14304 (below).
 
-### Source of `bc1_ld_in1` (seen at 2.3-2.9x in `n1.png`, `n2.png`; NOT traced)
+### Source of `lp_q3_n` (seen at 2.3-2.9x in `n1.png`, `n2.png`; NOT traced)
 
 Recorded so the next agent can start here; none of it is in the trace.
 
 - The poly y 15818-15831 from the pad at (7838,15822) runs left to x about 7735 and ends
   against a narrow outlined strip (7706-7730 x 15790-15855) that continues the
-  diffusion under RL3: taken to be a buried contact onto node N1, so `bc1_ld_in1`
+  diffusion under RL3: taken to be a buried contact onto node N1, so `lp_q3_n`
   would be the output node N1 of the gate under RL3 at y 15745-15945.
 - Under RL3 (diffusion x 7660-7708), top to bottom: VSS contact (7677,15745); poly A
   y 15768-15790; node N1 y 15792-15855; poly B y 15858-15877; node N2 y 15880-15899;
@@ -245,8 +245,8 @@ The vertical x 8837 has further contacts at about y 15127, 15300, 15455, 15520.
 |---|---|---|---|---|
 | `cdp4_ld6` | metal | x 7947, north of y 14050; the port is where it meets `cdp4`'s metal, (7947,13840) | driven inside | row D latch strobe = in1 AND in2 |
 | `bc1_ld_a` | metal | x 7448, y 14050 (continues up) | driven inside | twin of the strobe; believed to go to `cdp4_ld` (old name) |
-| `bc1_ld_in1` | poly | (7750,15822): the row west of the pad (7838,15820); `eof` draws it on | from outside | NAND input next to the output |
-| `bc1_ld_in2` | metal | (7882,16300), south (`bc3`'s L1 output); the tap poly's end (7750,16258), which `bc3` draws on | from outside | NAND input next to VSS |
+| `lp_q3_n` | poly | (7750,15822): the row west of the pad (7838,15820); `eof` draws it on | from outside | NAND input next to the output |
+| `lp_q2` | metal | (7882,16300), south (`bc3`'s L1 output); the tap poly's end (7750,16258), which `bc3` draws on | from outside | NAND input next to VSS |
 | `mac13` | poly | y 14089, x 7000; metal x 7189, y 14040; the foot (8073,14045) of `cdp4`'s track | unknown | row D data line 1 |
 | `mac12` | poly | y 14132, x 7000; metal x 7231, y 14040; the foot (8465,14045) of `cdp4`'s track | unknown | row D data line 2 |
 | `mac11`..`mac8` | poly | y 14175, 14218, 14261, 14304 at x 7000; drawn east to x 8040 (`bc2` draws them on); metal x 7274, 7317, 7360, 7404 at y 14040 | unknown | row D data lines 3-6 |
@@ -295,7 +295,7 @@ drawn by `bc2`, `eof` and piece `s01w`.
    (`topL.png`, `top2.png`): straight salmon bands at constant y in the clean shot,
    under seven vertical metals. No contact was seen on them there, but they were not
    examined at high zoom. The four `bc1_d` lines are not joined to their `cdp4` tracks.
-6. **`bc1_ld_in2` at the contact (7880,16252)**: the vertical metal x 7882 appears to
+6. **`lp_q2` at the contact (7880,16252)**: the vertical metal x 7882 appears to
    continue below this contact (bright in the metal shot to y 16320, 20 px gap in the
    automatic metal detection at the contact itself). Drawn as one line. (Run 2: `tools/tl5_tracks.py v 7882 15490
    16300` is without metal near the pad only on y 16238-16255 and 16265-16281, the two sides of its ring; the metal
@@ -320,7 +320,7 @@ Nothing known undrawn in the region (x 7000-9000, y 14050-16300; run 2's survey)
 3. Not looked at again in run 2: the bus lines y 14354-14914 east of x 8040 and the gate groups of `eof` and `bc3`
    in the region (each reviewed with its own package); they were only searched for undrawn features.
 
-The list of 2026-11-15 that stood here is done, item by item: the sources of `bc1_ld_in1`, `bc1_ld_in2` (`bc3`,
+The list of 2026-11-15 that stood here is done, item by item: the sources of `lp_q3_n`, `lp_q2` (`bc3`,
 `eof` run 131); `bc1_ld_a` above y 14050 (`busl`: it is `cdp4_ld` (old name)'s line, marked there); the left column of the left
 group and column B (`eof`); column A below y 16000 (`eof`: latch `lat18`); the 13-line bus (`bc2`, `eof`, piece
 `s01w`; R10); the channel tracks x 7924, 7969, 8012 below y 15865 (`eof`).
@@ -633,7 +633,7 @@ Round 3: no findings that change a connection.
   and the row from the pad (7793,15652) are one net, `clk_w`: **the CLK pin through two inverters** (`clk_w_n` = NOT
   `clk`, `clk_w` = NOT `clk_w_n`, by the CUDISP pad), arriving by the pad (8013,15865) from a metal on x 8012 and
   x 7972 from the south. They are the gates of two pull-downs under rail RL3 (y 15651-15674 and y 15860-15883) in the
-  undrawn group that makes `bc1_ld_in1`. Believed until the branch is drawn (the block's Ambiguity 262 of `eof`: the
+  undrawn group that makes `lp_q3_n`. Believed until the branch is drawn (the block's Ambiguity 262 of `eof`: the
   metal passes over a buried-contact box at (7932-7975, 16540-16588), read as no contact).
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
@@ -654,11 +654,11 @@ Round 3: no findings that change a connection.
   NOR `nor17` (`eof_w17168` = NOR(`eof_w16693`, `bc1_dec10_n`), DISPTMG's first term). Not seen: inside the band's
   west edge bar (8504-8510, 14860-14879) chip 1's stripped shots do not show the poly (review round 150;
   `notes/blocks/eof.md`, "Run 127", piece `r14870`).
-- **"Source of `bc1_ld_in1`"**: "poly B" and the row of the pad (7794,15653) are `clk_w` (CLK in the pin's sense,
-  two inverters late; run 130), and the unit under RL3 is drawn in `trace/eof.txt` (run 131): `bc1_ld_in1` is
-  pulled low while `bl0_w17687` OR (`clk_w` AND `eof_w15912`); its load is a diffusion strip west of RL3
+- **"Source of `lp_q3_n`"**: "poly B" and the row of the pad (7794,15653) are `clk_w` (CLK in the pin's sense,
+  two inverters late; run 130), and the unit under RL3 is drawn in `trace/eof.txt` (run 131): `lp_q3_n` is
+  pulled low while `lp_q3` OR (`clk_w` AND `eof_w15912`); its load is a diffusion strip west of RL3
   (y 15823-15843), not yet followed, so "no load found" stands for now. A second stack north of it on the same
-  column pulls `bl0_w17687` low while `eof_w16009` AND `clk_w`, with `eof_w16009` = NOT `eof_w15912` (marked).
+  column pulls `lp_q3` low while `eof_w16009` AND `clk_w`, with `eof_w16009` = NOT `eof_w15912` (marked).
   What is left of the group is in the master list's row `bc1` (continue).
 - Unit Y's VCC box (8514-8566, 15714-15758) under R2 is not one of this package's lands; `eof` draws it with its
   contact and R2's piece over it (run 122).
@@ -667,7 +667,7 @@ Round 3: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- Status ("Not traced: the sources of `bc1_ld_in1` / `bc1_ld_in2`") and Not done, first item: traced by `bc3` (2026-12-17): two nodes of the latches of the light
+- Status ("Not traced: the sources of `lp_q3_n` / `lp_q2`") and Not done, first item: traced by `bc3` (2026-12-17): two nodes of the latches of the light
   pen synchroniser in the gate column x 7440-7960 (`notes/blocks/bc3.md`).
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)

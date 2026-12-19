@@ -88,10 +88,10 @@ uncertain item; reviewed (round 9: no findings): `rst_ma` (the fourth copy of th
 Run 6 (Matt Godbolt's session, Claude Fable 5.2; 2026-11-20 10:59 -0600). One piece of wiring, no transistor, no
 uncertain item; reviewed (round 8: no finding that changes a connection): the flag's output and its second clearing line to the gate groups they belong to.
 
-- **Piece `w6`** (wiring, 3,600 px). **`bl0_w17610`** (the flag): poly row east under the supply rail to a pad
+- **Piece `w6`** (wiring, 3,600 px). **`lp_flag`** (the flag): poly row east under the supply rail to a pad
   (7555,17778), metal east to a pad (7795,17778), poly to a pad (7880,17777), a track north to a pad
   (7882,17389) and a poly row west into the gate column east of the supply rail (`bc3`'s region, not
-  drawn by anyone). **`bl0_w17687`** (clears the flag once the strobe is low): its poly row runs east to
+  drawn by anyone). **`lp_q3`** (clears the flag once the strobe is low): its poly row runs east to
   a pad (7925,17821), a track runs north 2,125 px to a pad (7925,15696), and a poly row goes west into
   `bc1`'s gate group at about (7745,15690) (not drawn by anyone). Both ends are gates or outputs of
   other packages' undrawn groups: ports.
@@ -104,8 +104,8 @@ no uncertain item; reviewed (round 7: no finding that changes a connection): the
   horizontal metals as a poly column to a pad (6842,16562), south as a thin metal, east along y 17086 and
   south at x 6970 to a pad (6970,17561), whose poly row is the gate of the fifth unit's first pull-down.
   Its source is north of the left bus field (`busl`'s follower: to about (7078,8778)), not traced.
-  `bl0_w17687` (band D) comes from a pad (7142,17713), a thin metal south and east to a pad (7424,17822)
-  and a poly row east; `bl0_w17610`'s metal ends on a pad (7384,17779) with a poly row east. Both rows go
+  `lp_q3` (band D) comes from a pad (7142,17713), a thin metal south and east to a pad (7424,17822)
+  and a poly row east; `lp_flag`'s metal ends on a pad (7384,17779) with a poly row east. Both rows go
   on east under the supply rail into the routing field south of the gate column: not followed.
 
 Run 4 (Matt Godbolt's session, Claude Fable 5.2; 2026-11-20 10:22 -0600). One piece, 9 transistors, no uncertain item;
@@ -114,14 +114,14 @@ reviewed (round 6: no finding that changes a connection): the fourth and fifth u
 - **Piece `u45`** (9 transistors, x 7172-7522, y 17370-17755):
 
   ```
-  bl0_w17440 = NOT( bl0_w17210 OR bl0_w17610 )
-  bl0_w17610 = NOT( bl0_w17440 OR rst OR (bl0_w17337 AND bl0_w17687) )
+  bl0_w17440 = NOT( bl0_w17210 OR lp_flag )
+  lp_flag = NOT( bl0_w17440 OR rst OR (bl0_w17337 AND lp_q3) )
   ```
 
   With `bl0_w17337` = NOT `bl0_w17210`: **a latch that the gated light pen strobe sets** (`bl0_w17210`
-  high makes `bl0_w17440` low and, if `rst` is low, `bl0_w17610` high; it stays so after the
-  strobe ends) and that is cleared by `rst`, or by `bl0_w17687` once the strobe is low again.
-  `rst` and `bl0_w17687` are poly rows from the west, not followed. `bl0_w17610` leaves on a
+  high makes `bl0_w17440` low and, if `rst` is low, `lp_flag` high; it stays so after the
+  strobe ends) and that is cleared by `rst`, or by `lp_q3` once the strobe is low again.
+  `rst` and `lp_q3` are poly rows from the west, not followed. `lp_flag` leaves on a
   poly to a pad (7188,17605) and a metal south (not followed); `bl0_w17440` goes nowhere else.
 
 Run 3 (Matt Godbolt's session, Claude Fable 5.2; 2026-11-20 10:03 -0600). One piece, 2 transistors and 300 px
@@ -206,13 +206,13 @@ finding that changes a connection.
 | the inverter after it | 7172-7522 | 17110-17235 | source box y 17110-17160 with a contact (7308,17130), band y 17160-17180, output node y 17182-17215 (x 7281-7357); strip east, load plate (7404-7465, 17165-17235; diffusion y 17190-17218), box with a contact (7488,17178) on the supply rail; finger and L as above (neck x 7383-7402, arm y 17142-17166); output tab west, buried contact (7238-7268, 17194-17226), poly west to a pad (7188,17210), metal x 7178-7198 south |
 | the third unit | 7128-7522 | 17247-17356 | under the rail x 7292-7342: source box y 17247-17288 with a contact (7308,17265), band y 17290-17311 (the row of the pad (7188,17300)), output node y 17313-17341 (x 7286-7354); strip east, load plate (7406-7462, 17300-17362), finger on a buried contact (7402-7436, 17270-17298) at the end of a neck x 7384-7399, box on the supply rail (7468-7522, 17251-17350); west a tab, a buried contact (7236-7266, 17322-17352) and a poly row y 17334-17353 to a pad (7144,17340) |
 | `bl0_w17337`'s track | 7127-7215 | 17324-17663 | thin metal x 7137-7152 from the pad (7144,17340) south to a pad (7143,17647), poly row east |
-| the fourth unit | 7172-7522 | 17370-17582 | wide stack west of and under the rail (diffusion from the edge line x 7240 to x 7327): top node y 17425-17458 (`bl0_w17440`; a buried contact with a poly cap at its west end), band A y 17461-17483, a node, band B y 17504-17527 (A and B one poly, joined west of the stack at x 7185-7205), strip y 17528-17546 and the box of the rail contact (7322,17560); east: strip under the load plate (7408-7462, 17403-17447) to the supply box (7468-7522, 17370-17470), the plate one poly with the pad (7432,17470) and a finger on a buried contact (7372-7410, 17458-17492); below it the pull-down gated by `bl0_w17610` (poly 7362-7410, 17505-17528) down to a strip y 17537-17553 from the box |
-| the fifth unit | 7172-7522 | 17528-17755 | open column x 7243-7292: row `rst` y 17549-17572 (from the strip of the fourth unit's box down to the node), buried contact (7240-7268, 17590-17620) with the poly of the pad (7188,17605), band C y 17636-17656 (`bl0_w17337`), band D y 17676-17698 (`bl0_w17687`), both also under the rail; box of the rail contact (7308,17727) and a strip y 17703-17722 east to x 7420; east of the rail the node's block (7364-7402, 17612-17664), buried contact (7366-7402, 17574-17614) under the finger of the load plate (7406-7462, 17575-17632), supply box (7468-7522, 17570-17660), and the pull-down gated by `bl0_w17440` (poly 7366-7420, 17668-17695; pad (7434,17684) of the thin metal x 7423-7441 from the pad (7432,17470)) |
+| the fourth unit | 7172-7522 | 17370-17582 | wide stack west of and under the rail (diffusion from the edge line x 7240 to x 7327): top node y 17425-17458 (`bl0_w17440`; a buried contact with a poly cap at its west end), band A y 17461-17483, a node, band B y 17504-17527 (A and B one poly, joined west of the stack at x 7185-7205), strip y 17528-17546 and the box of the rail contact (7322,17560); east: strip under the load plate (7408-7462, 17403-17447) to the supply box (7468-7522, 17370-17470), the plate one poly with the pad (7432,17470) and a finger on a buried contact (7372-7410, 17458-17492); below it the pull-down gated by `lp_flag` (poly 7362-7410, 17505-17528) down to a strip y 17537-17553 from the box |
+| the fifth unit | 7172-7522 | 17528-17755 | open column x 7243-7292: row `rst` y 17549-17572 (from the strip of the fourth unit's box down to the node), buried contact (7240-7268, 17590-17620) with the poly of the pad (7188,17605), band C y 17636-17656 (`bl0_w17337`), band D y 17676-17698 (`lp_q3`), both also under the rail; box of the rail contact (7308,17727) and a strip y 17703-17722 east to x 7420; east of the rail the node's block (7364-7402, 17612-17664), buried contact (7366-7402, 17574-17614) under the finger of the load plate (7406-7462, 17575-17632), supply box (7468-7522, 17570-17660), and the pull-down gated by `bl0_w17440` (poly 7366-7420, 17668-17695; pad (7434,17684) of the thin metal x 7423-7441 from the pad (7432,17470)) |
 | `rst` south of the bus field | 6826-7215 | 15000-17578 | track x 6834-6848 from y 15000 to a pad (6842,16217); poly column x 6836-6854 under the bus to a pad (6842,16562); thin metal south to y 17085, east to x 6970, south to a pad (6970,17561); poly row y 17549-17572 east under four tracks to the fifth unit |
-| `bl0_w17687`'s wire | 7126-7465 | 17676-17838 | the row's west end on a pad (7142,17713); thin metal x 7137-7151 south to a corner (7151,17829), east to a pad (7424,17822); poly row east |
-| `bl0_w17610`'s wire | 7178-7465 | 17595-17795 | from the pad (7188,17605) a metal south to a corner (7192,17786), east to a pad (7384,17779); poly row east |
-| `bl0_w17610` east and north | 7384-7899 | 17373-17795 | poly row y 17768-17790 to a pad (7555,17778); metal y 17771-17785 to a pad (7795,17778); poly to a pad (7880,17777); track x 7875-7889 north to a pad (7882,17389); poly row y 17378-17398 west |
-| `bl0_w17687` east and north | 7424-7942 | 15680-17838 | poly row y 17811-17831 east to a pad (7925,17821); track x 7918-7932 north to a pad (7925,15696); poly row y 15682-15702 west |
+| `lp_q3`'s wire | 7126-7465 | 17676-17838 | the row's west end on a pad (7142,17713); thin metal x 7137-7151 south to a corner (7151,17829), east to a pad (7424,17822); poly row east |
+| `lp_flag`'s wire | 7178-7465 | 17595-17795 | from the pad (7188,17605) a metal south to a corner (7192,17786), east to a pad (7384,17779); poly row east |
+| `lp_flag` east and north | 7384-7899 | 17373-17795 | poly row y 17768-17790 to a pad (7555,17778); metal y 17771-17785 to a pad (7795,17778); poly to a pad (7880,17777); track x 7875-7889 north to a pad (7882,17389); poly row y 17378-17398 west |
+| `lp_q3` east and north | 7424-7942 | 15680-17838 | poly row y 17811-17831 east to a pad (7925,17821); track x 7918-7932 north to a pad (7925,15696); poly row y 15682-15702 west |
 | `rst_ma` to the left column | 2684-5600 | 15398-16103 | poly row y 15401-15425 west to a pad (4909,15415); track x 4902-4916 south, corner y 16087, pad (4868,16086); poly row y 16075-16097 west to x 2845; column x 2845-2867 north; row y 15988-16008 west under the supply rail to a pad (2700,15999) on the thin metal x 2690-2710 |
 | `clk_w` south | 6738-6771 | 15000-17000 | track x 6747-6761 to a pad (6754,16217); poly column to a pad (6754,16562); thin metal on south |
 | `rcs_mv` south | 6950-7040 | 15000-16797 | track x 6964-6978 through a pad (6966,15305) (poly row y 15291-15311 east) to a pad (6970,16175); poly column to a pad (6970,16519); thin metal to a pad (6968,16780) (poly row y 16770-16790 east) |
@@ -448,7 +448,7 @@ field colour and is taken as the strip's edge under the poly (`px.py col 7435 17
 strip runs straight into the buried contact (`px.py col 7392 17436 17500 3`). The diffusion goes on
 south from the buried contact under a poly (7362-7410, 17505-17528; `px.py col 7388 17486 17566 3`) to a
 strip y 17537-17553 that is one piece with the box of the rail contact (`px.py row 17545 7340 7412 4`):
-a second pull-down on the top node. Its poly is `bl0_w17610`'s (below).
+a second pull-down on the top node. Its poly is `lp_flag`'s (below).
 
 From the pad a thin metal x 7423-7441 runs south over the poly bar and the plate of unit 5 (dark bars
 with the metal's edges still there at y 17604, 17645, 17664: `px.py row ... 7412 7452 4 metal,metal1`)
@@ -457,7 +457,7 @@ to a pad (7434,17684), where it ends (bare ground from y 17710).
 **Unit 5.** The open column x 7243-7292 goes on south from the strip of unit 4's box: the row
 `rst` (y 17549-17572, from the far west, ending at x 7297 with field between its end and the
 box), a band of diffusion, a buried contact (7240-7268, 17590-17620) under the east end of a poly from a
-pad (7188,17605), band C (the row of `bl0_w17337`'s pad (7143,17647)), a band, band D (`bl0_w17687`, a
+pad (7188,17605), band C (the row of `bl0_w17337`'s pad (7143,17647)), a band, band D (`lp_q3`, a
 row from the west), and the bottom strip. Under the rail the node is y 17603-17628 (field north of it,
 y 17587-17597), then C, a node, D and the box of the rail contact (7308,17727). The bottom strip
 y 17703-17722 runs from the edge line east under the rail to x 7420.
@@ -472,14 +472,14 @@ dark line y 17600) ends on the supply box (7468-7522, 17570-17660). South of the
 a third pull-down on the node, gated by `bl0_w17440`.
 
 ```
-bl0_w17440 = NOT( bl0_w17210 OR bl0_w17610 )                                 load 28/49
-bl0_w17610 = NOT( bl0_w17440 OR rst OR (bl0_w17337 AND bl0_w17687) )  load 27/56
+bl0_w17440 = NOT( bl0_w17210 OR lp_flag )                                 load 28/49
+lp_flag = NOT( bl0_w17440 OR rst OR (bl0_w17337 AND lp_q3) )  load 27/56
 ```
 
 Both firm (`tools/t.sh bl0 unsure.py --equations`). Write s for `bl0_w17210` (LPSTB high and RES high).
-While s is high `bl0_w17440` is low, and `bl0_w17610` is high unless `rst` holds it low. When s
-falls the pair holds: `bl0_w17610` stays high until `rst` is high, or `bl0_w17687` is high (which
-counts only while s is low). **So `bl0_w17610` is a flag "a light pen strobe has been seen", set at the
+While s is high `bl0_w17440` is low, and `lp_flag` is high unless `rst` holds it low. When s
+falls the pair holds: `lp_flag` stays high until `rst` is high, or `lp_q3` is high (which
+counts only while s is low). **So `lp_flag` is a flag "a light pen strobe has been seen", set at the
 strobe and cleared by one of two lines not yet followed.** What it does (believed: it times the latching
 of R16/R17) is not traced: its poly goes to the pad (7188,17605), from which a metal on x 7178-7198
 runs south to y 17775 and east to a pad at about (7385,17780).
@@ -500,28 +500,28 @@ at (6842,15088) in chip 2 only, a blemish), `res_b`'s and `lpstb_b`'s (y 15132,
 `textmap.py 6822 15104 6862 15140 3`). All four pads are rings with a bright centre in both metal shots.
 With `busl` loaded the gate's input is `rst` (`TRACE=bl0,busl .venv/bin/python tools/netlist.py`).
 
-`bl0_w17687`. Band D's row ends west at about x 7139 on a pad (7142,17713); a thin metal runs south from it,
+`lp_q3`. Band D's row ends west at about x 7139 on a pad (7142,17713); a thin metal runs south from it,
 turns east at (7151,17829) and ends on a pad (7424,17822) (`follow.py 7145 17745 S`), whose poly row
 (y 17811-17831) goes on east under the supply rail.
 
-`bl0_w17610`. The metal from the pad (7188,17605) runs south, turns east at (7192,17786) and ends on a
+`lp_flag`. The metal from the pad (7188,17605) runs south, turns east at (7192,17786) and ends on a
 pad (7384,17779) (`follow.py 7189 17730 S`); its poly row (y 17768-17790) goes on east under the supply
 rail to a pad at about (7553,17775), from which a metal goes on east (seen, not drawn).
 
 ### Piece `w6` (run 6): the flag's output and its second clearing line
 
-`bl0_w17610`. The poly row of the pad (7384,17779) runs east under the supply rail to a pad (7555,17778);
+`lp_flag`. The poly row of the pad (7384,17779) runs east under the supply rail to a pad (7555,17778);
 a metal runs east to a pad (7795,17778); a poly goes on east, under the track x 7840 (no contact), to a
 pad (7880,17777); a track x 7875-7889 runs north (`follow.py 7882 17740 N`: end (7880,17384); the
 candidates (7883,17729) and (7882,17452) have no ring: `textmap.py 7868 17717 7898 17741 3`,
 `7868 17440 7898 17464 3`) to a pad (7882,17389), whose poly row goes west under two tracks towards the
 gate column east of the supply rail (x 7520-7780). Not followed: that column is `bc3`'s and undrawn.
 
-`bl0_w17687`. The poly row of the pad (7424,17822) runs east to a pad (7925,17821). Between x 7545 and
+`lp_q3`. The poly row of the pad (7424,17822) runs east to a pad (7925,17821). Between x 7545 and
 7845 a metal of another net lies along it (it comes down the track x 7840 and leaves south at x 7555);
 the row has no pad under it and the clean shot is one salmon row. From the pad a track x 7918-7932 runs
 north (`follow.py 7925 17780 N`: end (7923,15694); five candidates, none with a ring in chip 2) to a pad
-(7925,15696), whose poly row goes west under `bc1`'s tracks `bc1_ld_in2` and `bc1_ld_in1` into `bc1`'s
+(7925,15696), whose poly row goes west under `bc1`'s tracks `lp_q2` and `lp_q3_n` into `bc1`'s
 gate group at about (7745,15690). Not followed: that group is `bc1`'s and undrawn.
 
 All six pads are rings with a bright centre in both metal shots and a hole in the clean shot (the pad
@@ -744,8 +744,8 @@ something east of x 8360 on the row y 17821; neither end is traced, and which en
 | `res_b` | M | (6359-6373, 15000) | in | busl's track x 6366 |
 | `lpstb_b` | M | (6401-6415, 15000) | in | busl's track x 6408 |
 | `rst` | M | (6834-6848, 15000) | in | `busl`'s track x 6841, on north |
-| `bl0_w17687` | P | (7790, 15682-15702) | in | poly row west of the pad (7925,15696), into `bc1`'s gate group at about (7745,15690) |
-| `bl0_w17610` | P | (7760, 17378-17398) | out | poly row west of the pad (7882,17389), into the gate column east of the supply rail |
+| `lp_q3` | P | (7790, 15682-15702) | in | poly row west of the pad (7925,15696), into `bc1`'s gate group at about (7745,15690) |
+| `lp_flag` | P | (7760, 17378-17398) | out | poly row west of the pad (7882,17389), into the gate column east of the supply rail |
 | `clk_w` | M | (6747-6761, 15000) | in | `busl`'s track x 6754, on north |
 | `clk_w` | M | (6747-6761, 17000) | out | the thin metal on south: corner (6767,18040), east |
 | `rcs_mv` | M | (6964-6978, 15000) | in | `busl`'s track x 6971, on north |
@@ -1262,8 +1262,8 @@ Round 14: no findings.
 
 - **What pulls `larr_l0_g0` and `larr_l0_g1` up** (neither pull-up is in `larr`'s rows or in the two
   cells drawn here), and the carry into s0.
-- **`bl0_w17687`'s source** is in `bc1`'s gate group (the poly row west of the pad (7925,15696)), and
-  **`bl0_w17610`'s use** is in the gate column east of the supply rail (the poly row west of the pad
+- **`lp_q3`'s source** is in `bc1`'s gate group (the poly row west of the pad (7925,15696)), and
+  **`lp_flag`'s use** is in the gate column east of the supply rail (the poly row west of the pad
   (7882,17389); `bc3`'s region). Neither group is drawn; they are those packages' work.
 - `rst`'s source is `busl`'s (north of y 10400).
 - **`h_eq_r1_n`'s two ends** (the thin metal x 7137-7152 north of the pad (7144,17340): drawn in run 12, piece
@@ -1315,7 +1315,7 @@ Round 14: no findings.
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
 - Run 2, "three tracks x about 7050, 7095, 7140": the tracks east of the bundle are at about x 6965, 7055, 7100 and 7188 (review round 10).
-- Run 6, "a metal of another net lies along `bl0_w17687`'s row, x 7545-7845": that metal is the buffered clock, `ck_out` (`tl4` runs 11-12: the branch from the pad (7641,17908) along y 17824 to the track x 7840).
+- Run 6, "a metal of another net lies along `lp_q3`'s row, x 7545-7845": that metal is the buffered clock, `ck_out` (`tl4` runs 11-12: the branch from the pad (7641,17908) along y 17824 to the track x 7840).
 - The track x 7100 south of y 15000 beside this block's tracks is `lc1_w7780` (`busl` run 12: to an end pad (7100,15175) and a poly row y 15218 east); the track x 7103 further south (pads (7100,16303) / (7100,16432)) is the clock's (`tl4`).
 
 ## Corrections (coordinator, from the handoff of `regs` run 4, 2026-11-20)
@@ -1325,7 +1325,7 @@ Round 14: no findings.
 ## Corrections (coordinator, from the handoff of `busl` run 14, 2026-11-21)
 
 - Piece `t6`, the ports table and the sentence "believed ... the wire `bl0` called w18081 is `mac13` and the wire `bl0` called w15522 is `mac8`" (and `ports.d/bl0.txt`, "drawn by no one ... follower"): the six tracks are drawn north of y 15000 (`busl`, piece `a6`) and the six identities are firm: the wire `bl0` called w18081 = `mac13`, the wire `bl0` called w17603 = c3, the wire `bl0` called w17126 = c4, the wire `bl0` called w16649 = c5, the wire `bl0` called w15999 = c6, the wire `bl0` called w15522 = `mac8` (aliases until the refresh renames them).
-- Piece `w5` and the pair's equations ("`rst` ... not followed", "its source lies north of the field"): the wire `busl` called x6906 is `rst` (`busl`, piece `xn`); the flag's equation is `bl0_w17610` = NOT(`bl0_w17440` OR `rst` OR (`bl0_w17337` AND `bl0_w17687`)), firm: the light pen flag is cleared by the unbuffered reset, NOR(`lpstb_b`, `res_b`).
+- Piece `w5` and the pair's equations ("`rst` ... not followed", "its source lies north of the field"): the wire `busl` called x6906 is `rst` (`busl`, piece `xn`); the flag's equation is `lp_flag` = NOT(`bl0_w17440` OR `rst` OR (`bl0_w17337` AND `lp_q3`)), firm: the light pen flag is cleared by the unbuffered reset, NOR(`lpstb_b`, `res_b`).
 
 ## Corrections (coordinator, from the handoffs of `busl` run 15, 2026-11-21)
 
@@ -1378,15 +1378,15 @@ Round 14: no findings.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
-- The port `bl0_w17687` P (7790,15692) lies under `eof`'s metal x 7787-7803 of `clk_w` (no contact: both edge
+- The port `lp_q3` P (7790,15692) lies under `eof`'s metal x 7787-7803 of `clk_w` (no contact: both edge
   lines on every row, no green patch; run 130). The net's source "in `bc1`'s gate group" is the upper stack of the
   unit under `bc1`'s rail RL3 (run 131): it is pulled low while `eof_w16009` AND `clk_w`, with `eof_w16009` = NOT
   `eof_w15912` (marked); its load, a diffusion strip west of the rail, is not yet followed.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- The far ends of `bl0_w17610` and `bl0_w17687`, "drawn by no one": both are drawn (`bc3`, 2026-12-17). `bl0_w17610`, the light pen flag, is the data of the first of
-  three latches; `bl0_w17687`, the last one's output, clears the flag.
+- The far ends of `lp_flag` and `lp_q3`, "drawn by no one": both are drawn (`bc3`, 2026-12-17). `lp_flag`, the light pen flag, is the data of the first of
+  three latches; `lp_q3`, the last one's output, clears the flag.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 

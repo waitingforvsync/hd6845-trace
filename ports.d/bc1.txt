@@ -3,11 +3,11 @@
 r8_b5_q        P      7550,14827       in   the decode's low input: busl's poly row r8_b5_q (its port at the same place), east to the pad (7795,14828) and the bus line y 14832
 r8_b4_q        P      7550,14870       in   the decode's high input: busl's poly row r8_b4_q (its port at the same place), east to the pad (7838,14871) and the bus line y 14875
 # Run 2 (2026-12-19): the ports of the first run's pieces (the notes' Ports table), written here for the first time.
-cdp4_ld6       M      7947,13840       out  the row D latch strobe (bc1_ld_in1 AND bc1_ld_in2): the metal x 7947 north of the region (y 14050) onto the end of cdp4's strobe metal
+cdp4_ld6       M      7947,13840       out  the row D latch strobe (lp_q3_n AND lp_q2): the metal x 7947 north of the region (y 14050) onto the end of cdp4's strobe metal
 bc1_ld_a       M      7448,14050       out  the strobe's twin, north (busl draws it on from the same place)
-bc1_ld_in1     P      7750,15822       in   NAND input next to the output: the row west of the pad (7838,15820); eof's piece ls draws it on
-bc1_ld_in2     M      7882,16300       in   NAND input next to VSS: the metal x 7882 south (bc3: L1's output)
-bc1_ld_in2     P      7750,16258       ?    the tap west of the pad (7880,16252); bc3 draws it on
+lp_q3_n     P      7750,15822       in   NAND input next to the output: the row west of the pad (7838,15820); eof's piece ls draws it on
+lp_q2     M      7882,16300       in   NAND input next to VSS: the metal x 7882 south (bc3: L1's output)
+lp_q2     P      7750,16258       ?    the tap west of the pad (7880,16252); bc3 draws it on
 mac13      P      7000,14089       ?    row D data line 1, west end (busl's row runs on west)
 mac12      P      7000,14132       ?    line 2, west end
 mac11      P      7000,14175       ?    line 3, west end

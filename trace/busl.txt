@@ -961,7 +961,7 @@ N M 5714,14900 mac8
 # the six joins: bl0's names for the tracks south of y 15000 (trace/bl0.txt, piece t6)
 # =====================================================================================
 # Piece xn (run 14, 2026-11-21): the north end of the through line rst (piece x69), the
-# wire that clears bl0's light pen flag (bl0_w17610). It is rst, the output of lc1's gate 3
+# wire that clears bl0's light pen flag (lp_flag). It is rst, the output of lc1's gate 3
 # (rst = NOR(lpstb_b, res_b)): the same build as pieces fb .. fe, from north to south:
 #   lc1's poly row `P 5096,7388 x6450 w=18` (its port rst at (6450,7388)) on east under twelve
 #       tracks of the crossing field (no pad: tools/busl_roww.py) to its east end pad

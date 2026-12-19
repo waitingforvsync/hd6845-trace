@@ -806,7 +806,7 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
 
 ## Corrections (coordinator, from the handoff of `busl` run 14, 2026-11-21)
 
-- Ports, "`rst` (gate 3's output) ... out at x 6450 (seen to x 6710)": the row runs on east under twelve tracks to an end pad (7076,7388) and by `busl`'s piece `xn` (the metal x 7078, a poly hop, a diagonal, the track x 6906) down the left bus field to the gate that clears the light pen flag (`bl0_w17610`). In the extraction `rst` now gates two pull-downs: the inverter that makes `rst_n` and this clear.
+- Ports, "`rst` (gate 3's output) ... out at x 6450 (seen to x 6710)": the row runs on east under twelve tracks to an end pad (7076,7388) and by `busl`'s piece `xn` (the metal x 7078, a poly hop, a diagonal, the track x 6906) down the left bus field to the gate that clears the light pen flag (`lp_flag`). In the extraction `rst` now gates two pull-downs: the inverter that makes `rst_n` and this clear.
 
 ## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
 

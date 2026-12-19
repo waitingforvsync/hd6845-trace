@@ -1656,7 +1656,7 @@ Piece `ctl`. Traced: `rsel14_buf`, `rsel15_buf`, `rsel17_buf`, `rsel16_buf` (`cd
 both the selector's gate row in `cdp4` and one poly row into the gate group at `cdp4`'s bottom-left
 corner (no uncertain item on any of the four). `cdp4_rst` runs from its gate row to a poly that ends on
 a box of that group (no uncertain item on what is drawn; the box itself is not drawn). **`bc1_ld_a` =
-`bc1_ld_a` = NOT `bc1_ld_n` = `bc1_ld_in1` AND `bc1_ld_in2`**: the 8-bit latch row C and the 6-bit
+`bc1_ld_a` = NOT `bc1_ld_n` = `lp_q3_n` AND `lp_q2`**: the 8-bit latch row C and the 6-bit
 latch row D (`cdp4_ld6`, the same NAND through a second inverter) are loaded by the same event. That
 join is **marked**: it rests on the `?M` over the box (51 px where the photos do not show the metal)
 and on the reading that the box makes no contact with the metal (Ambiguity 9). Nothing in the field
@@ -1786,7 +1786,7 @@ south. This replaces piece `d6`'s belief above that the row A cells drive line g
 Piece `xn`. Traced (no uncertain item on the wire; `tools/unsure.py` does not list the net): the through
 line the wire `busl` called x6906 is `rst` = NOR(`lpstb_b`, `res_b`) (`lc1`'s gate 3, firm there), one wire from
 `lc1`'s port (6450,7388) to `bl0`'s port (6841,15000). With `bl0`'s gate (its run 5) the extraction
-gives, firm: **`bl0_w17610` = NOT((`bl0_w17337` AND `bl0_w17687`) OR `bl0_w17440` OR `rst`)**: the light
+gives, firm: **`lp_flag` = NOT((`bl0_w17337` AND `lp_q3`) OR `bl0_w17440` OR `rst`)**: the light
 pen flag is held clear while the RES and LPSTB pins are both low. It is `rst` itself that goes there, not
 one of its buffered copies `rst_a`, `rst_b`, `rst_c` (which leave the same gate group of `lc1`): the wire
 is a second load of gate 3 besides the inverter that makes `rst_n`. No transistor.
@@ -1856,7 +1856,7 @@ here. No transistor.
 | `clk_w` (the track is the wire `busl` called x6820) | P | (6450, 9979-10001) | not known | onto `lc3`'s crossing row 10 at its port (`P 5630,9979:6450,10001`, from the END pad (5646,9992) of its metal `clk_w`); piece `xm`, run 15. The track crosses y 10400 at x 6819 inside the wire |
 | the wire `busl` called x6820 (= `clk_w`) | M | (6747-6761,15000) | not known | onto `bl0`'s metal, south to its pad (6754,16217) and on (`bl0`'s port (6754,17000)) |
 | `rst` (the wire `busl` called x6906) | P | (6450, 7377-7399) | in (driven by `lc1`'s gate 3) | onto `lc1`'s row of `rst` at its port (`P 5096,7388 x6450 w=18`); piece `xn`, run 14. The track crosses y 10400 at x 6906 inside the wire |
-| the wire `busl` called x6906 (= `rst`) | M | (6834-6848,15000) | out | onto `bl0`'s metal (its run 5), south to the gate of the pull-down that clears the light pen flag `bl0_w17610` |
+| the wire `busl` called x6906 (= `rst`) | M | (6834-6848,15000) | out | onto `bl0`'s metal (its run 5), south to the gate of the pull-down that clears the light pen flag `lp_flag` |
 | `rsel12_buf`, `rsel13_buf` | M | (6445-6459,15000), (6487-6501,15000), 14 px wide | in (driven by `sel`'s buffers) | onto `regs`' metals from the bottom bus (`M 6452,16168 y14990`, `M 6494,16210 y14990`) |
 | `rsel12_buf`, `rsel13_buf` | M | (6683-6697,10400), (6726-6740,10400), 14 px wide | out | onto `regs`' metals north to the pads of `rsel12_buf` (row y 10055) and `rsel13_buf` (row y 10316) |
 | `rsel13_buf` | P | (7550, 13734-13754) | out | into the block of gate row 2 of `cdp4`'s NOR `cdp4_rst` (`cdp4`'s name there: `rsel13_buf`) |
@@ -3578,7 +3578,7 @@ detail; where one names something of this list as undrawn, this list is the curr
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
-- Ports and "ends not read" at y 15000: all of these are read and drawn by `bl0` (2026-11-20). `rst` (6841,15000) ("follower ends (6839,16219), not read"): piece `w5`, to the gate of a pull-down on the light pen flag `bl0_w17610` at (7243-7278, 17549-17572): it clears the flag, so its north end (follower to (7078,8778)) is where to find what clears it (believed a read of R16/R17). `clk_w` (6754,15000), `rcs_mv` (6971,15000), `cdp3_cw_c7` (5322,15000): piece `w9`; the candidate (6971,15098) on `rcs_mv` is `rst_n`'s poly row, a plain crossing; `rcs_mv` has a real pad at (6966,15305) with a poly row east. `cdp3_cw_c6`..`cdp3_cw_c2`: piece `w10` (each onto a contact on a diffusion box and west as a diffusion wire into the left array). `mac7` (5451,15000) and `eof_w16213` (4822,15000) ("follower ends (4823,16690), not read"): piece `w11`.
+- Ports and "ends not read" at y 15000: all of these are read and drawn by `bl0` (2026-11-20). `rst` (6841,15000) ("follower ends (6839,16219), not read"): piece `w5`, to the gate of a pull-down on the light pen flag `lp_flag` at (7243-7278, 17549-17572): it clears the flag, so its north end (follower to (7078,8778)) is where to find what clears it (believed a read of R16/R17). `clk_w` (6754,15000), `rcs_mv` (6971,15000), `cdp3_cw_c7` (5322,15000): piece `w9`; the candidate (6971,15098) on `rcs_mv` is `rst_n`'s poly row, a plain crossing; `rcs_mv` has a real pad at (6966,15305) with a poly row east. `cdp3_cw_c6`..`cdp3_cw_c2`: piece `w10` (each onto a contact on a diffusion box and west as a diffusion wire into the left array). `mac7` (5451,15000) and `eof_w16213` (4822,15000) ("follower ends (4823,16690), not read"): piece `w11`.
 - Piece `sr` (the track x 7209, out at (7187,15000), "follower ends (7100,16279), not read"): read and drawn by `tl4` (runs 11-12) through the bottom-centre logic onto `eof`'s row of the clock at (8396,17907): the net is the buffered clock, `ck_out`.
 - "the net of the pads (7317,8623) and (7405,8777) with the staircase metal y 8757 and a box (7490-7547, 8753-8793)" (run 11, seen and drawn by no package): `cdp3` draws it (pieces `u1`, `ckb`; pads (7313,8625), (7400,8778)): it is the output of the clock inverter west of `cdp3`'s gate column, `clk_lc` = NOT `ck_out`, and its staircase line (y 8301-8757, x 6450-7400, nine corners) runs to `lc2`'s metal B at (6450,8301), the enable of latch C.
 - Ambiguity 18 and the 8 px left between the row y 8863 and `cdp3`'s `?P`: `trace/cdp3.txt` is corrected (coordinator, 2026-11-20): `db_b7`'s metal starts at its contact (7833,9165), and `cdp3`'s `?P` (lengthened to x 7592) with the pad (7834,8862) is on `cur_eq_q_n`'s net. The 8 px are closed from `cdp3`'s side; `ports.d/busl.txt`'s line for (7592,8852-8874) can say so. The register entries are AMB-045 (Ambiguity 16) and AMB-046 (Ambiguity 17).
@@ -3996,14 +3996,14 @@ second piece, `xn`, wiring only, no uncertain item: the north end of the through
   (no transistor in the field; believed the array's rows: the memory address).
 
 - **The light pen flag is cleared by `rst` itself** (piece `xn`). The through line `rst` (piece
-  `x69`; `bl0` run 5 drew its south end to the gate of the pull-down that clears the flag `bl0_w17610`) is,
+  `x69`; `bl0` run 5 drew its south end to the gate of the pull-down that clears the flag `lp_flag`) is,
   north of y 10400, the same build as pieces `fb` .. `fe`: the track x 6906, a diagonal to a pad
   (7077,8755), a poly column north under the two staircase metals (no contact) to a pad (7077,8495), a
   thin metal 1,100 px north on x 7078 over eight rows (no pad on any) and an end pad (7076,7388),
   the east end of a poly row that runs west under twelve tracks (no pad) to `lc1`'s port (6450,7388):
   the row of `rst`, the output of `lc1`'s gate 3 (`rst` = NOR(`lpstb_b`, `res_b`), firm there). With it
-  the extraction gives, firm (`tools/unsure.py --equations`): **`bl0_w17610` = NOT((`bl0_w17337` AND
-  `bl0_w17687`) OR `bl0_w17440` OR `rst`)**. No pad, contact or tap in the 9,300 px between `lc1`'s port
+  the extraction gives, firm (`tools/unsure.py --equations`): **`lp_flag` = NOT((`bl0_w17337` AND
+  `lp_q3`) OR `bl0_w17440` OR `rst`)**. No pad, contact or tap in the 9,300 px between `lc1`'s port
   and y 15000. The two names are gathered by an `@alias`; the rename is the coordinator's.
 
 Run 15 (the loop's tracer, Claude Fable 5.2; 2026-11-21 00:39 +0100 on). First the head of the Next list,

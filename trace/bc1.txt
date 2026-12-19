@@ -248,11 +248,11 @@ B 7580,15402:7610,15436
 M 7838,15467 y15830                       # in1: metal down the channel to contact (7838,15820)
 C 7838,15820
 P 7750,15822 x7848                        # poly going left into the lower left group (drawn on by eof and bc3)
-N M 7838,15700 bc1_ld_in1
+N M 7838,15700 lp_q3_n
 M 7882,15512 y16300                       # in2: metal down the channel, past contact (7880,16252), out of the block
 C 7880,16252
 P 7750,16258 x7890                        # tap: poly going left into the lower left group (drawn on by bc3)
-N M 7882,15700 bc1_ld_in2
+N M 7882,15700 lp_q2
 
 # ======================================================================================
 # Routing field: the six data lines of cdp4 row D.  Six horizontal poly lines (pitch 43)
