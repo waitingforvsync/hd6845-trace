@@ -76,7 +76,7 @@ P 2978,11857:3200,11880             # along the bottom to the strap contact
 P 3168,11848:3200,11880
 
 # --- carry load: depletion, gate (poly P3) tied to the carry line by metal
-D 3122,11650:3142,11770             # strip under rail B, no contact of its own
+D 3105,11650:3142,11770             # strip, no contact of its own: x 3105-3142 (its west half in the open notch of rail B; 20 wide until review round 12)
 D 3105,11765:3187,11825             # VCC contact box
 P 3064,11688:3153,11730             # P3
 
@@ -100,7 +100,8 @@ B 3215,11608:3250,11640
 
 # --- pass-gate strip y 11655-11705: stub | gate a | mid node | gate P2 | right part
 D 3163,11655:3314,11705
-D 3292,11681:3347,11737             # R: on down to the buried contact of Ph4
+D 3292,11681:3347,11708             # R: the strip's east end, on east over the box ...
+D 3318,11700:3347,11737             # ... and down into the buried contact of Ph4 (x 3297-3316 south of y 11710 is field: review round 12)
 D 3163,11655:3186,11748             # strip under rail B down to the arm of N2 (joins it at 3180-3190,11728-11747)
 
 # --- load L2: node N2 leaves in diffusion round the P4 pad and off to the right
@@ -108,7 +109,7 @@ D 3180,11795:3255,11825             # strip from the VCC box under the block
 D 3250,11728:3272,11850
 D 3180,11728:3272,11745             # arm over the buried contact
 D 3220,11740:3272,11772             # tab under the buried contact
-D 3250,11777:3300,11822             # under gate P4 to the box on the right
+D 3250,11769:3300,11822             # under gate P4 to the box on the right (edge lines across P4 at y 11765-11769 and 11819-11823)
 D 3215,11843:3272,11858
 D 3215,11843:3235,11943
 D 3215,11925:3292,11943             # N2 strip; runs on under the plate Pq (below) as the hold device's channel
@@ -134,6 +135,7 @@ M 3300,11462:3350,11632
 M 3300,11575:3400,11632             # widens to the right over Pv1
 M 3385,11625:3423,11730             # passes right of the H2 contact box
 M 3320,11722:3418,11747
+M 3345,11735:3415,11782             # the bulge runs on south to y 11782 (review round 12); no contact under it
 M 3300,11740:3350,11870
 M 3310,11868:3350,11915
 M 3292,11900:3360,11955
@@ -147,7 +149,7 @@ C 3330,11890                        # to the tab of the hold device's gate plate
 D 3292,11553:3355,11640
 D 3258,11562:3296,11632             # under P2 to load L1's strip
 D 3350,11565:3390,11640             # under Pv1 to N3
-P 3358,11558:3382,11650             # Pv1
+P 3358,11550:3382,11650             # Pv1
 P 3318,11642:3380,11677             # its pad under the H2 contact
 N M 3280,11683 larr_mid_{}
 
@@ -218,9 +220,9 @@ A 3295,11922:3375,11945 kind=hold
 # --- the two pass gates into X1
 D 3483,11637:3622,11692             # N3 end | Pv2 | X1 | Pv3 | X2
 P 3513,11606:3535,11700             # Pv2
-P 3513,11606:3554,11628             # ... link (in the open gap between rail C and Vm2: measured poly)
-P 3538,11585:3554,11628
-P 3540,11552:3580,11592             # pad under the contact of Vm2
+P 3513,11606:3554,11623             # ... link (in the open gap between rail C and Vm2: measured poly)
+P 3538,11575:3554,11623
+P 3540,11552:3580,11582             # pad under the contact of Vm2 (ends y 11580: field south of it at x 3560)
 C 3560,11567
 M 3545,11552:3578,11583
 P 3577,11600:3598,11700             # Pv3
@@ -239,7 +241,7 @@ P 3626,11735:3649,11816             # Pv7
 N D 3556,11665 larr_x1_{}
 # --- load L5 (VCC box is in larr_bit), node N5, pull-downs Pv7 and Pv8 onto rail D
 D 3528,11752:3600,11782             # load strip under the block
-P 3535,11746:3592,11788             # load gate block
+P 3535,11739:3592,11788             # load gate block
 P 3568,11784:3592,11822             # stem into the buried contact
 B 3566,11792:3602,11824
 D 3566,11794:3630,11822             # tab under the contact
@@ -259,6 +261,7 @@ D 3737,11630:3753,11657             # up to the drain of Pv5
 D 3650,11580:3704,11637             # rail D box
 C 3668,11605
 D 3700,11601:3880,11637             # Pv5 channel | X2 | load channel | VCC box
+D 3700,11583:3742,11637             # the land is as tall as the rail D box under Pv5 and to x 3742 (review round 13): Pv5 is 54 wide
 D 3818,11601:3880,11662             # VCC box
 C 3848,11630
 P 3705,11553:3725,11648             # Pv5: comes down from the left end of ld
@@ -476,7 +479,8 @@ M 3305,15970:3350,16165             # ... and the second
 
 # ---- vertical lines through the latch part of all 14 rows.  All of them start at the
 # top of s0 (y 11045) except rail D; all run straight through both gaps (checked).
-M 3428,11045:3448,18350             # Vm1: clear.  Ends on a contact at 3438,18342 (line to the right, not followed)
+# Vm1: clear.  Ends on a contact at 3438,18342.  In every row it steps 10 px east round rail E's bulge (y 11592-11805 in s1; review round 13)
+M 3438,11045 y11115 x3448 y11328 x3438 y11592 x3448 y11805 x3438 y12069 x3448 y12282 x3438 y12546 x3448 y12759 x3438 y13023 x3448 y13236 x3438 y13501 x3448 y13714 x3438 y13978 x3448 y14191 x3438 y14671 x3449 y14884 x3439 y15149 x3449 y15362 x3439 y15626 x3449 y15839 x3439 y16276 x3449 y16489 x3439 y16754 x3449 y16967 x3439 y17231 x3449 y17444 x3439 y17708 x3449 y17921 x3439 y18350 w=20
 N M 3438,14400 larr_vm1
 M 3552,11045:3575,18436             # Vm2: gate of Pv2 (take the incremented value).  Turns right at y 18430
 N M 3563,14400 larr_vm2
@@ -498,8 +502,8 @@ N M 3912,14400 larr_vm6
 M 3302,18050:3356,18240
 C 3330,18212
 D 3312,18201:3752,18222
-D 3722,18201:3752,18246
-C 3737,18229
+D 3722,18201:3765,18250             # the box under Vm4's foot (it reaches east of the metal; review round 13)
+C 3739,18232
 
 # ----------------------------------------------------------------------
 # Reload latch, x 3965-4700, at the top of each lower row (master = row s1).  See notes, "Reload latch".
