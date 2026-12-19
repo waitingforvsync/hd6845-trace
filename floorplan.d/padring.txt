@@ -63,3 +63,8 @@
 17195,6630:17360,6716  power  VSS band | joins the right datapath's ground plane to the data pads' ground rail
 13572,18623:14240,19212  power  VCC diffusion west of the CLK cell | a large L-shaped diffusion on VCC by three contacts under the band; thin metals cross it
 14240,18546:14405,18679  logic  ?capacitor on clk_n | one transistor: gate NOT CLK (the CLK buffer's first inverter), one end the VCC diffusion, the other a closed diffusion end under a metal island
+# Run 7: CLK's node wire (no block of its own), the RS and CS rectangles, two diagonal supply metals.
+15348,18515:15712,18796  logic  ?delay capacitors on rs_b, rs_c | two plain diffusion rectangles, each tapped from its bar in the RS input chain by a short metal (as the R/W chain's two)
+15998,18515:16410,18796  logic  ?delay capacitors on cs_b, cs_c | the same for the CS input chain
+13295,18126:13732,18665  power  VCC diagonal | joins the bottom-centre field's VCC band to the input row's VCC band
+13330,18395:13790,18846  power  VSS diagonal | joins the clock block's VSS rail to the input row's VSS rail

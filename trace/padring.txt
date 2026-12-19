@@ -94,6 +94,7 @@ M 6708.5,1260 y1512.5 x7879 y1655 w=20  # to the RES buffer's input contact (787
 @requires inprot
 @requires inrow
 @requires clock
+@alias clk clk_p
 @alias rw rw_p
 @alias e e_p
 @alias rs rs_p
@@ -183,7 +184,7 @@ P 16987,19242:17486,19262
 P 16987,18945:17010,19262
 C 16996,18969 s=20x20
 
-# ---- the nodes' wires to the input row (trace/inrow.txt). CLK's is in trace/clock.txt.
+# ---- the nodes' wires to the input row (trace/inrow.txt). CLK's is piece clkw (run 7, at the end of the file).
 # R/W: the node's metal runs on west over the plate's left arm to a contact; poly north under the rail; metal north
 M 14597,19090:14725,19114
 C 14609,19100 s=22x22
@@ -470,10 +471,75 @@ M 14270,18620:14345,18672           # the island
 C 14321,18643 s=22x22
 N M 14300,18662 padring_isl18643
 
-# ---- a poly stub beside the capacitor (review round 8): a branch of clock's poly column (trace/clock.txt,
-# ?P 14412,18845:14452,19065, CLK's node) runs west along y 18870-18893 and turns north at x 14272-14296 to a free end
+# ---- a poly stub beside the capacitor (review round 8): a branch of CLK's poly column (piece clkw, below:
+# P 14426,18845:14471,19074, CLK's node) runs west along y 18870-18893 and turns north at x 14272-14296 to a free end
 # at y 18829, open poly over field. It crosses no diffusion and touches nothing: 35 px of field lie between its end and
 # the corner (14240,18819) of the VCC diffusion, and 150 px of field between it and the foot of the capacitor's gate
 # stem, which stands at the same x.
-P 14272,18870:14425,18893
+P 14272,18870:14432,18893
 P 14272,18829:14296,18893
+
+# ================================================================ run 7 (2026-12-19)
+# ---- piece clkw: CLK's node wire to the input row, the build of E's (above). It replaces six uncertain items of
+# trace/clock.txt, which lay about 15 px west of the features. An arm of the node's metal (y 19047.5-19070.5; one metal
+# with the node's, inprot's M 13873,19074:14254,19124, over x 14165-14254: one 4-6 px line at y 19067-19071 between them,
+# as at E's) runs east over the plate's band to a contact (14455,19059) on a wide poly; the poly x 14426-14471 runs north
+# under the VSS rail (no contact) to a contact (14455,18860); metal x 14447-14469 north to inrow's metal
+# (M 14460,18522 y18600 w=22). Run 6's stub (above) is a branch of this poly.
+M 14165,19047.5:14472,19070.5       # the arm
+M 14165,19047.5:14254,19080         # ... where it and the node's metal are one
+C 14455,19059 s=16x14
+P 14426,18845:14471,19074
+C 14455,18860 s=16x14
+M 14447,18595:14469,18877
+
+# ---- piece rect: the RS and CS groups' copies of what inrow draws for R/W (its "rectangle on rw_b", "on rw_c"): a poly
+# tap box below the bar of the group's _b or _c (inrow's cell ingrp: bars y 18502-18523), a contact, a metal along
+# y 18548-18570 west to a contact on a diffusion tab, and the tab's plain rectangle (x 129, y 215 px; added capacitance,
+# believed a delay). Tab and rectangle are one diffusion (no edge line between them in either metal shot). The thin
+# metals that cross the rectangles (trunks' two, RS's and CS's node wires) have no contact on them.
+P 15479,18515:15517,18549           # rs_b: tap box,
+C 15495,18534 s=12x10
+M 15480,18521:15512,18552           # its pad,
+M 15412,18548:15508,18570           # the metal west,
+M 15412,18536:15459,18573           # the pad over the tab (extent approximate: its ring hides its north edge),
+C 15430,18557 s=16x16
+D 15410,18531:15461,18590           # the tab,
+D 15348.5,18580.5:15478,18796       # the rectangle
+P 15674,18515:15712,18549           # rs_c
+C 15690,18534 s=12x10
+M 15674,18521:15708,18552
+M 15566,18548:15703,18570
+M 15566,18536:15613,18573
+C 15582,18556 s=16x16
+D 15564,18531:15615,18590
+D 15522,18580.5:15651,18796
+P 16148,18515:16187,18549           # cs_b
+C 16167,18535 s=12x10
+M 16152,18521:16184,18552
+M 16063,18548:16177,18570
+M 16063,18536:16109,18573
+C 16080,18556 s=16x16
+D 16061,18531:16111,18590
+D 15998.5,18580.5:16128,18796
+P 16350,18515:16385,18549           # cs_c
+C 16362,18535 s=12x10
+M 16347,18521:16380,18552
+M 16281,18548:16375,18570
+M 16281,18536:16325,18573
+C 16297,18556 s=16x16
+D 16280,18531:16327,18590
+D 16280.5,18580.5:16410,18796
+
+# ---- piece diag: two 45 degree supply metals west of the input row. The VCC band of the bottom-centre field
+# (trace/busb.txt, M 13045,18517:13300,18665) runs on east to x 13325 (top edge) and x 13372 (bottom edge) and from
+# there north-east, 137 px wide (edges x + y = 31842.5 and 32037), into the west end of the input row's VCC band
+# (trace/inrow.txt, M 13690,18130:17420,18258), with a vertical east side x 13732 from y 18305 up to that band's
+# foot. The VSS rail of the clock block (trace/clock.txt, M 11160,18795:13380,18848) runs on north-east, 53 px wide
+# (edges x + y = 32129.5 and 32205), into the west end of the input row's VSS rail (trace/inrow.txt,
+# M 13707,18381:17480,18431), which has a tab there down to y 18456 (x 13734-13790, over gate 0's ground contact).
+# Plain metal: nothing crosses the VCC one; trunks' poly row y 18762-18784 (rst_ck) passes under the VSS one.
+M [ 13295,18517 13325.5,18517 13716.5,18126 13732,18126 13732,18305 13372,18665 13295,18665 ]
+N M 13500,18450 vcc
+M [ 13330,18793 13336.5,18793 13705,18424.5 13705,18395 13790,18395 13790,18456 13749,18456 13359,18846 13330,18846 ]
+N M 13550,18610 vss

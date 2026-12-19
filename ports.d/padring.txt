@@ -7,7 +7,7 @@ vss           M  9383-9800,691      -    the ring meets the metal east of the VS
 vss           M  5402-5480,691      -    the ring meets the VSS strap of the MA0 driver (trace/pads_out.txt:124, metal 5397-5480 x 623-1648)
 vss           M  8344-8550,691      -    the ring meets the metal west of the VSS pad (trace/amrs.txt, M 8344,690:8550,1525)
 # Run 2 (2026-12-18): the bottom band's five input pins. The cells are trace/inprot.txt's, the buffers trace/inrow.txt's.
-clk           D  14261,19101        out  the CLK pin's series strip ends in the node of inprot's CLK cell (its east end); from the node trace/clock.txt and trace/dpad.txt go on
+clk           D  14261,19101        out  the CLK pin's series strip ends in the node of inprot's CLK cell (its east end); from the node this file's wire (piece clkw, run 7) and trace/dpad.txt go on
 rw            D  15107,19101        out  the R/W strip ends in the node of inprot's master cell
 e             D  15995,19101        out  the E strip ends in the node of inprot's E cell
 rs            D  16885,19100        out  the RS strip ends in the node of inprot's RS cell
@@ -159,3 +159,13 @@ vcc           M  6300,2006-2061     -    the strip runs into the supply rail of 
 vss           M  17200,6630-6716    -    the band meets rdp1's plane (its port "a band of the plane, on east")
 vss           M  17355,6630-6716    -    ... and the rail of the data pads' column (trace/dpad.txt, M 17355,6625:17765,6708)
 clk_n         P  14381-14405,18550  in   the capacitor's gate arm leaves the foot of inrow's pad poly (P 14381,18500:14406,18550; contact (14391,18533) to clk_n's metal)
+# Run 7 (2026-12-19): CLK's node wire, the RS and CS groups' rectangles, two diagonal supply metals.
+clk           M  14458,18600        out  CLK's node wire ends on inrow's metal M 14460,18522 y18600 (the CLK buffer's gate contact)
+rs_b          P  15479-15517,18523  in   the tap box of the rectangle on rs_b hangs from the bar of inrow's RS group (ingrp copy +628: P 14861,18502:14992,18523)
+rs_c          P  15674-15712,18523  in   the same on rs_c (ingrp copy +628: P 15013,18502:15144,18523)
+cs_b          P  16148-16187,18523  in   the same on cs_b (ingrp copy +1256)
+cs_c          P  16350-16385,18523  in   the same on cs_c (ingrp copy +1256)
+vcc           M  13300,18517-18665  -    the VCC diagonal leaves the east end of busb's band (trace/busb.txt, M 13045,18517:13300,18665)
+vcc           M  13690-13732,18130-18258  -    ... and runs into the west end of inrow's band (trace/inrow.txt, M 13690,18130:17420,18258)
+vss           M  13380,18795-18848  -    the VSS diagonal leaves the east end of clock's rail (trace/clock.txt, M 11160,18795:13380,18848)
+vss           M  13707-13790,18395-18431  -    ... and runs into the west end of inrow's rail (trace/inrow.txt, M 13707,18381:17480,18431), with the rail's tab at gate 0

@@ -7,28 +7,30 @@ rings, the protection cells of the top inputs, and whatever else in the bands is
 
 ## Status
 
-Drawn through run 6 (2026-12-19 UTC): 9 transistors in the package's files and `inprot`'s, no uncertain item.
+Drawn through run 7 (2026-12-19 UTC): 9 transistors in the package's files and `inprot`'s, no uncertain item.
 
 - **All 40 bond pads** (here 29; MA3 by `pads_out`, VSS by `amrs`, VCC by `bc2`, D0-D7 by `dpad`), each output pad with
   its neck or tab onto its driver's pad metal; the LPSTB, RES, CLK, R/W, E, RS and CS pads with their boxes, diffused
   series strips, protection cells (the top two here; the bottom five are `inprot`'s, re-read) and node wires to the
-  input buffers (runs 1-3).
+  input buffers (runs 1-3; **CLK's node wire since run 7**, firm, in place of six uncertain items of `clock`).
 - **The VSS ring, closed**: one drawn metal right round the die (top y 280-691; west side x 280-618, x 484 south of
   y 17327; bottom y 20381-20711, north edge y 20506 west of x 3381; east side x 19180-19528, west edge x 19315 north of
-  y 3352), with the VSS pad's metal and every ground strip of the 27 output drivers on it. Run 6 drew the last part:
-  the top east of x 9800, the top-right corner and the east side north of y 2150.
+  y 3352), with the VSS pad's metal and every ground strip of the 27 output drivers on it.
 - **The VCC inner band, all of it**: from the VCC pad west along the bottom, up the west side and along the top to the
   MA0 driver, and from there by a strip to the supply rail of the RES and LPSTB buffers; from the pad east and up the
   east side, round the corner (18205,2142) and back west along the top through the RA2, RA1, RA0, HSYNC and VSYNC
   pre-drivers, where it ends (x 10572). It is a horseshoe, not a ring: the VSS pad's metal lies between its two ends.
 - The two supply bands at the core's foot west of x 4640 (run 4); the VSS band y 6630-6716 between `rdp1`'s plane and
-  `dpad`'s rail (run 6).
+  `dpad`'s rail (run 6); **two 45 degree supply metals west of the input row** (run 7): `busb`'s VCC band into
+  `inrow`'s VCC band, `clock`'s VSS rail into `inrow`'s VSS rail.
 - **Two capacitors** of `cap18`'s build: on `bl0_w14308` at (1964,14786) (run 3) and on `clk_n` at (14285,18645)
   (run 6), the second standing on a large VCC diffusion (x 13572-14240, y 18623-18819, with a leg x 13572-13700 south
   to three contacts under the VCC band).
+- **Four plain diffusion rectangles** on `rs_b`, `rs_c`, `cs_b`, `cs_c` (x 15349-16410, y 18581-18796; run 7), each
+  tapped from its bar in `inrow`'s group by a short metal: the RS and CS copies of `inrow`'s two on `rw_b`, `rw_c`.
 
-By drawn metal alone (`tools/amr_supply.py --list vss|vcc`): `vss` 34 pieces, the largest holding 309 of the labels;
-`vcc` 31, the largest 233. Left: the die edge's stripes, the alignment marks, and spots (Not done).
+By drawn metal alone (`tools/amr_supply.py --list vss|vcc`): `vss` 33 pieces, the largest holding 311 of the labels;
+`vcc` 30, the largest 235. Left: the die edge's stripes, the alignment marks, and spots (Not done).
 
 ## Inventory
 
@@ -193,7 +195,7 @@ ring with its centre, the clean shot's hole, and a widened pad.
 | E | an arm of the node's metal east along y 19047-19070, over the band's poly, to a contact (16124,19057) on a wide poly; poly x 16094-16140 north under the rail (no contact: `16115,18970`) to a contact (16124,18838); metal east along y 18829.5-18852 to x 17255 and north to `inrow`'s metal at y 18600 | `b_arm_e.png`; `textmap.py 16084 19034 16144 19078 2` (the contact is the east one of two bright patches: the clean shot's hole is at x 16118-16132); `follow.py 16500 18830 E` (ends (17253,18532)); `col 16105 18800 19090`, `row 18930 16050 16160` |
 | RS | a piece north from the node's metal at x 16785-16809 and an arm east along y 19026-19048 to a contact (16948,19034); poly column x 16941.5-16964.5 north under the rail, under E's metal and under CS's metal (no contact at any) to a contact (16949,18708); metal west along y 18698.5-18721.5 to a contact (15300,18708); poly x 15292.5-15316 north, under `trunks`' metal y 18610-18628, as the gate poly of `inrow`'s RS buffer | `b_arms_rscs.png`; `follow.py 16800 19050 S`, `16400 18705 W|E`; `col 16949 18680 19070`, `col 15304 18520 18740` |
 | CS | the node's metal west along y 19090-19114 over the left arm and north on x 17024-17050 to a contact (17036,19034); poly column x 17028.5-17052 north under the rail and E's metal to a contact (17037,18752); metal west along y 18741-18764 to a contact (15929,18751); poly x 15920.5-15944 north, under RS's metal and two metals of `trunks`, as the gate poly of `inrow`'s CS buffer | `follow.py 17036 19070 S`, `16400 18750 W|E`; `col 17036 18720 19070`, `col 15932 18520 18790` |
-| CLK | not drawn here: `trace/clock.txt`'s six uncertain items (an arm y 19047-19070 from the node east to a contact, a wide poly north, a contact, metal to `inrow`). `padring_hole.py 14440,19051 14440,18858`: both contacts exist (clean shot's holes at (14455,19059) and (14455,18860)); `follow.py 14300 19051 E|W`: metal x 14168-14460. The node's metal also runs west (`trace/dpad.txt`, `M 12600,19093:13880,19115`). | |
+| CLK | since run 7 (piece `clkw`, below): an arm of the node's metal east along y 19047.5-19070.5, over the band's poly, to a contact (14455,19059) on a wide poly; poly x 14426-14471 north under the rail (no contact) to a contact (14455,18860); metal x 14447-14469 north to `inrow`'s metal at y 18600. Until then six uncertain items of `trace/clock.txt`, about 15 px west of the features. The node's metal also runs west (`trace/dpad.txt`, `M 12600,19093:13880,19115`). | the piece's write-up |
 
 **E's arm and the node's metal are one metal.** They touch along x 15921-15988: the only line between them is 4 px
 (y 19066-19070, `col 15945 19020 19130`), where the metal steps off the band's south edge; `follow.py` turns south
@@ -733,6 +735,121 @@ transistor of the build of run 3's (`cap18`'s). `s6_cap_m.png`, `s6_cap_c.png` (
   same x. **Believed, not traced**: a link not made, by which the capacitor's gate could have been put on CLK's node
   instead of `clk_n`.
 
+## CLK's node wire, four rectangles, two diagonal supply metals (run 7)
+
+Spots in the bottom band east of x 12900, and x 13290-13800, y 18120-18550 north of it (2026-12-19 04:50 +0000). Three
+pieces, no transistor, no new net. R = `tools/t.sh padring padring_runs.py row|col ... --half N` (edges are the centres
+of its edge lines), H = `tools/t.sh padring padring_hole.py X,Y ...`, K = `tools/t.sh padring padring_cls.py`. Views in
+`cache/scratch/padring/`: `s7_clk0.png`; `s7_rect0.png`, `s7_rect1m.png`, `s7_rect1c.png`, `s7_rect1e.png`,
+`s7_rect2.png`; `s7_diag0.png`, `s7_diag_sw.png`, `s7_diag_ne.png`, `s7_diag_vssne.png`, `s7_diag_vssne4.png`;
+`s7_rail0.png`; overlays `o7_clk.png`, `o7_rect.png`, `o7_diag.png`.
+
+### Piece `clkw`: CLK's node wire
+
+`trace/clock.txt` had it as six uncertain items (two `?M`, a `?P`, two `?C`, a `?M`), drawn from a low-zoom view about
+15 px west of the features. They are removed there (a commit of its own) and the wire is drawn here to measure, the
+build of E's (run 2):
+
+- **The arm**: metal y 19047.5-19070.5 (R col 14300 19020 19140 --half 3: lines 19045-19050 and 19068-19073) from
+  x 14162 (R row 19059 14150 14500: line 14160-14164; `follow.py 14300 19059 W` ends (14168,19061)) east to the pad at
+  x 14472. **It is one metal with the node's** (`inprot`'s `M 13873,19074:14254,19124`) over x 14165-14254: R col
+  14175|14195|14210|14240|14252 19035 19130 show one line of 4-6 px at y 19067-19071 between them (where the metal
+  steps off the band's south edge) and the clean shot protected (cream) from y 19072 to y 19123; E's joint reads the
+  same (R col 15944, col 15959). No contact of the arm on the plate's band below it: H 14180,19059 14200,19059
+  14220,19059 14240,19059: none in any shot.
+- **Contact (14455,19059)**: H: bright centre in a ring in both metal shots (67 and 73 px) and the clean shot's hole
+  (139 px, 162/174/105).
+- **The poly**: x 14426-14471 (R row 18920 and row 19015 14390 14500: lines 14423-14430 and 14467-14475), from y 18845
+  (R col 14432 18820 18960: line 18845-18853) to y 19074 (R col 14455: the pad's ring to y 19080). Under the VSS rail
+  (y 18948-18994) no contact: H 14448,18970 finds no ring (one bright patch of 1,552 px: the whole crossing) and no
+  hole; the clean shot is poly under metal there (217/161/118).
+- **Contact (14455,18860)**: H: 90 and 106 px in the metal shots, hole 121 px (137/154/89).
+- **The metal north**: x 14446.5-14468.5 (R row 18700 and row 18640 14400 14500), from the pad to `inrow`'s `M
+  14460,18522 y18600 w=22`; `follow.py 14458 18800 N` runs to `inrow`'s contact (14453,18530). Its "contact candidate"
+  (14457,18640) is debris on chip 1 (`px.py col 14457 18610 18670 4`: chip 1's metal shot 82/63/61 at y 18622-18626,
+  chip 2's 214-225, the clean shot pink throughout; H: none).
+- **Run 6's stub is a branch of this poly**: R row 18881 14380 14480 has poly from the stub through to x 14444 with no
+  line at the column's west edge (the control, row 18905, has the line at x 14423-14429). The stub is drawn 7 px on, to
+  x 14432, to reach the column where it now stands.
+
+`@alias clk clk_p` moves from `trace/clock.txt` to this file with the wire.
+
+### Piece `rect`: the four diffusion rectangles of the RS and CS groups
+
+`inrow` draws for its R/W group a tap on `rw_b` and on `rw_c`, each with a metal to "a large plain diffusion rectangle
+(added capacitance, presumably a delay)"; its RS and CS groups are copies of the group cell, and their taps and
+rectangles were in no file. Each of the four is: a poly tap box below the group's `_b` or `_c` bar (y 18502-18523), a
+contact, a metal along y 18548-18570 west to a contact on a diffusion tab, and the tab's rectangle.
+
+| Net | Tap box (poly) | Tap contact | Metal, x | Tab contact | Tab (diffusion), x | Rectangle, x |
+|---|---|---|---|---|---|---|
+| `rs_b` | 15479-15517 | (15495,18534) | 15412-15508 | (15430,18557) | 15410-15461 | 15348.5-15478 |
+| `rs_c` | 15674-15712 | (15690,18534) | 15566-15703 | (15582,18556) | 15564-15615 | 15522-15651 |
+| `cs_b` | 16148-16187 | (16167,18535) | 16063-16177 | (16080,18556) | 16061-16111 | 15998.5-16128 |
+| `cs_c` | 16350-16385 | (16362,18535) | 16281-16375 | (16297,18556) | 16280-16327 | 16280.5-16410 |
+
+- **Rectangles**: y 18580.5-18796 (R col 15380|15600|16040|16340 18550 18820 --half 3: lines 18577-18584 and
+  18792-18800), x from R row 18780 and row 18590 (15320 15680; 15970 16440). Open diffusion: green in the clean shot
+  between the crossing metals, cream under them. (`inrow`'s R/W pair lies 21 px lower, y 18602-18817: R col 14760.)
+- **Each tab is one diffusion with its rectangle.** The rectangle's own top edge is one dark line at the same place in
+  all four shots (`px.py col 15380 18562 18596 2 metal,metal1,acid,acid1b`: y 18576-18584, the clean shot 46/27/35).
+  On a tab's column (`px.py col 15442 ...`) the metal shots and chip 2's stripped shot have a line 4 px further north,
+  y 18574-18578 (the south edge of the pad's metal and its ghost), and the clean shot a weaker bar 8 px further south,
+  y 18582-18586 (86/45/46: the bar at the edge of the pad's protected margin): a line at a different place in each
+  shot, the guide's trap 32. R col 15442|15596|16100|16318 18515 18610 in both chips: one line y 18567/73-18578, plain
+  from y 18577/79. The tabs' side outlines run into the rectangles' top outline (`s7_rect1m.png`, `s7_rect2.png`).
+- **Contacts on the tabs** (H --r 22): bright centres of 186-267 px in rings in both metal shots, pits in the clean
+  shot. **Tap contacts**: 85-136 px in both metal shots and the clean shot's hole (126-150 px) at each.
+- **Tap boxes**: K row 18535 and K col through each: salmon and cream (poly where metal was above) from the bar into
+  the box with no dark line between; the box ends at y 18549. Each lies under its own bar (`inrow`'s cell `ingrp`: `_b`
+  x 14861-14992, `_c` x 15013-15144, plus 628 for RS and 1,256 for CS).
+- **Metals**: R row 18557 (15390 15730; 16040 16400) for their ends, R col 15480|15650|16140|16345 18525 18585 for
+  y 18548-18570. The pads over the tabs are drawn to the tabs' size (their rings hide their north edges).
+- **The thin metals that cross the rectangles have no contact on them** (`trunks`' y 18610-18628 and y 18650-18672,
+  RS's node wire y 18698-18722, CS's y 18741-18764): R row 18623|18710 15335 15665 and row 18623|18667|18710|18753
+  15985 16425 --half 3 have only the rectangles' edge lines (3-7 px) along each metal.
+
+### Piece `diag`: two 45 degree supply metals west of the input row
+
+Review round 8's observation, and `busb`'s port "the VCC band ... runs on east of the region". Both are plain metal.
+
+- **VCC**: `busb`'s band (`M 13045,18517:13300,18665`) runs on east to x 13325 along its top edge and x 13372 along
+  its bottom edge, and from there north-east, 137 px wide, into the west end of `inrow`'s band (`M
+  13690,18130:17420,18258`). Edges x + y = 31842.5 and 32037: R row 18280|18340|18400|18460 13150 13950 give the
+  north-west edge at x 13562.5, 13502.5, 13442, 13382; R row 18340|18400|18460|18520|18580|18640 the south-east edge at
+  x 13696.5, 13637, 13577, 13517.5, 13455.5, 13397. The north-west edge meets the band's top edge (y 18126) at x 13716
+  (R col 13700 and col 13730 18100 18180); the east side is a vertical edge x 13732 from y 18305 up to the band's foot
+  (R row 18290 13540 13780: metal to x 13730, open poly beyond; R col 13720 18100 18360: metal y 18130-18312 with no
+  line). `s7_diag_sw.png`, `s7_diag_ne.png` (both chips).
+- **VSS**: `clock`'s rail (`M 11160,18795:13380,18848`) runs on north-east, 53 px wide, into the west end of
+  `inrow`'s rail (`M 13707,18381:17480,18431`). Edges x + y = 32129.5 and 32205: R row
+  18460|18500|18540|18580|18640|18700|18740 give the north-west edge at x 13669.5, 13629.5, 13589, 13549.5, 13490.5,
+  13429.5, 13389.5, and rows 18470|18500|18540|18580 the south-east edge at x 13734, 13706, 13665.5, 13626. At the
+  rail the north-west edge runs into the rail's west end (R row 18425|18445 13640 13800: x 13703.5, 13683.5; R col
+  13712 18360 18480: metal from y 18386 with no line), and the rail has a tab there down to y 18456 over x 13734-13790
+  (R col 13745|13765|13785 18370 18480; R row 18440 13690 13830), over gate 0's ground contact; the tab is drawn with
+  the diagonal. `s7_diag_vssne.png`, `s7_diag_vssne4.png`.
+- **Nothing crosses the VCC one, and neither has a contact on it**: `tools/padring_diag.py 13340,18600 13690,18250
+  -55,-35,-15,0,15,35,55` (seven lengthwise cuts, both chips' metal shots): no stretch dark in both chips on any cut;
+  the blobs on it lie at different places on the two dies (`s7_diag_sw.png`). `tools/padring_diag.py 13390,18776
+  13715,18451 -18,-9,0,9,18`: one line on all five cuts in both chips, y 18761, the north edge of `trunks`' poly row
+  of `rst_ck` (y 18762-18784), which passes under the metal (the cuts' own control); and one spot dark in both chips
+  on one cut, (13697,18456), 8-10 px: H: no ring and no hole; chip 1 is marked all round it (`s7_diag_vssne4.png`);
+  read as debris (Ambiguity 35).
+- The VSS diagonal's south-east edge passes the corner (13572,18623) of run 6's VCC diffusion, 10 px over it as
+  drawn, with no contact (round 8 looked there).
+
+### `pads_in_top`'s two rails: read, nothing to draw
+
+Not done item 5. R row 1860 6800 8300 and row 2030 6200 8300 --half 3; R col 6965, col 7930; `s7_rail0.png`.
+
+- The ground rail (`M 6950,1834:8050,1886`): metal y 1832-1886.5, from a free west end at x 6947 to x 8036, where it
+  turns south as the metal x 7982-8037 that `trace/amrs.txt` draws into its plane (`M 7987,1870:8033,2200`; R col
+  8008 1800 2700: metal without a break from the rail to the plane). It is on VSS by drawn metal.
+- The supply rail (`M 6300,2004:7945,2052`): metal y 2006-2061, east end free at x 7943.5 (R row 2028 7900 7990: line
+  7940-7947, bare ground to the ground rail's leg at x 7982). Its west end is run 6's strip. Drawn 9 px narrow on its
+  south side (geometry only; `pads_in_top`'s).
+
 ## Logic
 
 Traced (extraction: `tools/t.sh padring netlist.py`, 3 nets, 2 transistors, 0 errors, 0 warnings):
@@ -841,6 +958,22 @@ transistor below; nothing else.
 
 **No merged gate equation changes.** `clk_n` gains one gate; no two named nets are joined.
 
+### Run 7
+
+Extraction `tools/t.sh padring netlist.py`: 138 nets, 324 transistors, 0 errors, 0 warnings; the whole trace 2537 nets,
+5356 transistors, 0 errors, 0 warnings, as before. `tools/sameconn.py 2b4f189` (every trace file, and the package
+alone): `connections identical`: no net's names and no transistor change. What changes is what the drawing rests on:
+
+- `clk`: the pin's node reaches the CLK buffer's gates through firm items (697 uncertain items in the whole trace,
+  703 before). `clk_n` = NOT `clk` and `clk_w_n` = NOT `clk` were firm by `tools/unsure.py --equations` already (the
+  names met through the alias) and are so still.
+- `rs_b`, `rs_c`, `cs_b`, `cs_c`: each gains a diffusion rectangle of 129 x 215 px to the substrate, as `rw_b` and
+  `rw_c` have in `inrow`. **Believed, not traced**: added capacitance, a delay in each input chain (`inrow`'s reading).
+  The CLK and E buffers have none.
+- `vcc`: `busb`'s band and `inrow`'s band are one drawn metal; `vss`: `clock`'s rail and `inrow`'s rail likewise. By
+  drawn metal alone (`tools/amr_supply.py --list vss|vcc`): `vss` 34 pieces before, 33 now, the largest holding 311
+  of the labels; `vcc` 31 before, 30 now, the largest 235 labels.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -900,6 +1033,14 @@ at x 9800 and run 5's two (the ring at y 2150, the top band at x 17700): all dra
 (17200,6672), and the ring's line at `amrs`'s plane east of x 9800 meets `amr`'s port (9472,690) as run 1's three do
 (`pads_out`, `pads_in_top`, `dpad`, `inrow` and `amrs` have no ports files). `tools/openports.py --prefix padring`: no
 open end.
+
+Run 7 (`ports.d/padring.txt`, 9 lines added, 1 reworded): `clk` (M, (14458,18600), `out`), where CLK's node wire
+ends on `inrow`'s metal; the four tap boxes where they hang from `inrow`'s bars (`rs_b`, `rs_c`, `cs_b`, `cs_c`, P,
+y 18523, `in`); the VCC diagonal at `busb`'s band (13300,18517-18665) and at `inrow`'s band (13690-13732,18130-18258);
+the VSS diagonal at `clock`'s rail (13380,18795-18848) and at `inrow`'s rail (13707-13790,18395-18431).
+`tools/ports.py --prefix padring`: 13 meetings; new: the VCC diagonal meets `busb`'s port "the VCC band ... runs on
+east" at (13300,18517-18665), names agreeing (`inrow` and `clock` have no ports files). `tools/openports.py --prefix
+padring`: no open end.
 
 ## Ambiguities
 
@@ -1008,8 +1149,24 @@ Run 6:
 30. **The arm's join to `inrow`'s pad poly** (x 14381-14405, y 18546-18567) is read in the clean shot alone (solid
     salmon with one outline; review round 8): in chip 2's two shots the edge line of `clk_n`'s metal lies along it.
     Row 18559 has poly unbroken from the stem to x 14400 in all four shots.
-31. **The stub's net** is `clk` only through `clock`'s uncertain column (`?P 14412,18845:14452,19065`); it carries no
-    label of its own and joins nothing else.
+31. **The stub's net** was `clk` only through `clock`'s uncertain column (`?P 14412,18845:14452,19065`). Corrected
+    2026-12-19 (run 7): the column is drawn here firm (piece `clkw`) and the stub's join to it is measured (R row
+    18881); the stub is on `clk` without an uncertain item.
+32. **A tab's join to its rectangle** (piece `rect`) rests on the edge lines: no line at the rectangle's top edge on a
+    tab's columns in either metal shot. The clean shot has a bar there 8 px south of where the rectangle's edge is
+    (read as the bar at the edge of the pad's protected margin), and the line y 18574-18578 in chip 2's two shots is
+    read as the pad metal's edge and its ghost. A tab cut off from its rectangle would leave the rectangle on nothing.
+33. **The metal pads over the four tabs** are drawn to the tabs' size; their north edges are not measured (the
+    contacts' rings are dark to the tabs' top edges).
+34. **Features wholly under the VCC diagonal**: the clean shot shows interference colours only (as Ambiguities 18, 24,
+    29); the lengthwise cuts are 15-20 px apart, so a contact between two cuts without a line across could hide.
+35. **The spot (13697,18456) on the VSS diagonal**, 8-10 px, dark in both metal shots, 17 px inside the north-west
+    edge where the diagonal runs into the rail: no ring, no bright centre, no hole in the clean shot, and field under
+    it; chip 1's metal is marked all round it. Read as debris on both dies; a contact there would land on field.
+36. **Other files' pieces a few pixels off, seen in run 7** (geometry only, not changed): `inrow`'s VCC band is drawn
+    to y 18258 where its metal runs to y 18277 at x 13760 (R col 13760 18100 18300); its VSS rail has a tab at gate 0
+    (x 13734-13790, to y 18456) that it does not draw (drawn here with the diagonal); `busb`'s band ends at x 13300
+    where the metal runs on (drawn here); `clock`'s rail ends at x 13380 likewise.
 
 ## Review
 
@@ -1270,41 +1427,35 @@ Round 8: no findings that change a connection.
 
 ## Not done
 
-Both supplies' rings are drawn and all pads. What is left in the package's bands:
+Both supplies' rings are drawn and all pads and node wires. What is left in the package's bands:
 
-1. **CLK's node wire** is `trace/clock.txt`'s, still six uncertain items (`?M 14200,19040:14452,19062`, `?M
-   14200,19040:14225,19100`, `?C 14440,19051`, `?P 14412,18845:14452,19065`, `?C 14440,18858`, `?M
-   14438,18600:14462,18872`). Both contacts pass the test here (holes at (14455,19059), (14455,18860)) and the
-   metal runs x 14168-14460 along y 19059: they can be redrawn to measure and made firm.
-2. **The poly row under the rail's corner** (y 18940-18958, x 17590-17830) and the two metals of `trunks` that
+1. **The poly row under the rail's corner** (y 18940-18958, x 17590-17830) and the two metals of `trunks` that
    cross the RS and CS gate polys (y 18610-18628, y 18650-18672): theirs, not followed here.
-3. **Four diffusion rectangles with tabs, contacts and tap metals in no trace file**, x 15349-15479, 15522-15653,
-   16001-16131, 16279-16409, y 18570-18790 (`inrow`'s region; `inrow` draws two plain ones like them at x 14700-15002).
-4. **The VSS band at the core's foot between x 2607 and x 2845** (y 18773-18826), where it runs into the foot of
+2. **The VSS band at the core's foot between x 2607 and x 2845** (y 18773-18826), where it runs into the foot of
    `mal`'s VSS rail: not drawn, because `mal`'s copy m13 of `ral`'s cell draws its VCC rail piece 60 px too long
    (`trace/mal.txt:20`: metal 2788-2836 down to y 18793; the VCC band's south edge is y 18733). The rails want taking
    out of `ral`'s cell, or the cell a short variant for that copy; then `M 2607,18773:2850,18826` joins the band to
    the rail. And `mal`'s VSS rail above y 18337 (separate copies' pieces) is not followed to a ring.
-5. **The two buffer rails of `pads_in_top`** ("extent approximate"): the supply rail's west end is met by run 6's strip
-   (its metal is y 2006-2061 there); its east end and the ground rail's two ends are not read.
-6. **The die edge's stripes** (y 110-277 along the top, x 103-277 down the west side, y 20716-20860 along the bottom,
+3. **The die edge's stripes** (y 110-277 along the top, x 103-277 down the west side, y 20716-20860 along the bottom,
    x 19530-19690 up the east side; Ambiguities 12, 17, 21): not read. A dark line across the top ring's metal at
    y 272-277 is its drawn north edge.
-7. **The alignment marks**, at 745-930 x 808-995, at 745-933 x 20030-20250 and at 18859-19067 x 20063-20249 (a
+4. **The alignment marks**, at 745-930 x 808-995, at 745-933 x 20030-20250 and at 18859-19067 x 20063-20249 (a
    nested L in several layers, joined to nothing): not drawn.
-8. **Two thin metals that cross `bl0_w14308`'s row**, x 2361-2383 and x 2404-2427, in no trace file at y 14600-14740
+5. **Two thin metals that cross `bl0_w14308`'s row**, x 2361-2383 and x 2404-2427, in no trace file at y 14600-14740
    (`tools/follow.py 2372 14650 N|S`: y 13088 to 15070; `2415 14650 N|S`: y 13742 to 15314): wiring along the left
    array's west edge (`larr`'s or `mal`'s), not this package's.
-9. **`dpad`'s ground strips are drawn short of the ring and narrower than their metal** (C to x 19150, 47 px high;
+6. **`dpad`'s ground strips are drawn short of the ring and narrower than their metal** (C to x 19150, 47 px high;
    I' to x 19090, 50 px high): joined by this file's necks; the cell could draw them to x 19185 at 60 and 78 px.
-10. **Two diagonal supply metals north-west of the VCC diffusion**, in no trace file (review round 8,
-    `cache/scratch/padring/review-8/c9_diag.png`): the run of `clock`'s VSS rail north-east from about (13380,18820)
-    to about (13720,18400), whose edge reaches the diffusion's corner (13572,18623) with no contact, and the run of
-    `busb`'s VCC band from about (13300,18510-18660) north-east to about (13800,18250). They leave the band's region
-    north of y 18550 (`busc`'s).
-11. **The top band's other contents** are other packages': the die marking (11150-14700 x 2150-3050) and the test
-    structures (15000-17500 x 2400-3600) are `teststr`'s; `tlb`'s band west of x 7240.
+7. **Three uncertain supply items of `trace/clock.txt`** (`?C 12465,19945`, `?M 12300,19932:12640,19990`, `?M
+   12650,19150:12900,19420`) stand where run 4 drew the band, a strip's foot and its contact firm: they can go, with
+   the two `vcc` labels that sit on them moved onto `clock`'s own strips (`clock`'s file; not done here because the
+   file must still extract by itself).
+8. **The top band's other contents** are other packages': the die marking (11150-14700 x 2150-3050) and the test
+   structures (15000-17500 x 2400-3600) are `teststr`'s; `tlb`'s band west of x 7240.
 
-What to take next: item 1 (a re-read of six uncertain items of `clock`, at this package's CLK cell; run 6's poly
-stub hangs on one of them) with items 3, 5 and 10 as one batch of small pieces; then items 6 and 7, which need a decision on whether the die edge's stripes and the
-marks are drawn at all (they join nothing).
+Done in run 7 and no longer here: CLK's node wire, the four rectangles x 15349-16410, the two diagonal supply metals,
+`pads_in_top`'s rail ends (read: as drawn but for 9 px of width).
+
+What to take next: items 3 and 4, which need a decision on whether the die edge's stripes and the marks are drawn at
+all (they join nothing); item 2 once `mal`'s rail piece is corrected. Nothing else in the bands is known to be undrawn:
+the package is done but for these.
