@@ -31,7 +31,7 @@
 7085,14465:7550,14540   route  foot rows y 14480, y 14524 | poly rows from the pads east toward the bus of the bottom-centre logic
 6215,6350:7225,8820     route  rcs_mv out of the top-left logic | the poly column x 6237 south under ten metals to a pad (6232,6911), a metal east along y 6913 and south on x 7208, a poly hop under the staircase metals
 7325,6400:7545,8820     route  tc2_r5718 from the top-centre logic | one metal south (x 7533, x 7511, west along y 7453, x 7360) to a pad, a poly hop under the staircase metals
-7405,8845:7595,8882     route  third line's row from under column 0's rail | a poly row y 8863 from the east (under the wide rail, uncertain there) to the pad (7423,8863)
+7405,8845:7595,8882     route  cursor match (active low) from under column 0's rail | cur_eq_q_n: a poly row y 8863 from the cursor match latch in the east, under the wide ground rail (one poly), to the pad (7423,8863) and its track down the field
 6265,10400:6660,14500   route  latch D's data and two more lines: bundle lines 11-13 | lc1_w7780, r8_b7_q, r8_b6_q: three more lines of the staircase bundle inside rcs_e4's (arms y 11923-12010 and y 12813-12899), onto the pads of the rows y 14480, 14437, 14393
 6350,14380:7550,14495   route  foot rows y 14393, 14437 and y 14480's west part | poly rows from the three lines' pads east: two toward the bus of the bottom-centre logic, the third to a pad (7057,14480)
 7045,14465:7180,15235   route  latch D's data out of the field | from the pad (7057,14480) a metal south (x 7058, jog y 14588, x 7100) to a pad (7100,15175) and a poly row y 15218 east
@@ -69,3 +69,4 @@
 3975,6400:11720,6620      route  the select of the top-left selector, from a node south of R3's comparator | r3_hi_zero: 7,700 px by three poly rows and two metals (the third line of the central datapath's channel 2), from a buried contact on a diffusion band at the foot of R3's comparator west to the pad whose metal climbs into the top-left logic
 7400,6790:8005,6858       route  an input of the gate cluster beside R14's row, poly row through the knot | rst_b (busl wire y6805): row y 6802, one step down at x 7861, row y 6845 to the pad whose metal goes south
 7790,6836:11062,7222      route  the counters' pass-gate line rst_cnt, from the west | rst_cnt: round a pad in a U, through the central datapath's channel 2 on y 6845, south on x 11050 and onto the band above the counters
+7548,8455:7602,8875      power  VSS rail west of column 0, two stretches | the wide ground rail x 7552-7598 between the pieces that the gate above and the datapath's column 0 hang on, and its south end over the cursor match line; no contact

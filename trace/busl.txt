@@ -395,7 +395,7 @@ P 7556,12962 x7606 w=22
 P 7540,12951:7576,13000               # the pad; the row enters at its top right
 C 7556,12983 s=24x24
 M 7556,12979 y13899 w=14
-?M 7556,13895 y13953 w=14             # over the box: dark for 51 px in both metal shots
+M 7556,13895 y13953 w=14              # over cdp4_rst's box, no contact: body dark for 51 px in both metal shots, both edge lines run on (run 20, piece r10; was ?M)
 M 7556,13949 y13982 x7448 y14060 w=14
 N P 7590,12962 cdp4_ld
 N M 7448,14020 bc1_ld_a
@@ -748,7 +748,7 @@ N M 7078,11000 tc2_r5718
 N P 7300,14524 tc2_r5718
 # fe: cur_eq_q_n
 P 7550,8863 x7423 w=22                # the row from the wide rail's west edge to the pad
-?P 7592,8863 x7550 w=22               # under the wide rail (x 7550 on): Ambiguity 17; kept 8 px short of cdp3's ?P (Ambiguity 18)
+P 7592,8863 x7550 w=22                # under the wide rail (x 7550 on) to cdp3's row: one poly (run 20, piece r17; was ?P, Ambiguity 17)
 P 7406,8845:7442,8882                 # the pad
 C 7423,8863 s=24x24
 M 7425,8862 x7385 7122,9125 y13594 x7058 y14267 x7100 y14396 x7144 y14479 w=14
@@ -1319,3 +1319,15 @@ P 7400,6802 x7862 y6847 x7975 w=20
 # wl, mra and ral join to rst_cnt (the contact (11392,7210), the line x 12902).
 P 7790,6847 x7818 y6888 x8080 y6845 x11050 y7211 x11060 w=18
 N P 9500,6845 rst_cnt
+
+# Run 20, piece vs1: the VSS rail west of the central datapath's column 0 (x 7552-7598), the two
+# stretches of it that no package drew. Wide metal, no contact (the ground beneath is field in the
+# clean shot; the marks on the metal differ between the two chips). North: from eof's piece
+# (`M 7575,7855 y8460 w=46`) to cdp3's (`M 7598,8640 y8800 w=92`); at y 8553 the metal widens east
+# into cdp3's rail x 7600-7646. South: from cdp3's piece to the rail's south end at y 8872, which
+# lies on the south edge of cur_eq_q_n's poly row (the row passes under it, no contact); east of
+# x 7600 the metal goes on south as cdp3's rail.
+M 7575,8455 y8645 w=46
+M 7576,8795 y8872 w=48
+N M 7575,8550 vss
+N M 7576,8830 vss
