@@ -1037,6 +1037,33 @@ Findings, none of which changes a connection; all confirmed by the tracer and fi
 
 Round 7: no findings that change a connection.
 
+**Round 8, full review of a batch of five pieces** (2026-12-19 10:18 +0000; commit 75d2f2cc; images
+`cache/scratch/larr/review-8/`, 17 files; one fresh reviewer on Fable): the source lines of m10, m11 and m12;
+the source line of m13 with line H below row s13; the carry band below s13. Told to suspect: m13's one-track
+step at x 2864-2890 (one poly, or two rows passing; a column of `bl0` there); the upper row under the end of
+rail A; the third copy of line H, drawn by shifting the master (the west buried contact, the strip under
+rails A and B, the stem and the box under rail E: a buried contact, field before H3's poly, or a contact of
+rail E); H3 from x 3355 to x 4101 under the crossing metals near their ends; the long columns of m11 and m12
+(breaks, contacts, `bl0`'s columns, whether they join H1) and the 8 px interruptions on m12's; the four
+corners and the rows' west ends under the trunk; the carry band's end against the stem and its foot. Checked:
+each corner, row and column of m10-m12 as one poly at 3.1-3.5x in three shots, pink west of x 2520 on every
+row's y as on a control row, poly right across under both rails and the thin metal x 2690 with no hole, the
+columns x 2864-2887 open poly ending as L corners into H1 with field west and south and nothing of `bl0` or
+`mal` there, m12's column unbroken in both metal shots at y 17552-17618; the step as one Z-shaped outline in
+four shots at 5.5x, the upper row under rail A with no hole (a purple spot at (2982,18107) is in chip 1's
+metal shot only); the copy of line H in place (row 18091 against the master's sample for sample; the strip
+uncrossed; stem and box one diffusion; no light stripe in the band between box and H3 in any of four shots at
+1 px, where the band-end/stem junction has one in three; the box solid against rail E's contacts at
+(3328,18012) and (3326,17704); H3 without hole, ring, break or branch, dim spots at (3508,18118) and
+(3853,18109) without a hole); the contact (3096,18122), the band and its foot, which ends over field at
+y 18136-18142 (a dark line at x 3294 south of it is in the clean shot only), band and stem two nets; the
+extraction with `mal`, `bl0`, `eof`, `bl1`, `cdp3` loaded (0 errors, no transistor in the pieces' regions,
+the four equations as claimed). Not checked: the overlap of poly and diffusion inside the two buried-contact
+boxes (not visible); the crossings under the wide rails in chip 2's stripped shot (fringes: they rest on the
+clean shot and both metal shots); `eof`'s side east of x 4101.
+
+Round 8: no findings.
+
 ## Not done
 
 Take next, in this order:
