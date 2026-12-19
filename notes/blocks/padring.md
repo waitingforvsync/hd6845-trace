@@ -489,7 +489,7 @@ a 30 px sliver of the upper one (`M 2770,18520:4780,18550`) and nobody the lower
 
 ## The bottom band east of x 12900 and the east side (run 5)
 
-Region x 12900-19838, y 18550-21025 and x 17700-19838, y 2100-18900 (2026-12-19 03:10 +0000). Two wiring pieces, metal
+Region x 12900-19838, y 18550-21025 and x 17700-19838, y 2100-18900 (2026-12-19 03:06 +0000). Two wiring pieces, metal
 only. Edges are the centres of edge lines from `tools/t.sh padring padring_runs.py row|col ... --half 3`. **Chip 2's
 metal shot is stained brown at the die's bottom-right corner** (east of about x 17900 along the bottom, south of
 about y 19300 on the east side: metal reads 105-150/50-100/12-35 there), so the cuts there are chip 1's (`--shot
@@ -518,10 +518,13 @@ are run 4's: one metal (`tools/padring_xlines.py`), and what joins it (a cut 12-
 - **What joins the bottom's north edge**: nothing east of x 12900. `row 20352 12900 19175 --shot metal1` (29 px north
   of the edge): no metal; eleven dark blobs of 7-61 px on chip 1 where chip 2 has bare ground (151-156/129-134/81-85;
   the one at x 18519-18543 lies in chip 2's stain and is a speck of 25 px). The five pads CLK, R/W, E, RS, CS and the
-  alignment mark stand clear of it (`s5_m0.png`, `s5_corner.png`).
+  alignment mark (18859-19067 x 20063-20249) stand clear of it (`s5_m0.png`, `s5_corner.png`).
 - **What joins the east side's west edge**: twenty metals on `col 19166 3360 20372 --shot metal1` (14 px west of the
-  edge), two ground strips of each driver, and nothing else (nothing south of y 18866, nothing on `col 19300 2150
-  3346` north of the step):
+  edge), two ground strips of each driver, and nothing else (nothing on `col 19300 2150 3346` north of the step).
+  South of about y 19200 that cut lies on chip 1's widened edge line (x 19164-19182) and tests nothing (review round
+  7); there the cuts are `col 19150 18840 20372 --shot metal1` and `col 19135 18840 20372 --shot metal1`: bare ground
+  in chip 1 (140-144/114-117/74-76) and plain in chip 2's stripped shot from y 18857 to y 20364, with three specks of
+  5-8 px:
 
   | Driver | Strip (y at x 19166) | Strip | Drawn by |
   |---|---|---|---|
@@ -545,8 +548,11 @@ are run 4's: one metal (`tools/padring_xlines.py`), and what joins it (a cut 12-
   that cut (C 65-67 px, I' 77-79 px, against `dpad`'s 47 and 50 px). D3's strip I' has a pit on its north half
   in each chip at different rows (`col 19166|19120 12340 12460`: chip 2 dark at y 12368-12378 where chip 1 is metal,
   chip 1 at y 12379-12387 and 12408-12419 where chip 2 is metal).
-- Under it: the clean shot has only interference colours (`c5_ringb.png`, `c5_ringe.png`); a blot on chip 1 at
-  (19170-19330, 10100-10650), where chip 2's two shots are plain (`px.py col 19230 10050 10700 50 metal,acid,acid1b`).
+- Under it: the clean shot has only interference colours (`c5_ringb.png`, `c5_ringe.png`); a blot on chip 1's clean
+  shot at about (19054-19680, 10017-10645), over the ring's whole width and D2's strip C where it joins (its extent
+  corrected in review round 7: it was given as 19170-19330 x 10100-10650, the part inside one strip of the view),
+  where chip 2's two shots are plain (`px.py col 19230 10050 10700 50 metal,acid,acid1b`, `px.py row 10300 18980 19680
+  50 metal,acid,acid1b`).
 - Outside it: stripes x 19530-19600 and y 20716-20860 with the die edge's lines (Ambiguities 12, 17, 21). Not drawn.
 - It runs on north of y 2150 at x 19315-19528 (`row 2160`: the same edges): a port.
 
@@ -797,8 +803,8 @@ Run 5:
     `dpad`'s end and the ring; `dpad`'s own pieces are narrower (47 and 50 px) and are not changed here. Geometry
     only: the strips are VSS at both ends.
 24. **Features wholly under the ring or the band**: as Ambiguity 18 (the clean shot at 0.38-0.55x; a feature under
-    about 25 px across could hide; chip 1's blot at (19170-19330, 10100-10650) is read in chip 2's shots at 50 px
-    steps only).
+    about 25 px across could hide; under chip 1's blot at about (19054-19680, 10017-10645) the reading is chip 2's two
+    shots alone, and its stripped shot has fringes under the ring).
 
 ## Review
 
@@ -972,6 +978,49 @@ tools/sameconn.py 7c2e7c2c`: connections identical.
 
 Round 6: no findings that change a connection.
 
+### Round 7: full review of run 5's batch (2026-12-19 03:25 +0000)
+
+One fresh reviewer (Claude Fable 5.2; commit 6d96d590; images `cache/scratch/padring/review-7/`, 27 used). Covered:
+the two wiring pieces `ringe` and `vccn`. Told to suspect: the bottom-right corner, read in chip 1 alone (one metal
+round it, nothing joining from the pads' side, nothing under it); a break, a slot or a second net among the pits and
+blobs of 24,000 px of wide metal; the step at (19180-19315, 3352) and the ring's four edges; the sixteen necks (each
+strip continuous to the ring at every pad, no neck over another net) and a twenty-first thing joining the west edge;
+the band's corner with the top band, its joins to `bustop`'s piece at y 4585 and `dpad`'s at y 6000, a contact of
+`rad`'s poly or `dpad`'s poly row to the band, anything else joining or under it.
+
+What it checked and found as drawn: the ring's edges x 19180, x 19528, y 20381, y 20711 and the step on ten further
+cuts; one metal (`padring_xlines.py` across and along in both chips and the clean shot: none outside chip 2's stain
+and the blot; a scan for marks dark in both chips of 22 px or more found nothing under the ring or the band, with
+`rad`'s poly as its control; chip 1's blobs at (18644-18834, 20395-20590) are debris); nothing joins the bottom's
+north edge east of x 12900 (chip 1 and chip 2's stripped shot), and the ring is continuous across x 12900; exactly
+twenty metals on the east side's west edge, nothing north of the step or on the step's north edge (a dark mark at
+(19285-19312, 3170-3235) in both metal shots is dirt: a different shape in each, absent from both stripped shots);
+the twenty T's have no line across at x 19175-19185 on two rows each in both chips (RA3's at 4x, the necks at
+1.6-2.3x with the row cuts), and each neck touches only its own strip; the band's corner, edges and step, one metal
+with `pads_out`'s, `bustop`'s and `dpad`'s pieces; `rad`'s poly under it with no contact in four shots at 3x, `dpad`'s
+poly row likewise at 4x; nothing else joining or under it. The full extraction: 2536 nets, 5355 transistors, 0 errors,
+0 warnings. Not checked: chip 2's metal in the stained corner (continuity there rests on chip 1's metal shot and both
+stripped shots); features under about 22 px wholly beneath the metals; the die edge's stripes (x 19532-19569 reads as
+metal in both chips: Ambiguity 21 stands); the necks' junctions at 4x.
+
+Findings, all three confirmed by the tracer, none changing a connection and none changing the trace:
+
+1. **The alignment mark's place** in the notes (Not done, item 8: 18640-18810 x 20060-20235) was wrong: it is at
+   18859-19067 x 20063-20249 (`padring_runs.py row 20210 18780 19120 --shot metal1`: marks from x 18859 to x 19067;
+   `col 18900 20020 20290`: y 20063 to y 20249), about 110 px clear of both of the ring's edges. A grid misread on
+   `s5_corner.png`. The notes' text; corrected.
+2. **The cut `col 19166 --shot metal1` tests nothing south of about y 19200**: it lies on chip 1's widened edge line
+   (x 19164-19182). Recut by the reviewer and by the tracer at x 19150 and x 19135, y 18840-20372: nothing joins. The
+   conclusion stands; the notes now cite these cuts.
+3. **The blot on chip 1's clean shot** is wider than the notes had it: about (19054-19680, 10017-10645), over the
+   ring's whole width and D2's strip C junction (`px.py row 10300 18980 19680 50 metal,acid,acid1b`: the clean shot
+   9-57 from x 19130 to x 19680, chip 2's metal and stripped shots plain). The notes' text and Ambiguity 24; corrected.
+
+No geometry changed (`git diff 6d96d590 -- trace/padring.txt` is empty). `tools/t.sh padring sameconn.py 6d96d590`:
+connections identical. `.venv/bin/python tools/sameconn.py 6d96d590`: connections identical.
+
+Round 7: no findings that change a connection.
+
 ## Not done
 
 What the five groups leave in their regions:
@@ -995,7 +1044,7 @@ What the five groups leave in their regions:
 6. In the top group: the two buffer rails of `pads_in_top` ("extent approximate").
 7. **The die edge's stripes** (y 110-277 along the top, x 103-277 down the west side, y 20716-20860 along the bottom,
    x 19530-19600 up the east side; Ambiguities 12, 17, 21): not read.
-8. **The alignment marks**, at 745-930 x 808-995, at 745-933 x 20030-20250 and at 18640-18810 x 20060-20235 (a
+8. **The alignment marks**, at 745-930 x 808-995, at 745-933 x 20030-20250 and at 18859-19067 x 20063-20249 (a
    nested L in several layers, joined to nothing): not drawn.
 9. **Two thin metals that cross `bl0_w14308`'s row**, x 2361-2383 and x 2404-2427, in no trace file at y 14600-14740
    (`tools/follow.py 2372 14650 N|S`: y 13088 to 15070; `2415 14650 N|S`: y 13742 to 15314): wiring along the left
