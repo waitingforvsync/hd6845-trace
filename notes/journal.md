@@ -6596,3 +6596,52 @@ Answers the first question under "For the owner" in the entry before this one (T
 Queue row `teststr`, with the test structures and the die marking: drawn last, since as far as read they join nothing and change no
 equation. The run that takes them first reads whether the stripes are separate from the VSS ring all the way round. `padring` now waits
 only on `mal` (continue).
+
+## 2026-12-19 23:26 UTC  Refresh
+
+The twenty-fourth refresh, run by Tom Seddon (a collaborator's session, their main checkout, Claude Opus 5.5;
+coordination, no tracing), the first since 2026-12-17 22:45 UTC. It takes in the 27 handoffs applied at 21:40
+UTC. No one else pushed during the run.
+
+**The lock**: `tools/claim.py take rename` was refused at first ("not on the master list"): it looks for the
+name in backticks, and the master list's `rename` row had it without. The row has them now (d6260619).
+
+Renames, in batches, each checked with `tools/names.py compare` against one snapshot taken before the first
+(98 nets renamed in all, only names changed; 2,518 nets, 5,401 transistors, 0 errors, 0 warnings throughout).
+Old names are under the glossary's Former names.
+
+- Second names on firm pieces: `cnt_bus_b` -> `r4_b0_q`, `cnt_bus_c` -> `r7_b0_q`, `rdp2_t13714` -> `r7_b0_q`, `cdp3_c_wr` -> `wr_r12`, `amr_ob_c2` -> `c4l2`, `cdp1_l4632` -> `c4l2`, `cdp1_l4676` -> `c4l3`, `eof_w14566` -> `tc1_o4020`, `cdp4_ld` -> `bc1_ld_a`, `cdp2_trk_s3` -> `rax_o4`, `cdp2_a_s3_bus` -> `db_b4`, `cdp2_c_s3_bus` -> `db_b4`, `cdp2_trk_s4` -> `rax_o3`, `cdp2_a_s4_bus` -> `db_b3`, `cdp2_c_s4_bus` -> `db_b3`, `cdp2_trk_s5` -> `rax_o2`, `cdp2_a_s5_bus` -> `db_b2`, `cdp2_c_s5_bus` -> `db_b2`, `cdp2_trk_s6` -> `rax_o1`, `cdp2_a_s6_bus` -> `db_b1`, `cdp2_c_s6_bus` -> `db_b1`, `cdp2_trk_s7` -> `rax_o0`, `cdp2_a_s7_bus` -> `db_b0`, `cdp2_c_s7_bus` -> `db_b0`.
+- R10's and R11's bits (the template of cell `cdp2_lat` now takes the whole stem as its tag; each cell checked in the extraction, its write strobe and its data bus line): `lc3_w9299` -> `r10_b5_q`, `lc3_e9756` -> `r10_b6_q`, `cdp2_a_s3_a` -> `r11_b4_a`, `cdp2_a_s4_a` -> `r11_b3_a`, `cdp2_a_s5_a` -> `r11_b2_a`, `cdp2_a_s6_a` -> `r11_b1_a`, `cdp2_a_s7_a` -> `r11_b0_a`, `cdp2_a_c_s1_a` -> `r10_b6_a`, `cdp2_a_c_s2_a` -> `r10_b5_a`, `cdp2_a_c_s3_a` -> `r10_b4_a`, `cdp2_a_c_s4_a` -> `r10_b3_a`, `cdp2_a_c_s5_a` -> `r10_b2_a`, `cdp2_a_c_s6_a` -> `r10_b1_a`, `cdp2_a_c_s7_a` -> `r10_b0_a`, `cdp2_a_s3_n2` -> `r11_b4_n2`, `cdp2_a_s4_n2` -> `r11_b3_n2`, `cdp2_a_s5_n2` -> `r11_b2_n2`, `cdp2_a_s6_n2` -> `r11_b1_n2`, `cdp2_a_s7_n2` -> `r11_b0_n2`, `cdp2_a_c_s1_n2` -> `r10_b6_n2`, `cdp2_a_c_s2_n2` -> `r10_b5_n2`, `cdp2_a_c_s3_n2` -> `r10_b4_n2`, `cdp2_a_c_s4_n2` -> `r10_b3_n2`, `cdp2_a_c_s5_n2` -> `r10_b2_n2`, `cdp2_a_c_s6_n2` -> `r10_b1_n2`, `cdp2_a_c_s7_n2` -> `r10_b0_n2`, `cdp2_a_s3_q` -> `r11_b4_q`, `cdp2_a_s4_q` -> `r11_b3_q`, `cdp2_a_s5_q` -> `r11_b2_q`, `cdp2_a_s6_q` -> `r11_b1_q`, `cdp2_a_s7_q` -> `r11_b0_q`, `cdp2_a_c_s1_q` -> `r10_b6_q`, `cdp2_a_c_s2_q` -> `r10_b5_q`, `cdp2_a_c_s3_q` -> `r10_b4_q`, `cdp2_a_c_s4_q` -> `r10_b3_q`, `cdp2_a_c_s5_q` -> `r10_b2_q`, `cdp2_a_c_s6_q` -> `r10_b1_q`, `cdp2_a_c_s7_q` -> `r10_b0_q`.
+- The memory address counter's bits and control lines (`larr` run 6, `bl1`): `larr_vm1` -> `mac_clr`, `eof_ypd` -> `mac_clr_y`, `larr_vm2` -> `mac_cnt`, `larr_vm3` -> `mac_ld`, `larr_vm5` -> `mac_ck_lo`, `larr_vm6` -> `mac_ck_hi`, `bl1_vm5_n` -> `mac_ck_lo_n`, `bl1_vm5_dly` -> `mac_ck_lo_dly`, `bl1_vm6_n` -> `mac_ck_hi_n`, `bl1_vm6_dly` -> `mac_ck_hi_dly`, `cdp4_bus_s0` -> `mac7`, `cdp4_bus_s1` -> `mac6`, `cdp4_bus_s2` -> `mac5`, `cdp4_bus_s3` -> `mac4`, `cdp4_bus_s4` -> `mac3`, `cdp4_bus_s5` -> `mac2`, `cdp4_bus_s6` -> `mac1`, `cdp4_bus_s7` -> `mac0`, `cdp3_g_c2` -> `mac13`, `cdp3_g_c3` -> `mac12`, `cdp3_g_c4` -> `mac11`, `cdp3_g_c5` -> `mac10`, `cdp3_g_c6` -> `mac9`, `cdp3_g_c7` -> `mac8`, `cdp4_in6_s3` -> `mac11`, `cdp4_in6_s4` -> `mac10`, `cdp4_in6_s5` -> `mac9`, `cdp4_in6_s6` -> `mac8`, `larr_z_s0` -> `eof_wstrap_s0`, `larr_z_s1` -> `eof_wstrap_s1`, `larr_z_s2` -> `eof_wstrap_s2`, `larr_z_s3` -> `eof_wstrap_s3`, `larr_z_s4` -> `eof_wstrap_s4`, `larr_z_s5` -> `eof_wstrap_s5`, `larr_z_s6` -> `eof_wstrap_s6`, `larr_z_s7` -> `eof_wstrap_s7`, `larr_z_s8` -> `eof_wstrap_s8`, `larr_z_s9` -> `eof_wstrap_s9`, `larr_z_s10` -> `eof_wstrap_s10`, `larr_z_s11` -> `eof_wstrap_s11`, `larr_z_s12` -> `eof_wstrap_s12`, `larr_z_s13` -> `eof_wstrap_s13`.
+- The light pen flag and its three latches (`bc3`): `bl0_w17610` -> `lp_flag`, `bc3_w17165` -> `lp_q1`, `bc3_w17299` -> `lp_q1_n`, `bc1_ld_in2` -> `lp_q2`, `bc3_w16430` -> `lp_q2_n`, `bl0_w17687` -> `lp_q3`, `bc1_ld_in1` -> `lp_q3_n`.
+
+**Catch-up for branches in flight**: after merging main, run (pairs: old -> new) `tools/rename.py cnt_bus_b r4_b0_q cnt_bus_c r7_b0_q rdp2_t13714 r7_b0_q cdp3_c_wr wr_r12 amr_ob_c2 c4l2 cdp1_l4632 c4l2 cdp1_l4676 c4l3 eof_w14566 tc1_o4020 cdp4_ld bc1_ld_a cdp2_trk_s3 rax_o4 cdp2_a_s3_bus db_b4 cdp2_c_s3_bus db_b4 cdp2_trk_s4 rax_o3 cdp2_a_s4_bus db_b3 cdp2_c_s4_bus db_b3 cdp2_trk_s5 rax_o2 cdp2_a_s5_bus db_b2 cdp2_c_s5_bus db_b2 cdp2_trk_s6 rax_o1 cdp2_a_s6_bus db_b1 cdp2_c_s6_bus db_b1 cdp2_trk_s7 rax_o0 cdp2_a_s7_bus db_b0 cdp2_c_s7_bus db_b0 lc3_w9299 r10_b5_q lc3_e9756 r10_b6_q cdp2_a_s3_a r11_b4_a cdp2_a_s4_a r11_b3_a cdp2_a_s5_a r11_b2_a cdp2_a_s6_a r11_b1_a cdp2_a_s7_a r11_b0_a cdp2_a_c_s1_a r10_b6_a cdp2_a_c_s2_a r10_b5_a cdp2_a_c_s3_a r10_b4_a cdp2_a_c_s4_a r10_b3_a cdp2_a_c_s5_a r10_b2_a cdp2_a_c_s6_a r10_b1_a cdp2_a_c_s7_a r10_b0_a cdp2_a_s3_n2 r11_b4_n2 cdp2_a_s4_n2 r11_b3_n2 cdp2_a_s5_n2 r11_b2_n2 cdp2_a_s6_n2 r11_b1_n2 cdp2_a_s7_n2 r11_b0_n2 cdp2_a_c_s1_n2 r10_b6_n2 cdp2_a_c_s2_n2 r10_b5_n2 cdp2_a_c_s3_n2 r10_b4_n2 cdp2_a_c_s4_n2 r10_b3_n2 cdp2_a_c_s5_n2 r10_b2_n2 cdp2_a_c_s6_n2 r10_b1_n2 cdp2_a_c_s7_n2 r10_b0_n2 cdp2_a_s3_q r11_b4_q cdp2_a_s4_q r11_b3_q cdp2_a_s5_q r11_b2_q cdp2_a_s6_q r11_b1_q cdp2_a_s7_q r11_b0_q cdp2_a_c_s1_q r10_b6_q cdp2_a_c_s2_q r10_b5_q cdp2_a_c_s3_q r10_b4_q cdp2_a_c_s4_q r10_b3_q cdp2_a_c_s5_q r10_b2_q cdp2_a_c_s6_q r10_b1_q cdp2_a_c_s7_q r10_b0_q larr_vm1 mac_clr eof_ypd mac_clr_y larr_vm2 mac_cnt larr_vm3 mac_ld larr_vm5 mac_ck_lo larr_vm6 mac_ck_hi bl1_vm5_n mac_ck_lo_n bl1_vm5_dly mac_ck_lo_dly bl1_vm6_n mac_ck_hi_n bl1_vm6_dly mac_ck_hi_dly cdp4_bus_s0 mac7 cdp4_bus_s1 mac6 cdp4_bus_s2 mac5 cdp4_bus_s3 mac4 cdp4_bus_s4 mac3 cdp4_bus_s5 mac2 cdp4_bus_s6 mac1 cdp4_bus_s7 mac0 cdp3_g_c2 mac13 cdp3_g_c3 mac12 cdp3_g_c4 mac11 cdp3_g_c5 mac10 cdp3_g_c6 mac9 cdp3_g_c7 mac8 cdp4_in6_s3 mac11 cdp4_in6_s4 mac10 cdp4_in6_s5 mac9 cdp4_in6_s6 mac8 larr_z_s0 eof_wstrap_s0 larr_z_s1 eof_wstrap_s1 larr_z_s2 eof_wstrap_s2 larr_z_s3 eof_wstrap_s3 larr_z_s4 eof_wstrap_s4 larr_z_s5 eof_wstrap_s5 larr_z_s6 eof_wstrap_s6 larr_z_s7 eof_wstrap_s7 larr_z_s8 eof_wstrap_s8 larr_z_s9 eof_wstrap_s9 larr_z_s10 eof_wstrap_s10 larr_z_s11 eof_wstrap_s11 larr_z_s12 eof_wstrap_s12 larr_z_s13 eof_wstrap_s13 bl0_w17610 lp_flag bc3_w17165 lp_q1 bc3_w17299 lp_q1_n bc1_ld_in2 lp_q2 bc3_w16430 lp_q2_n bl0_w17687 lp_q3 bc1_ld_in1 lp_q3_n`, then restore the journal, the master list and the glossary's Former names from `origin/main` if the tool rewrote records there.
+
+`notes/operation.md`: 1,466 of 1,643 equations are firm (1,397 of 1,584 at the last refresh); none stopped
+being firm, 14 became firm and 59 are new, all firm. What changed on the page:
+
+- **The fourteen compared lines are the memory address counter's bits, and the rows drive them** (firm;
+  "believed" until now): so the NAND of the R14 and R15 comparators is the cursor match, and R12 and R13 are
+  the address the counter reloads, by way of the rows' reload latches.
+- **A correction**: the page, the glossary and `eof`'s notes called R13's lines `cdp3_hw_c#` (and R12's
+  `cdp3_cw_c#`) "inverted". By the equations they carry the bit as the bus wrote it, the sense of the
+  counter's bits and of R14 and R15. The page and the glossary are corrected; a line at the end of
+  `notes/blocks/eof.md` says so for its older sections.
+- R10's and R11's data joins are firm for all bits; the CLK pin's join to its buffer is firm; the light pen's
+  third latch is complete.
+- Still open there: in which character the address counter's reload choices are made, and the rest of "Not
+  established at all".
+
+Figures: coverage 92.3 % traced, 99.9 % in some package region, 0.0 % neither; untraced and in no Queue row
+0.2 %. 0 names outside the glossary, 0 open joins. `out/` rebuilt; the floor plan was looked at round the left
+array and the bottom-left corner.
+
+**Left unrenamed on purpose**:
+
+- `cdp2_w7128`, `cdp2_w7272` ("RA <= R11": AMB-048); `tc1_w1` (the name would rest on the datasheet);
+  `tc2_sr_s` (one label lies behind an uncertain item, AMB-075).
+- `larr_cin_s0` (the constant carry into two counters); `cdp3_bl_c1` (drawn 4 px short of `db_b6`: geometry,
+  the Queue row `cdp3`).
+- Names joined only through an uncertain item (`names.py candidates`, section 2: `bd2_w15540`, `bd2_x`,
+  `bd2_w15872`, `bd1_q2`, `bd1_q3`, `eof_w16432`, `cdp2_w6845s`, `tl1_w5978` and others), and pin names made
+  by cell templates, which stay as aliases.
