@@ -227,4 +227,4 @@ rst_cnt      P  11041-11060,7202-7220  out onto the west end of wl's band H4 (P 
 # Run 20, piece vs1: the VSS rail west of the central datapath's column 0
 vss          M  7552-7598,8455     -   onto eof's rail piece (M 7575,7855 y8460 w=46)
 vss          M  7552-7598,8645     -   onto cdp3's piece (M 7598,8640 y8800 w=92)
-vss          M  7552-7600,8795     -   onto the same piece from the south; the stretch ends at y 8872, east of x 7600 cdp3's rail goes on
+vss          M  7552-7610,8795     -   onto the same piece from the south; the stretch ends at y 8872, east of x 7600 cdp3's rail goes on

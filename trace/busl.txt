@@ -748,7 +748,7 @@ N M 7078,11000 tc2_r5718
 N P 7300,14524 tc2_r5718
 # fe: cur_eq_q_n
 P 7550,8863 x7423 w=22                # the row from the wide rail's west edge to the pad
-P 7592,8863 x7550 w=22                # under the wide rail (x 7550 on) to cdp3's row: one poly (run 20, piece r17; was ?P, Ambiguity 17)
+P 7600,8863 x7550 w=22                # under the wide rail (x 7550 on) onto cdp3's row (from x 7592; 8 px of overlap): one poly (run 20, piece r17; was ?P, Ambiguity 17)
 P 7406,8845:7442,8882                 # the pad
 C 7423,8863 s=24x24
 M 7425,8862 x7385 7122,9125 y13594 x7058 y14267 x7100 y14396 x7144 y14479 w=14
@@ -1328,6 +1328,7 @@ N P 9500,6845 rst_cnt
 # lies on the south edge of cur_eq_q_n's poly row (the row passes under it, no contact); east of
 # x 7600 the metal goes on south as cdp3's rail.
 M 7575,8455 y8645 w=46
-M 7576,8795 y8872 w=48
+M 7590,8556 y8645 w=30                 # the same metal where it widens east: 5 px of overlap with cdp3's rail (x 7600-7646)
+M 7581,8795 y8872 w=58                 # x 7552-7610: 10 px of overlap with cdp3's rail
 N M 7575,8550 vss
 N M 7576,8830 vss

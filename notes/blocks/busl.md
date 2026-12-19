@@ -2224,13 +2224,13 @@ The wide metal west of the central datapath's column 0 was drawn in pieces by th
 `M 7575,7855 y8460 w=46` (from the gate g7700), `cdp3`'s `M 7598,8640 y8800 w=92` and
 `M 7623,8556 y11200 w=46`. Between them:
 
-- **North, y 8455-8645** (`M 7575,8455 y8645 w=46`): one metal, west edge x 7548-7552 (the dark line),
+- **North, y 8455-8645** (`M 7575,8455 y8645 w=46`, and `M 7590,8556 y8645 w=30` for a clear overlap with `cdp3`'s rail where the metal widens): one metal, west edge x 7548-7552 (the dark line),
   east edge x 7597-7600 down to y 8553, where it widens east into `cdp3`'s rail x 7600-7646. Both metal
   shots at 3x and the clean shot, `vs1_a.png`: the ground beneath is featureless (pink and green
   interference colours of protected field, no outline, no specks); the dark rings and blots on the metal
   lie at different places in the two chips (about (7568,8490), (7627,8573), (7612,8600) in chip 2; about
   (7575,8517), (7600,8583), (7564,8575) in chip 1): marks, not contacts.
-- **South, y 8795-8872** (`M 7576,8795 y8872 w=48`): the metal x 7552-7600 runs on from `cdp3`'s piece
+- **South, y 8795-8872** (`M 7581,8795 y8872 w=58`, x 7552-7610, the east 10 px over `cdp3`'s rail): the metal x 7552-7600 runs on from `cdp3`'s piece
   to a south end at y 8872-8874, which lies on the south edge line of `cur_eq_q_n`'s poly row
   (`tools/px.py col 7585 8866 8896 2 metal,metal1,acid1b` and the same at x 7562: bright to y 8870, the
   edge y 8872-8878, ground brightness and the clean shot's open green from y 8882). At y 8820 the metal
@@ -2242,7 +2242,7 @@ Overlay: `vs1_ov.png` (2.6x, both metal shots). With it `eof`'s rail piece is on
 
 ### Piece `r17`: `cur_eq_q_n`'s row under the rail is one poly (was `?P`; Ambiguity 17, AMB-046)
 
-`P 7592,8863 x7550 w=22`, 42 px between this package's open row (west of x 7550) and `cdp3`'s row (firm
+`P 7600,8863 x7550 w=22` (drawn 8 px onto `cdp3`'s row for a clear overlap), 42 px between this package's open row (west of x 7550) and `cdp3`'s row (firm
 from x 7592 since 2026-12-17). Run 11 left it uncertain because the clean shot is dark red between the
 row's two lines there, not the cream of poly under metal. What is measured now:
 
@@ -3195,6 +3195,65 @@ control box, not on a traced device; the thin metal y 6458 (x 6188-7490) and the
 (x 5669-6188) by text tools and their end pads only.
 
 Round 1: no findings that change a connection.
+
+**Run 20, pieces `vs1`, `r17`, `r10`, `r52`, `r72` and the survey. Round 20: full review of the batch**
+(2026-12-19, about 17:33 to 17:52 +0000, 19 minutes; a fresh Claude Fable 5.2 agent, images in `cache/scratch/busl/review-20/`,
+22 rendered; commit before the round a3a514bc. The folders are numbered through the package, 1-19 before
+this one; the verdict lines of the earlier runs each say "Round 1").
+
+Told to suspect: for `r17`, an end of the row hidden at the rail's west edge line or at the slanted
+boundary, and whether the dark red stretch is poly at all; for `r10`, two metals ending at the box instead
+of one passing over, a contact into the box (the spot (7557,13929)), and the box's own east outline taken
+for the metal's edge line; for `vs1`, the rings and blots on the wide metal, where the south stretch ends,
+whether it is one metal with the rail east of x 7600, and a contact onto the row y 8863; for `r52`, the
+hit between `tla`'s pad and the row y 14567 and the two hits in the 24 px gap between the rows y 9666 and
+y 9710; for the survey, thin or dim metal and rows that cuts 50 px apart and 0.45x views would miss.
+
+What it checked and found correct:
+- `vs1`: the clean shot under both stretches is field without an outline; the marks lie at different
+  places in the two chips ((7566-7574, 8484-8496) against (7578-7586, 8514-8520)) with nothing beneath
+  (`vs1_n.png`, `vs1_clean.png`, `tools/textmap.py`); at y 8820-8845 the metal is unbroken across x 7600 in
+  chip 2, and the line at x 7596-7600 exists only down to y 8812; the south end is at y 8872, give or
+  take 2 px, with pink field south of the row.
+- `r17`: one poly, no contact. Chip 2's stripped shot has no dark column across the band from x 7556 to
+  7623; at the rail's edge line (x 7546-7552) the band's two lines stay darker than its middle in three
+  shots; **chip 1's fringed stripped shot shows protected salmon at x 7562-7566 where the clean shot is
+  dark red** (a shot this run had not read); the yellowish patch x 7586-7598 has poly hue and the "slant"
+  is no darker than the dark red; no ring in either metal shot and no hole in the clean shot
+  (`r17_m.png`, `r17_a.png`, `r17_a1.png`, `r17_spot_*.png`).
+- `r10`: the metal passes over the box without a contact. `tools/eof_edgepair.py` run again with its
+  controls: the west line (x 7545) is in both metal shots and in chip 2's stripped shot and absent from
+  the clean shot, so it is the metal's own; no hole (the clean shot 196/167/117 at the spot against
+  158/178/111 on the end pad); the corner (7556,13982) is a join (its bar 6 px, minimum 74/82, against
+  7-11 px, minimum 45-65, for the horizontal metal's own edge beside it).
+- `r52`: all nine hits have pink field between the row and its neighbour (`r52_tla.png`; profiles).
+- `r72`: `tools/busl_cland.py` gives 135 / 126 / 9 again; one contact viewed (`r72_a.png`).
+- The plate of `cdp4`: as described (`plate_m.png`).
+- The survey: three mask tests of the reviewer's own over both parts (the clean shot's pink beyond drawn
+  metal, poly colour beyond drawn poly, diffusion and boxes, dark lines in both metal shots beyond drawn
+  outlines) and metal cuts offset by 25 px found nothing undrawn; four holes viewed, field.
+
+Findings: none that changes a connection.
+
+1. Geometry only. The new items met `cdp3`'s with no overlap: the south stretch (x 7552-7600) abutted
+   `M 7623,8556 y11200 w=46` at x 7600, the poly abutted `cdp3`'s row at x 7592, and the north stretch left
+   a sliver of 2 px (x 7598-7600, y 8556-8640) where the photos show one metal. Confirmed from the
+   coordinates (guide, section 5: shapes that must connect are drawn with a clear overlap). Fixed: the
+   south stretch is `M 7581,8795 y8872 w=58` (x 7552-7610), a second rectangle `M 7590,8556 y8645 w=30`
+   covers the sliver, and the poly is drawn to x 7600 (8 px onto `cdp3`'s row, `P 7592,8864 x7848 w=18`).
+2. Another package's geometry (not changed; in the handoff): the jog of `trace/tla.txt` line 217 at
+   x 6471-6558 is drawn on y 9849; the metal's body is at y 9833-9850.
+
+Connections before and after the fixes:
+`tools/t.sh busl sameconn.py a3a514bc`: `connections identical`;
+`.venv/bin/python tools/sameconn.py a3a514bc`: `connections identical`.
+
+Could not check (the reviewer's list): for `r10`, a break inside the box's outline bars (y 13901-13906,
+13934-13944); for `r17`, why chip 1's clean shot is unprotected at x 7552-7600; for `r52`, six of the nine
+hits were read on one centre-line profile each, not viewed; for `r72`, 134 contacts by the tool only; for
+the survey, thin metal lying wholly on poly, and narrow open diffusion without edge lines in both chips.
+
+Round 20: no findings that change a connection.
 
 ## Record: the Not done lists of runs 15-19
 
