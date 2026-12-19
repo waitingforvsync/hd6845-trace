@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-19 05:25 +0000 |
-| Region | 13200-17750 x 16900-18560 |
-| What | the rest of busc's region: survey what is undrawn (bus field, the gate group at its east end, the VCC vertical south of y 17420, open diffusions east of d7_c's capacitor) and trace one gate group |
+| Region | 13200-17750 x 16900-18560; 17750-18150 x 17040-18150 |
+| What | the rest of busc's region: the supply metal that stops short of the VCC band, and D7's input protection with d7_in's wire from dbus' port (17539,17000) (just east of the region: dpad left it untraced) |
 | Branch | busc |
 | Status | tracing |
