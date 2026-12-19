@@ -4,47 +4,21 @@ Trace: `trace/regs.txt`. Scratch: `cache/scratch/regs/` (`survey.md`). Started 2
 
 ## Status
 
-- **Piece 1, the write strobes of R12-R15: traced** (2026-11-19 15:06 -0600). Four wires, no
-  transistor, from where `bd3` leaves them (y 17300) to the write line of one register row each.
-  Full extraction: 2378 nets (four joins), 4351 transistors, 0 errors, 0 warnings.
-- `wr_r12`'s join rests on one uncertain item (a `?M`, Ambiguities 1); the other three joins have
-  none (`tools/unsure.py` lists only `wr_r12`). `wr_r12` has a contact onto an undrawn structure in
-  `bw`'s region, and `wr_r14` possibly one (Ambiguities 1).
-- **Piece 2, the read selects of R14-R17: traced** (2026-11-19 15:29 -0600). Four wires, no
-  transistor, from `bd3`'s lines (y 17300) to `cdp4`'s four selector lines as `busl` drew them
-  (tracks x 6538-6668, to y 15000). Full extraction: 2374 nets (four more joins), 4351 transistors,
-  0 errors, 0 warnings. No uncertain item on these joins.
-- **Piece 3, the buffered selects of R12 and R13: traced in two parts** (2026-11-19 15:44 -0600). South: from
-  `bd3`'s poly ends along the bottom bus to the tracks x 6452 and x 6494 at y 14990, the south edge
-  of the left bus field (`busl`'s claimed region). North: the same two wires from y 10400 to the
-  west ends of `cdp3`'s read-gate rows `rsel12_buf` and `rsel13_buf`. **The 4,600 px between
-  (y 10400-15000) are read with the follower and not drawn** (they are `busl`'s): two open joins.
-  Full extraction: 2374 nets, 4351 transistors, 0 errors, 0 warnings (no new net: each part lies on
-  a net that exists).
-- **Piece `w8450`, "the wire of the seventh row": traced** (run 4, 2026-11-20 23:20 +0100; richtw1's
-  session, on Fable). It is not a register wire: it is **`eof_w16213`**, then read as a reset copy, the line that `bl0` left
-  at a port in the bottom-left logic (4930,16713). One wire, no transistor drawn, thirteen pads with
-  contacts and six poly links, from that port to a thin metal track x 10485 that goes north into the
-  bottom-centre logic's east gate column (drawn to y 17760). No uncertain item on it. Full extraction:
-  2462 nets (no new net: the wire lies on a net that exists), 4594 transistors, 0 errors, 0 warnings.
-- **Piece `r9`, the ninth row y 17648: traced** (run 5, 2026-11-21 19:26 +0000; Kieran Connell's session,
-  on Fable). It is not a register's select either: it is a bottom-bus line, **`rd_b7`**, that ends as
-  the gate of an undrawn inverter under the south end of `bd3`'s ground rail (x 15560-15900,
-  y 17370-17530): **`d7_out_n` = NOT `rd_b7`** (two transistors: pull-down 46/20, depletion load
-  24/54; no uncertain item). The wire is drawn from the bus pad (12806,17907) to the gate (two hops, four
-  pads with contacts), and the output from the inverter to a pad (16773,18012) at the foot of the track
-  x 16776 (two pads with contacts); both go on (ports): the bus metal y 17907 west of x 12770, the output's
-  poly row y 18012 east of x 16800. Full extraction: 2525 nets, 4754 transistors, 0 errors, 0 warnings
-  (two new nets, two new transistors; no join to a named net).
-- **Piece `n0`, the source of `rd_b7`: traced** (run 6, 2026-11-21 19:54 +0000; Kieran Connell's
-  session, on Fable). **`rd_b7` is bus N, column 0** (`rd_b7` = `cdp4_n_s0`): the bus metal runs
-  west from (12770,17907) to a corner (11200,17911) and north on the track x 11200 of the bus field east of
-  the central datapath, 7,245 px, through a pad (11200,13330) that ends `cdp4`'s row y 13333 (`cdp4_n_s0`,
-  the R14-R17 selector's node of slice 0) to its end on a pad (11200,10664) that ends `cdp3`'s row y 10664
-  (`rd_b7`, the read bus of rows C and H, R12 and R13). So the inverter of run 5 is **`d7_out_n` =
-  NOT `rd_b7`: the first stage of the read path of R12-R17, column 0**, firm (`tools/unsure.py
-  --equations d7_out_n`: no uncertain item). Wiring only: two pads with contacts, two poly rows, no
-  transistor. Full extraction: 2523 nets (two joins), 4782 transistors, 0 errors, 0 warnings.
+As of 2026-12-19 18:26 +0000 (run 7, hd6845-runner; Claude Fable 5.2). **The package is finished: every wire it was
+given is drawn end to end, with no uncertain item, and nothing is undrawn in its region** (14100-15850 x
+16550-18600, surveyed against every trace file in run 7).
+
+- **The write strobes** `wr_r12`, `wr_r13`, `wr_r14`, `wr_r15` from `bd3` to their rows: R12 is `cdp3`'s row C,
+  R13 its row H, R14 the line into row A's six cells, R15 `cdp4`'s row R1 lower half. All four firm:
+  `wr_r12`'s one `?M` (over the load at y 11757-11905) is drawn firm since run 7 ("Run 7", piece `m12`).
+- **The read selects** `rsel14_buf` .. `rsel17_buf` to `cdp4`'s four selector lines, and `rsel12_buf`,
+  `rsel13_buf` to `cdp3`'s read gates of rows C and H (through `busl`'s tracks): firm.
+- **`eof_w16213`** (piece `w8450`; latch B's data line, = NOT `rst_lat`) from `bl0`'s port along the bottom bus to
+  the track x 10485: firm; re-read in run 7 (R56: thirteen pads, every metal, every poly link; nothing changed).
+- **`rd_b7`** (bus N column 0) to the inverter `d7_out_n` = NOT `rd_b7` (2 transistors, firm), whose output
+  reaches D7's pad driver (`dpad`).
+- 17 nets and 2 transistors in `trace/regs.txt` alone; 27 ports (`ports.d/regs.txt`), none an open end. Re-read
+  items R52 and R72 are worked off for this file, R56 for its piece `w8450` ("Run 7").
 
 ## Inventory
 
@@ -83,7 +57,7 @@ Trace: `trace/regs.txt`. Scratch: `cache/scratch/regs/` (`survey.md`). Started 2
 | Corner and the track x 11200 | corner (11200,17911); thin metal x 11194-11206, y 10664-17911 | the corner at 3.5x in four shots (`x3.png`); `tl5_tracks.py v 11201 10600 17900`: no stretch of 20 px without metal in both chips (bars of 8-17 px at poly rows and at the pad); centre x 11199-11201 at nine cuts (`px.py row`); six strips of 1,210 px in three shots at 1x (`t1.png`-`t6.png`): straight, the lines beside it step (y 14920) and it does not; it passes over the wide diffusion of Ambiguities 1 (y 11905-12185, no pad) |
 | The pad in the run | (11200,13330), poly row y 13323-13343 west to `cdp4`'s row end at x 10850 | 3.5x in four shots (`c2.png`): metal on both sides of the ring in both chips (`px.py col 11200 13300 13360 4`), pad at the row's end, field east of it; the row at 3x (`p2.png`) and by text (`tl5_tracks.py rows row 10830 11230 5 13311 13322 13333 13344 13355`) |
 | The end pad | (11200,10664), poly row y 10654-10674 west to `cdp3`'s row end at x 10850 | 3.5x in four shots (`c3.png`): the metal arrives from the south, bare ground north of the ring (`px.py col 11198 10640 10700 4`); the row at 3x (`p1.png`) and by text |
-| Not drawn: a structure on `wr_r12`'s line | x 11320-11400, y 11740-12350 | Ambiguities 1 |
+| A structure on `wr_r12`'s line | x 11320-11400, y 11740-12350 | two depletion loads, drawn by `mra` (`mra_ciload`); Ambiguities 1, 'Run 7' |
 
 ## Logic
 
@@ -98,8 +72,8 @@ No transistor. Four joins (extraction; names gathered by `@alias`, the renames a
 
 So, by their strobes: **R12 is `cdp3`'s row C, R13 its row H, R15 `cdp4`'s 8-bit latch row R1
 (lower half); R14's strobe is the line into `cdp3`'s row A.** The widths agree with the data sheet
-in all four (R12 and R14 six bits, R13 and R15 eight). Traced for R13, R14, R15; marked for R12
-(Ambiguities 1). All of it rests on `sel`'s assignment of select lines to register numbers, as in
+in all four (R12 and R14 six bits, R13 and R15 eight). Traced for all four (R12's was marked by one
+`?M` until run 7, 2026-12-19: piece `m12`). All of it rests on `sel`'s assignment of select lines to register numbers, as in
 `wrs`.
 
 ### The buffered selects of R12 and R13 (piece 3)
@@ -249,6 +223,141 @@ put the eight columns on eight tracks of this bus field (`bw`'s survey says so);
 x 14456-14714 below `rsel12_buf`'s (y about 17777, 17823, 17865, 17905) and the unit east of the VCC rail
 beside this inverter are probably theirs. Which data bit column 0 is, is not established here.
 
+## Run 7 (2026-12-19): the region surveyed against the present trace; `wr_r12`'s `?M`; re-reads R52, R56, R72
+
+hd6845-runner, Claude Fable 5.2. The notes dated from 2026-11-21. One batch: two changes to the trace (one item
+made firm, one moved), no connection changed (`tools/sameconn.py`, Review round 8).
+
+### Survey: nothing undrawn in 14100-15850 x 16550-18600
+
+- `.venv/bin/python tools/undrawn.py 14100 16550 15850 18600 --layers DPMBC --near 25`: 4 % of the region has nothing
+  drawn within 25 px; with `--cell 50` the cells of 30 % or more are the north-west corner (14100-14250,
+  16550-16650), the block (15550-15800, 17500-17750), two strips between bus rows (y 17700, y 18050) and
+  `padring`'s ground below y 18550.
+- Metals: `tools/busl_mdrawn.py v X 16550 18600` for X = 14100, 14150 .. 15850 and `h Y 14100 15850` for Y = 16550,
+  16600 .. 18600 (cuts every 50 px both ways, to the region's edges): 45 runs called UNDRAWN, all of two kinds: the
+  bright centre of a hop's pad at x 14500 (8-9 px, six rows) and the south edge of `cdp4`'s row y 17988-18000
+  (Not done 2). No undrawn metal. Thin or dim metal is not seen by that tool (trap 19): the views below cover the
+  gaps.
+- The corner (view `gap1.png`, 2x, metal and clean shot with every trace outlined): field.
+- The block (15550-15800, 17500-17750) (`gap2.png`, `gap2w.png`): two plain rectangles with a dark outline. Their
+  inside is field: `tools/px.py pt 15690,17560 15640,17600 15740,17540 15690,17710 15600,17720 acid1b,acid,metal,metal1
+  --r 3` gives 153-162/134-141/95-101 in the clean shot (field at (14150,16580): 159/139/102) and red minus green
+  -3 to +5 in chip 2's stripped shot. The outline is drawn features: `d7_out_n`'s poly column x 15579-15591
+  (`px.py row 17560 15546 15616 3`: orange in both metal shots, blue 48-70) and its row y 17639-17654, the lower edge
+  of the inverter's diffusion (one line at y 17469-17472, field below: `px.py col 15740 17466 17512 3`), the VCC
+  rail's edge and the ring of `rsel13_buf`'s pad.
+
+### Piece `m12`: `wr_r12`'s metal at y 11757-11905 is one metal (was `?M`; AMB-040)
+
+What lies under it is drawn since `mra` run 8 (block `mra_ciload`): the load on `rc_lo4_set`, whose diffusion
+strip x 11347-11377 runs lengthwise under the metal (x 11364-11386 between its edge lines) for 150 px, its east
+edge line under the metal's centre, and whose plate (poly, y 11838-11895) crosses under it. That edge line is why
+neither metal shot shows the metal's body (`px.py col 11375 11736 11920 6 metal,metal1,acid1b`: dark in all three
+from y 11760 to 11892; across the track at y 11780 two dim halves, 131 and 160 against 240 on the plain stretch
+at y 11700). Evidence that the metal runs through, each with its control:
+
+- **Both edge lines, row by row, in both metal shots** (`tools/eof_edgepair.py 11364 11386 11745 11915 --win 4`):
+  both lines on 163 of 171 rows in chip 2 and 158 in chip 1, at x 11364 and 11386-11387, spacing 21-24. The rows
+  without both are y 11835-11843 (the plate's north outline, a poly edge across the track; 3 rows in chip 2, 9 in
+  chip 1) and single rows at y 11893-11895. Controls: the plain stretch north (`... 11600 11730`): both on 131 of
+  131 rows, x 11364 and 11386, spacing 22-23; the pair moved sideways (`--brief --shifts="-12,-9,-6,-3,3,6,9,12"`):
+  0 rows with both at 6 px and more either way but 12 (chip 2, +6) and 1-3 (chip 1); **the clean shot, where
+  there is no metal** (`--layers acid1b,acid`): both lines on 0 of 171 rows, so the lines are not edges of what
+  lies beneath (the strip's own edges are at x 11347 and 11377). Chip 2's stripped shot has the two margin lines
+  of the metal's ghost (west on 171 rows, both on 144).
+- **The clean shot's protected footprint** (`tools/regs_prot.py 11700 11930 6 11351-11357 11365-11370 11381-11385
+  11394-11399`, new): on every row from y 11742 to 11928 the two bands inside the footprint are protected (west
+  half cream 184-198/153-174/119-129 on the strip and salmon 231-246/155-177/111-120 on the plate; east half pink
+  166-179/122-125/110-114 on field and salmon 217-226/156-169/103-110 on the plate) and the two open flanks are
+  dark (48-156/28-111 west, 63-97/56-88 east), as on the plain stretch above (pink between olive flanks). Single
+  rows differ where a horizontal edge crosses: y 11736, 11754-11760 (east band: the strip's arm east), 11820 (west
+  band), 11838 (the plate's north outline), 11892-11898.
+- **No contact on the stretch** (`tools/eof_greenw.py 11364 11386 11745 11915`, and `--layer acid1`): the clean shot
+  has one patch of 10 px2 (5 wide), chip 1's fringed shot lines of 1-5 px width; the control, the pad
+  (11243,11830) of `wr_r15`'s track 130 px west (`... 11232 11254 11790 11870`), has a hole of 126 px2, 15 wide,
+  red minus green -30 (164 px2 and -64 in the fringed shot). No pad: the lines' spacing is the plain stretch's.
+- What is not excluded by any of this: a break shorter than the 9 rows of the plate's north outline.
+
+Drawn `M 11376,11905 y11757 w=14`. `tools/unsure.py`: `wr_r12` is no longer a net joined only through an uncertain
+item (56 to 55 nets, 657 to 656 items); the equations are unchanged (1466 of 1643 firm; `wr_r12` = NOR(`rsel12_n`,
+`wr_stb_n`) was firm, and the six pass transistors it gates in row C are not equations). **R12 = `cdp3`'s row C by
+its write strobe is firm.**
+
+### Piece `p13` (geometry): `rsel13_buf`'s poly column and pad
+
+`bd3` run 4 proposed it: the column south of `bd3`'s port lies under T14's metal on x 15510-15530 (centre 15520),
+not on x 15512 as drawn (`tools/px.py row Y 15494 15546 4 metal,metal1,acid1b,acid` at Y = 17500, 17540, 17580, 17620,
+17650, 17668: the cream band of protected poly at x 15514-15526 at every height, edge lines at 15506-15510 and
+15530), and its pad is at 15503-15539 x 17671-17707 (`gap2w.png`, 2.9x in three shots; overlay `p13_ovl.png`).
+Moved 8-9 px east: `P 15520,17490 y17688`, the pad, its contact (15521,17689) and the end of the metal row. The
+port is (15510-15530, 17490). No contact of T14's metal on the column down to its end at y 17640 (the metal keeps
+its width; `bd3` round 3 read it to y 17528).
+
+### Re-read R56 for piece `w8450` (`eof_w16213` from `bl0`'s port to the track x 10485): as drawn
+
+- **The thirteen pads**, each in both metal shots and both chips' stripped shots at 2.7x (mosaics `pads1.png`,
+  `pads2.png`; `tools/mosaic.py`): a ring with a bright centre in both metal shots, a pitted box in chip 2's
+  stripped shot and a pad box with specks in the clean shot, the poly leaving on the side drawn and the metal on
+  the side drawn, at (5909,16800), (5907,17019) (centre mottled in chip 2, bright in chip 1: Ambiguities 4),
+  (6408,17017), (6408,18126), (6712,18124), (7382,18124), (7555,18124), (8424,18125), (8641,18126), (9596,18124),
+  (9811,18124), (10137,18124), (10484,17994).
+- **Every metal by the two-chip test** (`tools/tl5_tracks.py v 5910 16780 17040`, `v 6408 16995 18150`,
+  `h 18125 6690 7405`, `h 18125 7535 8445`, `h 18125 8620 9620`, `h 18125 9790 10160`, `v 10485 17740 18015`): no
+  stretch of 25 px without metal in both chips. The longest are 19-22 px just east of the four pads the metal
+  leaves eastward (6717-6736, 7562-7581, 8647-8668, 9815-9837), against 13-16 px on the metal's side of the pads
+  it arrives at. They are not breaks: `tools/px.py row 18125 X0 X1 2 metal,metal1,acid1b` through each shows the
+  ring (6 px), a half-bright strip of the pad's metal (4-6 px, 123-181), one more dark line of 4-6 px and then
+  full metal, and the clean shot has that second line as the dark red east edge of the pad's poly with protected
+  pad colour before it and protected pink from the next sample on (no open ground). The pad's poly reaches 4-8 px
+  further east of the contact than west of it, so the ring and the poly's edge are two lines on that side and one
+  on the other. On the track x 6408 chip 1 alone fails at y 17604-17623 (Ambiguities 3: chip 2 is full-bright).
+- **Every poly link on cuts of the clean shot** (`tools/tl5_tracks.py rows col Y0 Y1 3 X ...`): link A (row
+  y 16713) on 27 columns x 4930-5840 every 35 px; E (row y 17018) on 21 columns x 5920-6400 every 24 px; G (row
+  y 18125 under the six tracks) on 15 columns x 6420-6700 every 20 px; the three hops of the bus row on columns
+  every 12 px (x 7396-7540, 8438-8630, 9610-9790), each with the rows above and below it in the cut. The row
+  keeps its y in every column, and in the hops the three rows keep their order and pitch: no step of a track
+  (trap 10). One column of G, x 6600 (the 12 px gap between the tracks x 6581 and x 6624), shows no poly class:
+  there the row is open poly, darker in the clean shot (68-88/37-48/27-40), orange in both metal shots
+  (143-159/94-118/40-55 and 147-173/82-99/42-49, against 171-176/135-149/82-86 on field in the same gap at
+  y 18146) and red over green by 33-42 in chip 2's stripped shot (`px.py row 18125 6586 6620 2`, `px.py col 6603
+  18100 18150 3`).
+- The turn at (5845,16713)-(5909,16800) and the row under the rail (`bcd.png`, 2.4x) and the diagonal from the
+  pad (10137,18124) to the pad (10484,17994) (`diag.png`, 1.6x: the first of the parallel diagonals, in the open
+  between pink field in the clean shot): on the features as drawn.
+- Not re-read here: the track x 10485 north of y 17760 (`eof`'s piece `t10484`).
+
+### `wr_r14`'s metal at (11331, 12087-12099)
+
+The dark spot the coordinator's note of 2026-12-17 left "not explained" (Corrections, last section) was measured:
+Ambiguities 8. Not a break as far as the photos show; nothing changed.
+
+### Re-read R52 for `trace/regs.txt`: no branch
+
+`.venv/bin/python tools/eof_teeall.py trace/regs.txt`: 70 long segments, 7 with a hit, none a branch.
+
+- Four on the vertical hop y 16168-16558 (lines 161, 265, 317, 416: flank x 6652 at y 16435-16447, x 6597 at
+  y 16480-16489, x 6554 at y 16261-16270, x 6510 at y 16480-16495), each under one of the horizontal metals:
+  `tools/px.py row` through the gap beside each (y 16441 x 6626-6668 with the control y 16420; y 16485 x 6584-6626;
+  y 16265 x 6540-6582; y 16487 x 6497-6539) shows protected pink field in the middle of every gap
+  (201-215/124-138/105-124) between the two columns' own salmon; the hits are the transition at a column's
+  edge. View `r52_hop.png` (1.6x, three shots).
+- Two on the hop under `trunks`' X and the VCC rail (lines 170, 222: flank y 17535 at x 14612-14633, y 17578 at
+  x 14614-14623): the clean shot's interference colour under the rail. Along the gap (`px.py row 17537 14590
+  14662 4`) the colour is one smooth stretch from x 14590 to 14630 (183-198/135-147/78-97) with unbroken bright
+  metal above in both metal shots and no edge line across it, and chip 2's stripped shot reads as in the next
+  gap south (red minus green about 5 against about 10 at y 17581; the poly rows 57-81).
+- One on `rsel13_buf`'s column (line 373): the column was drawn 8 px off its poly (piece `p13`); after the move,
+  `tools/eof_tee.py v 15511 15529 17520 17658`: none on either flank.
+
+### Re-read R72 for `trace/regs.txt`: the shape does not occur
+
+`.venv/bin/python tools/regs_padrow.py regs` (new: for each contact its land and what else of any package touches the
+land): 140 contacts, none on a lone box of 40 px or less. 138 are on a poly pad that ends a drawn poly row or
+column of the same wire, 2 are the inverter's supply contacts on its diffusion lands (`tools/busl_cland.py
+regs`). The two contacts of the shape R72 describes were the ones `mra` run 8 removed. `tools/padjoin.py`: no
+contact reached by two metal items.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -267,22 +376,25 @@ beside this inverter are probably theirs. Which data bit column 0 is, is not est
 | `rsel15_buf` | metal | 6581,14990 | out | onto `rsel15_buf` |
 | `rsel14_buf` | metal | 6538,14990 | out | onto `rsel14_buf` |
 | `rsel12_buf` | poly | 14199,17290 | in | from `bd3`'s poly |
-| `rsel13_buf` | poly | 15512,17490 | in | from `bd3`'s poly |
-| `rsel12_buf` | metal | 6452,14990 | out | into `busl`'s region: track x 6452, undrawn there |
-| `rsel13_buf` | metal | 6494,14990 | out | into `busl`'s region: track x 6494, undrawn there |
-| `rsel12_buf` | metal | 6690,10400 | in | from `busl`'s region: believed `rsel12_buf` |
-| `rsel13_buf` | metal | 6733,10400 | in | from `busl`'s region: believed `rsel13_buf` |
-| `eof_w16213` | poly | (4920-4930, 16703-16723) | in | from `bl0`'s poly row (its port (4930,16713)) |
-| `eof_w16213` | poly | (6008, 16791-16810) | out | the band under the rail x 6008-6055: believed the gate of a pull-down of the bottom-left logic (undrawn); the poly is drawn to its end, x 6065 |
-| `eof_w16213` | metal | (10479-10491, 17760) | out | the track x 10485 on north beside the bottom-centre logic's east gate column: not followed (Not done) |
+| `rsel13_buf` | poly | 15520,17490 | in | from `bd3`'s poly, under T14's metal (moved from x 15512 in run 7) |
+| `rsel12_buf` | metal | 6452,14990 | out | into `busl`'s region: track x 6452 (drawn there, `busl` run 8) |
+| `rsel13_buf` | metal | 6494,14990 | out | into `busl`'s region: track x 6494 (drawn there, `busl` run 8) |
+| `rsel12_buf` | metal | 6690,10400 | in | from `busl`'s region: one metal with the track x 6452 (`busl` run 8) |
+| `rsel13_buf` | metal | 6733,10400 | in | from `busl`'s region: one metal with the track x 6494 (`busl` run 8) |
+| `eof_w16213` | poly | (4920-4930, 16703-16723) | out | onto `bl0`'s poly row (its port (4930,16713)); the line is driven from the track x 10485's end |
+| `eof_w16213` | poly | (6008, 16791-16810) | out | the band under the rail x 6008-6055: the gate of a pull-down of the bottom-left logic (drawn by `bl1`: `bl1_w16670` to vss); the poly is drawn to its end, x 6065 |
+| `eof_w16213` | metal | (10479-10491, 17760) | in | the track x 10485 on north beside the bottom-centre logic's east gate column: drawn by `eof` (piece `t10484`); the line is driven from that end |
 | `rd_b7` | poly | (10840, 10654-10674) | in | `cdp3`'s row y 10664 (its east piece of s0, drawn there to x 10850): bus N column 0 (run 6; replaces run 5's port of `rd_b7` at (12770,17907)) |
 | `rd_b7` | poly | (10840, 13323-13343) | in | `cdp4`'s row y 13333 ("s0: n out to the right", drawn there to x 10850): `cdp4_n_s0`, the same net |
-| `d7_out_n` | poly | (16800, 18003-18021) | out | the poly row y 18012 on east under `e_b`'s track and a wide rail to a pad seen at (17065,18010): not followed |
+| `d7_out_n` | poly | (16800, 18003-18021) | out | the poly row y 18012 on east under `e_b`'s track and a wide rail to a pad (17065,18010): drawn by others, to D7's pad driver |
 
 ## Ambiguities
 
-1. **The structure at x 11320-11400, y 11740-12350 on `wr_r12`'s and `wr_r14`'s lines** (in `bw`'s
-   region; nobody has drawn it). A wide diffusion-coloured rectangle x 10530-11400, y 11915-12185
+1. **The structure at x 11320-11400, y 11740-12350 on `wr_r12`'s and `wr_r14`'s lines.** **Settled
+   (2026-12-19, run 7)**: the two units are depletion loads drawn by `mra` (block `mra_ciload`; `mra` run 8,
+   2026-12-11, removed both contacts below: tie boxes, the metals pass over), and the `?M` is drawn firm
+   ("Run 7", piece `m12`). What follows is the reading of 2026-11-19, kept as the record (in `bw`'s
+   region; nobody had drawn it). A wide diffusion-coloured rectangle x 10530-11400, y 11915-12185
    with seven contacts in a column at x 10540 (west end, beside `cdp4`'s s7 supply rail) has two
    mirrored units at its east end (sharpened clean shot, `g4.png`, `g6.png`). Top unit: a poly
    plate x 11325-11393, y 11838-11893 over the rectangle's neck; a strip of the rectangle's colour
@@ -365,6 +477,20 @@ beside this inverter are probably theirs. Which data bit column 0 is, is not est
    (`tl5_tracks.py v 11201 10600 17900`). Chip 1's metal shot has blemishes on the track at y 15230 and
    y 15650-15760 (chip 2 is plain there; the clean shot, chip 1's, has interference colours at the same
    places: `t4.png`, `t5.png`).
+
+8. **The dark spot on `wr_r14`'s metal at (11331, 12087-12099)** (run 7, 2026-12-19; the coordinator's note of
+   2026-12-17 asked for it). Both metal shots have a dark patch about 10 px long on the metal where it runs over
+   the wide VCC diffusion, with nothing beneath: the clean shot is flat protected tan through it (193/171/129 on
+   every sample, `tools/px.py col 11331 12066 12118 3 metal,metal1,acid1b,acid`), no ring, no pad, no hole. It is
+   not a break as far as the photos show: in neither chip is the metal dark across its whole width (`px.py row Y
+   11316 11346 2 metal,metal1` at Y = 12089, 12092, 12095 against 12076 and 12106): in chip 2 the patch takes the
+   west two thirds (x 11320-11332, red 55-90) and the east strip keeps the plain rows' values (110-157 at
+   x 11334-11338 against 113-187), in chip 1 it is a round spot on the east two thirds (x 11330-11340, red 73-113)
+   and the west strip stays at 105-155; both edge lines are found on all 66 rows of y 12060-12125 in both shots
+   (`tools/eof_edgepair.py 11320 11342 12060 12125 --win 4`), and `tools/tl5_tracks.py v 11331 12030 12150` gives 10 px
+   without metal in both, under the 25 px of a break. View `w14_spot.png` (6x, four shots). What it is (a
+   blemish at one place on both dies, 3 px apart and on opposite halves of the metal) is not explained. Working
+   assumption: one metal, as drawn; a break would leave R14's write strobe without a driver.
 
 ## Review
 
@@ -550,6 +676,75 @@ y 10708 and y 14567 and the wide diffusion at 4x (1x, the metal test and a text 
 Round 7: no findings.
 
 ## Not done
+
+Nothing in the package's region or on its wires. `trace/regs.txt` has no uncertain item. Left to others:
+
+1. R56's other stretches of latch B's data line: through `lc3` (two box crossings), `busl` (the diagonal from the
+   pad (5540,10165), the row y 10706, the track x 4822) and `bl0`'s row. `regs`' piece is re-read ("Run 7").
+2. Geometry only, seen in run 7 and not changed (other packages' items): `cdp4`'s bus row y 17988-18000
+   (`trace/cdp4.txt:857`) is drawn 12 px wide on a metal whose body is y 17989-18001.
+
+## Record: the Status paragraphs of runs 1-6
+
+Kept as written at the time; what they call undrawn or open is drawn since (the list below, and "Run 7").
+
+- **Piece 1, the write strobes of R12-R15: traced** (2026-11-19 15:06 -0600). Four wires, no
+  transistor, from where `bd3` leaves them (y 17300) to the write line of one register row each.
+  Full extraction: 2378 nets (four joins), 4351 transistors, 0 errors, 0 warnings.
+- `wr_r12`'s join rests on one uncertain item (a `?M`, Ambiguities 1); the other three joins have
+  none (`tools/unsure.py` lists only `wr_r12`). `wr_r12` has a contact onto an undrawn structure in
+  `bw`'s region, and `wr_r14` possibly one (Ambiguities 1).
+- **Piece 2, the read selects of R14-R17: traced** (2026-11-19 15:29 -0600). Four wires, no
+  transistor, from `bd3`'s lines (y 17300) to `cdp4`'s four selector lines as `busl` drew them
+  (tracks x 6538-6668, to y 15000). Full extraction: 2374 nets (four more joins), 4351 transistors,
+  0 errors, 0 warnings. No uncertain item on these joins.
+- **Piece 3, the buffered selects of R12 and R13: traced in two parts** (2026-11-19 15:44 -0600). South: from
+  `bd3`'s poly ends along the bottom bus to the tracks x 6452 and x 6494 at y 14990, the south edge
+  of the left bus field (`busl`'s claimed region). North: the same two wires from y 10400 to the
+  west ends of `cdp3`'s read-gate rows `rsel12_buf` and `rsel13_buf`. **The 4,600 px between
+  (y 10400-15000) are read with the follower and not drawn** (they are `busl`'s): two open joins.
+  Full extraction: 2374 nets, 4351 transistors, 0 errors, 0 warnings (no new net: each part lies on
+  a net that exists).
+- **Piece `w8450`, "the wire of the seventh row": traced** (run 4, 2026-11-20 23:20 +0100; richtw1's
+  session, on Fable). It is not a register wire: it is **`eof_w16213`**, then read as a reset copy, the line that `bl0` left
+  at a port in the bottom-left logic (4930,16713). One wire, no transistor drawn, thirteen pads with
+  contacts and six poly links, from that port to a thin metal track x 10485 that goes north into the
+  bottom-centre logic's east gate column (drawn to y 17760). No uncertain item on it. Full extraction:
+  2462 nets (no new net: the wire lies on a net that exists), 4594 transistors, 0 errors, 0 warnings.
+- **Piece `r9`, the ninth row y 17648: traced** (run 5, 2026-11-21 19:26 +0000; Kieran Connell's session,
+  on Fable). It is not a register's select either: it is a bottom-bus line, **`rd_b7`**, that ends as
+  the gate of an undrawn inverter under the south end of `bd3`'s ground rail (x 15560-15900,
+  y 17370-17530): **`d7_out_n` = NOT `rd_b7`** (two transistors: pull-down 46/20, depletion load
+  24/54; no uncertain item). The wire is drawn from the bus pad (12806,17907) to the gate (two hops, four
+  pads with contacts), and the output from the inverter to a pad (16773,18012) at the foot of the track
+  x 16776 (two pads with contacts); both go on (ports): the bus metal y 17907 west of x 12770, the output's
+  poly row y 18012 east of x 16800. Full extraction: 2525 nets, 4754 transistors, 0 errors, 0 warnings
+  (two new nets, two new transistors; no join to a named net).
+- **Piece `n0`, the source of `rd_b7`: traced** (run 6, 2026-11-21 19:54 +0000; Kieran Connell's
+  session, on Fable). **`rd_b7` is bus N, column 0** (`rd_b7` = `cdp4_n_s0`): the bus metal runs
+  west from (12770,17907) to a corner (11200,17911) and north on the track x 11200 of the bus field east of
+  the central datapath, 7,245 px, through a pad (11200,13330) that ends `cdp4`'s row y 13333 (`cdp4_n_s0`,
+  the R14-R17 selector's node of slice 0) to its end on a pad (11200,10664) that ends `cdp3`'s row y 10664
+  (`rd_b7`, the read bus of rows C and H, R12 and R13). So the inverter of run 5 is **`d7_out_n` =
+  NOT `rd_b7`: the first stage of the read path of R12-R17, column 0**, firm (`tools/unsure.py
+  --equations d7_out_n`: no uncertain item). Wiring only: two pads with contacts, two poly rows, no
+  transistor. Full extraction: 2523 nets (two joins), 4782 transistors, 0 errors, 0 warnings.
+
+## Record: the Not done list of runs 1-6, each item checked against the trace by run 7 (2026-12-19)
+
+| Item of the old list | Now |
+|---|---|
+| The two open joins of piece 3 | closed by `busl` run 8 |
+| `eof_w16213`'s track x 10485 north of y 17760 | drawn by `eof` (runs 70, 79: piece `t10484`, to the pad (10440,16215); AMB-060) |
+| The pull-down on `eof_w16213` under the rail x 6008-6055 at y 16791-16810 | drawn by `bl1` (`trace/bl1.txt:93,101`: gate `eof_w16213`, `bl1_w16670` to vss) |
+| `d7_out_n` east of (16800,18012) | drawn (`busc`, `dbus`): it gates D7's pull-up driver (`d7_pu`, a transistor 525/26 at (18106,18931)) |
+| The other seven columns of bus N | drawn: `rd_b6` .. `rd_b0` each have their six read transistors and their line (`bw`, `cdp3`, `cdp4`) |
+| Rows y 17777, 17823, 17865, 17905 through the hop below `rsel12_buf`'s; the row y 17862 at the trunk hop | drawn: `trace/cdp4.txt:746-815`; `trace/eof.txt:7192-7206` |
+| The unit east of the VCC rail (15890-15935, 17410-17470) | drawn: `trace/cdp4.txt:1047` |
+| The structure of Ambiguities 1 | drawn by `mra` (block `mra_ciload`: two depletion loads); both contacts removed by `mra` run 8; the `?M` firm (run 7) |
+| `wr_r14`'s branches into the row A cells; `cdp4`'s 6-bit input a | drawn (`cdp3`, `cdp4`: six pass transistors gated by `wr_r14`, `cdp4_la_c#_a` to `db_b#`) |
+
+The old list, as it stood:
 
 - The two open joins of piece 3 are closed (`busl` run 8: Corrections, second batch, below).
 - **`eof_w16213`'s track x 10485 north of y 17760** (the east end of piece `w8450`; in `bc4`'s
