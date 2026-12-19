@@ -20,7 +20,7 @@ order is not known. (Since `bust`: `sm1` is bit 0, s0..s5 bits 1..6; the tags in
 ## Status
 
 As of 2026-12-19 16:10 +0000 (run 2, a run of Tom Seddon's loop; Claude Fable 5.2). **The region is drawn: nothing known
-undrawn, and `trace/rdp2.txt` has no uncertain item** (`tools/undrawn.py 13350 8100 16950 10700 --cell 200 --layers DPM`,
+undrawn, and `trace/rdp2.txt` has one uncertain item, a probable contact that decides no connection** (`tools/undrawn.py 13350 8100 16950 10700 --cell 200 --layers DPM`,
 all files loaded: every cell 0-2 % except the strip x 16155-16265, y 8100-9050, which is empty field).
 
 - **Lower array** (run 1, 2026-11-15; never reviewed as a package): register row RC = **R0**; comparator C (`h_eq_r0`)
@@ -31,10 +31,14 @@ all files loaded: every cell 0-2 % except the strip x 16155-16265, y 8100-9050, 
   (`ucz`, `bust`, `mrach`, `eof`, `r3d`, `rdp1`, in their own files).
 - **Run 2** (wiring and supply metal, no transistor; reviewed, "Review"): the nest at the west end of the routing zone
   (x 13420-13975, y 9070-9460), the last undrawn spot. **The two bus lines that had gates and no driver are the outputs of
-  two bit-0 latches: `cnt_bus_b` = `r4_b0_q` and `cnt_bus_c` = `r7_b0_q`** (aliases; no uncertain item), so in the
+  two bit-0 latches: `cnt_bus_b` = `r4_b0_q` and `cnt_bus_c` = `r7_b0_q`** (aliases; neither join goes through an
+  uncertain item), so in the
   top-centre logic `tc1_o2950` = NOT `r4_b0_q` and `tc1_o4280` = NOT `r7_b0_q`. The thin through line x 13714
   (`rdp2_t13714`) is `r7_b0_q`. The supply metal of the nest joins the upper array's rails x 13393 (VSS) and x 13600
   (VCC) to the lower array's x 13783 and x 13990. Re-read items R77 and R78 are done for this package (nothing changed).
+  The run's pieces in `r7_b0`'s cell (the bridge, the pad, `?C`) lie on `rdp1`'s cell instance: with `TRACE=rdp2`
+  alone the extraction reports one error there ("contact at 13693,7432: nothing under it") and 17 warnings; the full
+  extraction has none.
 
 ## Inventory
 
@@ -195,7 +199,7 @@ rc_eq_r4  = NOR(the seven x)              high when the seven uc lines equal RE
 
 ## Run 2 (2026-12-19): the nest, and what drives `cnt_bus_b` and `cnt_bus_c`
 
-Four pieces: two wires, the nest's supply metal, one re-read. No transistor, no uncertain item. Full extraction:
+Four pieces: two wires, the nest's supply metal, one re-read. No transistor; one uncertain item, added by the review (`?C 13693,7432`, piece `cc`). Full extraction:
 2,518 nets (four joins), 5,401 transistors, 0 errors, 0 warnings. Views in `cache/scratch/rdp2/` (not in git);
 every number below comes from a shared tool and can be re-run. Edge positions are the centres of the dark edge
 lines; the shapes are drawn to their inside.
@@ -244,6 +248,17 @@ then over `rdp1`'s comparator of R6 (y 7557-8051, **undrawn until this run**) to
   row in R6's and R4's cells (`row 8149`, `row 8908`): the strap's edge line at x 13684-13688, open poly x 13692-13700
   (clean shot dark, 76-132), the track's edge line at x 13704. Views `lat3_m.png`, `lat3_c.png` (the three cells
   side by side, 3.5x), `r7b0.png` (4x).
+  **The cell of `r7_b0` has more metal than that** (review round 1; `tools/textmap.py 13636 7320 13732 7470` against
+  the control `13636 8079 13732 8229`, R6's cell; all of it on `r7_b0_q`, `tools/sameconn.py`: connections identical):
+  the strap is wider east over the output land (metal C-E to x 13692 at y 7329-7371, where R6 has 5-8) and goes on to
+  the track at y 7356-7371 (one 6 px line at x 13696, the land's east edge beneath); wider again at y 7407-7413 (to
+  x 13699); and west of the track a pad x 13681-13705, y 7419-7462 lies over the latch's q drain, joined to the track
+  by a bar y 7453-7461 (B-D in both chips; R6 has bare ground, 9-A and 6-9). In the pad a **probable contact**
+  `?C 13693,7432`: a bright centre 12-15 px across (chip 2 235/188/126, chip 1 185/183/88; R6 155/111/70 and
+  131/104/53, R4 147/108/67 and 143/103/64) in a dark ring, in both metal shots; the stripped shots show no pits
+  and the clean shot only a few greener samples, so it is marked. It would put the track on the q drain directly;
+  with the bridge the net is `r7_b0_q` either way (`tools/unsure.py`: the same 1,466 equations firm with it).
+  Views `fix1/r7_quad.png`, `fix1/r6_quad.png` (4x, four shots), `fix1/r7_after.png` (the overlay).
 - **The track is one metal from the pad to R7's cell.** `tools/tl3_thin.py 13704 13724 7290 9110 --thr 176 --min 8`:
   the stretches dark in both chips are bars of 8-13 px, a 15-18 px bar at the same place in each of the three latch
   cells (a poly row's two edges, row top + 110), the pad's ring, and **two of 37-38 px, y 7677-7714 and y 8437-8473,
@@ -299,7 +314,7 @@ R78 asks whether rows drawn as poly from a 3x view are diffusion. Under a rail t
 | `rc_eq_r4`'s exit, y 8331-8347 | x 13393 | 54 |
 | R6's strobe, y 8287-8303 | x 13393 | 55 |
 
-All poly, as drawn. R77: the file's only copied cell is `rdp2_xor`, settled by `rdp1` run 2; the file has no `?` item.
+All poly, as drawn. R77: the file's only copied cell is `rdp2_xor`, settled by `rdp1` run 2; the file had no `?` item (the review's `?C 13693,7432` came after, and is a contact, not a copied cell).
 
 ## Ports
 
@@ -358,9 +373,37 @@ All poly, as drawn. R77: the file's only copied cell is `rdp2_xor`, settled by `
 - Inherited from rdp3's cells: its AMB-1 (hold device), AMB-7 (T7's diffusion, `?D`),
   AMB-8.
 
+## Review
+
+Run 2's four pieces (`cb`, `cc`, `sup`, `r78`) as one batch; run 1 (2026-11-15) has no review of its own (Not done 1).
+
+**Round 1** (2026-12-19, a fresh Claude Fable 5.2 reviewer; commit before it `ecae9414`; 22 images in
+`cache/scratch/rdp2/review-1/`). **No finding changes which nets are joined.** One finding, geometry only:
+
+| # | Where | Trace had | Photos show | Changes a connection? | Outcome |
+|---|---|---|---|---|---|
+| 1 | `r7_b0`'s cell, x 13677-13705, y 7328-7462 | the bridge `M 13660,7381:13716,7399` only | the strap wider east (to x 13692 at y 7330-7370) and joined to the track at y 7352-7376; a bar of metal y 7453-7460 from x 13690 to the track; a contact-like spot at (13695,7433), bright centre in a dark ring in both chips, not settled by the stripped shots; none of it in R6's and R4's cells | no: all on `r7_b0_q` (the spot lies on the cell's q drain) | **confirmed** with text maps of the two cells and 4x views in four shots (piece `cc`, above). Drawn: four `M` pieces and `?C 13693,7432 s=14x14`. `tools/t.sh rdp2 sameconn.py ecae9414`: connections identical; `.venv/bin/python tools/sameconn.py ecae9414` (all files): connections identical (2518 nets, 5401 transistors, 0 errors, 0 warnings before and after). The file's one uncertain item now. |
+
+What the reviewer checked and found as claimed: the extraction and both equations; the bridge (no edge line between
+x 13655 and 13721 at y 7388-7398 in either chip; two edge lines and open poly in R6 and R4); the through line
+(`tools/eof_edgepair.py` over y 7300-9080: neither line on only 2 rows in chip 2 and 11 in chip 1; the numbers over
+both tie boxes and the three controls reproduce; no pad, hole or arm in the R4 and R6 cells or either comparator; the
+green at (13716,7341) is an edge band; the north end at y about 7290); `cb`'s metal from strap to pad and its contact;
+the field gaps (to `rc6`'s pad at y 9419-9427 and x 13626-13630; row b's end against row c's upper row, x 13586-13594;
+`cb`'s pad against `cc`'s row, y 9166-9172); the neck (poly in four shots); both columns straight under the supply
+metals with no step, swap or hole, and the row order against `mrach`'s file; each supply piece one metal with its
+rail (chip 2's bar at (13527,9267) is absent in chip 1); nothing undrawn in the nest; `r78`'s numbers.
+What it could not check: the metal's body on the tie boxes' centre rows (edge lines only); whether the 9 px bar at
+y 9325-9332 between the VSS band and the rail head is only a poly edge (too narrow for a gap); `r78`'s rows y 9836,
+y 8295 and the column x 13394 other than by the under-rail measure; the inside of the `rdp3_lat` cell and `mrach`
+west of x 13425.
+
+Round 1: no findings that change a connection.
+
 ## Not done
 
-Nothing known undrawn in the region, and no uncertain item in `trace/rdp2.txt`. What is left is not tracing of new ground:
+Nothing known undrawn in the region. `trace/rdp2.txt` has one uncertain item, the probable contact `?C 13693,7432` in
+`r7_b0`'s cell (it decides no connection: "Run 2", piece `cc`). What is left is not tracing of new ground:
 
 1. **The package's first run was never reviewed** (2026-11-15, before the review rule): the two arrays are cell copies
    compared by `tools/rdp3_cmp.py`, and `rdp1` run 2 reviewed the same cells; the wiring of run 1 (the comparators'

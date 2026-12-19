@@ -522,6 +522,14 @@ M 13714,7552 y8056 w=20
 # no edge line between x 13656 and x 13720 at y 7390 in either metal shot, where the
 # cells r6_b0 and r4_b0 have two edge lines and open poly between.
 M 13660,7381:13716,7399
+# review round 1 (geometry only, all on r7_b0_q): the cell of r7_b0 has more metal than the
+# master, where the cells of r6_b0 and r4_b0 (759, 1518 px south) have bare ground between
+# strap and track (text maps of both metal shots, notes)
+M 13677,7328:13694,7372              # strap wider east over the output land (y 7329-7371, x to 13692)
+M 13690,7354:13705,7372              # and on to the track at y 7356-7371 (one 6 px line at x 13696: the land's east edge)
+M 13677,7405:13701,7415              # strap wider east at y 7407-7413 (x to 13699)
+M 13681,7419:13705,7462              # pad west of the track over the q drain; its bar y 7453-7461 joins the track
+?C 13693,7432 s=14x14                # ring with a bright centre in both metal shots; the stripped shots show no pits
 N M 13714,7800 r7_b0_q
 @alias r7_b0_q rdp2_t13714
 @alias r7_b0_q cnt_bus_c
