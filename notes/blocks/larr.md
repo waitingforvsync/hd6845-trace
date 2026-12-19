@@ -207,8 +207,9 @@ all three where they cross the edges of `eof`'s devices between the cells; on th
   metal is the VSS trunk that becomes rail E. Carry out of s6 (`larr_cout_g0`): contact 3094,14390 in gap 1 onto a
   poly band that runs right along y 14377-14395 and ends at x 3298, west of rail E (2026-12-19, sixth run:
   "The carry bands of the two gaps"; it was "followed to x 3300" until then). It gates nothing.
-  `larr_l0_g0` is the metal x 2880-2900 from s0's tap (11332) to s6's (14114); its
-  connection to anything else was not found, see Not done.
+  `larr_l0_g0` is the metal x 2880-2900 from s0's tap (11332) to s6's (14114); from there `bl0`'s diffusion
+  wire carries it west to its load and to `bl0`'s NOR (2026-12-19, seventh run: "The pull-ups of the two
+  all-ones lines"; it was "connection to anything else not found" until `bl0` and then).
 - Group 1 = s7-s9. Carry-in of s7 (`larr_cin_s7`) arrives as poly from the left column
   along y 14566. `larr_l0_g1` starts at a contact at 2892,14523 whose diffusion leaves
   to the left (2850-2880 x 14508-14540), runs down past s7-s9 and through gap 2 and
@@ -638,6 +639,89 @@ gates nothing: **the counter's carry out is not used**. The band and line H's st
 (`tools/px.py row 18116 3290 3314 2 all`: chip 1's metal shot has a light stripe 107-133/101-116 at
 x 3304-3306 between dark lines at x 3300 and x 3310, the clean shot pink 132-135/91-93/83-94 at x 3302-3304;
 `larr_hjoin.py fringe`, line `below`: a green stripe 88/124/46 at x 3303).
+
+### The pull-ups of the two all-ones lines, and the left column's rails (seventh run, 2026-12-19)
+
+Each all-ones line had its pull-downs and no load in the extraction. **Each has one depletion load, in the left
+column between the two rails' x, and no package had drawn either.** Found from the full extraction's list
+(`larr_l0_g0`, `larr_l0_g1` pulled down only) and views of the left column at 0.45-0.85x with every trace
+outlined (`cache/scratch/larr/r7_leftcol_mid.png`, `r7_leftcol_a.png`, `r7_leftcol_b.png`, `r7_leftcol_n.png`):
+these two are the only undrawn units in the column between y 6450 and y 18550.
+
+Traced (2 transistors, no new net, no `?` item):
+
+- **`larr_l0_g0` = NOR(`larr_n4_s0` .. `larr_n4_s6`)** and **`larr_l0_g1` = NOR(`bl0_w14308`, `larr_n4_s7`,
+  `larr_n4_s8`, `larr_n4_s9`)**, both firm (`tools/unsure.py --equations larr_l0_g`). So each line is high
+  exactly when no row of its group pulls it down ("all ones"), and `larr_l0_g1` also needs `bl0_w14308` low.
+
+**U1, the load of `larr_l0_g0`** (x 2675-2762, y 13938-14112; W/L 37/34), between m8's inverter and `bl0`'s
+NOR, standing on `bl0`'s diffusion wire y 14105-14122 (which is `larr_l0_g0` from the L0 metal's contact
+(2893,14114) west to the NOR's gate). Views `r7_u1_quad.png` (2.65x, four shots), `r7_u1_tie.png` (5x).
+
+- VCC: the rail x 2783-2833 has an arm west along y 13940-13988 over a box (2692-2736, 13940-13990) with a
+  contact at (2707,13958): ring and bright centre in both metal shots (240/229/148 at the centre), pits in
+  chip 2's stripped shot, cream with specks in the clean shot (`px.py col 2712 13926 14066 3`,
+  `row 13962 2672 2800 4`).
+- The plate: open poly x 2675-2759, y 13997-14031 (its edge lines at x 2672-2675 and 2756-2762, y 13989-13995
+  and 14031-14037; drawn to their inside). The strip crosses under it at x 2692-2729: two dark lines across
+  the plate at x 2690-2693 and x 2726-2732 in both chip-2 shots (`px.py row 14016 2660 2776 3`). South of the
+  plate the strip lies 20 px in the open (plain in chip 2, 168-173/132-140/83-88; green in the clean shot).
+- The output box (2692-2732, 14058-14108) **is one piece with the wire below it**: along y 14104 the wire's
+  north edge line is dark in the clean shot (32-56) at x 2664-2688 and x 2736-2776 and absent (cream,
+  171-200/149-195/86-127) at x 2692-2732 (`px.py row 14104 2664 2784 4 acid1b,metal,acid`). Both chip-2 shots
+  have a line there (48-90, against 43-50 over field at x 2768: `px.py col 2712 14084 14130 2`, `col 2768`):
+  the edge of the metal over the box and its ghost (trap 4), which the clean shot does not have. Along the
+  wire's centre chip 2 is plain right across x 2670-2770 (174-182/128-136/81-89): no poly crosses it
+  (`px.py row 14115 2650 2790 5`).
+- **A metal island with a contact lies on the output box** (centre (2707,14080); metal about x 2688-2734,
+  y 14060-14102): ring and bright centre in both metal shots, pits in chip 2's stripped shot, the box cream
+  (protected) in the clean shot with the open strip green just north of it. No metal leaves the island: plain
+  field west of it (`px.py row 14082 2670 2745 3`), the open strip north, the wire south, the tie box east.
+  It joins nothing the box does not; drawn as it is. (U2's output box has the same contact, there under the L0
+  metal: the build is the same, and here the wire is diffusion.)
+- The tie: the plate's east part (x 2735-2759) runs on south as a leg over field (orange without a break,
+  y 13999-14044: `px.py col 2750 13984 14096 3`) into a buried-contact box (2733-2762, 14050-14080): a dark
+  band y 14047-14059, a pale centre y 14062-14068, x 2740-2752 (142/134/72 in chip 2, red equal to green in
+  chip 1: trap 24's picture of a buried contact's centre; the leg above is 155-161/113-124/51-68), a band
+  y 14071-14080, field from y 14083. The output box reaches it by a tongue: on row 14067 the clean shot goes
+  from cream (to x 2732) through greenish 96-104/110-123 (x 2736-2740) to the box's dark centre with no
+  outline between, where row 14104 has the box's outline (32-41) at the same x (`px.py row 14067 2722 2776 2`).
+
+**U2, the load of `larr_l0_g1`** (x 2763-2930, y 15137-15224; W/L 32/38), the same build turned a quarter,
+between `bl0`'s inverter and m9, east of the VCC rail's contact and under the L0 metal of group 1. Views
+`r7_u2_quad.png`, `r7_u2_quad_e.png` (2.7x, four shots), `r7_u2_tie.png` (5x).
+
+- VCC: a box (2767-2820, 15164-15208) with a contact at (2786,15187), the rail bulging west round it (ring
+  x 2765-2774 and 2795-2798, centre x 2780-2792; clean shot cream x 2771-2816: `px.py row 15187 2756 2940 3`,
+  `col 2775 15146 15226 3`).
+- The plate: x 2823-2861, y 15143-15223 (its west edge under the rail at x 2819-2822; edges y 15138-15141
+  and y 15222-15228: `px.py col 2842 15126 15234 3`), salmon under the rail's margin and red-brown beyond in
+  the clean shot. The strip crosses under it at y 15174-15206 (dark lines across the plate at y 15168-15174
+  and y 15207-15210) and lies 15 px in the open east of it (`px.py col 2869 15130 15226 3`).
+- The output box (2880-2929, 15164-15208) carries a contact at (2903,15187) of the L0 metal of group 1
+  (x 2881-2903), which widens east into a pad there (ring x 2882-2894 and 2912-2918, centre x 2897-2909;
+  `col 2922 15146 15226 3`).
+- The tie: the plate's north part runs on east as an arm y 15143-15159 over field (orange x 2839-2872:
+  `px.py row 15152 2812 2926 3`), then **one** dark band x 2875-2884 with no field colour in it, then the
+  centre of a buried-contact box (2876-2907, 15137-15164) that lies under the L0 metal: bright in both metal
+  shots between two dark bars (trap 26: not a contact; the metal keeps its width), cream in the clean shot
+  (185-194/154-177/109-144). The box is open to the output box below it: down x 2894 the clean shot has the
+  north band at 78-87 (y 15140-15142), the cream centre y 15146-15156, only a shallow dip (134-147) at
+  y 15158-15160, and cream again from y 15162, the output box (`px.py col 2894 15122 15216 2`).
+
+**The two rails of the left column** (VSS x 2605-2655, VCC x 2783-2833). `mal`'s piece at each stage and the
+cell `larr_mainv`'s piece covered them except in seven stretches each, which are drawn now: y 7790-7800,
+11672-11819, 12474-12513, 13819-14090, 14770-15289, 15945-15984 and 16639-16837 (drawn with 5 px of overlap
+at each end; the list is where no metal item of any package 29 px wide or more lay on the rail's x). Each
+stretch was read in both metal shots with `tl5_tracks.py v 2630 Y0 Y1 --half 12` and `v 2808 ...`: every
+stretch "without metal in both" is a bar of 8-13 px, in pairs about 10 px apart (the two edges of a poly row
+crossing beneath: m5's and m7's source rows, the gate rows), except 20 px at (2625,14985) on the VSS rail: a
+dark spot about 15 px across in the metal in both chips, with metal all round it and plain field under it in
+the clean shot (`r7_vss_14990.png`, 2.4x, four shots). No contact of either rail lies in the stretches other
+than U1's and U2's (the long greenish stretches the same command reports in the clean shot are the grey-khaki
+of field under a rail's middle, trap 1; seen on the views named above). With them `vss` is drawn as 17
+separate pieces (24 before) and `vcc` as 11 (18). Not drawn: the VCC rail's two gaps north of y 6719
+(y 6461-6499, 6547-6719), where it meets `tla`'s and `ur`'s metal, and both rails south of y 18793.
 
 ### Bit numbering (two driver inputs followed to the left column; order still open)
 

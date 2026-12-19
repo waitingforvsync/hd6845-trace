@@ -835,3 +835,69 @@ C 3096,18122
 P 3082,18107:3112,18137             # the pad under the contact
 P 3107,18116 x3298 w=18             # the band
 P 3278,18107:3299,18133             # its foot: the end
+
+# ================================================================ seventh run (2026-12-19): the pull-ups of the two
+# all-ones lines, and the two rails of the left column between the stages.
+# Each all-ones line (larr_l0_g0 of rows s0-s6, larr_l0_g1 of rows s7-s9) has ONE depletion load, in the left
+# column between the two rails' x: U1 on bl0's diffusion wire y 14105-14122 (larr_l0_g0), U2 beside the L0 metal
+# of group 1.  Both are the same build: a box with a VCC contact, a strip under a poly plate, an output box
+# with a metal contact, and the plate's poly tied to the output box by a buried contact on a tongue of the box.
+
+# ---- U1: the load of larr_l0_g0 (x 2675-2762, y 13938-14110)
+M 2690,13940:2790,13988             # arm of the VCC rail west over the contact
+D 2692,13940:2736,13990             # box with the VCC contact
+C 2707,13958
+D 2692,13985:2729,14062             # the strip south: under the plate (channel W 37), then 20 px in the open
+P 2675,13997:2759,14031             # the plate (drawn inside its edge lines; they are at y 13992 and y 14035)
+P 2735,14026:2758,14073             # its east part runs on south as a leg, over field, into the tie box
+D 2692,14058:2732,14112             # output box: its south end is one piece with bl0's wire (D 2515,14105:2876,14122)
+D 2727,14056:2757,14076             # the box's tongue east under the leg's foot
+B 2733,14050:2762,14080             # buried contact: the load's gate on its output
+M 2688,14060:2734,14102             # a metal island over the output box's contact: no metal leaves it
+C 2707,14080
+D 2692,14105:2876,14122             # bl0's wire again from the box east to the contact box of the L0 metal, so that this file extracts alone
+
+# ---- U2: the load of larr_l0_g1 (x 2763-2930, y 15137-15224), turned a quarter
+M 2763,15161:2800,15212             # the VCC rail bulges west round the contact
+D 2767,15164:2820,15208             # box with the VCC contact
+C 2786,15187
+D 2815,15174:2884,15206             # the strip east: under the plate (channel W 32), then 15 px in the open
+P 2823,15143:2861,15223             # the plate
+P 2850,15143:2888,15159             # its north part runs on east as an arm, over field, into the tie box
+D 2880,15164:2929,15208             # output box under the pad of the L0 metal
+C 2903,15187
+M 2879,15163:2928,15211             # the L0 metal of group 1 widens east into a pad over the contact
+D 2880,15140:2906,15168             # tab of the output box north under the tie box
+B 2876,15137:2907,15164             # buried contact: the load's gate on its output
+
+# ---- the two rails of the left column, where no package had drawn them (between mal's stages; mal's and the
+# cell larr_mainv's pieces cover the rest).  VSS x 2605-2655, VCC x 2783-2833; each stretch read in both metal
+# shots (tl5_tracks.py v, --half 12): only the 8-13 px bars of rows crossing beneath.
+M 2605,7785:2655,7805
+N M 2630,7795 vss
+M 2605,11667:2655,11824
+N M 2630,11745 vss
+M 2605,12469:2655,12518
+N M 2630,12494 vss
+M 2605,13814:2655,14095
+N M 2630,13950 vss
+M 2605,14765:2655,15294
+N M 2630,15000 vss
+M 2605,15940:2655,15989
+N M 2630,15965 vss
+M 2605,16634:2655,16842
+N M 2630,16740 vss
+M 2783,7785:2833,7805
+N M 2808,7795 vcc
+M 2783,11667:2833,11824
+N M 2808,11745 vcc
+M 2783,12469:2833,12518
+N M 2808,12494 vcc
+M 2783,13814:2833,14095
+N M 2808,13950 vcc
+M 2783,14765:2833,15294
+N M 2808,15000 vcc
+M 2783,15940:2833,15989
+N M 2808,15965 vcc
+M 2783,16634:2833,16842
+N M 2808,16740 vcc
