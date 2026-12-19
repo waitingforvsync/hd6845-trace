@@ -469,3 +469,11 @@ N P 14330,18557 clk_n
 M 14270,18620:14345,18672           # the island
 C 14321,18643 s=22x22
 N M 14300,18662 padring_isl18643
+
+# ---- a poly stub beside the capacitor (review round 8): a branch of clock's poly column (trace/clock.txt,
+# ?P 14412,18845:14452,19065, CLK's node) runs west along y 18870-18893 and turns north at x 14272-14296 to a free end
+# at y 18829, open poly over field. It crosses no diffusion and touches nothing: 35 px of field lie between its end and
+# the corner (14240,18819) of the VCC diffusion, and 150 px of field between it and the foot of the capacitor's gate
+# stem, which stands at the same x.
+P 14272,18870:14425,18893
+P 14272,18829:14296,18893
