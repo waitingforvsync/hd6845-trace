@@ -590,7 +590,7 @@ cell (the row's west end differs from stage to stage), with nothing else changed
 Round 3: no findings.
 
 **Round 4, full review of the thirteen copies of `larr_mainv` and of the gate row's west end at all fourteen
-stages** (2026-12-19 07:40 +0000; commit 8f86a343; images `cache/scratch/larr/review-4/`, 28). Told to suspect: a
+stages** (2026-12-19 07:14 +0000; commit 8f86a343; images `cache/scratch/larr/review-4/`, 27 files, 28 by the reviewer's count). Told to suspect: a
 copy that differs from the master (the flipped m11-m13 and the copies beside open ground first); the two boxes
 of the bar at each copy and the load's tie box beside `rst_ma`; the nine pads (contact, position, the side the
 metal leaves, a second poly or metal); the rows between pad and unit (m7's under three or four bundle metals);
