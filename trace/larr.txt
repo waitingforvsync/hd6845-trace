@@ -916,12 +916,12 @@ N M 2808,16740 vcc
 @cell larr_yhold tag=s1
 # Y's leg under Vm6, the run east, the area in the gap
 D 3903,11818:3921,11892
-D 3903,11879:3990,11892
-D 3975,11880:3990,11921
+D 3903,11879:3993,11892
+D 3975,11880:3993,11921
 # the band under the block, from the area into the strap's south box
 D 3986,11901:4102,11921
 # the pad with the contact of rail F, and the block
-P 3997,11858:4030,11890
+P 4000,11858:4030,11890
 C 4012,11872 s=20x20
 M 3999,11858:4045,11888             # rail F's metal over the contact (the rail itself is eof's: M 4022,10966 y18132 w=47)
 N M 4022,11872 vss

@@ -746,7 +746,7 @@ the strap node.**
   (`col:3912:11816:11946`). West of it field separates it from Z's box (open and greenish in the clean shot,
   plain in chip 2, x 3888-3896: `row:11868:3860:3944`). It turns east as a band y 11879-11892 under `eof_ypd`'s
   metal (x 3948-3966; tan x 3944-3972, `row:11886:3888:4004`) into an area in the open gap between that metal
-  and rail F, x 3975-3990, y 11880-11921: down x 3984 no line crosses it from y 11882 to y 11916 (chip 2's metal
+  and rail F, x 3975-3993, y 11880-11921: down x 3984 no line crosses it from y 11882 to y 11916 (chip 2's metal
   shot 163-173/137-143/73-87, its stripped shot red over green by 10-21, the clean shot reddish), and field is
   seen south of it at y 11930-11936 as the control (clean shot red = green, stripped shot -17 to +6;
   `col:3984:11862:11966`).
@@ -763,7 +763,7 @@ the strap node.**
   217/163/101), the lower one dim (152-189/104-129/74-96; poly by chip 2's stripped shot, red over green by 30-63
   along `row:11930:3992:4096` against 0-13 on field under the same rail), and the foot band under the same rail
   is the tan of diffusion (202/164/130) (`col:4020:11850:11966`, `col:4046:11876:11966`).
-- **The gate is on `vss`: rail F's fifth ring (4012,11872) is a contact onto the block's pad** (x 3997-4030,
+- **The gate is on `vss`: rail F's fifth ring (4012,11872) is a contact onto the block's pad** (x 4000-4030,
   y 11858-11890, one poly with the block: cream without a line from y 11860 to y 11896 down x 4020 but for
   the hole). `row:11872:3990:4056` in five shots: a ring (x 3994-4004, x 4020-4022) round a bright centre
   (x 4008-4016) in both metal shots, and a hole at x 4006-4018 in all three stripped shots (chip 2 pale
@@ -978,12 +978,17 @@ Fourth run (in `ports.d/larr.txt`):
 - **Hold device: depletion or not** is not visible; as for the one on the stored bit.
 
 - **The hold device of line Y (eighth run): the area's east edge against the pad's west edge.** On the rows
-  of Y's run (y 11880-11897) the diffusion's east edge and the west edge of the `vss` poly (the pad and the
-  block's upper part) lie within 13 px under rail F's west edge line. Read as two edges with field between, no
-  buried contact: at 1 px along y 11888 the clean shot has two minima (x 3987, 102/64/63, and x 3994-3995,
-  65/71/40) with a grey plateau between (x 3989-3991, 106/84/82 to 102/99/84), no box is seen in any shot
-  (`r8_j1.png`, 8x), and the dark line x 3990-3995 runs on north past the diffusion's corner to y 11872, beside
-  the green pocket, so it is the pad's outline. A tie there would hold line Y at `vss` in every row. No
+  of Y's run (y 11880-11897) the diffusion's east outline (x 3992-3997) and the west edge of the `vss` poly
+  (x 3999-4001: the pad and the block's upper part) lie about 5 px apart under rail F's west edge line, and no
+  shot resolves field between them (along y 11888 at 1 px the clean shot falls to 65/71/35 at x 3994-3995 and
+  ramps without pink into cream at x 4004; review round 10 corrected the tracer's "grey plateau", which is the
+  margin's shoulder west of the outline). Read as two edges, no buried contact, on these grounds: the same
+  poly edge has pink field west of it on the rows north of the diffusion (y 11863: 177-183/119-128 at
+  x 3993-3998 against the red rim at x 4000-4002) and tan diffusion west of it on the band's rows (y 11908, the
+  same rim); the line x 3992-3997 bends east at y 11896-11900 into the band's north edge under the block
+  (`col 3995 11890 11906 1`: dark to y 11896, tan from y 11901), so it is the diffusion's outline and passes
+  outside the poly; the pad is cream from x 4004 as it is north of the hole; and no box is seen in any shot
+  (`r8_j1.png`, 8x; the reviewer's `review-10/j1.png`). A tie there would hold line Y at `vss` in every row. No
   uncertain item.
 - **The same device: depletion or not** is not visible (as for Pq and `larr_rl`'s). With its gate on `vss` an
   enhancement device would never conduct; drawn `kind=hold`.
@@ -1271,6 +1276,45 @@ bars over U2's tie box (earlier work; the clean shot's protected colour shows th
 between the stretches at tracing zoom (1.25x only: nothing undrawn seen).
 
 Round 9: no findings that change a connection.
+
+### Round 10 (eighth run): full review of the master of `larr_yhold`, 2026-12-19
+
+A fresh agent (Claude Fable 5.2) on commit f5ca8a03, before the copies were placed; the cell master in row s1
+(x 3900-4102, y 11818-11960) and every place it meets `eof`'s and `larr_lat`'s geometry. Told to suspect: the
+pad's west edge against Y's area (a tie would put Y on `vss`); whether the ring (4012,11872) is a contact, and
+onto poly; the three bands as one block over a diffusion band, and the band's two ends; the area in the open
+gap (traps 28, 38); the foot band under rail F and in the gaps (a gate, a line across), its joins with the
+neck and the south box; the gap between Vm6's poly foot and the band (trap 42); Y's leg against Z's box, the
+run against the neck; anything undrawn in the knot. Six images (7.5x in four shots), the rest by `px.py` at
+1 px, `opendiff.py` and the extraction with every file loaded.
+
+One finding, **geometry only** (confirmed by the tracer: `px.py row` at 1 px along y 11863, 11888, 11898 and
+11908, `px.py col 3995 11890 11906 1`): on the rows of Y's run the area's east outline is the line
+x 3992-3997 and the poly's west edge is at x 3999-4001, about 5 px apart with nothing resolved between; the
+notes' "two minima with a grey plateau" did not show field (the west minimum is the margin's shoulder). The
+edges were drawn 3 px west of that. Fixed: `D 3975,11880:3993,11921` and the run to x 3993 (were 3990), the
+pad `P 4000,11858:4030,11890` (was 3997); the Ambiguity is reworded with what does exclude a tie (the
+outline bends east into the band's north edge and passes outside the poly; the same poly edge with pink field
+and with tan beside it on the rows north and south; cream from x 4004; no box). Connections unchanged:
+
+   `tools/t.sh larr sameconn.py f5ca8a03`: `connections identical`
+   `.venv/bin/python tools/sameconn.py f5ca8a03`: `connections identical` (2535 nets, 5388 transistors).
+
+Checked and found as drawn: the contact (ring and bright centre in both metal shots, a hole at x 4006-4018 in
+all three stripped shots like the poly contact (3958,11848), cream poly round it unlike the tan at rail F's
+diffusion contact (4018,11826)); the block one poly (lines of 6 px between the bands in both metal shots, the
+middle band 240/172/120 under the rail with a poly end at x 4000-4002 and x 4084-4088, the lower band not
+diffusion, no box at either end); the band tan at x 3990-3998 and from x 4089 to x 4116, the south box one
+diffusion (`col 4100`, y 11904-11954); the area (lines across the gap only at y 11877 and y 11923; redder
+than the field at y 11930-11936 in three shots); the leg and the run (tan, no line, no hole, no pad on either
+metal; field at x 3888-3896 against Z's box, unbroken y 11856-11908); the run against the neck (field); the
+foot band (tan without a line under rail F, the dark patches on the rail at different places in the two
+chips; green field x 3926-3932 against Vm6's foot; joined to the neck and the south box); the stub (ends
+y 11864, field to y 11880); nothing undrawn (`opendiff.py`, an overlay); the extraction as claimed. The same
+profile of the pad's edge holds on all fourteen rows. Not checked: the implant; what lies in the 5 px between
+the area's outline and the pad; chip 2's stripped shot under rail F (fringes).
+
+Round 10: no findings that change a connection.
 
 ## Not done
 
