@@ -4,24 +4,22 @@ Trace: `trace/bc1.txt`. Scratch: `cache/scratch/bc1/`. Coordinates are metal-sho
 
 ## Status
 
-Traced and shipped (extracts clean with `@requires cdp4`: no errors, no open nets;
-overlays checked on the clean, stripped and metal shots):
+As of 2026-12-19 15:10 +0000 (run 2: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
+of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests on).
 
-1. **The driver of the row D latch strobe** (left gate group, x 7470-7860,
-   y 14950-15600): a 2-input NAND and two identical strong inverters.
-   `cdp4_ld6` = `bc1_ld_in1` AND `bc1_ld_in2`; a twin output `bc1_ld_a` (same logic,
-   separate inverter) leaves upward at x 7448. The strobe metal is traced all the way
-   to `cdp4`'s drawn end.
-2. **Column A of the right gate group** (x 7990-8565, y 15070-15990): two inverters and
-   three 2-input NANDs that decode two bus lines (`r8_b5_q`, `r8_b4_q`) into three of the
-   four one-of-four lines (active low), plus one inverter with a weak load. All their
-   wiring in the channel is traced.
-3. **Routing field**: the six data lines of `cdp4` row D as far as they were followed
-   (lines 1 and 2 joined to `cdp3_g_c2`, `cdp3_g_c3`).
-
-Not traced: the sources of `bc1_ld_in1` / `bc1_ld_in2` (lower left gate group), the
-left column of the left group, the dense column B right of the VCC rail x 8534, the
-gates below y 16000 in column A, most of the routing field. See Not done.
+- **This file's own part** (`trace/bc1.txt`, drawn 2026-11-15 and 2026-11-27; 22 transistors): the strobe driver of
+  `cdp4`'s 6-bit latch row D (`bc1_ld_n` = NAND(`bc1_ld_in1`, `bc1_ld_in2`), `cdp4_ld6` = NOT `bc1_ld_n`, its twin
+  `bc1_ld_a`), column A's decode of R8's bits 5 and 4 (`r8_b5_q_n`, `r8_b4_q_n`, `bc1_dec00_n`, `bc1_dec10_n`,
+  `bc1_dec01_n`), the weak inverter `bc1_g6_out` = NOT `bc1_g6_in`, the six data lines of row D and the channel's
+  metals. All nine equations are FIRM (`tools/unsure.py --equations`). One uncertain item: the thin metal of
+  `bc1_dec00_n` over inverter U's tie box (`?M`, Ambiguity 7).
+- **Run 2** re-read this part against the photos (it had never had an independent review but for piece `s01w`):
+  the pull-downs of the four NANDs are wider than they were drawn (66 for 50 in column A, 115 for 62 under RL3),
+  a poly stub drawn on field is gone, the metal over the tie box is `?M`; no connection changed. The ports of the
+  first run are in `ports.d/bc1.txt` (34 lines; no open end).
+- **The rest of the region is other files'**: column B, the west gate column under RL1 and the units under RL3
+  south of y 15600 (`trace/eof.txt`), the gate column between RL2 and RL3 (`trace/bc3.txt`), the bus lines
+  y 14394-14655 (`trace/bc2.txt`), the rows and tracks west of x 7550 (`trace/busl.txt`).
 
 ## Inventory
 
@@ -116,7 +114,8 @@ bc1_ld_a = NOT bc1_ld_n                      inverter cell 1 (y 14978-15163)
 So the row D latches of `cdp4` are transparent while `bc1_ld_in1` and `bc1_ld_in2`
 are both high, and `bc1_ld_a` is an identical, separately buffered copy.
 
-- **NAND.** VSS contact (7674,15560) on RL3; diffusion column x 7637-7699 crossed by
+- **NAND.** VSS contact (7674,15560) on RL3; diffusion column x 7637-7752 (corrected 2026-12-19, run 2: it was
+  drawn x 7637-7699, the width of RL3; the stack runs on east of the rail, "Run 2", piece `w`) crossed by
   band 2 (y 15514-15534, input 2, next to VSS) and band 1 (y 15467-15486, input 1,
   next to the output); output node y 15442-15464. Load: poly block 7523-7567 x
   15404-15483 over the strip y 15441-15481, land contacted by RL2 at (7485,15462), gate
@@ -210,18 +209,19 @@ that goes to a contact on a channel track.
 | 3 | 15335-15507 | `bc1_dec00_n` = NAND(`s1_n`, `s0_n`) | contacts (8098,15390), (8186,15433) | x 8056 up to contact (8056,14960) |
 | 4 | 15507-15677 | `bc1_dec10_n` = NAND(`s1`, `s0_n`) | contacts (8143,15563), (8186,15605) | contact (8056,15652), metal left to x 8012, up to y 14913, right to contact (8100,14913) |
 | 5 | 15676-15855 | `bc1_dec01_n` = NAND(`s1_n`, `s0`) | contacts (8186,15738), (8229,15780) | contact (8186,15823), metal to x 8143, down to y 16170, left to x 8056, down out of the block |
-| 6 | 15853-15990 | `bc1_g6_out` = NOT `bc1_g6_in` | x 8143 from below the block, jog at y 16260 to x 8186, contact (8186,15910) | contact (8229,15956), x 8229 down to contact (8229,16107), poly right into the untraced gates below y 16000 |
+| 6 | 15853-15990 | `bc1_g6_out` = NOT `bc1_g6_in` | x 8143 from below the block, jog at y 16260 to x 8186, contact (8186,15910) | contact (8229,15956), x 8229 down to contact (8229,16107) on a pad; the pad's row leaves along y 16121-16139 into `eof`'s latch `lat18` (corrected 2026-12-19, run 2: a poly drawn east from the pad along y 16107 lay on field) |
 
 - In each NAND the input nearer VSS is the first one listed.
 - Low when: `dec00_n` s1=0,s0=0; `dec10_n` s1=1,s0=0; `dec01_n` s1=0,s0=1. There is no
   gate for s1=1,s0=1 in this column.
-- Loads: gates 1-5 W/L about 26/52; gate 6 about 33/78 (weaker).
+- Loads: gates 1-5 W/L about 26/52; gate 6 about 33/78 (weaker). Pull-downs (run 2): the inverters' 44-50/22, the
+  NANDs' 66/22 (their stacks are wider than the rail: "Run 2", piece `w`).
 - Where the outputs go (traced): `bc1_dec00_n`: poly from (8056,14960) right along
   y 14960, up at x 8255, right along y 14913 under R1 and the R2 feeder to a contact at
-  (8642,14910) on the thin vertical metal x 8642 that runs down column B (seen to
-  y 16000; its taps not traced). `bc1_dec10_n`: poly from (8100,14913) right, up at
-  x 8210, right along y 14870 under R1 to about x 8500, where it continues right
-  under or into a horizontal metal line (not resolved, not followed).
+  (8642,14910) on the thin vertical metal x 8642 that runs down column B (it has no tap there and ends on the pad
+  (8643,17560): `eof` run 126). `bc1_dec10_n`: poly from (8100,14913) right, up at
+  x 8210, right along y 14870 under R1 to about x 8500, where it runs on east under the VSS band without a contact to the
+  pad (8792,14870) (`eof` run 127).
 
 **Believed, not traced:** a 2-to-4 decode of a two-bit register field that arrives on
 the bus from the left (the widths suggest one of the two-bit fields of R8 or R10, but
@@ -242,24 +242,26 @@ The vertical x 8837 has further contacts at about y 15127, 15300, 15455, 15520.
 
 | Name | Layer | Where it crosses | Direction | What |
 |---|---|---|---|---|
-| `cdp4_ld6` | metal | x 7947, y 14050 (drawn up to y 13835, overlapping `cdp4`'s metal) | driven inside | row D latch strobe = in1 AND in2 |
+| `cdp4_ld6` | metal | x 7947, north of y 14050; the port is where it meets `cdp4`'s metal, (7947,13840) | driven inside | row D latch strobe = in1 AND in2 |
 | `bc1_ld_a` | metal | x 7448, y 14050 (continues up) | driven inside | twin of the strobe; believed to go to `cdp4_ld` |
-| `bc1_ld_in1` | poly | y 15822, drawn to x 7750 (continues left into the lower left group) | from the lower left group | NAND input next to the output |
-| `bc1_ld_in2` | metal | x 7882, y 16300 (continues down); tap poly y 16258 drawn to x 7750 | unknown | NAND input next to VSS |
-| `cdp3_g_c2` | poly | y 14089, x 7000; metal x 7189, y 14040 | unknown | row D data line 1 |
-| `cdp3_g_c3` | poly | y 14132, x 7000; metal x 7231, y 14040 | unknown | row D data line 2 |
-| `cdp3_g_c4`..`cdp3_g_c7` | poly | y 14175, 14218, 14261, 14304 at x 7000; drawn east to x 8040 (continue); metal x 7274, 7317, 7360, 7404 at y 14040 | unknown | row D data lines 3-6 (believed `cdp4_in6_s3`..`s6`) |
-| `r8_b5_q` | metal | bus line y 14832, drawn from x 8040 (the line continues left to about x 7790) | from outside | decoder input, low bit |
-| `r8_b4_q` | metal | bus line y 14873, drawn from x 8040 (continues left to about x 7790) | from outside | decoder input, high bit |
+| `bc1_ld_in1` | poly | (7750,15822): the row west of the pad (7838,15820); `eof` draws it on | from outside | NAND input next to the output |
+| `bc1_ld_in2` | metal | (7882,16300), south (`bc3`'s L1 output); the tap poly's end (7750,16258), which `bc3` draws on | from outside | NAND input next to VSS |
+| `cdp3_g_c2` | poly | y 14089, x 7000; metal x 7189, y 14040; the foot (8073,14045) of `cdp4`'s track | unknown | row D data line 1 |
+| `cdp3_g_c3` | poly | y 14132, x 7000; metal x 7231, y 14040; the foot (8465,14045) of `cdp4`'s track | unknown | row D data line 2 |
+| `cdp3_g_c4`..`cdp3_g_c7` | poly | y 14175, 14218, 14261, 14304 at x 7000; drawn east to x 8040 (`bc2` draws them on); metal x 7274, 7317, 7360, 7404 at y 14040 | unknown | row D data lines 3-6 |
+| `r8_b5_q` | poly | (7550,14827): the row from `busl` to the pad (7795,14828) and the bus line y 14832 (piece `s01w`) | from outside | decoder input s0: R8's bit 5 |
+| `r8_b4_q` | poly | (7550,14870): the row from `busl` to the pad (7838,14871) and the bus line y 14875 (piece `s01w`) | from outside | decoder input s1: R8's bit 4 |
 | `bc1_dec01_n` | metal | x 8056, y 16300 (continues down) | driven inside | low when s1=0, s0=1 |
-| `bc1_dec10_n` | poly | y 14870, drawn to x 8500 (continues right) | driven inside | low when s1=1, s0=0 |
-| `bc1_dec00_n` | metal | x 8642, drawn y 14898-15060 (continues down column B) | driven inside | low when s1=0, s0=0 |
+| `bc1_dec10_n` | poly | (8500,14870); `eof` draws it on east | driven inside | low when s1=1, s0=0 |
+| `bc1_dec00_n` | metal | (8642,15060); `eof` draws it on down column B | driven inside | low when s1=0, s0=0 |
 | `bc1_g6_in` | metal | x 8143, y 16300 (continues down) | from outside (below) | input of inverter 6 |
-| `bc1_g6_out` | poly | y 16107, drawn to x 8300 | driven inside | into the untraced gates at y 16000-16300 |
-| `vss` | metal | R1 x 8360 and RL3 x 7666, drawn to y 16300 (continue down); tops not joined to `cdp4`'s rails in the trace | - | rails |
-| `vcc` | metal | R2 x 8534 and RL2 x 7495, drawn to y 16300 (continue down); tops not joined | - | rails |
+| `bc1_g6_out` | poly | the pad (8229,16107), port (8229,16122); `eof`'s row y 16121-16139 leaves it | driven inside | the data of `eof`'s latch `lat18` |
+| `vss` | metal | R1 x 8336-8384 and RL3 x 7641-7691 at y 16300 (`eof` and `bc3` draw them on) | - | rails |
+| `vcc` | metal | R2 x 8510-8558 and RL2 x 7470-7520 at y 16300 | - | rails |
 
-Seen, not drawn: the 13 bus lines at their left ends (x 7790) and right ends.
+The same ports, one per line, are in `ports.d/bc1.txt` (since run 2 for the first run's; `tools/ports.py --prefix bc1`:
+52 meetings, every name agreeing; `tools/openports.py --prefix bc1`: 30 joined, no open end). The 13 bus lines are
+drawn by `bc2`, `eof` and piece `s01w`.
 
 ## Ambiguities
 
@@ -285,40 +287,43 @@ Seen, not drawn: the 13 bus lines at their left ends (x 7790) and right ends.
    between the load gate and the bottom band of the gate. If the block were field, the
    inverter would have only the top band as its gate (W about 120 instead of 250) and
    the load would have no drain: so the drawn reading is the only one that gives the
-   load a path. For the NAND the column is drawn only as wide as RL3 (x 7637-7699);
-   whether it extends right of the rail under the two bands was not settled (width only).
+   load a path. For the NAND the column was drawn only as wide as RL3 (x 7637-7699);
+   whether it extends right of the rail under the two bands was not settled (width only). **Settled 2026-12-19
+   (run 2, piece `w`): it does, to x 7752**; its outline is a line of its own there, which crosses both bands.
 5. **Data lines between x 7430 and x 8040**: followed at 1.6x and 2x only
    (`topL.png`, `top2.png`): straight salmon bands at constant y in the clean shot,
    under seven vertical metals. No contact was seen on them there, but they were not
    examined at high zoom. The four `bc1_d` lines are not joined to their `cdp4` tracks.
 6. **`bc1_ld_in2` at the contact (7880,16252)**: the vertical metal x 7882 appears to
    continue below this contact (bright in the metal shot to y 16320, 20 px gap in the
-   automatic metal detection at the contact itself). Drawn as one line.
+   automatic metal detection at the contact itself). Drawn as one line. (Run 2: `tools/tl5_tracks.py v 7882 15490
+   16300` is without metal near the pad only on y 16238-16255 and 16265-16281, the two sides of its ring; the metal
+   is there in both chips north and south of them.)
+7. **The thin metal x 8642 (`bc1_dec00_n`) over inverter U's tie box** (8626-8650, 14973-15003): drawn `?M` for
+   y 14969-15025 since run 2 (it was plain `M`, drawn before trap 27; R41). Over the box neither metal shot shows the
+   metal's body (`tools/tl3_thin.py 8637 8650 14895 15065 --thr 176 --min 8`: dark in both for y 14971-14984 and
+   14995-15010), and the box is as wide as the metal, so the two edge lines found on its rows are not shown to be
+   the metal's own ("Run 2", piece `m`). Read as the metal passing over with no contact; a break inside the box's
+   rows is not excluded. With a break `eof`'s NOR `u6` would lose its second gate; with a contact the decode line
+   would be shorted to U's output. Of one kind with `eof`'s Ambiguity 359 (three more boxes under the same metal).
+   What would settle it: another die, or a copy of U's build with no metal over its tie box.
 
 ## Not done
 
-In order of value:
+Nothing known undrawn in the region (x 7000-9000, y 14050-16300; run 2's survey). What is left:
 
-- **Sources of `bc1_ld_in1` and `bc1_ld_in2`**: the lower left gate group, x 7190-7860,
-  y 15570-16300 (`LL_a.png`). Start from the poly y 15822 going left from (7838,15820)
-  and the poly y 16258 going left from (7880,16252). This is the logic that times the
-  14-bit latch (rows C and D of `cdp4`).
-- Where `bc1_ld_a` goes above y 14050 (x 7448), to confirm it is `cdp4_ld`.
-- Left column of the left group, x 7200-7520, y 15030-15560 (inverter, NOR, one more:
-  see Inventory) and its inputs from the field on the left (verticals x 7058, 7101,
-  7145, 7188 with contacts on polys).
-- Column B, x 8560-8900, y 14940-16300 (dense; start with `d1a.png`, `e1.png`,
-  `e1b.png`). Open questions there: the boxes under the thin metal x 8642 at 8616-8651 x
-  14977-15006 and 8621-8648 x 15157-15193 (buried contacts or taps of `bc1_dec00_n`?);
-  the island at 8569-8619 x 15145-15190 with a metal contact at (8590,15170) to a short
-  vertical metal x 8592 that ends on a second contact at (8590,15380). The stripped
-  chip-2 shot (`--layers acid`) showed poly far more clearly than the clean shot in
-  the left group; try it here first.
-- Column A below y 16000 (the gates fed by `bc1_g6_out`; contacts at (8290,16030),
-  (8229,16171), (8143,16215)).
-- Routing field: the 13-line bus (where `r8_b5_q`, `r8_b4_q` and the other 11 lines come
-  from and go), data lines 3-6 east of x 8040, the supply joints.
-- Channel tracks x 7924, 7969 and 8012 below y 15865.
+1. **Uncertain, not decidable in these photos**: the thin metal x 8642 (`bc1_dec00_n`) over inverter U's tie box
+   (y 14969-15025; Ambiguity 7), of one kind with `eof`'s three `?M` further down the same metal (its Ambiguity 359).
+2. **Re-read items that name this region and are not this file's**: R41 and R46 are done for this file (run 2); the
+   load ties of column B's units under the thin metal x 8642 and the units themselves are `eof`'s (`?` items there).
+3. Not looked at again in run 2: the bus lines y 14354-14914 east of x 8040 and the gate groups of `eof` and `bc3`
+   in the region (each reviewed with its own package); they were only searched for undrawn features.
+
+The list of 2026-11-15 that stood here is done, item by item: the sources of `bc1_ld_in1`, `bc1_ld_in2` (`bc3`,
+`eof` run 131); `bc1_ld_a` above y 14050 (`busl`: it is `cdp4_ld`'s line, marked there); the left column of the left
+group and column B (`eof`); column A below y 16000 (`eof`: latch `lat18`); the 13-line bus (`bc2`, `eof`, piece
+`s01w`; R10); the channel tracks x 7924, 7969, 8012 below y 15865 (`eof`).
+
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
@@ -400,6 +405,96 @@ other two, `r8_b6_q` and `r8_b7_q` (`bc2` runs 2-3, same day). So, believed: the
 two-bit skew fields, this one (which feeds the DISPTMG path through `bc1_dec01_n`) the display enable's.
 
 Not done: the wires' north ends (in `tl6`, `tc2`, `tlb`); the other bus lines.
+
+## Run 2 (2026-12-19): the survey, and the re-read of this file's own gates
+
+Tom Seddon's loop, Claude Fable 5.2; 2026-12-19 14:30-15:15 +0000. The Queue row asked for one survey of the region
+and for what it found undrawn. It found nothing undrawn, and that this file's own 22 transistors (drawn
+2026-11-15, before reviews were required) had never been reviewed but for piece `s01w`. So the run's piece is a
+re-read of them with the open re-read items that name them, and a full review in two halves (Review, rounds 2-3).
+
+### The survey: nothing undrawn
+
+What "nothing undrawn in x 7000-9000, y 14050-16300" rests on, for what it is worth (guide, trap 40):
+
+- `tools/undrawn.py 7000 14050 9000 16300 --cell 100 --layers DPMBC` (no `TRACE`): 1 % of the region lies further
+  than 40 px from drawn geometry, in six patches of field (x 7800-7999, y 14950-15450; x 8000-8099, y 15650-16050;
+  and four cells at (7200,14950), (8200,14950), (8900,15050-15250), (7200,16250)).
+- `tools/bd1_audit.py` (no `TRACE`) over four tiles of 1000 x 1125 px, its list 2 (metal seen in both metal shots
+  more than 6 px from any drawn metal): none in any tile. With `--only bc1`: every contact of this file on a thin
+  metal has its hole in the clean shot; the holes with no contact are the four patches over U's tie box (piece
+  `m`); list 4 (field colour inside a drawn thin poly) has two patches, both on the stub of piece `p`.
+- Five views of the clean shot with every package's trace outlined: the routing field at 0.65x and the gate groups
+  in four tiles of 1000 x 700 px at 1.3x: every pad, row, box and track seen is outlined.
+- `tools/tl5_tracks.py v` (metal in both chips) down the channel tracks x 8012, 8056, 8098, 8143, 8186, 8229
+  (y 14880-16300) and along this file's other metals (x 7795, 7838, 7882, 7752, 7448, 7427, 7338; the legs y 15045,
+  14913, 14283, 14803, 14627): each stretch without metal is a pad's ring, a bar of 8-13 px over an edge underneath,
+  or a gap between two metals that the trace also has (x 7795: the strobe's leg ends at y 15045 and `bc1_ld_n`'s
+  metal begins at the pad (7795,15086); x 8186: `r8_b5_q` jogs to x 8229 at y 15089 and gate 1's output begins at the
+  pad (8186,15172), with open ground between in the clean shot).
+- Not searched again: inside the gate groups of `eof` and `bc3` at more than 1.3x.
+
+R10 (the 13-line bus): its last four lines are drawn end to end by `eof` (y 14698 and y 14741: run 108; y 14784,
+`lc3_w9947`: piece `ck6`, run 15; y 14914, `rst_a`: `trace/eof.txt`, "D", "E"), each with its own review.
+
+### Piece `w`: the four NANDs' stacks are wider than drawn (geometry only; R22, R23, R46)
+
+`tools/bc1_stack.py` (new) prints, for rows or columns through a stack, the runs of the clean shot's protected
+classes and the dark lines of both metal shots.
+
+- **Column A, gates 3, 4, 5** (`tools/bc1_stack.py 8310 8425 15357 15390 15411 15433 15476`, and the like for gates
+  4 and 5): on the gate rows the salmon of protected poly runs x 8328-8392 unbroken, on the band between the two
+  rows the tan of diffusion x 8333-8393, and both metal shots have a second dark line at x 8398-8407 beyond the
+  rail's own edge line (x 8384-8390): the box's edge (trap 28). The VSS land above is narrower (tan to x 8373, dark
+  x 8377-8383, like the inverters). Down the column x 8388 (`bc1_stack.py v 15330 15990 8388 8331`) the wide part
+  begins at y 15367, 15541 and 15713. Drawn: `D 8330,15366:8396,15491`, `D 8330,15540:8396,15662`,
+  `D 8330,15712:8396,15840` beside the old columns. The six pull-downs are 66/22, not 50/22.
+- **The inverters (gates 1, 2, 6)**: the channel is x 8334-8377 (salmon to x 8372-8376, the diffusion's edge line
+  x 8377-8382 under the poly, poly over field beyond to x 8394). Drawn 8334-8384, left as it is (within 7 px).
+- **The NAND under RL3**: both metal shots have a dark line at x 7749-7759 on the rows y 15477, 15500, 15524,
+  15541, across both bands and the band between them, and none there on y 15560 (`bc1_stack.py 7600 7800 ...`); a
+  bottom edge at y 15552-15559 on the columns x 7712, 7730, 7745; chip 2's stripped shot is red over green by 9-20
+  between the bands inside that outline and by 1-5 east of it (`tools/px.py row 15500 7690 7772 4 all`). Four shots
+  at 3.1x (`r2_nand_e.png`): one closed outline from RL3's edge to x 7754. Drawn: `D 7690,15442:7752,15552`. The
+  two pull-downs are 115/20, not 62/20. This settles Ambiguity 4's last sentence.
+- R46 for column A: no thin metal lies beside R1, and the stacks' edges are now read on both sides (west edge
+  x 8329-8334 on every row).
+
+### Piece `p`: a poly stub on field (geometry only)
+
+`P 8221,16107 x8300` ("continues right into the gates below y 16000", drawn 2026-11-15) lay on field east of the
+pad (8229,16107): on y 16107, x 8256-8280, chip 2's metal shot is plain (165/142/85, blue over 80), chip 1's
+145/120/87, chip 2's stripped shot red over green by 7, the clean shot khaki (`tools/px.py row 16107 8236 8304 4
+all`; `r2_pg.png`, 5x). The pad's row is the one `eof` draws, y 16121-16139 (on y 16130 all four shots have poly).
+The stub joined nothing (it stopped 7 px short of `eof`'s diffusion and lay under `eof`'s thin metal x 8294 with no
+contact). Replaced by the pad, `P 8214,16090:8247,16122`. Found by `tools/bd1_audit.py`'s list 4.
+
+### Piece `m`: the metal x 8642 over inverter U's tie box is `?M` (R41)
+
+`M 8642,14898 y15060` is now three items, the middle one `?M 8642,14969 y15025`. `tools/eof_edgepair.py 8633 8654
+14965 15025 --shifts="-5,-3,-2,2,3,5"`: both edge lines on 32 of 61 rows in chip 2 and 45 in chip 1, neither on 9
+rows running; a pair moved 3 px west fits better in both (46 and 54 rows), and the clean shot, where there is no
+metal, has a pair of lines at 5 and 3 px west (29 and 24 rows) and none at the metal's own x. Control, a plain
+stretch of the same metal (y 15065-15150): both lines on 66 and 82 of 86 rows. So the lines over the box are, or may
+be, the box's own, as at `eof`'s three boxes further down. No contact: `tools/eof_greenw.py 8633 8654 14895 15065`
+finds between the lines only patches 3-4 px wide over the box, against the end pad's hole (8635-8646, 14908-14923,
+12 px wide); the wide greenish patch at y 15025-15040 is U's strip, wider than the metal. Ambiguity 7.
+
+### Rows under wide metal (R74), read and found straight
+
+- The six data lines y 14089-14304 from x 7010 to x 8030: column cuts every 30 px (`tools/bc1_stack.py v 14070 14322
+  X`): the pink of field under metal lies in the same five bands (y 14101-14121, 14145-14165, 14188-14209,
+  14231-14253, 14274-14296) at every cut that shows it, under the wide verticals and the two wide bands alike: no
+  row steps a track.
+- The three rows y 14825 (`lc3_w9947`, `eof`'s), y 14870 (`bc1_dec10_n`) and y 14913 (`bc1_dec00_n`) under R1, the VCC
+  vertical x 8405-8465 and the VSS band (`bc1_stack.py v 14795 14935` at nineteen x from 8270 to 8745): salmon at
+  y 14820-14833, 14863-14877 and 14906-14921 under R1 and the vertical, the first two with pink between them under
+  the band: straight.
+
+### Looked at and left as drawn
+
+The five loads of gates 1-5 are one build (mosaics at 2.1x, clean and metal); both driver cells and the NAND's load
+at about 3x (`r2_drv1.png`, `r2_drv2.png`, `r2_nand.png`); `tools/cellcheck.py bc1_drv`: copy 2 median 0.95.
 
 ## Review
 

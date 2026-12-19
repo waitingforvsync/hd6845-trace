@@ -70,7 +70,8 @@ P 8452,15233:8474,15261
 N D 8360,15295 r8_b4_q_n
 
 # --- gate 3: 2-input NAND (two gates in series under R1): s1_n, s0_n
-D 8334,15335:8384,15491
+D 8334,15335:8384,15491                   # VSS land and the column under R1
+D 8330,15366:8396,15491                   # the stack is wider than the rail from below the land (run 2: tools/bc1_stack.py)
 C 8352,15357
 P 8090,15390 x8416                        # A: gate 2 output
 C 8098,15390
@@ -92,6 +93,7 @@ N D 8360,15475 bc1_dec00_n
 
 # --- gate 4: 2-input NAND: s1, s0_n
 D 8334,15507:8384,15662
+D 8330,15540:8396,15662                   # the stack, wider than the rail (run 2)
 C 8352,15527
 P 8135,15560 x8416                        # A: s1
 C 8143,15563
@@ -113,6 +115,7 @@ N D 8360,15645 bc1_dec10_n
 
 # --- gate 5: 2-input NAND: s1_n, s0
 D 8334,15676:8384,15840
+D 8330,15712:8396,15840                   # the stack, wider than the rail (run 2)
 C 8352,15700
 P 8178,15735 x8416                        # A: gate 2 output
 C 8186,15738
@@ -154,15 +157,17 @@ M 8186,15900 y16260 x8143 y16300          # gate 6 input, from below (jog checke
 N M 8143,16290 bc1_g6_in
 M 8229,15945 y16118                       # gate 6 output down to contact (8229,16107)
 C 8229,16107
-P 8221,16107 x8300                        # continues right into the gates below y 16000 (not traced)
+P 8214,16090:8247,16122                   # the pad; its row leaves along y 16121-16139 (eof). Run 2: the stub once drawn east along y 16107 lay on field
 
 # --- decoder outputs leaving the top of the channel
 C 8056,14960
 P 8048,14960 x8255 y14913 x8650 w=20      # dec00_n: right, up, right under R1 and the R2 feeder
 C 8642,14910
-M 8642,14898 y15060                       # thin vertical down the right side of R2 (continues, not traced)
+M 8642,14898 y14973                       # thin vertical down the right side of R2 (eof draws it on from y 15050, piece dec00)
+?M 8642,14969 y15025                      # over inverter U's tie box (8626-8650, 14973-15003): no line shown to be the metal's own (run 2; R41; eof's Ambiguity 359)
+M 8642,15021 y15060
 C 8100,14913
-P 8090,14913 x8210 y14870 x8500 w=20      # dec10_n: right, up, right under R1 (continues right, not traced)
+P 8090,14913 x8210 y14870 x8500 w=20      # dec10_n: right, up, right under R1 (eof draws it on east to the pad (8792,14870), piece r14870)
 N P 8490,14870 bc1_dec10_n
 
 # ======================================================================================
@@ -221,6 +226,7 @@ M 7838,15270 y15045 x7795 y14913 x7752 y14283 x7947 y13835   # joins cdp4's stro
 
 # --- gate 3 of the group: 2-input NAND under RL3 that makes bc1_ld_n
 D 7637,15442:7699,15598                   # column under RL3: output node, two channels, VSS land
+D 7690,15442:7752,15552                   # the stack runs on east of RL3 to the edge line x 7750-7758 that crosses both bands; bottom edge y 15552-15559 (run 2)
 C 7674,15560 s=30x34
 P 7604,15467:7850,15486                   # band 1 (nearer the output), from the pad at x 7838
 C 7838,15477
@@ -240,11 +246,11 @@ D 7584,15408:7608,15446                   # bump up from the strip
 B 7580,15402:7610,15436
 M 7838,15467 y15830                       # in1: metal down the channel to contact (7838,15820)
 C 7838,15820
-P 7750,15822 x7848                        # poly going left into the lower left group (not traced further)
+P 7750,15822 x7848                        # poly going left into the lower left group (drawn on by eof and bc3)
 N M 7838,15700 bc1_ld_in1
 M 7882,15512 y16300                       # in2: metal down the channel, past contact (7880,16252), out of the block
 C 7880,16252
-P 7750,16258 x7890                        # tap: poly going left into the lower left group (not traced further)
+P 7750,16258 x7890                        # tap: poly going left into the lower left group (drawn on by bc3)
 N M 7882,15700 bc1_ld_in2
 
 # ======================================================================================
