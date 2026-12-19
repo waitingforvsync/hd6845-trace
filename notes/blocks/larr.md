@@ -724,6 +724,71 @@ of field under a rail's middle, trap 1; seen on the views named above). With the
 separate pieces (24 before) and `vcc` as 11 (18). Not drawn: the VCC rail's two gaps north of y 6719
 (y 6461-6499, 6547-6719), where it meets `tla`'s and `ur`'s metal, and both rails south of y 18793.
 
+### The hold device of line Y, and Z's way to the strap (cell `larr_yhold`; eighth run, 2026-12-19)
+
+The knot at rail F's fifth ring (`notes/blocks/eof.md`, Ambiguity 194), master in row s1, x 3900-4102,
+y 11818-11960: one transistor, no uncertain item. **Traced: line Y is held from the strap node, and Z is
+the strap node.**
+
+- **`eof_wstrap_s1` -> `larr_y_s1` through a hold device** (W/L 20/87 as drawn, gate on `vss`; `kind=hold`,
+  believed a depletion device like Pq of `larr_lat` and the one under the VSS poly band of `larr_rl`:
+  whether it is one is not visible). `eof_wstrap_s#` = NOT `eof_pdg_s#` = NOT NOT `larr_y_s#` (`eof`'s pieces
+  `yi`, `pd`, `ol`), so Y, once written through the pass gate of Vm5, is kept by its own value twice inverted.
+- **`larr_z_s1` is `eof_wstrap_s1`** (one diffusion; `@alias eof_wstrap_s1 larr_z_s1`): what the pass gate of
+  Vm6 writes into the stored bit `larr_g6_s#` is line Y inverted twice, the same node the selector, the
+  compared line and line H take the row's value from.
+
+**Route and evidence** (`tools/t.sh larr px.py row|col ...`, written `row:Y:X0:X1` and `col:X:Y0:Y1`; views
+`cache/scratch/larr/r8_k1.png` .. `r8_k4.png`, 4-5.8x in four shots, `r8_j1.png` 8x, overlay `r8_ov1.png`):
+
+- **Y's leg.** From `eof_yi`'s block (D 3896,11770:3946,11824) the diffusion runs south under Vm6, x 3903-3921,
+  to y 11892: the clean shot is tan (197-207/169-176/128-136) without a line from y 11816 to y 11888
+  (`col:3912:11816:11946`). West of it field separates it from Z's box (open and greenish in the clean shot,
+  plain in chip 2, x 3888-3896: `row:11868:3860:3944`). It turns east as a band y 11879-11892 under `eof_ypd`'s
+  metal (x 3948-3966; tan x 3944-3972, `row:11886:3888:4004`) into an area in the open gap between that metal
+  and rail F, x 3975-3990, y 11880-11921: down x 3984 no line crosses it from y 11882 to y 11916 (chip 2's metal
+  shot 163-173/137-143/73-87, its stripped shot red over green by 10-21, the clean shot reddish), and field is
+  seen south of it at y 11930-11936 as the control (clean shot red = green, stripped shot -17 to +6;
+  `col:3984:11862:11966`).
+- **The band under the block.** From the area a band y 11901-11921 runs east: tan under rail F's west margin
+  (x 3990-3998, 189-202/176-187/117-138), then under poly to x 4087, then tan again from x 4090 into the south
+  box of the strap (`eof_ol`: D 4098,11900:4146,11957, with the strap's contact (4118,11928))
+  (`row:11910:3964:4112`, `col:3994:11874:11946`, `col:4092:11846:11966`).
+- **The block is one poly, x 4000-4087, y 11886-11935, and the band is its channel.** East of the rail, in
+  the open, three bands of poly colour (chip 2's metal shot orange with blue 48-67, its stripped shot red over
+  green by 17-60) lie at y 11888-11898, 11904-11918 and 11925-11933 with only a single line of 4-6 px between
+  them (`col:4068:11836:11966`): the two edges of the diffusion band under one poly, not three rows (a gap
+  between two polys is 16 px or more). Under the rail the middle band is bright salmon
+  (225-244/137-177/114-127: poly over a channel) where the upper one and the pad are cream (210/158/103,
+  217/163/101), the lower one dim (152-189/104-129/74-96; poly by chip 2's stripped shot, red over green by 30-63
+  along `row:11930:3992:4096` against 0-13 on field under the same rail), and the foot band under the same rail
+  is the tan of diffusion (202/164/130) (`col:4020:11850:11966`, `col:4046:11876:11966`).
+- **The gate is on `vss`: rail F's fifth ring (4012,11872) is a contact onto the block's pad** (x 3997-4030,
+  y 11858-11890, one poly with the block: cream without a line from y 11860 to y 11896 down x 4020 but for
+  the hole). `row:11872:3990:4056` in five shots: a ring (x 3994-4004, x 4020-4022) round a bright centre
+  (x 4008-4016) in both metal shots, and a hole at x 4006-4018 in all three stripped shots (chip 2 pale
+  174-210/130-183, chip 1's fringed shot green 124-157/148-172, the clean shot 144-182/140-180 against the pad's
+  cream 189-218/139-166 beside it); east of the pad pink field. As `eof`'s review round 54 read it.
+- **Nothing else touches the block**: `eof_pdg`'s stub ends at y 11864 with field to y 11880 (khaki in the
+  clean shot, plain in chip 2: `col:4084:11846:11904`); field lies between the block and the foot band
+  (y 11934-11938 under the rail, grey-pink; two lines with a lighter sliver in the open).
+- **Z's neck and the foot band.** Z's band (`larr_lat`: D 3862,11913:3940,11933) runs on under the open gap
+  (chip 2's metal shot flat and plain x 3930-3938) to a neck x 3941-3952 under `eof_ypd`'s metal (tan
+  198-208/157-166/122-134, its east edge the curved line x 3952-3956, pink field beyond: `row:11923:3926:4000`),
+  which runs south into the band along the foot of the row, y 11945-11958 (tan without a line down x 3946 from
+  y 11920 to y 11956). The band runs east under rail F (tan 202/164/130 from x 3992 to x 4052 without a line: no
+  gate) and through two open gaps (chip 2's metal shot flat and plain, blue 82-96: no poly) into the same south
+  box at x 4094-4100 (`row:11950:3920:4112`). Field between `larr_lat`'s poly foot (it ends at x 3926) and the
+  band's west end (green at x 3929-3932).
+- Y and Z are apart: between the run (y 11879-11892) and the neck's top (y 11918) lie two lines with pink
+  field between (y 11900-11910, 174-181/113-132/107-117 under the metal: `col:3952:11868:11966`).
+
+Extraction with the master (full, no `TRACE`): 2,535 nets, 5,388 transistors, 0 errors, 0 warnings (2,536 and
+5,387 before: one transistor more, and `larr_z_s1` is one net with `eof_wstrap_s1`). `eof_wstrap_s1` = NOT(`eof_pdg_s1`
+OR (`larr_vm1` AND `larr_vm6`)): the second term is the stored bit's clear transistor seen through the pass
+gate of Vm6, a path the extractor reports because Z is now the strap node. The thirteen copies are placed
+after the master's review.
+
 ### Bit numbering (two driver inputs followed to the left column; order still open)
 
 Carry direction makes s0 the least significant bit of group 0 and puts group 2 above
@@ -911,6 +976,20 @@ Fourth run (in `ports.d/larr.txt`):
   is the gate's endcap on field (clean shot 176-183/123-127/93-103, chip-2 stripped R-G 23-42 at y 11584-11586;
   found by the review, round 1). T5's gate has the same endcap, y 11729-11737.
 - **Hold device: depletion or not** is not visible; as for the one on the stored bit.
+
+- **The hold device of line Y (eighth run): the area's east edge against the pad's west edge.** On the rows
+  of Y's run (y 11880-11897) the diffusion's east edge and the west edge of the `vss` poly (the pad and the
+  block's upper part) lie within 13 px under rail F's west edge line. Read as two edges with field between, no
+  buried contact: at 1 px along y 11888 the clean shot has two minima (x 3987, 102/64/63, and x 3994-3995,
+  65/71/40) with a grey plateau between (x 3989-3991, 106/84/82 to 102/99/84), no box is seen in any shot
+  (`r8_j1.png`, 8x), and the dark line x 3990-3995 runs on north past the diffusion's corner to y 11872, beside
+  the green pocket, so it is the pad's outline. A tie there would hold line Y at `vss` in every row. No
+  uncertain item.
+- **The same device: depletion or not** is not visible (as for Pq and `larr_rl`'s). With its gate on `vss` an
+  enhancement device would never conduct; drawn `kind=hold`.
+- **The lower part of the block under rail F** (y 11925-11933) is dim in the clean shot (between salmon and
+  the pink of field); poly by chip 2's stripped shot and by the open part east of the rail. It lies on field
+  either way; the channel is the middle band.
 
 ## Review
 

@@ -902,3 +902,34 @@ M 2783,15940:2833,15989
 N M 2808,15965 vcc
 M 2783,16634:2833,16842
 N M 2808,16740 vcc
+
+# ----------------------------------------------------------------------
+# Run 8: the knot at rail F's fifth ring: the hold device of line Y, and Z's way into the strap's south box.
+# Master row s1.  Y's diffusion (eof_yi's block, D 3896,11770:3946,11824) runs on south under Vm6, east under
+# the line's metal (eof's "segmented" metal x 3948-3966) and into an area in the open gap west of rail F; from there
+# a band 20 px wide runs east under a poly block (x 4000-4087, y 11886-11935) into the strap's south box
+# (eof_ol: D 4098,11900:4146,11957, eof_wstrap).  The block is one poly with a pad under rail F, and the rail's
+# fifth ring (4012,11872) is a contact onto that pad: gate at vss, channel about 87 long x 20 wide, a hold
+# device like Pq (larr_lat) and the one under the VSS poly band (larr_rl): eof_wstrap -> Y, weak.
+# Z (larr_lat: D 3862,11913:3940,11933) turns south as a neck under the line's metal and runs east as the band
+# along the foot of the row, under rail F without a gate, into the same south box: Z is eof_wstrap.
+@cell larr_yhold tag=s1
+# Y's leg under Vm6, the run east, the area in the gap
+D 3903,11818:3921,11892
+D 3903,11879:3990,11892
+D 3975,11880:3990,11921
+# the band under the block, from the area into the strap's south box
+D 3986,11901:4102,11921
+# the pad with the contact of rail F, and the block
+P 3997,11858:4030,11890
+C 4012,11872 s=20x20
+M 3999,11858:4045,11888             # rail F's metal over the contact (the rail itself is eof's: M 4022,10966 y18132 w=47)
+N M 4022,11872 vss
+P 4000,11886:4087,11935
+A 4004,11897:4084,11925 kind=hold
+# Z's neck and the foot band
+D 3936,11913:3952,11958
+D 3941,11945:4102,11958
+N D 4050,11951 eof_wstrap_{}
+@end
+@alias eof_wstrap_s1 larr_z_s1
