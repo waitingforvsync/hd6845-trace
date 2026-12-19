@@ -316,7 +316,7 @@ P 2860,11511 x3012 w=20             # H1: poly line from the left column
 P 3002,11486:3030,11521             # ... turns up into a buried contact
 B 3008,11482:3036,11510
 D 3012,11486:3326,11506             # strip
-D 3308,11486:3326,11538             # the stem (ends 15 px above T1, field between)
+D 3308,11486:3326,11532             # the stem (its outline ends at y 11535, 18 px above T1, field between; review round 7)
 D 3320,11512:3350,11532             # its foot east: the box (one diffusion with the stem: no outline between them)
 B 3326,11510:3353,11534             # H3's poly ends in the box: one band of 11-13 px between the box's centre and the poly, no field
 P 3330,11512:3352,11532
@@ -420,14 +420,14 @@ C 2893,14114
 # carry out of s6: the metal goes on down into the gap and ends on a contact at
 # 3094,14390, on a poly band that is the gap's copy of a row's carry-in poly P2 with no
 # row below it: it runs east along y 14377-14395 and ENDS west of rail E in a foot
-# (x 3277-3298, to y 14407), field all round; two edge lines with a sliver of field
+# (x 3277-3298, to y 14403), field all round; two edge lines with a sliver of field
 # between it and line H's stem under the rail (sixth run; notes, "The carry bands").
 M 3063,14330:3085,14405
 M 3060,14362:3110,14410
 C 3094,14390
 P 3080,14375:3110,14405             # the pad under the contact
 P 3105,14386 x3297 w=18             # the band
-P 3277,14377:3298,14407             # its foot: the end
+P 3277,14377:3298,14403             # its foot: the end
 @alias larr_cout_s6 larr_cout_g0
 
 # ---- second group (s7-s9)
@@ -449,7 +449,7 @@ M 3061,16012:3111,16060
 C 3095,16040
 P 3081,16025:3111,16055             # the pad under the contact
 P 3106,16036 x3298 w=18             # the band, as in gap 1: east along y 16027-16045, ends west of rail E
-P 3278,16027:3299,16056             # its foot: the end
+P 3278,16027:3299,16051             # its foot: the end
 @alias larr_cout_s9 larr_cout_g1
 
 # ---- third group (s10-s13): no L0 line; the pull-downs' necks end blind
@@ -764,7 +764,7 @@ P 2567,14176 x2851 y14372 x3012 w=20
 P 3002,14348:3030,14383
 B 3008,14344:3036,14372
 D 3012,14348:3326,14368             # strip
-D 3308,14348:3326,14400             # stem
+D 3308,14348:3326,14394             # stem
 D 3320,14374:3350,14394             # the box
 B 3326,14372:3353,14396
 P 3330,14374:3352,14394
@@ -778,14 +778,14 @@ N P 4085,14381 cdp4_bus_s1             # the canonical name's label, so that thi
 # column; under the L0 metal of group 1 (x 2881-2903, no contact) a column south; a row east under rail A into
 # gap 2 = H1 of the gap's copy of line H.
 P 2520,15944:2902,15964
-P 2882,15944:2902,16033
-P 2882,16013:3013,16033
+P 2882,15944:2902,16030
+P 2882,16010:3013,16030                 # y 16010-16030 in the open east of the metal (review round 7)
 # --- gap 2: line H of the boundary above row s10, the compared line of s9: larr_top_n's line H 4,512 px south
 # of the master (1 px east), read in place; H3 east to eof's row (eof: P 4096,16023:4166,16041), cdp3_g_c6.
 P 3003,15998:3031,16033
 B 3009,15994:3037,16022
 D 3013,15998:3327,16018             # strip
-D 3309,15998:3327,16050             # stem
+D 3309,15998:3327,16044             # stem
 D 3321,16024:3351,16044             # the box
 B 3327,16022:3354,16046
 P 3331,16024:3353,16044

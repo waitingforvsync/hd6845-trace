@@ -496,10 +496,10 @@ contact of line H.
 `larr_cout_s6` in gap 1, `larr_cout_g1` = `larr_cout_s9` in gap 2; no gate on either). The contact at the foot
 of the carry metal ((3094,14390), (3095,16040)) stands on a pad of a poly band that is the gap's copy of a
 row's carry-in poly P2, with no row beneath it: it runs east along y 14377-14395 (gap 2: y 16027-16045) and
-ends just west of rail E (7 px short of its metal) in a foot 21 px wide that reaches 12 px further south (x 3277-3298 to y 14407;
-x 3278-3299 to y 16056), the stub of P2's turn into a row. Field lies south of the foot (`r6_gap1carry.png`,
+ends just west of rail E (7 px short of its metal) in a foot 21 px wide that reaches 8 px further south (x 3277-3298 to y 14403;
+x 3278-3299 to y 16051), the stub of P2's turn into a row. Field lies south of the foot (`r6_gap1carry.png`,
 3.5x, four shots; `larr_hrow.py col 3285 14368 14425`, `row 14404 3255 3312`; gap 2: `col 3287 16018 16075`,
-`row 16054 3255 3312`), and `bl0`'s row y 14425-14447 passes 18 px south of it. So the carry into group 1 and
+`row 16054 3255 3312`), and `bl0`'s row y 14425-14447 passes 22 px south of it. So the carry into group 1 and
 group 2 is the group's all-ones line alone (`larr_cin_s7`, `larr_cin_s10`: "Groups and carry"), and the
 ripple carry out of a group's last row is not used.
 
@@ -510,7 +510,14 @@ x 3300, 79 at x 3308-3310), and chip 2's stripped shot a greenish one (74/91/64 
 lines at x 3296-3298 and x 3306-3308: two edge lines with ground between. In the master row the carry-in poly
 P2 passes the stem at the same distance and reads the same (`row 11524 3262 3334 3 all`: chip 2's metal shot
 104/93/60 at x 3304 between 75 and 90). Chip 2's metal shot in gap 1 is dark right across (58-62): it does not
-show the stripe there.
+show the stripe there. Chip 1's fringed stripped shot shows it in gap 1 and at nine rows (a green stripe at
+x 3300-3303: `tools/larr_hjoin.py fringe`, first columns).
+
+**Gap 2 by itself** (added after review round 7: the paragraph above is gap 1's and the master's). There chip
+1's fringed shot is blotted, chip 2's metal shot is flat dark and chip 1's stripe is weak (72-103 against
+55-88). What shows the field is the clean shot: pink at x 3300-3304 on the band's rows (166/124/91, 171/123/110,
+138/97/96: `tools/px.py row 16028 3292 3312 2 acid1b`), between the band's salmon end (to x 3298) and the
+stem's edge line (x 3306-3308); the reviewer's view `cache/scratch/larr/review-7/gap2_junction.png`.
 
 ### Line H under rail E: the re-read (sixth run)
 
@@ -532,7 +539,7 @@ prints one copy's profile):
 | lowest red of the clean shot between stem and box (x 3327-3334) | 125 | 104-131 |
 | the box's own outlines on the column through its centre (north, south; they face field) | 73, 41 | 47-73, 37-50 |
 | the box's centre in the clean shot | 200/175/130 | 187-205/167-176/126-133 |
-| the dark band between the box's centre and H3's poly, chip 2's metal shot (red under 120) | x 3347-3358, 12 px | 11-13 px |
+| the dark band between the box's centre and H3's poly, chip 2's metal shot (red under 120; the width does not decide, point 2) | x 3347-3358, 12 px | 11-13 px |
 | the same in chip 1's metal shot | 12 px | 10-14 px, s8 18 |
 | the box's north and south outlines by the same measure, chip 1's metal shot | 12, 10 | 9-14 (s9's north 4) |
 | the band at the strip's west end, the buried contact of H1 (`larr_hjoin.py west`) | 13, 17 | 13-15 chip 2, 15-18 chip 1 |
@@ -543,21 +550,33 @@ prints one copy's profile):
    x 3325-3330 in s1 and in gap 1: `tools/px.py row 11524 3262 3334 3 all`, `row 14386`), single and about 8 px
    wide: one edge lying on a continuous surface, which is what the end of a poly inside a buried contact is;
    two diffusions side by side would show two outlines with ground between, in every shot.
-2. **H3's poly meets the box without field.** Rail E's east edge line alone, over field north and south of
-   the box, is x 3351-3358 in both metal shots (`tools/px.py row 11495 3336 3372 2`, `row 11545`). On the
-   box's row the dark band is x 3347-3358: the box's east outline lies against the rail's line, and the poly's
-   orange begins at x 3359-3361, directly after it. A box's edge, a strip of field and a separate poly end
-   would need about 20 px (two outlines of 6-8 px and ground between); there are 11-13, as much as one outline
-   of this box takes where it faces field (9-14) and less than the band at the buried contact at the strip's
-   other end (13-15), which nobody has doubted. Tracing guide, trap 42: a poly that ends against the end of a
-   diffusion with one dark band between is a tie until field is seen in the band.
+2. **H3's poly meets the box without field: chip 1's fringed stripped shot shows it** (corrected 2026-12-19
+   after review round 7: this point first argued from the band's width, "a box's edge, field and a separate
+   poly end would need about 20 px", which is wrong: 40 px west, where the carry-in poly P2 passes the stem,
+   a poly edge, field and a diffusion edge fit in 11-12 px by the same measure, x 3298-3309 at s1. The width
+   in the metal shots does not decide.) `tools/larr_hjoin.py fringe`, single rows of that shot:
+
+   | | where two nets pass (P2 and the stem, x 3297-3305) | the band east of the box (x 3352-3360) | field at x 3354, 22 px north |
+   |---|---|---|---|
+   | s1 | a green stripe, 81/120/59 at x 3302 | red over green by 42 or more, 63/21/45 | 99/100/103 |
+   | the thirteen copies | green over red by 29-58 at ten (s2 weak, 10; s9 and gap 2 are blotted there, black) | red over green by 15-48 at every copy, dark (red 49-82), no green or neutral sample | neutral at eleven (s5, s9 dark) |
+
+   So the shot that shows 4-6 px of field between two nets at the west junction shows none in the east band,
+   at any copy. Both metal shots agree at s1: two minima with ground between in the west (104/93/60 at
+   x 3304), one minimum in the east. Rail E's east edge line alone, over field north and south of the box, is
+   x 3351-3358 in both metal shots (`tools/px.py row 11495 3336 3372 2`, `row 11545`); on the box's row the
+   band is x 3347-3358 and the poly's orange begins at x 3359-3361, directly after it. Tracing guide, trap 42:
+   a poly that ends against the end of a diffusion with one dark band between is a tie until field is seen in
+   the band.
 3. **No contact from rail E** (the first run's reading). The box's centre is tan, red over green by 25-32,
    where rail E's contacts read 2-11 ((3322,11587), (3330,11890): fifth run), and it is the same at all
    thirteen copies; the "greenish patch" north of the box is field under the rail's centre (trap 1; fifth
    run). The bright spot on the box in both metal shots is the metal over a box's centre (trap 26).
 4. Not seen, as at every buried contact: the poly inside the box (trap 42's last sentence). What stands in
    for it is points 1 and 2 and the box's size and colour (`notes/layers.md`: "small box at a poly end with a
-   heavy dark outline, tan inside").
+   heavy dark outline, tan inside"). No control of exactly this kind was found (a certain buried contact whose
+   poly leaves under a rail's edge into the open): the reviewer tried the box (3318-3347, 11703-11737), a
+   different build, whose band is 11 px.
 
 Besides the photos: H1 is the gate of the MA stages' input inverters and H3 is driven from the row's east
 cell, so a grounded line (the first run's reading) would hold ten MA outputs constant.
@@ -909,6 +928,54 @@ beneath; H1 east of x 2900 and line H's `?B`/`?D` under rail E; the start pads b
 No finding.
 
 Round 6: no findings.
+
+**Round 7, full review of a batch of five pieces** (2026-12-19 09:44 +0000; commit 2b73702f; images
+`cache/scratch/larr/review-7/`, 38 files; one fresh reviewer on Fable): the source line of m6 with gap 1's
+line H; the source line of m9 with gap 2's line H; the carry bands of gaps 1 and 2; the re-read of line H's box
+under rail E (cell `larr_top_n`, `?D`/`?B` drawn firm). Told to suspect: the box (field between it and H3's
+poly under the rail's edge line; an outline between stem and box; a metal contact of rail E after all), with
+controls of its own choosing; the gap copies, drawn by shifting the master; the carry band's end against the
+stem 12 px east of it, and whether the foot ends; H3 in both gaps (a break, a step under a rail, a contact, a
+branch); m6's long metal, read with a text tool only; the cross-under beneath the trunk and all round the
+three pads; m6's corners and `bl0`'s polys beside its column; m9's column under the metal `larr_l0_g1`; a
+diffusion under either row at the rails. Checked: the box against a certain contact of rail E ((3322,11587):
+ring and pit there, neither at any box) and at all thirteen copies (alike; no pits in any stem or box; stem and
+box one diffusion); both gap copies in place (west buried contact, strip, stem, box); H3 in both gaps (edge
+lines at constant y every 8 px under every rail, no hole, no pad, meets `eof_hj`'s row; the blobs at
+(2978,16047), (3845,16047) and on rail B are dirt on chip 2); the carry bands (the feet end, 15-20 px of field
+to `bl0`'s row, field under rail E); m6 (only 8-10 px bars on the long metal, no arm on either flank in both
+chips, the spot at y 12535 is residue; no contact under the trunk or over `bl0`'s diffusion row; nothing beyond
+the three pads; pink field between `bl0`'s row end at x 2818 and m6's column); m9 (nothing under the trunk, no
+hole or pad under `larr_l0_g1`, `bl0`'s column apart, no diffusion under the rows at the rails); the extraction
+and `unsure.py --equations larr_mdat` (all firm). Not checked, by the reviewer's word: the poly inside the box
+(in no shot), and a control of exactly the same kind (a certain buried contact whose poly leaves under a rail's
+edge into the open; the one tried, (3318-3347, 11703-11737), is another build, band 11 px).
+
+Findings, none of which changes a connection; all confirmed by the tracer and fixed:
+
+1. **The re-read's point 2 was a weak argument (notes and tool only).** "A box edge, field and a separate poly
+   end need about 20 px" is contradicted 40 px west, where P2's end, field and the stem's edge fit in 11-12 px
+   by the same measure: the width in the metal shots does not decide. What does is chip 1's fringed stripped
+   shot at 1 px: a green field stripe at the west junction at ten of thirteen copies (s2 weak; s9 and gap 2
+   blotted), red throughout the east band at all thirteen, field 22 px north neutral. Confirmed
+   (`tools/px.py row 11524 3294 3312 1 acid1,metal,metal1`: 100/130/45 at x 3300 between 62/30/20 and
+   42/16/29; `row 11522 3344 3364 1 acid1`: 58/26/52 .. 73/8/21 across x 3351-3358; `row 11500`: 99/100/103 at
+   x 3354). Point 2 is rewritten on that evidence, the measure is `tools/larr_hjoin.py fringe` (new mode), and
+   the tool's docstring says that the width does not decide.
+2. **Piece 4 had no evidence of gap 2's own** for "the band and the stem are two nets". Confirmed, and added
+   ("Gap 2 by itself": the clean shot's pink at x 3300-3304, y 16022-16034).
+3. **Small offsets** (geometry only): the stem's interior ends about 8 px north of its drawn end (confirmed:
+   `tools/px.py col 3317 14376 14410 3`: tan to y 14388, outline y 14394-14397): the stems are drawn to
+   y 14394, 16044 and, in the cell, 11532 (they were 14400, 16050, 11538); the carry bands' feet end 4-6 px
+   short (confirmed: `px.py col 3288 14392 14414 2`: poly to y 14402): drawn to y 14403 and 16051 (were
+   14407, 16056); m9's lower row lies at y 16010-16030 in the open (`tools/larr_hrow.py col 2925 15995 16045`):
+   drawn so (was 16013-16033).
+
+`tools/t.sh larr sameconn.py 2b73702f`: 256 nets, 448 transistors before and after; `connections identical`.
+`.venv/bin/python tools/sameconn.py 2b73702f`: 2540 nets, 5385 transistors before and after;
+`connections identical`.
+
+Round 7: no findings that change a connection.
 
 ## Not done
 
