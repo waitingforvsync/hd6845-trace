@@ -404,15 +404,9 @@ M 9515,19245:9545,19600            # ck_out leaves up the left side ...
 M 9380,19240:9545,19262            # ... and away to the left (not yet followed)
 M 9848,19785:9870,19840            # ck_out also leaves downward (not yet followed)
 
-# ---- CLK pin node to the CLK input buffer in the input row (trace/inrow.txt):
-# metal left from the protection cell's node, poly up under the rail, metal up.
-@alias clk clk_p
-?M 14200,19040:14452,19062
-?M 14200,19040:14225,19100
-?C 14440,19051 s=24x20
-?P 14412,18845:14452,19065
-?C 14440,18858 s=24x20
-?M 14438,18600:14462,18872
+# ---- CLK pin node to the CLK input buffer in the input row (trace/inrow.txt): drawn in trace/padring.txt
+# (piece clkw, padring run 7, 2026-12-19), which replaced six uncertain items here that lay about 15 px west of
+# the features (an arm of the node's metal east, a wide poly north under the rail, metal north; two contacts).
 
 # ---- ck_out, downward branch: right along the bottom, up past the driver logic's
 # left edge, under the VSS branch in poly, and on up into the core
