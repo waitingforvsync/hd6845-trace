@@ -930,3 +930,42 @@ verticals to the island is whole (view `isl_row.png`); the island's outline is c
 
 ## Review
 
+**Round 1: full review of the batch of run 2** (2026-12-19 19:47 +0000; a fresh reviewer agent on Claude Fable 5.2, 57 images in
+`cache/scratch/trunks/review-1/`; the commit reviewed is a071f35e). Pieces `sw`, `se`, `cko`, `ctl`, `isl` and the
+geometry moved with them.
+
+- **Told to suspect**: every poly hop and column of line S (a step onto a neighbouring track, an end short of its pad,
+  a contact from a metal above); the three pads without a green hole in the clean shot; what else leaves each pad; the
+  crossing at (6917,18428); the three rows under VCC / `ck_b` / `ck_a`; the two corners of the long poly and the
+  column under the VCC band; the trunk x 13132 across the bus field's rows where chip 1 is damaged; the wide poly
+  column under L4, the y 18425 line and L6; the nine metals over the wide poly row; whether the ring's legs are each
+  one metal and whether (10358,18470) is a contact; the number and order of the polys in the diagonal bundle; whether
+  the island's strip is one diffusion and its pad closed.
+- **Checked** (its report): the four hops at 3.4-5x in `metal`, `acid`, `acid1b`, hop 4's crossing also in `metal1`
+  and `acid1`, with `tools/textmap.py` for rings and holes; the column x 6798 under nine metals with its closed tab,
+  and the pad (6798,17990) (ring and bright centre in both metal shots, a pit in `acid1`); hop 6 (the middle of three
+  columns, no ring on any of the five buses in either chip); the stem and link (the L-shaped metal above the pad
+  (10810,18470) is separate: open ground y 18440-18462); the crossing (6917,18428); every metal run by the two-chip
+  test and views. The three rows under VCC / `ck_b` / `ck_a` keep their tracks (six edge lines at constant y in both
+  metal maps, `textmap.py 12860 18318 13100 18446 4`); S's row under `ck_a` is olive in the clean shot and poly in
+  `acid` and `acid1`, with no pad; both corners and the column are one poly with no crossing edge; no contact under
+  the diagonal metal, on `eof`'s diffusion rectangle (x 11510-11726) under L3/L4, or on the box. The trunk x 13132:
+  bars only, no widening; the wide row under nine metals, no ring (metals 8 and 9 are thin, centred x 13630 and
+  13674); the wide column's marks are blemishes, each on one chip only; each leg of the ring is one metal, the pad
+  (10437,17734) below the jog is separate (open ground y 17705-17715), and (10358,18470) is a contact. `ctl`: three
+  polys at every height sampled, in the same order, no pad on any metal over them. `isl`: one diffusion outline from
+  the VCC contact to the stub (the line at y 18798 is the band's edge and runs on past both sides), the pad closed,
+  no contact on the gate. The moved geometry: `tools/px.py` gives line X's leg at y 16992-17002 and no metal west of
+  x 9455 at y 19902. `tools/unsure.py`: no net of the package joined only through uncertain items.
+- **Findings**: none. One remark, not pursued by the reviewer and not a finding: in chip 2's stripped shot the
+  diagonals under the nested metals look about 10 px east of the overlay, while the clean shot and chip 2's metal
+  shot fit it (the lines were placed from those two; "Run 2", piece `ctl`). Geometry only if real; not changed.
+- **Not checked, or checked weakly** (its words): where chip 1's metal is damaged (the trunk x 13132; line S's x 6798
+  at y 16564-16657, 16817-16836, 17470-17503) "no tap" rests on chip 2 alone; L3 and L4 between the features named,
+  and line S's long metals, were seen at 1.25-2x with the two-chip test, not at 4x; `ck_out`'s first metal south of
+  y 19050 was not viewed; `ctl`'s upper columns under the horizontal metals were seen at 1.5x only.
+- The geometry moved in this run was moved before the round and was part of what it reviewed. The connections are
+  the same as before the run: `tools/t.sh trunks sameconn.py 18f47fcb` ends `connections identical`, and
+  `.venv/bin/python tools/sameconn.py 18f47fcb` ends `connections identical`.
+
+Round 1: no findings.
