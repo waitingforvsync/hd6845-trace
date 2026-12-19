@@ -1725,3 +1725,10 @@ Round 16: no findings that change a connection.
   of the node gate of `tr1`'s cells 3 and 4 (`eof_w13519`, `eof_w13995`), in series with gate C's column;
   `cdp4_w10808` P (13346,3675) and `rst_lat` P (13822,3675) are gate R2 of those cells' west gates (run 96). Port
   notes updated.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- Ports, "from outside (below)" for the data inputs s3..s6 of the 6-bit latch row: `cdp3_g_c4`..`cdp3_g_c7` (`bc2` run 13, piece `dline`; firm), so all
+  six data inputs of that row are traced.
+- Geometry, not changed: the plate at the foot of column 0's ground rail (`M 7550,14024:7645,14055`) runs on south to about y 14073 and is not joined to
+  `bc2`'s metal from y 14110 (`busl` run 20); the bus row `M 14715,17988:15755,18000` is 12 px wide on a metal whose body is y 17989-18001 (`regs` run 7).

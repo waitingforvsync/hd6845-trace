@@ -60,6 +60,10 @@ against a control and would make it firm. So the reset's transistor pulls `_m` t
 device (`_d` to `_m`, 19/82) and the slave's hold device (`_q` to `_q_buf`, 16/82) are one build with the gate on
 vss. Whether they conduct (depletion) is the one question for both; the simulation needs both marked.
 
+Updated 2026-12-19 (from `larr` runs 3 and 8): two more hold devices of this kind in each of the fourteen rows of the left array,
+gate on `vss`: in the reload latch (`larr_rl`, 17/84, `larr_ld_s#` back to `eof_nbox_s#`) and on line Y (`larr_yhold`, 20/87,
+`eof_wstrap_s#` back to `larr_y_s#`). The same question: each holds its node only if it is a depletion device.
+
 ## AMB-003  Data pad cell  (resolved 2026-11-17)
 
 Where: D0 master, 17780-18760 x 7150-7560 (and the same place in D1-D7).
@@ -111,7 +115,7 @@ one outline with the VSS land in the chip-2 shots). The logic is unchanged. For 
 input inverters the assumption "crosses no diffusion" is now doubtful and untested: re-read
 item R25.
 
-## AMB-005  Input protection cells: gate of the clamp, and the comb  (assumed)
+## AMB-005  Input protection cells: gate of the clamp, and the comb  (resolved 2026-12-17, `padring` run 2: a grounded-gate clamp)
 
 Where: master 14667-15131 x 18943-19219 (R/W); also CLK, E, RS, CS cells.
 
@@ -142,6 +146,15 @@ as a single strip.
 Added 2026-11-17 by `dpad`: the data pads' protection is a thin-oxide grounded-gate clamp: the
 poly frame is tied to VSS by an outer strip and a rail contact, and the pad reaches the
 protected node through a diffused series strip.
+
+**Resolved 2026-12-17** (`padring` run 2, Matt Godbolt, merged b8d9ebb7, review rounds 2 and 3). Each cell is one grounded-gate
+transistor from the pin's node to the VSS rail (`kind=clamp`, off in normal operation). The frame is one poly plate, the gate,
+tied to the rail by a poly line that runs round the cell, 150 px from it, to a contact under the rail; the rail is followed to
+`dpad`'s VSS rail. The pad arrives in a diffused series strip that is one diffusion with the node, not in poly; the comb is the
+node's diffusion between the plate's fingers, with no buried contact. The working assumption above (pad poly, frame, gate and
+node one net) was wrong; `trace/inprot.txt` is corrected (93244532) and no gate equation changed. The LPSTB and RES cells are the
+same build (`padring` run 1), and D7's, the last of the data pins', is drawn (`busc` run 3). Evidence:
+`notes/blocks/padring.md`, "The bottom cells".
 
 ## AMB-006  Island devices in the clock block wiring  (assumed: clamps)
 
@@ -584,6 +597,9 @@ Updated 2026-12-17 (from `mra` run 12, 2026-12-12, review round 11): `tc1_o4280`
 lines B and C of the channel below the mid-right array's row r3 step one track under the vss rail, so the wire that comes
 west to `tc1`'s gate is the counter bus line `cnt_bus_c`, which has no driver in the trace (its east end is `mrach`'s at
 (13425,9447)). The three joins of this entry, J1 to J3, stand as they are.
+
+Updated 2026-12-19 (from `rdp2` run 2, merged 1fa32041): `cnt_bus_c` has its driver: it is `r7_b0_q`, R7's bit 0, so
+`tc1_o4280` = NOT `r7_b0_q`, and `tc1_o2950` = NOT `r4_b0_q` (`cnt_bus_b`, R4's bit 0). Both stay marked by this block's own items.
 
 ## AMB-021: a contact from pin D6's input line to the `d0_out_n` inverter? (2026-11-17)
 
@@ -1036,6 +1052,9 @@ no driver before; readings (b) and (c) would now put two drivers on one net. Dra
 Still uncertain: `busl`'s `?M 7556,13895 y13953` itself is not seen in either metal shot (the reviewer
 could not check it either), so `cdp4_ld` = `bc1_ld_a` rests on it as before.
 
+Closed 2026-12-19 (`busl` run 20, piece `r10`): `cdp4_ld`'s thin metal over the box is drawn firm, no contact, so `cdp4_ld` =
+`bc1_ld_a` no longer rests on an uncertain item.
+
 ## AMB-039: `ck_out`'s track over the poly row y 13744, at (7145,13728-13749) (2026-11-19)
 
 Proposed by `busl` (richtw1, run 6; its Ambiguity 13). Neither metal shot passes the metal test for
@@ -1061,7 +1080,7 @@ of its own, `rsel13_buf`, through a pad with a contact at (6495,13744) on the tr
 gate row 2 of `cdp4`'s NOR. A contact at (7145,13738) would short latch D's enable `ck_out` to R13's
 read select, two driven nets. Nothing new was read at the crossing itself.
 
-## AMB-040: the structure at x 10530-11400, y 11740-12350 on the write strobes of R12 and R14 (2026-11-19)
+## AMB-040: the structure at x 10530-11400, y 11740-12350 on the write strobes of R12 and R14 (2026-11-19)  (resolved 2026-12-19, `regs` run 7: two depletion loads, passed over)
 
 Proposed by `regs` (Matt Godbolt, run 1; its Ambiguities 1). In `bw`'s region, undrawn: a wide
 diffusion-coloured rectangle x 10530-11400, y 11915-12185 with seven contacts at x 10540 and two
@@ -1078,6 +1097,10 @@ diffusion (`trace/mra.txt`, block `mra_ciload`): the bottom one is the load of t
 1), the top one that of the group line `rc_lo4_set`. The two boxes are their tie boxes and **neither write strobe contacts
 them**: `regs`'s firm contact (11378,12297) and the `?C` at (11331,11810) are removed. What stays open is `wr_r12`'s metal
 over the top unit (`?M 11376,11905 y11757`), on which `wr_r12` = row C's write line rests.
+
+**Resolved 2026-12-19** (`regs` run 7, Tom Seddon, merged 307ba708, piece `m12`; review round 8): `wr_r12`'s metal at y 11757-11905
+runs unbroken over the top load: both its edge lines in both metal shots, its protected footprint in the clean shot, no hole.
+It is drawn firm, so R12 = `cdp3`'s row C by its write strobe is firm.
 
 ## AMB-041: the reset copy's track over latch C's data row, at (6558,7886) (2026-11-19)
 
@@ -1162,7 +1185,7 @@ selects. Against: two dim crossings on one row. AMB-039's resolution stands (the
 driver). What would settle it: the driver of the row y 14480 (`bc1`) or the far end of the row y 8863
 (the pad (7835,8862)'s metal north, `cdp3` (continue)).
 
-## AMB-046: the row y 8863 under `cdp3`'s column 0 rail, x 7550-7600 (2026-11-20)
+## AMB-046: the row y 8863 under `cdp3`'s column 0 rail, x 7550-7600 (2026-11-20)  (resolved 2026-12-19, `busl` run 20: one poly)
 
 Proposed by `busl` (richtw1, run 11; its Ambiguity 17), with the correction of `db_b7` it led to.
 The poly row y 8863 from the pad (7423,8863) runs east under the wide rail. Its two edge lines run on
@@ -1183,6 +1206,11 @@ Updated 2026-12-17 (from `cdp3`, merged c896c8b): from x 7592 to the pad (7834,8
 Under the rail (x 7550-7592) it is still `busl`'s `?P`. For one poly: both edges are unbroken in all four shots, and the row
 now has a driver at its east end (the cursor match latch, AMB-047) and a gate at its other; a break would leave the cursor
 match unused and a gate of `bc2_w15739` floating.
+
+**Resolved 2026-12-19** (`busl` run 20, Tom Seddon, merged 0b95fd66, piece `r17`; review round 20): one poly, drawn firm. The dark red
+between the row's lines is the clean shot's colour of poly in the open; it runs unbroken across the rail's west edge line, and
+both edge lines keep their y through x 7500-7644 in both metal shots and chip 2's stripped shot (`tools/busl_band.py 8851 8875
+7500 7660 4`). Not established: why the poly is not protected there in chip 1.
 
 ## AMB-047: the gate cluster beside `cdp3`'s row A (2026-11-20)  (resolved 2026-12-17, `cdp3`: the latch that holds the cursor match)
 
@@ -1265,6 +1293,11 @@ stretches are `?M`, over boxes as wide as the metal (the block's Ambiguity 359).
 under the thin metal x 8788-8802 (`bc1_dec10_n`, drawn since `eof` run 127) are read as passed over, with
 no copy of the box free of metal to compare (the block's Ambiguity 360).
 
+Updated 2026-12-19 (from `bc1` run 2): a fourth stretch of `bc1_dec00_n`'s thin metal x 8642, over inverter U's tie box (8626-8650,
+14973-15003), is `?M` too, y 14969-15025: neither metal shot shows the metal's body over the box. Read as passing over without
+contact (the metal is not widened; X's box at y 15467 under the same metal is the same picture). With a break, `eof`'s NOR `u6`
+would lose its second gate; with a contact, the decode line would be shorted to U's output. Would settle it: another die.
+
 ## AMB-051: the devices of `cap18`'s build (2026-11-21)
 
 From `eof` runs 37-38 (Tom Seddon; the block's Ambiguities 116, 144, 150). Four devices of one build:
@@ -1276,6 +1309,11 @@ the island by a contact not seen in any of the four shots. For (a): no ring and 
 `cap998` sits on a net that has a driver with its own load. **Adopted: (a)**, drawn as transistors whose
 island node has no other connection. Rests on it: whether `eof_w16040` (no driver found) has a pull-up. Would
 settle it: the circuit (the driver of `eof_w16040` found), since no photo shows the cross-section.
+
+Updated 2026-12-19: ten devices of this build are drawn now. Beside the four above: two by `rdp1` (`h_eq_r0half` (16018,9210),
+`h_eq_r1` (14066,11661)), two by `bl1` (on `larr_vm5` (4914,17303) and `larr_vm6` (4914,17693)), two by `padring` (`bl0_w14308` (1964,14786),
+`clk_n` (14284,18645), the only one on an input buffer). None has a visible contact from island to gate. `eof_w16040` has a
+driver (NOT `ck_out`), as every net that carries one does, which speaks for (a).
 
 ## AMB-052: the arm of the track x 4780 onto the pad (4736,14155) (2026-11-21)
 
@@ -1311,6 +1349,10 @@ short of the column (no room for a poly gap; it would leave the band a dead end)
 (the reviewer agrees and adds s9 from chip 2's stripped shot). Rests on it: the eleven joins of the compared
 lines to `larr`'s lines H, and all fourteen bands' loads. Also rests on `larr`'s H3 being poly in the eleven
 rows (R50).
+
+Updated 2026-12-19 (from `larr` runs 6 and 10): `larr`'s H3 is poly in every open stretch of all fourteen copies and runs straight
+under every metal (`tools/larr_h3.py`), and line H's box under rail E is a buried contact (firm), so the last sentence's
+condition is met. The band's own join to the column, this entry's question, stands as adopted.
 
 ## AMB-055: the greenish box under rail G beside each load's buried contact (2026-11-21)
 
@@ -1816,3 +1858,9 @@ widened. The contact is out of the cell, `M 8338,7810 y8010 w=14` is drawn, and 
 latch's set line is the R2 match**, the working assumption above. The join is still marked, by `cdp2`'s older `?M` stretches
 (8336, 7096-7150) and (8336, 7268-7326), read as continuous.
 
+## AMB-076: is the diffusion (9036-9250, 16781-16996) joined to `eof_w16674`'s box? (2026-12-17)
+
+From `bc2` run 13 (Matt Godbolt; the block's Ambiguity 10; piece `cap16b`). A large diffusion rectangle without a
+transistor lies beside the box of `eof_w16674` (9254-9299, 16908-16953). **Read as joined, drawn `?D`**: then it only
+loads the node (capacitance), as the rectangles on `rw_b`, `rs_b` and `cs_b` do. Other reading: a separate diffusion
+with no use. No equation rests on it. Would settle it: a sharper shot of the 4 px between the two.

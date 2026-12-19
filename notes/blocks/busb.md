@@ -178,3 +178,7 @@ horizontal feature was cut-tested above y 18000; thin dim metals were covered by
 Findings: none.
 
 Round 1: no findings.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The band "runs on east of the region": it turns north-east as a 45 degree metal into `inrow`'s VCC band (`padring` run 7, 2026-12-19).

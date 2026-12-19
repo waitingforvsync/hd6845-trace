@@ -145,7 +145,7 @@ for cx, cy, it in cons:
     if not (x0 <= cx < x1 and y0 <= cy < y1): continue
     if not thin[int(cy) - y0, int(cx) - x0]: continue
     if not any(np.hypot(fx - cx, fy - cy) <= 14 for fx, fy in found):
-        r = ac[int(cy) - y0 - 4:int(cy) - y0 + 5, int(cx) - x0 - 4:int(cx) - x0 + 5].reshape(-1, 3).mean(0)
+        r = ac[max(0, int(cy) - y0 - 4):int(cy) - y0 + 5, max(0, int(cx) - x0 - 4):int(cx) - x0 + 5].reshape(-1, 3).mean(0)
         print('   %d,%d  %s  clean %d/%d/%d' % (cx, cy, it.src.split('/')[-1], r[0], r[1], r[2]))
 # 4. poly gaps: field under a drawn thin poly
 polys = [it for it in hits if it.layer == 'P' and mine(it)]

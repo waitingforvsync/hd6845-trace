@@ -196,3 +196,8 @@ of the selector (`notes/blocks/fld.md`).
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
 - The table row of `ras_o4`, "in `cdp2`, slice s3 is wired differently": it is wired like the others, by the metal x 8900 (`cdp3`, 2026-12-17; R68).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The selector's pull-downs under the polys y 5698 and y 5872: their diffusions are drawn from x 7232 and run on west to x about 7192 (coordinator, 2026-12-19; `tc2`'s
+  "strips"). Width of the same transistors; not changed here (R22).

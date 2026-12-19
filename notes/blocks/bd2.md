@@ -2390,3 +2390,7 @@ slab's interior" only in wording: it crosses under the corner without a contact 
 Recorded 2026-11-28 08:52 +0000.
 
 Round 10: no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The rail x 16491-16539 "goes on south (port)": drawn to `inrow`'s VCC band, with an arm y 17518-17564 (`busc` run 3, 2026-12-19).

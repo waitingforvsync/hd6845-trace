@@ -1343,3 +1343,8 @@ Round 2: no findings.
   (`cdp2`, 2026-12-17; AMB-075 resolved, marked by two `?M`). The driver of `tc2_r5718` (the cursor raster latch) and the loads of `tc2_r5589`
   and `ral_stb` east of x 8250 are `cdp2`'s piece `s0l`.
 - `rc0_q_buf_n` is NOT `rc0_q_buf` (`mra` run 9).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The "two undrawn diffusion-coloured strips" under the metal x 7195-7215 ((7199-7224, 5711-5724), (7198-7224, 5885-5898)): seen by the coordinator (2026-12-19, 2x):
+  the west ends of the diffusions of `ras`' selector pull-downs, which run on under the thin metal to x about 7192 and are drawn from x 7232. Width only (R22).

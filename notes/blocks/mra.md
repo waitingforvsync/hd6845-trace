@@ -2597,3 +2597,9 @@ Wiring channel, from the second run: seven vertical metal lines
 - Geometry: the cell `mra_thin` is drawn about 2 px west of its edge lines (`ur`'s review round 5).
 - To look at in the rows here: whether any row's top arm (`D 12927,10004:12998,10107`) runs on east past x 12998, as it does in five rows of
   `ur` (R75).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The VCC trunk "not drawn beyond y 17100": drawn to the VCC band (`busb` run 1, 2026-12-17, piece `vt`).
+- "Run 8", where it says `wr_r12`'s `?M` stays: firm since `regs` run 7 (2026-12-19; AMB-040).
+- `cnt_bus_b` and `cnt_bus_c` are R4's and R7's bit 0 (`rdp2` run 2, 2026-12-19).

@@ -456,3 +456,8 @@ Round 6: no findings that change a connection.
   y 17640-17658; a pad (9357,17432), the north end of a metal going south; an isolated box (9920-9950,
   17328-17358) inside the NOR's output diffusion; the M rail south of y 17560; the unit that `rst_lat`'s branch
   row gates east of (10572,17690).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The first line ("Nothing of this region's logic is traced yet") and Not done ("Everything else ..."): out of date. All is drawn, by `eof`, `bc4` and
+  `bc2` run 13 (2026-12-17); the diffusion rectangle "drawn by no package" is `bc2`'s `cap16b` (AMB-076).

@@ -1253,3 +1253,7 @@ there).
 
 - Geometry (not checked by the coordinator; `rdp1`'s reviewer, 2026-12-17): the two boxes east of the rail x 16905 (`dbus_cap0b` and the one below, y about 8450-8580 and
   8752-8885) begin at x about 16932, at the rail's edge, and are drawn from x 16959.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- `d7_in`, "believed pin D7; under the VCC rail, not followed to the pad": followed (`busc` run 3, 2026-12-19): it is the pin, one net with the pad `d7`; `d7_a` = NOT `d7`, firm.

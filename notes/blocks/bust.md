@@ -247,3 +247,8 @@ photographed pads (real: x ~6490 and ~6447); connectivity unaffected
 - The table row `hsw_eq_r3` ("a poly south at x 15580 (not drawn)") and Not done 2: drawn by `eof` run 124. The
   metal ends on a pad (15580,5108); a poly column runs 560 px south under the supply metal into a buried-contact
   box (15573-15597, 5665-5690) on a neck of `rdp1`'s diffusion strip of the match: the line is `hsw_eq_r3`.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The two rows of `c4l2` and `c4l3` across the crossing field, "drawn `?P` (not seen end to end)" (lines 120-121, 229-236): firm since `amr`
+  run 5 (2026-12-17, f620fa9c, R76), one poly each from pad to pad, with the pads at (6970,4655)/(6492,4655) and (6928,4698)/(6447,4699).

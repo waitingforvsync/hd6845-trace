@@ -1843,3 +1843,7 @@ Round 20: no findings.
 
 - `cur_eq_q_n`, an input of the NOR `bc2_w15739`, is the latched cursor match, active low (`cdp3`, 2026-12-17; marked only under one rail, AMB-046);
   `lc2_w9125` on `bc2_w15216` is the ripple counter's fourth or fifth output, chosen by R10's bit 5, and `lc3_e9756` (the inverter `bc2_e14955`) R10's bit 6 (`cdp2`).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- "The strip `?D 10438,18800:10497,19005` can be firm": it is (`trunks` run 2, 2026-12-19). The two `vcc` ports at the ring are met (`padring` run 4).

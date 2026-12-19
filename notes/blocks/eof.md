@@ -24441,3 +24441,24 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
 - `eof_gb` (x 4338-4354) and `eof_ga` (x 4510-4527) begin 28 px south of `rst_b`'s row y 10998-11018: no join (`ur` run 4). Pieces `cap18`, `cap998`,
   `cap218`, `cap18b`: two more of the build are drawn by `rdp1`, and four are undrawn: (4927,17300), (4927,17690), (1951,14784), (14272,18642).
 - Geometry: the strap "y 7508-7566" begins at y 7518 (the poly row's edge is at y 7506.5; `lc1` draws y 7518-7542).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- `eof_nbox_s#`, "north end ... ends on a heavy-outlined box, not drawn": drawn by `larr` run 3 (2026-12-17; cell `larr_rl`): the storage node of a static latch
+  whose output `larr_ld_s#` is the value the row loads under `larr_vm3`.
+- **Ambiguity 194** and Not done, "the knot at rail F's fifth ring", "Y's leg": drawn by `larr` run 8 (2026-12-19; cell `larr_yhold`, firm). The ring is a
+  contact onto a poly pad; the poly is the gate (on `vss`) of a hold device between Y's diffusion and the strap's south box; the band along the foot of the row is Z's
+  diffusion into that box, so `larr_z_s#` is `eof_wstrap_s#`.
+- **Ambiguity 184** (the gap's carry band and line H): settled as reading (a), two nets, in gap 1, gap 2 and below s13; the carry's band gates nothing. The ports
+  (4095,14384), (4096,16032), (4096,18114) are met by `larr`'s H3.
+- Ambiguity 156 (the strap's north end on the VSS-tied band): that band is the gate of the reload latch's hold device. `larr`'s review round 1 read no
+  contact in all fourteen rows; no change.
+- Piece `yg`, "What drives `eof_ypd` is open": `eof_ypd` = NOT `rst_n` (`bl1`, unit F, 2026-12-17, firm).
+- **Ambiguities 293, 296, 302, 303, 306, and 314 and 315 parts (a), (b)** (ties of the row of `tr1`): firm since `tr1` run 2 (1a993943; `notes/blocks/tr1.md`,
+  "The ties of the row"), by the width of a band with controls, which is on the Re-read list (R81). 308 and the parts (c) stand.
+- **Ambiguity 329** (the contact (10358,18470) behind `eof_w16040`): a contact, with a hole in all three stripped shots (`trunks` run 2, 2026-12-19).
+- Ambiguity 260 (which of the two bands over the cell row above the CUDISP pad is which): the upper is VCC and the lower VSS, followed (`bc2` run 13, `padring` run 4).
+- Ambiguity 359: `bc1`'s metal x 8642 over inverter U's box is one more stretch of the kind (`?M`; AMB-050).
+- Ambiguity 300 (the wide band x 11289-11608): the VSS trunk (`amr` run 5). The sync row's lower rail, port x 14925: it ends at x 15216 on the VCC feed (`bustop`).
+- The rail `M 7575,7855 y8460 w=46`, "on south from piece g7700's end": continued in `trace/busl.txt` (piece `vs1`) to `cdp3`'s rail.
+- Geometry: line 7771 (`M 9640,17180:9686,17312`): the metal is about 70 px wide, x 9640-9710, y 17200-17290 (`busb`).

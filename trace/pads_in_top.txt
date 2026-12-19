@@ -3,8 +3,8 @@
 # followed by a two-finger inverter (cell buf2f from trace/inrow.txt, flipped top to
 # bottom). The rail at y 1834-1886 is ground and the one at y 2004-2052 is supply.
 # The left cell is LPSTB's: its input comes down from between the two comb-shaped
-# protection cells at 6380-6918 x 833-1280. The right cell is RES's: its input strip
-# comes straight down from the contact at 7880,1315 beside the RES pad. Each output is
+# protection cells at 6380-6918 x 833-1280. The right cell is RES's: its input metal
+# on x 7879 comes from the right cell's node (padring run 1), not from the contact at 7880,1315. Each output is
 # the pin level, buffered (two inversions).
 @block pads_in_top
 @requires inrow

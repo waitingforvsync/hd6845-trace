@@ -1747,3 +1747,9 @@ Round 1: no findings that change a connection.
 - `r8_b0_q_n` and `tc1_w1` (= ns1), "poly east", source open: driven by two gates of `cdp1` (2026-12-17, firm): `r8_b0_q_n` = NOT `r8_b0_q`, `tc1_w1` =
   NOR(`r8_b0_q_n`, `r8_b1_q`), high for R8 bits 1,0 = 01.
 - `rc0_q_buf_n` is NOT `rc0_q_buf` (`mra` run 9).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- `tc1_o2950` = NOT `r4_b0_q` and `tc1_o4280` = NOT `r7_b0_q` (`rdp2` run 2, 2026-12-19): the two lines had no driver until then. The equations stay marked by this
+  block's own items.
+- "The wide vertical metal x 9130-9205 at y 2860-2950, drawn by no package": drawn now, with the plane it hangs from.

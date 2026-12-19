@@ -21,7 +21,7 @@ d4_out_n      P  17812,14121-14143   in   D4's, the same
 d5_out_n      P  17812,15726-15748   in   D5's, the same
 
 # South side
-d7_in         P  17531-17548,17000   in   believed pin D7; under the VCC rail, not followed to the pad
+d7_in         P  17531-17548,17000   in   the pin D7 (busc run 3)
 vcc           M  17527-17585,17000   -    the column's VCC rail; turns west into a wide metal at y 17000-17030
 
 # West side (x 16950)

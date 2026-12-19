@@ -74,3 +74,8 @@ names are joined here by `@alias ra4_drv_in ra4_drv_in_u`, **through uncertain g
    end, rename `ra4_drv_in_u` to `ra4_drv_in` and drop the alias.
 3. Done (merged 2026-11-17): `ra3_drv_in` (r9c) joins `ra3_drv_in` through x 16297 and
    was renamed; RA2 likewise through `ral` s2's output column (item 1).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- Geometry, not changed (`bustop`'s reviewer; seen by the coordinator in two shots, 2026-12-19): the poly of `ra4_drv_in` is drawn about 40 px west of its pad (17755,4972), over plain
+  field. It joins nothing there.

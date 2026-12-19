@@ -969,3 +969,7 @@ geometry moved with them.
   `.venv/bin/python tools/sameconn.py 18f47fcb` ends `connections identical`.
 
 Round 1: no findings.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The four diffusion rectangles x 15349-16409, y 18570-18790, "not looked at in this run": drawn by `padring` run 7 (added capacitance on `rs_b`, `rs_c`, `cs_b`, `cs_c`).

@@ -802,3 +802,7 @@ Round 6: no findings that change a connection.
   (`eof` runs 120-121: `cdp2_w6845` (old name) is `rst_b`, drawn from `cdp2`'s pad (7878,8315)). East of the port the row
   crosses tan areas at x about 7925-7975 and 7985-8045 and ends at x about 8045 (seen on
   `cache/scratch/eof/r121_b4.png`, not read).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- "`busl`'s `?P` (AMB-046)" (lines 270, 554): firm since `busl` run 20 (2026-12-19).

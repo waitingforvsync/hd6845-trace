@@ -101,13 +101,21 @@ tools/t.sh BLOCK netlist.py
   - `tools/ports.py`: the ports of all packages and which of them meet (section 8).
   Three more, written for one block and useful in any (2026-12-17):
   - `tools/cdp1_ring.py`: a buried contact hidden under metal, in a cell that repeats, copy by copy: two dark lines with a
-    grey sliver where a poly enters a box, one line or a pink sliver where it does not. **The band's width decides**
-    (11-13 px with two lines in it leaves no room for a poly end, field and a box edge), with a second control on the box's
-    field-facing side; the sliver's colour alone does not (`notes/blocks/cdp1.md`, piece `p1`). For the `?B` and `?P`
-    that are left in repeating cells.
+    grey sliver where a poly enters a box, one line or a pink sliver where it does not. **Neither the band's width nor the
+    sliver's colour decides alone** (corrected 2026-12-19, trap 46): a poly end, field and a box edge can fit in 11-12 px.
+    Use it to find the odd copy, then look at the band in a shot that shows field (`tools/larr_hjoin.py fringe`).
   - `tools/rdp1_rings.py`: how far each contact of a placed cell lies from its ring at every copy, for any cell and file (R34).
   - `tools/cdp3_gap.py`: red minus green of the clean shot in a 20-25 px gap between two metals, against field in the same gap:
     whether two diffusions are joined there.
+  More of the same kind (2026-12-19):
+  - `tools/tr1_band.py`: the width of the dark band between two features, copy by copy, against controls you name: the same
+    box facing field, a certain entry, and a certain two-net junction. The last control is the one that counts (trap 46).
+  - `tools/larr_hjoin.py fringe`: the pattern for reading such a band in chip 1's fringed stripped shot at 1 px, where field is
+    green or neutral and poly and edges are dark red, beside a certain two-net junction of the same cell.
+  - `tools/amr_supply.py X,Y` or `--list vss|vcc`: what a supply metal reaches by drawn metal alone. The extraction joins all
+    `vss` (and all `vcc`) by label, so a rail drawn on the wrong supply, or never followed, gives no warning.
+  - `tools/busl_mdrawn.py h|v ...`: every metal along a cut that no file draws; `tools/busl_cland.py PREFIX`: what each contact of a
+    file lands on (R72); `tools/padring_pad.py`: a pad square's four edges in one call.
   The per-block tools these came from stay, because notes cite them: `tc1_px.py`,
   `larr_px.py` (profiles), `tc1_hex.py` (text maps), `tc1_green.py` (open diffusion). Still
   per-block, useful anywhere: `tc1_edge.py` (the runs along a cut where a colour test
@@ -312,6 +320,10 @@ Traps, all of them real:
    have without it (`mra` run 9, 2026-12-11: a carry-in and line A). Before calling such a metal dead or loose,
    compare the same rectangle in every row side by side (`tools/mosaic.py`) and scan both flanks for metal's
    colour in both chips (`tools/mra_strap.py --flanks`). R73.
+   **Nor does a cell's master show what one instance carries.** `rdp1`'s latch cell has a thin track with no contact, placed in
+   every row; in one instance of it (`r7_b0`) a bridge joins the track to the output strap, and the track's piece over the next
+   comparator was in no file. A bus line "with gates and no driver" was that register bit (`rdp2` run 2, 2026-12-19; `rdp1`'s review
+   had not seen it). Compare the same rectangle in each row (`tools/textmap.py`). R80.
 12. **A line that ends in a widened foot ends *on* something.** Look at 6x for the contact
    or the turn before leaving it as a free end.
 
@@ -433,6 +445,10 @@ Traps, all of them real:
    still field (trap 3). Found 2026-11-17 in `tc1` (run 6, after three runs of reading the
    areas beside the drivers as field; calibration table at the top of `notes/blocks/tc1.md`;
    re-read item R19).
+   **In the bottom band (y above about 18550) chip 2's stripped shot does not separate the two**: red minus green is 0-4 on
+   diffusion and field alike, and `opendiff.py` finds only slivers of a mottled green area of 180,000 px2 (`padring` run 6,
+   2026-12-19). There the clean shot decides (diffusion about 109-137/151-157/92, khaki field 152/141/96, and an outline), with chip
+   1's metal shot (red minus green 13-16 on diffusion, 25-29 on field). R82.
 22. **A thin metal goes dark where it passes over a buried contact, and that is not a
    contact.** A metal about 12 px wide is dark for 35-80 px in *both* metal shots where a
    buried-contact box, or a poly's edge running lengthwise, lies under it: it looks like the
@@ -1030,6 +1046,19 @@ Traps, all of them real:
    "has no other purpose", three were boxes on the plate's north edge. Where a guessed tie stands beside an unexplained arm or a
    gate poly with a free end, look there first, then round all four sides of the plate. The net is usually the
    same, so nothing warns you. R79.
+45. **A dark bar exactly in the gap between two metals is the gap, and a poly "tied to nothing" has a tail.** The input
+   protection cells were read from 2026-11-15 as a poly frame with a spine, a comb of buried contacts and the pad arriving in
+   poly, the gate's tie unknown. The spine was the dark gap between two metals, the comb the node's diffusion between the plate's
+   fingers, the pad's strip diffusion, and the tie a poly line that runs round the cell, 150 px from it, to a contact under the rail
+   (`padring` run 2, 2026-12-17; AMB-005). Before you draw a gate as tied to nothing, follow its outline all the way round. And a
+   thin metal that crosses a poly line has four edges round a bright square: the look of a contact without one
+   (`tools/padring_hole.py` is positive there): ask for the hole in the clean shot and a widened pad. The cells read that way are
+   corrected; no other block is known to be affected.
+46. **A band too narrow for a gap is not proof of a join.** A poly end, 4-6 px of field and a diffusion's edge, two nets for
+   certain, fit in 11-12 px by the same measure that gives 11-13 px at a buried contact (`larr` run 6, 2026-12-19, review round 7: the
+   carry-in poly beside line H's stem, 40 px from the box in question). Width can refuse a join (22 px, three lines), not make one.
+   What does: field's own colour, or its absence, in a shot that shows it at 1 px, with a certain two-net junction of the same cell
+   beside it (`tools/larr_hjoin.py fringe`). R81.
 
 **When a trap turns out to affect work already done**, add the affected blocks to the
 "Re-read list" in `notes/work-packages.md` in the same commit that records the finding.

@@ -19,8 +19,8 @@
 @inst ral_cell -11574,13530 rot=90 o=14235,4395 tag=m12    # centre y 17925
 @inst ral_cell -11574,14181 rot=90 o=14235,4395 tag=m13    # centre y 18576
 
-# --- each copy's force pull-down gate tab (the RA band's line y 4354 has no continuous
-# counterpart here: each tab is a pad of its own, wiring not followed). Ports.
+# --- each copy's force pull-down gate tab (all on one metal, the force
+# line rst_ma = NOT rst_n: tl1 runs 6-8).
 N M 2728,8232 rst_ma
 N M 2728,8838 rst_ma
 N M 2728,9445 rst_ma

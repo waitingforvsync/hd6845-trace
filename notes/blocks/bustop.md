@@ -204,3 +204,7 @@ After the correction (comments and notes only), against the commit before it:
 - `.venv/bin/python tools/sameconn.py ac5470cc`: `connections identical`
 
 Round 1: no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- "The wide VCC metal of the east side ... undrawn from here to `pads_out`'s piece at y 4105": drawn (`padring` run 5, 2026-12-19).

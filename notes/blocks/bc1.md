@@ -669,3 +669,12 @@ Round 3: no findings that change a connection.
 
 - Status ("Not traced: the sources of `bc1_ld_in1` / `bc1_ld_in2`") and Not done, first item: traced by `bc3` (2026-12-17): two nodes of the latches of the light
   pen synchroniser in the gate column x 7440-7960 (`notes/blocks/bc3.md`).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- Ports, `cdp3_g_c4`..`c7` ("drawn east to x 8040 (continue)", "believed `cdp4_in6_s3`..`s6`"): followed, and they are (`bc2` run 13, pieces
+  `dline`, `sup`, 2026-12-17; firm).
+- Two spots the reviewers of run 2 left, looked at by the coordinator (2026-12-19, 2.3x, three shots): the "hole" at (7144,15788) is none: the thin metal
+  x 7144 is bright and unbroken there in both chips, without a ring; the green in the clean shot is the stain round the pad (7187,15782).
+  The second contact on the VCC land of column A's gate 3 **is there**, at (8532,15510) (ring and bright centre in both chips, a hole in the clean
+  shot): not drawn; the same net, so geometry only, for whoever next opens `trace/bc1.txt`.

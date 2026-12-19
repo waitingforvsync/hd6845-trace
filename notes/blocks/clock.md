@@ -296,3 +296,18 @@ the bundle that climbs the left bus field. Seen at 1x; not in the trace.
 - Left in `trace/clock.txt` for this package (geometry, no net differs): the bus metal y 18455-18480 is drawn twice
   and the second piece runs 10 px past the end pad's centre; this file draws no contact on the end pad (it is in
   `trace/eof.txt`).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- "CLK pin node to the CLK input buffer" is firm: the wire is drawn to measure in `trace/padring.txt` (run 7, piece `clkw`: contacts (14455,19059),
+  (14455,18860), a wide poly north under the VSS rail between them); the six uncertain items here and `@alias clk clk_p` are removed (33201344).
+- **Can go**, when this file is next opened (`padring` run 4 drew what they stand for): `?C 12465,19945` (the contact is (12461,19985) on `D
+  12435,19950:12495,20008`), `?M 12300,19932:12640,19990` (partly over bare ground: the band's north edge is y 19950), `?M 12650,19150:12900,19420`; the
+  two `vcc` labels on them move onto this block's own strips.
+- **Geometry list** (no net differs; gathered from this file's Corrections, the master list's old row and the handoffs of `bc2`, `busb`, `trunks`): g6's tie
+  box (`eof`'s Ambiguity 233), the load gate's height and the strip's lower end (y about 18727, drawn to 18738); the cell `ckg_t`'s tie box (24 px too wide
+  east at g1 and g5; three copies); the pull-down widths of g1-g5 (not looked at); the bus metal y 18455-18480 drawn twice, the second piece 10 px past
+  the end pad, and `M 11600,18455:11877,18480` 7 px past its ring; the comment "Gate 6's output does go up at x 12110 to the bus line below, which is
+  ck_a" (it is `ck_g6`); line 305 (VSS, `M 10755,18800:10815,19815`) starts over bare ground, its metal at about y 18925; line 308 (VCC, `M
+  10652,18800:10722,19410`) lies at x 10678-10730; line 11 (the VCC band) has its north edge at y 18517, not 18512, and does not stop at x 13050
+  (`busb`, `padring` draw it on); line 262 (`M` x 9420-12063, y 19892-19912) begins 35 px west of its metal (none west of x 9455).

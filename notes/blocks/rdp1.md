@@ -212,3 +212,13 @@ Connections before and after this fix (commit fa6e5d17 against the fix):
 `.venv/bin/python tools/sameconn.py fa6e5d17`: `connections identical`.
 
 Round 2: no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- Not done, the VSS plane west of x 13350: drawn (`amr` run 5). Its band east of x 17200, y 6630-6716: drawn into `dpad`'s rail (`padring` run 6,
+  piece `b6634`).
+- **`r7_b0_q` leaves the block**: in `r7_b0`'s cell a bridge `M 13660,7381:13716,7399` joins the thin track x 13714 to the output strap, with three more
+  metal pieces, a pad and a probable contact `?C 13693,7432`; the track's piece over R6's comparator (y 7557-8051) was undrawn. All are in
+  `trace/rdp2.txt` (run 2, piece `cc`), since they lie on this block's cell instance; they may move here when the file is next touched. So the
+  track is not "without a contact in every row". The other columns: R80.
+- The two capacitor devices at (1951,14784) and (14272,18642): drawn by `padring` (runs 3 and 6); those at (4927,17300), (4927,17690) by `bl1`.

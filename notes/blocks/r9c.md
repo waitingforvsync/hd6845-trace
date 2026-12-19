@@ -87,3 +87,7 @@ The units' loads and east halves: traced by `dbus` (above). The pad (17330,5800)
 poly, with a metal going south. RA2-RA4's driver lines to the pad cells. The metal from
 RA0's line west to the pad (14340,4764) and its poly north are drawn; the cell they
 come from (`ral`) is not traced.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The rail over the five units, "Taken to be VSS ... ASSUMPTION": it is VSS by drawn metal (`bustop`, 2026-12-18, pieces `vsse`, `vsss`). The comment in `trace/r9c.txt` is corrected.

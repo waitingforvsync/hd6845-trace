@@ -123,3 +123,8 @@ Round 1: no findings.
 - The wire `tl6` called p6101 = the wire `tc1` called bus2814 is R8's bit 6 (`r8_b6_q`) (`tc1` run 12). `tc1`'s `?M` at (7140-7164, 2597) on that
   route is plain `M` now (read as metal by `tc1`'s reviewer independently); this package's own `?` items on the
   joins are unchanged.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- "The plane goes on east of x 7240 (not followed)": followed (`amr` run 5, 2026-12-17, `trace/amrs.txt`): east to the trunk x 11290-11610
+  and the metal round the VSS pad (8950,1100). So the plane is on the VSS pad by drawn metal.

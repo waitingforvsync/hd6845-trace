@@ -145,3 +145,15 @@ group does if row I is not simply the pull-down gate net.
   drawn to the pad (7730,18861) on the CUDISP driver's input poly. The join is by overlap at (7721-7742,
   18912-18920): `pads_out` has no port line for a driver's input. Proposed by the tracer: a port line for each
   `*_drv_in` poly end, so that the next such join shows in `tools/ports.py`.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- **The bottom input pads' protection** (`inprot`), and the order of the top inputs: the pad does not arrive in poly. It arrives in a diffused series strip that is one
+  diffusion with the node; the frame is the gate of one grounded-gate transistor, tied to the VSS rail by a poly line round the cell; there is no buried contact (`padring`
+  run 2, 2026-12-17; AMB-005).
+- **RES**: from the contact (7879,1314) a diffused strip runs south, west along y 1554, north and west into the right cell's node (6726-6786 x 877-1272); the node's thin metal (x 6708
+  south, east along y 1512, south on x 7879) feeds the buffer's contact (7879,1684). **LPSTB**: the tab ends on a box contact (6080,1553), a strip loops by
+  (6085,1946) and (6323,1381) into the left node, whose thin metal feeds (7381,1684). The "comb cells" are one device pair: a poly plate on VSS over two active areas.
+- All 40 pads are drawn (29 in `trace/padring.txt`). CLK's, R/W's, E's, RS's and CS's node wires are drawn to their buffers.
+- `trace/inrow.txt`, geometry, not changed: the VCC band `M 13690,18130:17420,18258` covers 45-80 px of bare ground beside `busc`'s wide vertical (its top edge is y about
+  18176 at x 16938, 18210 at x 17060) and runs to y 18277 at x 13760; the VSS rail has a tab at gate 0 (x 13734-13790, to y 18456; drawn by `padring`).

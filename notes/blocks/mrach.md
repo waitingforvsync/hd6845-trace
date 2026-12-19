@@ -103,3 +103,7 @@ datapath, which compares it with R4 and R6: the character-row counter.
 - "Bus line A" and "bus line B" are right as names of tracks east of the rail; the nets are `cnt_bus_b` (y 9406) and `cnt_bus_c` (y 9447)
   (`mra` run 12). The channel's rows under the rails are to be re-read for such steps (R74). The poly at each row's (13038-13062, y
   9955-9977) is a stub of `mra`'s `_q_buf`, as read here; measured at every copy (`mra` run 11).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The rows y 9406 and y 9447 go on east in `trace/rdp2.txt` (pieces `cb`, `cc`, 2026-12-19): R4's bit 0 and R7's bit 0.

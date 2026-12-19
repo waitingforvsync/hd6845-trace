@@ -104,8 +104,8 @@ M 16386,4385 y4938 x17208 y5850 x17295 w=12
 
 # ===== the five units =====
 # The rail they sit under, x 17440-17495: followed north to y 4684, west along y 4670 and north
-# along x 16606 to the rails of the band in front of the RA pad drivers. Taken to be VSS (the
-# gates cross the diffusion under it; the loads' rail is the next one east): ASSUMPTION.
+# along x 16606 to the rails of the band in front of the RA pad drivers. VSS: drawn through to
+# dpad's VSS band by bustop (pieces vsse, vsss).
 M 17468,5150 y5900 w=54
 N M 17468,5250 vss
 # unit of bit 0 (flipped: output above its gate). Gate poly y 5325, from the north along x 17318.

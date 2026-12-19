@@ -409,3 +409,9 @@ right (one turns up at x 14390-14420).
   it is not a per-character transfer line. Outside reset `ra#_drv_in` = `ral_a_s#`, so the outputs and R9's
   comparator see what the latches took while `ral_stb` was last high; in reset all five `ra#_drv_in` are forced high
   (from the equations, not simulated; `notes/blocks/eof.md`, "Run 81").
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- "Top rail VCC, middle rail VSS: by device orientation, not followed to a labelled rail" and Not done, "the two rails ... to their sources": followed (`bustop`, 2026-12-18). The top rail
+  takes the sync row's VCC rail by a feed at x 15164-15216 and runs east into the wide VCC metal x 17893-18195; the middle rail runs by `r9c`'s
+  rail into `dpad`'s VSS band. Both are continuous across the gap between s2 and s3; the middle rail's west end is at x 13960.

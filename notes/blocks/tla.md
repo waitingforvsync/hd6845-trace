@@ -3474,3 +3474,7 @@ y 6570 show no partner.
 - Run 13 ("this file draws none of the chain column's metal strips"): `ur` draws the one that begins on the top row (run 2); it ends free at y ~8505, and
   10 px of open poly lie between it and the pad (3175,6542).
 - `r3_hi_zero`, the select of the step logic's selector, is NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2): it passes `c4l3_co` when R3's high nibble is zero.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- Geometry, not changed (`busl`'s reviewer, round 20): the jog of line 217 of `trace/tla.txt` (x 6471-6558) is drawn on y 9849; the metal's body is y 9833-9850.

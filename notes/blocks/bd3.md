@@ -698,3 +698,8 @@ and the tracks were not in this round (round 2 and round 1).
 Recorded 2026-11-28 13:32 +0000.
 
 Round 3: no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- `rsel13_buf`: `regs` draws its poly on x 15520 since its run 7 (2026-12-19); the two ports meet at 0 px.
+- The supply rail x 14586-14634 "runs on south": drawn to `inrow`'s VCC band (`busc` run 3). Line X is on y 16997 since `trunks` run 2.

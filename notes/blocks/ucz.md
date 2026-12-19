@@ -108,3 +108,8 @@ confirmed, and no two lines are swapped. The identity `rcK` rests on `mrach`'s a
 - Lines 43-46 and 84: the wire called `cnt_bus_b` here (y 9447, `mrach`'s "bus line B", north at x 13613) is **`cnt_bus_c`**, and the one called
   `cnt_bus_a` (old name) (y 9406, north at x 13590) is **`cnt_bus_b`** (`mra` run 12: both step one track under the vss rail west of here;
   `cnt_bus_b` is no net of its own). Neither has a driver in the trace: following them north through the nest is in row `rdp2` (continue).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- The two `cnt_bus` lines "go north through the nest", undrawn (lines 43-46, 84, 108-110, and the entry above): drawn (`rdp2` run 2, 2026-12-19): `cnt_bus_b` is `r4_b0_q`,
+  `cnt_bus_c` is `r7_b0_q`.

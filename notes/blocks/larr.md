@@ -1911,3 +1911,15 @@ Readings, master coordinates:
   x 3112-3148, its metal down to y ~11035 is x 3088-3135; rail H (x 4259-4301) is not drawn, its top is the west end of `ur`'s band y 10945-10997.
 - Undrawn: the gate group x 4200-4720, y 11040-11260 (contacts about (4665,11065), (4662,11130)); row `larr` (continue), group (4). `rst_b`'s
   pull-down column x 4245-4500, y 8656-10950, partly in this region, is `ur`'s.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- Ports, "Believed function: Vm2 = count, Vm3 = load", and "the phase relation of Vm2/Vm3 against Vm5/Vm6 [is] open": traced (`bl1`, 2026-12-17, firm).
+  `larr_vm1` (clear) = NOT `rst_n`, `larr_vm2` (count) = `rst_lat`'s sense four inverters late, `larr_vm3` (load) = NOT `larr_vm2`; Vm5 and Vm6 are two
+  non-overlapping phases of `ck_out`.
+- The VCC rail x 3823-3873 ends at y 18348 (it had been drawn to y 18525, across Vm2 and Vm3; fa34763e), turns east (plate y 18296-18348) and reaches the
+  band at the core's foot on x 3931-4004. That band (y 18518-18733) is VCC; the one below it (y 18773-18826) is VSS (`padring` run 4).
+- The entry above of 2026-12-12/17 that lists rails A, B and H and "Undrawn: the gate group x 4200-4720, y 11040-11260": all done (runs 3 and 10); the group is
+  row s0's reload latch.
+- Rail B's foot (`padring` run 4: at y 18300-18508 the metal is x 3131-3180): settled by run 10's `tools/larr_railw.py`.
+- For the record (round 2): rail F's metal has a dim stripe (x 4016-4032, master y 11572-11586) in rows s7 and s10 in both chips; not a contact.

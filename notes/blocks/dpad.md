@@ -362,3 +362,11 @@ by `dbus` run 7: none is a contact. The west branch at (17630,17085) is at y 170
   block below the data bus column: `rd_data_e_n` = NOT `rd_data_e`, `rd_data_e_b` = NOT `rd_data_e_n`, `d_hiz` pulled
   up by three pull-ups gated by `rd_data_e_n` and down by two gated by `rd_data_e_b`, so `d_hiz` = NOT `rd_data_e`
   (`rd_data_e` from `bd2` run 3: E high, chip selected, a read, RS high). The output joins the metal at (17641,17084).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- "Not traced: ... D7's protection, the input lines of D2-D7"; "D7's strip as far as its untraced protection" (lines 14-24 and "Input protection"): all traced. D7's
+  protection is this block's cell `dpad_prot` mirrored top to bottom, in `trace/busc.txt` (run 3, 2026-12-19), with the last 65 px of the strip and the
+  line `d7_in`. The comb is the node's diffusion between the plate's fingers, as in the other protection cells (`padring` run 2; AMB-005).
+- Geometry, not changed: the output cell's two ground strips (line 46, `M 18300,6885:19150,6932`; line 84, `M 18745,7335:19090,7385`) stop 30 and 90 px short
+  of the ring (x 19180) and are 66 and 78 px high there (y 6877-6943, 7310-7389); `padring` joins all sixteen with necks.

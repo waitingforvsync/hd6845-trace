@@ -1387,3 +1387,9 @@ Round 14: no findings.
 
 - The far ends of `bl0_w17610` and `bl0_w17687`, "drawn by no one": both are drawn (`bc3`, 2026-12-17). `bl0_w17610`, the light pen flag, is the data of the first of
   three latches; `bl0_w17687`, the last one's output, clears the flag.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- "Their pull-ups are not found" and Not done, "What pulls `larr_l0_g0` and `larr_l0_g1` up": each has one depletion load, drawn by `larr` run 7 (2026-12-19); both equations are firm.
+- `bl0_w14308`'s row west of x 2396: it runs west under four thin metals, turns south and gates one capacitor device at (1964,14786) (`padring` run 3).
+- `clk_w`'s thin metal south of (6754,17000) and every other lead of this file's lists in the bottom bus field and the bottom-left logic are drawn (`eof`, `busb`, `bl1`).

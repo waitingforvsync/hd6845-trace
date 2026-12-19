@@ -3,7 +3,7 @@
 # NAME        LAYER  X,Y              DIR  note
 vcc           M      11690,6973-7025    -    the chain column's VCC rail x 11893-11941 turns west at y ~7025 as a strap y 6973-7025 (run 13); the strap runs on west onto wl's VCC rail x 11605-11655 (metal right through on y 7000)
 vcc           M      12935-12979,7130   -    wide rail x 12936-12978 leaves north (named vcc: drain of two loads per row)
-vcc           M      12890-12978,17100  -    the VCC trunk: the rail x 12957 widened at its foot to x 12890-12978, where the feed of the rails (y 17042-17086) joins it (run 13); it runs on south through the bottom bus field (seen to y 17340), not drawn beyond y 17100
+vcc           M      12890-12978,17100  -    the VCC trunk: the rail x 12957 widened at its foot to x 12890-12978, where the feed of the rails (y 17042-17086) joins it (run 13); it runs on south through the bottom bus field (drawn: busb, piece vt)
 vcc           M      10548-10592,11925  -    cdp4's VCC rail over the six contacts of the diffusion of the two loads (run 8): drawn again here for y 11925-12178 only; the rail is cdp4's `M 10570,11480 y13650`
 vcc           M      10548-10592,12178  -    the same piece, south end
 vss           M      11824-11876,6850   -    the VSS rail x 12064-12116 turns west at y ~6938 as a strap y 6887-6938 and north again at x 11825-11876 (run 13); it runs on north past y 6820

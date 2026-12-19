@@ -7,5 +7,5 @@ tl4_w5068     P      5919-5937,2506   in   from tl6's poly tl4_w5068; row y 2444
 tl4_w5068     P      7159-7177,2506   out  onto tl4_w5068's poly
 r8_b6_q     P      6053-6071,2506   ?    onto tl6's poly; row y 2488 under the plane
 r8_b6_q     P      7116-7134,2506   ?    onto tc1's bus2814's poly
-vss           M      7240,2193-2505   -    the plane goes on east
+vss           M      7240,2193-2505   -    the plane goes on east (drawn: amr run 5, to the VSS pad)
 vss           M      3645-3770,2500   -    the tab south onto tl3's west rail

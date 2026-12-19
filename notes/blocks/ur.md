@@ -1050,3 +1050,7 @@ tools/t.sh ur sameconn.py 5dd3bec5             ->  connections identical
 ```
 
 Round 5: no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- Ports `vss` (4280,11040) and (4670,11030): met by `larr`'s rail H and VSS vertical x 4647-4693 (its run 3, 2026-12-17).

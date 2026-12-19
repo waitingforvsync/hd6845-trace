@@ -101,3 +101,12 @@ can now be checked against the counter rows (each copy's **input**, not yet foll
 - `trace/mal.txt`, the comment "the RA band's line y 4354 has no continuous counterpart here: each tab is a pad of
   its own, wiring not followed": out of date (a comment; not edited). `mal`'s copy m0 sits about 5 px south-east of
   the photo at its force pad (`tl1` run 6).
+
+## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
+
+- "Left: each copy's input", "what feeds each copy": drawn (`larr` runs 4-6, 2026-12-19, firm). The buried contact at the end of the pass-transistor strip and
+  the poly bar onto it are in `larr`'s cell `larr_mainv`: `larr_mdat_m#` = NOT the compared line of counter row s# (s# = MA#).
+- **To fix** (Queue row `mal` (continue)): copy m13 draws its VCC rail piece (metal x 2788-2836, y 18301-18793) 60 px past the VCC band's south edge (y
+  18733), over bare ground and into the VSS band y 18773-18826, which is the foot of this block's VSS rail x 2610-2659 (seen by the coordinator on
+  the photo). That band has no other feed: whether the rail reaches the ring through the copies is not followed.
+- The comment in `trace/mal.txt` on the force tabs is corrected (one metal, `rst_ma`).

@@ -29,5 +29,4 @@
 17687,12783:17962,13273  io  D4 input protection | clamp from the node d4_in to the VSS rail, comb and frame; the series strip from the bond pad is not drawn
 17687,14366:17962,14856  io  D5 input protection | clamp from the node d5_in to the VSS rail, comb and frame; the series strip from the bond pad is not drawn
 17688,15971:17963,16461  io  D6 input protection | clamp from the node d6_in to the VSS rail, comb and frame; the series strip from the bond pad is not drawn
-17685,17540:17960,18030  ?io  D7 input protection | a different layout (frame closed at the bottom); not traced
 17631,7374:17651,18850  route  d_hiz | output disable of the data pins, one metal for all eight pad cells (poly cross-under at y 18128-18304)

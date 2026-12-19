@@ -10,7 +10,7 @@ vss          M  6013-6067,15800   -    the U's left arm runs on south
 vss          M  6273-6328,15800   -    the U's right arm runs on south
 vcc          M  6187-6241,15800   -    the inner rail runs on south
 larr_l0_g0   D  2876,14105-14122  in   the diffusion wire is one piece with the box of larr's contact (2893,14114)
-bl0_w14308   P  2405,14687-14708  out  the third pad's row runs on west of the pad (not read)
+bl0_w14308   P  2405,14687-14708  out  the third pad's row runs on west of the pad to one capacitor device (padring run 3)
 larr_cin_s7  P  2850,14559-14574  out  onto larr's poly row y 14566
 larr_l0_g1   D  2860,14517-14533  ?    onto larr's diffusion (2850-2880, 14508-14540) and its contact (2892,14523)
 vss          M  2605-2655,14090   -    the left edge column's vss rail, on north
