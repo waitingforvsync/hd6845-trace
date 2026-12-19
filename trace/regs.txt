@@ -26,9 +26,14 @@ N M 11463,16000 wr_r12
 # own width (12 px bright at the box and 25 px south of it); the three stripped shots have no hole
 # at one place (notes/blocks/mra.md, "Run 8", H3). With the contact the extraction joined wr_r12
 # to rc_ci.
-# y 11757-11905: over the top unit the metal's interior is dim in both metal shots (its two
-# edge lines are there, x 11364 and 11386); continuity cannot be shown. Drawn uncertain.
-?M 11376,11905 y11757 w=14
+# y 11757-11905: over the top unit (mra_ciload's load on rc_lo4_set) the metal lies lengthwise on the east
+# edge of that load's diffusion strip (x 11347-11377) and across its plate (y 11838-11895), and its body
+# is dim in both metal shots. Firm since run 7 (2026-12-19; was `?M`): both edge lines (x 11364, 11386)
+# on 163 and 158 of 171 rows in the two metal shots and on none in the clean shot (tools/eof_edgepair.py
+# 11364 11386 11745 11915 --win 4, with --layers acid1b,acid and --shifts); the clean shot's protected
+# footprint unbroken on both halves of the metal with open ground on both flanks (tools/regs_prot.py
+# 11700 11930 6 11351-11357 11365-11370 11381-11385 11394-11399); no hole (tools/eof_greenw.py).
+M 11376,11905 y11757 w=14
 M 11376,11757 11375,10688 10938,10251 10938,9532
 P 10918,9515:10952,9549              # pad at the east end of row C's write line
 C 10935,9532
@@ -370,10 +375,12 @@ C 6452,16168
 M 6452,16168 y14990 w=14
 
 # --- rsel13_buf, south part: bd3's poly x 15512 -> row y 18343 -> track x 6494 ---------
-P 15512,17490 y17688
-P 15495,17671:15529,17705
-C 15512,17688
-M 15512,17691 x14672
+# run 7 (2026-12-19, geometry): the column lies under T14's metal on x 15510-15530 (centre 15520, not 15512:
+# px.py row at y 17500..17668, both metal shots and the clean shot), its pad at 15503-15539 x 17671-17707
+P 15520,17490 y17688
+P 15503,17671:15539,17707
+C 15521,17689
+M 15521,17691 x14672
 N M 15000,17691 rsel13_buf
 P 14655,17674:14689,17708
 C 14672,17691
