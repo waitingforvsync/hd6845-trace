@@ -367,3 +367,46 @@ M 2830,18518:4645,18733
 N M 3700,18620 vcc
 M 2845,18773:4645,18826
 N M 3700,18800 vss
+
+# =====================================================================================================================
+# Run 5 (2026-12-19 UTC): the VSS ring along the bottom east of x 12900, round the bottom-right corner and up the east
+# side to y 2150, with the necks of the eight data pads' ground strips; and the VCC band of the east side north of
+# dpad's piece. Metal only. Edges are the centres of edge lines by tools/padring_runs.py; chip 2's metal shot is stained
+# at the bottom-right corner, so the cuts there are chip 1's (notes/blocks/padring.md, "The bottom band east of x 12900
+# and the east side (run 5)").
+# =====================================================================================================================
+
+# ---- piece ringe: the VSS ring. On from run 4's piece (5 px of overlap) along the bottom, y 20381-20711, round the
+# inner corner (19180,20381) and up the east side, x 19180-19528; north of y 3352 its west edge steps east to x 19315.
+# One metal: nothing crosses it on six long cuts along each part in chip 1 (chip 2 only inside its stain). Nothing joins
+# the bottom's north edge east of x 12900. Twenty ground strips run into the east side's west edge: the four of the RA3
+# and RA4 drivers, which pads_out draws into the ring (to x 19246), and two of each data pad's driver, which dpad draws
+# short of it (to x 19150 and x 19090): the necks below. The stripes outside it (the die's edge) are not drawn. Runs on north.
+M [ 12895,20381 x19180 y3352 x19315 y2150 x19528 y20711 x12895 ]
+N M 19350,12000 vss
+M 19145,6877:19185,6943             # D0: strip C (trace/dpad.txt, M 18300,6885:19150,6932) into the ring
+M 19085,7310:19185,7389             # D0: strip I' (M 18745,7335:19090,7385) into the ring
+M 19145,8612:19185,8678             # D1
+M 19085,9046:19185,9124
+M 19145,10347:19185,10413           # D2
+M 19085,10781:19185,10858
+M 19145,11932:19185,11997           # D3
+M 19085,12364:19185,12442
+M 19145,13515:19185,13581           # D4
+M 19085,13948:19185,14026
+M 19145,15119:19185,15185           # D5
+M 19085,15554:19185,15631
+M 19145,16722:19185,16789           # D6
+M 19085,17157:19185,17236
+M 19145,18330:19185,18395           # D7
+M 19085,18762:19185,18840
+
+# ---- piece vccn: the VCC band of the east side north of dpad's piece (trace/dpad.txt, M 17900,6000:18200,19150). It is
+# the east end of the top band (y 2142-2444, which runs on west: a port at x 17700), turned south at the corner
+# (18205,2142): x 17903-18205 down through the RA3 and RA4 drivers, whose pieces pads_out draws (y 3055-4105, 4811-5861),
+# and bustop's piece (y 4585-4815). Plain metal over field; under it only rad's poly x 17717-17737 (ra2_drv_in's
+# cross-under, its contacts at (17727,2097) and (17727,2485) outside the band) and dpad's clamp-gate row y 5975-5995.
+M [ 17700,2142 x18205 y3060 x17903 y2444 x17700 ]
+M 17903,4100:18205,4590             # between pads_out's RA3 piece and bustop's
+M [ 17903,5856 x18205 y6005 x17925 y5915 x17903 ]   # between pads_out's RA4 piece and dpad's; the west edge steps to x 17925 at y 5915
+N M 18050,2600 vcc

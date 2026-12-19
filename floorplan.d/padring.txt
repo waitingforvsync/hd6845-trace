@@ -52,3 +52,6 @@
 9285,19147:12937,20229  power  VCC metal east of the VCC pad | from the pad's square east, then a leg north into the band of the bottom input pins and the east side
 2830,18518:4645,18733  power  VCC band at the core's foot | takes the VCC rails of the left array and the bottom-left logic
 2845,18773:4645,18826  power  VSS band at the core's foot | from the foot of the MA output band's ground rail east to the inverter by the CUDISP pad
+12895,20381:19528,20711  power  VSS ring, bottom (east part) | the ground ring along the bottom from x 12900 to the die's bottom-right corner; nothing hangs from it here
+19180,2150:19528,20381  power  VSS ring, east side | the ground ring up the east side (inner edge x 19180, x 19315 north of y 3352); two ground strips of each of RA3, RA4 and D0-D7 reach it
+17700,2142:18205,6005  power  VCC band, east side (north part) | the east end of the top band turns south here and runs through the RA3 and RA4 pre-drivers into the band over the data pads' pre-drivers
