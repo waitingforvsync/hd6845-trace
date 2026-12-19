@@ -675,6 +675,62 @@ y 10708 and y 14567 and the wide diffusion at 4x (1x, the metal test and a text 
 
 Round 7: no findings.
 
+### Round 8 (full review, 2026-12-19 18:56 +0000): run 7's batch
+
+A fresh reviewer agent (Claude Fable 5.2), one full review of the batch at commit b585e427; 46 images in
+`cache/scratch/regs/review-8/`. Pieces: `m12` (`wr_r12`'s stretch y 11757-11905 made firm), `p13` (`rsel13_buf`'s
+column and pad moved), the re-read of piece `w8450` (R56), the claims on the whole file (R52's seven hits, R72's
+contacts, nothing undrawn in the region) and the dark spot on `wr_r14`'s metal.
+
+It was told to suspect: in `m12` a break at the plate's two outlines or at the north end, a contact on the plate
+or the strip, and edge lines that belong to what lies beneath; in `p13` a contact of T14's metal on the column,
+and whether the column and the metal row end on this pad; in the re-read the four pads the metal row leaves
+eastward (19-22 px dark east of each), the three hops (a step of one row), the row y 18125 at x 6590-6615, the pad
+(5907,17019) and the track x 6408 at y 17580-17625; the seven flagged places of the flank scan and the two plain
+rectangles; whether `wr_r14`'s dark spot is a break or a contact.
+
+What it checked, by its report:
+
+- `m12` (3.5x in four shots, 6x at the plate): both edge lines (x 11364, 11386-11387) run through in both metal
+  shots and are absent in the clean shot; the west line is missing in both chips on at most 4 rows, at the plate's
+  north outline. No contact on the plate: both chip-1 stripped shots are solid poly through its centre
+  (`px.py row 11865`, `11850`) against the hole of the pad (11243,11830); chip 2's stripped shot is dim greenish
+  along the whole footprint (x 11367-11379, y 11838-11886), not a hole; the greenish patch at (11379-11388,
+  11751-11756) is the band's edge zone, solid in the two fringed shots. `tools/unsure.py` no longer lists `wr_r12`.
+- `w14` (7x): not a break: on a 1 px map every row of y 12084-12100 has bright metal in at least one chip (chip
+  2's east strip, chip 1's west strip); no pad; the clean shot flat.
+- `p13` (4.5x): column, pad, hole (15513-15522, 17683-17695) and metal row as drawn; nothing leaves the pad east
+  or south; no contact under T14 or at its corner (a dark spot on T14 at y 17573-17583 in chip 2 is a blemish:
+  chip 1 bright, the three stripped shots solid). `tools/sameconn.py 11afee5b`: identical.
+- The re-read of `w8450`: at the four eastward pads a ring, a rim of pad metal that is full-bright at its
+  south-east corner, one line of 5 px, then the wire: no room for a gap. The three hops straight. The row at
+  x 6598-6610 open poly in both chips. The pad (5907,17019) has a hole in both chips' stripped shots. The track
+  x 6408 continuous in chip 2. Links A, B, C, E, G, I and the other pads as drawn; field north of the corner at
+  (5846, 16687-16699).
+- The whole file: `tools/eof_teeall.py` gives six hits after the move of `p13` (seven before it), none a branch;
+  the hop's gaps are field; under the VCC rail each row's edge lines are unbroken across the rail in both metal
+  shots. Its own parse: 138 contacts on pads with a path, 2 on diffusion. Both rectangles are field (chip 2's
+  stripped shot red minus green about 0, against 22-40 on the inverter's drain). Sweeps of the region at 1.4-1.8x
+  with every trace: nothing undrawn.
+
+Findings: none on the geometry. **One comment** (geometry only; no connection): `trace/regs.txt`, the comment of
+link C of piece `w8450`, said the pull-down under the rail x 6008-6055 was "not drawn ... bl2's"; it is drawn by
+`bl1` (`trace/bl1.txt:93,101`). Confirmed and corrected (the comment only). Before and after:
+
+```
+tools/t.sh regs sameconn.py b585e427            ->  connections identical
+.venv/bin/python tools/sameconn.py b585e427     ->  connections identical
+```
+
+and for the whole run (the `?M` drawn as `M`, the column and pad moved), against the commit before it:
+`tools/t.sh regs sameconn.py 11afee5b` and `.venv/bin/python tools/sameconn.py 11afee5b`, both `connections identical`.
+
+Not checked by the reviewer: in `m12` a break of 4 rows or fewer at the plate's north outline; a box under a
+signal metal, or a feature within 25 px of drawn geometry, in the sweep of the region (1.4-1.8x); about 120 of
+the 140 contacts on a view (about 20 were seen); the track x 10485 north of y 17760 (`eof`'s).
+
+Round 8: no findings that change a connection.
+
 ## Not done
 
 Nothing in the package's region or on its wires. `trace/regs.txt` has no uncertain item. Left to others:
