@@ -58,7 +58,7 @@ M 5560,9458 y9520
 C 5560,9299
 M 5560,9255 y9311
 N M 5560,9500 rst_c
-N M 5560,9270 lc3_w9299
+N M 5560,9270 r10_b5_q
 N P 5560,9429 lc1_w7170
 N P 5560,9340 lc2_w9079
 
@@ -406,7 +406,7 @@ M 6430,9225 y9410 x6386 y9669 x6212 y10400 w=14# lc3_w9947: to x 6212, through t
 M 6450,9455 x6429 y9712 x6299 y10400 w=14   # the fifth line: to x 6299, through the pad (6298,9884) of the row of rst_c
 M 6450,9756 x6342 y10400 w=14               # to x 6342
 M 6450,9798 x6428 y10400 w=14               # to x 6428
-N M 6342,10200 lc3_e9756
+N M 6342,10200 r10_b6_q
 N M 6428,10200 lc2_w9125
 # -- the crossing field: eleven poly rows under the vertical metals, pads only at their ends (railprof.py 6160 6178 9550 10060: poly
 # over field at each; tl5_tracks.py v down every metal; textmap.py of each pad; xf_*.png, xp1.png). Rows 1-6 come from the east edge and

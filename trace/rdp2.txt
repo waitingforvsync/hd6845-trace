@@ -432,7 +432,7 @@ M 15882,8300 y8815 w=22
 N M 15882,8500 rc6
 # sm1 only: a thin through line on the strap track
 M 13714,8300 y8815 w=20
-N M 13714,8500 rdp2_t13714
+N M 13714,8500 r7_b0_q
 
 # =====================================================================================
 # Register row RF (y 8048-8318, centre inside this region; its comparator is above it,
@@ -475,14 +475,14 @@ M 15942,8040 y8300 w=56
 
 # =====================================================================================
 # RUN 2 (2026-12-19): the nest west of the routing zone (x 13420-13975, y 9070-9460) and
-# the two bus lines that leave it west, cnt_bus_b and cnt_bus_c. Notes: "Run 2".
+# the two bus lines that leave it west, r4_b0_q and r7_b0_q. Notes: "Run 2".
 # Both are outputs of bit-0 latches of the upper array:
-#   cnt_bus_b = r4_b0_q   (the strap of RE's sm1 latch runs on south to a pad)
-#   cnt_bus_c = r7_b0_q   (the thin through line x 13714 is bridged to the strap of R7's
+#   r4_b0_q = r4_b0_q   (the strap of RE's sm1 latch runs on south to a pad)
+#   r7_b0_q = r7_b0_q   (the thin through line x 13714 is bridged to the strap of R7's
 #                          sm1 latch, in rdp1's region, and ends on a pad in the nest)
 # =====================================================================================
 
-# --- piece cb: cnt_bus_b. From mrach's row (its end x 13425, y 9398-9414) east, up a
+# --- piece cb: r4_b0_q. From mrach's row (its end x 13425, y 9398-9414) east, up a
 # two-step staircase, north as a poly column under the VSS band and the VCC metal, east
 # to a pad; a contact; metal north on x 13661-13679 over the strobe row y 9044-9072
 # (no contact) into the strap of the latch r4_b0 (the cell draws it to y 8975).
@@ -494,11 +494,10 @@ P 13579,9134:13665,9153              # top row east to the pad (edge lines y 913
 P 13659,9129:13690,9158              # pad
 C 13670,9143 s=22x22                 # green hole in the clean shot, ring and bright centre in both metal shots
 M 13670,8965 y9156 w=18              # the strap's metal run on south to the pad
-N P 13500,9404 cnt_bus_b
+N P 13500,9404 r4_b0_q
 N M 13670,9080 r4_b0_q
-@alias r4_b0_q cnt_bus_b
 
-# --- piece cc: cnt_bus_c. From mrach's row (its end x 13425, y 9439-9455) east, up, east
+# --- piece cc: r7_b0_q. From mrach's row (its end x 13425, y 9439-9455) east, up, east
 # (passing rc6's pad (13647,9445) with field between: 8 px of ground, y 9419-9427), north
 # as a poly column under both supply metals, east, north through a neck to a pad; a
 # contact; the metal is the thin through line x 13714 (the latch cells' own pieces from
@@ -512,7 +511,7 @@ P 13710,9118:13729,9196              # column north; y 9124-9134 is the neck bet
 P 13703,9086:13734,9124              # pad
 C 13717,9103 s=22x22
 M 13714,9070 y9114 w=22              # the track's metal from the cell's piece (to y 9075) onto the pad
-N P 13500,9447 cnt_bus_c
+N P 13500,9447 r7_b0_q
 # the through line north of RF, in rdp1's region: over the comparator of R6 (y 7557-8051),
 # undrawn until now, between RF's piece (from y 8051) and the piece of R7's latch r7_b0
 # (y 7292-7557). Over the load's tie box (y 7677-7714) both metal shots are dark and the
@@ -531,8 +530,6 @@ M 13677,7405:13701,7415              # strap wider east at y 7407-7413 (x to 136
 M 13681,7419:13705,7462              # pad west of the track over the q drain; its bar y 7453-7461 joins the track
 ?C 13693,7432 s=14x14                # ring with a bright centre in both metal shots; the stripped shots show no pits
 N M 13714,7800 r7_b0_q
-@alias r7_b0_q rdp2_t13714
-@alias r7_b0_q cnt_bus_c
 
 # --- piece sup: the supply metal of the nest.
 # VCC: the rail x 13600 runs on south of y 9080 and turns east twice into the rail x 13990.

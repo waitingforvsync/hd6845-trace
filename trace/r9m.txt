@@ -103,7 +103,7 @@ C 6965,4738
 M 6965,4744 x7657 y4673 x7860 w=12
 P 7840,4661:7870,4691
 C 7855,4676
-# poly east along y 4676 to cdp1's west edge (cdp1 draws it on to x 10850: cdp1_l4676)
+# poly east along y 4676 to cdp1's west edge (cdp1 draws it on to x 10850: c4l3)
 P 7850,4676 x8192 w=12                 # CORRECTED: this row does not reach cdp1's line y 4676;
 # at cdp1's west edge every row steps down one track by an L (x 8215-8345; 3x in both
 # stripped shots, cache/scratch/bust/stair2.png). This one turns south near x 8190 (towards
@@ -121,6 +121,6 @@ C 12780,4738
 # (12786,5570) into the untraced logic block. The pad is seen at 0.48x only: the poly is
 # drawn to y 5550 and its end left as a port.
 P 12782,4738 y5550 w=16
-N P 12782,5500 cdp1_l4676
+N P 12782,5500 c4l3
 
 # R9's match is the input of rcs_mu's inverter (the corrected hop joins them; firm geometry)

@@ -5,7 +5,7 @@
 @w M=12 P=18
 @s 26x26
 
-# --- wr_r12: T7's line -> row y 17302 -> cdp3's row C write line (cdp3_c_wr) ----------
+# --- wr_r12: T7's line -> row y 17302 -> cdp3's row C write line (wr_r12) ----------
 M 15214,17290 y17302 x14714 w=14
 P 14697,17285:14731,17319            # pad east of the supply rail
 C 14714,17302
@@ -38,7 +38,6 @@ M 11376,11757 11375,10688 10938,10251 10938,9532
 P 10918,9515:10952,9549              # pad at the east end of row C's write line
 C 10935,9532
 P 10835,9533 x10935 w=20
-@alias wr_r12 cdp3_c_wr
 
 # --- wr_r14: row y 17345 -> wr_r14 (the line into row A's cells) -----------------
 M 15258,17290 y17345 x14672 w=14

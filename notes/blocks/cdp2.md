@@ -34,7 +34,7 @@ State at the end of the run of 2026-12-17 (159 transistors, 118 nets in `trace/c
   `gl`, `gu`, the load `gh` (marked: one `?B`).
 - **The slice-0 position above it** (x 8330-9075, y 4757-5800, in `cdp1`'s region): the latch `s0l` (firm), the load
   `hl` of `cdp2_w7128` (firm).
-- **Row C's two outputs to the west** (piece `r10`, firm): R10's bit 5 is `lc3_w9299`, bit 6 is `lc3_e9756`.
+- **Row C's two outputs to the west** (piece `r10`, firm): R10's bit 5 is `r10_b5_q`, bit 6 is `r10_b6_q`.
 - **Track c has no contact on the q drain** in any copy of the latch cell (piece `r70`): the HSYNC latch's set line
   `tc2_sr_s` is the R2 match `h_eq_r2` (marked by two `?M` stretches of the thin metal north of the cell).
 - What it does (believed; the equations are the extraction's, the reading of `cdp2_w7128` is not traced):
@@ -103,7 +103,7 @@ q   = NOT n2  pull-down T1' 53/22 at 9534,6226; load 28/54 at 9445,6266
 a  <-> q      hold device 15/83 at 9390,6120, gate tied to VSS
 ```
 
-- **Bus** `cdp2_a_sK_bus`: vertical metal x 9238-9254 (16 wide), runs through the cell
+- **Bus** `db_b(7-K)` in slice K: vertical metal x 9238-9254 (16 wide), runs through the cell
   top to bottom. Contact (9244,6313) to a land; the strip from the land goes up through
   the strobe gate and ends on a buried contact (9226-9264 x 6208-6230) to the poly that
   runs up under the bus line (gate of T2, node a) and on to the right (y 6119-6139) to a
@@ -195,7 +195,7 @@ rows B compare with row C's register. Which register it is is not established.
 (scores 0.92-0.94), and `cellcheck` on the core (master y 6080-6345) gives 0-6 % bad
 blocks in both layers. The cell was therefore split: `cdp2_lat` is the core (everything
 below the grounded band), `cdp2_lat_top` what joins it in row A, `cdp2_lat_ctop` what
-joins it in row C. Nets of row C are named `cdp2_a_c_sK_a / _n2 / _q` (cell prefix + tag).
+joins it in row C. Nets of row C are R10's bits, slice K = bit 7-K: `r10_b#_a`, `_n2`, `_q`.
 
 Tested in all seven slices (contact test): track b's contact to the n2 land, the long
 contact of track c on the q drain, the band's contact to the VSS rail are there; track
@@ -221,7 +221,7 @@ c's lower end over the strobe line has no contact.
   8535) and run on up; s1's jog lies on top of L2 without a contact.
 - Bus lines: in s3..s7 the row C bus line is the row A bus line (one metal line per
   slice from above y 5700 to below y 7821; `cdp2_c_sK_bus` is an alias of
-  `cdp2_a_sK_bus`). The first run saw it "interrupted" inside row B2 at y 7190-7240 and
+  the bus lines `db_b#`). The first run saw it "interrupted" inside row B2 at y 7190-7240 and
   7317-7371: there it runs over poly blocks and only looks narrow (Conventions). s1 and
   s2 have their own lines (`db_b6`, `db_b5`).
 
@@ -262,7 +262,7 @@ lands and contacts as the others (seen). 14 transistors per slice:
 | `cdp2_b_sK_p1` (its driver, called o2 below) | NOT x of the slice to the left (s3: NOT `vss`, i.e. high) | pull-down 35/20 at 9238,7212; load 32/61 at 9314,7230 |
 | `cdp2_b_hl` | wired, row-long | in each slice pulled to VSS through p1 (133/23 at 9358,6984) in series with y (133/26 at 9358,7027) |
 
-q = `cdp2_a_c_sK_q`, the row C latch output (poly up at x 9511); t = `cdp2_trk_sK`, the
+q = `r10_b#_q` (bit 7-K), the row C latch output (poly up at x 9511); t = `rax_o#` (bit 7-K), the
 through track of the column (tapped in row C's top at 9334,7517, poly up at x 9463).
 
     y(K)   = NOR(q(K), t(K))
@@ -528,9 +528,9 @@ on a diffusion line y 5168-5184, the row-long line of `cdp1`'s rows D and E (por
 those rows are drawn; the build of the row is that of rows B's `cdp2_b_hl`.
 
 **`r10`: lines L1 and L2 on west** (wiring, no uncertain item): s2's output (L1, y 7474) turns north at x 7928 to the row
-y 7257, which is `busl`'s `busl_y7432` (old name) = `lc3_w9299`; s1's (L2, y 7517) turns north at x 7884 to the row y 7301, `busl`'s
-`lc3_e9756`. The two supply metals they cross (VSS x 7598/7576, VCC x 7728/7750) have no contact on them. With the
-bit numbers of `notes/blocks/rde.md`: **`lc3_w9299` = R10 bit 5, `lc3_e9756` = R10 bit 6**, the datasheet's blink mode
+y 7257, which is `busl`'s `busl_y7432` (old name) = `r10_b5_q`; s1's (L2, y 7517) turns north at x 7884 to the row y 7301, `busl`'s
+`r10_b6_q`. The two supply metals they cross (VSS x 7598/7576, VCC x 7728/7750) have no contact on them. With the
+bit numbers of `notes/blocks/rde.md`: **`r10_b5_q` = R10 bit 5, `r10_b6_q` = R10 bit 6**, the datasheet's blink mode
 bits: they go to the ripple counter's tap (`lc2_w9125`) and to the NORs `bc2_w15042`, `bc2_w15216` (by `bc2_e14955`) in front
 of the cursor's NOR.
 
@@ -557,21 +557,21 @@ of rows B are the same as before; those of `_y`, `_ne`, `_x` are now firm.
 
 | Name | Layer | Where it crosses | Direction | What |
 |---|---|---|---|---|
-| `cdp2_a_sK_bus` (K=3..7) = `cdp2_c_sK_bus` | metal | x 8856, 9246, 9636, 10026, 10416 at y 5700 (top edge, no contact in channel 1) and at y 7821 (down below row C: they cross channel 3 without contact in s4, s5 and enter row D; drawn to y 7821 only) | into the rows | data bus bit lines; one line per slice through rows A, B and C |
+| `db_b4`..`db_b0` (slices K=3..7) | metal | x 8856, 9246, 9636, 10026, 10416 at y 5700 (top edge, no contact in channel 1) and at y 7821 (down below row C: they cross channel 3 without contact in s4, s5 and enter row D; drawn to y 7821 only) | into the rows | data bus bit lines; one line per slice through rows A, B and C |
 | `db_b6`, `db_b5` | metal | x 8118 and x 8535 at y 7395, going up; x 8075, 8465 at y 7821 going down | in | bus lines of row C's s1, s2 (jog at the cell top) |
-| `cdp2_a_sK_q` (K=3..7) | metal, contact at y 5740 | (9118,5740), (9508,5740), (9897,5740), (10287,5740), (10677,5740); beyond the contact not traced | out, to the rows above | row A latch output, same sense as the bus |
-| `cdp2_trk_s3` | metal | x 9334, y 5700 (the metal in s4's column, via the jumper y 5783) | ? | through track of s3, upper end |
-| `cdp2_trk_s3` | metal | (8335,6066) going down | ? | same net, via line 6042, to the logic left of row A |
-| `cdp2_trk_s4` | poly | x 9463, y 5700 going up | ? | through track of s4 (line 5870) |
-| `cdp2_trk_s5`, `s6`, `s7` | poly pads | (9725,5740), (10113,5740), (10502,5740); poly on from there right and up, not traced | ? | through tracks |
-| `cdp2_trk_s4` | poly | line y 5870: x 8480 (continues left) and x 10850 (continues right) | ? | the long line of the track |
-| `cdp2_trk_s5` | poly | line y 5913: x 8480 and x 10850 | ? | |
-| `cdp2_trk_s6` | poly | line y 5956: x 8480 and x 10850 | ? | |
-| `cdp2_trk_s7` | poly | line y 6000: x 8480 west to the row address units, east past x 10518 (first read as its end: wrong) to a pad (10975,6000) | `rax_o0`, `notes/blocks/rab.md` | |
+| `r11_b4_q`..`r11_b0_q` (slices K=3..7) | metal, contact at y 5740 | (9118,5740), (9508,5740), (9897,5740), (10287,5740), (10677,5740); beyond the contact not traced | out, to the rows above | row A latch output, same sense as the bus |
+| `rax_o4` | metal | x 9334, y 5700 (the metal in s4's column, via the jumper y 5783) | ? | through track of s3, upper end |
+| `rax_o4` | metal | (8335,6066) going down | ? | same net, via line 6042, to the logic left of row A |
+| `rax_o3` | poly | x 9463, y 5700 going up | ? | through track of s4 (line 5870) |
+| `rax_o2`, `rax_o1`, `rax_o0` | poly pads | (9725,5740), (10113,5740), (10502,5740); poly on from there right and up, not traced | ? | through tracks |
+| `rax_o3` | poly | line y 5870: x 8480 (continues left) and x 10850 (continues right) | ? | the long line of the track |
+| `rax_o2` | poly | line y 5913: x 8480 and x 10850 | ? | |
+| `rax_o1` | poly | line y 5956: x 8480 and x 10850 | ? | |
+| `cdp2_trk_s7` (old name) | poly | line y 6000: x 8480 west to the row address units, east past x 10518 (first read as its end: wrong) to a pad (10975,6000) | `rax_o0`, `notes/blocks/rab.md` | |
 | `cdp2_trk_s1` | metal | x 8165, y 7395 going up | ? | through track of row C's s1 |
 | `rax_o4` | poly | line y 5826: x 8480 and x 10850; band at y 5730 to x 9086, then up across y 5700 at x 9080 (`?`) | unknown | not connected to row A |
-| `lc3_w9299` (R10 bit 5) | poly | x 7600, y 7246-7266, onto `busl`'s row y 7256 (`busl_y7432` (old name)) | out | output of row C's s2, line L1 (piece `r10`) |
-| `lc3_e9756` (R10 bit 6) | poly | x 7600, y 7290-7310, onto `busl`'s row y 7300 | out | output of row C's s1, line L2 (piece `r10`) |
+| `r10_b5_q` (R10 bit 5) | poly | x 7600, y 7246-7266, onto `busl`'s row y 7256 (`busl_y7432` (old name)) | out | output of row C's s2, line L1 (piece `r10`) |
+| `r10_b6_q` (R10 bit 6) | poly | x 7600, y 7290-7310, onto `busl`'s row y 7300 | out | output of row C's s1, line L2 (piece `r10`) |
 | `tc2_sr_s` = `h_eq_r2` | metal | x 8338, through row C's s1 from the pad (8332,6954) to `bw`'s pad (8340,8010) | through | no contact on the bit (piece `r70`) |
 | `cdp2_b_hl` | metal | x 8725, y 7400: ends on its load (piece `gh`) | inside | comparator's wired line: low when (believed) enable and N > register |
 | `vss` (chain input, piece `cin`) | poly | x 8760, y 5470-5489, going east: the chain input of the comparator in `cdp1`'s rows D and E | out | that of rows B is the same wire |
@@ -655,7 +655,7 @@ Run of 2026-11-20:
 ## Not done
 
 - **`cdp1`'s rows D and E** (x 8760-10760, y 5150-5700, five slices; `cdp1`'s region) is the natural next group: the
-  comparator of R11 (`cdp2_a_sK_q`) with the row address. Its ends are known now: the chain input is the VSS wire of
+  comparator of R11 (`r11_b#_q`) with the row address. Its ends are known now: the chain input is the VSS wire of
   piece `cin` (port (8760,5480)), its wired line is `cdp2_w7128` (port (9040,5176), load drawn).
 - The one open join of rows B (Ambiguities 6) and the uncertain ties of `ga` and `gh` (Ambiguities, run of
   2026-11-20).
@@ -971,7 +971,7 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
 - **Re-read R68** (from `eof` run 99, review round 119): `M 8942,6340 y7262 w=20` (track b of s3) is drawn straight
   across channel 2's rows where both metal shots have open poly at y 6369 (x 8920-8962); the metal that crosses there
   lies at x 8894-8908 (in no trace file) and reaches the track south of y 6398 by a jog on y 6386-6398. What
-  `cdp2_trk_s3` is joined to may be wrong; the other slices' crossings are to be read the same way.
+  `rax_o4` is joined to may be wrong; the other slices' crossings are to be read the same way.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
@@ -989,5 +989,5 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
 - **Rows D and E are drawn** (`cdp1`, 2026-12-17: R11's comparator with the row address). Status, "o2 below", the pieces `hl` and `cin`, the Ports rows
   of `vss` and `cdp2_w7128` and Not done say they are not. `cdp2_w7128` = NOT(OR over the five bits of `_p1` AND `_y`), high while RA <= R11. Ambiguities 6
   and 8 (the `_p1` join, that inverter's load tie) are settled, firm (`notes/blocks/cdp1.md`, pieces `de`, `p1`).
-- The Ports rows of `cdp2_trk_s3` are `db_b7`'s. `rax_o4` **is** joined to row A: line y 5826 is s3's through track by the metal x 8900 (`cdp3`; R68;
+- The Ports rows of `cdp2_trk_s3` (old name) are `db_b7`'s. `rax_o4` **is** joined to row A: line y 5826 is s3's through track by the metal x 8900 (`cdp3`; R68;
   `trace/cdp2.txt` corrected in 3e2c6b13). `cdp2_trk_s1` (metal x 8165) is `db_b7`, and so is the thin metal x 8152-8166 left out of piece `ga`.

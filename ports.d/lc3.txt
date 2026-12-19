@@ -2,7 +2,7 @@
 # The package's region is x 4400-6450, y 9233-10400. Drawn: the gate pair (x 5540-5900, y 9255-9520) and two stages of
 # the ripple counter (copies of lc2's cell lc2_ff: W3 x 4580-4990, y 9180-9960; E4 x 4990-5450, y 9150-9930).
 
-lc3_w9299   M  5549-5571,9255  in   upper inverter's input: metal x 5560 from the pad (5560,9299) runs on north (not followed)
+r10_b5_q   M  5549-5571,9255  in   upper inverter's input: metal x 5560 from the pad (5560,9299) runs on north (not followed)
 vss         M  5665-5711,9255-9520  -  pull-down rail, runs on north and south (not followed)
 vcc         M  5840-5890,9255-9520  -  wide metal, the loads' rail by structure; runs on (not followed)
 eof_w16213   M  5614-5638,9255  -    metal x 5626 passing over the pair, no contact in it; runs on north (not followed)
@@ -30,8 +30,8 @@ rst_a   M  6075-6089,10400   ?    lc2's first through line, south on x 6082
 res_b   M  6118-6132,10400   ?    lc2's second through line, south on x 6125
 lpstb_b   M  6162-6176,10400   ?    lc2's third through line, south on x 6169
 lc2_w8907   M  6250-6264,10400   ?    the clear: crossing row 11 to the pad (6257,10036), metal south
-lc3_e9756   M  6450,9749-9763    ?    a metal from the east, south on x 6342
-lc3_e9756   M  6335-6349,10400   ?    the same
+r10_b6_q   M  6450,9749-9763    ?    a metal from the east, south on x 6342
+r10_b6_q   M  6335-6349,10400   ?    the same
 lc2_w9125   M  6450,9791-9805    ?    a metal from the east, south on x 6428
 lc2_w9125   M  6421-6435,10400   ?    the same
 cdp3_cw_c7   P  6450,9566-9588    ?    crossing row 1, to the pad (6037,9581)

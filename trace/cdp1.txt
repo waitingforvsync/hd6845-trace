@@ -448,8 +448,8 @@ P 8340,4676 x10850 w=12
 P 8340,4719 x10850 w=12
 N P 10845,4544 c4l0
 N P 10845,4588 c4l1
-N P 10845,4632 cdp1_l4632
-N P 10845,4676 cdp1_l4676
+N P 10845,4632 c4l2
+N P 10845,4676 c4l3
 N P 10845,4719 sl_eq_r5
 # The others each start at a contact under one bit line and run EAST out of the block.
 # Between x 9412 and 9580 the six lines that exist there step down one track.

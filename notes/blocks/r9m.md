@@ -25,7 +25,7 @@ poly steps down one track going east. The trace was redrawn accordingly:
   ends near y 2545 (not followed). The metal from it (y 2599, x 6022, the crossing field,
   pad (7855,4676)) is named `sl_eq_r5_n`. At `cdp1`'s west edge every row steps down one
   track (nested L's at x 8215-8345, `cache/scratch/bust/stair2.png`), so this row does
-  **not** become `cdp1_l4676`: it turns south near x 8190. `cdp1_l4676` (the line from
+  **not** become `c4l3`: it turns south near x 8190. `c4l3` (the line from
   `amr` c3, east of `cdp1`) is fed instead by the west row y 4635.
 - So: **`amr` c3's outer output is not `ra_eq_r9`**; that statement below is withdrawn,
   as is "the bundle's first line ... followed back 9,000 px".
@@ -94,7 +94,7 @@ to the metal x 4148 (`ra_eq_r9`) are **not drawn** (AMB-013 unchanged).
 ## The bundle's first line, followed back towards its driver (2026-11-17 04:41)
 
 Drawn in `trace/r9m.txt` as one net with `ra_eq_r9` (the inverter input at the contact
-(4148,3335) in `tla`), and with `cdp1_l4676` (alias), as far as the edge of an untraced
+(4148,3335) in `tla`), and with `c4l3` (alias), as far as the edge of an untraced
 logic block. Route, from the step logic outwards:
 
 | Stretch | Layer | Ends | How |
@@ -106,7 +106,7 @@ logic block. Route, from the step logic outwards:
 | the bus metal y 4742, east | metal | pad (6490,4740) | follow.py; 3.5x (`l1i.png`) |
 | east along y 4740 under the rail x 6505-6560 and the crossing field | poly | pad (6965,4738) | 2.4x and 3x (`l1j.png`, `l1l.png`) |
 | east along y 4744, north at x 7657 to y 4673, east | metal | pad (7855,4676) | follow.py; 2.8x (`l1m.png`) |
-| east along y 4676: through `cdp1` as its through line `cdp1_l4676` (x 8340-10850, drawn there), on through the bus field, a diagonal (11465,4676)-(11530,4737) under the wide supply metal | poly | pad (11650,4740) | 0.95x strip, 2.9x at the diagonal (`l1o.png`, `l1q.png`) |
+| east along y 4676: through `cdp1` as its through line `c4l3` (x 8340-10850, drawn there), on through the bus field, a diagonal (11465,4676)-(11530,4737) under the wide supply metal | poly | pad (11650,4740) | 0.95x strip, 2.9x at the diagonal (`l1o.png`, `l1q.png`) |
 | east along y 4742 | metal | pad (12780,4738) | follow.py; 2.6x (`l1r.png`) |
 | south along x 12782 under the wide supply metal y 5200-5550 | poly | a pad at about (12786,5570) | 0.48x only: drawn to y 5550 |
 
@@ -183,7 +183,7 @@ unbroken metal, would decide the break.
   (pad, sampled with --max). The metal beyond the hop was not found from x 5420-5520 at
   y 2727.
 - From the bus side (`notes/blocks/bust.md`): `amr`'s outer outputs c1 and c2 run west on
-  `c4l1` and `cdp1_l4632`, along the bus metals above the row address selector to
+  `c4l1` and `c4l2`, along the bus metals above the row address selector to
   x 6913-6921. Whether those are lines 3 and 4 is not established; given line 3's route
   south at x 5842, probably not.
 

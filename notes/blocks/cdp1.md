@@ -233,7 +233,7 @@ sees row C's fifth bit itself when `ras_shift` is low, and a modified bit when i
 ### Bit lines and the big channel, y 4530-5150 (traced)
 
 The bit lines are the per-column vertical metal lines at x 8857 + 390 k (16 wide). The
-same lines run on down past y 5700, where cdp2 calls them `cdp2_a_sK_bus`. In the big
+same lines run on down past y 5700, into cdp2, under the same names (`db_b#`). In the big
 channel each one has exactly one contact, to a horizontal poly line that starts there
 and runs **east** out of the block:
 
@@ -298,7 +298,7 @@ have to be followed east.
 | `db_b0`, `_c4_bl`, `_c3_bl`, `_c2_bl`, `_c1_bl`, `_a0_bl` | P | 10850, y 4764, 4806, 4850, 4893, 4937, 4981 | in/out | bus lines of the bit lines (c1, c4, c5 also serve a1, a4, a5) |
 | `hsw_eq_r3`, `db_b6` | P | 8340, y 4981 and 5024; 10850, y 5024 and 5068 | - | pass through, one track lower on the east |
 | `db_b7` | P | 10850,5110 | in/out | bus line of a2's bit line |
-| `cdp1_cK_bl` (K = 1..5) | M | x 8857, 9247, 9637, 10027, 10417 at y 5150 (drawn to there), going down through rows D and E to cdp2 (`cdp2_a_sK_bus` at y 5700) | - | drawn through rows D and E (`rde`); no contact on them there (piece `b5`) |
+| `cdp1_cK_bl` (K = 1..5) | M | x 8857, 9247, 9637, 10027, 10417 at y 5150 (drawn to there), going down through rows D and E to cdp2 (`db_b#` at y 5700) | - | drawn through rows D and E (`rde`); no contact on them there (piece `b5`) |
 | `db_b5` | M | 8727,5150 going down (the tap at 8727,4937) | - | drawn on by `rde` |
 | `db_b7` | M | x 9334 at y 5720, after its jog at y 5111 | - | drawn since 2026-12-17; no contact inside rows D and E |
 | (not mine) | M | x 10808 from a contact at (10808,3637) on a poly line from the east (y 3625-3645); x 10850 from a contact at (10850,3590) on a poly line from the east (y 3580-3597); both run south past y 5750 | - | two trunks along the east edge; not drawn |
@@ -429,7 +429,7 @@ Five copies of `cdp2_cmp` (`trace/cdp2.txt`, R10's comparator cell, master at x 
 Evidence: `tools/findcell.py` finds the five at that offset; correlation 0.80-0.93 in `metal`, `metal1`, `acid`,
 `acid1b`; `tools/cellcheck.py cdp2_cmp`: bad blocks 0.9-6.5 %, median ncc 0.92-0.97 in four shots; overlays.
 
-- Register side: R11's bits (`cdp2_a_s3_q`..`s7_q`) on the polys x 9110-9132 + 390 k down to `cdp2`'s channel 1.
+- Register side: R11's bits (`r11_b4_q`..`s7_q`) on the polys x 9110-9132 + 390 k down to `cdp2`'s channel 1.
 - Address side: the through tracks `rax_o0`..`rax_o4`, polys x 9066-9087 + 390 k to the channel's pads: the same
   five lines as R10's comparator takes, the complement of the row address.
 - Chain input: s3's is the poly (8750-8765, 5465-5484), `cdp2`'s wire to VSS: no enable. Chain output of s7: a

@@ -41,9 +41,9 @@ y 9072, and the metal goes on south to the end contact in the first column.
   not assumed anywhere: each line was followed to a net that already had its name, and
   the seven results are in order.
 - The contact (13647,9445) at the top of the metal x 13650 takes the **outermost** L
-  (row y 9276), which was the open question in the nest. cnt_bus_b passes that pad
+  (row y 9276), which was the open question in the nest. r4_b0_q passes that pad
   with field between (it goes north at x 13613, east along y 9400, north again at x 13655
-  and on up past y 9250); cnt_bus_b turns north at x 13590. Neither is drawn here.
+  and on up past y 9250); r4_b0_q turns north at x 13590. Neither is drawn here.
 - Rows on one y are several nets. y 9273-9276: `rc6` west of the pad (14473,9273), `rc3`
   from x 14544 to the pad (14713,9273), `bust`'s `db_b4` row from x 15018. y 9317:
   `rc3` west of x 14544, `bust`'s `db_b3` row from its pad (14625,9315).
@@ -81,7 +81,7 @@ confirmed, and no two lines are swapped. The identity `rcK` rests on `mrach`'s a
 
 ## Not done
 
-- cnt_bus_a (old name), cnt_bus_b east of x 13425 (both go north through the nest; seen, above).
+- cnt_bus_a (old name), r4_b0_q east of x 13425 (both go north through the nest; seen, above).
 - The bars of L0/L2 at
   y 9663 and of L2/L7 at y 9920; L7's lower piece (`rc_eq_r4`) north of y 10700.
 - Renaming `uc_b#` to `rc#` (`tools/rename.py`): the joins are firm, aliases are used for
@@ -105,11 +105,11 @@ confirmed, and no two lines are swapped. The identity `rcK` rests on `mrach`'s a
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- Lines 43-46 and 84: the wire called `cnt_bus_b` here (y 9447, `mrach`'s "bus line B", north at x 13613) is **`cnt_bus_c`**, and the one called
-  `cnt_bus_a` (old name) (y 9406, north at x 13590) is **`cnt_bus_b`** (`mra` run 12: both step one track under the vss rail west of here;
-  `cnt_bus_b` is no net of its own). Neither has a driver in the trace: following them north through the nest is in row `rdp2` (continue).
+- Lines 43-46 and 84: the wire called `r4_b0_q` here (y 9447, `mrach`'s "bus line B", north at x 13613) is **`r7_b0_q`**, and the one called
+  `cnt_bus_a` (old name) (y 9406, north at x 13590) is **`r4_b0_q`** (`mra` run 12: both step one track under the vss rail west of here;
+  `r4_b0_q` is no net of its own). Neither has a driver in the trace: following them north through the nest is in row `rdp2` (continue).
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
-- The two `cnt_bus` lines "go north through the nest", undrawn (lines 43-46, 84, 108-110, and the entry above): drawn (`rdp2` run 2, 2026-12-19): `cnt_bus_b` is `r4_b0_q`,
-  `cnt_bus_c` is `r7_b0_q`.
+- The two `cnt_bus` lines "go north through the nest", undrawn (lines 43-46, 84, 108-110, and the entry above): drawn (`rdp2` run 2, 2026-12-19): `cnt_bus_b` (old name) is `r4_b0_q`,
+  `cnt_bus_c` (old name) is `r7_b0_q`.

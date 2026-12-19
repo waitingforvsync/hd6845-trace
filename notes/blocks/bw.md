@@ -20,7 +20,7 @@ There each ends on a pad with a contact to one vertical metal.
 
 | Line (name in `wl`) | Channel y | Turns north at x | Ends on | Then |
 |---|---|---|---|---|
-| bus line B's line (`cnt_bus_b`) | 7831-7849 | 7925, then 7832 | pad, contact (7466,7343) | metal x 7455-7478 **north** (seen to y 7150) |
+| bus line B's line (`r4_b0_q`) | 7831-7849 | 7925, then 7832 | pad, contact (7466,7343) | metal x 7455-7478 **north** (seen to y 7150) |
 | `ck_a` | 7873-7891 | 7880, then 7787 | pad, contact (7419,7387) | metal x 7410-7432 **north** (seen to y 7150) |
 | `rc_stepreq_n` (row counter step, active low) | 7917-7935 | 7839, then under the wide metal at x 7753 | after y 7436 west, x 7407 south, y 7519 west through the whole crossing field, x 6300 north, y 7471 west: pad, contact (5838,7470) | metal x 5830-5852 north to a contact (5838,5585); poly west along y 5585 through a second crossing field to a contact (3518,5587); metal west and north to a contact (3283,5238); poly east, north and west along y 5018 to the output node of the step gate at (2975,5035): block `tla` |
 | `rc_eq_r7` (band H1's line) | 7962-7980 | 7792, then x 7709 | after y 7477 west, x 7450 south, y 7562 west: pad, contact (7031,7560) | metal x 7025-7048, direction not followed |
@@ -81,9 +81,9 @@ Everything in the survey; the far ends of the five lines (table); H4 west of x 1
 
 ## Corrections (coordinator, from the handoffs of `busl` runs 17-18, 2026-11-24)
 
-- The metals north of the pads (7419,7387) (`ck_a`) and (7466,7343) (`cnt_bus_b`), "seen to y 7150", are followed
+- The metals north of the pads (7419,7387) (`ck_a`) and (7466,7343) (`r4_b0_q`), "seen to y 7150", are followed
   (`busl` run 18, pieces `ya`, `yb`): north to corners (7424,6762), (7468,6718), west to end pads (6491,6759),
-  (6538,6717), and by poly columns north to `tc2`'s pads: `ck_a` and `cnt_bus_b`. The two metals lie on
+  (6538,6717), and by poly columns north to `tc2`'s pads: `ck_a` and `r4_b0_q`. The two metals lie on
   `fld`'s poly rows y 6756 / y 6712 for 380 / 420 px without a contact (`busl`'s Ambiguity 23).
 
 ## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
@@ -99,7 +99,7 @@ Everything in the survey; the far ends of the five lines (table); H4 west of x 1
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- The wire this file calls `ck_a` from the counters to the top-centre logic is **`cnt_bus_c`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Lines 24 and 84: the pad (7419,7387) and the metal
-  north of it are `cnt_bus_c`'s.
+- The wire this file calls `ck_a` from the counters to the top-centre logic is **`r7_b0_q`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Lines 24 and 84: the pad (7419,7387) and the metal
+  north of it are `r7_b0_q`'s.
 - Line 98: the line x 8336 is not joined to R10's bit 6 (`cdp2`, 2026-12-17: there is no contact at (8337,7698); R70, AMB-075).
 - Not done, "From `regs` run 1: an undrawn structure": drawn by `mra` run 8; no write strobe contacts it (AMB-040).

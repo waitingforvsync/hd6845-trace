@@ -9,10 +9,6 @@
 @requires ras
 @w M=12 P=18
 @s 26x26
-@alias rax_o0 cdp2_trk_s7
-@alias rax_o1 cdp2_trk_s6
-@alias rax_o2 cdp2_trk_s5
-@alias rax_o3 cdp2_trk_s4
 
 # --- east ends of the channel lines: a staircase of pads (clean shot at 2x, ch1e_a.png).
 # trace/cdp2.txt drew line 6000 only to x 10518 ("ends"): it goes on (l6000.png).

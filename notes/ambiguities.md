@@ -593,13 +593,13 @@ pads (6962,4268) and (6968,3905).
 
 Updated 2026-11-18: `tc1_x1` has a further gate, an input of `tc2_o5175` (`tc2`).
 
-Updated 2026-12-17 (from `mra` run 12, 2026-12-12, review round 11): `tc1_o4280` is NOT `cnt_bus_c`, not NOT `ck_a`. Bus
+Updated 2026-12-17 (from `mra` run 12, 2026-12-12, review round 11): `tc1_o4280` is NOT `r7_b0_q`, not NOT `ck_a`. Bus
 lines B and C of the channel below the mid-right array's row r3 step one track under the vss rail, so the wire that comes
-west to `tc1`'s gate is the counter bus line `cnt_bus_c`, which has no driver in the trace (its east end is `mrach`'s at
+west to `tc1`'s gate is the counter bus line `r7_b0_q`, which has no driver in the trace (its east end is `mrach`'s at
 (13425,9447)). The three joins of this entry, J1 to J3, stand as they are.
 
-Updated 2026-12-19 (from `rdp2` run 2, merged 1fa32041): `cnt_bus_c` has its driver: it is `r7_b0_q`, R7's bit 0, so
-`tc1_o4280` = NOT `r7_b0_q`, and `tc1_o2950` = NOT `r4_b0_q` (`cnt_bus_b`, R4's bit 0). Both stay marked by this block's own items.
+Updated 2026-12-19 (from `rdp2` run 2, merged 1fa32041): `cnt_bus_c` (old name) has its driver: it is `r7_b0_q`, R7's bit 0, so
+`tc1_o4280` = NOT `r7_b0_q`, and `tc1_o2950` = NOT `r4_b0_q` (`cnt_bus_b` (old name), R4's bit 0). Both stay marked by this block's own items.
 
 ## AMB-021: a contact from pin D6's input line to the `d0_out_n` inverter? (2026-11-17)
 
@@ -1031,17 +1031,17 @@ nets' poly at four places, and `lc2`'s metal x 6422-6440 lies 64 px along latch 
 at the first would join `rst_ck` to latch D's output `lc1_w7040`; the one in `lc2` would join it to
 latch C's data `tl3_w3982`. The join to line S also rests on `trunks`' reading of that line (R4).
 
-## AMB-038: the box at (7535-7580, 13903-13940) under `cdp4_ld`'s metal (2026-11-19)
+## AMB-038: the box at (7535-7580, 13903-13940) under `bc1_ld_a`'s metal (2026-11-19)
 
 Proposed by `busl` (richtw1, run 4; its Ambiguities 9 and 10). At the west edge of `cdp4`'s bottom-left
-gate group. `cdp4_rst`'s poly ends on its west outline; the metal of `cdp4_ld` / `bc1_ld_a` (x 7556)
+gate group. `cdp4_rst`'s poly ends on its west outline; the metal of `cdp4_ld` (old name) / `bc1_ld_a` (x 7556)
 passes over its middle and is not seen in either metal shot for 51 px (y 13898-13949; drawn `?M`).
 Readings: (a) a buried contact from `cdp4_rst`'s poly onto the group's node diffusion, the metal passing
-over without contact; (b) a poly pad with a metal contact, making `cdp4_rst` and `cdp4_ld` one net;
+over without contact; (b) a poly pad with a metal contact, making `cdp4_rst` and `bc1_ld_a` one net;
 (c) a metal contact onto the diffusion. **Assumed (a)**: heavy outline and plain inside, unlike the
 contact pad at the other end of the same poly; no bright centre in chip 2 and no green hole in the
 clean shot. Against: a 9 x 10 px spot at (7557,13929), at ground brightness in chip 1's metal shot and
-greenish in the chip-2 stripped shot, without a ring. `cdp4_ld` = `bc1_ld_a` holds under every reading
+greenish in the chip-2 stripped shot, without a ring. `cdp4_ld` (old name) = `bc1_ld_a` holds under every reading
 (a metal does not end without a contact). Settled by tracing the gate group (`cdp4` (continue)): if the
 node the box sits on is a gate output with the selects as inputs, (a) is right.
 **Resolved 2026-11-20 as reading (a)** (`cdp4` run 2, Matt Godbolt): the group is one gate, `cdp4_rst` =
@@ -1050,9 +1050,9 @@ edge line is absent at y 13912-13930 in three shots; tracer and reviewer); `cdp4
 as a tongue, and the east box of the same gate, with no metal near it, has the same look. `cdp4_rst` had
 no driver before; readings (b) and (c) would now put two drivers on one net. Drawn in `trace/cdp4.txt`.
 Still uncertain: `busl`'s `?M 7556,13895 y13953` itself is not seen in either metal shot (the reviewer
-could not check it either), so `cdp4_ld` = `bc1_ld_a` rests on it as before.
+could not check it either), so `cdp4_ld` (old name) = `bc1_ld_a` rests on it as before.
 
-Closed 2026-12-19 (`busl` run 20, piece `r10`): `cdp4_ld`'s thin metal over the box is drawn firm, no contact, so `cdp4_ld` =
+Closed 2026-12-19 (`busl` run 20, piece `r10`): `bc1_ld_a`'s thin metal over the box is drawn firm, no contact, so `bc1_ld_a` =
 `bc1_ld_a` no longer rests on an uncertain item.
 
 ## AMB-039: `ck_out`'s track over the poly row y 13744, at (7145,13728-13749) (2026-11-19)
@@ -1837,7 +1837,7 @@ the stub's end on the g1 box's ring. Would settle it, now: a sharper stripped sh
 From `eof` run 123 (Matt Godbolt's session; the block's Ambiguity 356; review round 145). `cdp2`'s thin metal
 x 8336 joins three things. North: the pad (8332,6954), and by `eof` run 123's poly row and metal the set input
 `tc2_sr_s` of the latch `tc2_sr` (firm geometry, reviewed). In `cdp2`'s row C, slice 1: the slice's output
-`cdp2_a_c_s1_q`, by the cell's long contact at (8337,7698). South: by a stretch y 7814-7990 that no package draws
+`r10_b6_q`, by the cell's long contact at (8337,7698). South: by a stretch y 7814-7990 that no package draws
 (continuous, no contact, in both chips: `follow.py 8337 7740 S`, `tl5_tracks.py v 8337 7745 7985`, review round
 145), `bw`'s pad (8340,8010), the west end of `h_eq_r2`'s line. A register bit's inverter and a comparator's NOR
 cannot drive one wire. The photos show slice 1 like the other six (`tools/eof_cellcmp.py`), and the reviewer
@@ -1845,7 +1845,7 @@ found no pits in any of the seven boxes in the clean shot (least luminance 115-1
 certain diffusion contacts have them in 18 of 21 copies (40-98): the contact may be in none of them (Re-read
 item R70). **Working assumption, not adopted in the trace** (the data sheet: HSYNC starts at the R2 match; the
 clear is `hsw_eq_r3`, `eof` run 124): no contact in slice 1, `tc2_sr_s` = `h_eq_r2`. As drawn, the extraction
-has `tc2_sr_s` = NOT `cdp2_a_c_s1_n2` (`@alias tc2_sr_s cdp2_a_c_s1_q`), and the stretch y 7814-7990 is left
+has `tc2_sr_s` = NOT `r10_b6_n2` (`@alias tc2_sr_s r10_b6_q`), and the stretch y 7814-7990 is left
 undrawn so that `h_eq_r2`'s firm equation is not joined to the bit's: **do not build on `tc2_sr_s`'s
 equation**. To adopt the assumption (`cdp2`'s edit): give row C's slice 1 a copy of `cdp2_lat` without
 `C 9508,6222` (or mark it `?C` there), add `M 8338,7810 y7992 w=12`, and replace the alias by

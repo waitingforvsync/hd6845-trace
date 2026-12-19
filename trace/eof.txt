@@ -5996,8 +5996,8 @@ D 14580,3682:14636,3740                # the node north of the rail, between the
 N D 14608,3725 eof_w14604
 # ================================================================ run 90, pieces nor14604, sela, selb, t14415, t14155 (2026-12-05)
 # What drives T's gate eof_w14604, and what else is on T's far side eof_w14708: three wide transistors (T, T2, T3) put one
-# of three signals on the thin metal eof_w14708. T2's gate is eof_w14566, T3's gate is tc1_m7056, and T's gate is
-# eof_w14604 = NOR(eof_w14566, tc1_m7056).
+# of three signals on the thin metal eof_w14708. T2's gate is tc1_o4020, T3's gate is tc1_m7056, and T's gate is
+# eof_w14604 = NOR(tc1_o4020, tc1_m7056).
 # --- piece nor14604: the gate group under the upper rail, x 14491-14763. One diffusion: a box north of the rail (edge
 # lines x 14491 and x 14763, top y 3678), on under the rail and south of it to y 3861 (edge line y 3860-3863), with a
 # west part down to y 3896. Two gate columns cross it, A x 14556-14577 and B x 14643-14663; south of the rail each turns
@@ -6026,7 +6026,7 @@ P 14566,3870:14587,3892                # the plate's tab into the tie box. Was ?
 B 14552,3862:14576,3896                # the tie box (ring x 14550-14558 west, centre x 14562-14570, band x 14574-14582 east; y 3858-3868, 3872-3884, 3886-3898)
 C 14626,3938 s=30x16                   # the load's VCC contact: ring x 14602-14650, y 3924-3951; pits in the clean shot
 M 14590,3938 x14804 w=48               # the lower rail on west from run 89's piece (x 14800); drawn on west by run 94
-N P 14566,3720 eof_w14566
+N P 14566,3720 tc1_o4020
 N P 14653,3720 tc1_m7056
 # --- piece sela: where A comes from, and that it is T2's gate. Column A's pad (14559,3636); its metal x 14553-14571
 # north over B's row (no contact: metal keeps its width, salmon and no hole in the clean shot) onto the pad
@@ -6062,7 +6062,7 @@ P 14262,3272:14297,3306                # its north pad
 C 14279,3288 s=14x14
 M 14281,3290 x14230 w=12               # the north pad's metal y 3283-3296; on west: port
 # --- piece t14415: the wide transistor T2, of T's build. Box x 14327-14520, y 3453-3517; gate row y 3473-3493 from a
-# free west end x 14313 to the pad (14538,3484): eof_w14566. North band with a contact box on the thin metal
+# free west end x 14313 to the pad (14538,3484): tc1_o4020. North band with a contact box on the thin metal
 # eof_w14708, which is drawn on west from run 89's port (x 14660) through this pad and T3's to x 14140 (it runs on
 # west: port). South band with a contact box (14477,3527) hanging below it (the same picture as T's, px.py col 14472,
 # 14757 3494 3514 1); its metal goes west and south to a pad (14387,3592), whose poly column runs on south: port.
@@ -6141,7 +6141,7 @@ P 11638,2252:11676,2300                # the pad (11654,2268); the row leaves fr
 C 11654,2268 s=14x14
 P 11670,2284:11735,2299                # its row east: port
 N P 11720,2291 vsync_drv_in
-# --- piece selaw: select A, eof_w14566, on west from run 90's port (x 14230): the thin metal y 3327-3339 runs
+# --- piece selaw: select A, tc1_o4020, on west from run 90's port (x 14230): the thin metal y 3327-3339 runs
 # 2,530 px west over field (the clean shot is pink under it at every 4 px but for two poly columns of other nets
 # that cross under it, x 13211-13228 and x 12128-12148, without a pad) to a pad (11696,3333); the pad's poly row
 # y 3324-3338 goes west under the wide band x 11290-11608 (salmon without a break or a hole in the clean shot) to a
@@ -6306,7 +6306,7 @@ N M 9500,2727 tc1_ns3
 # --- piece o4020e: tc1_o4020 (= NOR(tc1_g, tc1_x1)), the bus line y 2641, through the three hops, south at x 11155
 # over tc1_ns3's poly row (no contact: chip 1's metal is dark for 34 px there, chip 2's bright between the row's
 # two edge bars, all three stripped shots solid poly) and east along y 3333 onto run 91's pad (11241,3333): select A of the
-# three-way switch (eof_w14566, now an alias) is tc1_o4020.
+# three-way switch (tc1_o4020, now an alias) is tc1_o4020.
 M 8345,2641 x9094 w=13                 # from tc1's end (M 7888,2641 x8350)
 P 9077,2624:9111,2658                  # hop 1, west pad
 C 9094,2641 s=14x14
@@ -6327,7 +6327,6 @@ P 10833,2624:10867,2658
 C 10850,2641 s=14x14
 M 10850,2641 x11155 y3333 x11214 w=13  # east, the corner, south on x 11155, east onto run 91's stub (M 11241,3333 x11212)
 N M 9500,2641 tc1_o4020
-@alias tc1_o4020 eof_w14566
 # --- piece m7056e: tc1_m7056 (tc1 aliases it to tc1_o3740 = NOR(r8_b0_q_n, tc1_x1) across its own ?M, join J6), the
 # bus line y 2597, through the three hops, south at x 11198 over tc1_ns3's row onto run 91's pad (11198,3289)
 # from the north: select B of the switch (tc1_m7056, now an alias) is tc1_m7056. The dark speck at (11203,3080) is
@@ -8350,7 +8349,7 @@ P 8764,15727:8802,15745              # eof_w16000's row (P 8800,15727:8866,15745
 # (7790,6953), and that pad's poly row east onto cdp2's stub (P 8270,6942:8334,6962) of its pad (8332,6954).
 # cdp2's thin metal x 8336 from that pad runs south through track c of its row C's slice 1 to bw's pad (8340,8010)
 # of the R2 match: tc2_sr_s = h_eq_r2. (Corrected 2026-12-17, cdp2's piece r70, re-read R70: until then cdp2's cell
-# had a contact of that track on the slice's q, here (8337,7698), and a line "@alias tc2_sr_s cdp2_a_c_s1_q" stood
+# had a contact of that track on the slice's q, here (8337,7698), and a line "@alias tc2_sr_s r10_b6_q" stood
 # here. There is no contact. Notes, Ambiguity 356.)
 M 7791,6390 y6953 w=12               # x 7785-7797 (tc2's M 7791,6250 y6400 w=18 on south); ends on the pad
 P 7773,6936:7808,6970                # end pad (7790,6953)

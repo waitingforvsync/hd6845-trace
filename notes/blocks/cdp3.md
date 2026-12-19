@@ -80,7 +80,7 @@ Horizontal poly lines (y centres):
 |---|---|
 | 8818 | `wr_r14`: poly line of channel B, y 8810-8826. East end: a pad with a metal contact at about (10893,8817), on a vertical metal line at x 10888 that comes up from the south and ends there. West end: x 8528 in c2 (field west of it to x 8440, measured). It passes 30 px below the bit-line contact of each row A cell (c5: 9636,8782); its branches into the row A cells are not traced |
 | 8907 ... 9123 | channel B tracks onto line g of c7 ... c2 |
-| 9533 | `cdp3_c_wr`, write line of row C: runs along y 9520-9546 and in every cell loops up (x 9581-9603 in c5), east along y 9476-9498 over the write transistor, and down again (x 9697-9719). West of c2 and east of c7 it runs straight on (seen to x 8355 and x 10900). The first run listed its two levels as separate lines "9493" and "9537". Its west end is the loop of c2 (x 8370; no poly at y 9533 west of that, measured). East end: a pad with a metal contact at about (10940,9531), on a vertical metal line at x 10935 that comes up from the south and ends there |
+| 9533 | `wr_r12`, write line of row C: runs along y 9520-9546 and in every cell loops up (x 9581-9603 in c5), east along y 9476-9498 over the write transistor, and down again (x 9697-9719). West of c2 and east of c7 it runs straight on (seen to x 8355 and x 10900). The first run listed its two levels as separate lines "9493" and "9537". Its west end is the loop of c2 (x 8370; no poly at y 9533 west of that, measured). East end: a pad with a metal contact at about (10940,9531), on a vertical metal line at x 10935 that comes up from the south and ends there |
 | 9581, 9624, 9668, 9711, 9754, 9797 | channel D tracks of c7 ... c2: from the west edge to the tap contact under line b |
 | 10057, 10317 | gate lines of rows E and F |
 | 10361 ... 10664 | channel G tracks of c7 ... c0, each in a west piece (to the row H cell) and an east piece (node N, to the east edge) |
@@ -95,7 +95,7 @@ Master in column c5, x 9545-9950, y 9195-9550; instances at dx -1171, -781, -390
 
 | | Gate | Between | W/L | Where |
 |---|---|---|---|---|
-| write | `cdp3_c_wr` | bit line `cdp3_bl` and `x` | 72/22 | diffusion 9620-9692, write line across it at y 9476-9498; bit-line contact below at 9637,9527 |
+| write | `wr_r12` | bit line `cdp3_bl` and `x` | 72/22 | diffusion 9620-9692, write line across it at y 9476-9498; bit-line contact below at 9637,9527 |
 | pull-down 1 | `x` | VSS and `q1` | 62/25 | x poly 9609-9634 over 9590-9657 x 9350-9412 |
 | load 1 | `q1` | VCC and `q1` | 24/54 | strip y 9388-9412 under block C (9670-9724) |
 | pull-down 2 | `q1` | `q` and next VSS | 50/19 | column 9914-9933, y 9216-9266 |
@@ -106,7 +106,7 @@ Master in column c5, x 9545-9950, y 9195-9550; instances at dx -1171, -781, -390
 | pull-down R | `q1` | `cq` and next VSS | 79/19 | column, y 9415-9494 |
 | load R | `cq` | VCC and `cq` | 26/16 | strip y 9448-9474 under poly 9782-9798 |
 
-    x  = bl while cdp3_c_wr is high; otherwise held from q through the hold device
+    x  = bl while wr_r12 is high; otherwise held from q through the hold device
     q1 = NOT x        q = NOT q1 (= x)
     cw = NOT q1       west output, line b -> channel D track -> west edge
     cq = NOT q1       read output, line c -> row E pass transistor -> bus N
@@ -154,7 +154,7 @@ under the rail is one box (8386-8440 x 9350-9412, one contact) feeding pull-down
 *Believed:* a 6-bit register written from the data bus through the bit lines, readable
 on bus N, whose outputs go west. R12 (display start, high) and R14 (cursor, high) are
 the 6-bit readable registers of this chip type; which one this is depends on where the
-`cdp3_cw` lines go west of x 7600, and on which select line drives `cdp3_c_wr`.
+`cdp3_cw` lines go west of x 7600, and on which select line drives `wr_r12`.
 
 ### Row H: the same register cell, eight bits (traced)
 
@@ -300,7 +300,7 @@ Columns c0 and c1 have no cell in rows A and C, so bit 7 goes round the west log
   S at y 9170, (9335,5130) S at y 5788, with `--gap` 40 or 60.
 - Crossings without a contact, at the follower's candidates: (8161,7050), (8163,7610), (8165,7685), (8165,7735),
   (8292,8735), (9335,5536): no hole (same tool); the metal is narrow there because it runs over poly.
-- **What made `cdp2_trk_s3` look like this wire was an error in `cdp2`** (R68): its slice s3's through track was drawn
+- **What made `rax_o4` look like this wire was an error in `cdp2`** (R68): its slice s3's through track was drawn
   straight from the pad (8943,6044) to row B. The metal ends on that pad (bare ground at y 6066-6078 in both metal
   shots, open poly at y 6340-6380); the track is another metal, x 8900, on line y 5826 (`rax_o4`), which jogs east
   at y 6386-6397 to x 8942. Corrected in `trace/cdp2.txt`, its own commit.
@@ -350,11 +350,11 @@ stretches over 14 px are the ring of the contact at y 7789 ON the line (bright c
 | bit line | x | is |
 |---|---|---|
 | `db_b5` | 8466 | `db_b5` |
-| `cdp3_bl_c3` (old name) | 8857 | `cdp2_c_s3_bus` = `db_b4` |
-| `cdp3_bl_c4` (old name) | 9248 | `cdp2_c_s4_bus` = `db_b3` |
-| `cdp3_bl_c5` (old name) | 9638 | `cdp2_c_s5_bus` = `db_b2` |
-| `cdp3_bl_c6` (old name) | 10028 | `cdp2_c_s6_bus` = `db_b1` |
-| `cdp3_bl_c7` (old name) | 10419 | `cdp2_c_s7_bus` = `db_b0` |
+| `cdp3_bl_c3` (old name) | 8857 | `cdp2_c_s3_bus` (old name) = `db_b4` |
+| `cdp3_bl_c4` (old name) | 9248 | `cdp2_c_s4_bus` (old name) = `db_b3` |
+| `cdp3_bl_c5` (old name) | 9638 | `cdp2_c_s5_bus` (old name) = `db_b2` |
+| `cdp3_bl_c6` (old name) | 10028 | `cdp2_c_s6_bus` (old name) = `db_b1` |
+| `cdp3_bl_c7` (old name) | 10419 | `cdp2_c_s7_bus` (old name) = `db_b0` |
 
 No gate's equation changes: six bus equations (`db_b#` = NOT `dl#_q_n`) gain the alias, and 108 transistor
 terminals in this package now read `db_b#`. c1's line e (x 8076) is `db_b6` and c0's is `db_b7` (2026-12-17:
@@ -490,7 +490,7 @@ East edge, x 10850 (poly):
 |---|---|---|
 | rd_b0 .. rd_b7 | 10361, 10404, 10447, 10490, 10535, 10577, 10621, 10664 | bus N. c7's track ends at a metal contact at about 10855,10355 and c6's at about 10900,10400, each on a vertical metal line that comes down from the north with a diagonal jog at y 10250-10330 (seen at 0.85x); the other six run on east at least to x 10960 |
 | wr_r14 | 8818 | in (believed): line into the row A cells; ends 43 px east of the edge on a contact to the vertical metal line x 10888 |
-| cdp3_c_wr | 9533 | in: write line of row C; ends 90 px east of the edge on a contact to the vertical metal line x 10935 |
+| wr_r12 | 9533 | in: write line of row C; ends 90 px east of the edge on a contact to the vertical metal line x 10935 |
 | wr_r13 | 10711 | in: write line of row H; runs on east past x 10990 |
 
 The vertical metal lines east of the region (x 10803, 10848, 10888, 10935, 10975, seen at
@@ -734,7 +734,7 @@ Round 5: no findings that change a connection.
 
 Round 6 (full review, 2026-12-17 09:58 -0600; a fresh Fable reviewer, images in `cache/scratch/cdp3/review-6/`, about 35;
 commit before the round 6cbb2524). Pieces: 1 the latch (11 transistors); 2 the NAND's tie box and the metal x 8076;
-3 the route of `db_b7`; 4 `cdp2_trk_s3` in `trace/cdp2.txt`; 5 the row y 8864 from x 7592 to its pad. Told to suspect:
+3 the route of `db_b7`; 4 `rax_o4` in `trace/cdp2.txt`; 5 the row y 8864 from x 7592 to its pad. Told to suspect:
 the boxes (7941,8474), (7942,8649), (8092,9233) (contact or not); the diffusion across the gaps x 7960-7985 and
 x 8046-8058; the row y 8505-8525 as two polys; the three load ties; the metal x 8066-8086 over the ties; the
 crossings of x 8161-8165 and x 9335; three pads of piece 3; the free piece's ends, the boxes under the metal x 8900

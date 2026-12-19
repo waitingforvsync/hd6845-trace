@@ -325,7 +325,7 @@ D 9620,9515:9665,9548                 # ... and bit-line side, with the contact 
 
 # --- write line: comes along y 9533, loops up round the bit-line contact in every cell
 P 9540,9533 x9592 y9487 x9708 y9533 x9935 w=22
-N P 9650,9487 cdp3_c_wr
+N P 9650,9487 wr_r12
 
 
 # --- load 1 (VCC -> q1): strip from the VCC diffusion west under the block C

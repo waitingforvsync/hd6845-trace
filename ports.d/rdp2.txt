@@ -1,7 +1,7 @@
 # rdp2: ports. Format: NAME  LAYER  X,Y  DIR  note   (tools/ports.py). Made in run 2 (2026-12-19) from the notes' table.
 # run 2
-r4_b0_q       P  13415,9395-9413    out  = cnt_bus_b (alias): R4's bit 0, west onto mrach's row (its end 13425,9406)
-r7_b0_q       P  13415,9438-9457    out  = cnt_bus_c (alias): R7's bit 0, west onto mrach's row (its end 13425,9447)
+r4_b0_q       P  13415,9395-9413    out  = cnt_bus_b (old name) (alias): R4's bit 0, west onto mrach's row (its end 13425,9406)
+r7_b0_q       P  13415,9438-9457    out  = cnt_bus_c (old name) (alias): R7's bit 0, west onto mrach's row (its end 13425,9447)
 # run 1: the west edge and the left bundle
 wr_r6         P  13340,8287-8303    in   R6's write strobe, from the wiring channel
 rc_eq_r4      P  13340,8331-8347    out  R4's match, west to the wiring channel

@@ -29,7 +29,7 @@ status texts of runs 1-10").
 lc2_w8552, lc2_w8725, lc2_w8298, lc2_w8692 (the flip-flop: K1-K4)      firm since run 12 (K2, K3 before)
 lc2_w8992, lc2_w8914, lc2_w9034, lc2_w8862 (the turned copy)           firm since run 12
 lc2_w8907 = NOT lc1_w7170                                             firm since run 11 (the ripple counter's clear)
-lc2_w9125 = NOT( lc2_w9034 & lc2_w9079 | lc2_w9210 & lc3_w9299 )      firm since run 11; lc2_w9185 (old name) is the same net without a ? item
+lc2_w9125 = NOT( lc2_w9034 & lc2_w9079 | lc2_w9210 & r10_b5_q )      firm since run 11; lc2_w9185 (old name) is the same net without a ? item
 lc1_w7928 = NOT( ck_out & lc1_w7780 | lc1_w7040 )                     firm since run 11 (latch D, lower unit)
 lc1_w7862 = NOT lc1_w7780      rst_cnt = NOT lc1_w7990      lc2_w8532 = NOT eof_w16213      lc2_w9005 = NOT tl3_w3982      firm
 lc2_w8688, lc2_w8822 (latch C)                                        firm since run 12 (both ties read at their own places)
@@ -194,7 +194,7 @@ metals beside it (x 5618-5634 and x 5749-5763). Five poly rows from the west cro
 | 9046-9066 | node C: the middle of the series pair of rows 2 and 3; nothing on it | (internal) |
 | 9068-9090 | row 3 | `lc2_w9079` |
 | 9092-9156 | **node D: no contact** (`textmap.py 5660 9088 5722 9162 --acid`: both metal shots plain bright over it, the clean shot one value, no ring, no pit); its diffusion runs east into the lower load's strip (`px.py row 9120`: tan without a break from x 5744 to x 5770) | `lc2_w9125` |
-| 9156-9176 | row 4, with a pad (5560,9166) in the run of the metal x 5550-5568 | `lc3_w9299` |
+| 9156-9176 | row 4, with a pad (5560,9166) in the run of the metal x 5550-5568 | `r10_b5_q` |
 | 9178-9198 | node E: the middle of the series pair of rows 4 and 5 | (internal) |
 | 9200-9220 | row 5 | `lc2_w9210` |
 | 9227-9282 | node F: one diffusion on south to the VSS contact (5680,9264) of `lc3`'s upper inverter | `vss` |
@@ -232,7 +232,7 @@ x 5940 and south on x 5924-5940 through the strip's edge (`tl5_tracks.py rows ro
 each seen without a break across y 9233-9255: the two rails, the two thin metals, the column (one diffusion
 y 9227-9282 under the rail) and the metal x 5550-5568 (`tl5_tracks.py v 5560 9100 9320`: rings at y 9142-9187 and
 y 9274-9293 with metal between: row 4's pad lies in its run). Two aliases recorded the joins: `lc3`'s label of the metal x 5626 was an alias of
-`eof_w16213`; the wire `lc2` called w9166 is `lc3_w9299`. The east thin metal carries `lc3`'s name `clk_w`.
+`eof_w16213`; the wire `lc2` called w9166 is `r10_b5_q`. The east thin metal carries `lc3`'s name `clk_w`.
 
 ## The staircase of metals west of latch B (run 6, piece H): three lines traced
 
@@ -242,7 +242,7 @@ a time (`b1_m.png` 1.1x, `b2_m.png` 3x, overlay `o9_m.png` 2.25x). Each leg was 
 
 | Line | Path | Seen |
 |---|---|---|
-| row 4's metal, `lc3_w9299` | from `lc1` at x 5422-5438 south to y 8303; east to x 5475; south to y 8385; east to x 5518; south to y 8785; east to x 5560; south to the pad of gate row 4 (and on into `lc3`) | every leg without a break or a hole (`v 5426 8040 8306`, `h 8302`, `v 5474 8296 8396`, `h 8392`, `v 5517 8388 8792`, `h 8785`, `v 5561 8780 9150`: only the 8-15 px bars of the rows under it). It passes 26 px below latch B's clear pad and below its Na pad: bare ground between |
+| row 4's metal, `r10_b5_q` | from `lc1` at x 5422-5438 south to y 8303; east to x 5475; south to y 8385; east to x 5518; south to y 8785; east to x 5560; south to the pad of gate row 4 (and on into `lc3`) | every leg without a break or a hole (`v 5426 8040 8306`, `h 8302`, `v 5474 8296 8396`, `h 8392`, `v 5517 8388 8792`, `h 8785`, `v 5561 8780 9150`: only the 8-15 px bars of the rows under it). It passes 26 px below latch B's clear pad and below its Na pad: bare ground between |
 | `rst_n` | `lc1`'s metal M_c2 (x 5073-5093) south to y 8128; east along y 8120-8136 to x 5387; south to y 8340; east to x 5425; south to y 8430; east to x 5473; south through the strip's edge | `textmap.py 5062 8100 5160 8146`: the vertical ends in a dark bar y 8112-8118 (darker than bare ground: an edge underneath) and the horizontal starts flush with its west edge: an L; `h 8128 5076 5395 --half 5`: one 12 px dip; `v 5473 8425 9260`: no hole. A pad (5123,8080) beside the corner is on another metal: no metal between it and the horizontal (values 8-9 at y 8103-8112) |
 | the fourth line, `lc2_w8907` (the line `lc2` called w8450 if Ambiguity 11's box is a contact) | a pad (5190,8258) (poly west from it), east along y 8251-8267 to x 5300; south to y 8439; east to x 5343; south to y 8520; east to x 5386; south through the strip's edge, with a contact (5386,8951) on a pad whose poly goes north under the metal and east as the row y 8898-8915 to drain A's box | `tl5_tracks.py h 8259 5150 5312`, `v 5300 8250 8446`, `h 8439`, `v 5343 8430 8530`, `h 8520`, `v 5386 8510 9256`: no break, one hole at y 8951; `textmap.py 5172 8236 5232 8282 --acid` (west pad: ring, centre, hole); `textmap.py 5362 8888 5416 8976 --acid` (the contact: centre in chip 1, hole 12 px, pit; the poly under the metal from y 8897 to y 8962); `tl5_tracks.py rows row 5360 5612 4 8907` (one poly x 5376-5612); `follow.py 5300 8300 S` (the metal runs on to y 9707 in `lc3`) |
 | `lc2_w8474` (old name) = `lc1_w7170` | from (5385,8440) north to y 8385; west to x 5341; north to y 8214; west to the pad (5232,8214), which lies in its run; north to y 8172; west along y 8164-8180 to x 5037; north as `lc1`'s thin metal T1 | `v 5341 8208 8392`, `h 8386`, `h 8215`: no break; pad: `textmap.py 5196 8192 5262 8236 --acid` (ring, bright centre, green hole, pit; its poly leaves west along y 8205-8220); `textmap.py 5196 8150 5262 8204` (the metal y 8165-8180 turns south at x 5223-5238 into the pad); `h 8170 4960 5260` (metal x 5031-5241); `textmap.py 5016 8140 5074 8190` (an L at x 5031-5043); T1 above it is thin and dim (values 9-B, with dark bars where rows pass under it) and fails the metal test (`v 5038 8055 8190`), as `lc1` found |
@@ -979,7 +979,7 @@ Run 3 (latch D's lower unit and the bus field):
 | `vcc` | M | 4755-4803, 8067 | - | run 7: rail 1 from `lc1` (run 8: on to the cluster's middle rail) |
 | `vss` | M | 4928-4980, 8067 | - | round 10: rail 2 from `lc1` (run 8: on to the cluster's east rail) |
 | `rst_n` | M | 5073-5093, 8067 and 5465-5481, 9233 | in, out | run 6: `lc1`'s M_c2 down the staircase and through the strip into `lc3` |
-| `lc3_w9299` | M | 5422-5438, 8067 | in | run 6: row 4's metal, north into `lc1` (`follow.py`: to about (5541,7433)) |
+| `r10_b5_q` | M | 5422-5438, 8067 | in | run 6: row 4's metal, north into `lc1` (`follow.py`: to about (5541,7433)) |
 | `lc1_w7170` | M | 5421-5437, 9233 | ? | round 3: the metal runs on south into `lc3` |
 | `rst_c` | P | 6450, 8911-8936 | out | round 3: the poly from latch C's clear pad, south-east out of the strip |
 | `lc1_w7733` | M | 5508-5524, 8067 | out | run 4: latch B's output Na, north into `lc1` |
@@ -1886,8 +1886,8 @@ Round 22: no findings that change a connection.
   is the top of stage E4 (its gate K4's clock row and VSS node); this file's hand-drawn lines there
   duplicate `lc3`'s instance and extract as one transistor with it (left as they are).
 - `lc2_w9079` ("row 3's thin metal from its pad (5520,9081), south into `lc3`", an input) is the output
-  of `lc3`'s upper inverter: `lc2_w9079` = NOT `lc3_w9299`. So `lc2_w9125` = NOT(`lc2_w9034` AND NOT
-  `lc3_w9299` OR `lc2_w9210` AND `lc3_w9299`): a choice between the counter's fourth and fifth outputs.
+  of `lc3`'s upper inverter: `lc2_w9079` = NOT `r10_b5_q`. So `lc2_w9125` = NOT(`lc2_w9034` AND NOT
+  `r10_b5_q` OR `lc2_w9210` AND `r10_b5_q`): a choice between the counter's fourth and fifth outputs.
 - `lc3_w9947` is the ripple counter's clock (`lc3_w9947`, by a poly row and one pad in `lc3`).
 - `lc2_w8474` (old name) / `lc1_w7170` ("its driver is not found"): driven by `lc3`'s lower inverter, `lc1_w7170`
   = NOT `rst_c`. Its metal north of (6341,8067) ends on a pad (6339,7824) whose poly is row 3 of
@@ -2015,7 +2015,7 @@ The east column is the west column turned 180 degrees: the west column's own geo
 Its clock is `lc2_w8298`, the first flip-flop's slave output (track C north to row C, then the fifth staircase line
 south to the copy's clock pad): **the two are a two-stage ripple counter**, both cleared while `lc1_w7170` is low. The
 second stage's slave output `lc2_w9034` **is row 2 of the AND-OR-INVERT south of latch B** (`lc2_w9125` =
-NOT(`lc2_w9034` & `lc2_w9079` | `lc2_w9210` & `lc3_w9299`): its first input is now identified), is the gate of a
+NOT(`lc2_w9034` & `lc2_w9079` | `lc2_w9210` & `r10_b5_q`): its first input is now identified), is the gate of a
 pull-down under the east rail south of the column (`lc2_w9171`, on into `lc3`), and leaves south into `lc3`. Full
 extraction: 2379 nets, 4282 transistors, 0 errors, 0 warnings.
 
@@ -2085,7 +2085,7 @@ drawn** (piece H, wiring only). Two joins to `lc1`, without an uncertain item:
   is the same inverse made a second time. The extraction prints `lc1_w7170` for the net.
 - **`rst_n`** (`lc1`'s metal M_c2) comes down the staircase and runs south through the whole strip without a
   contact, into `lc3`.
-- Row 4's metal (`lc3_w9299`) is drawn up the staircase to `lc1`'s strip at x 5422-5438.
+- Row 4's metal (`r10_b5_q`) is drawn up the staircase to `lc1`'s strip at x 5422-5438.
 - After review round 7: a fourth line of the staircase (from a pad (5190,8258) to the strip's south edge on x 5386) and
   a poly row y 8898-8915 from its contact (5386,8951) to the output box of the inverter that makes latch B's data. The row
   ends on the box behind a dark line: read as a buried contact, drawn uncertain (Ambiguity 11). If it is one, the
@@ -2102,13 +2102,13 @@ Earlier:
 
 ```
 lc2_w8907 = NOT lc1_w7170                                               DEPENDS (the load's tie, as every load)
-lc2_w9125 = NOT( lc2_w9034 AND lc2_w9079  OR  lc3_w9299 AND lc2_w9210 )   DEPENDS (the load's tie)
+lc2_w9125 = NOT( lc2_w9034 AND lc2_w9079  OR  r10_b5_q AND lc2_w9210 )   DEPENDS (the load's tie)
 ```
 
 **Latch B's data is the inverse of `lc1_w7170`** (the net from `lc1`'s metal x 6341, run 4): an inverter (58/19,
 load 30/60) whose drain is contacted by latch B's data metal, the thin metal x 5618-5634, which runs on south into
 `lc3` (`eof_w16213`). Below it an AND-OR-INVERT gate (four pull-downs of 136/20 in two series pairs, load 38/36):
-its inputs are three rows from the west and the net of `lc3`'s upper inverter's input `lc3_w9299` (one metal
+its inputs are three rows from the west and the net of `lc3`'s upper inverter's input `r10_b5_q` (one metal
 through row 4's pad and on south); its output node has no metal on it and leaves, as far as found, on a poly row
 east under the VCC rail and south into `lc3` (`lc2_w9125`, joined to the node through uncertain items:
 Ambiguity 8). The first drawing of this piece (one five-input NOR strapped by both thin metals) was wrong: the
@@ -2276,7 +2276,7 @@ panels) are downscaled and wasted.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- `lc1_w7040`'s equation is firm since `lc1` run 4 (the upper unit's tie). `lc3_w9299`'s source is the row `busl_y7432` (old name), and its driver R10's bit 5 (`cdp2`).
+- `lc1_w7040`'s equation is firm since `lc1` run 4 (the upper unit's tie). `r10_b5_q`'s source is the row `busl_y7432` (old name), and its driver R10's bit 5 (`cdp2`).
 - "Run 12", the cell's five items read "at all four placements": `lc3`'s stage B0 is a fifth, drawn by hand, read with the same result (`lc3` run 3).
 - Geometry of the cell `lc2_ff` (not edited): K3's tie box `B 4863,8801:4898,8836` and the diffusion under it are drawn 9 px past their frame on the plate's side.
   The `vss` box `D 4588,8354:4756,8424` has its outline at y ~8343-8430 and runs on west to x 4440 (drawn by `ur` run 5).

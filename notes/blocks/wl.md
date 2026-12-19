@@ -113,7 +113,7 @@ diagonal at y 8500-8600:
 
 | Metal (top / bottom x) | Top end | Bottom end | Net |
 |---|---|---|---|
-| 11189-11209 / 11235-11255 | contact (11197,7842), poly line y 7830-7850 from the west | bus line B, contact (11655,9228): on east through the channel into rdp2 at (13425,9447) | `cnt_bus_b` |
+| 11189-11209 / 11235-11255 | contact (11197,7842), poly line y 7830-7850 from the west | bus line B, contact (11655,9228): on east through the channel into rdp2 at (13425,9447) | `r4_b0_q` |
 | 11147-11167 / 11190-11210 | contact (11155,7882), poly line y 7872-7893 | bus line C, contact (11608,9272): **`ck_a`** from the counters' own `ck_a` line | `ck_a` |
 | 11101-11121 / 11145-11165 | contact (11106,8060), poly up to the line y 8005-8025 | bus line G, contact (11655,9402): the **R2 match** line from the right datapath | `h_eq_r2` |
 
@@ -149,7 +149,7 @@ here, and a signal on bus line B passes between the bus field and the upper righ
 | `rst_cnt` | P / M | (11040,7211); (11390,6930) | ? | band H4: from the bus field, and a branch north |
 | `wl_h0` | P | (11353,6930); (12360,6952) | ? | band H0 |
 | `rc_eq_r7` | P | (11040,7971); (11979,6930) | ? | band H1 and the poly line y 7960-7982 |
-| `cnt_bus_b` | P | (11040,7840) | ? | bus line B's line into the bus field |
+| `r4_b0_q` | P | (11040,7840) | ? | bus line B's line into the bus field |
 | `ck_a` | P | (11040,7882) | out | `ck_a` into the bus field |
 | `h_eq_r2` | P | (11040,8015) | out | R2 match into the bus field |
 | vss | M | y 9100-9150 at x 11832; x 11434-11478 at y 6930 | - | joins mra's rail; continues north |
@@ -223,7 +223,7 @@ cell for each copy. The extraction of this block is unchanged.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- The wire this file calls `ck_a` from the counters to the top-centre logic is **`cnt_bus_c`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Line 117 (bus line C, contact (11608,9272)), the
+- The wire this file calls `ck_a` from the counters to the top-centre logic is **`r7_b0_q`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Line 117 (bus line C, contact (11608,9272)), the
   sentence after the table and the port (11040,7882) are its. The comment in `trace/wl.txt` is corrected.
 - `cnt_la_a` (old name) (H2 east, inverter I1's input) has its driver: it is `rc0_q_buf`, by an arm at the top of row r10 (`mra` run 9, R8), so `cnt_la_a_n` = NOT
   `rc0_q_buf`. Its bottom end is that arm; what runs on to y 16942 is two other pieces, unconnected.

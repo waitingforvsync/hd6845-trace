@@ -53,12 +53,12 @@ lpstb_b    M  6162-6176,10400    ?   joins lc3's metal x 6169 (lc2's third throu
 lc3_w9947    M  6205-6219,10400    ?   joins lc3's metal x 6212 (lc3_w9947: the ripple counter's clock)
 lc2_w8907    M  6249-6263,10400    in  joins lc3's metal x 6257 (lc2_w8907 = NOT lc1_w7170, the ripple counter's clear; this line carried the label of latch B's data line until eof run 79 took lc2's contact (5622,8910) out: that line is another net)
 rst_c    M  6292-6306,10400    ?   joins lc3's metal x 6299 (the input of the inverter that drives lc1_w7170)
-lc3_e9756    M  6335-6349,10400    ?   joins lc3's metal x 6342
-lc2_w9079    M  6379-6393,10400    in  joins lc3's metal x 6386 (NOT lc3_w9299, driven in lc3)
+r10_b6_q    M  6335-6349,10400    ?   joins lc3's metal x 6342
+lc2_w9079    M  6379-6393,10400    in  joins lc3's metal x 6386 (NOT r10_b5_q, driven in lc3)
 lc2_w9125    M  6422-6436,10400    ?   joins lc3's metal x 6428
 lc2_w9125    P  7550,14555-14579   ?   poly row on east to a pad (7790,14567) under bc1's bus metal (not drawn)
 lc2_w9079    P  7550,14599-14623   in  poly row on east to a pad (7835,14610) (not drawn)
-lc3_e9756    P  7550,14642-14666   ?   poly row on east to a pad (7790,14654) (not drawn)
+r10_b6_q    P  7550,14642-14666   ?   poly row on east to a pad (7790,14654) (not drawn)
 rst_c    P  7550,14685-14709   out poly row on east to a pad (7835,14697): drawn on by eof run 108 (line y 14699 of bc1's bus, to the clear of bc2's latch unit b)
 lc2_w8907    P  7550,14728-14752   in  poly row on east to a pad (7790,14740): drawn on by eof run 108; line 5 of the 13-line bus, the ripple counter's clear (under the label of latch B's data line here until eof run 79)
 lc3_w9947    P  7550,14772-14796   ?   poly row on east to a pad (7835,14784) (not drawn)
@@ -81,7 +81,7 @@ rsel17_buf    M  6617-6631,15000    in  track on south into bl0's ground (follow
 rsel16_buf    M  6661-6675,15000    in  track on south into bl0's ground (followed to y 16191)
 cdp4_rst     P  7600,12863-12885   ?   cdp4's row of the selector nodes' pull-down gates
 cdp4_rst     P  7532,13906-13927   ?   the poly ends on the west outline of a box (7535-7580,13903-13940) of cdp4's corner gate group: read as a buried contact onto its node diffusion, not drawn (notes, Ambiguity 9)
-bc1_ld_a     P  7600,12951-12973   in  cdp4's strobe row of latch row C (cdp4_ld; one net with bc1_ld_a, the metal over cdp4_rst's box firm since run 20, @alias)
+bc1_ld_a     P  7600,12951-12973   in  cdp4's strobe row of latch row C (cdp4_ld (old name); one net with bc1_ld_a, the metal over cdp4_rst's box firm since run 20, @alias)
 bc1_ld_a     M  7441-7455,14050    in  joins bc1's metal of the strobe driver's twin output (bc1 draws it from y 14050 south)
 
 # Piece d6: cdp3's six line-g rows = the six data lines of cdp4's latch row D (by bc1's lines 1-6)
@@ -192,12 +192,12 @@ rst_b   P  6160,6705-6727     ?   the end pad (6189,6716)'s poly row on west (se
 # piece qc (run 17): lc2_w9125's poly onto lc2_w9125's metal (canonical lc2_w9125; @alias until the rename)
 lc2_w9125    P  6450,9526-9546     in  onto lc3's poly at its port (lc2's AND-OR-INVERT's output; marked in lc2): on east to an end pad (6514,9535)
 lc2_w9125    M  6450,9791-9805     out onto lc3's metal y 9798 at its port: the wire comes from the pad (6514,9535) of lc2_w9125's poly
-# piece qa (run 17): lc3_e9756 = line Q
-lc3_e9756    M  6450,9749-9763     ?   onto lc3's metal y 9756 at its port: on east and north (line Q) to the rows y 7474 / y 7300
-lc3_e9756    P  7600,7290-7310     in  the poly row y 7300 on east: driven by cdp2's R10 bit 6 (piece r10)
-# piece qb (run 17): lc3_w9299, the poly row y 7431 of the crossing field
-lc3_w9299   P  6450,7421-7441     out the row on west under eof's rst_ck arm and lc1's ck_out metal (no contact) to a pad (5536,7432) with a metal from the west (drawn: lc1 run 3, lc3_w9299)
-lc3_w9299   P  7600,7246-7266     in  the poly row y 7256 on east: driven by cdp2's R10 bit 5 (piece r10)
+# piece qa (run 17): r10_b6_q = line Q
+r10_b6_q    M  6450,9749-9763     ?   onto lc3's metal y 9756 at its port: on east and north (line Q) to the rows y 7474 / y 7300
+r10_b6_q    P  7600,7290-7310     in  the poly row y 7300 on east: driven by cdp2's R10 bit 6 (piece r10)
+# piece qb (run 17): r10_b5_q, the poly row y 7431 of the crossing field
+r10_b5_q   P  6450,7421-7441     out the row on west under eof's rst_ck arm and lc1's ck_out metal (no contact) to a pad (5536,7432) with a metal from the west (drawn: lc1 run 3, r10_b5_q)
+r10_b5_q   P  7600,7246-7266     in  the poly row y 7256 on east: driven by cdp2's R10 bit 5 (piece r10)
 # piece w6 (run 18): the six poly rows cdp3_cw_c7 .. cdp3_cw_c2 = cdp3_cw_c7 .. cdp3_cw_c2 (canonical cdp3_cw_c#; @alias until the rename)
 cdp3_cw_c7    P  6450,9568-9588     out onto lc3's poly band at its port: the row comes straight from cdp3's row y 9581 at x 7600 (cdp3_cw_c7), no tap
 cdp3_cw_c6    P  6450,9612-9632     out the same, from cdp3's row y 9624 (cdp3_cw_c6)
@@ -211,11 +211,11 @@ cdp3_cw_c5   P  7600,9656-9676     in  onto cdp3's row `P 7600,9668 x9825`
 cdp3_cw_c4   P  7600,9700-9720     in  onto cdp3's row `P 7600,9711 x9435`
 cdp3_cw_c3   P  7600,9743-9763     in  onto cdp3's row `P 7600,9754 x9045`
 cdp3_cw_c2   P  7600,9786-9806     in  onto cdp3's row `P 7600,9797 x8654`
-# pieces ya, yb (run 18): tc1 wire p4308 = cnt_bus_c, tc1 wire m6817 = cnt_bus_b (canonical cnt_bus_c, cnt_bus_b; @alias until the rename)
-cnt_bus_c    P  6487-6505,6400     out onto tc2's poly from its pad (6490,6108) (its port cnt_bus_c (6492,6400)): the column runs south to an end pad (6491,6759), metal y 6762 east and x 7424 south
-cnt_bus_c         M  7418-7430,7150     in  onto bw's metal x 7421 (drawn there from y 7150 to its pad (7419,7387) of cnt_bus_c)
-cnt_bus_b    P  6530-6548,6400     out onto tc2's poly from its pad (6533,6152) (its port cnt_bus_b (6534,6400)): the column runs south to an end pad (6538,6717), metal y 6718 east and x 7468 south
-cnt_bus_b    M  7462-7474,7150     ?   onto bw's metal x 7467 (drawn there from y 7150 to its pad (7466,7343) of cnt_bus_b)
+# pieces ya, yb (run 18): tc1 wire p4308 = r7_b0_q, tc1 wire m6817 = r4_b0_q (canonical r7_b0_q, r4_b0_q; @alias until the rename)
+r7_b0_q    P  6487-6505,6400     out onto tc2's poly from its pad (6490,6108) (its port r7_b0_q (6492,6400)): the column runs south to an end pad (6491,6759), metal y 6762 east and x 7424 south
+r7_b0_q         M  7418-7430,7150     in  onto bw's metal x 7421 (drawn there from y 7150 to its pad (7419,7387) of r7_b0_q)
+r4_b0_q    P  6530-6548,6400     out onto tc2's poly from its pad (6533,6152) (its port r4_b0_q (6534,6400)): the column runs south to an end pad (6538,6717), metal y 6718 east and x 7468 south
+r4_b0_q    M  7462-7474,7150     ?   onto bw's metal x 7467 (drawn there from y 7150 to its pad (7466,7343) of r4_b0_q)
 # piece yc (run 19): r3_hi_zero's line from ur's pad to the buried-contact box south of amr's slices
 r3_hi_zero   P  3975-3988,6402-6422  out onto ur's pad (3968,6410), whose metal goes north to tl3's pad (3973,6329) on r3_hi_zero's row
 r3_hi_zero   D  11692-11714,6510   in  the tongue under the buried-contact box (11703,6556): north of it a diffusion band y 6507-6522 along the foot of amr's slices, amr's NOR of R3 bits 4-7, its driver (amr run 2, firm)

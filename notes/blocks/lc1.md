@@ -12,8 +12,8 @@ as a pull request).
 package and by `eof`, `busl`, `urch`, `tla`, `lc2`'s cell copy, and this package's re-reads are done but for
 one** (Not done). This package's own: gate column W (x 4750-5100, y 6940-8067: eight gates, 17 transistors) and
 where its wires go, gate E1 of cluster E (2 transistors), latch D's upper unit (5 transistors, a copy of
-`tl1_ub`; the lower unit is `lc2`'s), the supply metals of run 3 and `lc3_w9299`'s source side (one net with
-`lc3_w9299`). **Run 4 re-read the three thin metals that were drawn plain over boxes (R41, R35(a)) and the
+`tl1_ub`; the lower unit is `lc2`'s), the supply metals of run 3 and `r10_b5_q`'s source side (one net with
+`r10_b5_q`). **Run 4 re-read the three thin metals that were drawn plain over boxes (R41, R35(a)) and the
 copy's load tie (R35(b), R46)**: T1 (`lc1_w7170`) and the thin metals of `lc1_w7862` and `lc1_w7928` stay plain
 metal, each with its two edge lines read row by row and no pad and no hole; T1 does not step at y 7380 (redrawn
 straight, geometry only); **the load tie of latch D's upper unit is drawn firm at its own place, so
@@ -180,7 +180,7 @@ cell's diffusion joining the two VSS-side ends (its chip-2 colours read as poly 
 along y 7517 is dark red-brown in the clean shot at x 5640-5750 and x 6065-6160, which is poly with no metal
 near it (`notes/layers.md`), orange in both chip-2 shots (`eyes/d-r12.png`, 5x).
 
-## Run 3 (2026-12-12): the supply metals no package had drawn, `lc3_w9299`'s source side, R43
+## Run 3 (2026-12-12): the supply metals no package had drawn, `r10_b5_q`'s source side, R43
 
 The survey (`tools/undrawn.py 4400 6350 6450 8067 --cell 150`, the same with `--layers DPM`, and
 `tools/bd1_audit.py 4400 6350 6450 8067`) found the strip drawn but for five metals. Three pieces of wiring and
@@ -226,11 +226,11 @@ east rail x 6015-6063). Edge lines x 5881.5 / 5935.5 at y 6780, 7090 and 7495 in
   shots and the clean shot), no hole on `tools/tl5_tracks.py h 7519 5760 6060`. The strap's ends: edge lines
   x 5752 and x 6065 (`px.py row 7535`).
 
-### C. `lc3_w9299`'s source side: one net with `busl_y7432` (old name) (x 5370-6450, y 7410-8067), traced
+### C. `r10_b5_q`'s source side: one net with `busl_y7432` (old name) (x 5370-6450, y 7410-8067), traced
 
 `lc2`'s row 4 metal (`M 5430,8067 y8303 ...`: the upper input of `lc3`'s inverter pair, `lc2_w9079` = NOT
-`lc3_w9299`, and a gate of `lc2`'s AND-OR-INVERT `lc2_w9125`) was a port "north into lc1" with nothing drawn
-beyond, and `busl`'s row `lc3_w9299` a port "on west ... to a pad (5536,7432) with a metal from the west (lc1's
+`r10_b5_q`, and a gate of `lc2`'s AND-OR-INVERT `lc2_w9125`) was a port "north into lc1" with nothing drawn
+beyond, and `busl`'s row `r10_b5_q` a port "on west ... to a pad (5536,7432) with a metal from the west (lc1's
 ground; not drawn)". They are the two ends of one wire:
 
 - **The thin metal** `M 5549,7434 x5387 y8041 x5430 y8067 w=14`: from `lc2`'s metal at x 5423-5436 (`px.py row
@@ -259,10 +259,10 @@ ground; not drawn)". They are the two ends of one wire:
   through (`c3_x5836.png`, `c3_x5973.png`, 4.5x, four shots; `tools/bd1_audit.py`'s patch (5973,7437) is the
   row's cream south edge, as on the whole row at y 7435). The others from `c2_row_w.png`, `c2_row_e.png`.
 
-`@alias lc3_w9299 busl_y7432` (old name). `tools/sameconn.py HEAD` (every trace file) before the commit: the two names on
+`@alias r10_b5_q busl_y7432` (old name). `tools/sameconn.py HEAD` (every trace file) before the commit: the two names on
 one net, the two gates it feeds renamed with it, nothing else (2,450 -> 2,449 nets). **What it gives**: the
 select of `lc2`'s AND-OR-INVERT (`lc2_w9125` chooses between the ripple counter's fourth and fifth outputs by
-`lc3_w9299` and its inverse) comes from east of the left bus field: `busl`'s row y 7256 runs on east of x 7600
+`r10_b5_q` and its inverse) comes from east of the left bus field: `busl`'s row y 7256 runs on east of x 7600
 to about x 7930 and turns south (`cdp2`'s region), not followed. The net has no driver drawn yet.
 
 ### R43 for `lc1`: the row-end pads of the gate column's wires (re-read; no change)
@@ -430,8 +430,8 @@ stops.
 | `vcc` | M | x 4755-4803 at y 6350 and at y 8067 | - | rail 1 = `tl4`'s leg RB, runs on both ways (run 3: drawn from y 6350) |
 | `vss` | M | x 4842-4890 at y 6350; x 4928-4980 at y 8067 | - | rail 2; its arm north is `tl4`'s leg RC (run 3: drawn from y 6350) |
 | `vss` | M | x 5884-5932 at y 6350 | - | the west leg of `tl6`'s wide ground metal, south into the strap of cluster E's VSS rails (run 3) |
-| `lc3_w9299` | M | x 5423-5437 at y 8067 | ? | `lc2`'s row 4 metal; north to the end pad (5537,7432) of the row y 7431 (run 3, piece C) |
-| `lc3_w9299` | P | (6450, 7421-7441) | in | the row y 7431, onto `busl`'s piece qb (`busl_y7432` (old name)): one net (run 3, piece C) |
+| `r10_b5_q` | M | x 5423-5437 at y 8067 | ? | `lc2`'s row 4 metal; north to the end pad (5537,7432) of the row y 7431 (run 3, piece C) |
+| `r10_b5_q` | P | (6450, 7421-7441) | in | the row y 7431, onto `busl`'s piece qb (`busl_y7432` (old name)): one net (run 3, piece C) |
 | `vcc` | M | x 5840-5892 at y 8067 | - | cluster E's VCC rail (its top is at y 7682), runs on south |
 | `vss` | M | x 6015-6063 at y 8067 | - | cluster E's east VSS rail, runs on south; its top is the strap y 7518-7566 (run 3) |
 | `lc_step` | P | (5012-5030, 6890) | out | joins `ur`'s poly, which ends at (5012,6900) |
@@ -647,7 +647,7 @@ Round 4: no findings that change a connection.
 
 ### Round 5: full review of the batch of run 3 (2026-12-12 11:47 +0000)
 
-One full review of four pieces (S1, the three rail legs; S2, `tl6`'s ground leg and the strap; C, `lc3_w9299`'s
+One full review of four pieces (S1, the three rail legs; S2, `tl6`'s ground leg and the strap; C, `r10_b5_q`'s
 source side; R43, the six row-end pads), `trace/lc1.txt` at commit 93fb5733. Reviewer: a fresh Claude Fable 5.2
 agent, images in `cache/scratch/lc1/review-5/` (20).
 
@@ -684,7 +684,7 @@ It checked (4-5.5x in the metal shots, chip 2's stripped shot and the clean shot
   chip only); no step of RB or RC at y 6900 (edge profiles y 6860-6945); under RA south of y 6730 only the centre
   stripe (`railprof.py`'s "diffusion").
 - R43 (4.2x, three shots): all six pads end their poly as drawn; the three metal-covered sides are pink field.
-- Full extraction: 0 errors, 0 warnings; the new pieces are on `vss`, `vcc` and `lc3_w9299`.
+- Full extraction: 0 errors, 0 warnings; the new pieces are on `vss`, `vcc` and `r10_b5_q`.
 
 Findings: none. Not checked: the rails' and the leg's whole lengths by eye at 4x (text tools and views at
 2.2-2.5x); chip 2's stripped shot under the wide metals (fringes only); `tools/unsure.py` (the new pieces have no
@@ -743,7 +743,7 @@ R43, R65, R35, R46) are done for `trace/lc1.txt`. Left:
 
 1. **Ambiguity 9**: the open side of the load tie of latch D's upper unit is read in chip 1's clean shot only;
    chip 2's stripped shot has a line there that is deeper than its controls. Nothing to do in these photos.
-2. `lc3_w9299`'s driver: east of `busl`'s port (7600,7246-7266), the row y 7256 on east to about x 7930 where
+2. `r10_b5_q`'s driver: east of `busl`'s port (7600,7246-7266), the row y 7256 on east to about x 7930 where
    it turns south (`cdp2`'s region; not this package's).
 3. Not this package's files, seen from here: `lc2`'s `?M 5037,8150 y8067` is T1's next stretch (T1's edge lines
    are x 5028 / 5050 at the strip's edge; the method of "Run 4", T1, applies to it as it stands); `lc2`'s copy
@@ -871,4 +871,4 @@ the C-shaped poly, the rows y 7517 and 7561 (`eof`); the diagonal bundle and the
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- `lc3_w9299`'s driver (line 746, item 2; "east of x 7930") is R10's bit 5 (`cdp2`, 2026-12-17, piece `r10`).
+- `r10_b5_q`'s driver (line 746, item 2; "east of x 7930") is R10's bit 5 (`cdp2`, 2026-12-17, piece `r10`).

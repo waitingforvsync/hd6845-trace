@@ -4,7 +4,7 @@
 
 Wiring only (`trace/rde.txt`), no transistors. Drawn: the five slice bit lines of `cdp1`
 (`db_b4`..`db_b0`, data bits 4..0) from `cdp1`'s drawn ends (y 5150) through
-rows D and E to `cdp2`'s bus lines (`cdp2_a_s3_bus`..`cdp2_a_s7_bus`, y 5700); data bit 6
+rows D and E to `cdp2`'s bus lines (`db_b4`..`db_b0`, y 5700); data bit 6
 from (8075,5040) to `db_b6`; data bit 5 from `db_b5`'s tap (8727,5150) to
 `db_b5`. **One 54 px stretch of each of the five lines (y 5542-5596) is drawn
 `?M`: an assumption, see below.** Rows D and E themselves are still not traced.
@@ -140,7 +140,7 @@ poly under the line, no pad (`tap.png`).
 
 | Net | Layer | Where | Note |
 |---|---|---|---|
-| `db_b4`..`db_b0` | M | x 8856 + 390 k: joins `cdp1` at y 5140-5150 and `cdp2` at y 5700-5710 | data bits 4..0; `cdp2_a_sK_bus` / `cdp2_c_sK_bus` (K = 3..7) are aliases |
+| `db_b4`..`db_b0` | M | x 8856 + 390 k: joins `cdp1` at y 5140-5150 and `cdp2` at y 5700-5710 | data bits 4..0 |
 | `db_b6` | M | joins `bust` at (8075,5030-5040), `cdp2` at (8118,7395-7400) | data bit 6; `db_b6` is an alias |
 | `db_b5` | M, P | joins `cdp1` at (8727,5140-5150), `cdp2` at (8532,7395-7400) | data bit 5; `db_b5` is an alias |
 

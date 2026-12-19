@@ -321,7 +321,7 @@ N M 6255,7700 rst_c
 P 6130,7909 x6204 w=18
 P 6197,7893:6230,7925
 C 6213,7908 s=26x26
-M 6016,6900 y7430 x6213 y8067 w=18          # its east-west piece lies lengthwise on the poly row y 7431 (lc3_w9299's, drawn in run 3) for all its length: no contact (no ring, no hole)
+M 6016,6900 y7430 x6213 y8067 w=18          # its east-west piece lies lengthwise on the poly row y 7431 (r10_b5_q's, drawn in run 3) for all its length: no contact (no ring, no hole)
 N M 6213,7700 ck_out
 # the series gate under the rail (row y 7859-7881): its pad (6117,7862) and the thin metal south are the cell's
 M 6103,7868 y8067 w=14                      # the copy's thin metal: edge lines x 6090 and x 6112, body x 6092-6110, 8-10 px west of the cell's (px.py row 7890-8055). Run 4 (R41, R35(a)): both lines on 179 of 184 rows in chip 2 (163 in chip 1), the east one absent from the clean shot on every row; over the stack's east end, the west half of the node box and the column: no pad, no hole
@@ -369,13 +369,13 @@ M 4866,6350 y6905 w=48                      # RC: vss, onto rail 2's arm
 M 5908,6350 y7535 w=48                      # the leg: vss
 M 5756,7530 x6062 w=24                      # the strap's north part, y 7518-7542 (eof's part is y 7540-7566)
 
-# ---------------------------------------------------------------- piece C: lc3_w9299's source side
-# lc2's row 4 metal (its M 5430,8067 ...: the upper input of lc3's inverter pair, lc2_w9079 = NOT lc3_w9299) comes
+# ---------------------------------------------------------------- piece C: r10_b5_q's source side
+# lc2's row 4 metal (its M 5430,8067 ...: the upper input of lc3's inverter pair, lc2_w9079 = NOT r10_b5_q) comes
 # north into the strip at x 5423-5436, jogs west along y 8035-8047 and runs north as a thin metal x 5380-5393 beside
 # eof's poly column x 5403-5417 (not over it), over rst_c's row y 7505-7525 without a contact (two edge bars of 11
 # and 8 px, no hole), turns east at y 7428-7441 and ends on the end pad (5537,7432) of the poly row y 7421-7441:
 # ring and bright centre in both metal shots, a green hole x 5530-5546 in the clean shot, a pitted box in chip 2's
-# stripped shot. The row runs east from the pad, 900 px, to busl's piece qb at x 6445 (lc3_w9299): under the metals
+# stripped shot. The row runs east from the pad, 900 px, to busl's piece qb at x 6445 (r10_b5_q): under the metals
 # x 5582, 5628, 5836, the ground leg x 5908, tl4_w4068's x 5973, lengthwise under ck_out's piece y 7430 (x 6016-6213)
 # and eof's rst_ck arm (x 6290-6435), in the open at x 5640-5810 and x 6222-6285 (orange in both chip-2 shots). No
 # pad and no ring at any crossing; in every gap between two metals chip 2's metal shot has open poly (blue 45-58).
@@ -383,4 +383,4 @@ M 5549,7434 x5387 y8041 x5430 y8067 w=14
 P 5519,7415:5557,7449                       # the end pad (5537,7432)
 C 5538,7433 s=22x22
 P 5550,7431 x6450 w=20                      # the row east onto busl's P 6445,7431 ...
-N M 5387,7700 lc3_w9299
+N M 5387,7700 r10_b5_q

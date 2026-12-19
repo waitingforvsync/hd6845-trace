@@ -5,7 +5,7 @@
 # by a 45-degree diagonal (lower lines further west: the lines cannot cross), and comes up on
 # a pad of the staircase at x 11655 / 11697 (alternating). Read from the clean shot at 1.35x
 # and 2.5x (cache/scratch/bust/xu.png, dg1.png, dg2.png) and the pads in both metal shots at
-# 3x (pe.png). cdp1_l4676 is drawn by r9m and follows the same pattern.
+# 3x (pe.png). c4l3 is drawn by r9m and follows the same pattern.
 # East of the staircase each is a metal line (tools/follow.py, 2,000-5,250 px); the lower
 # eight step down one track (21 px) at x 13200-13510 (jog.png) and end on pads whose polys
 # go south into the upper right datapath.
@@ -100,7 +100,6 @@ C 15016,5630
 # the other east ends are left as ports: c5 (13715,4850), a0 (15280,5068), lw1 (15584,5110),
 # lw2 (16146,5153), a2 (16926,5196); notes/blocks/bust.md
 # amr's outer lines (inputs into its comparator; trace/amr.txt) are these lines: aliases
-@alias c4l2 amr_ob_c2
 
 
 # db_b0: its pad (13715,4850); poly south at x 13706 to a pad with a contact (13705,5628)
@@ -162,7 +161,7 @@ M 16926,5625 y6744 x16839 y12370 w=12
 # =====================================================================================
 # West of cdp1 (x 8340): the through-lines come out as poly and end on a staircase of pads
 # at x 7795-7860, from which metals run west (the bus metals above the row address
-# selector, like r9m's line 1, cdp1_l4676). Poly lines cannot cross, so the order of the
+# selector, like r9m's line 1, c4l3). Poly lines cannot cross, so the order of the
 # pads is the order of the lines (metal-shot brightness map and tools/follow.py from each
 # pad; 1.15x view cache/scratch/bust/wl1.png). Drawn to where each metal ends at the
 # crossing field x 6440-6930 (its poly rows and pads, hop3.png, are not mapped yet).
@@ -172,8 +171,8 @@ M 16926,5625 y6744 x16839 y12370 w=12
 # x 8200). So each west pad feeds the cdp1 line one track below its own row:
 #   row y 4500 (pad about (7860,4500), its metal not followed) -> c4l0 (amr c0)
 #   pad (7810,4547) -> c4l1 (amr c1)
-#   pad (7848,4592) -> cdp1_l4632 (amr c2)
-#   pad (7830,4635) -> cdp1_l4676 (amr c3)
+#   pad (7848,4592) -> c4l2 (amr c2)
+#   pad (7830,4635) -> c4l3 (amr c3)
 #   pad (7855,4676) -> turns south near x 8190 (r9m's sl_eq_r5_n, not into cdp1)
 P 7870,4500 x8337 y4544 x8345 w=12
 P 7805,4547 x8297 y4588 x8345 w=12
@@ -228,7 +227,7 @@ P 8060,5003:8096,5037
 C 8078,5020
 P 8078,5024 x8345 w=12
 
-# --- cdp1_l4632 and cdp1_l4676 (by the corrected staircase) across the crossing field under the three rails (x 6450-6960).
+# --- c4l2 and c4l3 (by the corrected staircase) across the crossing field under the three rails (x 6450-6960).
 # Re-read by amr run 5 (2026-12-17, R76; notes/blocks/amr.md, "Run 5"): both rows are poly end to end
 # (px.py row 4654 and 4699, 6400-7000, step 8; view.py 6430 4600 560 150 at 2.4x in three shots), drawn
 # firm; until then ?P. The four pads are drawn at their places (until then 5-33 px off: the west pad of the
@@ -243,8 +242,8 @@ P 6430,4682:6464,4716
 C 6447,4699
 P 6492,4655 x6970 w=18
 P 6447,4699 x6928 w=18
-# west of the field (tools/follow.py): cdp1_l4632 west along y 4660 to x 5972, south to
-# y 5895, west to x 5883; cdp1_l4676 west along y 4702 to x 6016, south to y 5944, west to
+# west of the field (tools/follow.py): c4l2 west along y 4660 to x 5972, south to
+# y 5895, west to x 5883; c4l3 west along y 4702 to x 6016, south to y 5944, west to
 # x 5898. Ends not looked at.
 M 6492,4658 x5972 y5895 x5883 w=12
 M 6449,4701 x6016 y5944 x5898 w=12

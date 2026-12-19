@@ -31,10 +31,10 @@ all files loaded: every cell 0-2 % except the strip x 16155-16265, y 8100-9050, 
   (`ucz`, `bust`, `mrach`, `eof`, `r3d`, `rdp1`, in their own files).
 - **Run 2** (wiring and supply metal, no transistor; reviewed, "Review"): the nest at the west end of the routing zone
   (x 13420-13975, y 9070-9460), the last undrawn spot. **The two bus lines that had gates and no driver are the outputs of
-  two bit-0 latches: `cnt_bus_b` = `r4_b0_q` and `cnt_bus_c` = `r7_b0_q`** (aliases; neither join goes through an
+  two bit-0 latches: `cnt_bus_b` (old name) = `r4_b0_q` and `cnt_bus_c` (old name) = `r7_b0_q`** (aliases; neither join goes through an
   uncertain item), so in the
   top-centre logic `tc1_o2950` = NOT `r4_b0_q` and `tc1_o4280` = NOT `r7_b0_q`. The thin through line x 13714
-  (`rdp2_t13714`) is `r7_b0_q`. The supply metal of the nest joins the upper array's rails x 13393 (VSS) and x 13600
+  (`rdp2_t13714` (old name)) is `r7_b0_q`. The supply metal of the nest joins the upper array's rails x 13393 (VSS) and x 13600
   (VCC) to the lower array's x 13783 and x 13990. Re-read items R77 and R78 are done for this package (nothing changed).
   The run's pieces in `r7_b0`'s cell (the bridge, the pad, `?C`) lie on `rdp1`'s cell instance: with `TRACE=rdp2`
   alone the extraction reports one error there ("contact at 13693,7432: nothing under it") and 17 warnings; the full
@@ -197,20 +197,20 @@ rc_eq_r4  = NOR(the seven x)              high when the seven uc lines equal RE
 - sm1 has a thin through line on its strap track (x 13714), as s7 has in the lower
   array (x 16838).
 
-## Run 2 (2026-12-19): the nest, and what drives `cnt_bus_b` and `cnt_bus_c`
+## Run 2 (2026-12-19): the nest, and what drives `r4_b0_q` and `r7_b0_q`
 
 Four pieces: two wires, the nest's supply metal, one re-read. No transistor; one uncertain item, added by the review (`?C 13693,7432`, piece `cc`). Full extraction:
 2,518 nets (four joins), 5,401 transistors, 0 errors, 0 warnings. Views in `cache/scratch/rdp2/` (not in git);
 every number below comes from a shared tool and can be re-run. Edge positions are the centres of the dark edge
 lines; the shapes are drawn to their inside.
 
-    cnt_bus_b = r4_b0_q        tc1_o2950 = NOT r4_b0_q      (the equation is tc1's, marked by tc1's items)
-    cnt_bus_c = r7_b0_q        tc1_o4280 = NOT r7_b0_q      (the same)
+    cnt_bus_b (old name) = r4_b0_q        tc1_o2950 = NOT r4_b0_q      (the equation is tc1's, marked by tc1's items)
+    cnt_bus_c (old name) = r7_b0_q        tc1_o4280 = NOT r7_b0_q      (the same)
 
-`tools/unsure.py --names '^(cnt_bus_b|cnt_bus_c|r4_b0_q|r7_b0_q|rdp2_t13714)$'`: 0 nets joined only through
+`tools/unsure.py --names '^(r4_b0_q|r7_b0_q)$' (and the three old names)`: 0 nets joined only through
 uncertain items. The names are gathered by `@alias` (canonical `r4_b0_q`, `r7_b0_q`); the renames are a refresh's.
 
-### Piece `cb`: `cnt_bus_b` is the output of R4's bit 0
+### Piece `cb`: `r4_b0_q` is the output of R4's bit 0
 
 Route, from `mrach`'s end (13425, y 9398-9414), all poly: row y 9395-9413 east to x 13578; riser x 13557-13578 up
 to y 9352; step row y 9352-9370 east to x 13598; column x 13579-13598 north to y 9134, under the VSS band
@@ -232,13 +232,13 @@ to y 9352; step row y 9352-9370 east to x 13598; column x 13579-13598 north to y
 - Edges: `px.py` cuts in the chip-2 stripped shot (rows y 9388, 9335, 9252; columns x 13480, 13545, 13568, 13592)
   and in the clean shot under the metals (row y 9215, column x 13625). View `nest_s4.png` (4x, both stripped shots).
 
-### Piece `cc`: `cnt_bus_c` is the output of R7's bit 0
+### Piece `cc`: `r7_b0_q` is the output of R7's bit 0
 
 Route, from `mrach`'s end (13425, y 9439-9455), poly: row y 9438-9457 east to x 13619; riser x 13601-13619 up to
 y 9395; row y 9395-9413 east to x 13664; column x 13644-13664 north to y 9178 under both supply metals; row
 y 9178-9196 east to x 13729; column x 13710-13729 north through a neck to a pad (13703-13734, 9086-9124); a contact
 (13717,9103). The pad's metal is **the thin through line x 13714** (edge lines x 13705 and 13727), which runs north
-as the latch cells' own track pieces through R4's row, comparator E and R6's row (run 1 drew it, `rdp2_t13714`),
+as the latch cells' own track pieces through R4's row, comparator E and R6's row (run 1 drew it, `r7_b0_q`),
 then over `rdp1`'s comparator of R6 (y 7557-8051, **undrawn until this run**) to the piece of R7's latch `r7_b0`
 (y 7292-7557), where it ends (`tl5_tracks.py v 13714 5500 7600`: no metal in both from y 6456 to 7297).
 
@@ -333,9 +333,9 @@ All poly, as drawn. R77: the file's only copied cell is `rdp2_xor`, settled by `
 | `db_b0`, `_s0`..`_s5` | metal | x 13455, 13845, 14236, 14626, 15016, 15407, 15797; north at y 8051, south at y 9075 | through | data lines of the upper array |
 | `rc0`, `_s0`..`_s5` | metal | x 13541, 13931, 14321, 14712, 15102, 15492, 15882; north at y 8051, south at y 9075 | in | compared with R4 (and by rdp1's comparator with RF) |
 | `r6_b0_q`, `_s0_q`..`_s5_q` | poly | x 13707, 14097, 14487, 14878, 15268, 15658, 16048 (22 wide) at y 8048 going north | out | RF's bits, into rdp1's comparator |
-| `r7_b0_q` (`rdp2_t13714`) | metal | 13714, y 7292-9114 | - | the thin line on sm1's strap track: bridged to the strap of `r7_b0` (run 2), foot pad (13717,9103); no port left |
-| `r4_b0_q` (`cnt_bus_b`) | poly | 13415, y 9395-9413, going west | out | R4's bit 0, onto `mrach`'s row (run 2, piece `cb`) |
-| `r7_b0_q` (`cnt_bus_c`) | poly | 13415, y 9438-9457, going west | out | R7's bit 0, onto `mrach`'s row (run 2, piece `cc`) |
+| `r7_b0_q` (`rdp2_t13714` (old name)) | metal | 13714, y 7292-9114 | - | the thin line on sm1's strap track: bridged to the strap of `r7_b0` (run 2), foot pad (13717,9103); no port left |
+| `r4_b0_q` (`cnt_bus_b` (old name)) | poly | 13415, y 9395-9413, going west | out | R4's bit 0, onto `mrach`'s row (run 2, piece `cb`) |
+| `r7_b0_q` (`cnt_bus_c` (old name)) | poly | 13415, y 9438-9457, going west | out | R7's bit 0, onto `mrach`'s row (run 2, piece `cc`) |
 | `vss` | metal | x 13393, 13783, 14174, .., 16125 (8) at y 8040 going north; x 16516, 16906 at y 9540 going north | - | rails. x 13393 turns east at its foot (y 9230-9278) into the head of the lower piece of x 13783 (run 2, piece `sup`); the upper piece of x 13783 ends at y 9100 |
 | `vcc` | metal | x 13600, 13990, .., 15942 (7) at y 8040 going north; x 16332, 16723 at y 9540 going north | - | rails. x 13600 runs on to y 9234 and east into x 13990 (run 2, piece `sup`) |
 
@@ -425,4 +425,4 @@ Nothing known undrawn in the region. `trace/rdp2.txt` has one uncertain item, th
 - "Inherited from `rdp3`'s cells: AMB-7 (T7's diffusion, `?D`)": firm at all 45 copies (`rdp1` run 2, `tools/rdp1_t7.py`; `trace/rdp2.txt`, a21e60fe). The VSS land at
   (16121,8171) is read and firm (3cd1307b).
 - Not done, "x 16160-16950, y 8100-9440: vertical metal lines right of the upper array": all drawn (`r3d`, `bust`, `rdp1`).
-- New here: the drivers of `cnt_bus_b` and `cnt_bus_c` (row `rdp2` (continue)); R77, R78.
+- New here: the drivers of `r4_b0_q` and `r7_b0_q` (row `rdp2` (continue)); R77, R78.

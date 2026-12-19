@@ -139,7 +139,7 @@ N M 10570,11800 vcc
 P 7600,12874 x10705 w=22           # rst: gates the pull-down of n in every slice
 P 7600,12962 x10600 w=22           # ld: latch strobe, loops round each latch's input contact
 N P 7610,12874 cdp4_rst
-N P 7610,12962 cdp4_ld
+N P 7610,12962 bc1_ld_a
 
 # --- top of row C: n's contact and its pull-down to the next slice's VSS rail; the
 # three per-slice metal tracks on their way down

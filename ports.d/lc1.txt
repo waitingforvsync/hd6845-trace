@@ -22,7 +22,7 @@ vss         M  4928-4980,8067   -    rail 2, runs on south
 lc1_w7170   M  5031-5047,8067   in   thin metal T1: gate 2's input, from the south (edge lines x 5028, x 5050)
 rst_n   M  5073-5093,8067   out  metal M_c2: NOT rst, runs on south
 lc1_w7990   P  5072-5092,8067   out  poly under M_c2 (no contact): NOT rst_c, to the ninth gate of the column (lc2)
-lc3_w9299   M  5423-5437,8067   ?    run 3, piece C: lc2's row 4 metal, north by x 5387 and east along y 7434 to the end pad (5537,7432) of the row y 7431; driven from beyond busl's east end (the net has only gates here and in lc2/lc3)
+r10_b5_q   M  5423-5437,8067   ?    run 3, piece C: lc2's row 4 metal, north by x 5387 and east along y 7434 to the end pad (5537,7432) of the row y 7431; driven from beyond busl's east end (the net has only gates here and in lc2/lc3)
 rst_c   M  5466-5486,8067   out  gate 7's output, south; followed to y 8262
 vcc         M  5840-5892,8067   -    cluster E's VCC rail, runs on south
 lc1_w7928   M  5918-5932,8067   in   thin metal from the pad (5929,7929): from latch D's lower unit in lc2 (believed its output plate, pad about (5934,8133))
@@ -34,7 +34,7 @@ lc1_w7780   M  6287-6307,8067   out  gate E1's output, south from the pad (6296,
 
 # East side (x 6450)
 rst   P  6450,7379-7397   out  gate 3's output on a long poly row; seen to x 6710
-lc3_w9299   P  6450,7421-7441   in   run 3, piece C: the row y 7431 from the pad (5537,7432), onto busl's piece qb (lc3_w9299, its port at the same place): one net
+r10_b5_q   P  6450,7421-7441   in   run 3, piece C: the row y 7431 from the pad (5537,7432), onto busl's piece qb (r10_b5_q, its port at the same place): one net
 lc1_w7780   P  6450,7772-7788   out  gate E1's output row; seen to x 6710
 
 # Drawn ends inside the strip (the wires go on; not traced yet)

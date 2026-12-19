@@ -113,10 +113,10 @@ that block's 5-bit comparator:
 
 | Unit of | Pad | Channel pad | Channel line | Net |
 |---|---|---|---|---|
-| `ras_o0` | 7836,4808 | 7707,5935 | 6000 | `cdp2_trk_s7` |
-| `ras_o1` | 7836,4945 | 7660,5890 | 5956 | `cdp2_trk_s6` |
-| `ras_o2` | 7836,5172 | 7705,5848 | 5913 | `cdp2_trk_s5` |
-| `ras_o3` | 7836,5300 | 7660,5800 | 5870 | `cdp2_trk_s4` |
+| `ras_o0` | 7836,4808 | 7707,5935 | 6000 | `rax_o0` |
+| `ras_o1` | 7836,4945 | 7660,5890 | 5956 | `rax_o1` |
+| `ras_o2` | 7836,5172 | 7705,5848 | 5913 | `rax_o2` |
+| `ras_o3` | 7836,5300 | 7660,5800 | 5870 | `rax_o3` |
 | `ras_o4` | 7832,5437 | 7705,5758 | 5826 | `rax_o4` (in `cdp2`, slice s3 is wired differently: its notes) |
 
 So the comparator of the central datapath's rows B (against the register of row C) is
@@ -127,7 +127,7 @@ traced.** `cdp2`'s own reading needs the tracks to carry the complement of the v
 
 ### The mistake in the first version of this section
 
-The first version (commits a313716, d96baf3) said "`cdp2_trk_s7` is `ras_o3`". Wrong.
+The first version (commits a313716, d96baf3) said "`rax_o0` is `ras_o3`". Wrong.
 The line from the pad (7836,4808) comes down the staircase, runs **west along y 5264 on
 top of `ras_o3`'s poly** and turns south at x 7620; that corner stops 19 px short of
 `ras_o3`'s pad (7577,5262). I read the bright metal east of the pad's ring, on a 3x

@@ -100,7 +100,7 @@ datapath, which compares it with R4 and R6: the character-row counter.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- "Bus line A" and "bus line B" are right as names of tracks east of the rail; the nets are `cnt_bus_b` (y 9406) and `cnt_bus_c` (y 9447)
+- "Bus line A" and "bus line B" are right as names of tracks east of the rail; the nets are `r4_b0_q` (y 9406) and `r7_b0_q` (y 9447)
   (`mra` run 12). The channel's rows under the rails are to be re-read for such steps (R74). The poly at each row's (13038-13062, y
   9955-9977) is a stub of `mra`'s `_q_buf`, as read here; measured at every copy (`mra` run 11).
 

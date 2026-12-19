@@ -46,8 +46,8 @@ Current to run 13 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Stat
   AMB-074: two readings with the same nets). No other load of this build exists on the die and no copy of the
   corner lies in the open: these photos do not settle it.
 - **In the channel between r3 and r4 the bus lines B and C each step up one track under the vss rail** ("Run 12",
-  U): `cnt_bus_b` (alias `cnt_bus_a` (old name)) and `cnt_bus_c` have gates and no driver in the extraction; track C east of
-  the rail is `ck_a`'s strap to the rail of rows r0-r3; `tc1_o4280` = NOT `cnt_bus_c`.
+  U): `r4_b0_q` (alias `cnt_bus_a` (old name)) and `r7_b0_q` have gates and no driver in the extraction; track C east of
+  the rail is `ck_a`'s strap to the rail of rows r0-r3; `tc1_o4280` = NOT `r7_b0_q`.
 - **All three pieces of the thin line outside rows r4-r10 float** (runs 7 and 12).
 - **All three counters have a carry-in of 1** (`rc_ci`, `hc_ci`: run 8; `hsw_ci` (old name) is `rc_ci`: run 9). Each increments
   on every pulse of its own master clock on which its L3 is low (not simulated).
@@ -225,20 +225,20 @@ west on track C turns north and is line B east of it. The evidence, piece by pie
 
 **What follows** (extracted; `tools/sameconn.py 3d71dae8`, every trace file: ten differences, all of these):
 
-- `cnt_bus_b` (the line `wl`'s metal mD brings to track B at (11655,9228); in the west the thin metal x 6817 of
-  `tc1`, `tc1_o2950` = NOT `cnt_bus_b`) runs on east on track A: it is one net with `cnt_bus_a` (old name)
-  (`@alias cnt_bus_b cnt_bus_a` (old name)), which `mrach` draws on to (13425,9406).
+- `r4_b0_q` (the line `wl`'s metal mD brings to track B at (11655,9228); in the west the thin metal x 6817 of
+  `tc1`, `tc1_o2950` = NOT `r4_b0_q`) runs on east on track A: it is one net with `cnt_bus_a` (old name)
+  (`@alias r4_b0_q cnt_bus_a` (old name)), which `mrach` draws on to (13425,9406).
 - The line `wl`'s metal mC brings to track C at (11608,9272) is **not `ck_a`**. It runs on east on track B, which
-  `mrach` draws on to (13425,9447). New name `cnt_bus_c`. In the west it is `bw`'s line to the pad (7419,7387),
-  `busl`'s piece ya, `tc2`'s and `tcw`'s pieces and the gate of `tc1`'s inverter: `tc1_o4280` = NOT `cnt_bus_c`
-  (it read NOT `ck_a` since the refresh of 2026-11-24). Six labels `ck_a` on that net are changed to `cnt_bus_c`
+  `mrach` draws on to (13425,9447). New name `r7_b0_q`. In the west it is `bw`'s line to the pad (7419,7387),
+  `busl`'s piece ya, `tc2`'s and `tcw`'s pieces and the gate of `tc1`'s inverter: `tc1_o4280` = NOT `r7_b0_q`
+  (it read NOT `ck_a` since the refresh of 2026-11-24). Six labels `ck_a` on that net are changed to `r7_b0_q`
   in `trace/busl.txt` (2), `trace/tcw.txt`, `trace/tc2.txt` (2) and `trace/tc1.txt`, as a commit of their own
   (b474ec44): with the old labels the full extraction warns that `ck_a` is on two unconnected nets.
 - Track C east of the rail is a strap 270 px long: `ck_a` comes up the thin line's piece of rows r4-r10 from the
   cross-under below r10, through the contact (12784,9275), along the strap, through the contact (13021,9276) onto
   the north piece of the rail x 13025: the slave clock of `hsw`. That is as it was; only the line to the west is
   no longer on it.
-- Both `cnt_bus_b` and `cnt_bus_c` have gates and no driver in the extraction: their drivers are beyond `mrach`'s
+- Both `r4_b0_q` and `r7_b0_q` have gates and no driver in the extraction: their drivers are beyond `mrach`'s
   east ends (x 13425), in `ucz`'s and `rdp2`'s region.
 
 ### V. The thin line's piece of rows r0-r3 has no contact on bus line A
@@ -1484,7 +1484,7 @@ The table is `ports.d/mra.txt` line for line (brought into step in run 8, 2026-1
 listed nodes that are internal since the fourth run, is in the history). X,Y is where the drawn wire ends. `rc_ci`
 and `hc_ci` are no longer ports: their loads are drawn ("Run 8"); nor is `hsw_ci` (old name), which is `rc_ci` ("Run 9", L). The nineteen
 `_q_buf` rows (P, x 13050-13052, "east into the wiring channel") are gone since run 11: that poly is a stub which ends on
-field at x ~13062 in every row ("Run 11", R). Run 12 (2026-12-12): `cnt_bus_a` (old name)'s row is `cnt_bus_b`'s now and `cnt_bus_c` has two
+field at x ~13062 in every row ("Run 11", R). Run 12 (2026-12-12): `cnt_bus_a` (old name)'s row is `r4_b0_q`'s now and `r7_b0_q` has two
 new rows ("Run 12", U); two rails' north ends are added. Run 13 (2026-12-12): three rails' north ends are at the region's
 edge or where they leave it, and the feed's port is the trunk's ("Run 13", Y and Z).
 
@@ -1505,10 +1505,10 @@ edge or where they leave it, and the feed's port is the trunk's ("Run 13", Y and
 | `rc_l3` | M | 11640,12995-13015 | in | west end of the metal along y 13005; eof's piece rcl3 runs on west |
 | `ck_g6` | M | 12605-12619,16931 | in | foot of L3 below row r18 (run 10: drawn on its metal); eof's piece l3h lies on it from y 16832 and runs on to the pad (12634,16952) |
 | `ck_b` | M | 12517-12531,16931 | in | foot of L1 below row r18 (run 10: drawn on its metal): its diagonal lands on the ck_b metal of trunks (x 12514-12532, y 16900-16996) |
-| `cnt_bus_b` | P | 13050,9178-9196 | ? | track A east of the vss rail: the line that comes from the west on track B (run 12: it steps up one track under the rail x 12696-12744; cnt_bus_a (old name) is an alias); on east into the wiring channel, where mrach draws it to (13425,9406) |
-| `cnt_bus_b` | P | 11640,9222-9240 | ? | track B, west end as drawn: wl draws the contact (11655,9228) of its metal mD there |
-| `cnt_bus_c` | P | 11640,9266-9284 | ? | track C, west end as drawn: wl draws its pad and the contact (11608,9272) of its metal mC there. Not ck_a (run 12) |
-| `cnt_bus_c` | P | 13050,9222-9240 | ? | track B east of the vss rail: the line that comes from the west on track C (run 12: it steps up one track under the rail); on east into the wiring channel, where mrach draws it to (13425,9447) |
+| `r4_b0_q` | P | 13050,9178-9196 | ? | track A east of the vss rail: the line that comes from the west on track B (run 12: it steps up one track under the rail x 12696-12744; cnt_bus_a (old name) is an alias); on east into the wiring channel, where mrach draws it to (13425,9406) |
+| `r4_b0_q` | P | 11640,9222-9240 | ? | track B, west end as drawn: wl draws the contact (11655,9228) of its metal mD there |
+| `r7_b0_q` | P | 11640,9266-9284 | ? | track C, west end as drawn: wl draws its pad and the contact (11608,9272) of its metal mC there. Not ck_a (run 12) |
+| `r7_b0_q` | P | 13050,9222-9240 | ? | track B east of the vss rail: the line that comes from the west on track C (run 12: it steps up one track under the rail); on east into the wiring channel, where mrach draws it to (13425,9447) |
 | `rc_ck_s` | P | 11640,9310-9328 | in | bus line D: the row counter's slave clock, from the west |
 | `rc_ck_m` | P | 11640,9351-9369 | in | bus line E: the row counter's master clock, from the west |
 | `h_eq_r2` | P | 11640,9397-9413 | ? | bus line G, west end as drawn |
@@ -1928,9 +1928,9 @@ steps up to B's ("Run 12", U); the table's rows A, B and C are rewritten for tha
 
 | Line | y | West | East |
 |---|---|---|---|
-| A | 9178-9196 | starts under the vss rail at x 12693, on the leg x 12693-12710 up from B's track: it is the line of B's track west (`cnt_bus_b`) | wiring channel, leaves at (13420,9405) |
-| B | 9222-9240 | `wl`'s contact (11655,9228); ends under the vss rail at x 12710 on the leg up to A's track (`cnt_bus_b`) | from the leg x 12733-12750 up from C's track: the line of C's track west (`cnt_bus_c`); wiring channel, leaves at (13420,9447) |
-| C | 9266-9284 | runs on west of x 11640 to `wl`'s contact (11608,9272); ends under the vss rail's east edge at x 12750 on the leg up to B's track (`cnt_bus_c`) | a strap of its own from x 12767: contacts (12784,9275) and (13021,9276): `ck_a` |
+| A | 9178-9196 | starts under the vss rail at x 12693, on the leg x 12693-12710 up from B's track: it is the line of B's track west (`r4_b0_q`) | wiring channel, leaves at (13420,9405) |
+| B | 9222-9240 | `wl`'s contact (11655,9228); ends under the vss rail at x 12710 on the leg up to A's track (`r4_b0_q`) | from the leg x 12733-12750 up from C's track: the line of C's track west (`r7_b0_q`); wiring channel, leaves at (13420,9447) |
+| C | 9266-9284 | runs on west of x 11640 to `wl`'s contact (11608,9272); ends under the vss rail's east edge at x 12750 on the leg up to B's track (`r7_b0_q`) | a strap of its own from x 12767: contacts (12784,9275) and (13021,9276): `ck_a` |
 | D | 9310-9328 | contact at about (11656,9317) | contact (13021,9340): `rc_ck_s` |
 | E | 9351-9369 | runs on west of x 11640 | contact (12521,9360): `rc_ck_m` |
 | G/F | 9397-9413, stepping up at x 12650-12670 to 9373-9391 | (contact near x 11656?) | wiring channel, leaves at (13420,9707): the R2 match line `h_eq_r2` |
@@ -2331,7 +2331,7 @@ rails, the chain column's strip).
 
 - **Told to suspect**, north: the two poly legs under the vss rail and the gap in track B between them (could B run
   straight through, and A simply start there?); the gap in track C at x 12752-12764 (if C from the west reaches the
-  pad of (12784,9275), `cnt_bus_c` is `ck_a`); the missing contact at (12783,9178) against the real one 90 px south;
+  pad of (12784,9275), `r7_b0_q` is `ck_a`); the missing contact at (12783,9178) against the real one 90 px south;
   whether track A has poly west of x 12693; the contact (12889,7214) and the reset line's metal into r0; the break
   of the rail x 13025; whether D and F are straight where B and C step. South: line B's bottom run across the dark
   line at x ~11785; the cross-under's two contacts, its strip under the wide rail and the reset line, the "box south
@@ -2342,7 +2342,7 @@ rails, the chain column's strip).
   x ~12710 and ~12731 in chip 1's metal shot); no poly on track A from x 11640 to 12690; **x 12756-12764 on C's rows
   plain ground in both metal shots (117-138/112-133) and green in the clean shot, green at or above red in chip 1's
   other stripped shot, where A, B and D are poly in the same columns, the leg's east edge line unbroken past C's
-  rows: `cnt_bus_c` is not `ck_a`**; solid poly at (12783,9187) in both of chip 1's stripped shots against a hole at
+  rows: `r7_b0_q` is not `ck_a`**; solid poly at (12783,9187) in both of chip 1's stripped shots against a hole at
   (12784,9275), chip 2's green patch there also where the line passes over D and F; the rail's break (bare ground
   and open poly y 9293-9323 in three shots) and both its contacts; E's pad and contact, the step from G to F, D and
   F straight under the vss rail, all the rows straight under the other rails; the chain strip, line A, L1-L3, the
@@ -2432,9 +2432,9 @@ Round 13: no findings that change a connection.
 True after run 13 (2026-12-12). Nothing here can be taken further inside this package with the photos at hand: each
 item says what it waits for.
 
-1. **What drives `cnt_bus_b` and `cnt_bus_c`** ("Run 12", U): both have gates and no driver in the extraction. Their
-   east ends are `mrach`'s (`P 13030,9187 ... x13425` at y 9406 for `cnt_bus_b`, `P 13030,9231 ... x13425` at y 9447
-   for `cnt_bus_c`), not followed beyond x 13425: `ucz`'s and `rdp2`'s region. `wl` draws the west ends' contacts
+1. **What drives `r4_b0_q` and `r7_b0_q`** ("Run 12", U): both have gates and no driver in the extraction. Their
+   east ends are `mrach`'s (`P 13030,9187 ... x13425` at y 9406 for `r4_b0_q`, `P 13030,9231 ... x13425` at y 9447
+   for `r7_b0_q`), not followed beyond x 13425: `ucz`'s and `rdp2`'s region. `wl` draws the west ends' contacts
    (11655,9228) and (11608,9272); bus line D's contact at about (11656,9317) and G's west end are `wl`'s to draw.
 2. **Load 2's tie `?B 12306,10279:12324,10300`** (`_q_n`, and with it `_q_buf` and the selector's two inputs): the one
    `?` item in the file ("Run 6", F5; "Run 13", X; AMB-074). Both readings give the same nets. No other load of
@@ -2602,4 +2602,4 @@ Wiring channel, from the second run: seven vertical metal lines
 
 - The VCC trunk "not drawn beyond y 17100": drawn to the VCC band (`busb` run 1, 2026-12-17, piece `vt`).
 - "Run 8", where it says `wr_r12`'s `?M` stays: firm since `regs` run 7 (2026-12-19; AMB-040).
-- `cnt_bus_b` and `cnt_bus_c` are R4's and R7's bit 0 (`rdp2` run 2, 2026-12-19).
+- `r4_b0_q` and `r7_b0_q` are R4's and R7's bit 0 (`rdp2` run 2, 2026-12-19).

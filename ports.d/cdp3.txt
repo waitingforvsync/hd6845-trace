@@ -1,10 +1,10 @@
 # NAME        LAYER  X,Y              DIR  note
 db_b5    M      8457-8475,7556     in   the bit line of column c2 onto cdp2's bus-line metal: one net, renamed from cdp3's bl_c2 by the refresh of 2026-11-20
-db_b4    M      8848-8866,7556     in   the bit line of column c3 onto cdp2's bus-line metal (cdp2_c_s3_bus): one net (alias)
-db_b3    M      9239-9257,7556     in   the bit line of column c4 onto cdp2's bus-line metal (cdp2_c_s4_bus): one net (alias)
-db_b2    M      9629-9647,7556     in   the bit line of column c5 onto cdp2's bus-line metal (cdp2_c_s5_bus): one net (alias)
-db_b1    M      10019-10037,7556     in   the bit line of column c6 onto cdp2's bus-line metal (cdp2_c_s6_bus): one net (alias)
-db_b0    M      10410-10428,7556     in   the bit line of column c7 onto cdp2's bus-line metal (cdp2_c_s7_bus): one net (alias)
+db_b4    M      8848-8866,7556     in   the bit line of column c3 onto cdp2's bus-line metal (cdp2_c_s3_bus (old name)): one net (alias)
+db_b3    M      9239-9257,7556     in   the bit line of column c4 onto cdp2's bus-line metal (cdp2_c_s4_bus (old name)): one net (alias)
+db_b2    M      9629-9647,7556     in   the bit line of column c5 onto cdp2's bus-line metal (cdp2_c_s5_bus (old name)): one net (alias)
+db_b1    M      10019-10037,7556     in   the bit line of column c6 onto cdp2's bus-line metal (cdp2_c_s6_bus (old name)): one net (alias)
+db_b0    M      10410-10428,7556     in   the bit line of column c7 onto cdp2's bus-line metal (cdp2_c_s7_bus (old name)): one net (alias)
 clk_lc     M      6450,8292-8310   out  the staircase line from the clock inverter's pad (7400,8778) onto lc2's metal B (latch C's enable): one net
 ck_out        P      7475,8722-8745   in   the poly of eofw's corner pad (7446,8732): the gate of the clock inverter
 cur_eq_q_n    P      7592,8853-8875   out  the cursor match latch's output (active low): the row y 8864 from the pad (7834,8862), onto busl's row under the wide rail

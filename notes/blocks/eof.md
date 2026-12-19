@@ -172,7 +172,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   from `tc2`'s port to `cdp2`'s pad (8332,6954). `cdp2`'s thin metal from that pad runs through its row C's
   slice 1, where its cell contacts it to the slice's output (R10's bit 6), and on south to the pad of the R2
   match `h_eq_r2` (not drawn). **The two cannot both hold** (two driven outputs on one wire): Ambiguity 356. The
-  extraction now says `tc2_sr_s` = NOT `cdp2_a_c_s1_n2`; believed instead `tc2_sr_s` = `h_eq_r2`.
+  extraction now says `tc2_sr_s` = NOT `r10_b6_n2`; believed instead `tc2_sr_s` = `h_eq_r2`.
 - **Run 124** ("Run 124" under Logic; one wiring piece; item 2): the latch's clear line `hsw_eq_r3` is
   `hsw_eq_r3`, the sync width counter's match with R3 (firm): from the east end of `bust`'s line a poly column
   south into a buried contact on a neck of the match line's diffusion. (First read as a metal contact onto the
@@ -9137,7 +9137,7 @@ transistors, one uncertain item (the tab of the NOR's load tie).
 | the load's tie | buried-contact box, ring x 14550-14558 west, centre x 14562-14570, band x 14574-14582 east; y 3858-3868, 3872-3884, 3886-3898 | **the diffusion side is firm**: the box stands in the node's west part (plain diffusion west of it, x 14540-14548, and north of it, y 3850-3856: `px.py row 3878`, `col 14564 3846 3902 2 all`). **The poly side is not seen**: between the plate's west wing (poly from x 14584) and the box's centre (to x 14572) there are 10 px of flat dark in both metal shots (52-81; 45-69), with no plain ground and no room for a poly end with an outline of its own; that is what a box's ring looks like on any side (trap 17, trap 24). **The tab is drawn `?P`** (Ambiguity 296), as at the tie of `eof_w14845`'s load (Ambiguity 293), whose build this is, mirrored |
 | the rails | upper rail drawn x 14506-14840, lower rail x 14590-14804 | `tl5_tracks.py h 3752 14440 14850 --half 5`: no stretch of 25 px without metal in both chips (the longest 17 px, a contact ring); `h 3920 14560 14810 --half 4`: the longest 19 px, the load contact's ring. West of x 14505 the upper rail's lower edge steps up (no metal at y 3780, x 14440-14505): it is drawn from x 14506. (**Corrected 2026-12-05, run 94**: there is no step; the dark line y 3778-3781 is the VSS box's lower edge under the rail, with metal again y 3784-3790: `px.py col 14480 3736 3800 3`. The rail is drawn on west at full width.) Both labelled by structure, as in run 89 (Ambiguity 295) |
 
-**Piece `sela`: select A, `eof_w14566`.**
+**Piece `sela`: select A, `tc1_o4020`.**
 
 | Part | Where | How it was read |
 |---|---|---|
@@ -9164,7 +9164,7 @@ transistors, one uncertain item (the tab of the NOR's load tie).
 | Part | T2 (`t14415`) | T3 (`t14155`) | How it was read |
 |---|---|---|---|
 | box | x 14327-14520, y 3453-3517 | x 14066-14260, y 3453-3517 | `px.py row 3460 14306 14336`, `14506 14530`, `14050 14072`, `14248 14270 2 metal`; `px.py col 14360 3444 3524 3 metal` (edge lines y 3453 and y 3517, the gate's at y 3470 and y 3496) |
-| gate row | y 3473-3493 from a free west end x 14313 to the pad (14538,3484): `eof_w14566` | from a free west end x 14055 to the pad (14278,3485): `tc1_m7056` | `px.py row 3482 14296 14346 2` and `14036 14076 2 metal,acid`: the poly overhangs the box's west edge by about 12 px and ends on plain ground. W/L 193/20 and 194/20 |
+| gate row | y 3473-3493 from a free west end x 14313 to the pad (14538,3484): `tc1_o4020` | from a free west end x 14055 to the pad (14278,3485): `tc1_m7056` | `px.py row 3482 14296 14346 2` and `14036 14076 2 metal,acid`: the poly overhangs the box's west edge by about 12 px and ends on plain ground. W/L 193/20 and 194/20 |
 | north side | contact box x 14390-14432, y 3416-3457, contact (14413,3438) on the thin metal | box x 14173-14216, contact (14196,3438) | `px.py row 3424` across each box (tan in the clean shot between its edges), `col 14413 3398 3524 3`, `col 14193 3404 3524 3`: ring, metal, ring, the box one tan with the north band; holes in the clean shot under the metal at all three pads (`tl5_tracks.py h 3440 14100 14720`: x 14190 and 14215, 14408 and 14432, 14710) |
 | the thin metal `eof_w14708` | y 3434-3446, drawn on from run 89's end (x 14660) to x 14140 | | `tl5_tracks.py h 3440 14100 14720`: no stretch of 25 px without metal in both chips; the dark stretches are the three pads' rings and the two select columns' edges. **It runs on west: port at x 14140** |
 | south side | contact box x 14455-14498, y 3510-3551, contact (14477,3527): `eof_w14477` | box x 14132-14175, contact (14149,3527): `eof_w14149` | `px.py row 3530` across each box; `col 14472 3490 3562 3`, `col 14150 3514 3562 3 metal,acid,acid1b`. **Each box is one diffusion with the south band above it**, as T's is: `px.py col 14472`, `col 14757`, `col 14150 3494 3514 1 acid1b,acid,metal` are the same picture row for row (the review of run 89 read T's) |
@@ -9173,10 +9173,10 @@ transistors, one uncertain item (the tab of the NOR's load tie).
 
 **Result.** Extracted (`tools/netlist.py`):
 
-- **`eof_w14604` = NOR(`eof_w14566`, `tc1_m7056`)**: pull-downs t (14566,3742) and t (14653,3742), each W/L 261/20-21
+- **`eof_w14604` = NOR(`tc1_o4020`, `tc1_m7056`)**: pull-downs t (14566,3742) and t (14653,3742), each W/L 261/20-21
   (the gate wrapped round three sides), load t (14633,3886), W/L 70/37. **Marked**: `tools/unsure.py --equations
   eof_w14604` says DEPENDS, through the tab of the load's tie alone (without it: no load).
-- T: gate `eof_w14604`, `eof_w14708` <-> `eof_w14845`; **T2**, t (14424,3483), W/L 193/20: gate `eof_w14566`,
+- T: gate `eof_w14604`, `eof_w14708` <-> `eof_w14845`; **T2**, t (14424,3483), W/L 193/20: gate `tc1_o4020`,
   `eof_w14708` <-> `eof_w14477`; **T3**, t (14163,3483), W/L 194/20: gate `tc1_m7056`, `eof_w14708` <-> `eof_w14149`.
   No uncertain item on T2, T3 or the two select lines.
 - So, read from the equations and not simulated: **`eof_w14708` is a line onto which one of three signals is switched**:
@@ -9246,7 +9246,7 @@ selects come from.
 
 **Pieces `selaw` and `selbw`: the two selects from x 14230 west to pads west of the wide band.**
 
-| Part | Select A, `eof_w14566` | Select B, `tc1_m7056` | How it was read |
+| Part | Select A, `tc1_o4020` | Select B, `tc1_m7056` | How it was read |
 |---|---|---|---|
 | the thin metal | y 3327-3339 from x 14230 west to a pad (11696,3333), 2,530 px | y 3283-3296 west to a pad (11653,3289), 2,580 px | `px.py col 14000`, `13000`, `12400`, `11800 3274 3346 2 metal`; `tl5_tracks.py h 3333 11630 14235` and `h 3290 11630 14235`: no stretch of 25 px without metal in both chips; the stretches of 8-12 px are the edges of the two poly columns that cross under both metals (x 13202-13234, `eof_w14708`'s hop; x 12120-12151, another net's column south from the pad (12128,3245)), the end pads' rings, and on A one more, below. Under the metal the clean shot is field (pink) at every 4 px from x 11700 to x 14232 but for those two columns and three single specks (`px.py row 3333 11700 14232 4 acid1b,metal,metal1` and `row 3290`: every sample of the clean shot with red over 165, green under 138 and blue over 105 is field under metal; the others are the two columns, A's end pad, and single samples at x 13308 and x 13512 on A, x 13460-13464 on B) |
 | the other net's column, x 12128-12148 | no contact | no contact | `r91_c1.png` (4.5x): both metals keep their width over it, the clean shot is salmon without a hole under each (207-229/130-175 on A, 205-226/128-166 on B) |
@@ -9431,7 +9431,7 @@ run 92, the four joins; `tools/unsure.py --equations`: 1,172 of 1,502 firm).
   `tc2_sr_q_n`) is one side of `tc2`'s set/reset latch. With the pad cell (the pad is the inverse of its `_drv_in`):
   **the HSYNC pin carries `tc2_sr_q`** (read from the equations, not simulated). What sets and clears that latch is
   `tc2`'s to say; this package does not draw it.
-- **Select A is `tc1_o4020` = NOR(`tc1_g`, `tc1_x1`)** (FIRM; `@alias tc1_o4020 eof_w14566`), the wide driver of
+- **Select A is `tc1_o4020` = NOR(`tc1_g`, `tc1_x1`)** (FIRM; `@alias tc1_o4020 eof_w14566` (old name)), the wide driver of
   `tc1`'s column. **Select B is `tc1_m7056`** (`@alias tc1_m7056 eof_w14652` (old name)), which `trace/tc1.txt` aliases to
   `tc1_o3740` = NOR(`r8_b0_q_n`, `tc1_x1`) across an uncertain metal of its own (`tc1`'s Ambiguity 20, join J6;
   DEPENDS). So `eof_w14604` = NOR(`tc1_o3740`, `tc1_o4020`) (DEPENDS: J6 and the NOR's own tie, Ambiguity 296), and
@@ -9441,7 +9441,7 @@ run 92, the four joins; `tools/unsure.py --equations`: 1,172 of 1,502 firm).
 - **`tr1_w12090` = NOT `c4l_l3`** (DEPENDS: gate B's own load tie, `tr1`'s): the input of `tr1`'s gate B,
   the wire `tr1` called w12135, is the 4-bit counter's line L3 (an `@alias` line until the refresh of 2026-12-10). Where `tr1_w12090` goes (a pad
   (12087,3548) on the track y 3550, the reviewer of `cdp4`, 2.3x only) is not followed.
-- The names `tc1_ns3`, `eof_w14566`, `tc1_m7056`, the wire `tr1` called w12135 stay in the trace as aliases; the renames are
+- The names `tc1_ns3`, `tc1_o4020`, `tc1_m7056`, the wire `tr1` called w12135 stay in the trace as aliases; the renames are
   proposed in the handoff (the coordinator's refresh).
 
 ### Run 94: the VSYNC switch's two other inputs are inverters on a node of `tr1`'s cells 3 and 4 (pieces `inv14149`, `inv14477`, `in14300`, `in14430`)
@@ -9805,7 +9805,7 @@ is the column `xfield.py` found at x 8901; the four slices east of it have their
 9724, 10114, 10503, and this one has none at x 8942). By the reviewer's views (`review-119/b1.png`-`b3.png`) the cell's track b ends at y ~6340 and the track south
 of y 6398 is reached from the metal x 8894-8908 by a jog on y 6386-6398; that metal is in no trace file. Nothing
 of this package changes (the crossing has no contact at either place); for `cdp2` it may change what
-`cdp2_trk_s3` is joined to: in the handoff, not edited here.
+`rax_o4` is joined to: in the handoff, not edited here.
 
 **Piece `c6186`: `tc2`'s metal west of its port, two pads and the row between** (views `w1`, `p1`, `p2` (5x, three
 shots); overlays `o2`, `o3`).
@@ -11285,10 +11285,10 @@ the east one ends on a pad with a contact at (8838,15822), believed `bc1_dec10_n
 
 2026-12-07 13:57 -0600 (Matt Godbolt's session, Claude Fable 5.2). One wiring piece, no transistor. Full
 extraction: 2,498 nets, 5,089 transistors, 0 errors, 0 warnings. `tools/sameconn.py 0b99cd50` (every file):
-`tc2_sr_s` and `cdp2_a_c_s1_q` become one net; nothing else differs.
+`tc2_sr_s` and `r10_b6_q` become one net; nothing else differs.
 
-**Merged equation, changed**: `cdp2`'s `cdp2_a_c_s1_q` = NOT `cdp2_a_c_s1_n2` (firm) now reads `tc2_sr_s` = NOT
-`cdp2_a_c_s1_n2` and is no longer firm (the net now holds `cdp2`'s `?M` stretches of the thin metal x 8336 and
+**Merged equation, changed**: `cdp2`'s `r10_b6_q` = NOT `r10_b6_n2` (firm) now reads `tc2_sr_s` = NOT
+`r10_b6_n2` and is no longer firm (the net now holds `cdp2`'s `?M` stretches of the thin metal x 8336 and
 `tc2`'s `?` poly). `tc2_sr_q_n` = NOT((`ck_out` AND `tc2_sr_s`) OR `tc2_sr_q`) is unchanged.
 
 | Piece | What | What decides it |
@@ -11299,7 +11299,7 @@ extraction: 2,498 nets, 5,089 transistors, 0 errors, 0 warnings. `tools/sameconn
 (8332,6954) south (M 8336,6954 y7100, two `?M` stretches, M 8338,7395 y7565) into track c of its row C's
 slice 1 (cell `cdp2_lat`, instance `c_s1`: the track at x 8338, y 7560-7814), and the cell has a long contact of
 track c on the slice's output (C 9508,6222 s=14x40, here (8337,7698)). So the extraction joins `tc2_sr_s` to
-`cdp2_a_c_s1_q`, the output of R10's bit 6 (`@alias tc2_sr_s cdp2_a_c_s1_q`).
+`r10_b6_q`, the output of R10's bit 6 (`@alias tc2_sr_s r10_b6_q`).
 
 The same metal does not stop at the cell's foot: `follow.py 8337 7740 S --gap 20` runs 302 px to (8336,8022);
 `tl5_tracks.py v 8337 7745 7985` has no fail of 20 px (nine dark bars of 8-12 px, the edges of the poly lines beneath: four of channel 3's between y 7814 and 7990,
@@ -12362,7 +12362,7 @@ rails' west ends at x 14836 and x 14800 (drawn on west, below).
 | `vss` | M | (12330, 3742-3790) | - | the row's upper rail, drawn x 12296-14924 in parts (a notch from its top at x 13713-13732 with a link y 3781-3792 under it, the same at x 13236-13255, run 100, and at x 12759-12777, run 102): since run 102 it lies on `tr1`'s rail (`M 12195,3766 x12330 w=38`), which runs on west |
 | `vcc` | M | (12330, 3916-3964) | - | the row's lower rail, drawn x 12325-14925: since run 102 it lies on `tr1`'s rail (`M 12195,3942 x12330 w=44`), which runs on west |
 | `tc1_ns3` | M | (8345-8350, 2727) | in | run 93, piece `ns3e`: from `tc1`'s bus metal y 2727 (`M 8350,2727 x8184 ...`; `tc1`'s port (8350, 2720-2734)); the driver is `cdp2`'s inverter (`tc1_ns3` = NOT `tc2_sr_q`). No port at (11040, 2718-2732) (`eof_w11065` (old name)) since run 93: the line is drawn. No ports at (11735, 2327-2343) (`eof_w14708`) and (11735, 2284-2299) (`vsync_drv_in`) since run 92 |
-| `tc1_o4020` | M | (8345-8350, 2641) | in | run 93, piece `o4020e`: from `tc1`'s bus metal y 2641 (`M 7888,2641 x8350`; `tc1`'s port (8350, 2634-2648)); the driver is `tc1`'s NOR. No port at (11212, 3326-3340) (`eof_w14566`) since run 93 |
+| `tc1_o4020` | M | (8345-8350, 2641) | in | run 93, piece `o4020e`: from `tc1`'s bus metal y 2641 (`M 7888,2641 x8350`; `tc1`'s port (8350, 2634-2648)); the driver is `tc1`'s NOR. No port at (11212, 3326-3340) (`eof_w14566` (old name)) since run 93 |
 | `tc1_m7056` | M | (8345-8350, 2597) | in | run 93, piece `m7056e`: from `tc1`'s bus metal y 2597 (`M 7850,2597 x8350`; `tc1`'s port (8350, 2591-2604)); `tc1_o3740` if `tc1`'s join J6 holds. No port at (11192-11206, 3262) (`eof_w14652` (old name)) since run 93 |
 | `c4l_l3` | M | (8345-8350, 2554) | in | run 93, piece `c4l3e`: from `tc1`'s bus metal y 2554 (`M 7894,2553 x8350`; `tc1`'s port (8350, 2546-2560)); the driver is `tl4`'s strong inverter |
 | `c4l_l3` | P | (12126-12146, 3650) | out | run 93, piece `c4l3s`: the poly column's south end, on `tr1`'s port `c4l_l3` (P 12124-12146, 3650): the input of `tr1`'s gate B |
@@ -15372,7 +15372,7 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
    The box's west ring (x 14550-14558), which no poly enters, is as wide. So the poly is not seen entering (traps 17
    and 24), and the tab is `?P 14566,3870:14587,3892`; the box and the diffusion in it are firm. It is the build of
    Ambiguity 293 mirrored (there the dark has a lighter stripe; here it is flat). The other reading, a plate tied
-   to nothing, is not a circuit. With the tab `eof_w14604` = NOR(`eof_w14566`, `tc1_m7056`); without it the gate
+   to nothing, is not a circuit. With the tab `eof_w14604` = NOR(`tc1_o4020`, `tc1_m7056`); without it the gate
    has no load.
 297. **The pad (14236,3549) of T3's south metal and the column beside it are drawn as one poly** (run 90): the pad's
    poly (salmon to x 14251 in the clean shot) and the head of the column x 14253-14267 (y 3538 on south) are
@@ -21205,7 +21205,7 @@ lines 8340-11270 x 2530-2750, their legs 11130-11270 x 2530-3345, and `c4l_l3`'s
 (12136,3652); 2026-12-05 06:41 to 06:56 UTC; one fresh reviewer agent on Claude Fable 5.2, commit 93c89a94;
 27 images, `cache/scratch/eof/review-110/`).** Told the claims piece by piece (each line's metal from x 8345, its
 six hop pads and three rows, its corner, leg and end pad; the joins `tc1_ns3` with `eof_w11065` (old name), `tc1_o4020` with
-`eof_w14566`, `tc1_m7056` with `eof_w14652` (old name), `c4l_l3` with the wire `tr1` called w12135; the row under the band, the two pads, the
+`tc1_o4020`, `tc1_m7056` with `eof_w14652` (old name), `c4l_l3` with the wire `tr1` called w12135; the row under the band, the two pads, the
 thin metal, the column and its seven crossings) and to look hardest at: every hop for a track step under the rail
 or between the staggered pads; the flank hit at x 9976-9989; the pads (11198,3289) and (11240,3244) against the
 legs from the north (bare ground between? another metal?); the corner (11155,3333), an L or a T; the candidate
@@ -22763,7 +22763,7 @@ ground south and no poly west; the row with poly colour in every open stretch an
 ground on both flanks; no contact under any metal (both chip-1 stripped shots solid poly under each; the notch
 without a bright centre; the chip-1 spot a blemish, chip 2 bright there); the thin metal x 8283-8297 passes over
 without ring or hole and stops 10 px short of the east pad; the pad (8332,6954) has a contact;
-`sameconn.py 0b99cd50` shows only the join of `tc2_sr_s` and `cdp2_a_c_s1_q`. Reading A: the metal continuous
+`sameconn.py 0b99cd50` shows only the join of `tc2_sr_s` and `r10_b6_q`. Reading A: the metal continuous
 from y 7780 to the pad (8340,8010), no hole, pad or arm; the pad with a contact; no metal leaves it south.
 Reading B: slice 1 not distinguishable from the other six in any of the five shots. Not checked: `cdp2`'s thin
 metal x 8336 between y 6975 and 7730 (its `?M` stretches), and whether the long contact is real in any slice.
@@ -24200,7 +24200,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   to x 7470: `n_q5.png`, 3.1x). **The track x 7359** (the one that ends south on its own pad (7358,8662),
   beside U1's wires) has its north end at y 7447, over this poly's corner (7362,7470): whether there is a
   contact was not read (`n_q4.png`, 5.5x, four shots: a bright patch x 7353-7372, y 7450-7490, no clear
-  ring). South of y 9540 the line is one of `lc3`'s `lc3_e9756` / `lc2_w9125` (not checked).
+  ring). South of y 9540 the line is one of `lc3`'s `r10_b6_q` / `lc2_w9125` (not checked).
 - **The driver of the ripple counter's clock `lc3_w9947`: found** (run 15, piece `ck6`: the inverter U),
   **the latch behind it traced** (run 16, piece `vw`: the units V and W) **and two of the latch's three inputs
   followed to their sources** (run 17: `eof_w15172` = NOR(`bc2_w14955`, `bc2_w15000`), piece `in172`;
@@ -24388,7 +24388,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
 
 - Among the things "still undrawn" beside the northern part's pieces (runs 10-14): "the poly x 6492
   (`ck_a`'s)" and "the pad (6535,6715)" are drawn (`busl` run 18, pieces `ya`, `yb`). The pad belongs to a
-  second poly, x 6539 (`cnt_bus_b`'s, which is `cnt_bus_b`), not to the poly x 6492 (which is `ck_a`).
+  second poly, x 6539 (`r4_b0_q`'s, which is `r4_b0_q`), not to the poly x 6492 (which is `ck_a`).
 - The selector's labels `eof_mxn_s8` .. `s13` are on the nets `cdp3_cw_c7` .. `c2` (row C's west outputs; `busl`
   run 18, piece `w6`): the sources believed in run 43 are found. The labels stay as the cell's own.
 

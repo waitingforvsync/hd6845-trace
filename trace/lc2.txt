@@ -306,7 +306,7 @@ P 6258,8742 y8758 x6285 6450,8923 w=20      # east along y 8750-8768 to x 6285, 
 # The gate column south of latch B (x 5545-5848, y 8880-9256): two gates on one column of diffusion under the VSS
 # rail, crossed by five poly rows from the west (redrawn after review round 5).
 #   lc2_w8907 = NOT lc1_w7170                                              (row 1; drain A, upper load; the output leaves by the row y 8898-8915. NOT latch B's data: eof run 79)
-#   lc2_w9125 = NOT( lc2_w9034 AND lc2_w9079  OR  lc3_w9299 AND lc2_w9210 )   (node D, lower load: rows 2-5)
+#   lc2_w9125 = NOT( lc2_w9034 AND lc2_w9079  OR  r10_b5_q AND lc2_w9210 )   (node D, lower load: rows 2-5)
 # Under the rail (railprof.py 5662 5702 8880 9240 and 9195 9320): drain A y 8913-8936 | row 1 | node B (VSS: one
 # long contact under the rail) | row 2 | node C | row 3 | node D (no contact: the lower load's node) | row 4 |
 # node E | row 5 | node F (VSS: on south to the contact (5680,9264) of lc3's upper inverter). Nodes C and E are the
@@ -374,7 +374,7 @@ P 5545,9156:5770,9176                       # row 4, with a pad in the run of th
 P 5545,9151:5578,9182
 C 5560,9166
 M 5559,9100 y9256 w=18
-N P 5600,9166 lc3_w9299
+N P 5600,9166 r10_b5_q
 P 5545,9200:5768,9220                       # row 5
 N P 5560,9210 lc2_w9210
 # -- node D (y 9092-9156): no contact on it (the rail is plain bright over it in both chips: review round 5); its
@@ -428,7 +428,7 @@ P 5797,9143:5831,9152
 # ====================================================================
 # The staircase of metals west of latch B: three lines (wiring only). A bundle of metals comes from the north-west
 # and steps east at right angles; views b1_m.png (1.1x), b2_m.png (3x); tl5_tracks.py v/h on every leg (survey.md).
-# row 4's metal (lc3_w9299): from lc1 at x 5422-5438, east along y 8295-8311 to x 5475 (26 px of bare ground below
+# row 4's metal (r10_b5_q): from lc1 at x 5422-5438, east along y 8295-8311 to x 5475 (26 px of bare ground below
 # latch B's clear pad), south, east along y 8377-8393 to x 5518 (below the Na pad), south, east along y 8777-8793 to
 # x 5560, south to the pad of gate row 4 and on (drawn above)
 M 5430,8067 y8303 x5475 y8385 x5518 y8785 x5560 y9100 w=16

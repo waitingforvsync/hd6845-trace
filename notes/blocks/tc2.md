@@ -28,7 +28,7 @@ and its sweep of the whole region the Not done list says exactly what is left.
 
 - `ras_o0_alt2` from the end of `ras`'s metal (6928,4786) on the row y 4786 to the pad
   (6447,4786) and west in metal past x 6400.
-- `cnt_bus_b` from `tc1`'s foot (6797,4372) south to the pad (6796,4829), the row y 4829, the
+- `r4_b0_q` from `tc1`'s foot (6797,4372) south to the pad (6796,4829), the row y 4829, the
   pad (6492,4828), a metal through the nest west of the XOR cells to the pad (6533,6152), and
   a poly south past y 6400.
 
@@ -149,7 +149,7 @@ Not done: see the end.
 | x 6600-7050, y 5020-5275 | two inverters (`tc1_g`, `tc1_i`) | `fld` |
 | x 6708-6840, y 5235-5405; x 6795-6840, y 5690-5760; x 6881-7014, y 5290-5440 | the supply metal between the inverters' rails and the XOR cells' rails | **piece 16** |
 | x 6580-7030, y 5410-6100 | two copies of the comparator's XOR cell | `fld` |
-| x 6400-6580, y 5350-6170 | a nest of metals turning from south to east; field pockets between them (clean shot khaki, chip-2 stripped shot red minus green 2-7: `tools/px.py pt` at (6490,5420)); each ends on a pad with a poly going south | `fld`'s metal of `fld_y_b`; **`cnt_bus_b`'s metal: piece 2; `ck_a`, `lc3_w9947`: piece 5; the fourth pad (6404,6107), `r8_b5_q`: piece 14** |
+| x 6400-6580, y 5350-6170 | a nest of metals turning from south to east; field pockets between them (clean shot khaki, chip-2 stripped shot red minus green 2-7: `tools/px.py pt` at (6490,5420)); each ends on a pad with a poly going south | `fld`'s metal of `fld_y_b`; **`r4_b0_q`'s metal: piece 2; `ck_a`, `lc3_w9947`: piece 5; the fourth pad (6404,6107), `r8_b5_q`: piece 14** |
 | x 7150-7420, y 4880-6000 | row address selector | `ras` |
 | x 7430-7900, y 4500-6100 | nest of metals between the selector and its units | `ras`, `rde` |
 | x 7860-8110, y 4700-5470 | five units, one per selector output | `rax` (pull-downs only) |
@@ -280,13 +280,13 @@ extended (no two existing names met). `fld_b_in` gained a gate. The rail joins `
 | Net | From | Path | To |
 |---|---|---|---|
 | `ras_o0_alt2` | the end of `ras`'s metal at (6922,4787) (its notes: "end not looked at") | contact (6928,4786) on a pad; poly row y 4778-4794 west; pad (6447,4786); metal y 4778-4798 west | the region's edge (6400,4788); the follower goes on west to x 6061, south, end (6059,4876): not looked at |
-| `cnt_bus_b` | `tc1`'s foot (6788-6826, y 4366-4380) | metal x 6789-6805 south; pad (6796,4829); poly row y 4821-4837 west; pad (6492,4828); metal west along y 4834 to x 6364, south to y 5525, east to x 6494, south to y 5902, east to x 6536, south; pad (6533,6152); poly x 6524-6544 south | the region's edge (6534,6400), going on south under the supply metals |
+| `r4_b0_q` | `tc1`'s foot (6788-6826, y 4366-4380) | metal x 6789-6805 south; pad (6796,4829); poly row y 4821-4837 west; pad (6492,4828); metal west along y 4834 to x 6364, south to y 5525, east to x 6494, south to y 5902, east to x 6536, south; pad (6533,6152); poly x 6524-6544 south | the region's edge (6534,6400), going on south under the supply metals |
 
-The stretch of `cnt_bus_b`'s metal along x 6364 (y 4834-5525) lies 36 px west of this
+The stretch of `r4_b0_q`'s metal along x 6364 (y 4834-5525) lies 36 px west of this
 package's region; it is drawn here so that the line is one piece.
 
-Joins between named nets: none new (each line only carried on). `cnt_bus_b` is the gate of
-`tc1`'s cell D (`tc1_o2950` = NOT `cnt_bus_b`), so the line is driven from its south end.
+Joins between named nets: none new (each line only carried on). `r4_b0_q` is the gate of
+`tc1`'s cell D (`tc1_o2950` = NOT `r4_b0_q`), so the line is driven from its south end.
 
 ### Self-check: ends
 
@@ -297,7 +297,7 @@ Joins between named nets: none new (each line only carried on). `cnt_bus_b` is t
 | the wide metal x 6685-6758 over the row y 4829: it widens east by 18 px at y 4822 | `foot1.png`, `foot2.png` (4.8x, four shots), `textmap.py 6730 4805 6790 4850` | no contact: the metal is whole and bright over the row in both chips, the row keeps its width, no green hole |
 | `tc1`'s foot and the metal south of it | `m6817.png` (4.6x, both metal shots and the clean shot), `textmap.py 6770 4405 6825 4470`, `tc2_runs.py col 6793 4380 4815` | the metal leaves the foot south at x 6789-6805; over `ck_a`'s row (y 4438) it is whole in both chips with bars only at the row's edges and no hole in the clean shot: no contact. Chip 2: no dark run over 21 px; chip 1 has one of 36 px at y 4421-4456, which the text map resolves into the row's two edges |
 | metal west of (6447,4786) | `pads2.png`, `tc2_runs.py row 4786 6400 6432` | on to x 6400 (bars of 9-10 px at the vertical poly x 6400-6420's edges) |
-| the five corners of `cnt_bus_b`'s metal: (6364,4834), (6364,5525), (6494,5525), (6494,5902), (6536,5902) | `corners_metal.png`, `corners_acid1b.png` (4x) | plain corners, no pad, ring or hole at any; the pad (6400,4870) beside the first is `fld`'s (`fld_y_b`) |
+| the five corners of `r4_b0_q`'s metal: (6364,4834), (6364,5525), (6494,5525), (6494,5902), (6536,5902) | `corners_metal.png`, `corners_acid1b.png` (4x) | plain corners, no pad, ring or hole at any; the pad (6400,4870) beside the first is `fld`'s (`fld_y_b`) |
 | the straight stretches between them | `tc2_runs.py col 6364 4845 5515`, `col 6494 5538 5890`, `col 6535 5912 6135`, `row 4834 6375 6475`, `row 5525 6378 6482`; `ov_r2.png` (0.9x overlay) | no dark run over 19 px in either chip |
 | follower's contact candidate (6493,5615) and a blob at (6480,5925) in the clean shot | `blobs_acid.png`, `blobs_m1.png` (4x) | residue on chip 1's stripped die: nothing in chip 2's stripped shot, chip 1's metal whole |
 | pad (6533,6152) | `r2end.png` (4.2x metal, clean) | contact; the metal ends on it; the poly leaves south. The pad (6485,6110) beside it is another net's (not drawn) |
@@ -509,7 +509,7 @@ Self-check (ends, each with what lies beyond):
 
 | End | Seen | Result |
 |---|---|---|
-| pads (6490,6108), (6447,6150) | `g2_pad6485.png` (4.6x, four shots) | each: ring and bright centre in both metal shots, a green hole in the pad in the clean shot; the metal arrives from the north and ends on the pad, the poly leaves south. Field between the three pads of the nest ((6533,6152) is `cnt_bus_b`'s) |
+| pads (6490,6108), (6447,6150) | `g2_pad6485.png` (4.6x, four shots) | each: ring and bright centre in both metal shots, a green hole in the pad in the clean shot; the metal arrives from the north and ends on the pad, the poly leaves south. Field between the three pads of the nest ((6533,6152) is `r4_b0_q`'s) |
 | corners (6490,5938), (6448,5938), (6447,5981), (6406,5981) | `g2_nest1.png` (4.4x, chip-2 metal and clean) | plain corners over field, no pad, ring or hole |
 | corners (6448,5567), (6406,5611) and both exits at x 6400 | `g2_nest2.png` (4.4x) | plain corners; both metals go on west of x 6400. A speck on `ck_a`'s metal at (6430,5571) in chip 2's metal shot only (the clean shot is plain field there) |
 | the straight stretches | `ov_g2_nest.png` (1.9x overlay, metal and clean), `follow.py 6489 6070 N`, `6449 6100 N` | field under them throughout; **read below 4x** |
@@ -932,7 +932,7 @@ commit of its own; it was drawn to y 6110, which would have shorted the supplies
 **No contact and no diffusion under either band between x 6400 and x 7752** (`s_cl1.png`,
 `s_cl2.png`, `s_AE.png`): the clean shot shows field (pink at the edges, olive in the middle)
 and the vertical polys that cross: under the VSS band `r8_b5_q`, `lc3_w9947`, `ck_a`,
-`cnt_bus_b`; under both the polys at x 6873-6891 and x 6921-6939 (`fld`'s), x 7111-7129,
+`r4_b0_q`; under both the polys at x 6873-6891 and x 6921-6939 (`fld`'s), x 7111-7129,
 7155-7173, 7199-7217, 7263-7281, 7328-7346 (`ras`'s), x 7378-7396 (`tc2_r5589`) and x 7597-7612
 (`tc1_ns3`, under the VCC band only); under the VCC metal's south leg `ral_stb`'s and
 `tc2_r5718`'s vertical polys lengthwise and their rows, `rst_c`'s row; under the VSS
@@ -1028,9 +1028,9 @@ Looked at because of the sweep:
 | `vss` | M | x 6537-6583, y 4450 | - | `tcw`'s rail |
 | `vcc` | M | x 6687-6737, y 4450 | - | `tcw`'s rail |
 | `ras_o0_alt2` | M | x 6400, y 4778-4798 | ? | goes on west; follower: end (6059,4876) |
-| `cnt_bus_b` | M | x 6789-6805, y 4450 | out (to `tc1`) | `tc1`'s foot (6797,4372) is 70 px north of the edge |
-| `cnt_bus_b` | P | x 6524-6544, y 6400 | in | going on south: the line's driver is that way (its other end is a gate in `tc1`) |
-| `cnt_bus_b` | M | x 6355-6373, y 4834-5525 | - | not a port: the stretch drawn 36 px outside the region |
+| `r4_b0_q` | M | x 6789-6805, y 4450 | out (to `tc1`) | `tc1`'s foot (6797,4372) is 70 px north of the edge |
+| `r4_b0_q` | P | x 6524-6544, y 6400 | in | going on south: the line's driver is that way (its other end is a gate in `tc1`) |
+| `r4_b0_q` | M | x 6355-6373, y 4834-5525 | - | not a port: the stretch drawn 36 px outside the region |
 | `ck_a` | M | x 6400, y 5557-5577 | ? | going on west (follower: end (6318,4999)) |
 | `ck_a` | P | x 6483-6501, y 6400 | ? | going on south |
 | `lc3_w9947` | M | x 6400, y 5601-5621 | ? | going on west (follower: end (6276,4825)); its vertical x 6396-6416 lies on the edge |
@@ -1129,7 +1129,7 @@ Lines that leave the region (each is drawn to the edge; the port table has the p
   `ck_a` (metal y 5567), `lc3_w9947` (metal y 5611), `r8_b5_q` (metal y 6026, turning
   north at x 6362), `ral_stb` (metal y 6328; west of the region by `tl6`'s route, not the follower's end (6012,6068)), `rst_c` (metal
   y 6370 to a pad (6184,6370)), the wide ground metal y 6198-6243.
-- South of y 6400: `cnt_bus_b` (poly x 6534), `ck_a` (poly x 6492), `lc3_w9947` (poly
+- South of y 6400: `r4_b0_q` (poly x 6534), `ck_a` (poly x 6492), `lc3_w9947` (poly
   x 6451), `r8_b5_q` (poly x 6405), `tc2_r5589` (poly x 6843), `tc2_r5718` (metal x 7533;
   follower: end (7353,7465)), `tc1_ns3` (metal x 7661; follower: end (7661,7088)),
   `tc2_sr_s`, `ck_out`, `tc2_sr_q` (metals x 7791, 7837, 7922; follower ends (7791,6958),
@@ -1155,7 +1155,7 @@ Not done as work:
 Round 1 (full review, 2026-11-17 23:05 +0000, a fresh agent on claude-fable-5-2, at commit 5bed081). Told to
 suspect the four adjacent crossing-field rows y 4482, 4786, 4829, 4873 (a one-track step
 drawn straight; pads on the wrong row), the diagonal hop and vertical of `tc1_x1`, the two
-north-edge joins onto tc1's lines, the no-contact calls, `cnt_bus_b`'s long metal, the
+north-edge joins onto tc1's lines, the no-contact calls, `r4_b0_q`'s long metal, the
 NOR's gates and its load tie, `fld_b_in`'s corner, the rails, and widths, ends and undrawn
 features. It tracked each row's edge pair every 12 px in the chip-2 stripped shot and every
 18 px in the clean shot (within 2 px from x 6512 to 6908, no step under either rail or the
@@ -1303,8 +1303,8 @@ Round 2: no findings.
 
 - `ck_a`'s poly ("going on south" past y 6400) ends on an end pad (6491,6759) whose thin metal runs east along
   y 6762 and south on x 7424 onto `bw`'s metal of `ck_a`: it is `ck_a` (`busl` run 18, piece `ya`; firm).
-  `cnt_bus_b`'s poly ends on an end pad (6538,6717), thin metal east along y 6718 and south on x 7468 onto
-  `bw`'s metal of `cnt_bus_b`: it is `cnt_bus_b` (piece `yb`; firm). Geometry only: `tc2` draws the two polys
+  `r4_b0_q`'s poly ends on an end pad (6538,6717), thin metal east along y 6718 and south on x 7468 onto
+  `bw`'s metal of `r4_b0_q`: it is `r4_b0_q` (piece `yb`; firm). Geometry only: `tc2` draws the two polys
   4-5 px west of where the clean shot has them (x 6492 / x 6534 against x 6488-6503 / x 6531-6546 under the
   metal y 6546; `tools/px.py row 6545 6470 6560 3 acid1b`); they overlap.
 
@@ -1337,7 +1337,7 @@ Round 2: no findings.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
-- The wire this file calls `ck_a` from the counters to the top-centre logic is **`cnt_bus_c`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Lines 23, 59, 217, 221, 502, 514, 934, 1022-1035, 1127-1132 and
+- The wire this file calls `ck_a` from the counters to the top-centre logic is **`r7_b0_q`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Lines 23, 59, 217, 221, 502, 514, 934, 1022-1035, 1127-1132 and
   1304-1305 are its.
 - Line 1334: the line x 8336 is not R10's bit 6 but the R2 match, so the set line `tc2_sr_s` of the latch `tc2_sr` is `h_eq_r2`
   (`cdp2`, 2026-12-17; AMB-075 resolved, marked by two `?M`). The driver of `tc2_r5718` (the cursor raster latch) and the loads of `tc2_r5589`

@@ -65,7 +65,7 @@ No transistor. Four joins (extraction; names gathered by `@alias`, the renames a
 
 | Strobe | Ends on | Row | Bits |
 |---|---|---|---|
-| `wr_r12` | `cdp3_c_wr`, pad (10935,9532) | `cdp3` row C, register cell x 6 (c2..c7) | 6 |
+| `wr_r12` | `cdp3_c_wr` (old name), pad (10935,9532) | `cdp3` row C, register cell x 6 (c2..c7) | 6 |
 | `wr_r13` | row H's write line, pad (11243,10705) | `cdp3` row H, register cell x 8 (c0..c7) | 8 |
 | `wr_r14` | the line drawn by `cdp3` at y 8819, pad (10893,8819) | the line into `cdp3`'s row A (six large cells c2..c7; its branches into the cells are not traced) | 6 (believed, from the row) |
 | `wr_r15` | the strobe row y 11837 of `cdp4`, pad (11243,11830) | `cdp4` row R1, lower half: eight latches | 8 |
@@ -366,7 +366,7 @@ contact reached by two metal items.
 | `wr_r14` | metal | 15258,17290 | in | from `bd3` |
 | `wr_r15` | metal | 15301,17290 | in | from `bd3` |
 | `wr_r13` | metal | 15344,17290 | in | from `bd3` |
-| `wr_r12` | poly | 10835,9533 | out | onto `cdp3_c_wr` |
+| `wr_r12` | poly | 10835,9533 | out | onto `cdp3_c_wr` (old name) |
 | `wr_r14` | poly | 10835,8818 | out | onto `wr_r14` |
 | `wr_r13` | poly | 10835,10709 | out | onto `wr_r13` |
 | `wr_r15` | poly | 10590,11835 | out | onto `wr_r15` |

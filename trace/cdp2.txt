@@ -11,7 +11,7 @@
 # The cell is the latch of rdp3's row AR turned upside down (bus contact at the bottom).
 # =====================================================================================
 
-@cell cdp2_lat tag=s4
+@cell cdp2_lat tag=r11_b3
 # --- metal that belongs to one cell
 M 9246,6075 y6345 w=16               # a: per-slice bus line, runs through the cell
 M 9336,6075 y6345 w=20               # b: through track, NO contact in this cell (second run, see notes: it looks narrow over the n2 load)
@@ -42,7 +42,7 @@ P 9232,6119:9254,6228                # gate of T2, runs up under the bus line
 P 9232,6119:9320,6139                # then right to the buried contact at the feedback land
 D 9300,6110:9346,6138                # feedback land (under track b)
 B 9298,6112:9322,6140
-N D 9246,6240 cdp2_a_{}_a
+N D 9246,6240 {}_a
 
 # --- inverter 2: a -> n2. Pull-down T2 from the VSS land, load from the VCC land
 D 9160,6150:9221,6226                # VSS land under the rail
@@ -57,7 +57,7 @@ P 9309,6199:9333,6213                # tab to the gate tie
 P 9279,6183:9321,6213                # gate tie pad
 D 9283,6175:9311,6209                # bump down from the drain band under the pad
 B 9281,6183:9313,6211
-N D 9344,6175 cdp2_a_{}_n2
+N D 9344,6175 {}_n2
 
 # --- n2 poly: the load gate block continues as a U round to the pull-down of inverter 1
 P 9366,6166:9398,6245                # up the right side of the block, under the VCC rail
@@ -71,7 +71,7 @@ P 9418,6203:9472,6292                # load gate block; upper half is the strap 
 P 9465,6205:9502,6238                # tab from the pad onto the q drain (the gate tie)
 B 9476,6203:9504,6240
 D 9478,6200:9560,6253                # q drain, T1 channel, on to the next cell's VSS land
-N D 9500,6240 cdp2_a_{}_q
+N D 9500,6240 {}_q
 
 # --- output: land, buried contact, poly strip going up out of the cell
 D 9436,6110:9490,6160
@@ -109,10 +109,10 @@ N M 8946,6200 cdp2_a_s3_mfloat
 @inst cdp2_lat_top 780,0 tag=s6
 @inst cdp2_lat_top 1170,0 tag=s7
 
-@inst cdp2_lat -390,0 tag=s3
-@inst cdp2_lat 390,0 tag=s5
-@inst cdp2_lat 780,0 tag=s6
-@inst cdp2_lat 1170,0 tag=s7
+@inst cdp2_lat -390,0 tag=r11_b4
+@inst cdp2_lat 390,0 tag=r11_b2
+@inst cdp2_lat 780,0 tag=r11_b1
+@inst cdp2_lat 1170,0 tag=r11_b0
 
 # --- supply rails of row A (per slice, vertical; they run on through the whole array)
 M 8794,5960 y6350 w=46
@@ -154,11 +154,11 @@ D 10718,6223:10744,6252
 C 10743,6183 s=28x46
 
 # --- labels on the per-slice lines (master coordinates + slice offset)
-N M 8856,6000 cdp2_a_s3_bus
-N M 9246,6000 cdp2_a_s4_bus
-N M 9636,6000 cdp2_a_s5_bus
-N M 10026,6000 cdp2_a_s6_bus
-N M 10416,6000 cdp2_a_s7_bus
+N M 8856,6000 db_b4
+N M 9246,6000 db_b3
+N M 9636,6000 db_b2
+N M 10026,6000 db_b1
+N M 10416,6000 db_b0
 N P 9450,6324 wr_r11
 
 # =====================================================================================
@@ -230,15 +230,15 @@ P 10663,5728:10692,5752
 
 # =====================================================================================
 # Row C (y 7500-7825): seven more copies of the latch cell, slices s1..s7 (found by
-# correlation, offsets from findcell). Nets are named cdp2_a_c_sK_* (cell prefix + tag).
+# correlation, offsets from findcell). Nets: s1..s7 are R10 bits 6..0, r10_b6_* .. r10_b0_*.
 # =====================================================================================
-@inst cdp2_lat -1171,1476 tag=c_s1
-@inst cdp2_lat -781,1476 tag=c_s2
-@inst cdp2_lat -391,1476 tag=c_s3
-@inst cdp2_lat 0,1476 tag=c_s4
-@inst cdp2_lat 390,1476 tag=c_s5
-@inst cdp2_lat 781,1476 tag=c_s6
-@inst cdp2_lat 1171,1476 tag=c_s7
+@inst cdp2_lat -1171,1476 tag=r10_b6
+@inst cdp2_lat -781,1476 tag=r10_b5
+@inst cdp2_lat -391,1476 tag=r10_b4
+@inst cdp2_lat 0,1476 tag=r10_b3
+@inst cdp2_lat 390,1476 tag=r10_b2
+@inst cdp2_lat 781,1476 tag=r10_b1
+@inst cdp2_lat 1171,1476 tag=r10_b0
 
 # Row C only: what joins the top of the cell. The output leaves upward in poly (no
 # contact); track b (n2) has a contact to a poly that goes right and then up, and the
@@ -311,11 +311,11 @@ C 10744,7659 s=28x46
 # --- labels of row C
 N M 8075,7600 db_b6
 N M 8465,7600 db_b5
-N M 8855,7600 cdp2_c_s3_bus
-N M 9246,7600 cdp2_c_s4_bus
-N M 9636,7600 cdp2_c_s5_bus
-N M 10027,7600 cdp2_c_s6_bus
-N M 10417,7600 cdp2_c_s7_bus
+N M 8855,7600 db_b4
+N M 9246,7600 db_b3
+N M 9636,7600 db_b2
+N M 10027,7600 db_b1
+N M 10417,7600 db_b0
 N P 9450,7800 wr_r10
 
 # --- row C, tops of s1 and s2 (different from s3..s7): the outputs leave to the left on
@@ -465,67 +465,61 @@ N M 8794,6500 vss
 M 8856,6340 y7430 w=16               # bus line of s3
 M 8942,6384 y7262 w=20               # track b of s3, from its jog at y 6392
 M 8947,7248 y7430 w=20
-N M 8942,6500 cdp2_trk_s3
-@alias rax_o4 cdp2_trk_s3             # by the metal x 8900 and its contact on line 5826 (2026-12-17)
+N M 8942,6500 rax_o4
 M 9000,6345 y6900 w=46               # VCC rail of s3: channel 2,
 M 9010,6890 y7195 w=50               #   rows B top,
 M 8958,7186:9035,7262               #   pad over the VCC land,
 M 9025,7255 y7380 w=20               #   narrow part,
 M 9010,7370 y7430 w=50               #   and on to row C
 N M 9000,6500 vcc
-@alias cdp2_a_s3_bus cdp2_c_s3_bus
 M 9184,6345 y7430 w=46
 N M 9184,6500 vss
 M 9246,6340 y7430 w=16               # bus line of s4
 M 9332,6340 y7262 w=20               # track b of s4
 M 9337,7248 y7430 w=20
-N M 9332,6500 cdp2_trk_s4
+N M 9332,6500 rax_o3
 M 9390,6345 y6900 w=46               # VCC rail of s4: channel 2,
 M 9400,6890 y7195 w=50               #   rows B top,
 M 9348,7186:9425,7262               #   pad over the VCC land,
 M 9415,7255 y7380 w=20               #   narrow part,
 M 9400,7370 y7430 w=50               #   and on to row C
 N M 9390,6500 vcc
-@alias cdp2_a_s4_bus cdp2_c_s4_bus
 M 9574,6345 y7430 w=46
 N M 9574,6500 vss
 M 9636,6340 y7430 w=16               # bus line of s5
 M 9722,6340 y7262 w=20               # track b of s5
 M 9727,7248 y7430 w=20
-N M 9722,6500 cdp2_trk_s5
+N M 9722,6500 rax_o2
 M 9780,6345 y6900 w=46               # VCC rail of s5: channel 2,
 M 9790,6890 y7195 w=50               #   rows B top,
 M 9738,7186:9815,7262               #   pad over the VCC land,
 M 9805,7255 y7380 w=20               #   narrow part,
 M 9790,7370 y7430 w=50               #   and on to row C
 N M 9780,6500 vcc
-@alias cdp2_a_s5_bus cdp2_c_s5_bus
 M 9964,6345 y7430 w=46
 N M 9964,6500 vss
 M 10026,6340 y7430 w=16               # bus line of s6
 M 10112,6340 y7262 w=20               # track b of s6
 M 10117,7248 y7430 w=20
-N M 10112,6500 cdp2_trk_s6
+N M 10112,6500 rax_o1
 M 10170,6345 y6900 w=46               # VCC rail of s6: channel 2,
 M 10180,6890 y7195 w=50               #   rows B top,
 M 10128,7186:10205,7262               #   pad over the VCC land,
 M 10195,7255 y7380 w=20               #   narrow part,
 M 10180,7370 y7430 w=50               #   and on to row C
 N M 10170,6500 vcc
-@alias cdp2_a_s6_bus cdp2_c_s6_bus
 M 10354,6345 y7430 w=46
 N M 10354,6500 vss
 M 10416,6340 y7430 w=16               # bus line of s7
 M 10502,6340 y7262 w=20               # track b of s7
 M 10507,7248 y7430 w=20
-N M 10502,6500 cdp2_trk_s7
+N M 10502,6500 rax_o0
 M 10560,6345 y6900 w=46               # VCC rail of s7: channel 2,
 M 10570,6890 y7195 w=50               #   rows B top,
 M 10518,7186:10595,7262               #   pad over the VCC land,
 M 10585,7255 y7380 w=20               #   narrow part,
 M 10570,7370 y7430 w=50               #   and on to row C
 N M 10560,6500 vcc
-@alias cdp2_a_s7_bus cdp2_c_s7_bus
 M 10744,6345 y7430 w=46                # sixth VSS rail, right of s7
 N M 10744,6500 vss
 
@@ -865,10 +859,8 @@ N M 9008,4900 vcc
 # ---- piece r10: row C's outputs of slices s2 and s1 (L1, L2 above) on west and north to busl's rows
 P 7995,7474 x7928 y7257 x7595 w=19     # L1 = busl's row y 7256
 P 7995,7517 x7884 y7301 x7595 w=19     # L2 = busl's row y 7300
-N P 7928,7360 lc3_w9299
-N P 7884,7400 lc3_e9756
-@alias lc3_w9299 cdp2_a_c_s2_q
-@alias lc3_e9756 cdp2_a_c_s1_q
+N P 7928,7360 r10_b5_q
+N P 7884,7400 r10_b6_q
 # the two supply metals they cross
 M 7598,6385 y7376 w=50
 M 7576,7318 y7590 w=50

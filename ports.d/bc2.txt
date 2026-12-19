@@ -10,7 +10,7 @@ eof_w16040    M  10441,15665   in   enable of latch unit b: metal x 10441 from b
 rst_c    M  10226,15515   in   clear of latch unit b: metal x 10226 from the pad (10226,15565) north: followed by eof (run 108) to rst_c on line y 14699 of bc1's bus
 bc2_w15607    M  10267,15515   out  latch unit b's lower node (a's bc2_w15029 side): metal x 10267 from the pad (10267,15607) north (not followed)
 # run 2 (2026-11-27), piece inv: the three inverters on the centre block's east rail
-lc3_e9756    P  9872,14823    in   input of the inverter bc2_e14955: poly row from the west, under the E rail
+r10_b6_q    P  9872,14823    in   input of the inverter bc2_e14955: poly row from the west, under the E rail
 # bc2_e14955: no port any more (run 4, piece w2): its output row ends west on the pad (9314,14870), whose thin metal goes south to the second unit of the W rail
 # run 2, piece nand: the three NANDs below them (the four metals above end inside this piece)
 bc2_e15343    M  9551,16370    out  NAND(bc2_e15215, bc2_e15085) (R8 bits 7,6 = 0,0): by the row y 14785 and the thin metal x 9552 south through the package without a contact (four ?M over boxes), out at its south edge (bc4 draws it on to its end pad (9554,17518))
@@ -24,7 +24,7 @@ eof_w17000    M  10007,15960   in   input of the inverter bc2_e15864: thin metal
 bc2_e15864    P  9963,16062    out  the inverter's output: the pad at the south end of its thin metal; the pad's poly is the data row y 16077-16095 of the latch drawn by eof (run 107)
 # run 4, pieces bus3 and w1
 lc2_w9079     P  7550,14611    in   bus line y 14611: busl's poly row (its port at the same place), by three pads and the leg x 9184 to the upper gate row of the W rail's first unit
-lc3_e9756     P  7550,14654    in   bus line y 14655: busl's poly row (its port at the same place), by three pads and the leg x 9141 to the pad (9140,14826) (bc2_e14955's input row) and the unit's lower gate row
+r10_b6_q     P  7550,14654    in   bus line y 14655: busl's poly row (its port at the same place), by three pads and the leg x 9141 to the pad (9140,14826) (bc2_e14955's input row) and the unit's lower gate row
 # run 4, piece w2
 lc2_w9125     P  7550,14567    in   bus line y 14568: busl's poly row (its port lc2_w9125 at the same place), by three pads and the leg x 9226 to the upper gate row of the W rail's second unit
 # run 5, pieces w3 and bus4 (bc2_w15042 and bc2_w15216 have no port any more: both end on gates of bc2_w15739)

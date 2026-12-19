@@ -16,10 +16,10 @@ hsw_l3        M      12579-12593,7400   in   L3 of rows r0-r3, where eof's piece
 rc_l3         M      11640,12995-13015  in   west end of the metal along y 13005; eof's piece rcl3 runs on west
 ck_g6         M      12605-12619,16931  in   foot of L3 below row r18 (run 10: drawn on its metal); eof's piece l3h lies on it from y 16832 and runs on to the pad (12634,16952)
 ck_b          M      12517-12531,16931  in   foot of L1 below row r18 (run 10: drawn on its metal): its diagonal lands on the ck_b metal of trunks (x 12514-12532, y 16900-16996)
-cnt_bus_b     P      13050,9178-9196    ?    track A east of the vss rail: the line that comes from the west on track B (run 12: it steps up one track under the rail x 12696-12744; cnt_bus_b is an alias); on east into the wiring channel, where mrach draws it to (13425,9406)
-cnt_bus_b     P      11640,9222-9240    ?    track B, west end as drawn: wl draws the contact (11655,9228) of its metal mD there
-cnt_bus_c     P      11640,9266-9284    ?    track C, west end as drawn: wl draws its pad and the contact (11608,9272) of its metal mC there. Not ck_a (run 12)
-cnt_bus_c     P      13050,9222-9240    ?    track B east of the vss rail: the line that comes from the west on track C (run 12: it steps up one track under the rail); on east into the wiring channel, where mrach draws it to (13425,9447)
+r4_b0_q     P      13050,9178-9196    ?    track A east of the vss rail: the line that comes from the west on track B (run 12: it steps up one track under the rail x 12696-12744; r4_b0_q is an alias); on east into the wiring channel, where mrach draws it to (13425,9406)
+r4_b0_q     P      11640,9222-9240    ?    track B, west end as drawn: wl draws the contact (11655,9228) of its metal mD there
+r7_b0_q     P      11640,9266-9284    ?    track C, west end as drawn: wl draws its pad and the contact (11608,9272) of its metal mC there. Not ck_a (run 12)
+r7_b0_q     P      13050,9222-9240    ?    track B east of the vss rail: the line that comes from the west on track C (run 12: it steps up one track under the rail); on east into the wiring channel, where mrach draws it to (13425,9447)
 rc_ck_s       P      11640,9310-9328    in   bus line D: the row counter's slave clock, from the west
 rc_ck_m       P      11640,9351-9369    in   bus line E: the row counter's master clock, from the west
 h_eq_r2       P      11640,9397-9413    ?    bus line G, west end as drawn

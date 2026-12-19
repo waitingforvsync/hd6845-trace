@@ -221,13 +221,13 @@ Copies at +130 and +260 (`tools/findcell.py` on the clean shot: 0.84 and 0.87); 
 blocks and boxes lie on the features. Two more partial matches (+440: 0.60, +613: 0.62) are not placed: units of
 another build.
 
-    bc2_e14955 = NOT lc3_e9756
+    bc2_e14955 = NOT r10_b6_q
     bc2_e15085 = NOT r8_b7_q
     bc2_e15215 = NOT r8_b6_q
 
 ### Inputs and outputs (drawn to this piece's edges; view `wire_e_m`, overlay `ov_w`)
 
-- **Unit 1.** Input `lc3_e9756`: the band's poly runs on east of the rail to x 9976 and north as a column
+- **Unit 1.** Input `r10_b6_q`: the band's poly runs on east of the rail to x 9976 and north as a column
   x 9950-9976 **under the thin metal of the unit's own output** (clean shot salmon from y 14858 to y 14960, no
   hole; `cdp4_candh.py v 9963,14900 9963,14930`: plain) to the poly row y 14815-14832, which comes from the west
   (port at the rail's east edge). Output: the box's poly ends on a pad (9963,15000); a thin metal north to
@@ -438,7 +438,7 @@ Lines 6 and 7 of `bc1`'s 13-line bus, built like lines y 14394 / y 14437 (piece 
 | line | from `busl` (x 7545) | pads | corner, leg south | ends |
 |---|---|---|---|---|
 | y 14611 | `lc2_w9079` (its row y 14611) | (7837,14611), (8292,14611), (8641,14611) | x 9184 | pad (9183,14977): the unit's upper gate row |
-| y 14655 | `lc3_e9756` (its row y 14654) | (7794,14654), (8249,14653), (8597,14654) | x 9141 | through the pad (9140,14826), on to the pad (9141,15087): the unit's lower gate row |
+| y 14655 | `r10_b6_q` (its row y 14654) | (7794,14654), (8249,14653), (8597,14654) | x 9141 | through the pad (9140,14826), on to the pad (9141,15087): the unit's lower gate row |
 
 - Each: a poly row from `busl`'s end under the vertical metals x 7575-7760 to its first pad (salmon, unbroken, no
   hole; `tools/eof_tee.py`: no branch); a metal east over field; a poly underpass under the three wide metals
@@ -454,13 +454,13 @@ Lines 6 and 7 of `bc1`'s 13-line bus, built like lines y 14394 / y 14437 (piece 
   poly row y 14815-14832 runs east under the vertical metals x 9180, 9225, 9268, 9355, 9400 (plain salmon, no
   ring: view `row823`; the stretch x 9285-9340 is in the open), the three rails and the thin metal x 9552 to the
   input row of `bc2_e14955` (drawn from x 9872 in piece `inv`): `tools/tl5_tracks.py rows row 9120 9960 12
-  14823`: poly all the way. So **the wire `bc2` called p14823 is `lc3_e9756`** (alias), and `bc2_e14955` = NOT `lc3_e9756`.
+  14823`: poly all the way. So **the wire `bc2` called p14823 is `r10_b6_q`** (alias), and `bc2_e14955` = NOT `r10_b6_q`.
 - `cache/scratch/cdp4/candh.py` is of no use at these crossings (a row's two edges under a vertical metal are
   its "pad" pattern: 7 of 25 plain crossings flagged); each crossing was read on a view instead.
 
 ### Piece `w1`: the W rail's first unit (3 transistors; no uncertain item since review round 6)
 
-    bc2_w15042 = NOR(lc2_w9079, lc3_e9756)
+    bc2_w15042 = NOR(lc2_w9079, r10_b6_q)
 
 Region x 9140-9700, y 14940-15170. Views `u1_acid`, `u1_acid1b`, `u1_metal` (5x), `col` (the column, both
 stripped shots, 7x), `ld_*` (the load end, 8x, four shots), `x9399`, overlay `ov_m`.
@@ -512,7 +512,7 @@ line), overlay `ov_m`; unit 1's views `col2`, `u2k` in `w1/`.
 
     bc2_w15216 = NOR(lc2_w9125, bc2_e14955)        (lc2_w9125 is the wire busl also calls lc3_e9798 (old name))
 
-With `bc2_e14955` = NOT `lc3_e9756`: high when `lc3_e9756` is high and `lc2_w9125` is low.
+With `bc2_e14955` = NOT `r10_b6_q`: high when `r10_b6_q` is high and `lc2_w9125` is low.
 
 - **The unit is a copy of the first, 174 px south** (unit 1 is now the cell `bc2_wnor`; `sameconn` against the
   commit before: identical). Measured, not assumed: gate rows y 15165-15182 and y 15252-15269 and the middle row
@@ -1232,7 +1232,7 @@ vertical metals to the three rows; no metal between the pads (9183,14977) and (9
 one track, each pad, contacts from the rows and underpasses to the metals above, the corners and legs, the pad
 (9140,14826) on the leg, the row y 14815-14832.
 
-**No finding changes a connection.** The extraction's `bc2_w15042` = NOR(`lc2_w9079`, `lc3_e9756`) stands.
+**No finding changes a connection.** The extraction's `bc2_w15042` = NOR(`lc2_w9079`, `r10_b6_q`) stands.
 
 - **The two `?D` are firm** (the reviewer's own evidence, by another route than the tracer's). The column's WEST
   outline is readable in the clean shot under the thin metal's margin: at y 15016, 15022, 15066, 15070 a heavy
@@ -1842,7 +1842,7 @@ Round 20: no findings.
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
 - `cur_eq_q_n`, an input of the NOR `bc2_w15739`, is the latched cursor match, active low (`cdp3`, 2026-12-17; marked only under one rail, AMB-046);
-  `lc2_w9125` on `bc2_w15216` is the ripple counter's fourth or fifth output, chosen by R10's bit 5, and `lc3_e9756` (the inverter `bc2_e14955`) R10's bit 6 (`cdp2`).
+  `lc2_w9125` on `bc2_w15216` is the ripple counter's fourth or fifth output, chosen by R10's bit 5, and `r10_b6_q` (the inverter `bc2_e14955`) R10's bit 6 (`cdp2`).
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 

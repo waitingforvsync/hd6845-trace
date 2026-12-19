@@ -1077,13 +1077,13 @@ M 12783,9912 y9976 12771,9994 y10150 12775,10160 y10380 12783,10392 y10396 w=16
 #     under the other rails all the rows are straight (textmap.py over each rail).
 P 12693,9178:13050,9196                   # A: from the leg under the vss rail east into the wiring channel
 P 12693,9178:12710,9240                   # the leg from B's row up to A's (its east edge line x 12708-12712 in chip 1's metal shot)
-N P 12900,9186 cnt_bus_b
+N P 12900,9186 r4_b0_q
 P 11640,9222:12710,9240                   # B from the west: ends under the vss rail, on the leg
-N P 12300,9231 cnt_bus_b
+N P 12300,9231 r4_b0_q
 P 12733,9222:13050,9240                   # B's track east of the rail: from the second leg east into the wiring channel
 P 12733,9222:12750,9284                   # the leg from C's row up to B's (its west edge line x 12730-12734 in chip 1's metal shot)
 P 11640,9266:12750,9284                   # C from the west: ends under the vss rail's east edge, on the second leg
-N P 12300,9275 cnt_bus_c
+N P 12300,9275 r7_b0_q
 P 12767,9266:13040,9284                   # C's track east of the rail: the strap of ck_a (contacts to the thin line and to the rail)
 P 12767,9258:12802,9292
 P 13003,9258:13042,9292

@@ -154,7 +154,7 @@ are both high, and `bc1_ld_a` is an identical, separately buffered copy.
     left buried contact other than the load gate.
 
 **Believed, not traced:** `bc1_ld_a` goes up the bundle left of `cdp4` to the strobe of
-its 8-bit row C latch (`cdp4_ld`), so that rows C and D form one 14-bit register loaded
+its 8-bit row C latch (`bc1_ld_a`), so that rows C and D form one 14-bit register loaded
 by one event; `cdp4.md` reports a contact near that strobe line at (7557,12975). The
 six data lines of row D arrive on the poly lines y 14089-14304 (below).
 
@@ -244,7 +244,7 @@ The vertical x 8837 has further contacts at about y 15127, 15300, 15455, 15520.
 | Name | Layer | Where it crosses | Direction | What |
 |---|---|---|---|---|
 | `cdp4_ld6` | metal | x 7947, north of y 14050; the port is where it meets `cdp4`'s metal, (7947,13840) | driven inside | row D latch strobe = in1 AND in2 |
-| `bc1_ld_a` | metal | x 7448, y 14050 (continues up) | driven inside | twin of the strobe; believed to go to `cdp4_ld` |
+| `bc1_ld_a` | metal | x 7448, y 14050 (continues up) | driven inside | twin of the strobe; believed to go to `cdp4_ld` (old name) |
 | `bc1_ld_in1` | poly | (7750,15822): the row west of the pad (7838,15820); `eof` draws it on | from outside | NAND input next to the output |
 | `bc1_ld_in2` | metal | (7882,16300), south (`bc3`'s L1 output); the tap poly's end (7750,16258), which `bc3` draws on | from outside | NAND input next to VSS |
 | `cdp3_g_c2` | poly | y 14089, x 7000; metal x 7189, y 14040; the foot (8073,14045) of `cdp4`'s track | unknown | row D data line 1 |
@@ -321,7 +321,7 @@ Nothing known undrawn in the region (x 7000-9000, y 14050-16300; run 2's survey)
    in the region (each reviewed with its own package); they were only searched for undrawn features.
 
 The list of 2026-11-15 that stood here is done, item by item: the sources of `bc1_ld_in1`, `bc1_ld_in2` (`bc3`,
-`eof` run 131); `bc1_ld_a` above y 14050 (`busl`: it is `cdp4_ld`'s line, marked there); the left column of the left
+`eof` run 131); `bc1_ld_a` above y 14050 (`busl`: it is `cdp4_ld` (old name)'s line, marked there); the left column of the left
 group and column B (`eof`); column A below y 16000 (`eof`: latch `lat18`); the 13-line bus (`bc2`, `eof`, piece
 `s01w`; R10); the channel tracks x 7924, 7969, 8012 below y 15865 (`eof`).
 
@@ -329,11 +329,11 @@ group and column B (`eof`); column A below y 16000 (`eof`: latch `lat18`); the 1
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
 - "Believed, not traced: `bc1_ld_a` goes up the bundle left of `cdp4` to the strobe of its 8-bit row C
-  latch (`cdp4_ld`)" and Not done "Where `bc1_ld_a` goes above y 14050": traced (`busl`, piece `ctl`):
-  x 7448 north to y 13982, east to x 7556, north over a box to the pad (7556,12983) on `cdp4_ld`'s row.
+  latch (`cdp4_ld` (old name))" and Not done "Where `bc1_ld_a` goes above y 14050": traced (`busl`, piece `ctl`):
+  x 7448 north to y 13982, east to x 7556, north over a box to the pad (7556,12983) on `bc1_ld_a`'s row.
   Marked (one `?M`; AMB-038).
 - "the 13 bus lines at their left ends (x 7790)": the poly rows arriving there are identified for seven
-  (`busl`, piece `lc9`): row y 14567 `lc2_w9125`, 14611 `lc2_w9079`, 14654 `lc3_e9756`, 14697 `rst_c`,
+  (`busl`, piece `lc9`): row y 14567 `lc2_w9125`, 14611 `lc2_w9079`, 14654 `r10_b6_q`, 14697 `rst_c`,
   14740 `lc2_w8907`, 14784 `lc3_w9947` (the ripple counter's clock), 14914 `rst_a`; row y 14523 is two
   nets (`rcs_e4` to the pad (7012,14522), another from the pad (7100,14522) east), as R10 says.
 - Survey ("Not traced: track 7969 (from a contact at (7880,14910) via a horizontal at y 14912, down the

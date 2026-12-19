@@ -49,17 +49,6 @@ N M 9244,5300 db_b3
 N M 9634,5300 db_b2
 N M 10024,5300 db_b1
 N M 10414,5300 db_b0
-@alias db_b4 cdp2_a_s3_bus
-@alias db_b3 cdp2_a_s4_bus
-@alias db_b2 cdp2_a_s5_bus
-@alias db_b1 cdp2_a_s6_bus
-@alias db_b0 cdp2_a_s7_bus
-# cdp2 makes cdp2_a_sK_bus canonical for cdp2_c_sK_bus; both now belong to cdp1's name.
-@alias db_b4 cdp2_c_s3_bus
-@alias db_b3 cdp2_c_s4_bus
-@alias db_b2 cdp2_c_s5_bus
-@alias db_b1 cdp2_c_s6_bus
-@alias db_b0 cdp2_c_s7_bus
 
 # --- Data bit 6 to R10's slice s1 (cdp2 row C, bus line at x 8118/8075) ---------------
 # The metal that bust drew to (8075,5040) (db_b6's metal, bit 6, with the contact onto

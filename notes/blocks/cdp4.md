@@ -142,7 +142,7 @@ ends) and below y 14060.
 | 11860-12190 | channel 1: eight poly bus lines from the left edge, one per slice | 8 | traced |
 | 12200-12800 | rows A and B: four pass transistors per slice onto node n | 8 | traced |
 | 12800-12950 | row C top: contact of n, pull-down of n gated by `cdp4_rst` | 8 | traced |
-| 12950-13300 | row C latch (`cdp4_lat`), strobe `cdp4_ld` | 8 | traced |
+| 12950-13300 | row C latch (`cdp4_lat`), strobe `bc1_ld_a` | 8 | traced |
 | 13310-13650 | channel 2: eight poly lines, each in two pieces (in from the left, n out to the right) | 8 | traced |
 | 13660-13695 | six poly links at y 13677: output of the row D cell under slice K to the foot of the c track of slice K+1 | 6 | traced |
 | 13700-14060 | row D: the same latch cell, six copies under s1..s6, strobe `cdp4_ld6` | 6 | traced |
@@ -185,7 +185,7 @@ Same family as `rdp3_lat` of the right datapath (lower two thirds nearly identic
 plus a buffer. Per slice, 7 transistors:
 
 ```
-a   <- in      pass transistor 68/22, gate = cdp4_ld (the strobe poly loops round the in contact)
+a   <- in      pass transistor 68/22, gate = bc1_ld_a (the strobe poly loops round the in contact)
 n2  = NOT a    pull-down 56/22 (source on the VSS land), load L2 31/50
 q   = NOT n2   pull-down 51/23 to the next slice's VSS land, load L1 29/40
 d   = NOT n2   pull-down 85/23 to the next slice's VSS land, load LX 26/29   (buffer)
@@ -902,7 +902,7 @@ islands are closed curves inside it, so they are the other class.
 | `rsel17_buf` | poly | x 7600, y 12530 | from outside | select n <-> d (row C latch) |
 | `rsel16_buf` | poly | x 7600, y 12786 | from outside | select n <-> c |
 | `cdp4_rst` | poly | x 7600, y 12874; right end x 10705 | from outside | pulls every n low |
-| `cdp4_ld` | poly | x 7600, y 12962; right end about x 10600 | from outside | row C latch strobe |
+| `bc1_ld_a` | poly | x 7600, y 12962; right end about x 10600 | from outside | row C latch strobe |
 | `cdp4_bus_s0`..`s7` | poly | x 7600, y 12180, 12137, 12093, 12052, 12008, 11964, 11922, 11877 | unknown | per-slice line between row R1 and the left |
 | `cdp4_bus_s0`..`s7` | poly | x 7600, y 13333, 13376, 13420, 13463, 13505, 13548, 13590, 13633 | from outside | data into the row C latch |
 | `d5_out_n`..`d1_out_n` | poly | onto `dbus`'s rows at x 16822, 16870, 16912, 16957, 16957 (y 15824, 15954, 16085, 16215, 16345) | driven inside | the outputs of the data output inverters (run 8) |
@@ -976,7 +976,7 @@ run under it; contacts seen at about (7557,12170) and (7513,12128) (bus s0, s1),
    the group shows only that the row's east end is a gate and has no other contact, which does not
    decide that crossing.
 9. **Marks not drawn** (run 2). A ring about 10 px across at (7558,13793) on the top edge of row 3,
-   under `cdp4_ld`'s thin metal, in the clean shot only: neither chip-2 shot nor chip 1's metal
+   under `bc1_ld_a`'s thin metal, in the clean shot only: neither chip-2 shot nor chip 1's metal
    shot has a contact ring there. A dark spot on the VCC rail at (7790,14026) and a green dot at
    (7803,13965) in the chip-2 metal shot, with nothing under them in the clean shot. The tan strip
    x 7835-7848 along the group's east side is the gap between two metals (`notes/layers.md`).
@@ -1117,9 +1117,9 @@ run under it; contacts seen at about (7557,12170) and (7513,12128) (bus s0, s1),
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
-- Ports, `rsel14_buf`, `rsel15_buf`, `rsel17_buf`, `rsel16_buf` (`cdp4`'s selects 1-4), `cdp4_rst`, `cdp4_ld` "from outside": the selects come from south of y 15000
+- Ports, `rsel14_buf`, `rsel15_buf`, `rsel17_buf`, `rsel16_buf` (`cdp4`'s selects 1-4), `cdp4_rst`, `bc1_ld_a` "from outside": the selects come from south of y 15000
   on tracks x 6538-6668 and each also feeds a gate band of the corner gate group; `cdp4_rst` from the
-  corner gate group (believed); `cdp4_ld` from `bc1`'s strobe driver (`bc1_ld_a`, marked: AMB-038). The
+  corner gate group (believed); `cdp4_ld` (old name) from `bc1`'s strobe driver (`bc1_ld_a`, marked: AMB-038). The
   "contact near that strobe line at (7557,12975)" is the pad (7556,12983) (`busl`, piece `ctl`).
 - Ports, `cdp3_g_c2`, `cdp3_g_c3` "from outside (below)": from `cdp3`'s row A cells, columns c2 and
   c3, by line g (`cdp3_g_c2`, `cdp3_g_c3`; `busl`, piece `d6`).
@@ -1677,7 +1677,7 @@ Round 16: no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
 - Row R1 upper, "Believed, not traced" and Not done ("`g_eq_r14`, the NAND's other input (not followed)"): followed by `cdp3` (row A): it is the match line of the comparator of line g (`cdp3_g_c#`) with R14.
-- The strobe polys `wr_r15` (y 11837), `cdp4_ld` and `cdp4_ld6` are drawn as straight lines; in `cdp3`'s copy of the same latch cell the strobe `wr_r14` is a serpentine (field under each bit line and a-track metal at the band's height, the band joined through each cell's loop). Probably the same here; geometry only as far as seen (Re-read item R48).
+- The strobe polys `wr_r15` (y 11837), `bc1_ld_a` and `cdp4_ld6` are drawn as straight lines; in `cdp3`'s copy of the same latch cell the strobe `wr_r14` is a serpentine (field under each bit line and a-track metal at the band's height, the band joined through each cell's loop). Probably the same here; geometry only as far as seen (Re-read item R48).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, second batch)
 

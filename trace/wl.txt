@@ -382,13 +382,13 @@ B 11524,7487:11549,7520
 # Each starts on the pad of a poly line that comes from the bus field in the west, steps one
 # pitch east by a diagonal at y 8500-8600, and ends on one of the bus lines of the channel
 # y 9182-9435 (mra.txt draws those from x 11640).
-# mD: poly line y 7830-7850 <-> bus line B (cnt_bus_b), which goes on east into rdp2
+# mD: poly line y 7830-7850 <-> bus line B (r4_b0_q), which goes on east into rdp2
 P 11040,7830:11190,7850
 P 11180,7824:11216,7858
 C 11197,7842
 M 11199,7828 y8498 11245,8562 y9205 11268,9229 x11668 w=20
 C 11655,9228
-# mC: poly line y 7872-7893 <-> bus line C (cnt_bus_c: mra run 12; not ck_a)
+# mC: poly line y 7872-7893 <-> bus line C (r7_b0_q: mra run 12; not ck_a)
 P 11040,7872:11145,7893
 P 11137,7866:11174,7900
 C 11155,7882

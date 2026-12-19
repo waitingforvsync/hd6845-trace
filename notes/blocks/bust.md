@@ -5,7 +5,7 @@
 Wiring drawn (`trace/bust.txt`): twelve of the fourteen lines of `cdp1`'s big channel
 from its east edge (x 10845) through the cross-under at x 11230-11700 and east as metal
 to their ends at x 12000-16926, and five of the east ends joined to what they feed. No
-transistors. (The thirteenth, `cdp1_l4676`, is drawn by `r9m` the same way; the
+transistors. (The thirteenth, `c4l3`, is drawn by `r9m` the same way; the
 fourteenth, `c4l0`, does not drop: it is `amr` c0's outer line, below: an input, the counter bit `c4l0`.)
 
 
@@ -25,8 +25,8 @@ default gap bridges). East of the staircase: metal, `tools/follow.py` from each 
 | cdp1 line (x 10845) | metal y | east end | joined to |
 |---|---|---|---|
 | `c4l1` | 4655 | 12000 | `amr` c1's outer line, an input (`c4l1`; alias of `c4l1`); drop seen end to end at 3x (`c0a.png`) |
-| `cdp1_l4632` | 4697 | 12390 | `amr` c2's outer line, an input (`c4l2`; `amr_ob_c2`) |
-| `cdp1_l4676` | 4740 | 12782 | `amr` c3's outer line, an input (`c4l3`; drawn by `r9m`) |
+| `cdp1_l4632` (old name) | 4697 | 12390 | `amr` c2's outer line, an input (`c4l2`; `amr_ob_c2` (old name)) |
+| `cdp1_l4676` (old name) | 4740 | 12782 | `amr` c3's outer line, an input (`c4l3`; drawn by `r9m`) |
 | `sl_eq_r5` | 4787 | pad (13540,4787) | **R5's match**: poly south to `rdp1`'s poly x 13533-13556 from y 5450 (alias of `sl_eq_r5`) |
 | `db_b0` | 4830 / 4850 | pad (13715,4850) | **`db_b0`**: poly south at x 13706 to a pad (13705,5628) (it ends there, above `rdp1`'s eq-line load), metal west along y 5632 and down as `db_b0` (2.7x in four shots, `c5.png`; follower) |
 | `db_b1` | 4873 / 4894 | 13848 | **`db_b1`** (poly x 13845 to the data line's top, 5635) |
@@ -51,8 +51,8 @@ default gap bridges). East of the staircase: metal, `tools/follow.py` from each 
   (`cdp1` found no contact on it), towards the west logic. Where it is used: not
   followed west of x 8340.
 - **`amr`'s lines on the bus** (corrected 2026-11-17 by the trace of `amr`'s slice,
-  `notes/blocks/amr.md`): the four outer lines `c4l0`, `c4l1`, `cdp1_l4632`,
-  `cdp1_l4676` are **inputs** to `amr` (each ends on two gate contacts there), the 4-bit value
+  `notes/blocks/amr.md`): the four outer lines `c4l0`, `c4l1`, `c4l2`,
+  `c4l3` are **inputs** to `amr` (each ends on two gate contacts there), the 4-bit value
   compared with R3 bits 4-7; they are driven from the west, source not found. The inner
   lines are data bits 4-7, written into R3. The earlier text here called both outputs.
 
@@ -106,8 +106,8 @@ on a staircase of pads at x 7810-7860, from which metals run west:
 |---|---|---|---|
 | `c4l0` | y 4500, pad about (7860,4500) | not followed | c0 outer |
 | `c4l1` | y 4547, pad (7810,4547) | west to x 7532, south to (7535,4619), end not looked at | c1 outer |
-| `cdp1_l4632` | y 4592, pad (7848,4592) | west, south, west along y 4657 to (6913,4658), across the crossing field | c2 outer |
-| `cdp1_l4676` | y 4635, pad (7830,4635) | west, south, west along y 4704 to (6921,4699), across the crossing field | c3 outer |
+| `c4l2` | y 4592, pad (7848,4592) | west, south, west along y 4657 to (6913,4658), across the crossing field | c2 outer |
+| `c4l3` | y 4635, pad (7830,4635) | west, south, west along y 4704 to (6921,4699), across the crossing field | c3 outer |
 | (none) | y 4676, pad (7855,4676) | `r9m`'s `sl_eq_r5_n`; the row turns south near x 8190 | - |
 
 `sl_eq_r5` (R5's match): not drawn west of `cdp1` (a straight guess crossed `ras`
@@ -140,7 +140,7 @@ north, 45 degrees north-east under the supply metal, and north beside the stairc
   between them (5x, `c0c.png`): `rax_o0` has no second driver.
 
 So all four of `amr`'s slices put an outer output on a through-line into the west logic
-(c0 `c4l0`, c1 `c4l1`, c2 `cdp1_l4632`, c3 `cdp1_l4676`), and an
+(c0 `c4l0`, c1 `c4l1`, c2 `c4l2`, c3 `c4l3`), and an
 inner output on a data bus bit (c0 bit 4, c1 bit 5, c2 bit 6, c3 bit 7). Four slices,
 data bits 4-7, and one result each to the west: the shape of a read-back or comparison
 unit on the upper nibble. That's a guess from the wiring; the slice is not traced.
