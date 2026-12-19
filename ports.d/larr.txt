@@ -17,3 +17,4 @@ eof_nbox_s12  D      4603-4635,17333  in   the reload latch's heavy box in row s
 eof_nbox_s13  D      4603-4635,17810  in   the reload latch's heavy box in row s13 lies on the north end of eof_ld's diffusion (eof: D 4600,17810)
 vss           M      4257-4303,11040  -    rail H, north end: the west end of ur's band (ur: M 4280,11040)
 vss           M      4647-4693,11030  -    the VSS vertical east of the reload latches, north end: ur's piece (ur: M 4670,11030)
+larr_msrc_m5  M      2406-2422,11660  in   the source line of MA stage m5: the metal runs on south from the unit's pad (2414,11597) (follower: to about (2326,13900), two steps west); not read

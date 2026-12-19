@@ -210,6 +210,63 @@ all three where they cross the edges of `eof`'s devices between the cells; on th
   at x 2905 (`larr_l0nc_s10`..`s13`). Carry out of s13 continues down to a contact at
   about 3070,18122 on a horizontal poly at y 18105-18125 (not drawn).
 
+### MA latch input inverter (cell `larr_mainv`; fourth run, 2026-12-19)
+
+Beside each of `mal`'s fourteen MA output stages (cell `ral_cell`, copies m0-m13) stands one small unit that no
+package had drawn: the stage's **input inverter**. `tools/t.sh larr findcell.py 2520 11490 2850 11670 --region
+2400,6450:2950,18700 --orient 0,m0,180,m180` (metal and clean shot) finds fourteen copies, eleven upright
+345-347 px south of the centres of m0-m10 and three flipped top to bottom 345-346 px north of m11-m13. The
+master is m5's unit (x 2400-2836, y 11452-11672); all of the following is read there.
+
+Traced (2 transistors, 2 nets of its own):
+
+- **`larr_mdat_m5` = NOT `larr_msrc_m5`**, and `larr_mdat_m5` is the data input of m5's latch: `mal`'s pass
+  transistor (gate `ck_out`) lies between it and `ral_a_m5`.
+- **Input, `larr_msrc_m5`**: a pad with a contact at (2414,11597) (ring and centre in both metal shots, a green
+  hole in the clean shot, neutral in chip 2's stripped shot: `px.py row 11596 2390 2700 5 metal,acid,acid1b`),
+  and the poly row y 11587-11605 from the pad east under the bundle metal x 2458, the `ck_out` trunk and the VSS
+  rail to its end at x 2670 (same profile). The pad's metal leaves it **south** (x 2406-2422, seen at y 11622);
+  the metal that comes down the same track from the north turns west at y 11545-11567 and is another net: bare
+  ground right across x 2392-2436 at y 11573 in both metal shots (`px.py row 11573 2392 2436 4 metal,metal1`).
+  The metal is drawn 63 px, to a port; `follow.py 2413 11640 S --gap 16` runs it on south with two steps west
+  to an end at about (2326,13900): not read (Not done).
+- **Pull-down** (W/L 47/18) under the VSS rail x 2605-2655: the row over one diffusion, the wire north of it
+  and the box with the rail's contact (2626,11630) south of it. Under the rail the clean shot has tan
+  (194-202/145-185/132-140) at y 11564-11580, the row's salmon at y 11588-11600 and tan again at y 11612-11652,
+  with single edge lines between and no pink; the row is brighter here (235-246/152-184/121-129) than the two
+  rows that cross the same rail over field at y 11680 and y 11832 (207-220/139-174/111-123): `px.py col 2628
+  11540 11700 4`, `col 2628 11812 11852 4`. West of the rail the ground south of the row is field (the olive
+  textured blocks between the metals' margins are open field, trap 28: plain in the metal shots, red minus
+  green -7 in chip 2's stripped shot at (2593,11540)).
+- **Output wire, `larr_mdat_m5`**: a diffusion wire y 11559-11579 from the box at its west end (below) east
+  under the VSS rail and under the force line `rst_ma` (x 2690-2705; tan right through, no hole, the metal
+  keeps its width: `px.py row 11569 2575 2850 5 metal,acid1b`) to the load. In the open it is plain in both
+  metal shots (blue 80-87 in chip 2, green 117-119 in chip 1, against 57-65 and 75-89 for the poly row 25 px
+  south: `px.py col 2593 11536 11616 4`, `col 2674 11540 11616 4`).
+- **Depletion load** (W/L 30/53): the poly block x 2724-2777, y 11534-11598 over the band y 11552-11582 that
+  runs from the wire to the box with the VCC rail's contact (2808,11580) (edge lines across the block at
+  y 11552 and y 11582 in both chip-2 shots: `px.py col 2748 11522 11606 3`). Its gate is tied to the output:
+  the block's south band (y 11587-11597) stands on a buried-contact box (2721-2749, 11601-11630) with one dark
+  band of 10 px between it and the box's plain centre (x 2728-2739, y 11611-11621), and the wire's stem
+  (x 2699-2722, down the block's west side) enters the box from the west (`px.py col 2733 11584 11640 3`,
+  `row 11614 2684 2760 3`).
+- **To the latch**: the wire's west end is a second buried-contact box (2546-2577, 11550-11577; plain centre
+  x 2555-2564, y 11553-11562). West of it stands a poly bar x 2517-2541, y 11457-11558 whose both ends are
+  free (field at y 11440-11450 and y 11570-11580 on its centre line: `px.py col 2528 11430 11612 5`) and whose
+  east side has field beside it from y 11490 to y 11532 (`px.py col 2547 11440 11580 4`) and one dark band
+  with no field on the rows of two boxes: the wire's, and a like box (2546-2577, 11452-11478; centre x 2555-2567,
+  y 11458-11470) on the south end of the pass-transistor strip of `mal`'s m5. The bar is read as tied into
+  both (trap 42: one band of 10-12 px, no field seen; the bar has no other end), so it carries the inverter's
+  output to the latch. In the RA copies of the cell the same place is the input's buried contact
+  (`trace/ral.txt`, "s0's input").
+
+Supplies: the unit's two contacts are on the VSS rail x 2605-2655 and the VCC rail x 2785-2835, which are
+`mal`'s rails (its labels); a piece of each rail is drawn in the cell, overlapping `mal`'s piece of the stage.
+The rails between the stages are otherwise undrawn (Not done).
+
+Not the unit's, seen and not drawn: two poly rows that cross the column at y 11660-11690 (it turns north at
+x 2870) and y 11820-11845 (line H's west end, "Bit numbering" below).
+
 ### Bit numbering (two driver inputs followed to the left column; order still open)
 
 Carry direction makes s0 the least significant bit of group 0 and puts group 2 above
@@ -297,6 +354,12 @@ Third run (`ports.d/larr.txt` holds these; the table above is not in the file ye
 | `vss` vertical | metal x 4647-4693 | 4670,11030 | - | `ur`'s piece (its port) |
 
 The VCC metal x 4430-4480 ends in `larr`'s own band below the array (y 18520): not a port.
+
+Fourth run (in `ports.d/larr.txt`):
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `larr_msrc_m5` | metal x 2406-2422 | 2414,11660 | in | the source line of MA stage m5, on south from the input inverter's pad (2414,11597); not followed |
 
 ## Ambiguities
 
