@@ -24,7 +24,7 @@ P 12792,18340 x13146 w=18           # under VCC (12890-12985), ck_b (13022), ck_
 C 13132,18337
 M 13132,18352 y16550 w=22          # vertical trunk, x 13122-13143; ends at the next contact
 C 13131,16562
-P 13116,16552 x13730 w=42           # wide poly right, under six vertical metals
+P 13116,16552 x13730 w=42           # wide poly right, under nine vertical metals (no contact on any: trunks run 2)
 C 13715,16562
 M 13715,16724 y15918 w=24           # rail at the left edge of the logic below the decode array
 N M 12000,18342 ck_out
@@ -60,7 +60,7 @@ M 10356,18568 y18473 w=18
 M 10311,17908 y18473 x10442 y18342 x10398 y17689 x10441 y17238 w=18   # ring; the right-hand vertical (ck_out #2) ends on a pad (10439,17238) of a poly row (eof run 55: it was drawn on north to y 16880, across 40 px of open poly row y 17186-17225 where neither metal shot has a metal; the track x 10441 north of there is another metal, from a pad (10441,17168))
 M 10320,17908 x10230 w=16           # ck_out #1 turns left along y 17900-17915; west of x 10230 it is drawn by eof (piece in350)
 C 10358,18470 s=22x22
-P 10345,18470 x10600 w=24           # poly right, to a device at 10600-10710 x 18390-18525 (not traced)
+P 10345,18470 x10600 w=24           # poly right, the gate of eof's inverter eof_w16040 (eof run 106); the contact has a hole in all three stripped shots (trunks run 2)
 # (B)
 P 9350,18937 x8552 w=34
 C 8567,18946
@@ -98,7 +98,9 @@ N M 13066,17500 ck_a
 # diagonal supply metals, up at x 13200, left in poly under the vertical metals, then
 # bus line L4 to the left. At its left end a poly T joins it to bus line L6's left
 # piece (the clock trace's rst_ck: gate g5's input) and to the contact at (10810,18470)
-# from which the run to the left of the die starts (clock.md; not yet re-followed).
+# from which the run to the left of the die starts (clock.md).
+# trunks run 2 (2026-12-19, R4): every metal, pad and poly hop from gate 0's metal to (6798,16183) re-read at 3-4x
+# in three or four shots: as drawn, no tap (notes/blocks/trunks.md, "Run 2").
 M 13849,18590 y18775 x13508 w=18
 C 13522,18774
 P 13536,18776 x13202 y18385 x12835 w=20
@@ -124,7 +126,7 @@ P 10822,18600 x10666 w=22
 C 10680,18600
 M 10693,18601 x10268 y18426 x9764 w=19       # middle one of three bus lines (y 18383, 18426, 18470)
 C 9777,18425
-P 9790,18425 x9544 w=20             # under the vertical metals x 9640-9760 (links seen at 1x)
+P 9790,18425 x9544 w=20             # under the vertical metals x 9635-9690 and x 9712-9738
 C 9557,18425
 M 9570,18426 x8590 w=19
 C 8602,18428
@@ -156,7 +158,7 @@ M 7047,8536 x6930 y8452 x6757 y8366 x6690 w=18   # continues left (not followed)
 # down the routing channel at x 13674.
 P 13781,18165 y18066 w=26
 C 13782,18080
-M 13770,18082 x14543 y16992 x13952 y16907 x13642 w=17
+M 13770,18082 x14543 y16997 x13952 y16907 x13642 w=17   # the top line's centre is y 16997 (drawn on y 16992 until trunks run 2)
 C 13655,16908
 P 13655,16921 y16809 w=22
 C 13655,16822
@@ -176,6 +178,9 @@ N M 16817,17900 e_b
 # metal below the input row, comes up through the VCC band in poly (x 16537, 16584,
 # 16625), runs diagonally up and left under the nested metal lines, and ends at a
 # contact from which a vertical metal goes up (x 16298, 16342, 16385).
+# trunks run 2 (2026-12-19, R4): three polys in, three out, in the same order, in all four shots; the diagonals lie
+# on x - y = -1605, -1540, -1475 (clean shot under the nested metals, chip 2's metal shot in the open stretch
+# y 18050-18150); the second and third were drawn 9 and 13 px east of that until then.
 P 15174,18555 y18632 w=25
 C 15170,18618
 M 15157,18619 x16548 w=18
@@ -189,7 +194,7 @@ P 15802,18555 y18676 w=25
 C 15802,18663
 M 15789,18664 x16582 y18566 w=18
 C 16582,18578
-P 16584,18592 16584,18115 16342,17873 16342,17502 w=18
+P 16584,18592 16584,18124 16342,17882 16342,17502 w=18
 C 16342,17515
 M 16342,17528 y16593 w=17          # rs_d ends here (bd2, measured); was drawn on to y 16200
 N M 16342,17000 rs_d
@@ -197,7 +202,7 @@ N M 16342,17000 rs_d
 C 16428,18535
 M 16415,18535 x16635 w=20
 C 16622,18535
-P 16625,18549 16625,18087 16385,17847 16385,17547 w=18
+P 16625,18549 16625,18100 16385,17860 16385,17547 w=18
 C 16385,17560
 M 16385,17573 y16160 w=17           # top end at about y 16170 (seen at 1x)
 N M 16385,17000 cs_d
@@ -243,7 +248,7 @@ N M 5277,3000 res_b
 # the VCC bus, turns left at y 18760 under the VCC pad's bus, and from a contact at
 # (8600,18770) runs left in metal to a contact at (7500,18772) on a wide poly that
 # belongs to the cell row at 6945-7540 x 18750-18940 (not traced).
-M 9435,19902 x9465 y19322 w=20
+M 9465,19912 y19322 w=20            # the metal's body is x 9458-9478; it turns east at y 19892-19912 onto the clock trace's line (no metal west of x 9455 there: trunks run 2)
 C 9467,19335
 P 9460,19348 y18760 x8587 w=34      # 9440-9480, then y 18745-18778
 C 8600,18770
