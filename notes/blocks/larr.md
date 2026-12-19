@@ -12,12 +12,12 @@ the east column (x 3900-4720) is `eof`'s.
 
 Fourth and fifth runs (2026-12-19): **the input inverter of each MA output stage** (cell `larr_mainv`, 2
 transistors, at all fourteen of `mal`'s stages in the left column, x 2400-2840; no `?` item): `larr_mdat_m#` =
-NOT `larr_msrc_m#` is the data input of the latch of stage m# (which drives MA#). **The source lines of m0-m4
-are traced** (fifth run; review round 5): each is a bundle metal from the stage's pad to an end pad, and a
-poly from there to the west end of line H of counter row s(#+1), so `larr_msrc_m#` = `larr_h_s(#+1)` =
-the compared line of row s# (`cdp4_bus_s7` .. `s3`), marked only by line H's own old `?B`/`?D` under rail E.
-The bit order s# = MA# holds for these five. m5-m8 are surveyed, not drawn; m9-m13 are drawn to ports only.
-What is left: Not done.
+NOT `larr_msrc_m#` is the data input of the latch of stage m# (which drives MA#). **The source lines of m0-m5,
+m7 and m8 are traced** (fifth run; review rounds 5 and 6): each is a bundle metal from the stage's pad to an
+end pad, and a poly from there to the west end of line H of counter row s(#+1), so `larr_msrc_m#` =
+`larr_h_s(#+1)` = the compared line of row s# (`cdp4_bus_s7` .. `s2`, `cdp4_bus_s0`, `cdp3_g_c7`), marked only
+by line H's own old `?B`/`?D` under rail E. The bit order s# = MA# holds for these eight. m6 is surveyed, not
+drawn (it goes by a cross-under to gap 1); m9-m13 are drawn to ports only. What is left: Not done.
 
 
 ## Inventory
@@ -768,25 +768,48 @@ between edges at 2323 and 2338), drawn 2318-2338, now 2322-2340. After the fixes
 
 Round 5: no findings that change a connection.
 
+**Round 6, full review of a batch of three wiring pieces: the source lines of m5, m7 and m8** (2026-12-19;
+commit 0a64af4e; images `cache/scratch/larr/review-6/`, 28 files; one fresh reviewer on Fable). Told to suspect:
+m5's two steps (the right track; the corner at y 13052 against the pad (2371,13094)); m7's and m8's long
+straight metals, read with a text tool only (two metals end to end, a pad in the run, an arm); m8's turn east
+into its pad; the three end pads; m5's row past the force line's end pad (2697,13852); the joins to H1 (a step
+under the rail or under the metal x 2880-2900; m8's column: break, tap, the contact box at (2894,15368), a run
+past y 15555); each row under the rails, the trunk and the bundle metals. Checked: the extraction and
+`sameconn.py 7f46cacc` (only the three joins); m5's step at y 12316 at 3.5x in both chips with a text map, and
+the one at y 13052 (8-10 px of bare ground between the corner and the pad at y 13066-13072 in all four shots);
+m7's and m8's metals on `tl5_tracks.py v`, flank scans in both chips and views of the full runs at 2.3x in
+both chips (the dim stretch at (2372,14380-14401) is a blemish of chip 2); m8's turn at 4.7x in four shots (a
+plain corner, ground south and west, the track x 2458 empty above and below the pad); the three end pads (ring,
+bright centre, hole, poly east only); the force pad's poly (ends at about y 13868, field between it and the
+row in three shots at x 2685, 2697, 2710); the rows (straight, continuous, no step, branch, hole or diffusion
+under either rail, the trunk, the thin metal or the bundle metals; the rails at 4.4x); the joins of m5 and m7
+(no break across x 2841-2877); m8's column (one poly y 15295-15555, no edge line across it in either chip, it
+ends at y 15555 into H1; apart from the rail's diffusion box (2775-2838, 15372-15447) and from the L0 contact
+box at (2894,15368)). Weaker, by the reviewer's own word: the ground stripe between the column and the L0 box
+is resolved in chip 1's two shots only (chip 2 has one dark band there; "no transistor" rests on the absent
+edge lines across the column in both chips); chip 1 has a smudge on the column's foot at (2859-2868,15545), so
+the join there is read from chip 2's two shots. Not checked: the metal under the 8-14 px bars where rows cross
+beneath; H1 east of x 2900 and line H's `?B`/`?D` under rail E; the start pads beyond their south exits.
+
+No finding.
+
+Round 6: no findings.
+
 ## Not done
 
 Take next, in this order:
 
-- **The source lines of m5-m8** (surveyed in the fifth run, nothing drawn; `cache/scratch/larr/survey.md`,
-  "Batch 2 survey", is on the tracer's machine only, so the readings are repeated here; all four metals pass
-  `tools/tl5_tracks.py v` without a break). m5: from the port (2414,11660) south, west to x 2372 at y 12316 and
-  to x 2329 at y 13052, end pad (2329,13898); its row y 13882-13905 runs straight east into H1 of s6. m7: from
-  (2371,13157) straight south to an end pad (2372,15067); row y 15055-15078 straight into H1 of s8. m8: from
-  (2414,13807) south to y ~15295, east 35 px to a pad (2452,15302); row y 15290-15312 east to a column
-  x 2843-2863 that runs south (to H1 of s9, y 15535-15555: its foot not yet looked at). **m6**: from (2458,12462)
-  straight south to a pad (2458,13962); a poly y 13952-13972 from it east under the `ck_out` trunk to a second
-  pad (2560,13962); a metal x 2552-2572 south to a pad (2566,14172); a poly row y 14160-14182 east to the
-  column x 2843-2863, south to y ~14375, east under rail A as a row y 14362-14382 into gap 1, where it is a
-  copy of `larr_top_n`'s line H about 2,861 px south of the master (a box at x ~3030, a strip y 14352-14372, a
-  T under rail E, a box, and a row east at y ~14375-14395 that `tl5_tracks.py rows row 2840 4120 6 14382` shows
-  as poly to `eof`'s port `cdp4_bus_s1` (4095,14384)): believed the compared line of s6; draw it in place, not
-  as an instance (no carry-in there). The lower row of the gap (y 14380-14400, from the carry-out contact
-  (3094,14390)) is another net and ends or steps at x ~3290: read it at rail E before drawing either (trap 10).
+- **The source line of m6** (surveyed in the fifth run, nothing drawn; the readings are repeated here because
+  the survey file is on the tracer's machine only). The metal from the port (2458,12462) runs straight south
+  (`tools/tl5_tracks.py v 2458 12416 13980`: no break) to a pad (2458,13962); a poly y 13952-13972 from it east
+  under the `ck_out` trunk to a second pad (2560,13962); a metal x 2552-2572 south to a pad (2566,14172); a
+  poly row y 14160-14182 east to the column x 2843-2863, south to y ~14375, east under rail A as a row
+  y 14362-14382 into gap 1, where it is a copy of `larr_top_n`'s line H about 2,861 px south of the master (a
+  box at x ~3030, a strip y 14352-14372, a T under rail E, a box, and a row east at y ~14375-14395 that
+  `tl5_tracks.py rows row 2840 4120 6 14382` shows as poly to `eof`'s port `cdp4_bus_s1` (4095,14384)):
+  believed the compared line of s6; draw it in place, not as an instance (no carry-in there). The lower row of
+  the gap (y 14380-14400, from the carry-out contact (3094,14390)) is another net and ends or steps at
+  x ~3290: read it at rail E before drawing either (trap 10). Take it in one batch with the next item.
 - **Line H under rail E** (Ambiguities; the `?B`/`?D` of `larr_top_n`, on which all the `larr_mdat_m#`
   equations now depend): a re-read at its own place, with the eleven copies and the gap copy. Measured in the
   fifth run at s1 (the same in s2, s4, s5; `px.py row 11522 3296 3368 3`, `row 11495`, `col 3316 11478 11566 3`,
