@@ -644,26 +644,27 @@ P 2400,11580:2430,11614                 # m5: pad
 C 2414,11597 s=22x22
 M 2414,11597 y11660 w=16
 P 2428,11587:2548,11605
-# m0-m4, m6-m8: as m5, each pad on its own bundle metal, which leaves every pad south (63 px, to a port).
+# m0-m4, m6-m8: as m5, each pad on its own bundle metal, which leaves every pad south (m6-m8: 63 px, to a port;
+# m0-m4: to its end pad, drawn with the rows below).
 P 2444,8500:2474,8534                 # m0: pad
 C 2458,8517 s=22x22
-M 2458,8517 y8580 w=16
+M 2458,8517 y9692 x2414 y10256 x2371 y10861 x2328 y11466 w=16   # ... on south, a step west at each of three staircases, to its end pad (below)
 P 2472,8507:2547,8525
 P 2401,9107:2431,9141                 # m1: pad
 C 2415,9124 s=22x22
-M 2415,9124 y9187 w=16
+M 2415,9124 y9648 x2371 y10212 x2328 y10819 x2284 y11835 w=16
 P 2429,9114:2547,9132
 P 2443,9715:2473,9749                 # m2: pad
 C 2457,9732 s=22x22
-M 2457,9732 y9795 w=16
+M 2457,9732 y10299 x2414 y10906 x2371 y11515 x2328 y12229 x2284 y12482 w=16
 P 2471,9722:2547,9740
 P 2443,10322:2473,10356                 # m3: pad
 C 2457,10339 s=22x22
-M 2457,10339 y10402 w=16
+M 2457,10339 y10950 x2414 y11557 x2371 y12273 x2329 y12525 w=16
 P 2471,10329:2547,10347
 P 2443,10972:2473,11006                 # m4: pad
 C 2457,10989 s=22x22
-M 2457,10989 y11052 w=16
+M 2457,10989 y12360 x2415 y13180 w=16
 P 2471,10979:2547,10997
 P 2444,12382:2474,12416                 # m6: pad
 C 2458,12399 s=22x22
@@ -689,3 +690,33 @@ P 2520,17555:2549,17573                 # m12: corner (flipped)
 P 2520,17500:2538,17573
 P 2520,18206:2549,18224                 # m13: corner (flipped)
 P 2520,18151:2538,18224
+
+# --- the source lines of m0-m4 (fifth run): each bundle metal from its pad south, one track west at every
+# staircase, to an end pad with a contact on a poly; the poly crosses the left column as a row and joins line H
+# (H1) of a counter row at x 2843-2875.  So larr_msrc_m# is larr_h_s(#+1), the compared line of row s#.
+# m0: end pad (2328,11466); the poly leaves the pad south as a column under m2's metal, then east, then north.
+C 2328,11466 s=22x22
+P 2313,11449:2343,11490
+P 2328,11480 y11683 x2853 y11511 x2875 w=20
+@alias larr_h_s1 larr_msrc_m0
+# m1: end pad (2284,11835); row east, column south to H1 of s2
+C 2284,11835 s=22x22
+P 2269,11820:2301,11850
+P 2284,11834 x2853 y11988 x2875 w=20
+@alias larr_h_s2 larr_msrc_m1
+# m2: end pad (2284,12482); row east; under the L0 metal x 2880-2900 it steps one track north onto H1 of s3
+C 2284,12482 s=22x22
+P 2269,12467:2301,12498
+P 2284,12485 x2893 w=20
+P 2879,12455:2905,12496
+@alias larr_h_s3 larr_msrc_m2
+# m3: end pad (2329,12525); row east, column south 400 px to H1 of s4
+C 2329,12525 s=22x22
+P 2313,12508:2345,12541
+P 2329,12527 x2853 y12942 x2875 w=20
+@alias larr_h_s4 larr_msrc_m3
+# m4: end pad (2415,13180); row east, column south to H1 of s5
+C 2415,13180 s=22x22
+P 2400,13164:2431,13196
+P 2415,13179 x2853 y13420 x2875 w=20
+@alias larr_h_s5 larr_msrc_m4
