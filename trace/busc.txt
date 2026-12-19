@@ -144,3 +144,53 @@ M 17440,17866:17518,17906              # D2's strap, east
 M 17468,17866:17518,18430              # south
 M 17400,18381:17518,18431              # west onto inrow's rail
 M 17468,18192:17720,18254              # east arm (port)
+
+# ---- Run 3 (2026-12-19), piece d7p: D7's input protection and the input line d7_in.
+# dpad left D7's protection untraced. It is dpad's cell dpad_prot mirrored top to bottom (findcell on the
+# clean shot: score 0.84 at 17846,17795; on the metal shot 0.75), so the neck is at the top and the frame's
+# tie run at the foot.
+@requires dpad
+@inst dpad_prot 3,11510 mx=17842.5 rot=180 o=17842.5,6285 tag=d7
+# Per copy, as dpad draws them for D0-D6: the frame's tie run (here at the foot, y 18085-18105) ends west
+# on a pad under the VSS rail's own metal, with a contact (ring in both metal shots, r3_e2.png 2.6x).
+P 17712,18084:17746,18110
+C 17727,18097 s=24x22
+# The series strip's last stretch: dpad draws D7's strip to x 17920; it runs on west along y 17528-17548
+# into the top of the node's neck (x 17825-17855), north of the frame's U (y 17568-17590). No poly crosses it.
+D 17835,17538 x17925 w=20
+# The input line d7_in: from the node's metal column a thin metal north to pad A (17838,17492), a poly row
+# west under two thin metals and the VSS rail (orange in chip 2's metal shot at five open places, no branch:
+# tools/eof_tee.py h 17485 17503 17582 17818) to pad B (17556,17493), a thin metal north (x 17550-17567 over
+# field; no break, no arm) to pad C (17558,17122), and a poly column north under d_hiz's metal (no contact:
+# 8 px of open ground between that metal and the pad's ring) to dbus' port (17531-17548,17000).
+M 17838,17492 y17525 w=16          # from pad A south onto the cell's stub (y 17520-17590)
+P 17820,17477:17858,17510          # pad A
+C 17838,17489 s=24x22
+P 17556,17494 x17825 w=18          # the row
+P 17540,17478:17578,17510          # pad B
+C 17556,17493 s=24x22
+M 17558,17493 y17122 w=16
+P 17536,17104:17578,17140          # pad C
+C 17558,17122 s=24x22
+P 17531,16995:17548,17110          # column north to dbus' poly (P 17531,16705:17548,17000)
+N M 17558,17300 d7_in
+@alias d7 d7_in
+
+# ---- Run 3 (2026-12-19), piece vccs: three VCC rails that stopped short of the VCC band along the top of
+# the input row (inrow: M 13690,18130:17420,18258). Metal only, over field and over other nets' poly
+# cross-unders; no contact on any of them (no ring in either metal shot, no diffusion beneath).
+# (a) Run 2's wide vertical on south from y 17420 to the band: its west edge is x 16974 down to the arm and
+#     x 16952 below it. Three poly rows pass under it (y 17945, 18010, 18078: other nets' hops).
+M 16974,17410:17040,17525
+M 16952,17518:17040,18140
+# (b) bd2's rail x 16491-16539 (drawn to y 17100) runs on south to y 17564 and turns east as an arm
+#     y 17518-17564 into the vertical. Six poly columns pass under the arm and one lies under the rail's foot.
+M 16491,17095:16539,17564
+M 16491,17518:16980,17564
+N M 16700,17541 vcc
+# (c) regs' rail x 15795-15890 (drawn to y 17500) on south to the band, over the nine hop rows.
+M 15798,17495:15890,18140
+N M 15844,17700 vcc
+# (d) bd3's supply rail x 14584-14634 (drawn to y 17300) on south to the band, over the hop rows.
+M 14586,17295:14634,18140
+N M 14610,17730 vcc

@@ -1,2 +1,4 @@
 # busc: bus field between the strobe logic and the input buffer row. Format: x0,y0:x1,y1  kind  name | description
 17040,17120:17450,17965  io  data output enable driver | d_hiz = NOT rd_data_e, buffered: two inverters and a push-pull output stage of wide transistors; d_hiz north and east to the pad cells
+17685,17470:18000,18110  io  D7 input protection | grounded-gate clamp on the pin's node (dpad's cell, mirrored top to bottom), fed by the pad's series strip; the node's line d7_in leaves north-west to the input inverter
+16491,17100:17040,18140  power  VCC rail and arm to the band | the rail x 16491-16539 and its arm y 17518-17564 into the wide vertical x 16952-17040, down to the input row's VCC band

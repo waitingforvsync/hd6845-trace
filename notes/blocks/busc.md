@@ -1,8 +1,32 @@
 # busc: the bus field between the strobe logic and the input buffer row
 
-Region x 13200-17750, y 16900-18560 (master list). Trace: `trace/busc.txt`. Only the block below the data bus
-column is traced here (run 1); the rest of the region is other packages' wiring (`cdp4`, `regs`, `bd2`) or
-untraced.
+Region x 13200-17750, y 16900-18560 (master list), and since run 3 x 17750-18150, y 17040-18150 (D7's input
+protection, which `dpad` left). Trace: `trace/busc.txt`. Most of the region is other packages' wiring and gates
+(`cdp4`, `regs`, `bd1`-`bd3`, `inrow`); this package drew what they left.
+
+## Status
+
+As of 2026-12-19 05:42 +0000 (run 3, a run of Tom Seddon's loop; Claude Fable 5.2). **The package is finished:
+nothing in its region is undrawn** (the cuts behind that are under "Run 3", "The survey").
+
+- **The driver of `d_hiz`** (run 1; x 17040-17450, y 17070-17965; 10 transistors, firm): `d_hiz` = NOT
+  `rd_data_e`, two inverters and a push-pull stage; its two supply metals (run 2).
+- **D7's input protection and input line** (run 3; x 17500-18000, y 17000-18110; 1 transistor): `dpad`'s cell
+  `dpad_prot` mirrored top to bottom, its tie contact, the last stretch of the pad's series strip, and the line
+  `d7_in` from the protection node to `dbus`' input inverter. With it `d7_a` = NOT `d7`: the pin D7 reaches its
+  input buffer by drawn geometry, as D0-D6 do. No uncertain item.
+- **Three VCC rails to the VCC band** (run 3; metal only): `bd3`'s rail x 14586-14634, `regs`' x 15798-15890 and
+  `bd2`'s x 16491-16539 with its arm y 17518-17564 into this package's wide vertical x 16952-17040, each drawn on
+  south to `inrow`'s band (y 18130). `vcc` falls from 30 separately drawn pieces to 26.
+
+## Not done
+
+Nothing in the package's region (x 13200-17750, y 16900-18560; x 17750-18150, y 17040-18150). Left to other rows:
+
+1. **The comb inside the protection** (x 17868-17920 of the cell; here y 17590-17975): not drawn in any of the
+   eight copies (`notes/blocks/dpad.md`, "Seen and NOT drawn"; AMB-005). D7's copy has it like the others.
+2. `inrow`'s band is a rectangle from y 18130; its real top edge lies at y 18160-18172 between x 16550 and 16950
+   (view `r3_j1.png`). Geometry only: the rails drawn here reach the rectangle and the metal is one.
 
 ## Run 1 (2026-11-27), piece `dhz`: the driver of `d_hiz`
 
@@ -152,10 +176,10 @@ and y 17915-17935); the area east of the top group (17385-17460, 17105-17260).
 | `vcc` | metal | x 17040, y 17130-17270 (west) | supply | the wide metal from the column's VCC rail |
 | `vss` | metal | (17442,17880) (east) | supply | the east rail's foot; goes on east, not followed |
 
-### Not done
+### Left after run 1 (both done since)
 
-- Where the east rail goes from its foot.
-- The rest of `busc`'s region.
+- Where the east rail goes from its foot: run 2.
+- The rest of `busc`'s region: run 3.
 
 ## Run 2 (2026-11-27), piece `sup`: the driver's two supply metals
 
@@ -187,6 +211,135 @@ reasoning (Ambiguity 1); both are now joined by drawing to rails other packages 
   metal from x 17690 on (`dbus`' "VSS trunk x 17690-17765"): drawn to x 17720.
 
 So Ambiguity 1 of run 1 is closed as far as `inrow`'s rail and `dbus`' trunk are VSS.
+
+## Run 3 (2026-12-19), pieces `d7p` and `vccs`: D7's input protection and line, three VCC rails
+
+Tom Seddon's loop, on Claude Fable 5.2, 2026-12-19 05:42 +0000. One transistor (a clamp), no new net (`d7_in`
+becomes the pad's net `d7`), no uncertain item. Full extraction: 2536 nets, 5357 transistors, 0 errors,
+0 warnings; `vcc` 30 separately drawn pieces to 26. Views in `cache/scratch/busc/`, names beginning `r3_`.
+
+### The survey: what was left in the region
+
+`.venv/bin/python tools/undrawn.py 13200 16900 17750 18560 --cell 150` (diffusion and poly, 40 px) and the same
+with `--layers M --near 25`, then every cell above about 40 % looked at on views with every package's trace
+outlined: the whole region at 0.56x (`r3_s1w`, `r3_s1e`), and at 1x x 16300-16940 / y 16900-17560 (`r3_a1`),
+x 16760-17400 / y 17100-17760 (`r3_a2`), x 15560-16200 / y 17320-18220 (`r3_b1`), x 17360-17780 / y 16900-18200
+(`r3_c1`), x 17480-18120 / y 17040-18120 (`r3_c2`), x 16440-17120 / y 17380-18280 in the metal and the clean
+shot (`r3_j1`, `r3_j2`). What these cuts show: the bus field west of x 15450 is metal tracks and hop rows, all
+drawn; the gate groups at x 15560-16260 are `bd2`'s, `bd3`'s, `regs`' and `cdp4`'s and are drawn. Undrawn were
+only the two pieces of this run. After it the metal map has no cell above 30 % except bare ground
+(x 15600-15790 and 15900-16050 at y 17500-17700; x 16800-16950 at y 17350-17500; x 17400-17550 beside the
+driver's rail). The cuts say nothing about a unit that is drawn without its load or a row drawn short.
+
+Leads of the Queue row, closed without drawing:
+
+- "Open green areas at x 16990-17125, y 17150-17380" (`tools/opendiff.py`): they lie under the wide VCC metal
+  x 16976-17040, not in the open. The clean shot there is pink within 12 px of each edge of the metal and grades
+  to green in the middle with no outline (`tools/px.py row 17300 16960 17060 6 acid1b,acid`: 174-180/118-124/121
+  at x 16972-16984 and 17032-17044, 110/160/87 at x 17002-17014); the same tint lies under `bd2`'s rail
+  ((16515,17300): 133/148/104) and under this metal at (16995,17700). Field under the middle of a wide metal
+  (guide, trap 1), not a diffusion.
+- "What lies under the supply rail x 16490-16541 south of y 17100": field, and from y 17460 one poly column
+  x 16506-16528 of another net lengthwise under it (drawn by its package; no contact: `r3_k1.png`, 2.5x, three
+  shots).
+- "The column under `bd2`'s left ground rail below y 17400" and "the unit east of the VCC rail beside `regs`'
+  inverter": drawn since (`r3_b1.png`).
+
+### Piece `d7p`: D7's input protection (x 17685-18000, y 17560-18110)
+
+`dpad` drew the protection of D0-D6 as its cell `dpad_prot` and left D7's ("Not traced: ... D7's protection").
+**It is the same cell mirrored top to bottom**:
+
+    tools/t.sh busc findcell.py 17685 6050 18000 6520 --min 0.4 --region 17500,17300:18300,18200 \
+        --orient 0,m0,180,m180 --layer acid1b --cell dpad_prot
+    @inst dpad_prot 3,11510 mx=17842.5 rot=180 o=17842.5,6285    # score 0.84 at 17846,17795   (metal shot: 0.75)
+
+placed so in `trace/busc.txt` (`@requires dpad`, tag `d7`). The copy read against the photos (`r3_e1.png` 1.65x,
+metal and clean shot with the overlay; `r3_g12.png` 2.5x, the master's top end above D7's foot end;
+`r3_i12.png` 4.4x, the U and the outer strip's corner):
+
+| Part of the cell | In D7's copy |
+|---|---|
+| rail side, nine contacts to the VSS rail | x 17688-17775, contacts x 17696-17721, y 17583-17968: nine rings on the rail in the metal shot |
+| clamp gate (frame's left arm) | x 17781-17811, y 17570-18020: red-brown poly in the open between the rail and the node's metal |
+| node, nine contacts, metal column | x 17813-17871; column x 17817-17853; pits in the clean shot |
+| frame: the arm across | at the foot, y 17982-18020 (the master's top arm) |
+| right arm, the U, the outer strip | x 17923-17958; the U at the top, y 17568-17590, x 17923-17998; outer strip x 17981-17998 down to y 18105: salmon under the VCC band, one piece (`r3_i12.png`) |
+| the tie run to the rail | at the foot, y 18085-18105, west to x 17715; khaki field between it and the frame's arm, as at the master |
+| neck and metal stub | at the top: neck x 17825-17855, y 17534-17590; stub x 17826-17850, y 17520-17590 |
+
+Per copy, as `dpad` draws them for D0-D6:
+
+- **The tie's contact**: the run ends west on a pad under the VSS rail's own metal with a contact at
+  (17727,18097): a ring x 17712-17745, y 18082-18115 with a bright centre in both metal shots, a cream pad with a
+  green hole in the clean shot (`r3_e2.png` 2.6x both metal shots; `r3_g12.png`). The rail is one metal past it
+  (`tools/px.py col 17727 17980 18200 10 metal,metal1`: red 178-223 in chip 2 from y 18010 to 18070 and from
+  18130 on, the ring between). So the frame, the clamp's gate, is on `vss` as in the other seven: a grounded-gate
+  clamp, W/L 397/30, `kind=clamp`.
+- **The series strip's last stretch**: `dpad` draws D7's strip to x 17920. It runs on west along y 17528-17548
+  into the top of the neck, 20 px north of the U; no poly crosses it. `tools/px.py row 17538 17816 17932 3
+  acid1b,acid,metal`: open diffusion from x 17867 to 17915 (clean shot green 105-129/137-162/57-77; chip 2's
+  stripped shot red over green by 28-38; chip 2's metal shot 168-173/125-134/91-98, pinker than the ground west
+  of the neck, 167-170/146-149/80-85). Between strip and neck each shot has one dark line of 6-8 px at the edge
+  of the stub's metal, at its own x (clean shot 17858-17864, chip 2's stripped shot 17849-17855, metal shot
+  17849-17852 and nothing at 17858-17864): the metal-edge line `dpad` found at the other copies' necks, not two
+  edges with field between. Control, the row 22 px south (`px.py row 17560 17816 17890 3 acid1b,acid`): east of
+  the neck's line chip 2's stripped shot has field (red over green by 5-11 at x 17861-17867).
+
+### Piece `d7p`: the input line `d7_in`
+
+From the node's metal column to `dbus`' port, 1,150 px, no transistor and no branch:
+
+| Stretch | Geometry | Evidence |
+|---|---|---|
+| stub to pad A | thin metal x 17830-17846 from the cell's stub (y 17520) north to a pad (17838,17489) | `tools/tl5_tracks.py v 17840 17470 17600`: metal from the ring to the column, one 9 px bar at y 17527-17536 (the strip's edge beneath); green hole at y 17494; `r3_d1.png`, `r3_d2.png` (4x, four shots): ring and bright centre in both metal shots, pits in chip 2's stripped shot |
+| pad A to pad B | poly row y 17485-17503, x 17556-17825, under the thin metals x 17590-17610 and 17625-17650 and the VSS rail | orange in chip 2's metal shot at five open places (146-185/88-128/42-68; `tools/px.py col X 17474 17512 3 metal,acid,acid1b`, X = 17580, 17665, 17680, 17780, 17805), salmon under the rail ((17728,17492): 216/161/113); no branch: `tools/eof_tee.py h 17485 17503 17582 17818`, none on either flank |
+| pad B | (17556,17493) | ring, bright centre, green hole (`r3_f2.png`, 5x); field west and south of it (metal shot 164-171/136-147/85) |
+| pad B to pad C | thin metal x 17550-17567 over field | `tools/px.py row 17300 17530 17590 3 all`: 203-220/161-178 in both metal shots, pink (178-188/122-126/125) in the clean shot; `tools/tl5_tracks.py v 17558 17100 17520`: no break between the two rings; no arm (`px.py col` 9 px off each edge, y 17145-17475: no metal) |
+| pad C | (17558,17122) | ring, bright centre, green hole (`r3_f1.png`, 5x). **Not on `d_hiz`'s metal**, which passes 8 px north of the ring: `tools/px.py col 17560 17084 17112 2 metal,metal1,acid1b` has bare ground in both metal shots (138-142/118-120) and open green field in the clean shot at y 17098-17104 |
+| pad C to the port | poly column x 17531-17548 north under `d_hiz`'s metal and the wide VCC metal to (17531-17548,17000), where `dbus`' poly ends | `tools/px.py col 17540 16960 17110 6 acid1b,metal,metal1`: salmon without a hole under both metals (205-228/158-174), open poly between them; `tools/eof_tee.py v 17531 17548 17000 17104`: none |
+
+All round pad A: field east (x 17868-17900) and north (y 17440-17468) of the ring in three shots.
+
+    d7_a = NOT d7        (dbus' input inverter; the gate is now the pad's own net)      firm
+
+`d7_in` is an alias of `d7` (`@alias d7 d7_in`, as `dbus` and `dpad` do for D0-D2 and D6): on the chip the pad
+and the node are apart by the series strip, a diffused resistor; the netlist has one net.
+
+### Piece `vccs`: three VCC rails drawn on to the VCC band
+
+Each rail was drawn by its package to a round y and labelled `vcc` there; each runs on south over field and
+other nets' poly cross-unders to `inrow`'s band (`M 13690,18130:17420,18258`). Metal only; no contact on any
+(no ring in either metal shot on `r3_j1`, `r3_k1`, `r3_m123`; nothing but field and those polys beneath in the
+clean shot, `r3_j2`).
+
+| Rail | Drawn before | Drawn now | Measured |
+|---|---|---|---|
+| `bd3`'s supply rail | x 14584-14634 to y 17300 | x 14586-14634, y 17295-18140 | `tools/tl5_tracks.py v 14609 17280 18140 --half 8`: no stretch over 13 px without metal in both chips (the bars are the hop rows' edges, 22 px apart) |
+| `regs`' rail | x 15795-15890 to y 17500 | x 15798-15890, y 17495-18140 | the same test at x 15842: none over 14 px |
+| `bd2`'s rail | x 16491-16539 to y 17100 | on to y 17564, and **an arm east, y 17518-17564, x 16491-16980**, into the wide vertical | `tl5_tracks.py v 16515 17080 17600`: metal to y 17561; the arm on `r3_k1.png` (2.5x, both metal shots and the clean shot): one metal across six poly columns, whose edges print through as dark lines; the clean shot's protected band is unbroken from x 16490 to 16980 |
+| this package's wide vertical | x 16974-17040 to y 17420 | x 16974-17040 to the arm, x 16952-17040 from y 17518 to y 18140 | `tl5_tracks.py v 16995 17400 18200`: none over 10 px; rows at y 17440, 17600, 17800, 18150 for the edges; three hop rows pass under it (y 17945, 18010, 18078) |
+
+All four reach the band: `tools/px.py col X 18100 18180 2 metal,metal1` is metal on every sample for X = 14609,
+15842, 16995.
+
+### Ports (run 3)
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `d7_in` | poly | (17531-17548,17000) | out | the pin D7 behind its protection, into `dbus`' column to the input inverter |
+| `d7` | diffusion | (17920,17528-17548) | in | `dpad`'s series strip from D7's pad |
+| `vss` | poly | (17727,18097) | supply | the clamp gate's tie onto the VSS rail x 17690-17765 |
+| `vcc` | metal | (14586-14634,17300) | supply | `bd3`'s rail |
+| `vcc` | metal | (15798-15890,17500) | supply | `regs`' rail |
+| `vcc` | metal | (16491-16539,17100) | supply | `bd2`'s rail |
+| `vcc` | metal | x 14586-14634, 15798-15890, 16952-17040 at y 18130 | supply | into `inrow`'s band |
+
+The port of run 2 "the wide VCC metal runs on south" (16976-17040,17420) is gone: drawn through.
+
+### Ambiguities (run 3)
+
+None new. The comb of the protection (AMB-005) is as open in this copy as in the other seven.
 
 ## Review
 
