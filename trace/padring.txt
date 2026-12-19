@@ -410,3 +410,62 @@ M [ 17700,2142 x18205 y3060 x17903 y2444 x17700 ]
 M 17903,4100:18205,4590             # between pads_out's RA3 piece and bustop's
 M [ 17903,5856 x18205 y6005 x17925 y5915 x17903 ]   # between pads_out's RA4 piece and dpad's; the west edge steps to x 17925 at y 5915
 N M 18050,2600 vcc
+
+# =====================================================================================================================
+# Run 6 (2026-12-19 UTC): the top band east of x 9800, which closes both supplies' rings: the VSS ring from run 1's piece
+# east along the top, round the top-right corner and down the east side to run 5's piece; the VCC band along the top
+# between the five drivers there, with its corner into the east side's band; and the VCC strip from the MA0 driver's
+# piece to the supply rail of the RES and LPSTB buffers. Metal only. Edges are the centres of edge lines by
+# tools/padring_runs.py (notes/blocks/padring.md, "The top band east of x 9800 (run 6)").
+# =====================================================================================================================
+
+# ---- piece ringt: the VSS ring. On from run 1's piece (5 px of overlap) along the top, y 280-691, round the inner
+# corner (19315,691) and down the east side, x 19315-19528, into run 5's piece (5 px of overlap). One metal: nothing
+# crosses it on six long cuts along the top and four down the east part, in either chip. Into its south edge run
+# amrs's plane east of the VSS pad (trace/amrs.txt, M 9383,690:10600,1645) and the ten ground strips of the VSYNC,
+# HSYNC, RA0, RA1 and RA2 drivers, which pads_out draws into the ring (to y 621); nothing else does, and nothing joins
+# the east part's west edge. The stripes outside it (the die's edge) are not drawn.
+M [ 9795,280 x19528 y2155 x19315 y691 x9795 ]
+N M 15000,480 vss
+
+# ---- piece vcct: the VCC band along the top, y 1663-1967, between pads_out's pieces over the five pre-drivers
+# (x 10580-11630, 12337-13387, 14051-15101, 15612-16662, 17435-18485). It ends west at the VSYNC driver (bare ground
+# between it and amrs's plane) and east at x 18552. Between RA1's driver and RA2's a leg x 17078-17382 goes south from
+# it into the band y 2142-2444, which runs east into run 5's corner piece (the east side's band). Plain metal over
+# field: under it only rad's poly x 17717-17737 (run 5); joining it only eof's leg x 11975-12028 (south, between the
+# VSYNC and HSYNC drivers).
+M 11625,1663:12342,1967             # between the VSYNC driver's piece and HSYNC's
+M 13382,1663:14056,1967             # between HSYNC's and RA0's
+M 15096,1663:15617,1967             # between RA0's and RA1's
+M [ 16657,1663 x17440 y1967 x17382 y2142 x17705 y2444 x17078 y1967 x16657 ]   # between RA1's and RA2's, the leg, and the lower band west of run 5's piece
+M 18480,1663:18552,1967             # the band's east end, 67 px beyond pads_out's RA2 piece
+N M 17200,2000 vcc
+
+# ---- piece vccw: the VCC strip east of the MA0 driver. A tab y 1898-1952 leaves the east edge of pads_out's piece
+# over the MA0 pre-driver (x 4438-5488), a leg x 5532-5587 goes south from it, and a strip y 2006-2061 runs east into
+# the supply rail of the RES and LPSTB buffers (trace/pads_in_top.txt, M 6300,2004:7945,2052). Plain metal over field.
+M [ 5483,1898 x5587 y2006 x6305 y2061 x5532 y1952 x5483 ]
+N M 5900,2030 vcc
+
+# ---- piece b6634: the VSS band y 6630-6716 between rdp1's plane (trace/rdp1.txt, drawn to x 17200) and the rail of
+# the data pads' column (trace/dpad.txt, M 17355,6625:17765,6708). Plain metal over field; nothing joins it.
+M 17195,6630:17360,6716
+N M 17280,6670 vss
+
+# ---- piece capck: a capacitor on clk_n beside the CLK buffer, the build of the one on bl0_w14308 (run 3), and the
+# VCC diffusion it stands on. The diffusion is an L in the open: a body x 13572-14240, y 18623-18819 and a leg
+# x 13572-13700 south to y 19212, where three contacts join it to the VCC band (M 12900,19147:18208,19427). Thin
+# metals of other nets cross it without contact. From the body's north-east corner a tongue y 18622-18667 runs east
+# into a box x 14268-14345. The gate: a poly arm y 18546-18567 west from the foot of inrow's pad poly
+# (P 14381,18500:14406,18550, on clk_n by the contact (14391,18533)) and a stem x 14272-14297 south from the arm's end
+# across the box. East of the gate the box is a closed end with one contact under a metal island that also covers the
+# gate (no contact to the gate: solid poly in the clean shot, no ring in either metal shot); nothing leaves the island.
+D [ 13572,18623 x14268 y18617 x14345 y18673 x14268 y18667 x14240 y18819 x13700 y19212 x13572 ]
+C 13586,19188 13630,19187 13672,19187 s=24x24   # to the VCC band
+P 14381,18540:14405,18567           # the foot of inrow's pad poly,
+P 14272,18546:14405,18567           # the arm west from it,
+P 14272,18546:14297,18679           # and the stem south across the box: the gate
+N P 14330,18557 clk_n
+M 14270,18620:14345,18672           # the island
+C 14321,18643 s=22x22
+N M 14300,18662 padring_isl18643

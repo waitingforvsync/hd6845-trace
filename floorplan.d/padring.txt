@@ -55,3 +55,11 @@
 12895,20381:19528,20711  power  VSS ring, bottom (east part) | the ground ring along the bottom from x 12900 to the die's bottom-right corner; nothing hangs from it here
 19180,2150:19528,20381  power  VSS ring, east side | the ground ring up the east side (inner edge x 19180, x 19315 north of y 3352); two ground strips of each of RA3, RA4 and D0-D7 reach it
 17700,2142:18205,6005  power  VCC band, east side (north part) | the east end of the top band turns south here and runs through the RA3 and RA4 pre-drivers into the band over the data pads' pre-drivers
+# Run 6: the top band east of x 9800; two spots.
+9795,280:19528,691  power  VSS ring, top edge (east part) | the ground ring from the VSS pad to the die's top-right corner; the ground strips of the VSYNC, HSYNC, RA0, RA1 and RA2 drivers reach it
+19315,280:19528,2155  power  VSS ring, east side (north end) | closes the ring: from the top-right corner down to the part beside the RA3 driver
+11625,1663:18552,1967  power  VCC band, top (east part) | the inner supply band over the VSYNC, HSYNC, RA0, RA1 and RA2 pre-drivers; fed from the east side by a leg at x 17078-17382; ends west at the VSYNC driver
+5483,1898:6305,2061  power  VCC strip to the RES/LPSTB buffers | from the MA0 driver's piece of the band to the buffers' supply rail
+17195,6630:17360,6716  power  VSS band | joins the right datapath's ground plane to the data pads' ground rail
+13572,18623:14240,19212  power  VCC diffusion west of the CLK cell | a large L-shaped diffusion on VCC by three contacts under the band; thin metals cross it
+14240,18546:14405,18679  logic  ?capacitor on clk_n | one transistor: gate NOT CLK (the CLK buffer's first inverter), one end the VCC diffusion, the other a closed diffusion end under a metal island

@@ -7,41 +7,28 @@ rings, the protection cells of the top inputs, and whatever else in the bands is
 
 ## Status
 
-Five groups are drawn (8 transistors in the package's files and `inprot`'s, no uncertain item):
+Drawn through run 6 (2026-12-19 UTC): 9 transistors in the package's files and `inprot`'s, no uncertain item.
 
-- **Run 1, the top band's middle, x 5000-9800, y 0-2180**: the LPSTB and RES bond pads with their tabs, boxes, series
-  strips and the two protection cells (a grounded-gate transistor from each pin's node to VSS), the node wires to the
-  input buffers, the VSS ring's part there.
-- **Run 2, the bottom band's five input pins, x 12900-18750, y 18520-20230**: the CLK, R/W, E, RS and CS bond pads with
-  tabs, boxes and diffused series strips into `inprot`'s cells (re-read and corrected: the build of the top cells), the
-  ties of the cells' plates to the VSS rail, the node wires to `inrow`, the rail's east end and the VCC band's foot.
-- **Run 3 (2026-12-17 -0600)**: in the top band west of x 5000 and the west band down to y 18900, the **VSS ring** and
-  the **VCC inner band** (corner square, top part to the MA0 driver, west side x 1592-1894); **all 22 output pads that
-  were left**, each one metal with its neck or tab onto its driver's pad metal (`pads_out`); and **a capacitor on
-  `bl0_w14308`** east of the band at (1964,14786).
-- **Run 4 (2026-12-18 +0000), the bottom band west of x 12900** (metal only, and one contact): the **VSS ring** from
-  y 18900 down the west side, round the bottom-left corner and along the bottom to x 12900 (north edge y 20506 west of
-  x 3381, y 20381 east of it; south edge y 20711), with the six ground strips of the MA13, DISPTMG and CUDISP drivers on
-  it and MA12's second strap; the **VCC inner band** (a block x 1593-2743, y 19366-19668 at the foot of the west side,
-  and the bar y 19105-19408 from it east through the three drivers to `bc2`'s trunk at the VCC pad); the **VCC metal
-  east of the VCC pad** (y 19950-20229 to x 12937, and a leg x 12656-12937 north into run 2's band) with the contact of
-  `clock`'s strip under it; and the **two supply bands at the core's foot** west of `bl1`'s pieces (VCC y 18518-18733,
-  VSS y 18773-18826). **By drawn metal alone the VCC pad now reaches the west band, the bottom drivers, the clock
-  driver and the east side's band (`dpad`), and the VSS pad the whole ring from x 9800 on the top round the west side
-  to x 12900 on the bottom** (`tools/amr_supply.py --list`: `vcc` 44 pieces to 39, `vss` 71 to 64).
+- **All 40 bond pads** (here 29; MA3 by `pads_out`, VSS by `amrs`, VCC by `bc2`, D0-D7 by `dpad`), each output pad with
+  its neck or tab onto its driver's pad metal; the LPSTB, RES, CLK, R/W, E, RS and CS pads with their boxes, diffused
+  series strips, protection cells (the top two here; the bottom five are `inprot`'s, re-read) and node wires to the
+  input buffers (runs 1-3).
+- **The VSS ring, closed**: one drawn metal right round the die (top y 280-691; west side x 280-618, x 484 south of
+  y 17327; bottom y 20381-20711, north edge y 20506 west of x 3381; east side x 19180-19528, west edge x 19315 north of
+  y 3352), with the VSS pad's metal and every ground strip of the 27 output drivers on it. Run 6 drew the last part:
+  the top east of x 9800, the top-right corner and the east side north of y 2150.
+- **The VCC inner band, all of it**: from the VCC pad west along the bottom, up the west side and along the top to the
+  MA0 driver, and from there by a strip to the supply rail of the RES and LPSTB buffers; from the pad east and up the
+  east side, round the corner (18205,2142) and back west along the top through the RA2, RA1, RA0, HSYNC and VSYNC
+  pre-drivers, where it ends (x 10572). It is a horseshoe, not a ring: the VSS pad's metal lies between its two ends.
+- The two supply bands at the core's foot west of x 4640 (run 4); the VSS band y 6630-6716 between `rdp1`'s plane and
+  `dpad`'s rail (run 6).
+- **Two capacitors** of `cap18`'s build: on `bl0_w14308` at (1964,14786) (run 3) and on `clk_n` at (14285,18645)
+  (run 6), the second standing on a large VCC diffusion (x 13572-14240, y 18623-18819, with a leg x 13572-13700 south
+  to three contacts under the VCC band).
 
-- **Run 5 (2026-12-19 +0000), the bottom band east of x 12900 and the east side** (metal only): the **VSS ring** on
-  along the bottom (y 20381-20711), round the bottom-right corner and up the east side (x 19180-19528; west edge
-  x 19315 north of y 3352) to y 2150, with the twenty ground strips of the RA3, RA4 and D0-D7 drivers on it (sixteen
-  necks drawn here, where `dpad`'s strips stop short of the ring); and the **VCC band of the east side north of
-  y 6000** (x 17903-18205: the east end of the top band at y 2142-2444, turned south through the RA3 and RA4
-  pre-drivers into `dpad`'s band). **By drawn metal alone the VSS pad now reaches the whole ring from x 9800 on the
-  top, round the west side, the bottom and the east side to y 2150, and the VCC pad the east side's band up to its
-  corner with the top band** (`tools/amr_supply.py --list`: `vss` 64 pieces to 44, `vcc` 39 to 37).
-
-**All 40 pads are drawn** (here 29; MA3 by `pads_out`, VSS by `amrs`, VCC by `bc2`, D0-D7 by `dpad`). Left: the ring
-along the top from the top-right corner (north of y 2150) west to x 9800; the VCC band along the top between x 5488
-and x 17700; the die edge's stripes; spots (Not done).
+By drawn metal alone (`tools/amr_supply.py --list vss|vcc`): `vss` 34 pieces, the largest holding 309 of the labels;
+`vcc` 31, the largest 233. Left: the die edge's stripes, the alignment marks, and spots (Not done).
 
 ## Inventory
 
@@ -582,6 +569,159 @@ pre-drivers (x 17901-18205, y 3055-4105 and y 4811-5861), `bustop` the piece y 4
   no ring. A speck at (18218, 2450-2467), chip 2 only.
 - Under it: interference colours only (`c5_vcc.png`, 0.55x).
 
+## The top band east of x 9800, and three spots (run 6)
+
+Region x 5000-19838, y 0-2650, and the spots 17200-17700 x 6600-6740 and 13500-14460 x 18500-19240 (2026-12-19 03:55
++0000). Five pieces: four of metal only and one transistor. Edges are the centres of edge lines from `tools/t.sh
+padring padring_runs.py row|col ... --half 3` (`--shot metal1` for chip 1, `--shot acid1b` for the clean shot); the two
+tests are run 4's: one metal (`tools/padring_xlines.py`), and what joins it (a cut 12-31 px outside each edge). Views in
+`cache/scratch/padring/`: `s6_t0.png`, `s6_t1.png` (the top band, 0.25x, both chips, every trace outlined), `s6_v1.png`
+to `s6_v5.png`, `s6_ne.png`, `s6_w1.png`, `s6_tab.png`, `s6_p1.png`, `s6_cap_m.png`, `s6_cap_c.png`, `s6_cap_w.png`,
+`s6_cap_wm.png`, `s6_leg.png`, `s6_cap_e.png`; the clean shot under the bands `c6_ring0.png` to `c6_ring2.png`,
+`c6_vcc.png`; overlays `o6_a.png` to `o6_e.png`, `o6_cap.png`, `o6_capw.png`, `o6_b6634.png`.
+
+### Piece `ringt`: the VSS ring, closed
+
+`M [ 9795,280 x19528 y2155 x19315 y691 x9795 ]`: on from run 1's piece along the top, round the corner, down the east
+side into run 5's piece (5 px of overlap at each end).
+
+| What | Where | Cut |
+|---|---|---|
+| top | y 280-691 | `col X 100 800` at x 12000, 13800, 15300, 16900, 18200, 19000: lines 272-279 and 687-697 (680-693 at x 16900, 686-708 at x 19000); x 10200 lies over `amrs`'s plane (metal on south) |
+| east part | x 19315-19528 | `row 450|800|1500|2100 19150 19720 --shot metal1`: lines 19308-19315 (19301-19315 at y 1500) and 19524-19533 |
+| corners | outer (19528,280), inner (19315,691) | `col 19450 100 800 --shot metal1`: north line 272-278; `col 19250 560 2200 --shot metal1`: metal to y 686, line 687-718, bare from 719 (`o6_a.png`) |
+
+- **One metal.** `padring_xlines.py row 9795 19525 300,380,460,540,620,670`, `col 285 2160 19335,19380,19440,19500`,
+  and for a line along it `col 285 688 10500,11500,...,18500,19100` and `row 19322 19524 800,1100,1400,1700,2000`: none,
+  in chip 2 and in chip 1.
+- **What joins the top's south edge**, `row 722 9800 19312` and `row 706 9800 18300` in both chips: `amrs`'s plane east
+  of the VSS pad (`M 9383,690:10600,1645`; its metal runs to x 10660, where it is one with VSYNC's first strip) and
+  ten ground strips, two of each driver, all drawn into the ring by `pads_out` (to y 621-622):
+
+  | Driver | Strip (x at y 722) | Strip |
+  |---|---|---|
+  | VSYNC | 10588-10660 (one with the plane) | 11158-11237 |
+  | HSYNC | 12339-12418 | 12914-12993 |
+  | RA0 | 14051-14131 | 14629-14707 |
+  | RA1 | 15613-15690 | 16188-16267 |
+  | RA2 | 17437-17516 | 18012-18090 |
+
+  Every other dark stretch on those cuts is dark in one chip only and plain ground in the other: specks, and the tails
+  of the RA1 and RA2 bond balls in chip 2 (x 16798-16849, 18859-18946). **Chip 1's edge line is widened near the corner**
+  (y 687-718 at x 19250, as at the bottom-right corner in run 5), so chip 1's `row 706` tests nothing east of about
+  x 17500; `row 722` is the cut there.
+- **What joins the east part's west edge** (y 691-2150): nothing. `col 19296 700 2160` and `col 19280 725 2160`: chip
+  2 bare but for three specks of 7-14 px; chip 1 has blobs and a scratch at y 1080-1130 where chip 2's two shots are
+  plain (`s6_ne.png`, 0.8x, both metal shots and chip 2's stripped shot).
+- Under it: interference colours only (`c6_ring0.png` to `c6_ring2.png`, 0.38x). Outside it: the die edge's stripes
+  (y 110-277, x 19530-19690; Ambiguities 12, 21). Not drawn.
+
+### Piece `vcct`: the VCC band along the top, east of the VSS pad
+
+`pads_out` draws the band over each pre-driver (x 10580-11630, 12337-13387, 14051-15101, 15612-16662, 17435-18485;
+y 1662-1967). Drawn here, the stretches between and beyond them:
+
+| What | Drawn | Cut |
+|---|---|---|
+| between VSYNC's piece and HSYNC's | `M 11625,1663:12342,1967` | `col 11980 1500 2150` lies in `eof`'s leg (below); `s6_v2.png` |
+| between HSYNC's and RA0's | `M 13382,1663:14056,1967` | `col 13720 1500 2150`: lines 1660-1666, 1965-1971; `s6_v3.png` |
+| between RA0's and RA1's | `M 15096,1663:15617,1967` | `col 15350`: lines 1660-1665, 1964-1970 (a pit at y 1830-1839); `s6_v4.png` |
+| between RA1's and RA2's, the leg, the lower band | `M [ 16657,1663 x17440 y1967 x17382 y2142 x17705 y2444 x17078 y1967 x16657 ]` | `col 16900`: 1660-1666, 1963-1971; `col 17230 1500 2600`: metal y 1667-2441, line 2442-2447; `col 17550 1900 2600`: lines 2139-2145, 2442-2447; `row 2050 16900 17600`: lines 17076-17080 and 17377-17385 (`row 2000|2100 --shot metal1`: 17379-17386); `s6_v1.png`, `o6_b.png` |
+| the east end | `M 18480,1663:18552,1967` | `row 1750|1900 18380 18700 --shot metal1`: line 18548-18556; `col 18520 1640 1990`: lines 1658-1665, 1963-1969; `s6_v5.png` (1.9x, three shots) |
+
+- **The band's shape.** It ends west at the VSYNC driver (`row 1800 10400 10700`: `amrs`'s plane ends at the line
+  x 10513-10521, bare ground x 10522-10566, the band from about x 10572: no join to the VSS pad's metal) and east at
+  x 18552, 67 px beyond `pads_out`'s RA2 piece. Between RA1's driver and RA2's a leg x 17078-17382 goes south from it
+  into the band y 2142-2444, which is the west end of run 5's corner piece (`M [ 17700,2142 ... ]`): that is how the
+  top band is fed, from the east side.
+- **One metal**: `padring_xlines.py row X0 X1 1690,1760,1830,1900,1950` along each stretch (11600-12360, 13360-14080,
+  15080-15640, 16640-17460), `col 1670 2440 17100,17170,17240,17310,17360`, `row 17085 17720 2160,2230,2300,2370,2425`,
+  `row 18440 18548 1680,1760,1850,1900,1940`, and lengthwise in each (`col 1668 1962 ...`, `row 17085 17380
+  1990,2030,2070,2110`, `col 2146 2440 17100,17250,17450,17650`): none, both chips.
+- **What joins it**: `row 1650` and `row 1982`, x 10400-18620 (12-15 px outside the band's edges): in the drawn
+  stretches only **`eof`'s leg** x 11978-12026 on the south edge (`trace/eof.txt:6181`, `M` x 11975-12029 from y 1945
+  south: the supply of the logic below, between the VSYNC and HSYNC drivers) and the band's own leg x 17082-17362. Round
+  the corner piece and the east end, `--shot metal1`: `col 17064 1975 2470`, `col 17398 1975 2136`, `row 2128 17390
+  17705`, `row 2458 17060 17705`, `col 18565 1640 1990`, `row 1650|1982 18480 18570`: nothing (blobs on one chip only at
+  (17106-17158,1650), (16904-16929,1982), (17452-17473,2458)).
+- Under it: interference colours only (`s6_v2.png` to `s6_v4.png`, `c6_vcc.png`); `rad`'s poly x 17717-17737 under the
+  lower band (run 5).
+
+### Piece `vccw`: the VCC strip east of the MA0 driver
+
+`M [ 5483,1898 x5587 y2006 x6305 y2061 x5532 y1952 x5483 ]` (`s6_w1.png`, `o6_d.png`): a tab y 1898-1952 leaves the
+east edge of `pads_out`'s piece over the MA0 pre-driver (x 4438-5488), a leg x 5532-5587 goes south from its end, and a
+strip y 2006-2061 runs east into the supply rail of the RES and LPSTB buffers (`trace/pads_in_top.txt`, `M
+6300,2004:7945,2052`, "extent approximate"). So that rail is fed from the west band, through the MA0 driver's piece.
+
+- Cuts: `col 5510 1850 2100`: lines 1895-1901, 1950-1955; `col 5560`: 1895-1901, 2059-2064; `row 1930 5440 5660`: line
+  5584-5590; `row 2025|1975`: lines 5530-5535, 5584-5591; `col 5900|6280|6400 1950 2100`: lines 2003-2009, 2058-2064.
+- **One metal**: `padring_xlines.py col 1900 2058 5540,5555,5570,5582`, `row 5537 6310 2012,2025,2040,2054`, `col 2008
+  2059 5650,5800,6000,6200`: only each cut's first rows (the edge lines). `row 5440 5585 1905,1920,1935,1945`: **one
+  line, x 5456-5460, in both chips**, 30 px inside `pads_out`'s piece. It is the east edge of the pre-driver's diffusion
+  box under the band, not a break: in the clean shot the box's tan ends there with an outline that turns the corner at
+  (5458,1945), and both metal shots show the same L, with metal of one brightness on both sides and south of it
+  (`s6_tab.png`, 4x, three shots; `px.py row 1925 5436 5500 3 metal,metal1,acid1b`: one dip of 9-12 px).
+- **What joins it**: `row 1885 5470 5610` (only `pads_out`'s band, to x 5491), `col 5601 1885 2000`, `row 1994 5595
+  6310`, `row 2074 5515 6310`, `col 5519 1958 2075`: nothing.
+
+### Piece `b6634`: the VSS band east of `rdp1`'s plane
+
+`M 17195,6630:17360,6716` (`s6_p1.png`, 1.7x, metal and clean shot; `o6_b6634.png`): the stretch between `rdp1`'s
+plane (drawn to x 17200, its port "a band of the plane, on east") and the rail of the data pads' column (`trace/dpad.txt`,
+`M 17355,6625:17765,6708`). `col 17280|17340 6560 6780 --shot metal1`: lines 6626-6633 and 6712-6720; `padring_xlines.py
+row 17190 17365 6645,6665,6685,6700` and `col 6636 6706 17215,17260,17300,17340`, both chips: none; `row 6618` and `row
+6722`, x 17190-17365: nothing but the edge of `dpad`'s leg x 17355-17400. Fringes only under it.
+
+### Piece `capck`: the capacitor on `clk_n`, and the VCC diffusion it stands on
+
+The master list's spot (14272,18642) and the earlier Not done item "west of the CLK cell, under the VCC band". One
+transistor of the build of run 3's (`cap18`'s). `s6_cap_m.png`, `s6_cap_c.png` (3.2x), `s6_cap_w.png`, `s6_cap_wm.png`
+(1.2x), `s6_leg.png` (1.95x), `o6_cap.png`, `o6_capw.png`.
+
+- **The diffusion**: `D [ 13572,18623 x14268 y18617 x14345 y18673 x14268 y18667 x14240 y18819 x13700 y19212 x13572 ]`.
+  An L in the open: a body x 13572-14240, y 18623-18819, and a leg x 13572-13700 south to y 19212, 67 px under the VCC
+  band (`M 12900,19147:18208,19427`; its north edge line y 19140-19148). Edges, `--shot acid1b`: `row 18700 13520 14300`:
+  lines 13565-13578 and 14228-14250; `col 14000 18570 18860`: 18615-18638 and 18812-18826; `col 13630 18570 19270`:
+  18615-18630 and the foot 19210-19217; `row 18900|19130 13540 13730 --shot metal1`: 13567-13576 and 13695-13704.
+- **That it is diffusion, and one.** The control is `inrow`'s two plain diffusion rectangles 600 px east (`D`
+  14700-14830 and 14872-15002 x 18600-18820; `px.py row 18700 14560 15060 20 acid1b,acid,metal,metal1`): inside them the
+  clean shot is green (109/157/92) and chip 1's metal shot 134/118/75, on the field beside them khaki (152/141/96) and
+  145/116/76. The region reads as the rectangles do (`px.py pt 13700,18700 14000,18720 14150,18750`: 117-137/151-155/92-95
+  and 131/118/74); khaki outside it (`pt 14300,18750 14330,18700`). **Chip 2's stripped shot does not separate the two
+  here**: red minus green 0-4 inside the rectangles, inside the region and on field alike (the guide's trap 21 gives
+  13-17 for diffusion elsewhere). Under every metal that crosses the region the clean shot is tan (185/169/125), and
+  pink where the same metal lies over field. The leg crosses the two gaps between metals at y 19068-19092 and
+  19112-19148 (`px.py col 13630 19024 19160 4 metal,metal1,acid,acid1b`: no edge line in either metal shot; in the
+  wider gap the clean shot's middle is green inside the leg, 115-125/147-161 at x 13600-13670, and olive outside it,
+  150/148/95 at x 13545).
+- **Three contacts to the VCC band**, `C 13586,19188 13630,19187 13672,19187`: `row 19185 13540 13730 --shot metal1`
+  and `col 13586|13672 19140 19230`: each a ring with a bright centre of 14-17 px in both metal shots (the middle
+  one's centre is dark in chip 2 and bright in chip 1), and a greyer hole in the clean shot's cream (159-171/140-159
+  against 187-194/166-175).
+- **Nothing else on it.** Five thin metals of other nets cross it with no contact (x 13838-13850, `rst_ck`'s;
+  x 14053-14076; y 18762-18786; the L x 13668-13683 / y 19052-19064; y 19096-19108): each keeps its width with no ring
+  (`s6_cap_wm.png`, `s6_leg.png`), and the clean shot under each is plain tan. No poly reaches it: `padring_cls.py row
+  18640 13575 14245`, `row 18803 13575 14240`, `col 13588 18630 19210`, `col 13686 18630 19210`, `col 14228 18630 18815`
+  (`--half 2 --min 5`, cuts 5-16 px inside the outline): green, cream under the metals and the bars at their margins;
+  no salmon, no red. The full extraction gains one transistor.
+- **Tongue and box.** From the body's north-east corner a tongue y 18622-18667 (`col 14256 18600 18700`: lines
+  18617-18626, 18663-18671) runs east into a box x 14268-14345, y 18617-18673 (`row 18645 14200 14380`, `col 14320 18590
+  18700`).
+- **Gate**: `P 14272,18546:14297,18679`, a poly stem 25 wide (`row 18590 14250 14330`: lines 14268-14277, 14292-14301)
+  that crosses the box (under the island: salmon in the clean shot, x 14277-14300, y 18618-18670) and ends at its south
+  edge. It comes south from the west end of an arm y 18546-18567 (`col 14350 18530 18600`: poly y 18552-18561 between
+  the metal's edge and a line; `row 18559 14250 14420`: poly x 14277-14400 unbroken), which leaves the foot of `inrow`'s
+  pad poly (`P 14381,18500:14406,18550`, contact (14391,18533) to the metal of `clk_n`). **The gate is `clk_n`**, by
+  drawn poly from that pad. The copy of `inrow`'s cell at E's buffer (dx 2798) has neither arm nor capacitor
+  (`s6_cap_e.png`).
+- **East of the gate**: a closed end x 14300-14345 with one contact (14321,18643): ring x 14304-14339 with a bright
+  centre x 14315-14328, y 18635-18651 in both metal shots, a grey-green hole in the clean shot's cream (156/149/112
+  against 201/181/139). Over it and over the gate a **metal island** x 14270-14345, y 18620-18672. No contact from the
+  island to the gate: both metal shots are bright without a ring over x 14277-14300 (24 x 36 px) and the clean shot is
+  solid salmon. Nothing leaves the island: its outline is closed (`s6_cap_m.png`); the lines that reach the box from
+  the west are the diffusion's.
+
 ## Logic
 
 Traced (extraction: `tools/t.sh padring netlist.py`, 3 nets, 2 transistors, 0 errors, 0 warnings):
@@ -670,6 +810,26 @@ the run): connections identical. Supplies only:
 
 **No merged gate equation changes**, and no two named nets are joined.
 
+### Run 6
+
+Extraction `tools/t.sh padring netlist.py`: 138 nets, 324 transistors, 0 errors, 0 warnings; the whole trace 2537 nets,
+5356 transistors, 0 errors, 0 warnings (2536 and 5355 before: the island and the capacitor). `tools/sameconn.py 7911c03`
+(every trace file, the commit before the run's drawing): two differences, the name `padring_isl18643` and the
+transistor below; nothing else.
+
+- t(14284,18645): gate `clk_n`, `vcc` <-> `padring_isl18643`, W/L 56/25. The island's net has nothing else on it.
+  **Believed, not traced**: a capacitor on `clk_n` (= NOT `clk`, the output of the CLK buffer's first inverter), like
+  the others of this build. E's buffer, the other copy of `inrow`'s cell, has none.
+- `vss`: the ring is one drawn metal right round the die, with the VSS pad's metal and every output driver's ground
+  strips on it; the band y 6630-6716 joins `rdp1`'s plane to `dpad`'s rail by drawn metal.
+- `vcc`: the top band east of the VSS pad is one drawn metal with the east side's band, and so with the VCC pad; the
+  supply rail of the RES and LPSTB buffers is on the west band by the strip from the MA0 driver's piece; the large
+  diffusion west of the CLK cell is on the band by three contacts.
+- By drawn metal alone (`tools/amr_supply.py --list vss|vcc`): `vss` 44 pieces before, 34 now, the largest holding 309
+  of the labels (277 before); `vcc` 37 before, 31 now, the largest 233 labels (224).
+
+**No merged gate equation changes.** `clk_n` gains one gate; no two named nets are joined.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -717,6 +877,18 @@ at x 17700, where it runs on west; the east side's band at `pads_out`'s two piec
 (y 4585) and `dpad`'s (y 6000). Gone: run 4's "the ring runs on east" at x 12900. `tools/ports.py --prefix padring`:
 10 meetings; new: the band meets `bustop`'s port "runs on north" at (17895-18197,4585) (`dpad` and `pads_out` have
 no ports files). `tools/openports.py --prefix padring`: no open end.
+
+Run 6 (`ports.d/padring.txt`, 26 lines added, 3 removed, 1 reworded): the ten places where the ground strips of the
+VSYNC, HSYNC, RA0, RA1 and RA2 drivers run into the ring's south edge, and `amrs`'s plane east of x 9800; the top band
+at each end of `pads_out`'s five pieces (x 11630, 12337, 13387, 14051, 15101, 15612, 16662, 17435, 18485) and at
+`eof`'s leg (11975-12029,1967); the strip at `pads_out`'s MA0 piece (5488,1898-1952) and at `pads_in_top`'s rail
+(6300,2006-2061); the band y 6630-6716 at `rdp1`'s plane (x 17200) and at `dpad`'s rail (x 17355); `clk_n` (P,
+(14381-14405,18550), `in`), where the capacitor's gate leaves `inrow`'s pad poly. Gone: run 1's "the ring runs on east"
+at x 9800 and run 5's two (the ring at y 2150, the top band at x 17700): all drawn now.
+`tools/ports.py --prefix padring`: 12 meetings; new: the band y 6630-6716 meets `rdp1`'s port "a band of the plane, on east" at
+(17200,6672), and the ring's line at `amrs`'s plane east of x 9800 meets `amr`'s port (9472,690) as run 1's three do
+(`pads_out`, `pads_in_top`, `dpad`, `inrow` and `amrs` have no ports files). `tools/openports.py --prefix padring`: no
+open end.
 
 ## Ambiguities
 
@@ -805,6 +977,23 @@ Run 5:
 24. **Features wholly under the ring or the band**: as Ambiguity 18 (the clean shot at 0.38-0.55x; a feature under
     about 25 px across could hide; under chip 1's blot at about (19054-19680, 10017-10645) the reading is chip 2's two
     shots alone, and its stripped shot has fringes under the ring).
+
+Run 6:
+
+25. **The large diffusion west of the CLK cell is read from chip 1** (the clean shot's green against khaki, chip 1's
+    metal shot, tan under every crossing metal) and from its outline, which all four shots have; chip 2's stripped
+    shot gives the same red minus green (0-4) inside it, inside `inrow`'s two drawn diffusion rectangles and on field.
+    The three contacts under the band and the capacitor's tongue are read in both chips.
+26. **The five thin metals that cross that diffusion** are taken to pass without contact from views at 1.2-2x (width
+    kept, no ring) and the clean shot's plain tan under each; none was put through a hole test of its own.
+27. **The island's net** `padring_isl18643` has one contact and nothing else, as run 3's (Ambiguity 15): what the
+    device is for is believed (a capacitor on `clk_n` to VCC), not traced.
+28. **Other files' supply pieces are a few pixels off where this run met them** (geometry only, joined all the same):
+    `pads_out`'s RA2 piece stops 67 px short of the band's east end (drawn here); `pads_in_top`'s supply rail is drawn
+    y 2004-2052 where the strip is y 2006-2061; `rdp1`'s band y 6634-6710 and `dpad`'s y 6625-6708 where the metal is
+    y 6630-6716; `amrs`'s plane to x 10600 where the metal runs to x 10660.
+29. **Features wholly under the top ring or the top band**: as Ambiguities 18 and 24 (the clean shot at 0.38-0.6x shows
+    interference colours only; a feature under about 25 px across could hide).
 
 ## Review
 
@@ -1023,45 +1212,36 @@ Round 7: no findings that change a connection.
 
 ## Not done
 
-What the five groups leave in their regions:
+Both supplies' rings are drawn and all pads. What is left in the package's bands:
 
 1. **CLK's node wire** is `trace/clock.txt`'s, still six uncertain items (`?M 14200,19040:14452,19062`, `?M
    14200,19040:14225,19100`, `?C 14440,19051`, `?P 14412,18845:14452,19065`, `?C 14440,18858`, `?M
    14438,18600:14462,18872`). Both contacts pass the test here (holes at (14455,19059), (14455,18860)) and the
    metal runs x 14168-14460 along y 19059: they can be redrawn to measure and made firm.
-2. **West of the CLK cell, under the VCC band**: a diffusion x 13570-13697 that runs north past y 19000, with three
-   contacts to the band at (13586,19188), (13630,19187), (13672,19187), and a thin line round it from (13560,18800) to
-   y 19230. Not read.
-3. **The poly row under the rail's corner** (y 18940-18958, x 17590-17830) and the two metals of `trunks` that
+2. **The poly row under the rail's corner** (y 18940-18958, x 17590-17830) and the two metals of `trunks` that
    cross the RS and CS gate polys (y 18610-18628, y 18650-18672): theirs, not followed here.
-4. **Four diffusion rectangles with tabs, contacts and tap metals in no trace file**, x 15349-15479, 15522-15653,
-   16001-16131, 16279-16409, y 18570-18790 (`inrow`'s region).
-5. **The VSS band at the core's foot between x 2607 and x 2845** (y 18773-18826), where it runs into the foot of
+3. **Four diffusion rectangles with tabs, contacts and tap metals in no trace file**, x 15349-15479, 15522-15653,
+   16001-16131, 16279-16409, y 18570-18790 (`inrow`'s region; `inrow` draws two plain ones like them at x 14700-15002).
+4. **The VSS band at the core's foot between x 2607 and x 2845** (y 18773-18826), where it runs into the foot of
    `mal`'s VSS rail: not drawn, because `mal`'s copy m13 of `ral`'s cell draws its VCC rail piece 60 px too long
    (`trace/mal.txt:20`: metal 2788-2836 down to y 18793; the VCC band's south edge is y 18733). The rails want taking
    out of `ral`'s cell, or the cell a short variant for that copy; then `M 2607,18773:2850,18826` joins the band to
    the rail. And `mal`'s VSS rail above y 18337 (separate copies' pieces) is not followed to a ring.
-6. In the top group: the two buffer rails of `pads_in_top` ("extent approximate").
-7. **The die edge's stripes** (y 110-277 along the top, x 103-277 down the west side, y 20716-20860 along the bottom,
-   x 19530-19600 up the east side; Ambiguities 12, 17, 21): not read.
-8. **The alignment marks**, at 745-930 x 808-995, at 745-933 x 20030-20250 and at 18859-19067 x 20063-20249 (a
+5. **The two buffer rails of `pads_in_top`** ("extent approximate"): the supply rail's west end is met by run 6's strip
+   (its metal is y 2006-2061 there); its east end and the ground rail's two ends are not read.
+6. **The die edge's stripes** (y 110-277 along the top, x 103-277 down the west side, y 20716-20860 along the bottom,
+   x 19530-19690 up the east side; Ambiguities 12, 17, 21): not read. A dark line across the top ring's metal at
+   y 272-277 is its drawn north edge.
+7. **The alignment marks**, at 745-930 x 808-995, at 745-933 x 20030-20250 and at 18859-19067 x 20063-20249 (a
    nested L in several layers, joined to nothing): not drawn.
-9. **Two thin metals that cross `bl0_w14308`'s row**, x 2361-2383 and x 2404-2427, in no trace file at y 14600-14740
+8. **Two thin metals that cross `bl0_w14308`'s row**, x 2361-2383 and x 2404-2427, in no trace file at y 14600-14740
    (`tools/follow.py 2372 14650 N|S`: y 13088 to 15070; `2415 14650 N|S`: y 13742 to 15314): wiring along the left
    array's west edge (`larr`'s or `mal`'s), not this package's.
-10. **`dpad`'s ground strips are drawn short of the ring and narrower than their metal** (C to x 19150, 47 px high;
-    I' to x 19090, 50 px high): joined by this file's necks; the cell could draw them to x 19185 at 60 and 78 px.
+9. **`dpad`'s ground strips are drawn short of the ring and narrower than their metal** (C to x 19150, 47 px high;
+   I' to x 19090, 50 px high): joined by this file's necks; the cell could draw them to x 19185 at 60 and 78 px.
+10. **The top band's other contents** are other packages': the die marking (11150-14700 x 2150-3050) and the test
+    structures (15000-17500 x 2400-3600) are `teststr`'s; `tlb`'s band west of x 7240.
 
-The package's other parts:
-
-1. **The supply rings that are left, all in the top band**: the VSS ring from y 2150 on the east side (x 19315-19528)
-   north round the top-right corner and west along the top to x 9800 (run 1's piece ends there), with the ground
-   strips of the RA0-RA2, HSYNC and VSYNC drivers; the VCC band from x 17700 (y 2142-2444, the corner of the east
-   side's band) west along the top to x 5488 (run 3's piece over the MA0 driver), through `pads_out`'s pieces over
-   those five pre-drivers, with the die marking and the test structures between. The method is run 3's to run 5's:
-   cuts across each band every 1,000-2,000 px, `tools/padring_xlines.py` along it in both chips for continuity, a cut
-   just outside each edge for what joins it, the clean shot at 0.4x for what lies under it, the second chip at every
-   blemish; `tools/padring_near.py` for what others draw of it.
-2. Spots named by the master list's row: one transistor of `cap18`'s build at (14272,18642); the VSS plane's band east
-   of x 17200, y 6634-6710.
-3. A group to take next: the top band east of x 9800 (both supplies), which closes both rings.
+What to take next: item 1 (a re-read of six uncertain items of `clock`, at this package's CLK cell) with items 3 and 5
+as one batch of small pieces; then items 6 and 7, which need a decision on whether the die edge's stripes and the
+marks are drawn at all (they join nothing).

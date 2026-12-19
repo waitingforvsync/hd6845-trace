@@ -2,7 +2,6 @@
 # Run 1 (2026-12-17): the top band's middle, x 5000-9800.
 lpstb         M  7380,1655          out  the LPSTB pin's node (pad, series strip, left protection cell) on its thin metal; ends on pads_in_top's metal M 7381,1640 y1697 and contact (7381,1684), the buffer's input gate
 res           M  7879,1655          out  the RES pin's node (right protection cell); ends on pads_in_top's copy of that metal and contact (7879,1684)
-vss           M  9800,280-691       -    the ring runs on east (not drawn)
 vss           M  8771-9138,691      -    the ring meets the north arm of the VSS pad (trace/amrs.txt, M 8771,690:9138,850)
 vss           M  9383-9800,691      -    the ring meets the metal east of the VSS pad's cut-outs (trace/amrs.txt, M 9383,690:10600,1645)
 vss           M  5402-5480,691      -    the ring meets the VSS strap of the MA0 driver (trace/pads_out.txt:124, metal 5397-5480 x 623-1648)
@@ -73,7 +72,7 @@ vcc           M  1592-1894,15032    -    the band's west side meets pads_out's p
 vcc           M  1592-1894,16603    -    the band's west side meets pads_out's piece of it over the MA11 pre-driver
 vcc           M  1592-1894,18328    -    the band's west side meets pads_out's piece of it over the MA12 pre-driver
 vcc           M  2899,1665-1969     -    the top band meets pads_out's piece of it over the MA1 pre-driver (x 2899-3949)
-vcc           M  4438,1665-1969     -    the piece between the MA1 and MA0 drivers meets pads_out's piece over the MA0 pre-driver (x 4438-5488); east of that the band is not drawn
+vcc           M  4438,1665-1969     -    the piece between the MA1 and MA0 drivers meets pads_out's piece over the MA0 pre-driver (x 4438-5488); east of that piece a tab and a strip go on to the buffers' rail (run 6)
 bl0_w14308    P  2405,14687-14708   in   the capacitor's gate row meets bl0's row P 2405,14687:2662,14708 (its port there: "runs on west, not read")
 ma12          M  851-943,19013      in   the MA12 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma12), which drives it
 ma13          M  3831,20057-20149   in   the MA13 bond pad's neck ends on the pad metal of its driver cell (pads_out, outdrv ma13), which drives it
@@ -108,7 +107,6 @@ vcc           M  2830,18518-18733   -    the upper band's west part: mal's VCC r
 vss           M  4640,18773-18826   -    the lower band at the core's foot meets bl1's piece of it (trace/bl1.txt, M 4640,18775:6940,18825)
 vss           M  2845,18773-18826   -    the lower band runs on west to the foot of mal's VSS rail x 2610-2659; not drawn there (mal's copy m13 draws its VCC rail piece across it, 2788-2836 down to y 18793)
 # Run 5 (2026-12-19): the ring along the bottom east of x 12900, round the bottom-right corner and up the east side; the VCC band of the east side north of y 6000.
-vss           M  19315-19528,2150   -    the ring runs on north up the east side (not drawn beyond the claimed region)
 vss           M  19180,3446-3521    -    the ring's east side meets a ground strip of the RA3 driver (pads_out draws it to x 19246)
 vss           M  19180,4024-4101    -    the ring's east side meets a ground strip of the RA3 driver (pads_out)
 vss           M  19180,5203-5282    -    the ring's east side meets a ground strip of the RA4 driver (pads_out)
@@ -129,9 +127,35 @@ vss           M  19150,16722-16789  -    the ring meets D6's ground strip C thro
 vss           M  19090,17157-17236  -    the ring meets D6's ground strip I' through this file's neck (dpad's piece ends at x 19090)
 vss           M  19150,18330-18395  -    the ring meets D7's ground strip C through this file's neck (dpad's piece ends at x 19150)
 vss           M  19090,18762-18840  -    the ring meets D7's ground strip I' through this file's neck (dpad's piece ends at x 19090)
-vcc           M  17700,2142-2444    -    the top band runs on west from the corner of the east side's band (not drawn)
 vcc           M  17903-18205,3055   -    the east side's band meets pads_out's piece of it over the RA3 pre-driver (y 3055-4105)
 vcc           M  17903-18205,4105   -    the piece between the RA3 driver and bustop's piece meets pads_out's RA3 piece
 vcc           M  17903-18205,4585   -    ... and bustop's piece (trace/bustop.txt, M 17895,4585:18197,4815)
 vcc           M  17903-18205,5861   -    the piece between the RA4 driver and dpad's band meets pads_out's RA4 piece (y 4811-5861)
 vcc           M  17925-18205,6000   -    ... and the top of dpad's band (trace/dpad.txt, M 17900,6000:18200,19150)
+# run 6: the top band east of x 9800 (the ring closed, the VCC band), the strip east of the MA0 driver, two spots
+vss           M  9800-10600,691     -    the ring meets the metal east of the VSS pad's cut-outs east of x 9800 too (trace/amrs.txt, M 9383,690:10600,1645; the metal runs to x 10660)
+vss           M  10588-10660,691    -    the ring's top meets a ground strip of the VSYNC driver (pads_out draws it to y 622; one metal with amrs's plane)
+vss           M  11158-11237,691    -    the ring's top meets a ground strip of the VSYNC driver (pads_out)
+vss           M  12339-12418,691    -    the ring's top meets a ground strip of the HSYNC driver (pads_out)
+vss           M  12914-12993,691    -    the ring's top meets a ground strip of the HSYNC driver (pads_out)
+vss           M  14051-14131,691    -    the ring's top meets a ground strip of the RA0 driver (pads_out)
+vss           M  14629-14707,691    -    the ring's top meets a ground strip of the RA0 driver (pads_out)
+vss           M  15613-15690,691    -    the ring's top meets a ground strip of the RA1 driver (pads_out)
+vss           M  16188-16267,691    -    the ring's top meets a ground strip of the RA1 driver (pads_out)
+vss           M  17437-17516,691    -    the ring's top meets a ground strip of the RA2 driver (pads_out)
+vss           M  18012-18090,691    -    the ring's top meets a ground strip of the RA2 driver (pads_out)
+vcc           M  11630,1663-1967    -    the top band's piece between the VSYNC and HSYNC drivers meets pads_out's piece over the VSYNC pre-driver (x 10580-11630), where the band ends west (x 10572)
+vcc           M  12337,1663-1967    -    ... and pads_out's piece over the HSYNC pre-driver (x 12337-13387)
+vcc           M  11975-12029,1967   -    eof's leg leaves the band's south edge here (trace/eof.txt:6181, M x 11975-12029 from y 1945 south)
+vcc           M  13387,1663-1967    -    the piece between the HSYNC and RA0 drivers meets pads_out's HSYNC piece
+vcc           M  14051,1663-1967    -    ... and pads_out's piece over the RA0 pre-driver (x 14051-15101)
+vcc           M  15101,1663-1967    -    the piece between the RA0 and RA1 drivers meets pads_out's RA0 piece
+vcc           M  15612,1663-1967    -    ... and pads_out's piece over the RA1 pre-driver (x 15612-16662)
+vcc           M  16662,1663-1967    -    the piece between the RA1 and RA2 drivers (with the leg to the east side's band) meets pads_out's RA1 piece
+vcc           M  17435,1663-1967    -    ... and pads_out's piece over the RA2 pre-driver (x 17435-18485)
+vcc           M  18485,1663-1967    -    the band's east end (to x 18552) meets pads_out's RA2 piece
+vcc           M  5488,1898-1952     -    the strip's tab leaves the east edge of pads_out's piece over the MA0 pre-driver
+vcc           M  6300,2006-2061     -    the strip runs into the supply rail of the RES and LPSTB buffers (trace/pads_in_top.txt, M 6300,2004:7945,2052)
+vss           M  17200,6630-6716    -    the band meets rdp1's plane (its port "a band of the plane, on east")
+vss           M  17355,6630-6716    -    ... and the rail of the data pads' column (trace/dpad.txt, M 17355,6625:17765,6708)
+clk_n         P  14381-14405,18550  in   the capacitor's gate arm leaves the foot of inrow's pad poly (P 14381,18500:14406,18550; contact (14391,18533) to clk_n's metal)
