@@ -21,7 +21,7 @@ The loads of the two all-ones lines are drawn (seventh run): `larr_l0_g0` = NOR(
 complete. The left column's two rails (VSS x 2605-2655, VCC x 2783-2833) are drawn; nothing with a transistor
 is left undrawn in the left column x 2480-2860.
 
-Eighth run (2026-12-19; review round 10): **the knot at rail F's fifth ring is a hold device on line Y**
+Eighth run (2026-12-19): **the knot at rail F's fifth ring is a hold device on line Y**
 (cell `larr_yhold`, master in row s1, on all 14 rows; review rounds 10 and 11): a poly block held at
 `vss` by the ring lies over a band from Y's diffusion to the strap's south box, so `eof_wstrap_s#` (Y inverted
 twice) holds `larr_y_s#`; and Z runs along the foot of the row into the same box, so `larr_z_s#` is
@@ -1391,7 +1391,9 @@ Round 11: no findings.
 
 Take next, in this order:
 
-- What else `eof` leaves of x 3900-4250 (the same command, row by row), and `cdp3_g_c#`'s driver; the channel
+- What else `eof` leaves of x 3900-4250, and `cdp3_g_c#`'s driver (`.venv/bin/python tools/undrawn.py 3900 11470
+  4480 11950 --cell 40 --near 15`, row by row: in row s1 it now shows nothing undrawn west of x 4180, and
+  x 4180-4420, y 11470-11950 only where `r7_knot.png` showed field and the three wide metals); the channel
   below the array (x 4290-6200, y 18130-18480: `bl1` drew `eof_ypd`'s row and the six rows y 18168-18473).
 - **Gaps 1 and 2 and the strip below s13, the rest** (y 14333-14549, 15981-16154, 18060-18140): line H and
   the carry band of each are drawn, `bl0` drew the rows y 14436 and y 16086; left: a diffusion band north of
