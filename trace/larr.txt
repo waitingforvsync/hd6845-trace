@@ -299,11 +299,12 @@ N D 3875,11900 larr_z_{}
 # carry-in by metal from the row above, and the line H that runs along the row boundary:
 # poly H1 from the left column, a buried contact, a diffusion strip under rails B and E
 # (measured: tan under the rails, open-diffusion colour between them; the first run had
-# it as poly), a T under rail E, and poly H3 on to the right.  The first run tied this
-# line to rail E by a metal contact on the pad beside the T.  That is NOT kept (not
-# proven; it may well be true through the greenish patch at the end of the T's bar):
-# the pad is drawn as a buried contact from the strip to H3, and the line is left as
-# its own net larr_h_{}.  Open: see notes, Ambiguities, "Line H under rail E".
+# it as poly); under rail E the strip turns south (the stem) and east into a box, a buried
+# contact, from which poly H3 runs on to the right.  One net, larr_h_{}; no contact from
+# rail E (the first run drew one on the box; the "greenish patch" north of the box is
+# field under the rail's centre).  Sixth run (2026-12-19): the box and its diffusion,
+# `?` until then, are firm: read at all eleven copies and the two gap copies with
+# tools/larr_hjoin.py (notes, "Line H under rail E: the re-read").
 @cell larr_top_n tag=s1
 M 3063,11462:3085,11545             # carry-in, from the row above
 M 3063,11513:3110,11545             # foot over the contact to poly P2
@@ -315,9 +316,9 @@ P 2860,11511 x3012 w=20             # H1: poly line from the left column
 P 3002,11486:3030,11521             # ... turns up into a buried contact
 B 3008,11482:3036,11510
 D 3012,11486:3326,11506             # strip
-D 3308,11486:3326,11538             # stem of the T (ends 15 px above T1; not seen to join it)
-?D 3320,11512:3350,11532            # pale box beside the stem
-?B 3326,11510:3353,11534
+D 3308,11486:3326,11538             # the stem (ends 15 px above T1, field between)
+D 3320,11512:3350,11532             # its foot east: the box (one diffusion with the stem: no outline between them)
+B 3326,11510:3353,11534             # H3's poly ends in the box: one band of 11-13 px between the box's centre and the poly, no field
 P 3330,11512:3352,11532
 P 3345,11519 x4100 w=22             # H3, on to the right (seen to x 4277, not followed further)
 N P 3600,11519 larr_h_{}
@@ -417,13 +418,16 @@ D 2888,14130:2910,14210
 D 2888,14186:2912,14208
 C 2893,14114
 # carry out of s6: the metal goes on down into the gap and ends on a contact at
-# 3094,14390.  What it lands on (one of the horizontal poly bands of the gap) is not
-# traced; the pad here only keeps the contact.
+# 3094,14390, on a poly band that is the gap's copy of a row's carry-in poly P2 with no
+# row below it: it runs east along y 14377-14395 and ENDS west of rail E in a foot
+# (x 3277-3298, to y 14407), field all round; two edge lines with a sliver of field
+# between it and line H's stem under the rail (sixth run; notes, "The carry bands").
 M 3063,14330:3085,14405
 M 3060,14362:3110,14410
 C 3094,14390
-?P 3080,14375:3110,14405
-P 3105,14389 x3300 w=22             # the poly under the contact runs on to the right (seen to x 3300)
+P 3080,14375:3110,14405             # the pad under the contact
+P 3105,14386 x3297 w=18             # the band
+P 3277,14377:3298,14407             # its foot: the end
 @alias larr_cout_s6 larr_cout_g0
 
 # ---- second group (s7-s9)
@@ -443,7 +447,9 @@ N M 2892,15000 larr_l0_g1
 M 3064,15980:3086,16055
 M 3061,16012:3111,16060
 C 3095,16040
-?P 3081,16025:3111,16055
+P 3081,16025:3111,16055             # the pad under the contact
+P 3106,16036 x3298 w=18             # the band, as in gap 1: east along y 16027-16045, ends west of rail E
+P 3278,16027:3299,16056             # its foot: the end
 @alias larr_cout_s9 larr_cout_g1
 
 # ---- third group (s10-s13): no L0 line; the pull-downs' necks end blind
@@ -644,8 +650,8 @@ P 2400,11580:2430,11614                 # m5: pad
 C 2414,11597 s=22x22
 M 2414,11597 y12316 x2372 y13052 x2329 y13895 w=16
 P 2428,11587:2548,11605
-# m0-m4, m6-m8: as m5, each pad on its own bundle metal, which leaves every pad south (m6: 63 px, to a port;
-# the others: to its end pad, drawn with the rows below).
+# m0-m4, m6-m8: as m5, each pad on its own bundle metal, which leaves every pad south to its end pad, drawn
+# with the rows below.
 P 2444,8500:2474,8534                 # m0: pad
 C 2458,8517 s=22x22
 M 2458,8517 y9692 x2414 y10256 x2371 y10861 x2328 y11466 w=16   # ... on south, a step west at each of three staircases, to its end pad (below)
@@ -668,7 +674,7 @@ M 2457,10989 y12360 x2415 y13180 w=16
 P 2471,10979:2547,10997
 P 2444,12382:2474,12416                 # m6: pad
 C 2458,12399 s=22x22
-M 2458,12399 y12462 w=16
+M 2458,12399 y13961 w=16                # ... straight south 1,560 px to its end pad (below)
 P 2472,12389:2548,12407
 P 2357,13077:2387,13111                 # m7: pad
 C 2371,13094 s=22x22
@@ -679,9 +685,9 @@ C 2414,13744 s=22x22
 M 2414,13744 y13780 x2415 y15306 x2457 w=16
 P 2428,13734:2548,13752
 # m9-m13: the row turns at x 2519-2537 into a column that runs 95 px away from the stage's latch and joins a
-# row there (read, not drawn): drawn 73 px, to a port.
+# row there.  m9's is drawn (below); m10-m13: read, not drawn: 73 px, to a port.
 P 2520,15860:2549,15878                 # m9: corner
-P 2520,15860:2538,15933
+P 2520,15860:2538,15964                 # ... the column, south to the row y 15944-15964 (below)
 P 2520,16554:2549,16572                 # m10: corner
 P 2520,16554:2538,16627
 P 2520,16904:2549,16922                 # m11: corner (flipped)
@@ -737,3 +743,54 @@ C 2457,15305 s=22x22
 P 2441,15290:2476,15321
 P 2457,15305 x2853 y15545 x2875 w=20
 @alias larr_h_s9 larr_msrc_m8
+
+# --- the source line of m6 (sixth run): no step; end pad (2458,13961) on a poly that crosses under the ck_out
+# trunk to a second pad (2565,13961); a second metal x 2559-2577 from there south to a third pad (2567,14178);
+# from it a poly row east across the left column, a column south beside the VCC rail and a row east under
+# rail A into gap 1, where it is H1 of the gap's copy of line H (below).
+C 2458,13961 s=22x22
+P 2441,13945:2476,13977
+P 2458,13961 x2565 w=20                 # under the trunk x 2492-2512: no contact
+P 2547,13945:2583,13977
+C 2565,13961 s=22x22
+M 2567,13961 y14178 w=16                # over bl0's diffusion row y 14105-14122: no contact
+C 2567,14178 s=22x22
+P 2550,14162:2585,14194
+P 2567,14176 x2851 y14372 x3012 w=20
+# --- gap 1: line H of the boundary above row s7, the compared line of s6.  The geometry of the cell larr_top_n's
+# line H 2,862 px south of the master (the same profiles within 1 px), read in place: H1 turns up into a buried
+# contact, the diffusion strip under rails B and E, the stem, the box (a buried contact), H3 east to eof's
+# row (eof: P 4095,14375:4165,14393), which is cdp4_bus_s1.
+P 3002,14348:3030,14383
+B 3008,14344:3036,14372
+D 3012,14348:3326,14368             # strip
+D 3308,14348:3326,14400             # stem
+D 3320,14374:3350,14394             # the box
+B 3326,14372:3353,14396
+P 3330,14374:3352,14394
+P 3345,14381 x4100 w=22             # H3
+N P 3600,14381 larr_h_s7
+N P 4085,14381 cdp4_bus_s1             # the canonical name's label, so that this file extracts alone
+@alias larr_h_s7 larr_msrc_m6
+@alias cdp4_bus_s1 larr_h_s7
+
+# --- the source line of m9 (sixth run): the gate row's column runs south to a corner; a row east across the left
+# column; under the L0 metal of group 1 (x 2881-2903, no contact) a column south; a row east under rail A into
+# gap 2 = H1 of the gap's copy of line H.
+P 2520,15944:2902,15964
+P 2882,15944:2902,16033
+P 2882,16013:3013,16033
+# --- gap 2: line H of the boundary above row s10, the compared line of s9: larr_top_n's line H 4,512 px south
+# of the master (1 px east), read in place; H3 east to eof's row (eof: P 4096,16023:4166,16041), cdp3_g_c6.
+P 3003,15998:3031,16033
+B 3009,15994:3037,16022
+D 3013,15998:3327,16018             # strip
+D 3309,15998:3327,16050             # stem
+D 3321,16024:3351,16044             # the box
+B 3327,16022:3354,16046
+P 3331,16024:3353,16044
+P 3346,16031 x4101 w=22             # H3
+N P 3600,16031 larr_h_s10
+N P 4086,16031 cdp3_g_c6               # the canonical name's label, so that this file extracts alone
+@alias larr_h_s10 larr_msrc_m9
+@alias cdp3_g_c6 larr_h_s10
