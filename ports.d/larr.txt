@@ -17,4 +17,17 @@ eof_nbox_s12  D      4603-4635,17333  in   the reload latch's heavy box in row s
 eof_nbox_s13  D      4603-4635,17810  in   the reload latch's heavy box in row s13 lies on the north end of eof_ld's diffusion (eof: D 4600,17810)
 vss           M      4257-4303,11040  -    rail H, north end: the west end of ur's band (ur: M 4280,11040)
 vss           M      4647-4693,11030  -    the VSS vertical east of the reload latches, north end: ur's piece (ur: M 4670,11030)
-larr_msrc_m5  M      2406-2422,11660  in   the source line of MA stage m5: the metal runs on south from the unit's pad (2414,11597) (follower: to about (2326,13900), two steps west); not read
+larr_msrc_m0   M      2450-2466,8580  in   the source line of MA stage m0: the bundle metal runs on south from the input inverter's pad (2458,8517); not read
+larr_msrc_m1   M      2407-2423,9187  in   the source line of MA stage m1: the bundle metal runs on south from the input inverter's pad (2415,9124); not read
+larr_msrc_m2   M      2449-2465,9795  in   the source line of MA stage m2: the bundle metal runs on south from the input inverter's pad (2457,9732); not read
+larr_msrc_m3   M      2449-2465,10402  in   the source line of MA stage m3: the bundle metal runs on south from the input inverter's pad (2457,10339); not read
+larr_msrc_m4   M      2449-2465,11052  in   the source line of MA stage m4: the bundle metal runs on south from the input inverter's pad (2457,10989); not read
+larr_msrc_m5   M      2406-2422,11660  in   the source line of MA stage m5: the bundle metal runs on south from the input inverter's pad (2414,11597); not read (follower: two steps west, to about (2326,13900))
+larr_msrc_m6   M      2450-2466,12462  in   the source line of MA stage m6: the bundle metal runs on south from the input inverter's pad (2458,12399); not read
+larr_msrc_m7   M      2363-2379,13157  in   the source line of MA stage m7: the bundle metal runs on south from the input inverter's pad (2371,13094); not read
+larr_msrc_m8   M      2406-2422,13807  in   the source line of MA stage m8: the bundle metal runs on south from the input inverter's pad (2414,13744); not read
+larr_msrc_m9   P      2520-2538,15933  in   the source line of MA stage m9: the gate row's poly column runs on south about 30 px and joins a poly row from the east; read at 2.9x, not drawn
+larr_msrc_m10  P      2520-2538,16627  in   the source line of MA stage m10: the gate row's poly column runs on south at least 50 px (still poly at y 16677); its end not read
+larr_msrc_m11  P      2520-2538,16849  in   the source line of MA stage m11: the gate row's poly column runs on north about 30 px and joins a poly row from the east; read at 2.9x, not drawn
+larr_msrc_m12  P      2520-2538,17500  in   the source line of MA stage m12: the gate row's poly column runs on north about 30 px and joins a poly row from the east; read at 2.9x, not drawn
+larr_msrc_m13  P      2520-2538,18151  in   the source line of MA stage m13: the gate row's poly column runs on north about 30 px and joins a poly row from the east; read at 2.9x, not drawn

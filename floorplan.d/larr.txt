@@ -8,3 +8,4 @@
 2480,6700:2860,18500   ?logic  left column beside the arrays | cells on the row boundaries: the MA output stages are mal's (14 ral cells, traced); what else is here (group carry logic, believed) not traced
 2140,6400:2520,18600   route  MA line bundle | nine vertical metal tracks between the left column and the MA output drivers; lines step from track to track
 4450,8250:4780,10500   ?logic  block right of the upper rows | not surveyed
+2400,8440:2840,18360  logic  MA latch input inverters (14) | one inverter beside each MA output stage (mal): larr_mdat_m# = NOT larr_msrc_m#, the data of the stage's latch; its gate row is fed from a bundle metal (m0-m8) or straight from a poly row of the counter (m9-m13)

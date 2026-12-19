@@ -621,6 +621,22 @@ B 2546,11452:2577,11478
 D 2556,11455:2573,11476             # the strip's south end under the box: mal's diffusion, repeated so that this file extracts alone
 @end
 
+# the unit at the other thirteen stages (offsets from findcell on the metal shot; mal's copies lie at the same
+# offsets within 1 px).  m11-m13 are flipped top to bottom, as mal's copies are.
+@inst larr_mainv -1,-3080 tag=m0
+@inst larr_mainv -1,-2473 tag=m1
+@inst larr_mainv -1,-1865 tag=m2
+@inst larr_mainv -1,-1258 tag=m3
+@inst larr_mainv -1,-608 tag=m4
+@inst larr_mainv 0,802 tag=m6
+@inst larr_mainv 0,1497 tag=m7
+@inst larr_mainv 0,2147 tag=m8
+@inst larr_mainv 1,4273 tag=m9
+@inst larr_mainv 1,4967 tag=m10
+@inst larr_mainv 1,5349 mx=2685 rot=180 o=2685,11580 tag=m11
+@inst larr_mainv 1,6000 mx=2685 rot=180 o=2685,11580 tag=m12
+@inst larr_mainv 1,6651 mx=2685 rot=180 o=2685,11580 tag=m13
+
 # --- the gate rows' west ends, which differ from stage to stage.
 # m5: the row runs on west under the ck_out trunk and the bundle metal x 2458 to a pad with a contact on a thin
 # metal of the bundle; the metal leaves the pad south (drawn 63 px, to a port).
@@ -628,3 +644,48 @@ P 2400,11580:2430,11614                 # m5: pad
 C 2414,11597 s=22x22
 M 2414,11597 y11660 w=16
 P 2428,11587:2548,11605
+# m0-m4, m6-m8: as m5, each pad on its own bundle metal, which leaves every pad south (63 px, to a port).
+P 2444,8500:2474,8534                 # m0: pad
+C 2458,8517 s=22x22
+M 2458,8517 y8580 w=16
+P 2472,8507:2547,8525
+P 2401,9107:2431,9141                 # m1: pad
+C 2415,9124 s=22x22
+M 2415,9124 y9187 w=16
+P 2429,9114:2547,9132
+P 2443,9715:2473,9749                 # m2: pad
+C 2457,9732 s=22x22
+M 2457,9732 y9795 w=16
+P 2471,9722:2547,9740
+P 2443,10322:2473,10356                 # m3: pad
+C 2457,10339 s=22x22
+M 2457,10339 y10402 w=16
+P 2471,10329:2547,10347
+P 2443,10972:2473,11006                 # m4: pad
+C 2457,10989 s=22x22
+M 2457,10989 y11052 w=16
+P 2471,10979:2547,10997
+P 2444,12382:2474,12416                 # m6: pad
+C 2458,12399 s=22x22
+M 2458,12399 y12462 w=16
+P 2472,12389:2548,12407
+P 2357,13077:2387,13111                 # m7: pad
+C 2371,13094 s=22x22
+M 2371,13094 y13157 w=16
+P 2385,13084:2548,13102
+P 2400,13727:2430,13761                 # m8: pad
+C 2414,13744 s=22x22
+M 2414,13744 y13807 w=16
+P 2428,13734:2548,13752
+# m9-m13: the row turns at x 2519-2537 into a column that runs 95 px away from the stage's latch and joins a
+# row there (read, not drawn): drawn 73 px, to a port.
+P 2520,15860:2549,15878                 # m9: corner
+P 2520,15860:2538,15933
+P 2520,16554:2549,16572                 # m10: corner
+P 2520,16554:2538,16627
+P 2520,16904:2549,16922                 # m11: corner (flipped)
+P 2520,16849:2538,16922
+P 2520,17555:2549,17573                 # m12: corner (flipped)
+P 2520,17500:2538,17573
+P 2520,18206:2549,18224                 # m13: corner (flipped)
+P 2520,18151:2538,18224

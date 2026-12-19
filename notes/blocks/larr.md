@@ -263,6 +263,51 @@ Traced (2 transistors, 2 nets of its own):
   output to the latch. In the RA copies of the cell the same place is the input's buried contact
   (`trace/ral.txt`, "s0's input").
 
+**The other thirteen stages** (placed 2026-12-19 after the master's review, round 3). The cell holds what is the
+same at every stage: the gate row from x 2543 east, the pull-down, the wire, the load with its tie, the bar and
+its two boxes, and a piece of each rail. Offsets are `findcell`'s on the metal shot (`mal`'s copies lie at the
+same offsets within 1 px, so the upper box sits on each copy's strip); m11-m13 are flipped top to bottom, as
+`mal`'s copies are. All fourteen extract alike: `larr_mdat_m#` = NOT `larr_msrc_m#`, and `mal`'s pass transistor
+of the stage (gate `ck_out`) lies between `larr_mdat_m#` and `ral_a_m#`. Looked at: every copy in the clean shot
+at 1.3x (`cache/scratch/larr/c1_a1b_a.png`, `c1_a1b_b.png`; the core is the same in all) and with the trace
+outlined (`ov_all_a.png`, `ov_all_b.png`).
+
+**The gate row's west end differs from stage to stage**, and is drawn outside the cell:
+
+| Stage | The row's west end | Drawn to |
+|---|---|---|
+| m0 | pad with contact (2458,8517) on a bundle metal | the metal 63 px south of the pad (port) |
+| m1 | pad (2415,9124) | the same |
+| m2 | pad (2457,9732) | the same |
+| m3 | pad (2457,10339) | the same |
+| m4 | pad (2457,10989) | the same |
+| m5 | pad (2414,11597) | the same |
+| m6 | pad (2458,12399) | the same |
+| m7 | pad (2371,13094) | the same |
+| m8 | pad (2414,13744) | the same |
+| m9 | the row turns south into a poly column x 2519-2537, which 95 px on is the west end of a poly row y 15945-15965 that runs east under both rails past x 2880 | the column, 73 px (port) |
+| m10 | the same column, south; still poly at y 16677 (end not read) | 73 px (port) |
+| m11 | the column runs north (the unit is flipped) to y 16817, the west end of a poly row that runs east and turns back at x 2855-2875 | 73 px (port) |
+| m12 | the column north to y 17468; a row east that turns back at x 2855-2880 | 73 px (port) |
+| m13 | the column north to y 18119; a row east past x 2880 | 73 px (port) |
+
+The nine pads are contacts: each has the green hole in the clean shot (52-178 px of green over red within 16 px
+of the centre) and a bright centre in chip 2's metal shot, and at each the metal is seen 26 px south of the
+centre (red up to 173-228 in chip 2, 203-234 in chip 1) and not 24 px north of it (at most 173 and 148):
+`tools/larr_pads.py`. At m2, m3, m4, m6 and m7 (and m5) a second metal comes down the pad's track from the north
+and turns west just above the pad without touching it; at m0, m1 and m8 there is none (views at 3.2x in the
+metal and clean shots, `c3_pads_m.png`, `c3_pads_a.png`). The five columns are orange poly without a break from
+the row to where the table says, with field on both sides at mid height (`tools/larr_cols.py`: blue 45-72 in
+chip 2 on the centre line x 2530, edges at x 2516 and x 2538); what each joins was seen at 2.9x in chip 2's
+stripped shot (`c4_col_a.png`, `c4_col_b.png`) and is not drawn.
+
+**Believed, not traced: stage m# takes the compared line of counter row s#.** m5's metal runs (follower) to
+about (2326,13900), the height of row s6's line H (`larr_h_s6`, which is the compared line of the row above,
+s5); m9's row y 15945-15965 lies at the foot of row s9, where a line H of a row s10 would be if the gap did not
+intervene. If the fourteen lines bear this out, s# is bit # and the pad MA# shows row s#'s compared line as
+latched by `ck_out` (the latch output is `larr_mdat` OR `rst_ma`, and the pad driver inverts). The fourteen
+wires are the next pieces (Not done).
+
 Supplies: the unit's two contacts are on the VSS rail x 2605-2655 and the VCC rail x 2785-2835, which are
 `mal`'s rails (its labels); a piece of each rail is drawn in the cell, overlapping `mal`'s piece of the stage.
 The rails between the stages are otherwise undrawn (Not done).
@@ -362,7 +407,20 @@ Fourth run (in `ports.d/larr.txt`):
 
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
-| `larr_msrc_m5` | metal x 2406-2422 | 2414,11660 | in | the source line of MA stage m5, on south from the input inverter's pad (2414,11597); not followed |
+| `larr_msrc_m0` | metal x 2450-2466 | 2458,8580 | in | the bundle metal, on south from the pad (2458,8517); not followed |
+| `larr_msrc_m1` | metal x 2407-2423 | 2415,9187 | in | the bundle metal, on south from the pad (2415,9124); not followed |
+| `larr_msrc_m2` | metal x 2449-2465 | 2457,9795 | in | the bundle metal, on south from the pad (2457,9732); not followed |
+| `larr_msrc_m3` | metal x 2449-2465 | 2457,10402 | in | the bundle metal, on south from the pad (2457,10339); not followed |
+| `larr_msrc_m4` | metal x 2449-2465 | 2457,11052 | in | the bundle metal, on south from the pad (2457,10989); not followed |
+| `larr_msrc_m5` | metal x 2406-2422 | 2414,11660 | in | the bundle metal, on south from the pad (2414,11597); not followed |
+| `larr_msrc_m6` | metal x 2450-2466 | 2458,12462 | in | the bundle metal, on south from the pad (2458,12399); not followed |
+| `larr_msrc_m7` | metal x 2363-2379 | 2371,13157 | in | the bundle metal, on south from the pad (2371,13094); not followed |
+| `larr_msrc_m8` | metal x 2406-2422 | 2414,13807 | in | the bundle metal, on south from the pad (2414,13744); not followed |
+| `larr_msrc_m9` | poly x 2520-2538 | 2520-2538,15933 | in | the column, on south about 30 px to a poly row from the east; not drawn |
+| `larr_msrc_m10` | poly x 2520-2538 | 2520-2538,16627 | in | the column, on south at least 50 px (still poly at y 16677); its end not read |
+| `larr_msrc_m11` | poly x 2520-2538 | 2520-2538,16849 | in | the column, on north about 30 px to a poly row from the east; not drawn |
+| `larr_msrc_m12` | poly x 2520-2538 | 2520-2538,17500 | in | the column, on north about 30 px to a poly row from the east; not drawn |
+| `larr_msrc_m13` | poly x 2520-2538 | 2520-2538,18151 | in | the column, on north about 30 px to a poly row from the east; not drawn |
 
 ## Ambiguities
 
