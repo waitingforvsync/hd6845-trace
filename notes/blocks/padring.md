@@ -1517,7 +1517,7 @@ the package is done but for these.
 
 - Not done, item 5 (two thin metals x 2361-2383 and x 2404-2427 across `bl0_w14308`'s row, "in no trace file"): drawn since `larr` runs 5-6: source lines of the MA
   stages, which pass over the row without a contact (seen by the coordinator, 2026-12-19).
-- Item 2 (240 px of VSS band, `mal`'s copy m13) has a Queue row, `mal` (continue). Whether the die edge's stripes and the alignment marks are drawn is asked of
-  the owner.
+- Item 2 (240 px of VSS band, `mal`'s copy m13) has a Queue row, `mal` (continue). Items 3 and 4 (the die edge's stripes, the
+  alignment marks) are to be drawn, last, in the Queue row `teststr` (decided by Tom Seddon, 2026-12-19).
 - Geometry in other files, proposed and not changed: `trace/pads_out.txt`'s RA2 band piece stops 67 px short of the band's east end (x 18552; drawn here);
   `trace/amrs.txt`'s `M 9383,690:10600,1645` ends at x 10600, its metal at x 10660; `trace/pads_in_top.txt`'s supply rail is y 2006-2061 (drawn 2004-2052).

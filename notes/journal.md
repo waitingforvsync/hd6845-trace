@@ -6589,3 +6589,10 @@ there (same net); the two thin metals x 2372 and x 2415 that `padring` run 3 fou
 `cdp4_in6_s3`..`s6` -> `cdp3_g_c4`..`c7`; `larr_z_s#` with `eof_wstrap_s#`, one net now; `larr_vm1` clear, `larr_vm2` count, `larr_vm3` load,
 `larr_vm5`/`larr_vm6` the phases for `ck_out` low and high, `eof_ypd` the reset's pull-down of line Y; with what the last refresh left (R10's and
 R11's bits, the light pen latches). In `notes/operation.md`: the header's counts, the capacitor on `clk_n`, the rectangles on `rs_b`, `rs_c`, `cs_b`, `cs_c`.
+
+## 2026-12-19 22:01 UTC  The die edge's stripes and the alignment marks are to be drawn
+
+Answers the first question under "For the owner" in the entry before this one (Tom Seddon, 2026-12-19: "Add them"). They go into the
+Queue row `teststr`, with the test structures and the die marking: drawn last, since as far as read they join nothing and change no
+equation. The run that takes them first reads whether the stripes are separate from the VSS ring all the way round. `padring` now waits
+only on `mal` (continue).
