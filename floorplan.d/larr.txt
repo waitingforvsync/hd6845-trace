@@ -1,7 +1,7 @@
 # Left vertical array (larr). x0,y0:x1,y1  kind  name | description
 2860,10992:3480,18063  logic  MA counter: incrementer and bit (14 rows) | per row: carry = carry-in AND Q, sum = carry-in XOR Q by pass gates, all-ones line per group; the bit is a static pair with a weak hold device. Believed the MA counter. Traced
 3480,10992:3900,18063  logic  MA counter latch stage | dynamic node X1 takes the incremented value (strobe Vm2) or a value from the right (Vm3); inverter; pass gate to Y (Vm5); write gate of the stored bit (Vm6); clear (Vm1). Traced
-3900,10992:4250,18063  ?array  MA counter rows, middle (untraced) | Y ends on a gate here, Z (the value written back) and the load value come from here; a wide driver on rail F. Not traced
+3900,10992:4250,18063  logic  MA counter rows: line Y's buffer and hold | per row: line Y (the new value) with its pull-down on the reset line and two inverters (eof's cells); a hold device from the second inverter's node back to Y (larr_yhold); that node is line Z, written into the stored bit, and drives the compared line
 4250,10992:4720,18063  array  MA row cells, right column | per counter row: at the top the reload latch (cell larr_rl: two inverters and a hold device that keep the value the load transistor put on eof_nbox; its output is the row's larr_ld), below it eof's load transistor and two-way selector. Rails: H (VSS), VCC x 4430-4480, VSS x 4647-4693
 2860,14333:4720,14549  ?route  carry gap 1 | carry out of bits 0-6 leaves here, carry into bit 7 arrives; horizontal poly bands
 2860,15981:4720,16154  ?route  carry gap 2 | carry out of bits 7-9; all-ones line of bits 7-9 becomes carry into bit 10

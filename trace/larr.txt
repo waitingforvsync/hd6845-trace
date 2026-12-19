@@ -933,3 +933,30 @@ D 3941,11945:4102,11958
 N D 4050,11951 eof_wstrap_{}
 @end
 @alias eof_wstrap_s1 larr_z_s1
+# the thirteen copies, at the offsets of eof's cells of the east column (eof_ol, eof_pd, eof_yg)
+@inst larr_yhold 0,-477 tag=s0
+@inst larr_yhold 0,477 tag=s2
+@inst larr_yhold 0,954 tag=s3
+@inst larr_yhold 0,1431 tag=s4
+@inst larr_yhold 0,1909 tag=s5
+@inst larr_yhold 0,2386 tag=s6
+@inst larr_yhold 1,3079 tag=s7
+@inst larr_yhold 1,3557 tag=s8
+@inst larr_yhold 1,4034 tag=s9
+@inst larr_yhold 1,4684 tag=s10
+@inst larr_yhold 1,5162 tag=s11
+@inst larr_yhold 1,5639 tag=s12
+@inst larr_yhold 1,6116 tag=s13
+@alias eof_wstrap_s0 larr_z_s0
+@alias eof_wstrap_s2 larr_z_s2
+@alias eof_wstrap_s3 larr_z_s3
+@alias eof_wstrap_s4 larr_z_s4
+@alias eof_wstrap_s5 larr_z_s5
+@alias eof_wstrap_s6 larr_z_s6
+@alias eof_wstrap_s7 larr_z_s7
+@alias eof_wstrap_s8 larr_z_s8
+@alias eof_wstrap_s9 larr_z_s9
+@alias eof_wstrap_s10 larr_z_s10
+@alias eof_wstrap_s11 larr_z_s11
+@alias eof_wstrap_s12 larr_z_s12
+@alias eof_wstrap_s13 larr_z_s13

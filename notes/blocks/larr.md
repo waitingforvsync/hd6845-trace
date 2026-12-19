@@ -22,10 +22,11 @@ complete. The left column's two rails (VSS x 2605-2655, VCC x 2783-2833) are dra
 is left undrawn in the left column x 2480-2860.
 
 Eighth run (2026-12-19; review round 10): **the knot at rail F's fifth ring is a hold device on line Y**
-(cell `larr_yhold`, master in row s1, reviewed; the thirteen copies are not placed yet): a poly block held at
-`vss` by the ring lies over a band from Y's diffusion to the strap's south box, so `eof_wstrap_s1` (Y inverted
-twice) holds `larr_y_s1`; and Z runs along the foot of the row into the same box, so `larr_z_s1` is
-`eof_wstrap_s1`. No uncertain item. What is left: Not done.
+(cell `larr_yhold`, master in row s1, on all 14 rows; review rounds 10 and 11): a poly block held at
+`vss` by the ring lies over a band from Y's diffusion to the strap's south box, so `eof_wstrap_s#` (Y inverted
+twice) holds `larr_y_s#`; and Z runs along the foot of the row into the same box, so `larr_z_s#` is
+`eof_wstrap_s#`: what Vm6 writes into the stored bit is Y inverted twice. Firm, no uncertain item. What is
+left: Not done.
 
 ## Inventory
 
@@ -791,8 +792,40 @@ the strap node.**
 Extraction with the master (full, no `TRACE`): 2,535 nets, 5,388 transistors, 0 errors, 0 warnings (2,536 and
 5,387 before: one transistor more, and `larr_z_s1` is one net with `eof_wstrap_s1`). `eof_wstrap_s1` = NOT(`eof_pdg_s1`
 OR (`larr_vm1` AND `larr_vm6`)): the second term is the stored bit's clear transistor seen through the pass
-gate of Vm6, a path the extractor reports because Z is now the strap node. The thirteen copies are placed
-after the master's review.
+gate of Vm6, a path the extractor reports because Z is now the strap node.
+
+**The thirteen copies** (placed after the master's review, round 10; same run): `@inst larr_yhold` at the
+offsets of `eof`'s cells of the east column (`eof_ol`, `eof_pd`, `eof_yg`: dy -477, 477, 954, 1431, 1909, 2386
+with dx 0; 3079, 3557, 4034, 4684, 5162, 5639, 6116 with dx 1), and `@alias eof_wstrap_s# larr_z_s#` for each
+row. What shows the rows are alike:
+
+- `tools/larr_yhold_rows.py bands|contact|gap|foot` (written for this; medians of the device's parts in each
+  row, at the master's coordinates): under rail F the middle band is the brightest in every row
+  (232-242/160-172/107-121 against 203-222/152-169/96-116 for the upper part), the foot band tan
+  (192-204/157-172/129-134), the ground east of the pad pink; the ring has a bright centre and a dark west
+  side in both metal shots in every row, and the clean shot's hole reads red = green (151-180/139-181) against
+  the pad's cream (203-222/149-173) in every row (in row s11 the hole is dark in chip 2's stripped shot and in
+  chip 1's fringed one, 79/62/34 and 42/16/3: stains; its ring and centre are there in both metal shots,
+  `r8_cp_c.png`); in the open gap the area differs from the field south of it in every row (chip 2's metal
+  shot green = red - 32 against red - 16, the clean shot red over green by 21-48 against -16 to +1).
+- `tools/larr_rows.py row 11910 3964 4112 2` (the band: tan, poly, tan in every row), `row 11950 3920 4112 2`
+  and the same with `--layer metal` (the foot band: no poly in either gap, no line under the rail; the class
+  letters P under rail F in rows s2, s7 and s13 are tan by the numbers, `px.py row 15029 3990 4058 4` and
+  `row 18066 ...`: 201-207/161-168/123-138), `row 11886 3890 4006 2` (Y's run), `col 4068 11850 11966 2 --layer
+  metal` and `--layer acid` (the three bands east of the rail with single lines between), `row 11962 3940 4104 2
+  --layer metal` (the foot band's south edge line, unbroken in every row, row s13 included: nothing leaves it
+  south).
+- `tools/rdp1_rings.py larr_yhold larr`: the contact lies on its ring at every copy (chip 2: shift -2,+2,
+  spread 1 px, score 89 or more; chip 1: score 49 or more, three copies more than 8 px off the median in a
+  noisier fit).
+- Overlays of every copy on the clean shot (`r8_cp_a.png`, `r8_cp_b.png`, `r8_cp_c.png`, 2.9x) and on chip 2's
+  metal shot (`r8_cp_m.png`, 1.55x; rows s11 and s13 at 2.9x): each outline on its feature; row s10 at 4.2x in
+  two shots (`r8_s10.png`).
+
+Extraction with the copies (full): 2,522 nets, 5,401 transistors, 0 errors, 0 warnings: fourteen hold
+devices `larr_y_s#` <-> `eof_wstrap_s#`, gate `vss`, W/L 20/87, and thirteen nets fewer (each `larr_z_s#` is
+its row's `eof_wstrap_s#`). `tools/unsure.py --equations eof_wstrap_s`: FIRM in all fourteen rows,
+`eof_wstrap_s#` = NOT(`eof_pdg_s#` OR (`larr_vm1` AND `larr_vm6`)).
 
 ### Bit numbering (two driver inputs followed to the left column; order still open)
 
@@ -1325,12 +1358,6 @@ Round 10: no findings that change a connection.
 
 Take next, in this order:
 
-- **Place the thirteen copies of `larr_yhold`** (the hold device of line Y; master row s1, reviewed in round
-  10). Draft: `cache/scratch/larr/draft-yhold-copies.txt` (thirteen `@inst` at the offsets of `eof_ol`, and
-  thirteen `@alias eof_wstrap_s# larr_z_s#`). The rows read alike by text (`tools/larr_rows.py`; medians of the
-  device's parts in every row); look at row s11's ring (dark in two stripped shots) and check each copy by
-  overlay; then one review of the copies, the glossary rows of `eof_wstrap_s#` and `larr_z_s#`, and
-  `notes/operation.md` (line Y is static; what Vm6 writes).
 - What else `eof` leaves of x 3900-4250 (the same command, row by row), and `cdp3_g_c#`'s driver; the channel
   below the array (x 4290-6200, y 18130-18480: `bl1` drew `eof_ypd`'s row and the six rows y 18168-18473).
 - **Gaps 1 and 2 and the strip below s13, the rest** (y 14333-14549, 15981-16154, 18060-18140): line H and
