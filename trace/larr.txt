@@ -639,13 +639,13 @@ D 2556,11455:2573,11476             # the strip's south end under the box: mal's
 
 # --- the gate rows' west ends, which differ from stage to stage.
 # m5: the row runs on west under the ck_out trunk and the bundle metal x 2458 to a pad with a contact on a thin
-# metal of the bundle; the metal leaves the pad south (drawn 63 px, to a port).
+# metal of the bundle; the metal leaves the pad south (to its end pad, drawn with the rows below).
 P 2400,11580:2430,11614                 # m5: pad
 C 2414,11597 s=22x22
-M 2414,11597 y11660 w=16
+M 2414,11597 y12316 x2372 y13052 x2329 y13895 w=16
 P 2428,11587:2548,11605
-# m0-m4, m6-m8: as m5, each pad on its own bundle metal, which leaves every pad south (m6-m8: 63 px, to a port;
-# m0-m4: to its end pad, drawn with the rows below).
+# m0-m4, m6-m8: as m5, each pad on its own bundle metal, which leaves every pad south (m6: 63 px, to a port;
+# the others: to its end pad, drawn with the rows below).
 P 2444,8500:2474,8534                 # m0: pad
 C 2458,8517 s=22x22
 M 2458,8517 y9692 x2414 y10256 x2371 y10861 x2328 y11466 w=16   # ... on south, a step west at each of three staircases, to its end pad (below)
@@ -672,11 +672,11 @@ M 2458,12399 y12462 w=16
 P 2472,12389:2548,12407
 P 2357,13077:2387,13111                 # m7: pad
 C 2371,13094 s=22x22
-M 2371,13094 y13157 w=16
+M 2371,13094 y13130 x2372 y15066 w=16
 P 2385,13084:2548,13102
 P 2400,13727:2430,13761                 # m8: pad
 C 2414,13744 s=22x22
-M 2414,13744 y13807 w=16
+M 2414,13744 y13780 x2415 y15306 x2457 w=16
 P 2428,13734:2548,13752
 # m9-m13: the row turns at x 2519-2537 into a column that runs 95 px away from the stage's latch and joins a
 # row there (read, not drawn): drawn 73 px, to a port.
@@ -720,3 +720,20 @@ C 2415,13180 s=22x22
 P 2400,13164:2431,13196
 P 2415,13179 x2853 y13420 x2875 w=20
 @alias larr_h_s5 larr_msrc_m4
+
+# --- the source lines of m5, m7 and m8 (fifth run, second batch): as m0-m4.
+# m5: end pad (2329,13895); row straight east into H1 of s6
+C 2329,13895 s=22x22
+P 2313,13879:2345,13910
+P 2329,13895 x2875 w=20
+@alias larr_h_s6 larr_msrc_m5
+# m7: no step; end pad (2372,15066); row straight east into H1 of s8
+C 2372,15066 s=22x22
+P 2356,15050:2390,15082
+P 2372,15067 x2875 w=20
+@alias larr_h_s8 larr_msrc_m7
+# m8: no step; at y 15306 the metal turns east to its end pad (2457,15305); row east, column south to H1 of s9
+C 2457,15305 s=22x22
+P 2441,15290:2476,15321
+P 2457,15305 x2853 y15545 x2875 w=20
+@alias larr_h_s9 larr_msrc_m8

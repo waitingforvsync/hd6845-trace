@@ -286,10 +286,10 @@ outlined (`ov_all_a.png`, `ov_all_b.png`).
 | m2 | pad (2457,9732) | fifth run: to `larr_h_s3` |
 | m3 | pad (2457,10339) | fifth run: to `larr_h_s4` |
 | m4 | pad (2457,10989) | fifth run: to `larr_h_s5` |
-| m5 | pad (2414,11597) | the metal 63 px south of the pad (port) |
-| m6 | pad (2458,12399) | the same |
-| m7 | pad (2371,13094) | the same |
-| m8 | pad (2414,13744) | the same |
+| m5 | pad (2414,11597) | fifth run: to `larr_h_s6` ("The source lines of m5, m7 and m8") |
+| m6 | pad (2458,12399) | the metal 63 px south of the pad (port); surveyed further, Not done |
+| m7 | pad (2371,13094) | fifth run: to `larr_h_s8` |
+| m8 | pad (2414,13744) | fifth run: to `larr_h_s9` |
 | m9 | the row turns south into a poly column x 2519-2537, which 95 px on is the west end of a poly row y 15945-15965 that runs east under both rails past x 2880 | the column, 73 px (port) |
 | m10 | the same column, south; still poly at y 16677 (end not read) | 73 px (port) |
 | m11 | the column runs north (the unit is flipped) to y 16817, the west end of a poly row that runs east and turns back at x 2855-2875 | 73 px (port) |
@@ -306,7 +306,7 @@ the row to where the table says, with field on both sides at mid height (`tools/
 chip 2 on the centre line x 2530, edges at x 2516 and x 2538); what each joins was seen at 2.9x in chip 2's
 stripped shot (`c4_col_a.png`, `c4_col_b.png`) and is not drawn.
 
-(2026-12-19, fifth run: traced for m0-m4, "The source lines of m0-m4" below; the paragraph stands for m5-m13.)
+(2026-12-19, fifth run: traced for m0-m5, m7 and m8, the two sections below; the paragraph stands for m6 and m9-m13.)
 **Believed, not traced: stage m# takes the compared line of counter row s#.** m5's metal runs (follower) to
 about (2326,13900), the height of row s6's line H (`larr_h_s6`, which is the compared line of the row above,
 s5); m9's row y 15945-15965 lies at the foot of row s9, where a line H of a row s10 would be if the gap did not
@@ -396,6 +396,34 @@ cross both rails over field: their edges are at the same y west and east of each
 
 So the bit order holds for the first five stages: **MA0-MA4 show the compared lines of rows s0-s4**, each
 inverted once here, latched by `ck_out` in `mal`'s cell.
+
+### The source lines of m5, m7 and m8 (fifth run, second batch, 2026-12-19)
+
+**Traced: `larr_msrc_m5` is one net with `larr_h_s6`, `larr_msrc_m7` with `larr_h_s8`, `larr_msrc_m8` with
+`larr_h_s9`** (the compared lines of rows s5, s7 and s8: `cdp4_bus_s2`, `cdp4_bus_s0`, `cdp3_g_c7`; marked by
+line H's `?B`/`?D` under rail E, as m0-m4). Built as m0-m4; three contacts, no transistor.
+
+| Line | Pad | The metal | End pad | The poly |
+|---|---|---|---|---|
+| m5 | (2414,11597) | south; west to x 2372 at y 12316 (the staircase above m6's pad) and to x 2329 at y 13052 (above m7's) | (2329,13895) | row y 13885-13905 straight east into H1 of s6 (y 13887-13907) |
+| m7 | (2371,13094) | straight south, 1,970 px | (2372,15066) | row y 15056-15077 straight east into H1 of s8 (y 15058-15078) |
+| m8 | (2414,13744) | straight south to y 15306, where it turns east for 43 px | (2457,15305) | row y 15294-15315 east to the column x 2843-2863, south to H1 of s9 (y 15535-15555) |
+
+Evidence, by the same commands as for m0-m4: `tl5_tracks.py v` on the six stretches (2414 11614-12306, 2372
+12330-13048, 2329 13070-13940, 2372 13110-15090, 2415 13760-15360) has only paired bars of 8-13 px where rows
+cross beneath (one stretch of 21 px in chip 2 alone at (2372,14380-14401), bright in chip 1) and the rings of
+the end pads; the jog at y 13052 (`busl_both.py v 2350 13030 13080`) and m8's turn (`busl_both.py h` at y
+15280-15310: the metal widens east from y 15302) are on views (`cache/scratch/larr/r5b_ov_s6.png`,
+`r5b_e8.png`); the three end pads have ring, bright centre, green hole and pits, with the metal on one side and
+the poly leaving east only (4x, four shots: `r5b_e5.png`, `r5b_e7.png`, `r5b_e8.png`); the rows' edges are at
+the same y at x 2560, 2740 and 2870 (`larr_hrow.py col`), each row is poly without a break
+(`tl5_tracks.py rows row 2300 2890 4 13895 15067 15305` against the rows 25 px north and south), and m8's
+column is one run from y 15302 to y 15558 (`larr_hrow.py col 2853 15280 15600`, chip 1). `eof_tee.py` on the
+three rows and the column: none. Holes on the metals that cross a row (`tl5_tracks.py v` on x 2372, 2415,
+2458, 2502, 2697): only the lines' own pads and open ground where a track holds no metal at that y; the green
+at (2697,13882) is field between m5's row and the force line's end pad (2697,13852), which stands 12 px north
+of the row (`r5b_x2697.png`: the force line does not cross this row). Overlays: `r5b_ov_row5.png`,
+`r5b_ov_row7.png`, `r5b_ov_row8.png`.
 
 ### Bit numbering (two driver inputs followed to the left column; order still open)
 
@@ -494,10 +522,10 @@ Fourth run (in `ports.d/larr.txt`):
 | `larr_msrc_m2` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s3` |
 | `larr_msrc_m3` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s4` |
 | `larr_msrc_m4` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s5` |
-| `larr_msrc_m5` | metal x 2406-2422 | 2414,11660 | in | the bundle metal, on south from the pad (2414,11597); not followed |
+| `larr_msrc_m5` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s6` |
 | `larr_msrc_m6` | metal x 2450-2466 | 2458,12462 | in | the bundle metal, on south from the pad (2458,12399); not followed |
-| `larr_msrc_m7` | metal x 2363-2379 | 2371,13157 | in | the bundle metal, on south from the pad (2371,13094); not followed |
-| `larr_msrc_m8` | metal x 2406-2422 | 2414,13807 | in | the bundle metal, on south from the pad (2414,13744); not followed |
+| `larr_msrc_m7` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s8` |
+| `larr_msrc_m8` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s9` |
 | `larr_msrc_m9` | poly x 2520-2538 | 2520-2538,15933 | in | the column, on south about 30 px to a poly row from the east; not drawn |
 | `larr_msrc_m10` | poly x 2520-2538 | 2520-2538,16627 | in | the column, on south at least 50 px (still poly at y 16677); its end not read |
 | `larr_msrc_m11` | poly x 2520-2538 | 2520-2538,16849 | in | the column, on north about 30 px to a poly row from the east; not drawn |
@@ -545,7 +573,8 @@ Fourth run (in `ports.d/larr.txt`):
   line, only through the `?D` and `?B` of the entry above. So these five nets are joined only through uncertain
   items: `larr_msrc_m0` with `cdp4_bus_s7` (line H of s1), `larr_msrc_m1` with `cdp4_bus_s6` (s2),
   `larr_msrc_m2` with `cdp4_bus_s5` (s3), `larr_msrc_m3` with `cdp4_bus_s4` (s4), `larr_msrc_m4` with
-  `cdp4_bus_s3` (s5). Working assumption: candidate (a) of the entry above, one net; it now has more for it
+  `cdp4_bus_s3` (s5); and from the second batch `larr_msrc_m5` with `cdp4_bus_s2` (s6), `larr_msrc_m7` with
+  `cdp4_bus_s0` (s8), `larr_msrc_m8` with `cdp3_g_c7` (s9). Working assumption: candidate (a) of the entry above, one net; it now has more for it
   (H1 is the gate of an inverter, so it is not a grounded plate, and the fifth run's profiles take the contact
   colour away from (b): Not done, "Line H under rail E"). The names are not to be merged by a rename until the
   junction is re-read (trap 17). What would settle it: where H3's poly ends at the box (3335-3344, 11517-11529),
