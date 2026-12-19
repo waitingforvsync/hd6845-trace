@@ -172,7 +172,7 @@ C 17556,17493 s=24x22
 M 17558,17493 y17122 w=16
 P 17536,17104:17578,17140          # pad C
 C 17558,17122 s=24x22
-P 17531,16995:17548,17110          # column north to dbus' poly (P 17531,16705:17548,17000)
+P 17531,16995:17548,17138          # column north to dbus' poly (P 17531,16705:17548,17000); it lies down pad C's west side to y 17136
 N M 17558,17300 d7_in
 @alias d7 d7_in
 
@@ -188,7 +188,7 @@ M 16952,17518:17040,18140
 M 16491,17095:16539,17564
 M 16491,17518:16980,17564
 N M 16700,17541 vcc
-# (c) regs' rail x 15795-15890 (drawn to y 17500) on south to the band, over the nine hop rows.
+# (c) regs' rail x 15795-15890 (drawn to y 17500) on south to the band, over eight hop rows (one of regs, seven of cdp4).
 M 15798,17495:15890,18140
 N M 15844,17700 vcc
 # (d) bd3's supply rail x 14584-14634 (drawn to y 17300) on south to the band, over the hop rows.

@@ -25,8 +25,10 @@ Nothing in the package's region (x 13200-17750, y 16900-18560; x 17750-18150, y 
 
 1. **The comb inside the protection** (x 17868-17920 of the cell; here y 17590-17975): not drawn in any of the
    eight copies (`notes/blocks/dpad.md`, "Seen and NOT drawn"; AMB-005). D7's copy has it like the others.
-2. `inrow`'s band is a rectangle from y 18130; its real top edge lies at y 18160-18172 between x 16550 and 16950
-   (view `r3_j1.png`). Geometry only: the rails drawn here reach the rectangle and the metal is one.
+2. `inrow`'s band is a rectangle from y 18130; beside the wide vertical its real top edge lies at y about 18176
+   (x 16938) and 18210 (x 17060) (`tools/px.py col`, both metal shots; view `r3_j1.png`; review round 3), so the
+   rectangle covers 45-80 px of bare ground there. Geometry only, in `inrow`'s file: the vertical's own metal runs
+   on into the band and the metal is one.
 
 ## Run 1 (2026-11-27), piece `dhz`: the driver of `d_hiz`
 
@@ -297,7 +299,7 @@ From the node's metal column to `dbus`' port, 1,150 px, no transistor and no bra
 | pad B | (17556,17493) | ring, bright centre, green hole (`r3_f2.png`, 5x); field west and south of it (metal shot 164-171/136-147/85) |
 | pad B to pad C | thin metal x 17550-17567 over field | `tools/px.py row 17300 17530 17590 3 all`: 203-220/161-178 in both metal shots, pink (178-188/122-126/125) in the clean shot; `tools/tl5_tracks.py v 17558 17100 17520`: no break between the two rings; no arm (`px.py col` 9 px off each edge, y 17145-17475: no metal) |
 | pad C | (17558,17122) | ring, bright centre, green hole (`r3_f1.png`, 5x). **Not on `d_hiz`'s metal**, which passes 8 px north of the ring: `tools/px.py col 17560 17084 17112 2 metal,metal1,acid1b` has bare ground in both metal shots (138-142/118-120) and open green field in the clean shot at y 17098-17104 |
-| pad C to the port | poly column x 17531-17548 north under `d_hiz`'s metal and the wide VCC metal to (17531-17548,17000), where `dbus`' poly ends | `tools/px.py col 17540 16960 17110 6 acid1b,metal,metal1`: salmon without a hole under both metals (205-228/158-174), open poly between them; `tools/eof_tee.py v 17531 17548 17000 17104`: none |
+| pad C to the port | poly column x 17531-17548, from y 17136 on pad C's west side north under `d_hiz`'s metal and the wide VCC metal to (17531-17548,17000), where `dbus`' poly ends | `tools/px.py col 17540 16960 17110 6 acid1b,metal,metal1`: salmon without a hole under both metals (205-228/158-174), open poly between them; `tools/eof_tee.py v 17531 17548 17000 17104`: none |
 
 All round pad A: field east (x 17868-17900) and north (y 17440-17468) of the ring in three shots.
 
@@ -316,7 +318,7 @@ clean shot, `r3_j2`).
 | Rail | Drawn before | Drawn now | Measured |
 |---|---|---|---|
 | `bd3`'s supply rail | x 14584-14634 to y 17300 | x 14586-14634, y 17295-18140 | `tools/tl5_tracks.py v 14609 17280 18140 --half 8`: no stretch over 13 px without metal in both chips (the bars are the hop rows' edges, 22 px apart) |
-| `regs`' rail | x 15795-15890 to y 17500 | x 15798-15890, y 17495-18140 | the same test at x 15842: none over 14 px |
+| `regs`' rail | x 15795-15890 to y 17500 | x 15798-15890, y 17495-18140 | the same test at x 15842: none over 14 px; eight poly rows cross under it (one of `regs`, y 17637-17655; seven of `cdp4`, y 17767-18048) |
 | `bd2`'s rail | x 16491-16539 to y 17100 | on to y 17564, and **an arm east, y 17518-17564, x 16491-16980**, into the wide vertical | `tl5_tracks.py v 16515 17080 17600`: metal to y 17561; the arm on `r3_k1.png` (2.5x, both metal shots and the clean shot): one metal across six poly columns, whose edges print through as dark lines; the clean shot's protected band is unbroken from x 16490 to 16980 |
 | this package's wide vertical | x 16974-17040 to y 17420 | x 16974-17040 to the arm, x 16952-17040 from y 17518 to y 18140 | `tl5_tracks.py v 16995 17400 18200`: none over 10 px; rows at y 17440, 17600, 17800, 18150 for the edges; three hop rows pass under it (y 17945, 18010, 18078) |
 
@@ -428,3 +430,51 @@ Connections before and after the fixes (commit df72766 against the fixed tree):
 Recorded 2026-11-27 07:56 -0600.
 
 Round 2: no findings that change a connection.
+
+### Round 3 (full review), 2026-12-19, run 3's batch: pieces `d7p` and `vccs`
+
+One fresh reviewer (Claude Fable 5.2), on commit 96348478, images in `cache/scratch/busc/review-3/`. It was told
+what the two pieces claim and to suspect: the cell copy at every part (placed from a cell search and overlays,
+not re-read gate by gate) and anything within 40 px outside it; the contact (17727,18097) under the rail; the
+strip's junction with the neck at (17858,17538) and any poly across the strip; pad C against `d_hiz`'s metal;
+pad A all round and the stub's metal; a contact on the poly row under the VSS rail or the two thin metals; the
+poly column under the VCC metal and `d_hiz`'s metal; on the rails a contact onto a poly beneath, a real break,
+the corner and the arm's east end, whether each reaches the band, and whether a drawn rectangle covers another
+net's contact.
+
+**No finding changes a connection.** Three remarks, each checked by the tracer:
+
+1. The comment on `regs`' rail said nine hop rows; eight poly rows cross under it. Confirmed
+   (`tools/busl_items.py 15835 17495 15850 18140 --layer P`: one of `regs`, seven of `cdp4`; the clean shot down
+   x 15844 has eight salmon runs). Comment and notes corrected.
+2. Beside the wide vertical the band's top edge is at y about 18176 (x 16938) and 18208 (x 17060), not 18130:
+   `inrow`'s rectangle is 45-75 px too tall there, over bare ground. Confirmed (`tools/px.py col 16938 18120 18270
+   4 metal,metal1`: metal from y 18176; at x 17060 from y 18212). The vertical's own metal is continuous to y
+   18256 (reviewer), so the join stands. Geometry only, in `inrow`'s file: not changed here; in Not done and the
+   handoff.
+3. The poly column runs on down pad C's west side to y about 17140, where it was drawn to y 17110. Confirmed
+   (`tools/px.py col 17540 17100 17150 4 acid1b,metal`: salmon to y 17132). Drawn to y 17138; joined either way.
+
+Checked and found correct by the reviewer: the cell copy against D6's by overlay and at 4x at the U and the
+foot (nothing extra within 40 px; a dark line inside the right arm at x 17944-17948 and across the foot arm at
+y 17998 is in D6's copy too, and the poly is unbroken salmon across it); the contact (17727,18097) at 4x in four
+shots (ring, pitted box in chip 2's stripped shot, green hole); the strip into the neck (one 6 px line in each
+shot at its own x, diffusion in the other shots at each place; no poly across x 17856-17920); pad A (the stub's
+metal continuous, field north and east); the poly row at 4x in four shots, one poly, no hole under the two thin
+metals or the rail (`tools/textmap.py`), no branch; pad C (8 px of bare ground to `d_hiz`'s metal); the column
+y 16960-17110 (solid poly in both stripped shots, no hole; a dark patch at (17530-17548, 16992-17004) in chip
+1's metal shot only); the rails (no stretch over 15 px without metal in both chips on three lines each, no ring,
+the arm into the vertical one metal at 3x, nothing beneath two dots); the new metals touch only `vcc` metal and
+their own contacts; the green under the vertical has no outline in any shot; extraction 0 errors, `d7_a` = NOT
+`d7`, the clamp 397/30. Not checked by the reviewer: each hop-row crossing under `bd3`'s and `regs`' rails at 4x
+(seen at 1.5-1.6x); the survey claim beyond 0.57x metal views and the cells `tools/undrawn.py` flags (a row
+drawn short would not show); `tools/unsure.py` (no `?` item in the new lines); the comb (AMB-005).
+
+Connections before and after the fixes (commit 96348478 against the fixed tree):
+
+    tools/t.sh busc sameconn.py 96348478            ->  connections identical
+    .venv/bin/python tools/sameconn.py 96348478    ->  connections identical
+
+Recorded 2026-12-19 06:03 +0000.
+
+Round 3: no findings that change a connection.
