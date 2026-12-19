@@ -61,7 +61,8 @@ C 3148,11793                        # VCC to load L2 and to the carry load
 # upright gate has an end cap over field above y 11652.
 D 2962,11553:3112,11583             # top strip (VSS)
 D 2962,11553:2984,11757             # left strip under rail A (VSS)
-D 3003,11553:3068,11630             # under the bar into the drain
+D [ 3003,11553 x3108 y11640 x3068 y11630 x3003 ]   # under the bar and under the step-down band into the drain: no active edge crosses the poly between x 3046 and
+#                                     x 3106 in either metal shot, in any row (tenth run; it was drawn to x 3068, the band on field)
 D 2962,11654:3060,11757             # pocket (VSS) | upright gate | drain
 D 3042,11634:3100,11684             # drain land under the carry-out contact
 D 3044,11600:3063,11640             # drain, between the upright gate's end cap and the band of net a
@@ -468,9 +469,13 @@ N D 2932,17927 larr_l0nc_s13
 # ---- rails through the lower section, drawn once at full length where they are
 # straight.  (Rail E dodges a contact box in every row, so only its pieces in the gaps
 # and at the ends are drawn here; inside the rows it is in the cell.)
-M 2955,10900:3003,18135             # rail A (VSS); goes on up into the upper section
-N M 2979,10920 vss
-M 3112,10900:3148,18525             # rail B (VCC), into the band at the bottom
+M 2955,10984:3003,18135             # rail A (VSS): its metal begins at the lobe y 10985-11035 that ur's rail x 2997-3045 steps west on (ur.txt); none north of it here
+N M 2979,14440 vss
+M 3134,10984:3148,18525             # rail B (VCC), into the band at the bottom: the strip that is metal at every y (in the rows the metal is the cell's,
+#                                     x 3105-3178 with notches; north of y 11035 it is ur's rail x 3086-3134)
+M 3134,14336:3176,14546             # ... in gap 1 the metal is x 3133-3177 (its west edge steps east by 27 px between the rows; tenth run)
+M 3134,15984:3176,16151             # ... in gap 2
+M 3134,18066:3176,18525             # ... and below row s13
 M 3478,10900:3528,18525             # rail C (VCC), into the band at the bottom
 M 2770,18520:4780,18550             # top edge of the wide band below the array (to y 18730)
 N M 3400,18535 vcc
