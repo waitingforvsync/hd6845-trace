@@ -10,15 +10,17 @@ latch part (cell `larr_lat`); x 4250-4700, the reload latch (cell `larr_rl`, thi
 metals through it (rail H and the vertical x 4647-4693 VSS, x 4430-4480 VCC). Rail E is VSS. Most of the rest of
 the east column (x 3900-4720) is `eof`'s.
 
-Fourth and fifth runs (2026-12-19): **the input inverter of each MA output stage** (cell `larr_mainv`, 2
+Fourth to sixth runs (2026-12-19): **the input inverter of each MA output stage** (cell `larr_mainv`, 2
 transistors, at all fourteen of `mal`'s stages in the left column, x 2400-2840; no `?` item): `larr_mdat_m#` =
-NOT `larr_msrc_m#` is the data input of the latch of stage m# (which drives MA#). **The source lines of m0-m5,
-m7 and m8 are traced** (fifth run; review rounds 5 and 6): each is a bundle metal from the stage's pad to an
-end pad, and a poly from there to the west end of line H of counter row s(#+1), so `larr_msrc_m#` =
-`larr_h_s(#+1)` = the compared line of row s# (`cdp4_bus_s7` .. `s2`, `cdp4_bus_s0`, `cdp3_g_c7`), marked only
-by line H's own old `?B`/`?D` under rail E. The bit order s# = MA# holds for these eight. m6 is surveyed, not
-drawn (it goes by a cross-under to gap 1); m9-m13 are drawn to ports only. What is left: Not done.
-
+NOT `larr_msrc_m#` is the data input of the latch of stage m# (which drives MA#). **The source lines of m0-m9
+are traced** (review rounds 5-7): each is a bundle metal from the stage's pad to an end pad (m9: a poly column)
+and a poly from there to the west end of line H on the boundary below counter row s#, so `larr_msrc_m#` is the
+compared line of row s#: `larr_mdat_m0` .. `m9` = NOT `cdp4_bus_s7` .. `cdp4_bus_s0`, `cdp3_g_c7`, `cdp3_g_c6`,
+**firm** since the sixth run. The bit order s# = MA# holds for these ten. In the two gaps between the carry
+groups line H is drawn in place (`larr_h_s7`, `larr_h_s10`), and the carry out of each group ends there on a
+poly band that goes nowhere. **Line H's box under rail E is firm** (sixth run: the `?B`/`?D` of the cell
+`larr_top_n`, read at thirteen copies; "Line H under rail E: the re-read"). m10-m13 are drawn to ports only.
+What is left: Not done.
 
 ## Inventory
 
@@ -202,7 +204,8 @@ all three where they cross the edges of `eof`'s devices between the cells; on th
   (2885-2910 x 10945, not followed). The first run drew a contact from this bend to
   the wide metal above it; there is none (see Ambiguities, "s0 carry-in"), and that
   metal is the VSS trunk that becomes rail E. Carry out of s6 (`larr_cout_g0`): contact 3094,14390 in gap 1 onto a
-  poly band that runs right along y 14389 (followed to x 3300).
+  poly band that runs right along y 14377-14395 and ends at x 3298, west of rail E (2026-12-19, sixth run:
+  "The carry bands of the two gaps"; it was "followed to x 3300" until then). It gates nothing.
   `larr_l0_g0` is the metal x 2880-2900 from s0's tap (11332) to s6's (14114); its
   connection to anything else was not found, see Not done.
 - Group 1 = s7-s9. Carry-in of s7 (`larr_cin_s7`) arrives as poly from the left column
@@ -425,6 +428,140 @@ at (2697,13882) is field between m5's row and the force line's end pad (2697,138
 of the row (`r5b_x2697.png`: the force line does not cross this row). Overlays: `r5b_ov_row5.png`,
 `r5b_ov_row7.png`, `r5b_ov_row8.png`.
 
+### The source line of m6 and gap 1's line H (sixth run, 2026-12-19)
+
+**Traced: `larr_msrc_m6` is one net with `cdp4_bus_s1`, the compared line of row s6** (`larr_h_s7`: line H of
+the boundary below s6, which here lies in gap 1; `larr_mdat_m6` = NOT `cdp4_bus_s1`, firm). Three contacts, two
+buried contacts, no transistor.
+
+- **The metal** runs from the pad (2458,12399) straight south on the track x 2458, 1,560 px, to an end pad
+  (2458,13961): `tools/tl5_tracks.py v 2458 12416 13990` has only pairs of bars of 8-13 px where rows cross
+  beneath (m2's, m3's, one at y 12603-12627, m7's and m8's gate rows, m4's, one at y 13255-13277, one at
+  y 13841-13863, m5's; one stretch of 21 px at y 13239-13259 fails in chip 2 alone), no hole in the clean shot on any
+  row's y, then the pad's ring (y 13939-13956) and its hole.
+- **A cross-under beneath the `ck_out` trunk**: the pad stands on the west end of a poly dumbbell y 13951-13971
+  that runs east under the trunk (x 2492-2512; cream in the clean shot, no hole: `tl5_tracks.py v 2502 13925
+  14000`, `tl5_tracks.py rows row 2430 2600 4 13940 13961 13984`) to a second pad (2565,13961). View at 3.6x in
+  four shots (`cache/scratch/larr/r6_m6pads.png`): the first metal reaches the west pad from the north only, a
+  second metal leaves the east pad south only, field west of the one and east of the other.
+- **The second metal**, x 2559-2577 (`tools/busl_both.py h 14010 2530 2600`, and at y 14060, 14130), runs
+  south 217 px to a third pad (2567,14178) (`tools/px.py col 2567 14150 14200 3`: bright centre y 14174-14183,
+  the clean shot's green hole y 14174-14186). On the way it passes over `bl0`'s diffusion row y 14105-14122
+  (two bars, y 14102-14112 and 14118-14127, no hole: `tl5_tracks.py v 2567 13930 14200`): no contact.
+- **The poly** leaves the third pad east as a row y 14166-14186 (`tools/larr_hrow.py col 2700 14150 14200`,
+  `col 2740`: 14160-14191 with its edge lines) under both rails (`tl5_tracks.py rows row 2540 2880 4 14152
+  14176 14198`; no hole on the row under either rail, `tl5_tracks.py v 2630 14140 14215`, `v 2810`), turns
+  south at x 2840-2862 (`larr_hrow.py row 14280 2820 2890`), runs down the east side of the VCC rail to
+  y 14387 (`larr_hrow.py col 2853 14140 14420`: one run in chip 1) and turns east as the row y 14362-14382 under
+  rail A (`tl5_tracks.py rows row 2840 3030 5 14350 14372 14394`). `tools/eof_tee.py` on the three legs: none.
+  Views: `r6_m6row.png` (2.1x, both shots, every package outlined), overlay `r6_ov_m6.png`.
+- **Gap 1's line H** is the geometry of the cell `larr_top_n`'s line H 2,862 px south of the master
+  (`tools/findcell.py 3000 11478 3365 11545 --region 2950,14250:3420,14480`: 0.93 in the clean shot, 0.88 in
+  the metal shot; `tools/px.py row 14358 3000 3372 4 all` against `row 11496 3000 3060 4`: the same numbers),
+  drawn in place: the row turns up into a buried contact (3008-3036, 14344-14372), a diffusion strip
+  y 14348-14368 under rails B and E (plain in chip 2's metal shot in the open, blue 82-89, where the poly band
+  south of it has 56-59; tan under the metals), the stem and the box under rail E (next section), and H3, the
+  poly y 14370-14392, east to `eof`'s row (`eof`: `P 4095,14375:4165,14393`). H3 is poly without a break from
+  x 3358 to x 4109 (`tl5_tracks.py rows row 3340 4120 6 14359 14381 14403`; `larr_hrow.py row 14381 3355
+  4110`), has no branch (`eof_tee.py h 14370 14392 3362 4095`) and no contact from a metal that crosses it
+  (`tl5_tracks.py v X 14345 14415` for Vm1-Vm6, rails C and D, the VCC rail, x 3957 and x 4037: no hole on the
+  row's own y). Views `r6_gap1H.png` (3.3x, four shots), overlay `r6_ov_gap1.png`.
+
+### The source line of m9 and gap 2's line H (sixth run)
+
+**Traced: `larr_msrc_m9` is one net with `cdp3_g_c6`, the compared line of row s9** (`larr_h_s10`, in gap 2;
+`larr_mdat_m9` = NOT `cdp3_g_c6`, firm). No contact: the line is poly from the inverter's gate to the buried
+contact of line H.
+
+- The gate row's column (x 2520-2538) runs south from the inverter to a corner and turns east as a row
+  y 15944-15964 (`larr_hrow.py col 2575 15900 16000`, `col 2740`, `col 2860`: 15938-15970 with edge lines).
+  Nothing goes on west under the trunk (pink there: `tools/px.py row 15955 2440 2545 5`; `r6_m9west.png`, 4x).
+  The row crosses the column under both rails (`tl5_tracks.py rows row 2515 2910 5 15955`; no hole on its y at
+  x 2630, 2697, 2810).
+- **Under the L0 metal of group 1** (`larr_l0_g1`, x 2881-2903) the row turns south and runs 70 px as a
+  column x 2882-2902 directly beneath the metal (salmon in the clean shot, 216-223/155-173/109-126, where
+  field under a thin metal is pink: `tools/px.py row 15990 2866 2916 3`), with no contact between the two
+  (`tl5_tracks.py v 2892 15925 16060`: no hole; the metal keeps its width; trap 13), then east as the row
+  y 16013-16033 under rail A, which is H1 of gap 2's copy of line H. `bl0`'s column x 2845-2867 from y 15988
+  south is another poly, with ground between (x 2868-2878). Views `r6_m9row.png` (2x, three shots),
+  `r6_m9east.png` (3.6x, three shots), overlay `r6_ov_m9.png`.
+- **Gap 2's line H** is the cell's 4,512 px south of the master and 1 px east, drawn in place as in gap 1;
+  H3 (y 16020-16042) runs east to `eof`'s row (`eof`: `P 4096,16023:4166,16041`), by the same commands at
+  y 16031 (poly from x 3355 to x 4109, no branch, no hole on the row under any crossing metal). View
+  `r6_gap2H.png` (3.5x, four shots), overlay `r6_ov_gap2.png`.
+
+### The carry bands of the two gaps (sixth run)
+
+**Traced: the carry out of each group ends on a poly band that goes nowhere** (`larr_cout_g0` =
+`larr_cout_s6` in gap 1, `larr_cout_g1` = `larr_cout_s9` in gap 2; no gate on either). The contact at the foot
+of the carry metal ((3094,14390), (3095,16040)) stands on a pad of a poly band that is the gap's copy of a
+row's carry-in poly P2, with no row beneath it: it runs east along y 14377-14395 (gap 2: y 16027-16045) and
+ends just west of rail E (7 px short of its metal) in a foot 21 px wide that reaches 12 px further south (x 3277-3298 to y 14407;
+x 3278-3299 to y 16056), the stub of P2's turn into a row. Field lies south of the foot (`r6_gap1carry.png`,
+3.5x, four shots; `larr_hrow.py col 3285 14368 14425`, `row 14404 3255 3312`; gap 2: `col 3287 16018 16075`,
+`row 16054 3255 3312`), and `bl0`'s row y 14425-14447 passes 18 px south of it. So the carry into group 1 and
+group 2 is the group's all-ones line alone (`larr_cin_s7`, `larr_cin_s10`: "Groups and carry"), and the
+ripple carry out of a group's last row is not used.
+
+**The band and line H are two nets** (`eof`'s Ambiguity 184, its reading (a)). The band's end and line H's
+stem under rail E are about 12 px apart, with rail E's west edge line between them. `tools/px.py row 14386 3262 3334
+2 all`: chip 1's metal shot has a lighter stripe (105-108) at x 3304-3306 between two dark lines (59 at
+x 3300, 79 at x 3308-3310), and chip 2's stripped shot a greenish one (74/91/64 at x 3300-3304) between dark
+lines at x 3296-3298 and x 3306-3308: two edge lines with ground between. In the master row the carry-in poly
+P2 passes the stem at the same distance and reads the same (`row 11524 3262 3334 3 all`: chip 2's metal shot
+104/93/60 at x 3304 between 75 and 90). Chip 2's metal shot in gap 1 is dark right across (58-62): it does not
+show the stripe there.
+
+### Line H under rail E: the re-read (sixth run)
+
+**The box beside the stem is a buried contact, and the stem and the box are one diffusion: the `?B` and `?D`
+of the cell `larr_top_n` are drawn firm** (all eleven copies; the two gap copies are drawn the same). So H1
+(from the left column), the strip and H3 (the compared line) are one net without an uncertain item, and the
+ten equations `larr_mdat_m0` .. `m9` are firm (`tools/unsure.py --equations larr_mdat`).
+
+What the line is under the rail: the diffusion strip turns south at its east end (the "stem", x 3308-3326,
+to y 11530) and east into a box (interior x 3333-3346, y 11515-11529; 24 x 27 px over its outline, a buried
+contact's size), and H3's poly starts at the box's east side. The strip crosses rails B and E as diffusion and
+comes back to poly one track south.
+
+`tools/larr_hjoin.py` reads the junction at the eleven rows and the two gap copies (`larr_hjoin.py row TAG`
+prints one copy's profile):
+
+| | s1 | the thirteen copies |
+|---|---|---|
+| lowest red of the clean shot between stem and box (x 3327-3334) | 125 | 104-131 |
+| the box's own outlines on the column through its centre (north, south; they face field) | 73, 41 | 47-73, 37-50 |
+| the box's centre in the clean shot | 200/175/130 | 187-205/167-176/126-133 |
+| the dark band between the box's centre and H3's poly, chip 2's metal shot (red under 120) | x 3347-3358, 12 px | 11-13 px |
+| the same in chip 1's metal shot | 12 px | 10-14 px, s8 18 |
+| the box's north and south outlines by the same measure, chip 1's metal shot | 12, 10 | 9-14 (s9's north 4) |
+| the band at the strip's west end, the buried contact of H1 (`larr_hjoin.py west`) | 13, 17 | 13-15 chip 2, 15-18 chip 1 |
+| chip 2's metal shot 9-13 px east of the band | 160/109/52 | orange in all (blue 47-68) |
+
+1. **Stem and box are one diffusion.** In the clean shot there is no outline between them: a dip to 104-131
+   where an outline of the same box reads 37-73. Both metal shots do have a line there (red 41-67 at
+   x 3325-3330 in s1 and in gap 1: `tools/px.py row 11524 3262 3334 3 all`, `row 14386`), single and about 8 px
+   wide: one edge lying on a continuous surface, which is what the end of a poly inside a buried contact is;
+   two diffusions side by side would show two outlines with ground between, in every shot.
+2. **H3's poly meets the box without field.** Rail E's east edge line alone, over field north and south of
+   the box, is x 3351-3358 in both metal shots (`tools/px.py row 11495 3336 3372 2`, `row 11545`). On the
+   box's row the dark band is x 3347-3358: the box's east outline lies against the rail's line, and the poly's
+   orange begins at x 3359-3361, directly after it. A box's edge, a strip of field and a separate poly end
+   would need about 20 px (two outlines of 6-8 px and ground between); there are 11-13, as much as one outline
+   of this box takes where it faces field (9-14) and less than the band at the buried contact at the strip's
+   other end (13-15), which nobody has doubted. Tracing guide, trap 42: a poly that ends against the end of a
+   diffusion with one dark band between is a tie until field is seen in the band.
+3. **No contact from rail E** (the first run's reading). The box's centre is tan, red over green by 25-32,
+   where rail E's contacts read 2-11 ((3322,11587), (3330,11890): fifth run), and it is the same at all
+   thirteen copies; the "greenish patch" north of the box is field under the rail's centre (trap 1; fifth
+   run). The bright spot on the box in both metal shots is the metal over a box's centre (trap 26).
+4. Not seen, as at every buried contact: the poly inside the box (trap 42's last sentence). What stands in
+   for it is points 1 and 2 and the box's size and colour (`notes/layers.md`: "small box at a poly end with a
+   heavy dark outline, tan inside").
+
+Besides the photos: H1 is the gate of the MA stages' input inverters and H3 is driven from the row's east
+cell, so a grounded line (the first run's reading) would hold ten MA outputs constant.
+
 ### Bit numbering (two driver inputs followed to the left column; order still open)
 
 Carry direction makes s0 the least significant bit of group 0 and puts group 2 above
@@ -497,8 +634,8 @@ traced.
 | `larr_cin_s7` | poly y 14566 | 2850,14566 | in, from the left column | carry into group 1 |
 | `larr_l0_g1` = `larr_cin_s10` | diffusion | 2850,14524 going left | pulled low in the rows; pull-up elsewhere | all-ones of group 1 and carry into group 2 |
 | `larr_l0_g0` | metal x 2880-2900 | no exit found between y 11318 and 14130 | pulled low in the rows | all-ones of group 0 |
-| `larr_cout_g0` (= `larr_cout_s6`) | poly y 14389 | 3300,14389 going right | out | carry out of group 0 |
-| `larr_cout_g1` (= `larr_cout_s9`) | contact 3095,16040 | poly under it not traced | out | carry out of group 1 |
+| `larr_cout_g0` (= `larr_cout_s6`) | poly y 14377-14395 | - | - | 2026-12-19 (sixth run): not a port; the band ends at x 3298 in gap 1 and gates nothing |
+| `larr_cout_g1` (= `larr_cout_s9`) | poly y 16027-16045 | - | - | 2026-12-19 (sixth run): not a port; the band ends at x 3299 in gap 2 and gates nothing |
 | `larr_cout_s13` | metal x 3063-3085 | leaves the last row at 3074,18070, contact about 3070,18122 | out | carry out of the counter |
 | `larr_h_sN`, 11 rows (H1) | poly y top+31..51 | 2860,11511 in the master; rows s1-s6, s8, s9, s11-s13 | ? | row-boundary line; on s2 it goes on to the bundle contact 2283,11833 |
 | `larr_h_sN` (H3) | poly y top+38..60 | drawn to x 4100, seen to x 4277, goes on right | in (believed) | the same line; its source is in the cells at x > 4250 |
@@ -523,10 +660,10 @@ Fourth run (in `ports.d/larr.txt`):
 | `larr_msrc_m3` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s4` |
 | `larr_msrc_m4` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s5` |
 | `larr_msrc_m5` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s6` |
-| `larr_msrc_m6` | metal x 2450-2466 | 2458,12462 | in | the bundle metal, on south from the pad (2458,12399); not followed |
+| `larr_msrc_m6` | metal | - | - | 2026-12-19 (sixth run): no longer a port; drawn to gap 1's line H, and the net is `cdp4_bus_s1` (`larr_h_s7`) |
 | `larr_msrc_m7` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s8` |
 | `larr_msrc_m8` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s9` |
-| `larr_msrc_m9` | poly x 2520-2538 | 2520-2538,15933 | in | the column, on south about 30 px to a poly row from the east; not drawn |
+| `larr_msrc_m9` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to gap 2's line H, and the net is `cdp3_g_c6` (`larr_h_s10`) |
 | `larr_msrc_m10` | poly x 2520-2538 | 2520-2538,16627 | in | the column, on south at least 50 px (still poly at y 16677); its end not read |
 | `larr_msrc_m11` | poly x 2520-2538 | 2520-2538,16849 | in | the column, on north about 30 px to a poly row from the east; not drawn |
 | `larr_msrc_m12` | poly x 2520-2538 | 2520-2538,17500 | in | the column, on north about 30 px to a poly row from the east; not drawn |
@@ -550,35 +687,13 @@ Fourth run (in `ports.d/larr.txt`):
   round the lobe are 8 px wide and sit exactly on the poly edges (profiles: row 11012,
   col 3280). So `larr_cin_s0` is only the poly line that leaves at 2897,10945. If
   there were a contact, bit 0's carry-in would be grounded and group 0 could not count.
-- **Line H under rail E** (3290-3355 x top+14..68; master 11484-11538). Measured in the
-  clean shot: the strip y 11486-11506 is diffusion (199/173/131 under rail B,
-  137/136/96 in the open, 198/171/135 in the T; H1 left of x 3012 and H3 right of
-  x 3355 are poly, 215/167/113 and 131/75/51 open). The T's stem (3308-3326) runs down
-  to y 11538, 15 px short of T1 (which is on VSS). Beside the stem is a pale box
-  3332-3348 x 11514-11530 (199/171/125) from which H3 starts, and above it, at the end
-  of the T's bar, a greenish patch 3331-3341 x 11486-11504 (148/148/105, the colour
-  metal contacts have in this block). The first run read the pale box as a metal
-  contact from rail E, which grounds the whole line. Not kept: it is not proven, and a wrong tie
-  to VSS would be worse than a missing one. Drawn instead: the pale box as a buried
-  contact joining the strip to H3 (`?B`, `?D`), no connection to rail E. Candidates:
-  (a) as drawn, H is a signal between the cells at x > 4250 and the left column /
-  bundle; (b) the greenish patch (a contact from rail E onto the end of the T's bar)
-  ties H to VSS, and H1/H3 are grounded gate plates for hold devices in the cells left
-  and right, as the poly band along the cell top is in cdp2. (b) is the more likely:
-  the patch has the contact colour, and the MA8 poly was seen to end in the
-  left-column cell, not on H1. Settle it with a 5x view of three layers at
-  3290-3360 x 11475-11545 on two rows, and by finding what H3 does at x > 4277.
-- **The joins of the fifth run rest on that junction** (2026-12-19). Each source line is drawn without an
-  uncertain item onto H1, the west part of line H; H1 is one net with H3, the east part, which is the compared
-  line, only through the `?D` and `?B` of the entry above. So these five nets are joined only through uncertain
-  items: `larr_msrc_m0` with `cdp4_bus_s7` (line H of s1), `larr_msrc_m1` with `cdp4_bus_s6` (s2),
-  `larr_msrc_m2` with `cdp4_bus_s5` (s3), `larr_msrc_m3` with `cdp4_bus_s4` (s4), `larr_msrc_m4` with
-  `cdp4_bus_s3` (s5); and from the second batch `larr_msrc_m5` with `cdp4_bus_s2` (s6), `larr_msrc_m7` with
-  `cdp4_bus_s0` (s8), `larr_msrc_m8` with `cdp3_g_c7` (s9). Working assumption: candidate (a) of the entry above, one net; it now has more for it
-  (H1 is the gate of an inverter, so it is not a grounded plate, and the fifth run's profiles take the contact
-  colour away from (b): Not done, "Line H under rail E"). The names are not to be merged by a rename until the
-  junction is re-read (trap 17). What would settle it: where H3's poly ends at the box (3335-3344, 11517-11529),
-  read on the eleven copies and on gap 1's copy.
+- **Line H under rail E: settled, a buried contact; one net, not on VSS** (2026-12-19, sixth run; Logic, "Line
+  H under rail E: the re-read"). The first run read the pale box beside the stem (3332-3348 x 11514-11530) as a
+  metal contact from rail E; the second drew it `?B`/`?D` and thought a contact on the "greenish patch" north
+  of it the more likely; the fifth run measured the patch as field under the rail's centre and the box as no
+  contact hole, and drew eight source lines onto H1. The sixth run read the box's east band and the stem's
+  side at all thirteen copies and drew both items firm. Not seen: the poly inside the box. What would unsettle
+  it: field in the 11-13 px between the box's centre and H3's poly at any copy.
 - **Three junctions that decide the adder**, all first misread by eye at 3-6x and
   then settled with colour profiles (`larr_px.py`):
   1. 2985-3045 x 11605-11652. There is no poly joining the bar of net a to the upright
@@ -799,52 +914,33 @@ Round 6: no findings.
 
 Take next, in this order:
 
-- **The source line of m6** (surveyed in the fifth run, nothing drawn; the readings are repeated here because
-  the survey file is on the tracer's machine only). The metal from the port (2458,12462) runs straight south
-  (`tools/tl5_tracks.py v 2458 12416 13980`: no break) to a pad (2458,13962); a poly y 13952-13972 from it east
-  under the `ck_out` trunk to a second pad (2560,13962); a metal x 2552-2572 south to a pad (2566,14172); a
-  poly row y 14160-14182 east to the column x 2843-2863, south to y ~14375, east under rail A as a row
-  y 14362-14382 into gap 1, where it is a copy of `larr_top_n`'s line H about 2,861 px south of the master (a
-  box at x ~3030, a strip y 14352-14372, a T under rail E, a box, and a row east at y ~14375-14395 that
-  `tl5_tracks.py rows row 2840 4120 6 14382` shows as poly to `eof`'s port `cdp4_bus_s1` (4095,14384)):
-  believed the compared line of s6; draw it in place, not as an instance (no carry-in there). The lower row of
-  the gap (y 14380-14400, from the carry-out contact (3094,14390)) is another net and ends or steps at
-  x ~3290: read it at rail E before drawing either (trap 10). Take it in one batch with the next item.
-- **Line H under rail E** (Ambiguities; the `?B`/`?D` of `larr_top_n`, on which all the `larr_mdat_m#`
-  equations now depend): a re-read at its own place, with the eleven copies and the gap copy. Measured in the
-  fifth run at s1 (the same in s2, s4, s5; `px.py row 11522 3296 3368 3`, `row 11495`, `col 3316 11478 11566 3`,
-  `col 3340`): the "greenish patch" at the end of the T's bar is field under the rail's centre (139-160/133-157/
-  86-112, pink near the rail's edge, no ring in either metal shot; trap 1), so candidate (b) loses its evidence;
-  the stem ends at y ~11528 with field (y 11538-11550) between it and T1; the box (3335-3344, 11517-11529) is
-  not a contact hole (red over green 25-32 against 2-11 at rail E's contacts (3322,11587) and (3330,11890));
-  between stem and box only a shallow dip (138/125/89 against 50-100 for an outline). Open: where H3's poly ends
-  (the 9 px dark band x 3350-3356 at the rail's edge, or inside the box). Not drawn or changed.
-- **The source lines of m9-m13**: the poly column from the ports (2529,15933), (2529,16627) south and
-  (2529,16849), (2529,17500), (2529,18151) north; m9's joins a poly row y 15945-15965 that runs east under both
-  rails, under the metal x 2880-2905 as a column to y 16030 and east along y 16005-16030 toward the `?C` of
-  `larr_cout_g1` at (3095,16040) (seen at 2.9x, `cache/scratch/larr/w9_e.png`; not read; by m6's pattern it
-  should be gap 2's copy of line H, on to `eof`'s port (4096,16032)); m10's column is still poly at y 16677;
-  m11's and m12's rows turn back at x 2855-2880; m13's row runs east past x 2880 (believed to the row of `eof`'s
-  port (4096,18114)).
+- **The source lines of m10-m13**: the poly column from the ports (2529,16627) south and (2529,16849),
+  (2529,17500), (2529,18151) north. By m0-m9's pattern m10's line should reach H1 of row s11 (y 16662-16682 at
+  x 2860; the column is still poly at y 16677), m11's H1 of s12 (y 17140-17160), m12's H1 of s13
+  (y 17617-17637); m11's and m12's rows turn back at x 2855-2880 (seen at 2.9x in the fourth run, not read).
+  m13's row runs east past x 2880, believed to the row of `eof`'s port (4096,18114) in the channel below the
+  array (the compared line of s13, `cdp3_g_c2`), where there may be a third copy of line H's geometry. One
+  batch.
 - **The bundle's other metals** (nine tracks x 2157-2501): the tracks x 2157-2251 (the driver inputs; `mal`'s
-  and the first runs' readings in "Bit numbering") are not drawn by `larr`. (The rows that cross the left
-  column at m5, y 11672-11693 and y 11824-11844, and the metals that turn west above the pads are the source
-  lines of m0-m4, drawn.)
+  and the first runs' readings in "Bit numbering") are not drawn by `larr`.
 - **The two rails of the left column between `mal`'s stages** (VSS x 2605-2655, VCC x 2785-2835): only `mal`'s
   piece and this cell's piece at each stage are drawn. Read each rail at full length before drawing it once
   (trap 11; `tools/amr_supply.py --list vss|vcc` lists the pieces that are separate as drawn).
-- What the Queue row lists and no run of `larr` has looked at: the three gap rows' west rows (ports
-  (4095,14384), (4096,16032), (4096,18114)); the knot at rail F's fifth ring (4012,11872); the channel below the
-  array (x 4290-6200, y 18130-18480: `bl1` drew `eof_ypd`'s row and the six rows y 18168-18473); what `eof`
-  leaves of x 3900-4250 (`.venv/bin/python tools/undrawn.py 3900 11470 4250 11950`) and `cdp3_g_c#`'s driver;
-  the pull-ups of `larr_l0_g0` and `larr_l0_g1` (look along x 2860-2905, y 11300-14140).
-- **Gaps 1 and 2** (y 14333-14549, 15981-16154): two poly bands per gap along the whole width, plus thin lines;
-  they carry the group carries to logic further right (R50).
+- What the Queue row lists and no run of `larr` has looked at: the knot at rail F's fifth ring (4012,11872);
+  the channel below the array (x 4290-6200, y 18130-18480: `bl1` drew `eof_ypd`'s row and the six rows
+  y 18168-18473) with the west row of `eof`'s port (4096,18114); what `eof` leaves of x 3900-4250
+  (`.venv/bin/python tools/undrawn.py 3900 11470 4250 11950`) and `cdp3_g_c#`'s driver; the pull-ups of
+  `larr_l0_g0` and `larr_l0_g1` (look along x 2860-2905, y 11300-14140).
+- **Gaps 1 and 2, the rest** (y 14333-14549, 15981-16154): line H and the carry band of each are drawn (sixth
+  run), `bl0` drew the rows y 14436 and y 16086; left: a diffusion band north of H3 in each gap, east of rail E
+  (y 15990-16006 in gap 2, about y 14349-14359 in gap 1: tan under every metal that crosses, plain in the open;
+  probably the rows' own, not looked at) and whatever else `tools/undrawn.py 2900 14320 4250 14560` and
+  `2900 15970 4250 16160` show (R50).
 - **Upper section** (9 rows), the left column beside it (x 2480-2860, y 6700-8440) and the block at
   4450-4780 x 8250-10500.
 - The lines right of Vm6 at full length; the trunk of rail E up to a pad. (Vm1-Vm6 below the array are `bl1`'s,
   done.)
-- `ports.d/larr.txt` holds the third and fourth runs' ports; the first runs' Ports table is not in it.
+- `ports.d/larr.txt` holds the third to sixth runs' ports; the first runs' Ports table is not in it.
 
 ## Earlier readings of x 3900-4720 (first two runs, never drawn by `larr`)
 
