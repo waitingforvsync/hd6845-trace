@@ -685,17 +685,17 @@ C 2414,13744 s=22x22
 M 2414,13744 y13780 x2415 y15306 x2457 w=16
 P 2428,13734:2548,13752
 # m9-m13: the row turns at x 2519-2537 into a column that runs 95 px away from the stage's latch and joins a
-# row there.  m9's is drawn (below); m10-m13: read, not drawn: 73 px, to a port.
+# row there, which is the stage's source line (drawn below).
 P 2520,15860:2549,15878                 # m9: corner
 P 2520,15860:2538,15964                 # ... the column, south to the row y 15944-15964 (below)
 P 2520,16554:2549,16572                 # m10: corner
-P 2520,16554:2538,16627
+P 2520,16554:2538,16681                 # ... the column, south to the row y 16661-16681 (below)
 P 2520,16904:2549,16922                 # m11: corner (flipped)
-P 2520,16849:2538,16922
+P 2520,16811:2538,16922                 # ... the column, north to the row y 16811-16833 (below)
 P 2520,17555:2549,17573                 # m12: corner (flipped)
-P 2520,17500:2538,17573
+P 2520,17461:2538,17573                 # ... the column, north to the row y 17461-17482 (below)
 P 2520,18206:2549,18224                 # m13: corner (flipped)
-P 2520,18151:2538,18224
+P 2520,18112:2538,18224                 # ... the column, north to the row y 18112-18133 (below)
 
 # --- the source lines of m0-m4 (fifth run): each bundle metal from its pad south, one track west at every
 # staircase, to an end pad with a contact on a poly; the poly crosses the left column as a row and joins line H
@@ -794,3 +794,44 @@ N P 3600,16031 larr_h_s10
 N P 4086,16031 cdp3_g_c6               # the canonical name's label, so that this file extracts alone
 @alias larr_h_s10 larr_msrc_m9
 @alias cdp3_g_c6 larr_h_s10
+
+# --- the source lines of m10-m13 (sixth run, second batch): poly only, from each gate row's column to line H.
+# m10: row straight east into H1 of s11
+P 2520,16661:2875,16681
+@alias larr_h_s11 larr_msrc_m10
+# m11 (flipped stage: the column runs north): row east, column x 2864-2886 south 330 px to H1 of s12
+P 2520,16811:2886,16833
+P 2864,16811:2886,17160
+@alias larr_h_s12 larr_msrc_m11
+# m12 (flipped): row east, column x 2865-2887 south 160 px to H1 of s13
+P 2520,17461:2887,17482
+P 2865,17461:2887,17637
+@alias larr_h_s13 larr_msrc_m12
+# m13 (flipped): row east; at x 2864-2890 it steps one track north and runs on east under the end of rail A
+# to line H below row s13
+P 2520,18112:2890,18133
+P 2864,18092:2890,18133
+P 2864,18092:3013,18112
+# --- below row s13: line H of the boundary under the last row, the compared line of s13: larr_top_n's line H
+# 6,594 px south of the master (1 px east), read in place as in the two gaps; H3 east to eof's row
+# (eof: P 4096,18105:4166,18123), cdp3_g_c2.
+P 3003,18080:3031,18115
+B 3009,18076:3037,18104
+D 3013,18080:3327,18100             # strip
+D 3309,18080:3327,18126             # stem
+D 3321,18106:3351,18126             # the box
+B 3327,18104:3354,18128
+P 3331,18106:3353,18126
+P 3346,18113 x4101 w=22             # H3
+N P 3600,18113 larr_h_s14
+N P 4086,18113 cdp3_g_c2               # the canonical name's label, so that this file extracts alone
+@alias larr_h_s14 larr_msrc_m13
+@alias cdp3_g_c2 larr_h_s14
+# carry out of s13 (the counter's last row): as in the gaps, the carry metal runs on south of the row to a
+# contact (3096,18122) on a poly band that runs east along y 18107-18125 and ends west of rail E in a foot.
+M 3064,18056:3086,18139
+M 3064,18107:3111,18139
+C 3096,18122
+P 3082,18107:3112,18137             # the pad under the contact
+P 3107,18116 x3298 w=18             # the band
+P 3278,18107:3299,18133             # its foot: the end

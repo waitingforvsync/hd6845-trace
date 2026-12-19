@@ -17,7 +17,3 @@ eof_nbox_s12  D      4603-4635,17333  in   the reload latch's heavy box in row s
 eof_nbox_s13  D      4603-4635,17810  in   the reload latch's heavy box in row s13 lies on the north end of eof_ld's diffusion (eof: D 4600,17810)
 vss           M      4257-4303,11040  -    rail H, north end: the west end of ur's band (ur: M 4280,11040)
 vss           M      4647-4693,11030  -    the VSS vertical east of the reload latches, north end: ur's piece (ur: M 4670,11030)
-larr_msrc_m10  P      2520-2538,16627  in   the source line of MA stage m10: the gate row's poly column runs on south at least 50 px (still poly at y 16677); its end not read
-larr_msrc_m11  P      2520-2538,16849  in   the source line of MA stage m11: the gate row's poly column runs on north about 30 px and joins a poly row from the east; read at 2.9x, not drawn
-larr_msrc_m12  P      2520-2538,17500  in   the source line of MA stage m12: the gate row's poly column runs on north about 30 px and joins a poly row from the east; read at 2.9x, not drawn
-larr_msrc_m13  P      2520-2538,18151  in   the source line of MA stage m13: the gate row's poly column runs on north about 30 px and joins a poly row from the east; read at 2.9x, not drawn

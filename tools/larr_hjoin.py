@@ -2,7 +2,7 @@
 """Line H under rail E of the left array, copy by copy: is the box beside the T's stem one diffusion with the
 stem, and does H3's poly end in the box (a buried contact) or short of it?  Text.
 
-usage: larr_hjoin.py            the summary table, one line per copy (eleven rows and the two gap copies)
+usage: larr_hjoin.py            the summary table, one line per copy (eleven rows, the two gap copies, below s13)
        larr_hjoin.py row TAG    the 1 px profile along the row through the box's centre at that copy
        larr_hjoin.py west       the same measure of the band at the strip's WEST end (H1's buried contact)
        larr_hjoin.py fringe     chip 1's fringed stripped shot (acid1) at 1 px: the band east of the box against
@@ -44,7 +44,7 @@ M1 = np.load(R + 'metal1.npy', mmap_mode='r')
 A1 = np.load(R + 'acid1.npy', mmap_mode='r')
 COPIES = [('s1', 0, 0), ('s2', 0, 477), ('s3', 0, 954), ('s4', 0, 1431), ('s5', 0, 1909), ('s6', 0, 2386),
           ('gap1', 0, 2862), ('s8', 1, 3557), ('s9', 1, 4034), ('gap2', 1, 4512), ('s11', 1, 5161),
-          ('s12', 1, 5639), ('s13', 1, 6116)]
+          ('s12', 1, 5639), ('s13', 1, 6116), ('below', 1, 6594)]
 YC, XC = 11522, 3340
 
 
