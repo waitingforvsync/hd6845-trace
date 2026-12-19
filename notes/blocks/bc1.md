@@ -4,7 +4,7 @@ Trace: `trace/bc1.txt`. Scratch: `cache/scratch/bc1/`. Coordinates are metal-sho
 
 ## Status
 
-As of 2026-12-19 15:10 +0000 (run 2: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
+As of 2026-12-19 15:40 +0000 (run 2: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
 of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests on).
 
 - **This file's own part** (`trace/bc1.txt`, drawn 2026-11-15 and 2026-11-27; 22 transistors): the strobe driver of
@@ -13,8 +13,9 @@ of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests
   `bc1_dec01_n`), the weak inverter `bc1_g6_out` = NOT `bc1_g6_in`, the six data lines of row D and the channel's
   metals. All nine equations are FIRM (`tools/unsure.py --equations`). One uncertain item: the thin metal of
   `bc1_dec00_n` over inverter U's tie box (`?M`, Ambiguity 7).
-- **Run 2** re-read this part against the photos (it had never had an independent review but for piece `s01w`):
-  the pull-downs of the four NANDs are wider than they were drawn (66 for 50 in column A, 115 for 62 under RL3),
+- **Run 2** re-read this part against the photos and had it reviewed whole, in two halves (Review, rounds 2-3: no
+  finding that changes a connection; before that only piece `s01w` had had an independent review):
+  the pull-downs of the four NANDs are wider than they were drawn (66 for 50 in column A, about 130 for 62 under RL3),
   a poly stub drawn on field is gone, the metal over the tie box is `?M`; no connection changed. The ports of the
   first run are in `ports.d/bc1.txt` (34 lines; no open end).
 - **The rest of the region is other files'**: column B, the west gate column under RL1 and the units under RL3
@@ -457,6 +458,11 @@ classes and the dark lines of both metal shots.
   between the bands inside that outline and by 1-5 east of it (`tools/px.py row 15500 7690 7772 4 all`). Four shots
   at 3.1x (`r2_nand_e.png`): one closed outline from RL3's edge to x 7754. Drawn: `D 7690,15442:7752,15552`. The
   two pull-downs are 115/20, not 62/20. This settles Ambiguity 4's last sentence.
+  Corrected after review round 2 (2026-12-19): the stack also runs west of the rail, to an edge line at x 7618-7625
+  that both metal shots have on the rows y 15477, 15500, 15524, 15545 (the rail's own edge line is x 7636-7641; trap
+  28), with the bottom edge y 15552-15558 on the columns x 7628, 7631; chip 2's stripped shot is red over green by
+  29-41 at x 7625-7631 and green over red west of x 7616 (`tools/px.py row 15500 7604 7646 3 acid,acid1b`). Drawn:
+  `D 7622,15442:7645,15552`. The pull-downs are about 130/20.
 - R46 for column A: no thin metal lies beside R1, and the stacks' edges are now read on both sides (west edge
   x 8329-8334 on every row).
 
@@ -527,6 +533,80 @@ Connections before and after the fix (commit de735bd against the fixed tree):
 Recorded 2026-11-27 09:11 -0600.
 
 Round 1: no findings that change a connection.
+
+### Rounds 2 and 3 (one full review in two halves), 2026-12-19: the file's own gates, wires and ports (run 2)
+
+Two fresh Claude Fable 5.2 agents started together on commit 96165f3b, the first full review of what this file drew
+in 2026-11-15. **Round 2: the west half** (x 7000-7960): the NAND under RL3, the two `bc1_drv` cells, their output
+wires, the NAND's inputs, the six data lines with their contacts; images in `cache/scratch/bc1/review-2/`.
+**Round 3: the east half** (x 7960-8700): column A's six gates, the channel metals, the decoder's two output polys
+and the thin metal x 8642, the data lines' east ends; 20 images in `cache/scratch/bc1/review-3/`. Both checked the
+wires that cross x 7960 (the six data rows, the two bus metals). Told to suspect, west: the stack's east part, the
+drivers' active areas and S-shaped gate, the load ties and buried contacts, two metals end to end on x 7795 and
+x 7838, every pad all round, cell 1's output poly, the data rows under the wide metals (trap 10), the jogs of the
+two long metals; east: which track feeds which gate row, the order of each NAND's rows, the stacks' edges, the six
+load ties and hooks, the metals end to end on the tracks x 8012-8229, the seven jogs, the two nested output polys,
+the contact (8642,14910) and the `?M`, the pad (8229,16107), line 2's step and both feet.
+
+**No finding changes a connection, in either half.** Two geometry-only findings, both confirmed in the photos and
+fixed:
+
+1. (Round 2) **The NAND stack under RL3 also runs west of the rail**: the trace began it at x 7637; both metal shots
+   have an edge line across both bands at x 7618-7625, and chip 2's stripped shot is red over green at x 7625-7632
+   and green over red west of the line. Confirmed (`tools/bc1_stack.py 7590 7710 15477 15500 15524 15545`: the line
+   in both chips on all four rows; `bc1_stack.py v 15430 15610 7628 7631`: the bands' edges and a bottom edge
+   y 15552-15558; `tools/px.py row 15500 7604 7646 3 acid,acid1b`). Added `D 7622,15442:7645,15552`; the two
+   pull-downs are about 130 wide. Overlay `r3_fix_w.png`.
+2. (Round 3) **The hook legs of the NAND loads (gates 3-5) were drawn 10 px too far west**: drawn x 8422-8441, the
+   leg lies between edge lines at x 8427-8434 and x 8444-8452 in both metal shots at y 15452, 15622, 15800, and the
+   hook's top edge begins at x 8430-8431 (y 15416, 15590); field at x 8410-8425. The inverters' legs are where drawn
+   (edges x 8426 and x 8442). Moved to x 8431-8446 (and the bar above to start at x 8431) in the three NANDs.
+   Overlay `r3_fix_e.png`.
+
+Also noted and left: the inverters' stacks are about 44 wide and drawn 50 (in the notes already, "Run 2").
+
+Checked and found correct, west half: the stack's east part is diffusion and one piece with the stack under RL3
+(the only edge across the bands east of the rail is x 7753-7756 in both metal shots; chip 2 stripped 14-25 inside
+against 0-8 east; no other poly crosses); the drivers' active areas (16-17 against -8 to 6 on field), the S gate one
+poly, master and copy differing only in the two output polys and the land's contacts; all three ties and the three
+output boxes with plain centres and one dark band to their strip, each tie on the output side; 30 px without metal
+in both chips on x 7795 at y 15053-15082 and none on x 7838 over y 15267-15474; all nine pads all round (no second
+poly; metal runs on only through (7795,15304) and (7880,16252) as drawn; 8 px of ground between the pad (7795,15435)
+and band 1); both bands reach their own pads; cell 1's output poly one poly with no tap; each of the six verticals
+ends on its own row's pad with no hole at the crossings above, the six rows straight from x 7000 to 7960; all ten
+corners are corners; RL2 joins the VCC feed and RL3 the VSS vertical; `tools/bd1_audit.py` a hole for every drawn
+contact and no undrawn metal.
+
+Checked and found correct, east half: `tl5_tracks.py` on all six tracks, all seven jogs and both bus metals (every
+end-to-end pair has bare ground in both chips, 28-200 px; every corner a corner; contact holes only at the drawn
+contacts; the bus metals plain across x 7960 and x 8040-8045); each gate row and output poly one poly from its drawn
+pad to the stack or box, field under the neighbouring tracks west of each pad; the NAND rows' order, the series
+bands (tan, no contact) and the equations; the NAND stacks' east edge line x 8398-8407; all six ties (plain centre
+between two dark bands, the leg open into the strip on the output side; the hook's colour diffusion-like); six
+output boxes of one build; the inner L from (8100,14913) to the row y 14870 and the outer from (8056,14960) to the
+row y 14913 with ground between, the three rows straight under R1 and the VCC vertical with no contact; the pad
+(8229,16107) (field east at y 16107, 6-9 px of ground to `eof`'s pad below); line 1 ending on the pad (8075,14084)
+and line 2 on (8463,14083), lines 3-6 in order through x 7930-8060; nothing of `eof` or `bc2` contradicting the
+photos where it touches.
+
+Could not check: poly overlap inside the buried-contact boxes (trap 42); the 20 px strip below each driver's bottom
+gate band reads between field and diffusion (it affects only W); the west reviewer's scan for metal arms was weak, so
+"no arms" rests on the views and the audit; `cellcheck.py` was not run by the reviewer (the tracer's overlay of the
+copy is in "Run 2"); the `?M` over U's tie box (no contact seen: the metal is not widened, and X's box under the same
+metal is the same picture; continuity across the two dark bars is not shown: Ambiguity 7 stands); a possible second
+contact on gate 3's VCC land at about (8528,15510) (the same net).
+
+Connections before and after the fixes (commit 96165f3b against the fixed tree), and for run 2's own re-read fixes
+(commit 98fd27c against 96165f3b):
+
+    tools/t.sh bc1 sameconn.py 96165f3b            ->  connections identical
+    .venv/bin/python tools/sameconn.py 96165f3b    ->  connections identical
+    tools/t.sh bc1 sameconn.py 98fd27c             ->  connections identical
+    .venv/bin/python tools/sameconn.py 98fd27c     ->  connections identical
+
+Recorded 2026-12-19 15:40 +0000.
+
+Round 3: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `bc2` runs 2-6, 2026-11-27)
 
