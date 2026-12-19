@@ -5,15 +5,18 @@ Region x 2400-4780, y 6450-18550. Trace file `trace/larr.txt`.
 ## Status
 
 The lower section is a 14-bit counter, one row per bit, in three carry groups of 7, 3 and 4 rows. Traced on all
-14 rows: x 2860-3480, the incrementer and the static pair that holds the bit (cell `larr_bit`), and x 3480-3900,
-the latch part (cell `larr_lat`). Rail E is VSS. Third run (2026-12-17): the **reload latch** (cell `larr_rl`,
-5 transistors), the gate group at the top of the east column of every lower row, x 4250-4700. The Queue row's
-group (4), group (1)'s "cell north of each `eof_ld` transistor" and the reload path of group (2) east of x 4250
-are this one cell: a static latch of `eof_nbox_s#` (two inverters and a hold device) whose output is the row's
-`larr_ld_s#`. It is placed on all 14 rows (70 transistors; every copy checked against the photos). The three
-wide metals through the cells are drawn at full length: rail H (VSS), the VCC metal x 4430-4480 and the VSS
-vertical x 4647-4693. The bit order is still not confirmed ("Bit numbering"). Most of the rest of the east
-column (x 3900-4720) is `eof`'s (`notes/blocks/eof.md`). What is left: Not done.
+14 rows: x 2860-3480, the incrementer and the static pair that holds the bit (cell `larr_bit`); x 3480-3900, the
+latch part (cell `larr_lat`); x 4250-4700, the reload latch (cell `larr_rl`, third run) with the three wide
+metals through it (rail H and the vertical x 4647-4693 VSS, x 4430-4480 VCC). Rail E is VSS. Most of the rest of
+the east column (x 3900-4720) is `eof`'s.
+
+Fourth run (2026-12-19): **the input inverter of each MA output stage** (cell `larr_mainv`, 2 transistors,
+placed at all fourteen of `mal`'s stages in the left column, x 2400-2840; reviewed, rounds 3 and 4, no
+findings; no `?` item). `larr_mdat_m#` = NOT `larr_msrc_m#`, and `larr_mdat_m#` is the data input of the latch of
+stage m# (which drives MA#). The gate row of m0-m8 comes from a pad on a thin metal of the bundle west of the
+column, that of m9-m13 from a poly row of the counter; each is drawn to a port. Where the fourteen source lines
+come from is not traced, so the bit order is still not confirmed (believed: stage m# takes row s#'s compared
+line; "MA latch input inverter", "Bit numbering"). What is left: Not done.
 
 ## Inventory
 
@@ -586,30 +589,68 @@ cell (the row's west end differs from stage to stage), with nothing else changed
 
 Round 3: no findings.
 
+**Round 4, full review of the thirteen copies of `larr_mainv` and of the gate row's west end at all fourteen
+stages** (2026-12-19 07:40 +0000; commit 8f86a343; images `cache/scratch/larr/review-4/`, 28). Told to suspect: a
+copy that differs from the master (the flipped m11-m13 and the copies beside open ground first); the two boxes
+of the bar at each copy and the load's tie box beside `rst_ma`; the nine pads (contact, position, the side the
+metal leaves, a second poly or metal); the rows between pad and unit (m7's under three or four bundle metals);
+the five columns (one poly with the row, no branch, no contact to the trunk, nothing west of the corner);
+anything a copy has that the master has not. Checked: the extraction alone and in full (fourteen equations, a
+`ck_out` pass transistor from `ral_a_m#` to `larr_mdat_m#` at every stage, fourteen separate `larr_msrc` nets,
+`unsure.py` 0); `cellcheck.py` in both metal shots and the clean shot and all fourteen at 1.9x with per-copy
+profiles in the master's coordinates (all alike); the bar and both boxes at 4x in three shots at m0, m9, m11,
+m13 and at 2.8x in chip 2 for the rest, with 10-16 px of plain ground at both ends of the bar at every copy
+(also below it where m9-m13 have their corner); the upper box on `mal`'s diffusion at every copy; the tie box
+and no contact of `rst_ma` at 5x at m0 and m11, by profiles elsewhere; the nine pads at 3.8x in three shots with
+text maps (ring, centre and hole at each; metal south only, on for more than 200 px with no arm; about 10 px of
+bare ground between the passing metal and the ring at m2-m7; no second poly); the rows from pad to unit at 4x in
+four shots (one poly each, no ring on a crossing metal); the five columns at 2.9x in three shots and the corner
+at 4.2x. Not checked: whether the bar's poly enters each box (the same single dark band as at the master, so
+that reading is inherited from it); anything beyond the ports; chip 1 at m5 under its fringes; the tie boxes of
+m1-m10, m12, m13 above 1.9x (profiles only); the bars of m10 and m12 in more than chip 2's metal shot.
+
+No finding. Two observations, neither an error: at m8 the row's crossing under the trunk (2494-2514,
+13733-13755) is olive in the clean shot where the other eight are salmon, and is not a contact (both metal
+shots as at m5's crossing, chip 1's fringed shot solid, the trunk's real contact at (2506,13572) for
+comparison); chip 1 alone has a blot at (2426-2441, 13093-13118) beside m7's row and one on `rst_ma` at
+(2700,13150).
+
+Round 4: no findings.
+
 ## Not done
 
-- **What the Queue row lists and no run of `larr` has looked at**: the three gap rows' west rows (ports
-  (4095,14384), (4096,16032), (4096,18114)); the knot at rail F's fifth ring (4012,11872); `eof_ypd`'s row east
-  of the foot pad (3957,18255); the channel below the array (x 4290-6200, y 18130-18480); what `eof` leaves of
-  x 3900-4250 (`.venv/bin/python tools/undrawn.py 3900 11470 4250 11950`) and `cdp3_g_c#`'s driver; a small
-  unit east of the force line at fourteen places (x 2664-2760); the pull-ups of `larr_l0_g0` and `larr_l0_g1`.
-- `ports.d/larr.txt` holds the third run's ports only; the first runs' Ports table is not in it.
-- **Gaps 1 and 2** (y 14333-14549, 15981-16154): two poly bands per gap along the
-  whole width, plus thin lines; they carry the group carries to logic further right.
-- **Left column** x 2480-2860: not traced. There is a cell at every row boundary
-  looked at (2550-2720 x 11880-12010 at s1|s2; 2545-2860 x 13247-13420 at s4|s5;
-  the same at s8|s9), each crossed by the H feed poly (114 px above the row top) and
-  entered by a second poly about 30 px above the row top (at s1|s2 the one from
-  2197,11923). The bundle x 2150-2520 has nine vertical metal lines at y 11800-12050
-  (centres 2157, 2199, 2241, 2283, 2326, 2371, 2413, 2458, 2501); they step from
-  track to track. See "Bit numbering" for the three followed so far. Horizontal
-  metal lines cross the whole bundle at y 16078-16101, 17380-17403 and 18031-18053.
-- **L0 of group 0**: find its pull-up and where it is read (look along x 2860-2905,
-  y 11300-14140, and at the poly that crosses under it).
-- **Upper section** (9 rows) and the block at 4450-4780 x 8250-10500.
-- The lines right of Vm6 at full length; where Vm1, Vm2, Vm3, Vm5, Vm6 go in the
-  routing channel below the array (y 18100-18480); the trunk of rail E up to a pad.
+Take next, in this order:
 
+- **The fourteen source lines `larr_msrc_m#`, from their ports to the counter rows** (wiring pieces, five to a
+  review; they should fix the bit numbering). m0-m8: the thin bundle metal south of each pad, from the ports
+  (2458,8580), (2415,9187), (2457,9795), (2457,10402), (2457,11052), (2414,11660), (2458,12462), (2371,13157),
+  (2414,13807); the lines step from track to track (`tools/follow.py 2413 11640 S --gap 16` runs m5's to about
+  (2326,13900), the height of row s6's line H; read every step and end, traps 16, 30, 33). m9-m13: the poly
+  column from the ports (2529,15933), (2529,16627) south and (2529,16849), (2529,17500), (2529,18151) north;
+  m9's joins a poly row y 15945-15965 that runs east under both rails, under the metal x 2880-2905 as a column
+  to y 16030 and east along y 16005-16030 toward the `?C` of `larr_cout_g1` at (3095,16040) (seen at 2.9x,
+  `cache/scratch/larr/w9_e.png`; not read); m10's column is still poly at y 16677; m11's and m12's rows turn
+  back at x 2855-2880; m13's row runs east past x 2880.
+- **The other lines that cross the left column** (seen, not drawn): at each stage a poly row about 75 px beyond
+  the unit's gate row (at m5 y 11660-11690, turning north at x 2870: believed line H of row s1 on its way west
+  to the bundle) and line H's west ends (at s2 y 11820-11845 to a contact (2283,11833)); the bundle's metals
+  themselves (nine tracks x 2157-2501; the metals x 2450-2462 and x 2406-2422 north of m5's pad are drawn by no
+  package); the metal that turns west just above the pads of m2-m7.
+- **The two rails of the left column between `mal`'s stages** (VSS x 2605-2655, VCC x 2785-2835): only `mal`'s
+  piece and this cell's piece at each stage are drawn. Read each rail at full length before drawing it once
+  (trap 11; `tools/amr_supply.py --list vss|vcc` lists the pieces that are separate as drawn).
+- What the Queue row lists and no run of `larr` has looked at: the three gap rows' west rows (ports
+  (4095,14384), (4096,16032), (4096,18114)); the knot at rail F's fifth ring (4012,11872); the channel below the
+  array (x 4290-6200, y 18130-18480: `bl1` drew `eof_ypd`'s row and the six rows y 18168-18473); what `eof`
+  leaves of x 3900-4250 (`.venv/bin/python tools/undrawn.py 3900 11470 4250 11950`) and `cdp3_g_c#`'s driver;
+  the pull-ups of `larr_l0_g0` and `larr_l0_g1` (look along x 2860-2905, y 11300-14140).
+- **Gaps 1 and 2** (y 14333-14549, 15981-16154): two poly bands per gap along the whole width, plus thin lines;
+  they carry the group carries to logic further right (R50).
+- **Upper section** (9 rows), the left column beside it (x 2480-2860, y 6700-8440) and the block at
+  4450-4780 x 8250-10500.
+- The lines right of Vm6 at full length; the trunk of rail E up to a pad. (Vm1-Vm6 below the array are `bl1`'s,
+  done.)
+- `ports.d/larr.txt` holds the third and fourth runs' ports; the first runs' Ports table is not in it.
 
 ## Earlier readings of x 3900-4720 (first two runs, never drawn by `larr`)
 
