@@ -16,11 +16,16 @@ Left column (x 2400-2860): the input inverter of each of `mal`'s fourteen MA out
 between the carry groups and below row s13, and its box under rail E is firm. The carry out of each group and
 of the counter ends on a poly band that gates nothing.
 
-Seventh run (2026-12-19; review round 9): **the load of each all-ones line** (2 transistors, no `?` item):
-`larr_l0_g0` = NOR(`larr_n4_s0` .. `s6`) and `larr_l0_g1` = NOR(`bl0_w14308`, `larr_n4_s7` .. `s9`), firm; with
-`bl0`'s gates the carry between the groups is complete. **The left column's two rails** (VSS x 2605-2655, VCC
-x 2783-2833) are drawn in the seven stretches each where no package had them. Nothing with a transistor is
-left undrawn in the left column x 2480-2860. What is left: Not done.
+The loads of the two all-ones lines are drawn (seventh run): `larr_l0_g0` = NOR(`larr_n4_s0` .. `s6`) and
+`larr_l0_g1` = NOR(`bl0_w14308`, `larr_n4_s7` .. `s9`), firm; with `bl0`'s gates the carry between the groups is
+complete. The left column's two rails (VSS x 2605-2655, VCC x 2783-2833) are drawn; nothing with a transistor
+is left undrawn in the left column x 2480-2860.
+
+Eighth run (2026-12-19; review round 10): **the knot at rail F's fifth ring is a hold device on line Y**
+(cell `larr_yhold`, master in row s1, reviewed; the thirteen copies are not placed yet): a poly block held at
+`vss` by the ring lies over a band from Y's diffusion to the strap's south box, so `eof_wstrap_s1` (Y inverted
+twice) holds `larr_y_s1`; and Z runs along the foot of the row into the same box, so `larr_z_s1` is
+`eof_wstrap_s1`. No uncertain item. What is left: Not done.
 
 ## Inventory
 
@@ -1320,15 +1325,12 @@ Round 10: no findings that change a connection.
 
 Take next, in this order:
 
-- **The knot at rail F's fifth ring: one cell at fourteen rows** (a gate group; the master in row s1,
-  x 3960-4095, y 11850-11960, reviewed before the copies are placed). Rail F (`vss`) has a fifth ring at
-  (4012,11872), a contact onto a poly pad (an L, x 3998-4040, y 11855-11897); under the rail south of it
-  bright bands y 11903-11918 and y 11923-11932, open poly x 4057-4082, y 11885-11935 east of the rail, and the
-  band along the foot of the row y 11937-11957 into the strap's south box; line Y's diffusion leg
-  (`larr_y_s#`) arrives from the west along y 11879-11892 into an area x 3975-4000, y 11882-11918. Believed:
-  a poly held at `vss`, an always-off gate. `notes/blocks/eof.md`, Ambiguity 194 and the pieces `pd` and `yi`;
-  a first view with every trace outlined is `cache/scratch/larr/r7_knot.png` (seventh run; not surveyed
-  further). `.venv/bin/python tools/undrawn.py 3900 11470 4480 11950 --cell 40 --near 15` shows it.
+- **Place the thirteen copies of `larr_yhold`** (the hold device of line Y; master row s1, reviewed in round
+  10). Draft: `cache/scratch/larr/draft-yhold-copies.txt` (thirteen `@inst` at the offsets of `eof_ol`, and
+  thirteen `@alias eof_wstrap_s# larr_z_s#`). The rows read alike by text (`tools/larr_rows.py`; medians of the
+  device's parts in every row); look at row s11's ring (dark in two stripped shots) and check each copy by
+  overlay; then one review of the copies, the glossary rows of `eof_wstrap_s#` and `larr_z_s#`, and
+  `notes/operation.md` (line Y is static; what Vm6 writes).
 - What else `eof` leaves of x 3900-4250 (the same command, row by row), and `cdp3_g_c#`'s driver; the channel
   below the array (x 4290-6200, y 18130-18480: `bl1` drew `eof_ypd`'s row and the six rows y 18168-18473).
 - **Gaps 1 and 2 and the strip below s13, the rest** (y 14333-14549, 15981-16154, 18060-18140): line H and
