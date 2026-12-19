@@ -540,6 +540,16 @@ Fourth run (in `ports.d/larr.txt`):
   the patch has the contact colour, and the MA8 poly was seen to end in the
   left-column cell, not on H1. Settle it with a 5x view of three layers at
   3290-3360 x 11475-11545 on two rows, and by finding what H3 does at x > 4277.
+- **The joins of the fifth run rest on that junction** (2026-12-19). Each source line is drawn without an
+  uncertain item onto H1, the west part of line H; H1 is one net with H3, the east part, which is the compared
+  line, only through the `?D` and `?B` of the entry above. So these five nets are joined only through uncertain
+  items: `larr_msrc_m0` with `cdp4_bus_s7` (line H of s1), `larr_msrc_m1` with `cdp4_bus_s6` (s2),
+  `larr_msrc_m2` with `cdp4_bus_s5` (s3), `larr_msrc_m3` with `cdp4_bus_s4` (s4), `larr_msrc_m4` with
+  `cdp4_bus_s3` (s5). Working assumption: candidate (a) of the entry above, one net; it now has more for it
+  (H1 is the gate of an inverter, so it is not a grounded plate, and the fifth run's profiles take the contact
+  colour away from (b): Not done, "Line H under rail E"). The names are not to be merged by a rename until the
+  junction is re-read (trap 17). What would settle it: where H3's poly ends at the box (3335-3344, 11517-11529),
+  read on the eleven copies and on gap 1's copy.
 - **Three junctions that decide the adder**, all first misread by eye at 3-6x and
   then settled with colour profiles (`larr_px.py`):
   1. 2985-3045 x 11605-11652. There is no poly joining the bar of net a to the upright
