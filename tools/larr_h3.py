@@ -17,10 +17,12 @@ row:   one line per copy, one class letter per sample along the row's centre lin
        (open ground and open poly are '.' or '#' there); metal shots M metal, o orange (open poly),
        n plain (open diffusion or ground), # dark. Above the lines a ruler and the vertical metals.
 edges: for each copy and each stretch between and under the vertical metals, the row's two edge lines:
-       the darkest sample (mean of R, G, B; 3 px across) in y 11496-11512 and in y 11526-11542 down every
+       the darkest local minimum (mean of R, G, B; 3 px across) in y 11503-11514 and in y 11526-11542 down every
        STEP-th column (default 6), printed as the median y of each and its lowest and highest over the
        stretch, and how many columns have both lines under 75 % of the row centre's brightness. A row that
-       stepped a track under a metal would lose its lines there or move them.
+       stepped a track under a metal would lose its lines there or move them. (The north window began at y 11496
+       until review round 14: west of x 3820 it then caught the south edge of the diffusion of the row above,
+       y 11494-11500, which is darker than the row's own north line at y 11508-11512.)
 open:  the colours on the centre line over an open stretch X0..X1, copy by copy: medians of chip 2's metal
        shot, chip 1's metal shot, the clean shot and chip 2's stripped shot (trap 39: poly orange with blue
        under 75 in chip 2 and green under 95 in chip 1; diffusion plain, blue 85-95, green 114-125).
@@ -62,6 +64,15 @@ def stretches(x0, x1):
     if x < x1:
         out.append(('open', x, x1))
     return out
+
+
+def darkest(col, i0, i1):
+    """Index of the darkest local minimum of col in [i0, i1): a sample no brighter than both neighbours, so
+    that the tail of a darker line just outside the window is not taken for the row's own line."""
+    c = [i for i in range(i0, i1) if col[i] <= col[i - 1] and col[i] <= col[i + 1]]
+    if not c:
+        return i0 + int(col[i0:i1].argmin())
+    return min(c, key=lambda i: col[i])
 
 
 def main():
@@ -111,7 +122,7 @@ def main():
         return
     x0, x1, st = (nums + [3360, 4150, 6])[:3] if len(nums) == 3 else (3360, 4150, 6)
     A = load(layer)
-    print('%s: north line (darkest in y 11496-11512) / south line (y 11526-11542): median y [lowest-highest], '
+    print('%s: north line (darkest in y 11503-11514) / south line (y 11526-11542): median y [lowest-highest], '
           'columns with both lines / columns' % layer)
     segs = stretches(x0, x1)
     print('%-6s ' % '' + ' '.join('%-22s' % ('%s %d-%d' % s) for s in segs))
@@ -122,10 +133,10 @@ def main():
             for x in range(p + 1, q, st):
                 col = np.asarray(A[11490 + dy:11548 + dy, x + dx - 1:x + dx + 2, :3], dtype=float).mean(axis=(1, 2))
                 ctr = np.median(col[11514 - 11490:11525 - 11490])
-                nn = col[6:23]
+                nn = col[13:25]
                 sn = col[36:53]
-                yn = 11496 + int(nn.argmin())
-                ys = 11526 + int(sn.argmin())
+                yn = 11490 + darkest(col, 13, 25)
+                ys = 11490 + darkest(col, 36, 53)
                 ns.append(yn)
                 ss.append(ys)
                 n += 1

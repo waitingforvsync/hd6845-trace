@@ -84,8 +84,9 @@ marked believed.
   the bottom, up under rail A.
 - `larr_n2` = NOT `larr_n4` (so = Q). Load L2 on rail B; pull-down gate P4 to R2.
 - `larr_cout` = NOR(`larr_a`, `larr_n4`) = carry-in AND Q. Pull-downs to rail A (VSS):
-  gate `larr_a` 66 wide under the bar and about 40 more under the step-down band (tenth run: "The re-reads of
-  the tenth run", piece 4; the extraction prints 127/24 for the L-shaped channel), gate `larr_n4` 138;
+  gate `larr_a` 66 wide under the bar and about 45 more under the step-down band, east to the active edge at
+  x 3111-3117 (tenth run: "The re-reads of the tenth run", piece 4; the extraction prints 131/24 for the
+  L-shaped channel), gate `larr_n4` 138;
   depletion load under rail B with its gate tied to the output by metal.
   `larr_cout` of a row is the carry-in of the row below, by metal x 3063-3085.
 - `larr_mid` = carry-in ? `larr_n4` : `larr_n2`, two pass transistors on one strip
@@ -915,11 +916,19 @@ row at x 4100: eleven copies of `larr_top_n`, and in place in gap 1, gap 2 and b
 - `larr_h3.py row` (clean shot): poly's salmon under every metal in every copy (Vm1, rail C, Vm2, Vm3, rail D,
   Vm4, Vm5, the VCC rail, Vm6, `eof_ypd`'s metal, rail F), with a few samples classed `D` by their red minus
   green (s13 under the VCC rail, the foot copy under rail C): single samples inside a salmon run.
-- `larr_h3.py edges`: under each of the eleven metals the row's two edge lines lie at y 11498-11500 and y
-  11529-11532 on every column, in every copy (the spread within one metal is 0-1 px; s3 under Vm1 reads
-  11498-11509 for the north line, a blot). So the row does not step a track under rail C, rail D, the VCC rail
-  or rail F (trap 10's last paragraph). In the open stretches the south line reads 11526-11542: the stretches
-  are 15-25 px wide between two protected margins and the measure is loose there; the view decides.
+- `larr_h3.py edges`: under each of the eleven metals the row's two edge lines lie at y 11509-11513 and y
+  11529-11532 in the clean shot (the median of each of the 154 stretches, eleven metals in fourteen copies;
+  four of them have one stray column: y 11503 or y 11542, the ends of the windows), at y 11508-11511 and y
+  11531-11534 in chip 2's metal shot (`--layer metal`: both lines on 828 of 840 columns under the metals and on
+  933 of 938 in the open; three stretches with a stray column) and at y 11508-11511 and y 11530-11533 in chip
+  1's (`--layer metal1`: 816 of 840; ten stretches with a column 3-5 px off), in every copy. So the row does not step a track under rail C,
+  rail D, the VCC rail or rail F (trap 10's last paragraph). In the clean shot's open stretches the measure is
+  loose (15-25 px between two protected margins): the metal shots and the view decide there.
+  Corrected after review round 14: this entry gave the north line as y 11498-11500. That is the south edge of
+  the diffusion of the row above, which ends at x about 3820 (`tools/larr_rows.py col 3400 11492 11540 2 --rgb
+  --layer metal`: red 48-53 at y 11492-11496 and 66 at y 11510; `col 3850`: 189-209 at y 11492-11504 and 83 at
+  y 11510); the tool's north window began at y 11496 and took the darker of the two. It now takes the darkest
+  local minimum in y 11503-11514.
 - View `r10_h3_rows.png` (the fourteen copies stacked, x 3330-4180, clean shot 1.5x): one straight salmon row
   from the box to x 4055 and open poly (red-brown with a green rim) on to the column, the same in each.
 
@@ -955,7 +964,10 @@ rail H, the VCC metal x 4430-4480 and the VSS vertical x 4647-4693; gap 1 y 1430
 - **Geometry only, two redraws.** Rail A's line began at y 10900, 85 px north of its metal (`ur`'s review
   round 4): the rail begins at the lobe y 10985-11035 on which `ur`'s rail x 2997-3045 steps west (views
   `r10_railAB_top.png`, `r10_railAB_top2.png`); it is drawn from y 10984. Rail B's line was x 3112-3148 at
-  full length; its metal is x 3105-3178 in the rows (the cell's pieces), `ur`'s rail x 3086-3134 north of y
+  full length; its metal is x 3105-3178 in the rows where the cell's pieces draw it so and x 3131-3178 beside the carry NOR
+  (y 11500-11640: the cell had a piece `M 3105,11600:3178,11648` with no metal under its west 26 px, removed
+  after review round 14; `tools/larr_railw.py row 3085 3195 11610 11620 11630 11646`: metal from x 3131-3133 in
+  both chips, the rail's edge line x 3124-3130, open poly x 3118-3123), `ur`'s rail x 3086-3134 north of y
   11035, and **x 3133-3177 in both gaps and below row s13**, the west edge stepping 27 px east at each row's
   end (`tools/t.sh larr px.py row 14480 2940 3190 4 metal`: ground to x 3120, the edge line at x 3128, metal
   from x 3136; `tools/larr_railw.py row 3090 3192 Y` (new) at y 14480, 14545, 16150, 18200 and 18400 has the
@@ -993,10 +1005,10 @@ rail H, the VCC metal x 4430-4480 and the VSS vertical x 4647-4693; gap 1 y 1430
 
 **Piece 4, `anor`: the carry NOR's pull-down of net a also gates under the step-down band** (Ambiguities; the
 ninth run's review round 12 asked). Redrawn: the diffusion under the bar now runs on east under the band
-to x 3108 (`D [ 3003,11553 x3108 y11640 x3068 y11630 x3003 ]`; it was `D 3003,11553:3068,11630`). The same
-transistor (gate `larr_a`, `vss` to `larr_cout`), wider; the extraction prints 127/24 for the L-shaped
-channel, which is 66 at L 22 under the bar, about 25 at L 50 under bar and band (x 3068-3093) and about 15 at
-L 29 under the band alone (x 3093-3108).
+to x 3112 (`D [ 3003,11553 x3112 y11640 x3068 y11630 x3003 ]`; it was `D 3003,11553:3068,11630`). The same
+transistor (gate `larr_a`, `vss` to `larr_cout`), wider; the extraction prints 131/24 for the L-shaped
+channel, which is 66 at L 22 under the bar, about 25 at L 50 under bar and band (x 3068-3093) and about 19 at
+L 29 under the band alone (x 3093-3112).
 
 - **The band is in the open.** The carry metal from the row above ends on its foot at y 11545 and the
   carry-out metal begins at y 11633; between them both metal shots show open poly (chip 2 170-174/121-131/55-64
@@ -1009,7 +1021,8 @@ L 29 under the band alone (x 3093-3108).
   single row 146; chip 1's 146-166, lowest 124. Down the columns x 3080 and x 3086 from the bar into the band
   (`col 3080 11572 11644 3 --rgb --layer metal`) 166-177 from y 11590 to y 11626, lowest row 146-164: no line
   at y 11605 where bar and band meet. Along the band (`row 11618 3066 3112 2 --rgb --layer metal`) 169-174
-  from x 3076 to x 3106, lowest row 146; the rail's edge line begins at x 3108. So the land under the bar
+  from x 3076 to x 3106, lowest row 146; the dark line that begins at x 3108 is the land's east edge (last
+  point below). So the land under the bar
   (certain at x 3003-3063, where the open drain lies against the bar's south edge) does not end at x 3068 and
   does not end where the band begins.
 - **Diffusion lies against the poly on both sides.** North: the VSS top strip along the bar, and east of the
@@ -1020,9 +1033,17 @@ L 29 under the band alone (x 3093-3108).
   shot 198-203/155-181/136-138).
 - Views `r10_anor.png` (4.2x; clean, chip 2 stripped, chip 2 metal, the trace as it was), `r10_anor_m.png`,
   `r10_anor_a.png` (7x, the four shots, no trace), `r10_anor_ov.png` (the redraw).
-- Not decided: where the land ends in the east. No edge is seen west of rail B's edge line (x 3108-3116), and
-  under rail B the band has the colour of poly over field (223/165/115 at x 3128-3134 against 236-245 over a
-  channel); drawn to x 3108. Chip 1's clean shot has a yellow-orange patch inside the poly at x 3075-3092, y
+- **The land ends at the active edge x 3111-3117** (review round 14; this entry called that line rail B's edge
+  line and left the land's east end open, drawn to x 3108). `tools/t.sh larr px.py row 11618 3100 3140 2
+  metal,metal1,acid`: chip 2 51/47/9 at x 3114, chip 1 35/29/9, chip 2 stripped 78/65/15, with orange poly on
+  both sides (155/95/51 at x 3120-3122) and a second dark line at x 3126-3130, which is rail B's own edge
+  (metal from x 3132). The line is there in all fourteen rows (`tools/larr_rows.py row 11618 3100 3136 2 --rgb
+  --layer metal`: median red 50-59 at x 3112-3114) and it is the top strip's east edge running on south across
+  the band (`col 3114 11560 11640 4`: red 48-57 from y 11560 to y 11624; `col 3121`: plain ground north of the
+  band, poly 152-159/97-98/52-61 on its rows). So this is the direct evidence of a channel under the band: an
+  active edge crossing the open poly, of the kind the control shows. East of it the band lies on field
+  (223/165/115 under rail B at x 3128-3134 against 236-245 over a channel). Drawn to x 3112, the top strip's
+  drawn east edge. Chip 1's clean shot has a yellow-orange patch inside the poly at x 3075-3092, y
   11590-11612 in the master: not used.
 
 **Piece 5, `efoot`: rail E's two edge lines run unbroken to its foot** (the ninth run's review round 13 could
@@ -1676,15 +1697,68 @@ Findings: none changes a connection. Geometry only, each checked by the tracer a
 
 Round 13: no findings that change a connection.
 
+### Round 14 (tenth run): full review of a batch of five re-read pieces, 2026-12-19
+
+One fresh reviewer (Fable 5.2), the round-1 brief for a batch, on commit `bfa8d4f5`; images in
+`cache/scratch/larr/review-14/`. The pieces: (1) line H's east part H3 in its fourteen copies, (2) the rails
+and wide metals through both gaps with the two redraws of rails A and B, (3) the pull-down widths of `larr_rl`
+and `larr_mainv`, (4) the carry NOR's pull-down of net a under the step-down band, (5) rail E's edge lines to
+its foot.
+
+Told to suspect: piece 4 above all (the claim rested on not seeing an active edge cross the open poly on
+14-row medians: single rows s1, s5, s9, s12 in four shots at 5x; whether the band's north flank at x 3100-3110
+is diffusion; field between the band and the drain land; an edge hidden at x 3068; where the land ends in the
+east; any row unlike the master); rail B's west edge in the gaps and below s13 and whether its new pieces
+touch the carry-out feet; rail A's top; rail H over `bl0`'s row in gap 1; the stretches where neither chip
+shows metal on rail E's centre line and on the VCC metal x 4455; H3's copies never sampled before, its
+crossings under rails C, D, the VCC rail and F (a step of one track), diffusion in any stretch, its east end;
+`larr_mainv`'s pull-down east of the VSS rail (trap 28) in a second copy, T1's land at its ends; the two bars
+on rail E.
+
+Checked and found correct: piece 4 has no line at x 3068 or y 11605 in any row (s1 at 5x, s5, s9 and s12 at
+4.2x in four shots), the north flank at x 3104 is plain with no line at y 11583 in fourteen rows, south of the
+band one edge line and then tan; `sameconn.py eb94a9f1` identical. Piece 1: poly in every copy and stretch
+(clean shot red minus green 42-61 under every metal, chip 2 blue 45-67 in the open), field on both flanks, no
+pad or tap. Piece 2: the full-width two-chip test of nine rails in both gaps (longest dark bar 12 px, all on
+row edges); rail B x 3131-3177 in both gaps and below s13 in both chips with bare ground between it and each
+carry-out foot; no metal on rail A north of y 10985; rail H over `bl0`'s row has marks at different places in
+the two chips and no hole; line H's box under rail E in gap 2 is unlike rail E's foot contact. Piece 3: T1's
+edge lines y 11640-11646 and y 11691-11697 in fourteen rows, T2's channel y 11599-11644; in `larr_mainv` the
+rail's own edge line is x 2659-2662 and the box's edge x 2647-2650 in m5 and m6, field east of the rail.
+Piece 5: the bars are 8 px or less in the two-chip test and both edge lines continuous.
+
+Could not check: a break narrower than about 8 px under a bar; T3's width inside its two bars; `eof`'s rails
+F and G; copies of `larr_mainv` other than m5 and m6; `acid1` was used only at the rail E box.
+
+Findings: none changes a connection. Three, geometry or notes only, each checked by the tracer and fixed:
+1. The cell's rail B piece `M 3105,11600:3178,11648` had no metal west of x about 3130 (`tools/larr_railw.py
+   row 3085 3195` at y 11610-11646, and in s5, s9, s12: metal from x 3131-3133 in both chips, the rail's edge
+   line x 3124-3130, open poly x 3118-3123; no contact under the piece; it was drawn 7 px from the carry-out
+   foot where about 30 px lie between). Confirmed (`tools/t.sh larr px.py row 11618 3100 3140 2
+   metal,metal1,acid`: metal from x 3132). Removed: the piece `M 3130,11495:3178,11650` covers the rail there.
+   Geometry only.
+2. The dark line at x 3111-3117 across the open band is the active edge, not rail B's edge line: the land's
+   east end is seen, and `D ... x3108` was about 5 px short. Confirmed (piece 4's last point: the line in all
+   fourteen rows, running on north as the top strip's east edge, orange poly east of it). Redrawn to x 3112;
+   the channel is extracted 131/24 (127/24). Geometry only.
+3. Piece 1's "north line y 11498-11500" from `tools/larr_h3.py edges` is the south edge of the diffusion of
+   the row above, which ends at x about 3820; H3's own lines are y 11508-11511 and y 11530-11533 (chip 1's
+   metal shot, under all eleven metals in all fourteen copies). Confirmed (`tools/larr_rows.py col 3400 11492
+   11540 2 --rgb --layer metal`, `col 3850`). The tool's north window is now y 11503-11514 and it takes the
+   darkest local minimum; the notes give the new readings. The conclusion (straight under every metal) stands.
+   Notes and tool only.
+
+`tools/t.sh larr sameconn.py bfa8d4f5`: `connections identical`.
+`.venv/bin/python tools/sameconn.py bfa8d4f5`: `connections identical`.
+
+Round 14: no findings that change a connection.
+
 ## Not done
 
 Nothing with a transistor is known to be left in the region (2400-4780 x 6450-18550), and no Re-read item
 that names `larr` is open here: R6, R22, R50, R73, R74 and R75 are done for the lower rows, the gaps and the
 rails (ninth and tenth runs), R66 and R71 for `larr_bit` and `larr_lat` (ninth run). What is left is small:
 
-- **Where the land under the carry NOR's step-down band ends in the east** (x 3108 drawn; no edge is seen west
-  of rail B's edge line x 3108-3116, and under rail B the band lies on field): a width of one transistor, no
-  connection ("The re-reads of the tenth run", piece 4).
 - Rail E's trunk north of the array up to a pad, and the VCC rail of the left column north of y 6719 (two
   gaps, y 6461-6499 and y 6547-6719, where it meets `tla`'s and `ur`'s metal): supply metal in `ur`'s and
   `tla`'s regions. Both left-column rails south of y 18793 are outside the region.

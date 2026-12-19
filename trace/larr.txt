@@ -16,8 +16,7 @@
 M 2955,11462:3003,11955             # rail A = VSS
 M 2955,11770:3050,11847             # ... widened over the contact of the L0 pull-down
 M 3105,11462:3178,11500             # rail B = VCC
-M 3130,11495:3178,11650
-M 3105,11600:3178,11648
+M 3130,11495:3178,11650             # no wider beside the step-down band: metal from x 3131 at y 11600-11648 in both chips (review round 14; a piece x 3105-3178 was drawn there)
 M 3128,11640:3178,11770             # notch on the left side, y 11650-11760
 M 3105,11760:3178,11835
 M 3105,11830:3150,11910
@@ -61,8 +60,9 @@ C 3148,11793                        # VCC to load L2 and to the carry load
 # upright gate has an end cap over field above y 11652.
 D 2962,11553:3112,11583             # top strip (VSS)
 D 2962,11553:2984,11757             # left strip under rail A (VSS)
-D [ 3003,11553 x3108 y11640 x3068 y11630 x3003 ]   # under the bar and under the step-down band into the drain: no active edge crosses the poly between x 3046 and
+D [ 3003,11553 x3112 y11640 x3068 y11630 x3003 ]   # under the bar and under the step-down band into the drain: no active edge crosses the poly between x 3046 and
 #                                     x 3106 in either metal shot, in any row (tenth run; it was drawn to x 3068, the band on field)
+#                                     its east end is the active edge at x 3111-3117, the top strip's east edge running on south across the open band, orange poly east of it (review round 14)
 D 2962,11654:3060,11757             # pocket (VSS) | upright gate | drain
 D 3042,11634:3100,11684             # drain land under the carry-out contact
 D 3044,11600:3063,11640             # drain, between the upright gate's end cap and the band of net a
