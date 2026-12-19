@@ -852,7 +852,7 @@ P 2675,13997:2759,14031             # the plate (drawn inside its edge lines; th
 P 2735,14026:2758,14073             # its east part runs on south as a leg, over field, into the tie box
 D 2692,14058:2732,14112             # output box: its south end is one piece with bl0's wire (D 2515,14105:2876,14122)
 D 2727,14056:2757,14076             # the box's tongue east under the leg's foot
-B 2733,14050:2762,14080             # buried contact: the load's gate on its output
+B 2733,14048:2762,14083             # buried contact: the load's gate on its output (its bands y 14048-14058 and y 14072-14082)
 M 2688,14060:2734,14102             # a metal island over the output box's contact: no metal leaves it
 C 2707,14080
 D 2692,14105:2876,14122             # bl0's wire again from the box east to the contact box of the L0 metal, so that this file extracts alone
@@ -872,7 +872,8 @@ B 2876,15137:2907,15164             # buried contact: the load's gate on its out
 
 # ---- the two rails of the left column, where no package had drawn them (between mal's stages; mal's and the
 # cell larr_mainv's pieces cover the rest).  VSS x 2605-2655, VCC x 2783-2833; each stretch read in both metal
-# shots (tl5_tracks.py v, --half 12): only the 8-13 px bars of rows crossing beneath.
+# shots (tl5_tracks.py v, --half 12): only the 8-13 px bars of rows crossing beneath, and a dark spot in the
+# VSS rail's metal at (2625,14985), in both chips, with the rail's metal either side and field beneath.
 M 2605,7785:2655,7805
 N M 2630,7795 vss
 M 2605,11667:2655,11824
