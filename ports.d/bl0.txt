@@ -37,24 +37,24 @@ cdp3_cw_c3    M  5141-5155,15000   in   busl's track x 5148, on north
 cdp3_cw_c3    D  4780,17447-17461  out  diffusion wire on west into the left array
 cdp3_cw_c2    M  5098-5112,15000   in   busl's track x 5105, on north
 cdp3_cw_c2    D  4780,17924-17938  out  diffusion wire on west into the left array
-cdp4_bus_s0  M  5443-5459,15000   in   busl's track x 5451, on north
-cdp4_bus_s0  P  4780,15033-15053  out  poly row on west into the left array
+mac7  M  5443-5459,15000   in   busl's track x 5451, on north
+mac7  P  4780,15033-15053  out  poly row on west into the left array
 eof_w16213    M  4815-4829,15000   out  busl's track x 4822, on north (to latch B's data in lc2; the line is driven from regs' end: NOT rst_lat, eof run 79)
 eof_w16213    P  4930,16703-16723  in   poly row east of the pad (4823,16713), from the bottom-left logic (regs' piece w8450; the driver is at its far end: eof run 79)
 vss          M  7292-7342,16925   -    the gate column's rail x 7317, on north
 vcc          M  7470-7520,17020   -    bc3's rail x 7495, on north
 vcc          M  7470-7520,17670   -    the same, on south
-cdp3_g_c2   M  5489-5503,15000   ?    track on north in the left bus field, drawn by no one (busl's region); follower: one staircase east, to an end at (5760,14092), the y of bc1's poly line of cdp3_g_c2
-cdp3_g_c2   P  4780,18070-18092  ?    poly row on west into the left array (its lowest row)
-cdp3_g_c3   M  5533-5547,15000   ?    track on north; follower: to (5803,14135), the y of bc1's line of cdp3_g_c3
-cdp3_g_c3   P  4780,17593-17614  ?    poly row on west into the left array
-cdp3_g_c4   M  5577-5591,15000   ?    track on north; follower: to (5761,14177), the y of bc1's line of cdp3_g_c4
-cdp3_g_c4   P  4780,17116-17137  ?    poly row on west into the left array
-cdp3_g_c5   M  5620-5634,15000   ?    track on north; follower: to (5804,14223), the y of bc1's line 4
-cdp3_g_c5   P  4780,16639-16659  ?    poly row on west into the left array
-cdp3_g_c6   M  5664-5678,15000   ?    track on north; follower: to (5756,14261), the y of bc1's line of cdp3_g_c6
-cdp3_g_c6   P  4780,15988-16010  ?    poly row on west into the left array
-cdp3_g_c7   M  5707-5721,15000   ?    track on north; follower: to (5799,14304), the y of bc1's line of cdp3_g_c7
-cdp3_g_c7   P  4780,15511-15533  ?    poly row on west into the left array
+mac13   M  5489-5503,15000   ?    track on north in the left bus field, drawn by no one (busl's region); follower: one staircase east, to an end at (5760,14092), the y of bc1's poly line of mac13
+mac13   P  4780,18070-18092  ?    poly row on west into the left array (its lowest row)
+mac12   M  5533-5547,15000   ?    track on north; follower: to (5803,14135), the y of bc1's line of mac12
+mac12   P  4780,17593-17614  ?    poly row on west into the left array
+mac11   M  5577-5591,15000   ?    track on north; follower: to (5761,14177), the y of bc1's line of mac11
+mac11   P  4780,17116-17137  ?    poly row on west into the left array
+mac10   M  5620-5634,15000   ?    track on north; follower: to (5804,14223), the y of bc1's line 4
+mac10   P  4780,16639-16659  ?    poly row on west into the left array
+mac9   M  5664-5678,15000   ?    track on north; follower: to (5756,14261), the y of bc1's line of mac9
+mac9   P  4780,15988-16010  ?    poly row on west into the left array
+mac8   M  5707-5721,15000   ?    track on north; follower: to (5799,14304), the y of bc1's line of mac8
+mac8   P  4780,15511-15533  ?    poly row on west into the left array
 h_eq_r1_n   P  7260,15555-15577  ?    poly row east of the pad (7143,15566), on under bc1's rail x 7292-7342 (bc1's gate group)
 h_eq_r1_n   P  8360,17811-17831  ?    poly row east of the pad (8272,17821); seen as poly to about x 8690, then a metal along y 17821 to x 8955

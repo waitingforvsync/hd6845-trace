@@ -215,27 +215,27 @@ N M 10637,10710 cdp3_hq_c7
 P 7600,9123 x8572
 C 8558,9123 s=28x28
 M 8560,8790 y9137                    # line g of s1: ends at its contact
-N P 7610,9123 cdp3_g_c2
+N P 7610,9123 mac13
 P 7600,9080 x8962
 C 8948,9080 s=28x28
 M 8950,8790 y9094                    # line g of s2: ends at its contact
-N P 7610,9080 cdp3_g_c3
+N P 7610,9080 mac12
 P 7600,9037 x9353
 C 9339,9037 s=28x28
 M 9341,8790 y9051                    # line g of s3: ends at its contact
-N P 7610,9037 cdp3_g_c4
+N P 7610,9037 mac11
 P 7600,8994 x9743
 C 9729,8994 s=28x28
 M 9731,8790 y9008                    # line g of s4: ends at its contact
-N P 7610,8994 cdp3_g_c5
+N P 7610,8994 mac10
 P 7600,8950 x10133
 C 10119,8950 s=28x28
 M 10121,8790 y8964                    # line g of s5: ends at its contact
-N P 7610,8950 cdp3_g_c6
+N P 7610,8950 mac9
 P 7600,8907 x10524
 C 10510,8907 s=28x28
 M 10512,8790 y8921                    # line g of s6: ends at its contact
-N P 7610,8907 cdp3_g_c7
+N P 7610,8907 mac8
 
 # ---- poly links: line f of slice k to the x 9500 line of slice k+1 (which comes down from the
 # row A cell and ends at the link)

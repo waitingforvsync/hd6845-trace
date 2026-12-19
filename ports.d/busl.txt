@@ -21,30 +21,30 @@ cdp3_hw_c1  D  4780,14192-14212   in  diffusion row on west into the left array,
 cdp3_hw_c0  D  4780,14884-14904   in  diffusion row on west into the left array, y 14894
 
 # Piece ch1: cdp4's channel-1 lines; one net each with cdp4's row C latch input (cdp4_in_s#, @alias)
-cdp4_bus_s7  P  7600,11868-11888   ?  cdp4's channel-1 line of slice 7 (its file starts it at x 7600)
-cdp4_bus_s6  P  7600,11912-11932   ?  cdp4's channel-1 line of slice 6 (its file starts it at x 7600)
-cdp4_bus_s5  P  7600,11956-11976   ?  cdp4's channel-1 line of slice 5 (its file starts it at x 7600)
-cdp4_bus_s4  P  7600,11999-12019   ?  cdp4's channel-1 line of slice 4 (its file starts it at x 7600)
-cdp4_bus_s3  P  7600,12042-12062   ?  cdp4's channel-1 line of slice 3 (its file starts it at x 7600)
-cdp4_bus_s2  P  7600,12086-12106   ?  cdp4's channel-1 line of slice 2 (its file starts it at x 7600)
-cdp4_bus_s1  P  7600,12128-12148   ?  cdp4's channel-1 line of slice 1 (its file starts it at x 7600)
-cdp4_bus_s0  P  7600,12172-12192   ?  cdp4's channel-1 line of slice 0 (its file starts it at x 7600)
-cdp4_bus_s7  P  7600,13626-13646   ?  cdp4's channel-2 west piece cdp4_bus_s7 (row C latch input)
-cdp4_bus_s6  P  7600,13582-13602   ?  cdp4's channel-2 west piece cdp4_bus_s6 (row C latch input)
-cdp4_bus_s5  P  7600,13539-13559   ?  cdp4's channel-2 west piece cdp4_bus_s5 (row C latch input)
-cdp4_bus_s4  P  7600,13496-13516   ?  cdp4's channel-2 west piece cdp4_bus_s4 (row C latch input)
-cdp4_bus_s3  P  7600,13452-13472   ?  cdp4's channel-2 west piece cdp4_bus_s3 (row C latch input)
-cdp4_bus_s2  P  7600,13408-13428   ?  cdp4's channel-2 west piece cdp4_bus_s2 (row C latch input)
-cdp4_bus_s1  P  7600,13365-13385   ?  cdp4's channel-2 west piece cdp4_bus_s1 (row C latch input)
-cdp4_bus_s0  P  7600,13322-13342   ?  cdp4's channel-2 west piece cdp4_bus_s0 (row C latch input)
-cdp4_bus_s7  P  4780,11478-11498   ?  poly row on west into the left array, y 11488
-cdp4_bus_s6  P  4780,11912-11932   ?  poly row on west into the left array, y 11922
-cdp4_bus_s5  P  4780,12432-12452   ?  poly row on west into the left array, y 12442
-cdp4_bus_s4  P  4780,12974-12994   ?  poly row on west into the left array, y 12984
-cdp4_bus_s3  P  4780,13387-13407   ?  poly row on west into the left array, y 13397
-cdp4_bus_s2  P  4780,13864-13884   ?  poly row on west into the left array, y 13874
-cdp4_bus_s1  P  4780,14341-14361   ?  poly row on west into the left array, y 14351
-cdp4_bus_s0  M  5443-5459,15000    ?  track on south 45 px to a pad (5365,15042) on a poly row from the west (bl0)
+mac0  P  7600,11868-11888   ?  cdp4's channel-1 line of slice 7 (its file starts it at x 7600)
+mac1  P  7600,11912-11932   ?  cdp4's channel-1 line of slice 6 (its file starts it at x 7600)
+mac2  P  7600,11956-11976   ?  cdp4's channel-1 line of slice 5 (its file starts it at x 7600)
+mac3  P  7600,11999-12019   ?  cdp4's channel-1 line of slice 4 (its file starts it at x 7600)
+mac4  P  7600,12042-12062   ?  cdp4's channel-1 line of slice 3 (its file starts it at x 7600)
+mac5  P  7600,12086-12106   ?  cdp4's channel-1 line of slice 2 (its file starts it at x 7600)
+mac6  P  7600,12128-12148   ?  cdp4's channel-1 line of slice 1 (its file starts it at x 7600)
+mac7  P  7600,12172-12192   ?  cdp4's channel-1 line of slice 0 (its file starts it at x 7600)
+mac0  P  7600,13626-13646   ?  cdp4's channel-2 west piece mac0 (row C latch input)
+mac1  P  7600,13582-13602   ?  cdp4's channel-2 west piece mac1 (row C latch input)
+mac2  P  7600,13539-13559   ?  cdp4's channel-2 west piece mac2 (row C latch input)
+mac3  P  7600,13496-13516   ?  cdp4's channel-2 west piece mac3 (row C latch input)
+mac4  P  7600,13452-13472   ?  cdp4's channel-2 west piece mac4 (row C latch input)
+mac5  P  7600,13408-13428   ?  cdp4's channel-2 west piece mac5 (row C latch input)
+mac6  P  7600,13365-13385   ?  cdp4's channel-2 west piece mac6 (row C latch input)
+mac7  P  7600,13322-13342   ?  cdp4's channel-2 west piece mac7 (row C latch input)
+mac0  P  4780,11478-11498   ?  poly row on west into the left array, y 11488
+mac1  P  4780,11912-11932   ?  poly row on west into the left array, y 11922
+mac2  P  4780,12432-12452   ?  poly row on west into the left array, y 12442
+mac3  P  4780,12974-12994   ?  poly row on west into the left array, y 12984
+mac4  P  4780,13387-13407   ?  poly row on west into the left array, y 13397
+mac5  P  4780,13864-13884   ?  poly row on west into the left array, y 13874
+mac6  P  4780,14341-14361   ?  poly row on west into the left array, y 14351
+mac7  M  5443-5459,15000    ?  track on south 45 px to a pad (5365,15042) on a poly row from the west (bl0)
 
 # Piece lc9: the nine metals from lc3's south edge, and the poly rows seven of them end on
 rst_a    M  6075-6089,10400    ?   joins lc3's metal x 6082 (lc2's first through line)
@@ -85,18 +85,18 @@ bc1_ld_a     P  7600,12951-12973   in  cdp4's strobe row of latch row C (cdp4_ld
 bc1_ld_a     M  7441-7455,14050    in  joins bc1's metal of the strobe driver's twin output (bc1 draws it from y 14050 south)
 
 # Piece d6: cdp3's six line-g rows = the six data lines of cdp4's latch row D (by bc1's lines 1-6)
-cdp3_g_c2    P  7600,9112-9135     ?   cdp3's channel B track onto line g of column c2 (its file starts it at x 7600); the other end is cdp4's row D data input under s1
-cdp3_g_c3    P  7600,9069-9092     ?   cdp3's track onto line g of c3; row D's data input under s2
-cdp3_g_c4    P  7600,9025-9048     ?   cdp3's track onto line g of c4
-cdp3_g_c5    P  7600,8982-9005     ?   cdp3's track onto line g of c5
-cdp3_g_c6    P  7600,8938-8961     ?   cdp3's track onto line g of c6
-cdp3_g_c7    P  7600,8895-8918     ?   cdp3's track onto line g of c7
-cdp3_g_c2    M  7182-7196,14050    ?   joins bc1's metal x 7189 onto its line 1 (y 14089; the foot of cdp3_g_c2)
-cdp3_g_c3    M  7224-7238,14050    ?   joins bc1's metal x 7231 onto its line 2 (y 14132; the foot of cdp3_g_c3)
-cdp3_g_c4    M  7267-7281,14050    ?   joins bc1's metal x 7274 onto its line 3 (y 14175; cdp3_g_c4)
-cdp3_g_c5    M  7310-7324,14050    ?   joins bc1's metal x 7317 onto its line 4 (y 14218; cdp3_g_c5)
-cdp3_g_c6    M  7353-7367,14050    ?   joins bc1's metal x 7360 onto its line 5 (y 14261; cdp3_g_c6)
-cdp3_g_c7    M  7397-7411,14050    ?   joins bc1's metal x 7404 onto its line 6 (y 14304; cdp3_g_c7)
+mac13    P  7600,9112-9135     ?   cdp3's channel B track onto line g of column c2 (its file starts it at x 7600); the other end is cdp4's row D data input under s1
+mac12    P  7600,9069-9092     ?   cdp3's track onto line g of c3; row D's data input under s2
+mac11    P  7600,9025-9048     ?   cdp3's track onto line g of c4
+mac10    P  7600,8982-9005     ?   cdp3's track onto line g of c5
+mac9    P  7600,8938-8961     ?   cdp3's track onto line g of c6
+mac8    P  7600,8895-8918     ?   cdp3's track onto line g of c7
+mac13    M  7182-7196,14050    ?   joins bc1's metal x 7189 onto its line 1 (y 14089; the foot of mac13)
+mac12    M  7224-7238,14050    ?   joins bc1's metal x 7231 onto its line 2 (y 14132; the foot of mac12)
+mac11    M  7267-7281,14050    ?   joins bc1's metal x 7274 onto its line 3 (y 14175; mac11)
+mac10    M  7310-7324,14050    ?   joins bc1's metal x 7317 onto its line 4 (y 14218; mac10)
+mac9    M  7353-7367,14050    ?   joins bc1's metal x 7360 onto its line 5 (y 14261; mac9)
+mac8    M  7397-7411,14050    ?   joins bc1's metal x 7404 onto its line 6 (y 14304; mac8)
 # piece sr (run 6): ck_out (= the wire `lc1` called w7908) from eofw's corner pad down the field
 ck_out     M  7460-7474,8795     ?   onto eofw's metal south of the corner pad (7446,8732) (eofw's port there has the same name)
 ck_out     M  7180-7194,15000    ?   the track goes on south in bc1's ground: to y 15482, west to x 7103, south; follower ends (7100,16279), not read
@@ -152,19 +152,19 @@ r8_b6_q   P  7550,14382-14404   ?   poly row y 14393 on east toward bc1's bus pa
 # piece gd (run 13): rc_l3, line 14 of the staircase bundle
 rc_l3    P  5356-5378,6350     in  onto tl5's poly column from T3's south pad (tl5's port rc_l3 there)
 rc_l3    P  7550,14339-14361   out poly row y 14350 on east: line 1 of the 13-line bus, drawn by eof (run 75, piece rcl3) to the row counter's line L3 and the data of bc2's latch unit a
-# piece a6 (run 14): the six lines of cdp3_g_c# west of bc1's contacts, to bl0's six tracks at y 15000
-cdp3_g_c2    M  5490-5504,15000    ?   onto bl0's track (its cdp3_g_c2, piece t6): on south to the left array's row y 18081
-cdp3_g_c3    M  5533-5547,15000    ?   onto bl0's track (cdp3_g_c3): to the array's row y 17603
-cdp3_g_c4    M  5577-5591,15000    ?   onto bl0's track (cdp3_g_c4): to the array's row y 17126
-cdp3_g_c5    M  5620-5634,15000    ?   onto bl0's track (cdp3_g_c5): to the array's row y 16649
-cdp3_g_c6    M  5664-5678,15000    ?   onto bl0's track (cdp3_g_c6): to the array's row y 15999
-cdp3_g_c7    M  5707-5721,15000    ?   onto bl0's track (cdp3_g_c7): to the array's row y 15522
-cdp3_g_c2    P  7000,14080-14102   ?   the row runs on east as bc1's poly line 1 (drawn there from x 7000) to its contact (7188,14091)
-cdp3_g_c3    P  7000,14123-14145   ?   on east as bc1's line 2, to its contact (7230,14131)
-cdp3_g_c4    P  7000,14167-14189   ?   on east as bc1's line 3, to its contact (7274,14172)
-cdp3_g_c5    P  7000,14209-14231   ?   on east as bc1's line 4, to its contact (7317,14217)
-cdp3_g_c6    P  7000,14253-14275   ?   on east as bc1's line 5, to its contact (7361,14260)
-cdp3_g_c7    P  7000,14297-14319   ?   on east as bc1's line 6, to its contact (7405,14304)
+# piece a6 (run 14): the six lines mac8..mac13 west of bc1's contacts, to bl0's six tracks at y 15000
+mac13    M  5490-5504,15000    ?   onto bl0's track (its mac13, piece t6): on south to the left array's row y 18081
+mac12    M  5533-5547,15000    ?   onto bl0's track (mac12): to the array's row y 17603
+mac11    M  5577-5591,15000    ?   onto bl0's track (mac11): to the array's row y 17126
+mac10    M  5620-5634,15000    ?   onto bl0's track (mac10): to the array's row y 16649
+mac9    M  5664-5678,15000    ?   onto bl0's track (mac9): to the array's row y 15999
+mac8    M  5707-5721,15000    ?   onto bl0's track (mac8): to the array's row y 15522
+mac13    P  7000,14080-14102   ?   the row runs on east as bc1's poly line 1 (drawn there from x 7000) to its contact (7188,14091)
+mac12    P  7000,14123-14145   ?   on east as bc1's line 2, to its contact (7230,14131)
+mac11    P  7000,14167-14189   ?   on east as bc1's line 3, to its contact (7274,14172)
+mac10    P  7000,14209-14231   ?   on east as bc1's line 4, to its contact (7317,14217)
+mac9    P  7000,14253-14275   ?   on east as bc1's line 5, to its contact (7361,14260)
+mac8    P  7000,14297-14319   ?   on east as bc1's line 6, to its contact (7405,14304)
 # piece xn (run 14): the north end of rst = rst
 rst          P  6450,7377-7399     in  onto lc1's poly row of gate 3's output at its port (lc1's port rst there)
 # piece xm (run 15): the north end of the wire busl called x6820 = clk_w

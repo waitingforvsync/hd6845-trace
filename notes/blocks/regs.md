@@ -97,7 +97,7 @@ vertical hop (y 16558 / 16210); north to y 14990.
 
 The stretch not drawn, as the follower gives it (`follow.py X 15500 N`, both chips; one 4x view of
 the corners at y 12050-12170, `q5.png`): x 6452 north to (6454,12986), east to (6516,12979), north
-to (6521,12099), east along y 12095 **on top of `busl`'s poly row `cdp4_bus_s2`** (no pad, no
+to (6521,12099), east along y 12095 **on top of `busl`'s poly row `mac5`** (no pad, no
 contact seen: trap 13), a corner north at x 6690, and north to y 10400. x 6494 north to
 (6501,13024), east to (6565,13023), north to (6562,12141), east along y 12140, north at x 6735 to
 y 10400. **Each track has one tap on the way** (found by review round 4, confirmed by `textmap.py`:

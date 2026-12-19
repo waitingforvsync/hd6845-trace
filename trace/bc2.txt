@@ -859,7 +859,7 @@ P 9390,16164:9426,16184                # the stub (edge x 9390, plain ground bey
 # ================================================================ run 13, piece dline: four data lines of cdp4's latch row D (R16)
 # bc1's lines 3-6 (drawn there to x 8040) go on east as poly. At each metal foot of cdp4's data tracks (x 8075, 8465,
 # 8855, 9245, 9635, 10025, pitch 390) the northernmost line ends on a pad, and the others step up one track just
-# east of it. So line 3 ends on cdp4_in6_s3's foot, 4 on s4's, 5 on s5's, 6 on s6's. One poly each, no other contact.
+# east of it. So line 3 ends on mac11's foot, 4 on s4's, 5 on s5's, 6 on s6's. One poly each, no other contact.
 P 8030,14175 x8169 y14132 x8516 y14089 x8860 w=19                          # line 3
 P 8030,14218 x8210 y14175 x8559 y14132 x8908 y14089 x9250 w=19              # line 4
 P 8030,14261 x8256 y14219 x8601 y14176 x8952 y14133 x9297 y14090 x9640 w=19  # line 5
@@ -873,14 +873,10 @@ M 8855,14045 y14102 w=20               # the feet of the four tracks
 M 9245,14045 y14102 w=20
 M 9635,14045 y14102 w=20
 M 10025,14045 y14102 w=20
-N P 8400,14132 cdp3_g_c4
-N P 8700,14132 cdp3_g_c5
-N P 9150,14133 cdp3_g_c6
-N P 9500,14133 cdp3_g_c7
-@alias cdp3_g_c4 cdp4_in6_s3
-@alias cdp3_g_c5 cdp4_in6_s4
-@alias cdp3_g_c6 cdp4_in6_s5
-@alias cdp3_g_c7 cdp4_in6_s6
+N P 8400,14132 mac11
+N P 8700,14132 mac10
+N P 9150,14133 mac9
+N P 9500,14133 mac8
 
 # ================================================================ run 13, piece sup: the supply metal between the central datapath and the
 # bottom-centre logic, y 14050-14980 (metal only, no contact on it; the polys under it pass). Each datapath rail that does

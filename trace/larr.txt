@@ -299,7 +299,7 @@ P 3841,11940:3926,11965             # ... foot along the bottom to the contact o
 C 3907,11955
 M 3894,11942:3924,11968
 D 3862,11913:3940,11933             # Z, on to the right (not followed past x 3940)
-N D 3875,11900 larr_z_{}
+N D 3875,11900 eof_wstrap_{}
 @end
 
 # ----------------------------------------------------------------------
@@ -486,21 +486,21 @@ M 3305,15970:3350,16165             # ... and the second
 # top of s0 (y 11045) except rail D; all run straight through both gaps (checked).
 # Vm1: clear.  Ends on a contact at 3438,18342.  In every row it steps 10 px east round rail E's bulge (y 11592-11805 in s1; review round 13)
 M 3438,11045 y11115 x3448 y11328 x3438 y11592 x3448 y11805 x3438 y12069 x3448 y12282 x3438 y12546 x3448 y12759 x3438 y13023 x3448 y13236 x3438 y13501 x3448 y13714 x3438 y13978 x3448 y14191 x3438 y14671 x3449 y14884 x3439 y15149 x3449 y15362 x3439 y15626 x3449 y15839 x3439 y16276 x3449 y16489 x3439 y16754 x3449 y16967 x3439 y17231 x3449 y17444 x3439 y17708 x3449 y17921 x3439 y18350 w=20
-N M 3438,14400 larr_vm1
+N M 3438,14400 mac_clr
 M 3552,11045:3575,18436             # Vm2: gate of Pv2 (take the incremented value).  Turns right at y 18430
-N M 3563,14400 larr_vm2
+N M 3563,14400 mac_cnt
 M 3599,11045:3621,18398             # Vm3: gate of Pv3 (take NOT ld).  Turns right at y 18388
-N M 3610,14400 larr_vm3
+N M 3610,14400 mac_ld
 M 3648,10950:3697,18130             # rail D = VSS (pull-downs); joins a wide band at y 10935-10985
 N M 3672,14400 vss
 M 3727,11045:3750,18243             # Vm4: gate of Pv8.  Its only other connection is the strip below
 M 3771,11045:3795,18180             # Vm5: N5 -> Y.  Ends on a contact at 3783,18166 (not followed)
-N M 3783,14400 larr_vm5
+N M 3783,14400 mac_ck_lo
 M 3823,11041:3873,18348             # VCC rail of the X2 loads; top end at y 11041; at its foot it turns east (y 18298-18348, drawn in
 #                                     bl1.txt) and goes down to the VCC band on x 3931-4004, not straight: Vm2's and Vm3's lines pass below it
 N M 3848,14400 vcc
 M 3903,11045:3922,18215             # Vm6: Z -> g6.  Ends on a contact at 3913,18207 (not followed)
-N M 3912,14400 larr_vm6
+N M 3912,14400 mac_ck_hi
 # bottom end of rail E: a contact, then a diffusion strip (tan under the metal lines,
 # green in the open, nothing crosses it) to a contact under the end of Vm4.  So Vm4 is
 # tied to VSS and Pv8 never conducts.
@@ -773,7 +773,7 @@ P 2567,14176 x2851 y14372 x3012 w=20
 # --- gap 1: line H of the boundary above row s7, the compared line of s6.  The geometry of the cell larr_top_n's
 # line H 2,862 px south of the master (the same profiles within 1 px), read in place: H1 turns up into a buried
 # contact, the diffusion strip under rails B and E, the stem, the box (a buried contact), H3 east to eof's
-# row (eof: P 4095,14375:4165,14393), which is cdp4_bus_s1.
+# row (eof: P 4095,14375:4165,14393), which is mac6.
 P 3002,14348:3030,14383
 B 3008,14344:3036,14372
 D 3012,14348:3326,14368             # strip
@@ -783,9 +783,9 @@ B 3326,14372:3353,14396
 P 3330,14374:3352,14394
 P 3345,14381 x4100 w=22             # H3
 N P 3600,14381 larr_h_s7
-N P 4085,14381 cdp4_bus_s1             # the canonical name's label, so that this file extracts alone
+N P 4085,14381 mac6             # the canonical name's label, so that this file extracts alone
 @alias larr_h_s7 larr_msrc_m6
-@alias cdp4_bus_s1 larr_h_s7
+@alias mac6 larr_h_s7
 
 # --- the source line of m9 (sixth run): the gate row's column runs south to a corner; a row east across the left
 # column; under the L0 metal of group 1 (x 2881-2903, no contact) a column south; a row east under rail A into
@@ -794,7 +794,7 @@ P 2520,15944:2902,15964
 P 2882,15944:2902,16030
 P 2882,16010:3013,16030                 # y 16010-16030 in the open east of the metal (review round 7)
 # --- gap 2: line H of the boundary above row s10, the compared line of s9: larr_top_n's line H 4,512 px south
-# of the master (1 px east), read in place; H3 east to eof's row (eof: P 4096,16023:4166,16041), cdp3_g_c6.
+# of the master (1 px east), read in place; H3 east to eof's row (eof: P 4096,16023:4166,16041), mac9.
 P 3003,15998:3031,16033
 B 3009,15994:3037,16022
 D 3013,15998:3327,16018             # strip
@@ -804,9 +804,9 @@ B 3327,16022:3354,16046
 P 3331,16024:3353,16044
 P 3346,16031 x4101 w=22             # H3
 N P 3600,16031 larr_h_s10
-N P 4086,16031 cdp3_g_c6               # the canonical name's label, so that this file extracts alone
+N P 4086,16031 mac9               # the canonical name's label, so that this file extracts alone
 @alias larr_h_s10 larr_msrc_m9
-@alias cdp3_g_c6 larr_h_s10
+@alias mac9 larr_h_s10
 
 # --- the source lines of m10-m13 (sixth run, second batch): poly only, from each gate row's column to line H.
 # m10: row straight east into H1 of s11
@@ -827,7 +827,7 @@ P 2864,18092:2890,18133
 P 2864,18092:3013,18112
 # --- below row s13: line H of the boundary under the last row, the compared line of s13: larr_top_n's line H
 # 6,594 px south of the master (1 px east), read in place as in the two gaps; H3 east to eof's row
-# (eof: P 4096,18105:4166,18123), cdp3_g_c2.
+# (eof: P 4096,18105:4166,18123), mac13.
 P 3003,18080:3031,18115
 B 3009,18076:3037,18104
 D 3013,18080:3327,18100             # strip
@@ -837,9 +837,9 @@ B 3327,18104:3354,18128
 P 3331,18106:3353,18126
 P 3346,18113 x4101 w=22             # H3
 N P 3600,18113 larr_h_s14
-N P 4086,18113 cdp3_g_c2               # the canonical name's label, so that this file extracts alone
+N P 4086,18113 mac13               # the canonical name's label, so that this file extracts alone
 @alias larr_h_s14 larr_msrc_m13
-@alias cdp3_g_c2 larr_h_s14
+@alias mac13 larr_h_s14
 # carry out of s13 (the counter's last row): as in the gaps, the carry metal runs on south of the row to a
 # contact (3096,18122) on a poly band that runs east along y 18107-18125 and ends west of rail E in a foot.
 M 3064,18056:3086,18139
@@ -945,7 +945,6 @@ D 3936,11913:3952,11958
 D 3941,11945:4102,11958
 N D 4050,11951 eof_wstrap_{}
 @end
-@alias eof_wstrap_s1 larr_z_s1
 # the thirteen copies, at the offsets of eof's cells of the east column (eof_ol, eof_pd, eof_yg)
 @inst larr_yhold 0,-477 tag=s0
 @inst larr_yhold 0,477 tag=s2
@@ -960,16 +959,3 @@ N D 4050,11951 eof_wstrap_{}
 @inst larr_yhold 1,5162 tag=s11
 @inst larr_yhold 1,5639 tag=s12
 @inst larr_yhold 1,6116 tag=s13
-@alias eof_wstrap_s0 larr_z_s0
-@alias eof_wstrap_s2 larr_z_s2
-@alias eof_wstrap_s3 larr_z_s3
-@alias eof_wstrap_s4 larr_z_s4
-@alias eof_wstrap_s5 larr_z_s5
-@alias eof_wstrap_s6 larr_z_s6
-@alias eof_wstrap_s7 larr_z_s7
-@alias eof_wstrap_s8 larr_z_s8
-@alias eof_wstrap_s9 larr_z_s9
-@alias eof_wstrap_s10 larr_z_s10
-@alias eof_wstrap_s11 larr_z_s11
-@alias eof_wstrap_s12 larr_z_s12
-@alias eof_wstrap_s13 larr_z_s13

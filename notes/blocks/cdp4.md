@@ -21,7 +21,7 @@ uncertain item): `cdp4_rst` = NOR of six select rows with one load. With every f
 extraction is 2380 nets, 4369 transistors, 0 errors, 0 warnings. See "Corner gate group" under Logic.
 
 Run 3 (2026-11-19 21:27 -0600): **the upper half of row R1** (y 11050-11492; 65 transistors, no
-uncertain item): **the comparator of the eight bus lines `cdp4_bus_s0`..`s7` with R15.** Per slice an
+uncertain item): **the comparator of the eight bus lines `mac7`..`mac0` with R15.** Per slice an
 exclusive-OR of the bus line with the R15 latch's `q`, whose output gates a wide pull-down on one
 diffusion wire through the row; the wire has one load east of s0 and is `bus_eq_r15`, the net `busl`
 followed from the row's west end to gate 1 of the NAND beside `cdp3`'s row C. With every file loaded:
@@ -212,7 +212,7 @@ Instances: all eight identical in poly/diffusion and metal except the c track
 
 ### Channel 1 (traced)
 
-Eight poly lines `cdp4_bus_s0..s7` at y 12180 (s0), 12137, 12093, 12052, 12008, 11964,
+Eight poly lines `mac7..mac0` at y 12180 (s0), 12137, 12093, 12052, 12008, 11964,
 11922, 11877 (s7). Each comes from the left edge and ends on a contact at x 8555 +
 offset under a metal track that goes up into row R1 (at the position where, in the
 upside-down latch, the n track would pass).
@@ -257,7 +257,7 @@ overlay of s6.
 - Strobe `cdp4_ld6`: poly line y 13721 from a contact at (7946,13720), left of the s1
   cell, to the last cell (x 10330). A metal line goes down from the contact (x 7947,
   seen to y 13840).
-- Data: in tracks `cdp3_g_c2`..`s6` (x 8465 + dx) start just above each cell's in
+- Data: in tracks `mac13`..`mac8` (s1..s6) (x 8465 + dx) start just above each cell's in
   contact and run down through the cell and **out of the bottom of the array**.
 - Output: the buffered output (d land) of the cell under slice K goes up in metal to a
   poly contact at (8727 + dx, 13677); a poly link runs right from there to a contact
@@ -291,8 +291,8 @@ with no contact at all (unconnected metal).
 
 **Per slice, cell `cdp4_xr`** (7 transistors; identical in all eight slices):
 
-    cdp4_xr_s#_nor = NOR(cdp4_bus_s#, cdp4_lr_s#_q)
-    cdp4_xr_s#_ne  = NOT((cdp4_bus_s# AND cdp4_lr_s#_q) OR cdp4_xr_s#_nor)      = cdp4_bus_s# XOR cdp4_lr_s#_q
+    cdp4_xr_s#_nor = NOR(mac(7-#), cdp4_lr_s#_q)
+    cdp4_xr_s#_ne  = NOT((mac(7-#) AND cdp4_lr_s#_q) OR cdp4_xr_s#_nor)      = mac(7-#) XOR cdp4_lr_s#_q
 
 - The bus tap's metal has two contacts, each on a poly pad: (8556,11261), whose poly runs east along
   y 11261-11283 and turns south as a gate (x 8696-8722, y 11261-11370); and (8556,11449), whose poly runs
@@ -903,8 +903,8 @@ islands are closed curves inside it, so they are the other class.
 | `rsel16_buf` | poly | x 7600, y 12786 | from outside | select n <-> c |
 | `cdp4_rst` | poly | x 7600, y 12874; right end x 10705 | from outside | pulls every n low |
 | `bc1_ld_a` | poly | x 7600, y 12962; right end about x 10600 | from outside | row C latch strobe |
-| `cdp4_bus_s0`..`s7` | poly | x 7600, y 12180, 12137, 12093, 12052, 12008, 11964, 11922, 11877 | unknown | per-slice line between row R1 and the left |
-| `cdp4_bus_s0`..`s7` | poly | x 7600, y 13333, 13376, 13420, 13463, 13505, 13548, 13590, 13633 | from outside | data into the row C latch |
+| `mac7`..`mac0` | poly | x 7600, y 12180, 12137, 12093, 12052, 12008, 11964, 11922, 11877 | unknown | per-slice line between row R1 and the left |
+| `mac7`..`mac0` | poly | x 7600, y 13333, 13376, 13420, 13463, 13505, 13548, 13590, 13633 | from outside | data into the row C latch |
 | `d5_out_n`..`d1_out_n` | poly | onto `dbus`'s rows at x 16822, 16870, 16912, 16957, 16957 (y 15824, 15954, 16085, 16215, 16345) | driven inside | the outputs of the data output inverters (run 8) |
 | `dbus_le` | metal, poly | x 16775, y 15930 (onto `dlat`'s end); the poly row's west end (16130, 16855-16875), on a framed box of an undrawn gate (runs 8, 13) | from that gate (read, not drawn) | the data input latches' enable, passing through the units (run 8; uncertain over four boxes) |
 | `cdp4_w10808` | poly | (13346,3675) and (13560,3675) (the polys south of its second tap and its end pad, into `tr1`'s gate row); (10694-10716, 15726-15748) (the corner of the row from its bottom pad: beyond, an undrawn unit of `bc2` that drives it) | driven from `bc2`'s unit (read, not drawn) | the first through line and its run in the top-right track field (runs 12, 14, 15) |
@@ -916,11 +916,11 @@ islands are closed curves inside it, so they are the other class.
 | `vss` | metal | x 16017-16059 at y 17285 and y 17535 (drawn ends; not followed) | - | the rail of the sixth output inverter and of the unit above it |
 | `cdp4_n_s0` | poly | x 10850, y 13333 | driven inside | selector output of slice 0: on east to its pad (11200,13330) on the read bus track of column 0, drawn by `regs` (piece `n0`) |
 | `cdp4_a_s2`..`s7` = `cdp3_f_c2`..`c7` | metal | x 8511 + offset, y 11048 (the end of `cdp3`'s line f, y 11052) | from `cdp3`'s row A | selector input a (6 bits); crosses row R1 with no contact (run 3) |
-| (bus tap) | metal | x 8556 + offset, top end y 11062 | inside | `cdp4_bus_sK` up to the comparator's two gate polys (run 3) |
+| (bus tap) | metal | x 8556 + offset, top end y 11062 | inside | `mac(7-K)` up to the comparator's two gate polys (run 3) |
 | `db_b7`..`c7` (the in tracks of s0..s7) | metal | x 8466 + offset, y 11048 (the end of `cdp3`'s bit line) | from `cdp3` | data into the R15 latch; crosses row R1 upper with no contact (run 3) |
 | `bus_eq_r15` | diffusion | x 7600, y 11095-11127 (`busl`'s band ends there) | driven inside | the comparator's match line, out to `cdp3`'s NAND (run 3) |
 | `wr_r15` | poly | y 11837; believed to cross x 7600 (ends not examined) | from outside | R1 latch strobe |
-| `cdp3_g_c2`..`s6` | metal | x 8073, 8465, 8855, 9245, 9635, 10025 at y 14059 (drawn end; continues down) | from outside (below) | data into the row D latch |
+| `mac13`..`mac8` | metal | x 8073, 8465, 8855, 9245, 9635, 10025 at y 14059 (drawn end; continues down) | from outside (below) | data into the row D latch |
 | `cdp4_ld6` | metal | x 7947, y 13840 (drawn end; continues down) | from outside (below) | row D latch strobe |
 | `rsel14_buf`, `rsel17_buf`, `rsel16_buf`, `rsel15_buf` | poly | x 7550, y 13701, 13809, 13961, 14004 (`busl`'s row ends) | from outside | gates of the corner group's pull-downs 1, 3, 5, 6 |
 | `rsel13_buf`, `rsel12_buf` | poly | x 7550, y 13751 and y 13873 (blocks at the step; the rows go on west as `busl`'s undrawn rows y 13744, y 13852) | from outside | gates of pull-downs 2 and 4; open joins |
@@ -998,7 +998,7 @@ run under it; contacts seen at about (7557,12170) and (7513,12128) (bus s0, s1),
    shots show the track bright at y 11078-11088 between dark bars (y 11060-11076, 11091, 11100). Read as
    no contact by the tracer and by the reviewer: the bright stretch is the full track width, the clean shot
    has no hole (`tools/textmap.py 7752 11056 7800 11112 3 --acid`), and a contact would short
-   `cdp4_bus_s0` to the comparator's output `bus_eq_r15`. Not conclusive: `busl`'s contact (7555,11118) on
+   `mac7` to the comparator's output `bus_eq_r15`. Not conclusive: `busl`'s contact (7555,11118) on
    the same line shows no hole in the clean shot either. The tab is drawn; no contact is drawn.
 
 13. **The corner of column 7's track lies over another net's poly corner** (run 4). A poly row comes from
@@ -1108,8 +1108,8 @@ run under it; contacts seen at about (7557,12170) and (7513,12128) (bus s0, s1),
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, second batch)
 
-- Ports, `cdp4_bus_s0`..`s7` ("unknown, per-slice line between row R1 and the left") and
-  `cdp4_bus_s0`..`s7` ("from outside, data into the row C latch") **are the same eight nets** (`busl`, piece
+- Ports, `mac7`..`mac0` ("unknown, per-slice line between row R1 and the left") and
+  `mac7`..`mac0` ("from outside, data into the row C latch") **are the same eight nets** (`busl`, piece
   `ch1`): for each slice the channel-1 row and the channel-2 row are joined in the left bus field by a
   metal track between poly pads, and the same net ends on one poly row of the left array (s7 .. s1 at
   y 11488, 11922, 12442, 12984, 13397, 13874, 14351; s0 just south of `busl`'s region). The field holds
@@ -1121,8 +1121,8 @@ run under it; contacts seen at about (7557,12170) and (7513,12128) (bus s0, s1),
   on tracks x 6538-6668 and each also feeds a gate band of the corner gate group; `cdp4_rst` from the
   corner gate group (believed); `cdp4_ld` (old name) from `bc1`'s strobe driver (`bc1_ld_a`, marked: AMB-038). The
   "contact near that strobe line at (7557,12975)" is the pad (7556,12983) (`busl`, piece `ctl`).
-- Ports, `cdp3_g_c2`, `cdp3_g_c3` "from outside (below)": from `cdp3`'s row A cells, columns c2 and
-  c3, by line g (`cdp3_g_c2`, `cdp3_g_c3`; `busl`, piece `d6`).
+- Ports, `mac13`, `mac12` "from outside (below)": from `cdp3`'s row A cells, columns c2 and
+  c3, by line g (`mac13`, `mac12`; `busl`, piece `d6`).
 - `wr_r15` ("ends not examined"): the row does not enter the left bus field; its west end is at about
   x 7603-7640, y 11825-11850, under the metal x 7600-7645 (`busl`, run 6).
 
@@ -1676,7 +1676,7 @@ Round 16: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
-- Row R1 upper, "Believed, not traced" and Not done ("`g_eq_r14`, the NAND's other input (not followed)"): followed by `cdp3` (row A): it is the match line of the comparator of line g (`cdp3_g_c#`) with R14.
+- Row R1 upper, "Believed, not traced" and Not done ("`g_eq_r14`, the NAND's other input (not followed)"): followed by `cdp3` (row A): it is the match line of the comparator of line g (`mac(15-#)`) with R14.
 - The strobe polys `wr_r15` (y 11837), `bc1_ld_a` and `cdp4_ld6` are drawn as straight lines; in `cdp3`'s copy of the same latch cell the strobe `wr_r14` is a serpentine (field under each bit line and a-track metal at the band's height, the band joined through each cell's loop). Probably the same here; geometry only as far as seen (Re-read item R48).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, second batch)
@@ -1728,7 +1728,7 @@ Round 16: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
-- Ports, "from outside (below)" for the data inputs s3..s6 of the 6-bit latch row: `cdp3_g_c4`..`cdp3_g_c7` (`bc2` run 13, piece `dline`; firm), so all
+- Ports, "from outside (below)" for the data inputs s3..s6 of the 6-bit latch row: `mac11`..`mac8` (`bc2` run 13, piece `dline`; firm), so all
   six data inputs of that row are traced.
 - Geometry, not changed: the plate at the foot of column 0's ground rail (`M 7550,14024:7645,14055`) runs on south to about y 14073 and is not joined to
   `bc2`'s metal from y 14110 (`busl` run 20); the bus row `M 14715,17988:15755,18000` is 12 px wide on a metal whose body is y 17989-18001 (`regs` run 7).

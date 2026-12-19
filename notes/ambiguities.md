@@ -1151,7 +1151,7 @@ measurement, or a sharper stripped shot of (8740-8780, 15185-15250).
 ## AMB-044: `rsel12_buf`'s track over the poly row y 13375, at (6452,13372-13389) (2026-11-20)
 
 Proposed by `busl` (richtw1, run 8; its Ambiguity 15). The same kind as AMB-039. The row is
-`cdp4_bus_s1`'s channel-2 row (a data line of latch row C). Neither metal shot passes the metal test for
+`mac6`'s channel-2 row (a data line of latch row C). Neither metal shot passes the metal test for
 18 px, the row's full height, where the track x 6452 crosses it; both chips are reddish and dim there
 (chip 2 137/81/28, chip 1 130/54/27, against 206-212/159-171/79-89 on the track x 6494 over the same
 row). Readings: (a) a plain crossing with a mark on the metal; (b) a contact onto the row, which would
@@ -1311,7 +1311,7 @@ island node has no other connection. Rests on it: whether `eof_w16040` (no drive
 settle it: the circuit (the driver of `eof_w16040` found), since no photo shows the cross-section.
 
 Updated 2026-12-19: ten devices of this build are drawn now. Beside the four above: two by `rdp1` (`h_eq_r0half` (16018,9210),
-`h_eq_r1` (14066,11661)), two by `bl1` (on `larr_vm5` (4914,17303) and `larr_vm6` (4914,17693)), two by `padring` (`bl0_w14308` (1964,14786),
+`h_eq_r1` (14066,11661)), two by `bl1` (on `mac_ck_lo` (4914,17303) and `mac_ck_hi` (4914,17693)), two by `padring` (`bl0_w14308` (1964,14786),
 `clk_n` (14284,18645), the only one on an input buffer). None has a visible contact from island to gate. `eof_w16040` has a
 driver (NOT `ck_out`), as every net that carries one does, which speaks for (a).
 

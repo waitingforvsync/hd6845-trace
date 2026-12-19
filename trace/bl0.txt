@@ -556,10 +556,10 @@ C 5126,17929
 D 4780,17924:5111,17938
 
 # ================================================================ piece w11 (run 11): two more tracks of the left bus field
-# ---- cdp4_bus_s0: busl's track x 5451 ends at y 15000; on south 45 px, west along y 15045 to a pad
+# ---- mac7: busl's track x 5451 ends at y 15000; on south 45 px, west along y 15045 to a pad
 # (5364,15044), whose poly row y 15033-15053 runs west under the tracks into the left array (port).
 M 5451,15000 y15045 x5364 w=16
-N M 5451,15010 cdp4_bus_s0
+N M 5451,15010 mac7
 P 5348,15027:5382,15060
 C 5364,15044
 P 4780,15033:5366,15053
@@ -571,13 +571,13 @@ P 4806,16697:4840,16730
 C 4823,16713
 P 4823,16703:4930,16723
 # ================================================================ piece t6 (run 12): six tracks from the left bus field to six rows of the left array
-# Six thin metals cross y 15000 east of cdp4_bus_s0's track, at x 5496, 5540, 5584, 5627, 5671, 5714
+# Six thin metals cross y 15000 east of mac7's track, at x 5496, 5540, 5584, 5627, 5671, 5714
 # (north of y 15000 they are in busl's region and drawn by no one yet: ports). Each ends on a pad with a
 # contact whose poly row runs west under the tracks into the left array (ports at x 4780), one row per
 # array row, 150 px south of the diffusion wire of lc3's through line of that row (pieces w9, w10):
 # rows y 15522, 15999, 16649, 17126, 17603, 18081. On the way the bundle steps west as nested L's
 # (no line can cross another: one metal layer): by two track positions (88 px) at y 15090-15308 (round
-# cdp4_bus_s0's end), then by one position (44 px) below each of lc3's lines as it ends (y 15438-15568,
+# mac7's end), then by one position (44 px) below each of lc3's lines as it ends (y 15438-15568,
 # 15915-16046, 16565-16652, 17043-17086, 17521). No pad, contact or branch on any of them between
 # y 15000 and its end pad (tl5_tracks.py v/h on every segment: no stretch without metal over 13 px, no
 # hole in the clean shot). Four arms lie ON a poly row for 45-90 px without a contact (trap 13): the
@@ -585,39 +585,39 @@ P 4823,16703:4930,16723
 # of the sixth, fifth and third pads. Each pad has a neighbouring track 44 px west of its centre that
 # passes without touching it (15-20 px of open poly between the metal's edge and the pad's ring).
 # Named by the y of the row each ends on.
-# ---- cdp3_g_c2 (from x 5496)
+# ---- mac13 (from x 5496)
 M 5496,15000 y15090 x5410 y15438 x5366 y15915 x5322 y16565 x5279 y17043 x5236 y17521 x5193 y18084 x5106 w=14
-N M 5496,15040 cdp3_g_c2
+N M 5496,15040 mac13
 P 5089,18065:5125,18097                            # pad
 C 5106,18081
 P 4780,18081 x5106 w=22                            # poly row west into the left array (port at x 4780)
-# ---- cdp3_g_c3 (from x 5540)
+# ---- mac12 (from x 5540)
 M 5540,15000 y15134 x5453 y15481 x5409 y15958 x5366 y16608 x5323 y17086 x5279 y17603 x5236 w=14
-N M 5540,15040 cdp3_g_c3
+N M 5540,15040 mac12
 P 5219,17587:5254,17619                            # pad
 C 5236,17603
 P 4780,17603 x5236 w=22                            # poly row west (port at x 4780)
-# ---- cdp3_g_c4 (from x 5584)
+# ---- mac11 (from x 5584)
 M 5584,15000 y15177 x5496 y15522 x5453 y16001 x5409 y16652 x5366 y17127 x5322 w=14
-N M 5584,15040 cdp3_g_c4
+N M 5584,15040 mac11
 P 5304,17111:5341,17143                            # pad
 C 5322,17127
 P 4780,17126 x5322 w=22                            # poly row west (port at x 4780)
-# ---- cdp3_g_c5 (from x 5627)
+# ---- mac10 (from x 5627)
 M 5627,15000 y15221 x5540 y15568 x5497 y16046 x5453 y16649 w=14
-N M 5627,15040 cdp3_g_c5
+N M 5627,15040 mac10
 P 5436,16632:5471,16666                            # pad
 C 5453,16649
 P 4780,16649 x5453 w=22                            # poly row west (port at x 4780)
-# ---- cdp3_g_c6 (from x 5671)
+# ---- mac9 (from x 5671)
 M 5671,15000 y15264 x5584 y15999 x5538 w=14
-N M 5671,15040 cdp3_g_c6
+N M 5671,15040 mac9
 P 5521,15982:5557,16017                            # pad
 C 5538,15999
 P 4780,15999 x5538 w=22                            # poly row west (port at x 4780)
-# ---- cdp3_g_c7 (from x 5714)
+# ---- mac8 (from x 5714)
 M 5714,15000 y15308 x5627 y15522 w=14
-N M 5714,15040 cdp3_g_c7
+N M 5714,15040 mac8
 P 5608,15505:5645,15540                            # pad
 C 5626,15522
 P 4780,15522 x5626 w=22                            # poly row west (port at x 4780)

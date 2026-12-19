@@ -11,14 +11,14 @@ Run 12 (richtw1's session, Claude Fable 5.2; 2026-11-20 22:38 +0100). Two pieces
 uncertain item, seven new nets; reviewed (round 14: no findings): what the master list's row left in this package.
 
 - **Piece `t6`** (wiring, 15,700 px). "The metal of another net on `rst_n`'s row" is the first of **six
-  tracks** that cross y 15000 east of `cdp4_bus_s0`'s (x 5496, 5540, 5584, 5627, 5671, 5714; north of
+  tracks** that cross y 15000 east of `mac7`'s (x 5496, 5540, 5584, 5627, 5671, 5714; north of
   y 15000 they are in `busl`'s region and drawn by no one). The bundle steps west as nested L's, by 88 px
-  round `cdp4_bus_s0`'s end and by 44 px below each of `lc3`'s through lines as it ends, and its lines
+  round `mac7`'s end and by 44 px below each of `lc3`'s through lines as it ends, and its lines
   end one by one, from the east, on a pad whose poly row runs west under the tracks into the left array:
-  `cdp3_g_c7`, `cdp3_g_c6`, `cdp3_g_c5`, `cdp3_g_c4`, `cdp3_g_c3`, `cdp3_g_c2`, named by the y of
+  `mac8`, `mac9`, `mac10`, `mac11`, `mac12`, `mac13`, named by the y of
   the row. **Each of the left array's six lower rows so gets one poly row, 150 px south of the diffusion
   wire of its `lc3` line.** No pad, contact or branch on any of them between y 15000 and its end.
-  Believed, not traced: they are `cdp3_g_c7`..`cdp3_g_c2` (the follower runs each track north to an end at
+  Believed, not traced: they are `mac8`..`mac13` (the follower runs each track north to an end at
   the y of one of `bc1`'s six poly lines; `busl`'s region).
 - **Piece `m7144`** (wiring, 4,400 px). The thin metal x 7137-7152 north of `bl0_w17337`'s pad is one
   wire, `h_eq_r1_n`, from a pad (7143,15566) whose poly row goes east into `bc1`'s gate group, under the
@@ -32,7 +32,7 @@ uncertain item, seven new nets; reviewed (round 14: no findings): what the maste
 Run 11 (Matt Godbolt's session, Claude Fable 5.2; 2026-11-20 12:06 -0600). One piece of wiring, no transistor, no
 uncertain item; reviewed (round 13: no findings): the last two tracks from the left bus field.
 
-- **Piece `w11`** (wiring, 2,500 px). `cdp4_bus_s0` (track x 5451): 45 px south of y 15000 it turns west
+- **Piece `w11`** (wiring, 2,500 px). `mac7` (track x 5451): 45 px south of y 15000 it turns west
   onto a pad (5364,15044), whose poly row y 15033-15053 runs west under the tracks into the left array
   (port at x 4780). `eof_w16213`'s second branch (track x 4822): south to a pad (4823,16713), whose poly
   row y 16703-16723 goes east into the bottom-left logic (port at x 4930).
@@ -218,7 +218,7 @@ finding that changes a connection.
 | `rcs_mv` south | 6950-7040 | 15000-16797 | track x 6964-6978 through a pad (6966,15305) (poly row y 15291-15311 east) to a pad (6970,16175); poly column to a pad (6970,16519); thin metal to a pad (6968,16780) (poly row y 16770-16790 east) |
 | `cdp3_cw_c7` south | 4780-5370 | 15000-15392 | track x 5315-5329 to a contact (5345,15371) on a diffusion box (5325-5370, 15350-15392); diffusion wire y 15362-15382 west |
 | the other five through lines | 4780-5324 | 15000-17950 | tracks x 5279, 5235, 5192, 5148, 5105 to contacts (5299,15849), (5252,16496), (5211,16975), (5170,17453), (5126,17929) on diffusion boxes; diffusion wires west at y 15841-15856, 16493-16508, 16970-16985, 17447-17461, 17924-17938 |
-| `cdp4_bus_s0` south | 4780-5459 | 15000-15060 | track x 5443-5459 to y 15045, west to a pad (5364,15044); poly row y 15033-15053 west |
+| `mac7` south | 4780-5459 | 15000-15060 | track x 5443-5459 to y 15045, west to a pad (5364,15044); poly row y 15033-15053 west |
 | `eof_w16213`, second branch | 4806-4930 | 15000-16730 | track x 4815-4829 to a pad (4823,16713); poly row y 16703-16723 east |
 | six lines to the left array's lower rows | 4780-5721 | 15000-18097 | thin metals from y 15000 at x 5496, 5540, 5584, 5627, 5671, 5714, stepping west as nested L's (arms at y 15090-15308, 15438-15568, 15915-16046, 16565-16652, 17043-17086, 17521); end pads (5626,15522), (5538,15999), (5453,16649), (5322,17127), (5236,17603), (5106,18081); poly rows west at y 15522, 15999, 16649, 17126, 17603, 18081 |
 | `h_eq_r1_n` | 7103-8360 | 15550-17883 | pad (7143,15566) with a poly row east; thin metal x 7137-7151 to a pad (7143,16259); poly column to a pad (7143,16474); thin metal south, corner y 17305, x 7103 south, corner y 17866, east to a pad (7384,17866); poly row y 17855-17875 under the supply rail to a pad (7602,17866); metal east, corner x 7970, north to y 17824, east to a pad (8272,17821); poly row east |
@@ -610,9 +610,9 @@ from the measurement and the text maps only. The followers' contact candidates a
 to six each) were not read one by one: they lie where the tracks cross the poly rows and the diffusion
 wires of the lines before them.
 
-### Piece `w11` (run 11): `cdp4_bus_s0` and `eof_w16213`'s second branch
+### Piece `w11` (run 11): `mac7` and `eof_w16213`'s second branch
 
-`cdp4_bus_s0`. `busl`'s track x 5451 turns west 45 px south of y 15000 and runs along y 15037-15053 to a
+`mac7`. `busl`'s track x 5451 turns west 45 px south of y 15000 and runs along y 15037-15053 to a
 pad (5364,15044) (metal bright from x 5390 to 5456 at y 15045 in both chips; ring, bright centre and a
 hole in the clean shot: `textmap.py 5346 15026 5384 15062 3`). The pad's poly row y 15033-15053 runs west
 under every track of the region with no stretch of 6 px without poly colour from x 5350 to 4770 (scan of
@@ -628,18 +628,18 @@ without a break from x 4845 to 4935). On its way the track crosses the diffusion
 ### Piece `t6` (run 12): six tracks to the six lower rows of the left array
 
 What the master list called "one undrawn metal of another net on `rst_n`'s row" is the westmost of six
-thin metals (11-14 px wide) that cross y 15000 between `cdp4_bus_s0`'s track and the gate group
+thin metals (11-14 px wide) that cross y 15000 between `mac7`'s track and the gate group
 (`cache/scratch/bl0/cut.py hs 15000 15000 20 5340 5760`, the follower's metal test in either chip along
 a row: runs at x 5451, 5496, 5540, 5584, 5627, 5671, 5713). Wiring only: no transistor.
 
 | Net | x at y 15000 | Arms (y of the arm, x it steps to) | End pad | Poly row west |
 |---|---|---|---|---|
-| `cdp3_g_c2` | 5496 | 15090 to 5410; 15438 to 5366; 15915 to 5322; 16565 to 5279; 17043 to 5236; 17521 to 5193; 18084 west | (5106,18081) | y 18070-18092 |
-| `cdp3_g_c3` | 5540 | 15134 to 5453; 15481 to 5409; 15958 to 5366; 16608 to 5323; 17086 to 5279; 17603 west | (5236,17603) | y 17593-17614 |
-| `cdp3_g_c4` | 5584 | 15177 to 5496; 15522 to 5453; 16001 to 5409; 16652 to 5366; 17127 west | (5322,17127) | y 17116-17137 |
-| `cdp3_g_c5` | 5627 | 15221 to 5540; 15568 to 5497; 16046 to 5453 | (5453,16649) | y 16639-16659 |
-| `cdp3_g_c6` | 5671 | 15264 to 5584; 15999 west | (5538,15999) | y 15988-16010 |
-| `cdp3_g_c7` | 5714 | 15308 to 5627 | (5626,15522) | y 15511-15533 |
+| `mac13` | 5496 | 15090 to 5410; 15438 to 5366; 15915 to 5322; 16565 to 5279; 17043 to 5236; 17521 to 5193; 18084 west | (5106,18081) | y 18070-18092 |
+| `mac12` | 5540 | 15134 to 5453; 15481 to 5409; 15958 to 5366; 16608 to 5323; 17086 to 5279; 17603 west | (5236,17603) | y 17593-17614 |
+| `mac11` | 5584 | 15177 to 5496; 15522 to 5453; 16001 to 5409; 16652 to 5366; 17127 west | (5322,17127) | y 17116-17137 |
+| `mac10` | 5627 | 15221 to 5540; 15568 to 5497; 16046 to 5453 | (5453,16649) | y 16639-16659 |
+| `mac9` | 5671 | 15264 to 5584; 15999 west | (5538,15999) | y 15988-16010 |
+| `mac8` | 5714 | 15308 to 5627 | (5626,15522) | y 15511-15533 |
 
 How it was read:
 
@@ -647,7 +647,7 @@ How it was read:
   `r12_s2.png` 2.6x, `r12_s3z.png`, `r12_s4z.png`, `r12_s5z.png`, `r12_s6z.png` 2.1x with the clean
   shot) and by cuts: `cut.py hs 15000 18240 20 ...` (the runs along a row every 20 px) and `cut.py v X Y0
   Y1` at the middle of every arm (the arm's y). The first staircase steps every line two track positions
-  (88 px) west, round the end of `cdp4_bus_s0`; the others one position (44 px), each below the end of
+  (88 px) west, round the end of `mac7`; the others one position (44 px), each below the end of
   one of `lc3`'s through lines, and at each of them the eastmost line left ends on its pad. One metal
   layer: nested L's cannot change their order, so the order at y 15000 is the order of the rows, east to
   west = north to south.
@@ -680,13 +680,13 @@ How it was read:
 - **Four arms lie on a poly row** (Ambiguity 17): no contact.
 - Overlays: `r12_o1.png` (1.9x), `r12_o2.png` (1.6x), `r12_o3.png` (1.15x).
 
-**Believed, not traced: these are `cdp3_g_c7` .. `cdp3_g_c2`.** `follow.py X 15010 N --gap 16` runs each
+**Believed, not traced: these are `mac8` .. `mac13`.** `follow.py X 15010 N --gap 16` runs each
 track north through one more staircase (each steps 88 px east at y 14440-14658) to an end at
 (5760,14092), (5803,14135), (5761,14177), (5804,14223), (5756,14261), (5799,14304): the y of `bc1`'s six
-poly lines (y 14089-14304, drawn from x 7000 east), which carry `cdp3_g_c2` .. `cdp3_g_c7`, the six lines
+poly lines (y 14089-14304, drawn from x 7000 east), which carry `mac13` .. `mac8`, the six lines
 compared with R14 and latched by `cdp4`'s row D. If the poly lines run on west to those ends,
-the wire `bl0` called w18081 is `cdp3_g_c2` and the wire `bl0` called w15522 is `cdp3_g_c7`, and the left array's rows get, from north to
-south, `cdp4_bus_s7` .. `s0` (rows y 11488 .. 15043: `busl`, piece `ch1`; run 11 here) and then `cdp3_g_c7`
+the wire `bl0` called w18081 is `mac13` and the wire `bl0` called w15522 is `mac8`, and the left array's rows get, from north to
+south, `mac0` .. `mac7` (rows y 11488 .. 15043: `busl`, piece `ch1`; run 11 here) and then `mac8`
 .. `c2` (rows y 15522 .. 18081): fourteen lines for fourteen rows. Nothing of this is read: the follower
 is not evidence for an end (traps 14, 30), and the stretch is in `busl`'s region.
 
@@ -763,8 +763,8 @@ something east of x 8360 on the row y 17821; neither end is traced, and which en
 | `cdp3_cw_c3` | D | (4780, 17447-17461) | out | diffusion wire on west into the left array |
 | `cdp3_cw_c2` | M | (5098-5112, 15000) | in | `busl`'s track x 5105, on north |
 | `cdp3_cw_c2` | D | (4780, 17924-17938) | out | diffusion wire on west into the left array |
-| `cdp4_bus_s0` | M | (5443-5459, 15000) | in | `busl`'s track x 5451, on north |
-| `cdp4_bus_s0` | P | (4780, 15033-15053) | out | poly row on west into the left array |
+| `mac7` | M | (5443-5459, 15000) | in | `busl`'s track x 5451, on north |
+| `mac7` | P | (4780, 15033-15053) | out | poly row on west into the left array |
 | `eof_w16213` | M | (4815-4829, 15000) | in | `busl`'s track x 4822, on north |
 | `eof_w16213` | P | (4930, 16703-16723) | out | poly row east of the pad (4823,16713), into the bottom-left logic |
 | `vss` | M | (7292-7342, 16925) | - | the gate column's rail, on north; it ends at y 17755 |
@@ -781,18 +781,18 @@ something east of x 8360 on the row y 17821; neither end is traced, and which en
 | `vcc` | M | (2783-2832, 14090), (2783-2832, 14770) | - | the same |
 | `vss` | M | (6013-6067, 15800), (6273-6328, 15800) | - | both arms of the U run on south |
 | `vcc` | M | (6187-6241, 15800) | - | the inner rail runs on south |
-| `cdp3_g_c2` | M | (5489-5503, 15000) | ? | track on north in the left bus field, drawn by no one (`busl`'s region); follower: to (5760,14092) |
-| `cdp3_g_c2` | P | (4780, 18070-18092) | ? | poly row on west into the left array |
-| `cdp3_g_c3` | M | (5533-5547, 15000) | ? | track on north; follower: to (5803,14135) |
-| `cdp3_g_c3` | P | (4780, 17593-17614) | ? | poly row on west into the left array |
-| `cdp3_g_c4` | M | (5577-5591, 15000) | ? | track on north; follower: to (5761,14177) |
-| `cdp3_g_c4` | P | (4780, 17116-17137) | ? | poly row on west into the left array |
-| `cdp3_g_c5` | M | (5620-5634, 15000) | ? | track on north; follower: to (5804,14223) |
-| `cdp3_g_c5` | P | (4780, 16639-16659) | ? | poly row on west into the left array |
-| `cdp3_g_c6` | M | (5664-5678, 15000) | ? | track on north; follower: to (5756,14261) |
-| `cdp3_g_c6` | P | (4780, 15988-16010) | ? | poly row on west into the left array |
-| `cdp3_g_c7` | M | (5707-5721, 15000) | ? | track on north; follower: to (5799,14304) |
-| `cdp3_g_c7` | P | (4780, 15511-15533) | ? | poly row on west into the left array |
+| `mac13` | M | (5489-5503, 15000) | ? | track on north in the left bus field, drawn by no one (`busl`'s region); follower: to (5760,14092) |
+| `mac13` | P | (4780, 18070-18092) | ? | poly row on west into the left array |
+| `mac12` | M | (5533-5547, 15000) | ? | track on north; follower: to (5803,14135) |
+| `mac12` | P | (4780, 17593-17614) | ? | poly row on west into the left array |
+| `mac11` | M | (5577-5591, 15000) | ? | track on north; follower: to (5761,14177) |
+| `mac11` | P | (4780, 17116-17137) | ? | poly row on west into the left array |
+| `mac10` | M | (5620-5634, 15000) | ? | track on north; follower: to (5804,14223) |
+| `mac10` | P | (4780, 16639-16659) | ? | poly row on west into the left array |
+| `mac9` | M | (5664-5678, 15000) | ? | track on north; follower: to (5756,14261) |
+| `mac9` | P | (4780, 15988-16010) | ? | poly row on west into the left array |
+| `mac8` | M | (5707-5721, 15000) | ? | track on north; follower: to (5799,14304) |
+| `mac8` | P | (4780, 15511-15533) | ? | poly row on west into the left array |
 | `h_eq_r1_n` | P | (7260, 15555-15577) | ? | poly row east of the pad (7143,15566), on under `bc1`'s rail x 7292-7342 |
 | `h_eq_r1_n` | P | (8360, 17811-17831) | ? | poly row east of the pad (8272,17821); seen to about x 8690 |
 
@@ -872,14 +872,14 @@ Run 4:
 
 Run 12:
 
-17. **Four arms of the six lines lie on a poly row with no contact.** `cdp3_g_c2`'s arm y 15090 lies on
-   `rst_n`'s row for 90 px (x 5404-5499), and `cdp3_g_c4`'s arms y 15522, 16001 and 16652 lie on the rows
-   of the pads of `cdp3_g_c7`, `cdp3_g_c6` and `cdp3_g_c5` for 45 px each. Read as no contact (trap
+17. **Four arms of the six lines lie on a poly row with no contact.** `mac13`'s arm y 15090 lies on
+   `rst_n`'s row for 90 px (x 5404-5499), and `mac11`'s arms y 15522, 16001 and 16652 lie on the rows
+   of the pads of `mac8`, `mac9` and `mac10` for 45 px each. Read as no contact (trap
    13): no pad and no ring in either metal shot, the metal keeps its width, and the clean shot under
    each arm is salmon with red minus green 40-50 and no stretch under 24 (`tl5_tracks.py h 15088 5380
    5520`, `h 15522 5459 5490`, `h 16001 5415 5447`, `h 16652 5372 5403`; `px.py row 15088 5390 5510 6`).
    A contact on any of the last three would join two of the six lines.
-18. **`cdp3_g_c6`'s metal on its pad (5538,15999).** The track x 5584 turns west 40 px short of the pad
+18. **`mac9`'s metal on its pad (5538,15999).** The track x 5584 turns west 40 px short of the pad
    and reaches its ring from the east; in chip 2 the pad's centre is dark (95/77/50) and only chip 1
    shows the bright centre, and between the centre and the arm's metal there are 22 px that are dark or
    dim in both chips (a ring, a dim crescent, a second dark line: `px.py row 15999 5481 5565 3`). Read as
@@ -1194,7 +1194,7 @@ Round 12: no findings.
 Round 13 (full review of piece `w11`; fresh Fable 5.2 reviewer; 2026-11-20 12:14 -0600; commit a588bab; images
 `cache/scratch/bl0/review-13/`). Told to suspect: the track x 4822 over its whole length (the four unread
 candidates, the crossings of three diffusion wires and of the poly rows, a jog onto a neighbour); both
-end pads; `cdp4_bus_s0`'s corner and the other net's metal south of it; its poly row under a dozen
+end pads; `mac7`'s corner and the other net's metal south of it; its poly row under a dozen
 tracks; the joins with `busl`. Checked with the two-chip metal test, a per-row width scan of the track
 in both metal shots, text maps and four views at 5-6x: the track one metal from y 14984 to the pad, 9-14
 px wide throughout; the four candidates and the three strip crossings plain (the green there is residue
@@ -1214,7 +1214,7 @@ Round 14 (full review of pieces `t6` and `m7144` together: two pieces of wiring 
 pads and poly rows, no transistor; fresh Fable 5.2 reviewer; 2026-11-20 22:52 +0100; commit 1ae67e1; images
 `cache/scratch/bl0/review-14/`, 34 of them). Told to suspect, for `t6`: the staircases (an arm onto the
 wrong vertical piece, a line ending where another begins on one track position; four of them seen only at
-2.1x), `cdp3_g_c6`'s arm into its pad (5538,15999) over 22 px that are dim in both chips, the arms into
+2.1x), `mac9`'s arm into its pad (5538,15999) over 22 px that are dim in both chips, the arms into
 the pads (5322,17127), (5236,17603), (5106,18081), the four arms lying on poly rows, the track 44 px west
 of each pad, whether each row is poly and one piece to x 4780 (the row y 15999 dark in the clean shot at
 x 4840-4865), anything crossing or tapping a row under the tracks or the wide metal x 4954-5018, a
@@ -1225,7 +1225,7 @@ the supply rail, the west-east metals near other nets' pads, the pads (7602,1786
 
 Checked: all six staircases and the end at (5106,18081) in both metal shots at 3.7-5x (every arm joins
 the claimed verticals, no line ends where another begins); the corner (5323,17086) against the pad
-(5322,17127) (8 px of bare ground: the pad is `cdp3_g_c4`'s); the four arms into pads (one 6 px edge
+(5322,17127) (8 px of bare ground: the pad is `mac11`'s); the four arms into pads (one 6 px edge
 line between foot and pad, no bare ground); the four arms on poly rows (text maps and two views: no
 ring, no hole); the tracks 44 px west of each pad (open orange poly between, blue under 55); the six
 rows (poly, one piece each to x 4780, orange in the open with blue 56-74 and redder than the diffusion
@@ -1248,7 +1248,7 @@ Two observations, neither a finding (the reviewer: "comment only"), both read ag
   green 16-30), the bars at x 7955-7964 and 7978-7987 are 9 px edge lines (the reviewer's `m_x1`..`m_x3`,
   4.3x and 10x, four shots).
 - (5192,15522): chip 2's metal shot has a ring-like blemish where `cdp3_cw_c4`'s track crosses
-  `cdp3_g_c7`'s row (110/78/45). Chip 1 is bright there (197/161/71), the clean shot cream with no hole
+  `mac8`'s row (110/78/45). Chip 1 is bright there (197/161/71), the clean shot cream with no hole
   (209/166/108), the stripped shot has no box (the reviewer's `t_5192.png`, 9x): dirt on chip 2.
 
 Not checked: anything north of y 15000 or beyond the ports at x 4780, 7260, 8360; under the wide metal
@@ -1291,13 +1291,13 @@ Round 14: no findings.
   poly column south of y 15800 at x 5725-5745 (the bottom-left logic, `bl1`/`bl2`).
 - Beyond this package: `clk_w` south of y 17000; `rcs_mv`'s two poly rows east of x 7030 and x 7040
   (`bc1`, `bc3`); `cdp3_cw_c7`'s diffusion wire west of x 4780 (the left array).
-- Beyond this package: `cdp4_bus_s0`'s poly row west of x 4780; `eof_w16213`'s poly row east of x 4930.
+- Beyond this package: `mac7`'s poly row west of x 4780; `eof_w16213`'s poly row east of x 4930.
 - The six diffusion wires west of x 4780 (the left array's side).
 - **The six lines of piece `t6` north of y 15000** (run 12; `busl`'s region, drawn by no one): the tracks x
   5496 .. 5714 from y 15000 north. The follower runs each through one staircase (88 px east at y
   14440-14658) to an end at (5760,14092), (5803,14135), (5761,14177), (5804,14223), (5756,14261),
-  (5799,14304), the y of `bc1`'s six poly lines `cdp3_g_c2` .. `c7` (drawn from x 7000 east): to read, and
-  if they join, the six names become `cdp3_g_c#`. And their six poly rows west of x 4780 (the left
+  (5799,14304), the y of `bc1`'s six poly lines `mac13` .. `mac8` (drawn from x 7000 east): to read, and
+  if they join, the six names become `mac8`..`mac13`. And their six poly rows west of x 4780 (the left
   array's side).
 - Seen in this package's region and drawn by no one (the bottom-left logic's wiring): tracks that join
   the six-line bundle from the east at y 15810-15850 (x 5627, 5671), y 16240-16280 (x 5496, 5540), y
@@ -1324,7 +1324,7 @@ Round 14: no findings.
 
 ## Corrections (coordinator, from the handoff of `busl` run 14, 2026-11-21)
 
-- Piece `t6`, the ports table and the sentence "believed ... the wire `bl0` called w18081 is `cdp3_g_c2` and the wire `bl0` called w15522 is `cdp3_g_c7`" (and `ports.d/bl0.txt`, "drawn by no one ... follower"): the six tracks are drawn north of y 15000 (`busl`, piece `a6`) and the six identities are firm: the wire `bl0` called w18081 = `cdp3_g_c2`, the wire `bl0` called w17603 = c3, the wire `bl0` called w17126 = c4, the wire `bl0` called w16649 = c5, the wire `bl0` called w15999 = c6, the wire `bl0` called w15522 = `cdp3_g_c7` (aliases until the refresh renames them).
+- Piece `t6`, the ports table and the sentence "believed ... the wire `bl0` called w18081 is `mac13` and the wire `bl0` called w15522 is `mac8`" (and `ports.d/bl0.txt`, "drawn by no one ... follower"): the six tracks are drawn north of y 15000 (`busl`, piece `a6`) and the six identities are firm: the wire `bl0` called w18081 = `mac13`, the wire `bl0` called w17603 = c3, the wire `bl0` called w17126 = c4, the wire `bl0` called w16649 = c5, the wire `bl0` called w15999 = c6, the wire `bl0` called w15522 = `mac8` (aliases until the refresh renames them).
 - Piece `w5` and the pair's equations ("`rst` ... not followed", "its source lies north of the field"): the wire `busl` called x6906 is `rst` (`busl`, piece `xn`); the flag's equation is `bl0_w17610` = NOT(`bl0_w17440` OR `rst` OR (`bl0_w17337` AND `bl0_w17687`)), firm: the light pen flag is cleared by the unbuffered reset, NOR(`lpstb_b`, `res_b`).
 
 ## Corrections (coordinator, from the handoffs of `busl` run 15, 2026-11-21)

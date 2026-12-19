@@ -12,8 +12,8 @@ device of line Y at rail F's fifth ring (cell `larr_yhold`). Rail E is VSS. Most
 column (x 3900-4720) is `eof`'s. `larr` has no uncertain item.
 
 Left column (x 2400-2860): the input inverter of each of `mal`'s fourteen MA output stages (cell
-`larr_mainv`) and every stage's source line: `larr_mdat_m0` .. `m13` = NOT `cdp4_bus_s7` .. `cdp4_bus_s0`,
-`cdp3_g_c7` .. `cdp3_g_c2`, the compared line of row s#, firm. Line H is drawn in place in the two gaps
+`larr_mainv`) and every stage's source line: `larr_mdat_m0` .. `m13` = NOT `mac0` .. `mac7`,
+`mac8` .. `mac13`, the compared line of row s#, firm. Line H is drawn in place in the two gaps
 between the carry groups and below row s13. The carry out of each group and of the counter ends on a poly
 band that gates nothing. The loads of the two all-ones lines and the left column's two rails are drawn.
 
@@ -111,9 +111,9 @@ marked believed.
 
 Per row (net names carry the row tag):
 
-- `larr_x1` <- `larr_n3` through Pv2, gate Vm2 (`larr_vm2`). `larr_n3` is
+- `larr_x1` <- `larr_n3` through Pv2, gate Vm2 (`mac_cnt`). `larr_n3` is
   NOT (carry-in XOR Q), so this takes the incremented value.
-- `larr_x1` <- `larr_x2` through Pv3, gate Vm3 (`larr_vm3`).
+- `larr_x1` <- `larr_x2` through Pv3, gate Vm3 (`mac_ld`).
   `larr_x2` = NOT `larr_ld`: an inverter (pull-down Pv5 onto rail D, load on the VCC
   rail x 3823-3873) whose input `larr_ld` is a poly band (y 11553-11568) that arrives
   from the right. So this takes a value offered from the right: the output of the row's
@@ -123,11 +123,11 @@ Per row (net names carry the row tag):
 - `larr_n5` = NOR(`larr_x1`, Vm4). Load L5 on rail C, pull-downs Pv7 and Pv8 on the
   two sides of a rail D box. Vm4 is tied to VSS (below), so `larr_n5` = NOT `larr_x1`:
   the incremented value, or the value on `larr_ld`, in true sense.
-- `larr_y` <- `larr_n5` through the gate under Vm5 (`larr_vm5`). Y leaves to the right
+- `larr_y` <- `larr_n5` through the gate under Vm5 (`mac_ck_lo`). Y leaves to the right
   along y 11805-11824 (see Not done for where it goes).
-- `larr_g6` <- `larr_z` through the gate under Vm6 (`larr_vm6`): the write of the
+- `larr_g6` <- `eof_wstrap` (line Z) through the gate under Vm6 (`mac_ck_hi`): the write of the
   stored bit. Z arrives from the right along y 11913-11933.
-- `larr_g6` -> VSS through the device under the poly from the Vm1 pad (`larr_vm1`): a
+- `larr_g6` -> VSS through the device under the poly from the Vm1 pad (`mac_clr`): a
   clear of the bit.
 
 Believed function: Vm2 = count, Vm3 = load, each samples into X1; Vm5 and Vm6 then
@@ -337,9 +337,9 @@ x 2870) and y 11820-11845 (line H's west end, "Bit numbering" below).
 ### The source lines of m0-m4 (fifth run, 2026-12-19)
 
 **Traced: `larr_msrc_m#` is one net with `larr_h_s(#+1)` for # = 0..4**, the line H along the top of counter row
-s(#+1), which is the compared line of row s# (`cdp4_bus_s7` .. `cdp4_bus_s3`; H's own join under rail E is the
+s(#+1), which is the compared line of row s# (`mac0` .. `mac4`; H's own join under rail E is the
 old `?B`/`?D` of the cell `larr_top_n`, Ambiguities, "Line H under rail E", so the five equations
-`larr_mdat_m#` = NOT `cdp4_bus_s(7-#)` are marked; without the uncertain items the gate is line H's west part
+`larr_mdat_m#` = NOT `mac#` are marked; without the uncertain items the gate is line H's west part
 H1). No transistor; five contacts. Each line is a thin metal of the bundle from the stage's pad south to an end
 pad on a poly, and the poly from there to H1's west end.
 
@@ -413,7 +413,7 @@ inverted once here, latched by `ck_out` in `mal`'s cell.
 ### The source lines of m5, m7 and m8 (fifth run, second batch, 2026-12-19)
 
 **Traced: `larr_msrc_m5` is one net with `larr_h_s6`, `larr_msrc_m7` with `larr_h_s8`, `larr_msrc_m8` with
-`larr_h_s9`** (the compared lines of rows s5, s7 and s8: `cdp4_bus_s2`, `cdp4_bus_s0`, `cdp3_g_c7`; marked by
+`larr_h_s9`** (the compared lines of rows s5, s7 and s8: `mac5`, `mac7`, `mac8`; marked by
 line H's `?B`/`?D` under rail E, as m0-m4). Built as m0-m4; three contacts, no transistor.
 
 | Line | Pad | The metal | End pad | The poly |
@@ -440,8 +440,8 @@ of the row (`r5b_x2697.png`: the force line does not cross this row). Overlays: 
 
 ### The source line of m6 and gap 1's line H (sixth run, 2026-12-19)
 
-**Traced: `larr_msrc_m6` is one net with `cdp4_bus_s1`, the compared line of row s6** (`larr_h_s7`: line H of
-the boundary below s6, which here lies in gap 1; `larr_mdat_m6` = NOT `cdp4_bus_s1`, firm). Three contacts, two
+**Traced: `larr_msrc_m6` is one net with `mac6`, the compared line of row s6** (`larr_h_s7`: line H of
+the boundary below s6, which here lies in gap 1; `larr_mdat_m6` = NOT `mac6`, firm). Three contacts, two
 buried contacts, no transistor.
 
 - **The metal** runs from the pad (2458,12399) straight south on the track x 2458, 1,560 px, to an end pad
@@ -479,8 +479,8 @@ buried contacts, no transistor.
 
 ### The source line of m9 and gap 2's line H (sixth run)
 
-**Traced: `larr_msrc_m9` is one net with `cdp3_g_c6`, the compared line of row s9** (`larr_h_s10`, in gap 2;
-`larr_mdat_m9` = NOT `cdp3_g_c6`, firm). No contact: the line is poly from the inverter's gate to the buried
+**Traced: `larr_msrc_m9` is one net with `mac9`, the compared line of row s9** (`larr_h_s10`, in gap 2;
+`larr_mdat_m9` = NOT `mac9`, firm). No contact: the line is poly from the inverter's gate to the buried
 contact of line H.
 
 - The gate row's column (x 2520-2538) runs south from the inverter to a corner and turns east as a row
@@ -593,8 +593,8 @@ cell, so a grounded line (the first run's reading) would hold ten MA outputs con
 
 ### The source lines of m10-m13 and line H below row s13 (sixth run, second batch)
 
-**Traced: `larr_msrc_m10` .. `m13` are one net each with `cdp3_g_c5`, `c4`, `c3`, `c2`, the compared lines of
-rows s10-s13** (`larr_h_s11` .. `larr_h_s14`; `larr_mdat_m10` .. `m13` = NOT `cdp3_g_c5` .. `cdp3_g_c2`, firm).
+**Traced: `larr_msrc_m10` .. `m13` are one net each with `mac10`, `mac11`, `mac12`, `mac13`, the compared lines of
+rows s10-s13** (`larr_h_s11` .. `larr_h_s14`; `larr_mdat_m10` .. `m13` = NOT `mac10` .. `mac13`, firm).
 Each is poly all the way from the inverter's gate to H1 of a line H: no contact. The gate row's column
 (x 2520-2538) leaves each stage towards its line (m10 south; m11-m13, the flipped stages, north), turns east
 at a corner and crosses the left column as a row under the VSS and the VCC rail.
@@ -635,7 +635,7 @@ the strip (plain, blue 79-88) at y 18085-18094. Under rail E it measures as the 
 neutral, 111/94/106): the same buried contact. H3 (y 18102-18124) is poly from x 3355 to x 4109
 (`larr_hrow.py row 18114 3355 4110`; `tl5_tracks.py rows row 3340 4120 6 18092 18114 18136`), with no hole on
 its y under Vm1-Vm6, rails C and D (rail D ends at y 18130), the VCC rail or the metals at x 3958 and x 4038,
-and no branch; it reaches `eof`'s row (`eof`: `P 4096,18105:4166,18123`, `cdp3_g_c2`). Overlay
+and no branch; it reaches `eof`'s row (`eof`: `P 4096,18105:4166,18123`, `mac13`). Overlay
 `r6b_ov_below.png` (3.3x, two shots).
 
 **The carry band below s13.** The carry metal of row s13 (x 3064-3086) ends on a pad with a contact
@@ -742,7 +742,7 @@ the strap node.**
   believed a depletion device like Pq of `larr_lat` and the one under the VSS poly band of `larr_rl`:
   whether it is one is not visible). `eof_wstrap_s#` = NOT `eof_pdg_s#` = NOT NOT `larr_y_s#` (`eof`'s pieces
   `yi`, `pd`, `ol`), so Y, once written through the pass gate of Vm5, is kept by its own value twice inverted.
-- **`larr_z_s1` is `eof_wstrap_s1`** (one diffusion; `@alias eof_wstrap_s1 larr_z_s1`): what the pass gate of
+- **`larr_z_s1` (old name) is `eof_wstrap_s1`** (one diffusion; an `@alias` until the refresh of 2026-12-19): what the pass gate of
   Vm6 writes into the stored bit `larr_g6_s#` is line Y inverted twice, the same node the selector, the
   compared line and line H take the row's value from.
 
@@ -752,7 +752,7 @@ the strap node.**
 - **Y's leg.** From `eof_yi`'s block (D 3896,11770:3946,11824) the diffusion runs south under Vm6, x 3903-3921,
   to y 11892: the clean shot is tan (197-207/169-176/128-136) without a line from y 11816 to y 11888
   (`col:3912:11816:11946`). West of it field separates it from Z's box (open and greenish in the clean shot,
-  plain in chip 2, x 3888-3896: `row:11868:3860:3944`). It turns east as a band y 11879-11892 under `eof_ypd`'s
+  plain in chip 2, x 3888-3896: `row:11868:3860:3944`). It turns east as a band y 11879-11892 under `mac_clr_y`'s
   metal (x 3948-3966; tan x 3944-3972, `row:11886:3888:4004`) into an area in the open gap between that metal
   and rail F, x 3975-3993, y 11880-11921: down x 3984 no line crosses it from y 11882 to y 11916 (chip 2's metal
   shot 163-173/137-143/73-87, its stripped shot red over green by 10-21, the clean shot reddish), and field is
@@ -781,7 +781,7 @@ the strap node.**
   clean shot, plain in chip 2: `col:4084:11846:11904`); field lies between the block and the foot band
   (y 11934-11938 under the rail, grey-pink; two lines with a lighter sliver in the open).
 - **Z's neck and the foot band.** Z's band (`larr_lat`: D 3862,11913:3940,11933) runs on under the open gap
-  (chip 2's metal shot flat and plain x 3930-3938) to a neck x 3941-3952 under `eof_ypd`'s metal (tan
+  (chip 2's metal shot flat and plain x 3930-3938) to a neck x 3941-3952 under `mac_clr_y`'s metal (tan
   198-208/157-166/122-134, its east edge the curved line x 3952-3956, pink field beyond: `row:11923:3926:4000`),
   which runs south into the band along the foot of the row, y 11945-11958 (tan without a line down x 3946 from
   y 11920 to y 11956). The band runs east under rail F (tan 202/164/130 from x 3992 to x 4052 without a line: no
@@ -792,13 +792,13 @@ the strap node.**
   field between (y 11900-11910, 174-181/113-132/107-117 under the metal: `col:3952:11868:11966`).
 
 Extraction with the master (full, no `TRACE`): 2,535 nets, 5,388 transistors, 0 errors, 0 warnings (2,536 and
-5,387 before: one transistor more, and `larr_z_s1` is one net with `eof_wstrap_s1`). `eof_wstrap_s1` = NOT(`eof_pdg_s1`
-OR (`larr_vm1` AND `larr_vm6`)): the second term is the stored bit's clear transistor seen through the pass
+5,387 before: one transistor more, and `larr_z_s1` (old name) is one net with `eof_wstrap_s1`). `eof_wstrap_s1` = NOT(`eof_pdg_s1`
+OR (`mac_clr` AND `mac_ck_hi`)): the second term is the stored bit's clear transistor seen through the pass
 gate of Vm6, a path the extractor reports because Z is now the strap node.
 
 **The thirteen copies** (placed after the master's review, round 10; same run): `@inst larr_yhold` at the
 offsets of `eof`'s cells of the east column (`eof_ol`, `eof_pd`, `eof_yg`: dy -477, 477, 954, 1431, 1909, 2386
-with dx 0; 3079, 3557, 4034, 4684, 5162, 5639, 6116 with dx 1), and `@alias eof_wstrap_s# larr_z_s#` for each
+with dx 0; 3079, 3557, 4034, 4684, 5162, 5639, 6116 with dx 1), and an `@alias` of the old name of line Z (dropped by the refresh of 2026-12-19) for each
 row. What shows the rows are alike:
 
 - `tools/larr_yhold_rows.py bands|contact|gap|foot` (written for this; medians of the device's parts in each
@@ -825,9 +825,9 @@ row. What shows the rows are alike:
   two shots (`r8_s10.png`).
 
 Extraction with the copies (full): 2,522 nets, 5,401 transistors, 0 errors, 0 warnings: fourteen hold
-devices `larr_y_s#` <-> `eof_wstrap_s#`, gate `vss`, W/L 20/87, and thirteen nets fewer (each `larr_z_s#` is
+devices `larr_y_s#` <-> `eof_wstrap_s#`, gate `vss`, W/L 20/87, and thirteen nets fewer (each line Z is
 its row's `eof_wstrap_s#`). `tools/unsure.py --equations eof_wstrap_s`: FIRM in all fourteen rows,
-`eof_wstrap_s#` = NOT(`eof_pdg_s#` OR (`larr_vm1` AND `larr_vm6`)).
+`eof_wstrap_s#` = NOT(`eof_pdg_s#` OR (`mac_clr` AND `mac_ck_hi`)).
 
 ### The first runs' cells re-read (ninth run, 2026-12-19 13:02 +0000)
 
@@ -893,7 +893,7 @@ and before the review: both `connections identical`.
 `.venv/bin/python tools/undrawn.py 3900 10990 4780 18140 --cell 110 --near 15` shows the same in every row: x
 4230-4340 (rail H and field beside it) and x 4670-4780 (the VSS vertical and field); views with every trace
 outlined (`r9_s1_east_a.png`, `r9_s1_east_m.png`, `r9_top.png`, `r9_gap1_east.png`) show field and drawn rows
-only. `cdp3_g_c#`'s driver is `eof`'s cell `eof_pd` (the line is NOT `eof_pdg_s#`), drawn. (2) "A diffusion
+only. `mac8`..`mac13`'s driver is `eof`'s cell `eof_pd` (the line is NOT `eof_pdg_s#`), drawn. (2) "A diffusion
 band north of H3 east of rail E in each gap": it is the band of g6 of the row above (`larr_lat`'s
 `D 3398,11950:3828,11977` at rows s6, s9 and s13), drawn since the first run (`r9_gap2_band.png`).
 
@@ -914,7 +914,7 @@ row at x 4100: eleven copies of `larr_top_n`, and in place in gap 1, gap 2 and b
   X1` for each stretch gives the medians: chip 2 blue 38-68 (poly under 75, diffusion 85-95: trap 39), chip 1
   green 55-92 (poly under 95, diffusion 114-125), in all 14 x 12 readings.
 - `larr_h3.py row` (clean shot): poly's salmon under every metal in every copy (Vm1, rail C, Vm2, Vm3, rail D,
-  Vm4, Vm5, the VCC rail, Vm6, `eof_ypd`'s metal, rail F), with a few samples classed `D` by their red minus
+  Vm4, Vm5, the VCC rail, Vm6, `mac_clr_y`'s metal, rail F), with a few samples classed `D` by their red minus
   green (s13 under the VCC rail, the foot copy under rail C): single samples inside a salmon run.
 - `larr_h3.py edges`: under each of the eleven metals the row's two edge lines lie at y 11509-11513 and y
   11529-11532 in the clean shot (the median of each of the 154 stretches, eleven metals in fourteen copies;
@@ -1117,14 +1117,14 @@ traced.
 | `vss` rail E | metal x 3302-3356 | top: it is the lower end of the trunk x 3259-3310 that comes down through the upper section (step at y 10986-11000); bottom ends at contact 3330,18212 | in | ground of four gates per row, gate of the hold devices |
 | `vss` rail D | metal x 3648-3697 | top joins a wide band y 10935-10985; ends y 18130 | in | ground of the latch part |
 | `vcc` rail x 3823-3873 | metal | top end y 11041; bottom into the band y 18520 | in | loads of X2 |
-| `larr_vm1` | metal x 3428-3448 | bottom contact 3438,18342, line to the right | in | clear of the stored bit |
-| `larr_vm2` | metal x 3552-3575 | turns right at y 18430 | in | X1 <- incremented value |
-| `larr_vm3` | metal x 3599-3621 | turns right at y 18405 | in | X1 <- NOT ld |
-| `larr_vm5` | metal x 3771-3795 | bottom contact 3783,18166 | in | Y <- N5 |
-| `larr_vm6` | metal x 3903-3922 | bottom contact 3913,18207 | in | g6 <- Z |
+| `mac_clr` | metal x 3428-3448 | bottom contact 3438,18342, line to the right | in | clear of the stored bit |
+| `mac_cnt` | metal x 3552-3575 | turns right at y 18430 | in | X1 <- incremented value |
+| `mac_ld` | metal x 3599-3621 | turns right at y 18405 | in | X1 <- NOT ld |
+| `mac_ck_lo` | metal x 3771-3795 | bottom contact 3783,18166 | in | Y <- N5 |
+| `mac_ck_hi` | metal x 3903-3922 | bottom contact 3913,18207 | in | g6 <- Z |
 | `larr_ld_sN` | poly y 11553-11568 | 3965,11561 (master), goes on right | in | value to load. 2026-12-17: no longer a port, it is the output of the reload latch (cell `larr_rl`) |
 | `larr_y_sN` | diffusion y 11805-11824 | 3895,11815 (master), goes on right | out | new value, after Vm5 |
-| `larr_z_sN` | diffusion y 11913-11933 | 3940,11923 (master), goes on right and turns down at x 3950-3972 | in | value written to the bit |
+| `eof_wstrap_sN` (line Z) | diffusion y 11913-11933 | 3940,11923 (master), goes on right and turns down at x 3950-3972 | in | value written to the bit |
 | `larr_cin_s0` | poly | 2897,10945 going up | in | carry into bit 0 |
 | `larr_cin_s7` | poly y 14566 | 2850,14566 | in, from the left column | carry into group 1 |
 | `larr_l0_g1` = `larr_cin_s10` | diffusion | 2850,14524 going left | pulled low in the rows; pull-up elsewhere | all-ones of group 1 and carry into group 2 |
@@ -1155,14 +1155,14 @@ Fourth run (in `ports.d/larr.txt`):
 | `larr_msrc_m3` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s4` |
 | `larr_msrc_m4` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s5` |
 | `larr_msrc_m5` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s6` |
-| `larr_msrc_m6` | metal | - | - | 2026-12-19 (sixth run): no longer a port; drawn to gap 1's line H, and the net is `cdp4_bus_s1` (`larr_h_s7`) |
+| `larr_msrc_m6` | metal | - | - | 2026-12-19 (sixth run): no longer a port; drawn to gap 1's line H, and the net is `mac6` (`larr_h_s7`) |
 | `larr_msrc_m7` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s8` |
 | `larr_msrc_m8` | metal | - | - | 2026-12-19 (fifth run): no longer a port; the metal is drawn to its end pad and the net is `larr_h_s9` |
-| `larr_msrc_m9` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to gap 2's line H, and the net is `cdp3_g_c6` (`larr_h_s10`) |
-| `larr_msrc_m10` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to line H, and the net is `cdp3_g_c5` (`larr_h_s11`) |
-| `larr_msrc_m11` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to line H, and the net is `cdp3_g_c4` (`larr_h_s12`) |
-| `larr_msrc_m12` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to line H, and the net is `cdp3_g_c3` (`larr_h_s13`) |
-| `larr_msrc_m13` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to line H, and the net is `cdp3_g_c2` (`larr_h_s14`) |
+| `larr_msrc_m9` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to gap 2's line H, and the net is `mac9` (`larr_h_s10`) |
+| `larr_msrc_m10` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to line H, and the net is `mac10` (`larr_h_s11`) |
+| `larr_msrc_m11` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to line H, and the net is `mac11` (`larr_h_s12`) |
+| `larr_msrc_m12` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to line H, and the net is `mac12` (`larr_h_s13`) |
+| `larr_msrc_m13` | poly | - | - | 2026-12-19 (sixth run): no longer a port; drawn to line H, and the net is `mac13` (`larr_h_s14`) |
 
 ## Ambiguities
 
@@ -1766,7 +1766,7 @@ rails (ninth and tenth runs), R66 and R71 for `larr_bit` and `larr_lat` (ninth r
   ends at x about 2926), because the cell is shared with the rows that have the contact.
 - Records: `ports.d/larr.txt` holds the third to sixth runs' ports; the first runs' Ports table is not in it.
   Nothing is open behind that: the six Vm lines are drawn on from their feet by `bl1` under the same names
-  (`larr_vm1` = NOT `rst_n`, `larr_vm3` = NOT `larr_vm2`, ...), the rails are supplies, and `tools/openports.py
+  (`mac_clr` = NOT `rst_n`, `mac_ld` = NOT `mac_cnt`, ...), the rails are supplies, and `tools/openports.py
   --prefix larr` lists no open end.
 
 Not work (looked at in the seventh, ninth and tenth runs, views `cache/scratch/larr/r7_*.png`, `r9_*.png`,
@@ -1829,9 +1829,9 @@ Readings, master coordinates:
   east of x 3900):
   - eight **diffusion** rows at y 11338, 11815, 12291, 12768, 13247, 13725, 14202, 14894 carrying
     `cdp3_hw_c7` .. `cdp3_hw_c0` (NOT q1 of `cdp3`'s register row H, bit by bit; driven in `cdp3`);
-  - seven **poly** rows at y 11488, 11922, 12442, 12984, 13397, 13874, 14351 carrying `cdp4_bus_s7` ..
-    `cdp4_bus_s1` (each is also `cdp4`'s row C latch input of that slice; which end drives is not known);
-    an eighth, y 15042 with its east end pad (5365,15042), carries `cdp4_bus_s0` once the last 45 px of
+  - seven **poly** rows at y 11488, 11922, 12442, 12984, 13397, 13874, 14351 carrying `mac0` ..
+    `mac6` (each is also `cdp4`'s row C latch input of that slice; which end drives is not known);
+    an eighth, y 15042 with its east end pad (5365,15042), carries `mac7` once the last 45 px of
     its track are drawn (south of `busl`'s region).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, `bl0`)
@@ -1865,21 +1865,20 @@ Readings, master coordinates:
   node, and the strap ends in the south on a second contact (4118,11928). The two wide polys x 4052-4098 and
   the gate under the strap are one poly, the gate of two pull-downs; the inner box is the tip of the compared
   line's diffusion. "Believed: an inverter of Y on rail F" is traced; Y's diffusion is wider at the top (x
-  3896-3956, y 11770-11824) and carries a second transistor (a pull-down gated by `eof_ypd`).
+  3896-3956, y 11770-11824) and carries a second transistor (a pull-down gated by `mac_clr_y`).
 - Rails: rail G (x 4172-4218) is `vcc` (one metal with `ur`'s `vcc` metal x 4128-4172); rail F is `vss` (one
   metal with `ur`'s `vss` metal).
 - The list of vertical metals, "a line 4336-4357", and the thin metal x 4510-4527: `eof_gb` and `eof_ga`, the
   selector's two select lines, each one metal from a free end at y 11046-11048 to the array's foot.
 - Ports and `trace/larr.txt`'s comment ("H3 ... drawn to x 4100, seen to x 4277, goes on right ... its source
   is in the cells at x > 4250"): H3 ends on the column's foot at x 4152; what was seen to x 4277 is the
-  selector's band beyond the column. **Line H is the compared line of the row above** (`cdp4_bus_s#` /
-  `cdp3_g_c#`, eleven rows firm; AMB-054); it is driven in the east cell (the load and pull-down above) and
+  selector's band beyond the column. **Line H is the compared line of the row above** (`mac#`, eleven rows firm; AMB-054); it is driven in the east cell (the load and pull-down above) and
   read by the selector.
 - Ambiguities, "Line H under rail E", candidate (b) (a contact from rail E ties H to VSS; "the more likely"):
   with these joins (b) would ground eleven of the fourteen lines that `cdp4` compares with R14 and R15, so
   (a), H a signal, is the reading to keep. Nothing was read under rail E.
 - "The metal segment ... ends at y 11738 of the next row without a visible contact" / "its metal is a segment
-  x 3949-3966 that runs down across the row boundary": one metal through all fourteen rows, `eof_ypd`, from a
+  x 3949-3966 that runs down across the row boundary": one metal through all fourteen rows, `mac_clr_y`, from a
   free end (3957,11047) to a pad (3957,18255) below the array. It passes over Z's band at (3958,11955) without
   contact in every row.
 - `trace/larr.txt`, the comment on Vm6 ("Ends on a contact at 3913,18207 (not followed)"): seen in passing by
@@ -1915,7 +1914,7 @@ Readings, master coordinates:
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
 - Ports, "Believed function: Vm2 = count, Vm3 = load", and "the phase relation of Vm2/Vm3 against Vm5/Vm6 [is] open": traced (`bl1`, 2026-12-17, firm).
-  `larr_vm1` (clear) = NOT `rst_n`, `larr_vm2` (count) = `rst_lat`'s sense four inverters late, `larr_vm3` (load) = NOT `larr_vm2`; Vm5 and Vm6 are two
+  `mac_clr` (clear) = NOT `rst_n`, `mac_cnt` (count) = `rst_lat`'s sense four inverters late, `mac_ld` (load) = NOT `mac_cnt`; Vm5 and Vm6 are two
   non-overlapping phases of `ck_out`.
 - The VCC rail x 3823-3873 ends at y 18348 (it had been drawn to y 18525, across Vm2 and Vm3; fa34763e), turns east (plate y 18296-18348) and reaches the
   band at the core's foot on x 3931-4004. That band (y 18518-18733) is VCC; the one below it (y 18773-18826) is VSS (`padring` run 4).

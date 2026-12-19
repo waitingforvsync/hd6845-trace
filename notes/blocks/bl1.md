@@ -8,7 +8,7 @@ the left array (3400-4640 x 18100-18510).
 
 **Done** (Matt Godbolt, run 1 on Claude Fable 5.2, 2026-12-17). 42 transistors, 24 nets, no uncertain
 item. The region is one gate column between two rails, and it makes **the control lines of the memory
-address counter** (`larr`'s vertical lines Vm1, Vm2, Vm3, Vm5, Vm6, and `eof`'s `eof_ypd`), none of which
+address counter** (`larr`'s vertical lines Vm1, Vm2, Vm3, Vm5, Vm6, and `eof`'s `mac_clr_y`), none of which
 had a driver before. Nothing in the region is left undrawn.
 
 ## Inventory
@@ -19,18 +19,18 @@ VSS rail x 6012-6064 (from `bl0`, ends at y 18115; x 5952-6064 beside the driver
 | Unit | y | What |
 |---|---|---|
 | cap1 | 15896-15976 | diffusion x 5787-6216, one contact (5823,15955): capacitance on D's output |
-| A | 16005-16140 | `larr_vm1` = NOT `rst_n` |
-| B | 16165-16350 | `larr_vm2` = NOT `bl1_w16628` |
-| C | 16382-16567 | `larr_vm3` = NOT `larr_vm2` (B's build, 217 px south) |
+| A | 16005-16140 | `mac_clr` = NOT `rst_n` |
+| B | 16165-16350 | `mac_cnt` = NOT `bl1_w16628` |
+| C | 16382-16567 | `mac_ld` = NOT `mac_cnt` (B's build, 217 px south) |
 | cap2 | 16397-16605 | diffusion x 5570-5737, one contact (5669,16543): capacitance on E's output |
 | D | 16604-16732 | `bl1_w16628` = NOT `bl1_w16670`, a weak inverter (load 31/93) |
 | E | 16734-16862 | `bl1_w16670` = NOT `eof_w16213` (D's build, 130 px south) |
-| F | 16852-16962 | `eof_ypd` = NOT `rst_n` (A's build, 824 px south; VSS shared with E) |
-| driver 1 | 17062-17592 | `larr_vm5`: gates g1-g5, a pull-up |
-| driver 2 | 17612-18091 | `larr_vm6`: gates g6-g9, a pull-up; near the mirror image of driver 1 |
+| F | 16852-16962 | `mac_clr_y` = NOT `rst_n` (A's build, 824 px south; VSS shared with E) |
+| driver 1 | 17062-17592 | `mac_ck_lo`: gates g1-g5, a pull-up |
+| driver 2 | 17612-18091 | `mac_ck_hi`: gates g6-g9, a pull-up; near the mirror image of driver 1 |
 | CK1, CK2 | 18600-18890, x 5950-6215 | `ck_out` through two inverters |
-| P1, P2 | 18600-18890, x 4770-5275 | `larr_vm6` and `larr_vm5`, each through two inverters |
-| cap3, cap4 | 17280-17326, 17670-17716, x 4853-5001 | MOS capacitors on `larr_vm5` and `larr_vm6` (the build of `eof`'s `cap18`) |
+| P1, P2 | 18600-18890, x 4770-5275 | `mac_ck_hi` and `mac_ck_lo`, each through two inverters |
+| cap3, cap4 | 17280-17326, 17670-17716, x 4853-5001 | MOS capacitors on `mac_ck_lo` and `mac_ck_hi` (the build of `eof`'s `cap18`) |
 
 ## Logic
 
@@ -38,36 +38,36 @@ All of it is traced and extracted; nothing rests on an uncertain item of this pa
 
 ### The three level lines (units A-F)
 
-- `larr_vm1` = NOT `rst_n` and `eof_ypd` = NOT `rst_n`: in `rst`'s sense, high during reset. Vm1 clears
-  the stored bit of every row of the memory address counter, `eof_ypd` holds every row's line Y at `vss`:
+- `mac_clr` = NOT `rst_n` and `mac_clr_y` = NOT `rst_n`: in `rst`'s sense, high during reset. Vm1 clears
+  the stored bit of every row of the memory address counter, `mac_clr_y` holds every row's line Y at `vss`:
   **the reset clears the memory address counter**.
 - `bl1_w16670` = NOT `eof_w16213` = `rst_lat` in its own sense (`eof_w16213` = NOT `rst_lat`);
-  `bl1_w16628` = NOT `bl1_w16670`; `larr_vm2` = NOT `bl1_w16628`; `larr_vm3` = NOT `larr_vm2`. So
-  **`larr_vm2` (take the incremented value) is `rst_lat` delayed and `larr_vm3` (take the loaded value) is
+  `bl1_w16628` = NOT `bl1_w16670`; `mac_cnt` = NOT `bl1_w16628`; `mac_ld` = NOT `mac_cnt`. So
+  **`mac_cnt` (take the incremented value) is `rst_lat` delayed and `mac_ld` (take the loaded value) is
   its inverse**: the counter is loaded, not stepped, while `rst_lat` is low. `rst_lat` = NOT NOR(`rst_a`,
   `h_eq_r0_q_n`), so that is the time of the latched R0 match, outside reset (the polarity of
   `h_eq_r0_q_n` is `bd1`'s).
 - D and E have loads of 31/93 and each output carries a diffusion of about 34,000 px2: believed a
-  deliberate delay, which holds `larr_vm2` and `larr_vm3` past the clock edge that moves `rst_lat`.
+  deliberate delay, which holds `mac_cnt` and `mac_ld` past the clock edge that moves `rst_lat`.
 
 ### The two-phase driver
 
 With `ck_out_buf` = `ck_out` through CK1, CK2 (`bl1_ck_n` = NOT `ck_out`, `ck_out_buf` = NOT `bl1_ck_n`),
-`bl1_vm5_dly` = `larr_vm5` through P2 and `bl1_vm6_dly` = `larr_vm6` through P1:
+`mac_ck_lo_dly` = `mac_ck_lo` through P2 and `mac_ck_hi_dly` = `mac_ck_hi` through P1:
 
-- `bl1_w17430` = NOR(`bl1_vm6_dly`, `ck_out_buf`) (g3, g4); `bl1_w17582` = NOT `ck_out_buf` (g5);
-  `bl1_w17700` = NOR(`bl1_vm5_dly`, `bl1_w17582`) (g7, g6).
-- `larr_vm5`: pulled to `vcc` while `bl1_w17430` is high, to `vss` by g1 (`ck_out_buf`) or g2
-  (`bl1_vm6_dly`). So **`larr_vm5` = NOT `ck_out_buf` AND NOT `bl1_vm6_dly`**.
-- `larr_vm6`: pulled to `vcc` while `bl1_w17700` is high, to `vss` by g8 (`bl1_vm5_dly`) or g9
-  (`bl1_w17582`). So **`larr_vm6` = `ck_out_buf` AND NOT `bl1_vm5_dly`**.
+- `bl1_w17430` = NOR(`mac_ck_hi_dly`, `ck_out_buf`) (g3, g4); `bl1_w17582` = NOT `ck_out_buf` (g5);
+  `bl1_w17700` = NOR(`mac_ck_lo_dly`, `bl1_w17582`) (g7, g6).
+- `mac_ck_lo`: pulled to `vcc` while `bl1_w17430` is high, to `vss` by g1 (`ck_out_buf`) or g2
+  (`mac_ck_hi_dly`). So **`mac_ck_lo` = NOT `ck_out_buf` AND NOT `mac_ck_hi_dly`**.
+- `mac_ck_hi`: pulled to `vcc` while `bl1_w17700` is high, to `vss` by g8 (`mac_ck_lo_dly`) or g9
+  (`bl1_w17582`). So **`mac_ck_hi` = `ck_out_buf` AND NOT `mac_ck_lo_dly`**.
 
 The extractor lists the outputs' transistors under "not part of a static gate" because the pull-ups are
 driven gates and not loads; the two equations are read from them. **It is a two-phase clock generator
 whose phases do not overlap**: each output holds the other off until it has fallen, through two inverters.
-`larr_vm5` moves the new value to Y in the half of the cycle in which `ck_out` is low, `larr_vm6` writes
+`mac_ck_lo` moves the new value to Y in the half of the cycle in which `ck_out` is low, `mac_ck_hi` writes
 the stored bit while it is high. So the memory address counter is clocked by `ck_out`, every character, with no
-other condition on the clock: what it does is decided by `larr_vm2` / `larr_vm3` and the carry.
+other condition on the clock: what it does is decided by `mac_cnt` / `mac_ld` and the carry.
 
 - Each pull-up is two transistors on the same three nets: an island of field (5742-5771, 17081-17141;
   18011-18072) cuts the diffusion under its gate, which is 37 px long west of it and 24-26 east of it.
@@ -85,14 +85,14 @@ other condition on the clock: what it does is decided by `larr_vm2` / `larr_vm3`
 | D to B | pad (5910,16628), metal x 5910 north to B's gate pad (5910,16239), west, x 5823 north to a pad (5823,16153), poly under A's two metals to a pad (5823,16022), metal to cap1's contact |
 | E to D | box (5956-5984, 16747-16775), poly x 5936 north onto D's gate row y 16671, west to a pad (5669,16671), metal to cap2's contact |
 | B to C | pad (5867,16282), metal x 5867 south over C's gate pad (5866,16456), on as the output |
-| `larr_vm1` (A) | pad (5909,16108), x 5780, y 16806, x 5492, y 17651, x 5366, pad (5367,18039), poly under the rows to (5367,18343), row y 18343 west: hops (5065-4867), (4520-4348), and (4090-3438) onto Vm1's foot |
-| `larr_vm3` (C) | pad (5823,16499), y 16852, x 5536, y 17694, x 5409, pads (5410,18082), (5410,18385), row y 18386: hops (5108-4911), (4565-4392), (4043-3848), metal y 18388 onto Vm3 |
-| `larr_vm2` (B) | y 16890, x 5582, y 17738, x 5451, pads (5452,18039), (5452,18343), metal to the row y 18430: hops (5065-4867), (4520-4348), (4086-3890), metal y 18432 onto Vm2 |
-| `eof_ypd` (F) | pad (5866,16932), x 5625, y 17781, x 5498, pads (5499,18082), (5499,18385), row y 18473: hops (5108-4911), (4565-4392), pad (4132,18473), poly x 4132 north and y 18254 west to `eof`'s foot pad (3957,18255) |
-| `larr_vm5` | contact (6104,17176), metal x 6102, y 18192, a step to y 18172: hops (5065-4867), (4563-3783) onto Vm5's foot. At (4867,18168) a metal north to a pad (4780,17368): cap3. At (4694,18169) a poly x 4696 south under the rows and both bands to a pad (4695,18927), metal y 18930, pad (5087,18927): P2's input |
-| `larr_vm6` | contact (6150,17977), metal x 6150, y 18236, a step to y 18214: hops (5108-4911), (4607-3915) onto Vm6's foot. At (4911,18212) a metal north to a pad (4910,17778): cap4. At (4737,18212) a poly x 4741 south to P1's gate by y 18952 |
-| `bl1_vm6_dly` | P1's box (4985-5013, 18856-18889), pad (5000,18971), metal y 18972, x 5283, y 18908, pad (5783,18908), poly x 5783 north, pad (5781,18147), metal x 5823 with a jog to x 5780 (y 17680-17790), pad (5821,17414): g3, g2 |
-| `bl1_vm5_dly` | P2's box (5246-5274, 18856-18889), poly y 18929, pad (5345,18862), metal y 18863, pad (5869,18862), poly x 5869 north, pad (5867,18147), metal x 5868, pad (5826,17738): g7, g8 |
+| `mac_clr` (A) | pad (5909,16108), x 5780, y 16806, x 5492, y 17651, x 5366, pad (5367,18039), poly under the rows to (5367,18343), row y 18343 west: hops (5065-4867), (4520-4348), and (4090-3438) onto Vm1's foot |
+| `mac_ld` (C) | pad (5823,16499), y 16852, x 5536, y 17694, x 5409, pads (5410,18082), (5410,18385), row y 18386: hops (5108-4911), (4565-4392), (4043-3848), metal y 18388 onto Vm3 |
+| `mac_cnt` (B) | y 16890, x 5582, y 17738, x 5451, pads (5452,18039), (5452,18343), metal to the row y 18430: hops (5065-4867), (4520-4348), (4086-3890), metal y 18432 onto Vm2 |
+| `mac_clr_y` (F) | pad (5866,16932), x 5625, y 17781, x 5498, pads (5499,18082), (5499,18385), row y 18473: hops (5108-4911), (4565-4392), pad (4132,18473), poly x 4132 north and y 18254 west to `eof`'s foot pad (3957,18255) |
+| `mac_ck_lo` | contact (6104,17176), metal x 6102, y 18192, a step to y 18172: hops (5065-4867), (4563-3783) onto Vm5's foot. At (4867,18168) a metal north to a pad (4780,17368): cap3. At (4694,18169) a poly x 4696 south under the rows and both bands to a pad (4695,18927), metal y 18930, pad (5087,18927): P2's input |
+| `mac_ck_hi` | contact (6150,17977), metal x 6150, y 18236, a step to y 18214: hops (5108-4911), (4607-3915) onto Vm6's foot. At (4911,18212) a metal north to a pad (4910,17778): cap4. At (4737,18212) a poly x 4741 south to P1's gate by y 18952 |
+| `mac_ck_hi_dly` | P1's box (4985-5013, 18856-18889), pad (5000,18971), metal y 18972, x 5283, y 18908, pad (5783,18908), poly x 5783 north, pad (5781,18147), metal x 5823 with a jog to x 5780 (y 17680-17790), pad (5821,17414): g3, g2 |
+| `mac_ck_lo_dly` | P2's box (5246-5274, 18856-18889), poly y 18929, pad (5345,18862), metal y 18863, pad (5869,18862), poly x 5869 north, pad (5867,18147), metal x 5868, pad (5826,17738): g7, g8 |
 | `ck_out_buf` | CK2's tie box (5963-5987, 18719-18751), poly x 5958 north, pad (5955,18147), metal x 5908, pad (5905,17545): g5, g4, and by the poly column x 5498-5516 g1 |
 
 No wire has a contact with a metal or poly it crosses other than those in the table.
@@ -110,9 +110,9 @@ None open: every line ends on another package's drawn net inside the region.
 | `rst_n` | P | (5735,15800) | `bl0` |
 | `eof_w16213` | P | (6008,16800) | `regs` |
 | `ck_out` | P | (6151,18948) | `trunks`' tap |
-| `larr_vm1`, `larr_vm2`, `larr_vm3` | M | (3438,18343), (3563,18432), (3610,18388) | `larr` |
-| `larr_vm5`, `larr_vm6` | M | (3783,18168), (3913,18213) | `larr` |
-| `eof_ypd` | P | (3996,18254) | `eof` |
+| `mac_clr`, `mac_cnt`, `mac_ld` | M | (3438,18343), (3563,18432), (3610,18388) | `larr` |
+| `mac_ck_lo`, `mac_ck_hi` | M | (3783,18168), (3913,18213) | `larr` |
+| `mac_clr_y` | P | (3996,18254) | `eof` |
 
 ## Ambiguities
 
@@ -128,7 +128,7 @@ None open: every line ends on another package's drawn net inside the region.
 Two fresh Claude Fable 5.2 agents, started together on commit 40b586d7; 38 and 33 images in
 `cache/scratch/bl1/review-1/` and `review-2/`.
 
-**First half** (units A-F, the two large diffusions, the lines `larr_vm1`, `larr_vm2`, `larr_vm3`, `eof_ypd`, and
+**First half** (units A-F, the two large diffusions, the lines `mac_clr`, `mac_cnt`, `mac_ld`, `mac_clr_y`, and
 the foot of `larr`'s VCC rail). Told to suspect: which line lands on which of `larr`'s metals, every hop pad, the
 plate and stem, the gates of B and C that turn under the load, the ties, the ends of D's and E's gate rows, a gate
 or second contact on the large diffusions, the hop (5823,16022-16153). Two findings, geometry only, both confirmed
@@ -142,7 +142,7 @@ Found correct: all six units' ties (A, B, F at 4x, D and E at 4.2x, C at 2.7x), 
 each, no gate), the `rst_n` route, the four lines and their landings, the plate and stem (4x); nothing undrawn in
 x 5480-6260, y 15850-17060. Read at less than 4x: the hop pads (2.1-3x, in four shots).
 
-**Second half** (the driver, CK1, CK2, P1, P2, cap3, cap4, `larr_vm5`, `larr_vm6`). Told to suspect: which output
+**Second half** (the driver, CK1, CK2, P1, P2, cap3, cap4, `mac_ck_lo`, `mac_ck_hi`). Told to suspect: which output
 goes to which feedback pair and back, the crossing of x 4696 with y 18212, the field islands, g1-g9, the jog, CK2's
 second box, the link x 6069-6088. No findings. Found correct: all of the claims; the islands at 5.5x in four shots
 (red minus green -9 to 12 inside, 15-22 on the diffusion beside); the three tie boxes at 4x; the feedback taps at

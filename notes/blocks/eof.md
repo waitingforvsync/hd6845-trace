@@ -1250,10 +1250,10 @@ diffusion line that enters the row from the east and one from the poly band alon
   array and east under the VSS metal: drawn from x 4420 to x 4700.
 - **Seen, not drawn (believed)**: in row s1 the diffusion line is `busl`'s `cdp3_hw_c6` (its end at
   (4780,11815); the 80 px between are seen whole on `r40_i1.png` and by `tools/px.py row 11816`) and the
-  band is `busl`'s `cdp4_bus_s6` (its row end (4780,11922); the poly jogs south at x 4703-4723 onto the
+  band is `busl`'s `mac1` (its row end (4780,11922); the poly jogs south at x 4703-4723 onto the
   band: `tools/px.py col 4712`). If the other rows are alike, the strap's node takes **R13's bit** (rows
   s0-s7; `bl0`'s lines in s8-s13) through the upper transistor and is joined to **the row's compared line**
-  (`cdp4_bus_s#` / `cdp3_g_c#`, the line that R15 / R14 is compared with and that `cdp4` latches) through
+  (`mac#`, the line that R15 / R14 is compared with and that `cdp4` latches) through
   the lower one. The joins differ row by row (`busl`'s rows arrive at x 4780 between 68 px north and 40 px
   south of the bands) and are the next piece.
 - **Ambiguity 156 after this run**: the box under the strap's south contact has no supply contact and no
@@ -1384,11 +1384,11 @@ inputs are joined to the bus field's row ends**, so what the selector chooses be
   outputs of `cdp3`'s register row H, which is R13 by its write strobe); of rows s8-s13 it is `cdp3_cw_c7`,
   `cdp3_cw_c6`, `cdp3_cw_c5`, `cdp3_cw_c4`, `cdp3_cw_c3`, `cdp3_cw_c2` (the six through lines of the
   left-centre strip; their sources are not followed: believed R12's bits). The band of rows s0-s7 is
-  `cdp4_bus_s7` .. `cdp4_bus_s0` (the eight lines compared with R15 and latched by `cdp4`'s row C), of
-  rows s8-s13 `cdp3_g_c7` .. `cdp3_g_c2` (the six lines compared with R14 and latched by `cdp4`'s row D).
+  `mac0` .. `mac7` (the eight lines compared with R15 and latched by `cdp4`'s row C), of
+  rows s8-s13 `mac8` .. `mac13` (the six lines compared with R14 and latched by `cdp4`'s row D).
 - **So** (extracted; the selects marked for run 42's ties): in row s# the strap's node `eof_strap_s#` is
   joined to R13's inverted bit (s0-s7) or the line `lc3_e#` (s8-s13) while `rcs_mv` is LOW, and to the
-  row's compared line (`cdp4_bus_s#` / `cdp3_g_c#`) while `rcs_mv` is HIGH. Believed, not traced: the
+  row's compared line (`mac#`) while `rcs_mv` is HIGH. Believed, not traced: the
   compared lines are the memory address MA0-MA13 as the rows hold it, and the lines `lc3_e#` R12's bits.
 - **Review round 51** (a full review, 21 images): no findings on the trace. One note on the evidence
   (`tools/eof_rowx.py` printed the clean shot under the tracks at 19 of the 38 crossings only): the tool
@@ -1414,10 +1414,10 @@ is the compared line of the row above.
   to **a poly column x 4152-4164** that stands in the open gap west of rail G. At the column's foot
   (y 12006) a poly row y 11990-12006 leaves west: `larr`'s H3, drawn by `larr` from x 3345 to x 4100
   in the eleven rows s1-s6, s8, s9, s11-s13.
-- **The joins** (firm: `tools/unsure.py` lists none of the nets): `cdp4_bus_s7` = `larr_h_s1`,
-  `cdp4_bus_s6` = `larr_h_s2`, `cdp4_bus_s5` = `larr_h_s3`, `cdp4_bus_s4` = `larr_h_s4`, `cdp4_bus_s3` =
-  `larr_h_s5`, `cdp4_bus_s2` = `larr_h_s6`, `cdp4_bus_s0` = `larr_h_s8`, `cdp3_g_c7` = `larr_h_s9`,
-  `cdp3_g_c5` = `larr_h_s11`, `cdp3_g_c4` = `larr_h_s12`, `cdp3_g_c3` = `larr_h_s13`.
+- **The joins** (firm: `tools/unsure.py` lists none of the nets): `mac0` = `larr_h_s1`,
+  `mac1` = `larr_h_s2`, `mac2` = `larr_h_s3`, `mac3` = `larr_h_s4`, `mac4` =
+  `larr_h_s5`, `mac5` = `larr_h_s6`, `mac7` = `larr_h_s8`, `mac8` = `larr_h_s9`,
+  `mac10` = `larr_h_s11`, `mac11` = `larr_h_s12`, `mac12` = `larr_h_s13`.
 - **Not joined, ports**: in rows s6, s9 and s13 (the last row of each carry group) the same row leaves
   the column's foot west into gap 1, gap 2 and the channel below the array, where `larr` draws nothing
   (ports at x 4095; in gap 1 a poly row at that level is seen as far as x 3100). The column itself
@@ -1451,7 +1451,7 @@ and rail G, which is `vcc`; the compared line is the lower unit's node.
   onto a tab of the west diffusion: the gate is tied to the west side, so each is a depletion load from
   `vcc` to its west node. The supply diffusion is one strip per row with one contact on rail G.
 - **The lower unit**: its poly goes on south from the buried contact as the column of piece `hj`
-  (y 11854-12006). So the compared line of the row (`cdp4_bus_s7` .. `s0`, `cdp3_g_c7` .. `c2`) is
+  (y 11854-12006). So the compared line of the row (`mac0` .. `mac7`, `mac8` .. `mac13`) is
   pulled up by this load. **The column does not run on north**: the upper unit's poly ends on its own
   buried contact, with field between it and the lower plate (the "390 px column" of run 44 is two
   polys).
@@ -1490,7 +1490,7 @@ one gate poly, so each row has two inverters of one line.**
   lower node's diffusion. Under it two channels, with a notch of field between them: the upper
   between the strap's node and ground (W/L 105/28 as drawn), the lower between the compared line's
   node and ground (193/25).
-- **So `eof_wstrap_s#` = NOT `eof_pdg_s#` and the compared line (`cdp4_bus_s7` .. `s0`, `cdp3_g_c7` ..
+- **So `eof_wstrap_s#` = NOT `eof_pdg_s#` and the compared line (`mac0` .. `mac7`, `mac8` ..
   `c2`) = NOT `eof_pdg_s#`** (both firm: `tools/unsure.py --equations`). The compared line of each row
   is driven here, by an inverter with a strong pull-down, and a twin inverter drives the strap.
 - **Rail F is `vss`**: the metal x 3998-4045 is one metal with `ur`'s `vss` metal x 3889-3937, by a
@@ -1529,7 +1529,7 @@ transistors, no uncertain item): **the gate poly of the two pull-downs has its d
   x 3949-3966, an arm along the band, an arm under rail F), with rail F's diffusion (`vss`) outside
   the L: one pull-down, W/L 110/22 as drawn.
 - **So `eof_pdg_s#` = NOT `larr_y_s#`** (firm: `tools/unsure.py --equations eof_pdg_s`, all
-  fourteen), and with piece `pd` the compared line (`cdp4_bus_s7` .. `s0`, `cdp3_g_c7` .. `c2`) and
+  fourteen), and with piece `pd` the compared line (`mac0` .. `mac7`, `mac8` .. `mac13`) and
   the strap's node `eof_wstrap_s#` are both `larr_y_s#` inverted twice: what the comparators, the
   selector of piece `mx1` and line H see of a row is its line Y, the node behind `larr`'s pass gate
   under Vm5 (`larr_y_s#` <- `larr_n5_s#`).
@@ -1555,7 +1555,7 @@ transistors before: no new net, 28 transistors). The package by itself: 1,199 ne
 
 Run 48 (Tom Seddon's session, Claude Fable 5.2; 2026-11-21 19:24 +0000 on). One piece, `yg` (14
 transistors, no uncertain item): **line Y has a second transistor in every row, a pull-down to `vss`,
-and the fourteen gates are one line, `eof_ypd`.**
+and the fourteen gates are one line, `mac_clr_y`.**
 
 - **Traced** (piece `yg`; x 3940-4008, y 11736-11870 in the master row s1; the cell `eof_yg`, fourteen
   copies; and the line, x 3948-3966 from y 11047 to y 18272; `larr`'s east cell west of rail F,
@@ -1569,10 +1569,10 @@ and the fourteen gates are one line, `eof_ypd`.**
   band that rail F hangs from, has no branch and no contact but the fourteen pads, and ends on a
   fifteenth pad (3957,18255) below the array, whose poly row leaves east (port (3996, 18247-18263);
   seen to run on to about x 4138 along the north side of a wide metal; not followed).
-- **So in all fourteen rows at once `larr_y_s#` is pulled to `vss` while `eof_ypd` is high.** Y is the
-  node behind `larr`'s pass gate under Vm5 and the input of piece `yi`'s inverter, so while `eof_ypd`
+- **So in all fourteen rows at once `larr_y_s#` is pulled to `vss` while `mac_clr_y` is high.** Y is the
+  node behind `larr`'s pass gate under Vm5 and the input of piece `yi`'s inverter, so while `mac_clr_y`
   is high every compared line and every strap node (Y inverted twice) is low: all fourteen bits of
-  what the comparators, the selector and line H see are 0. What drives `eof_ypd` is open.
+  what the comparators, the selector and line H see are 0. What drives `mac_clr_y` is open.
 - **All fourteen rows are alike** (`tools/eof_ygrows.py`, written for this piece; montages
   `r48_mo_c.png`, `r48_mo_m.png`, `r48_mo_m1.png`; `tools/cellcheck.py`: no instance under 0.81).
 - **Read without an uncertain item, recorded as ambiguities**: the open strip between the column and
@@ -2661,7 +2661,7 @@ Run 88 (Tom Seddon's loop, Claude Fable 5.2; 2026-12-05; merged a76ed290), as it
 | `mx1`, the two pass transistors on the strap's node in each row (cell `eof_mx`, 14 copies) | x 4325-4705, y 11785-11980 in row s1; the copies at dy -477, 477, 954, 1431, 1909, 2386 and (dx 1) 3079, 3557, 4034, 4684, 5162, 5639, 6116 | one active area (4462-4655, 11838-11946) with the diffusion line from the east (y 11805-11825 to x 4640, y 11816-11828 to its turn at x 4549-4563) on its north side. Upper gate `eof_ga_s#`: a Z-shaped poly (band y 11853-11877, x 4434-4590; vertical part x 4564-4590; band y 11830-11851 to x 4664), a column (4434-4450, 11808-11877), a row y 11808-11825 east to a pad and contact (4517,11811) on the thin metal x 4510-4527. Lower gate `eof_gb_s#`: a band y 11902-11924 from a pad and contact (4352,11912) on the thin metal x 4338-4354 to x 4666. South strip y 11926-11945 with a buried contact (4462-4488, 11954-11973) onto the band y 11955-11972 (`eof_mxs_s#`, drawn x 4420-4700). Two transistors per row: 217/23 between `eof_strap_s#` and `eof_mxn_s#`, 193/22 between `eof_strap_s#` and `eof_mxs_s#` |
 | `sel`, the two select lines of the selector (`eof_ga`, `eof_gb`) | x 4338-4527, y 11046-18301 (two thin metals); x 4338-6340, y 18238-18338 (the channel below the array); x 6273-6329, y 16428-18319 and x 6273-7021, y 16428-16485 (two metals north and east); x 6997-7230, y 16416-16883 (the crossing field) | wiring only. East line `eof_ga`: metal (4518,11048) - (4518,18301) - pad (4909,18298); poly to pad (5103,18298); metal, diagonal x 5592-5612, to pad (6147,18321); poly to pad (6322,18319); metal north x 6322, east y 16478, south x 7014 to pad (7014,16865); poly row y 16855-16875 through pad (7187,16866) to x 7230; metal x 7187 north to pad (7185,16432), poly to x 7222. West line `eof_gb`: metal (4346,11046) - (4346,18256) - pad (4389,18256); poly to pad (4563,18255); metal to pad (4866,18255); poly to pad (5062,18254); metal, diagonal x 5632-5652, to pad (6103,18278); poly to pad (6279,18278); metal north x 6280, east y 16435 to pad (7014,16433); poly column x 7004-7024 south and row y 16528-16548 east to x 7230. Fourteen pads with contacts; no transistor |
 | `selg`, the two inverters that drive the select lines (cell `eof_sdrv`, 2 copies) | x 7190-7530, y 16290-16930; the master is the upper unit, the copy at dy 325 | per unit: active area (7256-7450, 16316-16523) with a contact box (7290-7342, 16296-16320) and a load region (7319-7450, 16500-16594); ground contacts (7307,16310), (7319,16451); gate poly: band y 16337-16359 (x 7297-7461), column x 7297-7319, U (top bar y 16404-16426, east side x 7388-7411, bottom bar y 16479-16500 west to x 7230); plate (7303-7461, 16530-16567); tongue (7288-7298, 16518-16552); exit box (7266-7284, 16528-16561) on the row y 16531-16551; two `?` ties. Outside the cell: rail x 7294-7340 (y 16325-16930), its arm y 16349-16391 west to x 7200, the input blocks (7204-7246, 16424-16500) and (7223-7246, 16771-16825), `rcs_mv`'s row y 16771-16787 from x 7035, supply boxes (7467-7522, 16465-16597) and (7467-7522, 16825-16918) with contacts (7491,16531), (7491,16848), (7491,16895). Four transistors: 518/22 and 131/37 twice |
-| `rj`, the fourteen rows' joins at the left array's east edge (wiring) | x 4695-4790 in each row: y 11805-11825 and y 11955-11972 in row s1, the other rows at the offsets of `eof_mx`; s1's jog (4703-4723, 11912-11972), s3's jog (4703-4723, 12909-12994) | per row one diffusion rectangle (the line `eof_mxn_s#` on east to `busl`'s / `bl0`'s diffusion row) and one poly (the band `eof_mxs_s#` on east to the bus row; in s1 and s3 a stub, a column and the row); under the tracks x 4736 and x 4780 without contact. Each net takes the bus field's name (`cdp3_hw_c#` / `lc3_e#`; `cdp4_bus_s#` / `cdp3_g_c#`), the cell's name stays as an alias |
+| `rj`, the fourteen rows' joins at the left array's east edge (wiring) | x 4695-4790 in each row: y 11805-11825 and y 11955-11972 in row s1, the other rows at the offsets of `eof_mx`; s1's jog (4703-4723, 11912-11972), s3's jog (4703-4723, 12909-12994) | per row one diffusion rectangle (the line `eof_mxn_s#` on east to `busl`'s / `bl0`'s diffusion row) and one poly (the band `eof_mxs_s#` on east to the bus row; in s1 and s3 a stub, a column and the row); under the tracks x 4736 and x 4780 without contact. Each net takes the bus field's name (`cdp3_hw_c#` / `lc3_e#`; `mac#`), the cell's name stays as an alias |
 | `hj`, each row's compared line west of the selector (cell `eof_hj`, 14 copies; wiring) | x 4095-4425, y 11940-12007 in row s1 (the s1\|s2 boundary); the copies at the offsets of `eof_mx` | poly: the band y 11955-11972 on west from x 4425 to x 4290, a jog block (4290-4308, 11955-11995) under rail H, a band y 11978-11995 west to x 4160, the foot of a column (4152-4165, 11940-12007), a row y 11989-12007 west to x 4095 (onto `larr`'s H3 in eleven rows) |
 | `cap18b`, the twin of `cap18` on `h_eq_r1_n` | x 8352-8812, y 17804-18005 | poly: the row y 17811-17831 from `bl0`'s end (8360,17821) to an end pad (8668-8702, 17804-17838) with a contact (8685,17821); the pad's poly south (x 8680-8698), east (y 17876-17894) and south (x 8746-8764) to the gate (8741-8769, 17930-18008). Metal: the pad's bus line east along y 17824 (drawn to x 8760); the bus line y 17860-17873 from the pad (8643,17865) over the column (`?M`, x 8643-8708) and east (plain, to x 8760: `eof_w16040`); the island (8744-8810, 17952-17994) with a contact (8790,17970). Diffusion: the wire y 17964-17984 from `cap18`'s box under the VCC rail to the box (8722-8812, 17949-17997). One transistor, W/L 48/28 |
 | `u16303`, `rst_lat`'s unit (run 69) | x 10480-10775, y 16225-16375 | diffusion (10490-10618, 16266-16332) under run 53's gate row y 16293-16313 (128/20), the box of the rail contact (10542-10600, 16318-16357) with the contact (10560,16336); west exit: tab (10494-10518, 16252-16289), buried contact box (10488-10518, 16247-16283), run 67's row drawn on to x 10510; load: band (10596-10670, 16266-16283), block and strip (10668-10718, 16260-16320), VCC box (10716-10772, 16260-16324) with the contact (10745,16288); plate (10686-10714, 16228-16338), its bar (10622-10700, 16228-16250), the bar's end (10627-10650, 16240-16262) in the tie box (10624-10652, 16243-16264) on a tab of the band; both rails over the unit. Two transistors |
@@ -5481,14 +5481,14 @@ things: to the diffusion line from the east while `eof_ga_s#` is high, to the ro
 `eof_gb_s#` is high, and to `eof_nbox_s#` while the load line is high.
 
 **Believed, not traced.** (1) In row s1 the diffusion line is `busl`'s `cdp3_hw_c6` and the band is
-`busl`'s `cdp4_bus_s6`: both are seen whole between this piece's ports at x 4700 and `busl`'s ends at
+`busl`'s `mac1`: both are seen whole between this piece's ports at x 4700 and `busl`'s ends at
 x 4780 (`r40_i1.png`; the line: `tools/px.py row 11816 4536 4790 6`; the band's poly jogs south at
 x 4703-4723 from `busl`'s row y 11912-11932: `tools/px.py col 4712 11896 11986 5`, poly without a break
 from y 11918 to y 11972). The other rows' joins are not looked at; `busl`'s rows reach x 4780 at
 y 11488, 11922, 12442, 12984, 13397, 13874, 14351 where the bands lie at y 11486 + 477 k, so the jogs
 differ. If every row is like s1: the diffusion line is R13's bit, inverted (`cdp3_hw_c7` .. `c0` in rows
 s0-s7; in s8-s13 the lines `bl0` brings, believed R12's), and the band is the row's compared line
-(`cdp4_bus_s7` .. `s0` in s0-s7, `cdp3_g_c7` .. `c2` in s8-s13). (2) The two thin metals are two select
+(`mac0` .. `mac7` in s0-s7, `mac8` .. `mac13` in s8-s13). (2) The two thin metals are two select
 lines common to the fourteen rows. (3) Then the strap's node is a two-way selector between the display
 start address bit and the row's own address line, and the load line passes the selected value on to
 `eof_nbox_s#`: the loading of a start-of-row value from R12/R13 or from the address the row holds. Which
@@ -5691,7 +5691,7 @@ on the same y (`busl`: y 11478-11498, 12432-12452, 13387-13407, 13864-13884, 143
 
 **In rows s1 and s3 the band jogs**, in the open strip between the VSS metal and the track:
 
-- **s1**: `busl`'s row `cdp4_bus_s6` is y 11912-11932, 43 px north of the band (y 11955-11972). It runs
+- **s1**: `busl`'s row `mac1` is y 11912-11932, 43 px north of the band (y 11955-11972). It runs
   west under the track (cream, 217-222/164/107-109) to a poly column x 4703-4723 that runs south to the
   band: `tools/px.py col 4712 11890 11996 4 all`: open poly without a break from y 11914 to y 11972
   (chip 2's metal shot 149-174/87-115/48-73), field above y 11902 and below y 11982. The row does not go
@@ -5699,7 +5699,7 @@ on the same y (`busl`: y 11478-11498, 12432-12452, 13387-13407, 13864-13884, 143
   metal, at x 4683-4698 and olive at x 4671-4680; the lower gate `eof_gb_s1`'s free end is at x 4666,
   37 px away), and the band does not go on east of it (`px.py row 11964 4690 4760 3 all`: cream to
   x 4699, the column x 4702-4720, pink under the track at x 4732-4744, open field beyond).
-- **s3**: `busl`'s row `cdp4_bus_s4` is y 12974-12994, 68 px south of the band (y 12909-12926). The
+- **s3**: `busl`'s row `mac3` is y 12974-12994, 68 px south of the band (y 12909-12926). The
   column x 4703-4723 runs from the band down to it: `px.py col 4712 12884 13024 4 all`: open poly from
   y 12912 to y 12988, field above y 12900 and below y 13004. The band is cream through x 4680-4701 into
   the column and does not go on east (`px.py row 12917 4680 4730 3 all`, `row 12917 4722 4770 3 all`:
@@ -5735,17 +5735,17 @@ the 28 nets is listed, so every join is firm. In each row:
 ```
 t gate eof_ga: eof_strap_s# <-> cdp3_hw_c(7-#)       s0-s7     (cdp3_hw_c# = NOT cdp3_h_c#_q1)
 t gate eof_ga: eof_strap_s# <-> cdp3_cw_c7 .. 9793    s8-s13
-t gate eof_gb: eof_strap_s# <-> cdp4_bus_s(7-#)      s0-s7
-t gate eof_gb: eof_strap_s# <-> cdp3_g_c(15-#)       s8-s13    (c7 in s8 .. c2 in s13)
+t gate eof_gb: eof_strap_s# <-> mac#      s0-s7
+t gate eof_gb: eof_strap_s# <-> mac#       s8-s13    (c7 in s8 .. c2 in s13)
 ```
 
 **What it means** (traced, with run 42's selects, which are marked for their ties). While `rcs_mv` is
 low (`eof_ga` high) the strap's node of row s# is joined to **R13's bit, inverted**, in the eight
 northern rows (bit 7 in s0 down to bit 0 in s7) and to one of the six lines `lc3_e#` in the six southern
 rows; while `rcs_mv` is high (`eof_gb` high) it is joined to **the row's compared line**, the line that
-`cdp4` compares with R15 (`cdp4_bus_s#`, s0-s7) or R14 (`cdp3_g_c#`, s8-s13) and latches in its rows C
+`cdp4` compares with R15 (`mac0`..`mac7`, s0-s7) or R14 (`mac8`..`mac13`, s8-s13) and latches in its rows C
 and D on `bc1`'s strobe. The order fits one 14-bit word: s7 is bit 0 and s0 bit 7 of the low byte, s8-s13
-the six high bits (which of them is bit 8 is not established here: `cdp3_g_c7` is in s8).
+the six high bits (which of them is bit 8 is not established here: `mac8` is in s8).
 
 **Believed, not traced.** The compared lines are the memory address as the fourteen rows hold it (MA0 in
 s7 .. MA7 in s0; the high six in s8-s13), and the lines `lc3_e#` are R12's bits (their sources are not
@@ -5851,10 +5851,10 @@ nets gains the name `larr_h_s#`; no transistor and no equation changes but for t
 every join is firm.
 
 ```
-cdp4_bus_s7 = larr_h_s1     cdp4_bus_s6 = larr_h_s2     cdp4_bus_s5 = larr_h_s3     cdp4_bus_s4 = larr_h_s4
-cdp4_bus_s3 = larr_h_s5     cdp4_bus_s2 = larr_h_s6     cdp4_bus_s0 = larr_h_s8     cdp3_g_c7   = larr_h_s9
-cdp3_g_c5   = larr_h_s11    cdp3_g_c4   = larr_h_s12    cdp3_g_c3   = larr_h_s13
-(cdp4_bus_s1 in s6, cdp3_g_c6 in s9, cdp3_g_c2 in s13: the west row goes on into a gap, a port)
+mac0 = larr_h_s1     mac1 = larr_h_s2     mac2 = larr_h_s3     mac3 = larr_h_s4
+mac4 = larr_h_s5     mac5 = larr_h_s6     mac7 = larr_h_s8     mac8   = larr_h_s9
+mac10   = larr_h_s11    mac11   = larr_h_s12    mac12   = larr_h_s13
+(mac6 in s6, mac9 in s9, mac13 in s13: the west row goes on into a gap, a port)
 ```
 
 **What it says (traced).** The line that `larr` calls H, which runs along the top of every row that
@@ -6005,7 +6005,7 @@ FIRM for all 28.
 per row s#:   t  36/39  load   gate eof_wstrap_s#   vcc <-> eof_wstrap_s#
               t  66/39  load   gate <compared line> vcc <-> <compared line>
 eof_wstrap_s#   = 1  (load only, no pull-down found)
-<compared line> = 1  (load only, no pull-down found)      cdp4_bus_s7 .. s0 in s0-s7, cdp3_g_c7 .. c2 in s8-s13
+<compared line> = 1  (load only, no pull-down found)      mac0 .. mac7 in s0-s7, mac8 .. mac13 in s8-s13
 ```
 
 **What it says (traced).** Each compared line is a driven node of its row: a depletion load (W/L 66/39,
@@ -6314,21 +6314,21 @@ tan and field pink; in the open, poly is orange in both metal shots.
 the offsets of `eof_mx`; outside the cell fifteen pieces of the wide metal (the top end to s0, pad
 to next row thirteen times, s13's pad to the foot), the foot pad (metal, contact, poly pad) and
 40 px of its poly row. The diffusion overlaps piece `yi`'s block by 6 px and piece `pd`'s wide
-diffusion by 6. Label `eof_ypd` on the wide metal. One new net name.
+diffusion by 6. Label `mac_clr_y` on the wide metal. One new net name.
 
 **Extracted.** Full extraction 2,524 nets (2,523), 4,794 transistors (4,780), 0 errors, 0 warnings.
 `tools/unsure.py` lists nothing new (no uncertain item in the piece).
 
 ```
-per row s#:   t  50/24   gate eof_ypd   larr_y_s# <-> vss
+per row s#:   t  50/24   gate mac_clr_y   larr_y_s# <-> vss
 ```
 
-**What it says (traced).** `eof_ypd` high pulls `larr_y_s#` to `vss` in all fourteen rows. With
-pieces `yi` and `pd`: `eof_pdg_s#` goes high and the compared line (`cdp4_bus_s#` / `cdp3_g_c#`) and
+**What it says (traced).** `mac_clr_y` high pulls `larr_y_s#` to `vss` in all fourteen rows. With
+pieces `yi` and `pd`: `eof_pdg_s#` goes high and the compared line (`mac#`) and
 `eof_wstrap_s#` go low in every row, whatever `larr`'s pass gate under Vm5 puts on Y (a 70/21 pass
 transistor from `larr_n5_s#` against a 50/24 pull-down to ground: which wins, if both are on at
 once, is not said by the trace). Believed, not traced: a clear of the memory address as the rows
-present it. The driver of `eof_ypd` lies beyond the foot pad's poly row.
+present it. The driver of `mac_clr_y` lies beyond the foot pad's poly row.
 
 **The fourteen rows** (`tools/eof_ygrows.py`): open poly on the column's east half (chip 2 blue
 47-73) against the strip east of it (76-96; one sample 45 in s7); the strip redder than the field
@@ -12184,10 +12184,10 @@ driver lies; the other three lead to the loads.
 | `eof_nbox_s0` .. `eof_nbox_s13` | diffusion | (4566-4632, 11216), (4566-4632, 11694), (4566-4632, 12171), (4566-4632, 12648), (4566-4632, 13125), (4566-4632, 13603), (4566-4632, 14079), (4567-4633, 14773), (4567-4633, 15251), (4567-4633, 15728), (4567-4633, 16378), (4567-4633, 16856), (4567-4633, 17333), (4567-4633, 17810) | ? | piece `ld1` (run 39): the north end of the diffusion of the transistor that the line gates, one per row of the left array (s0 at the top). 14 px north of the gate it ends on a heavy-outlined box (x 4600-4635, y 11662-11692 in row s1), not drawn: believed a buried contact onto a poly column x 4605-4625 that goes north across the diffusion box of a VSS contact (4665,11622). (The fourteen poly ports of pieces `t4736s` and `t4780n` at x 4700 are gone: the rows are drawn on to this transistor) |
 | `eof_wstrap_s0` .. `eof_wstrap_s13` | diffusion | (4098, 11926-11944) in row s1; fourteen rows | ? | piece `ol`: the west side of the diffusion box of the strap's south contact, where a strip leaves west (believed `larr`'s Z; not followed). The node's and the compared line's west diffusions and tabs are no longer ports: piece `pd` draws the pull-downs there |
 | `larr_y_s0` .. `larr_y_s13` | diffusion | (3898-3930, 11824) in row s1; in row s# at the offset of `eof_mx` | in | piece `yi`: line Y's diffusion (`larr`'s, driven by its pass gate under Vm5) where the drawing stops in the south: a leg runs on under Vm6 to the knot at rail F's fifth ring (not drawn). The east ends (3946, 11772-11822) are no longer ports: piece `yg` draws the transistor there. The gate poly `eof_pdg_s#` is no longer a port: its driver is the cell `eof_yi` |
-| `eof_ypd` | poly | (3996, 18247-18263) | in | piece `yg`: the poly row that leaves the line's foot pad (3957,18255) east, as drawn; it runs on east along the north side of a wide metal to about x 4138 (cream in the clean shot; not followed). The line's driver lies beyond it |
+| `mac_clr_y` | poly | (3996, 18247-18263) | in | piece `yg`: the poly row that leaves the line's foot pad (3957,18255) east, as drawn; it runs on east along the north side of a wide metal to about x 4138 (cream in the clean shot; not followed). The line's driver lies beyond it |
 | `vss` | metal | (3885, 10925-10990) and (3960-3982, 10960) | - | piece `pd` (review round 54): the metal that rail F hangs from runs on beyond the band drawn (y 10966-11014, from `ur`'s `vss` metal x 3889-3937): west of x 3885 as a wide metal, and north as an arm; not followed |
 | `vcc` | metal | (4173-4219, 18240) | - | piece `ol`: rail G of the left array, south end as drawn; it widens and turns west at y 18250-18330 (not followed). Its top is one metal with `ur`'s `vcc` metal at (4128-4172, 11022-11040) |
-| `cdp4_bus_s1` (4095, 14375-14393); `cdp3_g_c6` (4096, 16023-16041); `cdp3_g_c2` (4096, 18105-18123) | poly | as given | ? | piece `hj`: in rows s6, s9 and s13 the row west of the column's foot, west end as drawn; it goes on west into gap 1, gap 2 and the channel below the array (open poly; `larr` draws nothing there). In the other eleven rows that row is `larr`'s H3 (`larr_h_s#`), joined |
+| `mac6` (4095, 14375-14393); `mac9` (4096, 16023-16041); `mac13` (4096, 18105-18123) | poly | as given | ? | piece `hj`: in rows s6, s9 and s13 the row west of the column's foot, west end as drawn; it goes on west into gap 1, gap 2 and the channel below the array (open poly; `larr` draws nothing there). In the other eleven rows that row is `larr`'s H3 (`larr_h_s#`), joined |
 | `rcs_mv` | poly | (7035, 16771-16787) | in | piece `selg` (run 42): `bl0`'s row (its port (7040, 16770-16790)) taken on east to the gate of the lower inverter. (The three ports of piece `sel` at x 7222 / 7230 are gone: `eof_ga` and `eof_gb` are driven by this piece's two inverters) |
 | `vss` | metal | (7200, 16349-16391) | - | piece `selg`: a wide arm of the ground rail x 7294-7340 on west across the bus field (seen to x 6850; the thin metals x 7014 .. 7144 pass under it in poly); not followed |
 | `vcc` | metal | (7470-7520, 16455) and (7470-7520, 16925) | - | piece `selg`: `bc3`'s rail RL2 (`M 7495,16290 y17560 w=50`), two pieces of it drawn again over the two supply boxes (y 16455-16605, y 16815-16925) |
@@ -14060,7 +14060,7 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
     the band ended at the metal's edge the bus row and its column would be a dead end and the band
     would have no line: not read so.
 179. **s3's bus row and the pad beside it** (piece `rj`; no `?` item). The row y 12974-12994
-    (`cdp4_bus_s4`) ends in the west on the column x 4703-4723; 18 px further west, under the VSS metal's
+    (`mac3`) ends in the west on the column x 4703-4723; 18 px further west, under the VSS metal's
     edge, lies the pad of row s4's VSS-tied poly band with its contact at about (4667,12971). Between
     them the clean shot is pink, field under metal, for 12-15 px (x 4688-4700: 170-202/95-117/89-134;
     `tools/px.py row 12970 4676 4730 3 all`, `row 12984 4690 4735 3 all`; `r43_c1.png`, 5x, four shots).
@@ -19027,7 +19027,7 @@ Z's band in rows s2, s3, s8, s9, s13 are the tracing guide's trap 36: no ring, n
 nothing at Y's poly block); no branch in either chip, the group gaps, the top stub and the
 stretch below s13 viewed; the top a rounded free end with bare ground on three sides and no hole;
 the foot pad's ring, centre and hole, open poly leaving east at x 3978-3992, orange in both chips,
-nothing else leaving; all fourteen copies alike in three shots; fourteen transistors `gate eof_ypd
+nothing else leaving; all fourteen copies alike in three shots; fourteen transistors `gate mac_clr_y
 larr_y_s# <-> vss`, 0 errors, 2,524 nets and 4,794 transistors in the full extraction.
 
 **Findings**: none that changes a connection. Two observations, geometry only:
@@ -23352,7 +23352,7 @@ these photos, another package's (`cdp2`'s contact (8337,7698)), or waits for the
    half north of the box (x 4592-4606, y 11598-11646: piece `ld1` read it as diffusion under the metal;
    not drawn; review round 152 could not check it).
    (c) The other far open ends (`tools/openports.py --prefix eof`): `rst_lat`'s branch row east of
-   (10572,17690) (the gate of an undrawn pull-down under `bc2`'s VSS rail; `bc4`'s ground), `eof_ypd`'s row
+   (10572,17690) (the gate of an undrawn pull-down under `bc2`'s VSS rail; `bc4`'s ground), `mac_clr_y`'s row
    east of the foot pad (3957,18255), the three rows west of the column's foot in rows s6, s9 and s13 of the
    left array (`larr`'s ground).
    (d) Re-reads in other packages' files by the same method (R41's list; below).
@@ -23808,7 +23808,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   (c) the pad (10355,17603): a metal from the north on x 10356 ends on it and its poly is a column south
   under this piece's metal (another net; not read). (d) the bus lines y 17778 (pads about (9509,17778)
   and (9895,17776)) and y 17735 (pads (9465,17735) and (9860,17732)) of the same hop, and item (c) of the
-  list below. Then the list after run 48 below, from its (a) (the driver of `eof_ypd`).
+  list below. Then the list after run 48 below, from its (a) (the driver of `mac_clr_y`).
 - **Next (after run 49)**: the twin of `cap18` is drawn (piece `cap18b`), so the second half of item (g)
   of the list below is done. New, and first: (a) **the bus line y 17860-17873 east of this piece's
   port (8760,17866)** (`eof_w16040`; Ambiguity 206; `bc3` / `busb`, free): believed the east arm of
@@ -23818,10 +23818,10 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   east (follower: 764 px to (9468,17823), not read): its driver, the first half of the old item (g).
   The two lines end 90 px apart; read them together. (c) the bus line y 17778 and its pad at about
   (8720,17778), the fourth of the nest (not looked at). Then the list after run 48 below, from its (a)
-  (the driver of `eof_ypd`).
+  (the driver of `mac_clr_y`).
 - **Next (after run 48)**: the second transistor on Y and its gate line are drawn (piece `yg`: one
-  line `eof_ypd` through the fourteen rows), so item (a) of the list below is done. In order: (a)
-  **the driver of `eof_ypd`**: the poly row east of the foot pad (port (3996, 18247-18263)), cream in
+  line `mac_clr_y` through the fourteen rows), so item (a) of the list below is done. In order: (a)
+  **the driver of `mac_clr_y`**: the poly row east of the foot pad (port (3996, 18247-18263)), cream in
   the clean shot along y 18247-18263 to about x 4138, where it ends or turns at a vertical feature
   x 4125-4140 (`r48_east1.png`, 1.6x; `r48_foot4.png`, 6x of x 3962-4066): read it in the clean shot
   and chip 1's metal shot (chip 2 shows a bright strip y 18257-18262 along it that chip 1 does not:
@@ -23864,7 +23864,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   F's diffusion at x 4028): draw that inverter (the block, the band, the load) on medians as here
   (`tools/cdp1_sr.py 3870 11580 130 130 --offsets ... --up 5`), then Y is the input of all three
   gates. (b) **rail F's fifth ring** (4010,11872) and its pad (Ambiguity 194; review round 54 reads a contact of `vss` onto a poly that runs on south and east as a band y 11903-11918: follow it and see what it gates). (c) **the strip that
-  leaves the strap's south box west** (4098, 11926-11944): to `larr`'s Z (`larr_z_s#`, drawn to
+  leaves the strap's south box west** (4098, 11926-11944): to `larr`'s Z (this net, drawn to
   x 3900)? (d) the three gap rows' west rows and gap 1 under rail E (Ambiguity 184); (e) the box north
   of the load line's gate (`eof_nbox_s#`); (f) the rest of the column x 4590-4700; (g) the pad
   (4778,17365); (h) `h_eq_r1_n`'s driver and the twin of `cap18`; (i) the sources of `cdp3_cw_c7` ..
@@ -23883,7 +23883,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   4050 11590 150 140 --offsets "0,0 0,-477 0,477 0,954 0,1431 0,1909 0,2386 1,3079 1,3557 1,4034 1,4684
   1,5162 1,5639 1,6116" --layers metal,metal1,acid,acid1b --up 3`): single rows did not read here. Is
   rail F `vss`? (`ur`'s `vss` metal x 3889-3937 ends at y 10975 above it.) (b) **the strip that leaves
-  the strap's south box west** (4098, 11926-11944): to `larr`'s Z (`larr_z_s#`, drawn to x 3900)? (c)
+  the strap's south box west** (4098, 11926-11944): to `larr`'s Z (this net, drawn to x 3900)? (c)
   the three gap rows' west rows and gap 1 under rail E (Ambiguity 184); (d) the box north of the load
   line's gate (`eof_nbox_s#`); (e) the rest of the column x 4590-4700; (f) the pad (4778,17365); (g)
   `h_eq_r1_n`'s driver and the twin of `cap18`; (h) the sources of `cdp3_cw_c7` .. `cdp3_cw_c2`; (i)
@@ -23908,7 +23908,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   `eof_nbox_s#` is); (d) the rest of the column; (e) the pad (4778,17365); (f) `h_eq_r1_n`'s driver and
   the twin of `cap18`; (g) the sources of `cdp3_cw_c7` .. `cdp3_cw_c2`; as in the lists below.
 - **Next (after run 43)**: the fourteen joins are drawn (piece `rj`: the selector's inputs are
-  `cdp3_hw_c#` / `lc3_e#` and `cdp4_bus_s#` / `cdp3_g_c#`), so item (a) of the list below is done but for
+  `cdp3_hw_c#` / `lc3_e#` and `mac#`), so item (a) of the list below is done but for
   **the band west of x 4420**: each band's west end (port (4420, 11955-11972) in row s1) goes on into the
   array as open poly, toward the thin metal x 4338-4354 and the rail x 4256-4302: what in the row drives
   or reads the compared line. In order: (a) that band west of x 4420 in the master row s1; (b) the box
@@ -23959,7 +23959,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   two (`tools/rename.py`, the coordinator's refresh, or an `@alias` each). (b) **the fourteen joins to
   `busl`'s and `bl0`'s row ends** between x 4700 and x 4780: `eof_mxn_s#` (straight on east in row s1,
   onto `cdp3_hw_c6` at (4780,11815)) and `eof_mxs_s#` (in row s1 by a jog at x 4703-4723 up to
-  `cdp4_bus_s6`'s row y 11912-11932; `busl`'s rows reach x 4780 at y 11488, 11922, 12442, 12984, 13397,
+  `mac1`'s row y 11912-11932; `busl`'s rows reach x 4780 at y 11488, 11922, 12442, 12984, 13397,
   13874, 14351 and `bl0`'s further south, so every row's jog differs): one row at a time, both shots, with
   an `@alias` for each join; and the band west of x 4420 into the array (open poly, toward the thin metal
   x 4338-4354 and the rail x 4256-4302). (c) **the box north of the load line's gate** (x 4600-4635,
@@ -23972,7 +23972,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   band at (4385-4430, 11700-11745), rails G and H, and `larr`'s readings of x 3900-4250. (e) the pad
   (4778,17365) and the small transistor east of it; (f) `h_eq_r1_n`'s driver and the twin of `cap18`,
   then the rest, as below. Seen in run 40, not this package's: a green spot under the track x 4736 at
-  about (4735,11948), 20 px south of `cdp4_bus_s6`'s row, in the clean shot only (`r40_i1.png`; the
+  about (4735,11948), 20 px south of `mac1`'s row, in the clean shot only (`r40_i1.png`; the
   track's crossing of that row is the one piece `t4780n`'s list marks "to look").
 - **Next (after run 39)**: the line's load in a row is drawn (piece `ld1`: one transistor per row, between
   `eof_nbox_s#` and `eof_strap_s#`), so item (a) of the list below is done as far as the gate. What the two
@@ -24004,7 +24004,7 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
   (x 3900-4720, `larr` (continue), free: "two passes gave no consistent circuit: the reload path"); the
   rows are copies at 477 px, so read one (the row of the pad (4736,15327) or (4736,12724), away from the
   group gaps) with `findcell` over the others, and its neighbours the diffusion line 47 px south and the
-  poly row 195 px south (`busl`'s `cdp3_hw_c#` / `cdp4_bus_s#`, `bl0`'s `lc3_e#` / `cdp3_g_c#`). That says
+  poly row 195 px south (`busl`'s `cdp3_hw_c#` / `mac0`..`mac7`, `bl0`'s `lc3_e#` / `mac8`..`mac13`). That says
   what the signal is (believed a load or a clear of the memory address counter). (b) the pad (4778,17365)
   and the small transistor east of it (x 4850-4990, y 17260-17350), whose metal runs south on the track
   x 4780 to a corner at about (4780,17890) and east along y 17885-17897 (seen on `r38_a2.png`,
@@ -24445,15 +24445,15 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
 - `eof_nbox_s#`, "north end ... ends on a heavy-outlined box, not drawn": drawn by `larr` run 3 (2026-12-17; cell `larr_rl`): the storage node of a static latch
-  whose output `larr_ld_s#` is the value the row loads under `larr_vm3`.
+  whose output `larr_ld_s#` is the value the row loads under `mac_ld`.
 - **Ambiguity 194** and Not done, "the knot at rail F's fifth ring", "Y's leg": drawn by `larr` run 8 (2026-12-19; cell `larr_yhold`, firm). The ring is a
   contact onto a poly pad; the poly is the gate (on `vss`) of a hold device between Y's diffusion and the strap's south box; the band along the foot of the row is Z's
-  diffusion into that box, so `larr_z_s#` is `eof_wstrap_s#`.
+  diffusion into that box, so line Z is `eof_wstrap_s#`.
 - **Ambiguity 184** (the gap's carry band and line H): settled as reading (a), two nets, in gap 1, gap 2 and below s13; the carry's band gates nothing. The ports
   (4095,14384), (4096,16032), (4096,18114) are met by `larr`'s H3.
 - Ambiguity 156 (the strap's north end on the VSS-tied band): that band is the gate of the reload latch's hold device. `larr`'s review round 1 read no
   contact in all fourteen rows; no change.
-- Piece `yg`, "What drives `eof_ypd` is open": `eof_ypd` = NOT `rst_n` (`bl1`, unit F, 2026-12-17, firm).
+- Piece `yg`, "What drives `mac_clr_y` is open": `mac_clr_y` = NOT `rst_n` (`bl1`, unit F, 2026-12-17, firm).
 - **Ambiguities 293, 296, 302, 303, 306, and 314 and 315 parts (a), (b)** (ties of the row of `tr1`): firm since `tr1` run 2 (1a993943; `notes/blocks/tr1.md`,
   "The ties of the row"), by the width of a band with controls, which is on the Re-read list (R81). 308 and the parts (c) stand.
 - **Ambiguity 329** (the contact (10358,18470) behind `eof_w16040`): a contact, with a hole in all three stripped shots (`trunks` run 2, 2026-12-19).

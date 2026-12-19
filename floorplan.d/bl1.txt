@@ -1,9 +1,9 @@
 # bl1: the control lines of the memory address counter
-5780,15990:6245,16360    logic  MA counter: clear, count | larr_vm1 = NOT rst_n clears the counter in reset; larr_vm2 (take the incremented value) = rst_lat's sense, delayed
-5780,16360:6245,16975    logic  MA counter: load, delay stages | larr_vm3 = NOT larr_vm2 (take the loaded value, at the latched R0 match); two weak inverters with large diffusions delay rst_lat; eof_ypd = NOT rst_n
+5780,15990:6245,16360    logic  MA counter: clear, count | mac_clr = NOT rst_n clears the counter in reset; mac_cnt (take the incremented value) = rst_lat's sense, delayed
+5780,16360:6245,16975    logic  MA counter: load, delay stages | mac_ld = NOT mac_cnt (take the loaded value, at the latched R0 match); two weak inverters with large diffusions delay rst_lat; mac_clr_y = NOT rst_n
 5785,15890:6220,15980    logic  delay capacitor | a large diffusion on the second delay stage
 5565,16392:5742,16610    logic  delay capacitor | a large diffusion on the first delay stage
-5490,17055:6245,18100    logic  MA counter: two-phase clock driver | larr_vm5 while ck_out is low, larr_vm6 while it is high; each is held off until the other has fallen
+5490,17055:6245,18100    logic  MA counter: two-phase clock driver | mac_ck_lo while ck_out is low, mac_ck_hi while it is high; each is held off until the other has fallen
 4765,18595:5285,18980    logic  feedback of the two phases | each phase through two inverters back to the driver's other half
 5940,18595:6220,18965    logic  ck_out buffer for the two-phase driver | two inverters
 3430,18150:5520,18490    route  MA counter control lines | six lines from the bottom-left logic to the foot of the left array

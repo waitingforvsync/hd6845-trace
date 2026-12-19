@@ -184,10 +184,10 @@ Recorded so the next agent can start here; none of it is in the trace.
 ### Row D data lines (traced in part)
 
 Six poly lines at y 14089, 14132, 14175, 14218, 14261, 14304 from x 7000 eastwards.
-Line 1 ends on the foot contact of `cdp3_g_c2` at (8075,14084). Line 2 steps up at
-x 8118 to y 14087 and ends on the foot contact of `cdp3_g_c3` at (8463,14083). Lines
-3-6 (`cdp3_g_c4`..`cdp3_g_c7`) step up in the same nested way (x 8150-8200) and continue
-right past x 8500, in order, presumably to `cdp4_in6_s3`..`s6` (not followed). Each
+Line 1 ends on the foot contact of `mac13` at (8075,14084). Line 2 steps up at
+x 8118 to y 14087 and ends on the foot contact of `mac12` at (8463,14083). Lines
+3-6 (`mac11`..`mac8`) step up in the same nested way (x 8150-8200) and continue
+right past x 8500, in order, presumably to `mac11`..`mac8` (not followed). Each
 line also has a contact to a vertical metal that arrives from above and ends on it:
 (7188,14091), (7230,14131), (7274,14172), (7317,14217), (7361,14260), (7405,14304).
 The lines continue left past these contacts to x 7000. Which end drives them is not
@@ -247,9 +247,9 @@ The vertical x 8837 has further contacts at about y 15127, 15300, 15455, 15520.
 | `bc1_ld_a` | metal | x 7448, y 14050 (continues up) | driven inside | twin of the strobe; believed to go to `cdp4_ld` (old name) |
 | `bc1_ld_in1` | poly | (7750,15822): the row west of the pad (7838,15820); `eof` draws it on | from outside | NAND input next to the output |
 | `bc1_ld_in2` | metal | (7882,16300), south (`bc3`'s L1 output); the tap poly's end (7750,16258), which `bc3` draws on | from outside | NAND input next to VSS |
-| `cdp3_g_c2` | poly | y 14089, x 7000; metal x 7189, y 14040; the foot (8073,14045) of `cdp4`'s track | unknown | row D data line 1 |
-| `cdp3_g_c3` | poly | y 14132, x 7000; metal x 7231, y 14040; the foot (8465,14045) of `cdp4`'s track | unknown | row D data line 2 |
-| `cdp3_g_c4`..`cdp3_g_c7` | poly | y 14175, 14218, 14261, 14304 at x 7000; drawn east to x 8040 (`bc2` draws them on); metal x 7274, 7317, 7360, 7404 at y 14040 | unknown | row D data lines 3-6 |
+| `mac13` | poly | y 14089, x 7000; metal x 7189, y 14040; the foot (8073,14045) of `cdp4`'s track | unknown | row D data line 1 |
+| `mac12` | poly | y 14132, x 7000; metal x 7231, y 14040; the foot (8465,14045) of `cdp4`'s track | unknown | row D data line 2 |
+| `mac11`..`mac8` | poly | y 14175, 14218, 14261, 14304 at x 7000; drawn east to x 8040 (`bc2` draws them on); metal x 7274, 7317, 7360, 7404 at y 14040 | unknown | row D data lines 3-6 |
 | `r8_b5_q` | poly | (7550,14827): the row from `busl` to the pad (7795,14828) and the bus line y 14832 (piece `s01w`) | from outside | decoder input s0: R8's bit 5 |
 | `r8_b4_q` | poly | (7550,14870): the row from `busl` to the pad (7838,14871) and the bus line y 14875 (piece `s01w`) | from outside | decoder input s1: R8's bit 4 |
 | `bc1_dec01_n` | metal | x 8056, y 16300 (continues down) | driven inside | low when s1=0, s0=1 |
@@ -341,7 +341,7 @@ group and column B (`eof`); column A below y 16000 (`eof`: latch `lat18`); the 1
   y 15865"): track 7969 is drawn by `eof` (piece `isrc4`) and is `rst_a`; its top contact (7880,14914)
   is on the poly row y 14914 that `busl` brings from the west.
 - The six verticals "from above ending on the lines" (x 7189 .. 7404, drawn from y 14040) are
-  `cdp3_g_c2` .. `c7`, line g of `cdp3`'s row A cells (`busl`, piece `d6`).
+  `mac13` .. `mac8`, line g of `cdp3`'s row A cells (`busl`, piece `d6`).
 - A seventh track (x 7145 / 7187 / 7231 between y 13680 and 15000, running on to about (7100,16279)) is
   `ck_out` (`busl`, piece `sr`): it lies on line 3 at y 14176 (x 7145-7187) and crosses line 6 at
   (7231,14304) without a contact. Its driver is expected in the group x 7000-7860, y 15000-16300.
@@ -359,7 +359,7 @@ group and column B (`eof`); column A below y 16000 (`eof`: latch `lat18`); the 1
 
 ## Corrections (coordinator, from the handoff of `busl` run 14, 2026-11-21)
 
-- Not done / the correction above ("The six poly lines ... believed to run on west to pads at about x 5760-5800"): drawn (`busl` run 14, piece `a6`): pads at (5757,14092), (5800,14136), (5756,14178), (5800,14223), (5757,14265), (5800,14308), no tap between; from them six nested Ls to `bl0`'s six tracks. The lines are `cdp3_g_c2`..`c7` to the left array's six lower rows.
+- Not done / the correction above ("The six poly lines ... believed to run on west to pads at about x 5760-5800"): drawn (`busl` run 14, piece `a6`): pads at (5757,14092), (5800,14136), (5756,14178), (5800,14223), (5757,14265), (5800,14308), no tap between; from them six nested Ls to `bl0`'s six tracks. The lines are `mac13`..`mac8` to the left array's six lower rows.
 
 ## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
 
@@ -672,7 +672,7 @@ Round 3: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
-- Ports, `cdp3_g_c4`..`c7` ("drawn east to x 8040 (continue)", "believed `cdp4_in6_s3`..`s6`"): followed, and they are (`bc2` run 13, pieces
+- Ports, `mac11`..`mac8` ("drawn east to x 8040 (continue)", "believed `cdp4_in6_s3` (old name)..`s6`"): followed, and they are (`bc2` run 13, pieces
   `dline`, `sup`, 2026-12-17; firm).
 - Two spots the reviewers of run 2 left, looked at by the coordinator (2026-12-19, 2.3x, three shots): the "hole" at (7144,15788) is none: the thin metal
   x 7144 is bright and unbroken there in both chips, without a ring; the green in the clean shot is the stain round the pad (7187,15782).

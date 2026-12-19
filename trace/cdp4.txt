@@ -82,14 +82,14 @@ M 9336,11790 y12022 w=20
 M 9725,11790 y11978 w=20
 M 10115,11790 y11936 w=20
 M 10506,11790 y11891 w=20
-N P 7610,12180 cdp4_bus_s0
-N P 7610,12137 cdp4_bus_s1
-N P 7610,12093 cdp4_bus_s2
-N P 7610,12052 cdp4_bus_s3
-N P 7610,12008 cdp4_bus_s4
-N P 7610,11964 cdp4_bus_s5
-N P 7610,11922 cdp4_bus_s6
-N P 7610,11877 cdp4_bus_s7
+N P 7610,12180 mac7
+N P 7610,12137 mac6
+N P 7610,12093 mac5
+N P 7610,12052 mac4
+N P 7610,12008 mac3
+N P 7610,11964 mac2
+N P 7610,11922 mac1
+N P 7610,11877 mac0
 
 # ======================================================================
 # Supply rails, two per slice (vertical, wide metal). Left of each slice VSS, middle VCC:
@@ -279,7 +279,7 @@ P 7600,13333 x7693 w=22            # s0: in
 P 7662,13316:7707,13349
 C 7683,13333 s=26x24
 M 7683,13290 y13347 w=24
-N P 7610,13333 cdp4_bus_s0
+N P 7610,13333 mac7
 P 7764,13333 x10850 w=22            # s0: n out to the right
 P 7750,13316:7798,13349
 C 7774,13333 s=26x24
@@ -288,7 +288,7 @@ P 7600,13376 x8084 w=22            # s1: in
 P 8053,13359:8098,13392
 C 8074,13376 s=26x24
 M 8074,13290 y13390 w=24
-N P 7610,13376 cdp4_bus_s1
+N P 7610,13376 mac6
 P 8155,13376 x10850 w=22            # s1: n out to the right
 P 8141,13359:8189,13392
 C 8165,13376 s=26x24
@@ -297,7 +297,7 @@ P 7600,13420 x8475 w=22            # s2: in
 P 8444,13403:8489,13436
 C 8465,13420 s=26x24
 M 8465,13290 y13434 w=24
-N P 7610,13420 cdp4_bus_s2
+N P 7610,13420 mac5
 P 8546,13420 x10850 w=22            # s2: n out to the right
 P 8532,13403:8580,13436
 C 8556,13420 s=26x24
@@ -306,7 +306,7 @@ P 7600,13463 x8866 w=22            # s3: in
 P 8835,13446:8880,13479
 C 8856,13463 s=26x24
 M 8856,13290 y13477 w=24
-N P 7610,13463 cdp4_bus_s3
+N P 7610,13463 mac4
 P 8937,13463 x10850 w=22            # s3: n out to the right
 P 8923,13446:8971,13479
 C 8947,13463 s=26x24
@@ -315,7 +315,7 @@ P 7600,13505 x9256 w=22            # s4: in
 P 9225,13488:9270,13521
 C 9246,13505 s=26x24
 M 9246,13290 y13519 w=24
-N P 7610,13505 cdp4_bus_s4
+N P 7610,13505 mac3
 P 9327,13505 x10850 w=22            # s4: n out to the right
 P 9313,13488:9361,13521
 C 9337,13505 s=26x24
@@ -324,7 +324,7 @@ P 7600,13548 x9645 w=22            # s5: in
 P 9614,13531:9659,13564
 C 9635,13548 s=26x24
 M 9635,13290 y13562 w=24
-N P 7610,13548 cdp4_bus_s5
+N P 7610,13548 mac2
 P 9716,13548 x10850 w=22            # s5: n out to the right
 P 9702,13531:9750,13564
 C 9726,13548 s=26x24
@@ -333,7 +333,7 @@ P 7600,13590 x10035 w=22            # s6: in
 P 10004,13573:10049,13606
 C 10025,13590 s=26x24
 M 10025,13290 y13604 w=24
-N P 7610,13590 cdp4_bus_s6
+N P 7610,13590 mac1
 P 10106,13590 x10850 w=22            # s6: n out to the right
 P 10092,13573:10140,13606
 C 10116,13590 s=26x24
@@ -342,7 +342,7 @@ P 7600,13633 x10426 w=22            # s7: in
 P 10395,13616:10440,13649
 C 10416,13633 s=26x24
 M 10416,13290 y13647 w=24
-N P 7610,13633 cdp4_bus_s7
+N P 7610,13633 mac0
 P 10497,13633 x10850 w=22            # s7: n out to the right
 P 10483,13616:10531,13649
 C 10507,13633 s=26x24
@@ -380,42 +380,42 @@ C 8335,13677 s=26x24
 P 8313,13677 x8533 w=22            # poly link to the c track of s2
 C 8511,13677 s=26x24
 M 8511,13655 y13692 w=22
-N M 8073,14050 cdp3_g_c2
+N M 8073,14050 mac13
 @inst cdp4_lat 0,759 tag=ldr_s2
 M 8727,13664 y13800 w=24            # output of the cell under s2, up to the link
 C 8727,13677 s=26x24
 P 8705,13677 x8924 w=22            # poly link to the c track of s3
 C 8902,13677 s=26x24
 M 8902,13655 y13692 w=22
-N M 8465,14050 cdp3_g_c3
+N M 8465,14050 mac12
 @inst cdp4_lat 390,759 tag=ldr_s3
 M 9117,13664 y13800 w=24            # output of the cell under s3, up to the link
 C 9117,13677 s=26x24
 P 9095,13677 x9314 w=22            # poly link to the c track of s4
 C 9292,13677 s=26x24
 M 9292,13655 y13692 w=22
-N M 8855,14050 cdp4_in6_s3
+N M 8855,14050 mac11
 @inst cdp4_lat 780,759 tag=ldr_s4
 M 9507,13664 y13800 w=24            # output of the cell under s4, up to the link
 C 9507,13677 s=26x24
 P 9485,13677 x9703 w=22            # poly link to the c track of s5
 C 9681,13677 s=26x24
 M 9681,13655 y13692 w=22
-N M 9245,14050 cdp4_in6_s4
+N M 9245,14050 mac10
 @inst cdp4_lat 1170,759 tag=ldr_s5
 M 9897,13664 y13800 w=24            # output of the cell under s5, up to the link
 C 9897,13677 s=26x24
 P 9875,13677 x10093 w=22            # poly link to the c track of s6
 C 10071,13677 s=26x24
 M 10071,13655 y13692 w=22
-N M 9635,14050 cdp4_in6_s5
+N M 9635,14050 mac9
 @inst cdp4_lat 1560,759 tag=ldr_s6
 M 10287,13664 y13800 w=24            # output of the cell under s6, up to the link
 C 10287,13677 s=26x24
 P 10265,13677 x10484 w=22            # poly link to the c track of s7
 C 10462,13677 s=26x24
 M 10462,13655 y13692 w=22
-N M 10025,14050 cdp4_in6_s6
+N M 10025,14050 mac8
 D 10331,13761:10360,13935           # VSS land under the s7 rail for the last cell
 C 10354,13906 s=28x40
 
@@ -501,7 +501,7 @@ B 7731,13910:7759,13937
 # ======================================================================
 # Row R1, upper half (y 11050-11492; run 3, 2026-11-19): the comparator of the eight bus
 # lines with R15. Per slice (cell cdp4_xr): nor = NOR(bus, q) and ne = NOR(nor, bus AND q)
-# = bus XOR q, where bus is the slice's bus-tap metal (cdp4_bus_sK) and q the poly that
+# = bus XOR q, where bus is the slice's bus-tap metal (mac(7-K)) and q the poly that
 # comes up from the R15 latch below. ne gates a wide pull-down (cell cdp4_xpd; s0's is
 # shorter and drawn by hand) on a diffusion wire through the row, bus_eq_r15, whose load
 # stands east of s0 and which leaves west by busl's pad at (7555,11118).

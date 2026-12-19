@@ -237,7 +237,7 @@ P 4043,18385 x3848
 P 3832,18369:3864,18401
 C 3848,18385 s=26x26
 M 3848,18388 x3610
-# F: to eof's line eof_ypd at its foot pad (3957,18255)
+# F: to eof's line mac_clr_y at its foot pad (3957,18255)
 M 4392,18473 x4132
 P 4132,18473 y18254 x3960
 P 4116,18457:4148,18489
@@ -246,10 +246,10 @@ C 4132,18473 s=26x26
 M 3438,18300 y18356 w=20
 M 3563,18380 y18442 w=22
 M 3610,18360 y18398 w=22
-N M 3563,18425 larr_vm2
-N M 3610,18395 larr_vm3
-N M 3438,18343 larr_vm1
-N P 4050,18254 eof_ypd
+N M 3563,18425 mac_cnt
+N M 3610,18395 mac_ld
+N M 3438,18343 mac_clr
+N P 4050,18254 mac_clr_y
 # ---- the two-phase driver, y 17060-18092
 # Pull-down field 1 (VSS contacts in three pairs under the rail): gates g1, g2 on out1; g3, g4 on bl1_w17430;
 # g5 on bl1_w17582. Pockets of field x 6042-6090 hold the poly links g2-g3 and g4-g5.
@@ -349,10 +349,10 @@ P 3899,18197:3931,18229
 C 3915,18213 s=26x26
 M 3783,18120 y18182
 M 3913,18170 y18228 w=20
-N M 6102,17800 larr_vm5
-N M 6150,17800 larr_vm6
-N M 3783,18160 larr_vm5
-N M 3912,18200 larr_vm6
+N M 6102,17800 mac_ck_lo
+N M 6150,17800 mac_ck_hi
+N M 3783,18160 mac_ck_lo
+N M 3912,18200 mac_ck_hi
 # taps: a MOS capacitor on each (the build of eof's cap18: gate on the line, one end on VCC, the other on a
 # closed box whose metal island covers box and gate and leaves nowhere)
 M 4867,18168 y17888 x4780 y17368
@@ -475,7 +475,7 @@ P 5071,18911:5103,18943
 C 5087,18927 s=26x26
 P 5329,18846:5361,18878
 C 5345,18862 s=26x26
-N P 4914,18952 bl1_vm6_n
-N P 5175,18929 bl1_vm5_n
-N M 5500,18908 bl1_vm6_dly
-N M 5500,18863 bl1_vm5_dly
+N P 4914,18952 mac_ck_hi_n
+N P 5175,18929 mac_ck_lo_n
+N M 5500,18908 mac_ck_hi_dly
+N M 5500,18863 mac_ck_lo_dly

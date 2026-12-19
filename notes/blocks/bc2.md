@@ -968,21 +968,21 @@ nothing; not drawn.
 
 ### Piece `dline`: the data of R16's latch bits s3 to s6
 
-`bc1` drew its lines 3-6 (`cdp3_g_c4` .. `cdp3_g_c7`) to x 8040. They go on east as four poly rows under the supply
+`bc1` drew its lines 3-6 (`mac11` .. `mac8`) to x 8040. They go on east as four poly rows under the supply
 metal to the feet of `cdp4`'s four data tracks:
 
 | Line | Steps up one track (43 px) at x | Ends on the pad |
 |---|---|---|
-| 3, `cdp3_g_c4` | 8169, 8516 | (8855,14090): `cdp4_in6_s3` |
-| 4, `cdp3_g_c5` | 8210, 8559, 8908 | (9245,14090): `cdp4_in6_s4` |
-| 5, `cdp3_g_c6` | 8256, 8601, 8952, 9297 | (9635,14090): `cdp4_in6_s5` |
-| 6, `cdp3_g_c7` | 8299, 8646, 8995, 9341, 9688 | (10025,14090): `cdp4_in6_s6` |
+| 3, `mac11` | 8169, 8516 | (8855,14090): `cdp4_in6_s3` (old name) |
+| 4, `mac10` | 8210, 8559, 8908 | (9245,14090): `cdp4_in6_s4` (old name) |
+| 5, `mac9` | 8256, 8601, 8952, 9297 | (9635,14090): `cdp4_in6_s5` (old name) |
+| 6, `mac8` | 8299, 8646, 8995, 9341, 9688 | (10025,14090): `cdp4_in6_s6` (old name) |
 
 At every foot the northernmost row ends on the pad and the rest step up just east of it, as lines 1 and 2 do at
 x 8075 and 8465. Read at 1.25x in the metal, stripped and clean shots (`st_a`, `st_b`, overlays `o1`, `o2`) and at 2.2x
 in the metal shot (`k4`): the rows are orange in the open, salmon under the rails; some steps lie under a rail
 (x 8210, 8256, 8299, 8601) and show in the clean shot. No row has a pad before its end. So **all six data inputs of
-R16's latch row D are the lines `cdp3_g_c2` .. `cdp3_g_c7`**, firm (`notes/operation.md` had the last four as believed).
+R16's latch row D are the lines `mac13` .. `mac8`**, firm (`notes/operation.md` had the last four as believed).
 
 ### Pieces `sup` and `supb`: the supplies
 

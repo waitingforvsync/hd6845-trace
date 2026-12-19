@@ -18,7 +18,7 @@ Inside a column, from the left (x for c5, add 390.3 per column):
 | 9548-9592 | VSS rail ("rail d" in the first run's wording) |
 | 9628-9648 | line e: the column's bit line (`cdp3_bl_cN`) |
 | 9675-9692 | line f (`cdp3_f_cN`) |
-| 9722-9740 | line g, only between the row A cell and channel B (`cdp3_g_cN`) |
+| 9722-9740 | line g, only between the row A cell and channel B (`mac(15-N)`) |
 | 9765-9815 at the top of row C and in channel B; 9725-9769 from y 9295 down through rows D-G | VCC rail ("rail a") |
 | 9808-9826 | line b: west output of the row C cell (`cdp3_cw_cN`) |
 | 9848-9865 | line c: read output of the row C cell (`cdp3_cq_cN`), jogging to 9812 above row E |
@@ -442,8 +442,8 @@ C latch"); with this row's names:
     cdp4_la_c#_n2  = NOT cdp4_la_c#_a
     cdp4_la_c#_q   = NOT cdp4_la_c#_n2
     cdp3_f_c#      = NOT cdp4_la_c#_n2            (the buffered output: R14 as read, cdp4's selector source a)
-    cdp4_xr_c#_nor = NOR(cdp3_g_c#, cdp4_la_c#_q)
-    cdp4_xr_c#_ne  = NOT((cdp3_g_c# AND cdp4_la_c#_q) OR cdp4_xr_c#_nor)        = cdp3_g_c# XOR cdp4_la_c#_q
+    cdp4_xr_c#_nor = NOR(mac(15-#), cdp4_la_c#_q)
+    cdp4_xr_c#_ne  = NOT((mac(15-#) AND cdp4_la_c#_q) OR cdp4_xr_c#_nor)        = mac(15-#) XOR cdp4_la_c#_q
     g_eq_r14       = NOR(cdp4_xr_c2_ne, ..., cdp4_xr_c7_ne)                     high when line g equals R14's q in all six columns
 
 - **Latch row** (y 8490-8830): the latch cell upside down, strobe `wr_r14` (the poly y 8818 already drawn),
@@ -476,7 +476,7 @@ West edge, x 7600 (all poly, all continue west beyond x 7540):
 
 | Name | y | Direction | What |
 |---|---|---|---|
-| cdp3_g_c7 .. cdp3_g_c2 | 8907, 8950, 8994, 9037, 9080, 9123 | ? | one line into each row A cell |
+| mac8 .. mac13 | 8907, 8950, 8994, 9037, 9080, 9123 | ? | one line into each row A cell |
 | cur_eq_q_n | 8864 | out | the cursor match latch's output (active low), from the pad (7834,8862) |
 | bus_eq_r15 | 9450 | in | gate 1 of the NAND beside row C |
 | cdp3_cw_c7 .. cdp3_cw_c2 | 9581, 9624, 9668, 9711, 9754, 9797 | out | row C register outputs (true), each from a 26/16 load |
@@ -545,7 +545,7 @@ Other ports:
   `cdp4`'s slice s0 (its Ambiguity 12). Both metal shots show a bright centre about 12-15 px across in a
   dark ring at (8557,8068); c3's track end is plain. Neither stripped shot shows a pit there (clean shot
   200/174/135, flat), while the known contacts (8712,8757) and (8632,8178) do. Read as no contact by the
-  tracer and the reviewer; a contact would short `cdp3_g_c2` to `g_eq_r14`. The tab is drawn, no contact.
+  tracer and the reviewer; a contact would short `mac13` to `g_eq_r14`. The tab is drawn, no contact.
 
 ## Not done
 
@@ -594,9 +594,9 @@ Nothing of this package's circuits is left. Around it:
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
-- Ports, "`cdp3_g_c7` .. `cdp3_g_c2` | 8907 .. 9123 | ? | one line into each row A cell": the other end of
+- Ports, "`mac8` .. `mac13` | 8907 .. 9123 | ? | one line into each row A cell": the other end of
   each is traced (`busl`, piece `d6`): a row-end pad just west of x 7600 (x 7336-7553), a track down the
-  left bus field, and `bc1`'s row D data line of the same order (c2 to `cdp3_g_c2`). So line g is what
+  left bus field, and `bc1`'s row D data line of the same order (c2 to `mac13`). So line g is what
   `cdp4`'s 6-bit latch row D latches on `cdp4_ld6`; believed an output of the row A cell, not "a line in
   from the west".
 - `bus_eq_r15` ("in", gate 1 of the NAND beside row C): its row y 9450 ends west on a pad (7554,9450)
