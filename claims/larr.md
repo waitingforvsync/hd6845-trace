@@ -10,4 +10,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 2400-4780 x 6450-18550 |
 | What | the left array, what the Queue row leaves: a gate group of group (3) or (1) (left column and the units east of the force line first), surveyed once and drawn whole |
 | Branch | larr |
-| Status | tracing (part merged ec5a55a at 2026-12-19 10:27 +0000) |
+| Status | tracing (part merged 93712d0 at 2026-12-19 11:13 +0000) |
