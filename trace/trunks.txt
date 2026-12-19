@@ -34,7 +34,9 @@ N M 12000,18342 ck_out
 # an isolated metal pad over stub and gate.
 P 10851,19030 y18948 x10440 w=18
 P 10438,18925:10499,18957           # gate end of the poly
-?D 10438,18800:10497,19005          # strip from under the VCC band (its VCC contact was not looked for)
+D 10438,18800:10497,19005           # strip from under the VCC band; its VCC contact (10463,18753) is bc2's (trace/bc2.txt, run 13).
+                                    # Firm since trunks run 2: one outline from that contact to the stub in three shots, bright green
+                                    # in the clean shot in the open (y 18815-18905), field khaki on both sides
 C 10465,18987 s=26x30
 M 10436,18936:10500,19010           # isolated pad
 A 10436,18923:10500,18959 kind=clamp

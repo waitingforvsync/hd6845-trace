@@ -1,0 +1,16 @@
+# Ports of trunks: the ends of the wires run 2 (2026-12-19) re-read. The other wires' ends are not in this file yet
+# (notes/blocks/trunks.md, Not done).
+# NAME        LAYER  X,Y                DIR  note
+rst_ck        M      13840-13858,18590  in   line S: from inrow's gate 0 (its metal x 13838-13860 from the contact (13850,18537))
+rst_ck        M      6690,8357-8375     out  line S: on by eof's link F into the left-centre strips and the top-left logic
+ck_out        M      10847-10867,19310  in   from the clock block's vertical metal x 10845-10870
+ck_out        M      13703-13727,15918  out  the rail x 13715's top; bd1's and eof's gates hang on it
+ck_out        P      10600,18458-18482  out  the gate row of eof's inverter eof_w16040 = NOT ck_out
+ck_out        M      10230,17900-17916  out  ck_out #1: on west by eof (piece in350)
+ck_out        M      10432-10450,17238  out  ck_out #2: the pad (10439,17238) of eof's poly row
+rw_d          P      15162-15187,18555  in   from inrow's inverter group
+rw_d          M      16290-16306,17400  out  into bd2's region (this file draws it on to y 16200; bd2 from y 17400)
+rs_d          P      15790-15815,18555  in   from inrow's inverter group
+rs_d          M      16334-16350,17400  out  into bd2's region (its north end is (16342,16593), bd2)
+cs_d          M      16415-16441,18535  in   from inrow's inverter group, by the contact (16428,18535)
+cs_d          M      16377-16393,17400  out  into bd2's region (this file draws it on to y 16160)
