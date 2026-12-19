@@ -1,0 +1,16 @@
+# rdp2: ports. Format: NAME  LAYER  X,Y  DIR  note   (tools/ports.py). Made in run 2 (2026-12-19) from the notes' table.
+# run 2
+r4_b0_q       P  13415,9395-9413    out  = cnt_bus_b (alias): R4's bit 0, west onto mrach's row (its end 13425,9406)
+r7_b0_q       P  13415,9438-9457    out  = cnt_bus_c (alias): R7's bit 0, west onto mrach's row (its end 13425,9447)
+# run 1: the west edge and the left bundle
+wr_r6         P  13340,8287-8303    in   R6's write strobe, from the wiring channel
+rc_eq_r4      P  13340,8331-8347    out  R4's match, west to the wiring channel
+h_eq_r0half   M  13348,10700        out  comparator D's match, south on bundle track L0 (rdp3 draws it on)
+wr_r4         M  13391,10700        in   R4's write strobe, up bundle track L1 (rdp3 draws it on)
+h_eq_r0       M  13434,10700        out  comparator C's match, south on bundle track L2 (rdp3 draws it on)
+wr_r0         P  13750,10801-10829  in   R0's write strobe, from rdp3's pad
+# run 1: the north edge (rdp1 above): the rails
+vss           M  13365-13421,8040   -    rail x 13393
+vss           M  13753-13813,8040   -    rail x 13783
+vcc           M  13572-13628,8040   -    rail x 13600
+vcc           M  13962-14018,8040   -    rail x 13990

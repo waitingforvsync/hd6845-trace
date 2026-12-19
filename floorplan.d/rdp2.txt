@@ -6,4 +6,5 @@
 13360,8807:16160,9077  array  R4 register (7 bit) | vertical total; latches loaded by wr_r4 (strobe comes up bundle track L1); feeds the comparator above
 13360,8415:16160,8806  array  R4 comparator (7 bit) | XOR per bit and wired NOR against the row counter rc0..rc6 (the upper array's c lines, joined on firm geometry); output rc_eq_r4 leaves west at y 8339 to bd1's latch (eof)
 13360,8048:16160,8318  array  R6 register (7 bit) | vertical displayed. Same latch cells on the same data lines as R4; its strobe runs down the wiring channel to the R6 write strobe (so this is R6); its comparator is above (rdp1)
-13360,9080:16950,9560  route  routing zone | horizontal poly lines; carries R0 bit 7 (y 9487) and comparator D's output (y 9532); otherwise not traced
+13360,9080:16950,9560  route  routing zone | horizontal poly lines: R0 bit 7 (y 9487), comparator D's output (y 9532), the row counter's lines to the upper array (ucz) and the data lines (bust)
+13420,9070:13975,9460  route  nest at the routing zone's west end | bit 0 of R4 and bit 0 of R7 leave west here (cnt_bus_b, cnt_bus_c) to the top-centre logic; the VCC and VSS rails of the upper array step across to the lower array's

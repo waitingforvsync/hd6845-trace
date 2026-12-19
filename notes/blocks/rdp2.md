@@ -15,27 +15,26 @@ The **upper array** (y 8048-9080) has seven slices one place further left: tag `
 same x as the lower array's s0..s5 (so its columns are c-2..c4).
 Believed bit order of the lower array (see Logic, comparator D): s1..s7 = bits 0..6,
 s0 = bit 7, i.e. column cN = bit N and bit 7 sits left of c0. The upper array's bit
-order is not known.
+order is not known. (Since `bust`: `sm1` is bit 0, s0..s5 bits 1..6; the tags in the trace are `r4_b0`..`r4_b6`.)
 
 ## Status
 
-- Lower array, traced, placed, every instance checked: register row RC (8 latches) =
-  **R0**; comparator C above it (8 XORs, wired NOR) = "c = R0"; comparator D above that
-  (7 XORs, wired NOR), which compares c of each slice with the R0 bit of the next slice
-  = "c = R0 shifted by one bit"; the wiring between them; both equality lines out to
-  bundle tracks at the left edge; R0 bit 7's line round the array.
-- Upper array, cells placed and checked: register row RE (7 latches) = **R4** (strobe
-  traced to track L1, which rdp3 follows to `wr_r4`); comparator E above it (7 XORs,
-  wired NOR; output leaves west in poly at y 8339); register row RF (7 latches; strobe
-  leaves west in poly at y 8295, register not identified; its comparator is in rdp1).
-  The upper array's c lines and data lines are drawn only through these rows.
-- 311 transistors of this block; extracts with no errors and no open nets.
-- **Nothing in this block drives the lower `c` lines.** Each c track ends at its topmost
-  comparator contact (s1..s7 at y 9723 in comparator D, s0 at y 10244 in comparator C).
-  They are fed from rdp3's side (routing zone below row RA).
-- Not traced: the routing zone y 9080-9560 between the arrays (where the upper array's
-  c lines and data lines go), the other lines of the s0 column and of the left bundle,
-  x 16160-16950 at y 8100-9440 (a bundle of vertical lines).
+As of 2026-12-19 16:10 +0000 (run 2, a run of Tom Seddon's loop; Claude Fable 5.2). **The region is drawn: nothing known
+undrawn, and `trace/rdp2.txt` has no uncertain item** (`tools/undrawn.py 13350 8100 16950 10700 --cell 200 --layers DPM`,
+all files loaded: every cell 0-2 % except the strip x 16155-16265, y 8100-9050, which is empty field).
+
+- **Lower array** (run 1, 2026-11-15; never reviewed as a package): register row RC = **R0**; comparator C (`h_eq_r0`)
+  and comparator D (`h_eq_r0half`: the counter against R0 shifted one bit) above it; both match lines out to the left bundle.
+- **Upper array** (run 1): register row RE = **R4** with comparator E (`rc_eq_r4`); register row RF = **R6** (its
+  comparator is `rdp1`'s). Slice `sm1` is bit 0 (the data lines carry `db_b0`..`db_b6`). 311 transistors in this file.
+- **The routing zone, the s0 column and the left bundle**, which run 1 left, were drawn since by other packages
+  (`ucz`, `bust`, `mrach`, `eof`, `r3d`, `rdp1`, in their own files).
+- **Run 2** (wiring and supply metal, no transistor; reviewed, "Review"): the nest at the west end of the routing zone
+  (x 13420-13975, y 9070-9460), the last undrawn spot. **The two bus lines that had gates and no driver are the outputs of
+  two bit-0 latches: `cnt_bus_b` = `r4_b0_q` and `cnt_bus_c` = `r7_b0_q`** (aliases; no uncertain item), so in the
+  top-centre logic `tc1_o2950` = NOT `r4_b0_q` and `tc1_o4280` = NOT `r7_b0_q`. The thin through line x 13714
+  (`rdp2_t13714`) is `r7_b0_q`. The supply metal of the nest joins the upper array's rails x 13393 (VSS) and x 13600
+  (VCC) to the lower array's x 13783 and x 13990. Re-read items R77 and R78 are done for this package (nothing changed).
 
 ## Inventory
 
@@ -194,6 +193,114 @@ rc_eq_r4  = NOR(the seven x)              high when the seven uc lines equal RE
 - sm1 has a thin through line on its strap track (x 13714), as s7 has in the lower
   array (x 16838).
 
+## Run 2 (2026-12-19): the nest, and what drives `cnt_bus_b` and `cnt_bus_c`
+
+Four pieces: two wires, the nest's supply metal, one re-read. No transistor, no uncertain item. Full extraction:
+2,518 nets (four joins), 5,401 transistors, 0 errors, 0 warnings. Views in `cache/scratch/rdp2/` (not in git);
+every number below comes from a shared tool and can be re-run. Edge positions are the centres of the dark edge
+lines; the shapes are drawn to their inside.
+
+    cnt_bus_b = r4_b0_q        tc1_o2950 = NOT r4_b0_q      (the equation is tc1's, marked by tc1's items)
+    cnt_bus_c = r7_b0_q        tc1_o4280 = NOT r7_b0_q      (the same)
+
+`tools/unsure.py --names '^(cnt_bus_b|cnt_bus_c|r4_b0_q|r7_b0_q|rdp2_t13714)$'`: 0 nets joined only through
+uncertain items. The names are gathered by `@alias` (canonical `r4_b0_q`, `r7_b0_q`); the renames are a refresh's.
+
+### Piece `cb`: `cnt_bus_b` is the output of R4's bit 0
+
+Route, from `mrach`'s end (13425, y 9398-9414), all poly: row y 9395-9413 east to x 13578; riser x 13557-13578 up
+to y 9352; step row y 9352-9370 east to x 13598; column x 13579-13598 north to y 9134, under the VSS band
+(y 9273-9321) and the VCC metal (y 9134-9234); row y 9134-9153 east to a pad (13659-13690, 9129-9158); a contact
+(13670,9143); metal x 13661-13679 north, over the strobe row of R4 (y 9044-9072), into the strap of the latch
+`r4_b0` (the cell's strap, x 13641-13679, drawn to y 8975: load gate of inverter 1 to the output land, net `_q`).
+
+- **The strap runs on south to the pad** (what makes the join). `tools/tl5_tracks.py v 13670 8940 9165`: no
+  stretch of 20 px without metal in chip 2; without metal in both only bars of 8-9 px (edges beneath) and the pad's
+  ring (y 9121-9139). `tools/px.py col 13670 8962 9000 2 metal,metal1,acid1b`: metal in both chips but for one bar
+  y 8980-8988, the clean shot cream (protected) throughout. Control, the same column in R6's cell
+  (`px.py col 13670 8203 8241 2 ...`): the strap ends at y 8209 and open poly follows (clean shot 94-143/47-115).
+  View `padA_n.png` (4x).
+- **The contact**: green hole in the clean shot (`tl5_tracks.py`: 9145 (16 px, -28)), ring and bright centre in
+  the metal shot, the metal ends on it.
+- **No other contact on the poly** (`tools/tl5_tracks.py v 13589 9130 9400`, `h 9143 13580 13660`,
+  `h 9404 13420 13560`: no hole on the wire; the two hits at y 9372, 9390 lie south of the column's foot, on open
+  field). It crosses `bust`'s metal x 13445-13459 and `ucz`'s x 13500-13528 plain, and lies under both supply metals.
+- Edges: `px.py` cuts in the chip-2 stripped shot (rows y 9388, 9335, 9252; columns x 13480, 13545, 13568, 13592)
+  and in the clean shot under the metals (row y 9215, column x 13625). View `nest_s4.png` (4x, both stripped shots).
+
+### Piece `cc`: `cnt_bus_c` is the output of R7's bit 0
+
+Route, from `mrach`'s end (13425, y 9439-9455), poly: row y 9438-9457 east to x 13619; riser x 13601-13619 up to
+y 9395; row y 9395-9413 east to x 13664; column x 13644-13664 north to y 9178 under both supply metals; row
+y 9178-9196 east to x 13729; column x 13710-13729 north through a neck to a pad (13703-13734, 9086-9124); a contact
+(13717,9103). The pad's metal is **the thin through line x 13714** (edge lines x 13705 and 13727), which runs north
+as the latch cells' own track pieces through R4's row, comparator E and R6's row (run 1 drew it, `rdp2_t13714`),
+then over `rdp1`'s comparator of R6 (y 7557-8051, **undrawn until this run**) to the piece of R7's latch `r7_b0`
+(y 7292-7557), where it ends (`tl5_tracks.py v 13714 5500 7600`: no metal in both from y 6456 to 7297).
+
+- **In `r7_b0`'s cell a metal bridge joins the track to the cell's strap** (what makes the join; in `rdp1`'s
+  region, drawn here as `M 13660,7381:13716,7399`). `px.py row 7390 13636 13740 4 metal,metal1,acid1b`: metal from
+  x 13656 to 13720 with no edge line between, in both chips, and the clean shot cream throughout. Controls, the same
+  row in R6's and R4's cells (`row 8149`, `row 8908`): the strap's edge line at x 13684-13688, open poly x 13692-13700
+  (clean shot dark, 76-132), the track's edge line at x 13704. Views `lat3_m.png`, `lat3_c.png` (the three cells
+  side by side, 3.5x), `r7b0.png` (4x).
+- **The track is one metal from the pad to R7's cell.** `tools/tl3_thin.py 13704 13724 7290 9110 --thr 176 --min 8`:
+  the stretches dark in both chips are bars of 8-13 px, a 15-18 px bar at the same place in each of the three latch
+  cells (a poly row's two edges, row top + 110), the pad's ring, and **two of 37-38 px, y 7677-7714 and y 8437-8473,
+  over the tie box and neck of the match line's load (`rdp3_mpd1`) in each comparator**. On those
+  (`tools/eof_edgepair.py 13705 13727 8405 8480` and `... 7645 7720`): chip 2 has both edge lines on 59 and 58 of 76
+  rows and never neither; chip 1 on 59 and 64; the clean shot, where there is no metal, on 0 (`--layers acid1b`);
+  and the uncovered copy of the same box, the load of R7's comparator (`... 6886 6961`), on 0 of 76 in both chips.
+  Over the load's plate the clean shot is protected (`px.py col 13706 8400 8560 5 acid1b`: cream 237-253/160-188 on
+  y 8475-8530, and on y 8450-8460 between the two bars) and chip 1 shows the metal's body (`col 13720 ... metal1`).
+  So these stretches are drawn plain (trap 27, its paragraphs (a) and (b), with both controls).
+- **No contact on the track but the foot pad's.** The clean shot's hole test along it (`tl5_tracks.py v 13714 7500
+  9110`) is strongest at (13714,7341) (15 px, -36), in R7's cell where the track lies over the edge of the q tie
+  box; the same place in R4's and R6's cells reads -3 and 7. The track keeps its width there (`r7_tap.png`, 6x): read
+  as the box's floor (trap 26), not a contact. It would join the same net (the box is on `_q`).
+- **The neck** between the pad and the column (y 9124-9134): poly, 20 px wide, in the chip-2 stripped shot
+  (`px.py row 9128 13700 13742 3 acid`: orange x 13712-13724 between edges at 13707 and 13729) and red-brown in the
+  clean shot; the two dark bars across it (y 9114-9122, 9134-9142) are the pad metal's and the VCC band's edges.
+- **Field between the wire and `rc6`'s pad** (13647,9445), which it passes 8 px away: `px.py col 13652 9396 9450 2
+  acid,acid1b,metal`: the row's edge line y 9412-9418, then ground on y 9420-9426 (red equal to green in both
+  chip-2 shots, blue 76-87 against 51-56 on the poly), then the pad's outline from y 9428. `ucz` read it so too.
+- No hole on the poly (`tl5_tracks.py v 13654 9180 9410`, `v 13720 9125 9200`, `h 9187 13645 13730`,
+  `h 9447 13420 13610`: none).
+
+### Piece `sup`: the supply metal of the nest
+
+Metal only; edges from `px.py` cuts of the chip-2 metal shot (rows y 9110, 9170, 9218, 9255, 9300, 9360; columns
+x 13690, 13745, 13800, 13900, 13525, 13620, 13720). Views `nest_metal.png` (2.5x), `nest_metal_e.png` (3.2x),
+`vss_blk.png` (4x).
+
+- **VCC**: the rail x 13600 does not end at y 9080: it runs on to y 9234 (x 13581-13630), turns east as a band
+  y 9186-9234 to x 13761, rises (x 13713-13761) to a band y 9143-9191 and runs east into the rail x 13990. `bust`'s
+  and `ucz`'s poly columns (x 13833-13851, 13924-13940) cross under the upper band between their pads.
+- **VSS**: the rail x 13393's foot turns east (y 9230-9278) to a block (x 13493-13548, y 9230-9321) and a band
+  y 9273-9321 east to x 13804, the head of the lower array's first rail x 13783, which begins at the band (run 1
+  drew it from y 9400). A dark bar across the block at y 9267-9273 is a blemish of chip 2 (`px.py col 13530 9222
+  9330 3 metal,metal1,acid1b`: chip 1 has metal through, the clean shot field under metal throughout).
+- The two metals are 39 px apart (y 9234 to 9273). Both wires of pieces `cb` and `cc` pass under both, without a
+  contact. With this the upper array's two west rails are joined to the lower array's by drawn metal.
+
+### Piece `r78`: the long rows of this file are poly (re-read items R78, R77)
+
+R78 asks whether rows drawn as poly from a 3x view are diffusion. Under a rail the clean shot's red minus green
+(`tools/px.py pt X,Y acid1b --r 2`) is 42-49 on a certain poly row (R4's strobe, y 9058, under four rails) and
+24-27 on a certain diffusion (R4's match strip, y 8426, under four rails). The seven long rows of this file:
+
+| Row | Where measured | Red minus green |
+|---|---|---|
+| R0 bit 7's line round the array, y 9480-9494 | x 13990, 14174, 14381, 14565, 15162, 15942, 16332, 16516 | 56-65 |
+| comparator D's exit, y 9523-9541 | x 13990, 14174 | 58, 53 |
+| its line west, y 9828-9845 | x 13393, 13600, 13783 | 52, 47, 52 |
+| comparator C's line west, y 10001-10020 | x 13600, 13783 | 49, 53 |
+| R4's strobe under the rail x 13393, x 13385-13403 | y 9100, 9150, 9200, 9250 | 48-53 |
+| `rc_eq_r4`'s exit, y 8331-8347 | x 13393 | 54 |
+| R6's strobe, y 8287-8303 | x 13393 | 55 |
+
+All poly, as drawn. R77: the file's only copied cell is `rdp2_xor`, settled by `rdp1` run 2; the file has no `?` item.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -211,9 +318,11 @@ rc_eq_r4  = NOR(the seven x)              high when the seven uc lines equal RE
 | `db_b0`, `_s0`..`_s5` | metal | x 13455, 13845, 14236, 14626, 15016, 15407, 15797; north at y 8051, south at y 9075 | through | data lines of the upper array |
 | `rc0`, `_s0`..`_s5` | metal | x 13541, 13931, 14321, 14712, 15102, 15492, 15882; north at y 8051, south at y 9075 | in | compared with R4 (and by rdp1's comparator with RF) |
 | `r6_b0_q`, `_s0_q`..`_s5_q` | poly | x 13707, 14097, 14487, 14878, 15268, 15658, 16048 (22 wide) at y 8048 going north | out | RF's bits, into rdp1's comparator |
-| `rdp2_t13714` | metal | 13714,8051 north; 13714,9075 south | through | thin line on sm1's strap track |
-| `vss` | metal | x 13393, 13783, 14174, .., 16125 (8) at y 8040 going north; x 16516, 16906 at y 9540 going north | - | rails. x 13393 ends at y 9275; x 13783 is cut at y 9100-9400 (AMB-5) |
-| `vcc` | metal | x 13600, 13990, .., 15942 (7) at y 8040 going north; x 16332, 16723 at y 9540 going north | - | rails. x 13600 is drawn to y 9080 only (AMB-5) |
+| `r7_b0_q` (`rdp2_t13714`) | metal | 13714, y 7292-9114 | - | the thin line on sm1's strap track: bridged to the strap of `r7_b0` (run 2), foot pad (13717,9103); no port left |
+| `r4_b0_q` (`cnt_bus_b`) | poly | 13415, y 9395-9413, going west | out | R4's bit 0, onto `mrach`'s row (run 2, piece `cb`) |
+| `r7_b0_q` (`cnt_bus_c`) | poly | 13415, y 9438-9457, going west | out | R7's bit 0, onto `mrach`'s row (run 2, piece `cc`) |
+| `vss` | metal | x 13393, 13783, 14174, .., 16125 (8) at y 8040 going north; x 16516, 16906 at y 9540 going north | - | rails. x 13393 turns east at its foot (y 9230-9278) into the head of the lower piece of x 13783 (run 2, piece `sup`); the upper piece of x 13783 ends at y 9100 |
+| `vcc` | metal | x 13600, 13990, .., 15942 (7) at y 8040 going north; x 16332, 16723 at y 9540 going north | - | rails. x 13600 runs on to y 9234 and east into x 13990 (run 2, piece `sup`) |
 
 `r0_b7_q` (R0 bit of slice s0) leaves the region for 14 px at (16950-16964, 9480 to
 10020) and comes back; nothing else is on it out there as far as seen (`east1.png`).
@@ -243,45 +352,26 @@ rc_eq_r4  = NOR(the seven x)              high when the seven uc lines equal RE
   y 9400); the lower piece appears to be fed by a wide horizontal piece at about
   y 9250-9290 from the foot of the rail x 13393. Each piece is labelled by what its
   cells' lands and loads use.
+  **Corrected 2026-12-19 (run 2, piece `sup`): drawn, from cuts and 2.5-4x views.** The VCC strap is two bands
+  (y 9186-9234 and y 9143-9191); the VSS piece from the foot of x 13393 lies at y 9230-9321 and the lower piece of
+  x 13783 begins at it, at y 9273.
 - Inherited from rdp3's cells: its AMB-1 (hold device), AMB-7 (T7's diffusion, `?D`),
   AMB-8.
 
 ## Not done
 
-- **Routing zone y 9080-9560.** Here the upper array's data lines and c lines end on
-  contacts to horizontal poly lines (about twelve, y 9130-9450), and the lower array's
-  data lines begin. Needed to know which upper slice is which bit, how the two sets of
-  data lines are joined, and where `uc` comes from. Seen at 0.9x only (`rz_l.png`,
-  `rz_r.png`). Track scan (metal present, y): upper c tracks end at about 9176 (s0),
-  9218 (s1), 9242 (s2), 9196 (s3), 9153 (s4), 9108 (s5); upper data lines at 9370 (s0),
-  9055 (s1), 9285 (s2), 9241 (s3), 9196 (s4), 9055 (s5); lower data lines start at
-  about 9481 (s1), 9480 (s2), 9394 (s3), 9352 (s4), 9309 (s5), 9264 (s6), 9093 (s7).
-  Two extra tracks come down into the s0 column: x 14062 (top contact about 14061,9172)
-  and x 14105 (about 14109,9220).
-- RF's comparator and everything above y 8048 (rdp1).
-- x 16160-16950, y 8100-9440: vertical metal lines right of the upper array.
-- **s0 routing column, x 13800-14180, y 9440-10084** (`s0_d.png`, `bundle1.png`,
-  `ov_s0s1.png`). Poly bars come in from the west under the first VSS rail; seen, not
-  drawn:
-  - y 9612-9630: from a contact at (13563,9616) on L5's top end to a pad with a contact
-    at (13850,9620); metal hooks right and goes north on the T2 track position
-    (x 13890; track scan: metal y 9398-9629).
-  - y 9872-9888 ("P3"): from west of x 13330 to a pad with a contact at (14065,9877);
-    metal north on a track at x 14062.
-  - y 9958-9975 ("P4"): from the south-west (diagonal at x 13330-13405) to a pad with a
-    contact at (14105,9965); metal north on the strap track x 14105 (scan: y 9264-9952).
-  - a bar at y 9573 from a contact at about (13455,9573) east through the column;
-    a bar at y 9525 from L6's top contact (13607,9528) east to x 13786, then north.
-- **Left bundle, x 13330-13782, y 9440-10700**: only L0 and L2 south of their pads are
-  drawn. Seen at 1.28x (`bundle1.png`), coordinates approximate: L3 (`h_eq_r2`) ends on
-  a contact at (13475,9705), poly west along y 9705; L2's piece from the north ends at
-  (13433,9922), poly bar y 9915-9932 east to a contact at (13649,9919), which is the top
-  of L7 south (`rc_eq_r4`); L7's piece y 9593-9733 ends on a contact at (13649,9747),
-  poly west along y 9745; L8's top contact at (13691,9485); L0's upper piece
-  (y 9396-9646) and L2's top end share a poly bar at y 9661 that goes west. Track scan of
-  all twelve (gap 8) is in the run's log, not kept.
-- The upper pad (13692,10748) on L8 is in rdp3's file (`rc3`).
-- Which slice is which data bit (needs the data bus followed to the D pads).
+Nothing known undrawn in the region, and no uncertain item in `trace/rdp2.txt`. What is left is not tracing of new ground:
+
+1. **The package's first run was never reviewed** (2026-11-15, before the review rule): the two arrays are cell copies
+   compared by `tools/rdp3_cmp.py`, and `rdp1` run 2 reviewed the same cells; the wiring of run 1 (the comparators'
+   exits, R0 bit 7's line round the array y 9480-9494, the bars between slices) has had no independent reader except
+   where a later package met it.
+2. **Re-read items that still name this package**: R5 and R15 (the routing zone, now other packages' geometry), R6 and
+   R73 (full-length lines: this run read the through line x 13714 over its whole length; s7's `rdp3_t16837`, x 16838,
+   is not re-read), R66, R71, R74.
+3. R6's bit 0 (`r6_b0_q`) was looked at only where the through line passes its cell (no bridge, the strap ends at
+   y 8209): whether it has a wire of its own like bits 0 of R4 and R7 was not searched for.
+4. What `tc1_o2950` and `tc1_o4280` do is `tc1`'s (both equations are marked by `tc1`'s own uncertain items).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
