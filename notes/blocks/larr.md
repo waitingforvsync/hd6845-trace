@@ -1354,6 +1354,39 @@ the area's outline and the pad; chip 2's stripped shot under rail F (fringes).
 
 Round 10: no findings that change a connection.
 
+### Round 11 (eighth run): full review of the thirteen copies of `larr_yhold`, 2026-12-19
+
+A fresh agent (Claude Fable 5.2) on commit 268776d0: the copies in rows s0 and s2-s13 against the master.
+Told to suspect: a copy that differs at the edges of the groups (s0, s6, s7, s9, s10, s13 and what lies below
+its foot band); the offsets (dx 1 in the second and third groups; -477 and 5162 where `larr_lat` has -478 and
+5161), a copy a few px off bridging the pad and Y's area; the contact in each row (s11's hole dark in two
+stripped shots; s7, s10, s12 in chip 1) and any second contact; a poly across the foot band in one row (s2,
+s7, s13 class poly-coloured under the rail); the area in the gap; the middle band's two ends; anything a row
+has that the master's does not. 26 images (overlays of every copy at 3x, junctions at 4x in four shots),
+correlation of each copy with the master, `px.py`, the extraction and `tools/unsure.py`.
+
+No finding. Checked in every row and found as drawn: fourteen hold devices, 0 errors, 0 warnings, the strap
+node's equation FIRM in all fourteen; each copy within 1 px of the master (2 px for s10 in the clean shot), so
+the offsets stand; the contact (ring with a bright centre in chip 2's metal shot and a hole in the clean shot
+in every row, s11 included; no hole on the leg, the run, the neck or the foot band under any of the three
+metals); the foot band (flat tan under rail F in every row, red over green by 20-43, rows s2, s7 and s13 not
+poly; no poly in either gap, chip 2's blue 70-96; both edge lines unbroken, s13 included, with field south of
+it); Y and Z apart (field between run and neck and between area and foot band; the area's north edge line in
+four shots); the block (pad and block one poly, the middle band out at both ends into the area and the south
+box, field north of the block); Vm6's poly foot against the foot band's west end (two lines with a sliver of
+5-6 px, green in the clean shot in ten rows, neutral in s0 and s2, pinkish in s10 and s12, running on into
+green field north and south; no box). Blemishes, each absent from the other chip: a dark patch on s7's area
+in chip 2's metal shot (3987,14990); s7's field strip under the rail khaki in the clean shot; stains in the
+clean shot east of the pad in s4 and s8, between `eof`'s pad and the run in s6, in s10's east gap; spots on
+rail F over the foot band in chip 1's metal shot in s1, s3, s11. Not checked, or resting on the shots
+together: the two bands' entry into the south box (each shot has a line of its own there: the strap's edge
+line x 4096-4104 in the metal shots, the margin bar x 4088-4092 in the clean shot), as in the master; the
+poly-foot sliver in chip 2's metal shot at s11 and chip 1's at s13 (the other shots carry it); chip 2's
+stripped shot under rail F (fringes) and at s11 (stain); the implant; the gaps between the groups and what
+lies outside the cell's rectangles.
+
+Round 11: no findings.
+
 ## Not done
 
 Take next, in this order:
