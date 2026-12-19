@@ -174,7 +174,7 @@ transistors
   t168  at   1704,  8556  W/L  381/25   -     gate ma6_drv_in   ma6_pu <-> vss
   t169  at   1704,  8484  W/L  134/55   load  gate ma6_pu       ma6_pu <-> vcc
   t170  at   1704,  8747  W/L  133/42   load  gate ma6_pd       ma6_pd <-> vcc
-  t171  at   2628,  8516  W/L   47/18   -     gate cdp4_bus_s7  larr_mdat_m0 <-> vss
+  t171  at   2628,  8516  W/L   47/18   -     gate mac0         larr_mdat_m0 <-> vss
   t172  at   2750,  8487  W/L   30/53   load  gate larr_mdat_m0 vcc <-> larr_mdat_m0
   t173  at   2690,  8700  W/L  199/22   -     gate ral_n1_m1    ma1_drv_in <-> vss
   t174  at   2756,  8666  W/L   60/37   load  gate ma1_drv_in   ma1_drv_in <-> vcc
@@ -186,13 +186,13 @@ transistors
   t180  at   1121,  9336  W/L  690/16   -     gate ma6_pd       vss <-> ma6
   t181  at   1204,  9024  W/L  743/16   -     gate ma6_pu       vcc <-> ma6
   t182  at   1270,  8958  W/L  613/18   -     gate ma6_pu       vcc <-> ma6
-  t183  at   2628,  9123  W/L   47/18   -     gate cdp4_bus_s6  larr_mdat_m1 <-> vss
+  t183  at   2628,  9123  W/L   47/18   -     gate mac1         larr_mdat_m1 <-> vss
   t184  at   2750,  9094  W/L   30/53   load  gate larr_mdat_m1 vcc <-> larr_mdat_m1
   t185  at   2690,  9308  W/L  199/22   -     gate ral_n1_m2    ma2_drv_in <-> vss
   t186  at   2756,  9273  W/L   60/37   load  gate ma2_drv_in   ma2_drv_in <-> vcc
   t187  at   2567,  9358  W/L   16/90   hold  gate vss          ma2_drv_in <-> ral_a_m2
   t188  at   2586,  9558  W/L   68/25   -     gate ck_out       ral_a_m2 <-> larr_mdat_m2
-  t189  at   2628,  9731  W/L   47/18   -     gate cdp4_bus_s5  larr_mdat_m2 <-> vss
+  t189  at   2628,  9731  W/L   47/18   -     gate mac2         larr_mdat_m2 <-> vss
   t190  at   2750,  9702  W/L   30/53   load  gate larr_mdat_m2 vcc <-> larr_mdat_m2
   t191  at   2690,  9916  W/L  199/22   -     gate ral_n1_m3    ma3_drv_in <-> vss
   t192  at   2756,  9881  W/L   60/37   load  gate ma3_drv_in   ma3_drv_in <-> vcc
@@ -202,7 +202,7 @@ transistors
   t196  at   1704, 10309  W/L  133/42   load  gate ma7_pd       ma7_pd <-> vcc
   t197  at   2567,  9966  W/L   16/90   hold  gate vss          ma3_drv_in <-> ral_a_m3
   t198  at   2586, 10166  W/L   68/25   -     gate ck_out       ral_a_m3 <-> larr_mdat_m3
-  t199  at   2628, 10338  W/L   47/18   -     gate cdp4_bus_s4  larr_mdat_m3 <-> vss
+  t199  at   2628, 10338  W/L   47/18   -     gate mac3         larr_mdat_m3 <-> vss
   t200  at   2750, 10309  W/L   30/53   load  gate larr_mdat_m3 vcc <-> larr_mdat_m3
   t201  at   1204, 10670  W/L  743/18   -     gate ma7_pu       ma7 <-> vcc
   t202  at   1204, 10746  W/L  743/15   -     gate ma7_pd       ma7 <-> vss
@@ -215,13 +215,13 @@ transistors
   t209  at   2852, 10611  W/L   22/52   load  gate larr_cin_s0  vcc <-> larr_cin_s0
   t210  at   2586, 10816  W/L   68/25   -     gate ck_out       ral_a_m4 <-> larr_mdat_m4
   t211  at   2567, 10617  W/L   16/90   hold  gate vss          ma4_drv_in <-> ral_a_m4
-  t212  at   2628, 10988  W/L   47/18   -     gate cdp4_bus_s3  larr_mdat_m4 <-> vss
+  t212  at   2628, 10988  W/L   47/18   -     gate mac4         larr_mdat_m4 <-> vss
   t213  at   2750, 10959  W/L   30/53   load  gate larr_mdat_m4 vcc <-> larr_mdat_m4
   t214  at   2690, 11174  W/L  199/22   -     gate ral_n1_m5    ma5_drv_in <-> vss
   t215  at   2756, 11139  W/L   60/37   load  gate ma5_drv_in   ma5_drv_in <-> vcc
   t216  at   2567, 11224  W/L   16/90   hold  gate vss          ma5_drv_in <-> ral_a_m5
   t217  at   2586, 11424  W/L   68/25   -     gate ck_out       ral_a_m5 <-> larr_mdat_m5
-  t218  at   2628, 11596  W/L   47/18   -     gate cdp4_bus_s2  vss <-> larr_mdat_m5
+  t218  at   2628, 11596  W/L   47/18   -     gate mac5         vss <-> larr_mdat_m5
   t219  at   2750, 11567  W/L   30/53   load  gate larr_mdat_m5 vcc <-> larr_mdat_m5
   t220  at   1704, 11964  W/L  381/25   -     gate ma8_pu       vss <-> ma8_pd
   t221  at   1704, 11852  W/L  381/25   -     gate ma8_drv_in   ma8_pu <-> vss
@@ -237,13 +237,13 @@ transistors
   t231  at   1150, 12557  W/L  633/18   -     gate ma8_pd       vss <-> ma8
   t232  at   1121, 12633  W/L  690/16   -     gate ma8_pd       vss <-> ma8
   t233  at   1270, 12255  W/L  613/18   -     gate ma8_pu       vcc <-> ma8
-  t234  at   2628, 12398  W/L   47/18   -     gate cdp4_bus_s1  vss <-> larr_mdat_m6
+  t234  at   2628, 12398  W/L   47/18   -     gate mac6         vss <-> larr_mdat_m6
   t235  at   2750, 12369  W/L   30/53   load  gate larr_mdat_m6 vcc <-> larr_mdat_m6
   t236  at   2692, 12670  W/L  199/22   -     gate ral_n1_m7    ma7_drv_in <-> vss
   t237  at   2758, 12635  W/L   60/37   load  gate ma7_drv_in   ma7_drv_in <-> vcc
   t238  at   2568, 12720  W/L   16/90   hold  gate vss          ma7_drv_in <-> ral_a_m7
   t239  at   2587, 12920  W/L   68/25   -     gate ck_out       ral_a_m7 <-> larr_mdat_m7
-  t240  at   2628, 13093  W/L   47/18   -     gate cdp4_bus_s0  larr_mdat_m7 <-> vss
+  t240  at   2628, 13093  W/L   47/18   -     gate mac7         larr_mdat_m7 <-> vss
   t241  at   2750, 13064  W/L   30/53   load  gate larr_mdat_m7 vcc <-> larr_mdat_m7
   t242  at   2692, 13322  W/L  199/22   -     gate ral_n1_m8    ma8_drv_in <-> vss
   t243  at   2758, 13287  W/L   60/37   load  gate ma8_drv_in   ma8_drv_in <-> vcc
@@ -255,7 +255,7 @@ transistors
   t249  at   1206, 13728  W/L  743/15   -     gate ma9_pd       ma9 <-> vss
   t250  at   1150, 13653  W/L  633/18   -     gate ma9_pd       ma9 <-> vss
   t251  at   1122, 13577  W/L  690/16   -     gate ma9_pd       vss <-> ma9
-  t252  at   2628, 13743  W/L   47/18   -     gate cdp3_g_c7    larr_mdat_m8 <-> vss
+  t252  at   2628, 13743  W/L   47/18   -     gate mac8         larr_mdat_m8 <-> vss
   t253  at   2750, 13714  W/L   30/53   load  gate larr_mdat_m8 vcc <-> larr_mdat_m8
   t254  at   1706, 14166  W/L  133/42   load  gate ma9_pd       vcc <-> ma9_pd
   t255  at   1704, 14246  W/L  381/25   -     gate ma9_pu       ma9_pd <-> vss
@@ -282,13 +282,13 @@ transistors
   t276  at   1704, 15806  W/L  381/25   -     gate ma10_pu      ma10_pd <-> vss
   t277  at   1706, 15727  W/L  133/42   load  gate ma10_pd      vcc <-> ma10_pd
   t278  at   1706, 15990  W/L  134/55   load  gate ma10_pu      ma10_pu <-> vcc
-  t279  at   2630, 15869  W/L   47/18   -     gate cdp3_g_c6    larr_mdat_m9 <-> vss
+  t279  at   2630, 15869  W/L   47/18   -     gate mac9         larr_mdat_m9 <-> vss
   t280  at   2752, 15840  W/L   30/53   load  gate larr_mdat_m9 vcc <-> larr_mdat_m9
   t281  at   2692, 16140  W/L  199/22   -     gate ral_n1_m10   ma10_drv_in <-> vss
   t282  at   2758, 16106  W/L   60/37   load  gate ma10_drv_in  ma10_drv_in <-> vcc
   t283  at   2568, 16191  W/L   16/90   hold  gate vss          ma10_drv_in <-> ral_a_m10
   t284  at   2587, 16390  W/L   68/25   -     gate ck_out       ral_a_m10 <-> larr_mdat_m10
-  t285  at   2630, 16563  W/L   47/18   -     gate cdp3_g_c5    larr_mdat_m10 <-> vss
+  t285  at   2630, 16563  W/L   47/18   -     gate mac10        larr_mdat_m10 <-> vss
   t286  at   2752, 16534  W/L   30/53   load  gate larr_mdat_m10 vcc <-> larr_mdat_m10
   t287  at   1206, 16937  W/L  743/18   -     gate ma11_pu      ma11 <-> vcc
   t288  at   1206, 17021  W/L  743/16   -     gate ma11_pu      ma11 <-> vcc
@@ -297,7 +297,7 @@ transistors
   t291  at   1150, 16785  W/L  633/18   -     gate ma11_pd      vss <-> ma11
   t292  at   1122, 16709  W/L  690/16   -     gate ma11_pd      vss <-> ma11
   t293  at   2752, 16942  W/L   30/53   load  gate larr_mdat_m11 larr_mdat_m11 <-> vcc
-  t294  at   2630, 16913  W/L   47/18   -     gate cdp3_g_c4    vss <-> larr_mdat_m11
+  t294  at   2630, 16913  W/L   47/18   -     gate mac11        vss <-> larr_mdat_m11
   t295  at   2588, 17086  W/L   68/25   -     gate ck_out       larr_mdat_m11 <-> ral_a_m11
   t296  at   2569, 17285  W/L   16/90   hold  gate vss          ral_a_m11 <-> ma11_drv_in
   t297  at   1706, 17560  W/L  134/55   load  gate ma11_pu      ma11_pu <-> vcc
@@ -307,13 +307,13 @@ transistors
   t301  at   2758, 17370  W/L   60/37   load  gate ma11_drv_in  vcc <-> ma11_drv_in
   t302  at   2692, 17336  W/L  199/22   -     gate ral_n1_m11   vss <-> ma11_drv_in
   t303  at   2752, 17593  W/L   30/53   load  gate larr_mdat_m12 larr_mdat_m12 <-> vcc
-  t304  at   2630, 17564  W/L   47/18   -     gate cdp3_g_c3    vss <-> larr_mdat_m12
+  t304  at   2630, 17564  W/L   47/18   -     gate mac12        vss <-> larr_mdat_m12
   t305  at   2588, 17736  W/L   68/25   -     gate ck_out       larr_mdat_m12 <-> ral_a_m12
   t306  at   2569, 17935  W/L   16/90   hold  gate vss          ral_a_m12 <-> ma12_drv_in
   t307  at   2758, 18020  W/L   60/37   load  gate ma12_drv_in  vcc <-> ma12_drv_in
   t308  at   2692, 17986  W/L  199/22   -     gate ral_n1_m12   vss <-> ma12_drv_in
   t309  at   2752, 18244  W/L   30/53   load  gate larr_mdat_m13 larr_mdat_m13 <-> vcc
-  t310  at   2630, 18215  W/L   47/18   -     gate cdp3_g_c2    larr_mdat_m13 <-> vss
+  t310  at   2630, 18215  W/L   47/18   -     gate mac13        larr_mdat_m13 <-> vss
   t311  at   2588, 18386  W/L   68/25   -     gate ck_out       larr_mdat_m13 <-> ral_a_m13
   t312  at   2569, 18586  W/L   16/90   hold  gate vss          ral_a_m13 <-> ma13_drv_in
   t313  at   1206, 18662  W/L  743/18   -     gate ma12_pu      ma12 <-> vcc
@@ -643,24 +643,24 @@ transistors
   t637  at   3124, 11231  W/L   37/42   load  gate larr_cout_s0 larr_cout_s0 <-> vcc
   t638  at   3218, 11332  W/L   30/55   load  gate larr_n2_s0   vcc <-> larr_n2_s0
   t639  at   3334, 11454  W/L   20/86   hold  gate vss          larr_n2_s0 <-> larr_g6_s0
-  t640  at   3852, 11420  W/L   71/21   -     gate larr_vm6     larr_g6_s0 <-> eof_wstrap_s0
+  t640  at   3852, 11420  W/L   71/21   -     gate mac_ck_hi    larr_g6_s0 <-> eof_wstrap_s0
   t641  at   4044, 11434  W/L   20/87   hold  gate vss          larr_y_s0 <-> eof_wstrap_s0
-  t642  at   3969, 11320  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s0
-  t643  at   4061, 11316  W/L  193/25   -     gate eof_pdg_s0   cdp4_bus_s7 <-> vss
-  t644  at   4170, 11293  W/L   66/39   load  gate cdp4_bus_s7  vcc <-> cdp4_bus_s7
+  t642  at   3969, 11320  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s0
+  t643  at   4061, 11316  W/L  193/25   -     gate eof_pdg_s0   mac0 <-> vss
+  t644  at   4170, 11293  W/L   66/39   load  gate mac0         vcc <-> mac0
   t645  at   4170, 11161  W/L   36/39   load  gate eof_wstrap_s0 eof_wstrap_s0 <-> vcc
   t646  at   4087, 11194  W/L  105/28   -     gate eof_pdg_s0   eof_wstrap_s0 <-> vss
   t647  at   3986, 11192  W/L  110/22   -     gate larr_y_s0    eof_pdg_s0 <-> vss
   t648  at   3901, 11162  W/L   36/38   load  gate eof_pdg_s0   vcc <-> eof_pdg_s0
   t649  at   3792, 11141  W/L   36/48   load  gate larr_x2_s0   vcc <-> larr_x2_s0
   t650  at   3715, 11132  W/L   54/20   -     gate larr_ld_s0   vss <-> larr_x2_s0
-  t651  at   3588, 11186  W/L   55/21   -     gate larr_vm3     larr_x2_s0 <-> larr_x1_s0
-  t652  at   3524, 11186  W/L   55/22   -     gate larr_vm2     larr_n3_s0 <-> larr_x1_s0
+  t651  at   3588, 11186  W/L   55/21   -     gate mac_ld       larr_x2_s0 <-> larr_x1_s0
+  t652  at   3524, 11186  W/L   55/22   -     gate mac_cnt      larr_n3_s0 <-> larr_x1_s0
   t653  at   3446, 11104  W/L   48/35   load  gate larr_n3_s0   larr_n3_s0 <-> vcc
   t654  at   3370, 11124  W/L   75/24   -     gate larr_mid_s0  vss <-> larr_n3_s0
   t655  at   3278, 11119  W/L   72/28   -     gate larr_cin_s0  vss <-> larr_a_s0
   t656  at   3222, 11104  W/L   31/45   load  gate larr_a_s0    vcc <-> larr_a_s0
-  t657  at   3784, 11309  W/L   70/21   -     gate larr_vm5     larr_n5_s0 <-> larr_y_s0
+  t657  at   3784, 11309  W/L   70/21   -     gate mac_ck_lo    larr_n5_s0 <-> larr_y_s0
   t658  at   3716, 11302  W/L   56/19   -     gate vss          vss <-> larr_n5_s0
   t659  at   3638, 11302  W/L   63/21   -     gate larr_x1_s0   larr_n5_s0 <-> vss
   t660  at   3564, 11289  W/L   30/57   load  gate larr_n5_s0   vcc <-> larr_n5_s0
@@ -671,30 +671,30 @@ transistors
   t665  at   3278, 11202  W/L   51/29   -     gate larr_cin_s0  larr_n4_s0 <-> larr_mid_s0
   t666  at   3090, 11140  W/L  131/24   -     gate larr_a_s0    larr_cout_s0 <-> vss
   t667  at   3009, 11234  W/L  138/27   -     gate larr_n4_s0   larr_cout_s0 <-> vss
-  t668  at   3520, 11432  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s0
+  t668  at   3520, 11432  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s0
   t669  at   2990, 11332  W/L   70/25   -     gate larr_n4_s0   larr_l0_g0 <-> vss
   t670  at   3009, 11712  W/L  138/27   -     gate larr_n4_s1   larr_cout_s1 <-> vss
   t671  at   3124, 11709  W/L   37/42   load  gate larr_cout_s1 larr_cout_s1 <-> vcc
   t672  at   3218, 11810  W/L   30/55   load  gate larr_n2_s1   vcc <-> larr_n2_s1
   t673  at   3334, 11932  W/L   20/86   hold  gate vss          larr_n2_s1 <-> larr_g6_s1
-  t674  at   3852, 11898  W/L   71/21   -     gate larr_vm6     eof_wstrap_s1 <-> larr_g6_s1
+  t674  at   3852, 11898  W/L   71/21   -     gate mac_ck_hi    eof_wstrap_s1 <-> larr_g6_s1
   t675  at   4044, 11911  W/L   20/87   hold  gate vss          larr_y_s1 <-> eof_wstrap_s1
-  t676  at   3969, 11797  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s1
-  t677  at   4061, 11794  W/L  193/25   -     gate eof_pdg_s1   cdp4_bus_s6 <-> vss
-  t678  at   4170, 11770  W/L   66/39   load  gate cdp4_bus_s6  vcc <-> cdp4_bus_s6
+  t676  at   3969, 11797  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s1
+  t677  at   4061, 11794  W/L  193/25   -     gate eof_pdg_s1   mac1 <-> vss
+  t678  at   4170, 11770  W/L   66/39   load  gate mac1         vcc <-> mac1
   t679  at   4170, 11638  W/L   36/39   load  gate eof_wstrap_s1 eof_wstrap_s1 <-> vcc
   t680  at   4087, 11672  W/L  105/28   -     gate eof_pdg_s1   eof_wstrap_s1 <-> vss
   t681  at   3986, 11670  W/L  110/22   -     gate larr_y_s1    eof_pdg_s1 <-> vss
   t682  at   3901, 11639  W/L   36/38   load  gate eof_pdg_s1   vcc <-> eof_pdg_s1
   t683  at   3792, 11619  W/L   36/48   load  gate larr_x2_s1   vcc <-> larr_x2_s1
   t684  at   3715, 11610  W/L   54/20   -     gate larr_ld_s1   vss <-> larr_x2_s1
-  t685  at   3588, 11664  W/L   55/21   -     gate larr_vm3     larr_x2_s1 <-> larr_x1_s1
-  t686  at   3524, 11664  W/L   55/22   -     gate larr_vm2     larr_n3_s1 <-> larr_x1_s1
+  t685  at   3588, 11664  W/L   55/21   -     gate mac_ld       larr_x2_s1 <-> larr_x1_s1
+  t686  at   3524, 11664  W/L   55/22   -     gate mac_cnt      larr_n3_s1 <-> larr_x1_s1
   t687  at   3446, 11582  W/L   48/35   load  gate larr_n3_s1   larr_n3_s1 <-> vcc
   t688  at   3370, 11602  W/L   75/24   -     gate larr_mid_s1  vss <-> larr_n3_s1
   t689  at   3278, 11597  W/L   72/28   -     gate larr_cout_s0 vss <-> larr_a_s1
   t690  at   3222, 11582  W/L   31/45   load  gate larr_a_s1    vcc <-> larr_a_s1
-  t691  at   3784, 11787  W/L   70/21   -     gate larr_vm5     larr_y_s1 <-> larr_n5_s1
+  t691  at   3784, 11787  W/L   70/21   -     gate mac_ck_lo    larr_y_s1 <-> larr_n5_s1
   t692  at   3716, 11780  W/L   56/19   -     gate vss          vss <-> larr_n5_s1
   t693  at   3638, 11780  W/L   63/21   -     gate larr_x1_s1   larr_n5_s1 <-> vss
   t694  at   3564, 11767  W/L   30/57   load  gate larr_n5_s1   vcc <-> larr_n5_s1
@@ -704,29 +704,29 @@ transistors
   t698  at   3200, 11680  W/L   50/24   -     gate larr_a_s1    larr_mid_s1 <-> larr_n2_s1
   t699  at   3278, 11680  W/L   51/29   -     gate larr_cout_s0 larr_n4_s1 <-> larr_mid_s1
   t700  at   3090, 11618  W/L  131/24   -     gate larr_a_s1    larr_cout_s1 <-> vss
-  t701  at   3520, 11910  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s1
+  t701  at   3520, 11910  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s1
   t702  at   2990, 11810  W/L   70/25   -     gate larr_n4_s1   vss <-> larr_l0_g0
   t703  at   3124, 12186  W/L   37/42   load  gate larr_cout_s2 larr_cout_s2 <-> vcc
   t704  at   3218, 12287  W/L   30/55   load  gate larr_n2_s2   vcc <-> larr_n2_s2
   t705  at   3334, 12410  W/L   20/86   hold  gate vss          larr_n2_s2 <-> larr_g6_s2
-  t706  at   3852, 12374  W/L   71/21   -     gate larr_vm6     eof_wstrap_s2 <-> larr_g6_s2
+  t706  at   3852, 12374  W/L   71/21   -     gate mac_ck_hi    eof_wstrap_s2 <-> larr_g6_s2
   t707  at   4044, 12388  W/L   20/87   hold  gate vss          larr_y_s2 <-> eof_wstrap_s2
-  t708  at   3969, 12274  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s2
-  t709  at   4061, 12270  W/L  193/25   -     gate eof_pdg_s2   cdp4_bus_s5 <-> vss
-  t710  at   4170, 12247  W/L   66/39   load  gate cdp4_bus_s5  vcc <-> cdp4_bus_s5
+  t708  at   3969, 12274  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s2
+  t709  at   4061, 12270  W/L  193/25   -     gate eof_pdg_s2   mac2 <-> vss
+  t710  at   4170, 12247  W/L   66/39   load  gate mac2         vcc <-> mac2
   t711  at   4170, 12115  W/L   36/39   load  gate eof_wstrap_s2 eof_wstrap_s2 <-> vcc
   t712  at   4087, 12148  W/L  105/28   -     gate eof_pdg_s2   eof_wstrap_s2 <-> vss
   t713  at   3986, 12146  W/L  110/22   -     gate larr_y_s2    eof_pdg_s2 <-> vss
   t714  at   3901, 12116  W/L   36/38   load  gate eof_pdg_s2   vcc <-> eof_pdg_s2
   t715  at   3792, 12096  W/L   36/48   load  gate larr_x2_s2   vcc <-> larr_x2_s2
   t716  at   3715, 12087  W/L   54/20   -     gate larr_ld_s2   vss <-> larr_x2_s2
-  t717  at   3588, 12142  W/L   55/21   -     gate larr_vm3     larr_x2_s2 <-> larr_x1_s2
-  t718  at   3524, 12142  W/L   55/22   -     gate larr_vm2     larr_n3_s2 <-> larr_x1_s2
+  t717  at   3588, 12142  W/L   55/21   -     gate mac_ld       larr_x2_s2 <-> larr_x1_s2
+  t718  at   3524, 12142  W/L   55/22   -     gate mac_cnt      larr_n3_s2 <-> larr_x1_s2
   t719  at   3446, 12060  W/L   48/35   load  gate larr_n3_s2   larr_n3_s2 <-> vcc
   t720  at   3370, 12080  W/L   75/24   -     gate larr_mid_s2  vss <-> larr_n3_s2
   t721  at   3278, 12074  W/L   72/28   -     gate larr_cout_s1 vss <-> larr_a_s2
   t722  at   3222, 12060  W/L   31/45   load  gate larr_a_s2    vcc <-> larr_a_s2
-  t723  at   3784, 12264  W/L   70/21   -     gate larr_vm5     larr_n5_s2 <-> larr_y_s2
+  t723  at   3784, 12264  W/L   70/21   -     gate mac_ck_lo    larr_n5_s2 <-> larr_y_s2
   t724  at   3716, 12257  W/L   56/19   -     gate vss          vss <-> larr_n5_s2
   t725  at   3638, 12257  W/L   63/21   -     gate larr_x1_s2   larr_n5_s2 <-> vss
   t726  at   3564, 12244  W/L   30/57   load  gate larr_n5_s2   vcc <-> larr_n5_s2
@@ -737,30 +737,30 @@ transistors
   t731  at   3278, 12157  W/L   51/29   -     gate larr_cout_s1 larr_n4_s2 <-> larr_mid_s2
   t732  at   3090, 12094  W/L  131/24   -     gate larr_a_s2    larr_cout_s2 <-> vss
   t733  at   3009, 12190  W/L  138/27   -     gate larr_n4_s2   larr_cout_s2 <-> vss
-  t734  at   3520, 12388  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s2
+  t734  at   3520, 12388  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s2
   t735  at   2990, 12287  W/L   70/25   -     gate larr_n4_s2   larr_l0_g0 <-> vss
   t736  at   3009, 12666  W/L  138/27   -     gate larr_n4_s3   larr_cout_s3 <-> vss
   t737  at   3124, 12663  W/L   37/42   load  gate larr_cout_s3 larr_cout_s3 <-> vcc
   t738  at   3218, 12764  W/L   30/55   load  gate larr_n2_s3   vcc <-> larr_n2_s3
   t739  at   3334, 12886  W/L   20/86   hold  gate vss          larr_n2_s3 <-> larr_g6_s3
-  t740  at   3852, 12852  W/L   71/21   -     gate larr_vm6     eof_wstrap_s3 <-> larr_g6_s3
+  t740  at   3852, 12852  W/L   71/21   -     gate mac_ck_hi    eof_wstrap_s3 <-> larr_g6_s3
   t741  at   4044, 12865  W/L   20/87   hold  gate vss          larr_y_s3 <-> eof_wstrap_s3
-  t742  at   3969, 12751  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s3
-  t743  at   4061, 12748  W/L  193/25   -     gate eof_pdg_s3   cdp4_bus_s4 <-> vss
-  t744  at   4170, 12724  W/L   66/39   load  gate cdp4_bus_s4  vcc <-> cdp4_bus_s4
+  t742  at   3969, 12751  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s3
+  t743  at   4061, 12748  W/L  193/25   -     gate eof_pdg_s3   mac3 <-> vss
+  t744  at   4170, 12724  W/L   66/39   load  gate mac3         vcc <-> mac3
   t745  at   4170, 12592  W/L   36/39   load  gate eof_wstrap_s3 eof_wstrap_s3 <-> vcc
   t746  at   4087, 12626  W/L  105/28   -     gate eof_pdg_s3   eof_wstrap_s3 <-> vss
   t747  at   3986, 12624  W/L  110/22   -     gate larr_y_s3    eof_pdg_s3 <-> vss
   t748  at   3901, 12593  W/L   36/38   load  gate eof_pdg_s3   vcc <-> eof_pdg_s3
   t749  at   3792, 12573  W/L   36/48   load  gate larr_x2_s3   vcc <-> larr_x2_s3
   t750  at   3715, 12564  W/L   54/20   -     gate larr_ld_s3   vss <-> larr_x2_s3
-  t751  at   3588, 12618  W/L   55/21   -     gate larr_vm3     larr_x2_s3 <-> larr_x1_s3
-  t752  at   3524, 12618  W/L   55/22   -     gate larr_vm2     larr_n3_s3 <-> larr_x1_s3
+  t751  at   3588, 12618  W/L   55/21   -     gate mac_ld       larr_x2_s3 <-> larr_x1_s3
+  t752  at   3524, 12618  W/L   55/22   -     gate mac_cnt      larr_n3_s3 <-> larr_x1_s3
   t753  at   3446, 12536  W/L   48/35   load  gate larr_n3_s3   larr_n3_s3 <-> vcc
   t754  at   3370, 12556  W/L   75/24   -     gate larr_mid_s3  vss <-> larr_n3_s3
   t755  at   3278, 12551  W/L   72/28   -     gate larr_cout_s2 vss <-> larr_a_s3
   t756  at   3222, 12536  W/L   31/45   load  gate larr_a_s3    vcc <-> larr_a_s3
-  t757  at   3784, 12741  W/L   70/21   -     gate larr_vm5     larr_y_s3 <-> larr_n5_s3
+  t757  at   3784, 12741  W/L   70/21   -     gate mac_ck_lo    larr_y_s3 <-> larr_n5_s3
   t758  at   3716, 12734  W/L   56/19   -     gate vss          vss <-> larr_n5_s3
   t759  at   3638, 12734  W/L   63/21   -     gate larr_x1_s3   larr_n5_s3 <-> vss
   t760  at   3564, 12721  W/L   30/57   load  gate larr_n5_s3   vcc <-> larr_n5_s3
@@ -770,29 +770,29 @@ transistors
   t764  at   3200, 12634  W/L   50/24   -     gate larr_a_s3    larr_mid_s3 <-> larr_n2_s3
   t765  at   3278, 12634  W/L   51/29   -     gate larr_cout_s2 larr_n4_s3 <-> larr_mid_s3
   t766  at   3090, 12572  W/L  131/24   -     gate larr_a_s3    larr_cout_s3 <-> vss
-  t767  at   3520, 12864  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s3
+  t767  at   3520, 12864  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s3
   t768  at   2990, 12764  W/L   70/25   -     gate larr_n4_s3   larr_l0_g0 <-> vss
   t769  at   3124, 13140  W/L   37/42   load  gate larr_cout_s4 larr_cout_s4 <-> vcc
   t770  at   3218, 13241  W/L   30/55   load  gate larr_n2_s4   vcc <-> larr_n2_s4
   t771  at   3334, 13364  W/L   20/86   hold  gate vss          larr_n2_s4 <-> larr_g6_s4
-  t772  at   3852, 13328  W/L   71/21   -     gate larr_vm6     larr_g6_s4 <-> eof_wstrap_s4
+  t772  at   3852, 13328  W/L   71/21   -     gate mac_ck_hi    larr_g6_s4 <-> eof_wstrap_s4
   t773  at   4044, 13342  W/L   20/87   hold  gate vss          larr_y_s4 <-> eof_wstrap_s4
-  t774  at   3969, 13228  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s4
-  t775  at   4061, 13224  W/L  193/25   -     gate eof_pdg_s4   cdp4_bus_s3 <-> vss
-  t776  at   4170, 13201  W/L   66/39   load  gate cdp4_bus_s3  vcc <-> cdp4_bus_s3
+  t774  at   3969, 13228  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s4
+  t775  at   4061, 13224  W/L  193/25   -     gate eof_pdg_s4   mac4 <-> vss
+  t776  at   4170, 13201  W/L   66/39   load  gate mac4         vcc <-> mac4
   t777  at   4170, 13069  W/L   36/39   load  gate eof_wstrap_s4 eof_wstrap_s4 <-> vcc
   t778  at   4087, 13102  W/L  105/28   -     gate eof_pdg_s4   eof_wstrap_s4 <-> vss
   t779  at   3986, 13100  W/L  110/22   -     gate larr_y_s4    eof_pdg_s4 <-> vss
   t780  at   3901, 13070  W/L   36/38   load  gate eof_pdg_s4   vcc <-> eof_pdg_s4
   t781  at   3792, 13050  W/L   36/48   load  gate larr_x2_s4   vcc <-> larr_x2_s4
   t782  at   3715, 13041  W/L   54/20   -     gate larr_ld_s4   vss <-> larr_x2_s4
-  t783  at   3588, 13096  W/L   55/21   -     gate larr_vm3     larr_x1_s4 <-> larr_x2_s4
-  t784  at   3524, 13096  W/L   55/22   -     gate larr_vm2     larr_n3_s4 <-> larr_x1_s4
+  t783  at   3588, 13096  W/L   55/21   -     gate mac_ld       larr_x1_s4 <-> larr_x2_s4
+  t784  at   3524, 13096  W/L   55/22   -     gate mac_cnt      larr_n3_s4 <-> larr_x1_s4
   t785  at   3446, 13014  W/L   48/35   load  gate larr_n3_s4   larr_n3_s4 <-> vcc
   t786  at   3370, 13034  W/L   75/24   -     gate larr_mid_s4  vss <-> larr_n3_s4
   t787  at   3278, 13028  W/L   72/28   -     gate larr_cout_s3 vss <-> larr_a_s4
   t788  at   3222, 13014  W/L   31/45   load  gate larr_a_s4    vcc <-> larr_a_s4
-  t789  at   3784, 13218  W/L   70/21   -     gate larr_vm5     larr_n5_s4 <-> larr_y_s4
+  t789  at   3784, 13218  W/L   70/21   -     gate mac_ck_lo    larr_n5_s4 <-> larr_y_s4
   t790  at   3716, 13211  W/L   56/19   -     gate vss          vss <-> larr_n5_s4
   t791  at   3638, 13211  W/L   63/21   -     gate larr_x1_s4   larr_n5_s4 <-> vss
   t792  at   3564, 13198  W/L   30/57   load  gate larr_n5_s4   vcc <-> larr_n5_s4
@@ -803,28 +803,28 @@ transistors
   t797  at   3278, 13111  W/L   51/29   -     gate larr_cout_s3 larr_n4_s4 <-> larr_mid_s4
   t798  at   3090, 13048  W/L  131/24   -     gate larr_a_s4    larr_cout_s4 <-> vss
   t799  at   3009, 13144  W/L  138/27   -     gate larr_n4_s4   larr_cout_s4 <-> vss
-  t800  at   3520, 13342  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s4
+  t800  at   3520, 13342  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s4
   t801  at   2990, 13241  W/L   70/25   -     gate larr_n4_s4   vss <-> larr_l0_g0
   t802  at   3218, 13719  W/L   30/55   load  gate larr_n2_s5   vcc <-> larr_n2_s5
   t803  at   3334, 13842  W/L   20/86   hold  gate vss          larr_n2_s5 <-> larr_g6_s5
-  t804  at   3852, 13806  W/L   71/21   -     gate larr_vm6     larr_g6_s5 <-> eof_wstrap_s5
+  t804  at   3852, 13806  W/L   71/21   -     gate mac_ck_hi    larr_g6_s5 <-> eof_wstrap_s5
   t805  at   4044, 13820  W/L   20/87   hold  gate vss          larr_y_s5 <-> eof_wstrap_s5
-  t806  at   3969, 13706  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s5
-  t807  at   4061, 13702  W/L  193/25   -     gate eof_pdg_s5   cdp4_bus_s2 <-> vss
-  t808  at   4170, 13679  W/L   66/39   load  gate cdp4_bus_s2  vcc <-> cdp4_bus_s2
+  t806  at   3969, 13706  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s5
+  t807  at   4061, 13702  W/L  193/25   -     gate eof_pdg_s5   mac5 <-> vss
+  t808  at   4170, 13679  W/L   66/39   load  gate mac5         vcc <-> mac5
   t809  at   4170, 13547  W/L   36/39   load  gate eof_wstrap_s5 eof_wstrap_s5 <-> vcc
   t810  at   4087, 13580  W/L  105/28   -     gate eof_pdg_s5   eof_wstrap_s5 <-> vss
   t811  at   3986, 13578  W/L  110/22   -     gate larr_y_s5    eof_pdg_s5 <-> vss
   t812  at   3901, 13548  W/L   36/38   load  gate eof_pdg_s5   vcc <-> eof_pdg_s5
   t813  at   3792, 13528  W/L   36/48   load  gate larr_x2_s5   vcc <-> larr_x2_s5
   t814  at   3715, 13519  W/L   54/20   -     gate larr_ld_s5   vss <-> larr_x2_s5
-  t815  at   3588, 13574  W/L   55/21   -     gate larr_vm3     larr_x2_s5 <-> larr_x1_s5
-  t816  at   3524, 13574  W/L   55/22   -     gate larr_vm2     larr_n3_s5 <-> larr_x1_s5
+  t815  at   3588, 13574  W/L   55/21   -     gate mac_ld       larr_x2_s5 <-> larr_x1_s5
+  t816  at   3524, 13574  W/L   55/22   -     gate mac_cnt      larr_n3_s5 <-> larr_x1_s5
   t817  at   3446, 13492  W/L   48/35   load  gate larr_n3_s5   larr_n3_s5 <-> vcc
   t818  at   3370, 13512  W/L   75/24   -     gate larr_mid_s5  vss <-> larr_n3_s5
   t819  at   3278, 13506  W/L   72/28   -     gate larr_cout_s4 vss <-> larr_a_s5
   t820  at   3222, 13492  W/L   31/45   load  gate larr_a_s5    vcc <-> larr_a_s5
-  t821  at   3784, 13696  W/L   70/21   -     gate larr_vm5     larr_n5_s5 <-> larr_y_s5
+  t821  at   3784, 13696  W/L   70/21   -     gate mac_ck_lo    larr_n5_s5 <-> larr_y_s5
   t822  at   3716, 13689  W/L   56/19   -     gate vss          vss <-> larr_n5_s5
   t823  at   3638, 13689  W/L   63/21   -     gate larr_x1_s5   larr_n5_s5 <-> vss
   t824  at   3564, 13676  W/L   30/57   load  gate larr_n5_s5   vcc <-> larr_n5_s5
@@ -836,30 +836,30 @@ transistors
   t830  at   3124, 13618  W/L   37/42   load  gate larr_cout_s5 larr_cout_s5 <-> vcc
   t831  at   3090, 13526  W/L  131/24   -     gate larr_a_s5    larr_cout_s5 <-> vss
   t832  at   3009, 13622  W/L  138/27   -     gate larr_n4_s5   larr_cout_s5 <-> vss
-  t833  at   3520, 13820  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s5
+  t833  at   3520, 13820  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s5
   t834  at   2990, 13719  W/L   70/25   -     gate larr_n4_s5   larr_l0_g0 <-> vss
   t835  at   3009, 14098  W/L  138/27   -     gate larr_n4_s6   larr_cout_s6 <-> vss
   t836  at   3124, 14095  W/L   37/42   load  gate larr_cout_s6 larr_cout_s6 <-> vcc
   t837  at   3218, 14196  W/L   30/55   load  gate larr_n2_s6   vcc <-> larr_n2_s6
   t838  at   3334, 14318  W/L   20/86   hold  gate vss          larr_n2_s6 <-> larr_g6_s6
-  t839  at   3852, 14284  W/L   71/21   -     gate larr_vm6     eof_wstrap_s6 <-> larr_g6_s6
+  t839  at   3852, 14284  W/L   71/21   -     gate mac_ck_hi    eof_wstrap_s6 <-> larr_g6_s6
   t840  at   4044, 14297  W/L   20/87   hold  gate vss          larr_y_s6 <-> eof_wstrap_s6
-  t841  at   3969, 14183  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s6
-  t842  at   4061, 14180  W/L  193/25   -     gate eof_pdg_s6   cdp4_bus_s1 <-> vss
-  t843  at   4170, 14156  W/L   66/39   load  gate cdp4_bus_s1  vcc <-> cdp4_bus_s1
+  t841  at   3969, 14183  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s6
+  t842  at   4061, 14180  W/L  193/25   -     gate eof_pdg_s6   mac6 <-> vss
+  t843  at   4170, 14156  W/L   66/39   load  gate mac6         vcc <-> mac6
   t844  at   4170, 14024  W/L   36/39   load  gate eof_wstrap_s6 eof_wstrap_s6 <-> vcc
   t845  at   4087, 14058  W/L  105/28   -     gate eof_pdg_s6   eof_wstrap_s6 <-> vss
   t846  at   3986, 14056  W/L  110/22   -     gate larr_y_s6    eof_pdg_s6 <-> vss
   t847  at   3901, 14025  W/L   36/38   load  gate eof_pdg_s6   vcc <-> eof_pdg_s6
   t848  at   3792, 14005  W/L   36/48   load  gate larr_x2_s6   vcc <-> larr_x2_s6
   t849  at   3715, 13996  W/L   54/20   -     gate larr_ld_s6   vss <-> larr_x2_s6
-  t850  at   3588, 14050  W/L   55/21   -     gate larr_vm3     larr_x1_s6 <-> larr_x2_s6
-  t851  at   3524, 14050  W/L   55/22   -     gate larr_vm2     larr_n3_s6 <-> larr_x1_s6
+  t850  at   3588, 14050  W/L   55/21   -     gate mac_ld       larr_x1_s6 <-> larr_x2_s6
+  t851  at   3524, 14050  W/L   55/22   -     gate mac_cnt      larr_n3_s6 <-> larr_x1_s6
   t852  at   3446, 13968  W/L   48/35   load  gate larr_n3_s6   larr_n3_s6 <-> vcc
   t853  at   3370, 13988  W/L   75/24   -     gate larr_mid_s6  vss <-> larr_n3_s6
   t854  at   3278, 13983  W/L   72/28   -     gate larr_cout_s5 vss <-> larr_a_s6
   t855  at   3222, 13968  W/L   31/45   load  gate larr_a_s6    vcc <-> larr_a_s6
-  t856  at   3784, 14173  W/L   70/21   -     gate larr_vm5     larr_n5_s6 <-> larr_y_s6
+  t856  at   3784, 14173  W/L   70/21   -     gate mac_ck_lo    larr_n5_s6 <-> larr_y_s6
   t857  at   3716, 14166  W/L   56/19   -     gate vss          vss <-> larr_n5_s6
   t858  at   3638, 14166  W/L   63/21   -     gate larr_x1_s6   larr_n5_s6 <-> vss
   t859  at   3564, 14153  W/L   30/57   load  gate larr_n5_s6   vcc <-> larr_n5_s6
@@ -869,27 +869,27 @@ transistors
   t863  at   3200, 14066  W/L   50/24   -     gate larr_a_s6    larr_mid_s6 <-> larr_n2_s6
   t864  at   3278, 14066  W/L   51/29   -     gate larr_cout_s5 larr_n4_s6 <-> larr_mid_s6
   t865  at   3090, 14004  W/L  131/24   -     gate larr_a_s6    larr_cout_s6 <-> vss
-  t866  at   3520, 14296  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s6
+  t866  at   3520, 14296  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s6
   t867  at   3218, 14889  W/L   30/55   load  gate larr_n2_s7   vcc <-> larr_n2_s7
   t868  at   3335, 15012  W/L   20/86   hold  gate vss          larr_n2_s7 <-> larr_g6_s7
-  t869  at   3852, 14976  W/L   71/21   -     gate larr_vm6     eof_wstrap_s7 <-> larr_g6_s7
+  t869  at   3852, 14976  W/L   71/21   -     gate mac_ck_hi    eof_wstrap_s7 <-> larr_g6_s7
   t870  at   4044, 14990  W/L   20/87   hold  gate vss          larr_y_s7 <-> eof_wstrap_s7
-  t871  at   3970, 14876  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s7
-  t872  at   4062, 14872  W/L  193/25   -     gate eof_pdg_s7   cdp4_bus_s0 <-> vss
-  t873  at   4172, 14849  W/L   66/39   load  gate cdp4_bus_s0  vcc <-> cdp4_bus_s0
+  t871  at   3970, 14876  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s7
+  t872  at   4062, 14872  W/L  193/25   -     gate eof_pdg_s7   mac7 <-> vss
+  t873  at   4172, 14849  W/L   66/39   load  gate mac7         vcc <-> mac7
   t874  at   4172, 14717  W/L   36/39   load  gate eof_wstrap_s7 eof_wstrap_s7 <-> vcc
   t875  at   4088, 14750  W/L  105/28   -     gate eof_pdg_s7   eof_wstrap_s7 <-> vss
   t876  at   3988, 14748  W/L  110/22   -     gate larr_y_s7    eof_pdg_s7 <-> vss
   t877  at   3902, 14718  W/L   36/38   load  gate eof_pdg_s7   vcc <-> eof_pdg_s7
   t878  at   3793, 14698  W/L   36/48   load  gate larr_x2_s7   vcc <-> larr_x2_s7
   t879  at   3716, 14689  W/L   54/20   -     gate larr_ld_s7   vss <-> larr_x2_s7
-  t880  at   3588, 14744  W/L   55/21   -     gate larr_vm3     larr_x1_s7 <-> larr_x2_s7
-  t881  at   3525, 14744  W/L   55/22   -     gate larr_vm2     larr_n3_s7 <-> larr_x1_s7
+  t880  at   3588, 14744  W/L   55/21   -     gate mac_ld       larr_x1_s7 <-> larr_x2_s7
+  t881  at   3525, 14744  W/L   55/22   -     gate mac_cnt      larr_n3_s7 <-> larr_x1_s7
   t882  at   3447, 14662  W/L   48/35   load  gate larr_n3_s7   larr_n3_s7 <-> vcc
   t883  at   3371, 14682  W/L   75/24   -     gate larr_mid_s7  vss <-> larr_n3_s7
   t884  at   3278, 14676  W/L   72/28   -     gate larr_cin_s7  larr_a_s7 <-> vss
   t885  at   3224, 14662  W/L   31/45   load  gate larr_a_s7    vcc <-> larr_a_s7
-  t886  at   3786, 14866  W/L   70/21   -     gate larr_vm5     larr_n5_s7 <-> larr_y_s7
+  t886  at   3786, 14866  W/L   70/21   -     gate mac_ck_lo    larr_n5_s7 <-> larr_y_s7
   t887  at   3716, 14859  W/L   56/19   -     gate vss          larr_n5_s7 <-> vss
   t888  at   3638, 14859  W/L   63/21   -     gate larr_x1_s7   larr_n5_s7 <-> vss
   t889  at   3564, 14846  W/L   30/57   load  gate larr_n5_s7   vcc <-> larr_n5_s7
@@ -901,28 +901,28 @@ transistors
   t895  at   3124, 14788  W/L   37/42   load  gate larr_cout_s7 larr_cout_s7 <-> vcc
   t896  at   3091, 14696  W/L  131/24   -     gate larr_a_s7    larr_cout_s7 <-> vss
   t897  at   3010, 14792  W/L  138/27   -     gate larr_n4_s7   larr_cout_s7 <-> vss
-  t898  at   3520, 14990  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s7
+  t898  at   3520, 14990  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s7
   t899  at   2992, 14889  W/L   70/25   -     gate larr_n4_s7   larr_l0_g1 <-> vss
   t900  at   3218, 15367  W/L   30/55   load  gate larr_n2_s8   vcc <-> larr_n2_s8
   t901  at   3335, 15490  W/L   20/86   hold  gate vss          larr_n2_s8 <-> larr_g6_s8
-  t902  at   3852, 15454  W/L   71/21   -     gate larr_vm6     eof_wstrap_s8 <-> larr_g6_s8
+  t902  at   3852, 15454  W/L   71/21   -     gate mac_ck_hi    eof_wstrap_s8 <-> larr_g6_s8
   t903  at   4044, 15468  W/L   20/87   hold  gate vss          larr_y_s8 <-> eof_wstrap_s8
-  t904  at   3970, 15354  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s8
-  t905  at   4062, 15350  W/L  193/25   -     gate eof_pdg_s8   cdp3_g_c7 <-> vss
-  t906  at   4172, 15327  W/L   66/39   load  gate cdp3_g_c7    vcc <-> cdp3_g_c7
+  t904  at   3970, 15354  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s8
+  t905  at   4062, 15350  W/L  193/25   -     gate eof_pdg_s8   mac8 <-> vss
+  t906  at   4172, 15327  W/L   66/39   load  gate mac8         vcc <-> mac8
   t907  at   4172, 15195  W/L   36/39   load  gate eof_wstrap_s8 eof_wstrap_s8 <-> vcc
   t908  at   4088, 15228  W/L  105/28   -     gate eof_pdg_s8   eof_wstrap_s8 <-> vss
   t909  at   3988, 15226  W/L  110/22   -     gate larr_y_s8    eof_pdg_s8 <-> vss
   t910  at   3902, 15196  W/L   36/38   load  gate eof_pdg_s8   vcc <-> eof_pdg_s8
   t911  at   3793, 15176  W/L   36/48   load  gate larr_x2_s8   vcc <-> larr_x2_s8
   t912  at   3716, 15167  W/L   54/20   -     gate larr_ld_s8   vss <-> larr_x2_s8
-  t913  at   3588, 15222  W/L   55/21   -     gate larr_vm3     larr_x2_s8 <-> larr_x1_s8
-  t914  at   3525, 15222  W/L   55/22   -     gate larr_vm2     larr_n3_s8 <-> larr_x1_s8
+  t913  at   3588, 15222  W/L   55/21   -     gate mac_ld       larr_x2_s8 <-> larr_x1_s8
+  t914  at   3525, 15222  W/L   55/22   -     gate mac_cnt      larr_n3_s8 <-> larr_x1_s8
   t915  at   3447, 15140  W/L   48/35   load  gate larr_n3_s8   larr_n3_s8 <-> vcc
   t916  at   3371, 15160  W/L   75/24   -     gate larr_mid_s8  vss <-> larr_n3_s8
   t917  at   3278, 15154  W/L   72/28   -     gate larr_cout_s7 larr_a_s8 <-> vss
   t918  at   3224, 15140  W/L   31/45   load  gate larr_a_s8    vcc <-> larr_a_s8
-  t919  at   3786, 15344  W/L   70/21   -     gate larr_vm5     larr_n5_s8 <-> larr_y_s8
+  t919  at   3786, 15344  W/L   70/21   -     gate mac_ck_lo    larr_n5_s8 <-> larr_y_s8
   t920  at   3716, 15337  W/L   56/19   -     gate vss          larr_n5_s8 <-> vss
   t921  at   3638, 15337  W/L   63/21   -     gate larr_x1_s8   larr_n5_s8 <-> vss
   t922  at   3564, 15324  W/L   30/57   load  gate larr_n5_s8   vcc <-> larr_n5_s8
@@ -934,28 +934,28 @@ transistors
   t928  at   3124, 15266  W/L   37/42   load  gate larr_cout_s8 larr_cout_s8 <-> vcc
   t929  at   3091, 15174  W/L  131/24   -     gate larr_a_s8    larr_cout_s8 <-> vss
   t930  at   3010, 15270  W/L  138/27   -     gate larr_n4_s8   larr_cout_s8 <-> vss
-  t931  at   3520, 15468  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s8
+  t931  at   3520, 15468  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s8
   t932  at   2992, 15367  W/L   70/25   -     gate larr_n4_s8   vss <-> larr_l0_g1
   t933  at   3218, 15844  W/L   30/55   load  gate larr_n2_s9   vcc <-> larr_n2_s9
   t934  at   3335, 15966  W/L   20/86   hold  gate vss          larr_n2_s9 <-> larr_g6_s9
-  t935  at   3852, 15932  W/L   71/21   -     gate larr_vm6     larr_g6_s9 <-> eof_wstrap_s9
+  t935  at   3852, 15932  W/L   71/21   -     gate mac_ck_hi    larr_g6_s9 <-> eof_wstrap_s9
   t936  at   4044, 15945  W/L   20/87   hold  gate vss          larr_y_s9 <-> eof_wstrap_s9
-  t937  at   3970, 15831  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s9
-  t938  at   4062, 15828  W/L  193/25   -     gate eof_pdg_s9   cdp3_g_c6 <-> vss
-  t939  at   4172, 15804  W/L   66/39   load  gate cdp3_g_c6    vcc <-> cdp3_g_c6
+  t937  at   3970, 15831  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s9
+  t938  at   4062, 15828  W/L  193/25   -     gate eof_pdg_s9   mac9 <-> vss
+  t939  at   4172, 15804  W/L   66/39   load  gate mac9         vcc <-> mac9
   t940  at   4172, 15672  W/L   36/39   load  gate eof_wstrap_s9 eof_wstrap_s9 <-> vcc
   t941  at   4088, 15706  W/L  105/28   -     gate eof_pdg_s9   eof_wstrap_s9 <-> vss
   t942  at   3988, 15704  W/L  110/22   -     gate larr_y_s9    eof_pdg_s9 <-> vss
   t943  at   3902, 15673  W/L   36/38   load  gate eof_pdg_s9   vcc <-> eof_pdg_s9
   t944  at   3793, 15653  W/L   36/48   load  gate larr_x2_s9   vcc <-> larr_x2_s9
   t945  at   3716, 15644  W/L   54/20   -     gate larr_ld_s9   vss <-> larr_x2_s9
-  t946  at   3588, 15698  W/L   55/21   -     gate larr_vm3     larr_x2_s9 <-> larr_x1_s9
-  t947  at   3525, 15698  W/L   55/22   -     gate larr_vm2     larr_n3_s9 <-> larr_x1_s9
+  t946  at   3588, 15698  W/L   55/21   -     gate mac_ld       larr_x2_s9 <-> larr_x1_s9
+  t947  at   3525, 15698  W/L   55/22   -     gate mac_cnt      larr_n3_s9 <-> larr_x1_s9
   t948  at   3447, 15616  W/L   48/35   load  gate larr_n3_s9   larr_n3_s9 <-> vcc
   t949  at   3371, 15636  W/L   75/24   -     gate larr_mid_s9  vss <-> larr_n3_s9
   t950  at   3278, 15631  W/L   72/28   -     gate larr_cout_s8 larr_a_s9 <-> vss
   t951  at   3224, 15616  W/L   31/45   load  gate larr_a_s9    vcc <-> larr_a_s9
-  t952  at   3786, 15821  W/L   70/21   -     gate larr_vm5     larr_n5_s9 <-> larr_y_s9
+  t952  at   3786, 15821  W/L   70/21   -     gate mac_ck_lo    larr_n5_s9 <-> larr_y_s9
   t953  at   3716, 15814  W/L   56/19   -     gate vss          vss <-> larr_n5_s9
   t954  at   3638, 15814  W/L   63/21   -     gate larr_x1_s9   larr_n5_s9 <-> vss
   t955  at   3564, 15801  W/L   30/57   load  gate larr_n5_s9   vcc <-> larr_n5_s9
@@ -967,28 +967,28 @@ transistors
   t961  at   3124, 15743  W/L   37/42   load  gate larr_cout_s9 larr_cout_s9 <-> vcc
   t962  at   3091, 15652  W/L  131/24   -     gate larr_a_s9    larr_cout_s9 <-> vss
   t963  at   3010, 15746  W/L  138/27   -     gate larr_n4_s9   larr_cout_s9 <-> vss
-  t964  at   3520, 15944  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s9
+  t964  at   3520, 15944  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s9
   t965  at   2992, 15844  W/L   70/25   -     gate larr_n4_s9   larr_l0_g1 <-> vss
   t966  at   3218, 16494  W/L   30/55   load  gate larr_n2_s10  vcc <-> larr_n2_s10
   t967  at   3335, 16616  W/L   20/86   hold  gate vss          larr_n2_s10 <-> larr_g6_s10
-  t968  at   3852, 16582  W/L   71/21   -     gate larr_vm6     eof_wstrap_s10 <-> larr_g6_s10
+  t968  at   3852, 16582  W/L   71/21   -     gate mac_ck_hi    eof_wstrap_s10 <-> larr_g6_s10
   t969  at   4044, 16595  W/L   20/87   hold  gate vss          larr_y_s10 <-> eof_wstrap_s10
-  t970  at   3970, 16481  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s10
-  t971  at   4062, 16478  W/L  193/25   -     gate eof_pdg_s10  cdp3_g_c5 <-> vss
-  t972  at   4172, 16454  W/L   66/39   load  gate cdp3_g_c5    vcc <-> cdp3_g_c5
+  t970  at   3970, 16481  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s10
+  t971  at   4062, 16478  W/L  193/25   -     gate eof_pdg_s10  mac10 <-> vss
+  t972  at   4172, 16454  W/L   66/39   load  gate mac10        vcc <-> mac10
   t973  at   4172, 16322  W/L   36/39   load  gate eof_wstrap_s10 eof_wstrap_s10 <-> vcc
   t974  at   4088, 16356  W/L  105/28   -     gate eof_pdg_s10  eof_wstrap_s10 <-> vss
   t975  at   3988, 16354  W/L  110/22   -     gate larr_y_s10   eof_pdg_s10 <-> vss
   t976  at   3902, 16323  W/L   36/38   load  gate eof_pdg_s10  vcc <-> eof_pdg_s10
   t977  at   3793, 16303  W/L   36/48   load  gate larr_x2_s10  vcc <-> larr_x2_s10
   t978  at   3716, 16294  W/L   54/20   -     gate larr_ld_s10  vss <-> larr_x2_s10
-  t979  at   3588, 16348  W/L   55/21   -     gate larr_vm3     larr_x1_s10 <-> larr_x2_s10
-  t980  at   3525, 16348  W/L   55/22   -     gate larr_vm2     larr_n3_s10 <-> larr_x1_s10
+  t979  at   3588, 16348  W/L   55/21   -     gate mac_ld       larr_x1_s10 <-> larr_x2_s10
+  t980  at   3525, 16348  W/L   55/22   -     gate mac_cnt      larr_n3_s10 <-> larr_x1_s10
   t981  at   3447, 16266  W/L   48/35   load  gate larr_n3_s10  larr_n3_s10 <-> vcc
   t982  at   3371, 16286  W/L   75/24   -     gate larr_mid_s10 vss <-> larr_n3_s10
   t983  at   3278, 16281  W/L   72/28   -     gate larr_l0_g1   vss <-> larr_a_s10
   t984  at   3224, 16266  W/L   31/45   load  gate larr_a_s10   vcc <-> larr_a_s10
-  t985  at   3786, 16471  W/L   70/21   -     gate larr_vm5     larr_n5_s10 <-> larr_y_s10
+  t985  at   3786, 16471  W/L   70/21   -     gate mac_ck_lo    larr_n5_s10 <-> larr_y_s10
   t986  at   3716, 16464  W/L   56/19   -     gate vss          larr_n5_s10 <-> vss
   t987  at   3638, 16464  W/L   63/21   -     gate larr_x1_s10  larr_n5_s10 <-> vss
   t988  at   3564, 16451  W/L   30/57   load  gate larr_n5_s10  vcc <-> larr_n5_s10
@@ -1000,29 +1000,29 @@ transistors
   t994  at   3124, 16393  W/L   37/42   load  gate larr_cout_s10 larr_cout_s10 <-> vcc
   t995  at   3091, 16302  W/L  131/24   -     gate larr_a_s10   larr_cout_s10 <-> vss
   t996  at   3010, 16396  W/L  138/27   -     gate larr_n4_s10  larr_cout_s10 <-> vss
-  t997  at   3520, 16594  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s10
+  t997  at   3520, 16594  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s10
   t998  at   2992, 16494  W/L   70/25   -     gate larr_n4_s10  larr_l0nc_s10 <-> vss
   t999  at   3124, 16870  W/L   37/42   load  gate larr_cout_s11 larr_cout_s11 <-> vcc
   t1000 at   3218, 16971  W/L   30/55   load  gate larr_n2_s11  vcc <-> larr_n2_s11
   t1001 at   3335, 17094  W/L   20/86   hold  gate vss          larr_n2_s11 <-> larr_g6_s11
-  t1002 at   3852, 17058  W/L   71/21   -     gate larr_vm6     eof_wstrap_s11 <-> larr_g6_s11
+  t1002 at   3852, 17058  W/L   71/21   -     gate mac_ck_hi    eof_wstrap_s11 <-> larr_g6_s11
   t1003 at   4044, 17073  W/L   20/87   hold  gate vss          larr_y_s11 <-> eof_wstrap_s11
-  t1004 at   3970, 16959  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s11
-  t1005 at   4062, 16956  W/L  193/25   -     gate eof_pdg_s11  cdp3_g_c4 <-> vss
-  t1006 at   4172, 16932  W/L   66/39   load  gate cdp3_g_c4    vcc <-> cdp3_g_c4
+  t1004 at   3970, 16959  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s11
+  t1005 at   4062, 16956  W/L  193/25   -     gate eof_pdg_s11  mac11 <-> vss
+  t1006 at   4172, 16932  W/L   66/39   load  gate mac11        vcc <-> mac11
   t1007 at   4172, 16800  W/L   36/39   load  gate eof_wstrap_s11 eof_wstrap_s11 <-> vcc
   t1008 at   4088, 16834  W/L  105/28   -     gate eof_pdg_s11  eof_wstrap_s11 <-> vss
   t1009 at   3988, 16832  W/L  110/22   -     gate larr_y_s11   eof_pdg_s11 <-> vss
   t1010 at   3902, 16801  W/L   36/38   load  gate eof_pdg_s11  vcc <-> eof_pdg_s11
   t1011 at   3793, 16780  W/L   36/48   load  gate larr_x2_s11  vcc <-> larr_x2_s11
   t1012 at   3716, 16771  W/L   54/20   -     gate larr_ld_s11  vss <-> larr_x2_s11
-  t1013 at   3588, 16826  W/L   55/21   -     gate larr_vm3     larr_x1_s11 <-> larr_x2_s11
-  t1014 at   3525, 16826  W/L   55/22   -     gate larr_vm2     larr_n3_s11 <-> larr_x1_s11
+  t1013 at   3588, 16826  W/L   55/21   -     gate mac_ld       larr_x1_s11 <-> larr_x2_s11
+  t1014 at   3525, 16826  W/L   55/22   -     gate mac_cnt      larr_n3_s11 <-> larr_x1_s11
   t1015 at   3447, 16744  W/L   48/35   load  gate larr_n3_s11  larr_n3_s11 <-> vcc
   t1016 at   3371, 16764  W/L   75/24   -     gate larr_mid_s11 vss <-> larr_n3_s11
   t1017 at   3278, 16758  W/L   72/28   -     gate larr_cout_s10 larr_a_s11 <-> vss
   t1018 at   3224, 16744  W/L   31/45   load  gate larr_a_s11   vcc <-> larr_a_s11
-  t1019 at   3786, 16948  W/L   70/21   -     gate larr_vm5     larr_n5_s11 <-> larr_y_s11
+  t1019 at   3786, 16948  W/L   70/21   -     gate mac_ck_lo    larr_n5_s11 <-> larr_y_s11
   t1020 at   3716, 16941  W/L   56/19   -     gate vss          larr_n5_s11 <-> vss
   t1021 at   3638, 16941  W/L   63/21   -     gate larr_x1_s11  larr_n5_s11 <-> vss
   t1022 at   3564, 16928  W/L   30/57   load  gate larr_n5_s11  vcc <-> larr_n5_s11
@@ -1033,30 +1033,30 @@ transistors
   t1027 at   3278, 16841  W/L   51/29   -     gate larr_cout_s10 larr_n4_s11 <-> larr_mid_s11
   t1028 at   3091, 16778  W/L  131/24   -     gate larr_a_s11   larr_cout_s11 <-> vss
   t1029 at   3010, 16874  W/L  138/27   -     gate larr_n4_s11  larr_cout_s11 <-> vss
-  t1030 at   3520, 17072  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s11
+  t1030 at   3520, 17072  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s11
   t1031 at   2992, 16971  W/L   70/25   -     gate larr_n4_s11  vss <-> larr_l0nc_s11
   t1032 at   3010, 17352  W/L  138/27   -     gate larr_n4_s12  larr_cout_s12 <-> vss
   t1033 at   3124, 17348  W/L   37/42   load  gate larr_cout_s12 larr_cout_s12 <-> vcc
   t1034 at   3218, 17449  W/L   30/55   load  gate larr_n2_s12  vcc <-> larr_n2_s12
   t1035 at   3335, 17572  W/L   20/86   hold  gate vss          larr_n2_s12 <-> larr_g6_s12
-  t1036 at   3852, 17536  W/L   71/21   -     gate larr_vm6     eof_wstrap_s12 <-> larr_g6_s12
+  t1036 at   3852, 17536  W/L   71/21   -     gate mac_ck_hi    eof_wstrap_s12 <-> larr_g6_s12
   t1037 at   4044, 17550  W/L   20/87   hold  gate vss          larr_y_s12 <-> eof_wstrap_s12
-  t1038 at   3970, 17436  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s12
-  t1039 at   4062, 17432  W/L  193/25   -     gate eof_pdg_s12  cdp3_g_c3 <-> vss
-  t1040 at   4172, 17409  W/L   66/39   load  gate cdp3_g_c3    vcc <-> cdp3_g_c3
+  t1038 at   3970, 17436  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s12
+  t1039 at   4062, 17432  W/L  193/25   -     gate eof_pdg_s12  mac12 <-> vss
+  t1040 at   4172, 17409  W/L   66/39   load  gate mac12        vcc <-> mac12
   t1041 at   4172, 17277  W/L   36/39   load  gate eof_wstrap_s12 eof_wstrap_s12 <-> vcc
   t1042 at   4088, 17310  W/L  105/28   -     gate eof_pdg_s12  eof_wstrap_s12 <-> vss
   t1043 at   3988, 17308  W/L  110/22   -     gate larr_y_s12   eof_pdg_s12 <-> vss
   t1044 at   3902, 17278  W/L   36/38   load  gate eof_pdg_s12  vcc <-> eof_pdg_s12
   t1045 at   3793, 17258  W/L   36/48   load  gate larr_x2_s12  vcc <-> larr_x2_s12
   t1046 at   3716, 17249  W/L   54/20   -     gate larr_ld_s12  vss <-> larr_x2_s12
-  t1047 at   3588, 17304  W/L   55/21   -     gate larr_vm3     larr_x2_s12 <-> larr_x1_s12
-  t1048 at   3525, 17304  W/L   55/22   -     gate larr_vm2     larr_n3_s12 <-> larr_x1_s12
+  t1047 at   3588, 17304  W/L   55/21   -     gate mac_ld       larr_x2_s12 <-> larr_x1_s12
+  t1048 at   3525, 17304  W/L   55/22   -     gate mac_cnt      larr_n3_s12 <-> larr_x1_s12
   t1049 at   3447, 17222  W/L   48/35   load  gate larr_n3_s12  larr_n3_s12 <-> vcc
   t1050 at   3371, 17242  W/L   75/24   -     gate larr_mid_s12 vss <-> larr_n3_s12
   t1051 at   3278, 17236  W/L   72/28   -     gate larr_cout_s11 larr_a_s12 <-> vss
   t1052 at   3224, 17222  W/L   31/45   load  gate larr_a_s12   vcc <-> larr_a_s12
-  t1053 at   3786, 17426  W/L   70/21   -     gate larr_vm5     larr_n5_s12 <-> larr_y_s12
+  t1053 at   3786, 17426  W/L   70/21   -     gate mac_ck_lo    larr_n5_s12 <-> larr_y_s12
   t1054 at   3716, 17419  W/L   56/19   -     gate vss          vss <-> larr_n5_s12
   t1055 at   3638, 17419  W/L   63/21   -     gate larr_x1_s12  larr_n5_s12 <-> vss
   t1056 at   3564, 17406  W/L   30/57   load  gate larr_n5_s12  vcc <-> larr_n5_s12
@@ -1066,28 +1066,28 @@ transistors
   t1060 at   3201, 17319  W/L   50/24   -     gate larr_a_s12   larr_mid_s12 <-> larr_n2_s12
   t1061 at   3278, 17319  W/L   51/29   -     gate larr_cout_s11 larr_n4_s12 <-> larr_mid_s12
   t1062 at   3091, 17256  W/L  131/24   -     gate larr_a_s12   larr_cout_s12 <-> vss
-  t1063 at   3520, 17550  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s12
+  t1063 at   3520, 17550  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s12
   t1064 at   2992, 17449  W/L   70/25   -     gate larr_n4_s12  larr_l0nc_s12 <-> vss
   t1065 at   3218, 17926  W/L   30/55   load  gate larr_n2_s13  vcc <-> larr_n2_s13
   t1066 at   3335, 18048  W/L   20/86   hold  gate vss          larr_n2_s13 <-> larr_g6_s13
-  t1067 at   3852, 18014  W/L   71/21   -     gate larr_vm6     larr_g6_s13 <-> eof_wstrap_s13
+  t1067 at   3852, 18014  W/L   71/21   -     gate mac_ck_hi    larr_g6_s13 <-> eof_wstrap_s13
   t1068 at   4044, 18027  W/L   20/87   hold  gate vss          larr_y_s13 <-> eof_wstrap_s13
-  t1069 at   3970, 17913  W/L   50/24   -     gate eof_ypd      vss <-> larr_y_s13
-  t1070 at   4062, 17910  W/L  193/25   -     gate eof_pdg_s13  cdp3_g_c2 <-> vss
-  t1071 at   4172, 17886  W/L   66/39   load  gate cdp3_g_c2    vcc <-> cdp3_g_c2
+  t1069 at   3970, 17913  W/L   50/24   -     gate mac_clr_y    vss <-> larr_y_s13
+  t1070 at   4062, 17910  W/L  193/25   -     gate eof_pdg_s13  mac13 <-> vss
+  t1071 at   4172, 17886  W/L   66/39   load  gate mac13        vcc <-> mac13
   t1072 at   4172, 17754  W/L   36/39   load  gate eof_wstrap_s13 eof_wstrap_s13 <-> vcc
   t1073 at   4088, 17788  W/L  105/28   -     gate eof_pdg_s13  eof_wstrap_s13 <-> vss
   t1074 at   3988, 17786  W/L  110/22   -     gate larr_y_s13   eof_pdg_s13 <-> vss
   t1075 at   3902, 17755  W/L   36/38   load  gate eof_pdg_s13  vcc <-> eof_pdg_s13
   t1076 at   3793, 17735  W/L   36/48   load  gate larr_x2_s13  vcc <-> larr_x2_s13
   t1077 at   3716, 17726  W/L   54/20   -     gate larr_ld_s13  vss <-> larr_x2_s13
-  t1078 at   3588, 17780  W/L   55/21   -     gate larr_vm3     larr_x2_s13 <-> larr_x1_s13
-  t1079 at   3525, 17780  W/L   55/22   -     gate larr_vm2     larr_n3_s13 <-> larr_x1_s13
+  t1078 at   3588, 17780  W/L   55/21   -     gate mac_ld       larr_x2_s13 <-> larr_x1_s13
+  t1079 at   3525, 17780  W/L   55/22   -     gate mac_cnt      larr_n3_s13 <-> larr_x1_s13
   t1080 at   3447, 17698  W/L   48/35   load  gate larr_n3_s13  larr_n3_s13 <-> vcc
   t1081 at   3371, 17718  W/L   75/24   -     gate larr_mid_s13 vss <-> larr_n3_s13
   t1082 at   3278, 17713  W/L   72/28   -     gate larr_cout_s12 larr_a_s13 <-> vss
   t1083 at   3224, 17698  W/L   31/45   load  gate larr_a_s13   vcc <-> larr_a_s13
-  t1084 at   3786, 17903  W/L   70/21   -     gate larr_vm5     larr_y_s13 <-> larr_n5_s13
+  t1084 at   3786, 17903  W/L   70/21   -     gate mac_ck_lo    larr_y_s13 <-> larr_n5_s13
   t1085 at   3716, 17896  W/L   56/19   -     gate vss          vss <-> larr_n5_s13
   t1086 at   3638, 17896  W/L   63/21   -     gate larr_x1_s13  larr_n5_s13 <-> vss
   t1087 at   3564, 17883  W/L   30/57   load  gate larr_n5_s13  vcc <-> larr_n5_s13
@@ -1099,7 +1099,7 @@ transistors
   t1093 at   3124, 17825  W/L   37/42   load  gate larr_cout_s13 larr_cout_s13 <-> vcc
   t1094 at   3091, 17734  W/L  131/24   -     gate larr_a_s13   larr_cout_s13 <-> vss
   t1095 at   3010, 17828  W/L  138/27   -     gate larr_n4_s13  larr_cout_s13 <-> vss
-  t1096 at   3520, 18026  W/L   59/19   -     gate larr_vm1     vss <-> larr_g6_s13
+  t1096 at   3520, 18026  W/L   59/19   -     gate mac_clr      vss <-> larr_g6_s13
   t1097 at   2992, 17926  W/L   70/25   -     gate larr_n4_s13  larr_l0nc_s13 <-> vss
   t1098 at   3262,  6686  W/L  239/22   -     gate c4l3_m_n     c4l3 <-> vss
   t1099 at   3158,  6706  W/L   85/39   load  gate c4l3         c4l3 <-> vcc
@@ -1226,14 +1226,14 @@ transistors
   t1220 at   4619, 11146  W/L   47/22   -     gate eof_nbox_s0  vss <-> larr_rlq_s0
   t1221 at   4599, 11244  W/L   66/23   -     gate eof_w15998   eof_nbox_s0 <-> eof_strap_s0
   t1222 at   4526, 11377  W/L  217/23   -     gate eof_ga       eof_strap_s0 <-> cdp3_hw_c7
-  t1223 at   4558, 11436  W/L  193/22   -     gate eof_gb       eof_strap_s0 <-> cdp4_bus_s7
+  t1223 at   4558, 11436  W/L  193/22   -     gate eof_gb       eof_strap_s0 <-> mac0
   t1224 at   4472, 11566  W/L   17/84   hold  gate vss          eof_nbox_s1 <-> larr_ld_s1
   t1225 at   4326, 11668  W/L   47/19   -     gate larr_rlq_s1  vss <-> larr_ld_s1
   t1226 at   4416, 11712  W/L   24/53   load  gate larr_ld_s1   larr_ld_s1 <-> vcc
   t1227 at   4514, 11663  W/L   22/50   load  gate larr_rlq_s1  larr_rlq_s1 <-> vcc
   t1228 at   4619, 11624  W/L   47/22   -     gate eof_nbox_s1  vss <-> larr_rlq_s1
   t1229 at   4599, 11722  W/L   66/23   -     gate eof_w15998   eof_nbox_s1 <-> eof_strap_s1
-  t1230 at   4558, 11913  W/L  193/22   -     gate eof_gb       eof_strap_s1 <-> cdp4_bus_s6
+  t1230 at   4558, 11913  W/L  193/22   -     gate eof_gb       eof_strap_s1 <-> mac1
   t1231 at   4526, 11854  W/L  217/23   -     gate eof_ga       eof_strap_s1 <-> cdp3_hw_c6
   t1232 at   4472, 12044  W/L   17/84   hold  gate vss          eof_nbox_s2 <-> larr_ld_s2
   t1233 at   4514, 12140  W/L   22/50   load  gate larr_rlq_s2  larr_rlq_s2 <-> vcc
@@ -1242,14 +1242,14 @@ transistors
   t1236 at   4619, 12100  W/L   47/22   -     gate eof_nbox_s2  vss <-> larr_rlq_s2
   t1237 at   4599, 12200  W/L   66/23   -     gate eof_w15998   eof_nbox_s2 <-> eof_strap_s2
   t1238 at   4526, 12331  W/L  217/23   -     gate eof_ga       eof_strap_s2 <-> cdp3_hw_c5
-  t1239 at   4558, 12390  W/L  193/22   -     gate eof_gb       eof_strap_s2 <-> cdp4_bus_s5
+  t1239 at   4558, 12390  W/L  193/22   -     gate eof_gb       eof_strap_s2 <-> mac2
   t1240 at   4472, 12520  W/L   17/84   hold  gate vss          eof_nbox_s3 <-> larr_ld_s3
   t1241 at   4514, 12617  W/L   22/50   load  gate larr_rlq_s3  larr_rlq_s3 <-> vcc
   t1242 at   4416, 12666  W/L   24/53   load  gate larr_ld_s3   larr_ld_s3 <-> vcc
   t1243 at   4326, 12622  W/L   47/19   -     gate larr_rlq_s3  vss <-> larr_ld_s3
   t1244 at   4619, 12578  W/L   47/22   -     gate eof_nbox_s3  vss <-> larr_rlq_s3
   t1245 at   4599, 12676  W/L   66/23   -     gate eof_w15998   eof_nbox_s3 <-> eof_strap_s3
-  t1246 at   4558, 12867  W/L  193/22   -     gate eof_gb       eof_strap_s3 <-> cdp4_bus_s4
+  t1246 at   4558, 12867  W/L  193/22   -     gate eof_gb       eof_strap_s3 <-> mac3
   t1247 at   4526, 12808  W/L  217/23   -     gate eof_ga       eof_strap_s3 <-> cdp3_hw_c4
   t1248 at   4472, 12998  W/L   17/84   hold  gate vss          eof_nbox_s4 <-> larr_ld_s4
   t1249 at   4514, 13094  W/L   22/50   load  gate larr_rlq_s4  larr_rlq_s4 <-> vcc
@@ -1257,7 +1257,7 @@ transistors
   t1251 at   4326, 13100  W/L   47/19   -     gate larr_rlq_s4  vss <-> larr_ld_s4
   t1252 at   4619, 13054  W/L   47/22   -     gate eof_nbox_s4  vss <-> larr_rlq_s4
   t1253 at   4599, 13154  W/L   66/23   -     gate eof_w15998   eof_nbox_s4 <-> eof_strap_s4
-  t1254 at   4558, 13344  W/L  193/22   -     gate eof_gb       eof_strap_s4 <-> cdp4_bus_s3
+  t1254 at   4558, 13344  W/L  193/22   -     gate eof_gb       eof_strap_s4 <-> mac4
   t1255 at   4526, 13285  W/L  217/23   -     gate eof_ga       eof_strap_s4 <-> cdp3_hw_c3
   t1256 at   4472, 13476  W/L   17/84   hold  gate vss          eof_nbox_s5 <-> larr_ld_s5
   t1257 at   4514, 13572  W/L   22/50   load  gate larr_rlq_s5  larr_rlq_s5 <-> vcc
@@ -1265,7 +1265,7 @@ transistors
   t1259 at   4326, 13578  W/L   47/19   -     gate larr_rlq_s5  vss <-> larr_ld_s5
   t1260 at   4619, 13532  W/L   47/22   -     gate eof_nbox_s5  vss <-> larr_rlq_s5
   t1261 at   4599, 13632  W/L   66/23   -     gate eof_w15998   eof_nbox_s5 <-> eof_strap_s5
-  t1262 at   4558, 13822  W/L  193/22   -     gate eof_gb       eof_strap_s5 <-> cdp4_bus_s2
+  t1262 at   4558, 13822  W/L  193/22   -     gate eof_gb       eof_strap_s5 <-> mac5
   t1263 at   4526, 13763  W/L  217/23   -     gate eof_ga       eof_strap_s5 <-> cdp3_hw_c2
   t1264 at   4472, 13952  W/L   17/84   hold  gate vss          eof_nbox_s6 <-> larr_ld_s6
   t1265 at   4416, 14097  W/L   24/53   load  gate larr_ld_s6   larr_ld_s6 <-> vcc
@@ -1273,7 +1273,7 @@ transistors
   t1267 at   4514, 14048  W/L   22/50   load  gate larr_rlq_s6  larr_rlq_s6 <-> vcc
   t1268 at   4619, 14008  W/L   47/22   -     gate eof_nbox_s6  vss <-> larr_rlq_s6
   t1269 at   4599, 14108  W/L   66/23   -     gate eof_w15998   eof_nbox_s6 <-> eof_strap_s6
-  t1270 at   4558, 14299  W/L  193/22   -     gate eof_gb       eof_strap_s6 <-> cdp4_bus_s1
+  t1270 at   4558, 14299  W/L  193/22   -     gate eof_gb       eof_strap_s6 <-> mac6
   t1271 at   4526, 14240  W/L  217/23   -     gate eof_ga       eof_strap_s6 <-> cdp3_hw_c1
   t1272 at   4473, 14646  W/L   17/84   hold  gate vss          eof_nbox_s7 <-> larr_ld_s7
   t1273 at   4328, 14748  W/L   47/19   -     gate larr_rlq_s7  vss <-> larr_ld_s7
@@ -1282,7 +1282,7 @@ transistors
   t1276 at   4620, 14702  W/L   47/22   -     gate eof_nbox_s7  vss <-> larr_rlq_s7
   t1277 at   4600, 14802  W/L   66/23   -     gate eof_w16218   eof_nbox_s7 <-> eof_strap_s7
   t1278 at   4527, 14933  W/L  217/23   -     gate eof_ga       eof_strap_s7 <-> cdp3_hw_c0
-  t1279 at   4560, 14992  W/L  193/22   -     gate eof_gb       eof_strap_s7 <-> cdp4_bus_s0
+  t1279 at   4560, 14992  W/L  193/22   -     gate eof_gb       eof_strap_s7 <-> mac7
   t1280 at   4473, 15124  W/L   17/84   hold  gate vss          eof_nbox_s8 <-> larr_ld_s8
   t1281 at   4328, 15226  W/L   47/19   -     gate larr_rlq_s8  vss <-> larr_ld_s8
   t1282 at   4418, 15269  W/L   24/53   load  gate larr_ld_s8   larr_ld_s8 <-> vcc
@@ -1290,7 +1290,7 @@ transistors
   t1284 at   4620, 15180  W/L   47/22   -     gate eof_nbox_s8  vss <-> larr_rlq_s8
   t1285 at   4600, 15280  W/L   66/23   -     gate eof_w16218   eof_nbox_s8 <-> eof_strap_s8
   t1286 at   4527, 15411  W/L  217/23   -     gate eof_ga       eof_strap_s8 <-> cdp3_cw_c7
-  t1287 at   4560, 15470  W/L  193/22   -     gate eof_gb       eof_strap_s8 <-> cdp3_g_c7
+  t1287 at   4560, 15470  W/L  193/22   -     gate eof_gb       eof_strap_s8 <-> mac8
   t1288 at   4473, 15600  W/L   17/84   hold  gate vss          eof_nbox_s9 <-> larr_ld_s9
   t1289 at   4620, 15658  W/L   47/22   -     gate eof_nbox_s9  vss <-> larr_rlq_s9
   t1290 at   4515, 15697  W/L   22/50   load  gate larr_rlq_s9  larr_rlq_s9 <-> vcc
@@ -1298,7 +1298,7 @@ transistors
   t1292 at   4328, 15702  W/L   47/19   -     gate larr_rlq_s9  vss <-> larr_ld_s9
   t1293 at   4600, 15756  W/L   66/23   -     gate eof_w16218   eof_nbox_s9 <-> eof_strap_s9
   t1294 at   4527, 15888  W/L  217/23   -     gate eof_ga       eof_strap_s9 <-> cdp3_cw_c6
-  t1295 at   4560, 15947  W/L  193/22   -     gate eof_gb       eof_strap_s9 <-> cdp3_g_c6
+  t1295 at   4560, 15947  W/L  193/22   -     gate eof_gb       eof_strap_s9 <-> mac9
   t1296 at   4473, 16250  W/L   17/84   hold  gate vss          eof_nbox_s10 <-> larr_ld_s10
   t1297 at   4515, 16347  W/L   22/50   load  gate larr_rlq_s10 larr_rlq_s10 <-> vcc
   t1298 at   4418, 16396  W/L   24/53   load  gate larr_ld_s10  larr_ld_s10 <-> vcc
@@ -1306,7 +1306,7 @@ transistors
   t1300 at   4620, 16308  W/L   47/22   -     gate eof_nbox_s10 vss <-> larr_rlq_s10
   t1301 at   4600, 16406  W/L   66/23   -     gate eof_w16218   eof_nbox_s10 <-> eof_strap_s10
   t1302 at   4527, 16538  W/L  217/23   -     gate eof_ga       eof_strap_s10 <-> cdp3_cw_c5
-  t1303 at   4560, 16597  W/L  193/22   -     gate eof_gb       eof_strap_s10 <-> cdp3_g_c5
+  t1303 at   4560, 16597  W/L  193/22   -     gate eof_gb       eof_strap_s10 <-> mac10
   t1304 at   4473, 16728  W/L   17/84   hold  gate vss          eof_nbox_s11 <-> larr_ld_s11
   t1305 at   4515, 16825  W/L   22/50   load  gate larr_rlq_s11 larr_rlq_s11 <-> vcc
   t1306 at   4418, 16874  W/L   24/53   load  gate larr_ld_s11  larr_ld_s11 <-> vcc
@@ -1314,7 +1314,7 @@ transistors
   t1308 at   4620, 16786  W/L   47/22   -     gate eof_nbox_s11 vss <-> larr_rlq_s11
   t1309 at   4600, 16884  W/L   66/23   -     gate eof_w16218   eof_nbox_s11 <-> eof_strap_s11
   t1310 at   4527, 17016  W/L  217/23   -     gate eof_ga       eof_strap_s11 <-> cdp3_cw_c4
-  t1311 at   4560, 17075  W/L  193/22   -     gate eof_gb       eof_strap_s11 <-> cdp3_g_c4
+  t1311 at   4560, 17075  W/L  193/22   -     gate eof_gb       eof_strap_s11 <-> mac11
   t1312 at   4473, 17206  W/L   17/84   hold  gate vss          eof_nbox_s12 <-> larr_ld_s12
   t1313 at   4328, 17308  W/L   47/19   -     gate larr_rlq_s12 vss <-> larr_ld_s12
   t1314 at   4418, 17351  W/L   24/53   load  gate larr_ld_s12  larr_ld_s12 <-> vcc
@@ -1322,14 +1322,14 @@ transistors
   t1316 at   4620, 17262  W/L   47/22   -     gate eof_nbox_s12 vss <-> larr_rlq_s12
   t1317 at   4600, 17362  W/L   66/23   -     gate eof_w16218   eof_nbox_s12 <-> eof_strap_s12
   t1318 at   4527, 17493  W/L  217/23   -     gate eof_ga       eof_strap_s12 <-> cdp3_cw_c3
-  t1319 at   4560, 17552  W/L  193/22   -     gate eof_gb       eof_strap_s12 <-> cdp3_g_c3
+  t1319 at   4560, 17552  W/L  193/22   -     gate eof_gb       eof_strap_s12 <-> mac12
   t1320 at   4473, 17682  W/L   17/84   hold  gate vss          eof_nbox_s13 <-> larr_ld_s13
   t1321 at   4328, 17784  W/L   47/19   -     gate larr_rlq_s13 vss <-> larr_ld_s13
   t1322 at   4418, 17828  W/L   24/53   load  gate larr_ld_s13  larr_ld_s13 <-> vcc
   t1323 at   4515, 17779  W/L   22/50   load  gate larr_rlq_s13 larr_rlq_s13 <-> vcc
   t1324 at   4620, 17740  W/L   47/22   -     gate eof_nbox_s13 vss <-> larr_rlq_s13
   t1325 at   4600, 17838  W/L   66/23   -     gate eof_w16218   eof_nbox_s13 <-> eof_strap_s13
-  t1326 at   4560, 18029  W/L  193/22   -     gate eof_gb       eof_strap_s13 <-> cdp3_g_c2
+  t1326 at   4560, 18029  W/L  193/22   -     gate eof_gb       eof_strap_s13 <-> mac13
   t1327 at   4527, 17970  W/L  217/23   -     gate eof_ga       eof_strap_s13 <-> cdp3_cw_c2
   t1328 at   5070,  1276  W/L  743/16   -     gate ma0_pu       ma0 <-> vcc
   t1329 at   5154,  1276  W/L  743/18   -     gate ma0_pu       ma0 <-> vcc
@@ -1523,12 +1523,12 @@ transistors
   t1517 at   5155,  9980  W/L  114/19   -     gate lc3_w9947    vss <-> n2293
   t1518 at   5024, 10048  W/L   22/58   load  gate lc3_w10210   vcc <-> lc3_w10210
   t1519 at   4893, 16843  W/L   46/30   -     gate eof_w16218   vcc <-> eof_w16884
-  t1520 at   4914, 17303  W/L   46/23   -     gate larr_vm5     vcc <-> bl1_w17301
-  t1521 at   4914, 17693  W/L   46/23   -     gate larr_vm6     bl1_w17690 <-> vcc
-  t1522 at   4828, 18809  W/L   44/20   -     gate larr_vm6     vss <-> bl1_vm6_n
-  t1523 at   4834, 18696  W/L   30/93   load  gate bl1_vm6_n    vcc <-> bl1_vm6_n
-  t1524 at   4990, 18676  W/L   45/37   load  gate bl1_vm6_dly  vcc <-> bl1_vm6_dly
-  t1525 at   4958, 18820  W/L   66/20   -     gate bl1_vm6_n    vss <-> bl1_vm6_dly
+  t1520 at   4914, 17303  W/L   46/23   -     gate mac_ck_lo    vcc <-> bl1_w17301
+  t1521 at   4914, 17693  W/L   46/23   -     gate mac_ck_hi    bl1_w17690 <-> vcc
+  t1522 at   4828, 18809  W/L   44/20   -     gate mac_ck_hi    vss <-> mac_ck_hi_n
+  t1523 at   4834, 18696  W/L   30/93   load  gate mac_ck_hi_n  vcc <-> mac_ck_hi_n
+  t1524 at   4990, 18676  W/L   45/37   load  gate mac_ck_hi_dly vcc <-> mac_ck_hi_dly
+  t1525 at   4958, 18820  W/L   66/20   -     gate mac_ck_hi_n  vss <-> mac_ck_hi_dly
   t1526 at   5921,  7763  W/L   28/40   load  gate lc1_w7780    lc1_w7780 <-> vcc
   t1527 at   6064,  7734  W/L   73/20   -     gate lc1_w7733    vss <-> lc1_w7780
   t1528 at   5817,  7935  W/L   66/36   load  gate ral_stb      ral_stb <-> vcc
@@ -1566,9 +1566,9 @@ transistors
   t1560 at   5679,  8948  W/L   58/19   -     gate lc1_w7170    lc2_w8907 <-> vss
   t1561 at   5688,  9036  W/L  136/20   -     gate lc2_w9034    vss <-> n2299
   t1562 at   5688,  9079  W/L  136/22   -     gate lc2_w9079    n2299 <-> lc2_w9125
-  t1563 at   5688,  9166  W/L  136/20   -     gate lc3_w9299    lc2_w9125 <-> n2300
+  t1563 at   5688,  9166  W/L  136/20   -     gate r10_b5_q     lc2_w9125 <-> n2300
   t1564 at   5688,  9210  W/L  136/20   -     gate lc2_w9210    n2300 <-> vss
-  t1565 at   5684,  9299  W/L   48/24   -     gate lc3_w9299    vss <-> lc2_w9079
+  t1565 at   5684,  9299  W/L   48/24   -     gate r10_b5_q     vss <-> lc2_w9079
   t1566 at   5810,  9330  W/L   22/50   load  gate lc2_w9079    lc2_w9079 <-> vcc
   t1567 at   5813,  9123  W/L   38/36   load  gate lc2_w9125    lc2_w9125 <-> vcc
   t1568 at   5927,  9116  W/L   26/51   load  gate tl4_w4068    tl4_w4068 <-> vcc
@@ -1588,26 +1588,26 @@ transistors
   t1582 at   6134, 15673  W/L   40/42   load  gate lpstb_nres   vcc <-> lpstb_nres
   t1583 at   6022, 15629  W/L   71/22   -     gate bl0_lpstb_n  vss <-> lpstb_nres
   t1584 at   5543, 16128  W/L   46/35   -     gate eof_w15998   vcc <-> eof_w16168
-  t1585 at   5696, 17110  W/L   93/38   -     gate bl1_w17430   vcc <-> larr_vm5
-  t1586 at   5800, 17256  W/L  487/22   -     gate ck_out_buf   larr_vm5 <-> vss
-  t1587 at   5800, 17320  W/L  487/22   -     gate bl1_vm6_dly  larr_vm5 <-> vss
-  t1588 at   5950, 17404  W/L  189/21   -     gate bl1_vm6_dly  bl1_w17430 <-> vss
+  t1585 at   5696, 17110  W/L   93/38   -     gate bl1_w17430   vcc <-> mac_ck_lo
+  t1586 at   5800, 17256  W/L  487/22   -     gate ck_out_buf   mac_ck_lo <-> vss
+  t1587 at   5800, 17320  W/L  487/22   -     gate mac_ck_hi_dly mac_ck_lo <-> vss
+  t1588 at   5950, 17404  W/L  189/21   -     gate mac_ck_hi_dly bl1_w17430 <-> vss
   t1589 at   5970, 17465  W/L  143/20   -     gate ck_out_buf   bl1_w17430 <-> vss
   t1590 at   5990, 17539  W/L  104/22   -     gate ck_out_buf   vss <-> bl1_w17582
   t1591 at   6157, 17564  W/L   51/40   load  gate bl1_w17582   bl1_w17582 <-> vcc
   t1592 at   6157, 17718  W/L   51/40   load  gate bl1_w17700   vcc <-> bl1_w17700
   t1593 at   6066, 17658  W/L  149/22   -     gate bl1_w17582   bl1_w17700 <-> vss
-  t1594 at   5952, 17740  W/L  180/22   -     gate bl1_vm5_dly  bl1_w17700 <-> vss
-  t1595 at   5800, 17832  W/L  486/22   -     gate bl1_vm5_dly  larr_vm6 <-> vss
-  t1596 at   5800, 17894  W/L  488/21   -     gate bl1_w17582   vss <-> larr_vm6
-  t1597 at   5696, 18040  W/L   93/38   -     gate bl1_w17700   larr_vm6 <-> vcc
-  t1598 at   5988, 18024  W/L  442/22   -     gate bl1_w17700   larr_vm6 <-> vcc
+  t1594 at   5952, 17740  W/L  180/22   -     gate mac_ck_lo_dly bl1_w17700 <-> vss
+  t1595 at   5800, 17832  W/L  486/22   -     gate mac_ck_lo_dly mac_ck_hi <-> vss
+  t1596 at   5800, 17894  W/L  488/21   -     gate bl1_w17582   vss <-> mac_ck_hi
+  t1597 at   5696, 18040  W/L   93/38   -     gate bl1_w17700   mac_ck_hi <-> vcc
+  t1598 at   5988, 18024  W/L  442/22   -     gate bl1_w17700   mac_ck_hi <-> vcc
   t1599 at   6157, 17426  W/L   52/40   load  gate bl1_w17430   bl1_w17430 <-> vcc
-  t1600 at   5988, 17125  W/L  443/25   -     gate bl1_w17430   larr_vm5 <-> vcc
-  t1601 at   5095, 18696  W/L   30/93   load  gate bl1_vm5_n    vcc <-> bl1_vm5_n
-  t1602 at   5089, 18809  W/L   44/20   -     gate larr_vm5     vss <-> bl1_vm5_n
-  t1603 at   5219, 18820  W/L   66/20   -     gate bl1_vm5_n    vss <-> bl1_vm5_dly
-  t1604 at   5250, 18676  W/L   45/37   load  gate bl1_vm5_dly  vcc <-> bl1_vm5_dly
+  t1600 at   5988, 17125  W/L  443/25   -     gate bl1_w17430   mac_ck_lo <-> vcc
+  t1601 at   5095, 18696  W/L   30/93   load  gate mac_ck_lo_n  vcc <-> mac_ck_lo_n
+  t1602 at   5089, 18809  W/L   44/20   -     gate mac_ck_lo    vss <-> mac_ck_lo_n
+  t1603 at   5219, 18820  W/L   66/20   -     gate mac_ck_lo_n  vss <-> mac_ck_lo_dly
+  t1604 at   5250, 18676  W/L   45/37   load  gate mac_ck_lo_dly vcc <-> mac_ck_lo_dly
   t1605 at   5774, 19294  W/L  133/42   load  gate disptmg_pd   vcc <-> disptmg_pd
   t1606 at   5694, 19294  W/L  381/25   -     gate disptmg_pu   vss <-> disptmg_pd
   t1607 at   5582, 19294  W/L  381/25   -     gate disptmg_drv_in disptmg_pu <-> vss
@@ -1717,49 +1717,49 @@ transistors
   t1711 at   7302, 15218  W/L   71/22   -     gate lc1_w7780    vss <-> eof_w15262
   t1712 at   7440, 15528  W/L   35/40   load  gate eof_w15523   vcc <-> eof_w15523
   t1713 at   7545, 15461  W/L   48/38   load  gate bc1_ld_n     vcc <-> bc1_ld_n
-  t1714 at   7687, 15476  W/L  130/19   -     gate bc1_ld_in1   bc1_ld_n <-> n2312
-  t1715 at   7687, 15524  W/L  130/20   -     gate bc1_ld_in2   n2312 <-> vss
-  t1716 at   7584, 15616  W/L   43/22   -     gate bc1_ld_in1   vss <-> bl0_w17687
-  t1717 at   7554, 15740  W/L   41/42   load  gate bl0_w17687   bl0_w17687 <-> vcc
+  t1714 at   7687, 15476  W/L  130/19   -     gate lp_q3_n      bc1_ld_n <-> n2312
+  t1715 at   7687, 15524  W/L  130/20   -     gate lp_q2        n2312 <-> vss
+  t1716 at   7584, 15616  W/L   43/22   -     gate lp_q3_n      vss <-> lp_q3
+  t1717 at   7554, 15740  W/L   41/42   load  gate lp_q3        lp_q3 <-> vcc
   t1718 at   7440, 15788  W/L   35/40   load  gate eof_w15781   vcc <-> eof_w15781
   t1719 at   7340, 15696  W/L   69/21   -     gate eof_w15523   vss <-> eof_w15781
   t1720 at   7340, 15766  W/L   69/23   -     gate eof_w15262   vss <-> eof_w15781
   t1721 at   7301, 15826  W/L   74/24   -     gate eof_w15128   eof_w15781 <-> vss
   t1722 at   7372, 15935  W/L  259/24   -     gate eof_w15781   vss <-> eof_w15998
   t1723 at   7416, 16015  W/L   70/42   load  gate eof_w15998   eof_w15998 <-> vcc
-  t1724 at   7554, 15834  W/L   28/59   load  gate bc1_ld_in1   vcc <-> bc1_ld_in1
-  t1725 at   7697, 15868  W/L   70/18   -     gate clk_w        bc1_ld_in1 <-> n2313
+  t1724 at   7554, 15834  W/L   28/59   load  gate lp_q3_n      vcc <-> lp_q3_n
+  t1725 at   7697, 15868  W/L   70/18   -     gate clk_w        lp_q3_n <-> n2313
   t1726 at   7697, 15911  W/L   70/18   -     gate eof_w15912   n2313 <-> vss
   t1727 at   7640, 15952  W/L   32/21   -     gate eof_w15912   vss <-> eof_w16009
   t1728 at   7554, 15945  W/L   22/56   load  gate eof_w16009   vcc <-> eof_w16009
-  t1729 at   7683, 15780  W/L   42/20   -     gate bl0_w17687   vss <-> bc1_ld_in1
-  t1730 at   7690, 15654  W/L   80/18   -     gate clk_w        bl0_w17687 <-> n2314
+  t1729 at   7683, 15780  W/L   42/20   -     gate lp_q3        vss <-> lp_q3_n
+  t1730 at   7690, 15654  W/L   80/18   -     gate clk_w        lp_q3 <-> n2314
   t1731 at   7690, 15610  W/L   80/18   -     gate eof_w16009   n2314 <-> vss
   t1732 at   7340, 15436  W/L   69/21   -     gate rcs_e4       vss <-> eof_w15523
   t1733 at   7340, 15506  W/L   69/23   -     gate eof_w16040   vss <-> eof_w15523
   t1734 at   7301, 15566  W/L   74/22   -     gate h_eq_r1_n    eof_w15523 <-> vss
-  t1735 at   6172, 16077  W/L   66/37   load  gate larr_vm1     vcc <-> larr_vm1
-  t1736 at   6026, 16066  W/L  129/20   -     gate rst_n        vss <-> larr_vm1
+  t1735 at   6172, 16077  W/L   66/37   load  gate mac_clr      vcc <-> mac_clr
+  t1736 at   6026, 16066  W/L  129/20   -     gate rst_n        vss <-> mac_clr
   t1737 at   7416, 16232  W/L   70/42   load  gate eof_w16218   vcc <-> eof_w16218
   t1738 at   7568, 16257  W/L   26/89   load  gate bc3_w16217   vcc <-> bc3_w16217
-  t1739 at   7678, 16259  W/L   47/20   -     gate bc1_ld_in2   bc3_w16217 <-> vss
-  t1740 at   7584, 16354  W/L   43/22   -     gate bc1_ld_in2   vss <-> bc3_w16430
-  t1741 at   7554, 16478  W/L   41/42   load  gate bc3_w16430   bc3_w16430 <-> vcc
+  t1739 at   7678, 16259  W/L   47/20   -     gate lp_q2        bc3_w16217 <-> vss
+  t1740 at   7584, 16354  W/L   43/22   -     gate lp_q2        vss <-> lp_q2_n
+  t1741 at   7554, 16478  W/L   41/42   load  gate lp_q2_n      lp_q2_n <-> vcc
   t1742 at   7384, 16548  W/L  131/37   load  gate eof_gb       eof_gb <-> vcc
   t1743 at   7354, 16415  W/L  518/22   -     gate eof_ga       eof_gb <-> vss
-  t1744 at   7554, 16572  W/L   28/59   load  gate bc1_ld_in2   vcc <-> bc1_ld_in2
-  t1745 at   7698, 16608  W/L   70/18   -     gate ck_out       bc1_ld_in2 <-> n2315
+  t1744 at   7554, 16572  W/L   28/59   load  gate lp_q2        vcc <-> lp_q2
+  t1745 at   7698, 16608  W/L   70/18   -     gate ck_out       lp_q2 <-> n2315
   t1746 at   7698, 16648  W/L   74/18   -     gate bc3_w16822   vss <-> n2315
   t1747 at   7642, 16690  W/L   32/19   -     gate bc3_w16822   vss <-> bc3_w16746
   t1748 at   7554, 16683  W/L   24/57   load  gate bc3_w16746   vcc <-> bc3_w16746
-  t1749 at   7684, 16519  W/L   44/20   -     gate bc3_w16430   vss <-> bc1_ld_in2
-  t1750 at   7692, 16394  W/L   86/18   -     gate ck_out       bc3_w16430 <-> n2316
+  t1749 at   7684, 16519  W/L   44/20   -     gate lp_q2_n      vss <-> lp_q2
+  t1750 at   7692, 16394  W/L   86/18   -     gate ck_out       lp_q2_n <-> n2316
   t1751 at   7692, 16350  W/L   92/16   -     gate bc3_w16746   vss <-> n2316
   t1752 at   7372, 16152  W/L  259/24   -     gate eof_w15781   vss <-> eof_w16218
-  t1753 at   6140, 16298  W/L   69/37   load  gate larr_vm2     larr_vm2 <-> vcc
-  t1754 at   6096, 16217  W/L  256/21   -     gate bl1_w16628   vss <-> larr_vm2
-  t1755 at   6140, 16514  W/L   69/37   load  gate larr_vm3     larr_vm3 <-> vcc
-  t1756 at   6096, 16434  W/L  256/21   -     gate larr_vm2     vss <-> larr_vm3
+  t1753 at   6140, 16298  W/L   69/37   load  gate mac_cnt      mac_cnt <-> vcc
+  t1754 at   6096, 16217  W/L  256/21   -     gate bl1_w16628   vss <-> mac_cnt
+  t1755 at   6140, 16514  W/L   69/37   load  gate mac_ld       mac_ld <-> vcc
+  t1756 at   6096, 16434  W/L  256/21   -     gate mac_cnt      vss <-> mac_ld
   t1757 at   7384, 16874  W/L  131/37   load  gate eof_ga       vcc <-> eof_ga
   t1758 at   7568, 16864  W/L   26/89   load  gate bc3_w16822   vcc <-> bc3_w16822
   t1759 at   7678, 16866  W/L   47/20   -     gate bc3_w16952   bc3_w16822 <-> vss
@@ -1767,38 +1767,38 @@ transistors
   t1761 at   6035, 16671  W/L   50/20   -     gate bl1_w16670   bl1_w16628 <-> vss
   t1762 at   6144, 16670  W/L   31/93   load  gate bl1_w16628   bl1_w16628 <-> vcc
   t1763 at   6035, 16800  W/L   50/20   -     gate eof_w16213   bl1_w16670 <-> vss
-  t1764 at   6026, 16890  W/L  129/20   -     gate rst_n        vss <-> eof_ypd
-  t1765 at   6172, 16901  W/L   66/37   load  gate eof_ypd      vcc <-> eof_ypd
+  t1764 at   6026, 16890  W/L  129/20   -     gate rst_n        vss <-> mac_clr_y
+  t1765 at   6172, 16901  W/L   66/37   load  gate mac_clr_y    vcc <-> mac_clr_y
   t1766 at   6144, 16800  W/L   31/93   load  gate bl1_w16670   bl1_w16670 <-> vcc
   t1767 at   7434, 17076  W/L   30/60   load  gate bl0_w17085   bl0_w17085 <-> vcc
   t1768 at   7324, 17040  W/L   71/22   -     gate res_b        n2317 <-> bl0_w17085
   t1769 at   7324, 16996  W/L   71/21   -     gate lpstb_b      vss <-> n2317
   t1770 at   7434, 17204  W/L   28/61   load  gate bl0_w17210   vcc <-> bl0_w17210
-  t1771 at   7554, 17214  W/L   41/42   load  gate bc3_w17165   bc3_w17165 <-> vcc
-  t1772 at   7692, 17130  W/L   86/18   -     gate bc3_w17605   bc3_w17165 <-> n2318
+  t1771 at   7554, 17214  W/L   41/42   load  gate lp_q1        lp_q1 <-> vcc
+  t1772 at   7692, 17130  W/L   86/18   -     gate bc3_w17605   lp_q1 <-> n2318
   t1773 at   7692, 17086  W/L   92/16   -     gate bc3_w17483   vss <-> n2318
-  t1774 at   7678, 16996  W/L   47/20   -     gate bc3_w17299   bc3_w16952 <-> vss
+  t1774 at   7678, 16996  W/L   47/20   -     gate lp_q1_n      bc3_w16952 <-> vss
   t1775 at   7568, 16994  W/L   26/89   load  gate bc3_w16952   vcc <-> bc3_w16952
-  t1776 at   7584, 17091  W/L   43/22   -     gate bc3_w17299   vss <-> bc3_w17165
+  t1776 at   7584, 17091  W/L   43/22   -     gate lp_q1_n      vss <-> lp_q1
   t1777 at   7315, 17170  W/L   50/20   -     gate bl0_w17085   vss <-> bl0_w17210
   t1778 at   7434, 17336  W/L   28/56   load  gate bl0_w17337   vcc <-> bl0_w17337
-  t1779 at   7554, 17309  W/L   28/59   load  gate bc3_w17299   vcc <-> bc3_w17299
-  t1780 at   7698, 17344  W/L   70/18   -     gate bc3_w17605   bc3_w17299 <-> n2319
-  t1781 at   7698, 17386  W/L   74/18   -     gate bl0_w17610   vss <-> n2319
-  t1782 at   7642, 17427  W/L   32/19   -     gate bl0_w17610   vss <-> bc3_w17483
+  t1779 at   7554, 17309  W/L   28/59   load  gate lp_q1_n      vcc <-> lp_q1_n
+  t1780 at   7698, 17344  W/L   70/18   -     gate bc3_w17605   lp_q1_n <-> n2319
+  t1781 at   7698, 17386  W/L   74/18   -     gate lp_flag      vss <-> n2319
+  t1782 at   7642, 17427  W/L   32/19   -     gate lp_flag      vss <-> bc3_w17483
   t1783 at   7554, 17420  W/L   24/57   load  gate bc3_w17483   vcc <-> bc3_w17483
   t1784 at   7435, 17434  W/L   28/49   load  gate bl0_w17440   bl0_w17440 <-> vcc
   t1785 at   7285, 17472  W/L   84/22   -     gate bl0_w17210   bl0_w17440 <-> n2320
   t1786 at   7285, 17516  W/L   84/23   -     gate bl0_w17210   vss <-> n2320
-  t1787 at   7260, 17560  W/L   35/23   -     gate rst          vss <-> bl0_w17610
-  t1788 at   7293, 17644  W/L  106/20   -     gate bl0_w17337   bl0_w17610 <-> n2321
-  t1789 at   7293, 17686  W/L  103/23   -     gate bl0_w17687   n2321 <-> vss
-  t1790 at   7387, 17682  W/L   30/27   -     gate bl0_w17440   bl0_w17610 <-> vss
-  t1791 at   7434, 17616  W/L   27/56   load  gate bl0_w17610   bl0_w17610 <-> vcc
+  t1787 at   7260, 17560  W/L   35/23   -     gate rst          vss <-> lp_flag
+  t1788 at   7293, 17644  W/L  106/20   -     gate bl0_w17337   lp_flag <-> n2321
+  t1789 at   7293, 17686  W/L  103/23   -     gate lp_q3        n2321 <-> vss
+  t1790 at   7387, 17682  W/L   30/27   -     gate bl0_w17440   lp_flag <-> vss
+  t1791 at   7434, 17616  W/L   27/56   load  gate lp_flag      lp_flag <-> vcc
   t1792 at   7556, 17616  W/L   26/51   load  gate bc3_w17605   bc3_w17605 <-> vcc
   t1793 at   7678, 17646  W/L   57/18   -     gate ck_out       bc3_w17605 <-> vss
-  t1794 at   7385, 17516  W/L   38/23   -     gate bl0_w17610   bl0_w17440 <-> vss
-  t1795 at   7684, 17256  W/L   44/20   -     gate bc3_w17165   vss <-> bc3_w17299
+  t1794 at   7385, 17516  W/L   38/23   -     gate lp_flag      bl0_w17440 <-> vss
+  t1795 at   7684, 17256  W/L   44/20   -     gate lp_q1        vss <-> lp_q1_n
   t1796 at   7315, 17300  W/L   46/21   -     gate bl0_w17210   vss <-> bl0_w17337
   t1797 at   7172, 18776  W/L  198/25   -     gate clk_w_n      clk_w <-> vss
   t1798 at   7082, 18726  W/L   38/37   load  gate clk_w        vcc <-> clk_w
@@ -1929,45 +1929,45 @@ transistors
   t1923 at  10202, 11181  W/L  255/24   -     gate cdp4_xr_s6_ne bus_eq_r15 <-> vss
   t1924 at  10594, 11181  W/L  255/24   -     gate cdp4_xr_s7_ne bus_eq_r15 <-> vss
   t1925 at   7952, 11474  W/L   37/22   -     gate cdp4_lr_s0_q vss <-> cdp4_xr_s0_nor
-  t1926 at   8119, 11457  W/L   44/22   -     gate cdp4_bus_s1  cdp4_xr_s1_nor <-> vss
+  t1926 at   8119, 11457  W/L   44/22   -     gate mac6         cdp4_xr_s1_nor <-> vss
   t1927 at   8343, 11474  W/L   37/22   -     gate cdp4_lr_s1_q vss <-> cdp4_xr_s1_nor
-  t1928 at   8510, 11457  W/L   44/22   -     gate cdp4_bus_s2  vss <-> cdp4_xr_s2_nor
+  t1928 at   8510, 11457  W/L   44/22   -     gate mac5         vss <-> cdp4_xr_s2_nor
   t1929 at   8734, 11474  W/L   37/22   -     gate cdp4_lr_s2_q vss <-> cdp4_xr_s2_nor
-  t1930 at   8901, 11457  W/L   44/22   -     gate cdp4_bus_s3  vss <-> cdp4_xr_s3_nor
+  t1930 at   8901, 11457  W/L   44/22   -     gate mac4         vss <-> cdp4_xr_s3_nor
   t1931 at   9125, 11474  W/L   37/22   -     gate cdp4_lr_s3_q vss <-> cdp4_xr_s3_nor
-  t1932 at   9291, 11457  W/L   44/22   -     gate cdp4_bus_s4  cdp4_xr_s4_nor <-> vss
+  t1932 at   9291, 11457  W/L   44/22   -     gate mac3         cdp4_xr_s4_nor <-> vss
   t1933 at   9515, 11474  W/L   37/22   -     gate cdp4_lr_s4_q vss <-> cdp4_xr_s4_nor
-  t1934 at   9680, 11457  W/L   44/22   -     gate cdp4_bus_s5  vss <-> cdp4_xr_s5_nor
+  t1934 at   9680, 11457  W/L   44/22   -     gate mac2         vss <-> cdp4_xr_s5_nor
   t1935 at   9904, 11474  W/L   37/22   -     gate cdp4_lr_s5_q vss <-> cdp4_xr_s5_nor
-  t1936 at  10070, 11457  W/L   44/22   -     gate cdp4_bus_s6  vss <-> cdp4_xr_s6_nor
+  t1936 at  10070, 11457  W/L   44/22   -     gate mac1         vss <-> cdp4_xr_s6_nor
   t1937 at  10294, 11474  W/L   37/22   -     gate cdp4_lr_s6_q vss <-> cdp4_xr_s6_nor
-  t1938 at  10461, 11457  W/L   44/22   -     gate cdp4_bus_s7  vss <-> cdp4_xr_s7_nor
+  t1938 at  10461, 11457  W/L   44/22   -     gate mac0         vss <-> cdp4_xr_s7_nor
   t1939 at  10685, 11474  W/L   37/22   -     gate cdp4_lr_s7_q vss <-> cdp4_xr_s7_nor
   t1940 at  10706, 11325  W/L   70/25   -     gate cdp4_lr_s7_q vss <-> n2325
-  t1941 at  10660, 11325  W/L   70/26   -     gate cdp4_bus_s7  cdp4_xr_s7_ne <-> n2325
+  t1941 at  10660, 11325  W/L   70/26   -     gate mac0         cdp4_xr_s7_ne <-> n2325
   t1942 at  10394, 11402  W/L   37/20   -     gate cdp4_xr_s7_nor cdp4_xr_s7_ne <-> vss
   t1943 at  10314, 11325  W/L   70/25   -     gate cdp4_lr_s6_q vss <-> n2326
-  t1944 at  10269, 11325  W/L   70/26   -     gate cdp4_bus_s6  cdp4_xr_s6_ne <-> n2326
+  t1944 at  10269, 11325  W/L   70/26   -     gate mac1         cdp4_xr_s6_ne <-> n2326
   t1945 at  10004, 11402  W/L   37/20   -     gate cdp4_xr_s6_nor cdp4_xr_s6_ne <-> vss
   t1946 at   9924, 11325  W/L   70/25   -     gate cdp4_lr_s5_q vss <-> n2327
-  t1947 at   9879, 11325  W/L   70/26   -     gate cdp4_bus_s5  n2327 <-> cdp4_xr_s5_ne
+  t1947 at   9879, 11325  W/L   70/26   -     gate mac2         n2327 <-> cdp4_xr_s5_ne
   t1948 at   9614, 11402  W/L   37/20   -     gate cdp4_xr_s5_nor cdp4_xr_s5_ne <-> vss
   t1949 at   9536, 11325  W/L   70/25   -     gate cdp4_lr_s4_q vss <-> n2328
-  t1950 at   9490, 11325  W/L   70/26   -     gate cdp4_bus_s4  cdp4_xr_s4_ne <-> n2328
+  t1950 at   9490, 11325  W/L   70/26   -     gate mac3         cdp4_xr_s4_ne <-> n2328
   t1951 at   9224, 11402  W/L   37/20   -     gate cdp4_xr_s4_nor cdp4_xr_s4_ne <-> vss
   t1952 at   9146, 11325  W/L   70/25   -     gate cdp4_lr_s3_q vss <-> n2329
-  t1953 at   9100, 11325  W/L   70/26   -     gate cdp4_bus_s3  cdp4_xr_s3_ne <-> n2329
+  t1953 at   9100, 11325  W/L   70/26   -     gate mac4         cdp4_xr_s3_ne <-> n2329
   t1954 at   8834, 11402  W/L   37/20   -     gate cdp4_xr_s3_nor cdp4_xr_s3_ne <-> vss
   t1955 at   8754, 11325  W/L   70/25   -     gate cdp4_lr_s2_q vss <-> n2330
-  t1956 at   8709, 11325  W/L   70/26   -     gate cdp4_bus_s2  cdp4_xr_s2_ne <-> n2330
+  t1956 at   8709, 11325  W/L   70/26   -     gate mac5         cdp4_xr_s2_ne <-> n2330
   t1957 at   8444, 11402  W/L   37/20   -     gate cdp4_xr_s2_nor cdp4_xr_s2_ne <-> vss
   t1958 at   8364, 11325  W/L   70/25   -     gate cdp4_lr_s1_q vss <-> n2331
-  t1959 at   8318, 11325  W/L   70/26   -     gate cdp4_bus_s1  cdp4_xr_s1_ne <-> n2331
+  t1959 at   8318, 11325  W/L   70/26   -     gate mac6         cdp4_xr_s1_ne <-> n2331
   t1960 at   8052, 11402  W/L   37/20   -     gate cdp4_xr_s1_nor cdp4_xr_s1_ne <-> vss
   t1961 at   7972, 11325  W/L   70/25   -     gate cdp4_lr_s0_q vss <-> n2332
-  t1962 at   7927, 11325  W/L   70/26   -     gate cdp4_bus_s0  cdp4_xr_s0_ne <-> n2332
+  t1962 at   7927, 11325  W/L   70/26   -     gate mac7         cdp4_xr_s0_ne <-> n2332
   t1963 at   7662, 11402  W/L   37/20   -     gate cdp4_xr_s0_nor cdp4_xr_s0_ne <-> vss
-  t1964 at   7728, 11457  W/L   44/22   -     gate cdp4_bus_s0  vss <-> cdp4_xr_s0_nor
+  t1964 at   7728, 11457  W/L   44/22   -     gate mac7         vss <-> cdp4_xr_s0_nor
   t1965 at   9675, 11346  W/L   24/44   load  gate cdp4_xr_s5_ne cdp4_xr_s5_ne <-> vcc
   t1966 at   9806, 11409  W/L   33/47   load  gate cdp4_xr_s5_nor vcc <-> cdp4_xr_s5_nor
   t1967 at   8245, 11409  W/L   33/47   load  gate cdp4_xr_s1_nor vcc <-> cdp4_xr_s1_nor
@@ -2037,7 +2037,7 @@ transistors
   t2031 at   7820, 12366  W/L  192/23   -     gate rsel15_buf   rd_b7 <-> cdp4_b_s0
   t2032 at   7820, 12648  W/L  194/23   -     gate rsel17_buf   cdp4_d_s0 <-> rd_b7
   t2033 at   7733, 12668  W/L  197/28   -     gate rsel16_buf   rd_b7 <-> vss
-  t2034 at   7700, 13028  W/L   68/22   -     gate bc1_ld_a     cdp4_bus_s0 <-> cdp4_lc_s0_a
+  t2034 at   7700, 13028  W/L   68/22   -     gate bc1_ld_a     mac7 <-> cdp4_lc_s0_a
   t2035 at   7679, 13184  W/L   56/22   -     gate cdp4_lc_s0_a vss <-> cdp4_lc_s0_n2
   t2036 at   7789, 13150  W/L   31/50   load  gate cdp4_lc_s0_n2 vcc <-> cdp4_lc_s0_n2
   t2037 at   7888, 13108  W/L   29/40   load  gate cdp4_lc_s0_q vcc <-> cdp4_lc_s0_q
@@ -2130,36 +2130,36 @@ transistors
   t2124 at   8406,  7300  W/L   81/21   -     gate cdp2_b_s7_x  cdp2_w7272 <-> n2336
   t2125 at   8406,  7344  W/L   81/21   -     gate cdp2_b_hl    n2336 <-> vss
   t2126 at   8292,  7266  W/L   27/54   load  gate cdp2_w7272   vcc <-> cdp2_w7272
-  t2127 at   8218,  7596  W/L   15/83   hold  gate vss          cdp2_a_c_s1_a <-> lc3_e9756
-  t2128 at   8363,  7702  W/L   53/22   -     gate cdp2_a_c_s1_n2 vss <-> lc3_e9756
-  t2129 at   8462,  7651  W/L   50/22   -     gate cdp2_a_c_s2_a cdp2_a_c_s2_n2 <-> vss
-  t2130 at   8564,  7700  W/L   16/51   load  gate cdp2_a_c_s2_n2 vcc <-> cdp2_a_c_s2_n2
-  t2131 at   8664,  7742  W/L   28/54   load  gate lc3_w9299    vcc <-> lc3_w9299
-  t2132 at   8753,  7702  W/L   53/22   -     gate cdp2_a_c_s2_n2 vss <-> lc3_w9299
-  t2133 at   8852,  7651  W/L   50/22   -     gate cdp2_a_c_s3_a cdp2_a_c_s3_n2 <-> vss
-  t2134 at   8954,  7700  W/L   16/51   load  gate cdp2_a_c_s3_n2 vcc <-> cdp2_a_c_s3_n2
-  t2135 at   9054,  7742  W/L   28/54   load  gate cdp2_a_c_s3_q cdp2_a_c_s3_q <-> vcc
-  t2136 at   9143,  7702  W/L   53/22   -     gate cdp2_a_c_s3_n2 vss <-> cdp2_a_c_s3_q
-  t2137 at   9243,  7651  W/L   50/22   -     gate cdp2_a_c_s4_a cdp2_a_c_s4_n2 <-> vss
-  t2138 at   9345,  7700  W/L   16/51   load  gate cdp2_a_c_s4_n2 vcc <-> cdp2_a_c_s4_n2
-  t2139 at   9445,  7742  W/L   28/54   load  gate cdp2_a_c_s4_q cdp2_a_c_s4_q <-> vcc
-  t2140 at   9534,  7702  W/L   53/22   -     gate cdp2_a_c_s4_n2 vss <-> cdp2_a_c_s4_q
-  t2141 at   9633,  7651  W/L   50/22   -     gate cdp2_a_c_s5_a cdp2_a_c_s5_n2 <-> vss
-  t2142 at   9735,  7700  W/L   16/51   load  gate cdp2_a_c_s5_n2 vcc <-> cdp2_a_c_s5_n2
-  t2143 at   9835,  7742  W/L   28/54   load  gate cdp2_a_c_s5_q vcc <-> cdp2_a_c_s5_q
-  t2144 at   9924,  7702  W/L   53/22   -     gate cdp2_a_c_s5_n2 vss <-> cdp2_a_c_s5_q
-  t2145 at  10024,  7651  W/L   50/22   -     gate cdp2_a_c_s6_a cdp2_a_c_s6_n2 <-> vss
-  t2146 at  10126,  7700  W/L   16/51   load  gate cdp2_a_c_s6_n2 vcc <-> cdp2_a_c_s6_n2
-  t2147 at  10226,  7742  W/L   28/54   load  gate cdp2_a_c_s6_q cdp2_a_c_s6_q <-> vcc
-  t2148 at  10315,  7702  W/L   53/22   -     gate cdp2_a_c_s6_n2 vss <-> cdp2_a_c_s6_q
-  t2149 at  10414,  7651  W/L   50/22   -     gate cdp2_a_c_s7_a cdp2_a_c_s7_n2 <-> vss
-  t2150 at  10516,  7700  W/L   16/51   load  gate cdp2_a_c_s7_n2 vcc <-> cdp2_a_c_s7_n2
-  t2151 at  10616,  7742  W/L   28/54   load  gate cdp2_a_c_s7_q cdp2_a_c_s7_q <-> vcc
-  t2152 at  10705,  7702  W/L   53/22   -     gate cdp2_a_c_s7_n2 vss <-> cdp2_a_c_s7_q
-  t2153 at   8274,  7742  W/L   28/54   load  gate lc3_e9756    lc3_e9756 <-> vcc
-  t2154 at   8174,  7700  W/L   16/51   load  gate cdp2_a_c_s1_n2 vcc <-> cdp2_a_c_s1_n2
-  t2155 at   8072,  7651  W/L   50/22   -     gate cdp2_a_c_s1_a cdp2_a_c_s1_n2 <-> vss
-  t2156 at   8075,  7754  W/L   36/23   -     gate wr_r10       db_b6 <-> cdp2_a_c_s1_a
+  t2127 at   8218,  7596  W/L   15/83   hold  gate vss          r10_b6_a <-> r10_b6_q
+  t2128 at   8363,  7702  W/L   53/22   -     gate r10_b6_n2    vss <-> r10_b6_q
+  t2129 at   8462,  7651  W/L   50/22   -     gate r10_b5_a     r10_b5_n2 <-> vss
+  t2130 at   8564,  7700  W/L   16/51   load  gate r10_b5_n2    vcc <-> r10_b5_n2
+  t2131 at   8664,  7742  W/L   28/54   load  gate r10_b5_q     vcc <-> r10_b5_q
+  t2132 at   8753,  7702  W/L   53/22   -     gate r10_b5_n2    vss <-> r10_b5_q
+  t2133 at   8852,  7651  W/L   50/22   -     gate r10_b4_a     r10_b4_n2 <-> vss
+  t2134 at   8954,  7700  W/L   16/51   load  gate r10_b4_n2    vcc <-> r10_b4_n2
+  t2135 at   9054,  7742  W/L   28/54   load  gate r10_b4_q     r10_b4_q <-> vcc
+  t2136 at   9143,  7702  W/L   53/22   -     gate r10_b4_n2    vss <-> r10_b4_q
+  t2137 at   9243,  7651  W/L   50/22   -     gate r10_b3_a     r10_b3_n2 <-> vss
+  t2138 at   9345,  7700  W/L   16/51   load  gate r10_b3_n2    vcc <-> r10_b3_n2
+  t2139 at   9445,  7742  W/L   28/54   load  gate r10_b3_q     r10_b3_q <-> vcc
+  t2140 at   9534,  7702  W/L   53/22   -     gate r10_b3_n2    vss <-> r10_b3_q
+  t2141 at   9633,  7651  W/L   50/22   -     gate r10_b2_a     r10_b2_n2 <-> vss
+  t2142 at   9735,  7700  W/L   16/51   load  gate r10_b2_n2    vcc <-> r10_b2_n2
+  t2143 at   9835,  7742  W/L   28/54   load  gate r10_b2_q     vcc <-> r10_b2_q
+  t2144 at   9924,  7702  W/L   53/22   -     gate r10_b2_n2    vss <-> r10_b2_q
+  t2145 at  10024,  7651  W/L   50/22   -     gate r10_b1_a     r10_b1_n2 <-> vss
+  t2146 at  10126,  7700  W/L   16/51   load  gate r10_b1_n2    vcc <-> r10_b1_n2
+  t2147 at  10226,  7742  W/L   28/54   load  gate r10_b1_q     r10_b1_q <-> vcc
+  t2148 at  10315,  7702  W/L   53/22   -     gate r10_b1_n2    vss <-> r10_b1_q
+  t2149 at  10414,  7651  W/L   50/22   -     gate r10_b0_a     r10_b0_n2 <-> vss
+  t2150 at  10516,  7700  W/L   16/51   load  gate r10_b0_n2    vcc <-> r10_b0_n2
+  t2151 at  10616,  7742  W/L   28/54   load  gate r10_b0_q     r10_b0_q <-> vcc
+  t2152 at  10705,  7702  W/L   53/22   -     gate r10_b0_n2    vss <-> r10_b0_q
+  t2153 at   8274,  7742  W/L   28/54   load  gate r10_b6_q     r10_b6_q <-> vcc
+  t2154 at   8174,  7700  W/L   16/51   load  gate r10_b6_n2    vcc <-> r10_b6_n2
+  t2155 at   8072,  7651  W/L   50/22   -     gate r10_b6_a     r10_b6_n2 <-> vss
+  t2156 at   8075,  7754  W/L   36/23   -     gate wr_r10       db_b6 <-> r10_b6_a
   t2157 at   8130,  8352  W/L   31/52   load  gate cur_eq       vcc <-> cur_eq
   t2158 at   8052,  8352  W/L   30/24   -     gate cur_eq_n     vss <-> cur_eq
   t2159 at   7994,  8392  W/L   72/21   -     gate cur_eq_n     n2337 <-> vss
@@ -2187,8 +2187,8 @@ transistors
   t2181 at   8212, 12648  W/L  194/23   -     gate rsel17_buf   cdp4_d_s1 <-> rd_b6
   t2182 at   7916, 12874  W/L   94/22   -     gate cdp4_rst     rd_b7 <-> vss
   t2183 at   8307, 12874  W/L   94/22   -     gate cdp4_rst     rd_b6 <-> vss
-  t2184 at   8091, 13028  W/L   68/22   -     gate bc1_ld_a     cdp4_bus_s1 <-> cdp4_lc_s1_a
-  t2185 at   8090, 13787  W/L   68/22   -     gate cdp4_ld6     cdp3_g_c2 <-> cdp4_ldr_s1_a
+  t2184 at   8091, 13028  W/L   68/22   -     gate bc1_ld_a     mac6 <-> cdp4_lc_s1_a
+  t2185 at   8090, 13787  W/L   68/22   -     gate cdp4_ld6     mac13 <-> cdp4_ldr_s1_a
   t2186 at   8179, 13909  W/L   31/50   load  gate cdp4_ldr_s1_n2 vcc <-> cdp4_ldr_s1_n2
   t2187 at   8069, 13943  W/L   56/22   -     gate cdp4_ldr_s1_a vss <-> cdp4_ldr_s1_n2
   t2188 at   8278, 13866  W/L   29/40   load  gate cdp4_ldr_s1_q vcc <-> cdp4_ldr_s1_q
@@ -2372,8 +2372,8 @@ transistors
   t2366 at   8548,  5660  W/L   69/43   load  gate tc2_r5718    tc2_r5718 <-> vcc
   t2367 at   8478,  5622  W/L  194/21   -     gate cdp2_s0_n    tc2_r5718 <-> vss
   t2368 at   8654,  7402  W/L   41/40   load  gate cdp2_b_hl    vcc <-> cdp2_b_hl
-  t2369 at   8608,  7596  W/L   15/83   hold  gate vss          cdp2_a_c_s2_a <-> lc3_w9299
-  t2370 at   8465,  7754  W/L   36/23   -     gate wr_r10       db_b5 <-> cdp2_a_c_s2_a
+  t2369 at   8608,  7596  W/L   15/83   hold  gate vss          r10_b5_a <-> r10_b5_q
+  t2370 at   8465,  7754  W/L   36/23   -     gate wr_r10       db_b5 <-> r10_b5_a
   t2371 at   8510,  8135  W/L  145/24   -     gate cdp4_xr_c2_ne vss <-> g_eq_r14
   t2372 at   8706,  8179  W/L   68/42   load  gate g_eq_r14     vcc <-> g_eq_r14
   t2373 at   9032,  8166  W/L  255/24   -     gate cdp4_xr_c3_ne g_eq_r14 <-> vss
@@ -2381,35 +2381,35 @@ transistors
   t2375 at   9812,  8166  W/L  255/24   -     gate cdp4_xr_c5_ne g_eq_r14 <-> vss
   t2376 at  10202,  8166  W/L  255/24   -     gate cdp4_xr_c6_ne g_eq_r14 <-> vss
   t2377 at  10592,  8166  W/L  255/24   -     gate cdp4_xr_c7_ne g_eq_r14 <-> vss
-  t2378 at   8510,  8442  W/L   44/22   -     gate cdp3_g_c2    vss <-> cdp4_xr_c2_nor
+  t2378 at   8510,  8442  W/L   44/22   -     gate mac13        vss <-> cdp4_xr_c2_nor
   t2379 at   8734,  8458  W/L   37/22   -     gate cdp4_la_c2_q cdp4_xr_c2_nor <-> vss
-  t2380 at   8900,  8442  W/L   44/22   -     gate cdp3_g_c3    vss <-> cdp4_xr_c3_nor
+  t2380 at   8900,  8442  W/L   44/22   -     gate mac12        vss <-> cdp4_xr_c3_nor
   t2381 at   9124,  8458  W/L   37/22   -     gate cdp4_la_c3_q vss <-> cdp4_xr_c3_nor
-  t2382 at   9290,  8442  W/L   44/22   -     gate cdp3_g_c4    cdp4_xr_c4_nor <-> vss
+  t2382 at   9290,  8442  W/L   44/22   -     gate mac11        cdp4_xr_c4_nor <-> vss
   t2383 at   9514,  8458  W/L   37/22   -     gate cdp4_la_c4_q vss <-> cdp4_xr_c4_nor
-  t2384 at   9680,  8442  W/L   44/22   -     gate cdp3_g_c5    vss <-> cdp4_xr_c5_nor
+  t2384 at   9680,  8442  W/L   44/22   -     gate mac10        vss <-> cdp4_xr_c5_nor
   t2385 at   9904,  8458  W/L   37/22   -     gate cdp4_la_c5_q vss <-> cdp4_xr_c5_nor
-  t2386 at  10070,  8442  W/L   44/22   -     gate cdp3_g_c6    vss <-> cdp4_xr_c6_nor
+  t2386 at  10070,  8442  W/L   44/22   -     gate mac9         vss <-> cdp4_xr_c6_nor
   t2387 at  10294,  8458  W/L   37/22   -     gate cdp4_la_c6_q cdp4_xr_c6_nor <-> vss
-  t2388 at  10460,  8442  W/L   44/22   -     gate cdp3_g_c7    vss <-> cdp4_xr_c7_nor
+  t2388 at  10460,  8442  W/L   44/22   -     gate mac8         vss <-> cdp4_xr_c7_nor
   t2389 at  10684,  8458  W/L   37/22   -     gate cdp4_la_c7_q vss <-> cdp4_xr_c7_nor
   t2390 at  10704,  8310  W/L   70/25   -     gate cdp4_la_c7_q vss <-> n2354
-  t2391 at  10659,  8310  W/L   70/26   -     gate cdp3_g_c7    cdp4_xr_c7_ne <-> n2354
+  t2391 at  10659,  8310  W/L   70/26   -     gate mac8         cdp4_xr_c7_ne <-> n2354
   t2392 at  10394,  8387  W/L   37/20   -     gate cdp4_xr_c7_nor cdp4_xr_c7_ne <-> vss
   t2393 at  10314,  8310  W/L   70/25   -     gate cdp4_la_c6_q vss <-> n2355
-  t2394 at  10269,  8310  W/L   70/26   -     gate cdp3_g_c6    cdp4_xr_c6_ne <-> n2355
+  t2394 at  10269,  8310  W/L   70/26   -     gate mac9         cdp4_xr_c6_ne <-> n2355
   t2395 at  10004,  8387  W/L   37/20   -     gate cdp4_xr_c6_nor cdp4_xr_c6_ne <-> vss
   t2396 at   9924,  8310  W/L   70/25   -     gate cdp4_la_c5_q vss <-> n2356
-  t2397 at   9879,  8310  W/L   70/26   -     gate cdp3_g_c5    n2356 <-> cdp4_xr_c5_ne
+  t2397 at   9879,  8310  W/L   70/26   -     gate mac10        n2356 <-> cdp4_xr_c5_ne
   t2398 at   9614,  8387  W/L   37/20   -     gate cdp4_xr_c5_nor cdp4_xr_c5_ne <-> vss
   t2399 at   9534,  8310  W/L   70/25   -     gate cdp4_la_c4_q vss <-> n2357
-  t2400 at   9489,  8310  W/L   70/26   -     gate cdp3_g_c4    cdp4_xr_c4_ne <-> n2357
+  t2400 at   9489,  8310  W/L   70/26   -     gate mac11        cdp4_xr_c4_ne <-> n2357
   t2401 at   9224,  8387  W/L   37/20   -     gate cdp4_xr_c4_nor cdp4_xr_c4_ne <-> vss
   t2402 at   9144,  8310  W/L   70/25   -     gate cdp4_la_c3_q vss <-> n2358
-  t2403 at   9099,  8310  W/L   70/26   -     gate cdp3_g_c3    cdp4_xr_c3_ne <-> n2358
+  t2403 at   9099,  8310  W/L   70/26   -     gate mac12        cdp4_xr_c3_ne <-> n2358
   t2404 at   8834,  8387  W/L   37/20   -     gate cdp4_xr_c3_nor cdp4_xr_c3_ne <-> vss
   t2405 at   8754,  8310  W/L   70/25   -     gate cdp4_la_c2_q vss <-> n2359
-  t2406 at   8709,  8310  W/L   70/26   -     gate cdp3_g_c2    cdp4_xr_c2_ne <-> n2359
+  t2406 at   8709,  8310  W/L   70/26   -     gate mac13        cdp4_xr_c2_ne <-> n2359
   t2407 at   8444,  8387  W/L   37/20   -     gate cdp4_xr_c2_nor cdp4_xr_c2_ne <-> vss
   t2408 at  10065,  8331  W/L   24/44   load  gate cdp4_xr_c6_ne cdp4_xr_c6_ne <-> vcc
   t2409 at  10196,  8394  W/L   33/47   load  gate cdp4_xr_c6_nor vcc <-> cdp4_xr_c6_nor
@@ -2520,8 +2520,8 @@ transistors
   t2514 at   8602, 12648  W/L  194/23   -     gate rsel17_buf   cdp4_d_s2 <-> rd_b5
   t2515 at   8515, 12668  W/L  197/28   -     gate rsel16_buf   rd_b5 <-> cdp4_c_s2
   t2516 at   8698, 12874  W/L   94/22   -     gate cdp4_rst     vss <-> rd_b5
-  t2517 at   8482, 13028  W/L   68/22   -     gate bc1_ld_a     cdp4_bus_s2 <-> cdp4_lc_s2_a
-  t2518 at   8482, 13787  W/L   68/22   -     gate cdp4_ld6     cdp3_g_c3 <-> cdp4_ldr_s2_a
+  t2517 at   8482, 13028  W/L   68/22   -     gate bc1_ld_a     mac5 <-> cdp4_lc_s2_a
+  t2518 at   8482, 13787  W/L   68/22   -     gate cdp4_ld6     mac12 <-> cdp4_ldr_s2_a
   t2519 at   8733, 15000  W/L   70/20   -     gate eof_w15127   lc3_w9947 <-> vss
   t2520 at   8588, 15029  W/L   36/39   load  gate lc3_w9947    lc3_w9947 <-> vcc
   t2521 at   8732, 15781  W/L   69/18   -     gate eof_w16560   eof_w16000 <-> vss
@@ -2599,7 +2599,7 @@ transistors
   t2593 at   9284,  5525  W/L   30/43   load  gate cdp2_b_r11_s4_ne vcc <-> cdp2_b_r11_s4_ne
   t2594 at   9376,  5553  W/L   20/55   load  gate cdp2_b_r11_s4_y vcc <-> cdp2_b_r11_s4_y
   t2595 at   9466,  5566  W/L   41/21   -     gate rax_o3       cdp2_b_r11_s4_y <-> vss
-  t2596 at   9553,  5566  W/L   43/20   -     gate cdp2_a_s4_q  cdp2_b_r11_s4_y <-> vss
+  t2596 at   9553,  5566  W/L   43/20   -     gate r11_b3_q     cdp2_b_r11_s4_y <-> vss
   t2597 at   9358,  5249  W/L  133/26   -     gate cdp2_b_r11_s4_y n2366 <-> vss
   t2598 at   9358,  5206  W/L  133/23   -     gate cdp2_b_r11_s4_p1 cdp2_w7128 <-> n2366
   t2599 at   9748,  5206  W/L  133/23   -     gate cdp2_b_r11_s5_p1 cdp2_w7128 <-> n2367
@@ -2612,7 +2612,7 @@ transistors
   t2606 at   9674,  5525  W/L   30/43   load  gate cdp2_b_r11_s5_ne vcc <-> cdp2_b_r11_s5_ne
   t2607 at   9766,  5553  W/L   20/55   load  gate cdp2_b_r11_s5_y vcc <-> cdp2_b_r11_s5_y
   t2608 at   9856,  5566  W/L   41/21   -     gate rax_o2       cdp2_b_r11_s5_y <-> vss
-  t2609 at   9943,  5566  W/L   43/20   -     gate cdp2_a_s5_q  cdp2_b_r11_s5_y <-> vss
+  t2609 at   9943,  5566  W/L   43/20   -     gate r11_b2_q     cdp2_b_r11_s5_y <-> vss
   t2610 at  10138,  5206  W/L  133/23   -     gate cdp2_b_r11_s6_p1 n2369 <-> cdp2_w7128
   t2611 at  10138,  5249  W/L  133/26   -     gate cdp2_b_r11_s6_y n2369 <-> vss
   t2612 at  10289,  5313  W/L   48/18   -     gate cdp2_b_r11_s6_ne vss <-> n2370
@@ -2623,7 +2623,7 @@ transistors
   t2617 at  10064,  5525  W/L   30/43   load  gate cdp2_b_r11_s6_ne vcc <-> cdp2_b_r11_s6_ne
   t2618 at  10156,  5553  W/L   20/55   load  gate cdp2_b_r11_s6_y vcc <-> cdp2_b_r11_s6_y
   t2619 at  10246,  5566  W/L   41/21   -     gate rax_o1       cdp2_b_r11_s6_y <-> vss
-  t2620 at  10333,  5566  W/L   43/20   -     gate cdp2_a_s6_q  cdp2_b_r11_s6_y <-> vss
+  t2620 at  10333,  5566  W/L   43/20   -     gate r11_b1_q     cdp2_b_r11_s6_y <-> vss
   t2621 at  10528,  5206  W/L  133/23   -     gate cdp2_b_r11_s7_p1 n2371 <-> cdp2_w7128
   t2622 at  10528,  5249  W/L  133/26   -     gate cdp2_b_r11_s7_y n2371 <-> vss
   t2623 at  10679,  5313  W/L   48/18   -     gate cdp2_b_r11_s7_ne vss <-> n2372
@@ -2634,7 +2634,7 @@ transistors
   t2628 at  10454,  5525  W/L   30/43   load  gate cdp2_b_r11_s7_ne vcc <-> cdp2_b_r11_s7_ne
   t2629 at  10546,  5553  W/L   20/55   load  gate cdp2_b_r11_s7_y vcc <-> cdp2_b_r11_s7_y
   t2630 at  10636,  5566  W/L   41/21   -     gate rax_o0       cdp2_b_r11_s7_y <-> vss
-  t2631 at  10723,  5566  W/L   43/20   -     gate cdp2_a_s7_q  cdp2_b_r11_s7_y <-> vss
+  t2631 at  10723,  5566  W/L   43/20   -     gate r11_b0_q     cdp2_b_r11_s7_y <-> vss
   t2632 at   8968,  5206  W/L  133/23   -     gate cdp2_b_r11_s3_p1 cdp2_w7128 <-> n2373
   t2633 at   8968,  5249  W/L  133/26   -     gate cdp2_b_r11_s3_y n2373 <-> vss
   t2634 at   9119,  5313  W/L   48/18   -     gate cdp2_b_r11_s3_ne vss <-> n2374
@@ -2645,44 +2645,44 @@ transistors
   t2639 at   8894,  5525  W/L   30/43   load  gate cdp2_b_r11_s3_ne vcc <-> cdp2_b_r11_s3_ne
   t2640 at   8986,  5553  W/L   20/55   load  gate cdp2_b_r11_s3_y vcc <-> cdp2_b_r11_s3_y
   t2641 at   9076,  5566  W/L   41/21   -     gate rax_o4       cdp2_b_r11_s3_y <-> vss
-  t2642 at   9163,  5566  W/L   43/20   -     gate cdp2_a_s3_q  cdp2_b_r11_s3_y <-> vss
+  t2642 at   9163,  5566  W/L   43/20   -     gate r11_b4_q     cdp2_b_r11_s3_y <-> vss
   t2643 at   9076,  5674  W/L   67/21   -     gate rax_o4       n2375 <-> cdp2_b_r11_s3_ne
-  t2644 at   9121,  5674  W/L   67/22   -     gate cdp2_a_s3_q  vss <-> n2375
+  t2644 at   9121,  5674  W/L   67/22   -     gate r11_b4_q     vss <-> n2375
   t2645 at   9253,  5653  W/L   32/14   -     gate cdp2_b_r11_s4_y vss <-> cdp2_b_r11_s4_ne
   t2646 at   9466,  5674  W/L   67/21   -     gate rax_o3       cdp2_b_r11_s4_ne <-> n2376
-  t2647 at   9511,  5674  W/L   67/22   -     gate cdp2_a_s4_q  n2376 <-> vss
+  t2647 at   9511,  5674  W/L   67/22   -     gate r11_b3_q     n2376 <-> vss
   t2648 at   9643,  5653  W/L   32/14   -     gate cdp2_b_r11_s5_y cdp2_b_r11_s5_ne <-> vss
   t2649 at   9856,  5674  W/L   67/21   -     gate rax_o2       n2377 <-> cdp2_b_r11_s5_ne
-  t2650 at   9901,  5674  W/L   67/22   -     gate cdp2_a_s5_q  n2377 <-> vss
+  t2650 at   9901,  5674  W/L   67/22   -     gate r11_b2_q     n2377 <-> vss
   t2651 at  10033,  5653  W/L   32/14   -     gate cdp2_b_r11_s6_y vss <-> cdp2_b_r11_s6_ne
   t2652 at  10246,  5674  W/L   67/21   -     gate rax_o1       n2378 <-> cdp2_b_r11_s6_ne
-  t2653 at  10291,  5674  W/L   67/22   -     gate cdp2_a_s6_q  n2378 <-> vss
+  t2653 at  10291,  5674  W/L   67/22   -     gate r11_b1_q     n2378 <-> vss
   t2654 at  10423,  5653  W/L   32/14   -     gate cdp2_b_r11_s7_y cdp2_b_r11_s7_ne <-> vss
   t2655 at  10636,  5674  W/L   67/21   -     gate rax_o0       cdp2_b_r11_s7_ne <-> n2379
-  t2656 at  10681,  5674  W/L   67/22   -     gate cdp2_a_s7_q  vss <-> n2379
+  t2656 at  10681,  5674  W/L   67/22   -     gate r11_b0_q     vss <-> n2379
   t2657 at   8863,  5653  W/L   32/14   -     gate cdp2_b_r11_s3_y vss <-> cdp2_b_r11_s3_ne
-  t2658 at   9000,  6120  W/L   15/83   hold  gate vss          cdp2_a_s3_a <-> cdp2_a_s3_q
-  t2659 at   8853,  6175  W/L   50/22   -     gate cdp2_a_s3_a  cdp2_a_s3_n2 <-> vss
-  t2660 at   8955,  6224  W/L   16/51   load  gate cdp2_a_s3_n2 vcc <-> cdp2_a_s3_n2
-  t2661 at   9055,  6266  W/L   28/54   load  gate cdp2_a_s3_q  cdp2_a_s3_q <-> vcc
-  t2662 at   9144,  6226  W/L   53/22   -     gate cdp2_a_s3_n2 vss <-> cdp2_a_s3_q
-  t2663 at   9243,  6175  W/L   50/22   -     gate cdp2_a_s4_a  cdp2_a_s4_n2 <-> vss
-  t2664 at   9345,  6224  W/L   16/51   load  gate cdp2_a_s4_n2 vcc <-> cdp2_a_s4_n2
-  t2665 at   9445,  6266  W/L   28/54   load  gate cdp2_a_s4_q  cdp2_a_s4_q <-> vcc
-  t2666 at   9534,  6226  W/L   53/22   -     gate cdp2_a_s4_n2 vss <-> cdp2_a_s4_q
-  t2667 at   9633,  6175  W/L   50/22   -     gate cdp2_a_s5_a  cdp2_a_s5_n2 <-> vss
-  t2668 at   9735,  6224  W/L   16/51   load  gate cdp2_a_s5_n2 vcc <-> cdp2_a_s5_n2
-  t2669 at   9835,  6266  W/L   28/54   load  gate cdp2_a_s5_q  cdp2_a_s5_q <-> vcc
-  t2670 at   9924,  6226  W/L   53/22   -     gate cdp2_a_s5_n2 vss <-> cdp2_a_s5_q
-  t2671 at  10023,  6175  W/L   50/22   -     gate cdp2_a_s6_a  cdp2_a_s6_n2 <-> vss
-  t2672 at  10125,  6224  W/L   16/51   load  gate cdp2_a_s6_n2 vcc <-> cdp2_a_s6_n2
-  t2673 at  10225,  6266  W/L   28/54   load  gate cdp2_a_s6_q  vcc <-> cdp2_a_s6_q
-  t2674 at  10314,  6226  W/L   53/22   -     gate cdp2_a_s6_n2 vss <-> cdp2_a_s6_q
-  t2675 at  10413,  6175  W/L   50/22   -     gate cdp2_a_s7_a  cdp2_a_s7_n2 <-> vss
-  t2676 at  10515,  6224  W/L   16/51   load  gate cdp2_a_s7_n2 vcc <-> cdp2_a_s7_n2
-  t2677 at  10615,  6266  W/L   28/54   load  gate cdp2_a_s7_q  cdp2_a_s7_q <-> vcc
-  t2678 at  10704,  6226  W/L   53/22   -     gate cdp2_a_s7_n2 vss <-> cdp2_a_s7_q
-  t2679 at   8856,  6278  W/L   36/23   -     gate wr_r11       db_b4 <-> cdp2_a_s3_a
+  t2658 at   9000,  6120  W/L   15/83   hold  gate vss          r11_b4_a <-> r11_b4_q
+  t2659 at   8853,  6175  W/L   50/22   -     gate r11_b4_a     r11_b4_n2 <-> vss
+  t2660 at   8955,  6224  W/L   16/51   load  gate r11_b4_n2    vcc <-> r11_b4_n2
+  t2661 at   9055,  6266  W/L   28/54   load  gate r11_b4_q     r11_b4_q <-> vcc
+  t2662 at   9144,  6226  W/L   53/22   -     gate r11_b4_n2    vss <-> r11_b4_q
+  t2663 at   9243,  6175  W/L   50/22   -     gate r11_b3_a     r11_b3_n2 <-> vss
+  t2664 at   9345,  6224  W/L   16/51   load  gate r11_b3_n2    vcc <-> r11_b3_n2
+  t2665 at   9445,  6266  W/L   28/54   load  gate r11_b3_q     r11_b3_q <-> vcc
+  t2666 at   9534,  6226  W/L   53/22   -     gate r11_b3_n2    vss <-> r11_b3_q
+  t2667 at   9633,  6175  W/L   50/22   -     gate r11_b2_a     r11_b2_n2 <-> vss
+  t2668 at   9735,  6224  W/L   16/51   load  gate r11_b2_n2    vcc <-> r11_b2_n2
+  t2669 at   9835,  6266  W/L   28/54   load  gate r11_b2_q     r11_b2_q <-> vcc
+  t2670 at   9924,  6226  W/L   53/22   -     gate r11_b2_n2    vss <-> r11_b2_q
+  t2671 at  10023,  6175  W/L   50/22   -     gate r11_b1_a     r11_b1_n2 <-> vss
+  t2672 at  10125,  6224  W/L   16/51   load  gate r11_b1_n2    vcc <-> r11_b1_n2
+  t2673 at  10225,  6266  W/L   28/54   load  gate r11_b1_q     vcc <-> r11_b1_q
+  t2674 at  10314,  6226  W/L   53/22   -     gate r11_b1_n2    vss <-> r11_b1_q
+  t2675 at  10413,  6175  W/L   50/22   -     gate r11_b0_a     r11_b0_n2 <-> vss
+  t2676 at  10515,  6224  W/L   16/51   load  gate r11_b0_n2    vcc <-> r11_b0_n2
+  t2677 at  10615,  6266  W/L   28/54   load  gate r11_b0_q     r11_b0_q <-> vcc
+  t2678 at  10704,  6226  W/L   53/22   -     gate r11_b0_n2    vss <-> r11_b0_q
+  t2679 at   8856,  6278  W/L   36/23   -     gate wr_r11       db_b4 <-> r11_b4_a
   t2680 at   8968,  6984  W/L  133/23   -     gate cdp2_b_s3_p1 cdp2_b_hl <-> n2380
   t2681 at   8968,  7027  W/L  133/26   -     gate cdp2_b_s3_y  n2380 <-> vss
   t2682 at   9119,  7091  W/L   48/18   -     gate cdp2_b_s3_ne vss <-> n2381
@@ -2693,7 +2693,7 @@ transistors
   t2687 at   8894,  7303  W/L   30/43   load  gate cdp2_b_s3_ne vcc <-> cdp2_b_s3_ne
   t2688 at   8986,  7331  W/L   20/55   load  gate cdp2_b_s3_y  vcc <-> cdp2_b_s3_y
   t2689 at   9076,  7344  W/L   41/21   -     gate rax_o4       cdp2_b_s3_y <-> vss
-  t2690 at   9163,  7344  W/L   43/20   -     gate cdp2_a_c_s3_q cdp2_b_s3_y <-> vss
+  t2690 at   9163,  7344  W/L   43/20   -     gate r10_b4_q     cdp2_b_s3_y <-> vss
   t2691 at   9358,  6984  W/L  133/23   -     gate cdp2_b_s4_p1 cdp2_b_hl <-> n2382
   t2692 at   9358,  7027  W/L  133/26   -     gate cdp2_b_s4_y  n2382 <-> vss
   t2693 at   9509,  7091  W/L   48/18   -     gate cdp2_b_s4_ne vss <-> n2383
@@ -2704,7 +2704,7 @@ transistors
   t2698 at   9284,  7303  W/L   30/43   load  gate cdp2_b_s4_ne cdp2_b_s4_ne <-> vcc
   t2699 at   9376,  7331  W/L   20/55   load  gate cdp2_b_s4_y  vcc <-> cdp2_b_s4_y
   t2700 at   9466,  7344  W/L   41/21   -     gate rax_o3       cdp2_b_s4_y <-> vss
-  t2701 at   9553,  7344  W/L   43/20   -     gate cdp2_a_c_s4_q cdp2_b_s4_y <-> vss
+  t2701 at   9553,  7344  W/L   43/20   -     gate r10_b3_q     cdp2_b_s4_y <-> vss
   t2702 at   9748,  6984  W/L  133/23   -     gate cdp2_b_s5_p1 cdp2_b_hl <-> n2384
   t2703 at   9748,  7027  W/L  133/26   -     gate cdp2_b_s5_y  n2384 <-> vss
   t2704 at   9899,  7091  W/L   48/18   -     gate cdp2_b_s5_ne vss <-> n2385
@@ -2715,7 +2715,7 @@ transistors
   t2709 at   9674,  7303  W/L   30/43   load  gate cdp2_b_s5_ne vcc <-> cdp2_b_s5_ne
   t2710 at   9766,  7331  W/L   20/55   load  gate cdp2_b_s5_y  vcc <-> cdp2_b_s5_y
   t2711 at   9856,  7344  W/L   41/21   -     gate rax_o2       cdp2_b_s5_y <-> vss
-  t2712 at   9943,  7344  W/L   43/20   -     gate cdp2_a_c_s5_q cdp2_b_s5_y <-> vss
+  t2712 at   9943,  7344  W/L   43/20   -     gate r10_b2_q     cdp2_b_s5_y <-> vss
   t2713 at  10138,  6984  W/L  133/23   -     gate cdp2_b_s6_p1 cdp2_b_hl <-> n2386
   t2714 at  10138,  7027  W/L  133/26   -     gate cdp2_b_s6_y  n2386 <-> vss
   t2715 at  10289,  7091  W/L   48/18   -     gate cdp2_b_s6_ne vss <-> n2387
@@ -2726,7 +2726,7 @@ transistors
   t2720 at  10064,  7303  W/L   30/43   load  gate cdp2_b_s6_ne vcc <-> cdp2_b_s6_ne
   t2721 at  10156,  7331  W/L   20/55   load  gate cdp2_b_s6_y  vcc <-> cdp2_b_s6_y
   t2722 at  10246,  7344  W/L   41/21   -     gate rax_o1       cdp2_b_s6_y <-> vss
-  t2723 at  10333,  7344  W/L   43/20   -     gate cdp2_a_c_s6_q cdp2_b_s6_y <-> vss
+  t2723 at  10333,  7344  W/L   43/20   -     gate r10_b1_q     cdp2_b_s6_y <-> vss
   t2724 at  10528,  6984  W/L  133/23   -     gate cdp2_b_s7_p1 cdp2_b_hl <-> n2388
   t2725 at  10528,  7027  W/L  133/26   -     gate cdp2_b_s7_y  n2388 <-> vss
   t2726 at  10679,  7091  W/L   48/18   -     gate cdp2_b_s7_ne vss <-> n2389
@@ -2737,24 +2737,24 @@ transistors
   t2731 at  10454,  7303  W/L   30/43   load  gate cdp2_b_s7_ne vcc <-> cdp2_b_s7_ne
   t2732 at  10546,  7331  W/L   20/55   load  gate cdp2_b_s7_y  vcc <-> cdp2_b_s7_y
   t2733 at  10636,  7344  W/L   41/21   -     gate rax_o0       cdp2_b_s7_y <-> vss
-  t2734 at  10723,  7344  W/L   43/20   -     gate cdp2_a_c_s7_q cdp2_b_s7_y <-> vss
+  t2734 at  10723,  7344  W/L   43/20   -     gate r10_b0_q     cdp2_b_s7_y <-> vss
   t2735 at   9072,  7452  W/L   71/20   -     gate rax_o4       cdp2_b_s3_ne <-> n2390
-  t2736 at   9120,  7452  W/L   69/19   -     gate cdp2_a_c_s3_q vss <-> n2390
+  t2736 at   9120,  7452  W/L   69/19   -     gate r10_b4_q     vss <-> n2390
   t2737 at   9253,  7431  W/L   32/14   -     gate cdp2_b_s4_y  cdp2_b_s4_ne <-> vss
   t2738 at   9464,  7452  W/L   70/20   -     gate rax_o3       cdp2_b_s4_ne <-> n2391
-  t2739 at   9511,  7452  W/L   69/19   -     gate cdp2_a_c_s4_q n2391 <-> vss
+  t2739 at   9511,  7452  W/L   69/19   -     gate r10_b3_q     n2391 <-> vss
   t2740 at   9643,  7431  W/L   32/14   -     gate cdp2_b_s5_y  cdp2_b_s5_ne <-> vss
   t2741 at   9854,  7452  W/L   70/20   -     gate rax_o2       cdp2_b_s5_ne <-> n2392
-  t2742 at   9901,  7452  W/L   69/19   -     gate cdp2_a_c_s5_q n2392 <-> vss
+  t2742 at   9901,  7452  W/L   69/19   -     gate r10_b2_q     n2392 <-> vss
   t2743 at  10033,  7431  W/L   32/14   -     gate cdp2_b_s6_y  cdp2_b_s6_ne <-> vss
   t2744 at  10244,  7452  W/L   69/21   -     gate rax_o1       n2393 <-> cdp2_b_s6_ne
-  t2745 at  10292,  7452  W/L   69/19   -     gate cdp2_a_c_s6_q n2393 <-> vss
+  t2745 at  10292,  7452  W/L   69/19   -     gate r10_b1_q     n2393 <-> vss
   t2746 at  10423,  7431  W/L   32/14   -     gate cdp2_b_s7_y  cdp2_b_s7_ne <-> vss
   t2747 at  10634,  7452  W/L   69/21   -     gate rax_o0       cdp2_b_s7_ne <-> n2394
-  t2748 at  10682,  7452  W/L   69/19   -     gate cdp2_a_c_s7_q n2394 <-> vss
+  t2748 at  10682,  7452  W/L   69/19   -     gate r10_b0_q     n2394 <-> vss
   t2749 at   8863,  7431  W/L   32/14   -     gate cdp2_b_s3_y  vss <-> cdp2_b_s3_ne
-  t2750 at   8998,  7596  W/L   15/83   hold  gate vss          cdp2_a_c_s3_a <-> cdp2_a_c_s3_q
-  t2751 at   8855,  7754  W/L   36/23   -     gate wr_r10       db_b4 <-> cdp2_a_c_s3_a
+  t2750 at   8998,  7596  W/L   15/83   hold  gate vss          r10_b4_a <-> r10_b4_q
+  t2751 at   8855,  7754  W/L   36/23   -     gate wr_r10       db_b4 <-> r10_b4_a
   t2752 at   8872,  8756  W/L   68/22   -     gate wr_r14       cdp4_la_c3_a <-> db_b4
   t2753 at   8910,  9268  W/L   22/94   -     gate vss          cdp3_c_c3_q <-> cdp3_c_c3_x
   t2754 at   8875,  9487  W/L   72/22   -     gate wr_r12       cdp3_c_c3_x <-> db_b4
@@ -2766,18 +2766,18 @@ transistors
   t2760 at   8906, 12668  W/L  197/28   -     gate rsel16_buf   rd_b4 <-> cdp4_c_s3
   t2761 at   8994, 12648  W/L  194/23   -     gate rsel17_buf   cdp4_d_s3 <-> rd_b4
   t2762 at   9089, 12874  W/L   94/22   -     gate cdp4_rst     rd_b4 <-> vss
-  t2763 at   8873, 13028  W/L   68/22   -     gate bc1_ld_a     cdp4_bus_s3 <-> cdp4_lc_s3_a
-  t2764 at   8872, 13787  W/L   68/22   -     gate cdp4_ld6     cdp3_g_c4 <-> cdp4_ldr_s3_a
+  t2763 at   8873, 13028  W/L   68/22   -     gate bc1_ld_a     mac4 <-> cdp4_lc_s3_a
+  t2764 at   8872, 13787  W/L   68/22   -     gate cdp4_ld6     mac11 <-> cdp4_ldr_s3_a
   t2765 at   8999,  3112  W/L   25/82   -     gate vss          r8_b4_a <-> r8_b4_q
   t2766 at   9389,  3112  W/L   25/82   -     gate vss          r8_b7_a <-> r8_b7_q
   t2767 at   9244,  3263  W/L   36/23   -     gate wr_r8        db_b7 <-> r8_b7_a
   t2768 at   8999,  4306  W/L   25/82   -     gate vss          r9_b4_a <-> r9_b4_q
   t2769 at   9389,  4306  W/L   25/82   -     gate vss          r9_b3_a <-> r9_b3_q
   t2770 at   9244,  4457  W/L   36/23   -     gate wr_r9        db_b3 <-> r9_b3_a
-  t2771 at   9390,  6120  W/L   15/83   hold  gate vss          cdp2_a_s4_a <-> cdp2_a_s4_q
-  t2772 at   9246,  6278  W/L   36/23   -     gate wr_r11       db_b3 <-> cdp2_a_s4_a
-  t2773 at   9390,  7596  W/L   15/83   hold  gate vss          cdp2_a_c_s4_a <-> cdp2_a_c_s4_q
-  t2774 at   9246,  7754  W/L   36/23   -     gate wr_r10       db_b3 <-> cdp2_a_c_s4_a
+  t2771 at   9390,  6120  W/L   15/83   hold  gate vss          r11_b3_a <-> r11_b3_q
+  t2772 at   9246,  6278  W/L   36/23   -     gate wr_r11       db_b3 <-> r11_b3_a
+  t2773 at   9390,  7596  W/L   15/83   hold  gate vss          r10_b3_a <-> r10_b3_q
+  t2774 at   9246,  7754  W/L   36/23   -     gate wr_r10       db_b3 <-> r10_b3_a
   t2775 at   9262,  8756  W/L   68/22   -     gate wr_r14       cdp4_la_c4_a <-> db_b3
   t2776 at   9302,  9268  W/L   22/94   -     gate vss          cdp3_c_c4_q <-> cdp3_c_c4_x
   t2777 at   9266,  9487  W/L   72/22   -     gate wr_r12       cdp3_c_c4_x <-> db_b3
@@ -2793,8 +2793,8 @@ transistors
   t2787 at   9296, 12668  W/L  197/28   -     gate rsel16_buf   rd_b3 <-> cdp4_c_s4
   t2788 at   9384, 12648  W/L  194/23   -     gate rsel17_buf   cdp4_d_s4 <-> rd_b3
   t2789 at   9479, 12874  W/L   94/22   -     gate cdp4_rst     rd_b3 <-> vss
-  t2790 at   9263, 13028  W/L   68/22   -     gate bc1_ld_a     cdp4_bus_s4 <-> cdp4_lc_s4_a
-  t2791 at   9262, 13787  W/L   68/22   -     gate cdp4_ld6     cdp3_g_c5 <-> cdp4_ldr_s4_a
+  t2790 at   9263, 13028  W/L   68/22   -     gate bc1_ld_a     mac3 <-> cdp4_lc_s4_a
+  t2791 at   9262, 13787  W/L   68/22   -     gate cdp4_ld6     mac10 <-> cdp4_ldr_s4_a
   t2792 at   9594, 16957  W/L   27/87   load  gate eof_w17000   vcc <-> eof_w17000
   t2793 at   9483, 16952  W/L   50/20   -     gate eof_w16674   vss <-> eof_w17000
   t2794 at   9576, 16860  W/L   40/19   -     gate bc4_m17040   eof_w16674 <-> vss
@@ -2864,8 +2864,8 @@ transistors
   t2858 at   9727, 16165  W/L   26/50   load  gate eof_w16477   vcc <-> eof_w16477
   t2859 at   9634,  3263  W/L   36/23   -     gate wr_r8        db_b6 <-> r8_b6_a
   t2860 at   9634,  4457  W/L   36/23   -     gate wr_r9        db_b2 <-> r9_b2_a
-  t2861 at   9636,  6278  W/L   36/23   -     gate wr_r11       db_b2 <-> cdp2_a_s5_a
-  t2862 at   9636,  7754  W/L   36/23   -     gate wr_r10       db_b2 <-> cdp2_a_c_s5_a
+  t2861 at   9636,  6278  W/L   36/23   -     gate wr_r11       db_b2 <-> r11_b2_a
+  t2862 at   9636,  7754  W/L   36/23   -     gate wr_r10       db_b2 <-> r10_b2_a
   t2863 at   9652,  8756  W/L   68/22   -     gate wr_r14       cdp4_la_c5_a <-> db_b2
   t2864 at   9692,  9268  W/L   22/94   -     gate vss          cdp3_c_c5_q <-> cdp3_c_c5_x
   t2865 at   9656,  9487  W/L   72/22   -     gate wr_r12       cdp3_c_c5_x <-> db_b2
@@ -2876,20 +2876,20 @@ transistors
   t2870 at   9772, 12366  W/L  192/23   -     gate rsel15_buf   cdp4_b_s5 <-> rd_b2
   t2871 at   9772, 12648  W/L  194/23   -     gate rsel17_buf   rd_b2 <-> cdp4_d_s5
   t2872 at   9685, 12668  W/L  197/28   -     gate rsel16_buf   rd_b2 <-> cdp4_c_s5
-  t2873 at   9652, 13028  W/L   68/22   -     gate bc1_ld_a     cdp4_bus_s5 <-> cdp4_lc_s5_a
-  t2874 at   9652, 13787  W/L   68/22   -     gate cdp4_ld6     cdp3_g_c6 <-> cdp4_ldr_s5_a
+  t2873 at   9652, 13028  W/L   68/22   -     gate bc1_ld_a     mac2 <-> cdp4_lc_s5_a
+  t2874 at   9652, 13787  W/L   68/22   -     gate cdp4_ld6     mac9 <-> cdp4_ldr_s5_a
   t2875 at   9427, 15260  W/L   38/17   -     gate bc2_e14955   bc2_w15216 <-> vss
   t2876 at   9605, 15224  W/L   27/54   load  gate bc2_w15216   bc2_w15216 <-> vcc
   t2877 at   9726, 15249  W/L   22/56   load  gate bc2_e15215   bc2_e15215 <-> vcc
   t2878 at   9846, 15215  W/L   44/16   -     gate r8_b6_q      vss <-> bc2_e15215
   t2879 at   9427, 15174  W/L   38/17   -     gate lc2_w9125    vss <-> bc2_w15216
-  t2880 at   9427, 15086  W/L   38/17   -     gate lc3_e9756    bc2_w15042 <-> vss
+  t2880 at   9427, 15086  W/L   38/17   -     gate r10_b6_q     bc2_w15042 <-> vss
   t2881 at   9605, 15050  W/L   27/54   load  gate bc2_w15042   bc2_w15042 <-> vcc
   t2882 at   9726, 15119  W/L   22/56   load  gate bc2_e15085   bc2_e15085 <-> vcc
   t2883 at   9846, 15085  W/L   44/16   -     gate r8_b7_q      vss <-> bc2_e15085
   t2884 at   9427, 15000  W/L   38/17   -     gate lc2_w9079    vss <-> bc2_w15042
   t2885 at   9726, 14989  W/L   22/56   load  gate bc2_e14955   bc2_e14955 <-> vcc
-  t2886 at   9846, 14955  W/L   44/16   -     gate lc3_e9756    vss <-> bc2_e14955
+  t2886 at   9846, 14955  W/L   44/16   -     gate r10_b6_q     vss <-> bc2_e14955
   t2887 at   9726, 15428  W/L   23/56   load  gate bc2_e15343   vcc <-> bc2_e15343
   t2888 at   9838, 15387  W/L   80/18   -     gate bc2_e15085   n2403 <-> bc2_e15343
   t2889 at   9838, 15343  W/L   72/20   -     gate bc2_e15215   n2403 <-> vss
@@ -2911,8 +2911,8 @@ transistors
   t2905 at   9724, 19494  W/L  483/23   -     gate ck_ga        ck_out <-> vcc
   t2906 at   9779,  3112  W/L   25/82   -     gate vss          r8_b6_q <-> r8_b6_a
   t2907 at   9779,  4306  W/L   25/82   -     gate vss          r9_b2_a <-> r9_b2_q
-  t2908 at   9780,  6120  W/L   15/83   hold  gate vss          cdp2_a_s5_q <-> cdp2_a_s5_a
-  t2909 at   9780,  7596  W/L   15/83   hold  gate vss          cdp2_a_c_s5_a <-> cdp2_a_c_s5_q
+  t2908 at   9780,  6120  W/L   15/83   hold  gate vss          r11_b2_q <-> r11_b2_a
+  t2909 at   9780,  7596  W/L   15/83   hold  gate vss          r10_b2_a <-> r10_b2_q
   t2910 at   9858,  9940  W/L  189/30   -     gate rsel12_buf   rd_b2 <-> cdp3_cq_c5
   t2911 at   9859, 10199  W/L  194/28   -     gate rsel13_buf   rd_b2 <-> cdp3_hq_c5
   t2912 at   9868, 12874  W/L   94/22   -     gate cdp4_rst     rd_b2 <-> vss
@@ -2925,12 +2925,12 @@ transistors
   t2919 at  10169,  4306  W/L   25/82   -     gate vss          r9_b1_a <-> r9_b1_q
   t2920 at  10414,  4456  W/L   36/23   -     gate wr_r9        db_b0 <-> r9_b0_a
   t2921 at  10024,  4457  W/L   36/23   -     gate wr_r9        db_b1 <-> r9_b1_a
-  t2922 at  10170,  6120  W/L   15/83   hold  gate vss          cdp2_a_s6_a <-> cdp2_a_s6_q
-  t2923 at  10026,  6278  W/L   36/23   -     gate wr_r11       db_b1 <-> cdp2_a_s6_a
-  t2924 at  10416,  6278  W/L   36/23   -     gate wr_r11       db_b0 <-> cdp2_a_s7_a
-  t2925 at  10170,  7596  W/L   15/83   hold  gate vss          cdp2_a_c_s6_a <-> cdp2_a_c_s6_q
-  t2926 at  10417,  7754  W/L   36/23   -     gate wr_r10       db_b0 <-> cdp2_a_c_s7_a
-  t2927 at  10027,  7754  W/L   36/23   -     gate wr_r10       db_b1 <-> cdp2_a_c_s6_a
+  t2922 at  10170,  6120  W/L   15/83   hold  gate vss          r11_b1_a <-> r11_b1_q
+  t2923 at  10026,  6278  W/L   36/23   -     gate wr_r11       db_b1 <-> r11_b1_a
+  t2924 at  10416,  6278  W/L   36/23   -     gate wr_r11       db_b0 <-> r11_b0_a
+  t2925 at  10170,  7596  W/L   15/83   hold  gate vss          r10_b1_a <-> r10_b1_q
+  t2926 at  10417,  7754  W/L   36/23   -     gate wr_r10       db_b0 <-> r10_b0_a
+  t2927 at  10027,  7754  W/L   36/23   -     gate wr_r10       db_b1 <-> r10_b1_a
   t2928 at  10042,  8756  W/L   68/22   -     gate wr_r14       cdp4_la_c6_a <-> db_b1
   t2929 at  10432,  8756  W/L   68/22   -     gate wr_r14       cdp4_la_c7_a <-> db_b0
   t2930 at  10082,  9268  W/L   22/94   -     gate vss          cdp3_c_c6_q <-> cdp3_c_c6_x
@@ -2952,9 +2952,9 @@ transistors
   t2946 at  10554, 12648  W/L  194/23   -     gate rsel17_buf   cdp4_d_s7 <-> rd_b0
   t2947 at  10466, 12668  W/L  197/28   -     gate rsel16_buf   rd_b0 <-> cdp4_c_s7
   t2948 at  10258, 12874  W/L   94/22   -     gate cdp4_rst     rd_b1 <-> vss
-  t2949 at  10042, 13028  W/L   68/22   -     gate bc1_ld_a     cdp4_bus_s6 <-> cdp4_lc_s6_a
-  t2950 at  10433, 13028  W/L   68/22   -     gate bc1_ld_a     cdp4_bus_s7 <-> cdp4_lc_s7_a
-  t2951 at  10042, 13787  W/L   68/22   -     gate cdp4_ld6     cdp3_g_c7 <-> cdp4_ldr_s6_a
+  t2949 at  10042, 13028  W/L   68/22   -     gate bc1_ld_a     mac1 <-> cdp4_lc_s6_a
+  t2950 at  10433, 13028  W/L   68/22   -     gate bc1_ld_a     mac0 <-> cdp4_lc_s7_a
+  t2951 at  10042, 13787  W/L   68/22   -     gate cdp4_ld6     mac8 <-> cdp4_ldr_s6_a
   t2952 at  10148, 19335  W/L  174/34   load  gate ck_n2        ck_n2 <-> vcc
   t2953 at  10686,  1192  W/L  690/16   -     gate vsync_pd     vss <-> vsync
   t2954 at  10762,  1220  W/L  633/18   -     gate vsync_pd     vss <-> vsync
@@ -2964,8 +2964,8 @@ transistors
   t2958 at  11064,  1340  W/L  613/18   -     gate vsync_pu     vcc <-> vsync
   t2959 at  10559,  3112  W/L   25/82   -     gate vss          r8_b0_a <-> r8_b0_q
   t2960 at  10559,  4304  W/L   25/82   -     gate vss          r9_b0_a <-> r9_b0_q
-  t2961 at  10560,  6120  W/L   15/83   hold  gate vss          cdp2_a_s7_a <-> cdp2_a_s7_q
-  t2962 at  10560,  7596  W/L   15/83   hold  gate vss          cdp2_a_c_s7_a <-> cdp2_a_c_s7_q
+  t2961 at  10560,  6120  W/L   15/83   hold  gate vss          r11_b0_a <-> r11_b0_q
+  t2962 at  10560,  7596  W/L   15/83   hold  gate vss          r10_b0_a <-> r10_b0_q
   t2963 at  10472,  9268  W/L   22/94   -     gate vss          cdp3_c_c7_q <-> cdp3_c_c7_x
   t2964 at  10639,  9940  W/L  189/30   -     gate rsel12_buf   rd_b0 <-> cdp3_cq_c7
   t2965 at  10640, 10199  W/L  194/28   -     gate rsel13_buf   cdp3_hq_c7 <-> rd_b0
@@ -5472,19 +5472,19 @@ gates
   lc_ck_m_dly  = NOT lc_ck_m_n
   ma4_drv_in   = NOT ral_n1_m4
   ma5_drv_in   = NOT ral_n1_m5
-  cdp4_bus_s7  = NOT eof_pdg_s0
-  cdp4_bus_s6  = NOT eof_pdg_s1
-  cdp4_bus_s5  = NOT eof_pdg_s2
-  cdp4_bus_s4  = NOT eof_pdg_s3
-  cdp4_bus_s3  = NOT eof_pdg_s4
+  mac0         = NOT eof_pdg_s0
+  mac1         = NOT eof_pdg_s1
+  mac2         = NOT eof_pdg_s2
+  mac3         = NOT eof_pdg_s3
+  mac4         = NOT eof_pdg_s4
   ma8_drv_in   = NOT ral_n1_m8
   larr_l0_g0   = NOR(larr_n4_s0, larr_n4_s1, larr_n4_s2, larr_n4_s3, larr_n4_s4, larr_n4_s5, larr_n4_s6)
-  cdp4_bus_s2  = NOT eof_pdg_s5
-  cdp4_bus_s1  = NOT eof_pdg_s6
-  cdp4_bus_s0  = NOT eof_pdg_s7
+  mac5         = NOT eof_pdg_s5
+  mac6         = NOT eof_pdg_s6
+  mac7         = NOT eof_pdg_s7
   bl0_w14308   = NOR(larr_l0_g0, lpstb_nres)
   larr_l0_g1   = NOR(bl0_w14308, larr_n4_s7, larr_n4_s8, larr_n4_s9)
-  cdp3_g_c7    = NOT eof_pdg_s8
+  mac8         = NOT eof_pdg_s8
   ma11_drv_in  = NOT ral_n1_m11
   ma12_drv_in  = NOT ral_n1_m12
   ma1_pu       = NOT ma1_drv_in
@@ -5538,7 +5538,7 @@ gates
   sl1_q_n      = NOT sl1_q
   sl0_q_n      = NOT sl0_q
   larr_n4_s0   = NOT larr_g6_s0
-  larr_vm1     = NOT rst_n
+  mac_clr      = NOT rst_n
   larr_n4_s1   = NOT larr_g6_s1
   larr_n4_s2   = NOT larr_g6_s2
   larr_n4_s3   = NOT larr_g6_s3
@@ -5589,8 +5589,8 @@ gates
   sl0_q_buf    = NOT sl0_q_n
   sl0_m_n      = NOT sl0_m
   sl0_nx_n     = NOT sl0_nx
-  larr_vm2     = NOT bl1_w16628
-  larr_vm3     = NOT larr_vm2
+  mac_cnt      = NOT bl1_w16628
+  mac_ld       = NOT mac_cnt
   ma13_pu      = NOT ma13_drv_in
   ra_eq_r9     = NOR(cdp1_b1_ne, cdp1_b2_ne, cdp1_b3_ne, cdp1_b4_ne, cdp1_b5_ne)
   tc2_o5175    = NOR(fld_b_in, tc1_x1)
@@ -5604,21 +5604,21 @@ gates
   rst_c        = NOT rst_n
   c4l3         = NOT c4l3_m_n
   rst_b        = NOT rst_n
-  eof_ypd      = NOT rst_n
-  eof_wstrap_s0 = NOT(eof_pdg_s0 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s1 = NOT(eof_pdg_s1 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s2 = NOT(eof_pdg_s2 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s3 = NOT(eof_pdg_s3 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s4 = NOT(eof_pdg_s4 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s5 = NOT(eof_pdg_s5 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s6 = NOT(eof_pdg_s6 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s7 = NOT(eof_pdg_s7 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s8 = NOT(eof_pdg_s8 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s9 = NOT(eof_pdg_s9 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s10 = NOT(eof_pdg_s10 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s11 = NOT(eof_pdg_s11 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s12 = NOT(eof_pdg_s12 | (larr_vm1 & larr_vm6))
-  eof_wstrap_s13 = NOT(eof_pdg_s13 | (larr_vm1 & larr_vm6))
+  mac_clr_y    = NOT rst_n
+  eof_wstrap_s0 = NOT(eof_pdg_s0 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s1 = NOT(eof_pdg_s1 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s2 = NOT(eof_pdg_s2 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s3 = NOT(eof_pdg_s3 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s4 = NOT(eof_pdg_s4 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s5 = NOT(eof_pdg_s5 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s6 = NOT(eof_pdg_s6 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s7 = NOT(eof_pdg_s7 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s8 = NOT(eof_pdg_s8 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s9 = NOT(eof_pdg_s9 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s10 = NOT(eof_pdg_s10 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s11 = NOT(eof_pdg_s11 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s12 = NOT(eof_pdg_s12 | (mac_ck_hi & mac_clr))
+  eof_wstrap_s13 = NOT(eof_pdg_s13 | (mac_ck_hi & mac_clr))
   ma13_pd      = NOT ma13_pu
   ma0_pu       = NOT ma0_drv_in
   tl4_w3113    = NOR(tl3_e4243, tl4_w3178)
@@ -5686,14 +5686,14 @@ gates
   rst          = NOR(lpstb_b, res_b)
   rst_cnt      = NOT lc1_w7990
   lc1_w7733    = NOT((clk_lc & eof_w16213) | lc2_w8215)
-  lc3_w9299    = NOT cdp2_a_c_s2_n2
+  r10_b5_q     = NOT r10_b5_n2
   rst_n        = NOT rst
   eof_w16213   = NOT rst_lat
   lc2_w9034    = NOT((lc2_w8298 & lc2_w8862) | (lc2_w8862 & lc2_w8914))
   lc2_w8725    = NOT((lc2_w8475 & lc2_w8692) | lc2_w8552)
   lc2_w8992    = NOT((lc2_w8298 & lc2_w9034) | lc2_w8907 | lc2_w8914)
   lc2_w8914    = NOT((lc2_w8298 & lc2_w8862) | lc2_w8992)
-  lc2_w9079    = NOT lc3_w9299
+  lc2_w9079    = NOT r10_b5_q
   lc2_w9210    = NOT((lc2_w9034 & lc3_w9644) | (lc3_w9644 & lc3_w9696))
   eof_w9505    = NOT((eof_w9255 & eof_w9472) | eof_w9332)
   lc3_w9774    = NOT(lc2_w8907 | (lc2_w9034 & lc2_w9210) | lc3_w9696)
@@ -5707,11 +5707,11 @@ gates
   lpstb_nres   = NOR(bl0_lpstb_n, res_b)
   cdp3_cw_c7   = NOT cdp3_c_c7_q1
   cdp3_cw_c6   = NOT cdp3_c_c6_q1
-  cdp3_g_c5    = NOT eof_pdg_s10
-  cdp3_g_c4    = NOT eof_pdg_s11
-  cdp3_g_c3    = NOT eof_pdg_s12
-  cdp3_g_c2    = NOT eof_pdg_s13
-  bl1_vm6_dly  = NOT bl1_vm6_n
+  mac10        = NOT eof_pdg_s10
+  mac11        = NOT eof_pdg_s11
+  mac12        = NOT eof_pdg_s12
+  mac13        = NOT eof_pdg_s13
+  mac_ck_hi_dly = NOT mac_ck_hi_n
   r8_b4_q      = NOT r8_b4_n2
   r8_b7_q      = NOT r8_b7_n2
   r8_b6_q      = NOT r8_b6_n2
@@ -5732,7 +5732,7 @@ gates
   lc2_w8532    = NOT eof_w16213
   lc2_w8822    = NOT((clk_lc & tl3_w3982) | lc2_w8688)
   lc2_w9005    = NOT tl3_w3982
-  lc3_e9756    = NOT cdp2_a_c_s1_n2
+  r10_b6_q     = NOT r10_b6_n2
   cdp3_hw_c7   = NOT cdp3_h_c7_q1
   cdp3_hw_c6   = NOT cdp3_h_c6_q1
   cdp3_hw_c5   = NOT cdp3_h_c5_q1
@@ -5740,12 +5740,12 @@ gates
   cdp3_hw_c3   = NOT cdp3_h_c3_q1
   cdp3_hw_c2   = NOT cdp3_h_c2_q1
   cdp3_hw_c1   = NOT cdp3_h_c1_q1
-  lc2_w9125    = NOT((lc2_w9034 & lc2_w9079) | (lc2_w9210 & lc3_w9299))
-  cdp3_g_c6    = NOT eof_pdg_s9
+  lc2_w9125    = NOT((lc2_w9034 & lc2_w9079) | (lc2_w9210 & r10_b5_q))
+  mac9         = NOT eof_pdg_s9
   bl1_w16628   = NOT bl1_w16670
   bl1_w16670   = NOT eof_w16213
   ck_out_buf   = NOT bl1_ck_n
-  bl1_vm5_dly  = NOT bl1_vm5_n
+  mac_ck_lo_dly = NOT mac_ck_lo_n
   disptmg_drv_in = NOR(eof_w17168, eof_w17338, eof_w17472)
   disptmg_pu   = NOT disptmg_drv_in
   disptmg_pd   = NOT disptmg_pu
@@ -5801,19 +5801,19 @@ gates
   cdp4_rst     = NOR(rsel12_buf, rsel13_buf, rsel14_buf, rsel15_buf, rsel16_buf, rsel17_buf)
   bc1_ld_a     = NOT bc1_ld_n
   cdp4_ld6     = NOT bc1_ld_n
-  bc1_ld_n     = NAND(bc1_ld_in1, bc1_ld_in2)
+  bc1_ld_n     = NAND(lp_q2, lp_q3_n)
   eof_w16009   = NOT eof_w15912
-  bc1_ld_in1   = NOT(bl0_w17687 | (clk_w & eof_w15912))
+  lp_q3_n      = NOT((clk_w & eof_w15912) | lp_q3)
   eof_w15912   = NOT bc3_w16217
   bc3_w16746   = NOT bc3_w16822
-  bc1_ld_in2   = NOT(bc3_w16430 | (bc3_w16822 & ck_out))
-  bc3_w17483   = NOT bl0_w17610
+  lp_q2        = NOT((bc3_w16822 & ck_out) | lp_q2_n)
+  bc3_w17483   = NOT lp_flag
   bc3_w17605   = NOT ck_out
-  bc3_w17299   = NOT(bc3_w17165 | (bc3_w17605 & bl0_w17610))
+  lp_q1_n      = NOT((bc3_w17605 & lp_flag) | lp_q1)
   bl0_w17210   = NOT bl0_w17085
-  bl0_w17440   = NOT((bl0_w17210 & bl0_w17210) | bl0_w17610)
-  bl0_w17610   = NOT((bl0_w17337 & bl0_w17687) | bl0_w17440 | rst)
-  bl0_w17687   = NOT(bc1_ld_in1 | (clk_w & eof_w16009))
+  bl0_w17440   = NOT((bl0_w17210 & bl0_w17210) | lp_flag)
+  lp_flag      = NOT((bl0_w17337 & lp_q3) | bl0_w17440 | rst)
+  lp_q3        = NOT((clk_w & eof_w16009) | lp_q3_n)
   cudisp_pu    = NOT cudisp_drv_in
   r8_b0_q      = NOT r8_b0_n2
   r8_b1_q      = NOT r8_b1_n2
@@ -5858,11 +5858,11 @@ gates
   cudisp_pd    = NOT cudisp_pu
   db_b5        = NOT dl5_q_n
   db_b4        = NOT dl4_q_n
-  cdp2_b_r11_s3_ne = NOT((cdp2_a_s3_q & rax_o4) | cdp2_b_r11_s3_y)
+  cdp2_b_r11_s3_ne = NOT(cdp2_b_r11_s3_y | (r11_b4_q & rax_o4))
   cdp2_w7128   = NOT((cdp2_b_r11_s3_p1 & cdp2_b_r11_s3_y) | (cdp2_b_r11_s4_p1 & cdp2_b_r11_s4_y) | (cdp2_b_r11_s5_p1 & cdp2_b_r11_s5_y) | (cdp2_b_r11_s6_p1 & cdp2_b_r11_s6_y) | (cdp2_b_r11_s7_p1 & cdp2_b_r11_s7_y))
   cdp2_b_s7_x  = NAND(cdp2_b_s7_ne, cdp2_b_s7_p1)
   cdp2_b_hl    = NOT((cdp2_b_s3_p1 & cdp2_b_s3_y) | (cdp2_b_s4_p1 & cdp2_b_s4_y) | (cdp2_b_s5_p1 & cdp2_b_s5_y) | (cdp2_b_s6_p1 & cdp2_b_s6_y) | (cdp2_b_s7_p1 & cdp2_b_s7_y))
-  cdp2_b_s3_ne = NOT((cdp2_a_c_s3_q & rax_o4) | cdp2_b_s3_y)
+  cdp2_b_s3_ne = NOT(cdp2_b_s3_y | (r10_b4_q & rax_o4))
   cdp3_f_c2    = NOT(cdp4_la_c2_n2 | (cdp4_rst & rsel14_buf))
   cdp4_la_c2_q = NOT cdp4_la_c2_n2
   cdp3_cq_c2   = NOT(cdp3_c_c2_q1 | (cdp4_rst & rsel12_buf))
@@ -5886,12 +5886,12 @@ gates
   ra3_cmp      = NOT ra3_drv_in
   r9_b4_q      = NOT r9_b4_n2
   db_b3        = NOT dl3_q_n
-  cdp2_b_r11_s3_y = NOR(cdp2_a_s3_q, rax_o4)
-  cdp2_b_r11_s4_ne = NOT((cdp2_a_s4_q & rax_o3) | cdp2_b_r11_s4_y)
-  cdp2_a_s3_q  = NOT cdp2_a_s3_n2
-  cdp2_b_s3_y  = NOR(cdp2_a_c_s3_q, rax_o4)
-  cdp2_b_s4_ne = NOT((cdp2_a_c_s4_q & rax_o3) | cdp2_b_s4_y)
-  cdp2_a_c_s3_q = NOT cdp2_a_c_s3_n2
+  cdp2_b_r11_s3_y = NOR(r11_b4_q, rax_o4)
+  cdp2_b_r11_s4_ne = NOT(cdp2_b_r11_s4_y | (r11_b3_q & rax_o3))
+  r11_b4_q     = NOT r11_b4_n2
+  cdp2_b_s3_y  = NOR(r10_b4_q, rax_o4)
+  cdp2_b_s4_ne = NOT(cdp2_b_s4_y | (r10_b3_q & rax_o3))
+  r10_b4_q     = NOT r10_b4_n2
   cdp3_f_c4    = NOT(cdp4_la_c4_n2 | (cdp4_rst & rsel14_buf))
   cdp4_la_c3_q = NOT cdp4_la_c3_n2
   cdp3_cq_c3   = NOT(cdp3_c_c3_q1 | (cdp4_rst & rsel12_buf))
@@ -5903,8 +5903,8 @@ gates
   cdp4_lc_s3_q = NOT cdp4_lc_s3_n2
   cdp4_ldr_s3_q = NOT cdp4_ldr_s3_n2
   eof_w15172   = NOR(bc2_w14955, bc2_w15000)
-  bc2_e14955   = NOT lc3_e9756
-  bc2_w15042   = NOR(lc2_w9079, lc3_e9756)
+  bc2_e14955   = NOT r10_b6_q
+  bc2_w15042   = NOR(lc2_w9079, r10_b6_q)
   bc2_w15607   = NOT((bc2_w15352 & eof_w16040) | bc2_w15476 | rst_c)
   bc2_e15517   = NAND(bc2_e15085, r8_b6_q)
   bc2_w15216   = NOR(bc2_e14955, lc2_w9125)
@@ -5917,12 +5917,12 @@ gates
   ra2_cmp      = NOT ra2_drv_in
   r9_b3_q      = NOT r9_b3_n2
   db_b2        = NOT dl2_q_n
-  cdp2_b_r11_s4_y = NOR(cdp2_a_s4_q, rax_o3)
-  cdp2_b_r11_s5_ne = NOT((cdp2_a_s5_q & rax_o2) | cdp2_b_r11_s5_y)
-  cdp2_a_s4_q  = NOT cdp2_a_s4_n2
-  cdp2_b_s4_y  = NOR(cdp2_a_c_s4_q, rax_o3)
-  cdp2_b_s5_ne = NOT((cdp2_a_c_s5_q & rax_o2) | cdp2_b_s5_y)
-  cdp2_a_c_s4_q = NOT cdp2_a_c_s4_n2
+  cdp2_b_r11_s4_y = NOR(r11_b3_q, rax_o3)
+  cdp2_b_r11_s5_ne = NOT(cdp2_b_r11_s5_y | (r11_b2_q & rax_o2))
+  r11_b3_q     = NOT r11_b3_n2
+  cdp2_b_s4_y  = NOR(r10_b3_q, rax_o3)
+  cdp2_b_s5_ne = NOT(cdp2_b_s5_y | (r10_b2_q & rax_o2))
+  r10_b3_q     = NOT r10_b3_n2
   cdp3_f_c5    = NOT(cdp4_la_c5_n2 | (cdp4_rst & rsel14_buf))
   cdp4_la_c4_q = NOT cdp4_la_c4_n2
   cdp3_cq_c4   = NOT(cdp3_c_c4_q1 | (cdp4_rst & rsel12_buf))
@@ -5943,16 +5943,16 @@ gates
   ra1_cmp      = NOT ra1_drv_in
   r9_b2_q      = NOT r9_b2_n2
   r9_b1_q      = NOT r9_b1_n2
-  cdp2_b_r11_s5_y = NOR(cdp2_a_s5_q, rax_o2)
-  cdp2_b_r11_s6_y = NOR(cdp2_a_s6_q, rax_o1)
-  cdp2_b_r11_s6_ne = NOT((cdp2_a_s6_q & rax_o1) | cdp2_b_r11_s6_y)
-  cdp2_a_s5_q  = NOT cdp2_a_s5_n2
-  cdp2_a_s6_q  = NOT cdp2_a_s6_n2
-  cdp2_b_s6_y  = NOR(cdp2_a_c_s6_q, rax_o1)
-  cdp2_b_s5_y  = NOR(cdp2_a_c_s5_q, rax_o2)
-  cdp2_b_s6_ne = NOT((cdp2_a_c_s6_q & rax_o1) | cdp2_b_s6_y)
-  cdp2_a_c_s5_q = NOT cdp2_a_c_s5_n2
-  cdp2_a_c_s6_q = NOT cdp2_a_c_s6_n2
+  cdp2_b_r11_s5_y = NOR(r11_b2_q, rax_o2)
+  cdp2_b_r11_s6_y = NOR(r11_b1_q, rax_o1)
+  cdp2_b_r11_s6_ne = NOT(cdp2_b_r11_s6_y | (r11_b1_q & rax_o1))
+  r11_b2_q     = NOT r11_b2_n2
+  r11_b1_q     = NOT r11_b1_n2
+  cdp2_b_s6_y  = NOR(r10_b1_q, rax_o1)
+  cdp2_b_s5_y  = NOR(r10_b2_q, rax_o2)
+  cdp2_b_s6_ne = NOT(cdp2_b_s6_y | (r10_b1_q & rax_o1))
+  r10_b2_q     = NOT r10_b2_n2
+  r10_b1_q     = NOT r10_b1_n2
   cdp3_f_c6    = NOT(cdp4_la_c6_n2 | (cdp4_rst & rsel14_buf))
   cdp4_la_c6_q = NOT cdp4_la_c6_n2
   cdp4_la_c5_q = NOT cdp4_la_c5_n2
@@ -5979,12 +5979,12 @@ gates
   ck_n2        = NOT ck_t
   db_b0        = NOT dl0_q_n
   ra0_cmp      = NOT ra0_drv_in
-  cdp2_b_r11_s7_y = NOR(cdp2_a_s7_q, rax_o0)
-  cdp2_b_r11_s7_ne = NOT((cdp2_a_s7_q & rax_o0) | cdp2_b_r11_s7_y)
-  cdp2_a_s7_q  = NOT cdp2_a_s7_n2
-  cdp2_b_s7_y  = NOR(cdp2_a_c_s7_q, rax_o0)
-  cdp2_b_s7_ne = NOT((cdp2_a_c_s7_q & rax_o0) | cdp2_b_s7_y)
-  cdp2_a_c_s7_q = NOT cdp2_a_c_s7_n2
+  cdp2_b_r11_s7_y = NOR(r11_b0_q, rax_o0)
+  cdp2_b_r11_s7_ne = NOT(cdp2_b_r11_s7_y | (r11_b0_q & rax_o0))
+  r11_b0_q     = NOT r11_b0_n2
+  cdp2_b_s7_y  = NOR(r10_b0_q, rax_o0)
+  cdp2_b_s7_ne = NOT(cdp2_b_s7_y | (r10_b0_q & rax_o0))
+  r10_b0_q     = NOT r10_b0_n2
   cdp3_f_c7    = NOT(cdp4_la_c7_n2 | (cdp4_rst & rsel14_buf))
   cdp4_la_c7_q = NOT cdp4_la_c7_n2
   cdp3_cq_c7   = NOT(cdp3_c_c7_q1 | (cdp4_rst & rsel12_buf))
@@ -6378,21 +6378,21 @@ gates
   tl1_w4678    = NOT(rcs_x1 | (rst_ck & tl1_w4360) | tl1_w4703)
   rcs_w2       = NOT rcs_c1
   lc_step_n    = NOT lc_step
-  larr_mdat_m0 = NOT cdp4_bus_s7
-  larr_mdat_m1 = NOT cdp4_bus_s6
-  larr_mdat_m2 = NOT cdp4_bus_s5
-  larr_mdat_m3 = NOT cdp4_bus_s4
-  larr_mdat_m4 = NOT cdp4_bus_s3
-  larr_mdat_m5 = NOT cdp4_bus_s2
-  larr_mdat_m6 = NOT cdp4_bus_s1
-  larr_mdat_m7 = NOT cdp4_bus_s0
-  larr_mdat_m8 = NOT cdp3_g_c7
+  larr_mdat_m0 = NOT mac0
+  larr_mdat_m1 = NOT mac1
+  larr_mdat_m2 = NOT mac2
+  larr_mdat_m3 = NOT mac3
+  larr_mdat_m4 = NOT mac4
+  larr_mdat_m5 = NOT mac5
+  larr_mdat_m6 = NOT mac6
+  larr_mdat_m7 = NOT mac7
+  larr_mdat_m8 = NOT mac8
   larr_cin_s7  = NOT bl0_w14308
-  larr_mdat_m9 = NOT cdp3_g_c6
-  larr_mdat_m10 = NOT cdp3_g_c5
-  larr_mdat_m11 = NOT cdp3_g_c4
-  larr_mdat_m12 = NOT cdp3_g_c3
-  larr_mdat_m13 = NOT cdp3_g_c2
+  larr_mdat_m9 = NOT mac9
+  larr_mdat_m10 = NOT mac10
+  larr_mdat_m11 = NOT mac11
+  larr_mdat_m12 = NOT mac12
+  larr_mdat_m13 = NOT mac13
   tl1_w4070    = NOT(rcs_x1 | (tl1_w3636 & tl1_w3752) | tl1_w4287)
   lc_ck_s_n    = NOT lc_ck_s
   lc_ck_m_n    = NOT lc_ck_m
@@ -6479,20 +6479,20 @@ gates
   sl2_nx_g     = NOT((lc_ck_m & rst_b) | sl2_nx_n | sl_l3)
   sl1_nx_g     = NOT((lc_ck_m & rst_b) | sl1_nx_n | sl_l3)
   sl0_nx_g     = NOT((lc_ck_m & rst_b) | sl0_nx_n | sl_l3)
-  larr_n5_s0   = NOT((eof_ypd & larr_vm5) | larr_x1_s0 | vss)
-  larr_n5_s1   = NOT((eof_ypd & larr_vm5) | larr_x1_s1 | vss)
-  larr_n5_s2   = NOT((eof_ypd & larr_vm5) | larr_x1_s2 | vss)
-  larr_n5_s3   = NOT((eof_ypd & larr_vm5) | larr_x1_s3 | vss)
-  larr_n5_s4   = NOT((eof_ypd & larr_vm5) | larr_x1_s4 | vss)
-  larr_n5_s5   = NOT((eof_ypd & larr_vm5) | larr_x1_s5 | vss)
-  larr_n5_s6   = NOT((eof_ypd & larr_vm5) | larr_x1_s6 | vss)
-  larr_n5_s7   = NOT((eof_ypd & larr_vm5) | larr_x1_s7 | vss)
-  larr_n5_s8   = NOT((eof_ypd & larr_vm5) | larr_x1_s8 | vss)
-  larr_n5_s9   = NOT((eof_ypd & larr_vm5) | larr_x1_s9 | vss)
-  larr_n5_s10  = NOT((eof_ypd & larr_vm5) | larr_x1_s10 | vss)
-  larr_n5_s11  = NOT((eof_ypd & larr_vm5) | larr_x1_s11 | vss)
-  larr_n5_s12  = NOT((eof_ypd & larr_vm5) | larr_x1_s12 | vss)
-  larr_n5_s13  = NOT((eof_ypd & larr_vm5) | larr_x1_s13 | vss)
+  larr_n5_s0   = NOT(larr_x1_s0 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s1   = NOT(larr_x1_s1 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s2   = NOT(larr_x1_s2 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s3   = NOT(larr_x1_s3 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s4   = NOT(larr_x1_s4 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s5   = NOT(larr_x1_s5 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s6   = NOT(larr_x1_s6 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s7   = NOT(larr_x1_s7 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s8   = NOT(larr_x1_s8 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s9   = NOT(larr_x1_s9 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s10  = NOT(larr_x1_s10 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s11  = NOT(larr_x1_s11 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s12  = NOT(larr_x1_s12 | (mac_ck_lo & mac_clr_y) | vss)
+  larr_n5_s13  = NOT(larr_x1_s13 | (mac_ck_lo & mac_clr_y) | vss)
   tl3_e3712    = NOT tc2_o5175
   larr_x2_s0   = NOT larr_ld_s0
   eof_pdg_s0   = NOT larr_y_s0
@@ -6548,16 +6548,16 @@ gates
   lc2_w8692    = NOT((lc1_w7170 & lc2_w8298 & lc2_w8475) | (lc1_w7170 & lc2_w8298 & lc2_w8552))
   eof_w9472    = NOT((eof_w9255 & lc1_w7170 & lc2_w8475) | (eof_w9332 & lc1_w7170 & lc2_w8475))
   lc1_w7990    = NOT rst_c
-  bl1_vm6_n    = NOT larr_vm6
+  mac_ck_hi_n  = NOT mac_ck_hi
   lc2_w8862    = NOT((lc1_w7170 & lc2_w8298 & lc2_w9034) | (lc1_w7170 & lc2_w8992 & lc2_w9034))
   lc3_w9644    = NOT((lc1_w7170 & lc2_w9034 & lc2_w9210) | (lc1_w7170 & lc2_w9210 & lc3_w9774))
-  bl1_vm5_n    = NOT larr_vm5
+  mac_ck_lo_n  = NOT mac_ck_lo
   lc2_w8215    = NOT((clk_lc & lc2_w8532) | lc1_w7733 | rst_c)
   bl1_w17582   = NOT ck_out_buf
   lc2_w8688    = NOT((clk_lc & lc2_w9005) | lc2_w8822 | rst_c)
   bl0_lpstb_n  = NOT lpstb_b
-  bl1_w17430   = NOR(bl1_vm6_dly, ck_out_buf)
-  bl1_w17700   = NOR(bl1_vm5_dly, bl1_w17582)
+  bl1_w17430   = NOR(ck_out_buf, mac_ck_hi_dly)
+  bl1_w17700   = NOR(bl1_w17582, mac_ck_lo_dly)
   bl1_ck_n     = NOT ck_out
   tc1_o2950    = NOT r4_b0_q
   tcw_o3240    = NOT((lc3_w9947 & tcw_m6320 & tcw_o3550) | (tcw_m6320 & tcw_m6362a & tcw_o3550))
@@ -6574,19 +6574,19 @@ gates
   tc1_r4_out   = NOT tc1_r5_out
   cdp3_h_c0_q1 = NOT cdp3_h_c0_x
   cdp3_h_c0_q  = NOT cdp3_h_c0_q1
-  cdp4_xr_s0_ne = NOT((cdp4_bus_s0 & cdp4_lr_s0_q) | cdp4_xr_s0_nor)
-  cdp4_xr_s0_nor = NOR(cdp4_bus_s0, cdp4_lr_s0_q)
+  cdp4_xr_s0_ne = NOT((cdp4_lr_s0_q & mac7) | cdp4_xr_s0_nor)
+  cdp4_xr_s0_nor = NOR(cdp4_lr_s0_q, mac7)
   cdp4_lr_s0_n2 = NOT cdp4_lr_s0_a
   cdp4_lc_s0_n2 = NOT cdp4_lc_s0_a
-  bc3_w16217   = NOT bc1_ld_in2
-  bc3_w16430   = NOT(bc1_ld_in2 | (bc3_w16746 & ck_out))
-  bc3_w16952   = NOT bc3_w17299
-  bc3_w17165   = NOT(bc3_w17299 | (bc3_w17483 & bc3_w17605))
-  cdp2_a_c_s1_n2 = NOT cdp2_a_c_s1_a
+  bc3_w16217   = NOT lp_q2
+  lp_q2_n      = NOT((bc3_w16746 & ck_out) | lp_q2)
+  bc3_w16952   = NOT lp_q1_n
+  lp_q1        = NOT((bc3_w17483 & bc3_w17605) | lp_q1_n)
+  r10_b6_n2    = NOT r10_b6_a
   cdp3_h_c1_q1 = NOT cdp3_h_c1_x
   cdp3_h_c1_q  = NOT cdp3_h_c1_q1
-  cdp4_xr_s1_ne = NOT((cdp4_bus_s1 & cdp4_lr_s1_q) | cdp4_xr_s1_nor)
-  cdp4_xr_s1_nor = NOR(cdp4_bus_s1, cdp4_lr_s1_q)
+  cdp4_xr_s1_ne = NOT((cdp4_lr_s1_q & mac6) | cdp4_xr_s1_nor)
+  cdp4_xr_s1_nor = NOR(cdp4_lr_s1_q, mac6)
   cdp4_lr_s1_n2 = NOT cdp4_lr_s1_a
   cdp4_lc_s1_n2 = NOT cdp4_lc_s1_a
   cdp4_ldr_s1_n2 = NOT cdp4_ldr_s1_a
@@ -6595,16 +6595,16 @@ gates
   ras_shift_n  = NAND(r8_b0_q, r8_b1_q)
   cdp2_s0_n    = NOR(cdp2_s0_a, tc2_r5589)
   cdp2_w7272   = NAND(cdp2_b_hl, cdp2_b_s7_x)
-  cdp2_a_c_s2_n2 = NOT cdp2_a_c_s2_a
-  cdp4_xr_c2_ne = NOT((cdp3_g_c2 & cdp4_la_c2_q) | cdp4_xr_c2_nor)
-  cdp4_xr_c2_nor = NOR(cdp3_g_c2, cdp4_la_c2_q)
+  r10_b5_n2    = NOT r10_b5_a
+  cdp4_xr_c2_ne = NOT((cdp4_la_c2_q & mac13) | cdp4_xr_c2_nor)
+  cdp4_xr_c2_nor = NOR(cdp4_la_c2_q, mac13)
   cdp4_la_c2_n2 = NOT cdp4_la_c2_a
   cdp3_c_c2_q  = NOT cdp3_c_c2_q1
   cdp3_c_c2_q1 = NOT cdp3_c_c2_x
   cdp3_h_c2_q1 = NOT cdp3_h_c2_x
   cdp3_h_c2_q  = NOT cdp3_h_c2_q1
-  cdp4_xr_s2_ne = NOT((cdp4_bus_s2 & cdp4_lr_s2_q) | cdp4_xr_s2_nor)
-  cdp4_xr_s2_nor = NOR(cdp4_bus_s2, cdp4_lr_s2_q)
+  cdp4_xr_s2_ne = NOT((cdp4_lr_s2_q & mac5) | cdp4_xr_s2_nor)
+  cdp4_xr_s2_nor = NOR(cdp4_lr_s2_q, mac5)
   cdp4_lr_s2_n2 = NOT cdp4_lr_s2_a
   cdp4_lc_s2_n2 = NOT cdp4_lc_s2_a
   cdp4_ldr_s2_n2 = NOT cdp4_ldr_s2_a
@@ -6613,9 +6613,9 @@ gates
   cdp1_b1_ne   = NOT(cdp1_b1_n2 | (r9_b4_q & ra4_cmp))
   cdp2_b_r11_s3_p1 = NOT vss
   cdp2_b_s3_p1 = NOT vss
-  cdp4_xr_c3_ne = NOT((cdp3_g_c3 & cdp4_la_c3_q) | cdp4_xr_c3_nor)
-  cdp4_xr_c3_nor = NOR(cdp3_g_c3, cdp4_la_c3_q)
-  cdp4_xr_s3_ne = NOT((cdp4_bus_s3 & cdp4_lr_s3_q) | cdp4_xr_s3_nor)
+  cdp4_xr_c3_ne = NOT((cdp4_la_c3_q & mac12) | cdp4_xr_c3_nor)
+  cdp4_xr_c3_nor = NOR(cdp4_la_c3_q, mac12)
+  cdp4_xr_s3_ne = NOT((cdp4_lr_s3_q & mac4) | cdp4_xr_s3_nor)
   eof_w16216   = NOT((eof_w15900 & eof_w16040) | eof_w16388 | rst_a)
   eof_w16607   = NOT eof_w16388
   eof_w16823   = NOT((ck_out & eof_w16507) | eof_w16693 | rst_a)
@@ -6624,17 +6624,17 @@ gates
   cdp1_b1_n2   = NOR(r9_b4_q, ra4_cmp)
   r9_b4_n2     = NOT r9_b4_a
   cdp2_b_r11_s3_x = NAND(cdp2_b_r11_s3_ne, cdp2_b_r11_s3_p1)
-  cdp2_a_s3_n2 = NOT cdp2_a_s3_a
+  r11_b4_n2    = NOT r11_b4_a
   cdp2_b_s3_x  = NAND(cdp2_b_s3_ne, cdp2_b_s3_p1)
-  cdp2_a_c_s3_n2 = NOT cdp2_a_c_s3_a
-  cdp4_xr_c4_ne = NOT((cdp3_g_c4 & cdp4_la_c4_q) | cdp4_xr_c4_nor)
+  r10_b4_n2    = NOT r10_b4_a
+  cdp4_xr_c4_ne = NOT((cdp4_la_c4_q & mac11) | cdp4_xr_c4_nor)
   cdp4_la_c3_n2 = NOT cdp4_la_c3_a
   cdp3_c_c3_q  = NOT cdp3_c_c3_q1
   cdp3_c_c3_q1 = NOT cdp3_c_c3_x
   cdp3_h_c3_q1 = NOT cdp3_h_c3_x
   cdp3_h_c3_q  = NOT cdp3_h_c3_q1
-  cdp4_xr_s4_ne = NOT((cdp4_bus_s4 & cdp4_lr_s4_q) | cdp4_xr_s4_nor)
-  cdp4_xr_s3_nor = NOR(cdp4_bus_s3, cdp4_lr_s3_q)
+  cdp4_xr_s4_ne = NOT((cdp4_lr_s4_q & mac3) | cdp4_xr_s4_nor)
+  cdp4_xr_s3_nor = NOR(cdp4_lr_s3_q, mac4)
   cdp4_lr_s3_n2 = NOT cdp4_lr_s3_a
   cdp4_lc_s3_n2 = NOT cdp4_lc_s3_a
   cdp4_ldr_s3_n2 = NOT cdp4_ldr_s3_a
@@ -6644,17 +6644,17 @@ gates
   r9_b3_n2     = NOT r9_b3_a
   cdp2_b_r11_s4_p1 = NOT cdp2_b_r11_s3_x
   cdp2_b_r11_s4_x = NAND(cdp2_b_r11_s4_ne, cdp2_b_r11_s4_p1)
-  cdp2_a_s4_n2 = NOT cdp2_a_s4_a
+  r11_b3_n2    = NOT r11_b3_a
   cdp2_b_s4_p1 = NOT cdp2_b_s3_x
   cdp2_b_s4_x  = NAND(cdp2_b_s4_ne, cdp2_b_s4_p1)
-  cdp2_a_c_s4_n2 = NOT cdp2_a_c_s4_a
-  cdp4_xr_c4_nor = NOR(cdp3_g_c4, cdp4_la_c4_q)
+  r10_b3_n2    = NOT r10_b3_a
+  cdp4_xr_c4_nor = NOR(cdp4_la_c4_q, mac11)
   cdp4_la_c4_n2 = NOT cdp4_la_c4_a
   cdp3_c_c4_q  = NOT cdp3_c_c4_q1
   cdp3_c_c4_q1 = NOT cdp3_c_c4_x
   cdp3_h_c4_q1 = NOT cdp3_h_c4_x
   cdp3_h_c4_q  = NOT cdp3_h_c4_q1
-  cdp4_xr_s4_nor = NOR(cdp4_bus_s4, cdp4_lr_s4_q)
+  cdp4_xr_s4_nor = NOR(cdp4_lr_s4_q, mac3)
   cdp4_lr_s4_n2 = NOT cdp4_lr_s4_a
   cdp4_lc_s4_n2 = NOT cdp4_lc_s4_a
   cdp4_ldr_s4_n2 = NOT cdp4_ldr_s4_a
@@ -6667,18 +6667,18 @@ gates
   cdp1_b3_n2   = NOR(r9_b2_q, ra2_cmp)
   r9_b2_n2     = NOT r9_b2_a
   cdp2_b_r11_s5_p1 = NOT cdp2_b_r11_s4_x
-  cdp2_a_s5_n2 = NOT cdp2_a_s5_a
+  r11_b2_n2    = NOT r11_b2_a
   cdp2_b_s5_p1 = NOT cdp2_b_s4_x
-  cdp2_a_c_s5_n2 = NOT cdp2_a_c_s5_a
-  cdp4_xr_c5_ne = NOT((cdp3_g_c5 & cdp4_la_c5_q) | cdp4_xr_c5_nor)
-  cdp4_xr_c5_nor = NOR(cdp3_g_c5, cdp4_la_c5_q)
+  r10_b2_n2    = NOT r10_b2_a
+  cdp4_xr_c5_ne = NOT((cdp4_la_c5_q & mac10) | cdp4_xr_c5_nor)
+  cdp4_xr_c5_nor = NOR(cdp4_la_c5_q, mac10)
   cdp4_la_c5_n2 = NOT cdp4_la_c5_a
   cdp3_c_c5_q  = NOT cdp3_c_c5_q1
   cdp3_c_c5_q1 = NOT cdp3_c_c5_x
   cdp3_h_c5_q1 = NOT cdp3_h_c5_x
   cdp3_h_c5_q  = NOT cdp3_h_c5_q1
-  cdp4_xr_s5_ne = NOT((cdp4_bus_s5 & cdp4_lr_s5_q) | cdp4_xr_s5_nor)
-  cdp4_xr_s5_nor = NOR(cdp4_bus_s5, cdp4_lr_s5_q)
+  cdp4_xr_s5_ne = NOT((cdp4_lr_s5_q & mac2) | cdp4_xr_s5_nor)
+  cdp4_xr_s5_nor = NOR(cdp4_lr_s5_q, mac2)
   cdp4_lr_s5_n2 = NOT cdp4_lr_s5_a
   cdp4_lc_s5_n2 = NOT cdp4_lc_s5_a
   cdp4_ldr_s5_n2 = NOT cdp4_ldr_s5_a
@@ -6690,10 +6690,10 @@ gates
   cdp2_b_r11_s5_x = NAND(cdp2_b_r11_s5_ne, cdp2_b_r11_s5_p1)
   cdp2_b_s6_p1 = NOT cdp2_b_s5_x
   cdp2_b_s5_x  = NAND(cdp2_b_s5_ne, cdp2_b_s5_p1)
-  cdp4_xr_c6_ne = NOT((cdp3_g_c6 & cdp4_la_c6_q) | cdp4_xr_c6_nor)
-  cdp4_xr_c6_nor = NOR(cdp3_g_c6, cdp4_la_c6_q)
-  cdp4_xr_s6_ne = NOT((cdp4_bus_s6 & cdp4_lr_s6_q) | cdp4_xr_s6_nor)
-  cdp4_xr_s6_nor = NOR(cdp4_bus_s6, cdp4_lr_s6_q)
+  cdp4_xr_c6_ne = NOT((cdp4_la_c6_q & mac9) | cdp4_xr_c6_nor)
+  cdp4_xr_c6_nor = NOR(cdp4_la_c6_q, mac9)
+  cdp4_xr_s6_ne = NOT((cdp4_lr_s6_q & mac1) | cdp4_xr_s6_nor)
+  cdp4_xr_s6_nor = NOR(cdp4_lr_s6_q, mac1)
   cdp4_lc_s6_n2 = NOT cdp4_lc_s6_a
   cdp4_ldr_s6_n2 = NOT cdp4_ldr_s6_a
   r8_b1_n2     = NOT r8_b1_a
@@ -6702,31 +6702,31 @@ gates
   r9_b1_n2     = NOT r9_b1_a
   cdp2_b_r11_s7_p1 = NOT cdp2_b_r11_s6_x
   cdp2_b_r11_s6_x = NAND(cdp2_b_r11_s6_ne, cdp2_b_r11_s6_p1)
-  cdp2_a_s6_n2 = NOT cdp2_a_s6_a
+  r11_b1_n2    = NOT r11_b1_a
   cdp2_b_s7_p1 = NOT cdp2_b_s6_x
   cdp2_b_s6_x  = NAND(cdp2_b_s6_ne, cdp2_b_s6_p1)
-  cdp2_a_c_s6_n2 = NOT cdp2_a_c_s6_a
-  cdp4_xr_c7_ne = NOT((cdp3_g_c7 & cdp4_la_c7_q) | cdp4_xr_c7_nor)
+  r10_b1_n2    = NOT r10_b1_a
+  cdp4_xr_c7_ne = NOT((cdp4_la_c7_q & mac8) | cdp4_xr_c7_nor)
   cdp4_la_c6_n2 = NOT cdp4_la_c6_a
   cdp3_c_c6_q  = NOT cdp3_c_c6_q1
   cdp3_c_c6_q1 = NOT cdp3_c_c6_x
   cdp3_h_c6_q1 = NOT cdp3_h_c6_x
   cdp3_h_c6_q  = NOT cdp3_h_c6_q1
-  cdp4_xr_s7_ne = NOT((cdp4_bus_s7 & cdp4_lr_s7_q) | cdp4_xr_s7_nor)
+  cdp4_xr_s7_ne = NOT((cdp4_lr_s7_q & mac0) | cdp4_xr_s7_nor)
   cdp4_lr_s6_n2 = NOT cdp4_lr_s6_a
   r8_b0_n2     = NOT r8_b0_a
   cdp1_b5_n2   = NOR(cdp1_b5_a, ra0_cmp)
   r9_b0_n2     = NOT r9_b0_a
   cdp2_b_r11_s7_x = NAND(cdp2_b_r11_s7_ne, cdp2_b_r11_s7_p1)
-  cdp2_a_s7_n2 = NOT cdp2_a_s7_a
-  cdp2_a_c_s7_n2 = NOT cdp2_a_c_s7_a
-  cdp4_xr_c7_nor = NOR(cdp3_g_c7, cdp4_la_c7_q)
+  r11_b0_n2    = NOT r11_b0_a
+  r10_b0_n2    = NOT r10_b0_a
+  cdp4_xr_c7_nor = NOR(cdp4_la_c7_q, mac8)
   cdp4_la_c7_n2 = NOT cdp4_la_c7_a
   cdp3_c_c7_q  = NOT cdp3_c_c7_q1
   cdp3_c_c7_q1 = NOT cdp3_c_c7_x
   cdp3_h_c7_q1 = NOT cdp3_h_c7_x
   cdp3_h_c7_q  = NOT cdp3_h_c7_q1
-  cdp4_xr_s7_nor = NOR(cdp4_bus_s7, cdp4_lr_s7_q)
+  cdp4_xr_s7_nor = NOR(cdp4_lr_s7_q, mac0)
   cdp4_lr_s7_n2 = NOT cdp4_lr_s7_a
   cdp4_lc_s7_n2 = NOT cdp4_lc_s7_a
   bc2_w15029   = NOT((bc2_w14876 & bc2_w14955) | bc2_w15000 | rst_a)
@@ -7163,63 +7163,63 @@ not part of a static gate
   t609 at 3006,10623 gate sl0_q_n: vss <-> sl0_tab
   t633 at 3300,10752 gate sl0_ci_n: sl0_q_buf <-> sl0_nx
   t634 at 3300,10810 gate larr_cin_s0: sl0_nx <-> sl0_q_n
-  t651 at 3588,11186 gate larr_vm3: larr_x2_s0 <-> larr_x1_s0
-  t652 at 3524,11186 gate larr_vm2: larr_n3_s0 <-> larr_x1_s0
+  t651 at 3588,11186 gate mac_ld: larr_x2_s0 <-> larr_x1_s0
+  t652 at 3524,11186 gate mac_cnt: larr_n3_s0 <-> larr_x1_s0
   t664 at 3200,11202 gate larr_a_s0: larr_mid_s0 <-> larr_n2_s0
   t665 at 3278,11202 gate larr_cin_s0: larr_n4_s0 <-> larr_mid_s0
-  t685 at 3588,11664 gate larr_vm3: larr_x2_s1 <-> larr_x1_s1
-  t686 at 3524,11664 gate larr_vm2: larr_n3_s1 <-> larr_x1_s1
+  t685 at 3588,11664 gate mac_ld: larr_x2_s1 <-> larr_x1_s1
+  t686 at 3524,11664 gate mac_cnt: larr_n3_s1 <-> larr_x1_s1
   t698 at 3200,11680 gate larr_a_s1: larr_mid_s1 <-> larr_n2_s1
   t699 at 3278,11680 gate larr_cout_s0: larr_n4_s1 <-> larr_mid_s1
-  t717 at 3588,12142 gate larr_vm3: larr_x2_s2 <-> larr_x1_s2
-  t718 at 3524,12142 gate larr_vm2: larr_n3_s2 <-> larr_x1_s2
+  t717 at 3588,12142 gate mac_ld: larr_x2_s2 <-> larr_x1_s2
+  t718 at 3524,12142 gate mac_cnt: larr_n3_s2 <-> larr_x1_s2
   t730 at 3200,12157 gate larr_a_s2: larr_mid_s2 <-> larr_n2_s2
   t731 at 3278,12157 gate larr_cout_s1: larr_n4_s2 <-> larr_mid_s2
-  t751 at 3588,12618 gate larr_vm3: larr_x2_s3 <-> larr_x1_s3
-  t752 at 3524,12618 gate larr_vm2: larr_n3_s3 <-> larr_x1_s3
+  t751 at 3588,12618 gate mac_ld: larr_x2_s3 <-> larr_x1_s3
+  t752 at 3524,12618 gate mac_cnt: larr_n3_s3 <-> larr_x1_s3
   t764 at 3200,12634 gate larr_a_s3: larr_mid_s3 <-> larr_n2_s3
   t765 at 3278,12634 gate larr_cout_s2: larr_n4_s3 <-> larr_mid_s3
-  t783 at 3588,13096 gate larr_vm3: larr_x1_s4 <-> larr_x2_s4
-  t784 at 3524,13096 gate larr_vm2: larr_n3_s4 <-> larr_x1_s4
+  t783 at 3588,13096 gate mac_ld: larr_x1_s4 <-> larr_x2_s4
+  t784 at 3524,13096 gate mac_cnt: larr_n3_s4 <-> larr_x1_s4
   t796 at 3200,13111 gate larr_a_s4: larr_mid_s4 <-> larr_n2_s4
   t797 at 3278,13111 gate larr_cout_s3: larr_n4_s4 <-> larr_mid_s4
-  t815 at 3588,13574 gate larr_vm3: larr_x2_s5 <-> larr_x1_s5
-  t816 at 3524,13574 gate larr_vm2: larr_n3_s5 <-> larr_x1_s5
+  t815 at 3588,13574 gate mac_ld: larr_x2_s5 <-> larr_x1_s5
+  t816 at 3524,13574 gate mac_cnt: larr_n3_s5 <-> larr_x1_s5
   t828 at 3200,13589 gate larr_a_s5: larr_mid_s5 <-> larr_n2_s5
   t829 at 3278,13589 gate larr_cout_s4: larr_n4_s5 <-> larr_mid_s5
-  t850 at 3588,14050 gate larr_vm3: larr_x1_s6 <-> larr_x2_s6
-  t851 at 3524,14050 gate larr_vm2: larr_n3_s6 <-> larr_x1_s6
+  t850 at 3588,14050 gate mac_ld: larr_x1_s6 <-> larr_x2_s6
+  t851 at 3524,14050 gate mac_cnt: larr_n3_s6 <-> larr_x1_s6
   t863 at 3200,14066 gate larr_a_s6: larr_mid_s6 <-> larr_n2_s6
   t864 at 3278,14066 gate larr_cout_s5: larr_n4_s6 <-> larr_mid_s6
-  t880 at 3588,14744 gate larr_vm3: larr_x1_s7 <-> larr_x2_s7
-  t881 at 3525,14744 gate larr_vm2: larr_n3_s7 <-> larr_x1_s7
+  t880 at 3588,14744 gate mac_ld: larr_x1_s7 <-> larr_x2_s7
+  t881 at 3525,14744 gate mac_cnt: larr_n3_s7 <-> larr_x1_s7
   t893 at 3201,14759 gate larr_a_s7: larr_mid_s7 <-> larr_n2_s7
   t894 at 3278,14759 gate larr_cin_s7: larr_n4_s7 <-> larr_mid_s7
-  t913 at 3588,15222 gate larr_vm3: larr_x2_s8 <-> larr_x1_s8
-  t914 at 3525,15222 gate larr_vm2: larr_n3_s8 <-> larr_x1_s8
+  t913 at 3588,15222 gate mac_ld: larr_x2_s8 <-> larr_x1_s8
+  t914 at 3525,15222 gate mac_cnt: larr_n3_s8 <-> larr_x1_s8
   t926 at 3201,15237 gate larr_a_s8: larr_mid_s8 <-> larr_n2_s8
   t927 at 3278,15237 gate larr_cout_s7: larr_n4_s8 <-> larr_mid_s8
-  t946 at 3588,15698 gate larr_vm3: larr_x2_s9 <-> larr_x1_s9
-  t947 at 3525,15698 gate larr_vm2: larr_n3_s9 <-> larr_x1_s9
+  t946 at 3588,15698 gate mac_ld: larr_x2_s9 <-> larr_x1_s9
+  t947 at 3525,15698 gate mac_cnt: larr_n3_s9 <-> larr_x1_s9
   t959 at 3201,15714 gate larr_a_s9: larr_mid_s9 <-> larr_n2_s9
   t960 at 3278,15714 gate larr_cout_s8: larr_n4_s9 <-> larr_mid_s9
-  t979 at 3588,16348 gate larr_vm3: larr_x1_s10 <-> larr_x2_s10
-  t980 at 3525,16348 gate larr_vm2: larr_n3_s10 <-> larr_x1_s10
+  t979 at 3588,16348 gate mac_ld: larr_x1_s10 <-> larr_x2_s10
+  t980 at 3525,16348 gate mac_cnt: larr_n3_s10 <-> larr_x1_s10
   t992 at 3201,16364 gate larr_a_s10: larr_mid_s10 <-> larr_n2_s10
   t993 at 3278,16364 gate larr_l0_g1: larr_n4_s10 <-> larr_mid_s10
   t998 at 2992,16494 gate larr_n4_s10: larr_l0nc_s10 <-> vss
-  t1013 at 3588,16826 gate larr_vm3: larr_x1_s11 <-> larr_x2_s11
-  t1014 at 3525,16826 gate larr_vm2: larr_n3_s11 <-> larr_x1_s11
+  t1013 at 3588,16826 gate mac_ld: larr_x1_s11 <-> larr_x2_s11
+  t1014 at 3525,16826 gate mac_cnt: larr_n3_s11 <-> larr_x1_s11
   t1026 at 3201,16841 gate larr_a_s11: larr_mid_s11 <-> larr_n2_s11
   t1027 at 3278,16841 gate larr_cout_s10: larr_n4_s11 <-> larr_mid_s11
   t1031 at 2992,16971 gate larr_n4_s11: vss <-> larr_l0nc_s11
-  t1047 at 3588,17304 gate larr_vm3: larr_x2_s12 <-> larr_x1_s12
-  t1048 at 3525,17304 gate larr_vm2: larr_n3_s12 <-> larr_x1_s12
+  t1047 at 3588,17304 gate mac_ld: larr_x2_s12 <-> larr_x1_s12
+  t1048 at 3525,17304 gate mac_cnt: larr_n3_s12 <-> larr_x1_s12
   t1060 at 3201,17319 gate larr_a_s12: larr_mid_s12 <-> larr_n2_s12
   t1061 at 3278,17319 gate larr_cout_s11: larr_n4_s12 <-> larr_mid_s12
   t1064 at 2992,17449 gate larr_n4_s12: larr_l0nc_s12 <-> vss
-  t1078 at 3588,17780 gate larr_vm3: larr_x2_s13 <-> larr_x1_s13
-  t1079 at 3525,17780 gate larr_vm2: larr_n3_s13 <-> larr_x1_s13
+  t1078 at 3588,17780 gate mac_ld: larr_x2_s13 <-> larr_x1_s13
+  t1079 at 3525,17780 gate mac_cnt: larr_n3_s13 <-> larr_x1_s13
   t1091 at 3201,17796 gate larr_a_s13: larr_mid_s13 <-> larr_n2_s13
   t1092 at 3278,17796 gate larr_cout_s12: larr_n4_s13 <-> larr_mid_s13
   t1097 at 2992,17926 gate larr_n4_s13: larr_l0nc_s13 <-> vss
@@ -7237,45 +7237,45 @@ not part of a static gate
   t1211 at 4032,19728 gate ma13_pu: ma13 <-> vcc
   t1221 at 4599,11244 gate eof_w15998: eof_nbox_s0 <-> eof_strap_s0
   t1222 at 4526,11377 gate eof_ga: eof_strap_s0 <-> cdp3_hw_c7
-  t1223 at 4558,11436 gate eof_gb: eof_strap_s0 <-> cdp4_bus_s7
+  t1223 at 4558,11436 gate eof_gb: eof_strap_s0 <-> mac0
   t1229 at 4599,11722 gate eof_w15998: eof_nbox_s1 <-> eof_strap_s1
-  t1230 at 4558,11913 gate eof_gb: eof_strap_s1 <-> cdp4_bus_s6
+  t1230 at 4558,11913 gate eof_gb: eof_strap_s1 <-> mac1
   t1231 at 4526,11854 gate eof_ga: eof_strap_s1 <-> cdp3_hw_c6
   t1237 at 4599,12200 gate eof_w15998: eof_nbox_s2 <-> eof_strap_s2
   t1238 at 4526,12331 gate eof_ga: eof_strap_s2 <-> cdp3_hw_c5
-  t1239 at 4558,12390 gate eof_gb: eof_strap_s2 <-> cdp4_bus_s5
+  t1239 at 4558,12390 gate eof_gb: eof_strap_s2 <-> mac2
   t1245 at 4599,12676 gate eof_w15998: eof_nbox_s3 <-> eof_strap_s3
-  t1246 at 4558,12867 gate eof_gb: eof_strap_s3 <-> cdp4_bus_s4
+  t1246 at 4558,12867 gate eof_gb: eof_strap_s3 <-> mac3
   t1247 at 4526,12808 gate eof_ga: eof_strap_s3 <-> cdp3_hw_c4
   t1253 at 4599,13154 gate eof_w15998: eof_nbox_s4 <-> eof_strap_s4
-  t1254 at 4558,13344 gate eof_gb: eof_strap_s4 <-> cdp4_bus_s3
+  t1254 at 4558,13344 gate eof_gb: eof_strap_s4 <-> mac4
   t1255 at 4526,13285 gate eof_ga: eof_strap_s4 <-> cdp3_hw_c3
   t1261 at 4599,13632 gate eof_w15998: eof_nbox_s5 <-> eof_strap_s5
-  t1262 at 4558,13822 gate eof_gb: eof_strap_s5 <-> cdp4_bus_s2
+  t1262 at 4558,13822 gate eof_gb: eof_strap_s5 <-> mac5
   t1263 at 4526,13763 gate eof_ga: eof_strap_s5 <-> cdp3_hw_c2
   t1269 at 4599,14108 gate eof_w15998: eof_nbox_s6 <-> eof_strap_s6
-  t1270 at 4558,14299 gate eof_gb: eof_strap_s6 <-> cdp4_bus_s1
+  t1270 at 4558,14299 gate eof_gb: eof_strap_s6 <-> mac6
   t1271 at 4526,14240 gate eof_ga: eof_strap_s6 <-> cdp3_hw_c1
   t1277 at 4600,14802 gate eof_w16218: eof_nbox_s7 <-> eof_strap_s7
   t1278 at 4527,14933 gate eof_ga: eof_strap_s7 <-> cdp3_hw_c0
-  t1279 at 4560,14992 gate eof_gb: eof_strap_s7 <-> cdp4_bus_s0
+  t1279 at 4560,14992 gate eof_gb: eof_strap_s7 <-> mac7
   t1285 at 4600,15280 gate eof_w16218: eof_nbox_s8 <-> eof_strap_s8
   t1286 at 4527,15411 gate eof_ga: eof_strap_s8 <-> cdp3_cw_c7
-  t1287 at 4560,15470 gate eof_gb: eof_strap_s8 <-> cdp3_g_c7
+  t1287 at 4560,15470 gate eof_gb: eof_strap_s8 <-> mac8
   t1293 at 4600,15756 gate eof_w16218: eof_nbox_s9 <-> eof_strap_s9
   t1294 at 4527,15888 gate eof_ga: eof_strap_s9 <-> cdp3_cw_c6
-  t1295 at 4560,15947 gate eof_gb: eof_strap_s9 <-> cdp3_g_c6
+  t1295 at 4560,15947 gate eof_gb: eof_strap_s9 <-> mac9
   t1301 at 4600,16406 gate eof_w16218: eof_nbox_s10 <-> eof_strap_s10
   t1302 at 4527,16538 gate eof_ga: eof_strap_s10 <-> cdp3_cw_c5
-  t1303 at 4560,16597 gate eof_gb: eof_strap_s10 <-> cdp3_g_c5
+  t1303 at 4560,16597 gate eof_gb: eof_strap_s10 <-> mac10
   t1309 at 4600,16884 gate eof_w16218: eof_nbox_s11 <-> eof_strap_s11
   t1310 at 4527,17016 gate eof_ga: eof_strap_s11 <-> cdp3_cw_c4
-  t1311 at 4560,17075 gate eof_gb: eof_strap_s11 <-> cdp3_g_c4
+  t1311 at 4560,17075 gate eof_gb: eof_strap_s11 <-> mac11
   t1317 at 4600,17362 gate eof_w16218: eof_nbox_s12 <-> eof_strap_s12
   t1318 at 4527,17493 gate eof_ga: eof_strap_s12 <-> cdp3_cw_c3
-  t1319 at 4560,17552 gate eof_gb: eof_strap_s12 <-> cdp3_g_c3
+  t1319 at 4560,17552 gate eof_gb: eof_strap_s12 <-> mac12
   t1325 at 4600,17838 gate eof_w16218: eof_nbox_s13 <-> eof_strap_s13
-  t1326 at 4560,18029 gate eof_gb: eof_strap_s13 <-> cdp3_g_c2
+  t1326 at 4560,18029 gate eof_gb: eof_strap_s13 <-> mac13
   t1327 at 4527,17970 gate eof_ga: eof_strap_s13 <-> cdp3_cw_c2
   t1328 at 5070,1276 gate ma0_pu: ma0 <-> vcc
   t1329 at 5154,1276 gate ma0_pu: ma0 <-> vcc
@@ -7284,17 +7284,17 @@ not part of a static gate
   t1332 at 5382,1193 gate ma0_pd: vss <-> ma0
   t1333 at 5004,1342 gate ma0_pu: ma0 <-> vcc
   t1519 at 4893,16843 gate eof_w16218: vcc <-> eof_w16884
-  t1520 at 4914,17303 gate larr_vm5: vcc <-> bl1_w17301
-  t1521 at 4914,17693 gate larr_vm6: bl1_w17690 <-> vcc
+  t1520 at 4914,17303 gate mac_ck_lo: vcc <-> bl1_w17301
+  t1521 at 4914,17693 gate mac_ck_hi: bl1_w17690 <-> vcc
   t1584 at 5543,16128 gate eof_w15998: vcc <-> eof_w16168
-  t1585 at 5696,17110 gate bl1_w17430: vcc <-> larr_vm5
-  t1586 at 5800,17256 gate ck_out_buf: larr_vm5 <-> vss
-  t1587 at 5800,17320 gate bl1_vm6_dly: larr_vm5 <-> vss
-  t1595 at 5800,17832 gate bl1_vm5_dly: larr_vm6 <-> vss
-  t1596 at 5800,17894 gate bl1_w17582: vss <-> larr_vm6
-  t1597 at 5696,18040 gate bl1_w17700: larr_vm6 <-> vcc
-  t1598 at 5988,18024 gate bl1_w17700: larr_vm6 <-> vcc
-  t1600 at 5988,17125 gate bl1_w17430: larr_vm5 <-> vcc
+  t1585 at 5696,17110 gate bl1_w17430: vcc <-> mac_ck_lo
+  t1586 at 5800,17256 gate ck_out_buf: mac_ck_lo <-> vss
+  t1587 at 5800,17320 gate mac_ck_hi_dly: mac_ck_lo <-> vss
+  t1595 at 5800,17832 gate mac_ck_lo_dly: mac_ck_hi <-> vss
+  t1596 at 5800,17894 gate bl1_w17582: vss <-> mac_ck_hi
+  t1597 at 5696,18040 gate bl1_w17700: mac_ck_hi <-> vcc
+  t1598 at 5988,18024 gate bl1_w17700: mac_ck_hi <-> vcc
+  t1600 at 5988,17125 gate bl1_w17430: mac_ck_lo <-> vcc
   t1609 at 5985,19728 gate disptmg_pu: vcc <-> disptmg
   t1610 at 6051,19794 gate disptmg_pu: vcc <-> disptmg
   t1611 at 6135,19794 gate disptmg_pu: vcc <-> disptmg
@@ -7321,13 +7321,13 @@ not part of a static gate
   t1850 at 7705,10757 gate wr_r13: db_b7 <-> cdp3_h_c0_x
   t1915 at 7740,10976 gate vss: cdp3_h_c0_q <-> cdp3_h_c0_x
   t2029 at 7700,11771 gate wr_r15: cdp4_lr_s0_a <-> db_b7
-  t2034 at 7700,13028 gate bc1_ld_a: cdp4_bus_s0 <-> cdp4_lc_s0_a
-  t2156 at 8075,7754 gate wr_r10: db_b6 <-> cdp2_a_c_s1_a
+  t2034 at 7700,13028 gate bc1_ld_a: mac7 <-> cdp4_lc_s0_a
+  t2156 at 8075,7754 gate wr_r10: db_b6 <-> r10_b6_a
   t2175 at 8094,10757 gate wr_r13: cdp3_bl_c1 <-> cdp3_h_c1_x
   t2176 at 8130,10976 gate vss: cdp3_h_c1_q <-> cdp3_h_c1_x
   t2177 at 8090,11771 gate wr_r15: cdp4_lr_s1_a <-> cdp3_bl_c1
-  t2184 at 8091,13028 gate bc1_ld_a: cdp4_bus_s1 <-> cdp4_lc_s1_a
-  t2185 at 8090,13787 gate cdp4_ld6: cdp3_g_c2 <-> cdp4_ldr_s1_a
+  t2184 at 8091,13028 gate bc1_ld_a: mac6 <-> cdp4_lc_s1_a
+  t2185 at 8090,13787 gate cdp4_ld6: mac13 <-> cdp4_ldr_s1_a
   t2313 at 8755,17973 gate h_eq_r1_n: eof_w17969 <-> vcc
   t2314 at 8230,17973 gate eof_w16040: eof_w17970 <-> vcc
   t2315 at 8282,19794 gate cudisp_pu: vcc <-> cudisp
@@ -7339,55 +7339,55 @@ not part of a static gate
   t2321 at 8608,3112 gate vss: r8_b5_a <-> r8_b5_q
   t2346 at 8463,3263 gate wr_r8: db_b5 <-> r8_b5_a
   t2364 at 8376,5370 gate ral_stb: cdp2_w7092 <-> cdp2_s0_a
-  t2370 at 8465,7754 gate wr_r10: db_b5 <-> cdp2_a_c_s2_a
+  t2370 at 8465,7754 gate wr_r10: db_b5 <-> r10_b5_a
   t2456 at 8482,8756 gate wr_r14: cdp4_la_c2_a <-> db_b5
   t2457 at 8520,9268 gate vss: cdp3_c_c2_q <-> cdp3_c_c2_x
   t2506 at 8485,9487 gate wr_r12: cdp3_c_c2_x <-> db_b5
   t2509 at 8484,10757 gate wr_r13: db_b5 <-> cdp3_h_c2_x
   t2510 at 8520,10976 gate vss: cdp3_h_c2_q <-> cdp3_h_c2_x
   t2511 at 8482,11771 gate wr_r15: cdp4_lr_s2_a <-> db_b5
-  t2517 at 8482,13028 gate bc1_ld_a: cdp4_bus_s2 <-> cdp4_lc_s2_a
-  t2518 at 8482,13787 gate cdp4_ld6: cdp3_g_c3 <-> cdp4_ldr_s2_a
+  t2517 at 8482,13028 gate bc1_ld_a: mac5 <-> cdp4_lc_s2_a
+  t2518 at 8482,13787 gate cdp4_ld6: mac12 <-> cdp4_ldr_s2_a
   t2524 at 8854,3263 gate wr_r8: db_b4 <-> r8_b4_a
   t2586 at 8854,4457 gate wr_r9: db_b4 <-> r9_b4_a
-  t2679 at 8856,6278 gate wr_r11: db_b4 <-> cdp2_a_s3_a
-  t2751 at 8855,7754 gate wr_r10: db_b4 <-> cdp2_a_c_s3_a
+  t2679 at 8856,6278 gate wr_r11: db_b4 <-> r11_b4_a
+  t2751 at 8855,7754 gate wr_r10: db_b4 <-> r10_b4_a
   t2752 at 8872,8756 gate wr_r14: cdp4_la_c3_a <-> db_b4
   t2753 at 8910,9268 gate vss: cdp3_c_c3_q <-> cdp3_c_c3_x
   t2754 at 8875,9487 gate wr_r12: cdp3_c_c3_x <-> db_b4
   t2755 at 8875,10757 gate wr_r13: db_b4 <-> cdp3_h_c3_x
   t2756 at 8910,10976 gate vss: cdp3_h_c3_q <-> cdp3_h_c3_x
   t2757 at 8872,11771 gate wr_r15: cdp4_lr_s3_a <-> db_b4
-  t2763 at 8873,13028 gate bc1_ld_a: cdp4_bus_s3 <-> cdp4_lc_s3_a
-  t2764 at 8872,13787 gate cdp4_ld6: cdp3_g_c4 <-> cdp4_ldr_s3_a
+  t2763 at 8873,13028 gate bc1_ld_a: mac4 <-> cdp4_lc_s3_a
+  t2764 at 8872,13787 gate cdp4_ld6: mac11 <-> cdp4_ldr_s3_a
   t2765 at 8999,3112 gate vss: r8_b4_a <-> r8_b4_q
   t2766 at 9389,3112 gate vss: r8_b7_a <-> r8_b7_q
   t2767 at 9244,3263 gate wr_r8: db_b7 <-> r8_b7_a
   t2768 at 8999,4306 gate vss: r9_b4_a <-> r9_b4_q
   t2769 at 9389,4306 gate vss: r9_b3_a <-> r9_b3_q
   t2770 at 9244,4457 gate wr_r9: db_b3 <-> r9_b3_a
-  t2772 at 9246,6278 gate wr_r11: db_b3 <-> cdp2_a_s4_a
-  t2774 at 9246,7754 gate wr_r10: db_b3 <-> cdp2_a_c_s4_a
+  t2772 at 9246,6278 gate wr_r11: db_b3 <-> r11_b3_a
+  t2774 at 9246,7754 gate wr_r10: db_b3 <-> r10_b3_a
   t2775 at 9262,8756 gate wr_r14: cdp4_la_c4_a <-> db_b3
   t2776 at 9302,9268 gate vss: cdp3_c_c4_q <-> cdp3_c_c4_x
   t2777 at 9266,9487 gate wr_r12: cdp3_c_c4_x <-> db_b3
   t2782 at 9266,10757 gate wr_r13: db_b3 <-> cdp3_h_c4_x
   t2783 at 9302,10976 gate vss: cdp3_h_c4_q <-> cdp3_h_c4_x
   t2784 at 9262,11771 gate wr_r15: cdp4_lr_s4_a <-> db_b3
-  t2790 at 9263,13028 gate bc1_ld_a: cdp4_bus_s4 <-> cdp4_lc_s4_a
-  t2791 at 9262,13787 gate cdp4_ld6: cdp3_g_c5 <-> cdp4_ldr_s4_a
+  t2790 at 9263,13028 gate bc1_ld_a: mac3 <-> cdp4_lc_s4_a
+  t2791 at 9262,13787 gate cdp4_ld6: mac10 <-> cdp4_ldr_s4_a
   t2859 at 9634,3263 gate wr_r8: db_b6 <-> r8_b6_a
   t2860 at 9634,4457 gate wr_r9: db_b2 <-> r9_b2_a
-  t2861 at 9636,6278 gate wr_r11: db_b2 <-> cdp2_a_s5_a
-  t2862 at 9636,7754 gate wr_r10: db_b2 <-> cdp2_a_c_s5_a
+  t2861 at 9636,6278 gate wr_r11: db_b2 <-> r11_b2_a
+  t2862 at 9636,7754 gate wr_r10: db_b2 <-> r10_b2_a
   t2863 at 9652,8756 gate wr_r14: cdp4_la_c5_a <-> db_b2
   t2864 at 9692,9268 gate vss: cdp3_c_c5_q <-> cdp3_c_c5_x
   t2865 at 9656,9487 gate wr_r12: cdp3_c_c5_x <-> db_b2
   t2866 at 9656,10757 gate wr_r13: db_b2 <-> cdp3_h_c5_x
   t2867 at 9692,10976 gate vss: cdp3_h_c5_q <-> cdp3_h_c5_x
   t2868 at 9652,11771 gate wr_r15: cdp4_lr_s5_a <-> db_b2
-  t2873 at 9652,13028 gate bc1_ld_a: cdp4_bus_s5 <-> cdp4_lc_s5_a
-  t2874 at 9652,13787 gate cdp4_ld6: cdp3_g_c6 <-> cdp4_ldr_s5_a
+  t2873 at 9652,13028 gate bc1_ld_a: mac2 <-> cdp4_lc_s5_a
+  t2874 at 9652,13787 gate cdp4_ld6: mac9 <-> cdp4_ldr_s5_a
   t2903 at 9575,19662 gate ck_ga: vcc <-> ck_out
   t2904 at 9652,19494 gate ck_ga: ck_out <-> vcc
   t2905 at 9724,19494 gate ck_ga: ck_out <-> vcc
@@ -7402,10 +7402,10 @@ not part of a static gate
   t2919 at 10169,4306 gate vss: r9_b1_a <-> r9_b1_q
   t2920 at 10414,4456 gate wr_r9: db_b0 <-> r9_b0_a
   t2921 at 10024,4457 gate wr_r9: db_b1 <-> r9_b1_a
-  t2923 at 10026,6278 gate wr_r11: db_b1 <-> cdp2_a_s6_a
-  t2924 at 10416,6278 gate wr_r11: db_b0 <-> cdp2_a_s7_a
-  t2926 at 10417,7754 gate wr_r10: db_b0 <-> cdp2_a_c_s7_a
-  t2927 at 10027,7754 gate wr_r10: db_b1 <-> cdp2_a_c_s6_a
+  t2923 at 10026,6278 gate wr_r11: db_b1 <-> r11_b1_a
+  t2924 at 10416,6278 gate wr_r11: db_b0 <-> r11_b0_a
+  t2926 at 10417,7754 gate wr_r10: db_b0 <-> r10_b0_a
+  t2927 at 10027,7754 gate wr_r10: db_b1 <-> r10_b1_a
   t2928 at 10042,8756 gate wr_r14: cdp4_la_c6_a <-> db_b1
   t2929 at 10432,8756 gate wr_r14: cdp4_la_c7_a <-> db_b0
   t2930 at 10082,9268 gate vss: cdp3_c_c6_q <-> cdp3_c_c6_x
@@ -7416,9 +7416,9 @@ not part of a static gate
   t2937 at 10082,10976 gate vss: cdp3_h_c6_q <-> cdp3_h_c6_x
   t2938 at 10433,11770 gate wr_r15: cdp4_lr_s7_a <-> db_b0
   t2939 at 10042,11771 gate wr_r15: cdp4_lr_s6_a <-> db_b1
-  t2949 at 10042,13028 gate bc1_ld_a: cdp4_bus_s6 <-> cdp4_lc_s6_a
-  t2950 at 10433,13028 gate bc1_ld_a: cdp4_bus_s7 <-> cdp4_lc_s7_a
-  t2951 at 10042,13787 gate cdp4_ld6: cdp3_g_c7 <-> cdp4_ldr_s6_a
+  t2949 at 10042,13028 gate bc1_ld_a: mac1 <-> cdp4_lc_s6_a
+  t2950 at 10433,13028 gate bc1_ld_a: mac0 <-> cdp4_lc_s7_a
+  t2951 at 10042,13787 gate cdp4_ld6: mac8 <-> cdp4_ldr_s6_a
   t2953 at 10686,1192 gate vsync_pd: vss <-> vsync
   t2954 at 10762,1220 gate vsync_pd: vss <-> vsync
   t2955 at 10838,1276 gate vsync_pd: vsync <-> vss
