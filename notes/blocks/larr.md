@@ -99,7 +99,7 @@ marked believed.
 - **The bit is static.** `larr_g6` sits on a diffusion strip (3400-3422 x 11872-11975,
   measured continuous) that runs into the band along the bottom of the row. `larr_n2`
   (= Q, the output of the second inverter) is joined to that strip through a long
-  channel (about 85 x 17) under a poly plate Pq that is tied to rail E (VSS) by the
+  channel (about 87 x 19; firm since the ninth run) under a poly plate Pq that is tied to rail E (VSS) by the
   contact at 3330,11890: a hold device, `kind=hold`, believed depletion mode (a gate at
   VSS makes no sense otherwise), the same structure as in cdp2 and rdp3. So
   g6 -> N4 -> N2 -(weak)-> g6 is a static pair, overwritten through the pass gate of
@@ -827,6 +827,74 @@ devices `larr_y_s#` <-> `eof_wstrap_s#`, gate `vss`, W/L 20/87, and thirteen net
 its row's `eof_wstrap_s#`). `tools/unsure.py --equations eof_wstrap_s`: FIRM in all fourteen rows,
 `eof_wstrap_s#` = NOT(`eof_pdg_s#` OR (`larr_vm1` AND `larr_vm6`)).
 
+### The first runs' cells re-read (ninth run, 2026-12-19 13:02 +0000)
+
+The Review section begins with the third run: the cells of the first two runs (`larr_bit`, `larr_lat`,
+`larr_top_n`; 25 transistors a row) and the tie of Vm4 had no independent review, and Re-read items R22, R66,
+R71, R73 and R75 name them. This run re-read the master row s1 (views `cache/scratch/larr/r9_m1_a.png`,
+`r9_m1_m.png`, x 2850-3380, and `r9_m2_a.png`, `r9_m2_m.png`, x 3370-3910; clean shot 2.4x, metal 1.8x, every
+trace outlined: nothing visible is undrawn) and had both cells reviewed in full (rounds 12 and 13).
+
+**The strip under the hold device's plate Pq is firm** (it was `?D`, "cannot be seen", the block's only
+uncertain item, fourteen copies; R66). `D 3285,11923:3392,11942`. Evidence, all rows:
+- `tools/larr_pq.py lines`: down each of seven columns across the plate (x 3300-3368) the clean shot has two
+  single dark lines, y 11917-11922 and y 11941-11945 (4-5 px each), in all fourteen rows; `--layer metal1`:
+  chip 1's metal shot has the same two (y 11919-11924, y 11940-11945). A single line of that width under one
+  poly is a diffusion edge; two polys side by side would show two outlines with ground between.
+- `tools/larr_pq.py bands`: the plate's lower half (between the lines) is redder than its upper half in every
+  row (red over green 71-76 against 54-58: 232-241/159-169/117-122 against 213-222/151-164/107-118; s8 and s9
+  darker as a whole, 213/141/96 against 207/152/101), the mark of poly over a channel under metal (trap 6).
+- Master, `tools/px.py row 11934 3266 3412 4 acid1b,metal1,metal`: open diffusion west of the plate (clean shot
+  green 111-120/158-165/84-90, chip 2 plain with blue 86-91) up to the plate's edge line at x 3282-3290; the
+  plate's east end in the open, x 3362-3376, is poly (chip 2 orange, blue 51-69); its edge line x 3378-3382;
+  open diffusion from x 3386 (green 110-130/150-164, chip 2 blue 81-87), the tab of the g6 strip. No field
+  between the plate and either diffusion.
+- South of the plate is field: `tools/px.py col 3340 11942 11996 2 acid1b`: pink with blue equal to green
+  (186/103/102, 172/88/94) from y 11946 to y 11978. So the plate's south edge and the strip's lie within the
+  one line y 11941-11945 (an end cap of a few px at most), and no diffusion passes south of the gate.
+The channel is 19 wide (it was drawn 16) and about 87 long. Whether it is depletion-mode is not visible
+(`kind=hold`, as before).
+
+**Vm4's tie to `vss` holds** (R73: a vertical metal through the rows whose "only other connection is the strip
+below"). View `r9_vm4_tie.png` (x 3285-3775, y 18160-18270, 2.6x, three shots) and `tools/px.py row 18211 3296
+3764 6 acid1b,acid,metal`: rail E's foot has a contact (3330,18212) (ring and bright centre in the metal shot,
+a pitted box in chip 2's stripped shot) on a box from which one diffusion strip runs east along y 18201-18222:
+green in the clean shot and plain with blue 80-91 in chip 2's metal shot in the open (x 3362-3422, x 3638-3722),
+tan under Vm1, rail C, Vm2 and Vm3 without poly's salmon, and plain (no orange) in the three gaps between those
+metals; it ends in the box of the contact (3737,18229) under Vm4's foot. Nothing else leaves either box. The
+line's top end is free like the other five (`r9_vm_top.png`: all six Vm lines end at y about 11045 over field,
+both metal shots), every row has the one contact onto Pv8's pad and no arm (`r9_vm4_rows.png`, a mosaic of
+x 3700-3772 in the fourteen rows), and it passes both gaps over the rows without a pad (`r9_vm4_gap1.png`,
+`r9_vm4_gap2.png`). So `larr_n5` = NOT `larr_x1`, and Pv8 never conducts.
+
+**The necks of the third group end blind** (R66: "the pull-downs' necks end blind"). Mosaic `r9_necks.png`
+(rows s1, s9, s10-s13, metal and clean shot): in s10-s13 the neck is a stub with a rounded end at x about 2926
+in open field, with no metal over it; the cell draws it to x 2905 (20 px long there; geometry only, left as
+it is, because the cell is shared with the rows that have the contact).
+
+**The copies against the master** (R75). `tools/t.sh larr cellcheck.py larr_bit --bbox 2845,11455:3490,11985
+--layer acid1b` (and `larr_lat --bbox 3470,11455:3950,11985`, `larr_rl --bbox 4180,11455:4790,11985`): 0.4-8.5 %
+of the blocks match badly in the inner rows, 6-21 % in s0, s7 and s10 (the top edges, which are drawn apart)
+and in `larr_bit`'s s10-s13 (the west edge, where the third group has no all-ones line). In s2 a cluster at
+x 3035-3175, y 12122-12312 is residue on chip 1's clean shot (`r9_s2_blob.png`: chip 2's two shots read as the
+master there).
+
+**Geometry only: the carry-in poly P2 of `larr_top_n`** lies at y 11513-11529 (`tools/px.py col 3140 11476
+11552 2 acid1b,metal,metal1`: salmon under rail B y 11514-11526 between the strip's edge line and pink field;
+`col 3240`: chip 2 orange y 11516-11526), not y 11520-11545: redrawn `P 3083,11522 x3277 w=18`, with its
+corner. Overlay `r9_p2_ov.png`.
+
+`tools/t.sh larr sameconn.py c000cdb4` and `.venv/bin/python tools/sameconn.py c000cdb4`, after these redraws
+and before the review: both `connections identical`.
+
+**What else the Not done list held, and why it is not work.** (1) "What `eof` leaves of x 3900-4250":
+`.venv/bin/python tools/undrawn.py 3900 10990 4780 18140 --cell 110 --near 15` shows the same in every row: x
+4230-4340 (rail H and field beside it) and x 4670-4780 (the VSS vertical and field); views with every trace
+outlined (`r9_s1_east_a.png`, `r9_s1_east_m.png`, `r9_top.png`, `r9_gap1_east.png`) show field and drawn rows
+only. `cdp3_g_c#`'s driver is `eof`'s cell `eof_pd` (the line is NOT `eof_pdg_s#`), drawn. (2) "A diffusion
+band north of H3 east of rail E in each gap": it is the band of g6 of the row above (`larr_lat`'s
+`D 3398,11950:3828,11977` at rows s6, s9 and s13), drawn since the first run (`r9_gap2_band.png`).
+
 ### Bit numbering (two driver inputs followed to the left column; order still open)
 
 Carry direction makes s0 the least significant bit of group 0 and puts group 2 above
@@ -983,7 +1051,9 @@ Fourth run (in `ports.d/larr.txt`):
   4 px dark line between the halves is far below any spacing rule: one plate, with the
   edge of a diffusion strip showing through. Left of the plate the N2 strip is open
   diffusion (green), right of it the tab of the g6 strip likewise. Not visible: the
-  strip under the plate (drawn `?D`) and the implant.
+  strip under the plate (drawn `?D`) and the implant. (2026-12-19, ninth run: the strip is firm, by its two
+  edge lines under the plate in all fourteen rows: "The first runs' cells re-read". The implant is still not
+  visible.)
 - **Y pass gate** (3774-3795 x 11752-11822): between N5's diffusion (to x 3758) and
   the gate there is a dark bar exactly in the gap between Vm4 and Vm5, and right of
   the gate a narrow light strip (x 3802-3813) with a heavy edge at 3813-3820. Read as

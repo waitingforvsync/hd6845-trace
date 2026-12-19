@@ -191,13 +191,17 @@ N P 3371,11800 larr_g6_{}
 # Hold device: one poly plate tied to rail E (VSS) by the contact on its tab.  Its upper
 # half (Pq1, y 11900-11921) lies on field; its lower half (Pq2, y 11924-11944, measured
 # brighter = poly on thin oxide) lies on a diffusion strip that joins the N2 strip to
-# the tab of the g6 strip.  Channel about 85 long x 17 wide, gate at VSS: believed a
+# the tab of the g6 strip.  Channel about 85 long x 19 wide, gate at VSS: believed a
 # depletion device, a weak N2 -> g6 feedback that makes the bit static (same structure
-# as the hold devices of cdp2 and rdp3).  The strip under the plate cannot be seen.
+# as the hold devices of cdp2 and rdp3).  The strip under the plate was `?D` until the
+# ninth run (2026-12-19): its two edges are single dark lines under the plate (y 11917-11922
+# and y 11941-11945) from the plate's west end to its east end in all fourteen rows, the
+# band between them is redder than the plate's upper half, and open diffusion meets the
+# plate at both ends on the band's rows (tools/larr_pq.py; notes, "The ninth run").
 P 3318,11880:3345,11902             # tab
 P 3290,11900:3378,11921             # Pq1 (on field)
 P 3290,11915:3378,11946             # Pq2 (on the strip); one piece with Pq1
-?D 3285,11926:3392,11942            # strip under the plate
+D 3285,11923:3392,11942             # strip under the plate (firm since the ninth run)
 D 3382,11920:3405,11940             # tab of the g6 strip (open diffusion, green)
 A 3295,11922:3375,11945 kind=hold
 
@@ -310,8 +314,8 @@ M 3063,11462:3085,11545             # carry-in, from the row above
 M 3063,11513:3110,11545             # foot over the contact to poly P2
 C 3095,11528
 P 3083,11515:3112,11545
-P 3083,11532 x3277 w=25             # P2, along and ...
-P 3263,11520:3292,11550             # ... down into the row
+P 3083,11522 x3277 w=18             # P2, along (y 11513-11531: tools/px.py col 3140 / 3240, ninth run) and ...
+P 3263,11513:3292,11550             # ... down into the row
 P 2860,11511 x3012 w=20             # H1: poly line from the left column
 P 3002,11486:3030,11521             # ... turns up into a buried contact
 B 3008,11482:3036,11510
