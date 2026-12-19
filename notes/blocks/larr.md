@@ -237,7 +237,10 @@ Traced (2 transistors, 2 nets of its own):
   rows that cross the same rail over field at y 11680 and y 11832 (207-220/139-174/111-123): `px.py col 2628
   11540 11700 4`, `col 2628 11812 11852 4`. West of the rail the ground south of the row is field (the olive
   textured blocks between the metals' margins are open field, trap 28: plain in the metal shots, red minus
-  green -7 in chip 2's stripped shot at (2593,11540)).
+  green -7 in chip 2's stripped shot at (2593,11540); the block south of the row reads +19 there, 162/143/108 at
+  (2560,11640), which is diffusion's level by trap 21, and is field all the same: both metal shots give it the
+  colour of the north block, 164/139/89 against 159/137/88, no edge line crosses the row in x 2518-2600, and the
+  box's west side is closed by an edge band at x 2596-2608 on row 11640: review round 3).
 - **Output wire, `larr_mdat_m5`**: a diffusion wire y 11559-11579 from the box at its west end (below) east
   under the VSS rail and under the force line `rst_ma` (x 2690-2705; tan right through, no hole, the metal
   keeps its width: `px.py row 11569 2575 2850 5 metal,acid1b`) to the load. In the open it is plain in both
@@ -494,6 +497,36 @@ dim stripe (x 4016-4032, master y 11572-11586) just south of the band in s7 and 
 shot has field there and the band has no hole: not a contact.
 
 Round 2: no findings.
+
+**Round 3, full review of the cell master `larr_mainv` (m5's unit)** (2026-12-19 06:52 +0000; commit e738d478;
+images `cache/scratch/larr/review-3/`, 10). Told to suspect: the bar's two tabs into the two buried-contact boxes
+and whether it has another end; whether the upper box lies on `mal`'s strip; the load's tie box and the thin
+metal `rst_ma` beside it; the wire as diffusion and unbroken under the VSS rail and `rst_ma`, and whether it
+touches the row west of the rail; the pull-down's channel and width; the pad (contact or pass-over, the side its
+metal arrives from); the row's east end; anything left out. Checked at 4x or more in two or more shots with
+`px.py` and `textmap.py`: the pad (a contact; metal from the south only, bare ground north of the ring across
+x 2390-2438); the row to its end at x 2668-2672, no hole or branch under the bundle metal or the trunk; the
+pull-down (the diffusion's east edge crosses the row at x 2648-2650 in three shots, W about 45); the wire
+(diffusion throughout, no hole under either metal; one band of 12-14 px between wire and row west of the rail);
+the stem and the tie box (`rst_ma` passes with no pad, ring or hole in three stripped shots; the foot meets the
+box with one 10 px band against 6-8 px for an edge over field); the bar (free ends, clear of `mal`'s `ck_out`
+pad, its east edge line absent on both boxes' rows); the upper box (plain diffusion north and east of it); the
+rails and both contacts. Not checked: the poly overlap inside the three boxes (visible in no shot); the clean
+shot is unreadable in the open round the bar and its boxes, so those junctions rest on the two metal shots and
+chip 2's stripped shot; chip 1 has blemishes on `rst_ma` (y 11535-11562, 11622-11660) and on the VSS rail near
+(2622,11555), where the metal rests on chip 2; the copies; the port's metal south of y 11660.
+
+No finding. One remark on the notes' evidence, confirmed and written in ("Pull-down", above): the field test
+was made on the north block only, and the south block (2530-2600 x 11610-11670) reads at diffusion's level in
+chip 2's stripped shot; it is field by the metal shots and the box's closed west side. The reviewer also notes
+that the bundle metals x 2450-2462 and x 2406-2422 north of the pad are drawn by no package (Not done).
+
+After the round the pad, its contact, the metal stub and the row's part west of x 2543 were moved out of the
+cell (the row's west end differs from stage to stage), with nothing else changed:
+`tools/t.sh larr sameconn.py e738d478`: `connections identical`.
+`.venv/bin/python tools/sameconn.py e738d478`: `connections identical`.
+
+Round 3: no findings.
 
 ## Not done
 

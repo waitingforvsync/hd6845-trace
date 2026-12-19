@@ -584,15 +584,13 @@ N M 4670,14400 vss
 # ---- MA latch input inverter (cell larr_mainv), one beside each of mal's fourteen MA output stages.
 # See notes, "MA latch input inverter".  Master = the unit of mal's copy m5 (y 11450-11670).
 #   mdat = NOT msrc   (pull-down under the VSS rail, depletion load to the VCC rail)
-# msrc: a thin metal of the bundle west of the column, a pad, the poly row y 11587-11605 (the gate).
+# msrc: the poly row y 11587-11605 (the gate), fed from its west end (per stage, after the instances).
 # mdat: the diffusion wire y 11559-11579, by a buried contact onto a poly bar x 2517-2541 that a second buried
 #       contact puts on the south end of the pass-transistor strip of mal's copy (the latch's data input).
 @cell larr_mainv tag=m5
-# --- net msrc: pad on the bundle metal (which leaves the pad south), the gate row
-P 2400,11580:2430,11614
-C 2414,11597 s=22x22
-M 2414,11597 y11660 w=16
-P 2428,11587:2670,11605             # under the bundle metal x 2458, the ck_out trunk and the VSS rail; endcap to x 2670
+# --- net msrc: the gate row, from x 2543 east under the VSS rail; endcap to x 2670.  Its west end differs from
+# stage to stage and is drawn after the instances.
+P 2543,11587:2670,11605
 N P 2560,11596 larr_msrc_{}
 # --- pull-down: the wire's diffusion north of the row, the box with the VSS contact south of it (W 47)
 D 2605,11559:2652,11658
@@ -622,3 +620,11 @@ P 2517,11457:2568,11474             # tab into the upper box
 B 2546,11452:2577,11478
 D 2556,11455:2573,11476             # the strip's south end under the box: mal's diffusion, repeated so that this file extracts alone
 @end
+
+# --- the gate rows' west ends, which differ from stage to stage.
+# m5: the row runs on west under the ck_out trunk and the bundle metal x 2458 to a pad with a contact on a thin
+# metal of the bundle; the metal leaves the pad south (drawn 63 px, to a port).
+P 2400,11580:2430,11614                 # m5: pad
+C 2414,11597 s=22x22
+M 2414,11597 y11660 w=16
+P 2428,11587:2548,11605
