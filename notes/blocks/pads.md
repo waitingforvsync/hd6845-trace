@@ -157,3 +157,22 @@ group does if row I is not simply the pull-down gate net.
 - All 40 pads are drawn (29 in `trace/padring.txt`). CLK's, R/W's, E's, RS's and CS's node wires are drawn to their buffers.
 - `trace/inrow.txt`, geometry, not changed: the VCC band `M 13690,18130:17420,18258` covers 45-80 px of bare ground beside `busc`'s wide vertical (its top edge is y about
   18176 at x 16938, 18210 at x 17060) and runs to y 18277 at x 13760; the VSS rail has a tab at gate 0 (x 13734-13790, to y 18456; drawn by `padring`).
+
+## Status (coordinator, 2026-12-20): done
+
+The package is finished; this section replaces what the older sections above say is left.
+
+- **Output driver** (`outdrv`, 23 copies) and the **RES and LPSTB buffers**: done here.
+- **Bottom-right input pads** (`inprot`, `inrow`): the strips from the pads to the protection cells and on to the buffers,
+  the cells and the node wires, and all 40 bond pads are drawn by `padring` (runs 2-7, 2026-12-17 to 12-19; above,
+  "Corrections ... 2026-12-17 to 2026-12-19"). Every buffer equation is firm (`clk_n`, `clk_b`, `e_n`, `e_b`, `rw_a`..`rw_d`,
+  `rs_a`..`rs_d`, `cs_a`..`cs_d`, `res_b`, `lpstb_b`). So "Not yet drawn: the strips ..." under Input pads no longer holds.
+- **"One further inverter at the left end of the row ... not yet identified"** is `inrow`'s gate 0: `rst_ck` = NOT `rst_a_n`
+  (the line-start reset's copy for the top-left logic; `notes/operation.md`). Its equation is not firm: it rests on the two
+  `?D` of the pull-down's outline in `trace/inrow.txt` alone (`tools/unsure.py --equations rst_ck`). **Re-read item R92.**
+- **Data pads**: `notes/blocks/dpad.md` (done); the section above is the first reading, kept as the record.
+
+## Not done
+
+- R92: gate 0's pull-down outline (above). R21 and R25 (the Re-read list) also name this package.
+
