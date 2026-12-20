@@ -166,6 +166,12 @@ the carry and reset style of each counter.
 **M5. Integration and simulation.**
 Whole-chip netlist passing the rule checks; simulator programs the registers through
 the real bus timing and produces frames; validation against the three references.
+The open ambiguities labelled **Settle by: simulate** (`notes/ambiguities.md`) are settled here:
+each alternative reading is a switch in the simulation, and the reading kept is the one that
+matches the real chip. The best reference for that is a test program run on a real BBC Micro
+(user, 2026-12-20: "an ideal way of gauging the behaviour of the real silicon"); the datasheet,
+the CPC document and beebjit otherwise. Entries labelled **new evidence** need photographs, a die
+or a measurement this project does not have; the dashboard counts them.
 
 **M6. Schematics, model, write-up, cross-check.**
 Structural Verilog as the exact machine-checkable schematic; SVG schematic sheets per

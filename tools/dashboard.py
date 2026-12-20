@@ -252,7 +252,8 @@ def read_ambiguities():
         if at is None:
             r = regions(head + body)
             at = ((r[0][0] + r[0][1]) // 2, (r[0][2] + r[0][3]) // 2) if r else None
-        out.append(dict(id='A%d' % num, title=title, state=state, at=at,
+        sb = re.findall(r'^\*\*Settle by: ([a-z ]+)\.\*\*', body, flags=re.M)
+        out.append(dict(id='A%d' % num, title=title, state=state, at=at, settle=sb[-1] if sb else '',
                         anchor='amb-%03d' % num, line=t[:t.find(head)].count('\n') + 1))
     return out
 
@@ -709,10 +710,10 @@ def index_page(d, state, page_of):
             continue
         href = ('%s/blob/main/notes/ambiguities.md#L%d' % (REPO, q['line'])) if q['id'].startswith('A') else \
             '%s/blob/main/notes/work-packages.md#re-read-list' % REPO
-        qrows.append('<tr id="q-%s"><td><b>%s</b></td><td>%s</td><td>%s</td><td class="mut">%s</td><td><a href="%s">notes</a></td></tr>'
-                     % (q['id'], q['id'], inline(short(q['title'], 220)), E(q['state']),
+        qrows.append('<tr id="q-%s"><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td><td class="mut">%s</td><td><a href="%s">notes</a></td></tr>'
+                     % (q['id'], q['id'], inline(short(q['title'], 220)), E(q['state']), E(q.get('settle', '')),
                         '(%d, %d)' % q['at'] if q['at'] else 'no single place', href))
-    questions = ('<div class="tw"><table><thead><tr><th>#</th><th>Question</th><th>State</th><th>Where</th><th></th></tr></thead>'
+    questions = ('<div class="tw"><table><thead><tr><th>#</th><th>Question</th><th>State</th><th>Settle by</th><th>Where</th><th></th></tr></thead>'
                  '<tbody>%s</tbody></table></div>' % ''.join(qrows))
 
     xp = '<div class="xp">%s</div>' % ''.join(
@@ -743,6 +744,12 @@ def index_page(d, state, page_of):
     n_open_q = sum(1 for q in d['questions'] if q['state'] not in ('resolved', 'done'))
     amb_open = sum(1 for q in d['questions'] if q['id'].startswith('A') and q['state'] != 'resolved')
     amb_all = sum(1 for q in d['questions'] if q['id'].startswith('A'))
+    settle = collections.Counter(q.get('settle') or 'not labelled' for q in d['questions']
+                                 if q['id'].startswith('A') and q['state'] != 'resolved')
+    settle_line = ('<p class="dim">Open ambiguities by what will settle them (the <b>Settle by</b> line of each entry): %s. '
+                   '<b>New evidence</b> means better photographs, another die or a physical measurement: people\'s time and planning.</p>'
+                   % ', '.join('%s %d' % (k, settle[k]) for k in ('trace', 'simulate', 'harmless', 'new evidence', 'not labelled')
+                               if settle[k] or k == 'new evidence'))
     rr_open = sum(1 for q in d['questions'] if q['id'].startswith('R') and q['state'] != 'done')
     rr_all = sum(1 for q in d['questions'] if q['id'].startswith('R'))
     cnt = collections.Counter(state(r) for r in master)
@@ -771,7 +778,8 @@ def index_page(d, state, page_of):
         stat(len(d['handoffs']), 'handoffs awaiting the coordinator'),
         stat(cnt['done'], 'packages done'), stat(cnt['partial'], 'partly done'), stat(cnt['todo'], 'to do'),
         stat(figs.get('errors', '?'), 'extraction errors'), stat(figs.get('open_joins', '?'), 'open joins'),
-        stat('%d / %d' % (amb_open, amb_all), 'ambiguities open'), stat('%d / %d' % (rr_open, rr_all), 're-read items open'),
+        stat('%d / %d' % (amb_open, amb_all), 'ambiguities open'), stat(settle['new evidence'], 'ambiguities needing new evidence'),
+        stat('%d / %d' % (rr_open, rr_all), 're-read items open'),
         stat(len(d['xp']), 'contributors'),
         stat(money(spend) if spend else '&ndash;', 'API-equivalent spend so far'),
         stat(('$%.2f' % (spend / figs['transistors'])) if spend and figs.get('transistors') else '&ndash;', 'per transistor traced')])
@@ -792,12 +800,12 @@ def index_page(d, state, page_of):
 <h2>Recent commits on main</h2>%s</section></div>
 <h2>Packages</h2>%s
 <h3 style="margin-top:20px">Handoffs awaiting the coordinator (%d)</h3>%s
-<h2>Open questions</h2><p class="dim">Ambiguities (A) from <code>notes/ambiguities.md</code> and re-read items (R) from the master list, placed on the die where their notes give a place.</p>%s
+<h2>Open questions</h2><p class="dim">Ambiguities (A) from <code>notes/ambiguities.md</code> and re-read items (R) from the master list, placed on the die where their notes give a place.</p>%s%s
 <h2>What it has cost</h2>%s
 <h2>Collaboration XP</h2><p class="mut">For fun. 10 XP a commit, 25 a claim, 150 for each finished package you worked on (50 if partly done), plus your share of its transistors. Level n needs 100&middot;(n&minus;1)&sup2; XP.</p>%s
 <script type="application/json" id="series">%s</script>""" % (
         THEME_BTNS, E(d['built']), stats, n_open_q, die_svg(d, state, page_of, ''), key, contrib_commits, lists,
-        len(d['handoffs']), handoff_html, questions, spend_html, xp,
+        len(d['handoffs']), handoff_html, settle_line, questions, spend_html, xp,
         json.dumps(d['series']))
     return shell('HD6845S trace status', body, d['version'], '', INDEX_JS)
 

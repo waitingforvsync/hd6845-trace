@@ -6696,3 +6696,23 @@ dated line saying how; the page should now show 45 of 76 (44 open, 1 assumed).
 Also corrected to match: `notes/operation.md` (the DISPTMG rows' south node, AMB-053, no longer "marked"; the
 line on the `ck_out` track's crossing no longer calls AMB-039 marked) and two glossary rows (`clk_w`'s way up
 the left bus field, firm since `eof` run 85, not "marked by four `?M`").
+
+## 2026-12-20 22:37 UTC  Ambiguity register: every open entry labelled by what will settle it
+
+Run by Tom Seddon's session (Claude Opus 5.5; coordination, no tracing), at the user's request. Every open or
+assumed entry of the register now ends with a fixed line **Settle by: LABEL.** and a sentence saying why; the
+labels are defined in the register's header: trace, simulate, harmless, new evidence. The user's point that a
+test program on a real BBC Micro is the ideal reference for the behaviour of the real silicon moved most
+entries that need "a sharper shot" or "another die" into **simulate**: wherever the readings make the chip
+behave visibly differently, a program can decide between them.
+
+The 45: trace 14 (AMB-010, 011, 014, 015, 016, 019, 020, 024, 026, 028, 034, 037, 043, 048), simulate 21
+(AMB-021, 023, 025, 027, 032, 035, 036, 041, 049, 050, 052, 054, 056, 059, 063, 064, 065, 066, 067, 069, 070),
+harmless 8 (AMB-004, 006, 007, 051, 061, 073, 074, 076), new evidence 2 (AMB-002 and AMB-068: whether the hold
+devices with their gate on `vss` are depletion-mode, which a program cannot see at the chip's own clock rate;
+a chip run with its clock slowed or stopped, or a stained cross-section, would). The labels are a first
+sorting by the coordinator; a tracer or reviewer who finds one wrong proposes the change in a handoff.
+
+`tools/dashboard.py` reads the last **Settle by** line of each entry: a stat tile "ambiguities needing new
+evidence", a Settle by column in the Open questions table and a line giving the count of each label. `PLAN.md`
+M5 says how the simulate entries are settled.

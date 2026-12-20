@@ -3,6 +3,17 @@
 Each entry: where, what is unclear, the candidate readings, the working assumption (if
 any) and what would settle it. Status is open, assumed or resolved.
 
+Every open or assumed entry ends with one line **Settle by: LABEL.**, followed by a sentence saying why (added
+2026-12-20; the dashboard counts the labels):
+
+- **trace**: more tracing, or a re-read of the photographs we have, can settle it.
+- **simulate**: the readings make the chip behave differently in a way a program can observe. Simulate each
+  reading and compare with the real chip: a test program on a real BBC Micro is the best reference, the
+  datasheet, the CPC document and beebjit otherwise.
+- **harmless**: the readings give the same behaviour; nothing needs deciding for the simulation.
+- **new evidence**: only better photographs, another die or a physical measurement can settle it. These need
+  people's time and some planning.
+
 ## AMB-001  Structure of the RES/LPSTB input buffers  (resolved)
 
 Where: 6950-8000 x 1640-2060, two identical cells.
@@ -64,6 +75,8 @@ Updated 2026-12-19 (from `larr` runs 3 and 8): two more hold devices of this kin
 gate on `vss`: in the reload latch (`larr_rl`, 17/84, `larr_ld_s#` back to `eof_nbox_s#`) and on line Y (`larr_yhold`, 20/87,
 `eof_wstrap_s#` back to `larr_y_s#`). The same question: each holds its node only if it is a depletion device.
 
+**Settle by: new evidence.** Whether the hold devices with their gate on `vss` are depletion-mode. The photos do not show the implant, and at the chip's own clock rate a program cannot tell a static node from a dynamic one; it would take a chip run with its clock slowed or stopped, or a stained cross-section. The simulation must choose meanwhile (depletion is the reading that makes the cells static).
+
 ## AMB-003  Data pad cell  (resolved 2026-11-17)
 
 Where: D0 master, 17780-18760 x 7150-7560 (and the same place in D1-D7).
@@ -114,6 +127,8 @@ crosses it the arm lies on a diffusion (channel colour in the clean shot, tan on
 one outline with the VSS land in the chip-2 shots). The logic is unchanged. For the bottom-row
 input inverters the assumption "crosses no diffusion" is now doubtful and untested: re-read
 item R25.
+
+**Settle by: harmless.** In the bottom-row input inverters the L arm is either nothing or a second pull-down in parallel on the same gate: the logic is the same. Whether it crosses a diffusion is still re-read item R25.
 
 ## AMB-005  Input protection cells: gate of the clamp, and the comb  (resolved 2026-12-17, `padring` run 2: a grounded-gate clamp)
 
@@ -200,6 +215,8 @@ unproven. The nets involved are now known to be the clock phases, their delayed
 copies and CLK, where overshoot above VCC from the wide drivers is plausible, which
 suits a clamp.
 
+**Settle by: harmless.** Every net with an island device already has a driver with its own load (and B3 is the pin), so clamp or pull-up changes no logic; the devices are left out of logic recovery.
+
 ## AMB-007  Clock driver logic  (mostly resolved)
 
 Where: 10900-12000 x 19140-19890.
@@ -222,6 +239,8 @@ Still open, neither affecting the logic:
 
 To settle: a delayered shot (poly removed), or measuring the phase lines' high level
 on a real chip.
+
+**Settle by: harmless.** Both items left are, as the entry says, "neither affecting the logic".
 
 ## AMB-008: the pull-down line L3 of counter rows r4-r10 seemed to have no feed (resolved 2026-11-15)
 
@@ -302,6 +321,8 @@ of S1 would be one net and the device a diode from `ras_o0_alt2` to `ras_o0`. Se
 tracing `ras_o0_sel2` north and `ras_o0_alt2` north-west: if they turn out to be one net
 anyway, the question is moot.
 
+**Settle by: trace.** Follow `ras_o0_sel2` north and `ras_o0_alt2` north-west; if they are one net the question is moot.
+
 ## AMB-011: the units east of the row address selector are taken to be inverters (2026-11-16)
 
 `notes/blocks/rax.md`, "Assumptions". Drawn: one pull-down per unit, gate = selector
@@ -312,6 +333,8 @@ metal x 7902 crosses the output's box; a buried contact at the pad poly's end; a
 somewhere east. **Adopted** because the result is the complement that the central
 datapath's comparator needs, found independently. Settle by tracing the unit's east
 half and the thin metal's two end pads.
+
+**Settle by: trace.** The unit's east half and the thin metal's two end pads (Queue row `rax` (continue)).
 
 ## AMB-012: the units that make R9's compare value are taken to be inverters under a VSS rail (2026-11-16)  (resolved 2026-11-17 but for the `?B` ties)
 
@@ -419,6 +442,8 @@ rail to `tc1`'s east ground rail. The supply identity of both is still by the la
 Updated 2026-11-27 by `tc1` (run 12, Matt Godbolt): `tcw`'s rail x 6507-6557 and `tc1`'s ground rail are one metal
 by drawing (the branch y 2606-2670 turns south into it). Whatever supports `tc1`'s rail as VSS supports this one.
 
+**Settle by: trace.** The rest of the gate group and whether `rst_c`'s poly reaches `fld_a_in`'s node (Queue rows `fld`, `tcw` (continue)).
+
 ## AMB-015: three joins on the east side of the gate column's middle stretch (2026-11-16)
 
 `notes/blocks/tcw.md`, "Stretch B, east side". All three are in the trace as `?` items:
@@ -459,6 +484,8 @@ y 3437) is supported again (`px.py row 3340`, `row 3390`: red minus green 19-33 
 between dark edges) and stays `?`; the gate's equation `tcw_o3240` now rests on it. "The top node,
 whose connection is not found" is settled: it is the output `tcw_o3240`.
 
+**Settle by: trace.** Where `tcw_o3240` and the stretch's other outputs go (Queue row `tcw` (continue)); if the logic does not decide it, simulate.
+
 ## AMB-016: two buried contacts in the gate column's top stretch (2026-11-16)
 
 `notes/blocks/tcw.md`, "Stretch A". (1) Pair 1's output arm to the poly of the pad
@@ -467,6 +494,8 @@ C-shaped poly: makes `tcw_o2993` the first gate of pair 3. In both the class map
 an arm of open diffusion reaching west from the node to where a poly ends; the contact
 itself is not resolved (`?B`). **Adopted.** `tools/unsure.py` lists the first (two
 labels); the second has one label and is not seen by it.
+
+**Settle by: trace.** The rest of stretch A (Queue row `tcw` (continue)); if the logic does not decide it, simulate.
 
 ## AMB-017: what drives `rst_cnt`, the counters' `_m`/`_mb` transfer gate line (2026-11-17)  (resolved 2026-11-30, `eof` run 81: the reset, buffered)
 
@@ -566,6 +595,8 @@ bus names are aliases, not renamed.
 
 Updated 2026-12-20 (the coordinator, from `tools/unsure.py`): the five `?M` stretches stand and have not been re-read, but no join of named nets rests on them any more (`tools/unsure.py --names '^db_b[0-4]$'`: none joined only through uncertain items): the data bus reaches R10's and R11's cells from the south (`cdp2`, `cdp3`, 2026-12-17). What reading 3 would still change is the five lines' stretch north of the bar.
 
+**Settle by: trace.** Row E's cell. No join of named nets rests on the five `?M` any more.
+
 ## AMB-020: is the inverter `tc1_o4280` on the `tc1_x1` line? (2026-11-17)
 
 Proposed by `tc1` (Matt Godbolt, `notes/blocks/tc1.md`). `shm` draws `tc1_x1` as NOT `ras_o0_sel1`
@@ -603,6 +634,8 @@ west to `tc1`'s gate is the counter bus line `r7_b0_q`, which has no driver in t
 Updated 2026-12-19 (from `rdp2` run 2, merged 1fa32041): `cnt_bus_c` (old name) has its driver: it is `r7_b0_q`, R7's bit 0, so
 `tc1_o4280` = NOT `r7_b0_q`, and `tc1_o2950` = NOT `r4_b0_q` (`cnt_bus_b` (old name), R4's bit 0). Both stay marked by this block's own items.
 
+**Settle by: trace.** J3 re-read in the clean shot (R12), the thin metal x 6968's other ends, the open join `tc1_x1_u`.
+
 ## AMB-021: a contact from pin D6's input line to the `d0_out_n` inverter? (2026-11-17)
 
 Proposed by `dbus` (Tom Seddon, the notes' Ambiguity 9). A possible contact between `d6_in`'s
@@ -620,6 +653,8 @@ two more readers side by side with chain 7's buried boxes (y 15975, 16130) and t
 no pit in the clean shot), the metal's west edge line is continuous through y 16480-16512 in both
 metal shots, and the structure matches the pass-overs at y 15958-91 and 16110-43. **Assumption
 (no contact) kept, now three readers.** Another look at these photos will not settle it.
+
+**Settle by: simulate.** A contact would tie pin D6's input to `d0_out_n`, so D6 and D0 would interfere when a register is read (R14-R17 on a BBC Micro).
 
 ## AMB-022: the gate `rcs_b1` on `rcs_u3425` (2026-11-17)  (resolved 2026-11-30, `eof` run 83: the foot drawn firm)
 
@@ -673,12 +708,16 @@ diffusion line; a metal contact would make c0's compared bit (`c4l0`) the compar
 **Assumed: buried** (measured; `notes/blocks/amr.md`). It corrects #14's lead of a "third
 connection" of c0's outer line.
 
+**Settle by: simulate.** A metal contact would make c0's compared bit `c4l0` the comparator's own output, which would show in the vertical sync width set by R3's upper bits.
+
 ## AMB-024: the wide NOR of `rcs_e4` across R1's west edge (2026-11-17)
 
 Proposed by `tl1` (dp111, `notes/blocks/tl1.md`). The diffusion of the wide NOR that drives
 `rcs_e4` crosses the west edge of rail R1 at x 2600, where an etch line sits on the rail's edge,
 so its continuity is not seen directly. **Drawn firm.** A break would cut the output contact off
 from the load. To settle: the spot in both chip-2 shots, or the load's other connections.
+
+**Settle by: trace.** The spot in both chip-2 shots; the load's other connections.
 
 ## AMB-025: the source of `tl1_w4678` (2026-11-17)
 
@@ -691,6 +730,8 @@ head, no ring in either metal shot; not drawn).
 Updated 2026-11-28 (`tla` run 10): thin metal W is drawn from its contact (2738,3027) to its pad
 (2697,6413) with no contact on the way: between y 3527 and y 4950 it is 13-15 px wide at every y in both
 metal shots, with no pad, side arm, ring or hole; so not at (2693,4688) either (AMB-033).
+
+**Settle by: simulate.** A pass transistor would make `rcs_e4`'s first input a latched value, which changes when the row counter steps.
 
 ## AMB-026: the load-plate ties of `tl1`'s two latches (2026-11-17)
 
@@ -764,12 +805,16 @@ C's two and latch B's `tl1_ua`); latch B's `tl1_ub` and the `tl5_inv` copy were 
 (`notes/blocks/lc2.md`, Ambiguity 18). `bc3`'s copy of `tl5_inv` is firm, read at its own place. **Left**: `bc2`'s copies, and
 those two of `lc2` (R35).
 
+**Settle by: trace.** The copies still undecided (`bc2`'s, and two of `lc2`'s), each read at its own place (R35).
+
 ## AMB-027: the two `?P` joins of `tc2`'s set/reset latch `tc2_sr` (2026-11-18)
 
 Proposed by `tc2` (dp111, `notes/blocks/tc2.md`). The latch at x 7760-8250, y 5960-6300 (reset
 `hsw_eq_r3`) is cross-coupled through two joins drawn `?P`, dark in every shot; the evidence is edge
 lines and the opening of the buried contact's rings. The latch rests on them (marked, not firm).
 `q_n`'s join to its pad poly is one of them. **Drawn `?P`.** Not resolvable in these photos.
+
+**Settle by: simulate.** Without the two joins `tc2_sr` is not a latch, and HSYNC would not be made as the chip makes it.
 
 ## AMB-028: `tc1_ns3`'s metal over `rax`'s five boxes, and `hsw_eq_r3` through `rax` (2026-11-18)
 
@@ -781,6 +826,8 @@ x 8021-8048, y +38..+61 per unit) is under metal in units 2-4 and flush under th
 and 1 (consistent, not proven); it decides the load's gate, not the equation. Also seen once: the
 box (8355-8385, 4835-4865) at the end of `sl_eq_r5_n`'s L, read as a buried contact onto diffusion at
 `cdp1`'s west edge.
+
+**Settle by: trace.** Queue row `rax` (continue).
 
 ## AMB-029: the feedback of the pair `rcs_n4200` / `rcs_bd3330` through one load tie (2026-11-18)  (resolved 2026-11-29, `tl2` run 6: the tie drawn firm)
 
@@ -908,6 +955,8 @@ views is re-read item R67. `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`) is firm; AMB
 `tla_w3417` reaches the wire from the far side of the die only through them, and E's stretch over the tie box of
 `rcs_b1`'s load plate is one of them.
 
+**Settle by: simulate.** A break in thin metal E would cut the select of the selector `tla_w3417`, which takes the VSW match: the vertical sync width would show it.
+
 ## AMB-033: is the middle cluster's thin metal x 4099-4111 one metal, without a contact on the way? (2026-11-18)  (resolved as read 2026-11-30, `eof` runs 82-83, with thin metal W)
 
 Proposed by `tl3` (Matt Godbolt run 5, Tom Seddon runs 8 and 10; `notes/blocks/tl3.md`, Ambiguities 1,
@@ -1008,6 +1057,8 @@ Drawn firm (`D 4672,3404:4706,3441`, `P 4660,3405:4694,3431`, `B 4672,3404:4703,
 seen: that the outline closing it on the west is the stub's end. No equation depended on it; `trace/tl4.txt` has no
 uncertain item left. Items (2) and (3) are as they were: neither drawn, neither looked at again.
 
+**Settle by: trace.** Items (2) and (3) have not been looked at again.
+
 ## AMB-035: `tc2_o5175` reaches the gates of `tl3_e3550` and `tl3_e3712` only through `r9m`'s stub join (2026-11-18)
 
 Proposed by `tl3` (Tom Seddon, run 7). The two gates are on the south end of `tla`'s lower piece of
@@ -1015,6 +1066,8 @@ track P (pad (4148,3592)). That piece is `tc2_o5175` (`r9m`'s line 3) only throu
 y 3376: 5-6 px of dark, taken there as an edge under continuous metal (AMB-013's stub). If the join
 is wrong the two gates are on an unnamed track piece with no driver. Rests on it: `tl3_e3550` =
 NOR(`rcs_mu`, `tc2_o5175`), `tl3_e3712` = NOT `tc2_o5175`, and so `rcs_mn3852`'s first input.
+
+**Settle by: simulate.** With the stub join wrong, two gates of the step logic would have no driver, and the row counter's step would show it.
 
 ## AMB-036: `rdp3`'s contact (13736,12826) on R4's match path (2026-11-19)
 
@@ -1024,6 +1077,8 @@ stripped shot; but the clean shot shows a mottled red centre and no green hole (
 has the usual hole). Tracer and reviewer both read a contact. **Drawn as a contact (as `rdp3` drew
 it).** If it is not one, R4's match (`rc_eq_r4`) does not reach `bd1`'s latch and inverter A.
 
+**Settle by: simulate.** Without the contact R4's match would not reach `bd1`'s latch and inverter, so the vertical total would be wrong.
+
 ## AMB-037: `rst_ck`'s staircase over other nets without contact (2026-11-19)
 
 Proposed from `eof` run 2 (`notes/blocks/eof.md`, Ambiguities 5-7) and `lc2` (its Ambiguity 3). The
@@ -1032,6 +1087,8 @@ nets' poly at four places, and `lc2`'s metal x 6422-6440 lies 64 px along latch 
 (6431, 8117-8181); none is drawn as a contact (trap 13; read from text maps by two packages). A contact
 at the first would join `rst_ck` to latch D's output `lc1_w7040`; the one in `lc2` would join it to
 latch C's data `tl3_w3982`. The join to line S also rests on `trunks`' reading of that line (R4).
+
+**Settle by: trace.** Re-read item R4 (`trunks`' line S and the staircase); a contact would join `rst_ck` to a driven net.
 
 ## AMB-038: the box at (7535-7580, 13903-13940) under `bc1_ld_a`'s metal (2026-11-19)  (resolved 2026-11-20, `cdp4` run 2: reading (a); closed 2026-12-19, `busl` run 20)
 
@@ -1118,6 +1175,8 @@ shot, no pitted box in the chip-2 stripped shot, and the patch is wider than the
 same row the pad (6513,7889), a real contact, shows no green hole in the clean shot either (the row's
 colours there are abnormal from x 6500 to 6840), so the clean shot decides nothing on this row.
 
+**Settle by: simulate.** A contact would short the reset copy `rst_a` to latch C's data `tl3_w3982`.
+
 ## AMB-042: the ripple counter's clock on `rst_c`'s poly, x 6466-6478, y 8945-9227 (2026-11-19)  (resolved 2026-11-20, from `eof` runs 15-18: reading (a))
 
 Proposed by `eof` (Tom Seddon, run 13; its Ambiguities 43-45). Piece `ck5`'s metal (the clock of the
@@ -1155,6 +1214,8 @@ the ripple counter's clock `lc3_w9947`. **2026-11-20, later** (`eof` run 23): th
 colour without a control band, and a like band elsewhere read both ways from single rows (trap 38): the
 colour evidence is to be measured again with a control (Re-read item R49). What would settle it: that
 measurement, or a sharper stripped shot of (8740-8780, 15185-15250).
+
+**Settle by: trace.** The measurement with a control band (R49); failing that, a sharper stripped shot of (8740-8780, 15185-15250).
 
 ## AMB-044: `rsel12_buf`'s track over the poly row y 13375, at (6452,13372-13389) (2026-11-20)  (resolved 2026-12-19 as reading (a), as AMB-039 was: both nets have drivers)
 
@@ -1266,6 +1327,8 @@ equations: that `cdp2_b_hl` is a gate at all (NOT(OR over s3..s7 of (`cdp2_b_s#_
 and that `cdp2_w7272` = NOT(`cdp2_b_hl` AND `cdp2_b_s7_x`). **Adopted: tied** (the tracer's reading; a depletion load's gate
 is normally tied to its output node). What would settle it: the box at 6x in all four shots.
 
+**Settle by: trace.** The box at 6x in all four shots; failing that, simulate (two equations of the comparator rest on it).
+
 ## AMB-049: the neck between the tracks x 8013 and x 8056 (2026-11-21)
 
 Proposed by `eof` (Tom Seddon, run 29, piece `in207`; the block's Ambiguity 102). x 8025-8050, y 16609-16619.
@@ -1279,6 +1342,8 @@ by an `@alias` line until the refresh of 2026-12-10. Rests on it: which decode l
 Would settle it: a sharper metal shot, or the logic (each of `bc1`'s decode lines reaching one gate of
 this group). Looked at by the coordinator at 6x in both metal shots (`cache/scratch/refresh/h9_neck.png`):
 the reading is as described; it does not decide it.
+
+**Settle by: simulate.** The neck decides which of `bc1`'s decode lines selects DISPTMG's delayed term, which each setting of R8's DISPTMG skew bits shows.
 
 ## AMB-050: the two ties of each unit of `bc1`'s west gate column (2026-11-21)
 
@@ -1310,6 +1375,8 @@ Updated 2026-12-19 (from `bc1` run 2): a fourth stretch of `bc1_dec00_n`'s thin 
 contact (the metal is not widened; X's box at y 15467 under the same metal is the same picture). With a break, `eof`'s NOR `u6`
 would lose its second gate; with a contact, the decode line would be shorted to U's output. Would settle it: another die.
 
+**Settle by: simulate.** Without the ties the four units under `bc1`'s west rail are not gates, and the line into the memory address counter's fourteen rows would not be made.
+
 ## AMB-051: the devices of `cap18`'s build (2026-11-21)
 
 From `eof` runs 37-38 (Tom Seddon; the block's Ambiguities 116, 144, 150). Four devices of one build:
@@ -1327,6 +1394,8 @@ Updated 2026-12-19: ten devices of this build are drawn now. Beside the four abo
 `clk_n` (14284,18645), the only one on an input buffer). None has a visible contact from island to gate. `eof_w16040` has a
 driver (NOT `ck_out`), as every net that carries one does, which speaks for (a).
 
+**Settle by: harmless.** A capacitor or an extra depletion load: every net with such a device has a driver with its own load, so the logic is the same.
+
 ## AMB-052: the arm of the track x 4780 onto the pad (4736,14155) (2026-11-21)
 
 From `eof` run 38 (Tom Seddon; the block's Ambiguity 147). 6-8 px between the pad's metal frame and the arm
@@ -1335,6 +1404,8 @@ edge under it (the bar is as narrow as a row's edge bar, the frame is bright on 
 would otherwise end on nothing). Drawn as plain metal. Rests on it: the join of `eof_w15998`'s track from the
 south to the seven northern rows of the left array (s0-s6); without it those rows' line has no driver. Would
 settle it: a sharper metal shot, or the north track's other end (it is a free end pad (4736,11292)).
+
+**Settle by: simulate.** Without the arm the reload latches of rows s0-s6 (address bits 0-6) would have no enable.
 
 ## AMB-053: the strap's north end on the VSS-tied poly band, left array rows s0-s13 (2026-11-21)  (resolved 2026-12-17 as reading A: the box north of the gate is the reload latch's input, `larr`)
 
@@ -1368,6 +1439,8 @@ Updated 2026-12-19 (from `larr` runs 6 and 10): `larr`'s H3 is poly in every ope
 under every metal (`tools/larr_h3.py`), and line H's box under rail E is a buried contact (firm), so the last sentence's
 condition is met. The band's own join to the column, this entry's question, stands as adopted.
 
+**Settle by: simulate.** Without the join line H would have no driver in eleven rows, so those MA outputs would not follow the counter.
+
 ## AMB-055: the greenish box under rail G beside each load's buried contact (2026-11-21)  (resolved 2026-11-21, `eof` run 46: reading (a); the nodes are logic outputs)
 
 From `eof` run 45 (Tom Seddon; the block's Ambiguity 185). Under rail G east of each buried contact of the two
@@ -1397,6 +1470,8 @@ Updated 2026-11-27 by `bd2` (run 3, Matt Godbolt): the far end is traced. `dbus_
 (`bd2_e_n` = NOT `e_b`) is firm at the gate, a NOR as this entry's "would settle it" asks: support for one metal
 passing over the boxes. The four `?M` stay as drawn, and they are now the only thing between the enable's traced
 driver and the eight latches.
+
+**Settle by: simulate.** A break would leave the eight data input latches without their enable, so register writes would fail.
 
 ## AMB-057: is the bottom bus line y 17860-17873 the east arm of `eof_w16040`'s pad (8643,17865)? (2026-11-21)  (resolved 2026-12-09, `eof` run 128: reading B, drawn plain metal)
 
@@ -1450,6 +1525,8 @@ contacts 95 px north and 80 px south have the ring and the specks; a contact is 
 both chips. A contact would put the node on `vss`: no gate, and `rst_lat`'s transistor between two grounded
 diffusions; the node also has a load and an exit of its own, which a grounded diffusion would not. Rests on it:
 `bc2_w14955` = NOR(`rst_lat`, `ck_out`). Would settle it: nothing more in these photos.
+
+**Settle by: simulate.** A contact would put `bc2_w14955`'s node on `vss`, so the NOR could never go high.
 
 ## AMB-060: the thin metal x 10477-10491 beside `bc2`'s VSS rail column: one metal or two? (2026-11-23; restated 2026-11-24, `eof` run 70)  (reading adopted 2026-11-30, `eof` run 79: one metal, drawn `?M`; the wrong far reading was `lc2`'s contact (5622,8910))  (resolved as read 2026-12-01, `eof` run 84: the six stretches drawn `M`)
 
@@ -1573,6 +1650,8 @@ assumption: (a), drawn so, no `?`.** Either way the three static equations hold 
 `h_eq_r1_n` = NOT `h_eq_r1`, `cdp4_w10808` = NOT `eof_w15955`); (b) would add a transistor per unit. Would
 settle it: a sharper shot; the three copies agree, which only says it is layout.
 
+**Settle by: harmless.** The three equations hold under either reading; (b) would add one transistor per unit.
+
 ## AMB-062: what holds `ck_b` low? (2026-11-25)  (resolved 2026-11-29, `eof` run 73: nothing does)
 
 From `eof` run 71 (richtw1's session; the block's Ambiguity 226, local items 224, 225, 227; review round 85).
@@ -1645,6 +1724,8 @@ same case as AMB-056 (trap 27). **Adopted: one metal passing over the boxes**, d
 `rsel2` goes from firm to "depends" (976 -> 975 firm of 1,434 at that commit); the equation itself is unchanged.
 Would settle it: a sharper metal shot; nothing else on the column joins the boxes (R41).
 
+**Settle by: simulate.** A break would cut `rsel2` from `rsel2_n` and the write strobe gate column: writes to R2 would show it.
+
 ## AMB-064: the ties of the latch on `bc2`'s W rail (2026-11-27)
 
 From `bc2` runs 7-9 (Matt Godbolt; the block's Ambiguities 12, 14, 15, 16; review rounds 10-15). Three gates under
@@ -1661,6 +1742,8 @@ metal x 9552 ("probably a tie, not provable"; without it the node has a pull-up 
 drawn** (each tie where the build puts it; nothing measured contradicts it). Would settle it: the latch's place in
 the chip once its inputs are identified (`eof_w16040`, `lc2_w8907`, `bc2_p15520`, `eof_w16560`), or a sharper shot.
 
+**Settle by: simulate.** The latch on the six-input NOR feeds CUDISP's pipeline; the cursor's timing on a real chip would show a wrong tie.
+
 ## AMB-065: `bc2_e15343`'s thin metal x 9552 over boxes and edges, `bc2` to `bc4` (2026-11-27)
 
 From `bc2` run 11 (the block's Ambiguity 17: four `?M`) and `bc4` run 2 (its Ambiguity 1: six `?M`; Matt Godbolt).
@@ -1673,6 +1756,8 @@ read the boxes at (9558,15860), (9552,16007) and (9551,17180) as pass-overs, not
 2026-11-27). Would settle it: the line's load, which is not found yet (its pad's poly north end (9526-9540,
 17466-17482)).
 
+**Settle by: simulate.** `bc2_e15343` is the cursor skew decode for R8 bits 7,6 = 0,0: a break would show in that setting.
+
 ## AMB-066: the tie of `bc4_e17127`'s load (2026-11-27)
 
 From `bc4` run 4 (Matt Godbolt; the block's Ambiguity 2; review round 5). `bc4_e17127` = NOR(`bc4_m17062`,
@@ -1681,6 +1766,8 @@ framed box (`?D 9766,17160:9790,17190`, `?P 9745,17174:9790,17189`, `?B 9762,171
 image of the west unit's tie belongs; nothing measured contradicts it (the reviewer: "a buried contact, nothing
 against it"); its inside is not read. Without it the load's gate has no connection. **Adopted: tied, as drawn.**
 Would settle it: a sharper shot.
+
+**Settle by: simulate.** `bc4_e17127` is one of the three NORs before `cudisp_drv_in`; without the tie the cursor skew settings would show it.
 
 ## AMB-067: `bd2`'s address strobe latch rests on three ties and a pass-over (2026-11-28)
 
@@ -1705,6 +1792,8 @@ reads); it proposed an entry for that reading, not believed. Run 5 (a5ae9e1) fou
 on into the pad (16274,15873) across 26 px of field (x 16226-16252) and withdrew the join (R57, R58); that question
 was answered within the same group of handoffs and is not entered separately.
 
+**Settle by: simulate.** The address register's load strobe: writes through the address register on a real chip would show a wrong reading.
+
 ## AMB-068: the hold device of the latch on R0's match (2026-11-28)
 
 From `bd1` run 5 (Tom Seddon; the block's run-5 Ambiguity 1; review rounds 3-4). The latch on R0's match (x 13740-14055,
@@ -1724,6 +1813,8 @@ without the uncertain items the NOR reads NOR(`bd1_q3`, `rst_a`)), an item of th
 does not enter the equations. That tie now also marks the horizontal counter's clear: `ck_g6` = NOT `rst_lat` =
 `rst_a_n` buffered, on line L3 of `hc`'s eight rows (the wire from `rst_a_n` to L3's foot is firm).
 
+**Settle by: new evidence.** The same question as AMB-002 for this latch's hold device: whether it holds while `ck_out` is low cannot be seen by a program at the chip's clock rate.
+
 ## AMB-069: `tl1_w5978`'s thin metal over the tie of `clk_tl`'s load (2026-11-29)
 
 From `tl1` run 6 (Tom Seddon; the block's Ambiguities, "Run 6"; review round 6, no findings), with run 7. The thin metal
@@ -1737,6 +1828,8 @@ it is the only uncertain item between `rst_ma` = NOT `rst_n` and the clear of `t
 `tl1_w6022` = NOT(`rst_ma` OR `ck_out` AND `tl1_w5706` OR `tl1_w5841`) is marked by it alone (the fourteen MA
 stages are firm on the net's other side). Would settle it: a third chip's metal shot; the simulation (does the latch
 clear in reset).
+
+**Settle by: simulate.** Does `tl1`'s latch that gates R5's match clear in reset; on a BBC Micro only if the test can reset the CRTC, otherwise from the datasheet.
 
 ## AMB-070: the south end of the MA force line (2026-11-29)
 
@@ -1753,6 +1846,8 @@ too; and a contact would tie the reset copy's wide inverter to MA13's latch outp
 outside reset. **Adopted: a stub with no contact**, as drawn. The line's last 30 px (y 18702-18731) are not seen to be
 one metal with the rest. If it were a contact, the join at stake is `rst_ma` with copy m13's output
 (`trace/mal.txt`). Would settle it: a third die.
+
+**Settle by: simulate.** A contact would hold MA13's driver input low outside reset.
 
 ## AMB-071: line B (`ck_b`) across gate g6 of the clock block (2026-11-29)  (resolved 2026-11-29, `eof` run 73: reading (a))
 
@@ -1837,6 +1932,8 @@ nets, no device). It changes no equation. For the simulation (M5, M7) the two no
 (compare the plain diffusion on the input of the clock gate g5, `eof` run 72, piece `cap5`). Would settle it: nothing in these photos beyond what
 was read; what `wl_h0` is (its driver is not drawn) would say whether a delay is wanted there.
 
+**Settle by: harmless.** As capacitors the diffusions change no equation; the simulation marks the two nodes slow.
+
 ## AMB-074: the tie of load 2 in the counter bit cell (`_q_n`), all 28 copies (2026-12-01)
 
 From `mra` run 6 (an agent-invoked run on Claude Fable 5.2; `notes/blocks/mra.md`, "Run 6", F5; review round 3). At
@@ -1855,6 +1952,8 @@ photos at hand cannot settle it; the `?B` is now `?B 12306,10279:12324,10300`, o
 to its outline: channel from x 12326). A lead from the run's reviewer, which proves nothing: at `ur`'s `sl0`, under the foot of
 `ur`'s VCC rail, the notch's centre reads as field under metal (dim pink) in the clean shot, which speaks for reading (b),
 the stub's end on the g1 box's ring. Would settle it, now: a sharper stripped shot only.
+
+**Settle by: harmless.** Both readings put the load's gate on `_q_n`: the net is the same.
 
 ## AMB-075: `tc2_sr_s`, the HSYNC latch's set line: the output of R10's bit 6, or the R2 match (2026-12-07)  (resolved 2026-12-17, `cdp2`: the R2 match; marked by two `?M`)
 
@@ -1888,3 +1987,5 @@ From `bc2` run 13 (Matt Godbolt; the block's Ambiguity 10; piece `cap16b`). A la
 transistor lies beside the box of `eof_w16674` (9254-9299, 16908-16953). **Read as joined, drawn `?D`**: then it only
 loads the node (capacitance), as the rectangles on `rw_b`, `rs_b` and `cs_b` do. Other reading: a separate diffusion
 with no use. No equation rests on it. Would settle it: a sharper shot of the 4 px between the two.
+
+**Settle by: harmless.** No equation rests on it.
