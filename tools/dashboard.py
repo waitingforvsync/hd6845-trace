@@ -196,12 +196,17 @@ def read_handoffs():
 
 
 def status_kind(s):
-    s = s.strip().lower()
+    s = s.replace('*', '').strip().lower()      # a status may be bold: **done** 2026-12-19
     if s.startswith(('done', 'checked')):
         return 'done'
     if s.startswith(('not traced', 'not done', 'queued')) or not s:
         return 'todo'
     return 'partial'
+
+
+def queue_kind(what):
+    """The Queue table has no Status column: a finished row's text begins with "done" (as in tools/progress.py)."""
+    return 'done' if re.match(r'\W*done\b', what, re.I) else 'partial'
 
 
 def read_master():
@@ -226,7 +231,8 @@ def read_master():
         if m:
             prefixes = ['%s%d' % (m.group(1), k) for k in range(int(m.group(2)), int(m.group(3)) + 1)]
         rows.append(dict(label=get('prefix'), prefixes=prefixes, region=get('region'), what=get('what'),
-                         status=status, kind=status_kind(status), section=section))
+                         status=status, kind=status_kind(status) if 'status' in cols else queue_kind(get('what')),
+                         section=section))
     return rows
 
 
@@ -262,7 +268,7 @@ def read_reread(master):
             continue
         cells = [c.strip() for c in line.strip().strip('|').split('|')]
         block, region, what, status = cells[1], cells[2], cells[3], cells[-1]
-        st = status.lower()
+        st = status.replace('*', '').strip().lower()
         state = 'done' if st.startswith(('done', '~~')) else 'standing' if st.startswith('standing') else 'open'
         r = regions(region)
         if not r:
@@ -687,7 +693,7 @@ def index_page(d, state, page_of):
                          % (label, tag('done'), inline(short(r['what'], 150)), whos(h),
                             '; %s to %s; %d transistors' % (h['first'], h['last'], nt) if h else '', cost)))
         else:
-            left = r['status'] if s == 'partial' else r['what']
+            left = (r['status'] if s == 'partial' else '') or r['what']
             todo.append('<div class="item"><div class="h">%s %s</div><div class="dim">%s</div>%s</div>'
                         % (label, tag(s), inline(short(left, 260)),
                            '<div class="mut">so far by %s; %d transistors%s</div>' % (whos(h), nt, cost) if h else ''))
