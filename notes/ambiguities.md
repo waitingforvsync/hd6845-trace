@@ -6,7 +6,8 @@ any) and what would settle it. Status is open, assumed or resolved.
 Every open or assumed entry ends with one line **Settle by: LABEL.**, followed by a sentence saying why (added
 2026-12-20; the dashboard counts the labels):
 
-- **trace**: more tracing, or a re-read of the photographs we have, can settle it.
+- **trace**: more tracing, or a re-read of the photographs we have, can settle it. Every such entry names a
+  Re-read item or an open Queue row that covers it, so that `/trace6845` reaches it.
 - **simulate**: the readings make the chip behave differently in a way a program can observe. Simulate each
   reading and compare with the real chip: a test program on a real BBC Micro is the best reference, the
   datasheet, the CPC document and beebjit otherwise.
@@ -333,7 +334,7 @@ of S1 would be one net and the device a diode from `ras_o0_alt2` to `ras_o0`. Se
 tracing `ras_o0_sel2` north and `ras_o0_alt2` north-west: if they turn out to be one net
 anyway, the question is moot.
 
-**Settle by: trace.** Follow `ras_o0_sel2` north and `ras_o0_alt2` north-west; if they are one net the question is moot.
+**Settle by: trace.** Follow `ras_o0_sel2` north and `ras_o0_alt2` north-west; if they are one net the question is moot. Re-read item R83.
 
 ## AMB-011: the units east of the row address selector are taken to be inverters (2026-11-16)
 
@@ -507,7 +508,7 @@ an arm of open diffusion reaching west from the node to where a poly ends; the c
 itself is not resolved (`?B`). **Adopted.** `tools/unsure.py` lists the first (two
 labels); the second has one label and is not seen by it.
 
-**Settle by: trace.** The rest of stretch A (Queue row `tcw` (continue)); if the logic does not decide it, simulate.
+**Settle by: trace.** The rest of stretch A (Queue row `tcw` (continue)); if the logic does not decide it, simulate. Re-read item R84.
 
 ## AMB-017: what drives `rst_cnt`, the counters' `_m`/`_mb` transfer gate line (2026-11-17)  (resolved 2026-11-30, `eof` run 81: the reset, buffered)
 
@@ -607,7 +608,7 @@ bus names are aliases, not renamed.
 
 Updated 2026-12-20 (the coordinator, from `tools/unsure.py`): the five `?M` stretches stand and have not been re-read, but no join of named nets rests on them any more (`tools/unsure.py --names '^db_b[0-4]$'`: none joined only through uncertain items): the data bus reaches R10's and R11's cells from the south (`cdp2`, `cdp3`, 2026-12-17). What reading 3 would still change is the five lines' stretch north of the bar.
 
-**Settle by: trace.** Row E's cell. No join of named nets rests on the five `?M` any more.
+**Settle by: trace.** Row E's cell. No join of named nets rests on the five `?M` any more. Re-read item R85.
 
 ## AMB-020: is the inverter `tc1_o4280` on the `tc1_x1` line? (2026-11-17)
 
@@ -646,7 +647,7 @@ west to `tc1`'s gate is the counter bus line `r7_b0_q`, which has no driver in t
 Updated 2026-12-19 (from `rdp2` run 2, merged 1fa32041): `cnt_bus_c` (old name) has its driver: it is `r7_b0_q`, R7's bit 0, so
 `tc1_o4280` = NOT `r7_b0_q`, and `tc1_o2950` = NOT `r4_b0_q` (`cnt_bus_b` (old name), R4's bit 0). Both stay marked by this block's own items.
 
-**Settle by: trace.** J3 re-read in the clean shot (R12), the thin metal x 6968's other ends, the open join `tc1_x1_u`.
+**Settle by: trace.** J3 re-read in the clean shot (R12), the thin metal x 6968's other ends, the open join `tc1_x1_u`. Re-read item R86.
 
 ## AMB-021: a contact from pin D6's input line to the `d0_out_n` inverter? (2026-11-17)
 
@@ -729,7 +730,7 @@ Proposed by `tl1` (dp111, `notes/blocks/tl1.md`). The diffusion of the wide NOR 
 so its continuity is not seen directly. **Drawn firm.** A break would cut the output contact off
 from the load. To settle: the spot in both chip-2 shots, or the load's other connections.
 
-**Settle by: trace.** The spot in both chip-2 shots; the load's other connections.
+**Settle by: trace.** The spot in both chip-2 shots; the load's other connections. Re-read item R87.
 
 ## AMB-025: the source of `tl1_w4678` (2026-11-17)
 
@@ -817,7 +818,7 @@ C's two and latch B's `tl1_ua`); latch B's `tl1_ub` and the `tl5_inv` copy were 
 (`notes/blocks/lc2.md`, Ambiguity 18). `bc3`'s copy of `tl5_inv` is firm, read at its own place. **Left**: `bc2`'s copies, and
 those two of `lc2` (R35).
 
-**Settle by: trace.** The copies still undecided (`bc2`'s, and two of `lc2`'s), each read at its own place (R35).
+**Settle by: trace.** The copies still undecided (`bc2`'s, and two of `lc2`'s), each read at its own place (R35). Re-read item R35.
 
 ## AMB-027: the two `?P` joins of `tc2`'s set/reset latch `tc2_sr` (2026-11-18)
 
@@ -839,7 +840,7 @@ and 1 (consistent, not proven); it decides the load's gate, not the equation. Al
 box (8355-8385, 4835-4865) at the end of `sl_eq_r5_n`'s L, read as a buried contact onto diffusion at
 `cdp1`'s west edge.
 
-**Settle by: trace.** Queue row `rax` (continue).
+**Settle by: trace.** Queue row `rax` (continue). Re-read item R88.
 
 ## AMB-029: the feedback of the pair `rcs_n4200` / `rcs_bd3330` through one load tie (2026-11-18)  (resolved 2026-11-29, `tl2` run 6: the tie drawn firm)
 
@@ -1069,7 +1070,7 @@ Drawn firm (`D 4672,3404:4706,3441`, `P 4660,3405:4694,3431`, `B 4672,3404:4703,
 seen: that the outline closing it on the west is the stub's end. No equation depended on it; `trace/tl4.txt` has no
 uncertain item left. Items (2) and (3) are as they were: neither drawn, neither looked at again.
 
-**Settle by: trace.** Items (2) and (3) have not been looked at again.
+**Settle by: trace.** Items (2) and (3) have not been looked at again. Re-read item R89.
 
 ## AMB-035: `tc2_o5175` reaches the gates of `tl3_e3550` and `tl3_e3712` only through `r9m`'s stub join (2026-11-18)
 
@@ -1100,7 +1101,7 @@ nets' poly at four places, and `lc2`'s metal x 6422-6440 lies 64 px along latch 
 at the first would join `rst_ck` to latch D's output `lc1_w7040`; the one in `lc2` would join it to
 latch C's data `tl3_w3982`. The join to line S also rests on `trunks`' reading of that line (R4).
 
-**Settle by: trace.** Re-read item R4 (`trunks`' line S and the staircase); a contact would join `rst_ck` to a driven net.
+**Settle by: trace.** Re-read item R4 (`trunks`' line S and the staircase); a contact would join `rst_ck` to a driven net. Re-read item R91.
 
 ## AMB-038: the box at (7535-7580, 13903-13940) under `bc1_ld_a`'s metal (2026-11-19)  (resolved 2026-11-20, `cdp4` run 2: reading (a); closed 2026-12-19, `busl` run 20)
 
@@ -1339,7 +1340,7 @@ equations: that `cdp2_b_hl` is a gate at all (NOT(OR over s3..s7 of (`cdp2_b_s#_
 and that `cdp2_w7272` = NOT(`cdp2_b_hl` AND `cdp2_b_s7_x`). **Adopted: tied** (the tracer's reading; a depletion load's gate
 is normally tied to its output node). What would settle it: the box at 6x in all four shots.
 
-**Settle by: trace.** The box at 6x in all four shots; failing that, simulate (two equations of the comparator rest on it).
+**Settle by: trace.** The box at 6x in all four shots; failing that, simulate (two equations of the comparator rest on it). Re-read item R90.
 
 ## AMB-049: the neck between the tracks x 8013 and x 8056 (2026-11-21)
 

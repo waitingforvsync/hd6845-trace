@@ -1,12 +1,17 @@
 
 
-## 2026-12-20 22:56 UTC  Rules: wrong Settle by labels; failed simulation checks reopen tracing
+## 2026-12-20 23:03 UTC  Trace ambiguities on the Re-read list; /trace6845 falls back to it, then says when nothing is left
 
-Agreed with the user. (1) When an ambiguity's **Settle by** label turns out wrong: whoever finds it changes
-the label with a dated reason and a journal line (a tracer through their handoff). A **simulate** entry a BBC
-Micro program cannot test becomes **harmless** if the simulated readings differ at no pin, **new evidence** if
-they differ only under conditions a BBC Micro cannot produce, and a Re-read item if neither reading matches
-the real chip (`notes/ambiguities.md`, header). (2) A failed simulation check that no open ambiguity's switch
-explains puts the failing signal's region on the Re-read list, re-traced by `/trace6845`; the list is still
-worked off before M5 starts, but M5 adds to it (`PLAN.md` M5; `CLAUDE.md`, Re-read rule;
-`notes/work-packages.md`, Re-read list intro).
+At the user's request (Tom Seddon's session, Claude Opus 5.5). Of the 14 ambiguities labelled **Settle by:
+trace**, ten were reachable by no package `/trace6845` would take: five lay in packages marked done (AMB-019,
+020, 026, 028's `tc2` part, 048), and the rest in no Queue row or Re-read item (AMB-010, 016, 024, 034, 037).
+Re-read items R83-R91 now cover AMB-010, 016, 019, 020, 024, 028, 034, 048 and 037; AMB-026 is added to R35,
+which already covered it. Each of those entries' Settle by line names its item. The register's header says
+every trace entry names one. The page now shows 77 of 91 re-read items open.
+
+`/trace6845` step 2: when no Queue row is left to take, it takes the first open, unclaimed Re-read item,
+claims the prefix of the block it names and works it as a `(continue)` run (precedent: `trunks` for R4, `regs`
+for R52 and R72); before this it only ever took Queue rows. When there is nothing left at all it claims
+nothing and reports "Nothing left to trace ... Ready for simulation (M5)", or "Nothing free right now" when
+the rest is only held by others' claims, and names any open trace ambiguity without an item. `PLAN.md` M5 says
+that report is when M5 starts.

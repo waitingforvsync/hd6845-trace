@@ -111,6 +111,22 @@ passed as the skill's arguments by whoever started you), take that; if not, the 
   notes are then older than what other packages drew in the region): that survey is the run's
   first piece, and it rewrites the notes' Not done.
 
+**When no Queue row is left to take** (every row done, closed or claimed), take a **Re-read item**
+instead (`notes/work-packages.md`, "Re-read list"; added 2026-12-20): the first whose status is
+open (not done, struck out or standing) and whose region overlaps no claim. Claim the prefix of
+the block it names (the first one in its Block column not yet listed as done in its status, for
+an item that covers many blocks) with `--what "R<n>: ..."`, and work it as a `(continue)` run of
+that package: the item's "What to re-read" is your Not done, and its status line is what your
+handoff proposes for it. Precedent: `trunks` for R4, `regs` for R52 and R72.
+
+**When nothing is left at all** (no Queue row and no open Re-read item free), stop, having
+claimed nothing, and make this your report, in these words or close to them: "Nothing left to
+trace: the Queue has no row to take and the Re-read list no open item. Ready for simulation (M5)."
+If something is only held by others' claims, say "Nothing free right now", list the claims, and
+do not say ready. Either way, if `notes/ambiguities.md` still has an open entry labelled
+**Settle by: trace**, name it: every such entry should have a Re-read item, so the coordinator
+must add the missing one (`PLAN.md`, M5).
+
 Say which package you chose and why, in one line, and go on. Do not ask. Then:
 
 ```
