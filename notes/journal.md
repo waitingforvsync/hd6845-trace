@@ -6669,3 +6669,30 @@ The four rows as they stood at 606a0e43, for reference:
 | `bd2` (rest) | 16370-16800 x 15400-16450 | the loads of the gate group right of the bundle, where `wr_data_e_n` goes, the gate band `bd2_x`, the right-hand column | not traced; observations of 2026-11-16 at the end of `notes/blocks/bd2.md`. **Decides what closes the write strobe when E falls** (jsbeeb issue 1866) From `dbus` (2026-11-17): the five `d#_out_n` polys (# = 1-5) and `rd_b0`'s metal arrive from the east at x 16817-16950, y 15826, 15954, 16085, 16214, 16344 and (16950,16712): their drivers are expected in the right-hand column; a second staircase of pads at about (16862,15990), (16905,16125), (16950,16255) not looked at; `d4_c`'s pad (16946,14345) and `d5_b`'s pad (16898,14757) with their capacitor rectangles lie on the boundary. From `dlat` (2026-11-17): `dbus_le` does not end at (16772,15800); it runs on south along x 16774 (seen to y 16104) over the west ends of `d5_out_n`, `d4_out_n`, `d3_out_n` (buried contacts onto diffusions leaving west: those lines' drivers' outputs); the enable's driver is further south. **Done 2026-11-28** (`bd2` runs 4, 5 and 11, Tom Seddon, with `dlat` and `cdp4`): the gate group's loads, `wr_data_e_n` (the true side of the address strobe's latch), `bd2_x` (that node's own load poly), the right-hand column (`cdp4`'s data output inverters, `dlat`'s latches, `d7_c`'s capacitor and two spare rectangles). See the Queue row `bd1`-`bd3`. |
 | `bd1` | 13000-14100 x 14700-17100 | strobe channel of 18 vertical tracks plus one gate column at x 13700-14080 | partial (runs 1, 2; about 36 transistors of its own): strobes R0-R7 to the north edge; driver of line X and two big inverters of it; in the gate column y 15385-15850 an inverter and a latch gated by NOT X (upper half complete, lower half's load and the feedback link not traced). Left: gate column y 15850-16125 and 16280-16900 (everything ck_out feeds), tracks k7 and k8 (which carry the R0 and R1 match lines from rdp3) beyond their first jog; expect about 5 images per gate at 4-6x From `eof` run 7 (2026-11-19): the lower half's load and the feedback link are traced (`eof`, piece `r4lat`; tie uncertain): the latch is complete, `bd1_q` is `bd1_n2`; the gate column's untraced parts are y 15850-16125 and 16280-16900. "The features of the two chips do not line up within 10 px" east of the ground rail was the clean shot inverted (R42, trap 28) From `eof` run 8 (2026-11-19): the "pull-down of `bd1_k` (old name)" is N2's third pull-down and `bd1_k` is the latch's output `bd1_n2`: `bd1_n2` = NOT((`bd1_an` AND `rst_lat`) OR `bd1_n1` OR `rst_a`); `rst_a`'s metal x 13630 has a contact `bd1` does not draw, at (13627,16626), with a poly east along y 16622 into the untraced part of the gate column; the dense group y 15880-16125 is not on the latch's path From `eof` run 14 and `busl` run 7 (2026-11-19): the latch's output `bd1_n2` is drawn to its one load, the inverter that makes `rcs_e3` (`tl4`); line X is the reset copy `rst_a` Runs 3-6 (2026-11-27/28): the gate column y 15100-16815 is done (Queue row `bd1`-`bd3`); line X (`rst_a_n`) = NOR(`rst_a`, `h_eq_r0_q_n`), so its three inverses are not reset copies (R59). |
 | `bd2` | 15850-17000 x 14700-17100 | bus control logic right of the select gates | partial (runs 1, 2): the common strobe is the output of a D latch open while E is high, set by NOR(rw_d, NOT rs_d (believed), cs_d); the address register load strobe is gated by E AND NOR(rw_d, rs_d, cs_d) OR an unknown x. bd3's 'NOT e_b' reading refuted by measurement. Left: source of x, three loads, the column below y 16680, the right-hand column Runs 3-11 (2026-11-27/28): done as far as the photos allow (Queue row `bd1`-`bd3`); the address register load strobe is a latch of `wr_addr_sel` open while E is high (AMB-067); x is `wr_data_e_n`. |
+
+## 2026-12-20 22:09 UTC  Ambiguity register: 11 entries marked resolved (56 -> 45 open)
+
+Run by Tom Seddon's session (Claude Opus 5.5; coordination, no tracing), at the user's request; richtw1 told.
+The dashboard showed 56 of 76 ambiguities open. It counts an entry as resolved only when its heading says
+"(resolved". Every open entry was read against its own text, the block notes, the trace files and the
+extraction (`cache/scratch/refresh/eq_after.txt`, `tools/unsure.py`). 11 are marked resolved, each with a
+dated line saying how; the page should now show 45 of 76 (44 open, 1 assumed).
+
+- Resolved in their own text, headings not updated: AMB-038, AMB-039, AMB-042 (2026-11-20), AMB-055
+  (2026-11-21, `eof` run 46), AMB-058 (2026-11-24, as far as the photos go; its remainder is AMB-061, open).
+- Resolved as read, as AMB-033 was (the adopted reading no longer rests on an uncertain item; what the photos
+  cannot exclude stays written in the entry): AMB-060 and AMB-072 (`eof` runs 84-85, 2026-12-01).
+- Settled by later tracing: AMB-057 (`eof` run 128 drew the stretch plain, 2026-12-09); AMB-053 (its "would
+  settle it" met by `larr`'s reload latch, 2026-12-17); AMB-045 (the row y 8863 is `cur_eq_q_n`, driven,
+  2026-12-17) and AMB-044 (the row is `mac6`, driven), both as AMB-039 was: a contact would join two driven
+  nets.
+- Updated, still open: AMB-019 (the five `?M` stand, not re-read; no join of named nets rests on them any
+  more).
+- Kept open on purpose: the photo-limit entries with `?` items still drawn (AMB-049's neck and AMB-056's four
+  `?M` among them, though logic now supports their readings), AMB-051 (the capacitor reading, which the found
+  driver of `eof_w16040` supports but does not prove), and entries in packages still open (`tcw`, `fld`,
+  `rax`).
+
+Also corrected to match: `notes/operation.md` (the DISPTMG rows' south node, AMB-053, no longer "marked"; the
+line on the `ck_out` track's crossing no longer calls AMB-039 marked) and two glossary rows (`clk_w`'s way up
+the left bus field, firm since `eof` run 85, not "marked by four `?M`").

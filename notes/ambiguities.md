@@ -564,6 +564,8 @@ The contributor's review leaned to continuous (about 80 %); the coordinator's lo
 in two shots agrees that it cannot be seen. Settle by tracing row E's cell. The `cdp2`
 bus names are aliases, not renamed.
 
+Updated 2026-12-20 (the coordinator, from `tools/unsure.py`): the five `?M` stretches stand and have not been re-read, but no join of named nets rests on them any more (`tools/unsure.py --names '^db_b[0-4]$'`: none joined only through uncertain items): the data bus reaches R10's and R11's cells from the south (`cdp2`, `cdp3`, 2026-12-17). What reading 3 would still change is the five lines' stretch north of the bar.
+
 ## AMB-020: is the inverter `tc1_o4280` on the `tc1_x1` line? (2026-11-17)
 
 Proposed by `tc1` (Matt Godbolt, `notes/blocks/tc1.md`). `shm` draws `tc1_x1` as NOT `ras_o0_sel1`
@@ -1031,7 +1033,7 @@ nets' poly at four places, and `lc2`'s metal x 6422-6440 lies 64 px along latch 
 at the first would join `rst_ck` to latch D's output `lc1_w7040`; the one in `lc2` would join it to
 latch C's data `tl3_w3982`. The join to line S also rests on `trunks`' reading of that line (R4).
 
-## AMB-038: the box at (7535-7580, 13903-13940) under `bc1_ld_a`'s metal (2026-11-19)
+## AMB-038: the box at (7535-7580, 13903-13940) under `bc1_ld_a`'s metal (2026-11-19)  (resolved 2026-11-20, `cdp4` run 2: reading (a); closed 2026-12-19, `busl` run 20)
 
 Proposed by `busl` (richtw1, run 4; its Ambiguities 9 and 10). At the west edge of `cdp4`'s bottom-left
 gate group. `cdp4_rst`'s poly ends on its west outline; the metal of `cdp4_ld` (old name) / `bc1_ld_a` (x 7556)
@@ -1055,7 +1057,9 @@ could not check it either), so `cdp4_ld` (old name) = `bc1_ld_a` rests on it as 
 Closed 2026-12-19 (`busl` run 20, piece `r10`): `bc1_ld_a`'s thin metal over the box is drawn firm, no contact, so `bc1_ld_a` =
 `bc1_ld_a` no longer rests on an uncertain item.
 
-## AMB-039: `ck_out`'s track over the poly row y 13744, at (7145,13728-13749) (2026-11-19)
+Status recorded 2026-12-20: the heading said open; the entry has been resolved since 2026-11-20 and closed since 2026-12-19 (above).
+
+## AMB-039: `ck_out`'s track over the poly row y 13744, at (7145,13728-13749) (2026-11-19)  (resolved 2026-11-20, `busl` run 8: reading (a), a plain crossing)
 
 Proposed by `busl` (richtw1, run 6; its Ambiguity 13). Neither metal shot passes the metal test for
 22 px along the track where it crosses this undrawn row (the other rows it crosses give 8-13 px edge
@@ -1079,6 +1083,8 @@ its "settled by" is met from the other direction. The row y 13744 is drawn end t
 of its own, `rsel13_buf`, through a pad with a contact at (6495,13744) on the track x 6494, and ends in
 gate row 2 of `cdp4`'s NOR. A contact at (7145,13738) would short latch D's enable `ck_out` to R13's
 read select, two driven nets. Nothing new was read at the crossing itself.
+
+Status recorded 2026-12-20: the heading said open; the entry has been resolved since 2026-11-20 (above).
 
 ## AMB-040: the structure at x 10530-11400, y 11740-12350 on the write strobes of R12 and R14 (2026-11-19)  (resolved 2026-12-19, `regs` run 7: two depletion loads, passed over)
 
@@ -1112,7 +1118,7 @@ shot, no pitted box in the chip-2 stripped shot, and the patch is wider than the
 same row the pad (6513,7889), a real contact, shows no green hole in the clean shot either (the row's
 colours there are abnormal from x 6500 to 6840), so the clean shot decides nothing on this row.
 
-## AMB-042: the ripple counter's clock on `rst_c`'s poly, x 6466-6478, y 8945-9227 (2026-11-19)
+## AMB-042: the ripple counter's clock on `rst_c`'s poly, x 6466-6478, y 8945-9227 (2026-11-19)  (resolved 2026-11-20, from `eof` runs 15-18: reading (a))
 
 Proposed by `eof` (Tom Seddon, run 13; its Ambiguities 43-45). Piece `ck5`'s metal (the clock of the
 left-centre ripple counter, `lc3_w9947` = the wire `tcw` called m6404) lies on `rst_c`'s poly for 225 px (y 8945-9172),
@@ -1129,6 +1135,8 @@ and is not the reset: `lc3_w9947` = NOT `eof_w15127`, an inverter on one side of
 bottom-centre logic (set by `eof_w15172`, cleared by `ck_out` AND `bc2_w15607`, or by `rst_a`). Every
 other end of the net is a gate. Under reading (b) that inverter and `rst_c`'s driver would share a net.
 The inverter's and the latch's equations are marked for load ties only.
+
+Status recorded 2026-12-20: the heading said open; the entry has been resolved since 2026-11-20 (above).
 
 ## AMB-043: `eof`'s clock latch (units V, W): the stacks' diffusion in the open gap drawn against its colour (2026-11-20)
 
@@ -1148,7 +1156,7 @@ colour without a control band, and a like band elsewhere read both ways from sin
 colour evidence is to be measured again with a control (Re-read item R49). What would settle it: that
 measurement, or a sharper stripped shot of (8740-8780, 15185-15250).
 
-## AMB-044: `rsel12_buf`'s track over the poly row y 13375, at (6452,13372-13389) (2026-11-20)
+## AMB-044: `rsel12_buf`'s track over the poly row y 13375, at (6452,13372-13389) (2026-11-20)  (resolved 2026-12-19 as reading (a), as AMB-039 was: both nets have drivers)
 
 Proposed by `busl` (richtw1, run 8; its Ambiguity 15). The same kind as AMB-039. The row is
 `mac6`'s channel-2 row (a data line of latch row C). Neither metal shot passes the metal test for
@@ -1170,7 +1178,9 @@ greenish patch of about 10 x 12 px in chip 2's stripped shot; chip 1's metal is 
 row's edge bars with no ring, the clean shot has no hole, the row is not widened. Read as a mark on
 chip 2, a plain crossing, no `?` item. A one-chip mark, so weaker than this entry's two-chip one.
 
-## AMB-045: `cur_eq_q_n`'s track over the poly row y 13744, at (7058,13727-13761) (2026-11-20)
+Resolved 2026-12-19, recorded 2026-12-20 (the coordinator, from the extraction): AMB-039 was settled because a contact would join two driven nets, and the same now holds here. The row is `mac6`, driven in its row of the left array (`mac6` = NOT `eof_pdg_s6`, firm since `eof` run 46 and named by the refresh of 2026-12-19), and the track is `rsel12_buf` = NOT `rsel12_bufn` (firm). Reading (b) would short R12's read select to the counter's bit 6. Nothing new was read at the crossing itself; no `?` item was drawn there.
+
+## AMB-045: `cur_eq_q_n`'s track over the poly row y 13744, at (7058,13727-13761) (2026-11-20)  (resolved 2026-12-17 as reading (a): the row's far end, as the entry asked)
 
 Proposed by `busl` (richtw1, run 11; its Ambiguity 16). The same kind as AMB-039 and AMB-044, and the
 second dim crossing on AMB-039's row (`rsel13_buf`'s tap row; AMB-039 was 87 px east). Neither metal shot
@@ -1184,6 +1194,8 @@ dim centre on the same track over `rsel12_buf`'s row at (7058,13852): one wire c
 selects. Against: two dim crossings on one row. AMB-039's resolution stands (the row has its own
 driver). What would settle it: the driver of the row y 14480 (`bc1`) or the far end of the row y 8863
 (the pad (7835,8862)'s metal north, `cdp3` (continue)).
+
+Resolved 2026-12-17, recorded 2026-12-20 (the coordinator, from the extraction): the entry's "would settle it" is met. The row y 8863 is `cur_eq_q_n`, an output of `cdp3`'s cursor match latch (`cur_eq_q_n` = NOT((`cdp3_w8063` AND `cur_eq`) OR `cur_eq_q`), firm; `cdp3`, 2026-12-17, AMB-047), and the row y 13744 is `rsel13_buf` (firm, AMB-039). Reading (b) would join two driven nets. Nothing new was read at the crossing itself.
 
 ## AMB-046: the row y 8863 under `cdp3`'s column 0 rail, x 7550-7600 (2026-11-20)  (resolved 2026-12-19, `busl` run 20: one poly)
 
@@ -1324,7 +1336,7 @@ would otherwise end on nothing). Drawn as plain metal. Rests on it: the join of 
 south to the seven northern rows of the left array (s0-s6); without it those rows' line has no driver. Would
 settle it: a sharper metal shot, or the north track's other end (it is a free end pad (4736,11292)).
 
-## AMB-053: the strap's north end on the VSS-tied poly band, left array rows s0-s13 (2026-11-21)
+## AMB-053: the strap's north end on the VSS-tied poly band, left array rows s0-s13 (2026-11-21)  (resolved 2026-12-17 as reading A: the box north of the gate is the reload latch's input, `larr`)
 
 From `eof` runs 39-40 (Tom Seddon; the block's Ambiguity 156; master (4605,11536)). The thin metal x 4597-4613
 of each row (y 11522-11898) carries the end of the transistor that the fourteen-row line gates (contacts
@@ -1338,6 +1350,8 @@ stripped shot is greenish there, but as greenish on the field south of the band 
 A** (no `?` item drawn). Run 40 traced the group south of the metal: two pass transistors on the node with no
 supply contact, so A is the reading that makes a circuit. Rests on it: the meaning of fourteen transistors.
 Would settle it: what the box north of the gate (`eof_nbox_s#`) and its poly column drive.
+
+Resolved 2026-12-17, recorded 2026-12-20: the entry's "would settle it" is met. `larr` ("Reload latch", cell `larr_rl`, fourteen copies) traced what `eof_nbox_s#` drives: the gate of the pull-down that makes `larr_rlq_s#` = NOT `eof_nbox_s#`, the input of a static latch whose output `larr_ld_s#` the counter's row loads under `mac_ld` (firm). Reading A makes that a latch fed from the selector; under B the fourteen-row line would only ever clear it. `larr`'s review round 1 read no contact at the strap's north end in all fourteen rows (`notes/blocks/eof.md`, Ambiguity 156: no change).
 
 ## AMB-054: the selector's band meets the poly column inside rail G's margin (2026-11-21)
 
@@ -1354,7 +1368,7 @@ Updated 2026-12-19 (from `larr` runs 6 and 10): `larr`'s H3 is poly in every ope
 under every metal (`tools/larr_h3.py`), and line H's box under rail E is a buried contact (firm), so the last sentence's
 condition is met. The band's own join to the column, this entry's question, stands as adopted.
 
-## AMB-055: the greenish box under rail G beside each load's buried contact (2026-11-21)
+## AMB-055: the greenish box under rail G beside each load's buried contact (2026-11-21)  (resolved 2026-11-21, `eof` run 46: reading (a); the nodes are logic outputs)
 
 From `eof` run 45 (Tom Seddon; the block's Ambiguity 185). Under rail G east of each buried contact of the two
 loads lies a greenish box (x 4176-4197, y 11674-11714 and y 11820-11858 in row s1; clean shot 150/148/108; no
@@ -1364,6 +1378,8 @@ bump of the supply diffusion ending at the bar; (d) diffusion joining the buried
 diffusion. (a)-(c) give the nets as drawn; (d) would put each compared line on `vcc`, so it is not believed.
 **Adopted: (a)**; nothing is drawn of the boxes. Rests on it: all 28 loads. Settled by the pull-downs (run 46
 drew them on one gate per row: the nodes are logic outputs, which (d) would contradict).
+
+Status recorded 2026-12-20: the entry's last sentence already gives the settlement (`eof` run 46 drew the pull-downs, one gate per row, which reading (d) would contradict); run 46's reviewer also found the boxes field on firmer grounds (`notes/blocks/eof.md`, Ambiguity 185). Since 2026-12-19 the nodes are the counter's bits `mac#`, each NOT `eof_pdg_s#` (firm).
 
 ## AMB-056: `dbus_le`'s thin metal over the output boxes of the data output inverters (2026-11-21)
 
@@ -1382,7 +1398,7 @@ Updated 2026-11-27 by `bd2` (run 3, Matt Godbolt): the far end is traced. `dbus_
 passing over the boxes. The four `?M` stay as drawn, and they are now the only thing between the enable's traced
 driver and the eight latches.
 
-## AMB-057: is the bottom bus line y 17860-17873 the east arm of `eof_w16040`'s pad (8643,17865)? (2026-11-21)
+## AMB-057: is the bottom bus line y 17860-17873 the east arm of `eof_w16040`'s pad (8643,17865)? (2026-11-21)  (resolved 2026-12-09, `eof` run 128: reading B, drawn plain metal)
 
 From `eof` run 49 (Tom Seddon; the block's Ambiguity 206; proposed there as AMB-051). One `?M`
 (`trace/eof.txt`, `?M 8643,17866 x8708 w=12`). Reading B (drawn): one metal from the pad east over
@@ -1395,7 +1411,9 @@ line bright right after the ring. **Adopted: B.** Rests on it: that the line `eo
 (the bus line y 17866, gate of `eof_w17345`'s second pull-down) is `eof_w16040`. Would settle it: the line's east end
 logic; a sharper chip-1 view.
 
-## AMB-058: is the cap of `rst_lat`'s north gate row tied to the box north of it? (2026-11-21)  (settled as far as the photos go 2026-11-24; what is left is AMB-061)
+Resolved 2026-12-09, recorded 2026-12-20: `eof` run 128 re-read the stretch east of the pad and drew it plain (`trace/eof.txt`: `M 8643,17866 x8708 w=12`, no `?`; `notes/blocks/eof.md`, Ambiguity 206). The bus line y 17866 is `eof_w16040` without an uncertain item, as `notes/operation.md` has said since that run.
+
+## AMB-058: is the cap of `rst_lat`'s north gate row tied to the box north of it? (2026-11-21)  (resolved 2026-11-24 as far as the photos go, `eof` run 69; what is left is AMB-061)
 
 From `eof` run 53 (Matt Godbolt; the block's Ambiguity 216; raised by review round 65, read again by round
 66). The poly row y 16292-16314 from `rst_lat`'s end pad (10353,16345) ends in a cap x 10624-10640 east of
@@ -1419,6 +1437,8 @@ Updated 2026-11-24 (`eof` run 69, richtw1's session): **settled as far as the ph
 onto run 67's row. The box north of the cap lies in the node's band directly south of the load's tie box and
 is read as part of the tie's buried-contact window; the cap is an end cap. What is left is AMB-061.
 
+Status recorded 2026-12-20: settled on 2026-11-24 (above); the one thing left, the dark box in each unit's node band, is AMB-061, which stays open.
+
 ## AMB-059: is the dark spot (10567,17178) on the VSS rail a contact onto the NOR `bc2_w14955`'s node? (2026-11-22)
 
 From `eof` run 55 (Kieran Connell; the block's Ambiguity 217; the reviewer of round 68 measured the same and
@@ -1431,7 +1451,7 @@ both chips. A contact would put the node on `vss`: no gate, and `rst_lat`'s tran
 diffusions; the node also has a load and an exit of its own, which a grounded diffusion would not. Rests on it:
 `bc2_w14955` = NOR(`rst_lat`, `ck_out`). Would settle it: nothing more in these photos.
 
-## AMB-060: the thin metal x 10477-10491 beside `bc2`'s VSS rail column: one metal or two? (2026-11-23; restated 2026-11-24, `eof` run 70)  (reading adopted 2026-11-30, `eof` run 79: one metal, drawn `?M`; the wrong far reading was `lc2`'s contact (5622,8910))  (re-read 2026-12-01, `eof` run 84: the six stretches drawn `M`)
+## AMB-060: the thin metal x 10477-10491 beside `bc2`'s VSS rail column: one metal or two? (2026-11-23; restated 2026-11-24, `eof` run 70)  (reading adopted 2026-11-30, `eof` run 79: one metal, drawn `?M`; the wrong far reading was `lc2`'s contact (5622,8910))  (resolved as read 2026-12-01, `eof` run 84: the six stretches drawn `M`)
 
 Restated 2026-11-24 (`eof` run 70, piece `t10484`; review round 84). Its north end is on the pad (10440,16215) of
 `eof_w16213` = NOT `rst_lat` (`eof`, piece `u16303`, firm), its south end on `regs`' end pad (10484,17994) of
@@ -1537,6 +1557,8 @@ as wide as the metal, so no line on its centre rows is certainly the metal's own
 weakest of the six); `lc3`'s two boxes under x 5626 are drawn firm and have had no re-read of their own (R41);
 where the latch node `eof_w16996`'s output leaves is still not established; point (1) above (no contact at
 (5622,8910), by the build) is as it was.
+
+Status recorded 2026-12-20, as AMB-033 was: the adopted reading no longer rests on any uncertain item, so the entry counts as resolved as read. What the photos cannot exclude is listed above (the box under x 5626, `notes/blocks/eof.md`, Ambiguity 279; `lc3`'s two boxes, R41); where `eof_w16996`'s output leaves is a tracing question, not this entry's.
 
 ## AMB-061: the dark box in the node's band of the inverters in `bc2`'s rail column (2026-11-24)
 
@@ -1754,7 +1776,7 @@ of it is not a pad (the line's ordinary height, no hole in two of the three stri
 that reading (b) ended the west piece on is not there (AMB-062's resolution), so (b) would leave two free ends. Drawn plain
 `M`, as `clock` has it over the boxes of g1-g5 (the block's Ambiguities 230, 231, 233).
 
-## AMB-072: the left-centre strip's thin metals x 5967-5981 (`tl4_w4068`) and x 5756 (`clk_w`) over tie boxes (2026-11-30)  (both parts re-read 2026-12-01, `eof` runs 84-85: drawn `M`; answered as far as these photos go)
+## AMB-072: the left-centre strip's thin metals x 5967-5981 (`tl4_w4068`) and x 5756 (`clk_w`) over tie boxes (2026-11-30)  (resolved as read 2026-12-01, `eof` runs 84-85: both parts drawn `M`)
 
 From `eof` runs 77 and 80 (richtw1's session; the block's Ambiguities 248 and 263; review rounds 92, 95; with `lc2`'s
 Ambiguity 6 and Re-read item R41). Two thin metals of the left-centre strip are read as one metal each over boxes
@@ -1800,6 +1822,8 @@ shot is blue-green at the centre, read as a fringe, and the clean shot's protect
 re-read. With this both parts of this entry are re-read: answered as far as these photos go. What stays is what
 the photos cannot exclude: a break inside a box's own outline bar at the boxes of the block's Ambiguities 276,
 280 and 282.
+
+Status recorded 2026-12-20, as AMB-033 was: both parts were re-read and drawn as plain metal; no equation rests on an uncertain item of this entry. What the photos cannot exclude (a break inside a box's own outline bar, `notes/blocks/eof.md`, Ambiguities 276, 280, 282) is as above.
 
 ## AMB-073: the two large diffusions on the inputs of the unit that drives the 4-bit counter's line L3 (2026-11-30)
 
