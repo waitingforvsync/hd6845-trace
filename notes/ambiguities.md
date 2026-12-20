@@ -1829,7 +1829,7 @@ it is the only uncertain item between `rst_ma` = NOT `rst_n` and the clear of `t
 stages are firm on the net's other side). Would settle it: a third chip's metal shot; the simulation (does the latch
 clear in reset).
 
-**Settle by: simulate.** Does `tl1`'s latch that gates R5's match clear in reset; on a BBC Micro only if the test can reset the CRTC, otherwise from the datasheet.
+**Settle by: simulate.** Not by the clear in reset: on a BBC Micro the CRTC's RESET (pin 2) is tied high, so no program there can reset it (user, 2026-12-20). What a program can test is reading (b) outside reset: it joins `clk_tl` to `rst_ma`, which is held low there, and the simulation says whether that breaks the logic `clk_tl` clocks visibly. If it does not, the label becomes **new evidence** (a rig that drives RESET).
 
 ## AMB-070: the south end of the MA force line (2026-11-29)
 
