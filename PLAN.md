@@ -172,6 +172,12 @@ matches the real chip. The best reference for that is a test program run on a re
 (user, 2026-12-20: "an ideal way of gauging the behaviour of the real silicon"); the datasheet,
 the CPC document and beebjit otherwise. Entries labelled **new evidence** need photographs, a die
 or a measurement this project does not have; the dashboard counts them.
+**A failed check reopens tracing where it failed** (user, 2026-12-20): when the simulation and the
+real chip disagree and no switch of an open ambiguity explains it, the region the failing signal
+comes from goes on the Re-read list (`notes/work-packages.md`) as a task with a region and a reason,
+and is re-traced by `/trace6845` like any other item. The Re-read list is worked off before M5
+starts, but M5 adds new items to it; they are worked off before the check that found them is
+counted as passed. A label that turns out wrong is changed by the rules in the register's header.
 
 **M6. Schematics, model, write-up, cross-check.**
 Structural Verilog as the exact machine-checkable schematic; SVG schematic sheets per

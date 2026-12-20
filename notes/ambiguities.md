@@ -14,6 +14,18 @@ Every open or assumed entry ends with one line **Settle by: LABEL.**, followed b
 - **new evidence**: only better photographs, another die or a physical measurement can settle it. These need
   people's time and some planning.
 
+**When a label turns out wrong** (rules agreed with the user, 2026-12-20). Whoever finds it changes the label line
+and adds a dated line under it saying why, with a journal line; a tracer proposes the change in their handoff
+instead, since the register is the coordinator's file. For an entry labelled **simulate** that a BBC Micro
+program cannot test (the BBC ties RESET, pin 2, high, for example):
+
+1. Simulate each reading and compare what the chip's pins do.
+2. No difference at any pin, in any operation: relabel it **harmless**.
+3. A difference, but only under conditions a BBC Micro cannot produce: relabel it **new evidence**, and name what
+   would test it (a bench rig, a machine that wires the pin).
+4. Neither reading matches the real chip: the error lies elsewhere. Add the region to the Re-read list in
+   `notes/work-packages.md` (the rule in `PLAN.md`, M5) and keep the entry open until the re-read is done.
+
 ## AMB-001  Structure of the RES/LPSTB input buffers  (resolved)
 
 Where: 6950-8000 x 1640-2060, two identical cells.

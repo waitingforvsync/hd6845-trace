@@ -91,7 +91,8 @@ access: typed, or invoked through the Skill tool by an agent started for one run
   blocks can miss or misread things, the affected blocks go on the "Re-read list" in
   `notes/work-packages.md` in the same commit, as tasks with a region and a reason, and
   the lesson goes into the traps of `notes/tracing-guide.md`. A mention in the journal
-  or in a report does not count. The list is worked off before simulation (M5).
+  or in a report does not count. The list is worked off before simulation (M5); simulation
+  adds to it whenever a check fails that no open ambiguity explains (user, 2026-12-20; `PLAN.md` M5).
 - The user also wants a floor-plan overlay (`floorplan.txt` -> `out/floorplan.jpg`)
   kept current: rename and tighten a block whenever tracing identifies it.
 

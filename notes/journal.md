@@ -1,9 +1,12 @@
 
 
-## 2026-12-20 22:54 UTC  AMB-069: the BBC Micro cannot reset the CRTC
+## 2026-12-20 22:56 UTC  Rules: wrong Settle by labels; failed simulation checks reopen tracing
 
-The user pointed out that the BBC Micro ties the CRTC's RESET (pin 2) high, so no program on it can reset the
-chip. AMB-069's label reason assumed a test could; it now says what a program can test instead (reading (b)
-joins `clk_tl` to `rst_ma`, held low outside reset) and that the label becomes **new evidence** if the
-simulation shows that makes no visible difference. The other **simulate** entries were checked for the same
-assumption: none rests on a reset.
+Agreed with the user. (1) When an ambiguity's **Settle by** label turns out wrong: whoever finds it changes
+the label with a dated reason and a journal line (a tracer through their handoff). A **simulate** entry a BBC
+Micro program cannot test becomes **harmless** if the simulated readings differ at no pin, **new evidence** if
+they differ only under conditions a BBC Micro cannot produce, and a Re-read item if neither reading matches
+the real chip (`notes/ambiguities.md`, header). (2) A failed simulation check that no open ambiguity's switch
+explains puts the failing signal's region on the Re-read list, re-traced by `/trace6845`; the list is still
+worked off before M5 starts, but M5 adds to it (`PLAN.md` M5; `CLAUDE.md`, Re-read rule;
+`notes/work-packages.md`, Re-read list intro).

@@ -105,7 +105,7 @@ checks (r9m's hops, ucz's hop at x 14544, mal's copy m7).
 
 Work already marked `done` or `partial` whose method later turned out to be unreliable.
 **Every entry here is a task**: it is worked through before M5 (simulation) starts and
-struck out, with the date and what was found, when done. Whoever finds that a method used
+struck out (M5 adds new entries when a check fails that no open ambiguity explains: `PLAN.md`, M5), with the date and what was found, when done. Whoever finds that a method used
 on earlier blocks can miss things adds the affected blocks here in the same commit
 (`CLAUDE.md`, "Re-read rule").
 
