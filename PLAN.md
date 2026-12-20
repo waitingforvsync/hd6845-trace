@@ -172,8 +172,9 @@ matches the real chip. The best reference for that is a test program run on a re
 (user, 2026-12-20: "an ideal way of gauging the behaviour of the real silicon"); the datasheet,
 the CPC document and beebjit otherwise. Entries labelled **new evidence** need photographs, a die
 or a measurement this project does not have; the dashboard counts them.
-**When M5 starts**: when `/trace6845` reports "Nothing left to trace" (no Queue row and no open
-Re-read item to take; it falls back to Re-read items once the Queue is empty). Every open ambiguity
+**When M5 starts**: when `tools/nextwork.py` (which `/trace6845` step 2 runs) prints `nothing left:
+ready for simulation (M5)` and exits with status 4: no Queue row and no open Re-read item to take,
+no claim held and no handoff waiting (`/trace6845` falls back to Re-read items once the Queue is empty). Every open ambiguity
 labelled **Settle by: trace** has a Re-read item or an open Queue row, so that point cannot come
 while one is left (2026-12-20).
 **A failed check reopens tracing where it failed** (user, 2026-12-20): when the simulation and the

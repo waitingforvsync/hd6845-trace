@@ -95,8 +95,17 @@ This is the normal case in a loop. One exception: if the package you hold is clo
 anything of it still on your branch, hand off, release the claim (`tools/claim.py release PREFIX
 --note "package closed"`) and choose again: what it left is in the rows of the regions it lies in.
 Otherwise, if a PREFIX was given (typed after the command, or
-passed as the skill's arguments by whoever started you), take that; if not, the first row of the **Queue** in
-`notes/work-packages.md` that:
+passed as the skill's arguments by whoever started you), take that. If not, run
+
+```
+.venv/bin/python tools/nextwork.py
+```
+
+It reads main's claims, Queue, Re-read list and handoffs and applies the rules below; its first
+line names what to take (`work: queue PREFIX ...` or `work: re-read R<n> ...`, exit status 0) or
+says there is nothing (`nothing free: ...`, 3; `nothing left ...`, 4). Take what it names, by
+these rules (they are what the tool applies; the choices it leaves are yours). The first row of
+the **Queue** in `notes/work-packages.md` that:
 
 - is not claimed (`tools/claim.py list`), and whose region does not overlap a claim whose
   status is not "merged";
@@ -111,21 +120,21 @@ passed as the skill's arguments by whoever started you), take that; if not, the 
   notes are then older than what other packages drew in the region): that survey is the run's
   first piece, and it rewrites the notes' Not done.
 
-**When no Queue row is left to take** (every row done, closed or claimed), take a **Re-read item**
-instead (`notes/work-packages.md`, "Re-read list"; added 2026-12-20): the first whose status is
-open (not done, struck out or standing) and whose region overlaps no claim. Claim the prefix of
-the block it names (the first one in its Block column not yet listed as done in its status, for
-an item that covers many blocks) with `--what "R<n>: ..."`, and work it as a `(continue)` run of
-that package: the item's "What to re-read" is your Not done, and its status line is what your
-handoff proposes for it. Precedent: `trunks` for R4, `regs` for R52 and R72.
+**When no Queue row is left to take** (every row done, closed or claimed), the tool names a
+**Re-read item** instead (`notes/work-packages.md`, "Re-read list"; added 2026-12-20): the first
+whose status is open (not done, struck out or standing), that no claim names and whose region
+overlaps no claim. Claim the prefix of the block it names (the first one in its Block column not
+yet listed as done in its status, for an item that covers many blocks) with `--what "R<n>: ..."`
+(the tool reads that "R<n>:" as the item being taken), and work it as a `(continue)` run of that
+package: the item's "What to re-read" is your Not done, and its status line is what your handoff
+proposes for it. Precedent: `trunks` for R4, `regs` for R52 and R72.
 
-**When nothing is left at all** (no Queue row and no open Re-read item free), stop, having
-claimed nothing, and make this your report, in these words or close to them: "Nothing left to
-trace: the Queue has no row to take and the Re-read list no open item. Ready for simulation (M5)."
-If something is only held by others' claims, say "Nothing free right now", list the claims, and
-do not say ready. Either way, if `notes/ambiguities.md` still has an open entry labelled
-**Settle by: trace**, name it: every such entry should have a Re-read item, so the coordinator
-must add the missing one (`PLAN.md`, M5).
+**When the tool says there is nothing** (exit status 3 or 4), stop, having claimed nothing, and
+make its output your report: its first line as it stands, then its detail lines. `nothing free`
+means claims are held or handoffs are waiting, which can still bring work; `nothing left: ready
+for simulation (M5)` means no claim, no handoff and nothing open; `nothing left to take, but not
+ready` names open "Settle by: trace" ambiguities that have no Re-read item yet, for the
+coordinator. A loop runner reads the same tool's exit status before it starts a run.
 
 Say which package you chose and why, in one line, and go on. Do not ask. Then:
 

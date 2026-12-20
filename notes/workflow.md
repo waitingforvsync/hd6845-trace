@@ -33,7 +33,9 @@ so that nobody else starts on them.
 
 From the **Queue** of `notes/work-packages.md` (higher rows first), or a `partial` package
 in the wave tables whose notes list what is left, or an item of the Re-read list. Run
-`tools/claim.py list` first: a package that is claimed is taken. If what you want to do
+`tools/claim.py list` first: a package that is claimed is taken. `tools/nextwork.py` prints
+the first row or item that can be taken now, by `/trace6845`'s rules (exit status 0), or that
+nothing can (3: claims or handoffs may still bring work; 4: nothing left). If what you want to do
 is not on the list, ask the coordinator to add it rather than inventing a region.
 
 The master list and the block notes are too long to read through (2026-11-30).

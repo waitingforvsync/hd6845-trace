@@ -1,17 +1,15 @@
 
 
-## 2026-12-20 23:03 UTC  Trace ambiguities on the Re-read list; /trace6845 falls back to it, then says when nothing is left
+## 2026-12-20 23:28 UTC  tools/nextwork.py: whether there is work to take, for /trace6845 and a runner
 
-At the user's request (Tom Seddon's session, Claude Opus 5.5). Of the 14 ambiguities labelled **Settle by:
-trace**, ten were reachable by no package `/trace6845` would take: five lay in packages marked done (AMB-019,
-020, 026, 028's `tc2` part, 048), and the rest in no Queue row or Re-read item (AMB-010, 016, 024, 034, 037).
-Re-read items R83-R91 now cover AMB-010, 016, 019, 020, 024, 028, 034, 048 and 037; AMB-026 is added to R35,
-which already covered it. Each of those entries' Settle by line names its item. The register's header says
-every trace entry names one. The page now shows 77 of 91 re-read items open.
-
-`/trace6845` step 2: when no Queue row is left to take, it takes the first open, unclaimed Re-read item,
-claims the prefix of the block it names and works it as a `(continue)` run (precedent: `trunks` for R4, `regs`
-for R52 and R72); before this it only ever took Queue rows. When there is nothing left at all it claims
-nothing and reports "Nothing left to trace ... Ready for simulation (M5)", or "Nothing free right now" when
-the rest is only held by others' claims, and names any open trace ambiguity without an item. `PLAN.md` M5 says
-that report is when M5 starts.
+At the user's request (Tom Seddon's session, Claude Opus 5.5). New tool `tools/nextwork.py`: reads main's
+claims, Queue, Re-read list, handoffs and ambiguities (it fetches; `--local` reads the checkout) and prints
+one line naming the first Queue row or open Re-read item that can be taken, exit status 0; `nothing free`, 3,
+while claims are held or handoffs wait (either can bring work); `nothing left: ready for simulation (M5)`, 4;
+or `nothing left to take, but not ready`, 4, when an open "Settle by: trace" ambiguity has no Re-read item.
+`/trace6845` step 2 runs it instead of choosing from `brief.py`'s listing by hand, and when it says nothing,
+makes its output the report, so the wording is fixed by the tool, not by the model. It is for a loop runner
+too, to check before starting a run (notes for the runner's own session, not in this repository). `PLAN.md` M5
+and `notes/workflow.md` step 1 name it. Tested on the present state (first: `cdp3` (continue); ten Queue rows
+and 76 open Re-read items takeable) and on simulated states: a claim on the first row, a Re-read item named in
+a claim's What, the Queue done, nothing open with and without claims, kept claims and handoffs.
