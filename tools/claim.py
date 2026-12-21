@@ -40,7 +40,12 @@ ambiguities, corrections to other blocks' notes, floor plan) to handoffs/PREFIX-
 in the same commit either keeps the claim (--continue: the same person carries on with the
 package, e.g. the next round of a loop) or releases it. The coordinator works through
 handoffs/ (`handoffs` lists them) and removes each file once applied; nothing waits on that.
-`take` of a package you already hold is a no-op, so a loop can call it every time.
+`take` of a package you already hold changes nothing when --region and --what are as the claim
+has them, so a loop can call it every round. When they differ (a kept claim's next round works
+elsewhere, or on something else), it rewrites the claim's Region and What to the ones given, so
+a region can also shrink, adds or updates an "Updated" line, and pushes that as one commit,
+after the same overlap check against other claims as a new claim gets (issue #22, 2026-12-21).
+`extend` is still the way to add a region in the middle of a round.
 
 `list` prints the active claims, with the date of the last commit on each claim's branch.
 
@@ -214,7 +219,9 @@ def cmd_take(a):
         cl = claims_at(base)
         if a.prefix in cl:
             if field(cl[a.prefix], 'Who') == me and not field(cl[a.prefix], 'Status').startswith('merged'):
-                print('you already hold %s: carry on (tools/newwork.sh %s reuses your worktree)' % (a.prefix, a.prefix))
+                res = update_held(a, remote, base, cl, me, mine)
+                if res == 'race':
+                    continue
                 return
             sys.exit('%s is already claimed:\n%s' % (a.prefix, cl[a.prefix]))
         if not on_master_list(a.prefix, base):
@@ -239,6 +246,39 @@ def cmd_take(a):
                 a.prefix, a.branch or a.prefix, remote))
             return
     sys.exit('main kept moving; try again')
+
+
+def update_held(a, remote, base, cl, me, mine):
+    """take of a claim you hold: rewrite Region and What when they differ. 'ok', 'same' or 'race'."""
+    text = cl[a.prefix]
+    carry = 'tools/newwork.sh %s reuses your worktree' % a.prefix
+    if set(regions(field(text, 'Region'))) == set(mine) and field(text, 'What') == a.what.strip():
+        print('you already hold %s, with this region and description: carry on (%s)' % (a.prefix, carry))
+        return 'same'
+    clash = [(p, field(t, 'Who'), field(t, 'Region')) for p, t in cl.items()
+             if p != a.prefix and not field(t, 'Status').startswith('merged')
+             and any(overlaps(r, s) for r in mine for s in regions(field(t, 'Region')))]
+    if clash and not a.overlap_ok:
+        sys.exit('you hold %s, but the new region overlaps active claims:\n' % a.prefix +
+                 '\n'.join('  %s (%s): %s' % c for c in clash) +
+                 '\nRead those claims and their notes; if you can divide the work, '
+                 'say how in --what and add --overlap-ok.')
+    now = datetime.datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %z')
+    new = re.sub(r'^\| Region \|.*$', lambda m: '| Region | %s |' % a.region, text, flags=re.M)
+    new = re.sub(r'^\| What \|.*$', lambda m: '| What | %s |' % a.what, new, flags=re.M)
+    if re.search(r'^\| Updated \|', new, re.M):
+        new = re.sub(r'^\| Updated \|.*$', lambda m: '| Updated | %s |' % now, new, flags=re.M)
+    else:
+        new = re.sub(r'^(\| Claimed \|.*)$', lambda m: m.group(1) + '\n| Updated | %s |' % now, new, count=1, flags=re.M)
+    c = commit_change(remote, base, '%s/%s.md' % (CLAIMS, a.prefix), new,
+                      'Update claim %s: %s (%s)' % (a.prefix, a.what, me))
+    if a.dry:
+        print('dry run: you hold %s; would push this updated claim to %s/main:\n\n%s' % (a.prefix, remote, new))
+        return 'ok'
+    if push(remote, c) == 'ok':
+        print('you hold %s: region and description updated, pushed to %s/main as %s (%s)' % (a.prefix, remote, c[:7], carry))
+        return 'ok'
+    return 'race'
 
 
 def cmd_extend(a):

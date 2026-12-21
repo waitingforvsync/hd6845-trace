@@ -155,7 +155,10 @@ tools/claim.py take PREFIX --region "x0-x1 x y0-y1" --what "one line: what you w
 ```
 
 It pulls main again and refuses a taken prefix or an overlapping region; for a package you
-already hold it just says so. If it refuses, go back to step 2. Never edit `claims/` by hand.
+already hold it changes nothing when the region and the line are as the claim has them, and
+otherwise rewrites the claim's Region and What to this round's (after the same overlap check), so
+give this round's region and task each time, not the first round's (issue #22, 2026-12-21). If it
+refuses, go back to step 2. Never edit `claims/` by hand.
 
 When a piece leads outside the region you claimed (the wire turns, its driver lies elsewhere),
 add the region to the claim, do not release it and take it again:
