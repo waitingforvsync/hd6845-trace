@@ -8,7 +8,7 @@
 6300,14550:7550,14930   route  rows to the bottom-centre bus | seven of the nine end on pads of poly rows that run east to the 13-line bus of the bottom-centre logic
 6520,12200:7600,12810   route  selector select lines | rsel14_buf..sel4: four poly rows from the selector's gates west to pads; their metal tracks step west and run south out of the field (the selects are driven from the bottom-left logic)
 6520,13680:7550,14020   route  selects into the corner gate group | each select track has a second pad, on a poly row that runs back east to the gate group at the bottom-left corner of the central datapath
-7440,12850:7600,14060  route  selector reset and R17 latch strobe | cdp4_rst: track to a poly that ends on the corner gate group; cdp4_ld (old name): track south onto the bottom-centre strobe driver's twin output (bc1_ld_a), so latch rows C and D load together
+7440,12850:7600,14060  route  selector reset and R17 latch strobe | cdp4_rst: track to a poly that ends on the corner gate group; bc1_ld_a: track south onto the bottom-centre strobe driver's twin output, so latch rows C and D load together
 7240,8880:7600,9420  route  R14-compared lines (R16 latch data), north end | the six "line g" rows of the central datapath's row A cells (mac13..mac8) end on a staircase of pads; six metal tracks leave south
 7240,9420:7530,13670  route  R14-compared lines (R16 latch data) | the six tracks run down the east side of the left bus field without a tap
 7170,13670:7530,14060  route  R14-compared lines (R16 latch data), lower staircase | each track steps west onto the bottom-centre logic's poly line that feeds one bit of the 6-bit latch row D

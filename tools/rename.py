@@ -72,6 +72,10 @@ def main():
             if i not in keep:
                 line, k1 = rx.subn(lambda q: m[q.group(1)], line)
                 k += k1
+            elif records.data_span(path, line):           # a record's data fields are renamed all the same
+                a, b = records.data_span(path, line)
+                mid, k1 = rx.subn(lambda q: m[q.group(1)], line[a:b])
+                line, k = line[:a] + mid + line[b:], k + k1
             out.append(line)
         return '\n'.join(out), k
 

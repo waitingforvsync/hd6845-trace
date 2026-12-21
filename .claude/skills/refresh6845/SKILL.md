@@ -122,7 +122,10 @@ the names the glossary already uses for that bit. Bit numbers must come from the
 **How.**
 
 - Before renaming an alias onto its canonical name, reword the sentences that name both ("A is B"
-  becomes "B is B"): describe the old wire ("the wire `tl5` called w5936 is `tl3_w3982`"). Keep the
+  becomes "B is B"): describe the old wire ("the wire `tl5` called w5936 is `tl3_w3982`"). An old name
+  may stay only in prose or a note, never in a field a tool reads (a port's name, layer, place or
+  direction; a trace file's code): "(old name)" beside it does not exempt it from `signals.py --docs`
+  and breaks the tool (2026-12-21, `ports.d/amr.txt`). Keep the
   journal's rename records (lines with `->`) as written; put the catch-up `tools/rename.py` commands
   for branches in flight into the journal entry.
 - Labels drawn in trace files: `tools/rename.py OLD NEW [OLD NEW ...]`. It renames in
@@ -204,7 +207,7 @@ Commit and push: `git add notes/operation.md && git commit -m "Refresh: operatio
 HD_COORD=1 .venv/bin/python tools/build.py
 ```
 
-It must report 0 errors, 0 warnings and 0 names outside the glossary. Look at the
+It must report 0 errors, 0 warnings, 0 ports parse errors and 0 names outside the glossary. Look at the
 floor plan (`out/floorplan.jpg`, a crop around blocks changed since the last refresh)
 for labels that overlap or blocks drawn in the wrong place. Fix their `floorplan.d`
 fragment or `floorplan.txt` and rebuild. Run `tools/coverage.py` and note its three

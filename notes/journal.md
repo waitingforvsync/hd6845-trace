@@ -6865,3 +6865,31 @@ names row, and the truncated journal with `HD_SHRINK_OK`. Merge side, on a scrat
 resolution dropped one row of main's `operation.md` was warned of that row alone (not of the line the branch
 removed in its own commit); a branch that truncated the journal failed against main. Full gate for `dlat` on
 main: 2c ok. Closes issue #24.
+
+## 2026-12-21 02:35 UTC  Handoff applied: cdp3 (one join); ports.d/amr.txt fixed, and a field a tool reads is never a rename record
+
+Coordinator (Tom Seddon's session, Claude Opus 5.5). One handoff: `handoffs/cdp3-20261221-021204-360cf14.md`
+(Tom Seddon, Fable 5.2, merged 360cf14; a deliberately small test run of `/trace6845` after today's tool
+changes). Bit line c1's metal in `trace/cdp3.txt` now begins at y 7805 and overlaps `cdp2`'s `db_b6` metal (x
+8075, to y 7821): the 4 px join of the `cdp3` (continue) Queue row. Spot-checked in `metal` and `acid1b` at
+5x: one metal through y 7805-7825. Full extraction 2517 nets (was 2518), 5401 transistors, 0 errors, 0
+warnings; `tools/unsure.py` 55 nets joined only through uncertain items, 655 uncertain items (unchanged).
+Applied: the Queue row marked **done** (the alias `cdp3_bl_c1` of `db_b6` is left for the next refresh:
+`tools/rename.py cdp3_bl_c1 db_b6`); R6 gets the reviewer's note on `cdp2`'s own `db_b6` line north of the pad
+(dark centre stretches of 16-20 px, y 7551-7770). No ambiguities, no Re-read items.
+
+The handoff's one correction: `ports.d/amr.txt:14` read `amr_ob_c2 (old name)  M ...`, so `tools/ports.py` and
+`tools/openports.py` printed `layer '(old' is not M, P or D` on every run. The coordinator's own mistake in
+the refresh of 2026-12-19 (f49478a3): it put "(old name)" beside the port's name to get the line past
+`signals.py --docs`, which passes over any line that says "old name". Fixed: the port is `c4l2` and its note
+says "former name amr_ob_c2"; `ports.py` 0 errors. The same refresh's label in `floorplan.d/busl.txt`
+("cdp4_ld (old name): track south ...", printed on the floor plan) now reads `bc1_ld_a`. Its other "(old
+name)" phrases are in ports' notes and trace comments, where no tool reads them, and stay.
+
+So that it cannot recur: (1) `tools/records.py` `data_span()`: the part of a line a tool reads (a port's NAME
+LAYER X,Y DIR, a trace file's code before '#') is never a rename record, so `signals.py --docs` reports a
+former name there whatever the line says, and `tools/rename.py` renames it; (2) `tools/build.py` (and
+`--check`) reports the parse errors of every ports.d file and exits 1 if there are any (tested: the old `amr`
+line gives `ports: 1 parse errors` and exit 1); `/refresh6845` step 4 requires 0 of them; (3) `/refresh6845`
+step 2: an old name may stay only in prose or a note, never in a field a tool reads. `out/` rebuilt (2517
+nets, 0 ports parse errors).

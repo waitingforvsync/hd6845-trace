@@ -71,7 +71,10 @@ def stale_in_docs():
         keep = records.record_lines(path, lines)      # rename records keep the old name on purpose
         for n, line in enumerate(lines, 1):
             if n - 1 in keep:
-                continue
+                span = records.data_span(path, line)    # a field a tool reads is checked all the same
+                if not span:
+                    continue
+                line = line[span[0]:span[1]]
             for old, rx in olds:
                 if rx.search(line):
                     hits.append('%s:%d: %s' % (os.path.relpath(path, tracelib.ROOT), n, old))

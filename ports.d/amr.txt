@@ -11,7 +11,7 @@ db_b7  M  12650-12720,5177  in  pad on the bus line y 5177 (bust)
 db_b6  M  12260-12330,5135  in  pad on the bus line y 5135 (bust)
 db_b5  M  11870-11940,5047  in  pad on the bus line y 5047 (bust)
 c4l1   M  11960-12040,4657  in  pad on the bus line y 4657 (bust)
-amr_ob_c2 (old name)  M  12350-12430,4696  in  pad on the bus line y 4696 (bust); an alias of c4l2
+c4l2  M  12350-12430,4696  in  pad on the bus line y 4696 (bust); former name amr_ob_c2
 # -- the routes (trace/amrw.txt)
 amr_eq_r3  P  2596,3461  out  poly east under tla's rail R1: a gate in tla's west column (joined)
 c4l0  P  4715,6157  in  from urch

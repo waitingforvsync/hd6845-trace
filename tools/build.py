@@ -425,8 +425,16 @@ def build_floorplan(blocks, scale=1 / 6):
     print('floor plan: %d labels drawn in place, %d numbered' % (len(placed), len(numbered)))
 
 
-def summary_lines(nl, missing, opens):
+def port_errors():
+    """tools/ports.py's parse errors over every ports.d file (a bad line there breaks the ports tools
+    for every package; 2026-12-21: one stood unnoticed for two days after a refresh)."""
+    import ports as ports_mod
+    return ports_mod.load()[1]
+
+
+def summary_lines(nl, missing, opens, perr=()):
     yield nl.report().split('\n')[0]
+    yield 'ports: %d parse errors (tools/ports.py)%s' % (len(perr), ''.join('\n  ERROR  ' + e for e in perr))
     yield ('signal names: %d not in notes/signals.md%s; %d open joins (_u)'
            % (len(missing), (' (' + ' '.join(missing[:8]) + (' ...' if len(missing) > 8 else '') + ')') if missing else '',
               len(opens)))
@@ -458,9 +466,10 @@ def main():
     nl = netlist_mod.Netlist(tr)
     import signals as signals_mod
     missing, opens = signals_mod.check([n.name for n in nl.nodes.values() if n.names])
+    perr = port_errors()
     if args.check:
-        print('\n'.join(summary_lines(nl, missing, opens)))
-        return
+        print('\n'.join(summary_lines(nl, missing, opens, perr)))
+        sys.exit(1 if perr else 0)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'netlist.json'), 'w') as f:
         json.dump(nl.to_json(), f, indent=1)
@@ -469,12 +478,14 @@ def main():
         f.write('\nsignal names (notes/signals.md)\n')
         f.write('  not in the glossary (%d): %s\n' % (len(missing), ' '.join(missing) or '-'))
         f.write('  open joins, names ending in _u (%d): %s\n' % (len(opens), ' '.join(opens) or '-'))
+        f.write('\nports (ports.d/, tools/ports.py)\n  parse errors (%d)%s\n' % (len(perr), ''.join('\n    ' + e for e in perr)))
     blocks = read_floorplan()
     build_svg(tr, nl, blocks)
     if not args.no_floorplan:
         build_floorplan(blocks)
-    print('\n'.join(summary_lines(nl, missing, opens)))
+    print('\n'.join(summary_lines(nl, missing, opens, perr)))
     print(f'{len(tr.items)} shapes, {len(blocks)} floor-plan blocks -> out/')
+    sys.exit(1 if perr else 0)
 
 
 if __name__ == '__main__':
