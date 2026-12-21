@@ -216,14 +216,21 @@ width and a direction in a comment. The rule since 2026-11-17:
   If either says `CONNECTIONS DIFFER`, the fix changed a connection: it is treated as one,
   and goes to a fix check.
 - A round is written into the Review section with one of these last lines, which the merge
-  gate reads:
-  - `Round N: no findings.`: nothing confirmed (nothing found, or every finding refuted
+  gate reads. Each names the commit the round reviewed, the branch tip the reviewer was given
+  (`git rev-parse --short HEAD` when you start it), as `(at <commit>)` after the round number
+  (since 2026-12-20, issue #21; a label may come first: `Round 2 (latch C, at 88bafbc): ...`):
+  - `Round N (at <commit>): no findings.`: nothing confirmed (nothing found, or every finding refuted
     with evidence);
-  - `Round N: no findings that change a connection.`: confirmed findings, all geometry only,
+  - `Round N (at <commit>): no findings that change a connection.`: confirmed findings, all geometry only,
     all fixed, with the `connections identical` proof recorded. This closes the review like a
     clean round;
-  - anything else (say `Round N: two findings, fixed.`): a connection changed. The next round
+  - anything else (say `Round N (at <commit>): two findings, fixed.`): a connection changed. The next round
     is a fix check of those fixes, and of the geometry-only fixes made with them.
+- **After the last round, the package's connections must stay as that commit has them.** The
+  merge gate (check 5c) compares them (`tools/sameconn.py` with `TRACE=PREFIX`) whenever the
+  branch changed `trace/PREFIX*.txt`. Geometry and comments may change; a rename made with
+  `tools/rename.py` (it records the old name under "Former names") passes. Anything else, a
+  join to another package's nets made after merging main among them, needs a fix check first.
 - The limit stays: if round 3 has a confirmed finding that changes a connection, the package
   is not merged.
 
@@ -268,9 +275,10 @@ with an extraction warning reached main and was there until the next commit fixe
 (`ports.d/PREFIX.txt` among them), the glossary, `operation.md` and (named) fixes to other blocks' traces changed, that
 the full extraction has 0 errors and 0 warnings, that every name is in the glossary and
 no former name is left, that `ports.d/PREFIX.txt` parses if there is one, that the last
-"Round N:" line of the notes' Review section is a clean one ("Round N: no findings.", or
-"Round N: no findings that change a connection." with the words "connections identical" in
-the section: step 6), and lists the nets newly joined only through `?` items, each of which must
+"Round N (at <commit>):" line of the notes' Review section is a clean one ("... no findings.", or
+"... no findings that change a connection." with the words "connections identical" in
+the section: step 6), that the package's connections are still those of that commit (check
+5c: a warning for now, a failure later; issue #21), and lists the nets newly joined only through `?` items, each of which must
 be written up in your notes. Then hand off:
 
 ```

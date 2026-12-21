@@ -20,7 +20,8 @@ repository's main into the branch. It prints each check and ends with PASS or FA
  3. the full extraction (no TRACE): 0 errors, 0 warnings;
  4. every net name is in the glossary, and no former name is left in the documents;
  5. notes/blocks/PREFIX.md has a "## Review" section whose last verdict line is a clean one.
-    A verdict line starts "Round N:". Clean is "Round N: no findings." (or "no issues."), or
+    A verdict line starts "Round N:", or "Round N (...):" with a parenthetical such as
+    "(at 88bafbc)" or "(latch C, at 88bafbc)". Clean is "Round N: no findings." (or "no issues."), or
     "Round N: no findings that change a connection." for a round whose confirmed findings
     were geometry only (notes/workflow.md, step 6); that second form also needs the proof in
     the section: the words "connections identical", which tools/sameconn.py prints. Notes
@@ -28,6 +29,12 @@ repository's main into the branch. It prints each check and ends with PASS or FA
     "no findings" or "no issues" anywhere in the section, as before. A last verdict line
     that is not clean fails (STRICT_LAST_ROUND; set it False to only warn, as before
     2026-11-17);
+ 5c. if the branch changed the package's own trace files (trace/PREFIX*.txt), the last verdict
+    line names the commit the round reviewed, "Round N (at <commit>): ...", that commit is an
+    ancestor of HEAD, and the package's connections now are those at that commit
+    (tools/sameconn.py with TRACE=PREFIX), allowing for renames listed under "Former names" in
+    notes/signals.md (the catch-up after a refresh). Anything else needs a review round or a fix
+    check. A warning until CHECK_5C_FAIL is set (issue #21, 2026-12-20);
  5b. notes/blocks/PREFIX.md cites no script under cache/scratch/ (not in git, so nobody else
     can run it again): commit it as tools/PREFIX_*.py and cite that. A warning for now, a
     failure once the existing citations are gone (SCRATCH_FAIL; user, 2026-11-30);
@@ -85,7 +92,15 @@ STRICT_LAST_ROUND = True
 SCRATCH_FAIL = False
 SCRATCH_RE = re.compile(r'cache/scratch/[A-Za-z0-9_./-]*\.py')
 
-VERDICT = re.compile(r'^[\s*_>-]*Round\s+\d+[*_]*\s*:[*_]*\s*(.*?)[\s*_]*$', re.I | re.M)
+# Check 5c (issue #21): the last verdict names the commit it reviewed, and the package's connections
+# have not changed since (renames listed in "Former names" allowed). False: a warning, as rolled out
+# on 2026-12-20; set it True once a few packages have merged with the new verdict form.
+CHECK_5C_FAIL = False
+
+# A verdict line, with an optional parenthetical after the round number: "Round 7 (at 88bafbc): ...".
+# findall gives (parenthetical, verdict) pairs.
+VERDICT = re.compile(r'^[\s*_>-]*Round\s+\d+[*_]*(?:\s*\(([^)\n]*)\))?[*_]*\s*:[*_]*\s*(.*?)[\s*_]*$', re.I | re.M)
+AT_COMMIT = re.compile(r'\bat\s+([0-9a-f]{7,40})\b')
 CLEAN = re.compile(r'^no (findings|issues)\.?$', re.I)
 CLEAN_CONN = re.compile(r'^no (findings|issues) that changes? a connection\.?$', re.I)
 
@@ -95,7 +110,7 @@ def review_verdict(txt):
     if '## Review' not in txt:
         return False, 'no "## Review" section'
     rev = txt.split('## Review', 1)[1].split('\n## ', 1)[0]
-    verdicts = VERDICT.findall(rev)
+    verdicts = [v for _, v in VERDICT.findall(rev)]
     if not verdicts:
         if re.search(r'no (findings|issues)', rev, re.I):
             return True, 'no "Round N:" verdict line; passed on the words "no findings" (the older form)'
@@ -113,6 +128,61 @@ def review_verdict(txt):
         return True, ('warning: ' + why + '; passed on the words "no findings" elsewhere in the section '
                       '(the older rule; STRICT_LAST_ROUND is off)')
     return False, why
+
+
+def last_verdict_commit(txt):
+    """The commit named in the last verdict line's parenthetical ("Round N (at abc1234): ..."), or None."""
+    rev = txt.split('## Review', 1)[1].split('\n## ', 1)[0] if '## Review' in txt else ''
+    pairs = VERDICT.findall(rev)
+    m = AT_COMMIT.search(pairs[-1][0]) if pairs else None
+    return m.group(1) if m else None
+
+
+def former_names():
+    """{old: new} from the "Former names" table of notes/signals.md."""
+    txt = open(os.path.join(ROOT, 'notes', 'signals.md')).read()
+    sec = txt.split('## Former names', 1)[1] if '## Former names' in txt else ''
+    out = {}
+    for line in sec.splitlines():
+        c = [x.strip().strip('`').strip() for x in line.strip().strip('|').split('|')]
+        if line.startswith('|') and len(c) >= 2 and re.match(r'^[a-z][a-z0-9_#]*$', c[0]) and re.match(r'^[a-z][a-z0-9_#]*$', c[1]):
+            out[c[0]] = c[1]
+    return out
+
+
+def reviewed_connections(p, txt):
+    """(ok, why) for check 5c, in the working tree at HEAD."""
+    commit = last_verdict_commit(txt)
+    if not commit:
+        return False, ('the last verdict line names no commit: write it "Round N (at <commit>): ...", the commit the '
+                       'round reviewed (notes/workflow.md, step 6)')
+    r = git('rev-parse', '--verify', '--quiet', commit + '^{commit}')
+    if r[0] != 0 or git('merge-base', '--is-ancestor', r[1].strip(), 'HEAD')[0] != 0:
+        return False, 'the commit named in the last verdict, %s, is not an ancestor of HEAD' % commit
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import sameconn
+    old = os.environ.get('TRACE')
+    os.environ['TRACE'] = p
+    try:
+        _, before = sameconn.snapshot(commit)
+        _, after = sameconn.working_tree()
+    finally:
+        if old is None:
+            os.environ.pop('TRACE', None)
+        else:
+            os.environ['TRACE'] = old
+    diffs, _ = sameconn.differences(before, after)
+    if not diffs:
+        return True, 'connections identical to %s, the commit the last round reviewed' % commit
+    present = {n for names in after['nodes'].values() for n in names}
+    gone = {k: v for k, v in former_names().items() if k not in present}   # only names that disappeared
+    diffs2, _ = sameconn.differences(sameconn.renamed(before, gone), after)
+    if not diffs2:
+        return True, ('connections identical to %s once the renames under "Former names" in notes/signals.md are '
+                      'applied' % commit)
+    return False, ('the connections changed after %s, the commit the last round reviewed; these changes need a review '
+                   'round or a fix check (TRACE=%s tools/sameconn.py %s):\n      ' % (commit, p, commit)
+                   + '\n      '.join(diffs2[:12]) + ('\n      ... %d more' % (len(diffs2) - 12) if len(diffs2) > 12 else ''))
 
 
 def main():
@@ -170,6 +240,16 @@ def main():
     txt = open(notes).read() if os.path.exists(notes) else ''
     ok, why = review_verdict(txt)
     check(ok, '5. notes/blocks/%s.md has a Review section ending in a clean round' % p, why)
+    own_trace = [f for f in changed if re.match(r'^trace/%s[^/]*\.txt$' % re.escape(p), f)]
+    what = '5c. the last round reviewed the package\'s trace as it is now'
+    if not own_trace:
+        print('info  %s: skipped, the branch changes no trace/%s*.txt' % (what, p))
+    else:
+        ok, why = reviewed_connections(p, txt)
+        if ok or CHECK_5C_FAIL:
+            check(ok, what, why)
+        else:
+            print('warn  %s\n      %s\n      (a warning for now: CHECK_5C_FAIL is off; issue #21)' % (what, why))
     cited = sorted(set(SCRATCH_RE.findall(txt)))
     what = '5b. notes/blocks/%s.md cites no script under cache/scratch/' % p
     detail = ('cited, not in git: ' + ' '.join(cited) + '\n      commit each as tools/%s_*.py and cite that '

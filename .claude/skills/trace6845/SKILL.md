@@ -275,7 +275,7 @@ agents started together, each with the round-1 brief below for one half of the g
 of about 40 images. Each brief lists the claims of its half and every wire that crosses the
 split, which both check where it crosses. Wait for both. Together they are one full review: they
 count once against the limit of three rounds, their findings are handled together, and the record ends with one
-verdict line under the higher number (`Round N+1: ...`), which speaks for both. A reviewer's
+verdict line under the higher number (`Round N+1 (at <commit>): ...`), which speaks for both. A reviewer's
 image budget is what limits a review, so a group is not made larger than two halves can hold.
 
 **Round 1: full review.** Brief it with this, filled in (keep its first sentence as it is:
@@ -387,16 +387,23 @@ for renames, and fails as soon as any transistor's size or position moves.)
 Record each round in the notes' **Review** section: round number, full review or fix check,
 date, the pieces it covered, what the reviewer was told to suspect, what it checked and at
 what zoom, each finding, whether it changes a connection, and its outcome. End the round's
-record with one of these lines, exactly (the merge gate reads the last `Round N:` line of the
-section):
+record with one of these lines, exactly (the merge gate reads the last `Round N` line of the
+section). `<commit>` is the commit the round reviewed: the branch tip you gave the reviewer
+(`git rev-parse --short HEAD` when you started it); a label may come before it, as in
+`Round 2 (latch C, at 88bafbc): ...` (since 2026-12-20, issue #21):
 
-- `Round N: no findings.` The round reported nothing, or every finding was refuted with
+- `Round N (at <commit>): no findings.` The round reported nothing, or every finding was refuted with
   evidence. **Stop: the review is done.**
-- `Round N: no findings that change a connection.` Confirmed findings, all geometry only, all
+- `Round N (at <commit>): no findings that change a connection.` Confirmed findings, all geometry only, all
   fixed, both `connections identical` lines recorded in the section (the gate looks for those
   words too). **Stop: the review is done.**
-- Anything else, for instance `Round N: two findings, fixed.` A connection changed. Go to the
+- Anything else, for instance `Round N (at <commit>): two findings, fixed.` A connection changed. Go to the
   next round: a fix check of those fixes and of any geometry-only fixes made with them.
+
+After the last round, keep the package's connections as that commit has them. The merge gate's
+check 5c compares them whenever your branch changed `trace/PREFIX*.txt`: geometry, comments and
+renames made with `tools/rename.py` pass; any other change, a join to another package's nets
+after merging main among them, needs a fix check (a short round of its own) before the merge.
 
 Ship the notes. If round 3 still has a confirmed finding that changes a connection, the
 package is not ready: stop, push the branch, leave the claim, and report to the user. Do not

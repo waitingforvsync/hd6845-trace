@@ -23,8 +23,9 @@ what is left (the block notes' Not done) -->
 <!-- who reviewed (agent/model or person), what it was told to suspect, what it checked
 and at what zoom, what it found, what was changed, what it could not check.
 The block notes carry the same as their "Review" section, whose last line is
-"Round N: no findings." or, if the last round's findings were geometry only,
-"Round N: no findings that change a connection." with both `tools/sameconn.py` results
+"Round N (at <commit>): no findings." (the commit the round reviewed) or, if the last round's
+findings were geometry only,
+"Round N (at <commit>): no findings that change a connection." with both `tools/sameconn.py` results
 ("connections identical"). Pieces reviewed together in one round: say which. -->
 
 ## For the coordinator

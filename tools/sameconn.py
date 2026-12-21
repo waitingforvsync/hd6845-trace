@@ -95,45 +95,53 @@ def colours(d):
     return col, [tcol(t) for t in ts]
 
 
-def main():
-    if len(sys.argv) == 3 and sys.argv[1] == '--dump':
-        return dump(sys.argv[2])
-    if len(sys.argv) not in (2, 3) or sys.argv[1].startswith('-'):
-        sys.exit(__doc__)
+def snapshot(rev):
+    """(short commit, extraction of trace/ as it is at that revision), with the TRACE selection
+    of the environment. Nothing in the working tree or in git is changed."""
     scratch = os.environ.get('HD_SCRATCH') or os.path.join('cache', 'scratch')
     scratch = scratch if os.path.isabs(scratch) else os.path.join(ROOT, scratch)
     os.makedirs(scratch, exist_ok=True)
+    r = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', rev + '^{commit}'], cwd=ROOT,
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit('not a commit: %s' % rev)
+    commit = r.stdout.strip()
+    with tempfile.TemporaryDirectory(dir=scratch, prefix='sameconn-') as d:
+        names = subprocess.run(['git', 'ls-tree', '-r', '--name-only', commit, 'trace/'], cwd=ROOT,
+                               capture_output=True, text=True).stdout.split('\n')
+        for f in names:
+            if not f.endswith('.txt'):
+                continue
+            p = os.path.join(d, f[len('trace/'):])
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, 'wb') as o:
+                o.write(subprocess.run(['git', 'show', '%s:%s' % (commit, f)], cwd=ROOT, capture_output=True).stdout)
+        return commit[:7], extract(d)
 
-    def at(rev):
-        """(short commit, extraction of trace/ as it is at that revision)."""
-        r = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', rev + '^{commit}'], cwd=ROOT,
-                           capture_output=True, text=True)
-        if r.returncode != 0:
-            sys.exit('not a commit: %s' % rev)
-        commit = r.stdout.strip()
-        with tempfile.TemporaryDirectory(dir=scratch, prefix='sameconn-') as d:
-            names = subprocess.run(['git', 'ls-tree', '-r', '--name-only', commit, 'trace/'], cwd=ROOT,
-                                   capture_output=True, text=True).stdout.split('\n')
-            for f in names:
-                if not f.endswith('.txt'):
-                    continue
-                p = os.path.join(d, f[len('trace/'):])
-                os.makedirs(os.path.dirname(p), exist_ok=True)
-                with open(p, 'wb') as o:
-                    o.write(subprocess.run(['git', 'show', '%s:%s' % (commit, f)], cwd=ROOT, capture_output=True).stdout)
-            return commit[:7], extract(d)
 
-    a = sys.argv[1:]
-    c0, before = at(a[0])
-    c1, after = at(a[1]) if len(a) > 1 else ('the working tree', extract(os.path.join(ROOT, 'trace')))
+def working_tree():
+    return 'the working tree', extract(os.path.join(ROOT, 'trace'))
 
-    which = os.environ.get('TRACE') or 'every trace file'
-    print('sameconn: %s, %s against %s' % (which, c0, c1))
-    for tag, x in (('before', before), ('after ', after)):
-        print('  %s  %d nets, %d transistors, %d errors, %d warnings'
-              % (tag, len(x['nodes']), len(x['transistors']), x['errors'], x['warnings']))
-    diffs = []
 
+def renamed(x, mapping):
+    """A copy of extraction x with net names replaced by mapping (old -> new; chains are followed):
+    to compare an older extraction with one made after tools/rename.py."""
+    def new_name(n):
+        seen = set()
+        while n in mapping and n not in seen:
+            seen.add(n)
+            n = mapping[n]
+        return n
+    pat = re.compile(r'\b(%s)\b' % '|'.join(re.escape(k) for k in sorted(mapping, key=len, reverse=True))) if mapping else None
+    y = dict(x)
+    y['nodes'] = {k: sorted({new_name(v) for v in names}) for k, names in x['nodes'].items()}
+    y['gates'] = [[out, pat.sub(lambda m: new_name(m.group(1)), expr) if pat else expr] for out, expr in x['gates']]
+    return y
+
+
+def differences(before, after):
+    """(differences, note): the lines main() prints between the counts and the verdict."""
+    diffs, note = [], ''
     pa = {frozenset(v) for v in before['nodes'].values() if v}
     pb = {frozenset(v) for v in after['nodes'].values() if v}
     for s in sorted(pa - pb, key=sorted):
@@ -148,8 +156,8 @@ def main():
     for t in sorted(set(tb) - set(ta)):
         diffs.append('transistor after only:  gate %s' % t)
     if not diffs and len(ta) != len(tb):
-        print('  note: %d transistors became %d; each one added or removed lies in parallel with one that'
-              ' is on the same three nets on both sides' % (len(ta), len(tb)))
+        note = ('note: %d transistors became %d; each one added or removed lies in parallel with one that'
+                ' is on the same three nets on both sides' % (len(ta), len(tb)))
 
     def eqs(x, col):
         return {'%s = %s' % (col[str(out)], re.sub(r'\bn\d+\b', '(unnamed)', expr)) for out, expr in x['gates']}
@@ -158,7 +166,26 @@ def main():
         diffs.append('equation before only: %s' % e)
     for e in sorted(eb - ea):
         diffs.append('equation after only:  %s' % e)
+    return diffs, note
 
+
+def main():
+    if len(sys.argv) == 3 and sys.argv[1] == '--dump':
+        return dump(sys.argv[2])
+    if len(sys.argv) not in (2, 3) or sys.argv[1].startswith('-'):
+        sys.exit(__doc__)
+    a = sys.argv[1:]
+    c0, before = snapshot(a[0])
+    c1, after = snapshot(a[1]) if len(a) > 1 else working_tree()
+
+    which = os.environ.get('TRACE') or 'every trace file'
+    print('sameconn: %s, %s against %s' % (which, c0, c1))
+    for tag, x in (('before', before), ('after ', after)):
+        print('  %s  %d nets, %d transistors, %d errors, %d warnings'
+              % (tag, len(x['nodes']), len(x['transistors']), x['errors'], x['warnings']))
+    diffs, note = differences(before, after)
+    if note:
+        print('  ' + note)
     for line in diffs:
         print('  ' + line)
     if diffs:
