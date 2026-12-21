@@ -6839,3 +6839,29 @@ naming the tool, and fence lines). Tested on synthetic text (wrapped command, fe
 tool, "->" line, a non-journal file) and end to end in a scratch working tree: after `tools/rename.py rst_ck
 rst_ckq lp_q1 lp_q1z` a wrapped catch-up paragraph kept both lines as written, the prose beside it was
 renamed, and `signals.py --docs` reported nothing. Closes issue #23.
+
+## 2026-12-21 01:15 UTC  tools/shrinkcheck.py: ship.sh and the merge gate refuse lost content (issue #24)
+
+At the user's request (Tom Seddon's session, Claude Opus 5.5), after the journal's truncation (restored in
+be9d398f), while no claim was held. New tool `tools/shrinkcheck.py`: a shared file that lost content by
+accident. Rules, for a file on both sides: (1) `notes/journal.md` may lose at most 5 lines net and
+`notes/progress.tsv` none; (2) every AMB entry of the register, every Re-read item and every numbered trap of
+the tracing guide must still be there, and three or more Former names rows or master-list row prefixes may not
+go at once (one alone is a correction); (3) any other document (notes, trace files, `PLAN.md`, `CLAUDE.md`,
+floor plan, ports, skills) may not lose more than 150 lines, nor half of itself at 200 lines or more.
+`HD_SHRINK_OK="path ..."` lets a meant cut through, said why in the commit message.
+
+Where it runs: `tools/ship.sh` refuses to commit such a file (`--worktree`, before the lock), on main and on
+branches; `tools/mergecheck.py` check 2c fails a branch that lost content against main (`--against`), and
+warns, as issue #24 asked, of lines of `notes/operation.md` and `notes/signals.md` that are on main, not on
+the branch, and that none of the branch's own commits removed (lost in a merge's conflict resolution).
+
+Tests: replayed over all 3,101 commits of main: the first rules fired 11 times (the two journal commits, and
+nine legitimate edits: five single Former names rows withdrawn, three master-list rows merged or renamed, one
+block notes rewrite); with the rules relaxed as above, only the journal's truncation fires (b45c1db7, and its
+repeat at ed99bae6). `ship.sh` on a scratch clone: refused a truncated journal, a removed AMB entry, three
+Former names rows, a removed R item and a trace file cut by 200 lines; let through a normal append, one Former
+names row, and the truncated journal with `HD_SHRINK_OK`. Merge side, on a scratch clone: a merge whose
+resolution dropped one row of main's `operation.md` was warned of that row alone (not of the line the branch
+removed in its own commit); a branch that truncated the journal failed against main. Full gate for `dlat` on
+main: 2c ok. Closes issue #24.

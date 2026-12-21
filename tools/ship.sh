@@ -2,7 +2,10 @@
 # Commit and push some files:   tools/ship.sh "commit message" file [file ...]
 # The only way anyone commits trace work. It commits exactly the named files (nothing
 # else that happens to be modified), under a lock so that two ships in one repository
-# cannot interleave, refuses trace files that do not parse, and pushes the current branch.
+# cannot interleave, refuses trace files that do not parse, refuses a file that lost content
+# by accident (tools/shrinkcheck.py: an append-only file shorter, a numbered item gone, a
+# document cut by more than 150 lines or half; HD_SHRINK_OK="path ..." for a deliberate cut),
+# and pushes the current branch.
 # Work happens on a branch named for the claimed package (notes/workflow.md); committing
 # on main is the coordinator's (or a /refresh6845 run's), and needs HD_COORD=1.
 cd "$(dirname "$0")/.." || exit 1
@@ -27,6 +30,10 @@ for f in "$@"; do
       ;;
   esac
 done
+pybin=.venv/bin/python; [ -x "$pybin" ] || pybin=python3
+if ! "$pybin" tools/shrinkcheck.py --worktree "$@"; then
+  echo "ship: not committed: a file lost content (above)"; exit 4
+fi
 exec 9>"$(git rev-parse --git-common-dir)/ship.lock"
 flock -w 900 9 || { echo "ship: could not get the lock"; exit 1; }
 git add -- "$@" || exit 1

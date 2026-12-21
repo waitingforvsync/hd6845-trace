@@ -114,6 +114,13 @@ tools/ship.sh "Subject: what was traced" trace/PREFIX.txt notes/blocks/PREFIX.md
 visible to everyone. Timestamps in your notes: `date '+%Y-%m-%d %H:%M %z'` (local time,
 with the offset, so that collaborators in other zones line up). Never guess a date.
 
+`ship.sh` also refuses a file that lost content by accident (`tools/shrinkcheck.py`, since
+2026-12-21): `notes/journal.md` or `notes/progress.tsv` shorter, an
+AMB entry, Re-read item or trap gone, three or more Former names rows or master-list rows gone,
+or any other document cut by more than 150 lines, or by half when it has 200 lines or more. For a cut you mean, name the file in
+`HD_SHRINK_OK` (`HD_SHRINK_OK="notes/blocks/PREFIX.md" tools/ship.sh ...`) and say why in the
+commit message.
+
 ### 5. Keep your branch current
 
 Merge main into your branch when main has moved and before opening the pull request
@@ -271,7 +278,9 @@ with an extraction warning reached main and was there until the next commit fixe
   fix it at once with a further commit (no rewrite, no force), pass the gate, push, and say what
   happened in the handoff.
 
-`tools/mergecheck.py` checks that the branch contains main, that only your own files
+`tools/mergecheck.py` checks that the branch contains main, that no file lost content against main
+(check 2c, the same rules; and a warning for lines of `operation.md` and `signals.md` that a merge
+dropped: restore them, or say in the handoff why they go), that only your own files
 (`ports.d/PREFIX.txt` among them), the glossary, `operation.md` and (named) fixes to other blocks' traces changed, that
 the full extraction has 0 errors and 0 warnings, that every name is in the glossary and
 no former name is left, that `ports.d/PREFIX.txt` parses if there is one, that the last

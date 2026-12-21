@@ -17,6 +17,10 @@ repository's main into the branch. It prints each check and ends with PASS or FA
     (the coordinator's files, out/, claims/, shared tools, .claude/, .github/, trace/align.json)
     fails. ports.d/PREFIX.txt, if the package has one, must parse (tools/ports.py); a
     package without one gets a reminder, not a failure;
+ 2c. no file lost content against main (tools/shrinkcheck.py --against: an append-only file
+    shorter, a numbered item gone, a document cut by more than 150 lines or half), and, as a
+    warning, lines of notes/operation.md and notes/signals.md that are on main, not on the
+    branch, and that none of the branch's own commits removed: lost in a merge (issue #24);
  3. the full extraction (no TRACE): 0 errors, 0 warnings;
  4. every net name is in the glossary, and no former name is left in the documents;
  5. notes/blocks/PREFIX.md has a "## Review" section whose last verdict line is a clean one.
@@ -224,6 +228,15 @@ def main():
         check(not perr and bool(out), '2b. ports.d/%s.txt parses' % p, '\n      '.join(perr) or err.strip()[:300])
     else:
         print('info  2b. no ports.d/%s.txt: expected for new work (notes/tracing-guide.md, section 8)' % p)
+
+    rc, out, err = run(PY, 'tools/shrinkcheck.py', '--against', main_rev)
+    lines = (out + err).splitlines()
+    fired = [l[len('shrinkcheck: '):] for l in lines if l.startswith('shrinkcheck: ') and 'allowed by HD_SHRINK_OK' not in l
+             and not l.startswith('shrinkcheck: if the cut')]
+    check(rc == 0, '2c. no file lost content against main (tools/shrinkcheck.py)', '\n      '.join(fired))
+    for l in lines:
+        if l.startswith(('warn', '        ')) or 'allowed by HD_SHRINK_OK' in l:
+            print(l)
 
     rc, out, err = run(PY, 'tools/netlist.py', env={'TRACE': ''})
     head = (out.splitlines() or [err.strip()])[0]
