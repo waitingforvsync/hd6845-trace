@@ -44,8 +44,8 @@ Which columns each row occupies:
 
 ## Status
 
-(2026-12-17.) Everything this package holds is traced: 0 errors, no open net, no uncertain item on the parts of
-the run of 2026-12-17.
+(2026-12-21.) Everything this package holds is traced: 0 errors, no open net, no open end
+(`tools/openports.py --prefix cdp3`: 12 joined), no uncertain item on the parts of the run of 2026-12-17.
 
 - **Registers**: row C (R12, c2..c7) and row H (R13, c0..c7), cell `cdp3_reg`, with their write lines and the
   read gates of rows E and F onto bus N; row A (c2..c7), R14's latch and its comparator with line g,
@@ -54,6 +54,8 @@ the run of 2026-12-17.
   that holds it while `ck_out` is low: `cur_eq_q`, and its inverse `cur_eq_q_n`, which goes to the six-input NOR
   `bc2_w15739` at the head of the cursor's path (AMB-047 resolved; R51 done for the cluster).
 - **The bit lines are the data bus**, all eight: c2..c7 are `db_b5`..`db_b0`, c1 is `db_b6`, c0 is `db_b7`.
+  c1's is joined to `cdp2`'s metal by drawn metal since 2026-12-21 (before: by the alias only); the alias
+  `cdp3_bl_c1` is the next refresh's to drop.
 - **Clocks**: `clk_lc` = NOT `ck_out` (the wide inverter x 7475-7780, y 8640-8850) and U1, `cdp3_w8063` = NOT
   `clk_lc`, the latch's enable.
 - The channels B, D and G with their tracks to both edges.
@@ -270,7 +272,17 @@ A cross-coupled pair gated by ck: while `ck_out` is high `cur_eq_q_n` follows `c
   wide rail, it is `busl`'s `?P` (AMB-046): the clean shot's dark red patch there has both edges unbroken in all
   four shots, and the latch gives the row the driver that the broken reading would deny it.
 
-**c1's line e is `db_b6`**: the metal x 8064-8087 runs through the cluster from `cdp2`'s bus line (y 7825) to row D.
+**c1's line e is `db_b6`**: the metal x 8064-8087 runs through the cluster from `cdp2`'s bus line (y 7805-7821) to row D.
+(2026-12-21 01:43 +0000: until then this file's line began at y 7825 and `cdp2`'s cell line, `cdp2_lat` copy `r10_b6`, x 8075,
+ends at y 7821: 4 px undrawn, two nets joined by `@alias` alone. The line now begins at y 7805. Evidence that it is one
+metal across y 7821-7825: `tools/px.py col 8076 7790 7856 3 metal,metal1,acid1b` has bright metal in both chips at
+y 7820-7826 (chip 2 201/170/90, 194/169/87, 195/167/70; chip 1 232/182/85, 220/187/95, 179/166/98); `px.py row 7823
+8052 8100 3` and `row 7845` give the same metal, x 8067-8083 between edge lines at x 8064 and 8085-8088, in both chips
+above and below the old gap, and the clean shot's pink protected strip x 8067-8088 at y 7823; the dark bars at y 7810-7817
+(the south ring of the cell's contact pad at about (8080,7793)) and y 7829-7838 (the north edge of a poly row, which runs
+on past the metal on both sides) lie outside the 4 px and are in c2 and c3 at the same y (`tools/tl5_tracks.py v 8466
+7770 7870`). View at 5x in both metal shots and the clean shot: `cache/scratch/cdp3/join-before.png`. c2..c7 were
+already joined by drawn metal: this file's `M X,7556 y8040` lies on `cdp2`'s cell lines. c0's line comes in by its pads.)
 Both its edge lines are there on every plain row tested (y 8120-8230, both chips) and on most rows over the ties
 of L2 and L3 and over the NAND's box; `tools/tl5_tracks.py v 8076 7500 7840` gives only bars of 20 px or less.
 
@@ -512,7 +524,7 @@ Other ports:
 |---|---|---|---|---|
 | `rst_b` | poly | (7900, 8505-8525) | in | `eof`'s row from the pad (7878,8315): gate of the cursor match latch |
 | `db_b7` | metal | (9291, 5070) | in | from `cdp1`'s pad of `db_b7` |
-| `db_b6` | metal | (8066-8086, 7825) | in | c1's bit line onto `cdp2`'s bus line |
+| `db_b6` | metal | (8066-8086, 7805) | in | c1's bit line onto `cdp2`'s bus line (its cell line ends at y 7821); drawn metal since 2026-12-21 |
 
 ## Ambiguities
 

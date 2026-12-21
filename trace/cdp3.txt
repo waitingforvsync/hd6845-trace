@@ -583,7 +583,9 @@ M 8160,9150:8250,9395                 # VCC metal: wide here, narrower below, jo
 M 8228,9390 y9760 w=44
 N M 8200,9200 vcc
 C 8178,9275
-M 8076,7825 y9560 w=20                # line e of c1: data bus bit 6, one metal with cdp2's bus line of slice s1
+M 8076,7805 y9560 w=20                # line e of c1: data bus bit 6, one metal with cdp2's bus line of slice s1
+                                      #   (2026-12-21: begun at y 7805, not 7825, so that it overlaps cdp2's cell line, which ends
+                                      #   at y 7821; the 4 px between were undrawn and the two were joined by the alias only)
                                       #   (M 8075,7519 y7556 and its latch cell); over the latch below without a contact
 # --- output also leaves on a poly strip from a buried contact at the top left of the body to a
 # pad, and up from there on the upper piece of the x 7880 line
