@@ -18,7 +18,8 @@ repository's main into the branch. It prints each check and ends with PASS or FA
     fails. ports.d/PREFIX.txt, if the package has one, must parse (tools/ports.py); a
     package without one gets a reminder, not a failure;
  2c. no file lost content against main (tools/shrinkcheck.py --against: an append-only file
-    shorter, a numbered item gone, a document cut by more than 150 lines or half), and, as a
+    shorter, a numbered item gone, a document cut by more than 150 lines or half, or deleted;
+    a "Shrink-OK: PATH: reason" line in one of the branch's commits allows it), and, as a
     warning, lines of notes/operation.md and notes/signals.md that are on main, not on the
     branch, and that none of the branch's own commits removed: lost in a merge (issue #24);
  3. the full extraction (no TRACE): 0 errors, 0 warnings;
@@ -231,11 +232,11 @@ def main():
 
     rc, out, err = run(PY, 'tools/shrinkcheck.py', '--against', main_rev)
     lines = (out + err).splitlines()
-    fired = [l[len('shrinkcheck: '):] for l in lines if l.startswith('shrinkcheck: ') and 'allowed by HD_SHRINK_OK' not in l
-             and not l.startswith('shrinkcheck: if the cut')]
+    fired = [l[len('shrinkcheck: '):] for l in lines if l.startswith('shrinkcheck: ') and 'allowed by Shrink-OK' not in l
+             and not l.startswith('shrinkcheck: a cut or deletion')]
     check(rc == 0, '2c. no file lost content against main (tools/shrinkcheck.py)', '\n      '.join(fired))
     for l in lines:
-        if l.startswith(('warn', '        ')) or 'allowed by HD_SHRINK_OK' in l:
+        if l.startswith(('warn', '        ')) or 'allowed by Shrink-OK' in l:
             print(l)
 
     rc, out, err = run(PY, 'tools/netlist.py', env={'TRACE': ''})

@@ -4,8 +4,10 @@
 # else that happens to be modified), under a lock so that two ships in one repository
 # cannot interleave, refuses trace files that do not parse, refuses a file that lost content
 # by accident (tools/shrinkcheck.py: an append-only file shorter, a numbered item gone, a
-# document cut by more than 150 lines or half; HD_SHRINK_OK="path ..." for a deliberate cut),
-# and pushes the current branch.
+# document cut by more than 150 lines or half) or deleted where no deletion is expected (a
+# committed file named here and gone from disk: allowed for a handoff on main with HD_COORD=1 and
+# for a package's own tools/PREFIX_* on its branch), and pushes the current branch. A deliberate
+# cut or deletion carries a line "Shrink-OK: PATH: reason" in the message (tools/shrinkcheck.py).
 # Work happens on a branch named for the claimed package (notes/workflow.md); committing
 # on main is the coordinator's (or a /refresh6845 run's), and needs HD_COORD=1.
 cd "$(dirname "$0")/.." || exit 1
@@ -17,7 +19,10 @@ if [ "$branch" = main ] && [ -z "$HD_COORD" ]; then
 fi
 msg="$1"; shift
 for f in "$@"; do
-  [ -e "$f" ] || { echo "ship: no such file: $f"; exit 2; }
+  if [ ! -e "$f" ]; then
+    git cat-file -e "HEAD:$f" 2>/dev/null || { echo "ship: no such file: $f"; exit 2; }
+    continue                     # a deletion: tools/shrinkcheck.py below says whether it is allowed
+  fi
   case "$f" in
     trace/*.txt)
       b="${f#trace/}"; b="${b%.txt}"
@@ -31,12 +36,18 @@ for f in "$@"; do
   esac
 done
 pybin=.venv/bin/python; [ -x "$pybin" ] || pybin=python3
-if ! "$pybin" tools/shrinkcheck.py --worktree "$@"; then
-  echo "ship: not committed: a file lost content (above)"; exit 4
+mfile=$(mktemp "${TMPDIR:-/tmp}/ship_msg.XXXXXX") || exit 1
+printf '%s\n' "$msg" > "$mfile"
+if ! "$pybin" tools/shrinkcheck.py --message-file "$mfile" --worktree "$@"; then
+  rm -f "$mfile"; echo "ship: not committed: a file lost content or was deleted (above)"; exit 4
 fi
+rm -f "$mfile"
 exec 9>"$(git rev-parse --git-common-dir)/ship.lock"
 flock -w 900 9 || { echo "ship: could not get the lock"; exit 1; }
-git add -- "$@" || exit 1
+for f in "$@"; do
+  if [ -e "$f" ]; then git add -- "$f" || exit 1
+  else git rm -q --cached --ignore-unmatch -- "$f" || exit 1; fi
+done
 if git diff --cached --quiet -- "$@"; then echo "ship: nothing to commit"; exit 0; fi
 git commit -q -m "$msg" -- "$@" || { echo "ship: commit failed"; exit 1; }
 for i in 1 2 3 4; do

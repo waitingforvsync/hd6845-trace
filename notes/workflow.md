@@ -115,11 +115,19 @@ visible to everyone. Timestamps in your notes: `date '+%Y-%m-%d %H:%M %z'` (loca
 with the offset, so that collaborators in other zones line up). Never guess a date.
 
 `ship.sh` also refuses a file that lost content by accident (`tools/shrinkcheck.py`, since
-2026-12-21): `notes/journal.md` or `notes/progress.tsv` shorter, an
-AMB entry, Re-read item or trap gone, three or more Former names rows or master-list rows gone,
-or any other document cut by more than 150 lines, or by half when it has 200 lines or more. For a cut you mean, name the file in
-`HD_SHRINK_OK` (`HD_SHRINK_OK="notes/blocks/PREFIX.md" tools/ship.sh ...`) and say why in the
-commit message.
+2026-12-21): `notes/journal.md` or `notes/progress.tsv` shorter, an AMB entry, Re-read item or
+trap gone, three or more Former names rows or master-list rows gone, any other document cut by
+more than 150 lines, or by half when it has 200 lines or more. It commits a deletion (a file you
+name that is gone from disk) only where one is expected: your own helper `tools/PREFIX_*` on your
+branch, and a handoff the coordinator has applied. A cut or deletion you mean, and that your notes
+explain, gets a line in the commit message, one per file, so the reason stays in `git log`:
+
+```
+Shrink-OK: notes/blocks/PREFIX.md: the survey's tables moved into section 3 (run 4)
+```
+
+The merge gate's check 2c reads the same lines from your branch's commits. A refusal you cannot
+explain is not to be overridden: stop and report it (a tool's bug, or a mistake in your edit).
 
 ### 5. Keep your branch current
 

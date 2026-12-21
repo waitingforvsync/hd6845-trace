@@ -50,6 +50,12 @@ Stop, having changed nothing, unless all of these hold:
 - `git status --short` shows no modified tracked file: step 2 undoes a failed batch with
   `git checkout -- .`, which would take someone's uncommitted work with it.
 
+**Before every push in this run**, run `.venv/bin/python tools/shrinkcheck.py --against origin/main`
+(the steps commit with `git commit`, which does not run it; `tools/ship.sh` in step 5 does). It
+must exit 0. If it, or `ship.sh`, reports a file as cut or deleted, the refresh has lost something
+by accident (renames rewrite lines, they do not remove them): find it and restore it, and never
+add a `Shrink-OK:` line to a refresh's commit.
+
 Never force-push (`--force`, `--force-with-lease`). A rejected push means someone else
 pushed first: pull, re-check, push again.
 

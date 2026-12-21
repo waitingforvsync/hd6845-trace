@@ -6893,3 +6893,27 @@ former name there whatever the line says, and `tools/rename.py` renames it; (2) 
 line gives `ports: 1 parse errors` and exit 1); `/refresh6845` step 4 requires 0 of them; (3) `/refresh6845`
 step 2: an old name may stay only in prose or a note, never in a field a tool reads. `out/` rebuilt (2517
 nets, 0 ports parse errors).
+
+## 2026-12-21 02:47 UTC  shrinkcheck: deletions only where expected; a Shrink-OK line in the commit message replaces HD_SHRINK_OK
+
+At the user's request (Tom Seddon's session, Claude Opus 5.5), while no claim was held. Two changes to
+`tools/shrinkcheck.py` and `tools/ship.sh`. (1) Deletions: `ship.sh` now accepts a named file that is gone
+from disk if it is in HEAD (a path never committed is still "no such file"), and `shrinkcheck.py` (rule 0)
+allows the deletion only where one is expected: a handoff (`handoffs/*.md`) committed on main with
+`HD_COORD=1`, and on a package's branch its own helpers `tools/PREFIX_*`; any other deletion is refused.
+`--against` (merge gate check 2c) now judges the deletion of a document too, where it used to pass it. (2) The
+override is no longer the environment variable `HD_SHRINK_OK` (added this morning; an agent told by the
+failure message could set it with no record): a deliberate cut or deletion carries `Shrink-OK: PATH: reason`
+in the commit message, one line per file, reason required. `ship.sh` hands its message to `shrinkcheck.py
+--message-file`; `--against` reads the lines in every commit of the branch (REV..HEAD), so a variable set in
+the shell that runs the gate no longer passes it.
+
+Documents: `notes/workflow.md` step 3 (the rules, the line's form, and that a refusal one cannot explain is
+reported, not overridden); `/trace6845` step 5 (the same in three lines); `/refresh6845` step 0 (before every
+push run `shrinkcheck.py --against origin/main`, since the refresh commits with `git commit`, not `ship.sh`; a
+refresh never carries a `Shrink-OK:` line). Tested on scratch clones: on main with `HD_COORD=1` a handoff
+deleted (plainly, and after `git rm`) is committed; a block's notes deleted is refused, and committed with a
+Shrink-OK line; a path never committed is refused; on branch `tl5` its own `tools/tl5_mat.py` deleted is
+committed and a handoff deleted is refused; a truncated journal is refused with a Shrink-OK line for another
+file and committed with its own; `--against` reads the branch's line, and fails a branch that deleted its
+trace file without one. `shrinkcheck.py --against origin/main` on main: exit 0.

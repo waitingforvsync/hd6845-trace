@@ -204,6 +204,10 @@ tools/ship.sh "Subject" trace/PREFIX.txt notes/blocks/PREFIX.md floorplan.d/PREF
   coordinator's files (`notes/work-packages.md`, `notes/ambiguities.md`,
   `notes/journal.md`, `floorplan.txt`, `PLAN.md`, `CLAUDE.md`), `out/`, `claims/` and the
   shared tools are not yours. What you would change there goes into the handoff (step 8).
+- **If `ship.sh` refuses a file as cut or deleted** (`tools/shrinkcheck.py`): when the cut is
+  one you meant and your notes explain it, add `Shrink-OK: PATH: reason` to the commit message
+  (one line per file; `notes/workflow.md`, step 3). Otherwise do not get around it: find what
+  your edit lost and restore it, or stop and report.
 - Timestamps in notes: `date '+%Y-%m-%d %H:%M %z'`.
 - Scope: a package can be bigger than one session. Finish whole pieces. When your
   context is getting full, stop starting new pieces: make the notes' Status and Not done

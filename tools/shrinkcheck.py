@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Catch a shared file that lost content by accident: truncated, cut short, or dropped in a merge.
 
-usage: tools/shrinkcheck.py --worktree FILE [FILE ...]   each file on disk against HEAD (tools/ship.sh)
+usage: tools/shrinkcheck.py [--message-file F] --worktree FILE [FILE ...]
+                                   each file on disk against HEAD; F is the commit message (tools/ship.sh)
        tools/shrinkcheck.py --against REV                HEAD against REV, every file that differs
                                                          (tools/mergecheck.py, REV = the remote's main)
        tools/shrinkcheck.py --replay [REV-RANGE]          the rules over history, one line per firing
@@ -10,7 +11,12 @@ usage: tools/shrinkcheck.py --worktree FILE [FILE ...]   each file on disk again
 Written after 2026-12-21, when an append that opened notes/journal.md for writing before reading
 it truncated the journal in seven commits pushed to main, and no check noticed.
 
-The rules, for a file that exists on both sides (a new file or a deleted one is not judged):
+The rules (a new file is not judged):
+
+ 0. Deleting a file is refused, except where a deletion is expected: a handoff (handoffs/*.md)
+    committed on main with HD_COORD=1 (the coordinator has applied it), and on a package's branch
+    PREFIX the package's own helpers tools/PREFIX_*. (--against judges the deletion of the
+    documents of rule 3 only; mergecheck's check 2 already refuses other packages' files.)
 
  1. Append-only files may not lose more than a few lines net: notes/journal.md (5), notes/progress.tsv (0).
     Renames rewrite lines in them; nothing removes them.
@@ -26,12 +32,20 @@ The rules, for a file that exists on both sides (a new file or a deleted one is 
     floorplan.d/, ports.d/, .claude/skills/*/SKILL.md) may not lose more than 150 lines net, nor
     more than half of itself when it has 200 lines or more (block notes are rewritten in part).
 
-Replayed over the first 3,101 commits of main (2026-12-21): with these rules only the journal's
-truncation (b45c1db7, and its repeat at ed99bae6) fires.
+Replayed over the first 3,101 commits of main (2026-12-21): with rules 1-3 only the journal's
+truncation (b45c1db7, and its repeat at ed99bae6) fires; rule 0 adds the two deliberate deletions
+of documents in that history (822b396e, folding one package's notes and floor plan into another's;
+88a18050, the pilot trace moved to trace/examples/).
 
-A deliberate cut that breaks a rule names the file in HD_SHRINK_OK (space-separated paths), for
-example: HD_SHRINK_OK="notes/journal.md" HD_COORD=1 tools/ship.sh "..." notes/journal.md, and
-says why in the commit message.
+A deliberate cut or deletion that breaks a rule is allowed by a line in the commit message:
+
+    Shrink-OK: notes/blocks/amr.md: the routes' notes folded into amrw.md (run 4)
+
+one line per file, the path as git names it, then a reason (required). tools/ship.sh hands its
+message to --message-file; --against reads the lines in every commit of REV..HEAD. So the reason
+stays in git log, where the coordinator and a reviewer can see it. Use it only for a cut that the
+piece's notes explain: a refusal you cannot explain is a bug to report, not to override.
+(For a few hours on 2026-12-21 an environment variable HD_SHRINK_OK did this; it is no longer read.)
 
 --against also runs issue #24's check, as a warning: lines of notes/operation.md and
 notes/signals.md that are on REV, are not on HEAD, and that none of the branch's own commits
@@ -54,6 +68,7 @@ GENERAL = re.compile(r'^(notes/.*\.md|trace/[^/]*\.txt|PLAN\.md|CLAUDE\.md|floor
 MAX_LOSS, MIN_LINES = 150, 200
 FEW = 3          # Former names rows and master-list prefixes: this many gone at once fires (one alone is a correction)
 DROP_WATCH = ('notes/operation.md', 'notes/signals.md')
+SHRINK_OK = re.compile(r'^Shrink-OK:[ \t]*(\S+?):[ \t]+(\S.*?)\s*$', re.M)
 
 
 def git(*args, check=True):
@@ -66,6 +81,24 @@ def git(*args, check=True):
 def show(rev, path):
     r = subprocess.run(['git', 'show', '%s:%s' % (rev, path)], cwd=ROOT, capture_output=True)
     return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else None
+
+
+def in_rev(rev, path):
+    return subprocess.run(['git', 'cat-file', '-e', '%s:%s' % (rev, path)], cwd=ROOT,
+                          capture_output=True).returncode == 0
+
+
+def allowances(text):
+    """{path: reason} from the Shrink-OK lines of commit messages."""
+    return {p: r for p, r in SHRINK_OK.findall(text or '')}
+
+
+def expected_deletion(path):
+    """A deletion that needs no Shrink-OK line (rule 0), judged from the branch being committed on."""
+    branch = git('symbolic-ref', '--short', 'HEAD', check=False).strip()
+    if branch == 'main':
+        return os.environ.get('HD_COORD') == '1' and bool(re.match(r'^handoffs/[^/]+\.md$', path))
+    return bool(branch) and bool(re.match(r'^tools/%s_[^/]+$' % re.escape(branch), path))
 
 
 def covered(path):
@@ -111,8 +144,10 @@ def items(path, text):
 
 def judge(path, old, new):
     """The reasons a change from old to new text breaks a rule ([] if none)."""
-    if old is None or new is None:
+    if old is None:
         return []
+    if new is None:
+        return ['deleted'] if covered(path) else []
     a, b = old.count('\n'), new.count('\n')
     loss = a - b
     why = []
@@ -131,24 +166,21 @@ def judge(path, old, new):
     return why
 
 
-def allowed():
-    return set(os.environ.get('HD_SHRINK_OK', '').split())
-
-
-def report(results):
-    ok_paths, bad = allowed(), []
+def report(results, ok):
+    bad = []
     for path, why in results:
         if not why:
             continue
-        if path in ok_paths:
-            print('shrinkcheck: %s: allowed by HD_SHRINK_OK: %s' % (path, '; '.join(why)))
+        if path in ok:
+            print('shrinkcheck: %s: allowed by Shrink-OK (%s): %s' % (path, ok[path], '; '.join(why)))
         else:
             bad.append((path, why))
     for path, why in bad:
         print('shrinkcheck: %s: %s' % (path, '; '.join(why)))
     if bad:
-        print('shrinkcheck: if the cut is meant, name the file in HD_SHRINK_OK and say why in the commit '
-              'message (tools/shrinkcheck.py, docstring)')
+        print('shrinkcheck: a cut or deletion that is meant, and that the piece\'s notes explain, gets a line '
+              '"Shrink-OK: PATH: reason" in the commit message; one you cannot explain is reported, not '
+              'overridden (tools/shrinkcheck.py, docstring)')
     return 1 if bad else 0
 
 
@@ -187,19 +219,32 @@ def print_dropped(rev):
 
 def main():
     a = sys.argv[1:]
+    ok = {}
+    if len(a) >= 2 and a[0] == '--message-file':
+        ok = allowances(open(a[1], errors='replace').read())
+        a = a[2:]
     if len(a) >= 2 and a[0] == '--worktree':
         res = []
         for f in a[1:]:
             if f == '--':
                 continue
             path = os.path.relpath(os.path.abspath(f), ROOT)
-            new = open(os.path.join(ROOT, path), errors='replace').read() if os.path.exists(os.path.join(ROOT, path)) else None
+            if not os.path.exists(os.path.join(ROOT, path)):
+                if not in_rev('HEAD', path):
+                    res.append((path, ['no such file, and not in HEAD']))
+                elif expected_deletion(path):
+                    print('shrinkcheck: %s: deleted (expected: rule 0)' % path)
+                else:
+                    res.append((path, ['deleted']))
+                continue
             if covered(path):
+                new = open(os.path.join(ROOT, path), errors='replace').read()
                 res.append((path, judge(path, show('HEAD', path), new)))
-        return report(res)
+        return report(res, ok)
     if len(a) == 2 and a[0] == '--against':
+        ok = allowances(git('log', '--format=%B', '%s..HEAD' % a[1]))
         files = [f for f in git('diff', '--name-only', a[1], 'HEAD').split() if covered(f)]
-        code = report([(f, judge(f, show(a[1], f), show('HEAD', f))) for f in files])
+        code = report([(f, judge(f, show(a[1], f), show('HEAD', f))) for f in files], ok)
         print_dropped(a[1])
         return code
     if len(a) == 2 and a[0] == '--dropped':
@@ -216,6 +261,8 @@ def main():
                 if not covered(f):
                     continue
                 why = judge(f, show(parent, f), show(c, f))
+                if why and f in allowances(git('log', '-1', '--format=%B', c)):
+                    why = []
                 if why:
                     n += 1
                     print('%s %s: %s  (%s)' % (c[:8], f, '; '.join(why), git('log', '-1', '--format=%s', c).strip()[:70]))
