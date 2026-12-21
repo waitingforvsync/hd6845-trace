@@ -5,7 +5,7 @@ metal-shot pixels. "L" = left, "R" = right, "U" = up (smaller y), "D" = down.
 
 ## Status
 
-As of 2026-12-19 19:30 +0000 (run 2, a run of the hd6845-runner loop; Claude Fable 5.2). `trace/trunks.txt` is wiring,
+As of 2026-12-21 03:20 +0000 (run 3; Claude Fable 5.2; run 2 was 2026-12-19). `trace/trunks.txt` is wiring,
 drawn on 2026-11-15/16 mostly from 1x views: the routes of `ck_out`, `ck_a`, `ck_b`, `rst_ck` (line S), `rst_a_n`
 (line X), `e_b`, `rw_d`, `rs_d`, `cs_d`, `res_b`, `lpstb_b`, `clk`, `h_eq_r0`, `h_eq_r1`, `rst_lat` and `rst_a` from where
 the pad-side traces end into the core, and one island device on `ck_out`. It has no uncertain item.
@@ -18,6 +18,10 @@ the pad-side traces end into the core, and one island device on `ck_out`. It has
   line L3, the trunk x 13132 and the wide poly row y 16530-16572 to the rail x 13715, and its ring west of the
   bottom-centre logic with the contact (10358,18470); the three polys of `rw_d`, `rs_d`, `cs_d` (three in, three out,
   in the same order); the island device's strip (firm).
+- **Run 3 (review round 2): `ck_b` and `ck_a` from the clock block's lines B and A to the foot of the mid-right
+  array** (x 13000-13120, y 16940-18772), read the same way: the five contacts, the two wide poly columns under the
+  VCC band, the verticals x 13022 and x 13066 through the bus field, `ck_a`'s leg and jog. As drawn, no tap; the jog
+  and `ck_b`'s top pad, 20 px apart on one track, are two metals (section "Run 3"). The trace did not change.
 - Re-read earlier by others (section "Re-read R4: state"): `rst_lat`'s line to (11288,17517) (`eof` run 72), the rail
   x 13715 (`bd1` run 4, `eof` run 86), line S north of y 8995 (`eof` run 2, `busl` run 15), the bus piece
   y 18455-18480 (`eof` runs 73-74).
@@ -453,8 +457,10 @@ Nothing is undrawn that this package's old list named (table in "Run 2"). Left i
 re-read**, each a wiring piece (read every pad all round, every poly hop in three shots at 4x, every metal by
 `tools/tl5_tracks.py`; `tools/eof_teeall.py trace/trunks.txt` is clean but for the two columns read in run 2):
 
-1. `ck_b` and `ck_a` from the clock block's lines B and A to the mid-right array (x 13000-13120, y 16940-18760:
-   two wide polys through the VCC band, the verticals x 13023 and x 13066, the jog at y 16943-16960).
+1. `ck_b` west of its top pad (13023,16995), which run 3 did not read (x 12513-13000, y 16900-17005): the hop
+   `P 13040,16984 x12878` under the wide VCC vertical (count the rows in and out, trap 10), the contact
+   (12892,16991) and `M 12905,16996 x12523 y16900` into the mid-right array's bottom row. `ck_a`'s rail x 13025
+   north of y 16940 was not part of run 3 either; its row taps are `mra`'s.
 2. Line X (`rst_a_n`): `P 13781,18165 y18066`, the metal round the bus group (x 13770-14543, y 16907-18082), the
    hop `P 13655,16921 y16809` and the metal x 13674 north of it.
 3. `e_b` from (16690,18118) to y 16400, and the metal parts of `rw_d`, `rs_d`, `cs_d` (below the input row,
@@ -467,7 +473,7 @@ re-read**, each a wiring piece (read every pad all round, every poly hop in thre
 6. `res_b` and `lpstb_b` from the pads' buffers down the top-left logic to (5190,6065), (5232,6105) (R43 names
    those two pads), and `clk` from the clock block to (7500,18772).
 7. R11 (`tools/padjoin.py`) and R53 for this file's lines; they were not run in run 2.
-8. `ports.d/trunks.txt` holds the ports of the wires run 2 read; the other wires' ends are not in it yet.
+8. `ports.d/trunks.txt` holds the ports of the wires runs 2 and 3 read; the other wires' ends are not in it yet.
 
 Geometry known and left (5-7 px across the line, the drawn line still on its poly): the diagonals of `h_eq_r1`
 (`P 11250,17476 ...`: poly on x + y = 28545, drawn 28538), `rst_lat` (28607-28612, drawn 28620) and `rst_a`
@@ -908,9 +914,64 @@ verticals to the island is whole (view `isl_row.png`); the island's outline is c
   `busl_mdrawn.py v 9440 19850 19960`; the metal's body is x 9464-9473, `h 19400`, `h 19800`, and it turns east onto
   the clock trace's line y 19892-19912).
 
+## Run 3 (2026-12-21; Claude Fable 5.2): R4 for `ck_b` and `ck_a`
+
+One piece, `ckab`, x 13000-13120, y 16940-18772; images in `cache/scratch/trunks/` (`ckab_*.png`). Nothing was
+drawn or moved: `trace/trunks.txt` is as run 2 left it.
+
+### Piece `ckab`: `ck_b` and `ck_a` from lines B and A to the foot of the mid-right array
+
+`ck_b`: `C 13000,18756`, `P 13017,18772 y18455 w=36`, `C 13022,18469`, `M 13022,18482 y16982`, `C 13023,16995`.
+`ck_a`: `C 13085,18709`, `P 13102,18724 y18455 w=36`, `C 13108,18471`, `M 13120,18471 x13066 y16952 x13025 ...` as far
+as y 16940. **As drawn, no tap.**
+
+- **The five contacts** each have a hole in all three stripped shots and a ring in both metal shots (`tools/px.py row
+  Y X0 X1 4 acid,acid1,acid1b,metal,metal1` with `18469 13000 13046`, `16995 13000 13046`, `18471 13086 13130`,
+  `18756 12978 13024`, `18709 13062 13108`): at each centre chip 1's fringed shot is green over red (96-152 /
+  142-192), chip 2's near neutral (128-177 / 129-178), the clean shot's red about equal to green (152-180 / 135-187)
+  against cream poly (198-214 / 151-166) beside it. (13108,18471)'s centre is dim in chip 1's metal shot (95-111,
+  neutral) and 156-160 in chip 2's, where (13022,18469)'s reads 195-233: for it the holes decide (trap 26).
+- **The two poly columns** x 12999-13035 and x 13084-13120 under the VCC band (view `ckab_cols.png`: both metal shots
+  and the clean shot at 3x): each is one cream stripe from its upper pad to its foot pad, with field between them
+  (x 13038-13082); no ring in the VCC metal over either; `tools/eof_tee.py v 12999 13035 18485 18740` and `v 13084
+  13120 18490 18695`: none. Line A's metal (y 18700-18722) crosses `ck_b`'s column on the way to its end pad with no
+  ring: the column's two edges are two dark lines across it. A dark spot in the clean shot at (13008,18640) is a
+  blemish: solid poly in both fringed shots (`px.py pt 13008,18640 13020,18600`: red over green 37 and 65, against
+  68 and 69 at the second point), bright metal in chip 2.
+- **Each poly ends at its pads** (trap 32). North of the upper pads the bus field's southernmost poly row
+  (y 18419-18434, another net's; its two edge bars are on both metals) passes, and between it and each pad is
+  field: under `ck_b`'s metal the clean shot is pink at y 18440-18446 (187-191/108-115/121-123, blue equal to green;
+  `px.py col 13022 18410 18446 6 acid1b`), and north of `ck_a`'s pad, in the open, chip 2's stripped shot is
+  148/151/84 and its metal shot plain ground 153/144/78 at y 18446 between two edge lines (`col 13104 18410 18458 6
+  acid1b,acid,metal`). South of `ck_b`'s foot open ground y 18776-18788 (`col 13012 18764 18800 6`), south of
+  `ck_a`'s khaki field y 18734-18752 (`col 13100 18716 18752 6`).
+- **The verticals** (`tools/tl5_tracks.py v 13022 16960 18500`, `v 13066 16930 18490`): bars of 8-13 px at the bus
+  field's 22 px rhythm from y 17109 to 18443 and nothing of 14 px or more between the end pads' rings (`ck_b`'s:
+  y 17000-17016 and 18447-18464), so no pad and no tap (trap 15). No metal leaves either flank: `tools/busl_mdrawn.py
+  v X 16930 18500` at x 12997, 13095 and 13104 finds none, at x 13044 only the jog. One chip alone fails for 20 px
+  or more at seven places; the two longest in chip 2 were read across the wire (`px.py row 17258 13040 13100 6
+  metal,metal1`, `row 17972 12996 13050 6`): chip 1 has the metal at full brightness, and both flanks are plain
+  ground or the row's poly, no arm (trap 41). The clean shot is green over the wires at y 18005-18070 (`ck_a`) and
+  18075-18200 (`ck_b`), interference colours on chip 1, and has two round spots at (13017,18142) and (13037,18147):
+  both metal shots show the metals there at their width with the same bars (view `ckab_dmg.png`, 4x), and chip 2's
+  stripped shot has field at the first spot (118/149/77). There "no tap" rests on the metal shots.
+- **`ck_a`'s leg** y 18460-18482 has a dark line 6-8 px wide at x 13076-13080 in both metal shots: the west edge of
+  its poly column beneath, not a break (`px.py row 18471 13068 13090 2 metal,metal1`: minimum 93 and 58; the same
+  edge under the VCC band, `row 18560`, dips to 73-90 and 56 over 10 px). West of the leg's corner there is bare
+  ground to `ck_b`'s pad ring (`row 18471 13030 13066 4 metal,metal1,acid1b`: dark or plain in both metal shots at
+  x 13034-13054, the clean shot green at 13050-13054).
+- **The jog and `ck_b`'s top pad are two metals** (trap 33; view `ckab_top.png` at 4x, `tools/textmap.py 13000 16926
+  13084 17022 3`). The jog's body is y 16947-16959 and the pad's ring begins at y 16981. Between them, at
+  x 13000-13030, y 16968-16977 is open poly, the pad's own, which is wider than the pad's metal: orange in both
+  metal shots, 152-161/107-116/53-63 in chip 2 and 124-138/66-83/31-44 in chip 1 (`px.py col 13018 16944 16990 3
+  metal,metal1`), against 199-234/170-216/91-134 and 220-240/173-179/69-135 on `ck_b`'s metal 30 px south (`col 13022
+  17022 17031 3`). The two-chip test has no metal for 31 px north of the pad's centre and for 17 px, the ring, south
+  of it (trap 16, test (b)). The pad's poly leaves it west only: pink field north and south of it in the clean
+  shot, green open ground east (x 13039-13054).
+
 ## Ports
 
-`ports.d/trunks.txt`, new in run 2: the ends of the wires run 2 read. The other wires' ends are not in it yet.
+`ports.d/trunks.txt`: the ends of the wires runs 2 and 3 read. The other wires' ends are not in it yet.
 
 | Name | Layer | Place | Direction | Note |
 |---|---|---|---|---|
@@ -927,6 +988,9 @@ verticals to the island is whole (view `isl_row.png`); the island's outline is c
 | `rs_d` | M | (16334-16350, 17400) | out | into `bd2`'s region (its end is (16342,16593)) |
 | `cs_d` | M | (16415-16441, 18535) | in | from `inrow`'s inverter group |
 | `cs_d` | M | (16377-16393, 17400) | out | into `bd2`'s region (drawn on here to y 16160) |
+| `ck_b` | M | (12985, 18745-18768) | in | the clock block's line B, at its end contact (13000,18756) |
+| `ck_a` | M | (13070, 18700-18722) | in | the clock block's line A, at its end contact (13085,18709) |
+| `ck_a` | M | (13013-13037, 16940) | out | the rail up the mid-right array's right edge (drawn on here to y 12921) |
 
 ## Review
 

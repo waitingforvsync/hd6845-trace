@@ -1,4 +1,4 @@
-# Ports of trunks: the ends of the wires run 2 (2026-12-19) re-read. The other wires' ends are not in this file yet
+# Ports of trunks: the ends of the wires runs 2 and 3 (2026-12-19, 2026-12-21) re-read. The other wires' ends are not in this file yet
 # (notes/blocks/trunks.md, Not done).
 # NAME        LAYER  X,Y                DIR  note
 rst_ck        M      13840-13858,18590  in   line S: from inrow's gate 0 (its metal x 13838-13860 from the contact (13850,18537))
@@ -14,3 +14,6 @@ rs_d          P      15790-15815,18555  in   from inrow's inverter group
 rs_d          M      16334-16350,17400  out  into bd2's region (its north end is (16342,16593), bd2)
 cs_d          M      16415-16441,18535  in   from inrow's inverter group, by the contact (16428,18535)
 cs_d          M      16377-16393,17400  out  into bd2's region (this file draws it on to y 16160)
+ck_b          M      12985,18745-18768  in   the clock block's line B, at its end contact (13000,18756)
+ck_a          M      13070,18700-18722  in   the clock block's line A, at its end contact (13085,18709)
+ck_a          M      13013-13037,16940  out  the rail up the mid-right array's right edge (this file draws it on to y 12921; its row taps are mra's)
