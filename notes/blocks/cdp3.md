@@ -278,8 +278,9 @@ ends at y 7821: 4 px undrawn, two nets joined by `@alias` alone. The line now be
 metal across y 7821-7825: `tools/px.py col 8076 7790 7856 3 metal,metal1,acid1b` has bright metal in both chips at
 y 7820-7826 (chip 2 201/170/90, 194/169/87, 195/167/70; chip 1 232/182/85, 220/187/95, 179/166/98); `px.py row 7823
 8052 8100 3` and `row 7845` give the same metal, x 8067-8083 between edge lines at x 8064 and 8085-8088, in both chips
-above and below the old gap, and the clean shot's pink protected strip x 8067-8088 at y 7823; the dark bars at y 7810-7817
-(the south ring of the cell's contact pad at about (8080,7793)) and y 7829-7838 (the north edge of a poly row, which runs
+above and below the old gap, and the clean shot's pink protected strip x 8067-8088 at y 7823; the dark bars at y 7797-7805
+(the south ring of the cell's contact pad at about (8080,7793)), y 7810-7817 (the south edge of the contact's land,
+which `cdp2` draws to y 7817; corrected by review round 7) and y 7829-7838 (the north edge of a poly row, which runs
 on past the metal on both sides) lie outside the 4 px and are in c2 and c3 at the same y (`tools/tl5_tracks.py v 8466
 7770 7870`). View at 5x in both metal shots and the clean shot: `cache/scratch/cdp3/join-before.png`. c2..c7 were
 already joined by drawn metal: this file's `M X,7556 y8040` lies on `cdp2`'s cell lines. c0's line comes in by its pads.)
@@ -770,6 +771,34 @@ the metal x 7835, "port at x 7790"), and three more of the same kind found with 
 `.venv/bin/python tools/sameconn.py 6cbb2524`: connections identical.
 
 Round 6: no findings that change a connection.
+
+### Bit line c1 onto `cdp2`'s `db_b6` metal (run of 2026-12-21)
+
+Round 7 (full review, 2026-12-21 02:01 +0000; a fresh Fable 5.2 reviewer, images in `cache/scratch/cdp3/review-7/`, 2;
+commit reviewed 0543a89c, the commit before the piece c7c5f9ad). Piece: the join at (8076, 7805-7825), region 8040-8110 x
+7780-7860. Told to suspect: two metals end to end on one track (trap 33) at the bars y 7810-7817 and 7829-7838; the line
+not leaving the pad's south side (traps 16, 30); the extraction and the open ends. Checked: `tools/tl5_tracks.py v 8076
+7760 7880` (no stretch without metal in both chips over 10 px); `tools/px.py row` at y 7807, 7813, 7833 (full metal between
+ring and land edge in both chips; on the bar rows the metal's two edge lines stay at x 8064 and 8086 and the bar runs on
+past the metal both ways); the pad has no arm east or west (`tools/textmap.py`, row 7790) and its south ring is 8 px like
+its north ring; `tools/follow.py --gap 10` from the pad south to y 7878 and from y 7823 north through the pad; nearest
+other metal x 8018-8031 with bare ground at x 8044-8058 in both chips; no contact hole in y 7805-7860; `tools/opendiff.py`
+none; c2 and c3 the same bars at the same y; full extraction 0 errors, 0 warnings; `tools/openports.py --prefix cdp3` 12
+joined, 0 far; `tools/unsure.py --names 'db_b6|cdp3_bl_c1'` 0; a view at 5.5x in four shots and an overlay of both files.
+
+- Finding (comment only, confirmed by the tracer's own `px.py col 8076`: dark at y 7793-7802, bright at 7805-7808, dark at
+  7811-7814 with the clean shot 92/62/51): the notes called the bar y 7810-7817 the pad's south ring; the ring is the bar
+  y 7797-7805 and y 7810-7817 is the south edge of the contact's land. Neither is a break. Does not change a connection;
+  the paragraph "c1's line e is `db_b6`" is corrected. The trace file is unchanged since the reviewed commit:
+  `tools/t.sh cdp3 sameconn.py 0543a89c` ends `connections identical`, and `.venv/bin/python tools/sameconn.py 0543a89c`
+  ends `connections identical`.
+- What the piece itself changes, against the commit before it (`.venv/bin/python tools/sameconn.py c7c5f9ad`: 31 lines, all
+  of them `cdp3_bl_c1` and `db_b6` becoming one drawn net, 2518 to 2517 nets): intended, and checked by the reviewer.
+- Not checked: `cdp2`'s own line north of the pad (y 7551-7770; centre-line dark stretches of 16-20 px, e.g. y 7648-7668,
+  where the body is narrow and lies west at x 8068-8078, protected cream in the clean shot: read as metal at one look, not
+  reviewed), and `cdp2`'s cell geometry round the land.
+
+Round 7 (at 0543a89c): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
