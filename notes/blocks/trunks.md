@@ -1034,6 +1034,37 @@ geometry moved with them.
 
 Round 1: no findings.
 
+**Round 2: full review of run 3's piece `ckab`** (2026-12-21 03:12 +0000; a fresh reviewer agent on Claude Fable 5.2, 12 images in
+`cache/scratch/trunks/review-2/`; the commit reviewed is 9d846e68). One wiring piece, a re-read: `ck_b` and `ck_a`,
+x 13000-13120, y 16940-18772; nothing in the trace had changed.
+
+- **Told to suspect**: the 20 px between `ck_a`'s jog and `ck_b`'s top pad on one track; the dark line across
+  `ck_a`'s leg at x 13076-13080; the contact (13108,18471), dim in chip 1's metal shot; line A's metal over `ck_b`'s
+  column and the VCC band over both columns (one 3x view); the verticals where the clean shot is discoloured
+  (y 18005-18200) and at the eleven places where one chip's metal shot alone fails; what leaves each pad on a side
+  the trace has nothing; the verticals between y 17020 and 17950, measured but not viewed.
+- **Checked** (its report): the jog against the pad at 4.5x in four shots with `tools/px.py col` at x 13008, 13022 and
+  13034 (y 16966-16980 open poly in both metal shots, no metal between the jog's south edge and the pad's ring; a
+  dark blot on the jog's corner at (13025-13034, 16950-16960) is on chip 2 only, chip 1 is bright right through, so
+  jog and rail are one metal); the leg at 4.2x (one 6 px dip with bright metal on both sides at three heights: an
+  edge underneath; bare ground between its corner and `ck_b`'s pad); the five contacts (a ring in both metal shots, a
+  hole in chip 2's stripped shot and chip 1's fringed one; (13108,18471) a pitted box); the columns under the VCC
+  band at 3.2x and 5x with `tools/textmap.py` (no ring, no hole, no crossing edge line; the dark spots lie at
+  different places in each shot); line A over `ck_b`'s column at 4.2x (metal bright and unwidened, chip 1's fringed
+  shot solid poly, red over green by 43-73, against green holes at both foot contacts); field north of both upper
+  pads and south and east of both foot pads; the verticals y 17020-18440 at 2.7x in three shots with
+  `tools/tl5_tracks.py` and its own flank scans (no pad, widening or arm in either chip, also where one chip alone
+  fails; plain ground in every gap between rows on all three flanks); the extraction (`ck_a` and `ck_b` separate
+  nets, 0 errors, no net joined only through uncertain items).
+- **Findings**: none.
+- **Not checked** (its words): the metal's body inside each 8-13 px row-edge bar; chip 2's stripped shot under the
+  VCC band (all fringes); chip 1's clean shot on the verticals at y 18005-18200 and 18288-18303, discoloured, so "no
+  tap" there rests on the two metal shots; anything west of x 13000 or north of y 16940. Its remark: in the clean
+  shot the poly reads olive (low blue) under line A's crossing and under the band's south margin on both columns;
+  not a hole colour, and the metal shots and chip 1's fringed shot decide there.
+
+Round 2 (at 9d846e68): no findings.
+
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
 - The four diffusion rectangles x 15349-16409, y 18570-18790, "not looked at in this run": drawn by `padring` run 7 (added capacitance on `rs_b`, `rs_c`, `cs_b`, `cs_c`).
