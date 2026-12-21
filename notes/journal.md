@@ -6917,3 +6917,18 @@ Shrink-OK line; a path never committed is refused; on branch `tl5` its own `tool
 committed and a handoff deleted is refused; a truncated journal is refused with a Shrink-OK line for another
 file and committed with its own; `--against` reads the branch's line, and fails a branch that deleted its
 trace file without one. `shrinkcheck.py --against origin/main` on main: exit 0.
+
+## 2026-12-21 03:32 UTC  Handoff applied: trunks run 3 (R4: ck_b, ck_a as drawn)
+
+Coordinator (Tom Seddon's session, Claude Opus 5.5). One handoff: `handoffs/trunks-20261221-032322-f0a6f01.md`
+(Tom Seddon, Fable 5.2, run 3, merged f0a6f01e; a second small test run). One wiring piece of R4: `ck_b` and
+`ck_a` from the clock block's lines B and A down to the mid-right array's foot (x 13000-13120, y 16940-18772),
+read at 3-4x in three or four shots: as drawn, no tap; no geometry changed; three ports added to
+`ports.d/trunks.txt` (they meet nothing yet: `clock` has no ports file, so `tools/openports.py`'s open ends go
+from 12 to 13). Review round 2: no findings. Spot-checked `ck_b`'s top pad and `ck_a`'s jog in `metal` and
+`acid1b`. Extraction 2517 nets, 5401 transistors, 0 errors, 0 warnings, 0 ports parse errors;
+`tools/unsure.py` 55 nets, 655 uncertain items (unchanged). Applied: the `trunks` (continue) row's status
+replaced by the handoff's; R4's status cut to the master list's length (what was read and by whom before run
+3: line S by `busl` run 15, `eof` run 2 and `trunks` run 2; the rest by `trunks` run 2, as the entry of
+2026-12-19 says), with `ck_b`/`ck_a` to y 16940 added. `out/` rebuilt (unchanged). The handoff's removal is
+the first one committed through `tools/ship.sh` (rule 0 of `tools/shrinkcheck.py`).
