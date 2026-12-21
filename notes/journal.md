@@ -6825,3 +6825,17 @@ append opened the journal for writing before reading it, so each commit left onl
 in place of about 6,700). Restored here: the journal as it was at fc113aca, then each of the seven entries in
 order, taken from its own commit. Nothing else was lost: no other file shrank in those commits. Anyone who
 pulled main in that window and wrote to the journal should check their copy against this one.
+
+## 2026-12-21 00:42 UTC  Issue #23: catch-up commands in the journal are rename records
+
+At the user's request (Tom Seddon's session, Claude Opus 5.5), while no claim was held. New shared module
+`tools/records.py`: which lines of a document are rename records and keep an old name on purpose. As before, a
+line that says "old name" or "former name", and a journal line with "->"; new, a journal line that names
+`tools/rename.py`, and the whole paragraph or fenced block of a catch-up command `tools/rename.py OLD NEW
+...`, so a command wrapped over several lines no longer has to be unwrapped onto one line with "->" to pass.
+`tools/signals.py --docs` and `tools/rename.py` both use it, so a catch-up run in a branch still leaves main's
+records as written. On the present journal it keeps all 318 lines the old rule kept and adds 66 (single lines
+naming the tool, and fence lines). Tested on synthetic text (wrapped command, fenced command, prose naming the
+tool, "->" line, a non-journal file) and end to end in a scratch working tree: after `tools/rename.py rst_ck
+rst_ckq lp_q1 lp_q1z` a wrapped catch-up paragraph kept both lines as written, the prose beside it was
+renamed, and `signals.py --docs` reported nothing. Closes issue #23.

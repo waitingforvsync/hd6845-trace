@@ -14,8 +14,9 @@ dropped.
 Records of renames are left as written, so that the command can be run again in a branch
 after merging main (the catch-up the journal asks for) without rewriting main's own records:
 in the documents, a line that says "old name" or "former name", and in notes/journal.md a line
-with "->" (a rename record or a catch-up command). These are the lines `signals.py --docs`
-passes over.
+with "->" (a rename record) or one that names tools/rename.py, and the whole paragraph or fenced
+block of a catch-up command `tools/rename.py OLD NEW ...` (tools/records.py, which
+`signals.py --docs` uses too, so the two agree).
 
 It does not rename names that a cell builds from a template and a tag (`{}`): change the
 template or the tag in the trace file for those, then run this for the notes with the
@@ -26,6 +27,9 @@ import glob
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import records  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -60,15 +64,12 @@ def main():
             total += k
             if not dry:
                 open(path, 'w').write(''.join(out))
-    def keep(path, line):
-        """A record of a rename: the old name stands there on purpose (as signals.py --docs)."""
-        return ('old name' in line or 'former name' in line.lower()
-                or (path == 'notes/journal.md' and '->' in line))
-
     def sub_doc(path, text):
         out, k = [], 0
-        for line in text.split('\n'):
-            if not keep(path, line):
+        lines = text.split('\n')
+        keep = records.record_lines(path, lines)    # rename records, as signals.py --docs (tools/records.py)
+        for i, line in enumerate(lines):
+            if i not in keep:
                 line, k1 = rx.subn(lambda q: m[q.group(1)], line)
                 k += k1
             out.append(line)

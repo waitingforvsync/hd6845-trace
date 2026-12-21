@@ -15,6 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tracelib
+import records
 
 GLOSSARY = os.path.join(tracelib.ROOT, 'notes', 'signals.md')
 
@@ -66,11 +67,11 @@ def stale_in_docs():
         text = open(path).read()
         if path == GLOSSARY:
             text = text.split('## Former names')[0]
-        for n, line in enumerate(text.splitlines(), 1):
-            if 'old name' in line or 'former name' in line.lower():
+        lines = text.splitlines()
+        keep = records.record_lines(path, lines)      # rename records keep the old name on purpose
+        for n, line in enumerate(lines, 1):
+            if n - 1 in keep:
                 continue
-            if path.endswith(os.path.join('notes', 'journal.md')) and '->' in line:
-                continue      # a rename record in the journal names the old name on purpose (old -> new)
             for old, rx in olds:
                 if rx.search(line):
                     hits.append('%s:%d: %s' % (os.path.relpath(path, tracelib.ROOT), n, old))
