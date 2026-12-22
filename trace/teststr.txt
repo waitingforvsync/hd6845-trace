@@ -28,10 +28,10 @@ N M 16200,2700 teststr_as_gate
 M [ 15771,2898 x15986 y2930 x16035 y2980 x16014 y3160 x15771 ]          # west bottom pad, tab over device A's west contact
 N M 15890,3020 teststr_as_w
 M [ 16120,2898 x16330 y3161 x16087 y2980 x16067 y2930 x16120 ]          # middle bottom pad, tab over device A's east contact
-M 16262,2857:16300,2900                        # its tab over device S's west contact
+M 16262,2857:16309,2900                        # its tab over device S's west contact
 N M 16210,3020 teststr_as_mid
 M 16402,2898:16644,3161                        # east bottom pad
-M 16425,2857:16473,2900                        # its tab over device S's east contact
+M 16422,2857:16473,2900                        # its tab over device S's east contact
 N M 16525,3020 teststr_as_e
 
 # ---- device A: metal-gate field device. Two diffusions 13 px apart (x 16046-16061, field), the top pad's
@@ -43,11 +43,11 @@ C 16006,2952 16090,2951 s=22x22
 
 # ---- device S: poly-gate field device. One poly plate over two active areas with 18 px of field between
 # them under the plate (x 16361-16379).
-M 16339,2820:16398,2879                        # the top pad's stem over the plate's head
+M 16341,2820:16390,2879                        # the top pad's stem over the plate's head
 C 16364,2853 s=22x22                           # stem to plate
 P 16343,2830:16397,2957                        # the plate
-D [ 16264,2855 x16318 y2890 x16361 y2944 x16327 y2905 x16264 ]          # west active area: box, leg, and on under the plate to x 16361
-D [ 16379,2890 x16416 y2855 x16473 y2905 x16412 y2944 x16379 ]          # east active area, from x 16379 under the plate
+D [ 16264,2855 x16330 y2890 x16361 y2944 x16327 y2905 x16264 ]          # west active area: box, leg, and on under the plate to x 16361
+D [ 16379,2890 x16410 y2855 x16473 y2905 x16412 y2944 x16379 ]          # east active area, from x 16379 under the plate
 C 16287,2880 16443,2879 s=22x22
 # The 18 px between the two active areas under the plate are FIELD (thick oxide), not active area. They are
 # drawn as diffusion so that the extraction has the device, and the annotation marks it thick-oxide

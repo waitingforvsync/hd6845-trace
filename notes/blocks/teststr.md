@@ -7,7 +7,8 @@ Package `teststr`: what on the die is not part of the circuit. `trace/teststr.tx
 
 Run 1 (2026-12-22, Tom Seddon's runner, Fable 5.2): the three probe-pad structures north of the top-right bus field
 (x 14884-17604, y 2582-3178) are drawn whole: ten pads, the letters E, A, S, D, four devices and a poly serpentine.
-The extraction has 11 nets and 3 transistors, none joined to the circuit, no `?` item. Structure E is one transistor;
+The extraction has 11 nets and 3 transistors, none joined to the circuit, no `?` item; review round 1 found nothing
+that changes a connection. Structure E is one transistor;
 structure D one transistor whose gate pad is tied to its west pad through the serpentine; structure A/S two
 thick-oxide devices, of which the poly-gate one (S) is in the netlist as `kind=field` and the metal-gate one (A)
 cannot be (no poly). Not drawn: the five alignment squares in the same region, the die marking, the edge stripes,
@@ -117,11 +118,20 @@ Top pad `teststr_as_gate` (15929-16488 x 2583-2826); bottom pads `teststr_as_w` 
   `teststr_as_gate`. Believed: the monitor of the field threshold under aluminium ("A").
 
 **Device S** (16264-16473 x 2830-2957): a poly-gate device over field.
-- A poly plate 16343-16397 x 2830-2957; its head has a contact (16364,2853) under a stem of the top pad (16339-16398
+- A poly plate 16343-16397 x 2830-2957; its head has a contact (16364,2853) under a stem of the top pad (16341-16390
   x 2826-2879; single 5-8 px line at the stem's top, bright metal beyond it at x 16370).
-- Two active areas: boxes 16264-16318 and 16416-16473 x 2855-2905 with contacts (16287,2880) and (16443,2879) under
-  tabs of `teststr_as_mid` and `teststr_as_e`, each with a leg (y 2890-2944) that runs in under the plate: the west one
-  to x 16361, the east one from x 16379.
+- Two active areas: boxes 16264-16330 and 16410-16473 x 2855-2905 with contacts (16287,2880) and (16443,2879) under
+  tabs of `teststr_as_mid` (metal x 16262-16309) and `teststr_as_e` (x 16422-16473), each with a leg (y 2890-2944) that
+  runs in under the plate: the west one to x 16361, the east one from x 16379. The tabs are narrower than the boxes:
+  the inner 12-20 px of each box lie in the open (`px.py row 2868 16296 16345 3 all`: tab's edge line at 16308-16313,
+  open diffusion 174/120/85 to 160/140/88 in chip 2's metal shot, the box's edge line at 16326-16334). The clean
+  shot's line at x 16318 is the tab's margin bar, not the box's edge (review round 1).
+- **Box and leg are one diffusion through a neck about 10 px high** at the box's south-east corner: the box's east
+  edge (x 16330) ends at y about 2892, the leg's west edge (x 16327, in line with the pad's east edge) begins at the
+  box's bottom, y about 2904, and between them a band of diffusion y 2893-2903 runs from the box east into the leg's
+  top in both stripped shots (`sc-acids.png`, 8x; `px.py row 2898` and `row 2902`, `16312 16346 3 acid,acid1b,acid1`:
+  cream 189-202/173-180 from x 16312 to 16330 on row 2898 and 183-199/157-176 at x 16327-16333 on row 2902, no dark
+  line between). The east side mirrors it. This neck is what puts the contact (16287,2880) on the device.
 - **The 18 px between them under the plate are field.** `px.py row 2915 16318 16420 3 all` and `row 2935`: the plate
   has poly's colour in all four shots across its whole width (chip 2 metal blue 50-73; chip 1 green 44-112; chip 2
   stripped red over green by 30-80) and two dark lines across it at x 16360-16363 and 16378-16381, from y 2886 to
@@ -163,4 +173,36 @@ None: no net of these structures reaches another package. `ports.d/teststr.txt` 
 
 ## Review
 
-(none yet)
+### Round 1: full review, 2026-12-22 19:49 +0000 (run 1: the three probe-pad structures)
+
+One fresh reviewer agent (Fable 5.2), 26 images in `cache/scratch/teststr/review-1/`, at commit bae98968. Told to
+suspect: device A's gap and what lies under its stem; device S's bands under the plate, the plate's continuity, the
+two tabs' and the stems' joins to their pads; the serpentine's links, breaks and end contacts; the line x 17050-17055
+between the serpentine's foot and the west bottom pad; the letter D's contacts and bridge; the letters' interiors;
+the letter S's diagonals and the necks; the clean shot's registration; anything left out.
+
+Checked and found as drawn (4x to 8x in two or more shots, with `tools/px.py`, `tools/textmap.py`,
+`tools/teststr_edges.py`): device A's two edge lines at x 16046 and 16061 with field between, no poly and no contact
+under the stem, the stem one metal with the pad (`textmap.py 16006 2798 16096 2836 2`); device S's centre band field
+(no edge at y 2887 or 2943 on column 16370, both on 16352 and 16389), the plate one poly to y 2957, both tabs and
+the stem one metal with their pads (chip 2's stripped shot has no pad-edge ghost over the stem: red 133 against 47-66
+beside it); the serpentine poly on all 2,643 centre-line samples in three shots, every gap scanned, links as drawn
+and none extra, both end contacts with ring and hole; the foot's metal one with the west pad (the line x 17051-17055
+is 5 px with bright metal on both sides and no ghost in chip 2's stripped shot: red 154 or more against about 40 at
+the pad's edge on row 3085); the arm one metal; the letters' interiors diffusion (195/175/132); rings on E, A and S
+in both chips, none on D in either and no bridge; transistors E and D with their contacts; nothing left out in
+14860-17660 x 2400-3340. It noted a dark blob at (16040, 2845-2878) under A's stem in chip 2's two shots only: a
+defect of that die. Not checked beyond a 1.4-1.8x overlay: the letter S's diagonals, the E and D necks, the pads'
+outer edges; the pads' inner frame was taken as the window line without a test.
+
+Finding (geometry only, confirmed by `teststr_edges.py row 2866/2876` and `px.py row 2868`, all shots): device S's
+west box was drawn to x 16318, the clean shot's margin bar of the tab; its edge is at x 16326-16334 in both metal
+shots and chip 2's stripped shot. With it: the west tab's east edge is about 16309 (drawn 16300), the east box's
+west edge about 16410 (16416), the stem's east edge about 16390 (16398). Fixed: the two `D` polygons, both tabs and
+the stem redrawn. The fix leaves box and leg joined only through the neck at the box's corner; the tracer read that
+neck at 8x in all four shots (`sc-acids.png`, `sc-metals.png`; Logic, device S): joined.
+
+`tools/t.sh teststr sameconn.py bae98968`: `connections identical` (11 nets, 3 transistors, 0 errors, 0 warnings).
+`.venv/bin/python tools/sameconn.py bae98968`: `connections identical` (2531 nets, 5417 transistors, 0 errors, 0 warnings).
+
+Round 1 (at bae98968): no findings that change a connection.
