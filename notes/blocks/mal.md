@@ -144,6 +144,40 @@ gives the piece of the ring (375 labels), and the extraction's count of separate
 `tools/sameconn.py 1ff72c17`: connections identical with every trace file, with `TRACE=mal` and with `TRACE=ral`.
 Overlay: `cache/scratch/mal/ov_foot.png` (3x, every trace outlined).
 
+## Review
+
+The cell's copies were reviewed in 2026-11 by the contributor's own independent reviewer (overlays `rv_mal/`; the cell's
+rounds are in `notes/blocks/ral.md`). The rounds below are numbered from run 3 on.
+
+**Round 1, a full review of run 3's batch** (2026-12-22 05:38 +0000; one fresh agent on Claude Fable 5.2; images
+`cache/scratch/mal/review-1/`, 19 used). Pieces: `rails`, `vccfoot`, `vssfoot`, and the change to `trace/ral.txt`.
+Told to suspect: a break or a cut-and-re-fed rail anywhere along the column, above all in the long gaps y 11470-11820,
+13620-15290, 16440-17040 and at y 14459-14472; a jog or a second metal taken for the rail; a contact of a copy that
+now misses the rail (the rails drawn 2-5 px off the cell's pieces); anything not supply touching the rails; whether
+the VCC rail ends at y 18733 or sooner and is one metal with the VCC band; the bar y 18732-18740 across the VSS rail;
+the corner of rail and band; the dark dots (pits or contacts); the 5 px against `padring`'s piece.
+
+What it checked: `trace/ral.txt` alone at 1ff72c17 and now (identical on every layer, the 22 labels the same);
+`tools/sameconn.py 1ff72c17` all three ways; all 42 VSS and 28 VCC contacts of the copies inside the rectangles, and
+every copy on an overlay at 1.5x; no non-supply metal or contact within 7 px of either rail, each rail's edge lines in
+both metal shots along the whole length (the one opening is `larr`'s drawn VCC arm at y 13943-13986), and
+`tools/busl_mdrawn.py v` on nine cuts beside the rails; `tools/tl3_thin.py` again; the three long gaps at 2.2x in chip 2,
+the clean shot's footprint of both rails over the whole column; y 14459-14472 at 4x in three shots; the VCC rail at
+y 14360-14450 (`bl0`'s poly hop beneath, no contact); `vccfoot` at 3.6x in three shots with `tools/px.py` rows 18560,
+18720, 18752 (rail and band one metal, no line at x 2834; the bar near y 18705 is the VCC contact box's south outline,
+metal below it to y 18733-18735; bare ground from x 2670 to 2870 south of that); `vssfoot` at 4x in four shots and by
+text map (the corner one metal, no line across rows 18766-18778; the bars at y 18702-18713 and 18732-18740 run past the
+rail on both sides with metal colour between; the band's two edge lines unbroken from the rail to x 2856; the dots
+chip-specific, the clean shot uniform along the band); the four supply ports and `tools/amr_supply.py`.
+
+Findings: none. Two remarks, geometry only, no change made: both rails drift 2-3 px east from north to south (the
+rectangles stay within about 3 px of the edge lines); and, not this block's, `larr`'s `M 2770,18520:4780,18550` starts
+11 px west of the VCC rail's edge, over m13's diffusion, and joins nothing (in the handoff). Not checked: `tools/unsure.py`
+(no `?` item is new); chip 1's metal shot by view except at the foot (elsewhere by the text tests); a break of under
+about 10 px, which no test used can see; the copies' own geometry.
+
+Round 1 (at 96f72d80): no findings.
+
 ## Not done
 
 1. The Re-read items that name this block are open and are on the Re-read list, not here: R14 (the sizes of inverter
