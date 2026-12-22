@@ -220,9 +220,10 @@ C 6637,3166 s=14x14
 # ===== stretch A, y 2690-3220: six gates in three pairs (2026-11-16; PARTIAL) =====
 # Views cache/scratch/rax/bus2.png (clean), bus2m.png (both metal shots: the bus metals and their
 # pad rings), railA.png, A_cm.png (class maps at 4x); gate positions from tools/railprof.py.
-# Outputs' loads and what lies east of the rail are NOT TRACED.
-#   tcw_m6362a (alias tcw_o2823): low through lc3_w9947 AND tcw_m6320            (pair 1)
-#   tcw_o2993                   : low through lc3_w9947 AND tc1_m7100            (pair 2)
+# Pairs 1 and 2: their loads and second pull-downs east of the rail are in the next section (run 4).
+# Pair 3 (y 3030-3220): its load and what lies east of the rail are NOT TRACED.
+#   tcw_m6362a (alias tcw_o2823): low through lc3_w9947 AND tcw_m6320, or tcw_o2993   (pair 1)
+#   tcw_o2993                   : low through lc3_w9947 AND tc1_m7100, or tcw_o2823   (pair 2)
 #   pair 3: rail contact | gate tcw_o2993 | tcw_o3115 | gate lc3_w9947 | tcw_o3180
 #           (which of the two nodes is the output is not settled: see the notes)
 M 6532,2690 y3200 w=50
@@ -234,8 +235,8 @@ N D 6520,2823 tcw_o2823
 @alias tcw_m6362a tcw_o2823
 P 6338,2813:6372,2847                 # pad (6355,2830) at the top end of the bus metal x 6360
 C 6355,2830
-P 6355,2822:6452,2840                 # its poly east to the arm
-?B 6440,2816:6464,2846
+P 6355,2822:6470,2840                 # its poly east into the arm's buried contact
+B 6443,2816:6488,2846                 # box x 6450-6486: bands, centre plain R=G in chip 1 (run 4, R84)
 # pair 2: rail contact (its box) | gate | node | gate | output, with an arm west
 D 6505,2862:6570,2905
 C 6535,2872
@@ -244,8 +245,8 @@ D 6505,2978:6565,3008
 D 6462,2983:6510,3010
 N D 6535,2993 tcw_o2993
 # the C-shaped poly from that arm down to the first gate of pair 3
-P 6468,3003 6393,3003 6393,3090 6535,3090 w=18
-?B 6452,2990:6474,3014
+P 6474,3003 6393,3003 6393,3090 6535,3090 w=18
+B 6452,2988:6488,3016                 # box x 6452-6487, the same build as pair 1's (run 4, R84)
 # pair 3
 D 6490,3035:6555,3078
 C 6520,3052
@@ -281,6 +282,49 @@ P 6272,3172:6462,3190
 P 6212,2858:6248,2892
 C 6230,2875
 P 6230,2868:6497,2886
+
+# ===== stretch A, east of the rail, y 2690-3030: pairs 1 and 2 are a cross-coupled latch (run 4, 2026-12-22) =====
+# Each output node under the rail runs east into the open (D_E, D_E2), where it has a second
+# pull-down from the rail's contact node (gate: the other pair's output), its depletion load to a
+# pocket of the supply rail x 6690-6742, and the load's gate tie. Measurements: notes, "Run 4".
+#   tcw_o2823 = NOT((lc3_w9947 AND tcw_m6320) OR tcw_o2993)
+#   tcw_o2993 = NOT((lc3_w9947 AND tc1_m7100) OR tcw_o2823)
+# --- the supply rail's north end (y 2698; tc1 has it from y 2895) and load 1's pocket
+M 6716,2698 y2900 w=52
+N M 6716,2800 vcc
+D 6684,2816:6732,2860
+C 6708,2838 s=18x28                   # oval ring in both metal shots, pits in the clean shot
+# --- T_E1: ground strip from the rail's top contact node | gate tcw_o2993 | D_E
+D 6545,2721:6630,2737                 # strip y 2721-2737 (acid red-green 20-37; one line at the rail's edge)
+D 6598,2733:6626,2782                 # under the gate block
+P 6582,2744:6640,2768                 # block with its stub west; one poly with the pad (no field at x 6628-6640)
+P 6636,2740:6668,2772                 # pad
+C 6649,2755                           # top end of the thin metal x 6649
+D 6580,2778:6618,2832                 # D_E (open diffusion)
+D 6545,2820:6582,2832                 # its neck west into pair 1's output node under the rail (one edge line only)
+# --- load 1: strip from D_E under the plate to the pocket; the plate's tab on a buried contact south of D_E
+D 6612,2810:6690,2838
+P 6627,2796:6676,2868                 # plate (under the thin metal)
+D 6584,2828:6610,2860
+P 6596,2843:6630,2866                 # tab of the plate into the box
+B 6582,2830:6612,2868                 # centre plain R=G in the chip-1 metal shot; box on D_E by a single band (see notes)
+# --- the plate goes on south as a column and turns west: gate of T_E2
+P 6632,2860:6652,2932
+P 6586,2906:6640,2930                 # block; the line x 6622-6628 is the diffusion's edge under it
+# --- T_E2: ground strip from pair 2's rail contact box | gate tcw_o2823 | sliver | buried contact | D_E2
+D 6545,2887:6628,2902
+D 6592,2900:6622,2990                 # under the block, the sliver y 2936-2946, the box
+P 6608,2956:6634,2974                 # the pad's poly into the box
+B 6600,2948:6626,2978
+P 6630,2953:6681,2990                 # pad
+C 6649,2968                           # bottom end of the thin metal
+D 6560,2986:6618,3018                 # D_E2: pair 2's output node east of the rail (one line at the rail's edge)
+M 6649,2755 y2968 w=22                # the thin metal: tcw_o2993 to the gate of T_E1
+# --- load 2: the pad's poly runs on south as the plate; strip from D_E2 under it to the supply pocket
+P 6628,2988:6678,3036
+D 6612,2996:6690,3020
+D 6686,2985:6736,3020                 # the pocket's south part: one with tc1's pocket (contact (6710,2979)), no line between
+N D 6712,3008 vcc
 
 # ===== the bus metals south of the column (2026-11-16) =====
 # tools/follow.py and one view of both shots (cache/scratch/rax/m6404s.png, x 6190-6440, y 3690-4430).
