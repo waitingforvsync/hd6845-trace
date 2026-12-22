@@ -1,5 +1,6 @@
-# Ports of clock. Runs 1 and 2 (2026-12-22) list the gate row's (y 18440-19060) and the wiring region's; the driver logic's and
-# the output stage's wires that leave the package are not listed yet (notes/blocks/clock.md, Not done).
+# Ports of clock. Runs 1 and 2 (2026-12-22) list the gate row's (y 18440-19060) and the wiring region's. The driver logic has
+# none of its own (run 3: its lines, VSS and VCC come from inside the package); the output stage's wires that leave the package
+# are not listed yet (notes/blocks/clock.md, Not done).
 # NAME        LAYER  X,Y                DIR  note
 ck_a          M      13070-13090,18711  out  line A's east end; trunks' end contact (13085,18709) and its wire north
 ck_b          M      12985-13010,18757  out  line B's east end; trunks' end contact (13000,18756) and its wire north
