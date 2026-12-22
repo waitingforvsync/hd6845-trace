@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-22 15:17 +0000 |
-| Updated | 2026-12-22 16:57 +0000 |
-| Region | 10850-12060 x 19100-19950 |
-| What | continue: the driver logic re-read from the stripped shots (R62, AMB-007): its 14 transistors, every contact, the ties on the pull-up gates, the east edge where the seven metals from the wiring region end; its ports |
+| Updated | 2026-12-22 18:03 +0000 |
+| Region | 9380-11000 x 18790-19950 |
+| What | continue: the output stage re-read from the stripped shots (R62): its 13 transistors, every contact, the two load ties, ck_ga's load, ck_out's branches, the supply metals, the contact (10985,19901); its ports |
 | Branch | clock |
 | Status | tracing (part merged e05874b at 2026-12-22 18:02 +0000) |
