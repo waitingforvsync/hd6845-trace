@@ -124,10 +124,10 @@ P 6368,3423:6402,3457                 # pad (6385,3440)
 C 6385,3440
 P 6361,3338:6395,3372                 # pad (6378,3355)
 C 6378,3355
-P 6378,3340:6562,3358                 # gate at y 3338-3360
+P 6378,3340:6578,3358                 # gate at y 3338-3360; its end x 6579 over field (review 5)
 P 6391,3376:6425,3410                 # pad (6408,3393)
 C 6408,3393
-P 6408,3393 6470,3393 6500,3417 6572,3417 w=20   # gate at y 3407-3427
+P 6408,3393 6470,3393 6500,3417 6578,3417 w=20   # gate at y 3407-3427; its end x 6579 over field (review 5)
 P 6205,3508:6241,3542                 # pad (6222,3526)
 C 6226,3526
 P 6222,3520:6572,3540                 # gate at y 3520-3540
@@ -214,7 +214,7 @@ B 6638,3200:6660,3222
 # is NOT TRACED (it may lie on diffusion there: notes).
 P 6577,3086:6600,3218                 # the column, from its top end y 3086 (run 5; x 6575-6600, the rail's edge lies on its west 5 px)
 P 6584,3200:6632,3218
-P 6628,3202:6644,3218                 # firm (run 5): px.py row 3210: poly to x 6628, one band x 6632-6644, the box's centre x 6647-6653
+?P 6628,3202:6644,3218                # px.py row 3210: poly to x 6628, a band x 6632-6646 with a 4 px plateau, the box's centre x 6647-6653: an entry by hue, not provable at this width (run 5, review 5)
 N P 6592,3170 tcw_o3240
 # stack 1's first gate poly runs on east of the rail to a pad with a metal contact (6616,3272);
 # a thin metal goes north from it along x 6620 and north-east to a contact (6637,3166) on a pad
@@ -347,7 +347,7 @@ M 6494,3060:6580,3212
 M 6555,3205:6580,3240
 # --- the active area: a strip in the open west of the rail (x 6467-6492, edge line x 6461-6467) and the
 # nodes under the rail; both gate bands cross all of it (W about 68)
-D 6490,3037:6555,3078                 # top ground box
+D 6508,3037:6555,3078                 # top ground box (west edge x 6503-6509 above y 3060: review 5)
 C 6520,3052
 D 6467,3062:6494,3169                 # west strip: ground arm | band 1 | tcw_o3115 | band 2 | lower ground node's west part
 D 6488,3070:6535,3207                 # under the rail: ground box | band 1 | tcw_o3115 | band 2 | lower ground node

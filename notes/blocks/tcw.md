@@ -14,8 +14,9 @@ Partial. 30 transistors in `trace/tcw.txt` (plus the pull-downs in `trace/fld.tx
   `tcw_o2993` OR `rst_c`); `tcw_o2993` = NOT((`lc3_w9947` AND `tcw_o3240`) OR `tcw_m6362a`);
   `tcw_o3550` = NOT `rst_c`. `tcw_m6320` changes at each falling edge of `lc3_w9947`; `rst_c`
   puts it low. `tc1_m7100` is `tcw_o3240` (buried contact (6462,3211), run 5). All loads and ties
-  are drawn; AMB-015's three items and R84's two are firm. One `?` is left: the bus metal
-  `tcw_m6362b` (x 6362, y 3437-3570).
+  are drawn; AMB-015's three items and R84's two are firm. Two `?` are left: the bus metal
+  `tcw_m6362b` (x 6362, y 3437-3570), on which `tcw_o3240`'s equation rests, and the last 10 px
+  of `tcw_o3240`'s poly L into its load's tie box (6628-6644, 3202-3218).
 - y 2500-2690: not looked at.
 
 Views of the serial work of 2026-11-16 are in `cache/scratch/rax/`; the runs' own in
@@ -493,10 +494,11 @@ shots), `c1`, `c2` (6x, the box (6467,3564)), `e1`, `e2` (5x), `e3` (4x, stretch
 rail), overlays `ov5a`, `ov5m`, `ov6e`, `ov6w`. Profiles: `cache/scratch/tcw/p.sh row|col`
 (`tools/px.py` in the four shots: clean | stripped with red minus green | metal | metal1).
 
-As extracted (full extraction, 0 errors, 0 warnings):
+As extracted (full extraction, 0 errors, 0 warnings; `tools/unsure.py --equations`: all firm but
+`tcw_o3240`, whose middle gate is `tcw_o3550` only through the uncertain bus metal `tcw_m6362b`):
 
     tcw_m6320  = NOT( tcw_o3240 AND (tcw_o2993 OR lc3_w9947) )
-    tcw_o3240  = NOT( tcw_m6320 AND tcw_o3550 AND (tcw_m6362a OR lc3_w9947) )      (run 3; now firm)
+    tcw_o3240  = NOT( tcw_m6320 AND tcw_o3550 AND (tcw_m6362a OR lc3_w9947) )      (run 3; rests on ?M tcw_m6362b)
     tcw_m6362a = NOT( (lc3_w9947 AND tcw_m6320) OR tcw_o2993 OR rst_c )            (run 4)
     tcw_o2993  = NOT( (lc3_w9947 AND tcw_o3240) OR tcw_m6362a )                    (run 4; tc1_m7100 is tcw_o3240)
     tcw_o3550  = NOT rst_c
@@ -524,7 +526,7 @@ changes state at every falling edge of `lc3_w9947`, and `rst_c` puts it low (`tc
 2. **The lower node is on the rail**: contact (6507,3186). `textmap.py` of (6490-6525, 3170-3202):
    a bright centre inside a dark ring in both metal shots, pits in the stripped shot, a green spot
    in the clean shot. So pair 3 is two pull-downs side by side from `tcw_o3115` to ground, between
-   the ground box (6490-6555, 3037-3078, contact (6520,3052)) and this contact. The label
+   the ground box (6508-6555, 3037-3078, contact (6520,3052)) and this contact. The label
    `tcw_o3180` is gone: that node is `vss`.
 3. **The active area runs west of the rail** as a strip x 6467-6490, y 3062-3169 (`p.sh col 6478`);
    the lines at x 6484, 6487, 6490 between it and the nodes under the rail lie at a different x in
@@ -603,9 +605,11 @@ changes state at every falling edge of `lc3_w9947`, and `rst_c` puts it low (`tc
     x 6442, band x 6446-6456, centre x 6460-6468 neutral, band x 6472-6482, the diffusion tongue
     (y 3551-3565, `p.sh col 6498`) from x 6485 to the rail: the same sequence, to a few px, as R84's
     two boxes (`px.py row 2831`, `row 3002`). `c1`, `c2`.
-15. **The poly L of `tcw_o3240` enters the load's tie box** (was `?P` for its last 10 px):
-    `p.sh row 3210`: poly to x 6628, one band x 6632-6644, the box's centre x 6647-6653. The line at
-    x 6605-6611 on that row is the thin metal's west edge.
+15. **The poly L of `tcw_o3240` and the load's tie box: still `?P` for its last 10 px.**
+    `p.sh row 3210`: poly to x 6628, a band x 6632-6646, the box's centre x 6647-6653. I drew it
+    firm; the reviewer found a 4 px plateau inside the 14 px band (hue of a poly entry, no field
+    colour, not provable at this width), so it is `?` again. The line at x 6605-6611 on that row
+    is the thin metal's west edge.
 16. Not changed: `?M 6375,3437 y3570 w=20` (`tcw_m6362b`). `px.py row 3480`, `row 3510` and `col
     6366` put the metal at x 6355-6370, from y 3438 to y 3575, west of where it is drawn; its two
     pads were not looked at in this run (R20). Not done.
@@ -678,6 +682,12 @@ the rail), not through a boundary of this package.
 10. **The plate, its arm and the pad (6623-6656, 3148-3180) are drawn as one poly** (run 5), on
     single lines of 6-8 px where the diffusion's edges pass under. If the pad were a poly of its own
     `tcw_m6320`'s thin metal would end on a pad that drives nothing.
+
+11. **T_C's width** (run 5, review round 5): the strip's tail (6603-6613, 3144-3176) is a sliver of
+    5-6 px at y 3166 that neither I nor the reviewer could class. With it T_C is 69 wide, without
+    it about 41. The connection is the same.
+12. **The last 10 px of `tcw_o3240`'s poly L** into the tie box of its load (`?P 6628,3202:6644,3218`):
+    "Run 5", item 15. If it did not enter, the column (T_C's gate) would be on no net but the L.
 
 ## Review
 
@@ -840,6 +850,52 @@ diffusion drawn from x 6512 now); the gate row y 2910-2930 reaches about x 6555 
 
 Round 4 (at c93b933): no findings that change a connection.
 
+### Run 5's review (2026-12-22)
+
+Round 5, full review of run 5's two pieces (pair 3 and its unit, y 3030-3245; the re-reads in
+stretch B, y 3230-3620), by a fresh agent on Claude Fable 5.2, at commit d57c4fa, 2026-12-22.
+Told to suspect: the buried contact (6443-6473, 3195-3225) that joins `tc1_m7100` to `tcw_o3240`;
+whether T_C's column lies on diffusion; the contact (6507,3186); the tie box (6622-6648,
+3076-3099) and whether arm, plate and pad are one poly, apart from the head south of it; the strip
+west of the rail; the moved tie of `tcw_o3550`'s load and its 9 px strip; the box (6448-6486,
+3548-3580) and the lobe south of it; the strip of stacks 1 and 2; anything undrawn in x 6440-6507.
+It made 20 views at 4.5-7x in all shots (`cache/scratch/tcw/review-5/`) and measured with
+`px.py`, `textmap.py`, `opendiff.py`, `unsure.py --equations`.
+
+Findings, none of which changes a connection; all checked by me:
+
+1. The notes called `tcw_o3240`'s equation "now firm"; `unsure.py --equations` prints DEPENDS,
+   through `?M 6375,3437 y3570`. Confirmed (my own run of it); the notes and `notes/operation.md`
+   corrected.
+2. The top ground box's west edge is x 6499-6508 above y 3060, not x 6490. Confirmed (`p.sh row
+   3048`: field to x 6500, edge x 6503-6509; `col 6486`: field to y 3054). `D 6508,3037:6555,3078`.
+3. Gate rows: the rows y 3340-3358 and y 3407-3427 run on over field to about x 6578 (drawn 6562,
+   6572). Confirmed (`px.py row 3349`, `row 3417`: poly to x 6579); both extended. `tcw_o3550`'s
+   row is 26-28 long west of the rail (drawn 18 all along) and runs to about x 6594: not changed
+   (one path of one width; over field at its end).
+4. T_C's tail at y 3166 is a 5-6 px sliver it could not class: width only. Ambiguity 11.
+
+It could not check claim 13 (the poly L's entry into the tie box: a 14 px band with a 4 px
+plateau): I had drawn it firm and put it back to `?P` (Ambiguity 12); `tcw_m6362b`'s metal and
+pads (outside the round; it saw no metal on the track at y 3385-3415, which is between the two
+lines: `tcw_m6362a` ends at y 3368, `tcw_m6362b` starts at y 3437); and the poly row y 3172-3190
+under its three thin metals west of x 6440. Found as drawn: the contact (6507,3186) (pits, ring
+and bright centre, green speck); both bands across the whole active area; the single edge lines
+across the column at y 3106 and y 3177; strip, band, centre, band, poly at the tie box (`row
+3086`); arm, plate and pad one poly; field at y 3186-3192; the turn south into the box of
+`tc1_m7100`, box and arm sharing one west outline (x 6450-6456, y 3198-3240), the sliver R=G in
+chip 1 like the box's centre; only the four gate rows west of the rail; the strip of stacks 1 and
+2 diffusion (red minus green 17-23 against -5 to -14); strip and arm of the inverter's tie
+continuous (`col 6608`), no box at the plate's west end; the west box as R84's; the lobe a dark
+rim enclosing nothing.
+
+Geometry-only fixes (items 2 and 3) and the `?` put back, against the reviewed commit:
+
+    tools/t.sh tcw sameconn.py d57c4fad        ->  connections identical
+    .venv/bin/python tools/sameconn.py d57c4fad ->  connections identical
+
+Round 5 (at d57c4fa): no findings that change a connection.
+
 ## Not done
 
 - **The bus metal `tcw_m6362b`** (`?M 6375,3437 y3570 w=20`): the metal is at x 6355-6370 from
@@ -847,6 +903,9 @@ Round 4 (at c93b933): no findings that change a connection.
   where it is drawn. Look at its two pads, (6385,3440) and (6385,3567), for the ring and bright
   centre (R20), redraw the line on its place and make it firm. It carries `tcw_o3550` to the middle
   gate of stretch B's stack.
+- **`?P 6628,3202:6644,3218`**: the last 10 px of `tcw_o3240`'s poly L into its load's tie box
+  (Ambiguity 12): wants a read at 8x in the chip-2 stripped shot and a control box of the same
+  build (the tie box (6622-6648, 3076-3099) has the same entry from the east).
 - **y 2500-2690**: not looked at. The supply rail ends at y 2698 and the ground rail is drawn from
   y 2690. `tc1` run 12 joined the four lines of R8 across x 6400-6750 there; whether any gate
   stands in it is not known (`.venv/bin/python tools/undrawn.py 6380 2500 6760 2700`).
