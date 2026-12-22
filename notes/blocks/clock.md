@@ -2,15 +2,16 @@
 
 ## Status
 
-(Rewritten at every run; run 1, 2026-12-22 15:40 +0000.) `trace/clock.txt`: 45 transistors, all four groups drawn
-(gate row, wiring region, driver logic, output stage), read on 2026-11-14/15 mostly from the metal shot.
-**Re-read from the stripped shots and reviewed: the gate row** (g5, g6 by `eof` run 73; g1-g4, their links, the
-two drops, the supply and signal contacts, lines A and B across the loads by run 1: as drawn, no connection
-changed; "Run 1" below). The wiring region, the driver logic and the output stage have **not** had that re-read
-(R62 stands for every contact there). Nine `?` items are left (the six islands' ties `?B`, one `?P`, the two load ties `?B` of the output
-stage). The package extracted alone reports two errors, "no metal
-over it", for the contacts (12700,19185) and (12700,19337): their metal is `padring`'s leg (piece `vcce`), so
-the full extraction has none.
+(Rewritten at every run; run 1, 2026-12-22 15:56 +0000.) `trace/clock.txt`: 45 transistors, all four groups drawn (gate row,
+wiring region, driver logic, output stage), read on 2026-11-14/15 mostly from the metal shot. **Re-read from the
+stripped shots and reviewed: the gate row** (g5, g6 by `eof` run 73; g1-g4, their links, the two drops, the
+supply and signal contacts, lines A and B across the loads by run 1, review round 1: as drawn, no connection
+changed, geometry corrected; "Run 1" below). The gate row's VSS rail is drawn on west as the arm that feeds the
+output stage's and the driver logic's VSS metal. The wiring region, the driver logic and the output stage have
+**not** had the re-read (R62 stands for every contact there). Nine `?` items are left (the six islands' ties
+`?B`, one `?P`, the two load ties `?B` of the output stage). The package extracted alone reports two errors,
+"no metal over it", for the contacts (12700,19185) and (12700,19337): their metal is `padring`'s leg (piece
+`vcce`), and the full extraction has none.
 
 ## Not done
 
@@ -35,7 +36,9 @@ By group, in the order to take them (each is one run: survey once, re-read every
    px west of its metal. Ports: `ck_out` at (10847-10867,19310) (`trunks`), the VCC feed from the left
    (9380,19095-19145).
 4. Gate row, geometry only (no net differs): g6's tie box and strip (`eof`'s Ambiguity 233; the strip's lower
-   end y about 18727, drawn to 18738); the VCC band's south edge line is y 18672-18676 (drawn 18668).
+   end y about 18727, drawn to 18738); the VCC band's south edge line is y 18672-18676 (drawn 18668). Not seen
+   directly by anyone: the plate's poly entering each tie box of g1-g4 (under and between lines A and B; the
+   reviewer found no field colour between g1's plate and its box at 1 px in the clean shot).
 
 ## Summary
 
@@ -352,7 +355,7 @@ the bundle that climbs the left bus field. Seen at 1x; not in the trace.
 
 ## Run 1 (2026-12-22): the gate row re-read from the stripped shots (R62), and three `?` items gone
 
-Tom Seddon's session, Claude Fable 5.2, claimed 2026-12-22 15:05 +0000. Region 11040-12460 x 18430-19070 and the
+Tom Seddon's session, Claude Fable 5.2, claimed 2026-12-22 15:17 +0000. Region 11040-12460 x 18430-19070 and the
 VSS arm west of it to x 10755. No connection changed (`tools/sameconn.py`, under Review). Images
 `cache/scratch/clock/` (`s1_*`, `g12*`, `mos*`, `sw_quad`, `g2out_quad`, `ov_pair1`, `west_metal`); the survey
 with its commands is `cache/scratch/clock/survey.md`.
@@ -425,6 +428,14 @@ acid`). The tall-load cell's tie box and the next gate's: below.
   output diffusion (`col 11287`: 156-164/133-143), against field 150-157/155-158 west of g1's gate (`col
   11226`). `D 11347,18840:11410,18876` added to the cell: W about 72 (g2, g4) against about 46 (g1, g3, g5; the
   channel's north edge is at y 18804-18807). The geometry list's "pull-down widths of g1-g5 (not looked at)".
+- From review round 1 (below), in `ckg_s`: the load plate ends over the strip at the edge y 18712-18714, not at
+  18722 (`px.py col 11410 18696 18732 2 acid1b,metal`, `col 11671`: salmon to y 18710, then tan), so the load is
+  about 26/41, not 30/50; only its west part, x 11357-11373, runs on down as the tab to the box (`px.py row
+  18719 11347 11400 3 acid1b,metal`: pink field x 11377-11384 between tab and strip); the strip's east edge line
+  is x 11415-11424 (drawn to 11421); the box under the rail ends east at x 11417-11423 (`px.py row 18825 11390
+  11446 3 acid1b,metal,metal1`; at g4 x 11678-11684), drawn to 11435 before; the output's diffusion south of the
+  rail is x 11397-11416 at y 18862 (`px.py row 18862 11390 11446 3 acid,metal`). And the vertical VSS metal is x
+  10765-10813 down to y 19700 (`px.py row 19300 10743 10830 4 metal,metal1`, `row 19500`, `row 19700`).
 - The links' y: edge lines at y 18958 and 18982 in chip 2's stripped shot (drawn 18950/18952-18975/18980): now
   18959-18981, for g1's input link and both pair links.
 - The VCC band's north edge line is y 18514-18518 in both metal shots (`px.py col 11700 18496 18532 2
@@ -466,3 +477,49 @@ Run 1 lists the gate row's; the other groups' are in Not done. `ports.d/clock.tx
 names. Two meetings it lists with differing names are not joins: the band's west end and `eof`'s pad
 (10897,18469), which lies 48 px north of the band under a bus line; the band's east end and `trunks`' `ck_a`,
 which is line A 32 px south of the band. `tools/openports.py --prefix clock`: no open end.
+
+## Review
+
+**Round 1: full review of the gate row** (run 1's piece; 2026-12-22 15:56 +0000; one fresh agent, Claude Fable 5.2, 27 images in
+`cache/scratch/clock/review-1/`), at commit f585e98e. Covered: g1-g4 (both cells and their copies, g5 where
+`ckg_t` changed), the links, the two drops, the contacts, lines A and B across the loads, the two line contacts
+and their wide polys, the bus pieces, the VSS arm, the removed `?` items, the ports. Told to suspect: every
+contact (drawn from the metal shot in November; trap 26), above all g2's and g4's output pads where chip 2's
+stripped shot is unclear; hidden contacts of lines A and B on plates and tie boxes and at (12235,18757); the
+load ties under and between the lines; the narrowed tie box of `ckg_t`; `ckg_s`'s tongue (diffusion or not, one
+piece with the ground box, the edge across the gate, trap 29); the poly columns 16 px apart at g1 and g3 and
+the links' neighbours; the VSS arm (one metal, no contact, its corner); anything undrawn.
+
+What it checked (4x and more in two or more shots, `px.py`, `textmap.py`, `railprof.py`, `opendiff.py`,
+`clock_hole.py`, the extraction) and found as drawn: the contacts (11419,18947) and (11681,19080) (ring and
+bright centre in both metal shots, green hole in both chip-1 stripped shots; chip 2's stripped shot blotted
+there); no contact of line A or B on any plate, tie box or strip of g1-g4 (line B dim, red 134-169, over the
+boxes against 205-226 at the controls), none at (12235,18757) or (11419,19010); field between g1's and g2's
+boxes, between the two wide polys at x 12197-12209, between the columns 16 px apart at g1 and g3, between the
+two input links, and between line A's pad and `ck_out`'s poly; the tongue at g2 and g4 (chip 2's stripped shot
+red minus green 18-28 against 0-5 on field; one piece with the ground box: a 4 px dark band at the rail's edge
+against 10-12 px where field lies south), none at g1, g3, g5; the ties (under line B no field colour between
+g1's plate and its box at 1 px; g2's box open east into the strip) and the output boxes; the copies g3, g4, g5
+by overlay; the VSS arm (one metal to x 10766, bare ground west and north of the corner, no contact, nor on the
+poly at (10725-10860, 18937-18955)); the bus pieces, the ports (the lines end at x 13092 and 13004), the removed
+items (full extraction 0 errors); nothing undrawn in the region. Not checked: the poly's entry into the tie
+boxes is not seen directly (chip 1's fringed shot has a green sliver at x 11286-11291 at g1 and g3, read by the
+reviewer as poly on bare silicon); g5's input contact (11772,18467) has a dim centre in chip 2's metal shot and
+a bright one in chip 1's (judged present; not this run's piece); the other three groups.
+
+Findings, all three confirmed by the tracer with the profiles cited under "Run 1", all **geometry only**, fixed:
+
+1. `ckg_s`'s plate `P 11355,18672:11445,18722` ends over the strip at y about 18713; only x 11357-11377 runs on
+   down as the tab, and (11378-11392, 18714-18730) is field. Fixed: plate to y 18713, tab x 11355-11376.
+2. `ckg_s`'s box under the rail `D 11322,18800:11435,18850` ends at about x 11420, and the strip's east edge is
+   about x 11421, not 11425. Fixed (and the output's diffusion south of the rail narrowed to x 11396-11420).
+3. The vertical VSS metal `M 10755,18926:10815,19815` is x 10767-10812. Fixed: x 10765-10813.
+
+Proof that the fixes changed no connection (against the reviewed commit):
+
+```
+tools/t.sh clock sameconn.py f585e98e           -> connections identical
+.venv/bin/python tools/sameconn.py f585e98e     -> connections identical
+```
+
+Round 1 (at f585e98e): no findings that change a connection.

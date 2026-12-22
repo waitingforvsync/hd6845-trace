@@ -48,18 +48,18 @@ P 11278,18880:11305,18960          # output continues down in poly
 @cell ckg_s tag=g2
 C 11402,18645 s=34x30              # supply
 D 11380,18626:11434,18668
-D 11395,18666:11425,18802          # down through the load to the pull-down
-P 11355,18672:11445,18722          # load gate
-P 11355,18720:11390,18760          # ... tab to its buried contact
+D 11395,18666:11421,18802          # down through the load to the pull-down (east edge line x 11415-11424 at y 18782; review round 1)
+P 11355,18672:11445,18713          # load gate: over the strip it ends at the edge y 18712-18714 (L about 41, drawn 50 until review round 1)
+P 11355,18711:11376,18760          # ... tab to its buried contact, x 11357-11373 (field x 11377-11384 between it and the strip at y 18719)
 B 11351,18724:11393,18762
 D 11353,18728:11400,18762          # output under the buried contact
-D 11322,18800:11435,18850          # pull-down under the rail: ground | gate | output
+D 11322,18800:11420,18850          # pull-down under the rail: ground | gate | output (east edge x 11417-11423; review round 1)
 D 11347,18840:11410,18876          # ... and on south of the rail: a tongue of the ground box west of the gate (x 11347-11366), the
                                    # output's diffusion east of it, the edge across the gate poly at y 18872-18878 in both metal shots
                                    # (W about 72; the tall-load cell has no tongue: W about 46). Run 1, 2026-12-22.
 C 11340,18825 s=30x34              # ground
 P 11366,18796:11392,18960          # input gate, comes up from below
-D 11402,18848:11436,18880          # output on down to a buried contact
+D 11396,18848:11420,18880          # output on down to a buried contact (x 11397-11416 at y 18862, widening to the box)
 D 11402,18878:11444,18915
 B 11399,18877:11446,18916
 P 11406,18882:11440,18960          # output continues down in poly
@@ -311,7 +311,7 @@ M 11668,19066:11900,19089
 # ====================================================================
 
 # ---- supplies
-M 10755,18926:10815,19815          # VSS: begins at the corner of the gate row's arm (no metal at x 10735-10835 on y 18880 and 18910;
+M 10765,18926:10813,19815          # VSS (edge lines x 10763 and 10815 at y 18946 to 19700): begins at the corner of the gate row's arm (no metal at x 10735-10835 on y 18880 and 18910;
                                    # metal x 10767-10811 from y 18928 on). Not "down from the core", as this said until run 1.
 M 9940,19760:10815,19815           # VSS bus under the arrays
 N M 10785,19500 vss
