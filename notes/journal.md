@@ -6932,3 +6932,21 @@ replaced by the handoff's; R4's status cut to the master list's length (what was
 3: line S by `busl` run 15, `eof` run 2 and `trunks` run 2; the rest by `trunks` run 2, as the entry of
 2026-12-19 says), with `ck_b`/`ck_a` to y 16940 added. `out/` rebuilt (unchanged). The handoff's removal is
 the first one committed through `tools/ship.sh` (rule 0 of `tools/shrinkcheck.py`).
+
+## 2026-12-22 03:51 UTC  nextwork.py passes over packages whose handoff is waiting
+
+At the user's request (Tom Seddon's session, Claude Opus 5.6), while the trace runner was working on `trunks`.
+`tools/nextwork.py` listed the waiting handoffs but did not use them: once a run had finished a package and
+released its claim, the package's Queue row still read as open until the coordinator applied the handoff, so
+the tool offered the same package again, and told a loop runner that there was work. Now a Queue row is passed
+over while a handoff of a prefix it names waits, and a Re-read item while a waiting handoff of a block it
+names speaks of it ("Status line" and "Re-read items" sections); the detail lines list what was passed over.
+With nothing else free the answer is `nothing free` (exit 3), not `work`. A package released with work left is
+passed over too, until its handoff is applied; one asked for by name can still be taken, from its newest
+handoff. `/trace6845` step 2 and `notes/workflow.md` step 1 say so.
+
+Replayed with the old and the new tool: before `cdp3`'s handoff was applied (2fb006fa^) the old tool offered
+`cdp3`, whose one join was drawn, and the new one `trunks`; before `trunks` run 3's (78e78b10^), `trunks` and
+`mal`. Simulated from today's main: `trunks` released with its three handoffs waiting (old `trunks`, new
+`mal`); only `trunks` and R4 left (old `work`, new exit 3; exit 0 again once they are applied); nothing left
+(exit 4, both).

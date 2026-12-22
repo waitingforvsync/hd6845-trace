@@ -35,8 +35,9 @@ From the **Queue** of `notes/work-packages.md` (higher rows first), or a `partia
 in the wave tables whose notes list what is left, or an item of the Re-read list. Run
 `tools/claim.py list` first: a package that is claimed is taken. `tools/nextwork.py` prints
 the first row or item that can be taken now, by `/trace6845`'s rules (exit status 0), or that
-nothing can (3: claims or handoffs may still bring work; 4: nothing left). If what you want to do
-is not on the list, ask the coordinator to add it rather than inventing a region.
+nothing can (3: claims or handoffs may still bring work; 4: nothing left). It passes over a
+package whose handoff the coordinator has not applied yet, since its row is then out of date
+(2026-12-22). If what you want to do is not on the list, ask the coordinator to add it rather than inventing a region.
 
 The master list and the block notes are too long to read through (2026-11-30).
 `.venv/bin/python tools/brief.py` prints the claims, the handoffs waiting and the Queue, one

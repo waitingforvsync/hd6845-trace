@@ -110,6 +110,9 @@ the **Queue** in `notes/work-packages.md` that:
 - is not claimed (`tools/claim.py list`), and whose region does not overlap a claim whose
   status is not "merged";
 - is not done or closed (`tools/brief.py` marks such a row `[done]`);
+- has no handoff waiting (`handoffs/PREFIX-*.md`, 2026-12-22): until the coordinator applies it
+  the row is out of date and may name work that is finished. (Told to take such a package by
+  name, read its newest handoff first: that, not the row, says what is left.)
 - is tracing work: skip `rename` (it is `/refresh6845`'s, and a claim `rename` is a refresh in
   progress, not a package) and `verification`, which is the coordinator's;
 - for a row of several parts (`tl1`-`tl6` "in six parts"): the lowest-numbered free part.
@@ -122,8 +125,8 @@ the **Queue** in `notes/work-packages.md` that:
 
 **When no Queue row is left to take** (every row done, closed or claimed), the tool names a
 **Re-read item** instead (`notes/work-packages.md`, "Re-read list"; added 2026-12-20): the first
-whose status is open (not done, struck out or standing), that no claim names and whose region
-overlaps no claim. Claim the prefix of the block it names (the first one in its Block column not
+whose status is open (not done, struck out or standing), that no claim names, whose region
+overlaps no claim, and that no waiting handoff of a block it names speaks of. Claim the prefix of the block it names (the first one in its Block column not
 yet listed as done in its status, for an item that covers many blocks) with `--what "R<n>: ..."`
 (the tool reads that "R<n>:" as the item being taken), and work it as a `(continue)` run of that
 package: the item's "What to re-read" is your Not done, and its status line is what your handoff
