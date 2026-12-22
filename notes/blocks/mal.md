@@ -108,6 +108,12 @@ unchanged there. `trace/mal.txt`: `M 2606,7938:2659,18826` (vss) and `M 2781,793
   end: `--min 13` there lists y 18731-18770 (40 px, to the end of the range; chip 2 at most 163, chip 1 at most 153),
   which is the control. The test cannot see a break shorter than about 12 px, and a metal crossing inside a break would
   hide it; neither is seen on any view.
+- The VCC rail's east 10 px alone (`tools/tl3_thin.py 2821 2830 7940 18725 --thr 170 --min 12`) are bright metal all
+  the way but for three bars of 14-15 px (y 8099, 10569, 15435). No 10 px strip of the VSS rail is as clean (contacts,
+  boxes and lengthwise edges lie under every part of it: 23 to 52 stretches of 14 px or more on each of four strips),
+  so for it the full-width test and the views carry the reading. The whole column in four strips at 0.5x, chip 2's
+  metal shot: `cache/scratch/mal/col_metal.png` (`tools/t.sh mal mosaic.py 2560 7930 310 2730 --offsets "0,0 0,2725
+  0,5450 0,8175" --scale 0.5 --layer metal`): both rails unbroken in every strip.
 - y 14459-14472 (`cache/scratch/mal/d14465.png`, 4x, three shots; `tools/t.sh mal textmap.py 2596 14440 2672 14490 3`):
   the north edge of `bl0`'s poly row y 14465-14492 lying 6 px below the south outline of the box of the rail's contact
   (2625,14430). The dark runs on west of the rail (x 2596-2605), and the clean shot keeps its protected colours (pink,
