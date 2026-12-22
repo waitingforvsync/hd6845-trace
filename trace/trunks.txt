@@ -58,7 +58,7 @@ C 9337,18945
 # (clock.txt, M 9380,19240:9545,19262) to the ring: as drawn, no tap. Each wide poly is one column from pad to pad;
 # the VCC bus branch y 19100-19150 (over the first), line S's metal and bc2's VCC band (over the second) and clk's
 # wide poly x 9440-9477 (under the metal y 18929) cross with no contact (notes/blocks/trunks.md, "Run 5", piece con).
-M 9322,18929 x9890 y18951 x10360 y18914 w=20
+M 9322,18929 x9900 y18951 x10360 y18914 w=20   # the step's leg is x 9892-9908 in both chips (review round 4; drawn at x 9890 until then)
 C 10356,18926
 P 10350,18940 y18540 w=40           # wide poly, 10330-10370, under the VCC band and the S line
 C 10355,18555
@@ -332,7 +332,9 @@ N M 12400,17692 rst_lat
 # M 2500,7895 y8000) carries it on to the pad (2500,7910): one metal, as drawn. Its taps are fourteen pads, each the
 # input pad of one of mal's cells (mal.txt, the @inst lines of ral's cell: contacts at y 8349, 8955, 9562, 10170,
 # 10821, 11428, 12230, 12924, 13576, 15700, 16395, 17081, 17731, 18382); 36 poly rows of mal, larr, bl0 and tl1
-# cross under it with no contact (notes/blocks/trunks.md, "Run 5", piece col).
+# cross under it with no contact (notes/blocks/trunks.md, "Run 5", piece col). bl0's buried-contact box on the row
+# y 14113 (bl0.txt, B 2513,14100:2545,14125; its outline reaches x 2505) lies against and partly under the metal's
+# east edge at y 14092-14135: the metal keeps its width, no pad, no ring: no contact (review round 4).
 M 2504,18310 2500,7990 w=18
 
 # ====================================================================

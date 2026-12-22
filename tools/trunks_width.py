@@ -21,6 +21,8 @@ the ring's two sides, 10-30 px apart; a poly row crossing underneath is two NONE
 So pads are told from crossings by the bars' length and then by the hole in the stripped shots
 (tools/trunks_holes.py), and **an arm that leaves from a pad is not seen at all** (the ring lies between the
 body and the arm: tla's arm west from the pad (2500,7910) gives no WIDE): look at every pad on a view.
+Nor does it see a feature that darkens one half of the metal only (bl0's buried-contact box against the
+left-edge trunk's east edge at y 14095-14134: the body's run still holds the centre; found by review round 4).
 An aid for re-read item R4: every stretch it prints is still looked at, and a metal that fails the test
 along its whole length (thin, dim, half over a poly column: tracing guide, trap 19) gives nothing but NONE.
 Run from the repository's root.

@@ -29,7 +29,8 @@ the pad-side traces end into the core, and one island device on `ck_out`. It has
     metal by the two wide polys x 9309-9347 and x 10330-10370 to the ring; the poly row under the VCC pad's bus, the
     bottom trunk with its one tap (6148,18948) and the left-edge trunk to `tla`'s pad (2500,7910), with its fourteen
     taps (the input pads of `mal`'s fourteen cells; "thirteen" in earlier text was a miscount) and 36 poly rows
-    crossing under it with no contact. The trunk was moved 5-6 px onto its metal (geometry only). Section "Run 5".
+    crossing under it with no contact (and `bl0`'s buried-contact box against its east edge at y 14113, no
+    contact: found by the review). The trunk was moved 5-6 px onto its metal (geometry only). Section "Run 5".
 - Re-read earlier by others (section "Re-read R4: state"): `rst_lat`'s line to (11288,17517) (`eof` run 72), the rail
   x 13715 (`bd1` run 4, `eof` run 86), line S north of y 8995 (`eof` run 2, `busl` run 15), the bus piece
   y 18455-18480 (`eof` runs 73-74).
@@ -1117,7 +1118,7 @@ there).
 ### Piece `con`: branch (N), from the clock block to the ring (x 9290-10380, y 18470-19270)
 
 `M 9390,19251 x9322` (east of x 9380 it is `clock.txt`'s `M 9380,19240:9545,19262`), `C 9337,19253`, `P 9328,19268
-y18928 w=38`, `C 9337,18945`, `M 9322,18929 x9890 y18951 x10360 y18914`, `C 10356,18926`, `P 10350,18940 y18540
+y18928 w=38`, `C 9337,18945`, `M 9322,18929 x9900 y18951 x10360 y18914`, `C 10356,18926`, `P 10350,18940 y18540
 w=40`, `C 10355,18555`, `M 10356,18568 y18473` (the ring: run 2). **As drawn, no tap.**
 
 - **The four contacts**: `tools/trunks_holes.py 9337,19253 9337,18945 10356,18926 10355,18555`: a hole in all three
@@ -1135,8 +1136,10 @@ w=40`, `C 10355,18555`, `M 10356,18568 y18473` (the ring: run 2). **As drawn, no
   poly at x 9298-9318 in both metal shots (146-165/99-118/47-58 and 121-154/77-89/37-49) and dark red-brown in the
   clean shot (trap 2). North of the pad: its edge line y 18912, plain ground above.
 - **The metal y 18929 / 18951**: `tools/tl5_tracks.py h 18929 9340 9900` has bars only at x 9432-9439 and 9476-9484,
-  the edges of `clk`'s wide poly (`P` x 9440-9477 of this file), and the pad's ring. The step at x 9890 is one metal
-  in both chips (view `r5_con_step.png`, 2.6x). At x 9924-9984 chip 1's metal shot has dirt specks and the clean
+  the edges of `clk`'s wide poly (`P` x 9440-9477 of this file), and the pad's ring. The step is one metal
+  in both chips (view `r5_con_step.png`, 2.6x); its leg is x 9892-9908 (`px.py row 18924` to `row 18956`, x 9878-9926:
+  the upper piece is bright to x 9906, the lower from x 9894), drawn at x 9890 until review round 4 (2026-12-22), now
+  x 9900. At x 9924-9984 chip 1's metal shot has dirt specks and the clean
   shot an interference oval (`tl5_tracks.py h 18951 9880 10380`: chip 1 fails 9932-9968); chip 2's metal is whole
   and both stripped shots of chip 2 and chip 1's fringed one (`r5_con_step_b.png`) have plain field between the
   metal's two edge lines. `tools/busl_mdrawn.py h 18909`, `h 18947` (x 9350-9880), `h 18932`, `h 18970`
@@ -1163,7 +1166,10 @@ w=40`, `C 10355,18555`, `M 10356,18568 y18473` (the ring: run 2). **As drawn, no
   (8857,18945)); the clean shot has a slanted dark band x 8812-8838 that is not green (`px.py row 18940 8790 8850 4
   all`: 97-146/45-129/21-64), chip 1's fringed shot fringe arcs on solid poly (`trunks_holes.py 8818,18941 --r 12`:
   lowest 18 against a median of 65; the clean shot's 0 and chip 2's -13 lie on the row's two edges). No hole in any
-  shot and the blots differ between the chips: not a contact of the bus.
+  shot: not a contact of the bus. (Corrected 2026-12-22 by review round 4: this said "the blots differ between the
+  chips"; a second blot, at (8838,18948), is dark in both metal shots, 64/43/22 and 90/34/47. Both chip-1 stripped
+  shots have solid poly there, 167/121/55 and red over green in the fringed one, and the row's edge lines run
+  through: `px.py row 18948 8826 8850 3 all`.)
 - **The pad (8567,18946)** (views `r5_cob_pad_a.png`, `r5_cob_pad_b.png`, 3.8x, five shots): holes -66, -30, 4
   against medians 19, 15, 21; metal west, the row east, khaki north and south.
 - **The metal** (strips `r5_cob_s1.png` to `r5_cob_s5.png` at 1-1.4x and the jog `r5_cob_jog.png` at 1.6x, three
@@ -1239,15 +1245,27 @@ w=40`, `C 10355,18555`, `M 10356,18568 y18473` (the ring: run 2). **As drawn, no
   (y 8638, 11111 and 13739, on the rows' north edge lines). Chip
   2's stripped shot is pale under the metal at many of them (trap 15) and is not used.
 - **The whole length** (mosaics `r5_col_len_metal.png`, `r5_col_len_acid1b.png`: nine strips of 1,225 px at
-  1.06x): one metal; under it the clean shot's pink strip, with cream where the rows cross and at the fourteen pad
-  boxes, and no diffusion anywhere. The second vertical metal 45 px west of it in places (x 2455-2470) is the MA
+  1.06x): one metal; under its body the clean shot's pink strip, with cream where the rows cross and at the fourteen
+  pad boxes, and no diffusion. The second vertical metal 45 px west of it in places (x 2455-2470) is the MA
   outputs' and `bl0`'s, each between its own pads.
 - **The top** (view `r5_col_top.png`, 3.3x, three shots, every trace outlined): the metal runs on to `tla`'s pad
   (2500,7910) and its arm y 7912; `trunks_width.py v 2500 7925 8030`: nothing; `busl_mdrawn.py v 2484 7930 8030`,
   `v 2518 7930 8030`: no metal on either flank.
+- **A buried-contact box against the east edge at y 14092-14135** (found by review round 4, 2026-12-22; this
+  section said "no diffusion anywhere" and missed it: `tools/trunks_cross.py` lists what lies within 3 px of the
+  centre line, and the box begins 10 px east of it). `bl0`'s box on the west end of the diffusion row y 14113
+  (`bl0.txt`, `B 2513,14100:2545,14125`; its outline reaches x 2505 and y 14092-14135) lies against and partly under
+  the trunk's east edge. The trunk's east half is dark over y 14095-14134 in both metal shots while its body
+  (x 2493-2504) stays bright and keeps its width; the clean shot is vivid green at x 2507-2518 (113/181/95, the
+  box's floor: trap 26) and pink under the body. No pad, no ring, no bright centre: a pass-over, no contact
+  (view `r5_col_14113.png`, 4.2x, three shots, every trace outlined; `textmap.py 2480 14086 2552 14142 3 --acid`;
+  `px.py row 14113 2486 2534 4 all`). A list of every diffusion, buried contact and contact that any package draws
+  within the trunk's full width (x 2486-2520 on the left edge; y 18936-18968 on the bottom; the jog; branch N's
+  metal) has this box and its row and nothing else but the taps.
 - **What `tools/trunks_width.py` does not see**: an arm that leaves from a pad (the ring lies between it and the
   body; `tla`'s arm from the pad (2500,7910) gives nothing). The fourteen taps and the tap (6148,18948) were looked
-  at on views for that; none has a metal leaving it sideways.
+  at on views for that; none has a metal leaving it sideways. Nor does it see what darkens one half of the metal
+  only (the box above): the body's run still holds the centre.
 
 ## Ports
 
@@ -1401,6 +1419,51 @@ was part of what it reviewed.
   also those of the commit before the run: both commands with `89a9f3b2` end `connections identical`.
 
 Round 3 (at d52e92e6): no findings that change a connection.
+
+**Round 4: full review of run 5's batch** (2026-12-22 02:28 +0000; a fresh reviewer agent on Claude Fable 5.2, 36 images in
+`cache/scratch/trunks/review-4/`; the commit reviewed is e8f0115c). Three wiring pieces, re-reads: `con`, `cob`, `col`;
+the one geometry change of the run before the round (the bottom trunk moved 5-6 px onto its metal) was part of
+what it reviewed.
+
+- **Told to suspect**: `con`: the pad (9337,18945) all round and the box-like mark west of it; the metal at x 9924-
+  9984 where chip 1 is marked; the wide metal over the first poly column and the blot (9385,19125); the VCC band
+  over the second column; what leaves the bottom pad south or west. `cob`: the spot (8818,18941) on the row under
+  the VCC bus, and whether that row is one row; a contact where the trunk lies on `eof`'s row (the spot
+  (7481,18952)); the three poly columns' crossings; `bl1`'s row beside the trunk and the mark (5375,18947); the
+  tap's pad on every side; the jog's corners; the long stretches seen at 1-1.4x. `col`: whether each tap is a
+  contact and whether a pad has anything leaving west; a fifteenth pad; a contact at any of the 36 crossings, above
+  all y 13743 and y 12529; the mark (2503,15670); whether the metal x 2455-2470 touches the trunk; the top end.
+- **Checked** (its report; 3-4x in three to five shots, with `tools/px.py`, `tools/textmap.py`, the hole test and
+  text scans of its own): `con`: all four contacts; nothing leaves the bottom pad south or west; the mark at
+  (9310,18935) is open poly in both chip-2 shots; both poly columns run pad to pad with solid poly under the
+  crossing metals, whose blots sit at different places in the two chips; no hole on `clk`'s poly under the metal;
+  x 9924-9984 whole in chip 2. `cob`: one row under the VCC bus (3x, two halves, three shots, no flank branch); the
+  pad (8567,18946) and the tap (6148,18948), nothing else leaving either; no hole over `eof`'s row ((7481,18952)
+  and (7518,18952) included) or at the three poly columns; field under the trunk beside `bl1`'s row and under the
+  mark (5375,18947); the jog's corners and the south-west corner plain; the outline on the metal; on the long
+  stretches no undrawn poly, hole, arm or flank metal by text scans. `col`: the fourteen taps at 4x in the metal
+  and clean shots, each a contact with its poly east and field west; no fifteenth pad; y 12529 and y 13743
+  pass-overs (13743 a stain on the clean shot); (2503,15670) residue; no metal on either flank in both chips along
+  the whole length; the top end as drawn.
+- **Findings**: three, none changing a connection. (1) `col`: `bl0`'s buried-contact box (`B 2513,14100:2545,14125`)
+  lies against and partly under the trunk's east edge at y 14095-14134, and the notes listed only the 36 poly rows
+  and said "no diffusion anywhere"; no pad, ring or bright centre, no contact (trap 26's pass-over). Confirmed
+  (view `r5_col_14113.png`, `textmap.py 2480 14086 2552 14142 3 --acid`): the notes and the trace's comment now have
+  it, and a list of every diffusion, buried contact and contact drawn within the trunk's full width shows no other.
+  Geometry only (a note). (2) `con`: the step's leg is centred near x 9902, drawn at x 9890. Confirmed (`px.py row`
+  at five heights: x 9892-9908); now `x9900`. Geometry only (the path between the same ends). (3) `cob`: the notes
+  said the blots at (8818,18941) differ between the chips; a second blot at (8838,18948) is in both metal shots,
+  with solid poly under it in chip 1's two stripped shots. Confirmed; the notes are corrected. Geometry only (a
+  note).
+- **Not checked, or resting on less** (its words): `tools/unsure.py` and the full extraction (it ran the package
+  alone and with five neighbours); 30 of the 36 crossings were read by text profile and a 1.1x mosaic only; the
+  bottom trunk's long stretches by text scans and spot views; chip 1's fringed shot at the taps by the hole test
+  only. (The full extraction after the fixes: 2517 nets, 5401 transistors, 0 errors, 0 warnings.)
+- The connections are the same before and after the fixes: `tools/t.sh trunks sameconn.py e8f0115c` ends
+  `connections identical`, and `.venv/bin/python tools/sameconn.py e8f0115c` ends `connections identical`. They are
+  also those of the commit before the run: both commands with `b9b92457` end `connections identical`.
+
+Round 4 (at e8f0115c): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 

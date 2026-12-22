@@ -7,7 +7,9 @@ usage: trunks_cross.py v X Y0 Y1 [LAYERS]     items within 3 px of the column x 
 LAYERS is a string of layer letters (default MPDCB). One line per trace item of any trace file (TRACE is
 ignored): its extent along the cut, layer, `?` if uncertain, file:line, bounding box. For naming the rows
 or columns whose edges a metal test reports as bars under a long wire (re-read item R4), and for seeing
-who has drawn what at a place. Run from the repository's root.
+who has drawn what at a place. It lists only what lies within 3 px of the cut: a box against the edge of a
+metal 18 px wide is not on its centre line (trunks run 5 missed one that way), so cut along both edges too.
+Run from the repository's root.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
