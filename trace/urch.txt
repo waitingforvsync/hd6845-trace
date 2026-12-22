@@ -19,18 +19,18 @@ M 4279,6594 y6274
 P 4260,6264:4298,6298
 C 4278,6282
 P 4288,6281 x4720 w=20
-# c4l2: pad (4406,7064); track x 4409 north to y 6242, east to a contact (4495,6240)
+# c4l2: pad (4409,7063); track x 4409 north to y 6242, east to a contact (4495,6240)
 P 4244,7052:4418,7072
-P 4382,7046:4420,7082
-C 4406,7064
+P 4385,7046:4423,7082
+C 4409,7063
 M 4409,7072 y6242 x4503
 P 4478,6222:4514,6256
 C 4495,6240
 P 4505,6238 x4720 w=20
-# c4l1: pad (4363,7542); track x 4366 north to y 6199, east to a contact (4536,6197)
+# c4l1: pad (4366,7541); track x 4366 north to y 6199, east to a contact (4536,6197)
 P 4244,7530:4375,7550
-P 4340,7526:4378,7562
-C 4363,7542
+P 4343,7526:4381,7562
+C 4366,7541
 M 4366,7550 y6199 x4544
 P 4518,6180:4554,6214
 C 4536,6197
@@ -49,34 +49,34 @@ P 4502,6152 x4720 w=20
 
 # ---- scan line counter (rows u4-u8): five tracks that step east by nested corners at
 # y 8000-8173 and run north to five poly lines going east at y 6498-6673
-# sl4: pad (4427,8584); track x 4431 north to y 8173, east to x 4626, north to a contact (4626,6628)
+# sl4: pad (4431,8582); track x 4431 north to y 8173, east to x 4626, north to a contact (4626,6628)
 P 4244,8571:4436,8591
-P 4402,8567:4440,8603
-C 4427,8584
+P 4405,8567:4443,8603
+C 4431,8582
 M 4431,8592 y8173 x4626 y6620
 P 4610,6608:4648,6642
 C 4626,6628
 P 4640,6628 x4720 w=20
-# sl3: pad (4384,9060); track x 4388 north to y 8130, east to x 4583, north to y 6501, east to a contact (4625,6500)
+# sl3: pad (4387,9059); track x 4388 north to y 8130, east to x 4583, north to y 6501, east to a contact (4625,6500)
 P 4244,9048:4398,9068
-P 4362,9043:4400,9079
-C 4384,9060
+P 4365,9043:4403,9079
+C 4387,9059
 M 4388,9068 y8130 x4583 y6501 x4633
 P 4608,6480:4646,6514
 C 4625,6500
 P 4638,6498 x4720 w=20
-# sl2: pad (4341,9539); track x 4345 north to y 8086, east to x 4540, north to a contact (4539,6543)
+# sl2: pad (4345,9538); track x 4345 north to y 8086, east to x 4540, north to a contact (4539,6543)
 P 4244,9525:4352,9545
-P 4317,9520:4355,9556
-C 4341,9539
+P 4320,9520:4358,9556
+C 4345,9538
 M 4345,9547 y8086 x4540 y6535
 P 4522,6523:4560,6557
 C 4539,6543
 P 4552,6541 x4720 w=20
-# sl1: pad (4298,10015); track x 4301 north to y 8043, east to x 4496, north to a contact (4494,6587)
+# sl1: pad (4302,10014); track x 4301 north to y 8043, east to x 4496, north to a contact (4494,6587)
 P 4244,10002:4310,10022
-P 4274,9997:4312,10033
-C 4298,10015
+P 4277,9997:4315,10033
+C 4302,10014
 M 4301,10023 y8043 x4496 y6579
 P 4477,6568:4515,6602
 C 4494,6587

@@ -32,13 +32,13 @@ measured").
 | Net (row) | Row (poly), y | Pad, contact | Track (metal, 16 drawn) | Top contact | Line east (poly), y |
 |---|---|---|---|---|---|
 | `c4l3` (u0) | 6588 | (4277,6586) | x 4279 north | (4278,6282) | 6281 |
-| `c4l2` (u1) | 7062 | (4406,7064) | x 4409 north to y 6242, east | (4495,6240) | 6238 |
-| `c4l1` (u2) | 7540 | (4363,7542) | x 4366 north to y 6199, east | (4536,6197) | 6196 |
+| `c4l2` (u1) | 7062 | (4409,7063) | x 4409 north to y 6242, east | (4495,6240) | 6238 |
+| `c4l1` (u2) | 7540 | (4366,7541) | x 4366 north to y 6199, east | (4536,6197) | 6196 |
 | `c4l0` (u3) | 8019, then a poly column x 4283 north | (4279,7953) | from the pad east, x 4323 north to y 6156, east | (4494,6155) | 6152 |
-| `sl4` (u4) | 8581 | (4427,8584) | x 4431 north to y 8173, east to x 4626, north | (4626,6628) | 6628 |
-| `sl3` (u5) | 9058 | (4384,9060) | x 4388 north to y 8130, east to x 4583, north to y 6501, east | (4625,6500) | 6498 |
-| `sl2` (u6) | 9535 | (4341,9539) | x 4345 north to y 8086, east to x 4540, north | (4539,6543) | 6541 |
-| `sl1` (u7) | 10012 | (4298,10015) | x 4301 north to y 8043, east to x 4496, north | (4494,6587) | 6585 |
+| `sl4` (u4) | 8581 | (4431,8582) | x 4431 north to y 8173, east to x 4626, north | (4626,6628) | 6628 |
+| `sl3` (u5) | 9058 | (4387,9059) | x 4388 north to y 8130, east to x 4583, north to y 6501, east | (4625,6500) | 6498 |
+| `sl2` (u6) | 9535 | (4345,9538) | x 4345 north to y 8086, east to x 4540, north | (4539,6543) | 6541 |
+| `sl1` (u7) | 10012 | (4302,10014) | x 4301 north to y 8043, east to x 4496, north | (4494,6587) | 6585 |
 | `sl0` (u8) | 10492 | (4280,10491) | x 4281 north to y 10456, west to x 4258, north to y 8000, east to x 4453, north | (4452,6673) | 6672 |
 
 The five tracks of the scan line counter step east together by nested corners at y 8000-8173:
@@ -185,3 +185,47 @@ Run 1 (2026-11-16) had no independent review. Run 2's geometry was moved with th
 unchanged against run 1's commit (fca97223, main): `tools/t.sh urch sameconn.py HEAD` and
 `.venv/bin/python tools/sameconn.py HEAD` both end `connections identical` (2026-12-22, before
 the review; 2514 nets, 5411 transistors, 0 errors, 0 warnings).
+
+### Round 1: full review (2026-12-22, a fresh agent on Fable; images `cache/scratch/urch/review-1/`, about 25)
+
+Covered: the whole package as a batch of three pieces: the 4-bit counter's four wires, the scan
+line counter's five, and the survey (nothing else undrawn). Told to suspect: `c4l0`'s lower pad
+(whether its metal joins the foot of the track x 4323) and `sl0`'s corner over `c4l0`'s poly
+column; the staircase (a bridged or swapped track); `sl0`'s jog at its pad; the dim lower legs
+of `sl4` and `sl0`, and `sl4`'s pad against `rst_b`'s metal south of it; the dark or green
+stretches under x 4258 at the necks, under x 4301 at y 8530-8660 and x 4345 at y 9115-9147;
+which track ends on which top pad; every crossing of a track over another wire's row; the rows'
+layer and order east of x 4600.
+
+What it checked: the mapping row, pad, track, pad, line of all nine and nine separate nets
+(extraction, `openports.py`); the staircase at 3.2x in both metal shots and `busl_mdrawn.py v`
+down every gap between tracks; `c4l0`'s pad at 5x in four shots with `px.py row 7953` (joined:
+a 5 px ring, a 5 px metal-coloured sliver, 5 px of poly edge, the foot; no metal north or west;
+no contact on the foot); `sl0`'s corner over `c4l0`'s poly (solid poly, no hole) and its jog at
+5.5x (one metal, a corner not a T); `tl5_tracks.py v|h` on every leg and beyond every pad and
+corner (25 tests): nothing dark in both chips for 20 px but pad rings; `sl4`'s lower leg
+(unbroken, 66 px of bare ground between its pad and `rst_b`'s metal); all 55 crossings of a
+track over a row (cream at the centre, red minus green 41-67, against -26 to +7 at the 18 pads);
+the necks (tan, no hole, no pad) and the green wash (wider than the tracks; chip 2 shows metal
+on field); the nine top pads; all 18 rows poly in the open, and the thirteen rows at the same y
+on every column x 4612-4730; the survey at 1.25x with every trace outlined and `busl_mdrawn.py
+h` at 43 heights. Not checked: chip 1's fringed stripped shot was not used; the field patches
+were seen at 1.25x only; the `c4l0` pad-to-foot join rests on the 5 px sliver; the rows under
+the rail were read from the clean shot's text map only.
+
+Findings:
+
+1. Geometry only. Six cell-side contacts were drawn 2.5-4 px west of the pad's bright centre in
+   both metal shots (`C 4406,7064`, `4363,7542`, `4427,8584`, `4384,9060`, `4341,9539`,
+   `4298,10015`), on the clean shot's hole instead, against the file's own comment. Confirmed
+   (`tools/urch_legs.py pad`: centres 4409.2 / 4408.1 and so on; the tracer had split the
+   difference). Fixed: the six contacts are on the metal shots' centres, (4409,7063),
+   (4366,7541), (4431,8582), (4387,9059), (4345,9538), (4302,10014), and their pad boxes 3 px
+   further east (`f-pads.png`, 3x overlay).
+
+Connections before and after the fix (2026-12-22 13:54 +0000):
+
+    tools/t.sh urch sameconn.py 68002f0c            -> connections identical
+    .venv/bin/python tools/sameconn.py 68002f0c     -> connections identical
+
+Round 1 (at 68002f0c): no findings that change a connection.
