@@ -1,27 +1,34 @@
-# rax: the five units east of the row address selector (x 7860-8100, y 4700-5470), one per
-# selector output. Notes: notes/blocks/rax.md. PARTIAL: only the pull-down and the output's exit
-# west are drawn. The load and the right-hand part of the unit (x 8000-8110) are NOT TRACED.
-# Reading adopted (AMB-011): each unit is an inverter, rax_o# = NOT ras_o#.
-#   - the selector output's poly (trace/ras.txt, drawn there to x 7960) crosses a diffusion that
-#     runs from x 7890 to 8000 under the thin metal x 7902 and the wide VSS rail x 7930-7985;
+# rax: the five units east of the row address selector (x 7860-8110, y 4700-5470), one per
+# selector output: inverters, rax_o# = NOT ras_o#. Notes: notes/blocks/rax.md.
+# This file draws each unit's pull-down, the output box with its buried contact and the output pad's
+# poly (cell rax_inv), and the VSS rail. The unit's east half (the load, its tie, the VCC rail) is
+# trace/tc2.txt's cell tc2_rxl; the pads' contacts and metals are trace/ras.txt's.
+#   - the selector output's poly (trace/ras.txt, drawn there to x 7960) crosses a diffusion that runs
+#     from x 7888 (under the west edge of the thin metal x 7902, tc1_ns3) under that metal, the gap
+#     x 7917-7937 and the wide VSS rail x 7931-7985 to x 8016, 22 px east of the rail's edge line
+#     (run 2: the diffusion's top edge line is on the column x 8008 and not on x 8028, and a line
+#     crosses the poly at x 8015-8017, in both metal shots, all five units: tools/rax_join.py east).
+#     The poly runs on over field to its end at x 8036 (the "end cap").
 #   - above the poly the diffusion is VSS (contact to the rail 40 px above the poly);
-#   - below it is the output band, whose west end (a box under the thin metal) takes the poly of
-#     the unit's second pad (x 7836) through a buried contact.
-# Master: the unit of ras_o3 (poly y 5262). The other four are copies (rowstrips rows_*.png).
+#   - below it is the output band. East of x 8016 the band is a neck about 10 px wide (body y 5284-5292)
+#     to the load's diffusion (tc2_rxl); west, under the thin metal, it widens south into a box
+#     (x 7888-7916, to y 5326) on which the output pad's poly ends in a buried contact (run 2: firm).
+# Master: the unit of ras_o3 (poly y 5262). The other four are copies, each read in place (run 2).
 @block rax
 @requires ras
 @w M=12 P=18
 @s 26x26
 
 @cell rax_inv tag=3
-P 7940,5251:8002,5273                 # the selector output's poly, from where ras.txt stops to past the diffusion
-D 7890,5235:8000,5300                 # diffusion through the poly: VSS above, output band below
+P 7940,5251:8036,5273                 # the selector output's poly, from where ras.txt stops: over the diffusion to x 8016, its end over field at x 8036
+D 7888,5235:8016,5300                 # diffusion through the poly: VSS above, output band below; x 7888 to the line across the poly at x 8016
 D 7937,5205:7990,5240                 # VSS box above, under the rail
 C 7958,5222
-D 7888,5290:7916,5314                 # the output band's box under the thin metal x 7902 (no contact to that metal: AMB-011)
-D 8000,5278:8048,5300                 # the band goes on east to x 8048 (towards the load: not traced)
-P 7840,5294:7896,5312                 # the second pad's poly, east end
-?B 7880,5291:7898,5315                # buried contact onto the box (read from the heavy dark box at the poly's end)
+D 7888,5290:7916,5326                 # the output band's box under the thin metal x 7902 (no contact to that metal), with the box's floor south of the pad poly
+D 8014,5282:8048,5297                 # east of x 8016 the band is a neck (body y 5284-5292), on to tc2_rxl's band and the load
+P 7818,5289:7851,5320                 # the output pad (its contact and metal: trace/ras.txt)
+P 7845,5296:7904,5315                 # the pad's poly east into the box (edge lines y 5294 and 5317, end x ~7904 under the thin metal)
+B 7879,5292:7906,5326                 # buried contact of the pad's poly on the box (frame: north line y 5294, west ring x 7877-7887, floor to y 5326)
 N D 7960,5288 rax_o{}
 @end
 @inst rax_inv 0,-497 tag=0

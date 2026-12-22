@@ -1,0 +1,18 @@
+# rax: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+ras_o0       P  7940,4754-4776   in   the selector output's poly, from ras (drawn there to x 7960)
+ras_o1       P  7940,4882-4904   in   the selector output's poly, from ras
+ras_o2       P  7940,5122-5144   in   the selector output's poly, from ras
+ras_o3       P  7940,5251-5273   in   the selector output's poly, from ras
+ras_o4       P  7940,5381-5403   in   the selector output's poly, from ras
+rax_o0       P  7834,4807        out  the output pad; its contact and metal are ras's
+rax_o1       P  7834,4937        out  the output pad; its contact and metal are ras's
+rax_o2       P  7834,5175        out  the output pad; its contact and metal are ras's
+rax_o3       P  7834,5304        out  the output pad; its contact and metal are ras's
+rax_o4       P  7834,5436        out  the output pad; its contact and metal are ras's
+rax_o0       D  8048,4785-4800   out  the neck of the output band, on east to tc2_rxl's band and the load
+rax_o1       D  8048,4913-4928   out  the neck, to tc2_rxl
+rax_o2       D  8048,5153-5168   out  the neck, to tc2_rxl
+rax_o3       D  8048,5282-5297   out  the neck, to tc2_rxl
+rax_o4       D  8048,5412-5427   out  the neck, to tc2_rxl
+vss          M  7931-7985,4350   -    the rail's north end, at tc1's VSS bus
+vss          M  7945-8035,5645   -    the rail's step east, to tc2's rail and the central datapath's
