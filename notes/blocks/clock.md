@@ -2,9 +2,9 @@
 
 ## Status
 
-(Rewritten at every run; run 3, 2026-12-22 17:21 +0000.) `trace/clock.txt`: 47 transistors in four groups (gate row, wiring region,
+(Rewritten at every run; run 3, 2026-12-22 17:52 +0000.) `trace/clock.txt`: 47 transistors in four groups (gate row, wiring region,
 driver logic, output stage), first read on 2026-11-14/15 mostly from the metal shot. **Re-read from the stripped
-shots: the gate row** (run 1), **the wiring region** (run 2) **and the driver logic** (run 3, "Run 3" below): the
+shots: the gate row** (run 1), **the wiring region** (run 2) **and the driver logic** (run 3, "Run 3" below; each reviewed, rounds 1-4): the
 two-phase generator's equations stand (`ck_a_pu` = NOR(`ck_g2`, `clk_b`), `ck_clkn` = NOT `clk_b`, `ck_b_pu` =
 NOR(`ck_clkn`, `ck_g4`), each phase a pull-up with two pull-downs), every contact has its hole and no crossing has
 one. Three things changed there. **The box on each pull-up's gate (AMB-007) is a field island, not a buried
@@ -164,6 +164,9 @@ Left half (output A), with coordinates:
 - **2026-12-22 (run 3):** a, b1 and b2 step sideways under the rail's north edge (y 19400-19410): a is x 11100-11125
   above it and 11108-11131 below, b1 11170-11195 and 11163-11186, b2 11247-11272 and 11259-11282; the blocks B and C
   are y 19333-19352, not to 19365; the output strip is y 19319-19335.
+- **2026-12-22 (review rounds 3 and 4):** the three load gates are y 19227-19268 (about 60/41, not 60/50); the two
+  left fingers' feet end at y ~19310 and the necks begin there; N2's column east of c2 ends at y ~19462 (c2 is about
+  96 wide, not 135-147, and its pad lies on field); N2's poly east of x ~11472 is y 19244-19268 only.
 - Output pull-downs: a (x 11109-11133) to VSS column 11058-11101, and b1
   (x 11160-11191) to VSS column 11192-11251; the output is the narrow column
   between them (x 11139-11159). All run down to y 19850: W about 480 each.
@@ -685,6 +688,12 @@ rail's east end (x 11906: `px.py row 19420 11840 11996 4 metal,metal1`) and the 
 11866-11972, y 19339-19388, over the right pull-up, no contact: it is drawn so that the rail is not drawn 56 px
 past its end); the left pad box (x to 11060).
 
+**Geometry corrected after the review** (rounds 3 and 4; no net differs, "Review"): the three load gates' length
+(y 19227-19268); `ck_clkn`'s poly east of the load-2 gate (y 19244-19268 from x ~11472, field north of it); the two
+left fingers' feet (y ~19310); the `ck_clkn` column east of c2 (ends y ~19462; c2 extracted 96/24); the right
+output pad box (up to y 19203, with the inner diffusion); the VSS feed's east end (x 11002, over the left pull-up's
+VCC side and gate, no contact); the contact on the left b2's pad (centre (11272,19581)).
+
 **Read and left as drawn:** the two necks west of S (continuous, `px.py col 11293 19300 19384 4`; 8-10 px of field
 to either block at y 19345), the bars under the CLK line and the gates' feet on them (`q_j.png`), b1's and the
 right b1's free ends at y 19868, c1's end at y 19522 with the node's column on its west and the VSS column on its
@@ -831,3 +840,75 @@ tools/t.sh clock sameconn.py b1bfa27b           -> connections identical
 ```
 
 Round 2 (at b1bfa27b): no findings that change a connection.
+
+**Rounds 3 and 4: full review of the driver logic, in two halves** (run 3's piece, 16 transistors; 2026-12-22
+17:25-17:46 +0000; two fresh agents started together, Claude Fable 5.2), at commit 6f3fef57. Round 3: the west
+half, x 10850-11460 (21 images in `cache/scratch/clock/review-3/`); round 4: the east half, x 11440-12060 (13
+images in `cache/scratch/clock/review-4/`); both checked the eight wires that cross the split at x ~11460 (top
+rail and VCC diffusion, lines B and A, `ck_clkn`'s poly, the VSS rail, the `clk_b`, `ck_g2` and CLK lines) and the
+field between `ck_clkn`'s column and the VSS tongue. Covered: both pull-ups with their field islands, the three
+loads and ties, the necks, both output boxes and strips, the eleven gate columns and their steps, the pull-down
+along `ck_clkn`'s poly, every contact, every crossing without one, the rail's east end and tab, the lines east to
+x 12060. Told to suspect: the box on each pull-up's gate (buried contact, diffusion or field) and whether both
+sides pass it; the three tie boxes under line A (a contact of line A; whether the diffusion enters); the redrawn
+pull-down along the N2 poly (tongue, triangle, wedge, the mirror neck's place, where the channel ends under the
+rail); the output strips; the necks between the poly blocks; the gates' steps; c1's end; the bar under the top
+rail; the `ck_g2` leg lying on S; the contact (11922,19188); the green strips under the VSS rail; the rail's end.
+
+Checked by them at 3.6x and more in two to four shots and with the text tools (`px.py`, `textmap.py`,
+`clock_hole.py`, `clock_polyrow.py`, `railprof.py`, `opendiff.py`, `unsure.py`) and found as drawn: **both gate
+boxes are not buried contacts** (the poly through them is ordinary orange in chip 1's metal shot, 145-146/64-79/
+36-48, against 120-122/117-119/71-81 at the centre of the control box (14536,14941); the outline is 6-8 px like a
+diffusion edge, against 9-14 px at the gate row's boxes; both columns pass each box with no line across; the second
+channel exists); the three tie boxes carry no contact of line A (alike, unlike (11030,19298) and (12048,19295)),
+and each is entered by its finger's diffusion; the pull-down along `ck_clkn`'s poly (tongue, triangle and wedge
+are diffusion, the wedge one with the foot and the column with no line across, both sides end at y 19426-19432, S
+over field south of it, the mirror-neck band field and closed at the top); two edge lines with field between at
+the split on every row, so `ck_clkn` and vss are apart; the green strips are narrow field (greenish in the open
+too, no ring); the left neck has field with two edge lines on each side on y 19334-19360; gate steps and column
+order (five and six poly columns under the rail and south of it); c1 ends over field, both b2 on their pads, both
+b1 free at y ~19866; the two bars under the top rail and the two under the CLK line each one poly with no contact;
+every listed contact present, no contact at any listed crossing, under the tab, or on S under the `ck_g2` leg;
+lines A and B end plainly at x ~10915; the rail's end, the tab, the six lines and the top rail east to their
+contacts; nothing undrawn (`opendiff.py`), no uncertain net. Not contacts: a chip-2 blemish on the top rail at
+(11848,19183), a speck in the clean shot at (11936,19251). Not checked by either: the overlap of poly and
+diffusion inside the tie boxes; the ground inside the gate boxes by colour (it matches neither field nor
+diffusion: the reading rests on the ordinary poly and the single closed outline; field or thin oxide gives the same
+connections); poly continuity under the gate box's two outline bars (8 px each); continuity directly under the
+edge lines of line A and the rail; whether the 89/40 device is depletion; the top rail's contacts one by one; the
+contact (10985,19901) west of the group (the output stage's, Not done).
+
+Findings, all eight confirmed by the tracer in the photos, all **geometry only**, fixed:
+
+1. (Round 3) The VSS feed `M 10755,19338:10960,19385` runs on east to x ~11002 over the left pull-up's VCC side
+   and gate (`px.py row 19350 / 19362 10940 11020 5 metal,metal1`: bright to x 11000 in both chips; `col 10985`:
+   one metal from y 19340 into the rail), no ring or pit. Fixed: to x 11002.
+2. (Round 3) The `ck_clkn` column east of c2 ends at y ~19462, not 19505 (`px.py col 11438 19440 19520 4`: tan to
+   y 19456, edge line 19460-19472, pink field under the `clk_b` line; `row 19474`: no tan east of c2). Fixed: the
+   diffusion under the rail is drawn to y 19464, and south of it only west of c2's pad; c2 is 96/24 (was 147/24).
+3. (Round 3) The two left fingers' feet end at y ~19310, not 19325 (`px.py col 11270 / 11310 / 11420 19296 19332
+   3`: edge line y 19308-19314), and only the necks go on (`col 11292`: redder than field below). Fixed: fingers
+   to y 19312, necks from y 19308.
+4. (Round 3) The contact on the left b2's pad is at about (11270,19582), not (11277,19573) (`clock_hole.py`: hole
+   at (11266-11269,19585) in both chip-1 stripped shots, bright centre (11272-11275,19581-19583) in both metal
+   shots). Fixed: (11272,19581); it is on the pad and under the line as before.
+5. (Rounds 3 and 4) `ck_clkn`'s poly `P 11366,19218:11512,19270` is narrower east of x ~11472: y 19244-19266
+   there, with field in the open north of it (`px.py row 19230 11440 11520 5`, `col 11484`). Fixed: two rectangles.
+6. (Rounds 3 and 4) The three load gates' north edge is y ~19227, not 19218, and the south edge ~19266 (`px.py col
+   11290 / 11450 / 11575 19210 19280 4`: tan to y 19222, poly from 19230 to 19262). Fixed: y 19227-19268 (41 long,
+   was 52).
+7. (Round 4) The right output pad box reaches up to y ~19203, not 19224: one diffusion with the inner diffusion
+   up to the top rail's south edge (`px.py row 19212 11800 11875 5`: tan from x 11820 to 11862, pink west of it).
+   Fixed.
+
+(Round 3's item 5 and round 4's items 2 and 3 are items 5 and 6 here.) The first fix of item 2 let the lower
+diffusion touch c2's pad (an extraction error, "1 diffusion terminals"); it now ends at x 11380, west of the pad.
+
+Proof that the fixes changed no connection (against the reviewed commit):
+
+```
+tools/t.sh clock sameconn.py 6f3fef57           -> connections identical
+.venv/bin/python tools/sameconn.py 6f3fef57     -> connections identical
+```
+
+Round 4 (at 6f3fef57): no findings that change a connection.

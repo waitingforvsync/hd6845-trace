@@ -451,7 +451,7 @@ M 10845,19100:10870,19306          # continues up into the core (not yet followe
 # ====================================================================
 
 # ---- rails and the lines crossing the block
-M 10755,19338:10960,19385          # VSS in from the vertical VSS metal (edge lines y 19336 and 19388-19392 at x 10930)
+M 10755,19338:11002,19385          # VSS in from the vertical VSS metal (edge lines y 19336 and 19388-19392 at x 10930); it runs on over the left pull-up's VCC side and gate to x ~11002 (bright to x 11000 on y 19350 and 19362 in both metal shots; no contact under it; review round 3)
 M 10958,19370:11906,19452          # VSS rail across the middle: its east end is x 11904-11908 (run 3; drawn to x 11962 until then)
 M 11866,19339:11972,19388          # ... and a tab on its north edge at the east end (x 11866-11972: no contact under it, it lies over the right pull-up's gate and VCC side)
 N M 11500,19410 vss
@@ -488,11 +488,11 @@ P 10966,19560:10992,19650          # ... across the field island
 P 10950,19645:10990,19775          # ... wide lower part: the second channel's gate (edge lines x 10947 and 10990 at y 19712)
 P 10980,19165:11250,19191          # poly bar under the top rail
 P 11228,19165:11250,19312          # leg down to the load gate and its buried contact
-P 11228,19218:11328,19270          # load gate
-D 11258,19163:11318,19325          # load finger, from the VCC diffusion through the gate
+P 11228,19227:11328,19268          # load gate (north edge y ~19227, south ~19266 at x 11290: 40 long; review round 4)
+D 11258,19163:11318,19312          # load finger, from the VCC diffusion through the gate (its foot ends at y ~19310: edge line y 19308-19314 at x 11270 and 11310; review round 3)
 D 11236,19285:11262,19312          # tab under the buried contact: the finger's edge line is absent on the box's rows (run 3)
 B 11228,19278:11262,19312          # load gate tied to its output
-D 11285,19320:11300,19370          # neck down to the column under the rail (edge lines x 11284 and 11301 at y 19345; 8-10 px of field to either block)
+D 11285,19308:11300,19370          # neck down to the column under the rail (edge lines x 11284 and 11301 at y 19345; 8-10 px of field to either block)
 # The gates a, b1 and b2 step sideways under the rail's north edge (y 19400-19410), a and b1 toward the output column between
 # them, b2 east (run 3, tools/clock_polyrow.py); c1, c2 run straight.
 P 11100,19350:11125,19408          # a: output pull-down, above the step
@@ -503,7 +503,7 @@ P 11247,19333:11272,19408          # b2: pull-down of the pull-up's gate, above 
 P 11259,19398:11282,19560          # ... and below it
 P 11170,19333:11272,19352          # block joining b1 and b2 (edge lines y 19331 and 19352-19354)
 P 11259,19551:11297,19595          # pad at the foot of b2
-C 11277,19573 s=22x22
+C 11272,19581 s=22x22              # hole at (11266-11269,19585) in both chip-1 stripped shots, bright centre (11272-11275,19581-19583) in both metal shots (drawn at (11277,19573) until review round 3)
 D 11053,19548:11250,19850          # lower part: VSS | a | output | b1 | VSS
 C 11062,19380:11088,19440          # VSS contacts (two)
 C 11203,19380:11232,19440          # VSS contacts (two)
@@ -511,7 +511,8 @@ D 11040,19319:11158,19335          # output: narrow strip from the pad box (edge
 D 11141,19319:11158,19372          # ... down to the column between a and b1
 D 11008,19275:11060,19322          # output pad box, one with the inner diffusion (no edge line at x 11033 on y 19298)
 C 11030,19298 s=26x26              # ... contacted by line A
-D 11053,19368:11452,19505          # under the rail: VSS | a | out | b1 | VSS | b2 | gate node | c1 | VSS | c2 | N2
+D 11053,19368:11452,19464          # under the rail: VSS | a | out | b1 | VSS | b2 | gate node | c1 | VSS | c2 | N2 (N2's column, east of c2, ends at y ~19462: edge line y 19460-19472 at x 11438, pink field under the clk_b line; review round 3)
+D 11053,19460:11380,19505          # ... and on south, west of c2 and its pad only (the pad lies on field)
 D 11053,19505:11312,19548
 P 11314,19333:11340,19522          # c1: pull-down of the pull-up's gate
 P 11388,19333:11412,19906          # c2: pull-down of N2; runs on down to the bar
@@ -523,12 +524,13 @@ P 11109,19888:11412,19906          # bar joining a and c2, under the CLK metal l
 N P 10990,19400 ck_a_pu
 
 # ---- middle: inverter N2 = NOT clk_b, and the poly that carries N2 to the right half
-D 11401,19163:11455,19325          # load 2 finger
-P 11366,19218:11512,19270          # load 2 gate, continuing right over field
-P 11366,19218:11398,19312          # leg down to its buried contact
+D 11401,19163:11455,19312          # load 2 finger (foot at y ~19310, as the left load's)
+P 11366,19227:11472,19268          # load 2 gate (north edge y ~19227, south ~19266: x 11450; review rounds 3 and 4) ...
+P 11466,19244:11512,19268          # ... continuing right over field, narrower (y 19244-19266 at x 11484; field north of it from x ~11472)
+P 11366,19227:11398,19312          # leg down to its buried contact
 D 11372,19285:11403,19312
 B 11364,19278:11403,19312          # load 2 gate tied to its output
-D 11437,19320:11452,19370          # neck down to the N2 column under the rail
+D 11437,19308:11452,19370          # neck down to the N2 column under the rail
 P 11490,19265:11517,19330          # N2 poly turns down ...
 P [ 11490,19325 11517,19325 11549,19368 11523,19368 ]   # ... runs diagonally ...
 P 11523,19360:11549,19907          # ... and becomes strip S
@@ -548,7 +550,7 @@ P 11882,19560:11908,19650          # ... across the field island
 P 11883,19645:11923,19775          # ... wide lower part: the second channel's gate
 P 11624,19165:11894,19191          # poly bar under the top rail
 P 11624,19165:11646,19312          # leg down to the load gate and its buried contact
-P 11546,19218:11646,19270          # load gate
+P 11546,19227:11646,19268          # load gate (north edge y ~19227, south ~19266 at x 11575: 40 long; review round 4)
 D 11556,19163:11616,19310          # load finger, from the VCC diffusion through the gate
 D 11612,19285:11638,19312          # tab under the buried contact
 B 11612,19278:11646,19312          # load gate tied to its output
@@ -571,7 +573,7 @@ C 11786,19380:11812,19440          # VSS contacts (two)
 C 11642,19380:11671,19440          # VSS contacts (two)
 D 11716,19319:11834,19335          # output: narrow strip from the pad box ...
 D 11716,19319:11734,19372          # ... down to the column between a and b1
-D 11819,19224:11866,19322          # output pad box, on the inner diffusion (line A passes over it without contact)
+D 11819,19203:11866,19322          # output pad box, on the inner diffusion (line A passes over it without contact); it reaches up to the top rail's south edge with the inner diffusion (tan on y 19212 from x 11820 to 11862; review round 4)
 C 11832,19251 s=26x30              # ... contacted by line B (two contacts)
 D 11475,19368:11571,19428          # under the rail: VSS column | S | gate node; south edge line y 19426-19432 on both sides of S
 C 11482,19388:11506,19406
