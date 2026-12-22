@@ -1,5 +1,5 @@
 # tcw: the gate column west of the island tc1 (x 6380-6760, y 2500-4450). Notes: notes/blocks/tcw.md.
-# PARTIAL: one gate so far (the AND-OR-invert at y 3690-3905). The gates stand under the rail
+# Every gate of the column is drawn (runs 2-7; notes, Status). The gates stand under the rail
 # x 6505-6560 (taken as VSS: AMB-014) with their loads towards the rail x 6690-6740 (taken as VCC).
 # The group at y 3940-4200 (three pull-downs) is in trace/fld.txt.
 @block tcw
@@ -33,9 +33,10 @@ P 6492,3845:6600,3863
 D 6540,3808:6700,3836
 P 6628,3768:6668,3838                 # one poly: the load gate (y 3808-3836) and, above it, a pad
 C 6648,3785
-P 6590,3768:6632,3790                 # the pad's tail west ...
-P 6590,3786:6620,3818                 # ... and down onto the arm
-?B 6586,3796:6622,3838
+P 6590,3768:6632,3788                 # the pad's tail west: poly y 3769-3785 from x 6590 (p.sh row 3778) ...
+P 6589,3783:6605,3812                 # ... and a tongue south into the tie box. East of it, (6613-6621, 3793-3803), is field (green in chip 1's fringed shot)
+D 6588,3791:6606,3812                 # the box's floor: one diffusion with the arm, whose north edge (y 3806-3810 on both flanks) the box's south rim (y 3818-3820) lies inside
+B 6585,3789:6609,3820                 # tie of the load (run 7; was ?B 6586,3796:6622,3838): frame lines x 6582-6589 / 6604-6612, y 3784-3792 / 3806-3820, centre (6592-6600, 3794-3804); the build and band widths of the firm box (6593-6623, 3636-3665), no field colour in either band (tools/tcw_fringe.py; notes, Run 7)
 D 6680,3700:6722,3900                 # diffusion under the VCC rail
 C 6705,3822
 N D 6520,3822 tcw_o3820
@@ -478,8 +479,6 @@ C 6708,3750 s=18x70                   # a long contact: ring x 6696-6720, y 3705
 # --- tcw_b's thin metal from the pad south to where trace/fld.txt has it (y 3880): centre x 6472. Over the box
 # of tcw_m6362c (y 3814-3852) it is dark for 10 and 12 px with a bright stretch between, in both metal shots: no
 # contact (the clean shot is green only at the box's south rim, as at fld's tie box under the same metal and at
-# the uncovered box of stretch B: tools/tcw_rg.py); drawn uncertain there (tracing guide, trap 27)
-M 6468,3650 6472,3668 y3812 w=12
+# the uncovered box of stretch B: tools/tcw_rg.py); drawn uncertain there in run 6 (tracing guide, trap 27), firm since run 7
+M 6468,3650 6472,3668 y3882 w=12      # run 7: one metal across the box y 3816-3850 (was ?M 6472,3810 y3858): its margin lines x 6460 / 6487 in both fringed stripped shots on the box's rows, absent on the uncovered box of the same build and across the real break of the x 6362 track; cream protected centre in the clean shot (notes, Run 7)
 N M 6472,3700 tcw_b
-?M 6472,3810 y3858 w=12
-M 6472,3856 y3882 w=12
