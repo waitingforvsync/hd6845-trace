@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-22T15:57:49+00:00",
+ "generated": "2026-12-22T16:45:05+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 32265,
+ "responses": 32419,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-22T15:57:19.019000+00:00",
- "total_cost": 4552.06,
- "review_cost": 1668.75,
+ "last": "2026-12-22T16:44:35.608000+00:00",
+ "total_cost": 4572.51,
+ "review_cost": 1676.67,
  "tokens": {
-  "input": 65468,
-  "output": 40928631,
-  "cache_write_5m": 55524402,
-  "cache_write_1h": 71340788,
-  "cache_read": 6525617536
+  "input": 65776,
+  "output": 41099357,
+  "cache_write_5m": 55792383,
+  "cache_write_1h": 71629185,
+  "cache_read": 6557251160
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 4387.25,
-   "responses": 30431
+   "cost": 4407.7,
+   "responses": 30585
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 785.8,
+   "cost": 788.1,
    "review_cost": 14.17,
-   "responses": 6469,
+   "responses": 6484,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 4636,
+    "claude-fable-5-2": 4651,
     "<synthetic>": 4,
     "claude-opus-5-6": 24
    }
@@ -201,6 +201,14 @@
     "claude-fable-5-2": 297
    }
   },
+  "clock": {
+   "cost": 36.86,
+   "review_cost": 16.96,
+   "responses": 282,
+   "models": {
+    "claude-fable-5-2": 282
+   }
+  },
   "bd3": {
    "cost": 36.56,
    "review_cost": 14.39,
@@ -255,14 +263,6 @@
    "responses": 141,
    "models": {
     "claude-fable-5-2": 141
-   }
-  },
-  "clock": {
-   "cost": 18.71,
-   "review_cost": 9.03,
-   "responses": 143,
-   "models": {
-    "claude-fable-5-2": 143
    }
   },
   "busl": {
@@ -381,6 +381,6 @@
   "2026-12-19": 464.77,
   "2026-12-20": 15.96,
   "2026-12-21": 31.0,
-  "2026-12-22": 354.91
+  "2026-12-22": 375.36
  }
 }
