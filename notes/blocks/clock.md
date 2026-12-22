@@ -2,47 +2,39 @@
 
 ## Status
 
-(Rewritten at every run; run 3, 2026-12-22 17:52 +0000.) `trace/clock.txt`: 47 transistors in four groups (gate row, wiring region,
-driver logic, output stage), first read on 2026-11-14/15 mostly from the metal shot. **Re-read from the stripped
-shots: the gate row** (run 1), **the wiring region** (run 2) **and the driver logic** (run 3, "Run 3" below; each reviewed, rounds 1-4): the
-two-phase generator's equations stand (`ck_a_pu` = NOR(`ck_g2`, `clk_b`), `ck_clkn` = NOT `clk_b`, `ck_b_pu` =
-NOR(`ck_clkn`, `ck_g4`), each phase a pull-up with two pull-downs), every contact has its hole and no crossing has
-one. Three things changed there. **The box on each pull-up's gate (AMB-007) is a field island, not a buried
-contact**: each pull-up has two channels on one gate, 441/24 north of the island and 89/40 south of it (two
-transistors more; whether the long one is a depletion device is not seen). **The right half's second pull-down of
-`ck_b_pu` is the N2 poly along its own bend**, not a mirror of the left half's c1: W about 150, not 100, and the
-neck drawn at the mirror place was field. Gates a, b1, b2 step sideways under the rail. The output stage has
-**not** had the re-read (R62 stands for every contact there). Two `?` items are left (the two load ties `?B` of
-the output stage). The package extracted alone reports two errors, "no metal over it", for the contacts
-(12690,19183) and (12690,19337): their metal is `padring`'s leg (piece `vcce`), and the full extraction has none.
+(Rewritten at every run; run 4, 2026-12-22 18:21 +0000.) `trace/clock.txt`: 48 transistors in four groups (gate row, wiring region,
+driver logic, output stage), first read on 2026-11-14/15 mostly from the metal shot. **All four groups are now re-read from the
+stripped shots and reviewed** (R62): the gate row (run 1), the wiring region (run 2), the driver logic (run 3) and **the output
+stage** (run 4, "Run 4" below). Every contact has its hole and no crossing has one; no `?` item is left in the file.
+The two-phase generator: `ck_a_pu` = NOR(`ck_g2`, `clk_b`), `ck_clkn` = NOT `clk_b`, `ck_b_pu` = NOR(`ck_clkn`, `ck_g4`), each
+phase a pull-up of two channels on one gate (441/24 and 89/40, a field island between: AMB-007) with two pull-downs. The main
+clock buffer: `ck_t` = NOT `clk`, `ck_n2` = NOT `ck_t`, `ck_ga` = NOT `ck_n2`, and `ck_out` pulled up by `ck_ga` and down by
+`ck_n2`, so `ck_out` = NOT CLK. **Run 4: the three inverters' loads are each tied to their output by a buried-contact box at one
+end of the gate poly** (the two `?B` at the plates' top corners were not there; same nets), **and `ck_ga` has a load of its own**
+(130/36, new: the output pull-up's gate is not bootstrapped). The package extracted alone reports two errors, "no metal over it",
+for the contacts (12690,19183) and (12690,19337): their metal is `padring`'s leg (piece `vcce`), and the full extraction has none.
 
 ## Not done
 
-By group, in the order to take them (survey once, re-read every contact with `tools/clock_hole.py` against the
-controls (12170,18756) and (12235,18711); gate positions with `tools/clock_polyrow.py`; views at 4x in `acid1b`,
-`acid` (clear south of y 18850) and both metal shots):
+Nothing undrawn and no `?` item. What is left is not decidable from these photos, or geometry only:
 
-1. **Output stage** (9500-10730 x 19180-19815): 13 transistors drawn schematically; the two load ties `?B
-   10636,19240` and `?B 10158,19222`; the load of `ck_ga` ("not yet traced": the small device at 10030-10160 x
-   19430-19680); `ck_out` left at y 19240-19262 (drawn to x 9380; `trunks` draws a branch there) and the branch
-   down and round to (10857,19292); the VCC metal `M 10652,18800:10722,19410` lies at x 10678-10730 and begins at
-   the VCC plane's south edge y ~18795 (seen at 1.9x, run 1; not re-drawn); `M 9420,19892:12063,19912` begins 35
-   px west of its metal. Ports: `ck_out` at (10847-10867,19310) (`trunks`), the VCC feed from the left
-   (9380,19095-19145), the CLK line's west end. The contact (10985,19901) of the buffer's input bar on the CLK
-   line lies in the driver logic's corner and was not re-read by run 3.
-2. Driver logic, what run 3 left: whether the pull-ups' second channels (89/40) are depletion devices (AMB-007:
-   the photos do not show the implant); geometry only: the VSS columns between b1 and b2 (and the mirror) run on
-   north of the rail to y ~19355, drawn to the rail's edge y 19368; the gate node's column south of y 19505 is x
-   11289-11298, drawn to 11312; the green strips in the clean shot under the VSS rail in the three field gaps (x
-   11038-11054, 11459-11470, 11827-11843) are read as field between two diffusion edges, not as contacts ("Run 3").
-3. Gate row, geometry only (no net differs): g6's tie box and strip (`eof`'s Ambiguity 233; the strip's lower
-   end y about 18727, drawn to 18738); the VCC band's south edge line is y 18672-18676 (drawn 18668). Not seen
-   directly by anyone: the plate's poly entering each tie box of g1-g4 (under and between lines A and B; the
-   reviewer found no field colour between g1's plate and its box at 1 px in the clean shot).
-4. Wiring region, geometry only: T1's strip has a bulge south at its east end (about x 12655-12712 to y 19208,
-   `v56_quad.png`), not drawn; the two long metals east of x 12900 (`clk_b` to `inrow`'s pad, the CLK node to x
-   13880) were followed (`tools/follow.py`) and seen at 1x, not re-read at 4x: they run over field and over
-   another package's diffusion at x 13570-13700 with no ring on either.
+1. Not decidable: whether the phase pull-ups' second channels (89/40) are depletion devices (AMB-007), and the implant of any
+   load: the photos do not show it.
+2. Output stage: the tie of the `ck_n2` load (GC's box against the tail, (10150-10178, 19445-19468)) is drawn firm on four shots
+   with the fifth weaker ("Run 4", Ambiguities 1). Geometry only: the big devices are one diffusion rectangle per group and one
+   contact rectangle per column (the single rings were not drawn); the gate bar of group A and the fingers' feet to about 3 px.
+3. Driver logic, geometry only: the VSS columns between b1 and b2 (and the mirror) run on north of the rail to y ~19355, drawn to
+   the rail's edge y 19368; the gate node's column south of y 19505 is x 11289-11298, drawn to 11312; the green strips in the clean
+   shot under the VSS rail in the three field gaps (x 11038-11054, 11459-11470, 11827-11843) are read as field between two
+   diffusion edges, not as contacts ("Run 3").
+4. Gate row, geometry only (no net differs): g6's tie box and strip (`eof`'s Ambiguity 233; the strip's lower end y about 18727,
+   drawn to 18738); the VCC band's south edge line is y 18672-18676 (drawn 18668). Not seen directly by anyone: the plate's poly
+   entering each tie box of g1-g4 (under and between lines A and B; the reviewer found no field colour between g1's plate and its
+   box at 1 px in the clean shot).
+5. Wiring region, geometry only: T1's strip has a bulge south at its east end (about x 12655-12712 to y 19208, `v56_quad.png`),
+   not drawn; the two long metals east of x 12900 (`clk_b` to `inrow`'s pad, the CLK node to x 13880) were followed
+   (`tools/follow.py`) and seen at 1x, not re-read at 4x: they run over field and over another package's diffusion at x
+   13570-13700 with no ring on either.
 
 ## Summary
 
@@ -214,7 +206,11 @@ Things that looked like structure and are not: "R2" and the lines flanking the l
 poly are rims that follow any poly edge in open areas; dark boxes at the ends of
 gates in `acid1b` are the gate overhang (check such spots in `acid`).
 
-## Output stage: the two big arrays (9500-10730 x 19180-19815): traced schematically
+## Output stage: the two big arrays (9500-10730 x 19180-19815): traced schematically; re-read by run 4
+
+(2026-12-22, run 4: this section is the first reading of 2026-11-14. Corrected by "Run 4" below: the widths (s1-s5 are about 521
+wide, the loads 148/35, 178/35 and 130/36); the two load ties, which are at the far ends of the gates and firm; `ck_ga`'s load,
+which is the small device named at the end of this section, so `ck_ga` is not bootstrapped; where the wires leave.)
 
 The two arrays are one circuit, a three-stage buffer ending in a push-pull pair:
 
@@ -717,11 +713,110 @@ none has a ring across its ends. Not drawn. (`tl4`'s "field box under RA" may be
   diffusion's entry and the heavy far side.
 - The green strips under the rail (above): read as field.
 
+## Run 4 (2026-12-22): the output stage re-read from the stripped shots (R62), the three load ties, `ck_ga`'s load
+
+One gate group, 9380-11000 x 18790-19950: the main clock buffer. 14 transistors (13 were drawn; one is new). Method as runs 1-3:
+every contact with `tools/clock_hole.py` against the controls (12170,18756) and (12235,18711), gate positions with
+`tools/clock_polyrow.py`, bands of 8-12 px with `tools/clock_rows.py` (new: the mean of a strip of rows or columns at every pixel,
+in any of the shots), views at 4-8x in four shots. Survey and draft: `cache/scratch/clock/survey.md`, `draft-output.txt`.
+
+**Equations (extracted, all firm now):** `ck_t` = NOT `clk`, `ck_n2` = NOT `ck_t`, **`ck_ga` = NOT `ck_n2`** (new: it had no
+load), and `ck_out` is pulled to VCC by three channels gated by `ck_ga` (493/25, 493/23 and the short third finger 137/40) and to
+VSS by two gated by `ck_n2` (345/20 each). So `ck_out` = NOT `clk`, as before. No `?` item is left in the group.
+
+### The three loads are tied at one END of the gate poly, not at the plate's top corner
+
+Until this run two `?B` stood at the top corners of the loads of `ck_t` and `ck_n2` ("box seen at the gate's top end", from the
+metal shot), and `ck_ga` had no load. All three loads are one build: a gate 35-36 px long whose poly runs on past the channel over
+field and ends in a buried-contact box that lies on the output side's diffusion (trap 44: the tie was looked for where the plate is
+nearest its output, and was at the far end of the plate's own poly). In each case the net is the one the `?B` assumed.
+
+| Load of | Gate (x), channel (y), W/L | Head | Tie box | What the box lies on | Evidence for the tie |
+|---|---|---|---|---|---|
+| `ck_t` | 10645-10680, 19262-19410, 148/35 | y 19243-19258, poly's end over field (salmon in a pink surround, `o_tieT.png`) | foot: (10640-10674, 19441-19463), below a block of poly over field y 19420-19437 | a tab of col 6's (`ck_t`) diffusion | col 6's east edge line (x 10636-10638: chip 2 red 61-71, chip 1 49-51 on y 19470-19485) is absent on the box's rows y 19446-19455 (136/104, 117/88) and a ring line stands 6 px further east; centre plain yellow in chip 1's metal shot (`o_tieTb.png`). The clean shot is shifted and inverted in this open corner (trap 28) and was not used |
+| `ck_n2` (GC) | 10130-10165, 19242-19420, 178/35 | y 19222-19238, poly's end over field (`o_tieC.png`) | foot: (10150-10178, 19445-19468), below a neck y 19420-19445 | the foot of a tail of the `ck_n2` diffusion that leaves col C2 south, x 10178-10198, y 19420-19468 (green in the clean shot; no edge line across at y 19420 in either metal shot: `clock_rows.py col 10184 10192 19405 19480`) | below |
+| `ck_ga` (new) | 10069-10105, 19528-19658, 130/36 | foot y 19658-19680 over field | head: (10066-10100, 19482-19504), above 24 px of poly over field | a tab of col B4's (`ck_ga`) diffusion | B4's east edge line at x 10062 is absent on the box's rows in three shots (clean shot red 63-76 on y 19488-19502 against 30-42 on y 19462-19480 and 19510-19520; chip 2 metal 118 against 48-61; chip 1 metal 98 against 42-55); centre plain in both metal shots (chip 1 140/115/45 against 130/54/28 for the poly over field 24 px south: trap 24); `o_galbox.png` |
+
+**GC's box and the tail** (the weakest of the three, and the one to doubt first). Between the box's centre (to x 10164) and the tail
+(from x 10178) lie 12 px: a shallow line at x 10166-10168, a cell at x 10169-10173, the tail's own west line at x 10176-10182. That
+is the ring trap 24 describes on every side of such a box, so its shape decides nothing (trap 46). What decides is the cell's colour
+against the same band 15 px north, between the neck and the tail, which certainly holds field (`tools/clock_rows.py row 19432 19440
+10136 10200 acid1b,acid1,acid,metal,metal1` against `row 19450 19460 ...`):
+
+| Shot | Field cell (rows 19432-19440, x 10166-10174) | Box rows 19450-19460, x 10169-10173 |
+|---|---|---|
+| clean | green, 83-100/99-134/58-78 | red-brown, 114-123/89-105/66-82 |
+| chip 2 stripped | neutral, 100-114/97-107/61-74 | dark red, 43-74/25-48/23-50 |
+| chip 2 metal | plain, 77-88/82/40-55 | dark, 34-55 |
+| chip 1 metal | plain, 89-106/80-101/43-58 | dark, 45-67 |
+| chip 1 fringed | green-neutral, 100-108/86-114/39-63 | dim neutral, 62-67/56-64/20-33 |
+
+Four shots have no field in the band on the box's rows; the fifth (chip 1's fringed shot) is dim and neutral there, which is
+weaker. The tail has no other purpose and the gate no other tie (trap 42). Both metal shots show one outline round tail and box
+(`ov4_c.png`, left panel). Drawn firm.
+
+### `ck_ga`'s load
+
+The "small device at 10030-10160 x 19430-19680" is a depletion load, from VCC to `ck_ga`. West of the gate col B4's diffusion runs
+on to the gate (rows 19570-19580, `clock_rows.py`: both metal shots have one plain band x 10055-10063 between B4's metal edge line
+and the gate's edge line, with no third line; the clean shot's dark bar at x 10062 is the edge of B4's protected margin). The active
+area's top and bottom edges cross the gate as dark lines at y 19524-19532 and 19658-19664 (`px.py col 10084`). East of the gate a
+diffusion box x 10105-10158 carries three contacts (10128,19552), (10125,19590), (10128,19628) (specks in the clean shot, rings in
+both metal shots) under a pad of the VCC metal, which is col C1's metal run on south: x 10086-10137 at y 19440-19480, x 10101-10146 at
+y 19490, the pad x 10100-10152 from y 19515 (`px.py row`, both metal shots). Chip 2 has a blemish on that metal at (10130,19510),
+where chip 1 is bright and the clean shot pink: no contact there. The metal does not reach the tie box (its west edge is x 10100 on
+the box's rows), and the green spot of chip 1's fringed shot at (10080,19495) is the box's own centre (trap 27 d). So `ck_ga` is a
+plain inverter's output: **the output pull-up's gate is not bootstrapped**.
+
+### Contacts and crossings (R62)
+
+Seven contacts on poly, each with a hole in the stripped shots (chip 1's fringed shot green over red by 34-61, the controls 24-50)
+and a bright centre in a ring whose median red is 51-76 in both metal shots: the two of the s1/s2 pad on the `ck_t` bus
+(10302,19195), (10352,19195); `ck_n2`'s pad (10005,19211); group A's gate end on the `ck_ga` metal (9810,19337); the bar on the CLK
+line (10985,19901); the two of `ck_out`'s cross-under (10852,19422), (10852,19292) (their rings are centred 5 px west of where they
+were drawn). The diffusion and supply contacts are the columns' rings in both metal shots; one more than drawn: col A3's top contact
+(9755,19262) lies under the VCC spread (ring median 68/63).
+
+No contact at 32 crossings (no hole block in the fringed shot's map, ring median red 86-198): the `ck_ga` metal over the F band at
+(9860, 9930, 9990 x 19341); the VCC spread over `ck_n2`'s poly (9997,19272), over group A's fingers and gate end (9652, 9724, 9813 x
+19272) and over col A2's `ck_out` diffusion (9688,19272); the VSS strap over F1, F2 (9860, 9930 x 19397) and over col B2's `ck_out`
+diffusion (9892,19397); the `ck_n2` strap over s1 (10290,19248) and over col 1's VSS diffusion (10258,19248); the `ck_t` bus over
+the tops of s3-s5 (10436, 10508, 10578 x 19205); the VSS bus over the feet of s1, s2 and the s3-s5 band and the `clk` column (10290,
+10366 x 19775; 10436, 10508, 10578 x 19765; 10670,19790); the `ck_out` line over the `clk` column (10672,19857); the VSS branch
+over `ck_out`'s poly (10857,19355); the VCC metal over the `ck_t` load's gate (10666,19336) and beside `ck_ga`'s tie box
+(10092,19492); the `ck_n2` strap over GC's head (10147,19225); the `ck_out` bus over group A's feet (9610,19752), (9652,19755),
+(9724,19755) and F1's (9860,19750); the VSS bus over F3's foot (9995,19765). A green strip about 4 px wide runs along the east edge
+of each gate under metal in chip 1's fringed shot ((9664,19270), (9874,19397)): the shot's fringe at a poly edge, not a hole.
+
+The gap under the `ck_ga` metal between group A's gate end (to x 9827) and the F band (from x 9849) holds 14 px of field (fringed
+shot green 112-115/127-146 on x 9831-9844; `clock_rows.py row 19335 19347 9818 9858`): `ck_ga` and `ck_n2` are apart there.
+The third finger of group A is a transistor: the active area's edges cross it at y 19594-19597 and 19729-19735 (`clock_rows.py col
+9567 9580 19566 19772`), W 137, L 40.
+
+### Geometry corrected (no net differs)
+
+F3 is x 9989-10012 (drawn 9985-10005). The right array's diffusion begins at y 19222-19224 (drawn 19265; edge line in the clean
+shot under cols 1, 3 and 4), so s1-s5 are about 521 wide, not 480; the tops of s3-s5 end at y 19205 under the `ck_t` bus's lower
+edge; the band joining s3-s5 runs on east of the `clk` column to a round end at x 10725. Group A's and group C's diffusions begin at
+y 19242. The VSS bus is y 19760-19805 west of x 10465 and 19768-19822 east of it. The VCC metal over the `ck_t` load is x
+10678-10726 from the VCC plane's south edge (y 18795; `bc2` draws the plane and a tab onto this metal) and x 10656-10726 over the
+load, to y 19408. `ck_out`'s metals are x 10843-10866 at the cross-under and x 9522-9542 up the left side; the VCC feed from the left
+is y 19102-19148 and x 9576-9620. The CLK line's metal begins at x 9455, where `trunks`' vertical turns onto it (drawn from 9420).
+The piece of `ck_out` north of the upper contact is now only that contact's pad (y 19270-19312): `trunks` draws the wire from y 19310.
+
+### Ambiguities (run 4)
+
+1. GC's tie (above): drawn firm on four shots; chip 1's fringed shot is dim neutral in the band. If the box did not lie on the
+   tail, GC's gate would be tied to nothing and the tail would end on nothing.
+2. Not seen: the three ties' poly-on-diffusion overlap itself (never visible in a buried contact, trap 42); the implant of any load.
+3. The clean shot of chip 1 in the open corner south of the `ck_t` load (10630-10700 x 19415-19470) is shifted about 10 px against
+   the other three shots and inverted (trap 28); the `ck_t` tie rests on the two metal shots and chip 2's stripped shot.
+
 ## Ports
 
-Runs 1 and 2 list the gate row's and the wiring region's. The driver logic has none of its own (run 3): its seven lines
-come from the wiring region and the gate row inside this package, its VSS from the vertical metal x 10765-10813 and its
-VCC from the top rail, whose west end (x 10905) is a plain end. The output stage's are in Not done.
+Runs 1 and 2 list the gate row's and the wiring region's, run 4 the output stage's. The driver logic has none of its own (run
+3): its seven lines come from the wiring region and the gate row inside this package, its VSS from the vertical metal x
+10765-10813 and its VCC from the top rail, whose west end (x 10905) is a plain end.
 `ports.d/clock.txt` has the same lines.
 
 | Name | Layer | Where | Direction | What |
@@ -739,6 +834,11 @@ VCC from the top rail, whose west end (x 10905) is a plain end. The output stage
 | `vcc` | D | 12690,19337 | - | island T2's strip, the same |
 | `vcc` | D | 12435-12495,19960 | - | island BI's strip runs on under the VCC band; `padring`'s contact (12461,19985) |
 | `vcc` | M | 12088-12140,19960 | - | the VCC metal of the wiring region meets the band along the bottom |
+| `ck_out` | M | 9390,19240-19262 | out | the main clock leaves west; `trunks`' metal from x 9390 (its branches N and B) |
+| `ck_out` | M | 10845-10865,19310 | out | the pad of the cross-under's upper contact; `trunks`' metal north to its corner contact (10853,19015) |
+| `clk` | M | 9455-9475,19902 | in | the CLK line's west end: `trunks`' vertical x 9458-9478 turns onto it and goes north to the wide poly at (9467,19335) |
+| `vcc` | M | 9385,19102-19148 | - | the output stage's VCC feed from the west; `bc2`'s `M 9285,19099:9390,19148`, the ring east of the VCC pad |
+| `vcc` | M | 10680-10724,18795 | - | the VCC metal of the `ck_t` load begins at the south edge of `bc2`'s VCC plane (its tab `M 10680,18785:10720,18812`) |
 
 `tools/ports.py --prefix clock`: `ck_a`, `ck_b` and `vss` meet `trunks`' and `padring`'s ports under the same
 names. Two meetings it lists with differing names are not joins: the band's west end and `eof`'s pad

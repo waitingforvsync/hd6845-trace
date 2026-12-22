@@ -1,6 +1,5 @@
 # Ports of clock. Runs 1 and 2 (2026-12-22) list the gate row's (y 18440-19060) and the wiring region's. The driver logic has
-# none of its own (run 3: its lines, VSS and VCC come from inside the package); the output stage's wires that leave the package
-# are not listed yet (notes/blocks/clock.md, Not done).
+# none of its own (run 3: its lines, VSS and VCC come from inside the package); run 4 lists the output stage's.
 # NAME        LAYER  X,Y                DIR  note
 ck_a          M      13070-13090,18711  out  line A's east end; trunks' end contact (13085,18709) and its wire north
 ck_b          M      12985-13010,18757  out  line B's east end; trunks' end contact (13000,18756) and its wire north
@@ -16,3 +15,9 @@ vcc           D      12690,19183        -    island T1's strip: its contact lies
 vcc           D      12690,19337        -    island T2's strip, the same
 vcc           D      12435-12495,19960  -    island BI's strip runs on under the VCC band; padring's contact (12461,19985)
 vcc           M      12088-12140,19960  -    the VCC metal of the wiring region meets the band along the bottom
+# run 4 (2026-12-22): the output stage's
+ck_out        M      9390,19240-19262   out  the main clock leaves west: trunks' metal from x 9390 (its branches N and B)
+ck_out        M      10845-10865,19310  out  the pad of the cross-under's upper contact: trunks' metal north to its corner contact (10853,19015)
+clk           M      9455-9475,19902    in   the CLK line's west end: trunks' vertical x 9458-9478 turns onto it and goes north to the wide poly at (9467,19335)
+vcc           M      9385,19102-19148   -    the output stage's VCC feed from the west: bc2's M 9285,19099:9390,19148 (the ring east of the VCC pad)
+vcc           M      10680-10724,18795  -    the VCC metal of the ck_t load begins at the south edge of bc2's VCC plane (its tab M 10680,18785:10720,18812)
