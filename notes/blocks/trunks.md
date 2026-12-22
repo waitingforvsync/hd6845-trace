@@ -786,7 +786,7 @@ metal on rows of the clean shot) and `tools/trunks_holes.py` (a pad's hole in th
 | Item of 2026-11-15/16 | Now | How checked |
 |---|---|---|
 | source of X; where S goes after (6690,8366) | found (`bd1`: `rst_a_n`; `eof` run 2: `rst_ck` into the top-left logic) | the corrections above |
-| `ck_out`'s left-edge trunk, its top and taps | top on `tla`'s pad (2500,7907); thirteen taps drawn by `mal` (y 8337-17719) | `tools/trunks_cross.py v 2502 7900 18320 C` |
+| `ck_out`'s left-edge trunk, its top and taps | top on `tla`'s pad (2500,7907); thirteen taps drawn by `mal` (y 8337-17719) (corrected 2026-12-22, run 5: fourteen; the cut stopped at y 18320, short of the tap y 18382) | `tools/trunks_cross.py v 2502 7900 18320 C` |
 | `ck_out` #1 west of x 10230 and its four open ends | drawn (`eof`, `bc2`) | `tools/busl_mdrawn.py h 17860 8380 9800`: 6 metals, 0 undrawn |
 | the track x 10810, y 16430-18458 | drawn (`eof_w16432`, `trace/eof.txt`) | `busl_mdrawn.py h 17500 10770 10870`, `h 17000` |
 | the bus metal y 18420-18440 east of x 10806 | drawn (`eof`, `bd1`) | `tools/ports.py --near 10900,18430` |
