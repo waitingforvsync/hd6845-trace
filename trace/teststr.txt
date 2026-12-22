@@ -333,7 +333,7 @@ N M 14490,2580 teststr_plate_isl                           # active area, joined
 # with square corners; lines (edge-line centres) by tools/teststr_stripes.py scan in both metal shots, every 40 px.
 # From inside out: L0 (y 274, x 274, y 20712, x 19529.5), L1 (233, 232, 20757, 19572.5), Lm (216, 211.5, 20773,
 # 19585), L2 (193, 193.5, 20793, 19610.5), L3 (174, 172.5, 20815.5, 19633), L4 (117, 117, 20873, x 19693 on).
-# On the east side the lines lie 3-4 px further east south of about y 18600 (not drawn).
+# On the east side the lines drift east towards the south: 1-2 px at y 16000, 2-4 px from y 18000 (not drawn).
 # notes/blocks/teststr.md, "The die edge (run 4)".
 #
 # The VSS ring's metal does not end at L0, where trace/padring.txt draws its outer edge (y 280, x 280, y 20711,

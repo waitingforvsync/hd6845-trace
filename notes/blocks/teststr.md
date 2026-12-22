@@ -359,8 +359,9 @@ along each edge. Their centres, from `.venv/bin/python tools/teststr_stripes.py 
 
 L1, L2 and L3 keep their distance from L0 on every side (41-44, 80-81.5, 100-103 px). Lm does not: 58 px at the top,
 62 on the west, 60.5 at the bottom, 56 on the east, in both chips: the edge of another mask, 3 px west of the rest.
-On the east side all the lines lie 3-4 px further east south of about y 18600 (`scan right ...`: L1 at 19576, Lm at
-19588, L2 at 19615 from y 18640; the frames are drawn straight).
+On the east side the lines drift east towards the south: 1-2 px at y 16000, 2-4 px from y 18000 (`scan right ...`:
+L1 at 19576, Lm at 19588, L2 at 19615 from y 18640; L3 at 19635-19636, review round 5). The frames are drawn
+straight, so the east contact strip's west edge lies 1-2 px on Lm's line there.
 
 **The ring's metal runs on across L0, L1, Lm and L2 to L3.** `trace/padring.txt` draws the VSS ring's outer edge at
 L0 (its Ambiguities 5, 12, 16, 17, 21: "a dark line crosses the metal", "the stripe has metal's grain and one dark
@@ -680,3 +681,23 @@ Not checked by it: whether the poly meets the active area at L1 or lies over it;
 or under stains; chip 1 near the north-west corner.
 
 Round 4 (at 014a4e48): one finding, fixed.
+
+### Round 5: fix check, 2026-12-22 22:24 +0000 (run 4: the die edge's metal and contact)
+
+One fresh reviewer (Fable 5.2), the changes since 014a4e48 only (the metal to L3, the `C` strips from Lm to L2, the
+label removed), at 30a06133. It checked, with ten images in `cache/scratch/teststr/review-5/` and profiles at 1 px:
+the metal's edge at L3 at five places a side in both metal shots (the band L2-L3 has the colour and grain of the
+band Lm-L2, about 215/180/108; beyond L3 pale and smooth, about 240/213/145; no break longer than 38 px, and that
+one, at the top x 12951-12988, in chip 2 only); Lm as a single dip of about 8 px, a step and not a slit; the clean
+shot's pit fraction 0-1% between L1 and Lm and 6-20% from Lm on, on every side (three stretches of 3,000 px each);
+the `C` strips inside Lm..L2, on the `?D` and under the `M`, corners included, 20 px clear of the `?P` band, with no
+other package's item in the frame; `sameconn.py 014a4e48` for the package and for every file (the one difference is
+`teststr_edge_dif` gone). No findings.
+
+Two remarks, geometry only, taken into the wording: the east side's drift is gradual (1-2 px at y 16000, 2-3 px from
+y 18000: the trace's comment and "The die edge" now say so; the frames stay straight); thinner pitting (2-9%) goes
+on between L2 and L3 (Ambiguity 10). After the round only that comment changed:
+`tools/t.sh teststr sameconn.py 30a06133` and `.venv/bin/python tools/sameconn.py 30a06133` both end
+`connections identical`.
+
+Round 5 (at 30a06133): no findings.
