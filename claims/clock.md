@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 10850-12060 x 19100-19950 |
 | What | continue: the driver logic re-read from the stripped shots (R62, AMB-007): its 14 transistors, every contact, the ties on the pull-up gates, the east edge where the seven metals from the wiring region end; its ports |
 | Branch | clock |
-| Status | tracing (part merged 015f5d3 at 2026-12-22 16:55 +0000) |
+| Status | tracing (part merged e05874b at 2026-12-22 18:02 +0000) |
