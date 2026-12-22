@@ -21,7 +21,8 @@ piece D) and (3) stands as `tc2` drew it, with what was measured in piece D.
 - Nothing is undrawn in the region (`tools/undrawn.py 7860 4700 8110 5470`: 5 %, the field between the units;
   `tools/busl_mdrawn.py h Y 7860 8110` at y 4730, 4840, 5000, 5200, 5340, 5460: 0 undrawn metals).
 - `trace/ras.txt` still has the five output pads as `?P` under this file's firm pad squares, and the contact of
-  unit 1's pad 8 px south of the pad's centre ((7836,4945); the centre is (7834,4937)): geometry, `ras`'s file.
+  unit 1's pad 8 px south of the pad's centre ((7836,4945); the centre is (7834,4937), and the reviewer of round 1
+  read the hole's centre at about (7835,4938)); it is still on the pad: geometry, `ras`'s file.
 - `trace/tc2.txt`'s band `D 8040,5280:8066,5300` (cell `tc2_rxl`) is drawn 20 px tall; east of x 8018 the band is a
   neck with a body of about 10 px (y 5284-5292 in unit 3). Geometry only, `tc2`'s file.
 - The load's tie (`tc2_rxl`'s `B`): measured in units 0 and 1 (piece D); the photos do not show the poly inside
@@ -132,8 +133,12 @@ poly's centre row: 4807, 4937, 5175, 5305, 5436, from `tools/rax_join.py ext`):
    field and the box's edge would begin the band at least 10 px further west on J.
 4. **The south ring**: below the box's south line (J+5..J+11 in the metal shots) a strip 20 px wide and 5-6 rows
    tall, green in the clean shot (red minus green -33 to -44: `tools/eof_greenw.py 7890 7913 J-16 J+30`), bounded
-   east and west by the thin metal's own edge lines, then a second line (J+19..J+22): line, sliver, line, as a
-   tie box has it (trap 24). `s5_u3box_m.png`, `s5_u3box_a.png` (9x).
+   east and west by the thin metal's own edge lines, then a second line (J+19..J+22) **in the metal shots
+   only**: line, sliver, line, as a tie box has it (trap 24). `s5_u3box_m.png`, `s5_u3box_a.png` (9x). The clean
+   shot has no second line: on the column x 7896 it goes from the dark line (minimum at J+11..J+12, red 53-64)
+   through the green strip to field's pink (red over green from J+19 in unit 0, J+21 in unit 3; 185/125/126 by
+   J+26) without a minimum (review round 1, 2026-12-22). So the box's south edge, drawn y 5326 in unit 3, is the
+   metal shots' second line and the clean shot's change of colour, not a line of the clean shot.
 
 What this does not show (trap 46): the poly inside the 10 px of the west ring. The width of that band decides
 nothing by itself (the clean shot's band is as wide on F); the join rests on points 1 to 3 together. Chip 1's
@@ -213,3 +218,56 @@ None open in this file. See Not done for what rests in `tc2`'s and `ras`'s files
 ## Review
 
 (Run 1 was not reviewed by an independent agent: it predates the workflow.)
+
+### Round 1: full review of run 2's batch (pieces A-D), 2026-12-22, at f8718ed4
+
+One fresh reviewer (Fable), 20 images in `cache/scratch/rax/review-1/`, the rest 1-2 px profiles of all five
+units. Told to suspect: the firm `B` (the poly not seen inside the box's west ring; each unit in place; unit
+1's blemish in chip 2); the green strip south of each box (ring, contact or break of the thin metal); the five
+`?M` made `M`; the diffusion's east edge at x 8016, the neck's layer and its run to `tc2`'s band, with the clean
+shot inverted east of the rail in units 0 and 1; one diffusion or two across the gap x 7917-7937; the copies'
+fit, and the pad squares against `ras`'s contacts.
+
+Checked and found correct: A, the gap (no vertical line on the VSS or band rows in either metal shot, the top
+edge line crosses it); the line across the poly at x 8016 (red 35-64), the poly's end at x 8034-8036 over field
+(salmon, a pink stripe before the neck); the neck without a line across it to x 8060 (units 0-1 in the metal
+shots, 2-4 in the clean shot), of diffusion's hue; 30 px of field under the rail between each band and the next
+VSS box; the rail's step as one metal (`i_step.png`). B, all five: the box's centre tan in the clean shot
+(195-202/175-178) like the band, not the gate's salmon (226-243/157-174); the poly's tip framed inside the box
+(a north line at J-12 at x 7896 and not at x 7908, an end line at x 7903 on the J rows only); the pads'
+contacts. The green strip: chip 1's fringed shot has it red (143/97/85) in all five, where the end pad's hole
+(7899,5633) is green in both of chip 1's stripped shots: not a contact. C: on the strip's rows the east edge
+line has the plain stretch's depth and position in both chips; no arm on either flank from y 4446 to y 5640;
+the two metal shots agree except at unit 1's blemish. D: no hole at the poly ends or tie boxes of units 2-4,
+the east edge line across the neck's rows (unit 3 read, units 2 and 4 by the hole test); no metal in units
+0-1; the tie's band two lines 5 px apart with no pink (units 2-4). All five overlays fit (`j_ov_u0..4.png`),
+nothing undrawn (`k_between.png`), five firm equations.
+
+Findings, all geometry or comment only:
+
+1. **The box's south ring** (piece B, point 4): the second line at J+19..J+21 is in the metal shots only; the
+   clean shot goes from green to pink with no line (x 7896 and x 7908, all five), so the south edge y 5326 rests
+   on the metal shots. *Confirmed* (`tools/px.py col 7896 J+4 J+26 1 acid1b,metal` at units 0 and 3: clean shot's
+   minimum at J+11..J+12, green to J+18..J+20, pink after, no second minimum). Comment only: point 4 now says
+   so; the drawn edge is where the clean shot's colour changes. Nothing changed in the trace.
+2. **Unit 1 lies 1-2 px south of its copy** (band edges and neck at x 8010-8026). *Confirmed at 1 px*
+   (`tools/px.py col 8010 y0+10 y0+44 1 metal,metal1`: the band's north line has its minimum at y0+15 in unit 1,
+   y0+14 in unit 3; the pad row J is y0+44 against y0+43). Inside the outline lines' own width (6-8 px); the copy
+   is left at dy -369, where the selector's poly fits. Nothing changed.
+3. **`ras`'s contact of unit 1's pad**: the hole's centre is about (7835,4938), drawn (7836,4945); still on the
+   pad. *Confirmed*, `ras`'s file: in Not done and in the handoff.
+
+Could not check (reviewer): the poly inside the 8-10 px of the box's west ring (chip 2's stripped shot has a
+red sliver there, +16 to +34, against green field on the control rows, barely brighter than its lines): the
+join stays on piece B's points 1-3 (trap 46). A break of the thin metal inside the dark bars J+8..J+12 and
+J+19..J+21, and whether the edge lines on the box's rows are the box's own, the box being as wide as the metal:
+piece C's caveat; against the second, the clean shot, where the box's own sides would show as well, has both
+lines on 0-1 of the 33 rows. Unit 1's box rows in chip 2 (blemish; chip 1 only). The ties of units 0-1
+directly (they rest on units 2-4 and the build): AMB-028 (3), in Not done.
+
+No trace file changed after the round (the notes only):
+
+    tools/t.sh rax sameconn.py f8718ed4            -> connections identical
+    .venv/bin/python tools/sameconn.py f8718ed4    -> connections identical
+
+Round 1 (at f8718ed4): no findings that change a connection.
