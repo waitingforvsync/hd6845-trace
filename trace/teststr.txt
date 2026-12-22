@@ -1,0 +1,103 @@
+# teststr: the process-monitor (test) structures north of the top-right bus field; later the die marking,
+# the die edge's stripes and the alignment marks. Nothing here is connected to the circuit.
+# Notes: notes/blocks/teststr.md. Edges measured with tools/teststr_edges.py (edge-line centres).
+@block teststr
+
+# ================= E structure: one transistor between three probe pads =================
+# top pad (the gate's) with its neck to the contact on the gate poly
+M [ 15042,2584 x15285 y2828 x15230 15192,2858 y2871 x15138 y2858 15098,2828 x15042 ]
+N M 15160,2700 teststr_e_gate
+C 15165,2848 s=22x22                           # top pad to the gate poly (ring, bright centre; hole in the clean shot)
+P 15146,2827:15186,2864                        # the poly's head under the neck
+P 15155,2827:15177,3176                        # gate poly: 22 px strip south between the bottom pads, over the diffusion
+D [ 15100,3112 15120,3092 x15214 15233,3112 y3160 x15100 ]   # the transistor's diffusion, chamfered at the top
+C 15120,3135 15203,3135 s=22x22                # its two ends to the bottom pads' tabs
+M [ 14884,2898 x15127 y3098 x15146 y3161 x14884 ]            # west bottom pad with its tab
+N M 15000,3020 teststr_e_w
+M [ 15199,2898 x15443 y3161 x15188 y3098 x15199 ]            # east bottom pad with its tab
+N M 15320,3020 teststr_e_e
+# letter E: metal over a diffusion of the same shape (5 px bigger all round), three contacts, a bridge to the top pad
+M 15280,2697:15327,2714                        # bridge, pad to letter
+M [ 15322,2587 x15440 y2626 x15361 y2685 x15440 y2724 x15361 y2784 x15440 y2823 x15322 ]
+D [ 15317,2582 x15445 y2631 x15366 y2680 x15445 y2729 x15366 y2779 x15445 y2828 x15317 ]
+C 15336,2605 15336,2704 15337,2801 s=16x16
+
+# ================= A/S structure: two field devices, one gate pad, three bottom pads =================
+M 15929,2583:16488,2826                        # top pad (both gates)
+N M 16200,2700 teststr_as_gate
+M [ 15771,2898 x15986 y2930 x16035 y2980 x16014 y3160 x15771 ]          # west bottom pad, tab over device A's west contact
+N M 15890,3020 teststr_as_w
+M [ 16120,2898 x16330 y3161 x16087 y2980 x16067 y2930 x16120 ]          # middle bottom pad, tab over device A's east contact
+M 16262,2857:16300,2900                        # its tab over device S's west contact
+N M 16210,3020 teststr_as_mid
+M 16402,2898:16644,3161                        # east bottom pad
+M 16425,2857:16473,2900                        # its tab over device S's east contact
+N M 16525,3020 teststr_as_e
+
+# ---- device A: metal-gate field device. Two diffusions 13 px apart (x 16046-16061, field), the top pad's
+# metal stem over the gap. No poly: the extraction has no transistor here (notes, "Device A").
+M 16024,2820:16078,2894                        # the stem
+D [ 15991,2818 x16046 y2872 16038,2880 y2976 x15991 ]        # west diffusion
+D [ 16061,2818 x16117 y2976 x16069 y2880 16061,2872 ]        # east diffusion
+C 16006,2952 16090,2951 s=22x22
+
+# ---- device S: poly-gate field device. One poly plate over two active areas with 18 px of field between
+# them under the plate (x 16361-16379).
+M 16339,2820:16398,2879                        # the top pad's stem over the plate's head
+C 16364,2853 s=22x22                           # stem to plate
+P 16343,2830:16397,2957                        # the plate
+D [ 16264,2855 x16318 y2890 x16361 y2944 x16327 y2905 x16264 ]          # west active area: box, leg, and on under the plate to x 16361
+D [ 16379,2890 x16416 y2855 x16473 y2905 x16412 y2944 x16379 ]          # east active area, from x 16379 under the plate
+C 16287,2880 16443,2879 s=22x22
+# The 18 px between the two active areas under the plate are FIELD (thick oxide), not active area. They are
+# drawn as diffusion so that the extraction has the device, and the annotation marks it thick-oxide
+# (notes, "Device S" and Ambiguity 1).
+D 16356,2890:16384,2943
+A 16340,2884:16400,2950 kind=field
+
+# ---- letters A and S: metal over diffusion (5 px bigger), contacts, a bridge each to the top pad
+M 15890,2717:15934,2736                        # bridge, letter A to pad
+M [ 15815,2587 x15856 15895,2626 y2645 x15776 y2626 ]        # A: top with chamfers
+M 15776,2645:15818,2823                        # A: west leg
+M 15854,2645:15895,2823                        # A: east leg
+M 15818,2704:15854,2743                        # A: crossbar
+D [ 15813,2582 x15858 15900,2624 y2650 x15771 y2624 ]
+D 15771,2640:15823,2828
+D 15849,2640:15900,2828
+D 15813,2699:15859,2748
+C 15834,2614 15790,2721 15872,2723 s=16x16
+M 16483,2645:16532,2665                        # bridge, pad to letter S
+M [ 16564,2587 x16643 y2627 x16590 16565,2650 y2668 16582,2682 16620,2701 16643,2724 y2785 16605,2823 x16525 y2784 x16590 16606,2768 y2750 16580,2724 16542,2699 16527,2684 y2624 ]
+D [ 16562,2582 16522,2622 y2686 16539,2703 16577,2728 16601,2752 y2766 16588,2779 x16520 y2828 x16607 16648,2787 y2722 16623,2697 16585,2678 16570,2666 y2652 16592,2632 x16648 y2582 ]
+C 16543,2655 16621,2752 s=16x16
+
+# ================= D structure: one transistor, and a poly serpentine from its gate pad to its west pad ==========
+# top pad with its neck, and its arm west to the serpentine's contact
+M [ 17199,2583 x17443 y2823 x17391 17353,2855 y2870 x17290 y2855 17248,2823 x17218 y2878 x17199 ]
+M 17121,2859:17218,2878                        # arm
+M 17121,2831:17175,2881                        # the arm's pad over the serpentine's head
+N M 17320,2700 teststr_d_gate
+C 17320,2846 s=22x22                           # top pad to the gate poly
+P 17307,2826:17344,3177                        # gate poly: 37 px strip
+D [ 17248,3120 17265,3103 x17382 17399,3120 y3160 x17248 ]
+C 17270,3134 17367,3134 s=22x22
+M [ 17042,2898 x17285 y3105 x17296 y3161 x17003 y3115 x17042 ]          # west bottom pad: tab, and its corner over the serpentine's foot
+M 17355,2898:17600,3161                        # east bottom pad
+N M 17480,3020 teststr_d_e
+# the serpentine: one poly, 18 px wide, 16 px gaps, from the arm's contact to the west bottom pad's
+P 17127,2832:17168,2873                        # head under the arm's pad
+C 17140,2853 s=22x22
+P 17137,2853 y2592 x17097 y2867 x17057 y2592 x17018 y2867 x16978 y2592 x16939 y3150 x16978 y2906 x17018 y3120 w=18
+P 17009,3115:17050,3158                        # foot under the west bottom pad's corner
+C 17022,3137 s=22x22
+# letter D: metal over diffusion; no bridge to the pad and no contact
+M 17480,2587:17520,2823
+M [ 17520,2587 x17562 17599,2624 y2627 x17520 ]
+M 17558,2627:17599,2783
+M [ 17520,2781 x17599 y2783 17559,2823 x17520 ]
+N M 17500,2600 teststr_d_ltr
+D 17475,2582:17525,2828
+D [ 17520,2582 x17564 17604,2622 y2632 x17520 ]
+D 17553,2627:17604,2786
+D [ 17520,2776 x17604 y2785 17561,2828 x17520 ]
+N D 17500,2700 teststr_d_ltr_dif

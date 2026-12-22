@@ -1,0 +1,2 @@
+# teststr: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# none: no net of the test structures reaches another package

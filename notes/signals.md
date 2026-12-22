@@ -465,6 +465,17 @@ Row tags `s0` ... `s13` are rows from the top; which MA bit each is has not been
 | `bc4_w#`, `bc4_e#`, `bc4_m#` | wires of the bottom-centre logic south of `bc2` (`notes/blocks/bc4.md`), by the y of the pad or defining row: `bc4_w#` a gate's output, `bc4_m#` a thin metal that enters from outside what is traced, by the y of its pad. `bc4_w17127` = NOR(`bc4_m17040`, `bc2_e15517`): a NOR unit of `bc2`'s build beside the west rail at y 17030-17240 (run 3, 2026-11-27), out by the row y 17127 west to a pad (9183,17127) and a thin metal south; `bc4_m17040`: its upper gate row's wire: a poly north on x 9178-9200 to a pad (9183,17040) and a thin metal from the north `bc4_e#`: a gate's output at the east rail: `bc4_e17127` = NOR(`bc4_m17062`, `bc2_e15690`) (run 4; its tie is `?`), the mirror image of `bc4_w17127`, out by the row y 17127 east to a pad (10007,17127) and a thin metal south; `bc4_m17062`: its upper gate row's wire, a thin metal x 10008 from the north onto a pad (10005,17062) |
 | `bc1_g#_in`, `bc1_g#_out` | input and output of inverter 6 |
 
+## Test structures (`notes/blocks/teststr.md`)
+
+Probe pads of the process-monitor structures north of the top-right bus field. None of these nets reaches the circuit.
+
+| Name | What it is |
+|---|---|
+| `teststr_e_gate`, `teststr_e_w`, `teststr_e_e` | structure E (one transistor, believed the enhancement monitor): the top pad with the gate poly and the letter E (metal over a diffusion, contacted); the west and east bottom pads, the transistor's two ends |
+| `teststr_as_gate`, `teststr_as_w`, `teststr_as_mid`, `teststr_as_e` | structure A/S (two thick-oxide devices): the top pad with device A's metal stem, device S's poly plate and the letters A and S; the west bottom pad (device A's west diffusion), the middle one (device A's east diffusion and device S's west active area), the east one (device S's east active area) |
+| `teststr_d_gate`, `teststr_d_e` | structure D (one transistor, believed the depletion monitor): the top pad with the gate poly, and through a poly serpentine also the west bottom pad and the transistor's west end; the east bottom pad, its other end |
+| `teststr_d_ltr`, `teststr_d_ltr_dif` | the letter D beside structure D: its metal, and the diffusion of the same shape under it; no contact between them and no bridge to a pad |
+
 ## Odd ones
 
 | Name | What it is |
