@@ -1,0 +1,28 @@
+# fld: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# Run 2 (2026-12-22): the drawn ends of fld's wires. The package's region is 6250-7100 x 3880-6200;
+# its two A-input lines and the rc0 metal run on east through cdp2's channel 2 to wl and mra.
+tc1_g        P  6978-6996,4958   out  the upper inverter's output poly, at the pad (6985,4958) of ras and tc1: metal to the pad (7050,4830), poly on to the island
+tc1_i        P  6996,5170-5186   out  the lower inverter's output: buried contact onto the west end of the island's input poly, which arrives from the east along y 5178 (ras)
+fld_b_in     P  6560,5336-5354   out  the first XOR cell's output and the lower inverter's gate line, west end of fld's drawing: tc2's row goes on to its NOR
+ras_o0_alt1  P  7078,5294-5312   out  the second XOR cell's output, east end of fld's drawing of the row y 5303: ras's row goes on to the selector
+fld_a_in     D  6560,3960-3974   ?    node N1 under the rail, east side: tcw's arm to the strip x 6603-6622 (its load, and the third pull-down)
+fld_y_b      D  6560,4156-4176   ?    node N3 under the rail, east side: tcw's arm to the load
+rst_ck       M  6397-6409,3786   in   thin metal from the north onto the pad (6400,4005): gate 1
+rst_ck       P  6383,3996-4014   in   poly going on west from the pad (6400,4005): tl6's row
+tcw_b        M  6456-6468,3990   in   stub of the thin metal x 6465 from the north onto the pad (6455,4045): gate 2 (the metal north of y 3990 is not drawn: tcw's Not done)
+tcw_c        M  6313-6325,3740   in   thin metal from the north onto the pad (6318,4135): gate 3
+rc0_q_buf_n  M  11082-11094,6940 in   metal south from the pad (11085,6800) onto wl's metal (the inverter I1's output)
+rc0_n        P  11005-11045,7432 in   pad at the west end of wl's output poly of the inverter I2
+rc0          P  11005-11045,7495 out  pad at the west end of wl's input poly of the inverter I2
+rc0          P  11700,12449-12467 in  east end of fld's poly from the pad (11585,12460): mra's row r10 output
+vcc          M  6700-6750,4990   -    the inverters' load rail, north end of fld's drawing (tcw's and tc1's rail goes on north)
+vcc          M  6700-6750,5290   -    the same rail, south end of fld's drawing
+vss          M  6879-6925,4990   -    the inverters' ground rail, north end (meets tc2's rail)
+vss          M  6879-6925,5290   -    the same rail, south end of fld's drawing
+vss          M  6575-6625,5400   -    the XOR cells' west ground rail, north end of fld's drawing
+vss          M  6575-6625,6110   -    the same rail, south end of fld's drawing
+vcc          M  6800-6840,5400   -    the XOR cells' supply rail, north end of fld's drawing
+vcc          M  6800-6840,6040   -    the same rail, south end of fld's drawing (it widens east between the cells: not drawn by fld)
+vss          M  6978-7028,5400   -    the XOR cells' east ground rail, north end of fld's drawing; it ends at y 6037
+vss          M  6507-6557,3870   -    the gate group's ground rail, north end of fld's drawing (tcw's rail)
+vss          M  6507-6557,4230   -    the same rail, south end of fld's drawing

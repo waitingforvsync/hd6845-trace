@@ -1,6 +1,33 @@
-# fld: the logic west of the row address selector (x 6380-7120, y 4720-5780)
+# fld: the logic west of the row address selector (region 6250-7100 x 3880-6200)
 
-Serial work, 2026-11-16. Trace: `trace/fld.txt` (two inverters and two XOR cells; the upper group's west part not traced). Views in
+## Status
+
+Done but for one marked tie (run 2, 2026-12-22). `trace/fld.txt` holds 21 transistors of its own drawing: two
+inverters (`tc1_g` = NOT `fld_a_in`, `tc1_i` = NOT `fld_b_in`), two copies of the comparator's XOR cell
+(`fld_b_in` = `rc0_q_buf_n` XOR `tc1_g`; `ras_o0_alt1` = `rc0_n` XOR `fld_y_b`) and the three pull-downs of the
+gate group at y 3940-4200 (`fld_a_in`, `fld_y_b`), with their wires to `wl`, `mra`, `ras`, `tc1`. Everything else
+with a transistor in the region is drawn by `tc2` (the NOR west of the inverters), `tcw` (the gate group's loads
+and third pull-down), `tc1` and `tl6`: `tools/undrawn.py 6250 3880 7100 6200` leaves only the metal bus staircase in
+the south-west, bare field east of x 7030 and the rails' ends. Run 2 read the seven `?` items of run 1 at their
+places: six are firm (two redrawn 22 px from where run 1 had them, same nets), one stays `?B`: the tie of
+`fld_a_in`'s poly row onto node N1 at (6481-6510, 3947-3986), which no shot resolves (Ambiguities).
+`ports.d/fld.txt` written. Review rounds: see Review.
+
+## Not done
+
+- The tie `?B 6481,3947:6510,3986` (Ambiguities, 1): `fld_a_in` = NOT((`rst_ck` AND `tcw_b`) OR `tcw_o3820`)
+  stays marked on it. What could settle it: a shot of this spot without the thin metal x 6464-6476 and its edge band.
+- `tcw_b`: its thin metal x 6465 north of the stub's end (6462,3990) is not drawn by anyone; it is in `tcw`'s
+  region and in `tcw`'s Not done (to a pad (6460,3650), poly east from (6580,3647)). `tools/openports.py --prefix
+  fld` lists it as the package's one open end.
+- Widths not settled (same nets either way): whether the diffusion column under the rail x 6505-6560 begins at
+  x 6500 (drawn) or at x 6488 (the plain cells (6488-6506, 3958-3986) and (6488-6506, 4022-4030) between the
+  poly rows west of the rail: diffusion or field is not decided); gate 1's row is drawn at y 3986-4004 and reads
+  y 3989-4007 under the rail and y 3994-4015 west of it; gate 2's is drawn y 4031-4052 and reads y 4038-4056.
+
+## Record of run 1 (2026-11-16)
+
+Serial work, 2026-11-16. Trace: `trace/fld.txt` (two inverters and two XOR cells; the upper group's west part was not traced then: it is `tc2`'s NOR). Views in
 `cache/scratch/rax/`: `fld_a.png`, `fld_m.png` (the upper group, clean and metal at 1.65x),
 `fldR.png`, `fldM.png`, `fldL.png` (three tiles at 2.7x), `fldA1.png`, `fldA2.png` (chip-2
 stripped shot at 3.4x: the clearest), `fldG.png`, `fldB.png`, `fldS.png`, `fldD.png`,
@@ -18,10 +45,12 @@ expected. Most of it is not traced.
     tc1_g = NOT fld_a_in        tc1_i = NOT fld_b_in
 
 Each: VCC contact box under the rail x 6700-6750, a load (poly block x 6765-6825 over
-the band, its tail tied back to the output through a buried contact, `?`), the output
+the band, its tail tied back to the output through a buried contact), the output
 band east as a thin diffusion to a buried contact at x 6975, and one pull-down under the
 rail x 6880-6925 with a VSS contact box below the gate. 4 transistors. The rails' supply
 assignment is by the layout rule, not followed.
+(2026-12-22, run 2: both ties read at their places and firm; the pull-down column is x 6894-6940, not
+x 6878-6932; "Run 2", piece `inv`.)
 
 - Upper (output `tc1_g`): the buried contact (6975,5048) is on the poly that goes north to
   the pad (6985,4958); from that pad a metal goes to the pad (7050,4830) and the poly on
@@ -55,11 +84,15 @@ Ports:
 | first | `tc1_g`: its metal from the pad (6660,4958) comes down x 6665, a diagonal, x 6753 onto the upper pad (6752,5428) | `rc0_q_buf_n`: pad (6925,5718), metal west and south along x 6885 to a pad (6880,6062), poly south along x 6882 | a poly comes down x 6665 from the line along y 5345 (`fld_b_in`, the lower inverter's gate line) onto the cell's output diffusion |
 | second | `fld_y_b`: the metal goes on south to y 6085 and west to a pad (6660,6085), poly west | `rc0_n`: the poly goes on south along x 6930 | a poly comes down from the pad (6662,5712) at the end of `ras_o0_alt1`'s metal |
 
-**Assumption (trap 17), both cells**: the buried contact between the poly that arrives
+**Assumption (trap 17), both cells** (run 1): the buried contact between the poly that arrives
 from above and the output diffusion is not resolved in any shot (`?B`). It is placed
 where the original cell has its buried contact to the comparator's NOR gate, and in both
 copies a poly ends exactly there. `tools/unsure.py` cannot see these two joins (the
 cell's output diffusion carries no label of its own).
+(2026-12-22, run 2: wrong in one point and no longer an assumption. Run 1's boxes stood on the cell's `ne`
+diffusion, about 22 px south of where the comparator has its box; the box is resolved in both copies, at the
+comparator's place, and is the same picture as the comparator's in three shots. Redrawn there, firm; "Run 2",
+piece `xor`.)
 
 So, as traced: the line that can become row address bit 0 when R9's bit 0 is set is
 the XOR of two signals, and the comparator's bit-0 input for the same case is the XOR of
@@ -113,7 +146,7 @@ node `rc0_q_n` lies under it. If its source is in that row (the slave side of bi
 the two XOR cells take the two phases of the same counter bit. Not established: a 2.6x
 look at the row in three shots (`la_r10.png`) does not show a pad on the metal.
 
-## Followed, not drawn
+## Followed, not drawn (run 1; since drawn by `tc2`, `tl6`, `ras` and by this file's later sections)
 
 - `ras_o0_alt2`: from its pad (6922,4787) a poly west along y 4787 to a pad at about
   (6455,4787).
@@ -216,10 +249,8 @@ low by `tcw_c`. **`rst_ck`, `tcw_b`, `tcw_c` are the open ends**, and the whole 
 west of the island (x 6200-6700, y 2500-4450) is untraced logic: it has to be taken as a
 block, not chased line by line.
 
-## Not done
-
-Everything under "Followed, not drawn"; the routing field y 4720-4990 (seven horizontal
-polys with pads at both ends).
+(The "Not done" of run 1, "everything under Followed, not drawn; the routing field y 4720-4990", is closed:
+`tc2`, `tcw`, `tc1` and `tl6` drew those since. The current list is at the top.)
 
 ## Note from `tc1` (coordinator, from the 2026-11-17 handoffs)
 
@@ -248,3 +279,156 @@ at y 6042-6096. `fld`'s VCC rail is joined by metal to `tcw`'s, its VSS rail to 
 
 - "`cnt_la_a` (old name) is the open end": closed. It is `rc0_q_buf`, the row counter's bit 0 buffered (`mra` run 9, 2026-12-11, R8), so the first cell's
   input `rc0_q_buf_n` is NOT `rc0_q_buf`, and `fld_b_in` = (NOT `rc0_q_buf`) XOR `tc1_g`.
+
+## Run 2 (2026-12-22): the seven `?` items read at their places; R19, R23, R32 for this package
+
+Survey: `tools/undrawn.py 6250 3880 7100 6200 --cell 125` (no `TRACE`) and three views with every trace outlined
+(`cache/scratch/fld/s_low_m.png`, `s_low_c.png`, `s_up_m.png`): nothing with a transistor is undrawn. The work was
+the `?` items. Text maps below are `tools/fld_map.py LAYER X0 Y0 X1 Y1 2` (brightness and colour class per 2 px;
+written this run); numbers are `tools/px.py`. No connection changed in the run: `tools/sameconn.py 40ab40a6` and
+`tools/t.sh fld sameconn.py 40ab40a6` both end `connections identical` after all of it.
+
+### Piece `inv`: the two inverters' load ties and pull-downs (x 6700-7050, y 4990-5290)
+
+Views `inv_q.png` (four shots, 2.1x), `inv_tieU.png`, `inv_tieL.png` (5.5x); overlay `ov_inv.png`.
+
+- **Build**: the tie box lies under the plate's south edge (no separate tail is seen: the box's north band is the
+  plate's edge); the output band leaves the plate eastwards and a hooked arm comes down x 6830-6848 beside the box
+  and ends level with its south edge. Box centre x 6806-6818; arm x 6834-6844; between them x 6820-6832.
+- **Lower tie, `B 6793,5230:6827,5257`: firm.** It lies under the widened VCC metal (metal's north edge y 5240,
+  east edge x 6838), so the clean shot is protected here and shows field as pink (rows y 5254-5258 at x 6830-6846,
+  class `p`). `fld_map.py acid1b 6786 5222 6858 5258`: on the rows y 5236-5242 the box centre (x 6806-6816,
+  196-206/156-169/111-139), a weak line at x 6818-6822 (133-152/121-150/97-123), a cream sliver x 6824-6828
+  (188-198/138-159/90-126: green 33-48 over blue, where pink has them equal), a fainter line at x 6830
+  (151/148/120) and the arm (192-207/158-171/116-131). The box's field-facing sides on the same rows are 6 px of
+  80-102/48-50/48-68 (west, x 6798-6802) and 8 px of dark (south, y 5246-5252). So nothing between the centre
+  and the arm is as dark as an outline, and nothing is pink (`px.py row 5238 6786 6860 2 acid1b,acid,metal,metal1`).
+  Chip 2's stripped shot has the same three bright cells (`fld_map.py acid`, same rectangle).
+- **Upper tie, `B 6793,5100:6827,5127`: firm**, as the same build 130 px north, in the open. Both metal shots: one
+  flat dark band x 6822-6830 (10 px) between centre and arm, no lighter middle; chip 2's stripped shot: dark
+  x 6822-6826, a dim sliver at x 6828, dark x 6830-6832; no field colour (field beside the box is green there,
+  brightness 128-135). Weaker than the lower one by itself (trap 46): it rests on the copy.
+- R32(d): nothing leaves either plate or box beyond the tie (field south of the upper box, y 5125-5150).
+- **R23, none**: `px.py row 5086 6856 6990 3 metal,metal1,acid1b` (and `row 5216`): the gate row's west end
+  x 6868-6880, the column's west edge line x 6892-6897, channel, two lines at x 6931 and x 6940, then open poly to
+  x 6988 with no edge line across it in either metal shot (chip 2 149-168, chip 1 121-172). No second patch.
+- **Geometry**: the column under the rail is x 6894-6940 (the edge line x 6892-6897 runs from y 5068 to y 5148 in
+  `fld_map.py acid1b 6866 5036 6950 5150 2 --r 0` and in chip 1's metal shot; west of it under the rail's margin is
+  the gate row's end over field). Drawn x 6878-6932 by run 1; redrawn, W 54 -> 46. Contacts moved onto their rings
+  ((6913,5124), (6913,5254)). The diffusion under `tc1_i`'s buried contact is drawn 6 px under the island's input
+  poly, whose end it had only touched (x 6992).
+
+### Piece `xor`: the two XOR copies' output ties and the pad between them
+
+Views `xor_fx.png` (4.6x), `xor_fy.png` (4.4x), mosaics `xor_mos_acid.png`, `xor_mos_clean.png`,
+`xor_mos_metal.png` (copies b2 and b3 of `cdp1`, then `fx`, `fy`); overlays `ov_fx.png`, `ov_fy.png`.
+
+- **Run 1's boxes were in the wrong place.** They stood on the cell's `ne` diffusion (y 5434-5458 and y 5781-5805).
+  The comparator's box is `cdp1_nor`'s `B 9234,3652:9266,3682` with a tongue of `ne` up into it
+  (`D 9238,3658:9262,3700`), which at the two copies is (6653-6685, 5410-5440) and (6653-6685, 5757-5787); and
+  that is where both copies have a heavy-outlined box at the end of the arriving poly, the same picture as the
+  comparator's copies in the three mosaics. Redrawn there with the tongue: `B 6652,5411:6682,5437` and
+  `B 6654,5760:6686,5784`. Same nets.
+- **First copy (`fx`, under `ras_o0_alt1`'s thin metal): firm.** `px.py col 6665 5336 5440 4`: the poly from the
+  row y 5345 is salmon without a break in the clean shot (225-239/150-174/105-123, y 5352-5404); the box's north
+  band 88-124 (y 5412-5416); centre 207-209/157-168/125 (y 5424-5428); the line to the diffusion only 149/124/90
+  (y 5432); diffusion 198/176/135 (y 5440). `fld_map.py metal 6636 5415 6700 5449` and `... acid ...` agree row
+  for row with the master's (`fld_map.py metal 9217 3657 9281 3691`): centre x 6658-6674, y 5421-5431; south line
+  5 px in the metal shot and half-dark only in chip 2's stripped shot.
+- **Second copy (`fy`, in the open): firm, on the build.** `fld_map.py metal 6636 5736 6700 5812`: neck from the pad
+  x 6660-6678 (walls x 6654-6658 and x 6680-6686), box's north band y 5756-5766 (10 px), centre x 6662-6678,
+  y 5768-5776, south line y 5778-5784 (6 px; chip 2's stripped shot 5-8 of 31, darker than at `fx`, where the thin
+  metal's ghost lightens it). That line is in line with the `ne` diffusion's top edge line on both flanks
+  (`px.py col 6700 5764 5796 2`: dark y 5775-5783), so the box has no south wall of its own. Below the box's east
+  half lies the cell's narrow passage, below its west half the wide part of `ne`. The clean shot is inverted here
+  (trap 28) and was not used.
+- **The pad (6662,5715): firm poly**, `P 6646,5698:6688,5738`. `fld_map.py acid 6630 5660 6700 5746`: closed walls
+  west (x 6648-6656), east (x 6680-6690) and north (y 5698-5704), interior poly-coloured, one neck south
+  (x 6660-6678; run 1 had it 7 px west). North of the pad under the thin metal the clean shot is pink
+  (`px.py col 6665 5650 5712 4`: 186-193/118-129/127-132): field, no poly (trap 32).
+
+### Piece `grp`: the three pull-downs under the rail x 6505-6560 (y 3940-4200)
+
+Views `grp_n1.png`, `grp_n3.png` (3.1-3.4x, every trace), `grp_n1z.png` (6x), `grp_n3z.png` (5.5x); overlay
+`ov_n3.png`.
+
+- **`fld_y_b`'s tie onto N3: firm, redrawn** (`B 6446,4160:6486,4190`; run 1 had it 10-20 px west).
+  `fld_map.py metal 6412 4150 6512 4204` (and `acid`): pad (6400,4180), poly east x 6426-6444, the box (west wall
+  x 6446-6456, centre x 6458-6470 / y 4170-4184, east wall x 6472-6483, top wall y 4156-4168, bottom y 4184-4190),
+  then the diffusion arm x 6484-6504 to the rail. What shows the entry (trap 24): the box's top outline runs
+  straight on as the arm's top edge (one dark line y 4156-4158 from x 6454 to x 6510), and the arm's bottom edge
+  is a diagonal from the box's bottom outline at (6486,4183) up to (6504,4171): the arm flares to the box's
+  height where it meets it. The east wall is flat dark for 12 px in both metal shots (52-76 and 33-55, no lighter
+  middle: `px.py row 4170 6464 6492 2 metal,metal1,acid`); a certain two-net gap beside it (gate 3's south edge,
+  field, the box's top: `px.py col 6464 4140 4166 2`) is 20 px with a lighter middle in both. No thin metal is
+  near (the metal x 6465 ends on the pad (6455,4045)). The arm is y 4160-4176 at the rail (run 1: y 4160-4195);
+  south of its diagonal is field, continuous with the field south of the group.
+- **N3 under the rail ends at y 4176**, not y 4195: `fld_map.py acid1b 6476 4104 6580 4212 3`: gate 3 y 4127-4141,
+  N3 y 4148-4172, a dark line y 4176-4179, then pink (field under the rail) to y 4200. Redrawn. **The spot
+  (6548,4188)** (AMB-014) lies on that pink, with no green hole: not a contact.
+- **N1 is cut off from the rail contact above it** (AMB-014): under the rail the clean shot is pink at y 3936-3948
+  and has N1's edge line at y 3950-3954 (`fld_map.py acid1b 6484 3944 6576 4124 3`).
+- **`fld_a_in`'s tie onto N1, `?B 6481,3947:6510,3986`: not resolved** (Ambiguities, 1).
+- **R23, nothing that changes a connection**: east of the rail is `tcw`'s (drawn, reviewed there). West of it
+  the gate rows cross a strip x 6488-6506 between the thin metal's edge band and the rail: `px.py col 6497 3940
+  4070 4 metal,metal1,acid`: poly (orange: blue 56-65 in chip 2, green 83-97 in chip 1) at y 3996-4014 and
+  y 4040-4058, plain (blue 78-94, green 109-119) at y 3958-3986 and y 4022-4030. Whether the plain cells are the
+  column's own diffusion (then the pull-downs are 72 wide, not 60) or field is not decided: chip 2's stripped
+  shot is red over green beside a thin metal on any ground (trap 40) and the clean shot shows gap colours. No
+  further unit lies west of the rail (pads and the thin metal only).
+- **R32 (a), (b)**: the rows of gates 1 and 2 and `fld_a_in`'s row are poly on both sides of the thin metal
+  x 6465 at one height (`px.py pt 6446,4004 6446,3962 6497,4004 6497,4048 metal,metal1`: orange at each; plain at
+  (6446,4026) between the rows).
+
+### R19 for this package
+
+`tools/opendiff.py 6250 3880 7100 6200` lists 19 groups, the largest 632 px2, every one a strip 9-16 px tall in a
+gap between bus metals or a sliver beside a rail (trap 3), and **none of the open diffusions that are drawn**
+(the XOR copies' `ne`, the inverters' output bands): by the item's own precaution the tool does not see open
+diffusion here, as in the top-left logic. What run 2 can say instead: each of this package's units was read in
+chip 2's two shots in the four-shot views above, and the three survey views with every trace outlined show no
+outlined area without a drawn shape. The areas this package calls field from a colour are under metal (pink in
+the clean shot): the strip above N1 and the ground south of N3 under the rail.
+
+## Ports
+
+`ports.d/fld.txt` (written in run 2) is the table; `tools/ports.py --prefix fld`: 4 meetings (`rst_ck` with `tl6`
+at the pad (6400,4005), `fld_b_in` with `tc2` at (6560,5345), `vss` with `tc2` at (6902,4990), `rc0` with `mra` at
+(11700,12458)), names, layers and directions agreeing. `tools/openports.py --prefix fld`: 13 joined, 1 open end
+(`tcw_b`, the stub of the thin metal x 6465 at (6462,3990): the metal north of there is `tcw`'s).
+
+| Net | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `tc1_g` | P | 6978-6996, 4958 | out | upper inverter's output, at the pad (6985,4958): to the island (`ras`, `tc1`) |
+| `tc1_i` | P | 6996, 5170-5186 | out | lower inverter's output, buried contact onto the island's input poly |
+| `fld_b_in` | P | 6560, 5336-5354 | out | first XOR copy's output and the lower inverter's gate; on west to `tc2`'s NOR |
+| `ras_o0_alt1` | P | 7078, 5294-5312 | out | second XOR copy's output, to the selector (`ras`) |
+| `fld_a_in` | D | 6560, 3960-3974 | ? | N1, east side of the rail: `tcw`'s load and third pull-down |
+| `fld_y_b` | D | 6560, 4156-4176 | ? | N3, east side of the rail: `tcw`'s load |
+| `rst_ck` | M, P | 6403, 3786; 6383, 4005 | in | gate 1: thin metal from the north, and `tl6`'s row from the west |
+| `tcw_b` | M | 6462, 3990 | in | gate 2: thin metal from the north (not drawn beyond) |
+| `tcw_c` | M | 6319, 3740 | in | gate 3: thin metal from the north |
+| `rc0_q_buf_n` | M | 11088, 6940 | in | onto `wl`'s metal (inverter I1's output) |
+| `rc0_n` | P | 11025, 7432 | in | `wl`'s inverter I2, output poly |
+| `rc0` | P | 11025, 7495; 11700, 12458 | out; in | `wl`'s inverter I2, input poly; `mra`'s row r10 |
+| `vss`, `vcc` | M | the ends of the six rail pieces | - | see the file |
+
+## Ambiguities
+
+1. **The tie of `fld_a_in`'s poly row onto node N1** (`?B 6481,3947:6510,3986`; AMB-014). Established: the row
+   (y 3954-3970) is poly up to x 6448 and under the thin metal x 6464-6476 (clean shot, protected: a cream patch
+   x 6460-6472, y 3952-3968, 192-203/164-186/102-136, not pink); N1 under the rail is diffusion from x 6506
+   (204/174/133), y 3954-3986; between them a plain cell x 6488-6506, y 3958-3986 (both metal shots: 167-176/
+   134-141/79-91 and 146-156/109-119/62-85: not poly). Not established: what the 10 px between the thin metal
+   and the plain cell are (x 6477-6487). That band is dark on every row from y 3936 to y 4066 (`fld_map.py metal
+   6440 3986 6520 4066`): it is the thin metal's own edge band, so on the tie's rows it says nothing; the clean
+   shot shows gap colours in the 33 px between the two metals (and is inverted over the plain cell: dark red
+   where both metal shots are plain); chip 2's stripped shot has the thin metal's ghost strips at x 6464-6468 and
+   x 6480-6484 on every row; chip 1's fringed shot gives a greenish sliver at x 6482-6484 that it also gives
+   inside the firm tie of N3. Readings: (a) the row ends in a buried contact with the plain cell, which is N1's
+   west end (as drawn; the row has no other driver, and `tcw` ties its load's gate to the same node); (b) the
+   row ends under the thin metal and the cell is field. **Adopted: (a), marked.** Would settle it: this spot in a
+   shot without the thin metal's margins (none of the five has it), or a copy of the build without the metal.
+
+## Review
+

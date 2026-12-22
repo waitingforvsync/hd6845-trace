@@ -1,7 +1,7 @@
-# fld: the logic west of the row address selector (x 6380-7120, y 4720-5460). PARTIAL: only the two
-# inverters at its east end, which drive the island's inputs g and i (trace/tc1.txt). The rest of
-# the block (two more loads at x 6470-6525, gates under the thin metals x 6400 and 6660, the
-# routing field y 4720-4990) is NOT TRACED. Notes: notes/blocks/fld.md.
+# fld: the logic west of the row address selector (x 6250-7100, y 3880-6200): two inverters, which
+# drive the island's inputs g and i (trace/tc1.txt), two copies of the comparator's XOR cell, three
+# pull-downs of the gate group at y 3940-4200, and their wires. The rest of the region is drawn by
+# tc2 (the NOR west of the inverters), tcw (the gate group's loads), tc1, tl6. Notes: notes/blocks/fld.md.
 #   tc1_g = NOT fld_a_in        tc1_i = NOT fld_b_in
 # Read from the chip-2 stripped shot at 3.4x (cache/scratch/rax/fldA2.png, fldG.png, fldB.png),
 # where this area has no metal over it except the rails.
@@ -26,10 +26,10 @@ P 6765,5022:6825,5095                 # load gate
 P 6797,5090:6825,5125                 # its tail
 D 6830,5060:6852,5125                 # arm of the output band down and west to under the tail
 D 6795,5103:6852,5125
-?B 6793,5100:6827,5127
+B 6793,5100:6827,5127                 # tie: box under the plate's south edge, the arm enters from the east (run 2: read at its place)
 D 6835,5046:6965,5062                 # output band east, thin
-D 6878,5046:6932,5145                 # under the VSS rail: output, channel, VSS box
-C 6905,5122
+D 6894,5046:6940,5145                 # under the VSS rail: output, channel, VSS box (west edge x 6894, east x 6940: run 2)
+C 6913,5124
 P 6868,5075:7048,5098                 # gate: from the north along x 7020-7048
 P 7020,4995:7048,5098
 D 6958,5040:6990,5062                 # the band's end in the buried contact
@@ -45,15 +45,15 @@ P 6765,5152:6825,5225
 P 6797,5220:6825,5255
 D 6830,5190:6852,5255
 D 6795,5233:6852,5255
-?B 6793,5230:6827,5257
+B 6793,5230:6827,5257                 # tie, under the widened VCC metal: no field between box and arm in the clean shot (run 2)
 D 6835,5176:6968,5192
-D 6878,5176:6932,5275
-C 6905,5252
+D 6894,5176:6940,5275
+C 6913,5254
 P 6868,5205:7012,5228                 # gate: from a pad (7030,5215) whose metal goes south
 P 7010,5197:7050,5235
 C 7030,5215
 M 7030,5215 y5340 w=14                # south to a pad at about (7032,5345) (NOT DRAWN further)
-D 6962,5172:6992,5192
+D 6962,5172:6998,5192                 # 6 px under the island's input poly (it had only touched its end at x 6992)
 B 6965,5162:7000,5196                 # the island's input poly (trace/ras.txt) arrives here from the east
 N P 6950,5216 fld_b_in
 
@@ -88,14 +88,16 @@ C 6925,5718
 M 6925,5720 x6885 y6070 w=11
 N M 6885,5900 rc0_q_buf_n
 # output: the cell's diffusion "ne" at (6623-6689, 5436-5456). In the comparator a buried contact
-# there takes it to the NOR's gate; here a poly comes down x 6665 to that spot from the line along
-# y 5345, which is the gate line of the lower inverter above (fld_b_in). The buried contact itself
-# is not resolved in any shot: ASSUMPTION (trap 17).
+# takes it to the NOR's gate (cdp1_nor: B 9234,3652:9266,3682 with a tongue of ne up into it); here
+# a poly comes down x 6665 from the line along y 5345, which is the gate line of the lower inverter
+# above (fld_b_in), into the same box at the same place of the cell: centre x 6658-6674, y 5421-5431,
+# the same picture as the comparator's copies in three shots (run 2; run 1 had the box 22 px south).
 P 7015,5328:7049,5362
 C 7032,5345
 P 7032,5345 x6560 w=18                # goes on west (NOT DRAWN further)
-P 6665,5345 y5452 w=16
-?B 6652,5434:6680,5458
+P 6665,5345 y5428 w=16
+D 6658,5417:6676,5440                 # tongue of ne up into the box
+B 6652,5411:6682,5437
 
 # ras_o0_alt1 passes through here: from its poly's west end at a pad (6615,5303) a metal on a
 # diagonal and south along x 6663, over the cell without a contact, to a pad (6662,5712)
@@ -103,7 +105,7 @@ P 7078,5303 x6615 w=18
 P 6598,5286:6632,5320
 C 6615,5303
 M 6615,5303 6625,5320 6662,5362 6663,5714 w=10
-?P 6645,5695:6679,5729                # what is under this pad was not looked at
+P 6646,5698:6688,5738                 # pad: closed west, east and north (field under the metal north of it); one neck south
 C 6662,5712
 
 # ===== a second copy of the XOR cell, 347 px below the first (x 6580-6990, y 5757-6100) =====
@@ -128,10 +130,11 @@ N P 6930,6150 rc0_n
 P 6863,6045:6897,6079
 C 6880,6062
 P 6882,6062 y6220 w=18
-# output: as in the first cell, a poly comes down onto the cell's "ne" diffusion, here from the
-# pad (6662,5712) of ras_o0_alt1's metal. Buried contact not resolved: ASSUMPTION (trap 17).
-P 6662,5712 y5800 w=16
-?B 6652,5781:6680,5805
+# output: as in the first cell, into the comparator's box at its place in the cell (centre x 6662-6678,
+# y 5768-5776; in the open here), by a neck x 6660-6678 from the pad (6662,5715) of ras_o0_alt1's metal.
+P 6669,5725 y5772 w=18
+D 6660,5766:6680,5790                 # tongue of ne up into the box
+B 6654,5760:6686,5784
 
 # ===== the two A inputs to their sources (2026-11-16) =====
 # Both polys run south to y 6600, south-east on parallel diagonals, and east as two lines of the
@@ -216,10 +219,11 @@ C 6400,4180
 # blocks at (6600-6670, 4025-4050) and (6625-6670, 4130-4190)); the two buried contacts.
 M 6532,3870 y4230 w=50
 N M 6532,4215 vss
-D 6500,3956:6560,4195
+D 6500,3956:6560,4176                 # N3 ends at y 4176 (clean shot under the rail: field from y 4182)
 C 6520,4078 6530,4100
 P 6483,3957:6506,3984                 # the end of fld_a_in's poly, down onto N1's west edge
-?B 6481,3947:6510,3986
+?B 6481,3947:6510,3986                # NOT RESOLVED (run 2): the row's last 30 px lie under the thin metal x 6464-6476, and the
+                                      # 10 px between it and the plain cell (6488-6506, 3958-3986) is that metal's edge band
 P 6383,3988:6418,4022                 # pad (6400,4005): metal from the north (x 6403, to y 3786), poly on west
 C 6400,4005
 P 6400,3986:6568,4004                 # gate 1
@@ -235,6 +239,7 @@ C 6318,4135
 P 6318,4126:6570,4143                 # gate 3
 M 6319,4135 y3740 w=12
 N M 6319,3900 tcw_c
-D 6440,4160:6505,4195                 # N3's arm west to the buried contact of fld_y_b's pad poly
+D 6452,4160:6505,4176                 # N3's arm west to the buried contact of fld_y_b's pad poly
+D 6452,4160:6488,4188                 # ... flaring to the box's height
 P 6400,4172:6462,4190
-?B 6436,4165:6466,4195
+B 6446,4160:6486,4190                 # box: centre x 6458-6470, y 4170-4184; its top outline runs on as the arm's (run 2)
