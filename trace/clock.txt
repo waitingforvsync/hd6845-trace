@@ -8,11 +8,14 @@
 # line A (y 18700-18722) and line B (y 18745-18768).
 # ====================================================================
 
-M 10862,18512:13050,18668          # VCC band (extent approximate)
+M 10862,18517:13050,18668          # VCC band: north edge line y 18514-18518 in both metal shots (run 1, 2026-12-22); busb and
+                                   # padring draw it on east and west
 N M 11700,18600 vcc
 M 11160,18795:13380,18848          # VSS rail
-M 11160,18795:11200,18968          # ... turns down at its left end
-M 11030,18925:11200,18968          # ... and leaves left (not yet followed)
+M 11160,18795:11200,18974          # ... turns down at its left end
+M 10765,18926:11200,18974          # ... and runs west as an arm (edge lines y 18924 and 18976) over line A's and line B's poly columns
+                                   # and trunks' wide ck_out poly x 11000-11040, without a contact, to x 10765, where it turns south
+                                   # as the output stage's VSS metal (run 1, 2026-12-22: it was drawn to x 11030, "not yet followed")
 N M 11700,18822 vss
 M 11063,18700:13090,18722          # line A
 M 11060,18700:11090,18852          # ... drop at its left end
@@ -27,10 +30,10 @@ C 11265,18645 s=34x30              # supply
 D 11240,18626:11294,18668
 D 11243,18666:11269,18772          # down through the load
 P 11224,18672:11292,18768          # load gate
-P 11290,18724:11345,18764          # ... tab to its buried contact
-B 11298,18722:11346,18766
-D 11243,18770:11344,18792          # output, spreading right below the load
-D 11300,18724:11344,18772          # ... and up under the buried contact
+P 11290,18724:11322,18764          # ... tab to its buried contact
+B 11296,18722:11324,18766          # box x 11296-11322 (run 1, 2026-12-22: drawn 24 px too wide east until then; field x 11325-11345)
+D 11243,18770:11314,18792          # output, spreading right below the load (east edge line x 11310-11318 at y 18781)
+D 11300,18724:11322,18772          # ... and up under the buried contact
 D 11272,18790:11300,18802          # ... and down to the pull-down
 D 11190,18800:11300,18850          # pull-down under the rail: ground | gate | output
 C 11210,18825 s=30x34              # ground
@@ -51,6 +54,9 @@ P 11355,18720:11390,18760          # ... tab to its buried contact
 B 11351,18724:11393,18762
 D 11353,18728:11400,18762          # output under the buried contact
 D 11322,18800:11435,18850          # pull-down under the rail: ground | gate | output
+D 11347,18840:11410,18876          # ... and on south of the rail: a tongue of the ground box west of the gate (x 11347-11366), the
+                                   # output's diffusion east of it, the edge across the gate poly at y 18872-18878 in both metal shots
+                                   # (W about 72; the tall-load cell has no tongue: W about 46). Run 1, 2026-12-22.
 C 11340,18825 s=30x34              # ground
 P 11366,18796:11392,18960          # input gate, comes up from below
 D 11402,18848:11436,18880          # output on down to a buried contact
@@ -71,18 +77,18 @@ N P 11895,18947 ck_g5                # gate 5's output: the link to gate 6's gat
 N P 12110,18700 ck_g6                # gate 6's output, on its way up to the bus line (eof run 73)
 
 # ---- links inside the pairs: output of the first gate round to the input of the second
-P 11278,18952:11392,18980          # pair 1
-P 11278,18955:11305,18980
-P 11366,18955:11392,18980
-P 11539,18952:11653,18980          # pair 2
-P 11539,18955:11566,18980
-P 11627,18955:11653,18980
+P 11278,18959:11392,18981          # pair 1
+P 11278,18955:11305,18981
+P 11366,18955:11392,18981
+P 11539,18959:11653,18981          # pair 2
+P 11539,18955:11566,18981
+P 11627,18955:11653,18981
 
 # ---- gate 1 input: from line B. Contact at the foot of line B's drop, poly down, right, up.
 C 11116,18879 s=26x28
-P 11103,18864:11129,18975
-P 11103,18950:11262,18975
-P 11238,18955:11262,18975
+P 11103,18864:11129,18981
+P 11103,18959:11262,18981
+P 11238,18955:11262,18981
 
 # ---- gate 3 input: from line A, the same way round the outside
 C 11072,18836 s=26x28
@@ -121,7 +127,8 @@ P 12017,18878:12047,18960          # output continues in poly: down, right,
 P 12017,18935:12125,18960
 P 12098,18455:12125,18960          # ... and up through the VCC band to a bus line
 C 12108,18467 s=24x24
-M 12095,18455:12400,18480          # bus line, leaves right (not yet followed)
+M 12095,18455:12758,18480          # bus line east to its end pad (ring x 12724-12764, centre 12740; the pad's contact (12739,18470)
+                                   # and the poly column north of it are in trace/eof.txt, piece l3h: the horizontal counter's L3)
 
 # ---- gate 5 output: round to gate 6's input, and tapped in metal to a plain
 # diffusion rectangle (added capacitance, as on the R/W buffers)
@@ -195,8 +202,10 @@ C 12402,19337 s=26x30
 M 12380,19302:12456,19372
 A 12425,19306:12456,19369 kind=clamp
 C 12700,19337 s=24x24
-?M 12650,19150:12900,19420         # part of the VCC band the two strips reach (extent not traced)
-N M 12800,19300 vcc
+# The two strips' contacts (12700,19185), (12700,19337) lie under the leg x 12656-12937 of the VCC metal east of the VCC pad,
+# drawn in trace/padring.txt (piece vcce, padring run 4), which replaced a ?M here.
+N D 12600,19167 vcc
+N D 12600,19337 vcc
 
 # ---- line A: bar to the driver logic
 C 12220,19294 s=26x26
@@ -278,9 +287,9 @@ D 12435,19640:12495,19960          # stub, channel, then down to the VCC band al
 C 12462,19662 s=26x26
 M 12432,19636:12497,19726
 A 12430,19700:12500,19726 kind=clamp
-?C 12465,19945 s=26x20             # strip to the VCC band (not seen, band covers it)
-?M 12300,19932:12640,19990         # part of the VCC band along the bottom (extent not traced)
-N M 12500,19960 vcc
+# The strip runs on under the VCC band (north edge y 19950) to y 20008 and has its contact at (12461,19985): both in
+# trace/padring.txt (piece vcce, padring run 4), which replaced a ?C and a ?M here.
+N D 12465,19850 vcc
 
 # ---- gate 2 and gate 4 outputs to the wiring region (so V3 carries ck_g2 = line B
 # re-buffered, and V4 carries ck_g4 = line A re-buffered)
@@ -302,7 +311,8 @@ M 11668,19066:11900,19089
 # ====================================================================
 
 # ---- supplies
-M 10755,18800:10815,19815          # VSS, down from the core (upper extent approximate)
+M 10755,18926:10815,19815          # VSS: begins at the corner of the gate row's arm (no metal at x 10735-10835 on y 18880 and 18910;
+                                   # metal x 10767-10811 from y 18928 on). Not "down from the core", as this said until run 1.
 M 9940,19760:10815,19815           # VSS bus under the arrays
 N M 10785,19500 vss
 M 10652,18800:10722,19410          # VCC, down from the core (upper extent approximate)
@@ -546,4 +556,4 @@ N P 11884,19400 ck_b_pu
 # x 12110 to the bus line at y 18455-18480, right to x 12740, up in poly to a line at
 # y 18345, left to x 11850 and down in poly to the bus piece that feeds gate 5 and the
 # long run to the left bus field. Seen at 1.1x; drawn roughly.
-M 12095,18455:12755,18480
+# (The bus metal y 18455-18480 that was drawn a second time here is one piece now, at gate 6.)
