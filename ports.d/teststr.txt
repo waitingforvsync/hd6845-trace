@@ -1,6 +1,6 @@
 # teststr: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
 # no signal: no net of the test structures reaches another package. One supply (run 4):
-vss           M  285-19523,280      -    the outer part of the VSS ring's metal (to its own edge, y 216) lies 5 px over padring's top ring pieces
-vss           M  280,285-20706      -    ... over padring's west ring pieces (the metal's own edge: x 212)
-vss           M  285-19523,20711    -    ... over padring's bottom ring pieces (the metal's own edge: y 20773)
-vss           M  19528,285-20706    -    ... over padring's east ring pieces (the metal's own edge: x 19585)
+vss           M  285-19523,280      -    the outer part of the VSS ring's metal (to its own edge, y 174) lies 5 px over padring's top ring pieces
+vss           M  280,285-20706      -    ... over padring's west ring pieces (the metal's own edge: x 173)
+vss           M  285-19523,20711    -    ... over padring's bottom ring pieces (the metal's own edge: y 20815)
+vss           M  19528,285-20706    -    ... over padring's east ring pieces (the metal's own edge: x 19633)

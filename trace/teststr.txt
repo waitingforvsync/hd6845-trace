@@ -331,27 +331,35 @@ N M 14490,2580 teststr_plate_isl                           # active area, joined
 
 # ---- Run 4 (2026-12-22 UTC): the die edge. Concentric square frames round the whole die, the same on all four sides,
 # with square corners; lines (edge-line centres) by tools/teststr_stripes.py scan in both metal shots, every 40 px.
-# From inside out: L0 (y 274, x 274, y 20712, x 19529.5), L1 (233, 232, 20757, 19572.5), the metal's edge Lm (216,
-# 211.5, 20773, 19585), L2 (193, 193.5, 20793, 19610.5), L3 (174, 172.5, 20815.5, 19633), L4 (117, 117, 20873, x 19693
-# on). notes/blocks/teststr.md, "The die edge (run 4)".
+# From inside out: L0 (y 274, x 274, y 20712, x 19529.5), L1 (233, 232, 20757, 19572.5), Lm (216, 211.5, 20773,
+# 19585), L2 (193, 193.5, 20793, 19610.5), L3 (174, 172.5, 20815.5, 19633), L4 (117, 117, 20873, x 19693 on).
+# On the east side the lines lie 3-4 px further east south of about y 18600 (not drawn).
+# notes/blocks/teststr.md, "The die edge (run 4)".
 #
 # The VSS ring's metal does not end at L0, where trace/padring.txt draws its outer edge (y 280, x 280, y 20711,
-# x 19528): L0 is one edge line under continuous metal, and the metal's own edge is Lm. Its outer part, 5 px over
-# padring's pieces:
-M 212,216:19585,285                 # top
-M 212,216:285,20773                 # west
-M 212,20706:19585,20773             # bottom
-M 19523,216:19585,20773             # east
+# x 19528): L0 and L1 are edge lines under continuous metal, Lm is the inner edge of a contact window, and the
+# metal's own edge is L3 (metal's colour and grain in both metal shots as far as L3, the scribe lane beyond). Its
+# outer part, 5 px over padring's pieces:
+M 173,174:19633,285                 # top
+M 173,174:285,20815                 # west
+M 173,20706:19633,20815             # bottom
+M 19523,174:19633,20815             # east
 N M 8000,250 vss
-# Under that part of the metal, between L1 and L0, a band with the clean shot's colour of poly under metal, all the way
-# round (41-44 px wide; drawn 38, clear of the active area beside it). Classed by colour only: ?P. No contact seen.
+# Under that metal, between L1 and L0, a band with the clean shot's colour of poly under metal, all the way round
+# (41-44 px wide; drawn 38, clear of the active area beside it). Classed by colour only: ?P. No contact seen.
 ?P 234,253.5 x19551 y20753.5 w=38              # top and east sides
 ?P 19570,20734.5 x253 y234.5 w=38              # bottom and west sides (the two overlap at the NW and SE corners)
 N P 8000,253 teststr_edge_poly
-# Outside L1, as far as L2, a band with the colour of diffusion under metal where the metal covers it (Lm to L1) and
-# cream beyond the metal's edge: an active area between L2 and the poly's edge (36-40 px; drawn 34). Classed by colour
-# only, and its outer limit is taken at L2, the first line outside the metal: ?D. No contact seen. The two bands
-# outside L2 (to L3, and the scribe lane to L4) are not classed and not drawn.
+# Outside L1, as far as L2, an active area (36-40 px; drawn 34): flat tan, the colour of diffusion under metal, from
+# L1 to Lm, and from Lm to L2 the floor of the contact window. Its limits are taken at the lines L1 and L2 and its
+# class from colour: ?D. It is on vss by the contact below.
 ?D 194,211.5 x19592.5 y20793.5 w=34            # top and east sides
 ?D 19609.5,20776.5 x211 y194.5 w=34            # bottom and west sides
-N D 8000,211 teststr_edge_dif
+# The contact window: one strip all the way round, from Lm out to L2 at least. The metal lies on silicon there: the
+# clean shot is pitted as under the plate's contact figure (8-15% dark pixels against 0-3% between Lm and L1), chip
+# 2's stripped shot is white, and Lm is a heavy line in both metal shots that the clean shot does not have. Found by
+# review round 4. The band from L2 to L3, also under the metal, is not classed and nothing is drawn under it.
+C 195,195:19609,214                 # top
+C 195,195:210,20792                 # west
+C 195,20775:19609,20792             # bottom
+C 19587,195:19609,20792             # east

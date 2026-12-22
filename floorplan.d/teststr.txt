@@ -9,7 +9,7 @@
 12199,2228:13759,3008  test  die marking HD46505S | "HD46" over "505S" in metal over diffusion, eight floating letters
 13946,2421:14121,2649  test  process check pattern | a transistor with its gate tied to its source by a buried contact, a contact on poly, a contact on diffusion, three metal strips; no pad, floating
 14197,2423:14609,2659  test  mask identification figures | a metal plate on an active area: a poly 5 in an opening shaped like a 6, a contact figure, the outline of a 9; floating
-117,117:19693,285  power  die edge (north) | the outer 64 px of the VSS ring's metal (its edge y 216), a band of poly and an active area under and beside it, two bands without metal, the scribe lane to y 117; frames round the whole die, no contact seen
-117,117:285,20873  power  die edge (west) | as the north edge: the ring's metal to x 212
-117,20706:19693,20873  power  die edge (south) | as the north edge: the ring's metal to y 20773
-19523,117:19693,20873  power  die edge (east) | as the north edge: the ring's metal to x 19585
+173,174:19633,285  power  die edge (north) | the outer 100 px of the VSS ring's metal (its edge y 174): it lies on an active area in a contact window all round the die (y 193-216) and over a band of poly (y 233-274); the scribe lane beyond
+173,174:285,20815  power  die edge (west) | as the north edge: the ring's metal to x 173, the contact window x 193-212, the poly band x 232-274
+173,20706:19633,20815  power  die edge (south) | as the north edge: the ring's metal to y 20815, the contact window y 20773-20793, the poly band y 20712-20757
+19523,174:19633,20815  power  die edge (east) | as the north edge: the ring's metal to x 19633, the contact window x 19585-19610, the poly band x 19530-19572
