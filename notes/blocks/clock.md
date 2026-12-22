@@ -2,10 +2,10 @@
 
 ## Status
 
-(Rewritten at every run; run 2, 2026-12-22 16:40 +0000.) `trace/clock.txt`: 45 transistors, all four groups drawn (gate row,
+(Rewritten at every run; run 2, 2026-12-22 16:44 +0000.) `trace/clock.txt`: 45 transistors, all four groups drawn (gate row,
 wiring region, driver logic, output stage), read on 2026-11-14/15 mostly from the metal shot. **Re-read from the
 stripped shots: the gate row** (g5, g6 by `eof` run 73; the rest by run 1, review round 1: as drawn) **and the
-wiring region** (run 2, "Run 2" below): every contact has its hole, the bars and V1-V6 are as drawn, and two
+wiring region** (run 2, "Run 2" below; review round 2): every contact has its hole, the bars and V1-V6 are as drawn, and two
 things changed. **The six island devices are not tied** (no contact on the gate under the pad, no buried
 contact; the six `?B` ties and the `kind=clamp` marks are gone): each is a transistor from VCC, its gate a clock
 net, to a stub (`ck_isl_*`) that reaches nothing but its own small pad; what they are for is not known (AMB-006).
@@ -638,3 +638,53 @@ tools/t.sh clock sameconn.py f585e98e           -> connections identical
 ```
 
 Round 1 (at f585e98e): no findings that change a connection.
+
+**Round 2: full review of the wiring region** (run 2's piece; 2026-12-22 16:44 +0000; one fresh agent, Claude Fable 5.2, 25 images in
+`cache/scratch/clock/review-2/`), at commit b1bfa27b. Covered: the six nets' routes with their 20 contacts, the
+six islands, the big VCC diffusion and its necks, the crossings without a contact, the two metals that leave
+east, the two new ports. Told to suspect: a contact of the pad on the gate or a buried contact at each of the
+six islands (controls: certain contacts on poly, the gate row's load ties); T2's gate net (the corner under V3's
+east edge line, the gap between V2's pad and V3, a join to line B's bar, the row going on); line B's thin poly
+east to T1; the three-way pads at V4's top, V3's foot and B2's foot (B2's column moved 14 px); the three contacts
+with no green hole in the clean shot; a one-track step of the bars under the VCC metal and of the wide polys
+under the VSS rail; hidden contacts at the crossings; anything undrawn; the east metals, seen at 1x only.
+
+What it checked (3.8-6x in four shots, `px.py`, `textmap.py`, `clock_hole.py`, `eof_tee.py`, `eof_marm.py`,
+`busl_mdrawn.py`, `opendiff.py`, `follow.py`, the extraction) and found as drawn: all six islands (one ring,
+wholly on the stub; both chip-1 stripped shots solid poly over each gate, green minus red -19 to -53, against
++26 to +61 at 18 certain contacts in the fringed shot; one edge line between gate and stub, unlike the
+heavy-outlined boxes of the two load-tie controls; the pads isolated, the gate polys ending free with field
+beyond); T2's gate on line A (10 px of field at y 19268-19278 between line B's bar and the column's top in all
+five shots; line A's bar poly in the gap between V2 and V3 and salmon under V3 where V4 has pink; the row goes on
+neither west under V3 nor east past x 12452); line B's thin poly continuous to T1 with no branch on 22 rows and
+columns; all 20 signal contacts (a hole in chip 1's fringed shot and a ring in both metal shots, the three
+without a hole in the clean shot among them); no contact at any crossing, nor between the VCC metal and the
+bars; the bars straight under the VCC metal, three in and three out, and the two wide polys straight and apart
+under the VSS rail; the pads at V4's top, V3's foot, B2's and B3's feet; the VCC diffusion (nine rings, one
+diffusion through the metals' gaps, no edge line across the three necks against a control at x 12500); the two
+east metals (no arm, no contact but (12857,19104); the follower's 19 contact candidates are edges underneath);
+nothing undrawn on 15 cuts; the full extraction with 0 errors and the six island transistors as claimed. Debris,
+not features: blobs on V6 at T2's strip (in both chips, at different x), on V1 at (12178,19194) in chip 2, and
+between the wide polys at (12200,18782) in chip 1's metal shot. Not checked: the 5 px under V3's east edge line
+at the corner (12277-12281, 19283-19304), seen in no shot (the join rests on the aligned edges and on the clean
+shot having no dark line there); "no contact on the gate" in chip 2 rests on its metal shot alone (its stripped
+shot does not tell a hole from poly under a pad); the east metals between x 12900 and 13540 were seen at 1.25x
+and with the text tools; nothing west of x 11950.
+
+Findings, all three confirmed by the tracer, all **geometry only**, fixed:
+
+1. V6 `M 12600,19093:12630,19912` is x 12601-12624 (`px.py row 19600 12590 12640 3 metal,metal1`: edge lines at
+   x 12599-12602 and 12623). Fixed.
+2. The CLK metal along the bottom `M 12170,19888:12630,19912` is y 19893-19915 (`px.py col 12400 19878 19924 3`:
+   edge lines at y 19890-19893 and 19914-19917). Fixed: y 19892-19915.
+3. B3's strip `D 12745,18840:12800,18968` ends east at x 12790 (`px.py row 18870 12732 12812 4`: edge lines at x
+   12744 and 12788-12792). Fixed: to x 12792.
+
+Proof that the fixes changed no connection (against the reviewed commit):
+
+```
+tools/t.sh clock sameconn.py b1bfa27b           -> connections identical
+.venv/bin/python tools/sameconn.py b1bfa27b     -> connections identical
+```
+
+Round 2 (at b1bfa27b): no findings that change a connection.
