@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 2440-10480 x 18500-19320; 2340-2560 x 7850-18500 |
 | What | R4: re-read ck_out's branches N and B at 2-4x: the wide polys x 9337 and x 10350, the bottom trunk y 18947 and the left-edge trunk x 2504 (run 5) |
 | Branch | trunks |
-| Status | tracing (part merged 4af66eb at 2026-12-22 01:45 +0000) |
+| Status | tracing (part merged 5dc6257 at 2026-12-22 02:48 +0000) |
