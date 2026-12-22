@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-22 19:07 +0000 |
-| Updated | 2026-12-22 20:01 +0000 |
-| Region | 14890-17650 x 2400-3740; 11150-14700 x 2150-3050; 745-930 x 808-995; 745-933 x 20030-20250; 18859-19067 x 20063-20249 |
-| What | run 2: the five alignment squares south of the probe-pad structures, the three corner alignment marks, then the die marking, as unconnected shapes; the edge stripes in a later run |
+| Updated | 2026-12-22 20:50 +0000 |
+| Region | 13900-14700 x 2380-2700 |
+| What | run 3: the two figures east of the die marking (a small stack of layers that may hold a device; a metal plate with the figures 9 and 5); the die edge's stripes after them if the run has room |
 | Branch | teststr |
 | Status | tracing (part merged 1a88c25 at 2026-12-22 20:49 +0000) |
