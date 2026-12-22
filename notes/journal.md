@@ -6985,3 +6985,20 @@ traced; what is left is empty field and the die edge's stripes, but for debris b
 
 For the next refresh: names for the field latch and the flip-flop wait on `lc3_w9947` and latch c; `tcw_o2823` is only an alias of
 `tcw_m6362a`; `tools/rename.py cdp3_bl_c1 db_b6`; the ripple counter's row in `notes/operation.md` could name the sixth flip-flop.
+
+## 2026-12-22 22:43 UTC  Handoff applied: teststr run 4 (the die edge); no tracing package is left in the Queue
+
+Coordinator (Tom Seddon's session, Claude Opus 5.6), while the trace runner was working on R5 (`rdp2`). One handoff:
+`handoffs/teststr-20261222-223529-c218ba5.md` (Tom Seddon's runner, Fable 5.2, run 4, merged c218ba5e). What was called the die edge's stripes
+is the VSS ring's own metal, which runs on about 100 px past the edge `padring` drew (to y 174, x 173, y 20815, x 19633) and lies on an
+active area in a contact window all the way round the die: the ring is tied to the silicon at the edge. Under it, further in, a band
+classed as poly, floating. The review's first round found the contact window; the first drawing had left the active area floating.
+
+Applied: the `teststr` row done; `padring`'s row and notes corrected (its Ambiguities 5, 12, 16, 17, 21, Not done 3 and 4); new AMB-079 (what lies
+under the outermost bands), harmless. `padring`'s seven ring pieces are left as drawn: the outer metal is in `trace/teststr.txt`, on the same
+net. `padring`'s floor-plan line for the north-west alignment mark is gone (`teststr` has the three marks). Looked at the overlay on the
+west and south edges: the pitted window and the salmon band are where they are drawn.
+
+Extraction 2564 nets, 5418 transistors, 0 errors, 0 warnings, 0 ports parse errors; 626 uncertain items (four more, all here).
+Coverage: 95.5 % of the die rectangle traced; untraced and in no Queue row 0.2 % (empty field and bond debris).
+**Every tracing row of the Queue is now done**; what is left before M5 is the Re-read list.

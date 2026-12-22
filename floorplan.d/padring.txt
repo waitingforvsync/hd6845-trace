@@ -34,7 +34,6 @@
 769,14355:1289,14874  pad  MA9 bond pad | pin 13; a neck north to its driver (the drivers below the blank pad site are turned over)
 770,15917:1289,16436  pad  MA10 bond pad | pin 14; a neck north to its driver
 770,17653:1290,18171  pad  MA11 bond pad | pin 15; a wide neck north to its driver
-745,808:930,995  test  alignment mark | a nested L in several layers, joined to nothing
 1871,14687:2029,14824  logic  ?capacitor on bl0_w14308 | one transistor: gate the line, one end on VCC, the other a closed diffusion end under a metal island
 770,19387:1290,19906  pad  MA12 bond pad | pin 16; a wide neck north to its driver
 2918,19712:3439,20231  pad  MA13 bond pad | pin 17; a long tab east to its driver
