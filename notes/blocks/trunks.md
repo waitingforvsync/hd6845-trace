@@ -1063,8 +1063,9 @@ far as y 17100; from there north `bd2` draws the same metal (`M` x 16170, to y 1
   medians 22-29; pad box 16670-16710 x 18105-18140; the metal leaves east, the wide poly south; ground north.
 - `tl5_tracks.py v 16817 17675 18135`: bars at y 17999-18014 and 18021-18031, the two edges of the poly row
   y 18002-18022 (`regs`' pad (16773,18012) west of the line, `cdp4`'s row east of x 16795): `e_b` passes over the
-  row beside that pad with beads of metal between the bars and no ring. `h 17691 16155 16830`: nineteen bars of
-  7-11 px, the edges of ten poly columns (the three of `rw_d`, `rs_d`, `cs_d` and seven more). `v 16170 16390
+  row beside that pad with beads of metal between the bars and no ring. `h 17691 16155 16830`: eighteen bars of
+  7-11 px (and the west corner's), the edges of nine poly columns: the three of `rw_d`, `rs_d`, `cs_d` and
+  `cdp4`'s six at x 16518, 16560, 16604, 16647, 16690, 16797 (corrected by review round 3; "ten" before). `v 16170 16390
   17705`: bars of 8-12 px, and the pad at y 17017-17060, `bd2`'s tap.
 - Views `r4_eb_row.png` (1.85x), `r4_eb_west.png` (2.05x), `r4_eb_east.png` (2.25x): one metal round both corners,
   no arm, no widening. `bd2`'s poly row y 17160-17180 from its tap on `cs_d` ends under `e_b`'s metal at x 16163
@@ -1086,8 +1087,10 @@ tap**; the three verticals read from their pads to y 17100, where `bd2`'s drawin
   `h 18664 15775 16600`, `v 16582 18555 18680`, `h 18535 16400 16650`: bars of 12 px and less. `rw_d`'s metal
   passes over `padring`'s four diffusion rectangles (the clean shot's four stretches of about 125 px at x 15352-
   15480, 15526-15654, 16009-16131, 16291-16413; tan and unpitted) and `rs_d`'s over the last two; both pass over
-  the poly column x 15920-15945, and `rw_d`'s over `rs_d`'s own poly x 15790-15815: edges only, the metal keeps its
-  width, no ring. `cs_d`'s metal crosses the wide polys of `rw_d` (x 16525-16550) and `rs_d` (x 16572-16596) the
+  the poly column x 15920-15945, and `rw_d`'s over `rs_d`'s own poly x 15790-15815 and over `padring`'s poly column
+  x 15292-15316 (`padring.txt`, `P 15292.5,18530:15316,18722`; added by review round 3; `px.py row 18619 15284
+  15324 4 acid,acid1,acid1b,metal`: solid poly in all three stripped shots, 213-221/166-171 in the clean shot):
+  edges only, the metal keeps its width, no ring. `cs_d`'s metal crosses the wide polys of `rw_d` (x 16525-16550) and `rs_d` (x 16572-16596) the
   same way.
 - **The verticals** (view `r4_ctl_vert.png`, 2x): `tl5_tracks.py v 16298`, `v 16342`, `v 16385` over y 17090-17590:
   nothing between the pads and y 17190 but the two edges of `bd2`'s poly row y 17160-17180, which starts at
@@ -1193,6 +1196,54 @@ x 13000-13120, y 16940-18772; nothing in the trace had changed.
   not a hole colour, and the metal shots and chip 1's fringed shot decide there.
 
 Round 2 (at 9d846e68): no findings.
+
+**Round 3: full review of run 4's batch** (2026-12-22 01:33 +0000; a fresh reviewer agent on Claude Fable 5.2, 29 images in
+`cache/scratch/trunks/review-3/`; the commit reviewed is d52e92e6). Four wiring pieces, re-reads: `ckbw`, `lx`, `eb`,
+`ctlm`; the one geometry change of the run (`ck_b`'s north end, y 16900 to 16918) was made before the round and
+was part of what it reviewed.
+
+- **Told to suspect**: `lx`: a contact anywhere on the top leg where it lies on `bd3`'s poly row, and the low spot at
+  (14282-14296, 16990-17000); whether the line is on the upper pad (13650,16822) and whether that pad, without a
+  hole in the clean shot, is a contact; the 16-18 px between the centre of (13782,18080) and the line's body; the
+  mark (14538,17722); the hop between the two north-west pads; the corner (13952,16907-16997) and the metal
+  y 16945-16962; the east leg's row crossings, read at 2.25x; the bottom leg where chip 1 is damaged. `ckbw`: the hop
+  under the VCC vertical and the nub on its north edge; the crossing of the column x 12733-12757; the north end and
+  the join to `mra`'s diagonal. `eb`: the crossing of the row y 18002-18022 beside `regs`' pad; the corners; the
+  column crossings of the leg y 17691, read at 1.85x; the row end under the vertical at (16163,17170). `ctlm`: the
+  crossings of the diffusion rectangles and poly columns, read at 1.4-2x; what leaves each of the nine pads; the
+  verticals y 17190-17490.
+- **Checked** (its report; 3-5x in three or four shots, with `tools/px.py`, `tools/textmap.py`, `tools/tl5_tracks.py`):
+  `ckbw`: one poly row pad to pad under VCC, no hole; the nub is no contact; no contact at the column x 12733-12757
+  (control: the pad (12892,16991)); the diagonal runs on onto `mra`'s L1, and the 9 px bar at y 16907-16913 is the
+  edge of the poly row beneath. `lx`: all three contacts exist and the line is on each pad (between ring and body
+  16-18 px, with the pad poly's own edge under the metal as a line of 4-6 px: no room for a gap); the hop is one
+  poly, orange in both metal shots at both exits, pink on both flanks under the horizontal metal; no hole anywhere
+  on the top leg (x 14236-14548 scanned in both chip-1 stripped shots), the low spot a dark blot; both `bd1` column
+  crossings, both corners and the 23 row crossings of the east leg without pad or ring; the mark (14538,17722) a
+  blemish over field; the metal y 16945-16962 separate. `eb`: contact and both corners plain; 10 px of open poly
+  between `regs`' pad and the line at y 18012 and no hole on that row; `bd2`'s poly lies under the vertical for
+  y 17160-17221, solid in all three stripped shots. `ctlm`: nine contacts, their pads separate from the neighbouring
+  metals; the four diffusion rectangles flat tan and unpitted under both metals; no hole at any poly crossing; the
+  three verticals plain from y 17190 to their pads. A width scan of every leg in both chips: no arm. The full
+  extraction: 0 errors.
+- **Findings**: two, both in the notes' wording, neither in the geometry. (1) `eb`: the leg y 17691 crosses nine poly
+  columns, not ten (x 16298, 16342, 16385, 16518, 16560, 16604, 16647, 16690, 16797; eighteen edge bars).
+  Confirmed (`tools/trunks_cross.py h 17691 16480 16830 P`: `cdp4`'s six beside this file's three); the notes are
+  corrected. Geometry only (a count in a note). (2) `ctlm`: `rw_d`'s metal also crosses `padring`'s poly column
+  x 15292-15316, which the notes and the trace's comment did not list; no contact there. Confirmed (`px.py row 18619
+  15284 15324 4 acid,acid1,acid1b,metal`: solid poly in all three stripped shots); notes and comment corrected.
+  Geometry only (a comment).
+- **Not checked, or resting on fewer shots** (its words): X's bottom leg at x 13880-13955, chip 2 only (chip 1
+  damaged); the hole of the upper pad (13650,16822), seen in chip 2's stripped shot and both metal shots only; chip
+  2's stripped shot reads near neutral on the east half of several poly crossings (trap 15), so "no contact" there
+  rests on the two chip-1 stripped shots and the absence of pad and ring. Seen in one stripped shot only and not
+  taken as features: green under X's east leg at y 17479-17501 and 17999-18026 (clean shot), and a 6 px green spot
+  at (16170,17302) under `e_b` (chip 1's fringed shot).
+- The connections are the same before and after the two corrections: `tools/t.sh trunks sameconn.py d52e92e6` ends
+  `connections identical`, and `.venv/bin/python tools/sameconn.py d52e92e6` ends `connections identical`. They are
+  also those of the commit before the run: both commands with `89a9f3b2` end `connections identical`.
+
+Round 3 (at d52e92e6): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 

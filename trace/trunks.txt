@@ -197,8 +197,9 @@ N M 16817,17900 e_b
 # y 18050-18150); the second and third were drawn 9 and 13 px east of that until then.
 # trunks run 4 (2026-12-22, R4): the metals below the input row, the nine contacts and the three verticals from
 # their pads to y 17100 re-read at 1.4-4x in three shots: as drawn, no tap. rw_d's and rs_d's metals pass over
-# padring's four diffusion rectangles (x 15352-16413) and over two poly columns (x 15790-15815, rs_d's own under
-# rw_d's metal, and x 15920-15945) with no contact; the tap (16384,17169) on cs_d is bd2's.
+# padring's four diffusion rectangles (x 15352-16413) and over poly columns (x 15790-15815, rs_d's own under
+# rw_d's metal; x 15920-15945; and, under rw_d's metal only, padring's column x 15292-15316) with no contact;
+# the tap (16384,17169) on cs_d is bd2's.
 P 15174,18555 y18632 w=25
 C 15170,18618
 M 15157,18619 x16548 w=18
