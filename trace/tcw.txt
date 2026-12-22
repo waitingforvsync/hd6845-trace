@@ -238,9 +238,10 @@ C 6355,2830
 P 6355,2822:6470,2840                 # its poly east into the arm's buried contact
 B 6443,2816:6488,2846                 # box x 6450-6486: bands, centre plain R=G in chip 1 (run 4, R84)
 # pair 2: rail contact (its box) | gate | node | gate | output, with an arm west
-D 6505,2862:6570,2905
+D 6512,2862:6570,2905                 # west frame at x 6514-6522 (round 4)
 C 6535,2872
-D 6503,2862:6545,3008
+D 6512,2862:6545,2892
+D 6503,2888:6545,3008
 D 6505,2978:6565,3008
 D 6462,2983:6510,3010
 N D 6535,2993 tcw_o2993
@@ -263,7 +264,7 @@ C 6310,2787
 P 6310,2786:6550,2806
 P 6383,2898:6417,2932                 # pad (6400,2915) on x 6404
 C 6400,2915
-P 6400,2910:6545,2930
+P 6400,2910:6555,2930
 P 6255,2941:6289,2975                 # pad (6272,2958) on the bus metal x 6276
 C 6272,2958
 P 6272,2957:6545,2975
@@ -281,7 +282,7 @@ P 6272,3172:6462,3190
 # where it is the gate of a pull-down of pair 1's output (review round 3, below)
 P 6212,2858:6248,2892
 C 6230,2875
-P 6230,2868:6497,2886
+P 6230,2868:6508,2886                 # ends over field between the strip and pair 2's contact box (fix check, round 4)
 # --- the active area west of the rail (review round 3, 2026-12-22): the stacks' nodes run west to an
 # edge line at x 6454-6460 (y 2718-3012; it crosses every gate row as a step in the poly), so the
 # gates are about 90 wide and the buried contacts sit in the outputs' west ends. Between pair 1's

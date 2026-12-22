@@ -474,8 +474,8 @@ What decides each connection:
     from field here (stripped red-green 3-14; trap 38): the edge lines do. So `vss` | `rst_c` |
     `tcw_m6362a`. Overlay `ov3`; views `f1`, `f2` (6x, four shots).
 
-`rst_c`'s poly is seen to x 6508 in the clean shot (`q1`, `q2`, 7x), 10 px past the strip, ending at
-the west edge of pair 2's ground box; drawn to x 6497.
+`rst_c`'s poly is seen to x 6508 in the clean shot (`q1`, `q2`, 7x), 10 px past the strip, ending
+over field short of pair 2's contact box (frame from x 6514); drawn so.
 
 ## Ports
 
@@ -669,6 +669,27 @@ rests on chip 2.
 
 Round 3 (at 138189f): one finding that changes a connection, fixed.
 
+Round 4, fix check of round 3's three fixes, by a fresh agent on Claude Fable 5.2, at commit
+`c93b933`; 5 images in `cache/scratch/tcw/review-4/`. Checked (views at 4x or more, `px.py` rows
+and columns, both `sameconn.py` runs against `138189f`: only the new transistor and its equation
+differ): the strip's two edge lines at x 6454-6458 and x 6492-6496 at y 2856 in both metal shots
+and the stripped shot, both crossing the poly as steps at y 2868-2884, the east line absent at
+y 2830 and y 2900; no line down x 6489 from y 2826 to y 2858 in three shots; south of the row one
+node to the rail at y 2900; field east of the strip (pink in the clean shot, x 6508-6520 at
+y 2856). The widened areas: rows y 2728, 2772, 2812, 2944, 2982 show the line at x 6454-6458 and
+no other before the rail's edge; the area ends at y 2718 and about y 3014; both boxes sit on their
+output nodes. The stub: its end line at x 6570-6574, field at x 6558-6570, so it does not reach
+the gate row. No findings.
+
+Three geometry remarks of that report, taken up after it: `rst_c`'s poly ends at about x 6510
+(drawn to x 6508 now, over the field); pair 2's contact box has its west frame at x 6514-6522 (its
+diffusion drawn from x 6512 now); the gate row y 2910-2930 reaches about x 6555 (drawn).
+
+    tools/t.sh tcw sameconn.py c93b933          -> connections identical
+    .venv/bin/python tools/sameconn.py c93b933  -> connections identical
+
+Round 4 (at c93b933): no findings that change a connection.
+
 ## Not done
 
 - **Pair 3 and what lies east of it, y 3030-3220: the next piece.** Run 4 surveyed it and did not
@@ -687,6 +708,10 @@ Round 3 (at 138189f): one finding that changes a connection, fixed.
   (6705,3078), (6705,3136). Whether the column is a gate between the leg and the strip is the
   question (R23). The poly y 3172-3190 from the pad (6272,3178) (`tc1_m7100`) ends near x 6462:
   not read.
+- **Stretch B's stacks west of the rail, x 6450-6507, y 3230-3620** (and pair 3's): the 2026-11-16
+  work drew each stack only under the rail (x 6500-6550). In stretch A the active area runs west
+  to an edge line at x 6454-6460 and held an undrawn pull-down (`rst_c`'s, "Run 4" item 15). Read
+  the same band there: any poly row that ends at the rail's west edge is a suspect (R23).
 - y 2500-2690: not looked at. The supply rail ends at y 2698 and the ground rail is drawn from
   y 2690.
 - `tcw_b`'s metal (x 6465) north of y 3990 and its poly east from (6580,3647); the polys of
