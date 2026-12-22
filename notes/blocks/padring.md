@@ -1523,3 +1523,13 @@ the package is done but for these.
   alignment marks) are to be drawn, last, in the Queue row `teststr` (decided by Tom Seddon, 2026-12-19).
 - Geometry in other files, proposed and not changed: `trace/pads_out.txt`'s RA2 band piece stops 67 px short of the band's east end (x 18552; drawn here);
   `trace/amrs.txt`'s `M 9383,690:10600,1645` ends at x 10600, its metal at x 10660; `trace/pads_in_top.txt`'s supply rail is y 2006-2061 (drawn 2004-2052).
+
+## Corrections (coordinator, from the handoff of `teststr` run 4, 2026-12-22)
+
+- **The ring's metal runs on about 100 px past the edge drawn here** (Ambiguities 5, 12, 16, 17 and 21; the review lines that let 12 and 21
+  stand): the dark line at y 272-277 (west x 274, south y 20712, east x 19529) is the inner edge of a band under the metal, and the metal's
+  own edge is at y 174, x 173, y 20815, x 19633. The bright smooth stripe outside that is the scribe lane.
+- Ambiguity 12's guess is right in substance: the cream band with specks is a contact window in which the ring's metal lies on an active
+  area, all the way round the die. Evidence: `notes/blocks/teststr.md`, "The die edge"; what stays uncertain is AMB-079.
+- Not done, items 3 and 4 (the edge's stripes, the alignment marks): done by `teststr` (runs 2 and 4). The metal's outer part is in
+  `trace/teststr.txt`, not here; this file's seven ring pieces are left as drawn (coordinator, 2026-12-22: the two overlap by 5 px on one net).

@@ -2057,3 +2057,14 @@ shot. (d) The outline of a figure 9 under the plate's metal (14217-14372 x 2443-
 metal alone in (a), (b) and (d); in (c) the ring as one `?D` path. Would settle it: another photograph.
 
 **Settle by: harmless.** All of it is floating and joined to nothing.
+
+## AMB-079: the bands under the VSS ring's outer edge, round the whole die (2026-12-22)
+
+From `teststr` run 4 (Tom Seddon; the block's Ambiguities 9 and 10). The ring's metal runs on to y 174, x 173, y 20815, x 19633 (traced), and from
+the line Lm (y 216, x 212, y 20773, x 19585) outwards it lies on an active area in a contact window. Not certain: (a) the band 41-44 px
+wide inside that has the clean shot's colour of poly under metal and is orange in chip 2's stripped shot. **Drawn `?P`**, floating,
+clear of the active area (`teststr_edge_poly`); the other reading is a second kind of oxide. (b) Whether that poly meets the active
+area or lies over its edge. (c) Whether the window and the active area (`?D`, `vss`) run on under the metal's last 20 px. The scribe
+lane beyond is not drawn. Would settle it: another photograph.
+
+**Settle by: harmless.** The active area is `vss` in every reading and the poly band joins nothing.
