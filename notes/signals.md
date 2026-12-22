@@ -475,6 +475,9 @@ Probe pads of the process-monitor structures north of the top-right bus field. N
 | `teststr_as_gate`, `teststr_as_w`, `teststr_as_mid`, `teststr_as_e` | structure A/S (two thick-oxide devices): the top pad with device A's metal stem, device S's poly plate and the letters A and S; the west bottom pad (device A's west diffusion), the middle one (device A's east diffusion and device S's west active area), the east one (device S's east active area) |
 | `teststr_d_gate`, `teststr_d_e` | structure D (one transistor, believed the depletion monitor): the top pad with the gate poly, and through a poly serpentine also the west bottom pad and the transistor's west end; the east bottom pad, its other end |
 | `teststr_d_ltr`, `teststr_d_ltr_dif` | the letter D beside structure D: its metal, and the diffusion of the same shape under it; no contact between them and no bridge to a pad |
+| `teststr_sq12_poly`, `teststr_sq1_dif`, `teststr_sq2_m`, `teststr_sq3_dif`, `teststr_sq4_dif`, `teststr_sq5_m` | the five alignment squares south of structure A/S (box-in-box marks, none joined to anything): the poly figure with two openings round squares 1 and 2; the diffusion square in its upper opening; the metal square in its lower one; the active areas of squares 3 and 4 (the ring of each that is seen); the metal frame of square 5 |
+| `teststr_mark_nw`, `teststr_mark_sw`, `teststr_mark_se` | the corner alignment marks: an L of metal at the north-west, south-west and south-east corners of the die, floating |
+| `teststr_mk_*` | the die marking "HD46 / 505S": one letter's metal (`teststr_mk_h`, `_d`, `_4`, `_6`, `_5a`, `_0`, `_5b`, `_s`) and the diffusion of the same shape under it (`..._dif`); no contact between the two, all floating |
 
 ## Odd ones
 

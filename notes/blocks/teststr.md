@@ -5,31 +5,28 @@ Package `teststr`: what on the die is not part of the circuit. `trace/teststr.tx
 
 ## Status
 
-Run 1 (2026-12-22, Tom Seddon's runner, Fable 5.2): the three probe-pad structures north of the top-right bus field
-(x 14884-17604, y 2582-3178) are drawn whole: ten pads, the letters E, A, S, D, four devices and a poly serpentine.
-The extraction has 11 nets and 3 transistors, none joined to the circuit, no `?` item; review round 1 found nothing
-that changes a connection. Structure E is one transistor;
-structure D one transistor whose gate pad is tied to its west pad through the serpentine; structure A/S two
-thick-oxide devices, of which the poly-gate one (S) is in the netlist as `kind=field` and the metal-gate one (A)
-cannot be (no poly). Not drawn: the five alignment squares in the same region, the die marking, the edge stripes,
-the corner alignment marks.
+Runs 1-2 (2026-12-22, Tom Seddon's runner, Fable 5.2). Drawn: the three probe-pad structures E, A/S, D north of the
+top-right bus field (x 14884-17604, y 2582-3178: ten pads, four letters, four devices, a poly serpentine; 3
+transistors); the five alignment squares south of them (15972-16730 x 3397-3724), as far as their frames are metal,
+poly or diffusion; the three corner alignment marks (an L of metal each); the eight letters of the die marking
+"HD46 / 505S" (12199-13759 x 2228-3008: metal over diffusion). The extraction has 36 nets and 3 transistors, none
+joined to the circuit, no `?` item. Not drawn: the two figures east of the die marking, the die edge's stripes; and
+in the marks the frames of layers the trace has no letter for (windows) and three layers that could not be classed
+(Ambiguities 3-5).
 
 ## Not done
 
-1. **The five alignment squares** (surveyed at 1.6x only, `q1.png`): (15963-16122, 3403-3560), a poly frame round a
-   square that is green in the clean shot; (15965-16125, 3565-3725), nested frames round a metal square 16000-16095 x
-   3595-3690; (16165-16335, 3405-3568); (16355-16530, 3400-3575); (16545-16725, 3400-3575), with a metal frame
-   16548-16722 x 3400-3572 (opening 16585-16690 x 3435-3540). Each is box-in-box of two or more mask layers. To do:
-   class every frame's layer (4x views, `tools/px.py` against the controls under "Colours"), draw them, and make sure
-   no frame is drawn so that poly lies on diffusion unless the photos show it (the extraction would make a transistor).
-   Take this next: it is in the region already claimed and surveyed.
-2. **The die marking** 11150-14700 x 2150-3050 (not looked at by this package; its west band x 11289-11608 is the VSS
-   trunk, `amr`'s, and the cell 11600-12080 x 2150-2800 is `eof`'s).
-3. **The die edge's stripes** 100-19700 x 100-280, 100-280 x 100-20870, 100-19700 x 20712-20870, 19529-19700 x
+1. **The two figures east of the die marking** (seen at 1.8x only, `mid-ov.png`; their south ends, below y 2640, not
+   yet): (13940-14130 x 2410-2650), a small stack of overlapping rectangles of several layers, metal strips over poly
+   and diffusion: it may hold poly on diffusion, so read it as a device; (14190-14600 x 2420-2650), a metal plate with
+   a figure "9" (outlines under the metal) and a figure "5" (poly-coloured, in an opening of the plate). Take this
+   next.
+2. **The die edge's stripes** 100-19700 x 100-280, 100-280 x 100-20870, 100-19700 x 20712-20870, 19529-19700 x
    100-20870: first read whether they are separate from the VSS ring all the way round (`notes/blocks/padring.md`,
    Not done 3 and 4, Ambiguities 12, 17, 21).
-4. **The corner alignment marks** 745-930 x 808-995, 745-933 x 20030-20250, 18859-19067 x 20063-20249.
-5. Whether device A and the field strip of device S should be in the netlist, and how (Ambiguity 1): the
+3. The layers not classed in the marks (Ambiguities 3-5): nothing more is to be had from these five shots; they wait
+   for a decision or another photograph.
+4. Whether device A and the field strip of device S should be in the netlist, and how (Ambiguity 1): the
    coordinator's to decide.
 
 ## Inventory
@@ -43,6 +40,15 @@ field (views `s1-metal.png`, `s1-acid1b.png` at 0.47x over 14800-17550 x 2350-37
 | E | 14884-15445 x 2582-3178 | top pad, two bottom pads, one transistor, the letter E |
 | A/S | 15771-16648 x 2582-3161 | one wide top pad, three bottom pads, device A (metal gate over field), device S (poly gate over field), the letters A and S |
 | D | 16930-17604 x 2582-3178 | top pad, two bottom pads, one transistor, a poly serpentine from the top pad to the west bottom pad, the letter D |
+
+Outside that region (run 2):
+
+| Structure | Extent | What |
+|---|---|---|
+| alignment squares 1-5 | 15972-16730 x 3397-3724 | five box-in-box marks: a poly figure with two openings (a diffusion square in one, a metal square in the other), two active areas with windows, a metal frame |
+| corner marks | 747-928 x 810-991; 750-931 x 20071-20251; 18884-19064 x 20066-20247 | an L of metal over a nested L with a contact, at the north-west, south-west and south-east corners of the die |
+| die marking | 12199-13759 x 2228-3008 | "HD46" over "505S" (the chip's other name, HD46505S), strokes about 44 px, metal over diffusion |
+| two figures | 13940-14600 x 2410-2650 | not drawn (Not done 1) |
 
 Probe pads are plain metal squares of about 243 px with a window line 25-30 px inside the edge. Under each, the
 clean shot is green inside the window (100-110/173-181/86-94) with a pink rim, and chip 2's stripped shot pink
@@ -148,6 +154,84 @@ The letters A (15776-15895 x 2587-2823, bridge y 2717-2736, contacts (15834,2614
 S (16525-16643 x 2587-2823, bridge y 2645-2665, contacts (16543,2655), (16621,2752)) are metal over diffusion like
 the E, both on `teststr_as_gate`.
 
+### Alignment squares (run 2; the layers are traced, what each mark is for is not claimed)
+
+Five box-in-box marks. Every frame was classed by the mean colour of a strip along it, kept inside its two edge
+lines, in all four shots, beside controls of each layer measured with the same command (`tools/teststr_rect.py`;
+its docstring gives the controls' rectangles), and by profiles averaged along a frame's side (`teststr_rect.py prof
+x|y`). Edges are edge-line centres in chip 2's metal shot (`teststr_edges.py row 3485 15950 16740`, `row 3645 15950
+16145`, `col 16050`, `col 16250`, `col 16440`, `col 16635`).
+
+| Control (`teststr_rect.py`) | metal | metal1 | acid | acid1b |
+|---|---|---|---|---|
+| poly in the open | 167/116/62 | 142/80/46 | 158/122/67 | 131/81/51 |
+| diffusion in the open | 163/130/86 | 134/112/69 | 149/125/91 | 136/130/86 |
+| field in the open | 163/139/88 | 143/115/75 | 157/154/104 | 158/139/98 |
+
+Poly stands out by its blue in chip 2's metal shot (about 60 against 86) and its green in chip 1's (80 against
+112-115); diffusion from field by red minus green in chip 2's stripped shot (14-24 against 1-3) and by green in the
+clean shot (red minus green 7 or less against 18).
+
+- **Squares 1 and 2: one poly figure with two openings**, `teststr_sq12_poly`, outer edge 15972-16133 x 3404-3724.
+  Round the upper opening (15995-16110 x 3428-3545) its bands are 22-30 px wide and poly in all four shots (west
+  band 159/114/59, 141/79/46, 162/132/74, 140/85/55). Round the lower opening (15982-16117 x 3575-3712) they are
+  thin, 10 px west, 16 east, 12 south (east band 145/110/57, 133/84/45, 126/89/53: poly in three shots; cream,
+  220/170/120, in the clean shot).
+- **Square 1**: a diffusion square `teststr_sq1_dif` 16008-16098 x 3440-3530 in the upper opening (166/133/88,
+  137/118/78, red minus green 14 in chip 2's stripped shot, green in the clean shot: 134/156/92). Between its edge
+  line and the poly's inner edge line are 13 px, centre to centre: two lines with a sliver between that is too narrow
+  to class. Drawn apart: no poly on diffusion.
+- **Square 2**: a metal square `teststr_sq2_m` 15998-16100 x 3594-3696 in the lower opening. The ring round it is
+  field in both metal shots (red minus green 22-27 and 25-32, where the square 1's diffusion has 33 and 20). What
+  the metal stands on is Ambiguity 3: no contact is drawn.
+- **Square 3**: an active area, outline 16168-16332 x 3404-3569, `teststr_sq3_dif`. Inside it a thick double frame
+  (west 16180-16197, east 16301-16307, north 3421-3434, south 3539-3550) round a floor that has field's colours in
+  both of chip 2's shots (158/138/92; 149/153/102) and is pink in the clean shot (198/120/112): the window of a layer
+  the trace has no letter for. The ring between outline and frame is diffusion (chip 1's metal shot red minus green
+  19-22; chip 2's stripped shot 12-17 on three sides; green in the clean shot at the corners, red minus green -19 and
+  -37). Drawn: that ring, out to the middle of the frame; the floor is left undrawn.
+- **Square 4**: outline A 16360-16533 x 3400-3573, a second outline B 14 px inside it (16374-16518 x 3415-3560), a
+  thick double frame (16386-16405 to 16490-16507, 3427-3445 to 3529-3546) and a floor that is blue-grey in chip 2's
+  metal shot (134/152/109). The ring between A and B is diffusion where it is wide enough to class, at its four
+  corners (clean shot red minus green -20, -14, -3, -31, as square 3's): `teststr_sq4_dif`, drawn as that ring. B and
+  what lies inside it: Ambiguity 4.
+- **Square 5**: a metal frame `teststr_sq5_m`, outer 16550-16730 x 3397-3578, opening 16592-16690 x 3438-3537. Under
+  its outer band the clean shot is the pink of field under metal (165-181/119-139/115-126). Its inner 12-19 px lie
+  in a window 16580-16709 x 3421-3549, where both stripped shots show the mottled surface that metal leaves on a
+  contact; the floor of the window inside the opening is not classed (Ambiguity 4).
+
+### Corner alignment marks (run 2)
+
+At three corners of the die an L of metal on field, arms about 95 px wide: `teststr_mark_nw` (747-843 x 810-991 and
+on east to x 928 below y 897), `teststr_mark_sw` (750-845 x 20071-20251, to x 931 below y 20152),
+`teststr_mark_se` (18884-18977 x 20066-20247, to x 19064 below y 20153). Edges from `teststr_edges.py` (rows 860,
+945, 20120, 20205, 20110, 20200; columns 790, 880, 890, 18925, 19020); the south-east mark's from chip 1's metal
+shot, because chip 2's is out of focus there. Under the metal the clean shot shows the pink of field (196/123/122),
+then a nested L with an outline 14-23 px inside the metal's edge, cream in a ring 6 px wide, then a third L 12-14
+px further in whose floor is mottled in both stripped shots, as under a contact (north-west mark: middle L 770-827 x
+826-971 and to x 914 below y 912, inner L 782-812 x 840-959 and to x 899 below y 926; `survey.md` has all three).
+The metal is drawn; the two L's under it are not (Ambiguity 5).
+
+### Die marking (run 2)
+
+"HD46" over "505S": eight letters of metal, strokes 43-45 px (the D's and the 0's uprights 84-87), all edges
+parallel to the axes. Each letter's rectangles are edge-line centres in chip 2's metal shot: `tools/teststr_letters.py
+X0 Y0 X1 Y1 --show` gives the edges and the cells of metal for one letter's box, and the edges it could not settle
+were read with `teststr_edges.py` (the 0's stepped corners: `col 12650 2650 2760`, `col 12870 2650 2760`; the D's:
+`row 2400 12790 12905`, `col 12870 2200 2300`; the second 5's middle bar: `row 2856 13260 13345`; the 6's hole: `row
+2460 13660 13770`; the S's serifs: `row 2940 13480 13560`, `row 2726 13700 13770`).
+
+- Under every letter the clean shot is flat cream, 193-198/171-177/129-136 (`teststr_rect.py H_in=12210,2260:12232,2330`
+  and the like for D, 0, S), the colour of diffusion under metal (device A's under its stem 201/181/135; the letter
+  E 195/175/131) and not of field under metal (pink, 196/123/122 under the corner marks): **metal over a diffusion
+  of the same shape**, as the letters E, A, S, D.
+- The diffusion's edge lies 0-5 px outside the metal's (H's west stroke: metal's edge line 12196-12201, chip 2's
+  stripped shot 12193-12205, the clean shot's two lines at 12189 and 12198 of which the outer is the margin bar; its
+  east stroke: all three at 12413-12417). Drawn 3 px bigger all round.
+- No contact: no ring in the metal, and the cream is flat (standard deviation of red 2-3 on H, 0 and S, where a
+  contact's floor is mottled). So each letter is two floating nets, `teststr_mk_h` and `teststr_mk_h_dif` and so on
+  (`d`, `4`, `6`, `5a`, `0`, `5b`, `s`).
+
 ### Registration
 
 Chip 1's clean shot lies about 5 px west of the chip-2 frame at the D structure (x 17300: the poly strip and the
@@ -170,6 +254,29 @@ None: no net of these structures reaches another package. `ports.d/teststr.txt` 
    6845 want of an unconnected thick-oxide device); nothing in the photos is in doubt.
 2. **The letter D's contacts.** None seen at 2x, and it has no bridge; the E, A and S have rings at 2-3 places. If a
    contact is there, `teststr_d_ltr` and `teststr_d_ltr_dif` are one floating net instead of two.
+
+3. **What square 2's metal stands on.** Both stripped shots are mottled over the whole square, the look of a
+   contact's floor, and chip 1's metal shot has a step in the metal round an inner square 16016-16088 x 3610-3680
+   (`teststr_rect.py --layers metal1,metal prof y 16030,3596:16070,3694`); chip 2's has an irregular blob there. No
+   outline of an active area or a poly is seen under the metal or round it. Readings: (a) a contact on an active
+   area hidden under the metal; (b) metal on oxide thinned by a window. Drawn: the metal alone (the format refuses a
+   contact with nothing under it). Nothing else is joined either way. Settle by: another photograph, or a decision.
+4. **Windows and their floors in squares 3, 4 and 5; square 4's outline B.** The thick double frames of squares 3
+   and 4 and the window under square 5's inner rim belong to layers the trace has no letter for (a window in an
+   oxide: buried contact, contact or passivation); their floors are not classed (square 3's is field-coloured in
+   chip 2 and pink in the clean shot, square 4's blue-grey, square 5's field-like in chip 2 and greenish in the clean
+   shot). Square 4's ring between B and the frame is poly-coloured in both of chip 2's shots (153-161/107-114/66-76;
+   red minus green 25 in the stripped one) and not in chip 1's metal shot (150-156/113-123/50-67); it is 6-8 px
+   between two lines. If B is a poly square on the active area, the extraction would have a device there that these
+   photos do not establish: not drawn. Settle by: another photograph.
+5. **The nested L's under the corner marks' metal.** The middle L is poly or active area: its cream ring is 6 px
+   between two lines and reads 202-209/130-146/82-91 (west) and 173-175/125-131/104-111 (south) in the clean shot,
+   between the controls under metal (poly round the E gate's contact 163-173/109-138/79-88, diffusion round device
+   A's contact 203-205/177-181/135). The inner L has a contact's floor. Drawn: the metal alone; with the middle L and
+   the contact the mark would still be one floating net. Settle by: a decision (drawing them as `?` items is the
+   alternative), or another photograph.
+6. **How much bigger the letters' diffusions are than their metal**: 0-5 px by the three measures under "Die
+   marking"; drawn 3. Geometry only.
 
 ## Review
 

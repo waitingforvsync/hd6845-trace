@@ -2,4 +2,9 @@
 14884,2582:15445,3178  test  test transistor E | three probe pads and one transistor (W/L 68/22): gate on the top pad, the letter E a diffusion island on it; believed the enhancement monitor
 15771,2582:16648,3161  test  field devices A and S | one gate pad, three bottom pads: A two diffusions 13 px apart under a metal stem, S a poly plate over two active areas with 18 px of field between; believed the field-threshold monitors under aluminium and poly
 16930,2582:17604,3178  test  test transistor D and poly resistor | three probe pads, one transistor (W/L 57/37) and a poly serpentine of about 150 squares from the gate pad to the west pad; believed the depletion monitor wired as a load
-15963,3400:16725,3725  ?test  alignment squares | five box-in-box marks of the mask layers; surveyed, not drawn
+15972,3397:16730,3724  test  alignment squares | five box-in-box marks of the mask layers: a poly figure round a diffusion square and a metal square, two active areas with windows, a metal frame; joined to nothing
+747,810:928,991  test  corner alignment mark (north-west) | an L of metal over a nested L with a contact; floating
+750,20071:931,20251  test  corner alignment mark (south-west) | an L of metal over a nested L with a contact; floating
+18884,20066:19064,20247  test  corner alignment mark (south-east) | an L of metal over a nested L with a contact; floating
+12199,2228:13759,3008  test  die marking HD46505S | "HD46" over "505S" in metal over diffusion, eight floating letters
+13940,2410:14600,2650  ?test  mask marks | two figures east of the die marking (a small stack of layers; a metal plate with the figures 9 and 5); not drawn

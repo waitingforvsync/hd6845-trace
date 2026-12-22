@@ -101,3 +101,159 @@ D [ 17520,2582 x17564 17604,2622 y2632 x17520 ]
 D 17553,2627:17604,2786
 D [ 17520,2776 x17604 y2785 17561,2828 x17520 ]
 N D 17500,2700 teststr_d_ltr_dif
+
+# ================= the five alignment squares south of the A/S structure (run 2) =================
+# Box-in-box marks of the mask layers. Only what is classed as metal, poly or diffusion is drawn; the frames of
+# layers the trace has no letter for (windows), and what could not be classed, are in the notes ("Alignment squares").
+# Edges are edge-line centres in chip 2's metal shot (tools/teststr_edges.py row 3485, row 3645, col 16050 ...).
+# ---- squares 1 and 2: one poly figure with two openings (a figure eight)
+P 15972,3404:16133,3428                        # top band
+P 15972,3404:15995,3575                        # west band of the upper opening
+P 16110,3404:16133,3575                        # east band of the upper opening
+P 15972,3545:16133,3575                        # the bar between the two openings
+P 15972,3545:15982,3724                        # west band of the lower opening (thin: 10 px)
+P 16117,3545:16133,3724                        # east band of the lower opening (16 px)
+P 15972,3712:16133,3724                        # bottom band (12 px)
+N P 16050,3416 teststr_sq12_poly
+D 16008,3440:16098,3530                        # square 1: a diffusion square in the upper opening, 13 px of field all round
+N D 16050,3485 teststr_sq1_dif
+M 15998,3594:16100,3696                        # square 2: a metal square in the lower opening, field round it.
+N M 16050,3645 teststr_sq2_m                   # What it stands on is not seen (notes, Ambiguity 3): no contact drawn.
+# ---- square 3: an active area whose middle is a window of another layer (thick double frame, floor not classed):
+# drawn as the ring of diffusion that is seen, out to the middle of the frame
+D 16168,3404:16332,3428
+D 16168,3545:16332,3569
+D 16168,3404:16189,3569
+D 16304,3404:16332,3569
+N D 16250,3416 teststr_sq3_dif
+# ---- square 4: an active area (outline A), a second outline B 14 px inside it, a thick double frame, a blue-grey
+# floor. Drawn: the ring of diffusion between A and B; B and what lies inside it are not classed (notes, Ambiguity 4)
+D 16360,3400:16533,3415
+D 16360,3560:16533,3573
+D 16360,3400:16374,3573
+D 16518,3400:16533,3573
+N D 16440,3407 teststr_sq4_dif
+# ---- square 5: a metal frame on field; its inner rim lies in a window 16580-16709 x 3421-3549 (not drawn)
+M 16550,3397:16730,3438
+M 16550,3537:16730,3578
+M 16550,3397:16592,3578
+M 16690,3397:16730,3578
+N M 16640,3417 teststr_sq5_m
+
+# ================= the three corner alignment marks (run 2) =================
+# Each is an L of metal on field. Under it a nested L (poly or active area, not classed) and inside that an L of
+# contact (pitted in both stripped shots): neither is drawn (notes, Ambiguity 5).
+M [ 747,810 x843 y897 x928 y991 x747 ]         # north-west corner
+N M 760,900 teststr_mark_nw
+M [ 750,20071 x845 y20152 x931 y20251 x750 ]   # south-west corner
+N M 765,20160 teststr_mark_sw
+M [ 18884,20066 x18977 y20153 x19064 y20247 x18884 ]   # south-east corner (edges from chip 1's metal shot: chip 2's is blurred here)
+N M 18895,20160 teststr_mark_se
+
+# ================= the die marking "HD46 / 505S" (HD46505S), 12199-13759 x 2228-3008 (run 2) =================
+# Eight letters, strokes about 44 px: each is metal over a diffusion of the same shape (flat cream in the clean shot,
+# as under the letters E, A, S, D), no contact between them, nothing joined to anything. The metal's rectangles are
+# edge-line centres in chip 2's metal shot (tools/teststr_letters.py --show, tools/teststr_edges.py); the diffusion is
+# drawn 3 px bigger all round (its edge lies 0-5 px outside the metal's: notes, "Die marking").
+# ---- H
+M 12199,2229:12242,2575                        # west stroke
+M 12416,2229:12459,2575                        # east stroke
+M 12199,2358:12459,2402                        # crossbar
+N M 12220,2402 teststr_mk_h
+D 12196,2226:12245,2578
+D 12413,2226:12462,2578
+D 12196,2355:12462,2405
+N D 12437,2402 teststr_mk_h_dif
+# ---- D
+M 12632,2229:12849,2272                        # top band
+M 12632,2229:12719,2575                        # west stroke (87 px)
+M 12805,2229:12849,2575                        # east stroke, inner half, full height
+M 12805,2272:12889,2532                        # east stroke, outer half: stepped corners
+M 12632,2532:12849,2575                        # bottom band
+N M 12740,2250 teststr_mk_d
+D 12629,2226:12852,2275
+D 12629,2226:12722,2578
+D 12802,2226:12852,2578
+D 12802,2269:12892,2535
+D 12629,2529:12852,2578
+N D 12675,2402 teststr_mk_d_dif
+# ---- 4
+M 13065,2228:13109,2488                        # west stroke
+M 13238,2272:13282,2574                        # east stroke
+M 13065,2445:13369,2488                        # bar
+N M 13087,2358 teststr_mk_4
+D 13062,2225:13112,2491
+D 13235,2269:13285,2577
+D 13062,2442:13372,2491
+N D 13260,2423 teststr_mk_4_dif
+# ---- 6
+M 13498,2228:13759,2272                        # top bar
+M 13498,2228:13542,2574                        # west stroke
+M 13498,2358:13759,2402                        # middle bar
+M 13716,2358:13759,2574                        # east stroke
+M 13498,2532:13759,2574                        # bottom bar
+N M 13628,2250 teststr_mk_6
+D 13495,2225:13762,2275
+D 13495,2225:13545,2577
+D 13495,2355:13762,2405
+D 13713,2355:13762,2577
+D 13495,2529:13762,2577
+N D 13520,2401 teststr_mk_6_dif
+# ---- 5 (first)
+M 12199,2662:12242,2878                        # west stroke with its nub above the top bar
+M 12199,2705:12458,2748                        # top bar
+M 12199,2835:12458,2878                        # middle bar
+M 12415,2835:12458,3008                        # east stroke
+M 12199,2965:12458,3008                        # bottom bar
+N M 12220,2770 teststr_mk_5a
+D 12196,2659:12245,2881
+D 12196,2702:12461,2751
+D 12196,2832:12461,2881
+D 12412,2832:12461,3011
+D 12196,2962:12461,3011
+N D 12328,2726 teststr_mk_5a_dif
+# ---- 0
+M 12676,2662:12849,2705                        # top cap
+M 12632,2705:12718,2964                        # west stroke
+M 12676,2662:12718,3008                        # west stroke, inner half, into the caps
+M 12805,2705:12889,2964                        # east stroke
+M 12805,2662:12849,3008                        # east stroke, inner half, into the caps
+M 12676,2964:12849,3008                        # bottom cap
+N M 12762,2683 teststr_mk_0
+D 12673,2659:12852,2708
+D 12629,2702:12721,2967
+D 12673,2659:12721,3011
+D 12802,2702:12892,2967
+D 12802,2659:12852,3011
+D 12673,2961:12852,3011
+N D 12675,2834 teststr_mk_0_dif
+# ---- 5 (second)
+M 13065,2662:13108,2878                        # west stroke with its nub
+M 13065,2705:13326,2748                        # top bar
+M 13065,2835:13326,2878                        # middle bar
+M 13281,2835:13326,3008                        # east stroke
+M 13065,2965:13326,3008                        # bottom bar
+N M 13086,2770 teststr_mk_5b
+D 13062,2659:13111,2881
+D 13062,2702:13329,2751
+D 13062,2832:13329,2881
+D 13278,2832:13329,3011
+D 13062,2962:13329,3011
+N D 13195,2726 teststr_mk_5b_dif
+# ---- S
+M 13498,2662:13759,2704                        # top bar
+M 13716,2662:13759,2748                        # top serif
+M 13498,2662:13542,2834                        # west stroke
+M 13498,2792:13759,2834                        # middle bar
+M 13716,2792:13759,3008                        # east stroke
+M 13498,2922:13542,3008                        # bottom serif
+M 13498,2965:13759,3008                        # bottom bar
+N M 13628,2683 teststr_mk_s
+D 13495,2659:13762,2707
+D 13713,2659:13762,2751
+D 13495,2659:13545,2837
+D 13495,2789:13762,2837
+D 13713,2789:13762,3011
+D 13495,2919:13545,3011
+D 13495,2962:13762,3011
+N D 13737,2705 teststr_mk_s_dif
