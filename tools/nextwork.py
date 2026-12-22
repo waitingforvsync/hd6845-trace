@@ -38,10 +38,16 @@ choice under step 2, as before.
 Rules (`/trace6845` step 2):
   - a Queue row can be taken if its text does not begin "done", it is not `rename` (the
     refresh's lock) or `verification` (the coordinator's), no prefix it names is claimed,
-    and its region overlaps no claim whose status is not "merged";
+    its region overlaps no claim whose status is not "merged", and no prefix it names has a
+    handoff waiting: until the coordinator applies that, the row is out of date and may name
+    work that is finished (2026-12-22);
   - a Re-read item can be taken if its status is open (not done, struck out or standing),
     no claim's What names it ("R<n>:"), its region (when it gives coordinates) overlaps no
-    such claim, and not every prefix its Block column names is claimed.
+    such claim, not every prefix its Block column names is claimed, and no waiting handoff of
+    a prefix that column names (any handoff, if it names none) speaks of the item in its
+    "Status line" or "Re-read items" section: its status here is then out of date too.
+A row or item passed over for a waiting handoff is listed in the detail lines. A package asked
+for by name can still be taken: read its newest handoff first.
 """
 import argparse
 import os
@@ -90,8 +96,18 @@ def short(s, n=110):
     return s if len(s) <= n else s[:n].rstrip() + ' ...'
 
 
+def handoff_prefix(name):
+    """The package of a handoff file PREFIX-<date>-<time>-<commit>.md."""
+    return name.split('-', 1)[0]
+
+
+def handoff_items(text):
+    """The Re-read items a handoff's "Status line" and "Re-read items" sections speak of."""
+    return set(re.findall(r'\bR(\d+)\b', section(text, 'Status line') + section(text, 'Re-read items')))
+
+
 def read_state(local):
-    """(work-packages text, ambiguities text, {prefix: claim text}, [handoff files])."""
+    """(work-packages text, ambiguities text, {prefix: claim text}, {handoff file: text})."""
     if local:
         rd = lambda p: open(os.path.join(ROOT, p)).read()
         cl = {}
@@ -99,12 +115,14 @@ def read_state(local):
             if f.endswith('.md') and f != 'README.md':
                 cl[f[:-3]] = rd(os.path.join('claims', f))
         hs = sorted(f for f in os.listdir(os.path.join(ROOT, 'handoffs')) if f.endswith('.md') and f != 'README.md')
-        return rd('notes/work-packages.md'), rd('notes/ambiguities.md'), cl, hs
+        return (rd('notes/work-packages.md'), rd('notes/ambiguities.md'), cl,
+                {h: rd(os.path.join('handoffs', h)) for h in hs})
     rev = claim.fetch(claim.canon_remote())
     show = lambda p: claim.git('show', '%s:%s' % (rev, p)).stdout
     ls = claim.git('ls-tree', '--name-only', rev, 'handoffs/', check=False).stdout.split()
     hs = sorted(os.path.basename(p) for p in ls if p.endswith('.md') and not p.endswith('README.md'))
-    return show('notes/work-packages.md'), show('notes/ambiguities.md'), claim.claims_at(rev), hs
+    return (show('notes/work-packages.md'), show('notes/ambiguities.md'), claim.claims_at(rev),
+            {h: show('handoffs/' + h) for h in hs})
 
 
 def main():
@@ -123,6 +141,11 @@ def main():
     held_items = set(re.findall(r'\bR(\d+)\s*:', ' '.join(claim.field(t, 'What') for t in active.values())))
     clash = lambda text: any(claim.overlaps(r, s) for r in claim.regions(text) for s in held_regions)
 
+    waiting = {}                       # {prefix: Re-read items its waiting handoffs speak of}
+    for h, t in handoffs.items():
+        waiting.setdefault(handoff_prefix(h), set()).update(handoff_items(t))
+    stale = []
+
     queue_free, queue_blocked = [], 0
     for c in rows(section(wp, 'Queue')):
         if len(c) < 3:
@@ -132,6 +155,9 @@ def main():
             continue
         if names & set(claims) or clash(c[1]):
             queue_blocked += 1
+            continue
+        if names & set(waiting):
+            stale.append('queue ' + c[0])
             continue
         queue_free.append('work: queue %s | %s | %s' % (c[0], short(c[1], 60), short(c[2])))
 
@@ -146,6 +172,9 @@ def main():
         names = names_in(c[1])
         if m.group(1) in held_items or clash(c[2]) or names and names <= set(claims):
             rr_blocked += 1
+            continue
+        if any(m.group(1) in items for p, items in waiting.items() if not names or p in names):
+            stale.append('re-read R' + m.group(1))
             continue
         rr_free.append('work: re-read R%s | %s | %s' % (m.group(1), short(c[1], 60), short(c[3])))
 
@@ -165,6 +194,8 @@ def main():
                                                  short(claim.field(t, 'What'), 90)))
     for h in handoffs:
         detail.append('handoff waiting: handoffs/%s' % h)
+    if stale:
+        detail.append('passed over until the coordinator applies the waiting handoffs: ' + ', '.join(stale))
     if unlinked:
         detail.append('open "Settle by: trace" ambiguities with no Re-read item or Queue row (the coordinator '
                       'must add one): %s' % ', '.join(unlinked))
@@ -177,7 +208,8 @@ def main():
         code = 0
     elif claims or handoffs:
         print('nothing free: %d Queue row(s) and %d Re-read item(s) held by claims; %d claim(s) held, '
-              '%d handoff(s) waiting' % (queue_blocked, rr_blocked, len(claims), len(handoffs)))
+              '%d handoff(s) waiting, %d row(s) or item(s) passed over for them'
+              % (queue_blocked, rr_blocked, len(claims), len(handoffs), len(stale)))
         code = 3
     elif unlinked:
         print('nothing left to take, but not ready: %d open "Settle by: trace" ambiguit%s without a Re-read item '
