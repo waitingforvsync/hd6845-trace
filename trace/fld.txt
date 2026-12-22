@@ -104,7 +104,10 @@ B 6652,5411:6682,5437
 P 7078,5303 x6615 w=18
 P 6598,5286:6632,5320
 C 6615,5303
-M 6615,5303 6625,5320 6662,5362 6663,5714 w=10
+M 6615,5303 6625,5320 6662,5362 6663,5452 w=10
+?M 6663,5450 y5500 w=10                # over the cell's tie box B 6639,5461:6667,5495 (cell coordinates shifted): dark on the
+                                      # centre line in both metal shots for y 5450-5498 (trap 27; review round 1, finding 6)
+M 6663,5498 y5714 w=10
 P 6646,5698:6688,5738                 # pad: closed west, east and north (field under the metal north of it); one neck south
 C 6662,5712
 
@@ -190,7 +193,7 @@ C 6316,4437
 M 6319,4437 y4182 x6276 y3952 w=12
 P 6255,3940:6289,3974
 C 6272,3957
-P 6272,3957 x6492 w=16
+P 6272,3957 x6478 w=16                # ends in the tie box under the thin metal (review round 1; it was drawn on to x 6492)
 # --- fld_y_b: from (6560,6085) north along x 6558 to a pad (6535,5848); metal north along x 6536,
 # west along y 5482, north along x 6404 to a pad (6400,4870); poly north along x 6405 (crossing
 # the bus metals, no pad) to a pad (6405,4437); metal north to a pad (6400,4180)
@@ -207,23 +210,31 @@ M 6405,4437 y4176 w=12
 P 6383,4163:6417,4197
 C 6400,4180
 
-# ===== the gate group at x 6380-6700, y 3880-4220: PARTIAL (three pull-downs; loads NOT TRACED) =====
+# ===== the gate group at x 6380-6700, y 3880-4220: four pull-downs (the loads are tcw's) =====
 # Under the rail x 6505-6560 one diffusion column (class map: diffusion under metal, poly over
-# channel at the three gates):
+# channel at the three gates); it reaches west to x 6488 in the gap beside the rail for y 3956-4070:
 #   y 3956-3986 node N1 | gate y 3986-4004 | node | gate y 4031-4052 | y 4052-4118 rail contacts
-#   | gate y 4126-4143 | y 4143-4195 node N3
-# N1 is cut off from the rail contact above it (3905) by a strip of field at y 3948-3956.
-#   fld_a_in pulled to the rail through two gates in series (rst_ck AND tcw_b)
+#   | gate y 4126-4143 | y 4143-4176 node N3
+# N1 is cut off from the rail contact above it (3905) under the rail by a strip of field at y 3928-3956.
+#   fld_a_in pulled to the rail through two gates in series (rst_ck AND tcw_b), and through a fourth
+#            pull-down on a strip under the thin metal x 6464-6476, gate tcw's rst_c row (review round 1)
 #   fld_y_b  pulled to the rail through one gate (tcw_c)
-# ASSUMPTIONS: the rail is VSS (not followed); N1 and N3 have loads (candidates east of the rail:
-# blocks at (6600-6670, 4025-4050) and (6625-6670, 4130-4190)); the two buried contacts.
+# The rail is VSS (tcw's contact (6535,3905) and rail); the loads of N1 and N3 are tcw's.
 M 6532,3870 y4230 w=50
 N M 6532,4215 vss
 D 6500,3956:6560,4176                 # N3 ends at y 4176 (clean shot under the rail: field from y 4182)
+D 6488,3956:6504,4070                 # the column's west part, in the gap between the thin metal and the rail: plain
+                                      # diffusion (no poly, no box: review round 1); a diagonal outline closes it at y 4062-4078
 C 6520,4078 6530,4100
-P 6483,3957:6506,3984                 # the end of fld_a_in's poly, down onto N1's west edge
-?B 6481,3947:6510,3986                # NOT RESOLVED (run 2): the row's last 30 px lie under the thin metal x 6464-6476, and the
-                                      # 10 px between it and the plain cell (6488-6506, 3958-3986) is that metal's edge band
+# The strip under the thin metal x 6464-6476 (review round 1; clean shot tan under the metal, pink under
+# the three metals west of it): from its north edge (y 3882) south under tcw's rst_c row (y 3903-3921,
+# drawn in trace/tcw.txt to x 6495: channel-bright in the clean shot) into N1's tie box. North of the
+# gate it runs east through the gap (y 3884-3898: no edge line between) into tcw's VSS land
+# D 6500,3870:6560,3925; south of the gate it is N1 (fld_a_in).
+D 6460,3882:6490,3972
+D 6484,3884:6502,3898
+B 6450,3946:6482,3974                 # N1's tie: fld_a_in's poly row ends in this box (cream centre x 6462-6472, y 3954-3966;
+                                      # heavy west wall x 6448-6458); it was drawn 30 px east, on the plain cell, as ?B
 P 6383,3988:6418,4022                 # pad (6400,4005): metal from the north (x 6403, to y 3786), poly on west
 C 6400,4005
 P 6400,3986:6568,4004                 # gate 1
@@ -231,7 +242,11 @@ M 6403,4005 y3786 w=12
 N M 6403,3900 rst_ck
 P 6438,4028:6475,4062                 # pad (6455,4045): metal from the north (x 6465, not followed)
 C 6455,4045
-M 6462,4045 y3990 w=12                 # stub: the metal goes on north along x 6465 (not followed)
+M 6462,4045 y3998 w=12                 # the thin metal tcw_b, north from the pad ...
+?M 6466,4000 y3966 w=12                # ... dark in both metal shots for y 3970-3997 (over the tie box's south wall and gate
+                                      # 1's row: trap 27) ...
+M 6470,3968 y3880 w=12                 # ... and on north over the tie box, the strip and tcw's rst_c row, no contact (the
+                                      # dark blotch at y 3890-3898 is chip 2's only; the clean shot is plain tan); tcw's from y 3880
 P 6470,4031:6568,4052                 # gate 2
 N P 6520,4041 tcw_b
 P 6300,4118:6336,4152                 # pad (6318,4135): metal from the north (x 6319, to y 3740); poly on west
