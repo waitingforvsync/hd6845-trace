@@ -910,3 +910,7 @@ The old list, as it stood:
   y11757` stays (AMB-040). The contacts are six, at x 10570 (y 11944, 11986, 12028, 12073, 12115, 12159), not seven at x 10540.
 - For the next run here or in `bw`: `wr_r14`'s metal is dark at (11331, 12086-12098) in both metal shots, with nothing beneath it in the
   clean shot, no ring and no hole: not explained. Other contacts of this kind in this file: R72.
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- Geometry, not changed (`bw` run 2): staircase diagonals a few px off their metal at (11283,10525) and (11289-11366, 14875).

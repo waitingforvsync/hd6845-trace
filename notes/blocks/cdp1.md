@@ -514,3 +514,8 @@ Round 2: no findings that change a connection.
 
 - "Not traced" and Not done of the early runs: the slice-0 logic at y 4740-5800 is drawn by `cdp2` (pieces `cin`, `s0l`, `hl`, with slice 0's two rails and
   slice 1's VCC rail from y 4600 to 5180). `db_b7`'s metal below (9290,5070) is drawn by `cdp3`.
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- Geometry, not changed (`fld` run 2): in `fld`'s copy `fx` of the cell `cdp1_xor` the metal `M 9335,3652 y3990 w=20` ends 58 px early in the photo (y 5690, drawn y 5748); it touches
+  nothing. Whether the comparator's own copies have the full length was not looked at.

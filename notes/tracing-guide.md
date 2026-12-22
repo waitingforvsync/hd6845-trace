@@ -1059,6 +1059,13 @@ Traps, all of them real:
    carry-in poly beside line H's stem, 40 px from the box in question). Width can refuse a join (22 px, three lines), not make one.
    What does: field's own colour, or its absence, in a shot that shows it at 1 px, with a certain two-net junction of the same cell
    beside it (`tools/larr_hjoin.py fringe`). R81.
+47. **A gate row that "ends on nothing" under a thin metal may gate a strip the metal hides.** A thin metal covers a 26 px
+   diffusion strip completely in both metal shots, and chip 2's stripped shot shows only the metal's ghost (trap 40). `tcw`'s `rst_c` row
+   (y 3903-3921, ending at x 6495) was drawn "with nothing on it" for a month, and AMB-014 had ruled the pull-down out by looking under
+   the rail beside it; the strip lies under `tcw_b`'s metal x 6464-6476 (`fld` run 2, 2026-12-22, found by its reviewer). What shows it is
+   the clean shot down the metal's centre line, with the next thin metal as the control: tan (diffusion) where the control is pink
+   (field), and the row channel-bright (247/175/130) where it is 214-224 in red under the others (`tools/px.py col`). A row that ends
+   at a rail's edge "doing nothing" is the same suspect (`tcw` run 4: a second one, y 2877). R94.
 
 **When a trap turns out to affect work already done**, add the affected blocks to the
 "Re-read list" in `notes/work-packages.md` in the same commit that records the finding.

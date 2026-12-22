@@ -362,8 +362,8 @@ C 12461,19985 s=26x26
 # ---- piece b188: the two supply bands along the core's foot, west of bl1's pieces (trace/bl1.txt, M 4640,18517:6940,18732
 # and M 4640,18775:6940,18825). The VCC band y 18518-18733 ends west at x 2780 under mal's last cell (drawn here from
 # x 2830, where mal's rail x 2788-2836 comes into it); the rails of larr and bl1 come into its north edge. The VSS band
-# y 18773-18826 runs on west to the foot of mal's VSS rail x 2610-2659: drawn from x 2845 only, because mal's copy m13
-# of ral's cell draws its VCC rail piece 60 px too long, to y 18793, across the gap and into this band (a port).
+# y 18773-18826 runs on west to the foot of mal's VSS rail x 2610-2659: drawn from x 2845 here (a port); the rest, to
+# the rail, is mal's since 2026-12-22 (M 2606,18773:2850,18826; until then its copy m13 drew VCC across the gap).
 M 2830,18518:4645,18733
 N M 3700,18620 vcc
 M 2845,18773:4645,18826

@@ -415,3 +415,8 @@ right (one turns up at x 14390-14420).
 - "Top rail VCC, middle rail VSS: by device orientation, not followed to a labelled rail" and Not done, "the two rails ... to their sources": followed (`bustop`, 2026-12-18). The top rail
   takes the sync row's VCC rail by a feed at x 15164-15216 and runs east into the wide VCC metal x 17893-18195; the middle rail runs by `r9c`'s
   rail into `dpad`'s VSS band. Both are continuous across the gap between s2 and s3; the middle rail's west end is at x 13960.
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- "Supply rails, one piece per cell": since 2026-12-22 the rail pieces are not in the cell (`mal` run 3). They stand after the instances in `trace/ral.txt`, one pair per
+  RA copy, geometry unchanged; `mal` draws its own two rails. As part of the cell, copy m13's VCC piece ran 60 px past the rail's end (R93).

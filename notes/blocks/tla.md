@@ -3478,3 +3478,7 @@ y 6570 show no partner.
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
 - Geometry, not changed (`busl`'s reviewer, round 20): the jog of line 217 of `trace/tla.txt` (x 6471-6558) is drawn on y 9849; the metal's body is y 9833-9850.
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- Geometry, not changed (`bw` run 2): the step gate's output box `B 3042,5012:3071,5049` reads about y 5008-5042; `rc_stepreq_n`'s row enters it either way.

@@ -103,9 +103,9 @@ vcc           M  9290,19950-20229   -    the metal east of the VCC pad meets the
 vcc           M  12088-12140,19950  -    the metal east of the VCC pad meets clock's VCC metal (trace/clock.txt, M 12088,19156:12140,19960)
 vcc           D  12435-12495,19950  -    the foot of clock's strip (trace/clock.txt, D 12435,19640:12495,19960) runs on under the metal to this file's D 12435,19950:12495,20008 and contact (12461,19985); clock's two island contacts (12700,19185), (12700,19337) lie under the leg
 vcc           M  4640,18518-18733   -    the upper band at the core's foot meets bl1's piece of it (trace/bl1.txt, M 4640,18517:6940,18732)
-vcc           M  2830,18518-18733   -    the upper band's west part: mal's VCC rail x 2788-2836 comes into it here; its end at x 2780 lies over mal's cell (not drawn west of x 2830)
+vcc           M  2830,18518-18733   -    the upper band's west part: mal's VCC rail x 2781-2834 comes into it here and ends on its south edge, y 18733; the band's west end is x 2780
 vss           M  4640,18773-18826   -    the lower band at the core's foot meets bl1's piece of it (trace/bl1.txt, M 4640,18775:6940,18825)
-vss           M  2845,18773-18826   -    the lower band runs on west to the foot of mal's VSS rail x 2610-2659; not drawn there (mal's copy m13 draws its VCC rail piece across it, 2788-2836 down to y 18793)
+vss           M  2845,18773-18826   -    the lower band runs on west to the foot of mal's VSS rail x 2606-2659: drawn by mal (run 3, 2026-12-22: M 2606,18773:2850,18826)
 # Run 5 (2026-12-19): the ring along the bottom east of x 12900, round the bottom-right corner and up the east side; the VCC band of the east side north of y 6000.
 vss           M  19180,3446-3521    -    the ring's east side meets a ground strip of the RA3 driver (pads_out draws it to x 19246)
 vss           M  19180,4024-4101    -    the ring's east side meets a ground strip of the RA3 driver (pads_out)

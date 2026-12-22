@@ -1753,3 +1753,12 @@ Round 1: no findings that change a connection.
 - `tc1_o2950` = NOT `r4_b0_q` and `tc1_o4280` = NOT `r7_b0_q` (`rdp2` run 2, 2026-12-19): the two lines had no driver until then. The equations stay marked by this
   block's own items.
 - "The wide vertical metal x 9130-9205 at y 2860-2950, drawn by no package": drawn now, with the plane it hangs from.
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- **`tc1_m7100`'s source is found** (`tcw` run 5): it is `tcw_o3240` = NOT(`tcw_m6320` AND `tcw_o3550` AND (`tcw_m6362a` OR `lc3_w9947`)), one output of a toggle flip-flop, through a
+  buried contact and the pad (6272,3178). `tcw_o3240` is the canonical name, so the extraction prints `tc1_o3095` = NOR(`tc1_o2950`, `tc1_x1`, `tcw_o3240`) and
+  `tc1_o3353` = NOR(`tc1_l4_out`, `tcw_o3240`).
+- "`tc1_x1_u` = NOT `tcw_m6362c`": `tcw_m6362c` is `tcw_o3820`, the field latch's inverse output (`tcw` run 6; AMB-020, R86).
+- The supply rail x 6690-6742 ("on north: not followed") ends at y 2698; `tcw` draws it from there to y 2900. The pocket `D 6688,2905:6738,3000` reaches y 3020; `tcw` draws the
+  south part (`tcw` run 4).

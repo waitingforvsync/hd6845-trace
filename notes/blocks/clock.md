@@ -1098,3 +1098,7 @@ tools/t.sh clock sameconn.py 6eb8673d           -> connections identical
 ```
 
 Round 6 (at 6eb8673d): no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- The coordinator's geometry list above is worked off by runs 1-4, but for what Not done names.

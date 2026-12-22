@@ -1348,3 +1348,8 @@ Round 2: no findings.
 
 - The "two undrawn diffusion-coloured strips" under the metal x 7195-7215 ((7199-7224, 5711-5724), (7198-7224, 5885-5898)): seen by the coordinator (2026-12-19, 2x):
   the west ends of the diffusions of `ras`' selector pull-downs, which run on under the thin metal to x about 7192 and are drawn from x 7232. Width only (R22).
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- Piece 11: the five stretches of `tc1_ns3` over `rax`'s boxes are firm (`M`) since `rax` run 2 (AMB-028 (1), R88).
+- Geometry, not changed: in the cell `tc2_rxl` the band `D 8040,5280:8066,5300` is 20 px tall where the neck's body is about 10 px (y 5284-5292).

@@ -1489,6 +1489,8 @@ Both supplies' rings are drawn and all pads and node wires. What is left in the 
    (`trace/mal.txt:20`: metal 2788-2836 down to y 18793; the VCC band's south edge is y 18733). The rails want taking
    out of `ral`'s cell, or the cell a short variant for that copy; then `M 2607,18773:2850,18826` joins the band to
    the rail. And `mal`'s VSS rail above y 18337 (separate copies' pieces) is not followed to a ring.
+   **Done 2026-12-22 (`mal` run 3)**: both rails are out of the cell and drawn once, and `M 2606,18773:2850,18826` joins the band to
+   the VSS rail, which is one metal from y 7938 down; north of y 7938 it is `tla`'s and `ur`'s, on the ring's piece by drawn metal.
 3. **The die edge's stripes** (y 110-277 along the top, x 103-277 down the west side, y 20716-20860 along the bottom,
    x 19530-19690 up the east side; Ambiguities 12, 17, 21): not read. A dark line across the top ring's metal at
    y 272-277 is its drawn north edge.
