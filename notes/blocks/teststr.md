@@ -471,3 +471,46 @@ Findings, both of class or comment, neither changing a connection:
 `.venv/bin/python tools/sameconn.py b508c033`: `connections identical` (2556 nets, 5417 transistors, 0 errors, 0 warnings).
 
 Round 2 (at b508c033): no findings that change a connection.
+
+### Round 3: full review, 2026-12-22 21:24 +0000 (run 3: the stack and the plate east of the die marking)
+
+One fresh reviewer agent (Fable 5.2), 20 images in `cache/scratch/teststr/review-3/`, at commit 412731d9. Told to
+suspect, in the stack: the buried contact at the stem and top bar (a transistor, or no crossing); whether the stem is
+a diffusion and joins bar and block; whether stroke and bottom bar are one gate on the block and the block runs
+round the corner south of the bar; the block's east edge; a contact or a break on the outer strips (the dark band
+across the west strip at y 2585-2600); the centre strip's two contacts; the red blob at (14033,2607). In the plate:
+whether the ground is diffusion or field; the contact figure; whether the island is separate; whether the metal
+overlaps the poly's three corners and has a contact there; the poly's outline against the opening's.
+
+Checked, at 4-8x in two or more shots and by text maps and profiles, and found as drawn:
+
+- **The buried contact** holds, with a control the notes did not have: five gates 20 px long in the open (x 4038 and
+  x 12844). Red minus green in chip 1's metal shot: 15 on the crossing, 39-50 on the narrow gates, 54 on the bar's
+  poly 15 px east; in the clean shot 16-19, 56-67, 51; blue in chip 2's metal shot 70-79, 39-52, 62. The poly's two
+  edge lines cross the stem (y 2454-2460, 2488-2494), so the poly is there (`bc-quad.png`, 8x, four shots).
+- **The stem** is diffusion: a strip between edge lines at x 14076 and 14096, plain in both metal shots, tan under
+  the east strip's margin; no line at y 2443 or y 2539 on x 14082-14089, the clean shot flat tan from y 2524 to 2560.
+- **The gate** is one L: the block's north edge crosses the stroke at y 2538 and its east edge the bar at x
+  14093-14096 (clean shot); the poly is redder over the block than over field; the block's south edge line runs
+  unbroken through both 16 px gaps between the strips, so the outer part is one piece.
+- **The west strip** is one piece: chip 2 is dim at y 2590-2602 where chip 1 is bright, chip 1 dips at y 2582-2586
+  where chip 2 is bright, and neither stripped shot has anything there (`wband.png`).
+- **Contacts**: the centre strip's two are real (ring, a green hole of 12 px, pits); the west and east strips have
+  no hole (text maps against the poly contact).
+- **The red blob** (14033,2607) is absent from both chip-2 shots and has a twin in the other gap at (14076,2607): an
+  artefact.
+- **The plate's ground** is diffusion: tan up to the west edge, grey in the east margin (x 14598-14606) beyond a line
+  at x 14593 in all four shots, the bare patch green in the clean shot. **The contact figure** is cream and pitted
+  in all four rectangles (`ct-top.png`, `ct-bot.png`). **The figure 9** is neither poly nor an active area's edge:
+  the same tan on both sides, and contact pits both inside and outside its stroke. **The three covered poly
+  corners** have no contact: salmon with no green hole in the clean shot, solid poly in chip 2's stripped shot
+  (`c-tl.png`, `c-tr.png`, `c-bl.png`). **The island** is separate: about 30 px of bare ground on its west in both
+  metal shots (`isl-w.png`), bare poly on its other three sides. Nothing else lies in the region (`region.png`).
+
+Findings: none. Not checked, because the photos do not show it: what lies under the poly 5 (Ambiguity 7) and which
+layer the 9 is (Ambiguity 8); the buried-contact box's own outline, which is not separable from the stem's and the
+poly's edge lines (the reading rests on the interior's colour); the poly's continuity in the 8 px or less under the
+centre strip's edge lines (no net depends on it); the active area's north, west and south edges, which lie within
+the metal's edge line.
+
+Round 3 (at 412731d9): no findings.
