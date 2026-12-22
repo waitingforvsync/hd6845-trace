@@ -917,7 +917,8 @@ Not provable; Ambiguity 12.
   152/138/76, not like the arm (6491,3812) 111/102/93 and 158/120/78); the column's west edge is
   the line x 6508-6514 under the rail (`p.sh row 3854 6470 6520 2`). East of the rail the row has
   the arm north of it and field south (`p.sh col 6568 3828 3876 3`: poly y 3852-3867, then green
-  field): no channel. As drawn. The stack's west part (review round 6) ends at the line
+  field): no channel. No second part (review round 7 moved the active area on this row to
+  x 6511-6558: position, W 47). The stack's west part (review round 6) ends at the line
   y 3840-3846.
 - **The last inverter, gate y 4257-4281**: west of the rail the row is open poly with field north
   of it (`tools/px.py pt 6491,4226 6491,4240`: stripped shot red minus green -7 and 1, clean shot
@@ -1000,6 +1001,8 @@ meets `fld`'s at (6472,3880).
     certain entry, far narrower than a field gap; not provable from these photos.
     Run 7, at 1 px in the fringed shots: a neutral stripe of 3-4 px at the thin metal's margin
     line and no green one; the margin line alone gives that over a continuous poly ("Run 7").
+    Review round 7 leans to a join (no dark line between the metal and the box's frame in chip 1's
+    metal shot) and does not exclude 3 px of ground either.
 13. **The diffusion neck's entry into the box (6593-6623, 3636-3665) from the south** (run 6)
     decides that the inverter's output is `tcw_b`. Evidence: the ring of a box in the open (line,
     sliver of diffusion colour, line) and the neck's outlines running on into the frame. If it did
@@ -1282,6 +1285,63 @@ Geometry-only fixes (items 1-3), against the reviewed commit:
     .venv/bin/python tools/sameconn.py 00f185ce ->  connections identical
 
 Round 6 (at 00f185c): no findings that change a connection.
+
+### Run 7's review (2026-12-22)
+
+Round 7, full review of run 7's batch (the tie box of `tcw_o3820`'s load; `tcw_b`'s thin metal over
+the box (6449-6485, 3816-3850); the widths of the stack's third gate and the last inverter; the `?P`
+at `tcw_o3240`'s tie box, unchanged), by a fresh agent on Claude Fable 5.2, at commit 0c879b1,
+2026-12-22. Told to suspect: which of the two cells under the tail is the box's centre and which is
+field; whether the tongue enters the box or the tail passes north of it; ground in the sliver
+y 3811-3816 (a notch in the arm's edge); the arm as one diffusion past the box; the box drawn to its
+outline; a break of the metal inside the box's bands, a contact on the box, the box's own lines at
+the metal's edge, chip 2's dim stretch y 3866-3890 and the bar y 3876-3884; a second part of either
+pull-down in the gap between the thin metal and the rail. It made 23 views
+(`cache/scratch/tcw/review-7/`, 4x and more, the four shots) and measured with `px.py`,
+`tr1_band.py`, `tcw_fringe.py`, `eof_edgepair.py` and the extraction.
+
+Findings, neither of which changes a connection; both checked by me:
+
+1. **The load plate of `tcw_o3820` is larger than drawn**: about x 6628-6678, y 3768-3853, not
+   x 6628-6668, y 3768-3838. Confirmed: `p.sh col 6673 3756 3866 3` has open poly (chip 2
+   150-171/111-138/43-61) from y 3771 to y 3852 with single lines at y 3807-3813 and y 3837-3840
+   (the arm's two edges under it) and field from y 3861; `p.sh row 3822 6620 6696 3` and `row 3847
+   6616 6696 3` have poly x 6667-6677 east of the thin metal's edge line (x 6661-6664), the plate's
+   own edge at x 6680-6683, and the band y 3841-3852 over the plate's whole width.
+   `P 6628,3768:6678,3853`; the supply pocket now from x 6684. The load is about 28/50, not 28/40.
+2. **The third gate's row and active area**: the poly's west end is x ~6499 (drawn 6492), and the
+   active area under it is x 6511-6558 (drawn 6500-6545). Confirmed on `p.sh row 3854` (edge lines
+   x 6508-6514 and x 6557-6563). `P 6498,3845:6600,3863`; the column split at y 3840 with
+   `D 6511,3832:6558,3876` for the gate. W 47 (was 45).
+
+Found as drawn: the east cell field (like the strip west of the box in four shots); the west cell
+the box's centre by its frame and the U-shaped ring (colour alone does not tell a box's centre from
+plain diffusion); the north band 11.0-12.6 px against 8.7-10.3 for single lines, no field colour
+at 1 px; the south ring's inner line in line with the arm's north edge (y 3809 at x 6617), the outer
+line y 3818 inside the arm, the sliver red in three shots; the arm one diffusion from the rail to
+the plate; the tail continuous to the pad; nothing else on the box; `tcw_o3820` FIRM. The margin
+lines of `tcw_b`'s metal across the box, the uncovered box and the real break, re-run with the same
+results (chip 1: no line on 4 rows); the protected centre 213/166/97 against 163/135/76 uncovered;
+no pad; no contact (the clean shot's green is an L along the south rim and east of the row's end,
+as at `fld`'s box; the end pad's hole is a 10 x 10 block); the metal continuous to y 3902 (the bar
+y 3878-3882 is the edge of `fld`'s strip, chip 2's orange at y 3866-3877 a blemish). Both pull-downs
+without a second part (`px.py col 6492`: field in the gap at y 3846-3873 in four shots; field north
+of the last inverter's row on both sides of the rail).
+
+`?P 6628,3202:6644,3218`: not decided by the reviewer either. It leans to a join (chip 1's metal
+shot has no dark line between the metal and the box's frame, red at least 93 and orange at
+x 6629-6639; the frame band there is one line of 4.6-7.7 px against 10-11 px on the box's east
+side); 3 px of ground under the margin line is not excluded. Stays `?P`.
+
+It could not check: a break inside the box's own bands under `tcw_b`'s metal beyond what the margin
+lines show; the tie box's north band against a narrow two-net control (the cell has none).
+
+Geometry-only fixes (items 1 and 2), against the reviewed commit:
+
+    tools/t.sh tcw sameconn.py 0c879b15         ->  connections identical
+    .venv/bin/python tools/sameconn.py 0c879b15 ->  connections identical
+
+Round 7 (at 0c879b1): no findings that change a connection.
 
 ## Not done
 

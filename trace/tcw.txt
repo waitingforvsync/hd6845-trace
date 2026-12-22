@@ -15,7 +15,8 @@ N M 6715,3680 vcc
 # ===== AND-OR-invert, y 3690-3905 (views cache/scratch/rax/t1a.png, t1m.png, t1cm.png, t1load.png) =====
 #   tcw_o3820 = NOT( fld_a_in OR (rst_ck AND tcw_c) )     (gate 3 identified in run 2)
 # diffusion column under the rail: rail contact | gate tcw_c | node | gate rst_ck | OUT | gate x | rail contact
-D 6500,3695:6545,3925
+D 6500,3695:6545,3840
+D 6511,3832:6558,3876                 # review 7: at the third gate the active area is x 6511-6558 (p.sh row 3854: edge lines x 6508-6514 and x 6557-6563)
 C 6512,3708
 D 6500,3870:6560,3925
 C 6535,3905
@@ -28,16 +29,16 @@ P 6383,3771:6418,3805
 C 6400,3788
 P 6400,3777:6550,3795
 # gate 3: a poly from the east: it is fld_a_in, tied to that node's diffusion at (6590,3912) (run 2, below)
-P 6492,3845:6600,3863
+P 6498,3845:6600,3863                 # west end x ~6499 (review 7)
 # OUT: the node between gates 2 and 3, with an arm east to the load
 D 6540,3808:6700,3836
-P 6628,3768:6668,3838                 # one poly: the load gate (y 3808-3836) and, above it, a pad
+P 6628,3768:6678,3853                 # one poly: the load gate (y 3808-3836) and, above it, a pad. Review 7: the plate runs east to x 6678 (open poly east of the thin metal's edge line x 6661-6664; its own edge x 6680-6684) and south to y 3853 (a band y 3841-3852 beyond the arm's south edge line)
 C 6648,3785
 P 6590,3768:6632,3788                 # the pad's tail west: poly y 3769-3785 from x 6590 (p.sh row 3778) ...
 P 6589,3783:6605,3812                 # ... and a tongue south into the tie box. East of it, (6613-6621, 3793-3803), is field (green in chip 1's fringed shot)
 D 6588,3791:6606,3812                 # the box's floor: one diffusion with the arm, whose north edge (y 3806-3810 on both flanks) the box's south rim (y 3818-3820) lies inside
 B 6585,3789:6609,3820                 # tie of the load (run 7; was ?B 6586,3796:6622,3838): frame lines x 6582-6589 / 6604-6612, y 3784-3792 / 3806-3820, centre (6592-6600, 3794-3804); the build and band widths of the firm box (6593-6623, 3636-3665), no field colour in either band (tools/tcw_fringe.py; notes, Run 7)
-D 6680,3700:6722,3900                 # diffusion under the VCC rail
+D 6684,3700:6722,3900                 # diffusion under the VCC rail (from x 6684: the plate's edge line lies at x 6680-6684)
 C 6705,3822
 N D 6520,3822 tcw_o3820
 # from the pad a thin metal south along x 6645 to a pad (6640,3985) (follower); what that pad feeds
