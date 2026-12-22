@@ -10,4 +10,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 9450-13100 x 18550-19950 |
 | What | continue: drop the three ? items padring replaced; check the driver logic and its contacts against the photos (R62), one gate group; Status and Not done for the notes |
 | Branch | clock |
-| Status | tracing |
+| Status | tracing (part merged c52548c at 2026-12-22 16:07 +0000) |
