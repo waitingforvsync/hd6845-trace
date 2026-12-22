@@ -8,14 +8,12 @@
 @s 26x26
 
 @cell ral_cell tag=s0
-# --- supply rails, one piece per cell (they run on through the band).
-# Top rail VCC, middle rail VSS: by device orientation (pull-down sources on the middle
-# rail, load-shaped blocks under the top one), not followed to a labelled rail.
-# The top rail's piece starts at x 13960 so that it covers inverter 1's VCC contact.
-M 13960,4220:14452,4268
-N M 14000,4244 vcc
-M 13996,4397:14452,4446
-N M 14000,4421 vss
+# --- supply rails: NOT in the cell since 2026-12-22 (mal run 3). The cell carried one piece of
+# each (M 13960,4220:14452,4268 vcc, M 13996,4397:14452,4446 vss), and mal's last copy m13 put its
+# VCC piece 60 px past the end of that rail, across bare ground into the VSS band at the core's foot.
+# The five RA copies' pieces are drawn after the instances, unchanged; mal draws its two rails once.
+# Top rail VCC (y 4220-4268), middle rail VSS (y 4397-4446): by device orientation (pull-down sources
+# on the middle rail, load-shaped blocks under the top one), not followed to a labelled rail.
 
 # --- pull-down Tf of inverter 1: gate = the line y 4350 (rst_cnt), source on the middle rail.
 # Poly pad under the line's tab, contact (14157,4318), on a field island (outline
@@ -161,6 +159,31 @@ B 13988,4480:14016,4510
 @inst ral_cell 868,0 tag=s2
 @inst ral_cell 1431,0 tag=s3
 @inst ral_cell 1865,0 tag=s4
+
+# --- the two supply rails over the five cells: the pieces the cell carried until 2026-12-22, one
+# pair per copy at the copy's offset, geometry unchanged (s2's and s3's do not meet: x 15320-15391
+# is not drawn here). The top rail's piece starts 36 px west of the middle rail's so that it covers
+# inverter 1's VCC contact.
+M 13960,4220:14452,4268                  # s0
+N M 14000,4244 vcc
+M 13996,4397:14452,4446
+N M 14000,4421 vss
+M 14394,4220:14886,4268                  # s1
+N M 14434,4244 vcc
+M 14430,4397:14886,4446
+N M 14434,4421 vss
+M 14828,4220:15320,4268                  # s2
+N M 14868,4244 vcc
+M 14864,4397:15320,4446
+N M 14868,4421 vss
+M 15391,4220:15883,4268                  # s3
+N M 15431,4244 vcc
+M 15427,4397:15883,4446
+N M 15431,4421 vss
+M 15825,4220:16317,4268                  # s4
+N M 15865,4244 vcc
+M 15861,4397:16317,4446
+N M 15865,4421 vss
 
 # --- the line y 4350 through all five cells (taps in each): local name rst_cnt
 M 13895,4353 x16258 w=16
