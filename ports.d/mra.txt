@@ -15,7 +15,7 @@ rst_cnt       P      11690,7200-7225    in   the poly row above row r0 that feed
 hsw_l3        M      12579-12593,7400   in   L3 of rows r0-r3, where eof's piece hswl3 ends on it (run 10: r0's piece of the cell mra_l123 lies on eof's metal, x 12603-12617, from y 7269 down the step to here)
 rc_l3         M      11640,12995-13015  in   west end of the metal along y 13005; eof's piece rcl3 runs on west
 ck_g6         M      12605-12619,16931  in   foot of L3 below row r18 (run 10: drawn on its metal); eof's piece l3h lies on it from y 16832 and runs on to the pad (12634,16952)
-ck_b          M      12517-12531,16931  in   foot of L1 below row r18 (run 10: drawn on its metal): its diagonal lands on the ck_b metal of trunks (x 12514-12532, y 16900-16996)
+ck_b          M      12517-12531,16931  in   foot of L1 below row r18 (run 10: drawn on its metal): its diagonal lands on the ck_b metal of trunks (x 12514-12532, y 16918-16996)
 r4_b0_q     P      13050,9178-9196    ?    track A east of the vss rail: the line that comes from the west on track B (run 12: it steps up one track under the rail x 12696-12744; r4_b0_q is an alias); on east into the wiring channel, where mrach draws it to (13425,9406)
 r4_b0_q     P      11640,9222-9240    ?    track B, west end as drawn: wl draws the contact (11655,9228) of its metal mD there
 r7_b0_q     P      11640,9266-9284    ?    track C, west end as drawn: wl draws its pad and the contact (11608,9272) of its metal mC there. Not ck_a (run 12)

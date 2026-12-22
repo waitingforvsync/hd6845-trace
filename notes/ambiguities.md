@@ -184,7 +184,7 @@ node one net) was wrong; `trace/inprot.txt` is corrected (93244532) and no gate 
 same build (`padring` run 1), and D7's, the last of the data pins', is drawn (`busc` run 3). Evidence:
 `notes/blocks/padring.md`, "The bottom cells".
 
-## AMB-006  Island devices in the clock block wiring  (assumed: clamps)
+## AMB-006  Island devices in the clock block wiring  (resolved 2026-12-22, `clock` run 2: gate and stub are not tied)
 
 Where: B1 12385-12447 x 18885-18975, B2 12563-12627 (same y), B3 12738-12802 (same y),
 T1 12380-12456 x 19132-19202, T2 12380-12456 x 19302-19372, BI 12432-12497 x 19636-19726.
@@ -228,9 +228,16 @@ unproven. The nets involved are now known to be the clock phases, their delayed
 copies and CLK, where overshoot above VCC from the wide drivers is plausible, which
 suits a clamp.
 
-**Settle by: harmless.** Every net with an island device already has a driver with its own load (and B3 is the pin), so clamp or pull-up changes no logic; the devices are left out of logic recovery.
+**Resolved 2026-12-22** (`clock` run 2, Tom Seddon, merged 015f5d33; review round 2; `notes/blocks/clock.md`, "Run 2").
+1. **Gate and stub are not tied.** The pad's one contact lies wholly on the stub: over each of the six gates both chip-1 stripped
+   shots show solid poly, with a hole at every certain contact on poly of the region, and both metal shots have one ring only, on
+   the stub. There is no buried contact either. The `?B` items and the `kind=clamp` marks are gone; the stubs are the nets `ck_isl_*`.
+2. So each is a transistor from VCC to a node that is only a stub and a small pad: neither a pull-up nor a clamp. What they are for
+   is not known (believed, no more: source followers to probe pads). No equation rests on them.
+3. **T2's gate is `ck_a`**, not `ck_b`: its column joins line A's bar under V3; between it and line B's bar is field.
+The nets of the gates, as they are now: T1 `ck_b`, T2 `ck_a`, B1 `ck_g4`, BI `ck_g2`, B2 `clk_b`, B3 `clk` (the lists above are out of date).
 
-## AMB-007  Clock driver logic  (mostly resolved)
+## AMB-007  Clock driver logic  (resolved 2026-12-22, `clock` run 3: a field island; whether the narrow channel is depletion is AMB-002's question)
 
 Where: 10900-12000 x 19140-19890.
 
@@ -253,7 +260,13 @@ Still open, neither affecting the logic:
 To settle: a delayered shot (poly removed), or measuring the phase lines' high level
 on a real chip.
 
-**Settle by: harmless.** Both items left are, as the entry says, "neither affecting the logic".
+**Resolved 2026-12-22 as far as the photos go** (`clock` run 3, Tom Seddon, merged e05874bd; review rounds 3 and 4;
+`notes/blocks/clock.md`, "Run 3"). The box on each pull-up's gate is **a field island**, neither a buried contact nor diffusion: the
+poly crosses it as ordinary poly, its outline is one closed line like a diffusion edge, and both the VCC side and the output side
+pass it in a column with no line across. So each pull-up is two transistors on one gate, 441/24 north of the island and 89/40 south
+of it. Neither reading (a) nor (b) above ties the gate to anything. Item 2 stays unknown: no photo shows the implant (AMB-002).
+If the 89/40 channel is a depletion device it holds the phase's high level at VCC; the logic is the same either way, so it
+matters only to the levels in the simulation (M5).
 
 ## AMB-008: the pull-down line L3 of counter rows r4-r10 seemed to have no feed (resolved 2026-11-15)
 
@@ -336,7 +349,7 @@ anyway, the question is moot.
 
 **Settle by: trace.** Follow `ras_o0_sel2` north and `ras_o0_alt2` north-west; if they are one net the question is moot. Re-read item R83.
 
-## AMB-011: the units east of the row address selector are taken to be inverters (2026-11-16)
+## AMB-011: the units east of the row address selector are taken to be inverters (2026-11-16)  (resolved 2026-12-22, `rax` run 2: they are)
 
 `notes/blocks/rax.md`, "Assumptions". Drawn: one pull-down per unit, gate = selector
 output, from VSS to the node that leaves on the unit's second pad (`rax_o#`). Not
@@ -347,7 +360,9 @@ somewhere east. **Adopted** because the result is the complement that the centra
 datapath's comparator needs, found independently. Settle by tracing the unit's east
 half and the thin metal's two end pads.
 
-**Settle by: trace.** The unit's east half and the thin metal's two end pads (Queue row `rax` (continue)).
+**Resolved 2026-12-22** (`rax` run 2, Tom Seddon, merged a4a18a01; review round 1). All four readings hold: the pull-down's diffusion is
+one piece from x 7888 across the gap and under the rail to x 8016, and reaches the load in `tc2_rxl`; the thin metal x 7902 has no
+contact on the box; the buried contact at the pad's poly is firm. `rax_o#` = NOT `ras_o#`, no uncertain item.
 
 ## AMB-012: the units that make R9's compare value are taken to be inverters under a VSS rail (2026-11-16)  (resolved 2026-11-17 but for the `?B` ties)
 
@@ -414,7 +429,7 @@ Updated 2026-11-30 (`eof` run 82): the six uncertain stretches of the thin metal
 (AMB-032, resolved as read for that metal), so `rcs_e4` = NOR(`tl1_w4678`, `tl3_e3550`) is firm by `tools/unsure.py
 --equations` and R9's match in the row counter's step request no longer rests on AMB-032.
 
-## AMB-014: the gate group that makes `fld_a_in` and `fld_y_b` (2026-11-16)
+## AMB-014: the gate group that makes `fld_a_in` and `fld_y_b` (2026-11-16)  (resolved 2026-12-22, `fld` run 2: `rst_c` is a third term)
 
 `notes/blocks/fld.md`, last traced section. Three pull-downs under the rail x 6505-6560 are
 drawn from a class map and 3.6-4.6x views in both stripped shots. Not established: that
@@ -455,9 +470,13 @@ rail to `tc1`'s east ground rail. The supply identity of both is still by the la
 Updated 2026-11-27 by `tc1` (run 12, Matt Godbolt): `tcw`'s rail x 6507-6557 and `tc1`'s ground rail are one metal
 by drawing (the branch y 2606-2670 turns south into it). Whatever supports `tc1`'s rail as VSS supports this one.
 
-**Settle by: trace.** The rest of the gate group and whether `rst_c`'s poly reaches `fld_a_in`'s node (Queue rows `fld`, `tcw` (continue)).
+**Resolved 2026-12-22** (`fld` run 2, Tom Seddon, merged 74f90c55; review rounds 1 and 2; `notes/blocks/fld.md`, "Run 2"). `rst_c`'s row
+y 3912 **is** the gate of a pull-down of `fld_a_in`, not under the rail but west of it: a diffusion strip under `tcw_b`'s thin metal
+(x 6464-6476, y 3882-3972), VSS at its north end, `fld_a_in`'s tie box at its south end; t (6475,3912). So
+`fld_a_in` = NOT((`rst_ck` AND `tcw_b`) OR `tcw_o3820` OR `rst_c`), firm since `tcw` run 7. The rail is VSS; the loads are `tcw`'s; both ties
+are firm; the dark spot (6548,4188) is over field. The checks above that ruled the third pull-down out looked under the rail only (trap 47, R94).
 
-## AMB-015: three joins on the east side of the gate column's middle stretch (2026-11-16)
+## AMB-015: three joins on the east side of the gate column's middle stretch (2026-11-16)  (resolved 2026-12-22, `tcw` runs 5-6: all three hold)
 
 `notes/blocks/tcw.md`, "Stretch B, east side". All three are in the trace as `?` items:
 
@@ -497,9 +516,12 @@ y 3437) is supported again (`px.py row 3340`, `row 3390`: red minus green 19-33 
 between dark edges) and stays `?`; the gate's equation `tcw_o3240` now rests on it. "The top node,
 whose connection is not found" is settled: it is the output `tcw_o3240`.
 
-**Settle by: trace.** Where `tcw_o3240` and the stretch's other outputs go (Queue row `tcw` (continue)); if the logic does not decide it, simulate.
+**Resolved 2026-12-22** (`tcw` runs 5 and 6, Tom Seddon, merged 2c02986e, 5b56a075; review rounds 5 and 6). (1) The strip x 6588-6610,
+y 3316-3447 is diffusion and joins the two arms. (2) The tie of `tcw_o3550`'s load is a buried contact (6615-6652, 3497-3526) north of the
+plate, not at its west end: the same net. (3) The output's buried contact (6448-6486, 3548-3580) is firm, and so is the bus metal
+`tcw_m6362b`. `tcw_o3240` = `tc1_m7100`; its equation is firm.
 
-## AMB-016: two buried contacts in the gate column's top stretch (2026-11-16)
+## AMB-016: two buried contacts in the gate column's top stretch (2026-11-16)  (resolved 2026-12-22, `tcw` run 4: both firm)
 
 `notes/blocks/tcw.md`, "Stretch A". (1) Pair 1's output arm to the poly of the pad
 (6355,2830): makes the output the bus net `tcw_m6362a`. (2) Pair 2's output arm to the
@@ -508,7 +530,8 @@ an arm of open diffusion reaching west from the node to where a poly ends; the c
 itself is not resolved (`?B`). **Adopted.** `tools/unsure.py` lists the first (two
 labels); the second has one label and is not seen by it.
 
-**Settle by: trace.** The rest of stretch A (Queue row `tcw` (continue)); if the logic does not decide it, simulate. Re-read item R84.
+**Resolved 2026-12-22** (`tcw` run 4, Tom Seddon, merged 5daa6bf8; review rounds 3 and 4; R84). Both are buried contacts, with the same
+profile as the firm box of the column's last inverter; pairs 1 and 2 are a cross-coupled latch, `tcw_m6362a` / `tcw_o2993`.
 
 ## AMB-017: what drives `rst_cnt`, the counters' `_m`/`_mb` transfer gate line (2026-11-17)  (resolved 2026-11-30, `eof` run 81: the reset, buffered)
 
@@ -646,6 +669,10 @@ west to `tc1`'s gate is the counter bus line `r7_b0_q`, which has no driver in t
 
 Updated 2026-12-19 (from `rdp2` run 2, merged 1fa32041): `cnt_bus_c` (old name) has its driver: it is `r7_b0_q`, R7's bit 0, so
 `tc1_o4280` = NOT `r7_b0_q`, and `tc1_o2950` = NOT `r4_b0_q` (`cnt_bus_b` (old name), R4's bit 0). Both stay marked by this block's own items.
+
+Updated 2026-12-22 (`tcw` runs 6 and 7, Tom Seddon, merged 5b56a075, 110591db): the wire `tcw_m6362c` is `tcw_o3820`, the inverse
+output of the field latch, so `tc1_x1_u` = NOT `tcw_o3820`, firm: with the join, `tc1_x1` = NOR(`ras_o0_sel1`, `tcw_o3820`). The second
+driver is real; only the join is in question.
 
 **Settle by: trace.** J3 re-read in the clean shot (R12), the thin metal x 6968's other ends, the open join `tc1_x1_u`. Re-read item R86.
 
@@ -829,7 +856,7 @@ lines and the opening of the buried contact's rings. The latch rests on them (ma
 
 **Settle by: simulate.** Without the two joins `tc2_sr` is not a latch, and HSYNC would not be made as the chip makes it.
 
-## AMB-028: `tc1_ns3`'s metal over `rax`'s five boxes, and `hsw_eq_r3` through `rax` (2026-11-18)
+## AMB-028: `tc2_rxl`'s load tie in `rax`'s units 0 and 1 (2026-11-18; cut down 2026-12-22, `rax` run 2)
 
 Proposed by `tc2` (dp111). (1) `tc1_ns3`'s metal crosses `rax`'s five unit boxes; drawn `?M` at the
 five crossings, resting partly on the electrical argument (as AMB-011). (2) North of (8031,5468) the
@@ -840,7 +867,11 @@ and 1 (consistent, not proven); it decides the load's gate, not the equation. Al
 box (8355-8385, 4835-4865) at the end of `sl_eq_r5_n`'s L, read as a buried contact onto diffusion at
 `cdp1`'s west edge.
 
-**Settle by: trace.** Queue row `rax` (continue). Re-read item R88.
+**2026-12-22** (`rax` run 2, Tom Seddon, merged a4a18a01; R88 done): (1) settled: the five stretches of `tc1_ns3` are one plain metal,
+no contact. (2) out of date: `hsw_eq_r3`'s metal is drawn through the units (`tc2` run 3) and has no contact there. (3) stands: the
+tie is left as `tc2` drew it; the poly inside the box is not seen (trap 46).
+
+**Settle by: harmless.** What is left decides only the load's gate, not the equation. (Was: trace, through R88, which is done; relabelled 2026-12-22.)
 
 ## AMB-029: the feedback of the pair `rcs_n4200` / `rcs_bd3330` through one load tie (2026-11-18)  (resolved 2026-11-29, `tl2` run 6: the tie drawn firm)
 
@@ -2002,3 +2033,27 @@ loads the node (capacitance), as the rectangles on `rw_b`, `rs_b` and `cs_b` do.
 with no use. No equation rests on it. Would settle it: a sharper shot of the 4 px between the two.
 
 **Settle by: harmless.** No equation rests on it.
+
+## AMB-077: how test devices that the extractor has no kind for are represented (2026-12-22)
+
+From `teststr` runs 1 and 3 (Tom Seddon; the block's Ambiguities 1 and 7). What the photos show is not in doubt, and none of it is
+joined to the circuit. (a) **The thick-oxide device S** (15991-16473 x 2818-2957) is a poly plate over two active areas with 18 px of
+field between; the extractor wants diffusion at both ends of a channel. Drawn: a bridging diffusion rectangle
+(16356-16384 x 2890-2943) over the field with `A ... kind=field`, which gives one transistor marked thick-oxide. The alternative is no
+device: delete the rectangle and the `A` line and cut the two `D` polygons back to x 16343 and x 16397. (Device A, a metal gate over
+field, has no transistor either way.) (b) **The poly figure 5** (14412-14575 x 2439-2640) lies on one active area on every side: a
+capacitor, which the extraction reports as a gate with one terminal. Drawn: the active area in seven pieces that stop at the poly. If
+the visual 6845 wants it whole, the format needs a kind for a capacitor. **Adopted as drawn** until the visual 6845 (M7) needs otherwise.
+
+**Settle by: harmless.** The structures are joined to nothing; how they are drawn is a choice for the visual 6845, not a reading.
+
+## AMB-078: layers under the alignment marks and the test figures that the photos do not class (2026-12-22)
+
+From `teststr` runs 2 and 3 (Tom Seddon; the block's Ambiguities 3-5 and 8). (a) Under each corner mark's metal L, a nested L, poly or
+active area, with an L that has a contact's floor inside it. (b) Square 2's metal square stands on a floor mottled like a contact's,
+with no active area or poly seen under it. (c) Square 4 has an outline 14 px inside its active area's, poly-coloured in chip 2's two
+shots and not in chip 1's metal shot; the ring between the two outlines reads as active area in chip 1 and as field in chip 2's stripped
+shot. (d) The outline of a figure 9 under the plate's metal (14217-14372 x 2443-2640), the same ground inside and out. **Drawn**: the
+metal alone in (a), (b) and (d); in (c) the ring as one `?D` path. Would settle it: another photograph.
+
+**Settle by: harmless.** All of it is floating and joined to nothing.

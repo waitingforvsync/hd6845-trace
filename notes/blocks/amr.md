@@ -943,3 +943,7 @@ wording fixes are in.
   at the foot of the slices, which no package has drawn; the band, its poly row y 6485-6497, the
   outlined areas south of it and a second box (11544,6520) are now in this block's Queue row
   (2026-11-24).
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- Geometry, not changed (`urch` run 2): the port `c4l0 P 4715,6157` (`ports.d/amr.txt`): the poly is at y 6152.

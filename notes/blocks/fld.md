@@ -527,3 +527,10 @@ Findings, all geometry only:
 `connections identical`.
 
 Round 2 (at f6aa7951): no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- `tcw_b`'s metal goes on north to its end pad (6468,3650), drawn by `tcw`: **`tcw_b` = NOT `tcw_c`** (`tcw` run 6). It is no open end any more, nor are `rst_ck` and `tcw_c`.
+- Wherever this file says that `tcw_o3820`'s equation, or the latch, depends on an uncertain buried contact of `tcw`: that tie is firm since `tcw` run 7, and so are the equations of
+  `fld_a_in` and `tcw_o3820`.
+- The test that made `tcw`'s `?M` over its box firm was run at this block's `?M 6471,4000 y3966` too and is weaker there; it stays `?M` (R41).

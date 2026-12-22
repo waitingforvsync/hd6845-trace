@@ -1922,3 +1922,9 @@ Readings, master coordinates:
   row s0's reload latch.
 - Rail B's foot (`padring` run 4: at y 18300-18508 the metal is x 3131-3180): settled by run 10's `tools/larr_railw.py`.
 - For the record (round 2): rail F's metal has a dim stripe (x 4016-4032, master y 11572-11586) in rows s7 and s10 in both chips; not a contact.
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- "The two rails of the left column": `mal` draws both at full length now (run 3); this block's stretches lie under them (harmless).
+- Geometry, not changed: `M 2770,18520:4780,18550` (the sliver of the VCC band) starts 11 px west of the VCC rail's west edge, x 2781, where there is no metal; the band's
+  west end is x 2780. It joins nothing (`mal` run 3's reviewer).

@@ -9,7 +9,7 @@ fld_a_in     D  6560,3960-3974   ?    node N1 under the rail, east side: tcw's a
 fld_y_b      D  6560,4156-4176   ?    node N3 under the rail, east side: tcw's arm to the load
 rst_ck       M  6397-6409,3786   in   thin metal from the north onto the pad (6400,4005): gate 1
 rst_ck       P  6383,3996-4014   in   poly going on west from the pad (6400,4005): tl6's row
-tcw_b        M  6464-6476,3880   in   thin metal from the north onto the pad (6455,4045): gate 2 (the metal north of y 3880 is not drawn: tcw's Not done)
+tcw_b        M  6464-6476,3880   in   thin metal from the north onto the pad (6455,4045): gate 2 (north of y 3880 it is tcw's, to the pad (6468,3650): tcw_b = NOT tcw_c)
 tcw_c        M  6313-6325,3740   in   thin metal from the north onto the pad (6318,4135): gate 3
 tcw_c        P  6300,4126-4143   in   poly going on west from the pad (6318,4135): tl6's row
 rc0_q_buf_n  M  11082-11094,6940 in   metal south from the pad (11085,6800) onto wl's metal (the inverter I1's output)

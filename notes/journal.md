@@ -6950,3 +6950,38 @@ Replayed with the old and the new tool: before `cdp3`'s handoff was applied (2fb
 `mal`. Simulated from today's main: `trunks` released with its three handoffs waiting (old `trunks`, new
 `mal`); only `trunks` and R4 left (old `work`, new exit 3; exit 0 again once they are applied); nothing left
 (exit 4, both).
+
+## 2026-12-22 21:55 UTC  Twenty-one handoffs applied: the Queue is finished but for `teststr`
+
+Coordinator (Tom Seddon's session, Claude Opus 5.6), while the trace runner was working on `teststr` run 4. All the runs are Tom
+Seddon's runner's, Fable 5.2, 2026-12-22: `trunks` runs 4-8, `mal` run 3, `fld` run 2, `tcw` runs 4-7, `bw` run 2, `urch` run 2, `rax`
+run 2, `clock` runs 1-4, `teststr` runs 1-3. The runner took the Queue rows in their order. Merged: 4af66ebc, 5dc62571, 26b746d9,
+1743fd1e, 13c3b8e9; e7aa4952; 74f90c55; 5daa6bf8, 2c02986e, 5b56a075, 110591db; 747c2b1f; 268d243f; a4a18a01; c52548c0, 015f5d33,
+e05874bd, ca018b57; 4c8b83a9, 1a88c25c, 3c0c6ed3.
+
+**What changed in the circuit** (the rest was found as drawn, or is geometry):
+- `fld_a_in` has a term nobody had seen: NOT((`rst_ck` AND `tcw_b`) OR `tcw_o3820` OR `rst_c`). The pull-down lies under a thin metal
+  (`fld` run 2's reviewer; AMB-014 closed, trap 47, R94). With `tcw_b` = NOT `tcw_c` (`tcw` run 6) the pair is a D latch on `tcw_c`.
+- `tcw`'s north part is a toggle flip-flop on `lc3_w9947`, cleared by `rst_c` (believed the odd/even one; what `lc3_w9947` pulses on is not
+  established). `tc1_m7100` is its output `tcw_o3240`. Every equation of the column is firm.
+- `tc1_x1`'s second driver is NOT `tcw_o3820`, firm; whether the join exists is still AMB-020 (R86).
+- `clock`: the six islands are transistors to a stub, not tied, not clamps (AMB-006); T2's gate is `ck_a`; each phase's pull-up is two
+  channels round a field island (AMB-007); `ck_ga` has a load of its own. No equation of the clocks changed.
+- The VSS band at the core's foot is fed by drawn metal; `ral`'s cell no longer carries supply rails (R93 for the other cells).
+
+**Applied.** Master list: the rows of the eight finished packages and their Queue rows are done; `teststr` partial, its stripes left. Re-read
+list: R4, R62, R84, R88 done; R11, R16, R18, R19, R20, R23, R32, R33, R41, R44, R50, R53, R72, R74, R79, R86 brought up to date, the long
+ones cut down (as they stood: `git show 93b8390d:notes/work-packages.md`); new R93 (cells that carry supply rails) and R94 (gate rows that end under a
+thin metal); `ras`'s five `?P` pads added to R11. Ambiguities: AMB-006, 007, 011, 014, 015, 016 resolved; AMB-028 cut to one load's tie and
+relabelled harmless; AMB-020 updated; new AMB-077 (test devices without a kind in the extractor) and AMB-078 (unclassed layers under
+the marks), both harmless. Guide: trap 47. Floor plan: six coarse lines gone. Corrections in the notes of `ral`, `larr`, `bl0`, `bd1`, `wl`,
+`tla`, `regs`, `tcw`, `cdp1`, `tc1`, `fld`, `tc2`, `ras`, `ur`, `amr`, `clock`, `padring`, in three ports files (notes only) and in two trace files
+(comments only; `tools/sameconn.py HEAD`: connections identical).
+
+**Checked.** Overlays against the photos at four places where connections changed: `fld`'s strip (6464-6476, 3882-3972), islands T1 and T2, the
+output stage's load ties, `tcw`'s master latch: all as described. Extraction 2563 nets, 5418 transistors (2517 and 5401 before), 0
+errors, 0 warnings, 0 ports parse errors; `tools/unsure.py` 47 nets, 622 uncertain items (55 and 655 before). Coverage: 93.3 % of the die
+traced; what is left is empty field and the die edge's stripes, but for debris by a bottom pad. `rst_ck` = NOT `rst_a_n` still rests on R92.
+
+For the next refresh: names for the field latch and the flip-flop wait on `lc3_w9947` and latch c; `tcw_o2823` is only an alias of
+`tcw_m6362a`; `tools/rename.py cdp3_bl_c1 db_b6`; the ripple counter's row in `notes/operation.md` could name the sixth flip-flop.

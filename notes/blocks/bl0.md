@@ -1393,3 +1393,8 @@ Round 14: no findings.
 - "Their pull-ups are not found" and Not done, "What pulls `larr_l0_g0` and `larr_l0_g1` up": each has one depletion load, drawn by `larr` run 7 (2026-12-19); both equations are firm.
 - `bl0_w14308`'s row west of x 2396: it runs west under four thin metals, turns south and gates one capacitor device at (1964,14786) (`padring` run 3).
 - `clk_w`'s thin metal south of (6754,17000) and every other lead of this file's lists in the bottom bus field and the bottom-left logic are drawn (`eof`, `busb`, `bl1`).
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- Geometry, not changed: the box `B 2513,14100:2545,14125` reaches x 2505 and y 14092-14135 in the photos, against and partly under `ck_out`'s left-edge trunk; the trunk
+  has no contact there (`trunks` run 5, review round 4).

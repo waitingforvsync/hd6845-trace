@@ -1416,3 +1416,8 @@ this block's to follow.
   (as `rst_cnt` does in `hc`, `rc`, `hsw`; the cell's node b is vss: `mra` run 7, 2026-12-10); `tcw_o3550` = NOT `rst_c`; `tl5`'s latch c is cleared by
   the reset. The line had a name of its own until the refresh of 2026-12-10 merged it into `rst_c`: where this file
   says that line "has no driver", read this.
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- Geometry, not changed (`fld` run 2, review round 2): the `rst_c` row along y 3912 ends at about x 6504 and lies about 4 px south of where it is drawn; it crosses `fld`'s whole
+  strip (x 6460-6490) either way, as the gate of t (6475,3912).

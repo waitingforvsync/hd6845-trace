@@ -201,3 +201,8 @@ of the selector (`notes/blocks/fld.md`).
 
 - The selector's pull-downs under the polys y 5698 and y 5872: their diffusions are drawn from x 7232 and run on west to x about 7192 (coordinator, 2026-12-19; `tc2`'s
   "strips"). Width of the same transistors; not changed here (R22).
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- The five output pads `?P` at (7834, 4807, 4937, 5175, 5304, 5436) lie under `rax`'s firm pads, whose contacts are real, and unit 1's contact `C 7836,4945` is 7-8 px south of its
+  hole, still on the pad (`rax` run 2). To be drawn firm or dropped when the file is next traced: R11.

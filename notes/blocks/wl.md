@@ -231,3 +231,10 @@ cell for each copy. The extraction of this block is unchanged.
   chain-column VCC rail (`mra` run 13, drawn there to x 11690).
 - Not drawn: bus line D's contact at about (11656,9317) and G's west end (row `bw` (continue)). The bus lines' west ends under the rails
   x 11560-11700 are to be re-read (R74).
+
+## Corrections (coordinator, from the handoffs of 2026-12-22)
+
+- "Not drawn: bus line D's contact at about (11656,9317) and G's west end": both are drawn (`trace/wl.txt` and `trace/mra.txt`; `bw` run 2).
+- Geometry, not changed (`bw` run 2; same ends, no connection in doubt): `rc_eq_r7`'s metal from the pad (11155,7078) to `C 11107,7972` is x 11108-11117 between y 7285 and
+  y 7960, drawn x 11090-11110; the five row ends at x 11040 are 2-6 px north of the rows (centres y 7844, 7888, 7931, 7975, 8017); staircase diagonals a few px off their
+  metal at (11167,8550), (11198-11217, 9225-9250), (11173,9275).
