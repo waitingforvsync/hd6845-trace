@@ -328,3 +328,30 @@ C 14292,2562:14325,2606                        # wider part,
 C 14308,2606:14340,2637                        # foot
 M [ 14447,2556 x14522 14541,2572 y2588 14522,2604 x14447 ]   # the island of metal in the 6's loop: on oxide over the
 N M 14490,2580 teststr_plate_isl                           # active area, joined to nothing
+
+# ---- Run 4 (2026-12-22 UTC): the die edge. Concentric square frames round the whole die, the same on all four sides,
+# with square corners; lines (edge-line centres) by tools/teststr_stripes.py scan in both metal shots, every 40 px.
+# From inside out: L0 (y 274, x 274, y 20712, x 19529.5), L1 (233, 232, 20757, 19572.5), the metal's edge Lm (216,
+# 211.5, 20773, 19585), L2 (193, 193.5, 20793, 19610.5), L3 (174, 172.5, 20815.5, 19633), L4 (117, 117, 20873, x 19693
+# on). notes/blocks/teststr.md, "The die edge (run 4)".
+#
+# The VSS ring's metal does not end at L0, where trace/padring.txt draws its outer edge (y 280, x 280, y 20711,
+# x 19528): L0 is one edge line under continuous metal, and the metal's own edge is Lm. Its outer part, 5 px over
+# padring's pieces:
+M 212,216:19585,285                 # top
+M 212,216:285,20773                 # west
+M 212,20706:19585,20773             # bottom
+M 19523,216:19585,20773             # east
+N M 8000,250 vss
+# Under that part of the metal, between L1 and L0, a band with the clean shot's colour of poly under metal, all the way
+# round (41-44 px wide; drawn 38, clear of the active area beside it). Classed by colour only: ?P. No contact seen.
+?P 234,253.5 x19551 y20753.5 w=38              # top and east sides
+?P 19570,20734.5 x253 y234.5 w=38              # bottom and west sides (the two overlap at the NW and SE corners)
+N P 8000,253 teststr_edge_poly
+# Outside L1, as far as L2, a band with the colour of diffusion under metal where the metal covers it (Lm to L1) and
+# cream beyond the metal's edge: an active area between L2 and the poly's edge (36-40 px; drawn 34). Classed by colour
+# only, and its outer limit is taken at L2, the first line outside the metal: ?D. No contact seen. The two bands
+# outside L2 (to L3, and the scribe lane to L4) are not classed and not drawn.
+?D 194,211.5 x19592.5 y20793.5 w=34            # top and east sides
+?D 19609.5,20776.5 x211 y194.5 w=34            # bottom and west sides
+N D 8000,211 teststr_edge_dif

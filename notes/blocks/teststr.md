@@ -1,31 +1,40 @@
 # teststr: test structures, die marking, edge stripes, alignment marks
 
 Package `teststr`: what on the die is not part of the circuit. `trace/teststr.txt`, `ports.d/teststr.txt` (no ports),
-`floorplan.d/teststr.txt`, `tools/teststr_edges.py`, `teststr_rect.py`, `teststr_letters.py`, `teststr_segs.py`.
+`floorplan.d/teststr.txt`, `tools/teststr_edges.py`, `teststr_rect.py`, `teststr_letters.py`, `teststr_segs.py`,
+`teststr_stripes.py`.
 
 ## Status
 
-Runs 1-3 (2026-12-22, Tom Seddon's runner, Fable 5.2). Drawn: the three probe-pad structures E, A/S, D north of the
+Runs 1-4 (2026-12-22, Tom Seddon's runner, Fable 5.2). Drawn: the three probe-pad structures E, A/S, D north of the
 top-right bus field (x 14884-17604, y 2582-3178: ten pads, four letters, four devices, a poly serpentine; 3
 transistors); the five alignment squares south of them (15972-16730 x 3397-3724), as far as their frames are metal,
 poly or diffusion; the three corner alignment marks (an L of metal each); the eight letters of the die marking
-"HD46 / 505S" (12199-13759 x 2228-3008: metal over diffusion); and, run 3, the two figures east of the marking: the
-stack (13946-14121 x 2421-2649: one transistor whose gate is tied to its source by a buried contact, two contacts,
-three metal strips) and the plate (14197-14609 x 2423-2659: a metal plate on an active area, a contact figure, a poly
-5 in an opening shaped like a 6, an island of metal). The extraction has 43 nets and 4 transistors, none joined to
-the circuit; one `?` item (square 4's ring of diffusion: Ambiguity 4). Not drawn: the die edge's stripes; the frames
-of layers the trace has no letter for (the windows in the marks, the figure 9 on the plate) and three layers that
-could not be classed (Ambiguities 3-5, 8); the active area under the plate's poly 5 (Ambiguity 7).
+"HD46 / 505S" (12199-13759 x 2228-3008: metal over diffusion); the two figures east of the marking, the stack
+(13946-14121 x 2421-2649: one transistor) and the plate (14197-14609 x 2423-2659); and, run 4, the die edge all the
+way round: **the VSS ring's metal runs on 57-68 px past the line `padring` drew as its outer edge**, to its own edge
+(y 216, x 212, y 20773, x 19585), and that outer part is drawn here as `vss`; under it a band classed as poly
+(`?P`, `teststr_edge_poly`) and outside that an active area (`?D`, `teststr_edge_dif`), both floating frames round
+the whole die with no contact seen. The die edge's "stripes" are these and two more bands outside them with no
+metal: there is no separate metal stripe. The extraction has 46 nets and 4 transistors, none joined to the circuit
+(the ring's part is `vss`); five `?` items (square 4's ring of diffusion, Ambiguity 4; the two frames, two pieces
+each, Ambiguity 9). Not drawn: the two outermost bands of the die edge (Ambiguity 10); the frames of layers the
+trace has no letter for and three layers that could not be classed (Ambiguities 3-5, 8); the active area under the
+plate's poly 5 (Ambiguity 7).
 
 ## Not done
 
-1. **The die edge's stripes** 100-19700 x 100-280, 100-280 x 100-20870, 100-19700 x 20712-20870, 19529-19700 x
-   100-20870: first read whether they are separate from the VSS ring all the way round (`notes/blocks/padring.md`,
-   Not done 3 and 4, Ambiguities 12, 17, 21). Take this next: it is the last piece of the package's row.
+Nothing of the package's row is left that these photos can settle. What waits:
+
+1. **The die edge's two outer bands** (between the lines L3 and L2, and the scribe lane from L4 to L3: "The die
+   edge", Ambiguity 10): not classed, not drawn. For a decision: leave them out, or give the trace a way to draw a
+   surface that is none of its five layers.
 2. The layers not classed in the marks (Ambiguities 3-5) and the figure 9's layer (Ambiguity 8): nothing more is to be
    had from these five shots; they wait for a decision or another photograph.
 3. How devices that are not switches are represented: device A and the field strip of device S (Ambiguity 1), the
    poly 5 on the plate's active area (Ambiguity 7): the coordinator's to decide.
+4. `trace/padring.txt` still draws the ring's outer edge at L0 (y 280, x 280, y 20711, x 19528); the part beyond is
+   in this file. Whether `padring`'s pieces are widened instead is the coordinator's (handoff of run 4).
 
 ## Inventory
 
@@ -48,6 +57,7 @@ Outside that region (run 2):
 | die marking | 12199-13759 x 2228-3008 | "HD46" over "505S" (the chip's other name, HD46505S), strokes about 44 px, metal over diffusion |
 | the stack | 13946-14121 x 2421-2649 | run 3: a bracket-shaped active area, a poly C, a buried contact, three metal strips, two contacts; one transistor |
 | the plate | 14197-14609 x 2423-2659 | run 3: a metal plate on an active area with a contact figure, an opening shaped like a 6 over a poly 5, an island of metal in the 6's loop; under the metal the outline of a figure 9 of another layer (not drawn) |
+| the die edge | 117-19693 x 117-20873, the outer 160 px on each side | run 4: concentric square frames: the outer 57-68 px of the VSS ring's metal, under it a band of poly (`?P`) and the inner part of an active area (`?D`), then two bands without metal out to the scribe lane's outer line |
 
 Probe pads are plain metal squares of about 243 px with a window line 25-30 px inside the edge. Under each, the
 clean shot is green inside the window (100-110/173-181/86-94) with a pink rim, and chip 2's stripped shot pink
@@ -329,6 +339,90 @@ Views `r3-pl3-metal.png`, `r3-pl3-acid1b.png`, `r3-pl3-acid.png` (3x), `r3-five-
 poly, floating), `teststr_plate_isl` (the island, floating). No transistor: the active area is not drawn under the
 poly (Ambiguity 7). Believed: the masks' identification figures, one figure to a layer.
 
+### The die edge (run 4; the metal traced, the two bands under it classed by colour)
+
+The same build on all four sides: concentric square frames with square corners (views `r4-cornerNE.png`,
+`r4-cornerNW.png`, `r4-cornerSW.png`, `r4-cornerSE.png`, 2x), nothing joining one frame to the next. Six lines run
+along each edge. Their centres, from `.venv/bin/python tools/teststr_stripes.py scan SIDE ...` (the dark lines of a
+41 px median profile across the edge, every 40 px along it, in each metal shot), from inside out:
+
+| Line | top y | west x | bottom y | east x | Seen in |
+|---|---|---|---|---|---|
+| L0 | 274 | 274 | 20712 | 19529.5 | all four shots |
+| L1 | 233 | 232 | 20757 | 19572.5 | all four |
+| Lm | 216 | 211.5 | 20773 | 19585 | both metal shots, strong; chip 2's stripped shot, weak; not in the clean shot |
+| L2 | 193 | 193.5 | 20793 | 19610.5 | all four |
+| L3 | 174 | 172.5 | 20815.5 | 19633 | all four |
+| L4 | 117 | 117 | 20873 | 19693 on | all four; then a thin bright rim and the sawn edge |
+
+L1, L2 and L3 keep their distance from L0 on every side (41-44, 80-81.5, 100-103 px). Lm does not: 58 px at the top,
+62 on the west, 60.5 at the bottom, 56 on the east, in both chips. It is the edge of another mask that lies 3 px west
+of the rest.
+
+**Where the ring's metal ends.** `trace/padring.txt` draws the VSS ring's outer edge at L0 (its Ambiguities 5, 12,
+16, 17, 21: "a dark line crosses the metal", "the stripe has metal's grain and one dark line between it and the
+ring"). L0 is not the metal's edge, and the stripe beyond it is not a separate metal:
+
+- In the clean shot the ground under the ring is green right up to L0 (112-139/151-163/91-99 at y 280-300,
+  `teststr_stripes.py cut top 8000 96 300`). At the ring's other edge, which is certain (y 690), the ground under the
+  metal is pink and then orange for 35 px inside the edge (199/119/117 at y 670, 188/147/84 at y 688) and green only
+  further in (`cut top 8000 270 730 acid1b,acid,metal --step 10`, `cut top 8000 660 720 ...`). An edge at L0 would
+  have that margin; there is none.
+- L0 is one line of 5-6 px with metal's colour and grain on both sides in both metal shots, and it is as strong in
+  both stripped shots: an edge of what lies under the metal.
+- Lm is a line of 6-8 px in both metal shots that the clean shot does not have at all, and chip 2's stripped shot
+  only weakly (the etch boundary beside a wide metal, guide trap 4). In the clean shot a row of pits lies in the
+  10 px outside it and moves with it: rows 206-217 at the top, x 204-211 on the west (the 5th percentile along the
+  edge, and `cut left 8000 160 300 --half 60`): the margin of the metal's edge.
+- In chip 2's stripped shot the ghost's interference colours begin at Lm (rainbow between Lm and L1 at the
+  north-west corner, `r4-ov-nw.png`, 3.6x), and the two bands inside Lm have the clean shot's protected colours
+  (below), which nothing in the open has.
+
+So the ring's metal runs to Lm, and the part between padring's edge and Lm is drawn here: four rectangles, 5 px over
+padring's pieces, labelled `vss`. Outside Lm there is no metal: the bands between Lm and L3 look the same in chip 2's
+metal shot and its stripped shot (at the top 192-228/186-190/98-129 against 205-234/200-203/130-151).
+
+**The band between L1 and L0 (41-44 px, under the metal): classed as poly, `?P`.** In the clean shot it is salmon,
+smooth, with a sharp line on each side, on all four edges: median 214/154/106 (top), 215/156/110 (west), 213/153/107
+(bottom), 219/159/114 (east) (`teststr_stripes.py band top 242 266 300 19500` and the like). That is the colour of
+poly under metal in this part of the die (the plate's poly under the rail strip at (6890,1440): 211/168/116) and not
+of diffusion under metal (the box under LPSTB's tab, (6065,1530): 194/178/130) nor of field under a metal's margin
+(pink, then green; and it would have no sharp line at L0). In chip 2's stripped shot it is orange (180/125/78 on
+the west side, red over green by 50) where the ground inside L0 has 15-30. Nothing but colour says poly, so it is
+drawn uncertain: two L-shaped `?P` paths that close a frame, 38 px wide, labelled `teststr_edge_poly`.
+
+**The band between L2 and L1 (36-40 px): classed as an active area, `?D`.** Its part under the metal (Lm to L1) is
+flat tan in the clean shot with no speck: 192/172/116 (top), 195/173/129 (west), 196/170/128 (bottom): the colour of
+the diffusion box under LPSTB's tab, and so no contact of the metal on it. Outside Lm it is cream
+(173-192/152-175/103-123) with the pits of the metal's margin, and no line separates the two parts in the clean
+shot. Its outer limit is taken at L2, the first line beyond the metal. Two L-shaped `?D` paths, 34 px wide, 6 px
+clear of the poly band, labelled `teststr_edge_dif`. Poly and active area are drawn apart, so there is no device: if
+the active area runs on under the poly band, the band is a plate on one net (as the plate's 5, Ambiguity 7).
+
+**No contact** of the ring's metal on either band was found: the clean shot's band of poly is the same salmon along
+18,299 + 19,746 + 19,201 + 20,053 px of the four sides but for runs of brown stain (18, 67, 54 and 27 runs of 12 px
+or more: 1.5%, 9.7%, 6.6% and 2.9% of the length); two pale patches among them, at (255,10600) and (259,6009), each
+lie under a dark blob of chip 1's metal that chip 2 does not have at that place (`r4-w10600.png`, `r4-w6010.png`,
+4x, four shots). The active area under the metal is as flat (14, 8, 8 and 25 runs). A contact smaller than 12 px, or
+one under a stain, would not be seen (Ambiguity 9).
+
+**How far round.** In chip 2's metal shot the five lines L3 to L0 are found in 479-480 of 480 windows along the top
+(x 320-19480) and 496-497 of 509 down the west side; in chip 1's in 479-480 of 480 along the bottom and 506-508 of
+509 up the east side. Every window that one chip lacks (chip 1's photo ends at x 1320 on the top and y 1000 on the
+west; chip 2 is stained at the bottom from x 17640 and on the east from y 18900; blots) the other chip has, but one:
+on the east side at y 20275-20300 L1 and Lm are under a blot in chip 1 and the stain in chip 2, and the clean shot
+has L1 there (`teststr_stripes.py lines right 20280 19505 19655 metal,metal1,acid1b --half 6`). Scan outputs:
+`cache/scratch/teststr/r4-scan-metal.txt`, `r4-scan-metal1.txt` (the commands are `scan top 320 19480 40 150 300
+metal`, `scan left 320 20660 40 150 300`, `scan bottom 320 19480 40 20690 20840`, `scan right 320 20660 40 19505
+19655`, each for `metal` and `metal1`).
+
+**Outside L2** (not drawn, Ambiguity 10): a band from L2 to L3 that looks like the active area's outer part in every
+shot, and from L3 to L4 the scribe lane: smooth and nearly white in both metal shots (245/219/152; variation along
+the edge 5-8 against 12-21 for everything inside L3), speckled in both stripped shots.
+
+Overlays: `r4-ov-top.png` (5x, chip 2's metal and the clean shot at x 8000), `r4-ov-ne.png`, `r4-ov-sw.png`,
+`r4-ov-nw.png`, `r4-ov-se.png` (3.3-3.6x).
+
 ### Registration
 
 Chip 1's clean shot lies about 5 px west of the chip-2 frame at the D structure (x 17300: the poly strip and the
@@ -337,7 +431,15 @@ diffusion's two ends in `o-ddev.png`) and within 2 px at the E structure (x 1516
 
 ## Ports
 
-None: no net of these structures reaches another package. `ports.d/teststr.txt` holds only that line.
+No signal: no net of these structures reaches another package. One supply (run 4): the outer part of the VSS
+ring's metal lies 5 px over `padring`'s ring pieces along the whole perimeter.
+
+| Name | Layer | Where | Direction | What |
+|---|---|---|---|---|
+| `vss` | M | x 285-19523, y 280 | - | the ring's outer part meets `padring`'s top pieces (drawn from y 280) |
+| `vss` | M | x 280, y 285-20706 | - | ... its west pieces (drawn from x 280) |
+| `vss` | M | x 285-19523, y 20711 | - | ... its bottom pieces (drawn to y 20711) |
+| `vss` | M | x 19528, y 285-20706 | - | ... its east pieces (drawn to x 19528) |
 
 ## Ambiguities
 
@@ -397,6 +499,18 @@ None: no net of these structures reaches another package. `ports.d/teststr.txt` 
    outside (above). A window in an oxide that leaves no step in colour under metal: the buried-contact mask with no
    poly over it, the implant mask, or the passivation. Not drawn; no net depends on it. Settle by: a decision, or
    another photograph.
+
+9. **The two bands under the ring's outer part are classed by colour alone** (`?P` between L1 and L0, `?D` between
+   L2 and L1; "The die edge"). The clean shot's colours match poly under metal and diffusion under metal at controls
+   in the top band, and chip 2's stripped shot has the first band orange; no outline, crossing or contact shows
+   what either is, and whether the active area runs on under the poly band is not seen. The other reading of the
+   first band: a second kind of oxide under the metal. Nothing is joined to either band in the drawing; a contact
+   under 12 px or under a stain could be missed. Settle by: another photograph (a section, or a shot with the
+   oxides stripped), or leave.
+10. **The two outermost bands of the die edge are not classed**: L3 to L2 (19-23 px; cream in the clean shot, as the
+   active area's outer part, with a sharp line L2 between them in every shot) and the scribe lane L4 to L3 (56-60
+   px; no grain in the metal shots, speckled in both stripped shots), then a thin bright rim and the sawn edge.
+   No metal on either. Not drawn. Settle by: decision.
 
 ## Review
 
