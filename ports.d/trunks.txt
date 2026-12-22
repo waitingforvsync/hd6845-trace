@@ -1,4 +1,4 @@
-# Ports of trunks: the ends of the wires runs 2 and 3 (2026-12-19, 2026-12-21) re-read. The other wires' ends are not in this file yet
+# Ports of trunks: the ends of the wires runs 2 to 4 (2026-12-19, 2026-12-21, 2026-12-22) re-read. The other wires' ends are not in this file yet
 # (notes/blocks/trunks.md, Not done).
 # NAME        LAYER  X,Y                DIR  note
 rst_ck        M      13840-13858,18590  in   line S: from inrow's gate 0 (its metal x 13838-13860 from the contact (13850,18537))
@@ -17,3 +17,8 @@ cs_d          M      16377-16393,17400  out  into bd2's region (this file draws 
 ck_b          M      12985,18745-18768  in   the clock block's line B, at its end contact (13000,18756)
 ck_a          M      13070,18700-18722  in   the clock block's line A, at its end contact (13085,18709)
 ck_a          M      13013-13037,16940  out  the rail up the mid-right array's right edge (this file draws it on to y 12921; its row taps are mra's)
+ck_b          M      12514-12532,16918  out  onto the diagonal of mra's L1 (mra's port 12524,16931)
+rst_a_n       M      13664-13684,16600  in   line X: from bd1's vertical x 13672 (bd1.txt, M 13672,16178 y16610)
+rst_a_n       P      13768-13794,18165  out  line X: onto the gate poly of inrow's gate 0 (inrow.txt, P 13765,18150 ...)
+e_b           P      16663-16705,18140  in   the wide poly from inrow's E buffer, under the contact (16690,18118)
+e_b           M      16162-16178,17400  out  into bd2's region (bd2 draws it from y 17100, with its tap (16166,17037); this file draws it on to y 16400)

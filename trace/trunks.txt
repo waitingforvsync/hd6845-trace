@@ -75,6 +75,8 @@ P 6148,18962 y18850 w=24
 # metal x 13012-13033 up to a contact at (13023,16995); poly left under the wide VCC
 # vertical; metal left along y 16987-17004 and up into the bottom row of the mid-right
 # array at x 12523.
+# trunks run 4 (2026-12-22, R4): the hop, the contact (12892,16991) and the metal west of it re-read at 2.2-4x in
+# three to five shots: as drawn, no tap (notes/blocks/trunks.md, "Run 4").
 C 13000,18756
 P 13017,18772 y18455 w=36
 C 13022,18469
@@ -82,7 +84,9 @@ M 13022,18482 y16982 w=21
 C 13023,16995
 P 13040,16984 x12878 w=34
 C 12892,16991
-M 12905,16996 x12523 y16900 w=18    # entry into the mid-right array (bottom row)
+M 12905,16996 x12523 y16918 w=18    # entry into the mid-right array (bottom row): the vertical's bright body ends y ~16925, where the metal runs
+                                    # on north-west as a diagonal onto mra's L1 (mra.txt, mra_l123 at 2,6528: 12502,16909 - 12524,16927 - y 16931).
+                                    # Drawn to y 16900 until trunks run 4: no metal in either chip at x 12520-12526 north of y 16916
 N M 13022,17500 ck_b
 
 # ====================================================================
@@ -158,21 +162,29 @@ M 7047,8536 x6930 y8452 x6757 y8366 x6690 w=18   # continues left (not followed)
 # right along the bottom line of the bus group, up beside the wide VCC vertical, left
 # along the top line, and by a short poly to the foot of a vertical metal that comes
 # down the routing channel at x 13674.
+# trunks run 4 (2026-12-22, R4): the three contacts, the hop between the two north-west pads and every leg of the
+# metal re-read at 2-5x in three to five shots: as drawn, no tap. The top leg (y 16992-17003) lies lengthwise on
+# bd3's poly row from x 14233 to the corner (bd3.txt, P 14242,16870 y16996 x14687) with no contact: no pad, no
+# ring, no hole (notes/blocks/trunks.md, "Run 4", piece lx).
 P 13781,18165 y18066 w=26
 C 13782,18080
 M 13770,18082 x14543 y16997 x13952 y16907 x13642 w=17   # the top line's centre is y 16997 (drawn on y 16992 until trunks run 2)
 C 13655,16908
 P 13655,16921 y16809 w=22
 C 13655,16822
-M 13645,16822 x13674 y16600 w=20    # continues up (not followed)
+M 13645,16822 x13674 y16600 w=20    # on north by bd1 (bd1.txt, M 13672,16178 y16610). The line comes down the pad's east side (x 13666-13680
+                                    # to y ~16829); the pad's ring is x 13630-13670
 
 # ====================================================================
 # e_b: the wide poly from the E buffer ends at a contact above the VCC band; metal right,
 # up at x 16807-16827, left along y 17683-17700 (third of four nested lines), up at
 # x 16160-16180 beside the gate column x 15900-16250.
+# trunks run 4 (2026-12-22, R4): re-read from the contact to y 17100 at 2-3.3x in three or four shots: as drawn, no
+# tap. North of y 17100 bd2 draws the same metal (bd2.txt, M x 16170) with its tap (16166,17037). The vertical
+# x 16817 passes over the poly row y 18002-18022 (regs' pad (16773,18012), cdp4's row east of it) with no contact.
 P 16663,18105:16705,18140
 C 16690,18118 s=24x16
-M 16677,18118 x16817 y17691 x16170 y16400 w=16   # continues up (not followed). Really 18 wide, y 18112-18130;
+M 16677,18118 x16817 y17691 x16170 y16400 w=16   # on up by bd2 from y 17100. Really 18 wide, y 18112-18130;
                                     # drawn narrow to clear inrow's VCC band, whose top edge is drawn 30 px too high here
 N M 16817,17900 e_b
 
@@ -183,13 +195,17 @@ N M 16817,17900 e_b
 # trunks run 2 (2026-12-19, R4): three polys in, three out, in the same order, in all four shots; the diagonals lie
 # on x - y = -1605, -1540, -1475 (clean shot under the nested metals, chip 2's metal shot in the open stretch
 # y 18050-18150); the second and third were drawn 9 and 13 px east of that until then.
+# trunks run 4 (2026-12-22, R4): the metals below the input row, the nine contacts and the three verticals from
+# their pads to y 17100 re-read at 1.4-4x in three shots: as drawn, no tap. rw_d's and rs_d's metals pass over
+# padring's four diffusion rectangles (x 15352-16413) and over two poly columns (x 15790-15815, rs_d's own under
+# rw_d's metal, and x 15920-15945) with no contact; the tap (16384,17169) on cs_d is bd2's.
 P 15174,18555 y18632 w=25
 C 15170,18618
 M 15157,18619 x16548 w=18
 C 16535,18620
 P 16537,18634 16537,18142 16298,17903 16298,17545 w=18
 C 16298,17558
-M 16298,17571 y16200 w=17           # continues up (not followed)
+M 16298,17571 y16200 w=17           # on up by bd2 from y 17100 (bd2.txt, M x 16298 to y 16030)
 N M 16298,17000 rw_d
 
 P 15802,18555 y18676 w=25
