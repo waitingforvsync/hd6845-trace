@@ -119,12 +119,12 @@ N D 6530,3552 tcw_o3550
 P 6298,3246:6334,3280                 # pad (6315,3263)
 C 6315,3263
 P 6315,3254:6585,3272                 # gate at y 3251-3272
-P 6585,3304 6289,3304 6289,3437 6385,3437 w=18   # gate at y 3294-3314; west, south, east to a pad
-P 6368,3423:6402,3457                 # pad (6385,3440)
-C 6385,3440
-P 6361,3338:6395,3372                 # pad (6378,3355)
-C 6378,3355
-P 6378,3340:6578,3358                 # gate at y 3338-3360; its end x 6579 over field (review 5)
+P 6585,3304 6322,3304 6322,3437 6361,3437 w=18   # gate at y 3294-3314; west to x 6322, south under the metal x 6320 (no contact), east to a pad (run 6: the leg was drawn at x 6289, on bare ground)
+P 6344,3424:6380,3458                 # pad (6361,3441) (run 6: was drawn 24 px east)
+C 6361,3441
+P 6345,3339:6381,3372                 # pad (6362,3356) (run 6: was drawn 16 px east)
+C 6362,3356
+P 6362,3340:6578,3358                 # gate at y 3338-3360; its end x 6579 over field (review 5)
 P 6391,3376:6425,3410                 # pad (6408,3393)
 C 6408,3393
 P 6408,3393 6470,3393 6500,3417 6578,3417 w=20   # gate at y 3407-3427; its end x 6579 over field (review 5)
@@ -140,14 +140,13 @@ N M 6320,3500 tcw_m6320
 P 6298,3638:6334,3672                 # its lower pad (6315,3655); poly on west along y 3655 (not followed)
 C 6315,3655
 P 6315,3655 x6205 w=18
-M 6360,2830 y3360 w=14
-M 6353,3344:6392,3368
-N M 6360,3300 tcw_m6362a
-?M 6375,3437 y3570 w=20
-N M 6375,3500 tcw_m6362b
-P 6368,3550:6402,3584                 # its lower pad (6385,3567); poly east towards stack 3's output (join not read)
-C 6385,3567
-P 6385,3567 x6440 w=18
+M 6360,2830 6362,2860 y3358 w=14       # ends on the pad (6362,3356); no metal on this track for y 3359-3436
+N M 6362,3300 tcw_m6362a
+M 6362,3441 y3570 w=16                # run 6: firm, on its place (x 6355-6370); both pads have ring, bright centre and green hole
+N M 6362,3500 tcw_m6362b
+P 6344,3553:6380,3587                 # its lower pad (6361,3570); poly east under lc3_w9947's metal into stack 3's output box (run 5)
+C 6361,3570
+P 6361,3567 x6440 w=18
 M 6404,2745 y3708 w=12
 N M 6404,3600 lc3_w9947
 
@@ -391,11 +390,14 @@ P 6214,3853:6250,3888
 C 6232,3870
 P 6232,3880 6232,3912 6495,3912 w=18
 # tcw_m6362c: a third metal on the x 6362 track, from a pad (6362,3832) to a pad (6362,4266); the
-# upper pad's poly goes east towards the west side of the output tcw_o3820 (join not read); the
-# lower pad's poly is the gate of the last pull-down of the column (stretch E, y 4257-4281)
+# upper pad's poly goes east into a buried contact on the west arm of the output node tcw_o3820
+# (run 6, below); the lower pad's poly is the gate of the last pull-down of the column (y 4257-4281)
 P 6345,3815:6379,3849
 C 6362,3832
-P 6362,3824:6440,3842
+P 6362,3824:6470,3842                 # open poly to x 6447, then into the box
+B 6449,3816:6485,3850                 # frame x 6450-6459 / 6477-6483, y 3814-3824 / 3840-3852; centre under tcw_b's thin metal (no contact of that metal: notes, Run 6)
+D 6455,3808:6510,3836                 # the arm: y 3807-3835 at x 6494 (diffusion by the chip-2 metal shot's blue, trap 28), one with the node under the rail
+@alias tcw_o3820 tcw_m6362c
 M 6363,3832 y4266 w=12
 N M 6363,4100 tcw_m6362c
 P 6345,4249:6379,4283
@@ -445,3 +447,38 @@ C 6622,4440 s=14x14
 M 6621,4440 y4458 w=12
 N P 6700,4438 r7_b0_q
 
+# ===== tcw_b's driver: an inverter east of the rail, y 3630-3750 (run 6, 2026-12-22) =====
+# Measurements: notes, "Run 6". Views cache/scratch/tcw/r6_d2.png .. r6_d7.png.
+#   tcw_b = NOT tcw_c
+# --- the pull-down: tcw_c's gate row (y 3732-3750) runs on east of the rail to x 6580 and turns north as a
+# column x 6560-6580 with its top end at y 3673 over field; the active area y 3688-3722 runs from the rail's
+# contact node (the top node of the diffusion column under the rail, contact (6512,3708)) east under the column
+# into the body (its edges cross the column as lines at y 3683-3687 and y 3723-3727)
+P 6540,3732:6580,3750
+P 6560,3673:6580,3750
+D 6540,3689:6590,3722
+D 6585,3688:6618,3722                 # the body: open diffusion (green in the clean shot), no contact
+N D 6600,3705 tcw_b
+# --- the node's buried contact: the body's neck north into a box where tcw_b's poly row arrives from the
+# west and the load plate's neck leaves east
+D 6602,3650:6614,3692                 # neck, interior x 6603-6613
+B 6594,3637:6622,3664                 # frame 6593-6623 x 3636-3665, centre (6603-6613, 3645-3653) plain R=G in chip 1
+P 6450,3633:6488,3667                 # pad (6468,3650): the north end of tcw_b's thin metal
+C 6468,3650
+P 6468,3639:6612,3657                 # the row: open x 6488-6506, under the rail over field, open x 6566-6590, into the box
+# --- the load: the plate is one poly, a neck from the box and a block over the channel (y 3694-3722) between
+# the body and the supply pocket under the rail x 6690-6740; one line y 3690-3698 under the poly is the channel's
+# north edge, the line y 3722 its south edge
+P 6608,3641:6646,3659
+P 6626,3634:6646,3700
+P 6626,3668:6678,3750
+D 6612,3694:6690,3722
+C 6702,3720 s=20x24                   # the pocket's own contact: ring in chip 2's metal shot, green hole (6696-6705, 3713-3722) in the clean shot
+# --- tcw_b's thin metal from the pad south to where trace/fld.txt has it (y 3880): centre x 6472. Over the box
+# of tcw_m6362c (y 3814-3852) it is dark for 10 and 12 px with a bright stretch between, in both metal shots: no
+# contact (the clean shot is green only at the box's south rim, as at fld's tie box under the same metal and at
+# the uncovered box of stretch B: tools/tcw_rg.py); drawn uncertain there (tracing guide, trap 27)
+M 6468,3650 6472,3668 y3812 w=12
+N M 6472,3700 tcw_b
+?M 6472,3810 y3858 w=12
+M 6472,3856 y3882 w=12

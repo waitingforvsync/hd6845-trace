@@ -2,22 +2,26 @@
 
 ## Status
 
-Partial. 30 transistors in `trace/tcw.txt` (plus the pull-downs in `trace/fld.txt`).
+Every gate of the column is traced: 32 transistors in `trace/tcw.txt` (plus the pull-downs in
+`trace/fld.txt`). Three uncertain items are left (Not done).
 
-- **South end, y 3660-4450: complete** (run 2): the latch `fld_a_in` / `tcw_o3820` with both loads,
-  the inverter `fld_y_b`, and the last inverter, which drives the row `tc1_x1_u`. Sections "Run 2"
-  and "AND-OR-invert".
-- **y 2690-3620: complete as gates** (runs 3, 4, 5): four gates and an inverter that together are
-  a master-slave toggle flip-flop (believed, from the equations; section "Run 5"). `tcw_m6320` =
-  NOT(`tcw_o3240` AND (`tcw_o2993` OR `lc3_w9947`)); `tcw_o3240` = NOT(`tcw_m6320` AND `tcw_o3550`
-  AND (`tcw_m6362a` OR `lc3_w9947`)); `tcw_m6362a` = NOT((`lc3_w9947` AND `tcw_m6320`) OR
-  `tcw_o2993` OR `rst_c`); `tcw_o2993` = NOT((`lc3_w9947` AND `tcw_o3240`) OR `tcw_m6362a`);
-  `tcw_o3550` = NOT `rst_c`. `tcw_m6320` changes at each falling edge of `lc3_w9947`; `rst_c`
-  puts it low. `tc1_m7100` is `tcw_o3240` (buried contact (6462,3211), run 5). All loads and ties
-  are drawn; AMB-015's three items and R84's two are firm. Two `?` are left: the bus metal
-  `tcw_m6362b` (x 6362, y 3437-3570), on which `tcw_o3240`'s equation rests, and the last 10 px
-  of `tcw_o3240`'s poly L into its load's tie box (6628-6644, 3202-3218).
-- y 2500-2690: not looked at.
+- **South end, y 3630-4450** (runs 2 and 6): the latch `fld_a_in` / `tcw_o3820` with both loads,
+  the inverters `fld_y_b` = NOT `tcw_c` and `tcw_b` = NOT `tcw_c` (run 6, east of the rail at
+  y 3630-3750), and the last inverter, which drives the row `tc1_x1_u`. With `tcw_b` known the
+  latch is a D latch on `tcw_c`: open while `rst_ck` is high (`fld_a_in` = `tcw_c`, `tcw_o3820` =
+  NOT `tcw_c`), holding while it is low; `rst_c` forces `fld_a_in` low. The last inverter's input,
+  the bus metal `tcw_m6362c`, is `tcw_o3820` (buried contact (6467,3833), run 6), so the row
+  `tc1_x1_u` = NOT `tcw_o3820`. `tcw_o3820`'s equation rests on run 2's `?B 6586,3796:6622,3838`.
+- **y 2690-3620** (runs 3-6): four gates and an inverter that together are a master-slave toggle
+  flip-flop (believed, from the equations; section "Run 5"), all five equations firm by
+  `tools/unsure.py --equations` since run 6 drew the bus metal `tcw_m6362b` on its place.
+  `tcw_m6320` changes at each falling edge of `lc3_w9947`; `rst_c` puts it low. `tc1_m7100` is
+  `tcw_o3240`. One `?P` is left there (the last 10 px of `tcw_o3240`'s poly L into its load's tie
+  box), read twice and not provable from these photos.
+- **y 2500-2690**: nothing of this package (run 6): the rails' ends and the four lines of R8,
+  which `tc1` and `tl6` draw; no gate.
+- **The bus metals x 6205-6420** (R20, run 6): all seventeen pads are contacts; the three on the
+  x 6362 track are moved 16-24 px west onto their holes.
 
 Views of the serial work of 2026-11-16 are in `cache/scratch/rax/`; the runs' own in
 `cache/scratch/tcw/`.
@@ -86,13 +90,18 @@ far as it goes, it just does not show which poly ties to which node.
   pad a poly crosses under the ground rail along y 3640-3655 over field (no transistor)
   and goes on east from (6580,3647). So `tcw_b` comes from east of the rail, between
   the column and the island.
+  (2026-12-22, run 6: the poly ends 30 px on, in a buried contact (6594-6622, 3637-3664) on the
+  output of an inverter gated by `tcw_c`: `tcw_b` = NOT `tcw_c`, section "Run 6".)
 - Under the rail at y 3575-3635 a small island that the map gives as diffusion with a
   poly outline, inside field: not understood.
+  (2026-12-22, run 6: it is field. The grey-khaki centre stripe of field under a rail, trap 1,
+  with a blemish of chip 2 at (6530,3610); `tools/textmap.py 6494 3566 6570 3668 3`.)
 
 **East of the supply rail** (`tb1.png`, x 6560-7120, y 3590-3720): the logic does not
 end at the rail x 6690-6740. A second gate column stands at x 6750-6960 (boxes with
 contact pits at (6885,3640), a wide metal at x 6860-6890, gates and loads between), and
-`tcw_b`'s poly heads into it. So the untraced logic between this column and the island's
+`tcw_b`'s poly heads into it (2026-12-22, run 6: it does not; it ends west of the supply rail, see
+above). So the untraced logic between this column and the island's
 channel W1 (x 7174) is two columns wide, not one; the queue entry is widened.
 
 ## The whole ground rail as text (2026-11-16)
@@ -256,7 +265,8 @@ height of the first contact box); the loads; everything east of the rail.
   same node (then `rst_c` would be `fld_a_in`). Drawn to the rail's west edge only.
 - **A third metal on the x 6362 track**, `tcw_m6362c`, from a pad (6362,3832) to a pad
   (6362,4266). The upper pad's poly goes east towards the west side of `tcw_o3820`'s
-  output node (drawn to x 6440; the join is not read). The lower pad's poly is the gate
+  output node (drawn to x 6440; the join is not read; 2026-12-22, run 6: a buried contact on that
+  node's west arm, so `tcw_m6362c` is `tcw_o3820`, section "Run 6"). The lower pad's poly is the gate
   of the column's last pull-down (y 4257-4281). Run 2: the node above is the rail's contact,
   the node below is the output, and the gate is a complete inverter driving `tc1_x1_u`.
 
@@ -273,7 +283,7 @@ shots (R16, R19: nothing here is decided from `classmap.py` or `railprof.py` in 
 
 ### The last inverter, y 4200-4330: it drives the row `tc1_x1_u` (traced)
 
-    tc1_x1_u = NOT tcw_m6362c
+    tc1_x1_u = NOT tcw_m6362c            (run 6: tcw_m6362c is tcw_o3820)
 
 Rail contact (6521,4226) (ring in the metal shot, pits in both stripped shots) | gate y 4257-4281
 | output node y 4282-4305. South of y 4305 the rail lies on field (pink in the clean shot): the
@@ -620,6 +630,164 @@ changes state at every falling edge of `lc3_w9947`, and `rst_c` puts it low (`tc
     node y 3433-3442 | edge y 3445-3454 || ground node y 3472-3511 with the contact (6527,3490) |
     gate y 3520-3532 | `tcw_o3550` y 3541-3559 | edge. As drawn on 2026-11-16.
 
+## Run 6 (2026-12-22): the inverter `tcw_b`, the source of `tcw_m6362c`, the x 6362 track, the pads
+
+Region x 6205-6760, y 2500-3900. Two new transistors (the inverter `tcw_b` = NOT `tcw_c`), one new
+buried contact (`tcw_m6362c` is `tcw_o3820`), one supply contact not drawn before, the x 6362
+track redrawn on its place with `tcw_m6362b` firm, and three re-reads that changed nothing (every
+pad of the bus metals, R20; the `?P` at `tcw_o3240`'s tie box; y 2500-2690). Views in
+`cache/scratch/tcw/`: `r6_a1`, `r6_a2` (pads), `r6_n1` (the north end), `r6_d1`-`r6_d7` (the
+inverter and the box, 4-6x, metal, stripped and clean shots), overlays `r6_ovA`, `r6_ovE`,
+`r6_ovF`. Profiles: `cache/scratch/tcw/p.sh row|col` as in run 5 (`tools/px.py` in four shots);
+`tools/tcw_rg.py X0 Y0 X1 Y1 [LAYER] [STEP]` prints red minus green of one shot over a rectangle
+(the green hole of a contact in the clean shot under a thin metal).
+
+As extracted (full extraction: 2514 nets, 5411 transistors, 0 errors, 0 warnings; the second
+column is `tools/unsure.py --equations`):
+
+    tcw_b     = NOT tcw_c                                          FIRM
+    fld_a_in  = NOT( rst_c OR (rst_ck AND tcw_b) OR tcw_o3820 )    DEPENDS (as before: the ?B below)
+    tcw_o3820 = NOT( fld_a_in OR (rst_ck AND tcw_c) )              DEPENDS (run 2's ?B 6586,3796:6622,3838)
+    tc1_x1    = NOR( ras_o0_sel1, tcw_o3820 )                      DEPENDS (tc1's open join tc1_x1_u)
+    tcw_o3240 = NOT( tcw_m6320 AND tcw_o3550 AND (tcw_m6362a OR lc3_w9947) )   FIRM (was DEPENDS)
+
+**What it makes of the latch (from the equations):** a D latch on `tcw_c`. While `rst_ck` is high
+`tcw_o3820` = NOT `tcw_c` and `fld_a_in` = NOT(NOT `tcw_c` OR `tcw_o3820`) = `tcw_c`; while it is
+low the pair holds; `rst_c` forces `fld_a_in` low. `tcw_c` is the true output of `tl5`'s latch c
+(`notes/operation.md`). The latch's inverse output also goes, on the bus metal `tcw_m6362c`, to the
+column's last inverter: the row `tc1_x1_u` = NOT `tcw_o3820`, the latched `tcw_c`.
+
+| Transistor | Where | W/L | Gate | Between |
+|---|---|---|---|---|
+| pull-down | (6570,3706) | 33/20 | `tcw_c` | `vss` and `tcw_b` |
+| load | (6652,3711) | 28/52 | `tcw_b` (tied) | `tcw_b` and `vcc` |
+
+### The inverter `tcw_b` = NOT `tcw_c`, x 6450-6710, y 3630-3750
+
+1. **Pad (6468,3650)**: ring, bright centre x 6464-6473 in both metal shots, green hole in the
+   clean shot (`tools/tcw_rg.py 6450 3634 6486 3668`: a block x 6464-6472, y 3648-3658, to -19).
+   `tcw_b`'s thin metal (x 6466-6478; `px.py` rows 3690 and 3866) ends on it from the south.
+2. **Poly row y 3639-3657 east from the pad**: open poly x 6488-6506, salmon under the rail
+   x 6509-6563 over field (`textmap.py 6494 3566 6570 3668 3`), open poly x 6566-6590 (`p.sh row
+   3650 6440 6700 3`; stripped shot red minus green 34-56).
+3. **Buried contact, frame x 6593-6623, y 3636-3665**, plain centre x 6603-6613, y 3645-3653 (chip
+   1 R about equal to G, 149/137/74; stripped shot red minus green 7-24). Three things enter it.
+   The row from the west: `tr1_band.py row 3650 6582 6610` 13.0/15.4/11.8/14.4/14.8 px in the five
+   shots, as at the firm entry of the same build, `row 3565 6436 6465` (11.9/14.0/11.7/13.2/14.9).
+   The load plate's neck from the east: `row 3650 6607 6636` 11.8/12.9/11.7/10.1/15.2. The
+   diffusion neck from the south: `tr1_band.py col 6608 3648 3682` 15.8/14.3/16.2/18.5, a line, a
+   sliver and a line (51|111|65), the ring of a box in the open (trap 24); the sliver at y 3665 has
+   diffusion's colour in the stripped shot (red minus green 22-26; field beside it at x 6584-6590
+   is -10 to 1), and the neck's side outlines (x 6596-6602, x 6614-6618) run on into the frame
+   (`p.sh row 3661`, `3665`, `3670`, `3676`, each `6580 6630 2`). Ambiguity 13.
+4. **Output diffusion**: neck x 6603-6613, y 3665-3688; body x 6585-6618, y 3688-3722 (clean shot
+   green 129-138/151-157, stripped shot red minus green 22, chip 2 blue 79-88; `tools/opendiff.py
+   6556 3600 6700 3780` listed it undrawn). It ends south at the line y 3722; field below.
+   `p.sh col 6608 3625 3800 4`, `p.sh row 3708 6544 6700 3`; view `r6_d5` (6x).
+5. **Pull-down**: a poly column x 6560-6580 from its top end at y 3673 (field above) to y 3750.
+   Two lines cross it, y 3683-3687 and y 3723-3727 (`p.sh col 6570 3655 3800 4`): the body's top
+   and bottom edges running on west under it to the ground node under the rail (`row 3708`: tan
+   under the rail to x 6553, no edge line at x 6545 at this y; `row 3725`: dark from x 6550 to
+   6592, the bottom edge). West of the column the diffusion is the node of the rail's contact
+   (6512,3708), the top of the stack of `tcw_o3820`. **The column is the east end of `tcw_c`'s
+   gate row y 3732-3750 turned north**: `p.sh row 3741 6524 6592 2` has salmon under the rail, one
+   line at x 6544-6548 (the ground column's east edge under the rail, in all four shots), salmon
+   x 6552-6566, open poly x 6568-6578; `p.sh col 6563 3716 3760 2` has salmon at y 3730-3750 and
+   above y 3720 with the body's bottom edge between. Ambiguity 14.
+   South of the row the strip x 6565-6583 is field, not a finger of `tcw_o3820`'s node: `p.sh col
+   6574 3738 3814 2` has poly to y 3745, a band y 3746-3758, plain field y 3760-3802 (chip 2
+   162/137/80 against field 159/139/88; stripped shot red minus green 16-20 falling to -3) and a
+   full line y 3804-3812 before the arm of `tcw_o3820`.
+6. **Load**: one poly, a neck x 6626-6646, y 3642-3690 from the box's east side and a block
+   x 6626-6678, y 3668-3750 (`p.sh col 6636 3618 3712 3`: poly y 3642-3688, one line y 3690-3698,
+   which is the channel's north edge under the poly, poly again from y 3702; `p.sh row 3683 6590
+   6745 3`: poly x 6629-6674, the rail's edge at x 6680, pink field under the rail). Channel y
+   3694-3722 from the body (x 6618) under the block to the supply pocket (`row 3708`: tan from x
+   6685). View `r6_d6`. Ambiguity 17.
+7. **Supply contact (6702,3720)** in the pocket `D 6680,3700:6722,3900` (drawn before, without a
+   contact here): ring in chip 2 and a green hole in the clean shot at x 6696-6705, y 3713-3722
+   (`textmap.py 6678 3686 6744 3762 3`).
+8. **`tcw_b`'s thin metal** from the pad to y 3880, where `trace/fld.txt` goes on: centre x 6472,
+   12 wide. `p.sh col 6472`: dark bars at y 3724-3734 and 3754-3760 (the edges of `tcw_c`'s row),
+   y 3769-3779 and 3796-3805 (`rst_ck`'s row), and over the box of the next piece y 3814-3824 and
+   3840-3852 with a bright stretch between: `?M 6472,3810 y3858` (trap 27). Ambiguity 16.
+
+### `tcw_m6362c` is `tcw_o3820`: buried contact (6449-6485, 3816-3850)
+
+`p.sh row 3832 6378 6520 3`: the pad (6360,3831) to x 6417, open poly x 6423-6447 (chip 2
+146-169/104-133/48-62), a band x 6450-6459, a plain centre x 6462-6474 (clean shot cream
+202/178/130 under the thin metal), a band x 6477-6483, diffusion x 6486-6504 to the rail. The same
+build as the firm box (6448-6486, 3548-3580) one gate group north (`row 3565`: poly to x 6442,
+band, centre x 6460-6468, band, tongue from x 6485). The arm east of the box (y 3807-3835, `p.sh col
+6494 3800 3862 3`) is diffusion by chip 2's blue (trap 28: the clean shot is dark red-brown in this
+gap and does not tell): arm 169/132/87, poly rows in the same gap 161/125/53 at (6494,3741) and
+163/120/51 at (6494,3786), diffusion controls 172/135/82 at (6496,3558) and 176/134/84 at
+(6494,2828). It is the west arm of the output node of the stack (`N D 6520,3822 tcw_o3820`).
+Ambiguity 15.
+
+**The thin metal of `tcw_b` passes over this box without a contact.** `tools/tcw_rg.py 6452 3814
+6488 3850`: the clean shot is green only as a bar y 3836-3842, x 6458-6476, at the box's south
+rim; the same bar lies at `fld`'s tie box under the same metal (`tools/tcw_rg.py 6450 3942 6486
+3978`: y 3964-3972) and at the rims of the box (6448-6486, 3546-3582), which no metal crosses. The
+metal's real end pad has a 10 x 10 hole in its middle (item 1), and the metal keeps its width
+across the box (`row 3832`: bright x 6466-6474). Ambiguity 16.
+
+### The x 6362 track (geometry only; `tcw_m6362b` firm)
+
+- The three pads on this track were drawn 16-24 px east of their holes. `tcw_m6362a`'s lower pad:
+  ring and bright centre x 6357-6366, y 3349-3358 in both metal shots, clean hole x 6357-6369,
+  y 3352-3361 (`textmap.py 6345 3328 6402 3379 3`; `p.sh row 3356 6336 6410 3`, `col 6362 3325 3378
+  3`): `C 6362,3356` (was 6378,3355). `tcw_m6362b`'s upper pad: centre x 6355-6367, y 3437-3443,
+  hole x 6354-6366, y 3440-3449 (`textmap.py 6340 3410 6420 3475 3`): `C 6361,3441` (was
+  6385,3440). Its lower pad: centre x 6355-6364, y 3567-3573, hole x 6356-6366, y 3567-3576
+  (`textmap.py 6340 3540 6420 3600 3`): `C 6361,3570` (was 6385,3567); its poly goes east under
+  `lc3_w9947`'s metal (salmon x 6392-6416) and in the open x 6424-6444 (`p.sh row 3570 6336 6452 4`).
+- **The metal `tcw_m6362b`**: x 6355-6370, y 3441-3570. `tools/tl5_tracks.py v 6362 3430 3590`: no
+  metal in both shots only at y 3446-3461 and y 3549-3564 (the two pads' rings) and y 3509-3518 and
+  3534-3542 (the two edges of `rst_c`'s gate row, 8-9 px each: bars, not a break); chip 2 alone is
+  dim at y 3498-3518 where chip 1 is bright (226/158/96 at (6360,3500)). The clean shot has an
+  unbroken pink strip x 6352-6373 from y 3461 to y 3555. Drawn firm: `M 6362,3441 y3570 w=16`. It
+  carries `tcw_o3550` to the middle gate of stretch B's stack, so `tcw_o3240`'s equation is firm.
+- **It is not one metal with `tcw_m6362a`**: no metal in both shots for 77 px, y 3359-3436.
+- **The gate poly's leg lies under the metal x 6320**, not at x 6289 (`tl6` run 2's correction):
+  `p.sh row 3304 6276 6350 3` has bare ground x 6276-6300 and poly x 6313-6333; `row 3380 6296 6346
+  2` salmon x 6314-6328 under the metal; `col 6322 3280 3300 2` pink field y 3286-3297 between the
+  pad (6315,3263) and the row, so the leg is not on that pad. `P 6585,3304 6322,3304 6322,3437
+  6361,3437 w=18`: the same two ends.
+
+### Every pad of the bus metals (R20): all contacts
+
+`tools/textmap.py CX-30 CY-27 CX+30 CY+27 3` at each: a ring, a bright centre in both metal shots
+and a green hole in the clean shot at `rst_c` (6230,2875), (6226,3526) (mid-run), (6232,3870);
+`tcw_m6320` (6316,2790), (6318,3655); `tc1_m7100` (6270,2963) (mid-run), (6272,3180) with no
+metal south of it; `tcw_m6362a` (6357,2833), (6362,3356); `tcw_m6362b` (6361,3441), (6361,3570);
+`tcw_m6362c` (6360,3831), (6362,4266); `lc3_w9947` (6404,2748), (6404,2920), (6402,3136),
+(6404,3397), (6273,4397). One differs: **`tcw_m6320` (6315,3263)** has a ring and a dim centre in
+chip 2, a bright centre in chip 1 ((6316,3269)), the clean hole (x 6312-6324, y 3266-3275) and a
+pit in the stripped shot at (6308,3265); view `r6_a2`. Read as a contact, as drawn. `tools/
+tl5_tracks.py v` down each track: no stretch of 25 px without metal in both shots but the gap on
+x 6362 and the pads' rings.
+
+### `?P 6628,3202:6644,3218`: read again, stays `?P`
+
+`tools/tr1_band.py row 3210 6622 6652`: the band between the poly L and the tie box's centre is
+15.6/16.8/13.9/12.9/16.4 px (metal, metal1, acid, acid1, acid1b), two minima with a stripe between
+in the metal and clean shots (62|86|49, 97|144|36) and none in the stripped ones. Certain entries
+of the same build: the arm's head into the same box from the east (`row 3210 6650 6676`:
+11.9/12.1/10.3/8.7) and the tab into `tcw_m6320`'s tie box (`row 3088 6634 6664`:
+11.4/11.8/11.4/8.2/9.1). A field gap of this build (`col 6650 3166 3211`, pad | field | box) is
+26-27 px with a bright stripe 163/126/112. So the band is 2-5 px wider than an entry and far
+narrower than a gap, without a gap's bright stripe; the thin metal's edge (x 6630) lies in it and
+can account for the stripe. A width cannot prove the join (trap 46). No change; Ambiguity 12.
+
+### y 2500-2690: nothing of this package
+
+`.venv/bin/python tools/undrawn.py 6380 2500 6760 2700`: 2-3 % undrawn. `tools/busl_mdrawn.py v X
+2495 2705` at x 6392, 6406, 6440, 6480, 6600, 6700, 6745: every metal cut is drawn, by
+`trace/tl6.txt:226,268` and `trace/tc1.txt:1213,1221,1222` (the one "UNDRAWN" at x 6400 is the two
+files' common end). View `r6_n1` with all traces: the four lines of R8 and the ground branch (`tc1`
+run 12), the two rails' ends, no gate.
+
 ## Ports
 
 Also in `ports.d/tcw.txt`.
@@ -635,7 +803,8 @@ Also in `ports.d/tcw.txt`.
 | `vss`, `vcc` | metal | x 6507-6557 and x 6687-6737, y 4450 | - | the two rails |
 
 `rst_ck`, `tcw_b`, `tcw_c`, `fld_a_in` and `fld_y_b` leave through `fld`'s geometry (pads west of
-the rail), not through a boundary of this package.
+the rail), not through a boundary of this package. `tcw_b` is driven here (run 6) and its thin metal
+meets `fld`'s at (6472,3880).
 
 ## Ambiguities
 
@@ -688,6 +857,27 @@ the rail), not through a boundary of this package.
     it about 41. The connection is the same.
 12. **The last 10 px of `tcw_o3240`'s poly L** into the tie box of its load (`?P 6628,3202:6644,3218`):
     "Run 5", item 15. If it did not enter, the column (T_C's gate) would be on no net but the L.
+    Read again in run 6 with `tools/tr1_band.py` and controls ("Run 6"): 2-5 px wider than a
+    certain entry, far narrower than a field gap; not provable from these photos.
+13. **The diffusion neck's entry into the box (6593-6623, 3636-3665) from the south** (run 6)
+    decides that the inverter's output is `tcw_b`. Evidence: the ring of a box in the open (line,
+    sliver of diffusion colour, line) and the neck's outlines running on into the frame. If it did
+    not enter, `tcw_b` would be a row tied only to a load's gate, with no driver, and the body an
+    inverter output that goes nowhere. Drawn firm.
+14. **The pull-down's gate column is one poly with `tcw_c`'s row** (run 6): under the rail's east
+    margin the only line across the row is the ground column's edge, seen in all four shots. If the
+    column were a poly of its own it would be a gate on no net. Drawn firm.
+15. **The buried contact (6449-6485, 3816-3850)** (run 6) makes `tcw_m6362c` = `tcw_o3820`: frame,
+    plain centre, the build of the firm box at (6448-6486, 3548-3580); that the arm east of it is
+    diffusion rests on chip 2's blue (87 against 51-53 for poly in the same gap). Without it
+    `tcw_m6362c`, and the last inverter's gate, would have no driver (its poly ends here).
+16. **`tcw_b`'s thin metal over that box**: `?M 6472,3810 y3858` (trap 27: dark for 10 and 12 px
+    with a bright stretch between, in both metal shots). And no contact of the metal on the box:
+    the clean shot's green is a bar at the box's rim, as at two controls, not a hole in the middle.
+    A contact there would make `tcw_b` and `tcw_o3820` one net, an inverter's output shorted to the
+    latch's.
+17. **The load's neck and block are one poly** (run 6), on a single line y 3690-3698 where the
+    channel's edge passes under. If they were two the load's gate would float.
 
 ## Review
 
@@ -898,30 +1088,26 @@ Round 5 (at d57c4fa): no findings that change a connection.
 
 ## Not done
 
-- **The bus metal `tcw_m6362b`** (`?M 6375,3437 y3570 w=20`): the metal is at x 6355-6370 from
-  y 3438 to y 3575 (`px.py row 3480`, `row 3510`, `col 6366`, both metal shots), about 12 px west of
-  where it is drawn. Look at its two pads, (6385,3440) and (6385,3567), for the ring and bright
-  centre (R20), redraw the line on its place and make it firm. It carries `tcw_o3550` to the middle
-  gate of stretch B's stack.
-- **`?P 6628,3202:6644,3218`**: the last 10 px of `tcw_o3240`'s poly L into its load's tie box
-  (Ambiguity 12): wants a read at 8x in the chip-2 stripped shot and a control box of the same
-  build (the tie box (6622-6648, 3076-3099) has the same entry from the east).
-- **y 2500-2690**: not looked at. The supply rail ends at y 2698 and the ground rail is drawn from
-  y 2690. `tc1` run 12 joined the four lines of R8 across x 6400-6750 there; whether any gate
-  stands in it is not known (`.venv/bin/python tools/undrawn.py 6380 2500 6760 2700`).
-- **The bus metals x 6205-6420, y 2700-4420** (R20): their pads were read in 2026-11-16 from
-  profiles; `tl6` run 2's corrections of two of them are applied (`M 6276` ends at y 3187).
-  Each pad of `rst_c` (6232), `tcw_m6320` (6316), `tcw_m6362a` (6360), `lc3_w9947` (6404) wants a
-  ring and bright centre in both metal shots.
-- `tcw_b`'s metal (x 6465) north of y 3990 and its poly east from (6580,3647); the polys of
-  `rst_ck` and `tcw_c` going west along y 4000 and y 4130 (west of this package's region).
-- Re-read items for the 2026-11-16 work: R16, R19, R23, R33 are done for y 2690-3620 (pairs 1 and
-  2 in run 4, pair 3 and stretch B in run 5: every gate read with profiles in four shots, each
-  stack looked at on both sides of the rail and down the rail). Open: R20 for the bus metals
-  (above).
+Nothing is left to draw. Three uncertain items, each a re-read at its own place:
+
+- **`?B 6586,3796:6622,3838`** (run 2's): the tail of the pad (6648,3785) onto the east arm of
+  `tcw_o3820`, the tie of that node's load. `tcw_o3820`'s equation, and with it `fld_a_in`'s and
+  the row `tc1_x1_u`'s, DEPENDS on it (`tools/unsure.py --equations tcw_o3820`). It wants profiles
+  in the four shots and `tools/tr1_band.py` against the firm ties of this column: the boxes
+  (6593-6623, 3636-3665) and (6622-6648, 3076-3099). Take this first.
+- **`?M 6472,3810 y3858`**: `tcw_b`'s thin metal over the box (6449-6485, 3816-3850) (trap 27).
+  The re-read that has made such stretches firm is the trap's last paragraph (`tools/eof_edgepair.py`
+  with its controls). `fld`'s `?M 6466,4000 y3966` is the same metal's next one.
+- **`?P 6628,3202:6644,3218`**: read in runs 5 and 6 and not provable from these photos (Ambiguity
+  12). Left as it is unless a new method turns up.
+- Ambiguity 3 (two drivers on `tc1_x1` if `tc1`'s open join `tc1_x1_u` holds) is `tc1`'s to settle;
+  what this package adds: the driver here is NOT `tcw_o3820`.
+- Re-read items for the 2026-11-16 work: R16, R19, R23, R33 done for y 2690-3620 (runs 4 and 5);
+  R20 done for this package's bus metals and pads (run 6).
 
 Method: `tools/px.py` rows and columns in the four shots at every junction, `tools/textmap.py` for
-contacts; `tools/tcw_cls.py` only for a first look in the open (it misreads under metal).
+contacts, `tools/tr1_band.py` for entries into boxes, `tools/tcw_rg.py` for holes under a thin
+metal; `tools/tcw_cls.py` only for a first look in the open (it misreads under metal).
 
 
 ## Notes from `tc1` (coordinator, from the 2026-11-17 handoffs)

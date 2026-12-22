@@ -1,8 +1,8 @@
 # tcw: the gate column west of the island
-6380,3660:6760,4210    logic   field latch path: latch gated by rst_ck (cross-coupled pair) | fld_a_in = NOT((a AND b) OR q), q = NOT(fld_a_in OR (a AND c)); and the inverter fld_y_b = NOT c
-6380,4210:6760,4450  logic  NOR making tc1_x1 | NOT of the bus metal tcw_m6362c; its output poly runs east into the island's logic
-?6380,2500:6760,2690   logic   north end of the gate column west of the island (not traced)
+6380,3630:6760,4210    logic   field latch path: D latch on tcw_c, open while rst_ck is high | tcw_b = NOT tcw_c (inverter at y 3630-3750); fld_a_in = NOT(rst_c OR (rst_ck AND tcw_b) OR tcw_o3820), tcw_o3820 = NOT(fld_a_in OR (rst_ck AND tcw_c)); and the inverter fld_y_b = NOT tcw_c
+6380,4210:6760,4450  logic  NOR making tc1_x1 | NOT tcw_o3820 (the latch's inverse output, on the bus metal tcw_m6362c); its output poly runs east into the island's logic
+6380,2500:6760,2690   route   north end of the gate column west of the island | the two rails' ends and four lines of R8 crossing from the west (drawn by tc1 and tl6); no gate
 6380,2690:6760,3030    logic   toggle flip-flop, master (cross-coupled, open while lc3_w9947 is high) | tcw_m6362a = NOT((lc3_w9947 AND tcw_m6320) OR tcw_o2993 OR rst_c), tcw_o2993 = NOT((lc3_w9947 AND tcw_o3240) OR tcw_m6362a)
 6380,3030:6760,3230    logic   toggle flip-flop, slave output tcw_m6320 | NOT(tcw_o3240 AND (tcw_o2993 OR lc3_w9947)); changes at each falling edge of lc3_w9947
 6380,3230:6760,3460    logic   toggle flip-flop, slave inverse output tcw_o3240 (= tc1_m7100) | NOT(tcw_m6320 AND tcw_o3550 AND (tcw_m6362a OR lc3_w9947))
-6380,3460:6760,3660    logic   inverter tcw_o3550 = NOT rst_c | the flip-flop's reset
+6380,3460:6760,3630    logic   inverter tcw_o3550 = NOT rst_c | the flip-flop's reset
