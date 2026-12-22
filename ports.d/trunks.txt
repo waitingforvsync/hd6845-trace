@@ -1,5 +1,5 @@
-# Ports of trunks: the ends of the wires runs 2 to 5 (2026-12-19, 2026-12-21, 2026-12-22) re-read. The other wires' ends are not in this file yet
-# (notes/blocks/trunks.md, Not done).
+# Ports of trunks: the ends of the wires runs 2 to 6 (2026-12-19, 2026-12-21, 2026-12-22) re-read. The ends of res_b, lpstb_b and clk are not
+# in this file yet (notes/blocks/trunks.md, Not done).
 # NAME        LAYER  X,Y                DIR  note
 rst_ck        M      13840-13858,18590  in   line S: from inrow's gate 0 (its metal x 13838-13860 from the contact (13850,18537))
 rst_ck        M      6690,8357-8375     out  line S: on by eof's link F into the left-centre strips and the top-left logic
@@ -39,3 +39,13 @@ ck_out        M      2504,16395         out  tap of the left-edge trunk: the inp
 ck_out        M      2504,17081         out  tap of the left-edge trunk: the input pad of mal's cell m11 (contact drawn by mal)
 ck_out        M      2504,17731         out  tap of the left-edge trunk: the input pad of mal's cell m12 (contact drawn by mal)
 ck_out        M      2504,18382         out  tap of the left-edge trunk: the input pad of mal's cell m13 (contact drawn by mal)
+h_eq_r0      M      13382-13400,13470  in   from rdp3's bundle (the R0 comparator's exit; rdp3 draws the metal to y 13480)
+h_eq_r0      M      13382-13400,14700  out  onto bd1's track k7 (bd1 draws it from y 14690)
+h_eq_r1      M      13425-13443,13470  in   from rdp3's bundle (the R1 comparator's exit)
+h_eq_r1      M      13425-13443,14700  out  onto bd1's track k8
+h_eq_r1      M      13472-13484,16580  in   from bd1's track k8 (bd1 draws it to y 16590)
+h_eq_r1      P      10940,17589-17607  out  on west by eof's row y 17592-17612 to the gate of the inverter that makes h_eq_r1_n
+rst_a        P      13471-13489,17150  out  on north by bd1's poly to its pad (13480,17083), toward the gate of rst_a_n's driver
+rst_a        P      10470,16941-16959  out  on east by eof's row to x 10546
+rst_a        M      10219-10231,15905  out  ends on eof's pad (10226,15912) (eof's link G)
+rst_a        P      9770,18072-18090   in   eof's poly west from the pad (9770,18081) (eof's link H): the way rst_a arrives, from lc1's gate 5
