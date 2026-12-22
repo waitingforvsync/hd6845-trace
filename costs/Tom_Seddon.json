@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-22T05:00:29+00:00",
+ "generated": "2026-12-22T05:38:56+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 30570,
+ "responses": 30697,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-22T05:00:01.453000+00:00",
- "total_cost": 4297.05,
- "review_cost": 1567.03,
+ "last": "2026-12-22T05:38:28.893000+00:00",
+ "total_cost": 4311.53,
+ "review_cost": 1572.02,
  "tokens": {
-  "input": 62076,
-  "output": 38547514,
-  "cache_write_5m": 52266993,
-  "cache_write_1h": 67349844,
-  "cache_read": 6207020507
+  "input": 62330,
+  "output": 38658058,
+  "cache_write_5m": 52458170,
+  "cache_write_1h": 67594972,
+  "cache_read": 6228154089
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 4132.74,
-   "responses": 28742
+   "cost": 4147.22,
+   "responses": 28869
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 757.39,
+   "cost": 761.21,
    "review_cost": 14.17,
-   "responses": 6275,
+   "responses": 6299,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 4448,
+    "claude-fable-5-2": 4472,
     "<synthetic>": 4,
     "claude-opus-5-6": 18
    }
@@ -257,6 +257,14 @@
     "claude-fable-5-2": 116
    }
   },
+  "mal": {
+   "cost": 10.59,
+   "review_cost": 4.99,
+   "responses": 102,
+   "models": {
+    "claude-fable-5-2": 102
+   }
+  },
   "bustop": {
    "cost": 10.04,
    "review_cost": 7.83,
@@ -283,6 +291,14 @@
   },
   "clock": {
    "cost": 0.1,
+   "review_cost": 0.0,
+   "responses": 1,
+   "models": {
+    "claude-fable-5-2": 1
+   }
+  },
+  "ral": {
+   "cost": 0.08,
    "review_cost": 0.0,
    "responses": 1,
    "models": {
@@ -333,6 +349,6 @@
   "2026-12-19": 464.77,
   "2026-12-20": 15.96,
   "2026-12-21": 31.0,
-  "2026-12-22": 99.9
+  "2026-12-22": 114.39
  }
 }
