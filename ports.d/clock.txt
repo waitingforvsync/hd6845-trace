@@ -1,5 +1,5 @@
-# Ports of clock. Run 1 (2026-12-22) lists the gate row's (y 18440-19060); the wiring region's, the driver logic's and the
-# output stage's wires that leave the package are not listed yet (notes/blocks/clock.md, Not done).
+# Ports of clock. Runs 1 and 2 (2026-12-22) list the gate row's (y 18440-19060) and the wiring region's; the driver logic's and
+# the output stage's wires that leave the package are not listed yet (notes/blocks/clock.md, Not done).
 # NAME        LAYER  X,Y                DIR  note
 ck_a          M      13070-13090,18711  out  line A's east end; trunks' end contact (13085,18709) and its wire north
 ck_b          M      12985-13010,18757  out  line B's east end; trunks' end contact (13000,18756) and its wire north
@@ -8,3 +8,10 @@ vcc           M      10862,18517-18668  -    the VCC band, west end: bc2's VCC p
 vcc           M      13050,18517-18668  -    the VCC band, east end: busb's band runs on (trace/busb.txt, M 13045,18517:13300,18665)
 eof_w17734    M      11600,18455-18480  in   the bus piece of g5's input, west end: trunks' bus line L6, left piece, from eof's end pad (10895,18468)
 ck_g6         M      12739,18470        out  the bus piece's end pad: eof's contact and poly column north (piece l3h), the horizontal counter's L3
+# run 2 (2026-12-22): the wiring region's
+clk_b         M      14052-14075,18600  in   buffered CLK: inrow's metal from its end contact (14063,18535), which this package's metal continues
+clk           M      13880,19090-19115  in   the CLK pin node's metal from the east (drawn to x 13880; the pin's node wire goes on)
+vcc           D      12690,19183        -    island T1's strip: its contact lies under padring's VCC leg (piece vcce)
+vcc           D      12690,19337        -    island T2's strip, the same
+vcc           D      12435-12495,19960  -    island BI's strip runs on under the VCC band; padring's contact (12461,19985)
+vcc           M      12088-12140,19960  -    the VCC metal of the wiring region meets the band along the bottom

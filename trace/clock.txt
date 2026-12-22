@@ -158,8 +158,12 @@ N M 11650,18467 eof_w17734
 #
 # Six small "island" devices hang on these nets. Each is a transistor from a VCC
 # diffusion to a short stub, with its gate on the net and a metal pad over stub and
-# gate. They are drawn with the gate tied to the stub and marked kind=clamp, i.e. off
-# in normal operation (AMB-006).
+# gate. Run 2 (2026-12-22): the gate is NOT tied to the stub. The pad's one contact lies wholly on
+# the stub (a ring about 35 px across, 8-10 px of plain stub between it and the gate's edge line); over
+# the gate poly neither chip-1 stripped shot has a hole (solid poly, where every contact on poly of this
+# region has one), and the gate's edge on the stub's side is one edge line with no buried-contact box in
+# any shot. The ?B ties and the kind=clamp marks drawn here until then are gone; each stub is a net of its
+# own (ck_isl_*) that reaches nothing but its pad (AMB-006; notes/blocks/clock.md, "Run 2").
 # ====================================================================
 
 M 12088,19156:12140,19960          # VCC: joins the driver logic's top rail to the band along the bottom
@@ -178,52 +182,57 @@ M 12208,18914:12232,19308          # V2: line A
 
 # ---- line B: bar to the driver logic, and on to islands T1 and T2
 C 12181,19252 s=26x26
-P 11992,19238:12195,19266
+P 11992,19223:12195,19264          # the bar: north edge line y 19217-19223, south y 19262 (run 2; drawn y 19238-19266 until then)
 C 12005,19254 s=26x26
 M 11900,19243:12018,19266          # into the driver logic
 P 12190,19243:12452,19264
 P 12428,19198:12452,19264
-?P 12278,19258:12298,19412         # branch down between V3 and V4 (join at its top end not resolved)
-P 12278,19393:12452,19412
-P 12428,19365:12452,19412
-# island T1
-D 12382,19140:12705,19195
+# (the column in the gap between V3 and V4, drawn here as a ?P branch of line B's bar until run 2, is line A's: below)
+# island T1 (gate: line B)
+D 12382,19140:12712,19195
 P 12425,19134:12452,19201
-?B 12417,19146:12431,19189
-C 12402,19167 s=26x30
-M 12380,19132:12456,19202
-A 12425,19136:12456,19199 kind=clamp
-C 12700,19185 s=24x24
-# island T2
-D 12382,19310:12705,19365
+C 12402,19167 s=26x30              # the pad's one contact, on the stub
+M 12380,19132:12456,19202          # pad over stub and gate; no contact on the gate (run 2)
+N D 12400,19150 ck_isl_t1
+C 12690,19183 s=24x24              # ring centre x 12690 in both metal shots (drawn at 12700 until run 2)
+# island T2 (gate: line A, by the column in the gap between V3 and V4: under "line A" below)
+D 12382,19310:12712,19365
 P 12425,19304:12452,19371
-?B 12417,19316:12431,19359
 C 12402,19337 s=26x30
 M 12380,19302:12456,19372
-A 12425,19306:12456,19369 kind=clamp
-C 12700,19337 s=24x24
+N D 12400,19320 ck_isl_t2
+C 12690,19337 s=24x24
 # The two strips' contacts (12700,19185), (12700,19337) lie under the leg x 12656-12937 of the VCC metal east of the VCC pad,
 # drawn in trace/padring.txt (piece vcce, padring run 4), which replaced a ?M here.
 N D 12600,19167 vcc
 N D 12600,19337 vcc
 
-# ---- line A: bar to the driver logic
+# ---- line A: bar to the driver logic, and on east to island T2
 C 12220,19294 s=26x26
 P 12036,19282:12236,19325
 C 12048,19294 s=26x26
 M 11900,19283:12060,19306          # into the driver logic
+# Run 2 (2026-12-22): east of V2's foot pad the bar runs on, 19 px tall (edge lines y 19283-19285 and 19303-19305), through the
+# 18 px gap between V2 and V3 (poly in both chip-2 shots and chip 1's metal shot at x 12241-12250) and under V3 (salmon in the
+# clean shot; V4 has field under it on these rows), and turns south at V3's east edge as a column x 12280-12296 in the 25 px gap
+# between V3 and V4, down to the row y 19393-19412 that runs east to T2's gate. Between the column's top and line B's bar there is
+# field (y 19266-19280: green over red in chip 2's stripped shot, plain in both metal shots). This column was a ?P branch of line
+# B's bar until run 2 ("join at its top end not resolved"): T2's gate is on line A.
+P 12230,19285:12296,19304
+P 12280,19285:12296,19412
+P 12280,19393:12452,19412
+P 12428,19365:12452,19412
 
 # ---- big VCC diffusion under the gate row's lines, with three island devices below it
-D 12385,18600:12790,18850
-C 12400,18603:12770,18627          # nine contacts to the VCC band
+D 12375,18598:12790,18852          # outline x 12372 and 12790, y 18597 and 18853 (run 2); its three necks south to B1-B3 have no edge line across
+C 12391,18623 12436,18623 12480,18623 12523,18623 12566,18623 12612,18623 12654,18623 12699,18623 12741,18623 s=26x26   # nine contacts to the VCC band (rings in both metal shots)
 # island B1, on ck_g4 (V4)
 D 12395,18840:12445,18968
 P 12300,18888:12448,18916
 P 12300,18888:12323,19092
-?B 12400,18910:12440,18922
 C 12420,18945 s=26x26
 M 12385,18885:12447,18975
-A 12390,18884:12450,18914 kind=clamp
+N D 12420,18960 ck_isl_b1
 C 12309,19078 s=26x26
 M 12302,19066:12318,19545          # V4
 P 11992,19066:12323,19090
@@ -235,20 +244,21 @@ C 12005,19532 s=26x26
 M 11900,19521:12018,19544          # into the driver logic
 # island B2, on buffered CLK
 D 12570,18840:12625,18968
-P 12510,18888:12628,18916
-P 12510,18888:12535,19068
-P 12510,19042:12582,19068
-?B 12576,18910:12620,18922
+P 12496,18888:12628,18916
+P 12496,18888:12519,19068          # column x 12496-12518 (edge lines x 12495 and 12519 at y 18980; drawn 14 px east of it until run 2)
+P 12496,19045:12582,19068          # its foot east to the pad under the clk_b metal (edge lines y 19044 and 19067)
 C 12597,18945 s=26x26
 M 12563,18885:12627,18975
-A 12565,18884:12630,18914 kind=clamp
+N D 12597,18960 ck_isl_b2
 C 12569,19057 s=26x26
 # buffered CLK from the input row (continues the stub in trace/inrow.txt)
 M 14052,18522:14075,18875
 M 13663,18852:14075,18875
-M 13663,18852:13688,19065
-M 12556,19040:13688,19065
-M 12557,19045:12583,19502          # V5
+M 13663,18852:13688,19071
+M 12556,19047:13688,19071          # edge lines y 19047 and 19070 in both metal shots (run 2; drawn y 19040-19065 until then); over field, and over
+                                   # another package's diffusion x 13570-13700 without a contact
+M 12557,19047:12583,19502          # V5
+N M 12570,19300 clk_b
 C 12569,19489 s=26x26
 P 12034,19478:12582,19502
 C 12047,19490 s=26x26
@@ -256,14 +266,14 @@ M 11900,19479:12060,19502          # into the driver logic
 # island B3, on the CLK pin node
 D 12745,18840:12800,18968
 P 12742,18888:12870,18916
-P 12845,18888:12870,19118
-?B 12751,18910:12795,18922
+P 12843,18888:12866,19118          # column x 12843-12865 (edge lines x 12842 and 12864 at y 18990)
 C 12772,18945 s=26x26
 M 12738,18885:12802,18975
-A 12740,18884:12805,18914 kind=clamp
+N D 12772,18960 ck_isl_b3
 C 12857,19104 s=26x26
 M 12600,19093:13880,19115          # CLK pin node, from its protection cell
 M 12600,19093:12630,19912          # V6
+N M 12615,19500 clk
 M 12170,19888:12630,19912
 C 12180,19900 s=26x26
 P 12038,19888:12194,19912
@@ -283,10 +293,9 @@ M 11900,19562:12061,19585          # into the driver logic
 P 12250,19562:12274,19722
 P 12250,19698:12497,19722
 D 12435,19640:12495,19960          # stub, channel, then down to the VCC band along the bottom
-?B 12440,19690:12490,19702
 C 12462,19662 s=26x26
 M 12432,19636:12497,19726
-A 12430,19700:12500,19726 kind=clamp
+N D 12462,19650 ck_isl_bi
 # The strip runs on under the VCC band (north edge y 19950) to y 20008 and has its contact at (12461,19985): both in
 # trace/padring.txt (piece vcce, padring run 4), which replaced a ?C and a ?M here.
 N D 12465,19850 vcc
