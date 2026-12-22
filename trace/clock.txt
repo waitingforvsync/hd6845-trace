@@ -325,14 +325,16 @@ M 11668,19066:11900,19089
 M 10765,18926:10813,19815          # VSS (edge lines x 10763 and 10815 at y 18946 to 19700): begins at the corner of the gate row's arm (no metal at x 10735-10835 on y 18880 and 18910;
                                    # metal x 10767-10811 from y 18928 on). Not "down from the core", as this said until run 1.
 M 9940,19760:10470,19805           # VSS bus under the arrays (edge lines y 19758 and 19806 at x 10100 and 10330) ...
-M 10460,19768:10815,19822          # ... 15 px lower east of x 10465 (edge lines y 19768 and 19822 at x 10600 and 10740)
+M 10460,19760:10555,19822          # ... its lower edge steps down 17 px at x ~10465, its upper edge 10 px at x ~10550 (edge lines y 19759 and 19823 at x 10510; review round 6)
+M 10545,19768:10815,19822          # ... (edge lines y 19768 and 19822 at x 10600 and 10740)
 N M 10785,19500 vss
-M 10678,18795:10726,19225          # VCC, from the south edge of the VCC plane (trace/bc2.txt; its tab M 10680,18785:10720,18812): edge lines x 10675 and 10729
-M 10656,19218:10726,19408          # ... wider over the load of ck_t
+M 10678,18795:10729,19190          # VCC, from the south edge of the VCC plane (trace/bc2.txt; its tab M 10680,18785:10720,18812): edge lines x 10675 and 10729
+M 10655,19183:10729,19408          # ... wider from y ~19183, over the load of ck_t (edge lines x 10654 and 10730 on y 19188-19200 and 19228-19240; review round 6)
 N M 10687,19100 vcc
 M 9380,19102:9620,19148            # VCC, second feed from the left (trace/bc2.txt, M 9285,19099:9390,19148, the ring east of the VCC pad)
 M 9576,19102:9620,19300
-M 9580,19245:10120,19300           # ... spread along the top of the left array
+M 9580,19246:9930,19300            # ... spread along the top of the left array: edge lines y 19246 and 19300 at x 9690 ...
+M 9873,19254:10120,19307           # ... its lower edge steps down to y 19307 at x ~9873 and its upper edge to y 19254 at x ~9927 (review rounds 5 and 6)
 N M 9800,19272 vcc
 
 # ---- right array: inverter clk -> ck_t (s3-s5) and inverter ck_t -> ck_n2 (s1-s2)
@@ -357,11 +359,11 @@ P 10355,19212:10378,19790          # s2
 P 10283,19180:10375,19218          # pad joining s1 and s2 under the top bus (join seen in the clean shot)
 C 10292,19186:10312,19204          # ... two contacts to the top bus (a hole in each stripped shot, run 4)
 C 10342,19186:10362,19204
-P 10425,19205:10447,19775          # s3 (the tops of s3-s5 end under the top bus's lower edge, y 19205, with no contact)
-P 10497,19205:10520,19775          # s4
-P 10567,19205:10590,19775          # s5
-P 10425,19752:10725,19775          # s3-s5 joined along the bottom (the band runs on east of the column to a round end at x 10725)
-P 10652,19775:10690,19935          # ... and down to a wide bar under the CLK line (under the VSS bus and the ck_out line without a contact)
+P 10425,19205:10447,19782          # s3 (the tops of s3-s5 end under the top bus's lower edge, y 19205, with no contact)
+P 10497,19205:10520,19782          # s4
+P 10567,19205:10590,19782          # s5
+P 10425,19756:10725,19782          # s3-s5 joined along the bottom (edge lines y 19756 and 19782-19784 at x 10706, the VSS bus's upper edge between them; review round 6; the band runs on east of the column to a round end at x 10725)
+P 10652,19778:10690,19935          # ... and down to a wide bar under the CLK line (under the VSS bus and the ck_out line without a contact)
 P 10650,19892:11000,19935
 C 10985,19901 s=24x20              # contact to the CLK line: the buffer's input is the CLK pin node
 # load of ck_t: W 148, L 35; the gate runs on south of the channel over field to a tie box on a tab of col 6's diffusion
@@ -375,14 +377,15 @@ C 10690,19300:10718,19400          # three contacts to VCC
 # ---- group C: load of ck_n2: W 178, L 36; the gate runs on south of the channel to a tie box against a tail of the ck_n2 diffusion
 D 10085,19242:10210,19420
 P 10130,19222:10165,19467          # gate GC; head y 19222-19238 over field; neck y 19420-19445; foot in the box
-B 10150,19445:10178,19468          # buried contact: gate to ck_n2 (run 4: no field in the 12 px between the box's centre and the tail, in four shots)
+B 10150,19445:10178,19468          # buried contact: gate to ck_n2 (run 4: no field in the 12 px between the box's centre and the tail in the clean shot and chip 2's stripped shot; review round 6)
 D 10152,19447:10198,19468          # foot of the tail, under the box
 D 10178,19410:10198,19468          # tail of the ck_n2 diffusion south of col C2 (green in the clean shot; no edge line across at y 19420)
-M 10075,19240:10120,19440          # col C1, VCC
+M 10075,19254:10120,19440          # col C1, VCC (its top is the spread's upper edge)
 C 10088,19258:10113,19415
 M 10180,19195:10215,19400          # col C2, ck_n2
 C 10183,19265:10208,19390
-M 9990,19195:10215,19228           # strap along the top to the pad at its left end
+M 9990,19203:10215,19231           # strap along the top (edge lines y 19202 and 19232 at x 10080) to the pad at its left end
+M 9965,19193:10020,19232           # ... the pad (review round 5)
 N M 10100,19211 ck_n2
 
 # ---- load of ck_ga (run 4; "not yet traced" until then): W 130, L 36, gate tied to ck_ga by a box at the gate's head
@@ -396,13 +399,13 @@ M 10100,19515:10152,19658          # ... to a pad over the VCC side
 C 10116,19540:10140,19640          # three contacts (10128,19552), (10125,19590), (10128,19628)
 
 # ---- group B: pull-downs gated by ck_n2
-D 9805,19390:10048,19735
-C 9993,19200:10017,19222           # pad: ck_n2 down to poly
-P 9980,19190:10010,19375
-P 9850,19325:10012,19372           # band joining the three fingers, under the ck_ga metal (seen in the clean shot); 14 px of field between its west end and group A's gate end
-P 9850,19355:9870,19750            # F1: ck_out to VSS
-P 9920,19355:9940,19765            # F2: ck_out to VSS
-P 9989,19355:10012,19765           # F3: ck_ga to VSS
+D 9805,19372:10048,19760           # edge lines cross F3 at y 19368-19374 and 19758-19764; tan in the clean shot to y 19760 under col B3 (review round 5; drawn 19390-19735 until then)
+C 9980,19203:10001,19222           # pad: ck_n2 down to poly (the hole is x 9980-10001: review round 5)
+P 9975,19190:10013,19350           # edge lines x ~9975 and ~10013 where it passes under the VCC spread
+P 9850,19325:10012,19356           # band joining the three fingers, under the ck_ga metal (seen in the clean shot); 14 px of field between its west end and group A's gate end
+P 9850,19355:9870,19779            # F1: ck_out to VSS (the three feet end at y 19778-19780, over field)
+P 9920,19355:9940,19779            # F2: ck_out to VSS
+P 9989,19355:10012,19779           # F3: ck_ga to VSS
 M 9805,19385:9840,19725            # col B1, VSS
 C 9808,19410:9837,19715
 M 9805,19385:9980,19410            # ... strap to col B3
@@ -444,12 +447,12 @@ M 9380,19240:9542,19262            # ... and away to the left: trace/trunks.txt 
 
 # ---- ck_out, downward branch: right along the bottom, up past the driver logic's
 # left edge, under the VSS branch in poly, and on up into the core
-M 9848,19785:9870,19865
-M 9848,19848:10866,19865
-M 10843,19408:10866,19865          # edge lines x 10843 and 10866
-C 10852,19422 s=26x26
+M 9848,19785:9870,19872
+M 9848,19851:10866,19872           # edge lines y 19851 and 19873 at x 10210 (review round 6)
+M 10843,19408:10866,19872          # edge lines x 10843 and 10866
+C 10855,19422 s=22x26
 P 10840,19278:10866,19440          # under the VSS branch y 19335-19385 (no contact there)
-C 10852,19292 s=26x26
+C 10855,19292 s=22x26
 M 10843,19270:10866,19312          # the pad of the upper contact: trace/trunks.txt goes on north from y 19310
 
 # ====================================================================
