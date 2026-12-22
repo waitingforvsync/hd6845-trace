@@ -328,7 +328,7 @@ neck at 8x in all four shots (`sc-acids.png`, `sc-metals.png`; Logic, device S):
 
 Round 1 (at bae98968): no findings that change a connection.
 
-### Round 2: full review, 2026-12-22 21:20 +0000 (run 2: alignment squares, corner marks, the die marking's letters)
+### Round 2: full review, 2026-12-22 20:39 +0000 (run 2: alignment squares, corner marks, the die marking's letters)
 
 One fresh reviewer agent (Fable 5.2), 33 images in `cache/scratch/teststr/review-2/`, at commit b508c033, a batch of
 three pieces. Told to suspect: in the squares every layer class (made from colour), the thin poly band round the
