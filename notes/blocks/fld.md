@@ -502,3 +502,28 @@ NOT(rst_c | (rst_ck & tcw_b) | tcw_o3820)`, `CONNECTIONS DIFFER (3 differences)`
 `tools/t.sh fld sameconn.py b23bcc7c` (without `tcw`'s row): `connections identical`.
 
 Round 1 (at b23bcc7c): one finding that changes a connection, fixed.
+
+**Round 2: fix check, 2026-12-22**, one fresh reviewer, of round 1's fixes (the strip and its transistor, the tie
+box, the column's west part, `tcw_c`'s port, the `?M` at x 6663, `tcw_b`'s thin metal north to y 3880) at commit
+f6aa7951; images `cache/scratch/fld/review-2/` (7). Told to look hardest at the strip's join to the VSS land
+through the gap, its run into the tie box, the `rst_c` row as a gate across the whole strip, and any contact on
+the thin metal between y 3880 and y 4000. It read each at 4x or more in the metal shots, the clean shot and the
+stripped shots, with profiles, and ran `sameconn.py b23bcc7c` in both forms (the one intended transistor and
+equation, nothing else). All six hold: on y 3886-3894 the strip has no east edge line in either metal shot (the
+metal's own 5 px against 12 px on y 3932-3946) and the clean shot's tan reaches x 6506; the row is
+channel-bright across x 6462-6486; tan with no pink between the gate and the box; no pad or hole on the thin
+metal (the box is solid in both stripped shots, against the end pad's hole).
+
+Findings, all geometry only:
+
+1. `M 6462,4045 y3998` lay 9 px west of the metal's body (x 6465-6477 at y 4004-4026) and `?M 6466` 5 px.
+   Confirmed (`f7_pad.png`); redrawn `M 6455,4045 x6471 y3998`, `?M 6471,4000 y3966`, `M 6471,3968 y3880`.
+2. `tcw`'s `rst_c` row ends at about x 6504, not x 6495, and lies about 4 px south of where it is drawn:
+   `trace/tcw.txt`'s, not changed (it crosses the whole strip either way); in the handoff.
+3. At x 6663 the metal's body lies about 5 px east over the box and is bright on y 5466-5484, the dark being two
+   bars (y 5450-5464, y 5486-5498): the `?M` is cautious. Kept `?M` (trap 27's rule for a first tracing).
+
+`.venv/bin/python tools/sameconn.py f6aa7951`: `connections identical`. `tools/t.sh fld sameconn.py f6aa7951`:
+`connections identical`.
+
+Round 2 (at f6aa7951): no findings that change a connection.

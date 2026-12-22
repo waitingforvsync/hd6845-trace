@@ -242,10 +242,10 @@ M 6403,4005 y3786 w=12
 N M 6403,3900 rst_ck
 P 6438,4028:6475,4062                 # pad (6455,4045): metal from the north (x 6465, not followed)
 C 6455,4045
-M 6462,4045 y3998 w=12                 # the thin metal tcw_b, north from the pad ...
-?M 6466,4000 y3966 w=12                # ... dark in both metal shots for y 3970-3997 (over the tie box's south wall and gate
+M 6455,4045 x6471 y3998 w=12           # the thin metal tcw_b, from the pad's contact north along x 6465-6477 (round 2: 9 px east of run 1's stub) ...
+?M 6471,4000 y3966 w=12                # ... dark in both metal shots for y 3970-3997 (over the tie box's south wall and gate
                                       # 1's row: trap 27) ...
-M 6470,3968 y3880 w=12                 # ... and on north over the tie box, the strip and tcw's rst_c row, no contact (the
+M 6471,3968 y3880 w=12                 # ... and on north over the tie box, the strip and tcw's rst_c row, no contact (the
                                       # dark blotch at y 3890-3898 is chip 2's only; the clean shot is plain tan); tcw's from y 3880
 P 6470,4031:6568,4052                 # gate 2
 N P 6520,4041 tcw_b
