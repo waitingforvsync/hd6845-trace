@@ -197,7 +197,9 @@ M 13645,16822 x13674 y16600 w=20    # on north by bd1 (bd1.txt, M 13672,16178 y1
 # tap. North of y 17100 bd2 draws the same metal (bd2.txt, M x 16170) with its tap (16166,17037). The vertical
 # x 16817 passes over the poly row y 18002-18022 (regs' pad (16773,18012), cdp4's row east of it) with no contact.
 # trunks run 8 (2026-12-22, R4): y 16400-17100 re-read at 2.4-3.2x: this file's drawing lies on bd2's metal; one
-# tap, bd2's (16166,17037); twelve poly rows pass under it with no contact (notes/blocks/trunks.md, "Run 8", piece ebn).
+# tap, bd2's (16166,17037); thirteen poly rows pass under the metal between y 16160 and y 17000 with no contact, nine
+# of them south of y 16400 (notes/blocks/trunks.md, "Run 8", piece ebn; "twelve" until review round 7, which added
+# bd2's row y 16722-16740 to the pad (16205,16730)).
 P 16663,18105:16705,18140
 C 16690,18118 s=24x16
 M 16677,18118 x16817 y17691 x16170 y16400 w=16   # on up by bd2 from y 17100. Really 18 wide, y 18112-18130;

@@ -45,7 +45,7 @@ the pad-side traces end into the core, and one island device on `ck_out`. It has
     metal lies on `rcs_e4`'s poly for 217 px and `lpstb_b`'s leg crosses it, with no contact. Three metals moved 3-5 px
     onto their bodies and `clk`'s wide poly widened from 34 to 40 px (geometry only). Section "Run 7".
   - run 8 (round 7): this file's second drawings north of y 17100, each on `bd2`'s metal with `bd2`'s contacts and no
-    other: `e_b` to y 16400 (one tap, (16166,17037); twelve poly rows under it with no contact), `rw_d` to y 16200
+    other: `e_b` to y 16400 (one tap, (16166,17037); thirteen poly rows under the metal with no contact), `rw_d` to y 16200
     (taps (16296,16690), (16298,16302)), `rs_d` to its top pad (16343,16603), `cs_d` to its top pad (16386,16171)
     (taps (16384,16821), (16386,16430)); `ck_a`'s rail x 13025 from the jog (y 16952) to its top contact
     (13021,12939): one metal through the eight pads of `mra`'s rows r11-r18, no other tap; and the file's eight
@@ -1589,12 +1589,15 @@ hole test at every contact and crossing (`tools/trunks_holes.py`), and views.
   207-221/122-129); the metal's two edge lines are at x 16155-16158 and 16176-16182 on both rows in both chips,
   and the clean shot is cream (218-224/167-177) across the track. `trunks_holes.py 16170,16388`: clean shot 47
   against a median of 60, no hole (the tap: -6 against 24, chip 1's fringed shot -40).
-- **Twelve rows pass under it with no contact** (views `r8_ctl_n.png`, `r8_ctl_s.png`: both halves at 2.4x, chip
-  2's metal shot and the clean shot, every package's trace outlined): y 16171, 16302, 16345, 16388, 16431, 16561,
-  16603, 16690, 16819, 16864, 16912, 16992. At each the metal keeps its width with two bars and a bead; the clean
+- **Thirteen rows pass under the metal between y 16160 and y 17000 with no contact**, nine of them south of
+  y 16400, where this file draws it (views `r8_ctl_n.png`, `r8_ctl_s.png`: both halves at 2.4x, chip 2's metal
+  shot and the clean shot, every package's trace outlined): y 16171, 16302, 16345, 16388, 16431, 16561, 16603,
+  16690, 16733, 16819, 16864, 16912, 16992. ("Twelve" until review round 7: the list had skipped `bd2`'s row
+  y 16722-16740 to the pad (16205,16730); `trunks_holes.py 16170,16733 --r 8`: 49 against 60.) At each the metal keeps its width with two bars and a bead; the clean
   shot has solid poly (`trunks_holes.py ... --r 8`: 37-48 against medians of 54-60 at eleven; 26 at y 16431, where
   the window's lowest point is the metal's east edge, x 16178, and the centre is cream, 222-229/169-175:
-  `px.py row 16431 16160 16184 3 acid1b,metal`).
+  `px.py row 16431 16160 16184 3 acid1b,metal`; the hole test was run at twelve of the thirteen before the review and
+  at y 16733 after it).
 - Flanks: `busl_mdrawn.py v 16152 16100 17120`, `v 16188`: no metal.
 
 ### Piece `ctln`: `rw_d`, `rs_d`, `cs_d` north of y 17100
@@ -1646,7 +1649,8 @@ This is the first half of R53 for this line ("a contact to a poly going left at 
 - **Between the taps** the test has eight stretches of 17-23 px, each 146 px north of a tap: `mra`'s dog-leg poly
   row (`P 12760,9903:13010,9923` and the stepped polygon after it, in the cell) passing under the rail, its two
   diagonal edges (mosaics `r8_ckar_m146_metal.png`, `_acid1b.png`, 2.2x: no pad, cream poly with no hole, the
-  metal keeps its width). Nothing else of 14 px or more.
+  metal keeps its width). Nothing else of 14 px or more. A second poly row of `mra` passes under the rail about
+  75 px north of each tap (its two edge bars are under 14 px; no pad, no hole: review round 7).
 - **No arm** (mosaics `r8_ckar_rows_metal.png`, `_acid1b.png`: the rectangle (12972,12916) 112 x 482 at the eight
   rows, 1.45x; views `r8_ckar_gap.png`, 3x, for y 14805-14910, which the row panels leave out, and
   `r8_ckar_foot.png`, 2.6x, for y 16785-16975): `busl_mdrawn.py v X 12900 16975` at x 12996, 13004: none; at
@@ -1979,6 +1983,55 @@ Round 5 (at de5d34e9): no findings that change a connection.
   also those of the commit before the run: both commands with `26b746d9` end `connections identical`.
 
 Round 6 (at bb93087a): no findings that change a connection.
+
+**Round 7: full review of run 8's batch** (2026-12-22 04:57 +0000; a fresh reviewer agent on Claude Fable 5.2, 29 image files in
+`cache/scratch/trunks/review-7/`, 34 images by its report; the commit reviewed is 4bb907e1). Four re-read pieces: `ebn`,
+`ctln`, `ckar`, `r11`; no shape had been changed in the run.
+
+- **Told to suspect**: `ebn`: the crossing (16170,16388), where chip 2's metal shot is dim for about 30 px (a
+  contact, or two metals end to end); any other crossing that is a tap. `ctln`: each tap pad, one metal through
+  or two; `rs_d`'s north end and what lies north of it; anything joining two of the tracks. `ckar`: the 56-58 px
+  without bright metal on the rail's centre line at each tap and the 24-29 px south of each pad's centre on
+  x 13018; the dog-leg crossings; the top end; the blemish on chip 1 at (13020,14160); the long stretches between
+  the taps, seen at 1.45x only, row against row; y 14829-14890. `r11`: whether the line x 10441 reaches the pad
+  (10439,17238) or passes it; the stem at (10358,18470).
+- **Checked** (its report; 2-4x in three or four shots unless noted): `ebn`: (16170,16388) is a crossing (chip 2
+  dim, chip 1 bright 206-242, both edge lines continuous, solid poly in all three stripped shots against the
+  holes of the pad (16211,16388); 4x, four shots); every crossing solid in both chip-1 stripped shots; the tap
+  (16166,17037) one metal through, rings 17-18 px, 14 px of open field between its pad and the metal x 16200;
+  flanks at x 16146, 16152, 16186, 16192: no metal. `ctln` (2.9x, three shots): `rw_d` through both pads;
+  `rs_d` ends on (16343,16603), no metal in either chip at y 16348-16599; `cs_d` ends on (16386,16171), nothing
+  north, and runs through its two taps; six taps with holes (clean shot -22 to -40, chip 1's fringed shot -39 to
+  -52), nine crossings solid; ten flank columns between and beside the tracks without metal; nothing joins two
+  tracks. `ckar`: the eight taps one picture in four shots; the dark stretch south of each centre 25-30 px on
+  x 13018 (the pad's ring, the poly's edge and the strip's edge), with the rail's east edge line unbroken
+  through it; the dog-leg crossings and a second poly row of `mra` about 75 px north of each tap: pass-overs, no
+  hole; the long stretches at 2x in three shots: no arm, pad or break (the rail's west half is dark for about
+  162 px in every row over `mra`'s strip: an edge beneath, the same in all eight); the top joined to
+  (13021,12939) (4x); the pad at x 13072 separated by bare ground; the blemish at (13020,14160) on chip 1 only,
+  and a crescent at (13030,14685) and a green band at (13020,15908) in the clean shot only; foot and jog
+  continuous. `r11`: the line x 10441 ends on (10439,17238) (ring 18 px, in line with the pad's centre, open poly
+  north of it, 166-179/119-126/52-59); (10358,18470) is a T (rings 16 px west, 10 px east, 17 px south). The
+  extraction: 0 errors.
+- **Finding**: one, changing no connection (a count in a comment and in the notes). Thirteen poly rows pass
+  under `e_b` between y 16140 and y 17100, not twelve: the one left out is `bd2`'s row `P 16128,16722:16192,16740`
+  to the pad (16205,16730), at (16170,16733). A pass-over (its measurements: bars at y 16718-16726 and
+  16741-16750; clean shot 49 against a median of 59; chip 1's fringed shot solid across the track,
+  199-224/152-166; both metal shots bright, no pad). Confirmed (`tools/trunks_holes.py 16170,16733 --r 8`: 49
+  against 60; `tools/px.py row 16733 16146 16200 3 metal,metal1,acid1b,acid1`: cream 214-224/158-174 across the
+  track, the metal's edge lines at x 16155-16158 and 16179-16182, chip 1 bright 176-196). The row is in the
+  views `r8_ctl_s.png` and in the two-chip test's bars; the tracer's list skipped it. Corrected in the trace's
+  comment, in Status and in "Run 8"; the second row of `mra` under the rail, which the claim had not named, is
+  added to "Run 8" too.
+- **Not checked, or resting on less** (its words): whether a break of 10-13 px could hide inside the dark stretch
+  south of each of `ck_a`'s pads: the photos do not resolve it, and it is excluded only by the unbroken edge line
+  and by the spacing of about 20 px that two metals keep elsewhere; `ck_a`'s long stretches above 2x; the other
+  packages' poly and diffusion beyond these metals.
+- The connections are the same before and after the fix: `tools/t.sh trunks sameconn.py 4bb907e1` ends
+  `connections identical`, and `.venv/bin/python tools/sameconn.py 4bb907e1` ends `connections identical`. They are
+  also those of the commit before the run: both commands with `801f884f` end `connections identical`.
+
+Round 7 (at 4bb907e1): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
