@@ -117,8 +117,10 @@ P 15972,3712:16133,3724                        # bottom band (12 px)
 N P 16050,3416 teststr_sq12_poly
 D 16008,3440:16098,3530                        # square 1: a diffusion square in the upper opening, 13 px of field all round
 N D 16050,3485 teststr_sq1_dif
-M 15998,3594:16100,3696                        # square 2: a metal square in the lower opening, field round it.
-N M 16050,3645 teststr_sq2_m                   # What it stands on is not seen (notes, Ambiguity 3): no contact drawn.
+M 15998,3594:16100,3696                        # square 2: a metal square in the lower opening.
+N M 16050,3645 teststr_sq2_m                   # It lies in a window bigger than itself (the floor under it is mottled all over
+                                               # in both stripped shots); no poly or active area is seen there, so there is
+                                               # nothing to draw a contact on (notes, Ambiguity 3).
 # ---- square 3: an active area whose middle is a window of another layer (thick double frame, floor not classed):
 # drawn as the ring of diffusion that is seen, out to the middle of the frame
 D 16168,3404:16332,3428
@@ -126,13 +128,13 @@ D 16168,3545:16332,3569
 D 16168,3404:16189,3569
 D 16304,3404:16332,3569
 N D 16250,3416 teststr_sq3_dif
-# ---- square 4: an active area (outline A), a second outline B 14 px inside it, a thick double frame, a blue-grey
-# floor. Drawn: the ring of diffusion between A and B; B and what lies inside it are not classed (notes, Ambiguity 4)
-D 16360,3400:16533,3415
-D 16360,3560:16533,3573
-D 16360,3400:16374,3573
-D 16518,3400:16533,3573
-N D 16440,3407 teststr_sq4_dif
+# ---- square 4: an outline A, a second outline B 14 px inside it, a thick double frame, a blue-grey floor.
+# Drawn: the ring between A and B as diffusion, UNCERTAIN: chip 1's two shots read it as active area (green at its
+# corners in the clean shot), chip 2's stripped shot as field on its north and south sides, where the band inside B
+# reads as diffusion (review round 2). The active area begins at A or at B; B and what lies inside it are not drawn
+# (notes, Ambiguity 4). One closed path, 14 px wide, its two ends meeting on the north side.
+?D 16440,3407 x16526 y3566 x16367 y3407 x16440 w=14
+N D 16500,3407 teststr_sq4_dif
 # ---- square 5: a metal frame on field; its inner rim lies in a window 16580-16709 x 3421-3549 (not drawn)
 M 16550,3397:16730,3438
 M 16550,3537:16730,3578
