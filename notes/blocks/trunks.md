@@ -5,7 +5,7 @@ metal-shot pixels. "L" = left, "R" = right, "U" = up (smaller y), "D" = down.
 
 ## Status
 
-As of 2026-12-22 03:20 +0000 (run 6; Claude Fable 5.2; runs 2 to 5 were 2026-12-19, 2026-12-21 and 2026-12-22). `trace/trunks.txt` is wiring,
+As of 2026-12-22 03:30 +0000 (run 6; Claude Fable 5.2; runs 2 to 5 were 2026-12-19, 2026-12-21 and 2026-12-22). `trace/trunks.txt` is wiring,
 drawn on 2026-11-15/16 mostly from 1x views: the routes of `ck_out`, `ck_a`, `ck_b`, `rst_ck` (line S), `rst_a_n`
 (line X), `e_b`, `rw_d`, `rs_d`, `cs_d`, `res_b`, `lpstb_b`, `clk`, `h_eq_r0`, `h_eq_r1`, `rst_lat` and `rst_a` from where
 the pad-side traces end into the core, and one island device on `ck_out`. It has no uncertain item.
@@ -35,7 +35,8 @@ the pad-side traces end into the core, and one island device on `ck_out`. It has
     `h_eq_r1` from k8 (13478,16580) by its three contacts to (10940,17598), where `eof`'s row carries it on; `rst_a`
     whole in this file, from `bd1`'s column (13480,17150) by eight contacts to its three ends (the pad (9770,18081),
     `eof`'s row at (10470,16950), `eof`'s pad (10226,15912)). No tap on any; `eof_w16560`'s metal, which lies on
-    `rst_a`'s poly twice, stops short of its pads. No geometry changed. Section "Run 6".
+    `rst_a`'s poly twice, stops short of its pads. Two shapes of `rst_a` moved 4-5 px onto their features (geometry
+    only). Section "Run 6".
 - Re-read earlier by others (section "Re-read R4: state"): `rst_lat`'s line to (11288,17517) (`eof` run 72), the rail
   x 13715 (`bd1` run 4, `eof` run 86), line S north of y 8995 (`eof` run 2, `busl` run 15), the bus piece
   y 18455-18480 (`eof` runs 73-74).
@@ -492,13 +493,12 @@ but for the two columns read in run 2):
 (2500,7910) `ck_out` is `tla`'s (`M 2512,7912 x2370 y5836` and on), not read here.
 
 Geometry known and left (5-7 px across the line, the drawn line still on its poly): the diagonals of `h_eq_r1`
-(`P 11250,17476 ...`: poly on x + y = 28545, drawn 28538), `rst_lat` (28607-28612, drawn 28620) and `rst_a`
-(31152, drawn 31142); the stub east of the pad (6798,17990) ends at x 6876, drawn to 6870. `e_b`'s first metal is
+(`P 11250,17476 ...`: poly on x + y = 28545, drawn 28538) and `rst_lat` (28607-28612, drawn 28620); the stub east of the pad (6798,17990) ends at x 6876, drawn to 6870. `e_b`'s first metal is
 drawn 16 wide where it is 18 (y 18112-18130), to clear `inrow`'s VCC band as drawn. `ck_out`'s poly row under the
 VCC pad's bus (`P 9350,18937 x8552 w=34`) is drawn 34 tall where its edge lines are 44-46 apart (y 18912 and
 18956-18958), and its first metal `M 9390,19251` has its body at y 19250-19261 (drawn on the centre line of
-`clock`'s piece of the same metal, 19251). `rst_a`'s pad (10262,17950) has its box about 5 px east of the drawing,
-and `h_eq_r1`'s leg `x11851` its body at x 11848-11859 (drawn 11845-11857).
+`clock`'s piece of the same metal, 19251). `h_eq_r1`'s leg `x11851` has its body at x 11848-11859 (drawn
+11845-11857).
 
 ## `res_b` and `lpstb_b` to their ends (coordinating session, 2026-11-16)
 
@@ -1280,8 +1280,9 @@ w=40`, `C 10355,18555`, `M 10356,18568 y18473` (the ring: run 2). **As drawn, no
 ## Run 6 (2026-12-22; Claude Fable 5.2): R4 for the match lines, `h_eq_r1` to the bottom-centre logic, and `rst_a`
 
 One batch of four re-read pieces in x 9740-13500, y 15890-18110 and x 13380-13450, y 13460-14710; no new wire and
-no transistor, and no geometry changed (the trace file gained comments only). Nothing read differs from the
-drawing. Views are in `cache/scratch/trunks/` (`r6_*.png`, not in git); every measurement names its command. The
+no transistor. Nothing read differs in its connections from the drawing; after the review two shapes of `rst_a`
+were moved 4-5 px onto their features (its poly diagonal east of the pad (12805,17815) and the pad (10267,17950);
+`tools/sameconn.py`, both ways: identical; Review, round 5). Views are in `cache/scratch/trunks/` (`r6_*.png`, not in git); every measurement names its command. The
 method is run 5's: `tools/trunks_bars.py` (each bar under a metal matched to a drawn row), `tools/tl5_tracks.py`
 (the two-chip metal test and the clean shot's holes), `tools/trunks_width.py --all` (arms), `tools/busl_mdrawn.py`
 on both flanks (undrawn metal), `tools/trunks_holes.py` (the contacts), `tools/eof_tee.py` and `tl5_tracks.py rows`
@@ -1317,7 +1318,11 @@ drawn to y 13480) to `bd1`'s tracks k7 and k8 (`bd1.txt`, from y 14690). **As dr
   there (its comment on k8) is this crossing. The diagonal's body is on x + y = 30255-30263 from y 16780 to 16910
   in both chips (drawn 30258). The clean shot has interference colours here (`tl5_tracks.py v 13478`: "green" for
   114 px), so the metal shots carry it. Its foot lies over `bd1`'s row y 16896-16914 (`P 13435,16905 x13170 ...`):
-  solid poly in all three stripped shots at (13354,16905) (`px.py pt`), the metal no wider.
+  solid poly in all three stripped shots at (13354,16905) (`px.py pt`), the metal no wider. The diagonal also
+  crosses `bd1`'s row y 16853-16871 (`bd1.txt:73`, west from the pad (13480,16864)) at x 13397 (found by review
+  round 5; this text had only the foot row): `px.py col 13397 16840 16884 4 metal,metal1,acid1b` has the row's two
+  edge bars with metal between in both chips and solid poly in the clean shot (123-149/48-72/27-51); no hole
+  (`trunks_holes.py 13398,16860`: the minima lie at the window's corners), the metal no wider.
 - **The metal x 13343-13352, y 16905-17660**: `trunks_bars.py v 13350 16900 17670` matches every bar to a drawn poly
   row (thirteen rows of `bd1`, `wrs` and `regs`, y 16896 to 17615) or to the end pad's ring; no WIDE; no metal on
   the flanks x 13337 and 13363. The six pads at x 13385 (y 17120 to 17555) are the other lines' and stand 13 px or
@@ -1342,7 +1347,7 @@ drawn to y 13480) to `bd1`'s tracks k7 and k8 (`bd1.txt`, from y 14690). **As dr
 
 ### Piece `rae`: `rst_a` from `bd1`'s column to the pad (11245,17650) (x 11200-13500, y 17130-17850)
 
-`P 13480,17150 13480,17662 13328,17815 12805,17815`, `C 12805,17815`, `M 12818,17822 x11682 y17650 x11232`,
+`P 13480,17150 13480,17670 13335,17815 12805,17815`, `C 12805,17815`, `M 12818,17822 x11682 y17650 x11232`,
 `C 11245,17650`. **As drawn, no tap.**
 
 - **The poly column x 13471-13489** (view `r6_rae_col.png`, 2.3x, three shots): on from `bd1`'s `P 13480,17083
@@ -1350,7 +1355,9 @@ drawn to y 13480) to `bd1`'s tracks k7 and k8 (`bd1.txt`, from y 14690). **As dr
   metals' width unchanged; `tl5_tracks.py rows col 17140 17665 5 13458 13469 13480 13491 13502`: one column, no
   step; `eof_tee.py v 13471 13489 17160 17655`: none. The six pads at x 13440 are the bus metals' end pads, 15 px
   west of it with field between.
-- **The diagonal and the row y 17806-17824** (view `r6_rae_row.png`, 1.7x, three shots; `tl5_tracks.py rows row
+- **The diagonal and the row y 17806-17824** (the diagonal now drawn on x + y = 31150, `P 13480,17150 13480,17670
+  13335,17815 12805,17815`: it was on 31142, and the poly is on 31150-31152, beside `regs`' metal of `rd_b7` and not
+  under it: review round 5; view `r6_fix_diag.png`, 3x, both stripped shots) (view `r6_rae_row.png`, 1.7x, three shots; `tl5_tracks.py rows row
   12790 13345 6 17793 17804 17815 17826 17837`): one poly to the pad (12805,17815), under the same rail and trunks
   as `h_eq_r1`'s hop, no step, no pad; `eof_tee.py h 17806 17824 12830 13320`: none.
 - **The metal** (`trunks_bars.py h 17822 11695 12800`, `v 11682 17660 17812`, `h 17650 11262 11672`): bars only at
@@ -1365,7 +1372,7 @@ drawn to y 13480) to `bd1`'s tracks k7 and k8 (`bd1.txt`, from y 14690). **As dr
 
 ### Piece `raw`: `rst_a` from the pad (11245,17650) to its three ends (x 9740-11260, y 15890-18110)
 
-`P 11250,17647 11160,17647 10858,17950 10262,17950`, `C 10262,17950`, `M 10266,17938 10266,18058 10240,18083
+`P 11250,17647 11160,17647 10858,17950 10262,17950`, `C 10267,17950` (at 10262 until review round 5), `M 10266,17938 10266,18058 10240,18083
 9762,18083`, `C 10075,18080`, `C 9770,18081`, `P 10075,18080 10075,17772 10262,17772`, `C 10262,17770`,
 `M 10268,17782 10268,17428 10312,17428 10312,16940`, `C 10310,16950`, `P 10470,16950 10225,16950 10225,16820`,
 `C 10225,16820`, `M 10225,16830 10225,15905`. **As drawn: six contacts, no other tap.**
@@ -1386,7 +1393,8 @@ drawn to y 13480) to `bd1`'s tracks k7 and k8 (`bd1.txt`, from y 14690). **As dr
   poly column x 10066-10084 runs from the pad (10075,18080) north between the two field boxes and east along
   y 17772 to the pad (10262,17770) (`tl5_tracks.py rows col 17770 18085 5 ...`, `rows row 10060 10265 5 ...`; no
   tee). The pad (10262,17950) stands clear of `bd1_n2`'s poly column west of it (`eof.txt`, `P ... 10224,17905
-  10224,17992 w=16`), field between (clean shot and chip 2's stripped shot at 4x); its box is about 5 px east of the drawing (geometry, left).
+  10224,17992 w=16`), field between (clean shot and chip 2's stripped shot at 4x); its box and contact were drawn 5 px west of the pad and are moved
+  (`P 10250,17933:10286,17967`, `C 10267,17950`; review round 5).
 - **`eof_w16560`'s metal lies on this net's poly twice and is not on it** (`eof` run 62; read again):
   along y 17777 from x 10070 to its corner (10226,17777), where `px.py row 17776 10196 10300 4 metal,metal1` has
   metal to x 10232, an edge line, open poly at x 10240-10248 (chip 2 132-166/64-124/31-52, chip 1
@@ -1620,6 +1628,52 @@ what it reviewed.
   also those of the commit before the run: both commands with `b9b92457` end `connections identical`.
 
 Round 4 (at e8f0115c): no findings that change a connection.
+
+**Round 5: full review of run 6's batch** (2026-12-22 03:26 +0000; a fresh reviewer agent on Claude Fable 5.2, 40 images in
+`cache/scratch/trunks/review-5/`; the commit reviewed is de5d34e9). Four wiring pieces, re-reads: `h01`, `h1`, `rae`,
+`raw`; no geometry had changed before the round.
+
+- **Told to suspect**: `raw`: the three "not joined" claims (`eof_w16560`'s corner (10226,17777) against the pad
+  (10262,17770); the pad (10225,16820) against that metal's start; the ground north of the pad (10310,16950)); the
+  pad (10262,17950) beside another net's poly column; the two metals end to end on the track x 10266/10268; the
+  short diagonal; the pad (10075,18080) all round; the poly diagonal under ten metals. `rae`: the column x 13480
+  under twelve metals and the pads west of it; its turn into the diagonal; the row y 17815 at x 13180-13320; the Z
+  bend among three; the pad (12805,17815). `h1`: the crossing y 16592-16616 that `bd1` called a break; the
+  diagonal's foot over `bd1`'s row; the hop y 17647 under the clock trunks (a contact to a trunk, a step of track);
+  the corner at x 11851; the pad (11240,17475) beside another pad. `h01`: the long stretches read at 2x; the row
+  y 13884-13902 where two drawings meet; chip 1's blot.
+- **Checked** (its report; 3.2-5.4x in three or four shots unless noted): `raw`: the three "not joined" claims
+  (12 px of orange poly at x 10240-10246 in both chips; open poly y 16842-16852 and metal from y 16863; the row
+  y 16927 uniform ground from x 10288 to 10336 with no neck, 30 px without metal against 14 px of ring south); the
+  pads (10262,17950), (10075,18080), (9770,18081), (10226,15912) all round; the jog y 17428 against `eof`'s pad
+  (10311,17474); the short diagonal; the poly diagonal (2.8x and cross profiles); the rows y 17950 and y 16950; the
+  corner (10225,16950) under `eof_w16560`; the pads the metal x 10225 passes. `rae`: the column and its turn; the
+  pads at x 13435 with field between; the row y 17815 against `eof`'s pad (13217,17776); the Z bend, the middle of
+  three by cuts and a view; both pads. `h1`: the crossing y 16592-16616 is a crossing; the foot; the six pads at
+  x 13386 with open poly between at each; the three pads, the last with field between it and `eof`'s pad
+  (11288,17431); five rows under the VCC rail and the clock trunks with no step at twelve columns and no ring on a
+  trunk; the last poly. `h01`: both metals end to end (2-2.6x, `tl5_tracks.py`, `trunks_width.py --all`). All:
+  no metal on the far side of any corner or end; `eof_tee.py` on ten rows and columns: none; in the full
+  extraction `h_eq_r0`, `h_eq_r1`, `rst_a` and `eof_w16560` are four nets.
+- **Findings**: three, none changing a connection. (1) `h1`: the metal's diagonal also crosses `bd1`'s poly row
+  y 16853-16871 at about (13396,16862); the notes and the trace's comment listed only the foot row. No contact.
+  Confirmed (`px.py col 13397 16840 16884 4 metal,metal1,acid1b`, `trunks_holes.py 13398,16860`): both now have
+  it. Geometry only (a comment). (2) `rae`: the poly diagonal (13480,17662)-(13328,17815) lies 3-4 px south-east
+  of the drawn centre line, inside the drawn outline, beside `regs`' metal of `rd_b7` and not under it. Confirmed
+  (`trunks_stripes.py 13300 13500 17770`: x + y = 31152, drawn 31142; this file's Not done had it as known):
+  redrawn on 31150. Geometry only (the path between the same ends). (3) `raw`: the pad (10262,17950)'s box is 4-5 px
+  east of the drawing, as the notes said. Confirmed (view `r6_raw_pad17950.png`): box and contact moved 5 px east.
+  Geometry only.
+- **Not checked, or resting on less** (its words): chip 1 under its blots at (13385,14050-14130),
+  (13370-13410,17560-17650) and on the trunk x 13132 at y 17660-17790 (chip 2 only there); chip 2's metal is dim at
+  the crossing y 16596-16612, so that reading rests on chip 1; the clean shot has interference colours at
+  x 13350-13480, y 16750-16900; the long plain stretches were read at 1.3-2.8x and by text tools, not at 4x;
+  neighbours' drawings only where they touch these wires.
+- The connections are the same before and after the fixes: `tools/t.sh trunks sameconn.py de5d34e9` ends
+  `connections identical`, and `.venv/bin/python tools/sameconn.py de5d34e9` ends `connections identical`. They are
+  also those of the commit before the run: both commands with `61be4680` end `connections identical`.
+
+Round 5 (at de5d34e9): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
