@@ -1,5 +1,4 @@
-# Ports of trunks: the ends of the wires runs 2 to 6 (2026-12-19, 2026-12-21, 2026-12-22) re-read. The ends of res_b, lpstb_b and clk are not
-# in this file yet (notes/blocks/trunks.md, Not done).
+# Ports of trunks: the ends of the wires runs 2 to 7 (2026-12-19, 2026-12-21, 2026-12-22) re-read (notes/blocks/trunks.md, Ports).
 # NAME        LAYER  X,Y                DIR  note
 rst_ck        M      13840-13858,18590  in   line S: from inrow's gate 0 (its metal x 13838-13860 from the contact (13850,18537))
 rst_ck        M      6690,8357-8375     out  line S: on by eof's link F into the left-centre strips and the top-left logic
@@ -49,3 +48,9 @@ rst_a        P      13471-13489,17150  out  on north by bd1's poly to its pad (1
 rst_a        P      10470,16941-16959  out  on east by eof's row to x 10546
 rst_a        M      10219-10231,15905  out  ends on eof's pad (10226,15912) (eof's link G)
 rst_a        P      9770,18072-18090   in   eof's poly west from the pad (9770,18081) (eof's link H): the way rst_a arrives, from lc1's gate 5
+lpstb_b       M      6573-6593,1962     in   from pads_in_top's metal (it ends at y 1962 on the contact (6580,1965))
+lpstb_b       P      5227-5247,6160     out  bus line 4: on south by tl5's P 5227,6150:5247,6350, then eof's
+res_b         M      6702-6722,1962     in   from pads_in_top's metal (it ends at y 1962 on the contact (6710,1965))
+res_b         P      5182-5202,6160     out  bus line 3: on south by tl5's P 5182,6150:5202,6350, then eof's
+clk           M      9475,19892-19912   in   from the clock block's line y 19892-19912 (clock.txt, M 9420,19892:12063,19912)
+clk           M      7487-7513,18777    out  ends on the pad (7500,18772) of eof's wide column (eof's port 7513,18773, piece drv2)

@@ -244,7 +244,7 @@ N M 16385,17000 cs_d
 C 6580,1965
 P 6582,1952 y2108 w=22
 C 6580,2095
-M 6593,2095 x5330 w=18
+M 6593,2099 x5330 w=18                # body y 2094-2105 (trunks_width.py h 2095 5300 6620); drawn on y 2095 until run 7
 C 5343,2093
 P 5345,2080 y2566 w=20
 C 5343,2553
@@ -255,6 +255,11 @@ C 5232,6105
 P 5216,6090:5252,6124
 P 5237,6118 y6160 w=20              # line 4, going south (not followed)
 N M 5320,3000 lpstb_b
+# trunks run 7 (2026-12-22, R4): lpstb_b re-read at 1.4-4.5x in three to four shots from pads_in_top's metal to tl5's
+# line (P 5227,6150:5247,6350): four contacts and the end pad, two poly hops (under the rail y 2004-2052 and the plane
+# y 2185-2505), the metal y 2099 over field, the vertical x 5320 over 43 poly rows of r9m, tl5 and bw with no pad,
+# no arm and no hole; its west leg y 6106-6117 crosses rcs_e4's column (tla.txt, x 5270-5292) with no contact.
+# notes/blocks/trunks.md, "Run 7", pieces rlt and rlv.
 
 C 6710,1965
 P 6710,1952 y2108 w=22
@@ -270,6 +275,9 @@ C 5190,6065
 P 5170,6045:5210,6085
 P 5192,6078 y6160 w=20              # line 3, going south (not followed)
 N M 5277,3000 res_b
+# trunks run 7 (2026-12-22, R4): res_b re-read the same way. Its metal y 2137-2148 crosses lpstb_b's poly column
+# (x 5335-5355) with no contact; from y 5857 to its corner (5277,6068) it lies on rcs_e4's column with no contact
+# (both chip-1 stripped shots solid along all of it; chip 2's is noisy there). "Run 7", pieces rlt and rlv.
 
 # ====================================================================
 # clk (the CLK pin node): the line along the bottom of the clock block turns up at
@@ -281,10 +289,15 @@ M 9465,19912 y19322 w=20            # the metal's body is x 9458-9478; it turns 
 C 9467,19335
 P 9460,19348 y18760 x8587 w=34      # 9440-9480, then y 18745-18778
 C 8600,18770
-M 8613,18772 x7487 w=18
+M 8613,18777 x7487 w=18             # body y 18772-18782 (trunks_width.py h 18772 7440 8640); drawn on y 18772 until run 7
 C 7500,18772
 P 7495,18760:7540,18800             # top of the wide poly that goes down into the cell row
 # (net name: clk_p / clk, from the clock trace)
+# trunks run 7 (2026-12-22, R4): clk re-read at 1.1-4.2x in three shots: the metal x 9462-9473 over plain field (a
+# blister on chip 1 at y 19680-19705, no ring), the pad (9467,19335), the wide poly (edge lines x 9436-9440 and
+# 9480-9484, y 18741 and 18785: drawn 34 wide) under three metals and the VCC pad's bus with no contact, the pad
+# (8600,18770), the metal over field and over eof's wide column x 8506-8544 (no pad), the pad (7500,18772) on eof's
+# column. No tap. notes/blocks/trunks.md, "Run 7", piece clk.
 
 # ====================================================================
 # h_eq_r0, h_eq_r1: the R0 and R1 match lines between the right datapath's bundle (rdp3
