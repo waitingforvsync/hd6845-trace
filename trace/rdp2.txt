@@ -241,14 +241,14 @@ P 13899,9686:13931,9724
 D 14158,9563:16925,9585
 N D 15000,9574 h_eq_r0half
 # --- its exit, in slice s1: a tab of the strip comes up at x 14312-14344 and ends in a
-# buried contact (box 14308-14347 x 9518-9560, read at 4.3x in three shots; run 3: the build
-# of comparator C's exit box turned by 90 degrees, the poly entering from the west along
-# y 9523-9531, notes AMB-1) on the east
+# buried contact (box 14308-14347 x 9518-9560, read at 4.3x in three shots; run 3: poly's
+# colour runs on into the box on the rows y 9526-9531 only, and the overlap is not seen:
+# notes AMB-1) on the east
 # end of a poly line that runs west along y 9523-9541 to x 13950 (slice s0), south to
 # y 9845, and west along y 9828-9845 under the first VSS rail and the bundle to a pad
 # with a contact on bundle track L0.
 D 14312,9522:14344,9566
-B 14310,9520:14346,9558
+?B 14310,9520:14346,9558             # uncertain since run 3's review (notes, AMB-1): the join is the adopted reading
 P 13950,9523:14336,9541
 P 13950,9523:13963,9845
 P 13330,9828:13963,9845
@@ -295,7 +295,7 @@ C 16620,10010 s=26x26
 P 16830,9975:16852,10020
 P 16830,10000:16964,10020
 P 16946,9480:16964,10020
-P 13911,9480:16964,9494
+P 13911,9480:16964,9499              # edge lines y 9477-9480 and 9500-9503 in both metal shots (run 3's review)
 P 13911,9480:13924,9700
 
 # --- slice s7 only: thin metal line on the strap track (x 16838), over the q inputs of
