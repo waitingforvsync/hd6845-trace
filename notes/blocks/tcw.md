@@ -47,6 +47,9 @@ the bundle that carries R9's match passes it (`notes/blocks/r9m.md`). The field
 
     tcw_o3820 = NOT( fld_a_in OR (rst_ck AND tcw_c) )      (third input identified in run 2)
 
+(2026-12-22, review round 6: the column's active area also runs west of the rail, x 6479-6500,
+y 3714-3838, so the gates of `tcw_c` and `rst_ck` are about 66 wide; "Run 6's review".)
+
 Under the rail one diffusion column: rail contact (6512,3708) | gate `tcw_c` (y 3732-3750)
 | node | gate `rst_ck` (y 3777-3795) | output | gate `fld_a_in` (y 3845-3863) | rail contact
 (6535,3905). The output node has an arm east (y 3808-3836) to a load whose gate poly is
@@ -699,12 +702,13 @@ column's last inverter: the row `tc1_x1_u` = NOT `tcw_o3820`, the latched `tcw_c
    162/137/80 against field 159/139/88; stripped shot red minus green 16-20 falling to -3) and a
    full line y 3804-3812 before the arm of `tcw_o3820`.
 6. **Load**: one poly, a neck x 6626-6646, y 3642-3690 from the box's east side and a block
-   x 6626-6678, y 3668-3750 (`p.sh col 6636 3618 3712 3`: poly y 3642-3688, one line y 3690-3698,
+   x 6626-6678, y 3678-3750 (top edge from review round 6; `p.sh col 6636 3618 3712 3`: poly y 3642-3688, one line y 3690-3698,
    which is the channel's north edge under the poly, poly again from y 3702; `p.sh row 3683 6590
    6745 3`: poly x 6629-6674, the rail's edge at x 6680, pink field under the rail). Channel y
    3694-3722 from the body (x 6618) under the block to the supply pocket (`row 3708`: tan from x
    6685). View `r6_d6`. Ambiguity 17.
-7. **Supply contact (6702,3720)** in the pocket `D 6680,3700:6722,3900` (drawn before, without a
+7. **Supply contact (6708,3750), a long one** (review round 6: ring x 6696-6720, y 3705-3790; I had
+   read only its top, (6702,3720)) in the pocket `D 6680,3700:6722,3900` (drawn before, without a
    contact here): ring in chip 2 and a green hole in the clean shot at x 6696-6705, y 3713-3722
    (`textmap.py 6678 3686 6744 3762 3`).
 8. **`tcw_b`'s thin metal** from the pad to y 3880, where `trace/fld.txt` goes on: centre x 6472,
@@ -1086,6 +1090,54 @@ Geometry-only fixes (items 2 and 3) and the `?` put back, against the reviewed c
 
 Round 5 (at d57c4fa): no findings that change a connection.
 
+### Run 6's review (2026-12-22)
+
+Round 6, full review of run 6's batch of four pieces (the inverter `tcw_b`, y 3630-3750; the
+buried contact of `tcw_m6362c`; the x 6362 track; the pads of the bus metals), by a fresh agent on
+Claude Fable 5.2, at commit 00f185c, 2026-12-22. Told to suspect: the diffusion neck's entry into
+the box (6593-6623, 3636-3665); whether the gate column is one poly with `tcw_c`'s row; the
+diffusion under the column and its ground end; the load's block and neck as one poly; the contact
+(6702,3720); the strip south of the row; whether the arm at (6486-6504, 3808-3836) is diffusion and
+the poly reaches the box; a contact of `tcw_b`'s thin metal on that box and the metal's continuity
+over it; `tcw_m6362b`'s metal at chip 2's dim stretch and at `rst_c`'s row; the gap between the two
+metals; the leg's place; the pad (6315,3263). It made 12 views (`cache/scratch/tcw/review-6/`) and
+measured with `px.py`, `textmap.py`, `unsure.py --equations`, `amr_supply.py` and the extraction.
+
+Findings, none of which changes a connection; all checked by me:
+
+1. **The active area of the stack of `tcw_o3820` runs west of the rail**, x 6479-6500, y 3714-3838;
+   the arm drawn in run 6 is its south end. Confirmed: `p.sh col 6482 3690 3860 6` has pink (field
+   under the thin metal's margin) to y 3708, a line at y 3714, tan between the gate rows down to
+   y 3834, a line y 3840-3846 and pink again; `p.sh row 3741` and `row 3786` have one edge line at
+   x 6474-6478 and none between x 6488 and the rail's edge in either metal shot (trap 38); view
+   `review-6/g1` shows the outline's rounded corner at (6478,3715). `D 6478,3716:6502,3838` added:
+   the gates of `tcw_c` and `rst_ck` are about 66 wide, not 45. R23's finding again, for this stack.
+2. The load block's top edge is y 3678 at x 6648-6678, not y 3668. Confirmed (`p.sh col 6660 3654
+   3700 3`: field to y 3666; `row 3664`: field x 6656-6668). `P 6626,3678:6678,3750`.
+3. The supply contact is a long one: ring x 6696-6720, y 3705-3790, bright centre x 6702-6714,
+   y 3717-3783 in both chips (`textmap.py 6684 3696 6732 3800 3`). `C 6708,3750 s=18x70`.
+
+It could not check the overlap of poly and diffusion inside either box, nor the join of the west
+strip to the nodes under the rail's edge line (no room for a gap there), and did not re-read `?P
+6628,3202`. Found as drawn: the box (6593-6623, 3636-3665) a buried contact with the neck
+diffusion (chip 2 stripped shot red minus green 15-25) and the sliver between the neck's own side
+lines; column and `tcw_c`'s row one poly (one 6 px line at x 6544-6548, the node's edge); field
+between the column's top and `tcw_b`'s row; the ground node continuous to the column; the plate one
+poly; the strip south of the row field; the arm diffusion and the poly into the box; no contact of
+`tcw_b`'s metal on the box (all three stripped shots like `fld`'s box under the same metal, not
+like the end pad's hole); the three contacts of the x 6362 track on their holes; `tcw_m6362b`
+continuous (chip 1 bright and the clean shot pink through y 3498-3518) with no contact on `rst_c`'s
+row; no metal at y 3359-3436; the leg under x 6320 with 12 px of pink between it and the pad
+(6315,3263); all sixteen pads listed, (6315,3263) among them (a blot of chip 2); `tc1_m7100`'s end
+at (6272,3180); no gate in y 2500-2690; both rails on their own supply only.
+
+Geometry-only fixes (items 1-3), against the reviewed commit:
+
+    tools/t.sh tcw sameconn.py 00f185ce        ->  connections identical
+    .venv/bin/python tools/sameconn.py 00f185ce ->  connections identical
+
+Round 6 (at 00f185c): no findings that change a connection.
+
 ## Not done
 
 Nothing is left to draw. Three uncertain items, each a re-read at its own place:
@@ -1102,6 +1154,10 @@ Nothing is left to draw. Three uncertain items, each a re-read at its own place:
   12). Left as it is unless a new method turns up.
 - Ambiguity 3 (two drivers on `tc1_x1` if `tc1`'s open join `tc1_x1_u` holds) is `tc1`'s to settle;
   what this package adds: the driver here is NOT `tcw_o3820`.
+- **Widths at the south end (R23)**: review round 6 found the stack of `tcw_o3820` 21 px wider
+  west of the rail at the gates of `tcw_c` and `rst_ck` (drawn now). Its third gate (`fld_a_in`,
+  y 3845-3863), the last inverter's pull-down (y 4257-4281) and `fld`'s group between them have
+  not been read for the same: `p.sh col 6486 3840 4330 4` and a row along each gate. Width only.
 - Re-read items for the 2026-11-16 work: R16, R19, R23, R33 done for y 2690-3620 (runs 4 and 5);
   R20 done for this package's bus metals and pads (run 6).
 

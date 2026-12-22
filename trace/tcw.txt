@@ -398,6 +398,7 @@ P 6362,3824:6470,3842                 # open poly to x 6447, then into the box
 B 6449,3816:6485,3850                 # frame x 6450-6459 / 6477-6483, y 3814-3824 / 3840-3852; centre under tcw_b's thin metal (no contact of that metal: notes, Run 6)
 D 6455,3808:6510,3836                 # the arm: y 3807-3835 at x 6494 (diffusion by the chip-2 metal shot's blue, trap 28), one with the node under the rail
 @alias tcw_o3820 tcw_m6362c
+D 6478,3716:6502,3838                 # the stack's active area runs west of the rail to the line x 6474-6478 (review 6; R23): the arm above is its south end
 M 6363,3832 y4266 w=12
 N M 6363,4100 tcw_m6362c
 P 6345,4249:6379,4283
@@ -471,9 +472,9 @@ P 6468,3639:6612,3657                 # the row: open x 6488-6506, under the rai
 # north edge, the line y 3722 its south edge
 P 6608,3641:6646,3659
 P 6626,3634:6646,3700
-P 6626,3668:6678,3750
+P 6626,3678:6678,3750
 D 6612,3694:6690,3722
-C 6702,3720 s=20x24                   # the pocket's own contact: ring in chip 2's metal shot, green hole (6696-6705, 3713-3722) in the clean shot
+C 6708,3750 s=18x70                   # a long contact: ring x 6696-6720, y 3705-3790 (review 6)                   # the pocket's own contact: ring in chip 2's metal shot, green hole (6696-6705, 3713-3722) in the clean shot
 # --- tcw_b's thin metal from the pad south to where trace/fld.txt has it (y 3880): centre x 6472. Over the box
 # of tcw_m6362c (y 3814-3852) it is dark for 10 and 12 px with a bright stretch between, in both metal shots: no
 # contact (the clean shot is green only at the box's south rim, as at fld's tie box under the same metal and at
