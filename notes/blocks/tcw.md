@@ -2,7 +2,7 @@
 
 ## Status
 
-Partial. 27 transistors in `trace/tcw.txt` (plus the pull-downs in `trace/fld.txt`).
+Partial. 28 transistors in `trace/tcw.txt` (plus the pull-downs in `trace/fld.txt`).
 
 - **South end, y 3660-4450: complete** (run 2): the latch `fld_a_in` / `tcw_o3820` with both loads,
   the inverter `fld_y_b`, and the last inverter, which drives the row `tc1_x1_u`. Sections "Run 2"
@@ -12,10 +12,10 @@ Partial. 27 transistors in `trace/tcw.txt` (plus the pull-downs in `trace/fld.tx
   Its output leaves north on a poly along x 6584-6600, drawn to y 3150. Section "Run 3".
 - **Stretch A, pairs 1 and 2, y 2690-3030: complete** (run 4, 2026-12-22): they are one
   cross-coupled latch of the same build as the field latch at y 3660-4210. `tcw_m6362a` (alias
-  `tcw_o2823`) = NOT((`lc3_w9947` AND `tcw_m6320`) OR `tcw_o2993`); `tcw_o2993` =
+  `tcw_o2823`) = NOT((`lc3_w9947` AND `tcw_m6320`) OR `tcw_o2993` OR `rst_c`); `tcw_o2993` =
   NOT((`lc3_w9947` AND `tc1_m7100`) OR `tcw_m6362a`). Both loads, both ties, the second pull-downs
-  east of the rail and the thin metal x 6649 between them are drawn; R84's two buried contacts are
-  firm. Section "Run 4".
+  east of the rail, the thin metal x 6649 between them and `rst_c`'s pull-down of `tcw_m6362a`
+  west of the rail are drawn; R84's two buried contacts are firm. Section "Run 4".
 - **Stretch A, pair 3, y 3030-3220**: only the pull-downs under the rail as the serial work of
   2026-11-16 drew them; run 4's survey says that drawing is probably wrong in part (Not done).
 - y 2500-2690: not looked at.
@@ -386,8 +386,9 @@ Read, not drawn:
 
 ## Run 4 (2026-12-22): pairs 1 and 2 of stretch A are a cross-coupled latch
 
-Region x 6430-6745, y 2690-3040. Four new transistors (two pull-downs, two loads) and two buried
-contacts made firm (R84). Views in `cache/scratch/tcw/`: `sA1`, `sA2` (four shots, 1.65x), `s1a/s1m`, `s2a/s2m`, `s3a/s3m` (4.7x), `j1m/j1a` (7x), `w1a`-`w2b` (the two boxes west of
+Region x 6430-6745, y 2690-3040. Five new transistors (two pull-downs east of the rail, two loads,
+and `rst_c`'s pull-down west of the rail, which the review found) and two buried contacts made
+firm (R84). Views in `cache/scratch/tcw/`: `sA1`, `sA2` (four shots, 1.65x), `s1a/s1m`, `s2a/s2m`, `s3a/s3m` (4.7x), `j1m/j1a` (7x), `w1a`-`w2b` (the two boxes west of
 the rail), `ov1`, `ov2` (overlays). Profiles: `tools/px.py` in the four shots (`p.sh row|col`).
 
 | Transistor | Where | Gate | Between |
@@ -396,6 +397,7 @@ the rail), `ov1`, `ov2` (overlays). Profiles: `tools/px.py` in the four shots (`
 | load 1 | (6652,2824) | `tcw_m6362a` (tied) | `tcw_m6362a` and `vcc` |
 | T_E2 | (6607,2918) | `tcw_m6362a` | `vss` and `tcw_o2993` |
 | load 2 | (6653,3008) | `tcw_o2993` (tied) | `tcw_o2993` and `vcc` |
+| reset | (6476,2877) | `rst_c` | `tcw_m6362a` and `vss` |
 
 What decides each connection:
 
@@ -456,11 +458,24 @@ What decides each connection:
     from x 6488; row 3002 the same (box x 6452-6487, y 2990-3015). The firm box of the last
     inverter reads the same (`px.py col 6466 4280 4330`). Drawn `B`; the polys now reach into them.
 
-Not settled, and left as it was: `rst_c`'s poly row y 2868-2886 at the rail's west edge. `q1`, `q2`
-(7x) and `px.py row 2877`: the poly is seen to x 6508 in the clean shot, a dark line at x 6510-6513,
-then pair 2's ground box with its contact at the row's own y. It cannot cross, so it ends there;
-whether its end does anything (a tie to the ground box would ground `rst_c`, which is absurd) is
-not read. Drawn to x 6497 as before.
+15. **`rst_c`'s row y 2868-2886 is a gate** (review round 3; checked by me). The active area west
+    of the rail is one region with a west edge line at x 6454-6460 from y 2718 to y 3012, which
+    crosses every gate row as a step in the poly; the stacks' nodes and channels are its full
+    width (x 6460-6550, about 90), and the two buried contacts sit in the outputs' west ends.
+    Between pair 1's output and pair 2's ground node it narrows to a strip x 6460-6493 (east edge
+    line x 6492-6498, y 2850-2892; field east of it, item 2). `px.py row 2877 6440 6516 2`: both
+    edges dip under unbroken poly in four shots (chip 2 47/24/3 at x 6458 and 50/36/4 at x 6494),
+    and the clean shot's poly is brighter between them (199-220/137-146, over a channel) than
+    west of them (167-170/86-106, over field). South of the row the strip is one with pair 2's
+    ground node and contact box (`px.py row 2897`: the clean shot has no line at x 6500-6510, the
+    metal shots only the rail's edge). North of it: `px.py col 6488 2826 2870 2` has no line in
+    three shots from the output (y 2826) down to the row's edge band (y 2860), a passage round the
+    box's south-east corner. The colour of the 6-8 px gaps between the rows does not tell diffusion
+    from field here (stripped red-green 3-14; trap 38): the edge lines do. So `vss` | `rst_c` |
+    `tcw_m6362a`. Overlay `ov3`; views `f1`, `f2` (6x, four shots).
+
+`rst_c`'s poly is seen to x 6508 in the clean shot (`q1`, `q2`, 7x), 10 px past the strip, ending at
+the west edge of pair 2's ground box; drawn to x 6497.
 
 ## Ports
 
@@ -611,6 +626,49 @@ of y 3150.
 
 Round 1: no findings that change a connection.
 
+### Run 4's review (2026-12-22)
+
+Round 3, full review of run 4's one piece (the latch of pairs 1 and 2, x 6430-6745, y 2690-3040),
+by a fresh agent on Claude Fable 5.2, at commit `138189f`; images in `cache/scratch/tcw/review-3/`
+(the number follows the folders `review-1` and `review-2` of runs 2 and 3, whose records say
+"Round 1").
+
+Told to suspect: T_E2's sliver (field-like colour); tie 1's box on D_E through one band; the
+diffusion continuous under both gate blocks and the line at x 6594-6600 in T_E1's poly; block and
+pad, column and block as one poly; the gaps `tl5_tracks.py` reports in the thin metal; the two
+15 px ground strips and their joins at the rail's edge; the two necks; load 2's strip and `tc1`'s
+pocket to y 3020; the two boxes west of the rail; anything left out.
+
+Checked and found correct (views at 4-8x, text maps, `px.py` profiles, `tl3_thin.py`, `unsure.py`):
+both necks (the rail's own edge line only); the field between pair 1's output and pair 2's ground
+box; both ground strips; single 8-10 px bands at each gate block; the sliver (edge lines x 6584-6590
+and x 6622-6628 part it from field, and it is redder than the field west of it in three shots); both
+gate blocks apart from the rail's gate rows (field at x 6573-6578 for T_E1, 14 px of pink for T_E2);
+pads, column, blocks and plates one poly each; the thin metal (bars of 9-11 px only, no hole but
+at its two contacts); both load strips into their pockets, the pocket tan to y 3020, the rail's
+end at y 2698; neither net depends on an uncertain item.
+
+Findings:
+
+1. **Changes a connection: a pull-down gated by `rst_c` at (6476,2877) was missing.** Confirmed by
+   me (`px.py row 2877`, `row 2897`, `row 2856`, `row 2850`, `col 6476`, `col 6488`, `col 6468`;
+   views `f1`, `f2`; "Run 4", item 15) and drawn: the strip `D 6460,2845:6493,2892` under the
+   row. `tcw_m6362a` = NOT((`lc3_w9947` AND `tcw_m6320`) OR `tcw_o2993` OR `rst_c`).
+2. Geometry only: the stacks' nodes and channels run west to x 6460 (the pull-downs under the rail
+   are about 90 wide, drawn 42-50). Confirmed (`px.py row 2944`, `row 2728`, `col 6480`; overlay
+   `ov3`) and drawn as two diffusions x 6460-6505.
+3. Geometry only: T_E2's block has a stub west to x 6576 over field. Drawn.
+
+Could not check: that the poly enters each of the three buried contact boxes (tie 1, the lower
+box, the two west boxes): bands of 10-13 px, no field colour seen in them; they stand on the build
+(Ambiguity 6). The chip-1 metal shot has a blemish on the thin metal at y 2812-2832; that stretch
+rests on chip 2.
+
+    tools/t.sh tcw sameconn.py 138189f   -> CONNECTIONS DIFFER (3 differences): the transistor
+        gate rst_c : tcw_m6362a <-> vss, and tcw_m6362a's equation before and after
+
+Round 3 (at 138189f): one finding that changes a connection, fixed.
+
 ## Not done
 
 - **Pair 3 and what lies east of it, y 3030-3220: the next piece.** Run 4 surveyed it and did not
@@ -629,7 +687,6 @@ Round 1: no findings that change a connection.
   (6705,3078), (6705,3136). Whether the column is a gate between the leg and the strip is the
   question (R23). The poly y 3172-3190 from the pad (6272,3178) (`tc1_m7100`) ends near x 6462:
   not read.
-- `rst_c`'s poly row y 2868-2886: its east end at the rail (x 6497-6508) is not read ("Run 4").
 - y 2500-2690: not looked at. The supply rail ends at y 2698 and the ground rail is drawn from
   y 2690.
 - `tcw_b`'s metal (x 6465) north of y 3990 and its poly east from (6580,3647); the polys of
