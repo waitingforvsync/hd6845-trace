@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-22T09:56:26+00:00",
+ "generated": "2026-12-22T11:03:31+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 31290,
+ "responses": 31458,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-22T09:55:54.485000+00:00",
- "total_cost": 4413.07,
- "review_cost": 1614.26,
+ "last": "2026-12-22T11:03:03.314000+00:00",
+ "total_cost": 4440.6,
+ "review_cost": 1623.92,
  "tokens": {
-  "input": 63516,
-  "output": 39703266,
-  "cache_write_5m": 53752463,
-  "cache_write_1h": 69164113,
-  "cache_read": 6336542167
+  "input": 63852,
+  "output": 39951376,
+  "cache_write_5m": 54073041,
+  "cache_write_1h": 69664080,
+  "cache_read": 6368523622
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 4248.77,
-   "responses": 29462
+   "cost": 4276.3,
+   "responses": 29630
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 768.98,
+   "cost": 771.97,
    "review_cost": 14.17,
-   "responses": 6353,
+   "responses": 6375,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 4526,
+    "claude-fable-5-2": 4548,
     "<synthetic>": 4,
     "claude-opus-5-6": 18
    }
@@ -137,6 +137,14 @@
     "claude-fable-5-2": 702
    }
   },
+  "tcw": {
+   "cost": 84.23,
+   "review_cost": 36.15,
+   "responses": 470,
+   "models": {
+    "claude-fable-5-2": 470
+   }
+  },
   "bd1": {
    "cost": 78.28,
    "review_cost": 31.1,
@@ -159,14 +167,6 @@
    "responses": 478,
    "models": {
     "claude-fable-5-2": 478
-   }
-  },
-  "tcw": {
-   "cost": 59.69,
-   "review_cost": 26.49,
-   "responses": 324,
-   "models": {
-    "claude-fable-5-2": 324
    }
   },
   "amr": {
@@ -357,6 +357,6 @@
   "2026-12-19": 464.77,
   "2026-12-20": 15.96,
   "2026-12-21": 31.0,
-  "2026-12-22": 215.93
+  "2026-12-22": 243.46
  }
 }
