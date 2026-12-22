@@ -578,17 +578,27 @@ N M 7791,5900 tc2_r5718
 # with a bare-ground-bright blob and a green band in the clean shot under it; no ring, no
 # hole, no contact centre (review round 1 of the fourth round, 9x, four shots). Read as one
 # metal passing over (a break would leave dangling segments; tc1's accepted pass-over at
-# (6968,4027-4068) looks the same): those five stretches are drawn uncertain.
+# (6968,4027-4068) looks the same): those five stretches were drawn uncertain (?M) until 2026-12-22.
+# 2026-12-22 (rax run 2, Re-read item R88, AMB-028): the five stretches re-read at their own places and
+# drawn firm. The metal's two edge lines (x 7890 and 7913 on a plain stretch, tools/eof_edgepair.py 7890
+# 7913 4990 5080) are both found on every row of each dark stretch from 8-11 px below the box's centre row
+# on, in chip 2's metal shot (25-27 of the 33 rows of each ?M; the rest are the box's centre rows, where
+# the body is bright; never a row with neither), where the clean shot has no such pair and pairs moved
+# by 6 or 8 px fit on 0-25 rows against 32-39; chip 1's metal shot has the east line on those rows (its
+# west line is not singled out on a plain stretch either). No pad (the lines' spacing stays 22-23) and
+# no contact (no hole inside the box; the green strip 20 x 6 px south of each box, tools/eof_greenw.py,
+# is bounded by the metal's own edge lines and lies between the two lines of the box's south ring).
+# Not excluded: a break inside a box's own outline bar. notes/blocks/rax.md, "Run 2", piece C.
 M 7902,4445 y4809 w=15
-?M 7902,4807 y4839 w=15
+M 7902,4807 y4839 w=15
 M 7902,4837 y4939 w=15
-?M 7902,4937 y4969 w=15
+M 7902,4937 y4969 w=15
 M 7902,4967 y5178 w=15
-?M 7902,5176 y5208 w=15
+M 7902,5176 y5208 w=15
 M 7902,5206 y5308 w=15
-?M 7902,5306 y5338 w=15
+M 7902,5306 y5338 w=15
 M 7902,5336 y5438 w=15
-?M 7902,5436 y5468 w=15
+M 7902,5436 y5468 w=15
 M 7902,5466 y5640 w=15
 P 7882,5616:7918,5649
 C 7899,5633
