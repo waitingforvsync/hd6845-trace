@@ -102,6 +102,10 @@ N M 13022,17500 ck_b
 # ====================================================================
 # ck_a. Line A ends at a contact; poly up through the VCC band; metal left then up at
 # x 13055-13077; jogs left at y 16943-16960 and carries on up at x 13013-13037.
+# trunks run 8 (2026-12-22, R4, R53): the rail from the jog to its top contact re-read at 1.45-3.3x in two to four
+# shots: as drawn. Its taps are the eight pad contacts of mra's column-4 cells in rows r11-r18 (y 13166, 13644,
+# 14120, 14597, 15140, 15617, 16094, 16571) and nothing else; one metal through each pad. mra's dog-leg poly row
+# passes under it 146 px north of each tap with no contact (notes/blocks/trunks.md, "Run 8", piece ckar).
 C 13085,18709
 P 13102,18724 y18455 w=36
 C 13108,18471
@@ -192,6 +196,8 @@ M 13645,16822 x13674 y16600 w=20    # on north by bd1 (bd1.txt, M 13672,16178 y1
 # trunks run 4 (2026-12-22, R4): re-read from the contact to y 17100 at 2-3.3x in three or four shots: as drawn, no
 # tap. North of y 17100 bd2 draws the same metal (bd2.txt, M x 16170) with its tap (16166,17037). The vertical
 # x 16817 passes over the poly row y 18002-18022 (regs' pad (16773,18012), cdp4's row east of it) with no contact.
+# trunks run 8 (2026-12-22, R4): y 16400-17100 re-read at 2.4-3.2x: this file's drawing lies on bd2's metal; one
+# tap, bd2's (16166,17037); twelve poly rows pass under it with no contact (notes/blocks/trunks.md, "Run 8", piece ebn).
 P 16663,18105:16705,18140
 C 16690,18118 s=24x16
 M 16677,18118 x16817 y17691 x16170 y16400 w=16   # on up by bd2 from y 17100. Really 18 wide, y 18112-18130;
@@ -210,6 +216,10 @@ N M 16817,17900 e_b
 # padring's four diffusion rectangles (x 15352-16413) and over poly columns (x 15790-15815, rs_d's own under
 # rw_d's metal; x 15920-15945; and, under rw_d's metal only, padring's column x 15292-15316) with no contact;
 # the tap (16384,17169) on cs_d is bd2's.
+# trunks run 8 (2026-12-22, R4): the three verticals north of y 17100 re-read at 2.4x: each lies on bd2's metal
+# and has bd2's contacts and no other: rw_d (16296,16690), (16298,16302); rs_d its top pad (16343,16603), with
+# 230 px of bare ground north of it to the pad (16343,16344) of another metal on the same track; cs_d
+# (16384,16821), (16386,16430) and its top pad (16386,16171) (notes/blocks/trunks.md, "Run 8", piece ctln).
 P 15174,18555 y18632 w=25
 C 15170,18618
 M 15157,18619 x16548 w=18
@@ -233,7 +243,7 @@ M 16415,18535 x16635 w=20
 C 16622,18535
 P 16625,18549 16625,18100 16385,17860 16385,17547 w=18
 C 16385,17560
-M 16385,17573 y16160 w=17           # top end at about y 16170 (seen at 1x)
+M 16385,17573 y16160 w=17           # top end: the pad (16386,16171), bd2's contact; no metal north of y 16166
 N M 16385,17000 cs_d
 
 # ====================================================================
