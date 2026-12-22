@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-22 19:07 +0000 |
-| Updated | 2026-12-22 20:50 +0000 |
-| Region | 13900-14700 x 2380-2700 |
-| What | run 3: the two figures east of the die marking (a small stack of layers that may hold a device; a metal plate with the figures 9 and 5); the die edge's stripes after them if the run has room |
+| Updated | 2026-12-22 21:36 +0000 |
+| Region | 100-19700 x 100-280; 100-280 x 100-20870; 100-19700 x 20712-20870; 19529-19700 x 100-20870 |
+| What | run 4: the die edge's stripes on all four sides (first: whether they are separate from the VSS ring all the way round), drawn as unconnected shapes |
 | Branch | teststr |
 | Status | tracing (part merged 3c0c6ed at 2026-12-22 21:34 +0000) |
