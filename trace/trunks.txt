@@ -264,7 +264,7 @@ N M 5320,3000 lpstb_b
 C 6710,1965
 P 6710,1952 y2108 w=22
 C 6712,2095
-M 6712,2083 y2140 x5264 w=18
+M 6712,2083 y2143 x5264 w=18        # body y 2137-2149; drawn on y 2140 until review round 6 (2026-12-22)
 C 5277,2140
 P 5279,2127 y2566 w=20
 C 5277,2553
@@ -287,7 +287,7 @@ N M 5277,3000 res_b
 # belongs to the cell row at 6945-7540 x 18750-18940 (not traced).
 M 9465,19912 y19322 w=20            # the metal's body is x 9458-9478; it turns east at y 19892-19912 onto the clock trace's line (no metal west of x 9455 there: trunks run 2)
 C 9467,19335
-P 9460,19348 y18760 x8587 w=34      # 9440-9480, then y 18745-18778
+P 9460,19348 y18763 x8587 w=40      # 9440-9480, then y 18743-18783 (w=34 on y 18760 until review round 6, 2026-12-22)
 C 8600,18770
 M 8613,18777 x7487 w=18             # body y 18772-18782 (trunks_width.py h 18772 7440 8640); drawn on y 18772 until run 7
 C 7500,18772
@@ -295,7 +295,7 @@ P 7495,18760:7540,18800             # top of the wide poly that goes down into t
 # (net name: clk_p / clk, from the clock trace)
 # trunks run 7 (2026-12-22, R4): clk re-read at 1.1-4.2x in three shots: the metal x 9462-9473 over plain field (a
 # blister on chip 1 at y 19680-19705, no ring), the pad (9467,19335), the wide poly (edge lines x 9436-9440 and
-# 9480-9484, y 18741 and 18785: drawn 34 wide) under three metals and the VCC pad's bus with no contact, the pad
+# 9480-9484, y 18741 and 18785) under three metals and the VCC pad's bus with no contact, the pad
 # (8600,18770), the metal over field and over eof's wide column x 8506-8544 (no pad), the pad (7500,18772) on eof's
 # column. No tap. notes/blocks/trunks.md, "Run 7", piece clk.
 
