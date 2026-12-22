@@ -1,0 +1,12 @@
+# bw: the five poly lines from wl westwards. One line per place a wire leaves the package.
+# NAME          LAYER  X,Y                DIR  note
+rc_stepreq_n    P      3050,5009-5027     in   west end: onto the output box of the step gate (tla's B 3042,5012:3071,5049); the driver is tla's three-input NOR
+rc_stepreq_n    P      11045,7922-7940    out  east end of the channel row: onto wl's row (P 11040,7915:11262,7937), the row counter's clock generator
+r7_b0_q         P      11045,7879-7897    in   east end of the channel row: wl's row (P 11040,7872:11145,7893), from bus line C (R7's bit 0, mra run 12)
+r7_b0_q         M      7410-7432,7150     out  the metal north of the pad (7419,7387): busl's piece ya carries it on to tc2
+r4_b0_q         P      11045,7835-7853    in   east end of the channel row: wl's row (P 11040,7830:11190,7850), from bus line B
+r4_b0_q         M      7455-7478,7150     out  the metal north of the pad (7466,7343): busl's piece yb carries it on to tc2
+rc_eq_r7        P      11045,7966-7984    in   east end of the channel row: wl's row (P 11040,7960:11125,7982), from band H1 (R7's match)
+rc_eq_r7        M      7025-7048,7530     out  the metal north of the pad (7031,7560): busl's piece ha, to tl5's latch a
+h_eq_r2         P      11045,8008-8026    in   east end of the channel row: wl's row (P 11040,8005:11125,8025), from bus line G (R2's match)
+h_eq_r2         M      8330-8352,7990     out  the metal north of the pad (8339,8015): track c of cdp2's row C, slice 1 (eof run 123: to the HSYNC latch's set input)

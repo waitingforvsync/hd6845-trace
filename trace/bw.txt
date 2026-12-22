@@ -1,5 +1,8 @@
-# Bus field between the central datapath and the counters (x 10640-11080, y 6900-17200):
-# vertical metal lines, the poly lines that tap them, and their ends. Notes: notes/blocks/bw.md.
+# Bus field between the central datapath and the counters (x 10640-11480, y 6900-17200), and
+# the lines that cross it. The field's own vertical metals are drawn by the packages whose
+# wires they are (wrs, regs, cdp4, fld, wl; survey of run 2, 2026-12-22: nothing of the field
+# is undrawn). This file holds the five poly lines that leave wl westwards.
+# Notes: notes/blocks/bw.md.
 @block bw
 @requires wl
 @w M=20 P=18
@@ -10,23 +13,28 @@
 # (no contact) and run west as the central datapath's "channel 3" (cdp2's notes) to its west
 # end, x 7790-7930, where four of them turn north as a nested bundle, bend twice and enter
 # the crossing field west of the datapath (x 6330-7700, y 7150-7700). All of it is poly; long
-# stretches lie under vertical metals and were read in the clean shot (classmap --open).
+# stretches lie under vertical metals and were read in the clean shot.
+# Run 2 (2026-12-22): every segment's centre line measured (tools/bw_rail.py: the channel rows
+# lie at y 7844, 7888, 7931, 7975, 8017, 2-6 px south of where run 1 drew them; the same five
+# centres on every cut under each of the 13 wide metals x 8381-10758 and the six thin ones
+# x 10800-11033, so no row steps a track under a rail: trap 10, R74).
 
-# b (rc_stepreq_n: the row counter's step, active low). Channel line y 7917-7935 to x 7839; north to
-# y 7649; west under the wide metal x 7725-7775 to x 7753; north under that metal to y 7436;
+# b (rc_stepreq_n: the row counter's step, active low). Channel line y 7922-7940 to x 7837; north to
+# y 7649; west under the wide metal x 7725-7775 to x 7753; north under that metal to y 7430;
 # west to x 7407; south to y 7519; west through the crossing field (no contact on the way) to
-# x 6300; north to y 7471; west to a pad with a contact (5838,7470) under the foot of a
-# vertical metal x 5830-5852, which goes NORTH (seen to y 6300, continues).
-P 11045,7926 x7839 y7649 x7753 y7436 x7407 y7519 x6300 y7471 x5825 w=18
+# x 6300; north to y 7472; west (a metal of another net lies on the row from x 5967 to x 6173,
+# no contact) to a pad with a contact (5838,7470) under the foot of a vertical metal
+# x 5830-5852, which goes north to the pad (5838,5585).
+P 11045,7931 x7837 y7649 x7753 y7430 x7407 y7519 x6300 y7472 x5825 w=18
 P 5818,7455:5858,7487
 C 5838,7470
 M 5841,7484 y5571 w=22
 N M 5841,6800 rc_stepreq_n
 # ... the metal ends at y 5571 on a pad with a contact (5838,5585); poly west along
-# y 5576-5594 across a second crossing field (no contact on the way) to a pad with a contact
+# y 5578-5596 across a second crossing field (no contact on the way) to a pad with a contact
 # (3518,5587); metal west along y 5578-5598 and north at x 3272-3294 to a contact (3283,5238)
 # on a pad; poly east to x 3323, north under a vertical metal to y 5018, and west along
-# y 5008-5028 into a gate group of the top-left logic at about (3070,5018): block tla.
+# y 5008-5028 onto the output box of the step gate (tla's B 3042,5012:3071,5049).
 P 5820,5571:5857,5601
 C 5838,5585
 P 5830,5585 x3505 w=18
@@ -37,32 +45,36 @@ P 3265,5222:3302,5256
 C 3283,5238
 P 3290,5239 x3324 y5018 x3050 w=18
 
-# ck_a. Channel line y 7873-7891 to x 7880; north to y 7605; west to x 7787; north to y 7387;
-# west to a pad with a contact (7419,7387) under a vertical metal x 7410-7432 going north.
-P 11045,7882 x7880 y7605 x7787 y7387 x7405 w=18
+# r7_b0_q (R7's bit 0; run 1 called it ck_a, from wl's name for bus line C: mra run 12).
+# Channel line y 7879-7897 to x 7880; north to y 7605; west to x 7791; north to y 7387;
+# west to a pad with a contact (7419,7387) under a vertical metal x 7410-7432 going north
+# (busl, piece ya, carries it on from here).
+P 11045,7888 x7880 y7605 x7791 y7387 x7405 w=18
 P 7395,7371:7445,7405
 C 7419,7387
 M 7421,7400 y7150 w=22
 
-# bus line B's line (r4_b0_q). Channel line y 7831-7849 to x 7925; north to y 7560; west to
-# x 7832; north to y 7345; west to a pad with a contact (7466,7343) under a vertical metal
-# x 7455-7478 going north.
-P 11045,7840 x7925 y7560 x7832 y7345 x7450 w=18
+# bus line B's line (r4_b0_q). Channel line y 7835-7853 to x 7921; north to y 7560; west to
+# x 7835; north to y 7344; west to a pad with a contact (7466,7343) under a vertical metal
+# x 7455-7478 going north (busl, piece yb).
+P 11045,7844 x7921 y7560 x7835 y7344 x7450 w=18
 P 7440,7327:7492,7360
 C 7466,7343
 M 7467,7357 y7150 w=23
 
-# H1's line (rc_eq_r7). Channel line y 7962-7980 to x 7792; north to y 7694; west under the wide
-# metal to x 7709; north to y 7477; west to x 7450; south to y 7562; west to a pad with a
-# contact (7031,7560) under a vertical metal x 7025-7048 (which way it goes: not followed).
-P 11045,7971 x7792 y7694 x7709 y7477 x7450 y7562 x7020 w=18
+# H1's line (rc_eq_r7, R7's match). Channel line y 7966-7984 to x 7792; north to y 7694; west
+# under the wide metal to x 7707; north to y 7474; west to x 7450; south to y 7561; west to a
+# pad with a contact (7031,7560), the foot of a vertical metal x 7025-7048 that arrives from
+# the north (busl, piece ha: to tl5's latch a). No metal south of the pad's ring (y 7576).
+P 11045,7975 x7792 y7694 x7707 y7474 x7450 y7561 x7020 w=18
 P 7010,7544:7052,7577
 C 7031,7560
-M 7036,7530 y7590 w=23
+M 7036,7530 y7576 w=23
 
-# R2 match (h_eq_r2). Channel line y 8006-8024 west to a pad with a contact (8340,8010)
-# under a vertical metal x 8330-8352 (not followed).
-P 11045,8015 x8330 w=18
-P 8320,7995:8362,8030
-C 8340,8010
+# R2 match (h_eq_r2). Channel line y 8008-8026 west to a pad with a contact (8339,8015), the
+# foot of a vertical metal x 8330-8352 from the north (track c of cdp2's row C, slice 1; eof
+# run 123: to the HSYNC latch's set input). The row does not run on west of the pad.
+P 11045,8017 x8330 w=18
+P 8320,7995:8362,8032
+C 8339,8015
 M 8341,7990 y8030 w=22

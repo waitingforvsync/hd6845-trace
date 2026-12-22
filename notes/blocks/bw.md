@@ -1,12 +1,29 @@
 # bw: bus field between the central datapath and the counters, and the lines that cross it
 
-Serial work, started 2026-11-15. Trace: `trace/bw.txt`. Views: `cache/scratch/bw/`.
+Serial work, started 2026-11-15 (run 1); run 2 2026-12-22. Trace: `trace/bw.txt`. Ports:
+`ports.d/bw.txt`. Views: `cache/scratch/bw/`.
 
 ## Status
 
-Drawn and extracted: the routes of the five poly lines that leave block `wl` westwards,
-as far as each was followed (table below). Wiring only, no transistors.
-Not drawn: the bus field's own vertical lines (surveyed only, see the last section).
+Wiring only, no transistors. `trace/bw.txt` holds the five poly lines that leave block `wl`
+westwards (`r4_b0_q`, `r7_b0_q`, `rc_stepreq_n`, `rc_eq_r7`, `h_eq_r2`), each from `wl`'s row
+at x 11045 to the pad where another package's metal takes it on; `rc_stepreq_n` end to end, to
+the step gate's output in `tla`. Run 2 re-read all five against the photos (they had been drawn
+in run 1 from views of about 2x and never reviewed), moved segments by up to 6 px onto their
+measured centre lines (connections identical) and wrote the ports.
+
+The bus field itself (x 10640-11480, y 6900-17200) has nothing of its own left to draw: every
+metal and every poly row in it is drawn by the package whose wire it is (`wrs`, `regs`, `cdp4`,
+`fld`, `wl`, `busl`), by the cuts listed under "Run 2: survey".
+
+## Not done
+
+Nothing is left in the package's region. Two things outside this file, for whoever opens those
+files (handoff of run 2): `trace/wl.txt` line 322 draws `rc_eq_r7`'s metal from the pad
+(11155,7078) about 10 px west of its body between y 7285 and y 7960 (the body is x 11108-11117;
+the item covers x 11090-11110; same ends, geometry only), and some staircase diagonals of `wl`'s
+and `regs`'s lines are drawn a few px off ((11167,8550), (11198-11217, 9225-9250), (11173,9275),
+(11283,10525), (11289-11366, 14875)).
 
 ## The five lines from `wl`
 
@@ -18,88 +35,139 @@ a nested bundle (x 7790-7930), bend twice (y 7560-7700 and y 7250-7480) and run 
 a crossing field of horizontal poly lines and vertical metals (x 6330-7700, y 7150-7700).
 There each ends on a pad with a contact to one vertical metal.
 
-| Line (name in `wl`) | Channel y | Turns north at x | Ends on | Then |
+Centre lines as measured in run 2 (the drawn poly is 18 wide on them):
+
+| Line | Channel y | Route west of the channel | Ends on | Then (other packages) |
 |---|---|---|---|---|
-| bus line B's line (`r4_b0_q`) | 7831-7849 | 7925, then 7832 | pad, contact (7466,7343) | metal x 7455-7478 **north** (seen to y 7150) |
-| `ck_a` | 7873-7891 | 7880, then 7787 | pad, contact (7419,7387) | metal x 7410-7432 **north** (seen to y 7150) |
-| `rc_stepreq_n` (row counter step, active low) | 7917-7935 | 7839, then under the wide metal at x 7753 | after y 7436 west, x 7407 south, y 7519 west through the whole crossing field, x 6300 north, y 7471 west: pad, contact (5838,7470) | metal x 5830-5852 north to a contact (5838,5585); poly west along y 5585 through a second crossing field to a contact (3518,5587); metal west and north to a contact (3283,5238); poly east, north and west along y 5018 to the output node of the step gate at (2975,5035): block `tla` |
-| `rc_eq_r7` (band H1's line) | 7962-7980 | 7792, then x 7709 | after y 7477 west, x 7450 south, y 7562 west: pad, contact (7031,7560) | metal x 7025-7048, direction not followed |
-| R2 match (`h_eq_r2`) | 8006-8024 | does not turn | pad, contact (8340,8010) | metal x 8330-8352, not followed |
+| `r4_b0_q` (bus line B's line: R4's bit 0) | 7844 | north at x 7921 to y 7560; west to x 7835; north to y 7344; west | pad, contact (7466,7343) | metal x 7455-7478 north: `busl` piece `yb`, to `tc2` |
+| `r7_b0_q` (bus line C's line: R7's bit 0; run 1 called it `ck_a`, as `wl` did until `mra` run 12) | 7888 | north at x 7880 to y 7605; west to x 7791; north to y 7387; west | pad, contact (7419,7387) | metal x 7410-7432 north: `busl` piece `ya`, to `tc2` |
+| `rc_stepreq_n` (row counter step request, active low) | 7931 | north at x 7837 to y 7649; west under the wide metal x 7725-7775 to x 7753; north under that metal to y 7430; west to x 7407; south to y 7519; west through the whole crossing field; north at x 6300 to y 7472; west | pad, contact (5838,7470) | (this file) metal x 5830-5852 north to a contact (5838,5585); poly west along y 5587 through a second crossing field to a contact (3518,5587); metal west and north (x 3272-3294) to a contact (3283,5238); poly east to x 3324, north to y 5018 and west onto the output box of the step gate, `tla`'s `B 3042,5012:3071,5049` |
+| `rc_eq_r7` (band H1's line: R7's match) | 7975 | north at x 7792 to y 7694; west under the wide metal to x 7707; north to y 7474; west to x 7450; south to y 7561; west | pad, contact (7031,7560) | metal x 7025-7048 north: `busl` piece `ha`, to the data of `tl5`'s latch a |
+| `h_eq_r2` (R2's match) | 8017 | does not turn; the row ends at the pad | pad, contact (8339,8015) | metal x 8330-8352 north: track c of `cdp2`'s row C, slice 1, to the HSYNC latch's set input (`eof` run 123) |
 
 So the row counter's step signal is made in the **top-left logic**, by a three-input NOR
-at (2975,5035) (`notes/blocks/tla.md`). `ck_a` and bus line B's signal go north on two metals at x 7421
-and x 7467 (west edge of the central datapath, towards the top-centre logic).
+at (2975,5035) (`notes/blocks/tla.md`), and comes east on this wire to `wl`'s clock generator.
 
-Two corrections to cdp2's notes on channel 3: the four lines turn **north** at its west
-end, not down; and the whole channel has now been read in the clean shot from x 7950 to
-x 11040: there is no contact on any of the five lines on the way (cdp2 had looked at two
-slices only).
+Two corrections to cdp2's notes on channel 3 (run 1): the four lines turn **north** at its west
+end, not down; and the whole channel has been read in the clean shot from x 7950 to x 11040:
+there is no contact on any of the five lines on the way.
 
-Stretches that lie under metal and cannot be seen in the metal shots: `rc_stepreq_n` and `rc_eq_r7`
-under the wide vertical metal x 7725-7775 (y 7430-7700), all crossings in the crossing
-field, and the piece of the first line of the bundle (not one of ours) that runs down
-under the metal x 7300-7322. Read with `tools/classmap.py --open`.
+## Run 2: survey of the bus field (2026-12-22)
 
-## Other things seen at the bus field's top (not drawn)
+Everything run 1's notes listed as not done had been drawn by other packages since. Checked with
+three scans of the whole region, each of every trace file (no `TRACE`):
 
-- `rc0_n` (poly y 7441-7462) ends at a contact (11022,7432) under a metal x 11010-11035
-  that goes north; `rc0` (poly y 7486-7508) ends at a contact (11022,7503) under a
-  metal x 11010-11032 that goes **south**, stepping one pitch east at y 7600-7650, at
-  y 8580-8640 and again at y 9280-9320, and on down the bus field.
-- The load strobe of cdp2's row C (`wr_r10`, poly y 7790-7808) ends at a contact
-  (10893,7797) under the top of a metal x 10880-10905 that goes south.
-- Band H4 (`rst_cnt`) runs on west of x 11040 along y 7200-7222: not followed.
+- **Vertical metals.** `tools/bw_cuts.py h 10640 11480 6900 17200 25` (413 row cuts, both chips'
+  metal test): 4,841 runs, 25 not covered by a metal item. Seventeen of those are one metal,
+  x 11108-11117 from y 7285 to y 7960: `rc_eq_r7`'s, which `trace/wl.txt` line 322 draws about
+  10 px west of its body; the other eight are staircase diagonals drawn a few px off (Not done).
+  The same with `--r 150 --g 110 --min 8` (dim metal): 5,320 runs, 75 uncovered, none forming a
+  line but that one.
+- **Horizontal metals.** `tools/bw_cuts.py v 6900 17200 10640 11480 40` (22 column cuts): 1,001
+  runs, 51 uncovered, all edge slivers of vertical metals that the cut runs along (x 11120 beside
+  the metal x 11113; x 11480 beside `wl`'s vss rail) or staircase corners (views `s2`-`s4`).
+- **Poly and diffusion rows.** `tools/bw_prows.py 10650 11470 20 6900 17200` (42 columns): no
+  uncovered row. The three places where three or more adjacent columns agree are blemishes on
+  plain metals over field ((10890-10950, 6949-7006), view `p1`), the grey-khaki under the middle
+  of the wide supply metal at (10650-10750, 14150) (view `p2`; trap 1) and three spots under the
+  metals x 10895-10940 whose colours are those of the rows 15 px above and below (`tools/px.py
+  row`). Control: the rows `rc0_n` and `rc0` (y 7441-7462, 7486-7508) are found on every column
+  from x 11030 to x 11270.
+- `wl`'s "bus line D's contact (11656,9317) and G's west end": drawn (`trace/wl.txt` lines 27-28
+  and 403-404, `trace/mra.txt` lines 1090, 1093; view `dg1`). Band H4 (`rst_cnt`) west of
+  x 11040: drawn (`busl`, piece `ye`). `rc0_n`'s and `rc0`'s metals at x 11022 and `wr_r10`'s at
+  x 10893: drawn (`fld`, `wrs`).
+- **R72** for this file: `tools/busl_cland.py bw` lists none of its eight contacts; each lies on
+  a poly pad at the end of this file's own wire, none on a lone box.
 
-## Survey of the bus field itself (y 9400-17200)
+Limits of the scans, as their docstrings say: a metal that is dark over what lies under it or
+that only one chip shows is not found; an open diffusion is not found by the row scan.
 
-About twenty vertical metal lines, x 10760-11480 at their widest. Where a line leaves the
-field to the east the ones to its west step one pitch (43-44 px) east by a diagonal, so a
-line's x changes along its length. Two staircases of contacts tie eight of the lines to
-eight horizontal poly lines of the central datapath: at y 10345-10650 (contacts from
-(10890,10355) to about (11200,10630)) and at y 13300-13620 (from (11070,13450) to
-(10890,13610)): an eight-line bus between cdp3's rows and cdp4's rows. The field's lines
-must be read in the clean shot end to end (tracing guide, trap 10); a 1x metal view shows
-only the staircases.
+## Run 2: the five routes re-read (2026-12-22)
 
-## Not done
+What decides each route, and the measurement:
 
-Everything in the survey; the far ends of the five lines (table); H4 west of x 11040.
+- **Channel 3, x 7950-11040: no row changes track under a metal (trap 10, R74).**
+  `tools/bw_rail.py h X0 X1 7815 8050 --step 4` across each of the 13 metals of 30-45 px that
+  cross the channel (x 8381-8423, 8598-8641, 8773-8815, 8989-9032, 9173-9205, 9380-9421,
+  9552-9594, 9776-9811, 9942-9979, 10159-10200, 10332-10375, 10548-10591, 10723-10758) and the
+  six thin metals of the bus field's west edge (x 10800-11033): on every cut under the metal the
+  clean shot has the same five salmon bands, centres 7844, 7888, 7931, 7974, 8017 (+-2), 11-16 px
+  wide; 222 cuts in all. Extra bands appear only at y 8042 (another row, south of the channel) and,
+  under the middle of the metal x 10159-10200 on two cuts (x 10181, 10185), 10-11 px at y 7861 and
+  y 7995 (the grey-khaki of a wide metal's middle, trap 1: not on the cuts beside them). In the
+  open the rows are plain orange bands (views `c1`, `c2`). `h_eq_r2`'s row is absent west of its
+  pad: under the metal x 7989-8031 the cuts show four rows.
+- **The bundle, x 7690-7960.** `tools/bw_rail.py v Y Y 7690 7960 --open --who` at twelve heights
+  and `h X X 7300 8000 --open --who` at nine columns: at every cut each band is covered by the
+  item it should be and the count is right (four legs at y 7720-7800: x 7793, 7837, 7881, 7920;
+  then 7706 / 7753 / 7792 / 7835 after the first bend), so the four nested lines keep their
+  order through both bends. View `n1`; overlay `ov1`.
+- **The two hops under the wide metal x 7725-7775** (`rc_stepreq_n` north on x 7753 from y 7649
+  to y 7430; `rc_eq_r7` west along y 7693): clean shot, `tools/bw_rail.py v Y Y 7690 7800` at
+  twelve heights and `h X X 7400 7730` at eight columns: one salmon leg x 7753 (12-14 wide) on
+  every cut from y 7440 to y 7640, entered from the east at y 7648 (cuts x 7760, 7772) and left
+  to the west at y 7430 (cuts x 7724, 7736); one row y 7693 on every cut x 7724-7772. Neither
+  touches the other (the leg ends at about y 7655, the row's north edge is at y 7687).
+- **The knot x 7300-7490, y 7405-7555** (view `k1`, four shots at 3.3x): `rc_stepreq_n` comes
+  west along y 7430, turns south at x 7398-7416 and west again along y 7519; `rc_eq_r7` is the L
+  inside it (x 7441-7459). West of the leg an open pocket of field (x 7373-7398, y 7470-7505)
+  lies between it and another net's poly L (the row y 7463-7483 that turns north at
+  x 7352-7372 under a metal).
+- **The crossing field, row y 7519, x 6300-7400** (views `x1`, `x2`): no vertical metal widens
+  into a pad on the row; the row is unbroken salmon under each. At x 6291-6309 it turns north to
+  the row y 7472. On that row a horizontal metal of another net lies on the poly from x 5967 to
+  x 6173 and turns away at both ends without a pad, a ring or a hole (view `w1`; trap 13).
+- **The metal x 5841, y 5571-7484.** `tools/tl5_tracks.py v 5841 5560 7490`: no stretch of 25 px
+  without metal in both chips; the longest, y 6701-6732, is where it crosses the poly row
+  y 6704-6722, over which all three metals of that field are dark in both chips while the clean
+  shot keeps its protected salmon under each (view `m1`). Clean-shot holes only at its two end
+  pads. `tools/eof_marm.py v 5841 5600 7450 --w 22`: no flank without an edge line (no arm); the
+  same for the metal y 5588 (x 3300-3520) and x 3283 (y 5250-5580).
+- **The row y 5587, x 3530-5830** (the second crossing field): `tools/bw_rail.py h 3530 5830
+  5545 5630 --step 10`, clean shot and `--open`: found on 212 of 231 cuts, centre 5579-5593,
+  median 5587; the 19 misses are single cuts at metal edges. Views `y1`-`y3`: the pads in this
+  field are on the rows above and below (y 5545, y 5630), none on this row.
+- **The west end** (views `e1`, `e2`): the metal L from the pad (3518,5587) is the outermost of
+  the nested metals there; the poly from the pad (3283,5238) runs north under `tl2`'s metal
+  x 3317-3340 and west along y 5018 onto `tla`'s box.
+- **The eight contacts**: each is a pad at the end of a row with a ring and bright centre in the
+  metal shot and a hole in the clean shot (`tools/px.py row Y X-16 X+16 4 acid1b,acid,acid1`:
+  red about equal to green or under it at the centre, against the pad's salmon about 220/165/115
+  beside it). (8339,8015) reads so on the column (`px.py col 8338 7980 8040 5`: 163/163/99,
+  151/151/88 at y 8015-8020), 5 px south of where run 1 had its centre.
 
-## Corrections (coordinator, from the handoffs of `busl` run 16, 2026-11-21)
+Geometry changed in run 2 (all between the same ends): the five channel rows moved 2-6 px south
+onto their centre lines; legs x 7925 -> 7921, 7832 -> 7835, 7839 -> 7837, 7787 -> 7791,
+7709 -> 7707; rows y 7436 -> 7430, 7477 -> 7474, 7471 -> 7472, 7345 -> 7344, 7562 -> 7561;
+`rc_eq_r7`'s metal stub cut at the pad's ring (y 7590 -> 7576: no metal south of the pad);
+`h_eq_r2`'s contact moved to (8339,8015). `tools/t.sh bw sameconn.py d296eef` and
+`.venv/bin/python tools/sameconn.py d296eef`: both `connections identical`.
 
-- The table's row `rc_eq_r7` ("metal x 7025-7048, direction not followed") and the comment in `trace/bw.txt`: the metal goes north on x 7034 to a corner (7034,6957), west along y 6957 to a pad (6188,6956), and by a poly row, a diagonal and the poly column x 5454 onto `tl5`'s poly end (5453,6350): it is the data of `tl5`'s latch a (`busl`, piece `ha`).
+## Ports
 
-## Corrections (coordinator, from the handoffs of `cdp3`, `cdp4` runs 4-15, `eof` runs 36-51 and `regs` runs 5-6, 2026-11-21)
+| Name | Layer | Where | Dir | What |
+|---|---|---|---|---|
+| `rc_stepreq_n` | P | (3050, 5009-5027) | in | onto the output box of the step gate (`tla`) |
+| `rc_stepreq_n` | P | (11045, 7922-7940) | out | onto `wl`'s row, to the row counter's clock generator |
+| `r7_b0_q` | P | (11045, 7879-7897) | in | `wl`'s row from bus line C |
+| `r7_b0_q` | M | (7410-7432, 7150) | out | metal north of the pad (7419,7387): `busl` piece `ya` |
+| `r4_b0_q` | P | (11045, 7835-7853) | in | `wl`'s row from bus line B |
+| `r4_b0_q` | M | (7455-7478, 7150) | out | metal north of the pad (7466,7343): `busl` piece `yb` |
+| `rc_eq_r7` | P | (11045, 7966-7984) | in | `wl`'s row from band H1 |
+| `rc_eq_r7` | M | (7025-7048, 7530) | out | metal north of the pad (7031,7560): `busl` piece `ha` |
+| `h_eq_r2` | P | (11045, 8008-8026) | in | `wl`'s row from bus line G |
+| `h_eq_r2` | M | (8330-8352, 7990) | out | metal north of the pad (8339,8015): `cdp2`'s track c |
 
-- Survey of the bus field: "an eight-line bus between cdp3's rows and cdp4's rows" is the read bus of R12-R17
-  (`rd_b(7-#)` = `cdp4_n_s#`, firm; `regs` run 6, `cdp4` run 4) and runs on south of `cdp4`'s staircase to the
-  bottom bus. The lower staircase of contacts begins at (11200,13330) (column 0), its second pad at about
-  (11157,13375), not at (11070,13450); the upper one ends at (11200,10664), not about (11200,10630).
-- The field's westmost two lines are other nets: x 10852 is `rst_lat` (a reset copy, from `trunks`' diagonal
-  up to y 3592), x 10808 is `cdp4_w10808` (the output of an undrawn unit of `bc2` at about (10620-10780,
-  15750-15860)); both drawn by `cdp4` run 12.
+`tools/ports.py --prefix bw`: the three metals meet `busl`'s and `cdp2`'s ports under the same
+names; the east ends lie on `wl`'s rows (`wl` has no ports file); the extraction joins all ten.
 
-## Corrections (coordinator, from the handoffs of `busl` runs 17-18, 2026-11-24)
+## Ambiguities
 
-- The metals north of the pads (7419,7387) (`ck_a`) and (7466,7343) (`r4_b0_q`), "seen to y 7150", are followed
-  (`busl` run 18, pieces `ya`, `yb`): north to corners (7424,6762), (7468,6718), west to end pads (6491,6759),
-  (6538,6717), and by poly columns north to `tc2`'s pads: `ck_a` and `r4_b0_q`. The two metals lie on
-  `fld`'s poly rows y 6756 / y 6712 for 380 / 420 px without a contact (`busl`'s Ambiguity 23).
+None open. The metal that lies on `rc_stepreq_n`'s row y 7472 for 200 px (x 5967-6173) and the
+dark stretch of the metal x 5841 over the row y 6704-6722 are described above with what decides
+them.
 
-## Corrections (coordinator, from the handoff of `eof` run 86, 2026-12-01)
+## Review
 
-- The table's row of band H1's line and "Stretches that lie under metal": the line is R7's match, `rc_eq_r7` (`eof` run 86,
-  piece `h1e`; firm); its source is R7's comparator in `rdp1`, by the row y 6814-6834 and `wl`'s band H1.
-
-## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
-
-- `trace/bw.txt`, the comment "under a vertical metal x 8330-8352 (not followed)" at the R2 match's pad
-  (8340,8010): the metal is track c of `cdp2`'s row C, slice 1, followed north to the pad (8332,6954) and from
-  there to the HSYNC latch's set input (`eof` run 123). Whether it is joined to R10's bit 6 on the way is AMB-075.
-
-## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
-
-- The wire this file calls `ck_a` from the counters to the top-centre logic is **`r7_b0_q`** (`mra` run 12, review round 11: bus lines B and C of the channel below row r3 step one track under the vss rail; `notes/blocks/mra.md`, "Run 12", U). It has gates and no driver in the trace. Lines 24 and 84: the pad (7419,7387) and the metal
-  north of it are `r7_b0_q`'s.
-- Line 98: the line x 8336 is not joined to R10's bit 6 (`cdp2`, 2026-12-17: there is no contact at (8337,7698); R70, AMB-075).
-- Not done, "From `regs` run 1: an undrawn structure": drawn by `mra` run 8; no write strobe contacts it (AMB-040).
+(Run 1, 2026-11-15, was serial work before the review rule and had none.)
