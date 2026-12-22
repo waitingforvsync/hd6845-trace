@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-22 00:52 +0000 |
-| Updated | 2026-12-22 01:46 +0000 |
-| Region | 2440-10480 x 18500-19320; 2340-2560 x 7850-18500 |
-| What | R4: re-read ck_out's branches N and B at 2-4x: the wide polys x 9337 and x 10350, the bottom trunk y 18947 and the left-edge trunk x 2504 (run 5) |
+| Updated | 2026-12-22 02:49 +0000 |
+| Region | 9740-13500 x 15890-18110; 13380-13450 x 13460-14710 |
+| What | R4: re-read rst_a west of (13480,17150), h_eq_r1 from the strobe channel to (10940,17598), h_eq_r0/h_eq_r1 north of y 14690, at 2-4x (run 6) |
 | Branch | trunks |
 | Status | tracing (part merged 5dc6257 at 2026-12-22 02:48 +0000) |
