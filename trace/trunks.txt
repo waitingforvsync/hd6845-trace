@@ -54,6 +54,10 @@ C 9337,19253
 P 9328,19268 y18928 w=38            # wide poly, 9309-9347
 C 9337,18945
 # (N)
+# trunks run 5 (2026-12-22, R4): the branch re-read at 2.5-4x in three to five shots, from the clock block's metal
+# (clock.txt, M 9380,19240:9545,19262) to the ring: as drawn, no tap. Each wide poly is one column from pad to pad;
+# the VCC bus branch y 19100-19150 (over the first), line S's metal and bc2's VCC band (over the second) and clk's
+# wide poly x 9440-9477 (under the metal y 18929) cross with no contact (notes/blocks/trunks.md, "Run 5", piece con).
 M 9322,18929 x9890 y18951 x10360 y18914 w=20
 C 10356,18926
 P 10350,18940 y18540 w=40           # wide poly, 10330-10370, under the VCC band and the S line
@@ -64,9 +68,15 @@ M 10320,17908 x10230 w=16           # ck_out #1 turns left along y 17900-17915; 
 C 10358,18470 s=22x22
 P 10345,18470 x10600 w=24           # poly right, the gate of eof's inverter eof_w16040 (eof run 106); the contact has a hole in all three stripped shots (trunks run 2)
 # (B)
+# trunks run 5 (2026-12-22, R4): the poly row under the VCC pad's bus, the pad (8567,18946), the trunk to the
+# south-west corner and the tap (6148,18948) re-read at 1-5.6x in three to five shots: as drawn, one tap. The metal's
+# body is y 18947-18957 (y 19034-19044 on the jog; the legs x 5318-5330 and x 4601-4614): it was drawn 5-6 px north
+# of that, and the legs 4 px off, until then. It lies over eof's poly row for x 7352-7548 (eof.txt, P 7352,18916:
+# 7548,18956) and crosses pads_out's three input polys (x 3617-3642, 5570-5595, 7717-7742) with no contact; bl1's
+# poly row y 18918-18940 (x 5261-5360) runs along its north edge with no contact (piece cob).
 P 9350,18937 x8552 w=34
 C 8567,18946
-M 8582,18947 x5320 y19033 x4611 y18950 x2504 y18300 w=17   # bottom trunk, then up the left edge (followed at 1x to y 18300)
+M 8582,18952 x5324 y19039 x4608 y18952 x2504 y18300 w=17   # bottom trunk, then up the left edge
 C 6148,18948 s=24x24                # tap: poly up into the cell at 5950-6160 x 18790-18940
 P 6148,18962 y18850 w=24
 
@@ -318,8 +328,11 @@ N M 12400,17692 rst_lat
 # x 4614 and 5324) to x 8580, i.e. to the contact (8567,18946) of branch (B) above. So the
 # trunk climbs the whole left edge to the pad (2500,7907) of the inverter that makes clk_tl
 # (trace/tla.txt) and goes on from there to the foot of the top-left logic.
-# Contact candidates along it about every 608 px (y 8360, 8965, 9573, 10181, 10831, 11440 ...):
-# its taps into the left column of the left array, not looked at.
+# trunks run 5 (2026-12-22, R4): re-read from the south-west corner to y 7990, where tla's metal (tla.txt,
+# M 2500,7895 y8000) carries it on to the pad (2500,7910): one metal, as drawn. Its taps are fourteen pads, each the
+# input pad of one of mal's cells (mal.txt, the @inst lines of ral's cell: contacts at y 8349, 8955, 9562, 10170,
+# 10821, 11428, 12230, 12924, 13576, 15700, 16395, 17081, 17731, 18382); 36 poly rows of mal, larr, bl0 and tl1
+# cross under it with no contact (notes/blocks/trunks.md, "Run 5", piece col).
 M 2504,18310 2500,7990 w=18
 
 # ====================================================================

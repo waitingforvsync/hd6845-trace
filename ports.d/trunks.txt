@@ -1,4 +1,4 @@
-# Ports of trunks: the ends of the wires runs 2 to 4 (2026-12-19, 2026-12-21, 2026-12-22) re-read. The other wires' ends are not in this file yet
+# Ports of trunks: the ends of the wires runs 2 to 5 (2026-12-19, 2026-12-21, 2026-12-22) re-read. The other wires' ends are not in this file yet
 # (notes/blocks/trunks.md, Not done).
 # NAME        LAYER  X,Y                DIR  note
 rst_ck        M      13840-13858,18590  in   line S: from inrow's gate 0 (its metal x 13838-13860 from the contact (13850,18537))
@@ -22,3 +22,20 @@ rst_a_n       M      13664-13684,16600  in   line X: from bd1's vertical x 13672
 rst_a_n       P      13768-13794,18165  out  line X: onto the gate poly of inrow's gate 0 (inrow.txt, P 13765,18150 ...)
 e_b           P      16663-16705,18140  in   the wide poly from inrow's E buffer, under the contact (16690,18118)
 e_b           M      16162-16178,17400  out  into bd2's region (bd2 draws it from y 17100, with its tap (16166,17037); this file draws it on to y 16400)
+ck_out        M      9390,19241-19261   in   branches N and B: from the clock block's metal y 19240-19262 (clock.txt, M 9380,19240:9545,19262)
+ck_out        P      6136-6160,18936    out  the tap (6148,18948)'s poly, north into bl1's cell (bl1's port 6151,18948: gates CK1)
+ck_out        M      2491-2512,7990     out  the left-edge trunk's top: on by tla's metal (M 2500,7895 y8000) to the pad (2500,7910), the gate of the inverter that makes clk_tl
+ck_out        M      2504,8349          out  tap of the left-edge trunk: the input pad of mal's cell m0 (contact drawn by mal)
+ck_out        M      2504,8955          out  tap of the left-edge trunk: the input pad of mal's cell m1 (contact drawn by mal)
+ck_out        M      2504,9562          out  tap of the left-edge trunk: the input pad of mal's cell m2 (contact drawn by mal)
+ck_out        M      2504,10170         out  tap of the left-edge trunk: the input pad of mal's cell m3 (contact drawn by mal)
+ck_out        M      2504,10821         out  tap of the left-edge trunk: the input pad of mal's cell m4 (contact drawn by mal)
+ck_out        M      2504,11428         out  tap of the left-edge trunk: the input pad of mal's cell m5 (contact drawn by mal)
+ck_out        M      2504,12230         out  tap of the left-edge trunk: the input pad of mal's cell m6 (contact drawn by mal)
+ck_out        M      2504,12924         out  tap of the left-edge trunk: the input pad of mal's cell m7 (contact drawn by mal)
+ck_out        M      2504,13576         out  tap of the left-edge trunk: the input pad of mal's cell m8 (contact drawn by mal)
+ck_out        M      2504,15700         out  tap of the left-edge trunk: the input pad of mal's cell m9 (contact drawn by mal)
+ck_out        M      2504,16395         out  tap of the left-edge trunk: the input pad of mal's cell m10 (contact drawn by mal)
+ck_out        M      2504,17081         out  tap of the left-edge trunk: the input pad of mal's cell m11 (contact drawn by mal)
+ck_out        M      2504,17731         out  tap of the left-edge trunk: the input pad of mal's cell m12 (contact drawn by mal)
+ck_out        M      2504,18382         out  tap of the left-edge trunk: the input pad of mal's cell m13 (contact drawn by mal)
