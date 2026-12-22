@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-22 00:52 +0000 |
-| Updated | 2026-12-22 02:49 +0000 |
-| Region | 9740-13500 x 15890-18110; 13380-13450 x 13460-14710 |
-| What | R4: re-read rst_a west of (13480,17150), h_eq_r1 from the strobe channel to (10940,17598), h_eq_r0/h_eq_r1 north of y 14690, at 2-4x (run 6) |
+| Updated | 2026-12-22 03:44 +0000 |
+| Region | 5150-6740 x 1940-2580; 5150-5370 x 2540-6170; 7480-9490 x 18740-19920 |
+| What | R4: re-read res_b and lpstb_b from the pads' buffers to (5190,6065), (5232,6105), and clk from the clock block to (7500,18772), at 2-4x (run 7) |
 | Branch | trunks |
 | Status | tracing (part merged 26b746d at 2026-12-22 03:38 +0000) |
