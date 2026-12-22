@@ -1,34 +1,31 @@
 # teststr: test structures, die marking, edge stripes, alignment marks
 
 Package `teststr`: what on the die is not part of the circuit. `trace/teststr.txt`, `ports.d/teststr.txt` (no ports),
-`floorplan.d/teststr.txt`, `tools/teststr_edges.py`.
+`floorplan.d/teststr.txt`, `tools/teststr_edges.py`, `teststr_rect.py`, `teststr_letters.py`, `teststr_segs.py`.
 
 ## Status
 
-Runs 1-2 (2026-12-22, Tom Seddon's runner, Fable 5.2). Drawn: the three probe-pad structures E, A/S, D north of the
+Runs 1-3 (2026-12-22, Tom Seddon's runner, Fable 5.2). Drawn: the three probe-pad structures E, A/S, D north of the
 top-right bus field (x 14884-17604, y 2582-3178: ten pads, four letters, four devices, a poly serpentine; 3
 transistors); the five alignment squares south of them (15972-16730 x 3397-3724), as far as their frames are metal,
 poly or diffusion; the three corner alignment marks (an L of metal each); the eight letters of the die marking
-"HD46 / 505S" (12199-13759 x 2228-3008: metal over diffusion). The extraction has 36 nets and 3 transistors, none
-joined to the circuit; one `?` item (square 4's ring of diffusion, on which the two chips disagree: Ambiguity 4);
-review round 2 found nothing that changes a connection. Not drawn: the two figures east of the die marking, the die edge's stripes; and
-in the marks the frames of layers the trace has no letter for (windows) and three layers that could not be classed
-(Ambiguities 3-5).
+"HD46 / 505S" (12199-13759 x 2228-3008: metal over diffusion); and, run 3, the two figures east of the marking: the
+stack (13946-14121 x 2421-2649: one transistor whose gate is tied to its source by a buried contact, two contacts,
+three metal strips) and the plate (14197-14609 x 2423-2659: a metal plate on an active area, a contact figure, a poly
+5 in an opening shaped like a 6, an island of metal). The extraction has 43 nets and 4 transistors, none joined to
+the circuit; one `?` item (square 4's ring of diffusion: Ambiguity 4). Not drawn: the die edge's stripes; the frames
+of layers the trace has no letter for (the windows in the marks, the figure 9 on the plate) and three layers that
+could not be classed (Ambiguities 3-5, 8); the active area under the plate's poly 5 (Ambiguity 7).
 
 ## Not done
 
-1. **The two figures east of the die marking** (seen at 1.8x only, `mid-ov.png`; their south ends, below y 2640, not
-   yet): (13940-14130 x 2410-2650), a small stack of overlapping rectangles of several layers, metal strips over poly
-   and diffusion: it may hold poly on diffusion, so read it as a device; (14190-14600 x 2420-2650), a metal plate with
-   a figure "9" (outlines under the metal) and a figure "5" (poly-coloured, in an opening of the plate). Take this
-   next.
-2. **The die edge's stripes** 100-19700 x 100-280, 100-280 x 100-20870, 100-19700 x 20712-20870, 19529-19700 x
+1. **The die edge's stripes** 100-19700 x 100-280, 100-280 x 100-20870, 100-19700 x 20712-20870, 19529-19700 x
    100-20870: first read whether they are separate from the VSS ring all the way round (`notes/blocks/padring.md`,
-   Not done 3 and 4, Ambiguities 12, 17, 21).
-3. The layers not classed in the marks (Ambiguities 3-5): nothing more is to be had from these five shots; they wait
-   for a decision or another photograph.
-4. Whether device A and the field strip of device S should be in the netlist, and how (Ambiguity 1): the
-   coordinator's to decide.
+   Not done 3 and 4, Ambiguities 12, 17, 21). Take this next: it is the last piece of the package's row.
+2. The layers not classed in the marks (Ambiguities 3-5) and the figure 9's layer (Ambiguity 8): nothing more is to be
+   had from these five shots; they wait for a decision or another photograph.
+3. How devices that are not switches are represented: device A and the field strip of device S (Ambiguity 1), the
+   poly 5 on the plate's active area (Ambiguity 7): the coordinator's to decide.
 
 ## Inventory
 
@@ -49,7 +46,8 @@ Outside that region (run 2):
 | alignment squares 1-5 | 15972-16730 x 3397-3724 | five box-in-box marks: a poly figure with two openings (a diffusion square in one, a metal square in the other), two active areas with windows, a metal frame |
 | corner marks | 747-928 x 810-991; 750-931 x 20071-20251; 18884-19064 x 20066-20247 | an L of metal over a nested L with a contact, at the north-west, south-west and south-east corners of the die |
 | die marking | 12199-13759 x 2228-3008 | "HD46" over "505S" (the chip's other name, HD46505S), strokes about 44 px, metal over diffusion |
-| two figures | 13940-14600 x 2410-2650 | not drawn (Not done 1) |
+| the stack | 13946-14121 x 2421-2649 | run 3: a bracket-shaped active area, a poly C, a buried contact, three metal strips, two contacts; one transistor |
+| the plate | 14197-14609 x 2423-2659 | run 3: a metal plate on an active area with a contact figure, an opening shaped like a 6 over a poly 5, an island of metal in the 6's loop; under the metal the outline of a figure 9 of another layer (not drawn) |
 
 Probe pads are plain metal squares of about 243 px with a window line 25-30 px inside the edge. Under each, the
 clean shot is green inside the window (100-110/173-181/86-94) with a pink rim, and chip 2's stripped shot pink
@@ -236,6 +234,101 @@ were read with `teststr_edges.py` (the 0's stepped corners: `col 12650 2650 2760
   contact's floor is mottled). So each letter is two floating nets, `teststr_mk_h` and `teststr_mk_h_dif` and so on
   (`d`, `4`, `6`, `5a`, `0`, `5b`, `s`).
 
+### The stack (run 3; traced; what it is for is believed)
+
+Thirteen items of five layers on 175 x 228 px, east of the die marking. Every edge is an edge-line centre in chip 2's
+metal shot, from `.venv/bin/python tools/teststr_segs.py x|y X0,Y0:X1,Y1` (the edge lines of a strip and the colour
+between each two, in four shots); the strips were x `13930,2426:14140,2436`, `13930,2470:14140,2482`,
+`13930,2505:14140,2520`, `13930,2555:14140,2580`, `13930,2603:14140,2612`, `13930,2625:14140,2632` and y
+`13955,2400:13990,2660`, `13990,2400:14008,2660`, `14019,2400:14025,2660`, `14031,2440:14037,2660`,
+`14050,2400:14062,2660`, `14080,2400:14091,2660`, `14099,2400:14105,2660`, `14111,2440:14118,2660`. Views:
+`r3-st5-metal.png`, `r3-st5-acid.png`, `r3-st5-acid1b.png` (5x), `r3-wstrip.png` (5x, four shots), overlays
+`r3-o-st-m.png`, `r3-o-st-a.png`.
+
+- **Active area, one piece shaped like a bracket**: a bar 13982-14095 x 2421-2443, a stem 14076-14095 down its east
+  end to y 2539, a block 13946-14095 x 2539-2641. The bar is diffusion by chip 2's stripped shot (red minus green 14
+  inside, -1 on the field beside it) and its metal shot (150/120/81 against 155/137/88); the stem reads the same
+  (140/110/73; stripped 125/102/69), and in the clean shot, in the open, like open poly (120/81/66: trap 28, a
+  narrow diffusion in the open). The block is green in the clean shot west of the strips (122/137/90) and tan under
+  them (191-196/172-174/125-128) out to x 14096, where it turns grey (138/121/96). In the strip x 14080-14091 there
+  is no edge line at y 2443 or at y 2539 in the two metal shots and the clean shot: bar, stem and block are one area.
+- **Poly, a C**: top bar 14015-14121 x 2458-2491, west stroke 14015-14039 down to y 2621, bottom bar 14015-14121 x
+  2595-2621 (open poly 152/108/58, 137/98/57 in chip 2's metal shot; orange and granular when stripped). Where the
+  west stroke and the bottom bar lie on the block the clean shot has gate colour under the strips: 238/156/111 (x
+  14019-14025, y 2541-2618, one stretch with no line across it), 242/171/122 (bottom bar under the centre strip);
+  the same poly north of the block, under the west strip's top, 202/140/97. The clean shot at 5x (`r3-wstrip.png`)
+  shows the stroke running into the bar with an inside corner at (14038,2598), the block's tan west of the stroke
+  from y 2540 to 2643 and south of the bar.
+- **A buried contact where the top bar lies on the stem** (14076-14095 x 2458-2491), not a channel: the crossing is
+  not poly-coloured in three shots, and the same bar 15 px further east is. `tools/teststr_rect.py
+  bc_ctrl=14528,14934:14542,14948 bc_ours=14080,2464:14091,2485 poly_e=14100,2464:14114,2485`: red minus green in
+  metal, metal1, acid, acid1b is 20, 15, 7, 19 on the crossing, 25, 20, 12, 16 on the control (the buried-contact box
+  of trap 24) and 43, 54, 31, 51 on the bar's poly. A gate looks like any poly (structure E's channel 174/128/59
+  against 167/116/62 over field). The box has a heavy outline: chip 2's stripped shot x 14073 and 14101, y 2458 and
+  2492.
+- **Metal, three strips** 22-24 px wide and 16-17 px apart: west 14006-14028 x 2525-2648, centre 14044-14067 x
+  2433-2649, east 14084-14108 x 2525-2648. The centre strip has two contacts: on the poly top bar at (14055,2478) (a
+  ring y 2465-2491 in both metal shots, a green hole 170/172/98 at y 2470-2478 in the clean shot, pale in chip 2's
+  stripped shot) and on the block inside the C at (14055,2567) (ring y 2549-2585, pale and pitted when stripped,
+  specks in the clean shot). Its north end lies on the bar's south edge for 10 px without a contact (teal when
+  stripped, no pit). The west and east strips have none: chip 2's stripped shot is teal under both (a metal's ghost
+  over oxide) and the clean shot plain tan, salmon or pink. Both metal shots have a dark band across the west strip
+  at y 2585-2600 that neither stripped shot has under it (`tools/t.sh teststr px.py col 14010 2574 2604 2 all`, `col
+  14021 ...`): a mark on the metal, not an edge beneath; the strip is drawn as one piece.
+- A red blob in a dark ring at (14033,2607) is in the clean shot only, in the 16 px gap between two metals: an
+  artefact (trap 35), not drawn.
+
+**Extracted**: net `teststr_stk_x` = the poly C, the bar, the stem, the block inside the C (14039-14095 x 2539-2595)
+and the centre strip; net `teststr_stk_y` = the block west of the west stroke and south of the bottom bar. One
+transistor, `t0 at 14027,2567 W/L 137/25 gate teststr_stk_x: teststr_stk_y <-> teststr_stk_x`: an L-shaped gate
+tied to its own source by the buried contact, the build of a depletion load. `teststr_stk_mw` and `teststr_stk_me`
+are the two outer strips, floating. Believed: a visual check pattern that holds one of everything the process makes
+(buried contact, both kinds of contact, a gate, metal lines at their spacing); it has no probe pad.
+
+### The plate (run 3; traced as far as the layers have letters)
+
+Views `r3-pl3-metal.png`, `r3-pl3-acid1b.png`, `r3-pl3-acid.png` (3x), `r3-five-*.png` (4.6x), `r3-tri.png`, overlays
+`r3-o-pl-m.png`, `r3-o-pl-c.png`. Strips: x `14170,2427:14625,2432`, `...,2452:...,2460`, `2492:2504`, `2528:2538`,
+`2570:2588`, `2620:2630`, `2646:2650`; y `14203,2400:14212,2675`, `14380,...:14400,...`, `14578,...:14588,...`,
+`14597,...:14605,...`, `14480,2425:14500,2660`, `14424,2425:14434,2660`, `14553,2500:14565,2660`.
+
+- **A metal plate** 14197-14609 x 2423-2659.
+- **An active area under it**, 14197-14593 x 2423-2659. Under the metal the clean shot is tan everywhere: 200/170/129
+  (west margin), 200/180/137 (between the figures), 188/166/131 (east), 200/181/138 (under the island), 197/177/132
+  (the 5's upper bay), the colour of diffusion under metal (the stack's block 188/164/118, the letters
+  195-198/173-176/131-134) and not of field under metal (186/128/125 under the stack's centre strip, 196/123/122
+  under the corner marks). The one bare patch in the plate's opening (14414-14444 x 2553-2606) is open diffusion:
+  green in the clean shot (107/119/83; the stack's block 125/155/98), red minus green 14 in chip 2's stripped shot
+  (the block 12, field 4) (`tools/teststr_rect.py plateW=14203,2540:14212,2640 ... rect=14423,2562:14434,2592`). Its
+  east edge is a line at x 14593 in all four shots, 16 px inside the metal's edge at 14609, with grey between in the
+  clean shot (144/130/107). On the other three sides only one line is seen (the metal's): the active area's edge
+  lies within it.
+- **A contact figure** joins the plate to the active area: pale and pitted in both stripped shots, specks in the
+  clean shot, a heavy outline in both metal shots. Four rectangles: 14262-14328 x 2442-2472, a stem 14306-14328 down
+  to y 2559, 14289-14328 x 2559-2609, a foot 14305-14343 x 2609-2640 (a figure 1 or 7 of the contact layer).
+- **A poly 5**, strokes 33-37 px, square ends and chamfered bends (the polygon in the trace; bars y 2439-2476,
+  2520-2553, 2607-2640, x 14412-14575). It is seen through an opening in the plate. **The opening is not the poly's
+  shape**: it is a figure 6 with chamfered bends, about 3 px inside the 5's outline where it lies on the poly, so the
+  metal covers the poly's rim and three of its corners. At the top bar's right end, y 2448, x 14552-14567 is bright
+  metal in both metal shots (205-224/180-194/88-106; 185-232/146-182/56-75) and salmon in the clean shot
+  (225/168/117 at y 2456: poly under metal) (`tools/t.sh teststr px.py row 2448 14534 14582 3 all`, `row 2456 ...`,
+  `row 2448 14406 14452 3 all`); the clean shot's textured red-brown (poly that was bare) follows the chamfered
+  opening and the salmon rim round it runs out to the square outline. The 6's lower left stroke (14414-14444 x
+  2553-2606) has no poly under it: the bare patch. A small triangular notch in the opening below the top bar's right
+  end (14530-14562 x 2476-2494) is in both metal shots (`r3-tri.png`).
+- **An island of metal** in the 6's loop, 14447-14541 x 2556-2604 with chamfered east corners: the bare patch on its
+  west (48 px of plain ground from y 2553 to 2606 at x 14424-14434, 28 px wide at y 2570-2588), bare poly on its
+  other three sides. Tan and flat under it in the clean shot (200/181/138, standard deviation of red 1), fringes when
+  stripped: on oxide, no contact.
+- **A figure 9** (outer 14217-14372 x 2443-2640, loop 14248-14345 x 2472-2531, tail y 2610-2640) is a thin outline
+  under the metal in all four shots, with the same tan inside and outside it (197/175/130 in its stroke, 199/178/135
+  in its loop, row y 2492-2504). Not active area against field, not poly: a layer the trace has no letter for
+  (Ambiguity 8). Not drawn.
+
+**Extracted**: `teststr_plate` (the plate and the active area, joined by the contact figure), `teststr_plate_5` (the
+poly, floating), `teststr_plate_isl` (the island, floating). No transistor: the active area is not drawn under the
+poly (Ambiguity 7). Believed: the masks' identification figures, one figure to a layer.
+
 ### Registration
 
 Chip 1's clean shot lies about 5 px west of the chip-2 frame at the D structure (x 17300: the poly strip and the
@@ -291,6 +384,19 @@ None: no net of these structures reaches another package. `ports.d/teststr.txt` 
    (drawing them as `?` items is the alternative), or another photograph.
 6. **How much bigger the letters' diffusions are than their metal**: 0-5 px by the three measures under "Die
    marking"; drawn 3. Geometry only.
+
+7. **The poly 5 on the plate's active area: a gate with one net all round.** The active area is seen on every side
+   of the 5, in both its bays and in the bare patch; what lies under the poly itself is not seen in any shot (in the
+   open a poly's colour does not say what is under it, trap 38), and no edge line runs along the poly inside its
+   outline. If the active area runs on under the 5, as everything round it says, the 5 is a capacitor plate over
+   thin oxide whose channel has the net `teststr_plate` on every side. The extractor has no such device: drawn
+   through, it reports "1 diffusion terminals (expected 2)". Drawn: the active area in seven pieces that stop at the
+   poly's outline, so no device; nothing else changes either way (the poly floats). Settle by: the coordinator's
+   decision (a kind for a capacitor, if the visual 6845 wants the plate's active area whole).
+8. **The figure 9 on the plate and what layer it belongs to.** A thin outline with the same ground inside and
+   outside (above). A window in an oxide that leaves no step in colour under metal: the buried-contact mask with no
+   poly over it, the implant mask, or the passivation. Not drawn; no net depends on it. Settle by: a decision, or
+   another photograph.
 
 ## Review
 

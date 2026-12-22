@@ -7,4 +7,5 @@
 750,20071:931,20251  test  corner alignment mark (south-west) | an L of metal over a nested L with a contact; floating
 18884,20066:19064,20247  test  corner alignment mark (south-east) | an L of metal over a nested L with a contact; floating
 12199,2228:13759,3008  test  die marking HD46505S | "HD46" over "505S" in metal over diffusion, eight floating letters
-13940,2410:14600,2650  ?test  mask marks | two figures east of the die marking (a small stack of layers; a metal plate with the figures 9 and 5); not drawn
+13946,2421:14121,2649  test  process check pattern | a transistor with its gate tied to its source by a buried contact, a contact on poly, a contact on diffusion, three metal strips; no pad, floating
+14197,2423:14609,2659  test  mask identification figures | a metal plate on an active area: a poly 5 in an opening shaped like a 6, a contact figure, the outline of a 9; floating

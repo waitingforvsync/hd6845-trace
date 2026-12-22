@@ -478,6 +478,8 @@ Probe pads of the process-monitor structures north of the top-right bus field. N
 | `teststr_sq12_poly`, `teststr_sq1_dif`, `teststr_sq2_m`, `teststr_sq3_dif`, `teststr_sq4_dif`, `teststr_sq5_m` | the five alignment squares south of structure A/S (box-in-box marks, none joined to anything): the poly figure with two openings round squares 1 and 2; the diffusion square in its upper opening; the metal square in its lower one; the active areas of squares 3 and 4 (the ring of each that is seen); the metal frame of square 5 |
 | `teststr_mark_nw`, `teststr_mark_sw`, `teststr_mark_se` | the corner alignment marks: an L of metal at the north-west, south-west and south-east corners of the die, floating |
 | `teststr_mk_*` | the die marking "HD46 / 505S": one letter's metal (`teststr_mk_h`, `_d`, `_4`, `_6`, `_5a`, `_0`, `_5b`, `_s`) and the diffusion of the same shape under it (`..._dif`); no contact between the two, all floating |
+| `teststr_stk_x`, `teststr_stk_y`, `teststr_stk_mw`, `teststr_stk_me` | the stack east of the die marking (13946-14121 x 2421-2649; one transistor with its gate tied to its source by a buried contact, floating): the poly C, the active area's bar, stem and the part of its block inside the C, and the centre metal strip; the block outside the C, the transistor's other end; the west and the east metal strip, on oxide, joined to nothing |
+| `teststr_plate`, `teststr_plate_5`, `teststr_plate_isl` | the plate east of the stack (14197-14609 x 2423-2659; the masks' identification figures, floating): the metal plate and the active area under it, joined by a contact figure; the poly figure 5 seen through the plate's opening; the island of metal in the loop of that opening |
 
 ## Odd ones
 

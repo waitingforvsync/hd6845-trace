@@ -259,3 +259,72 @@ D 13713,2789:13762,3011
 D 13495,2919:13545,3011
 D 13495,2962:13762,3011
 N D 13737,2705 teststr_mk_s_dif
+
+# ================= the two figures east of the die marking (run 3) =================
+# Edges are edge-line centres in chip 2's metal shot (tools/teststr_segs.py x|y STRIP: the edge lines of a strip and
+# the colours between them in all four shots). Nothing here is joined to the circuit.
+#
+# ---- figure 1, the stack (13946-14121 x 2421-2649): one of everything the process makes, at small size:
+# a transistor whose gate is tied to its source by a buried contact, a contact on poly, a contact on diffusion,
+# three metal strips side by side (notes, "The stack").
+# One bracket-shaped active area: a bar, a stem down its east end, a block.
+D 13982,2421:14095,2443                        # bar
+D 14076,2440:14095,2542                        # stem, 19 px (no edge line at y 2443 or y 2539 on it: one area)
+D 13946,2539:14095,2641                        # block: green in the clean shot west of the strips, tan under them
+# One poly C: its top bar crosses the stem, its west stroke and bottom bar cross the block.
+P 14015,2458:14121,2491                        # top bar
+P 14015,2458:14039,2621                        # west stroke
+P 14015,2595:14121,2621                        # bottom bar
+B 14073,2455:14098,2494                        # buried contact where the top bar lies on the stem: not poly-coloured
+                                               # there in three shots, as the control box (14536,14941); heavy outline
+N P 14027,2500 teststr_stk_x
+N D 14085,2515 teststr_stk_x                   # stem, inner part of the block (14039-14095 x 2539-2595)
+N D 13970,2590 teststr_stk_y                   # the block west of the west stroke and south of the bottom bar
+# Three metal strips, 22-24 px wide, 16-17 px apart. Only the centre one has contacts.
+M 14006,2525:14028,2648                        # west strip: over the block's west part and the west stroke; no contact
+N M 14017,2535 teststr_stk_mw
+M 14044,2433:14067,2649                        # centre strip
+C 14055,2478 s=18x20                           # on the poly top bar: ring y 2465-2491, green hole in the clean shot
+C 14055,2567 s=18x32                           # on the inner diffusion: ring y 2549-2585, pale and pitted when stripped
+N M 14055,2520 teststr_stk_x
+M 14084,2525:14108,2648                        # east strip: over the block's east edge and the bottom bar; no contact
+N M 14096,2535 teststr_stk_me
+#
+# ---- figure 2, the plate (14197-14609 x 2423-2659): a metal plate on an active area, joined to it by a contact
+# figure; in the plate an opening shaped like a 6, through which a poly 5 is seen (notes, "The plate").
+# The active area, drawn where it is seen: everywhere under the metal (tan in the clean shot) and in the opening's
+# one bare patch (green). Under the poly 5 it is NOT drawn: what lies under the poly is not seen, and a gate with
+# one net all round it (a capacitor) is not a device the extractor has (notes, Ambiguity 7). Its east edge lies
+# 16 px inside the metal's; the other three are not separable from the metal's edge line.
+D 14197,2423:14412,2659                        # west of the 5
+D 14400,2423:14593,2439                        # north of it
+D 14400,2640:14593,2659                        # south of it
+D 14575,2430:14593,2650                        # east of it
+D [ 14447,2476 x14580 y2553 x14575 14540,2520 x14447 ]      # in the 5's upper bay
+D [ 14575,2603 x14580 y2645 x14548 y2640 ]                  # beside the bottom right bend
+D [ 14405,2553 x14525 14545,2570 y2590 14525,2607 x14405 ]  # in the 5's lower loop, and the bare patch west of it
+N D 14300,2500 teststr_plate
+# The poly 5: square ends, chamfered bends, strokes 33-37 px, the active area all round it and in both its bays.
+P [ 14412,2439 x14575 y2476 x14447 y2520 x14540 14575,2553 y2603 14548,2640 x14412 y2607 x14525 14545,2590 y2570 14525,2553 x14412 ]
+N P 14430,2500 teststr_plate_5
+# The metal plate, in pieces round its opening. The opening is a 6 with chamfered bends, 3 px inside the 5's outline
+# where it lies on the poly; its lower left stroke (14414-14447 x 2553-2607) has no poly under it and shows the
+# active area.
+M 14197,2423:14414,2659                        # west of the opening
+M 14400,2423:14609,2443                        # north of it
+M 14400,2637:14609,2659                        # south of it
+M 14572,2430:14609,2650                        # east of it
+M [ 14405,2435 x14440 y2443 14414,2468 x14405 ]            # corner over the 5's top left end
+M [ 14541,2435 x14580 y2480 x14572 y2473 14541,2443 ]      # corner over the top bar's right end
+M [ 14450,2473 x14530 14546,2494 14562,2473 x14580 y2560 x14572 y2557 14537,2523 x14450 ]   # the bay between top bar and
+                                               # middle bar; the notch in its north edge is a small triangular opening
+                                               # below the top bar's right end (both metal shots), bare active area
+M [ 14572,2602 x14580 y2645 x14546 y2637 ]                 # corner at the bottom right bend
+M [ 14405,2611 x14414 14443,2637 y2645 x14405 ]            # corner over the bottom bar's left end
+N M 14300,2600 teststr_plate
+C 14265,2445:14325,2470                        # the contact figure (pitted in both stripped shots): top bar,
+C 14309,2470:14325,2558                        # stem,
+C 14292,2562:14325,2606                        # wider part,
+C 14308,2606:14340,2637                        # foot
+M [ 14447,2556 x14522 14541,2572 y2588 14522,2604 x14447 ]   # the island of metal in the 6's loop: on oxide over the
+N M 14490,2580 teststr_plate_isl                           # active area, joined to nothing
