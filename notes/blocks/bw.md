@@ -171,3 +171,52 @@ them.
 ## Review
 
 (Run 1, 2026-11-15, was serial work before the review rule and had none.)
+
+### Round 1: full review, run 2 (2026-12-22 12:55 +0000)
+
+One fresh reviewer (Fable) for the batch of five wires, at commit 596972d4; 32 images in
+`cache/scratch/bw/review-1/`.
+
+Told to suspect: the channel rows under the wide metals (measured by the tracer with a text tool
+on the clean shot only), especially x 10159-10200 and x 8381-8423, and the join onto `wl`'s rows;
+the two hops under the metal x 7725-7775; the knot x 7300-7490; a tap in the crossing field on
+the row y 7519; the corner at x 6300; the metal lying on the row y 7472; the dark stretch of the
+metal x 5841 at y 6701-6732 and an arm or second contact along it; the row y 5587 (a break, a tap,
+a step); the pad (3283,5238), the turn at x 3324 and the join onto `tla`'s box; every corner of the
+nested bundle; which metal is on which of the pads (7419,7387) and (7466,7343); the pad
+(7031,7560); the contact (8339,8015) and whether `h_eq_r2`'s row runs on west.
+
+What it checked, and how:
+- Channel 3, x 7940-11046: its own scan of the clean shot at every 2 px (five rows at y 7843 /
+  7886 / 7930 / 7973 / 8017 throughout, no jog between tracks, no break); text maps of x 10140-10222,
+  9160-9212 and 10990-11130 (field between the rows right across each metal, a straight join onto
+  `wl`); the rows' colour uniform across all 13 wide metals (no diffusion under them); `h_eq_r2`'s
+  row absent west of x 8345; its pad at 4x in three shots (ring, pits, hole; open field west of it).
+- The bundle: both hops under the metal x 7725-7775 at 4x in three shots (the leg x 7745-7762 one
+  salmon L; the rows 7344, 7387, 7694 straight across); every bend on two views; the count of poly
+  legs in the chip-2 stripped shot at 15 heights.
+- The pads (7419,7387) and (7466,7343): each metal on its own pad, both contacts exist, field
+  between them and to the row below.
+- The knot at 4x: the row y 7430 is the one that turns south to y 7519; field between it and the
+  column x 7352-7372 (x 7384-7392), the pad above (y 7408-7416) and `rc_eq_r7`'s row (y 7532-7544);
+  no contact of the crossing metal (solid poly in all three stripped shots).
+- The crossing field, the corner x 6300 and the row y 7472: no pad on any metal, no hole under
+  the metal lying on the row; 6-9 px of field to `lc1`'s pad (6297,7557), the pad (6250,7515) and
+  the row south of the pad (5838,7470), in both chips.
+- The metal x 5841: y 6701-6732 is no break (protected salmon in the clean shot); both flank gaps
+  open along its whole length (no arm); holes only at the two end pads.
+- The row y 5587: one row, no pad, uniform under the vss and vcc rails.
+- The west end: the metal corner 10 px clear of `tla`'s pad (3240,5587); no contact under `tl2`'s
+  metal; the row enters `tla`'s box through one band of 10-12 px, weaker than the box's
+  field-facing frame, with no field colour in any of four shots.
+- The pad (7031,7560): the contact exists and the metal ends at the pad.
+
+Findings: none.
+
+Not checked by the reviewer: eleven of the thirteen wide channel metals and the row y 5587 above
+1.7x were read by text scans only; the poly's overlap inside `tla`'s box cannot be seen (the join
+rests on the reading of trap 42); chip 1's fringed shot was used at two places only. Its note on a
+neighbour's file: `tla`'s box `B 3042,5012:3071,5049` reads about y 5008-5042 (geometry only; in
+the handoff).
+
+Round 1 (at 596972d4): no findings.
