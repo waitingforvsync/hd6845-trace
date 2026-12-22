@@ -1,0 +1,63 @@
+# mal: the fourteen copies of ral_cell in front of the MA pad drivers. Ports of notes/blocks/mal.md.
+# Per-copy places are the cell's own items turned into each copy (m0-m10 mirrored, m11-m13 not).
+# NAME            LAYER  X,Y                DIR  note
+vss               M      2606-2659,7938     -    the VSS rail runs on north (tla's piece y 7800-8000, then ur's)
+vcc               M      2781-2834,7938     -    the VCC rail runs on north (tla's piece, then ur's)
+vss               M      2850,18773-18826   -    the VSS band at the core's foot, on east in padring's piece (from x 2845); the rail x 2606-2659 turns east into it
+vcc               M      2834,18518-18733   -    the rail's foot is the west end of the VCC band at the core's foot (padring's piece from x 2830); the rail ends on the band's south edge y 18733
+ck_out            P      2507,8349         in   m0: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2507,8955         in   m1: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2507,9562         in   m2: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2507,10170         in   m3: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2507,10821         in   m4: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2507,11428         in   m5: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2507,12230         in   m6: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2508,12924         in   m7: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2508,13576         in   m8: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2508,15700         in   m9: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2508,16395         in   m10: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2509,17081         in   m11: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2509,17731         in   m12: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+ck_out            P      2509,18382         in   m13: the strobe pad under the ck_out trunk x 2500 (contact), gate of the pass transistor
+larr_mdat_m0      D      2567,8395         in   m0: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m1      D      2567,9001         in   m1: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m2      D      2567,9608         in   m2: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m3      D      2567,10216         in   m3: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m4      D      2567,10867         in   m4: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m5      D      2567,11474         in   m5: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m6      D      2567,12276         in   m6: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m7      D      2568,12970         in   m7: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m8      D      2568,13622         in   m8: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m9      D      2568,15746         in   m9: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m10     D      2568,16441         in   m10: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m11     D      2569,17035         in   m11: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m12     D      2569,17685         in   m12: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+larr_mdat_m13     D      2569,18336         in   m13: the end of the pass-transistor strip, under the buried contact of larr's poly bar (cell larr_mainv)
+rst_ma            M      2728,8232         in   m0: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2728,8838         in   m1: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2728,9445         in   m2: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2728,10053         in   m3: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2728,10704         in   m4: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2728,11311         in   m5: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2728,12113         in   m6: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2729,12807         in   m7: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2729,13459         in   m8: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2729,15583         in   m9: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2729,16278         in   m10: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2730,17198         in   m11: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2730,17848         in   m12: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+rst_ma            M      2730,18499         in   m13: the force pull-down's gate pad, a tab of the force line x 2690-2703 (tl1)
+ma0_drv_in        M      4600,2142          out  m0: contact on the MA0 driver's input poly (pads_out)
+ma1_drv_in        M      3065,2100          out  m1: contact on the MA1 driver's input poly
+ma2_drv_in        M      2025,1662          out  m2: contact on the MA2 driver's input poly
+ma3_drv_in        M      2063,3268          out  m3: contact on the MA3 driver's input poly
+ma4_drv_in        P      2080,4902-4922     out  m4: the poly hop from the pad (2283,4914) west onto the MA4 driver's input poly
+ma5_drv_in        P      2080,6984-7004     out  m5: the poly hop from the pad (2241,6995) west onto the MA5 driver's input poly
+ma6_drv_in        P      2080,8545-8565     out  m6: the poly hop from the pad (2197,8555) west onto the MA6 driver's input poly
+ma7_drv_in        M      2022,10120         out  m7: contact on the MA7 driver's input poly
+ma8_drv_in        P      2080,11842-11862   out  m8: the poly from the pad (2238,11870) west onto the MA8 driver's input poly
+ma9_drv_in        M      2027,14352         out  m9: contact on the MA9 driver's poly pad
+ma10_drv_in       M      2022,15918         out  m10: contact on the MA10 driver's input poly
+ma11_drv_in       M      2025,17485         out  m11: contact on the MA11 driver's input poly
+ma12_drv_in       M      2025,19214         out  m12: contact on the MA12 driver's input poly
+ma13_drv_in       M      3627,18902         out  m13: contact on the top of the MA13 driver's input poly

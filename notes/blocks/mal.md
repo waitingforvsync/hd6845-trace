@@ -1,11 +1,14 @@
 # mal: the fourteen copies of the ral cell in front of the MA pad drivers
 
-## Status (2026-11-17 05:18, contributor session)
+## Status
 
-Placed (`trace/mal.txt`, 98 transistors: seven per copy, `ral_cell` being traced in full
-traced, with inverter 2), and **every copy's output followed to its MA pad driver: copy m# drives MA#**,
-m0 at the top (y 8155) to m13 at the bottom (y 18576). Depends on `trace/ral.txt`
-(`@requires ral`). Inputs and the force taps' wiring are not drawn.
+Fourteen copies of `ral_cell` placed (`trace/mal.txt`, `@requires ral`; 98 transistors, seven a copy), tags m0 (y 8155)
+to m13 (y 18576); **copy m# drives MA#**, each output drawn to its pad driver's input. Each copy is a latch open while
+`ck_out` is high, its data `larr_mdat_m#` (drawn by `larr`), forced by `rst_ma` (the force line, drawn by `tl1`).
+The column's two supply rails are drawn here once at full length since run 3 (2026-12-22): VSS x 2606-2659, y 7938-18826,
+which turns east at its foot into the VSS band at the core's foot (drawn to `padring`'s piece at x 2845), and VCC
+x 2781-2834, y 7938-18733, which ends on the south edge of the VCC band. `ral`'s cell no longer carries rail pieces.
+`ports.d/mal.txt`: 56 signal ports, all joined (`tools/openports.py --prefix mal`), and four supply ports.
 
 ## Placement
 
@@ -43,7 +46,12 @@ Believed, not extracted: the cell's forward path is not traced.
 | `ck_out` | metal | the trunk x 2500, contacts as above | in | strobe |
 | input end of each pass transistor | diffusion | x about 2567, below each strobe contact | in | unnamed: the MA counter's (or start address's) bit, not followed |
 | `ma0_drv_in` ... `ma13_drv_in` | poly, metal | each copy's output (below) | out | the MA pad drivers' inputs |
-| the tabs that `mal` called frc_m0..frc_m13 | metal | pads at x 2728-2730 | in | force pull-down gates; each a pad of its own here |
+| `rst_ma` (the tabs once called frc_m0..frc_m13) | metal | pads at x 2728-2730 | in | force pull-down gates; tabs of one metal, `tl1`'s force line |
+| `vss` | metal | x 2606-2659 at y 7938; x 2850 at y 18773-18826 | - | the VSS rail, on north in `tla`'s piece; at its foot the band, on east in `padring`'s |
+| `vcc` | metal | x 2781-2834 at y 7938; x 2834 at y 18518-18733 | - | the VCC rail, on north in `tla`'s piece; its foot is the west end of `padring`'s VCC band |
+
+The same ports with each copy's own coordinates are in `ports.d/mal.txt` (since run 3; the per-copy places are the
+cell's items turned into each copy). The input is `larr_mdat_m#` there, the name the full extraction gives it.
 
 ## Outputs: copy m# -> MA# pad driver
 
@@ -76,15 +84,71 @@ The end contacts of m0-m3 and m7 were checked at 4x in both the metal and clean 
 This settles the bit order for the left column, and with `larr`'s carry direction it
 can now be checked against the counter rows (each copy's **input**, not yet followed).
 
+## Run 3 (2026-12-22): the two rails and the foot of the column
+
+Region x 2540-2850, y 7938-18830. Three wiring pieces, metal only: no transistor, no contact and no name is new.
+
+**What was wrong.** `ral`'s cell carried a piece of each supply rail (master `M 13960,4220:14452,4268` vcc and
+`M 13996,4397:14452,4446` vss), right for the five RA copies. Turned into copy m13 the VCC piece lay at x 2788-2836,
+y 18301-18793: 60 px past the rail's end, across bare ground and 20 px into the VSS band (seen by `padring` run 4 and by
+the coordinator, 2026-12-19). `padring` therefore drew that band from x 2845 only.
+
+**Piece `rails`: both rails out of the cell, drawn once.** `trace/ral.txt` (commit 18880b18, a commit of its own): the
+two rectangles leave the cell and stand after the instances, one pair for each RA copy at its offset, geometry
+unchanged there. `trace/mal.txt`: `M 2606,7938:2659,18826` (vss) and `M 2781,7938:2834,18733` (vcc). Evidence:
+
+- Edges, on rows over field between the copies (`tools/padring_runs.py row Y 2590 2680 --half 3` and `row Y 2768 2856
+  --half 3`, Y = 12490, 14000, 15960, 18240): VSS west line x 2602-2608, body 2608-2656, east line 2657-2664; VCC west
+  line 2777-2782, body 2782-2831, east line 2832-2839. The cell's pieces had stood at x 2608-2659 and 2786-2836.
+- **Each rail is one metal through the fourteen copies.** `.venv/bin/python tools/tl3_thin.py 2614 2654 7930 18830 --thr
+  176 --min 8` (the brightest sample across the rail's width in each metal shot, row by row): 127 stretches without
+  bright metal in both chips, 126 of them 8-12 px (the edge of a poly row, a box or a diffusion under the rail) and one
+  of 14 px, y 14459-14472; none in chip 1 alone over 10 px, in chip 2 alone over 16 px. The same on the VCC rail
+  (`2792 2832 7930 18770`): nothing over 12 px but its end. A stretch of bare ground would show as it does at that
+  end: `--min 13` there lists y 18731-18770 (40 px, to the end of the range; chip 2 at most 163, chip 1 at most 153),
+  which is the control. The test cannot see a break shorter than about 12 px, and a metal crossing inside a break would
+  hide it; neither is seen on any view.
+- y 14459-14472 (`cache/scratch/mal/d14465.png`, 4x, three shots; `tools/t.sh mal textmap.py 2596 14440 2672 14490 3`):
+  the north edge of `bl0`'s poly row y 14465-14492 lying 6 px below the south outline of the box of the rail's contact
+  (2625,14430). The dark runs on west of the rail (x 2596-2605), and the clean shot keeps its protected colours (pink,
+  salmon over the row) across the rail's whole width. Not a break.
+- Between the copies the rails were already drawn: by `larr` ("the two rails of the left column", read by its run
+  with `tools/tl5_tracks.py v --half 12`), its cell `larr_mainv`, `bl0`, and north of y 8000 `tla` and `ur`. Those
+  pieces stay; this file's two rectangles lie over them.
+
+**Piece `vccfoot`: the VCC rail ends at y 18733.** `tools/t.sh mal textmap.py 2580 18690 2870 18850 5`: on rows
+18740-18765 everything from x 2670 to x 2865 is bare ground in both metal shots (digit 9 in chip 2, 8 in chip 1) and
+open in the clean shot; the VCC band's metal stands on rows 18715-18730 from x 2785 east, with its south edge line at
+y 18731-18737. `cache/scratch/mal/foot4.png` (4x, both metal shots): the same. The rail's foot is the west end of the
+VCC band (`padring`: `M 2830,18518:4645,18733`, "ends west at x 2780"), so the rail is drawn to the band's south edge.
+
+**Piece `vssfoot`: the VSS band from the rail's foot to `padring`'s piece.** `M 2606,18773:2850,18826`. The rail turns
+east into the band as one metal: the band's north edge line (y 18769-18777) starts at the rail's east edge (x 2665)
+and does not cross the rail (rows 18770-18777 are metal at x 2615-2655 in both chips); the west edge line of rail and
+band is one line down to the corner (2606,18826); south edge line y 18823-18830 (`foot4.png`, the text map above).
+The dark bar across the rail at y 18732-18740 (9 px) is the south edge of m13's output poly row (y 18713-18736, which
+runs on east of the rail to x 2776 with the same line) and of its buried-contact box under the rail. The dark dots in
+rail and band are pits of the metal, at different places in the two chips (chip 2: (2625,18755), (2660,18795),
+(2640,18812), (2700,18808), (2718,18812); chip 1: (2628,18765), (2705,18792), (2743,18783), (2843,18805)); the clean
+shot under the band is green right along it, the band's footprint (`padring`'s notes: interference colours).
+
+**Result.** By drawn metal alone the lower band (to x 7436, with `bl1`'s and `eof`'s parts, ending on the VSS contact
+(7398,18797) of `eof`'s inverter) now hangs on the main `vss` piece through this rail: `tools/amr_supply.py 3700,18800`
+gives the piece of the ring (375 labels), and the extraction's count of separate `vss` pieces goes from 15 to 14.
+`tools/sameconn.py 1ff72c17`: connections identical with every trace file, with `TRACE=mal` and with `TRACE=ral`.
+Overlay: `cache/scratch/mal/ov_foot.png` (3x, every trace outlined).
+
 ## Not done
 
-1. Each copy's input: which counter row (or start-address bit) feeds it.
-2. Where the force taps `mal_frc_m#` go.
-3. Everything `ral` has not traced inside the cell.
-4. The twentieth copy, at (8450,5562): findcell places it at 0.81 (turned 90 degrees, not
-   mirrored, `@inst ral_cell -5785,1167 rot=90 o=14235,4395`), but an overlay at 1.5x
-   (`cache/scratch/ral/t0.png`) does not put the cell's rails and pads on matching
-   features, and its strobe contact (8298,5368) has no metal over it. Not placed.
+1. The Re-read items that name this block are open and are on the Re-read list, not here: R14 (the sizes of inverter
+   2's pull-down and of the pass transistor in `ral`'s cell), R34 (two or three contacts of a copy against the drawn
+   places; `tl1` run 6 found copy m0 about 5 px south-east of the photo at its force pad), R44 and R50 as far as they
+   name `mal`.
+2. Where the column's VSS rail reaches the ring is north of this block (`tla`'s piece y 7800-8000, `ur`'s from y 6560):
+   not followed here. By drawn metal it is on the ring's piece (`tools/amr_supply.py 2634,9000`).
+3. The twentieth `findcell` hit at (8450,5562) (0.81; `@inst ral_cell -5785,1167 rot=90 o=14235,4395`): not placed in
+   2026-11-17, because an overlay at 1.5x did not fit and its strobe contact (8298,5368) has no metal over it. Not
+   looked at since by this package; the place lies in the central datapath, whose packages are done.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, third batch)
 
@@ -106,7 +170,7 @@ can now be checked against the counter rows (each copy's **input**, not yet foll
 
 - "Left: each copy's input", "what feeds each copy": drawn (`larr` runs 4-6, 2026-12-19, firm). The buried contact at the end of the pass-transistor strip and
   the poly bar onto it are in `larr`'s cell `larr_mainv`: `larr_mdat_m#` = NOT the compared line of counter row s# (s# = MA#).
-- **To fix** (Queue row `mal` (continue)): copy m13 draws its VCC rail piece (metal x 2788-2836, y 18301-18793) 60 px past the VCC band's south edge (y
+- (Done by run 3, 2026-12-22: "Run 3" above.) **To fix** (Queue row `mal` (continue)): copy m13 draws its VCC rail piece (metal x 2788-2836, y 18301-18793) 60 px past the VCC band's south edge (y
   18733), over bare ground and into the VSS band y 18773-18826, which is the foot of this block's VSS rail x 2610-2659 (seen by the coordinator on
   the photo). That band has no other feed: whether the rail reaches the ring through the copies is not followed.
 - The comment in `trace/mal.txt` on the force tabs is corrected (one metal, `rst_ma`).

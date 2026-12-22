@@ -34,6 +34,13 @@ N M 2632,8000 vss
 # to the VSS band, in both metal shots and the clean shot (tools/textmap.py 2580 18690 2870 18850 5).
 M 2781,7938:2834,18733
 N M 2808,8000 vcc
+# The VSS band at the core's foot (y 18773-18826), from the rail's foot east to padring's piece
+# (M 2845,18773:4645,18826, drawn from x 2845 only while copy m13's VCC piece lay across here). The rail turns
+# east into it as one metal: no edge line across the rail on the band's north edge (rows 18770-18777 are metal
+# at x 2615-2655 and a line from x 2665 east), in both metal shots at 4x (cache/scratch/mal/foot4.png). North
+# edge line y 18769-18777, south 18823-18830, west x 2604-2609. The dark dots in it are pits of the metal: they
+# lie at different places in the two chips.
+M 2606,18773:2850,18826
 
 # --- each copy's force pull-down gate tab (all on one metal, the force
 # line rst_ma = NOT rst_n: tl1 runs 6-8).
