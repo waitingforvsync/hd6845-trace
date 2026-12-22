@@ -1,0 +1,20 @@
+# urch: wiring channel east of the left array's counters. Ports: notes/blocks/urch.md, "Ports".
+# NAME   LAYER  X,Y             DIR  note
+c4l3     P      4244,6578-6598  in   the 4-bit counter's bit 3 (master output), from ur's row u0
+c4l2     P      4244,7052-7072  in   bit 2, from ur's row u1
+c4l1     P      4244,7530-7550  in   bit 1, from ur's row u2
+c4l0     P      4244,8008-8030  in   bit 0, from ur's row u3
+sl4      P      4244,8571-8591  in   the scan line counter's bit 4 (master output), from ur's row u4
+sl3      P      4244,9048-9068  in   bit 3, from ur's row u5
+sl2      P      4244,9525-9545  in   bit 2, from ur's row u6
+sl1      P      4244,10002-10022 in  bit 1, from ur's row u7
+sl0      P      4244,10482-10502 in  bit 0, from ur's row u8
+c4l0     P      4720,6142-6162  out  poly line east, on in amrw (to the R3 comparator, bit 4)
+c4l1     P      4720,6186-6206  out  poly line east, on in amrw (bit 5)
+c4l2     P      4720,6228-6248  out  poly line east, on in amrw (bit 6)
+c4l3     P      4720,6271-6291  out  poly line east, on in amrw (bit 7)
+sl3      P      4720,6488-6508  out  poly line east, on in slbus
+sl2      P      4720,6531-6551  out  poly line east, on in slbus
+sl1      P      4720,6575-6595  out  poly line east, on in slbus
+sl4      P      4720,6618-6638  out  poly line east, on in slbus
+sl0      P      4720,6662-6682  out  poly line east, on in slbus

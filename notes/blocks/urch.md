@@ -1,73 +1,187 @@
-# urch: wiring channel east of the left array's counters (x 4240-4720, y 6140-10500)
+# urch: wiring channel east of the left array's counters (x 4240-4720, y 6140-10520)
 
-Serial work, 2026-11-16. Trace: `trace/urch.txt`. Views: `cache/scratch/urch/`, and the
-`outs_a.png`, `st*.png`, `top*.png` views in `cache/scratch/ur/`.
+Trace: `trace/urch.txt` (wiring only, no transistor). Run 1: serial work, 2026-11-16. Run 2:
+2026-12-22 (Tom Seddon, on Fable), a re-read of all nine wires. Tool: `tools/urch_legs.py`.
 
 ## Status
 
-Drawn and extracted (wiring only): the nine counter outputs from their rows to the poly
-lines that take them east, as far as x 4720. Not drawn: those poly lines beyond x 4720
-(followed by eye, below), the other tracks of the channel, and the logic block at
-x 4450-4780, y 8200-10500.
+Drawn, extracted and joined at both ends: the nine counter outputs (`c4l0`-`c4l3`, `sl0`-`sl4`),
+each from its row's poly at the array's edge (x 4244, from `ur`) by a pad, a metal track and a
+second pad to a poly line that leaves east at x 4720 (`c4l#` on in `amrw`, `sl#` on in `slbus`).
+`tools/openports.py --prefix urch`: 18 joined, 0 open ends. Run 2 put every leg on its metal,
+every contact on its pad and every row on its poly, with the connections unchanged, and read the
+wires for R44, R50 and R18 (below). Everything else in the region is drawn by other packages
+(`ur`, `lc1`, `lc2`, `lc3`, `eof`, `amrw`, `tl4`) or is field.
 
-## The outputs
+## Not done
 
-Each bit's master output (`c4l#`, `c5l#`: the poly at the top of its row) runs east out
-of the cell to a pad with a contact on a vertical metal track.
+Nothing is left in the region for this package (survey of run 2, below). Not this package's:
 
-| Bit (row) | Pad | Track | Ends on | Then |
+- `ur`'s side of the nine rows at x 4244 is drawn 4-5 px south of the poly in rows u1, u2 and
+  u4-u7 (the rows' centres are y 7062, 7540, 8581, 9057, 9534, 10011; `ur`'s ports say 7066,
+  7544, 8584, 9061, 9538, 10015). Geometry only: the rows overlap by 15 px or more.
+- `amrw`'s side of `c4l0`'s line at x 4715 is drawn at y 6157; the poly is at y 6152. Geometry only.
+
+## The nine wires
+
+Each bit's master output (the poly at the top of its row in `ur`'s counter cell) runs east out of
+the cell to a pad with a contact; a metal track takes it north to a second pad with a contact,
+whose poly leaves east. Coordinates are the drawn ones (run 2: measured, see "How it was
+measured").
+
+| Net (row) | Row (poly), y | Pad, contact | Track (metal, 16 drawn) | Top contact | Line east (poly), y |
+|---|---|---|---|---|---|
+| `c4l3` (u0) | 6588 | (4277,6586) | x 4279 north | (4278,6282) | 6281 |
+| `c4l2` (u1) | 7062 | (4406,7064) | x 4409 north to y 6242, east | (4495,6240) | 6238 |
+| `c4l1` (u2) | 7540 | (4363,7542) | x 4366 north to y 6199, east | (4536,6197) | 6196 |
+| `c4l0` (u3) | 8019, then a poly column x 4283 north | (4279,7953) | from the pad east, x 4323 north to y 6156, east | (4494,6155) | 6152 |
+| `sl4` (u4) | 8581 | (4427,8584) | x 4431 north to y 8173, east to x 4626, north | (4626,6628) | 6628 |
+| `sl3` (u5) | 9058 | (4384,9060) | x 4388 north to y 8130, east to x 4583, north to y 6501, east | (4625,6500) | 6498 |
+| `sl2` (u6) | 9535 | (4341,9539) | x 4345 north to y 8086, east to x 4540, north | (4539,6543) | 6541 |
+| `sl1` (u7) | 10012 | (4298,10015) | x 4301 north to y 8043, east to x 4496, north | (4494,6587) | 6585 |
+| `sl0` (u8) | 10492 | (4280,10491) | x 4281 north to y 10456, west to x 4258, north to y 8000, east to x 4453, north | (4452,6673) | 6672 |
+
+The five tracks of the scan line counter step east together by nested corners at y 8000-8173:
+five separate metals, no crossing (`o3-stair.png` at 2.9x; `tools/tl5_tracks.py h` along each
+horizontal finds no stretch without metal, except on `sl0`'s the two edges of `c4l0`'s poly
+column under it, x 4265-4275 and 4291-4299). The nets in the full extraction: each is the output of an
+inverter in `ur`'s cell (a load and a pull-down gated by `#_m_n`); `c4l0`-`c4l3` gate `amr`'s
+comparator of R3's bits 4-7, `sl0`-`sl4` gate the R5 comparator and are the channel ends of the
+RA output multiplexer (`ras_straight`, `ras_shift`). So every wire here is driven from its west
+end (R18: the contacts at both ends land on poly pads; the direction comes from the extraction,
+not from the contacts).
+
+### How it was measured (run 2, 2026-12-22)
+
+- **Legs** (`tools/urch_legs.py v X Y0 Y1 --seq`, `h Y X0 X1 --seq`): the bright body of the
+  metal across the leg every 10 px, in both metal shots. Bodies are 10-12 px wide; chip 1 reads
+  1-1.5 px east of chip 2. Upper legs, chip 2 / chip 1 centres: `sl4` 4625.5 / 4627.0, `sl3`
+  4582.5 / 4583.5, `sl2` 4539.5 / 4540.5, `sl1` 4496.0 / 4497.0, `sl0` 4452.5 / 4454.0, `c4l2`
+  4409.0 / 4410.5, `c4l1` 4365.5 / 4367.0, `c4l0` 4322.5 / 4323.5, `c4l3` 4279.0 / 4280.5; no
+  sample further than 5 px from the median, so **no leg steps a track** (R44; `ur`'s through
+  lines west of here do step at y 6600-6700). Lower legs: `sl3` 4387.5, `sl2` 4344.5, `sl1`
+  4301.0; `sl4` (x 4431) and `sl0` (x 4258) read 8 px wide and up to 6 px off where one half of
+  the metal lies over a diffusion edge (`sl4`: y 8350-8575, the tongue of `lc2`'s `vss` box,
+  edge at x 4433; `sl0`: the reset pull-downs' box, edge at x 4263): `tools/px.py row 8250 /
+  8450 4414 4448 2` and `row 8300 / 8800 4240 4276 2` show the clean shot's protected colours
+  (pink, then the edge, then tan) across the full 18-20 px at both heights. Horizontals: `sl4`
+  y 8173 (run 1 had 8182), `sl3` 8130 (8138), `sl2` 8086 (8092), `sl1` 8043 (8047), `sl0` 8000
+  (7997), `c4l0` 6156, `c4l1` 6199, `c4l2` 6242, `sl3`'s top 6501 (6497).
+- **Continuity** (`tools/tl5_tracks.py v X Y0 Y1` on each measured centre line, the whole
+  length of every vertical leg): no stretch without metal in both chips longer than 20 px. The
+  stretches of 8-13 px come in pairs 14-17 px apart: the two edges of each poly row a track
+  crosses (y 6281, 6324, 6368, 6411, 6520, 6541, 6585, 6672, 6716, the cell rows, the gate rows
+  of `ur`'s reset pull-downs). The longer ones: `c4l2` 7038-7057, `sl4` 8561-8574, `sl3`
+  9036-9049, `sl2` 9513-9524 (each the ring of the track's own pad); `sl1` 6656-6673 (18 px:
+  `sl0`'s line under it, chip 1 dim on to 6688); `sl0` 8673-8691, 9149-9167, 9627-9643,
+  10105-10121 (17-19 px, next item).
+- **`sl0`'s track over the necks** (x 4258; y 8674, 9150, 9627, 10104; pitch 477): the tool
+  reports a dark stretch of 17-19 px with a "green" stretch of 11 px in the clean shot. It is the
+  diffusion neck from each cell to its reset pull-down (`ur`), 16 px high, crossing under the
+  track: `tools/px.py col 4258 8650 8700 3 metal,metal1,acid,acid1b` reads bright metal over the
+  neck (y 8662-8671), then the neck's south edge and the gate row's north edge merged (y
+  8674-8689), then bright again; the clean shot is tan (201/164/131) over the neck, not a hole.
+  No pad: the metal keeps its width (`s11-sl0-8674.png`, 4.5x, three shots). Trap 36's picture.
+  Not a contact (it would short `sl0` to four other bits' slave nodes).
+- **Green under a track that is not a hole**: (4301, 8530-8660) and (4258, 8460-8570) under
+  `sl1` and `sl0`, and (4345, 9115-9147) under `sl2`. The clean shot turns from pink to green
+  gradually along the track there; chip 2's metal shot is bright metal throughout (208-235) and
+  chip 2's stripped shot plain field (143-166/120-144/80-92, as on the pink rows beside it);
+  chip 1's metal shot has dim samples at the same places (a residue on chip 1). `tools/px.py col
+  4301 8500 8680 8 all`, `col 4345 9100 9165 5 all`. No ring, no pad.
+- **Pads** (`tools/urch_legs.py pad`): all eighteen have a bright centre of 8-12 px in a closed
+  ring in both metal shots and a hole in the clean shot (89-296 px with red under green, minimum
+  red minus green -25 to -72). Views: the five scan-line top pads `s4-sltop.png` (2.8x, metal
+  and clean), the four 4-bit top pads `s5-c4top.png`, six cell-side pads side by side
+  `s6-pads.png`, `c4l3`'s `s10-c4l3pad.png`, `sl0`'s `s8-sl0pad.png`, `c4l0`'s `s7-c4l0pad.png`
+  (3.6-4x, three shots). Overlays of the drawn geometry: `o1-sltop.png`, `o2-c4top.png`,
+  `o3-stair.png`, `o4-pads.png`.
+- **`c4l0`'s pad (4279,7953)**: the pad's metal leaves east to the foot of the track x 4323,
+  whose body begins at x 4306. `tools/px.py row 7953 4280 4312 2 all`: between the pad's bright
+  centre and the foot there are two dark bars of 7 px, x 4286-4292 (the contact's ring) and
+  x 4298-4304 (the east edge of the pad's poly under the metal: the clean shot's dark red line at
+  x 4298-4300, salmon west of it, pink east), with full-bright metal between them in chip 2
+  (188-202 at x 4294-4296; chip 1 143-150). The control, the same wire's top pad where the track
+  arrives from the west (`row 6156 4466 4496 2 all`), has one bar of 9 px, its ring and its poly
+  edge at the same place. The clean shot is protected without a break from the pad to the track.
+  North, west and south of the pad there is no metal (plain ground; the poly column leaves
+  south). `tools/tl5_tracks.py h 7953 4285 4330` reports the two bars (4286-4293, 4298-4305).
+- **`sl0`'s jog at its pad**: the leg from the pad (x 4281, body 4274-4288) meets the track
+  x 4258 by a jog whose body is y 10452-10460 (`tools/px.py row 10456 4248 4292 2 all`: metal in
+  chip 2 from x 4252 to 4286 and the clean shot's protected pink right across; `tools/tl5_tracks.py
+  h 10455 4250 4290 --half 1`: no stretch without metal). On y 10450, where run 1 drew it, the
+  test fails for 25 px: that line is the south edge of the diffusion box north of the jog
+  (`s8-sl0pad.png`, 4x, three shots).
+- **Rows are poly, without a break** (R50, trap 39). `tools/ur_rowlayer.py Y X0 X1` on each of
+  the eighteen: open stretches read poly in both metal shots on every row that has one (chip 2
+  142-176/103-136/50-68, chip 1 green under 100; the control, the reset pull-down's diffusion
+  box at y 8900, reads 149-161/118-126/75-82 and chip 1 green 111-120); its "?" stretches (rows
+  6157, 7066, parts of 6239 and 6673) fail only the clean shot's test, where open poly is dark
+  and near neutral here. Rows 8019, 9062 and 10016 have no open stretch and read cream under
+  their metals (`tools/tl5_tracks.py rows row 4244 4380 3 8019 9062 10016`). Under the tracks
+  and under `tl4`'s rail (x 4665-4712) `tools/urch_legs.py cream X Y0 Y1` finds each row as a
+  cream run of 11-13 px: thirteen rows under the rail at pitch 43.3 (y 6151, 6194, 6237.5, 6281,
+  6324, 6368, 6411, 6453, 6498, 6541, 6585, 6628, 6671), the nine of this package among them at
+  the same order as at their pads. No row steps a track between its pad and x 4720.
+- **No contact where a track crosses another wire's row**: `tools/tl5_tracks.py v` finds no hole
+  in the clean shot along any upper leg except the legs' own pads; the dark rings on the rows
+  in the 27 px gaps between the tracks (clean shot only, x 4518, 4561, 4604, 4650) are trap 2's
+  gap artefacts (no ring in either metal shot, `s4-sltop.png`, `s9-c4east.png`).
+
+## Survey of run 2 (what else is in the region)
+
+- `.venv/bin/python tools/undrawn.py 4240 6140 4720 10520 --cell 120 --near 30 --layers DPM`:
+  4 % of the region is further than 30 px from anything drawn: x 4240-4320, y 6620-7940 and
+  x 4380-4460, y 7580-7940. Both are field (`s12-west.png`, 0.95x, metal and clean;
+  `tools/opendiff.py 4240 6600 4480 7960`: one group of 216 px2, the green rim of `sl0`'s top pad).
+- Metals: `tools/busl_mdrawn.py h Y 4230 4730` at 23 heights from y 6200 to 10400 and `v X 6130
+  10530` at eleven x from 4250 to 4690: no undrawn metal (the three "UNDRAWN" runs were `sl3`'s
+  and `sl4`'s horizontals, drawn 8-9 px south by run 1). The cuts are those rows and columns; a
+  thin dim metal does not pass the tool's test (trap 19).
+- The diffusion wire under track A (x 4458-4495, y 9088-9250 and y 9570-9725; `eof` run 6) is
+  drawn by `ur` (`trace/ur.txt`: `D 4457,9085:4497,9248` and `D 4457,9565:4497,9725`, with their
+  necks), within 3 px of what `eof` saw.
+- The logic at x 4450-4780, y 8200-10500 is `lc2`'s, `lc3`'s, `eof`'s and `ur`'s; the lines
+  beyond x 4720 are `amrw`'s and `slbus`'s.
+
+## Ports
+
+| Net | Layer | Where | Direction | What |
 |---|---|---|---|---|
-| `c4l3` (u0) | (4272,6586) | x 4268-4290 north | contact (4278,6280) | poly east along y 6280 |
-| `c4l2` (u1) | (4400,7068) | x 4400-4420 north to y 6240, east | contact (4495,6238) | poly east along y 6239 |
-| `c4l1` (u2) | (4358,7548) | x 4358-4380 north to y 6197, east | contact (4535,6196) | poly east along y 6197 |
-| `c4l0` (u3) | poly east and north to a pad (4280,7950) | x 4310-4335 north to y 6157, east | contact (4492,6157) | poly east along y 6157 |
-| `sl4` (u4) | (4420,8590) | x 4432 north to y 8182, east to x 4632, north | contact (4627,6625) | poly east along y 6626 |
-| `sl3` (u5) | (4380,9066) | x 4388 north to y 8138, east to x 4587, north to y 6497, east | contact (4625,6497) | poly east along y 6498 |
-| `sl2` (u6) | (4335,9542) | x 4345 north to y 8092, east to x 4543, north | contact (4540,6540) | poly east along y 6541 |
-| `sl1` (u7) | (4292,10018) | x 4301 north to y 8047, east to x 4498, north | contact (4495,6585) | poly east along y 6586 |
-| `sl0` (u8) | (4283,10490) | north (x 4283, then 4258) to y 7997, east to x 4455, north | contact (4453,6672) | poly east along y 6673 |
+| `c4l3`, `c4l2`, `c4l1`, `c4l0` | P | x 4244, y 6578-6598, 7052-7072, 7530-7550, 8008-8030 | in | the 4-bit (VSYNC width) counter's master outputs, from `ur`'s rows u0-u3 |
+| `sl4`, `sl3`, `sl2`, `sl1`, `sl0` | P | x 4244, y 8571-8591, 9048-9068, 9525-9545, 10002-10022, 10482-10502 | in | the scan line counter's master outputs, from `ur`'s rows u4-u8 |
+| `c4l0`, `c4l1`, `c4l2`, `c4l3` | P | x 4720, y 6152, 6196, 6238, 6281 | out | on east in `amrw`, to the R3 comparator's bits 4-7 |
+| `sl3`, `sl2`, `sl1`, `sl4`, `sl0` | P | x 4720, y 6498, 6541, 6585, 6628, 6672 | out | on east in `slbus` |
 
-The five tracks of the 5-bit counter step east together by nested corners at y 7985-8195
-(checked at 2.6x: five separate metals). Metal routes are from `tools/follow.py`; every
-end and the staircase were looked at in the metal shot, the pads in the clean shot.
+`ports.d/urch.txt` has them one per line. `tools/ports.py --prefix urch`: the nine west ends
+meet `ur`'s ports of the same names (1 px), the four `c4l#` east ends meet `amrw`'s; `slbus`
+has no ports file, and `tools/openports.py` finds its geometry on the five `sl#` nets at x 4720.
 
-## Where the lines go from x 4720 (followed by eye in the clean shot, NOT drawn)
+## Ambiguities
 
-**5-bit counter.** The five lines (y 6498, 6541, 6586, 6626, 6673) run east as alternating
-pieces: poly to pads at x 4905-4960, metal over the vertical poly bus (x 5000-5450) to
-pads at x 5610-5660, poly to pads at x 6130-6180, metal over a second set of vertical
-polys to pads at x 7455-7500, and then poly: they are five of the thirteen lines of the
-central datapath's **channel 2** (`notes/blocks/cdp2.md`: lines at y 6498, 6542, 6584,
-6626, 6672, which cross the whole sliced part, x 7600-10850, with no contact). East of
-the datapath they end on pads at x 11010-11070; metals go on east, turn south by nested
-corners at x 11300-11580, and continue east as poly along y 6600-6710 under the logic
-above the counters towards the top of the right datapath (x 13100-13980, where eight
-horizontal polys run at y 6400-6710). Not followed pad by pad: which of those is which
-is not established.
+None open. Recorded readings that rest on one kind of evidence:
 
-So the 5-bit counter's value is taken 9,000 px east, past the central datapath without
-being used there, to the **upper right datapath** (`rdp1`, not traced). That is where its
-comparators must be.
+- `c4l0`'s pad metal to its track (above): the bright metal between the ring and the poly edge
+  is 4-5 px wide in chip 2 and only half-bright in chip 1.
+- `sl4`'s and `sl0`'s lower legs lie half over a diffusion edge; the dark half is read as metal
+  from the clean shot's protected colours, not from the metal shots.
 
-**4-bit counter.** The four lines (y 6157, 6197, 6239, 6280) go east from x 4720 under
-the vertical metals at x 4670-4720. Not followed.
+## Corrections to earlier readings (dated)
 
-## Which counter is which
+- 2026-12-22 (run 2): run 1's section "Where the lines go from x 4720 (followed by eye, NOT
+  drawn)" is replaced by the trace: the `sl#` lines are `slbus`'s and the `c4l#` lines `amrw`'s;
+  the 4-bit counter's lines go to the R3 comparator, not "not followed".
+- 2026-12-22 (run 2): run 1 drew the legs 20-22 wide and 1-9 px off (`sl4`'s horizontal 9 px
+  south, as `lc2`'s handoff of 2026-11-19 said; the upper legs 1-5 px east, as the coordinator
+  noted on 2026-12-17), the cell-side contacts 5-9 px south-west of their pads' centres, six cell
+  rows 4-5 px south and `c4l0`'s line 5 px south. All moved; connections identical (Review).
+- From the handoffs of 2026-12-12 and 2026-12-17 (coordinator): the metal x 4420-4442 with pads
+  (4432,8708), (4432,9186) just south of `sl4`'s pad is the gate line of `ur`'s five reset
+  pull-downs (`rst_b`); its top end is free at y ~8656 and does not reach `sl4`'s pad.
 
-The 5-bit counter is the **scan line counter**: its five lines are now drawn to the R5
-comparator (`notes/blocks/slbus.md`). The 4-bit counter's four lines (y 6157-6280) are
-not followed.
+## Review
 
-## Corrections (coordinator, from the handoffs of 2026-11-19)
-
-- From `lc2`: `sl4`'s horizontal is drawn 10 px south of the metal (photo y 8164-8180). A vertical metal
-  x 4420-4442 with pads (4432,8708) and (4432,9186) lies just south of `sl4`'s pad (4420,8590); the
-  upper pad's poly leaves west along y 8693-8710. Drawn by neither package.
-
-## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
-
-- The metal x 4420-4442 with pads (4432,8708), (4432,9186) is the gate line of `ur`'s five reset pull-downs on `sl#_q` (`sl_gab` (old name), = `rst_b`; run 4); its top
-  end is free at y ~8656 and does not reach the pad (4420,8590). The column x 4245-4500, y 8656-10950, the diffusion under track A and the
-  tongue x 4437-4580, y 8343-8540 into `lc2`'s `vss` box are drawn by `ur` (runs 4-5).
-- Geometry (not edited): inside `lc1`'s strip the six tracks of the west channel are drawn 2-7 px east of their metal (bodies at y 7400: x 4446-4460,
-  4488-4502, 4532-4546, 4576-4588, 4618-4632), so a tool run on the drawn centre line of x 4632 tests the track's edge (trap 41).
+Run 1 (2026-11-16) had no independent review. Run 2's geometry was moved with the connections
+unchanged against run 1's commit (fca97223, main): `tools/t.sh urch sameconn.py HEAD` and
+`.venv/bin/python tools/sameconn.py HEAD` both end `connections identical` (2026-12-22, before
+the review; 2514 nets, 5411 transistors, 0 errors, 0 warnings).
