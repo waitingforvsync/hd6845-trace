@@ -19,6 +19,22 @@
 @inst ral_cell -11574,13530 rot=90 o=14235,4395 tag=m12    # centre y 17925
 @inst ral_cell -11574,14181 rot=90 o=14235,4395 tag=m13    # centre y 18576
 
+# --- the column's two supply rails, drawn once at full length (run 3, 2026-12-22). ral's cell carried a
+# piece of each until then, which put copy m13's VCC piece 60 px past the rail's end. Both rails run on
+# north of m0 (tla's and ur's pieces); between the copies larr, larr's cell larr_mainv and bl0 draw them too.
+# VSS: west edge line x 2602-2608, body 2608-2656, east line 2657-2664 (tools/padring_runs.py row, y 12490,
+# 14000, 15960, 18240). One metal from y 7930 to the band at its foot: tools/tl3_thin.py 2614 2654 7930 18830
+# --thr 176 finds no stretch without metal across the width longer than 14 px in both metal shots (127 bars of
+# 8-12 px, the edges of what lies beneath; y 14459-14472 is bl0's poly row against a contact's box).
+M 2606,7938:2659,18826
+N M 2632,8000 vss
+# VCC: west edge line x 2777-2782, body 2782-2831, east line 2832-2839. The same test (2792 2832 7930 18770)
+# finds one stretch over 12 px: y 18731-18770, the rail's end on the south edge of the VCC band at the core's
+# foot (padring's M 2830,18518:4645,18733, whose west part x 2781-2834 this rail is). South of it bare ground
+# to the VSS band, in both metal shots and the clean shot (tools/textmap.py 2580 18690 2870 18850 5).
+M 2781,7938:2834,18733
+N M 2808,8000 vcc
+
 # --- each copy's force pull-down gate tab (all on one metal, the force
 # line rst_ma = NOT rst_n: tl1 runs 6-8).
 N M 2728,8232 rst_ma
