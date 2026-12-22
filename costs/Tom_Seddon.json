@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-22T04:19:14+00:00",
+ "generated": "2026-12-22T05:00:29+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 30434,
+ "responses": 30570,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-22T04:18:44.760000+00:00",
- "total_cost": 4280.58,
- "review_cost": 1560.68,
+ "last": "2026-12-22T05:00:01.453000+00:00",
+ "total_cost": 4297.05,
+ "review_cost": 1567.03,
  "tokens": {
-  "input": 61804,
-  "output": 38420095,
-  "cache_write_5m": 52026774,
-  "cache_write_1h": 67093496,
-  "cache_read": 6182710417
+  "input": 62076,
+  "output": 38547514,
+  "cache_write_5m": 52266993,
+  "cache_write_1h": 67349844,
+  "cache_read": 6207020507
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 4116.27,
-   "responses": 28606
+   "cost": 4132.74,
+   "responses": 28742
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 754.61,
+   "cost": 757.39,
    "review_cost": 14.17,
-   "responses": 6257,
+   "responses": 6275,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 4430,
+    "claude-fable-5-2": 4448,
     "<synthetic>": 4,
     "claude-opus-5-6": 18
    }
@@ -105,6 +105,14 @@
     "claude-fable-5-2": 991
    }
   },
+  "trunks": {
+   "cost": 104.1,
+   "review_cost": 53.7,
+   "responses": 904,
+   "models": {
+    "claude-fable-5-2": 904
+   }
+  },
   "tl1": {
    "cost": 97.83,
    "review_cost": 41.13,
@@ -127,14 +135,6 @@
    "responses": 702,
    "models": {
     "claude-fable-5-2": 702
-   }
-  },
-  "trunks": {
-   "cost": 90.42,
-   "review_cost": 47.35,
-   "responses": 786,
-   "models": {
-    "claude-fable-5-2": 786
    }
   },
   "bd1": {
@@ -333,6 +333,6 @@
   "2026-12-19": 464.77,
   "2026-12-20": 15.96,
   "2026-12-21": 31.0,
-  "2026-12-22": 83.44
+  "2026-12-22": 99.9
  }
 }
