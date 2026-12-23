@@ -639,6 +639,51 @@ seen) and not drawn.
   it 11 px too far west, `arld.png`), AMB-5 (AR track stubs: s1 runs through, s2..s5 are
   isolated stubs), AMB-6 (track continuous in the latch cells), AMB-7 (T7 is real).
 
+## Review
+
+### Round 1 (full review), 2026-12-23: run 4's batch (R11 pieces 1-3, the three rail stretches, R99)
+
+A fresh Claude Fable 5.2 agent, on commit 6ae99851, 36 images in `cache/scratch/rdp3/review-1/` (report received
+2026-12-23 18:12 +0000). Told to suspect: T2 in the latch row (one metal or two pieces; a contact at y 12352 or y
+12394 or at its south end; slice s4's blot), T2's south end against the latch's contacts, the jogs at y 12486 and y
+12530 and the gaps of L1 and L2 beside them, the pads (13346,12829) and (13479,11703), the c line south of each lower
+c contact and slice s0's across y 10672-10699, the rail x 14175 into `decode`'s bus, the two rails x 16515 and x
+16689 against `dlat`'s, and whether (15927,13070) lies on one rail or two.
+
+What it checked, at 4x-7x in two or three shots with `px.py` profiles and maps:
+
+- Both `sameconn.py e1bf6c52` commands: `connections identical`. `tools/rdp3_mundrawn.py` over the region and its
+  extension: only the slivers named above. `amr_supply.py`: x 16515 on drawn `vcc` only, x 16689 and x 14175 on `vss`
+  only; `ports.py` pairs both right-hand rails with `dlat`'s (5 px, same names).
+- T2: one metal to a square end at y 12428-12430 in all sixteen, one width, no ring, pad or arm (mosaics of both
+  bands in both metal shots). Over the dark 35 px the clean shot at x 14664 is protected throughout, so the metal is
+  there. The greenish dips at y 12352 and y 12394 are no holes: the same band lies under the data line at y 12355,
+  which has no contact there, and y 12396-12400 is the fall-off at the diffusion's edge. The gate-tie box
+  (14676,12293) is bright-centred in both metal shots but tan inside in the clean shot: no hole, no widening
+  (`t2_tiebox.png`, 7x). Bus contact to T2: dark right across for 20 px; upper c contact to T2: ground in the gap
+  but for 8 px over an edge (`cpad_up.png`, 6x). The blot of slice s4 and a spot at (14672,11772) are chip 1 only.
+- Bundle: both jogs as drawn, L1 without metal y 12450-12478 and L2 y 12495-12520 (`jogs.png`); the jogs at y
+  11507, 12313, 12357, 12400 as tabled; `tl5_tracks.py v` on all twelve tracks matches the table. Pad (13479,11703):
+  a ring of 10-12 px, then metal, protected below: joined. Pad (13346,12829): open poly to the x 13307 metal, which
+  crosses that poly with no hole; 8 px of ground to the jog above. L4's and L8's pad pairs: ground and field
+  between. L2 at y 12440 and L7 at y 12826 are dim in chip 1 only.
+- c lines: a dim hump between two edge lines south of the lower c contact at all sixteen; slice s0 across y 10700
+  like the other seven.
+- Rails: x 14175 unbroken into `decode`'s bus, 35 px clear of its supply bus; the other four ground rails end at y
+  13266-13278; x 16515 and x 16689 straight into `dlat`'s with bare ground between; (15927,13070) on one rail, body
+  x 15928-15972; no rail dark across y 10560-10840.
+- Strap and track: `tools/rdp3_gap.py` reaches 92 at most; the 21 copies look alike.
+
+Findings: none.
+
+Not checked, by its own account: the 334 pairs and 187 arms one by one (it ran `tools/rdp3_r11.py` and viewed about
+ten pads); `rdp2`'s fourteen `padjoin.py` contacts (not this run's); band B's latch row in the clean shot and T2's
+comparator stretch in chip 2; a break in T2 shorter than about 20 px under a dark bar (it would join nothing); the
+data lines across y 10700 (measured by the run, `tl3_thin.py`); the ports file beyond its three new rail lines and
+the c-line rows; its mosaics of the strap were too small to show a bridge (the measurement stands alone there).
+
+Round 1 (at 6ae99851): no findings.
+
 ## Not done
 
 Nothing is undrawn in the region. What is left is re-reading and what lies outside:
