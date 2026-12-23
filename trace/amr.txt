@@ -256,7 +256,11 @@ P 12638,5964:12830,5989                 # nor poly west from the load block: gat
 D 12652,5955:12690,6018                 # Tx column
 D 12652,6016:12722,6050                 # x land
 D 12716,6024:12802,6050                 # load strip (W 26)
-P 12720,6008:12756,6058                 # load gate block (L 36)
+P 12720,6008:12770,6058                 # load gate block (L 50). Run 6 (2026-12-23, R16): its east end lies in the gap between the n2
+                                        # metal and the outer line, where it was drawn to the n2 metal's margin (x 12756). Poly colour in both
+                                        # metal shots to x ~12768 at all four copies, the strip's two edge lines crossing it there (y 6022, 6051),
+                                        # then the outer line's edge line (x 12773) and tan under that metal in the clean shot: no poly beyond
+                                        # (tools/amr_r16.py l4; wl_edges.py col 12761 5950 6140; r16_l4_a.png, r16_l4_b.png)
 P 12692,6056:12752,6078                 # its poly west to the buried contact
 P 12662,6056:12694,6086
 B 12661,6054:12695,6088                 # gate tie
@@ -346,7 +350,8 @@ C 11690,6186 s=24x30
 D 11714,6152:11728,6220                 # the 17 px gap between the pad and the q line. Run 3: firm. px.py col 11720:
                                         # the land's two edge lines cross the gap (y 6150-6155, 6220-6225), plain between
                                         # them and unlike the field above and below (clean shot green there)
-D 11724,6152:11814,6221                 # band east through the load gate (W 69)
+D 11724,6152:11804,6221                 # band east through the load gate (W 69). East edge x ~11804 (run 6: a line there on rows
+                                        # 6170 and 6200, field between it and the next rail's edge at x 11824; drawn to 11814 before)
 D 11790,6215:11814,6284                 # down to the line
 D 11796,6248:11840,6274                 # the line, east to the next column
 P 11746,6136:11782,6246                 # load gate block (L 36): orange in both chip-2 shots; its orange ends at y ~6243 (review round 8).

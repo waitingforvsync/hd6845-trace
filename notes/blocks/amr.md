@@ -2,19 +2,21 @@
 
 ## Status
 
-As of 2026-12-17 15:56 -0600 (run 5, a run of Matt Godbolt's loop; Claude Fable 5.2). **The package is finished: its region and the
-strip south of it are drawn, with no uncertain item.**
+As of 2026-12-23 12:20 +0000 (run 6, a run of Tom Seddon's loop; Claude Fable 5.2). **The package is finished: its region and the
+strip south of it are drawn, with no uncertain item, and every gate that lies in the open has been re-read in the two
+chip-2 shots (Re-read item R16, run 6): every connection is as drawn.**
 
 - **The slices** (y 5540-6440; `trace/amr.txt`, cell `amr_slice` four times; 57 transistors): R3 bits 4-7, the
   4-bit comparator against `c4l0`..`c4l3`, and the match line `amr_eq_r3` with its route to `tla`
-  (`trace/amrw.txt`). All their equations are FIRM (`tools/unsure.py --equations`), bits 6 and 7 since run 5
-  re-read the two rows that carry `c4l2` and `c4l3` (R76).
+  (`trace/amrw.txt`). All their equations are FIRM (`tools/unsure.py --equations`).
 - **The band at the foot of the slices** (y 6400-6600; run 2, 5 transistors):
   **`r3_hi_zero` = NOR(`r3_b4_q`, `r3_b5_q`, `r3_b6_q`, `r3_b7_q`)**, firm: "R3's high nibble is zero".
 - **The supplies** (`trace/amrs.txt`, run 5; metal only): the strip y 6600-6850 between the slices and `mra`'s
   columns, the VSS plane over the slices, the trunk x 11290-11610 it hangs from, the band along the top and the
-  metal round the VSS pad. `mra`'s, `rdp1`'s, `cdp1`'s and `tlb`'s VSS rails are now one drawn metal with the VSS
-  pad, not joined by their label only ("Run 5" below).
+  metal round the VSS pad.
+- **R16** (run 6, 2026-12-23; "Run 6" below): two shapes changed, sizes only. The load block of the comparator's
+  node `x` (L4) runs 14 px further east than it was drawn, through the gap between two thin metals (W/L 30/44, was
+  30/32), at all four copies; the east edge of the band of `amr_eq_r3`'s load lies 10 px further west.
 
 ## The slice and its two ends: summary of the first runs (2026-11-17 19:25 +0000, contributor session; reviewed, Rounds 1-5)
 
@@ -92,7 +94,7 @@ L3    22/54   load                       r3c_b7_nor
 Tx    38/25            gate r3c_b7_nor   r3c_b7_x <-> vss
 Tc2   70/21            gate c (PF, from the outer line's pad (12784,6112))   r3c_b7_x <-> mid
 Tq2   70/21            gate r3_b7_q (PE)                        mid <-> vss (next slice)
-L4    30/32   load                       r3c_b7_x     (gate tie: box (12661-12695,6054-6088))
+L4    30/44   load                       r3c_b7_x     (gate tie: box (12661-12695,6054-6088)) (30/32 until run 6 drew the block to its east end)
 big  236/25            gate r3c_b7_x     amr_eq_r3 <-> vss     (132/26 in c0: its gate's east side is 42 px further west; 241/25 until run 3 redrew the east corner)
 load  69/36   (c0 only)                  amr_eq_r3
 ```
@@ -600,6 +602,109 @@ With this `r3c_b6_nor`, `r3c_b6_x`, `r3c_b7_nor`, `r3c_b7_x` are FIRM; no equati
 Every file: 2,516 nets, 5,240 transistors, 0 errors, 0 warnings, as before the run; `.venv/bin/python
 tools/sameconn.py 44bacdb`: `connections identical`.
 
+## Run 6 (2026-12-23): Re-read item R16, every gate in the open re-read in the chip-2 shots
+
+2026-12-23 12:20 +0000, a run of Tom Seddon's loop (Claude Fable 5.2). R16 asks for every gate or channel that was
+decided from `tools/classmap.py` or `tools/railprof.py` where no metal lies above it to be looked at in the two chip-2
+shots, where open poly is orange. The trap was found in this block ("Method" above: the two tools were used under the
+metals, and the open gaps were read in the chip-2 shots), so little was expected, and one shape was wrong: **L4's block,
+cut off at a metal's margin**. No connection changed.
+
+**What "in the open" is here.** A slice is crossed by two rails and four thin metals (data line x 12687-12699, the n2
+metal x 12725-12745, the outer line x 12776-12788, the q line x 12898-12922, in the master's coordinates), with gaps of
+26-35 px between them, and has one wide open gap east of the q line (x 12922-12998: PE, PF, T3's gate). South of the
+slices the band's pull-downs lie in the open between the rails, and the two loads' plates (x 11537-11575 and
+x 11746-11782) in the open altogether. `trace/amrw.txt` and `trace/amrs.txt` hold no transistor.
+
+**Method.** Text first, at all four copies:
+
+1. `.venv/bin/python tools/wl_open.py 11400 5250 13050 6850 --cal` (the chip-2 shots' classes in the open against the
+   drawn shapes): drawn diffusion s median 62, undrawn ground 29, drawn poly blue 59. 61 groups, read below.
+2. `.venv/bin/python tools/amr_r16.py` (new, committed): 25 cuts in the master's coordinates, each run at the four
+   copies with `tools/wl_edges.py` in the two chip-2 shots, and nine cuts of the band's pull-downs and the two loads.
+   A cut along a gate's poly shows the diffusion's two edge lines crossing it; a cut across it shows its flanks.
+3. `.venv/bin/python tools/amr_r16.py --gaps` (the same tool): the poly's extent within 9 px of a metal, where
+   `wl_open.py` does not look, from the two metal shots (poly colour in both, more than 5 px from any drawn poly; drawn
+   poly on plain ground). 17 groups.
+4. Views: the east gap of all four copies in both chip-2 shots at 2.2x (`r16_east_metal.png`, `r16_east_acid.png`), c3's
+   middle columns with the trace outlined on both at 2.6x (`r16_c3_top.png`, `r16_c3_bot.png`), L4 at 4.4x in four
+   shots and at the four copies (`r16_l4_a.png`, `r16_l4_b.png`, `r16_l4_m1.png`, `r16_l4_ov.png`); all in
+   `cache/scratch/amr/`.
+
+**The finding: L4's load block** (node `x`'s load; `P 12720,6008:12756,6058` until this run). Its east end lies in
+the 30 px gap between the n2 metal and the outer line and was drawn to the n2 metal's margin. In that gap
+(`tools/amr_r16.py l4`, row 6037; `tools/t.sh amr wl_edges.py col 12761 5950 6140`):
+
+| Copy | Poly colour in the gap, chip 2 | chip 1 | the line east of it |
+|---|---|---|---|
+| b7 | x 12754-12768: 171/137/66 | 143/88/44 | 12773 |
+| b6 | x 12364-12377: 174/133/56 | (col: 142/85/39) | 12382 |
+| b5 | x 11974-11987: 170/139/66 | - | 11992 |
+| b4 | x 11585-11598: 155/120/56 | - | 11603 |
+
+Down the gap at x 12761 the poly runs from y 6007 to y 6064 (strong lines: its ends) with two shallower lines across
+it at y 6022 and y 6051, the load strip's two edges: the channel goes on under it. North of it the gap holds field
+(149/145/81; clean shot green), south of it the x arm's strip from y 6072. The line at x 12773 is the outer line's
+west edge line; under that metal the clean shot is flat tan (196/176/131: the strip, no poly), so the block ends at
+x 12770 +- 3. Drawn so: `P 12720,6008:12770,6058`, W/L 30/44 at each copy (30/32 before). The gap scan lists the same
+four places and nothing else of that kind (below).
+
+**The second shape**: the band of `amr_eq_r3`'s load (b4) has its east edge at x ~11804 on y 6152-6221 (a line at
+x 11804-11805 on rows 6170 and 6200, field between it and the next rail's edge line at x 11824; drawn to 11814). The
+piece down to the line is as drawn (`wl_edges.py col 11797 6200 6350`: plain from y 6200 to y 6284 without a line,
+so band and line are one diffusion; its east edge at x 11808-11812).
+
+**Each gate, as read** (master's coordinates; "four" = the same at all four copies, numbers from b7):
+
+| Device | Cut | What the chip-2 shots show | Result |
+|---|---|---|---|
+| T1 (pass, `wr_r3`) | `t1`, col 12712 | the row y 5667-5687 poly (139/91/49); diffusion south of it to a line at y 5711; north of it the data line's contact pad | as drawn (four; b5's metal shot dark there, its stripped shot the same as the others) |
+| T2 | `t2`, row 5780 | diffusion on both flanks of the a poly under the data line (158/130/84 west, 131/98/67 east) | as drawn (four) |
+| L1 | `l1`, `l1c` | block poly in the gap x 12798-12805 and down it y 5712-5762; the tie box's plain centre y 5771-5789 below it | as drawn (four); the strip's edges lie under the two metals |
+| L2 | `l2`, `l2r` | the strip's edge lines cross the block at y 5677 and 5705; strip plain east of the block | as drawn (four) |
+| T3 | `t3` | poly from y 5697 to 5790; the q diffusion's lines cross it at y 5708 and 5761 | as drawn (four) |
+| hold | `hold`, col 12803 | block poly y 5815-5872 with the strip's lines across it at y 5827 and 5848 | as drawn (four) |
+| To1 | `to1`, `to1w` | column, row y 5915-5934 (poly), column, in both gaps; the source on the VSS arm | as drawn (four) |
+| Tq1 | `tq1`, `tq1r` | the arm's lines cross PE at y 5886 and 5926; arm plain on both flanks | as drawn (four) |
+| L3 | `l3`, col 12884 | arm, framed cell y 5926-5934, block poly y 5943-5992 over field | as drawn (four) |
+| Tx | `tx`, col 12670 | diffusion (179/139/85), the nor row (173/138/59), diffusion (173/139/87) | as drawn (four) |
+| L4 | `l4`, `l4c` | above | **block 14 px longer** (four) |
+| Tc2, Tq2 | `tc2`, `tq2`, `pair` | the diffusion's lines cross PF and PE at y 6022 and 6091; the middle node plain between them | as drawn (four) |
+| big pull-down | `big1`-`big4`, `bige` | top row over field (its own line at y 6170, the VSS diffusion's at y 6179); gate row with diffusion on both sides in every gap; east side as drawn | as drawn (four) |
+| `amr_eq_r3`'s load | `c0load`, `c0loadc` | block poly x 11758-11781, the band's lines across it at y 6153 and 6222 | as drawn but for the band's east edge |
+| zero pull-downs | `z7`-`z4`, `z4arm` | q row over field (lines at y 6431 and 6439), source box, gate row y 6479-6497, band strip | as drawn (four) |
+| `r3_hi_zero`'s load | `zload`, `zloadc` | strip, plate x 11537-11572, channel side; the band's lines across the plate at y 6413 and 6481 | as drawn |
+
+**`wl_open.py`'s 61 groups**, by kind:
+
+- 30 "D-not-drawn": strips 4-12 px wide along a metal, 10-18 px outside its edge (east of the q line at x 12932-12938
+  in every slice, east of each VSS rail at x 12663-12670, beside the VCC rails), with s 47-61. The ghost of the metal's
+  edge in the stripped shot (trap 40): row 5980 east of the q line has metal 165/139/85, stripped 152/144/91 and the
+  clean shot khaki 148/139/94; row 6350 east of the VSS rail 164/135/86, 152/146/92, khaki. Field. One wider group in
+  b4 (11761-11806, 6302-6326) is field too (rows 6300 and 6315: stripped 154/150/92; clean shot khaki 150/138/95).
+- 16 "P-not-drawn": lines 1-4 px tall along an edge (the line's south edge y 6270-6273, the gate rows' north edge
+  y 6470, the band's edges y 6508 and 6530): reddish shoulders of edge lines. Two more: b4's (11788-11813, 6272-6285)
+  is the load's diffusion where it meets the line (plain down col 11797, blue 85); (11740-11744, 6601-6629) is
+  `slbus`'s poly corner, drawn about 11 px east of where it lies (handoff; another block's, geometry only).
+- 12 "D-on-field": the margins of narrow drawn diffusions between two polys or beside a metal (the arm east of the
+  q line, the middle node between PF and PE, T2's source beside the rail). Each has its two edge lines and plain ground
+  between (cuts `tq1r`, `pair`, `t2`); the colour of a strip under 15 px between two lines is not a reading (the tool's
+  own limit).
+- 1 "P-on-ground": PF at b7, whose red minus green is 27 (the tool wants 30); poly by `tc2`.
+
+**The gap scan's 17 groups**: the four of L4; two "P-on-ground" at the west lobe of L3's tie (a buried contact's centre
+in the open, plain from above: trap 24); eleven strips 2-6 px wide along a metal's edge line (shoulders).
+
+**Seen and not changed** (sizes only, each under 10 px): the match line's south edge line lies at y ~6265 east of each
+rail gap (drawn 6272; 6277 in the gap beside the rail in b5-b7); the hold block's north edge is at y ~5813 in its gap
+(drawn 5822); the n2 band's south edge beside T3 at y ~5790 (drawn 5796).
+
+### After run 6
+
+`tools/t.sh amr netlist.py`: 42 nets, 62 transistors (the 4 errors of the package alone are c0's contacts whose
+metal is in `bust`'s and `amrw`'s files, as before). Every file: 2,564 nets, 5,418 transistors, 0 errors, 0 warnings.
+`tools/t.sh amr sameconn.py 14007fc6` and `.venv/bin/python tools/sameconn.py 14007fc6`: `connections identical`.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -799,8 +904,9 @@ Round 10: no findings that change a connection.
 
 ## Not done
 
-Nothing in the package's region (x 11400-13050, y 5250-6850). `trace/amr.txt`, `trace/amrw.txt` and `trace/amrs.txt`
-have no uncertain item. What is left lies outside it and is other rows' work:
+Nothing in the package's region (x 11400-13050, y 5250-6850), as of run 6 (2026-12-23). `trace/amr.txt`,
+`trace/amrw.txt` and `trace/amrs.txt` have no uncertain item, and R16 is done for this block ("Run 6"). What is left
+lies outside it and is other rows' work:
 
 1. The supplies that are joined by label only (run 5, "What it settles"): the peripheral VSS ring north of y 690 with
    the output drivers' strips (`padring`), and VCC, which no package has followed to its pad (9000,19850).
