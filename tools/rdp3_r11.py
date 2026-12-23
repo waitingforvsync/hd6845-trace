@@ -27,6 +27,12 @@ chips; anything else prints `LOOK`: a place for tools/px.py and a view, not a fi
           places them); default: the file named by --file
 --only    only contacts from these source lines of the file (cell contacts: the line inside the cell)
 --raw     also print the red values of both chips, sample by sample
+--on      the other question: is each metal drawn ON a pad really on it? For every contact and every drawn
+          metal that touches it, each arm of that metal within 55 px of the pad (the metal less the pad's
+          box) is read from the pad's centre toward the arm's centroid for 50 px. Prints the longest run
+          without metal in each chip: a line that arrives on its pad shows the ring (10-20 px with the pad's
+          own poly edge beneath); 25 px or more in both chips prints `LOOK` (a break before the pad, or an
+          arm drawn where there is none). Metals drawn wider than 36 px (rails) are left out.
 """
 import argparse
 import os
@@ -84,6 +90,7 @@ def main():
     ap.add_argument('--box', default=None)
     ap.add_argument('--only', default=None)
     ap.add_argument('--raw', action='store_true')
+    ap.add_argument('--on', action='store_true')
     a = ap.parse_args()
     box = list(map(float, a.box.split(','))) if a.box else None
     only = set(a.only.split(',')) if a.only else None
@@ -105,6 +112,44 @@ def main():
         if box and not (box[0] <= ctr.x <= box[2] and box[1] <= ctr.y <= box[3]):
             continue
         on = [m for m in metals if m.geom.intersects(c.geom)]
+        if a.on:
+            for m in on:
+                part = m.geom.intersection(c.geom.buffer(55)).difference(c.geom.buffer(2))
+                for arm in (part.geoms if hasattr(part, 'geoms') else [part]):
+                    if arm.is_empty or arm.area < 60:
+                        continue
+                    b = arm.minimum_rotated_rectangle.exterior.coords
+                    side = sorted(((b[i][0] - b[i + 1][0]) ** 2 + (b[i][1] - b[i + 1][1]) ** 2) ** 0.5 for i in range(2))
+                    if side[0] > 36:
+                        continue
+                    q = arm.centroid
+                    dx, dy = q.x - ctr.x, q.y - ctr.y
+                    ln = (dx * dx + dy * dy) ** 0.5
+                    if ln < 8:
+                        continue
+                    ux, uy = dx / ln, dy / ln
+                    res = []
+                    for name, arr in shots.items():
+                        st = ''
+                        for t in range(0, 51):
+                            x, y = ctr.x + ux * t, ctr.y + uy * t
+                            v = np.zeros(3)
+                            for k in (-1, 0, 1):
+                                v += arr[int(round(y + ux * k)), int(round(x - uy * k)), :3]
+                            st += cls(v / 3)
+                        best = cur = 0
+                        for ch in st:
+                            cur = cur + 1 if ch != 'M' else 0
+                            best = max(best, cur)
+                        res.append((name, st, best))
+                    bad = all(r[2] >= 25 for r in res)
+                    n += 1
+                    look += bad
+                    d = 'E' if ux > 0.7 else 'W' if ux < -0.7 else 'S' if uy > 0.7 else 'N' if uy < -0.7 else 'diag'
+                    print(f"{round(ctr.x)},{round(ctr.y)} l.{line} on {str(m.src).replace('trace/', '')} arm {d}  " +
+                          '  '.join(f"{nm_}: {' '.join(ch + str(k) for ch, k in runs(st))} (longest without metal {q_})"
+                                    for nm_, st, q_ in res) + ('  LOOK' if bad else ''))
+            continue
         near = [m for m in metals if m not in on and m.geom.distance(c.geom) <= a.r
                 and not any(m.geom.intersects(o.geom) for o in on)]
         for m in near:

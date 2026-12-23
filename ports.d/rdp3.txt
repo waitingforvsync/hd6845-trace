@@ -1,0 +1,98 @@
+# rdp3: ports. Format: NAME  LAYER  X,Y  DIR  note   (tools/ports.py). Made in run 4 (2026-12-23) from the notes' table;
+# names are the extraction's at each place (tools/amr_at.py). `in` = driven outside this package, also where the wire
+# only passes through.
+# north edge, y 10700 (rdp2 above): the array's lines
+db_b7        M  13845,10700        ?    data line of slice s0
+db_b0        M  14236,10700        ?    data line of slice s1
+db_b1        M  14626,10700        ?    data line of slice s2
+db_b2        M  15016,10700        ?    data line of slice s3
+db_b3        M  15407,10700        ?    data line of slice s4
+db_b4        M  15797,10700        ?    data line of slice s5
+db_b5        M  16187,10700        ?    data line of slice s6
+db_b6        M  16577,10700        ?    data line of slice s7
+db_b7        M  16838,10745        ?    bus s0 on the strap track of slice s7 (drawn to y 10745; rdp2 follows it north)
+hc7          M  13931,10700        in   c line of slice s0, on north to rdp2's R0 comparator; enters at the west edge
+hc0          M  14321,10700        in   c line of slice s1; enters at the south edge (poly)
+hc1          M  14712,10700        in   c line of slice s2
+hc2          M  15102,10700        in   c line of slice s3
+hc3          M  15492,10700        in   c line of slice s4
+hc4          M  15882,10700        in   c line of slice s5
+hc5          M  16272,10700        in   c line of slice s6
+hc6          M  16663,10700        in   c line of slice s7
+# north edge: the left bundle, tracks L0-L8
+h_eq_r0half  M  13348,10700        in   L0: rdp2's comparator D; leaves west at (13307,12850)
+wr_r4        M  13391,10700        in   L1: R4's strobe on north to rdp2; enters at the south edge on L4
+h_eq_r0      M  13434,10700        in   L2: R0 = c (rdp2's comparator C); leaves south on L1
+h_eq_r2      M  13478,10700        out  L3: R2 = c, from band B's strip
+rc0          M  13521,10700        ?    L4: ends on a contact, poly west along y 12397
+rc1          M  13565,10700        ?    L5: ends on a contact, poly west along y 11920
+rc2          M  13608,10700        ?    L6: ends on a contact, poly west along y 11440
+rc_eq_r4     M  13651,10700        in   L7: R4's match from rdp2; leaves south on L9
+rc3          M  13694,10700        ?    L8: ends on a contact, poly west along y 10965
+wr_r0        P  13760,10798-10830  in   RC's strobe poly (the row is rdp2's), from the pad (13690,10815)
+vss          M  13783,10700        -    rail of slice s0
+vss          M  14174,10700        -
+vss          M  14565,10700        -
+vss          M  14955,10700        -
+vss          M  15345,10700        -
+vss          M  15735,10700        -
+vss          M  16125,10700        -
+vss          M  16516,10700        -
+vss          M  16906,10700        -    the ninth rail, east of s7
+vcc          M  13990,10700        -
+vcc          M  14381,10700        -
+vcc          M  14772,10700        -
+vcc          M  15162,10700        -
+vcc          M  15552,10700        -
+vcc          M  15942,10700        -
+vcc          M  16332,10700        -
+vcc          M  16723,10700        -
+# west edge, x 13330
+rc3          P  13330,10954-10976  ?    from L8 north
+rc2          P  13330,11429-11452  ?    from L6 north
+rc1          P  13330,11910-11931  ?    from L5 north
+rc0          P  13330,12387-12407  ?    from L4 north
+h_eq_r0half  M  13307,12850        in   L0's line steps west at y 12789 and goes on south at x 13307 (mrach's)
+rst_rc       P  13328,12815-12843  ?    the pad of L0's lower line; its poly comes from the west
+hc7          P  13330,12994-13014  in   c line of slice s0
+hc6          P  13330,13408-13428  in   c line of slice s7
+# south edge, y 13480
+rst_rc       M  13347,13480        ?    L0
+h_eq_r0      M  13391,13480        in   L1: R0 = c, passing through
+h_eq_r1      M  13434,13480        out  L2: R1 = c, from band A's strip
+hc2          M  13478,13480        in   L3
+wr_r4        M  13521,13480        in   L4
+hc1          M  13565,13480        in   L5
+wr_r2        M  13608,13480        in   L6: RB's load strobe
+wr_r0        M  13651,13480        in   L7: RC's load strobe
+hc3          M  13694,13480        in   L8
+rc_eq_r4     M  13738,13480        in   L9: passing through
+hc5          M  13782,13480        in   L10
+wr_r1        M  13825,13480        in   L11: RA's load strobe
+hc0          P  13861-13881,13480  in
+hc4          M  14108,13480        in
+vss          M  13912,13480        -    the first rail, stepped east at y 12631
+vcc          M  13990,13480        -
+vss          M  14175,13485        -    slice s1's rail runs on into the decode array's VSS bus (run 4)
+vcc          M  14382,13520        -    into the decode array's VCC bus
+vcc          M  14772,13520        -
+vcc          M  15162,13520        -
+vcc          M  15552,13520        -
+vcc          M  15942,13520        -    areg draws the same rail (x 15950) from y 12900
+vss          M  16125,13320        -    bends west; areg's from y 12900
+# row AR's outputs and strobe (areg's region begins at x 15800)
+ar0          P  15905,13470-13493  out  q of AR's first cell: contact (15884,13482), poly east
+ar1          P  15860,13425-13449  out  contact (15839,13437), poly east
+ar2          P  15905,13380-13404  out  contact (15884,13392), poly east
+ar3          P  15860,13340-13364  out  contact (15839,13352), poly east
+ar4          P  16170,13296-13318  out  poly east under the sixth rail
+ar_load      M  16296,13080        in   row AR's load strobe, metal going south
+# lower right, y 12900 (x > 15800) and the two rails drawn on to dlat's
+db_b7        P  16788-16808,12900  ?    going south
+db_b4        M  16818,12900        ?    going south to dlat's bus inverter
+db_b5        M  16862,12900        ?
+db_b6        M  16908,12900        ?
+vcc          M  16262,12900        -    diagonal; areg's from here
+vss          M  16428,12900        -    areg's `areg_rail_r` from here
+vcc          M  16515,13065        -    dlat's column rail from y 13060 (run 4)
+vss          M  16689,13065        -    dlat's column rail from y 13060 (run 4)
