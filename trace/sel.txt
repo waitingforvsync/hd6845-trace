@@ -88,7 +88,7 @@ M 15085,14770 y16185 w=20                   # track T4, ends at the R9 inverter'
 C 15214,14650
 P 15227,14650 x15177 y14783 x15140 w=20
 C 15152,14783
-M 15152,14770 y14803 x15128 y16490 w=20     # track T5, ends at the R11 inverter's input contact
+M 15162,14783 x15128 y16490 w=20            # track T5, ends at the R11 inverter's input contact. Its top (y 14775) turns east into the pad at the pad's own height: 10-12 px of ring between its body and the pad's centre, no ground (R11, 2026-12-23; was drawn as a jog along y 14803, where there is no metal)
 
 # rsel13 (col x 15300): poly down to a contact at y 14783
 C 15300,14650
@@ -107,14 +107,12 @@ P 15244,16560 x15600 w=22                   # poly from it runs east (seen to x 
 # rsel14 (col x 15474): poly jogs left to x 15436, down to a contact at y 14783
 C 15474,14650
 P 15487,14650 x15436 y14797 w=20
-C 15432,14783
-M 15432,14770 y14900 w=20
+C 15432,14783                               # its metal (down x 15432, west along y 15000 to T9) is drawn once, with the buffer inputs below
 
 # rsel15 (col x 15560): poly down to y 14698, left to x 15479, down to a contact at y 14825
 C 15560,14650
 P 15560,14636 y14698 x15479 y14839 w=20
-C 15472,14825
-M 15472,14812 y14900 w=20
+C 15472,14825                               # its metal (down x 15472, west along y 15040 to T10) is drawn once, with the buffer inputs below
 
 # rsel17 (col x 15647): poly down to y 14739, left to x 15527, down to a contact at y 14783
 C 15647,14650

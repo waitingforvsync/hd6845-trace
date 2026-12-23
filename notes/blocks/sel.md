@@ -248,6 +248,42 @@ Connections before and after the two legs' fix (commit aa6682c against the fixed
     tools/t.sh sel sameconn.py aa6682c            ->  connections identical
     .venv/bin/python tools/sameconn.py aa6682c    ->  connections identical
 
+## Run 3 (2026-12-23): re-read item R11, pads that a second metal touches or passes (trap 16)
+
+Tom Seddon, on Claude Fable 5.2, 2026-12-23 16:42 +0000. **Found as drawn; two geometry-only corrections.**
+
+`tools/padjoin.py --file sel` (every file loaded) lists one contact that one metal covers and another grazes,
+(15258,16560); with `--all`, two more whose metal was drawn twice. `tools/sel_padpass.py` lists the other half
+of the trap's shape, the pads that a metal of another item passes within 34 px without touching: 76, which in a
+track field at a 43 px pitch is nearly every pad. Each distinct case was profiled through the pad's centre toward
+the neighbour in both metal shots (`tools/px.py`, 3-4 px steps; ground reads about 150-165/125-138/76-86 in chip 2,
+metal 195-240/160-210/85-125, a ring or an edge line under 100 in red):
+
+| Place | What was asked | Measured | Reading |
+|---|---|---|---|
+| T8's pad (15258,16560) and `bd3`'s metal on south to the pad (15258,16668) | does T8 run on through the pad? | `px.py col 15258 16520 16700 4`: ring north of the pad y 16540-16556 (16 px, where T8 arrives), centre, ring south 16568-16582 (15 px), metal 16584-16645 in both chips over an unbroken pink strip in the clean shot, the lower pad's ring 16648-16664 (16 px); the rings on the pad's sides where no metal leaves are 10-15 px (`px.py row 16560 15222 15300 3`). South of the lower pad: ring, 16 px of bare ground (y 16696-16711), an edge line, `bd3`'s next metal from y 16729 | joined at both pads, as drawn; the break is south of the lower pad, as `bd3` draws it. Views at 4x in four shots |
+| `rsel3`'s pad (14954,14783) and `rsel5`'s leg, which turns down track T1 16 px below it | is T1 fed from the pad above it? | `px.py col 14954 14764 14840 3`: ring y 14790-14803, bare ground 14806-14812 (greenish open ground in the clean shot too), the leg's edge line 14815-14820, metal from 14824: 31 px without metal, against 17 px for the ring on the pad's east side, where its own metal leaves | two metals, as drawn: `rsel3` goes east to T2, `rsel5` down T1 |
+| T5 (x 15128) and `rsel11`'s pad (15152,14783) | is T5 on the pad, or passing it? | `px.py row 14781 15104 15180 3`: T5's body to x 15128, 10-12 px dark, the pad's centre from x 15143; no sample of ground, and the pad's east ring, where no metal leaves, is 14 px. T5's top edge is at y 14771-14774 (`px.py col 15128 14750 14800 3`); at y 14800 there is no metal between x 15137 and x 15167 | on the pad, from the west at the pad's own height. The jog drawn along y 14803 was not there: redrawn `M 15162,14783 x15128 ...` (same join) |
+| `rsel15`'s pad (15472,14825) and `rsel12`'s pad (15387,14825), each beside `rsel14`'s vertical x 15432 | does the vertical touch either? | `px.py row 14825 15364 15500 3`: ground at x 15409-15415 and x 15446-15452 between each ring and the vertical's edge line | separate, as drawn |
+| x 15474: `rsel15`'s corner (y 15040) and the strobe stub's top (y 15080), end to end on one track position (trap 33) | one metal? | `px.py col 15474 15026 15104 3`: the corner's metal to y 15050, edge, ground 15059-15068 (open colours in the clean shot), the stub's top edge 15071-15077, the stub over the `rsel16_buf` row | two metals, 20 px of ground between, as drawn |
+| `rsel4`'s pad (14171,14826) between the lines x 14128 and x 14217 | - | `px.py row 14826 14114 14234 3`: ground at x 14147-14150 and x 14198-14201 | separate, as drawn |
+| `wr_r6`'s top pad (14260,14870) and the line x 14217 | - | `px.py row 14870 14204 14282 3`: open poly between (149/102/61: the row y 14867 going west under the bundle) | as drawn |
+| the six strobe pads on T0 (x 14912, y 15176 + 304 k) beside T1 | - | `px.py row Y 14896 14968 3` at each: ground at x 14935-14938 on all six | separate, as drawn |
+| the six strobe pads on the west strobe line (x 14305) beside the line x 14262 | - | `px.py row Y 14250 14364 3` at each: ground at x 14277-14283 on rows 0-3 (the line ends at y 16357); east of each pad the gate's poly | separate, as drawn |
+
+The legs of `rsel13`, `rsel12`, `rsel14`, `rsel15` and of the strobe to T15, and the pads of `rsel8`, `rsel9`, `rsel17`,
+were looked at on 3x views of both metal shots (x 14840-15650, y 14760-15060): each line leaves its own pad, turns
+once and meets nothing else. The other pads of the track field are R3's (review round 1: every contact on a ring on
+its own track).
+
+Also removed: `M 15432,14770 y14900` and `M 15472,14812 y14900`, the top 130 px of `rsel14`'s and `rsel15`'s
+metals, which the lines under "buffer inputs" draw again in full.
+
+Connections before and after (commit 6b6da5de against the fixed tree):
+
+    tools/t.sh sel sameconn.py 6b6da5de            ->  connections identical
+    .venv/bin/python tools/sameconn.py 6b6da5de    ->  connections identical
+
 ## Review
 
 ### Round 1 (full review), 2026-11-27: the re-read of the track field (R3)
