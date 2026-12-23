@@ -303,7 +303,7 @@ Eleven pass transistors between the scan line counter and five output nodes.
 | `wr_r#` | write strobe of register #: `rsel#` AND NOT `wr_stb_n`. Followed to their rows by `regs` (run 1): `wr_r13` is the write line of `cdp3`'s row H (so row H is R13), `wr_r14` the line into `cdp3`'s row A (six large cells), `wr_r15` the strobe of `cdp4`'s row R1 lower half (R15), all firm; `wr_r12` reaches the write line of `cdp3`'s row C (so row C is R12), firm since `regs` run 7 (2026-12-19; one `?M` until then) |
 | `wr_r#_u` | the load strobe line at the register's latch row, where its join to `wr_r#` is not drawn |
 | `r#_b#_a`, `r#_b#_n2`, `r#_b#_q` | register R#, bit #: storage node (loaded from the bus while the strobe is high), its inverse, and the output (= the stored bit) |
-| `r#_b#_m#` | the metal straps of a register bit cell (in `cdp1`'s rows: `_m3`, `_m6`; `_m6` is also the output `_q` in row C) |
+| `r#_b#_m#` | the metal straps of a register bit cell (in `cdp1`'s rows: `_m3`, `_m6`; `_m6` was drawn as one net with the output `_q` in row C until 2026-12-23; it lies 20 px south of q's pad and is a metal with no contact, as in row A: `notes/blocks/cdp1.md`, "Run 3", piece `m6`) |
 | `r#c_b#_nor`, `r#c_b#_x` | comparator of R#, bit #: NOR(counter bit, register bit), and x = counter bit XOR register bit |
 | `r#hc_s#_nor`, `r#hc_s#_x` | comparator of the horizontal counter against R0 shifted one place (R0/2), by slice |
 | `sl_eq_r#` | high when the scan line counter equals R5 (vertical total adjust). Leaves the comparator northwards; not followed |

@@ -122,7 +122,8 @@ N M 9967,3400 vss
 N M 10357,3400 vss
 N M 10738,3400 vss
 M 8620,3290 y3530 w=50                 # VCC rail, slice 0: seen to continue down; not checked below y 3530
-M 9010,3290 y4530 w=50                 # VCC rail, slice 1
+M 9010,3290 y4610 w=50                 # VCC rail, slice 1 (to y 4610 since run 3, 2026-12-23: cdp2's piece of this rail starts at y 4600,
+                                       #   and y 4530-4600 was in no file; one metal in both chips)
 M 9400,3290 y4530 w=50                 # VCC rail, slice 2
 M 9790,3290 y4530 w=50                 # VCC rail, slice 3
 M 10180,3290 y4530 w=50                # VCC rail, slice 4
@@ -162,38 +163,34 @@ P [ 10660,3046 y3020 x10655 y2950 x10675 y3000 x10686 y3046 ]   # a5: up to a pa
 N P 10665,2955 r8_b0_q
 
 # Row C: each q goes up in metal to a poly pad at the foot of row B (slices 1-4).
-# The cell's m6 hangs from the same pad.
+# The metal ends on the pad on pt (its ring's south edge y 4232-4240). The cell's m6 begins 20 px further south (edge line
+# y 4256-4259) with open poly between: NOT joined to the pad, as in row A's a2 and a4 (run 3, 2026-12-23; until then the
+# metal was drawn on to y 4258, into m6, and r9_b#_m6 was an alias of r9_b#_q).
 P 9100,4205:9132,4247                  # c1 pad on pt
 C 9113,4222 s=24x26
-M 9115,3945 y4258 w=22
+M 9115,3945 y4236 w=22
 C 9113,3958 s=24x26
 P 9102,3940:9132,3976                  # row B's pad (the poly above belongs to row B)
 P 9490,4205:9522,4247                  # c2
 C 9503,4222 s=24x26
-M 9505,3945 y4258 w=22
+M 9505,3945 y4236 w=22
 C 9503,3958 s=24x26
 P 9492,3940:9522,3976
 P 9880,4205:9912,4247                  # c3
 C 9893,4222 s=24x26
-M 9895,3945 y4258 w=22
+M 9895,3945 y4236 w=22
 C 9893,3958 s=24x26
 P 9882,3940:9912,3976
 P 10270,4205:10302,4247                # c4
 C 10283,4222 s=24x26
-M 10285,3945 y4258 w=22
+M 10285,3945 y4236 w=22
 C 10283,3958 s=24x26
 P 10272,3940:10302,3976
 # c5 differs: from the pad the metal goes left and then up at x 10632 (traced to y 3990)
 P 10660,4204:10692,4246
 C 10672,4221 s=24x26
-M 10622,4205:10690,4240
-M 10634,3384 y4257 w=20                # ... through row B without a contact, to the lower poly line below row A
-M 10672,4235 y4257 w=22
-@alias r9_b4_q r9_b4_m6
-@alias r9_b3_q r9_b3_m6
-@alias r9_b2_q r9_b2_m6
-@alias r9_b1_q r9_b1_m6
-@alias r9_b0_q r9_b0_m6
+M 10624,4214:10690,4234                # link: the line's foot east to the pad (edges y 4215 and 4232)
+M 10634,3384 y4233 w=20                # ... through row B without a contact, to the lower poly line below row A (foot at y 4233: bare ground south of it)
 
 # The write line of each row: one poly line that meanders through the cells (leg up,
 # gate strip, elbow down, on to the next slice). Named where it passes under a VCC rail.
