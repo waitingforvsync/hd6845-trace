@@ -885,6 +885,47 @@ inside an edge bar; the lines beyond the region (`bust`, `rdp3`, `rdp1`).
 
 Round 3 (at c8191e0e): no findings that change a connection.
 
+**Round 4** (2026-12-23, full review of run 5's batch of four re-read pieces, `strips`, `ex`, `xor`, `lands`; a fresh
+Claude Fable 5.2 reviewer; commit reviewed `343e201d`; 25 images in `cache/scratch/rdp2/review-4/`). It was told to
+suspect: the raised pieces of the three strips (one diffusion from the tab to the step, at the y drawn, nothing else
+meeting them), the west end boxes and the east ends, and the gaps between the cells, of which the tracer had seen
+only four on views; a row of piece `ex` stepping a track under the rail x 13393, and the strobe's join to the loop's
+foot; end (a) of `rdp2_xor`, T5's bar beside the neighbouring VSS strip, where the tracer's own profile shows no
+field (a buried contact or a gate there, at the master and at copies), then end (d); the three lands, read from one
+view each. **No findings.**
+
+What the reviewer checked and found as drawn:
+- `strips`: each raised piece one diffusion from the tab to the step (the open stretch between the VCC rail and the
+  tie box plain diffusion in chip 2: metal shot 173/134/90 with blue 85-93, stripped shot red over green by 22-28;
+  under the VCC rail tan in the clean shot without specks or a ring; 4-8 px of plain strip north of the tie box's
+  band, by text maps at C and D, and at E under the strap metal; diagonal, riser and lower piece as the polygons:
+  2.7x in three shots, the tab of C at 5x). The west ends close at x 13766, 14157, 13375 with pink field beyond, the
+  east ends at x 16927, 16926, 16146 with no edge line beyond, and comparator D's poly column x 16946-16964 has no
+  diffusion under it. Every gap between two cells seen at 2.2x in three shots: plain but for `rdp1`'s tab; its own
+  scan at 4 px found no other run without a top or a bottom line; every rail crossing tan. `tools/sameconn.py
+  87f1f222` identical for the package and for all files; `tools/unsure.py` lists only `h_eq_r0half`.
+- `ex`: the two rows cross the rail straight with field between them at both edges and no line linking them (4.4x,
+  four shots, and the text map); the strobe's top edge line stops at x 13398, where the foot arrives: one L; the
+  exit's row continuous to x 13552.
+- `xor`: all four ends free at all 22 copies (four shots, overlays of the copies). End (a): the bar's end lies at
+  x 14570-14573 of the master's coordinates at every copy (drawn x 14568; not redrawn, inside an edge line's width,
+  and the cell's west neighbour is 7 px away either way), also at the three copies that have field and no strip to
+  the west; its colour is poly over field (213/150/107 against 240/155/117 on the channel); the strip's edge line
+  runs past unbroken and the strip is plain, so there is no box; field is seen south of the end. End (d): chip 2 has
+  field between G1's row end and G2, and 45 px of field north of G2.
+- `lands`: closed cream boxes with specks, a ring with a bright centre in both metal shots (4.2x).
+- Not layout: a dark smudge at (13377-13389, 8306-8312) in the clean shot only; blemishes on one chip's metal at
+  (13408,8297), (13578,8412), (14766,10434); dirt on chip 2's stripped shot at (16805-16845, 9825-9832).
+
+What it could not check: **field itself at end (a)** at the 19 copies that have a strip: the strip's edge line and
+the poly's rim abut, 8-10 px from the line's centre to the poly's body, and the greenish pixels of chip 1's fringed
+shot there (at four copies) are no proof, since a diffusion edge under poly reads the same; the reading "free end"
+rests on the points above (so the tracer's sentence on comparator D's slice s4 in "Run 5", piece `xor`, is not
+evidence by itself). The tab joins (AMB-1's box in D, the boxes in C and E) were not re-read; the strips inside
+the cells were checked by the edge-line scan and 1.1x overlays only, except in the three slices with the load.
+
+Round 4 (at 343e201d): no findings.
+
 ## Not done
 
 Nothing known undrawn in the region, and no re-read item is left open for this file. `trace/rdp2.txt` has two uncertain
