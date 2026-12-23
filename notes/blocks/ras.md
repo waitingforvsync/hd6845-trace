@@ -11,7 +11,7 @@ The selector is drawn and extracted: 11 pass transistors, no load, no supply rai
 inverters' output pads to `cdp2`'s channel lines; the four gate lines and two through lines to
 the island `tc1`. Since run 2 (2026-12-23, re-read item R11) every metal route has been tested
 against both metal shots, with every place where a route passes another net's pad, and is as
-drawn; all 48 contacts are on a hole or a bright centre. Two `?` items are left, both shift
+drawn; all 46 contacts are on a hole or a bright centre. Two `?` items are left, both shift
 strips' joins to the right band (1>2 and 2>3). AMB-010 is read as no contact ("Run 2", piece 5).
 
 ## What it is
@@ -55,12 +55,12 @@ names carry it; nothing traced yet says which mode drives which gate line.
 | `sl2` | 7248,5567 | from x 7208, east along y 5564 |
 | `sl3` | 7271,5741 (moved in run 2) | from the south along x 7270 |
 | `sl4` | 7337,5915 | from the south along x 7337 |
-| `ras_o0` | 7337,5130 and 7337,4908 (strapped by a metal x 7381) | east along y 5132, north x 7576, east y 4847, north x 7712, east y 4765 to x 7793 (follower) |
+| `ras_o0` | 7337,5130 and 7337,4915 (strapped by a metal x 7381; the second moved in run 2) | east along y 5132, north x 7576, east y 4852, north x 7706, east y 4765 to x 7800 (follower) |
 | `ras_o1` | 7337,5306 (moved in run 2) | north along x 7337, east along y 5263 over the strip, north x 7490, then north-east on a diagonal |
 | `ras_o2` | 7335,5475 | y 5439 east, x 7402 north, y 5305 east, x 7532 north, y 5220 east, x 7662 north |
 | `ras_o3` | 7332,5652 | east, x 7402 north to y 5502, jog east, x 7448 north, y 5350 east, x 7582 north to a pad (7577,5262); on east along y 5262 |
 | `ras_o4` | 7335,5828 | east, x 7452 north, y 5546 east, x 7490 north, y 5393 east to a pad (7577,5392); poly on east |
-| `ras_o0_alt1` | 7290,5045 | west along y 5066, south x 7072 to y 5311 (follower) |
+| `ras_o0_alt1` | 7290,5045 | west along y 5066, south x 7078 to the pad (7078,5303) |
 | `ras_o0_alt2` | 7205,5000 | north x 7207, west along y 4788 to x 6922 (follower) |
 | `ras_o0_sel1` | pad 7425,5090 at the strip's end | east to x 7467, north to the pad (7467,4782) (the follower's route beyond it along y 4746 was a jump: corrected 2026-11-16) |
 
@@ -252,9 +252,10 @@ second is weaker than the first: a 12 px break there would lie inside the clean 
 margin, so it rests on the two metal shots alone, and on there being no other contact at that end
 of the metal.
 
-**Contacts** (R20 for this file): `tools/padring_hole.py` on all 48. The 31 on poly pads each have
+**Contacts** (R20 for this file): `tools/padring_hole.py` on all 46 (33 on poly, 13 on diffusion;
+this section said 48, 31 and 17 until the review counted them). The 33 on poly pads each have
 a bright centre in a ring in at least one metal shot and a green hole of 46-218 px2 in the clean
-shot (two, (7577,5392) and (7836,5307), have no bright centre in chip 2 and one in chip 1). The 17
+shot (two, (7577,5392) and (7836,5307), have no bright centre in chip 2 and one in chip 1). The 13
 on diffusion boxes have a bright centre of 164-260 px2 in both metal shots. None was taken from a
 dark stretch of a thin metal.
 
@@ -264,7 +265,11 @@ dark stretch of a thin metal.
 with their boxes widened to hold them; route legs onto their metal: `ras_o0`'s x 7712 to 7706,
 `ras_o1`'s first legs to x 7337 and y 5263, `ras_o3`'s x 7582 to 7576, `rax_o0`'s y 4806 to 4811 and
 y 5168 to 5177, `sl0`'s y 5218 to 5220, `sl1`'s y 5390 to 5393. Not moved: `ras_o1`'s diagonal
-(7490,5202)-(7516,5178), which the route tool reports about 14 px off its body.
+(7490,5202)-(7516,5178), which the route tool reports about 14 px off its body. After the review
+(round 1, below): the strips straight 1, shift 1 and straight 2 moved 7-11 px south onto their poly
+(`P 7155,5336:7400,5359`, `P 7205,5422:7412,5446`, `P 7155,5509:7390,5533`, and the join box with
+shift 1, `?P 7410,5424:7426,5444`); `ras_o0`'s strap contact (7337,4908) to (7337,4915) with the
+strap's north leg to y 4916; `ras_o0`'s leg y 4847 to 4852; `ras_o0_alt1`'s leg x 7072 to 7078.
 
 ### Piece 2: the five pads at the nest's north ends (x 7818-7851, y 4792-5450)
 
@@ -342,7 +347,7 @@ contact of `ras_o0_sel1`'s metal on poly 220 px east, `7408 5070 7442 5110`, and
 
 The "dark pit" AMB-010 names is the speck in chip 2's stripped shot: darker and redder than a hole
 there, and absent from both of chip 1's stripped shots, which show a hole at every one of this
-file's 31 contacts on poly. `amb10.png`, `amb10b.png` (3x, five shots). So S1's gate
+file's 33 contacts on poly. `amb10.png`, `amb10b.png` (3x, five shots). So S1's gate
 `ras_o0_sel2` is not tied to `ras_o0_alt2`, as extracted.
 
 ## Ports
@@ -364,9 +369,53 @@ not a port of `tc2`) meets its partner under the same name: `tc1` at y 4440 (six
 | `ras_straight` (M), `ras_o0_sel2`, `ras_o0_sel1`, `ras_shift`, `tc1_i`, `tc1_g` (P) | | y 4440, x 7231, 7430, 7473, 7512, 7187, 7143 | in from `tc1`; the last two through to it |
 | `tc1_i`, `tc1_g` | P | (6992,5178), (6985,4958) | in, from `fld`'s inverters |
 
+## Review
+
+### Round 1: full review of the batch of run 2 (2026-12-23), at 2db6b530
+
+One fresh agent on Fable, images in `cache/scratch/ras/review-1/` (25). It covered the five pieces
+of "Run 2": every metal route with the fourteen places where one passes another net's pad and the
+two joins on a pad; the five pads at the nest's north ends; the left band and the lower straight
+strips; the four joins of the shift strips to the right band; AMB-010. It was told to suspect: the
+join of `ras_o0_alt2` on `tc2`'s pad (6928,4786), which rests on the metal shots alone; the routes'
+dark stretches (the strap x 7381, y 5263 over the shift strip, x 7402 at y 5573-5644, x 7072 at
+y 5180-5205, the leg y 5634); the left band read as crossing the dark line x 7187-7193; the two
+joins made firm (0>1, 3>4) and the two left `?`; the eight moved contacts; the reading of AMB-010
+as no contact.
+
+What it checked, at 4x or more in two or three shots with text cuts (`tools/ras_gap.py`,
+`tools/px.py`, `tools/eof_edgepair.py`, `tools/padring_hole.py`, the extraction): the line
+x 7187-7193 is the active area's edge and the band's salmon is unbroken y 5384-5877; the shift
+strips are not joined to the left band; 0>1 and 3>4 are joined and the two `?P` are rightly
+undecided; every pass-by is two nets and both joins on a pad hold; the strap's edge lines are
+continuous; a flank scan of 90 segments found no arm; the five pads' holes are at the drawn
+centres; there is no contact at (7207,4955).
+
+Findings, each checked here before the fix:
+
+| # | Finding | Changes a connection? | Checked | Outcome |
+|---|---|---|---|---|
+| 1 | Three strips drawn 7-12 px north of their poly: straight 1 at y 5325-5350 (photo 5338-5360), shift 1 at 5415-5440 (5423-5447) with its `?P` box, straight 2 at 5500-5527 (5509-5534) | no: geometry only | column cuts at x 7296 and 7340 in both metal shots: chip 2 5341-5357, 5427-5445, 5512-5532; chip 1 5334-5354, 5422-5442, 5514-5529 | confirmed; moved to 5336-5359, 5422-5446, 5509-5533, the box to 5424-5444; overlay `chk_c.png` |
+| 2 | Three legs off their metal: the strap's north leg y 4908 (body 4911-4924), `ras_o0_alt1`'s x 7072 (body 7072-7085), `ras_o0`'s y 4847 (body 4850-4858) | no: geometry only | `tools/ras_gap.py`: strap leg 4915-4923, the body at x 7071-7083, the leg at y 4846-4858 | confirmed; moved to y 4916 (its contact to 7337,4915), x 7078, y 4852 |
+| 3 | The notes count 48 contacts (31 on poly, 17 on diffusion); the file has 46 (33, 13) | no: a count in the notes | `grep -c` on the file: 46 | confirmed; corrected in Status and in "Run 2" |
+| 4 | The comments on the two follower lines (`ras_o0_alt1`, `ras_o0_alt2`) still said their ends were not looked at | no: a comment | read | confirmed; the comments now give the ends |
+
+It could not check: anything south of y 6080 or east of x 7860 (the taps' runs and the nest's far
+ends); the file's lines 213-256 beyond 1.4x views; arms too dim for the metal test; the strap's
+body inside its dark stretches (its edge lines only).
+
+The connections are the same before and after the fixes:
+
+```
+tools/t.sh ras sameconn.py 2db6b530            ->  connections identical
+.venv/bin/python tools/sameconn.py 2db6b530    ->  connections identical
+```
+
+Round 1 (at 2db6b530): no findings that change a connection.
+
 ## Not done
 
-1. The joins of the shift strips 1>2 and 2>3 to the right band, `?P 7410,5417:7426,5438` and
+1. The joins of the shift strips 1>2 and 2>3 to the right band, `?P 7410,5424:7426,5444` and
    `?P 7410,5595:7426,5618`: what is known and what would settle them is "Run 2", piece 4.
 2. The selector's diffusions are drawn as one rectangle through each strip (x 7232-7372) and
    small boxes round the contacts; the active area is a serpentine from x about 7190 to about

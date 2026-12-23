@@ -45,23 +45,23 @@ C 7337,6065
 M 7337,6072 y5905 w=13                # sl4 to (7337,5915)
 
 # --- the gate strips
-# straight (left band): the strips at y 5160, 5340, 5515, 5695, 5870
+# straight (left band): the strips at y 5172, 5348, 5521, 5697, 5872
 P 7155,5158:7395,5185
-P 7155,5325:7400,5350
-P 7155,5500:7390,5527
+P 7155,5336:7400,5359
+P 7155,5509:7390,5533
 P 7155,5685:7378,5710                 # these two join the band in the 26 px gap between sl1's and sl2's metal: poly colour in the gap in
 P 7155,5860:7380,5885                 # both metal shots where the rows between have plain ground (run 2, 2026-12-23; notes)
 P 7170,5140 y5885 w=20                # the band, x 7160-7180 (clean shot); below y 5390 it lies under sl1's metal, cream there without a break
 N P 7170,5250 ras_straight
-# shift (right band): the strips at y 5250, 5425, 5605, 5780
+# shift (right band): the strips at y 5260, 5434, 5606, 5782
 P 7205,5248:7412,5272
-P 7205,5415:7412,5440
+P 7205,5422:7412,5446
 P 7205,5593:7412,5620
 P 7240,5770:7412,5795
 # the joins to the band. Beside the strips the band's west edge line lies at x 7414-7418 (7421-7423 in the clean shot) with ground
 # west of it; one 7 px line crosses every shift strip at x 7402-7408 (run 2, 2026-12-23; notes, "Run 2", piece 4)
 P 7410,5250:7426,5270                 # 0>1, under ras_o1's metal: no edge line at the band's west edge in the clean shot or under the metal in either metal shot
-?P 7410,5417:7426,5438                # 1>2 and 2>3 lie at the east edge of the metal x 7402: a line at the band's west edge in several shots, which may be
+?P 7410,5424:7426,5444                # 1>2 and 2>3 lie at the east edge of the metal x 7402: a line at the band's west edge in several shots, which may be
 ?P 7410,5595:7426,5618                # the metal's own edge and margin line; not decided
 P 7410,5772:7426,5793                 # 3>4, in the open: poly runs through in all five shots
 P 7425,5235 y5800 w=15                # the band, x 7418-7432; goes on north-east from its top (not drawn)
@@ -103,7 +103,7 @@ C 7337,5915
 D 7315,5110:7359,5148                 # output 0, lower box
 C 7337,5130
 D 7315,4886:7359,4935                 # output 0, upper box (above S1)
-C 7337,4908
+C 7337,4915
 D 7303,5282:7355,5322
 C 7337,5306
 D 7313,5450:7357,5490
@@ -115,18 +115,18 @@ C 7335,5828
 # the other side of S1 and S2
 D 7185,4975:7235,5025                 # below S1, contact (7205,5000): metal north and west
 C 7205,5000
-M 7207,5005 y4788 x6922 w=13          # follower; its end (6922,4787) not looked at
+M 7207,5005 y4788 x6922 w=13          # ends on tc2's pad (6928,4786) (run 2: read at 5x, a join)
 N M 7207,4850 ras_o0_alt2
 D 7268,5025:7312,5068                 # above S2, contact (7290,5045): metal west and south
 C 7290,5045
-M 7290,5040 y5066 x7072 y5311 w=13    # follower; its end (7078,5311) not looked at
+M 7290,5040 y5066 x7078 y5311 w=13    # ends on the pad (7078,5303) (run 2)
 N M 7150,5066 ras_o0_alt1
 
 # --- the outputs: metal from the contact boxes, then all five go on east as poly lines
 # (y 4765, 4893, 5133, 5262, 5392; seen to x 7960, not followed further). Metal routes from
 # tools/follow.py, corners checked on 2-3x metal views (mR4.png, nestN.png, pads7.png).
-M 7337,4908 x7381 y5132 w=13          # strap between output 0's two boxes
-M 7337,5132 x7576 y4847 x7706 y4765 x7800 w=13
+M 7337,4916 x7381 y5132 w=13          # strap between output 0's two boxes
+M 7337,5132 x7576 y4852 x7706 y4765 x7800 w=13
 P 7778,4748:7812,4782
 C 7795,4765
 P 7795,4765 x7960 w=18
