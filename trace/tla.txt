@@ -293,7 +293,7 @@ N M 2800,2986 r3_hi_zero              # the north piece carries the name too, so
 D 2925,4755:3048,4772
 D 2898,4757:2932,4793
 D 2913,4790:2929,4828
-D 2835,4765:2905,4793
+D 2835,4758:2905,4786                 # run 15 (R16): between its edge lines y 4757 and y 4786 (was drawn y 4765-4793)
 D 2778,4763:2842,4802
 C 2812,4790
 P 2842,4742:2897,4832
@@ -532,7 +532,7 @@ D 3030,3478:3063,3671
 D 2979,3482:3035,3528                 # the VSS box under R3 (review round 7: west edge below the channel x ~2979, px.py row 3516 2964 2990 2 acid1b: dark x 2968-2978; top y 3482 east of x ~2997, px.py col 3010 3462 3492 3; drawn 2968,3470 before)
 D 2968,3464:2996,3502                 # its part beside rcs_b1's channel, up to the diffusion's top edge line y 3460-3464
 C 2990,3500 s=30x34
-D 2966,3655:3014,3725                 # VSS box below
+D 2966,3655:3014,3711                 # VSS box below (run 15: it ends at the edge line y 3710-3714, was drawn to y 3725; tl2 review round 11)
 C 2985,3690 s=24x40
 D 3000,3648:3063,3671                 # (review round 5: lower edge line at y 3670-3672, px.py col 3018 3640 3676 2; drawn to 3662 before)
 # gate x1: poly y 3538-3556, which comes from the east across the whole bus without a contact
@@ -1036,7 +1036,7 @@ C 3105,4590
 D 2925,4580:3048,4597
 D 2898,4582:2932,4618
 D 2913,4615:2929,4653
-D 2835,4590:2905,4618
+D 2835,4584:2905,4612                 # run 15 (R16): the strip under the plate between its two edge lines, y 4584 and y 4612 (was drawn y 4590-4618)
 D 2778,4588:2842,4627
 C 2812,4615
 P 2842,4567:2897,4657
