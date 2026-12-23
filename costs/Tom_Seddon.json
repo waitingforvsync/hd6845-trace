@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-23T11:45:58+00:00",
+ "generated": "2026-12-23T12:41:26+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 35633,
+ "responses": 35758,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-23T11:45:24.602000+00:00",
- "total_cost": 5035.77,
- "review_cost": 1865.19,
+ "last": "2026-12-23T12:40:53.237000+00:00",
+ "total_cost": 5058.64,
+ "review_cost": 1875.64,
  "tokens": {
-  "input": 72250,
-  "output": 45237941,
-  "cache_write_5m": 62125766,
-  "cache_write_1h": 78897466,
-  "cache_read": 7209290210
+  "input": 72500,
+  "output": 45443076,
+  "cache_write_5m": 62517876,
+  "cache_write_1h": 79213299,
+  "cache_read": 7237706548
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 4853.08,
-   "responses": 33666
+   "cost": 4875.94,
+   "responses": 33791
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 880.72,
+   "cost": 884.19,
    "review_cost": 14.17,
-   "responses": 7136,
+   "responses": 7159,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 5170,
+    "claude-fable-5-2": 5193,
     "<synthetic>": 4,
     "claude-opus-5-6": 157
    }
@@ -185,20 +185,20 @@
     "claude-fable-5-2": 475
    }
   },
+  "amr": {
+   "cost": 73.66,
+   "review_cost": 37.17,
+   "responses": 473,
+   "models": {
+    "claude-fable-5-2": 473
+   }
+  },
   "teststr": {
    "cost": 67.55,
    "review_cost": 28.81,
    "responses": 451,
    "models": {
     "claude-fable-5-2": 451
-   }
-  },
-  "amr": {
-   "cost": 54.27,
-   "review_cost": 26.72,
-   "responses": 371,
-   "models": {
-    "claude-fable-5-2": 371
    }
   },
   "padring": {
@@ -430,6 +430,6 @@
   "2026-12-20": 15.96,
   "2026-12-21": 31.0,
   "2026-12-22": 571.5,
-  "2026-12-23": 267.13
+  "2026-12-23": 289.99
  }
 }
