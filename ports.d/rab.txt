@@ -1,0 +1,13 @@
+# rab: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# West: the five long lines of the central datapath's channel 1, drawn on from where cdp2 ends them.
+rax_o0       P  10510,5990-6010   in   channel line y 6000 (cdp2 draws it to x 10518); from rax's inverter by ras's metal and cdp2's track
+rax_o1       P  10840,5946-5966   in   channel line y 5956 (cdp2 draws it to x 10850)
+rax_o2       P  10840,5903-5923   in   channel line y 5913 (cdp2 draws it to x 10850)
+rax_o3       P  10840,5860-5880   in   channel line y 5870 (cdp2 draws it to x 10850)
+rax_o4       P  10840,5816-5836   in   channel line y 5826 (cdp2 draws it to x 10850)
+# East: the inputs of ral's five latch cells (each a buried contact on the pass transistor's diffusion).
+rax_o0       P  14000,4493-4511   out  poly east from the pad (13821,4504) into ral's box (13988-14016, 4480-4510), cell s0
+rax_o1       P  14425-14443,4500  out  poly north from the pad (14431,4592) into ral's box (14422-14450, 4480-4510), cell s1
+rax_o2       M  14870,4630-4642   out  the metal ends on ral's pad (14864,4636); ral's poly north to cell s2
+rax_o3       P  15418-15436,4660  out  the pad (15427,4677); ral's poly north from it to cell s3
+rax_o4       M  15250,4716-4728   out  plain metal; ral draws it on east to x 15862 and north to a pad (15860,4632), cell s4
