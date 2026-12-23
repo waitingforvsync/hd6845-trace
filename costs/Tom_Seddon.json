@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-23T08:21:11+00:00",
+ "generated": "2026-12-23T09:00:24+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 35054,
+ "responses": 35174,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-23T08:20:39.932000+00:00",
- "total_cost": 4952.85,
- "review_cost": 1830.73,
+ "last": "2026-12-23T08:59:51.846000+00:00",
+ "total_cost": 4969.2,
+ "review_cost": 1836.07,
  "tokens": {
-  "input": 71088,
-  "output": 44527303,
-  "cache_write_5m": 60992754,
-  "cache_write_1h": 77676257,
-  "cache_read": 7091201181
+  "input": 71330,
+  "output": 44662873,
+  "cache_write_5m": 61206906,
+  "cache_write_1h": 77972277,
+  "cache_read": 7111416027
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 4770.16,
-   "responses": 33087
+   "cost": 4786.5,
+   "responses": 33207
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 866.56,
+   "cost": 869.92,
    "review_cost": 14.17,
-   "responses": 7035,
+   "responses": 7059,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 5069,
+    "claude-fable-5-2": 5093,
     "<synthetic>": 4,
     "claude-opus-5-6": 157
    }
@@ -209,20 +209,20 @@
     "claude-fable-5-2": 472
    }
   },
+  "lc1": {
+   "cost": 50.96,
+   "review_cost": 21.32,
+   "responses": 393,
+   "models": {
+    "claude-fable-5-2": 393
+   }
+  },
   "dlat": {
    "cost": 38.47,
    "review_cost": 19.07,
    "responses": 272,
    "models": {
     "claude-fable-5-2": 272
-   }
-  },
-  "lc1": {
-   "cost": 37.99,
-   "review_cost": 15.98,
-   "responses": 297,
-   "models": {
-    "claude-fable-5-2": 297
    }
   },
   "bd3": {
@@ -430,6 +430,6 @@
   "2026-12-20": 15.96,
   "2026-12-21": 31.0,
   "2026-12-22": 571.5,
-  "2026-12-23": 184.2
+  "2026-12-23": 200.55
  }
 }
