@@ -3505,7 +3505,7 @@ gate to the inside of its lines (tracing guide, section 3), so 0-5 is a fit.
   parts the boundaries fit (0 to 6 px) and the runs class as drawn; the 20 px gap between R3 and `rcs_cond_inv`'s
   metal is inside both metals' margins and is not classed by these tools.
 - **The fifteen gates on the column x 3030-3063 east of R3** (`rcs_b1`, `rcs_a2`, `rc_l3`, `rcs_bd3330`,
-  `rcs_bc3460`, `rcs_x1`, `rcs_a2`, `rcs_e3`, `rcs_e4`, the pass gate y 4535-4558, `rcs_cond_n`, `rcs_in2`,
+  `rcs_bc3460`, `rcs_x1`, `rcs_a2`, `rcs_e3`, `rcs_e4`, `tl3_w3982` (y 4535-4558), `rcs_cond_n`, `rcs_in2`,
   `rcs_in3`, `rcs_e3`, `rcs_e4`; y 3066-5250; no metal over any of them). Along each row the poly is orange from its
   west end at x 3012-3018 to beyond the column, with the column's two lines across it at x 3027-3032 and x 3064-3069
   (offsets -4 to +5); across each the two lines of the gate and diffusion beyond both (150-175/119-139/73-85; stripped
