@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-23T00:18:18+00:00",
+ "generated": "2026-12-23T01:30:28+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 33766,
+ "responses": 34061,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-23T00:17:35.446000+00:00",
- "total_cost": 4770.85,
- "review_cost": 1762.2,
+ "last": "2026-12-23T01:29:56.525000+00:00",
+ "total_cost": 4807.66,
+ "review_cost": 1775.32,
  "tokens": {
-  "input": 68490,
-  "output": 42981223,
-  "cache_write_5m": 58586038,
-  "cache_write_1h": 74756563,
-  "cache_read": 6817284830
+  "input": 69086,
+  "output": 43257686,
+  "cache_write_5m": 59191406,
+  "cache_write_1h": 75324279,
+  "cache_read": 6881646729
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,16 +24,16 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 4595.97,
-   "responses": 31853
+   "cost": 4629.78,
+   "responses": 32132
   },
   "<synthetic>": {
    "cost": 0.0,
    "responses": 5
   },
   "claude-opus-5-6": {
-   "cost": 13.69,
-   "responses": 103
+   "cost": 16.69,
+   "responses": 119
   }
  },
  "by_package": {
@@ -46,14 +46,14 @@
    }
   },
   "(coordination)": {
-   "cost": 826.27,
+   "cost": 838.31,
    "review_cost": 14.17,
-   "responses": 6765,
+   "responses": 6858,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 4853,
+    "claude-fable-5-2": 4930,
     "<synthetic>": 4,
-    "claude-opus-5-6": 103
+    "claude-opus-5-6": 119
    }
   },
   "tla": {
@@ -185,6 +185,14 @@
     "claude-fable-5-2": 451
    }
   },
+  "rdp2": {
+   "cost": 59.1,
+   "review_cost": 39.96,
+   "responses": 461,
+   "models": {
+    "claude-fable-5-2": 461
+   }
+  },
   "amr": {
    "cost": 54.27,
    "review_cost": 26.72,
@@ -223,14 +231,6 @@
    "responses": 240,
    "models": {
     "claude-fable-5-2": 240
-   }
-  },
-  "rdp2": {
-   "cost": 34.34,
-   "review_cost": 26.85,
-   "responses": 259,
-   "models": {
-    "claude-fable-5-2": 259
    }
   },
   "fld": {
@@ -414,6 +414,6 @@
   "2026-12-20": 15.96,
   "2026-12-21": 31.0,
   "2026-12-22": 571.5,
-  "2026-12-23": 2.21
+  "2026-12-23": 39.01
  }
 }
