@@ -301,7 +301,7 @@ N M 15840,15000 vcc
 
 # Weak inverter. Master: the first inverter of the R14 buffer. tag = the select's name.
 @cell sel_invw tag=rsel14
-C 15683,15657 s=30x34              # ground (ring y 15647-15670)
+C 15678,15657 s=30x34              # ground (ring y 15647-15670, bright centre x 15671-15686)
 D 15665,15636:15708,15711          # ground land, and the channel under the rail (edge lines across the bar at x 15663 and x 15708)
 P 15588,15694 x15729 w=20          # gate bar (edge lines y 15682 and y 15705); on field west and east of the rail, ends x 15729
 D 15662,15707:15724,15734          # output band under the rail
@@ -324,11 +324,12 @@ B 15772,15665:15800,15691          # tie box (frame x 15770-15803)
 
 # Strong inverter. Master: the second inverter of the R14 buffer. tag = the output's name.
 @cell sel_invs tag=rsel14_buf
-C 15683,15788 s=30x34              # ground (ring y 15778-15800)
+C 15678,15788 s=30x34              # ground (ring y 15778-15800)
 D 15663,15765:15712,15815          # ground land under the rail
 P 15576,15824 x15758 w=22          # gate bar (edge lines y 15811 and y 15837), ends x 15758
 D 15609,15794:15741,15852          # a sliver north of the bar, the channel (edge lines across the bar at x 15609 and x 15741), the output band
-D 15662,15837:15741,15863          # output band, deeper under the rail and east of it
+D 15640,15837:15741,15862          # output band, deeper under the rail and beside it (line at y 15862 at x 15650) ...
+D 15716,15855:15741,15868          # ... and to y 15868 east of the rail (line at x 15730)
 D 15606,15845:15636,15881          # output box, hanging under the band's west end
 B 15604,15853:15636,15881          # output to poly (leaves west per instance)
 N D 15690,15848 {}
@@ -384,8 +385,8 @@ M 15517,15853 y16560 w=20                   # T14: rsel14_buf
 # the clean shot, and tools/sel_r60.py rwr the same edge lines at all four copies.
 @cell sel_rwr tag=15
 @s 30x34
-C 15683,16044                      # ground: land 2
-C 15683,16206                      # ground: land 3 (the inverter of the pair below shares it)
+C 15678,16044                      # ground: land 2
+C 15678,16206                      # ground: land 3 (the inverter of the pair below shares it)
 @s 26x26
 # --- inverter: pull-down under the ground rail only (the bar lies on field west and east of the rail)
 D 15665,15896:15708,15970          # ground land 1 and the channel (edge lines across the bar at x 15663 and x 15708)
@@ -400,7 +401,7 @@ N D 15690,15982 rsel{}_n
 D 15720,15977:15775,15992          # output wire east of the rail
 D 15771,15972:15852,16000          # strip under the plate (edge lines across the plate at y 15971 and y 16002) and neck
 P 15780,15954:15834,16015          # load plate; its west 15 px in the open, the rest under the supply rail
-D 15848,15943:15890,16018          # supply land
+D 15848,15943:15890,16001          # supply land (tan to y 15998, field south of it from y 16010)
 C 15862,15974 s=24x56              # supply contact
 D 15756,15930:15770,15992          # tie: a diffusion arm north from the wire ...
 D 15756,15930:15786,15948          # ... turning east under the plate's north arm
@@ -418,15 +419,18 @@ N D 15690,16127 wr_r{}
 # its load
 D 15700,16111:15850,16144          # output band east under the plate to the supply land (edge lines y 16109 and y 16147)
 P 15763,16090:15803,16168          # load plate (x 15763-15805), mostly in the open
-D 15848,16065:15890,16146          # supply land
-C 15864,16104 s=24x56              # supply contact
+# (the supply land and its contact differ between the two copies: drawn per instance, below)
 D 15732,16137:15749,16194          # tie: a diffusion arm south from the band (no line across it, y 16109-16199) ...
 D 15732,16176:15770,16194          # ... its foot east under the plate's south end
 P 15758,16166:15790,16196          # the plate's south end
 B 15756,16168:15790,16195          # tie box
 @end
 @inst sel_rwr 0,304 tag=14
-C 15683,15918 s=30x34                       # ground of R15's inverter (ring y 15906-15931); the R14 pair's is the R15 NOR's land 3
+C 15678,15918 s=30x34                       # ground of R15's inverter (ring y 15906-15931); the R14 pair's is the R15 NOR's land 3
+D 15848,16065:15890,16146                   # R15's NOR: supply land (tan y 16066-16142 in the clean shot) ...
+C 15864,16104 s=24x56                       # ... and its contact
+D 15848,16408:15890,16450                   # R14's NOR: its supply land is only the band's end (tan y 16410-16446; field y 16390-16402 between it and bd2's land above) ...
+C 15860,16428 s=24x30                       # ... with a round ring (bright centre x 15856-15864, y 16422-16434)
 
 # inputs: second taps of rsel15 (T10) and rsel14 (T9)
 C 15340,15953

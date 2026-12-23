@@ -347,6 +347,10 @@ Pull-down against load, as a check (W/L over W/L, drawn sizes): weak inverter 2.
 
 **Not looked at again**: the contacts on the tracks at the rows' west ends (R3's review); the supply rail's extent.
 
+**After the review** (rounds 2-3, below): the NOR's supply land and contact are drawn per instance (R14's is short, with
+`bd2`'s land above it), the ground contacts moved 5 px west onto their rings, the strong inverter's output band
+lengthened. Sizes of the transistors unchanged.
+
 Connections before and after (commit 53ad227a, the tree after R11's fixes, against the redrawn column):
 
     tools/t.sh sel sameconn.py 53ad227a            ->  connections identical
@@ -393,3 +397,68 @@ Connections before and after the fixes (commit 41f39c9 against the fixed tree):
 Recorded 2026-11-27 07:50 -0600.
 
 Round 1: no findings that change a connection.
+
+### Rounds 2 and 3 (one full review in two halves), 2026-12-23: run 3, R11 and R60
+
+Two fresh Claude Fable 5.2 agents, started together on commit cabf6a72. Round 2: the upper half of the right-hand gate
+column (x 15540-15890, y 14850-15900: the four select buffers, cells `sel_invw` and `sel_invs`), 20 images in
+`cache/scratch/sel/review-2/`. Round 3: the lower half (y 15885-16560: the two pairs, cell `sel_rwr`) and the R11 pads,
+26 images in `cache/scratch/sel/review-3/`. Each was given its half's claims, the wires that cross the split at y 15890,
+and told to suspect: every load tie at every copy (trap 44; they were placed from `bd3`'s copies and checked by cuts and
+2.4-2.8x overlays, not at 4x), the pull-downs' widths (trap 38), the narrow wires read as diffusion where
+`tools/wl_open.py` says poly-coloured, whether the R16 buffer's first inverter is the strong build, `rsel16`'s column
+under T15, the copies' offsets, the link polys, the gates' east ends; for R11, T5 on its pad and T8 through its pad.
+
+**No finding changes a connection.** Three findings on geometry, all confirmed in the photos and fixed:
+
+1. (Round 3) **R14's NOR supply land.** The cell's copy at 0,304 drew `D 15848,16369:15890,16450` with a contact
+   (15864,16408) 24x56. At R14 the land is only the band's end: in the clean shot down x 15862, tan y 16326-16382
+   (`bd2`'s land, `trace/bd2.txt`), dark, green field y 16394-16398, dark, tan y 16410-16446 with a pit y 16422-16434
+   (`tools/px.py col 15862 16290 16460 4 acid1b,metal,metal1`); R15's (the master's) is tan y 16066-16142. The land and
+   its contact are now drawn per instance (R14: `D 15848,16408:15890,16450`, `C 15860,16428 s=24x30`). And the
+   inverter's supply land, drawn to y 16018, ends about 17 px sooner: at R15 tan to y 15998, an edge y 16002-16006,
+   green field y 16010-16054 (`tools/px.py col 15862 15930 16160 4 acid1b,metal,metal1`); at R14 tan to y 16302, field
+   y 16314-16318, `bd2`'s land from y 16326 (the reviewer: about 16003 and 16306). Now drawn to 16001. All of it `vcc`.
+2. (Round 2) **The ground contacts** were drawn at x 15683; their rings' bright centres lie between x 15671 and 15686
+   in both metal shots at the six rows read (`tools/px.py row Y 15656 15704 3 metal,metal1` at y 15657, 15788, 14877,
+   15918, 16044, 16206; narrower at two: chip 2 at y 15788 x 15671-15677, chip 1 at y 16044 x 15674-15683), with the
+   ring's dip at x 15692 at all of them; the reviewer's `tools/rdp1_rings.py sel_invw`, `sel_invs`: shifts -6, -5 in chip 2.
+   Moved to x 15678: the weak and the strong cell's, the pair cell's two and R15's inverter's own.
+3. (Round 2) **The strong inverter's output band** ends at y 15867-15870 east of the rail (`tools/sel_r60.py invs`, the
+   cut col 15730, all five copies, four shots), at y 15860-15862 under the rail (col 15686) and at y 15861-15866 just
+   west of it (col 15650); it was drawn to 15863 east of x 15662 and to 15852 west of that. Redrawn:
+   `D 15640,15837:15741,15862`, `D 15716,15855:15741,15868`.
+
+Checked and found as drawn by the reviewers. Round 2: all five strong ties and `bd3`'s at 3.8x in four shots (the box
+overlaps both the wire and the foot row: lines at y 15860-62 and 15883-85 through the box, against 15865 and 15878 east
+of it), the three weak ties at 3.6x and one at 8x (arm continuous and plain, chip-2 blue 77-87; field north of the box);
+the narrow wires diffusion at every copy (chip-2 blue 71-82, chip-1 green 100-108, against 56 and 72 on the open bar)
+with no line where a wire enters its strip; weak W 43 at three copies and strong W 132 at five; the R16 buffer's first
+inverter the strong build in every part; `rsel16`'s column continuous from the row y 14783, salmon under T15 to y 14916,
+no hole under T15; the four link polys (field above each link's top and below each lower bar); the offsets by overlay;
+the seven pads of the rows; no hole on T15's centre line y 14926-15902; rails and T9-T15 through the split. Round 3: all
+four ties of the pairs at 4.5-5x in four shots (a framed box at each arm's end, field measured round it); the tie arm and
+the output wire diffusion at both copies (170/130/83, 170/126/87 in chip 2); gate A's end cap at x 15716-15724 and gate
+B's at x 15719 with ground before the arm's edge; the inverter's channel x 15669-15705 and the NOR strip's edge x
+15638-15640; field between each pair of rows west of the rail; T9 and T10 ending and restarting as drawn; no contact at
+any of 22 track-over-row crossings; the split; the two drawn ground contacts of the shared land on one pit. R11: all
+eight claims as drawn (T8 through its pad to the lower pad, bare ground y 16695-16710 south of that; ground y 14806-14812
+below `rsel3`'s pad; T5's body 10-12 px from its pad's centre inside one frame and ground between T5 and `rsel9`'s pad;
+the stub's top over the `rsel16_buf` row with solid poly in all three stripped shots against a hole at the same metal's
+contact (15474,15172)).
+
+**Not checked, as the reviewers say**: where a plate's poly and an arm enter a tie box nothing is resolved at any copy
+(one dark band of 10-14 px, and a certain two-net gap in the same cell reads 22-26 px with a neutral stripe in one
+half's control and the same width in the other's): the ties rest on the framed box at each arm's end against the plate,
+on there being no other poly or tie for the plate, and on all copies agreeing; the clean shot is inverted over the weak
+tie group and dark over the strong one, so the ties are read from the other three shots; the pads of
+`tools/sel_padpass.py`'s list beyond the named places; `bd3`'s side below T8's lower pad.
+
+Connections before and after the fixes (commit cabf6a72 against the fixed tree):
+
+    tools/t.sh sel sameconn.py cabf6a72            ->  connections identical
+    .venv/bin/python tools/sameconn.py cabf6a72    ->  connections identical
+
+Recorded 2026-12-23 17:20 +0000.
+
+Round 3 (at cabf6a72): no findings that change a connection.
