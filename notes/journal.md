@@ -7014,3 +7014,39 @@ overlay there: the poly row stops at the box's outline, as the handoff says.
 Applied: `rdp2`'s rows, R5 done, R6, R73 and R74 cut back by what was read, new R95 (match strips drawn straight that are zigzags). **The handoff's proposal
 for R95 was corrected on the way**: it named `rdp1` and `rdp3` as drawn the same way. `rdp1`'s strips are drawn in stepped pieces already, and `rdp3`'s have
 the steps of the top edge but not those of the bottom edge (looked at on both, y 9530-9620 and y 11740-11830). R95 names `rdp2` and `rdp3`.
+
+## 2026-12-23 00:25 UTC  Refresh
+
+The twenty-fifth refresh, run by Tom Seddon (a collaborator's session, their main checkout, Claude Opus 5.6; coordination, no tracing),
+the first since 2026-12-19 23:26 UTC. It takes in the handoffs applied since then: `cdp3`, `trunks` runs 2-8, `mal`, `fld`, `tcw` runs 4-7, `bw`, `urch`,
+`rax`, `clock` runs 1-4, `teststr` runs 1-4 and `rdp2` run 3. The trace runner was stopped and no one else pushed during the run.
+
+Renames, one batch, checked with `tools/names.py compare` (6 nets renamed, only names changed; 2,564 nets, 5,418 transistors, 0 errors,
+0 warnings before and after). All are second names on firm pieces:
+
+- `cdp3_bl_c1` -> `db_b6` (drawn onto `cdp2`'s metal by `cdp3`, 2026-12-21).
+- In `tcw`'s column: `tcw_o3437` -> `tcw_o3326`, `tcw_m6362b` -> `tcw_o3550`, `tcw_o2823` -> `tcw_m6362a`, `tcw_m6362c` -> `tcw_o3820`, `tc1_m7100` -> `tcw_o3240`.
+
+**Catch-up for branches in flight** (`rdp2` is claimed): after merging main, run `tools/rename.py cdp3_bl_c1 db_b6 tcw_o3437 tcw_o3326 tcw_m6362b tcw_o3550 tcw_o2823 tcw_m6362a tcw_m6362c tcw_o3820 tc1_m7100 tcw_o3240`.
+
+`notes/operation.md`: 1,481 of 1,648 equations are firm (1,466 of 1,643 at the last refresh); none stopped being firm, ten became firm (`ck_n2`, `ck_t`,
+`fld_a_in`, `fld_b_in`, `fld_y_b`, `tc1_g`, `tc1_i`, `tcw_o3240`, `tcw_o3550`, `tcw_o3820`) and five are new, all firm (`ck_ga`, `tcw_b`, `tcw_m6320`, `tcw_m6362a`,
+`tcw_o2993`). The runs had brought most of the page up to date themselves. What changed on it:
+
+- **The odd/even field chain**: the page said it was expected in a column still being traced. The column is finished: a toggle flip-flop, latch c
+  after it and a second latch after that. **Latch c's enable, data and clear are known**, all firm (the page called them not identified): the enable `tl3_e4243` =
+  NOR(`rcs_mv`, `rst_ck`) is one of the two terms that raise the row counter's clear line `rc_l3`, the data is the toggle, the clear is the reset. That this is the field
+  signal stays believed: it is not shown that the toggle's clock `lc3_w9947` pulses once per field.
+- The toggle is noted beside the ripple counter as a sixth flip-flop of the same cell on the same clock, not a stage of the chain.
+- `fld_b_in`'s equation is firm; the clock block's six island devices are named; the AMB and Re-read ranges are current.
+
+Figures: coverage 95.5 % traced, 99.9 % in some package region, 0.0 % neither; untraced and in no Queue row 0.2 %. 0 names outside the glossary, 0 open
+joins, 0 ports parse errors. `out/` rebuilt; the floor plan was looked at round the top-centre gate columns, the clock block and the north-west corner.
+`notes/progress.tsv` has no new line: the refresh changes names only, and the line of 2026-12-23 00:00 holds.
+
+**Left unrenamed on purpose**:
+
+- The toggle (`tcw_m6320`, `tcw_o3240`), latch c (`tcw_c`, `tl5_w4503`) and the latch `fld_a_in` / `tcw_o3820`: named for the field when that is shown.
+- `cdp2_w7128`, `cdp2_w7272` (AMB-048); `tc1_w1` (the name would rest on the datasheet); `tc2_sr_s` (AMB-075); `larr_cin_s0` (one constant carry into two counters).
+- `tc1_m7056` / `tc1_o3740`, `tc1_p3051` / `tc1_o2950`, `tc1_x1_u` / `tc1_x1` (AMB-020), `eof`'s double names of its NOR nodes and the others of `names.py candidates`,
+  section 2: each joined only through an uncertain item. Pin names made by cell templates stay as aliases.
