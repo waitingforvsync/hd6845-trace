@@ -110,9 +110,22 @@ P 14878,10404:14900,10509            # q poly up from the latch's output buried 
 @inst rdp3_mpd 1561,-1692 tag=r0c_b5
 @inst rdp2_xor 1952,0 tag=r0c_b6
 @inst rdp3_mpd 1951,-1691 tag=r0c_b6
-# --- eq line: row-wide diffusion strip
-D 13768,10084:16925,10106
-N D 15000,10095 h_eq_r0
+# --- eq line: row-wide diffusion strip, drawn as the pieces between the cells (run 5, re-read item R95; it was one
+# rectangle y 10084-10106). Inside each cell the strip is the cell's own diffusion above the gate's top arm, with the
+# notch under the bus, T2 and c tracks (rdp3_mpd). Between the cells it lies at y 10084-10107. In slice s0 (rdp3_mpd1) it
+# runs from the exit tab east 11 px higher (y 10073-10095), past the tie box of the eq load, and steps down on a diagonal
+# at x 14128-14136, over the load's riser. Ends x 13767 and x 16927 (tools/rdp2_stripy.py --scan: notes, "Run 5").
+D 13768,10084:13813,10107            # west end, under the rail x 13783, onto slice s0's cell
+D [ 13924,10073 x14128 14137,10084 y10107 x14119 y10095 x13924 ]   # from the tab east, high; the step down
+D 14133,10084:14203,10107
+D 14437,10084:14593,10107
+D 14827,10084:14984,10107
+D 15218,10084:15374,10107
+D 15608,10084:15764,10107
+D 15998,10084:16155,10107
+D 16389,10084:16545,10107
+D 16779,10084:16927,10107            # east end, under the ninth rail
+N D 14900,10095 h_eq_r0
 # --- its exit, as in rdp3's bands but in slice s0: a tab of the strip comes up at
 # x 13924-13946 and ends in a buried contact on a poly line that goes up and then west
 # along y 10000-10021 (under the first VSS rail and the bundle) to a pad with a contact
@@ -237,9 +250,20 @@ P 13899,9686:13931,9724
 @inst rdp3_mpd 1560,-2213 tag=r0hc_s6
 @inst rdp2_xor 1952,-522 tag=r0hc_s7
 @inst rdp3_mpd 1951,-2213 tag=r0hc_s7
-# --- eq line: row-wide diffusion strip
-D 14158,9563:16925,9585
-N D 15000,9574 h_eq_r0half
+# --- eq line: row-wide diffusion strip, in pieces as comparator C's (run 5, R95; it was one rectangle y 9563-9585).
+# Between the cells y 9563-9587; in slice s1 (rdp3_mpd1) from the exit tab east at y 9552-9575, stepping down on a
+# diagonal at x 14518-14526. Ends x 14158 and x 16926. The piece between slices s6 and s7 carries rdp1's tab
+# (rdp1.txt: D 16430,9513:16474,9567; the strip has no top edge at x 16427-16477).
+D 14158,9563:14203,9586              # west end, under the rail x 14173, onto slice s1's cell
+D [ 14312,9552 x14518 14527,9563 y9586 x14509 y9575 x14312 ]   # from the tab east, high; the step down
+D 14523,9563:14593,9586
+D 14827,9563:14984,9586
+D 15218,9563:15374,9586
+D 15608,9563:15764,9586
+D 15998,9563:16154,9586
+D 16388,9563:16545,9586
+D 16779,9563:16926,9586              # east end, under the ninth rail
+N D 14900,9574 h_eq_r0half
 # --- its exit, in slice s1: a tab of the strip comes up at x 14312-14344 and ends in a
 # buried contact (box 14308-14347 x 9518-9560, read at 4.3x in three shots; run 3: poly's
 # colour runs on into the box on the rows y 9526-9531 only, and the overlap is not seen:
@@ -356,9 +380,20 @@ M 13391,9297 y10700 w=18
 @inst rdp3_mpd 780,-3361 tag=r4c_b5
 @inst rdp2_xor 1171,-1670 tag=r4c_b6
 @inst rdp3_mpd 1170,-3361 tag=r4c_b6
-# --- eq line: row-wide diffusion strip, ends under the rails x 13393 and x 16125
-D 13378,8415:16144,8437
-N D 15000,8426 rc_eq_r4
+# --- eq line: row-wide diffusion strip, ends under the rails x 13393 (x 13375) and x 16125 (x 16145); in pieces as
+# comparator C's (run 5, R95; it was one rectangle y 8415-8437), and as rdp1 draws those of R6's and R7's comparators
+# 760 and 1519 px north. Between the cells y 8414-8437; in sm1 (rdp3_mpd1) from the exit tab east at y 8402-8425,
+# stepping down on a diagonal at x 13737-13744.
+D 13376,8414:13422,8437              # west end box under the rail x 13393, onto sm1's cell
+D [ 13535,8403 x13737 13745,8414 y8437 x13728 y8426 x13535 ]   # from the tab east, high; the step down
+D 13741,8414:13812,8437
+D 14046,8414:14202,8437
+D 14436,8414:14593,8437
+D 14827,8414:14983,8437
+D 15217,8414:15374,8437
+D 15608,8414:15764,8437
+D 15998,8414:16145,8437              # east end, under the rail x 16125
+N D 14900,8426 rc_eq_r4
 # --- its exit, in sm1 (same structure as comparator C's): tab up at x 13535-13557,
 # buried contact, poly up and then WEST along y 8331-8347 under the rail x 13393 and
 # out of the region
