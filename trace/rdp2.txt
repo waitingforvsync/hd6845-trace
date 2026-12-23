@@ -390,7 +390,8 @@ M 15843,8377 y9067 w=22
 # supply rails
 M 13393,8300 y9270 w=56              # ends at y 9275; the track below it is L1
 N M 13393,8600 vss
-M 13783,8300 y9100 w=60              # upper piece only: this rail is interrupted in the routing zone
+M 13783,8300 y9067 w=60              # upper piece only: this rail is interrupted in the routing zone. Its metal ends at y 9067
+                                     # (bright to y 9064, bare ground from y 9076 in both metal shots; drawn to y 9100 until review round 3)
 N M 13783,8600 vss
 M 13783,9400 y9540 w=60              # lower piece (the lower array's first rail), fed from the west (notes)
 M 14174,8300 y9540 w=60

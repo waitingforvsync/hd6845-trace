@@ -19,7 +19,7 @@ order is not known. (Since `bust`: `sm1` is bit 0, s0..s5 bits 1..6; the tags in
 
 ## Status
 
-As of 2026-12-23 01:00 +0000 (run 4, a run of Tom Seddon's loop; Claude Fable 5.2). **The region is drawn: nothing known
+As of 2026-12-23 01:28 +0000 (run 4, a run of Tom Seddon's loop; Claude Fable 5.2). **The region is drawn: nothing known
 undrawn. `trace/rdp2.txt` has two uncertain items: a probable contact that decides no connection (`?C 13693,7432`), and the
 buried contact of comparator D's exit (`?B`, AMB-1: the join of `h_eq_r0half`'s strip to its wire is the adopted reading).**
 
@@ -37,9 +37,10 @@ buried contact of comparator D's exit (`?B`, AMB-1: the join of `h_eq_r0half`'s 
 - **Run 4** (re-read items R6 and R73; "Run 4"; no connection changed): every line this file draws at full length
   through the arrays' rows (bus and data lines, c lines, T2 tracks, the rails, the through line x 16838) read again in
   both metal shots and the clean shot, slice against slice: each is one metal, with no arm, pad or contact that its
-  copies lack, and the T2 tracks' end pads and bars are as drawn. One thing was wrong, geometry only: the seven T2
+  copies lack, and the T2 tracks' end pads and bars are as drawn (reviewed, round 3). One thing was wrong, geometry only: the seven T2
   pieces of comparator E run on 228 px further south than drawn, through R4's latch row (y 8377-9067; floating metal, no
-  contact). Run 1's arrays were never reviewed as a package (Not done 2).
+  contact); the review added that the upper piece of the rail x 13783 ends at y 9067, not y 9100. Run 1's arrays were
+  never reviewed as a package (Not done 2).
 
 ## Inventory
 
@@ -592,7 +593,7 @@ Drawn y 9440-10575; `bust` draws it north of y 9440 and `rdp3` south.
 | `r7_b0_q` (`rdp2_t13714` (old name)) | metal | 13714, y 7292-9114 | - | the thin line on sm1's strap track: bridged to the strap of `r7_b0` (run 2), foot pad (13717,9103); no port left |
 | `r4_b0_q` (`cnt_bus_b` (old name)) | poly | 13415, y 9395-9413, going west | out | R4's bit 0, onto `mrach`'s row (run 2, piece `cb`) |
 | `r7_b0_q` (`cnt_bus_c` (old name)) | poly | 13415, y 9438-9457, going west | out | R7's bit 0, onto `mrach`'s row (run 2, piece `cc`) |
-| `vss` | metal | x 13393, 13783, 14174, .., 16125 (8) at y 8040 going north; x 16516, 16906 at y 9540 going north | - | rails. x 13393 turns east at its foot (y 9230-9278) into the head of the lower piece of x 13783 (run 2, piece `sup`); the upper piece of x 13783 ends at y 9100 |
+| `vss` | metal | x 13393, 13783, 14174, .., 16125 (8) at y 8040 going north; x 16516, 16906 at y 9540 going north | - | rails. x 13393 turns east at its foot (y 9230-9278) into the head of the lower piece of x 13783 (run 2, piece `sup`); the upper piece of x 13783 ends at y 9067 (review round 3; drawn to y 9100 until then) |
 | `vcc` | metal | x 13600, 13990, .., 15942 (7) at y 8040 going north; x 16332, 16723 at y 9540 going north | - | rails. x 13600 runs on to y 9234 and east into x 13990 (run 2, piece `sup`) |
 
 `r0_b7_q` (R0 bit of slice s0) leaves the region for 14 px at (16950-16964, 9480 to
@@ -706,6 +707,46 @@ chip 2). What it could not check: the overlap of poly and diffusion inside the e
 4x (2x strips and measurement only); L0-L2 below y 10060 other than at 1.9x and by text.
 
 Round 2 (at 68a02ba5): no findings that change a connection.
+
+**Round 3** (2026-12-23, full review of run 4's batch of five re-read pieces, `lb`, `lc`, `lt`, `up`, `t16838`; a fresh
+Claude Fable 5.2 reviewer; commit reviewed `c8191e0e`; 35 images in `cache/scratch/rdp2/review-3/`). It was told to
+suspect: a contact of a T2 piece in one of the seven slices (over the tie box at y 8919-8947, at either end, in the
+newly drawn stretch), and whether its south end is free; a contact of a bus line at y 10220-10313 or y 9700-9793, or a
+break hidden in a dark bar; whether each top bar of the T2 tracks turns into the slice to the west, and a contact of
+the bus line or the VSS rail on it; the bottom bar's T in s7 under the line x 16838; metal north of a c line's top
+pad; a contact of the line x 16838 on the poly beneath it; anything one slice shows and its copies do not. **No
+finding changes which nets are joined.** One finding, geometry only:
+
+| # | Where | Trace had | Photos show | Changes a connection? | Outcome |
+|---|---|---|---|---|---|
+| 1 | the upper piece of the rail x 13783, outside the five pieces | `M 13783,8300 y9100 w=60` | the metal ends at y about 9066: bright to y 9064, its end edge at y 9067-9073, bare ground from y 9076 in both metal shots; the clean shot goes from protected pink to open colours at y 9076; only poly under the 34 px too many | no | **confirmed** (`tools/t.sh rdp2 px.py col 13783 9040 9110 4 metal,metal1,acid1b` and `col 13765 9052 9092 4 metal,metal1`: metal's yellow to y 9064, dark y 9068-9072, ground 157/137/85 from y 9076; the clean shot pink to y 9072). Drawn to y 9067; the Ports table corrected |
+
+After the fix: `tools/t.sh rdp2 sameconn.py c8191e0e`: connections identical (362 nets, 567 transistors, 1 errors, 17
+warnings before and after); `.venv/bin/python tools/sameconn.py c8191e0e` (all files): connections identical (2564
+nets, 5418 transistors, 0 errors, 0 warnings before and after). The same two commands against `4f76659e`, before run
+4's own redrawing of the T2 pieces: connections identical.
+
+What the reviewer checked and found as claimed: the seven T2 pieces each one metal from y 8377 to y 9067 with free
+ends and no contact, pad or arm (over the tie box both chip-1 stripped shots are solid, against the hole of the pad
+(14669,10010); across the darkest stretch, y 8840-8890, both edge lines on nearly every row, against 0 of 51 on the
+same cell rows of R0's row, which has no such metal; the pieces touch no other drawn metal or contact); the upper c
+lines with exactly two holes each and no data-line contact outside the latch cells; sm1's c line over the exit box of
+comparator E (13533-13558, 8376-8399) a pass-over, the same picture as five other copies under c tracks, no hole; no
+metal on the strap columns of s0-s5; no extra metal at R6's bit 0; the bus lines without a hole at the buried box, the
+band or the tie bar in any slice of either comparator (edge lines on 77 of 85 rows over y 10237-10321, against 9 of
+85 on s0's empty column over the same cell); the rails without a break (the 15-17 px bars on the VCC rails are dark,
+not bare ground); four holes on each lower c line (two on s0's) and bare ground north of every top pad; all six top
+bars of the T2 tracks turning north into the west slice's q column, field east of each pad, no contact from the bus
+line or the VSS rail; all seven bottom bars reaching the q column; the extraction's pairing (the c line of slice sK
+against R0's bit of the next slice); the line x 16838 one metal with no hole, ring or arm; a green patch under s7's
+bus line at (16582-16591, 10494-10512) a blot on chip 1 only. The full extraction (0 errors, 0 warnings) and
+`tools/unsure.py` (only `h_eq_r0half`, run 3's `?B`).
+What it could not check: the T of s7's bottom bar, which lies under the west edge line of the line x 16838 (it rests
+on the clean shot and chip 2); "no contact" at the XOR's band under the bus lines by a hole test (the band is greenish
+everywhere: it rests on no ring or pad and on the same picture in every copy); a break shorter than about 12 px
+inside an edge bar; the lines beyond the region (`bust`, `rdp3`, `rdp1`).
+
+Round 3 (at c8191e0e): no findings that change a connection.
 
 ## Not done
 
