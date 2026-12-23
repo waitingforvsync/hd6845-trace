@@ -17,7 +17,8 @@ N M 5865,9384 vcc
 D 5660,9428:5708,9515                       # (round 5: the column's edges are at x 5660 and x 5708)
 C 5680,9505
 # output band y 9428-9450 east through the load to the VCC contact ring (5865,9455)
-D 5606,9414:5655,9450
+D 5606,9414:5645,9450                       # under the output box
+D 5640,9431:5660,9450                       # ... and from the box to the column: the band is y 9431-9452 there, field north of it in the gap x 5641-5660 (run 4: wl_edges.py col 5650 9395 9470)
 D 5655,9428:5850,9450
 D 5843,9430:5885,9478
 C 5865,9455
@@ -35,10 +36,10 @@ P 5785,9406:5835,9472                       # (round 5: the load poly is y 9406-
 # its gate tie (review round 1): the load poly runs south x 5780-5812 onto a buried contact
 # box x 5780-5812, y 9468-9500 (square outline in metal and metal1, contact spots in acid1b),
 # met by a pale diffusion strip x 5744-5776 from the band south to y 9500 and east under the box
-P 5780,9455:5812,9500
-B 5780,9468:5812,9500
+P 5780,9455:5807,9500
+B 5778,9472:5807,9500                       # (run 4: the frame is x 5777-5807, y 9474-9500 in both chip-2 shots, below the plate's south edge y 9472; it was drawn 5780-5812 x 9468-9500)
 D 5744,9445:5776,9502                       # (round 5: drawn as the two arms of an L; the ground at x 5776-5812, y 9450-9468 is field under the load poly)
-D 5770,9470:5812,9502
+D 5770,9474:5807,9502
 @end
 @inst lc3_inv 0,0
 @inst lc3_inv 0,0 my=9384.5
