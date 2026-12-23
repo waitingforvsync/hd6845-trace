@@ -19,9 +19,12 @@ status texts of runs 1-10").
 - **Run 14** (section "Run 14"; Re-read item R16): every gate and diffusion of this file that lies in the open was
   re-read in the two chip-2 shots (`tools/wl_open.py`, `tools/wl_edges.py`, views at 2-5.5x): gate 9, the gate column
   south of latch B with its two loads, the flip-flop cell `lc2_ff` at the master and at the turned copy, the stack south
-  of the copy. **Every connection is as drawn.** Four shapes changed, sizes only: the "plate's bar" on the upper load's
-  strip is not poly (the load is 29/39, drawn 30/60); row 1's channel begins at x 5640 (W 68, drawn 58); node B has a
-  notch of field west of the rail; gate 9's tie box lies 8-12 px further south. The cell `lc2_ff` is unchanged.
+  of the copy. **Every connection is as drawn** (review round 23: no finding changes a connection). Six shapes
+  changed, sizes only: the "plate's bar" on the upper load's strip is not poly (the load is 29/39, drawn 30/60); row
+  1's channel begins at x 5640 (W 68, drawn 58); node B has a notch of field west of the rail; gate 9's tie box lies
+  8-12 px further south and its drain band ends at y 8123 beside it; and the "dead-end tab" east of the rail in the
+  stack south of the copy is the column of `lc3`'s stage E4, which runs on south under the gate (from the review).
+  The cell `lc2_ff` is unchanged.
 - **Run 13** (section "Run 13"): node D's output box and its poly stub are drawn (Ambiguity 9: a buried contact that
   joins nothing new); the gate of K3 is read from the edge lines that cross its poly, at all four placements of
   `lc2_ff` (Ambiguity 15 closed: it was inferred); `rst_ck`'s metal has no contact on latch C's data poly (Ambiguity 3
@@ -460,7 +463,9 @@ y 9252-9266 and a node below it. The first gate is the poly from the pad (5254,9
 rail (outlined in the metal shot, dull in the clean shot: `s3.png` 10x, `px.py row 9172 5052 5112`): taken as a
 diffusion joining it to the node below the second gate, as node Z's strip does in the flip-flop (review round 17:
 diffusion, chip-2 stripped red minus green +12 to +18 along y 9166-9286, no poly on it, ending about y 9290 where it
-turns under the rail); drawn to y 9256. The node also has a dead-end tab east of the rail to x ~5202 (round 17). Where the node's load is, is `lc3`'s (a VCC box with a contact (4950,9225), a ringed box near
+turns under the rail); drawn to y 9256. The node also has a dead-end tab east of the rail to x ~5202 (round 17). (Corrected 2026-12-23, run 14, review
+round 23: it is not a dead end; the diffusion runs on south under the gate's diagonal to an edge line at x 5204: the
+column of `lc3`'s stage E4 beyond the rail, "Run 14".) Where the node's load is, is `lc3`'s (a VCC box with a contact (4950,9225), a ringed box near
 (5020,9203) and a red-dotted plate (5000-5045, 9235-9300) are there: not drawn).
 
 **The counter.** Stage 1 (west) changes state once per pulse of `lc2_w8475`; its slave output `lc2_w8298` is stage 2's
@@ -991,9 +996,12 @@ with no metal above it was re-read, as `lc1` run 5 did for its column. Method:
 | row 1 (the inverter's pull-down) | channel x 5650-5708 (W 58) | from x 5640, the thin metal's edge (W 68) | `wl_edges.py row 8948 5596 5740`: no line crosses the row in the gap x 5642-5659 in either chip-2 shot; `col 5650 8890 9245`: diffusion against both edges of the row there (the arm y 8914-8931, 156/128/82 and stripped 150/134/84; below it y 8968-8978, 155/126/74 and 148/126/79). The clean shot is not channel-bright under the west thin metal (214/159/112 at x 5611-5632 against 238/170/119 under the rail), so the edge is at the metal's east edge line (x 5638) |
 | node B west of the rail | one box x 5640-5712, y 8962-9010 | a strip y 8962-8982 below row 1, then **field** at (5641-5661, 8984-9005), then the column | `wl_edges.py col 5650`: a heavy line at y 8983 (25), plain 159/144/79 with the stripped shot 144/145/82 (red equal to green: field) on y 8987-9001, a heavy line at y 9006; `col 5642`, `col 5658 8955 9030` the same two lines; `row 8994 5625 5770`: field x 5641-5658, a heavy line (18) at x 5663, the box under the rail east of it. No poly there: node B is one net either way |
 | gate 9's tie box | `B 4878,8113:4907,8130`, inside the drain band | the box hangs below the band: ring x 4882 / 4908, y 8119 / 8142, interior x 4886-4903, y 8123-8137; the band runs along its north side, y 8104-8119 | `wl_edges.py col 4893 8095 8165`, `row 8131 4860 4925` (both chip-2 shots and the clean shot); `r14_o_g9box.png` |
+| gate 9's drain band between the load's strip and rail 2 (review round 23) | south edge y 8128 | the line y 8124-8127; below it a sliver of 4 px and the foot's edge at y 8137 | `wl_edges.py col 4870 8092 8166`, `col 4878`, `col 4916`, `col 4930` (both chip-2 shots); the reviewer's `a_tie7.png` (7x). Drawn to y 8123; east of the rail the band ends at y 8132 (`col 5005`), inside the pull-down's own box as drawn |
+| the stack south of the copy, east of the rail (review round 23) | a "dead-end tab" (5154-5202, 9163-9176) above the gate's diagonal, field below the diagonal (round 17; this run's first reading agreed, from `col 5168`: 145/125/85 below the diagonal against 149/117/84 on the tab) | the tab's east edge line, x 5204, runs on south across the gate's poly and the next row; the ground west of it below the diagonal is diffusion. It is the column of `lc3`'s stage E4 beyond the rail (the cell's `D 4708,8975:4752,9175`, which `lc3`'s `@inst lc2_ff ... tag=e4` draws here): this file's hand-drawn stack is the top of that copy | `wl_edges.py row 9210 5185 5250`, `row 9249 5140 5250` (a line of 24-27 at x 5204 with poly on both sides), `row 9230 5150 5250` in four shots: west of the line 155/131/85, 161/117/69, stripped 136/130/73; east of it 143/132/80, 144/121/63, 117/120/71 (red over green by 24, 44, 6 against 11, 23, -3). The reviewer's `d_stack.png`, `d_stack_e.png`. Drawn `D 5154,9163:5202,9256`. The transistor is the same one (gate `lc2_w9034`, `vss` to `lc2_w9171`): the full extraction had it at 111/22 already through `lc3`'s copy |
 
-`tools/t.sh lc2 sameconn.py 10a1e0fa`: `connections identical`. Sizes in the extraction: row 1's pull-down 68/19
-(58/19), the upper load 29/39 (30/60).
+`tools/t.sh lc2 sameconn.py 10a1e0fa`: `connections identical`, and `.venv/bin/python tools/sameconn.py 10a1e0fa`
+(every trace file): `connections identical` (2,564 nets, 5,418 transistors, 0 errors, 0 warnings before and after).
+Sizes in the extraction: row 1's pull-down 68/19 (58/19), the upper load 29/39 (30/60).
 
 **What is as drawn** (no change), piece by piece:
 
@@ -1036,9 +1044,11 @@ with no metal above it was re-read, as `lc1` run 5 did for its column. Method:
   `col 5084` (y 8651, 8723 in the stripped shot; channel-bright y 8656-8718 in the clean shot: here it lies under the
   east rail's edge, and chip 2's metal shot has three weak lines of 57-88 that neither stripped shot has); the edge
   line east of the east rail at x 5203-5212 on eleven rows; the loads (`col 5000 8954 9054` clean shot, `col 5015`).
-- **The stack south of the copy.** The gate is channel-bright x 5110-5155 between lines x 5106 and x 5160 (`row
-  9190 5045 5215`, clean shot); the tab east of the rail is diffusion (`col 5168`: 149/117/84, stripped shot red over
-  green by 21) and the ground below the gate's diagonal is not (145/125/85, by 10); the strip x 5060-5078 is one
+- **The stack south of the copy** (the top of `lc3`'s stage E4: the cell's node Z, its last row and VSS node, drawn
+  here by hand before the cell existed; its strip x 5060-5078 is the cell's strip Z). The gate is channel-bright x 5110-5155 between lines x 5106 and x 5160 (`row
+  9190 5045 5215`, clean shot) under the rail, and east of the rail the diffusion runs on under the gate's diagonal
+  to the line x 5204 (the table above; review round 23: the first reading here, field below the diagonal from one
+  column's colour, was wrong); the strip x 5060-5078 is one
   outlined stretch from a line at y 9160 to the strip's edge (`col 5069`: 155/129/81, stripped +12, field north of
   it -9), with pink field between it and the VSS node on `row 9215` and tan from x 5075 on `row 9170`.
 
@@ -1976,6 +1986,49 @@ Not checked: the buried contact itself under the thin metal (no net depends on i
 re-run by the reviewer (the tracer's runs are above).
 
 Round 22: no findings that change a connection.
+
+Round 23 (full review of the batch, 2026-12-23, about 09:30-09:51 +0000, a fresh agent on claude-fable-5-2, commit
+130da0cd, changes since 10a1e0fa; images `cache/scratch/lc2/review-23/`). Run 14's four re-read pieces (R16): gate 9;
+the gate column south of latch B; the cell `lc2_ff` at the master; the turned copy and the stack south of it. Told
+as most likely wrong: whether poly lies on the upper load's strip at x 5776-5797 (the bar removed by this run);
+whether (5641-5661, 8984-9005) is field; where row 1's channel ends in the west; an edge line across a row inside a
+gap (trap 38); the narrow strips and open diffusions whose colour in chip 2 is field's (gate 9's drain strip, strip
+Z, node T's strip, node X, the east parts of K1's and K2's open diffusions); K4's plate, one poly or two; K3's
+vertical gate; a row running on east of the west rail across a tongue; gate 9's tie box and its pull-down's east
+edge under T1; any difference of the copy from the master; the strip x 5062-5078 and the gate's diagonal in the
+stack; anything in the open that is not drawn. The reviewer looked at `metal` and `acid` at 3.2-7x with profiles in
+four shots (83 tool calls). Two findings, both geometry only, both confirmed by the tracer in the photos and fixed:
+
+1. **The stack south of the copy: the ground east of the rail below the gate's diagonal is diffusion, not field**
+   (5160-5198, 9225-9235 and on south): the tab's east outline runs on as one line at x 5204 across the gate's poly
+   and the next row; it is the column of `lc3`'s stage E4 beyond the rail, which `lc3`'s `@inst` already draws.
+   Confirmed (`wl_edges.py row 9230 5150 5250`, `row 9210 5185 5250`, `row 9249 5140 5250`: "Run 14", table);
+   `D 5154,9163:5202,9176` is now `D 5154,9163:5202,9256`. Geometry only: the same transistor on the same nets (the
+   full extraction had W/L 111/22 before and after).
+2. **Gate 9's drain band beside the tie box**: its south edge west of the box is y ~8122, drawn 8128; the box hangs
+   wholly below the band with one 9 px line (y 8114-8122) between and no field in it; the redrawn box fits its ring.
+   Confirmed (`wl_edges.py col 4870`, `4878`, `4916`, `4930`, each `8092 8166`: the line at y 8123-8127); the band is
+   now `D 4850,8102:5030,8123`. Geometry only.
+
+After the fixes: `tools/t.sh lc2 sameconn.py 130da0cd`: `connections identical`; `.venv/bin/python tools/sameconn.py
+130da0cd`: `connections identical` (2,564 nets, 5,418 transistors, 0 errors, 0 warnings before and after).
+
+Checked and found as claimed. Gate 9: the load's lines y 8061 / 8130, the drain strip one outline with the band, the
+pull-down x 4910-5042, one transistor. The gate column: the removed bar is right (the strip bare x 5771-5795, blue
+83 against the plate's 58, both chips); row 1's channel from x 5640; the notch is field; rows 2-5 have no line
+inside either gap and are channel-bright under both thin metals; the east gap y 8931-9005 is field; the lower load.
+The cell: field gaps between the rows' ends at the rail and the third pull-downs' polys (rows 8479, 8645; rows c
+and d); strip Z without a line on y 9046-9170 and no row across it; K4's plate one poly over a strip x 4876-4902;
+node T's strip plain and continuous y 8962-9030, not poly; K3's gate with lines at y 8833 / 8903; node X with a hue
+step at y ~8842 and no line across in three shots, the copy's X diffusion-coloured throughout; the west columns'
+edge lines x 4700 / 4708 and the clear's neck x 4702-4738. The copy: three overlays at 2.6x and the mirrored lines
+agree with the master, also in the gaps hidden under its rail (clean shot); the strip x 5062-5078 is diffusion,
+joins the top node, and no poly crosses it.
+
+Not checked: the poly inside any tie box; what lies under the rails beyond the profiles; the cell's placements in
+`lc3` and `eof`; the wiring rows over field; the copy by `tools/cellcheck.py` (overlays and profiles only).
+
+Round 23 (at 130da0cd): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, second batch)
 
