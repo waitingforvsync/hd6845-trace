@@ -6,10 +6,13 @@ overlay check `cache/scratch/ras/chk1.png`.
 
 ## Status
 
-The column and its inputs are drawn and extracted: 11 pass transistors, no load, no supply
-rail. The outputs are drawn to x 7960, where each enters a unit of an untraced column; the
-five lines from those units to the central datapath's comparator are drawn in full (below);
-the two gate lines and the three extra lines of bit 0 only as far as followed. **That the five outputs are the lines to the RA pins is expected, not shown.**
+The selector is drawn and extracted: 11 pass transistors, no load, no supply rail; five outputs
+`ras_o0`-`ras_o4` in poly to `rax`'s inverters at x 7960; the nest of metals from those
+inverters' output pads to `cdp2`'s channel lines; the four gate lines and two through lines to
+the island `tc1`. Since run 2 (2026-12-23, re-read item R11) every metal route has been tested
+against both metal shots, with every place where a route passes another net's pad, and is as
+drawn; all 48 contacts are on a hole or a bright centre. Two `?` items are left, both shift
+strips' joins to the right band (1>2 and 2>3). AMB-010 is read as no contact ("Run 2", piece 5).
 
 ## What it is
 
@@ -47,19 +50,19 @@ names carry it; nothing traced yet says which mode drives which gate line.
 
 | Node | Contact | Metal |
 |---|---|---|
-| `sl0` | 7235,5215 | from x 7120, east along y 5218 |
-| `sl1` | 7235,5390 | from x 7164, east along y 5390 |
+| `sl0` | 7250,5221 (moved in run 2) | from x 7120, east along y 5220 |
+| `sl1` | 7250,5393 (moved in run 2) | from x 7164, east along y 5393 |
 | `sl2` | 7248,5567 | from x 7208, east along y 5564 |
-| `sl3` | 7264,5738 | from the south along x 7270 |
+| `sl3` | 7271,5741 (moved in run 2) | from the south along x 7270 |
 | `sl4` | 7337,5915 | from the south along x 7337 |
 | `ras_o0` | 7337,5130 and 7337,4908 (strapped by a metal x 7381) | east along y 5132, north x 7576, east y 4847, north x 7712, east y 4765 to x 7793 (follower) |
-| `ras_o1` | 7325,5300 | north, east along y 5258 over the strip, north x 7490, then north-east on a diagonal |
+| `ras_o1` | 7337,5306 (moved in run 2) | north along x 7337, east along y 5263 over the strip, north x 7490, then north-east on a diagonal |
 | `ras_o2` | 7335,5475 | y 5439 east, x 7402 north, y 5305 east, x 7532 north, y 5220 east, x 7662 north |
 | `ras_o3` | 7332,5652 | east, x 7402 north to y 5502, jog east, x 7448 north, y 5350 east, x 7582 north to a pad (7577,5262); on east along y 5262 |
 | `ras_o4` | 7335,5828 | east, x 7452 north, y 5546 east, x 7490 north, y 5393 east to a pad (7577,5392); poly on east |
 | `ras_o0_alt1` | 7290,5045 | west along y 5066, south x 7072 to y 5311 (follower) |
 | `ras_o0_alt2` | 7205,5000 | north x 7207, west along y 4788 to x 6922 (follower) |
-| `ras_o0_sel1` | pad 7425,5090 at the strip's end | x 7467 north, y 4746 east, x 7657 north, y 4673 east to x 7860 (follower) |
+| `ras_o0_sel1` | pad 7425,5090 at the strip's end | east to x 7467, north to the pad (7467,4782) (the follower's route beyond it along y 4746 was a jump: corrected 2026-11-16) |
 
 ## How sure
 
@@ -70,19 +73,21 @@ names carry it; nothing traced yet says which mode drives which gate line.
   instead. The overlay sits on every strip, box and metal.
 - Left band and its joins to the strips at y 5160, 5340, 5515: plain in the chip-2
   stripped shot (`mL1.png`). Below y 5390 the band lies under `sl1`'s metal and the two
-  lower joins are placed by the strips' ends: marked `?`.
-- Right band: plain. The four joins of the shift strips to it lie under the outputs'
-  metal (x 7402) and are read from the strip outline reaching x 7410 (`unit_metal.png`,
-  `mR1.png`): marked `?`. The alternative for both bands (a strip tied to the wrong band)
-  would give a selector that makes no sense, but that is not evidence.
+  lower joins were placed by the strips' ends and marked `?`. **Run 2 (2026-12-23): the band
+  (x 7160-7180, not 7151-7171) and both lower joins are read and drawn firm ("Run 2", piece 3).**
+- Right band: plain. The four joins of the shift strips to it were read from the strip
+  outline reaching x 7410 (`unit_metal.png`, `mR1.png`) and marked `?`. **Run 2: the joins of
+  0>1 and 3>4 are read and drawn firm; 1>2 and 2>3 stay `?` ("Run 2", piece 4).** The
+  alternative for both bands (a strip tied to the wrong band) would give a selector that makes
+  no sense, but that is not evidence.
 - **AMB-010**: `ras_o0_alt2`'s metal x 7207 crosses the strip S1 at (7207,4955). A dark pit shows
   there in the chip-2 stripped shot; there is no ring in either metal shot. Read as no
-  contact.
+  contact. **Run 2: measured against a certain contact; no contact ("Run 2", piece 5).**
 - `ras_o3`'s jog from x 7402 to x 7448 at y 5502 crosses the right band: both metal shots
   show bright metal across it, cut by the band's edge lines. There is no pad, so no
   contact to the band.
-- The metal routes are from `tools/follow.py` and one 3x view (`mR4.png`); three of the
-  ends were not looked at.
+- The metal routes were from `tools/follow.py` and one 3x view (`mR4.png`), three of the
+  ends not looked at. **Run 2: every route and end re-read ("Run 2", piece 1).**
 
 ## Where the outputs go (corrected 2026-11-16)
 
@@ -185,13 +190,190 @@ of the selector (`notes/blocks/fld.md`).
    the chip-2 stripped shot at 3.4x the poly turns west at (7105,5178) into an inverter's
    output. Trap 17 of the tracing guide; re-read item R12.
 
+## Run 2 (2026-12-23 04:14 +0000): re-read item R11, and the selector's `?` items
+
+Tom Seddon's runner, on Fable. No connection changed (`tools/sameconn.py 8f355ae4`, package alone
+and every file: `connections identical`). Uncertain items in the file: 12 before, 2 now. Tools
+written for it, all text: `tools/ras_route.py` (every `M` path of a file, segment by segment,
+against both metal shots; every contact a path passes without touching), `tools/ras_gap.py` (a cut
+through both metal shots, one character a pixel), `tools/ras_row1.py` (several rows at 1 px in one
+shot). Views: `cache/scratch/ras/ov_n.png`, `ov_s.png` (1.5x, every trace outlined), `s1.png`,
+`strap.png`, `o1.png`, `o3.png`, `alt1.png`, `taps.png`, `alt2w5.png`, `o4mid.png` (3-5x, three
+shots), `amb10.png`, `amb10b.png`, `lband.png`, `lbandb.png`, `chk_a.png`, `chk_b.png` (overlays).
+
+### Piece 1: every metal route and every pad it passes (R11; x 6920-7860, y 4440-6080)
+
+`tools/padjoin.py --file ras`: no contact of this file has two metal items. One contact of
+another file has a metal of this one on it: `tc2`'s pad (6928,4786), where `ras_o0_alt2`'s metal
+ends (below).
+
+`.venv/bin/python tools/ras_route.py ras --pad 40` lists the 22 metal paths. Every stretch of
+25 px or more without metal in both shots was looked at on a view of 3x or more in both metal
+shots and the clean shot, and is the metal lying on what is beneath, with the clean shot's
+protected strip unbroken under it: the strap of output 0 (x 7381, y 4925-5124, over S1, S2 and
+their diffusion; `strap.png`), `ras_o1` along y 5263 on the shift strip 0>1 (`o1.png`), `ras_o3`
+on x 7402 at y 5573-5644 (`o3.png`), `ras_o0_alt1` on x 7072 at y 5180-5205 where `tc1_i`'s row
+crosses under it (`alt1.png`), `rax_o4`'s leg along y 5634, which lies on a poly row of another
+package for its whole length (x 7705-7792) with no pad and no ring (`o4mid.png`; trap 13).
+
+**Places where a route passes a pad of another net** (trap 16), each by a cut from the pad to the
+metal (`tools/ras_gap.py`; `#` metal, `o`/`p` ground or open poly, `.` an edge line or ring):
+
+| Passing metal | Pad | Cut | Between the pad's ring and the metal |
+|---|---|---|---|
+| `rax_o1`, corner (7836,5134) | `rax_o2` (7836,5175) | `col 7836 5100 5200` | metal ends y 5141, its edge 5143-5149, 5 px dim, ring 5155-5168 |
+| `rax_o2`, corner (7836,5263) | `rax_o3` (7836,5307) | `col 7836 5230 5330` | metal ends 5270, edge 5272-5279, 5 px dim, ring 5285-5299 |
+| `rax_o3`, corner (7836,5393) | `rax_o4` (7835,5437) | `col 7834 5370 5465` | metal ends 5398, edge 5402-5409, 5 px dim, ring 5415-5430 |
+| `rax_o0`, corner (7792,4811) | `ras_o0` (7795,4765) | `col 7794 4740 4830` | ring 4771-4786, 9 px ground, edge 4796-4800, metal from 4804 |
+| `rax_o0`, corner (7706,5177) | `ras_o2` (7708,5133) | `col 7707 5110 5200` | ring 5140-5154, 10 px ground, edge 5165-5169, metal from 5172 |
+| `rax_o0`, corner (7620,5264) | `ras_o3` (7577,5262) | `row 5262 7550 7640` | ring 7584-7593, 11 px open poly, edge 7605-7608, metal from 7611 |
+| `ras_o3`, corner (7576,5350) | `ras_o4` (7577,5392) | `col 7577 5330 5415` | metal ends 5357, edge 5360-5364, 7 px ground, ring 5372-5386 |
+| `ras_o4`, corner (7490,5546) | `tc2`'s (7488,5587) | `col 7489 5530 5610` | metal ends 5552, edge 5556-5559, 7 px ground, ring 5567-5579 |
+| `ras_o4`, x 7452 | `tc2`'s (7488,5587) | `row 5587 7440 7510` | metal 7445-7452, edge 7456-7460, 5 px ground, ring 7471-7479 |
+| `rax_o2`, x 7622 | `rax_o3` (7660,5800) | `row 5806 7600 7690` | metal 7618-7626, edge 7630-7633, 8 px ground, ring 7645-7654 |
+| `rax_o2`, y 5850 | `rax_o1` (7660,5890) | `col 7662 5835 5915` | metal 5848-5858, edge, 5 px ground, ring 5873-5886 |
+| `rax_o4`, y 5634 | `tc2`'s (7748,5674) | `col 7748 5620 5700` | the leg on its poly row 5632-5639, then 9 px dark, 5 px dim, ring 5654-5667 |
+| `ras_o0_sel1`, corner (7467,5090) | `ras_shift` (7505,5086) | `row 5094 7400 7530` | metal to 7473, edge 7476-7481, 6 px ground, ring from 7492 |
+| `ras_straight`, stub x 7231 | `tc1`'s (7270,4437) | `row 4440 7210 7290` | metal 7224-7234, edge 7239-7242, 9 px open poly, ring 7256-7266 |
+
+All fourteen are two nets, as drawn. The first three are trap 30's shape (a metal running at a pad
+on the pad's own line): each turns west with its own edge line and a dim stretch before the ring.
+
+**Two ends where the metal does reach the pad**, which the same cut shows differently (the ring,
+then bright metal, then one line where the poly pad ends under the metal, then the metal's body):
+`ras_o0_sel1` at its own pad (7425,5090) (`tools/t.sh ras px.py row 5092 7426 7500 3
+acid1b,metal,metal1`: metal 179-185/162-179 at x 7438-7440 between the ring and the pad's end line;
+the clean shot protected from the hole to x 7480, pink field under metal from x 7450; `s1.png`), and
+`ras_o0_alt2`'s west end at `tc2`'s pad (6928,4786), the one `padjoin` case (`alt2w5.png`, 5x: a
+yellow crescent of metal between the ring and the pad's east outline in both metal shots, none on
+the pad's other three sides; `px.py row 4787 6928 6958 2 metal,metal1`: 147-153/124-127 at x
+6940-6942, dimmer than the control's 179-185, on a stretch 5 px wide between two dark lines). The
+second is weaker than the first: a 12 px break there would lie inside the clean shot's protected
+margin, so it rests on the two metal shots alone, and on there being no other contact at that end
+of the metal.
+
+**Contacts** (R20 for this file): `tools/padring_hole.py` on all 48. The 31 on poly pads each have
+a bright centre in a ring in at least one metal shot and a green hole of 46-218 px2 in the clean
+shot (two, (7577,5392) and (7836,5307), have no bright centre in chip 2 and one in chip 1). The 17
+on diffusion boxes have a bright centre of 164-260 px2 in both metal shots. None was taken from a
+dark stretch of a thin metal.
+
+**Geometry moved** (nothing else): contacts onto their centres, (7235,5215) to (7250,5221),
+(7235,5390) to (7250,5393), (7264,5738) to (7271,5741), (7325,5300) to (7337,5306), (7836,4945) to
+(7835,4938), (7836,5300) to (7836,5307), (7836,5172) to (7836,5175), (7832,5437) to (7835,5437),
+with their boxes widened to hold them; route legs onto their metal: `ras_o0`'s x 7712 to 7706,
+`ras_o1`'s first legs to x 7337 and y 5263, `ras_o3`'s x 7582 to 7576, `rax_o0`'s y 4806 to 4811 and
+y 5168 to 5177, `sl0`'s y 5218 to 5220, `sl1`'s y 5390 to 5393. Not moved: `ras_o1`'s diagonal
+(7490,5202)-(7516,5178), which the route tool reports about 14 px off its body.
+
+### Piece 2: the five pads at the nest's north ends (x 7818-7851, y 4792-5450)
+
+Each is the output pad of one of `rax`'s inverters, which `trace/rax.txt` draws firm with its poly
+east (cell `rax_inv`, `P 7818,5289:7851,5320` and four copies). They were `?P` squares here from
+before `rax` was traced. Now firm, on `rax`'s rectangles; the contacts and metals stay here. Each
+contact has its hole (above); (7836,4945) was 7 px south of its hole, as `rax` run 2 said.
+
+### Piece 3: the left band and the two lower straight strips (x 7150-7230, y 5140-5890)
+
+**The band is at x 7160-7180** (it was drawn at 7151-7171): `tools/tl5_tracks.py rows col 5120
+5900 4 7156 7162 7168 7174 7180` gives poly on column 7168 from y 5152 to y 5888 without a break
+longer than one sample, open poly above y 5380 and cream (poly under `sl1`'s metal) below; rows in
+the clean shot (`px.py row`) have the cream at x 7164-7179 at y 5440, 5600, 5697, 5760, 5840, 5872.
+
+**The joins of the strips y 5685-5710 and y 5860-5885.** Between the band and the strip lies the
+26 px gap between `sl1`'s and `sl2`'s metals. `tools/ras_row1.py metal 7172 7206 5170 5338 5513 5697
+5872 5260 5428 5606 5790` (chip 2's metal shot at 1 px):
+
+| Row | What it is | x 7179-7185 | then |
+|---|---|---|---|
+| 5170 | join, in the open, firm before | poly 157-160/117-124/53-61 | one line 7187-7193 (7 px), poly from 7194 |
+| 5513 | join, firm before | poly 102-112/62-86/31-44 | one line 7186-7194, poly from 7195 |
+| 5697 | the first `?` | poly 116-155/60-123/33-59 | dark 7188-7198 (with `sl2`'s edge), metal from 7200 |
+| 5872 | the second `?` | poly 125-155/72-119/32-56 | dark 7187-7198, metal from 7199 |
+| 5260, 5428, 5606 | gap: a shift strip's west end facing the band | the band's edge line 7177-7183 | ground 7185-7193 (141-167/110-143/79-87), the strip's end line 7198-7202, strip from 7203 |
+| 5790 | field between the strips | dark | ground 7185-7193 (148-169/115-150/81-91) |
+
+So on the two rows in question the gap holds poly colour (blue 32-59) where the gap rows and the
+field row hold ground (blue 77-89), as on the two joins that were firm. The one dark line at
+x 7187-7193 on every join row, the firm ones too, is 7 px wide in the open and is the west outline
+of the selector's active area under the strip (the serpentine's outline runs on north and south of
+the strips at that x: `chk_a.png`, `chk_b.png`); a strip's end facing the band is two lines with
+8-10 px of ground between, 22 px in all. The clean shot agrees: no green on rows 5697 and 5872 at
+x 7179-7194, green (91/141/79) on the field row 5790 (`px.py row Y 7146 7230 3 acid1b`); its dark
+bar at x 7185-7194 on every row is the bar at the edge of `sl1`'s protected margin (trap 32) and
+says nothing.
+
+### Piece 4: the shift strips' joins to the right band (x 7400-7430; y 5260, 5428, 5606, 5782)
+
+The band is x 7419-7432. Beside the strips its west edge line lies at x 7414-7418 in both metal
+shots and chip 2's stripped shot, 7421-7423 in the clean shot, with ground or field west of it
+(`tools/ras_row1.py SHOT 7396 7440 5697 5740 5340`). Every shift strip is crossed by one dark line
+at x 7402-7408 (the active area's east outline, as in piece 3); the question is whether the band's
+own west edge line is there on the strip's rows.
+
+| Join | Under | Chip 2 metal | Chip 1 metal | Clean | Chip 2 stripped | Read |
+|---|---|---|---|---|---|---|
+| 3>4, row 5782 | nothing | poly 171-187/103-132 from x 7411 to 7427, no line | poly 101-147 from 7410, no line | 101-161 from 7412, no line | poly 157-188 from 7410, no line | joined: **firm** |
+| 0>1, rows 5262, 5266 | `ras_o1`'s metal, lengthwise | one line 7402-7407, then metal 185-228 without a line under it | one line 7401-7408, then metal 166-234, no line | cream 176-225 from 7413 to 7430, no line at 7421-7423 | (the metal's ghost) | joined: **firm** |
+| 1>2, row 5428 | the east edge of the metal x 7402 | a second line 7413-7415 (80-87) | a dip to 72 at 7414 | bright 157-200 at 7413-7421, no line | dark throughout | `?` |
+| 2>3, row 5606 | the east edge of the metal x 7402 | a second line 7413-7416 (68-80) | a dip to 93 | a second line that slants, 7418 at y 5600 to 7421 at y 5612 (73-92) | 6 px near neutral at 7410-7415, then dark red | `?` |
+
+On the two rows that stay `?` the extra line lies where the metal x 7402's own east edge line (and
+the line the stripped shots show beside a thin metal, trap 4) would lie, 3-5 px west of the band's
+edge, and the two joins that can be seen without that metal are joined. That is a reason to expect
+the same of these two, not a reading: the clean shot's slanted line at 2>3 has no such explanation.
+What would settle them: the band's west edge followed row by row from above each strip to below it
+at 1 px in the clean shot (`tools/ras_row1.py acid1b 7400 7430 Y ...` for every second row of
+y 5585-5630 and y 5405-5450), to see whether the line at the strip's rows is the same line as the
+band's edge above and below, or stops at the strip's two edges.
+
+### Piece 5: AMB-010, the metal x 7207 over strip S1 at (7207,4955)
+
+No contact. `.venv/bin/python tools/eof_map5.py 7190 4936 7224 4978 2` beside the same for the
+contact of `ras_o0_sel1`'s metal on poly 220 px east, `7408 5070 7442 5110`, and `px.py row 4956
+7192 7222 2 acid,acid1,acid1b` beside `row 5090 7410 7440`:
+
+| Shot | (7207,4955) | The contact (7425,5090) |
+|---|---|---|
+| clean (chip 1) | solid poly 224-245/160-175/113-125 from x 7198 to 7222 | a green hole 139-155/157-166/81-91, 12 px |
+| chip 1 fringed | solid poly 208-228/144-178/57-108 | a green hole 106-145/150-170/80-95 |
+| chip 2 stripped | a dark red speck 107-136/51-86/53-68 at x 7204-7210, about 6 x 10 px | a paler, near neutral hole 132-170/114-135/72-95, 14 x 14 px |
+| both metal shots | the metal keeps its width (bright 12-14 px wide north of the strip and over it); the bright patch (7200-7215 x 4949-4970) is the stretch between the strip's two edge lines (trap 45) | a pad with a ring and a bright centre 12 px across |
+
+The "dark pit" AMB-010 names is the speck in chip 2's stripped shot: darker and redder than a hole
+there, and absent from both of chip 1's stripped shots, which show a hole at every one of this
+file's 31 contacts on poly. `amb10.png`, `amb10b.png` (3x, five shots). So S1's gate
+`ras_o0_sel2` is not tied to `ras_o0_alt2`, as extracted.
+
+## Ports
+
+`ports.d/ras.txt` has them one per line. `tools/ports.py --prefix ras`: every port but the five
+counter taps (on `slbus`, which this file loads) and `ras_o0_alt2`'s end (on `tc2`'s pad, which is
+not a port of `tc2`) meets its partner under the same name: `tc1` at y 4440 (six lines), `fld`
+(`tc1_i`, `tc1_g`, `ras_o0_alt1`), `rax` (five outputs in, five pads out). `tools/openports.py
+--prefix ras`: no open end.
+
+| Net | Layer | Where | Direction |
+|---|---|---|---|
+| `sl0`-`sl4` | P | tap pads (7120,6673), (7164,6586), (7208,6541), (7272,6498), (7337,6626) | in |
+| `ras_o0`-`ras_o4` | P | x 7960, y 4765, 4893, 5133, 5262, 5392 | out, to `rax` |
+| `rax_o0`-`rax_o4` | P | `rax`'s pads (7835, 4808 / 4938 / 5175 / 5307 / 5437) | in |
+| `rax_o0`-`rax_o4` | P | x 8490, y 6000, 5956, 5913, 5870, 5826 | out, to `cdp2` |
+| `ras_o0_alt2` | M | `tc2`'s pad (6928,4786) | in |
+| `ras_o0_alt1` | P | the pad (7078,5303); the row west of it is `fld`'s | in |
+| `ras_straight` (M), `ras_o0_sel2`, `ras_o0_sel1`, `ras_shift`, `tc1_i`, `tc1_g` (P) | | y 4440, x 7231, 7430, 7473, 7512, 7187, 7143 | in from `tc1`; the last two through to it |
+| `tc1_i`, `tc1_g` | P | (6992,5178), (6985,4958) | in, from `fld`'s inverters |
+
 ## Not done
 
-1. The five units at x 7860-8100, y 4730-5460 (`rax`): what each does with its output
-   bit, and what leaves them towards the RA pad drivers (the lines found at the pad end
-   are listed in `notes/blocks/trunks.md`).
-3. `ras_o0_alt1`, `ras_o0_alt2`, `fld_a_in`, `fld_b_in` to their sources (`notes/blocks/fld.md`).
-4. What is under the pad (7577,5262).
+1. The joins of the shift strips 1>2 and 2>3 to the right band, `?P 7410,5417:7426,5438` and
+   `?P 7410,5595:7426,5618`: what is known and what would settle them is "Run 2", piece 4.
+2. The selector's diffusions are drawn as one rectangle through each strip (x 7232-7372) and
+   small boxes round the contacts; the active area is a serpentine from x about 7190 to about
+   7400 (its outline crosses every strip as one dark line at x 7187-7193 and x 7402-7408). The
+   transistors' widths are therefore drawn about 140 where they are about 210 (R22; widths only).
+3. What the two through lines carry is `fld`'s (`tc1_i` = NOT `fld_b_in`, `tc1_g` = NOT
+   `fld_a_in`); `ras_o0_alt1` and `ras_o0_alt2` to their sources are `fld`'s and `tc2`'s rows.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
