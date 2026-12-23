@@ -33,7 +33,11 @@ B 3038,5924:3068,5958
 # (2803,5935)), tie box below the plate
 D 2897,5935:2930,6005
 D 2828,5936:2900,5962
-P 2842,5915:2892,5990
+# (run 7, R16: the plate's south edge line is at y 5980 west of the tie, with field from y 5986: px.py col 2852
+# 5964 5996 2, four shots; it was drawn to y 5990 over its whole width. East of x 2868 the poly goes on down
+# into the tie box: wl_edges.py col 2886 5895 6020)
+P 2842,5915:2892,5980
+P 2868,5976:2892,5990
 D 2868,5988:2930,6005
 B 2868,5988:2897,6008
 P 2868,5986:2897,6008
@@ -55,7 +59,10 @@ D 2934,6042:2947,6122
 D 2828,6093:2940,6120
 D 2785,6062:2835,6122
 C 2803,6092 s=24x30
-P 2836,6066:2925,6122
+# (run 7, R16: the plate runs on 10 px south of the strip, as it does at the upper load: the strip's edge line
+# under it at y 6118-6124, orange poly y 6126-6130, the plate's own edge line y 6132-6136, field from y 6138:
+# px.py col 2850|2892 6112 6144 2, four shots; it was drawn to y 6122)
+P 2836,6066:2925,6132
 D 2895,6042:2947,6062
 B 2895,6042:2927,6062
 P 2895,6042:2925,6070

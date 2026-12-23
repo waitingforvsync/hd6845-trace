@@ -7,6 +7,27 @@ what `tla`, `tl1`, `r9m` and `ur` did not. Nothing of theirs is redrawn.
 
 ## Status
 
+2026-12-23 11:30 +0000 (run 7, Tom Seddon, on Claude Fable 5.2). **Traced as far as these photos allow: nothing in the
+strip is undrawn, and `trace/tl2.txt` has no uncertain item.** 13 transistors of its own, every equation firm
+(`tools/unsure.py --equations`):
+
+```
+rcs_bc3460   = NOR(rcs_e3, rcs_e4, tl5_w4937, clk_tl)               two of the four pull-downs are this file's (y 3690-3840)
+rcs_bd3330   = NOT( rcs_n4200 OR (clk_tl AND rcs_cond_inv) )        the unit at y 4270-4530
+rcs_n4200    = NOT( (clk_tl AND rcs_cond) OR rcs_x1 OR rcs_bd3330 ) tla's unit; the cross-coupling is this file's
+rcs_cond_inv = NOT rcs_cond                                         the inverter at y 4005-4145
+tl2_w6070    = NOT tl1_w6022,   tl1_w5936 = NOT tl2_w6070           the small cluster's east half (y 5900-6300)
+```
+
+and the wiring of the bus field east of the column (tracks D, F-J, the rows from their pads) and north of y 2630.
+Run 7 was the strip's part of Re-read item R16: every gate, load and diffusion of this file that has no metal
+above it (the two pull-downs east of R3 at y 3690-3840, the inverter's load and its gate in the gap, the gap
+parts of the unit at y 4270-4530, the small cluster's loads, strips and loops) was re-read in the two chip-2 shots.
+**Every connection is as drawn**; two load plates of the small cluster were redrawn to their south edge lines
+(sizes only; Logic, "Run 7"). What cannot be had from these photos is under Not done.
+
+## Earlier runs, as their status lines read then (runs 1-6; history)
+
 2026-11-29 05:50 +0000 (run 6, Tom Seddon, on Claude Fable 5.2). **The strip's uncertain items are read at their own places: no `?`
 item is left in `trace/tl2.txt`** (three pieces, `t2`, `t3`, `t1`, and one outline; no transistor added, no
 connection changed). Both load ties that kept the step-condition latch marked are buried-contact boxes of the
@@ -856,6 +877,125 @@ y 4512, 46-103 down x 2968-2970) (`r6_mat.py acid1b r|rg 2944 2980 2 4496 4540 2
 notch: `D [ 2957,4445 x3009 y4530 x2967 y4511 x2957 ]`. The gate arm (y 4462-4481) and the contact (2990,4513) are
 clear of it; the pull-down stays 52/19.
 
+### Run 7 (2026-12-23): the open parts re-read in the chip-2 shots (R16)
+
+Re-read item R16: gates and channels decided from `tools/classmap.py` or `tools/railprof.py` in an open area are to
+be looked at in the chip-2 shots, where poly is orange. This file cites `tools/railprof.py` once (the strip under R3
+and thin E at y 3766, where a profile overruled it) and `tools/tl2_cmap.py`, the class map as text, for three
+channels, all under metal (the load under `tla`'s strap, the two gates of `clk_tl`'s row under R3's edge and under
+`rcs_cond_inv`'s metal). Its units run on beside their metals in the open, so everything this file draws with no
+metal above it was re-read, as `lc1` run 5, `lc2` run 14 and `lc3` run 4 did. `tla`'s own gates in the strip (its
+east column on R3) are `tla`'s part of R16 and were not re-read, except where the audit below lists one of its shapes.
+
+Where the metal is (`cache/scratch/tl2/items.py`, the drawn metals): R2 x 2778-2833, R3 x 2953-3003, thin E
+x 2907-2921, `tla`'s strap x 2846-2884 (y 4158-4400), `rcs_cond_inv`'s metal x 3025-3059 (y 4014-4502), track A
+x 3097-3119. So in the open: all of piece 1's column (x 3030-3068, y 3690-3840); the load plate of piece 3 with its
+tie box, and its gate in the gap x 2922-2950; of piece 2 the same gap (the tie, `rcs_n4200`'s gate, the stub) and the
+20 px gap x 3004-3024; of the small cluster the two plates beside the thin metals, the node strip in the gap and
+everything east of R3. Method:
+
+- `.venv/bin/python tools/wl_open.py 2817 2500 3533 6350 --cal` (drawn diffusion 163/128/81 in the metal shot and
+  161/137/92 in the stripped shot, drawn poly 162/116/58 and 163/127/67, undrawn ground 164/138/86 and 155/147/98;
+  41% of the strip is open): 53 groups of 80 px2 or more. Each is accounted for below ("The audit's groups").
+- `tools/t.sh tl2 wl_edges.py col|row ... --layers metal,acid` down every load plate, strip and gap and along every
+  gate row (`--half 1` and four shots where said): where the dark lines lie and the colour between them.
+- Views in the chip-2 shots and the clean shot with the traces outlined: `r7_p1_view.png` (piece 1, 4x),
+  `r7_p3_view.png` (piece 3, 2.65x), `r7_p2_view.png` (piece 2, 2.1x), `r7_sc.png` (the small cluster, 1.7x),
+  `r7_sc_loads.png` (its loads, 3.3x); the overlay after the change `r7_o_loads.png` (3x). The measurements with
+  their commands are in `cache/scratch/tl2/survey-run7.md`; every command is a shared tool.
+
+**What changed**, geometry only (the same transistors on the same nets): the south edges of the small cluster's two
+load plates.
+
+| Where | Drawn before | The photos | Evidence |
+|---|---|---|---|
+| upper load's plate (`tl1_w5936`) | `P 2842,5915:2892,5990`: to y 5990 over its whole width | west of the tie the plate ends at an edge line y 5978-5982 (orange poly y 5970-5976, 10 px beyond the strip's line at y 5964), field from y 5986; east of x 2868 the poly goes on down into the tie box | `px.py col 2852 5964 5996 2 metal,metal1,acid,acid1b`; `wl_edges.py col 2853 5895 6015` (lines y 5915, 5935, 5964, 5980) and `col 2886 5895 6020` (poly to the box's band at y 5987); `r7_sc_loads.png`. Now `P 2842,5915:2892,5980` and the neck `P 2868,5976:2892,5990` |
+| lower load's plate (`tl2_w6070`) | `P 2836,6066:2925,6122`: ending on the strip's south edge | the plate runs on 10 px south of the strip, as at the upper load: the strip's edge line under it at y 6118-6124, orange poly y 6126-6130 (118-151/85-111/51-65), the plate's own edge line y 6132-6136, field from y 6138 | `px.py col 2850 6112 6144 2` and `col 2892 6112 6144 2` (four shots); `wl_edges.py col 2853 6045 6140` and `col 2893 6030 6140` (lines y 6069, 6092, 6121, 6134). Now `P 2836,6066:2925,6132` |
+
+`tools/t.sh tl2 sameconn.py 8a39e2e5`: `connections identical`; `.venv/bin/python tools/sameconn.py 8a39e2e5` (every
+trace file): `connections identical` (2,564 nets, 5,418 transistors, 0 errors, 0 warnings before and after). The
+loads stay 26/50 and 27/88.
+
+**What is as drawn** (no change), piece by piece:
+
+- **Piece 1, the two pull-downs east of R3 (y 3690-3840; no metal over the column).** Down the column's centre
+  (`col 3049 3680 3850`): field, a line at y 3693, the VSS link strip y 3697-3704 (149/120/77, stripped 150/130/90),
+  a line at y 3709, gate 1 (orange, y 3713-3731), a line at y 3736, the node box y 3740-3791 (162/125/83, stripped
+  162/139/96), a line at y 3796, gate 2 (y 3800-3819), a line at y 3824, 8 px of plain ground, a line at y 3840,
+  `tla`'s next gate. Along each gate (`row 3722 2995 3115`, `row 3807 2995 3115`) the poly has a line across it at
+  x 3030-3032 and at x 3068-3069, the column's two edges, and runs 17 px west of the column to x 3013 and east under
+  track A. West of the column (`col 3020 3685 3845`) the ground is field between the strip, the arm (y 3760-3770:
+  150/116/80, stripped 153/123/96) and gate 2 (152/139/79 and 152/146/88 on y 3740-3751 and y 3779-3792); east of it
+  (`col 3078`) field all the way. W 38 for both, as drawn.
+  **The band below gate 2** (y 3824-3840, `tla`'s arm `D 2995,3818:3063,3836`: gate 2's source, and the audit's one
+  "drawn diffusion on field") is 8 px of plain ground between two gate rows, too narrow to class by colour (trap 38:
+  152/132/80 and stripped 142/134/88 inside the column, 137/126/77 and 136/138/89 east of it). It is read from its
+  edge lines: `wl_edges.py row 3831 2985 3100 --half 1` has one stretch from R3's edge line (x 3006-3009) to a line at
+  x 3069 in both metal shots and the stripped shot, with no line at x 3030, the column's west edge on every other row
+  (`px.py row 3829|3832|3835 2990 3090 3 metal,metal1,acid,acid1b`: at y 3832 the metal shot is 152-169/133-142 from
+  x 3014 to x 3062 without a dip, 59/43/16 at x 3068, 154-169/138-144 beyond). A line at the column's east edge and
+  none at its west edge: active area from the column west to the rail, onto `tla`'s VSS box. On `r7_p1_view.png` the
+  stripped shot shows the band tan from the rail to x 3066 and greenish east of x 3072.
+- **Piece 3, the inverter of `rcs_cond` (y 4005-4145).** Load, in the open: lines across the plate at y 4046, 4065,
+  4094 and 4111 (`col 2868 4030 4150`: the plate y 4046-4111 over the strip y 4065-4094), orange (159/121/58) between
+  lines at x 2834-2837 and x 2900-2903 along the strip (`row 4081 2820 2915`; the plate is drawn x 2843-2896, 4 px
+  inside the west line: left); the plate's gate poly unbroken from y 4010 to the plate (`col 2888 4000 4070`). Tie
+  box: poly to y 4114, a line at y 4119, the centre y 4123-4134, a line at y 4139 (`col 2885 4098 4150`), between
+  lines at x 2874-2878 and x 2895-2899 (`row 4127 2860 2930 --half 1`): as drawn in run 6. The gate in the gap
+  (`col 2946 4030 4145 --half 1`): bare ground to a line at y 4049 (the free end), poly, a line at y 4065, poly, a
+  line at y 4102, poly to a line at y 4137-4139: the node's two edges cross the poly, the channel is y 4067-4100 and
+  the poly passes 15 px beyond it at the north (the poly's foot is drawn to y 4130, 5 px short: left). Between thin E
+  and the poly the node's edges are at y 4064 and y 4103 (`col 2930`); across the gate the clean shot is tan to
+  x 2937, channel-bright (238/169/119) on x 2946-2953 under R3's margin and tan under R3 (`row 4085 2890 2975
+  --half 1`). W 35 as drawn.
+- **Piece 2, the unit at y 4270-4530.** Down the gap between thin E and R3 (`col 2936 4222 4345` and `col 2936 4330
+  4525`, `--half 1`): the plate's poly y 4235-4299, the tie's band, centre, bar and lower cell as run 6 has them
+  (lines at y 4304, 4324, 4333), the node's column y 4337-4363 (148/122/74, stripped 168/127/96), `rcs_n4200`'s gate
+  between lines at y 4368 and y 4396, the stub y 4400-4409, a line at y 4414, field to y 4489 (neither metal shot has
+  a poly at x 2936 on y 4462-4481: the gate arm of `rcs_cond_inv` begins at the line x 2935, `row 4471 2925 3040`,
+  drawn from x 2932), the VSS strip y 4498-4508, field. Along the gate (`row 4380 2880 2970 --half 1`): poly from the
+  pad, under thin E and through the gap to a line at x 2943 in all four shots (the column's east edge) and on to
+  R3's edge line at x 2955; the clean shot is pink, field, under R3 on that row. In the 20 px gap between R3 and
+  `rcs_cond_inv`'s metal (`col 3017 4335 4540`): field to a line at y 4387, the band y 4391-4399 (147/123/78,
+  stripped 140/104/79), `clk_tl`'s row (orange, y 4408-4426), diffusion y 4435-4454, the gate arm y 4463-4481, the
+  strip y 4490-4529. Whether `clk_tl`'s row has channel under it in that gap is not seen (`row 4415 2985 3070`: no
+  line inside the gap; the two metals' edge lines lie where the columns' edges would): two channels on the same two
+  nets, or one wide one.
+- **The small cluster (y 5900-6300).** East of R3 (`col 3040`, `col 3085`, `col 3136`, each `5905 6260`): every
+  drawn poly row between its two lines (the output loop y 5928-5942, the upper gate's row y 5972-5986, the row from box
+  B y 6059-6072, the lower gate's row y 6102-6116, the input row y 6189-6202, the output row from y 6229), field
+  between them (159-172/134-147/84-88, stripped 154-163/148-157/91-99) and inside both rectangles. The drain strips
+  end on their boxes: at x 3085 there is field at y 5951-5963 and y 6081-6093. Along the gates (`row 5978 2940 3140`,
+  `row 6109 2945 3140`): the VSS box's edge lines at x 2970 and x 3015, R3's edge line at x 3007 between them, poly
+  from x 3019 to a line at x 3125 (the loop's corner). The VSS boxes end at a line x 3016-3017 with field east
+  (`row 6010`, `row 6150`, each `2955 3060`); the lower drain strip is diffusion from R3 to box B (`row 6074 2955
+  3090`: 159/121/76, stripped 172/142/101 on x 3011-3044). The lower unit's node strip in the gap (`col 2940 6030
+  6135`): 163/133/86 and stripped 174/130/97 between lines at y 6044 and y 6122, field outside. The loads: above.
+  The pull-downs' channels lie under R3 (W 47 between the box's two edge lines), not R16's.
+
+**The audit's groups** (`cache/scratch/tl2/r7_open_strip.txt`). In the gate column (x under 3100):
+
+| Group | What it is |
+|---|---|
+| D-on-field (3020-3062, 3829-3833) | the band below piece 1's gate 2: diffusion by its edge lines, above |
+| P-not-drawn (3014-3060, 3185-3191), (3015-3064, 3964-3971), (3015-3059, 4662-4666), (3018-3060, 4834-4838) | the reddish shoulder of the lower edge line of four of `tla`'s VSS arms; each arm reads as diffusion (`wl_edges.py col 3045 3150 3215`, `3940 3990`, `4630 4690`, `4800 4860`: 160-168/125-133/78-83, stripped 153-162/138-143/91-94, against field below it 151-157/132-137, stripped 144-153/150-152). As `tla` draws them |
+| P-not-drawn (3031-3038, 3571-3609) | along the west edge line of `tla`'s column (`col 3035 3560 3620`: flat 129/98/60) |
+| P-on-ground (3051-3060, 3109-3119), (3052-3060, 5192-5202) | the plain centres of `tla`'s tie boxes `B 3042,3098:3068,3131` and `B 3042,5181:3068,5214` (`row 3114 3035 3100`, `row 5197 3035 3100`) |
+| D-not-drawn, three slivers x 3069-3083 (y 4082-4094, 4323-4355, 4442-4464) | field 10-24 px east of `rcs_cond_inv`'s metal, where the stripped shot is red on plain ground (trap 40; `row 4340 3055 3100`, `row 4088 3055 3100`: 155-172/127-142/79-88, stripped 149-156/139-150) |
+| D-not-drawn, four slivers 5 px high in the small cluster (y 6007-6015, 6044-6049, 6217-6221, 6305-6309) | shoulders of the poly rows' edge lines |
+
+In the bus field (x over 3100; wiring only): 35 D-not-drawn strips 4-20 px wide, each 10-28 px beside a track's metal
+or the wide VSS metal (trap 40) or along a poly's edge line, and three patches on a track's position between two of its pieces, (3186-3205,
+3419-3430), (3139-3158, 3625-3640) and (3304-3340, 4490-4522). `px.py pt 3196,3424 3148,3632 3322,4506 3085,6020
+3049,3765 --r 3 metal,metal1,acid,acid1b`: the patches are 159-167/130-137/82-86 in the metal shot (red over green
+29-32) and 153-163/142-148 in the stripped shot (11-15), against 29 and 6 on certain field ((3085,6020)) and 39 and
+27 on certain diffusion (piece 1's node box): field with a little of the neighbouring metals' red in the stripped
+shot, and no outline of their own. **The clean shot does not separate open field from open diffusion in this strip**
+(154/141/101 on the patches, 164/146/98 on the field, 146/140/101 on the node box).
+
+Not re-read by this run: what lies under the rails and the thin metals (the clean shot's part, not R16's); the
+bus field's wiring; `tla`'s gates in the strip.
+
 ## Ports
 
 | Name | Layer | Where | Dir | What |
@@ -1386,10 +1526,21 @@ Round 10: no findings that change a connection.
 
 ## Not done
 
-- **After run 6 nothing in the strip is left that these photos can settle**: `trace/tl2.txt` has no uncertain
-  item. Not seen, and not to be had from these photos: poly through the band of each tie box (Ambiguity 24), the
-  bar inside the box of `rcs_bd3330`'s load (Ambiguity 25), the joins hidden by a rail's edge line (Ambiguities
-  4, 21). Thin metal E over this file's boxes is `tla`'s (its uncertain stretches: AMB-032).
+- **Nothing in the strip is left that these photos can settle** (2026-12-23, after run 7): `trace/tl2.txt` has no
+  uncertain item, `tools/openports.py --prefix tl2` has 43 ports joined and no open end, and R16 is done for this file
+  (run 7: every open gate, load and diffusion re-read in the chip-2 shots, connections as drawn). Not seen, and not to
+  be had from these photos: poly through the band of each tie box (Ambiguity 24), the bar inside the box of
+  `rcs_bd3330`'s load (Ambiguity 25), the joins hidden by a rail's edge line (Ambiguities 4, 21), whether `clk_tl`'s
+  row at y 4407-4424 has channel under it in the 20 px gap between R3 and `rcs_cond_inv`'s metal (the same two nets
+  either way). Thin metal E over this file's boxes is `tla`'s (its uncertain stretches: AMB-032).
+- **Noted in run 7 and left, sizes of a few pixels on the same nets**: the plate of `rcs_cond_inv`'s load is drawn
+  x 2843-2896 between edge lines at x 2834-2837 and x 2900-2903; the foot of that inverter's gate poly in the gap is
+  drawn to y 4130 and its edge line is at y 4137-4139; the gate arm `P 2932,4462:3030,4481` begins at an edge line at
+  x 2935.
+- **`tla`'s gates in this strip (its east column on R3) are `tla`'s part of R16**: not re-read here. What the audit of
+  run 7 listed on `tla`'s shapes is accounted for (Logic, "Run 7", the audit's groups): nothing to change.
+- The bullets below are the record of runs 3-6. What they list as going on outside the strip is other packages':
+  `tools/openports.py --prefix tl2` finds no open end among this file's ports.
 - **What was left in the gate column** (run 3 traced y 3690-3840 and y 4230-4530, run 4
   y 4005-4145 and the column top at y 4504-4530): the lower-left corner of piece 2's VSS box
   (**done, run 6**: drawn with its notch); `tla`'s tie of `rcs_bc3460`'s load (Ambiguity 15: **done** by `tla`
