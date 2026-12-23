@@ -27,15 +27,17 @@ N M 11630,8870 vcc
 M 11668,9316 x11505 w=18
 C 11655,9315
 C 11519,9315
-P 11518,9330 y8996 w=24
+P 11530,9330 y8996 w=22             # the column is x 11519-11541 between its two pads (review round 1; was x 11506-11530)
+P 11505,8998:11545,9026
+P 11505,9300:11545,9332
 C 11519,9010
-M 11522,9024 y7880 w=21             # runs on north of its contact (11517,8150), over the loads' strips, to a rounded end
+M 11526,9024 y7880 w=21             # runs on north of its contact (11517,8150), over the loads' strips, to a rounded end
                                     # at y 7878 with no contact (run 2, 2026-12-23; was drawn to y 8136)
 # E (rc_ck_m, master clock): mra's poly y 9351-9369 runs on west to x 11552 and turns north;
 # contact (11563,9057); metal north to a contact at (11567,8622) on a poly pad.
-P 11640,9360 x11565 y9044 w=22
-C 11564,9057
-M 11566,9072 y7880 w=25             # runs on north of its contact (11567,8622), over the load gates x 11557-11597, to a
+P 11640,9360 x11573 y9044 w=22       # the column is x 11562-11585 (review round 1; was x 11554-11576)
+C 11567,9057
+M 11570,9072 y7880 w=23             # runs on north of its contact (11567,8622), over the load gates x 11557-11597, to a
                                     # rounded end at y 7878 with no contact (run 2; was drawn to y 8608)
 
 # ====================================================================
@@ -49,7 +51,7 @@ C 11567,8622                        # contact of the master clock metal on its p
 # E's pad; the same poly runs west as the gate (y 8621-8643) of a pull-down 62/22 on the
 # diffusion column under the VSS rail, between the VSS contact (11452,8597) and node e_n.
 P 11500,8601:11597,8646
-P 11405,8621:11505,8643
+P 11410,8621:11505,8643
 D 11430,8560:11492,8706
 C 11452,8597
 # e_n: the column below the gate, a neck down to a buried contact, and a strip east under
@@ -133,7 +135,8 @@ B 11514,8458:11537,8498
 # ---- pb = NOT p. Pull-down under the VSS rail and the open strip beside it (x 11400-11462),
 # gate Gp; load 35/40 in the right column, its gate tied to pb and running on, by the branch
 # y 8412-8445 and the vertical poly, to Gq.
-D 11368,8300:11462,8348
+D 11368,8300:11462,8326             # the land is an L: west of x 11390 it ends at the line y 8327 (review round 1; was one
+D 11392,8322:11462,8348             # rectangle to y 8348, whose south-west corner is field under the metal x 11372-11395)
 C 11437,8325
 D 11392,8343:11462,8380             # west edge line x 11389-11391 (run 2; was 11400)
 D 11392,8376:11500,8407
@@ -170,7 +173,7 @@ C 11385,8092
 P 11105,8098:11370,8118
 P 11107,8098:11130,8212
 P 11107,8190:11218,8212
-P [ 11205,8190 11222,8190 11280,8232 11280,8255 11262,8255 11200,8212 ]
+P [ 11210,8190 11236,8190 11288,8235 11288,8255 11270,8255 11226,8212 11210,8212 ]   # edge lines: x 11238 y 8189/8224, x 11254 y 8201/8240, x 11270 y 8216/8257 (review round 1)
 P 11262,8232:11338,8255
 P [ 11330,8232 11355,8207 11372,8207 11372,8231 11347,8255 11330,8255 ]
 P 11355,8207:11522,8231
@@ -187,7 +190,7 @@ P 11517,8292:11560,8316
 B 11514,8286:11537,8320
 P 11490,8138:11560,8170
 C 11517,8150
-P 11400,8135:11495,8160
+P 11411,8135:11495,8160             # rounded west end, edge line x 11412 (review round 1; was 11400)
 
 # ---- inverter d_n = NOT D (mirror image of e_n, about a horizontal axis)
 # pull-down Gu (gate = D's pad poly) on the column under the VSS rail, between the VSS row
@@ -264,10 +267,10 @@ N P 11100,7926 rc_stepreq_n
 # node p: west in the open to a buried contact with the poly y 7743-7765, which ends on a pad
 # (contact (11287,7752)) under the top of the metal x 11277-11297: that metal runs south to
 # the gate bands Gp/Gt of the clock generator.
-D 11398,7740:11430,7775
-B 11393,7737:11418,7773
+D 11383,7743:11430,7773
+B 11380,7740:11407,7774             # ring x 11378-11409, centre x 11384-11397 (review round 1; was drawn 12 px east)
 P 11268,7735:11305,7772
-P 11290,7743:11414,7765
+P 11290,7743:11403,7765
 C 11287,7752
 # load: strip east from the node to the VCC box, under a poly plate x 11527-11568 that is
 # tied to the node by a buried contact at its lower left corner (on a tab of the node)

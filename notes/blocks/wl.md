@@ -32,8 +32,8 @@ The two clock lines of the 7-bit counter come up out of the bus channel into thi
 
 | Line | mra name | Route from the channel |
 |---|---|---|
-| D, slave clock | `rc_ck_s` | contact (11655,9315), metal west, contact (11519,9315), poly north under the VSS bus, contact (11519,9010), metal x 11512-11533 north to the contact (11517,8150) |
-| E, master clock | `rc_ck_m` | poly y 9351-9369 west to x 11565, north, contact (11564,9057), metal x 11553-11578 north to the contact (11567,8622) |
+| D, slave clock | `rc_ck_s` | contact (11655,9315), metal west, contact (11519,9315), poly column x 11519-11541 north under the VSS bus, contact (11519,9010), metal x 11515-11537 north to the contact (11517,8150) and on to a rounded end at y 7878 (run 2) |
+| E, master clock | `rc_ck_m` | poly y 9351-9369 west to the column x 11562-11585, north, contact (11567,9057), metal x 11558-11582 north to the contact (11567,8622) and on to a rounded end at y 7878 (run 2) |
 
 Extracted logic (names `wl_*`):
 
@@ -178,9 +178,12 @@ Nothing is undrawn in the block and no item is uncertain. Left, none of it a con
 - Sizes not re-read in run 2, because they lie under metal and R16 is about the open: the loads (under the two clock
   metals and the VCC rail) and the east edges of the pull-down columns under the VSS rail (the clean shot's gate band runs
   to x 11473-11480 where I1, I2 and the NOR are drawn to x 11470).
-- Two small offsets seen and left: the top of d_buf's column is the line y 7907 (drawn y 7898), and the diagonals of
-  the three crossing metals are a few px off their metal at (11167,8550), (11198-11217, 9225-9250), (11173,9275) (`bw`
-  run 2 saw the same).
+- Small offsets seen and left: the top of d_buf's column is the line y 7907 (drawn y 7898); Gr's first diagonal is
+  about 6 px north of its band's lower edge at x 11270; the diagonals of the three crossing metals are a few px off their
+  metal at (11167,8550), (11198-11217, 9225-9250), (11173,9275) (`bw` run 2 saw the same).
+- Not checked by the review of run 2 (its own list): the two clock metals' continuity across the edge bars of 14 px or
+  less (line E at y 7992-8005, over a tie box, where chip 1 has a blot; no connection hangs on it: the stretches north
+  of the contacts end free); the cell's metals at the copy in `ur`.
 
 Tools: `tools/wl_open.py` (the chip-2 shots' class of every open pixel against the drawn geometry: R16's audit),
 `tools/wl_edges.py` (the edge lines along a cut, shot by shot), `tools/wl_net.py` (extraction report restricted to a
@@ -299,8 +302,8 @@ with field north of it at x 11400-11428, and the column stays under the rail. Th
 edges (rows y 6776 and y 7657: lines at x 2585 = 11413; `col 2595`; `row 7221`: x 2563 = 11391). Views `v_i1.png`,
 `v_nor.png`, `v_dbufw.png`, `v_en.png`, `v_dn.png`, `v_pb.png`; overlays `o_i12.png`, `o_nor.png`, `o_two.png`, `o_two2.png`.
 
-**The two clock metals run on north of their contacts** (undrawn metal, no connection). Line E's metal (x 11556-11580)
-was drawn from y 9072 to its contact (11567,8622), and line D's (x 11512-11535) from y 9024 to its contact (11517,8150).
+**The two clock metals run on north of their contacts** (undrawn metal, no connection). Line E's metal (x 11558-11582)
+was drawn from y 9072 to its contact (11567,8622), and line D's (x 11515-11537) from y 9024 to its contact (11517,8150).
 Both run on north over the loads to rounded ends at y 7878, in both metal shots (`v_stub.png`, `v_stub2.png`,
 `v_stub3.png`): `tools/t.sh wl tl3_thin.py 11556 11579 7870 8612 --thr 176 --min 8` has only bars of 8-14 px (the edges
 beneath), `11513 11532 7870 8140` bars of 8-13 px. No contact on the added stretches: `tools/t.sh wl tl5_tracks.py v
@@ -326,4 +329,57 @@ of the five rows runs in the open, straight from this block's pad or corner onto
 at the master, with field beyond: the two areas' west end (the clean shot's line at x 11138 = 2310, pink west of it and
 tan east, rows y 8250, 8455, 8520 and y 7079, 7284, 7349), the top of d_buf's column (line y 7907 = 6735, grey-khaki
 field north of it under the rail) and the bottom of e_buf's (line y 8875 = 7706). `v_copy.png`.
+
+## Ambiguities
+
+None open. One reading to know of, as drawn since 2026-11-15 and not changed: **the three node boxes west of the rail**
+(I1's (11375-11402, 7339-7372), I2's (11375-11402, 7440-7474), the step NOR's (11380-11407, 7740-7774)) join the column
+by one dark band of 10-12 px between the box's bright centre and the column's diffusion, where the box's east ring line
+and the column's edge line coincide; no field is seen in it at 1 px (`tools/t.sh wl px.py row 7758 11394 11416 1
+acid1,acid,metal,metal1`: red under 100 on x 11400-11410 in the chip-2 metal shot, one minimum; chip 1's fringed shot red
+over green by 40-50 on x 11405-11409; the control `row 7690`, the same column's edge against field, is one line of 7 px
+at x 11404-11410; `row 7352` and `row 7460` for I1 and I2). By trap 42 that is a join, and each box's poly is the
+gate's only way out (the metal from the NOR's box feeds Gp and Gt). The review of run 2 read I1's and the NOR's at 5x
+and lists the band as the one thing these joins rest on.
+
+## Review
+
+**Round 1: full review of run 2's batch** (2026-12-23; one fresh reviewer on Fable; commit d7d74217; the block's first
+independent review). Pieces: `open` (the two drivers and `rc_step_n` in the open gaps), `cols` (the six widened
+pull-down columns and the two left alone), `metals` (the clock metals north of their contacts, `rc_eq_r7`'s leg, the VCC
+strap), `bus` (the five bus rows' west ends, R74) and `copy` (the copy of `wl_ckgen` in `trace/ur.txt`, R75). Told to
+suspect: whether each widened strip is one diffusion with its column or a separate feature behind the line at x 11433,
+and its corners; a widened rectangle touching a node box; the two output wires called diffusion; a contact or a break on
+the added stretches of the clock metals (candidates (11566,7999), (11566,8017), (11522,7925)); the areas' west ends, Gp's
+flanks and where its channel begins, the Gs diagonal; mC's pad and the rows' contacts. It used `tools/px.py`,
+`tools/textmap.py`, `tools/wl_edges.py`, views at 4-5x in two to four shots (`cache/scratch/wl/review-1/`), the copy with
+every file loaded, and `tools/sameconn.py e324075d`.
+
+Found correct: all six strips are diffusion in one piece with the column (chip-2 shots plain from the edge line to the
+rail's; the clean shot tan from x 11428-11431 with no line at x 11433, where control rows beyond the corners have one);
+the corners; field against the poly west of the rail at the two unwidened gates; both output wires diffusion (chip-2
+blue 82-88, chip-1 green 97-123), open into their boxes and the column; no hole under line E from y 7878 to 8608 or line
+D from 7878 to 8136, the candidates solid in all three stripped shots against the real contacts, the tops rounded with
+no pad; `rc_eq_r7`'s metal and jog, no contact at its five poly crossings, 50 px of open poly between its end and mB's
+metal; the strap; the rows of `open`, field on both flanks of Gp west of x 11390, the areas' west ends at x 11138, the
+free ends at x 11120, 11106, 11120, no hole under any crossing metal; `bus`: four holes on the stated rows, none at the
+crossings, rows straight to x 11780; `copy`: the same edges (x 2584, 2561), field past y 6735 and 7705 and west of x 2307.
+
+Findings, all geometry only, all confirmed and fixed (commit after d7d74217):
+
+| # | Finding | Checked here | Fix |
+|---|---|---|---|
+| 1 | The VSS land north of Gp (`D 11368,8300:11462,8348`): its south-west corner (x 11368-11390, y 8326-8348) is field | `wl_edges.py col 11379 8290 8352`: tan y 8304-8322, line 8327, pink below; `row 8336`: pink x 11369-11383, line 11388, tan from 11392 | the land drawn as an L |
+| 2 | The step NOR's node box drawn 12 px east of its ring (x 11378-11409, centre 11384-11397) | `wl_edges.py row 7755 11360 11435`: lines at x 11382 and 11404-11406 in three shots | box, tab and poly end moved |
+| 3 | Gs's first diagonal drawn 8-16 px south | `wl_edges.py col` at x 11238, 11254, 11270: lines y 8189/8224, 8201/8240, 8216/8257 | polygon redrawn |
+| 4 | The clock metals and their poly columns drawn 4-12 px west: E's metal x 11559-11581, D's 11515-11538; the columns x 11519-11541 and 11562-11585 | `wl_edges.py row` 7900, 8700, 8950 (lines 11515/11537 and 11558/11581), 9195, 9250 (11518/11541, 11561/11585); `f_both.png` | metals to x 11526 and 11570, columns to x 11530 and 11573, D's two pads drawn, E's contact to (11567,9057) |
+| 5 | The two unwidened gates' west ends at x 11412 and 11410, drawn 11400 and 11405 | `wl_edges.py row 8147`, `row 8632` | poly ends moved |
+
+Overlay of the fixes: `g_all.png`. Not checked by the reviewer: under Not done.
+
+Connections before and after the fixes:
+`tools/t.sh wl sameconn.py d7d74217` ends `connections identical`;
+`.venv/bin/python tools/sameconn.py d7d74217` ends `connections identical`.
+
+Round 1 (at d7d74217): no findings that change a connection.
 
