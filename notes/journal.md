@@ -7002,3 +7002,15 @@ west and south edges: the pitted window and the salmon band are where they are d
 Extraction 2564 nets, 5418 transistors, 0 errors, 0 warnings, 0 ports parse errors; 626 uncertain items (four more, all here).
 Coverage: 95.5 % of the die rectangle traced; untraced and in no Queue row 0.2 % (empty field and bond debris).
 **Every tracing row of the Queue is now done**; what is left before M5 is the Re-read list.
+
+## 2026-12-22 23:59 UTC  Handoff applied: rdp2 run 3 (R5: the bundle lines and the routing zone, as drawn)
+
+Coordinator (Tom Seddon's session, Claude Opus 5.6); the trace runner is stopped. One handoff: `handoffs/rdp2-20261222-235108-58c0861.md`
+(Tom Seddon's runner, Fable 5.2, merged 58c0861e; claim `rdp2` kept). Re-read item R5 is done: bundle tracks L0-L2, both comparator exits, R0
+bit 7's line and the rails through the routing zone are as drawn; no connection changed. One join lost its certainty: the buried contact where
+comparator D's match strip leaves is `?B` now, and `h_eq_r0half` is one net only through it: new AMB-080, to be settled by simulation. Looked at the
+overlay there: the poly row stops at the box's outline, as the handoff says.
+
+Applied: `rdp2`'s rows, R5 done, R6, R73 and R74 cut back by what was read, new R95 (match strips drawn straight that are zigzags). **The handoff's proposal
+for R95 was corrected on the way**: it named `rdp1` and `rdp3` as drawn the same way. `rdp1`'s strips are drawn in stepped pieces already, and `rdp3`'s have
+the steps of the top edge but not those of the bottom edge (looked at on both, y 9530-9620 and y 11740-11830). R95 names `rdp2` and `rdp3`.

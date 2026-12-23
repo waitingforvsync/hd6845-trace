@@ -6829,8 +6829,8 @@ gates
   hc2_d        = NOT hc2_m_n
   hc1_d        = NOT hc1_m_n
   hc0_d        = NOT hc0_m_n
-  eof_w13945   = NOT(eof_w13995 | (eof_w14125 & rst_lat) | rst_c)
   eof_w13468   = NOT((cdp4_w10808 & eof_w13647) | eof_w13519 | rst_c)
+  eof_w13945   = NOT(eof_w13995 | (eof_w14125 & rst_lat) | rst_c)
   r5c_b0_x     = NOT((r5_b0_q & sl0) | r5c_b0_nor)
   r5c_b1_x     = NOT((r5_b1_q & sl1) | r5c_b1_nor)
   r5c_b0_nor   = NOR(r5_b0_q, sl0)

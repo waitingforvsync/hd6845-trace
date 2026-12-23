@@ -2068,3 +2068,19 @@ area or lies over its edge. (c) Whether the window and the active area (`?D`, `v
 lane beyond is not drawn. Would settle it: another photograph.
 
 **Settle by: harmless.** The active area is `vss` in every reading and the poly band joins nothing.
+
+## AMB-080: comparator D's exit, the buried contact (14310-14346, 9520-9558) (2026-12-22)
+
+From `rdp2` run 3 (Tom Seddon; AMB-1 in the block's notes since 2026-11-15, drawn firm until now, **drawn `?B`** in `trace/rdp2.txt`). It
+decides whether `h_eq_r0half`'s NOR strip (the horizontal counter against R0 shifted one bit) is on the wire to bundle track L0, and so on
+the latch in `bd1`'s column.
+
+- **A (adopted)**: a buried contact, the poly row y 9523-9541 entering from the west. Poly's colour runs from the row into the box on the rows
+  y 9526-9531 in five shots; the row's edge lines run on as the box's outlines; field north and east of the box, no other poly near; south of
+  its centre the box reads as comparator C's exit box does. Without it the strip has a load and no user, and the latch no driver.
+- **B**: the row ends 4-7 px short of the box. On the rows y 9534-9545 the sliver between the row's end and the box is neutral or green in both
+  chip-1 stripped shots, which comparator C's certain entry does not show; the overlap inside the box is not seen.
+
+Tracer and reviewer both read it at 1 px in five shots; these photographs do not settle it.
+
+**Settle by: simulate.** Without the join the half-line match would never reach its latch, which would show in the vertical sync of an interlaced picture.
