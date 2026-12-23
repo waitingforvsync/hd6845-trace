@@ -114,7 +114,7 @@ P 16044,13245:16069,13292
 
 # --- supply rails (per slice, vertical), drawn from the bottom edge of band B1 (y 12437)
 # down through the routing zone and row AR; they continue upward through the array. VCC rails run on down into the decode array's VCC bus.
-M 14175,12437 y13277 w=60
+M 14175,12437 y13485 w=60            # this one runs on south of row AR into the decode array's VSS bus (decode.txt, from y 13480): run 4
 M 14565,12437 y13277 w=60
 M 14955,12437 y13277 w=60
 M 15345,12437 y13277 w=60
@@ -335,8 +335,10 @@ P 14853,11926:14878,12042            # G1
 P 14901,11945:14925,12104            # G2: upper part of the q poly
 P 14879,12088:14925,12104            # jog
 P 14879,12095:14901,12200            # q poly up from the latch's output buried contact
-# --- metal piece with no contact found (notes): runs y 11738-12200
-M 14673,11738 y12200 w=22
+# --- T2: metal piece with no contact (notes, "Run 4 ... R99"): a rounded north end over field at y 11738, on south
+# through the comparator and through the latch row below it, a square south end over field at y 12430 (692 px;
+# drawn y 11738-12200, the comparator's height, until run 4). The same in all sixteen copies (tools/rdp3_t2.py).
+M 14673,11738 y12430 w=22
 @end
 
 # match pull-down, slices s0, s2..s7
@@ -634,6 +636,10 @@ M 16723,12437 16723,12555 16520,12745 16520,12900 w=56
 N M 16520,12850 vcc
 M 16906,12437 16906,12540 16690,12760 16690,12900 w=56
 N M 16690,12850 vss
+# run 4: these two run straight on south and are dlat's column rails, which dlat.txt draws from y 13060
+# (body x 16492-16536 and x 16666-16709, tools/rdp3_rails.py; no file drew y 12900-13060)
+M 16515,12895 y13065 w=50
+M 16689,12895 y13065 w=50
 
 # --- bus s0: contact, poly east along y 12506 under everything to a contact at x 16058,
 # metal link down, contact, poly east along y 12831, down at x 16798, out of the region.
