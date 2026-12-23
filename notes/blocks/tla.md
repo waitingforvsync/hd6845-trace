@@ -18,8 +18,8 @@ file's own is undrawn (run 14); its only uncertain items are thin E's ten `?M` s
 do not decide.
 
 Open: **Re-read item R16** (every gate in the open re-read in the chip-2 shots), half done. Run 15 re-read group 1,
-the column between R2 and R3 and east of R3 (34 transistors): every connection as drawn, three diffusion outlines
-corrected ("Run 15"). Group 2 (22 transistors: the west column beside R1, the middle cluster's units, `clk_tl`'s
+the column between R2 and R3 and east of R3 (34 transistors): every connection as drawn, sixteen outlines corrected
+(three before the review, thirteen from its geometry-only findings; "Run 15", and "Review", rounds 18 and 19). Group 2 (22 transistors: the west column beside R1, the middle cluster's units, `clk_tl`'s
 driver) is in "Not done", at the end of "Run 15".
 
 ## Earlier runs' status lines (runs 1-14: history, each superseded by its run's section and by Status above)
@@ -1182,6 +1182,59 @@ node N with the node's east edge, and the VSS link's north edge.
 - Findings: none.
 
 Round 17: no findings.
+
+### Rounds 18 and 19 (full review of run 15's group in two halves), 2026-12-23
+
+Two fresh agents on claude-fable-5-2, started together at commit `30bf4aeb`, each with the round-1 brief for one half
+of the group x 2835-3135, y 3000-5340: round 18 the north half (y 3000-4000, 16 transistors; 13 images in
+`cache/scratch/tla/review-18/`), round 19 the south half (y 4000-5340, 18 transistors; 21 images in
+`cache/scratch/tla/review-19/`). Each was given the half's transistors with their nets, the equations, the node
+boxes and the shapes run 15 changed, and was told to suspect: the narrow bands between a gate row and a node box
+(read from the column's side lines, not from colour), the band below `rcs_u3425`'s small box above all; whether each
+arm from the column to R3 is one diffusion ((3020,3500); the speck at (3026,5263)); the gap gate at (2900-2940,
+3617-3638) and the poly column at R3's west edge; the two moved load strips; the 20 px gap between R3 and
+`rcs_cond_inv`'s metal with the stack and the row y 4230-4250; the step gate's rows and output box; the gate row
+y 4535-4558; every gate row's west end; the plates' ends; anything undrawn in the open.
+
+**What they checked and found as drawn** (4x and more, two to four shots, with 1-2 px profiles and text maps): all ten
+loads (orange plates with the strips' lines across, tan under R2's margin up to each plate; round 19 found the moved
+strips' lines at y 4583/4612 and y 4757/4786 in all four shots, each strip tan under R2 and under thin E); all
+fifteen gates on the column, with the column's side lines across every row and through every band, the band
+y 3432-3451 included, against controls of their own where the column is absent (y 3198-3207, 3675-3685, 4676-4684,
+4848-4860, 5282-5290; the field band north of the step gate's box) that have no such lines; no line across any arm
+((3020,3500) one diffusion; the speck at (3026,5263) in chip 2's stripped shot only); the transistor at (2959,3481)
+and the gap gate (no bypass: pink field under R3 at y 3614-3644); in the gap x 3003-3025 the stack's diffusion and
+both gate rows cross, and on the row y 4230-4250 the two polys end at x about 3001 and 3018 with field between; the
+row y 4535-4558 has its channel on the column and does not reach bus line B's pad; the step gate's rows are poly
+across the gap and no poly joins them under E; track A, bus line B and `rcs_cond_inv`'s metal have contacts only at
+their pads; nothing undrawn in the open; the full extraction gives the ten equations.
+
+**Findings: nine, all geometry only, all confirmed here in the photos; eight fixed, one is another file's.**
+
+| Round | Finding | Check here | Fix |
+|---|---|---|---|
+| 18 | the column `D 3030,3402:3063,3482` begins at the node strip's edge y ~3411, not y 3402 (field above, no side lines) | `wl_edges.py col 3040 3380 3425 --half 1`: 148/127/74 and stripped 143/138/87 to y 3408, line y 3412-3414; `row 3400 3010 3090`: one flat stretch | `D 3030,3411:3063,3482` |
+| 18 | the column south of y ~3510 lies about 5 px east of its drawing (east line x 3066-3070, drawn 3063) | run 15's rows 3547, 3638, 3852, 3940: east line x 3068-3069, west line x 3030-3032; `row 3760` and `row 3590`: x 3069 | east edge x 3066 on `D 3030,3478:..,3671`, `D 3030,3818:..,3972` and the three arms on them; the pull-downs on `rcs_x1`, `rcs_a2`, `rcs_e3`, `rcs_e4` are 36 wide (were 33-34) |
+| 18 | the arm `D 3000,3648:3063,3671` abuts the south edge of the `rcs_a2` row | `wl_edges.py col 3020 3600 3680`: the row's south line y 3650, the arm y 3654-3665, line y 3670 | `D 3000,3653:3066,3671` |
+| 18 | the arm `D 2995,3818:3063,3836`: the plain band is y ~3826-3838 | `col 3020 3795 3870` and `col 3045`: lines y 3822-3824 and y 3840-3841 | `D 2995,3824:3066,3838` |
+| 18 | plate 4 (`rcs_b1`'s load) ends at y ~3600, drawn 3597 | run 15's cut `col 2890`: line y 3602 | `P 2845,3528:2895,3600` |
+| 19 | the gate rows y 4535-4558 and y 4626-4646 are drawn 10-14 px short in the west: all six rows of the half end at R3's edge line | `px.py row 4546|4636|4721|4806 2998 3034 2 metal,metal1,acid1b`: orange poly from x 3012 on all four (159-177/106-119/54-67), the rail's line x 3006-3010, pink under the rail | `P 3012,4535:3122,4558`; `P 3048,4762 x3196 y4636 x3012 w=19` |
+| 19 | node N's south edge in the gap is y ~4218; `D 2969,4187:3066,4230` runs 10 px into the field island x 2990-3030 | `wl_edges.py col 3008|3015|3022 4180 4262 --half 1`, four shots: line y 4221-4225; `px.py row 4224 2960 3070 4`: tan to x 2984 and from x 3032, not between; overlay `r15_o_nodeN.png` (4.4x) | `D 2969,4187:3066,4220`; the two columns under the row drawn up to y 4210 to meet it. The pull-down on `rcs_bd3330` is 40 wide (was 41), `rcs_x1`'s 36 (37) |
+| 19 | the step gate's output box is about y 5010-5040; the line y 5044-5048 is the node diffusion's south edge | `px.py col 3056 5004 5058 2 metal,metal1,acid,acid1b`: ring y 5008-5018, centre y 5020-5032, ring y 5034-5038, a lighter sliver y 5040-5042 in the clean shot, line y 5044-5048 | `B 3042,5010:3071,5040` |
+| 19 | `trace/bw.txt:46`, the poly leaving that box east: edge lines y 5011 and y 5035 at x 3078-3088, drawn y 5009-5027 | not this file's; no connection rests on its width | in the handoff, for `bw` |
+
+`tools/t.sh tla sameconn.py 30bf4aeb`: `connections identical` (814 nets, 1545 transistors before and after);
+`.venv/bin/python tools/sameconn.py 30bf4aeb` (every trace file): `connections identical` (2,564 nets, 5,418
+transistors, 0 errors, 0 warnings before and after).
+
+**What they could not check**: the poly inside the dark bands at buried contacts (the foot into load 4's tie box at
+x 2932-2941, load 5's box-to-plate band y 3854-3866, the step gate's load tie: one dark band of 10-12 px, no field
+seen; the ties are runs 6 and 7's readings, not this run's); thin E's `?M` stretches and the standard loads' ties
+under E; the west-side diffusion of the transistor at (2959,3481) by colour in the metal shots (the stripped shot's
+colour and the edge lines support it); the wires beyond x 3135; and everything under metal rests on chip 1's clean
+shot and on edge lines.
+
+Round 19 (rounds 18 and 19, at 30bf4aeb): no findings that change a connection.
 
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
@@ -3452,7 +3505,9 @@ rail gates under R3 where they run out into the open, and the pull-down column x
 **Result. Every connection is as drawn** (`tools/t.sh tla sameconn.py 6e6991cd` and `.venv/bin/python tools/sameconn.py
 6e6991cd`: both `connections identical`; full extraction 2,564 nets, 5,418 transistors, 0 errors, 0 warnings, as
 before). Each of the 34 channels is orange poly over a strip or column whose two edge lines cross it in both chip-2
-shots, with diffusion on both flanks. Three diffusion outlines changed (sizes and nets the same):
+shots, with diffusion on both flanks. Three diffusion outlines changed before the review (sizes and nets the same);
+thirteen more items changed from the review's geometry-only findings, with the same proof against `30bf4aeb`
+("Review", rounds 18 and 19; the table there):
 
 | Where | Drawn before | The photos | Evidence |
 |---|---|---|---|
@@ -3556,8 +3611,10 @@ gate to the inside of its lines (tracing guide, section 3), so 0-5 is a fit.
 
 ### Seen in passing
 
-- The step gate's output box `B 3042,5012:3071,5049`, which `bw` run 2 read at about y 5008-5042: its lines are at
-  y 5014-5016 and y 5047-5049 (`wl_edges.py col 3056 4990 5080` and `col 3048`, four shots). Left as drawn.
+- The step gate's output box `B 3042,5012:3071,5049`, which `bw` run 2 read at about y 5008-5042: this run first
+  took the lines at y 5014-5016 and y 5047-5049 for its ring (`wl_edges.py col 3056 4990 5080` and `col 3048`, four
+  shots) and left it. Review round 19 read it as `bw` did, and a 2 px profile shows why: the ring's south line is
+  y 5036-5038 and the line y 5044-5048 is the node diffusion's south edge. Now `B 3042,5010:3071,5040` ("Review").
 
 ### Ports and ambiguities of run 15
 
