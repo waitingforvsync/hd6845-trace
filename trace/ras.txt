@@ -18,13 +18,13 @@ C 7120,6673
 P 7120,6673 y6065 w=18
 P 7103,6048:7137,6082
 C 7120,6065
-M 7120,6072 y5218 x7250 w=13          # sl0 to the contact box at (7235,5215)
+M 7120,6072 y5220 x7256 w=13          # sl0 to the contact box at (7250,5221)
 P 7147,6569:7181,6603
 C 7164,6586
 P 7164,6586 y6023 w=18
 P 7147,6006:7181,6040
 C 7164,6023
-M 7164,6030 y5390 x7250 w=13          # sl1 to (7235,5390)
+M 7164,6030 y5393 x7256 w=13          # sl1 to (7250,5393)
 P 7191,6524:7225,6558
 C 7208,6541
 P 7208,6541 y6065 w=18
@@ -36,7 +36,7 @@ C 7272,6498
 P 7272,6498 y6023 w=18
 P 7255,6006:7289,6040
 C 7272,6023
-M 7270,6030 y5730 w=13                # sl3 to (7264,5738)
+M 7270,6030 y5734 w=13                # sl3 to (7271,5741)
 P 7320,6609:7354,6643
 C 7337,6626
 P 7337,6626 y6065 w=18
@@ -49,20 +49,21 @@ M 7337,6072 y5905 w=13                # sl4 to (7337,5915)
 P 7155,5158:7395,5185
 P 7155,5325:7400,5350
 P 7155,5500:7390,5527
-?P 7155,5685:7378,5710                # left ends of these two not seen clearly (under sl1's and sl2's metal)
-?P 7155,5860:7380,5885
-P 7161,5140 y5527 w=20                # the band, x 7151-7171
-?P 7161,5527 y5885 w=20               # its lower part: under sl1's metal, placed by the strips' ends
-N P 7161,5250 ras_straight
+P 7155,5685:7378,5710                 # these two join the band in the 26 px gap between sl1's and sl2's metal: poly colour in the gap in
+P 7155,5860:7380,5885                 # both metal shots where the rows between have plain ground (run 2, 2026-12-23; notes)
+P 7170,5140 y5885 w=20                # the band, x 7160-7180 (clean shot); below y 5390 it lies under sl1's metal, cream there without a break
+N P 7170,5250 ras_straight
 # shift (right band): the strips at y 5250, 5425, 5605, 5780
 P 7205,5248:7412,5272
 P 7205,5415:7412,5440
 P 7205,5593:7412,5620
 P 7240,5770:7412,5795
-?P 7410,5250:7426,5270                # the joins to the band are read under the outputs' metal
-?P 7410,5417:7426,5438
-?P 7410,5595:7426,5618
-?P 7410,5772:7426,5793
+# the joins to the band. Beside the strips the band's west edge line lies at x 7414-7418 (7421-7423 in the clean shot) with ground
+# west of it; one 7 px line crosses every shift strip at x 7402-7408 (run 2, 2026-12-23; notes, "Run 2", piece 4)
+P 7410,5250:7426,5270                 # 0>1, under ras_o1's metal: no edge line at the band's west edge in the clean shot or under the metal in either metal shot
+?P 7410,5417:7426,5438                # 1>2 and 2>3 lie at the east edge of the metal x 7402: a line at the band's west edge in several shots, which may be
+?P 7410,5595:7426,5618                # the metal's own edge and margin line; not decided
+P 7410,5772:7426,5793                 # 3>4, in the open: poly runs through in all five shots
 P 7425,5235 y5800 w=15                # the band, x 7418-7432; goes on north-east from its top (not drawn)
 N P 7425,5330 ras_shift
 # the two extra strips of output 0
@@ -89,22 +90,22 @@ D 7232,5669:7372,5726                 # straight 3
 D 7250,5754:7372,5811                 # shift 3>4
 D 7232,5844:7372,5901                 # straight 4
 # --- contact boxes: counter bits (left), outputs (right)
-D 7213,5195:7257,5238
-C 7235,5215
-D 7213,5360:7257,5405
-C 7235,5390
+D 7213,5195:7268,5238
+C 7250,5221
+D 7213,5360:7268,5408
+C 7250,5393
 D 7226,5537:7270,5583
 C 7248,5567
-D 7242,5720:7286,5760
-C 7264,5738
+D 7242,5720:7290,5760
+C 7271,5741
 D 7315,5895:7359,5937
 C 7337,5915
 D 7315,5110:7359,5148                 # output 0, lower box
 C 7337,5130
 D 7315,4886:7359,4935                 # output 0, upper box (above S1)
 C 7337,4908
-D 7303,5282:7347,5315
-C 7325,5300
+D 7303,5282:7355,5322
+C 7337,5306
 D 7313,5450:7357,5490
 C 7335,5475
 D 7310,5630:7354,5675
@@ -125,22 +126,22 @@ N M 7150,5066 ras_o0_alt1
 # (y 4765, 4893, 5133, 5262, 5392; seen to x 7960, not followed further). Metal routes from
 # tools/follow.py, corners checked on 2-3x metal views (mR4.png, nestN.png, pads7.png).
 M 7337,4908 x7381 y5132 w=13          # strap between output 0's two boxes
-M 7337,5132 x7576 y4847 x7712 y4765 x7800 w=13
+M 7337,5132 x7576 y4847 x7706 y4765 x7800 w=13
 P 7778,4748:7812,4782
 C 7795,4765
 P 7795,4765 x7960 w=18
 N M 7500,5132 ras_o0
-M 7325,5305 y5258 x7490 y5202 7516,5178 7622,5178 7622,4893 7752,4893 w=13
+M 7337,5306 y5263 x7490 y5202 7516,5178 7622,5178 7622,4893 7752,4893 w=13
 P 7731,4876:7765,4910
 C 7748,4893
 P 7748,4893 x7960 w=18
-N M 7400,5258 ras_o1
+N M 7400,5263 ras_o1
 M 7335,5480 y5439 x7402 y5305 x7532 y5220 x7662 y5130 x7712 w=13
 P 7691,5116:7725,5150
 C 7708,5133
 P 7708,5133 x7960 w=18
 N M 7450,5305 ras_o2
-M 7332,5652 x7402 y5502 x7448 y5350 x7582 y5262 w=13
+M 7332,5652 x7402 y5502 x7448 y5350 x7576 y5262 w=13
 P 7560,5245:7594,5279
 C 7577,5262
 P 7577,5262 x7960 w=18
@@ -158,24 +159,24 @@ N M 7452,5700 ras_o4
 # to a corner at x 7620, south to the pad (7707,5935). The corner stops 19 px short of ras_o3's
 # pad (7577,5262): two nets (first read as one; both metal shots at 6x, pad3.png, and the
 # follower from the pad's own metal, which stops at the pad).
-?P 7819,4791:7853,4825                # pad seen; what its poly does further east is trace/rax
+P 7818,4792:7851,4823                 # the output pad of rax's inverter 0 (trace/rax.txt draws it too, with its poly east); its contact and metal are here
 C 7836,4808
-M 7840,4806 x7792 y5098 x7751 y5168 x7706 y5264 x7620 y5460 x7532 y5937 x7710 w=13
+M 7840,4811 x7792 y5098 x7751 y5177 x7706 y5264 x7620 y5460 x7532 y5937 x7710 w=13
 P 7690,5918:7724,5952
 C 7707,5935
 P 7707,5935 x8250 w=18
 N M 7620,5350 rax_o0
 # from a pad (7836,4945): staircase south-west to the pad (7660,5890)
-?P 7819,4928:7853,4962
-C 7836,4945
-M 7836,4945 y5134 x7792 y5218 x7751 y5308 x7664 y5503 x7576 y5894 x7664 w=13
+P 7818,4920:7851,4951                 # rax's inverter 1; the contact is on its hole (7835,4938)
+C 7835,4938
+M 7836,4938 y5134 x7792 y5218 x7751 y5308 x7664 y5503 x7576 y5894 x7664 w=13
 P 7643,5873:7677,5907
 C 7660,5890
 P 7660,5890 x8250 w=18
 N M 7576,5700 rax_o1
 # from a pad (7836,5172): staircase south-west to the pad (7705,5848)
-?P 7819,5155:7853,5189
-C 7836,5172
+P 7818,5160:7851,5191                 # rax's inverter 2
+C 7836,5175
 M 7836,5172 y5263 x7792 y5352 x7706 y5549 x7622 y5850 x7708 w=13
 P 7688,5831:7722,5865
 C 7705,5848
@@ -185,9 +186,9 @@ N M 7622,5700 rax_o2
 # along y 5393 (on top of ras_o4's poly), north to the pad (7836,5300)
 P 7643,5783:7677,5817
 C 7660,5800
-M 7662,5800 y5588 x7750 y5393 x7836 y5300 w=12
-?P 7819,5283:7853,5317
-C 7836,5300
+M 7662,5800 y5588 x7750 y5393 x7836 y5307 w=12
+P 7818,5289:7851,5320                 # rax's inverter 3
+C 7836,5307
 P 7660,5800 x8250 w=18
 N M 7662,5700 rax_o3
 # the pad (7705,5758): metal north along x 7705, east along y 5634, north along x 7792, east
@@ -195,8 +196,8 @@ N M 7662,5700 rax_o3
 P 7688,5741:7722,5775
 C 7705,5758
 M 7705,5758 y5634 x7792 y5437 x7836 w=12
-?P 7815,5420:7849,5454
-C 7832,5437
+P 7818,5419:7851,5450                 # rax's inverter 4
+C 7835,5437
 P 7705,5758 x8250 w=18
 N M 7705,5700 rax_o4
 

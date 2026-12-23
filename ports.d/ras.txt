@@ -1,0 +1,36 @@
+# ras: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# the scan line counter's five lines: tap pads under the metals of trace/slbus.txt (loaded by @requires)
+sl0          P  7120,6673          in   tap pad under slbus's metal y 6673; poly north to the pad (7120,6065), metal to the box (7250,5221)
+sl1          P  7164,6586          in   tap pad under slbus's metal y 6586
+sl2          P  7208,6541          in   tap pad under slbus's metal y 6541
+sl3          P  7272,6498          in   tap pad under slbus's metal y 6498
+sl4          P  7337,6626          in   tap pad under slbus's metal y 6626
+# the five outputs: poly east into rax's inverters
+ras_o0       P  7960,4756-4774     out  poly east from the pad (7795,4765) into rax's inverter 0
+ras_o1       P  7960,4884-4902     out  from the pad (7748,4893) into rax's inverter 1
+ras_o2       P  7960,5124-5142     out  from the pad (7708,5133) into rax's inverter 2
+ras_o3       P  7960,5253-5271     out  from the pad (7577,5262) into rax's inverter 3
+ras_o4       P  7960,5383-5401     out  from the pad (7577,5392) into rax's inverter 4
+# the nest: from the output pads of rax's inverters (the pads are rax's; contact and metal here) to cdp2's channel lines
+rax_o0       P  7818-7851,4808     in   output pad of rax's inverter 0, contact (7836,4808)
+rax_o1       P  7818-7851,4938     in   output pad of rax's inverter 1, contact (7835,4938)
+rax_o2       P  7818-7851,5175     in   output pad of rax's inverter 2, contact (7836,5175)
+rax_o3       P  7818-7851,5305     in   output pad of rax's inverter 3, contact (7836,5307)
+rax_o4       P  7818-7851,5435     in   output pad of rax's inverter 4, contact (7835,5437)
+rax_o0       P  8490,5991-6009     out  onto cdp2's channel line y 6000
+rax_o1       P  8490,5947-5965     out  onto cdp2's channel line y 5956
+rax_o2       P  8490,5904-5922     out  onto cdp2's channel line y 5913
+rax_o3       P  8490,5861-5879     out  onto cdp2's channel line y 5870
+rax_o4       P  8490,5817-5835     out  onto cdp2's channel line y 5826
+# output 0's two other sources
+ras_o0_alt2  M  6922-6945,4788     in   the metal's west end on tc2's pad (6928,4786)
+ras_o0_alt1  P  7078,5294-5312     in   the pad (7078,5303) at the metal's end; the row y 5303 west of it is fld's (its second XOR cell's output), drawn here too to x 6640
+# the four gate lines and the two through lines, at the island's south edge (trace/tc1.txt)
+ras_straight M  7222-7240,4440     in   the island's metal x 7222-7240 to the pad (7232,4478)
+ras_o0_sel2  P  7422-7438,4440     in   the island's poly straight down to strip S1
+ras_o0_sel1  P  7465-7481,4440     in   the island's poly to the pad (7467,4782)
+ras_shift    P  7503-7522,4440     in   the island's poly to the pad (7512,4835)
+tc1_i        P  7179-7196,4440     in   through line: from fld's inverter (below) north into the island
+tc1_i        P  6992,5170-5186     in   west end at the buried contact of fld's inverter output
+tc1_g        P  7134-7153,4440     in   through line: from fld's inverter (below) north into the island
+tc1_g        P  6985,4958          in   the pad (6985,4958) at the end of the metal from (7050,4830); fld's output poly arrives there
