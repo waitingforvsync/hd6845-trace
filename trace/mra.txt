@@ -827,7 +827,10 @@ D 12515,10122:12548,10143                 # na inside the box
 
 # --- load 4: VCC box (12433,10305, in mra_col2) -> strip under the gate block -> nb
 D 12470,10303:12556,10330                 # strip
-P 12496,10286:12548,10332                 # gate block (dull 10288-10296, bright 10306-10326 down x 12502). Run 14 (R16): its west
+P 12496,10286:12548,10341                 # gate block (dull 10288-10296, bright 10306-10326 down x 12502). Its south edge is the
+                                          # line y ~10344, 12 px south of the strip's (review round 14: drawn to y 10332 until then;
+                                          # tools/wl_edges.py col 12521 10270 10365: poly y 10335-10339 between the lines y 10331 and
+                                          # y 10344, field from y 10348; at ur's sl0, in the open, lines y 10896 and 10909). Run 14 (R16): its west
                                           # edge is x ~12496, under L1's west edge, not x 12474: the gap between the VCC rail and L1
                                           # (x 12466-12488) holds no poly at any of the 19 rows (chip 2 156-171/126-140/75-87 on the
                                           # strip's rows, blue 75-87; load 3's plate in the same gap 142-169/114-135/48-67), only the

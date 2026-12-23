@@ -110,7 +110,7 @@ changed size** (`tools/t.sh mra sameconn.py 9ce99fdc` and `.venv/bin/python tool
 | 14 | `_q_n` load (load 2), 23/53 | 12326-12379 x 10305-10328 | 0 / 100 / 0 | open: plate 181/130/55 between lines x 12324 and 12383, strip lines y 10302 and 10331; diffusion west and east (163/130/77, 178/136/87) |
 | 15 | `_q_buf` load (load 1), 25/50 | 12350-12400 x 10169-10194 | 1 / 80 / 17 | open: plate 176/132/60 from x 12353 to the rail's edge line x 12409 (drawn to x 12400); strip lines y 10169, 10197 |
 | 16 | `_nx_g` load (load 3), 27/48 | 12481-12529 x 10163-10190 | 30 / 26 / 42 | plate orange in the gap west of L1 from a line x 12473 (172-179/140-150/65-68; drawn from x 12481); strip lines y 10165, 10194 |
-| 17 | `_nx_n` load (load 4), 27/52 | 12496-12548 x 10303-10330 | 47 / 18 / 33 | **plate's west edge moved** from x 12474 to x 12496 (below) |
+| 17 | `_nx_n` load (load 4), 27/52 | 12496-12548 x 10303-10330 | 47 / 18 / 33 | **plate's west edge moved** from x 12474 to x 12496 (below); its south edge from y 10332 to y 10341 (review round 14) |
 | 18 | master's pass gate, gate `rc_ck_m`, 63/21 | 12547-12610 x 10036-10057 | 30 / 23 / 46 | band 161/131/57 in the gap; lines x 12543 and x 12613; plain ground north and south of it (col 12572: lines y 10034 and 10062) |
 | 19 | `_nx_g` pull-down, gate L3, 50/22 | 12578-12600 x 10142-10192 | 65 / 0 / 34 | under L3 and in its margins: lines only (y 10139 and 10194 along; x 12574 and 12598-12603 across) |
 | 20 | `_nx_n` pull-down, gate `_nx`, 30/23 | 12626-12649 x 10319-10349 | 0 / 96 / 3 | open: poly 166/128/61 between lines y 10318 and 10355; diffusion east (175/137/86; stripped 161/145/82; `--cut row 10330 12595 12700`), the west flank under the nb strap's metal |
@@ -140,7 +140,7 @@ x 17032-17060; plate y 17016-17082, strip lines y 17032 and 17061) as drawn; `hc
    acid1b,acid`). **At `ur`'s `sl0`, where no L1 lies over the cell, the plate is in the open**: `tools/wl_edges.py
    row 10882 3640 3760`: the rail, a line x 3658, diffusion 164/125/78 to x 3682, a line x 3687 (x 12494 in the
    master), poly 166/122/57 to a line x 3747 (overlay `r16_load4_sl0.png`). `ur`'s eight other copies read as `mra`'s
-   rows. W/L 27/52 (was 27/73).
+   rows. W/L 27/52 (was 27/73). The plate's south edge is y ~10344, not y 10332 (review round 14): drawn to y 10341.
 2. **The carry-out load's plate runs 7 px further east.** Drawn `P 11820,10333:11862,10378`; now to x 11869. East
    of the VSS rail's metal (edge line x 11857) the plate is orange to a line x 11873 at all 19 rows and at `ur`'s
    nine (x 11863-11869, y 10350-10368: chip 2 144-173/108-126/47-59, chip 1 119-152/71-99/38-55); `tools/wl_edges.py
@@ -2522,6 +2522,41 @@ r10's poly), `rings` (six contacts; the salmon patch).
   pad); the stretches of line A and line B over the tie boxes beyond the clean shot's "no hole".
 
 Round 13: no findings that change a connection.
+
+**Round 14, full review of run 14's piece, the R16 re-read** (2026-12-23 13:20-13:37 +0000; one fresh reviewer agent on
+Fable 5.2; trace at commit 25524dfe; 22 images and five scratch scripts of its own in `cache/scratch/mra/review-14/`).
+
+- **Told to suspect**: load 4's plate (whether the gap west of L1 holds diffusion or field, or a poly in some rows;
+  the plate's west edge under L1; its east edge); the carry-out load's east edge (the plate's own line or the VCC
+  rail's; the plate or another poly); every gate with an end or flank in a 25-35 px gap, read from numbers only
+  (channels 16-19, 23-26); channel 26's poly, which the tool's rule calls field; the L gate's corner; the patch west
+  of the chain pull-down's diagonal; the plates of loads 1 and 3; rows other than the master.
+- **Checked and found as drawn** (4x and more in two to four shots, `px.py`, its own scans of all 28 copies in both
+  metal shots, three mosaics, both `sameconn.py` runs): the gap (12471-12485, 10309-10323) has no poly in any of the
+  28 copies (blue 73-85; load 3's plate in the same gap 45-58), the strip is redder than the field north of it in both
+  metal shots between lines y ~10300 and ~10332 and tan under the rail's margin in the clean shot, the plate's
+  outline is at x 12496 in all 19 rows (line x 3687 at `sl0`), its east edge x ~12548-12550; poly at x 11863-11869 in
+  all 28 copies with field at y 10310-10322 between it and the n2 trunk, the plate's own line x 11873, a plain
+  sliver x 11876-11880, then the VCC metal's edge; the L gate (no line at y 10225 across the strip: the corner is
+  channel of the same transistor), the reset's transistor and the patch (field); the four loads outside the rows;
+  channels 15, 16, 18-21, 25, 26 with both flanks, and no poly under the VCC rail at loads 1 and 3; no gate-sized
+  difference between any row and the 19-row median, and only edge slivers of 2-6 px for undrawn poly, drawn poly on
+  ground and diffusion against field; the band (12224-12262, 9954-9964) east of the chain diffusion's end is field.
+- **Findings**: none that changes a connection. One, checked by the tracer:
+  1. **Load 4's plate was drawn about 10 px short on the south** (`P 12496,10286:12548,10332`, 2 px south of the
+     strip). Confirmed: `tools/wl_edges.py col 12521 10270 10365` has poly at y 10335-10339 (132/111/54; chip 1
+     105/61/22) between the strip's line y 10331 and a line y 10344, field from y 10348; at `ur`'s `sl0`, in the open,
+     `tools/wl_edges.py col 3715 10836 10931` has the lines y 10896 and 10909 (10330 and 10343 in the master) with
+     poly between. Fixed: the plate runs to y 10341. Geometry only: poly over field, the channel is the strip's
+     width as before (27/52).
+- **The proof for the geometry fix**: `tools/t.sh mra sameconn.py 25524dfe`: `connections identical`;
+  `.venv/bin/python tools/sameconn.py 25524dfe`: `connections identical` (2564 nets, 5418 transistors, 0 errors, 0
+  warnings before and after). The same two against the run's start, 9ce99fdc: `connections identical`.
+- **Not checked by it**: the channels wholly under metal (1, 2, 3, 5, 7, 22, 27) singly; each of the 28 copies by
+  overlay (numbers and three mosaics instead); it did not run `tools/mra_r16.py`, `tools/wl_open.py`,
+  `tools/amr_r16.py --gaps` or `tools/unsure.py`; load 2's `?B`.
+
+Round 14 (at 25524dfe): no findings that change a connection.
 
 ## Not done
 
