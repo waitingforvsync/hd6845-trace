@@ -340,14 +340,16 @@ N M 5756,9125 clk_w
 D 5608,8904:5640,8930
 # (eof run 79: the metal contact `C 5622,8910 s=16x14` drawn here is taken out: see the west thin metal above. Drain A leaves by the row y 8898-8915 alone)
 D 5630,8913:5762,8929
-D 5650,8913:5708,8970                       # the band, the channel under row 1, into node B
+D 5640,8913:5708,8970                       # the band, the channel under row 1, into node B (run 14: from x 5640, drawn 5650: no line crosses row 1 in the gap x 5642-5659, diffusion against both its edges at x 5650; wl_edges.py row 8948, col 5650)
 D 5752,8911:5776,8936
 P 5540,8939:5722,8958                       # row 1: lc1_w7170's row (drawn to x 5545 with its pad) on east; rounded end at x 5722
 # upper load: a tail south to a ringed box where the plate's foot lies on it (the tie: uncertain, as in every such
 # load); strip east under the plate's bar and the plate to latch C's cell's VCC box
 D 5762,8930:5776,8972
 D 5770,8911:5848,8940
-P 5776,8909:5800,8942
+# (run 14, R16: `P 5776,8909:5800,8942`, "the plate's bar" on the strip west of the plate, is taken out: the strip is bare there. Chip 2's metal shot on y 8925: plain 162/127/83
+# (blue 83) from x 5771 to a line at x 5795, the plate's orange (163/123/58) from there to x 5838; down x 5787 the strip is plain between its edge lines y 8904 and 8943 and the
+# foot's poly begins at y 8953 (tools/wl_edges.py row 8925 5760 5850, col 5787 8880 8985, four shots). The load's channel is the plate alone: L 39, not 61)
 P 5798,8887:5837,8972
 P 5780,8945:5800,8972
 # The tie: firm since run 11 (2026-12-12; was ?P / ?B on the same rectangles). The tail (cream under the thin metal clk_w, x 5760-5772) ends in a closed box
@@ -359,7 +361,8 @@ P 5780,8945:5800,8972
 P 5757,8945:5782,8972
 B 5755,8943:5779,8974
 # -- node B (VSS): east edge x 5710 above y 9005, the full column below
-D 5640,8962:5712,9010
+D 5640,8962:5712,8982                       # run 14: west of the rail node B is only this strip below row 1 ...
+D 5663,8962:5712,9010                       # ... and the box under the rail: a notch of field at (5641-5661, 8984-9005) between them and the column (heavy lines y 8983, y 9006 and x 5663; chip 2's stripped shot 144/145/82 in it; wl_edges.py col 5650, row 8994)
 D 5620,9005:5756,9027
 C 5682,8990 s=24x44
 M 5688,8560 y9256 w=46                      # the VSS rail on south from latch B (x 5665-5711 here)
@@ -488,8 +491,11 @@ D 4803,8062:4866,8130                       # load channel and drain strip (edge
 D 4850,8102:5030,8128                       # drain east under rail 2 to the output box
 P 4808,8045:4848,8160                       # load gate
 P 4808,8132:4905,8160                       # foot
-P 4880,8115:4905,8160                       # up into the tie box
-B 4878,8113:4907,8130
+# Run 14 (2026-12-23; R16): the tie box lies 8-12 px south of where it was drawn (B 4878,8113:4907,8130, P from y 8115): its ring is x 4882 / 4908, y 8119 / 8142
+# (tools/wl_edges.py col 4893 8095 8165 and row 8131 4860 4925, both chip-2 shots), interior x 4886-4903, y 8123-8137; the band runs along its north side (y 8104-8119).
+P 4880,8120:4905,8160                       # up into the tie box
+D 4882,8118:4906,8141                       # the band's tab south into the box
+B 4878,8116:4910,8145
 D 4942,8030:4985,8128                       # under rail 2: VSS box, channel, drain
 D 4910,8056:5041,8128                       # the same diffusion is wider than the rail: x 4910-5041 on both sides of the gate row (review round 10)
 C 4955,8045 s=30x34                         # VSS (under lc1's piece of the rail)
