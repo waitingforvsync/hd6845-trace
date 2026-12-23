@@ -1,0 +1,28 @@
+# wl: the row counter's clock generator, its step NOR, two inverters and the bands over the counters' top.
+# One line per place a wire leaves the package (written at run 2, 2026-12-23, from the notes' table).
+# NAME          LAYER  X,Y                DIR  note
+rst_cnt         P      11040,7200-7222    in   band H4's west end: busl's column x 11050 (the reset copy, eof run 81)
+rst_cnt         P      11700,7200-7222    out  band H4 on east: mra's row to its reset line x 12902
+rst_cnt         M      11379-11401,6930   out  the metal north from the pad (11392,7210), to the RA latches' force line
+rst_rc          P      11700,7158-7178    in   band H3, from mrach's channel; its west pad (11240,7168) feeds gate a of the step NOR
+rc_eq_r7        P      11968-11990,6930   in   band H1's east end: the poly north of the pad (11978,7000); eof's piece h1e, from R7's comparator
+rc_eq_r7        P      11040,7960-7982    out  band H1's line, by the metal x 11104-11122, west into bw's channel (to tl5's latch a)
+wl_h0           P      11345-11362,6942   in   top of band H0's column: the hook into the box of eof's inverter (wl_h0 = NOT tc2_sr_q)
+wl_h0           P      12360,6943-6962    out  band H0's east end: on to the two-inverter unit at the head of the mid-right array (eof run 76)
+rc0_q_buf       M      12276-12294,7270   in   band H2 east's pad (12285,7124) on mra's line x 12285 (driven by the arm at row r10)
+rc0_q_buf_n     M      11080-11100,6930   out  inverter I1's output: band H2 west, the metal north (fld's metal from the pad (11085,6800))
+rc0             P      11040,7486-7508    in   inverter I2's input, from fld's pad (11025,7495)
+rc0_n           P      11040,7441-7462    out  inverter I2's output, to fld's pad (11025,7432)
+r4_b0_q         P      11040,7830-7850    out  the row of metal mD, west into bw's channel
+r4_b0_q         P      11640,9231         in   metal mD's contact (11655,9228) on bus line B (mra's poly from x 11640)
+r7_b0_q         P      11040,7872-7893    out  the row of metal mC, west into bw's channel
+r7_b0_q         P      11640,9275         in   metal mC's pad and contact (11608,9272) on bus line C
+rc_stepreq_n    P      11040,7915-7937    in   gate b of the step NOR, from bw's channel (tla's three-input NOR)
+h_eq_r2         P      11040,8005-8025    out  the row of metal mB, west into bw's channel
+h_eq_r2         P      11640,9405         in   metal mB's contact (11655,9402) on bus line G
+rc_ck_s         P      11640,9319         out  line D's metal, contact (11655,9315), onto bus line D: the row counter's slave clock
+rc_ck_m         P      11640,9351-9369    out  line E's poly onto bus line E: the row counter's master clock
+vss             M      11434-11478,6930   -    the rail runs on north (eof, amr)
+vss             M      11832,9100-9150    -    the rail's foot turns east into mra's rail x 11800-11850
+vcc             M      11605-11655,6930   -    the rail runs on north (eof, amr)
+vcc             M      11695,6973-7025    -    the rail's strap east onto mra's chain-column VCC rail (drawn there from x 11690)

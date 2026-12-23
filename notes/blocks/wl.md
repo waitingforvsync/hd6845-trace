@@ -1,18 +1,19 @@
 # wl: logic west of the 4-bit counter (x 11080-11700, y 6950-9450)
 
-Serial work, started 2026-11-15. Trace: `trace/wl.txt`. Views: `cache/scratch/wl/`.
+Serial work, started 2026-11-15; run 2 (re-read item R16, and the block's first independent review), 2026-12-23.
+Trace: `trace/wl.txt`. Ports: `ports.d/wl.txt`. Views: `cache/scratch/wl/`.
 
 ## Status
 
-All the logic of the block is traced and extracted (23 transistors, no errors): **the clock
-generator of the character-row counter** (y 7890-8900), the NOR that makes its step pulse
-`p` (y 7650-7860) and two plain inverters (y 7265-7550). The rest of the block is wiring,
-also drawn: four horizontal poly bands across its top that run on east over the counters,
-three vertical metals that cross it from poly lines in the west to the bus channel below,
-and five poly lines that arrive from the bus field in the west.
+Traced and extracted, 23 transistors, no `?` item, every equation firm: **the clock generator of the character-row
+counter** (y 7890-8900; the cell `wl_ckgen`, placed a second time in `trace/ur.txt`), the NOR that makes its step pulse
+`rc_step` (y 7650-7860), two inverters (y 7265-7550: `rc0_q_buf_n`, `rc0_n`), six poly bands across the top (H0-H4), three
+metals that cross the block (`r4_b0_q`, `r7_b0_q`, `h_eq_r2`) and the rails. Every port meets a drawn net
+(`tools/openports.py --prefix wl`: 21 joined, 0 open ends).
 
-Not done: where those five poly lines and the bands' west and north ends come from. That
-is the bus field x 10850-11080 and the logic north of y 6930 (`amr`), the next pieces.
+Run 2 (2026-12-23) re-read every gate and diffusion that lies in the open in the two chip-2 shots (R16): the connections
+are as drawn; six pull-down columns were drawn too narrow (they run 20-26 px west of the VSS rail in the open), the two
+clock metals were drawn only as far as their contacts, and one thin metal lay 12 px off. All geometry. Section "Run 2".
 
 ## What is west of the counters
 
@@ -37,12 +38,16 @@ The two clock lines of the 7-bit counter come up out of the bus channel into thi
 Extracted logic (names `wl_*`):
 
 ```
-pb     = NOT p                     pull-down 62/22, load 35/40
+pb     = NOT p                     pull-down 70/22, load 35/40
 D      = NOR(e_buf, p)             pull-downs 374/25 and 322/25, depletion load 100/40
 E      = NOR(pb, d_buf)            pull-downs 340/20 and 382/23, depletion load 99/40
-e_n    = NOT E      (62/22, load 25/87)        e_buf = NOT e_n   (64/27, load 41/35)
-d_n    = NOT D      (65/23, load 28/92)        d_buf = NOT d_n   (64/21, load 40/35)
+e_n    = NOT E      (62/22, load 25/87)        e_buf = NOT e_n   (78/27, load 41/35)
+d_n    = NOT D      (65/23, load 28/92)        d_buf = NOT d_n   (78/21, load 40/35)
 ```
+
+The names in the trace: `p` is `rc_step`, `pb` `rc_step_n`, D `rc_ck_s`, E `rc_ck_m`, `e_n` `rc_ck_m_n`, `e_buf`
+`rc_ck_m_dly`, `d_n` `rc_ck_s_n`, `d_buf` `rc_ck_s_dly`. Widths of `pb`, `e_buf` and `d_buf` as re-read in run 2
+(2026-12-23; they were 62, 64 and 64).
 
 So with `p` low, D (slave clock) is high and E (master clock) low; a high `p` pulls D low
 at once, and E rises only after `d_buf` has fallen; when `p` falls, E falls (through `pb`)
@@ -58,7 +63,7 @@ of `p`.
 from a contact (11287,7752) on the output of a NOR at y 7650-7860:
 
 ```
-p = NOR(a, b)              pull-downs 44/22 each, load 31/40
+p = NOR(a, b)              pull-downs 63/22 each (run 2; 44 before), load 31/40
 a = rst_rc                band H3 (y 7158-7178) -> contact (11240,7168) -> metal x 11232-11252
 b = rc_stepreq_n                   poly line y 7915-7937 from the bus field -> contact (11243,7925) -> metal
 ```
@@ -74,8 +79,8 @@ row counter steps on a low pulse of `b`.
 ## The two inverters
 
 ```
-la_n     = NOT rc0_q_buf      (42/22, load 30/38)   y 7265-7380
-i2_out   = NOT i2_in       (42/22, load 30/38)   y 7440-7550, mirror image
+rc0_q_buf_n = NOT rc0_q_buf   (63/22, load 30/38)   y 7265-7380      (I1)
+rc0_n       = NOT rc0         (63/22, load 30/38)   y 7440-7550, mirror image   (I2; widths as re-read in run 2, 42 before)
 ```
 
 - `rc0_q_buf` is the metal x 12276-12294 in the counter array. mra drew it as one line through
@@ -85,9 +90,8 @@ i2_out   = NOT i2_in       (42/22, load 30/38)   y 7440-7550, mirror image
   has no contact either. The top piece (rows r0-r10: the 4-bit and the row counter) has a
   top contact (12285,7124) on band H2's east piece, which runs west to a pad with the
   contact (11350,7122); a metal x 11315-11338 hangs from the pad and ends on the gate of
-  this inverter. **Nothing has been found that drives this net**: a contact on the piece
-  inside the rows has been missed (re-read item R8 in `notes/work-packages.md`). Until
-  then the inverter's input is unknown. The inverter's output goes by a
+  this inverter. Its driver is the arm at the top of row r10 (`mra` run 9, R8; corrected 2026-12-23: this
+  paragraph said nothing had been found that drives the net). The inverter's output goes by a
   buried contact, a poly, the metal x 11277-11297 and band H2's west piece to a contact
   (11092,7122) and leaves north on the metal x 11080-11100.
 - I2 (input `rc0`, the row counter's bit 0, traced 2026-11-16 in `trace/fld.txt`; output
@@ -101,12 +105,12 @@ Horizontal poly bands at the top (all go on east over the top of the mid-right a
 
 | Band | y | West end | East | Net |
 |---|---|---|---|---|
-| H0 | 7030-7048 | turns north in poly at x 11345-11362, leaves at y 6930 | under the rails to x 12060, north, then east along y 6943-6962 (into `amr`) | `wl_h0` |
+| H0 | 7030-7048 | turns north in poly at x 11345-11362 to y 6942 and hooks east into the box of `eof`'s inverter, its driver (`eof` run 104; it read "leaves at y 6930") | under the rails to x 12060, north, then east along y 6943-6962 to x 12360 and on to `eof`'s two-inverter unit (not into `amr`) | `wl_h0` |
 | H1 | 7068-7088 | pad, contact (11155,7078): metal down, jogging west at y 7273, to a contact (11107,7972) on a poly line from the west (y 7960-7982) | pad, contact (11978,7083), metal strap north to a contact (11978,7000) on a poly going north | `rc_eq_r7` |
 | H2 west | 7112-7132 | pad, contact (11092,7122), metal x 11080-11100 north | pad, contact (11285,7122): metal down to I1's output | `rc0_q_buf_n` |
 | H2 east | 7112-7132 | pad, contact (11350,7122): metal down to I1's gate | pad, contact (12285,7124): the line x 12285 down the array | `rc0_q_buf` |
 | H3 | 7158-7178 | pad, contact (11240,7168): metal down to gate a | into the wiring channel (mrach) | `rst_rc` |
-| H4 | 7200-7222 | runs on west into the bus field | feed of mra's line x 12902 (`rst_cnt`); on the way a pad with a contact (11392,7210) under a metal that leaves north (x 11380-11400) | `rst_cnt` |
+| H4 | 7200-7222 | an L corner at (11040,7211) onto `busl`'s poly column x 11050, north to channel 2 (corrected 2026-12-23, R15: it read "runs on west into the bus field") | feed of mra's line x 12902 (`rst_cnt`); on the way a pad with a contact (11392,7210) under a metal that leaves north (x 11380-11400) | `rst_cnt` |
 
 Vertical metals over the clock drivers (no contact to them). Each steps one pitch east by a
 diagonal at y 8500-8600:
@@ -114,11 +118,11 @@ diagonal at y 8500-8600:
 | Metal (top / bottom x) | Top end | Bottom end | Net |
 |---|---|---|---|
 | 11189-11209 / 11235-11255 | contact (11197,7842), poly line y 7830-7850 from the west | bus line B, contact (11655,9228): on east through the channel into rdp2 at (13425,9447) | `r4_b0_q` |
-| 11147-11167 / 11190-11210 | contact (11155,7882), poly line y 7872-7893 | bus line C, contact (11608,9272): **`ck_a`** from the counters' own `ck_a` line | `ck_a` |
+| 11147-11167 / 11190-11210 | contact (11155,7882), poly line y 7872-7893 | bus line C, contact (11608,9272): **R7's bit 0** (`mra` run 12; read as the counters' clock line until 2026-12-12) | `r7_b0_q` |
 | 11101-11121 / 11145-11165 | contact (11106,8060), poly up to the line y 8005-8025 | bus line G, contact (11655,9402): the **R2 match** line from the right datapath | `h_eq_r2` |
 
-So `ck_a` and the R2 match (horizontal sync position) are taken west into the bus field
-here, and a signal on bus line B passes between the bus field and the upper right datapath.
+So bits 0 of R4 and R7 and the R2 match (horizontal sync position) are taken west into the bus field
+here (corrected 2026-12-23 from the coordinator's entries below: this sentence named the counters' clock line and "a signal on bus line B").
 
 ### How it is built (for reading the rest of the block)
 
@@ -135,34 +139,52 @@ here, and a signal on bus line B passes between the bus field and the upper righ
   the diffusion is open and looks pink (boxes with a heavy outline) or greenish in the
   clean shot; under the metals it is tan. The dark lines between are the margins of the
   metal (tracing guide, trap 2), not layout. Open diffusion was told from open field by the
-  chip-2 shots: `tools/classmap.py --open`.
+  chip-2 shots: `tools/classmap.py --open`. (Re-read 2026-12-23 without that tool, R16: section "Run 2".
+  The pull-down columns are not only under the rail: they run 20-26 px west of it in the open.)
 
 ## Ports
 
+The same ports, one per line, are `ports.d/wl.txt` (written at run 2). All meet a drawn net of another package.
+
 | Name | Layer | Where | Dir | What |
 |---|---|---|---|---|
-| `rc_ck_s` | M | (11655,9315) | out | slave clock of the row counter |
-| `rc_ck_m` | P | (11640,9360) | out | master clock of the row counter |
-| `rc_stepreq_n` | P | (11040,7926) | in | from the bus field: NOT (row counter step), while `a` is low |
-| `rc0`, `rc0_n` | P | (11040,7497), (11040,7451) | in, out | inverter I2 |
-| `rc0_q_buf_n` | M | (11090,6930) | out | NOT `rc0_q_buf`, leaves north |
-| `rst_cnt` | P / M | (11040,7211); (11390,6930) | ? | band H4: from the bus field, and a branch north |
-| `wl_h0` | P | (11353,6930); (12360,6952) | ? | band H0 |
-| `rc_eq_r7` | P | (11040,7971); (11979,6930) | ? | band H1 and the poly line y 7960-7982 |
-| `r4_b0_q` | P | (11040,7840) | ? | bus line B's line into the bus field |
-| `ck_a` | P | (11040,7882) | out | `ck_a` into the bus field |
-| `h_eq_r2` | P | (11040,8015) | out | R2 match into the bus field |
-| vss | M | y 9100-9150 at x 11832; x 11434-11478 at y 6930 | - | joins mra's rail; continues north |
-| vcc | M | x 11605-11655 at y 6930, continues north | - | |
+| `rst_cnt` | P | (11040, 7200-7222) | in | band H4's west end: `busl`'s column x 11050 (the reset copy, `eof` run 81) |
+| `rst_cnt` | P | (11700, 7200-7222) | out | band H4 on east: `mra`'s row to its reset line x 12902 |
+| `rst_cnt` | M | (11379-11401, 6930) | out | the metal north from the pad (11392,7210), to the RA latches' force line |
+| `rst_rc` | P | (11700, 7158-7178) | in | band H3 from `mrach`'s channel; its west pad feeds gate a of the step NOR |
+| `rc_eq_r7` | P | (11968-11990, 6930) | in | band H1's east end: the poly north of the pad (11978,7000), from R7's comparator (`eof`, piece `h1e`) |
+| `rc_eq_r7` | P | (11040, 7960-7982) | out | band H1's line, by the metal x 11104-11122, west into `bw`'s channel (to `tl5`'s latch a) |
+| `wl_h0` | P | (11345-11362, 6942) | in | top of band H0's column: the hook into `eof`'s inverter (`wl_h0` = NOT `tc2_sr_q`) |
+| `wl_h0` | P | (12360, 6943-6962) | out | band H0's east end, on to the two-inverter unit at the head of the mid-right array |
+| `rc0_q_buf` | M | (12276-12294, 7270) | in | band H2 east's pad (12285,7124) on `mra`'s line x 12285 |
+| `rc0_q_buf_n` | M | (11080-11100, 6930) | out | inverter I1's output, north (`fld`'s metal) |
+| `rc0`, `rc0_n` | P | (11040, 7486-7508), (11040, 7441-7462) | in, out | inverter I2, from and to `fld`'s pads |
+| `r4_b0_q` | P | (11040, 7830-7850); (11640,9231) | out; in | metal mD: bus line B to the row into `bw`'s channel |
+| `r7_b0_q` | P | (11040, 7872-7893); (11640,9275) | out; in | metal mC: bus line C to the row into `bw`'s channel |
+| `h_eq_r2` | P | (11040, 8005-8025); (11640,9405) | out; in | metal mB: bus line G to the row into `bw`'s channel |
+| `rc_stepreq_n` | P | (11040, 7915-7937) | in | gate b of the step NOR, from `bw`'s channel (`tla`'s three-input NOR) |
+| `rc_ck_s` | P | (11640,9319) | out | line D's contact (11655,9315) on bus line D: the row counter's slave clock |
+| `rc_ck_m` | P | (11640, 9351-9369) | out | line E's poly onto bus line E: the row counter's master clock |
+| vss | M | (11434-11478, 6930); (11832, 9100-9150) | - | the rail runs on north; its foot joins `mra`'s rail x 11800-11850 |
+| vcc | M | (11605-11655, 6930); (11695, 6973-7025) | - | the rail runs on north; its strap east joins `mra`'s chain-column VCC rail |
 
 ## Not done
 
-- Sources and sinks of everything in the Ports table that ends at x 11040 or y 6930.
-- The bottom end of `rc0_q_buf` (y 16942).
-- The leftmost vertical metals (x 11010-11080) are bus-field lines and are not drawn.
+Nothing is undrawn in the block and no item is uncertain. Left, none of it a connection in doubt:
 
-Tools: `tools/wl_net.py` (extraction report restricted to a box), `tools/wl_px.py` (patch
-colours in three shots), `tools/classmap.py --open`.
+- **The copy of `wl_ckgen` in the left array** (`trace/ur.txt`, `@inst wl_ckgen -8828,-1171`) sits about 5 px east of
+  its photo at the d_buf wire (`tools/wl_open.py 2230 6680 2830 7750`: slivers at x 2541-2549, y 6747-6837 and
+  y 7576-7698): the offset is `ur`'s to set (R34's kind).
+- Sizes not re-read in run 2, because they lie under metal and R16 is about the open: the loads (under the two clock
+  metals and the VCC rail) and the east edges of the pull-down columns under the VSS rail (the clean shot's gate band runs
+  to x 11473-11480 where I1, I2 and the NOR are drawn to x 11470).
+- Two small offsets seen and left: the top of d_buf's column is the line y 7907 (drawn y 7898), and the diagonals of
+  the three crossing metals are a few px off their metal at (11167,8550), (11198-11217, 9225-9250), (11173,9275) (`bw`
+  run 2 saw the same).
+
+Tools: `tools/wl_open.py` (the chip-2 shots' class of every open pixel against the drawn geometry: R16's audit),
+`tools/wl_edges.py` (the edge lines along a cut, shot by shot), `tools/wl_net.py` (extraction report restricted to a
+box), `tools/wl_px.py` (patch colours in three shots).
 
 ## The generator is a cell (2026-11-16)
 
@@ -238,3 +260,70 @@ cell for each copy. The extraction of this block is unchanged.
 - Geometry, not changed (`bw` run 2; same ends, no connection in doubt): `rc_eq_r7`'s metal from the pad (11155,7078) to `C 11107,7972` is x 11108-11117 between y 7285 and
   y 7960, drawn x 11090-11110; the five row ends at x 11040 are 2-6 px north of the rows (centres y 7844, 7888, 7931, 7975, 8017); staircase diagonals a few px off their
   metal at (11167,8550), (11198-11217, 9225-9250), (11173,9275).
+
+## Run 2 (2026-12-23): the open areas re-read in the chip-2 shots (R16), and what that found
+
+The block had been read on 2026-11-15 with `tools/classmap.py --open` deciding diffusion against field between the
+metals. Run 2 made the same decision from the two chip-2 shots directly and compared it with the drawn geometry.
+
+**Method.** `tools/wl_open.py X0 Y0 X1 Y1 [--cal] [--map 4]` classes every pixel that has no metal within 9 px, from
+the chip-2 metal shot and the chip-2 stripped shot: poly is orange (metal-shot blue under 73), diffusion has red over
+green by 34-44 in the metal shot and 7-37 in the stripped shot (their sum s 42 or more), field 22-28 and about 0 (s 34 or
+less). Calibrated on the column x 11245 (`tools/t.sh wl px.py col 11245 8150 8625 3 metal,acid,acid1b`) and by `--cal`
+(drawn diffusion s median 54, drawn poly 78, undrawn ground 25). It lists the groups where the photos and the trace
+differ and prints the class map. `tools/t.sh wl wl_edges.py row|col ...` prints the edge lines along a cut in each shot.
+
+**The two drivers and `rc_step_n` (y 8150-8620): as drawn.** `tools/wl_open.py 11090 8150 11500 8620 --map 4`: in the
+open gaps x 11222-11266, 11310-11314, 11358-11362 and 11406-11426 the rows are, north to south: D driver VSS (y 8182-8204),
+Gs (its diagonal at y 8198-8262), node D (8226-8270), Gt (8282-8298), VSS (8310-8318); field (8330-8342); Gp (8358-8370),
+which lies over field west of x 11392 (field on both flanks) and is a channel in the strip x 11392-11437 (diffusion on
+both flanks); field (8386-8418); E driver VSS (8438-8470), Gq (8482-8498), node E (8514-8538), Gr, VSS (8558-8602). The
+groups the tool lists there are slivers 2-9 px wide along edge lines (the 4 px beside a line class as field or poly).
+
+**Six pull-down columns are wider than drawn** (geometry; the transistors and their nets are the same). The columns
+"under the VSS rail" run west of the rail (its edge line x 11433-11435) in the open, and the gate rows cross them there:
+
+| Pull-down | Gate row | West edge of the column, chip 2 / chip 1 metal shot | Drawn before | W before, now |
+|---|---|---|---|---|
+| I1 (`rc0_q_buf_n`) | y 7308-7330 | 11408 / 11407 (`wl_edges.py row 7319 11380 11505`); corner y 7292 | 11428 | 42, 63 |
+| I2 (`rc0_n`) | y 7486-7508 | 11407 / 11408; corner y 7529 | 11428 | 42, 63 |
+| step NOR, gates a and b | y 7700-7722, 7790-7812 | 11408 / 11408 on both rows; corners y 7679 and y 7837 | 11426 | 44, 63 |
+| `rc_ck_s_dly` (d_buf) | y 7937-7958 | 11414 / 11414; from the line y 7908 to y 8018 | 11428 | 64, 78 |
+| `rc_ck_m_dly` (e_buf) | y 8815-8842 | 11414 / 11414; from y 8763 to y 8873 | 11428 | 64, 78 |
+| `rc_step_n` (pb) | y 8350-8372 | the node's edge line x 11389-11391 in three shots (`row 8392`) | 11400 | 62, 70 |
+
+Down the strip (`wl_edges.py col 11419 ...`, `col 11423 ...`) each column reads line, diffusion, line, poly, line,
+diffusion, line in the chip-2 metal shot, chip 1's and the chip-2 stripped shot alike. `rc_ck_s_n`'s and `rc_ck_m_n`'s
+pull-downs (gate rows y 8135-8160 and y 8621-8643) are as drawn: there the poly has a rounded west end at x 11406-11412
+with field north of it at x 11400-11428, and the column stays under the rail. The copy in the left array has the same
+edges (rows y 6776 and y 7657: lines at x 2585 = 11413; `col 2595`; `row 7221`: x 2563 = 11391). Views `v_i1.png`,
+`v_nor.png`, `v_dbufw.png`, `v_en.png`, `v_dn.png`, `v_pb.png`; overlays `o_i12.png`, `o_nor.png`, `o_two.png`, `o_two2.png`.
+
+**The two clock metals run on north of their contacts** (undrawn metal, no connection). Line E's metal (x 11556-11580)
+was drawn from y 9072 to its contact (11567,8622), and line D's (x 11512-11535) from y 9024 to its contact (11517,8150).
+Both run on north over the loads to rounded ends at y 7878, in both metal shots (`v_stub.png`, `v_stub2.png`,
+`v_stub3.png`): `tools/t.sh wl tl3_thin.py 11556 11579 7870 8612 --thr 176 --min 8` has only bars of 8-14 px (the edges
+beneath), `11513 11532 7870 8140` bars of 8-13 px. No contact on the added stretches: `tools/t.sh wl tl5_tracks.py v
+11566 7860 8640` and `v 11522 7860 8170` find a green hole only at the two drawn contacts (red minus green 0 at y 8624,
+-10 at y 8154; the other candidates, y 7999, 8017 and 7925, are 12-19, tan strips under the metal), and the tops have no
+ring and no pad. Drawn to y 7880; no trace file had metal at (11566,8300), (11566,7950) or (11522,8000).
+
+**Two more metals.** `rc_eq_r7`'s metal from band H1's pad lay 12 px off below its jog: the jog is y 7272-7290 and the
+lower leg x 11104-11122 (`px.py row 7600 11085 11130 2 metal,metal1,acid1b`; `v_jog.png`, `v_r7end.png`), drawn x
+11090-11110 (`bw` run 2 had seen it). The VCC rail's strap east at y 6973-7025 was undrawn between the rail (x 11655)
+and `mra`'s piece (from x 11690): drawn (`v_strap.png`). Found with `tools/busl_mdrawn.py` on twenty rows (y 6960 to
+9420, x 11040-11700) and twelve columns (x 11060 to 11680, y 6930-9450): nothing else undrawn.
+
+**Connections unchanged**: `tools/t.sh wl sameconn.py e324075d` and `.venv/bin/python tools/sameconn.py e324075d` both
+end `connections identical`.
+
+**R74, this block's part: as drawn.** The bus lines' west ends (x 11560-11780, y 9190-9430) have no rail over them: each
+of the five rows runs in the open, straight from this block's pad or corner onto `mra`'s row (`v_bus.png`;
+`wl_edges.py col 11690|11740|11780 9190 9430`: rows between the lines y 9219/9241, 9263/9285, 9306/9328, 9349/9372,
+9393/9415 at all three cuts in both chips). The step of lines B and C is under `mra`'s rail further east (`mra` run 12).
+
+**R75, the copy of `wl_ckgen` in the left array: as drawn.** The diffusions the cell ends at its edge end at the copy as
+at the master, with field beyond: the two areas' west end (the clean shot's line at x 11138 = 2310, pink west of it and
+tan east, rows y 8250, 8455, 8520 and y 7079, 7284, 7349), the top of d_buf's column (line y 7907 = 6735, grey-khaki
+field north of it under the rail) and the bottom of e_buf's (line y 8875 = 7706). `v_copy.png`.
+

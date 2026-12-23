@@ -29,12 +29,14 @@ C 11655,9315
 C 11519,9315
 P 11518,9330 y8996 w=24
 C 11519,9010
-M 11522,9024 y8136 w=21
+M 11522,9024 y7880 w=21             # runs on north of its contact (11517,8150), over the loads' strips, to a rounded end
+                                    # at y 7878 with no contact (run 2, 2026-12-23; was drawn to y 8136)
 # E (rc_ck_m, master clock): mra's poly y 9351-9369 runs on west to x 11552 and turns north;
 # contact (11563,9057); metal north to a contact at (11567,8622) on a poly pad.
 P 11640,9360 x11565 y9044 w=22
 C 11564,9057
-M 11566,9072 y8608 w=25
+M 11566,9072 y7880 w=25             # runs on north of its contact (11567,8622), over the load gates x 11557-11597, to a
+                                    # rounded end at y 7878 with no contact (run 2; was drawn to y 8608)
 
 # ====================================================================
 # The clock generator as a cell: the left array has a second copy (trace/ur.txt). The cell holds
@@ -68,6 +70,7 @@ N P 11550,8730 {}_ck_m_n
 # above, node e_buf below.
 P 11395,8815:11510,8842
 D 11428,8760:11492,8875
+D 11414,8763:11432,8873             # the column runs 20 px west of the rail in the open: its edge line is x 11414 (run 2)
 C 11452,8787
 # e_buf: west along y 8855-8875 and up a diffusion wire to a box with a contact
 # (11378,8712), from which a metal line leaves north; east under line D, up a strip
@@ -93,7 +96,8 @@ N D 11537,8800 {}_ck_m_dly
 # column. Rows of the area: VSS (y 8428-8476, contacts (11420,8443), (11432,8460)), band Gq,
 # node E (y 8503-8546), band Gr, VSS (y 8570-8605 and the column down to (11452,8597)).
 # Under the vertical metals the area shows tan in the clean shot; between them it is open and
-# was told from field by the chip-2 shots (classmap --open).
+# was told from field by the chip-2 shots (classmap --open; re-read in run 2, 2026-12-23, with tools/wl_open.py:
+# the rows are as drawn in every open gap).
 D 11140,8428:11462,8502
 D 11140,8496:11497,8605
 M 11416,8428:11445,8482           # tab of the VSS rail over the contact
@@ -131,8 +135,8 @@ B 11514,8458:11537,8498
 # y 8412-8445 and the vertical poly, to Gq.
 D 11368,8300:11462,8348
 C 11437,8325
-D 11400,8343:11462,8380
-D 11400,8376:11500,8407
+D 11392,8343:11462,8380             # west edge line x 11389-11391 (run 2; was 11400)
+D 11392,8376:11500,8407
 D 11495,8383:11553,8407
 D 11513,8368:11553,8407
 D 11540,8372:11606,8407
@@ -202,6 +206,7 @@ P 11495,7937:11510,8040
 # ---- inverter d_buf = NOT d_n
 P 11395,7937:11510,7958
 D 11428,7898:11492,8012
+D 11414,7906:11432,8014             # the column runs 20 px west of the rail in the open: its edge line is x 11414 (run 2)
 C 11450,7991
 # d_buf: west along y 7903-7923 and down a diffusion wire to a box with a contact
 # (11356,8036) under a metal pad; the metal x 11325-11347 leaves the pad downwards and ends
@@ -234,7 +239,10 @@ N M 11287,8200 rc_step
 # 30/40 to a VCC box under the VCC rail (contact (11622,7752)).
 M 11456,6930 y7895 w=44              # VSS rail, a little narrower up here (x 11434-11478); continues north
 M 11630,6930 y7895 w=50              # VCC rail; continues north
+M 11650,6999 x11695 w=52             # its strap east, y 6973-7025, onto mra's chain-column VCC rail (drawn there from x 11690)
 D 11426,7657:11470,7857
+D 11407,7681:11430,7835             # between its two contacts the column runs 26 px west of the rail in the open: edge
+                                    # line x 11408 across both gate rows, corners y 7679 and y 7837 (run 2)
 C 11450,7680 11452,7836
 # gate a: poly y 7700-7722 from a pad (contact (11238,7710)) under the foot of the metal
 # x 11232-11252 that comes from the north
@@ -319,7 +327,7 @@ M 11978,6986 y7098 w=26
 C 11978,7000
 P 11962,6986:11995,7012
 P 11968,6930:11990,6990
-M 11155,7064 y7273 x11100 y7986 w=20
+M 11155,7064 y7281 x11113 y7986 w=19     # the jog is y 7272-7290 and the lower leg x 11104-11122 (run 2; was y 7273, x 11100)
 C 11107,7972
 P 11040,7960:11125,7982
 P 11090,7954:11125,7990
@@ -334,6 +342,8 @@ N P 11500,7039 wl_h0
 
 # ---- inverter I1: la_n = NOT rc0_q_buf
 D 11428,7268:11470,7358
+D 11407,7294:11432,7342             # below its contact the column runs 26 px west of the rail in the open: edge line
+                                    # x 11407 across the gate row, corner y 7292 (run 2)
 C 11447,7285
 P 11302,7300:11342,7336
 C 11320,7318
@@ -360,6 +370,7 @@ B 11524,7300:11549,7333
 # ---- inverter I2 (mirror image of I1): input on the poly y 7486-7508 from the bus field in
 # the west, output back west on the poly y 7441-7462
 D 11428,7456:11470,7552
+D 11407,7474:11432,7527             # the same, mirrored: edge line x 11407-11408, corner y 7529 (run 2)
 C 11447,7532
 P 11040,7486:11480,7508
 N P 11100,7497 rc0
