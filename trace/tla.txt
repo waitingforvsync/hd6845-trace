@@ -392,7 +392,7 @@ D 2550,5262:2605,5275                 # (review round 5: lower edge line at y 52
 # gate w2: poly y 5142-5164. At its west end it turns north under the metal x 2361-2389
 # (poly x 2346-2363, y 5015-5161: hidden in the metal shots) and comes back east along
 # y 5015-5032 to a buried contact on the node of the inverter below: w2 = NOT c1.
-P 2346,5142:2598,5164
+P 2346,5142:2606,5164
 P 2346,5015:2363,5164
 P 2346,5015:2575,5032
 N P 2470,5153 rcs_w2
@@ -439,7 +439,7 @@ P 2722,5062:2746,5092                 # the plate's poly down into the box
 B 2712,5074:2748,5099
 # gate w3 = e4: poly y 5230-5250 from a pad with a contact (2497,5238) under a metal x 2485-2510
 # that comes round from bus line C (above)
-P 2490,5230:2598,5250
+P 2490,5230:2606,5250
 P 2478,5222:2516,5254
 C 2497,5238
 M 2580,5329 x2497 y5224 w=22          # the arm is y 5320-5338 (run 11; was drawn 8 px higher)
@@ -792,7 +792,7 @@ C 4143,4070
 # gate mv: poly y 4102-4124 from the top contact (4195,4112) of a bus piece that runs down
 # x 4183-4205 to y 4748 (tl3: pad (4192,4743)). West end under the rail's west margin, x ~3994,
 # over field west of x 4010.
-P 3995,4102:4182,4124
+P 3988,4102:4182,4124
 P 4175,4096:4212,4130
 C 4195,4112
 M 4192,4098 y4748 w=20
@@ -868,7 +868,7 @@ D 4050,3968:4076,3982
 # and the thin metal, no box), so the pull-down is 44 wide, not 84.
 D 4012,3320:4056,3418                 # east edge x ~4056 (review round 4: px.py row 3340 / 3374 4038 4066 2 all; the node row 3407 has the rail's line only)
 C 4030,3348 s=28x26
-P 3995,3364:4142,3385
+P 3988,3364:4142,3385
 P 4132,3318:4166,3388                 # stem up to the pad, contact (4148,3335)
 C 4148,3335
 M 4148,3320 y3341 w=20                # bus piece x 4138-4160: upper part, ends at y 3341 (split by r9m, 2026-11-17:
@@ -1089,7 +1089,7 @@ N M 2806,7830 vcc
 # field at x 2656 below the gate; not at the node rows y 7880-7884, where the strip goes on east). So the channel is
 # x 2582-2648, 66 wide (was 52, under the rail only).
 D 2600,7868:2652,7893                 # the node above the gate, across the rail
-D 2600,7888:2648,7990                 # the channel under the rail and the VSS box
+D 2600,7888:2648,7970                 # the channel under the rail and the VSS box (review round 20: its bottom line is y 7969-7972 in four shots, pink field under the rail to y 7987; drawn to 7990 before)
 D 2582,7888:2604,7938                 # the part west of the rail: node side above the gate, VSS side below it
 C 2625,7945 s=30x30
 # gate: poly y 7896-7920 from a pad with a contact (2500,7907)
@@ -1104,9 +1104,12 @@ D 2712,7866:2790,7902                 # run 16 (R16): the strip widens from x ~2
 D 2780,7855:2838,7902
 C 2803,7880
 P 2735,7850:2775,7931                 # run 16: south end at the line y 7934 (x 2765; poly to y 7929); drawn to 7925 before
-D 2700,7890:2725,7930
-P 2720,7900:2745,7925
-B 2716,7896:2738,7928
+# the tie (review round 20: the box is x 2697-2722, y 7905-7935, under tl1's thin metal: cream centre x 2703-2714 between lines at x 2699 and x 2719 in the clean
+# shot, lines y 7910-7913 and y 7934-7935 at x 2706 and x 2712 in four shots; the tab is the plate's lower band run west at y 7913-7931, field wedge x 2725-2738,
+# y 7903-7911 above it. Drawn 18 px further east before: D 2700,7890:2725,7930, P 2720,7900:2745,7925, B 2716,7896:2738,7928.)
+D 2700,7890:2720,7932
+P 2706,7913:2745,7931
+B 2698,7906:2722,7935
 # the inverter's input: the pad joins a metal from the west (north at x 2360-2380 for 2,050 px
 # to a contact (2365,5847), whose poly runs east along y 5838-5860 into the small cluster
 # below the first one, where it is a gate of tl1's) and a metal that goes on south at x 2488-2512: ck_out's
@@ -1325,8 +1328,8 @@ D 2728,3074:2790,3138                 # run 16 (R16): the strip is 64 tall under
 P 2745,3066:2778,3149                 # run 16: the plate runs on 10 px beyond the strip's south line (y 3139-3140) to a line at y 3152; drawn to 3143 before
 # Re-read 2026-11-28 (run 8, R32(c)-(e), R30, R41): the tie is as drawn in its connections and is drawn firm now. The
 # box is x 2685-2710, y 3052-3076 (heavy outline in four shots, cream centre under W like the tie boxes under thin
-# E, no green hole); it is open to the south onto the node's strip (no line at y 3073-3076 under W's centre in either
-# stripped shot, where the strip's top line is heavy on both sides of W); the band (poly, y 3044-3058 by the metal
+# E, no green hole); it is open to the south onto the node's strip (run 8 wrote "no line at y 3073-3076 under W's centre in either
+# stripped shot"; review round 20: there is a half-weight line, stripped 99-131 and clean 138 at x 2696 against 40-50 at x 2716, where the strip's top line is heavy on both sides of W: the look of a box's ring on its entry side, trap 24; R61 names this tie); the band (poly, y 3044-3058 by the metal
 # shots; the clean shot shows only its part under the metal's margin) reaches the box's top edge from the east.
 # Nothing else leaves the box (the gap west of it is plain at y 3031-3067, green field east of it). Not seen: poly
 # through the box's top outline (y 3052-3058), as at every tie box. Far side of the load: the VCC box under R2.

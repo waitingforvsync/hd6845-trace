@@ -20,7 +20,8 @@ do not decide.
 **Re-read item R16** (every gate in the open re-read in the chip-2 shots) is done for this file: run 15 re-read the
 column between R2 and R3 and east of R3 (34 transistors; sixteen outlines corrected), run 16 the west column beside
 R1, the middle cluster's units and `clk_tl`'s driver (22 transistors; two loads wider than drawn, `sl_l3`'s 64/33 and
-the driver's 37/38, and two plates longer). Every connection is as drawn in both ("Run 15", "Run 16"; "Review").
+the driver's 37/38, and two plates longer; from its review the driver's VSS box, its load's tie box and four gate
+rows' ends). Every connection is as drawn in both ("Run 15", "Run 16"; "Review", rounds 18-21).
 
 ## Earlier runs' status lines (runs 1-14: history, each superseded by its run's section and by Status above)
 
@@ -1235,6 +1236,67 @@ colour and the edge lines support it); the wires beyond x 3135; and everything u
 shot and on edge lines.
 
 Round 19 (rounds 18 and 19, at 30bf4aeb): no findings that change a connection.
+
+### Rounds 20 and 21 (full review of run 16's group in two halves), 2026-12-23
+
+Two fresh agents on claude-fable-5-2, started together at commit `97fd4716`, each with the round-1 brief for one half
+of the group: round 20 the north part of the column on R1 (x 2520-2810, y 3030-3560: `sl_l3`'s inverter,
+`tla_w3505`'s, the selector) and `clk_tl`'s driver (x 2530-2845, y 7840-8000), 11 transistors (16 images in
+`cache/scratch/tla/review-20/`); round 21 the south part of the column (y 4990-5290: `rcs_w2`'s inverter, `rcs_in2`)
+and the middle cluster's east column (x 3815-4125, y 3300-4170: `rcs_mu`, `rcs_in1`, `rcs_mn3852`'s two gap gates),
+11 transistors (16 images in `cache/scratch/tla/review-21/`). Each was given its units with their shapes, sizes and
+equations, and was told to suspect: the two loads redrawn wider in this run (`sl_l3`'s strip y 3074-3138 or from
+about y 3090; where `clk_tl`'s widens) and the strips under every other plate; every gate row in the open on either
+side of its rail (diffusion on both sides out to the drawn edge, a row short of or beyond it); the 20 px bands
+between the selector's rows and the 13-17 px bands of `rcs_in2`'s column (active area or field); the two arms of
+that column; the gap gates' column, its west edge and the VSS arm between the rows; the plates' ends, in the middle
+cluster at the VCC rail's edge; the rail gates' ends east of the VSS rail and `rcs_in1`'s node strip against the
+gate row; `clk_tl`'s pull-down west of its rail; any box or poly end in the open that no file draws.
+
+**What they checked and found as drawn** (4x-6x in the two chip-2 shots with the clean shot and chip 1's metal shot,
+`tools/wl_edges.py`, `tools/px.py`, `tools/railprof.py`, `tools/wl_open.py`, `tools/amr_r16.py --gaps`,
+`tools/opendiff.py`, the full extraction, `tools/unsure.py --equations`): `sl_l3`'s strip has its lines at y 3070-3071
+and y 3139-3140 at x 2752, 2762 and 2772 in the metal shot, chip 1's and the stripped shot with none between, and the
+pocket x 2728-2745 is diffusion (stripped red minus green +7 against -5 to -9 on the field beside it); `clk_tl`'s
+strip has its lines at y 7864-7865 and y 7902 at x 2745, 2758 and 2770 and widens between x about 2705 and x 2725;
+the other six strips at their drawn lines at three or four columns each (3201/3230, 3402/3439, 5023/5052, 5190/5220,
+3393/3423, 4069/4098), tan with no line from each VCC box to its plate; `sl_l3`'s row crossed by the diffusion's
+edges at x 2549 and x 2683 with diffusion north and south on both sides of R1; the selector's west edge x 2560 on
+all four rows and its east edge x about 2694 under W (clean shot tan to x 2690, pink from x 2700); its two bands
+diffusion (the line x 2560 continuous, stripped +26 to +34 east of R1 against +1 to +6 on field in the same gap, tan
+under R1): two pairs in series; no channel of `tla_w3505`'s gate west of the rail; `clk_tl`'s pull-down from x 2579 to
+x 2648; `rcs_in2`'s column lines x 2553 and x 2591 unbroken through both bands in three shots and across both rows in
+four, the bands redder than the field band west of the column between the same polys, both arms without a box-edge
+line; the rail gates' diffusion ending at the second line x 4056 on gate and box rows; field south of `rcs_in1`'s row
+east of the rail (no transistor on the node strip) and no poly on that strip at x 3965-3990; the gap column's line
+x 4070-4073 across both rows in four shots, field in the pockets x 4052-4068, the clean shot under the thin metal
+reading box, tan, gate, tan, gate, tan, edge, field down x 4100, and no line across the arm on row 3917; no hole in
+the output boxes under the thin metal x 4099-4111 in chip 1's fringed stripped shot; nothing undrawn in the four
+rectangles (views with every package outlined); all nine equations, the four of round 20's half FIRM.
+
+**Findings: none changes a connection. Five geometry-only items, all confirmed here in the photos and fixed; one
+comment corrected; one observation recorded.**
+
+| Round | Finding | Check here | Fix |
+|---|---|---|---|
+| 20 | the VSS box of `clk_tl`'s driver, `D 2600,7888:2648,7990`, ends at y 7969-7972; field under the rail from there to a poly's edge at y 7990 (it was drawn to within 5 px of a placed `ral_cell` copy's shapes) | `wl_edges.py col 2625 7930 8010` and `col 2640 ... --layers metal,acid,acid1b`: line y 7969-7972 in four shots; clean shot tan 201/175/135 to y 7967, pink 167/131/114 on y 7976-7987, line y 7992, salmon after | `D 2600,7888:2648,7970` |
+| 20 | the tie box of the driver's load, `B 2716,7896:2738,7928`, lies about 18 px east of its outline: the box is x 2697-2722, y 7905-7935, on the tail under `tl1`'s thin metal; the tab is the plate's lower band run west at y 7914-7931, with a field wedge (2725-2738, 7903-7911) above it | `wl_edges.py row 7926 2680 2750`: lines x 2695-2699 and x 2718-2724 in four shots, cream 195/168/124 on x 2703-2714 in the clean shot, open poly east of x 2723; `col 2706|2712 7880 7945`: lines y 7910-7913 and y 7934-7935, tan to y 7900 at x 2706 (the tail); `col 2732`: lines y 7902 and y 7912, poly 7916-7929, line 7934; the reviewer's 6x `review-20/d_tie_ab.png`, `d_tie_mm.png`; overlay `r16_o_tie.png` (4x) | `D 2700,7890:2720,7932`, `P 2706,7913:2745,7931`, `B 2698,7906:2722,7935`: the same three shapes on the same nets (plate tied to `clk_tl`) |
+| 21 | `rcs_in2`'s two gate rows end at x about 2607 under R1's margin (drawn 2598) | `px.py row 5153|5240 2588 2620 2 metal,metal1,acid,acid1b`: clean shot salmon 187-191/119-139/81-105 at x 2602-2604, end line x 2608, pink field from x 2612; the metal shots are dark there (R1's edge line) | `P 2346,5142:2606,5164`, `P 2490,5230:2606,5250` |
+| 21 | the rail-gate rows of `rcs_mu` and `rcs_in1` begin at x about 3988 and 3985 (drawn 3995) | `px.py row 3374|4113 3974 4006 2 ...`: clean shot field to x 3978, line x 3982-3988, bright from x 3992; the metal shots dark on x 3986-3994 | `P 3988,3364:4142,3385`, `P 3988,4102:4182,4124` |
+| 21 | `rcs_w2`'s rail-gate row is channel-bright in the clean shot at x 2655-2664 (235/176/125), east of the channel's edge line x 2647-2650, with pink field south of it: no second transistor | `px.py row 5066 2640 2676 2 metal,metal1,acid1b` (line x 2648-2650, 209-242/135-176/81-126 on x 2654-2664, open field from x 2668); `col 2659 5046 5100 3` (node's line y 5049-5055, bright y 5061-5076, pink 181/110-131/102-131 from y 5079 with no line) | none: a strip of the node's diffusion may run under the row there for about 10 px, with field beyond; one-sided, so no device, and not drawn |
+| 20 | (could not check; a comment) the trace comment on `sl_l3`'s tie says the node strip's top line is absent under W's centre; it is half-weight there | `px.py col 2696 3060 3090 2 metal,metal1,acid,acid1b` against `col 2716`: stripped 99-131 and clean 138-139 at y 3074-3078 under W, 40-50 at x 2716 | the comment corrected in `trace/tla.txt`. The tie stays as run 8 and its review left it; a line of that weight on a box's entry side is what trap 24 describes, and Re-read item R61 names this file's ties of runs 6-10 for the flank test |
+
+`tools/t.sh tla sameconn.py 97fd4716`: `connections identical` (814 nets, 1545 transistors before and after);
+`.venv/bin/python tools/sameconn.py 97fd4716` (every trace file): `connections identical` (2,564 nets, 5,418
+transistors, 0 errors, 0 warnings before and after). The same two commands against `fa43dc4e` (the run's start):
+`connections identical`.
+
+**What they could not check**: the gates' wiring west of x 2520 and east of x 4125; poly inside any tie box (at
+`rcs_in2`'s box under W one dark band of 8-10 px, the same in four shots as `tl1`'s copy at y 3689); the gap column's
+east edge, which lies under the thin metal's own edge; the thin metals' continuity over the boxes; `sl_l3`'s tie
+under W beyond the half-weight line above.
+
+Round 21 (rounds 20 and 21, at 97fd4716): no findings that change a connection.
 
 ## Corrections from `tl1`-`tl4` (coordinator, from the handoffs of 2026-11-17/18)
 
@@ -3636,7 +3698,9 @@ fa43dc4e`: both `connections identical`; full extraction 2,564 nets, 5,418 trans
 before). Each of the 20 channels that is not wholly under R1 is orange poly over a strip, column or box whose edge
 lines cross it in both chip-2 shots, with diffusion on both flanks; channels 8 and 9 (`tla_w3505`'s and `rcs_w2`'s
 rail gates, x 2604-2648) lie wholly under R1 and are not R16's. **Two loads are wider than drawn**, and two plates
-longer; sizes only:
+longer; sizes only. The review (rounds 20 and 21: no finding changes a connection) added five more outlines, in the
+table of "Review": the driver's VSS box (to y 7970) and its load's tie box (18 px further west), and four gate rows'
+ends under a rail's margin; the same proof against `97fd4716`.
 
 | Where | Drawn before | The photos | Evidence |
 |---|---|---|---|
@@ -3747,6 +3811,10 @@ citations changed.
 ### Not done
 
 - R16 is done for this file (runs 15 and 16); nothing of the item is left here. The row's next block is `ur`.
+- Seen by review round 21, not drawn: `rcs_w2`'s rail-gate row is channel-bright in the clean shot at x 2655-2664,
+  east of its channel's edge (the node's diffusion may run about 10 px under the row there; field south of it, so no
+  device). And for R61, which names this file's ties: under W's centre the node strip's top line at `sl_l3`'s tie box
+  is half-weight, not absent (round 20; the comment in the trace is corrected).
 - Not decidable from these photos: thin E's ten `?M` stretches (AMB-032); the two edges of run 14's Ambiguity 1.
 - For `ur` (not this package's): `sl_l3`'s metal from its pad through the 4-bit rows (R44); the chain column's
   strips; the slave clock's column 14 px east of its drawing; its rails' x at their top ends (run 14, Ambiguity 2).
