@@ -42,22 +42,56 @@ def check(names):
     return missing, opens
 
 
-def stale_in_docs():
-    """Former names (from the glossary's last table) that still occur in the documents."""
-    import glob
+WORD = re.compile(r'[A-Za-z0-9_]+')
+
+
+def former_names():
+    """The old names of the glossary's last table, as written there (`#` stands for a number, K or N)."""
     olds = set()
     on = False
     for line in open(GLOSSARY):
         if line.startswith('## Former names'):
             on = True
         elif on and line.startswith('|') and not line.startswith('|---') and not line.startswith('| Old'):
-            c = [t.strip() for t in line.split('|')]
-            old, new, ex = c[1], c[2], c[3] if len(c) > 3 else ''
-            if '#' in old:
-                rx = ''.join(r'(?:\d+|[KN])' if ch == '#' else re.escape(ch) for ch in old)
-            else:
-                rx = re.escape(old)
-            olds.add((old, re.compile(r'(?<![A-Za-z0-9_])' + rx + r'(?![A-Za-z0-9_])')))
+            olds.add(line.split('|')[1].strip())
+    return olds
+
+
+def finder(olds):
+    """A function line -> sorted old names that stand in it as whole words.
+
+    An old name counts only with no letter, digit or underscore on either side, so one made of those
+    alone can only be a whole word of the line. Each distinct word is therefore looked up once and
+    remembered, instead of trying every old name on every line (over 6 minutes of CPU, 2026-12-23).
+    A name with any other character in it is still searched for in the line itself.
+    """
+    plain, patterns, other = set(), [], []
+    for old in olds:
+        rx = ''.join(r'(?:\d+|[KN])' if ch == '#' else re.escape(ch) for ch in old)
+        if not WORD.fullmatch(old.replace('#', '0')):
+            other.append((old, re.compile(r'(?<![A-Za-z0-9_])' + rx + r'(?![A-Za-z0-9_])')))
+        elif '#' in old:
+            patterns.append((old, re.compile(rx)))
+        else:
+            plain.add(old)
+    seen = {}
+
+    def of_word(w):
+        if w not in seen:
+            seen[w] = [old for old, rx in patterns if rx.fullmatch(w)] + ([w] if w in plain else [])
+        return seen[w]
+
+    def find(line):
+        hits = {old for w in WORD.findall(line) for old in of_word(w)}
+        hits.update(old for old, rx in other if rx.search(line))
+        return sorted(hits)
+    return find
+
+
+def stale_in_docs():
+    """Former names (from the glossary's last table) that still occur in the documents."""
+    import glob
+    find = finder(former_names())
     files = (glob.glob(os.path.join(tracelib.ROOT, 'notes', '*.md')) + glob.glob(os.path.join(tracelib.ROOT, 'notes', 'blocks', '*.md'))
              + [os.path.join(tracelib.ROOT, f) for f in ('PLAN.md', 'CLAUDE.md', 'floorplan.txt')]
              + glob.glob(os.path.join(tracelib.ROOT, 'floorplan.d', '*.txt')) + glob.glob(os.path.join(tracelib.ROOT, 'ports.d', '*.txt'))
@@ -75,9 +109,7 @@ def stale_in_docs():
                 if not span:
                     continue
                 line = line[span[0]:span[1]]
-            for old, rx in olds:
-                if rx.search(line):
-                    hits.append('%s:%d: %s' % (os.path.relpath(path, tracelib.ROOT), n, old))
+            hits += ['%s:%d: %s' % (os.path.relpath(path, tracelib.ROOT), n, old) for old in find(line)]
     return hits
 
 

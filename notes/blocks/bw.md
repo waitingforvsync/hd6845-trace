@@ -18,7 +18,8 @@ metal and every poly row in it is drawn by the package whose wire it is (`wrs`, 
 
 ## Not done
 
-Nothing is left in the package's region. Two things outside this file, for whoever opens those
+Nothing is left in the package's region. (`wl` run 2, 2026-12-23, moved `rc_eq_r7`'s metal onto its body and
+wrote `ports.d/wl.txt`: the first of the two things below is done.) Two things outside this file, for whoever opens those
 files (handoff of run 2): `trace/wl.txt` line 322 draws `rc_eq_r7`'s metal from the pad
 (11155,7078) about 10 px west of its body between y 7285 and y 7960 (the body is x 11108-11117;
 the item covers x 11090-11110; same ends, geometry only), and some staircase diagonals of `wl`'s

@@ -60,3 +60,8 @@ westwards: not followed between).
   the box (11703,6556) has its west edge at x 11735-11738, where `P 11345,6645 x11760 y6605 x14670`
   puts the bend at x 11751-11769 (geometry only: about 18 px of field remain between it and `busl`'s
   column either way; not changed).
+
+## Corrections (coordinator, from the handoffs of 2026-12-23)
+
+- The vertical leg above again, with a measure (`amr` run 6; geometry, not changed): in both metal shots and the chip-2 stripped shot the
+  leg's poly lies at x 11737-11760, drawn x 11751-11769 (`tools/t.sh amr wl_edges.py row 6615 11690 11800 --layers metal,metal1,acid`).

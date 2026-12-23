@@ -1058,3 +1058,12 @@ Round 5: no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of 2026-12-22)
 
 - Geometry, not changed (`urch` run 2): this block's row ends at x 4245 are 4-5 px south of the poly in rows u1, u2, u4-u7 (poly centres y 7062, 7540, 8581, 9057, 9534, 10011).
+
+## Corrections (coordinator, from the handoffs of 2026-12-23)
+
+- Geometry, not changed (`wl` run 2; R34): the copy of `wl_ckgen` (`@inst wl_ckgen -8828,-1171 tag=lc`) sits about 5 px east of its photo at the
+  d_buf wire (`tools/wl_open.py 2230 6680 2830 7750`: slivers at x 2541-2549).
+- For R16 (`lc3` run 4, not checked further): the source box `D 4265,9216:4452,9493` and its like along x 4405-4414 read as field by colour in
+  chip 2, as open diffusions there do; `tools/wl_edges.py row 9350 4380 4480` has plain ground to a line at x 4421.
+- The two load plates `mra` run 14 corrected in its masters (load 4 shorter on the west, the carry-out load 7 px longer) were measured at this
+  block's nine copies too and agree.

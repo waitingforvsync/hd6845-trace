@@ -23,9 +23,9 @@ the contacts on rings.
 
 ## Logic (as far as the cell is traced)
 
-    ral_a_m#  <- input     pass transistor 16/26, gate ck_out    (all fourteen)
-    ral_a_m#  <-> output   hold device 16/90, gate VSS
-    ral_tf_m# -> VSS       pull-down 66/20, gate mal_frc_m#
+    ral_a_m#  <- input     pass transistor 68/25, gate ck_out    (all fourteen; the sizes are `ral`'s, corrected 2026-12-23)
+    ral_a_m#  <-> output   hold device 20/90, gate VSS
+    ral_tf_m# -> VSS       pull-down 94/20, gate rst_ma
 
 **Each copy's strobe pad lands on `ck_out`'s left-edge trunk** (`trunks`: metal x
 2500-2504, with "contact candidates about every 608 px (y 8360, 8965, 9573, 10181,
@@ -214,3 +214,10 @@ Round 1 (at 96f72d80): no findings.
   18733), over bare ground and into the VSS band y 18773-18826, which is the foot of this block's VSS rail x 2610-2659 (seen by the coordinator on
   the photo). That band has no other feed: whether the rail reaches the ring through the copies is not followed.
 - The comment in `trace/mal.txt` on the force tabs is corrected (one metal, `rst_ma`).
+
+## Corrections (coordinator, from the handoffs of 2026-12-23)
+
+- The cell's sizes under "Logic" are now `ral`'s (`ral` run 2, R14, read at all 19 copies): hold device 20/90, inverter 1's load 35/37, inverter
+  2's load 64/37, pass transistor 68/25, Tf 94/20 (`notes/blocks/ral.md`, "Device sizes re-read at every copy").
+- Geometry, not changed (R34): the copies' `@inst` offsets are off, m0-m10 by about +4 px and m11-m13 by about -2.5 px along the master's x, +1
+  to +3 px along its y; the three pad contacts lie 4-10 px from their rings. The end of Tf's poly foot is unchecked at the fourteen copies.

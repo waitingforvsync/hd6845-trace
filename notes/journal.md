@@ -7086,3 +7086,34 @@ connections identical; an overlay at (13600-14900, 8780-9120), where the redrawn
 Applied: the `rdp2` rows; R6, R73 and R80 (each still open for other blocks); **R99**, new: `rdp3`'s T2 pieces, probably drawn short in the
 same way. No ambiguity was proposed or closed. `out/` rebuilt (2,564 nets, 5,418 transistors, 0 errors, 0 warnings). The claim `rdp2` is kept
 by its owner. No handoff is waiting.
+
+## 2026-12-23 14:24 UTC  Twelve handoffs applied: R16 at seven more blocks, R14 and R83 done, AMB-010 and AMB-012 closed
+
+Coordinator (Tom Seddon's session, Claude Opus 5.6), while the trace runner was working on `tla` (R16; claim untouched). Twelve handoffs of
+Tom Seddon's runner (Fable 5.2), all re-reads: `rdp2` run 5 (7dd8a171), `ras` run 2 (a55e2176), `r9c` run 2 (5d04d7ac), `rab` run 2
+(a619d86d), `ral` run 2 (8f2c26f2), `wl` run 2 (23594d57), `lc1` run 5 (50eb0d1f), `lc2` run 14 (0d1c177b), `lc3` run 4 (1f41cdc6), `tl2`
+run 7 (f5c325b1), `amr` run 6 (45384cc5), `mra` run 14 (93b16b25). **No connection changed in any of them**: `tools/sameconn.py 2eef85ab`
+(the last handoff pass) over all files, connections identical. Sizes and positions changed; sixteen `?` items are gone (627 to 611).
+
+**Re-read list.** Done: R14 (`ral`'s sizes at all 19 copies), R83. Cut back: R11, R12, R13, R15, R16, R18, R20, R22, R34, R66, R71, R74, R75,
+R95, R96, R97. R16 is done at eight blocks; its row now names what is left (`tla`, `ur`'s source boxes, `eof`), and R12's names the files
+that still hold `?` items, so that a tracer has a block to take. The other blocks that cite `classmap.py` or `railprof.py` were judged by
+their citing lines only. R81 gains `ral`'s five input boxes (`rab`'s reviewer).
+
+**Not applied as proposed**: `wl`'s new item (first-week blocks whose pull-downs are drawn only to the rail's width: `bw`, `busl`, `lc1`,
+`amr`). `bw` and `busl` hold no transistor and were surveyed again on 2026-12-22 and 12-19; `lc1` and `amr` are done by these same
+handoffs. The lesson is in R22, which already covers widths in the other first-session blocks.
+
+**Ambiguities**, both closed as the tracers' handoffs proposed: AMB-010 (no contact at (7207,4955)) and what was left of AMB-012 (the five
+output ties of `r9c`'s units are firm). `ra0_cmp`-`ra4_cmp` and R9's comparator are firm: 1,442 of 1,648 equations (1,423 before), 47 INPUT?,
+159 DEPENDS.
+
+Also: corrections in the notes of `mal`, `ral`, `ur`, `lc2`, `slbus`, `eof`, `bw`; the guide's traps 18 and 24 and its tool list; the
+glossary's two rows on R9's compare value. `tla`'s box at (2966,3655) is in R16's row, since `tla` is being worked on. Nothing in
+`floorplan.txt` to trim.
+
+**Checked here**: overlays at `r9c`'s boxes of bits 1 and 2, the west end of comparator C's strip, (7207,4955) and `wl`'s first pull-downs, all
+as described. Extraction 2564 nets, 5418 transistors, 0 errors, 0 warnings; no name outside the glossary, no former name left; coverage
+95.5 %, 0.2 % untraced and in no Queue row, as before.
+
+For the next refresh: `ra4_drv_in_u` is `ra4_drv_in` on firm geometry now: rename it and drop the alias in `trace/rad.txt`.
