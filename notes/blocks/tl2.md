@@ -888,7 +888,7 @@ channels, all under metal (the load under `tla`'s strap, the two gates of `clk_t
 metal above it was re-read, as `lc1` run 5, `lc2` run 14 and `lc3` run 4 did. `tla`'s own gates in the strip (its
 east column on R3) are `tla`'s part of R16 and were not re-read, except where the audit below lists one of its shapes.
 
-Where the metal is (`cache/scratch/tl2/items.py`, the drawn metals): R2 x 2778-2833, R3 x 2953-3003, thin E
+Where the metal is (`.venv/bin/python tools/tl2_items.py 2830 3680 3100 4540 M`, the drawn metals): R2 x 2778-2833, R3 x 2953-3003, thin E
 x 2907-2921, `tla`'s strap x 2846-2884 (y 4158-4400), `rcs_cond_inv`'s metal x 3025-3059 (y 4014-4502), track A
 x 3097-3119. So in the open: all of piece 1's column (x 3030-3068, y 3690-3840); the load plate of piece 3 with its
 tie box, and its gate in the gap x 2922-2950; of piece 2 the same gap (the tie, `rcs_n4200`'s gate, the stub) and the
