@@ -8,7 +8,7 @@ rsel15_buf    P      7550,14004       in   busl's row end; gate 6 (the row steps
 cdp4_rst      P      7532,13916       out  the NOR's output: buried contact of this poly in the box (7537-7582,13903-13940)
 bus_eq_r15      D      7600,11109       out  the comparator's match line (NOR of the eight slices' not-equal nodes; load east of s0) onto busl's band and pad (7555,11118)
 db_b7    M      7687,11048       in   cdp3's bit line = the in track of slice s0, down to the R15 latch
-cdp3_bl_c1    M      8076,11048       in   the same, s1
+db_b6    M      8076,11048       in   the same, s1
 db_b5    M      8466,11048       in   the same, s2
 db_b4    M      8857,11048       in   the same, s3
 db_b3    M      9248,11048       in   the same, s4

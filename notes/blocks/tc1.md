@@ -39,14 +39,14 @@ metal x 6765-6785 from the north). See "Cell B". 45 transistors in all, no error
 warnings.
 
 Run 8 (same day, same claim). **Cell A, the NOR north of cell B**: `tc1_o3353` =
-NOR(`tc1_m7100`, `tc1_l4_out`), three transistors, and **its upper input's route** from the
+NOR(`tcw_o3240`, `tc1_l4_out`), three transistors, and **its upper input's route** from the
 contact (7100,3180) on the upper piece of the channel metal x 7091-7110. See "Cell A". So
 the island's `tc1_l4_out` goes through two NORs in a row: `tc1_o3527` =
-NOR(NOR(`tc1_m7100`, `tc1_l4_out`), `tc1_o3095`). 48 transistors in all, no errors, no
+NOR(NOR(`tcw_o3240`, `tc1_l4_out`), `tc1_o3095`). 48 transistors in all, no errors, no
 warnings.
 
 Run 9 (same day, same claim). **Cell C, the three-input NOR north of cell A**:
-`tc1_o3095` = NOR(`tc1_p3051`, `tc1_x1`, `tc1_m7100`), four transistors. Its output is the
+`tc1_o3095` = NOR(`tc1_p3051`, `tc1_x1`, `tcw_o3240`), four transistors. Its output is the
 channel metal x 7003-7023 that ends on cell B's gate (until now named as that metal, renamed
 `tc1_o3095`). `tc1_x1`'s channel metal and `tc1_o3740`'s thin metal are followed to their
 north ends as far as they can be read. **Gate row 1's source is open** (`tc1_p3051`): its
@@ -59,7 +59,7 @@ Run 10 (same day, same claim). **Cell D, the pull-down north of cell C**, with i
 `r4_b0_q`** (a contact at (6815,2833)). Its output band ends in the box of Ambiguity 20. Of
 the three joins there, two are drawn as `?` items with aliases and one is left out: the box
 joins the band to cell C's gate row 1 (J4, assumed), so `tc1_o3095` = NOR(`tc1_o2950`,
-`tc1_x1`, `tc1_m7100`); the thin metal of `tc1_o3740` goes on into an L-shaped metal (J6,
+`tc1_x1`, `tcw_o3240`); the thin metal of `tc1_o3740` goes on into an L-shaped metal (J6,
 assumed) and so **leaves east on the bus line y 2598** (traced, firm from the L-shaped metal
 on); that the thin metal's contact is on cell D's band (J5) is **not drawn**, so `tc1_o3740`'s
 equation is as merged. See "Cell D". 54 transistors in all, no errors, no warnings.
@@ -67,7 +67,7 @@ equation is as merged. See "Cell D". 54 transistors in all, no errors, no warnin
 Run 11 (same day, same claim; wiring only, no new transistor). **The bus fan north of cell D and
 the rest of the top bus field**: there is no gate on the rail x 6858-6906 north of cell D. Four
 lines come from the west (`tcw`'s side), cross under the rail in poly and rise to metal; three
-polys come from the north. **`tc1_m7100`'s source is one of the four** (it comes from the west);
+polys come from the north. **`tcw_o3240`'s source is one of the four** (it comes from the west);
 **`r8_b0_q_n` is the west end of `r8_b0_q_n`** (`@alias`), so the second driver is
 `tc1_o3740` = NOR(`r8_b0_q_n`, `tc1_x1`); two of the four are the datapath's `r8_b5_q` and
 `r8_b4_q` on their way west; all ten bus tracks (y 2554 to y 2943) are now drawn to x 8350.
@@ -596,7 +596,7 @@ corner: nothing there in either metal shot (taken as a blemish of chip 1).
 
 ## Cell A: the NOR north of cell B (run 8, 2026-11-17; traced, extracted)
 
-    tc1_o3353 = NOR(tc1_m7100, tc1_l4_out)
+    tc1_o3353 = NOR(tcw_o3240, tc1_l4_out)
 
 Three transistors (pull-downs 40/18 and 40/15, load 31/50) at x 6690-7160, y 3240-3420,
 with the upper input's poly up to the contact (7100,3180). The east side is cell B's,
@@ -610,7 +610,7 @@ the contact), `w1.png`/`w2.png` (load side, 3.8x), overlays `ov1.png`, `ov2.png`
 |---|---|---|
 | Rail-contact region | under the rail x 6858-6906, (6872-6920, 3254-3296), contact (6890,3276); one finger east onto the column, y 3280-3296 | tan box with pits in the clean shot, ring 6872-6910 x 3260-3288 in the metal shot; the finger's edge lines (y 3276, y 3297) cross the gap x 6906-6930 unbroken in both metal shots |
 | Column | diffusion x 6928-6968 from the finger down to cell B's upper finger (y 3412-3430). It starts at y 3285: field above it to y 3232 (`tools/railprof.py`), so it is not joined to the next cell's column | tan under the thin metal x 6941-6956, bright salmon where the two gate rows cross |
-| Gate row 1, `tc1_m7100` | poly y 3301-3319 from x 6915 (pink field under the rail west of it) across the column to x 7004, where it **turns north as a poly in the open, x 6986-7006**, up to a row y 3170-3190; that row runs east under the channel metals x 7013 and x 7058 to a pad (7082-7118, 3162-3200) with the **contact (7100,3180)** | row profile y 3310: salmon 245/172/120 over the column, orange in the open x 6971-6998 in three shots. Column profile x 6992, y 3172-3316: orange in both metal shots (red minus green 46-86 in chip 1) and red-brown in the clean shot all the way, bare ground at y 3160; one dull sample in the clean shot at y 3244. Its east edge lies under the west margin of the channel metal x 7003-7023 (salmon at x 6999-7005): that metal has no ring anywhere along it and the clean shot no hole (text map). Contact: bright centre in a dark ring in both metal shots, green hole in the pad |
+| Gate row 1, `tcw_o3240` | poly y 3301-3319 from x 6915 (pink field under the rail west of it) across the column to x 7004, where it **turns north as a poly in the open, x 6986-7006**, up to a row y 3170-3190; that row runs east under the channel metals x 7013 and x 7058 to a pad (7082-7118, 3162-3200) with the **contact (7100,3180)** | row profile y 3310: salmon 245/172/120 over the column, orange in the open x 6971-6998 in three shots. Column profile x 6992, y 3172-3316: orange in both metal shots (red minus green 46-86 in chip 1) and red-brown in the clean shot all the way, bare ground at y 3160; one dull sample in the clean shot at y 3244. Its east edge lies under the west margin of the channel metal x 7003-7023 (salmon at x 6999-7005): that metal has no ring anywhere along it and the clean shot no hole (text map). Contact: bright centre in a dark ring in both metal shots, green hole in the pad |
 | The contact's metal | the upper piece of the channel metal x 7091-7110: `tools/follow.py` takes it north to y 2766, west along y 2766 to x 6947 and north to an end at (6949,2677), in the top bus field. Bare ground between its south end (y 3190) and the lower piece (`tc1_l4_out`, from y 3384) | follower; `a_metal.png` |
 | Middle node (output) | (6928-6968, 3319-3388), with a buried-contact box (6940-6970, 3338-3374) into which the C-shaped poly `tc1_o3353` (run 7) ends from the east | nested outlines at a poly end, as cell B's box (`e1.png`) |
 | Gate row 2, `tc1_l4_out` | poly y 3388-3403 from the contact (7100,3395) (run 1) west across the column to x 6916 | salmon over the column; in the gap x 6914-6928 orange in both metal shots at y 3390-3398 (column profile x 6921); pink field under the rail |
@@ -620,10 +620,10 @@ the contact), `w1.png`/`w2.png` (load side, 3.8x), overlays `ov1.png`, `ov2.png`
 **The row y 3170-3190 goes on west of the corner** (not drawn west of x 6975): it crosses
 the column under the thin metal x 6941-6956 at y 3173-3187 as a gate (salmon 245/172/124;
 `tools/railprof.py`: gate) of the next cell north, whose column runs y 3100-3231 with a
-second gate row at y 3129-3144. So `tc1_m7100` has two gates: cell A's row 1 and that one.
+second gate row at y 3129-3144. So `tcw_o3240` has two gates: cell A's row 1 and that one.
 
-**What it means.** With cell B: `tc1_o3527` = NOR(NOR(`tc1_m7100`, `tc1_l4_out`),
-`tc1_o3095`) = (`tc1_m7100` OR `tc1_l4_out`) AND NOT `tc1_o3095`. `tc1_l4_out` is the
+**What it means.** With cell B: `tc1_o3527` = NOR(NOR(`tcw_o3240`, `tc1_l4_out`),
+`tc1_o3095`) = (`tcw_o3240` OR `tc1_l4_out`) AND NOT `tc1_o3095`. `tc1_l4_out` is the
 island's NOR(`ras_o0_sel2`, `tc1_w1`). The other two inputs come from the north and are not
 followed.
 
@@ -645,7 +645,7 @@ ovals at (6972-7000, 3325-3340) and (6972-7000, 3368-3382) are open ground betwe
 
 ## Cell C: the three-input NOR north of cell A (run 9, 2026-11-17; traced, extracted)
 
-    tc1_o3095 = NOR(tc1_p3051, tc1_x1, tc1_m7100)        (tc1_p3051: gate row 1's poly; its source is open)
+    tc1_o3095 = NOR(tc1_p3051, tc1_x1, tcw_o3240)        (tc1_p3051: gate row 1's poly; its source is open)
 
 Four transistors (pull-downs 40/18, 40/19, 40/20; load 25/50) at x 6690-7080, y 2940-3240, on
 the same column x 6928-6968 under the thin metal x 6941-6956. `tools/unsure.py --equations
@@ -660,7 +660,7 @@ band, 4.6x), `n1.png` ... `n5.png` (the north end), overlays `ov1.png`, `ov2.png
 | Middle node (output) | column y 3060-3127, with a buried-contact box (6940-6970, 3077-3113); poly east y 3085-3103 to a pad (6995-7032, 3075-3112) with the **contact (7010,3093)**, the north end of the channel metal x 7003-7023 | box: nested outlines at a poly end like cells A and B; contact: bright centre in a 36 px dark ring in both metal shots, green hole (text map); bare ground north of the pad |
 | Gate row 2, `tc1_x1` | poly y 3127-3146 from x 6909 across the column, under the channel metal x 7003-7023 (edge bars only) to a pad (7042-7074, 3120-3156) with the **contact (7056,3138)**, the north end of `tc1_x1`'s channel metal x 7048-7068 | contact: bright centre in a dark ring in both chips, green hole; the follower from (7055,3330) north ends at (7054,3134); bare ground north of the pad in both chips. West end: orange to x 6911, the tan of region 2 from x 6902 west (row y 3136) |
 | Rail-contact region 2 | (6859-6902, 3127-3176), contact (6877,3146); finger east y 3152-3166 onto the column between gate rows 2 and 3 | tan box with pits, ring 6861-6892 x 3128-3163 |
-| Gate row 3, `tc1_m7100` | the row y 3170-3190 from the contact (7100,3180) (run 8), now drawn across the column to its end at x 6914 | salmon 245/172/124 over the column (row y 3178) |
+| Gate row 3, `tcw_o3240` | the row y 3170-3190 from the contact (7100,3180) (run 8), now drawn across the column to its end at x 6914 | salmon 245/172/124 over the column (row y 3178) |
 | Bottom region | column y 3190-3231; from it a band y 3206-3222 west under the rail, a strip x 6818-6836 north under `r4_b0_q` to a region (6804-6836, 3080-3106), and a band y 3085-3103 east under the rail back to the middle node | the outline of strip and bottom band is one line round the corner in both metal shots (`c1.png`); row y 3092: tan 206/169/141 from x 6846 to x 6911; strip at y 3160: 206/169/141; bottom band under the rail 205/155/137 (Ambiguity 19) |
 | Load | band y 3078-3103 from the region west under a poly block (6748-6798, 3028-3120) to the supply rail's contact region (6692-6742, 3058-3160), contacts (6705,3078) and (6705,3136). The block's top runs east as an arm (y 3028-3048) onto a stub (6818-6836, 3034-3084) north of the region: buried contact (6804-6834, 3024-3052) | block: orange in the open at x 6750 from y 3031 to y 3116, edge lines at y 3076 and y 3104; arm: orange in the gap x 6792-6801 at y 3038; stub: tan from y 3036 to the region (column x 6828), with two duller patches at y 3044-3048 and y 3056-3060 |
 
@@ -691,7 +691,7 @@ by place. The equations below wait on this.
 
 **What it would mean if gate row 1 were `tc1_o3740`** (not claimed): `tc1_o3740` =
 NOR(`r8_b0_q_n`, `tc1_x1`), so `tc1_o3095` would be `r8_b0_q_n` AND NOT `tc1_x1` AND NOT
-`tc1_m7100`. In any case cell B gives `tc1_o3527` = (`tc1_m7100` OR `tc1_l4_out`) AND NOT
+`tcw_o3240`. In any case cell B gives `tc1_o3527` = (`tcw_o3240` OR `tc1_l4_out`) AND NOT
 `tc1_o3095`.
 
 **The metals over the cell.** `tc1_o3740`'s thin metal: bright over the bottom region
@@ -708,7 +708,7 @@ y 3257-3263 in both chips, over plain field in the clean shot: nothing there to 
 ## Cell D: the pull-down north of cell C, and where `tc1_o3740` goes (run 10, 2026-11-17; traced, extracted)
 
     tc1_o2950 = NOT r4_b0_q                        (traced; the load's gate tie is `?`)
-    tc1_o3095 = NOR(tc1_o2950, tc1_x1, tc1_m7100)    (assumed: join J4 below)
+    tc1_o3095 = NOR(tc1_o2950, tc1_x1, tcw_o3240)    (assumed: join J4 below)
     tc1_o3740 = NOR(r8_b0_q_n, tc1_x1_u)             (as before; it goes to the bus line y 2598 if J6 holds)
 
 Two transistors (pull-down 46/18, load 28/51) at x 6690-6990, y 2800-2990, and the route of the
@@ -772,7 +772,7 @@ before the review reported: J5 and J6 stay only with direct support in the photo
    right VSS rail to the contact (7858,2596), and on east as metal (`x1.png`): the form of the
    line y 2641. `tools/follow.py 7900 2598 E` ends it at (9056,2595); drawn to x 8350.
 
-Metals that pass over the route without contact: `tc1_m7100`'s metal over the row at
+Metals that pass over the route without contact: `tcw_o3240`'s metal over the row at
 x 7091-7110 (bright between the row's two edge bars, no hole: text map); another net's metal on
 track y 2641, which lies lengthwise on the poly y 2630-2648 from the corner to x 7272 (trap 13;
 no ring at the corner, no hole; two vertical metals crossing that poly at x 7308-7320 and
@@ -811,7 +811,7 @@ pad with a contact from which a metal runs south and east; the four metals nest.
 
 | Line | From the west | Pad and contact | Metal | Then |
 |---|---|---|---|---|
-| `tc1_m7100` | poly row y 2652-2666 | P4 (6927-6963, 2663-2698), contact (6946,2680) | south at x 6940-6956, east along y 2762-2776 to x 7108 | the corner into the channel metal x 7091-7110 (no contact there), which runs south to the contact (7100,3180): cells A and C |
+| `tcw_o3240` | poly row y 2652-2666 | P4 (6927-6963, 2663-2698), contact (6946,2680) | south at x 6940-6956, east along y 2762-2776 to x 7108 | the corner into the channel metal x 7091-7110 (no contact there), which runs south to the contact (7100,3180): cells A and C |
 | `r8_b5_q` | poly row y 2612-2626 | P3 (6972-7008, 2620-2655), contact (6990,2637) | south, east along y 2730, south at x 7184-7198, east on track y 2943 | pad (7648-7682, 2927-2959), contact (7662,2943); poly east under the island's right VSS rail to x 8064, south to y 3035, east under ns1..ns6 to x 8350, where `cdp1` has it |
 | `r8_b4_q` | **metal** y 2568-2582, pad (6805-6838, 2560-2590) with contact (6818,2575), then poly row y 2566-2582 | P2 (7012-7050, 2575-2612), contact (7031,2591) | south, east along y 2685, south at x 7224-7238, east on track y 2899 | pad, contact (7706,2899); poly east to x 8107, south **lengthwise under ns1's metal** to y 2992, east to x 8350, where `cdp1` has it |
 | `r8_b7_q` | poly row y 2520-2540 | P1 (7055-7093, 2533-2570), contact (7073,2550) | south, east along y 2641 (lengthwise over `tc1_o3740`'s poly, no contact), south at x 7266-7280, east on track y 2858 | pad, contact (7662,2858); poly east to x 8150, south lengthwise under ns2's metal to y 2950, east to x 8350 |
@@ -822,7 +822,7 @@ Rows: `tools/px.py row 2530 / 2574 / 2617 / 2659 6690 7130 8` and
 without a break from x 6690 to its pad. Metals: `tools/follow.py` from each pad (ends and corners
 in the trace's comments).
 
-So **`tc1_m7100` is driven from the west** (`tcw`'s region), and **R8's bits 5 and 4 go west
+So **`tcw_o3240` is driven from the west** (`tcw`'s region), and **R8's bits 5 and 4 go west
 through this field**: `cdp1` names the two polys where they leave the datapath
 (`trace/cdp1.txt`: `r8_b5_q` along y 3024 and `r8_b4_q` along y 2985, both drawn to x 8340), and
 the full extraction joins them to these lines by overlap. `r8_b7_q` and `r8_b6_q` are the
@@ -915,9 +915,9 @@ Run 11 drew the field's lines to x 6750 and `tl6` drew its own to x 6400. Betwee
 - **Row y 2612-2626** (`r8_b5_q`): salmon under the ground branch from x 6750 to its end at x 6507, open poly
   x 6445-6505, then a pad (6426,2619) (hole in the clean shot, ring and bright centre in both metal shots), on
   which `tl6`'s metal y 2619 (`r8_b5_q`) ends from the west. No branch (`eof_tee`: none).
-- **Row y 2652-2666** (`tc1_m7100`): the same build one track south: salmon under the branch, a pad
+- **Row y 2652-2666** (`tcw_o3240`): the same build one track south: salmon under the branch, a pad
   (6469,2661), and the metal y 2652-2668 west to x 6400, which `tl6` draws on to `tcw`'s track x 6276
-  (the wire `tcw` called m6278). So `tc1_m7100` = the wire `tcw` called m6278: the input of `tc1`'s NORs `tc1_o3095` and `tc1_o3353` is
+  (the wire `tcw` called m6278). So `tcw_o3240` = the wire `tcw` called m6278: the input of `tc1`'s NORs `tc1_o3095` and `tc1_o3353` is
   the wire that gates two pull-downs of `tcw` (pair 2: low through `lc3_w9947` AND it). Its source is still
   not known (`tcw`'s track is not followed south of its pads).
 - **The ground branch** (y 2614-2666, from `tc1`'s rail x 6858-6906) ends at x 6507 and turns south there
@@ -947,10 +947,10 @@ Run 11 drew the field's lines to x 6750 and `tl6` drew its own to x 6400. Betwee
 ### Names
 
 Aliases in `trace/tc1.txt`: `r8_b5_q` over the wire `bc1` called s0, `r8_b4_q` over the wire `bc1` called s1, `r8_b6_q` over the wire `tl6` called p6101,
-`r8_b7_q` over the wire `tl6` called p6143 and the wire `tc1` called bus2858, `tc1_m7100` over the wire `tcw` called m6278. The extraction shows each net
+`r8_b7_q` over the wire `tl6` called p6143 and the wire `tc1` called bus2858, `tcw_o3240` over the wire `tcw` called m6278. The extraction shows each net
 under R8's name. **Merged equations whose text changes** (the nets are the same; only `bc1`'s decode on main):
 `r8_b5_q_n`, `r8_b4_q_n`, `bc1_dec10_n`, `bc1_dec01_n` now read `r8_b5_q` / `r8_b4_q` where they read
-`r8_b5_q` / `r8_b4_q`. `tc1_o3095` and `tc1_o3353` keep `tc1_m7100`.
+`r8_b5_q` / `r8_b4_q`. `tc1_o3095` and `tc1_o3353` keep `tcw_o3240`.
 
 ## Ports
 
@@ -1012,17 +1012,17 @@ Run 3's ports (the driver; region edges as drawn):
 | `tc1_x1_u` | P | x 6750, y 4385-4405, going west | ? | the poly row from the thin metal x 6968's south pad (6947,4396); seen to about x 6445 |
 | `vcc` | M | rail x 6688-6736 at y 4330 | | the supply rail, narrower here than at the driver; goes on south |
 | `r8_b0_q_n` (closed in run 11: it is `r8_b0_q_n`) | M | x 6765-6785, y 2800, going north | in | gate 1 of the second driver: the vertical poly under the supply rail's east edge ends at a pad with the contact (6772,3591), and the thin metal x 6765-6785 goes north from it (run 7); drawn to y 2800 (run 10: dark over cell D's gate-tie box, no contact drawn; the review saw it end on a contact at about (6773,2789)) (runs 8, 9: no contact over the loads of cells A and C; the dim west edge at y 3257-3263 is over plain field) |
-| `tc1_m7100` (closed in run 11: drawn north to its source) | M | x 7091-7110, y 3140, going north | in | the upper piece of the channel metal x 7091-7110, from the contact (7100,3180): gate row 1 of cell A and a gate of the next cell north. Follower: north to y 2766, west along y 2766 to x 6947, north to an end at (6949,2677) (not looked at) |
-| `tc1_m7100` | P | x 6975, y 3170-3190, going west | out of this wire | the row from the contact (7100,3180) goes on west across the column under the thin metal x 6941-6956 (a gate of the next cell north, not drawn) |
+| `tcw_o3240` (closed in run 11: drawn north to its source) | M | x 7091-7110, y 3140, going north | in | the upper piece of the channel metal x 7091-7110, from the contact (7100,3180): gate row 1 of cell A and a gate of the next cell north. Follower: north to y 2766, west along y 2766 to x 6947, north to an end at (6949,2677) (not looked at) |
+| `tcw_o3240` | P | x 6975, y 3170-3190, going west | out of this wire | the row from the contact (7100,3180) goes on west across the column under the thin metal x 6941-6956 (a gate of the next cell north, not drawn) |
 | `tc1_m7056` (alias of `tc1_o3740`, through `?` items) | M | x 8350, y 2591-2604 (the bus line y 2598), going east | out | `tc1_o3740` = NOR(`r8_b0_q_n`, `tc1_x1_u`) if join J6 of Ambiguity 20 holds. The follower gives the metal's end at (9056,2595): not looked at |
-| `tc1_m7100` (run 11; replaces the row above) | P | x 6750, y 2652-2666, going west | **in** | the poly row that feeds the channel metal x 7091-7110 through pad P4; its driver is west of x 6750 |
+| `tcw_o3240` (run 11; replaces the row above) | P | x 6750, y 2652-2666, going west | **in** | the poly row that feeds the channel metal x 7091-7110 through pad P4; its driver is west of x 6750 |
 | `r8_b5_q` | P | x 6750, y 2612-2626, going west | out (through) | R8 bit 5 from the datapath (`cdp1` at x 8340-8350, y 3019-3035), through the bus track y 2943 |
 | `r8_b4_q` | M | x 6750, y 2568-2582, going west | out (through) | R8 bit 4 from the datapath (`cdp1` at x 8340-8350, y 2976-2992), through the bus track y 2899; the follower takes the metal west and south to an end at (6189,4402) |
 | `r8_b7_q` | P | x 6750, y 2520-2540 (west); x 8350, y 2933-2950 (east) | ? | through line on the bus track y 2858 |
 | `r8_b6_q` | P | x 7117-7133, y 2500 (north); x 8350, y 2890-2907 (east) | ? | through line on the bus track y 2814 |
 | `tl4_w5068` | P / M | poly x 7160-7176 at y 2500 (north); metal x 8350, y 2677-2691 (east) | ? | through line on the bus track y 2684 |
 | `c4l_l3` | P / M | poly x 7201-7218 at y 2500 (north); metal x 8350, y 2546-2560 (east) | ? | through line on the bus track y 2554 |
-| `vss` | M | the rail x 6858-6906 at y 2500 (it goes on north under a wide metal); its branch y 2614-2666 at x 6750, going west (over the rows of `r8_b5_q` and `tc1_m7100`, no contact) | | |
+| `vss` | M | the rail x 6858-6906 at y 2500 (it goes on north under a wide metal); its branch y 2614-2666 at x 6750, going west (over the rows of `r8_b5_q` and `tcw_o3240`, no contact) | | |
 | `r4_b0_q` | M | north end on the contact (6815,2833) (run 10) | ? | its gate is cell D's pull-down; its source is at its other end |
 | `vss` | M | rail x 6858-6906 at y 2800 (run 10); x 6861-6932 at y 3905; x 6858-6908 at y 4380 (it narrows at y 4238) | | goes on both ways, not followed |
 | `vcc` | M | rail x 6690-6748 at y 3990 and y 4228 | | the same; `tcw` draws it at y 3440-3900 |
@@ -1200,7 +1200,7 @@ and touches neither (field at y 3896-3908 and 4056-4070, measured).
    y 2598 goes; whether anything else drives it; a stripped shot of another die for J5.
 
 **Note from `tcw` (coordinator, 2026-11-17).** The row `tc1_x1_u` (y 4383-4401) has a driver
-of its own in `tcw`: `tc1_x1_u` = NOT `tcw_m6362c` (`notes/blocks/tcw.md`). With this file's alias
+of its own in `tcw`: `tc1_x1_u` = NOT `tcw_o3820` (`notes/blocks/tcw.md`). With this file's alias
 `@alias tc1_x1 tc1_x1_u`, `tc1_x1` has two inverters on it (AMB-020); this bears on Ambiguities 13
 and 17.
 
@@ -1474,7 +1474,7 @@ is what was reviewed): the supply rail's east edge measures about x 6732-6734 ov
 y 3336-3402 (drawn 6742; the band still reaches the block); gate row 2 reads y 3386-3406 in
 the clean shot (drawn 3388-3403: L nearer 20 than 15).
 Not checked by the reviewer: which supply each rail is; anything north of y 3140 (the route
-of `tc1_m7100`, the cell north, a follower candidate at (6948,3210)); the contact
+of `tcw_o3240`, the cell north, a follower candidate at (6948,3210)); the contact
 (7100,3395) and the C-shaped poly (earlier runs); the exact shape of the arm, stub and
 buried contact at (6800-6812, 3378-3400), too blurred at 9x: only the arm-to-stub tie is
 supported.
@@ -1570,7 +1570,7 @@ the patch under the contact (6948,2977) no longer overlaps the band's end, and t
 now `tc1_p3051` to `tc1_o2950` and `tc1_m7056` to `tc1_o3740`. Against `1fea1ff` this splits
 one net in two and takes `r4_b0_q` out of `tc1_o3740`'s equation; against main (`d10a1eb`)
 `tc1_o3740`'s equation is unchanged and the new ones are `tc1_o2950` = NOT `r4_b0_q` and
-`tc1_o3095` = NOR(`tc1_m7100`, `tc1_o2950`, `tc1_x1`).
+`tc1_o3095` = NOR(`tcw_o3240`, `tc1_o2950`, `tc1_x1`).
 
 Round 1: no reviewer finding changes a connection; join J5 taken out by the tracer, which does. Fix check next.
 
@@ -1611,7 +1611,7 @@ branch; every cross-under pad. It looked at 4-5x in two or more shots and measur
 `px.py`, `textmap.py`, `follow.py`, `railprof.py`, `opendiff.py`.
 
 - Finding 1, **geometry only**: the rail's west branch is about 55 px wide (y 2614-2666), not
-  18: it lies over the poly rows of `r8_b5_q` and `tc1_m7100`, whose inner edges are the dark
+  18: it lies over the poly rows of `r8_b5_q` and `tcw_o3240`, whose inner edges are the dark
   lines y 2628 and y 2648; no contact to either row (no ring, no hole). Checked
   (`tools/px.py col 6790 2600 2676 3 metal,metal1,acid1b`: the outer bands 166-201 red in chip 2
   and 145-183 in chip 1 against 147-156 and 118-126 for the same rows in the open at x 6915; the
@@ -1706,8 +1706,8 @@ Round 1: no findings that change a connection.
   on ns3 and ns5 (chip 2 has blemishes, chip 1 does not) still stands.
 - **Channel x 7000-7170**: all four verticals are drawn to their ends south of y 3085
   (run 9: x 7003-7023 = `tc1_o3095` from the contact (7010,3093); x 7048-7068 = `tc1_x1`
-  from the contact (7056,3138)), and `tc1_m7100` (x 7091-7110) is drawn to its source in the top bus field (run 11); `tc1_o4020` (drawn). North of y 3085 the channel is
-  bare field up to the top bus field, with only `tc1_m7100`'s and `tc1_o4020`'s metals passing (run 11, one 3.3x view).
+  from the contact (7056,3138)), and `tcw_o3240` (x 7091-7110) is drawn to its source in the top bus field (run 11); `tc1_o4020` (drawn). North of y 3085 the channel is
+  bare field up to the top bus field, with only `tcw_o3240`'s and `tc1_o4020`'s metals passing (run 11, one 3.3x view).
 - Top bus field y 2500-2975: all ten tracks drawn (run 11).
 - Far ends of ns3..ns6; `tc1_x1`, `db_b6` (all in the Ports table).
 
@@ -1756,9 +1756,9 @@ Round 1: no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-22)
 
-- **`tc1_m7100`'s source is found** (`tcw` run 5): it is `tcw_o3240` = NOT(`tcw_m6320` AND `tcw_o3550` AND (`tcw_m6362a` OR `lc3_w9947`)), one output of a toggle flip-flop, through a
-  buried contact and the pad (6272,3178). `tcw_o3240` is the canonical name, so the extraction prints `tc1_o3095` = NOR(`tc1_o2950`, `tc1_x1`, `tcw_o3240`) and
+- **The source of the metal x 7100 is found** (`tcw` run 5): it is `tcw_o3240` = NOT(`tcw_m6320` AND `tcw_o3550` AND (`tcw_m6362a` OR `lc3_w9947`)), one output of a toggle flip-flop, through a
+  buried contact and the pad (6272,3178). The extraction prints `tc1_o3095` = NOR(`tc1_o2950`, `tc1_x1`, `tcw_o3240`) and
   `tc1_o3353` = NOR(`tc1_l4_out`, `tcw_o3240`).
-- "`tc1_x1_u` = NOT `tcw_m6362c`": `tcw_m6362c` is `tcw_o3820`, the field latch's inverse output (`tcw` run 6; AMB-020, R86).
+- `tc1_x1_u` = NOT `tcw_o3820`, the inverse output of the latch gated by `rst_ck` (`tcw` run 6; AMB-020, R86).
 - The supply rail x 6690-6742 ("on north: not followed") ends at y 2698; `tcw` draws it from there to y 2900. The pocket `D 6688,2905:6738,3000` reaches y 3020; `tcw` draws the
   south part (`tcw` run 4).

@@ -9,5 +9,5 @@ clk_lc     M      6450,8292-8310   out  the staircase line from the clock invert
 ck_out        P      7475,8722-8745   in   the poly of eofw's corner pad (7446,8732): the gate of the clock inverter
 cur_eq_q_n    P      7592,8853-8875   out  the cursor match latch's output (active low): the row y 8864 from the pad (7834,8862), onto busl's row under the wide rail
 rst_b         P      7900,8505-8525   in   eof's row from the pad (7878,8315): a gate of the cursor match latch beside row A
-db_b6         M      8066-8086,7805   in   c1's bit line (cdp3_bl_c1) onto cdp2's bus-line metal (its cell line ends at y 7821): one net, by drawn metal since 2026-12-21
+db_b6         M      8066-8086,7805   in   c1's bit line onto cdp2's bus-line metal (its cell line ends at y 7821): one net, by drawn metal since 2026-12-21
 db_b7         M      9291,5070        in   cdp1's pad of db_b7: from here the bus line runs round the west logic to c0's bit line (db_b7)

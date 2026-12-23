@@ -196,7 +196,7 @@ shot, y 4455-4745) shows seven straight polys at the same x in every gap between
 y 2518-2542 in the open, across x 6400; U10 comes from the east along y 2573 and turns south at
 (6146,2573); U11 comes from the east along y 2619 and turns south at (6190,2619) (its metal
 ends on a pad at about (6413,2617), 13 px beyond the strip's edge: seen on `w2.png`, not
-drawn). `tcw`'s track x 6276 (`tc1_m7100`, drawn by `tcw` to y 2700) runs on north to a corner
+drawn). `tcw`'s track x 6276 (`tcw_o3240`, drawn by `tcw` to y 2700) runs on north to a corner
 (6276,2665) and east across x 6400: drawn here.
 
 **South of the field**, one more metal of the nest: `tc2`'s row y 5003 (`ck_a`) runs on
@@ -326,7 +326,7 @@ gives the same pairing. The three south pads (6275,6152), (6318,6110), (6360,615
 *Joins to other blocks.* `tc2`'s `M 6400,6026 x6406 y6112` (`r8_b5_q`), `M ... y5611 x6396`
 (`lc3_w9947`), `M ... y5567 x6400` (`ck_a`), `P 6610,5003 x6400` (`ck_a`),
 `P 6400,5161:6503,5185` (`tc2_o5175`), its `vss` metal at (6400, 6198-6243); `tcw`'s pad
-`P 6258,4388:6292,4422` (`lc3_w9947`) and its metal `M 6276,... y2700` (`tc1_m7100`); `r9m`'s
+`P 6258,4388:6292,4422` (`lc3_w9947`) and its metal `M 6276,... y2700` (`tcw_o3240`); `r9m`'s
 pad and contact at (5845,5043) under the south end of `r9m`'s metal x 5848 (`tc2_o5175`); the pad and contact are drawn here (neither block had them: see Review round 1). `tools/amr_at.py` gives the joined name on every piece of ten of the joins at once and on this one after that contact was drawn. Note: an `@alias` does not connect anything: it only says which name a net keeps once the geometry makes it one net.
 *Copies.* None: no cell is placed.
 
@@ -434,7 +434,7 @@ metal is `r9m`'s, which `@requires tl5` does not load). `.venv/bin/python tools/
 **`tcw`'s bus inside the strip** (x 6205-6400, y 2700-4420; run 1's Not done) read by the same two-chip test
 (`tl5_tracks.py v X 2670 4425` for X = 6233, 6276, 6320, 6363) and the pad scan
 (`tl6_padround.py --region 5683,2500:6400,6350 --flag`): each metal stretch and each gap is the one `tcw`
-and `fld` draw (the track x 6276 is three metals: `tc1_m7100` to the pad (6272,3178), `lc3_w9947` y 3696-3919,
+and `fld` draw (the track x 6276 is three metals: `tcw_o3240` to the pad (6272,3178), `lc3_w9947` y 3696-3919,
 `fld_a_in` y 3957-4188, then `lc3_w9947` again from y 4219 with 30 px of bare ground between). Two geometry
 notes for `tcw` (handoff): `M 6276,2700 y3225` runs 35 px past its end pad (6272,3178) (no metal
 y 3187-3695); the last leg of `lc3_w9947` is drawn on x 6282 and lies on x 6272-6279.
@@ -477,7 +477,7 @@ The same ports are in `ports.d/tl6.txt`. West-side ports carry `tl5`'s names (al
 | `r8_b7_q` | poly | (6400, 2520-2540) | ? | the poly along y 2530 from U9's pad (6105,2552) |
 | `r8_b4_q` | metal | (6400, 2567-2579) | ? | U10's north end, from the east |
 | `r8_b5_q` | metal | (6400, 2613-2625) | ? | U11's north end; ends on a pad at about (6413,2617), not drawn |
-| `tc1_m7100` | metal | (6400, 2659-2671) | ? | `tcw`'s track x 6276, from its corner (6276,2665) |
+| `tcw_o3240` | metal | (6400, 2659-2671) | ? | `tcw`'s track x 6276, from its corner (6276,2665) |
 | `ck_a` | poly | (6400, 4994-5012) | ? | onto `tc2`'s row y 5003 |
 | `tc2_o5175` | poly | (6400, 5163-5183) | in | onto `tc2`'s row y 5173 (its NOR's output) |
 | `tc2_o5175` | poly | (5843, 5035-5055) | ? | into `r9m`'s pad (5845,5045) (`tc2_o5175`) |

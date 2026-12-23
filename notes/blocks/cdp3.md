@@ -54,8 +54,8 @@ Which columns each row occupies:
   that holds it while `ck_out` is low: `cur_eq_q`, and its inverse `cur_eq_q_n`, which goes to the six-input NOR
   `bc2_w15739` at the head of the cursor's path (AMB-047 resolved; R51 done for the cluster).
 - **The bit lines are the data bus**, all eight: c2..c7 are `db_b5`..`db_b0`, c1 is `db_b6`, c0 is `db_b7`.
-  c1's is joined to `cdp2`'s metal by drawn metal since 2026-12-21 (before: by the alias only); the alias
-  `cdp3_bl_c1` is the next refresh's to drop.
+  c1's is joined to `cdp2`'s metal by drawn metal since 2026-12-21 (before: by an alias only), and one
+  name since the refresh of 2026-12-23.
 - **Clocks**: `clk_lc` = NOT `ck_out` (the wide inverter x 7475-7780, y 8640-8850) and U1, `cdp3_w8063` = NOT
   `clk_lc`, the latch's enable.
 - The channels B, D and G with their tracks to both edges.
@@ -199,7 +199,7 @@ Where row C has no cells there is one gate. Its pull-down chain is a diffusion
 rail at the bottom (8000,9378); its load is a poly block 8116-8150 over a strip to a VCC
 contact (8178,9275) under a wide VCC metal that becomes c1's VCC rail.
 
-    cur_eq_n = NAND(bus_eq_r15, g_eq_r14)        (until 2026-12-17 extracted as cdp3_bl_c1: see below)
+    cur_eq_n = NAND(bus_eq_r15, g_eq_r14)        (until 2026-12-17 extracted as c1's bit line: see below)
 
 - `bus_eq_r15` (gate 1, y 9279-9300): poly from the west edge along y 9450 to a contact
   (7765,9448), a metal bar east along y 9451, up the lower piece of the x 7880 line to
@@ -731,7 +731,7 @@ south pad; the crossing (metal bright between two 4-6 px edge bars, no widening,
 (one poly from the pad to x 7918, no ring, hole or widening under the metal x 7874-7886, field north and
 south of it at the port); nothing else leaving the pad (field north; a field stripe x 7812-7816 against
 `cdp3_w8063`'s poly strip on the west; field y 8662-8674 on the south); the extraction (the new pieces on
-`cur_eq_q_n`'s net, apart from `cdp3_w8063` and `cdp3_bl_c1`).
+`cur_eq_q_n`'s net, apart from `cdp3_w8063` and c1's bit line).
 
 No finding that changes a connection. Geometry only, fixed: the pad's south edge is at y ~8658 (drawn to
 y 8664; now y 8660).
@@ -784,7 +784,7 @@ past the metal both ways); the pad has no arm east or west (`tools/textmap.py`, 
 its north ring; `tools/follow.py --gap 10` from the pad south to y 7878 and from y 7823 north through the pad; nearest
 other metal x 8018-8031 with bare ground at x 8044-8058 in both chips; no contact hole in y 7805-7860; `tools/opendiff.py`
 none; c2 and c3 the same bars at the same y; full extraction 0 errors, 0 warnings; `tools/openports.py --prefix cdp3` 12
-joined, 0 far; `tools/unsure.py --names 'db_b6|cdp3_bl_c1'` 0; a view at 5.5x in four shots and an overlay of both files.
+joined, 0 far; `tools/unsure.py --names` for `db_b6` and c1's line 0; a view at 5.5x in four shots and an overlay of both files.
 
 - Finding (comment only, confirmed by the tracer's own `px.py col 8076`: dark at y 7793-7802, bright at 7805-7808, dark at
   7811-7814 with the clean shot 92/62/51): the notes called the bar y 7810-7817 the pad's south ring; the ring is the bar
@@ -793,7 +793,7 @@ joined, 0 far; `tools/unsure.py --names 'db_b6|cdp3_bl_c1'` 0; a view at 5.5x in
   `tools/t.sh cdp3 sameconn.py 0543a89c` ends `connections identical`, and `.venv/bin/python tools/sameconn.py 0543a89c`
   ends `connections identical`.
 - What the piece itself changes, against the commit before it (`.venv/bin/python tools/sameconn.py c7c5f9ad`: 31 lines, all
-  of them `cdp3_bl_c1` and `db_b6` becoming one drawn net, 2518 to 2517 nets): intended, and checked by the reviewer.
+  of them c1's bit line and `db_b6` becoming one drawn net, 2518 to 2517 nets): intended, and checked by the reviewer.
 - Not checked: `cdp2`'s own line north of the pad (y 7551-7770; centre-line dark stretches of 16-20 px, e.g. y 7648-7668,
   where the body is narrow and lies west at x 8068-8078, protected cream in the clean shot: read as metal at one look, not
   reviewed), and `cdp2`'s cell geometry round the land.
@@ -804,7 +804,7 @@ Round 7 (at 0543a89c): no findings that change a connection.
 
 - "Row I (y 11050-11200+) ... not traced" and Not done: it is the top of `cdp4`'s comparator row (the bus lines against R15), traced in `cdp4` run 3; lines e and f pass through it with no contact. The uncertain metal pieces of the bit lines and line f at y 11048-11200 were removed from `trace/cdp3.txt` (`cdp4` draws the same metals firm; `tools/sameconn.py`: connections identical).
 - `bus_eq_r15` ("in"): its driver is `cdp4`'s comparator: `bus_eq_r15` = NOR of the eight "not equal" nodes `cdp4_xr_s#_ne`.
-- Ambiguities, "A gate driving a bit line" (reading (a), the `?B` at 8081-8105 x 9221-9254): the NAND's output is extracted on `cdp3_bl_c1`, which is now known to run on south as `cdp4`'s in track of slice 1, the data line of R15's latch, and both NAND inputs are the two comparators' match lines. A gate output on a register's data line adds to the doubt on reading (a); the box is to be read again (the master list's row `cdp3` (continue)).
+- Ambiguities, "A gate driving a bit line" (reading (a), the `?B` at 8081-8105 x 9221-9254): the NAND's output is extracted on `db_b6`, which is now known to run on south as `cdp4`'s in track of slice 1, the data line of R15's latch, and both NAND inputs are the two comparators' match lines. A gate output on a register's data line adds to the doubt on reading (a); the box is to be read again (the master list's row `cdp3` (continue)).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20, second batch)
 

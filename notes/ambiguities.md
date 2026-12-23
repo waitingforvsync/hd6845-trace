@@ -480,8 +480,8 @@ are firm; the dark spot (6548,4188) is over field. The checks above that ruled t
 
 `notes/blocks/tcw.md`, "Stretch B, east side". All three are in the trace as `?` items:
 
-1. **The two output nodes at y 3326 and y 3437 are one** (`tcw_o3326`, alias
-   `tcw_o3437`): a 24 px strip x 6588-6612 between their arms. Evidence: an outlined band
+1. **The two output nodes at y 3326 and y 3437 are one** (`tcw_o3326`):
+   a 24 px strip x 6588-6612 between their arms. Evidence: an outlined band
    there in both metal shots; in the chip-2 stripped shot it is plain tan (that shot's
    diffusion colour) while the two gate-poly ends beside it are orange; in the chip-1
    fringed shot khaki. Against: the clean shot's class map gives the neighbouring strip
@@ -491,7 +491,7 @@ are firm; the dark spot (6548,4188) is over field. The checks above that ruled t
 2. **The inverter at y 3519 has a load** whose gate (block (6625-6680, 3540-3570)) is tied
    to the output at its west end. The block and the arm under it are plain; the tie is
    placed by analogy with the gate above.
-3. **Its output leaves on the bus metal `tcw_m6362b`**: the node's west end meets the end
+3. **Its output leaves on the bus metal x 6362, y 3441-3570**: the node's west end meets the end
    of the poly from the pad (6385,3567). Both ends are seen (class map); the buried
    contact is not.
 
@@ -519,7 +519,7 @@ whose connection is not found" is settled: it is the output `tcw_o3240`.
 **Resolved 2026-12-22** (`tcw` runs 5 and 6, Tom Seddon, merged 2c02986e, 5b56a075; review rounds 5 and 6). (1) The strip x 6588-6610,
 y 3316-3447 is diffusion and joins the two arms. (2) The tie of `tcw_o3550`'s load is a buried contact (6615-6652, 3497-3526) north of the
 plate, not at its west end: the same net. (3) The output's buried contact (6448-6486, 3548-3580) is firm, and so is the bus metal
-`tcw_m6362b`. `tcw_o3240` = `tc1_m7100`; its equation is firm.
+x 6362, y 3441-3570. `tcw_o3240` leaves on the bus metal x 6276 to `tc1`; its equation is firm.
 
 ## AMB-016: two buried contacts in the gate column's top stretch (2026-11-16)  (resolved 2026-12-22, `tcw` run 4: both firm)
 
@@ -653,9 +653,9 @@ Updated 2026-11-17 (evening). `tc1` is done (runs 10-11): twice in its gate colu
 output runs up to a contact of a line a larger gate already drives (`tc1_o4280` on `tc1_x1`;
 `tc1_o2950` on `tc1_o3740`, the notes' J5), and both joins are left out; if one is ever shown,
 the other becomes likely. J4 and J6 are drawn `?`. Then `tcw` (run 2) found that the row
-`tc1_x1_u` (y 4383-4401) is the output of `tcw`'s last inverter, `tc1_x1_u` = NOT `tcw_m6362c`.
+`tc1_x1_u` (y 4383-4401) is the output of `tcw`'s last inverter, `tc1_x1_u` = NOT `tcw_o3820`.
 Because `trace/tc1.txt` aliases `tc1_x1_u` to `tc1_x1` (through J2, `?P`), the extraction now
-gives **`tc1_x1` = NOR(`ras_o0_sel1`, `tcw_m6362c`)**: two inverters with their outputs on one
+gives **`tc1_x1` = NOR(`ras_o0_sel1`, `tcw_o3820`)**: two inverters with their outputs on one
 line, i.e. a wired NOR with two loads (DEPENDS: without the `?` items it falls apart). Either
 that is the design, or J2 (or `shm`'s `?B`, J3) is wrong. First to re-read: the joins at `tc1`'s
 pads (6962,4268) and (6968,3905).
@@ -670,7 +670,7 @@ west to `tc1`'s gate is the counter bus line `r7_b0_q`, which has no driver in t
 Updated 2026-12-19 (from `rdp2` run 2, merged 1fa32041): `cnt_bus_c` (old name) has its driver: it is `r7_b0_q`, R7's bit 0, so
 `tc1_o4280` = NOT `r7_b0_q`, and `tc1_o2950` = NOT `r4_b0_q` (`cnt_bus_b` (old name), R4's bit 0). Both stay marked by this block's own items.
 
-Updated 2026-12-22 (`tcw` runs 6 and 7, Tom Seddon, merged 5b56a075, 110591db): the wire `tcw_m6362c` is `tcw_o3820`, the inverse
+Updated 2026-12-22 (`tcw` runs 6 and 7, Tom Seddon, merged 5b56a075, 110591db): the lower metal x 6362 is `tcw_o3820`, the inverse
 output of the field latch, so `tc1_x1_u` = NOT `tcw_o3820`, firm: with the join, `tc1_x1` = NOR(`ras_o0_sel1`, `tcw_o3820`). The second
 driver is real; only the join is in question.
 

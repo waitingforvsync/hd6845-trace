@@ -438,8 +438,7 @@ N P 9650,10757 wr_r13
 # --- bit lines between the two register rows (c1..c7), and line f (c2..c7 only: in c0 and c1 block B
 # of the row H cell lies in the open, so no line f passes there). Seen at 0.95x in c1, 1.6x in c4.
 M 8076,9555 y10690 w=20
-N M 8076,9600 cdp3_bl_c1
-@alias db_b6 cdp3_bl_c1                # (2026-12-17: one metal, see the NAND's section below)
+N M 8076,9600 db_b6
 M 8466,9555 y10690 w=20
 N M 8466,9600 db_b5
 M 8857,9555 y10690 w=20

@@ -859,11 +859,11 @@ P 6725,3578:6760,3605              # joined west to the top of the vertical poly
 # =====================================================================================
 # Cell A: the NOR north of cell B (x 6690-7160, y 3240-3420), with its upper input's poly
 # from the contact (7100,3180).  Run 8, 2026-11-17.
-#     tc1_o3353 = NOR(tc1_m7100, tc1_l4_out)
+#     tc1_o3353 = NOR(tcw_o3240, tc1_l4_out)
 # The east side is cell B's, 172 px north, on the same diffusion column x 6928-6968 under
 # the thin metal x 6941-6956: finger of the rail-contact region / gate row 1 / middle node
 # (output) / gate row 2 / cell B's upper finger.
-#   gate row 1 (tc1_m7100): y 3301-3319, x 6915-7004. At its east end it turns north as a
+#   gate row 1 (tcw_o3240): y 3301-3319, x 6915-7004. At its east end it turns north as a
 #     poly in the open, x 6986-7006 (its east edge under the margin of the channel metal
 #     x 7003-7023: no ring on that metal, no hole), to y 3172, where it meets a row
 #     y 3170-3190 that runs east under the channel metals x 7013 and x 7058 to a pad with
@@ -908,7 +908,7 @@ P 6914,3170:7100,3190              # the row east to the pad; west of the corner
 P 7082,3162:7118,3200              # pad
 C 7100,3180                        # bright centre in a dark ring in both metal shots, green hole in the clean shot
 M 7100,3140 y3190 w=19             # the channel metal x 7091-7110, upper piece: from the north (the follower: north to y 2766, west along y 2766 to x 6947, north to its end at (6949,2677)); not drawn north of y 3140
-N M 7100,3150 tc1_m7100
+N M 7100,3150 tcw_o3240
 
 # ---- output
 B 6940,3338:6970,3374
@@ -921,12 +921,12 @@ B 6808,3394:6838,3420
 
 # =====================================================================================
 # Cell C: the three-input NOR north of cell A (x 6690-7080, y 2940-3240).  Run 9, 2026-11-17.
-#     tc1_o3095 = NOR(tc1_p3051, tc1_x1, tc1_m7100)     (tc1_p3051: gate row 1's poly; its source is open)
+#     tc1_o3095 = NOR(tc1_p3051, tc1_x1, tcw_o3240)     (tc1_p3051: gate row 1's poly; its source is open)
 # On the same column x 6928-6968 under the thin metal x 6941-6956, top to bottom:
 #   finger of rail-contact region 1 (contact (6887,3015)) / gate row 1 (y 3042-3060) /
 #   middle node with the output's buried-contact box (6940-6970, 3077-3113) /
 #   gate row 2 (y 3127-3146, tc1_x1) / finger of rail-contact region 2 (contact
-#   (6877,3146)) / gate row 3 (y 3170-3190, tc1_m7100: drawn in the section "Cell A") /
+#   (6877,3146)) / gate row 3 (y 3170-3190, tcw_o3240: drawn in the section "Cell A") /
 #   bottom region (y 3190-3231).
 # The bottom region is the output node too: it runs west as a band y 3206-3222 under the
 # rail, north as a strip x 6818-6836 under r4_b0_q to the region (6804-6836, 3080-3106),
@@ -1062,7 +1062,7 @@ M 6974,2941 x7056 y2806 w=14       # follower: corner (7056,2938), end (7055,280
 N M 7056,2880 tc1_m7056
 P 7046,2795:7078,2826              # pad
 C 7054,2812 s=14x14                # bright centre (7050-7060, 2806-2818) in a dark ring in both metal shots, green hole in the clean shot
-P 7048,2782:7177,2798              # row east. NOT joined to the poly on the same y west of x 7026 (plain ground x 7033-7045, row profile y 2790). tc1_m7100's metal passes over at x 7091-7110: bright between the row's two edge bars, no hole
+P 7048,2782:7177,2798              # row east. NOT joined to the poly on the same y west of x 7026 (plain ground x 7033-7045, row profile y 2790). tcw_o3240's metal passes over at x 7091-7110: bright between the row's two edge bars, no hole
 P 7162,2630:7177,2798              # north, under the bus metals y 2684 and y 2727 (uniform poly, no pad)
 P 7162,2630:7438,2648              # east, lengthwise under another net's metal on track y 2641 as far as x 7272 (no ring at the corner: text map); two vertical metals cross it at x 7308-7320 and x 7353-7365 (bright through, no hole); in the open from x 7379
 P 7420,2590:7438,2648              # north to the pad
@@ -1083,7 +1083,7 @@ M 7850,2597 x8350 w=13             # on east over the datapath (follower: end (9
 # (the block (6750-6850, 2680-2775) is open field: khaki in the clean shot, red = green
 # in the chip-2 stripped shot).  Four lines come from the west, cross under the rail in
 # poly, rise to metal on the pads P4..P1 and run east; three polys come from the north.
-#   row y 2652-2666 -> P4 -> metal -> tc1_m7100's channel metal (its source)
+#   row y 2652-2666 -> P4 -> metal -> tcw_o3240's channel metal (its source)
 #   row y 2612-2626 -> P3 -> metal -> bus track y 2943 -> poly east     r8_b5_q (the datapath's name: cdp1 draws this poly from the east to x 8340)
 #   metal y 2575 -> pad -> row y 2566-2582 -> P2 -> metal -> track y 2899   r8_b4_q (the same)
 #   row y 2520-2540 -> P1 -> metal -> track y 2858 -> poly east         r8_b7_q
@@ -1096,7 +1096,7 @@ M 7850,2597 x8350 w=13             # on east over the datapath (follower: end (9
 M 6882,2500 y2800 w=48             # the rail (vss), on north to the region's edge, where a wide horizontal metal lies (y < 2512: pink across x 6840-6925 at y 2505)
 M 6750,2640 x6860 w=52             # its branch west, y 2614-2666 (review of run 11: wider than the bright middle band y 2630-2648; it lies over the two poly rows y 2612-2626 and y 2652-2666, whose inner edges print through as the dark lines y 2628 and y 2648; the outer bands read 180-200 red against 150 for the same rows in the open east of the rail, and the clean shot is protected over y 2608-2668). No contact to either row: no ring, no hole. Follower: W end (6514,2639), E corner into the rail at (6886,2638); drawn from x 6750
 
-# ---- tc1_m7100's source: row y 2652-2666, pad P4, metal A
+# ---- tcw_o3240's source: row y 2652-2666, pad P4, metal A
 P 6750,2652:6962,2666              # from the west (salmon under the rail's branch and under the rail, open poly x 6922-6954)
 P 6927,2663:6963,2698              # pad P4
 C 6946,2680 s=14x14                # bright centre in a dark ring in both metal shots, green hole in the clean shot
@@ -1188,7 +1188,7 @@ P 6758,2772:6792,2802              # pad: salmon with a green hole (6768-6782, 2
 C 6773,2790 s=14x14                # bright centre (6766-6780, 2784-2796) in a dark ring in the chip-2 metal shot
 P 6785,2782:7026,2798              # row east: open poly x 6802-6850, salmon under the rail, on to x 7026. NOT joined to the row on the same y east of x 7048 (run 10)
 P 7008,2782:7026,2887              # south in the open (column x 7017: poly from y 2780 to y 2884)
-P 7008,2867:7185,2885              # east under tc1_o3740's, tc1_m7100's and tc1_o4020's metals without contact, into ns2's west poly (drawn from x 7180 in run 2)
+P 7008,2867:7185,2885              # east under tc1_o3740's, tcw_o3240's and tc1_o4020's metals without contact, into ns2's west poly (drawn from x 7180 in run 2)
 
 # =====================================================================================
 # Run 12 (2026-11-27), piece r8hi: the missing links of R8's four high bits. Wiring only.
@@ -1198,7 +1198,7 @@ P 7008,2867:7185,2885              # east under tc1_o3740's, tc1_m7100's and tc1
 #   row y 2520-2540 (tc1's bus2858)  = tl6's poly along y 2530 (tl6's p6143): one open poly
 #   metal y 2575 (r8_b4_q)         = tl6's metal y 2573 (tl6's p6187): one metal over field
 #   row y 2612-2626 (r8_b5_q)      -> pad (6426,2619) -> tl6's metal y 2619 (once tc2's m6404)
-#   row y 2652-2666 (tc1_m7100)    -> pad (6469,2661) -> tl6's metal y 2665 (once tcw's m6278)
+#   row y 2652-2666 (tcw_o3240)    -> pad (6469,2661) -> tl6's metal y 2665 (once tcw's m6278)
 #   the ground branch y 2614-2666  ends at x 6507 and turns south (x 6507-6557) into tcw's rail
 #     (M 6532,2690 in trace/tcw.txt): one metal, over the two rows without contact.
 # (2) East of x 8350 the two polys of the nest above r8_b4_q end on a pad each, and a metal track
@@ -1215,7 +1215,7 @@ P 6426,2612:6750,2626              # r8_b5_q's row, on west (open poly x 6445-65
 P 6409,2602:6443,2636              # pad
 C 6426,2619 s=16x16
 M 6400,2619 x6426 w=14             # tl6's metal U11 ends here
-P 6469,2652:6750,2666              # tc1_m7100's row, on west
+P 6469,2652:6750,2666              # tcw_o3240's row, on west
 P 6452,2644:6486,2678              # pad
 C 6469,2661 s=16x16
 M 6400,2663 x6469 w=16             # tl6's metal from tcw's track x 6276

@@ -263,7 +263,7 @@ P 6300,4984:6335,5018
 C 6317,5000
 M 6320,5000 y5569 x6402
 
-# ---- tc1_m7100: tcw's track x 6276 runs on north of its drawn end (y 2700) to a corner
+# ---- tcw_o3240: tcw's track x 6276 runs on north of its drawn end (y 2700) to a corner
 # (6276,2665) and east across the strip's edge (u5.png)
 M 6276,2706 y2665 x6400
 

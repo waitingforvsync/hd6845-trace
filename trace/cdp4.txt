@@ -430,7 +430,7 @@ N P 7610,11837 wr_r15
 @inst cdp4_lat -782,-1466 mx=8610 rot=180 o=8610,13132.5 tag=lr_s0
 N M 7683,11510 db_b7
 @inst cdp4_lat -392,-1466 mx=8610 rot=180 o=8610,13132.5 tag=lr_s1
-N M 8073,11510 cdp3_bl_c1
+N M 8073,11510 db_b6
 @inst cdp4_lat 0,-1466 mx=8610 rot=180 o=8610,13132.5 tag=lr_s2
 N M 8465,11510 db_b5
 @inst cdp4_lat 390,-1466 mx=8610 rot=180 o=8610,13132.5 tag=lr_s3

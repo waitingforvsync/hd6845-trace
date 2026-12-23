@@ -28,7 +28,7 @@ r8_b6_q    P  6052-6072,2500  ?    poly north from U8's north pad (6057,2595); t
 r8_b7_q    P  6400,2520-2540  ?    the poly along y 2530 from U9's north pad (6105,2552)
 r8_b4_q    M  6400,2567-2579  ?    U10's north end, from the east
 r8_b5_q    M  6400,2613-2625  ?    U11's north end; ends on a pad at about (6413,2617), not drawn
-tc1_m7100    M  6400,2659-2671  ?    tcw's track x 6276 from its corner (6276,2665)
+tcw_o3240    M  6400,2659-2671  ?    tcw's track x 6276 from its corner (6276,2665)
 tcw_m6320    P  6212,3649-3667  ?    onto tcw's poly west of its pad (6315,3655)
 rst_c    P  6225,3862-3882  ?    into tcw's pad (6232,3870)
 rst_ck        P  6392,3994-4012  ?    into fld's pad (6400,4005)
