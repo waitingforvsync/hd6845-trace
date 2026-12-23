@@ -104,8 +104,8 @@ y 4005-4179; poly under the supply metal x 11280-11600 and the four strobe lines
   RA0 and RA1 lines. Re-read items R11, R13 and R20 name them; take them with the pad list of `tools/padjoin.py`.
 - `ra4_drv_in_u` is `ra4_drv_in` by `rad`'s contact (17335,5800) and `trace/rad.txt`'s alias: the rename is the
   refresh's.
-- The pads of bit 3's output (drawn (17330,5712); the hole is about 5 px east) and the first run's other pads
-  are drawn to within about 6 px: geometry only.
+- The first run's other pads (west of x 17100) are drawn to within about 6 px and were not re-measured:
+  geometry only.
 
 ## Ports (`ports.d/r9c.txt`)
 
@@ -140,23 +140,28 @@ Was `?P 17135,5150 x17142 y5805 x17500`, "its run south not seen end to end". No
   4`, `col 17140 5124 5180 4`). Run 1 had it 6 px west.
 - **The leg south**: body x 17138-17154 between two dark lines at x 17136 and 17156 (`tools/px.py row` at y
   5200, 5300, 5500, 5700, 5780). Open from the pad to y 5240 (red-brown in cl, orange in a2 155-176/118-141 and
-  in both metal shots). From y 5244 it lies under the east margin of the wide metal x 17085-17130 (its top edge
-  y 5243, with a lobe over the poly to y 5258) and is salmon in cl: on the centre line x 17146, y 5244-5812 at
-  2 px, every sample has red 195 or more and red minus green 35-70 (`tools/px.py col 17146 5244 5812 2 acid1b`).
-- **The one line across it**, y 5234-5240: the wide metal's top edge and the edge of its margin, 6 px, poly's
+  in both metal shots). From y 5244 it lies **under the wide metal** x 17085-17155 (top edge y 5243) and is
+  salmon in cl: on the centre line x 17146, y 5244-5812 at 2 px, every sample has red 195 or more and red minus
+  green 35-70 (`tools/px.py col 17146 5244 5812 2 acid1b`), so no contact of that metal lies on it. (Corrected
+  by review round 1: the first write-up had the metal's east edge at x 17130 and the poly beside it, under its
+  margin. Means over y 5300-5760: x 17143-17152 is metal's yellow in both metal shots, 179/148/76 and
+  177/136/74, against open poly 165/116/63 and 138/80/44; the metal ends at x 17154-17157; the dark line
+  x 17131-17137 is the poly's west edge under it.)
+- **The one line across it**, y 5234-5240: the wide metal's top edge, 6 px, poly's
   colour directly on both sides (148/90/69 north, 206/156/112 south in cl); the same line lies over field at
   x 17116 (`tools/px.py col 17146 5226 5258 2`, `col 17116 ...`). Not a gap (trap 32: two edge lines with
   ground between).
 - **The corner** (17146,5805) is a corner: south of it a dark line at y 5814 and pink field from y 5820; west
-  a dark line at x 17134 and grey field under the wide metal (`tools/px.py col 17146 5808 5850 6`, `row 5805
+  a dark line at x 17134 (the poly's edge) and grey field under the wide metal (`tools/px.py col 17146 5808 5850 6`, `row 5805
   17104 17140 6`).
 - **The leg east**, y 5797-5812: `tools/r9c_along.py h 5805 17146 17504 3` finds poly at every sample but
   single dark ones (6 px or less) at x 17167-17170, 17194, 17437-17440 and 17485-17488, each at the edge of a
-  metal's margin (the wide metal, the thin metal x 17208, the rail's two edges), and `rad`'s pad
+  metal or of its margin (the wide metal, the thin metal x 17208, the rail's two edges), and `rad`'s pad
   x 17326-17359 (hole and ring: its contact (17335,5800)). Open and orange between (a2 149-165/129-140, m2
   140-174/99-123), salmon under the thin metal and the rail.
 - **Flanks**: `tools/eof_tee.py v 17138 17154 5170 5790` and `h 5797 5813 17160 17500`: none on either flank.
-  East of the leg south lies 12 px of field (pink, x 17158-17170), then bit 3's input poly (x 17181-17199).
+  East of the leg south lies 12 px of field (pink, x 17158-17170: the wide metal's margin), then bit 3's input
+  poly (x 17181-17199).
 - Views: `p4a.png` (1.6x, three shots), `ovpad.png` (4.5x, overlay).
 
 With it `ra4_cmp` = NOT `ra4_drv_in` and `ra4_drv_in` = NOT `ral_n1_s4` are firm (they depended on this item).
@@ -164,9 +169,9 @@ With it `ra4_cmp` = NOT `ra4_drv_in` and `ra4_drv_in` = NOT `ral_n1_s4` are firm
 ### Piece OB: the five output boxes (R96)
 
 Were `?B`, 17-23 px wide, at the end of each output pad's poly. Now `B` to the box's outline, with the box's
-diffusion and the arm drawn apart: bits 1-4 `B 17378,Y:17416,Y+35` with Y = 5434, 5564, 5694, 5825 (the copies
+diffusion and the arm drawn apart: bits 1-4 `B 17378,Y:17416,Y+40` with Y = 5434, 5564, 5694, 5825 (the copies
 of bit 2's box lie at dy -130, +130, +261: `tools/r9c_match.py`, 0.90-0.98 in the metal shots); bit 0
-`B 17375,5265:17416,5302`.
+`B 17375,5265:17416,5306`.
 
 **The build, bits 1-4** (numbers of bit 2; `tools/tr1_band.py` and `tools/r9c_map.py a2 17372 5580 17422 5588
 DY` give the same at the other three). Along the row y 5586: the pad's poly (y 5578-5594) in the open to
@@ -228,7 +233,8 @@ east, y 5284-5302). Read in place (`tools/r9c_band.py col 17389 5254 5290`, `too
 - East: core line x 17405-17407, the neutral strip x 17409-17412 from y 5282 to y 5301 (brighter at its south
   end, a2 110-120), the dip at x 17413-17415, the arm x 17417-17438. The strip's south end is closed (a2 40 at
   y 5304-5306, as dark as the arm's own south outline, 50).
-- The box's outline: x 17375-17415, y 5265-5302.
+- The box's outline: x 17375-17415, y 5265-5306 (its south line runs into the edge line of the unit's gate
+  poly, y 5308-5316).
 
 **What this does not show** (trap 46): the poly inside the 13 px of the west band of bits 1-4 as a body of its
 own (the join rests on points 1-3 and on bit 0's plateau), and the diffusion under the 6 px strip of point 5.
@@ -237,7 +243,9 @@ shots), `u2a.png`, `u2b.png` (2.6x).
 
 Geometry besides: bit 0's output poly is `P 17386,5195 y5292 w=16` (x 17378-17394; was x 17371-17389); the
 poly of bits 1-4 runs to x 17401 on y 5456, 5586, 5716, 5847; each arm is `D 17410,Y+3:17450,Y+26` and each box
-`D 17380,Y:17416,Y+35`.
+`D 17380,Y:17416,Y+40` (the south outline: dark to y 5605 in m2 and y 5602 in m1 at bit 2, field from y 5609;
+drawn to y 5599 before review round 1). The pads of bits 3 and 4 are on their holes since that round:
+`C 17338,5718` (ring x 17324-17352, y 5700-5736) and `C 17295,5847` (ring x 17282-17310, y 5832-5864).
 
 ## Ambiguities
 
@@ -247,6 +255,61 @@ poly of bits 1-4 runs to x 17401 on y 5456, 5586, 5716, 5847; each arm is `D 174
    change a connection only if a poly end, ground and a box edge, or two diffusions, lay within 13 px and 6 px.
 2. Assumption 4 above (bits 0 and 1: a metal lying on the poly north and east of the pads (14952,4003) and
    (14995,4048), taken as another net) has not been re-read.
+
+## Review
+
+(Run 1 was not reviewed by an independent agent: it predates the workflow.)
+
+### Round 1: full review of run 2's batch (pieces P4 and OB), 2026-12-23, at 49f8a80f
+
+One fresh reviewer (Fable), 14 images in `cache/scratch/r9c/review-1/`, the rest profiles and text maps. Told
+to suspect: whether the poly enters each box (the west band of bits 1-4, trap 46; bit 0's band y 5265-5281)
+and whether arm and box are one diffusion (the 6 px neutral strip of chip 2's stripped shot), each copy in
+place; a contact where the thin metal x 17330-17345 crosses bit 4's output poly; the pads of bits 3 and 4; in
+P4 the line y 5234-5240, the run under the wide metal, the single dark samples of the east leg, the corner and
+the pad's place.
+
+Checked and found correct (4x or more, two shots or more, with 1-2 px profiles): P4's pad (ring, bright
+centre and hole in four shots; one metal arrives, nothing else leaves; `p4pad.png`); the line y 5234-5240
+(poly's colour on both sides and through it in three stripped shots); the leg south (no poly west of it or in
+the pink strip east; field to bit 3's poly); the corner, a corner (`p4corner.png`; a dark blob at (17122,5805)
+is in chip 1's shots only); the east leg (poly at every sample, no hole under the metal x 17208, `rad`'s
+contact (17335,5800) real and its metal ending there, the poly's end at about x 17498; `p4east.png`). OB, bits
+1-4: the four copies agree within 1 px (`mos_m.png`, `mos_a.png`); the black core line (chip 2's stripped
+shot, red 30-45) runs north, east and south of the centre and is absent west (red 70 or more, poly's hue); the
+neutral strip x 17409-17412 has the arm's plain diffusion directly beyond it; `dbus`'s tie box (17555-17585,
+5384-5409) shows both pictures, the same strip on its arm side and line / stripe / line where its plate's tab
+enters (`dbtie.png`). The arms are diffusion and run tan into the band under the rail in all five. Bit 0: the
+same sequences in place, ground between box, arm and the unit's gate poly (`ob0.png`). Bit 4's output poly
+under the thin metal at (17338,5847): no hole, no widening, solid poly in three shots (`x4.png`, 7x). No metal
+over any box; the framed rectangles between the units are field.
+
+Findings, all geometry or comment only:
+
+1. **The wide metal over P4** reaches x 17157, not x 17130: the poly lies wholly under it from y 5246 to the
+   corner, and the line x 17130-17138 is the poly's west edge. Still no contact (the clean shot's centre line
+   has red 204-229 and red minus green 46-61 on every row; chip 2's stripped shot has one neutral patch,
+   y 5373-5381, beside metal pits, absent in chip 1). *Confirmed* (means over y 5300-5760 of both metal shots
+   per column: metal's yellow on x 17143-17152, dark from x 17155). Notes only: piece P4 corrected where it
+   stands.
+2. **The pads of bits 3 and 4**: holes at (17338,5719) and (17295,5849), drawn `C 17330,5712` and
+   `C 17290,5845` (both holes inside the drawn squares). *Confirmed* (`tools/px.py row 5719 17316 17360 4`,
+   `col 17338 5696 5740 4`, `row 5849 17274 17316 4`, `col 17295 5828 5868 4`: centres (17338,5718) and
+   (17295,5847)). Fixed: both pads and their contacts moved, each pad's poly starts on the new centre.
+3. **The boxes' south outline** of bits 1-4 lies at about y 5606 (+dy), drawn y 5599; only field beyond.
+   *Confirmed* (`tools/r9c_band.py col 17396 5588 5612`: dark to y 5605 in chip 2's metal shot, y 5602 in chip
+   1's, field from y 5609). Fixed: `B` and the box's `D` drawn to Y+40; bit 0's to y 5306.
+
+Could not check (reviewer): the poly as a body inside the 12-13 px west band, and the diffusion under the
+6 px strip (both joins rest on the ring's asymmetry and on the `dbus` control: Ambiguities 1); chip 2's
+stripped shot under the wide metal (fringes); the routes west of x 17100 and `dbus`'s loads (not in the batch).
+
+The connections are the same before and after the fixes:
+
+    tools/t.sh r9c sameconn.py 49f8a80f            -> connections identical
+    .venv/bin/python tools/sameconn.py 49f8a80f    -> connections identical
+
+Round 1 (at 49f8a80f): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
