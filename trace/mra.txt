@@ -100,7 +100,10 @@ B 11772,10305:11799,10340                 # buried contact: x to its load gate p
                                           # x 11750 until then. The poly enters from the east; the overlap is not seen.
 P 11778,10306:11862,10326                 # load gate poly, horizontal part
 P 11838,10306:11862,10340                 # ... down to the block
-P 11820,10333:11862,10378                 # load gate block
+P 11820,10333:11869,10378                 # load gate block. Run 14 (R16): its east edge is x ~11870, not 11862: in the open east of the
+                                          # VSS rail's metal the plate is orange to x 11869 in both metal shots at all 19 rows
+                                          # (x 11863-11869, y 10350-10368: chip 2 147-173/108-124/47-56, chip 1 122-151/71-94/38-53),
+                                          # between the lines x 11857 (the metal's edge) and x 11873; tools/mra_r16.py --cut row 10355 11850 11890
 D 11762,10340:11932,10372                 # load strip: x | channel | VCC box
 D 11872,10331:11932,10345                 # VCC box, upper part
 P 11748,9912:11790,9945                   # H1 contact pad
@@ -824,7 +827,12 @@ D 12515,10122:12548,10143                 # na inside the box
 
 # --- load 4: VCC box (12433,10305, in mra_col2) -> strip under the gate block -> nb
 D 12470,10303:12556,10330                 # strip
-P 12474,10286:12548,10332                 # gate block (dull 10288-10296, bright 10306-10326 down x 12502)
+P 12496,10286:12548,10332                 # gate block (dull 10288-10296, bright 10306-10326 down x 12502). Run 14 (R16): its west
+                                          # edge is x ~12496, under L1's west edge, not x 12474: the gap between the VCC rail and L1
+                                          # (x 12466-12488) holds no poly at any of the 19 rows (chip 2 156-171/126-140/75-87 on the
+                                          # strip's rows, blue 75-87; load 3's plate in the same gap 142-169/114-135/48-67), only the
+                                          # strip between its two edge lines y 10302 and y 10332 with field north and south; the clean
+                                          # shot has tan (strip) to x 12494, the plate's red outline at x 12496 and salmon from x 12498
 P 12530,10268:12548,10290                 # block's upper part under L2
 P 12545,10270:12580,10286                 # ... and across the gap between L2 and L3 to the pad over the box. Firm since run 6 (was
                                           # ?P, y 10268-10283): in the gap the row y 10279 (px.py row 10279 12552 12584 1 --r 0)

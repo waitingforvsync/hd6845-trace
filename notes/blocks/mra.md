@@ -24,7 +24,7 @@ x 12285 = `rc0_q_buf/b/c`, group lines A and B = `rc_lo4_set`, `hc_lo4_set`.
 
 ## Status
 
-Current to run 13 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Status and one Not done: each run rewrites them.
+Current to run 14 (2026-12-23, Tom Seddon's runner, Claude Fable 5.2). One Status and one Not done: each run rewrites them.
 
 - **What it is**: 19 rows of one counter bit cell (four cells per row: `mra_chain`, `mra_col2`, `mra_col3`, `mra_col4`),
   three counters (`hsw` r0-r3, `rc` r4-r10, `hc` r11-r18); `ur` places the same cells nine times (`sl`, `c4l`). 651
@@ -36,7 +36,12 @@ Current to run 13 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Stat
   south of the array in run 8, the supply metals to the region's edges in run 13 (round 13). Rows other than r5
   rest on the row comparisons (`mra_rows_px.py`, `cellcheck.py`) and the reviewers' 28-copy profiles.
   `tools/openports.py --prefix mra`: 0 open ends.
-- **New in run 13** (no connection changed): the VCC feed at the array's foot runs east into a trunk x 12890-12978
+- **Re-read item R16 is done for this block** (run 14, 2026-12-23; "Run 14"): every channel of the row (28 places,
+  29 transistors) and the four loads outside the rows were cut along and across their gates in the two chip-2
+  shots, at all 19 rows (`tools/mra_r16.py`, `tools/wl_open.py`, `tools/amr_r16.py --gaps`). Every connection is
+  as drawn. Two load plates had an edge in an open gap beside a metal drawn at the wrong place, sizes only: load 4
+  (`_nx_n`) is 27/52, not 27/73; the carry-out load (`_co`) is 32/49, not 32/42.
+- **From run 13** (no connection changed): the VCC feed at the array's foot runs east into a trunk x 12890-12978
   at the foot of the rail x 12957, which runs on south; north of y 7130 the chain column's VCC rail turns west as a
   strap onto `wl`'s VCC rail, the VSS rail turns west and north, the rail x 12437 runs straight on, none with a
   contact there; the VSS rail is x 12064-12116 (drawn 9 px west of that until now); line A's 10 px step in every
@@ -61,7 +66,96 @@ Current to run 13 (2026-12-12, Tom Seddon's session, Claude Fable 5.2). One Stat
   output, and `_nx_g` = NOT(`_nx_n` | L3 | (master clock AND reset line)); firm too: `rc_ci` = 1 (also the carry
   into `hsw0`), `hc_ci` = 1, `rc_lo4_set` and `hc_lo4_set` with their loads, `rc0_q_buf_n` = NOT `rc0_q_buf`.
   **Marked**: `_q_n` = NOT `_q` and `_q_buf`, by load 2's tie alone.
-- Full extraction with run 13: 2,454 nets, 5,104 transistors, 0 errors, 0 warnings (as after run 12).
+- Full extraction with run 14: 2,564 nets, 5,418 transistors, 0 errors, 0 warnings (as on main before the run).
+
+## Run 14 (2026-12-23): Re-read item R16, every channel of the row cut in the chip-2 shots
+
+Re-read item R16: the fourth column was read on 2026-11-15 from a class map of the clean shot's median
+(`tools/classmap.py`), which is wrong in the open and in the gaps between metals (trap 18). Runs 5-11 re-read the
+cell and its reviews (rounds 9 and 10 for the master row) read it in the clean shot; this run reads every channel
+where R16 asks, in the two chip-2 shots, where open poly is orange. **No connection changed; two load plates
+changed size** (`tools/t.sh mra sameconn.py 9ce99fdc` and `.venv/bin/python tools/sameconn.py 9ce99fdc`: both
+`connections identical`).
+
+**Method** (all text; 7 views for the overlays and for what the numbers left open):
+
+- `.venv/bin/python tools/wl_open.py 11780 9890 13050 10400 --cal`: drawn diffusion 170/133/84 (s 61), drawn poly
+  167/121/59, nothing drawn 165/143/84 (s 27) in the chip-2 metal shot; 27% of the row is clear of metal by 9 px.
+  The same tool over each of the 19 rows' windows, and `tools/amr_r16.py --gaps` (poly colour in both metal shots
+  within 9 px of a metal, where `wl_open.py` does not look), give the places that differ from the drawing.
+- **`tools/mra_r16.py`** (new): `--channels` lists the drawn channels of the master row (poly over diffusion with
+  no buried contact: 28 places, 29 transistors) with how much of each lies under metal, in the open and in a metal's
+  margin. Without arguments it cuts each along and across its gate with `tools/wl_edges.py` and prints, under the
+  shots' lines, each boundary of the channel against the nearest dark line of each shot and each drawn run that is
+  clear of metal with its colour class in the chip-2 shots; `--rows all --brief` prints only what fails, for the 19
+  rows; `--cut row|col C P0 P1` is one cut of your own in the master's coordinates.
+
+**The channels** (master row `rc5`; W/L as extracted; "under / open / gap" in percent of the channel's area):
+
+| N | Transistor | Channel | under / open / gap | Read |
+|---|---|---|---|---|
+| 1 | `_co` pull-down, gate `_q_n`, 57/24 | 11798-11855 x 10168-10192 | 84 / 0 / 15 | gate row orange both sides of the rail (143/100/56, 146/107/51); edges x 11799 and x 11857 |
+| 2 | `_co` pull-down, gate `_ci_n`, 57/22 | 11798-11855 x 10254-10276 | 84 / 0 / 15 | the same; edges x 11799, 11856 |
+| 3 | `_tab` pull-down, gate `_q_n`, 70/20 | 11803-11823 x 10022-10092 | 95 / 0 / 4 | under metal; edge lines y 10022, 10091 along the gate |
+| 4 | `_co` load, 32/49 | 11820-11869 x 10340-10372 | 79 / 1 / 18 | **plate's east edge moved** from x 11862 to x 11869 (below) |
+| 5 | `_ci_n` load, 31/55 | 11897-11928 x 10207-10262 | 100 / 0 / 0 | under metal; edges x 11897, 11927 and y 10207, 10265 |
+| 6 | `rc5` load, 85/39 | 11945-11984 x 10003-10088 | 32 / 30 / 37 | plate orange in the open (166/129/57); the strip's lines y 10007 and 10091 cross it; diffusion east (177/131/90) |
+| 7 | `_ci_n` pull-down, gate `_co` of the row below, 54/23 | 11963-11986 x 10268-10322 | 77 / 0 / 22 | lines y 10268-10273 and 10327 along the gate (in the gap beside the metal; dim) |
+| 8 | `rc5` pull-down, gate `_m_n`, 239/22 | 12023-12212 x 9971-10088 | 30 / 58 / 10 | horizontal band orange x 12121-12210 (165/114/51); the diffusion north of it is a strip of its own between lines y 9954 and y 9971 (`--cut col 12150 9935 10040`), absent east of x 12212 (`--cut col 12240 9938 9985`); the patch west of the diagonal (12040-12058, 9950-9997) is field (165/141/83, stripped red equal to green, a line y 10002 between it and the node below) |
+| 9 | selector, gate `_ci_n`, 57/21 | 12079-12136 x 10175-10196 | 66 / 10 / 23 | edges x 12078, 12136; poly east of the rail 159/130/57 |
+| 10 | selector, gate `_co` of the row below, 57/23 | 12079-12136 x 10233-10256 | 65 / 18 / 15 | edges x 12078, 12136; poly 169/131/59 |
+| 11 | `_q_buf` pull-down, gate `_q_n`, 52/17 | 12198-12250 x 10188-10205 | 47 / 35 / 16 | edges x 12201, 12253; poly 166/123/55 |
+| 12 | `_q_n` pull-down, gate `_q`, 53/24 | 12227-12251 x 10283-10336 | 0 / 94 / 5 | open: poly 177/137/64 between lines y 10282 and 10335; diffusion on both flanks (171/138/84 and 171/138/85; stripped 161/140/77 and 142/109/52) |
+| 13 | slave's hold device, gate vss, 16/82 | 12264-12346 x 10072-10088 | 45 / 12 / 42 | the strip's lines y 10070 and 10091 cross the poly (158/116/58, 164/122/61) |
+| 14 | `_q_n` load (load 2), 23/53 | 12326-12379 x 10305-10328 | 0 / 100 / 0 | open: plate 181/130/55 between lines x 12324 and 12383, strip lines y 10302 and 10331; diffusion west and east (163/130/77, 178/136/87) |
+| 15 | `_q_buf` load (load 1), 25/50 | 12350-12400 x 10169-10194 | 1 / 80 / 17 | open: plate 176/132/60 from x 12353 to the rail's edge line x 12409 (drawn to x 12400); strip lines y 10169, 10197 |
+| 16 | `_nx_g` load (load 3), 27/48 | 12481-12529 x 10163-10190 | 30 / 26 / 42 | plate orange in the gap west of L1 from a line x 12473 (172-179/140-150/65-68; drawn from x 12481); strip lines y 10165, 10194 |
+| 17 | `_nx_n` load (load 4), 27/52 | 12496-12548 x 10303-10330 | 47 / 18 / 33 | **plate's west edge moved** from x 12474 to x 12496 (below) |
+| 18 | master's pass gate, gate `rc_ck_m`, 63/21 | 12547-12610 x 10036-10057 | 30 / 23 / 46 | band 161/131/57 in the gap; lines x 12543 and x 12613; plain ground north and south of it (col 12572: lines y 10034 and 10062) |
+| 19 | `_nx_g` pull-down, gate L3, 50/22 | 12578-12600 x 10142-10192 | 65 / 0 / 34 | under L3 and in its margins: lines only (y 10139 and 10194 along; x 12574 and 12598-12603 across) |
+| 20 | `_nx_n` pull-down, gate `_nx`, 30/23 | 12626-12649 x 10319-10349 | 0 / 96 / 3 | open: poly 166/128/61 between lines y 10318 and 10355; diffusion east (175/137/86; stripped 161/145/82; `--cut row 10330 12595 12700`), the west flank under the nb strap's metal |
+| 21 | `_nx_g` pull-down, gate `_nx_n`, 48/27 | 12653-12680 x 10052-10100 | 0 / 96 / 3 | open: poly 167/130/58 between lines y 10050 and 10103; diffusion west (171/136/85; stripped 151/130/68); the east flank lies in the rail's margin (line x 12692) |
+| 22 | `_m_n` pull-down, gate `_m`, 62/17 | 12730-12747 x 10120-10182 | 83 / 0 / 16 | under the rail's edge: lines only (y 10116 and 10185 along; x 12727-12731 and 12743 across) |
+| 23 | `_d` pull-downs, gate `_m_n`, 110/21 and 20/20 | 12746-12855 x 10205-10270 | 30 / 17 / 52 | band orange in the three gaps (158/131/60, 160/124/59, 168/129/56; `--cut row 10236 12725 12880`); `_d`'s band south of it diffusion in the gaps (164/134/90; chip 1 158/113/71; `--cut row 10259 12735 12895`); the vertical strip x 12834-12855 poly from y 10185 to 10247 with one line across it, y 10207, the vss band's north edge (`--cut col 12843 10185 10290`): no line at y 10225, so the corner is channel too (drawn poly without diffusion: Not done 6) |
+| 24 | reset's transistor, gate `rst_cnt`, 121/21 | 12813-12880 x 10033-10108 | 55 / 1 / 42 | the leg in the gap x 12822-12838 has poly's colours (129/114/47; chip 1 107/80/42) between lines (`--cut row 10085 12785 12895`); the bar's lines y 10030 and 10048-10057 (`--cut col 12850 10005 10075`) |
+| 25 | `_m_n` load, 37/40 | 12872-12912 x 10131-10168 | 31 / 21 / 46 | plate 170/137/56 in the gap; strip lines y 10132, 10170; lines x 12872, 12914 across; diffusion east 162/129/88 |
+| 26 | master's feedback device, gate vss, 19/82 | 12882-12964 x 10319-10338 | 52 / 12 / 35 | the strip's lines y 10318 and 10339 cross the poly in all three shots; poly 153/129/57 over it (blue 57; red over green 24, under the tool's 30) |
+| 27 | `_d` load, 40/32 | 12940-12980 x 10222-10254 | 97 / 0 / 2 | under metal |
+| 28 | slave's pass gate, gate `rc_ck_s`, 107/21 | 12947-12998 x 10030-10107 | 82 / 8 / 8 | under metal; lines along the gate |
+
+The four loads outside the rows (`tools/wl_edges.py`, both ways; `wl_open.py` and `amr_r16.py --gaps`: no group):
+`rc_lo4_set`'s (11347-11377 x 11838-11895; plate lines y 11836 and 11895), `rc_ci`'s (11340-11371 x 12203-12262;
+plate orange from x 11323 to 11381 with the strip's lines x 11341 and 11366 under it), `hc_lo4_set`'s (11854-11905
+x 17032-17060; plate y 17016-17082, strip lines y 17032 and 17061) as drawn; `hc_ci`'s lies wholly under metal.
+
+**What changed** (geometry; the same nets):
+
+1. **Load 4's plate does not reach into the gap between the VCC rail and L1.** Drawn `P 12474,10286:12548,10332`;
+   now from x 12496. In the gap (x 12466-12488) the chip-2 metal shot has no poly at any of the 19 rows (strip's rows,
+   x 12472-12484, y 10310-10322: 156-171/126-140/75-87, blue 75-87; chip 1 153-162/114-120/70-77), where load 3's
+   plate in the same gap, 140 px north, is orange (142-169/111-135/48-67; chip 1 132-163/85-111/39-52). What the gap
+   holds is the strip between its edge lines y 10302 and y 10332 (`tools/wl_edges.py col 12478 10262 10350`, four
+   shots), redder than the field north and south of it in both metal shots. Under L1 the clean shot has the strip's
+   tan to x 12494, the plate's red outline at x 12496 and salmon from x 12498 (`px.py row 10316 12484 12512 2
+   acid1b,acid`). **At `ur`'s `sl0`, where no L1 lies over the cell, the plate is in the open**: `tools/wl_edges.py
+   row 10882 3640 3760`: the rail, a line x 3658, diffusion 164/125/78 to x 3682, a line x 3687 (x 12494 in the
+   master), poly 166/122/57 to a line x 3747 (overlay `r16_load4_sl0.png`). `ur`'s eight other copies read as `mra`'s
+   rows. W/L 27/52 (was 27/73).
+2. **The carry-out load's plate runs 7 px further east.** Drawn `P 11820,10333:11862,10378`; now to x 11869. East
+   of the VSS rail's metal (edge line x 11857) the plate is orange to a line x 11873 at all 19 rows and at `ur`'s
+   nine (x 11863-11869, y 10350-10368: chip 2 144-173/108-126/47-59, chip 1 119-152/71-99/38-55); `tools/wl_edges.py
+   col 11866 10290 10395`: poly from y ~10328 to y 10381 with the strip's lines y 10342 and 10371 across it (overlay
+   `r16_coload.png`). W/L 32/49 (was 32/42).
+
+**What the scans listed and is not a difference**: strips 2-5 px wide along a poly's or a diffusion's edge (the
+line's shoulder: `wl_open.py`'s limit); "diffusion" south of the row at x 12653-12672 and east of the chain
+diffusion at y 9955-9965 in some rows (the stripped shot's red drifts by row there; the metal shot has field's
+colour in every row, with a line where the drawn diffusion ends); a 7 px run of channel 9 at `hc2` and of channel
+25's flank at `hsw3` (dim in one shot, the lines where the master has them). `--rows all --brief` after the two
+fixes: no boundary of a channel without its line and no run of the wrong class but those five and the cuts that
+run along a diagonal or a box's edge (channels 8 and 24, read by the cuts named in the table).
+
+**Limits**: Not done 7.
 
 ## Run 13 (2026-12-12): the supply metals to the region's edges, and the lines drawn on their metal
 
@@ -1390,7 +1484,8 @@ Per row N (names `<bit>_<node>`). First-run pieces (chain column):
 - `n1 = NOT p3`. INV1: pull-down 109/22, strong depletion load 85/39. `n1` runs right along
   the top of the row in poly (y 9924-9945) and left as a dead-end stub (H2).
 - `n2 = NOT cin`, `cin` = chain poly from the row below.
-- `x = NOR(g1, n2)` = cin AND NOT g1. Two pull-downs 57/22, load 32/42.
+- `x = NOR(g1, n2)` = cin AND NOT g1. Two pull-downs 57/22, load 32/49 (32/42 until run 14, 2026-12-23: the plate's east
+  edge is x ~11870, "Run 14").
 - Spare finger: third pull-down gated by `g1` from VSS to a tab; on a group line in rows
   r7-r10 and r15-r18, dead elsewhere.
 
@@ -1428,7 +1523,8 @@ Second-run pieces (`mra_col2`):
 
 Third-run pieces (`mra_col3`), traced:
 
-- `nb = NOT m`: pull-down 30/23 gated by the end of the `m` line, depletion load 27/73 (load 4).
+- `nb = NOT m`: pull-down 30/23 gated by the end of the `m` line, depletion load 27/52 (load 4; 27/73 until run 14,
+  2026-12-23: the plate does not reach into the gap west of L1, "Run 14").
   `nb` leaves by a metal strap to a poly that runs up at x 12653-12680, y 10030-10108, and is a
   gate there; what it crosses is not resolved (C4).
 - `na`: depletion load 27/48 (load 3); pulled to VSS through a transistor 40/22 gated by L3
@@ -1759,7 +1855,7 @@ of the two metal edges there and cannot tell.
 | L3 (read as a second `ck_a` route until 2026-11-29) | metal x 12580-12594; contact (12592,10113) on pad 12578-12619 x 10093-10131 | `ck_g6`: joined at the bottom end by `eof` run 74's wire (Corrections, 2026-11-30) |
 | `ck_a` pull-down of `na` | gate x 12578-12600, y 10125-10203 between `na` (x 12535-12577) and the diffusion under the strap bar (x 12613-12682, y 10152-10190), which runs on under the rail to its contact (12714,10237) | the join to the rail's diffusion is C1 below |
 | load 3 -> `na` | VCC box 12405-12475 x 10150-10198, contact (12433,10172); strip y 10163-10190; block 12481-12529 x 10148-10206; tie box 12509-12541 x 10118-10147 | profile down x 12502; tie stem `?P` |
-| load 4 -> `nb` | VCC box of `mra_col2` (12433,10305); strip y 10303-10330; block 12474-12548 x 10286-10332; `nb` = D 12552-12622 x 10300-10347; buried contact 12577-12599 x 10267-10299 to the pad 12575-12651 x 10252-10290 | profile down x 12502; arm of the block to the pad `?P` |
+| load 4 -> `nb` | VCC box of `mra_col2` (12433,10305); strip y 10303-10330; block 12496-12548 x 10286-10332 (drawn from x 12474 until run 14, 2026-12-23: the gap x 12466-12488 holds the strip and no poly); `nb` = D 12552-12622 x 10300-10347; buried contact 12577-12599 x 10267-10299 to the pad 12575-12651 x 10252-10290 | profile down x 12502; arm of the block to the pad `?P` |
 | strap `nb` | contact (12629,10271); metal x 12624-12641 up to a bar x 12622-12668, y 10159-10188; up to contact (12655,10124) on pad 12638-12676 x 10105-10146; poly up x 12653-12680, y 10030-10108 (open, orange) | measured: the bar stops 28 px short of the rail |
 | `m` gate | `m` (y 10364-10381) ends by turning up, x 12626-12649, y 10300-10381, between `nb` and an open (mauve) diffusion x 12650-12690 that runs under the rail to contact (12713,10340) | poly continuous along y 10372 from x 12599 to 12645 |
 | rail | x 12696-12744, named `vss`; diffusion column under it x 12688-12727, y 10048-10262 | VSS by structure (source of both pull-downs) |
@@ -2429,8 +2525,8 @@ Round 13: no findings that change a connection.
 
 ## Not done
 
-True after run 13 (2026-12-12). Nothing here can be taken further inside this package with the photos at hand: each
-item says what it waits for.
+True after run 14 (2026-12-23). Nothing here can be taken further inside this package with the photos at hand: each
+item says what it waits for. Re-read item R16 is done for this block ("Run 14"); what it did not read is item 7.
 
 1. **What drives `r4_b0_q` and `r7_b0_q`** ("Run 12", U): both have gates and no driver in the extraction. Their
    east ends are `mrach`'s (`P 13030,9187 ... x13425` at y 9406 for `r4_b0_q`, `P 13030,9231 ... x13425` at y 9447
@@ -2458,6 +2554,15 @@ item says what it waits for.
 6. Geometry left as drawn, within about 4 px (same nets): the band from R's top to node X (y ~10149-10163, drawn
    10153-10166); the vss band east of the rail x 12720 (edge line y 10201-10207, drawn from y 10205); the row's
    vss band north of the box at about y 10213. Round 13 looked at five of the nineteen rows of `mra_rowm`.
+   From run 14, as drawn: load 4's plate ends x 12548 (its edge line in the open at `ur`'s `sl0` is x ~12554), load
+   3's begins x 12481 (line x 12473), load 1's ends x 12400 (orange to the rail's edge line x 12409), and the corner
+   of the L-shaped gate of `_d`'s pull-downs (12834-12855, 10225-10247) is drawn as poly without diffusion, where no
+   edge line crosses the poly (the same transistor).
+7. **What run 14's re-read (R16) does not cover**: a channel's flanks where they lie under a metal or within 9 px of
+   one (the chip-2 stripped shot has the metal's ghost there): read in the clean shot by runs 5-11 and their reviews,
+   which is where that shot is right (trap 18). The channels almost wholly under metal (3, 5, 27, 28 of "Run 14"'s
+   table) were only cut for their edge lines. The copies in `ur` were measured for the two plates only; `wl`'s copies
+   of the chain cell were read by `wl` run 2.
 
 
 ## Older not-done lists (the record: kept for their coordinates)
