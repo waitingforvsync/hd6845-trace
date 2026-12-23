@@ -922,7 +922,7 @@ Connections before and after the fix (commit 9ef65454 against the fixed files): 
 
 Round 10: no findings that change a connection.
 
-### Round 11 (2026-12-23 13:05 +0000, full review of run 6's re-read, one fresh agent on Claude Fable 5.2; commit fa1d9f28)
+### Round 11 (2026-12-23 12:40 +0000, full review of run 6's re-read, one fresh agent on Claude Fable 5.2; commit fa1d9f28)
 
 Piece: the R16 re-read ("Run 6"): every gate, load and diffusion of `trace/amr.txt` in the open or in a gap between
 two metals, at the four copies, with the two shapes run 6 changed. Told to suspect: L4's east end at each copy (the
