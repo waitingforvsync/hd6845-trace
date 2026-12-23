@@ -373,15 +373,19 @@ which this file's notes also cite `railprof.py` for). Method:
   shot); the overlay after the changes `r4_o_pair.png` (2.4x). The measurements with their commands are in
   `cache/scratch/lc3/survey-run4.md`; every command is a shared tool.
 
-**What changed**, both in the cell `lc3_inv` (two placements), both geometry (the same transistors on the same nets):
+**What changed**, all of it geometry (the same transistors on the same nets): two shapes of the cell `lc3_inv` (two
+placements), and two more from review round 7:
 
 | Where | Drawn before | The photos | Evidence |
 |---|---|---|---|
 | the load's tie box | `B 5780,9468:5812,9500`, reaching 4 px up into the plate and 7 px east of its frame; the poly and the diffusion under it to x 5812 | the box hangs below the plate's south edge (y 9472): frame lines x 5780 and x 5804, y 9477-9480 and y 9499, interior x 5784-5799, y 9484-9494; plain field east of it from x 5808 | `wl_edges.py col 5796 9440 9515`, `row 9485 5720 5850` (four shots); the upper inverter `col 5796 9254 9329` (lines y 9273 and y 9289-9297, the mirror of y 9496 and y 9472-9480); `r4_pairtie.png`. Now `P 5780,9455:5807,9500`, `B 5778,9472:5807,9500`, `D 5770,9474:5807,9502` |
 | the band from the output box to the pull-down's column | `D 5606,9414:5655,9450`: from the box's north side, y 9414, as far east as x 5655 | in the gap between the thin metal and the rail (x 5641-5660) the band is y 9431-9452 only; field north of it (146/122/74, stripped 127/123/73, on y 9395-9426) | `wl_edges.py col 5650 9395 9470`; the upper inverter `col 5650 9299 9374` (lines y 9319 and y 9338, the mirror); `r4_pairpd.png`. Now `D 5606,9414:5645,9450` under the box and `D 5640,9431:5660,9450` |
+| the pair's VSS rail (review round 7) | `M 5688,9255 y9520 w=46`, x 5665-5711 | edge lines at x 5664 and x 5719 in both metal shots over plain field; the column's east edge (x 5708) lies 10 px inside the rail | `wl_edges.py row 9380 5640 5740 --layers metal,metal1` (and `row 9400`, `9270`, `9510`); `r4_o_rail.png`. Now `M 5691,9255 y9520 w=54` |
+| node T's box in B0 (review round 7) | `B 5189,10163:5219,10197` | the ring's east side is a line (x 5214-5222), a sliver (x 5224-5228) and a second line (x 5230-5234), with field from x 5236; the box's centre is x 5200-5212 | `px.py row 10170 5182 5246 2 metal,metal1,acid,acid1b`, `row 10182`; the reviewer's `b0_teast.png` (4.5x). Now `B 5189,10163:5233,10197`; nothing else touches the rectangle. The cell `lc2_ff` draws its box the same 12 px inside the ring (the master: x 4682-4722 against a drawn x 4694-4724, the reviewer's measure): passed on in the handoff, not changed here |
 
 `tools/t.sh lc3 sameconn.py d807df2f`: `connections identical`; `.venv/bin/python tools/sameconn.py d807df2f` (every
-trace file): `connections identical` (2,564 nets, 5,418 transistors, 0 errors, 0 warnings before and after). The loads stay 22/50 in the extraction.
+trace file): `connections identical` (2,564 nets, 5,418 transistors, 0 errors, 0 warnings before and after). The loads stay 22/50 in the extraction. After the two fixes of review round 7 the same two commands against
+`81bb08e5` ("Review", round 7).
 
 **What is as drawn** (no change), piece by piece:
 
@@ -595,7 +599,8 @@ in `trace/lc3.txt`; `tools/openports.py --prefix lc3`: no open end. R16 is done 
 5. Geometry noted by run 4 (same nets, left): stage E4's diffusions and polys lie 5-6 px east of the placement, which
    fits its pads and thin metals ("Run 4"); K3's vertical gate lies about 5 px off the cell's drawing at E4 and W3 as
    at the master (`lc2`'s Not done); the gate pair's output band is drawn 5 px wide of its north line between the
-   rail and `clk_w`. `ur`'s box on the strip's west edge (x 4405-4414) reads as field by colour in chip 2, like the
+   rail and `clk_w`; node T's box of the cell `lc2_ff` is drawn 12 px inside its ring's outer line (fixed at B0, review
+   round 7; the cell is `lc2`'s). `ur`'s box on the strip's west edge (x 4405-4414) reads as field by colour in chip 2, like the
    open diffusions here: not looked at further (it is `ur`'s).
 
 ## Review
@@ -776,6 +781,56 @@ shot in the open at `col` and `k4s` (dark or inverted, not used); the patch at (
 `tools/unsure.py` (run by the tracer: "Run 3").
 
 Round 6: no findings that change a connection.
+
+### Run 4's batch (R16: the gate pair, stages E4, B0 west, B0 east, and `eof`'s W3, re-read in the open)
+
+Round 7 (run 4, Fable; full review of the batch, one reviewer; 2026-12-23 10:25 to 10:47 +0000; commit before the round and
+reviewed 81bb08e5; images in `cache/scratch/lc3/review-7/`, 45 used). Told to suspect: in the pair, the two redrawn
+shapes (the tie box's frame below the plate, field east of it; field at (5641-5660, 9414-9430) and the band still
+reaching box and column at both placements) and whether the column stops at the rail's edges (trap 28); at E4, any
+place where the copy's 5-6 px offset makes a drawn overlap or gap false, and any difference from the cell; at B0, the
+narrow bands between gate rows beside the rails and the narrow strips (Z, the strip beside K4's pad box, the fingers)
+taken as diffusion from outlines though chip 2 colours them as field, the neck under the clear's row, the top band of
+the east column, an edge across K1's or K2's open diffusion, a line at (4857,10085); at W3, any difference between
+`eof`'s copy and the photos; anything in the open that no trace draws.
+
+What it checked (2.4x to 6x in the four shots, mosaics of the copies, `tools/wl_edges.py`, `tools/px.py`,
+`tools/opendiff.py`, views with every package outlined at 1.16x and 2.4x, the extraction's equations): the pair at
+both placements (the tie box's frame below the plate's edge with field east of x 5808; the band y 9431-9452 in the gap
+with field north of it, reaching box and column; the column from x 5659 to x 5709); E4 against `lc2`'s turned copy by
+mosaic and by overlay at 3.2-4.8x in the two chip-2 shots, no difference from the cell (edge lines x 5211-5213 on five
+rows and x 5204-5206 on six, the neck's line x 5174, K3's gate channel-bright y 9436-9498 in the clean shot); B0's
+shapes against the cell's transformed (only pads, row ends and two reviewed lines differ) and a mosaic of master, W3
+and B0; the neck (lines x 4701 and x 4738, the strip east of the output box continuous on a column at x 4733, the VSS
+band unbroken); the spot at (4857,10085) is the plate's corner; no line across K1's or K2's open diffusion or node X;
+strip Z one stretch, and at all three copies node Z tan up to the strip on its two rows in the clean shot with a line
+and pink field on the VSS node's row; no line across the strip beside K4's pad box in either metal shot; node T and box
+S separate; the top band outlined, red over green by 30 in the stripped shot against 3 outside; W3 equal to the master
+by mosaic and four 4.6x views with `TRACE=eof`; nothing undrawn. One-shot artefacts it met: a green stripe in chip 2's
+metal shot at W3 (x 4800-4990, y 9735-9748); in the stripped shot a speck at (4721,10209) and a smudge at
+(5019, 10121-10133).
+
+Findings, both geometry only, both confirmed and fixed:
+
+1. The pair's VSS rail, `M 5688,9255 y9520 w=46` (x 5665-5711): the rail is x 5664-5719 in both metal shots.
+   Confirmed (`tools/t.sh lc3 wl_edges.py row 9380 5640 5740 --layers metal,metal1`: lines at x 5664 and x 5719 in
+   both; `row 9400`, `9270`, `9510` the same east line, x 5716-5719). Now `M 5691,9255 y9520 w=54`. The column's east
+   edge stays x 5708 (W 48).
+2. Node T's box in B0, `B 5189,10163:5219,10197`: the ring spans x 5190-5234. Confirmed (`tools/t.sh lc3 px.py row
+   10170 5182 5246 2 metal,metal1,acid,acid1b` and `row 10182`: west line x 5192-5198, centre x 5200-5212, then a line
+   x 5214-5222, a sliver x 5224-5228 and a second line x 5230-5234, ground from x 5236: a ring of the kind trap 24
+   describes). Now `B 5189,10163:5233,10197`. The cell's box at the master has the same (the reviewer: x 4682-4722
+   against the drawn x 4694-4724): passed on in the handoff, not changed here.
+
+`tools/t.sh lc3 sameconn.py 81bb08e5`: `connections identical`. `.venv/bin/python tools/sameconn.py 81bb08e5`:
+`connections identical` (2,564 nets, 5,418 transistors, 0 errors, 0 warnings before and after). Overlay
+`r4_o_rail.png` (2.8x, both metal shots).
+
+Not checked by the reviewer: the joins inside K1's and K2's tie boxes (one dark band of 10-12 px each, taken from the
+cell); anything under rails or thin metals; rows H1-H5 and the wiring east of x 5440 beyond low-zoom views and five
+pad profiles.
+
+Round 7 (at 81bb08e5): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 

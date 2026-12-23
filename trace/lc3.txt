@@ -8,7 +8,7 @@
 @requires lc2
 @w M=22 P=22
 # rails, as far as the pair needs
-M 5688,9255 y9520 w=46
+M 5691,9255 y9520 w=54                      # (review round 7: the rail's edge lines are x 5664 and x 5719 in both metal shots over plain field; it was drawn x 5665-5711. The column's east edge, x 5708, lies 10 px inside it)
 N M 5688,9384 vss
 M 5865,9255 y9520 w=50
 N M 5865,9384 vcc
@@ -262,7 +262,7 @@ D 5191,10145:5215,10193
 D 5161,10145:5215,10161
 P 5193,10201:5330,10220                     # K4's output row from node T's box east ... (it goes on east: the wiring below)
 P 5193,10165:5217,10220
-B 5189,10163:5219,10197
+B 5189,10163:5233,10197                     # (review round 7: the ring's east side is a line, a sliver and a second line, x 5214-5234, with field from x 5236; it was drawn to x 5219, as the cell's box is at the master)
 
 # -- the unit's own (west)
 D 4752,9985:4800,10005                      # K1's VSS node's top, with one contact (as stage W3's)
