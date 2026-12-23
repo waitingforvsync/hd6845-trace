@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-23T10:45:16+00:00",
+ "generated": "2026-12-23T11:35:26+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 35490,
+ "responses": 35626,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-23T10:44:42.488000+00:00",
- "total_cost": 5014.96,
- "review_cost": 1856.75,
+ "last": "2026-12-23T11:34:53.748000+00:00",
+ "total_cost": 5035.18,
+ "review_cost": 1865.19,
  "tokens": {
-  "input": 71964,
-  "output": 45054195,
-  "cache_write_5m": 61841784,
-  "cache_write_1h": 78598035,
-  "cache_read": 7180144243
+  "input": 72236,
+  "output": 45235445,
+  "cache_write_5m": 62125766,
+  "cache_write_1h": 78893297,
+  "cache_read": 7207166190
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 4832.27,
-   "responses": 33523
+   "cost": 4852.49,
+   "responses": 33659
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 877.24,
+   "cost": 880.64,
    "review_cost": 14.17,
-   "responses": 7112,
+   "responses": 7135,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 5146,
+    "claude-fable-5-2": 5169,
     "<synthetic>": 4,
     "claude-opus-5-6": 157
    }
@@ -153,6 +153,14 @@
     "claude-fable-5-2": 725
    }
   },
+  "tl2": {
+   "cost": 94.32,
+   "review_cost": 32.58,
+   "responses": 593,
+   "models": {
+    "claude-fable-5-2": 593
+   }
+  },
   "lc2": {
    "cost": 91.19,
    "review_cost": 39.58,
@@ -175,14 +183,6 @@
    "responses": 475,
    "models": {
     "claude-fable-5-2": 475
-   }
-  },
-  "tl2": {
-   "cost": 77.5,
-   "review_cost": 24.14,
-   "responses": 480,
-   "models": {
-    "claude-fable-5-2": 480
    }
   },
   "teststr": {
@@ -430,6 +430,6 @@
   "2026-12-20": 15.96,
   "2026-12-21": 31.0,
   "2026-12-22": 571.5,
-  "2026-12-23": 246.31
+  "2026-12-23": 266.53
  }
 }
