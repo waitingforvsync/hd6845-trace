@@ -75,8 +75,10 @@ D [ 14170,4352 x14206 y4368 14196,4386 y4446 x14170 ]
 # west end by a buried contact (round ring at (14000,4495) in both stripped shots: ?);
 # it is drawn outside the cell, for s0 only; the other copies' inputs are drawn after
 # the instances.
-# The gate poly is x 14033-14058 (row profile y 4465), top end y 4421 under the VSS
-# rail. The diffusion under it runs from y 4434 (edge under the poly, clean shot) to
+# The gate poly is x 14033-14058 (row profile y 4465), top end at about y 4418 under the VSS
+# rail (its end line merges with the south edge line of node a's wire into one dark band
+# y 4411-4420, against y 4411-4414 at x 14025; the wire's rows y 4398-4410 are free of poly;
+# review round 4; drawn from 4421 until 2026-12-23). The diffusion under it runs from y 4434 (edge under the poly, clean shot) to
 # y 4502 (edge across the poly in the metal shot; none between): W about 68, L 25.
 # East of the gate the diffusion is node a: the strip y 4476-4496 (edge lines at y 4473 and
 # y 4496 in the open and under the hold block, all 19 copies: tools/ral_sizes.py, cuts C and I;
@@ -86,7 +88,7 @@ D [ 14170,4352 x14206 y4368 14196,4386 y4446 x14170 ]
 # buried contact of the pull-down's gate (above).
 D 13988,4476:14340,4496
 D [ 13998,4434 x14065 y4410 x13990 y4395 x14086 y4502 x13998 ]
-P 14033,4421:14058,4536
+P 14033,4419:14058,4536
 P 14024,4530:14058,4564
 C 14041,4547 s=24x24
 N D 14100,4487 ral_a_{}
@@ -123,8 +125,10 @@ B 14315,4472:14347,4500
 # --- inverter 2 (the output stage): output = NOT ral_n1.
 # Load: VCC contact (14325,4244) (an oval ring x 14306-14346, y 4233-4255 in both metal shots;
 # drawn at (14330,4252), 28 x 26, until 2026-12-23) onto a strip x 14300-14364 whose land
-# begins at y 4228 under the rail (clean shot; drawn 14300-14360 from y 4240 until then: the
-# strip's edge lines cross the block at x 14298 and x 14367); the
+# begins at y 4220 under the rail, as inverter 1's does (clean shot at 1 px: dark to y 4220 and
+# tan by 4226 on the land's columns, pink from y 4216 with no line on field beside it; review
+# round 4; drawn 14300-14360 from y 4240 until 2026-12-23: the strip's edge lines cross the
+# block at x 14298 and x 14367); the
 # poly block 14283-14395 x 4279-4316 over it as gate (it overhangs the strip's west edge
 # by 15 px), one poly with the output poly x 14372-14395.
 # Pull-down: ONE diffusion 14229-14362 x 4322-4447 (its west edge steps in to x 14252
@@ -142,7 +146,7 @@ B 14315,4472:14347,4500
 # colour (bright salmon under metal) at (14295,4362) and (14333,4410), diffusion both
 # sides of each leg.
 C 14325,4244 s=34x20
-D 14300,4228:14364,4340
+D 14300,4220:14364,4340
 P 14283,4279:14395,4316
 D [ 14229,4322 x14362 y4447 x14252 y4391 x14229 ]
 D 14356,4418:14396,4448

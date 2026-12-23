@@ -27,6 +27,9 @@ Nothing in the band is undrawn or uncertain. What is left is not this package's 
 3. Ambiguity 2 (the west end of inverter 1's load block over field or over the land): changes no net and not the
    load's W/L as drawn.
 4. The twentieth `findcell` hit at (8450,5562) is `mal`'s Not done 3.
+5. At the fourteen MA copies `tools/ral_sizes.py` does not separate the end of Tf's poly foot from the strip's
+   north line 9 px on (cut L prints `+6|` there); that the foot stops short is seen at the five RA copies and is
+   taken to hold for the same cell turned (round 4 could not check it either). A look at two MA copies would do.
 
 ## The cell as first traced (2026-11-17 14:14 (UTC+1), contributor session; inverter 1 reviewed in three rounds)
 
@@ -140,7 +143,7 @@ load; `--raw CUT` prints a cut's samples). The trace draws to the inside of the 
 | Inverter 2's pull-down | west leg 28-33 wide (diffusion's north edge y 4323 to the middle leg's north line y 4352; at seven copies in each chip the tool takes the metal's own edge line 6 px further north instead and prints 23-25, with 33-36 for the middle leg's L), middle leg 45-49 (between the legs), east leg 62-68 (middle leg to the diffusion's south edge y 4445); L 25-29 on each leg (single copies in chip 1 read 19, 23 and 34 on the east leg, under the rail); source strip west of the west leg 14-21, drain strip east of the east leg 15-24 | 31 + 51 + 73 and two corners (199 along the centre line), L 21-23 | as drawn |
 | Hold device | strip 20-23 wide under the block (y 4474, 4495) and 21-24 in the open (y 4473, 4496); block 89-92 long; its foot 13-18 px beyond the strip's south line (y 4508-4511) | was 16/90, block to y 4500 | **strip redrawn y 4476-4496, block to y 4507: 20/90** |
 | Inverter 1's load | strip 36-38 (x 14034, 14071); block's edge lines y 4250 and y 4293: 40-45 | was 35/50 (block y 4246-4296) | **block redrawn y 4253-4290: 35/37** |
-| Inverter 2's load | strip 67-70 or more (x 14298; the east line lies at the end of the tool's window, at x 14367-14368 by `px.py row 4298 14350 14400 2`); block 41-45 (y 4274, 4316) | was 60/37 (strip x 14300-14360) | **strip redrawn x 14300-14364, its land from y 4228: 64/37** |
+| Inverter 2's load | strip 67-70 or more (x 14298; the east line lies at the end of the tool's window, at x 14367-14368 by `px.py row 4298 14350 14400 2`); block 41-45 (y 4274, 4316) | was 60/37 (strip x 14300-14360) | **strip redrawn x 14300-14364, its land from y 4220 (review round 4; it was drawn from y 4240): 64/37** |
 | Inverter 1's pull-down | W 99-102 (x 14010, 14111), L 23-27 | 94/22 | as drawn |
 | Tf | L 24-29 (x 14149, 14176); foot's end line at y 4464-4465 in chip 2 at the five RA copies, 9 px from the strip's north line (y 4473); at the MA copies and in chip 1 the two lines are not separated. At the master the strip under the foot's column is diffusion with no poly over it (x 14160, y 4480-4488: chip 2 blue 92-97, chip 1 green 111-116): no second device | 94/20 | as drawn |
 
@@ -160,7 +163,9 @@ At the master, from single profiles and views (the commands are `tools/px.py` ro
 - **The pass transistor**: the diffusion under the gate runs from y 4434 to y 4502 (`px.py col 14046 4386 4540 3
   all`: channel-bright 220-244 at y 4437-4446 under the rail's margin, edges at 4431-4434 and 4500-4503); the
   poly's top end (y 4422-4428) is on field (211/158/114, not channel-bright) and stops short of node a's wire
-  y 4395-4410, which is tan with no poly over it.
+  y 4395-4410, which is tan with no poly over it. Its end line lies at about y 4418 and merges with the wire's
+  south edge line (one dark band y 4411-4420 in both metal shots at x 14046, against y 4411-4414 at x 14025):
+  field between the two is not seen separately; the poly is drawn from y 4419 (review round 4).
 - **The hold device**: three poly bands in both metal shots (`px.py col 14245 4436 4518 2 all`, the same at
   x 14275): y 4453-4470 over field, 4478-4491 over the strip, 4498-4505 beyond it. The moat between Tf's box and
   the strip is field (chip 2's stripped shot red minus green 0 at y 4460-4466, 30 on the strip; x 14120).
@@ -360,6 +365,46 @@ feedback rests on these two); overlays on s0, s1, m4, m12; extraction against th
 previous cell: only the cell's own devices changed, nets fell by exactly 19.
 
 Round 3: no findings.
+
+### Round 4 (2026-12-23, run 2: the R14 and R34 re-read; full review of a batch of five pieces)
+
+One fresh reviewer (Fable 5.2), at commit `e1d3216a`, images in `cache/scratch/ral/review-4/`. Pieces: A inverter
+2's pull-down, B the pass transistor, C the hold device and Tf's foot, D the two loads, E the five moved contacts.
+Told to suspect: the band between the Z's middle leg and the rail (a 33 px gap between two metals) and the narrow
+source strip's join to the VSS box; the pass gate's top end under the rail; Tf's foot 9 px from the strip; inverter
+1's block edges under the rail and beside the tie box; inverter 2's land read from colour; rings under rails; the
+per-copy numbers coming from a tool.
+
+What it checked (4x and more in the metal shots, the clean shot and chip 2's stripped shot; 1 px profiles per
+copy; overlays of s0-s4; both `sameconn.py` runs; `opendiff.py`): A: no edge line at y 4384 and y 4388 from x 14230
+to x 14314 in either metal shot at all five copies, none in the clean shot from y 4376 to y 4400, tan under the
+rail's margin, field controls olive between two lines: band and strip are one diffusion. B: the diffusion's edge
+under the gate at y 4432-4433 at all copies. C: Tf's foot ends at about y 4464, the strip's rows under its column
+as at two controls in three shots, no box; strip edges 4474 and 4496, foot 4508-4510, three bands, all copies. D:
+inverter 1's block edges at y 4250 and y 4292-4293, the tie box still adjoining the block; inverter 2's strip edges
+x 14298 and x 14367. E: all five contacts on their rings in both metal shots, pits or a hole in the clean shot.
+Nothing undrawn in the gap between s2 and s3 or east of s4.
+
+Findings, both geometry only, both confirmed here with 1 px profiles and fixed:
+
+1. Inverter 2's land began at y 4228 in the trace; its north edge is at y 4218-4220 (`px.py col 14335 4212 4232 2
+   acid1b,metal1 --r 0`: dark to 4220, tan by 4226, the same as inverter 1's land at x 14000; field at x 14290 and
+   x 14380 is pink from y 4216 with no line). Now `D 14300,4220:14364,4340`. No size and no contact depends on it.
+2. The pass gate's top end is at about y 4418, drawn 4421 (`px.py col 14046 4406 4424 1 metal,metal1 --r 0`
+   against the same at x 14025). Now drawn from y 4419; 9 px short of node a's wire as drawn.
+
+Connections before and after these two fixes:
+
+```
+tools/t.sh ral sameconn.py e1d3216a              connections identical
+.venv/bin/python tools/sameconn.py e1d3216a      connections identical
+```
+
+Not checked by the reviewer: the fourteen turned copies in `trace/mal.txt` beyond the tool's table (Not done 5);
+under both rails chip 2's stripped shot is fringes only, so the rail-covered parts of B, D and E rest on the clean
+shot and the two metal shots.
+
+Round 4 (at e1d3216a): no findings that change a connection.
 
 ## History: earlier passes (superseded by the Status above where they differ)
 
