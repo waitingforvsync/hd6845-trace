@@ -24,7 +24,8 @@ Every connection is as drawn. Sizes changed (geometry only, `tools/sameconn.py`:
 poly over field); the pull-downs of gates 4, 5, 7 reach 33 px west of the rail under the row (W 130, drawn
 98-110); gate 8 has no device east of the rail (W 44, drawn 77); gate 6's east edge is at x 5013 (W 68, drawn
 77); the load channels of gate 6 and gate E1 by 5-9 px. Ambiguities 2 and 3 (how far the channels reach) are
-settled by measurement. Earlier runs: run 4 re-read the three thin metals drawn plain over boxes (R41, R35(a))
+settled by measurement; review round 7 found nothing (one width rests on a join hidden under a metal's edge,
+Ambiguity 10). Earlier runs: run 4 re-read the three thin metals drawn plain over boxes (R41, R35(a))
 and drew the load tie of latch D's upper unit firm at its own place (R35(b), R46), so `lc1_w7040`'s equation,
 and with it the whole path from the latch to `lc_step`, is firm.
 
@@ -468,7 +469,7 @@ What changed, all of it geometry (the same transistors on the same nets):
 
 | Where | Drawn before | The photos | Evidence |
 |---|---|---|---|
-| gate 1, load | channel y 6997-7027 (W 30); a box (4843-4866, 7030-7066) of poly "over field" east of the load gate | the box is the drain strip beside the gate, as gates 4, 5, 7 have it, and the channel is the full height, y 6996-7065 (W 68) | `wl_edges.py col 4828 6950 7085` and `col 4838 6990 7072`: lines across the load gate at y 6996 and 7065 only (chip 2's stripped shot has one more at y 7027 on x 4838 alone, 4 px from the VSS arm's edge: the arm's boundary line, trap 4; neither metal shot has it). `px.py row 7048 4800 4880 3`: the box is plain, 156/132/82 in the metal shot (blue 82; the load gate beside it 176/133/66), the same numbers as gate 4's strip (`px.py col 4856 7400 7486 6`). The dark bar at y 7033-7037 in the clean shot is the arm's margin bar: it runs on over field at x 4870-4886 (`px.py row 7035 4806 4900 4 acid1b,metal`) |
+| gate 1, load | channel y 6997-7027 (W 30); a box (4843-4866, 7030-7066) of poly "over field" east of the load gate | the box is the drain strip beside the gate, as gates 4, 5, 7 have it, and the channel is the full height, y 6996-7065 (W 68) | `wl_edges.py col 4828 6950 7085` and `col 4838 6990 7072`: lines across the load gate at y 6996 and 7065 only (chip 2's stripped shot has one more at y 7027 on x 4838 alone, 4 px from the VSS arm's edge: the arm's boundary line, trap 4; neither metal shot has it). `px.py row 7048 4800 4880 3`: the box is plain, 156/132/82 in the metal shot (blue 82; the load gate beside it 176/133/66): not poly. Its colour does not tell it from field (nor does that of the strips of gates 4, 5, 7, which read the same: review round 7); it is diffusion by its outline, a line at x 4865 and one at y 7066 round plain ground against the gate's edge, as the strips of gates 4, 5, 7 have, whose line at x 4865 turns into the band's edge at a concave corner. That it is one piece with the band under the arm: the band's south edge line, which the clean shot has under the arm at y 7020-7028 east of the box (`px.py col 4872 7014 7042 2 acid1b`, `col 4880`: red 88-112, green field after it), is absent on the box's columns (`col 4854`, `col 4858`: tan 192-203/180-188/130-141 without a break from y 7014 to y 7028, fading into the arm's margin bar at y 7034-7038). The margin bar itself (it runs on over field at x 4870-4886, `px.py row 7035 4806 4900 4 acid1b,metal`) hides the last 4 px: Ambiguity 10 |
 | gates 4, 5, 7, pull-down | a source tab above the row from x 4917, the drain band below; no diffusion under the row west of x 4942 (W 99-110) | the tab's west edge is at x 4909 and the same edge line crosses the row; tab above and band below lie against the row with one line between: the channel runs from x 4909 (W 130) | `wl_edges.py row 7433 4880 5070`, `row 7565`, `row 7822`: a line across the row at x 4909-4910 in `metal`, `metal1`, `acid`, `acid1b` (the clean shot has channel-bright poly east of it, 188-203/126-140/89-94, dark poly west); `row 7410 4885 4945`, `row 7540`, `row 7803`: the tab's west edge at x 4908-4909 in three shots; `col 4917 7392 7490` and the like: below the row one line, then the band (156/130/82), where the column x 4900 has field on both sides of the row. Tab tops y 7402, 7532, 7792 |
 | gate 8, pull-down | the device also east of the rail, to x 5022 (W 77) | east of the rail's box edge (the second line, x 4989) there is field above the row, and the drain's band below the row is 9 px clear of it: the device is under the rail only (W 44) | `wl_edges.py row 7925 4970 5032` and `row 7930`: plain ground from x 4993 to T1 with no line, stripped shot 149/149/93 (gate 6 at `row 7670`: 148/132/88 and a line at x 5013); `col 5000 7890 8000`: field to the row, and below it two lines (y 7965, 7974) before the band y 7976-7992; `r5_g8.png` |
 | gate 6, pull-down | east edge x 5022 (W 77) | x 5012-5013 (W 68) | `wl_edges.py row 7691 4880 5070` (a line across the row at x 5012, both shots), `row 7670 4970 5032` (the tab's east edge 5013-5014 in four shots) |
@@ -484,6 +485,15 @@ Not re-read by this run: latch D's upper unit beyond a 2.3x overlay (a copy of `
 metal; its stack in the gap east of the rail was R46's, run 4); what lies under the rails and under T1, M_c2
 and the other metals (the clean shot's part, not R16's); the wiring rows over field (no device on them; run 3
 and R43 read them in the chip-2 shots).
+
+10. **Gate 1's drain strip under the VSS arm's edge** (4845-4866, 7028-7038; run 5, sizes only). The arm's edge
+   line (y 7024-7030 in the metal shots) and its margin bar in the clean shot (y 7034-7038) lie where the box
+   east of the load gate meets the output band, and no shot shows that place itself (review round 7). Readings:
+   (a) one diffusion, the load's channel working over its full height (W 68); (b) field between them there, the
+   box an island, W 30 as drawn before run 5. Working assumption (a): the band's south edge line is absent on
+   the box's columns in the clean shot up to the margin bar ("Run 5", table), no edge line crosses the load
+   gate at that height, and gates 4, 5, 7 have the same strip joined in the open. The nets are the same either
+   way.
 
 ## Ports
 
@@ -809,6 +819,48 @@ Findings: none. Three observations, none of them about a connection or about thi
 No change to `trace/lc1.txt` after the round.
 
 Round 6: no findings.
+
+### Round 7: full review of the batch of run 5 (2026-12-23 08:59 +0000)
+
+One fresh reviewer (Claude Fable 5.2), commit 0195a6e2, 15 images in `cache/scratch/lc1/review-7/`. Pieces: gate
+1's load; the pull-downs of gates 4, 5, 7 west of the rail; gate 8's pull-down; the east edges of gates 6 and
+1 (with gates 2 and 3 as drawn); the load channels of gate 6 and gate E1; and the claim that nothing else in
+the open parts of the column is a device left out or a device drawn that is absent. Told to suspect: a source
+tab or a touching band east of the rail at gate 8; whether the line across the rows of gates 4, 5, 7 at x 4909
+is the diffusion's edge and whether the band lies against the row there; whether gate 1's box is diffusion,
+joins the band under the arm's edge, and whether an edge crosses the load gate at y 7027; any change touching a
+box or a poly so that a transistor appears or goes; the narrow strips beside the load gates of gates 4, 5, 7.
+
+What it checked, at 4-5x in two or more shots and by measurement: gate 8 (stripped shot red minus green -3 at
+x 5000-5018 above the row, against +11 on gate 6's tab and +25 on gate 7's; the clean shot pink under T1 there,
+200/120/132, where gates 4, 5, 7 are tan; the reddish 10 px at x 4990-5000 is the rail's shoulder, present at
+y 7760 over certain field; two lines, y 7965 and 7974, below the row at x 4998-5000 where there is one under
+the rail and at gate 6; the band reaches the output box with no line between: `g8_ma.png`, `g8_m1b.png`);
+gates 4, 5, 7 (a line across each row at x 4909-4910 in both metal shots, in line with the tab's west edge and
+the band's north edge; one 8 px line between row and band at x 4916-4918, two at x 4899-4901; no line between
+tab and VSS box in the clean shot: `p2_metal.png`, `p2_acid.png`); gate 1's load (lines across the load gate at
+y 6996 and 7065 only, in `metal`, `metal1`, `acid`, on three columns; the box blue 82-87 against the gate's 66);
+the east edges (gate 6 x 5012-5014, gate 1 x 5041-5042, gate 2 x 5012-5013; gate 3's column edge across both
+rows at x 5000, each row with diffusion on one side only at x 4992); gate 6's load (y 7702, 7740) and E1's (y
+7746, 7783; row edge x 6098: `e1_load.png`, `e1_pd.png`); the channels of gates 2, 3, 4, 8 as drawn; the whole
+column overlaid at 2x in both chip-2 shots (`col_a.png`, `col_b.png`, `col_c.png`); `tools/wl_open.py`; both
+`tools/sameconn.py` commands against eee918e3 (connections identical) and the transistor list (the same 19
+devices on the same nets).
+
+Findings: none ("no findings"; no drawn edge off by more than about 3 px). Two notes on the evidence, checked
+here:
+
+| Note | Changes a connection? | Outcome |
+|---|---|---|
+| the drain strips of gates 4, 5, 7, gate 1's box and gate 8's tie stub (4880-4897, 7925-7980) have field colour in both chip-2 shots, and `wl_open.py` lists them as drawn diffusion on field; they are diffusion by their outline (the line at x 4865 turns into the band's edge at a concave corner: `strips_metal.png`, `g8load_ma.png`); the notes' "same numbers as gate 4's strip" does not separate diffusion from field | no (notes only) | confirmed (`px.py row 7048`: strip 151/125/82, field 156/131/82); the sentence in "Run 5" rewritten to rest on the outline |
+| whether gate 1's box joins the band under the arm's edge line (y 7024-7030) is visible in no shot; if it did not, the load's W would be 30 as before, on the same nets | no (a width) | the place itself is hidden, as the reviewer says; the clean shot, protected under the arm, lacks the band's south edge line on the box's columns where it has it 15 px east (`px.py col 4854`, `col 4858` against `col 4872`, `col 4880`, y 7014-7042, acid1b), which carries the join to the margin bar; written up as Ambiguity 10, drawn joined |
+
+Not checked by the reviewer: under the rails, T1 and M_c2 beyond the rows profiled; latch D's upper unit; the
+wiring east of x 5110; gate 1's tie under the arm; `tools/unsure.py` (the file has no `?` item).
+
+No change to `trace/lc1.txt` after the round.
+
+Round 7 (at 0195a6e2): no findings.
 
 ## Not done
 
