@@ -1,8 +1,9 @@
 # rdp2: right datapath, middle rows
 
 Region: x 13350-16950, y 8100-10700. Trace: `trace/rdp2.txt` (`@requires rdp3`).
-Scratch: `cache/scratch/rdp2/`. No own tools; `tools/rdp3_cmp.py` and
-`tools/rdp3_strips.py` did the comparing and line following.
+Scratch: `cache/scratch/rdp2/`. Own tools: `tools/rdp2_r6.py` (run 4), `tools/rdp2_stripy.py` (runs 3 and 5) and
+`tools/rdp2_stripcheck.py` (run 5); `tools/rdp3_cmp.py` and `tools/rdp3_strips.py` did the comparing and line
+following in run 1.
 
 **Slice tags and array columns.** Tags are rdp3's: s0..s7 from the left, pitch 390. The
 cells of slice sK lie between the VSS rail at x 13783 + 390 K (left edge; the slice's own
@@ -19,28 +20,31 @@ order is not known. (Since `bust`: `sm1` is bit 0, s0..s5 bits 1..6; the tags in
 
 ## Status
 
-As of 2026-12-23 01:28 +0000 (run 4, a run of Tom Seddon's loop; Claude Fable 5.2). **The region is drawn: nothing known
-undrawn. `trace/rdp2.txt` has two uncertain items: a probable contact that decides no connection (`?C 13693,7432`), and the
-buried contact of comparator D's exit (`?B`, AMB-1: the join of `h_eq_r0half`'s strip to its wire is the adopted reading).**
+As of 2026-12-23 03:11 +0000 (run 5, a run of Tom Seddon's loop; Claude Fable 5.2). **The region is drawn: nothing known
+undrawn, and no re-read item is left open for this file. `trace/rdp2.txt` has two uncertain items: a probable contact
+that decides no connection (`?C 13693,7432`), and the buried contact of comparator D's exit (`?B`, AMB-1: the join of
+`h_eq_r0half`'s strip to its wire is the adopted reading).**
 
 - **Lower array** (run 1, 2026-11-15): register row RC = **R0**; comparator C (`h_eq_r0`) and comparator D
   (`h_eq_r0half`: the counter against R0 shifted one bit) above it; both match lines out to the left bundle.
 - **Upper array** (run 1): register row RE = **R4** with comparator E (`rc_eq_r4`); register row RF = **R6** (its
   comparator is `rdp1`'s). Slice `sm1` is bit 0 (the data lines carry `db_b0`..`db_b6`). 311 transistors in this file.
-- **The routing zone, the s0 column and the left bundle** are other packages' (`ucz`, `bust`, `mrach`, `eof`, `r3d`, `rdp1`).
+- **The routing zone, the s0 column and the left bundle** are other packages' (`ucz`, `bust`, `mrach`, `eof`, `r3d`, `rdp1`)
+  but for this file's own wires there (Inventory).
 - **Run 2** (reviewed, round 1): the nest at the west end of the routing zone (x 13420-13975, y 9070-9460); `r4_b0_q` and
   `r7_b0_q` are the outputs of two bit-0 latches; the thin through line x 13714 is `r7_b0_q`. With `TRACE=rdp2` alone the
   extraction reports one error ("contact at 13693,7432: nothing under it": the piece lies on `rdp1`'s cell instance) and
   17 warnings; the full extraction has none.
 - **Run 3** (re-read item R5; reviewed, round 2; no connection changed): this file's wires in the left bundle and in the
   routing zone, as drawn; comparator D's exit box is `?B` since (AMB-1).
-- **Run 4** (re-read items R6 and R73; "Run 4"; no connection changed): every line this file draws at full length
-  through the arrays' rows (bus and data lines, c lines, T2 tracks, the rails, the through line x 16838) read again in
-  both metal shots and the clean shot, slice against slice: each is one metal, with no arm, pad or contact that its
-  copies lack, and the T2 tracks' end pads and bars are as drawn (reviewed, round 3). One thing was wrong, geometry only: the seven T2
-  pieces of comparator E run on 228 px further south than drawn, through R4's latch row (y 8377-9067; floating metal, no
-  contact); the review added that the upper piece of the rail x 13783 ends at y 9067, not y 9100. Run 1's arrays were
-  never reviewed as a package (Not done 2).
+- **Run 4** (re-read items R6 and R73; reviewed, round 3; no connection changed): every line this file draws at full
+  length through the arrays' rows is one metal, with no arm, pad or contact that its copies lack; comparator E's seven
+  T2 pieces redrawn to their real length (y 8377-9067; floating metal).
+- **Run 5** (re-read items R95, R74, R66, R71, R15; "Run 5"; no connection changed): the three match strips are drawn
+  as pieces (between the cells, and a raised piece with a diagonal step in the slice that holds the load), as `rdp1`'s
+  are; the upper array's two exits cross the rail x 13393 straight; the four free poly ends of the cell `rdp2_xor` are
+  free; the three right-end VSS lands of the lower array are read at 4.2x (AMB-2 closed); the Inventory says what is
+  drawn now. Run 1's arrays themselves were never reviewed as a package (Not done 1).
 
 ## Inventory
 
@@ -54,23 +58,26 @@ x 16838).
 | 8318-8415 | gap: RF's strobe going west (y 8287-8303), comparator E's exit line (y 8331-8347), rounded top ends of the T2 pieces (y 8377) |
 | 8415-8806 | **comparator E**, slices sm1, s0..s5: `rdp3_mpd1` (sm1, with the load) / `rdp3_mpd` at y 8415-8544, `rdp2_xor` at y 8544-8806 |
 | 8807-9077 | **register row RE = R4**, same slices: `rdp3_lat` upside down; strobe poly y 9044-9072 |
-| 9080-9560 | routing zone: many horizontal poly lines; seen only at 0.35x except the lines traced (R0 bit 7 at y 9480-9499, comparator D's exit at y 9523-9541, RE's strobe at x 13385-13403) |
+| 9080-9560 | routing zone (rewritten 2026-12-23, run 5, re-read item R15: run 1 had seen it at 0.35x). Other packages' wires: `ucz` (the row counter's lines `rc0`-`rc6` to the upper array's c tracks, whose south ends are contacts at y 9164 (b0), 9101 (b1), 9360 (b2), 9273 (b3), 9230 (b4), 9187 (b5), 9143 (b6): `ucz.md`; run 1's "track scan ends" were wrong), `bust` (the data lines), `mrach`, `eof`, `r3d`, `rdp1`. This file's: R0 bit 7's row (y 9480-9494), comparator D's exit (y 9523-9541), R4's strobe column (x 13385-13403), the nest at the west end ("Run 2"), the rails ("Run 2", "Run 3") |
 | 9563-9954 | **comparator D**, slices s1..s7: `rdp3_mpd1` (s1, with the load) / `rdp3_mpd` at y 9563-9692, `rdp2_xor` at y 9692-9954 |
-| 9440-10084, x 13800-14180 | s0 has no comparator D cell: routing column (poly bars from the bundle to tracks going north), see Not done |
+| 9440-10084, x 13800-14180 | s0 has no comparator D cell: routing column. This file's: comparator D's exit column (x 13950-13963) and comparator C's exit row (y 10001-10020), s0's T2 metal x 13891 (y 9694-10546) with its pad (13910,9708) and the poly north from it (`r0_b7_q`). The rest is `ucz`'s and `bust`'s; the metal on x 13890 north of that pad is another wire, which begins at the foot of `rc1`'s pad (13932,9231) (`ucz.md`) |
 | 9954-10084 | gap: T2 top contacts (y 10010) and poly bars to the XORs of comparator D; exit line of comparator C (y 10000-10021, s0) |
 | 10084-10475 | **comparator C**, slices s0..s7: `rdp3_mpd1` (s0, with the load) / `rdp3_mpd` at y 10084-10213, `rdp2_xor` at y 10213-10475 |
 | 10475-10564 | gap: q of RC up into the XORs, bar and contact to the T2 track (y 10529) |
 | 10564-10834 | **register row RC = R0**: `rdp3_lat` upside down, eight copies; strobe poly y 10801-10829 |
 
 Left of the lower array, x 13348-13782: the bundle L0..L8 (x 13348 + 43.4 k), continued
-from rdp3. Top ends of its lines inside this region are under Not done. The upper
-array's leftmost VSS rail (x 13393, 56 wide) ends at y 9275; the thin track below it on
-the same x is L1.
+from rdp3. At y 10300 (run 3; `.venv/bin/python tools/trunks_cross.py h 10300 13320 13830 M`): L0 x 13348
+`h_eq_r0half`, L1 x 13391 `wr_r4`, L2 x 13434 `h_eq_r0` (this file's, each from its pad down to y 10700: "Run 3");
+x 13478 `h_eq_r2`, 13514 `rc0`, 13563 `rc1`, 13607 `rc2`, 13693 `rc3` (`ucz`'s) and x 13650 `rc_eq_r4` (`eof`'s).
+Higher up, the metal on x 13650 from the contact (13647,9445) to the contact (13652,9750) is `rc6` (`ucz.md`; run 1
+had taken it for a piece of L7). The upper array's leftmost VSS rail (x 13393, 56 wide) ends at y 9275; the thin
+track below it on the same x is L1.
 
 Upper array, x per slice (sm1; add 390 per slice): VSS rail 13393, data line 13455, T2
 piece 13501, c track 13541, VCC rail 13600, strap track 13714 (in sm1 a through line).
-Right of the upper array, x 16160-16950, y 8100-9440: vertical metal lines (not looked
-at).
+Right of the upper array, x 16160-16950, y 8100-9440: vertical metal lines, all drawn by `r3d`, `bust` and
+`rdp1` (the coordinator's correction of 2026-12-17, at the end of this file).
 
 ## Logic
 
@@ -121,7 +128,8 @@ h_eq_r0   = NOR(r0c_b7_x .. r0c_b6_x)      high when the eight c lines equal R0
 - The load of the eq line (`rdp3_mpd1`) is in **s0** (rdp3's bands have it in s1).
 - q of each RC cell comes up in poly through the 89 px gap (x 14879-14901, y 10500-10600)
   into the XOR.
-- eq strip: diffusion y 10084-10106, x 13768-16925. **Exit** (`eqc_left.png`,
+- eq strip: diffusion, x 13768-16927, y 10084-10107 between the cells (one rectangle y 10084-10106 until
+  2026-12-23; drawn in pieces since: "Run 5", piece `strips`). **Exit** (`eqc_left.png`,
   `c_s0_top.png`, `eqc_tab.png`): a tab comes up at x 13924-13946, buried contact
   (13922-13948 x 10052-10074) onto poly that goes up to y 10000-10021 and west under the
   first VSS rail and the bundle to a pad with a contact at (13434,10012) on **track L2**;
@@ -152,7 +160,8 @@ h_eq_r0half   = NOR(r0hc_s1_x .. r0hc_s7_x)
   (13910,9708); poly north (x 13911-13924) to y 9480, east along y 9480-9494 under every
   rail and track of the array, south at x 16946-16964 (right of the ninth rail) to
   y 10020, west along y 10000-10020 under the ninth rail into the q input of s7's XOR.
-- eq strip: diffusion y 9563-9585, x 14158-16925. **Exit** (`eqd_exit.png`,
+- eq strip: diffusion, x 14158-16926, y 9563-9587 between the cells (one rectangle y 9563-9585 until
+  2026-12-23; drawn in pieces since: "Run 5", piece `strips`). **Exit** (`eqd_exit.png`,
   `eqd_tab.png`, `ov_s0s1.png`, `pads_l0l2.png`): in s1 a tab of the strip comes up into a
   buried-contact box (14308-14347 x 9518-9560) on the east end of a poly line: west along
   y 9523-9541 to x 13950, south (x 13950-13963) to y 9845, west along y 9828-9845 to a
@@ -573,6 +582,132 @@ Drawn y 9440-10575; `bust` draws it north of y 9440 and `rdp3` south.
   (trap 2). A few dark specks on chip 2 ((16832,9625), (16838,9670)) are not on chip 1.
 - So it crosses comparators D and C and the q poly of s7 beneath it without a contact (AMB-3).
 
+## Run 5 (2026-12-23): re-read items R95, R74, R66, R71 and R15
+
+Five pieces, all re-reads. **No connection changed** (`tools/t.sh rdp2 sameconn.py 87f1f222` and `.venv/bin/python
+tools/sameconn.py 87f1f222`: both `connections identical`; 2,564 nets, 5,418 transistors, 0 errors, 0 warnings). One
+piece changed geometry (`strips`); the others found the trace as drawn. Views in `cache/scratch/rdp2/` (not in git);
+every number comes from a tool in git.
+
+### Piece `strips`: the three match strips drawn as pieces (R95)
+
+What review round 2 called a zigzag has three parts, the same in comparators C, D and E, and the same as `rdp1` drew
+for the comparators of R6 and R7 (`trace/rdp1.txt`, lines 128-163):
+
+- **between the cells** a strip 22-23 px tall and about 136 px long, from the east edge of one slice's pull-down
+  (x 14838 in slice s2) to the west edge of the next (x 14974);
+- **inside each cell** (`rdp3_mpd`, `rdp3`'s file) the strip is the cell's own diffusion above the gate's top arm:
+  its top lies 10-11 px lower under the bus, T2 and c tracks (the cell's notch) and its bottom is the arm, 10 px below
+  the strip's bottom edge. This is the "lower position" of round 2; the old rectangle covered 10 px of field there;
+- **in the slice that holds the load** (`rdp3_mpd1`: s0 of C, s1 of D, sm1 of E) the strip leaves the exit tab
+  eastwards 11-12 px higher, passes under the VCC rail, carries the load's tie box on its lower edge, and steps down
+  to the strip's height on a diagonal 8 px long, over the load's riser.
+
+Measured with `tools/rdp2_stripy.py`'s new mode (the edge lines' minima in both metal shots, column by column, printed
+as runs): C `.venv/bin/python tools/rdp2_stripy.py 10060 10132 --scan 13756 16950 8`, D `... 9540 9612 --scan 14150
+16950 8`, E `... 8392 8464 --scan 13364 16170 8`; then each end and step with `--scan A B 2 --half 1 --tol 1`. The
+two chips agree within 2 px everywhere.
+
+| Comparator | between the cells, y | in the cell's notch, y | raised piece, y | west end, x | step, x | east end, x |
+|---|---|---|---|---|---|---|
+| C | 10084-10107 | 10095-10116 | 10072-10095 | 13767 | 14128-14136 | 16927 |
+| D | 9563-9587 | 9575-9596 | 9552-9575 | 14158 | 14518-14526 | 16926 |
+| E | 8414-8437 | 8425-8446 | 8402-8425 | 13375 | 13737-13744 | 16145 |
+
+Drawn, for each strip: a box at the west end (under the rail, onto the first cell), the raised piece as a polygon
+with its step (from the tab's west edge), and one rectangle for each gap between two cells, overlapping each cell by
+about 10 px. The three labels moved from x 15000 to x 14900 (x 15000 is the corner of a cell's notch).
+
+- Check of the pieces: `.venv/bin/python tools/rdp2_stripcheck.py trace/rdp2.txt Y0 Y1` (new; the Y ranges above): for
+  every rectangle between two cells both chips have the top and the bottom edge line on 20-22 of 20-22 columns. Two
+  kinds of exception, both understood: D's piece between s6 and s7 has its top line on 14 of 22 columns, because
+  `rdp1`'s tab leaves the strip northwards there (`trace/rdp1.txt`: `D 16430,9513:16474,9567`, to its device at
+  (16018,9210); the strip has no top line at x 16427-16477); and the three west end boxes have the bottom line on 1-2
+  of 3-4 columns, because the first cell's wide part begins 13-15 px west of where `rdp3_mpd1` draws it (below).
+- Overlays: `r95_D_s1.png`, `r95_C_s0.png`, `r95_E_sm1.png` (2.7x, chip 2's metal shot over the clean shot: the raised
+  piece, the step, the tie box hanging 16 px below the piece's lower edge), `r95_D_east.png` (2.2x: two gaps and the
+  east end).
+- AMB-1 is not touched: the raised piece of D begins at the tab and does not reach the exit's poly row;
+  `tools/unsure.py --names '^h_eq_r0half$'` says 2 pieces without the uncertain items, as before. At D's tab a line
+  at y 9552 runs across x 14324-14350 and on east as the raised piece's top edge: whether it is the box's lower
+  outline there is AMB-1's question, not this piece's.
+
+**For `rdp3`'s cells** (not this package's files; they are placed 45 times in `rdp1`, `rdp2` and `rdp3`; geometry
+only, the nets are the same). Measured in comparator D, x given for the masters:
+- `rdp3_mpd`'s notch is drawn x 14610-14795; its west step is at x 14617 and its east step, a diagonal, at
+  x 14807-14815 (D slice s2, `--scan 14580 14626 2` and `--scan 14800 14844 2`): 7 px and about 16 px further east.
+- `rdp3_mpd1` is a plain rectangle (`D 14193,11776:14356,11871`): it has the notch too, x 14208-14314 (top edge at
+  y 9575 against 9564 in D; in E x 13428-13528, in C x 13816-13920), and its wide part begins at x 14180, not
+  x 14193, with the gate's top edge line seen from x 14160 (drawn from x 14189): the land is drawn 13 px and the arm
+  about 29 px short at the west end (the same in C, x 13788, and in E, x 13398).
+
+### Piece `ex`: the upper array's two exits under the rail x 13393 (R74)
+
+R6's strobe (`P 13340,8287:13425,8303`, `wr_r6`) and comparator E's exit (`P 13340,8331:13556,8347`, `rc_eq_r4`)
+cross the VSS rail x 13393 (x 13365-13421), where run 1 drew them from a low-zoom view. **Both cross straight, each on
+its own track, with field between them: as drawn.**
+
+- `tools/t.sh rdp2 textmap.py 13352 8273 13436 8361 2`: in the clean shot's map two bands of poly's value (6-7, red
+  over green by about 50) run across every column of the rail, at y 8291-8305 and y 8335-8349, with no step; chip 1's
+  metal map has each band's two edge lines straight across (dark at y 8283-8289, 8305-8311, 8327-8333, 8349-8355).
+- Between the bands, on the rail's centre line (`tools/t.sh rdp2 px.py col 13388 8281 8371 3 acid1b,acid,metal,metal1`):
+  y 8314-8326 is 150-177/111-131/108-122 in the clean shot, blue equal to green: field (the bands are 200-221/140-169/
+  104-120, blue 50 below green: poly). No edge line crosses between the bands in either metal shot.
+- The edge lines' minima (`.venv/bin/python tools/rdp2_stripy.py 8270 8365 13350 13375 13390 13410 13440 13470 13500
+  13525`): y 8287 and 8310 for the strobe, y 8330 and 8353 for the exit, at every column, both chips. The rows are
+  drawn 3 px north of the middle between their lines (y 8287-8303 and 8331-8347); not redrawn (inside the 3 px of an
+  edge, and `mrach` draws the same rows on their centres).
+- The strobe's row stops under the rail's east edge: at x 13440 and beyond it has no edge line at y 8287, and the
+  open ground east of the rail (x 13424-13434) is field in the map. It is joined there to the foot of `r6_b0`'s loop,
+  which comes down from the north under the rail at x 13400-13424 (view `r74_exits.png`, 4.2x, three shots: one
+  salmon L in the clean shot).
+- West of the rail both rows run on in the open (`px.py row 8297 13300 13366 4 acid1b,acid`: orange in chip 2's
+  stripped shot at x 13324-13356), where `mrach` draws them (`trace/mrach.txt`, lines 72 and 75: its rows end at
+  x 13425 and overlap this file's under the rail).
+
+### Piece `xor`: the free ends of the cell `rdp2_xor` (R66, R71)
+
+The cell (a copy of `rdp3_xor`; 22 instances in this file) has four poly ends that stand free, and no contact box or
+strip end drawn as a net's free end. Read at the master (comparator C, slice s2); views `r71_a.png`, `r71_b.png`
+(4.2x, chip 2's two shots and the clean shot). **All four are free ends, as drawn.**
+
+- **T5's bar, west end** (`P 14568,10371:14751,10394`, net `_nor`): it ends beside the east side of the VSS strip of
+  the next slice west (x 14539-14561). This is trap 42's suspect, and field is not seen in the band at the master:
+  `tools/t.sh rdp2 px.py row 10382 14556 14576 1 acid1b,acid1,metal,metal1` (and rows 10378, 10386) has 10 px of dark
+  (x 14559-14568) and then poly's red, where the control row y 10356 (the same strip with no poly beside it) has 7 px
+  of dark and then field's grey-khaki from x 14569. What rules out a tie and a gate: the strip is one plain cream
+  (197-206/165-171/131-143) from y 10340 to y 10412 with no line across it, in the clean shot and in chip 1's fringed
+  shot (`px.py col 14552 10340 10412 3 acid1b,acid1,metal,metal1`): no box's outline and no poly over it. And at one
+  of two other copies looked at (comparator D, slice s4: `px.py row 9860 15337 15357 1 acid1b,acid1`) chip 1's
+  fringed shot has 4 px that are green over red by 20-34 (x 15348-15351) between the strip's edge line and the bar's
+  end, which poly and edge lines never are there; at the other (comparator E, slice b3, row y 8712) it has not.
+- **T6's gate, west end** (`P 14639,10430:14698,10454`, net c): `px.py row 10442 14608 14664 2`: VSS land (cream) to
+  x 14618, its edge line, **pink field x 14626-14631**, the poly's end from x 14636, the channel's edge at x 14649.
+  The same on row y 10466 between the VSS land and the `_nor` band: pink, x 14626-14638.
+- **G1's south end** (`P 14852,10235:14877,10351`, net c): a rounded end 7 px below the band, khaki field south of
+  it in all three shots (`r71_b.png`).
+- **G2's north end** (`P 14900,10254:14924,10413`, net q): `px.py row 10247 14868 14930 2 acid1b,acid,metal,metal1`:
+  the pad row of G1 ends at x 14876-14882 (a dark line in all four shots), and x 14884-14918 is plain ground in both
+  of chip 2's shots (174/144/82 in the metal shot, red equal to green in the stripped shot) up to the rail's edge:
+  field between the row's end and G2, and above G2's top. The clean shot is dark over this open group and is not
+  used (trap 28).
+
+### Piece `lands`: the right-end VSS lands of the lower array (AMB-2)
+
+The three lands that slice s7's pull-downs end on, under the ninth rail, were placed in run 1 where `rdp3`'s bands
+have them and seen at 2x. Read now at 4.2x in both metal shots and the clean shot (`amb2_c.png`, `amb2_d.png`,
+`amb2_rc.png`): each is a closed cream box in the clean shot with dark specks at the contact, and a ring with a bright
+centre in both metal shots inside the drawn contact: comparator C's (16886-16940, 10398-10475; contact (16903,10435)),
+comparator D's (16886-16940, 9877-9954; (16903,9914)) and RC's (16878-16926, 10659-10719, with its tail to y 10744;
+(16898,10687)). As drawn.
+
+### Piece `r15`: the Inventory (R15)
+
+Text only. The Inventory's rows for the routing zone and the s0 column, the paragraph on the bundle and the one on
+the lines right of the upper array still described run 1's low-zoom view; they now say what is drawn and by whom,
+with the three corrections of `ucz.md` ("Other blocks' notes that this corrects": the c tracks' south ends, the metal
+on x 13890, the metal on x 13650). The statements `ucz.md` quotes were in run 1's Not done, which run 2 replaced.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -585,7 +720,7 @@ Drawn y 9440-10575; `bust` draws it north of y 9440 and `rdp3` south.
 | `h_eq_r0half` (= `h_eq_r0half`) | metal | 13348,10700 going south (track L0) | out | high when c_s1..s7 = R0_s2..s7,s0 |
 | `db_b7` | metal | 16838,9440 going north | through | the thin line on s7's strap track (`bust` draws it north, `rdp3` south); one metal, no contact in comparators D and C (run 4, piece `t16838`) |
 | `wr_r4` | metal | 13391,10700 going south (track L1) | in | R4 load strobe = `wr_r4` |
-| `wr_r6` | poly | 13340,8295 going west | in | RF load strobe, not identified |
+| `wr_r6` | poly | 13340,8295 going west | in | R6's write strobe: `mrach` draws the row on west from x 13425 to its track T0 (the two overlap under the rail x 13393; "Run 5", piece `ex`) |
 | `rc_eq_r4` | poly | 13340,8339 going west | out | high when uc = R4 |
 | `db_b0`, `_s0`..`_s5` | metal | x 13455, 13845, 14236, 14626, 15016, 15407, 15797; north at y 8051, south at y 9075 | through | data lines of the upper array |
 | `rc0`, `_s0`..`_s5` | metal | x 13541, 13931, 14321, 14712, 15102, 15492, 15882; north at y 8051, south at y 9075 | in | compared with R4 (and by rdp1's comparator with RF) |
@@ -623,6 +758,8 @@ Drawn y 9440-10575; `bust` draws it north of y 9440 and `rdp3` south.
 - **AMB-2, right-end VSS lands** of both comparators (16886-16940 x 10398-10475 and
   x 9877-9954) and of RC (16878-16926 x 10659-10744): placed where rdp3's bands have
   them; seen as tan areas with contact specks at 1.3x and 2x, not at tracing zoom.
+  **2026-12-23 (run 5, piece `lands`): read at 4.2x in both metal shots and the clean shot; each is a closed box with
+  its contact, as drawn. Closed.**
 - **AMB-3, the through line x 16838** lies over the q input poly of s7's XORs for its
   whole length. No contact ring seen at 2x (`ov_right.png`); not looked at closer.
   2026-12-22 (run 3, by text only): the line is `db_b7` (`bust` draws it too, `bust.txt` line 159). `tools/t.sh rdp2
@@ -750,32 +887,20 @@ Round 3 (at c8191e0e): no findings that change a connection.
 
 ## Not done
 
-Nothing known undrawn in the region. `trace/rdp2.txt` has two uncertain items: the probable contact `?C 13693,7432` in
-`r7_b0`'s cell (it decides no connection: "Run 2", piece `cc`) and `?B 14310,9520:14346,9558`, comparator D's exit
-(AMB-1: not decidable from the photos). What is left is not tracing of new ground; take 1 or 3 next:
+Nothing known undrawn in the region, and no re-read item is left open for this file. `trace/rdp2.txt` has two uncertain
+items: the probable contact `?C 13693,7432` in `r7_b0`'s cell (it decides no connection: "Run 2", piece `cc`) and
+`?B 14310,9520:14346,9558`, comparator D's exit (AMB-1: not decidable from the photos; the simulation may say). What is
+left is not this file's tracing:
 
-1. **The comparators' match strips are zigzags and are drawn as straight rectangles** (found by review round 2;
-   geometry only: every drawn strip overlaps the real one). Comparator D's strip (`D 14158,9563:16925,9585`) lies at
-   y 9564-9586 round each VSS rail and at y 9575-9596 round each VCC rail, stepping twice per slice
-   (`.venv/bin/python tools/rdp2_stripy.py 9540 9612 X ...` every 55 px from x 14160 to 16910: the upper position at
-   x 14545-14600, 14820-14985, 15205-15370, 15645-15755, 16030-16140, 16415-16525, 16800-16910, the lower between
-   them), with a third position, y 9551-9574, under the rail x 14381 beside the exit tab. Comparator C's
-   (`D 13768,10084:16925,10106`) was read at one place only (y 10076-10091 under the rail x 13990, the reviewer's).
-   To redraw: the steps' x to 5 px (a scan every 8 px round each), then both strips as pieces, comparator E's
-   (y 8415-8437) and the strips of `rdp3`'s and `rdp1`'s comparators the same way; check with `sameconn.py`.
-2. **The arrays of the package's first run were never reviewed as a package** (2026-11-15, before the review rule): they
-   are cell copies compared by `tools/rdp3_cmp.py`, and `rdp1` run 2 reviewed the same cells. Run 1's wiring outside
-   the cells was re-read and reviewed in runs 3 and 4 (the comparators' lower exits, R0 bit 7's line, the strobe to L1,
-   tracks L0-L2; the lines through the rows, the T2 tracks' pads and bars). Not yet: comparator E's exit (y 8331-8347)
-   and R6's strobe (y 8287-8303) where they leave west under the rail x 13393 (R74, item 3).
-3. **Re-read items that still name this package**: R74 (the upper array's two exits under the rail x 13393: text maps of
-   the rail's width, `tools/textmap.py 13360 8275 13430 8360 2`), R95 (item 1), R66 and R71 (the cell `rdp2_xor`'s free
-   ends, if it has any: its master is at comparator C, slice s2; the latch and pull-down cells are `rdp3`'s), R15 (notes
-   of the routing zone: the Inventory's row "9080-9560" and the bundle paragraph still describe run 1's view), R80 (for
-   this file's rows the strap columns are read, run 4; whether the latch cell's own strap-track piece touches the q
-   drain it sits on is `rdp3`'s cell, and `?C 13693,7432` is the one place read). R6 and R73 are done for this file
-   (run 4).
-4. What `tc1_o2950` and `tc1_o4280` do is `tc1`'s (both equations are marked by `tc1`'s own uncertain items).
+1. **The arrays of the package's first run were never reviewed as a package** (2026-11-15, before the review rule): they
+   are copies of `rdp3`'s cells compared by `tools/rdp3_cmp.py`, and `rdp1` run 2 reviewed the same cells. Everything
+   this file draws outside the cells has been re-read and reviewed since (runs 2-5). A full review of the cells belongs
+   to `rdp3`'s masters.
+2. **`rdp3`'s cells, as placed here** (geometry only; "Run 5", piece `strips`): `rdp3_mpd`'s notch lies 7-16 px east of
+   where it is drawn; `rdp3_mpd1` has the notch too and is drawn 13 px (land) and about 29 px (gate arm) short at its
+   west end. For R95's `rdp3` part. Also R80's last question (does the latch cell's strap-track piece touch the q drain
+   it sits on) and R99 are `rdp3`'s.
+3. What `tc1_o2950` and `tc1_o4280` do is `tc1`'s (both equations are marked by `tc1`'s own uncertain items).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
