@@ -1,0 +1,53 @@
+# NAME        LAYER  X,Y              DIR  note
+# sel: the register-select logic below the decode array. File made in run 3 (2026-12-23) from the notes' Ports
+# table; each place is where the drawn wire ends or crosses the region's edge (x 14100-15850, y 14650-16550).
+rsel7         M      14260,14650      in   select column of the decode array (contact to poly at its foot)
+rsel6         M      14347,14650      in   select column
+rsel4         M      14434,14650      in   select column
+rsel0         M      14520,14650      in   select column
+rsel2         M      14607,14650      in   select column
+rsel1         M      14694,14650      in   select column
+rsel10        M      14780,14650      in   select column
+rsel5         M      14867,14650      in   select column
+rsel3         M      14954,14650      in   select column
+rsel8         M      15040,14650      in   select column
+rsel9         M      15127,14650      in   select column
+rsel11        M      15214,14650      in   select column
+rsel13        M      15300,14650      in   select column
+rsel12        M      15387,14650      in   select column
+rsel14        M      15474,14650      in   select column
+rsel15        M      15560,14650      in   select column
+rsel17        M      15647,14650      in   select column
+rsel16        M      15734,14650      in   select column: its metal itself runs on to the contact (15755,14783)
+vss           M      14140,14697-14747  -  the VSS rail joins the decode array's VSS bus at the left
+vcc           M      14584-14634,16760  -  the gate column's supply rail runs on south (bd3)
+vcc           M      15795-15890,14850  -  the right-hand column's supply rail, from the north (bd2 draws it above y 14860)
+vcc           M      15795-15890,16560  -  ... and on south (bd3)
+vss           M      14408-14460,16760  -  left ground rail of the gate column, on south (ends y 16876, bd3)
+vss           M      14763-14815,16760  -  right ground rail of the gate column, on south (ends y 16876, bd3)
+vss           M      15663-15718,16560  -  ground rail of the right-hand column, on south (bd3)
+wr_r6         P      14095,14854-14880  out  rsel6 AND NOT strobe: bar west under the left bundle
+wr_r1         P      14095,14899-14919  out  rsel1 AND NOT strobe
+wr_r2         P      14095,14948-14966  out  rsel2 AND NOT strobe
+wr_r0         P      14095,14992-15010  out  rsel0 AND NOT strobe
+wr_r4         P      14095,15034-15052  out  rsel4 AND NOT strobe
+wr_r7         P      14124-14146,16760  out  rsel7 AND NOT strobe: poly south (bd3 turns it west at y 16864)
+wr_stb_n      M      14307,16760      in   strobe line of the left half, from the south (bd3)
+wr_stb_n      M      14912,16760      out  strobe on T0, on south
+wr_stb_n      M      15561,16560      out  strobe on T15, on south
+wr_stb_n      P      15850,14814-14836  in   where the strobe arrives: poly from the east (bd2's gate G1)
+wr_r5         M      14954,16560      out  T1
+wr_r3         M      14998,16560      out  T2
+wr_r8         M      15041,16560      out  T3
+wr_r9         M      15085,16560      out  T4
+wr_r11        M      15128,16760      out  T5 (starts at the pad (15130,16648))
+wr_r10        M      15171,16560      out  T6
+rsel13        M      15214,16560      out  T7, no tap inside the region
+rsel12        M      15258,16574      out  T8, through its pad (15258,16560) and on south to bd3's pad (15258,16668)
+rsel12        P      15600,16549-16571  out  poly east from T8's pad (15258,16560) along y 16560 (to bd3's gate bar)
+wr_r14        M      15301,16560      out  T9: rsel14 AND NOT strobe
+wr_r15        M      15344,16560      out  T10: rsel15 AND NOT strobe
+rsel16_buf    M      15388,16560      out  T11: rsel16 buffered
+rsel17_buf    M      15431,16560      out  T12: rsel17 buffered
+rsel15_buf    M      15474,16560      out  T13: rsel15 buffered
+rsel14_buf    M      15517,16560      out  T14: rsel14 buffered

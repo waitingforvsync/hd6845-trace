@@ -126,7 +126,7 @@ P 15516,15116 y15175 x15650 w=26            # poly on east into the right-hand g
 # 15755,14783; poly from there left along y 14783
 M 15734,14650 y14662 x15755 y14797 w=20
 C 15755,14783
-P 15769,14783 x15552 y14900 w=22
+P 15769,14783 x15553 w=22                   # west to the corner under T15; the column down from it is drawn with the buffer inputs
 
 # ---------------------------------------------------------------- write-strobe gate column
 # x 14380-14850, y 14880-16720: six rows of two gate pairs, 304 px apart, the right
@@ -283,115 +283,160 @@ P 15608,14825 x15850 w=22
 
 # ---------------------------------------------------------------- right-hand gate column
 # x 15540-15890, y 14850-16550. Ground rail x 15663-15718 hanging from the VSS rail;
-# supply rail x 15795-15890 along the east edge. Every gate is a wide pull-down under
-# the ground rail (ground contact above, horizontal poly gate, output band below); the
-# output band runs east under a load gate to a supply contact at x ~15862 and west to
-# a buried contact from which the output leaves in poly.
-# THE LOADS ARE DRAWN SCHEMATICALLY (all shapes marked ?): their presence and which
-# output each belongs to is clear, their exact outlines were not traced.
+# supply rail x 15795-15890 along the east edge. Re-read item R60 (run 3, 2026-12-23): every
+# unit read at its own place, the loads drawn to their outlines (they were schematic `?` shapes),
+# the pull-downs to the edge lines that cross their gate bars. Three builds:
+#   sel_invw  a weak inverter: the pull-down lies under the ground rail only (W 43; its bar runs
+#             on over field both sides of the rail), the load is a plate over a 28 px strip, tied
+#             by a box on an arm north of the output wire;
+#   sel_invs  a strong inverter: the pull-down runs past the rail both ways (W 132), the load is
+#             a plate over a 68 px strip, tied by a box under the output wire that the plate's
+#             foot row enters from the east;
+#   sel_rwr   a weak inverter of the first build and a 2-input NOR on one strip.
+# The same builds go on south in trace/bd3.txt (bd3_rwr at R12 and R13, the R13 buffer), which
+# was read first (bd3 runs 3-4); tools/sel_r60.py prints the edge lines of each build at every copy.
 M 15690,14745 y16560 w=55          # ground rail
 M 15795,14850:15890,16560          # supply rail (extent above y 14850 not traced)
 N M 15840,15000 vcc
 
-# Two inverters in series = a buffer for one select line. Instanced four times.
-@cell sel_rbuf tag=16
-@s 30x34
-C 15683,14875                      # ground
-C 15683,15005                      # ground
-@s 26x26
-# --- first inverter (input: the select line, wired per instance)
-D 15662,14855:15712,14900          # ground contact land
-D 15612,14885:15745,14948          # pull-down: channel under the gate bar, output band below it
-P 15600,14910 x15757 w=22          # gate bar
-B 15604,14938:15634,14968          # output to poly
-D 15604,14938:15634,14968
-P 15606,14953 x15586 y15037 x15757 w=22    # output poly: west, down, then east as the second gate bar
-N D 15700,14936 rsel{}_bn           # NOT rsel<N>
-?D 15745,14922:15880,14948         # output band on east to the supply contact
-?P 15808,14880:15843,14958         # load gate
-?C 15862,14935
-?B 15790,14920:15816,14950         # load gate tied to the output (real tie is a buried contact near 15760,14970)
-# --- second inverter
-D 15662,14985:15712,15030          # ground contact land
-D 15612,15012:15745,15078          # pull-down and output band
-B 15604,15070:15634,15098          # output to poly (leaves west per instance)
-D 15604,15070:15634,15098
-N D 15700,15066 rsel{}_buf            # rsel<N> buffered
-?D 15745,15052:15880,15078
-?P 15808,15010:15843,15090
-?C 15862,15065
-?B 15790,15050:15816,15080         # load gate tied to the output
+# Weak inverter. Master: the first inverter of the R14 buffer. tag = the select's name.
+@cell sel_invw tag=rsel14
+C 15683,15657 s=30x34              # ground (ring y 15647-15670)
+D 15665,15636:15708,15711          # ground land, and the channel under the rail (edge lines across the bar at x 15663 and x 15708)
+P 15588,15694 x15729 w=20          # gate bar (edge lines y 15682 and y 15705); on field west and east of the rail, ends x 15729
+D 15662,15707:15724,15734          # output band under the rail
+D 15634,15719:15666,15732          # ... a wire west to the output box
+D 15606,15718:15636,15744
+B 15606,15718:15636,15744          # output to poly
+P 15625,15731 x15587 y15824 w=22   # output poly: west, then south to the gate bar of the strong inverter below
+N D 15690,15721 {}_bn              # NOT rsel<N>
+# its load, east of the ground rail
+D 15720,15718:15775,15733          # output wire east of the rail
+D 15771,15713:15852,15741          # strip under the plate (edge lines across the plate at y 15711 and y 15742)
+P 15780,15695:15834,15756          # load plate (x 15779-15836, y 15693-15757); its west 15 px in the open, the rest under the supply rail
+D 15848,15684:15890,15739          # supply land
+C 15862,15711 s=24x50              # supply contact
+D 15756,15671:15770,15733          # tie: a diffusion arm north from the wire (no line across it, y 15668-15739) ...
+D 15756,15671:15786,15689          # ... turning east under the plate's north arm
+P 15777,15665:15800,15699          # the plate's north arm
+B 15772,15665:15800,15691          # tie box (frame x 15770-15803)
 @end
-@inst sel_rbuf 0,260 tag=17
-@inst sel_rbuf 0,520 tag=15
-@inst sel_rbuf 0,780 tag=14
+
+# Strong inverter. Master: the second inverter of the R14 buffer. tag = the output's name.
+@cell sel_invs tag=rsel14_buf
+C 15683,15788 s=30x34              # ground (ring y 15778-15800)
+D 15663,15765:15712,15815          # ground land under the rail
+P 15576,15824 x15758 w=22          # gate bar (edge lines y 15811 and y 15837), ends x 15758
+D 15609,15794:15741,15852          # a sliver north of the bar, the channel (edge lines across the bar at x 15609 and x 15741), the output band
+D 15662,15837:15741,15863          # output band, deeper under the rail and east of it
+D 15606,15845:15636,15881          # output box, hanging under the band's west end
+B 15604,15853:15636,15881          # output to poly (leaves west per instance)
+N D 15690,15848 {}
+D 15735,15847:15797,15859          # output wire east to the load's strip
+D 15789,15802:15852,15870          # strip under the plate (edge lines across the plate at y 15801 and y 15872; begins at x 15786)
+P 15805,15787:15844,15899          # load plate under the supply rail
+D 15848,15780:15892,15870          # supply land
+C 15863,15823 s=24x56              # supply contact
+P 15746,15891 x15830 w=16          # the plate's foot: a poly row west along y 15883-15899 ...
+P 15747,15865:15769,15899          # ... its end up into the tie box
+D 15745,15855:15771,15885          # a tab of the output wire down into the box
+B 15743,15858:15773,15887          # tie box
+@end
+
+# The four select buffers, two inverters in series: rselN_bn = NOT rselN, rselN_buf = NOT rselN_bn.
+# R14 (the masters), R15 and R17 are a weak inverter and a strong one; R16's first inverter is a
+# strong one too (tools/dbus_localmatch.py 15600 15775 15895 15905 0 -911 15: 0.89 in the clean shot).
+@inst sel_invw 0,-260 tag=rsel15
+@inst sel_invw 0,-521 tag=rsel17
+@inst sel_invs 0,-260 tag=rsel15_buf
+@inst sel_invs 0,-521 tag=rsel17_buf
+@inst sel_invs 0,-781 tag=rsel16_buf
+@inst sel_invs 0,-911 tag=rsel16_bn
+P 15625,14956 x15587 y15043 w=22            # R16: the first inverter's output box west, then south to the second's gate bar
 
 # buffer inputs
-P 15552,14880 y14910 x15612 w=22            # rsel16: its poly comes down x 15552 (under T15) and turns east
-P 15640,15170 x15612 w=22                   # rsel17: on from the poly along y 15175
+P 15564,14775 y14924 w=16                   # rsel16: its poly comes down under T15, x 15556-15572 (salmon under the metal, pink beside it), from the row y 14783 ...
+P 15556,14913 x15590 w=22                   # ... and turns east at y 14902-14924 as the first inverter's gate bar
+P 15640,15173 x15582 w=22                   # rsel17: on from the poly along y 15175
 C 15342,15435                               # rsel15 on T10 (which runs on down)
-P 15326,15430 x15612 w=22
+P 15326,15434 x15612 w=22
 C 15299,15692                               # rsel14 on T9 (which runs on down)
-P 15285,15690 x15612 w=22
+P 15285,15694 x15612 w=22
 M 15432,14770 y15000 x15301 y16266 w=20     # rsel14: x 15432 down, west along y 15000, T9 down to its second tap
 M 15472,14812 y15040 x15344 y15966 w=20     # rsel15: x 15474 down, west along y 15040, T10 down to its second tap
 # buffer outputs: poly west to a contact on a track, which starts there and runs down
-P 15620,15084 x15373 w=22
+P 15620,15086 x15373 w=22
 C 15387,15086
 M 15388,15073 y16560 w=20                   # T11: rsel16_buf
-P 15620,15344 x15417 w=22
+P 15620,15347 x15417 w=22
 C 15431,15349
 M 15431,15336 y16560 w=20                   # T12: rsel17_buf
-P 15620,15604 x15457 w=22
+P 15620,15607 x15457 w=22
 C 15471,15606
 M 15474,15593 y16560 w=20                   # T13: rsel15_buf
-P 15620,15864 x15501 w=22
+P 15620,15867 x15501 w=22
 C 15515,15866
 M 15517,15853 y16560 w=20                   # T14: rsel14_buf
 
-# Inverter + 2-input NOR with the strobe: the same logic as the gate column, for R15
-# and R14.
+# Inverter + 2-input NOR with the strobe: the same logic as the gate column, for R15 and R14.
+# Master: R15's pair. The same cell as bd3_rwr (trace/bd3.txt, R12 and R13), 608 and 304 px north of
+# its master: tools/dbus_localmatch.py 15580 16490 15895 16860 0 -608 12 and 0 -304 12 give 0.87 in
+# the clean shot, and tools/sel_r60.py rwr the same edge lines at all four copies.
 @cell sel_rwr tag=15
 @s 30x34
-C 15683,15915                      # ground (inverter)
-C 15683,16040                      # ground (NOR, upper)
-C 15683,16210                      # ground (NOR, lower)
+C 15683,16044                      # ground: land 2
+C 15683,16206                      # ground: land 3 (the inverter of the pair below shares it)
 @s 26x26
-# --- inverter (input: the select line, wired per instance)
-D 15662,15895:15712,15940
-D 15612,15930:15735,16000          # pull-down and output band
-P 15600,15956 x15747 w=22          # gate bar
-B 15604,15978:15634,16008          # output to poly
-D 15604,15978:15634,16008
-P 15606,15993 x15587 y16082 x15747 w=24    # output poly: west, down, east as NOR gate A
-N D 15700,15986 rsel{}_n
-?D 15735,15972:15880,16000         # output band east to the supply contact
-?P 15800,15940:15835,16012         # load gate
-?C 15862,15986
-?B 15782,15970:15808,16002         # load gate tied to the output (real tie is a buried contact near 15780,15936)
-# --- NOR
-D 15645,16025:15735,16230          # pull-down strip: ground, gate A, output, gate B, ground
-P 15546,16172 x15747 w=24          # gate B: strobe, from a contact on T15
-C 15560,16172
-B 15600,16110:15630,16140          # output to poly (leaves west per instance)
-D 15600,16110:15650,16140
-N D 15700,16127 wr_r{}
-?D 15735,16100:15880,16148         # output band east to the supply contact
-?P 15770,16092:15805,16195         # load gate
-?C 15862,16124
-?B 15752,16098:15778,16150         # load gate tied to the output (real tie is a buried contact near 15780,16180)
+# --- inverter: pull-down under the ground rail only (the bar lies on field west and east of the rail)
+D 15665,15896:15708,15970          # ground land 1 and the channel (edge lines across the bar at x 15663 and x 15708)
+P 15588,15954 x15729 w=20          # gate bar (the select's poly arrives from the west, per instance)
+D 15662,15966:15724,15993          # output band under the rail
+D 15634,15978:15666,15991          # ... a wire west to the output box
+D 15606,15977:15636,16003
+B 15606,15977:15636,16003          # output to poly
+P 15625,15990 x15587 y16083 x15721 w=22    # output poly: west, south, then east as NOR gate A (ends at the rail's east edge)
+N D 15690,15982 rsel{}_n
+# its load, east of the ground rail
+D 15720,15977:15775,15992          # output wire east of the rail
+D 15771,15972:15852,16000          # strip under the plate (edge lines across the plate at y 15971 and y 16002) and neck
+P 15780,15954:15834,16015          # load plate; its west 15 px in the open, the rest under the supply rail
+D 15848,15943:15890,16018          # supply land
+C 15862,15974 s=24x56              # supply contact
+D 15756,15930:15770,15992          # tie: a diffusion arm north from the wire ...
+D 15756,15930:15786,15948          # ... turning east under the plate's north arm
+P 15777,15924:15800,15958          # the plate's north arm
+B 15772,15924:15800,15950          # tie box
+# --- NOR: the strip runs 26 px west of the rail (edge line across both bars at x 15639)
+D 15666,16026:15708,16062          # ground land 2
+D 15640,16054:15708,16201          # strip: ground sliver, gate A, output node, gate B, ground sliver
+D 15666,16192:15708,16245          # ground land 3
+P 15546,16171 x15721 w=22          # gate B: strobe, from a contact on T15 (ends at the rail's east edge)
+C 15559,16172
+D 15606,16114:15644,16142
+B 15606,16114:15636,16142          # output to poly (leaves west per instance)
+N D 15690,16127 wr_r{}
+# its load
+D 15700,16111:15850,16144          # output band east under the plate to the supply land (edge lines y 16109 and y 16147)
+P 15763,16090:15803,16168          # load plate (x 15763-15805), mostly in the open
+D 15848,16065:15890,16146          # supply land
+C 15864,16104 s=24x56              # supply contact
+D 15732,16137:15749,16194          # tie: a diffusion arm south from the band (no line across it, y 16109-16199) ...
+D 15732,16176:15770,16194          # ... its foot east under the plate's south end
+P 15758,16166:15790,16196          # the plate's south end
+B 15756,16168:15790,16195          # tie box
 @end
-@inst sel_rwr 0,300 tag=14
+@inst sel_rwr 0,304 tag=14
+C 15683,15918 s=30x34                       # ground of R15's inverter (ring y 15906-15931); the R14 pair's is the R15 NOR's land 3
 
 # inputs: second taps of rsel15 (T10) and rsel14 (T9)
 C 15340,15953
-P 15326,15956 x15612 w=22
+P 15326,15954 x15612 w=22
 C 15299,16253
-P 15285,16256 x15612 w=22
+P 15285,16257 x15612 w=22
 # outputs: poly west to a contact on the track the select came down, which goes on down
 P 15615,16127 x15330 w=20
 C 15344,16127
 M 15344,16114 y16560 w=20                   # T10: wr_r15
-P 15615,16427 x15287 w=20
+P 15615,16431 x15287 w=20
 C 15301,16428
 M 15301,16415 y16560 w=20                   # T9: wr_r14

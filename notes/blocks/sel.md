@@ -2,14 +2,16 @@
 
 ## Status
 
-- Traced and extracted (trace/sel.txt, 0 errors, no open nets): how all 18 select
-  columns leave the decode array; the gate column at x 14380-14850 (twelve identical
-  inverter + NOR pairs, R0-R11); the right-hand gate column at x 15560-15890 (four
-  select buffers for R16, R17, R15, R14 and two more inverter + NOR pairs for R15, R14);
-  every input and output followed to the region boundary.
-- Every pull-down, gate connection and output route was checked by overlay. The loads
-  of the right-hand column are drawn schematically (marked `?`), see Ambiguities.
-- rsel12 and rsel13 are not used inside the region: they pass through to the south.
+- Traced and extracted (`trace/sel.txt`, 0 errors, no open nets): how all 18 select columns leave the decode
+  array; the gate column at x 14380-14850 (twelve identical inverter + NOR pairs, R0-R11); the right-hand gate
+  column at x 15560-15890 (four select buffers for R16, R17, R15, R14 and two more inverter + NOR pairs for R15,
+  R14); every input and output to the region's boundary. `rsel12` and `rsel13` pass through to the south.
+- **The right-hand column is drawn to its outlines since run 3 (2026-12-23, R60)**: 26 transistors in three
+  builds, each read at its own place; the twelve loads are no longer schematic, the weak inverters' pull-downs
+  are 43 wide (they were drawn 123-133), and no `?` item is left there.
+- Two `?` items remain: the thin metal x 14347 (`rsel2`) over two framed boxes (AMB-063, R41).
+- Re-reads done here: R3 (the track field, 2026-11-27), R11 (pads a second metal touches or passes, run 3), R60
+  (run 3). `ports.d/sel.txt` exists since run 3: 43 ports joined, no open end.
 
 ## Inventory
 
@@ -20,7 +22,7 @@
 | Left bundle | x 14070-14320 | metal lines at x 14083 (rsel7), 14128 (rsel6), 14171 (rsel4), 14217 (rsel0), 14262 (wr_r6 going up), 14307 (strobe), 14347 (rsel2); poly lines in the gaps at x 14107, 14150, 14241, 14285 (outputs going up) |
 | Gate column | x 14330-14890, y 14890-16720 | cell `sel_wr` x 12: left half at dy 0, 304, 608, 912, 1216, 1520; right half the same mirrored about x 14611.5. VCC rail x 14609 between the halves (top end y 14904), ground rails x 14434 and 14789 |
 | Middle bundle | x 14900-15575 | 16 metal tracks on a 43.3 px grid, T0 14912 ... T15 15561 (list below) |
-| Right gate column | x 15540-15890, y 14850-16550 | ground rail x 15663-15718, supply rail x 15795-15890. Cell `sel_rbuf` (two inverters) x 4 at y 14855 + 260k; cell `sel_rwr` (inverter + NOR) x 2 at y 15895 and 16195 |
+| Right gate column | x 15540-15890, y 14850-16550 | ground rail x 15663-15718, supply rail x 15795-15890. Cell `sel_invw` (weak inverter) x 3, master at y 15636-15756 (the R14 buffer's first), copies at 0,-260 and 0,-521; cell `sel_invs` (strong inverter) x 5, master at y 15765-15899 (the R14 buffer's second), copies at 0,-260, 0,-521, 0,-781 and, as the R16 buffer's first inverter, 0,-911; cell `sel_rwr` (inverter + NOR) x 2, master at y 15896-16245 (R15), copy at 0,304 (R14) |
 
 Row k of the gate column (k = 0..5) has its inverter at y 14957 + 304k (gate A) and
 its NOR at y 15087 / 15172 + 304k (gates B, C), output buried contact at y 15127 + 304k.
@@ -68,9 +70,9 @@ the track their select line came down on (R10's on T6).
 
 ### Right-hand gate column (traced)
 
-Each pull-down is a wide transistor (W about 130) under the ground rail: ground contact
-above, horizontal poly gate, output band below; the band leaves west through a buried
-contact into poly.
+Every unit has its ground contact above a horizontal gate bar under the ground rail and its output
+band below the bar; the band leaves west through a buried contact into poly and east as a wire to a
+depletion load under the supply rail. Sizes and builds: "Run 3", R60, below.
 
 Upper part, y 14855-15895: four times two inverters in series, a non-inverting buffer.
 
@@ -78,10 +80,10 @@ Upper part, y 14855-15895: four times two inverters in series, a non-inverting b
 
 | Buffer | Input arrives by | Gates at y | Output leaves by |
 |---|---|---|---|
-| R16 | poly from the column's contact 15755,14783: west along y 14783, down x 15552 (under T15) | 14910, 15037 | poly west y 15084, contact 15387,15086, T11 down |
-| R17 | T14 to contact 15516,15130, poly east along y 15175 | 15170, 15297 | poly west y 15344, contact 15431,15349, T12 down |
-| R15 | T10, contact 15340,15428, poly east | 15430, 15557 | poly west y 15604, contact 15471,15606, T13 down |
-| R14 | T9, contact 15299,15692, poly east | 15690, 15817 | poly west y 15864, contact 15515,15866, T14 down |
+| R16 | poly from the column's contact 15755,14783: west along y 14783, down under T15 (x 15556-15572) | 14913, 15043 | poly west y 15086, contact 15387,15086, T11 down |
+| R17 | T14 to contact 15516,15130, poly east along y 15175 | 15173, 15303 | poly west y 15347, contact 15431,15349, T12 down |
+| R15 | T10, contact 15342,15435, poly east | 15434, 15564 | poly west y 15607, contact 15471,15606, T13 down |
+| R14 | T9, contact 15299,15692, poly east | 15694, 15824 | poly west y 15867, contact 15515,15866, T14 down |
 
 Nothing else gates these: one transistor per output. Believed: the buffered selects
 are the read enables of the four readable registers (R14-R17), to be combined with a
@@ -89,13 +91,13 @@ read pulse outside this region.
 
 Lower part, y 15895-16530: twice the same logic as the gate column.
 
-    rsel15_n = NOT rsel15     wr_r15 = NOR(rsel15_n, wr_stb_n)     gates at y 15956; 16082, 16172
-    rsel14_n = NOT rsel14     wr_r14 = NOR(rsel14_n, wr_stb_n)     gates at y 16256; 16382, 16472
+    rsel15_n = NOT rsel15     wr_r15 = NOR(rsel15_n, wr_stb_n)     gates at y 15954; 16083, 16171
+    rsel14_n = NOT rsel14     wr_r14 = NOR(rsel14_n, wr_stb_n)     gates at y 16258; 16387, 16475
 
 rsel15 reaches its second tap on T10 (contact 15340,15953, where T10's upper line
 ends), rsel14 on T9 (contact 15299,16253, likewise). The strobe gates are fed from T15
 through contacts at 15560,16172 and 15560,16472. Outputs: poly west along y 16127 to
-a contact at 15344,16127 on T10, and along y 16427 to 15301,16428 on T9; both tracks
+a contact at 15344,16127 on T10, and along y 16431 to 15301,16428 on T9; both tracks
 run on down from there.
 
 ### Summary: where each select line goes
@@ -130,7 +132,10 @@ run on down from there.
 
 ## Ports
 
-Local name, layer, where it crosses the boundary, direction.
+Local name, layer, where it crosses the boundary, direction. The same ports, one per line with the place where each
+drawn wire ends, are in `ports.d/sel.txt` since run 3 (2026-12-23); `tools/ports.py --prefix sel` lists 20 meetings with
+`bd3` and `bd2`, names agreeing (the one "names differ" line is T15's metal passing 39 px from the end of `rsel12`'s poly
+row, a crossing without contact).
 
 | Name | Layer | Crossing | Direction | What |
 |---|---|---|---|---|
@@ -172,16 +177,10 @@ and 13985-14030 to at least x 13880.
 
 - `wr_stb_n` / `wr_stb_n`: see Logic. Working assumption: one net. Settled by
   tracing y 16700-17050, x 14200-14930 (package bd3).
-- Loads of the right-hand column (all `?` shapes at x 15745-15880). What is established:
-  each output band runs east from its pull-down, passes under a poly block near
-  x 15770-15843 and ends on a contact land under the supply rail at x ~15862 (seen
-  plainly for the R15 pair at 15862,15965 and 15862,16105, view x 15695-15895,
-  y 15895-16235); a buried contact beside each block (for example 15760,14970 and
-  15780,16180) ties the block to the output. So each output has one depletion load to
-  the supply. Not established: the exact outlines, hence W/L. The trace places a block,
-  a tie and a contact on the band where they give that circuit; the first inverter of
-  the R16 buffer has a visibly larger block than those of the R17, R15, R14 buffers,
-  which the trace does not show. To settle: 4x views of x 15730-15890 per gate.
+- Loads of the right-hand column: settled 2026-12-23 (run 3, R60, below). They were schematic `?` shapes, the ties
+  placed "where they give that circuit"; each is now drawn to its outline with its tie box read at its place. The
+  remark that the R16 buffer's first inverter has a visibly larger block than the others' was right: it is a strong
+  inverter (`sel_invs`), the other three buffers' first inverters are weak ones (`sel_invw`).
 - The supply rail x 14609 is called vcc from the orientation of the loads; its top end
   is at y 14904 and its source is below the region. The rail x 15795-15890 likewise.
 - decode.txt draws the rsel16 column metal to y 14662 like the others. That column has
@@ -192,10 +191,15 @@ and 13985-14030 to at least x 13880.
 
 ## Not done
 
-- Exact load outlines in the right-hand column (above).
-- Outside the region, seen while following wires: the gate column has one more,
-  different, row at y 16740-16870 (bd3); the west outputs' bars continue past x 13880
-  (bd1); the strobe's poly continues east of x 15850 at y 14825.
+- The thin metal x 14347 (`rsel2`) over the two framed boxes y 14984-15020 and y 15116-15148: two `?M` (AMB-063,
+  R41). To be read by trap 27's last paragraph (`tools/eof_edgepair.py` with its controls).
+- The left-hand gate column (cell `sel_wr`, x 14330-14890, twelve copies) has had no re-read of its sizes: its
+  pull-downs and loads are as the first week drew them (R22's class). `tools/sel_r60.py cut ...` with
+  `--at "0,0 0,304 ..."` reads its edge lines copy by copy.
+- Of the top band (y 14636-14900), run 3 read the pads and the metals' corners (R11); the poly under the VSS rail
+  is as first drawn, but for `rsel16`'s column under T15.
+- Outside the region, seen while following wires: the west outputs' bars continue past x 13880 (`bd1`); the
+  strobe's poly continues east of x 15850 at y 14825 (`bd2`).
 
 ## Re-read item R3 (2026-11-27): the track field T0-T17
 
@@ -283,6 +287,70 @@ Connections before and after (commit 6b6da5de against the fixed tree):
 
     tools/t.sh sel sameconn.py 6b6da5de            ->  connections identical
     .venv/bin/python tools/sameconn.py 6b6da5de    ->  connections identical
+
+## Run 3 (2026-12-23): re-read item R60, the right-hand gate column (x 15540-15890, y 14850-16550)
+
+Tom Seddon, on Claude Fable 5.2, 2026-12-23 16:55 +0000. **No connection changed; 26 transistors resized or drawn to
+their outlines, twelve loads and their ties made firm.**
+
+**What the column is.** Six units under the ground rail x 15663-15718, loads under the supply rail x 15795-15890,
+in three builds. `bd3` read the same builds south of the region first (its runs 3-4, review rounds 2-3: `bd3_rwr` at
+R12 and R13, the R13 buffer); here each unit was placed from that geometry, measured and looked at at its own place.
+
+| Build (cell) | Where | Pull-down | Load | Tie |
+|---|---|---|---|---|
+| weak inverter (`sel_invw`) | first inverter of the R14, R15, R17 buffers (master y 15636-15756; copies 0,-260 and 0,-521) | under the rail only: W 43 (edge lines across the bar at x 15663 and x 15708), L 20 drawn (lines y 15682, 15705). The bar runs on over field to x 15729 and west to the input | plate x 15780-15834 over a strip y 15713-15741: W 28, L 54 | a diffusion arm north from the output wire (x 15756-15770, no line across it between y 15668 and y 15739), turning east into a box (15772-15800, 15665-15691) that the plate's north arm enters |
+| strong inverter (`sel_invs`) | second inverter of all four buffers and the first of the R16 buffer (master y 15765-15899; copies 0,-260, 0,-521, 0,-781, 0,-911) | runs past the rail both ways: W 132 (lines across the bar at x 15609 and x 15741; the rail's own edge lines at 15665 and 15718 are the only others), L 22 (lines y 15811, 15837); a sliver of source along the bar's north edge from y 15794 | plate x 15805-15844 over a strip y 15802-15870: W 68, L 39 | a box (15743-15773, 15858-15887) under the output wire: a tab of the wire goes down into it and the plate's foot row (y 15883-15899) enters it from the east |
+| inverter + NOR (`sel_rwr`) | R15 (master y 15896-16245) and R14 (0,304) | inverter as the weak build; NOR: two gates across one strip x 15640-15708 (W 68, L 22 each), ground at both ends, the output node between | inverter: as the weak build; NOR: plate x 15763-15803 over a band y 16111-16144: W 33, L 40 | inverter: as the weak build; NOR: an arm south from the band (x 15732-15749) to a foot under the plate's south end, box (15756-15790, 16168-16195) |
+
+Pull-down against load, as a check (W/L over W/L, drawn sizes): weak inverter 2.15 / 0.52 = 4.1; strong 6.0 / 1.74 =
+3.4; NOR, each input, 3.1 / 0.83 = 3.7.
+
+**Equations** (unchanged; `tools/sameconn.py` below): `rsel#_bn` = NOT `rsel#`, `rsel#_buf` = NOT `rsel#_bn` (# = 14-17);
+`rsel#_n` = NOT `rsel#`, `wr_r#` = NOR(`rsel#_n`, `wr_stb_n`) (# = 14, 15).
+
+**Evidence.**
+
+1. *Where the builds repeat.* `tools/dbus_localmatch.py 15580 17130 15895 17380 0 DY 30` (`bd3`'s R13 buffer as the
+   template): 0,-1475 (R14 buffer) 0.88 / 0.80 / 0.81 in the clean, chip-2 metal and chip-2 stripped shots; 0,-1735
+   (R15) 0.90 / 0.83 / 0.85; 0,-1996 (R17) 0.90 / 0.85 / 0.82; 0,-2256 (R16) 0.72 / 0.63 / 0.61: the R16 buffer
+   differs. Its first inverter is the strong build: `tools/dbus_localmatch.py 15600 15775 15895 15905 0 -911 15` gives
+   0,-911 at 0.89 / 0.79 / 0.80 (its own second inverter, 0,-781: 0.91 / 0.82 / 0.83). The pairs:
+   `tools/dbus_localmatch.py 15580 16490 15895 16860 0 -304 12` and `0 -608 12` (`bd3_rwr`'s master as the template):
+   0,-304 at 0.87 / 0.80 / 0.82 and 0,-608 (-607 in two shots) at 0.87 / 0.79 / 0.80. So the buffers' pitch is 260-261
+   and the pairs' 304; the old cells were placed at 260 and 300.
+2. *Each copy's edge lines* (trap 38's method: the lines that cross a bar, the diffusion against both its edges).
+   `tools/t.sh sel sel_r60.py invw`, `invs` and `rwr` print the dark lines along 6, 8 and 12 cuts at every copy in the
+   master's coordinates, in four shots. The copies agree within 1-2 px on every line the table above names, at all
+   three, five and four places (the pairs' last two are `bd3`'s reviewed copies, as controls). What the cuts changed
+   against `bd3`'s numbers: the weak inverter's land begins at y 15634-15638 in the buffers (it is not shared with a
+   unit above); the strong load's strip begins at x 15785-15786, 7 px west of where `bd3` has it; R15's inverter land
+   begins at y 15894-15897.
+3. *Views*: each unit with the new geometry outlined on the clean shot at 2.4-2.8x (`r60_d16_a.png`, `r60_d1715_a.png`,
+   `r60_b14_a.png`, `r60_dw15_a.png`, `r60_dw14_a.png` in `cache/scratch/sel/`), the R14 buffer on the metal shot too,
+   and the R16 buffer's first inverter at 4x in the clean and chip-2 metal shots: every tie box is a framed box where
+   it is drawn, at every copy.
+4. *The narrow wires are diffusion.* `tools/wl_open.py 15575 14850 15800 16560` lists the output wires east of the
+   rail and the NOR load's tie arm as poly-coloured (they are 12-17 px wide between two edge lines). On their centre
+   lines they are plain: the weak inverter's wire at (15745, 15722-15728) 154-180/120-126/87-89 in chip 2 and
+   138-154/112-117 in chip 1, against 170-174/101-116/53-60 and 131-149/62-78 on the gate bar in the open at
+   (15630, 15690-15700) (`tools/px.py col`, 2 px); the strong inverter's wire clear of the tie box at (15781,
+   15852-15858) 160-184/123-134/83-88; the NOR's tie arm at (15738-15742, 16162) 151-171/120-132/80-83. Blue of 80 and
+   more in chip 2 and green over 105 in chip 1 are diffusion's (trap 39).
+5. *`rsel16`'s poly column* lies under T15 at x 15556-15572 (salmon under the metal at y 14850 and y 14880, pink at x
+   15548-15554: `tools/px.py row`; a 4x view in three shots), from the row y 14783 down to the gate bar y 14902-14924.
+   It was drawn at x 15541-15563 (R3 had seen it).
+6. *The rows west of the column* (inputs and outputs), from `tools/t.sh sel sel_r60.py cut col 15539 14860 16470`: pairs
+   of edge lines at y 15075/15097, 15162/15184, 15336/15358, 15423/15445, 15597/15618, 15683/15705, 15856/15880,
+   15944/15965, 16117/16138, 16246/16268, 16420/16442 (and the strobe's metal leg, 15208/15230). Rows redrawn on those
+   centres (they were 2-5 px off).
+
+**Not looked at again**: the contacts on the tracks at the rows' west ends (R3's review); the supply rail's extent.
+
+Connections before and after (commit 53ad227a, the tree after R11's fixes, against the redrawn column):
+
+    tools/t.sh sel sameconn.py 53ad227a            ->  connections identical
+    .venv/bin/python tools/sameconn.py 53ad227a    ->  connections identical
 
 ## Review
 
