@@ -7075,3 +7075,14 @@ otherwise (`tools/closurecheck.py`; `notes/workflow.md`, "Closing an ambiguity")
 `tools/nextwork.py` does not say "ready for simulation" while one does.
 
 Not in this pass: the handoff `rdp2-20261223-014159-8e5a58d.md` still waits. Its proposed new Re-read item takes the next free number, R99.
+
+## 2026-12-23 02:33 UTC  Handoff applied: `rdp2` run 4 (R6 and R73 done for `rdp2`, as drawn); R99
+
+Tom Seddon's runner, merged 8e5a58d4, review round 3 (no finding changes a connection). Every line `trace/rdp2.txt` draws at full length
+through the arrays' rows is one metal without an odd arm or contact. Geometry only: comparator E's seven T2 pieces run on to y 9067
+(drawn to y 8839), and the upper piece of the rail x 13783 ends there too. Checked here: `tools/sameconn.py 4f76659e` over all files,
+connections identical; an overlay at (13600-14900, 8780-9120), where the redrawn metals end over field as drawn.
+
+Applied: the `rdp2` rows; R6, R73 and R80 (each still open for other blocks); **R99**, new: `rdp3`'s T2 pieces, probably drawn short in the
+same way. No ambiguity was proposed or closed. `out/` rebuilt (2,564 nets, 5,418 transistors, 0 errors, 0 warnings). The claim `rdp2` is kept
+by its owner. No handoff is waiting.

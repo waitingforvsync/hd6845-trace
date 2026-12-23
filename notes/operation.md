@@ -572,4 +572,4 @@ So that silence is not read as knowledge:
 
 The list of what is assumed, with the evidence for and against each, is
 `notes/ambiguities.md` (AMB-001 to AMB-080). Work still to re-check before anything is
-simulated is the "Re-read list" in `notes/work-packages.md` (R1-R95).
+simulated is the "Re-read list" in `notes/work-packages.md` (R1-R99).
