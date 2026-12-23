@@ -148,8 +148,45 @@ x 13648; bit 1's end poly from x 14430 to x 14434. `tools/t.sh rab sameconn.py 6
 
 ## Ambiguities
 
-None.
+None in `rab`'s own geometry. One point at its edge, in `ral`'s file: that the end polys of bits 0
+and 1 enter `ral`'s buried-contact boxes ((13988-14016, 4480-4510) and (14422-14450, 4480-4510)) was
+looked at by the reviewer of run 2 at 6x and in 2 px profiles and is "consistent with entry, no
+more": one dark band between poly and box with no ground colour in it, the box's outer line weaker
+on the poly's rows at bit 0; chip 2's stripped shot says nothing at bit 1 (trap 46: a narrow band
+alone does not make a join). The boxes are `ral`'s, drawn firm there from 5-copy mosaics at 4x;
+working assumption: joined, as `ral` draws it. What would settle it: `ral`'s own re-read of its
+five input boxes with a certain two-net junction of the cell as the control.
 
 ## Review
 
-(Run 1 had no independent review.)
+Run 1 had no independent review.
+
+**Round 1** (full review, 2026-12-23, one fresh agent on Fable 5.2; run 2's five pieces A-E, which
+are the whole file; images in `cache/scratch/rab/review-1/`, 31 of them). Told to suspect: a row
+stepping a track under the supply metal (piece C, read from a text table and a 1.9x view), rows 1
+and 3 touching the pads they pass, a contact of the thin metals x 11200 and x 11243 on a row; a
+row changing track at `cdp2`'s edge and a metal touching the pad it passes at 11 px (A); a tap in
+the crossing field, two metals end to end, an arm (B); the nesting order and a pad in mid-run or at
+the poly columns under the east legs (D); bit 1's end and the gap on its track, bit 2's end, bit
+0's poly to the box, anything else leaving an end pad (E); the moved geometry.
+
+What it checked: A at 2.7x and 4x in four shots, cuts in 15 columns, `tools/px.py` rows through the
+four passings (open poly between metal and pad in both chips), no hole at the ten crossings of
+rows under other bits' metals; B on three views with text maps at the three unusual spots, bit 2's
+arm with bare ground on both sides at seven columns in both chips; C at 4x under the supply metal
+and in cuts every 20 px from x 11300 to x 11600 in the clean shot and in chip 1's metal shot (seven
+rows, `ral`'s two included, at the same y throughout), both pad groups at 5x, no hole under x 11200
+or x 11243 on any row (control: the pad (11241,4287) on `ral`'s row); D on four views, the nesting
+as drawn, no hole at x 14348, 15214, 15302, 15345; E on six views, no metal on y 4592 from x 14436
+to x 14773, no contact under `ral_stb` at (13862,4502) or (14434,4548), nothing else leaving any
+pad; the extraction (bit n reaches `ral`'s cell sn); all eighteen contacts, the rows and the centre
+lines within 2 px of the features.
+
+Findings: none. One remark, geometry only, nothing changed: the metals are drawn 12 px wide, which
+is their bright body (12-14 px); their edge lines lie about 22 px apart (the file draws thin metal
+by its body, as the rest of the trace does). Could not check: the entry of bit 0's and bit 1's
+polys into `ral`'s boxes (Ambiguities, above); chip 2's stripped shot under the supply metal
+(fringes: piece C rests on the clean shot and chip 1's metal shot); `tools/unsure.py` was not run
+(the file has no `?` item).
+
+Round 1 (at 25f1cc94): no findings.
