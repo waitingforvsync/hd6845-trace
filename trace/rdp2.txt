@@ -299,9 +299,10 @@ P 13911,9480:16964,9499              # edge lines y 9477-9480 and 9500-9503 in b
 P 13911,9480:13924,9700
 
 # --- slice s7 only: thin metal line on the strap track (x 16838), over the q inputs of
-# the XORs of s7 without a contact (none seen at 2x in comparators C and D). It is the
-# line rdp3 calls rdp3_t16837: it runs into the strap of RC's s7 cell and on south.
-# Seen here from y 9440; by track scan the metal goes on north to y 8100.
+# the XORs of s7 without a contact. It is db_b7 (bust draws it north of here, rdp3 south).
+# Run 4 (piece `t16838`, re-read item R73): one metal from y 9440 to
+# y 10700, both edge lines on 1222 / 1211 of 1261 rows in the two metal shots, no pad,
+# ring, hole or arm (2.2x views in three shots).
 M 16838,9440 y10575 w=20
 
 # =====================================================================================
@@ -368,14 +369,18 @@ P 13340,8331:13556,8347
 # --- right end: lower VSS land that s5's T7 and series pair end on (rail x 16125)
 D 16105,8729:16159,8806
 C 16122,8766 s=24x40
-# --- T2 pieces (metal, no contact found)
-M 13501,8377 y8839 w=22
-M 13891,8377 y8839 w=22
-M 14281,8377 y8839 w=22
-M 14672,8377 y8839 w=22
-M 15063,8377 y8839 w=22
-M 15453,8377 y8839 w=22
-M 15843,8377 y8839 w=22
+# --- T2 pieces: a plain metal in each slice, from a rounded end over field north of the comparator (y 8377) through
+# comparator E and on through R4's latch row to a square end over field at y 9067 (drawn to y 8839 until run 4;
+# rdp1 draws its own the same way, 688 px each). No contact, pad or arm on any of the seven (run 4, piece `up`:
+# both edge lines in both metal shots, the clean shot's protected strip without a hole, the seven side by side).
+# In the latch row each passes over the tie box of the cell's load L2 (y 8919-8947): a pass-over, not a contact.
+M 13501,8377 y9067 w=22
+M 13891,8377 y9067 w=22
+M 14281,8377 y9067 w=22
+M 14672,8377 y9067 w=22
+M 15063,8377 y9067 w=22
+M 15453,8377 y9067 w=22
+M 15843,8377 y9067 w=22
 # --- upper array, lines through RE and comparator E. Drawn over y 8300-8815 (the latch
 # cells carry their own pieces below that); all go on north, and south into the routing
 # zone, untraced. The rails x 14174..16125 and 13990..15942 are seen running straight
