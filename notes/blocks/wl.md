@@ -14,6 +14,8 @@ metals that cross the block (`r4_b0_q`, `r7_b0_q`, `h_eq_r2`) and the rails. Eve
 Run 2 (2026-12-23) re-read every gate and diffusion that lies in the open in the two chip-2 shots (R16): the connections
 are as drawn; six pull-down columns were drawn too narrow (they run 20-26 px west of the VSS rail in the open), the two
 clock metals were drawn only as far as their contacts, and one thin metal lay 12 px off. All geometry. Section "Run 2".
+Its review (round 1, the block's first independent one) found no connection wrong and five more offsets of 4-16 px, fixed
+(section "Review").
 
 ## What is west of the counters
 
