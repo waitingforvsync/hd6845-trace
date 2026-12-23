@@ -14,11 +14,13 @@
 # in the chip-2 stripped shot, 157/152/104 against 159/155/103).
 
 # R3 (VSS) on south from tla's piece (y 5330), and the wide VSS metal east from its foot
-# (y 6250-6292 as far as x 3160, where the output row below ends, y 6238-6292 beyond; lc_step's
-# poly row under it prints through as a dark line at y 6272), which turns south at x 3257-3305
-# and leaves the strip (c14.png, o3.png)
+# (y 6238-6292; lc_step's poly row under it prints through as a dark line at y 6272), which turns south at
+# x 3257-3305 and leaves the strip (c14.png, o3.png). West of x 3160 its north 12 px lie OVER the south half of the
+# output row y 6228-6247, without a contact, and are dim there: drawn y 6250-6292 until run 7 (review round 11). The
+# metal's edge line is at y 6236-6238 across the row at x 3040, 3085 and 3136 as over field at x 3200, and the clean
+# shot has the row protected (salmon) from y 6231 (px.py col 3040|3085|3136|3200 6222 6262 2 metal,metal1,acid1b)
 M 2975,5320 y6292 w=48
-M 2952,6271 x3170 w=42
+M 2952,6265 x3170 w=54
 M 3160,6265 x3281 y6350 w=52
 N M 2975,5700 vss
 
