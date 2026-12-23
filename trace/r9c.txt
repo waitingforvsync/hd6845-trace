@@ -2,8 +2,8 @@
 # y 5190-5870) take the RA pad drivers' input lines and drive the five compare-value lines of
 # R9's comparator (trace/cdp1.txt, cdp1_b#_b), 6,500 px to the west. Notes: notes/blocks/r9c.md.
 # Bit k: unit k+1 (from the top), compare line of cdp1's slice 5-k.
-# Units PARTIAL: pull-down and the output's exit drawn; loads (east of the rail, poly blocks at
-# x 17550-17600 and a second rail x 17610-17660) NOT TRACED.
+# Units: pull-down and the output's exit (box, poly, pad) drawn here; the loads east of the rail are
+# dbus's cell dbus_r9l. Run 2 (2026-12-23): the five output boxes and bit 4's input poly re-read, firm.
 @block r9c
 @requires cdp1
 @w M=12 P=18
@@ -111,46 +111,51 @@ N M 17468,5250 vss
 # unit of bit 0 (flipped: output above its gate). Gate poly y 5325, from the north along x 17318.
 D 17440,5290:17490,5395               # output band above the gate, VSS box below (shared with the next unit)
 C 17458,5370
-D 17372,5272:17445,5310               # the band's arm west to the buried contact
+D 17410,5284:17450,5302               # the band's arm west to the box
+D 17376,5266:17416,5302               # the box: the poly comes in from the north (run 2, piece OB)
 P 17363,5178:17397,5212
 C 17380,5195
-P 17380,5195 y5290 w=18
-?B 17369,5270:17392,5294
+P 17386,5195 y5292 w=16               # x 17378-17394; its tip lies inside the box
+B 17375,5265:17416,5302               # to the box's outline (was ?B 17369,5270:17392,5294)
 N D 17465,5300 ra0_cmp
 # unit of bit 1. Gate poly y 5410.
 D 17440,5360:17490,5447
-D 17383,5432:17450,5468
+D 17410,5437:17450,5460               # the arm from the band under the rail
+D 17380,5434:17416,5469               # the box
 P 17318,5438:17352,5472
 C 17335,5455
-P 17335,5455 x17397 w=18
-?B 17383,5443:17400,5467
+P 17335,5455 x17346 y5456 x17401 w=16
+B 17378,5434:17416,5469               # to the box's outline (was ?B 17383,5443:17400,5467)
 N D 17465,5437 ra1_cmp
 # unit of bit 2. Gate poly y 5540.
 D 17440,5488:17490,5577
 C 17458,5505
-D 17383,5562:17450,5598
+D 17410,5567:17450,5590               # the arm from the band under the rail
+D 17380,5564:17416,5599               # the box
 P 17318,5568:17352,5602
 C 17335,5585
-P 17335,5585 x17397 w=18
-?B 17383,5573:17400,5597
+P 17335,5585 x17346 y5586 x17401 w=16
+B 17378,5564:17416,5599               # to the box's outline (was ?B 17383,5573:17400,5597)
 N D 17465,5567 ra2_cmp
 # unit of bit 3. Gate poly y 5670.
 D 17440,5618:17490,5707
 C 17458,5637
-D 17383,5690:17450,5728
+D 17410,5697:17450,5720               # the arm from the band under the rail
+D 17380,5694:17416,5729               # the box
 P 17313,5695:17347,5729
 C 17330,5712
-P 17330,5712 x17397 w=18
-?B 17383,5700:17400,5724
+P 17330,5712 x17346 y5716 x17401 w=16
+B 17378,5694:17416,5729               # to the box's outline (was ?B 17383,5700:17400,5724)
 N D 17465,5697 ra3_cmp
 # unit of bit 4. Gate poly y 5805.
 D 17440,5745:17490,5842
 C 17458,5767
-D 17383,5825:17450,5863
+D 17410,5828:17450,5851               # the arm from the band under the rail
+D 17380,5825:17416,5860               # the box
 P 17273,5828:17307,5862
 C 17290,5845
-P 17290,5845 x17397 w=18
-?B 17383,5833:17400,5857
+P 17290,5845 x17346 y5847 x17401 w=16
+B 17378,5825:17416,5860               # to the box's outline (was ?B 17383,5833:17400,5857)
 N D 17465,5832 ra4_cmp
 
 # ===== the units' inputs: five polys from pads at x 17095 / 17135, each fed by a metal from
@@ -171,9 +176,9 @@ P 17078,5088:17112,5122
 C 17095,5105
 P 17095,5105 x17190 y5670 x17500 w=18
 M 16290,5111 x17100 w=12              # west end (16290,5109) not looked at
-P 17118,5133:17152,5167
-C 17135,5150
-?P 17135,5150 x17142 y5805 x17500 w=18   # its run south not seen end to end
+P 17125,5135:17159,5169               # the pad: hole at (17141,5153)
+C 17141,5152
+P 17146,5152 y5805 x17500 w=18        # body x 17138-17154; read end to end (run 2, piece P4); rad's contact (17335,5800) is on it
 M 16202,5155 x17140 w=12              # west end (16202,5153) not looked at
 N M 16500,4981 ra0_drv_in
 N M 16500,5025 ra1_drv_in

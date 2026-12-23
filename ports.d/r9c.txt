@@ -1,0 +1,21 @@
+# r9c: what R9 is compared with. Ports (tracing guide, section 8). Notes: notes/blocks/r9c.md, "Ports".
+# NAME        LAYER  X,Y               DIR  note
+ra0_cmp       P      10840,3993-4013   out  compare line of bit 0 into cdp1's channel B/C (cdp1_b5_b); drawn by cdp1 from here on
+ra1_cmp       P      10840,4036-4056   out  bit 1 (cdp1_b4_b)
+ra2_cmp       P      10840,4079-4099   out  bit 2 (cdp1_b3_b)
+ra3_cmp       P      10840,4122-4142   out  bit 3 (cdp1_b2_b)
+ra4_cmp       P      10840,4166-4186   out  bit 4 (cdp1_b1_b)
+ra0_cmp       D      17490,5290-5325   out  the output band under the VSS rail, east to dbus's load (dbus_r9l)
+ra1_cmp       D      17490,5419-5447   out  the same, bit 1
+ra2_cmp       D      17490,5549-5577   out  the same, bit 2
+ra3_cmp       D      17490,5679-5707   out  the same, bit 3
+ra4_cmp       D      17490,5814-5842   out  the same, bit 4
+ra0_drv_in    P      14935,2092        in   contact on the RA0 pad driver's input poly (pads_out)
+ra1_drv_in    P      16496,2092        in   contact on the RA1 pad driver's input poly (pads_out)
+ra0_drv_in    P      14340,4520        in   poly north from the pad (14340,4764) into the band of cells in front of the pad drivers; drawn to here
+ra1_drv_in    M      14774,4592        in   metal west from the pad (15345,4590); end not looked at
+ra2_drv_in    M      15210,4807        in   the unit's input metal ends on the pad (15210,4805) of the third poly from the pad drivers' lines
+ra3_drv_in    M      16290,5111        in   the unit's input metal; west end not looked at
+ra4_drv_in_u  M      16202,5155        in   the unit's input metal; west end not looked at (the net is ra4_drv_in by rad's contact (17335,5800))
+vss           M      17441-17495,5150  -    the rail over the five units, north end as drawn (bustop's piece vsse goes on)
+vss           M      17441-17495,5900  -    the same rail, south end as drawn (bustop's piece vsss goes on)
