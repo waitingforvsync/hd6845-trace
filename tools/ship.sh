@@ -8,6 +8,8 @@
 # committed file named here and gone from disk: allowed for a handoff on main with HD_COORD=1 and
 # for a package's own tools/PREFIX_* on its branch), and pushes the current branch. A deliberate
 # cut or deletion carries a line "Shrink-OK: PATH: reason" in the message (tools/shrinkcheck.py).
+# A commit that marks an ambiguity resolved carries "Closure-OK: AMB-NNN: who decided it"
+# (tools/closurecheck.py).
 # Work happens on a branch named for the claimed package (notes/workflow.md); committing
 # on main is the coordinator's (or a /refresh6845 run's), and needs HD_COORD=1.
 cd "$(dirname "$0")/.." || exit 1
@@ -40,6 +42,9 @@ mfile=$(mktemp "${TMPDIR:-/tmp}/ship_msg.XXXXXX") || exit 1
 printf '%s\n' "$msg" > "$mfile"
 if ! "$pybin" tools/shrinkcheck.py --message-file "$mfile" --worktree "$@"; then
   rm -f "$mfile"; echo "ship: not committed: a file lost content or was deleted (above)"; exit 4
+fi
+if ! "$pybin" tools/closurecheck.py --message-file "$mfile" --worktree "$@"; then
+  rm -f "$mfile"; echo "ship: not committed: an ambiguity is closed without saying who decided it (above)"; exit 5
 fi
 rm -f "$mfile"
 exec 9>"$(git rev-parse --git-common-dir)/ship.lock"

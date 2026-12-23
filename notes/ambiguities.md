@@ -27,6 +27,11 @@ program cannot test (the BBC ties RESET, pin 2, high, for example):
 4. Neither reading matches the real chip: the error lies elsewhere. Add the region to the Re-read list in
    `notes/work-packages.md` (the rule in `PLAN.md`, M5) and keep the entry open until the re-read is done.
 
+**Closing an entry** (user, 2026-12-23): a tracer's handoff proposes it, or a read-only Fable check upholds the
+coordinator's draft, or the user decides; the commit says which (`Closure-OK:`, asked for by `tools/ship.sh`).
+Until the check, the entry stays open with a line `**Proposed resolved: DATE, awaiting Fable check.**`
+(`notes/workflow.md`, "Closing an ambiguity").
+
 ## AMB-001  Structure of the RES/LPSTB input buffers  (resolved)
 
 Where: 6950-8000 x 1640-2060, two identical cells.
@@ -1285,7 +1290,7 @@ chip 2, a plain crossing, no `?` item. A one-chip mark, so weaker than this entr
 
 Resolved 2026-12-19, recorded 2026-12-20 (the coordinator, from the extraction): AMB-039 was settled because a contact would join two driven nets, and the same now holds here. The row is `mac6`, driven in its row of the left array (`mac6` = NOT `eof_pdg_s6`, firm since `eof` run 46 and named by the refresh of 2026-12-19), and the track is `rsel12_buf` = NOT `rsel12_bufn` (firm). Reading (b) would short R12's read select to the counter's bit 6. Nothing new was read at the crossing itself; no `?` item was drawn there.
 
-## AMB-045: `cur_eq_q_n`'s track over the poly row y 13744, at (7058,13727-13761) (2026-11-20)  (resolved 2026-12-17 as reading (a): the row's far end, as the entry asked)
+## AMB-045: `cur_eq_q_n`'s track over the poly row y 13744, at (7058,13727-13761) (2026-11-20)  (resolved 2026-12-19 as reading (a): the row's far end, as the entry asked)
 
 Proposed by `busl` (richtw1, run 11; its Ambiguity 16). The same kind as AMB-039 and AMB-044, and the
 second dim crossing on AMB-039's row (`rsel13_buf`'s tap row; AMB-039 was 87 px east). Neither metal shot
@@ -1300,7 +1305,7 @@ selects. Against: two dim crossings on one row. AMB-039's resolution stands (the
 driver). What would settle it: the driver of the row y 14480 (`bc1`) or the far end of the row y 8863
 (the pad (7835,8862)'s metal north, `cdp3` (continue)).
 
-Resolved 2026-12-17, recorded 2026-12-20 (the coordinator, from the extraction): the entry's "would settle it" is met. The row y 8863 is `cur_eq_q_n`, an output of `cdp3`'s cursor match latch (`cur_eq_q_n` = NOT((`cdp3_w8063` AND `cur_eq`) OR `cur_eq_q`), firm; `cdp3`, 2026-12-17, AMB-047), and the row y 13744 is `rsel13_buf` (firm, AMB-039). Reading (b) would join two driven nets. Nothing new was read at the crossing itself.
+Resolved 2026-12-19, recorded 2026-12-20 (the coordinator, from the extraction; date corrected 2026-12-23: 42 px of the row were still `?P` until `busl` run 20, AMB-046): the entry's "would settle it" is met. The row y 8863 is `cur_eq_q_n`, an output of `cdp3`'s cursor match latch (`cur_eq_q_n` = NOT((`cdp3_w8063` AND `cur_eq`) OR `cur_eq_q`), firm; `cdp3`, 2026-12-17, AMB-047), and the row y 13744 is `rsel13_buf` (firm, AMB-039). Reading (b) would join two driven nets. Nothing new was read at the crossing itself.
 
 ## AMB-046: the row y 8863 under `cdp3`'s column 0 rail, x 7550-7600 (2026-11-20)  (resolved 2026-12-19, `busl` run 20: one poly)
 
@@ -1466,7 +1471,9 @@ A** (no `?` item drawn). Run 40 traced the group south of the metal: two pass tr
 supply contact, so A is the reading that makes a circuit. Rests on it: the meaning of fourteen transistors.
 Would settle it: what the box north of the gate (`eof_nbox_s#`) and its poly column drive.
 
-Resolved 2026-12-17, recorded 2026-12-20: the entry's "would settle it" is met. `larr` ("Reload latch", cell `larr_rl`, fourteen copies) traced what `eof_nbox_s#` drives: the gate of the pull-down that makes `larr_rlq_s#` = NOT `eof_nbox_s#`, the input of a static latch whose output `larr_ld_s#` the counter's row loads under `mac_ld` (firm). Reading A makes that a latch fed from the selector; under B the fourteen-row line would only ever clear it. `larr`'s review round 1 read no contact at the strap's north end in all fourteen rows (`notes/blocks/eof.md`, Ambiguity 156: no change).
+Resolved 2026-12-17, recorded 2026-12-20: the entry's "would settle it" is met. `larr` ("Reload latch", cell `larr_rl`, fourteen copies) traced what `eof_nbox_s#` drives: the gate of the pull-down that makes `larr_rlq_s#` = NOT `eof_nbox_s#`, the input of a static latch whose output `larr_ld_s#` the counter's row loads under `mac_ld` (firm). Reading A makes that a latch fed from the selector; under B the fourteen-row line would only ever clear it. At the strap's north end itself, `larr`'s review round 1 read no contact in the master, row s1 (`notes/blocks/larr.md`, "Round 1"; the other thirteen rows were not checked in it).
+
+Corrected 2026-12-23 (a Fable audit of the coordinator's closures): this entry said that round had read all fourteen rows. The audit read all fourteen: no contact in any. The coordinator's crops of the fourteen ends (clean shot and chip 2's metal shot) show the same: plain poly without a hole, the metal not widened. Upheld.
 
 ## AMB-054: the selector's band meets the poly column inside rail G's margin (2026-11-21)
 
@@ -1679,7 +1686,7 @@ weakest of the six); `lc3`'s two boxes under x 5626 are drawn firm and have had 
 where the latch node `eof_w16996`'s output leaves is still not established; point (1) above (no contact at
 (5622,8910), by the build) is as it was.
 
-Status recorded 2026-12-20, as AMB-033 was: the adopted reading no longer rests on any uncertain item, so the entry counts as resolved as read. What the photos cannot exclude is listed above (the box under x 5626, `notes/blocks/eof.md`, Ambiguity 279; `lc3`'s two boxes, R41); where `eof_w16996`'s output leaves is a tracing question, not this entry's.
+Status recorded 2026-12-20, as AMB-033 was: the adopted reading no longer rests on any uncertain item, so the entry counts as resolved as read. What the photos cannot exclude is listed above (the box under x 5626, `notes/blocks/eof.md`, Ambiguity 279; `lc3`'s two boxes, R41); where `eof_w16996`'s output leaves was a tracing question, not this entry's (it leaves through `eof_w16889`, whose NOR it feeds). The simulation checks the reading: `PLAN.md`, M5, "Checks from closed entries".
 
 ## AMB-061: the dark box in the node's band of the inverters in `bc2`'s rail column (2026-11-24)
 
@@ -1962,7 +1969,7 @@ re-read. With this both parts of this entry are re-read: answered as far as thes
 the photos cannot exclude: a break inside a box's own outline bar at the boxes of the block's Ambiguities 276,
 280 and 282.
 
-Status recorded 2026-12-20, as AMB-033 was: both parts were re-read and drawn as plain metal; no equation rests on an uncertain item of this entry. What the photos cannot exclude (a break inside a box's own outline bar, `notes/blocks/eof.md`, Ambiguities 276, 280, 282) is as above.
+Status recorded 2026-12-20, as AMB-033 was: both parts were re-read and drawn as plain metal; no equation rests on an uncertain item of this entry. What the photos cannot exclude (a break inside a box's own outline bar, `notes/blocks/eof.md`, Ambiguities 276, 280, 282) is as above; the simulation checks the reading (`PLAN.md`, M5, "Checks from closed entries").
 
 ## AMB-073: the two large diffusions on the inputs of the unit that drives the 4-bit counter's line L3 (2026-11-30)
 

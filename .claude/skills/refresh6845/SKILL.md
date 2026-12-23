@@ -1,7 +1,8 @@
 ---
 name: refresh6845
-description: Coordinator housekeeping for the HD6845S die trace - rename placeholder signals whose identity the trace now establishes, bring notes/operation.md up to date with the extraction, regenerate out/, and push. Run by anyone with write access to the shared repository (the owner or a collaborator), or by an agent their session starts for it, on main in their own main checkout, one refresh at a time. Invoke it only when the user asks for a refresh or the session that started you tells you to run it; never on your own judgement, and never inside a tracing run or a package's working tree.
+description: Coordinator housekeeping for the HD6845S die trace - rename placeholder signals whose identity the trace now establishes, bring notes/operation.md up to date with the extraction, regenerate out/, and push. Run by anyone with write access to the shared repository (the owner or a collaborator), or by an agent their session starts for it, on main in their own main checkout, one refresh at a time, on Claude Fable 5.2. Invoke it only when the user asks for a refresh or the session that started you tells you to run it; never on your own judgement, and never inside a tracing run or a package's working tree.
 argument-hint: "[--no-renames]  (optional: only operation.md and out/)"
+model: claude-fable-5-2
 ---
 
 # /refresh6845: renames, operation.md, out/
@@ -13,7 +14,7 @@ edits files across every block, `notes/operation.md` and `out/`, and writes the 
 coordinator for the files these steps name (trace labels and notes in every block, the
 glossary, the master list's `rename` row, `notes/operation.md`, `out/`, the journal, your cost
 report), with `HD_COORD=1` where a tool asks for it, and for nothing else. Handoffs, the rest of
-the master list, `notes/ambiguities.md`, `floorplan.txt` beyond a misplaced label, `PLAN.md`,
+the master list, `notes/ambiguities.md` beyond the waiting closures of step 1, `floorplan.txt` beyond a misplaced label, `PLAN.md`,
 `CLAUDE.md` and the shared tools stay the coordinator's. Only one refresh runs at a time: step 0
 takes the claim `rename` as a lock and step 5 releases it.
 Run it in your main checkout, on main. Do the steps in order. Each step ends in a commit,
@@ -30,14 +31,18 @@ means stop and make the report your final message, and one invocation is one ref
 **Starting an agent for it**: without `isolation: "worktree"` (it works on main, in the main
 checkout), with a prompt that says to invoke `/refresh6845` and no more. It commits and pushes
 main at every step: commit nothing in this checkout, and start no second refresh, until it has
-reported. It is not tracing, so the rule that tracing is done with Fable 5.2 does not cover it
-(`CLAUDE.md`); the checkout's default model is Fable 5.2 all the same, and the renames are decisions
-about what the trace establishes, so do not run it on a smaller model.
+reported. **Start it with `model: "fable"`** (user, 2026-12-23): an agent keeps the model it was
+started with, and a coordinator's checkout may default to another. Renames and the wording of
+`notes/operation.md` are decisions about what the trace establishes, and no tool checks their
+meaning. The `model:` line above only helps when a person types the command.
 
 ## 0. Start
 
 Stop, having changed nothing, unless all of these hold:
 
+- **You are Claude Fable 5.2**: the "You are powered by" line of your instructions names it. If it
+  names another model, take no lock and change nothing. In a session with the user, ask them to run
+  `/model fable`; as an agent, report that the run must be started with `model: "fable"`.
 - **You can push to the shared repository's main** (write access: the owner, or a collaborator the
   owner has given it; `tools/claim.py list` runs, and the lock below proves the push). Without
   write access, what you want renamed goes into your handoff or pull request.
@@ -54,7 +59,8 @@ Stop, having changed nothing, unless all of these hold:
 (the steps commit with `git commit`, which does not run it; `tools/ship.sh` in step 5 does). It
 must exit 0. If it, or `ship.sh`, reports a file as cut or deleted, the refresh has lost something
 by accident (renames rewrite lines, they do not remove them): find it and restore it, and never
-add a `Shrink-OK:` line to a refresh's commit.
+add a `Shrink-OK:` line to a refresh's commit. Run `.venv/bin/python tools/closurecheck.py --against
+origin/main` too: it must exit 0 (an ambiguity is closed in a refresh only as step 1 says).
 
 Never force-push (`--force`, `--force-with-lease`). A rejected push means someone else
 pushed first: pull, re-check, push again.
@@ -86,6 +92,15 @@ mkdir -p cache/scratch/refresh
 .venv/bin/python tools/names.py snapshot cache/scratch/refresh/before.json
 .venv/bin/python tools/unsure.py --equations > cache/scratch/refresh/eq_before.txt
 ```
+
+**Closures that wait for a Fable check.** `.venv/bin/python tools/closurecheck.py --waiting` lists the
+ambiguities "Proposed resolved ... awaiting Fable check": a coordinator on another model, without quota,
+left them for you. For each, answer the five questions of the brief in `notes/workflow.md` ("Closing an
+ambiguity") yourself. Upheld: mark the entry resolved, with the evidence as you checked it, and drop the
+line. Not upheld: replace the line by a dated one saying what is missing. This is the one thing a refresh
+may change in `notes/ambiguities.md`. Commit it by itself, with a line `Closure-OK: AMB-NNN: Fable check,
+YYYY-MM-DD` for each entry closed, and name them in the journal. An entry left open whose label should
+change, or that needs a Re-read item, goes into your report for the coordinator.
 
 ## 2. Renames (skip with --no-renames)
 
@@ -181,8 +196,8 @@ main. `/trace6845` already says so. List the renames in the journal entry (step 
 ## 3. `notes/operation.md`
 
 The page states only what the extraction supports, each statement marked **firm**
-(`tools/unsure.py --equations` says the equation survives without every uncertain
-item), **marked** (extracted, but resting on a `?` item or an undrawn join; name the
+(`tools/unsure.py --equations` says FIRM: the equation survives without every uncertain
+item, and so do its inputs' joins to their drivers), **marked** (DEPENDS or INPUT?: extracted, but resting on a `?` item or an undrawn join; name the
 assumption), or **open**. Keep its structure and its plain style.
 
 ```
@@ -196,7 +211,7 @@ assumption), or **open**. Keep its structure and its plain style.
 - Take in each package merged since the last refresh: what it establishes about clocks,
   counters, registers, comparators, the row address, outputs and the step logic. Add or
   change rows; move an item between open, marked and firm only on evidence, and check
-  each equation you cite against `eq_after.txt` (FIRM or DEPENDS).
+  each equation you cite against `eq_after.txt` (FIRM, INPUT? or DEPENDS).
 - Compare `eq_before.txt` with `eq_after.txt` for equations that changed status, and make
   the page agree.
 - Update "Not established at all" and the closing references (AMB range, Re-read range).

@@ -10,7 +10,8 @@ few transistors or none. This prints the numbers that do move, from the full ext
 
   transistors, nets      tools/netlist.py's totals (and its errors and warnings)
   firm / equations       tools/unsure.py --equations: gate equations that hold without
-                         every uncertain item, of all recovered
+                         every uncertain item, of all recovered (since 2026-12-23 the wire
+                         from each input's driver must hold too: 58 fewer that day)
   uncertain              `?` items in the trace files
   open_ends              ports whose wire stops with nothing of another package beyond
                          (tools/openports.py: far + alone)
@@ -81,7 +82,7 @@ def main():
     eq = subprocess.run([PY, os.path.join(ROOT, 'tools', 'unsure.py'), '--equations'], cwd=ROOT,
                         capture_output=True, text=True).stdout
     firm = len(re.findall(r'^FIRM\b', eq, re.M))
-    v['firm'], v['equations'] = firm, firm + len(re.findall(r'^DEPENDS\b', eq, re.M))
+    v['firm'], v['equations'] = firm, firm + len(re.findall(r'^(?:DEPENDS\b|INPUT\?)', eq, re.M))
 
     wp = open(os.path.join(ROOT, 'notes', 'work-packages.md')).read()
     rr = [l for l in rows_of(section(wp, 'Re-read list')) if re.match(r'^\|\s*~*\s*R\d+', l)]

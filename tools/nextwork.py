@@ -23,12 +23,15 @@ and exit status a script can rely on:
                                           handoff: only the coordinator can add work now
            nothing left to take, but not ready: ...
                                           the same, but an open ambiguity labelled "Settle by:
-                                          trace" has no Re-read item: the coordinator must add it
+                                          trace" has no Re-read item (the coordinator must add
+                                          it), or one is "Proposed resolved ... awaiting Fable
+                                          check" (tools/closurecheck.py)
   exit 1   an error (the fetch failed, a file is missing)
 
 Further lines give the detail: the claims and handoffs that block or may bring work, and
 any open ambiguity labelled "Settle by: trace" whose label line names neither a Re-read
-item nor a Queue row (each should: notes/ambiguities.md, header). With --all, every Queue
+item nor a Queue row (each should: notes/ambiguities.md, header), and any whose proposed
+closure waits for its Fable check. With --all, every Queue
 row and Re-read item that could be taken now, not only the first.
 
 What it decides is only whether there is work and which row or item comes first. Which
@@ -58,6 +61,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import claim  # noqa: E402  (canon_remote, fetch, claims_at, field, regions, overlaps)
+import closurecheck  # noqa: E402  (waiting)
 
 SKIP = {'rename', 'verification'}
 
@@ -188,6 +192,8 @@ def main():
         if lab and not re.search(r'\bR\d+\b|Queue row', lab[-1]):
             unlinked.append(re.match(r'## (AMB-\d+)', parts[i]).group(1))
 
+    unchecked = closurecheck.waiting(amb)
+
     detail = []
     for p, t in sorted(claims.items()):
         detail.append('claim %s (%s, %s): %s' % (p, claim.field(t, 'Who'), claim.field(t, 'Status') or 'tracing',
@@ -199,6 +205,9 @@ def main():
     if unlinked:
         detail.append('open "Settle by: trace" ambiguities with no Re-read item or Queue row (the coordinator '
                       'must add one): %s' % ', '.join(unlinked))
+    if unchecked:
+        detail.append('ambiguities proposed resolved, waiting for a Fable check (the next handoff pass or '
+                      '/refresh6845: notes/workflow.md, "Closing an ambiguity"): %s' % ', '.join(unchecked))
 
     free = queue_free + (rr_free if a.all or not queue_free else [])
     if free:
@@ -211,9 +220,14 @@ def main():
               '%d handoff(s) waiting, %d row(s) or item(s) passed over for them'
               % (queue_blocked, rr_blocked, len(claims), len(handoffs), len(stale)))
         code = 3
-    elif unlinked:
-        print('nothing left to take, but not ready: %d open "Settle by: trace" ambiguit%s without a Re-read item '
-              '(the coordinator must add them)' % (len(unlinked), 'y' if len(unlinked) == 1 else 'ies'))
+    elif unlinked or unchecked:
+        why = []
+        if unlinked:
+            why.append('%d open "Settle by: trace" ambiguit%s without a Re-read item (the coordinator must add them)'
+                       % (len(unlinked), 'y' if len(unlinked) == 1 else 'ies'))
+        if unchecked:
+            why.append('%d proposed closure%s waiting for a Fable check' % (len(unchecked), '' if len(unchecked) == 1 else 's'))
+        print('nothing left to take, but not ready: ' + '; '.join(why))
         code = 4
     else:
         print('nothing left: ready for simulation (M5)')

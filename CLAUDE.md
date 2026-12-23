@@ -44,7 +44,11 @@ access: typed, or invoked through the Skill tool by an agent started for one run
   a run on any other model), and the merge gate fails a package
   whose cost report (`tools/costs.py`, committed as `costs/<git name>.json`) shows any other
   model doing its work. The coordinator may use another model for coordination
-  (`.claude/settings.local.json`).
+  (`.claude/settings.local.json`), handoffs included, but for two things that decide what the
+  trace is said to show and that no tool checks (user, 2026-12-23): **`/refresh6845` runs on Fable
+  5.2 only** (its step 0 stops on any other model), and **an ambiguity that the coordinator itself
+  concludes is resolved is checked by a read-only Fable agent before the commit**
+  (`notes/workflow.md`, "Closing an ambiguity"; `tools/ship.sh` asks for a `Closure-OK:` line).
   Work merged anyway from another model (dp111's Opus pieces, 2026-11-18) stays on main
   but gets a Fable review (re-read item R31); no more such merges (user, 2026-11-18).
 
@@ -165,7 +169,7 @@ coordinating session, the owner's.
   claim `rename` is the lock that keeps it to one refresh at a time. Handoffs and the rest of the
   coordinator's files stay the coordinator's.
 - **Both commands can be invoked by agents** (user, 2026-12-01), not only typed: each has a section
-  "Who runs this" on how to start an agent for it and what changes for one. `/refresh6845` runs
+  "Who runs this" on how to start an agent for it (always with `model: "fable"`) and what changes for one. `/refresh6845` runs
   in the main checkout of whoever runs it, never in a package's working tree.
 - **Progress and length** (2026-11-30, from the cost analysis of that day: a round cost about
   27 dollars whatever the piece's size, and the long notes were paid for at every start). At

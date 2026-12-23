@@ -7050,3 +7050,28 @@ joins, 0 ports parse errors. `out/` rebuilt; the floor plan was looked at round 
 - `cdp2_w7128`, `cdp2_w7272` (AMB-048); `tc1_w1` (the name would rest on the datasheet); `tc2_sr_s` (AMB-075); `larr_cin_s0` (one constant carry into two counters).
 - `tc1_m7056` / `tc1_o3740`, `tc1_p3051` / `tc1_o2950`, `tc1_x1_u` / `tc1_x1` (AMB-020), `eof`'s double names of its NOR nodes and the others of `names.py candidates`,
   section 2: each joined only through an uncertain item. Pin names made by cell templates stay as aliases.
+
+## 2026-12-23 02:12 UTC  The coordinator's own work audited: what "firm" means, who closes an ambiguity, refreshes on Fable
+
+Asked by the user: did it matter that handoffs and refreshes were often done on Opus? A read-only Fable audit went through the
+eleven closures the coordinator had made on its own, the December names and the changes to `notes/operation.md`. All eleven closures
+stand; two needed corrections. No connection in the trace changed, and no trace file is touched by this commit.
+
+**"Firm" was overstated.** `tools/unsure.py --equations` compared each gate's equation with and without the `?` items, but not the wire
+that brings an input from its driver: a gate stayed FIRM when that wire hung on a `?` item. The new class `INPUT?` says so. **The firm
+count goes from 1,481 to 1,423 of 1,648 because of how it is counted**, not because anything was found wrong: 58 equations have a
+firm gate and one such input (12 of them only through `rst_ck`, R92). The table at the top of `notes/operation.md` lists them with
+what each rests on. Of the 20 inputs, those that no open item or ambiguity named closely are now **R96** (output boxes), **R97** (poly runs)
+and **R98** (select A in `tc1`). The default output of the tool, which the merge gate reads, is unchanged.
+
+**Corrected**: AMB-053 cited `larr`'s review round 1 for fourteen rows (it read one; the audit read all fourteen: no contact); AMB-045
+was closed two days before its last `?P` was read (2026-12-19, not 12-17); "firm" for the field latch, the toggle and select A in
+`notes/operation.md` and `notes/signals.md`; three glossary rows that were out of date (`eof_strap_s#`, `eof_ga`, `db_b#`). AMB-060 and
+AMB-072 are named checks of M5 (`PLAN.md`).
+
+**New rules** (user, 2026-12-23): `/refresh6845` runs on Fable 5.2 only (step 0 stops on any other model). An ambiguity is closed by a
+tracer's handoff, by a Fable check of the coordinator's draft, or by the user, and the commit says which: `tools/ship.sh` refuses it
+otherwise (`tools/closurecheck.py`; `notes/workflow.md`, "Closing an ambiguity"). Without quota the entry waits, open, and
+`tools/nextwork.py` does not say "ready for simulation" while one does.
+
+Not in this pass: the handoff `rdp2-20261223-014159-8e5a58d.md` still waits. Its proposed new Re-read item takes the next free number, R99.

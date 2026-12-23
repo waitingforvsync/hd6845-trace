@@ -340,13 +340,53 @@ applies them. One package per pull request.
 
 For each file in `handoffs/` (`tools/claim.py handoffs`; and each pull request, which it
 merges first): the coordinator reads the notes and the proposals, spot-checks overlays,
-runs `tools/unsure.py`, applies the proposals to the master list, the ambiguity register
+runs `tools/unsure.py` and `tools/closurecheck.py --waiting`, applies the proposals to the master list, the ambiguity register
 and other blocks' notes, trims `floorplan.txt`, rebuilds `out/`, writes the journal, removes
 the handoff file and pushes. Claims are not touched: they belong to whoever is working.
 At the end of the pass it runs `.venv/bin/python tools/progress.py --append` and commits
 `notes/progress.tsv`: one line per pass of the numbers that run down as the trace is joined up
 (open ends, undriven nets, uncertain items, equations not yet firm, open re-reads), beside the
 transistor count, which stopped measuring the work once the arrays were in.
+
+**Closing an ambiguity** (user, 2026-12-23). Nobody suspects a resolved entry of
+`notes/ambiguities.md` when a simulation check fails, so who decided it matters:
+
+- **Proposed in a tracer's handoff**: apply it, with the handoff's own evidence and nothing added.
+- **Concluded by the coordinator** (a later trace also settles an older entry, for instance):
+  finish the pass first, with the closure drafted and its evidence cited. Then start **one**
+  read-only agent with `model: "fable"` for all the drafted closures together, with the brief
+  below, and commit what it upholds, corrected as it says. What it does not uphold stays open,
+  with a dated line saying what is missing and its **Settle by** label confirmed or changed; a
+  `trace` label needs its Re-read item in the same commit.
+- **No Fable quota for the check**: the entry stays open, keeps its label, and gets a line
+  `**Proposed resolved: YYYY-MM-DD, awaiting Fable check.**` followed by the evidence. Every
+  handoff pass and every `/refresh6845` begins with `tools/closurecheck.py --waiting` and takes
+  up what it lists; `tools/nextwork.py` does not say "ready for simulation" while one waits.
+
+The commit names who decided, one line for each entry, or `tools/ship.sh` refuses it:
+
+```
+Closure-OK: AMB-053: handoff rdp2-20261223-014159-8e5a58d.md
+Closure-OK: AMB-053: Fable check, 2026-12-23
+Closure-OK: AMB-053: user, 2026-12-23
+```
+
+The brief:
+
+> Audit of proposed closures in the HD6845S reverse-engineering project at `<absolute path>`.
+> You should be Claude Fable 5.2 ("You are powered by" in your instructions); if not, stop and say
+> so. Read-only: change nothing but scratch files under `cache/scratch/closures/`, run no git
+> command that changes anything, start no agents, use no web and no other 6845 reverse-engineering.
+> Run tools as `.venv/bin/python tools/X.py`, not through `tools/t.sh`.
+> Entries of `notes/ambiguities.md`: `<AMB-NNN: the drafted closing text, with its citations>`.
+> For each: (1) what did the entry ask? (2) does each cited source exist, and does it say what is
+> claimed (open it: a review that covered one copy does not cover fourteen)? (3) does it still hold
+> on today's main (`tools/unsure.py --equations`: FIRM, INPUT? or DEPENDS)? (4) does it answer the
+> question asked, or only make one reading likelier? (5) is any reading that would change a
+> connection left over and recorded nowhere open? Go to the photos only where the answer turns on a
+> reading without documented evidence (about 5 images an entry).
+> Report, under 100 words an entry: upheld, upheld with a correction (give it), or not upheld (what
+> is missing, and which **Settle by** label fits: trace, simulate, harmless, new evidence).
 
 ## The master list
 

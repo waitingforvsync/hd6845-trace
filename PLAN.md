@@ -174,9 +174,13 @@ the CPC document and beebjit otherwise. Entries labelled **new evidence** need p
 or a measurement this project does not have; the dashboard counts them.
 **When M5 starts**: when `tools/nextwork.py` (which `/trace6845` step 2 runs) prints `nothing left:
 ready for simulation (M5)` and exits with status 4: no Queue row and no open Re-read item to take,
-no claim held and no handoff waiting (`/trace6845` falls back to Re-read items once the Queue is empty). Every open ambiguity
+no claim held, no handoff waiting and no proposed closure of an ambiguity awaiting its Fable check (`/trace6845` falls back to Re-read items once the Queue is empty). Every open ambiguity
 labelled **Settle by: trace** has a Re-read item or an open Queue row, so that point cannot come
 while one is left (2026-12-20).
+**Checks from closed entries** (2026-12-23): two entries were closed on a reading of long thin metals that the
+photos support but cannot prove at every box, so the first simulation of a frame checks them by name:
+AMB-060, `lc_step` pulses once per scan line and the scan line counter steps once with it; AMB-072, `ral_stb`
+opens the row address latches once per scan line. A failure of either reopens its entry.
 **A failed check reopens tracing where it failed** (user, 2026-12-20): when the simulation and the
 real chip disagree and no switch of an open ambiguity explains it, the region the failing signal
 comes from goes on the Re-read list (`notes/work-packages.md`) as a task with a region and a reason,
