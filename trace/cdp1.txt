@@ -113,7 +113,7 @@ M 8340,2987:9145,3037                  # VSS band over slices 0 and 1 (runs on t
 M 9140,2950:9197,3045                  # first feed from the VSS plane
 M 9548,2987:9905,3037                  # VSS band over slice 3
 M 9900,2950:9987,3042                  # second feed
-M 10300,2987:10720,3037                # VSS band over slice 5
+M 10326,2987:10720,3037                # VSS band over slice 5 (west end at the edge line x 10324-10327; bare ground west of it to a4's pad)
 N M 8796,3400 vss
 N M 8403,3400 vss
 N M 9187,3400 vss
@@ -155,10 +155,10 @@ M 9507,3044 y2950 w=20                 # ... metal up, turns left at y 2940 (out
 N M 9507,2955 r8_b7_q
 P [ 9880,3046 y3020 x9862 y2950 x9882 y3000 x9906 y3046 ]   # a3: jogs left, up to a pad at 9865,2940
 N P 9872,2955 r8_b6_q
-P 10262,3008:10296,3046                # a4: pad
-C 10275,3026 s=24x26
-M 10275,3044 y2950 w=22                # ... metal straight up
-N M 10275,2955 r8_b1_q
+P 10272,3008:10302,3046                # a4: pad (pad, contact and metal stood 12 px too far west until run 3, 2026-12-23)
+C 10287,3028 s=24x26
+M 10287,3044 y2950 w=22                # ... metal straight up (edge lines x 10276 and 10298 in both chips)
+N M 10287,2955 r8_b1_q
 P [ 10660,3046 y3020 x10655 y2950 x10675 y3000 x10686 y3046 ]   # a5: up to a pad at 10655,2940
 N P 10665,2955 r8_b0_q
 

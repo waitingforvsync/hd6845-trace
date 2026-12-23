@@ -286,7 +286,7 @@ have to be followed east.
 | `r8_b4_q` | P | 8340,2985 going left | out | row A bit, slice 1 |
 | `r8_b7_q` | M | 9507,2950 (turns left at y 2940 just above) | out | row A bit, slice 2 |
 | `r8_b6_q` | P | 9872,2950 (pad with metal contact at 9865,2940 just above) | out | row A bit, slice 3 |
-| `r8_b1_q` | M | 10275,2950 going up | out | row A bit, slice 4 |
+| `r8_b1_q` | M | 10287,2950 going up | out | row A bit, slice 4 (x corrected 2026-12-23, review round 3: drawn at 10275) |
 | `r8_b0_q` | P | 10665,2950 (pad with metal contact at 10655,2940 just above) | out | row A bit, slice 5 |
 | `r8_b0_q_n` | P | 8290,3570 going west to `tc1`'s row (8250,3567) | out | NOT `r8_b0_q`, piece `g0` |
 | `tc1_w1` | P | 8290,3701 going west to `tc1`'s row (8250,3701) | out | NOR(`r8_b0_q_n`, `r8_b1_q`), piece `g0` |
@@ -644,6 +644,44 @@ The fixes change no connection, against the reviewed commit:
     .venv/bin/python tools/sameconn.py 3092667a       connections identical
 
 Round 2: no findings that change a connection.
+
+**Round 3 (full review of run 3's batch: pieces `rails`, `bl`, `m6`, `tracks`), 2026-12-23 16:30 +0000**, one fresh
+agent on commit 50f66c00, 21 images (`cache/scratch/cdp1/review-3/`). Told to suspect: the bit lines at y 5540-5596
+(supported, refuted or not decidable?), the gap between the q pad's metal and m6 in row C against a1, a2 and a4, the
+rails where two drawn pieces meet and at the top bands, a contact or an arm in one row only, the ends of row A's
+lines of slices 2 and 3. Checked at 4-6x in the metal shots and the clean shot, with `px.py`, `eof_edgepair.py`
+(the counts above reproduced at all five lines), `rdp2_r6.py`, `trunks_cross.py`, `busl_mdrawn.py` on 23 cuts,
+`sameconn.py 66f5f995` (only the five m6 splits), `unsure.py` (0 nets for `db_b#`, q, m6).
+
+- Found correct: m6 apart from the q pad at c1-c5 (open poly: chip 2 118-157/73-114, chip 1 104-135/68-85, against
+  metal 171-219/150-188; chip 2's stripped shot dark there at c2-c5), c5's link and foot; m6 and m3 alike in all
+  eleven copies; no rail with more than 17 px without metal in either chip alone, the band joins (poly edges of 6-9
+  px), slice 0's steps; eleven cell contacts and the channel contacts of the bit lines, the jog a corner, the tracks
+  x 9247 and 9637 empty to y about 4258; the XOR's tie box and c2's box under x 9290 pass-overs; the tracks' gaps
+  and free ends, no arm.
+- **The bit lines at y 5540-5596: "supported, with one limit".** Beyond the counts: the east edge line (x + 11) with
+  a dim stripe inside it crosses the bar's rows at all five in both chips (a brightened view at 6x); the bar spans
+  only x - 22 to x + 3 and runs on west past the metal, so it is a feature beneath; the clean shot has protected poly
+  at x + 8 to x + 14 on y 5546-5554 and open poly beyond; chip 1 has metal's yellow at x + 5 to x + 8, y 5566-5580.
+  No contact (no ring with a bright centre, no widening, no hole on the poly; the green is a strip along the
+  column's edge, 8-156 px2 by slice), no arm, all seven copies alike. The limit: on the bar's ten rows the west
+  two thirds of the line are black in both chips, so a break confined to them is not excluded, and no copy of the
+  cell without the line exists as a control.
+- Finding 1, geometry only, not of run 3: a4's q pad, contact and metal were drawn 11-12 px west of the metal (body
+  x 10280-10292, edge lines 10276 and 10298 in both chips). Confirmed (`tools/t.sh cdp1 px.py row 2970 10262 10304
+  3 metal,metal1`: dark at 10274-10277 and 10295-10298; `row 3028`: the pad's bright centre x 10280-10292) and
+  moved: `P 10272,3008:10302,3046`, `C 10287,3028`, `M 10287,3044 y2950`, the label with it (`a4_after.png`, 4x).
+- Finding 2, geometry only, not of run 3: the third VSS band's west end is at x 10326, drawn 10300. Confirmed
+  (`px.py row 3012 10294 10340 3 metal,metal1`: bare ground x 10312-10321, edge line 10324-10327) and redrawn.
+- Not checked by the reviewer: slice 0's line over `eof`'s box (text map only), the rails south of y 5700 (scan
+  only), the cells' transistors (not under review).
+
+The fixes change no connection, against the reviewed commit:
+
+    tools/t.sh cdp1 sameconn.py 50f66c00              connections identical
+    .venv/bin/python tools/sameconn.py 50f66c00       connections identical
+
+Round 3 (at 50f66c00): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
