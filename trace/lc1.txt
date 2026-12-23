@@ -15,17 +15,17 @@ N M 4953,7300 vss
 # ---------------------------------------------------------------- gate 1: lc_step = NOT lc1_w7040
 D 4760,6995:4805,7065                       # VCC contact box
 C 4777,7025 s=28x40
-D 4800,6997:4850,7027                       # load channel
+D 4800,6997:4864,7065                       # load channel, full height (edge lines across the load gate at y 6996 and y 7065, none at y 7027), and the drain strip beside the gate (x 4850-4862), as in gates 4, 5, 7: run 5, R16
 D 4845,6997:5046,7027                       # output band, east under the VSS arm and rail to the output box
 D 4880,6980:4908,7000                       # tab up under the load tie
 P 4808,6962:4845,7075                       # load gate
-P 4843,7030:4866,7066                       # wider below the band (over field)
+# (run 5, 2026-12-23, R16: the box (4845-4866, 7030-7066) east of the load gate was drawn as poly over field; in both chip-2 shots it is plain, blue 82-86 like gate 4's strip, not orange: the drain strip)
 P 4840,6962:4904,6985                       # its arm east along the top
 P 4882,6975:4906,7008                       # arm down into the tie box
 B 4880,6973:4908,7008                       # load gate tied to the output band
 D 4908,7020:4985,7075                       # pull-down under the rail and 20 px west of it: band, channel, source
 D 4922,7050:4985,7100                       # VSS box
-D 4985,7020:5046,7072                       # the same device east of the rail
+D 4985,7020:5042,7072                       # the same device east of the rail (east edge line across the row at x 5041-5042)
 C 4960,7075 s=30x34                         # VSS
 P 4893,7040 x5140 w=20                      # gate row y 7030-7050 from its west end (goes on east)
 N P 5120,7040 lc1_w7040
@@ -103,7 +103,7 @@ P 4810,7483:4905,7505                       # its foot
 P 4882,7465:4906,7505                       # foot's end up into the tie box
 B 4880,7463:4908,7480
 D 4942,7358:4985,7478                       # under the rail: VSS box, channel, drain
-D 4917,7402:4985,7420                       # the source side reaches 25 px west of the rail
+D 4910,7402:4985,7455                       # the device reaches 33 px west of the rail: source tab above the row, the drain band below, the row's channel between (an edge line crosses the row at x 4909 in all four shots; run 5, R16)
 D 4985,7404:5040,7478                       # the same device east of the rail
 C 4960,7388 s=30x34                         # VSS
 P 4892,7433 x5093 w=27                      # gate row y 7420-7447
@@ -128,7 +128,7 @@ P 4808,7610:4905,7632                       # foot
 P 4882,7595:4906,7632                       # up into the tie box
 B 4880,7593:4908,7605
 D 4942,7502:4985,7603                       # under the rail
-D 4917,7527:4985,7552                       # the source side reaches 25 px west of the rail
+D 4910,7530:4985,7584                       # the device reaches 33 px west of the rail, as in gate 4 (edge line across the row at x 4910; run 5, R16)
 D 4985,7535:5040,7603                       # east of the rail
 C 4962,7525 s=30x34                         # VSS
 P 4892,7565 x5098 w=26                      # gate row y 7552-7578 to its pad on M_c2
@@ -141,14 +141,14 @@ N P 5120,7606 rst_a
 # ---------------------------------------------------------------- gate 6: rst_b = NOT rst_n
 D 4763,7708:4812,7745                       # VCC contact box
 C 4777,7722 s=28x34
-D 4808,7705:4865,7745                       # load channel
+D 4808,7705:4865,7740                       # load channel (edge lines across the load gate at y 7703 and y 7740)
 D 4860,7710:4990,7735                       # output band
 D 4880,7675:4895,7715                       # stub up under the load tie
 P 4813,7668:4860,7755                       # load gate
 P 4855,7668:4892,7697                       # its extension east at the top
 B 4876,7672:4897,7699                       # load gate tied to the output
 D 4945,7640:4985,7745                       # under the rail: VSS box, channel, drain
-D 4985,7660:5022,7740                       # the same device east of the rail
+D 4985,7660:5013,7740                       # the same device east of the rail (east edge line across the row at x 5012-5013; run 5, R16)
 C 4960,7655 s=30x34                         # VSS
 P 4922,7691 x5098 w=20                      # gate row y 7681-7701 to its pad on M_c2
 C 5082,7692 s=26x26
@@ -168,7 +168,7 @@ P 4808,7875:4902,7897                       # foot
 P 4882,7857:4906,7897                       # up into the tie box
 B 4880,7855:4908,7870
 D 4942,7770:4985,7868                       # under the rail
-D 4918,7798:4985,7812                       # the source side reaches 25 px west of the rail
+D 4910,7794:4985,7845                       # the device reaches 33 px west of the rail, as in gate 4 (edge line across the row at x 4909; run 5, R16)
 D 4985,7797:5040,7868                       # east of the rail
 C 4958,7790 s=30x34                         # VSS
 P 4892,7822 x5098 w=26                      # gate row y 7809-7835 to its pad on M_c2
@@ -189,8 +189,8 @@ D 4855,7927:4884,7945                       # and west under the load tie
 P 4813,7950:4873,8017                       # load gate
 P 4850,7923:4876,7955                       # its extension up
 B 4853,7925:4878,7947                       # load gate tied to the output
-D 4945,7902:4985,7992                       # under the rail: VSS box, channel, drain
-D 4985,7900:5022,7992                       # east of the rail
+D 4945,7902:4989,7992                       # under the rail: VSS box, channel, drain (the box ends at the second line, x 4989, 9 px beyond the rail's edge line)
+D 4985,7975:5014,7992                       # east of the rail only the drain's band to the output box, below the row and 9 px clear of it (lines y 7965, 7974 at x 5000). Above the row there is field east of x 4989 in both chip-2 shots (run 5, R16: no device east of the rail in this gate)
 C 4955,7910 s=30x34                         # VSS
 P 4923,7952 x5092 w=20                      # gate row y 7942-7962, east to the poly under M_c2
 D 5010,7975:5046,8008                       # under the output box
@@ -273,7 +273,7 @@ N M 6039,7600 vss
 # ---------------------------------------------------------------- gate E1: lc1_w7780 = NOT lc1_w7733
 D 5843,7745:5898,7793                       # VCC contact box
 C 5862,7768 s=30x34
-D 5895,7750:5945,7776                       # load channel
+D 5895,7748:5945,7781                       # load channel (edge lines across the load gate at y 7746 and y 7783)
 D 5935,7748:6105,7777                       # output band, east under the thin metal x 5965-5982 and the VSS rail
 D 5961,7713:5981,7750                       # stub up under the load tie
 P 5900,7713:5942,7799                       # load gate

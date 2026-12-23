@@ -8,19 +8,25 @@ as a pull request).
 
 ## Status
 
-2026-12-12 12:33 +0000 (run 4). **The strip and the band above it (x 4400-6450, y 6350-8067) are drawn, by this
-package and by `eof`, `busl`, `urch`, `tla`, `lc2`'s cell copy, and this package's re-reads are done but for
-one** (Not done). This package's own: gate column W (x 4750-5100, y 6940-8067: eight gates, 17 transistors) and
+2026-12-23 08:46 +0000 (run 5). **The strip and the band above it (x 4400-6450, y 6350-8067) are drawn, by this
+package and by `eof`, `busl`, `urch`, `tla`, `lc2`'s cell copy; nothing is known to be undrawn, and no `?` item
+is in the file.** This package's own: gate column W (x 4750-5100, y 6940-8067: eight gates, 17 transistors) and
 where its wires go, gate E1 of cluster E (2 transistors), latch D's upper unit (5 transistors, a copy of
-`tl1_ub`; the lower unit is `lc2`'s), the supply metals of run 3 and `r10_b5_q`'s source side (one net with
-`r10_b5_q`). **Run 4 re-read the three thin metals that were drawn plain over boxes (R41, R35(a)) and the
-copy's load tie (R35(b), R46)**: T1 (`lc1_w7170`) and the thin metals of `lc1_w7862` and `lc1_w7928` stay plain
-metal, each with its two edge lines read row by row and no pad and no hole; T1 does not step at y 7380 (redrawn
-straight, geometry only); **the load tie of latch D's upper unit is drawn firm at its own place, so
-`lc1_w7040`'s equation, and with it the whole path from the latch to `lc_step`, is firm**. 24 transistors in the
-file; full extraction with every trace file: 2,449 nets, 5,111 transistors, 0 errors, 0 warnings.
+`tl1_ub`; the lower unit is `lc2`'s), the supply metals of run 3 and `r10_b5_q`'s source side. 24 transistors in
+the file; full extraction with every trace file: 2,564 nets, 5,418 transistors, 0 errors, 0 warnings.
 `tools/openports.py --prefix lc1`: no open end but the port `lc1_w7862` (6103,8067), which is joined in the
-extraction (`lc2`'s cell copy carries the thin metal on; `lc2` has no port line there).
+extraction (`lc2`'s cell copy carries the thin metal on).
+
+**Run 5 re-read every gate and diffusion of the file that lies in the open (no metal above) in the two chip-2
+shots (R16; "Run 5")**: the column had been calibrated "in the open" with `tools/classmap.py --open` in 2026-11.
+Every connection is as drawn. Sizes changed (geometry only, `tools/sameconn.py`: connections identical): gate
+1's load channel is the full height of its VCC box (W 68, drawn 30: a patch of the drain strip had been drawn as
+poly over field); the pull-downs of gates 4, 5, 7 reach 33 px west of the rail under the row (W 130, drawn
+98-110); gate 8 has no device east of the rail (W 44, drawn 77); gate 6's east edge is at x 5013 (W 68, drawn
+77); the load channels of gate 6 and gate E1 by 5-9 px. Ambiguities 2 and 3 (how far the channels reach) are
+settled by measurement. Earlier runs: run 4 re-read the three thin metals drawn plain over boxes (R41, R35(a))
+and drew the load tie of latch D's upper unit firm at its own place (R35(b), R46), so `lc1_w7040`'s equation,
+and with it the whole path from the latch to `lc_step`, is firm.
 
 ```
 lc_step   = NOT lc1_w7040                      firm (and the join to ur's lc_step poly is drawn)
@@ -65,11 +71,17 @@ The column's build (calibrated on gate 2, in the open; `survey.md`, "Vocabulary 
 - **Pull-down**: the output diffusion runs east under rail 2; a poly row crosses it there and
   for 30-60 px beyond the rail's east edge (one wide device; in gates 1, 4, 5, 7 also 20-25 px
   west of the rail), with the VSS contact on the other side of the row, under the rail.
+  (Corrected 2026-12-23, run 5: in gates 1, 4, 5, 7 the device runs from x 4909, 19 px west of the rail's
+  edge line, to x 5042; in gate 2 to x 5012, in gate 6 to x 5013; **gate 8 has nothing east of the rail's
+  box edge, x 4989**; gate 3's two are on the column x 5000-5040. "Run 5".)
 - **Output**: east of the rail the output diffusion ends under a poly box with a buried
   contact (nested outlines in every shot, x about 5010-5048); the poly leaves east or north.
 - Colours here: under the rails field is pink, diffusion tan, a gate bright salmon; in the
   open field is olive, diffusion pinkish-tan between dark edges (green where it is wide),
   poly orange and textured. `tools/classmap.py --open` segments this area well.
+  (2026-12-23, run 5: that tool is wrong in the open, tracing guide trap 18; every open gate and diffusion
+  of the column was re-read in the chip-2 shots, "Run 5". What it had got wrong here: one patch of diffusion
+  drawn as poly, and four channel extents.)
 
 | Gate | y | VCC contact | VSS contact | Gate row (poly) | Output |
 |---|---|---|---|---|---|
@@ -109,11 +121,13 @@ Traced (the equations above are what `tools/netlist.py` recovers):
   `rst_a` and `rst_b` under M_c2, and the two vertical polys of `rst_c` and
   `lc1_w7990` lie under M_c2 lengthwise (text maps against the known pad (5082,7563): bright
   metal, protected poly, no green hole; `survey.md`).
-- Sizes (W/L from the extraction): loads 30/37 (gate 1), 37/44 (2), 25/60 (3), 66/38 (4),
-  65/40 (5), 40/47 (6), 68/40 (7), 27/60 (8); pull-downs 138/20 (1), 67/24 (2), 38/19 and
-  38/18 (3), 110/24 (4), 99/26 (5), 77/20 (6), 110/24 (7), 77/20 (8). Gates 4, 5, 7 are one
-  cell (an L-shaped load poly with a foot, the channel the full height of the VCC box);
-  gates 6 and 8 are alike but for the tie. Good to about 15 %: see Ambiguities 2, 3.
+- Sizes (W/L from the extraction, since run 5, 2026-12-23): loads 68/37 (gate 1), 37/44 (2), 25/60 (3),
+  66/38 (4), 65/40 (5), 35/47 (6), 68/40 (7), 27/60 (8); pull-downs 134/20 (1), 67/24 (2), 38/19 and
+  38/18 (3), 130/27 (4), 130/26 (5), 68/20 (6), 130/26 (7), 44/20 (8). (Before run 5: gate 1's load 30/37,
+  gate 6's 40/47; pull-downs 138 (1), 110 (4), 99 (5), 77 (6), 110 (7), 77 (8).) Gates 1, 4, 5, 7 are one
+  build (the load's channel the full height of the VCC box, a pull-down 130 wide); gates 2 and 6 another
+  (load 35-37 wide, pull-down 67-68); gates 3 and 8 the weakest (load 25-27/60). The ratio of pull-down
+  to load (W/L over W/L) is now 3.3-4.9 in every gate; gate 1 (8.3) and gate 8 (8.6) had stood out.
 
 ### Where the column's wires go (wiring, traced)
 
@@ -131,7 +145,7 @@ Traced (the equations above are what `tools/netlist.py` recovers):
 
 `lc1_w7780` = NOT `lc1_w7733`. An inverter of the column's build under the cluster's east VSS rail
 (x 6015-6063): VCC box x 5843-5898 under the cluster's VCC rail (x 5840-5892, contact (5862,7768)), load poly
-x 5900-5942 with the channel under its lower block (y 7750-7776), tie box (5959-5983, 7711-7745) under the thin
+x 5900-5942 with the channel under its lower block (y 7748-7781; run 5: edge lines across the poly at y 7746 and 7783), tie box (5959-5983, 7711-7745) under the thin
 metal x 5965-5982, output band y 7748-7777 east under that metal and the rail, pull-down row y 7724-7744, VSS
 contact (6043,7702), output box (6105-6134, 7760-7792). Input row east to a pad (6298,7713), metal north to the
 pad (6297,7561) at the east end of the poly row y 7561 (drawn 50 px; its west end is the pad (5537,7561)).
@@ -418,6 +432,59 @@ pads: the bars of 8-19 px at y 6354-6733 are the band's poly rows' edges. A grey
 (4412,6963) on the first track (clean shot 103 / 110 / 87) has plain bright metal in both metal shots and no
 ring: not a contact (the reviewer's; `px.py pt 4412,6963`).
 
+## Run 5 (2026-12-23): the open parts re-read in the chip-2 shots (R16)
+
+Re-read item R16: gates and channels decided from `tools/classmap.py` or `tools/railprof.py` in an open area
+are to be looked at in the chip-2 shots, where poly is orange. This file's column W was calibrated "in the
+open" with `tools/classmap.py --open` (Inventory), so everything of `trace/lc1.txt` with no metal above it was
+re-read: the eight loads with their ties and strips, the parts of the pull-downs west and east of rail 2, the
+output boxes, gate E1, and the ground beside the rails. Method, the same for every gate:
+
+- `tools/wl_open.py X0 Y0 X1 Y1` (the photo class of every open pixel against the drawn geometry; calibrated
+  here with `--cal`: drawn diffusion 164/131/83 in the metal shot and 158/140/91 in the stripped shot, drawn
+  poly 162/118/59, undrawn ground 161/137/85 and 149/146/95) over 4740-5160 x 6900-8067, 5100-5830 x 6900-8067
+  and 5830-6330 x 7540-8067: 47 groups. Those in the gate column and at gate E1 were each looked at (views
+  and profiles below); the others are strips 4-20 px wide along a rail's or a thin metal's edge, the stripped
+  shot's red shoulder there (trap 40), of which five were sampled and are field 3-6 px from the edge
+  (`tools/px.py row 7770 4974 5022` and `row 8032` beside rail 2, with `row 7640` as the control; `row 7100
+  5134 5170` beside M_b, `row 7062 5244 5286` beside V3, `row 6960 5396 5450` in the diagonal bundle: metal
+  shot 160-166/133-139/84-90, stripped shot red within 8 of green). The four groups at x 5613-5655 and
+  x 5785-5819 lie on `eof`'s west half of cluster E and were not looked at;
+- `tools/wl_edges.py col` down every load gate and `row` along every gate row, in `metal` and `acid` (and
+  `metal1`, `acid1b` where a finding rests on it): where the dark lines lie and the colour between them;
+- 4x views of each gate in both chip-2 shots with the trace outlined (`r5_g1.png` ... `r5_g8.png`,
+  `r5_e1.png`; latch D at 2.3x, `r5_latd.png`), and overlays after the changes (`r5_o_g1.png`, `r5_o_col.png`).
+
+What is as drawn (no change): every load gate is poly (orange, blue 49-61 in the metal shot) with its channel
+between two edge lines across it; every tie box is a heavy-outlined box at the end of the load poly's
+extension, with the output's stub entering it; every pull-down row is poly crossing a diffusion with plain
+ground of diffusion colour against both its edges (stripped shot red over green by 11-21, field 0-6); gate 3's
+two rows cross the column whose west edge is the line at x 5000 on both rows, with field between the rows'
+end caps and the column; the output boxes; gate E1's pull-down (east edge line at x 6098, tab top y 7705).
+Under T1 the clean shot has tan to a dark line at x 5041-5044 and pink beyond it on the tabs of gates 4, 5, 7
+(`tools/px.py row 7410 5014 5062 3 acid1b`, `row 7540`, `row 7801`): their east edge is as drawn.
+
+What changed, all of it geometry (the same transistors on the same nets):
+
+| Where | Drawn before | The photos | Evidence |
+|---|---|---|---|
+| gate 1, load | channel y 6997-7027 (W 30); a box (4843-4866, 7030-7066) of poly "over field" east of the load gate | the box is the drain strip beside the gate, as gates 4, 5, 7 have it, and the channel is the full height, y 6996-7065 (W 68) | `wl_edges.py col 4828 6950 7085` and `col 4838 6990 7072`: lines across the load gate at y 6996 and 7065 only (chip 2's stripped shot has one more at y 7027 on x 4838 alone, 4 px from the VSS arm's edge: the arm's boundary line, trap 4; neither metal shot has it). `px.py row 7048 4800 4880 3`: the box is plain, 156/132/82 in the metal shot (blue 82; the load gate beside it 176/133/66), the same numbers as gate 4's strip (`px.py col 4856 7400 7486 6`). The dark bar at y 7033-7037 in the clean shot is the arm's margin bar: it runs on over field at x 4870-4886 (`px.py row 7035 4806 4900 4 acid1b,metal`) |
+| gates 4, 5, 7, pull-down | a source tab above the row from x 4917, the drain band below; no diffusion under the row west of x 4942 (W 99-110) | the tab's west edge is at x 4909 and the same edge line crosses the row; tab above and band below lie against the row with one line between: the channel runs from x 4909 (W 130) | `wl_edges.py row 7433 4880 5070`, `row 7565`, `row 7822`: a line across the row at x 4909-4910 in `metal`, `metal1`, `acid`, `acid1b` (the clean shot has channel-bright poly east of it, 188-203/126-140/89-94, dark poly west); `row 7410 4885 4945`, `row 7540`, `row 7803`: the tab's west edge at x 4908-4909 in three shots; `col 4917 7392 7490` and the like: below the row one line, then the band (156/130/82), where the column x 4900 has field on both sides of the row. Tab tops y 7402, 7532, 7792 |
+| gate 8, pull-down | the device also east of the rail, to x 5022 (W 77) | east of the rail's box edge (the second line, x 4989) there is field above the row, and the drain's band below the row is 9 px clear of it: the device is under the rail only (W 44) | `wl_edges.py row 7925 4970 5032` and `row 7930`: plain ground from x 4993 to T1 with no line, stripped shot 149/149/93 (gate 6 at `row 7670`: 148/132/88 and a line at x 5013); `col 5000 7890 8000`: field to the row, and below it two lines (y 7965, 7974) before the band y 7976-7992; `r5_g8.png` |
+| gate 6, pull-down | east edge x 5022 (W 77) | x 5012-5013 (W 68) | `wl_edges.py row 7691 4880 5070` (a line across the row at x 5012, both shots), `row 7670 4970 5032` (the tab's east edge 5013-5014 in four shots) |
+| gate 1, pull-down | east edge x 5046 | x 5041-5042 | `wl_edges.py row 7040 4880 5070` |
+| gate 6, load | channel y 7705-7745 | y 7703-7740 | `wl_edges.py col 4836 7658 7765` |
+| gate E1, load | channel y 7750-7776 | y 7746-7783 | `wl_edges.py col 5921 7703 7808` |
+
+Left as drawn though measured a few pixels off: gate 5's load channel and band end at y 7609 (drawn 7603); the
+drain bands of gates 4, 5, 7 are 14 px tall east of the rail (y 7450-7464 at x 4995-5005 in gate 4), drawn to the
+height they have west of it. Neither is a device's width.
+
+Not re-read by this run: latch D's upper unit beyond a 2.3x overlay (a copy of `tl1`'s cell, most of it under
+metal; its stack in the gap east of the rail was R46's, run 4); what lies under the rails and under T1, M_c2
+and the other metals (the clean shot's part, not R16's); the wiring rows over field (no device on them; run 3
+and R43 read them in the chip-2 shots).
+
 ## Ports
 
 Also in `ports.d/lc1.txt`. The strip's edges are y 6900 (north; y 6350 for the supply legs, which run 3 drew
@@ -471,10 +538,18 @@ back in as poly at (6450, 7944-7962): both crossings are drawn, with the 22 px o
    In the open the diffusion edges are judged from outlines in the metal shot and the class
    map; they are good to about 10 px. Gate 3's column was drawn 18 wide at first (the edge
    of T1's protected margin taken for the diffusion's edge) and is 38: round 1.
+   **Settled 2026-12-23 (run 5, "Run 5")**: each edge is the dark line that crosses the gate row, read with
+   `tools/wl_edges.py row` in both chip-2 shots and, under T1, in the clean shot: x 5041-5042 (gates 1, 4, 5,
+   7), 5012-5013 (gates 2, 6), the column x 5000-5040 (gate 3); gate 8 has no part east of the rail. Good to
+   about 3 px now.
 3. **The loads of gates 4, 5, 7**: the channel is drawn the full height of the VCC box
    (W 65), with a drain strip x 4850-4866 beside the poly, from a 5.3x view (`l4z.png`); the
    strip is narrow and its colour is not conclusive (`px.py row 7430`). If the diffusion
    crosses only at the bottom, W is about 25. The connection is the same.
+   **Settled 2026-12-23 (run 5)**: no edge line crosses the load gate between the VCC box's top and bottom
+   edge lines, on two columns (x 4816 or 4828, and x 4838) in both metal shots and chip 2's stripped shot
+   (`tools/wl_edges.py col 4838 7404 7486` and the like): the channel is the full height. Gate 1's load is
+   the same build (its strip had been drawn as poly).
 4. **Rail names.** `vcc` and `vss` are from the orientation of the loads, for the column's two
    rails and for cluster E's two; none is followed to a pad or to a named supply.
 5. **`rst`'s long row** (y 7379-7397, x 5096-6450) was followed at 3x in three views and
@@ -737,9 +812,9 @@ Round 6: no findings.
 
 ## Not done
 
-True after run 4 (2026-12-12). Nothing in the strip is known to be undrawn (`tools/undrawn.py 4400 6350 6450
-8067 --layers DPM`; `tools/bd1_audit.py 4400 6350 6450 8067`), and the re-reads this package's rows name (R41,
-R43, R65, R35, R46) are done for `trace/lc1.txt`. Left:
+True after run 5 (2026-12-23). Nothing in the strip is known to be undrawn (`tools/undrawn.py 4400 6350 6450
+8067 --layers DPM`; `tools/bd1_audit.py 4400 6350 6450 8067`, run 3), and the re-reads this package's rows name
+(R16, R41, R43, R65, R35, R46) are done for `trace/lc1.txt`. Left:
 
 1. **Ambiguity 9**: the open side of the load tie of latch D's upper unit is read in chip 1's clean shot only;
    chip 2's stripped shot has a line there that is deeper than its controls. Nothing to do in these photos.
@@ -749,6 +824,10 @@ R43, R65, R35, R46) are done for `trace/lc1.txt`. Left:
    are x 5028 / 5050 at the strip's edge; the method of "Run 4", T1, applies to it as it stands); `lc2`'s copy
    of `tl1_ua` (latch D's lower unit) still has its `?` tie, which marks `lc1_w7928`; the cell `tl1_ub` has its
    thin metal 8-10 px east of where it lies at this copy (R35(b)).
+4. R16 elsewhere: `lc2` and `lc3` continue this gate column south (a ninth gate of the build straddles y 8067)
+   and were drawn in the same week by the same method; the device widths this run corrected here (a pull-down
+   drawn to the rail's width or 33 px short, a strip drawn as poly) are the kind to look for there
+   (`tools/wl_open.py`, then `tools/wl_edges.py` along each gate row and down each load gate).
 
 Done by others since the list of 2026-11-17 (each checked against the survey of run 3): latch D's lower unit and
 gate 9 (`lc2`); cluster E's west half, the thin metal x 5965-5982, the metal x 6160-6180, the upper VCC box, V5,
