@@ -7,7 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-23 16:36 +0000 |
+| Updated | 2026-12-23 16:43 +0000 |
 | Region | 14100-15850 x 14650-16550 |
-| What | R11: every contact of sel that one metal item covers and another only grazes (tools/padjoin.py), by trap 16's tests |
+| What | R11: pads that a second metal touches or passes (done on the branch); R60: the right-hand gate column x 15540-15890, its twelve schematic loads, pull-down widths and copies' places |
 | Branch | sel |
 | Status | tracing |
