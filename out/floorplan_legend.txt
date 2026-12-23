@@ -75,7 +75,7 @@
 38	route	tracks U8-U11	6050,2680:6200,4390	r8_b6_q, r8_b7_q, r8_b4_q and r8_b5_q from the north ends down to the crossing field's north pads
 39	route	north end of the gate column west of the island	6380,2500:6760,2690	the two rails' ends and four lines of R8 crossing from the west (drawn by tc1 and tl6); no gate
 40	logic	toggle flip-flop, master (cross-coupled, open while lc3_w9947 is high)	6380,2690:6760,3030	tcw_m6362a = NOT((lc3_w9947 AND tcw_m6320) OR tcw_o2993 OR rst_c), tcw_o2993 = NOT((lc3_w9947 AND tcw_o3240) OR tcw_m6362a)
--	route	bus fan	6750,2500:7170,2800	four lines from the west cross under the VSS rail x 6858-6906 in poly and rise to nested metals: tc1_m7100's source, r8_b5_q, r8_b4_q and one more; r8_b0_q_n's thin metal ends on a pad of r8_b0_q_n's poly. No transistors
+-	route	bus fan	6750,2500:7170,2800	four lines from the west cross under the VSS rail x 6858-6906 in poly and rise to nested metals: tcw_o3240's source, r8_b5_q, r8_b4_q and one more; r8_b0_q_n's thin metal ends on a pad of r8_b0_q_n's poly. No transistors
 41	route	tc1_o3740 to the bus line y 2598	6990,2570:8350,2960	(the join of the second driver's thin metal to it is assumed) L-shaped metal to the contact (7054,2812), poly east, north, east, north to the contact (7425,2596), bus metal y 2598 east, under the VSS rail in poly, on east over the datapath
 -	route	tc1_o4020 to the bus line y 2641	7115,2620:8350,2850	from the contact (7140,2832) in poly (east, north, east, north) to the contact (7465,2640); bus metal east, under the VSS rail in poly, on east over the datapath
 42	route	top bus field	7170,2500:8350,3040	ten metal tracks, y 2554 to y 2943 at 43 px pitch, each crossing the island's right VSS rail in poly: three fed by polys from the north, four from the fan on the west, three from the gate columns (tc1_o3740, tc1_o4020, r8_b0_q_n); east of the rail four continue as polys nested round each other to the datapath (R8's bits 5 and 4 among them), the rest as metal. No transistors
@@ -107,12 +107,12 @@
 -	logic	NOR tl5_w3245 (latches a and b)	4967,3142:5645,3352	tl5_w3245 = NOR(tl5_w4160, tl5_w3550): latch b's output and latch a's inverse output; out north on the track x 5451
 -	route	bus field of the fifth strip	5210,3003:5683,5400	tracks T0-T10 (x 5233-5667) and the rows of the three latches and the NOR; south of y 4420 three rows from the east come down T8-T10 to the rows under the foot
 57	logic	toggle flip-flop, slave output tcw_m6320	6380,3030:6760,3230	NOT(tcw_o3240 AND (tcw_o2993 OR lc3_w9947)); changes at each falling edge of lc3_w9947
-70	logic	toggle flip-flop, slave inverse output tcw_o3240 (= tc1_m7100)	6380,3230:6760,3460	NOT(tcw_m6320 AND tcw_o3550 AND (tcw_m6362a OR lc3_w9947))
+70	logic	toggle flip-flop, slave inverse output tcw_o3240	6380,3230:6760,3460	NOT(tcw_m6320 AND tcw_o3550 AND (tcw_m6362a OR lc3_w9947))
 58	logic	NOT r4_b0_q	6690,2800:6990,2940	cell D (tc1_o2950): a pull-down under the rail gated from the north end of the thin metal r4_b0_q, with a load of its own; its output band ends in a box on which cell C's gate row 1 ends (join assumed)
-59	logic	NOR(tc1_p3051, tc1_x1, tc1_m7100)	6690,2940:6975,3240	cell C (tc1_o3095): three pull-downs on the column east of the rail, the output node wrapping the second rail contact; load from the supply rail on the west; output to the channel metal x 7013 and cell B's gate
-71	logic	NOR(tc1_m7100, tc1_l4_out)	6690,3240:6975,3405	cell A (tc1_o3353): two pull-downs on the column east of the rail, load from the supply rail on the west; output is the C-shaped poly to cell B's upper gate
-60	route	channel west of the island, north part	6975,2940:7170,3160	the north ends of the channel metals x 7013 (tc1_o3095, cell C's output) and x 7058 (tc1_x1) on their contacts; cell C's gate row 1 poly north to the box at (6955,2957); tc1_m7100 goes on north
-73	route	channel west of the island, middle part	6975,3160:7170,3405	tc1_m7100's contact (7100,3180) and its poly west and south to cell A's upper gate row; tc1_o3095, tc1_x1, tc1_o4020 pass
+59	logic	NOR(tc1_p3051, tc1_x1, tcw_o3240)	6690,2940:6975,3240	cell C (tc1_o3095): three pull-downs on the column east of the rail, the output node wrapping the second rail contact; load from the supply rail on the west; output to the channel metal x 7013 and cell B's gate
+71	logic	NOR(tcw_o3240, tc1_l4_out)	6690,3240:6975,3405	cell A (tc1_o3353): two pull-downs on the column east of the rail, load from the supply rail on the west; output is the C-shaped poly to cell B's upper gate
+60	route	channel west of the island, north part	6975,2940:7170,3160	the north ends of the channel metals x 7013 (tc1_o3095, cell C's output) and x 7058 (tc1_x1) on their contacts; cell C's gate row 1 poly north to the box at (6955,2957); tcw_o3240 goes on north
+73	route	channel west of the island, middle part	6975,3160:7170,3405	tcw_o3240's contact (7100,3180) and its poly west and south to cell A's upper gate row; tc1_o3095, tc1_x1, tc1_o4020 pass
 61	route	channel lines W1-W4	7170,2975:7330,3985	four metal verticals serving the island; three are cut where a gate is inserted (a/NOT a/b/NOT b in, driver outputs out, all continuing south)
 75	logic	RA0 source select (R8 interlace mode, R9 bit 0)	7330,3100:7600,4000	NOT b; two strong NOR drivers giving (NOT a AND b) and (a AND b); NOR of the first with line W1. Outputs leave by the channel on the west
 62	power	VSS strap	7420,2975:7820,3040	joins the two outer rails of the island; the poly lines a and b run west under it
@@ -182,7 +182,7 @@
 123	route	rst_ck row	5743,3990:6400,4015	from fld's pad (6400,4005) west to the track U1 (x 5755), which runs south to y 6065
 124	route	latch c's output to tcw_c	5786,4120:6320,4650	tl5's row y 4633, track U2's upper piece, row y 4134 to fld's pad
 125	route	bit-0 source lines, top	6250,3940:6430,4460	metals from the gate group down to the pads of two vertical polys
-145	logic	NOR making tc1_x1	6380,4210:6760,4450	NOT tcw_o3820 (the latch's inverse output, on the bus metal tcw_m6362c); its output poly runs east into the island's logic
+145	logic	NOR making tc1_x1	6380,4210:6760,4450	NOT tcw_o3820 (the latch's inverse output, on the bus metal x 6362); its output poly runs east into the island's logic
 150	logic	inverter NOT ck_a	6688,4243:7002,4384	pull-down under the rail, weak load from the supply rail on the west; its output strip runs east up to the pad (6962,4268), where tc1_x1's ring branch and the thin metal x 6968 meet; whether the strip joins that pad is open
 126	logic	driver NOR(tc1_g, tc1_x1)	6700,3920:6995,4225	wide two-input NOR with a strong load (tc1_o4020): tc1_g wraps one drain as an L, tc1_x1 rings an island; output east by a buried contact to the channel metal x 7142 going north
 -	route	bus field below the island	7170,4135:8350,4450	VCC bus (y 4198-4250) and VSS bus (y 4288-4335) turning south; b, g, i arrive from tc2; ras_o0_sel2, ras_o0_sel1 leave south and (ras_o0_sel1) east; two through lines datapath to tc2
