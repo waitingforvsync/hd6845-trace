@@ -1100,9 +1100,10 @@ C 2500,7910                           # bright centre x 2495-2504, y 7905-7914 i
 D 2548,7858:2605,7893
 B 2543,7850:2582,7896
 D 2648,7872:2790,7893
+D 2712,7866:2790,7902                 # run 16 (R16): the strip widens from x ~2712 and is y 7865-7902 under the plate (lines at y 7864-7865 and y 7902 at x 2728, 2745, 2765 in four shots; y 7872 and y 7890 at x 2670): the load is 36 wide, not 21
 D 2780,7855:2838,7902
 C 2803,7880
-P 2735,7850:2775,7925
+P 2735,7850:2775,7931                 # run 16: south end at the line y 7934 (x 2765; poly to y 7929); drawn to 7925 before
 D 2700,7890:2725,7930
 P 2720,7900:2745,7925
 B 2716,7896:2738,7928
@@ -1320,8 +1321,8 @@ C 2283,3112
 # tail of the node by a buried contact (box 2690-2712, 3056-3080, right under thin W's
 # metal): drawn uncertain, as it cannot be told there from the metal's own marks.
 D 2650,3080:2745,3097
-D 2728,3092:2790,3138
-P 2745,3066:2778,3143
+D 2728,3074:2790,3138                 # run 16 (R16): the strip is 64 tall under the plate and in the pocket west of it: its north line is y 3070-3071 at x 2735, 2750, 2760, 2770 in four shots, one line with the node strip's; drawn from y 3092 before (W 46)
+P 2745,3066:2778,3149                 # run 16: the plate runs on 10 px beyond the strip's south line (y 3139-3140) to a line at y 3152; drawn to 3143 before
 # Re-read 2026-11-28 (run 8, R32(c)-(e), R30, R41): the tie is as drawn in its connections and is drawn firm now. The
 # box is x 2685-2710, y 3052-3076 (heavy outline in four shots, cream centre under W like the tie boxes under thin
 # E, no green hole); it is open to the south onto the node's strip (no line at y 3073-3076 under W's centre in either
