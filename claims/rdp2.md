@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 13340-16970 x 8100-10700 |
 | What | R6: rdp2's data lines, c tracks and T2 pieces through the arrays' rows, at each row boundary and channel; with R73's line x 16838 (db_b7) on views |
 | Branch | rdp2 |
-| Status | tracing (part merged 58c0861 at 2026-12-22 23:51 +0000) |
+| Status | tracing (part merged 8e5a58d at 2026-12-23 01:41 +0000) |
