@@ -1,0 +1,25 @@
+# ral: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# Supply rails over the five cells: one pair of pieces per copy; s2's and s3's pieces do not meet here (bustop draws the rest).
+vcc            M  13960,4220-4268       -    top rail, west end of cell s0's piece
+vcc            M  15320,4220-4268       -    top rail, east end of cell s2's piece (x 15320-15391 is not drawn here)
+vcc            M  15391,4220-4268       -    top rail, west end of cell s3's piece
+vcc            M  16317,4220-4268       -    top rail, east end of cell s4's piece; bustop draws it on east
+vss            M  13996,4397-4446       -    middle rail, west end of cell s0's piece
+vss            M  15320,4397-4446       -    middle rail, east end of cell s2's piece (x 15320-15427 is not drawn here)
+vss            M  15427,4397-4446       -    middle rail, west end of cell s3's piece
+vss            M  16317,4397-4446       -    middle rail, east end of cell s4's piece; bustop draws it on east
+# Inputs of the five latch cells (each onto the pass transistor's diffusion by a buried contact), from rab.
+rax_o0         P  14000,4493-4511       in   rab's poly from the west into the box (13988-14016, 4480-4510), cell s0
+rax_o1         P  14421-14439,4505      in   rab's poly from the pad (14430,4590) ends at y 4500; on up into the box of cell s1
+rax_o2         M  14852-14876,4635      in   rab's metal y 4636 ends on the pad (14863,4635); poly north to cell s2
+rax_o3         P  15416-15434,4680      in   rab's pad (15425,4675); poly north to cell s3
+rax_o4         M  15250,4716-4728       in   rab's metal y 4722, drawn on from x 15250 east to x 15862 and north to the pad (15860,4632); poly north to cell s4
+# Outputs, to the pad drivers' lines that r9c drew.
+ra0_drv_in     P  14331-14349,4525      out  cell s0's output poly south; r9c's poly from the pad (14340,4764) meets it
+ra1_drv_in     M  14762-14790,4592      out  cell s1's output poly to the pad (14774,4592) on RA1's line y 4592
+ra2_drv_in     M  15196-15222,4806      out  cell s2's output poly to the pad (15208,4805), where RA2's unit line starts
+ra3_drv_in     M  16284-16310,5111      out  cell s3's output: poly, metal y 4590 and x 16297, poly to the pad (16297,5108), where RA3's unit line starts
+ra4_drv_in_u   M  16195-16215,5155      out  cell s4's output: poly, metal x 16207, poly to the pad (16205,5153), where RA4's unit line starts
+# The two lines through the band, each drawn back to where another package has it.
+rst_cnt        M  11392,7204-7216       in   the line y 4353 through the five cells, back by three poly hops and the metal x 11242 / x 11396 onto wl's contact (11392,7210) on band H4
+ral_stb        M  8345,2764-2778        in   the strobe y 4548 under the band, back along y 4245 and y 2771 (three poly hops) to tc1's metal ns4, drawn there from x 8350 west

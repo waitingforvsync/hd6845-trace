@@ -21,7 +21,7 @@
 # The poly strip runs down across the diffusion from y 4352 (the island's lower edge,
 # under the line's metal: bright salmon in the clean shot at (14160,4360), as at
 # (14160,4420)) to the box's lower edge y 4446: W about 94. West of the gate the
-# diffusion is the VSS region (contact (14118,4423)), which is one piece with the
+# diffusion is the VSS region (contact (14121,4427)), which is one piece with the
 # source side of the node-a pull-down; east of it the drain, ral_n1.
 P 14142,4303:14176,4346
 C 14158,4320 s=24x24
@@ -29,13 +29,13 @@ M 14140,4300:14176,4352
 P 14150,4340:14170,4462
 D 14106,4370:14196,4446
 D 14100,4352:14172,4376
-C 14118,4423 s=28x28
+C 14121,4427 s=28x28
 
 # --- inverter 1: ral_n1 = NOR(node a, rst_cnt).
 # Pull-down on node a: the poly bar y 4322-4344 over the diffusion 14014-14108 x 4301-4376
 # (edges of the diffusion cross the bar at x 14010 and x 14108 in both metal shots):
 # W about 94, L 22. South of the bar the diffusion is VSS (it runs east under the
-# line's metal to Tf's source and the contact (14118,4423)); north of it ral_n1.
+# line's metal to Tf's source and the contact (14121,4427)); north of it ral_n1.
 # The bar ends east on the field island of Tf's pad (x 14128, 12 px short of the pad).
 # West, the bar goes on 30 px over field, turns south (x 13984-14006, under the line's
 # metal without a contact) and ends in a buried contact (heavy-outlined box
@@ -47,16 +47,18 @@ P 13984,4322:14128,4344
 P 13984,4322:14006,4416
 P 13984,4392:14014,4416
 B 13982,4390:14018,4420
-# Load: VCC contact (13980,4240) (ring in both metal shots, specks in the clean shot) on
+# Load: VCC contact (13983,4244) (ring in both metal shots, specks in the clean shot) on
 # a land 13966-14072 x 4220-4268; a strip x 14037-14072 from the land south into ral_n1;
-# the poly block 14016-14110 x 4246-4296 over the strip (its edges show as lines across
-# the block at x 14036 and x 14072): W about 35, L 50. The block's south-east corner is
+# the poly block 14016-14110 x 4253-4290 over the strip (its edges show as lines across
+# the block at x 14034 and x 14071): W about 35, L 37 as drawn, to the inside of the block's
+# two edge lines, which lie at y 4250 and y 4293 at all 19 copies in both metal shots
+# (tools/ral_sizes.py, cut P; drawn 4246-4296, L 50, until 2026-12-23: R14). The block's south-east corner is
 # tied to ral_n1 by a buried contact (heavy-outlined box 14088-14110 x 4276-4298, light
 # centre). The block's west end x 14016-14036 is drawn over field (the land's outline
 # turns up round it in the clean shot; not certain, and it changes only the load's size).
-C 13980,4240 s=28x26
+C 13983,4244 s=28x26
 D [ 13966,4220 x14072 y4302 x14037 y4240 x14012 y4268 x13966 ]
-P 14016,4246:14110,4296
+P 14016,4253:14110,4290
 B 14086,4272:14112,4300
 # ral_n1's diffusion: north of the bar (y 4301-4322), a neck up round the load's corner
 # (x 14088-14128), a band y 4274-4292 above the pad's island to the buried contact at the
@@ -76,20 +78,24 @@ D [ 14170,4352 x14206 y4368 14196,4386 y4446 x14170 ]
 # The gate poly is x 14033-14058 (row profile y 4465), top end y 4421 under the VSS
 # rail. The diffusion under it runs from y 4434 (edge under the poly, clean shot) to
 # y 4502 (edge across the poly in the metal shot; none between): W about 68, L 25.
-# East of the gate the diffusion is node a: the strip y 4479-4495 east to the hold
+# East of the gate the diffusion is node a: the strip y 4476-4496 (edge lines at y 4473 and
+# y 4496 in the open and under the hold block, all 19 copies: tools/ral_sizes.py, cuts C and I;
+# drawn 4479-4495 until 2026-12-23) east to the hold
 # device (colour profile along y 4486, tools/ral_prof.py: diffusion from x 14015 to
 # 14315), and the wire north along x 14065-14086 and west along y 4395-4410 to the
 # buried contact of the pull-down's gate (above).
-D 13988,4479:14340,4495
+D 13988,4476:14340,4496
 D [ 13998,4434 x14065 y4410 x13990 y4395 x14086 y4502 x13998 ]
 P 14033,4421:14058,4536
 P 14024,4530:14058,4564
 C 14041,4547 s=24x24
 N D 14100,4487 ral_a_{}
 
-# --- hold device: the strip passes under a poly block 14200-14290 x 4448-4500 whose
-# gate is the poly pad 14200-14246 x 4398-4446, contacted to the VSS rail (ring in the
-# metal shot at (14222,4425), pale centre on poly in the clean shot). Upper half of the
+# --- hold device: the strip passes under a poly block 14200-14290 x 4448-4507 (its foot's edge
+# line is at y 4508-4511 at all 19 copies, 13-16 px beyond the strip's south edge line: three
+# poly bands in both metal shots, y 4453-4470, 4478-4491 and 4498-4505; drawn to 4500 until 2026-12-23) whose
+# gate is the poly pad 14200-14246 x 4398-4446, contacted to the VSS rail (ring in both
+# metal shots at (14218,4423), pale centre on poly in the clean shot). Upper half of the
 # block lies over field (row profile y 4462: field at x 14185-14195 and 14300-14360); the
 # dark line at y 4470-4476 across the block is the strip's edge under the poly.
 # Pad and block are one poly: the dark line at y 4447 between them in the metal and
@@ -98,12 +104,12 @@ N D 14100,4487 ral_a_{}
 # with no edge line (darkest 128/79/52 at x 14225, where an edge reads 40-80/30-50/20-35),
 # and the west outline x 14200 runs unbroken from y 4400 to the block's foot in the
 # chip-1 metal shot of both medians (cache/scratch/ralinv/h1.png, h3.png). Was `?P`.
-# Same structure as cdp2_lat's hold device: W/L about 15/90, gate on VSS, believed
-# depletion-mode.
+# Same structure as cdp2_lat's hold device: W/L 20/90 as drawn (21-22 / 91 between the edge
+# lines' centres), gate on VSS, believed depletion-mode.
 P 14200,4398:14246,4446
-C 14223,4422 s=26x26
+C 14219,4423 s=26x26
 P 14200,4440:14246,4452
-P 14200,4448:14290,4500
+P 14200,4448:14290,4507
 A 14205,4475:14285,4500 kind=hold
 # East end of the strip: a buried contact onto the west end of the output poly's bend:
 # a box 14320-14347 x 4474-4500 with a heavy outline and a light centre, the poly's
@@ -115,29 +121,34 @@ A 14205,4475:14285,4500 kind=hold
 B 14315,4472:14347,4500
 
 # --- inverter 2 (the output stage): output = NOT ral_n1.
-# Load: VCC contact (14330,4252) (ring in the metal shot) onto a strip x 14300-14360; the
+# Load: VCC contact (14325,4244) (an oval ring x 14306-14346, y 4233-4255 in both metal shots;
+# drawn at (14330,4252), 28 x 26, until 2026-12-23) onto a strip x 14300-14364 whose land
+# begins at y 4228 under the rail (clean shot; drawn 14300-14360 from y 4240 until then: the
+# strip's edge lines cross the block at x 14298 and x 14367); the
 # poly block 14283-14395 x 4279-4316 over it as gate (it overhangs the strip's west edge
 # by 15 px), one poly with the output poly x 14372-14395.
 # Pull-down: ONE diffusion 14229-14362 x 4322-4447 (its west edge steps in to x 14252
 # below y 4391, beside the hold device's gate pad), cut in two by the Z-shaped gate
 # poly: down x 14247-14270 from the buried contact on ral_n1 to y 4374, east along
 # y 4353-4374, down x 14321-14344 to y 4453. South-west of the Z is VSS (contact
-# (14282,4422), speckled in the clean shot); north-east of it the output node, which is
+# (14276,4415): ring x 14262-14290, y 4399-4430 in both metal shots, speckled in the clean
+# shot; drawn at (14282,4422) until 2026-12-23); north-east of it the output node, which is
 # the foot of the load's strip and the strip x 14344-14362 down to the buried contact on
 # the output poly (heavy-outlined box 14365-14410 x 4418-4450; drawn only to x 14396,
 # the poly's edge: in MA copy m0 the full box, turned, touched tla's clk_tl inverter
-# diffusion and shorted MA0 to VSS). The whole Z is gate: W about 170 (30 + 50 + 68
-# and two corners), L 21-23. Row and column profiles through all three legs: channel
+# diffusion and shorted MA0 to VSS). The whole Z is gate: 31 + 51 + 73 along the three
+# legs' straight edges and two corners (199 along the centre line, the extractor's W),
+# L 21-23. Row and column profiles through all three legs: channel
 # colour (bright salmon under metal) at (14295,4362) and (14333,4410), diffusion both
 # sides of each leg.
-C 14330,4252 s=28x26
-D 14300,4240:14360,4340
+C 14325,4244 s=34x20
+D 14300,4228:14364,4340
 P 14283,4279:14395,4316
 D [ 14229,4322 x14362 y4447 x14252 y4391 x14229 ]
 D 14356,4418:14396,4448
 B 14366,4418:14396,4450
 P 14372,4280:14395,4500
-C 14282,4422 s=28x28
+C 14276,4415 s=28x28
 P 14247,4274:14270,4374
 P 14247,4353:14344,4374
 P 14321,4353:14344,4453

@@ -1,6 +1,38 @@
 # ral: the stage in front of the RA pad drivers (x 13960-16330, y 4220-4560)
 
-## Status (2026-11-17 14:14 (UTC+1), contributor session; inverter 1 independently reviewed in three rounds, the last clean)
+## Status
+
+**The cell is traced in full, with no `?` item, and its sizes are re-read** (`trace/ral.txt`, cell `ral_cell`,
+7 transistors; five copies s0-s4 here, west to east, s0 = RA bit 0; fourteen more in `trace/mal.txt`). Per cell:
+`ral_n1` = NOR(`ral_a`, `rst_cnt`), out = NOT `ral_n1`, a pass transistor on `ral_stb` into node a, a hold device
+from the output back to node a: a static latch, transparent while the strobe is high, forced high while `rst_cnt`
+(the reset buffered) is high. Outputs `ra0_drv_in`-`ra3_drv_in`, and RA4's (`ra4_drv_in_u`, an alias of
+`ra4_drv_in`: the join through `r9c` is firm since `r9c` run 2, the rename is a refresh's).
+Run 2 (2026-12-23, re-read item R14, on Fable): every device's edge lines read at all 19 copies in both metal
+shots (`tools/ral_sizes.py`). The two devices R14 names are as drawn (inverter 2's pull-down: the whole Z is gate;
+the pass transistor 68/25). Corrected, geometry only, connections identical: inverter 1's load 35/50 to 35/37,
+inverter 2's load 60/37 to 64/37, the hold device 16/90 to 20/90, five contacts moved 4-9 px onto their rings.
+The ports are in `ports.d/ral.txt` (all meet `rab`'s, `r9c`'s, `bustop`'s and `tc1`'s under the same names).
+Review: rounds 1-3 (2026-11-17) and round 4 (2026-12-23), below.
+
+## Not done
+
+Nothing in the band is undrawn or uncertain. What is left is not this package's geometry:
+
+1. **R34 for the fourteen MA copies** (`mal`): as placed they lie a few pixels off their contact rings, the same
+   way at every copy (`tools/rdp1_rings.py ral_cell mal`: the three pad contacts 4-10 px, both chips, spread 1-4 px;
+   `tools/ral_sizes.py --layer metal1`: m0-m10 about 4 px one way along the master's x, m11-m13 about 2.5 px the
+   other). The sizes do not depend on it (differences of edges); the placement offsets are `mal`'s `@inst` lines.
+2. The hold device is believed depletion-mode (gate on VSS, as `cdp2_lat`'s), not seen.
+3. Ambiguity 2 (the west end of inverter 1's load block over field or over the land): changes no net and not the
+   load's W/L as drawn.
+4. The twentieth `findcell` hit at (8450,5562) is `mal`'s Not done 3.
+
+## The cell as first traced (2026-11-17 14:14 (UTC+1), contributor session; inverter 1 reviewed in three rounds)
+
+What follows down to "Review" is the record of that pass, corrected where it stands and dated where run 2
+(2026-12-23) changed a number; where `rst_cnt` and `ral_stb` come from is in the Corrections at the end.
+
 
 **The cell is traced in full** (`trace/ral.txt`, cell `ral_cell`, five copies s0-s4 west
 to east; s0 is RA bit 0's cell, at x 13960-14460): 7 transistors per cell, 35 in the band
@@ -22,11 +54,12 @@ ral_a_s#   <- rax_o#            pass transistor 68/25 at (14046,4468) + 434 per 
 ral_n1_s#  = NOR(ral_a_s#, rst_cnt)
                                  pull-down 94/22 at (14061,4333), gate ral_a_s#
                                  pull-down Tf 94/20 at (14160,4399), gate rst_cnt
-                                 load 35/50 at (14054,4271), gate tied to ral_n1_s#
+                                 load 35/37 at (14054,4272), gate tied to ral_n1_s#   (35/50 until 2026-12-23)
 out_s#     = NOT ral_n1_s#      pull-down 199/22 at (14332,4410) (the extractor's figure for
-                                 the Z-shaped gate; about 170 along its centre line),
-                                 load 60/37 at (14330,4298)       (out_s0 = ra0_drv_in)
-ral_a_s#   <-> out_s#           hold device 16/90 at (14245,4487), gate VSS
+                                 the Z-shaped gate, which is its centre line; 31 + 51 + 73 along
+                                 the three legs' straight edges),
+                                 load 64/37 at (14332,4298)       (out_s0 = ra0_drv_in; 60/37 until 2026-12-23)
+ral_a_s#   <-> out_s#           hold device 20/90 at (14245,4486), gate VSS   (16/90 until 2026-12-23)
 ```
 
 So, per cell: `out = ral_a OR rst_cnt`; while `ral_stb` is high `ral_a` follows the input
@@ -87,9 +120,66 @@ Overlays checked at 3.3-3.8x: s1 west and east halves in the metal and clean sho
 | Inverter 2's load | 61/32 | 60/37 | block 14283-14395 x 4279-4316 (it overhangs the strip's west edge by 15 px: column x 14289 is poly) |
 | Pass transistor | 16/26 | 68/25 | gate poly x 14033-14058 (row y 4465: edges at x 14031 and 14059), top end y 4421; diffusion under it from y 4434 (edge under the poly in the clean shot, column x 14047) to y 4502 (edge across the poly in the metal shot), with no edge between; diffusion both sides (west: clean shot green at y 4455-4470 and tan under the rail at y 4437-4446; east: the wire x 14065-14086) |
 | Tf | 66/20 | 94/20 | above |
-| Hold device | 16/90 | unchanged | not re-read |
+| Hold device | 16/90 | unchanged | not re-read (re-read 2026-12-23, run 2: 20/90, below) |
 
-Ratios: inverter 1 (94/22) / (35/50) = 6; inverter 2 (199/22) / (60/37) = 5.6.
+Ratios (2026-11-17): inverter 1 (94/22) / (35/50) = 6; inverter 2 (199/22) / (60/37) = 5.6. With run 2's loads
+(below): inverter 1 (94/22) / (35/37) = 4.5; inverter 2 (199/22) / (64/37) = 5.2.
+
+### Device sizes re-read at every copy (run 2, 2026-12-23 06:56 +0000; re-read items R14 and R34)
+
+R14 asked for inverter 2's pull-down and the pass transistor; the 2026-11-17 table above had answered it from the
+medians of the two groups. Run 2 read the edge lines that bound all seven devices **at each of the 19 copies, in
+each chip's metal shot**: `tools/ral_sizes.py` carries eighteen cuts of the master cell to every copy by its own
+`@inst` line and prints where each edge line's darkest sample lies and the sizes between the lines' centres
+(`.venv/bin/python tools/ral_sizes.py --layer metal`, `--layer metal1`; run without `TRACE`, so that `mal`'s copies
+load; `--raw CUT` prints a cut's samples). The trace draws to the inside of the lines, about 3 px in on each side.
+
+| Device | Between line centres, 19 copies, both chips | Drawn | Result |
+|---|---|---|---|
+| Pass transistor | W 65-74 (diffusion's edges under the gate at y 4433 and y 4503; two copies in chip 2 read a neighbouring line), L 27-30 (x 14030, 14058) | 68/25 | as drawn |
+| Inverter 2's pull-down | west leg 28-33 wide (diffusion's north edge y 4323 to the middle leg's north line y 4352; at seven copies in each chip the tool takes the metal's own edge line 6 px further north instead and prints 23-25, with 33-36 for the middle leg's L), middle leg 45-49 (between the legs), east leg 62-68 (middle leg to the diffusion's south edge y 4445); L 25-29 on each leg (single copies in chip 1 read 19, 23 and 34 on the east leg, under the rail); source strip west of the west leg 14-21, drain strip east of the east leg 15-24 | 31 + 51 + 73 and two corners (199 along the centre line), L 21-23 | as drawn |
+| Hold device | strip 20-23 wide under the block (y 4474, 4495) and 21-24 in the open (y 4473, 4496); block 89-92 long; its foot 13-18 px beyond the strip's south line (y 4508-4511) | was 16/90, block to y 4500 | **strip redrawn y 4476-4496, block to y 4507: 20/90** |
+| Inverter 1's load | strip 36-38 (x 14034, 14071); block's edge lines y 4250 and y 4293: 40-45 | was 35/50 (block y 4246-4296) | **block redrawn y 4253-4290: 35/37** |
+| Inverter 2's load | strip 67-70 or more (x 14298; the east line lies at the end of the tool's window, at x 14367-14368 by `px.py row 4298 14350 14400 2`); block 41-45 (y 4274, 4316) | was 60/37 (strip x 14300-14360) | **strip redrawn x 14300-14364, its land from y 4228: 64/37** |
+| Inverter 1's pull-down | W 99-102 (x 14010, 14111), L 23-27 | 94/22 | as drawn |
+| Tf | L 24-29 (x 14149, 14176); foot's end line at y 4464-4465 in chip 2 at the five RA copies, 9 px from the strip's north line (y 4473); at the MA copies and in chip 1 the two lines are not separated. At the master the strip under the foot's column is diffusion with no poly over it (x 14160, y 4480-4488: chip 2 blue 92-97, chip 1 green 111-116): no second device | 94/20 | as drawn |
+
+At the master, from single profiles and views (the commands are `tools/px.py` rows and columns; images in
+`cache/scratch/ral/`):
+
+- **Inverter 2's pull-down is one diffusion and the whole Z is gate.** The source strip west of the west leg
+  (x 14229-14247) is diffusion: tan under the line's metal at y 4342-4362 (`px.py col 14238 4314 4404 2 all`:
+  200-203/160-186/135-145, against pink for field there), plain with blue 80-93 in chip 2's metal shot, and it
+  joins the VSS box below the Z's corner inside one outline (rounded corner at (14230,4388), `z_inv2.png`, 4.8x,
+  four shots). South of the middle leg the 12 px between the poly's edge and the rail lie in the gap between two
+  metals; the clean shot's bar there reads like the two certain diffusion strips in the same gap (Tf's drain,
+  x 14178-14186, and the drain strip x 14346-14356: red minus green 56-80) and unlike field in it (x 14200-14222:
+  16-32) (`textmap.py 14160 4362 14372 4402 2`), and from y 4388 on, under the rail's margin, it is tan with no
+  edge line down to the contact. All three legs are channel-bright under metal in the clean shot (239-245 /
+  168-175 / 124-128 at (14258,4350), (14295,4362), (14333,4410)); the east leg's foot ends at y 4455 over field.
+- **The pass transistor**: the diffusion under the gate runs from y 4434 to y 4502 (`px.py col 14046 4386 4540 3
+  all`: channel-bright 220-244 at y 4437-4446 under the rail's margin, edges at 4431-4434 and 4500-4503); the
+  poly's top end (y 4422-4428) is on field (211/158/114, not channel-bright) and stops short of node a's wire
+  y 4395-4410, which is tan with no poly over it.
+- **The hold device**: three poly bands in both metal shots (`px.py col 14245 4436 4518 2 all`, the same at
+  x 14275): y 4453-4470 over field, 4478-4491 over the strip, 4498-4505 beyond it. The moat between Tf's box and
+  the strip is field (chip 2's stripped shot red minus green 0 at y 4460-4466, 30 on the strip; x 14120).
+- **Contacts** (R34 for the RA copies, which are plain translations): `tools/rdp1_rings.py ral_cell ral` and views
+  of both metal shots (`c_vss.png`, `c_vcc.png`, `ov_s0_m1.png`). Inverter 2's two rail contacts were drawn 8-9 px
+  off their rings and three more 4-6 px; now within about 2 px in chip 1 at the four copies (chip 2's ring test
+  wanders under the rails): inverter 2's VSS contact (14276,4415) (was (14282,4422)), its VCC contact
+  (14325,4244), an oval 34 x 20 (was (14330,4252), 28 x 26), inverter 1's VCC contact (13983,4244) (was
+  (13980,4240)), the hold gate pad's (14219,4423) (was (14223,4422)), Tf's (14121,4427) (was (14118,4423)).
+
+Connections before and after these changes (`ae5c3678` is the branch's start, main as it was):
+
+```
+tools/t.sh ral sameconn.py ae5c3678              connections identical
+.venv/bin/python tools/sameconn.py ae5c3678      connections identical   (2564 nets, 5418 transistors, 0 errors, 0 warnings)
+```
+
+For the MA copies the same tools show the placements a few pixels off (Not done 1): sizes are differences of
+edges and do not depend on it.
 
 ### The hold device's two joins (2026-11-17 14:14; were `?P` and `?B`)
 
@@ -184,10 +274,12 @@ kept apart, did ("Inverter 1: how it was read" above).
 
 ### Ports
 
+The same ports, one per line, are in `ports.d/ral.txt` (since run 2, 2026-12-23).
+
 | Name | Layer | Where (s0; +434, +868, +1431, +1865 for s1-s4) | Direction | What |
 |---|---|---|---|---|
-| `vcc` | metal | top rail y 4220-4268 (drawn from x 13960: its west end in s0 is at x 13955) | supply | by device orientation, not followed to a labelled rail |
-| `vss` | metal | middle rail y 4397-4446 | supply | same |
+| `vcc` | metal | top rail y 4220-4268 (drawn from x 13960: its west end in s0 is at x 13955) | supply | followed by `bustop` (2026-12-18): fed at x 15164-15216 from the sync row's VCC rail, east into the wide VCC metal |
+| `vss` | metal | middle rail y 4397-4446 | supply | followed by `bustop` (2026-12-18): by `r9c`'s rail into `dpad`'s VSS band |
 | `rst_cnt` | metal | y 4346-4362, x 13895-16258 | in | the reset's copy for the counters and the RA latches (`eof` run 81; it is also the gate line of the counters' reset transistors, `_m` to vss): drawn back to `wl`'s band H4 (glossary); the two names this line had before are in the glossary's former names |
 | `ral_stb` | metal | y 4540-4556, x 13990-15910 (ends on s4's pad) | in | the sixth line of rab's bundle; drawn back 9,000 px to x 8350, where it is `tc1`'s nested metal ns4 (renamed; the old name is in the glossary's former names) |
 | `rax_o0` | poly | (14000,4500), from rab | in | s0's input, onto the strip by a buried contact (the same heavy-outlined square in all five copies and both stripped shots, 4x mosaics `bin.png`, `bin2.png`) |
@@ -269,22 +361,6 @@ previous cell: only the cell's own devices changed, nets fell by exactly 19.
 
 Round 3: no findings.
 
-## Not done (next)
-
-1. `rst_cnt`'s driver (AMB-017, reading A), and whether a line that sets the RA outputs
-   can be the counters' transfer gate line (above).
-2. The hold device's size (drawn 16/90; the block's foot is at about y 4508, not 4500,
-   which changes nothing electrically) was not re-read.
-3. **The fourteen MA copies have a common line too**: a thin vertical metal at x about
-   2700 runs through the column past the copies' pads (seen from y 10250 to 11350 in both
-   metal shots, with tabs to the pads of m4 and m5, `cache/scratch/ralinv/frc.png`; it is
-   the image of this band's line y 4354, and the MA median shows it right across the
-   cell). `mal` names each pad `mal_frc_m#` as a port of its own; the line is not drawn
-   and its ends are not looked at. If it joins `rst_cnt`, one line sets all nineteen
-   address outputs.
-4. `ral_stb`'s source.
-5. The twentieth copy, at (8449,5562), is not placed (`notes/blocks/mal.md`).
-
 ## History: earlier passes (superseded by the Status above where they differ)
 
 ## First survey
@@ -344,7 +420,7 @@ latch of the register rows (`cdp2_lat`), so the working guess is: **each RA and 
 output is latched, transparent on the line y 4548 (RA) or `ck_out`'s trunk (MA)**, and
 can be forced by the line y 4350. A guess until the cell is traced.
 
-## Not done
+## Left after the first survey (2026-11-16; superseded)
 
 The cell itself, device by device (start from the chip-2 stripped shot: most of the cell
 has no metal over it); the two rails and the lines y 4350 and y 4548 to their sources;
