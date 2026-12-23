@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-23T07:17:31+00:00",
+ "generated": "2026-12-23T08:21:11+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 34850,
+ "responses": 35054,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-23T07:16:55.976000+00:00",
- "total_cost": 4925.66,
- "review_cost": 1820.11,
+ "last": "2026-12-23T08:20:39.932000+00:00",
+ "total_cost": 4952.85,
+ "review_cost": 1830.73,
  "tokens": {
-  "input": 70680,
-  "output": 44308558,
-  "cache_write_5m": 60670358,
-  "cache_write_1h": 77275089,
-  "cache_read": 7047252205
+  "input": 71088,
+  "output": 44527303,
+  "cache_write_5m": 60992754,
+  "cache_write_1h": 77676257,
+  "cache_read": 7091201181
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 4742.97,
-   "responses": 32883
+   "cost": 4770.16,
+   "responses": 33087
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 862.6,
+   "cost": 866.56,
    "review_cost": 14.17,
-   "responses": 7012,
+   "responses": 7035,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 5046,
+    "claude-fable-5-2": 5069,
     "<synthetic>": 4,
     "claude-opus-5-6": 157
    }
@@ -257,6 +257,14 @@
     "claude-fable-5-2": 233
    }
   },
+  "wl": {
+   "cost": 24.84,
+   "review_cost": 10.77,
+   "responses": 217,
+   "models": {
+    "claude-fable-5-2": 217
+   }
+  },
   "rax": {
    "cost": 23.46,
    "review_cost": 9.84,
@@ -369,14 +377,6 @@
     "claude-fable-5-2": 40
    }
   },
-  "wl": {
-   "cost": 1.62,
-   "review_cost": 0.16,
-   "responses": 36,
-   "models": {
-    "claude-fable-5-2": 36
-   }
-  },
   "tc2": {
    "cost": 0.23,
    "review_cost": 0.16,
@@ -430,6 +430,6 @@
   "2026-12-20": 15.96,
   "2026-12-21": 31.0,
   "2026-12-22": 571.5,
-  "2026-12-23": 157.02
+  "2026-12-23": 184.2
  }
 }
