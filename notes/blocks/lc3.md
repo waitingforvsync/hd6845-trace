@@ -2,7 +2,7 @@
 
 ## Status
 
-True after run 4 (2026-12-23 10:20 +0000, Tom Seddon's runner, on Claude Fable 5.2). **The strip is traced and has no
+True after run 4 (2026-12-23 10:45 +0000, Tom Seddon's runner, on Claude Fable 5.2). **The strip is traced and has no
 `?` item**: the gate pair (two inverters: `lc1_w7170` = NOT `rst_c`, `lc2_w9079` = NOT `r10_b5_q`), two stages of the
 five-stage ripple counter (E4, a turned copy of `lc2_ff`; B0, the same four gates folded over both columns and drawn
 by hand; stage W3 between them is `eof`'s), and the wiring east of them (track field, corner bundle, crossing field,
@@ -784,8 +784,8 @@ Round 6: no findings that change a connection.
 
 ### Run 4's batch (R16: the gate pair, stages E4, B0 west, B0 east, and `eof`'s W3, re-read in the open)
 
-Round 7 (run 4, Fable; full review of the batch, one reviewer; 2026-12-23 10:25 to 10:47 +0000; commit before the round and
-reviewed 81bb08e5; images in `cache/scratch/lc3/review-7/`, 45 used). Told to suspect: in the pair, the two redrawn
+Round 7 (run 4, Fable; full review of the batch, one reviewer; 2026-12-23, started 10:20 +0000, its images 10:21 to 10:38; commit before the round and
+reviewed 81bb08e5; images in `cache/scratch/lc3/review-7/`, 38 files). Told to suspect: in the pair, the two redrawn
 shapes (the tie box's frame below the plate, field east of it; field at (5641-5660, 9414-9430) and the band still
 reaching box and column at both placements) and whether the column stops at the rail's edges (trap 28); at E4, any
 place where the copy's 5-6 px offset makes a drawn overlap or gap false, and any difference from the cell; at B0, the
