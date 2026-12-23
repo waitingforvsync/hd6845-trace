@@ -116,6 +116,13 @@ tools/t.sh BLOCK netlist.py
     `vss` (and all `vcc`) by label, so a rail drawn on the wrong supply, or never followed, gives no warning.
   - `tools/busl_mdrawn.py h|v ...`: every metal along a cut that no file draws; `tools/busl_cland.py PREFIX`: what each contact of a
     file lands on (R72); `tools/padring_pad.py`: a pad square's four edges in one call.
+  For gates, loads and diffusions in the open (R16; 2026-12-23):
+  - `tools/wl_open.py X0 Y0 X1 Y1`: open poly and diffusion of the two chip-2 shots against the drawn geometry; `tools/wl_edges.py row|col`:
+    the dark lines along a cut, shot by shot, and the colour between them. The first proposes, the second decides: in the left-centre
+    logic its groups "D-on-field" lie on real diffusions (red over green by only 11-16 there), and strips under about 20 px read as field.
+  - `tools/amr_r16.py --gaps X0 Y0 X1 Y1`: undrawn poly within 9 px of a metal, where `wl_open.py` does not look (blocks crossed by thin
+    metals 26-35 px apart). `tools/mra_r16.py`: every drawn channel of a repeated row cut along and across its gate, at each copy; its
+    window and row offsets are constants at its top. `tools/ral_sizes.py`: a cell's edge lines at every `@inst` copy.
   The per-block tools these came from stay, because notes cite them: `tc1_px.py`,
   `larr_px.py` (profiles), `tc1_hex.py` (text maps), `tc1_green.py` (open diffusion). Still
   per-block, useful anywhere: `tc1_edge.py` (the runs along a cut where a colour test
@@ -403,7 +410,10 @@ Traps, all of them real:
 18. **The text tools are right under metal and wrong in the open.** `tools/classmap.py` and
    `tools/railprof.py` call open poly "dark" and open field "diffusion", and do not tell a
    channel from poly over field there. In an open gap, decide in the chip-2 shots, where
-   poly is orange. Found 2026-11-17 in `amr` (re-read item R16).
+   poly is orange. Found 2026-11-17 in `amr` (re-read item R16). `tools/wl_open.py` and
+   `tools/wl_edges.py` do this (section 2). R16 at eight blocks (2026-12-22/23) found no connection
+   wrong and resized about thirty shapes: pull-downs drawn only to the rail's width that run 20-33 px further
+   in the open, and load plates cut off, or run on, at a metal's margin.
    **Along a rail, `railprof.py` calls field "diffusion" too** (`eof` runs 32 and 35, 2026-11-21): it called
    y 15633-15646 under the rail x 7295-7340 diffusion where the clean shot is greenish (127-130/130-159/87-105,
    against the tan of diffusion, about 185/168/125) and the box's real edge is a dark line in both metal
@@ -490,6 +500,11 @@ Traps, all of them real:
    buried-contact box that the unit 300 px south has there and built a tie and an equation on it; its
    interior is ordinary poly (orange in both metal shots), the lower one's plain (review round 67; nothing
    had been drawn). Found 2026-11-21.
+   In chip 2's stripped shot at 1 px (`tools/r9c_map.py`) a buried-contact box in the open has a black core
+   line round its centre on the sides the poly does not come from and none on the side it comes from, and
+   between the core line and the entering diffusion a neutral, half-bright strip about 6 px wide, closed at
+   both ends: such a strip is not by itself ground between two features (`r9c` run 2, 2026-12-23; control
+   `dbus`'s tie box (17555-17585, 5384-5409)).
    And **a tie box's sides say nothing by their weight about where a diffusion enters** (`tl4` runs 13-17,
    2026-11-29; R61). In the open a tie or node box shows a ring (a line as heavy as an outline, a sliver of
    4-6 px, a second line; 10-13 px in all) on its entry side and on its field-facing sides alike, and the

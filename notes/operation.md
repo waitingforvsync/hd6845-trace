@@ -10,7 +10,7 @@ Every statement carries one of three marks.
 
 | Mark | Meaning |
 |---|---|
-| **Firm** | The extracted netlist says it, and still says it when every item marked uncertain (`?`) is deleted from the trace: the gate, and the wire that brings each of its inputs from that input's driver. `tools/unsure.py --equations NAME` prints this for any equation: 1,423 of the 1,648 extracted equations are firm (counted this way since 2026-12-23; the wires were not looked at before, and the count was 1,481). |
+| **Firm** | The extracted netlist says it, and still says it when every item marked uncertain (`?`) is deleted from the trace: the gate, and the wire that brings each of its inputs from that input's driver. `tools/unsure.py --equations NAME` prints this for any equation: 1,442 of the 1,648 extracted equations are firm (2026-12-23, after `r9c` run 2; counted this way since that day: the wires were not looked at before). |
 | **Marked** | Extracted, but it depends on at least one uncertain item or on a join that is believed and not drawn. The assumption is named. |
 | **Open** | Not traced. Nothing is claimed. |
 

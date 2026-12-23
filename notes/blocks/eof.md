@@ -12267,7 +12267,7 @@ driver lies; the other three lead to the loads.
 | `rc_l3` | poly | (7550, 14341-14360) | in | piece `rcl3` (run 75): `busl`'s row y 14350 (its port (7550,14339-14361)); the driver is `tl5`'s strong inverter |
 | `rc_l3` | metal | (11640, 12999-13014) | out | piece `rcl3` (run 75): onto `mra`'s metal `M 11640,13005 x11780` (its label, the name the net now has): line L3 of the row counter |
 | `rc_l3` | metal | (10390-10404, 14906) | out | piece `rcl3` (run 75): onto `bc2`'s pad metal at (10395,14912) (the wire `bc2` called w14912): the data of `bc2`'s latch unit a |
-| `wl_h0` | poly | (12355-12360, 6943-6964) | in | piece `hswl3` (run 76): onto `wl`'s row `P 12042,6943:12360,6962` (band H0; `wl` has no ports file; its notes give the end as (12360,6952)); the driver lies beyond `wl`'s other end (11353,6930) |
+| `wl_h0` | poly | (12355-12360, 6943-6964) | in | piece `hswl3` (run 76): onto `wl`'s row `P 12042,6943:12360,6962` (band H0; `ports.d/wl.txt` lists it since 2026-12-23, 4 px apart, same name); the driver lies beyond `wl`'s other end (11353,6930) |
 | `hsw_l3` | metal | (12580-12594, 7400) | out | piece `hswl3` (run 76): onto `mra`'s line L3 of rows r0-r3 (`M 12587,7130 y9196`), at the foot of the step where the real metal reaches `mra`'s x |
 | `vss` | metal | (12696-12744, 6820) and (12696-12744, 7140) | - | piece `hswl3` (run 76): the mid-right array's VSS rail over the unit; runs on north, and south onto `mra`'s rail (drawn from y 7265) |
 | `vcc` | metal | (12930-12982, 6830) and (12930-12982, 7135) | - | piece `hswl3` (run 76): the VCC metal over the two loads' contacts; runs on north, and south as `mra`'s rail (drawn from y 7130) |

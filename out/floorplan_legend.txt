@@ -193,7 +193,7 @@
 128	route	R9 compare lines into the comparator	10840,3985:11720,4195	five polys under the supply metal and the strobe lines
 129	route	tl4_w5068 east through the top-right logic's row	11135,3815:14970,3850	a poly row under the wide band x 11290-11608, a pad (11652,3833), then a thin metal over tr1's inverters A, B, C and over four copies of an undrawn cell (x 12318-14250, pitch 477) without a contact, to an end pad (14950,3831)
 -	route	R9 compare lines, long run	11630,3985:15140,4195	five metals along y 4005-4179
--	logic	RA output stage (5 cells)	13990,4210:16330,4570	a static latch per bit (cell ral, firm in all 19 copies): rax_o0-4 in through a pass transistor on the strobe ral_stb (y 4548), out to the RA drivers; forced high by the force line rst_cnt (y 4350, AMB-017: its driver is open)
+-	logic	RA output stage (5 cells)	13990,4210:16330,4570	a static latch per bit (cell ral, firm in all 19 copies): rax_o0-4 in through a pass transistor on the strobe ral_stb (y 4548), out to the RA drivers; forced high while rst_cnt (y 4353), the reset buffered, is high
 130	power	VCC feed of the RA latch band	14915,3914:15216,4232	the sync row's VCC rail on east and a feed south into the RA latches' top rail
 131	route	R9 compare lines under the RA driver lines	14930,3895:15450,4110	five polys
 132	route	RA2 driver input, end	15235,3855:15440,4200	poly under RA0/RA1's metals, south along x 15255 towards the ral band
@@ -242,7 +242,7 @@
 -	route	row address lines, east	11720,4310:13860,4520	five metals along the top of the right-hand arrays to a nested corner
 -	route	amr lines north	11880,4630:12800,5600	six polys under the supply metal from the slices' top contacts (y 5585) to pads on the bus: data bits in, compared bits in
 180	route	c4l3, south	12765,4720:12800,5560	poly x 12782 to the logic block above the counters (amr), pad about (12786,5570)
--	route	row address lines, ends	13620,4480:15450,4740	y 4505-4722: each ends on a pad into the logic above, or goes on east
+-	route	row address lines, ends	13620,4480:15450,4740	y 4505-4722: each line to the input of one of the five RA latch cells above (ral)
 -	pad	RA4 bond pad	18509,4461:19028,4980	pin 34; a neck south to its driver
 159	logic	step term rcs_e4: R9 match, direct or latched	2540,4778:2835,5000	rcs_e4 = NOR(tl1_w4678, tl3_e3550): wide two-input NOR under and west of rail R1, output by the metal x 2500 into the step logic's e4 pad (2497,5238)
 181	logic	inverter: latch C's data (tl3_e4635)	3826,5180:4250,5300	tl3_e4635 = NOT tl3_w5025 (latch B's inverted output): latch C's data, by a track in tl4's strip
@@ -589,7 +589,7 @@
 -	logic	cursor match: NAND of the R14 and R15 comparators	7810,9150:8360,9500	cur_eq_n = NAND(bus_eq_r15, g_eq_r14): low when the eight bus lines equal R15 and line g equals R14 (firm); believed the cursor match, active low. Its output goes up at x 7880 into the latch beside row A
 431	route	cur_eq_q_n, the latched cursor match	7815,8800:7860,8880	from the latch by a thin metal south to a pad on the row y 8863 of the left bus field
 -	array	R12 register (6 bit)	8380,9195:10770,9550	written by wr_r12 (regs: marked, one uncertain metal), read through row E; static register cell per column c2..c7: written from the column bit line when the write line is high, held through a grounded-gate device; one buffered output west, one onto bus N. R12 by its write strobe (marked: the write line meets wr_r12 through one uncertain metal, AMB-040)
--	route	bus channel, west end	11040,9160:11670,9420	ck_a, the R2 match and bus line B turn north here and cross the block to poly lines into the bus field
+-	route	bus channel, west end	11040,9160:11670,9420	r7_b0_q (R7's bit 0), the R2 match and r4_b0_q (R4's bit 0) turn north here and cross the block to poly lines into the bus field
 -	route	write strobes of R12-R15	11230,8800:15360,17450	wr_r12 to cdp3 row C, wr_r13 to cdp3 row H, wr_r14 to the line into cdp3 row A, wr_r15 to cdp4's 8-bit latch row; nested inside the strobes of R8-R11
 -	route	bus lines A, B, F in the channel	13040,9160:13425,9760	A and B come from the routing channel between counter rows r3 and r4 and leave east; F is the R2 match line going west across the array
 -	array	R4 register (7 bit)	13360,8807:16160,9077	vertical total; latches loaded by wr_r4 (strobe comes up bundle track L1); feeds the comparator above

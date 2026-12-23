@@ -334,7 +334,7 @@ and `rcs_cond_inv` is not a latch node: it is driven by an inverter of `rcs_cond
 `trace/tla.txt` fixed (d64bc8c: the `?B` removed, the pad's poly ended at y 4504, the column begun
 at y 4514).
 
-## AMB-010: is the strip S1 of the row address selector tied to the metal that crosses it at (7207,4955)? (2026-11-16)
+## AMB-010: is the strip S1 of the row address selector tied to the metal that crosses it at (7207,4955)? (2026-11-16)  (resolved 2026-12-23, `ras` run 2: no contact)
 
 `notes/blocks/ras.md`. The metal of `ras_o0_alt2` comes down x 7207 over the left end of
 the poly strip S1 (gate `ras_o0_sel2`, y 4945-4970) and ends 45 px further on the contact
@@ -352,7 +352,12 @@ of S1 would be one net and the device a diode from `ras_o0_alt2` to `ras_o0`. Se
 tracing `ras_o0_sel2` north and `ras_o0_alt2` north-west: if they turn out to be one net
 anyway, the question is moot.
 
-**Settle by: trace.** Follow `ras_o0_sel2` north and `ras_o0_alt2` north-west; if they are one net the question is moot. Re-read item R83.
+**Resolved 2026-12-23** (`ras` run 2, Tom Seddon, merged a55e2176; review round 1; R83): **no contact**, the adopted reading stands. Both
+chip-1 stripped shots show solid poly at (7198-7222, 4950-4964) (clean 224-245/160-175/113-125; fringed 208-228/144-178/57-108), where the
+contact of a thin metal on poly 220 px east, (7425,5090), has a green hole in each, as have all 33 contacts on poly of the file. The "dark
+pit" is a dark red speck of about 6 x 10 px in chip 2's stripped shot, darker and redder than that contact's hole there; the metal keeps
+its width over the strip and has no ring. The reviewer looked at the place in five shots and found none (`notes/blocks/ras.md`, "Run 2",
+piece 5).
 
 ## AMB-011: the units east of the row address selector are taken to be inverters (2026-11-16)  (resolved 2026-12-22, `rax` run 2: they are)
 
@@ -369,7 +374,7 @@ half and the thin metal's two end pads.
 one piece from x 7888 across the gap and under the rail to x 8016, and reaches the load in `tc2_rxl`; the thin metal x 7902 has no
 contact on the box; the buried contact at the pad's poly is firm. `rax_o#` = NOT `ras_o#`, no uncertain item.
 
-## AMB-012: the units that make R9's compare value are taken to be inverters under a VSS rail (2026-11-16)  (resolved 2026-11-17 but for the `?B` ties)
+## AMB-012: the units that make R9's compare value are taken to be inverters under a VSS rail (2026-11-16)  (resolved 2026-11-17; the ties 2026-12-23, `r9c` run 2)
 
 `notes/blocks/r9c.md`, "Assumptions". Drawn: one pull-down per unit from the output to
 the rail x 17440-17495, gate = an RA pad driver's input line. Not established: that the
@@ -386,6 +391,11 @@ So the units are inverters and the rail the pull-downs sit under is ground: `ra#
 `ra#_drv_in`. Left: `r9c`'s own `?B` at each unit's west end (the tie from the output band to the
 poly that carries the output away): unit 1's (17380-17410 x 5440-5470) looks like a buried contact
 at 5x in three shots, not measured; the other four not looked at.
+
+**Resolved in full 2026-12-23** (`r9c` run 2, Tom Seddon, merged 5d04d7ac; review round 1 at 49f8a80f, no finding that changes a connection;
+R96): all five ties are read and drawn firm (`notes/blocks/r9c.md`, "Run 2", piece OB), and `ra0_cmp`-`ra4_cmp` are firm. Two things the
+photos do not show: the poly's body inside the 13 px west band of bits 1-4's boxes, and what the 6 px neutral strip between each box's
+core line and its arm is in chip 2's stripped shot (taken for the box's floor).
 
 ## AMB-013: does R9's match line end on the step logic's input `ra_eq_r9`? (2026-11-16)  (resolved 2026-11-17)
 

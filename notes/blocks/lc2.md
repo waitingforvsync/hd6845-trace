@@ -2438,3 +2438,8 @@ panels) are downscaled and wasted.
 - "Run 12", the cell's five items read "at all four placements": `lc3`'s stage B0 is a fifth, drawn by hand, read with the same result (`lc3` run 3).
 - Geometry of the cell `lc2_ff` (not edited): K3's tie box `B 4863,8801:4898,8836` and the diffusion under it are drawn 9 px past their frame on the plate's side.
   The `vss` box `D 4588,8354:4756,8424` has its outline at y ~8343-8430 and runs on west to x 4440 (drawn by `ur` run 5).
+
+## Corrections (coordinator, from the handoffs of 2026-12-23)
+
+- Geometry, not changed (`lc3` run 4): the cell `lc2_ff` draws node T's box `B 4694,8920:4724,8954` about 12 px inside its ring's outer line on the
+  west (the ring spans x 4682-4722 at the master). Corrected at stage B0's hand-drawn copy in `trace/lc3.txt` only.

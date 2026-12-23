@@ -541,3 +541,10 @@ right (one turns up at x 14390-14420).
 
 - "Supply rails, one piece per cell": since 2026-12-22 the rail pieces are not in the cell (`mal` run 3). They stand after the instances in `trace/ral.txt`, one pair per
   RA copy, geometry unchanged; `mal` draws its own two rails. As part of the cell, copy m13's VCC piece ran 60 px past the rail's end (R93).
+
+## Corrections (coordinator, from the handoffs of 2026-12-23)
+
+- Geometry, not changed (`rab` run 2): `ra0_drv_in`'s poly column under `rab`'s four east legs is drawn x 14331-14349; its edge lines under the
+  metals lie at x 14336 and x 14360 (`tools/rab_run.py h 4636 13750 14850 --min 5`). The same in `trace/r9c.txt`.
+- The end polys of bits 0 and 1 enter the input boxes (13988-14016, 4480-4510) and (14422-14450, 4480-4510): "consistent with entry, no more" for
+  `rab`'s reviewer (one dark band, trap 46). The five boxes are on the list of R81.
