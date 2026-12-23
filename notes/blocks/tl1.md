@@ -1989,3 +1989,9 @@ Round 10: no findings that change a connection.
   `tl5`'s mirrored copies the lower unit's first series gate poly is drawn to x 5063 where it ends at x about 5071
   (8 px of poly over field, nothing near it), and the upper stack's west edge is drawn at x 5093 where the line is
   at x 5096-5100 between the gates and at x 5085-5088 on the third pull-down's rows.
+
+## Corrections (coordinator, from the handoffs of 2026-12-23, evening)
+
+- Slivers of 4-17 px that `tools/wl_open.py` lists in this file ("drawn diffusion on field" or "drawn poly on ground"; the
+  kinds `tla` run 16 found harmless on its own shapes), seen and not read: (2719-2736, 4775-4789), (2722-2725, 4853-4907),
+  (2557-2590, 4870-4874).

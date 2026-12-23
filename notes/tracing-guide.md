@@ -435,7 +435,8 @@ Traps, all of them real:
    protected strip show one). Found 2026-11-19 (`eof` run 15; R17).
    Nor does the centre-line test help there: `tools/tl5_tracks.py v` tests a strip 7 px wide on the
    centre line and lost `eof`'s thin metal x 4597-4613 for 116 px where it lies half on a poly column,
-   and another for 47 px. Test the whole width first (`tools/tl3_thin.py X0 X1 ... --thr 150`), or the
+   and another for 47 px. It did the same on a line drawn 7 px off its body (125 px "no metal in both" on all
+   eight c lines of `rdp3`'s row RC, 2026-12-23). Test the whole width first (`tools/tl3_thin.py X0 X1 ... --thr 150`), or the
    clean shot's protected colours across the track (`tools/px.py row Y X0 X1 3 acid1b` at three heights:
    tan and cream where the metal was, open ground beside it); the centre-line test then says where to
    look. Found 2026-11-21 (`eof` runs 39, 41).

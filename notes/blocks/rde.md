@@ -6,8 +6,8 @@ Wiring only (`trace/rde.txt`), no transistors. Drawn: the five slice bit lines o
 (`db_b4`..`db_b0`, data bits 4..0) from `cdp1`'s drawn ends (y 5150) through
 rows D and E to `cdp2`'s bus lines (`db_b4`..`db_b0`, y 5700); data bit 6
 from (8075,5040) to `db_b6`; data bit 5 from `db_b5`'s tap (8727,5150) to
-`db_b5`. **One 54 px stretch of each of the five lines (y 5542-5596) is drawn
-`?M`: an assumption, see below.** Rows D and E themselves are still not traced.
+`db_b5`. The five lines are one metal each through y 5542-5596 (AMB-019, resolved 2026-12-23; until then `?M` here: see
+the Corrections at the end). Rows D and E are traced in `cdp1` (R11's comparator).
 
 Slices: `cdp1` c1..c5 = `cdp2` s3..s7, x = 8856 + 390 k (k = 0..4), data bits 4, 3, 2, 1, 0.
 
@@ -162,3 +162,10 @@ poly under the line, no pad (`tap.png`).
   (`tools/follow.py` from (9335,5110) south stops at (9331,5516), unchecked).
 - Where the s1 and s2 lines go below row C (x 8075, 8465 at y 7821), and the five bus
   lines below `cdp2` (they are `cdp3`'s bit lines by position: not joined here).
+
+## Corrections (coordinator, from the handoffs of 2026-12-23, evening)
+
+- **The stretch y 5542-5596 is not a neck** (`cdp1` run 3): the metal's edge lines stand at the line's full width (x - 10 and
+  x + 12 of x 8857 + 390 k) in both chips, and the bar at y 5556-5566 is the tie box of `ne`'s load beneath it, no gate.
+  AMB-019 is resolved as reading 1, with the limit written there; the five `?M` are out of `trace/rde.txt`, and `trace/cdp1.txt`
+  draws the stretch. The readings and the review's "about 80%" above are the state of 2026-11-17.

@@ -16,8 +16,8 @@ thirteen supply rails, the bit lines and the other vertical metals were read at 
 ("Run 3"). Each is one metal where it is drawn as one, with one exception: **the cell's metal m6 is not joined to
 row C's q pad** (five aliases removed; m6 floats in row C as in row A). The slice-1 VCC rail had 70 px in no file
 (drawn). **The bit lines of data bits 0-4 are dark for 53 px over the tie of `ne`'s load in rows D/E (y 5540-5596,
-AMB-019)**: this file draws them plain since 2026-12-17, `trace/rde.txt` draws the same stretch `?M`, and without
-this file's pieces `db_b0`-`db_b4` of `cdp2`-`cdp4` hang on the data bus by those five `?M` alone ("Run 3", piece
+AMB-019)**: this file draws them plain since 2026-12-17, `trace/rde.txt` drew the same stretch `?M` until the entry was
+resolved (2026-12-23), and without this file's pieces `db_b0`-`db_b4` of `cdp2`-`cdp4` hung on the data bus by those five `?M` alone ("Run 3", piece
 `bl`). Other blocks' drawings inside the region: `shm` (slice 0, y 3770-4280), `eof` (slice 0, y 4700-4880),
 `cdp2`, `rde` and `wrs` (the wires through rows D and E and down the east edge).
 
@@ -381,7 +381,7 @@ have to be followed east.
   channels where they pass under each rail (fourteen in the big channel y 4544-5110, five in channel B/C, the two
   under row A's foot, `ra_eq_r9`'s poly y 4459, `db_b6`'s y 4132/4372): that is re-read item R74's test (a row may
   step one track under a rail), which names this block; `tools/cdp1_under.py` lists the rows under each rail.
-- **AMB-019 / R85** (`rde`'s item, inside this region): the five bit lines over the tie of `ne`'s load, y 5540-5596.
+- **AMB-019 / R85: resolved 2026-12-23** on this run's evidence (`rde`'s `?M` removed): the five bit lines over the tie of `ne`'s load, y 5540-5596.
   What run 3 measured is in "Run 3", piece `bl`; `cdp2` draws the same cell's copies (y 7318-7374) plain as well.
 - **Floating metals**: m3 and m6 of the register cell in all eleven copies (Ambiguities 1), and the three pieces
   on track b of slices s3-s5 in rows D and E (`cdp1_s3_mfloat`..`cdp1_s5_mfloat`). None would change the logic.

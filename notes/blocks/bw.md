@@ -221,3 +221,10 @@ neighbour's file: `tla`'s box `B 3042,5012:3071,5049` reads about y 5008-5042 (g
 the handoff).
 
 Round 1 (at 596972d4): no findings.
+
+## Corrections (coordinator, from the handoffs of 2026-12-23, evening)
+
+- Geometry only, not changed (`tla` run 15, review round 19): `P 3290,5239 x3324 y5018 x3050 w=18`, the poly of `rc_stepreq_n`
+  leaving the step gate's output box east, is drawn y 5009-5027 at the box; its edge lines are at y 5011 and y 5035 at
+  x 3078-3088, so it is about 24 px wide there, centred on y 5023.
+- `tla`'s output box named in "Run 2" is corrected there: `B 3042,5010:3071,5040`.

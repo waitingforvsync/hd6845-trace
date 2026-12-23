@@ -3890,3 +3890,9 @@ Round 25: no findings that change a connection.
 - Run 11, the "steps" of `c4l_l3` (y 6674-6698), `rst_c` (y ~6602) and `sl_l3` (y ~6665-6700) are right as measured; each is the counter cell's own
   step, which every row has (`ur` run 3; R44 done for `ur`).
 - Line 3829: `r3_hi_zero`'s driver is traced, NOR(`r3_b4_q`..`r3_b7_q`), firm (`amr` run 2).
+
+## Corrections (coordinator, from the handoffs of 2026-12-23, evening)
+
+- Slivers of 4-17 px that `tools/wl_open.py` lists in this file ("drawn diffusion on field" or "drawn poly on ground"; the
+  kinds `tla` run 16 found harmless on its own shapes), seen and not read: (4068-4074, 3525-3573), (3902-3906, 3537-3555),
+  (3940-3947, 3491-3500), (3927-3934, 3842-3858).

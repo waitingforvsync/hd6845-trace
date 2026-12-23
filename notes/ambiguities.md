@@ -626,7 +626,7 @@ transparent while the strobe is high, forced high (and set, through the hold dev
 force line. FIRM for all 19 copies. Sizes corrected in the cell: inverter 2's pull-down 199/22
 (the whole Z poly is gate), its load 60/37, the pass transistor 68/25, Tf 94/20 (R14 done).
 
-## AMB-019: the data bit lines 0-4 through `cdp1`'s rows D/E, y 5542-5596 (2026-11-17)
+## AMB-019: the data bit lines 0-4 through `cdp1`'s rows D/E, y 5542-5596 (2026-11-17)  (resolved 2026-12-23 as reading 1, with a limit, `cdp1` run 3: one metal, no contact)
 
 `notes/blocks/rde.md`, "The five lines through rows D and E". On each of the five bit lines
 (x 8856 + 390 k, k = 0..4) the bright metal fades out at y 5540-5547 and comes back at
@@ -646,7 +646,18 @@ bus names are aliases, not renamed.
 
 Updated 2026-12-20 (the coordinator, from `tools/unsure.py`): the five `?M` stretches stand and have not been re-read, but no join of named nets rests on them any more (`tools/unsure.py --names '^db_b[0-4]$'`: none joined only through uncertain items): the data bus reaches R10's and R11's cells from the south (`cdp2`, `cdp3`, 2026-12-17). What reading 3 would still change is the five lines' stretch north of the bar.
 
-**Settle by: trace.** Row E's cell. No join of named nets rests on the five `?M` any more. Re-read item R85.
+**The line of 2026-12-20 was wrong**: `trace/cdp1.txt` had drawn the five lines a second time, as plain metal (y 5140-5720), since
+2026-12-17, over `rde`'s `?M`, and that is why the tools saw nothing. Without those pieces `db_b0`-`db_b4` are in two parts each: the data
+bus, and every bit line of `cdp2`, `cdp3` and `cdp4`. As drawn, R10-R15 are written in bits 0-4 through this stretch and nothing else.
+
+**Resolved 2026-12-23 as reading 1: one metal, no contact** (proposed by `cdp1` run 3's handoff; review round 3: "supported, with one
+limit"; `notes/blocks/cdp1.md`, "Run 3", piece `bl`). The metal's two edge lines run through the stretch at the line's full width (not a
+neck) on 81-86 of 91 rows in chip 2 and 70-82 in chip 1, at all five; the pair is on 0 of 57 rows in the clean shot and on 0 of 51 on a
+track without metal. The bar is no gate: it is the tie box of `ne`'s load, a feature beneath the metal that runs on west past it (row E's
+cell, traced 2026-12-17: against reading 3). No ring, pad or hole (against reading 2). The same picture at `cdp2`'s copies of the cell,
+y 7318-7374. **The limit**: on the bar's ten rows (y 5556-5566) the west two thirds of the line are black in both chips, so a break
+confined to those rows is not excluded by the photographs, and there is no copy of the cell without the line as a control. If a check
+of R10-R15's bits 0-4 fails, look here first. `trace/rde.txt`'s five `?M` are removed (`cdp1` draws the stretch). R85 done.
 
 ## AMB-020: is the inverter `tc1_o4280` on the `tc1_x1` line? (2026-11-17)
 

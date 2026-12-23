@@ -703,3 +703,9 @@ Round 3: no findings that change a connection.
 
 - `rsel13_buf`: `regs` draws its poly on x 15520 since its run 7 (2026-12-19); the two ports meet at 0 px.
 - The supply rail x 14586-14634 "runs on south": drawn to `inrow`'s VCC band (`busc` run 3). Line X is on y 16997 since `trunks` run 2.
+
+## Corrections (coordinator, from the handoffs of 2026-12-23, evening)
+
+- Geometry only, not looked at in this block's own copies (`sel` run 3): in `sel`'s copies of the same builds the ground
+  contacts were drawn 5 px east of their rings (x 15683 against 15678), and the strong load's strip begins at x 15786 where
+  this file draws x 15793.

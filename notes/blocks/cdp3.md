@@ -566,7 +566,7 @@ Nothing of this package's circuits is left. Around it:
 
 - `cur_eq_q_n`'s row under the wide rail, x 7550-7592 (`busl`'s `?P`, AMB-046): the readings above speak for one
   poly; the mark is `busl`'s to remove.
-- The bit lines of c3..c7 carry `db_b4`..`db_b0` by `cdp2`'s narrow necks (AMB-019).
+- The bit lines of c3..c7 carry `db_b4`..`db_b0` through `cdp1`'s rows D and E (AMB-019, resolved 2026-12-23).
 - The gate lines' east ends of rows E and F, seen at 0.85x only (no connection depends on them).
 
 ## Tools and method notes

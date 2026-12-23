@@ -21,28 +21,9 @@ M 9639,5592 y5710 w=16
 M 10029,5592 y5710 w=16
 M 10419,5592 y5710 w=16
 
-# The stretch y 5542-5596: the metal is never bright here in either metal shot. Read as
-# a NECK about 10 px wide, x (xc-8)..(xc+2), squeezed past the pad of the contact at
-# (xc+42,5562) on the next track, over a diffusion column (xc-18..xc, y 5512-5590) that a
-# thin dark bar crosses at y 5557-5567. Marked '?' because the evidence is indirect:
-#  - metal1 is dark over x (xc-8)..(xc+2) (44-59 against 82-99 on the open column beside
-#    it) where the clean shot is flat tan: something on the metal layer lies there, in
-#    all five slices (tools/rde_edge.py, and the table in the notes);
-#  - the line's left edge (dip at xc-10) is there above, in and below the stretch;
-#  - no contact marks on the column in the clean shot (the VSS contacts at (xc-63,5430)
-#    and (xc-63,5655) show theirs plainly), and no room for a contact pad: a line cannot
-#    end here, and the lower piece's top (y 5593-5600) is over bare field;
-#  - the bright strip x (xc+6)..(xc+10) beside it is the poly pad seen in the gap between
-#    the neck and the pad's metal (one edge line, not a metal gap, separates it from the
-#    pad's metal).
-# Views: sr1.png, sr8.png (5x, 8x medians of five slices, four shots), mo_all.png (five
-# slices singly, 5x, three shots). At y 5557-5567 the bar is black in every shot and the
-# neck cannot be seen across it.
-?M 8853,5542 y5596 w=10
-?M 9243,5542 y5596 w=10
-?M 9633,5542 y5596 w=10
-?M 10023,5542 y5596 w=10
-?M 10413,5542 y5596 w=10
+# The stretch y 5542-5596 is drawn by trace/cdp1.txt (M 8857,5140 y5720 w=16 and its four copies): one metal at
+#   full width over the tie box of ne's load, no contact (AMB-019, resolved 2026-12-23; notes/blocks/cdp1.md, "Run 3",
+#   piece bl). Until then this file drew it as a neck of 10 px, five ?M.
 
 N M 8854,5300 db_b4
 N M 9244,5300 db_b3

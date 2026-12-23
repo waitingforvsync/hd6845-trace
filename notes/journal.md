@@ -7117,3 +7117,28 @@ as described. Extraction 2564 nets, 5418 transistors, 0 errors, 0 warnings; no n
 95.5 %, 0.2 % untraced and in no Queue row, as before.
 
 For the next refresh: `ra4_drv_in_u` is `ra4_drv_in` on firm geometry now: rename it and drop the alias in `trace/rad.txt`.
+
+## 2026-12-23 21:33 UTC  Five handoffs applied: `tla`, `cdp1`, `sel`, `rdp3`; R60, R85, R99 done; AMB-019 closed
+
+Coordinator (Tom Seddon's session, Claude Opus 5.6). Handoffs of Tom Seddon's runner (Fable 5.2), all re-reads: `tla` runs 15 and 16 (R16;
+9b87242d, d411104a), `cdp1` run 3 (R6; c8f67144), `sel` run 3 (R11, R60; ecd64f5b), `rdp3` run 4 (R11, R99; 7d3b37b6).
+
+**One connection changed**, in `cdp1`: the register cell's floating metal m6 had been drawn into row C's q pad since 2026-11-15 and is apart
+from it (13 px of open poly between, in both chips, at all five copies). Five aliases gone, 2,564 to 2,569 nets, no equation changed but for
+the name. `tools/sameconn.py 9f9bc2f8` over all files reports 85 differences: every one is those five nets (with `r9_b#_m6` read as
+`r9_b#_q` nothing is left over).
+
+**AMB-019 closed as `cdp1`'s handoff proposed**: the bit lines of data bits 0-4 through rows D and E are one metal each, no contact, with a
+limit that stays written in the entry (ten rows where neither chip shows two thirds of the line). The register's line of 2026-12-20, that no
+join rested on the five `?M`, was wrong: `cdp1` had drawn the lines a second time as plain metal, so the tools could not see the mark. R10-R15
+get bits 0-4 through this stretch alone. `rde`'s five `?M` are removed (`cdp1` draws the stretch at its full width; `sameconn.py`: identical).
+
+**Re-read list.** Done: R60, R85, R99. Cut back: R6, R11, R12, R16, R22, R61, R73, R80. R16's Block column now names what is left, `ur` and
+`eof`, so that `tools/nextwork.py` can tell when a waiting handoff speaks of it. `sel`'s left gate column (sizes) went into R22, as
+the handoff allowed. The Queue row `tla` (continue) held its runs' whole history; that is in `notes/blocks/tla.md`, and the row is one line now.
+
+Also: corrections in the notes of `rde`, `cdp1`, `cdp3`, `bw`, `bd3`, `areg`, `tl1`, `tl3`; one line in the guide's trap on centre-line tests.
+Nothing in `floorplan.txt` to trim.
+
+**Checked here**: overlays at `r9_b4`'s pad and m6, `sel`'s R17 buffer, T2's south end (14673,12430), and the bit line x 8857 over the tie box, all as
+described. 1,454 of 1,648 equations are firm (1,442 before; `sel`'s loads), 47 INPUT?, 147 DEPENDS; 558 uncertain items (611). Extraction 2569 nets, 5418 transistors, 0 errors, 0 warnings; no name outside the glossary, no former name left; coverage as before, 0.2 % untraced and in no Queue row.

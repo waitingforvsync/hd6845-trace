@@ -910,7 +910,7 @@
 632	route	left bundle	14070,14850:14330,16720	rsel7 rsel6 rsel4 rsel0 rsel2 down to their gates; strobes of R1 R2 R0 R4 R6 back up and out to the west in poly
 -	logic	write strobes R0-R11	14330,14890:14890,16720	12 x (inverter + NOR): wr_rN = rselN AND NOT strobe. Left half top to bottom R1 R2 R0 R4 R6 R7, right half R10 R5 R3 R8 R9 R11
 -	route	middle bundle (16 tracks)	14895,14850:15580,16550	selects down to the gates, strobes of R10 R5 R3 R8 R9 R11 down; rsel12 rsel13 pass through; taps to the right-hand column
--	logic	select buffers R16 R17 R15 R14	15540,14850:15890,15895	two inverters each; the buffered selects go down tracks T11-T14 (?read enables)
+-	logic	select buffers R16 R17 R15 R14	15540,14850:15890,15900	two inverters each (a weak and a strong one; R16's are both strong); rselN_buf = rselN goes down tracks T11-T14 to the read selector of R14-R17
 -	route	strobe to the select gates	15840,14810:16275,15045	poly y 14825, metal y 14872, poly x 16259 from the driver's output
 665	logic	write strobe driver	15895,15020:16280,15165	inverter: wr_stb_n = NOT wr_data_lat (the strobe latch); output north and west to the register select gates
 664	logic	address load driver	15895,15220:16280,15365	inverter: ar_load = NOT ar_load_n (the address load latch); output up the bundle to the address register
@@ -1007,7 +1007,7 @@
 725	route	ck_out rail	13690,15920:13740,16725	NOT CLK at the left edge of the logic below the decode array, fed by a wide poly from x 13131
 727	logic	latch on R0's match (end of line)	13740,15860:14055,16100	h_eq_r0 passed while ck_out is high onto a storage node (pass transistor with an L-shaped gate), inverter h_eq_r0_q_n, weak hold device (a plate tied to the ground rail); its inverted output gates a pull-down of line X's driver below
 767	logic	line X's driver: R0's latched match gated by the reset	13760,16100:14055,16280	rst_a_n = NOR(rst_a, h_eq_r0_q_n): high only while the latched R0 match is high outside reset; rst_a arrives in poly along y 16231 from a line at x 13630
--	logic	write strobes R15, R14	15540,15895:15890,16540	inverter + NOR with the strobe, as in the gate column; outputs down T10, T9
+-	logic	write strobes R15, R14	15540,15885:15890,16550	inverter + NOR with the strobe, as in the gate column: wr_rN = rselN AND NOT wr_stb_n; outputs down T10, T9
 -	logic	data register write decode	15890,15985:16400,16210	3-input NOR of R/W, NOT RS and CS: write AND chip selected AND RS high; data input of the write strobe latch
 -	logic	address register write decode	15890,16245:16400,16470	3-input NOR of R/W, RS and CS: write AND chip selected AND RS low; gates the address register strobe
 728	route	R/W, RS, CS and E risers	16150,15900:16400,17100	E (x 16169), R/W (x 16298, ends y 16040), RS (x 16342, ends y 16603), CS (x 16385, ends y 16171), with the decode outputs between them

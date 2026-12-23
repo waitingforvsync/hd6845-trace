@@ -2,7 +2,7 @@
 
 This is the short version. The block notes (`notes/blocks/`) are the reference; the
 glossary of names is `notes/signals.md`. Last checked against the extraction on
-2026-12-23 (2,564 nets, 5,418 transistors; twenty-fifth refresh).
+2026-12-23 (2,569 nets, 5,418 transistors, after the handoffs of that evening; twenty-fifth refresh).
 
 ## How to read this page
 
