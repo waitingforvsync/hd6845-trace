@@ -1049,6 +1049,46 @@ the cells were checked by the edge-line scan and 1.1x overlays only, except in t
 
 Round 4 (at 343e201d): no findings.
 
+### Round 5 (2026-12-24 12:27 -0600): full review of run 6's batch (re-read item R11)
+
+One fresh reviewer (Claude Fable 5.2), at commit 3762f312; images in `cache/scratch/rdp2/review-5/` (15). The batch:
+pieces A-E of "Run 6", every one claimed as drawn, with no geometry changed. It was told to suspect: the short neck
+between the two pads of the data lines x 13845 and x 14235 (two pads end to end, trap 33); in piece D the bar at
+y 8980-8986 south of the strap, each dark stretch on the way south and the arrival at the pad (13670,9143) (trap 30);
+in piece B whether the 9-10 px between the track and the pad's centre is a ring wall or a gap; a rail cut at the row
+boundary (trap 11); and a copy in pieces C and E that differs from the others.
+
+What it checked (4x views in two or three shots, mosaics of the copies in both metal shots and the clean shot, colour
+profiles, the two-chip metal test, `tools/unsure.py`), and found as drawn:
+
+- **D**: at `r4_b0` the metal is yellow to y 8978, one dark line y 8982-8986, yellow again from y 8990 in both chips; at
+  the copies x 14060 and 14450, where the strap ends, there are two lines (y 8970-8972, 8982-8986) with open poly south
+  of them. No other copy of rows RE and RF runs on (mosaics; `r4_b6` by the metal test only). The dark stretches on the
+  way south are 8-10 px each, on the edges of the poly rows in the clean shot; the pink protected strip is unbroken
+  y 9022-9128. At the pad the stretch y 9122-9138 is two lines (the poly pad's top edge y 9124-9128, the ring
+  y 9132-9136); no metal leaves the pad west, east or south; the contact has a bright centre in both metal shots, a green
+  hole in the clean shot, a neutral hole in chip 2's stripped shot and a widened pad. The metals east (x 13697 on) and
+  west stay apart along the whole run.
+- **C**: the bar y 9066-9072 is on all six lines at the same y (the land's south edge), no deeper on the two short lines
+  than on the through lines; the neck y 9074-9078 has full metal brightness in both chips and runs straight into the
+  lower ring (north wall about 14 px, south wall 12-14 px); each lower pad has a green hole in the clean shot (chip 2's
+  stripped shot shows no clear hole at (14237,9100): that contact is `bust`'s); no arm leaves any pad.
+- **B**: one outline round track and pad in three shots; the stretch x 13894-13902 is lighter in chip 2 (red 92-95) than
+  the ring's east wall (36-45); the track tops at y 9700-9702 with no metal north of it (y 9623-9704); the hole shows in
+  the clean shot and in chip 2's stripped shot.
+- **A**: all nine rails are full-width bright metal across y 10700 in both metal shots; the dark lines are the stepped
+  diffusion box of the clean shot; each contact is a ring inside the rail, with pits in the clean shot.
+- **E**: all seven lines pass through the pad, north and south.
+
+Not checked by it: the data lines' stretch y 8576-8643 over the comparator cells, where the metal test fails on all
+seven copies alike (seen only on a 2.5x mosaic, where the metal looks continuous; outside this batch, and re-read by
+run 4's piece `up`); the rails beyond y 10620-10780; `bust`'s polys leaving the lower pads; the cells' interior away
+from the listed contacts.
+
+Findings: none.
+
+Round 5 (at 3762f312): no findings.
+
 ## Not done
 
 Nothing known undrawn in the region, and no re-read item is left open for this file. `trace/rdp2.txt` has two uncertain
