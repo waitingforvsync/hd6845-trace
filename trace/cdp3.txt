@@ -251,9 +251,12 @@ M 9113,8790 y8874                  # x 9500 line of s3
 N M 8903,8800 cdp3_f_c3
 P 9277,9144 x9521
 C 9291,9144 9507,9144 s=28x28
-M 9294,8790 y9200                    # line f of s3
+M 9294,8790 y8828                    # line f of s3 (c4), upper piece: a stub out of row A that ends here on nothing (R6, 2026-12-24:
+                                     #   bare ground y 8832-9125 in both metal shots, open field in the clean shot)
+M 9294,9126 y9200                    # line f of c4 proper: from the link's pad south
 M 9503,8790 y9156                  # x 9500 line of s4
-N M 9294,8800 cdp3_f_c4
+N M 9294,9180 cdp3_f_c4
+N M 9294,8800 cdp3_a_c4_ffloat
 P 9667,8862 x9911
 C 9681,8862 9897,8862 s=28x28
 M 9684,8790 y9200                    # line f of s4
@@ -266,9 +269,11 @@ M 10284,8790 y8874                  # x 9500 line of s6
 N M 10074,8800 cdp3_f_c6
 P 10448,9144 x10692
 C 10462,9144 10678,9144 s=28x28
-M 10465,8790 y9200                    # line f of s6
+M 10465,8790 y8828                    # line f of s6 (c7), upper piece: a stub that ends here on nothing, as c4's
+M 10465,9126 y9200                    # line f of c7 proper: from the link's pad south
 M 10674,8790 y9156                  # x 9500 line of s7
-N M 10465,8800 cdp3_f_c7
+N M 10465,9180 cdp3_f_c7
+N M 10465,8800 cdp3_a_c7_ffloat
 
 # =====================================================================================
 # Row C (y 9195-9550): six register cells, columns c2..c7
@@ -580,6 +585,8 @@ B 8077,9217:8108,9249                 #   (x 8064-8087) passes over its west hal
                                       #   shot, no pad: notes, "The cursor match latch"); until then a C joined the two here
 M 8160,9150:8250,9395                 # VCC metal: wide here, narrower below, joins c1's rail at y 9750
 M 8228,9390 y9760 w=44
+M 8163,9755:8250,9800                 # c1's VCC rail steps west here (R6 / R100, 2026-12-24; undrawn until then)
+M 8185,9795 y10690 w=44               #   and runs down rows D-G into row H's c1 cell (x 8163-8207)
 N M 8200,9200 vcc
 C 8178,9275
 M 8076,7805 y9560 w=20                # line e of c1: data bus bit 6, one metal with cdp2's bus line of slice s1
@@ -826,6 +833,18 @@ D 7710,8818:7735,8845
 D 7730,8795:7780,8842                 # box on the VCC metal
 C 7755,8818
 M 7726,8640 y8850 w=88                 # the wide VCC metal (x 7682-7770)
+# the same metal north and south of this piece (R6 / R100, 2026-12-24; in no file until then): from eof's piece
+# (x 7722-7776, to y 8460) down, widening west at y 8560; south of the inverter it is c0's VCC rail, x 7687-7729
+# through channel B, row C's height and rows D-F, over db_b7's poly row y 10128-10146 without a contact, then
+# stepping east in two steps (y 10182-10240, y 10355-10408) to x 7773-7815 and into row H's c0 cell
+M 7729,8455:7773,8570
+M 7684,8560:7773,8645
+M 7687,8845:7729,10150
+M 7705,10125:7730,10190
+M 7705,10182:7773,10240
+M 7729,10235:7773,10405
+M 7729,10355:7815,10408
+M 7773,10400:7815,10690
 N M 7726,8650 vcc
 # the output
 D 7530,8750:7550,8764                 # neck west from the node

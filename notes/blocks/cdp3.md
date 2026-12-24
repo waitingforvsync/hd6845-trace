@@ -44,20 +44,25 @@ Which columns each row occupies:
 
 ## Status
 
-(2026-12-21.) Everything this package holds is traced: 0 errors, no open net, no open end
+(2026-12-24.) Everything this package holds is traced: 0 errors, no open net, no open end
 (`tools/openports.py --prefix cdp3`: 12 joined), no uncertain item on the parts of the run of 2026-12-17.
+**Re-read item R6 is done for this file** (run of 2026-12-24): every rail, bit line, column line and thin metal read
+along its drawn length.
 
 - **Registers**: row C (R12, c2..c7) and row H (R13, c0..c7), cell `cdp3_reg`, with their write lines and the
   read gates of rows E and F onto bus N; row A (c2..c7), R14's latch and its comparator with line g,
   match line `g_eq_r14`.
+- **Line f** (`cdp3_f_c#`, R14 as read) begins at its link in channel B: at y 8862 in c2, c3, c5, c6, where the stub up
+  into row A is the same metal, and at y 9144 in c4 and c7, where the stub is a piece on nothing
+  (`cdp3_a_c4_ffloat`, `cdp3_a_c7_ffloat`).
 - **The cursor match**: `cur_eq_n` = NAND(`bus_eq_r15`, `g_eq_r14`) beside row C, and the latch beside row A
   that holds it while `ck_out` is low: `cur_eq_q`, and its inverse `cur_eq_q_n`, which goes to the six-input NOR
   `bc2_w15739` at the head of the cursor's path (AMB-047 resolved; R51 done for the cluster).
 - **The bit lines are the data bus**, all eight: c2..c7 are `db_b5`..`db_b0`, c1 is `db_b6`, c0 is `db_b7`.
-  c1's is joined to `cdp2`'s metal by drawn metal since 2026-12-21 (before: by an alias only), and one
-  name since the refresh of 2026-12-23.
 - **Clocks**: `clk_lc` = NOT `ck_out` (the wide inverter x 7475-7780, y 8640-8850) and U1, `cdp3_w8063` = NOT
   `clk_lc`, the latch's enable.
+- **Supplies**: nine VSS rails; VCC rails of c2..c7, and since 2026-12-24 c0's (the wide metal west of it, from `eof`'s
+  piece at y 8460 down to row H) and c1's south of y 9760.
 - The channels B, D and G with their tracks to both edges.
 
 ## Inventory
@@ -483,6 +488,110 @@ So the NAND beside row C is NAND(`bus_eq_r15`, `g_eq_r14`) = NOT((bus lines = R1
 the bus lines and line g believed to be the low eight and high six address bits, **the cursor match,
 active low** (believed for what the lines are; the gates are firm).
 
+### Re-read item R6: the lines drawn at full length (run of 2026-12-24)
+
+R6 asks of every line drawn once at full length through many rows: one metal, or pieces on different nets (trap 11)?
+Method as `cdp2`'s run 3: `tools/rdp2_r6.py dark` (stretches with no metal in either metal shot, column against column),
+`tools/eof_edgepair.py` (the two edge lines row by row), `tools/eof_marm.py v` (a flank without an edge line is an arm),
+`tools/tl3_thin.py`, `tools/busl_mdrawn.py` (metal no file draws), `tools/cdp3_mrow.py` (new: a wide metal's body along
+rows), and a view where one column differs. Views in `cache/scratch/cdp3/r6/` (not in git). Four pieces.
+
+**Piece `f`: line f of c4 and c7 is two metals (a connection changed: two pieces named).**
+
+Line f (x 8513 + 390 per column, c2..c7) was drawn as one metal from its top in row A (y 8052) through channel B, where
+the link poly brings R14's buffered output onto it, and on down to `cdp4`.
+
+- `.venv/bin/python tools/rdp2_r6.py dark 8052 11052 8 8512 8902 9293 9683 10073 10464 --min 12`: **no metal for 313 px,
+  y 8828-9140, at x 10464 (c7), and for 162 + 38 + 106 px over the same stretch at x 9293 (c4)** (the breaks are the mac
+  poly rows that cross there); the other four have bars of 15-31 px at the link's pad (y 8862) and nothing else there.
+- `tools/t.sh cdp3 px.py col 9294 8790 8850 4 metal,metal1,acid1b`: metal to y 8826 (chip 2 180-223 in red, the clean
+  shot pink 172-192/117-123/115-126: protected field, no poly or diffusion under the end, so no contact), a dark line at y
+  8830-8834, then bare ground: 152-169/128-140/80-85 in chip 2, 120-142/112-119/52-75 in chip 1, and the clean shot **open
+  field** (135-153/105-125/84-96). `px.py row 8950 9270 9320 3`: no metal at all across x 9270-9318 (chip 2 147-176/106-128,
+  chip 1 green 67-90), where c3's line (`row 8950 8880 8930`) has 183-214/150-174 between two dark lines and the clean shot
+  210-221/157-169 (salmon, the poly row under the metal). `px.py col 10465 8800 8850 5` and `col 10465 8900 9160 20`: the
+  same at c7 (metal to y 8825; 156-164/125-138/78-89 and the clean shot khaki 156-161/131-145/100 from y 8940 to 9100),
+  against c6 (`col 10074 8900 9160 40`: 181-217 in red, the clean shot pink).
+- In c4 and c7 the link is at y 9144, not y 8862 (as drawn since the first run): the metal x 9503 / 10674 from the latch's
+  output pad runs down to it, and line f **begins on the link's pad** (9291,9144) / (10462,9144) and runs south. The piece
+  from row A is a stub that ends on nothing at y 8828.
+- Views: `chB_c34.png` (1.8x, channel B of c3 and c4 with the trace), `f_c4.png` (3x, both metal shots and the clean shot),
+  `f_c7_after.png` (3x, c7 with the corrected trace).
+- The stub has no contact in row A either: `rdp2_r6.py dark 8052 8795 ...` has only bars of 12-20 px on all six;
+  `tools/eof_marm.py v 9293 8070 8815 --w 18` and `v 10464 ...`: no arm; the one stretch c2 and c4 have alone, 19 px at y
+  8476-8494, is a poly row under the line (`tools/textmap.py 9272 8466 9314 8504 3`: two bars with a half-bright stretch
+  between, the clean shot poly's salmon without a hole).
+
+Changed: `M 9294,8790 y9200` and `M 10465,8790 y9200` are each two pieces (to y 8828; from y 9126); the stubs with their
+parts in row A (`M 9293,8052 y8795`, `M 10464,8052 y8795`) are named `cdp3_a_c4_ffloat` and `cdp3_a_c7_ffloat`, and the
+label of `cdp3_f_c4` / `cdp3_f_c7` moved to (x, 9180). 347 to 349 nets in the file; no transistor and no equation
+changes: `tools/t.sh cdp3 sameconn.py ab12522` and `.venv/bin/python tools/sameconn.py ab12522` list the two new names
+and nothing else. `cdp3_f_c#` = NOT `cdp4_la_c#_n2` reaches `cdp4`'s selector as before, in all six columns.
+
+**Piece `vccw`: two VCC rails that no file drew (geometry only; R100).**
+
+`.venv/bin/python tools/busl_mdrawn.py h Y 7600 10850` at 27 heights from y 8060 to 11150 lists as UNDRAWN (apart from
+slivers under 12 px at edges) only metal at x 7686-7772 (y 8470-10000), x 7773-7812 (y 10660) and x 8164-8201 (y
+9900-10660). Read with `.venv/bin/python tools/cdp3_mrow.py h 7650 7850 Y ...` and `h 8130 8280 Y ...`:
+
+- **The wide VCC metal west of c0 is one metal from `eof`'s piece to row H.** Body x 7729-7773 at y 8440-8553 (`eof` draws
+  it to y 8460 as x 7722-7776); it widens west to x 7684-7773 at y 8560 (this file drew the wide part from y 8640 only);
+  south of the clock inverter (y 8850) it is x 7687-7729 through channel B, past the NAND and rows D-F to y 10125; it
+  crosses `db_b7`'s poly row y 10128-10146 without a contact (`tools/t.sh cdp3 textmap.py 7676 10100 7740 10172 3`: two
+  bars y 10127-10133 and 10151-10157, the body B-E between them in both chips; `px.py col 7716 10100 10172 3`), then
+  steps east twice: x 7705-7730 (y 10150-10185), x 7705-7773 (y 10182-10240), x 7729-7773 (to y 10405), x 7729-7815 (y
+  10355-10408), x 7773-7815 down to row H's c0 cell, whose own VCC piece (x 7776-7816) begins at y 10684. **It is c0's VCC
+  rail**: the row H cell of c0 had no drawn feed. Drawn as eight rectangles after `M 7726,8640 y8850 w=88`. Views:
+  `c0_n.png`, `c0_s.png` (0.85x, every trace), `c0jog.png` (2x, three shots), `vccw_n.png`, and the overlays
+  `c0jog_after.png`, `vccw_n_after.png`.
+- **c1's VCC rail runs on south of y 9760.** Drawn x 8206-8250 to y 9760; the metal is x 8163-8250 at y 9755-9800 and x
+  8163-8207 from there down rows D-G into row H's c1 cell (its piece x 8165-8205 from y 10684): `cdp3_mrow.py h 8130 8280
+  9745 ... 9820` and `... 9850 ... 10700`; views `c1jog.png` (2.8x, three shots), `c1jog_after.png`. Drawn: `M
+  8163,9755:8250,9800`, `M 8185,9795 y10690 w=44`.
+- The file's `vcc` metal is 11 pieces instead of 13 (`tools/t.sh cdp3 netlist.py`). Nothing these metals cross is
+  joined to them: the two `sameconn.py` runs above list only piece `f`'s names.
+
+**Piece `rails`: every other supply rail is one metal, as drawn.** `rdp2_r6.py dark 8040 11200 20 7623 8013 8403 8793 9184
+9574 9964 10355 10743 --min 14` (VSS): nothing (x 7623 only north of y 8556, where it is not the rail, as drawn). VCC, upper
+pieces (`dark 8040 9200 20 8618 9009 9400 9790 10180 10571`): one bar of 15 px at y 8265-8279 in all six; `dark 9150 9300`
+at the stem into row C: a bar of 15 px at y 9285-9299 in all six; lower pieces (`dark 9280 11120 16 8576 8966 9357 9747
+10137 10528`): nothing down to the pad at the foot of row H (y 11009 on: the stem is at x + 43, as drawn).
+`tools/t.sh cdp3 tl3_thin.py ... --thr 176 --min 14` on the left logic's rails (x 8206-8252 y 8246-9155; 8206-8250 y
+9390-9760; 8205-8255 y 7825-8260; 7552-7645 and 7682-7770 at the clock inverter; 7552-7598 and 7722-7776 y 7925-8060;
+7990-8036 y 7825-8455): dark in neither chip anywhere.
+
+**Piece `lines`: the other vertical metals, one metal each between their drawn ends.**
+
+- Bit lines (x 8466 + 390 per column, y 7556-11060; c1's x 8076 from y 7805; c0's x 7687 from y 10272): `rdp2_r6.py dark
+  ... 9 ... --min 12`. Bars of 12-22 px, alike in all or most columns. The longer ones: 35 px at y 9288-9322 and 33-56 px
+  at y 9402-9457 inside the row C cell (and the mirror of the first in row H, y 10920-10954):
+  `tools/eof_edgepair.py X-10 X+10 9282 9328` and `... 9398 9462 --win 3 --brief` at all six: both lines on 33-64 of 47-65
+  rows in chip 2, at most 3 rows with neither (c5's second stretch has 15 rows with neither in chip 1 alone, a blot), the
+  clean shot the pair on 0 rows. 17-19 px at y 10725-10743 in row H: the south side of the ring of the line's contact
+  (8466,10720) and a poly row's edge, the same in the column that does not reach the threshold (`textmap.py 8445 10712 8484
+  10754 3` and `8836 ...`; view `blH_c2.png`, 6x, four shots). c1's line alone: 39 px at y 8568-8606 and bars to 21 px at y
+  9215-9287 (the latch and the NAND under it): both lines on 39 of 51 and 71 of 83 rows in chip 2, at most 3 with neither.
+  The pads at y 7763-7818 (c3, c5) are `cdp2`'s contact (its run 3).
+- Line g: in channel B each ends on its contact as drawn (the ring, then no metal: `dark 8770 9150 8 8560 8950 9341 9731
+  10121 10512`). In row A (`dark 8040 8800 8 8558 ...`): two bars with a brighter stretch between at y 8441-8464 and y
+  8256-8279 in all or half the columns, a poly row under the cell's metal (`textmap.py 8927 8432 8969 8472 3`); 26 px at
+  (8558, 8592-8617) in c2 alone, where the metal is dim over a poly plate: `px.py row 8610 8540 8580 3`: a body 6 px wide,
+  130-151/104-119 in chip 2 and 133/130/67 in chip 1 (yellow, not poly's orange), as c3's at the same height (185-191 in
+  red, the same width). Read as one metal; the cell is `cdp4`'s (view `g_c2.png`, 4.4x, which does not resolve it).
+- The metals from the latch's output pad to the link (x 8722 + 390): end at y 8874, and at y 9156 in c4 and c7, as drawn.
+  Lines b (dark 9320 9510), c (9495 9800) and h, and the pieces into row H (9870 10420; 10170 10400): only the pads' rings,
+  the drawn ends, and bars to 22 px at the same place in two columns (`textmap.py 10577 9386 10616 9434 3` against `10186
+  ...`: an edge beneath, the same picture).
+- The left logic's thin metals (`tl3_thin.py X-w/2-2 X+w/2+2 Y0 Y1 --thr 176 --min 12` and `eof_marm.py v X ... --w W`
+  along each drawn length): x 8327 (y 9150-9442), 7880 (8385-9242, 9285-9462), 7835 (9150-9414, 8640-8876), 8291
+  (8060-9178), 8335 (8200-9160 and 6055-6714), 7837 (8062-8582), 7316 (7995-8625), 7772 (9490-10146), 8163 (7815-8060),
+  8161 (6716-7405), 9335 (5109-5710), 7942 (8300-8752), 8121 (8448-8664): a stretch of 15-21 px at each drawn end (the end
+  pad's ring) and bars of 12-15 px; no arm. The one bar off an end, 21 + 15 px at (7837, 8407-8450): both edge lines on 40
+  of 57 rows in both chips, 7 rows with neither in chip 2 (the pad (7836,8430), drawn). `eof_marm.py --all trace/cdp3.txt`
+  (the metals 14 px wide or less): no hit; two segments of the staircase drawn 5-6 px off their body (geometry, left).
+
+Not read in this run: the poly rows under the rails (R74); the horizontal poly tracks of channels B, D and G.
+
 ## Ports
 
 West edge, x 7600 (all poly, all continue west beyond x 7540):
@@ -516,7 +625,7 @@ Top edge (y 8450) and bottom edge (y 11200), per column (x for c5):
 |---|---|---|
 | VSS rail | 9548-9596 | contacts at 9568,8437 and 9568,8500 (row A), 9570,11200 |
 | cdp3_bl_cN | 9628-9648 | bit line. Top edge: c2..c7 (through channel B; through the row A cells drawn `?`, each with a contact at about y 8782 that is not drawn). (c1 is `db_b6`, one metal with `cdp2`'s x 8076; c0 is `db_b7`, which comes in by the pads of "Data bus bit 7".) Bottom edge: c0..c7, drawn `?` through row I (metal present all the way, profile) |
-| cdp3_f_cN (N 2..7) | 9675-9692 | from the row A cell (via the link in channel B); no contact in rows C-H; drawn `?` through row I to the bottom edge |
+| cdp3_f_cN (N 2..7) | 9675-9692 | from the row A cell (via the link in channel B: the line begins at the link's pad in c4 and c7, 2026-12-24); no contact in rows C-H; drawn `?` through row I to the bottom edge |
 | VCC rail | 9765-9815 at the top, 9770-9815 at the bottom | |
 
 Other ports:
@@ -566,8 +675,11 @@ Nothing of this package's circuits is left. Around it:
 
 - `cur_eq_q_n`'s row under the wide rail, x 7550-7592 (`busl`'s `?P`, AMB-046): the readings above speak for one
   poly; the mark is `busl`'s to remove.
-- The bit lines of c3..c7 carry `db_b4`..`db_b0` through `cdp1`'s rows D and E (AMB-019, resolved 2026-12-23).
 - The gate lines' east ends of rows E and F, seen at 0.85x only (no connection depends on them).
+- Re-read items that still name this file: R11 (34 contacts), R12 (2 `?` items), R66, R71, R73, R74 (the poly rows
+  under the rails, and the tracks of channels B, D, G), R93 (`cdp3_reg`'s rail pieces at the row ends). R6 is done.
+- Supply metal (R100): c1's VCC rail north of y 7825 is `cdp2`'s and `tc2`'s; whether the wide VCC metal x 7722-7776
+  that feeds c0's rail is joined by drawn metal to the main VCC is `eof`'s piece to follow north of y 7855.
 
 ## Tools and method notes
 
