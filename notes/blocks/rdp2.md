@@ -20,7 +20,7 @@ order is not known. (Since `bust`: `sm1` is bit 0, s0..s5 bits 1..6; the tags in
 
 ## Status
 
-As of 2026-12-23 03:11 +0000 (run 5, a run of Tom Seddon's loop; Claude Fable 5.2). **The region is drawn: nothing known
+As of 2026-12-24 12:30 -0600 (run 6; Claude Fable 5.2). **The region is drawn: nothing known
 undrawn, and no re-read item is left open for this file. `trace/rdp2.txt` has two uncertain items: a probable contact
 that decides no connection (`?C 13693,7432`), and the buried contact of comparator D's exit (`?B`, AMB-1: the join of
 `h_eq_r0half`'s strip to its wire is the adopted reading).**
@@ -45,6 +45,10 @@ that decides no connection (`?C 13693,7432`), and the buried contact of comparat
   are; the upper array's two exits cross the rail x 13393 straight; the four free poly ends of the cell `rdp2_xor` are
   free; the three right-end VSS lands of the lower array are read at 4.2x (AMB-2 closed); the Inventory says what is
   drawn now. Run 1's arrays themselves were never reviewed as a package (Not done 1).
+- **Run 6** (re-read item R11; "Run 6"; no connection and no geometry changed): the 24 contacts that
+  `tools/padjoin.py --file rdp2` lists (one metal item covers, another grazes) are as drawn: the nine VSS rails across
+  y 10700, `r0_b7_q`'s end pad, the data lines through the cells' contacts at y 9052 and y 8293, and `r4_b0`'s strap
+  run on south to its pad.
 
 ## Inventory
 
@@ -708,6 +712,125 @@ the lines right of the upper array still described run 1's low-zoom view; they n
 with the three corrections of `ucz.md` ("Other blocks' notes that this corrects": the c tracks' south ends, the metal
 on x 13890, the metal on x 13650). The statements `ucz.md` quotes were in run 1's Not done, which run 2 replaced.
 
+## Run 6 (2026-12-24): re-read item R11, the 24 contacts that two metal items touch
+
+Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby on the pad) for this file.
+`.venv/bin/python tools/padjoin.py --file rdp2` lists 24 contacts of this file that one metal item covers and another only
+grazes; they are five cases, one piece each. Each was measured in both metal shots (and the clean shot where a hole or an
+edge underneath decides) and seen on views: mosaics of the copies for the three repeated cases (`r11_A_metal.png`,
+`r11_A_metal1.png`, `r11_C_metal.png`, `r11_C_acid1b.png`, `r11_E_metal.png`, `r11_E_acid1b.png`), 3-4x views in three
+shots for the two single ones (`r11_B.png`, `r11_D.png`), and the trace over the clean shot at piece A (`r11_A_tr.png`),
+all in `cache/scratch/rdp2/`. **All 24 are as drawn; no connection and no geometry changed**: `trace/rdp2.txt` is
+untouched.
+
+Commands, all run in the working tree: `tools/t.sh rdp2 px.py row|col ...`, `.venv/bin/python tools/tl5_tracks.py v X Y0
+Y1`, `tools/t.sh rdp2 follow.py X Y N`, `tools/t.sh rdp2 mosaic.py X Y W H --offsets "..." --layer L`. Numbers are
+red/green/blue (or red alone where one number is given), chip 2's metal shot first, then chip 1's.
+
+### Piece A: the nine VSS rails across y 10700 (contacts y 10681 at x 13774 ... 16506, and (16898,10687); as drawn)
+
+The two items at each contact are this file's rail (`M 13783,9540 y10700 w=60` and its eight copies to x 16906) and
+`rdp3`'s rail from y 10700 on south (`trace/rdp3.txt`, `M 13783,10700 y12445 w=60` ...): one rail drawn by two files, which
+meet 19 px south of the centre of the cell's contact (the land of the row's pull-downs, under the rail). The question is
+whether each rail is one metal across y 10700.
+
+- Each rail's body runs through y 10700 without a break in both chips
+  (`mosaic.py 13735 10620 96 150 --offsets "0,0 391,0 782,0 1172,0 1562,0 1952,0 2342,0 2733,0 3123,0" --scale 1.4`, both
+  metal shots): the rail keeps its two edges and its width from above the contact to below the row, and the contact is a
+  ring inside it.
+- Down the east part of each rail, clear of the contact (`px.py col X+20 10650 10750 2 metal,metal1 --r 2`, X the rail's
+  centre; the stretches where red is under 125 in both chips): one of 7-13 px on each rail (y 10706-10716 on eight of
+  them, y 10686-10698 at x 13803) and a second, y 10656-10666, on the ninth (x 16926). Each is as long as one edge line:
+  the south edge of the land under the rail, and the row beside it (trap 3). Chip 2 alone is dim for up to 20 px at a few
+  places where chip 1 is bright (y 10692-10712 on x 14585 against 170-187; y 10676-10688 on x 15365 against 173-184):
+  blots on that die. A break between two metals is 20 px or more of bare ground in both chips.
+- Seen at the first rail (x 13783) and not changed (it is `rdp3`'s cell, and it joins nothing): at this copy, the west end
+  of the row, the land under the rail ends at y about 10692 with field (pink) south of it, where the cell's contact
+  (30 x 58) and its corner piece `D 14535,13100:14562,13128` ("where the previous cell's T_a ends") are drawn 25-50 px
+  further south: there is no previous cell here. The hole is a square at y about 10650-10680. The same contact, the same
+  two nets (`r11_A_tr.png`; `px.py col 13772 10636 10724 4 metal,metal1,acid1b`).
+
+### Piece B: the pad (13910,9708) and the track x 13881-13901 (`r0_b7_q`'s end; as drawn)
+
+The two items are the track `M 13891,9694 y10546 w=20` and the pad's rectangle `M 13880,9694:13932,9738`. The question is
+whether the track that comes up from the south ends on the pad, or passes it.
+
+- The track's body is x 13882-13892 (`px.py row 9716 13866 13940 2 metal,metal1`: 193-225 / 166-202), bare ground west of
+  x 13874. East of it one dark stretch of 9-10 px (x 13894-13902: 45-79 / 41-76), then the pad's centre (x 13904-13914),
+  then the ring on the pad's free side, 16-18 px in chip 1 (x 13916-13932: 43-78) and as long in chip 2 but for a lighter
+  spot at x 13920-13922. The side where the track stands is the shorter one: there is no room in 9-10 px for a ring, a gap
+  and a line's edge (trap 16 (b) found 24 px against 10 where a line passed).
+- The track ends here and nowhere else (`px.py col 13891 9670 9760 2 metal,metal1`): bright up to y 9702 (chip 2) / 9706
+  (chip 1), an edge line y 9694-9700, bare ground north of y 9692 (158-164 / 137-145, flat). Track and pad have one
+  outline: the dark line that closes the track's top at y 9694-9700 runs on east round the pad (view `r11_B.png`, 4x, both
+  metal shots and the clean shot).
+- `tools/t.sh rdp2 follow.py 13891 9900 N`: "end 13887,9706 (no metal for 24 px beyond; 218 px followed)": level with the
+  pad's centre.
+- It is a contact: a green hole in the cream pad in the clean shot (x 13904-13916 on the row y 9709: 145-166 / 163-194 /
+  88-114; `px.py row 9709 13894 13918 2 acid1b`; view), ring and centre in both metal shots.
+
+### Piece C: the six data-line contacts at y 9052 (x 13450, 13840, 14230, 14621, 15012, 15402; as drawn)
+
+The two items at each are the cell's bus metal (`rdp3_lat`'s `M 14625,13012 y13277 w=28`, here y 8810-9075) and `bust`'s
+metal of the same data line on south from y 9050 or 9060 (`trace/bust.txt`, `M 13455,9050 y9175 w=24` and five more): one
+metal drawn by two files. The question is whether each data line runs through the cell's contact pad and on south.
+
+- All six do (`mosaic.py 13415 8990 80 160 --offsets "0,0 390,0 780,0 1170,0 1561,0 1951,0" --scale 2.5`, chip 2's metal
+  shot and the clean shot): the line arrives from the north, widens into the pad round the hole, and leaves south at the
+  line's own width. In the clean shot the protected pink strip under the line runs on south of the land's box without a
+  break.
+- South of the hole each line shows two dark bars of 6-9 px with bright metal between
+  (`tl5_tracks.py v X 8990 9130`: no metal in both chips y 9053-9061 and 9065-9073 on every line; `px.py col 15016 9048
+  9080 2 metal,metal1`: 148-170 / 154-162 on y 9062-9064 between them, 206-238 / 220-237 from y 9074): the hole's south
+  wall and the south edge of the land's box (the clean shot has its own dark line at y 9068-9072). Neither is a gap.
+- The lines x 13455, 14625, 15016 and 15406 run on south past y 9130. **The lines x 13845 and 14235 end 50 px on, on a
+  second pad at y about 9101** (a contact to poly: a hole in a cream pad in the clean shot; the poly leaves south at
+  x 13845 and east at x 14235), as `bust` draws them (`M 13845,9050 y9110 w=24`, `M 14235,9050 y9110 w=24`). Between the
+  two pads the line is there (`px.py col 13845 9036 9124 2 metal,metal1,acid1b`, the same at x 14235): bright y 9060-9066
+  (204 / 186), the box's edge y 9068-9072, the neck y 9074-9078 (202-217 / 223-227), 24 px wide on the row y 9076
+  (x 13839-13851 between edge lines at x 13833-13836 and 13854-13857; `px.py row 9076 13815 13875 3 metal,metal1`), and
+  then at once the lower pad's north ring, y 9080-9094 (15 px), its centre y 9096-9106 and its south ring y 9108-9120
+  (13 px): the ring where the line arrives is as long as the ring on the free side.
+
+### Piece D: the strap's contact (13653,8959) of `r4_b0` and the metal on south (`r4_b0_q`; as drawn)
+
+The two items are the cell's strap (`rdp3_lat`'s `M 14832,13112 y13245 w=38`, here x 13641-13679, y 8842-8975) and run 2's
+`M 13670,8965 y9156 w=18`, "the strap's metal run on south to the pad" (13670,9143). This is the one of the five cases that
+decides a signal: without the join the pad's poly row (`r4_b0_q`, to the nest) has no driver. The question is whether the
+metal south of the strap is the strap's own, and whether it ends on the pad.
+
+- At the strap's south end the metal does not stop (`px.py col 13670 8936 9000 2 metal,metal1,acid1b`): bright y 8942-8978
+  (174-202 / 135-245), one bar of 6-8 px at y 8980-8986 (57-86 / 47-100) where the clean shot has its own dark line (the
+  north edge of the poly row there), bright again from y 8988 (176-200 / 145-205). The strap narrows from 38 px to the
+  18 px of its east part (x 13660-13680) and goes on (view `r11_D.png`, 3x, three shots).
+- From there to the pad every stretch without metal in both chips is 8-10 px (`tl5_tracks.py v 13670 8900 9170`:
+  y 8980-8989, 9010-9019, 9024-9031, 9040-9049, 9064-9072), each on an edge of a row or box that crosses under the metal
+  (view); the clean shot keeps the protected colours under it.
+- It ends on the pad (`px.py col 13666 / 13670 9096 9176 2 metal,metal1,acid1b`): bright to y 9120 (200-221 / 157-229),
+  the ring y 9122-9138 (16 px), the centre y 9140-9148 (183-203 / 162-176), the ring y 9150-9164 (15 px), no metal south
+  of it. The two rings are equally long. Across the pad (`px.py row 9143 13640 13700 2 metal,metal1,acid1b`): west ring
+  x 13654-13662, centre x 13664-13676, east ring x 13680-13692.
+- It is a contact: green over red in the clean shot on the centre (167-176 / 179-197 / 100-112 on y 9142-9150 of x 13666), in the
+  widened pad of the row.
+- The strap's own contact (13653,8959) is the cell's (bright centre in a ring at about (13650,8955) in both metal shots,
+  a hole in the cream poly in the clean shot; view).
+
+### Piece E: the seven data-line contacts at y 8293 (x 13450, 13840, 14230, 14621, 15011, 15401, 15791; as drawn)
+
+The three items at each are `rdp1`'s data line down to y 8300 (`trace/rdp1.txt`, `M 13455,6905 y8300 w=24` ...), the
+cell's bus metal (row RF's copy, y 8051-8316) and this file's line from y 8300 to y 8815 (`M 13455,8300 y8815 w=24` ...):
+one metal drawn by three items. The question is whether each data line runs through the pad of row RF's contact.
+
+- All seven do (`mosaic.py 13415 8225 80 140 --offsets "0,0 390,0 780,0 1170,0 1561,0 1951,0 2341,0" --scale 2.1`, chip
+  2's metal shot and the clean shot): the same picture as piece C, the line into the pad from the north and out of it
+  south at its own width, the pink strip under it unbroken south of the land's box.
+- `tl5_tracks.py v X 8230 8360` on each: south of the hole two bars, y 8295-8303 and 8307-8315, as in piece C. The
+  longest stretch is at x 15796 (y 8296-8314 without metal in both on the centre line); it is the same two bars
+  (`px.py col 15796 8280 8326 2 metal,metal1`: 75-103 / 90-97 on y 8298-8302, 145-163 / 151-167 between them on
+  y 8304-8306, 98-107 / 68-102 on y 8310-8312; on x 15800 the middle is 203-209 in chip 2), and the line's body south of
+  them is x 15791-15803 (`px.py row 8320 15770 15824 3 metal,metal1`: 190-234 / 136-227).
+- The hole's bright centre is y 8282-8294 on x 15796, 5 px north of the drawn centre and inside the drawn contact.
+
 ## Ports
 
 | Name | Layer | Where | Direction | What |
@@ -940,7 +1063,9 @@ left is not this file's tracing:
 2. **`rdp3`'s cells, as placed here** (geometry only; "Run 5", piece `strips`): `rdp3_mpd`'s notch lies 7-16 px east of
    where it is drawn; `rdp3_mpd1` has the notch too and is drawn 13 px (land) and about 29 px (gate arm) short at its
    west end. For R95's `rdp3` part. Also R80's last question (does the latch cell's strap-track piece touch the q drain
-   it sits on) and R99 are `rdp3`'s.
+   it sits on) and R99 are `rdp3`'s. And at row RC's west end (the copy `r0_b7`, under the rail x 13783) the cell's VSS
+   land ends at y about 10692: its contact (30 x 58) and corner piece are drawn 25-50 px further south, over field
+   ("Run 6", piece A; the same nets).
 3. What `tc1_o2950` and `tc1_o4280` do is `tc1`'s (both equations are marked by `tc1`'s own uncertain items).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
