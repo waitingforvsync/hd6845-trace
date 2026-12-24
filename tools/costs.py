@@ -22,6 +22,12 @@ note that quotes a tools/t.sh command) is not a run of it. So does a response li
 EXCUSED below (single responses excused by the owner, each with its reason; the report lists
 those it met under "excused").
 
+Claude Code deletes transcripts after 30 days unless ~/.claude/settings.json sets a longer
+"cleanupPeriodDays". What an earlier report counted and the transcripts no longer hold is kept:
+the report is compared with the one already in costs/, and the part that is gone goes into its
+"kept" block, which every later report carries on and which all the totals include. Before
+2026-12-24 a report simply shrank (Matt's lost 17-21 November, $1,125 that way).
+
 Writes costs/<NAME>.json (NAME defaults to git's user.name): totals, and the split by package,
 model and day. Only numbers leave the transcripts: no text, no file contents. The dashboard
 (tools/dashboard.py) adds up every costs/*.json; commit yours with your package's merge.
@@ -29,6 +35,7 @@ The merge gate (tools/mergecheck.py) reads the models recorded for your package:
 done with Claude Fable 5.2 (user, 2026-11-17).
 """
 import argparse
+import bisect
 import collections
 import datetime
 import glob
@@ -337,33 +344,25 @@ def package_commits(who):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--who', default=git('config', 'user.name').strip() or 'unknown')
-    ap.add_argument('--out')
-    ap.add_argument('--print', action='store_true')
-    a = ap.parse_args()
-    commits = package_commits(a.who)
+def tally(rs, commits):
+    """The totals of these responses and their split by model, package and day, unrounded."""
     times = [c[0] for c in commits]
-    import bisect
-    by_pkg = collections.defaultdict(lambda: dict(cost=0.0, review_cost=0.0, responses=0, models=collections.Counter()))
-    review_total = 0.0
-    by_model = collections.defaultdict(lambda: dict(cost=0.0, responses=0))
-    by_day = collections.defaultdict(float)
-    tot = collections.Counter()
-    total_cost, unknown = 0.0, set()
-    rs = responses()
+    r = dict(cost=0.0, review_cost=0.0, responses=len(rs), tokens=collections.Counter(), unpriced=set(),
+             by_model=collections.defaultdict(lambda: dict(cost=0.0, responses=0)),
+             by_package=collections.defaultdict(lambda: dict(cost=0.0, review_cost=0.0, responses=0, models=collections.Counter())),
+             by_day=collections.defaultdict(float))
+    by_pkg = r['by_package']
     for t, sess, model, u, review, side, tt in rs:
         tok, cost, known = price(model, u)
         if not known:
-            unknown.add(model)
-        total_cost += cost
+            r['unpriced'].add(model)
+        r['cost'] += cost
         if review:
-            review_total += cost
-        tot.update(tok)
-        by_model[model]['cost'] += cost
-        by_model[model]['responses'] += 1
-        by_day[t.date().isoformat()] += cost
+            r['review_cost'] += cost
+        r['tokens'].update(tok)
+        r['by_model'][model]['cost'] += cost
+        r['by_model'][model]['responses'] += 1
+        r['by_day'][t.date().isoformat()] += cost
         i = bisect.bisect_left(times, t)
         pk = []
         if not side and i < len(commits) and (commits[i][0] - t).total_seconds() <= 6 * 3600:
@@ -376,27 +375,135 @@ def main():
                     mine |= tt[j][1]
                     j += 1
                 pk = [p for p in pk if p in mine]
-        for p in pk or ['(coordination)']:
+        for p in pk or [COORD]:
             by_pkg[p]['cost'] += cost / max(1, len(pk))
             if review:
                 by_pkg[p]['review_cost'] += cost / max(1, len(pk))
             by_pkg[p]['responses'] += 1
             by_pkg[p]['models'][model] += 1
+    return r
+
+
+COORD = '(coordination)'
+EMPTY = dict(cost=0.0, review_cost=0.0, responses=0, tokens={}, by_model={}, by_package={}, by_day={})
+
+
+def combine(a, b, sign=1):
+    """a + b, or with sign=-1 what a has more than b. The totals are exact; an entry of a split
+    never goes below zero and is dropped at zero. (A response can move from coordination to a
+    package between two reports, when the commit it belongs to follows; a negative count left by
+    that could hide a model from the merge gate.)"""
+    def add(x, y):
+        if isinstance(x, dict) or isinstance(y, dict):
+            x, y = x or {}, y or {}
+            out = {k: add(x.get(k), y.get(k)) for k in list(x) + [k for k in y if k not in x]}
+            return {k: v for k, v in out.items() if (v if isinstance(v, dict) else v > 0.005)}
+        return max(0, (x or 0) + sign * (y or 0))
+    r = {k: a[k] + sign * b[k] for k in ('cost', 'review_cost', 'responses')}
+    r.update({k: add(a[k], b[k]) for k in ('tokens', 'by_model', 'by_package', 'by_day')})
+    for v in list(r['by_model'].values()) + list(r['by_package'].values()):
+        v.setdefault('cost', 0.0)
+        v.setdefault('responses', 0)
+    for v in r['by_package'].values():
+        v.setdefault('review_cost', 0.0)
+        v.setdefault('models', {})
+    return r
+
+
+def rounded(r):
+    """A tally as it stands in the report."""
+    return dict(cost=round(r['cost'], 2), review_cost=round(r['review_cost'], 2), responses=r['responses'], tokens=dict(r['tokens']),
+                by_model={k: dict(cost=round(v['cost'], 2), responses=v['responses']) for k, v in r['by_model'].items()},
+                by_package={k: dict(cost=round(v['cost'], 2), review_cost=round(v['review_cost'], 2), responses=v['responses'],
+                                    models=dict(v['models']))
+                            for k, v in sorted(r['by_package'].items(), key=lambda kv: -kv[1]['cost'])},
+                by_day={k: round(v, 2) for k, v in sorted(r['by_day'].items())})
+
+
+def previous(name):
+    """The report this one follows: the working tree's, or main's when that one is missing or
+    unreadable (a merge conflict). None when there is neither."""
+    try:
+        texts = [open(os.path.join(ROOT, 'costs', name)).read()]
+    except OSError:
+        texts = []
+    for text in texts + [git('show', 'origin/main:costs/' + name)]:
+        try:
+            rec = json.loads(text)
+        except ValueError:
+            continue
+        if isinstance(rec, dict) and rec.get('responses') and rec.get('last') and 'by_day' in rec:
+            return rec
+    return None
+
+
+def kept_part(prev, rs, commits):
+    """What the earlier report counted and the transcripts no longer hold: its own "kept" block,
+    and whatever has gone since. The earlier report without that block is what it read from the
+    transcripts then; the responses up to its last one are what is left of that now."""
+    if prev is None:
+        return None
+    kept = prev.get('kept')
+    then = dict(prev, cost=prev['total_cost'])
+    if kept:
+        then = combine(then, kept, -1)
+    now = tally([r for r in rs if r[0] <= ts(prev['last'])], commits)
+    if now['responses'] >= then['responses']:
+        return kept
+    # Deleted for age, it is the old days that go. The last two weeks gone mean other transcripts (a second
+    # machine under the same name): keeping those would count them twice when the first one reports again.
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=14)).date().isoformat()
+    recent = lambda r: sum(v for k, v in r['by_day'].items() if k > since)
+    if recent(now) < recent(then) / 2:
+        print('costs: WARNING: the report in costs/ counts %d responses up to %s, these transcripts hold %d of them, and the\n'
+              '  last two weeks are missing too. Is this another machine, or a moved checkout? Nothing of that report is carried\n'
+              '  on: do not commit this one before that is settled.' % (then['responses'], prev['last'][:10], now['responses']))
+        return kept
+    gone = combine(then, now, -1)
+    # What the splits do not account for (see combine) is coordination.
+    short = {k: gone[k] - sum(v[k] for p, v in gone['by_package'].items() if p != COORD) for k in ('cost', 'review_cost', 'responses')}
+    if COORD in gone['by_package']:
+        gone['by_package'][COORD].update({k: max(0, v) for k, v in short.items()})
+    print('costs: %d responses ($%.2f) of the earlier report are no longer in the transcripts; kept from it.\n'
+          '  Claude Code deletes transcripts after 30 days: "cleanupPeriodDays" in ~/.claude/settings.json sets a longer time.'
+          % (gone['responses'], gone['cost']))
+    return rounded(combine(kept or EMPTY, gone))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--who', default=git('config', 'user.name').strip() or 'unknown')
+    ap.add_argument('--out')
+    ap.add_argument('--print', action='store_true')
+    a = ap.parse_args()
+    commits = package_commits(a.who)
+    rs = responses()
+    name = '%s.json' % re.sub(r'[^A-Za-z0-9_.-]+', '_', a.who)
+    prev = previous(name)
+    kept = kept_part(prev, rs, commits)
+    scan = tally(rs, commits)
+    tot = rounded(combine(scan, kept) if kept else scan)
+    first = [rs[0][0].isoformat()] if rs else []
+    last = [rs[-1][0].isoformat()] if rs else []
+    if kept:
+        first.append(prev['first'])
+        last.append(prev['last'])
     rec = dict(who=a.who, generated=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
-               price_source=PRICE_SOURCE, unpriced_models=sorted(unknown), responses=len(rs),
-               first=rs[0][0].isoformat() if rs else None, last=rs[-1][0].isoformat() if rs else None,
-               total_cost=round(total_cost, 2), review_cost=round(review_total, 2), tokens=dict(tot),
-               by_model={k: dict(cost=round(v['cost'], 2), responses=v['responses']) for k, v in by_model.items()},
-               by_package={k: dict(cost=round(v['cost'], 2), review_cost=round(v['review_cost'], 2), responses=v['responses'],
-                               models=dict(v['models']))
-                           for k, v in sorted(by_pkg.items(), key=lambda kv: -kv[1]['cost'])},
-               by_day={k: round(v, 2) for k, v in sorted(by_day.items())})
-    if excused_met:
-        rec['excused'] = dict(sorted(excused_met.items()))
-    out = a.out or os.path.join(ROOT, 'costs', '%s.json' % re.sub(r'[^A-Za-z0-9_.-]+', '_', a.who))
-    os.makedirs(os.path.dirname(out), exist_ok=True)
+               price_source=PRICE_SOURCE, unpriced_models=sorted(scan['unpriced']), responses=tot['responses'],
+               first=min(first, key=ts, default=None), last=max(last, key=ts, default=None),
+               total_cost=tot['cost'], review_cost=tot['review_cost'], tokens=tot['tokens'],
+               by_model=tot['by_model'], by_package=tot['by_package'], by_day=tot['by_day'])
+    excused = dict((prev or {}).get('excused') or {}, **excused_met) if kept else excused_met
+    if excused:
+        rec['excused'] = dict(sorted(excused.items()))
+    if kept:
+        rec['kept'] = kept
+    out = a.out or os.path.join(ROOT, 'costs', name)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     json.dump(rec, open(out, 'w'), indent=1)
-    print('costs: %s, %d responses, $%.2f API-equivalent (review $%.2f) -> %s' % (a.who, len(rs), total_cost, review_total, os.path.relpath(out, ROOT)))
+    print('costs: %s, %d responses, $%.2f API-equivalent (review $%.2f%s) -> %s' % (
+        a.who, rec['responses'], rec['total_cost'], rec['review_cost'],
+        ', $%.2f kept from transcripts since deleted' % kept['cost'] if kept else '', os.path.relpath(out, ROOT)))
     if a.print:
         for k, v in list(rec['by_package'].items())[:15]:
             print('  %-16s $%9.2f  %6d responses' % (k, v['cost'], v['responses']))

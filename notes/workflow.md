@@ -254,7 +254,10 @@ width and a direction in a comment. The rule since 2026-11-17:
 
 First write and commit your cost report: `python3 tools/costs.py`, then
 `tools/ship.sh "Cost report" costs/*.json`. It reads this machine's Claude Code transcripts and
-records only numbers (tokens and API-equivalent dollars by package, model and day). The
+records only numbers (tokens and API-equivalent dollars by package, model and day). Claude Code
+deletes transcripts after 30 days unless `cleanupPeriodDays` in `~/.claude/settings.json` is
+longer; what an earlier report counted and the transcripts no longer hold stays in the report, in
+its `kept` block (since 2026-12-24), so merge main first: the report in `costs/` is what it is kept from. The
 dashboard adds the reports up, and the gate reads the models: **tracing here is done with
 Claude Fable 5.2**, the project's default model (`.claude/settings.json`), and the gate fails a
 package that anything else worked on.

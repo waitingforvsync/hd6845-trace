@@ -7183,3 +7183,23 @@ and the handoff pass for the ten runs will add one.
 **For the coordinator**: eleven files wait in `handoffs/`. One is stale and must be removed without being applied,
 `handoffs/larr-20261224-142556-53eb12e.md` (the body of `larr` run 3, sent by mistake; `handoffs/larr-20261224-142630-53eb12e.md` is the right one).
 `pads`' handoff proposes an ambiguity for gate 0's tie band.
+
+## 2026-12-24 22:30 UTC  Cost reports no longer shrink (`tools/costs.py`); Matt's 17-21 November restored
+
+The user noticed that the API-equivalent total was lower than the day before: 10,877 dollars on the dashboard against 11,757
+on 2026-12-23. `tools/costs.py` rebuilt each report from the Claude Code transcripts still on the machine, and Matt's no longer
+reach back before 2026-11-21 19:53 UTC. Claude Code deletes them after 30 days unless `cleanupPeriodDays` in
+`~/.claude/settings.json` is longer (that this is what happened there is inferred from the dates). The first report of
+2026-12-24 (6f23a9b3) so lost 1,125.44 dollars of 17-21 November. It is the only drop in the history of any report.
+
+- **`tools/costs.py`** (the user's go-ahead) compares with the report already in `costs/`: what that one counted and the
+  transcripts no longer hold goes into its `kept` block, which later reports carry on and every total and split includes. If the
+  last two weeks are missing too (another machine under the same name), it warns and keeps nothing. With nothing lost
+  the report is as before. Tested on this machine's responses with the older sessions left out, once and twice over: the totals, days, models and packages
+  of the full report each time, where the old tool gave 3,642 dollars of 5,244.
+- **`costs/Matt_Godbolt.json`** restored: 1,955.93 -> 3,081.37 dollars. The `kept` block is the report of 2026-11-21 (e7454424),
+  which equals what was lost package by package, and 2.17 dollars of coordination after it, known only from the daily figures: its
+  responses and tokens are not in the counts. All reports together: 12,002 dollars.
+- The `cost` column of `notes/progress.tsv` was not affected: no line was written while the total was low.
+
+**For contributors**: a longer `cleanupPeriodDays` still helps, since a report can keep only what an earlier one counted.
