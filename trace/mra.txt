@@ -305,7 +305,8 @@ D 11780,17021:11832,17064                 # load strip: line B's box (full heigh
 D 11826,17032:11914,17060                 # channel (the strip under the block is y ~17032-17060: px.py col 11870 17006 17070 2
                                           # metal,metal1,acid: edge lines y 17030-17032 and 17058-17062 across the poly; drawn
                                           # y 17018-17062 until review round 4, so W is about 28, not 44) |
-D 11910,17021:11955,17068                 # VCC box (full height from x ~11910; review round 5)
+D 11910,17021:11963,17068                 # VCC box (east edge x ~11963, drawn 11955 until round 15: px.py row 17046 11950 11972 2 metal1,acid1b)
+                                          # (full height from x ~11910; review round 5)
 C 11805,17040 s=30x32                     # line B to the load strip
 C 11934,17046 s=30x32                     # VCC rail (run 15, R11: on its ring, centre x 11928-11942, y 17040-17052 in both metal
                                           # shots; drawn at 11925,17040 until then)
@@ -421,6 +422,8 @@ N M 12285,9950 rc0_q_buf
 # x 12360 and east of x 12384 on the same rows (textmap.py 12340 12394 12404 12444 2, third map), where the row
 # above has green right across in every other row (px.py col 12372 11931 11963 2: r9). So rc0_q_buf is rc0_q_buf.
 M 12285,12404 x12370 y12446 w=12
+M 12362,12398:12382,12446                 # the leg is about 20 px wide (edge lines x 12360-12362 and 12380-12384: px.py row 12419
+                                          # 12352 12392 2 metal,metal1; review round 15)
 M 12286,13030 y13042 w=18                 # the second piece: free ends y 13030 and y 14965, rows r11-r14 in the cell mra_rowm
 M 12286,14953 y14965 w=18
 N M 12285,14000 cnt_la_b
@@ -438,9 +441,9 @@ N M 12285,16000 cnt_la_c
 #       x 11880-11883 for y 10000-10320 (px.py row Y 11868 11900 3 metal,metal1).
 @cell mra_rowm
 M 12285,9915 y10196 12295,10210 y10298 12285,10314 y10403 w=18
-M 11882,9995:11900,10340
-M 11875,10328:11900,10372                  # run 15 (R11): the rail's metal bulges west round the NOR load's contact too (edge line
-                                          # x ~11872-11876 on y 10330-10370 in five rows: px.py row 10348+dy / 10366+dy 11864 11902 2 metal,metal1)
+M 11882,9995:11900,10372                  # to y 10372 since run 15 (R11; y 10340 until then): the widening runs on past the NOR load's
+                                          # contact (edge line x ~11882, body from x 11885-11888 at y 10364 as at y 10110; the line
+                                          # x 11871-11873 beside it is the VCC box's outline: px.py row 10348 / 10364 11866 11894 1 --r 0; round 15)
 @end
 @inst mra_rowm 0,-2646
 @inst mra_rowm 0,-2169
@@ -788,7 +791,7 @@ D 12547,10012:12610,10088                 # node u above the band | channel | no
 # --- L3 (the counter's clear line: rc_l3 in rows r4-r10; "ck_a" in the notes of runs 1-4): contact to a poly pad; the
 #     poly runs down as a gate between na ({}_nx_g) and the vss rail's diffusion
 M 12572,10095:12610,10130
-P 12578,10093:12619,10131                 # poly pad
+P 12568,10093:12619,10131                 # poly pad (west edge x ~12568 in the clean shot, drawn 12578 until round 16)
 C 12592,10113
 P 12578,10125:12600,10203                 # gate
 D 12543,10152:12684,10192                 # na | channel | diffusion under the strap bar
@@ -1156,6 +1159,8 @@ D 12828,10320:12870,10364                 # box: left end of the feedback device
 # --- strap B: inner box -> down x 12852-12868 -> contact on the large poly
 M 12838,10065:12880,10108
 M 12852,10100:12868,10300
+M 12858,10210:12871,10254                 # the strap's body lies x ~12861-12870 on y 10214-10250 (px.py row 10224 / 10240 12844 12878 2
+                                          # metal,metal1; review round 16)
 M 12840,10272:12876,10310
 C 12858,10292
 
