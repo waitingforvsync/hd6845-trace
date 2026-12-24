@@ -1976,8 +1976,8 @@ rectangles here carry (run 11).
   85/60/25) and then the line's body at once (x 16834-16844). A dot of its own would put 10 px of frame, a gap and the
   line's edge line there. The centre begins 2 px east of where the line's own east edge line lies further north (minimum
   at x 16852-16854 on the row y 17262), so the foot's metal overlaps the line's.
-- The line widens and brightens on the foot's rows (bright to x 16848 at y 17276-17290 against x 16846 above) and ends
-  flush with the foot's south edge (y 17308); in chip 1's metal shot one dark outline runs round the foot and the line's
+- The line ends flush with the foot's south edge (y 17308) and nothing runs on south (on the foot's rows its body is
+  about 4 px narrower than at y 17262, the hole's wall taking its east edge; corrected from the review, round 11); in chip 1's metal shot one dark outline runs round the foot and the line's
   end (view at 5x), and in the clean shot one protected cream shape with pits at the contact.
 
 ### Not done (run 12)
@@ -2495,6 +2495,38 @@ slab's interior" only in wording: it crosses under the corner without a contact 
 Recorded 2026-11-28 08:52 +0000.
 
 Round 10: no findings that change a connection.
+
+### Round 11 (full review), 2026-12-24, run 12: re-read item R11, pieces A-D (a batch of four re-reads)
+
+One fresh reviewer (Claude Fable 5.2) at commit c893701c, images in `cache/scratch/bd2/review-11/` (12). Told to suspect:
+piece D's 6 px dip between `d7_c`'s line and the foot (a hole's wall, or two metals' edges with a gap), against the free
+dot (16947,16865); the same for piece A's dip at x 16267-16273 and whether the thin metal begins at the pad; in piece C the
+dark, near-neutral centres of (16166,17037) and (16384,17169) in the clean shot, chip 2's dim centre at (16296,16690),
+whether the 15-20 px dark stretches beside each pad are rings or breaks, and whether a neighbouring line is the one in
+contact.
+
+What it checked (text maps and profiles at 1-3 px, views at 5x in `metal`, `metal1`, `acid1b`, and 1.3x of the bundle):
+
+- D: joined. The dip is about 8 px (minimum 82 in chip 2's red) against the line's free east edge on the row y 17262 (one
+  line of about 10 px, minimum 78) and the free dot's 14 px frame on both sides (minima 49 and 29); the foot's east frame
+  is 14 px like the dot's. One outline round the line's end and the foot in both chips; one cream L with pits in the
+  clean shot.
+- A: joined. The dip is shallow against the west ring; the body is unbroken from x 16264 to 16282 on y 15482-15486 in both
+  chips; the thin metal's columns are dark or bare north of y 15462; the bars further down the thin metal are poly edges
+  (the clean shot is protected throughout).
+- B: one rail; both edge lines on every 3 px row from y 15736 to 15883 in both chips, the only bar right across the 6 px
+  at y 15766 (the land's north edge).
+- C: all six as drawn. `tl5_tracks.py v` gives the same rings, alike north and south, dark and not bare ground or orange;
+  the line lies on the pad's own columns on both sides; the neighbouring lines cross each row with 8-11 px bars and solid
+  poly in the clean shot. At (16166,17037) and (16384,17169) chip 1's fringed shot is green at the centre, chip 2's near
+  neutral, the clean shot pitted; at (16296,16690) chip 2 is blemished and chip 1 has ring and centre.
+
+Findings: none. One remark on the notes' wording (the line's body on the foot's rows is narrower, not wider), corrected in
+piece D's text; no geometry and no connection. Not checked by the reviewer: `tools/follow.py` was not run; chip 1's
+fringed shot was read at two taps only; piece B's metal over the land rests on the edge lines and the clean shot (the
+metal shots are mottled there); the `?M` over the boxed cell at (16277,15563) is outside the batch.
+
+Round 11 (at c893701c): no findings.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
