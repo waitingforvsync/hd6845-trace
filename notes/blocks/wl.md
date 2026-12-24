@@ -525,3 +525,9 @@ Connections before and after the fix:
 `.venv/bin/python tools/sameconn.py e28d0a41` ends `connections identical`.
 
 Round 2 (at e28d0a41): no findings that change a connection.
+
+## Corrections (coordinator, from the handoffs of 2026-12-24)
+
+- Run 3, piece E (the copy's tab at (2604,7284), read there on views only): profiled in `ur` run 7 (piece E) and as drawn. The two dark lines
+  at x ~2631 and x ~2641 on the tab's rows are the diffusion box's east outline and the poly column's west edge under the rail, which is one
+  metal 46-50 px wide.

@@ -23,7 +23,7 @@ these equations firm, read: firm for the gate, marked for the input named here.*
 
 | Input | Equations it feeds | What the join rests on |
 |---|---|---|
-| `rst_ck` | `fld_a_in`, `rcs_a2`, `tc2_r5589`, `tcw_o3820`, `tl1_w3636`, `tl1_w4678`, `tl1_w4703`, `tl3_e4243`, `tl3_e4720`, `tl3_e4852`, `tl3_w4978`, `tl4_w4545` | where its driver's drain meets the load's tie box, `inrow` gate 0 (`?D 13831,18356:13848,18400`; `notes/blocks/pads.md`, run 2; the pull-down itself is firm since 2026-12-24) |
+| `rst_ck` | `fld_a_in`, `rcs_a2`, `tc2_r5589`, `tcw_o3820`, `tl1_w3636`, `tl1_w4678`, `tl1_w4703`, `tl3_e4243`, `tl3_e4720`, `tl3_e4852`, `tl3_w4978`, `tl4_w4545` | where its driver's drain meets the load's tie box, `inrow` gate 0 (AMB-081: `?D 13831,18356:13848,18400`; `notes/blocks/pads.md`, run 2; the pull-down itself is firm since 2026-12-24) |
 | `dbus_le` | `dl#_q`, `dl#_q_n` (16) | the thin metal over four output boxes (AMB-056) |
 | `hc2` | `r0c_b2_*`, `r0hc_s3_*`, `r1c_b2_*`, `r2c_b2_*` (8) | the poly run (13520,15390) to (13030,15497) (R97) |
 | `wr_data_lat`, `ar_load_n`, `bd2_rs_n` | `wr_stb_n`, `ar_load`, `rd_data_e` | one box each in `bd2` (R96) |
@@ -570,5 +570,5 @@ So that silence is not read as knowledge:
   (firm, 2026-12-19); not R10's and R11's part and the blink as a whole.
 
 The list of what is assumed, with the evidence for and against each, is
-`notes/ambiguities.md` (AMB-001 to AMB-080). Work still to re-check before anything is
-simulated is the "Re-read list" in `notes/work-packages.md` (R1-R99).
+`notes/ambiguities.md` (AMB-001 to AMB-081). Work still to re-check before anything is
+simulated is the "Re-read list" in `notes/work-packages.md` (R1-R100).

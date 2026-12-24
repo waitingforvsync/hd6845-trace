@@ -2112,3 +2112,18 @@ the latch in `bd1`'s column.
 Tracer and reviewer both read it at 1 px in five shots; these photographs do not settle it.
 
 **Settle by: simulate.** Without the join the half-line match would never reach its latch, which would show in the vertical sync of an interlaced picture.
+
+## AMB-081: `inrow` gate 0, does the pull-down's drain enter the load's tie box? (13836-13846, 18352-18396) (2026-12-24)
+
+From `pads` run 2 (Matt Godbolt; `notes/blocks/pads.md`, piece 4; it takes the place of re-read item R92). The band lies between the drain
+strip (x 13822-13834) and the box `B 13838,18356:13878,18400`, and is **drawn `?D 13831,18356:13848,18400`**. It alone marks `rst_ck` = NOT `rst_a_n`.
+
+- **A (adopted)**: the drain enters the box: the band is the box's ring, and `rst_ck` = NOT `rst_a_n`.
+- **B**: it does not: the load's gate and the output poly lie on no diffusion and `rst_ck` has no driver.
+
+One dark band of 10-12 px on every row in the two chip-2 shots and chip 1's metal shot, no ground colour in it, in line with the strip's edge
+above and below the box. A ring where a diffusion enters looks so, and so does a box beside another feature's edge (traps 24, 42, 46). The
+clean shot is dark over the box. Review round 1 could not decide it either ("leans joined, `?D` is right"). Would settle it: a sharper
+stripped shot, or a copy of the build under a thin metal (`tools/findcell.py` with 13722,18262:13890,18508: not tried).
+
+**Settle by: harmless.** Reading B is not a circuit, and every load on `rst_ck` already assumes A.

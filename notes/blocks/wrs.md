@@ -75,3 +75,8 @@ numbers (`sel`). Nothing in this block tests that independently except the four 
 
 `tc1_g`, `tc1_i`. The
 nets of the four rows still carry `cdp1_`/`cdp2_` names (queue).
+
+## Corrections (coordinator, from the handoffs of 2026-12-24)
+
+- Geometry, not changed (`bd1` run 7): `wr_r8`'s contact is drawn at (13386,17127); its centre is x 13386-13396 (`trace/bd1.txt` has the same pad
+  at (13392,17126)). Same net.

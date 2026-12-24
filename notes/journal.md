@@ -7203,3 +7203,31 @@ reach back before 2026-11-21 19:53 UTC. Claude Code deletes them after 30 days u
 - The `cost` column of `notes/progress.tsv` was not affected: no line was written while the total was low.
 
 **For contributors**: a longer `cleanupPeriodDays` still helps, since a report can keep only what an earlier one counted.
+
+## 2026-12-24 22:40 UTC  Ten handoffs applied (`cdp2`, `bd1`, `bd2`, `wl`, `clock`, `rdp2`, `pads`, `mra`, `ur`, `larr`); R92 done; AMB-081 and R100 new
+
+Coordinator (Tom Seddon's session, Claude Opus 5.6). Matt Godbolt's runs of 2026-12-24, all re-reads: `cdp2` run 3 (R6; 6f23a9b3) and, for R11,
+`bd1` run 7, `bd2` run 12, `wl` run 3, `clock` run 5, `rdp2` run 6, `pads` run 2 (also R25, R92), `mra` run 15, `ur` run 7 and `larr` run 11.
+An eleventh file, `handoffs/larr-20261224-142556-53eb12e.md`, was `larr` run 3's text of 2026-12-17, sent by mistake (the right one says so):
+removed without being applied.
+
+**What changed in the circuit**: one connection. In `cdp2` the through track b of s3..s7 had been drawn through its pad at the top of row C into
+the cell's metal; it ends on the pad, and six pieces of metal hang on nothing (`cdp2_c_s#_bfloat`; 2,569 to 2,574 nets). In `inrow` the L arm of
+the R/W, RS and CS input gates is a second pull-down (5,418 to 5,421 transistors). No equation changed. R11's contacts are as drawn in all nine files.
+`tools/sameconn.py 244ab835` over all files: 20 differences, every one those pieces' names or the refresh's `ra4_drv_in`.
+
+**Lists.** R92 done: gate 0's pull-down is firm, and what still marks `rst_ck` = NOT `rst_a_n`, the 10 px between its drain and the load's
+tie box, is **AMB-081** (new, as `pads`' handoff proposed; settled by nothing but a sharper shot, and harmless). Cut back: R6 (left: `cdp3`, `cdp4`,
+`rdp3`, `areg`), R11, R12 (557 `?` items), R25 (left: the RES/LPSTB, CLK and E buffers), R95. R11's Block column names the files that are left, with their
+counts, as three of the handoffs asked, so that `tools/nextwork.py` can tell when a waiting handoff speaks of it. **R100 is new** and was not
+proposed: `cdp2`'s handoff left slice 1's VCC rail, which no drawn metal feeds, "for whoever closes the supply metal", and no row held that.
+
+Also: AMB-081 in `notes/operation.md`; corrections in the notes of `mra`, `wl`, `ral`, `wrs` (geometry only). Nothing in `floorplan.txt` to trim.
+Not taken up: a port line for each `*_drv_in` poly end of `pads_out` (`pads`' proposal of 2026-12-10, still open).
+
+**Checked here**: overlays at `cdp2`'s pad (9334,7517), the R/W input gate (14626-14689, 18286-18375) and gate 0's tie, all as described; the other
+seven runs changed no connection and were not looked at. 2,574 nets, 5,421 transistors, 0 errors, 0 warnings; 1,454 of 1,648 equations firm, 47 INPUT?,
+147 DEPENDS; 0 names outside the glossary, no former names in the documents.
+
+`out/` is as the refresh of this evening built it (41ca4483): rebuilt here to check, it is the same circuit net for net and the same floor plan,
+only numbered and ordered differently on this machine, so it is not committed again.

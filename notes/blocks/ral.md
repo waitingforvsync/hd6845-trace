@@ -548,3 +548,8 @@ right (one turns up at x 14390-14420).
   metals lie at x 14336 and x 14360 (`tools/rab_run.py h 4636 13750 14850 --min 5`). The same in `trace/r9c.txt`.
 - The end polys of bits 0 and 1 enter the input boxes (13988-14016, 4480-4510) and (14422-14450, 4480-4510): "consistent with entry, no more" for
   `rab`'s reviewer (one dark band, trap 46). The five boxes are on the list of R81.
+
+## Corrections (coordinator, from the handoffs of 2026-12-24)
+
+- Geometry, not changed (`wl` run 3): `rst_cnt`'s metal into the pad (11392,7210) is drawn x 11390-11402 (`x11396 ... w=12`); its body lies
+  between edge lines at x 11384 and 11406 (`trace/wl.txt` draws it x 11383-11405).

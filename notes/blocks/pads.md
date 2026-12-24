@@ -282,7 +282,7 @@ R25 also names the RES/LPSTB buffers and the CLK and E buffers: not read in this
 
 ### Ambiguities (run 2)
 
-1. **Gate 0's tie, (13836-13846, 18352-18396)**: does the pull-down's drain strip enter the load's tie box? Readings: (a) it
+1. **Gate 0's tie, (13836-13846, 18352-18396)** (AMB-081): does the pull-down's drain strip enter the load's tie box? Readings: (a) it
    does, the band is the box's ring: `rst_ck` = NOT `rst_a_n`; (b) it does not: the load gate and the output poly touch no
    diffusion and `rst_ck` has no driver. Working assumption (a), marked `?D`. Would settle it: a sharper stripped shot of the
    box, or a copy of this build under a thin metal (none looked for in this run: `tools/findcell.py` with 13722,18262:13890,18508).

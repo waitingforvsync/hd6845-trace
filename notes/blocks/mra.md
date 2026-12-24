@@ -2914,3 +2914,9 @@ Wiring channel, from the second run: seven vertical metal lines
 - The VCC trunk "not drawn beyond y 17100": drawn to the VCC band (`busb` run 1, 2026-12-17, piece `vt`).
 - "Run 8", where it says `wr_r12`'s `?M` stays: firm since `regs` run 7 (2026-12-19; AMB-040).
 - `r4_b0_q` and `r7_b0_q` are R4's and R7's bit 0 (`rdp2` run 2, 2026-12-19).
+
+## Corrections (coordinator, from the handoffs of 2026-12-24)
+
+- Geometry, not changed (`ur` run 7): at `ur`'s row sl0 the hole of the cell's contact `C 12068,10335` (`mra_chain`) is centred about
+  (3261,10895), 5-6 px north of the placed contact (3261,10901), and the rail bulges west round it to x ~3242
+  (`tools/textmap.py 3230 10850 3336 11012 3`; review round 6 there: (3262,10896)). Not measured in the master.
