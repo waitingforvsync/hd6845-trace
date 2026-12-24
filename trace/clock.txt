@@ -382,7 +382,7 @@ D 10152,19447:10198,19468          # foot of the tail, under the box
 D 10178,19410:10198,19468          # tail of the ck_n2 diffusion south of col C2 (green in the clean shot; no edge line across at y 19420)
 M 10075,19254:10120,19440          # col C1, VCC (its top is the spread's upper edge)
 C 10088,19258:10113,19415
-M 10180,19195:10215,19400          # col C2, ck_n2
+M 10174,19195:10215,19400          # col C2, ck_n2 (west edge line x 10168-10172 at y 19250-19362: review round 7; drawn from 10180 until then)
 C 10183,19265:10208,19390
 M 9990,19203:10215,19231           # strap along the top (edge lines y 19202 and 19232 at x 10080) to the pad at its left end
 M 9965,19193:10020,19232           # ... the pad (review round 5)
@@ -408,7 +408,7 @@ P 9920,19355:9940,19779            # F2: ck_out to VSS
 P 9989,19355:10012,19779           # F3: ck_ga to VSS
 M 9805,19385:9840,19725            # col B1, VSS
 C 9808,19410:9837,19715
-M 9805,19385:9980,19410            # ... strap to col B3
+M 9805,19385:9980,19415            # ... strap to col B3 (edge lines y 19384-19386 and 19416-19418: review round 7)
 M 9940,19385:9980,19800            # col B3, VSS
 C 9947,19402:9973,19715
 M 9880,19440:9905,19790            # col B2, ck_out

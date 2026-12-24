@@ -14,7 +14,7 @@ end of the gate poly** (the two `?B` at the plates' top corners were not there; 
 (130/36, new: the output pull-up's gate is not bootstrapped). The package extracted alone reports two errors, "no metal over it",
 for the contacts (12690,19183) and (12690,19337): their metal is `padring`'s leg (piece `vcce`), and the full extraction has none.
 **Run 5 (2026-12-24): re-read item R11**, the five contacts that two metal items touch (`tools/padjoin.py --file clock`): all as
-drawn, nothing redrawn ("Run 5" below; review round 7).
+drawn ("Run 5" below; review round 7: two metal edges moved 5-6 px, no connection changed).
 
 ## Not done
 
@@ -836,7 +836,7 @@ Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby o
 `.venv/bin/python tools/padjoin.py --file clock` lists five contacts that one metal item covers and another only grazes.
 Each was measured in both metal shots, the three of the output stage on one view of both metal shots at 1.9x
 (`r11_top.png`, and `r11_top_tr.png` with the trace), piece D also at 5x (`r11_D.png`) and piece A at 3x (`r11_A2.png`), all
-in `cache/scratch/clock/`. Five pieces, one batch. **All are as drawn; no connection changes and no geometry changed.**
+in `cache/scratch/clock/`. Five pieces, one batch. **All are as drawn; no connection changes and no geometry changed** by the tracing; the review (round 7) then moved two metal edges by 5-6 px (piece D's strap, column C2), geometry only.
 Four of the five are a supply metal drawn as two rectangles (a rail and its turn, a column and the strap or spread it hangs
 from); one, piece C, decides a signal's connection (`ck_n2` to group B's gate poly).
 
@@ -1199,6 +1199,48 @@ tools/t.sh clock sameconn.py 6eb8673d           -> connections identical
 ```
 
 Round 6 (at 6eb8673d): no findings that change a connection.
+
+**Round 7: full review of run 5's batch** (re-read item R11, pieces A-E; 2026-12-24 12:10 -0600; one fresh agent, Claude Fable
+5.2, 7 images in `cache/scratch/clock/review-7/`), at commit 4f82c136. Covered: the five contacts of
+`tools/padjoin.py --file clock` and the two metal items at each. Told to suspect: at piece C the 6 px dip x 10020-10024
+between the strap and the pad (the poly's edge underneath, or a gap; trap 16's "dim is not a colour"), the strap's
+continuity to column C2 and C2's top, anything else leaving the pad; at piece D the four dark lines across the strap and
+whether the band is metal over the fingers; at pieces B and E the dark band between the spread and each column; at piece A
+whether the rail's lower edge line crosses the turn-down. Checked, at 4x or more in two shots and by profiles and text maps:
+
+- Piece C, correct: pad and strap one metal (row y 19223 metal-bright between the hole's wall and the dip, chip 2
+  220-226/165-175/81-85 on x 10010-10014); the dip one 6 px line at x 10020-10022 in both chips on rows y 19209-19227, at the
+  poly's east edge as chip 1's fringed shot has it and as it runs on south in the open. On rows y 19209-19216 chip 2 alone
+  reads orange between dip and hole (148-171/89-114/45-47, like open poly); chip 1's fringed shot decides: pale salmon
+  (202-223/133-164) across x 10004-10016 on every strap row, against 46-85/7-23 on the same poly in the open at y
+  19234-19250. `follow.py --gap 16` from the pad runs east to a corner (10184,19220) and south into C2, and from x 10100
+  west ends in the pad's centre; `tl5_tracks.py h` at y 19210 and 19216: no failure; C2 bright on y 19208-19236 with one 8 px
+  line at y 19238-19244 (group C's diffusion top edge); the hole green in chip 1's fringed shot, on the poly; bare ground
+  north and west of the pad, nothing undrawn.
+- Piece D, correct: the four dips 6-8 px each at the fingers' edges as seen in the open on row y 19428; the band's two edge
+  lines cross F1 and F2 in both chips and chip 1's fringed shot is pale on y 19388-19416; no hole over either finger; B3's
+  top bright on y 19388-19394 above the first ring.
+- Piece B, correct: one line x 10080-10082 on rows y 19288-19290 with metal both sides, against 12 px south of the spread;
+  one top edge line. Piece E, correct: one 6-8 px line x 9732-9736 with metal both sides on rows y 19286-19290 in both chips
+  (each chip has a blemish west of it, at different rows; the other chip is bright there). Piece A, correct: no edge line
+  crosses the turn-down at y 18848; pits in chip 2's stripped shot and a ring in chip 1 at the contact.
+- Not checked: the contacts of each column's strip below the first; anything outside the five places.
+
+Findings, both confirmed by the tracer in the photos, both **geometry only**, fixed:
+
+1. Piece D: the strap's lower edge line is y 19416-19418 (`px.py col 9895 19376 19426 2 metal,metal1`: bright y 19390-19412,
+   edge lines y 19384-19386 and 19416-19418); drawn to y 19410. Fixed: `M 9805,19385:9980,19415`. (`padjoin.py --file clock`
+   now lists a sixth contact, column B1's strip under the same strap: one metal, the strap's own end.)
+2. Column C2: its west edge line is x 10168-10172 and its east one x 10214-10216 (`px.py row` at y 19250, 19288, 19325,
+   19362); drawn x 10180-10215. Fixed: `M 10174,19195:10215,19400`; the east edge stays at 10215, where `ck_n2`'s strap to the
+   left array (`M 10215,19235:10353,19262`) abuts the column. The contact strip is left as drawn (its first hole's centre is
+   x about 10186, the reviewer's reading; the strip covers it).
+
+Connections before and after the fixes:
+`tools/t.sh clock sameconn.py 4f82c136`: `connections identical`;
+`.venv/bin/python tools/sameconn.py 4f82c136`: `connections identical`.
+
+Round 7 (at 4f82c136): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-22)
 
