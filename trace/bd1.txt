@@ -127,7 +127,7 @@ P 13553,15179:13583,15207
 C 13567,15193
 P 13552,15267:13583,15295
 C 13567,15281
-M 13567,15180 y16188 x13672 w=20   # X: track k11, then east along y 16188 (trunks: y 16175-16200)
+M 13567,15180 y16195 x13672 w=20   # X: track k11, then east along y 16195 (body y 16189-16203 in both metal shots; drawn at y 16188 until run 7)
 P 13657,16176:13688,16204          # X's tap: a poly leaves east from here (see the gate column)
 C 13672,16190
 M 13672,16178 y16610 w=20          # X south on x 13672 (drawn in trunks.txt from y 16600)

@@ -30,6 +30,9 @@ Trace: `trace/bd1.txt` (`@requires sel`, `@requires bd3`). Coordinates are metal
   that crosses the diffusion west of the rail, runs diagonally under the rail and turns south east of it as a column
   (run 1's "block") round the ground land's corner; G2's west arm is a channel too. See "Run 6".
 
+- **Run 7 (2026-12-24): re-read item R11 for this file**: the six contacts that two metal items touch
+  (`tools/padjoin.py --file bd1`) are as drawn; X's metal into its tap pad moved 7 px onto its body. See "Run 7".
+
 How the gate column was read: plain views are not enough. `tools/rdp3_sharp.py` at 4.3-6.4x
 with `acid1b` and a metal shot side by side, plus two text tools written for this block:
 `tools/bd1_map.py` (ASCII map of colour classes of `acid1b`, which separates poly from
@@ -974,6 +977,95 @@ the rail, trap 28); it is used under the rail and for edges.
 - Channel (unchanged): the lower ends of k4, k8 and `rst_lat`'s line on x 13435 in the field of diagonals below
   y 16740 (`eof`'s claimed region; R1's remainder); the diagonals at x 13150-13450, y 16680-16890. `wr_r9`,
   `wr_r11`, `wr_r10` west of x 14100 lie below y 17100, in `busc`'s region.
+- Whether `h_eq_r0` is high or low on a match (`rdp2`/`rdp3`); what `cdp4_w10808` does in `tr1` (run 5's list).
+
+## Run 7 (2026-12-24): re-read item R11, the six contacts that two metal items touch
+
+Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby on the pad) for this file.
+`.venv/bin/python tools/padjoin.py --file bd1` lists six contacts that one metal item covers and another only grazes.
+Each was read at 4-4.6x in both metal shots and measured; five pieces, one batch. **All six are as drawn; no connection
+changes.** One geometry correction (piece B). `trace/bd1.txt` extracts as before; the full extraction has 0 errors, 0
+warnings.
+
+Commands, all run in the working tree: `tools/t.sh bd1 px.py row|col ...`, `tools/t.sh bd1 textmap.py X0 Y0 X1 Y1 2`,
+`.venv/bin/python tools/tl5_tracks.py h|v ...`, `tools/t.sh bd1 follow.py X Y DIR --gap 16`.
+
+### Piece A: `wr_r8`'s contact (13392,17126) (as drawn)
+
+The two items are one metal drawn by two files: this file's `M 14100,17128 x13379` and `wrs`' `M 13386,17128 x14100`.
+The pad has a bright centre at x 13386-13396 in both chips (`px.py row 17127 13336 13410 2`), its east ring is 6-9 px
+(x 13395-13404) and the metal runs on east from x 13404 (`tl5_tracks.py h 17128 13330 13520`: no stretch over 10 px
+without metal east of the pad); `follow.py 13480 17128 W --gap 16` ends at (13386,17126). All round the pad: bare
+ground north and south, the poly row west. **The thin metal on x 13342-13356 (`trunks`' line through (13348,17660))
+passes 18 px west of the pad's ring and is not on it**: between its east edge line (x 13358-13362) and the ring
+(x 13374-13384) the row is open poly in both metal shots (chip 2 132-149 / 77-118 / 26-51, chip 1 135-162 / 64-92 /
+38-45: orange, green far under metal's 150), and no bright arm crosses x 13356-13376 on any row y 17100-17154
+(`textmap.py 13350 17100 13440 17156 2`). As drawn: two nets.
+
+### Piece B: X's (`rst_a_n`'s) tap pad (13672,16190) (as drawn; the west metal moved 7 px south onto its body)
+
+The pad's bright centre is x 13668-13678, y 16188-16198 in both chips, with a green hole in the clean shot
+(`tl5_tracks.py h 16194 13540 13740`: red minus green -23 at x 13674). Two metals are drawn onto it and both are:
+
+- from the west (track k11's foot, then east): bright from x 13560 to 13652 on y 16194, with bars of 12 and 9 px where
+  a poly column lies under it (x 13614-13626, 13638-13647; the clean shot is not pink there); the pad's west ring is
+  x 13654-13667 (13 px). `follow.py 13600 16194 E --gap 16` ends at (13676,16193).
+- to the south (x 13672): ring y 16198-16215 (17 px in the metal shots; the clean shot is pink, protected, from
+  y 16210 on: `px.py col 13671 16196 16236 2`), bright at y 16216-16220, an edge bar of 9 px where `rst_a`'s row lies
+  under it, bright from y 16230. `follow.py 13671 16300 N --gap 16` ends at (13672,16188).
+
+North of the pad is bare ground (`tl5_tracks.py v 13671 16130 16640`: no metal y 16130-16188), east the tap's poly.
+Track k11's metal ends at the corner (`tl5_tracks.py v 13567 16100 16260`: no metal y 16202-16253).
+**Geometry**: the west metal's body is y 16189-16203 in both metal shots (`textmap.py 13630 16160 13720 16240 2`); it was
+drawn on y 16188 (16178-16198) and is now on y 16195. Connections the same (Review, round 6).
+
+### Piece C: the pads at the foot of `bd1_an`'s and `h_eq_r0half_n`'s metals, (13768,15806) and (13768,16761) (as drawn)
+
+The same build twice, 955 px apart. The metal comes down on x 13776-13790 and the contact's hole lies in the pad's west
+half (centre x 13762-13772): the line item covers 5 % of the contact's rectangle, which is why the tool lists it.
+`px.py row 15807 13744 13796 2` and `px.py row 16762 13744 13796 2`, chip 2 red: west ring x 13748-13758 (10 px, 40-93),
+centre 194-236, then a dip of 6 px at x 13774-13778 (87-133) and the line's body x 13780-13788 (152-197). Chip 1 the same
+at the upper pad (dip 66-95 over 6 px); at the lower pad chip 1's line is damaged north of the pad (noted in the trace)
+and the reading is chip 2's. A dip of 6 px, shallower and narrower than the ring's other side, has no room for a ring and
+a gap between two metals (trap 16 (b): 24 px against 10 where a line passes). The line ends flush with the pad's south
+edge (y 15820-15822) and no other metal leaves either pad (bare ground west, north-west and south: `textmap.py 13740
+15770 13810 15836 2`, `textmap.py 13740 16736 13810 16790 2`). `follow.py 13781 16600 S --gap 16` ends at (13780,16772).
+
+### Piece D: the ground rail's contact (13842,15832) (as drawn)
+
+The two items are the rail's two pieces (drawn to y 15845 by run 2 and from y 15840 by run 5), 5 px of overlap, one metal.
+The metal test is no use here (the rail fails it over every edge beneath: `tl5_tracks.py v 13843 15760 15960` reports
+y 15823-15855 without metal in both chips, which is the contact itself and the land's edge). The clean shot down the
+rail's centre line is protected (cream, tan or pink, red 146-200) from y 15800 to 15890 but for the land's south edge
+line at y 15860-15864 (`px.py col 13843 15800 15890 4 acid1b`), and across the rail at y 15868 both metal shots are
+bright from x 13822 to 13868 (`px.py row 15868 13806 13912 4`).
+
+### Piece E: the contact from the ground rail onto bar R, (13870,15900) (as drawn)
+
+The contact lies at the rail's east edge, under a bump of the rail (drawn x 13856-13886). Three questions:
+
+- **Is the bump the rail's metal?** North and south of the pad the rail's east edge is at x 13872-13875 in both metal
+  shots (rows y 15868, 15935, 15955); on the pad's rows the clean shot's protected colours run on to x 13890 (rows
+  y 15884, 15900, 15912: cream 172-216 in red to x 13887-13890, then open ground). A dark line at x 13848-13857 lies
+  between the rail's body and the contact's centre: it is an edge beneath the rail, not a gap, because it runs on south
+  past the pad with bright metal on both its sides (y 15935: chip 2 201-206 at x 13839-13842, 66 at x 13851-13854,
+  208-220 at x 13860-13863, the rail's edge at x 13872). On the contact's row the dark stretch west of the centre
+  (x 13846-13862) is that line and the ring together, 16 px, against 15 px for the ring's east side.
+- **Is the metal east of it another metal?** Yes, as drawn: an open strip x 13894-13906 (green and dark in the clean
+  shot, a lighter stripe at x 13899-13903 between two edge lines in both metal shots: `px.py row 15900 13840 13912 3`)
+  separates the bump from the metal of the contact (13926,15917).
+- **Is there a hole?** Both metal shots have the bright centre (x 13867-13878 in chip 2), the clean shot a green patch
+  at x 13873-13882 (116/125/81 to 93/120/46). As run 5 read it.
+
+### Not done after run 7
+
+- R11 is done for this file: the six contacts `tools/padjoin.py --file bd1` lists are as drawn.
+- The gate column is traced from y 15100 to y 16815 and X's driver is re-read. Left in the column: the load ties
+  marked uncertain (the latch on R4's match, the latch on R0-half's match, the inverter of the latch on R0's match),
+  which these photos do not resolve further (R12, R96, R97 name them).
+- Channel (unchanged): the lower ends of k4, k8 and `rst_lat`'s line on x 13435 in the field of diagonals below
+  y 16740 (R1's remainder); the diagonals at x 13150-13450, y 16680-16890. `wr_r9`, `wr_r11`, `wr_r10` west of
+  x 14100 lie below y 17100, in `busc`'s region.
 - Whether `h_eq_r0` is high or low on a match (`rdp2`/`rdp3`); what `cdp4_w10808` does in `tr1` (run 5's list).
 
 ## Review
