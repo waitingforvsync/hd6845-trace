@@ -63,7 +63,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import claim  # noqa: E402  (canon_remote, fetch, claims_at, field, regions, overlaps)
 import closurecheck  # noqa: E402  (waiting)
 
-SKIP = {'rename', 'verification'}
+SKIP = set(claim.LOCKS) | {'verification'}
 
 
 def names_in(cell):
@@ -196,6 +196,9 @@ def main():
 
     detail = []
     for p, t in sorted(claims.items()):
+        if p in claim.LOCKS:           # not a package; worded apart, so that no loop takes it for a claim to carry on with
+            detail.append('lock %s held by %s: %s' % (p, claim.field(t, 'Who'), short(claim.field(t, 'What'), 90)))
+            continue
         detail.append('claim %s (%s, %s): %s' % (p, claim.field(t, 'Who'), claim.field(t, 'Status') or 'tracing',
                                                  short(claim.field(t, 'What'), 90)))
     for h in handoffs:

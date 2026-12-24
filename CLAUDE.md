@@ -153,7 +153,11 @@ coordinating session, the owner's.
   priority order of the queue; the one agent it starts per package is the independent
   reviewer, and it waits for it.
 - At the start of every session, and when told a package is in: `git pull`, then
-  `tools/claim.py handoffs`. For each handoff in `handoffs/` (and each pull request, merged
+  `tools/claim.py handoffs`. If any wait, take the lock before reading further:
+  **`tools/claim.py take handoffs`** (user, 2026-12-24). If it says STOP, another session is applying them
+  or refreshing: change nothing, tell the user who holds it, and leave the work to that session. It pulls main,
+  so list the handoffs again after it. Release it when the pass is pushed, or however it ends
+  (`tools/claim.py release handoffs --note "..."`). For each handoff in `handoffs/` (and each pull request, merged
   first): read the notes and the proposals in the handoff file, spot-check an overlay, run
   the full extraction (no `TRACE`) and `tools/unsure.py`, apply the proposals (master list
   status, Re-read items, ambiguities, other blocks' notes), trim the coarse block in
@@ -166,7 +170,8 @@ coordinating session, the owner's.
   `notes/operation.md` up to date, rebuild `out/`, journal. Run it after a batch of merges.
   **Anyone with write access may run it** (user, 2026-12-17: "anyone, not just me, can perform
   /refresh6845"): for that run they act as the coordinator for the files its steps name, and the
-  claim `rename` is the lock that keeps it to one refresh at a time. Handoffs and the rest of the
+  claim `rename` is the lock that keeps it to one refresh at a time (and to none while handoffs are
+  being applied: each lock refuses while the other is held). Handoffs and the rest of the
   coordinator's files stay the coordinator's.
 - **Both commands can be invoked by agents** (user, 2026-12-01), not only typed: each has a section
   "Who runs this" on how to start an agent for it (always with `model: "fable"`) and what changes for one. `/refresh6845` runs

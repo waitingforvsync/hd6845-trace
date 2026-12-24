@@ -66,6 +66,11 @@ ask the owner.
 - A piece that leads outside the claimed region (a wire turns, its driver lies elsewhere):
   `tools/claim.py extend PREFIX --region "..." [--what "..."]` adds the region to your claim
   in one commit, with the same overlap check. Do not release and take again for that.
+- `handoffs` and `rename` in the list of claims are locks (handoffs being applied, a refresh running), not
+  packages. They do not stop you from tracing.
+- **On one computer, do not run a trace, a handoff pass and a refresh at the same time** (user,
+  2026-12-24): they share the main checkout. No tool stops you (the locks keep handoff passes and
+  refreshes apart, not a trace). On different computers a trace can go on beside either.
 - If you stop without finishing, push what you have (steps 4-5), make the block notes say
   where to resume, and run `tools/claim.py release PREFIX --note "why"`.
 
@@ -340,6 +345,10 @@ corrections to other blocks' notes). Write those proposals out in full; the coor
 applies them. One package per pull request.
 
 ### 8. The coordinator's follow-up
+
+One pass at a time: it starts with `tools/claim.py take handoffs`, a lock on main like the refresh's
+`rename`, and ends with `tools/claim.py release handoffs --note "..."`. If `take` says STOP, someone
+(or another session of yours) is at it, or a refresh is running: stop and leave it to them.
 
 For each file in `handoffs/` (`tools/claim.py handoffs`; and each pull request, which it
 merges first): the coordinator reads the notes and the proposals, spot-checks overlays,

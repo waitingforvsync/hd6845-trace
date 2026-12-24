@@ -7231,3 +7231,15 @@ seven runs changed no connection and were not looked at. 2,574 nets, 5,421 trans
 
 `out/` is as the refresh of this evening built it (41ca4483): rebuilt here to check, it is the same circuit net for net and the same floor plan,
 only numbered and ordered differently on this machine, so it is not committed again.
+
+## 2026-12-24 23:07 UTC  A lock for applying handoffs
+
+The user's decision: if two people start applying the handoffs through a miscommunication, the second must notice and stop.
+`tools/claim.py take handoffs` is the first step of a pass now, and `tools/claim.py release handoffs` the last (`CLAUDE.md`, `notes/workflow.md`
+step 8). It is a claim on main like the refresh's `rename`, so it holds across machines. For both locks `take` now says STOP whoever holds it: until
+today it told a second session under the same name "you already hold rename: carry on". The two locks also refuse each other, since both jobs
+edit the master list, `notes/operation.md` and this file. Neither blocks a tracer, and `tools/nextwork.py` words them apart from claims, so that a
+loop does not take one for a package to carry on with. Tested on a copy of the repository: five races between two clones, one winner each time.
+
+On one computer, a trace, a handoff pass and a refresh are not to run at the same time (user; `notes/workflow.md`, step 2). That is a rule for
+people: no tool enforces it, and doing so has a low priority.

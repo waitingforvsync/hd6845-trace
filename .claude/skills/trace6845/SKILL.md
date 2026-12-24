@@ -88,7 +88,8 @@ known about them.
 
 ## 2. Choose the package
 
-**If you already hold a claim** (`tools/claim.py list` shows you as Who), continue that package:
+**If you already hold a claim** (`tools/claim.py list` shows you as Who; `handoffs` and `rename` are
+locks of another job, not packages: leave them alone), continue that package:
 its notes' Not done list is where to start, and steps 3 and 4 resume your claim and worktree.
 This is the normal case in a loop. One exception: if the package you hold is closed in the Queue
 (`tools/brief.py` marks its row `[done]`; `eof` since 2026-12-10), finish the review and merge of
@@ -113,8 +114,8 @@ the **Queue** in `notes/work-packages.md` that:
 - has no handoff waiting (`handoffs/PREFIX-*.md`, 2026-12-22): until the coordinator applies it
   the row is out of date and may name work that is finished. (Told to take such a package by
   name, read its newest handoff first: that, not the row, says what is left.)
-- is tracing work: skip `rename` (it is `/refresh6845`'s, and a claim `rename` is a refresh in
-  progress, not a package) and `verification`, which is the coordinator's;
+- is tracing work: skip `rename` (it is `/refresh6845`'s, and a claim `rename` or `handoffs` is a refresh or
+  a handoff pass in progress, not a package) and `verification`, which is the coordinator's;
 - for a row of several parts (`tl1`-`tl6` "in six parts"): the lowest-numbered free part.
   Divide the row's region into that many equal strips across its longer side unless the
   row says otherwise; your region is your strip;
