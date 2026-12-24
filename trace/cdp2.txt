@@ -241,11 +241,11 @@ P 10663,5728:10692,5752
 @inst cdp2_lat 1171,1476 tag=r10_b0
 
 # Row C only: what joins the top of the cell. The output leaves upward in poly (no
-# contact); track b (n2) has a contact to a poly that goes right and then up, and the
-# metal itself also runs on up; the bus line runs on up.
+# contact); track b (the through track) has a contact to a poly that goes right and then up, and
+# its metal comes from above and ends on that contact's pad (run 3); the bus line runs on up.
 @cell cdp2_lat_ctop tag=c_s4
 M 9246,7425 y7556 w=16               # bus line
-M 9336,7425 y7556 w=22               # track b (n2)
+M 9336,7425 y7530 w=22               # track b: ENDS on this pad (run 3, R6: 25 px of bare ground south of it, y 7530-7556, in s3..s7)
 C 9334,7517 s=22x22
 P 9322,7504:9352,7530                # pad under the contact
 P 9340,7506:9474,7526                # n2 poly to the right, under the VCC rail,
@@ -333,6 +333,16 @@ M 8465,7519 y7556 w=16               # s2 bus line: the same jog
 M 8457,7519 x8544 w=18
 M 8535,7395 y7528 w=18
 # s2's track b ends at the cell top: its n2 is not used outside the cell.
+# Run 3 (R6, 2026-12-24): so do those of s3..s7. Track b from rows B ends on the pad (9334,7517) of
+# cdp2_lat_ctop; 25 px of bare ground follow (y 7530-7556, both chips; the clean shot is open field there),
+# and the cell's metal at track b's place (y 7557-7809) is a piece on nothing in s2..s7, like track c's.
+# In s1 the track is a through line (cdp3's, x 8165).
+N M 8555,7700 cdp2_c_s2_bfloat
+N M 8945,7700 cdp2_c_s3_bfloat
+N M 9336,7700 cdp2_c_s4_bfloat
+N M 9726,7700 cdp2_c_s5_bfloat
+N M 10117,7700 cdp2_c_s6_bfloat
+N M 10507,7700 cdp2_c_s7_bfloat
 
 # =====================================================================================
 # Rows B1/B2 (y 6940-7480): one comparator cell per slice, s3..s7, between the two latch
@@ -466,7 +476,7 @@ M 8856,6340 y7430 w=16               # bus line of s3
 M 8942,6384 y7262 w=20               # track b of s3, from its jog at y 6392
 M 8947,7248 y7430 w=20
 N M 8942,6500 rax_o4
-M 9000,6345 y6900 w=46               # VCC rail of s3: channel 2,
+M 9010,6345 y6900 w=46               # VCC rail of s3: channel 2,
 M 9010,6890 y7195 w=50               #   rows B top,
 M 8958,7186:9035,7262               #   pad over the VCC land,
 M 9025,7255 y7380 w=20               #   narrow part,
@@ -478,7 +488,7 @@ M 9246,6340 y7430 w=16               # bus line of s4
 M 9332,6340 y7262 w=20               # track b of s4
 M 9337,7248 y7430 w=20
 N M 9332,6500 rax_o3
-M 9390,6345 y6900 w=46               # VCC rail of s4: channel 2,
+M 9400,6345 y6900 w=46               # VCC rail of s4: channel 2,
 M 9400,6890 y7195 w=50               #   rows B top,
 M 9348,7186:9425,7262               #   pad over the VCC land,
 M 9415,7255 y7380 w=20               #   narrow part,
@@ -490,7 +500,7 @@ M 9636,6340 y7430 w=16               # bus line of s5
 M 9722,6340 y7262 w=20               # track b of s5
 M 9727,7248 y7430 w=20
 N M 9722,6500 rax_o2
-M 9780,6345 y6900 w=46               # VCC rail of s5: channel 2,
+M 9790,6345 y6900 w=46               # VCC rail of s5: channel 2,
 M 9790,6890 y7195 w=50               #   rows B top,
 M 9738,7186:9815,7262               #   pad over the VCC land,
 M 9805,7255 y7380 w=20               #   narrow part,
@@ -502,7 +512,7 @@ M 10026,6340 y7430 w=16               # bus line of s6
 M 10112,6340 y7262 w=20               # track b of s6
 M 10117,7248 y7430 w=20
 N M 10112,6500 rax_o1
-M 10170,6345 y6900 w=46               # VCC rail of s6: channel 2,
+M 10180,6345 y6900 w=46               # VCC rail of s6: channel 2,
 M 10180,6890 y7195 w=50               #   rows B top,
 M 10128,7186:10205,7262               #   pad over the VCC land,
 M 10195,7255 y7380 w=20               #   narrow part,
@@ -514,7 +524,7 @@ M 10416,6340 y7430 w=16               # bus line of s7
 M 10502,6340 y7262 w=20               # track b of s7
 M 10507,7248 y7430 w=20
 N M 10502,6500 rax_o0
-M 10560,6345 y6900 w=46               # VCC rail of s7: channel 2,
+M 10570,6345 y6900 w=46               # VCC rail of s7: channel 2,
 M 10570,6890 y7195 w=50               #   rows B top,
 M 10518,7186:10595,7262               #   pad over the VCC land,
 M 10585,7255 y7380 w=20               #   narrow part,
@@ -559,6 +569,10 @@ P 10750,7790:10850,7810
 # shot; trap 22). So db_b6's metal x 8107-8121 and the thin metal x 7978-8000 only pass over this gate.
 M 8053,6960 y7460 w=46                 # the VSS rail here (x 8030-8076); it widens onto row C's rail at y 7430-7470
 M 8228,6990 y7440 w=50                 # the wide VCC metal (x 8203-8253), down onto row C's
+# Both rails run on north through channel 2 to tc2's pieces (which end at y 6400): in no file until run 3
+# (R6, 2026-12-24; tools/busl_mdrawn.py h 6500/6700/6920 7550 10850 listed them UNDRAWN; s1rails_m.png).
+M 8053,6395 y6965 w=46                 # VSS x 8030-8077
+M 8228,6395 y6995 w=46                 # VCC x 8204-8251
 D 8025,6985:8075,7010                 # source box
 C 8043,7008
 D 7975,7005:8105,7078                 # source, channel, node
