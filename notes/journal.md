@@ -7142,3 +7142,44 @@ Nothing in `floorplan.txt` to trim.
 
 **Checked here**: overlays at `r9_b4`'s pad and m6, `sel`'s R17 buffer, T2's south end (14673,12430), and the bit line x 8857 over the tie box, all as
 described. 1,454 of 1,648 equations are firm (1,442 before; `sel`'s loads), 47 INPUT?, 147 DEPENDS; 558 uncertain items (611). Extraction 2569 nets, 5418 transistors, 0 errors, 0 warnings; no name outside the glossary, no former name left; coverage as before, 0.2 % untraced and in no Queue row.
+
+## 2026-12-24 21:52 UTC  Refresh
+
+The twenty-sixth refresh, run by Matt Godbolt (the owner's session, main checkout, Claude Fable 5.2), the first since 2026-12-23 00:25 UTC.
+It takes in the handoffs applied since then (journal, 2026-12-23 02:33 to 21:33) and the ten re-read runs merged on 2026-12-24, whose
+handoffs still wait: `cdp2` run 3 (R6; 6f23a9b3), `bd1` (R11; 06d72058), `bd2` (R11; efcd0287), `wl` (R11; 1a61fd6e), `clock` (R11;
+8c7e2c7b), `rdp2` run 6 (R11; a4cb2e82), `pads` run 2 (R11, R25, R92; ba275b2d), `mra` run 15 (R11; f98be3b0), `ur` (R11; 99c42fd2),
+`larr` run 11 (R11; 53eb12e8). No one else pushed during the run. No ambiguity waited for a Fable check.
+
+Renames, one batch, checked with `tools/names.py compare` (1 net renamed, only names changed; 2,574 nets, 5,421 transistors, 0 errors,
+0 warnings before and after):
+
+- `ra4_drv_in_u` -> `ra4_drv_in`: the input line of `r9c`'s RA4 compare unit. Its poly south to `rad`'s contact (17335,5800) is firm since
+  `r9c` run 2 (2026-12-23), so the open join is closed; the `@alias` in `trace/rad.txt` is dropped and the glossary's pattern row for it is removed.
+  Rule 4 of `notes/signals.md` takes `tc1_x1_u` as its example now. In the master list the open-joins row for it is removed and the `r9c` row's
+  last clause reworded: both said only that this rename was left for a refresh.
+
+**Catch-up for branches in flight** (none is claimed): after merging main, run `tools/rename.py ra4_drv_in_u ra4_drv_in`.
+
+`notes/operation.md`: 1,454 of 1,648 equations are firm, 47 INPUT?, 147 DEPENDS, as on 2026-12-23: the day's runs added five nets (`cdp2`'s
+track b ends on its pad in s3..s7, and the cell's metal below is a piece on nothing, `cdp2_c_s#_bfloat`) and three transistors (a second
+pull-down in each of the R/W, RS and CS input inverters, `pads` run 2) and changed no equation. `pads` run 2 had already brought the page's
+line on `rst_ck` up to date (gate 0's pull-down firm; the mark rests on `?D 13831,18356:13848,18400`). Changed here: the header figures and
+the dates of the two counts; the sentence that named both of RA4's names.
+
+Figures: coverage 95.5 % traced, 99.9 % in some package region, 0.0 % neither; untraced and in no Queue row 0.2 %. 0 names outside the
+glossary, 0 open joins, 0 ports parse errors, 557 uncertain items. `out/` rebuilt; the floor plan was looked at round the RA output stage and
+`r9c`'s lines, and round the select buffers and write strobes of `sel`. `notes/progress.tsv` has no new line: the refresh changes names only,
+and the handoff pass for the ten runs will add one.
+
+**Left unrenamed on purpose**, as at the last refresh:
+
+- The toggle (`tcw_m6320`, `tcw_o3240`), latch c (`tcw_c`, `tl5_w4503`) and the latch `fld_a_in` / `tcw_o3820`: named for the field when that is shown.
+- `cdp2_w7128`, `cdp2_w7272` (AMB-048); `tc1_w1`; `tc2_sr_s` (AMB-075); `larr_cin_s0`.
+- Everything in `names.py candidates` section 2 (joined only through an uncertain item), among it `tc1_x1_u` / `tc1_x1` (AMB-020). Of section 1,
+  what is left is pin names made by cell templates and the aliases whose glossary rows say why both names are kept (`cdp1_b#_b` beside `ra#_cmp`,
+  the pad cells' `_p` and `_in` names, the counter cells' `_md`, `_mt` and `_tab` pins, `larr`'s and `eof`'s names beside `mac#`, `cdp4_n_s#` beside `rd_b#`).
+
+**For the coordinator**: eleven files wait in `handoffs/`. One is stale and must be removed without being applied,
+`handoffs/larr-20261224-142556-53eb12e.md` (the body of `larr` run 3, sent by mistake; `handoffs/larr-20261224-142630-53eb12e.md` is the right one).
+`pads`' handoff proposes an ambiguity for gate 0's tie band.
