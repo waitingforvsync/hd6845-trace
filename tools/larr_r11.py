@@ -4,7 +4,8 @@
 usage: .venv/bin/python tools/larr_r11.py X0,Y0 X1,Y1 [X0,Y0 X1,Y1 ...] [--raw]
 
 For each pair of points the two metal shots are read at 1 px steps along the straight line between them
-(each sample the mean of 3 px across the line) and printed as a string of classes, those of
+(each sample the mean of 3 px across the line; on a diagonal
+the step is 1 px along the longer axis, so a run's length is in px of that axis) and printed as a string of classes, those of
 tools/rdp3_r11.py:
 
     M  metal        red > 177 and green > 128 (the follower's test)

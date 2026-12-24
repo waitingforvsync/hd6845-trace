@@ -1092,7 +1092,7 @@ and no run of ground or open poly inside it; the control is the same pad on a si
    - B, (3333,11660), the pad of poly Pv1 with the metal of the node between the two pass gates (`M 3218,
      11668:3345,11698` on `M 3313,11642:3350,11692`). The line runs under the pad's south side: along y 11685
      it is metal from x 3300 to x 3340 but for one bar of 5 px at x 3309-3313 in both chips (an edge
-     underneath), and from it north into the centre there is the ring only (`larr_r11.py 3333,11688
+     underneath; chip 2 is also dim, not dark, for 9 px under the pad, where chip 1 is bright), and from it north into the centre there is the ring only (`larr_r11.py 3333,11688
      3333,11658`: d14 and o3 in chip 2, d11 in chip 1).
 2. **`larr_bit`'s three rail contacts.** C, (3152,11573) and (3148,11793), VCC to the loads: the second metal
    item is the strip `M 3134,10984:3148,18525`, rail B drawn once at the width it has at every y, and it lies
@@ -1830,6 +1830,45 @@ Findings: none changes a connection. Three, geometry or notes only, each checked
 
 Round 14: no findings that change a connection.
 
+### Round 15 (eleventh run): full review of a batch of five re-read pieces (R11), 2026-12-24
+
+One fresh reviewer (Fable 5.2), the round-1 brief for a batch, on commit `a206dcb1`; eight images in
+`cache/scratch/larr/review-15/`, the rest text tools. The pieces: (1) `larr_bit`'s signal pads A (3252,11885)
+and B (3333,11660), (2) its rail contacts C (3152,11573), (3148,11793) and D (3330,11890), (3) the carry foot
+(3095,11528) and the three in place, (4) the L0 metal's pads F1 (2892,14523) and F2 (2903,15187), (5)
+`larr_rl`'s pad metal and (4407,11668).
+
+Told to suspect: A above all (21-23 px without bright metal on the diagonal, chip 2's shoulder dark; ground or
+open poly between strap and frame at any of the fourteen rows); F2 (a line passing the pad's west side; the
+16 px dark north of the pad); F1's 12 px; the carry column at minimum spacing beside its pad in any of the four
+places; piece 5's last 10 px and a contact on the band; B's dim stretch in chip 2.
+
+What it checked: A at all fourteen rows in chip 1 (`tools/px.py`; the strap's body falls at x about 3229 and
+the pad's own plateau rises at x 3238-3240, yellow, 159/149/80: 8-10 px, one edge line, no room for two metal
+edges and ground) and in the clean shot (one line of 6-8 px at x 3230-3234 in every row, cream on one side and
+salmon on the other, no open colour); B down x 3333 at all fourteen rows (one ring of 8-12 px, then the line;
+chip 2 dim at s8 and s11 where chip 1 is bright; bare ground east of the line's end); C and D on text maps in
+row s1; the four carry feet (8-12 px between column and centre, as the ring on the pad's free east side, one
+outline round both; at (3095,16040) chip 1 is blotted and chip 2 is clear at 8 px); F1 (12 px dark at x 2892,
+the clean shot protected throughout, against open green on the control column x 2913; no contact on the poly
+row); F2 (the contact's bright centre, x 2896-2912, straddles where a passing line's east edge would be; the
+south side plainly joined; the clean shot cream from y 15146 to 15204 without a bar; no contact on the tie
+box, solid orange in chip 2's stripped shot); piece 5 (bars of 6-10 px on edges underneath, one ring width
+from the end patch to the centre, no contact on the band, 26 px with bare ground to the VCC metal). Views at
+4x and more in the metal shots and the clean shot.
+
+Findings: none. Geometry notes, not fixed (no connection): the centres of C and D measure about (3147,11577)
+and (3324,11895), 5-6 px from the drawn points. `tools/larr_r11.py` steps 1 px along the major axis on a
+diagonal, not along the line (its docstring now says so).
+
+Could not check: F2's line through y 15160-15180 by the metal shots (no bright body in either, two bars with a
+dim slit of 6 px, 132/113/68 in chip 2; `tools/eof_edgepair.py` finds lines that coincide with the tab's own
+edges, `tools/follow.py --gap 10` stops at y 15134): the continuity there rests on shape, on the clean shot and
+on the same bar, rim and ring as the south side. C, D and piece 5 were read at one place each; piece 5's
+crossing of the band was not read in chip 2's stripped shot.
+
+Round 15 (at a206dcb1): no findings.
+
 ## Not done
 
 Nothing with a transistor is known to be left in the region (2400-4780 x 6450-18550), and no Re-read item
@@ -1840,7 +1879,11 @@ rails (ninth and tenth runs), R66 and R71 for `larr_bit` and `larr_lat` (ninth r
   read in the eleventh run (each a drawn metal with 25 px or more without bright metal before its pad in both
   chips; the cells were reviewed in full in rounds 12 and 13): (3080,11650) arm south, (3182,11863) arm east,
   (3560,11567) arm east, (3736,11726) arms east and south, (3907,11955) arm north.
-- Geometry only: `C 3330,11890` (rail E to the hold plate's tab) is about 5 px north-east of its hole.
+- Geometry only: `C 3330,11890` (rail E to the hold plate's tab) and `C 3152,11573` (rail B to load L1) are
+  5-6 px off their holes ((3324,11895), (3147,11577)).
+- R11's one weak place: the L0 metal over y 15160-15180, north of the pad (2903,15187), has no bright body in
+  either metal shot (round 15, "Could not check"); the pad is joined to the line on its south side whatever
+  that stretch is, and a break there would cut the line north of the pad, not the pad from it.
 
 - Rail E's trunk north of the array up to a pad, and the VCC rail of the left column north of y 6719 (two
   gaps, y 6461-6499 and y 6547-6719, where it meets `tla`'s and `ur`'s metal): supply metal in `ur`'s and
