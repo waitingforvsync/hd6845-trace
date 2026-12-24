@@ -1,7 +1,7 @@
 # bd2: bus control logic right of the register select gates
 
 Region x 15850-17000, y 14700-17100. Trace: `trace/bd2.txt` (`@requires sel`, `areg`, `bd3`).
-Extracts with 0 errors, 0 warnings. Eleven runs; this file was rewritten by the second, the third
+Extracts with 0 errors, 0 warnings. Twelve runs; this file was rewritten by the second, the third
 (2026-11-27: the column from group 4 down to `dbus_le`'s driver) has its own section, "Run 3", below, the
 fourth (2026-11-28: the gate group east of its rail) the section "Run 4", the fifth (2026-11-28: the
 inverter of `wr_addr_sel` south of the group, which corrects what gates the upper gate) the section "Run 5",
@@ -16,7 +16,8 @@ section "Run 9", and the tenth (2026-11-28: a re-read of G1 and G2 themselves, t
 `ar_load`, with their output routes; connections as drawn, G2's load gate and four lands' edges corrected) the
 section "Run 10", and the eleventh (2026-11-28: what was left east of the supply rail x 16490-16541: the rail's
 stretch to the region's south edge, `d7_c`'s metal to its capacitor with two rectangles that carry only a dot of
-metal, and the jog of the ground rail; wiring and plain diffusion, no transistor) the section "Run 11".
+metal, and the jog of the ground rail; wiring and plain diffusion, no transistor) the section "Run 11", and the twelfth (2026-12-24: re-read item R11, the nine contacts that two metal items
+touch; all as drawn, nothing redrawn) the section "Run 12".
 
 ## Status
 
@@ -67,6 +68,9 @@ metal, and the jog of the ground rail; wiring and plain diffusion, no transistor
 - **Three results of the first run are corrected**: `ar_load` is not `NOT e_b` (G2's
   gate is a separate net, `ar_load_n`); row 1 has a third pull-down and a load; the metal
   at x 16210 is two wires (a second break, at y 15968-15988).
+- **Re-read item R11 for this file** (run 12, 2026-12-24): the nine contacts that two metal items touch
+  (`tools/padjoin.py --file bd2`) are as drawn: the pad of band G_a with its thin metal, the supply rail's contact, six
+  taps on `rw_d`, `cs_d` and `e_b` (one metal drawn by this file and by `trunks`), and `d7_c`'s pad. Nothing redrawn.
 - **Not traced**: the column below y 17400, the `?B` cells of runs 1-2. See Not done.
   (The rest of group 4 and the column to y 17110 are run 3's.)
 - Images used: about 44 (first run) + 46 (second). What worked in the second run was
@@ -1880,6 +1884,107 @@ crossing x 16995 are all drawn by `dbus`, `dlat`, `cdp4` or `busc`; the lines at
 
 - The boxed cells' windows (Ambiguities 1, 30, 34, 37) and the gate group's four uncertain ties (Ambiguities 5,
   17, 21): at the photographs' limit.
+- The column under the left rail below y 17400 (in `busc`'s region; `cdp4`'s notes have readings of it).
+- The thin line at x 16016-16026, y 17100 of the Ports table (where the ground rail was read by a scan).
+- Under the supply rail x 16490-16541 south of y 17100 (`busc`'s region).
+
+## Run 12 (2026-12-24): re-read item R11, the nine contacts that two metal items touch
+
+Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby on the pad) for this file.
+`.venv/bin/python tools/padjoin.py --file bd2` lists nine contacts that one metal item covers and another only grazes.
+Each was measured in both metal shots and the stripped shots, and four views were made (5x in three shots at pieces A, D
+and the `e_b` tap; 1.4x of the bundle). Four pieces, one batch. **All nine are as drawn; no connection changes and no
+geometry changed.** `trace/bd2.txt` is untouched by this run.
+
+Commands, all run in the working tree: `tools/t.sh bd2 px.py row|col|pt ...`, `tools/t.sh bd2 textmap.py X0 Y0 X1 Y1 2`,
+`.venv/bin/python tools/tl5_tracks.py v X Y0 Y1`.
+
+### Piece A: the pad of band G_a, (16260,15473), and the thin metal `wr_addr_sel_n` (x 16270-16284) (as drawn)
+
+The two items are the pad's rectangle and the thin metal that leaves it south to the contact (16274,15872). The question
+is whether that metal is the pad's own or passes it.
+
+- The contact: bright centre x 16256-16266, y 15468-15480 in both metal shots (chip 2 198-226, chip 1 183-202 in red),
+  west ring x 16244-16254 (10 px, down to 42-51), and a green hole in the clean shot on the same pixels (144-164 /
+  165-192 / 100-105; `px.py row 15474 16240 16292 2 metal,metal1,acid1b`).
+- Between the centre and the thin metal's body (x 16274-16280) the row y 15474 has one dip of 6 px (x 16267-16273; chip 2
+  104/86/31, chip 1 56/45/12), which is the hole's east wall: it lies as far east of the hole's centre (16261) as the west
+  ring lies west of it, and 6 px has no room for a pad's edge, a gap and a line's edge (trap 16 (b): 24 px where a line
+  passes). On the pad's last rows there is no dip at all: at y 15482-15486 the bright body runs unbroken from x 16264 to
+  16282 in both chips (`textmap.py 16236 15446 16300 15560 2`: chip 2 `579BDEB7`, chip 1 `468ABA86`), 18 px wide
+  where the line alone is 10 (y 15500: x 16272-16280).
+- The thin metal begins at the pad's north edge (y 15464) and nowhere else: north of y 15462 the columns x 16272-16282 are
+  dark or bare in both chips. A line that only passed would have no end here (traps 12, 14).
+- All round the pad: nothing bright west or north (ring, then open ground); east the band G_a's poly.
+
+`tools/follow.py` does not see this metal (trap 19: "no metal at the start point" from (16277,15530)).
+
+### Piece B: the supply rail's contact (16513,15799) (as drawn)
+
+The three items are one rail drawn by three files: `dlat`'s `M 16515,13060 y15790 w=48`, this file's `M 16515,15570
+y15900 w=48` and `cdp4`'s `M 16515,15780 y16440 w=48`. Across the rail at y 15770, 15799 and 15830 its edge lines are at
+x 16490-16496 and x 16544 on all three rows in both metal shots (`px.py row Y 16478 16552 6 metal,metal1,acid1b`), and
+down its centre line the clean shot is protected from y 15740 to 15878 (grey-khaki over field to y 15758, trap 1; tan
+181-198 / 163-182 over the land from y 15770; one edge line beneath at y 15764, the land's north edge;
+`px.py col 16515 15740 15880 6 metal,metal1,acid1b`). The metal shots are mottled over the land (the two contacts and
+the land's edges), so the metal test says nothing there. One metal, as drawn.
+
+### Piece C: the six taps on the bundle's lines `rw_d`, `cs_d` and `e_b` (as drawn)
+
+| Contact | Line | Row it taps | Bright centre (both metal shots) | Rings on the line, north / south |
+|---|---|---|---|---|
+| (16298,16302) | `rw_d`, x 16298 | band R' | x 16292-16300, y 16296-16306 | y 16280-16296 / 16306-16321 |
+| (16296,16690) | `rw_d` | group 4's gate row | x 16292-16300, y 16686-16694 (chip 1; chip 2 dim, below) | y 16669-16687 / 16695-16712 |
+| (16386,16430) | `cs_d`, x 16385 | band T' | x 16376-16388, y 16426-16434 | y 16409-16426 / 16435-16452 |
+| (16384,16821) | `cs_d` | band 1 of `dbus_le`'s NOR | x 16376-16388, y 16815-16825 | y 16799-16815 / 16827-16843 |
+| (16384,17169) | `cs_d` | the row to the read gate | x 16378-16388, y 17165-17173 | y 17146-17165 / 17174-17190 |
+| (16166,17037) | `e_b`, x 16169 | the `e_b` band | x 16162-16172, y 17033-17043 | y 17017-17033 / 17040-17060 |
+
+In each case the two items are **one metal drawn by two files** (this file's `M 16298,16030 y17100 w=18`, `M 16385,16161
+y17100 w=18`, its short piece `M 16385,17100 y17190` and `M ... x16169 y17100`, against `trunks`' `M 16298,17571 y16200
+w=17`, `M 16385,17573 y16160 w=17` and `M ... x16170 y16400 w=16`), and the tool lists them because the contact's box is
+wider than the line. What was read at each:
+
+- **The pad is on its own line.** The line's body lies on the same columns north and south of the pad as the pad's bright
+  centre (`textmap.py`, 72 x 60 px round each contact, step 2), and the two-chip test down each line
+  (`tl5_tracks.py v 16298 16240 16760`, `v 16385 16380 17240`, `v 16169 16980 17100`) finds no stretch without metal
+  longer than 10 px except the two rings of each pad, 15-20 px each and alike north and south. Control, the same test at a
+  pad where a line of this bundle certainly ends on its own pad: `cs_d`'s top pad (16386,16171), ring on the line's
+  side 17 px (`v 16385 16120 16260`), and `rs_d`'s pad (16211,16606), 16 px (`v 16211 16560 16680`).
+- **It is a contact.** The clean shot has a green hole inside each pad on the centre's pixels (red minus green -9 to -18
+  by `tl5_tracks.py`; 147-184 / 170-180 / 92-100 on `px.py row 16691 16272 16322 2 all`), except at (16384,17169) and
+  (16166,17037), where the hole is dark and near neutral in that shot (104/101/58 and 113/93/58, `px.py pt ... all --r 3`),
+  as it is at this file's contact (16167,15735) of the same line (117/122/73). At those two chip 1's other stripped shot
+  has the hole green (117/126/71 and 142/168/84; across the `e_b` pad `px.py row 17038 16140 16196 2 acid1`: green over red
+  by 18-40 on x 16158-16172) and chip 2's stripped shot is pale and near neutral there (trap 26).
+- **No other metal reaches the pad.** West of each pad is its poly row, east open ground or the next row's poly; the
+  neighbouring lines of the bundle (pitch 43 px) pass the rows at their own width (view of the bundle at 1.4x).
+- (16296,16690): chip 2's metal shot has the pad and both rings but a dim centre (79-150 in red on the row y 16691, a
+  bright spot only at x 16298-16300); chip 1's metal shot has the full centre (189-202), and all three stripped shots the
+  hole (`px.py row 16691 16272 16322 2 all`). Read as a blemish on chip 2's metal there.
+
+### Piece D: `d7_c`'s pad (16860,17297) (as drawn)
+
+The two items are the line (`M 16960,16758 x16841 y17307 w=16`) and the pad's rectangle (16833-16876, 17283-17311). The
+question is whether the contact is the line's, or a dot of metal of its own that the line passes, as the two other
+rectangles here carry (run 11).
+
+- Control, the unstrapped dot (16947,16865) (`textmap.py 16916 16836 16980 16896 2`): a bright centre 16 x 12 px in a dark
+  frame 10-14 px wide on every side (down to 32-48 in red), bare ground beyond.
+- The foot (`px.py row 17297 16826 16890 2 metal,metal1,acid1b,acid1`): bright centre x 16854-16868, y 17290-17306; dark
+  frame 8-12 px wide north, east and south (48-67); on the west a dip of only 6 px (x 16846-16852; chip 2 82/75/35, chip 1
+  85/60/25) and then the line's body at once (x 16834-16844). A dot of its own would put 10 px of frame, a gap and the
+  line's edge line there. The centre begins 2 px east of where the line's own east edge line lies further north (minimum
+  at x 16852-16854 on the row y 17262), so the foot's metal overlaps the line's.
+- The line widens and brightens on the foot's rows (bright to x 16848 at y 17276-17290 against x 16846 above) and ends
+  flush with the foot's south edge (y 17308); in chip 1's metal shot one dark outline runs round the foot and the line's
+  end (view at 5x), and in the clean shot one protected cream shape with pits at the contact.
+
+### Not done (run 12)
+
+- Nothing of R11 in this file: its nine contacts are read.
+- The boxed cells' windows (Ambiguities 1, 30, 34, 37) and the gate group's four uncertain ties (Ambiguities 5,
+  17, 21): at the photographs' limit (R12, R57, R96 name them).
 - The column under the left rail below y 17400 (in `busc`'s region; `cdp4`'s notes have readings of it).
 - The thin line at x 16016-16026, y 17100 of the Ports table (where the ground rail was read by a scan).
 - Under the supply rail x 16490-16541 south of y 17100 (`busc`'s region).
