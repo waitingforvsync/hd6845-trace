@@ -957,6 +957,19 @@ dark stretches; line b of c7; undrawn metal. Checked at 4.5x in four shots and b
 
 Round 8 (at 5f7da5d9): one finding that changes a connection, fixed; three geometry-only findings, fixed.
 
+Round 9 (fix check of round 8's four fixes; a fresh Fable 5.2 reviewer; 2026-12-24 17:34 -0600; images in
+`cache/scratch/cdp3/review-9/`, 8; commit reviewed fadff3df). Checked: line f's split in c2, c3, c5, c6 by text maps and
+mosaics at 3.8x in both metal shots and the clean shot (stub bright to y 8827, its end edge y 8830-8833, bare ground
+across the full 50 px at y 8836-8839 in both chips, the clean shot open green y 8836-8842, the pad's edge from y 8845;
+the control x 8722 bright and protected onto its pad; no ring, widening or hole at the stub's end); c0's rail edge (the
+bright stripe x 7686-7695 to y 10233, bare ground y 10242-10254 before the pad of (7672,10265); the contacts (7755,10135)
+and (7672,10265) off the metal); the wide metal over the poly row (x 7684-7771 at y 8854-8870, no hole, ground at x
+7780-7810 before the pad (7834,8862)); c1's step (edge line y 9746-9752) and the thin metal's body x 8328-8346 with its
+contact (8335,9428) on it and the metals x 8291 and x 8378 clear. `tools/t.sh cdp3 sameconn.py 5f7da5d9` and
+`.venv/bin/python tools/sameconn.py 5f7da5d9`: the four new names and nothing else. Nothing found.
+
+Round 9 (at fadff3df): no findings.
+
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
 - "Row I (y 11050-11200+) ... not traced" and Not done: it is the top of `cdp4`'s comparator row (the bus lines against R15), traced in `cdp4` run 3; lines e and f pass through it with no contact. The uncertain metal pieces of the bit lines and line f at y 11048-11200 were removed from `trace/cdp3.txt` (`cdp4` draws the same metals firm; `tools/sameconn.py`: connections identical).
