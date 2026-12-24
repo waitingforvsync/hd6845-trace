@@ -1,6 +1,7 @@
 # wl: logic west of the 4-bit counter (x 11080-11700, y 6950-9450)
 
-Serial work, started 2026-11-15; run 2 (re-read item R16, and the block's first independent review), 2026-12-23.
+Serial work, started 2026-11-15; run 2 (re-read item R16, and the block's first independent review), 2026-12-23; run 3
+(re-read item R11), 2026-12-24.
 Trace: `trace/wl.txt`. Ports: `ports.d/wl.txt`. Views: `cache/scratch/wl/`.
 
 ## Status
@@ -16,6 +17,9 @@ are as drawn; six pull-down columns were drawn too narrow (they run 20-26 px wes
 clock metals were drawn only as far as their contacts, and one thin metal lay 12 px off. All geometry. Section "Run 2".
 Its review (round 1, the block's first independent one) found no connection wrong and five more offsets of 4-16 px, fixed
 (section "Review").
+
+Run 3 (2026-12-24) read the four contacts that two metal items touch (R11, trap 16): each is as drawn, and so are the
+cell's two at its copy in `trace/ur.txt`. Nothing was redrawn. Section "Run 3".
 
 ## What is west of the counters
 
@@ -172,7 +176,8 @@ The same ports, one per line, are `ports.d/wl.txt` (written at run 2). All meet 
 
 ## Not done
 
-Nothing is undrawn in the block and no item is uncertain. Left, none of it a connection in doubt:
+Nothing is undrawn in the block and no item is uncertain. Nothing of R11 is left in this file (run 3). Left, none of it a
+connection in doubt:
 
 - **The copy of `wl_ckgen` in the left array** (`trace/ur.txt`, `@inst wl_ckgen -8828,-1171`) sits about 5 px east of
   its photo at the d_buf wire (`tools/wl_open.py 2230 6680 2830 7750`: slivers at x 2541-2549, y 6747-6837 and
@@ -186,6 +191,11 @@ Nothing is undrawn in the block and no item is uncertain. Left, none of it a con
 - Not checked by the review of run 2 (its own list): the two clock metals' continuity across the edge bars of 14 px or
   less (line E at y 7992-8005, over a tie box, where chip 1 has a blot; no connection hangs on it: the stretches north
   of the contacts end free); the cell's metals at the copy in `ur`.
+
+- Offsets seen in run 3 and left (each inside its contact's drawn box): the contact drawn (11432,8455) has its centre at
+  about (11427,8452); the one drawn (11392,7210) at (11393,7215); the thin metal drawn from y 7108 beside the pad
+  (11350,7122) has its bright body from y 7122 (bare ground north of it); the metal into the pad (11392,7210) is drawn
+  x 11379-11401 and lies x 11384-11406 between its edge lines (`ral` draws the same metal at x 11390-11402).
 
 Tools: `tools/wl_open.py` (the chip-2 shots' class of every open pixel against the drawn geometry: R16's audit),
 `tools/wl_edges.py` (the edge lines along a cut, shot by shot), `tools/wl_net.py` (extraction report restricted to a
@@ -331,6 +341,103 @@ of the five rows runs in the open, straight from this block's pad or corner onto
 at the master, with field beyond: the two areas' west end (the clean shot's line at x 11138 = 2310, pink west of it and
 tan east, rows y 8250, 8455, 8520 and y 7079, 7284, 7349), the top of d_buf's column (line y 7907 = 6735, grey-khaki
 field north of it under the rail) and the bottom of e_buf's (line y 8875 = 7706). `v_copy.png`.
+
+## Run 3 (2026-12-24): re-read item R11, the four contacts that two metal items touch
+
+Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby on the pad) for this file.
+`.venv/bin/python tools/padjoin.py --file wl` lists four contacts of this file that one metal item covers and another only
+grazes, and two of them again at the cell's copy in `trace/ur.txt`. Each was measured in both metal shots and the stripped
+shots, and five views were made (3-3.5x in three shots: `r11_A.png`, `r11_B.png`, `r11_CD.png`, `r11_Aur.png`,
+`r11_Bur.png` in `cache/scratch/wl/`). Five pieces, one batch. **All are as drawn; no connection changes and no geometry
+changed.** `trace/wl.txt` is untouched by this run.
+
+Commands, all run in the working tree: `tools/t.sh wl px.py row|col|pt ...`, `tools/t.sh wl textmap.py X0 Y0 X1 Y1 2`,
+`.venv/bin/python tools/tl5_tracks.py v X Y0 Y1`, `tools/t.sh wl follow.py X Y N|S`. Numbers are red/green/blue, chip 2's
+metal shot first, then chip 1's.
+
+### Piece A: the VSS rail's tab over the contact (11432,8455) (cell `wl_ckgen`; as drawn)
+
+The two items are the rail (`M 11462,7890 y9125 x11832 w=50`, x 11437-11487) and the tab (`M 11416,8428:11445,8482`). The
+question is whether the tab is the rail's own metal or a pad of its own that the rail passes.
+
+- The contact (`px.py row 8452 11404 11470 2 metal,metal1`): bright centre x 11422-11432 (172-214 / 132-183), west ring
+  x 11412-11418 (67-88 / 57-87), bare ground west of x 11410. East of the centre one dip of 8 px, x 11436-11442
+  (85-112 / 71-115), then the rail's body from x 11446 (212-227 / 187-204).
+- That dip is the hole's east wall, not a gap: it lies as far east of the centre (11427) as the west ring lies west of it,
+  and it exists only on the hole's rows, y 8444-8464 (`textmap.py 11390 8410 11500 8500 2`). On the tab's rows north and
+  south of the hole the same columns are bright metal without a break from the tab into the rail: row y 8436, x 11436-11446
+  163-213 / 191-212; row y 8468, x 11438-11454 181-232 / 154-224 (`px.py row 8436 ...`, `row 8468 ...`).
+- The tab's outline: the metal's west edge is at x 11436 north of y 8426 and at x 11412-11416 on y 8430-8482 (view; text map),
+  one outline with the rail's.
+- It is a contact: two pits on the cream land in the clean shot (view), ring and bright centre in both metal shots.
+
+### Piece B: the pad (11356,8036) of `d_buf` and the metal x 11325-11347 (cell `wl_ckgen`; as drawn)
+
+The two items are the pad's rectangle (11333-11378, 8018-8062) and the line `M 11336,8674 y8030 w=22`. The question is
+whether the line that comes up from the south ends on the pad or stops short of it or passes it.
+
+- The line's body is x 11330-11344 south of y 8070 (`px.py col 11338 8026 8084 2 metal,metal1`: 178-224 / 176-230 from
+  y 8070).
+- Between the body and the pad there is one dark bar of 6-8 px, y 8062-8068 (minimum 76 / 46 on x 11338; 72 / 49 on
+  x 11342), and north of it bright metal again, y 8052-8060 on x 11338-11346 (x 11342: 181-236 / 174-209), which runs
+  into the ring of the hole (centre x 11346-11358, y 8032-8044 in chip 2). The bar lies on the south edge of the node's
+  diffusion box under the pad (`D 11330,8016:11384,8066`): an edge underneath (trap 3), as long as an edge line. A line
+  that stopped short would leave a gap of the layout's spacing (20 px or more) with bare ground's colour in it (chip 2
+  about 150-170 in red here); trap 16 (b) found 24 px where a line passed.
+- Nothing runs on: north of the pad's ring (y under 8016) the line's columns are bare ground in both chips (text map
+  `textmap.py 11300 7990 11400 8110 2`: `A` in chip 2, `8` in chip 1, on every row y 7990-8008), and nothing bright leaves
+  the pad east or west (view).
+- It is a contact: pits in the clean shot's cream land, dark and near neutral on x 11346-11350 of the row y 8038 there
+  (99-113 / 90-101 / 79) and green over red in chip 1's fringed shot on the same pixels (75 / 97-99 / 64-75;
+  `px.py row 8038 11340 11366 2 acid1b,acid1`).
+
+`tools/follow.py` does not see this line ("no metal at the start point" from (11337,8300); trap 19), and
+`tl5_tracks.py v 11337 8000 8680` fails on y 8000-8069 because the metal north of the bar lies 4-8 px east of the body's
+centre line; the columns x 11338-11346 above are what was read.
+
+### Piece C: the contact (11392,7210) on band H4's pad and the metal north of it (as drawn; one metal in two files)
+
+The two items are this file's `M 11390,7224 y6930 w=22` and `ral`'s `M 11242,4284 y5612 x11396 y7210 w=12`: one metal
+drawn by two files.
+
+- One line and no second: across it at y 7150 (`px.py row 7150 11366 11416 2 metal,metal1`) bare ground to x 11380
+  (156-161 / 152-162), one edge line at x 11384, the body x 11388-11400 (168-216) in chip 2 and x 11390-11402 (188-215)
+  in chip 1, one edge line at x 11406, bare ground from x 11412. The same at y 6960 and y 7090.
+- The line ends on the pad (`px.py col 11394 7140 7240 2 metal,metal1`; `tl5_tracks.py v 11394 7100 7250`): bright to
+  y 7192, a ring of 17 px (y 7193-7210), the bright centre y 7211-7218 (194-209 / 197-204), a ring of 16 px (y 7219-7235),
+  bare ground from y 7236. The ring where the line arrives is as long as the ring on the free side. Other dark stretches
+  north of it are 8-10 px each, where bands H2 and H3 cross under the line.
+- `tools/t.sh wl follow.py 11394 7000 S`: "end 11394,7218 (no metal for 24 px beyond; 242 px followed)": the pad's centre.
+- It is a contact: a green hole in the clean shot on the centre (136-156 / 162-170 / 88-99 on y 7216-7218 of x 11394;
+  `tl5_tracks.py`: 14 px, red minus green -27), in the widened pad of the band.
+- All round the pad: west and east the band's own poly (orange, 139-156 / 110-118 / 56-61 in chip 2 on the row y 7210),
+  south bare ground.
+
+### Piece D: the pad (11350,7122) of band H2b and the thin metal x 11315-11337 (as drawn)
+
+The two items are the pad's rectangle (11333-11368, 7108-7136) and the line `M 11326,7108 y7332 w=22`, which goes south to
+the gate pad of inverter I1. The question is whether the line hangs from the pad or only stands beside it.
+
+- The contact (`px.py row 7126 11340 11376 2 metal,metal1`): bright centre x 11346-11356 (190-221 / 154-201), east ring
+  x 11358-11368 (54-74), then the band's poly.
+- West of the centre there is one dip of about 6 px (x 11338-11343: 53-70 / 43-51 on the row y 7122; 49-73 / 53-69 on
+  y 7134), and then the line's body at once (x 11322-11334: 182-204 / 180-197 on y 7134). That is narrower than the ring
+  on the pad's free side (10-12 px) and has no room for a ring, a gap and a line's edge.
+- The line begins here and nowhere else: its bright body starts at y 7122-7124 (`px.py col 11326 7084 7130 2
+  metal,metal1,acid1b`; `tl5_tracks.py v 11328 7100 7340`: no metal y 7100-7124), bare ground north of it (148-167 / 141-145
+  / 82-92 on y 7102-7112), and the clean shot under its top is pink without a hole (168-199 / 113-123 / 119-131 on
+  y 7116-7130): the line has no contact of its own at this end, so it ends on the pad or on nothing (traps 12, 14).
+- `tools/t.sh wl follow.py 11328 7250 N`: "end 11331,7124": level with the pad's centre.
+- It is a contact: the hole is green over red in chip 1's fringed shot on x 11340-11358 (149-168 / 164-193 / 61-106) and
+  greenish to neutral in the clean shot (157-167 / 140-164 / 85-99; `px.py row 7126 11336 11366 2 acid1b,acid1`).
+
+### Piece E: the cell's two contacts at its copy in `trace/ur.txt` (as drawn)
+
+`@inst wl_ckgen -8828,-1171` puts pieces A and B at (2604,7284) and (2528,6865); the rail there is `ur`'s
+(`M` x 2609-2659). Views `r11_Aur.png` and `r11_Bur.png` (3.5x, three shots) show the same picture as at the master: the
+rail bulges west round the ring of the contact, with no dark line between tab and rail north or south of the hole, and
+a pit on the cream land; the line from the south enters the pad's south-west corner across one thin bar, and
+the pad's outline and the line's are one outline. Read on views only, not profiled.
 
 ## Ambiguities
 
