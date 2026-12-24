@@ -1,0 +1,11 @@
+# wrs: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# East: the four strobe tracks of bd3 (T3-T6), drawn on from where bd3 ends them.
+wr_r8         M      14095,17122-17134   in   bd3's track T3 (drawn there west to x 14090); plain metal over field
+wr_r9         M      14095,17166-17178   in   bd3's track T4
+wr_r11        M      14095,17209-17221   in   bd3's track T5
+wr_r10        M      14095,17253-17265   in   bd3's track T6
+# West: the east ends of the four register rows' strobe polys (each the gate row of the row's load transistors).
+wr_r8         P      10782,3301-3321     out  cdp1 row A's strobe poly (cdp1 draws it to x 10785)
+wr_r9         P      10782,4494-4514     out  cdp1 row C's strobe poly (cdp1 draws it to x 10785)
+wr_r11        P      10845,6314-6334     out  cdp2 row A's strobe poly; under two thin metals x 10808, 10853 without contact
+wr_r10        P      10845,7790-7810     out  cdp2 row C's strobe poly; under two thin metals x 10808, 10853 without contact
