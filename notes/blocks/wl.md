@@ -156,7 +156,7 @@ The same ports, one per line, are `ports.d/wl.txt` (written at run 2). All meet 
 |---|---|---|---|---|
 | `rst_cnt` | P | (11040, 7200-7222) | in | band H4's west end: `busl`'s column x 11050 (the reset copy, `eof` run 81) |
 | `rst_cnt` | P | (11700, 7200-7222) | out | band H4 on east: `mra`'s row to its reset line x 12902 |
-| `rst_cnt` | M | (11379-11401, 6930) | out | the metal north from the pad (11392,7210), to the RA latches' force line |
+| `rst_cnt` | M | (11383-11405, 6930) | out | the metal north from the pad (11392,7210), to the RA latches' force line |
 | `rst_rc` | P | (11700, 7158-7178) | in | band H3 from `mrach`'s channel; its west pad feeds gate a of the step NOR |
 | `rc_eq_r7` | P | (11968-11990, 6930) | in | band H1's east end: the poly north of the pad (11978,7000), from R7's comparator (`eof`, piece `h1e`) |
 | `rc_eq_r7` | P | (11040, 7960-7982) | out | band H1's line, by the metal x 11104-11122, west into `bw`'s channel (to `tl5`'s latch a) |
@@ -194,8 +194,7 @@ connection in doubt:
 
 - Offsets seen in run 3 and left (each inside its contact's drawn box): the contact drawn (11432,8455) has its centre at
   about (11427,8452); the one drawn (11392,7210) at (11393,7215); the thin metal drawn from y 7108 beside the pad
-  (11350,7122) has its bright body from y 7122 (bare ground north of it); the metal into the pad (11392,7210) is drawn
-  x 11379-11401 and lies x 11384-11406 between its edge lines (`ral` draws the same metal at x 11390-11402).
+  (11350,7122) has its bright body from y 7122 (bare ground north of it).
 
 Tools: `tools/wl_open.py` (the chip-2 shots' class of every open pixel against the drawn geometry: R16's audit),
 `tools/wl_edges.py` (the edge lines along a cut, shot by shot), `tools/wl_net.py` (extraction report restricted to a
@@ -349,7 +348,7 @@ Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby o
 grazes, and two of them again at the cell's copy in `trace/ur.txt`. Each was measured in both metal shots and the stripped
 shots, and five views were made (3-3.5x in three shots: `r11_A.png`, `r11_B.png`, `r11_CD.png`, `r11_Aur.png`,
 `r11_Bur.png` in `cache/scratch/wl/`). Five pieces, one batch. **All are as drawn; no connection changes and no geometry
-changed.** `trace/wl.txt` is untouched by this run.
+changed** by the tracing; the review (round 2) then moved one metal 4 px onto its body (piece C), geometry only.
 
 Commands, all run in the working tree: `tools/t.sh wl px.py row|col|pt ...`, `tools/t.sh wl textmap.py X0 Y0 X1 Y1 2`,
 `.venv/bin/python tools/tl5_tracks.py v X Y0 Y1`, `tools/t.sh wl follow.py X Y N|S`. Numbers are red/green/blue, chip 2's
@@ -397,7 +396,7 @@ centre line; the columns x 11338-11346 above are what was read.
 
 ### Piece C: the contact (11392,7210) on band H4's pad and the metal north of it (as drawn; one metal in two files)
 
-The two items are this file's `M 11390,7224 y6930 w=22` and `ral`'s `M 11242,4284 y5612 x11396 y7210 w=12`: one metal
+The two items are this file's `M 11390,7224 y6930 w=22` (as it was read; `M 11394,...` since the review) and `ral`'s `M 11242,4284 y5612 x11396 y7210 w=12`: one metal
 drawn by two files.
 
 - One line and no second: across it at y 7150 (`px.py row 7150 11366 11416 2 metal,metal1`) bare ground to x 11380
@@ -492,3 +491,37 @@ Connections before and after the fixes:
 
 Round 1 (at d7d74217): no findings that change a connection.
 
+**Round 2: full review of run 3's batch** (2026-12-24; one fresh reviewer on Fable; commit e28d0a41). Pieces A-E of
+section "Run 3": the four contacts of this file that `tools/padjoin.py` lists and the cell's two at its copy in
+`trace/ur.txt` (R11). Told to suspect: at D the 6 px stripe between the pad's centre and the line (the hole's wall, or a
+gap beside a passing line), and where the line's north end lies; at B the 6-8 px bar between the line and the pad; at A
+the 8 px stripe between the contact and the rail's body; at C two parallel metals, and whether the line arrives; at all
+of them whether the contact is real and whether anything undrawn reaches the pad. It used `tools/px.py`,
+`tools/textmap.py`, `tools/follow.py --gap 16`, and 17 views at 4.5x in up to four shots
+(`cache/scratch/wl/review-2/`), the copy with every file loaded.
+
+Found correct: D, the stripe is 6 px with full-bright metal on both sides, against 10-11 px for the pad's east ring and
+14 px for the same line's ring at its south pad; the line's north end at y 7120-7124 with field north and west and no
+hole under it; the follower ends at (11331,7124). B, the bar is 6-7 px on the diffusion box's south outline, full-bright
+metal inside the pad's frame north of it, nothing leaving north, east or west; pits in the clean shot and a pitted box
+in chip 2's stripped shot. A, the stripe only on y 8444-8464, bright across on the rows y 8435 and 8470 in both chips;
+the dark line x 11458-11465 inside the rail is the drawn poly's west edge (y 8412-8500 only); two pits. C, one body
+x 11386-11404 on rows y 7000-7190 with field either side, bright to y 7192, rings of 17 and 14 px, green hole, field
+south; the dim stretch y 6938-6966 on the centre line is not a break (column x 11391 reads 194-211 in chip 2). E, the
+same at both places (B's copy: bright y 6884-6889, bar 6893-6896, body from 6899; A's copy: stripe 6 px at x 2610-2615).
+
+Finding, geometry only, confirmed and fixed (commit after e28d0a41):
+
+| # | Finding | Checked here | Fix |
+|---|---|---|---|
+| 1 | The metal into the pad (11392,7210) is drawn x 11379-11401; its body is centred at about x 11395 | `px.py row 7150 11366 11416 2 metal,metal1`: edge lines at x 11384 and 11406 (run 3 had it under Not done) | `M 11394,7224 y6930 w=22`; the port `rst_cnt` to x 11383-11405 |
+
+Not checked by the reviewer (its own list): chip 1's fringed stripped shot; `tools/opendiff.py`; poly and diffusion
+beyond the pads' surroundings (the dark bar x 11398-11405 west of A's tab, taken as a margin bar); it read the guide's
+sections 1-4 in part (traps 1-22, 25-26, 30-33, 45-47).
+
+Connections before and after the fix:
+`tools/t.sh wl sameconn.py e28d0a41` ends `connections identical`;
+`.venv/bin/python tools/sameconn.py e28d0a41` ends `connections identical`.
+
+Round 2 (at e28d0a41): no findings that change a connection.

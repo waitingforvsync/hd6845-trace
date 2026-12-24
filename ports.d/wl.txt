@@ -3,7 +3,7 @@
 # NAME          LAYER  X,Y                DIR  note
 rst_cnt         P      11040,7200-7222    in   band H4's west end: busl's column x 11050 (the reset copy, eof run 81)
 rst_cnt         P      11700,7200-7222    out  band H4 on east: mra's row to its reset line x 12902
-rst_cnt         M      11379-11401,6930   out  the metal north from the pad (11392,7210), to the RA latches' force line
+rst_cnt         M      11383-11405,6930   out  the metal north from the pad (11392,7210), to the RA latches' force line
 rst_rc          P      11700,7158-7178    in   band H3, from mrach's channel; its west pad (11240,7168) feeds gate a of the step NOR
 rc_eq_r7        P      11968-11990,6930   in   band H1's east end: the poly north of the pad (11978,7000); eof's piece h1e, from R7's comparator
 rc_eq_r7        P      11040,7960-7982    out  band H1's line, by the metal x 11104-11122, west into bw's channel (to tl5's latch a)

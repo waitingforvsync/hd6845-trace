@@ -295,7 +295,7 @@ P 11250,7158:11700,7178
 P 11040,7200:11700,7222
 P 11372,7192:11412,7230
 C 11392,7210
-M 11390,7224 y6930 w=22
+M 11394,7224 y6930 w=22
 # H2, y 7112-7132, is two pieces. East piece (H2b): from a pad with the contact (11350,7122)
 # east to mra's line x 12285 (rc0_q_buf). The metal x 11315-11338 hangs from the pad and ends on
 # the gate pad of inverter I1.
