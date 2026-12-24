@@ -27,6 +27,10 @@ to its foot. One width changed: the carry NOR's pull-down of net a also gates un
 66 wide until the tenth run; the same three nets). `larr` has no uncertain item, and nothing with a transistor
 is known to be undrawn in the region.
 
+Eleventh run (2026-12-24): **re-read item R11 for this file**: the twelve distinct contacts that
+`tools/padjoin.py --file larr` lists (seven in the cells, read in the master row; five in place) are as drawn,
+each read in both metal shots by trap 16's tests; nothing redrawn ("R11: the contacts two metal items touch").
+
 ## Inventory
 
 | Piece | x | y | Rows | Notes |
@@ -1057,6 +1061,79 @@ centre line the metal is dark for 68 px over the strip, the stem and the box, as
 narrower than a bar is not excluded by this; the same bars lie under the rail in both gaps, where the rail
 plainly runs on.
 
+### R11: the contacts two metal items touch (eleventh run, 2026-12-24 14:09 -0600)
+
+Re-read item R11 for `trace/larr.txt`. `tools/padjoin.py --file larr` lists 101 contacts that one metal item
+covers and another only grazes; they are twelve distinct contacts: seven in the cells (read in the master row
+s1; five of `larr_bit`, one of `larr_top_n`, one of `larr_rl`, fourteen copies each but `larr_top_n`'s twelve)
+and five drawn in place. Each was read in both metal shots along the line by which its metal arrives
+(`tools/larr_r11.py`, new: the classes of `tools/rdp3_r11.py` along a line you choose, 1 px steps), on a text
+map (`tools/textmap.py`, step 2) and on a 4x view of both metal shots and the clean shot
+(`cache/scratch/larr/r11_*.png`). **All twelve are as drawn; no connection and no geometry changed**
+(`trace/larr.txt` is untouched).
+
+What the measure is: from the bright body of the arriving metal to the pad's bright centre, the samples that
+are not metal. A pad's own line shows one dark run (the ring, with the edge of whatever lies under the pad)
+and no run of ground or open poly inside it; the control is the same pad on a side where no line arrives.
+
+1. **`larr_bit`'s two signal pads.**
+   - A, (3252,11885), the pad of poly P4 with the strap of N4 (`M 3168,11848:3272,11880` on `M 3232,11860:
+     3275,11908`). The strap's bright body ends at x 3232 and the pad's centre is 30 px south-east of it.
+     `larr_r11.py 3222,11866 3254,11886`: chip 2 `M6 g2 d17 g2 M6`, chip 1 `M5 g1 o2 d18 g2 M5`: one dark run,
+     nothing of ground's level in it. Controls from the centre to the north-east, east, south and south-west,
+     where no line arrives: d15 to d28, then ground or open poly and no metal. So the strap's body stands
+     directly on the outside of the pad's ring. In chip 1 along y 11870 the run is in three parts: 8 px dark
+     (x 3230-3238: the west edge of the pad's poly, which the clean shot has at x 3232-3236), a half-bright
+     shoulder of the pad's metal (x 3240-3250, 127-154 / 108-138 / 46-60, yellow), the ring; in chip 2 along
+     y 11858 dim yellow metal (121-148 / 93-135 / 30-40) runs on east from the body to x 3246 over the pad's
+     north rim. The other rows read the same (`larr_r11.py` at dy -478, 477, 954, 1431, 1909: d16 to d21 with
+     metal at both ends; mosaic `r11_Amos.png`, chip 1, five rows). `tools/follow.py 3200 11866 E` ends at
+     (3230,11859), at the ring, as it does at any pad.
+   - B, (3333,11660), the pad of poly Pv1 with the metal of the node between the two pass gates (`M 3218,
+     11668:3345,11698` on `M 3313,11642:3350,11692`). The line runs under the pad's south side: along y 11685
+     it is metal from x 3300 to x 3340 but for one bar of 5 px at x 3309-3313 in both chips (an edge
+     underneath), and from it north into the centre there is the ring only (`larr_r11.py 3333,11688
+     3333,11658`: d14 and o3 in chip 2, d11 in chip 1).
+2. **`larr_bit`'s three rail contacts.** C, (3152,11573) and (3148,11793), VCC to the loads: the second metal
+   item is the strip `M 3134,10984:3148,18525`, rail B drawn once at the width it has at every y, and it lies
+   inside the cell's own pieces of the rail (x 3130-3178, x 3105-3178). One metal: along y 11573 the rail is
+   the ring's west side (x 3125-3143, dark), the centre, the ring's east side and bright metal to x 3177, with
+   its edge line at x 3179-3185 in both chips. D, (3330,11890), VSS to the tab of the hold device's plate: the
+   two items are consecutive pieces of rail E (`M 3310,11868:3350,11915`, `M 3292,11900:3360,11955`). Down x
+   3330 the rail is bright into the ring from the north (M20 and M17, then the ring) and south of the contact
+   it is metal with bars of 5-8 px (the poly rows underneath). The hole lies about 5 px south-west of the
+   drawn centre ((3325,11894) in chip 1's metal shot and the clean shot), inside the drawn contact.
+3. **The carry foot** (`larr_top_n`: `M 3063,11462:3085,11545` on `M 3063,11513:3110,11545`, contact
+   (3095,11528); and the three drawn in place where a group's carry out ends on its band: (3094,14390),
+   (3095,16040), (3096,18122)). The carry metal x 3063-3085 comes down beside the pad and one outline runs
+   round both (mosaic `r11_Emos.png`, the four places in chip 2). From the column's body east into the centre
+   along the pad's row: s1 d7 / d10 (chip 2 / chip 1), 14390 d10 / d12, 16040 d8 / d13, 18122 d11 / d12; the
+   control, the pad's north side, where no line arrives: d21 / d25 and no metal beyond (`larr_r11.py 3096,
+   11490 3096,11528`). Test (b)'s own numbers (10 against 24). The column north of the foot is metal down x
+   3072 from y 11470 with two bars of 5-7 px (the edges of the poly row y 11487-11500 under it).
+4. **The L0 metal of the second group** (`M 2881,14520:2903,16190`). F1, (2892,14523), its head pad (`M 2868,
+   14498:2918,14546`): the line leaves the pad's south side under its centre; south of the pad's frame it
+   crosses a poly band (y 14552-14576, salmon under the metal in the clean shot, dark red in the open east of
+   x 2910), whose two edges with the pad box's own are the bars (chip 2 down x 2892: 12, 7 and 6 px, the
+   samples 50-95 in red, where ground beside the line reads 150-165); the clean shot's protected strip runs
+   through. Chip 1 is dim and orange for 20 px over the band and reads the same bars. F2, (2903,15187), the
+   pad of group 1's all-ones load on the same metal (`M 2879,15163:2928,15211`): the pad lies east of the
+   line's centre, with its frame round the line. The line is metal from the north to y 15158, dark for 16 px
+   over the tie box's edge and the output box's (y 15160-15176), and beside the centre on its own x; south of
+   the centre the pad's shoulder is one bright band with the line (y 15200-15204, x 2886-2920, red 160-220 in
+   chip 2 and 115-230 in chip 1 without a break), and from the south the line reaches that band across one bar
+   of 4 px (chip 2) or 10 px (chip 1).
+5. **`larr_rl`'s pad metal** (`M 4379,11566:4408,11690` on `M 4387,11652:4425,11687`, contact (4407,11668)):
+   from box A's contact (4389,11580) the metal runs south at x 4378-4406 across the rlq band (bars of 4, 11,
+   9 and 4 px in chip 2, 5, 10, 7 and 6 px in chip 1, each on an edge the clean shot shows; no ring on the
+   band) to a last bright patch at (4390,11658), and from there south-east into the contact's centre
+   (4405,11669) there is the ring only: d5 in chip 2, d7 in chip 1. The VCC metal east of it (x 4430-4480) is
+   apart (`tools/rdp3_r11.py`: `sep`).
+
+`tools/rdp3_r11.py --file larr --on --box 2850,11460,4450,11960` prints `LOOK` at fourteen of 39 pairs in the
+master row. Those among the twelve are read above (its line from the pad's centre to an arm's centroid crosses
+a ring cornerwise, or runs down a rail). The others are in Not done as leads.
+
 ### Bit numbering (two driver inputs followed to the left column; order still open)
 
 Carry direction makes s0 the least significant bit of group 0 and puts group 2 above
@@ -1757,7 +1834,13 @@ Round 14: no findings that change a connection.
 
 Nothing with a transistor is known to be left in the region (2400-4780 x 6450-18550), and no Re-read item
 that names `larr` is open here: R6, R22, R50, R73, R74 and R75 are done for the lower rows, the gaps and the
-rails (ninth and tenth runs), R66 and R71 for `larr_bit` and `larr_lat` (ninth run). What is left is small:
+rails (ninth and tenth runs), R66 and R71 for `larr_bit` and `larr_lat` (ninth run), R11 for this file (eleventh run, 2026-12-24). What is left is small:
+
+- Leads from `tools/rdp3_r11.py --file larr --on` in the master row, not in `tools/padjoin.py`'s list and not
+  read in the eleventh run (each a drawn metal with 25 px or more without bright metal before its pad in both
+  chips; the cells were reviewed in full in rounds 12 and 13): (3080,11650) arm south, (3182,11863) arm east,
+  (3560,11567) arm east, (3736,11726) arms east and south, (3907,11955) arm north.
+- Geometry only: `C 3330,11890` (rail E to the hold plate's tab) is about 5 px north-east of its hole.
 
 - Rail E's trunk north of the array up to a pad, and the VCC rail of the left column north of y 6719 (two
   gaps, y 6461-6499 and y 6547-6719, where it meets `tla`'s and `ur`'s metal): supply metal in `ur`'s and
