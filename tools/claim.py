@@ -7,6 +7,7 @@ usage: tools/claim.py list
        tools/claim.py release PREFIX [--note "TEXT"] [--dry]
        tools/claim.py done PREFIX --merged COMMIT --handoff FILE [--continue] [--dry]
        tools/claim.py handoffs
+       tools/claim.py take handoffs            (a lock: see below)
 
 `take` first pulls: it must be run in the main checkout, on branch main, and it
 fast-forwards that checkout to the shared repository's main (and stops if it cannot), so
@@ -23,6 +24,14 @@ the second push is rejected, the tool fetches again, sees the claim and stops.
 active claim's region unless --overlap-ok is given. Use that only after reading the other
 claim and its block notes and agreeing who draws which wires (wiring packages often cross
 other regions; say in --what what you will and will not draw there).
+
+Two names are locks, not packages (LOCKS): `handoffs`, held while a coordinator applies the
+waiting handoffs (user, 2026-12-24), and `rename`, held by a /refresh6845 run. They need no
+--region and no --what. Both jobs edit the master list, notes/operation.md and the journal, so
+only one of the two locks can be held at a time, and `take` refuses one that is held whoever
+holds it, you included: your other session may be at work. If it is refused, stop and leave the
+work to the one that holds it. Release it when you stop, however the pass ends; a lock left by
+a session that is gone is released by its holder, or by the owner after asking them.
 
 `extend` adds regions to a claim you hold, and with --what replaces its one-line description:
 for a follow task whose wire turns out to lead somewhere the claim did not name. It checks
@@ -64,6 +73,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CANON_URL = 'waitingforvsync/hd6845-trace'
 CLAIMS = 'claims'
 HANDOFFS = 'handoffs'
+LOCKS = {'handoffs': 'applying the waiting handoffs', 'rename': 'refresh: renames, operation.md, out/'}
+LOCK_REGION = '0-1 x 0-1'            # a corner of the die that no package covers: it blocks no tracer
 PREFIX_RE = re.compile(r'^[a-z][a-z0-9_]*$')
 REGION_RE = re.compile(r'(\d+)\s*-\s*(\d+)\s*x\s*(\d+)\s*-\s*(\d+)')
 
@@ -202,6 +213,11 @@ def on_master_list(prefix, rev):
 def cmd_take(a):
     if not PREFIX_RE.match(a.prefix):
         sys.exit('prefix: lower case letters, digits, underscore; starting with a letter')
+    lock = a.prefix in LOCKS
+    if lock:
+        a.region, a.what = LOCK_REGION, a.what or LOCKS[a.prefix]
+    elif not a.region or not a.what:
+        sys.exit('take PREFIX needs --region and --what')
     mine = regions(a.region)
     if not mine:
         sys.exit('--region: give at least one "x0-x1 x y0-y1" in metal-shot pixels')
@@ -214,9 +230,20 @@ def cmd_take(a):
             'merged, or by `tools/claim.py release` if it is abandoned.\n\n'
             '| Field | Value |\n|---|---|\n| Who | %s |\n| Claimed | %s |\n| Region | %s |\n'
             '| What | %s |\n| Branch | %s |\n| Status | tracing |\n') % (a.prefix, me, now, a.region, a.what, a.branch or a.prefix)
+    if lock:
+        text = LOCK_TEXT % (a.prefix, a.prefix, me, now, a.region, a.what)
     for attempt in range(5):
         base = fetch(remote)
         cl = claims_at(base)
+        held = sorted(p for p in cl if p in LOCKS) if lock else []
+        if held:
+            t = cl[held[0]]
+            sys.exit('STOP: the lock `%s` is held by %s since %s (%s).\n'
+                     'Do not go on: leave the work to that session%s.\n'
+                     'Only if it is certain that the session is gone: tools/claim.py release %s --note "why", then take again.'
+                     % (held[0], field(t, 'Who'), field(t, 'Claimed'), field(t, 'What'),
+                        ' (it runs under your own name: another session of yours, or one that broke off)'
+                        if field(t, 'Who') == me else ', or ask its holder', held[0]))
         if a.prefix in cl:
             if field(cl[a.prefix], 'Who') == me and not field(cl[a.prefix], 'Status').startswith('merged'):
                 res = update_held(a, remote, base, cl, me, mine)
@@ -224,7 +251,7 @@ def cmd_take(a):
                     continue
                 return
             sys.exit('%s is already claimed:\n%s' % (a.prefix, cl[a.prefix]))
-        if not on_master_list(a.prefix, base):
+        if not lock and not on_master_list(a.prefix, base):
             sys.exit('%s is not on the master list (notes/work-packages.md on main); '
                      'ask the coordinator to add it' % a.prefix)
         clash = [(p, field(t, 'Who'), field(t, 'Region')) for p, t in cl.items()
@@ -242,10 +269,19 @@ def cmd_take(a):
         res = push(remote, c)
         if res == 'ok':
             print('claimed %s; pushed to %s/main as %s' % (a.prefix, remote, c[:7]))
+            if lock:
+                print('you hold the lock. When you stop, however it ends: tools/claim.py release %s --note "..."' % a.prefix)
+                return
             print('next: tools/newwork.sh %s   (or: git switch -c %s %s/main)' % (
                 a.prefix, a.branch or a.prefix, remote))
             return
     sys.exit('main kept moving; try again')
+
+
+LOCK_TEXT = ('# Lock: %s\n\nWritten by `tools/claim.py take %s`. Not a package: nobody else starts this job while the file is\n'
+             'here. Removed by its holder with `tools/claim.py release`.\n\n'
+             '| Field | Value |\n|---|---|\n| Who | %s |\n| Claimed | %s |\n| Region | %s |\n'
+             '| What | %s |\n| Branch | main |\n| Status | lock (not a package) |\n')
 
 
 def update_held(a, remote, base, cl, me, mine):
@@ -409,8 +445,8 @@ def main():
     sub.add_parser('list')
     t = sub.add_parser('take')
     t.add_argument('prefix')
-    t.add_argument('--region', required=True)
-    t.add_argument('--what', required=True)
+    t.add_argument('--region')
+    t.add_argument('--what')
     t.add_argument('--branch')
     t.add_argument('--overlap-ok', action='store_true')
     t.add_argument('--dry', action='store_true')

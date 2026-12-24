@@ -49,8 +49,8 @@ Stop, having changed nothing, unless all of these hold:
 - You are in the main checkout of your clone (`git rev-parse --git-dir` prints `.git`), not a
   package's working tree, on main after the pull below, and `cache/` is built (`cache/metal.npy`
   exists: step 4 draws on the photos).
-- **No one else is refreshing**: `tools/claim.py list` shows no claim `rename` held by someone
-  else. A stale one (its holder's session is gone) is released by its holder or, after asking them,
+- **No one is refreshing or applying handoffs**: `tools/claim.py list` shows no claim `rename` or `handoffs`,
+  your own name's included (another session of yours may hold it). A stale one (its holder's session is gone) is released by its holder or, after asking them,
   by the owner.
 - `git status --short` shows no modified tracked file: step 2 undoes a failed batch with
   `git checkout -- .`, which would take someone's uncommitted work with it.
@@ -72,7 +72,7 @@ tools/claim.py list
 tools/claim.py take rename --region "0-1 x 0-1" --what "refresh: renames, operation.md, out/"
 ```
 
-The claim is the lock (its region is a corner of the die that no package covers, so it blocks no
+If `take` says STOP, stop: a refresh or a handoff pass is running. The claim is the lock (its region is a corner of the die that no package covers, so it blocks no
 tracer). **Release it when you stop, however the run ends**, finished or stopped at a failed check:
 `tools/claim.py release rename --note "refresh done"` (or what stopped it). Every step ends in a
 commit, so there is never a reason to keep it over a stop.
