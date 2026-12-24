@@ -334,7 +334,7 @@ in the clean shot (trap 2) and box means of the three shots in it do not tell po
 field (tried on two known polys and two known fields there). At y 4122-4146 one band
 continues at the same height on both sides of the bar: drawn certain. At y 4254-4272 the
 band meets the pad: drawn `?P`, and the thin metal is therefore labelled `tc1_x1_u` and
-aliased, as `trace/rad.txt` does for `ra4_drv_in_u`. Review round 2 measured the gap at
+aliased, as `trace/rad.txt` did for RA4's unit input line until 2026-12-24. Review round 2 measured the gap at
 (6987-6995, 4260-4270) as orange in three shots and calls the join real; it stays `?P`
 because of what follows.
 

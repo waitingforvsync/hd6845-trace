@@ -16,6 +16,6 @@ ra0_drv_in    P      14340,4520        in   poly north from the pad (14340,4764)
 ra1_drv_in    M      14774,4592        in   metal west from the pad (15345,4590); end not looked at
 ra2_drv_in    M      15210,4807        in   the unit's input metal ends on the pad (15210,4805) of the third poly from the pad drivers' lines
 ra3_drv_in    M      16290,5111        in   the unit's input metal; west end not looked at
-ra4_drv_in_u  M      16202,5155        in   the unit's input metal; west end not looked at (the net is ra4_drv_in by rad's contact (17335,5800))
+ra4_drv_in  M      16202,5155        in   the unit's input metal; west end not looked at (the net is ra4_drv_in by rad's contact (17335,5800))
 vss           M      17441-17495,5150  -    the rail over the five units, north end as drawn (bustop's piece vsse goes on)
 vss           M      17441-17495,5900  -    the same rail, south end as drawn (bustop's piece vsss goes on)

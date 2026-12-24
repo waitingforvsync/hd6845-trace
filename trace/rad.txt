@@ -79,7 +79,6 @@ M 17398,5937 x17338 y5800 w=12
 P 17318,5783:17352,5817
 C 17335,5800
 N M 17771,5500 ra4_drv_in
-# r9c labels the unit input's line ra4_drv_in_u; the path from that label to this contact
-# runs through r9c's uncertain poly (?P 17135,5150 x17142 y5805 x17500, "its run south not
-# seen end to end"). So the two names are aliased here, not merged with rename.py.
-@alias ra4_drv_in ra4_drv_in_u
+# r9c labels the unit input's line with the same name: the path from that label to this
+# contact (r9c's poly south from its bit-4 metal to y 5805, then east) is firm since r9c
+# run 2 (2026-12-23). Until the refresh of 2026-12-24 it was an open join, aliased here.

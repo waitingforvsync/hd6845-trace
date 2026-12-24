@@ -19,7 +19,7 @@ ra0_drv_in     P  14331-14349,4525      out  cell s0's output poly south; r9c's 
 ra1_drv_in     M  14762-14790,4592      out  cell s1's output poly to the pad (14774,4592) on RA1's line y 4592
 ra2_drv_in     M  15196-15222,4806      out  cell s2's output poly to the pad (15208,4805), where RA2's unit line starts
 ra3_drv_in     M  16284-16310,5111      out  cell s3's output: poly, metal y 4590 and x 16297, poly to the pad (16297,5108), where RA3's unit line starts
-ra4_drv_in_u   M  16195-16215,5155      out  cell s4's output: poly, metal x 16207, poly to the pad (16205,5153), where RA4's unit line starts
+ra4_drv_in   M  16195-16215,5155      out  cell s4's output: poly, metal x 16207, poly to the pad (16205,5153), where RA4's unit line starts
 # The two lines through the band, each drawn back to where another package has it.
 rst_cnt        M  11392,7204-7216       in   the line y 4353 through the five cells, back by three poly hops and the metal x 11242 / x 11396 onto wl's contact (11392,7210) on band H4
 ral_stb        M  8345,2764-2778        in   the strobe y 4548 under the band, back along y 4245 and y 2771 (three poly hops) to tc1's metal ns4, drawn there from x 8350 west

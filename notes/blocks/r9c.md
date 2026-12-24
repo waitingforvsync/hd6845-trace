@@ -37,7 +37,7 @@ selector, after the inverters `rax` and after the stage in front of the pad driv
 For RA0 and RA1 the join to the pad driver's input is drawn and extracted
 (`ra0_drv_in`, `ra1_drv_in`: the same nets as the gates of the pad cells' first
 inverters). For RA2, RA3, RA4 the units' input metals are drawn to where they were
-followed and labelled `ra2_drv_in`, `ra3_drv_in`, `ra4_drv_in_u` (open joins): RA2's
+followed and labelled `ra2_drv_in`, `ra3_drv_in`, `ra4_drv_in` (open joins then; all three are joined on firm geometry now): RA2's
 ends on the pad (15210,4805) of the third poly that comes down from the pad drivers'
 lines; RA3's and RA4's metals end at (16290,5109) and (16202,5153), not looked at.
 
@@ -99,11 +99,11 @@ y 4005-4179; poly under the supply metal x 11280-11600 and the four strobe lines
 
 - Nothing in the region of the five units (x 17100-17550, y 5100-5900) is undrawn or uncertain in this file.
 - The routes of run 1 have not had a re-read at their own places: the five compare lines (x 10840-17400), the
-  five input metals (y 4981-5155; `ra3_drv_in`'s and `ra4_drv_in_u`'s west ends at (16290,5111) and (16202,5155)
+  five input metals (y 4981-5155; `ra3_drv_in`'s and `ra4_drv_in`'s west ends at (16290,5111) and (16202,5155)
   "not looked at", both drawn on by other packages: `tools/openports.py --prefix r9c` has no open end), the
   RA0 and RA1 lines. Re-read items R11, R13 and R20 name them; take them with the pad list of `tools/padjoin.py`.
-- `ra4_drv_in_u` is `ra4_drv_in` by `rad`'s contact (17335,5800) and `trace/rad.txt`'s alias: the rename is the
-  refresh's.
+- RA4's unit input, an open join under a `_u` label until the refresh of 2026-12-24, is `ra4_drv_in`: joined by `rad`'s
+  contact (17335,5800) on firm geometry since run 2.
 - The first run's other pads (west of x 17100) are drawn to within about 6 px and were not re-measured:
   geometry only.
 
@@ -117,7 +117,7 @@ y 4005-4179; poly under the supply metal x 11280-11600 and the four strobe lines
 | `ra0_drv_in` | P | (14340,4520) | in | poly north from the pad (14340,4764), drawn to here |
 | `ra1_drv_in` | M | (14774,4592) | in | metal west from the pad (15345,4590) |
 | `ra2_drv_in` | M | (15210,4807) | in | the unit's input metal, on the pad (15210,4805) |
-| `ra3_drv_in`, `ra4_drv_in_u` | M | (16290,5111), (16202,5155) | in | the units' input metals, west ends |
+| `ra3_drv_in`, `ra4_drv_in` | M | (16290,5111), (16202,5155) | in | the units' input metals, west ends |
 | `vss` | M | x 17441-17495, y 5150 and y 5900 | - | the rail over the units, as drawn (`bustop` goes on) |
 
 `tools/ports.py --prefix r9c`: 7 meetings (`bustop`'s two rail pieces, `dbus`'s five output strips: same names);

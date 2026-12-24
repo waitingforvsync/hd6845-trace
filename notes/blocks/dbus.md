@@ -553,8 +553,8 @@ The east half is the load, and nothing else:
   it: the buried contact that ties the load's gate to the output side.
 
 **Traced** (full extraction): `ra#_cmp = NOT ra#_drv_in`, # = 0-4. `tools/unsure.py
---equations` gives bits 0-3 as firm; bit 4's depends on `r9c`'s `?P`, the gate poly of its
-unit (`trace/r9c.txt`, the open join `ra4_drv_in_u`). On its way to the comparator each
+--equations` gives all five as firm (bit 4's depended on `r9c`'s `?P`, the gate poly of its
+unit, until `r9c` run 2 drew it firm on 2026-12-23; the line is `ra4_drv_in`). On its way to the comparator each
 output also passes `r9c`'s `?B` at the unit's west end (the tie from the output band to the
 poly that carries the output away): those are `r9c`'s items. One of them (unit 1, 17380-17410 x
 5440-5470) was looked at here at 5x in three shots (`u1_west.png`): a heavy-outlined box

@@ -49,10 +49,10 @@ So RA3's driver input is s3's output.
 | west to x 17338, north | metal | contact (17335,5800) on `r9c`'s bit-4 unit input poly | follow.py; 4x in four shots (`ra4c.png`): ring in both metal shots, pale centre on a poly pad in both stripped shots |
 
 So the RA4 pad driver's input is the gate line of `r9c`'s RA4 unit (`ra4_cmp` = NOT
-`ra4_drv_in`): the pad `r9c` left open is this line's end. `r9c` labels the unit's input
-metal `ra4_drv_in_u` and draws its run south (x 17142, y 5150-5805) as `?P`, so the two
-names are joined here by `@alias ra4_drv_in ra4_drv_in_u`, **through uncertain geometry**
-(`tools/unsure.py` lists `ra4_drv_in` as two pieces without it). Not renamed.
+`ra4_drv_in`): the pad `r9c` left open is this line's end. `r9c` labelled the unit's input
+metal as an open join (a `_u` name) and drew its run south (x 17142, y 5150-5805) as `?P`, so the two
+names were joined here by an `@alias`, through uncertain geometry. **The run is firm since `r9c` run 2
+(2026-12-23)**; the refresh of 2026-12-24 renamed the label `ra4_drv_in` and dropped the alias.
 
 ## Ports
 
@@ -60,7 +60,7 @@ names are joined here by `@alias ra4_drv_in ra4_drv_in_u`, **through uncertain g
 |---|---|---|---|---|
 | `ra2_drv_in` | metal | contact (18308,2094) | out (to the pad cell) | joins `pads_out`'s `ra2_drv_in` |
 | `ra3_drv_in` | metal | x 16297 at y 4600 | in | `ral` s3's output joins this metal at y 4590 (`trace/ral.txt`) |
-| `ra4_drv_in` | poly | contact (17335,5800) | in | `r9c`'s unit input line, alias of `ra4_drv_in_u` |
+| `ra4_drv_in` | poly | contact (17335,5800) | in | `r9c`'s unit input line, the same net on firm geometry |
 | `ra2_drv_in` | poly | below the pad (15252,4183) | in | believed: on down into `ral` cell s2's output poly (the vertical at x 15240-15263, y 4300-4500, which is s0's at x 14372-14395 moved by 868). Not drawn |
 
 ## Not done
@@ -70,8 +70,8 @@ names are joined here by `@alias ra4_drv_in ra4_drv_in_u`, **through uncertain g
    is `ral`'s item 4. When it is drawn, RA2 is joined end to end and `r9c`'s
    `ra2_drv_in` (its unit line starts at s2's lower output pad, (15208,4805)) can be
    renamed.
-2. `r9c`'s `?P` from its bit-4 metal (17135,5150) south to y 5805: when it is seen end to
-   end, rename `ra4_drv_in_u` to `ra4_drv_in` and drop the alias.
+2. `r9c`'s `?P` from its bit-4 metal (17135,5150) south to y 5805: Done: seen end to
+   end by `r9c` run 2 (2026-12-23); the label is `ra4_drv_in` and the alias is dropped (refresh of 2026-12-24).
 3. Done (merged 2026-11-17): `ra3_drv_in` (r9c) joins `ra3_drv_in` through x 16297 and
    was renamed; RA2 likewise through `ral` s2's output column (item 1).
 

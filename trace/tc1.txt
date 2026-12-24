@@ -683,7 +683,7 @@ B 6764,3988:6796,4018
 # ---- the two thin metals that pass over the driver. Neither has a contact to the driver's
 #      diffusion or to the strip (notes, Ambiguities 12, 13). The one at x 6968 has a contact
 #      on the pad at (6962,4268), the end of tc1_x1's branch: it is labelled tc1_x1_u and
-#      aliased (as trace/rad.txt does for ra4_drv_in_u), because the join runs through one ?P.
+#      aliased (as trace/rad.txt did for RA4's unit input line until 2026-12-24), because the join runs through one ?P.
 M 6817,3905 y4372 w=12              # south to a foot at y 4366-4380. No contact on the diffusion it crosses at y 4270-4337
 M 6788,4366:6826,4380              # the foot: a jog 20 px west (bare ground west of x 6782 at y 4372 in both metal shots). From it the metal goes on SOUTH at x 6788-6806 (bright again from y 4392 in both chips): NOT FOLLOWED
 N M 6817,3915 r4_b0_q

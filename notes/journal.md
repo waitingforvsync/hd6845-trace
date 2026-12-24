@@ -1258,7 +1258,7 @@ after, every transistor and connection identical, only names changed (86 nets).
 - **Not renamed, on purpose**: R10 and R11 (`cdp2` rows C, A), whose bits 0-4 rest on
   AMB-019 (their `cdp2_*_bus` names stay aliases of `db_b#`); R9's comparator cells
   (`cdp1_b#_*`); aliases that are a cell's own name for a pin (`ar#_q`, `*_tab`,
-  `cdp1_b#_b`); `ra4_drv_in_u` (joined only through `?`).
+  `cdp1_b#_b`); `ra4_drv_in_u` (old name; joined only through `?`).
 - `operation.md`: `ras_shift` = R8 bit 0 AND bit 1 (the bits' identity is now firm, the
   gate still marked); R9's bit 0 is what selects RA output 0's source in shift mode
   (firm); names current. 708 of 1,049 equations firm, as before.
@@ -4428,7 +4428,7 @@ Former names):
 
 - `ck_a_u` -> `ck_g6`: `mra`'s label on line L3 of the horizontal counter's rows, the last open join, drawn onto g6's
   output on firm geometry by `eof` run 74. The `@alias` line in `trace/eof.txt` and the label's glossary row are gone;
-  rule 4 of `notes/signals.md` now gives `ra4_drv_in_u` as its example of the suffix. Run 73's proposal of a `_u`
+  rule 4 of `notes/signals.md` now gives `ra4_drv_in_u` (old name) as its example of the suffix. Run 73's proposal of a `_u`
   name is overtaken.
 
 Sentences that named both were reworded first (`mra`'s body: the `na` bullet, the lines' table, the two L3 rows; the
@@ -7116,7 +7116,7 @@ glossary's two rows on R9's compare value. `tla`'s box at (2966,3655) is in R16'
 as described. Extraction 2564 nets, 5418 transistors, 0 errors, 0 warnings; no name outside the glossary, no former name left; coverage
 95.5 %, 0.2 % untraced and in no Queue row, as before.
 
-For the next refresh: `ra4_drv_in_u` is `ra4_drv_in` on firm geometry now: rename it and drop the alias in `trace/rad.txt`.
+For the next refresh: `ra4_drv_in_u` (old name) is `ra4_drv_in` on firm geometry now: rename it and drop the alias in `trace/rad.txt`.
 
 ## 2026-12-23 21:33 UTC  Five handoffs applied: `tla`, `cdp1`, `sel`, `rdp3`; R60, R85, R99 done; AMB-019 closed
 

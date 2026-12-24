@@ -6,8 +6,8 @@
 7 transistors; five copies s0-s4 here, west to east, s0 = RA bit 0; fourteen more in `trace/mal.txt`). Per cell:
 `ral_n1` = NOR(`ral_a`, `rst_cnt`), out = NOT `ral_n1`, a pass transistor on `ral_stb` into node a, a hold device
 from the output back to node a: a static latch, transparent while the strobe is high, forced high while `rst_cnt`
-(the reset buffered) is high. Outputs `ra0_drv_in`-`ra3_drv_in`, and RA4's (`ra4_drv_in_u`, an alias of
-`ra4_drv_in`: the join through `r9c` is firm since `r9c` run 2, the rename is a refresh's).
+(the reset buffered) is high. Outputs `ra0_drv_in`-`ra4_drv_in` (RA4's was an open join under a `_u` label: the join through
+`r9c` is firm since `r9c` run 2, and the refresh of 2026-12-24 renamed it).
 Run 2 (2026-12-23, re-read item R14, on Fable): every device's edge lines read at all 19 copies in both metal
 shots (`tools/ral_sizes.py`). The two devices R14 names are as drawn (inverter 2's pull-down: the whole Z is gate;
 the pass transistor 68/25). Corrected, geometry only, connections identical: inverter 1's load 35/50 to 35/37,
@@ -46,7 +46,7 @@ second reading). Nothing in the cell drives `rst_cnt` (AMB-017 reading B: no). T
 sizes of re-read item R14 are corrected. Outputs: s0 and s1 join the RA0 and RA1 pad
 drivers' input lines (`ra0_drv_in`, `ra1_drv_in`); s2-s4 join r9c's RA2-RA4 comparator-unit
 lines and reach the pad drivers through `rad`'s lines: RA2 and RA3 renamed `ra2_drv_in`,
-`ra3_drv_in`; RA4 joined only through r9c's `?P` (`ra4_drv_in_u`, aliased).
+`ra3_drv_in`; RA4 joined only through r9c's `?P` then (a `_u` label, aliased; firm since `r9c` run 2 and `ra4_drv_in` since 2026-12-24).
 The hold device's two `?` items were re-read on the group medians and are now drawn firm
 (below, "The hold device's two joins"). Left open: where `rst_cnt` and `ral_stb` come from.
 
@@ -293,7 +293,7 @@ The same ports, one per line, are in `ports.d/ral.txt` (since run 2, 2026-12-23)
 | `ra1_drv_in` | poly | s1's output poly down to a pad (14774,4592) on RA1's line y 4592 | out | |
 | `ra2_drv_in` | poly | s2's output poly down to a pad (15208,4805), where r9c's RA2 unit line starts | out | |
 | `ra3_drv_in` | poly, metal, poly | s3's output poly to a pad (15771,4593), metal east along y 4590 and south along x 16297, poly to a pad (16297,5108), where r9c's RA3 unit line starts | out | |
-| `ra4_drv_in_u` | poly, metal, poly | s4's output poly to a pad (16205,4640), metal south along x 16207, poly to a pad (16205,5153), where r9c's RA4 unit line starts | out | |
+| `ra4_drv_in` | poly, metal, poly | s4's output poly to a pad (16205,4640), metal south along x 16207, poly to a pad (16205,5153), where r9c's RA4 unit line starts | out | |
 | `ral_a_s#` | diffusion, poly | inside the cell | internal | node a: east of the pass gate, the strip to the hold device, the wire under the VSS rail and the bar (gate of inverter 1's pull-down) |
 | `ral_n1_s#` | diffusion, poly | inside the cell | internal | inverter 1's output: north of the bar, Tf's drain, the band above the pad, the Z poly |
 
