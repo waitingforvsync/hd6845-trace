@@ -980,6 +980,26 @@ connections identical.
 
 Round 10: no findings that change a connection.
 
+Round 11 (full review of run 3's batch of four re-read pieces, R6: `tb`, `rails`, `bl`, `tracks`; fresh Fable 5.2 reviewer; 2026-12-24 10:55 -0600;
+commit 64a8725f; 23 images in `cache/scratch/cdp2/review-11/`). Told to suspect: in `tb` whether the ground south of the pad is without
+metal in both chips at all five slices (the tracer had profiled s4 only), whether the pad is a contact in each and the track arrives from the
+north, a contact or an arm on the piece left over the cell, s1's line and s2's missing pad; in `rails` a break or a second metal on the two
+new stretches where channel 2's poly rows cross, and the VCC rail's x through channel 2 in every slice; in `bl` and `tracks` an arm or contact
+that one slice has alone and that neither the arm scan nor the dark test sees. Checked and found as drawn: the break at all five slices by
+text map (y 7538-7550 at ground level in both metal shots, open in the clean shot; the cell piece from y 7556) and at 3x in four shots; the
+pad at every slice (ring and bright centre in both chips, a green hole in the clean shot, s5's weaker), the track joining it from the north;
+s1's line continuous y 7400-7846, s2 without metal or pad y 7400-7556; the leftover piece without contact or arm (the patch (9337,7658) is tan
+without hole, ring or widening, the same in s3, s5 and row A); the two new rail stretches, one metal each, x 8031-8076 and 8204-8250, by cuts
+every 14 px; the VCC rail at x 9010 + 390 k at twelve heights in all five slices; the s1 and s2 jogs; the bus lines over the tie box; track
+c's gap of open poly at five slices; s3's free piece; the thin metals at 1.35-2.6x; a slice-against-slice comparison of the bus lines and
+track b in both chips; `sameconn.py a437bd55` (the six new names only). Looked at and not findings: 14 px dark in both chips on the VCC rail
+at y 7177-7190 in all five slices (two edges beneath); mottled metal at (9332, 6708-6722) and (8857, 6842-6851) (solid poly under both in
+the clean shot); a blot of chip 2 at (9247, 7477-7489). Not checked: the two `?M` stretches of x 8336; row A's cell under track b and x 8900
+over its tie boxes; the leftover piece at s3 and s5-s7 and the rails at full length beyond mosaics and text tests; chip 1 for the left
+logic's thin metals, x 8338 and the s1/s2 jogs; anything north of y 5700. No findings.
+
+Round 11 (at 64a8725f): no findings.
+
 ## Correction from the coordinating session (2026-11-15)
 
 Channel 3 (y 7830-8030) was read in the clean shot from x 7950 to x 11040 while following
