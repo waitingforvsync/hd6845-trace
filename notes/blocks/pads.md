@@ -177,7 +177,7 @@ a second metal item touches. Trap 16's question at each is whether the second me
 
 And the places where a finger ends beside another net's metal, which is where a wrong join would be (all apart, bare ground
 160/112-132/77-90 between two edge lines): R2 and R4 (pad) before the band, x 1576-1588; R5 (vss) before the band, x 1580-1590
-(the trace draws R5 and the strap to x 1582, 7 px over the metal's end, 9 px clear of the band); R7 before the band, x 1560-1584;
+(R5's metal ends at x 1575); R7 before the band, x 1560-1584;
 R6 (pad) before the strap, x 1475-1480 (finger to x 1452, strap from x 1490); the bus (pad) and the west ends of R3 and R5,
 x 812-824; the neck (pad) and R1's west end, x 948-956; R6 and the bus's foot above R7 (`px.py col 758|790|1200 4022 4072 3`:
 open poly G6, orange 152-179/106-136/50-59, no metal; the poly begins west of its drawn end x 765).
@@ -191,9 +191,9 @@ places, chip 2 at five) it is dark there, not metal, and the other chip shows th
 `tools/cellcheck.py outdrv --layer metal --bbox 1440,3590:1640,4150` scores MA11 at 78% bad blocks: the copy is as the master
 (view with the trace outlined: the fingers and the strap within 5 px); the tool's number is not the trace's fault.
 
-Seen and not part of R11: near the die edge the clean shot is the same tan under metal over field and over diffusion
-(190/172/128 on R5's diffusion, on the ground between G5 and G6 under the strap, and under the band), so it does not show where
-the rows' diffusions end under the strap; the cell draws them to x 1465-1575 "schematically", as its header says.
+Corrected 2026-12-24 (review round 1): this section first said the clean shot is the same tan under metal over field and
+over diffusion here. It is not: the tan under the strap and under the band is the rows' diffusion, which runs on east to
+x 1872-1890 (field under the band's east edge is pink). The rows are redrawn (Review, round 1, finding 1).
 
 ### Piece 2. R11 in `trace/inrow.txt`: the six ground tabs under the VSS rail. As drawn.
 
@@ -315,8 +315,49 @@ Current to run 2 (2026-12-24). One Status and one Not done: each run rewrites th
    it to x 14689 is not read (width only, same transistor). Inverters b, c and d of each group have straight gates; their tie
    boxes were not re-read.
 4. R21 (the data pad section's readings by colour) names this package; that section is superseded by `dpad`.
-5. Geometry, not changed: `outdrv` draws R5 and the strap to x 1582 where the metal ends at x 1575, and gate G6's poly from
-   x 765 where it begins further west; the rows' diffusions under the strap are schematic.
+5. Geometry, not changed: `outdrv` draws gate G6's poly from x 765 where it begins further west; the rows' east ends under the
+   band (x 1872 and 1885) are read on the master only, in the clean shot. `inrow`'s VCC band is drawn to y 18258 where its
+   metal reaches y about 18275 at the CS group. Nineteen of the driver's copies were read by `tools/pads_r11.py` only.
 
 ## Review
 
+### Round 1: full review of run 2's batch (2026-12-24)
+
+One fresh reviewer (Claude Fable 5.2), a full review of the five pieces at commit 4d666ee9, images in
+`cache/scratch/pads/review-1/` (20). Told to suspect: in piece 5 that the arm lies on field between two diffusions, the west
+strip's ends at each copy, the output's identity, the horizontal part; in piece 4 the box's class in the open and under the
+rail, a path round the gate's ends, the move of `B`, the band; in piece 2 the 16 px between rail and centre; in piece 1 R5's
+end by the band, the strap, the worst copies and the tool's cuts at turned copies.
+
+What it checked: `tools/pads_r11.py` re-run (every verdict as claimed; MA2's W2 looked at, joined) and the master's profiles
+(R1 and R3 metal at x 1575-1590, R5 with 8-10 px of ground before the band, the strap's four 6-8 px bars, open poly under the
+bus's foot), the cuts at the turned CUDISP copy; all six tabs in both metal shots and the clean shot (the box tan to y 18462
+with pits, no bar at the rail's edge, the ring's north side on the rail's edge line); the rail's east end (a 6-8 px dip that
+runs on outside the rail; ring and green hole at the contact; the blemish is chip 2's); gate 0's outline at three heights, the
+west strip, both ends of the gate; piece 5 at all three copies (the line across the arm at y 18301-18307 in both metal shots,
+one 6-7 px edge line on each flank with diffusion beyond, +10 to +24 against -5 to -22 on field, the west strip outlined at
+RS and CS and running into tan under the rail with no edge at y 18370-18374, the east strip one with the band).
+
+Findings, all three **geometry only**, all confirmed and fixed in `trace/pads_out.txt`:
+
+1. **The driver's row diffusions run on east under the VCC band**; the trace stopped R2 and R4-R7 at x 1465-1575. Confirmed
+   (`px.py row 3700|3853|3933|4011|4090 1840 1900 4 acid1b`: tan to an outline at x 1872-1876 on R5, R6 and R7 with khaki and
+   pink beyond, tan to x 1896 on R2 and R4; `px.py col 1574 3900 4140 6 acid1b,acid` in the open gap: R7's row green, red over
+   green 10-13, the field south of it -7 to -13). So run 2's "the clean shot is the same tan under metal over field and
+   diffusion here" was wrong: it is tan there because it is diffusion. Drawn: R2 and R4 to x 1885 (as R1 and R3), R5-R7 to
+   x 1872, the strips under G1-G3 to 1885 and under G4-G6 to 1872. The six output transistors are W about 920-1100, not 500-740.
+2. **The strap's body is x 1478-1567**, drawn 1500-1582: now `M 1485,3909:1567,4117`, and R5's finger to x 1575.
+3. **MA11's copy was about 10 px off along y**: `tools/pads_r11.py --only ma11 --cut S,B7` puts the strap's bars and the poly
+   under the bus's foot 10-12 px late; `@inst outdrv 2,13482` (it was 13493) puts them where the master's and MA12's are.
+
+Proof that no connection changed, against the reviewed commit:
+`TRACE=pads_out .venv/bin/python tools/sameconn.py 4d666ee9`: connections identical;
+`TRACE=inrow .venv/bin/python tools/sameconn.py 4d666ee9`: connections identical;
+`.venv/bin/python tools/sameconn.py 4d666ee9` (every trace file): connections identical.
+
+Not decided by the reviewer either: gate 0's tie band (one 8 px line at y 18388-18408 with tan west of it, grey-olive at
+y 18376-18384, no field colour: "leans joined, `?D` is right"); the horizontal part of the L east of x 14662. Not checked: the
+other nineteen driver copies by image (they rest on the tool). Seen: at the CS copy bright metal reaches y about 18275 where
+`inrow`'s VCC band is drawn to y 18258 (geometry; Not done).
+
+Round 1 (at 4d666ee9): no findings that change a connection.

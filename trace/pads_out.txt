@@ -28,9 +28,9 @@ N M 777,3800 {}
 M 1591,3100:1895,4150
 M 962,3600:1600,3650                # R1, joins the supply band
 M 828,3751:1600,3801                # R3
-M 828,3909:1582,3957                # R5
+M 828,3909:1575,3957                # R5
 M 550,4059:1575,4142                # R7 and the band back to the outer ring
-M 1500,3909:1582,4117               # joins R5 to R7
+M 1485,3909:1567,4117               # joins R5 to R7 (the strap's body is x 1478-1567; drawn 1500-1582 until 2026-12-24)
 
 # --- ground for the pre-driver: tunnels under the pad neck in diffusion
 M 550,3490:827,3567
@@ -42,18 +42,20 @@ C 968,3492:995,3552                 # two contacts
 
 # --- output transistors: diffusion rows
 D 962,3600:1885,3656                # R1  supply
-D 775,3676:1575,3723                # R2  pad
+# R2 and R4-R7 run on east under the supply band like R1 and R3 (clean shot: tan to an outline at x 1872-1876 on
+# R5-R7, to x ~1890 on R2 and R4, pink field beyond; drawn to x 1465-1575 until 2026-12-24, pads run 2).
+D 775,3676:1885,3723                # R2  pad
 D 832,3741:1885,3806                # R3  supply
-D 775,3826:1575,3884                # R4  pad
-D 832,3901:1575,3958                # R5  ground
-D 775,3978:1465,4035                # R6  pad
-D 775,4053:1560,4117                # R7  ground
-D 962,3655:1575,3677                # under G1
-D 832,3722:1575,3742                # under G2
-D 832,3805:1575,3827                # under G3
-D 832,3883:1575,3902                # under G4
-D 832,3957:1465,3979                # under G5
-D 775,4034:1465,4054                # under G6
+D 775,3826:1885,3884                # R4  pad
+D 832,3901:1872,3958                # R5  ground
+D 775,3978:1872,4035                # R6  pad
+D 775,4053:1872,4117                # R7  ground
+D 962,3655:1885,3677                # under G1
+D 832,3722:1885,3742                # under G2
+D 832,3805:1885,3827                # under G3
+D 832,3883:1872,3902                # under G4
+D 832,3957:1872,3979                # under G5
+D 775,4034:1872,4054                # under G6
 C 976,3611:1871,3635                # R1
 C 800,3686:1557,3709                # R2
 C 862,3762:1871,3786                # R3
@@ -137,7 +139,7 @@ N M 1740,3300 vcc
 @inst outdrv 17056,1711 mx=1370 tag=ra4
 # lower-left corner. findcell locks onto the wrong finger for ma11 (the rows repeat
 # every 77 px); it is placed by hand and checked by overlay.
-@inst outdrv 2,13493 mx=1370 rot=180 o=1370,3630 tag=ma11
+@inst outdrv 2,13482 mx=1370 rot=180 o=1370,3630 tag=ma11
 @inst outdrv 3,15218 mx=1370 rot=180 o=1370,3630 tag=ma12
 
 # MA3's own pad (the other pads are added with the pad ring metal)

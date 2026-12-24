@@ -23,7 +23,7 @@ these equations firm, read: firm for the gate, marked for the input named here.*
 
 | Input | Equations it feeds | What the join rests on |
 |---|---|---|
-| `rst_ck` | `fld_a_in`, `rcs_a2`, `tc2_r5589`, `tcw_o3820`, `tl1_w3636`, `tl1_w4678`, `tl1_w4703`, `tl3_e4243`, `tl3_e4720`, `tl3_e4852`, `tl3_w4978`, `tl4_w4545` | its driver's pull-down, `inrow` gate 0 (R92) |
+| `rst_ck` | `fld_a_in`, `rcs_a2`, `tc2_r5589`, `tcw_o3820`, `tl1_w3636`, `tl1_w4678`, `tl1_w4703`, `tl3_e4243`, `tl3_e4720`, `tl3_e4852`, `tl3_w4978`, `tl4_w4545` | where its driver's drain meets the load's tie box, `inrow` gate 0 (`?D 13831,18356:13848,18400`; `notes/blocks/pads.md`, run 2; the pull-down itself is firm since 2026-12-24) |
 | `dbus_le` | `dl#_q`, `dl#_q_n` (16) | the thin metal over four output boxes (AMB-056) |
 | `hc2` | `r0c_b2_*`, `r0hc_s3_*`, `r1c_b2_*`, `r2c_b2_*` (8) | the poly run (13520,15390) to (13030,15497) (R97) |
 | `wr_data_lat`, `ar_load_n`, `bd2_rs_n` | `wr_stb_n`, `ar_load`, `rd_data_e` | one box each in `bd2` (R96) |
