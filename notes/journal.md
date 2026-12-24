@@ -7243,3 +7243,21 @@ loop does not take one for a package to carry on with. Tested on a copy of the r
 
 On one computer, a trace, a handoff pass and a refresh are not to run at the same time (user; `notes/workflow.md`, step 2). That is a rule for
 people: no tool enforces it, and doing so has a low priority.
+
+## 2026-12-24 23:43 UTC  Refreshes and tracing: three changes so that they interfere less
+
+The user's decision, after a replay of the 17 past merges in which a branch took in a refresh that had renamed nets: 11 had text conflicts,
+9 of them in `notes/operation.md`, 8 in `notes/signals.md`, 3 in trace files.
+
+- **Tracers no longer edit `notes/operation.md`.** Their handoff says what the page should say, under a heading of its own; the handoff pass or
+  the refresh writes it. The merge gate refuses the edit (new check 2d), but for what the branch's own renames change in the page. A branch in
+  flight that has edited the page already moves its text into the handoff.
+- **`tools/rename.py --catch-up`**, run on a branch after merging main, applies the renames recorded under "Former names" to the files the branch
+  changed and to no others. Where main and the branch gave one net different new names, **main's name wins**, and the handoff says what each name
+  says the signal is: if they mean different things, somebody has misread the circuit, and no tool notices that.
+- **A refresh puts off renaming what a claimed package uses** (`tools/names.py inuse` and `putoff`; the list is `notes/renames-put-off.tsv`), looks
+  again before it pushes, and renames all the same once two refreshes have put a name off. It cannot see work that is not pushed; the merge
+  gate stops an old name left that way, and `--catch-up` clears it.
+
+Tested on a throwaway copy with a remote of its own: a plain catch-up, a net renamed on both sides, a name that is another signal's on main, a
+second name kept by an `@alias`, a name put off twice, and an edit of the page.

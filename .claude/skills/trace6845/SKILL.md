@@ -428,11 +428,24 @@ In your worktree:
 git fetch origin && git merge origin/main
 ```
 
-Conflicts: in `notes/signals.md` and `notes/operation.md` keep **both** sides' rows. A
+Conflicts: in `notes/signals.md` keep **both** sides' rows. A
 union is right for rows that both sides added; a row one side changed or deleted must
-end up as that side left it. If main renamed a net that your files still use, run
-`tools/rename.py OLD NEW`; it changes only what is still old, which is yours. Ship the
-merge resolution (`git commit` to conclude the merge is fine here).
+end up as that side left it. `notes/operation.md` is main's: you do not edit it, and in a conflict take
+main's (`git checkout origin/main -- notes/operation.md`). Ship the merge resolution (`git commit` to
+conclude the merge is fine here). Then, after every merge of main:
+
+```
+.venv/bin/python tools/rename.py --catch-up
+```
+
+It applies the renames made on main meanwhile (a refresh, another package) to the files your branch
+changed, and to nothing else; ship what it changed. Where you and main gave one net different new
+names, **main's name wins**, even if yours is better. The tool says `MAIN WINS` (done for you),
+`SECOND NAME` (your `@alias`: replace it by main's name yourself) or `DISAGREE` (your name is another
+signal's on main: read the join again before you choose). For each of these write into the handoff
+what the two names say the signal is, with your evidence: **if they mean different things, somebody has
+misread the circuit**, and nothing but your line will show it. A join read again that changes a
+connection needs a fix check (step 6).
 
 ```
 .venv/bin/python tools/costs.py
@@ -501,6 +514,11 @@ do, each proposal written out once and in full; it does not repeat the notes:
 - **Re-read items**: methods that misled, and the earlier blocks affected (or "none").
 - **Ambiguities**: new AMB entries in full, or changes to existing ones (or "none").
 - **Corrections to other blocks' notes**: file, what it says, what is true, evidence.
+- **For `notes/operation.md`**: what the page should say where your work changes what is known about
+  clocks, resets, comparators or outputs: the section, the sentence as it should stand, firm, marked or
+  open, and the equation (or "none"). You do not edit the page; the merge gate refuses it.
+- **Two names for one net** (step 7): the net, main's name and yours, what each says the signal is, your
+  evidence (or "none").
 - **Edits to other blocks' trace files**: commit, what was wrong, evidence.
 - **Floor plan**: the coarse blocks of `floorplan.txt` that `floorplan.d/PREFIX.txt`
   replaces.

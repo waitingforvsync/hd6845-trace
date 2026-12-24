@@ -34,5 +34,7 @@ findings were geometry only,
 - **Re-read items** (a method that turned out to mislead, and the earlier blocks affected): <!-- or "none" -->
 - **Ambiguities** (new AMB entries in full, or changes to existing ones): <!-- or "none" -->
 - **Corrections to other blocks' notes** (file, what it says, what is true, evidence): <!-- or "none" -->
+- **For `notes/operation.md`** (what the page should say, firm / marked / open; do not edit it): <!-- or "none" -->
+- **Two names for one net** (main's and yours, what each says the signal is, evidence): <!-- or "none" -->
 - **Edits to other blocks' trace files** (commit, what was wrong, evidence): <!-- or "none" -->
 - **Floor plan**: <!-- coarse blocks in floorplan.txt that floorplan.d/PREFIX.txt replaces -->
