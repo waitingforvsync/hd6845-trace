@@ -14,12 +14,16 @@ D 13865,18210:13917,18256
 D 13891,18254:13922,18348          # supply side of the load
 D 13828,18278:13922,18348          # under the load gate, through to the output side
 P 13849,18262:13887,18382          # load gate, runs on down to its buried contact
-B 13834,18356:13878,18400
-?D 13733,18275:13849,18358         # pull-down diffusion, upper part (outline partly inferred)
-?D 13733,18356:13836,18497         # ... lower part
-D 13834,18356:13878,18400          # output under the buried contact
+B 13838,18356:13878,18400          # west edge at the box's own outline, clear of the drain strip (it was 13834)
+# Pull-down box, re-read 2026-12-24 (pads run 2, R92): its outline is seen in all four shots (west edge line x 13733,
+# top y 18277, bottom y 18493, east x 13834-13840) and the L gate divides it; drawn firm. What is not seen is where
+# the drain strip east of the gate (x 13822-13836) enters the tie box: one dark band x 13836-13846 on every row.
+D 13733,18275:13849,18348          # pull-down diffusion, upper part: west strip | gate | drain, up to the load gate's west edge
+D 13733,18346:13833,18493          # ... lower part: ground (under the rail) | gate | drain strip
+?D 13831,18356:13848,18400         # the band between the drain strip and the tie box (entry not seen)
+D 13846,18356:13878,18400          # output under the buried contact
 C 13760,18405 s=30x40              # ground
-P 13765,18150 y18362 x13809 y18504 w=27     # input, L-shaped gate
+P 13765,18150 y18354 x13809 y18504 w=27     # input, L-shaped gate (the jog lies y 18341-18367 between its edge lines; drawn 8 px south of that until 2026-12-24)
 P 13838,18382:13863,18555          # output continues down in poly
 C 13850,18537 s=26x26
 M 13849,18522 y18600 w=22          # output leaves downward (routing to be traced)
@@ -108,8 +112,11 @@ D 14717,18424:14735,18456          # output on down to a buried contact
 D 14705,18452:14736,18483
 B 14703,18450:14738,18485
 P 14676.5,18540 y18363 w=25        # input gate, comes up from below
-P 14626,18352:14689,18375          # ... and on into an L that crosses no diffusion
+P 14626,18352:14689,18375          # ... and on into an L round the output's corner
 P 14626,18286:14650,18375
+# The L is a gate too (pads run 2, 2026-12-24, R25): a strip of the ground diffusion runs up west of it (x 14606-14626,
+# from the rail to y 18304) and the active area's top edge (y 18304) crosses the poly to the output's corner.
+D 14606,18304:14662,18383          # ground strip | L gate | output (the corner x 14650-14662 joins the band y 18326-18350)
 P 14709,18456:14736,18506          # output in poly to b
 P 14709,18502:14842,18523
 N P 14676,18500 {}
