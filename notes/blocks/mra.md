@@ -24,7 +24,7 @@ x 12285 = `rc0_q_buf/b/c`, group lines A and B = `rc_lo4_set`, `hc_lo4_set`.
 
 ## Status
 
-Current to run 14 (2026-12-23, Tom Seddon's runner, Claude Fable 5.2). One Status and one Not done: each run rewrites them.
+Current to run 15 (2026-12-24, Matt Godbolt's runner, Claude Fable 5.2). One Status and one Not done: each run rewrites them.
 
 - **What it is**: 19 rows of one counter bit cell (four cells per row: `mra_chain`, `mra_col2`, `mra_col3`, `mra_col4`),
   three counters (`hsw` r0-r3, `rc` r4-r10, `hc` r11-r18); `ur` places the same cells nine times (`sl`, `c4l`). 651
@@ -41,6 +41,11 @@ Current to run 14 (2026-12-23, Tom Seddon's runner, Claude Fable 5.2). One Statu
   shots, at all 19 rows (`tools/mra_r16.py`, `tools/wl_open.py`, `tools/amr_r16.py --gaps`). Every connection is
   as drawn. Two load plates had an edge in an open gap beside a metal drawn at the wrong place, sizes only: load 4
   (`_nx_n`) is 27/52, not 27/73; the carry-out load (`_co`) is 32/49, not 32/42.
+- **Re-read item R11 is done for this file** (run 15, 2026-12-24; "Run 15"): the twelve distinct contacts that
+  `tools/padjoin.py --file mra` lists (276 with the copies) were read in the master row by trap 16's tests. Every one
+  is as drawn: the VCC and VSS rails with their widenings and lands are one sheet each, L1 and L3 run through their own
+  pads, the straps reach their pads. Geometry only: the VCC rail's bulge round the NOR load's contact added to
+  `mra_rowm`, the contact at the rail's foot moved 9 px onto its ring.
 - **From run 13** (no connection changed): the VCC feed at the array's foot runs east into a trunk x 12890-12978
   at the foot of the rail x 12957, which runs on south; north of y 7130 the chain column's VCC rail turns west as a
   strap onto `wl`'s VCC rail, the VSS rail turns west and north, the rail x 12437 runs straight on, none with a
@@ -67,6 +72,111 @@ Current to run 14 (2026-12-23, Tom Seddon's runner, Claude Fable 5.2). One Statu
   into `hsw0`), `hc_ci` = 1, `rc_lo4_set` and `hc_lo4_set` with their loads, `rc0_q_buf_n` = NOT `rc0_q_buf`.
   **Marked**: `_q_n` = NOT `_q` and `_q_buf`, by load 2's tie alone.
 - Full extraction with run 14: 2,564 nets, 5,418 transistors, 0 errors, 0 warnings (as on main before the run).
+
+## Run 15 (2026-12-24): re-read item R11, the contacts that two metal items touch
+
+Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby on the pad) for this file.
+`.venv/bin/python tools/padjoin.py --file mra` lists 276 contacts that one metal item covers and another only grazes;
+they are twelve contacts of the master row r5 (y 9915-10403) repeated in the rows' and `ur`'s copies, one at the array's
+foot and one in row r10 alone. Each was read in the master row in both metal shots and the clean shot (text maps and
+profiles; six views at 3-5x: `r11_ABD_metal.png`, `r11_ABD_clean.png`, `r11_C2.png`, `r11_EFG.png`, `r11_HI.png`,
+`r11_J.png` in `cache/scratch/mra/`). Ten pieces, two batches of five. **All are as drawn: no connection changes.**
+Two shapes were put on their features, geometry only (pieces A and C).
+
+Commands, all run in the working tree: `tools/t.sh mra textmap.py X0 Y0 X1 Y1 2` (map 1 chip 2's metal shot, map 2 chip
+1's, red / 16 as a hex digit; map 3 the clean shot) and `tools/t.sh mra px.py row|col ...`. Numbers are red/green/blue.
+In this array bare ground reads `A` in map 1 and 8-9 in map 2, metal `B`-`F` in both, open poly `A` with green under
+about 135 and blue under 62.
+
+The contacts of this file's cells that `padjoin.py` lists with one of **`ur`'s or `larr`'s** metal items (the VSS land's
+(3311, 6724 ...) nine times, (3261,10901), (3626,10871), L1's and L3's pads at (3686,8698), (3785,8770), (3686,10607),
+(3785,10679)) are those files' metals at their own places and are left for R11 in `ur`.
+
+### Batch 1: the chain column, the array's foot and line A's arm
+
+**Piece A: the VCC rail x 11893-11941 and its west widening (`M 11882,9995:11900,10340`, cell `mra_rowm`); contacts
+(11912,10025), (11912,10065), (11910,10172), (11897,10348). One metal; as drawn.** The widening is the rail's own
+outline (run 13), not a second line: there is no edge line inside the sheet between it and the rail's body.
+- Row y 10025 (`px.py row 10025 11862 11950 3 metal,metal1`): edge line x 11880-11883, bright metal x 11886-11889
+  (177-183 / 170-210), the hole's ring x 11892-11904, centre x 11907-11919, ring x 11922-11928, bright x 11931-11937,
+  edge line x 11940-11943. The same at y 10065 and y 10172 (centre x 11904-11916).
+- The NOR load's contact (`textmap.py 11862 10316 11950 10384 2`): centre x 11890-11908, y 10342-10354, ring y 10334-10340
+  and y 10356-10360; on the rows just north and south of the ring the metal is bright without a break from x 11886 to
+  x 11922 (y 10330: 143-180 / 147-191; y 10364-10366), into the rail's body. The lines round it are the VCC box's outline
+  under the rail: a bar y 10322-10328 that stops at x 11926 (the rail is bright east of it on those rows), a line
+  x 11925-11928 on y 10322-10370 only (6 px; absent at y 10316 and y 10390), a bar y 10368-10372. Green pits in the clean
+  shot at x 11892-11896, y 10340-10346.
+- **Geometry**: round this contact the rail's west edge line is at x ~11872-11876 on y 10330-10370, in rows r0, r3, r7,
+  r11 and r18 as in r5 (`px.py row 10348+dy` and `10366+dy 11864 11902 2 metal,metal1`): `M 11875,10328:11900,10372` added
+  to `mra_rowm`. The contact was 63 % under the drawn rail.
+
+**Piece B: the VSS rail x 12064-12116 and the VSS land (`M [ 12056,10062 12112,10003 12192,10003 12192,10088 12056,10088
+]`, cell `mra_chain`); contact (12118,10063). One sheet; as drawn.** `textmap.py 12036 9960 12204 10110 3`: on y 10044-10050
+the metal is bright from x 12078 to x 12183 but for one 6 px line that moves west by 3 px a row (x 12093 at y 10020,
+x 12063 at y 10050): the diagonal edge of the poly band underneath, with a second one 40 px from it. No line follows the
+rail's east edge (x 12116) through the land's rows. The contact: centre x 12111-12123, y 10056-10071, ring x 12099-12108
+and x 12123-12132, with the rail's bright body west of the ring and the land's east of it.
+
+**Piece C: the VCC rail's foot and the feed east (`M 11917,17064 x12230 w=44`); contact at the foot. One sheet; as drawn,
+the contact moved onto its ring.** `r11_C2.png` (5x, three shots) and `textmap.py 11876 16990 11990 17100 2`: the VCC box
+(x ~11910-11962, y ~17022-17068) lies under the rail's foot; chip 1 shows the ring with a bright centre at x 11928-11942,
+y 17040-17052 (row y 17046: ring x 11922-11926 and x 11944-11948), the clean shot the pits at x 11930-11945,
+y 17035-17050. Bright metal on every side of the ring in chip 1: x 11912-11920 and x 11950-11960 on the row y 17046,
+the rail's west part x 11896-11904, and south of the box (y 17070-17086) from x 11894 east into the feed. The lines
+x 11906-11910 and x 11962-11966 are the box's outline, 4-6 px each. **Geometry**: `C 11925,17040` is now `C 11934,17046`.
+Not redrawn: the feed's metal also covers x 11893-11917 on y 17060-17086 and the box's north-east corner (same net).
+
+**Piece D: node q's top pad (`M 12209,10047:12250,10088`) and its line south (`M 12238,10060 y10276 w=24`); contact
+(12226,10066). One metal; as drawn.** `textmap.py 12194 10030 12266 10150 2`: centre x 12218-12234, y 10062-10076; east
+of it one dip of 4 px (x 12236-12238, 7-8: the hole's wall) and then the line's bright column x 12240-12246 (`A`-`D`)
+on y 10056-10082; south of the ring (y 10082-10088) the metal is bright right across, x 12210-12244. The bar
+y 10090-10096 across the line (6-8 px in both chips) is the south edge of the diffusion box (`D 12209,10045:12260,10092`).
+North of the pad the columns x 12238-12248 read `A` in chip 2 and 5-8 in chip 1 on y 10030-10046: open ground and the
+tie box there, no metal (the line does not run on north).
+
+**Piece J: line A's arm onto row r10's contact (12375,12454) (`M 12285,12404 x12370 y12446 w=12`; run 9, M). As drawn.**
+`textmap.py 12334 12384 12410 12480 2` against the master row, where there is no arm (`textmap.py 12333 9912 12409 10008 2`):
+in r10 metal (`C`-`E`) on y 12400-12404 from x 12334 to x 12376, then down x 12360-12378 to y 12414, and again on y 12432-12438 right
+up to the ring (y 12440-12446, as long as the master's, y 9968-9974), where the master has ground (`A`) on both stretches.
+Between, y 12416-12430, both metal shots are dark in r10 and in the master alike (the poly row's edge and the box's
+outline); the clean shot there is pink (red over green by 40-48) on x 12362-12376 in r10 and green in the master: the
+metal was there. That stretch is run 9's reading, repeated; nothing new decides it.
+
+### Batch 2: the pads of L1 and L3, `_nx_n`'s strap, strap B
+
+**Piece E: L1 (`mra_l123`, body x 12493-12507) and its pad (`M 12478,10027:12510,10058`); contact (12493,10041). L1 runs
+through its own pad; as drawn.** `textmap.py 12464 10010 12530 10076 2`: the line's body x 12492-12506 (`B`-`C`) down to
+y 10022, the ring y 10024-10036, centre x 12490-12500, y 10038-10048, ring y 10050-10064, the body again from y 10066.
+On the pad's rows nothing bright lies beside the ring: x 12478-12488 and x 12502-12510 are ring, x 12514 on is ground.
+Green hole in the clean shot, y 10040-10050.
+
+**Piece F: L3 (body x 12579-12593) and its pad (`M 12572,10095:12610,10130`); contact (12592,10113). L3 runs through its
+own pad; as drawn.** `textmap.py 12556 10076 12630 10148 2`: body x 12578-12592 to y 10082, ring to y 10104 (it takes in the
+poly pad's north edge), centre x 12582-12596, y 10106-10120, ring y 10122-10126, body again y 10130-10134. East of the
+centre a 6 px wall (x 12598-12602) and the pad's own flank x 12604-12610 (y 10104-10128), then the pad's edge and
+ground from x 12618. L2 (x 12536-12550) is 20 px clear of the pad.
+
+**Piece G: `_nx_n`'s pad (`M 12612,10254:12648,10290`) and the strap north to the bar (`M 12632,10260 y10173 w=17`);
+contact (12629,10271). As drawn.** `textmap.py 12596 10150 12670 10304 2`: the strap's metal x 12620-12636 from the bar
+(y 10166-10188) to y 10252, with three bars of 6-8 px, each on an edge the trace draws under it: y 10190-10196 (the south
+edge of `D 12543,10152:12684,10192`), y 10216-10222 and y 10240-10244 (the two edges of the poly row y 10223-10239). Then
+the ring, y 10254-10266, as long as the ring on the pad's free south side (y 10280-10292), and the centre x 12622-12632,
+y 10268-10278.
+
+**Pieces H and I: strap B (`M 12852,10100:12868,10300`) and its two pads; contacts (12857,10087) and (12858,10292). As
+drawn.** `textmap.py 12824 10050 12896 10326 2`, `px.py col 12858 10240 10330 2` and `row 10292 12826 12900 2`, `r11_HI.png`.
+- Top: centre x 12852-12862, y 10082-10096, the pad's south flank bright x 12842-12868 on y 10102-10106, one bar
+  y 10108-10114 (8 px, on the south edge of `D 12797,10022:12880,10108`), the strap x 12854-12866 from y 10116.
+- Down the strap: bars y 10128-10134, 10166-10176 and 10198-10210 where rows and box edges cross under it.
+- Bottom: the strap bright to y 10264 (148-244 / 138-207 on x 12858), a bar y 10266-10274 (on the south edge of the
+  diffusions that end at y 10270 and the large poly's north edge, y 10273), a half-bright stretch of the strap's own
+  width (x 12854-12866, 80-101 / 98-132) on y 10276-10280, the ring's wall y 10282-10284, the centre x 12850-12862,
+  y 10286-10298, and south of it 20 px of dark (y 10300-10318). The dark north of the centre is as long as the dark
+  south of it, and the bar in it is 8 px: no room for a line's end, a gap and a pad's edge. This is the weakest of the
+  ten by test (b), since the rings east and west are 8-10 px: the pad is hardly wider than its ring (x ~12842-12872).
+- East and west of the bottom pad the ground is the large poly in the open, not metal: x 12878-12886 reads 153-162 /
+  103-134 / 49-61 in chip 2 and 110-142 / 58-93 / 29-44 in chip 1, x 12832-12838 the same; the line x 12886-12908 is 14 px
+  clear of the ring. The hole is greenish in the clean shot (105-144 / 110-123 / 55-74 on x 12850-12864).
 
 ## Run 14 (2026-12-23): Re-read item R16, every channel of the row cut in the chip-2 shots
 
@@ -2560,8 +2670,9 @@ Round 14 (at 25524dfe): no findings that change a connection.
 
 ## Not done
 
-True after run 14 (2026-12-23). Nothing here can be taken further inside this package with the photos at hand: each
-item says what it waits for. Re-read item R16 is done for this block ("Run 14"); what it did not read is item 7.
+True after run 15 (2026-12-24). Nothing here can be taken further inside this package with the photos at hand: each
+item says what it waits for. Re-read items R16 ("Run 14"; what it did not read is item 7) and R11 ("Run 15"; item 8)
+are done for this file.
 
 1. **What drives `r4_b0_q` and `r7_b0_q`** ("Run 12", U): both have gates and no driver in the extraction. Their
    east ends are `mrach`'s (`P 13030,9187 ... x13425` at y 9406 for `r4_b0_q`, `P 13030,9231 ... x13425` at y 9447
@@ -2598,6 +2709,12 @@ item says what it waits for. Re-read item R16 is done for this block ("Run 14");
    which is where that shot is right (trap 18). The channels almost wholly under metal (3, 5, 27, 28 of "Run 14"'s
    table) were only cut for their edge lines. The copies in `ur` were measured for the two plates only; `wl`'s copies
    of the chain cell were read by `wl` run 2.
+8. **What run 15's re-read (R11) does not cover**: the contacts of this file's cells that `tools/padjoin.py` lists with
+   one of `ur`'s or `larr`'s metal items (the VSS land's in `ur`'s nine rows, (3261,10901), (3626,10871), L1's and L3's
+   pads at (3686,8698), (3785,8770), (3686,10607), (3785,10679)): R11 for `ur`. The ten pieces were read in the master
+   row (line A's arm in r10, the foot contact at its place); the copies rest on the row comparisons of runs 9-13. Seen
+   and not redrawn (same net): the VCC feed's metal over x 11893-11917, y 17060-17086 and the north-east corner of the
+   box at the rail's foot.
 
 
 ## Older not-done lists (the record: kept for their coordinates)
