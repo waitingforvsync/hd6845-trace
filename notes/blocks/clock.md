@@ -2,7 +2,7 @@
 
 ## Status
 
-(Rewritten at every run; run 4, 2026-12-22 19:00 +0000.) `trace/clock.txt`: 48 transistors in four groups (gate row, wiring region,
+(Rewritten at every run; run 5, 2026-12-24 12:10 -0600.) `trace/clock.txt`: 48 transistors in four groups (gate row, wiring region,
 driver logic, output stage), first read on 2026-11-14/15 mostly from the metal shot. **All four groups are now re-read from the
 stripped shots and reviewed** (R62): the gate row (run 1), the wiring region (run 2), the driver logic (run 3) and **the output
 stage** (run 4, "Run 4" below; review rounds 5 and 6 found nothing that changes a connection). Every contact has its hole and no crossing has one; no `?` item is left in the file.
@@ -13,10 +13,13 @@ clock buffer: `ck_t` = NOT `clk`, `ck_n2` = NOT `ck_t`, `ck_ga` = NOT `ck_n2`, a
 end of the gate poly** (the two `?B` at the plates' top corners were not there; same nets), **and `ck_ga` has a load of its own**
 (130/36, new: the output pull-up's gate is not bootstrapped). The package extracted alone reports two errors, "no metal over it",
 for the contacts (12690,19183) and (12690,19337): their metal is `padring`'s leg (piece `vcce`), and the full extraction has none.
+**Run 5 (2026-12-24): re-read item R11**, the five contacts that two metal items touch (`tools/padjoin.py --file clock`): all as
+drawn, nothing redrawn ("Run 5" below; review round 7).
 
 ## Not done
 
-Nothing undrawn and no `?` item. What is left is not decidable from these photos, or geometry only:
+Nothing undrawn and no `?` item; nothing of re-read item R11 is left in this file (run 5). What is left is not decidable from
+these photos, or geometry only:
 
 1. Not decidable: whether the phase pull-ups' second channels (89/40) are depletion devices (AMB-007), and the implant of any
    load: the photos do not show it.
@@ -826,6 +829,104 @@ s3-s5 is y 19756-19782; `ck_out`'s lower run is y 19851-19872; the cross-under's
 2. Not seen: the three ties' poly-on-diffusion overlap itself (never visible in a buried contact, trap 42); the implant of any load.
 3. The clean shot of chip 1 in the open corner south of the `ck_t` load (10630-10700 x 19415-19470) is shifted about 10 px against
    the other three shots and inverted (trap 28); the `ck_t` tie rests on the two metal shots and chip 2's stripped shot.
+
+## Run 5 (2026-12-24): re-read item R11, the five contacts that two metal items touch
+
+Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby on the pad) for this file.
+`.venv/bin/python tools/padjoin.py --file clock` lists five contacts that one metal item covers and another only grazes.
+Each was measured in both metal shots, the three of the output stage on one view of both metal shots at 1.9x
+(`r11_top.png`, and `r11_top_tr.png` with the trace), piece D also at 5x (`r11_D.png`) and piece A at 3x (`r11_A2.png`), all
+in `cache/scratch/clock/`. Five pieces, one batch. **All are as drawn; no connection changes and no geometry changed.**
+Four of the five are a supply metal drawn as two rectangles (a rail and its turn, a column and the strap or spread it hangs
+from); one, piece C, decides a signal's connection (`ck_n2` to group B's gate poly).
+
+Commands, all run in the working tree: `tools/t.sh clock px.py row|col ...`, `tools/t.sh clock textmap.py X0 Y0 X1 Y1 2`,
+`.venv/bin/python tools/tl5_tracks.py h|v ...`. Numbers are red/green/blue (or red alone), chip 2's metal shot first, then
+chip 1's.
+
+### Piece A: the VSS rail's turn-down over the ground contact (11210,18825) of g1's pull-down (as drawn)
+
+The two items are the rail (`M 11160,18795:13380,18848`) and its turn-down at the left end (`M 11160,18795:11200,18974`).
+The question is whether the turn-down is the rail's own metal.
+
+- One metal: down the turn-down's centre line (`px.py col 11180 18790 18990 4 metal,metal1`) the metal is bright without a
+  break from y 18798 to y 18954 (149-222 / 163-231 in red), through the rail's lower edge line y 18848, where it stays
+  157-205 / 175-219. The top edge is one line at y 18794 and the arm's lower edge at y 18958-18962.
+- The view shows one outline: the rail's lower edge ends at the turn-down's east edge (x about 11200) and does not cross it.
+- The contact lies in the inner corner, under the rail: ring and centre in chip 1's metal shot (row y 18812: one edge line
+  x 11188-11194, 69-110 in red, the pull-down's diffusion edge, then bright 157-204 to x 11226), and the hole in the stripped
+  shots (`px.py row 18826 11190 11232 2 acid1b,acid,acid1`): greenish to neutral in the clean shot on x 11210-11218
+  (162/158/120 to 128/134/101), green over red in chip 1's fringed shot on x 11210-11220 (97-137 / 103-141).
+
+### Piece B: column C1 (VCC) and the VCC spread, contact strip `C 10088,19258:10113,19415` (as drawn)
+
+The two items are the spread's east part (`M 9873,19254:10120,19307`) and column C1 (`M 10075,19254:10120,19440`). The
+question is whether the column hangs from the spread or is a metal of its own beside the spread's end.
+
+- The column's top is the spread's east end: one upper edge line (y 19254) from x 9927 to x 10120 and one outline in both
+  metal shots (view); the spread does not run on east of the column, and nothing else reaches the column.
+- On the rows between the column's first two holes the metal runs from the spread into the column with one dark line of
+  4-6 px between: `px.py row 19288 10066 10104 2 metal,metal1` and `row 19290 ...`: chip 2 bright to x 10078 (202-233),
+  x 10080-10082 at 106-115, bright again from x 10084 (157-217 to x 10098); chip 1 bright to x 10076 (157-194),
+  x 10082-10084 at 45-59, 88-165 on x 10086-10096 of row 19290. That line is the west edge of the group's diffusion under the
+  metal (trap 3).
+- The control, the same columns south of the spread (`px.py row 19318 10060 10100 2 metal,metal1`): bare ground to x 10076
+  (172-177 / 146-156 / 84-88 in chip 2), then 12 px of dark (48-67 on x 10080-10090: the column's own edge line and the
+  diffusion's), then the column. So on the spread's rows the band is half as wide and half as deep, and what lies west of
+  it is metal, not ground.
+- The column's first hole, (10100,19270), lies on the spread's own rows (ring and bright centre x 10092-10108 in both metal
+  shots, text map `textmap.py 10040 19236 10134 19330 2`): the spread is in contact with the diffusion there by itself.
+
+### Piece C: the pad (9990,19212) of `ck_n2` on group B's gate poly, and the strap from column C2 (as drawn)
+
+The two items are the pad (`M 9965,19193:10020,19232`) and the strap (`M 9990,19203:10215,19231`). This is the one piece
+that decides a signal: the strap brings `ck_n2` from column C2, and the pad puts it on the poly that gates F1-F3. The
+question is trap 16's: does the strap end on the pad, or stop short of it or pass it.
+
+- Along the strap into the pad (`px.py row 19214 9956 10070 4 metal,metal1`; text map `textmap.py 9950 19184 10064 19244 2`):
+  the strap's body from x 10028 (164-237 / 185-227), one dip x 10020-10024 (85-124 / 61-96), bright x 10008-10016
+  (145-196 / 157-210), one dip at x 10004 (84 / 66: the hole's east wall), the bright centre x 9980-10000 (157-227 /
+  118-211), the west ring x 9964-9976 (9-46 / 37-75 in chip 2), bare ground west of x 9960 (163-166 / 135-142 / 84-89,
+  `px.py row 19213 9920 9972 4`).
+- The dip x 10020-10024 is the east edge of the gate poly under the metal (`P 9975,19190:10013,19350`), not a gap: it is
+  6 px and half bright, and the same line runs on south of the metal, in the open, at the same x (text map rows y
+  19236-19242, chip 2: 3-4 on x 10012-10022 against 9-B either side). A strap that stopped short would leave bare ground
+  of the layout's spacing (about 20 px, 165 in red here).
+- The strap is whole from there to column C2: `tl5_tracks.py h 19216 10024 10200`: no stretch without metal in either chip.
+- Nothing passes the pad: north of it bare ground (`px.py col 9992 19170 19250 4`: 163-170 / 135-140 / 76-90 on y
+  19170-19190), west bare ground, south the poly itself in the open (169-181 / 101-124 / 46-61 on y 19242-19246).
+- It is a contact: the hole on x 9980-10000 is green over red in chip 1's fringed shot (107-152 / 155-185 / 76-102) and
+  neutral to greenish in the clean shot (152-189 / 156-185 / 87-108), where the poly beside it is red (204-224 /
+  159-164 / 107-118 on x 10006-10010) (`px.py row 19213 9972 10010 2 acid1b,acid,acid1`).
+
+### Piece D: column B3 (VSS) and the strap from column B1, contact strip `C 9947,19402:9973,19715` (as drawn)
+
+The two items are the strap (`M 9805,19385:9980,19410`) and column B3 (`M 9940,19385:9980,19800`). The question is whether
+the strap is one metal from B1 to B3 across the fingers F1 and F2.
+
+- `px.py row 19400 9796 9992 2 metal,metal1` and `tl5_tracks.py h 19394 9800 9990`: bright from x 9808 (208-248 in chip 2)
+  with four dips of 8-9 px and no more: x 9841-9849, 9869-9877, 9913-9921, 9938-9947 (minima 100, 76, 93, 45 in chip 2;
+  61, 45, 65, 67 in chip 1). They are the four edges of the poly fingers F1 (x 9850-9870) and F2 (x 9920-9940) under the
+  metal; between each pair the metal is bright over the finger (193-237 on x 9850-9866, 149-200 on x 9920-9938).
+- Onto column B3 (`px.py row 19392 9930 9992 2`): after the last dip bright x 9948-9968 (152-233 / 178-236), to the
+  column's east edge (x 9972-9980). On the column's centre line (`px.py col 9960 19370 19440 2`) the strap's rows y
+  19388-19394 are bright (104-188 / 158-213) above the first hole's ring (y 19396-19400), whose centre is y 19402-19418.
+- The view at 5x (`r11_D.png`) shows the band y 19387-19412 as one metal from column B1 to column B3 in both chips, with
+  the fingers' edge lines across it.
+
+### Piece E: column A3 (VCC) and the VCC spread, contact strip `C 9741,19252:9768,19712` (as drawn)
+
+The two items are the spread's west part (`M 9580,19246:9930,19300`) and column A3 (`M 9738,19245:9773,19725`). The
+question is whether the column hangs from the spread.
+
+- `px.py row 19284 9716 9760 2 metal,metal1`: chip 1 is bright from the spread into the column with one dark line of 6 px
+  between (190-233 to x 9730, 64-85 on x 9732-9736, 148-244 from x 9740); chip 2 the same with the line 10 px wide (x
+  9728-9736, 54-83) and bright 206-225 from x 9740. The line is the east edge of group A's poly finger (drawn to x 9736).
+- The control, south of the spread (`px.py row 19322 9716 9760 2`): west of the same line the open finger's poly (orange,
+  172-179 / 113-130 / 56-59 in chip 2; 153-175 / 89-101 / 33-58 in chip 1) where the spread's rows have metal (203 / 178 /
+  94; 224 / 185 / 111).
+- The column's top contact, (9755,19262), lies on the spread's own rows (run 4), and the view shows the spread running
+  through the column's top to x 9930 with one outline.
 
 ## Ports
 
