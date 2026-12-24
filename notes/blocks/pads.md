@@ -158,21 +158,165 @@ group does if row I is not simply the pull-down gate net.
 - `trace/inrow.txt`, geometry, not changed: the VCC band `M 13690,18130:17420,18258` covers 45-80 px of bare ground beside `busc`'s wide vertical (its top edge is y about
   18176 at x 16938, 18210 at x 17060) and runs to y 18277 at x 13760; the VSS rail has a tab at gate 0 (x 13734-13790, to y 18456; drawn by `padring`).
 
-## Status (coordinator, 2026-12-20): done
+## Run 2 (2026-12-24): re-read items R11, R92 and R25 (in `inrow`)
 
-The package is finished; this section replaces what the older sections above say is left.
+Tracer: Matt Godbolt's runner, Claude Fable 5.2. Four pieces, one review (round 1, below). Tools as
+`TRACE=pads_out,padring tools/t.sh pads ...` for the output driver and `TRACE=inrow,padring,busc tools/t.sh pads ...` for the
+buffer row (`TRACE=pads` loads nothing: the package's files are `pads_out`, `pads_in_top`, `inrow`, `inprot`).
 
-- **Output driver** (`outdrv`, 23 copies) and the **RES and LPSTB buffers**: done here.
-- **Bottom-right input pads** (`inprot`, `inrow`): the strips from the pads to the protection cells and on to the buffers,
-  the cells and the node wires, and all 40 bond pads are drawn by `padring` (runs 2-7, 2026-12-17 to 12-19; above,
-  "Corrections ... 2026-12-17 to 2026-12-19"). Every buffer equation is firm (`clk_n`, `clk_b`, `e_n`, `e_b`, `rw_a`..`rw_d`,
+### Piece 1. R11 in `trace/pads_out.txt`: the output driver's seven contact rows (161 contacts = 7 x 23 copies). As drawn.
+
+`tools/padjoin.py --file pads_out` lists every contact row of `outdrv`, because each is one long contact under a finger that
+a second metal item touches. Trap 16's question at each is whether the second metal is the finger's own metal. Master (MA3):
+
+| Rows (trace lines) | Second metal | Reading | Evidence (`px.py row Y X0 X1 4 metal,metal1`, both chips) |
+|---|---|---|---|
+| R1 (57), R3 (59), vcc | the inner VCC band (x 1591-1895) | **one metal** | y 3623 and y 3776: metal yellow right through x 1576-1592, where every other row has its gap (190-227/131-226 chip 2; chip 1 176-233, dim 116-164 at x 1576-1580 of R3 on a contact's ring) |
+| R2 (58), R4 (60), R6 (62), pad | the finger bus (x 751-803) | **one metal** | y 3698, 3853, 4011: bus bright to x 808, the first contact's ring x 812-828 (bright centre 202-230 at x 820 in chip 1), finger beyond; no ground colour |
+| R5 (61), R7 (63), vss | the strap `M 1500,3909:1582,4117` | **one metal** | `px.py col 1530 3930 4110 4`: bright (192-239) at y 3966-3978, 3994-4034, 4046-4058; the four dark bars (y 3958-3962, 3982-3990, 4038-4042, 4062-4066; 4-10 px) are the edges of the gate polys G5 and G6, which run on east under the strap to x 1950 |
+
+And the places where a finger ends beside another net's metal, which is where a wrong join would be (all apart, bare ground
+160/112-132/77-90 between two edge lines): R2 and R4 (pad) before the band, x 1576-1588; R5 (vss) before the band, x 1580-1590
+(the trace draws R5 and the strap to x 1582, 7 px over the metal's end, 9 px clear of the band); R7 before the band, x 1560-1584;
+R6 (pad) before the strap, x 1475-1480 (finger to x 1452, strap from x 1490); the bus (pad) and the west ends of R3 and R5,
+x 812-824; the neck (pad) and R1's west end, x 948-956; R6 and the bus's foot above R7 (`px.py col 758|790|1200 4022 4072 3`:
+open poly G6, orange 152-179/106-136/50-59, no metal; the poly begins west of its drawn end x 765).
+
+**All 23 copies**: `tools/pads_r11.py` (new) makes the same fifteen cuts at every copy, each brought back into the master's
+orientation, in both metal shots, and classes every 2 px as metal, bare ground, open poly or dark. Verdict (a gap: one chip shows
+ground or poly for 4 px or more and neither reads as one metal; a join: one chip reads as one metal): **as the master at every
+copy and every cut**, except cut W2 (bus into R2) at MA2, where chip 2 has a blemish on the first ring and chip 1 reads metal;
+a 4x view of both chips there shows the bus and R2 as one metal. Where one chip does not show a gap's ground (chip 1 at fifteen
+places, chip 2 at five) it is dark there, not metal, and the other chip shows the ground.
+`tools/cellcheck.py outdrv --layer metal --bbox 1440,3590:1640,4150` scores MA11 at 78% bad blocks: the copy is as the master
+(view with the trace outlined: the fingers and the strap within 5 px); the tool's number is not the trace's fault.
+
+Seen and not part of R11: near the die edge the clean shot is the same tan under metal over field and over diffusion
+(190/172/128 on R5's diffusion, on the ground between G5 and G6 under the strap, and under the band), so it does not show where
+the rows' diffusions end under the strap; the cell draws them to x 1465-1575 "schematically", as its header says.
+
+### Piece 2. R11 in `trace/inrow.txt`: the six ground tabs under the VSS rail. As drawn.
+
+Contacts (14786,18442), (14938,18442) and their copies at +628 and +1256: `M 14762,18425:14812,18466 # tab on the rail` covers
+each, the rail `M 13707,18381:17480,18431` grazes it. The tab is the rail's own metal. `tools/textmap.py 14750 18400 14826 18474 2`
+and, at all six, `px.py col XC-30|XC 18410 18446 2 metal,metal1`:
+
+- 30 px west of the contact the rail is bright to y 18426, has one edge line y 18430-18436 and bare ground (140-166) from y 18438;
+- on the contact's centre column the rail is bright to y 18418, then a dark line y 18420-18422, a lighter stripe y 18424-18428
+  (chip 2 125-140/105-127/39-62, chip 1 109-186), a dark line y 18430-18434 in line with the rail's edge line, and the contact's
+  bright centre from y 18436;
+- the stripped shots (4x view) show the pull-down's diffusion box x 14770-14812, y 18420-18468 with the hole at about
+  (14783,18445): the line at y 18420-18422 is the diffusion's top edge under the rail's metal (it is absent 30 px west, where
+  there is no diffusion), the stripe is the rail's metal over the diffusion, and the line y 18430-18434 is the ring's top arc.
+
+So from the rail's body to the contact's centre there are 16 px without a sample of ground, and the centre begins directly under
+one 6 px line: there is no room for a rail edge, ground and a pad's edge (the gaps between two metals of this row and of the
+driver cell are 16-25 px with their two edge lines). One metal at all six.
+
+### Piece 3. R11 in `trace/inrow.txt`: the rail's east end, contact (17388,18395). As drawn.
+
+`busc`'s arm `M 17400,18381:17518,18431` and the rail are one metal: `px.py row 18406|18420 17396 17524 4 metal,metal1` is metal
+yellow in at least one chip at every x 17420-17512 (chip 2 has dirt at x 17484-17492, chip 1 at x 17496-17500), and the metal
+turns north at x 17468-17518 and ends at x 17518. The 8 px dark line across the rail at x 17412-17418 is the east edge of the E
+buffer's three-finger pull-down underneath (`px.py row 18420 17398 17430 2 ... acid1b`: tan 197/178/135 west of it, a dark red
+line 82/43/37 at x 17414-17418, pink field east of it), not a break.
+
+### Piece 4. R92: gate 0's pull-down (`rst_ck` = NOT `rst_a_n`). Outline firm; the tie's entry is the one `?` left.
+
+Views at 2.5x and 4x in all four shots (13722-13890 x 18262-18508) and at 6x of the tie box; edges from
+`px.py row|col ... 2 metal,acid,acid1b`.
+
+- **The box is seen whole in all four shots** and is as it was drawn within 4 px: west edge line x 13732-13734 (rows y 18320 and
+  18475), top y 18276-18278 (columns x 13742 and 13810), bottom y 18492-18494 (columns x 13775 and 13831; drawn 18497, now
+  18493), the drain strip's east edge x 13834 at y 18470. Inside it is diffusion, outside field: chip 2's stripped shot has red
+  over green by 10-21 inside (NE part, column x 13810, y 18288-18294; SW part, column x 13775, y 18478-18484) and by -2 to -15
+  outside (x 13726-13728 at y 18320; y 18502-18508 below the box); the clean shot is green in the open parts and tan under the rail.
+- **The L gate divides it**: upper leg x 13752-13778 in from the north, jog y 18341-18367 (edge lines; it was drawn 8 px south
+  of that: geometry), lower leg x 13797-13822 out past the bottom edge. Under the rail (`px.py row 18406 13726 13892 4 acid1b`):
+  ground diffusion tan x 13742-13790 with the contact, the leg channel-bright (240/168/116) x 13798-13806, the drain strip tan
+  x 13822-13834, an edge x 13842-13846, field beyond. So source (west strip, and all south-west of the gate, with the contact
+  (13760,18405)) and drain (the part north-east of the gate, which is the load's output side, and the strip x 13822-13834 east
+  of the lower leg) are as drawn. The two `?D` are now `D`.
+- **Not seen: where the drain enters the load's tie box** (the box x 13838-13878, y 18356-18400 east of the strip). Between the
+  strip and the box's inside there is one dark band, x 13836-13846, 10-12 px, on every row y 18352-18396 in the two chip-2 shots
+  and chip 1's metal shot (`px.py row 18352|18362|18374|18388|18396 13818 13887 3 metal,metal1,acid,acid1b`; chip 2 at y 18362:
+  65, 40, 28, 31, 44, 57), with no sample of ground colour in it, and it lies in line with the strip's east edge line above the
+  box (the load gate's west edge) and below it (under the rail). A band of that width is a tie box's ring where a diffusion
+  enters and equally a box's side beside another feature's edge (traps 24, 42 and 46); the clean shot is dark over the whole
+  box in the open and has the margin bar of the rail across it at y 18371-18375. The trace now says so: the box `B` is drawn
+  to its own outline (west edge x 13838; it was 13834, which touched the strip by itself), and the 10 px between strip and
+  box are `?D 13831,18356:13848,18400`. `tools/unsure.py --equations rst_ck` is DEPENDS as before, now on this one item.
+  The other reading (no entry) leaves the load's gate and the output poly on no diffusion, which is no gate at all: the
+  join is believed, on that ground only. See Ambiguities.
+
+### Piece 5. R25 for the R/W, RS and CS input inverters: **the L arm is a gate.** Three transistors added.
+
+The input gate of inverter a comes up from below (x 14664-14689), crosses the pull-down under the rail, turns west along
+y 18352-18375 and north along x 14626-14650 to y 18288. The trace had the L "crossing no diffusion". It lies on the active area:
+
+- **The active area's top edge crosses the arm.** `px.py col 14630|14638|14646 18292 18316 2 metal,metal1`: a dark line at
+  y 18302-18306 across the poly's whole width (red 39-44, 42, 27-37 in chip 2; 40, 33, 33 in chip 1), where the poly is orange
+  (160-183) above and below; the same at the RS and CS copies (`px.py col 15266|15894 18290 18316 3`: 40 and 38). No other line
+  crosses the arm down to its corner (`px.py col 14638 18276 18384 3`: 164-183 from y 18312 to y 18372). The line is the top of
+  the output's diffusion (it runs on east to the load's tie box) and it does not go on west of the arm in the R/W copy
+  (`px.py col 14608 18276 18384 4`: plain from y 18284 to the rail).
+- **Diffusion lies against both edges of the arm, one edge line each** (`px.py row 18312|18338 14594 14666 2 metal,metal1,acid,acid1b`):
+  west x 14600-14616 plain, the poly's edge line x 14620-14626 (8 px), poly x 14628-14646, its edge line x 14648-14652, plain from
+  x 14654. Chip 2's stripped shot has red over green by 16 west and 18-24 east (field here is 0 or below, diffusion 10-21: piece 4's
+  controls). At the RS and CS copies (`px.py row 18338 15222 15290 4`, `... 15850 15918 4`) the west side is a strip of its own:
+  field (red minus green 0 to -10), an edge line at master x 14606-14610, 12-16 px of diffusion (red over green by 20-26), the
+  poly. Mosaics of the three copies at 3.2x in chip 2's two shots show the same outline: a strip up the west side of the arm from
+  the ground diffusion under the rail to y 18303, whose top edge turns east across the arm. In the R/W copy the strip is one
+  with the east end of the CLK buffer's ground diffusion (`D 14383,18283:14616,18475`), which is why it has no west edge there.
+- The horizontal part: the output band's south edge is the poly's north edge line (y 18349-18352) and the ground diffusion under
+  the rail is tan directly south of the poly's south edge line at x 14657 (`px.py col 14657|14676 18340 18386 3 ... acid1b`), salmon
+  channel at x 14676 (the gate under the rail). One line each side again.
+
+Drawn in the cell `ingrp`: `D 14606,18304:14662,18383` (ground strip | L gate | the output's corner). The extraction gains one
+transistor in each of the three groups, gate `rw` (`rs`, `cs`), `vss` to `rw_a` (`rs_a`, `cs_a`), W/L 83/24, beside the 45/25
+one under the rail: the input inverters' pull-downs are about three times as wide as drawn. **No equation changes** (`rw_a` =
+NOT `rw` as before; `tools/sameconn.py`: connections identical, three transistors added in parallel). Full extraction 2,574
+nets, 5,421 transistors (5,418 before), 0 errors, 0 warnings.
+
+R25 also names the RES/LPSTB buffers and the CLK and E buffers: not read in this run (Not done).
+
+### Ambiguities (run 2)
+
+1. **Gate 0's tie, (13836-13846, 18352-18396)**: does the pull-down's drain strip enter the load's tie box? Readings: (a) it
+   does, the band is the box's ring: `rst_ck` = NOT `rst_a_n`; (b) it does not: the load gate and the output poly touch no
+   diffusion and `rst_ck` has no driver. Working assumption (a), marked `?D`. Would settle it: a sharper stripped shot of the
+   box, or a copy of this build under a thin metal (none looked for in this run: `tools/findcell.py` with 13722,18262:13890,18508).
+   The R/W, RS and CS inverters' ties (`B 14662,18299:14696,18331` and copies) are of a different shape and were not re-read.
+
+## Status
+
+Current to run 2 (2026-12-24). One Status and one Not done: each run rewrites them.
+
+- **Output driver** (`outdrv`, 23 copies, `trace/pads_out.txt`) and the **RES and LPSTB buffers** (`trace/pads_in_top.txt`): done.
+  Re-read item R11 is done for `pads_out` (run 2, piece 1): each finger and the supply metal beside it at all 23 copies, as drawn.
+- **Bottom-right input pads** (`trace/inprot.txt`, `trace/inrow.txt`): the strips, protection cells, node wires and all 40 bond
+  pads are `padring`'s (2026-12-17 to 12-19). Every buffer equation is firm (`clk_n`, `clk_b`, `e_n`, `e_b`, `rw_a`..`rw_d`,
   `rs_a`..`rs_d`, `cs_a`..`cs_d`, `res_b`, `lpstb_b`). So "Not yet drawn: the strips ..." under Input pads no longer holds.
-- **"One further inverter at the left end of the row ... not yet identified"** is `inrow`'s gate 0: `rst_ck` = NOT `rst_a_n`
-  (the line-start reset's copy for the top-left logic; `notes/operation.md`). Its equation is not firm: it rests on the two
-  `?D` of the pull-down's outline in `trace/inrow.txt` alone (`tools/unsure.py --equations rst_ck`). **Re-read item R92.**
-- **Data pads**: `notes/blocks/dpad.md` (done); the section above is the first reading, kept as the record.
+- **`inrow`, run 2**: R11 done (the six ground tabs and the rail's east end are one metal with the rail, as drawn). **The L arm
+  of the R/W, RS and CS input gates is a gate** (R25): a second, wider pull-down in each input inverter, three transistors
+  added, no equation changed. **Gate 0** (`rst_ck` = NOT `rst_a_n`; the "further inverter at the left end of the row"): its
+  pull-down's outline is read and drawn firm (R92); the equation is still marked, now by one item, the 10 px band where the
+  drain meets the load's tie box (`?D 13831,18356:13848,18400`; run 2, piece 4 and Ambiguity 1).
+- **Data pads**: `notes/blocks/dpad.md` (done); the data pad section above is the first reading, kept as the record.
 
 ## Not done
 
-- R92: gate 0's pull-down outline (above). R21 and R25 (the Re-read list) also name this package.
+1. **Gate 0's tie** (13836-13846 x 18352-18396): the one `?` item of `trace/inrow.txt`; not decidable from the views of run 2
+   (piece 4). Next: look for a copy of the build (`tools/findcell.py 13722 18262 13890 18508`), or leave it for a sharper shot.
+2. **R25, the rest**: the L arms or free ends of the first gates of the RES/LPSTB buffers (`trace/pads_in_top.txt`) and of the
+   CLK and E buffers (`buf3f`, `buf2f` in `trace/inrow.txt`): what lies either side of each, by run 2's piece 5 method (an
+   edge line crossing the poly, and one edge line on each flank with diffusion beyond).
+3. **The horizontal part of the L in `ingrp`** is drawn as channel from x 14626 to 14662; whether the active area runs on under
+   it to x 14689 is not read (width only, same transistor). Inverters b, c and d of each group have straight gates; their tie
+   boxes were not re-read.
+4. R21 (the data pad section's readings by colour) names this package; that section is superseded by `dpad`.
+5. Geometry, not changed: `outdrv` draws R5 and the strap to x 1582 where the metal ends at x 1575, and gate G6's poly from
+   x 765 where it begins further west; the rows' diffusions under the strap are schematic.
+
+## Review
 
