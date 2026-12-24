@@ -1017,7 +1017,8 @@ The pad's bright centre is x 13668-13678, y 16188-16198 in both chips, with a gr
 North of the pad is bare ground (`tl5_tracks.py v 13671 16130 16640`: no metal y 16130-16188), east the tap's poly.
 Track k11's metal ends at the corner (`tl5_tracks.py v 13567 16100 16260`: no metal y 16202-16253).
 **Geometry**: the west metal's body is y 16189-16203 in both metal shots (`textmap.py 13630 16160 13720 16240 2`); it was
-drawn on y 16188 (16178-16198) and is now on y 16195. Connections the same (Review, round 6).
+drawn on y 16188 (16178-16198) and is now on y 16195. Connections the same (Review, round 6). From the review, also geometry only: G6's gate redrawn y 15786-15807 and the ground land south of it
+narrowed to x 13819-13873.
 
 ### Piece C: the pads at the foot of `bd1_an`'s and `h_eq_r0half_n`'s metals, (13768,15806) and (13768,16761) (as drawn)
 
@@ -1285,6 +1286,46 @@ Proof that the fixes changed no connection, against ea38b484 (the commit the rou
 Recorded 2026-11-28 12:04 +0000.
 
 Round 5: no findings that change a connection.
+
+### Round 6 (full review), 2026-12-24: run 7, the R11 batch (pieces A to E)
+
+One fresh reviewer (Claude Fable 5.2) at commit 4bc78183, images in `cache/scratch/bd1/review-6/` (8 used; the rest text
+tools). Covered: the six contacts of pieces A to E and what lies round each pad. Told to suspect: at A an arm between
+the thin metal x 13342-13356 and the pad; at B whether either metal stops short of the ring; at C the 6 px dip between
+the contact's centre and the line; at D and E that the readings under the rail rest on the clean shot, the dark line
+x 13848-13857 beside E's contact, and whether E's pad belongs to the metal east of it.
+
+Checked, at 4x or more in the two metal shots with `px.py`, `textmap.py`, `tl5_tracks.py`, `follow.py` and chip 2's
+stripped shot's metal ghost, and found as drawn: A (x 13362-13374 is open poly in both chips, blue under 56; the ghost
+is pale under the thin metal and under the pad and dark between); B (the west metal's body is y 16188-16203, so the new
+centre line is right; the south metal spans x 13665-13682 at y 16217 as at y 16258; the ghost has no edge line west or
+south of the pad); C (the ghost is pale without a break from x 13760 to 13788 at both copies); D (bright from x 13818 to
+13869 at y 15870, one 6 px bar along x 13855); E (the line x 13848-13857 is absent over field at y 15870 and begins where
+two outlines lie beneath; the ghost joins the pad to the rail's band on its north side; bare ground at x 13898-13902
+before the east metal).
+
+Findings, both geometry only (neither is at a contact of the batch):
+
+1. G6's gate under the rail: edge bars at y 15780-15784 and 15806-15812 in both metal shots at x 13855, drawn y 15791-15810.
+   Confirmed (`tools/t.sh bd1 px.py col 13855 15770 15820 2 metal,metal1,acid1b`: dark at y 15780-15784 and 15806-15810 in
+   both chips, the clean shot's red band y 15782-15800). Redrawn y 15786-15807.
+2. The ground land round D's contact is x 13819-13882 at y 15828 and x 13824-13862 at y 15850 in the clean shot, drawn
+   x 13797-13873. Confirmed for the west edge (`px.py row 15828 13790 13892 3 acid1b,metal` and the same at y 15850: tan
+   from x 13820 and 13823, open ground west of it): the diffusion is now two rectangles, x 13797-13873 under the gates as
+   before and x 13819-13873 for the land south of G6. The east edge is left at x 13873: what lies east of it at y 15815-15833
+   is the mouth of the band drawn `?D 13868,15815:13958,15833` (N2's third pull-down, Ambiguities), and drawing firm
+   diffusion over it would hide the mark.
+
+Not checked by the reviewer: at E the pad's north rim (y 15880-15884) is dim orange in chip 2 and is not told from open
+poly by colour there (the join rests on chip 1's metal shot, the ghost and the clean shot's protected colour); the rail
+south of y 15912; the thin metal's own continuity over the poly row at A.
+
+Connections before and after the two fixes (and after the move of X's metal, checked against 321d9da7 before the round):
+
+    tools/t.sh bd1 sameconn.py 4bc78183            -> connections identical
+    .venv/bin/python tools/sameconn.py 4bc78183    -> connections identical
+
+Round 6 (at 4bc78183): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 88-107, 2026-12-05)
 

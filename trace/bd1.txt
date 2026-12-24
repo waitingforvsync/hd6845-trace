@@ -406,12 +406,13 @@ M 13521,15986 y16273 w=20          # ... and south on k10's position (scan: meta
 # --- the column, lower half: N2 - G5[xn2] - N3 - G6[an] - ground
 D 13817,15709:13876,15745          # N2 (its load, east of the rail to the north, is not traced)
 N D 13850,15722 bd1_n2
-D 13797,15738:13873,15852
+D 13797,15738:13873,15812          # under G5 and G6
+D 13819,15808:13873,15852          # the ground land south of G6: its west edge is x 13819 (clean shot, rows y 15828, 15850; run 7, review round 6)
 P 13705,15745:13737,15775          # pad of G5 under the foot of xn2's metal
 C 13716,15760
 P 13730,15746:13876,15766          # G5: gate
 P 13748,15790:13792,15818          # pad under the foot of bd1_an's metal
-P 13748,15791:13876,15810          # G6: gate
+P 13748,15786:13876,15807          # G6: gate (edge lines y 15780-15784 and 15806-15812 under the rail in both metal shots; drawn 15791-15810 until run 7)
 C 13842,15832 s=24x24
 # --- N2's third pull-down, east of the rail, gate = bd1_n1 (three shots at 4.95x; drawn uncertain: Ambiguities).
 # N2's diffusion goes east from the rail along y 15705-15728 and south along x 13919-13936 round an island of
