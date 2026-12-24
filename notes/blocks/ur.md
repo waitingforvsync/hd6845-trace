@@ -89,6 +89,9 @@ list of places not read.)
    `tools/padjoin.py` does not list: (3968,6410) with line 195 of `trace/ur.txt`, (4432,10138) with line 434, the slave
    clock rail on the cell's contact (4210, 6704 ... 10609) with line 145, and (2739,7451) with line 268. Leads, not
    findings: the tool flags 81 of 257 pairs in this cell.
+6. Not settled (review round 6; no connection): a bright patch in both metal shots at (3484-3497, 10853-10863), west of the
+   VCC arm's upper strip, over a drawn poly end and tie box, where no metal is drawn; no ring or pad. If metal, it is the
+   arm's (`vcc`). Also `C 3968,6520` lies about 6 px west of its hole (3974,6521).
 
 
 ## How it was found
@@ -1164,6 +1167,39 @@ tools/t.sh ur sameconn.py 5dd3bec5             ->  connections identical
 ```
 
 Round 5: no findings that change a connection.
+
+### Round 6 (2026-12-24 13:59 -0600): full review of run 7's batch (pieces A-E, re-read item R11; no geometry changed)
+
+One fresh reviewer (Claude Fable 5.2) at commit fe21aa4b, for the five pieces of "Run 7". Told to suspect: whether the
+rail at the clock generator's tab is one metal or two side by side (E); whether the upper strip of the VCC arm is metal
+of the same sheet and whether the arm reaches the foot's ring (C); whether the band y 10918-10928 is a break in the VSS
+rail (B); the nine rows read from text maps, two with blots (B); metal south of the two sl0 pads and L3 south of its sl4
+pad (D); whether the line from the south is the top pad's own (A). It used `tools/textmap.py`, `tools/px.py`,
+`tools/follow.py` (on A) and 13 views at 4-5x in two to four shots (`cache/scratch/ur/review-6/`).
+
+Findings: none. Found correct:
+- E: the lines at x 2630-2632 and x 2640-2642 are the diffusion box's east outline and the poly column's west edge
+  (clean shot: tan to x 2628, a line at 2632, grey to 2642, salmon to 2660; the 2632 line runs y 7245-7341 there and
+  chip 1's metal is bright on both sides of it at y 7311-7326); the rail is bright right across at y 7221-7230 and
+  y 7353-7359 in both chips; the strip between the lines has the colour of the metal beside it in chip 1.
+- C: the upper strip is metal (214-222/184-191 and 198-200/161-175 at x 3590, against bare ground 165/141/84 just
+  north); the clean shot is protected from y ~10850; the bar y 10864-10868 is the diffusion's north edge; the line
+  x 3605-3608 is the VCC box's west edge; the lower arm runs unbroken into the foot south of the ring.
+- B: all nine rows, both chips, 24 px above the ring: bright on x 3302-3314 with no line at the rail's east edge, the
+  single-chip dips not coinciding; the band y 10920-10926 runs past both rail edges, shows no bare ground and has its
+  control at y 10442-10452; the contact's sheet is continuous with the rail south of the ring.
+- D: sl4's L1 and L3 have metal on both sides of their rings (L3 at its own width inside the pad in chip 1; metal over
+  protected salmon south of it); bare field south of sl0's L1 pad and open poly south of L3's.
+- A: the line's two edge lines run into the ring; the dark stretch is 10-13 px; bare ground west and north.
+
+Remarks, geometry only, nothing changed: the top pad's hole is at about (3974,6521), 6 px east of `C 3968,6520`, which
+covers it; the foot contact's ring is centred about (3262,10896), 4-5 px north of the cell's contact; at (3484-3497,
+10853-10863), west of the arm's upper strip, both metal shots are bright (193/160/73 in chip 2) over a drawn poly end
+and tie box where no metal is drawn, with no ring or pad: metal or a bare box centre, not settled (Not done, 6).
+
+Not checked by the reviewer: views of rows 7201-10629 of piece B (text only); `tools/opendiff.py` and `tools/unsure.py`.
+
+Round 6 (at fe21aa4b): no findings.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
