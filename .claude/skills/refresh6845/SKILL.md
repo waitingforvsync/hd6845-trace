@@ -133,6 +133,17 @@ marked in `operation.md`; aliases whose glossary row says why both names are kep
 example a cell's own name for a pin it shares); and supply nets. When in doubt, do not
 rename: write in the glossary row what is known, and list the doubt in the journal entry.
 
+**Put off what a tracer is using** (user, 2026-12-24). Before each batch:
+
+```
+.venv/bin/python tools/names.py inuse OLD NEW [OLD NEW ...]
+```
+
+`free`: rename it. `PUT OFF`: a claimed package has the name in its files or on its pushed branch. Leave
+it out of the batch and record it with `tools/names.py putoff OLD NEW ...`; the next refresh finds it in
+section 4 of `candidates`. `due`: two refreshes have put it off already, so rename it now, whoever uses
+it.
+
 **What to call it.** By `notes/signals.md`'s rules, and consistent with the names
 already in the glossary: pin names as on the datasheet; register bits `r<reg>_b<bit>_q`
 (and `_a`, `_n2` for the latch's nodes, as `r3_b7_*`); write strobes `wr_r<reg>`; counter
@@ -147,8 +158,7 @@ the names the glossary already uses for that bit. Bit numbers must come from the
   may stay only in prose or a note, never in a field a tool reads (a port's name, layer, place or
   direction; a trace file's code): "(old name)" beside it does not exempt it from `signals.py --docs`
   and breaks the tool (2026-12-21, `ports.d/amr.txt`). Keep the
-  journal's rename records (lines with `->`) as written; put the catch-up `tools/rename.py` commands
-  for branches in flight into the journal entry.
+  journal's rename records (lines with `->`) as written.
 - Labels drawn in trace files: `tools/rename.py OLD NEW [OLD NEW ...]`. It renames in
   trace files, notes, plan and floor plan, drops `@alias` lines that become self-aliases,
   and adds rows to "Former names".
@@ -177,7 +187,17 @@ pushed. If it fails (a transistor or a connection differs, or a net lost its nam
 undo only this batch (`git checkout -- .` back to the last batch's commit) and find out
 why before trying again.
 
-When all batches pass, rewrite the master list's `rename` row (what this refresh renamed,
+When all batches pass, look once more, because a package may have been claimed or a branch pushed since:
+
+```
+.venv/bin/python tools/names.py inuse --unpushed
+```
+
+It checks every rename you have committed and not pushed. If one is now `PUT OFF`, undo its batch while
+nothing is pushed (`git revert --no-edit COMMIT`), record it with `putoff`, and make the rest of the batch
+again. Commit `notes/renames-put-off.tsv` if it changed (`putoff` also drops the entries renamed since).
+
+Then rewrite the master list's `rename` row (what this refresh renamed,
 what is left and why, in at most about 600 characters: it replaces what the row said, and the
 earlier refreshes stay in the journal's rename records), commit it, and push:
 
@@ -187,11 +207,12 @@ git push origin main
 
 If the push is rejected, someone merged a package meanwhile: `git pull --rebase origin
 main`, then rename anything their package added under an old name (`tools/rename.py`
-again), check the extraction, `signals.py` and `signals.py --docs`, and push.
+again), run `names.py inuse --unpushed` again, check the extraction, `signals.py` and `signals.py --docs`, and push.
 
 **Tell collaborators.** Branches in flight that use an old name will fail
-`tools/mergecheck.py` (former names) until they run `tools/rename.py OLD NEW` after merging
-main. `/trace6845` already says so. List the renames in the journal entry (step 5).
+`tools/mergecheck.py` (former names) until they run `tools/rename.py --catch-up` after merging
+main. `/trace6845` already says so. It reads "Former names", so check that every rename of this run has its
+row there, those made through a cell's template too. List the renames in the journal entry (step 5).
 
 ## 3. `notes/operation.md`
 
@@ -208,6 +229,8 @@ assumption), or **open**. Keep its structure and its plain style.
 - Update the header line (date from `date '+%Y-%m-%d'`, nets, transistors) and the count
   of firm equations.
 - Every name on the page is the current name (`signals.py --docs` checks former names).
+- Tracers do not edit this page (user, 2026-12-24): what they found is in their notes, and in their
+  handoffs under "For `notes/operation.md`", which the handoff pass applies and the journal records.
 - Take in each package merged since the last refresh: what it establishes about clocks,
   counters, registers, comparators, the row address, outputs and the step logic. Add or
   change rows; move an item between open, marked and firm only on evidence, and check
@@ -242,7 +265,7 @@ git add out floorplan.txt floorplan.d costs && git commit -m "Refresh: out/ rebu
 
 Append a journal entry `## YYYY-MM-DD HH:MM UTC  Refresh` (time from `date -u '+%Y-%m-%d %H:%M'`): the renames
 (old -> new, by batch), what changed in `operation.md`, the extraction and coverage
-figures, and anything left unrenamed on purpose, with the reason. Commit and push it
+figures, and anything left unrenamed on purpose, with the reason (the renames put off, and for which package). Commit and push it
 (`HD_COORD=1 tools/ship.sh "Refresh: journal" notes/journal.md`), then release the lock
 (`tools/claim.py release rename --note "refresh done"`). Then report to the
 user (an agent: as its final message) in under 250 words. A collaborator's entry says who ran the

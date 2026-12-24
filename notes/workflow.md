@@ -98,11 +98,13 @@ What you may change on your branch:
   `ports.d/PREFIX.txt` (your ports, one per line: tracing guide, section 8),
   `tools/PREFIX_*.py`, `cache/scratch/PREFIX/`;
 - `notes/signals.md`: rows for your new names, and renames made with `tools/rename.py`;
-- `notes/operation.md`, when your block changes what is known about clocks, resets,
-  comparators or outputs, with each statement marked as that page says;
 - another block's trace file only to fix a clear error that blocks your work, as a commit
   of its own whose message says what was wrong and how you know. Notes of other blocks
   that your work contradicts: do not edit them; list the corrections (step 7).
+
+`notes/operation.md` is not yours to edit (user, 2026-12-24): when your block changes what is known
+about clocks, resets, comparators or outputs, write what the page should say into the handoff, each
+statement marked firm, marked or open as that page does. The handoff pass or a refresh puts it in.
 
 Not on your branch: the coordinator's files listed under Roles, `out/` (never commit it;
 it is rebuilt at merge) and `claims/` (only `tools/claim.py` writes there).
@@ -270,11 +272,25 @@ package that anything else worked on.
 With write access, the package goes into main directly, but only through the gate:
 
 ```
-git fetch origin && git merge origin/main      # resolve: keep both sides' rows in signals.md / operation.md
+git fetch origin && git merge origin/main      # resolve: keep both sides' rows in signals.md
+.venv/bin/python tools/rename.py --catch-up    # main's renames, in the files your branch changed; ship what it did
 .venv/bin/python tools/mergecheck.py PREFIX    # on its own, not piped; until its last line is PASS
 git push origin HEAD:main                      # a separate command, after you have read PASS
                                                # rejected? main moved: merge again, gate again
 ```
+
+**When main has renamed a net that you use** (a refresh, or another package), `--catch-up` brings your
+files level: it takes the renames from "Former names" in `notes/signals.md`. A net that you *and* main
+have given different new names keeps one of them, by this rule (user, 2026-12-24):
+
+- **Main's name wins**: others may already use it. The tool replaces yours where you renamed the net,
+  and names your `@alias` as a `SECOND NAME` where you added a label; replace that one yourself. If the
+  extraction says "carries several names" for a label with no alias, do the same.
+- If you think yours is better, use main's all the same and propose yours in the handoff.
+- **If the two names mean different things, somebody has misread the circuit.** Taking main's name clears
+  the gate and hides that, and no tool notices it. So say in the handoff, for every such net, what each
+  name says the signal is and what your evidence is. `DISAGREE` (your name is another signal's on main)
+  is this case for certain: read the join again before you choose.
 
 **The gate's result decides the push; the command line must not be able to decide otherwise.**
 `tools/mergecheck.py` exits non-zero when it fails, but a pipe throws that away: in
@@ -298,7 +314,7 @@ with an extraction warning reached main and was there until the next commit fixe
 `tools/mergecheck.py` checks that the branch contains main, that no file lost content against main
 (check 2c, the same rules; and a warning for lines of `operation.md` and `signals.md` that a merge
 dropped: restore them, or say in the handoff why they go), that only your own files
-(`ports.d/PREFIX.txt` among them), the glossary, `operation.md` and (named) fixes to other blocks' traces changed, that
+(`ports.d/PREFIX.txt` among them), the glossary and (named) fixes to other blocks' traces changed, that `operation.md` is main's (check 2d), that
 the full extraction has 0 errors and 0 warnings, that every name is in the glossary and
 no former name is left, that `ports.d/PREFIX.txt` parses if there is one, that the last
 "Round N (at <commit>):" line of the notes' Review section is a clean one ("... no findings.", or
@@ -341,7 +357,7 @@ instead. Run, on your branch, after merging main:
 Then `gh pr create` against main. The template (`.github/pull_request_template.md`) asks
 for: what is traced, the check results, the ports, the review, and what you propose for the
 coordinator's files (status line for the master list, Re-read items, ambiguities,
-corrections to other blocks' notes). Write those proposals out in full; the coordinator
+corrections to other blocks' notes, what `notes/operation.md` should say). Write those proposals out in full; the coordinator
 applies them. One package per pull request.
 
 ### 8. The coordinator's follow-up
@@ -352,8 +368,9 @@ One pass at a time: it starts with `tools/claim.py take handoffs`, a lock on mai
 
 For each file in `handoffs/` (`tools/claim.py handoffs`; and each pull request, which it
 merges first): the coordinator reads the notes and the proposals, spot-checks overlays,
-runs `tools/unsure.py` and `tools/closurecheck.py --waiting`, applies the proposals to the master list, the ambiguity register
-and other blocks' notes, trims `floorplan.txt`, rebuilds `out/`, writes the journal, removes
+runs `tools/unsure.py` and `tools/closurecheck.py --waiting`, applies the proposals to the master list, the ambiguity register,
+other blocks' notes and `notes/operation.md` (each statement checked against `tools/unsure.py --equations`),
+and follows up every net whose two names meant different things (a Re-read item, unless the notes settle it), trims `floorplan.txt`, rebuilds `out/`, writes the journal, removes
 the handoff file and pushes. Claims are not touched: they belong to whoever is working.
 At the end of the pass it runs `.venv/bin/python tools/progress.py --append` and commits
 `notes/progress.tsv`: one line per pass of the numbers that run down as the trace is joined up

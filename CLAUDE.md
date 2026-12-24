@@ -110,9 +110,10 @@ access: typed, or invoked through the Skill tool by an agent started for one run
   owner's local time (CST, UTC-6) and carry no zone.
 - **`notes/operation.md`** (user, 2026-11-16): keep it current and readable. It states
   only what the extraction supports, marked firm (`tools/unsure.py --equations` says the
-  equation survives without every uncertain item), marked, or open. When a block changes
-  what is known about clocks, resets, comparators or outputs, update it in the same
-  commit.
+  equation survives without every uncertain item), marked, or open. **Tracers do not edit it**
+  (user, 2026-12-24; most merge conflicts with a refresh were in it): when a block changes what is
+  known about clocks, resets, comparators or outputs, the handoff says what the page should say, and
+  the handoff pass or `/refresh6845` writes it. The merge gate refuses the edit (check 2d).
 
 - Use `.venv/bin/python` (shapely, opencv, scikit-image, networkx are installed there).
 - `cache/` is derived data and is not in git. `tools/prepare.py` then `tools/align.py`
@@ -160,7 +161,7 @@ coordinating session, the owner's.
   (`tools/claim.py release handoffs --note "..."`). For each handoff in `handoffs/` (and each pull request, merged
   first): read the notes and the proposals in the handoff file, spot-check an overlay, run
   the full extraction (no `TRACE`) and `tools/unsure.py`, apply the proposals (master list
-  status, Re-read items, ambiguities, other blocks' notes), trim the coarse block in
+  status, Re-read items, ambiguities, other blocks' notes, `notes/operation.md`), trim the coarse block in
   `floorplan.txt` that its `floorplan.d` fragment replaces, rebuild `out/`, write the
   journal, `git rm` the handoff, push. Claims are the tracers' own: they keep them while
   they work and release them when they stop; the coordinator releases only a stale one,
@@ -171,7 +172,9 @@ coordinating session, the owner's.
   **Anyone with write access may run it** (user, 2026-12-17: "anyone, not just me, can perform
   /refresh6845"): for that run they act as the coordinator for the files its steps name, and the
   claim `rename` is the lock that keeps it to one refresh at a time (and to none while handoffs are
-  being applied: each lock refuses while the other is held). Handoffs and the rest of the
+  being applied: each lock refuses while the other is held). It puts off renaming what a claimed package
+  uses, twice at most (`tools/names.py inuse`), and a branch in flight catches up with
+  `tools/rename.py --catch-up`; where both named a net, **main's name wins** (user, 2026-12-24). Handoffs and the rest of the
   coordinator's files stay the coordinator's.
 - **Both commands can be invoked by agents** (user, 2026-12-01), not only typed: each has a section
   "Who runs this" on how to start an agent for it (always with `model: "fable"`) and what changes for one. `/refresh6845` runs

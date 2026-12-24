@@ -1333,9 +1333,9 @@ Most of the die is repeated cells. Trace a cell once.
   are gone it refuses them. Images, surveys and review folders may stay in scratch.
 - Yours: `trace/BLOCK*.txt`, `notes/blocks/BLOCK.md`, `floorplan.d/BLOCK.txt`,
   `ports.d/BLOCK.txt`, new tools named `tools/BLOCK_*.py`, your scratch folder; rows for your names in
-  `notes/signals.md`, and `notes/operation.md` where your block changes what it says.
+  `notes/signals.md`.
 - Not yours: `notes/work-packages.md`, `floorplan.txt`, `notes/journal.md`,
-  `notes/ambiguities.md`, `PLAN.md`, `CLAUDE.md`, `claims/`, `out/`, the shared tools,
+  `notes/ambiguities.md`, `notes/operation.md`, `PLAN.md`, `CLAUDE.md`, `claims/`, `out/`, the shared tools,
   and other blocks' notes. Do not run `tools/build.py` (`--check` is the safe form: it writes nothing), `align.py` or `prepare.py`
   except to build your own `cache/`. What you would change in those files goes into your
   pull request (the template has a place for each). If a shared tool is wrong or missing

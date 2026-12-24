@@ -11,12 +11,14 @@ repository's main into the branch. It prints each check and ends with PASS or FA
  1. the branch contains the remote's current main (merge it first);
  2. the files changed against main are the tracer's own (trace/PREFIX*.txt,
     notes/blocks/PREFIX.md, floorplan.d/PREFIX.txt, ports.d/PREFIX.txt, tools/PREFIX_*.py),
-    notes/signals.md,
-    notes/operation.md, or other blocks' trace files (allowed, listed: each must be a fix
+    notes/signals.md, or other blocks' trace files (allowed, listed: each must be a fix
     of a clear error, in a commit of its own, and named in the handoff). Anything else
     (the coordinator's files, out/, claims/, shared tools, .claude/, .github/, trace/align.json)
     fails. ports.d/PREFIX.txt, if the package has one, must parse (tools/ports.py); a
     package without one gets a reminder, not a failure;
+ 2d. notes/operation.md is main's (user, 2026-12-24: a tracer writes what the page should say into
+    the handoff, and the handoff pass or a refresh edits the page). The one change allowed is what
+    tools/rename.py makes for the branch's own renames;
  2c. no file lost content against main (tools/shrinkcheck.py --against: an append-only file
     shorter, a numbered item gone, a document cut by more than 150 lines or half, or deleted;
     a "Shrink-OK: PATH: reason" line in one of the branch's commits allows it), and, as a
@@ -80,6 +82,22 @@ def canon():
         if 'waitingforvsync/hd6845-trace' in line:
             return line.split()[0]
     sys.exit('no remote points at the shared repository')
+
+
+def operation_page(main_rev):
+    """(ok, why) for check 2d: notes/operation.md is main's but for the branch's own renames."""
+    page = 'notes/operation.md'
+    ours, theirs = (git('show', '%s:%s' % (r, page))[1] for r in ('HEAD', main_rev))
+    if ours == theirs:
+        return True, ''
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import rename
+    rows = [rename.former_rows(git('show', r + ':notes/signals.md')[1]) for r in ('HEAD', main_rev)]
+    m = {k: v for k, v in rename.resolved(rows[0]).items() if k not in dict(rows[1])}
+    if m and rename.sub_doc(page, theirs, m, rename.matcher(m))[0] == ours:
+        return True, 'changed only by this branch\'s own renames'
+    return False, ('put it back (git checkout %s -- %s; if you renamed a net it names, run tools/rename.py OLD NEW again) and\n'
+                   '      write what the page should say into your handoff, under "For notes/operation.md"' % (main_rev[:7], page))
 
 
 def unsure_nets(cwd):
@@ -219,9 +237,12 @@ def main():
     others = [f for f in changed if f.startswith('trace/') and f.endswith('.txt') and not own.match(f)]
     bad = [f for f in changed if not own.match(f) and f not in shared_ok and f not in others
            and not re.match(r'^costs/[A-Za-z0-9_.-]+\.json$', f)]
-    check(not bad, '2. only the package\'s own files, the glossary and operation.md changed',
+    check(not bad, '2. only the package\'s own files and the glossary changed',
           ('not allowed: ' + ' '.join(bad)) if bad else
           ('other blocks\' trace files changed (name each in the handoff): ' + ' '.join(others)) if others else '')
+
+    ok, why = operation_page(main_rev)
+    check(ok, '2d. notes/operation.md is left to the handoff pass and the refresh', why)
 
     if os.path.exists(os.path.join(ROOT, 'ports.d', p + '.txt')):
         rc, out, err = run(PY, 'tools/ports.py', '--prefix', p)
