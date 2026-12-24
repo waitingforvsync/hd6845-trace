@@ -1,9 +1,9 @@
 # wrs: the write strobes of R8, R9, R10 and R11 from the strobe tracks (trace/bd3.txt, T3-T6, drawn
 # there west to x 14090) to the four register rows of the central datapath. Notes:
 # notes/blocks/wrs.md. Four parallel lines, nested all the way:
-#   metal west along y 17128 / 17170 / 17214 / 17258, poly under the vertical trunks (pads at
-#   x 13386 / 13430 and 12805 / 12850), metal west to x 11506-11636, north, a step west at
-#   y 14618-14748, north along x 11418-11549, a long 45-degree diagonal up to the central datapath's
+#   metal west along y 17128 / 17172 / 17215 / 17259, poly under the vertical trunks (pads at
+#   x 13391 / 13434 and 12807 / 12850), metal west to x 11506-11636, north, a step west at
+#   y 14613-14742, north along x 11418-11549, a long 45-degree diagonal up to the central datapath's
 #   east edge (x 10982-11113 at y 10167-10236), then north with one 44 px step west above each
 #   place where the innermost line ends on its register row's strobe poly.
 # All metal first from tools/follow.py (run 1, 2026-11-16). Run 2 (2026-12-25) re-read every stretch at its own place
@@ -40,7 +40,7 @@ P 12850,17169 x13434 w=18
 P 13417,17152:13451,17186
 C 13434,17169
 M 13434,17172 x14100 w=14
-N M 11588,16000 wr_r9
+N M 11593,16000 wr_r9
 
 # --- wr_r11: row A of trace/cdp2.txt (5 bits), strobe poly y 6324
 P 10840,6324 x10893 w=20

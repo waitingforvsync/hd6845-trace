@@ -52,12 +52,12 @@ numbers (`sel`). Nothing in this block tests that independently except the four 
 
 | Stretch | Layer |
 |---|---|
-| from x 14090 west along y 17128 / 17170 / 17214 / 17258 to pads at x 13386 / 13430 | metal |
-| under the vertical trunks to pads at x 12805 / 12850 | poly |
-| west to x 11636 / 11588 / 11549 / 11506, north, a 88 px step west at y 14618-14748, north along x 11549 / 11505 / 11461 / 11418 | metal |
+| from x 14090 west along y 17128 / 17172 / 17215 / 17259 to pads at x 13391 / 13434 | metal |
+| under the vertical trunks to pads at x 12807 / 12850 | poly |
+| west to x 11636 / 11593 / 11549 / 11506, north, a 88 px step west at y 14613-14742, north along x 11549 / 11505 / 11461 / 11418 | metal |
 | a 45-degree diagonal, 435 px in each direction, up to x 11113 / 11070 / 11026 / 10982 at y 10167-10236 | metal |
 | north along the central datapath's east edge, each line stepping 44 px west (a short diagonal) just above each place where the innermost line ends | metal |
-| the innermost line ends on a pad at the east end of a row's strobe poly: (10894,7801) R10, (10896,6325) R11, (10893,4505) R9, (10891,3308) R8 | contact, poly |
+| the innermost line ends on a pad at the east end of a row's strobe poly: (10894,7801) R10, (10893,6326) R11, (10893,4505) R9, (10893,3311) R8 | contact, poly |
 
 ## How sure
 
@@ -211,6 +211,34 @@ the west pads of rows 1 and 3 to x 12807, the east pads to x 13391 and x 13434; 
 None.
 
 ## Review
+
+**Round 1** (full review of the batch: pieces A-E of run 2; 2026-12-24; one fresh Fable agent; images
+`cache/scratch/wrs/review-1/`, 31 used). Told to suspect: a row of the cross-under stepping one
+track under a trunk, a trunk's contact on a row, the between-row features of the clean shot; a swap
+between lines of the nest at a step or the diagonal, reused track positions, the tracer's numerical
+evidence (`tools/wrs_route.py`) and chip 1's dirt; `wr_r8`'s moved first step; the poly joins to
+`cdp1` / `cdp2` across the gap between the two thin metals; the contact (10893,4505); any contact
+that is not one or is missing. Checked: the cross-under rows' centres in the clean shot every 8 px
+under every trunk and the four rows in all 18 gaps in both metal shots; all eight pads at 3.6x in
+three shots; piece A in three shots; the south-west corners, the step and both diagonal ends at
+3.4-4.3x in both metal shots; its own scans of every segment in each chip separately (continuity,
+arms, clean-shot holes: the twelve drawn contacts and nothing else but chip 1's blots and a 14 px
+spot at (11645,15855), each plain metal in both chips); the poly crossings in piece C and the five
+groups under the staircase on views; all fourteen 44 px steps in both chips (no swap; the tracks
+vacated south of `wr_r10`'s steps hold another line's end pads at about (10938,9535) and
+(10895,8815), clear of `wr_r10`); the four end pads at 3.9x in three shots, each 6 px of bare ground
+from the next line; the poly rows in the gaps between the thin metals against a field control.
+Not checked: the trunk crossings at 4x by eye (scans and a 1.85x view); each of about 100 poly-row
+crossings singly at 4x; arms dimmer than red 165; a break shorter than the 6-18 px edge bars.
+Findings, both geometry or comment only, both confirmed and fixed:
+1. The header comment of `trace/wrs.txt` and the Route table of these notes still gave run 1's
+   coordinates: corrected.
+2. `N M 11588,16000 wr_r9` lay 1 px inside the edge of the metal now drawn at x 11593: moved to
+   `11593,16000`.
+`tools/t.sh wrs sameconn.py 737746a6`: `connections identical`; `.venv/bin/python tools/sameconn.py
+737746a6`: `connections identical`.
+
+Round 1 (at 737746a6): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-24)
 
