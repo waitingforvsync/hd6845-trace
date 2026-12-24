@@ -52,9 +52,9 @@ along its drawn length.
 - **Registers**: row C (R12, c2..c7) and row H (R13, c0..c7), cell `cdp3_reg`, with their write lines and the
   read gates of rows E and F onto bus N; row A (c2..c7), R14's latch and its comparator with line g,
   match line `g_eq_r14`.
-- **Line f** (`cdp3_f_c#`, R14 as read) begins at its link in channel B: at y 8862 in c2, c3, c5, c6, where the stub up
-  into row A is the same metal, and at y 9144 in c4 and c7, where the stub is a piece on nothing
-  (`cdp3_a_c4_ffloat`, `cdp3_a_c7_ffloat`).
+- **Line f** (`cdp3_f_c#`, R14 as read) begins on the pad of its link in channel B (y 8862 in c2, c3, c5, c6; y 9144 in
+  c4 and c7). The stub at its place in row A ends at y 8828 in every column and is a piece on nothing
+  (`cdp3_a_c2_ffloat` .. `cdp3_a_c7_ffloat`).
 - **The cursor match**: `cur_eq_n` = NAND(`bus_eq_r15`, `g_eq_r14`) beside row C, and the latch beside row A
   that holds it while `ck_out` is low: `cur_eq_q`, and its inverse `cur_eq_q_n`, which goes to the six-input NOR
   `bc2_w15739` at the head of the cursor's path (AMB-047 resolved; R51 done for the cluster).
@@ -496,7 +496,18 @@ Method as `cdp2`'s run 3: `tools/rdp2_r6.py dark` (stretches with no metal in ei
 `tools/tl3_thin.py`, `tools/busl_mdrawn.py` (metal no file draws), `tools/cdp3_mrow.py` (new: a wide metal's body along
 rows), and a view where one column differs. Views in `cache/scratch/cdp3/r6/` (not in git). Four pieces.
 
-**Piece `f`: line f of c4 and c7 is two metals (a connection changed: two pieces named).**
+**Piece `f`: line f is two metals in every column (a connection changed: six pieces named).**
+
+Corrected 2026-12-24 by review round 8: the tracer read the break in c4 and c7 only, where it is 290 px long. In c2, c3,
+c5 and c6 the stub out of row A ends at the same place (y 8829-8832) and the pad of the link at y 8862 begins 16 px
+further south: `tools/t.sh cdp3 px.py col 8513 8822 8856 2 metal,metal1,acid1b` has metal to y 8828, a dark line, then y
+8836-8842 at 105-141/95-129/62-87 in chip 2 (bare ground; metal is 200 and more) and the clean shot **open green**
+(121-147/132-165/93-102), where the control, the metal x 8722 running onto its pad (`col 8722 8822 8856 2`), stays
+protected pink (187-205/110-118/125-133) all the way; `px.py row 8839 8496 8530 3`: the green runs right across x
+8499-8526 with no edge pair in either metal shot; `col 9684 8826 8850 2` (c5) the same. The reviewer's views:
+`review-8/f_c2.png`, `f_gap_metal.png`, `f_gap_metal1.png`, `f_gap_acid1b.png` (4.5x). So the stub is the row A cell's own
+piece, the same in all six columns, and line f proper begins on the link's pad in each. What follows is the first
+reading, of c4 and c7, which stands for those two.
 
 Line f (x 8513 + 390 per column, c2..c7) was drawn as one metal from its top in row A (y 8052) through channel B, where
 the link poly brings R14's buffered output onto it, and on down to `cdp4`.
@@ -522,11 +533,11 @@ the link poly brings R14's buffered output onto it, and on down to `cdp4`.
   8476-8494, is a poly row under the line (`tools/textmap.py 9272 8466 9314 8504 3`: two bars with a half-bright stretch
   between, the clean shot poly's salmon without a hole).
 
-Changed: `M 9294,8790 y9200` and `M 10465,8790 y9200` are each two pieces (to y 8828; from y 9126); the stubs with their
-parts in row A (`M 9293,8052 y8795`, `M 10464,8052 y8795`) are named `cdp3_a_c4_ffloat` and `cdp3_a_c7_ffloat`, and the
-label of `cdp3_f_c4` / `cdp3_f_c7` moved to (x, 9180). 347 to 349 nets in the file; no transistor and no equation
-changes: `tools/t.sh cdp3 sameconn.py ab12522` and `.venv/bin/python tools/sameconn.py ab12522` list the two new names
-and nothing else. `cdp3_f_c#` = NOT `cdp4_la_c#_n2` reaches `cdp4`'s selector as before, in all six columns.
+Changed: each column's `M x,8790 y9200` is two pieces (to y 8828; from y 9126 in c4 and c7, from y 8846 in the other
+four); the stubs with their parts in row A (`M x,8052 y8795`) are named `cdp3_a_c2_ffloat` .. `cdp3_a_c7_ffloat`, and the
+labels of `cdp3_f_c#` moved to (x, 9180). 347 to 353 nets in the file; no transistor and no equation changes:
+`tools/t.sh cdp3 sameconn.py ab12522` and `.venv/bin/python tools/sameconn.py ab12522` list the six new names and
+nothing else. `cdp3_f_c#` = NOT `cdp4_la_c#_n2` reaches `cdp4`'s selector as before, in all six columns.
 
 **Piece `vccw`: two VCC rails that no file drew (geometry only; R100).**
 
@@ -536,18 +547,18 @@ slivers under 12 px at edges) only metal at x 7686-7772 (y 8470-10000), x 7773-7
 
 - **The wide VCC metal west of c0 is one metal from `eof`'s piece to row H.** Body x 7729-7773 at y 8440-8553 (`eof` draws
   it to y 8460 as x 7722-7776); it widens west to x 7684-7773 at y 8560 (this file drew the wide part from y 8640 only);
-  south of the clock inverter (y 8850) it is x 7687-7729 through channel B, past the NAND and rows D-F to y 10125; it
+  south of the clock inverter and the poly row y 8853-8870 (from y 8872; review round 8) it is x 7687-7729 through channel B, past the NAND and rows D-F to y 10125; it
   crosses `db_b7`'s poly row y 10128-10146 without a contact (`tools/t.sh cdp3 textmap.py 7676 10100 7740 10172 3`: two
   bars y 10127-10133 and 10151-10157, the body B-E between them in both chips; `px.py col 7716 10100 10172 3`), then
-  steps east twice: x 7705-7730 (y 10150-10185), x 7705-7773 (y 10182-10240), x 7729-7773 (to y 10405), x 7729-7815 (y
+  steps east twice: x 7687-7730 to y 10236 (over `db_b7`'s poly column x 7683-7700, no contact; review round 8), x 7705-7773 (y 10182-10240), x 7729-7773 (to y 10405), x 7729-7815 (y
   10355-10408), x 7773-7815 down to row H's c0 cell, whose own VCC piece (x 7776-7816) begins at y 10684. **It is c0's VCC
-  rail**: the row H cell of c0 had no drawn feed. Drawn as eight rectangles after `M 7726,8640 y8850 w=88`. Views:
+  rail**: the row H cell of c0 had no drawn feed. Drawn as nine rectangles after `M 7726,8640 y8850 w=88`. Views:
   `c0_n.png`, `c0_s.png` (0.85x, every trace), `c0jog.png` (2x, three shots), `vccw_n.png`, and the overlays
   `c0jog_after.png`, `vccw_n_after.png`.
-- **c1's VCC rail runs on south of y 9760.** Drawn x 8206-8250 to y 9760; the metal is x 8163-8250 at y 9755-9800 and x
+- **c1's VCC rail runs on south of y 9760.** Drawn x 8206-8250 to y 9760; the metal is x 8163-8250 at y 9745-9800 and x
   8163-8207 from there down rows D-G into row H's c1 cell (its piece x 8165-8205 from y 10684): `cdp3_mrow.py h 8130 8280
   9745 ... 9820` and `... 9850 ... 10700`; views `c1jog.png` (2.8x, three shots), `c1jog_after.png`. Drawn: `M
-  8163,9755:8250,9800`, `M 8185,9795 y10690 w=44`.
+  8163,9745:8250,9800`, `M 8185,9795 y10690 w=44`.
 - The file's `vcc` metal is 11 pieces instead of 13 (`tools/t.sh cdp3 netlist.py`). Nothing these metals cross is
   joined to them: the two `sameconn.py` runs above list only piece `f`'s names.
 
@@ -582,6 +593,7 @@ at the stem into row C: a bar of 15 px at y 9285-9299 in all six; lower pieces (
   Lines b (dark 9320 9510), c (9495 9800) and h, and the pieces into row H (9870 10420; 10170 10400): only the pads' rings,
   the drawn ends, and bars to 22 px at the same place in two columns (`textmap.py 10577 9386 10616 9434 3` against `10186
   ...`: an edge beneath, the same picture).
+- (The metal "x 8327" has its body at x 8327-8348 and is drawn there since review round 8: `M 8337,9150 y9442 w=22`.)
 - The left logic's thin metals (`tl3_thin.py X-w/2-2 X+w/2+2 Y0 Y1 --thr 176 --min 12` and `eof_marm.py v X ... --w W`
   along each drawn length): x 8327 (y 9150-9442), 7880 (8385-9242, 9285-9462), 7835 (9150-9414, 8640-8876), 8291
   (8060-9178), 8335 (8200-9160 and 6055-6714), 7837 (8062-8582), 7316 (7995-8625), 7772 (9490-10146), 8163 (7815-8060),
@@ -625,7 +637,7 @@ Top edge (y 8450) and bottom edge (y 11200), per column (x for c5):
 |---|---|---|
 | VSS rail | 9548-9596 | contacts at 9568,8437 and 9568,8500 (row A), 9570,11200 |
 | cdp3_bl_cN | 9628-9648 | bit line. Top edge: c2..c7 (through channel B; through the row A cells drawn `?`, each with a contact at about y 8782 that is not drawn). (c1 is `db_b6`, one metal with `cdp2`'s x 8076; c0 is `db_b7`, which comes in by the pads of "Data bus bit 7".) Bottom edge: c0..c7, drawn `?` through row I (metal present all the way, profile) |
-| cdp3_f_cN (N 2..7) | 9675-9692 | from the row A cell (via the link in channel B: the line begins at the link's pad in c4 and c7, 2026-12-24); no contact in rows C-H; drawn `?` through row I to the bottom edge |
+| cdp3_f_cN (N 2..7) | 9675-9692 | from the row A cell (via the link in channel B: the line begins at the link's pad, 2026-12-24); no contact in rows C-H; drawn `?` through row I to the bottom edge |
 | VCC rail | 9765-9815 at the top, 9770-9815 at the bottom | |
 
 Other ports:
@@ -911,6 +923,39 @@ joined, 0 far; `tools/unsure.py --names` for `db_b6` and c1's line 0; a view at 
   reviewed), and `cdp2`'s cell geometry round the land.
 
 Round 7 (at 0543a89c): no findings that change a connection.
+
+### Re-read item R6 (run of 2026-12-24)
+
+Round 8 (full review of the batch of four re-read pieces `f`, `vccw`, `rails`, `lines`; a fresh Fable 5.2 reviewer;
+2026-12-24 17:30 -0600; images in `cache/scratch/cdp3/review-8/`; commit reviewed 5f7da5d9). Told to suspect: the stubs' ends and
+a contact or arm on them in row A; thin dim metal in the 290 px gap; line f through its pad at y 8862 in the other four
+columns (trap 33); the crossing of `db_b7`'s poly row and the contacts beside it; the two steps of c0's rail; arms on
+the rail between y 8850 and 10125; c1's step; line g of c2 at y 8592-8617 and its bars at y 8441-8464; the bit lines' long
+dark stretches; line b of c7; undrawn metal. Checked at 4.5x in four shots and by `px.py`, `rdp2_r6.py`,
+`eof_edgepair.py`, clean-shot column scans, `busl_mdrawn.py` at 42 heights.
+
+- **Finding 1 (changes a connection; confirmed).** Line f is two metals in c2, c3, c5 and c6 too: the stub ends at y
+  8829-8832, bare ground y 8835-8842, then the pad's ring. Tracer's check: the `px.py` columns and row quoted under piece
+  `f` above (open green in the clean shot across the line's width, against unbroken pink on the control x 8722). Fixed:
+  the four lines split (to y 8828; from y 8846), four more stubs named. `tools/t.sh cdp3 sameconn.py 5f7da5d9` and
+  `.venv/bin/python tools/sameconn.py 5f7da5d9`: the four new names and nothing else.
+- Finding 2 (geometry only; confirmed by `px.py col 7690 10150 10260 10`: metal's yellow at y 10180-10230 in both chips,
+  the clean shot salmon without a hole): c0's rail keeps its west edge at x 7684-7687 down to y 10236, over `db_b7`'s
+  poly column. `M 7687,8845:7729,10150` now ends at y 10236.
+- Finding 3 (geometry only; confirmed by `cdp3_mrow.py h 7650 7850 8862 8868`): the wide metal keeps x 7687-7770 to
+  about y 8872. Added `M 7684,8845:7773,8872`.
+- Finding 4 (geometry only; confirmed by `px.py row 9300 8300 8360 4`: body x 8330-8344 between lines at 8326 and
+  8348): c1's step begins at y 9745 (was 9755); the thin metal "x 8327" is drawn at `M 8337,9150 y9442 w=22` (was
+  8327, w=26).
+- Found correct: c4's and c7's stub ends without a hole, the bare ground, the lower pieces without an arm; all six
+  stubs free at y 8052 and without a hole along them; x 9503 / 10674 unbroken to y 9156; c0's rail y 8875-10125 without
+  contact or arm; both new rails' joins to row H and to `eof`'s piece; every VSS and VCC rail; the bit lines in row C
+  (c2, c5); line b of c7; line g's bars at y 8441-8464.
+- Not checked by the reviewer: line g of c2 at y 8592-8617 beyond a six-column mosaic; lines c and h and the left
+  logic's metals beyond dark and flank scans; the bit lines at row H's top (y 10700-10750: the edge-pair test fails on
+  25 of 51 rows there; the tracer's reading is a contact ring, view `r6/blH_c2.png`); the metal x 7316.
+
+Round 8 (at 5f7da5d9): one finding that changes a connection, fixed; three geometry-only findings, fixed.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
