@@ -19,7 +19,7 @@ fragments in floorplan.d are written by whoever traces a block and are drawn on 
 kind is one of: pad io array pla logic route test power unknown
 A leading '?' on the kind marks the identification as provisional.
 
-Only the coordinator, or a /refresh6845 run, runs the build (HD_COORD=1 tools/build.py): it rewrites the tracked
+Only the coordinator, or a /handoffs6845 or /refresh6845 run, runs the build (HD_COORD=1 tools/build.py): it rewrites the tracked
 files in out/. Anyone else can use --check, which prints the summary lines and writes nothing.
 """
 import argparse
@@ -447,7 +447,7 @@ def main():
     ap.add_argument('--no-floorplan', action='store_true', help='skip the floor-plan images')
     args = ap.parse_args()
     if not args.check and os.environ.get('HD_COORD') != '1':
-        print('build: this rewrites out/, and only the coordinator or a /refresh6845 run does that (HD_COORD=1 tools/build.py).\n'
+        print('build: this rewrites out/, and only the coordinator or a /handoffs6845 or /refresh6845 run does that (HD_COORD=1 tools/build.py).\n'
               '       tools/build.py --check prints the report lines without writing.', file=sys.stderr)
         sys.exit(2)
     # Blocks are traced by several agents at once: leave out any file that does not

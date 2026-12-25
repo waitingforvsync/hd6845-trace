@@ -203,7 +203,7 @@ Brief the reviewer with:
 - the practical lines, which every tracer otherwise adds by hand: the shell's directory
   resets after every command, so each command starts with `cd <worktree> &&`; images go in
   this round's own folder, `cache/scratch/PREFIX/review-N/` with N the next number not yet
-  used there, by passing `--out cache/scratch/PREFIX/review-N/NAME.png` (a bare `--out NAME.png`
+  used there or in the notes' Review section, by passing `--out cache/scratch/PREFIX/review-N/NAME.png` (a bare `--out NAME.png`
   lands in `cache/scratch/PREFIX/` among the tracer's images; a name with a folder in it is
   taken relative to the working tree); not to read the notes' Review section (earlier
   reviewers' conclusions); not to start agents of its own; no web, and no other
@@ -233,7 +233,8 @@ width and a direction in a comment. The rule since 2026-11-17:
   .venv/bin/python tools/sameconn.py <commit before the fixes>   # every trace file
   ```
 
-  Both must end `connections identical` (`tools/sameconn.py` compares the nets' names, every
+  Both must end `connections identical` (first see that the edit landed, and add no label in such a fix: a
+  new name counts as a difference; `tools/sameconn.py` compares the nets' names, every
   transistor's three nets and the equations, and ignores sizes and positions; its docstring
   says what it cannot see). Record both commands and their last lines in the Review section.
   If either says `CONNECTIONS DIFFER`, the fix changed a connection: it is treated as one,
@@ -362,20 +363,15 @@ applies them. One package per pull request.
 
 ### 8. The coordinator's follow-up
 
-One pass at a time: it starts with `tools/claim.py take handoffs`, a lock on main like the refresh's
-`rename`, and ends with `tools/claim.py release handoffs --note "..."`. If `take` says STOP, someone
-(or another session of yours) is at it, or a refresh is running: stop and leave it to them.
-
-For each file in `handoffs/` (`tools/claim.py handoffs`; and each pull request, which it
-merges first): the coordinator reads the notes and the proposals, spot-checks overlays,
-runs `tools/unsure.py` and `tools/closurecheck.py --waiting`, applies the proposals to the master list, the ambiguity register,
-other blocks' notes and `notes/operation.md` (each statement checked against `tools/unsure.py --equations`),
-and follows up every net whose two names meant different things (a Re-read item, unless the notes settle it), trims `floorplan.txt`, rebuilds `out/`, writes the journal, removes
-the handoff file and pushes. Claims are not touched: they belong to whoever is working.
-At the end of the pass it runs `.venv/bin/python tools/progress.py --append` and commits
-`notes/progress.tsv`: one line per pass of the numbers that run down as the trace is joined up
-(open ends, undriven nets, uncertain items, equations not yet firm, open re-reads), beside the
-transistor count, which stopped measuring the work once the arrays were in.
+**`/handoffs6845`** (`.claude/skills/handoffs6845/`) applies the waiting handoffs, and its file is the
+instruction for it, step by step. Anyone with write access may run it (user, 2026-12-25), in a session that
+did not trace what it applies. One pass at a time: it holds the lock `handoffs` on main, as a refresh holds
+`rename`, and each refuses to start while the other is held. In short: it reads every handoff, checks the
+circuit against that of the last pass, applies the proposals to the master list, the ambiguity register, other
+blocks' notes, `notes/operation.md` and `floorplan.txt`, rebuilds `out/` if it has to, writes the journal and a line
+of `notes/progress.tsv` (open ends, undriven nets, uncertain items, equations not yet firm, open re-reads),
+removes the handoff files and pushes. Claims are not touched: they belong to whoever is working. Standing
+rules, the order of the Queue, tasks to be dropped and pull requests stay the owner's; the pass lists them.
 
 **Closing an ambiguity** (user, 2026-12-23). Nobody suspects a resolved entry of
 `notes/ambiguities.md` when a simulation check fails, so who decided it matters:
@@ -420,8 +416,8 @@ The brief:
 ## The master list
 
 `notes/work-packages.md` is the list of all tracing work: the queue, the status of every
-package, the Re-read list and the open joins. Only the coordinator edits it (and a `/refresh6845`
-run, which anyone with write access may make, its `rename` row). The aim is
+package, the Re-read list and the open joins. Only the coordinator edits it, which includes whoever runs
+`/handoffs6845` (and a `/refresh6845` run, its `rename` row). The aim is
 that its regions cover the whole die, because every transistor must be traced (`PLAN.md`,
 M7); an area of the die that no package covers is a gap in the list, and should be
 reported to the coordinator, not traced on the side.

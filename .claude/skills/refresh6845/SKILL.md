@@ -13,7 +13,7 @@ edits files across every block, `notes/operation.md` and `out/`, and writes the 
 /refresh6845"), the owner or a collaborator: for the length of the run you act as the
 coordinator for the files these steps name (trace labels and notes in every block, the
 glossary, the master list's `rename` row, `notes/operation.md`, `out/`, the journal, your cost
-report), with `HD_COORD=1` where a tool asks for it, and for nothing else. Handoffs, the rest of
+report), with `HD_COORD=1` where a tool asks for it, and for nothing else. Handoffs (`/handoffs6845`), the rest of
 the master list, `notes/ambiguities.md` beyond the waiting closures of step 1, `floorplan.txt` beyond a misplaced label, `PLAN.md`,
 `CLAUDE.md` and the shared tools stay the coordinator's. Only one refresh runs at a time: step 0
 takes the claim `rename` as a lock and step 5 releases it.
@@ -78,7 +78,7 @@ tracer). **Release it when you stop, however the run ends**, finished or stopped
 commit, so there is never a reason to keep it over a stop.
 
 Run `tools/claim.py handoffs`: unprocessed handoffs in `handoffs/` are a separate job
-(the coordinator's follow-up), but their notes are input to step 2. Find the last journal
+(`/handoffs6845`), but their notes are input to step 2. Find the last journal
 entry titled "Refresh" (`grep -n '^## .*Refresh' notes/journal.md | tail -1`): what was
 merged since then is what this run must take in. Read those journal entries, the master
 list's `rename` row, `notes/signals.md` (its rules first), `notes/operation.md`, and the

@@ -11,13 +11,13 @@
 # A commit that marks an ambiguity resolved carries "Closure-OK: AMB-NNN: who decided it"
 # (tools/closurecheck.py).
 # Work happens on a branch named for the claimed package (notes/workflow.md); committing
-# on main is the coordinator's (or a /refresh6845 run's), and needs HD_COORD=1.
+# on main is the coordinator's (or a /handoffs6845 or /refresh6845 run's), and needs HD_COORD=1.
 cd "$(dirname "$0")/.." || exit 1
 if [ $# -lt 2 ]; then echo "usage: tools/ship.sh \"message\" file [file ...]"; exit 2; fi
 branch=$(git symbolic-ref --short HEAD 2>/dev/null) || { echo "ship: not on a branch"; exit 2; }
 if [ "$branch" = main ] && [ -z "$HD_COORD" ]; then
   echo "ship: you are on main. Work on your package's branch (tools/newwork.sh PREFIX);"
-  echo "      only the coordinator, or a /refresh6845 run, commits on main (HD_COORD=1)."; exit 2
+  echo "      only the coordinator, or a /handoffs6845 or /refresh6845 run, commits on main (HD_COORD=1)."; exit 2
 fi
 msg="$1"; shift
 for f in "$@"; do
