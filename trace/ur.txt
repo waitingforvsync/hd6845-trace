@@ -190,9 +190,9 @@ C 3757,6410
 # is another net: its metal comes from tl3's pad (3973,6329) on the row y 6327 (r3_hi_zero), and
 # its poly leaves EAST along y 6402-6422 (seen to x 4256; not drawn).
 P 3560,6400:3760,6420
-P 3950,6393:3988,6428
-C 3968,6410
-M 3968,6330 y6426 w=20
+P 3957,6393:3996,6430                     # run 8: the pad as the metal shots have it (ring x 3958-3995, y 6392-6432; bright centre and the clean shot's hole at (3976,6413))
+C 3976,6412
+M 3976,6330 y6426 w=18                    # run 8: the metal is x 3967-3985 (wl_edges.py row 6370 3945 4000: lines x 3965 and 3988 in both chips); drawn at x 3958-3978 before
 N M 3780,9700 sl_l3
 
 # gate line of the m <-> mb pass gates ("gab"): the 4-bit counter's comes from the north and
@@ -233,7 +233,7 @@ M 3976,8578 y8633 3964,8651 y8807 3968,8817 y9037 3976,9049 y9053 w=16   # sl4, 
 M 3976,10955 y10975 w=16                  # sl0's foot, into the band
 N M 3964,9700 vss
 P 3950,6503:3988,6538
-C 3968,6520
+C 3974,6521                               # run 8: on its hole (run 3: bright centre x 3968-3976, the clean shot's hole x 3970-3982); drawn at 3968,6520 before
 P 3980,6510:4260,6530
 P 4068,10988:4108,11024
 C 4087,11005

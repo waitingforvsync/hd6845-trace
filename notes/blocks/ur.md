@@ -5,8 +5,8 @@ generator's cell `trace/wl.txt`'s). Views: `cache/scratch/ur/`. Tools: `tools/ur
 
 ## Status
 
-(Rewritten 2026-12-24, run 7. The sections below this and Not done are the record, oldest first; the newest are
-"Run 2" to "Run 7" at the end.)
+(Rewritten 2026-12-24, run 8. The sections below this and Not done are the record, oldest first; the newest are
+"Run 2" to "Run 8" at the end.)
 
 The nine rows are **nine copies of the counter bit cell of the mid-right array** (`trace/mra.txt`,
 `notes/blocks/mra.md`), placed by `@inst`, with their supply rails and through-lines drawn:
@@ -59,15 +59,20 @@ their pass-gate line (`rst_c`, `sl_gab` (old name) = `rst_b`).
   --file ur` lists with one of this file's or `larr`'s metal items (`rst_b`'s top pad, the VSS land in nine rows and
   the rail's foot contact, the VCC rail's foot and arm, L1's and L3's pads in sl4 and sl0, the clock generator's tab)
   are as drawn; the rest of the list is `mra`'s and `wl`'s cells, read in their masters. Nothing was redrawn.
+- **Re-read item R16 is done for this file** (run 8, 2026-12-24; "Run 8"): the five reset pull-downs with their
+  source boxes, the two carry-in loads, every channel of the nine cell copies and of the clock generator's copy are
+  read in the two chip-2 shots (`tools/ur_r16.py`, `tools/wl_open.py`, `tools/wl_edges.py`). Every connection is as
+  drawn. sl3's source box, paler in chip 2 than the others, is diffusion. Geometry: the pad (3968,6410) with its
+  metal and contact moved 8 px east onto the metal, the contact (3968,6520) onto its hole.
 - A ports file (`ports.d/ur.txt`), with the nine outputs since run 3.
 
 Extraction (`tools/t.sh ur netlist.py`): 0 errors. Not traced: Not done, below.
 
 ## Not done
 
-(What is left. Coordinates in metal-shot pixels. Rewritten 2026-12-24, run 7. **Nothing of the package's own tracing
-is left, and nothing of R11**: the items below are a neighbour's side, geometry remarks, a limit of the photos and one
-list of places not read.)
+(What is left. Coordinates in metal-shot pixels. Rewritten 2026-12-24, run 8. **Nothing of the package's own tracing
+is left, and nothing of R11 or R16**: the items below are a neighbour's side, geometry remarks and a limit of the
+photos.)
 
 1. **`larr`'s side of this block's south edge** (not this package's): rail H (x 4259-4301), on which the
    pull-downs' band ends in the west, and the VSS vertical x 4645-4695 south of y 11030 run into an undrawn gate
@@ -79,19 +84,19 @@ list of places not read.)
    at y ~10912; the VSS band's top edge east of x 3845 lies about 5 px lower than drawn; `lc2`'s `vss` box
    (`D 4588,8354:4756,8424`) is drawn inside the clean shot's green, and its outline in the metal shots is
    y ~8343-8430; in the sl rows the top arm's north edge lies about 5 px north of the cell's (y 9999 against 10004
-   in the master's coordinates: run 6, E).
+   in the master's coordinates: run 6, E); at sl0 the rail contact drawn (3261,10901) has its hole at about
+   (3260,10895), and the rail bulges west round it to x ~3242, which is not drawn (`mra`'s cell; run 7); the master
+   clock metal over the generator (y ~7000-7300) is x 2738-2757, about 6 px east of `M 2740 ... w=22` (run 8, E); the
+   plate of `_co`'s load ends up to 6 px further east at c4l3, c4l0 and sl0 than in `mra`'s master (run 8, C).
 3. What the photos do not give (run 6): whether a thin metal is whole inside the 12-16 px outline bars of a box as
    wide as itself (the thin line over `mgate`'s box, L3 over `_nx_n`'s box: nine and eight stretches); the thin
    line's box has no copy on the die without the line over it. Nothing suggests a break.
-4. Seen in run 7 and left, geometry only, `mra`'s cell: at sl0 the rail contact drawn (3261,10901) has its hole at about
-   (3260,10895), and the rail bulges west round it to x ~3242, which is not drawn.
-5. Not read (run 7): the four places of this file's own metals that `tools/rdp3_r11.py --file ur --on` flags and
-   `tools/padjoin.py` does not list: (3968,6410) with line 195 of `trace/ur.txt`, (4432,10138) with line 434, the slave
-   clock rail on the cell's contact (4210, 6704 ... 10609) with line 145, and (2739,7451) with line 268. Leads, not
-   findings: the tool flags 81 of 257 pairs in this cell.
-6. Not settled (review round 6; no connection): a bright patch in both metal shots at (3484-3497, 10853-10863), west of the
+4. Not settled (review round 6; no connection): a bright patch in both metal shots at (3484-3497, 10853-10863), west of the
    VCC arm's upper strip, over a drawn poly end and tie box, where no metal is drawn; no ring or pad. If metal, it is the
-   arm's (`vcc`). Also `C 3968,6520` lies about 6 px west of its hole (3974,6521).
+   arm's (`vcc`).
+5. What run 8's re-read (R16) does not cover: a channel's flanks where they lie under a metal or within 9 px of one
+   (the stripped shot has the metal's ghost there; the cuts read the edge lines only), as `mra`'s Not done 7; and the
+   necks, tails and side boxes of the pull-downs' sources under the gate line and track A (run 4).
 
 
 ## How it was found
@@ -926,6 +931,131 @@ pad's centre along the arm) prints `LOOK` for four places of this file's own met
 (3968,6410) with line 195, (4432,10138) with line 434, the slave clock rail on the cell's contact (4210, ...) in the
 nine rows (line 145) and (2739,7451) with line 268. The tool flags most pads of this dense cell (81 of 257 pairs), so
 these are places to look at, not findings.
+
+## Run 8 (2026-12-24): re-read item R16, the gates and diffusions in the open read in the chip-2 shots
+
+Re-read item R16 (trap 18: `tools/classmap.py` and `tools/railprof.py` are wrong in the open; decide there in the two
+chip-2 shots, where open poly is orange) for this file, and the four places run 7 left unread (its Not done 5). Five
+pieces, one batch. **Every connection is as drawn. Three shapes moved (geometry only: the pad (3968,6410), its metal
+and its contact 8 px east; the contact (3968,6520) onto its hole)**; `tools/t.sh ur sameconn.py 451590ee` and
+`.venv/bin/python tools/sameconn.py 451590ee`: both `connections identical`. These notes cite neither tool for any
+gate (runs 2 and 4 read this file's own gates from edge lines); what the item names is the cell copies and, from
+`lc3` run 4, the source boxes of piece A. Text tools throughout (`tools/wl_open.py`, `tools/wl_edges.py`,
+`tools/px.py`, `tools/textmap.py`, `tools/ur_r16.py`); six views in `cache/scratch/ur/` (`r8_sl0.png`,
+`r8_ciload.png`, `r8_gates_m.png`, `r8_gates_a.png`, `r8_chan.png`, `r8_pad6410.png`). Numbers are red/green/blue;
+"s" is `wl_open.py`'s measure, red minus green of chip 2's metal shot plus that of its stripped shot (diffusion 42
+or more, field 34 or less).
+
+### A. The five reset pull-downs and their source boxes (x 4185-4500, y 8656-10950): as drawn
+
+- **Calibration** (`.venv/bin/python tools/wl_open.py 4180 8640 4500 11030 --cal`): drawn diffusion 166/132/83 in
+  chip 2's metal shot and 155/135/85 in its stripped shot (s 47), drawn poly 165/120/57, nothing drawn 163/137/84 and
+  148/147/88 (s 28). The tool's groups there are strips 3-9 px wide along the margins of the gate line, the wide
+  metal and track A (its shoulder limit, and the ghost beside a thin metal, trap 40): none is a feature (`--map 4`
+  over sl0's unit; `px.py row 10300` and `10780` east of the gate line: plain 158/132/82 and 145/145/87, khaki
+  155/142/99 in the clean shot, so no diffusion east of the boxes of sl2-sl0).
+- **The gates** (`tools/t.sh ur wl_edges.py row 10608+dy 4236 4460 --layers metal,metal1,acid,acid1b`, dy 0, -476,
+  -954, -1432, -1908): in every row the poly's west end line x 4249-4252, 4-8 px of poly over field, the diffusion's
+  west edge line across the poly at x 4265-4267, the channel orange (sl0: 171/122/59 for x 4269-4335), the
+  diffusion's east edge line under the metal at x 4381-4383, and poly over field on to the pad (sl0: x 4398-4414,
+  148/112/52). W 118, as drawn. Across each gate (`wl_edges.py col 4280` and `col 4320`, y 10540+dy to 10700+dy):
+  field (161-170/133-138/80-85, stripped red equal to green), the strip's north edge line (y 10567 at x 4280, y 10578
+  at x 4320: the notch), the strip, the gate's two edge lines (y 10594 and 10622), and south of the gate the box with
+  no line for 80 px (166-171/132-140/85-87; stripped red over green by 15-37): the gate lies between the strip and
+  the box in all five rows. Views `r8_sl0.png` (2.6x, both chip-2 shots), `r8_gates_m.png`, `r8_gates_a.png` (the
+  five side by side).
+- **sl3's source box (`D 4265,9216:4452,9493`) is diffusion** (the item's lead from `lc3` run 4, whose
+  `wl_open.py` listed its strip x 4405-4414 as "D-on-field"). Its open part (x 4361-4416; three bit tracks lie over
+  the rest) is paler in chip 2 than the other boxes: `wl_edges.py col 4405 9100 9720 --layers metal,acid,acid1b`
+  gives 162/130/82 and 156/144/84 inside it (s 44), against 158/133/78 and 146/149/87 on the field north of it
+  (y 9100-9158, s 22) and 159/136/80 and 145/151/89 south of it (y 9498-9637, s 17); sl2's box on the same column
+  173/136/88 and 160/133/87 (s 64), sl0's 166/130/83 and 153/132/79 (s 57). The box's edge lines are at y 9218 and
+  y 9494 in all three shots, and the clean shot is bright green inside (124/149/96; 117/158/87 on `px.py row 9350`)
+  against khaki outside (151/146/96): an open diffusion (trap 21). The strip x 4407-4414 that the tool calls field
+  is the 8 px beside the gate line's margin, where the stripped shot's red falls to green's (`px.py row 9350 4356
+  4466 3`); "the edge line x 4421" is the gate line's own west edge, present in every row. Under the gate line the
+  clean shot is tan (197/179/130) to x ~4447 at y 9350 and at y 9560 (the tail), as drawn.
+- Not re-read here (under metal, not R16's): the necks, tails and side boxes under the gate line and track A
+  (run 4, review round 3).
+
+### B. The two carry-in loads (`ur_ciload`, x 2806-2905, y 8026-8546, and its copy 1,2472): as drawn
+
+Run 2 read them in both metal shots and chip 2's stripped shot. `wl_open.py 2800 8000 2930 8560` and `2800 10470
+2930 11030`: only shoulder strips. `wl_edges.py col 2851` (down the strip), `col 2877` (down the plate's leg into the
+tie box), `row 8140` (across the plate) and `row 8198` (across the tie box), and the same four moved by 1,2472, agree
+line for line: the strip between lines y 8053 and 8108, the plate orange (172/134/64) between lines y 8108 and 8168
+with the strip's edge lines x 2834 and 2866 under it, the strip plain to its foot line y 8248; the leg poly
+(157/108/59) to one line y 8187, the box's interior, its south line y 8207; across the box one band x 2858-2865, the
+interior x 2868-2881, the box's east line x 2886 and the column's poly x 2898-2904. The copy: y 10581, 10640, 10720;
+10660, 10679; x 2857-2866, 2887, 2895. View `r8_ciload.png` (4x, both chip-2 shots, the master).
+
+### C. The nine copies of the counter cell: every channel has its edge lines where the master has them
+
+`tools/ur_r16.py` (new) is `tools/mra_r16.py` run at this block's nine rows (dx -8807, dy -3339 ... 566): the 28
+channels of the master row, each cut along and across its gate with `tools/wl_edges.py` in the two chip-2 shots.
+`.venv/bin/python tools/ur_r16.py --rows all --brief` prints nine lines, all of the kinds `mra` run 14 lists for its
+own nineteen rows (`tools/mra_r16.py --rows all --brief`: twenty lines) and none at a boundary that both chip-2
+shots lack once the cut is read in full:
+
+- channel 4 (`_co`'s load), the plate's east end at c4l3, c4l0 and sl0: the line is at x 3073-3076 (master x
+  11880-11883) where `mra`'s rc5 has it at x 11874 and 11882; the plate is orange up to it (134-137/108-109/50-51).
+  Up to 6 px of the cell's size between copies; the same net either way.
+- channel 8, the patch west of the diagonal (master x 12040-12054, y 9993) "reads poly" at four rows here and at
+  eight of `mra`'s: a sliver 10 px wide between two dark lines (`px.py row 7609|10081|10559 3220 3262 3`: centre
+  165-169/142-149/80-83, stripped green over red), field, as `mra` run 14 read it.
+- channel 8's south edge at sl3, channel 24's north edge at sl4: the line is there in chip 1's metal shot (+1, -6);
+  chip 2 is dark along the cut there (`--cut col 12049 9943 10116`, `--cut col 12831 10005 10136 --layers
+  metal,metal1,acid`).
+- channel 18's north flank at sl1 (the strip y 10104-10116 in the gap between the L2 position and L3,
+  x 3756-3774): 177-180/143-148/82-92 in the metal shot as at sl0 and sl2 (168-176/137-142/79-88); the stripped
+  shot's red equals green there at sl1 only (157/158/92 against 159/147/76 and 160/138/86). The strip's two lines
+  are in both shots at every row.
+- channel 25's east flank at sl3 (a 7 px run, dim; `mra` has the same at hsw3).
+
+`.venv/bin/python tools/wl_open.py 2918 6400 4240 11030 --min 150`: 20 groups, none a feature: strips 3-8 px wide
+along a poly row's edge at master y 10344-10352, 10021-10024 and 9941-9945 in some rows (shoulders, as in `mra`),
+and "diffusion" 6-25 px wide beside a metal above c4l3 and in the channel between the counters (x 3318-3337 and
+3393-3417 at y 8487-8519, x 3488-3511 at y 8540-8560, x 3821-3834 at y 6400-6575, x 3996-4015 at y 8476-8522):
+view `r8_chan.png` (1.3x, three shots) shows the channel's ground between the two poly rows as one plain area in
+both chip-2 shots and khaki in the clean shot: field.
+
+### D. The clock generator's copy (`wl_ckgen` at dx -8828, dy -1171): as the master
+
+`.venv/bin/python tools/ur_r16.py --ckgen --rows rc,lc --brief` (the cell's 16 channels at the master and at this
+copy): no boundary without its line at either; one run at this copy "reads poly" where the VSS rail x 2608-2660 lies
+over it (the tool takes its metal mask from the master's place). `wl_open.py 2250 6700 2850 7740`: six groups, each
+with its like at the master's place (`wl_open.py ... --map 3` on (2500-2620, 6735-6850) and on (11328-11448,
+7906-8021): the same strips of one or two samples between two lines), and the band `D` y 7265-7298, x 2392-2437
+reads diffusion up to the margin of the metal x 2457.
+
+### E. The four places run 7 did not read (`tools/rdp3_r11.py --file ur --on`): three as drawn, one moved 8 px
+
+- **The pad (3968,6410) and its metal from `tl3`'s pad (3973,6329): one metal, drawn 8 px west of where it is.**
+  `wl_edges.py row 6370 3945 4000 --layers metal,metal1`: lines x 3965 and 3988 in both chips with bright metal
+  between (190/155/79, 199/131/66); `textmap.py 3940 6316 3998 6440 2`: the pad's bright centre x 3968-3982,
+  y 6406-6420 in both chips, the clean shot's hole there, and the clean shot protected (pink, cream over the poly row y 6358-6378) down the
+  whole stretch between the two pads. The dark stretches the tool counted (51 px) are that row's two edges under the
+  metal and the pads' rings, and its cut ran down x 3968, the metal's west edge. View
+  `r8_pad6410.png` (4.4x, three shots). Now `M 3976,6330 y6426 w=18`, `C 3976,6412`, `P 3957,6393:3996,6430`; it
+  still lies on `tl3`'s contact (3963-3983) and `busl`'s poly row (`P 3975,6412 x4564 ...`) still leaves the pad
+  east.
+- **The gate line through sl1's pad (4432,10138): as drawn.** `textmap.py 4410 10132 4456 10208 2` beside the same
+  at sl0 (y 10608) and sl2 (y 9654): in all three the pad's south ring, 6-8 px of bright metal x 4424-4438, a bar
+  across the line's west part where the source box's top edge lies under it (sl1 y 10172-10176, sl0 y 10648-10652,
+  sl2 y 9694-9698), then the line with only its west third bright (x 4424-4430) on the box's east edge; the clean
+  shot protected all the way. sl1's stretch is 27-29 px by the tool's count against 25 at the others.
+- **The slave clock rail on the cell's contact (4210, nine rows): as drawn.** The rail is x 4207-4228 between lines
+  x 4204-4206 and 4230-4231 at y 6600, 8500, 9400, 10800, 10970 (`wl_edges.py row`), and at a contact's row (y 6704,
+  10609) bright from x 4193 to 4218 with the pad's east ring at x 4223 inside the rail: the pad is the rail's own
+  widening west, and the tool's "arm east" is the rail's east half past that ring.
+- **The master clock metal past the generator's contact (2739,7451): as drawn, and as the master.** `textmap.py 2700
+  7380 2780 7500 3` beside the master's `11528 8551 11608 8671 3`: the same picture at both (bright body x
+  2739-2754, a dark bar y 7422-7428, a bright band y 7431-7434, a dim one to the pad, the pad's centre and the clean
+  shot's hole at about (2742,7448); at the master y 8593-8599, 8602-8605, the hole at (11569,8623)). Geometry, not
+  changed: the metal is x 2732-2749 at y 6700, x 2738-2757 at y 7000 and 7300, x 2731-2751 at y 7600 and 7700
+  (`wl_edges.py row`), so over the generator it lies about 6 px east of `M 2740 ... w=22`.
+- The contact (3968,6520) is moved onto its hole, (3974,6521) (run 3's and run 7's measurements; review round 6).
+
 
 ## Ports
 
