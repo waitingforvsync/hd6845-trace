@@ -1,28 +1,28 @@
 {
  "who": "Matt Godbolt",
- "generated": "2026-12-25T01:30:33+00:00",
+ "generated": "2026-12-25T02:00:04+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6",
   "claude-sonnet-5-6"
  ],
- "responses": 20400,
+ "responses": 20514,
  "first": "2026-11-17T14:25:20.582000+00:00",
- "last": "2026-12-25T01:30:23.770000+00:00",
- "total_cost": 3173.37,
- "review_cost": 1248.81,
+ "last": "2026-12-25T01:59:57.365000+00:00",
+ "total_cost": 3190.81,
+ "review_cost": 1253.99,
  "tokens": {
-  "input": 41846,
-  "output": 25504141,
-  "cache_write_5m": 74600234,
-  "cache_write_1h": 36073681,
-  "cache_read": 4691360694
+  "input": 42076,
+  "output": 25604010,
+  "cache_write_5m": 75452413,
+  "cache_write_1h": 36077255,
+  "cache_read": 4715696138
  },
  "by_model": {
   "claude-fable-5-2": {
-   "cost": 3049.31,
-   "responses": 18735
+   "cost": 3066.76,
+   "responses": 18849
   },
   "claude-opus-5-5": {
    "cost": 53.88,
@@ -47,11 +47,11 @@
  },
  "by_package": {
   "(coordination)": {
-   "cost": 778.14,
+   "cost": 780.56,
    "review_cost": 117.91,
-   "responses": 5743,
+   "responses": 5760,
    "models": {
-    "claude-fable-5-2": 4078,
+    "claude-fable-5-2": 4095,
     "claude-opus-5-5": 528,
     "<synthetic>": 5,
     "claude-sonnet-5-6": 410,
@@ -203,6 +203,14 @@
     "claude-fable-5-2": 289
    }
   },
+  "ur": {
+   "cost": 26.79,
+   "review_cost": 9.7,
+   "responses": 162,
+   "models": {
+    "claude-fable-5-2": 162
+   }
+  },
   "bd1": {
    "cost": 25.75,
    "review_cost": 9.28,
@@ -273,14 +281,6 @@
    "responses": 101,
    "models": {
     "claude-fable-5-2": 101
-   }
-  },
-  "ur": {
-   "cost": 11.77,
-   "review_cost": 4.51,
-   "responses": 65,
-   "models": {
-    "claude-fable-5-2": 65
    }
   },
   "rdp2": {
@@ -457,7 +457,7 @@
   "2026-12-22": 58.68,
   "2026-12-23": 36.56,
   "2026-12-24": 187.03,
-  "2026-12-25": 54.11
+  "2026-12-25": 71.55
  },
  "kept": {
   "cost": 1125.44,
