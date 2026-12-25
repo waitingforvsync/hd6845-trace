@@ -121,6 +121,53 @@ at the south edge (`bd1`; `rst_rc` = NOT `rst_a_n` at (13832,15194)); the counte
 `rc_eq_r6`, `rc_eq_r4`, `h_eq_r2`, `r4_b0_q` and `r7_b0_q` come in from the east; `h_eq_r0half` comes in on T5
 from the datapath's L0.
 
+## Review
+
+The package's first independent review (run 2, 2026-12-24 18:18 -0600): one full review in two halves, two fresh agents at
+commit 3b6fad1e, each told that the geometry was drawn from 1.6-1.7x views and never reviewed.
+
+**Round 1, north half (y 7130-10450).** Told to suspect: the polys hidden under T0 and T2 and beside T5; the four
+nested staircases of lines A, B, F and row r4 (a swapped or bridged track); each contact of a thin metal; the
+places where two metals lie end to end on one track, and the step from x 13327 onto T4; breaks or arms on the
+long tracks; the east ends at 41 px pitch; anything undrawn. Checked: each staircase line corner by corner at
+3.1x in both stripped shots, with `tools/px.py col 13196` for the field between A's end, B's row and F's start
+(order A, B, F, r4 in the west; A, B, T6's row, F, r4 in the east); r1's and r2's hidden polys by `tools/px.py col`
+every 6 px and their ends at 4x in three shots, `tools/eof_tee.py` on them and on the verticals of `wr_r6` and
+`rc_eq_r4` (no branch); all eleven contacts (ring and pad in both metal shots, hole in the clean shot;
+`tools/bd1_audit.py` and views); the four gaps and the step (bare ground; the x 13327 metal ends at the step);
+`tools/tl5_tracks.py v` on all eight tracks (every dark bar a poly crossing or a one-chip blemish) and
+`tools/busl_mdrawn.py` on five gap columns and eleven rows (no undrawn metal, no arm); every end against the
+neighbour's wire. 19 images, `cache/scratch/mrach/review-1/`. Not checked by view: `rst_rc`'s band west of x 13040
+(text tools only), `rc4`'s lower diagonal and west end (1.15x only), the two hidden runs between their ends
+(profiles). Findings, both geometry only, both confirmed (`tools/px.py row 8560` and `9000 13268 13346 3
+acid,acid1b`; overlay `ov_fix.png` at 4.5x) and fixed:
+1. `rc_eq_r4`'s vertical poly in the open strip was drawn at x 13326-13341; its body is x 13320-13337. Moved 5 px
+   west (`x13334` to `x13329`). Same ends, touches nothing else.
+2. `wr_r6`'s vertical beside T5 was drawn at x 13281-13299; its body is x 13277-13294. Moved 4 px west (`13290,8690`
+   to `13286,8690`). Same ends.
+
+**Round 2, south half (y 10450-14700).** Told to suspect: the staircase y 12586-12845 (a step one track off, two
+metals bridged at an arm); the contact (13130,12570) and the hidden poly to rdp3's pad (13346,12829); the row
+crossings under seven tracks; the north legs of r11-r13 and r14's diagonal; T5 and T6 against rdp3's pieces of
+the same tracks; anything undrawn. Checked: the staircase at 3.4x in both metal shots and the clean shot (eight
+metals in at y 12550, eight out at y 12900; arms at y about 12617, 12661, 12707, 12750, 12789), `tools/busl_both.py
+v` at every gap centre and 15 px either side of every track (metal only at those five arms); T1's end against
+`wr_r5`'s arm (`tools/px.py col 13131`: open poly at y 12590-12602) and L0's corner against the pad (bare ground
+y 12798-12812 in both chips); both contacts (ring and bright centre in both metal shots, a hole in all three
+stripped shots; the control (13131,12620) under the arm's corner is solid poly in all three); the hidden poly
+(one unbroken wire x 13130-13142, y 12560-12835, then east along y 12826-12835; no other poly under any track on
+a column scan of the clean shot every 4 px); `tools/tl5_tracks.py v` along all seven tracks; the crossings of
+r7-r11 in four shots at 3.3x and r12-r14 in two (no pad, ring or hole); the legs, the diagonal and the east ends
+of r13 and r14 onto `hcj`'s polys; `tools/busl_mdrawn.py` on 14 cuts. Not checked: r11's leg in the clean shot
+(dark there; read in chip 2's two shots); the east ends of r7-r12 at x 13400 only at 1.25x with every trace
+outlined. No findings.
+
+The two fixes change no connection:
+`tools/t.sh mrach sameconn.py 3b6fad1e`: `connections identical`;
+`.venv/bin/python tools/sameconn.py 3b6fad1e`: `connections identical`.
+
+Round 2 (at 3b6fad1e): no findings that change a connection.
+
 ## Superseded: the Not done list of 2026-11-15
 
 Kept for the record; none of it is open (Status). East of x 13425 at y 7541 and 7585 (`rdp1` drew them), y 9406
