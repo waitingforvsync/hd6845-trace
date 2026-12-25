@@ -30,9 +30,9 @@ for (14666,6605), (15050,6732) for (15056,6735)); each still lies on its pad.
 |---|---|---|
 | x 4720 to 4925 / 4968 | poly | pad with contact |
 | to x 5615 / 5658 | metal, over the vertical poly bus x 5000-5450 (no contact) | pad with contact |
-| to x 6152 / 6196 | poly | pad with contact |
-| to x 7438-7446 / 7482 | metal; `ras` taps each line at x 7120-7337 | pad with contact (`sl3`, `sl1`, `sl0` on the western position, `sl2`, `sl4` on the eastern) |
-| to x 11032 / 11076 | poly, through the central datapath's channel 2 (no contact) | pad with contact |
+| to x 6144 / 6188 | poly | pad with contact |
+| to x 7446 / 7489 | metal; `ras` taps each line at x 7120-7337 | pad with contact (`sl3`, `sl1`, `sl0` on the western position, `sl2`, `sl4` on the eastern) |
+| to x 11023 / 11067 | poly, through the central datapath's channel 2 (no contact) | pad with contact |
 | east to x 11178-11352, south, (east) | metal, nested corners | pad with contact at x 11305 / 11345 |
 | east to the R5 comparator | poly | contact under a counter track |
 
@@ -122,8 +122,8 @@ on any; `tools/slbus_legs.py 5680 6130 ... --frac 0.55 --min 5`: no gap bridged
 `p7450.png` (3.6x, three shots): **`sl3`'s pad is on the western position**, ring x 7435-7456 with
 the hole at x 7445 (`tools/t.sh slbus wl_edges.py row 6498 7415 7480 --layers metal,metal1,acid1b`),
 where run 1 drew it at x 7482; its metal ends there and the poly row begins there. Geometry only:
-run 1's metal ran 36 px on over the row it joins. The others as drawn: (7480,6541), (7438,6586),
-(7480,6626), (7438,6673). `tools/wrs_route.py`: no dark stretch in both chips on any of the five
+run 1's metal ran 36 px on over the row it joins. The others on their positions (centres measured and moved after the review: (7489,6541),
+(7446,6586), (7489,6626), (7448,6673)). `tools/wrs_route.py`: no dark stretch in both chips on any of the five
 (but the pads and, on `sl4`, 21 px at x 7342-7362: `ras`' tap pad (7337,6626)); no flank metal;
 green on the centre lines at the end pads, at `ras`' five taps (x 7116-7128, 7167-7172, 7265-7271,
 7330-7345) and 4 px at (6850,6673). `w2_all.png` (0.85x, metal and clean shot, every trace
@@ -188,6 +188,45 @@ west of the knot to y 6650, 6693, 6737, 6780, 6824 and east of it to y 6607, 665
 ## Ambiguities
 
 None.
+
+## Review
+
+**Round 1** (full review of the batch: pieces A-F of run 2; 2026-12-24; one fresh Fable agent; images
+`cache/scratch/slbus/review-1/`, 38 used). Told to suspect: in piece C a row stepping one track under
+a rail or a datapath metal's contact on a row (the tracer's text maps at 12 px, its own colour test
+and a 1.05x view); in the knot the legs' assignment to their rows, `sl1`'s leg under the supply metal
+and a touch at a bend after the legs were moved; `sl3`'s moved pad (7446,6498) and anything left at
+x 7482; the rows under the wide metals of pieces A and F, a missed tap, a row running on beyond its
+east pad; a swap or a T in the nested corners; a contact on the poly bus x 5000-5450. Checked: the
+knot at 4x in both stripped shots and the metal shot (six rows in, six out; legs at x 11747, 11789,
+11834, 11876, 11918 on the claimed rows; field measured with `tools/px.py` in all five tight gaps);
+channel 2 on six 2x strips in the clean and the metal shot and by 1 px scans of every gap and row in
+the clean shot, controlled on the knot (no leg, no pad, no row broken; the flagged spots text-mapped:
+gaps between metals at x 8310 and 10996, residue elsewhere); `sl3`'s metal ending on the pad at x
+7446 with open poly east of it and nothing at x 7482 (`tools/follow.py` overruns to 7494 there, trap
+30); one contact on each long metal, `ras`' tap; the rows under the wide metals of piece A at 4x in
+the clean shot; the spot (5028-5035, 6673) as residue on chip 1 beside a column, absent from the
+other three shots; the corners at 3.3x in the metal and clean shot and with `tools/follow.py --gap
+16`, with field between the stacked pads and the rows passing between them; piece F's rows at 2.4x
+and each end pad at 4x in three shots (poly from the west, metal east then north, field beyond); the
+full extraction (each `slK` an inverter output in `ur`, gates of R5 comparator bit K, `ras`' pass
+devices); `tools/busl_mdrawn.py` on four cuts (no undrawn metal). Not checked: channel 2 and the
+supply-metal stretch of piece F at 4x throughout (2-2.4x and pixel scans; chip 2's stripped shot is
+fringed under the rails, so "no step" there rests on the clean shot and the metal shots); the order
+of the names at `urch`'s ports, and `rdp1`'s and `ras`' geometry beyond the pads; a sweep for poly
+crossing the bundle that no package draws.
+One finding, geometry only, confirmed and fixed:
+1. Drawn pads 5-9 px off their rings (all still overlapping; nothing joined or cut). Measured here
+   with `tools/t.sh slbus wl_edges.py row Y X0 X1 --layers metal,metal1` (the ring's two lines) and
+   moved, pad box, contact, the metal's end and the row's end together: the west pads of the long
+   metals to x 6144, 6188, 6145, 6189, 6145 (from 6152, 6196, 6154, 6196, 6156); their east pads to
+   x 7489 (`sl2`), 7446 (`sl1`), 7489 (`sl4`), 7448 (`sl0`) (from 7480, 7438, 7480, 7438); the pads
+   west of the corners to x 11023, 11067, 11024, 11067, 11023 (from 11032, 11076, 11032, 11074,
+   11032). Overlay `ov_pads.png`.
+`tools/t.sh slbus sameconn.py a3da23f1`: `connections identical`; `.venv/bin/python tools/sameconn.py
+a3da23f1`: `connections identical`.
+
+Round 1 (at a3da23f1): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoff of `busl` run 19, 2026-11-24)
 
