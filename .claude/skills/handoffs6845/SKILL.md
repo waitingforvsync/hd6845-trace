@@ -135,7 +135,9 @@ git diff --stat $(git log -1 --format=%h -- out/netlist.json) -- trace floorplan
 ```
 
 If that prints nothing, leave `out/` alone: another computer writes the same circuit in another order, and
-committing that is noise. If you did rebuild, look at `out/floorplan.jpg` round the changed blocks.
+committing that is noise. If it names neither `floorplan.txt` nor a file of `floorplan.d/`, build with
+`--no-floorplan`: another computer may draw the same picture in another font. If the floor plan did change, look
+at `out/floorplan.jpg` round the changed blocks before you commit it.
 
 **Journal**: append an entry `## YYYY-MM-DD HH:MM UTC  Handoffs applied: ...` (the time from
 `date -u '+%Y-%m-%d %H:%M'`) with who ran the pass, which handoffs, what they found, what changed in the lists,

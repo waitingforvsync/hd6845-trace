@@ -331,6 +331,12 @@ Traps, all of them real:
    every row; in one instance of it (`r7_b0`) a bridge joins the track to the output strap, and the track's piece over the next
    comparator was in no file. A bus line "with gates and no driver" was that register bit (`rdp2` run 2, 2026-12-19; `rdp1`'s review
    had not seen it). Compare the same rectangle in each row (`tools/textmap.py`). R80.
+   **And a dark stretch at a pad that every column shows is not thereby the pad's ring.** A metal can end 10-16 px short of a
+   pad in every copy, and comparing the copies then shows nothing odd. `cdp3`'s line f was drawn through its pad in four columns
+   where a stub ends short of it (R6, 2026-12-24, review round 8); `tools/rdp2_r6.py dark` had printed the 15-31 px there as the
+   ring. What shows the gap: the clean shot down the line's centre across the ring's outer side (green or khaki for 6 px or more,
+   where a metal that runs onto the pad stays protected pink), and both metal shots there at 1-2 px (bare ground 140-165 in chip 2
+   against 200 and more on metal). Control: a metal that certainly arrives at a pad of the same kind. R101.
 12. **A line that ends in a widened foot ends *on* something.** Look at 6x for the contact
    or the turn before leaving it as a free end.
 
