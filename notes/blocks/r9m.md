@@ -308,3 +308,38 @@ y 3900-3990 where the metal is x 6678-6752 in both metal shots (`c14.png`).
 | `sl_eq_r5_n` | P | 5167-5183, 2550 | ? | the corner where `eof`'s link C goes on west |
 | `c4l3` | P | 10845, 4668-4684 | ? | west end on `cdp1`'s row y 4676 |
 | `c4l3` | P | 12774-12790, 5550 | ? | south end on `amr`'s poly |
+
+## Review
+
+**Round 1: full review of run 2** (2026-12-24, one fresh Fable reviewer; a batch of two re-read pieces: the R19 scan
+of x 4100-8340, y 2550-4540 and `ports.d/r9m.txt`). Told to suspect: a field pocket that is a diffusion with an
+outline of its own (the eleven groups in x 4100-4660, y 3960-4540; clusters 6, 18, 20, 23, 25); cluster 14 under
+`tc1`'s rail as a contact; a green strip between poly rows that the rows lie on (clusters 3, 4, 7, 8, 33-35); the
+slivers not looked at one by one; and anything the two tools do not reach.
+
+What it checked (images in `cache/scratch/r9m/review-1/`):
+- The pockets in x 4100-4660, y 3960-4540 (1.1x in chip 2's two shots, `tools/wl_edges.py` cuts through (4228,4300),
+  4398, (4156,4032)): plain ground bounded by the metals and poly rows, no outline of their own; chip 2's stripped
+  shot red over green by 8-11 against 38 on the drawn diffusion at (4815,4250).
+- Cluster 15 and the columns x 4645-4657, x 6340-6354, x 4385-4391: the stripped shot's red flank east of a thin
+  metal (trap 40); both metal shots flat ground with no second edge line.
+- Cluster 6 (3x, four shots): the rectangle is in chip 1's clean shot only, about 10 px outside the metals; chip 2's
+  stripped shot has a smooth tint drift there (red over green 4 at y 2690 to 30 at y 2810 on x 6230) with no line.
+- Cluster 14 (4x; `tools/px.py` rows 3965 and 4010, column 6721): the clean shot grades from pink to green across
+  the rail with no edge line on either side; no ring in either metal shot. Not a contact, not a diffusion.
+- Clusters 18, 20, 23, 25 (4x): field, red over green 3-8 against 25 on the drawn band at (6600,4163). Clusters 3,
+  33, 35, 37 (3x, three shots): 14 px gaps between poly rows; no diffusion edge crosses the rows. Four slivers beside
+  poly: 6-10 px of ground between a metal's edge and a row's edge.
+- Reach, by a scan of its own (chip 2's metal shot, red over green by 34 or more with blue 72 or more): 99 % of what
+  it marks lies on drawn diffusion, no group of 60 px2 or more off it; a poly-colour scan found no undrawn group; the
+  emptiest cells of `tools/undrawn.py` are wiring only.
+- Ports: seven of the eight ends seen on the named neighbour's feature at 3.5x in the metal shot and the clean shot;
+  `tools/openports.py`: 8 joined, 0 open.
+
+Findings: none.
+
+Not checked by the reviewer: the stub end (4142,3376) itself (out of its frame; AMB-013 is the stub's join and is not
+this run's); the port (10845,4676) beyond its continuity (a cut on a continuous row); diffusion under metal (outside
+R19); strips under about 9 px; the 167 slivers beside a metal one by one (covered by its own scan only).
+
+Round 1 (at 1fc31733): no findings.
