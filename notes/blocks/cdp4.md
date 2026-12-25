@@ -854,7 +854,7 @@ controls are the stubs of s0 and s1, below. Views in `cache/scratch/cdp4/r6/` (n
 - Bit lines (`cdp3_bl_c#`, x 8466 + dx) from y 11048 to the latch's contact (y 11809): `rdp2_r6.py dark 11040 11850 9
   7687 8076 8466 8857 9248 9638 10028 10419 --min 12`: bars of 13-21 px, all eight alike (the longest, y 11282-11302:
   `eof_edgepair.py 8455 8477 11278 11306`: the east line on 28-29 of 29 rows in both chips, in the clean shot on one). North of
-  the contact both lines run to y 11788 and the ring is 5-10 rows (`tools/cdp4_ep.sh`, a loop over
+  the contact both lines run to y 11788 and the ring is 5-10 rows (`tools/cdp4_ep.py`, a loop over
   `eof_edgepair.py 8455 8477 11766 11800`, per slice). The 36 px south of the contact (to y 11845) is a tab: 8-12 rows
   with neither line between the ring and it, the same in every slice; it ends on open ground and joins nothing.
 - Bus taps (`mac#`'s metal, x 8556 + dx, y 11062-11795 and on to its pad in channel 1): two contacts on the way,
