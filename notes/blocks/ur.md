@@ -1331,6 +1331,44 @@ Not checked by the reviewer: views of rows 7201-10629 of piece B (text only); `t
 
 Round 6 (at fe21aa4b): no findings.
 
+### Round 7 (2026-12-24 19:59 -0600): full review of run 8's batch (pieces A-E, re-read item R16; three shapes moved)
+
+One fresh reviewer agent (Claude Fable 5.2), given the branch tip `edf5716f`, the five pieces' claims and
+`git diff 451590ee -- trace/ur.txt`; 33 images in `cache/scratch/ur/review-7/`. Told to suspect: sl3's source box read as
+diffusion from a weak colour difference; each gate's south flank and its 16-19 px north strip; the diffusion's east edge
+under metal; the moved pad, contact and metal of piece E.1 and whether the metal is unbroken over the poly row
+y 6358-6378; E.2-E.4 read from text maps only (trap 16); pieces C and D resting on a tool's cuts; piece B's tie box.
+
+What it checked and found as drawn:
+
+- **A**: all five gates by `wl_edges.py row` and columns at x 4280, 4330, 4372, 4398 (poly's west end x 4249-4252,
+  the diffusion's edges x 4265 and 4382-4384, no line for 75 px south of the gate); in the clean shot the gate is
+  channel-bright at x 4372 (236/169/121) and dull at x 4398 (174/131/103) with 20-25 px of field between gate and box
+  top there; the north strip tan under the tracks (188/161/135 against field 141/149/107) with no line across it from
+  x 4267 to 4380; 8-10 px of field between the gate row's west end and the cell's `lc_ck_s` pad at sl0, sl3 and sl4
+  (1 px profiles); sl3's box tan under its two tracks where the same tracks lie on pink south of y 9495, green in the
+  open against khaki (`a_sl3_box.png`); `wl_open.py`'s 30 px "field" strip in sl0's box (x 4305-4334) is not one
+  (`px.py row 10780`: uniform across the box); field east of the boxes of sl2-sl0 at y 9900, 10300, 10780.
+- **B**: master and copy line for line (`b_master.png`, `b_copy.png`, 1 px profiles); at the tie box the heavy line is
+  the strip's own edge (x 2864-2865) and the interior starts 4 px east of it: no room for field and a second outline.
+- **C**: mosaics of the master and the nine rows in both chip-2 shots for channels 20/21, 11/12/14/15 and 6/8; the
+  listed exceptions at channels 24 (sl4) and 8 (sl3) have their lines in chip 1's metal shot and the clean shot.
+- **D**: master and copy side by side in both chip-2 shots and the overlay (`d_metal.png`, `d_acid.png`, `d_copy_t.png`).
+- **E**: 1. one metal x 3967-3985, bright across the poly row in both chips, a 10 px ring at each pad, the clean shot
+  protected throughout, the hole at (3976,6412) in the clean shot and chip 2's stripped shot, field west of the pad;
+  `C 3974,6521` on its hole. 2. the gate line south of sl1's pad continuous. 3. the rail enters and leaves each pad in
+  line (`e3_c4l3.png`, `e3_sl2.png`). 4. an in-line pad, the same picture as the master's.
+
+Findings: none. The run's three geometry changes were in the commit reviewed; before it, `tools/t.sh ur sameconn.py
+451590ee` and `.venv/bin/python tools/sameconn.py 451590ee` both ended `connections identical` (the reviewer ran the
+second again: the same).
+
+Not checked by the reviewer: channels of pieces C and D under metal beyond the tool's output; piece C above about 1.4x
+a row; piece D channel by channel by eye (1.15x only); E.3 at rows other than c4l3 and sl2; the necks, tails and side
+boxes under the gate line and track A; the overlap inside the tie boxes.
+
+Round 7 (at edf5716f): no findings.
+
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
 - Ports `vss` (4280,11040) and (4670,11030): met by `larr`'s rail H and VSS vertical x 4647-4693 (its run 3, 2026-12-17).
