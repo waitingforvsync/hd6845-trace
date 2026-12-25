@@ -7298,3 +7298,15 @@ equations firm, 47 INPUT?, 147 DEPENDS; 557 uncertain items; 0 names outside the
 
 `out/`: the netlist, the report and the SVG are rebuilt. The floor plan is left as it was: its sources have not changed, and this computer lacks the
 font it was drawn with, which makes the labels much smaller.
+
+## 2026-12-25 00:24 UTC  Trap 11: a dark stretch at a pad; the floor plan's labels on a Mac
+
+Both decided by the user after the handoff pass above.
+
+- `notes/tracing-guide.md`, trap 11, takes the line that `cdp3`'s handoff proposed: a dark stretch at a pad that every column shows is not thereby the
+  pad's ring, with the test that tells them apart (R101).
+- `tools/build.py` draws the floor plan's labels in Verdana where DejaVu Sans is missing (a Mac), which gives nearly the same picture; DejaVu is still
+  tried first, so nothing changes on Linux. With neither font it warns not to commit the picture. `/handoffs6845` builds with
+  `--no-floorplan` unless the floor plan's own files changed, since two computers' pictures still differ in small things.
+
+`out/` is not changed by this.

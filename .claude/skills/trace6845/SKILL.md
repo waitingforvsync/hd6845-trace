@@ -84,7 +84,9 @@ end to end. They have grown past what one session can hold (2026-11-30: 370 kB, 
 cost more than tracing a small piece. `tools/brief.py` gives you the part that decides what to
 do. Of `notes/operation.md` read the section "How to read this page"; search the rest
 (`grep -n NAME notes/operation.md`) for the signals your pieces touch, when you need what is
-known about them.
+known about them. That page can be behind main: tracers' findings reach it with the next handoff pass.
+Where it calls something open, or disagrees with the glossary or a block's notes, look in those and in
+the extraction (`tools/unsure.py --equations NAME`) before you spend time on it.
 
 ## 2. Choose the package
 

@@ -329,6 +329,24 @@ def layout_labels(blocks, scale, d, font, size_max=22, size_min=9):
     return placed, numbered
 
 
+# The labels' fonts (bold, regular): DejaVu Sans, or on a Mac Verdana, which has nearly its proportions.
+LABEL_FONTS = (('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'),
+               ('/System/Library/Fonts/Supplemental/Verdana Bold.ttf', '/System/Library/Fonts/Supplemental/Verdana.ttf'))
+
+
+def label_fonts():
+    """(size -> bold font, size -> regular font), the first pair of LABEL_FONTS that this computer has."""
+    for bold, regular in LABEL_FONTS:
+        try:
+            ImageFont.truetype(bold, 10), ImageFont.truetype(regular, 10)
+        except OSError:
+            continue
+        return (lambda s: ImageFont.truetype(bold, s)), (lambda s: ImageFont.truetype(regular, s))
+    print('floor plan: none of the label fonts is on this computer, so the labels come out small: do not commit\n'
+          '            out/floorplan.jpg and out/floorplan_legend.txt (LABEL_FONTS in tools/build.py)', file=sys.stderr)
+    return (lambda s: ImageFont.load_default(),) * 2
+
+
 def build_floorplan(blocks, scale=1 / 6):
     a = np.load(os.path.join(ROOT, 'cache', 'metal.npy'), mmap_mode='r')
     step = round(1 / scale)
@@ -344,14 +362,7 @@ def build_floorplan(blocks, scale=1 / 6):
     base = Image.fromarray((small * 0.7).astype(np.uint8)).convert('RGBA')
     lay = Image.new('RGBA', base.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    try:
-        _fb = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-        _fr = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-        ImageFont.truetype(_fb, 10)
-        font = lambda s: ImageFont.truetype(_fb, s)
-        fontr = lambda s: ImageFont.truetype(_fr, s)
-    except OSError:
-        font = fontr = lambda s: ImageFont.load_default()
+    font, fontr = label_fonts()
     # big blocks first, so that the small ones are drawn on top of them
     for b in sorted(blocks, key=lambda b: -(b['x1'] - b['x0']) * (b['y1'] - b['y0'])):
         col = KIND_COL[b['kind']]
