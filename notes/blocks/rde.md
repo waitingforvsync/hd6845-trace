@@ -172,12 +172,16 @@ width in both metal shots and by the clean shot's protected colours (`tools/rde_
   5848`: none; the line's own pad (8078,5020) gives a hole 13 px wide, red minus green -37), no widening, no ring.
   A contact there would join `db_b6` to `rax_o2`, `rax_o3` and `rax_o4`.
 - **x 8118, y 6225-6245 (21 px dark in both; the centre-line test fails y 6222-6255)**: the line passes over the west
-  side of `tc2`'s box `B 8116,6220:8148,6251`. The metal's two edge lines are found on the box's rows in both metal
-  shots (`tools/eof_edgepair.py 8108 8127 6214 6258`: both lines on 36 of 45 rows in chip 2, 41 of 45 in chip 1, never
-  neither; on the clean shot, where there is no metal, both on 9 of 45, and pairs moved by 2-8 px do worse: 0-17 and
-  0-21 rows), as on a plain stretch (y 6275-6345: 63 and 64 of 71). No green between the lines there. Chip 2's west
-  line stands 3 px further out on these rows (spacing 25 against 22); chip 1's does not (23): not read as a pad, there
-  being no hole and no ring.
+  side of `tc2`'s box `B 8116,6220:8148,6251`. `tools/eof_edgepair.py 8108 8127 6214 6258` finds both edge lines on 36
+  of 45 rows in chip 2 and 41 of 45 in chip 1 (never neither; a plain stretch, y 6275-6345, gives 63 and 64 of 71), but
+  the same test on the clean shot, where there is no metal, finds the west line on 19 rows and the east on 20 (both on
+  9): the box's own lines (trap 27(b)). Corrected by review round 1: **the metal's own lines stand on y 6219-6224 and
+  6250-6258 in both chips (x 8105 and 8130) and the west one on y 6225-6235; on y 6236-6249 no line is certainly the
+  metal's**, and the clean shot's tan does not show protection there (the same tan lies at (8139-8142, 6282), away from
+  the metal). The line is drawn through as plain metal on these grounds: the same x and width directly above and below,
+  the stretch darker in chip 2 (about 110/100/50) than bare ground or open poly would be, no green between the lines
+  (the clean shot's centre is red over green by 36-48), no ring and no pad. Chip 2's west line stands 3 px further out
+  on the box's rows (spacing 25 against 22); chip 1's does not (23).
 - **x 8118, y 6105-6134**: `tc2`'s tie box `B 8104,6113:8128,6134`, as wide as the metal. One bar of 9 px dark in both
   (y 6105-6113), then the body at x 8110-8120. No hole: the clean shot's centre is red over green by 24-47 on the box's
   rows (`tools/textmap.py 8094 6086 8145 6152 3 --acid`), against the green hole of the pads (8728,6088) and
@@ -185,9 +189,15 @@ width in both metal shots and by the clean shot's protected colours (`tools/rde_
   with or without a metal. The metal keeps its width.
 - **x 8118, y 7072-7107**: `cdp2`'s `?B 8098,7076:8136,7092`. Bars of 8 and 12 px with a bright stretch between
   (y 7083-7092, red C-E, 12 px across) in both chips: the picture of trap 27's second paragraph, which names this
-  box. Green in the clean shot lies off the centre line on both sides (x 8105-8113 at y 7077-7082, x 8116-8129 at
-  y 7087-7100, the second running 4 px beyond the east edge line), not as one hole in the middle; chip 2's stripped
-  shot is solid poly through the centre. No contact, as `cdp2`'s review round 1 found.
+  box. The clean shot has a green patch of a hole's size here, between the edge lines but for 4 px (x 8116-8129,
+  y 7087-7100, 88 px, widest row 11, the size of the pad (8728,6088)'s hole; `tools/eof_greenw.py 8111 8125 5848 7400`),
+  and chip 2's stripped shot is neutral to green at y 7092-7096. It is not a contact (review round 1, with its view
+  `review-1/p2m_all.png`): the metal is as wide as the plain line (x 8112-8126 at y 7088 and at y 7160); chip 1's
+  fringed stripped shot is red over green there, where a pad's hole is green; the upper half of the centre is cream;
+  and the real contacts at the same place of the slices 780 and 1170 px east have a 40 px ring and a pitted green
+  hole. So `cdp2`'s review round 1 stands.
+- **x 8118, smaller green hits** (`tools/eof_greenw.py`): slivers at (8111-8115, 6009-6012) and (8111-8112, 6031-6037)
+  and a band at y 6292-6297 that runs 17 px beyond the east edge line: edges, not holes (review round 1).
 - **x 8727, y 5457-5503**: the line runs along the east edge of `cdp2`'s box `B 8690,5462:8722,5500`, which lies on a
   `vss` diffusion wire and takes a poly row (y 5470-5489) east under the line. Two bars (y 5461-5471, 11 px; 5486-5493)
   where the row's edges cross; green slivers 4-5 px wide at x 8724-8728 on y 5462-5470 and 5489-5501, north and south
@@ -210,7 +220,8 @@ width in both metal shots and by the clean shot's protected colours (`tools/rde_
   7be21b1f`: both `connections identical`.
 
 What this does not show: a break shorter than an edge bar (under about 13 px) inside one of the bars; trap 27(b)'s
-limit on the centre rows of the tie box at y 6113-6134, where the box is as wide as the metal.
+limit on the centre rows of the tie box at y 6113-6134, where the box is as wide as the metal, and on y 6236-6249
+over the box at y 6220-6251, where no line is certainly the metal's own.
 
 ## Ports
 
@@ -231,6 +242,41 @@ None open (run 2, 2026-12-24). The list of 2026-11-17, with what became of each:
 2. Taps on bit 6's line (above). Run 2: none (the three places are other packages' boxes and nodes, passed over).
 3. `cdp1`'s notes say of rows D/E "the column bit line x 9240-9256 straight through to
    y 5700": at 0.5-3x it looks so; at 5x and above the stretch is not plain metal.
+
+## Review
+
+Run 1's review (2026-11-17) is in "The five lines through rows D and E" and the sections on bits 5 and 6 above.
+
+**Round 1 (full review of run 2's batch of re-reads, 2026-12-24 21:10 -0600; one fresh Fable agent; images
+`cache/scratch/rde/review-1/`).** Pieces: bit 6's upper leg and step; bit 6's lower leg; bit 5's upper leg, pads and
+poly hop; bit 5's lower legs and corner; the five bit lines as redrawn, and bit 7's metal at the follower's old stop.
+Told to suspect: the half-width body over the three diffusions and a contact there; the 21 px at y 6225-6245; the
+tie box as wide as the metal; the box at (8118,7088); the green slivers at y 5462-5501; the dark north of the pad
+(8728,6088); whether the line x 8466 is on the pad (8485,6087); the corner (8522,6999); the drawn x of the lines.
+It viewed bit 6's lower leg whole, the listed places at 4x or more in the metal shots, the clean shot and chip 1's
+fringed shot, and ran `tools/eof_greenw.py`, `tools/eof_edgepair.py`, `tools/px.py`, `tools/eof_marm.py`,
+`tools/unsure.py` and the extraction.
+
+- Finding 1, (8118, 6225-6248): the notes overstated the edge-pair control (the clean shot has the box's own lines
+  on 19 and 20 rows; no line is certainly the metal's on y 6236-6249). Notes only; confirmed from the tool's own
+  output and corrected above. It read no break and no contact. Does not change a connection.
+- Finding 2, (8116-8129, 7087-7100): a hole-sized green patch that the notes called "off the centre line". Notes
+  only; corrected above with its four grounds for a pass-over. Does not change a connection.
+- Finding 3, three small green hits on x 8118 not in the notes: edges. Added above. Does not change a connection.
+- Found as drawn: all five pieces (the metal over the three diffusions with no ring, widening or hole; the step; no
+  arm on the lower leg; the tie box; the slivers on x 8727, 4-5 px wide and red in chip 1's fringed shot; the arrival
+  at the pad (8728,6088), north band 13 px like the south ring; the hop, one row; the line x 8466 on its pad, 8 px
+  between body and centre against the pad's 13 px east ring; the corner bar, least red 97 in chip 2; the leg not
+  reaching `cdp2`'s pad (8530,6955), open poly at y 6976-6984; the five lines' x; bit 7's metal with both edge lines
+  on every row of y 5500-5560 in both chips).
+- Not checked: breaks shorter than an edge bar; the controls north of piece 1 (y 4760-4900); the bit lines x 8857,
+  9637, 10027, 10417 by view (text only; x 9247 viewed); bit 7 outside y 5440-5620; the stretch y 5542-5596.
+
+No geometry changed after the round (the notes only), so no `sameconn` run is owed for it; run 2's own geometry
+edits, made before the round and reviewed in it, were shown harmless by `tools/t.sh rde sameconn.py 7be21b1f` and
+`.venv/bin/python tools/sameconn.py 7be21b1f`, both ending `connections identical`.
+
+Round 1 (at f5bdaa19): no findings that change a connection.
 
 ## Not done
 
