@@ -1732,3 +1732,9 @@ Round 16: no findings that change a connection.
   six data inputs of that row are traced.
 - Geometry, not changed: the plate at the foot of column 0's ground rail (`M 7550,14024:7645,14055`) runs on south to about y 14073 and is not joined to
   `bc2`'s metal from y 14110 (`busl` run 20); the bus row `M 14715,17988:15755,18000` is 12 px wide on a metal whose body is y 17989-18001 (`regs` run 7).
+
+## Corrections (coordinator, from the handoffs of 2026-12-24, second pass)
+
+- The a track of slices s2..s7, "`cdp3`'s line f" (row R1 upper, and the port `cdp4_a_s2`..`s7` "from `cdp3`'s row A"): `cdp3_f_c#` begins on the pad
+  of its poly link in channel B (y 8862, in c4 and c7 y 9144), and the link brings it R14's buffered output from row A. The metal at line f's place inside
+  row A is a separate piece on nothing, `cdp3_a_c#_ffloat` (`notes/blocks/cdp3.md`, piece `f`). Nothing changes in this block.
