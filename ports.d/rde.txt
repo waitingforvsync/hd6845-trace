@@ -1,0 +1,17 @@
+# rde: the data bus lines through cdp1's rows D and E, and bits 5 and 6 to R10. Every port is a join by drawn
+# metal to the neighbour named (run 2, 2026-12-24); notes/blocks/rde.md, Ports.
+# NAME   LAYER  X,Y              DIR  note
+db_b4    M      8857,5140        ?    bit line of cdp1's c1 (cdp1 draws the same line through to y 5720)
+db_b3    M      9247,5140        ?    c2
+db_b2    M      9637,5140        ?    c3
+db_b1    M      10027,5140       ?    c4
+db_b0    M      10417,5140       ?    c5
+db_b4    M      8857,5710        ?    onto cdp2's bus line of s3
+db_b3    M      9247,5710        ?    s4
+db_b2    M      9637,5710        ?    s5
+db_b1    M      10027,5710       ?    s6
+db_b0    M      10417,5710       ?    s7
+db_b6    M      8075,5030        ?    bust's metal from the contact (8078,5020) runs on south
+db_b6    M      8118,7400        ?    cdp2's metal of db_b6 (M 8114,7000 y7395) runs on south to row C
+db_b5    M      8727,5140        ?    cdp1's tap metal of db_b5 runs on south
+db_b5    M      8532,7400        ?    cdp2's metal of db_b5 runs on south to row C

@@ -1,15 +1,17 @@
 # rde: the data bus through the central datapath's rows D and E (y 5150-5700), and to R10's two west slices
 
-## Status (2026-11-17 11:15 (UTC+1), contributor session; independently reviewed)
+## Status
 
-Wiring only (`trace/rde.txt`), no transistors. Drawn: the five slice bit lines of `cdp1`
-(`db_b4`..`db_b0`, data bits 4..0) from `cdp1`'s drawn ends (y 5150) through
-rows D and E to `cdp2`'s bus lines (`db_b4`..`db_b0`, y 5700); data bit 6
-from (8075,5040) to `db_b6`; data bit 5 from `db_b5`'s tap (8727,5150) to
-`db_b5`. The five lines are one metal each through y 5542-5596 (AMB-019, resolved 2026-12-23; until then `?M` here: see
-the Corrections at the end). Rows D and E are traced in `cdp1` (R11's comparator).
+Run 2, 2026-12-24 20:30 -0600 (re-read item R17, with R20's and R41's places on these lines). Wiring only
+(`trace/rde.txt`), no transistors, no `?` item. Drawn and firm: the five slice bit lines `db_b4`..`db_b0`
+(data bits 4..0), one metal each from y 5140 to y 5710 (`cdp1` draws the same lines; AMB-019 resolved 2026-12-23);
+data bit 6 from `bust`'s end (8075,5030) to `cdp2`'s `db_b6` (8118,7400); data bit 5 from `cdp1`'s tap (8727,5140)
+by a poly hop along y 6087 to `cdp2`'s `db_b5` (8532,7400). Run 2 re-read every stretch where the follower's
+metal test fails on these lines and every place where a line lies over another package's box: the metals are
+continuous as drawn, with no contact and no arm on the way (section "Run 2"). Fourteen ports, all joined by drawn
+metal, no open end (`tools/openports.py --prefix rde`).
 
-Slices: `cdp1` c1..c5 = `cdp2` s3..s7, x = 8856 + 390 k (k = 0..4), data bits 4, 3, 2, 1, 0.
+Slices: `cdp1` c1..c5 = `cdp2` s3..s7, x = 8857 + 390 k (k = 0..4), data bits 4, 3, 2, 1, 0.
 
 ## Result
 
@@ -121,6 +123,11 @@ Possible taps, not established and not drawn:
   the logic west of rows D/E; `tools/follow.py` lists contact candidates at y 5111, 5161,
   5295, 5360, 5407. No pad or ring seen at 2.9x.
 
+**Run 2 (2026-12-24): none of the three is a tap.** (8116,6120) is `tc2`'s tie box `B 8104,6113:8128,6134`,
+(8118,7088) is `cdp2`'s `?B 8098,7076:8136,7092` (the tie of the load of `tc1_ns3`'s inverter; `cdp2`'s review round 1
+removed a contact drawn there), and the three diffusion regions are the output nodes `rax_o2`, `rax_o3`, `rax_o4`
+west of `tc2_rxl`'s load plates. The readings are in "Run 2" below.
+
 ## Bit 5 to R10's s2
 
 `db_b5`'s tap metal at x 8727 runs from y 5150 straight down to a contact
@@ -134,34 +141,111 @@ a pad (8530,6950) on the x 8505 metal, turning west at y 7125), with no contact 
 line;
 `s2c.png` (the pad and its line at 6x; the corner), `ov_s2.png` (overlay). Firm.
 The follower's contact candidates on the x 8727 metal (y 5176, 5335, 5494): field or
-poly under the line, no pad (`tap.png`).
+poly under the line, no pad (`tap.png`). Run 2 (2026-12-24): the one at y 5494 lies on the east edge of `cdp2`'s
+buried-contact box `B 8690,5462:8722,5500` (on a `vss` diffusion wire); no contact, see "Run 2".
+
+## Run 2 (2026-12-24): R17, the follower's failures on these lines
+
+Why: `tools/follow.py`'s metal test (median red > 177, green > 128 on the centre line; `tools/tl5_tracks.py v` is the
+same test in both chips) reports no metal on these lines for up to 97 px at a time, and run 1 took the lines from
+views and from `tools/rde_dim.py`. Each such stretch is now read by where the bright body lies across the whole
+width in both metal shots and by the clean shot's protected colours (`tools/rde_r17.py XC Y0 Y1`, written for this;
+`tools/tl3_thin.py`), each place over a box by the tests of traps 22, 26 and 27, and each end and corner at its place.
+
+| Line | Centre-line test fails in both chips (8 px or more) | Longest stretch dark across the whole width in both chips | Body on full rows (chip 2 / chip 1) |
+|---|---|---|---|
+| bit 6, x 8075, y 5030-5848 | 20 stretches; 5096-5189, 5230-5319, 5354-5450 the long ones | 12 px (y 5437-5448) | 8067-8081 / 8069-8082 |
+| bit 6, x 8118, y 5848-7400 | 42 stretches; 6121-6145, 6222-6255, 7023-7067 the long ones | 21 px (y 6225-6245), then 12 | 8110-8125 / 8112-8125 |
+| bit 5, x 8727, y 5140-6094 | 14; 5457-5474, 5476-5495 | 11 px (y 5461-5471) | 8722-8734 / 8723-8734 |
+| bit 5, x 8466, y 6088-6999 | 24, none over 15 px | 8 px | 8459-8473 / 8461-8473 |
+| bit 5, x 8532, y 6999-7400 | 6, none over 13 px | 8 px (15 px in chip 1 alone, y 7069-7083; 11 in chip 2 alone, y 7143-7153) | 8527-8538 / 8528-8538 |
+
+- **The three long failures on x 8075 (y 5096-5189, 5230-5319, 5354-5450)** are where the line lies over the output
+  diffusions of `rax`'s inverters 2, 3 and 4 (west of `tc2_rxl`'s load plates, whose west edge is at x 8083). There the
+  bright body is 6-8 px wide, x 8067-8074, in both chips (58, 44 and 59 rows running; what is left are the 10-13 px bars at each diffusion's north and
+  south edge and one row at y 5279), where between the diffusions it is x 8068-8083; the
+  east half is dark (red 77-90 at x 8077-8086, `tools/px.py row 5140 8050 8100 3`). The clean shot is protected under it
+  all the way (tan 195-203/170-188/131-143 at x 8068-8080, no green, where the same ground at x 8047-8056 is open:
+  104-139/134-188/51-87). The same picture stands over inverters 0 and 1 further north, in `bust`'s stretch of the
+  line (rows 4773, 4901). So the metal is there and the centre-line test fails on its dark east half: trap 19's second
+  case. No contact: no patch of green between the edge lines from y 5045 to 5848 (`tools/eof_greenw.py 8068 8083 5045
+  5848`: none; the line's own pad (8078,5020) gives a hole 13 px wide, red minus green -37), no widening, no ring.
+  A contact there would join `db_b6` to `rax_o2`, `rax_o3` and `rax_o4`.
+- **x 8118, y 6225-6245 (21 px dark in both; the centre-line test fails y 6222-6255)**: the line passes over the west
+  side of `tc2`'s box `B 8116,6220:8148,6251`. The metal's two edge lines are found on the box's rows in both metal
+  shots (`tools/eof_edgepair.py 8108 8127 6214 6258`: both lines on 36 of 45 rows in chip 2, 41 of 45 in chip 1, never
+  neither; on the clean shot, where there is no metal, both on 9 of 45, and pairs moved by 2-8 px do worse: 0-17 and
+  0-21 rows), as on a plain stretch (y 6275-6345: 63 and 64 of 71). No green between the lines there. Chip 2's west
+  line stands 3 px further out on these rows (spacing 25 against 22); chip 1's does not (23): not read as a pad, there
+  being no hole and no ring.
+- **x 8118, y 6105-6134**: `tc2`'s tie box `B 8104,6113:8128,6134`, as wide as the metal. One bar of 9 px dark in both
+  (y 6105-6113), then the body at x 8110-8120. No hole: the clean shot's centre is red over green by 24-47 on the box's
+  rows (`tools/textmap.py 8094 6086 8145 6152 3 --acid`), against the green hole of the pads (8728,6088) and
+  (8485,6087); chip 2's stripped shot is green or neutral over the box's east half, which trap 27(d) says a tie box is
+  with or without a metal. The metal keeps its width.
+- **x 8118, y 7072-7107**: `cdp2`'s `?B 8098,7076:8136,7092`. Bars of 8 and 12 px with a bright stretch between
+  (y 7083-7092, red C-E, 12 px across) in both chips: the picture of trap 27's second paragraph, which names this
+  box. Green in the clean shot lies off the centre line on both sides (x 8105-8113 at y 7077-7082, x 8116-8129 at
+  y 7087-7100, the second running 4 px beyond the east edge line), not as one hole in the middle; chip 2's stripped
+  shot is solid poly through the centre. No contact, as `cdp2`'s review round 1 found.
+- **x 8727, y 5457-5503**: the line runs along the east edge of `cdp2`'s box `B 8690,5462:8722,5500`, which lies on a
+  `vss` diffusion wire and takes a poly row (y 5470-5489) east under the line. Two bars (y 5461-5471, 11 px; 5486-5493)
+  where the row's edges cross; green slivers 4-5 px wide at x 8724-8728 on y 5462-5470 and 5489-5501, north and south
+  of the row: the box's floor beside its poly (trap 26, third paragraph), not a hole (the pads' holes are 11-13 px wide
+  in a widened pad; here the body is x 8721-8733 above and below as elsewhere). A contact there would put `db_b5` on `vss`.
+- **Ends and corners.** (8078,5020), `bust`'s contact: ring y 5032-5042, then the body; the clean shot is protected
+  pink beyond the hole (`tools/px.py col 8076 5004 5060 2`). (8728,6088): the metal arrives from the north, ring
+  y 6068-6080, clean shot protected through it (no green or khaki), hole y 6084-6095. (8485,6087): the line x 8459-8473
+  begins at y 6081 beside the pad (bare ground north of it) and lies against the pad's west side, 9 px of ring between
+  its body and the pad's bright centre, one outline round both (`r17_pad8485.png`, 5x, three shots). The step y 5846-5855
+  from x 8067 to 8121: bright without a break in both chips on a poly row with no hole (`tools/textmap.py 8058 5822 8136
+  5876`). The corner (8522,6999): one bar of 6-8 px (red 86 and 84 at the least) where the arm meets the leg, the west
+  edge of the poly column under the leg (the clean shot goes from pink to salmon there, protected throughout;
+  `r17_corner.png`), as deep as a bar of the same metal over a poly edge (67 and 52 at (8466,6400)).
+- **Arms and branches**: `tools/eof_marm.py --all trace/rde.txt`: 11 segments, no hit. The poly hop y 6079-6095:
+  `tools/eof_tee.py h 6079 6095 8500 8712`: none on either flank.
+- **Geometry corrected (connections the same)**: the five bit lines are one `M` each at x 8857 + 390 k (they were two
+  pieces, the upper drawn 3-4 px west of its body: body x 8851-8864 + 390 k above and below the stretch of AMB-019);
+  bit 5's west leg x 8464 -> 8466. `tools/t.sh rde sameconn.py 7be21b1f` and `.venv/bin/python tools/sameconn.py
+  7be21b1f`: both `connections identical`.
+
+What this does not show: a break shorter than an edge bar (under about 13 px) inside one of the bars; trap 27(b)'s
+limit on the centre rows of the tie box at y 6113-6134, where the box is as wide as the metal.
 
 ## Ports
 
 | Net | Layer | Where | Note |
 |---|---|---|---|
-| `db_b4`..`db_b0` | M | x 8856 + 390 k: joins `cdp1` at y 5140-5150 and `cdp2` at y 5700-5710 | data bits 4..0 |
-| `db_b6` | M | joins `bust` at (8075,5030-5040), `cdp2` at (8118,7395-7400) | data bit 6; `db_b6` is an alias |
-| `db_b5` | M, P | joins `cdp1` at (8727,5140-5150), `cdp2` at (8532,7395-7400) | data bit 5; `db_b5` is an alias |
+| `db_b4`..`db_b0` | M | (8857 + 390 k, 5140): `cdp1`'s bit lines; (8857 + 390 k, 5710): `cdp2`'s bus lines | data bits 4..0; `cdp1` draws the same metals to y 5720 |
+| `db_b6` | M | (8075,5030): `bust`'s metal runs on; (8118,7400): `cdp2`'s runs on | data bit 6 |
+| `db_b5` | M | (8727,5140): `cdp1`'s tap metal runs on; (8532,7400): `cdp2`'s runs on | data bit 5; the poly hop y 6087 is inside the package |
+
+The same, one per line: `ports.d/rde.txt` (run 2). Direction `?`: a data bus line is driven from either end.
 
 ## Ambiguities
 
+None open (run 2, 2026-12-24). The list of 2026-11-17, with what became of each:
+
 1. The stretch y 5542-5596 on the five lines (above): reading 1 adopted, reading 3 not
-   excluded.
-2. Taps on bit 6's line (above).
+   excluded. Resolved 2026-12-23 (AMB-019, `cdp1` run 3): one metal, no gate.
+2. Taps on bit 6's line (above). Run 2: none (the three places are other packages' boxes and nodes, passed over).
 3. `cdp1`'s notes say of rows D/E "the column bit line x 9240-9256 straight through to
    y 5700": at 0.5-3x it looks so; at 5x and above the stretch is not plain metal.
 
 ## Not done
 
-- Rows D and E (the cells): not traced. Seen while working on the lines, per slice: a
-  poly block (xc-20)..(xc+16) x 5408-5455 under the line; the diffusion column and bar
-  described above; a poly strip (xc+6)..(xc+16) x 5512-5540 between the column and a box
-  under the next track; a poly block (xc-6)..(xc+16) x 5632-5680 under the line.
-- `db_b7`'s metal (data bit 7) below y 5084 (jog to x 9335): not followed
-  (`tools/follow.py` from (9335,5110) south stops at (9331,5516), unchecked).
-- Where the s1 and s2 lines go below row C (x 8075, 8465 at y 7821), and the five bus
-  lines below `cdp2` (they are `cdp3`'s bit lines by position: not joined here).
+Nothing of this package is undrawn or uncertain. What the 2026-11-17 list had, and where it went:
+
+- Rows D and E (the cells): traced by `cdp1` (R11's comparator; `notes/blocks/cdp1.md`).
+- `db_b7`'s metal below its jog (9290,5070)-(9334,5111): drawn by `cdp1` (`M 9290,5070 y5111 x9334 y5720`) and `cdp2`
+  (to the jumper contact at y 5794). The follower's stop at (9331,5516) was no end (run 2: no stretch dark across
+  the width for more than 12 px in both metal shots from y 5111 to 5800; `tools/tl3_thin.py 9326 9344 5111 5800`).
+- The s1 and s2 lines below row C and the five bus lines below `cdp2`: `cdp2`, `cdp3` and `cdp4` draw them, one net
+  each with these (`db_b6`, `db_b5`, `db_b4`..`db_b0` are labelled in all four files).
+
+For others, not this package: `cdp2` draws `db_b6`'s metal at x 8114 from y 7000 to 7395 (`trace/cdp2.txt`, piece
+`ga`); its body is at x 8111-8125 (centre 8118) in both metal shots, so that piece is 3-4 px west of the metal
+(geometry only; it overlaps this file's line).
 
 ## Corrections (coordinator, from the handoffs of 2026-12-23, evening)
 

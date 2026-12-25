@@ -5,31 +5,23 @@
 # --- Slices c1..c5 (cdp1) = s3..s7 (cdp2): data bits 4..0 ---------------------------
 # Each column's bit line runs from cdp1's drawn end (y 5150) to cdp2's drawn top (y 5700).
 #
-# Upper piece, y 5150-5542: bright metal x (xc-7)..(xc+5), xc = 8856 + 390 k. Dark
-#   crossings of 4-14 px only (tools/rde_dim.py; the 13-14 px one at y 5183-5196 is a thin
-#   poly, the metal's two edges run through it: sr_5190.png, 5x median of five slices).
-# Lower piece, y 5596-5700: bright metal x (xc-5)..(xc+11), crossings of 5-11 px.
-# No pad, ring or widening on either piece (srm_5375.png, srm_5540.png, sv4.png).
-M 8854,5140 y5546 w=14
-M 9244,5140 y5546 w=14
-M 9634,5140 y5546 w=14
-M 10024,5140 y5546 w=14
-M 10414,5140 y5546 w=14
-M 8859,5592 y5710 w=16
-M 9249,5592 y5710 w=16
-M 9639,5592 y5710 w=16
-M 10029,5592 y5710 w=16
-M 10419,5592 y5710 w=16
+# One metal each, y 5140-5710, body x (xc-7)..(xc+6) of xc = 8858 + 390 k in both metal shots (tools/rde_r17.py; run 2).
+#   Dark crossings of 4-14 px (tools/rde_dim.py; the 13-14 px one at y 5183-5196 is a thin poly, the metal's two edges
+#   run through it: sr_5190.png). No pad, ring or widening (srm_5375.png, srm_5540.png, sv4.png).
+# The stretch y 5542-5596 (AMB-019, resolved 2026-12-23: notes/blocks/cdp1.md, "Run 3", piece bl) is one metal at full
+#   width over the tie box of ne's load, no contact; trace/cdp1.txt draws the same lines (M 8857,5140 y5720 w=16 and
+#   its four copies). Until run 2 this file drew each line in two pieces, the upper one 3-4 px west of its body.
+M 8857,5140 y5710 w=16
+M 9247,5140 y5710 w=16
+M 9637,5140 y5710 w=16
+M 10027,5140 y5710 w=16
+M 10417,5140 y5710 w=16
 
-# The stretch y 5542-5596 is drawn by trace/cdp1.txt (M 8857,5140 y5720 w=16 and its four copies): one metal at
-#   full width over the tie box of ne's load, no contact (AMB-019, resolved 2026-12-23; notes/blocks/cdp1.md, "Run 3",
-#   piece bl). Until then this file drew it as a neck of 10 px, five ?M.
-
-N M 8854,5300 db_b4
-N M 9244,5300 db_b3
-N M 9634,5300 db_b2
-N M 10024,5300 db_b1
-N M 10414,5300 db_b0
+N M 8857,5300 db_b4
+N M 9247,5300 db_b3
+N M 9637,5300 db_b2
+N M 10027,5300 db_b1
+N M 10417,5300 db_b0
 
 # --- Data bit 6 to R10's slice s1 (cdp2 row C, bus line at x 8118/8075) ---------------
 # The metal that bust drew to (8075,5040) (db_b6's metal, bit 6, with the contact onto
@@ -62,6 +54,6 @@ P 8712,6074:8746,6101                  # pad
 P 8480,6087 x8730 w=16                 # west, under the metals at x 8553, 8620 (VSS), 8687
 P 8468,6073:8502,6101                  # pad
 C 8485,6087 s=22x22
-M 8494,6088 x8464 y6999 x8532 y7400 w=13
-N M 8464,6500 db_b5
+M 8494,6088 x8466 y6999 x8532 y7400 w=13
+N M 8466,6500 db_b5
 N P 8600,6087 db_b5
