@@ -23,8 +23,8 @@ Current as of run 16 (2026-12-24). The runs' own write-ups are the sections unde
   datapath's east side and east along y 3592 / y 3636 into `tr1`'s gate row; `dbus_le` to its driver's output box.
 - **Run 16, re-read item R6 with R101's test** ("Re-read item R6" under Logic): every vertical metal of this file in
   x 7600-11230, y 11045-14075 is one metal between its drawn ends, and at every pad the metal reaches the ring; **no
-  connection changed.** New geometry: the VSS strap x 7858-7906 (y 13650-14060) that hangs from the s1 VSS rail by a
-  band y 13650-13684 and feeds `bc2`'s plate: one piece of VSS fewer (R100).
+  connection changed.** New geometry: the VSS strap x 7858-7906 (y 13626-14060) that hangs from the s1 VSS rail by a
+  band y 13626-13684 and feeds `bc2`'s plate: one piece of VSS fewer (R100).
 
 With every file loaded: 2580 nets, 5421 transistors, 0 errors, 0 warnings.
 
@@ -924,7 +924,8 @@ band is one metal with the rail**: `tools/t.sh cdp4 px.py row 13660 7960 8004 2 
 172-232 in chip 1 on every sample, where the same cut 60 px south (`row 13720`) has the rail's west edge line at x
 7984-7986 (73-84 and 99-108); view `band_join.png` (5x, both metal shots and the clean shot: no vertical line in the
 band's rows; the band's south edge rises to about y 13666 over its last 25 px). Under strap and band the clean shot is
-field (pink) with no box or hole (`strap_q.png`, 2.4x). Drawn: `M 7858,13650:7906,14060`, `M 7858,13650:7996,13684`;
+field (pink) with no box or hole (`strap_q.png`, 2.4x). Drawn: `M 7858,13626:7906,14060`, `M 7858,13626:7996,13684` (the top at y 13626 since review round 17: the band's
+head lies over the poly row y 13633, no contact);
 overlay `strap_after.png`. `tools/amr_supply.py --list vss`: the piece (7641,14050)-(7907,17705) is now part of the
 main one (nine pieces besides it, ten before). `tools/t.sh cdp4 sameconn.py 4187941` and `.venv/bin/python
 tools/sameconn.py 4187941`: `connections identical`, both.
@@ -1737,6 +1738,40 @@ to each other; five marks each on one chip only); the extraction.
 Not checked by it: `tr1`'s gates south of y 3675.
 
 Round 16: no findings that change a connection.
+
+### Run 16 (re-read item R6, with R101's test)
+
+Round 17 (full review, 2026-12-24 18:56 -0600; a fresh Fable reviewer, images in `cache/scratch/cdp4/review-17/`; a batch
+of four re-read pieces: `a`, `lines`, `rails`, `strap`). Told to suspect: every pad side that is dark for 15-23 px in both
+metal shots (the pads on poly in channels 1 and 2, the link contacts, row C's and row D's in contacts, the read bus pads on
+the selector rows, b north of (8729,12352)); the bus tap on both sides of its two contacts; the a track's bar at y
+11038-11050 and its jog; the single-slice stretches of a (s2, s3, s7) and d (s6); the band's join with the s1 rail and the
+strap's top. What it did: its own scanner (metal by red and green in both chips, and the clean shot), calibrated on
+`cdp3`'s known gap at (8512, 8830-8846), over every pad side in all slices, and one slice of each kind at 4-5x in three
+shots; `tools/busl_mdrawn.py v` at twelve x; `tools/sameconn.py 4187941`.
+
+- Finding (geometry only; confirmed): the strap's head and band reach north to about y 13626, over the poly row y 13633
+  (s7's in row), not y 13650 as drawn. Confirmed with `tools/t.sh cdp4 px.py col 7882 13612 13660 4 metal,metal1,acid1b`
+  (and x 7940, 7975): the clean shot is protected salmon (199-223/138-167) on y 13628-13640, poly under metal, where the
+  same row in the open gap x 7832-7848 is red-brown; chip 2 has the body at 215-216 on y 13640 between the bars of the
+  row's two edges; bare ground north of y 13620. No contact to that row (no pad; the reviewer's red minus green of 42 or
+  more along it). Fixed: both rectangles begin at y 13626. `tools/t.sh cdp4 sameconn.py 9bbad98f`: `connections
+  identical`; `.venv/bin/python tools/sameconn.py 9bbad98f`: `connections identical`.
+- Found as claimed: at every pad the body directly outside the ring, then a bar of 6-10 px that also runs beside the
+  track (a row or a land's edge beneath); no pad side has the signature of `cdp3`'s gap. n does not join the bus tap (bare
+  ground y 12318-12328 in all eight). The a track: the stubs of s0 and s1 end on open ground; the bar y 11038-11050 has a
+  track-wide strip at 145-162 in chip 2 in s2 where the open s0 has 59-92; the jog (s2, s3) and c's diagonal (all six)
+  continuous in both chips. The oddities of a (s2, s7), d (s6) and row C's in track (s2, y 13016-13026): dim bodies
+  between edge lines that run on, the clean shot protected. Rails: no bare stretch; the ninth VSS rail ends at y 13297;
+  s0's VCC rail leaves x 7837 near y 13597. The strap: continuous y 13652-14075, bare ground to the s0 VCC rail and to
+  `cdp4_ld6`'s metal, one metal with the s1 rail (chip 1 bright across x 7964-8000 at y 13654, chip 2 at y 13664).
+- Not checked, or weaker (the reviewer's words): the stretches where a track lies on a lengthwise edge (bit lines y
+  11282-11332, n of s5 y 13139-13189, a of s2 y 11284-11312) rest on edge lines and a half-body; a of s3 at (8902,
+  11355-11375) was read by it as row profiles only, both chips dark there, so it rests on the tracer's edge-line reading;
+  contact (8556,11449) and the pads of the other slices by scan only; the read bus south of y 13800, anything north of y
+  11045 and all poly not read. Ambiguity 12 (s0's tap top) unchanged.
+
+Round 17 (at 9bbad98f): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
