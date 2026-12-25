@@ -222,3 +222,10 @@ Round 2: no findings that change a connection.
   `trace/rdp2.txt` (run 2, piece `cc`), since they lie on this block's cell instance; they may move here when the file is next touched. So the
   track is not "without a contact in every row". The other columns: R80.
 - The two capacitor devices at (1951,14784) and (14272,18642): drawn by `padring` (runs 3 and 6); those at (4927,17300), (4927,17690) by `bl1`.
+
+## Corrections (coordinator, from the handoffs of 2026-12-24, third pass)
+
+- Geometry, not changed (`slbus` run 2): the contacts on the east pads of `sl1`-`sl4` are drawn 6-8 px west of the pads' centres: (13878,6690) for (13885,6690),
+  (14268,6645) for (14275,6647), (14660,6603) for (14666,6605), (15050,6732) for (15056,6735). Each still lies on its pad.
+- Status, "`r5c_b3` and `r5c_b4`, whose counter lines (`sl3`, `sl4`) have uncertain pieces on their way (`slbus`)": no longer so: all four equations are FIRM
+  (`tools/unsure.py --equations`, 2026-12-25), `slbus` has no `?` item, and every bit equation of this block's comparators that rested on those lines is firm.

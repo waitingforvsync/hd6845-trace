@@ -1112,3 +1112,8 @@ comparator's chain output is, west of the knot, the line at y 6844, which goes t
   and 8 (the `_p1` join, that inverter's load tie) are settled, firm (`notes/blocks/cdp1.md`, pieces `de`, `p1`).
 - The Ports rows of `cdp2_trk_s3` (old name) are `db_b7`'s. `rax_o4` **is** joined to row A: line y 5826 is s3's through track by the metal x 8900 (`cdp3`; R68;
   `trace/cdp2.txt` corrected in 3e2c6b13). `cdp2_trk_s1` (metal x 8165) is `db_b7`, and so is the thin metal x 8152-8166 left out of piece `ga`.
+
+## Corrections (coordinator, from the handoffs of 2026-12-24, third pass)
+
+- Geometry, not changed (`rde` run 2): piece `ga`, `M 8114,7000 y7395 w=14` (`db_b6`), lies 3-4 px west of the metal's body, x 8111-8125 in both metal shots
+  (`tools/rde_r17.py 8118 7000 7398`). It overlaps `rde`'s line, so nothing depends on it.

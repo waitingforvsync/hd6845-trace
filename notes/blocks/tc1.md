@@ -1762,3 +1762,8 @@ Round 1: no findings that change a connection.
 - `tc1_x1_u` = NOT `tcw_o3820`, the inverse output of the latch gated by `rst_ck` (`tcw` run 6; AMB-020, R86).
 - The supply rail x 6690-6742 ("on north: not followed") ends at y 2698; `tcw` draws it from there to y 2900. The pocket `D 6688,2905:6738,3000` reaches y 3020; `tcw` draws the
   south part (`tcw` run 4).
+
+## Corrections (coordinator, from the handoffs of 2026-12-24, third pass)
+
+- Geometry, not changed (`r9m` run 2): the VCC rail is drawn x 6680-6732 at y 3900-3990, where the metal is x 6678-6752 in both metal shots; the east edge of
+  the driver drains (x 7529-7545, y 3339-3508 and y 3597-3768) may be drawn about 10 px too wide.

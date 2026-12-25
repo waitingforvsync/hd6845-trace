@@ -7310,3 +7310,33 @@ Both decided by the user after the handoff pass above.
   `--no-floorplan` unless the floor plan's own files changed, since two computers' pictures still differ in small things.
 
 `out/` is not changed by this.
+
+## 2026-12-25 23:36 UTC  Handoffs applied: `mrach` (R15), `cdp4` (R6), `slbus` (R13, R18), `ur` (R16), `rde` (R17, R20), `r9m` (R19); R17 and R18 done
+
+Coordinator (Tom Seddon's session, Claude Opus 5.6), with `/handoffs6845`. Six handoffs of Matt Godbolt's (Fable 5.2), all re-reads, all claims released:
+`mrach` run 2 (merged 9b06d09a, review rounds 1-2), `cdp4` run 16 (e8baba11, round 17), `slbus` run 2 (ec93c8e6, round 1), `ur` run 8 (089eab49, round 7),
+`rde` run 2 (de5be733, round 1), `r9m` run 2 (f7d63e62, round 1). None was sent by mistake.
+
+**Found.** No connection changed anywhere: `tools/sameconn.py 5a194c40` over all files says `connections identical`. `cdp4`: every vertical metal of the
+array is one metal and reaches its pads (R101's test); the one new piece of metal is the VSS strap x 7858-7906, y 13626-14060. `slbus`: no row steps a
+track outside the knot at x 11735-11931. `ur`: sl3's source box, weak in chip 2, is diffusion. `rde`: what the follower could not see is metal lying half
+over an edge. `r9m`: no undrawn open diffusion in x 4100-8340, y 2550-4540. `mrach` had its first independent review. Pads and legs moved by a few pixels
+in `mrach`, `slbus`, `ur`, `rde`.
+
+**Lists.** The six packages' rows; the Queue rows `ur` and `cdp4` (continue) are done (what `cdp4`'s long row told of the leads outside the array was in its
+notes already). R17 and R18 done. R6 (left: `rdp3`, `areg`), R13 (next `r9m`, `bust`), R15 (left: `rdp3`), R16 (left: `eof`), R19 and R20 (their Block
+columns now name only what is left), R74 without `mrach`, R100 (nine VSS pieces left, checked with `tools/amr_supply.py`). Corrections in the notes of
+`rdp1`, `tcw`, `tc1`, `lc3`, `cdp2`. No ambiguity opened or closed; `notes/operation.md` has nothing to change.
+
+**This pass's own.** (1) `rde` left it to the coordinator whether y 6236-6249 of `db_b6` (x 8118, over `tc2`'s box) should be `?M` by R41's rule, since no
+edge line there is certainly the metal's. The trace is as merged, and the place is under R41's Left beside `ral`'s, which is the same case. (2) `rdp1`'s
+notes said that `r5c_b3` and `r5c_b4` wait for uncertain pieces of `slbus`: they are FIRM, and the notes say so now. (3) R17 is closed as `rde`'s handoff
+proposed; the routes and ends it might have been kept for are R11's, R20's and R38's.
+
+**Checked here**: `cdp4`'s strap in chip 2's metal shot and the clean shot: as described, one metal with the s1 rail, field under it, no contact. Not looked
+at: the places of the other five, where no connection changed. 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,454 of 1,648 equations firm,
+47 INPUT?, 147 DEPENDS; 557 uncertain items; 0 names outside the glossary, no former names left; 0.2 % untraced and in no Queue row, as at the
+last pass (the Queue's regions have not changed; the largest patches are (17025,4075)-(17700,4475), (17050,6825)-(17250,8400), (11500,9525)-(11650,10525);
+not looked at again).
+
+`out/` is rebuilt whole: `cdp4`'s floor-plan fragment has a new block (the strap), so the picture is redrawn too, with this computer's font.

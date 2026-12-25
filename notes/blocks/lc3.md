@@ -938,3 +938,9 @@ on claude-opus, and on Fable in round 5. The inventory below was read at 0.62x a
 - `r10_b5_q`'s source (line 461, item 1; line 699; "north, not followed"): the row `busl_y7432` (old name) (`lc1` run 3), driven by R10's bit 5; `r10_b6_q` is R10's bit 6
   (`cdp2`, 2026-12-17). So the blink bits choose: `lc2_w9125` takes the ripple counter's fourth or fifth output by R10 bit 5.
 - Stage E4 (a copy of `lc2_ff`): the cell has no uncertain item since `lc2` run 12; K3's load is 51/29, not 70/32. `lc3_w9644`, `lc3_w9696`, `lc3_w9774` are firm.
+
+## Corrections (coordinator, from the handoffs of 2026-12-24, third pass)
+
+- "The audit's groups", `ur`'s box `D 4265,9216:4452,9493` at x 4405-4414 among the "D-on-field" groups, "to a line at x 4421": the box is diffusion there
+  (`ur` run 8, piece A: weak in chip 2, bright green in the clean shot). The strip is the 8 px beside the gate line's margin, and the line x 4421 is that
+  metal's own west edge.

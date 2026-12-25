@@ -1421,3 +1421,9 @@ this block's to follow.
 
 - Geometry, not changed (`fld` run 2, review round 2): the `rst_c` row along y 3912 ends at about x 6504 and lies about 4 px south of where it is drawn; it crosses `fld`'s whole
   strip (x 6460-6490) either way, as the gate of t (6475,3912).
+
+## Corrections (coordinator, from the handoffs of 2026-12-24, third pass)
+
+- Review, "Not checked by the reviewer: ... a patch `tools/opendiff.py` reports at (6711-6732, 3943-3987) under `tc1`'s rail": checked by `r9m` run 2 and its
+  reviewer. It is field under the middle of the rail: the clean shot grades from pink at the rail's edges to green-grey in the middle with no edge line, and
+  neither metal shot has a ring (trap 1). Not a contact, not a diffusion.

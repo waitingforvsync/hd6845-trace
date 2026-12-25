@@ -1,5 +1,5 @@
 2580 nets, 5421 transistors, 0 errors, 0 warnings
-note   vss is traced as 11 separate pieces, joined by name
+note   vss is traced as 10 separate pieces, joined by name
 note   vcc is traced as 3 separate pieces, joined by name
 
 transistors
@@ -3022,7 +3022,7 @@ transistors
   t3016 at  10567, 17690  W/L   42/16   -     gate rst_lat      vss <-> eof_w17734
   t3017 at  10626, 18492  W/L  254/24   -     gate ck_out       eof_w16040 <-> vss
   t3018 at  10672, 18412  W/L   61/34   load  gate eof_w16040   vcc <-> eof_w16040
-  t3019 at  10468, 18941  W/L   59/32   clamp gate ck_out       vcc <-> n768
+  t3019 at  10468, 18941  W/L   59/32   clamp gate ck_out       vcc <-> n769
   t3020 at  10148, 19331  W/L  178/35   load  gate ck_n2        vcc <-> ck_n2
   t3021 at  10662, 19336  W/L  148/35   load  gate ck_t         vcc <-> ck_t
   t3022 at  10578, 19484  W/L  521/23   -     gate clk          vss <-> ck_t
@@ -5610,8 +5610,8 @@ gates
   sl1_nx_n     = NOT sl1_nx
   sl0_q_buf    = NOT sl0_q_n
   sl0_nx_n     = NOT sl0_nx
-  mac_ld       = NOT mac_cnt
   mac_cnt      = NOT bl1_w16628
+  mac_ld       = NOT mac_cnt
   mac_clr_y    = NOT rst_n
   ma13_pu      = NOT ma13_drv_in
   tl3_e4243    = NOR(rcs_mv, rst_ck)
@@ -5730,11 +5730,11 @@ gates
   cdp3_hw_c3   = NOT cdp3_h_c3_q1
   cdp3_hw_c2   = NOT cdp3_h_c2_q1
   cdp3_hw_c1   = NOT cdp3_h_c1_q1
-  cdp3_cw_c5   = NOT cdp3_c_c5_q1
   cdp3_cw_c6   = NOT cdp3_c_c6_q1
-  cdp3_cw_c3   = NOT cdp3_c_c3_q1
-  cdp3_cw_c7   = NOT cdp3_c_c7_q1
   cdp3_cw_c4   = NOT cdp3_c_c4_q1
+  cdp3_cw_c7   = NOT cdp3_c_c7_q1
+  cdp3_cw_c5   = NOT cdp3_c_c5_q1
+  cdp3_cw_c3   = NOT cdp3_c_c3_q1
   cdp3_hw_c0   = NOT cdp3_h_c0_q1
   mac13        = NOT eof_pdg_s13
   mac12        = NOT eof_pdg_s12
@@ -5857,7 +5857,6 @@ gates
   db_b6        = NOT dl6_q_n
   tc2_sr_q_n   = NOT((ck_out & h_eq_r2) | tc2_sr_q)
   cdp2_w7092   = NAND(cdp2_w7128, cdp2_w7272)
-  cdp2_w7128   = NOT((cdp2_b_r11_s3_p1 & cdp2_b_r11_s3_y) | (cdp2_b_r11_s4_p1 & cdp2_b_r11_s4_y) | (cdp2_b_r11_s5_p1 & cdp2_b_r11_s5_y) | (cdp2_b_r11_s6_p1 & cdp2_b_r11_s6_y) | (cdp2_b_r11_s7_p1 & cdp2_b_r11_s7_y))
   cur_eq_q     = NOT((cdp3_w8063 & cur_eq_n) | cur_eq_q_n | rst_b)
   g_eq_r14     = NOR(cdp4_xr_c2_ne, cdp4_xr_c3_ne, cdp4_xr_c4_ne, cdp4_xr_c5_ne, cdp4_xr_c6_ne, cdp4_xr_c7_ne)
   cdp3_f_c2    = NOT(cdp4_la_c2_n2 | (cdp4_rst & rsel14_buf))
@@ -5886,6 +5885,7 @@ gates
   cudisp_pd    = NOT cudisp_pu
   db_b4        = NOT dl4_q_n
   ra4_cmp      = NOT ra4_drv_in
+  cdp2_w7128   = NOT((cdp2_b_r11_s3_p1 & cdp2_b_r11_s3_y) | (cdp2_b_r11_s4_p1 & cdp2_b_r11_s4_y) | (cdp2_b_r11_s5_p1 & cdp2_b_r11_s5_y) | (cdp2_b_r11_s6_p1 & cdp2_b_r11_s6_y) | (cdp2_b_r11_s7_p1 & cdp2_b_r11_s7_y))
   cdp2_b_r11_s3_ne = NOT(cdp2_b_r11_s3_y | (r11_b4_q & rax_o4))
   cdp2_b_s7_x  = NAND(cdp2_b_s7_ne, cdp2_b_s7_p1)
   cdp2_b_hl    = NOT((cdp2_b_s3_p1 & cdp2_b_s3_y) | (cdp2_b_s4_p1 & cdp2_b_s4_y) | (cdp2_b_s5_p1 & cdp2_b_s5_y) | (cdp2_b_s6_p1 & cdp2_b_s6_y) | (cdp2_b_s7_p1 & cdp2_b_s7_y))
@@ -5914,30 +5914,30 @@ gates
   r9_b4_q      = NOT r9_b4_n2
   r9_b3_q      = NOT r9_b3_n2
   db_b3        = NOT dl3_q_n
-  cdp2_b_r11_s3_y = NOR(r11_b4_q, rax_o4)
   cdp2_b_r11_s4_y = NOR(r11_b3_q, rax_o3)
+  cdp2_b_r11_s3_y = NOR(r11_b4_q, rax_o4)
   cdp2_b_r11_s4_ne = NOT(cdp2_b_r11_s4_y | (r11_b3_q & rax_o3))
   r11_b4_q     = NOT r11_b4_n2
   r11_b3_q     = NOT r11_b3_n2
   cdp2_b_s3_y  = NOR(r10_b4_q, rax_o4)
   cdp2_b_s4_y  = NOR(r10_b3_q, rax_o3)
   cdp2_b_s4_ne = NOT(cdp2_b_s4_y | (r10_b3_q & rax_o3))
-  r10_b4_q     = NOT r10_b4_n2
   r10_b3_q     = NOT r10_b3_n2
+  r10_b4_q     = NOT r10_b4_n2
   cdp4_la_c3_q = NOT cdp4_la_c3_n2
   cdp4_la_c4_q = NOT cdp4_la_c4_n2
   cdp3_f_c4    = NOT(cdp4_la_c4_n2 | (cdp4_rst & rsel14_buf))
   cdp3_cq_c3   = NOT(cdp3_c_c3_q1 | (cdp4_rst & rsel12_buf))
   cdp3_cq_c4   = NOT(cdp3_c_c4_q1 | (cdp4_rst & rsel12_buf))
-  cdp3_hq_c4   = NOT(cdp3_h_c4_q1 | (cdp4_rst & rsel13_buf))
   cdp3_hq_c3   = NOT(cdp3_h_c3_q1 | (cdp4_rst & rsel13_buf))
+  cdp3_hq_c4   = NOT(cdp3_h_c4_q1 | (cdp4_rst & rsel13_buf))
   cdp4_lr_s3_q = NOT cdp4_lr_s3_n2
   cdp4_lr_s4_q = NOT cdp4_lr_s4_n2
   cdp4_b_s3    = NOT(cdp4_lr_s3_n2 | (cdp4_rst & rsel15_buf))
   cdp4_d_s3    = NOT(cdp4_lc_s3_n2 | (cdp4_rst & rsel17_buf))
   cdp4_c_s4    = NOT(cdp4_ldr_s3_n2 | (cdp4_rst & rsel16_buf))
-  cdp4_lc_s4_q = NOT cdp4_lc_s4_n2
   cdp4_lc_s3_q = NOT cdp4_lc_s3_n2
+  cdp4_lc_s4_q = NOT cdp4_lc_s4_n2
   cdp4_ldr_s4_q = NOT cdp4_ldr_s4_n2
   cdp4_ldr_s3_q = NOT cdp4_ldr_s3_n2
   bc2_e14955   = NOT r10_b6_q
@@ -6010,6 +6010,7 @@ gates
   ck_n2        = NOT ck_t
   ck_ga        = NOT ck_n2
   vsync_pd     = NOT vsync_pu
+  vsync_pu     = NOT vsync_drv_in
   db_b0        = NOT dl0_q_n
   ra0_cmp      = NOT ra0_drv_in
   cdp2_b_r11_s7_y = NOR(r11_b0_q, rax_o0)
@@ -6038,13 +6039,12 @@ gates
   eof_w17345   = NOR(eof_w16040, h_eq_r1_n)
   eof_w17734   = NOT rst_lat
   ck_t         = NOT clk
-  vsync_pu     = NOT vsync_drv_in
   vsync_drv_in = NOT eof_w14708
   hsync_drv_in = NOT hsync_drv_in_n
   hsync_drv_in_n = NOT tc1_ns3
   r3_b4_q      = NOT r3_b4_n2
-  r3_b5_n2     = NOT r3_b5_a
   r3_b4_n2     = NOT r3_b4_a
+  r3_b5_n2     = NOT r3_b5_a
   rc0_n        = NOT rc0
   rc0_q_buf    = NOT rc0_q_n
   rc_ci        = 1  (load only, no pull-down found)
@@ -6184,8 +6184,8 @@ gates
   r3_b7_q      = NOT r3_b7_n2
   hsw2         = NOT hsw2_m_n
   hsw0         = NOT hsw0_m_n
-  wr_r6        = NOR(rsel6_n, wr_stb_n)
   wr_r5        = NOR(rsel5_n, wr_stb_n)
+  wr_r6        = NOR(rsel6_n, wr_stb_n)
   hc0          = NOT hc0_m_n
   eof_w14088   = NOT(eof_w13041 | (eof_w13170 & tr1_w12220) | rst_c)
   eof_w13647   = NOT eof_w13610
@@ -6223,29 +6223,29 @@ gates
   eof_w13995   = NOT(eof_w13945 | (eof_w14088 & rst_lat))
   r5_b2_q      = NOT r5_b2_n2
   r5_b1_q      = NOT r5_b1_n2
-  r7_b1_q      = NOT r7_b1_n2
   r7_b2_q      = NOT r7_b2_n2
+  r7_b1_q      = NOT r7_b1_n2
   r6_b1_q      = NOT r6_b1_n2
   r6_b2_q      = NOT r6_b2_n2
-  r4_b1_q      = NOT r4_b1_n2
   r4_b2_q      = NOT r4_b2_n2
+  r4_b1_q      = NOT r4_b1_n2
   rc5          = NOT rc5_m_n
   rc4          = NOT rc4_m_n
   r0_b7_q      = NOT r0_b7_n2
   hc7          = NOT hc7_m_n
   r0_b0_q      = NOT r0_b0_n2
-  r2_b7_q      = NOT r2_b7_n2
   r2_b0_q      = NOT r2_b0_n2
-  r1_b0_q      = NOT r1_b0_n2
+  r2_b7_q      = NOT r2_b7_n2
   r1_b7_q      = NOT r1_b7_n2
+  r1_b0_q      = NOT r1_b0_n2
   hc6          = NOT hc6_m_n
   hc4          = NOT hc4_m_n
   ar0          = NOT ar0_n2
   rsel0        = NOR(ar0, ar1, ar2, ar3, ar4)
-  rsel6        = NOR(ar0, ar1_n, ar2_n, ar3, ar4)
-  rsel4        = NOR(ar0, ar1, ar2_n, ar3, ar4)
   rsel2        = NOR(ar0, ar1_n, ar2, ar3, ar4)
+  rsel6        = NOR(ar0, ar1_n, ar2_n, ar3, ar4)
   rsel7        = NOR(ar0_n, ar1_n, ar2_n, ar3, ar4)
+  rsel4        = NOR(ar0, ar1, ar2_n, ar3, ar4)
   bd1_n1       = NOT(bd1_n2 | (rc_eq_r4 & rst_lat))
   wr_stb_n     = NOT wr_data_lat
   rsel12_bufn  = NOT rsel12
@@ -6254,14 +6254,14 @@ gates
   eof_w14845   = NOT tl4_w5068
   ra2_drv_in   = NOT ral_n1_s2
   ra1_drv_in   = NOT ral_n1_s1
-  r5_b3_q      = NOT r5_b3_n2
   r5_b4_q      = NOT r5_b4_n2
+  r5_b3_q      = NOT r5_b3_n2
   r7_b4_q      = NOT r7_b4_n2
   r7_b3_q      = NOT r7_b3_n2
   r6_b3_q      = NOT r6_b3_n2
   r6_b4_q      = NOT r6_b4_n2
-  r4_b4_q      = NOT r4_b4_n2
   r4_b3_q      = NOT r4_b3_n2
+  r4_b4_q      = NOT r4_b4_n2
   r0_b2_q      = NOT r0_b2_n2
   r0_b1_q      = NOT r0_b1_n2
   r2_b2_q      = NOT r2_b2_n2
@@ -6271,14 +6271,14 @@ gates
   ar2          = NOT ar2_n2
   ar1          = NOT ar1_n2
   rsel11       = NOR(ar0_n, ar1_n, ar2, ar3_n, ar4)
-  rsel12       = NOR(ar0, ar1, ar2_n, ar3_n, ar4)
-  rsel5        = NOR(ar0_n, ar1, ar2_n, ar3, ar4)
-  rsel10       = NOR(ar0, ar1_n, ar2, ar3_n, ar4)
-  rsel8        = NOR(ar0, ar1, ar2, ar3_n, ar4)
   rsel3        = NOR(ar0_n, ar1_n, ar2, ar3, ar4)
-  rsel13       = NOR(ar0_n, ar1, ar2_n, ar3_n, ar4)
+  rsel12       = NOR(ar0, ar1, ar2_n, ar3_n, ar4)
+  rsel10       = NOR(ar0, ar1_n, ar2, ar3_n, ar4)
   rsel9        = NOR(ar0_n, ar1, ar2, ar3_n, ar4)
+  rsel5        = NOR(ar0_n, ar1, ar2_n, ar3, ar4)
+  rsel8        = NOR(ar0, ar1, ar2, ar3_n, ar4)
   rsel1        = NOR(ar0_n, ar1, ar2, ar3, ar4)
+  rsel13       = NOR(ar0_n, ar1, ar2_n, ar3_n, ar4)
   rsel15       = NOR(ar0_n, ar1_n, ar2_n, ar3_n, ar4)
   rsel14       = NOR(ar0, ar1_n, ar2_n, ar3_n, ar4)
   rs_b         = NOT rs_a
@@ -6288,22 +6288,22 @@ gates
   ra1_pu       = NOT ra1_drv_in
   ra3_drv_in   = NOT ral_n1_s3
   ra4_drv_in   = NOT ral_n1_s4
-  r3_b0_q      = NOT r3_b0_n2
   r3_b1_q      = NOT r3_b1_n2
-  r7_b5_q      = NOT r7_b5_n2
+  r3_b0_q      = NOT r3_b0_n2
   r7_b6_q      = NOT r7_b6_n2
+  r7_b5_q      = NOT r7_b5_n2
   r6_b5_q      = NOT r6_b5_n2
   r6_b6_q      = NOT r6_b6_n2
-  r4_b5_q      = NOT r4_b5_n2
   r4_b6_q      = NOT r4_b6_n2
+  r4_b5_q      = NOT r4_b5_n2
   r0_b4_q      = NOT r0_b4_n2
   r0_b3_q      = NOT r0_b3_n2
   r2_b3_q      = NOT r2_b3_n2
   r2_b4_q      = NOT r2_b4_n2
   r1_b4_q      = NOT r1_b4_n2
   r1_b3_q      = NOT r1_b3_n2
-  ar4          = NOT ar4_n2
   ar3          = NOT ar3_n2
+  ar4          = NOT ar4_n2
   rsel17       = NOR(ar0_n, ar1, ar2, ar3, ar4_n)
   rsel16       = NOR(ar0, ar1, ar2, ar3, ar4_n)
   wr_data_lat  = NOT((e_b & wr_data_sel_n) | wr_data_lat_n)
@@ -6317,20 +6317,20 @@ gates
   cs_b         = NOT cs_a
   rs_c         = NOT rs_b
   rw_d         = NOT rw_c
-  r3_b2_q      = NOT r3_b2_n2
   r3_b3_q      = NOT r3_b3_n2
+  r3_b2_q      = NOT r3_b2_n2
   d0_b         = NOT d0_a
   d0_c         = NOT d0_b
   d1_b         = NOT d1_a
-  r0_b6_q      = NOT r0_b6_n2
   r0_b5_q      = NOT r0_b5_n2
+  r0_b6_q      = NOT r0_b6_n2
   d1_c         = NOT d1_b
   d2_b         = NOT d2_a
   r2_b5_q      = NOT r2_b5_n2
   r2_b6_q      = NOT r2_b6_n2
   d2_c         = NOT d2_b
-  r1_b5_q      = NOT r1_b5_n2
   r1_b6_q      = NOT r1_b6_n2
+  r1_b5_q      = NOT r1_b5_n2
   d3_b         = NOT d3_a
   d3_c         = NOT d3_b
   d1_out_n     = NOT rd_b1
@@ -6355,6 +6355,7 @@ gates
   d7_c         = NOT d7_b
   bd2_rs_n     = NOT rs_d
   cs_d         = NOT cs_c
+  rd_data_e_n  = NOT rd_data_e
   rd_data_e    = NOR(bd2_e_n, bd2_rs_n, bd2_rw_n, cs_d)
   d6_out_n     = NOT rd_b6
   d7_out_n     = NOT rd_b7
@@ -6397,7 +6398,6 @@ gates
   d7_b         = NOT d7_a
   d6_pu        = NOR(d6_out_n, d_hiz)
   d6_pd        = NOR(d6_pu, d_hiz)
-  rd_data_e_n  = NOT rd_data_e
   rd_data_e_b  = NOT rd_data_e_n
   d7_pu        = NOR(d7_out_n, d_hiz)
   d7_pd        = NOR(d7_pu, d_hiz)
