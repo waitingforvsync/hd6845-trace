@@ -1,28 +1,28 @@
 {
  "who": "Matt Godbolt",
- "generated": "2026-12-25T00:57:31+00:00",
+ "generated": "2026-12-25T01:30:33+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6",
   "claude-sonnet-5-6"
  ],
- "responses": 20272,
+ "responses": 20400,
  "first": "2026-11-17T14:25:20.582000+00:00",
- "last": "2026-12-25T00:57:20.142000+00:00",
- "total_cost": 3155.85,
- "review_cost": 1243.01,
+ "last": "2026-12-25T01:30:23.770000+00:00",
+ "total_cost": 3173.37,
+ "review_cost": 1248.81,
  "tokens": {
-  "input": 41588,
-  "output": 25394049,
-  "cache_write_5m": 73812163,
-  "cache_write_1h": 36070118,
-  "cache_read": 4665465532
+  "input": 41846,
+  "output": 25504141,
+  "cache_write_5m": 74600234,
+  "cache_write_1h": 36073681,
+  "cache_read": 4691360694
  },
  "by_model": {
   "claude-fable-5-2": {
-   "cost": 3031.79,
-   "responses": 18607
+   "cost": 3049.31,
+   "responses": 18735
   },
   "claude-opus-5-5": {
    "cost": 53.88,
@@ -47,11 +47,11 @@
  },
  "by_package": {
   "(coordination)": {
-   "cost": 776.45,
+   "cost": 778.14,
    "review_cost": 117.91,
-   "responses": 5727,
+   "responses": 5743,
    "models": {
-    "claude-fable-5-2": 4062,
+    "claude-fable-5-2": 4078,
     "claude-opus-5-5": 528,
     "<synthetic>": 5,
     "claude-sonnet-5-6": 410,
@@ -68,11 +68,11 @@
    }
   },
   "cdp4": {
-   "cost": 207.72,
+   "cost": 207.98,
    "review_cost": 97.82,
-   "responses": 1260,
+   "responses": 1263,
    "models": {
-    "claude-fable-5-2": 1260
+    "claude-fable-5-2": 1263
    }
   },
   "lc2": {
@@ -233,6 +233,14 @@
    "responses": 42,
    "models": {
     "claude-fable-5-2": 42
+   }
+  },
+  "slbus": {
+   "cost": 15.57,
+   "review_cost": 5.79,
+   "responses": 109,
+   "models": {
+    "claude-fable-5-2": 109
    }
   },
   "inprot": {
@@ -449,7 +457,7 @@
   "2026-12-22": 58.68,
   "2026-12-23": 36.56,
   "2026-12-24": 187.03,
-  "2026-12-25": 36.59
+  "2026-12-25": 54.11
  },
  "kept": {
   "cost": 1125.44,
