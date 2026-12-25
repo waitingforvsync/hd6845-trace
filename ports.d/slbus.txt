@@ -1,0 +1,19 @@
+# slbus: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# West: the five poly rows that urch draws to x 4720 (driven in `ur`: the scan line counter's output inverters).
+sl3           P      4720,6498           in   urch's row (it ends at x 4720; slbus draws from x 4700)
+sl2           P      4720,6541           in   urch's row
+sl1           P      4720,6586           in   urch's row
+sl4           P      4720,6626           in   urch's row
+sl0           P      4720,6673           in   urch's row
+# The long metals x 6140-7494: `ras` taps each with a pad of its own and a poly north (pass transistors' channel ends).
+sl3           M      7272,6498           out  ras's tap pad (7272,6498)
+sl2           M      7208,6541           out  ras's tap pad (7208,6541)
+sl1           M      7164,6586           out  ras's tap pad (7164,6586)
+sl4           M      7337,6626           out  ras's tap pad (7337,6626)
+sl0           M      7120,6673           out  ras's tap pad (7120,6673)
+# East: each row ends under rdp1's contact on a pad, from which a counter track of the R5 comparator leaves (gates).
+sl0           P      13508,6780          out  pad (13498,6777), rdp1's contact; R5 comparator bit 0
+sl1           P      13888,6693          out  pad (13885,6690), rdp1's contact; bit 1
+sl2           P      14278,6650          out  pad (14275,6647), rdp1's contact; bit 2
+sl3           P      14670,6607          out  pad (14666,6605), rdp1's contact; bit 3
+sl4           P      15060,6737          out  pad (15056,6735), rdp1's contact; bit 4

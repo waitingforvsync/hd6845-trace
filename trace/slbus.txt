@@ -4,9 +4,10 @@
 # Each line is, west to east: poly, metal over the poly bus x 5000-5450 (pads at x 4925/4968 and
 # 5615/5658), poly, metal (pads at x 6140-6196 and 7438-7494), poly through the central datapath's
 # channel 2 (no contact there), metal with one or two corners at x 11180-11360 (pads at
-# x 11020/11064), poly east. At x 11730-11930 all five step up one line position (nested bends,
-# 3.3x view c5b.png), run on over the logic above the counters and end on the contact of one
-# counter track of the R5 comparator.
+# x 11032/11076), poly east. At x 11735-11931 all five step up one line position (nested bends;
+# legs measured in run 2, 2026-12-24, in both chip-2 shots), run on over the logic above the
+# counters and end on the contact of one counter track of the R5 comparator.
+# `ras` taps each line's long metal with a pad of its own (x 7120-7337, trace/ras.txt).
 @block slbus
 @requires urch
 @requires rdp1
@@ -23,16 +24,16 @@ C 5615,6498
 P 5615,6498 x6152 w=18
 P 6133,6481:6171,6515
 C 6152,6498
-M 6138,6498 x7496 w=20
-P 7463,6481:7501,6515
-C 7482,6498
-P 7482,6498 x11032 w=18
+M 6138,6498 x7460 w=20
+P 7427,6481:7465,6515                 # run 2: the pad is the western one of the two positions (ring x 7435-7456), not x 7482
+C 7446,6498
+P 7446,6498 x11032 w=18
 P 11013,6481:11051,6515
 C 11032,6498
 M 11018,6498 x11345 y6660 w=20
 P 11326,6628:11364,6662
 C 11345,6645
-P 11345,6645 x11760 y6605 x14670 w=18
+P 11345,6650 x11746 y6607 x14670 w=18
 
 # sl2
 P 4700,6541 x4968 w=18
@@ -53,7 +54,7 @@ C 11076,6541
 M 11062,6541 x11305 y6705 w=20
 P 11286,6673:11324,6707
 C 11305,6690
-P 11305,6690 x11797 y6648 x14278 w=18
+P 11305,6693 x11790 y6650 x14278 w=18
 
 # sl1
 P 4700,6586 x4925 w=18
@@ -74,7 +75,7 @@ C 11032,6586
 M 11018,6586 x11270 y6740 x11360 w=20
 P 11326,6723:11364,6757
 C 11345,6740
-P 11345,6740 x11835 y6690 x13888 w=18
+P 11345,6737 x11834 y6693 x13888 w=18
 
 # sl4
 P 4700,6626 x4968 w=18
@@ -95,7 +96,7 @@ C 11074,6626
 M 11060,6626 x11222 y6782 x11320 w=20
 P 11286,6765:11324,6799
 C 11305,6782
-P 11305,6782 x11862 y6732 x15060 w=18
+P 11305,6780 x11876 y6737 x15060 w=18
 
 # sl0
 P 4700,6673 x4925 w=18
@@ -116,4 +117,4 @@ C 11032,6673
 M 11018,6673 x11178 y6826 x11360 w=20
 P 11326,6809:11364,6843
 C 11345,6826
-P 11345,6826 x11915 y6775 x13508 w=18
+P 11345,6824 x11920 y6780 x13508 w=18
