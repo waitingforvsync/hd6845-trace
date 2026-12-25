@@ -1,5 +1,16 @@
 # r9m: where R9's match goes (drawn; it is the input of `rcs_mu`'s inverter)
 
+## Status
+
+Wiring only, 0 transistors, all drawn and joined at both ends (runs 1-2). Four wires: `ra_eq_r9` (R9's match, `cdp1`'s
+row y 4459 to `tla`'s contact (4148,3335)), `tc2_o5175` (bundle line 3, `tl6`'s pad (5845,5043) to `tla`'s track P),
+`sl_eq_r5_n` (`tc2`'s poly at (8192,4676) to the corner (5175,2550), where `eof` carries it on) and the piece of `c4l3`
+east of `cdp1` (to `amr`'s poly at (12782,5550)). `ports.d/r9m.txt`: 8 ports, all joined, no open end
+(`tools/openports.py --prefix r9m`). No `?` item. Run 2 (2026-12-24) was Re-read item R19 over the package's region,
+x 4100-8340, y 2550-4540: no undrawn open diffusion (section "Run 2"); no geometry changed.
+
+## Run 1 (2026-11-16/17): the record
+
 Serial work, 2026-11-16. No trace file. Views in `cache/scratch/rax/`: `eq1.png` ...
 `eq9.png`. Every metal stretch from `tools/follow.py`.
 
@@ -189,10 +200,16 @@ unbroken metal, would decide the break.
 
 ## Not done
 
-The first line's source: the logic block x 12600-12900, y 5600-6400, from the pad at
-about (12786,5570); the split of track P proposed above (for the coordinator); where R9's match goes south of y 3596;
-the other two lines of the bundle; the pads (4270,2640) and (4232,2683) west into the cluster; `rcs_e3`'s metal
-beyond (4494,3813).
+Nothing of this package. What the first run left is drawn by others since (checked 2026-12-24 in the full extraction's
+geometry): the pads (4270,2640) and (4232,2683) and their rows west are `tl4`'s and `tl3`'s, `rcs_e3`'s metal beyond
+(4494,3813) is `tl4`'s, R9's match south of y 3596 is `tl3`'s and `tla`'s, the line's source is `cdp1`'s comparator, and
+`c4l3`'s south end lies on `amr`'s poly. Geometry only, still as drawn: the metals on U3 (x 5842) and U7 (x 6014-6015)
+lie about 6 px off their photo centre lines at y 3120-4320 (`tl6` run 2; same ends).
+
+R19 elsewhere (not this package's): the method of run 2 (`tools/r9m_r19.py`, `tools/r9m_slivers.py`, `tools/r9m_sens.py`)
+has covered x 4100-8340, y 2550-4540 with every trace file loaded, so the parts of `tl4`, `tl5`, `tl6`, `tla`, `tl3`
+and `cdp1` (to x 8340) inside that rectangle need no second pass; the `tl` strips outside it (x 2100-4100, and y
+4540-6350), `cdp1` east of x 8340 and the bottom rows are left.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
@@ -220,3 +237,74 @@ by `tl6` (join 10, contact (5845,5043)).
 - Geometry only, `trace/r9m.txt` not edited (same ends): the metals on U3 (x 5842) and U7 (x 6014-6015) lie with the
   photo's centre line outside the drawn 12 px item at several heights (y 3120-4320; `tools/busl_mdrawn.py h`), so
   they are drawn about 6 px off (`tl6` run 2, Tom Seddon).
+
+## Run 2 (2026-12-24 20:39 -0600): Re-read item R19 over the region, x 4100-8340, y 2550-4540
+
+The item: an open area read as field from the clean shot's green, or from a class map, may be a large open
+diffusion (tracing guide, trap 21). This package's own notes read nothing that way (it is wiring), so the re-read is
+the item's scan of the package's region, **with every trace file loaded** (the region is mostly other packages':
+`tl3`-`tl6`, `tla`, `tcw`, `tc1`, `fld`, `cdp1`'s west edge). No geometry of any file was changed.
+
+**Method.** Two tools propose, views and profiles decide:
+
+- `tools/opendiff.py 4100 2550 8340 4540` (the clean shot green and chip 2's stripped shot red over green by 8 or
+  more): 117 groups, 17 of them drawn as diffusion (all 100 %), 100 not.
+- `tools/wl_open.py` in four tiles of 1,060 px (the two chip-2 shots; its list `D-not-drawn`): 157 groups. The item's
+  status says `opendiff.py` does not see open diffusion in the top-left logic; this tool is the chip-2 reading it
+  asks for there.
+- `tools/r9m_r19.py 4100 2550 8340 4540 --sheets DIR` joins the two lists: 259 groups (two of `opendiff.py`'s 100
+  are dropped as half drawn or more), 53 of them at least 13 px on both sides, in 37 clusters, each rendered at 2x in
+  chip 2's metal shot, chip 2's stripped shot and the clean shot with every trace outlined.
+- `tools/r9m_slivers.py 4100 2550 8340 4540`: the other 206 (under 13 px on one side): 167 lie within 15 px of a
+  drawn metal (that metal's ghost or the gap between two metals: traps 3 and 40), 39 do not.
+
+**Controls** (the item's precaution: the scan must list a known open drain).
+`opendiff.py` lists `tc1`'s driver drains in this region at 100 % drawn (x 7489-7538, y 3395-3483, 2,358 px2;
+x 7373-7408, y 3512-3617; x 7491-7539, y 3663-3738). For the chip-2 rule, `tools/r9m_sens.py` on the four tiles
+(x 4100, 5160, 6220, 7280; each 1,060 px wide, y 2550-4540): of the drawn open diffusion, 58 %, 39 %, 67 % and 69 % of
+the pixels class as diffusion, and of its 104 open pieces of 150 px2 or more, 89 hold a group of 80 px2 or more that
+`D-not-drawn` would have listed had the piece not been drawn (26 of 29, 3 of 4, 31 of 38, 29 of 33). The 15 that
+would have been missed are bands 8-13 px high between gate rows, or strips 12 px wide: narrower than the tool
+classes (its Limits), and never a unit by themselves. So an undrawn open diffusion of 14 px or more on both sides
+would be on the list with about that probability per piece, and an undrawn unit has several pieces.
+
+**Result: nothing undrawn. Every group is one of these** (cluster numbers are `r9m_r19.py`'s; the views are
+`cache/scratch/r9m/sheet01.png` to `sheet13.png`, three clusters each, and `a1.png`, `c6b.png`, `c14.png`,
+`c21.png`, `s1.png`):
+
+| Kind | Clusters (place) | What the photos show |
+|---|---|---|
+| Rim of a pad, or the gap between two poly rows of a bundle, 14-20 px high | 1-5, 7-13, 27, 31, 33, 35, 37 and the `opendiff.py` halves of 17 and 34 (the bundles at y 2550-2850, x 4200-5430 and x 7640-7920; pads at (7314,3057), (4423,3140), (6317,3728), (4502,3832), (4222,3876), (8215,4353), (5674,4421), (7862,4444), (5929,4463), (6471,4508), (7861,4532)) | green in the clean shot with a dark outline on both sides and the poly's salmon directly beyond; in both chip-2 shots a dark band or the pad's ring. An island between two poly rows that passes under neither; no contact |
+| Plain pocket of field between metals | 6, 15-20, 22, 23, 25, 26, 28, 29, 32 and the `wl_open.py` half of 34 (x 4100-4660, y 3960-4540: eleven groups, the largest 4212-4244 x 4273-4357; (6238-6370, 2734-2771); (5795,4099); (6436,4107); (6455,4226); (8099,4154); (8278,4186); (4974,4309); (6757,4353); (6580,4368); (4619,4415); (6352,4449); (5928,4518)) | khaki in the clean shot at the centres (141-163 / 131-153 / 80-106), bounded only by the pink margin and green rim of the metals round it; chip 2's metal shot 165-173 / 135-143 / 84-92; chip 2's stripped shot red over green by -3 to 18; no contact, no poly, no outline of their own. **Local control** (11 x 11 px means, same three shots): the nine drawn open diffusions of 150 px2 or more in x 4100-5000, y 3900-4540 (for instance 4790-4841 x 4193-4305, 4798-4826 x 4425-4540) are red-brown in the clean shot, 84-147 / 70-114 / 56-94 with red over green by 14-48, and red over green by 20-54 in chip 2's stripped shot (seven of nine 24-32); the pockets (4156,4032), (4228,4315), (4398,4400), (4306,4303), (4619,4415), (4223,4182) are 141-156 / 138-143 / 93-100 and 5-12. So here open diffusion is not green in the clean shot at all, which is why `opendiff.py` is blind in the top-left logic, and the chip-2 difference separates the two as the item's status says. `wl_open.py` lists the pockets because its sum threshold (42) was calibrated in the left-centre logic and field reaches 43-58 here. Two centres are not khaki: (6238,2760) lies on a residue blob of chip 1 (in both of its stripped shots, `c6b.png`; absent from both chip-2 shots), and (4255,4220) on the top rim of the pad (4240,4242). Cluster 25, the strip x 4965-4984 between the rail's edge and a gate's outline, was profiled lengthwise and across (`tools/px.py col 4974 4200 4380 6`, `row 4309 4950 5012 3`): 159-166 / 141-147 / 97-104 in the clean shot and red over green by 2-13 in chip 2's stripped shot from y 4260 to y 4338, one colour with the pocket north of it: field |
+| Edge line or its shoulder, of a drawn feature | 21 (6568-6584, 4097-4117), 24 (6619-6658, 4219-4244), 30 (4820-4840, 4412-4518), 36 (4108-4122, 4515-4539) | 21: the 16 px west of the tie loop's outline at x 6590-6597, plain ground beyond (`c21.png`). 24: the top outline of the box that `tcw`/`fld` draw as `B` from y 4233; the photo's outline is at y 4225 (8 px, geometry only, not changed). 30: the east outline of the drawn diffusion frame. 36: a pad's west rim |
+| Field under the middle of a wide rail | 14 (6711-6732, 3943-3987), under `tc1`'s VCC rail | the patch `tcw`'s reviewer left unchecked. The clean shot is green-grey (119-138 / 149-165 / 100-111) down the rail's middle from y 3935 to past y 4040, pink within about 15 px of the rail's edges (x 6690: 191/115/129; x 6750: 191/122/126), with no outline on any side; both metal shots show plain grainy metal with no ring; chip 2's stripped shot fringes with no outline (`c14.png`; `tools/px.py row 3965 6690 6760 4 metal,metal1,acid,acid1,acid1b`). Trap 1's grey-khaki under a rail's centre line, here greener. Not a contact, not a diffusion |
+
+The 39 narrow groups away from a metal: 26 lie 0-9 px from a drawn poly (its rim, not looked at one by one); the
+other thirteen were profiled across (`tools/px.py row` at y 2704, 3206, 4155, 4350, 4092, 4498, 4430 and
+`col 5615`; view `s1.png` for the four in the column x 6254-6437, y 3601-3702): each is the first 4-10 px beside an
+edge line, with field (clean shot 150-162 / 133-152 / 90-105, chip 2's stripped shot red about equal to green)
+running on beyond it, or (x 7163-7167, y 4417-4505) 8 px of field colour between two edge lines.
+
+`wl_open.py` also lists 15 `P-not-drawn` and 6 `P-on-ground` groups: all 2-13 px across, the reddish shoulders of
+edge lines (the widest, drawn poly x 4981-4993, y 3077-3133 in `tl5`, is poly in both chip-2 shots:
+`tools/px.py row 3105 4950 5030 4`), and 35 `D-on-field` groups, the edges of drawn diffusions (the two longest
+along the east edge of `tc1`'s driver drains, x 7529-7545, y 3339-3508 and y 3597-3768). Those are sizes of other
+packages' shapes, not read further here.
+
+**Seen on the way, geometry only, not changed** (other packages' files): `tc1`'s VCC rail is drawn x 6680-6732 at
+y 3900-3990 where the metal is x 6678-6752 in both metal shots (`c14.png`).
+
+## Ports
+
+`ports.d/r9m.txt` (written in run 2 from the drawn ends; each end's partner looked up in the full extraction).
+
+| Name | Layer | Place | Dir | What |
+|---|---|---|---|---|
+| `ra_eq_r9` | P | 8345, 4451-4467 | in | east end on `cdp1`'s row y 4459 |
+| `ra_eq_r9` | M | 4143-4155, 3338 | ? | the metal x 4149 on `tla`'s contact (4148,3335) |
+| `tc2_o5175` | M | 5842-5854, 5045 | in | south end on `tl6`'s pad (5845,5043) |
+| `tc2_o5175` | M | 4142, 3368-3385 | ? | the stub on `tla`'s track P, lower piece (AMB-013) |
+| `sl_eq_r5_n` | P | 8192, 4670-4682 | in | east end of the row y 4676 on `tc2`'s poly |
+| `sl_eq_r5_n` | P | 5167-5183, 2550 | ? | the corner where `eof`'s link C goes on west |
+| `c4l3` | P | 10845, 4668-4684 | ? | west end on `cdp1`'s row y 4676 |
+| `c4l3` | P | 12774-12790, 5550 | ? | south end on `amr`'s poly |

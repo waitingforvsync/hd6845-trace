@@ -1,0 +1,20 @@
+# r9m: ports. Format: NAME  LAYER  X,Y  DIR  note   (ports.d/README.md; tools/ports.py)
+# Wiring only: four wires, each drawn from one neighbour's geometry to another's. DIR is `in` at the end
+# the driver lies beyond, `?` at the other. Written 2026-12-25 (run 2) from the drawn ends; each end's
+# partner was looked up in the full extraction's geometry (which file draws what at that point).
+
+# R9's match (cdp1's comparator -> the step logic in tla)
+ra_eq_r9     P  8345,4451-4467     in   east end on cdp1's row y 4459 (cdp1 draws it to x 8340)
+ra_eq_r9     M  4143-4155,3338     ?    south end of the metal x 4149 on tla's contact (4148,3335): rcs_mu's inverter
+
+# bundle line 3 (tc2's NOR -> tla's track P, lower piece)
+tc2_o5175    M  5842-5854,5045     in   south end on tl6's pad and contact (5845,5043)
+tc2_o5175    M  4142,3368-3385     ?    the stub's west end on tla's track P, lower piece (x 4148): AMB-013
+
+# NOT (scan line = R5), from eof's inverter by tc2's poly, west to tl4's bus line 1
+sl_eq_r5_n   P  8192,4670-4682     in   east end of the row y 4676 on tc2's poly, which turns south there
+sl_eq_r5_n   P  5167-5183,2550     ?    the corner (5175,2550), where eof's link C goes on west (eof: P 5183,2542-2560)
+
+# the piece east of cdp1 (cdp1's through row y 4676 -> amr)
+c4l3         P  10845,4668-4684    ?    west end on cdp1's row y 4676
+c4l3         P  12774-12790,5550   ?    south end on amr's poly (P 12774,5540:12790,5590)
