@@ -1,0 +1,61 @@
+# mrach: wiring channel right of the counters. Ports: notes/blocks/mrach.md, "Ports".
+# A wiring package with no transistor: `in` is the end a signal comes in by (its driver lies beyond), `out` an end it leaves by.
+# NAME       LAYER  X,Y               DIR  note
+# north edge, y 7130
+hsw0         M      13077-13097,7130  out  T0: the 4-bit counter's bit, row r3, north (on in rdp1's file)
+hsw2         M      13120-13140,7130  out  T1: row r1's bit, north
+wr_r5        M      13164-13184,7130  out  T2: R5's write strobe, on north
+hsw1         M      13207-13227,7130  out  T3: row r2's bit, north
+hsw3         M      13251-13271,7130  out  T4: row r0's bit, north
+wr_r3        M      13317-13337,7130  out  the metal x 13327, which T4 steps onto at y 7368: R3's write strobe, on north
+# south edge, y 14695: bd1's tracks k0-k6
+wr_r6        M      13077-13097,14695 in   T0 = bd1's k0
+wr_r5        M      13121-13141,14695 in   T1 = k1
+wr_r7        M      13164-13184,14695 in   T2 = k2
+wr_r3        M      13208-13228,14695 in   T3 = k3
+rc_eq_r6     M      13251-13271,14695 out  T4 = k4
+h_eq_r0half  M      13296-13316,14695 out  T5 = k5
+rst_rc       M      13338-13358,14695 in   T6 = k6 (driver: bd1's inverter)
+# T5 and T6 where this file's metal begins on the datapath's piece of the same track
+h_eq_r0half  M      13306,12845       in   T5 below the staircase, from the step of the datapath's L0 (rdp3)
+rst_rc       M      13348,13475       out  T6 north onto rdp3's piece, which has the pad and contact (13346,12829)
+# west edge: the counters' rows (mra)
+rst_rc       P      11690,7162-7178   out  the band above row r0, west across the array to wl's band H3
+hsw3         P      13045,7271-7292   in   row r0's master output
+hsw2         P      13045,7748-7769   in   row r1
+hsw1         P      13045,8225-8246   in   row r2
+hsw0         P      13045,8702-8723   in   row r3
+r4_b0_q      P      13030,9179-9195   out  line "A" of the channel between rows r3 and r4: R4's bit 0
+r7_b0_q      P      13030,9223-9239   out  line "B": R7's bit 0
+h_eq_r2      P      13030,9373-9389   out  line "F": R2's match, on west
+rc6          P      13045,9443-9459   in   row r4
+rc5          P      13045,9917-9938   in   row r5
+rc4          P      13045,10397-10413 in   row r6
+rc3          P      13045,10957-10978 in   row r7
+rc2          P      13045,11435-11456 in   row r8
+rc1          P      13045,11912-11933 in   row r9
+rc0          P      13045,12389-12410 in   row r10
+hc7          P      13046,13040-13061 in   row r11
+hc6          P      13045,13518-13539 in   row r12
+hc5          P      13045,13994-14015 in   row r13
+hc4          P      13045,14473-14489 in   row r14
+# east edge
+wr_r7        P      13425,7532-7550   out  into rdp1: R7's write strobe
+rc_eq_r6     P      13425,7576-7594   in   from rdp1: R6's match
+wr_r6        P      13425,8290-8307   out  into rdp2: R6's write strobe
+rc_eq_r4     P      13425,8336-8350   in   from rdp2: R4's match, to T6's upper piece
+rc_eq_r4     P      13425,9655-9672   out  from T6's upper piece east again, on in eof's file to bd1's latch
+r4_b0_q      P      13425,9398-9414   in   from rdp2 (piece cb)
+r7_b0_q      P      13425,9439-9455   in   from rdp2 (piece cc)
+h_eq_r2      P      13425,9699-9715   in   from rdp2's L3
+rc6          P      13425,9740-9756   out  into rdp2
+rc5          P      13425,9875-9893   out  into rdp2
+rc4          P      13425,9955-9971   out  into rdp2
+rc3          P      13400,10957-10978 out  into rdp3 (its line from x 13330)
+rc2          P      13400,11435-11456 out  into rdp3
+rc1          P      13400,11912-11933 out  into rdp3
+rc0          P      13400,12389-12410 out  into rdp3
+hc7          P      13400,12995-13013 out  into rdp3
+hc6          P      13400,13408-13425 out  into rdp3
+hc5          P      13425,13884-13902 out  on east in hcj's file to rdp3's c line of slice s6
+hc4          P      13425,14204-14220 out  on east in hcj's file to rdp3's c line of slice s5
