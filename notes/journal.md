@@ -7261,3 +7261,17 @@ The user's decision, after a replay of the 17 past merges in which a branch took
 
 Tested on a throwaway copy with a remote of its own: a plain catch-up, a net renamed on both sides, a name that is another signal's on main, a
 second name kept by an `@alias`, a name put off twice, and an edit of the page.
+
+## 2026-12-25 00:06 UTC  /handoffs6845: a command for applying handoffs
+
+At the user's request. The steps of a handoff pass stood partly in `CLAUDE.md`, partly in `notes/workflow.md`, and partly nowhere; they are now
+in `.claude/skills/handoffs6845/SKILL.md`, and the other two only point to it. The user's decisions: **anyone with write access may run it**, as
+with `/refresh6845`; not in the session that traced what it applies; and what is the owner's to decide (standing rules, the Queue's order, tasks to be
+dropped, another's claim, pull requests) is listed in its report, not done. Written down for the first time: a handoff sent by mistake is removed
+unapplied; every difference `tools/sameconn.py` shows against the last pass is explained; a Re-read item names the blocks still to do; what the pass
+adds of its own is labelled so; `out/` is rebuilt only if what it is made from has changed.
+
+`/trace6845` takes four lessons from earlier runs: a handoff file of its own for each run, read before it is sent; a review's number counted from the
+notes too, not only from the local folders; no new label in a geometry-only fix; and the edit seen to have landed before `sameconn.py` is believed.
+
+The command's checks were run once as written, without the lock and without applying anything. No pass has been made with it yet.

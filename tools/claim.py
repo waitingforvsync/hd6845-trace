@@ -25,8 +25,8 @@ active claim's region unless --overlap-ok is given. Use that only after reading 
 claim and its block notes and agreeing who draws which wires (wiring packages often cross
 other regions; say in --what what you will and will not draw there).
 
-Two names are locks, not packages (LOCKS): `handoffs`, held while a coordinator applies the
-waiting handoffs (user, 2026-12-24), and `rename`, held by a /refresh6845 run. They need no
+Two names are locks, not packages (LOCKS): `handoffs`, held by a /handoffs6845 run
+(user, 2026-12-24), and `rename`, held by a /refresh6845 run. They need no
 --region and no --what. Both jobs edit the master list, notes/operation.md and the journal, so
 only one of the two locks can be held at a time, and `take` refuses one that is held whoever
 holds it, you included: your other session may be at work. If it is refused, stop and leave the

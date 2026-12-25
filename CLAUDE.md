@@ -144,8 +144,8 @@ coordinating session, the owner's.
 - The coordinator alone edits `notes/work-packages.md` (the master list of tracing
   tasks, which must cover the whole die), `notes/ambiguities.md`, `notes/journal.md`,
   `floorplan.txt`, `PLAN.md`, this file and the shared tools, and alone runs
-  `HD_COORD=1 tools/build.py` on main and commits `out/` (except in a `/refresh6845` run, below,
-  which anyone with write access may make). It commits on main with
+  `HD_COORD=1 tools/build.py` on main and commits `out/` (except in a `/handoffs6845` or `/refresh6845`
+  run, below, which anyone with write access may make). It commits on main with
   `HD_COORD=1 tools/ship.sh ...`.
 - Its own tracing follows the workflow too: claim the package first (`tools/claim.py
   take`), so that collaborators do not start on it. **While unsupervised it works
@@ -154,18 +154,11 @@ coordinating session, the owner's.
   priority order of the queue; the one agent it starts per package is the independent
   reviewer, and it waits for it.
 - At the start of every session, and when told a package is in: `git pull`, then
-  `tools/claim.py handoffs`. If any wait, take the lock before reading further:
-  **`tools/claim.py take handoffs`** (user, 2026-12-24). If it says STOP, another session is applying them
-  or refreshing: change nothing, tell the user who holds it, and leave the work to that session. It pulls main,
-  so list the handoffs again after it. Release it when the pass is pushed, or however it ends
-  (`tools/claim.py release handoffs --note "..."`). For each handoff in `handoffs/` (and each pull request, merged
-  first): read the notes and the proposals in the handoff file, spot-check an overlay, run
-  the full extraction (no `TRACE`) and `tools/unsure.py`, apply the proposals (master list
-  status, Re-read items, ambiguities, other blocks' notes, `notes/operation.md`), trim the coarse block in
-  `floorplan.txt` that its `floorplan.d` fragment replaces, rebuild `out/`, write the
-  journal, `git rm` the handoff, push. Claims are the tracers' own: they keep them while
-  they work and release them when they stop; the coordinator releases only a stale one,
-  after asking its owner.
+  `tools/claim.py handoffs`. If any wait, run **`/handoffs6845`** (`.claude/skills/handoffs6845/`; user, 2026-12-25):
+  it takes the lock `handoffs`, checks and applies them, and pushes. Its file holds the steps; do not apply
+  handoffs without it. **Anyone with write access may run it**, in a session that did not trace what it applies.
+  What it finds for the owner to decide it lists and does not do. Claims are the tracers' own: they keep them
+  while they work and release them when they stop; the coordinator releases only a stale one, after asking its owner.
 - **`/refresh6845`** (`.claude/skills/refresh6845/`): rename placeholders the trace has
   identified (checked with `tools/names.py compare`: only names may change), bring
   `notes/operation.md` up to date, rebuild `out/`, journal. Run it after a batch of merges.
@@ -174,24 +167,15 @@ coordinating session, the owner's.
   claim `rename` is the lock that keeps it to one refresh at a time (and to none while handoffs are
   being applied: each lock refuses while the other is held). It puts off renaming what a claimed package
   uses, twice at most (`tools/names.py inuse`), and a branch in flight catches up with
-  `tools/rename.py --catch-up`; where both named a net, **main's name wins** (user, 2026-12-24). Handoffs and the rest of the
-  coordinator's files stay the coordinator's.
-- **Both commands can be invoked by agents** (user, 2026-12-01), not only typed: each has a section
-  "Who runs this" on how to start an agent for it (always with `model: "fable"`) and what changes for one. `/refresh6845` runs
-  in the main checkout of whoever runs it, never in a package's working tree.
-- **Progress and length** (2026-11-30, from the cost analysis of that day: a round cost about
-  27 dollars whatever the piece's size, and the long notes were paid for at every start). At
-  the end of every pass run `.venv/bin/python tools/progress.py --append` and commit
-  `notes/progress.tsv` with the journal: open ends (`tools/openports.py`), undriven nets,
-  uncertain items, firm equations and open re-reads are what measures the work now, not the
-  transistor count. Keep every table row of the master list (Queue, waves, the `rename` row,
-  Re-read list) to what it is, where it stands and what is left: about 600 characters, or about
-  150 for each package where one row covers several and that is more. A handoff's status line
-  or a refresh's result replaces the row's status, it is not appended; cut a longer row down
-  when it is next touched, its history into the journal.
+  `tools/rename.py --catch-up`; where both named a net, **main's name wins** (user, 2026-12-24).
+- **All three commands can be invoked by agents** (user, 2026-12-01), not only typed: each has a section
+  "Who runs this" on how to start an agent for it (`/trace6845` and `/refresh6845` always with `model: "fable"`) and what
+  changes for one. `/handoffs6845` and `/refresh6845` run in the main checkout of whoever runs them, never in a package's working tree.
+- **Progress and length** (2026-11-30): `notes/progress.tsv` measures the work now, not the transistor count:
+  each handoff pass appends a line. Master list rows stay at about 600 characters, and a new status replaces
+  the old one (`notes/workflow.md`, "The master list").
 - Keep the master list covering the whole die: after changing it, `tools/coverage.py`
-  must show no red (untraced and in no package) except empty field and supply metal. Its stricter line, "untraced and in no Queue row", must also hold only empty field, supply metal and the die marking: a partial package or an untraced spot that no Queue row names is picked by no one (2026-11-19). Stacked pull requests: merge the tips (the first round's notes are in
-  the journal, 2026-11-17).
+  must show no red (untraced and in no package) except empty field and supply metal. Its stricter line, "untraced and in no Queue row", must also hold only empty field, supply metal and the die marking: a partial package or an untraced spot that no Queue row names is picked by no one (2026-11-19).
 - Every tracer, whoever: `notes/tracing-guide.md`. Tools run through `tools/t.sh PREFIX
   tool.py ...` (sets `TRACE=PREFIX` so other blocks' unfinished files are not loaded).
 - `trace/examples/` holds worked examples that are not part of the chip's trace.

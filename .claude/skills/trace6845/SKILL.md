@@ -277,8 +277,9 @@ that round only, by you whether you are a session or an agent yourself. Wait for
 change nothing in the package meanwhile. Never reuse or continue an earlier reviewer, and never pass it your reasoning or
 an earlier reviewer's conclusions. Note the commit before each round (`git rev-parse HEAD`).
 Each round has its own image folder, `cache/scratch/PREFIX/review-N/`: N is the next number
-not yet used in `cache/scratch/PREFIX/` (`ls -d cache/scratch/PREFIX/review-*`), counted
-through the whole package, not restarted for each run. Put that number in the brief.
+not yet used, neither in `cache/scratch/PREFIX/` (`ls -d cache/scratch/PREFIX/review-*`) nor in the notes'
+Review section (`grep -n 'Round [0-9]' notes/blocks/PREFIX.md | tail -3`): the folders of rounds made on another
+computer are not here. It counts through the whole package, not restarted for each run. Put that number in the brief.
 
 **A group of more than about a dozen transistors gets its full review in two halves**: two fresh
 agents started together, each with the round-1 brief below for one half of the group's region
@@ -395,6 +396,12 @@ Review section. If either ends `CONNECTIONS DIFFER`, your fix changed a connecti
 the finding looked like: treat it as one. (`tools/names.py compare` is not this test: it is
 for renames, and fails as soon as any transistor's size or position moves.)
 
+Two ways to a wrong answer here. **Make sure the edit landed** (`git diff --stat trace/PREFIX.txt`) before you
+run the two commands, and not in one parallel batch with it: on an unchanged file both say `connections
+identical` (2026-12-19). And **do not add a label or an `@alias`** in a geometry-only fix: `sameconn.py` compares
+the names on each net, so a new name reads as `CONNECTIONS DIFFER`. If a label has to stand on the far side of
+an uncertain stretch, move an existing one of that net there.
+
 Record each round in the notes' **Review** section: round number, full review or fix check,
 date, the pieces it covered, what the reviewer was told to suspect, what it checked and at
 what zoom, each finding, whether it changes a connection, and its outcome. End the round's
@@ -485,7 +492,7 @@ or through `tools/claim.py`: a rejected push is how the repository keeps two mer
 overwriting each other.
 
 **After the push: the next piece, or the handoff.** A merge is not the end of the run. Add what
-this batch gives the coordinator to do to the running file `cache/scratch/PREFIX/handoff.md`
+this batch gives the coordinator to do to this run's file `cache/scratch/PREFIX/handoff-runN.md`
 (step 8). Then, if you have room (a session: its context; an agent: this was not a whole group
 and it has merged fewer than three batches) and the package has more, go back to step 5 for the
 next piece in the same worktree, which has main merged in. Go on to step 8 when you stop.
@@ -499,7 +506,8 @@ they are merged, with the notes' Status and Not done current, so nobody waits fo
 You stop when the package or its group is finished, when your context is getting full, when the
 session ends, or when you release the claim. Never stop with merged work that has no handoff.
 
-`cache/scratch/PREFIX/handoff.md` is a running file: after each merge add that batch's proposals
+`cache/scratch/PREFIX/handoff-runN.md` (N: this run's number, as the notes count the package's runs; a new
+file for each run) is a running file: after each merge add that batch's proposals
 under the headings below; when you stop, make it one text (one Summary, one status line, each
 list merged, an empty heading left out) and send it. It is a list of what the coordinator must
 do, each proposal written out once and in full; it does not repeat the notes:
@@ -527,8 +535,13 @@ do, each proposal written out once and in full; it does not repeat the notes:
 - **Not done**: as in the notes.
 
 ```
-tools/claim.py done PREFIX --merged $(git rev-parse HEAD) --handoff cache/scratch/PREFIX/handoff.md [--continue]
+head -5 cache/scratch/PREFIX/handoff-runN.md      # this run's text? read it before you send it
+tools/claim.py done PREFIX --merged $(git rev-parse HEAD) --handoff cache/scratch/PREFIX/handoff-runN.md [--continue]
 ```
+
+Send it as a command of its own, after you have read the file: **you cannot withdraw a handoff.** Twice an old
+run's text was sent (2026-11-19, 2026-12-24), once because the script that wrote the new one had failed. If it
+happens, run `done` again with the right text, whose first line names the wrong file as one to remove unapplied.
 
 `--merged` is your last merge. This writes the handoff to `handoffs/` on main for the coordinator, who applies it whenever they
 are next on; nothing waits for that. In the same commit it either **keeps your claim**
