@@ -24464,3 +24464,8 @@ drawn: run 105; `eof_w16040`'s two stubs at (9813,17800) and (10356,17885) and t
 - Geometry: line 7771 (`M 9640,17180:9686,17312`): the metal is about 70 px wide, x 9640-9710, y 17200-17290 (`busb`).
 - Pieces `mx1`, `rj` and the DISPTMG sections, "R13's bit, inverted" (`cdp3_hw_c#`): the line carries the bit **as the bus wrote it** (refresh of 2026-12-19, from the
   equations, firm): `cdp3_hw_c#` = NOT `cdp3_h_c#_q1` and `_q1` = NOT `_x`, the node that the write transistor loads; R12's `cdp3_cw_c#` likewise. "Inverted" was said of `_q1`.
+
+## Corrections (coordinator, from the handoffs of 2026-12-24, second pass)
+
+- Port `vcc` (7722-7776, 8460), "not followed to a supply" (piece `d3982`): the wide metal runs on south as `cdp3`'s (body x 7729-7773 at y 8440-8553;
+  `notes/blocks/cdp3.md`, piece `vccw`), down to row H, and is joined to the main VCC by drawn metal (`tools/amr_supply.py --list vcc`).

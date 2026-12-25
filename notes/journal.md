@@ -7275,3 +7275,26 @@ adds of its own is labelled so; `out/` is rebuilt only if what it is made from h
 notes too, not only from the local folders; no new label in a geometry-only fix; and the edit seen to have landed before `sameconn.py` is believed.
 
 The command's checks were run once as written, without the lock and without applying anything. No pass has been made with it yet.
+
+## 2026-12-25 00:16 UTC  Handoffs applied: `cdp3` (R6), `wrs` run 2 (R13, R11, R18, R20); R101 new
+
+Coordinator (Tom Seddon's session, Claude Opus 5.6), the first pass made with `/handoffs6845`. Two handoffs of Matt Godbolt's (Fable 5.2):
+`cdp3` (merged ae4830d1, review rounds 8 and 9) and `wrs` run 2 (merged 5554d59b, review round 1); both claims are released.
+
+**Found.** `cdp3`: line f, R14 as read, is two metals in all six columns. The stub out of row A ends at y 8828 on nothing (`cdp3_a_c#_ffloat`, six
+pieces) and `cdp3_f_c#` begins on the pad of its link: six nets more, no transistor and no equation changed. c0's and c1's VCC rails are drawn, which
+joins three more pieces of VCC to the main one. `wrs`: the four write strobes are as drawn along their whole way, no row steps a track.
+`tools/sameconn.py ec9cea72` over all files: 6 differences, the six floating pieces, all explained.
+
+**Lists.** `cdp3` and `wrs` rows; R6 (left: `cdp4`, `rdp3`, `areg`), R13 (next `slbus`), R18 (left: `slbus`), R11 and R20 without `wrs`; R100 rewritten: two
+VCC pieces and ten VSS pieces are left. The VSS list and the blocks named there are this pass's own reading of `tools/amr_supply.py`, not a handoff's.
+**R101 is new**, as `cdp3`'s handoff proposed: a dark stretch at a pad that every column shows need not be the pad's ring; `cdp2`, `cdp1`, `rdp2`, `larr`
+were closed with a tool that cannot tell. This pass asks for the same test in what is left of R6. Corrections in the notes of `cdp4` and `eof`.
+Not applied, for the owner: the trap line proposed for `notes/tracing-guide.md`.
+
+**Checked here**: line f's gap in c2, c3 (metal and clean shot) and c4 (both metal shots and the clean shot), and both VCC rails in overview, all as
+described; c5-c7 and `wrs` (no connection changed) were not looked at. 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,454 of 1,648
+equations firm, 47 INPUT?, 147 DEPENDS; 557 uncertain items; 0 names outside the glossary, no former names left; 0.2 % untraced and in no Queue row.
+
+`out/`: the netlist, the report and the SVG are rebuilt. The floor plan is left as it was: its sources have not changed, and this computer lacks the
+font it was drawn with, which makes the labels much smaller.
