@@ -9,110 +9,24 @@ there): `tools/cdp4_cand.py` and `tools/cdp4_candh.py` (is this spot on a thin m
 
 ## Status
 
-Traced and shipped (extracts clean: 194 transistors, no errors, no open nets), top to
-bottom: the lower half of row R1 (8-bit latch row, upside down, selector source b),
-channel 1 bus lines, rows A and B (4-way pass-transistor selector per slice), row C
-(pull-down on the selector node, then an 8-bit latch row, selector source d), channel 2
-(row C latch inputs from the left, selector output to the right), row D (6-bit latch
-row under s1..s6, selector source c of s2..s7), supply rails for y 11480-14062.
+Current as of run 16 (2026-12-24). The runs' own write-ups are the sections under Logic; `git log` has the dates.
 
-Run 2 (2026-11-19): **the corner gate group** (x 7550-7870, y 13640-14055; 7 transistors, no
-uncertain item): `cdp4_rst` = NOR of six select rows with one load. With every file loaded the
-extraction is 2380 nets, 4369 transistors, 0 errors, 0 warnings. See "Corner gate group" under Logic.
+- **The array** (x 7600-10850, y 11050-14062; 266 transistors, extracts clean, no uncertain item but the row C cell's
+  stripe S1): row R1 (the comparator of `mac7`..`mac0` with R15, match line `bus_eq_r15`, over R15's latch row), channel
+  1, rows A and B (the read selector of R14-R17 per slice onto node n), row C (the pull-down of n gated by `cdp4_rst`,
+  then R17's latch row), channel 2, row D (R16's six latches), the corner gate group (`cdp4_rst` = NOR of the six read
+  selects R12-R17), and the supply rails.
+- **The read path** (runs 4-11): `rd_b(7-#)` = `cdp4_n_s#` on eight thin tracks east of the array, round the bottom bus
+  to the data output units; `d#_out_n` = NOT `rd_b#` for all eight bits (cell `cdp4_ro`, six copies; D0 and D7 by
+  `dbus`'s and `regs`' inverters).
+- **Through lines** (runs 12-15): `rst_lat` (x 10852) and `cdp4_w10808` (x 10808) from the bottom-centre logic up the
+  datapath's east side and east along y 3592 / y 3636 into `tr1`'s gate row; `dbus_le` to its driver's output box.
+- **Run 16, re-read item R6 with R101's test** ("Re-read item R6" under Logic): every vertical metal of this file in
+  x 7600-11230, y 11045-14075 is one metal between its drawn ends, and at every pad the metal reaches the ring; **no
+  connection changed.** New geometry: the VSS strap x 7858-7906 (y 13650-14060) that hangs from the s1 VSS rail by a
+  band y 13650-13684 and feeds `bc2`'s plate: one piece of VSS fewer (R100).
 
-Run 3 (2026-11-19 21:27 -0600): **the upper half of row R1** (y 11050-11492; 65 transistors, no
-uncertain item): **the comparator of the eight bus lines `mac7`..`mac0` with R15.** Per slice an
-exclusive-OR of the bus line with the R15 latch's `q`, whose output gates a wide pull-down on one
-diffusion wire through the row; the wire has one load east of s0 and is `bus_eq_r15`, the net `busl`
-followed from the row's west end to gate 1 of the NAND beside `cdp3`'s row C. With every file loaded:
-2390 nets, 4437 transistors, 0 errors, 0 warnings. See "Row R1 upper" under Logic.
-
-Run 4 (2026-11-21 14:07 -0600): **the read bus** (x 10840-11230, y 10343-18305; wiring only, 16 contacts, no transistor, no
-uncertain item): the selector's eight output rows `cdp4_n_s0`..`s7` each end east of the array on a pad
-with a contact on one thin metal track, and the same track starts on the end pad of `cdp3`'s bus N row
-`rd_b(7-#)` of the same column: **R12-R17 are read onto one 8-bit bus** (`rd_b(7-#)`, with `cdp4_n_s#` an
-alias). Each track runs on south to a corner in the bottom bus field and turns east. With every file
-loaded: 2517 nets, 4782 transistors, 0 errors, 0 warnings. See "The read bus" under Logic.
-
-Run 5 (2026-11-21 14:28 -0600): **the read bus, columns 1-7, east along the bottom bus to x 16000** (wiring only, 42 pads with
-contacts, 21 poly hops, no transistor, no uncertain item): each of the seven horizontals runs east to a
-pad, hops in poly under the vertical trunks, climbs a diagonal to its row, and hops twice more under
-rails; no tap on the way. With every file loaded: 2517 nets, 4796 transistors, 0 errors, 0 warnings. See
-"The read bus, east" under Logic.
-
-Run 6 (2026-11-21 14:48 -0600): **the read bus, columns 1-7, from x 16000 to their turn north** (wiring only, 13 pads with
-contacts, seven poly columns, no transistor, no uncertain item): each row ends on a pad, a poly column goes
-north under the bundle of horizontal metals, and columns 2-7 step east and come up on six metal tracks
-x 16580-16798 that go on north; column 1's column runs into a gate group at about (16060-16230,
-17290-17480). With every file loaded: 2517 nets, 4796 transistors, 0 errors, 0 warnings. See "The read
-bus, the turn north" under Logic.
-
-Run 7 (2026-11-21 15:06 -0600): **the read bus's six tracks north to their ends: column 7 is data bit 0** (wiring only, five
-pads with contacts, no transistor, no uncertain item). Column 7's track turns east onto the metal `dbus`
-draws from the pad of `rd_b0`, the gate of D0's output chain: **`d0_out_n` = NOT `rd_b0`** in the
-extraction (firm). Columns 2-5 end on pads in the staircase beside `dbus`'s `d5_out_n`..`d2_out_n` pads,
-each with a poly row west toward a column of five units; column 6 ends on a pad whose poly goes round to
-the fifth unit. With every file loaded: 2516 nets, 4796 transistors, 0 errors, 0 warnings. See "The read
-bus, north to the output units" under Logic.
-
-Run 8 (2026-11-21 15:32 -0600): **the data output inverters of bits 5-1** (x 16480-16800, y 15800-16460, in `bd2`'s region;
-cell `cdp4_ro`, five copies, 10 transistors): **`d5_out_n` = NOT `rd_b5`, `d4_out_n` = NOT `rd_b4`,
-`d3_out_n` = NOT `rd_b3`, `d2_out_n` = NOT `rd_b2`, `d1_out_n` = NOT `rd_b1`** (firm), with
-run 7's `d0_out_n` = NOT `rd_b0`: the read bus's column K is data bit 7 - K for K = 2..7, and each
-`d#_out_n` line is drawn by `dbus` to its pad cell. Also the thin metal of `dbus_le` on south through the
-units, marked uncertain over four output boxes (Ambiguity 15). With every file loaded: 2517 nets, 4807
-transistors, 0 errors, 0 warnings. See "The data output inverters" under Logic.
-
-Run 9 (2026-11-21 16:00 -0600): **the sixth data output inverter, on the read bus's column 1** (x 15840-16270, y 17400-17620,
-and its output wire to (17066,18078); 2 transistors by instancing, no uncertain item): a sixth copy of
-`cdp4_ro`: **`d6_out_n` = NOT `rd_b6`** (firm). Its output is drawn by poly, a pad, a thin metal east
-along y 17605 and south, a pad and a poly hop to a pad (17080,18078) below the data bus column; believed
-`d6_out_n`, not yet joined to D6's pad cell then (it carried an open-join label until run 10). With every file loaded: 2518 nets, 4809
-transistors, 0 errors, 0 warnings. See "The sixth output inverter" under Logic.
-
-Run 10 (2026-11-21 16:20 -0600): **the bit 6 line into D6's pad cell: `d6_out_n` = NOT `rd_b6`** (wiring only, three pads
-with contacts, no uncertain item): from run 9's port a thin metal east, a poly hop, a thin metal north on
-x 17602 and a poly row east into the west end of strip 4 of D6's pad cell, one poly with `dpad`'s. So pins
-D0-D6 read R12-R17 through the read bus. With every file loaded: 2517 nets, 4809 transistors, 0 errors,
-0 warnings. See "The bit 6 line" under Logic.
-
-Run 11 (2026-11-21 16:39 -0600): **the bit 7 line into D7's pad cell: `d7_out_n` = NOT `rd_b7`** (wiring only, four pads
-with contacts, no uncertain item): `regs`' inverter output `d7_out_n` from its port (16800,18012) east by
-two hops, south on a thin metal and 800 px of poly column into the west end of strip 4 of D7's pad cell.
-**All eight data pins now read R12-R17 through the read bus: `d#_out_n` = NOT `rd_b#`.** With every
-file loaded: 2516 nets, 4809 transistors, 0 errors, 0 warnings. See "The bit 7 line" under Logic.
-
-Run 12 (2026-11-21 16:59 -0600): **the two thin metals east of the ninth VSS rail** (x 10808 and x 10852; wiring only, four
-pads with contacts, no transistor, no uncertain item): two through lines of 12,100 and 14,060 px with no
-tap, from pads at the top of the datapath's east edge to pads in the bottom-centre logic and the bottom
-bus. **The second is `rst_lat`**: the poly row through its bottom pad bends onto the diagonal `trunks`
-draws from `rst_lat`'s contact (11288,17517) (firm). The first is `cdp4_w10808` (both ends open). With
-every file loaded: 2519 nets, 4812 transistors, 0 errors, 0 warnings. See "The two through lines" under
-Logic.
-
-Run 13 (2026-11-21 17:43 -0600): **`dbus_le` on south from the output inverters to the output box of its driver** (wiring
-only, three pads with contacts, no transistor, no uncertain item of its own): a corner west, a poly hop under
-the VCC rail, a thin metal south on x 16427 and a poly row west under six trunk metals to a framed box at
-(16100-16128, 16850-16876) of an undrawn gate under `bd2`'s VSS rail. With every file loaded: 2519 nets,
-4812 transistors, 0 errors, 0 warnings. See "`dbus_le` to its driver" under Logic.
-
-Run 14 (2026-11-21 18:00 -0600): **the two through lines' top rows east onto gate inputs of the top-right logic** (wiring
-only, four pads with contacts, no transistor, no uncertain item): each row ends on a pad and runs on east
-as a thin metal in `tr1`'s track field; within 700 px each metal has a tap onto a poly that `tr1` draws as
-a gate input: **`rst_lat` is the wire `tr1` called w12265, so `tr1_w12220` = NOT `rst_lat`** (if that
-gate's load tie holds: `tr1`'s mark), and **`cdp4_w10808` is the wire `tr1` called w12005, so `tr1_w11960`
-= NOT `cdp4_w10808`**. The metals are drawn to x 12400 and run on to more taps. With every file loaded:
-2517 nets, 4812 transistors, 0 errors, 0 warnings. See "The top rows east" under Logic.
-
-Run 15 (2026-11-21 18:13 -0600): **the two metals on east to their ends** (wiring only, four pads with contacts, no
-transistor, no uncertain item): `rst_lat`'s along y 3592 to a corner, north to y 3550 and east to an end pad
-(14016,3551), with one more tap (13821,3549); `cdp4_w10808`'s along y 3636 to an end pad (13560,3636), with
-one more tap (13345,3636). From each of the four a poly runs south into `tr1`'s gate row, where it is a gate
-input (drawn to y 3675: ports; the gates are not drawn). With every file loaded: 2517 nets, 4812
-transistors, 0 errors, 0 warnings. See "The two metals east to their ends" under Logic.
-
-Not traced: the rest of the wiring right of x 10600 (the two thin metals x 10809 and x 10853, the rails'
-ends) and below y 14060.
+With every file loaded: 2580 nets, 5421 transistors, 0 errors, 0 warnings.
 
 ## Conventions
 
@@ -893,6 +807,128 @@ Why the diffusion is on the inside of the outline: the load's box has a metal co
 across it, so it is diffusion, and the outline's U-turn puts the bus on the same side. The
 islands are closed curves inside it, so they are the other class.
 
+### Re-read item R6, with R101's test at every pad (run 16, 2026-12-24 18:40 -0600; no connection changed)
+
+R6 asks of every line drawn once at full length through many rows: one metal, or pieces on different nets (trap 11)?
+R101 adds, after `cdp3`'s line f: a dark stretch at a pad that every column shows need not be the pad's ring, so at each
+pad the metal itself must be seen beyond the ring. Read: every vertical metal of this file in x 7600-11230, y
+11045-14075. Not read: any poly (R48, R74), the read bus south of y 13800, the through lines outside y 10300-14100.
+
+Method. `tools/rdp2_r6.py dark` (stretches with no metal in either metal shot, slice against slice); `tools/cdp4_r6.py`
+(new: `col`, one line in every slice row by row in both metal shots and the clean shot; `pad`, from a contact's centre
+outwards, how many rows the ring is dark before the metal's body is back for three rows, per chip); `tools/eof_edgepair.py`
+(the metal's two edge lines row by row, and `--layers acid1b` for the control: a line the clean shot also has is not the
+metal's); `tools/cdp3_mrow.py` and `tools/busl_mdrawn.py` (wide metal, and metal no file draws). The clean shot's khaki
+against tan does not separate open ground from diffusion in this block (tan with or without metal, "Conventions"), so
+`cdp4_r6.py`'s `K` is not evidence here; its `p` (pink: field under metal) against `G`/`d` beyond a metal's end is: the
+controls are the stubs of s0 and s1, below. Views in `cache/scratch/cdp4/r6/` (not in git).
+
+**Piece `a`: the a tracks (`cdp3`'s line f) are one metal from `cdp3` to row A's contact, in all six slices.**
+
+- The control, the stubs of s0 and s1 at the a position (x 7729, 8119): `.venv/bin/python tools/cdp4_r6.py col 8511
+  11040 11090 --dx "-782 -392 0 391 782 1172 1562 1953"` and `... col 8511 11822 11872 ...`: the stubs begin at y 11070
+  and end at y 11844; beyond each end both metal shots are below 176 and the clean shot is dark or green (open). On the
+  same rows s2..s7 are `##p` without a break (both shots 200 and more, the clean shot protected pink). So in s2..s7 the
+  row's own piece is one metal with `cdp3`'s line f to the north and with the track into channel 1 to the south; the
+  stub `cdp3` found in its row A (ending 16 px from the link's pad) has no counterpart here.
+- The 13 px bar y 11038-11050 that five of six tracks show: `tools/eof_edgepair.py 8501 8521 10990 11056` (and x 9293,
+  10464): both edge lines on every row from y 11040 in both chips, at most 6 rows running with neither further north.
+- `rdp2_r6.py dark 11000 12400 8 7729 8119 8511 8902 9293 9683 10073 10464 --min 12`: nothing in s2..s7 between y
+  11650 and y 12190 (the stubs' columns list the bus rows of channel 1 from y 11844 on, bare of metal). The stretches of
+  20 px and more inside the row: 29 px at (8511, 11284-11312), 19-20 px there in three more columns; 21 px at (8902,
+  11355-11375); 21 px at (10464, 11748-11768). `eof_edgepair.py X-10 X+10 ...` on each: at 8511 and 8902 both lines on every row in
+  chip 1 and on all but 8 rows (the west one alone) in chip 2; at 10464 both or one on all but 1-3 rows in each chip; no
+  line in the clean shot at 8902 and 10464 (at 8511 the clean shot has the east one on 17 rows: a box's edge beneath;
+  the west one is the metal's). s7's is a dim stretch, not a
+  break: `tools/t.sh cdp4 px.py row 11768 10444 10484 2 metal,metal1,acid1b` against s6 (`row 11768 10053 10093`): the
+  same body between the same two lines, 128-139 in chip 2 where s6 has 203, 166-169 against 180 in chip 1, the clean
+  shot alike (249-253/177-186: poly under metal).
+- The jog in channel 1 (y 12178, x 8467-8509): `.venv/bin/python tools/cdp4_r6.py hmax 8466 8516 12160 12196 --dx "0 391 781
+  1170 1560 1951"`: the brightest red over those rows is 189 or more on every second column in both chips in all six
+  slices (the jog is 44 px of plain metal).
+- At row A's contact (8467,12352): `cdp4_r6.py pad 8467 12352 N --dx "0 391 781 1170 1560 1951"`: chip 1 has the body
+  back 7-10 rows from the hole in all six (chip 2 18-20: the land's edge beside the ring).
+
+**Piece `lines`: the other tracks, one metal each between their drawn ends; at every pad the metal reaches the ring.**
+
+- Bit lines (`cdp3_bl_c#`, x 8466 + dx) from y 11048 to the latch's contact (y 11809): `rdp2_r6.py dark 11040 11850 9
+  7687 8076 8466 8857 9248 9638 10028 10419 --min 12`: bars of 13-21 px, all eight alike (the longest, y 11282-11302:
+  `eof_edgepair.py 8455 8477 11278 11306`: the east line on 28-29 of 29 rows in both chips, in the clean shot on one). North of
+  the contact both lines run to y 11788 and the ring is 5-10 rows (`tools/cdp4_ep.sh`, a loop over
+  `eof_edgepair.py 8455 8477 11766 11800`, per slice). The 36 px south of the contact (to y 11845) is a tab: 8-12 rows
+  with neither line between the ring and it, the same in every slice; it ends on open ground and joins nothing.
+- Bus taps (`mac#`'s metal, x 8556 + dx, y 11062-11795 and on to its pad in channel 1): two contacts on the way,
+  (8556,11261) and (8556,11449), each with 16-27 px of dark on either side in every slice (the pattern R101 warns of).
+  `eof_edgepair.py 8545 8567 11454 11482`: 9 rows with neither line (the ring), then both lines on every row from y
+  11469 in both chips, none of them in the clean shot (`--layers acid1b`: neither on 25 of 29 rows); `... 11424 11448`:
+  both to y 11431-11433, then the east one, then 5-11 rows of ring; `... 11240 11260`: both on 18-20 of 21 rows; `... 11268 11296` in all eight slices:
+  the west line on 27-29 of 29 rows in chip 2 in every slice, and in chip 1 on 23-29 in seven slices and 16 in s2 (6
+  rows with neither); the east one is hidden where the pad's poly leaves east (y 11261-11283); the clean shot has the
+  west line on 9 rows only. So the tap is one metal through both contacts. The other
+  odd stretches (21 px at (7773 and 10115, 11489-11509)): both lines on every row in both chips. Its foot on the bus
+  row's pad (y 12180 in s0 to y 11877 in s7): `cdp4_r6.py pad 8555 12093 N --dx ... --dy "87 44 0 -41 -85 -129 -171
+  -216"`: 12-19 rows in chip 2 and 17-21 in chip 1 (but chip 2 32 in s6, where chip 1 has 19).
+- n tracks (x 8555 + dx, from row A's contact y 12352 through row B's (12653) and the pull-down's (12830) to the pad in
+  channel 2): `rdp2_r6.py dark 12330 13345 7 ... --min 14`: bars of 14-19 px. `cdp4_r6.py pad` at each contact, both
+  sides: south of 12352, 8-10 rows in chip 2; north of 12653, 7-11 in chip 1 (21 in s5, where `cdp4_r6.py col 8555 12616
+  12656 --dx "781 1170 1560"` shows the same rows as its neighbours: two bars with 6 px of metal between, at the
+  threshold); south of 12653, 7-9 in one chip or both; north of 12830, 8-11 in chip 1 (20 in s2: the same two bars, `col
+  8556 12790 12832 --dx "-391 0 391"`); south of 12830, 6-10 in one chip or both; north of the channel 2 pad, 16-21 in
+  both.
+- b (x 8729 + dx, R15's output pad y 11772 to row A's contact y 12352): no stretch of 14 px; `pad 8722 11772 S`: 4-12
+  rows in chip 1; `pad 8729 12352 N`: 8-9 in chip 1 in five slices, 17-18 in chip 2 in all (s1, s4, s7: 19-21 in chip 1
+  too; `col 8729 12304 12352 --dx "-391 0 781 1951"` has the same rows in all, and `px.py col 8729 12324 12350 1
+  metal,metal1,acid1b` in s2: a bar y 12330-12334 on the land's north edge, a dark line in the clean shot too, then the
+  body at 168-195 in chip 1 on y 12337-12341, dark in chip 2, then the ring). d (row B's contact y 12653 to R17's pad y 13027): one stretch, 22 px at (10289, 12856-12877): the east line on every row and both on 26-29 of 30
+  in both chips, none in the clean shot; `pad 8729 12653 S`: 6-10 in one chip or both, but 20-21 in both in s0 (`cdp4_r6.py col 8729 12652 12700 --dx "-782 -391 0"`: the same rows as s1 and s2, the body
+  back at y 12688 in all three);
+  `pad 8722 13027 N`: 1-12.
+- c (x 8467 + dx from row B's contact, the jog, x 8511 + dx to the link's contact y 13677; s2..s7): bars of 14-17 px;
+  `pad 8466 12653 S`: 7-10 in one chip or both; `pad 8511 13677 N`: 10-20.
+- Row C's in tracks (x 8465 + dx, contact y 12990 to the pad in channel 2): one stretch of 20 px, (8465, 13154-13173):
+  the east line on 26-28 of 28 rows in both chips, none in the clean shot. `pad 8466 12990 S`: 17-23 in both; `pad 8465
+  13420 N` (with the pads' `--dy`): 12-20.
+- Row D: the in tracks (contact y 13749) south to `bc1`'s foot (`dark 13700 14075 9 8074 ... 10026`): bars to 19 px,
+  alike; the output metals x 8727 + dx (the link's contact y 13677 to the pad y 13786): two bars of 14-16 px in all six;
+  `cdp4_ld6`'s metal: two bars of 17 px beside its pad.
+- **The pad sides that read 15-23 rows in both chips** (the pads on poly in channels 1 and 2, the link's contacts, row
+  C's and row D's in contacts): one of each kind read at 1-2 px, `tools/t.sh cdp4 px.py col X Y0 Y1 2
+  metal,metal1,acid1b` at (8465, 13380-13412), (8555, 12058-12092), (8556, 13386-13420), (8466, 12992-13030), (8511,
+  13642-13676), (8727, 13678-13712), (8466, 13712-13790). Each is: the hole, 12-16 px of dark (the ring and the edge of
+  the poly pad or land under it), then **6-10 px of the metal's body at 180-221 in chip 2 and 190-220 in chip 1**, then a
+  bar of 6-10 px (another slice's row, or an edge, beneath) and the metal. The body directly outside the ring is what
+  R101 asks for: `cdp3`'s stub had 6 px and more of bare ground there (105-141 in chip 2) and open green in the clean
+  shot; here the clean shot is protected pink or salmon on those rows. At (8465, 13392) the row profile (`px.py row
+  13392 8440 8492 3`) has the body 165-202 between two edge lines at x 8458 and x 8479.
+- The read bus tracks (x 10897-11157) from their top pads to y 13800: `rdp2_r6.py dark 10400 13800 6 10897 10940 10984
+  11027 11070 11112 11157 --min 14`: nothing between each track's top pad and its pad on the selector's row; at those
+  pads, through which each track runs on, 16-20 rows on both sides in both chips (`cdp4_r6.py pad 10897 13636 N|S --dx
+  "0 43 87 130 173 216 260" --dy "0 -44 -87 -129 -174 -216 -259" --half 5`), the poly-pad picture above. The two
+  through lines (`dark 10300 14100 5 10808 10852 --min 14`): nothing.
+
+**Piece `rails`: every supply rail is one metal.** `rdp2_r6.py dark 11180 14070 20 7622 8013 8404 8795 9185 9574 9964
+10355 10746 --min 14` (VSS): one bar of 14-17 px each at three places; the ninth rail ends at y 13297 (drawn to y
+13300). The s7 rail x 10355, drawn here in two parts (to y 13300, from y 13694), has no break between them: the part
+between is `bc2`'s (`M 10330,13290:10379,13700` in `trace/bc2.txt`). `dark 11040 14070 20 7837 8228 8619 9010 9400
+9789 10179 10570 --min 14` (VCC): bars of 17-19 px; s0's rail leaves x 7837 at y 13560-13590 (west, as the corner
+group draws it); s7's, drawn here to y 13650, runs on (`bc2`'s `M 10547,13640:10598,14140`).
+
+**Piece `strap`: the VSS strap east of the s0 VCC rail (new geometry; R100).**
+
+`.venv/bin/python tools/busl_mdrawn.py h Y 7600 10850 --min 12` at every 70 px from y 11070 to y 14050 lists as
+UNDRAWN only 12 px at (10036-10047, 12190) (the south edge of s6's jog, left) and metal at x 7862-7994, y 13660-14010:
+the "wide metal x 7860-7910" of the corner group's notes. `.venv/bin/python tools/cdp3_mrow.py h 7800 8060 13630 ...
+14080` and `v 13560 13740 7870 7882 7895 7930 7960 7975 7985 --min 8`: a body x 7859-7905 from y 13652 to y 14074 (where
+`bc2`'s plate `M 7857,14050:7907,14249` takes it on), and a band y 13652-13682 from it east to the s1 VSS rail. **The
+band is one metal with the rail**: `tools/t.sh cdp4 px.py row 13660 7960 8004 2 metal,metal1`: 181-229 in chip 2 and
+172-232 in chip 1 on every sample, where the same cut 60 px south (`row 13720`) has the rail's west edge line at x
+7984-7986 (73-84 and 99-108); view `band_join.png` (5x, both metal shots and the clean shot: no vertical line in the
+band's rows; the band's south edge rises to about y 13666 over its last 25 px). Under strap and band the clean shot is
+field (pink) with no box or hole (`strap_q.png`, 2.4x). Drawn: `M 7858,13650:7906,14060`, `M 7858,13650:7996,13684`;
+overlay `strap_after.png`. `tools/amr_supply.py --list vss`: the piece (7641,14050)-(7907,17705) is now part of the
+main one (nine pieces besides it, ten before). `tools/t.sh cdp4 sameconn.py 4187941` and `.venv/bin/python
+tools/sameconn.py 4187941`: `connections identical`, both.
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1039,6 +1075,34 @@ run under it; contacts seen at about (7557,12170) and (7513,12128) (bus s0, s1),
    driver: no other net would be joined.
 
 ## Not done
+
+Nothing of the array is undrawn. What is left is other re-read items and leads outside the array:
+
+- **Re-read items that still name this file**: R48 (the three strobe polys `wr_r15` y 11837, `bc1_ld_a`, `cdp4_ld6`
+  are drawn as straight lines; `cdp3`'s row A has the same cell's strobe as a serpentine); R74 (the poly rows under the
+  rails, drawn from low-zoom views); R66, R71, R73 (the hold device's far side, free poly legs, the s0/s1 stubs at the a
+  position x 7729 / 8119, y 11068-11843, which run 16 found with no arm and both ends on open ground); R11 and R12 (15
+  contacts, 5 `?` items). Run 16 read none of the poly.
+- Geometry only, seen in run 16 and left: the a track's jog of s6 is drawn about 6 px north of its body's south edge
+  (`tools/busl_mdrawn.py h 12190 7600 10850`: 12 px of metal at x 10036-10047 below the drawn jog).
+- The read bus tracks south of y 13800 and the two through lines outside y 10300-14100 were not re-read in run 16
+  (their runs' reviews used the two-chip test along them).
+- **Lead: the gate cluster above the sixth output inverter** (x 15840-16260, y 17100-17410, under `bd2`'s VSS rail):
+  surveyed in run 12, not drawn by this file; the survey is in the record section below this one.
+  Check `tools/undrawn.py 15840 17100 16260 17410` first: `busc` and `bd2` have drawn there since.
+- Leads of runs 4-15 outside the array, each to be checked against what other packages have drawn since (the record
+  section below has each in full): `rst_lat`'s branch south of its port (10789,17700); the four gates of `tr1`'s row at x 13346, 13560,
+  13822, 14044 (y 3690-3800); the unit of `bc2` at (10620-10780, 15750-15860) that drives `cdp4_w10808`; `dbus`'s `d7_c`
+  metal west of (16950,16758); the thin metal x 16762-16780 called `dbus_le` south of `dlat` (not one metal: AMB-056);
+  the gate at (16000-16130, 16770-16960) under `bd2`'s VSS rail; the VCC rail x 16515 south of y 16440; the third line
+  beside `d6_out_n` and `d7_out_n` (pad (17065,17945)); the poly column x 13706-13730 under the read bus rows; the poly
+  along y 18297 to `rst_ck`'s pad (10900,18470); the structure of AMB-040 (y 11919-12186, east of the tracks).
+- `g_eq_r14`, the other input of the NAND that `bus_eq_r15` enters, and which address bit each bus line is, are
+  `busl`'s and `cdp3`'s.
+
+## Leads and loose ends of runs 1-15 (record, as the Not done list stood before run 16)
+
+Not current: the array's items in it are done or are Re-read items, and other packages have drawn in these places since. Kept for the coordinates.
 
 - (Done, run 3: row R1 upper.) Left from it: `g_eq_r14`, the NAND's other input (not followed); which
   address bit each bus line is; the three thin vertical metals east of the ninth VSS rail (x 10790-10910).

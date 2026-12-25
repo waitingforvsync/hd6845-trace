@@ -27,3 +27,4 @@
 16095,16475:16790,16885  route  dbus_le from its driver to the data input latches | from a gate under the strobe logic's ground rail: a poly row east under six trunk lines, a thin metal north, a hop under the VCC rail and east, then north over the output inverters to the latch column
 10975,3575:12400,3655  route  rst_lat and one more line into the top-right logic's track field | two poly rows under a metal plate to pads, then thin metals east; each taps a gate input of the top-right gate row (rst_lat onto gate C, the other onto inverter A)
 12400,3540:14060,3680  route  rst_lat and one more line along the top-right track field | two thin metals east to their end pads; each has taps and an end pad whose polys go south into the top-right gate row as gate inputs
+7855,13648:8000,14062  power  VSS strap to the bottom-centre logic | a wide metal that hangs from the VSS rail of slice 1 by a band and runs south to the ground plate of the logic below; no contact here
