@@ -937,6 +937,7 @@ Practical, for a run here whose trace changes are all in `trace/eof.txt` (run 6)
 **before** the `Fix eof:` commit, or the merge gate's check 8b sees no model for `bc4`. `tools/costs.py` books each
 response to the packages of the next commit, and in run 6 every stretch of work was followed first by a commit of
 `trace/eof.txt` alone (the notes' commit came 7 s later, in the same second as the response that shipped it).
+(No longer needed, 2026-12-26: `tools/costs.py` books a session's work to the commits of one shipping together, so the order does not matter.)
 
 ## Review
 

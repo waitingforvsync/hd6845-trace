@@ -14,6 +14,9 @@ Each response is attributed to the package whose files (trace/PREFIX.txt (or a f
 such as trace/PREFIX_x.txt), notes/blocks/PREFIX.md, floorplan.d/PREFIX.txt, ports.d/PREFIX.txt) the next commit by NAME touched within six
 hours of it; a response followed by a commit that touches no package, or by none, counts as
 "coordination". A commit touching several packages splits the cost evenly. This is rough.
+Commits up to SHIPPING seconds after that next one count with it, for a main session and for the
+packages it worked on itself: a run whose trace changes are all in trace/eof.txt ships that file and
+its own notes one after the other, and its work belongs to both.
 A subagent that is not a reviewer and neither ran tools/t.sh nor edited a trace file (a side
 task: a tool fix, an investigation) always counts as coordination, and so does a main session
 that never did either and shipped with HD_COORD=1 (the coordinator applying handoffs or running
@@ -344,6 +347,13 @@ def package_commits(who):
     return out
 
 
+# Commits this close after the next one are one shipping with it (see tally). bc4 run 6, 2026-12-26: every stretch
+# of its work was followed first by a commit of trace/eof.txt alone, its notes' commit came 7 s later, and the merge
+# gate saw no model for bc4 (check 8b).
+SHIPPING = 60
+SECOND = datetime.timedelta(seconds=1)
+
+
 def tally(rs, commits):
     """The totals of these responses and their split by model, package and day, unrounded."""
     times = [c[0] for c in commits]
@@ -363,18 +373,23 @@ def tally(rs, commits):
         r['by_model'][model]['cost'] += cost
         r['by_model'][model]['responses'] += 1
         r['by_day'][t.date().isoformat()] += cost
-        i = bisect.bisect_left(times, t)
+        # git keeps whole seconds: a commit of the response's own second is the one this response made
+        i = bisect.bisect_left(times, t.replace(microsecond=0))
         pk = []
         if not side and i < len(commits) and (commits[i][0] - t).total_seconds() <= 6 * 3600:
             pk = sorted(commits[i][1])
             if tt is not None and not review:
-                # the packages this session itself worked on between this response and that commit
+                # the packages this session itself worked on between this response and that commit, and
+                # the same for the commits shipped right after it
                 j = bisect.bisect_left(tt, (t, frozenset()))
-                mine = set()
-                while j < len(tt) and tt[j][0] <= commits[i][0]:
-                    mine |= tt[j][1]
-                    j += 1
-                pk = [p for p in pk if p in mine]
+                mine, pk, k = set(), set(), i
+                while k < len(commits) and (times[k] - times[i]).total_seconds() <= SHIPPING:
+                    while j < len(tt) and tt[j][0] < times[k] + SECOND:
+                        mine |= tt[j][1]
+                        j += 1
+                    pk |= commits[k][1] & mine
+                    k += 1
+                pk = sorted(pk)
         for p in pk or [COORD]:
             by_pkg[p]['cost'] += cost / max(1, len(pk))
             if review:

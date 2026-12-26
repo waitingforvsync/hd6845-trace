@@ -7440,3 +7440,16 @@ contacts and its moved rail were not looked at.
 and in no Queue row, as at the last pass (the picture not looked at again).
 
 `out/` is rebuilt whole (a line of `bc4`'s floor-plan fragment changed); the floor plan's picture is the same pixel for pixel.
+
+## 2026-12-26 22:21 UTC  The guide takes the fringe test's limit; `tools/costs.py` books one shipping together
+
+Both decided by the user after the handoff pass above.
+
+`notes/tracing-guide.md`, trap 46: the fringe test's two-net control must pass in the shot used, at the place itself; where it fails the test says nothing (`bc4` run 7, with its figures and
+what worked there instead). No Re-read item comes of it: R81 already asks for that control and carries the limit since the pass.
+
+`tools/costs.py`: two faults behind the gate's "models seen: none" for `bc4` run 6 (check 8b). A response was booked to the packages of the next commit alone, so with `trace/eof.txt` committed 7 s before the
+notes nothing went to `bc4`; and git's whole-second commit time lies before the response of the same second that made the commit. Now the commits up to 60 s after the next one count with it, only for a main
+session and only for packages it worked on itself (`tools/t.sh`, an edit, a shipping), and times are compared to the second. Reviewers and other subagents are booked as before. Tested on this machine's
+40,453 responses: at run 6's first gate the old tool sees no model for `bc4`, the new one 70 responses, all Fable 5.2; totals, models and days are unchanged, no package gains a model it did not have, and $76 of
+$1,046 move from coordination to packages. `costs/Tom_Seddon.json` is written again with it; the other reports change when their owners next run the tool.

@@ -1081,6 +1081,11 @@ Traps, all of them real:
    carry-in poly beside line H's stem, 40 px from the box in question). Width can refuse a join (22 px, three lines), not make one.
    What does: field's own colour, or its absence, in a shot that shows it at 1 px, with a certain two-net junction of the same cell
    beside it (`tools/larr_hjoin.py fringe`). R81.
+   **That control must pass in the shot used, at the place itself** (2026-12-26, `bc4` run 7): chip 1's fringed stripped shot does not show
+   ground in its own colour everywhere. In the bottom-centre logic, along a certain field gap (x 9784-9832, y 16784-16795), its red minus
+   green runs from -39 to +31 within 30 px; and chip 2's two shots have red about 1 px west of green along rows there, so every west-facing
+   slope reads red. Where the control fails the test says nothing, either way. What worked there: the band's tint (green over red) in chip
+   1's metal shot against the same gap a few rows on, where it is certainly field (0.63-0.75 on the box's rows, 0.82-0.95 in the gap).
 47. **A gate row that "ends on nothing" under a thin metal may gate a strip the metal hides.** A thin metal covers a 26 px
    diffusion strip completely in both metal shots, and chip 2's stripped shot shows only the metal's ghost (trap 40). `tcw`'s `rst_c` row
    (y 3903-3921, ending at x 6495) was drawn "with nothing on it" for a month, and AMB-014 had ruled the pull-down out by looking under
