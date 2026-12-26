@@ -8,7 +8,7 @@ and the northern part x 6450-7600, y 6400-10400. Coordinates are metal-shot pixe
 
 ## Status
 
-As of 2026-12-26 11:54 +0000 (run 21, hd6845-runner, Claude Fable 5.2). **The package is finished: both
+As of 2026-12-26 12:33 +0000 (run 21, hd6845-runner, Claude Fable 5.2). **The package is finished: both
 parts are drawn whole, with no uncertain item** (runs 1-20). Run 21 is a re-read under this prefix of what
 `trace/eof.txt` draws in small places elsewhere (Re-read item R16).
 
@@ -24,23 +24,28 @@ parts are drawn whole, with no uncertain item** (runs 1-20). Run 21 is a re-read
   items firm (`cur_eq_q_n`'s row under that rail, `bc1_ld_a`'s thin metal over `cdp4_rst`'s box); R52 and
   R72 worked off for this file. No connection changed.
 - **Run 21** (2026-12-26, section "Run 21"): R16 for `eof`'s channels in the small places, which no region
-  done before held. Batch 1, five pieces, 30 channels (this package's northern part with `cdp2`'s west edge,
-  the cell beside the die marking, the band above the mid-right array, the NOR north of the top-left logic,
-  the clock driver in the bottom band): **every channel is as drawn** in the chip-2 shots; eleven of `eof`'s
-  shapes moved to their edge lines by 6-11 px, no connection changed (`tools/sameconn.py`).
+  done before held: ten places in two batches, 57 channels (30 and 27; 19 of them in the copies l15 and l18 of
+  `tl1`'s latch cells). **Every channel is as drawn** in the chip-2 shots; fourteen of `eof`'s shapes moved to
+  their edge lines by 6-12 px (two loads are narrower for it: `clk_w_n`'s 27 wide, `sl_eq_r5_n`'s 32), one supply
+  contact moved onto its ring, no connection changed (`tools/sameconn.py`; review rounds 21 and 22). With this
+  R16's list for `eof` is worked through everywhere.
 
 ## Not done
 
 Nothing in the package's region. `trace/busl.txt` has no uncertain item and no open end.
 
-**R16 for `eof`, what is left** (`tools/bc2_r16eof.py --list`; 8 channels in four places, none in this
-package's region): `lc1`-`lc3`, 3 channels at x 5612-5835, y 7813-8042; `bl1`, 2 at (4870-4916, 16828-16858)
-and (5520-5566, 16111-16146); `cdp1`, 2 at x 8396-8590, y 4796-4858; `bd1`, 1 at (13937-13992, 15659-15689).
-And the copy l15 of `tl1`'s latch cells that `eof` places in `bc1`'s region has had the text cut only
-(`bc3` run 3). Method: section "Run 21".
+**R16 for `eof`: nothing left.** Every channel `tools/bc2_r16eof.py --list` gives outside the regions of `larr`,
+`bc1`-`bc4` and `tr1` was read in run 21 (section "Run 21": ten places, the method, what was redrawn and what was
+read and left). Not read by it, in those places: pads, the insides of buried-contact boxes, `?` items (R12's),
+whether the two island gates carry contacts (`eof`'s Ambiguity 144), l18 south of y 16330 (in `bc1`'s region),
+and shapes within 5 px of their lines (listed under "Read and left as drawn").
 
-Not read by run 21 in its five places: pads, the insides of buried-contact boxes, `?` items (R12's), and
-shapes within 5 px of their lines (listed in "Run 21", "Read and left as drawn").
+Left to others, seen in run 21:
+
+- `tl1`'s masters `tl1_ua` / `tl1_ub` (Re-read item R35): at the copies l15 and l18 the stack's diffusion begins
+  about 8 px inside the drawn edge, the third pull-down's gate end runs 10-12 px past its diffusion where 4 px
+  are drawn, and the lower stack rows end 6-14 px beyond where they are drawn (section "Run 21", batch 2, L).
+  Geometry only; every gate still crosses its diffusion.
 
 Left to others, seen in run 20:
 
@@ -2386,7 +2391,7 @@ transistor, no new net. `tools/nextwork.py` named Re-read item R16, block `eof`,
 is worked under the prefix that holds each region. What was left of it (`tools/bc2_r16eof.py --list`: 38 channels
 outside the regions of `larr`, `bc1`-`bc4` and `tr1`) lies in ten small clusters, the largest across the east
 edge of this package's northern part. They are taken here as batches of re-read pieces under the one claim, whose
-region names each place; all geometry is `trace/eof.txt`'s, corrected as a named fix (3ad667a4).
+region names each place; all geometry is `trace/eof.txt`'s, corrected as named fixes (3ad667a4, 58dbeb81, 468bf775, f20f7fc1).
 
 **Method**, the same at every place: `tools/tla_r16.py X0 Y0 X1 Y1 --file eof --all --layers
 metal,metal1,acid,acid1b` (each channel cut along and across its gate in four shots); `tools/bc1_r16.py X0 Y0 X1
@@ -2502,14 +2507,15 @@ edge lines. One unit's strips were redrawn (468bf775, piece F); nothing else cha
    four shots, so it was drawn 6-7 px beyond the inside of its line. The tab up into the tie box, `D 8513,4788:
    8529,4830`, is lengthened to y 4836 so that it still overlaps the strip (the tan column down x 8521 has no break
    from y 4790 to y 4841, as `eof`'s comment has it).
-2. The strip under the load, `D 8526,4820:8650,4858` -> `D 8526,4820:8592,4852` and the land `D 8588,4820:
-   8650,4858`. Under the load block and west of it the S line is y 4854-4856 at x 8538-8595 in the two metal shots and
+2. The strip under the load, `D 8526,4820:8650,4858` -> `D 8526,4820:8598,4852` and the land `D 8594,4820:
+   8650,4858` (the split first made at x 8588-8592 left 2 px of the land under the load's poly; moved east after
+   review round 22, f20f7fc1: the line steps south between x 8592 and x 8604). Under the load block and west of it the S line is y 4854-4856 at x 8538-8595 in the two metal shots and
    chip 2's stripped shot (y 4857-4858 in the clean shot); east of the block, on the land with the VCC contact, it is
-   y 4863-4865 (x 8620). N line y 4817 throughout. **The load's channel is 32 wide, not 38.** View `r21_F2.png`
-   (the overlay after the change).
+   y 4863-4865 (x 8620). N line y 4817 throughout. **The load's channel is 32 wide, not 38** (extracted `W/L 32/40`). View `r21_F2.png`
+   (the overlay after the first change).
 
 `.venv/bin/python tools/sameconn.py ef185f55`, `TRACE=eof .venv/bin/python tools/sameconn.py ef185f55` and
-`tools/t.sh busl sameconn.py ef185f55`: `connections identical`. Full extraction: 2580 nets, 5421 transistors,
+`tools/t.sh busl sameconn.py ef185f55`: `connections identical`, before and after the change of f20f7fc1. Full extraction: 2580 nets, 5421 transistors,
 0 errors, 0 warnings, as before.
 
 **Read and left as drawn**:
@@ -2535,7 +2541,11 @@ edge lines. One unit's strips were redrawn (468bf775, piece F); nothing else cha
   item R35(b) names this at the copies further south); the gate at x 8603-8646, y 16283-16305 has its E edge +6 / +7
   in the two metal shots only; the rest (the W edge of the two gates x 8574-8624, the E end of l18's two at x
   8307-8379, one corner of x 8689-8766, y 16241-16267) read +7 to +9 in the metal shots and -6 to -8 in the stripped
-  ones, the two lines of one outline. Nothing is redrawn here: a master's shape is `tl1`'s, and R35 holds it.
+  ones, the two lines of one outline. Two free gate ends of the masters are drawn short (review round 22): the
+  third pull-down's rounded end, drawn 4 px past its diffusion edge, runs 10-12 px past it (l15: diffusion edge
+  x 8736-8739, poly end x 8750-8753 on rows 16108-16120), and l15's lower stack rows, drawn to x 8666 / 8674, end at
+  about x 8680 (the diffusion's W edge is x 8691-8693). Nothing is redrawn here: a master's shape is `tl1`'s, and
+  R35 holds it.
 - `tools/wl_open.py` in the five rectangles: slivers on edge lines and plain ground; nothing undrawn.
 
 ## Review
@@ -3469,6 +3479,50 @@ y 18698-18716), too narrow to class; a dark band across that column at y 18714-1
 insides of tie boxes and pads.
 
 Round 21 (at 8b789db6): no findings that change a connection.
+
+**Run 21, batch 2 (pieces C, B1+B2, F, J, L). Round 22: full review of the batch** (2026-12-26, 12:09 to 12:27
++0000; a fresh Claude Fable 5.2 agent, the 60-image budget, 25 images, in `cache/scratch/busl/review-22/`;
+commit reviewed e884a283).
+
+Told to suspect: in F the two moved edges (the strip's south edge under the load and east of it, the node strip's
+north edge, the tab still unbroken into the strip, the load block across the whole strip); in C whether the two
+arms cross the diffusion's east edge and whether the diffusion is one piece under the rail; in B1 and B2 whether
+each plate spans its box; in J the strip under the thin metal; in L the channel that reads dark in chip 2's
+stripped shot, the two channels under metal and the displaced stack; anything undrawn in the five rectangles.
+
+Checked by it (4x in four shots at F, C, B1, B2, J and L's three parts, 8x at two gate ends of L, 2x overlays of L;
+`tools/bc3_lines.py`, `tools/px.py`, `tools/railprof.py`, `tools/opendiff.py`, `tools/wl_open.py`, `tools/tla_r16.py
+--file tl1`, the extraction): all 27 channels are poly over diffusion with the gate across the whole diffusion and
+the ends on the nets drawn. F: the strip's S line y 4854-4857 at x 8540-8596 and y 4862-4865 from x 8605; the node
+strip's N line y 4827-4829 at x 8472-8506; the tab unbroken tan in the clean shot from y 4806 to y 4842; the load
+block across the strip (lines 4817 / 4855, foot 4871). C: arm 1 crosses the edge line x 5824 and ends at x 5837,
+arm 2 crosses x 5789 and ends at x 5803; under the rail only the gates' and the contact rings' lines. B1, B2: the
+plates run 12-13 px past the box edges. J: strip lines y 15659 / 15689, channel-bright between them under the thin
+metal in the clean shot. L: all 19 on their lines, every free gate end past its diffusion edge. Nothing undrawn.
+
+Findings, both geometry only:
+
+1. F, the land `D 8588,4820:8650,4858` began 2 px inside the load's poly (x 8550-8590), so the load extracted as
+   W/L 35/37, not the 32 wide the notes claimed. **Confirmed** (I had seen the extracted size while the round ran):
+   `tools/bc3_lines.py col 4840 4875 ...`: the S line is y 4854-4856 at x 8584 and x 8592, y 4858-4860 at x 8598,
+   y 4862-4863 at x 8604 and x 8612. Fixed in f20f7fc1: the strip `D 8526,4820:8598,4852`, the land `D 8594,4820:
+   8650,4858`; the load is now `W/L 32/40`.
+2. L, the masters' free gate ends (`tl1`'s geometry, the same nets): the third pull-down's rounded end is drawn
+   4 px past its diffusion edge where the poly runs 10-12 px past it (to about x 8750 in l15, x 8323 in l18);
+   l15's lower stack rows are drawn to x 8666 / 8674 and end at about x 8680, the diffusion's W edge being x 8691.
+   **Confirmed** (`tools/bc3_lines.py row 8715 8765 16108 ..`: lines x 8736-8739, the diffusion's edge, and
+   x 8750-8753, the poly's end, on rows 16108, 16114, 16120 in four shots; `row 8650 8700 16250 ..`: x 8678-8682
+   and x 8691-8693). Not changed: the masters are `tl1`'s, and every copy would move with them; in the handoff
+   for Re-read item R35.
+
+Connections before and after the fix:
+`tools/t.sh busl sameconn.py e884a283`: `connections identical`;
+`.venv/bin/python tools/sameconn.py e884a283`: `connections identical` (and with `TRACE=eof`).
+
+Not checked (the reviewer's list): pads, the insides of buried-contact boxes and the `?` tie items; whether the
+island gates carry contacts; `bd1`'s own geometry in J's rectangle; l18 south of y 16330; `tools/wl_open.py` on L.
+
+Round 22 (at e884a283): no findings that change a connection.
 
 ## Record: the Not done lists of runs 15-19
 
