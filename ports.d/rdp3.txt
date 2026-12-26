@@ -39,14 +39,14 @@ vss          M  15735,10700        -
 vss          M  16125,10700        -
 vss          M  16516,10700        -
 vss          M  16906,10700        -    the ninth rail, east of s7
-vcc          M  13990,10700        -
-vcc          M  14381,10700        -
-vcc          M  14772,10700        -
-vcc          M  15162,10700        -
-vcc          M  15552,10700        -
-vcc          M  15942,10700        -
-vcc          M  16332,10700        -
-vcc          M  16723,10700        -
+vcc          M  13998,10700        -
+vcc          M  14390,10700        -
+vcc          M  14781,10700        -
+vcc          M  15170,10700        -
+vcc          M  15560,10700        -
+vcc          M  15950,10700        -
+vcc          M  16340,10700        -
+vcc          M  16730,10700        -
 # west edge, x 13330
 rc3          P  13330,10954-10976  ?    from L8 north
 rc2          P  13330,11429-11452  ?    from L6 north
@@ -71,14 +71,14 @@ hc5          M  13782,13480        in   L10
 wr_r1        M  13825,13480        in   L11: RA's load strobe
 hc0          P  13861-13881,13480  in
 hc4          M  14108,13480        in
-vss          M  13912,13480        -    the first rail, stepped east at y 12631
-vcc          M  13990,13480        -
+vss          M  13933,14695        -    the first rail, stepped east at y 12631 and again at y 13540-13597; drawn on to bd1's rail, which bd1 draws from y 14690 (run 5)
+vcc          M  14021,14695        -    the first rail, stepped east at y 13475-13505; drawn on to bd1's rail, which bd1 draws from y 14690 (run 5)
 vss          M  14175,13485        -    slice s1's rail runs on into the decode array's VSS bus (run 4)
-vcc          M  14382,13520        -    into the decode array's VCC bus
-vcc          M  14772,13520        -
-vcc          M  15162,13520        -
-vcc          M  15552,13520        -
-vcc          M  15942,13520        -    areg draws the same rail (x 15950) from y 12900
+vcc          M  14391,13520        -    into the decode array's VCC bus
+vcc          M  14781,13520        -
+vcc          M  15171,13520        -
+vcc          M  15560,13520        -
+vcc          M  15951,13520        -    areg draws the same rail (x 15950) from y 12900
 vss          M  16125,13320        -    bends west; areg's from y 12900
 # row AR's outputs and strobe (areg's region begins at x 15800)
 ar0          P  15905,13470-13493  out  q of AR's first cell: contact (15884,13482), poly east
@@ -92,7 +92,7 @@ db_b7        P  16788-16808,12900  ?    going south
 db_b4        M  16818,12900        ?    going south to dlat's bus inverter
 db_b5        M  16862,12900        ?
 db_b6        M  16908,12900        ?
-vcc          M  16262,12900        -    diagonal; areg's from here
+vcc          M  16272,12900        -    diagonal; areg's from here
 vss          M  16428,12900        -    areg's `areg_rail_r` from here
 vcc          M  16515,13065        -    dlat's column rail from y 13060 (run 4)
 vss          M  16689,13065        -    dlat's column rail from y 13060 (run 4)

@@ -24,6 +24,8 @@ Own tools:
   pad), `tools/rdp3_gap.py` (the gap between the latch cell's strap and track at every copy),
   `tools/rdp3_mundrawn.py` (metal in a box that no file draws), `tools/rdp3_rails.py` (a rail's bright body),
   `tools/rdp3_t2.py` (the T2 pieces: edge lines, ends, flanks).
+- Run 5's: `tools/rdp3_r6.py` (from a contact outward along a vertical metal, row by row: the line's edge lines, the
+  pad metal's, the bright body, in both metal shots and the clean shot; R6, R101).
 
 Slice tags and columns: s0..s7 from the left; sK has its VSS rail (left edge of the
 slice) at x 13783 + 390 K, i.e. s(K) = right-datapath column c(K-1); s0 lies left of c0.
@@ -48,14 +50,18 @@ slice) at x 13783 + 390 K, i.e. s(K) = right-datapath column c(K-1); s0 lies lef
 - The R0 match itself (rdp2's `h_eq_r0`) crosses this region in the bundle as
   `h_eq_r0`: in on L2 at (13434,10700), jog left at y 12486, out on L1 at
   (13391,13480) = bd1's track k7. No contact, gate or latch on the way.
-- **Run 4 (2026-12-23), re-read items R11 and R99: no connection changed.** Every pad of the block was measured
-  against every metal that touches or passes it: all as drawn. The sixteen T2 pieces (cell `rdp3_xor`'s floating
-  metal) are 692 px long, not 462, with no contact, pad or arm in any: redrawn. Three stretches of supply rail that
-  no file drew are drawn (slice s1's ground rail on into `decode`'s bus; the two right-hand rails on to `dlat`'s).
-  The latch's strap is bridged to the thin track in none of the 21 copies here (R80's question).
+- **Runs 4 and 5 (2026-12-23, 2026-12-26), re-read items R11, R99 and R6 with R101's test: no connection changed.**
+  Every pad was measured against every metal that touches or passes it (R11); the sixteen T2 pieces (cell
+  `rdp3_xor`'s floating metal) are 692 px long with no contact, pad or arm (R99); the strap is bridged to the thin
+  track in none of the 21 latch copies (R80's question). **Every vertical metal of the file is one metal between its
+  drawn ends, and at each of the 139 pad sides where a line is drawn onto or through a contact the metal is seen up
+  to the hole** (R6, R101: "Run 5"). Supply rails that no file drew are drawn: slice s1's ground rail into
+  `decode`'s bus, the two right-hand rails to `dlat`'s (run 4), **the first ground rail and the first supply rail
+  from y 13480 to `bd1`'s at y 14690** (run 5). The supply rails are drawn on their bodies (run 5).
 - Ports: `ports.d/rdp3.txt` (59 signal ports, every one joined, no open end). The data lines of slices s0..s7 carry
   the names `db_b7`, `db_b0`..`db_b6` (see the ports file), so which slice is which bit is no longer open here.
 - Not done: the other open re-read items that name this block, and details (see the end).
+
 
 ## Inventory
 
@@ -526,6 +532,149 @@ So T2 stays what the notes had: a floating metal, one per slice and band, crossi
 no contact (as `rdp2`'s and `rdp1`'s are). The extended piece touches no contact of the latch (its nearest, the bus
 contact, ends 25 px west).
 
+## Run 5 (2026-12-26): re-read item R6, with R101's test at every pad
+
+Tom Seddon, on Claude Fable 5.2, 2026-12-26 02:21 +0000. R6 asks of every line drawn once at full length through many
+rows: one metal, or pieces on different nets (trap 11)? R101 adds that a dark stretch at a pad proves nothing, so the
+metal itself must be seen up to the pad. Read: every vertical metal of this file (run 4 had read the crossing of y
+10700 and the bundle's tracks). **No connection changed** (`tools/t.sh rdp3 sameconn.py 21d53a51` and
+`.venv/bin/python tools/sameconn.py 21d53a51`: both `connections identical`; 2,580 nets, 5,421 transistors, 0 errors,
+0 warnings). Found and drawn: **the first ground rail and the first supply rail run on south of y 13480 for 1,210 px,
+to `bd1`'s rails, where no file drew them** (piece `rails`); the supply rails were 7-9 px west of their bodies.
+Not read: any poly (R74, R78), the diffusion match strips (R95).
+
+Method, per line: (a) `.venv/bin/python tools/rdp2_r6.py dark` (stretches with no metal in either metal shot, slice
+against slice) or `tools/t.sh rdp3 tl3_thin.py ... --thr 176 --min 14` for a single line; (b) `tools/eof_edgepair.py
+XW XE Y0 Y1 --win 4 --brief` (the two edge lines row by row; a break is 20 rows with neither); (c) at each contact
+`tools/cdp4_r6.py pad` and `col`, and the new `tools/rdp3_r6.py pad X Y N|S --line XW XE [--padl PW PE]`: row by row
+from the hole outward, in both metal shots and the clean shot, whether the line's pair of edge lines (L), the pad
+metal's wider pair (P) or the bright body (#) is seen; `unseen` is the longest run of rows with none, `none` (with
+`--brief`) the longest with not even one line. Controls of that tool: a plain stretch (`run 14715 12010 12050 --line
+14704 14726`: L on every row, the clean shot without the pair); a column with no metal (`run 14673 11690 11730 --line
+14660 14683`: nothing on 41 of 41 rows); **pad sides where the metal certainly stops** (the bundle's L1 south of
+(13391,12438), L8 south of (13694,10745), L5 south of (13565,11920), L4, L0: 10-23 rows unseen, 7-23 with nothing, in
+both chips). (d) `tools/trunks_cross.py v` down every line (scratch loop over its output): no stretch that no file
+draws and no `?` duplicate on any line below. Views in `cache/scratch/rdp3/r6/` (not in git).
+
+### Piece `rails`: the seventeen rails, and two that run on south
+
+- Through the array (y 10690-12450): `rdp2_r6.py dark 10690 12450 20 13783 14174 14565 14955 15345 15735 16125 16516
+  16906 --min 15` (ground): one stretch, 16 px at y 12162-12177 on two rails. `... 13997 14388 14779 15169 15559 15949
+  16339 16730 --min 15` (supply): bars of 15-17 px, three of them on all eight. No break.
+- Below the array: the ground rails x 14175-16125 (y 12430-13290): only their ends, y 13268-13290 on the four that
+  end there (x 14175 and x 16125 run on, as drawn). The supply rails x 14391-15951 (y 12430-13525): nothing.
+- The four right-hand rails that step left (y 12437-12900): unbroken on a view (`rstep_before.png`, 1.6x, with the
+  thin diagonal of `db_b7` from the x 16838 line to the contact (16601,12830), also unbroken).
+- **The first supply rail** (drawn x 13990, to y 13480) steps 22 px east and runs on south over field to `bd1`'s
+  rail (`bd1.txt`, x 13998-14044 from y 14690): `.venv/bin/python tools/rdp3_rails.py 13400 14760 40 14000 --rows`:
+  body x 13998-14042 (chip 2) and x 14000-14043 (chip 1) on every row from y 13500 to y 14760; `tools/t.sh rdp3
+  tl3_thin.py 14000 14040 13500 14700 --thr 176 --min 12`: no dark stretch. Its east edge steps out at y 13475, its
+  west edge in at y 13505. Drawn `M 14021,13475 y14695 w=50`, and the piece above it to y 13505.
+- **The first ground rail** (x 13912 below its step at y 12631) does the same: `rdp3_rails.py 12660 14720 60 13912
+  --rows`: body x 13890-13933 to y 13500, x 13910-13955 from y 13620 to y 14700; `tl3_thin.py 13912 13954 13600
+  14700` and `13892 13931 13470 13600`: no dark stretch. East edge out at y 13540, west edge in at y 13597. Drawn
+  `M 13933,13540 y14695 w=54`, and the piece above it to y 13597. `bd1.txt` has x 13910-13958 from y 14690.
+  Views `rails_step_after.png` (2.6x, both chips, the steps) and `rails_bd1.png` (2.8x, the meeting with `bd1`'s).
+  Under the two stretches (`tools/railprof.py 13908 13958 13600 14700`, `... 13998 14044 13510 14700`): field, one
+  poly row at y 14014-14042, and under the supply rail two pale stripes of 10-16 px at y 14151 and y 14318 that the
+  tool calls diffusion (trap 18; not looked at: no contact ring on the rail there in the dark test).
+  `tools/amr_supply.py --list vss`: `bd1`'s piece (13816,14690)-(13958,16815) is now on the main ground;
+  `--list vcc`: the two pieces R100 lists are one, (13572,5664)-(14046,16900), still fed by no drawn metal (R100).
+- **Redrawn on their bodies** (`rdp3_rails.py 10720 12430 15 ...`, `... 12450 13000 15 ...`: each body 44-46 px, so
+  the metal is about 54): the eight supply rails of the array at x 13998, 14390, 14781, 15170, 15560, 15950, 16340,
+  16730 (were 13990 + 390 k, 56 wide), the five below at x 14391, 14781, 15171, 15560, 15951, the first one's lower
+  piece, and the upper ends of the two right-hand supply rails (x 16340, x 16730). The ground rails' centres were
+  within 3 px (bodies centred x 13780, 14173, 14564, 14954, 15344, 15733, 16124, 16514, 16905) and stay, 60 wide
+  where about 54 fits. In the latch cell the rail's bulge west round its supply contact is drawn (`M 14757,13052
+  y13088 w=30`; `px.py row 12377 14336 14424 3`: the ring's west side 12 px west of the rail's edge line, and the
+  rail notched on the east there). `rdp2`'s rails north of y 10700 are still 8 px west of the same bodies.
+
+### Piece `data`: the eight data lines
+
+- y 10700-12445: `rdp2_r6.py dark 10690 12450 12 13845 14236 14626 15016 15407 15797 16187 16577 --min 12`: bars of
+  12-24 px, fifteen of them in seven or all eight. One slice alone: 37 px at (15797, 11092-11128), 29 px at (16187,
+  11107-11135) (24 px there in the other six): `rdp3_r6.py run 14628 11088 11140 --line 14617 14640 --dx "781 1171
+  1561"`: both edge lines on every row but 3-7, none of them in the clean shot. 20 px at (14236, 12381-12400): the
+  bar and ring north of RA's bus contact, below. `eof_edgepair.py X-9 X+14 10700 12445 --win 4
+  --brief`: both lines on 1,435-1,490 of 1,746 rows (chip 2) and 1,421-1,484 (chip 1); never more than 10 rows with
+  neither.
+- **The bus contact of each latch** (hole centred y 12407 in RA, y 11561 in RB, 5 px north of the cell's `C`):
+  `cdp4_r6.py pad 14625 12412 N|S` gives 17-27 rows of dark north of it in chip 2 and 8-26 in chip 1. `cdp4_r6.py
+  col 14628 12366 12424` and `... 12414 12452 --step 1`, eight slices side by side: north of the hole a ring (y
+  12394-12398), **the body back at 176 or more for y 12388-12392**, an edge bar (y 12380-12386, clean shot protected
+  pink), the line; south a ring (y 12416-12420), the body (y 12421-12427), an edge bar (y 12428-12434), the line.
+  `rdp3_r6.py pad 14628 12407 N|S --line 14617 14640` (and y 11561): never more than 6 rows with nothing, in either
+  chip, at any of the 32 sides (the 6: the bar y 12428-12434); `tools/cdp4_ep.py 14628 11 12372 12400` (and the three other sides): both lines to
+  the ring, the east one on through it, neither in the clean shot.
+- Below the array, slices s1..s5 to row AR (y 12440-13300): `eof_edgepair.py X-8 X+15 12440 13300 --win 4 --brief`:
+  25-26 rows with neither at most, the same rows on all five: the lines end at y 13269 (the cell's piece is drawn to y
+  13277). No stretch of 14 px or more in all five but that end. In the routing zone the bars are the poly rows' edge
+  lines, 8 px each, dark right across the row (`px.py row 12450 15770 15830 3`).
+- s0, s6, s7 to their contacts, and s5's tap (15797,12744): `tl3_thin.py`: no stretch of 14 px; at each contact
+  `rdp3_r6.py pad ... --win 5 --brief`: no row with nothing.
+
+### Piece `c`: the eight c lines
+
+- y 10700-12445: `rdp2_r6.py dark 10690 12450 11 13934 14324 14715 15105 15495 15885 16275 16666 --min 12` (the
+  body lies 3 px east of the drawn centre): bars of 12-26 px, thirteen in all eight. One slice alone: 50 px at
+  (13934, 11432-11481) and 31 px at (14324, 11472-11502): `rdp3_r6.py run 14715 11428 11506 --line 14704 14726 --dx
+  "-781 -391 0"`: both lines on all but 1-6 rows in both chips, none in the clean shot (dim bodies). 19 px at
+  (16666, 10732-10750): **a black blot on chip 1** (x 16653-16677, y 10735-10777: `px.py row 10745 16644 16692 3`,
+  22/13/4 right across); chip 2 has both lines on every row. `eof_edgepair.py X-8 X+14 10780 12445 --win 4
+  --brief`: both lines on 1,494-1,554 of 1,666 rows (chip 2), 1,497-1,552 (chip 1); never more than 8 with neither.
+- **The 32 contacts** (upper y 11936 and lower y 12121 in band A, y 11090 and y 11275 in band B). `cdp4_r6.py pad`:
+  15-20 rows of dark north of every hole and 24-29 south of it, in both chips, in every slice: the picture R101
+  warns of. What lies there, south of an upper contact (`cdp4_r6.py col 14716 11932 11976 --step 1`, `px.py row` at
+  y 11946, 11952, 11955, 11957, 11961, 11975 in slice s2; view `cup_s2.png`, 6x, four shots): the hole to y 11941;
+  **the pad's metal, 33 px wide (edge lines x 14703 and x 14735), on to y 11961**, dark over the poly pad's south
+  edge (y 11950-11953) and dim over 4 rows of field; the edge of the strip y 11963-11978; the line (edge lines x
+  14704 and x 14726, body 211-233) from y 11966. `rdp3_r6.py pad 14716 11936 S --line 14704 14726 --padl 14703
+  14735` (and y 11090): the pad's pair (P) on y 11946-11961 and the line's pair (L) from y 11963 in both chips in
+  all sixteen, **never more than 3 rows unseen**; the east line at x 14735 is not in the clean shot in six of the
+  eight (in s0 it is, for 10 rows), and not on the plain line below (`tools/cdp4_ep.py 14719 16 11980 11996`: west
+  only). Chip 2's stripped shot and chip 1's fringed one have the same two lines 33-38 px apart round field at y
+  11956 (`px.py row 11956 15070 15140 3 acid,acid1`, slice s3), where the plain line has them 24-27 apart (y 12020).
+  The other three sides: upper north, 7 rows unseen at most; the lower contact's two sides at `--win 4 --brief`:
+  4 rows with nothing at most in chip 2 and 8 in chip 1, at all sixteen (run 4 had measured its south side).
+  So each c line is one metal through both contacts of both comparators. A break hidden inside one edge bar (5-8
+  rows) is not excluded by this; it would be narrower than any spacing between two metals seen in this block.
+- Below the array to their contacts: `tl3_thin.py` on each: no stretch of 14 px but 20 px at (14324, 13147-13166),
+  in row AR's cell (the load's tie pad beside the track; both lines on all but 1-4 rows there and at the four spare
+  tracks beside it). `rdp3_r6.py pad` at each of the eight end contacts: no row with nothing.
+
+### Piece `thru`: the line x 16838, the latch's track and strap, row AR's spare tracks
+
+- `db_b7`'s line x 16838 (y 10760-12530): `tl3_thin.py 16830 16846 10760 12530 --thr 176 --min 14`: bars of 15, 18
+  and 17 px (y 11348, 11433, 12279); `eof_edgepair.py 16827 16849 10770 12525 --win 5 --brief`: both lines on
+  1,678 / 1,695 of 1,756 rows, 2 with neither at most. Its edge lines are at x 16829 and x 16852. North of y 10745
+  `rdp2` has it (its copy of the latch's track, y 10567-10832), a bar of 8-10 px at y 10734-10744 between. `bust`
+  draws the same metal a third time (`bust.txt` line 159, x 16839, y 6744-12370, 12 wide); the three agree.
+- The latch's track in rows RA and RB, slices s0..s6: a piece as long as the cell, both ends free and alike in all
+  seven (`cdp4_r6.py col 14892 12152 12186 --half 5` and `... 12416 12450`: begins y 12177, ends y 12425, bare
+  beyond); between the rows its column has no metal (`rdp2_r6.py dark 10700 12450 6 14111 ... 16452 --min 30`:
+  stretches of 100-470 px without metal in s0..s6, none in s7). In row AR (`... dark 12990 13300 6 14502 14892 15282
+  15672 16062`): each begins at y 13021 and ends at y 13272; `cdp4_r6.py col 14502 13258 13312 --half 6`: 18 px of
+  open poly between that end and the output contact's ring, the same in all five. **Its edge lines are at x 14879
+  and x 14900** (`eof_edgepair.py 14880 14900 12200 12400 --win 6`, and in RB and AR): the drawn x 14875-14897 is 3
+  px west and stays. (Run 4's "body x 14888-14896" was its bright core.)
+- Row AR's spare tracks x 14712 + 390 k in ar1..ar4: begin y 13022, end y 13268, as drawn; `hc0`'s runs through.
+- Row RC's c lines (run 4: "narrow, 7 px east"): the two edge lines are at their places from y 10726 on in both
+  chips (`rdp3_r6.py run 14715 10726 10796 --line 14704 14726 --dx 1560`); only the bright core is narrow there.
+
+### Piece `rz`: the routing zone's links and every end pad
+
+- `tl3_thin.py ... --thr 176 --min 14` on the links x 16058 (y 12519-12818), x 15668 (y 12474-12731), x 14065 (y
+  12756-13396), x 14108 (y 12843-13480), x 16818, 16862, 16908 (to y 12900): no stretch. `eof_edgepair.py --win 5
+  --brief` on each: both lines on every row.
+- `rdp3_r6.py pad X Y N|S --line X-10 X+10 --win 5 --reach 40 --brief` at the 43 pad sides on which a metal is drawn
+  to arrive (the eight c ends, three data ends and the tap, the links' eleven, `ar_load`, and the bundle's nineteen):
+  **no row with nothing at 38; 1-2 rows at five** ((16818,12744), (16908,12656), (16296,13023), (13391,12438),
+  (13479,11703)). The three with the
+  longest runs of one line only (10-12 rows): (16908,12656) south, read at 1 px (`cdp4_r6.py col 16908 12656 12700
+  --step 1`, `px.py row` at y 12666, 12672, 12676, 12690): the pad's metal, 33 px wide and dark, down to y 12678,
+  the clean shot protected pink under it, then the line; (16296,13023) and (13479,11703) the same picture (the
+  second read by run 4). The five control sides where a metal stops (above) give 7-23 rows with nothing.
+
 ## Ports
 
 The ports are also in `ports.d/rdp3.txt`, one per line (run 4; `tools/openports.py --prefix rdp3`: 59 signal ports,
@@ -548,7 +697,7 @@ North edge, y 10700 (all metal, all continue into rdp2):
 | `rc_eq_r4` | 13651 (L7) | ? | leaves south on L9; rdp2: its top is a contact at (13649,9919), poly bar from L2's upper piece |
 | `rc3` | 13694 (L8) | ? | turns west at y 10965 |
 | `vss` | 13783 + 390 k (9 rails) | - | |
-| `vcc` | 13990 + 390 k (8 rails) | - | |
+| `vcc` | 13998, 14390, 14781, 15170, 15560, 15950, 16340, 16730 (8 rails; on their bodies since run 5) | - | |
 
 Inside the region at its top: `wr_r0`, contact (13690,10815) on the west end of
 RC's strobe poly (y 10798-10830; the row is rdp2's, the same net as `wr_r0`).
@@ -584,8 +733,8 @@ South edge, y 13480 (metal unless noted):
 | `wr_r1` | 13825 (L11) | jogs to L10 at y 14000: k16 `wr_r1` | in: RA's load strobe |
 | `hc0` | 13871 (poly) | by scan: metal x 13868 from y 13630, k17 `hc0` | |
 | `hc4` | 14108 | (by scan to y 14032) | |
-| `vss` | 13912; 16125 (bending left); 14175 at y 13485 (run 4) | | slice s1's rail runs on into the decode array's ground bus (`decode` draws it from y 13480); the other four end at y 13277 |
-| `vcc` | 13990; 14382..15942 at y 13520 | | into the decode array's VCC bus |
+| `vss` | 13933 at y 14695 (run 5); 16125 (bending left); 14175 at y 13485 (run 4) | | the first rail runs on south, stepping east at y 13540-13597, to `bd1`'s rail (which `bd1` draws from y 14690); slice s1's rail runs on into the decode array's ground bus (`decode` draws it from y 13480); the other four end at y 13277 |
+| `vcc` | 14021 at y 14695 (run 5); 14391, 14781, 15171, 15560, 15951 at y 13520 | | the first rail runs on south, stepping east at y 13475-13505, to `bd1`'s rail (from y 14690); the five into the decode array's VCC bus |
 | `ar0_q`..`s4_q` | contacts 15884,13482; 15839,13437; 15884,13392; 15839,13352 (then poly east) | | `ar0`..`ar3` |
 | `ar4_q` | poly, 16170,13307 going east | | `ar4` |
 | `ar_load` | 16296,13080 going down | | load strobe of row AR (= `ar_load`) |
@@ -596,7 +745,7 @@ Lower right, y 12900 (x > 15800):
 |---|---|---|---|
 | `db_b7` | poly | 16798 | going south |
 | `db_b4`, `s6`, `s7` | metal | 16818, 16862, 16908 | going south: each ends on the output of one of `dlat`'s bus inverters (as does `db_b7` above); none goes further |
-| `vcc` | metal | 16262 (diagonal), 16520 | the second drawn on to (16515,13065), where `dlat`'s column rail begins (run 4) |
+| `vcc` | metal | 16272 (diagonal), 16520 | the second drawn on to (16515,13065), where `dlat`'s column rail begins (run 4) |
 | `vss` | metal | 16428, 16690 | the second drawn on to (16689,13065), `dlat`'s rail (run 4) |
 
 The strobes' identities rest on bd1's table for y 14700 and on the stretch y 13480-14700
@@ -688,14 +837,18 @@ Round 1 (at 6ae99851): no findings.
 
 Nothing is undrawn in the region. What is left is re-reading and what lies outside:
 
-- **Re-read items that name this block and are still open** (`tools/brief.py rdp3` prints them): R6 (each
-  full-length line where it crosses a row boundary: run 4 did the crossing of y 10700 for every rail, data line and c
-  line and the twelve bundle tracks, not the other boundaries), R12 (one `?` item), R15 (the south-edge table against
-  `hcj.md`), R66, R71, R73 (T2 is done by R99; the strap at x 14886 has had its gap to the track measured, not its
-  other flank), R74, R78, R95 (the two match strips, y 11776-11798 and y 10930-10952). Take them in that order.
-- Measured in run 4 and not redrawn, for R6 or R22: the supply rails are drawn 56 wide and 8 px west of their
-  bodies (x 13997 + 390 K, about 52-54 wide), the ground rails 60 wide where 52-54 fits; the latch's thin track is
-  drawn x 14875-14897 and its body is x 14888-14896; in row RC the c line is narrow and 7 px east of the drawn line.
+- **Re-read items that name this block and are still open** (`tools/brief.py rdp3` prints them): R12 (one `?` item:
+  the hold device's strip, `?D 14720,13224:14824,13246`), R15 (the south-edge table against `hcj.md`), R66, R71, R73
+  (T2 is done by R99; the track x 14886, AMB-3's "strap": its gap to the cell's strap x 14832 is measured, run 4,
+  and both its ends are read, run 5; not its east flank), R74 (the routing zone's poly rows under the rails, and the two exits), R78, R95 (the two match strips, y
+  11776-11798 and y 10930-10952). Take them in that order. R6 is done here ("Run 5").
+- R100 (supply metal): the first supply rail is now one drawn metal from `rdp1`'s top (y 5664) to `bd1`'s end (y
+  16900), and still nothing drawn feeds it: `tools/amr_supply.py --list vcc` lists it as (13572,5664)-(14046,16900).
+  Its feed is to be looked for at those two ends. Under it, two pale stripes at y 14151-14166 and y 14318-14327
+  that `tools/railprof.py` calls diffusion were not looked at.
+- Geometry left as it is: the ground rails are 60 wide where about 54 fits (centres within 3 px); the latch's thin
+  track is drawn 3 px west of its edge lines (x 14879 and x 14900); the right-hand rails' diagonals are drawn from a
+  1.6x view. `rdp2`'s supply rails north of y 10700 are 8 px west of the bodies (not this file's).
 - `tools/padjoin.py --file rdp3` still lists fourteen contacts of this file's latch cell as `rdp2` places it (y 8293,
   y 9052 and (13653,8959)), against `bust`'s, `rdp1`'s and `rdp2`'s metals: for R11 at `rdp2`.
 - North of y 10700 everything continues into rdp2: in particular where `h_eq_r2`
@@ -703,7 +856,8 @@ Nothing is undrawn in the region. What is left is re-reading and what lies outsi
 - `h_eq_r1` south of y 13480: bd1's track k8, untraced there. By scan the metal on
   x 13434 runs to about y 15139, with a jog between L2 and L3 at y 15126-15136.
 - The poly pad of `rst_rc` at (13328-13364,12829): where its poly goes west.
-- The stretch y 13480-14700 of the bundle (no package): followed by measurement only.
+- The stretch y 13480-14700 of the bundle (no package): followed by measurement only (its two rails are drawn
+  since run 5).
 - AMB-3: what the strap and T2 are for (both float; T2's extent is now known).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)

@@ -10,3 +10,4 @@
 13400,11690:14340,11770  route  R1 match line exit | poly line from the buried contact in slice s1 west to bundle track L3
 13830,12437:16950,13005  route  bus and counter-line routing | poly cross-unders: bus lines s0, s5, s6, s7 leave to the lower right (s0 also goes up the right edge on x 16838); the eight c lines leave to the lower left
 13330,10700:13840,13480  route  left-edge bundle | twelve vertical tracks stepping one place left at y 12300-12540: write strobes wr_r0 (to R0 above), wr_r2, wr_r1, wr_r4 coming up; R2 match going north, R1 match going south; four c lines going south
+13885,13480:14050,14700  power  first VSS and VCC rails, south | the right datapath's first ground rail and first supply rail running on south over field, each stepping 22 px east, to bd1's rails at y 14690

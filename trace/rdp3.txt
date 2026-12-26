@@ -18,6 +18,7 @@ M 14886,13012 y13277 w=22            # track that sits on the q drain
 M 14832,13112 y13245 w=38            # strap: load gate of inverter 1 down to the output land
 C 14622,13035 s=30x30                # bus to the pass-transistor diffusion
 C 14757,13070 s=30x30                # VCC rail to the land the two loads hang from
+M 14757,13052 y13088 w=30            # the rail's bulge west round that contact (run 5: ring's west side 12 px west of the rail's edge line, px.py row 12377 14336 14424 3)
 C 14825,13128 s=26x26                # strap to poly (load gate = n1)
 C 14835,13217 s=28x30                # strap to the output land
 # (no contact on the 14886 strap: in slice s7 of the array a through line uses this track; notes AMB-3)
@@ -113,6 +114,7 @@ P 15654,13245:15679,13292
 P 16044,13245:16069,13292
 
 # --- supply rails (per slice, vertical), drawn from the bottom edge of band B1 (y 12437)
+# (run 5: the VCC rails are drawn on their bodies, tools/rdp3_rails.py: 7-9 px east of where runs 1-4 had them, 54 wide)
 # down through the routing zone and row AR; they continue upward through the array. VCC rails run on down into the decode array's VCC bus.
 M 14175,12437 y13485 w=60            # this one runs on south of row AR into the decode array's VSS bus (decode.txt, from y 13480): run 4
 M 14565,12437 y13277 w=60
@@ -126,16 +128,16 @@ N M 14955,12950 vss
 N M 15345,12950 vss
 N M 15735,12950 vss
 N M 16125,12950 vss
-M 14382,12437 y13520 w=56
-M 14772,12437 y13520 w=56
-M 15162,12437 y13520 w=56
-M 15552,12437 y13520 w=56
-M 15942,12437 y13520 w=56
-N M 14382,12950 vcc
-N M 14772,12950 vcc
-N M 15162,12950 vcc
-N M 15552,12950 vcc
-N M 15942,12950 vcc
+M 14391,12437 y13520 w=54
+M 14781,12437 y13520 w=54
+M 15171,12437 y13520 w=54
+M 15560,12437 y13520 w=54
+M 15951,12437 y13520 w=54
+N M 14391,12950 vcc
+N M 14781,12950 vcc
+N M 15171,12950 vcc
+N M 15560,12950 vcc
+N M 15951,12950 vcc
 
 # --- sixth VSS rail (right of s4): land and contact for s4's T_a. This rail runs on down.
 D 16096,13100:16140,13202
@@ -436,7 +438,8 @@ C 16903,11281 s=24x40
 # Lines that run through the whole array (y 10700 = top edge of the region, inside the
 # next register row up, which belongs to rdp2).
 # =====================================================================================
-# --- supply rails, straight wide metal (seen continuous in every view of the array)
+# --- supply rails, straight wide metal (seen continuous in every view of the array; run 5, R6: no stretch of 18 px
+# without metal in both chips on any of the seventeen, tools/rdp2_r6.py dark; the VCC rails moved onto their bodies)
 M 13783,10700 y12445 w=60
 N M 13783,11650 vss
 M 14174,10700 y12445 w=60
@@ -455,22 +458,22 @@ M 16516,10700 y12445 w=60
 N M 16516,11650 vss
 M 16906,10700 y12445 w=60
 N M 16906,11650 vss
-M 13990,10700 y12445 w=56
-N M 13990,11650 vcc
-M 14381,10700 y12445 w=56
-N M 14381,11650 vcc
-M 14772,10700 y12445 w=56
-N M 14772,11650 vcc
-M 15162,10700 y12445 w=56
-N M 15162,11650 vcc
-M 15552,10700 y12445 w=56
-N M 15552,11650 vcc
-M 15942,10700 y12445 w=56
-N M 15942,11650 vcc
-M 16332,10700 y12445 w=56
-N M 16332,11650 vcc
-M 16723,10700 y12445 w=56
-N M 16723,11650 vcc
+M 13998,10700 y12445 w=54
+N M 13998,11650 vcc
+M 14390,10700 y12445 w=54
+N M 14390,11650 vcc
+M 14781,10700 y12445 w=54
+N M 14781,11650 vcc
+M 15170,10700 y12445 w=54
+N M 15170,11650 vcc
+M 15560,10700 y12445 w=54
+N M 15560,11650 vcc
+M 15950,10700 y12445 w=54
+N M 15950,11650 vcc
+M 16340,10700 y12445 w=54
+N M 16340,11650 vcc
+M 16730,10700 y12445 w=54
+N M 16730,11650 vcc
 # --- per-slice bus lines (data): contact in every latch cell, nothing else on them here
 M 13845,10700 y12445 w=24
 N M 13845,11650 db_b7
@@ -622,17 +625,23 @@ N M 13651,13400 wr_r0
 # --- first VSS rail below the array: narrows, steps right at y 12631, on down at x 13912
 M 13783,12437 y12640 w=40
 M 13765,12631 x13937 w=38
-M 13912,12612 y13480 w=50
+M 13912,12612 y13597 w=50
 N M 13912,13000 vss
+# run 5: it too runs on south, stepping 22 px east (east edge out at y 13540, west edge in at y 13597), to bd1's rail
+# (bd1.txt, x 13910-13958 from y 14690); no file drew y 13480-14690
+M 13933,13540 y14695 w=54
 # --- first VCC rail (x 13990) runs straight on down
-M 13990,12437 y13480 w=56
-N M 13990,13000 vcc
+M 13998,12437 y13505 w=54
+N M 13998,13000 vcc
+# run 5: it runs on south of y 13480, stepping 22 px east (east edge out at y 13475, west edge in at y 13505), over field to
+# bd1's rail (bd1.txt, x 13998-14044 from y 14690); no file drew y 13480-14690 (tools/rdp3_rails.py 13400 14760 40 14000 --rows)
+M 14021,13475 y14695 w=50
 # --- right-hand rails step left on their way down (drawn to the region's edge y 12900)
-M 16332,12437 16332,12820 16262,12900 w=56
-N M 16332,12600 vcc
+M 16340,12437 16340,12812 16272,12900 w=54
+N M 16340,12600 vcc
 M 16516,12437 16516,12450 16428,12535 16428,12900 w=52
 N M 16428,12700 vss
-M 16723,12437 16723,12555 16520,12745 16520,12900 w=56
+M 16730,12437 16730,12550 16520,12745 16520,12900 w=56
 N M 16520,12850 vcc
 M 16906,12437 16906,12540 16690,12760 16690,12900 w=56
 N M 16690,12850 vss
