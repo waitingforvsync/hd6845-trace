@@ -7324,7 +7324,7 @@ P 10621,18394:10715,18429
 P 10600,18394:10625,18405
 P 10601,18400:10617,18432              # the bar's finger south into the box, over its centre
 D 10600,18414:10616,18450              # the strip's tab north into the box
-B 10596,18409:10618,18436              # tie (buried contact), to its ring (bc4 run 10, firm; was ?B 10596,18407:10620,18441 with ?P, ?D)
+B 10596,18409:10618,18441              # tie (buried contact), to its ring's outer line on the south, y 18440-18442 (bc4 run 10, firm; review round 11; was ?B 10596,18407:10620,18441 with ?P, ?D)
 # ======================================================================
 # Run 107 (2026-12-05), Not done item 3(a): the latch under the VSS rail x 9806-9862 of bc2's centre block
 # that eof_w16040 (the wire bc2 called w15432's rows of run 106) enables. Four pieces: lat16240 (the latch: a mirrored copy of
