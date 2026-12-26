@@ -7378,3 +7378,35 @@ and in no Queue row, as at the last pass (the picture not looked at again).
 
 Decided by the user after the handoff pass above: `notes/tracing-guide.md`, section 5, says to begin the wider piece of a split strip clear of the poly, and to
 read the W/L in the extraction afterwards, since `tools/sameconn.py` says nothing about sizes. Nothing else changes.
+
+## 2026-12-26 14:27 UTC  Refresh
+
+The twenty-seventh refresh, run by Tom Seddon (the owner's session, main checkout, Claude Fable 5.2), the first since 2026-12-24 21:52 UTC.
+It takes in the 19 runs whose handoffs were applied since then (journal, 2026-12-25 00:16 to 2026-12-26 13:57), all re-reads: `cdp3`, `wrs` run 2,
+`mrach` run 2, `cdp4` run 16, `slbus` run 2, `ur` run 8, `rde` run 2, `r9m` runs 2 and 3, `rdp3` run 5, `dpad` run 2, `bc2` runs 14-16, `larr` run 12,
+`tr1` run 3, `bc1` run 3, `bc3` run 3, `busl` run 21. No handoff waited, no one else pushed during the run, and no ambiguity waited for a Fable check.
+
+**Renames: none.** `tools/names.py candidates`, run on the tree of the last refresh's end (db1c63ba) and on this one, gives the same list line for line,
+and the `@alias` lines of all trace files are the same set. The only names new since then are the six floating pieces `cdp3_a_c#_ffloat`, which have
+their glossary row. None of the 19 handoffs proposes a rename, and no uncertain item was made firm (557 as before), so nothing in section 2 has
+moved to section 1. Nothing is put off (`notes/renames-put-off.tsv` does not exist). The master list's `rename` row says so.
+
+`notes/operation.md`: 1,454 of 1,648 equations are firm, 47 INPUT?, 147 DEPENDS, as on 2026-12-24; `tools/unsure.py --equations` differs from that
+day's only in the numbers of two unnamed nets. Changed: the header figures (2,580 nets), the dates of the two counts, and the Re-read range (R1-R102).
+The row on R14 was checked against `cdp3`'s finding that line f is two metals: `cdp3_f_c#` = NOT `cdp4_la_c#_n2` still reaches `cdp4`'s selector, so the
+row stands. The two loads that R16 made narrower are not on the page.
+
+Figures: 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; coverage 95.5 % traced, 99.9 % in some package region, 0.0 % neither; untraced and in
+no Queue row 0.2 %. 0 names outside the glossary, 0 open joins, 0 ports parse errors, no former names in the documents. `out/` rebuilt: identical to
+what the handoff pass of 13:57 committed, so only the cost report changed. The floor plan was looked at round `rdp3`'s new rails and `cdp4`'s strap:
+nothing misplaced. `notes/progress.tsv` has no new line.
+
+**Left unrenamed on purpose**, as at the last two refreshes:
+
+- The toggle (`tcw_m6320`, `tcw_o3240`), latch c (`tcw_c`, `tl5_w4503`) and the latch `fld_a_in` / `tcw_o3820`: named for the field when that is shown.
+- `cdp2_w7128`, `cdp2_w7272` (AMB-048); `tc1_w1`; `tc2_sr_s` (AMB-075); `larr_cin_s0`.
+- Everything in `names.py candidates` section 2 (joined only through an uncertain item), among it `tc1_x1_u` / `tc1_x1` (AMB-020). Of section 1,
+  pin names made by cell templates and the aliases whose glossary rows say why both names are kept (`ar#_q` beside `ar#`, `cdp1_b#_b` beside `ra#_cmp`,
+  the pad cells' `_p` and `_in` names, the counter cells' `_md`, `_mt` and `_tab` pins, `larr`'s and `eof`'s names beside `mac#`, `cdp4_n_s#` beside `rd_b#`).
+
+**Catch-up for branches in flight**: nothing to catch up with.
