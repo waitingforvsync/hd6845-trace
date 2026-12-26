@@ -1110,7 +1110,7 @@
 815	logic	inverter u2: eof_w17000 = NOT eof_w16674	9384,16929:9691,17030	under the W rail below the second latch; out by a thin metal south from the land (9402,16996)
 814	route	eof_w17000 from u2 south	9384,17030:9420,17534	a thin metal x 9402 past bc4's unit and u3 (no contact) to a pad (9402,17516); the pad's row west
 850	logic	cudisp_drv_in NOR3	9668,17220:10028,17578	NOR(bc4_e17127, bc4_w17127, eof_w17427): three wide pull-downs under the E rail's south end, load from the M rail, output pad (9727,17560)
-816	logic	NOR (east rail, y 17127)	9680,17000:10030,17265	bc4_e17127 = NOR(bc4_m17062, bc2_e15690): the mirror image of bc4_w17127 (tie uncertain)
+816	logic	NOR (east rail, y 17127)	9680,17000:10030,17265	bc4_e17127 = NOR(bc4_m17062, bc2_e15690): the mirror image of bc4_w17127 (tie firm since run 9)
 852	route	bc4_e17127	9950,17150:10026,17316	thin metal south to the pad (10006,17300), its row west into the unit east of the E rail
 855	logic	NOR of h_eq_r1_n and eof_w16040 (pull-downs)	10296,17227:10600,17460	eof_w17345: two pull-downs 67/14 side by side under the VSS rail x 10548-10598, gated by the poly of the two bus lines' end pads; the node leaves west by a buried contact, a row and a pad (10397,17343) with a metal north, and east as diffusion to its load (not drawn)
 817	logic	NOR of ck_out and rst_lat	10420,17050:10775,17260	two pull-downs under the ground rail, the load east of it on the supply rail; the output (NOT ck_out in the one character per scan line in which rst_lat is low, else low) leaves west to a pad and north on a thin metal

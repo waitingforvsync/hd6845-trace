@@ -871,6 +871,11 @@ C's two and latch B's `tl1_ua`); latch B's `tl1_ub` and the `tl5_inv` copy were 
 (`notes/blocks/lc2.md`, Ambiguity 18). `bc3`'s copy of `tl5_inv` is firm, read at its own place. **Left**: `bc2`'s copies, and
 those two of `lc2` (R35).
 
+Updated 2026-12-26 (`bc4` runs 6-7, Tom Seddon): `trace/eof.txt`'s two flat copies of the pair in `bc4`'s region are firm. The second latch
+(`eof`'s `lat2`, W rail) is read in chip 1's clean shot and against `tl1`'s three copies; chip 2's stripped shot is dark over its boxes and
+decides nothing there. The fourth (`lat4`, mirrored, in the open) is read in chip 2's two shots and chip 1's metal shot against `tl3`'s latches
+A and B, with the flank test for each diffusion entry; the poly entries are not seen, as at every buried contact (`notes/blocks/bc4.md`, "Run 6", "Run 7").
+
 **Settle by: trace.** The copies still undecided (`bc2`'s, and two of `lc2`'s), each read at its own place (R35). Re-read item R35.
 
 ## AMB-027: the two `?P` joins of `tc2`'s set/reset latch `tc2_sr` (2026-11-18)
@@ -1830,7 +1835,7 @@ read the boxes at (9558,15860), (9552,16007) and (9551,17180) as pass-overs, not
 
 **Settle by: simulate.** `bc2_e15343` is the cursor skew decode for R8 bits 7,6 = 0,0: a break would show in that setting.
 
-## AMB-066: the tie of `bc4_e17127`'s load (2026-11-27)
+## AMB-066: the tie of `bc4_e17127`'s load (2026-11-27)  (resolved 2026-12-26, `bc4` run 9: tied, as drawn)
 
 From `bc4` run 4 (Matt Godbolt; the block's Ambiguity 2; review round 5). `bc4_e17127` = NOR(`bc4_m17062`,
 `bc2_e15690`) is the mirror image of the firm `bc4_w17127` about the M rail's line (x 9663.5). Its load's tie is a
@@ -1839,7 +1844,12 @@ image of the west unit's tie belongs; nothing measured contradicts it (the revie
 against it"); its inside is not read. Without it the load's gate has no connection. **Adopted: tied, as drawn.**
 Would settle it: a sharper shot.
 
-**Settle by: simulate.** `bc4_e17127` is one of the three NORs before `cudisp_drv_in`; without the tie the cursor skew settings would show it.
+**Resolved 2026-12-26** (`bc4` run 9, Tom Seddon, merged 3ad65818; review round 10, at f150a2d4: no findings): read at its own place and drawn firm
+(`B 9760,17163:9792,17197`, the tab `P 9745,17174:9786,17189`, the finger `D 9768,17160:9788,17190`). The north band and the west band read as those of
+two firm copies of the build in the open (`tc1` `B 7722,3350:7752,3399`, `lc1` `B 4880,7340:4914,7376`) in both metal shots and chip 2's stripped shot;
+the twin under the thin metal (`bc4_w17127`'s tie) is tan from the finger through two saddles (113-130 against edges of 46-88) into the centre in chip 1's
+clean shot; the reviewer measured the north band at 10.5 px against 9.8 px for the same box's field-facing ring. Not seen: poly through the box's own
+band, the standing of every buried contact (`notes/blocks/bc4.md`, "Run 9", "T12: how it was read" and Ambiguity 1).
 
 ## AMB-067: `bd2`'s address strobe latch rests on three ties and a pass-over (2026-11-28)
 

@@ -7410,3 +7410,33 @@ nothing misplaced. `notes/progress.tsv` has no new line.
   the pad cells' `_p` and `_in` names, the counter cells' `_md`, `_mt` and `_tab` pins, `larr`'s and `eof`'s names beside `mac#`, `cdp4_n_s#` beside `rd_b#`).
 
 **Catch-up for branches in flight**: nothing to catch up with.
+
+## 2026-12-26 21:52 UTC  Handoffs applied: `areg` (R6), `bc2` (R11), `bc4` (five: R12, R35, R96); R6 done, AMB-066 resolved
+
+Tom Seddon's session (Claude Opus 5.6), with `/handoffs6845`. Seven handoffs of Tom Seddon's runs on Fable 5.2, all re-reads: `areg` run 3 (merged a553f6e3), `bc2` run 17
+(445b745e), `bc4` runs 6-10 (834953f8, 8a042bb9, 3734c223, 3ad65818, dedcf80b; its claim is kept). This session traced and reviewed none of it. None was sent by mistake; `bc4`'s
+fifth status line replaces the first four.
+
+**Found.** No connection changed: `tools/sameconn.py 22adc46f` over all files says `connections identical`. **R6 is done** with `areg`: every full-length line of every array block is read. `bc2`:
+R11's 27 contacts in x 9000-11000, y 14050-18550 are all as drawn. `bc4`: fourteen boxes (39 `?` items) are read at their own places and firm, so of the cursor's chain before the CUDISP pin
+the second and the fourth latch, the inverters' ties, the three skew NORs' ties and the NOR `cudisp_drv_in` are firm, and so is `eof_w16040` = NOT `ck_out`, the enable of the latches open
+while `ck_out` is low. Left on the chain: the first and the third latch's ties, the box on `eof_w17000`'s input (`eof`'s Ambiguity 341) and the thin metal of `bc2_e15343` (AMB-065).
+
+**Lists.** The rows of `areg` and `bc2`-`bc4`. R6 done; R11 (without `bc2` and `trace/eof.txt`'s 17), R12 (518 items, new counts), R35 (left: `bc2`'s own pair), R61, R81 (a limit of the fringe
+test), R96 (without `eof` and, done since 2026-12-23, `r9c`), R102 (the M rail south of y 17540, an E-rail piece). AMB-066 resolved, as `bc4` run 9 proposes; AMB-026 brought up to date. Corrections in the
+notes of `eof` (marked where they stand, and a section at the end), `bc2`, `rdp3`, `bd2`, and in nine rows of `notes/signals.md`; `notes/operation.md` says firm where `tools/unsure.py --equations` does.
+
+**This pass's own.** (1) `bc4` run 6 counts `bc4_w17127` among the equations it made firm; it was firm before (the comparison with the last pass's list): thirteen equations are newly firm, not fourteen, which is
+what the runs' totals say too. (2) `areg`'s remark on rails' diagonals drawn from low-zoom views, left to the coordinator to take or not, is a sentence in R102 (`rdp3`'s three pieces) and not an item of its own:
+geometry only. (3) `notes/operation.md` still called `bc2_e15864` = NOT `eof_w17000` and that metal's three stretches marked; they are plain since `eof` run 128 (2026-12-09), and the page says so now.
+
+**Not taken up, for the owner**: a line on the fringe test's limit for trap 46 of the guide (`bc4` run 7); a change of `tools/costs.py`, or a line in `/trace6845`, for runs whose trace changes are all in
+`trace/eof.txt`: check 8b then sees no model for the package unless its notes are shipped first (`bc4` run 6; the way round is in `notes/blocks/bc4.md`, Not done).
+
+**Checked here** in the photographs with the trace over them: `bc4_e17127`'s tie (AMB-066) and the box of `cudisp_drv_in`'s NOR, both in the two metal shots and chip 2's stripped shot; `eof_w16040`'s tie in the
+metal shots and the clean shot: each box lies on its ring with its poly and diffusion as described; and `areg`'s rails, y 12880-13780, in both metal shots: on the metal's edges. The other eleven boxes, `bc2`'s 27
+contacts and its moved rail were not looked at.
+2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,467 of 1,648 equations firm, 47 INPUT?, 134 DEPENDS; 518 uncertain items; 0 names outside the glossary, no former names left; 0.2 % untraced
+and in no Queue row, as at the last pass (the picture not looked at again).
+
+`out/` is rebuilt whole (a line of `bc4`'s floor-plan fragment changed); the floor plan's picture is the same pixel for pixel.

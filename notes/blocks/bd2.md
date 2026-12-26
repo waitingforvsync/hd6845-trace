@@ -170,7 +170,7 @@ and on the data path; it is what the silicon here says.
 | VCC rail | x 15795-15890, whole height (shared with `sel`'s right-hand column); band y 14745-14805 to areg's inverter rail x 16142-16194 | drawn |
 | VCC land under that rail | x 15850-15898, continuous from y 15682 down at least to y 16120 | drawn in pieces where a load uses it |
 | Ground rail of the left column | x 16008-16058, y 14908 to about 17050; joined by the band y 14908-14960 to `areg_rail_r` | drawn; lower end not looked at |
-| `areg_rail_r` | x 16401-16450 above y 14908; jogs to x 16355-16405 (y 14908-15330), then to x 16312-16362 (y 15400 on), the ground rail of the gate group, which **ends at y 15922** | drawn; the jog between (a slab x 16317-16408, y 15325-15376) by run 11 |
+| `areg_rail_r` | x 16401-16450 above y 14908 (2026-12-26, `areg` run 3: its edge lines are x 16401 and x 16456 above y 14700; this block's piece not measured); jogs to x 16355-16405 (y 14908-15330), then to x 16312-16362 (y 15400 on), the ground rail of the gate group, which **ends at y 15922** | drawn; the jog between (a slab x 16317-16408, y 15325-15376) by run 11 |
 | G1, driver of `wr_stb_n` | 15900-16272 x 15030-15160 | traced |
 | G2, driver of `ar_load` | 15895-16272 x 15225-15360 | traced |
 | Row 1 (latch, Q side) | 15900-16150 x 15500-15715 | traced |

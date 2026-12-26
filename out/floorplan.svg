@@ -1403,7 +1403,7 @@
 <text x="16256" y="15430" font-family="sans-serif" font-size="22" fill="#ffffff" stroke="#000000" stroke-width="2" paint-order="stroke">address load latch</text>
 <rect x="6250" y="3940" width="180" height="520" fill="#969696" fill-opacity="0.10" stroke="#969696" stroke-width="10"><title>bit-0 source lines, top: metals from the gate group down to the pads of two vertical polys</title></rect>
 <text x="6266" y="3962" font-family="sans-serif" font-size="14" fill="#ffffff" stroke="#000000" stroke-width="2" paint-order="stroke">bit-0 source lines, top</text>
-<rect x="9680" y="17000" width="350" height="265" fill="#ff5050" fill-opacity="0.10" stroke="#ff5050" stroke-width="10"><title>NOR (east rail, y 17127): bc4_e17127 = NOR(bc4_m17062, bc2_e15690): the mirror image of bc4_w17127 (tie uncertain)</title></rect>
+<rect x="9680" y="17000" width="350" height="265" fill="#ff5050" fill-opacity="0.10" stroke="#ff5050" stroke-width="10"><title>NOR (east rail, y 17127): bc4_e17127 = NOR(bc4_m17062, bc2_e15690): the mirror image of bc4_w17127 (tie firm since run 9)</title></rect>
 <text x="9696" y="17031" font-family="sans-serif" font-size="23" fill="#ffffff" stroke="#000000" stroke-width="2" paint-order="stroke">NOR (east rail, y 17127)</text>
 <rect x="4951" y="4786" width="732" height="126" fill="#ff5050" fill-opacity="0.10" stroke="#ff5050" stroke-width="10"><title>inverter ras_o0_alt2 (to the row address selector): ras_o0_alt2 = NOT tl5_w4503; both on rows that leave east</title></rect>
 <text x="4967" y="4818" font-family="sans-serif" font-size="24" fill="#ffffff" stroke="#000000" stroke-width="2" paint-order="stroke">inverter ras_o0_alt2 (to the row address selector)</text>

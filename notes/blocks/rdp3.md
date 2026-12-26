@@ -914,7 +914,9 @@ Nothing is undrawn in the region. What is left is re-reading and what lies outsi
   that `tools/railprof.py` calls diffusion were not looked at.
 - Geometry left as it is: the ground rails are 60 wide where about 54 fits (centres within 3 px); the latch's thin
   track is drawn 3 px west of its edge lines (x 14879 and x 14900); the right-hand rails' diagonals are drawn from a
-  1.6x view. `rdp2`'s supply rails north of y 10700 are 8 px west of the bodies (not this file's).
+  1.6x view (2026-12-26, `areg` run 3: the supply rail's piece `M 16340,12437 16340,12812 16272,12900 w=54` arrives at `areg`'s rail at about 38 degrees from the
+  vertical, where the metal runs at 45: from y 12876 south its edge lines are x + y = 29136 and 29212, 4-11 px from the drawn outline at y 12876; not measured
+  north of that; R102). `rdp2`'s supply rails north of y 10700 are 8 px west of the bodies (not this file's).
 - `tools/padjoin.py --file rdp3` still lists fourteen contacts of this file's latch cell as `rdp2` places it (y 8293,
   y 9052 and (13653,8959)), against `bust`'s, `rdp1`'s and `rdp2`'s metals: for R11 at `rdp2`.
 - North of y 10700 everything continues into rdp2: in particular where `h_eq_r2`
