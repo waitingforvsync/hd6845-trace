@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-26T06:16:56+00:00",
+ "generated": "2026-12-26T07:09:35+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 38153,
+ "responses": 38321,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-26T06:16:18.445000+00:00",
- "total_cost": 5373.01,
- "review_cost": 2011.0,
+ "last": "2026-12-26T07:08:54.194000+00:00",
+ "total_cost": 5397.64,
+ "review_cost": 2022.64,
  "tokens": {
-  "input": 77362,
-  "output": 48118867,
-  "cache_write_5m": 66739551,
-  "cache_write_1h": 84293480,
-  "cache_read": 7730597138
+  "input": 77698,
+  "output": 48318938,
+  "cache_write_5m": 67101067,
+  "cache_write_1h": 84614171,
+  "cache_read": 7769968564
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 5167.64,
-   "responses": 35995
+   "cost": 5192.27,
+   "responses": 36163
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -38,20 +38,20 @@
  },
  "by_package": {
   "eof": {
-   "cost": 1366.72,
-   "review_cost": 542.22,
-   "responses": 9350,
+   "cost": 1387.84,
+   "review_cost": 553.86,
+   "responses": 9491,
    "models": {
-    "claude-fable-5-2": 9350
+    "claude-fable-5-2": 9491
    }
   },
   "(coordination)": {
-   "cost": 977.71,
+   "cost": 979.7,
    "review_cost": 22.89,
-   "responses": 7823,
+   "responses": 7839,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 5666,
+    "claude-fable-5-2": 5682,
     "<synthetic>": 4,
     "claude-opus-5-6": 348
    }
@@ -418,11 +418,11 @@
    }
   },
   "bc2": {
-   "cost": 1.54,
+   "cost": 3.05,
    "review_cost": 0.0,
-   "responses": 10,
+   "responses": 21,
    "models": {
-    "claude-fable-5-2": 10
+    "claude-fable-5-2": 21
    }
   },
   "slbus": {
@@ -481,6 +481,6 @@
   "2026-12-23": 473.66,
   "2026-12-24": 9.14,
   "2026-12-25": 6.88,
-  "2026-12-26": 114.68
+  "2026-12-26": 139.31
  }
 }
