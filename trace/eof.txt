@@ -7736,9 +7736,9 @@ P 9549,16335:9574,16388                # its west part under the thin metal: ove
 D 9638,16337:9691,16393                # VCC land under the M rail
 C 9666,16359
 D 9540,16390:9576,16416                # the node in the box: tan inside (px.py row 16408 9512 9600 4), out of the block in the gap
-?P 9572,16383:9590,16412               # the gate's neck south into the box
-?P 9558,16392:9574,16410               # its end on the diffusion in the box
-?B 9540,16388:9592,16420               # tie (buried contact), as the latches'
+P 9568,16381:9584,16410                # the gate's tab south into the box, onto the node's foot (bc4 run 8: read at its place; was ?P 9572-9590
+                                       # with a second ?P 9558-9574 "its end on the diffusion")
+B 9551,16388:9589,16420                # tie (buried contact), to its ring (bc4 run 8, firm: notes/blocks/bc4.md, "Run 8"; was ?B 9540-9592)
 #
 # --- piece u2 (x 9384-9691, y 16929-17030): eof_w17000 = NOT eof_w16674. The east side is u1's 607 px south (px.py col 9558,
 # col 9530, col 9600 at +607: the same sequences within 6 px). The west side differs: no buried box; the node's arm
@@ -7758,9 +7758,8 @@ P 9549,16942:9574,16995                # its west part under the thin metal, ove
 D 9638,16946:9691,16998                # VCC land under the M rail (px.py col 9660, col 9668: tan y 16946-16994)
 C 9664,16967
 D 9540,16997:9576,17023                # the node in the box, out of the block in the gap
-?P 9572,16990:9590,17019               # the gate's neck south into the box
-?P 9558,16999:9574,17017               # its end on the diffusion in the box
-?B 9540,16995:9592,17027               # tie (buried contact)
+P 9568,16988:9584,17017                # the gate's tab south into the box, onto the node's foot (bc4 run 8; was two ?P)
+B 9551,16995:9589,17027                # tie (buried contact), to its ring (bc4 run 8, firm; was ?B 9540-9592)
 
 # ============================================================================================================
 # Run 112 (2026-12-06), pieces m9357, u3, q17000: what the chain on the W rail (x 9463-9513) feeds, south of bc4's
@@ -8039,9 +8038,9 @@ D 9680,16467:9788,16493                # the band west under the load onto the V
 P 9694,16452:9760,16515                # the load's gate (poly y 16456-16512 by px.py col 9730; the band's edge lines y 16466, 16494)
 P 9758,16465:9783,16518                # its east part
 D 9756,16520:9792,16546                # the strip's foot, west into the box
-?P 9742,16513:9760,16542               # the load poly's tab south into the box
-?P 9758,16522:9774,16540
-?B 9740,16518:9792,16550               # tie (buried contact), as the master's
+P 9748,16511:9764,16540                # the load poly's tab south into the box, onto the strip's foot (bc4 run 8: in the open, read against
+                                       # the fourth latch's firm ties; was ?P 9742-9760 and ?P 9758-9774)
+B 9743,16518:9777,16550                # tie (buried contact), to its ring (bc4 run 8, firm; was ?B 9740-9792)
 
 # ------------------------------------------------------------------------------------------------------------
 # Run 115, piece n17427: the NOR that u3's output gates, under the W rail south of u3 (x 9340-9705, y 17332-17612)
