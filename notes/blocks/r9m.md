@@ -2,12 +2,14 @@
 
 ## Status
 
-Wiring only, 0 transistors, all drawn and joined at both ends (runs 1-2). Four wires: `ra_eq_r9` (R9's match, `cdp1`'s
+Wiring only, 0 transistors, all drawn and joined at both ends (runs 1-3). Four wires: `ra_eq_r9` (R9's match, `cdp1`'s
 row y 4459 to `tla`'s contact (4148,3335)), `tc2_o5175` (bundle line 3, `tl6`'s pad (5845,5043) to `tla`'s track P),
 `sl_eq_r5_n` (`tc2`'s poly at (8192,4676) to the corner (5175,2550), where `eof` carries it on) and the piece of `c4l3`
 east of `cdp1` (to `amr`'s poly at (12782,5550)). `ports.d/r9m.txt`: 8 ports, all joined, no open end
-(`tools/openports.py --prefix r9m`). No `?` item. Run 2 (2026-12-24) was Re-read item R19 over the package's region,
-x 4100-8340, y 2550-4540: no undrawn open diffusion (section "Run 2"); no geometry changed.
+(`tools/openports.py --prefix r9m`). No `?` item. Re-reads done on this file: R19 (run 2, 2026-12-24: no undrawn open
+diffusion in x 4100-8340, y 2550-4540) and R13 (run 3, 2026-12-26: all ten poly stretches read at 4x or more in both
+stripped shots and by cuts; **every hop is as drawn**, the three rows of the knot x 5075-5180 each step one track as
+corrected on 2026-11-17, no other row steps). No geometry changed in runs 2 and 3.
 
 ## Run 1 (2026-11-16/17): the record
 
@@ -200,15 +202,18 @@ unbroken metal, would decide the break.
 
 ## Not done
 
-Nothing of this package. What the first run left is drawn by others since (checked 2026-12-24 in the full extraction's
-geometry): the pads (4270,2640) and (4232,2683) and their rows west are `tl4`'s and `tl3`'s, `rcs_e3`'s metal beyond
-(4494,3813) is `tl4`'s, R9's match south of y 3596 is `tl3`'s and `tla`'s, the line's source is `cdp1`'s comparator, and
-`c4l3`'s south end lies on `amr`'s poly. Geometry only, still as drawn: the metals on U3 (x 5842) and U7 (x 6014-6015)
-lie about 6 px off their photo centre lines at y 3120-4320 (`tl6` run 2; same ends).
+Nothing of this package, and no re-read is left open for this file's hops (R13 done in run 3; R19 in run 2). What the
+first run left is drawn by others since (checked 2026-12-24 in the full extraction's geometry): the pads (4270,2640)
+and (4232,2683) and their rows west are `tl4`'s and `tl3`'s, `rcs_e3`'s metal beyond (4494,3813) is `tl4`'s, R9's match
+south of y 3596 is `tl3`'s and `tla`'s, the line's source is `cdp1`'s comparator, and `c4l3`'s south end lies on `amr`'s
+poly. Geometry only, still as drawn: the metals on U3 (x 5842) and U7 (x 6014-6015) lie about 6 px off their photo
+centre lines at y 3120-4320 (`tl6` run 2; same ends).
 
-R19 elsewhere (not this package's): the method of run 2 (`tools/r9m_r19.py`, `tools/r9m_slivers.py`, `tools/r9m_sens.py`)
-has covered x 4100-8340, y 2550-4540 with every trace file loaded, so the parts of `tl4`, `tl5`, `tl6`, `tla`, `tl3`
-and `cdp1` (to x 8340) inside that rectangle need no second pass; the `tl` strips outside it (x 2100-4100, and y
+R13 elsewhere (not this package's): next in the item's list is `bust` (its rows west of x 8345; run 3 looked at
+`cdp1`'s west fan x 8215-8345 only as far as this file's two rows, y 4459 and y 4676), then `r9c`'s routes west of
+x 17100. R19 elsewhere: the method of run 2 (`tools/r9m_r19.py`, `tools/r9m_slivers.py`, `tools/r9m_sens.py`) has
+covered x 4100-8340, y 2550-4540 with every trace file loaded, so the parts of `tl4`, `tl5`, `tl6`, `tla`, `tl3` and
+`cdp1` (to x 8340) inside that rectangle need no second pass; the `tl` strips outside it (x 2100-4100, and y
 4540-6350), `cdp1` east of x 8340 and the bottom rows are left.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
@@ -293,6 +298,88 @@ packages' shapes, not read further here.
 
 **Seen on the way, geometry only, not changed** (other packages' files): `tc1`'s VCC rail is drawn x 6680-6732 at
 y 3900-3990 where the metal is x 6678-6752 in both metal shots (`c14.png`).
+
+## Run 3 (2026-12-26 04:01 +0000): Re-read item R13, every poly stretch of `trace/r9m.txt`
+
+The item: a poly hop or cross-under under wide metal that looks straight at 2x may step one track (tracing guide,
+trap 10; found on this file's own knot on 2026-11-17). The file has ten poly stretches; each was read by cuts
+(`tools/rab_cuts.py`, the clean shot: the rows of its bundle across, then the row and the gap on either side of it
+lengthwise), and on views at 4x or more in both stripped shots. **Result: every stretch is as drawn. No geometry
+changed** (three stale comments in the trace file now name the neighbours' features at the ends). Images in
+`cache/scratch/r9m/` (`a_*.png` to `e_*.png`); the measurements are in the commands below.
+
+**Piece A, the knot under the metals x 5078-5127** (x 4850-5430, y 2540-2700; `tc2_o5175`, `ra_eq_r9`,
+`sl_eq_r5_n`). Five rows come from the west at y 2548, 2596, 2641, 2683, 2720
+(`tools/rab_cuts.py v 2530 2720 3 4885 4930 ... 5420`). Under the metal the clean shot shows
+(`tools/textmap.py 5036 2534 5200 2700 2 --acid`; `a_legs.png`, 4.3x, both stripped shots):
+- row y 2548 (`sl_eq_r5_n`, `eof`'s west of x 5175) straight under the metal to x 5175, south there to y 2596, east to
+  the pad (5400,2596);
+- row y 2596 (`ra_eq_r9`, from the pad (4867,2596)) salmon to x 5132, a leg x 5120-5132 south with no edge line
+  across it from y 2600 to y 2648, east along y 2641 to the pad (5358,2641). East of the row's end the clean shot is
+  green at x 5138-5144; row y 2548's descended L begins at x 5158;
+- row y 2641 (`tc2_o5175`, from the pad (4912,2641)) to x 5092, a leg x 5080-5092 south to y 2690, east along y 2681
+  to the pad (5405,2681). Between this leg and the leg of the row above, at y 2640, pink field x 5098-5120;
+- row y 2683 ends on `tl5`'s pad (5038,2685), closed on its east side: the pad's ring in all three shots, then ground
+  x 5063-5072 (green in the clean shot at y 2670-2690), then the metal's edge and the leg (`a_pad3.png`, 4.2x, metal,
+  chip 2's stripped shot, clean shot);
+- row y 2720 is not this file's.
+So rows 0, 1 and 2 each step one track south going east, as corrected on 2026-11-17, three in and three out in the
+same order. East and west of the legs the three rows run straight under the rail x 4945-5000 and the metals
+x 5262-5290 and x 5305-5335, pink field between them (`a_west.png`, `a_east.png`, 4x, both stripped shots;
+`a_over.png`, 2.1x, three shots, every trace outlined). Chip 2's stripped shot shows only fringes under the metal
+x 5078-5127 (three red bands at y 2614); the clean shot carries the legs there. Chip 1's metal shot is dim for 12 px
+at the foot of the leg x 5116-5126, y 2620-2632 where chip 2's is bright and the clean shot's poly runs through.
+
+**Piece B, the crossing field x 6040-6980** (y 4425-4760; `ra_eq_r9`'s row y 4527, `sl_eq_r5_n`'s row y 4741 and
+its column x 6058). `tools/rab_cuts.py v 4420 4770 3 6420 ... 6985`: eight rows at y 4435, 4477, 4522, 4564, 4609,
+4651, 4696, 4738-4741 in every cut from x 6530 to x 6900. Lengthwise
+(`tools/rab_cuts.py h 6410 7000 4 4503 4514 4527 4540 4548 4718 4729 4741 4753 4763 --half 2`): both rows read poly
+under each of the five metals (x 6534-6586, 6614-6634, 6686-6734, 6786-6806, 6834-6886) and the gap centres (y 4503,
+4548, 4718, 4763) are pink under every metal and green in the open: no leg. Views at 4x in chip 2's stripped shot, the
+clean shot and the metal shot: `b_h2w.png`, `b_h2e.png` (row y 4527, pad (6445,4528) to pad (6920,4527)), `b_h7w.png`,
+`b_h7e.png` (row y 4741, pad (6490,4740) to pad (6965,4738)): each straight, pad to pad. Chip 2 has dirt on the row
+y 4741 at x 6555-6570 and x 6620-6640 (red specks in its metal shot too); the clean shot's row is unbroken there.
+The column: `tools/rab_cuts.py h 5860 6240 3 4420 4440 ... 4780`: poly at x 6055-6067 in every cut from y 4462 to
+y 4722, and four more columns (x 6106, 6149, 6193, 6233) at the same x in every cut; `b_h6.png` (4x, three shots):
+one straight poly from the pad (6059,4440) to the pad (6058,4742) under six bus metals, no pad on the way.
+
+**Piece C, west of `cdp1`** (x 7800-8345, y 4446-4690; `ra_eq_r9`'s row y 4459, `sl_eq_r5_n`'s row y 4676).
+`tools/rab_cuts.py v 4400 4720 3 7790 ... 8400`: seven rows at y 4415, 4459, 4500, 4544, 4587, 4631, 4676 in every cut
+from x 7870 to x 8180. Lengthwise (`tools/rab_cuts.py h 7836 8216 4 4437 4459 4480 4654 4676 4698 --half 2`): both
+rows read poly under every metal (x 7892-7912, the rail x 7944-7992, 8068-8084, 8116-8132, 8148-8168, 8196-8216), the
+gaps are pink under each (grey-khaki down the middle of the rail at y 4654 and 4698: trap 1). Views `c_h1w.png`,
+`c_h1e.png`, `c_h8w.png`, `c_h8e.png` (4x, three shots): straight.
+- **Row y 4459 is the top row of `cdp1`'s fan and does not step**: `c_over.png` (2.2x, metal and clean shot, every
+  trace outlined): the rows y 4500, 4544, 4587, 4631 each step down one track by an L in the open at x 8220-8340, the
+  row y 4415 ends on the pad (8245,4415), and the row y 4459 runs straight on to x 8400.
+  `tools/px.py row 4459 8196 8264 4 acid1b,acid,metal`: salmon under the metal to x 8220, then open poly (chip 2's
+  stripped shot red over green by 30-45, its metal shot's blue 57-61); the row y 4480 below is field (red over green
+  3, blue 88-94).
+- **Row y 4676 ends on `tc2`'s column** (`P 8186,4668 y4722`), which runs south to the band y 4712-4724 and the pad
+  (8246,4716). Between that column and the leg of the L from the row y 4631 (in the open, from x 8224) the clean shot
+  has pink field at x 8204-8222 from y 4644 to y 4710, and chip 2's stripped shot is greener than red at x 8202-8220,
+  y 4662-4690 (`tools/textmap.py 8160 4640 8240 4724 2 --acid`; `c_h8end.png`, 4.2x, both stripped shots and chip 1's
+  metal shot). Dirt blobs of chip 1 hang 8 px below the row at x 8125-8165; the gap centre y 4698 is field there.
+
+**Piece D, `c4l3` east of `cdp1`** (x 10845-11655, y 4660-4760). `tools/rab_cuts.py v 4580 4800 3 10830 ... 11660`:
+five rows at y 4589, 4631, 4676, 4720, 4763 in every cut from x 10830 to x 11420; from x 11400 a nest of five
+diagonals under the supply metal, the lowest row turning first and the top row last (x 11590-11630), each going
+down about 63 px. `c4l3` is the third row in and the third out (y 4737). Lengthwise
+(`tools/rab_cuts.py h 10836 11476 4 4654 4676 4698 --half 2`): poly at every x; the gaps pink under each of eleven bus
+metals (x 10840 to 11316, pitch 44) and green in the open and under the supply metal: no leg. `d_over.png` (2.4x, both
+stripped shots, every trace outlined): the five bands lie in their outlines, nested, and none ends under the metal;
+`d_diag.png` (4.4x, both stripped shots): one band from (11450,4676) to (11530,4737), no pad, no branch; `d_pad.png`
+(3.3x, three shots): the row ends on the pad (11650,4740), whose metal leaves east.
+
+**Piece E, `c4l3` south** (x 12782, y 4738-5550). `tools/rab_cuts.py h 12700 12870 3 4720 4738 ... 5610`: one column
+at x 12775-12793 in every cut from y 4760 to y 5570, nothing else within 80 px on either side: there is no second
+track for it to step to. `tools/rab_cuts.py v 4746 5602 3 12764 12784 12804 --half 2`: the centre is poly throughout
+(dark in the nine open gaps between eleven bus metals y 4782 to 5187), the flanks pink under each metal and green in
+the open and under the supply metal. Mosaics at 4x of the whole length in three segments
+(`tools/mosaic.py 12742 4735 86 290 --offsets "0,0 0,290 0,580"`, clean shot `e_clean.png`, chip 2's stripped shot
+`e_acid.png`): one straight column from the pad (12780,4738) to `amr`'s pad below the supply metal's south edge
+(contact (12782,5585)); chip 2 has pale residue on either side at y 5300-5440, and the column's two edge lines run
+through it.
 
 ## Ports
 

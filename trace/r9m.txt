@@ -41,7 +41,7 @@ P 4912,2641 x5083 y2681 x5405 w=16
 P 5388,2664:5422,2698
 C 5405,2681
 # east of that pad: metal along y 2685 to x 5848 and south to a pad (5845,5045)
-# (tools/follow.py; r9m notes "line 3"); its far end is not looked at.
+# (tools/follow.py; r9m notes "line 3"); the pad and its contact are tl6's (5845,5043).
 M 5405,2683 x5848 y5045 w=12
 P 4897,2626:4927,2656
 C 4912,2641
@@ -106,8 +106,9 @@ C 7855,4676
 # poly east along y 4676 to cdp1's west edge (cdp1 draws it on to x 10850: c4l3)
 P 7850,4676 x8192 w=12                 # CORRECTED: this row does not reach cdp1's line y 4676;
 # at cdp1's west edge every row steps down one track by an L (x 8215-8345; 3x in both
-# stripped shots, cache/scratch/bust/stair2.png). This one turns south near x 8190 (towards
-# a pad near (8245,4718), not drawn).
+# stripped shots, cache/scratch/bust/stair2.png). This one turns south near x 8190 on tc2's
+# poly (column P 8186,4668 y4722, then east along y 4712-4724 to the pad (8246,4716)); 20 px of
+# field under the metal x 8200-8222 between that column and the L's leg (run 3, 2026-12-26).
 # east of cdp1: on along y 4676 through the bus field, a diagonal (11465,4676)-
 # (11530,4737) under the wide supply metal, east to the pad (11650,4740)
 P 10845,4676 x11465 11530,4737 x11655 w=12
@@ -117,9 +118,9 @@ C 11650,4740
 M 11650,4742 x12784 w=12
 P 12765,4723:12795,4753
 C 12780,4738
-# poly south along x 12782 under the wide supply metal (y 5200-5550) to a pad at about
-# (12786,5570) into the untraced logic block. The pad is seen at 0.48x only: the poly is
-# drawn to y 5550 and its end left as a port.
+# poly south along x 12782 under eleven bus metals and the wide supply metal (y 5200-5550)
+# to amr's poly and pad (P 12782,5540 y5590, C 12782,5585); drawn to y 5550, on amr's poly.
+# One lone column, read at 4x in both stripped shots (run 3, 2026-12-26).
 P 12782,4738 y5550 w=16
 N P 12782,5500 c4l3
 
