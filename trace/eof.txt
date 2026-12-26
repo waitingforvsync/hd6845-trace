@@ -7312,13 +7312,19 @@ D 10640,18360:10768,18394
 D 10730,18390:10768,18409
 C 10740,18386 s=24x24
 P 10621,18394:10715,18429
-# the plate's top bar west to x 10600 and, under it, a heavy box (10596-10620, 18407-18441) just north of
-# the node's strip: the tie, drawn uncertain as in the other loads (13 px of dark between the box's centre
-# and the strip)
+# the plate's top bar west to x 10600 and, under it, a heavy box just north of the node's strip: the tie.
+# Read at its own place (bc4 run 10). Firm: the build of the load and tie of piece vsinv's units 1 and 2 (run 92;
+# tools/findcell.py 10590 18386 10722 18452: +1256,-16136 and +1256,-15919, 0.95 and 0.97 in chip 2's metal shot), whose
+# ties B 11853,2277:11874,2300 and B 11853,2494:11874,2517 were read in the clean shot under their rail's margin and
+# reviewed (round 109). Down the box's centre column T16 reads as both, value for value, in both metal shots and the
+# clean shot (tools/bc4_hue.py col 10605 18398 18448 against col 11861 2262 2312 and col 11861 2479 2529; tools/px.py
+# col 10604 18398 18450 2 acid1b against col 11860): bar, two lines 7 px apart, centre (x 10602-10608, y 18418-18428),
+# ring line, a tan stripe (189/151/107) between two saddles (147 and 139 in the clean shot, where the strip's own
+# north edge reads 66-88 under the rail west of the box), the strip.
 P 10600,18394:10625,18405
-?P 10601,18400:10617,18432
-?D 10600,18414:10616,18450
-?B 10596,18407:10620,18441
+P 10601,18400:10617,18432              # the bar's finger south into the box, over its centre
+D 10600,18414:10616,18450              # the strip's tab north into the box
+B 10596,18409:10618,18436              # tie (buried contact), to its ring (bc4 run 10, firm; was ?B 10596,18407:10620,18441 with ?P, ?D)
 # ======================================================================
 # Run 107 (2026-12-05), Not done item 3(a): the latch under the VSS rail x 9806-9862 of bc2's centre block
 # that eof_w16040 (the wire bc2 called w15432's rows of run 106) enables. Four pieces: lat16240 (the latch: a mirrored copy of
@@ -7803,10 +7809,15 @@ D 9640,17244:9691,17302                # VCC land under the M rail
 M 9640,17180:9686,17312                # the M rail on south from bc4's end (M 9638,17100:9686,17180): px.py rows 17200, 17235, 17300:
                                        # bright x 9642-9682 in both chips (at y 17235 metal joins it from the east as well)
 C 9664,17275                           # ring in both metal shots, pits in the clean shot (px.py col 9666 17226 17330 4)
-?D 9572,17233:9596,17247               # the block's north-east corner into the tie box (tan to x 9575 at y 17240)
-?P 9580,17236:9596,17259               # the gate's neck north into the box
-?B 9563,17223:9604,17256               # tie box in the open north-east of the block: heavy frames in both shots (px.py row 17240,
-                                       # col 9588), inside x 9580-9594, y 17237-17245
+# The load's tie, read at its own place (bc4 run 10). Firm: one build with the firm ties of shm, cdp1, lc3 and larr
+# (tools/findcell.py 9538 17212 9642 17326: 0.93-0.87 in both chip-2 shots), value for value in chip 2's metal shot and
+# line for line in chip 1's (tools/bc4_cmp.py metal r 9560 9608 2 17224 17264 2 --at -1043,-13035, -3797,-7960, -6854,304).
+# Under the thin metal's margin the clean shot is tan from the block to x 9575 with one saddle, 135 at x 9568, where
+# lc3's copy under its thin metal has 135 and shm's under its rail's margin 147 (tools/bc4_flank.py h 9536 9594 17238
+# 17244 17214 17222 17262 17270 --layers acid1b, and --at). Centre x 9580-9592, y 17238-17244.
+D 9572,17233:9596,17247                # the block's north-east corner east into the tie box
+P 9580,17236:9596,17259                # the gate's neck north into the box, over its centre
+B 9567,17227:9603,17255                # tie (buried contact), to its ring (bc4 run 10, firm; was ?B 9563,17223:9604,17256 with ?D, ?P)
 #
 # --- piece q17000: eof_w17000's thin metal on south from (9402,17030) to its end pad
 # Past bc4's unit of bc4_w17127 (px.py col 9398 and col 9403 17098 17172 3: metal throughout at x 9398 with edge lines
@@ -8091,9 +8102,15 @@ D 9530,17365:9562,17392                # lobe of the strip north, west of the lo
 D 9530,17390:9546,17416                # its neck down to the strip, x 9530-9546 (field under the thin metal there: review round 135)
 P 9589,17372:9601,17398                # the load poly's neck north, beside the box's east line (bc2 review round 22: orange x 9590-9599,
                                        # y 17372-17396 in both metal shots, px.py col 9595 17352 17404 3, row 17381 9540 9614 3)
-?P 9568,17372:9591,17398               # from the neck into the box, across its east line (x 9579-9588): not resolved. Until round 22 the tab
-                                       # was drawn x 9552-9585, where the box's centre (x 9568-9580) is bare
-?B 9548,17365:9588,17399               # tie (buried contact): the framed box (9553-9585, 17365-17395), north-west of the load here
+# The tie, read at its own place (bc4 run 10). Firm: the lobe's entry under the thin metal reads in the clean shot as u1's
+# and u2's under the same metal (lobe, saddle 135 at x 9553, tan, saddle 102 at x 9562, the centre's protected part; edges
+# under the same metal 50-77; field north of the lobe flat pink with no line: tools/bc4_flank.py h 9526 9582 17374 17380
+# 17348 17354 17400 17406 --layers acid1b), and the plate's side reads line for line as the build's firm copy in the open,
+# bl0's (B 2704,14241:2735,14267; tools/bc4_hue.py col 9572 17378 17402 against col 2715 14255 14279, row 17378 9572 9608
+# against row 14254 2715 2751, in metal1, metal, acid). Centre x 9568-9576, y 17372-17382.
+P 9568,17372:9591,17398                # the plate's head: north from the plate over the box's centre, and east to the neck (was ?P;
+                                       # which way the poly comes in, from the south or across the east line, is not told apart: one net)
+B 9552,17363:9588,17392                # tie (buried contact), to its ring (bc4 run 10, firm; was ?B 9548,17365:9588,17399)
 
 # ============================================================================================================
 # Run 116 (2026-12-06), pieces q17427, e17297, w17603: the three NORs on R8's bits 7,6, each output's wire on
