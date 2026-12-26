@@ -8,7 +8,7 @@ and the northern part x 6450-7600, y 6400-10400. Coordinates are metal-shot pixe
 
 ## Status
 
-As of 2026-12-26 11:35 +0000 (run 21, hd6845-runner, Claude Fable 5.2). **The package is finished: both
+As of 2026-12-26 11:54 +0000 (run 21, hd6845-runner, Claude Fable 5.2). **The package is finished: both
 parts are drawn whole, with no uncertain item** (runs 1-20). Run 21 is a re-read under this prefix of what
 `trace/eof.txt` draws in small places elsewhere (Re-read item R16).
 
@@ -2381,7 +2381,7 @@ the two items; what is firm now is two joins).
 
 ## Run 21 (2026-12-26): R16 for `eof`'s channels in the small places
 
-hd6845-runner, Claude Fable 5.2; from 2026-12-26 11:00 +0000. Commit before the run: 4b56a925. A re-read; no new
+hd6845-runner, Claude Fable 5.2; from 2026-12-26 11:05 +0000 (the claim). Commit before the run: 4b56a925. A re-read; no new
 transistor, no new net. `tools/nextwork.py` named Re-read item R16, block `eof`, a closed prefix whose part of R16
 is worked under the prefix that holds each region. What was left of it (`tools/bc2_r16eof.py --list`: 38 channels
 outside the regions of `larr`, `bc1`-`bc4` and `tr1`) lies in ten small clusters, the largest across the east
@@ -2408,7 +2408,7 @@ boundaries on edge lines within 3 px but for those named below. No `<<<` of the 
 | A | x 2320-2570, y 2200-2510 (north of the top-left logic) | the NOR of `tl1_w5936`, `rcs_c1`, `sl_eq_r5_n` (`tl1_w2637`) | 4 |
 | D | x 7040-7450, y 18590-18940 (the bottom band) | the driver of `clk_w` and the inverter in front of it (`clk_w_n` = NOT `clk`) | 4 |
 
-**Shapes redrawn** (eleven, geometry only; lines from `tools/bc3_lines.py row|col`, metal / metal1 / acid / acid1b):
+**Shapes redrawn** (eleven in the run, and items 8 and 9 after the review; geometry only; lines from `tools/bc3_lines.py row|col`, metal / metal1 / acid / acid1b):
 
 1. E, `g7700`'s west output box, `D 7490,7805:7520,7832` -> x 7530. The box's S line y 7830-7831 runs east to
    x 7528 (col 7528: 7830 / 7830 / 7831 / 7833; col 7536: 7821 / 7820 / 7822 / 7823) and the E line is x 7533
@@ -2433,9 +2433,28 @@ boundaries on edge lines within 3 px but for those named below. No `<<<` of the 
    7441,18832` -> `7328,18738:7436,18832` (E line x 7436-7438 on rows 18712-18815; the N edge moved so that the
    lower piece still overlaps the stem). Views `r21_D2.png`, `r21_D3.png`.
 
+8. After review round 21 (58dbeb81), D, the inverter in front again: **the load's stem is x 7304-7331, not
+   7304-7343** (lines x 7301 and x 7331-7334 on rows 18652, 18675, 18690, 18707 in four shots; the clean shot,
+   protected under the band, is channel-bright only at x 7306-7330 and paler salmon, poly over field, from there to
+   the block's east end), so the load's channel is 27 wide where 39 and a second patch of 15 were drawn. The node
+   north of the row leg begins at the line y 18722-18724 for x 7338-7352 (cols 7338, 7345, 7352: lines 18714, the
+   block's south edge, and 18723, with field between), not at y 18700 under the block's east end. Drawn now: the
+   stem `D 7304,18645:7331,18740`, a foot `D 7304,18726:7360,18740` east into the node (rows 18732 and 18738 have no
+   line from x 7302 to x 7391), and the node's north part from x 7358 (`D 7358,18700:7436,18748`, under the tie box
+   and beside the gate column). Views `r21_D4.png` (5.2x, four shots), `r21_D5.png`. My own cut of the stem's east
+   edge had been flagged by `tools/bc1_r16.py` (+8 at y 18671, -12 at y 18698) and I had taken it for the load
+   block's end.
+9. After review round 21, G: the supply contact `C 11448,6862 s=24x24` -> `C 11447,6875`: the ring's lines are
+   y 6863-6866 and y 6888-6889 down x 11447 and x 11432 / 11462 on row 6875 in both metal shots; it was drawn 13 px
+   north of its ring and overhung the box's corrected north edge by 3 px. The copy at I is drawn at y 6873.
+
 `.venv/bin/python tools/sameconn.py 4b56a925`, `TRACE=eof .venv/bin/python tools/sameconn.py 4b56a925` and
-`tools/t.sh busl sameconn.py 4b56a925`: `connections identical`. Full extraction: 2580 nets, 5421 transistors,
-0 errors, 0 warnings, as before.
+`tools/t.sh busl sameconn.py 4b56a925`: `connections identical`, before and after items 8 and 9. Full extraction:
+2580 nets, 5421 transistors, 0 errors, 0 warnings, as before.
+
+Not decided in D (from the review; same nets either way): whether the 9 px between the tie box and the upper gate
+column (x 7382-7391, y 18698-18716) is diffusion, which makes that part of the gate 48 or about 27 wide; drawn as
+diffusion, as `eof` had it.
 
 **Read and left as drawn**:
 
@@ -3347,6 +3366,54 @@ hits were read on one centre-line profile each, not viewed; for `r72`, 134 conta
 the survey, thin metal lying wholly on poly, and narrow open diffusion without edge lines in both chips.
 
 Round 20: no findings that change a connection.
+
+**Run 21, batch 1 (pieces E, H, G+I, A, D). Round 21: full review of the batch** (2026-12-26, 11:22 to 11:48
++0000; a fresh Claude Fable 5.2 agent, the 60-image budget, 19 images read, in `cache/scratch/busl/review-21/`;
+commit reviewed 8b789db6).
+
+Told to suspect: in A the two ground fingers (diffusion or field) and whether the band is one diffusion under all
+three columns; in E the three resizes (the strip of `eof_dinv` in the open and where it widens, the tail still
+meeting it, the node's south end under the rail at u2 and u3) and the place of `eof_dly`'s arm; in G what lies
+under the rail between y 6833 and y 6853 and whether the contact still sits in the box; in D the stem's south
+end, whether the diffusion is still one piece from the stem into the parts east and south, the east edge x 7436,
+and whether the node and the VSS side meet round an end of the Z-shaped gate; in H unit 3's output box against
+its drain and unit 2's gate row; everywhere what the run did not cut and anything undrawn.
+
+What it checked and found correct:
+- A: both ground fingers are diffusion, one with the band (west: no line at y 2427 down x 2395 in three shots,
+  the band's colour and not the field's south of it; east: the outline x 2540 runs from the pad to y 2465;
+  `A2`, `A3`). The band's lines cross all three columns; the west output strip is continuous.
+- E: all three resizes. U4's strip crosses the rail's edge as tan and the tail meets it; `eof_dly`'s arm is
+  diffusion (north line y 8115, x 7614 / 7632); u3 matches u2 at +130; `g7700`'s ring is not cut; the
+  "D-not-drawn" beside the rail is field.
+- G, I: field at y 6836-6848 under G's rail; both drain links cross the rail's edge as tan; I's link resize;
+  the second inverter's band is continuous.
+- H: units 1 and 2 agree at +217; the L's east leg passes the diffusion's edge; unit 3's channel has its west
+  edge at x 11776 with no diffusion south of the row west of it; the ring at (11833,2722) in chip 2 is a blemish.
+- D: the driver's east edge x 7202 and the inverter's x 7436; the stem, the region north of the row leg, the
+  strip x 7328-7350 and the output box are one diffusion; the node and the VSS side do not meet round either end
+  of the poly.
+- `.venv/bin/python tools/sameconn.py 4b56a925` and `tools/t.sh busl sameconn.py 4b56a925`: connections identical.
+
+Findings: none that changes a connection; two, geometry only, both confirmed and fixed (58dbeb81):
+
+1. D, the front inverter's load: the stem's east edge under the load block is x 7331-7334, not 7343, and the
+   node's north edge between x 7334 and x 7356 is y 18722-18723, not 18700 (`D2.png` 4x, `D3.png` 6x four
+   shots). Confirmed (`tools/bc3_lines.py row 7290 7375 18652 ... 18707 ...`, `col 18690 18755 7338 ...`; view
+   `r21_D4.png`): "Run 21", item 8. The same three nets on the load; geometry only.
+2. G, `C 11448,6862 s=24x24`: ring and bright centre at (11447,6875) in both metal shots, the clean shot's hole
+   there (`G2.png`, 5x; `tools/textmap.py 11426 6828 11486 6904 2`). Confirmed (`tools/bc3_lines.py col 6845 6900
+   11447 ...`): "Run 21", item 9. The same contact on the same box; geometry only.
+
+Connections before and after the fixes:
+`tools/t.sh busl sameconn.py 8b789db6`: `connections identical`;
+`.venv/bin/python tools/sameconn.py 8b789db6`: `connections identical` (and with `TRACE=eof`).
+
+Not decided or not checked (the reviewer's list): D, the west flank of the upper gate column (x 7382-7391,
+y 18698-18716), too narrow to class; a dark band across that column at y 18714-18722 in the clean shot only; the
+insides of tie boxes and pads.
+
+Round 21 (at 8b789db6): no findings that change a connection.
 
 ## Record: the Not done lists of runs 15-19
 
