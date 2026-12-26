@@ -12,7 +12,7 @@ inverters from the flag `lp_flag` to the strobe of R16's and R17's latches (31 t
 that makes its clock `bc3_w17605` = NOT `ck_out` (2 transistors), a capacitor on one node, and the two VCC rails to the supply
 plane. No uncertain item except the cell `tl5_inv`'s own tie items, which lie under a firm tie. The rest of the region is in
 `trace/eof.txt` and `trace/bl0.txt`. **Run 3: re-read item R16 for what `trace/eof.txt` draws in the region** (29 channels) **and for
-this file's 24 channels south of y 16290**: every one is a channel as drawn; eight shapes resized, 4 to 14 px, no connection changed
+this file's 24 channels south of y 16290**, and for the 31 of the cells placed there from `tl1` and `tl5`: every one is a channel as drawn; nine shapes resized, 3 to 14 px, no connection changed
 ("Run 3" below). Reviewed: rounds 2 and 3 (run 2), round 4 (run 3).
 
 ## Inventory (the survey of 2026-11-18; what has been traced since is in Status and in the Corrections at the end)
@@ -127,7 +127,7 @@ line, with `tools/wl_edges.py` (`tools/bc3_lines.py` prints its lines for severa
 channels in x 7440-8180, y 16290-17720 (`--file bc3`; 81 rectangles, 79 flags). Views: 1.6-2x of the clusters, 4.4-4.6x at three
 of the fixes (metal and stripped shot of chip 2, the clean shot at one).
 
-**Result: all 53 are channels as drawn**: poly over diffusion in the chip-2 shots, each boundary within 5 px of its line in three
+**Result: all 53 are channels as drawn** (and the 31 of the placed cells, below): poly over diffusion in the chip-2 shots, each boundary within 5 px of its line in three
 shots or more. The three boundaries the cuts flagged are as drawn: the strip x 8259-8267 west of the driver's U gate is diffusion
 between the box's edge line x 8256 and the gate's x 8272 (`wl_edges.py row 17505 8225 8300`); the plate x 8419-8507 ends under the
 rail's widened part between its line x 8499-8501 and x 8513-8518; `nor17`'s plate begins at x 8570 +-2, where the rail's edge line
@@ -140,14 +140,29 @@ rail's widened part between its line x 8499-8501 and x 8513-8518; `nor17`'s plat
 | `eof`, cell `eof_sdrv`: contact box `D 7290,16296:7342,16320` | north edge y 16291 | `wl_edges.py col 7329` and `col 7300 16270 16335`: one line at y 16288 in four shots, field north of it (clean shot pink), diffusion south; the copy `ga`: y 16613-16614 (`col 7329 16595 16660`) |
 | `eof`, `inv16`'s node in the gap west of the rail: `D 8658,16386:8678,16450` | y 16382-16454 | `col 8665` and `col 8672 16362 16478`: lines y 16379 and y 16455-16460 |
 | `eof`, `inv17`'s: `D 8658,16993:8678,17057` | y 16989-17061 | `col 8665`, `col 8672 16970 17085`: lines y 16986 and y 17064-17067 |
-| `eof`, the capacitor's box `D 8172,17949:8258,17997` | east end x 8266 | rows 17955, 17961, 17988, 17993 (x 8205-8300): lines x 8250 (the island's edge over the box) and x 8268-8272 (the box's end), plain diffusion between; `col 8254` and `col 8264 17930 18015`: the box's full height (lines y 17950, 17997) there; `col 8280`: only the wire (y 17965, 17983). View `r4_S1.png` (4.4x, three shots): rounded corners into the wire |
+| `eof`, the capacitor's box `D 8172,17949:8258,17997` | east end x 8266 | rows 17955, 17961, 17988, 17993 (x 8205-8300): lines x 8250 (the gate's east edge: corrected by review round 4, the run had taken it for the island's) and x 8268-8272 (the box's end), plain diffusion between; `col 8254` and `col 8264 17930 18015`: the box's full height (lines y 17950, 17997) there; `col 8280`: only the wire (y 17965, 17983). View `r4_S1.png` (4.4x, three shots): rounded corners into the wire |
 | `eof`, the link from the rail to the load's vertical piece: `D 8376,16538:8402,16567` | north edge y 16548 | `px.py col 8389` and `col 8394 16528 16580 2`: the line's minimum at y 16544-16545, field at y 16532-16540 (clean shot 154/158/129), diffusion y 16549-16566 (193/168/131); the strip west of the rail is y 16552-16567 too |
 | `eof`, load plate `P 8600,17440:8636,17493` | south end y 17506 | `bc3_lines.py col 17400 17530` at x 8608, 8618, 8628: the strip's south line y 17494, then poly (142/104/55 in chip 2, 132/74/31 in chip 1) to a line at y 17510; `wl_open.py` listed it (P-not-drawn 8604-8626 x 17501-17507); view `r4_F6.png` (4.6x) |
 | `eof`, `inv16`'s plate `P 8563,16372:8655,16432` | north edge y 16367 | `bc3_lines.py col 16340 16470` at x 8580, 8600, 8620: the plate's line at y 16364 in three shots (`inv17`'s: y 16971, drawn 16974) |
+| `eof`, the capacitor's gate `P 8216,17930:8243,18005` (review round 4) | x 8219-8246 | `wl_edges.py row 17940 8195 8275`, north of the box where no island lies: lines x 8215 and x 8250 in both metal shots and the stripped shot, poly between; on the box's rows the island's own east edge is a further line at x 8241, in the metal shots only (`bc3_lines.py row 8205 8280` at y 17955, 17974, 17990) |
 | this file, cell `bc3_latw`: n1's column `D 7583,16378:7606,16495` | `D 7583,16378:7606,16438` and `D 7592,16434:7611,16495` | `bc3_lines.py row 7560 7650` at y 16392-16484, and the same rows of L2 (+737) and L0 (-738): edge lines x 7582 and x 7606 down to y 16432, x 7587 at y 16438, x 7590 and x 7614 from y 16444; `px.py row 16454 7574 7620 2`: the plate to x 7578, dark x 7582-7592 (the plate's edge and the column's, merged), plain x 7596-7608, dark x 7612-7616. As drawn the column overlapped the plate by 1 px (a sliver in the load's channel, 51 px tall); the load's channel is now the strip under the plate alone, 59 x 29 |
 
 `tools/sameconn.py d9601de5` with every file, with `TRACE=eof` and with `TRACE=bc3`: `connections identical` (2,580 nets, 5,421
 transistors, 0 errors, 0 warnings).
+
+**The channels of placed cells, which the run's lists left out (review round 4).** `tools/tla_r16.py --file eof` and `--file bc3`
+list a channel under the file its shapes are written in, so the copies of `tl1`'s cells that `eof` places with `@inst` (the latch
+copies l15-l18 under the rails x 8338-8382 and x 8686-8732: 29 channels, two of them shared with `eof`'s numbers 9 and 10) and
+this file's copy of `tl5_inv` (the clock inverter: 2) were in neither list: 84 channels lie in the region, not 53. The reviewer cut
+them (`--file tl1`, `--file tl5`, `--all --brief`), and the run again afterwards (`tools/tla_r16.py 8180 16280 8820 17580 --file
+tl1 --all --layers metal,metal1,acid,acid1b`; `7440 17500 8000 17760 --file tl5`): **all 31 are channels as placed.** What
+differs is the masters' sizes, which are R35(b)'s and not changed from here (a master is placed in many blocks): the stacks'
+diffusion under the rail x 8686-8732 begins at the line x 8705 where the cell has x 8696 (+9, +9, +8, +7 at the rows y 16598-16616
+and y 16638-16656: pull-downs about 63 wide, drawn 72); the gate rows' bend east of the rail x 8338-8382 lies about 15 px east of
+where the cell draws it (`bc3_lines.py col 16355 16410` at x 8300-8350: the row is y 16378-16400 at x 8315, y 16371-16392 from
+x 8340, and both lines y 16368 and y 16402 at x 8325-8331; the same at +607); the plates' west edges x 8571-8574 read 6-9 px off
+in two or three shots (beside the rail x 8510-8560, as at `nor17`'s plate); `tl5_inv`'s plate begins 8 px east of x 7529 in three
+shots.
 
 **Left as drawn**, said here and not redrawn:
 
@@ -235,6 +250,42 @@ and `eof`'s tie of `eof_w16009`'s load made firm.
   chip 1's clean shot. Two comments of 2026-11-18 were out of date (the clock inverter's metals and tie): corrected, no geometry changed.
 
 Round 3: no findings.
+
+**Round 4** (full review of run 3's batch, 2026-12-26 10:53 +0000; one fresh agent on Claude Fable 5.2, at commit `1789eae5`). Five
+re-read pieces: `eof`'s west cluster (`eof_sdrv` x 2), its east cluster north and south of y 17250, the two capacitor gates, and
+this file's gates south of y 16290, with the eight resized shapes. Told to suspect: the split column (whether the step is real at
+each copy and where, the joins of the lower part, field between plate and column), the plate's new south end at y 17506, the
+capacitor box's east end and which line x 8250 is, the link's north edge, the gap diffusions' ends against the tie boxes,
+`inv16`'s plate's north line, and what the cuts do not look at (diffusions in gaps beside rails, plates' far ends, poly caps,
+5-7 px flags). Checked with 25 images at 2-6x in the metal and stripped shots of chip 2, the clean shot by profile, and the
+text tools: the step at L0, L1 and L2 (lines x 7582/7606 down to y 16434, x 7590/7614 from y 16444; the column plain through the
+step, `px.py col 7601`; it meets the node, the strip and the tie and ends on the bar at y 16493); the patch x 7587-7624,
+y 16630-16662 field; the poly at y 17498-17506 the plate's own, with pink field in the clean shot between it and the pad at
+y 17543; the link (tan under the rail's margin on row 16558, pink on rows 16500 and 16596; line y 16544-16546); the gap boxes
+(y 16379/16455-16458, y 16986/17063-17065); the plate's line y 16364; no plate runs under a rail; `nor17`'s column separated from
+the rail box by field; both copies of `eof_sdrv` (lines within 1 px; box line y 16288 and y 16613-16614; the poly column ends at
+x ~7243); the capacitor box's east end x 8266 (`p4_west.png`, 4.7x). Findings, both confirmed by the tracer, both geometry or
+record only:
+
+1. **The line at x 8250 on the capacitor box's rows is the gate's east edge, not the island's** (the run's table said the
+   island's). North of the box, at y 17940, where no island lies, both metal shots have lines at x 8215-8216 and x 8249-8250
+   with orange poly between; the island's edge is the separate line x 8241, in the metal shots only. So the gate
+   `P 8216,17930:8243,18005` stood 3 px west of its lines. Confirmed (`wl_edges.py row 17940 8195 8275`: lines x 8215 and
+   x 8249-8251 in three shots, poly x 8219-8245). Fixed: the gate is `P 8219,17930:8246,18005`, the comments of piece `cap18` and
+   the table above say which line is which (commit 8aa54c5a). Geometry and comment only.
+2. **Coverage: 29 channels of `tl1`'s cells placed by `eof` (l15-l18) and 2 of `tl5_inv` were not in the run's "53".** The
+   reviewer cut them: all are channels; one flag, the gate rows' bend at x ~8331, about 15 px east of where `tl1`'s cell draws
+   it. Confirmed (the paragraph "The channels of placed cells" above, with the run's own cuts). Nothing redrawn: the sizes are the
+   masters' (R35(b)); the notes say so, and the handoff carries it.
+
+Could not check: whether field lies between the plate and the lower column (two minima 8 px apart with a dark rise between;
+both are n1); L0 and `eof_sdrv`'s copy `ga` by profiles only; the `?` ties, the pads and the boxes' insides, by instruction.
+
+`tools/sameconn.py 1789eae5` with every file: `connections identical`; `tools/t.sh eof sameconn.py 1789eae5`: `connections
+identical`; `tools/t.sh bc3 sameconn.py 1789eae5`: `connections identical` (and all three against `d9601de5`, the commit before
+the run's fixes).
+
+Round 4 (at 1789eae5): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
