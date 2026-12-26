@@ -464,7 +464,13 @@ gate C's row at x 9800 (y 16784-16795: a diffusion's edge, about 5 px of field, 
    and 2 failing here, the three poly entries rest on the bands being those of A and B column for column in three shots,
    and on the build (`tl1`'s cell, firm at `tl1`'s three places and at the second latch under a thin metal).
 2. **T10's diffusion entry has one flank**, and A's and B's own east sides are still on R61's list (`tl3`'s boxes of runs
-   13-18, "left"): the south-flank reading above is that test, made here for this box.
+   13-18, "left"): the south-flank reading above is that test, made here for this box. One flank does not by itself
+   exclude a notch in the block at the box (review round 8); what stands against one is the band's south-west corner,
+   which brightens into the block with no line across (x 9770-9777, y 16875-16880), and the same build under the thin
+   metal at the second latch, where the clean shot has one thin line with tan on both sides (the reviewer's two
+   readings). In T9's stem band the stripe has poly's tint in chip 1's metal shot (0.63-0.75 against 0.82-0.95 in
+   the gap between stem and finger 20 px south, certainly field): the reviewer's control, which works where run 7's
+   tests did not.
 3. T9's two polys are drawn as two ends in one box (6 px apart), as run 6 drew T2; `tl1`'s cell has one poly through.
    One net either way.
 
@@ -741,6 +747,43 @@ rings and a brown patch in the clean shot are plain ground in chip 2). Not check
 T3's and T4's diffusion entries in chip 2; the `?M` stretches over the boxes.
 
 Round 7 (at 10dd0eb4): no findings that change a connection.
+
+### Round 8 (full review), 2026-12-26: run 7, the fourth latch's three ties (T8, T9, T10)
+
+One fresh reviewer (Claude Fable 5.2), at e71790fb; images in `cache/scratch/bc4/review-8/` (11). One batch of three
+pieces of one build. Told to suspect: every one of the nine former `?` items as a join that could be absent (a poly
+ending short of its box, a box ending short of its diffusion; traps 24, 28, 46); T10's one band toward the block and
+its single flank; T9's stem band of 14 px with a stripe and its row band of 11 px, and the finger; whether T8 lies on
+the strip or stops at its edge line; the moved and resized shapes touching something they should not; a metal contact
+on a box; anything undrawn.
+
+What it checked, at 4-6x in three shots (`metal`, `metal1`, `acid`) and by 1 px matrices of the same three:
+
+- **The copies**: all three boxes match `tl3`'s latches A and B and the sister latch feature for feature
+  (`t8_copies.png`, `t10_copies.png`, `t9_copies.png`).
+- **T8**: the strip's north edge line (y 16756-16757) is 19-36 on both flanks and 44-55 under the centre; below it the U
+  inside the strip (cell y 16760-16763, 85-105; legs x 9766 and x 9794; bottom y 16764-16767), the flanks plain from
+  y 16764; the same in all three shots. The bar ends at x 9790-9792 with field to the rail, and the cell x 9756-9764 has
+  field's colour: nothing else leaves the box.
+- **T10**: the metal shots show one flat band (x 9772-9777); chip 2's stripped shot a core line, a half-bright strip
+  closed at both ends and a line, trap 24's entry-side pattern, as A and B at 1 px. The band's south-west corner
+  brightens into the block with no line across (x 9770-9777, y 16875-16880). At the second latch, under its thin metal,
+  the clean shot has one thin line with tan on both sides and no pink (`t10_prot.png`). The corner: field east of it
+  under the rail's margin (clean shot 184/125/117 at x 9813) and south from y 16881; it joins nothing.
+- **T9**: the stripe x 9754-9757 has poly's hue on the box's rows in chip 1's metal shot (green over red 0.63-0.75),
+  where the same gap 20 px south, between the stem and the finger and certainly field, reads 0.82-0.95. The finger's
+  edge lines (x 9760, x 9779) run unbroken up into the box's sides, and the line under the cell (71-80) is far weaker
+  than a diffusion edge here (20-45). The row is salmon under the whole rail at y 16595 with pink field above and below.
+- **Extraction**: `sameconn.py f4e88040`, connections identical; the three equations FIRM. No metal over any box;
+  nothing undrawn in the three regions but pockets of field.
+
+Findings: none. Its limits, which stand as the piece's (Ambiguities, run 7): poly is not seen through any box's own
+band, so the firm marks rest on the build matching firm copies and on the readings above; A's and B's own readings in
+`tl3` are still on R61's list; chip 1's clean shot and fringed shot were not usable; tint at 1 px in chip 2's shots is
+weak (the channels are about 1 px apart, and the stripped shot has steps of about 5 in red minus green every 8 px in x);
+T10's diffusion entry has only the south flank, which does not by itself exclude a notch.
+
+Round 8 (at e71790fb): no findings.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
