@@ -7,7 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-26 04:41 +0000 |
-| Region | 9000-11000 x 14050-16600 |
-| What | R16: the gates and channels that trace/eof.txt draws in bc2's strip (29 channels; eof is a closed prefix), each re-read in the chip-2 shots |
+| Updated | 2026-12-26 05:25 +0000 |
+| Region | 9000-11000 x 16300-18550 |
+| What | R16: the channels that trace/eof.txt draws in bc2/bc4's strip south of y 16500 (the second latch first; eof is a closed prefix), each re-read in the chip-2 shots |
 | Branch | bc2 |
 | Status | tracing (part merged 2010900 at 2026-12-26 05:23 +0000) |
