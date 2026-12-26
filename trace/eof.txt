@@ -7336,7 +7336,7 @@ P 10600,18394:10625,18405
 # rail over the loads' boxes
 M 9806,15950:9862,16470                # VSS rail (bc2's E rail), on south
 N M 9834,16300 vss
-M 9642,16030:9698,16300                # VCC rail (bc2's M rail, which bc2 drew to y 16160), on south
+M 9636,16030:9690,16300                # VCC rail (bc2's M rail, which bc2 drew to y 16160), on south
 N M 9670,16250 vcc
 # -- upper unit (tl1_ua). The inverter: VSS box under the rail, a vertical gate x 9802-9823 (the data row's
 #    west end turned north, at the rail's west edge), the node west of it with a column north to a buried
