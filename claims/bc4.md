@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 9000-11000 x 16300-18550 |
 | What | R12: the ? items in bc4's region re-read at their own places (run 7: the fourth latch's three ties in the open, x 9750-9810 y 16575-16885, against tl3's latch A; then the others by box, notes' Not done) |
 | Branch | bc4 |
-| Status | tracing (part merged 834953f at 2026-12-26 17:39 +0000) |
+| Status | tracing (part merged 8a042bb at 2026-12-26 18:22 +0000) |
