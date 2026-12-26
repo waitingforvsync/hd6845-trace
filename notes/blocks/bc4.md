@@ -259,7 +259,7 @@ tools/sameconn.py bc8097a3` both end `connections identical` (2580 nets, 5421 tr
 - **Traced, firm** (each reads as the three firm copies do, by the same command; numbers below):
   - T3, the upper load's tie (`tl1`'s `tua`): `B 9538,16599:9564,16627`, with the finger `D 9541,16603:9561,16631` from
     node X2's strip and the pad's top band's tab `P 9541,16597:9561,16621`. `bc4_m17040`'s load is tied to `bc4_m17040`.
-  - T4, the lower load's tie (`tl1`'s `tub`): `B 9530,16722:9552,16742`, the tab `P 9532,16707:9544,16740` of gate C's
+  - T4, the lower load's tie (`tl1`'s `tub`): `B 9530,16722:9562,16742` (to its ring: review round 7), the tab `P 9532,16707:9544,16740` of gate C's
     row and the block's tip widened west into the box, `D 9536,16726:9557,16739`. `eof_w16674`'s load is tied to it.
     Redrawn to `tl1`'s geometry: it was a tab 26 px wide (`?P 9534,16707:9560,16743`) under `?B 9532,16721:9562,16748`.
   - T2, the inverter's tie and exit (`tl1`'s inverter output box, `B 2688,4350:2720,4374` there): `B 9548,16455:9568,16475`,
@@ -286,7 +286,12 @@ it may lie on against the same line on both flanks, at any copy). Red unless thr
   6857,12103`: under the box the strip's top line is a saddle, lowest 122 at y 16625, where the same line reads 35-43
   west of the box (x 9527-9534) and 53-58 east of it (x 9563-9568). The same command at `tl1`'s three firm copies
   (`--at 0,0`, `0,-608`, `0,1345`): 144 against 33-38 and 54-57; 136 against 30-34 and 52-54; 127 against 35-40 and
-  54-59. (`bc2`'s master, `--at 6857,11495`: 134 against 26 and 61.)
+  54-59. (`bc2`'s master, `--at 6857,11495`: 134 against 26 and 61.) **The flanks overstate the contrast** (review
+  round 7): the west flank lies outside the thin metal's protected strip. A certain diffusion edge under the same
+  metal on the box's own columns reads 82 (`px.py col 9549 16496 16510 2 acid1b`, the node's top edge at y 16504;
+  `px.py col 9549 16651 16665 2 acid1b`, the strip's bottom edge at y 16659; `tl1`'s copies 77-103, the reviewer), so the
+  saddle stands about 40 above an edge, not 65-85. It keeps the interior's tint right across (no pink, no green), and
+  7-8 px leave no room for field between two outlines.
 - Field west and east of the box: clean shot green over red by 37-50 at x 9525 and by 24-57 at x 9571-9575 (y 16609-16619).
 
 **T4** (`bc4_flank.py h 2674 2708 4624 4630 0 0 4652 4660 --at 6857,12103`; `px.py col 9536 16703 16760 3 all`; `px.py row
@@ -302,7 +307,11 @@ it may lie on against the same line on both flanks, at any copy). Red unless thr
   centre rows y 16727-16733 the clean shot has the interior at 186 (x 9543), a saddle of 109 (x 9549), the strip at 197
   (x 9555) and a second saddle of 133 (x 9561). `tl1`'s master: 196, 113, 182, 133; its copy 1,345 px south: 211, 127,
   189, 137; `bc2`'s master: 189, 105, 193, 126. An outline of this unit reads 35-80 (the box's west outline here
-  69-82 at x 9527-9533; green field west of it, 107/138/65 at x 9521).
+  69-82 at x 9527-9533; green field west of it, 107/138/65 at x 9521); the reviewer's control under the metal, the
+  same line 25 px south of the box, reads 80 against the saddle's 113 (round 7). **The second saddle is the ring's east
+  line**: 140-143 at x 9561 on y 16727-16745 and no dip on y 16748-16751 (`tl5_mat.py acid1b,metal r 9539 9569 2 16715
+  16753 3`), with chip 2's metal dark over x 9551-9563 on those rows only; the box is drawn to it, as `tl5`'s lower
+  boxes are (its review round 4).
 
 **T2** (`bc4_flank.py h 2676 2726 4358 4366 0 0 0 0 --layers acid1b,acid,metal,metal1 --at 6857,12103`; `px.py col 9561 16443
 16513 3 all`; `tl5_mat.py acid1b r 9529 9605 2 16445 16513 2`, and `acid`):
@@ -316,9 +325,16 @@ it may lie on against the same line on both flanks, at any copy). Red unless thr
 - **Along the row** (mean of y 16461-16469) the clean shot reads, from the west: the row's end 197 (x 9541), a dip 121
   (x 9545), a bump 162 (x 9548), the box's west line 76 (x 9552), the interior 188 (x 9560-9562), the east outline 49
   (x 9572), the stem in the open from x 9578. `tl1`'s three copies by the same command: 181, 117, 155, 70, 194, 70;
-  204, 121, 176, 81, 197, 53; 236, 111, 164, 65, 194, 51. `bc2`'s master: 178, 116, 154, 71, 190, 56. In chip 2's
-  stripped shot the row is bright to x 9539, the centre bright at x 9553-9557 (135-177) between two dark bands, the stem
-  bright from x 9579 (127-175): `tl1`'s master the same (118; 166; 154).
+  204, 121, 176, 81, 197, 53; 236, 111, 164, 65, 194, 51. `bc2`'s master: 178, 116, 154, 71, 190, 56. **Chip 2's
+  stripped shot neither supports nor refutes the stem's tab** (corrected after review round 7; the first write-up
+  called it the same as `tl1`'s): its bright patch is x 9552-9557 (160 at x 9554), 5 px west of where `tl1`'s copies
+  have theirs (x 2699-2706, which is x 9556-9563 here), the box's real centre (9561,16466) reads 61-76 against 164-174
+  at `tl1`, and the dark between patch and stem is 17 px (x 9560-9576, lowest 44 at x 9564, a bump of 84 at x 9572)
+  against 10-12 px (`bc4_flank.py h 2692 2726 4358 4366 0 0 0 0 --layers acid`, with and without `--at 6857,12103`).
+  What carries the east side is the clean shot (reviewer): one band of 8 px with no green where the north flank at
+  the same x is green by 20-36, and red poly from x 9576 on the box's rows against x 9583 on the finger's row
+  y 16483. The west side: poly tint through the dip at x 9545 (red over green by 47-51), a tan sliver at x 9547-9549
+  with the interior's tint, nowhere blue equal to green; the line at x 9552 continues the finger's west edge.
 - `tl1` draws this box with one poly through it from the pad to the stem; here the row's end and the stem's tab are
   two rectangles that both lie in the box. The same net either way.
 
@@ -334,7 +350,7 @@ it may lie on against the same line on both flanks, at any copy). Red unless thr
    metal shot has the thin metal dark over the boxes (AMB-065). `tl5`'s lower ties and `lc1`'s copy stand the same way.
 3. **The thin metal over the three boxes** is `bc4`'s `?M` (lines 39, 41, 43 of `trace/bc4.txt`): not read in this run.
    No contact: each interior is cream or tan in the clean shot with no green hole.
-4. T4's geometry was changed (tab 12 px wide at the box's west side, the box x 9530-9552): the 26 px tab `eof` copied
+4. T4's geometry was changed (tab 12 px wide at the box's west side, the box x 9530-9562): the 26 px tab `eof` copied
    from `bc2`'s pair covered the whole box. `bc2`'s master still has that shape (`trace/bc2.txt`, its Ambiguity 15).
 
 ## Ports
@@ -571,6 +587,42 @@ Connections before and after (commit fe6a495 against the fixed tree):
 Recorded 2026-11-27 16:05 -0600.
 
 Round 6: no findings that change a connection.
+
+### Round 7 (full review), 2026-12-26: run 6, the second latch's three ties (T2, T3, T4)
+
+2026-12-26 17:23 +0000. One fresh reviewer (Claude Fable 5.2), the round-1 brief, the commit reviewed `10dd0eb4`, images in
+`cache/scratch/bc4/review-7/` (8; views at 4-6x were too blurred to decide anything, every decision is from numbers).
+Told to suspect: T2's west side (a dip, a bump and a line between the row's end and the interior: row entering, or a
+poly end, field and an outline) and its east side at the edge of the thin metal's margin; that T3's and T4's entries
+are read in chip 1's clean shot only; T4's redrawn geometry; a contact of the thin metal on a box; another poly or
+diffusion in a box's rectangle; whether the latch is `tl1`'s build at these boxes.
+
+Findings, none of which changes a connection, all confirmed by the tracer and fixed:
+
+1. **T2 in chip 2's stripped shot is not "the same as `tl1`'s"**, as the notes said: the bright patch lies 5 px west, the
+   real centre is dark, the dark between patch and stem is 17 px against 10-12. Confirmed (`bc4_flank.py h 2692 2726
+   4358 4366 0 0 0 0 --layers acid` at both places). The shot decides nothing for the stem's tab; the notes say so now.
+   A statement in the notes; nothing drawn.
+2. **The flank comparison overstated T3's and T4's saddles**: a certain diffusion edge under the same metal reads 78-82,
+   so the margin is about 40 (T4: 113 against 80). Confirmed (`px.py col 9549`, above). The reading stands (tint
+   unchanged across each saddle; no room for field). Notes and two comments in `trace/eof.txt`.
+3. **T4's box drawn narrower than its ring**: a faint line at x 9561 on the box's rows only. Confirmed (`tl5_mat.py`,
+   above); `B 9530,16722:9552,16742` is now `B 9530,16722:9562,16742`. Geometry only: the same nets.
+
+`tools/t.sh bc4 sameconn.py 10dd0eb4`: `connections identical`. `.venv/bin/python tools/sameconn.py 10dd0eb4`: 2580
+nets, 5421 transistors, 0 errors, 0 warnings before and after, `connections identical`.
+
+Checked and found correct (the reviewer, by numbers in the clean shot, both metal shots and chip 2's stripped shot):
+T2's west and east sides as joins (no field tint in either band); the poly bands over T3 and T4 against a certain
+row-to-tip gap 15 px east of T4 (blue minus green -6 to -27 against +6 to +17); field south of T4 in both chips; no
+contact of the thin metal on any box (clean shot red over green by 10-31 in all three interiors, a green block at
+the end pad (9554,17518)); the build (the thin metal's edges at x 9542 and 9564.5 against 2685 and 2708 at `tl1`,
+profiles in three shots within 1-2 px); nothing else in a box's rectangle; `sameconn.py bc8097a3` identical; the four
+equations FIRM; `tools/bc4_flank.py` reproduced from the raw array; nothing undrawn in x 9500-9610, y 16440-16760 (two
+rings and a brown patch in the clean shot are plain ground in chip 2). Not checked: poly inside each box's own band;
+T3's and T4's diffusion entries in chip 2; the `?M` stretches over the boxes.
+
+Round 7 (at 10dd0eb4): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
