@@ -11,6 +11,11 @@ items, all of them load ties, and **18 are now firm** (this file's three ties re
 equations of the row are firm (16 of 20). Left uncertain: the east gate's tie box in the four cells (8 `?P`, `eof`'s
 Ambiguity 308). A, B and C had their Fable review (R31) in round 2.
 
+Run 3 (2026-12-26 08:30 +0000, Tom Seddon's session, Claude Fable 5.2) was a re-read, R16 for what `trace/eof.txt` draws
+here: the 56 channels of the row (the four latch cells, eleven each, and twelve east of them), each read in the chip-2
+shots. **All 56 are channels as drawn**; no shape was changed ("R16: the channels `trace/eof.txt` draws in the row";
+`tools/tr1_r16.py`).
+
 ## Inventory
 
 | Piece | Where | What was seen |
@@ -154,6 +159,104 @@ the wing's band (two lines y 3845 and y 3852-3854, a reddish sliver y 3848, 12.9
 the thin metal's south edge over field and over the lobe alike (`eof`'s Ambiguity 290), and under it neither poly nor field
 is shown. The metal shots show the metal there, chip 1's fringed shot its margin line (trap 4) on the north band. Left `?P`.
 
+## R16: the channels `trace/eof.txt` draws in the row (run 3, 2026-12-26 08:30 +0000)
+
+Re-read item R16 for `eof`, a closed prefix, in this region, under `tr1`'s claim (as `bc2` runs 14-16 and `larr` run 12
+did in theirs). `tools/bc2_r16eof.py` counts 56 channels of `trace/eof.txt` here (x 12343-14880, y 3472-3905):
+`tools/tla_r16.py 12300 3440 14920 3940 --file eof --channels` numbers them 1-56, west to east. Forty-four are the four
+latch cells, eleven each, drawn flat (not `@inst`) 477-478 px apart: cell 1 = channels 1-11, cell 2 = 12-22, cell 3 = 23-33,
+cell 4 = 34-41 and 43-45. Twelve lie east of the cells. The pieces were read by `eof` with `tools/px.py` and views, not
+with `tools/classmap.py` or `tools/railprof.py`, so this is the re-read of every channel in the chip-2 shots, not of a
+doubtful method.
+
+| # | Channel (cell 4, or where it is) | What it is |
+|---|---|---|
+| k1 | x 13775-13800, y 3708-3780 | west gate: gate X (the slanting column), on diff A / diff B |
+| k2 | x 13782-13800, y 3835-3870 | west gate's third pull-down: the column of the node gate's second way out, over the neck's box and the wire |
+| k3 | x 13817-13843, y 3708-3780 | west gate: R2, the enable's second column (`rst_lat` in cell 4) |
+| k4 | x 13901-13929, y 3852-3905 | west gate's load (plate x 13884-13955) |
+| k5 | x 13904-13924, y 3690-3716 | gate Y (`rst_c`), under the thin metal y 3695-3713 |
+| k6 | x 13962-13983, y 3734-3780 | node gate: gate A |
+| k7 | x 13996-14021, y 3852-3905 | node gate's load (plate x 13979-14062) |
+| k8 | x 14034-14053, y 3704-3771 | node gate: the enable (`rst_lat` in cell 4), in series with k9 |
+| k9 | x 14079-14098, y 3704-3771 | node gate: gate C |
+| k10 | x 14106-14146, y 3783-3802 | east gate's pull-down: gate C's foot row over the south part of the east VSS box |
+| k11 | x 14108-14137, y 3853-3905 | east gate's load (plate x 14090-14154, wing to x 14194) |
+| 42, 48, 53 | x 14066-14260, 14327-14520, 14632-14824; y 3472-3493 | the wide transistors T3, T2, T (W 193) |
+| 47, 46 | x 14295-14314, y 3736-3778; x 14262-14286, y 3854-3905 | the VSYNC switch's west inverter: pull-down, load |
+| 50, 49 | x 14424-14443, y 3736-3778; x 14392-14416, y 3854-3905 | its east inverter: pull-down, load |
+| 51, 54 | x 14513-14577, y 3678-3896; x 14643-14741, y 3678-3861 | the NOR of T's gate: column A and column B, each with its bar and leg |
+| 52 | x 14598-14668, y 3868-3905 | the NOR's load |
+| 56, 55 | x 14860-14880, y 3733-3779; x 14823-14851, y 3854-3905 | the row's last inverter (on `tl4_w5068`): pull-down, load |
+
+**Result: all 56 are channels as drawn (traced), the four cells alike within 2 px; no connection and no shape changed.**
+
+How it was read.
+
+1. `tools/tla_r16.py 12300 3440 14920 3940 --file eof --all --layers metal,metal1,acid,acid1b`: each channel cut once
+   along and once across its gate, 233 boundaries. The four cells give the same offset within 2 px at nearly every
+   boundary, so the flat copies are placed right. One `<<<`: the open part of gate X in the gap north of the rail classes
+   as field in cell 4 (channel 34, y 3723-3732) and as poly in cells 1-3. It is poly in all four: `tools/px.py col 13787
+   3716 3740 4 metal,metal1,acid` gives 148-164/123-141/55-61 in chip 2's metal shot and 154-158/85-102/50-52 in chip
+   1's, against field beside it (col 13744) at 148-154/140-153/77-79 and 152/141/74; red is over green by only 17-25 in
+   chip 2 there (27-34 in the other cells), under the tool's threshold of 30.
+2. `tools/tr1_r16.py` (new, `tools/larr_r16.py`'s line finder): 39 further cuts of cell 4, each carried to the four cells,
+   and 47 of the gates east of them, in four shots, for what one cut per channel misses: every plate's ends and top and
+   bottom, each foot or cap of a gate past its diffusion, each strip in the gaps beside the upper rail, the boxes' sides,
+   the wide transistors' boxes and free row ends, the NOR's bars and legs. `--list` prints the cuts with the drawn edges.
+3. Every diffusion strip in the two gaps beside the upper rail (y 3713-3742 and y 3790-3822), down its length in chip
+   2's two shots, in each cell and at the three inverters: plain from the rail's edge line to the thin metal's with no
+   line across (metal shot 150-167/125-135/80-88, stripped shot red over green by 23-33; `tools/tr1_r16.py --strips
+   --layers metal,acid`: the columns x 13762, 13866, 14005, 14126, 13944, 13806, 14012, 14066 of cell 4 and their
+   copies, and x 14276, 14405, 14841, 14275, 14404, 14840).
+4. `tools/wl_open.py 12300 3440 14920 3940`: 23 groups, every one a sliver 3-10 px wide along an edge (the ground beside
+   a poly's or a plate's dark edge reads red over green for 6-10 px in chip 2's stripped shot and then runs on as field
+   with no further line: `tools/px.py row 3893 13668 13704 3`, `row 3600 14636 14690 3`). Nothing of a feature's size.
+5. Views in chip 2's two shots with every trace outlined (`TRACE=eof,tr1,cdp4 tools/t.sh tr1 view.py ...`): cell 4 whole
+   (2.6x), its two halves closer, the four cells side by side in the stripped shot, the two inverters, the NOR with
+   the last inverter (2.6x), the three wide transistors (1.6x).
+
+What the offsets of 5 px and more are (the same in all four cells unless said; none is a shape to redraw):
+
+- **The band's south edge under the upper rail** (k1, k3, k6: +4 to +8 at y 3780; the west VSS box and diff B the same):
+  the diffusion's edge line is centred at y 3786 in all four shots, and the clean shot is tan to y 3780 and pink from
+  y 3790 (`tools/px.py col 13948 3772 3800 2`): drawn to the inside of the line.
+- **The plates' south ends** (k4, k7, k11, channels 46, 49, 52, 55: +6 to +9 at y 3905 in chip 2's shots, 0 in the clean
+  shot): the plate's own edge and the lower rail's edge line (y 3912-3915) are one dark band there; the poly is orange
+  to y 3904-3905 in both chip-2 shots (`tools/px.py col 14099 3894 3920 2`, `col 14252 ...`). As drawn.
+- **The plates' tops at their east wings** (-5 to -9 at y 3852-3854 on the columns x 13944, 14146, 14297, 14426, 14860):
+  the lobe's south edge 6 px north of the plate merges with the plate's edge; over the strip the line is at -1 to -3.
+- **R2 and gate X in the gap** (east edge +6 to +9 at y 3727): the columns slant east going south; the trace draws the
+  slant as two rectangles. R2's east edge line is at x 13842, 13846, 13848 on the rows y 3721, 3726, 3731.
+- **Gate Y's diffusion** (top -5 to -9 in the stripped shots, +2 to +5 in the metal shots): it lies under the thin
+  metal y 3695-3713; the lines found are the metal's edge and its margin's (guide, trap 4). Not open ground; not re-read.
+- **k2's north end** (-4 to -6 at y 3835): the wire's top edge line is at y 3829-3830 in four shots; drawn 2-3 px short
+  of the line's inside.
+
+Three things to say, none redrawn:
+
+- **The third pull-down (k2) is the one channel of the cell whose diffusion lies wholly in the open.** West of the column
+  the neck's box (x 13756-13782, y 3846-3870) reads between the controls in chip 2's stripped shot: red minus green on
+  `tools/px.py row 3858 13738 13834 4` is 36, 13, 3 across the box (47, 31, 19 in chip 2's metal shot, 49, 41, 23 in
+  chip 1's), against 54, 33, 20 and 68, 39, 11 across two diffusion strips of the same width (`row 3808 13850 13882 3`,
+  `row 3808 13746 13778 3`) and 14, 6, -4 across a field strip of the same width between two plates (`row 3885 14060
+  14094 3`): every narrow strip is redder on its west flank (trap 38). What makes it a diffusion is its outline: a dark
+  line on its west side (x 13750-13754), on its south side (y 3873-3874, four shots, four cells) and on the pocket's
+  east side (x 13822-13826), with field outside each, and the two edge lines that cross the column (y 3829-3830 and
+  y 3871-3872 on the column's own centre line, four shots, four cells). The column is poly (blue 49-71 in chip 2).
+- **Strips drawn to the centres of their edge lines**, not to the inside: the east gate's load strip in the four cells
+  (x 14108-14137 in cell 4; lines at x 14108-14109 and x 14138 in both metal shots, so the channel extracts 29 wide
+  where the inside is about 24), the NOR's load strip (x 14598-14668; lines x 14598 and x 14667-14668) and the west edge
+  of the last inverter's (x 14823). The guide's rule (section 3) is for a gate row's length; these are widths of loads,
+  within about 3 px a side, and the simulation takes loads as a class.
+- In chip 2's stripped shot the visible 6 px of k10's gate row south of the rail (y 3798-3804) is dark in cells 1, 3
+  and 4 and orange in cell 2 (the etch line beside the rail); chip 2's metal shot has it orange in all four.
+
+Not checked in this run: the channels under the upper rail are not open ground and their lengths were read only by the
+cuts (the clean shot and the metal shots' lines); the lobes and tie boxes under `tl4_w5068`'s thin metal, the contact
+boxes under the lower rail and the pads were not re-read; cells 1-3 were read by the cuts and one mosaic, not in close
+views.
+
 ## Ports
 
 `ports.d/tr1.txt`: six poly ends at y 3650, the inputs and outputs of A, B and C; all six are met by `eof`'s and `cdp4`'s
@@ -181,6 +284,8 @@ Nothing is undrawn in the row. What is left, all in `trace/eof.txt` (the region'
   the name of their gate X. What would settle it: another die, or the simulation (without the tie the east gate has no load).
 - `eof_w14604`'s NOR depends on an uncertain item that is not in this row (`tc1_m7056`'s alias with `tc1_o3740`).
 - The rails' names are structural (`eof`'s Ambiguity 295); the lower rail is joined to `vcc` and the upper to `vss` by label.
+- R16 for `eof`'s channels is done in this row (run 3). Its next regions are other prefixes' (`tools/bc2_r16eof.py`):
+  `bc1` (41 channels, x 7236-8797, y 14990-16253), `bc3` (29), then the small places.
 
 ## Review
 
