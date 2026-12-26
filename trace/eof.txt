@@ -7699,11 +7699,18 @@ M 9312,16250 y16563 x9271 y17654 x9553 y17800 w=13
 # (9060-9255, 16782-16997, not drawn) is not decided.
 P 9259,16772:9296,16790                # the row on west to the corner
 P 9259,16772:9281,16908                # the upright
-?P 9259,16906:9281,16921               # its end in the box
-D 9256,16912:9285,16950                # the island
-?B 9254,16908:9299,16953               # the box (buried contact); review round 130: both metal shots outline a lobe east of it,
-                                       # x 9283-9299, y 16908-16938, so it is wider than first drawn; field under x 9314's metal beyond
-?P 9262,16942:9290,16961               # the row's west end in the box
+# The box, read at its own place (bc4 run 11, 2026-12-26; notes/blocks/bc4.md, "Run 11"). Firm: ONE poly, the upright on south
+# through an ordinary buried contact and round a corner into the row; the diffusion under it is a tab y 16925-16941 that comes
+# from the west (bare at x 9256-9262, on cell B's rows only). Down the thin metal's centre the clean shot has the upright, a dip
+# (123, y 16910), a sliver (y 16913-16918, poly over field by its colour), one line (73, y 16923, 6.7 px), cell B (y 16928-16936:
+# 192/169/120, a box's interior; a channel under a thin metal reads 233-240/160-175/107-127), one line (77, y 16942, 6.6 px), a
+# sliver, a dip (151, y 16954), the row's south half: a firm entry's sequence from the north and from the south (run 6's T2:
+# 121, bump, 76, interior). The dips are the window's frame; east of the poly it is the lobe x 9288-9299 (over field).
+P 9259,16906:9281,16944                # the upright on south through the box
+D 9256,16924:9285,16942                # the tab of diffusion under it (was drawn as an island y 16912-16950)
+B 9254,16908:9299,16956                # the box (buried contact), to its frame; review round 130: both metal shots outline a lobe
+                                       # east of it, x 9283-9299, y 16908-16938; field under x 9314's metal beyond
+P 9262,16942:9290,16961                # the corner: the row's west end
 P 9284,16943:9462,16961                # the row east to the rail's west edge (port)
 
 # ============================================================================================================
@@ -8010,9 +8017,13 @@ D 9894,16887:9904,16927                # its foot
 D 9870,16901:9920,16931                # arm: west to the node, east under the tab
 D 9870,16833:9894,16845                # the strip's join to land 6'
 P 9876,16857:9936,16875                # the clear's gate: run 108's tap row of lc2_w8907 (its end x 9930) on across the strip
-?B 9892,16901:9930,16923               # the tab (9898-9942, 16893-16928): a framed end as the second latch's box, in the open at
-?P 9906,16902:9940,16920               # its east end: poly x 9929-9940, y 16899-16917 (px.py col 9932 16872 16946 3: orange in chip
-                                       # 2, dark red in the clean shot), rounded at x 9942, field beyond: a stub, no row leaves it
+# The node box and its stub, read at their own place (bc4 run 11, 2026-12-26): tl1_ub's node box mirrored (B 2551,4663:2575,4692
+# and P 2540,4668:2573,4688 in trace/tl1.txt; x = 12472 - x, y + 12233), and the twin of tl1's copy 608 px north, which is a stub
+# too. Firm: as the four firm copies column for column (tools/bc4_flank.py h 2526 2566 4673 4679 0 0 0 0 --layers
+# acid1b,metal,metal1,acid at each). The thin metal x 9894-9904 lies over the ring's west side; the centre (x 9906-9916) is cream.
+B 9899,16894:9927,16926                # the node box (buried contact), to its ring
+P 9906,16898:9937,16919                # the stub: body x 9928-9934, its end line x 9936-9940, field north, east and south of it
+                                       # in both metal shots (orange in chip 2, dark red in the clean shot): no row leaves it
 N D 9850,16920 eof_w16920
 #
 # --- piece en9965: the enable of gates B' and D', from ck_out's pad (9769,17910)
