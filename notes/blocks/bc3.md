@@ -4,13 +4,16 @@ Trace: `trace/bc3.txt`. Scratch: `cache/scratch/bc3/`. Coordinates are metal-sho
 
 ## Status
 
-2026-12-17 11:45 -0600 (Matt Godbolt, on Claude Fable 5.2). **The region x 7000-9000, y 16300-18550 has nothing undrawn that
-can be seen** (views at 0.65x of the whole region with every package's trace outlined, and `tools/undrawn.py` on x 7440-7960). This file holds the gate column between the rails
-RL2 (VCC, x 7470-7520) and RL3 (VSS, x 7641-7691) with its continuation north into `bc1`'s region: the **light pen
-synchroniser**, three D latches and two pairs of inverters from the flag `lp_flag` to the strobe of R16's and R17's latches
-(31 transistors, "The gate column" below), the inverter that makes its clock `bc3_w17605` = NOT `ck_out` (2 transistors,
-2026-11-18, reviewed again), a capacitor on one node, and the two VCC rails to the supply plane. No uncertain item except the cell
-`tl5_inv`'s own tie items, which lie under a firm tie. Reviewed (rounds 2 and 3, no findings). The rest of the region is in `trace/eof.txt` and `trace/bl0.txt`.
+2026-12-26 10:30 +0000 (Tom Seddon, run 3, on Claude Fable 5.2). **The region x 7000-9000, y 16300-18550 has nothing undrawn that
+can be seen** (run 2, 2026-12-17, Matt Godbolt: views at 0.65x of the whole region with every package's trace outlined, and
+`tools/undrawn.py` on x 7440-7960). This file holds the gate column between the rails RL2 (VCC, x 7470-7520) and RL3 (VSS,
+x 7641-7691) with its continuation north into `bc1`'s region: the **light pen synchroniser**, three D latches and two pairs of
+inverters from the flag `lp_flag` to the strobe of R16's and R17's latches (31 transistors, "The gate column" below), the inverter
+that makes its clock `bc3_w17605` = NOT `ck_out` (2 transistors), a capacitor on one node, and the two VCC rails to the supply
+plane. No uncertain item except the cell `tl5_inv`'s own tie items, which lie under a firm tie. The rest of the region is in
+`trace/eof.txt` and `trace/bl0.txt`. **Run 3: re-read item R16 for what `trace/eof.txt` draws in the region** (29 channels) **and for
+this file's 24 channels south of y 16290**: every one is a channel as drawn; eight shapes resized, 4 to 14 px, no connection changed
+("Run 3" below). Reviewed: rounds 2 and 3 (run 2), round 4 (run 3).
 
 ## Inventory (the survey of 2026-11-18; what has been traced since is in Status and in the Corrections at the end)
 
@@ -107,6 +110,67 @@ pad with a contact (7795,17605) to metal, the gate row in a pad with a contact (
 shots). Both metals are drawn to their ends: the output's x 7783-7806 north to the pad (7795,17125), with a contact (7795,17337);
 the input's x 7828-7850 north to the pad (7838,16388), with a contact (7838,16606), and south from y 17660 by `tl4`.
 
+## Run 3 (2026-12-26): R16 for `eof`'s channels in the region, and this file's
+
+Re-read item R16 (gates decided from `tools/classmap.py` or `tools/railprof.py` in the open) names `eof`, a closed prefix; as in
+`bc2`, `larr`, `tr1` and `bc1`, the region's prefix was claimed and `trace/eof.txt` corrected here as a named fix (commit 73018a94).
+Nothing new was drawn. Commit before the fixes: d9601de5.
+
+**What was read.** `tools/tla_r16.py 7000 16290 9000 18550 --file eof --channels`: 29 channels, in three clusters: the two units
+`eof_sdrv` west of RL2 (x 7256-7450, y 16337-16892: 4), the units under and beside the rails x 8338-8382, x 8510-8560 and
+x 8686-8732 (x 8258-8785, y 16294-17543: 23: the copies of `tl1`'s cells, `inv16`, `inv17`, `nor17`, the DISPTMG driver's unit, the
+two units at column B's foot) and the two capacitors' gates at y 17949-17997 (2). Each was cut along and across its gate in four
+shots (`tools/tla_r16.py X0 Y0 X1 Y1 --file eof --all --layers metal,metal1,acid,acid1b` on 7200 16300 7500 16920, 8180 16280 8820
+17580 and 8180 17900 8820 18040), every rectangle's outer edges with `tools/bc1_r16.py` on the same three rectangles (171
+rectangles, 197 flags), the open ground with `tools/wl_open.py`, and each flag that was 7 px or more in three shots, or had no
+line, with `tools/wl_edges.py` (`tools/bc3_lines.py` prints its lines for several cuts at once). The same for this file's 24
+channels in x 7440-8180, y 16290-17720 (`--file bc3`; 81 rectangles, 79 flags). Views: 1.6-2x of the clusters, 4.4-4.6x at three
+of the fixes (metal and stripped shot of chip 2, the clean shot at one).
+
+**Result: all 53 are channels as drawn**: poly over diffusion in the chip-2 shots, each boundary within 5 px of its line in three
+shots or more. The three boundaries the cuts flagged are as drawn: the strip x 8259-8267 west of the driver's U gate is diffusion
+between the box's edge line x 8256 and the gate's x 8272 (`wl_edges.py row 17505 8225 8300`); the plate x 8419-8507 ends under the
+rail's widened part between its line x 8499-8501 and x 8513-8518; `nor17`'s plate begins at x 8570 +-2, where the rail's edge line
+(x 8562 on the rows without a plate, y 17125 and y 17245) is 4 px wider on the plate's rows (`px.py row 17178 8556 8582 2`).
+
+**Resized (geometry only)**, each edge read at two or three places:
+
+| Shape (as it was) | Now | Evidence |
+|---|---|---|
+| `eof`, cell `eof_sdrv`: contact box `D 7290,16296:7342,16320` | north edge y 16291 | `wl_edges.py col 7329` and `col 7300 16270 16335`: one line at y 16288 in four shots, field north of it (clean shot pink), diffusion south; the copy `ga`: y 16613-16614 (`col 7329 16595 16660`) |
+| `eof`, `inv16`'s node in the gap west of the rail: `D 8658,16386:8678,16450` | y 16382-16454 | `col 8665` and `col 8672 16362 16478`: lines y 16379 and y 16455-16460 |
+| `eof`, `inv17`'s: `D 8658,16993:8678,17057` | y 16989-17061 | `col 8665`, `col 8672 16970 17085`: lines y 16986 and y 17064-17067 |
+| `eof`, the capacitor's box `D 8172,17949:8258,17997` | east end x 8266 | rows 17955, 17961, 17988, 17993 (x 8205-8300): lines x 8250 (the island's edge over the box) and x 8268-8272 (the box's end), plain diffusion between; `col 8254` and `col 8264 17930 18015`: the box's full height (lines y 17950, 17997) there; `col 8280`: only the wire (y 17965, 17983). View `r4_S1.png` (4.4x, three shots): rounded corners into the wire |
+| `eof`, the link from the rail to the load's vertical piece: `D 8376,16538:8402,16567` | north edge y 16548 | `px.py col 8389` and `col 8394 16528 16580 2`: the line's minimum at y 16544-16545, field at y 16532-16540 (clean shot 154/158/129), diffusion y 16549-16566 (193/168/131); the strip west of the rail is y 16552-16567 too |
+| `eof`, load plate `P 8600,17440:8636,17493` | south end y 17506 | `bc3_lines.py col 17400 17530` at x 8608, 8618, 8628: the strip's south line y 17494, then poly (142/104/55 in chip 2, 132/74/31 in chip 1) to a line at y 17510; `wl_open.py` listed it (P-not-drawn 8604-8626 x 17501-17507); view `r4_F6.png` (4.6x) |
+| `eof`, `inv16`'s plate `P 8563,16372:8655,16432` | north edge y 16367 | `bc3_lines.py col 16340 16470` at x 8580, 8600, 8620: the plate's line at y 16364 in three shots (`inv17`'s: y 16971, drawn 16974) |
+| this file, cell `bc3_latw`: n1's column `D 7583,16378:7606,16495` | `D 7583,16378:7606,16438` and `D 7592,16434:7611,16495` | `bc3_lines.py row 7560 7650` at y 16392-16484, and the same rows of L2 (+737) and L0 (-738): edge lines x 7582 and x 7606 down to y 16432, x 7587 at y 16438, x 7590 and x 7614 from y 16444; `px.py row 16454 7574 7620 2`: the plate to x 7578, dark x 7582-7592 (the plate's edge and the column's, merged), plain x 7596-7608, dark x 7612-7616. As drawn the column overlapped the plate by 1 px (a sliver in the load's channel, 51 px tall); the load's channel is now the strip under the plate alone, 59 x 29 |
+
+`tools/sameconn.py d9601de5` with every file, with `TRACE=eof` and with `TRACE=bc3`: `connections identical` (2,580 nets, 5,421
+transistors, 0 errors, 0 warnings).
+
+**Left as drawn**, said here and not redrawn:
+
+- `eof_sdrv`'s poly column x 7223-7246 beside the active area: `bc1_r16.py` gave +9 on its east edge; at y 16458 and y 16468 the
+  poly ends at x 7243 and the 12 px of dark east of it are its edge and the active's (x 7254-7256) side by side; at y 16480 it
+  widens into the bottom bar (`px.py row 16458 / 16468 / 16480 7238 7262 2 metal,acid`). The reading at one row (y 16472) had said
+  "poly to x 7250".
+- The boxes under the rail x 8686-8732 end at a second line x 8745-8748, 10 px east of the rail's edge line x 8735, on every box
+  row (`bc3_lines.py row 8722 8768` at fourteen rows); between the boxes (y 17140, y 17360) only the rail's line. Drawn to x 8745-8747.
+- Shapes drawn 3 px inside the inside of their lines on both sides (`bc1_r16.py`: +6 in four shots): `D 8738,17024:8778,17039`,
+  `D 8700,17074:8747,17111`, `D 8742,17403:8766,17548`, `D 8534,17461:8674,17489`, and the north edges of several gate rows.
+- Plates' ends 3-4 px past their lines: `P 8450,17142:8505,17237` (lines y 17143 and y 17236), `inv17`'s south end (y 17037, drawn
+  17039), `inv16`'s south end (y 16429, drawn 16432: the uncertain tie `?P 8625,16428:8650,16460` meets the plate there, so it was
+  not moved).
+- This file: the inverter's node `D 7588,16674:7656,16706` begins 4 px south of its line (y 16667); the row `P 7650,16597:7742,16615`
+  ends under RL3's west edge line, where its own end is not seen.
+- `wl_open.py`'s other groups: three "D-not-drawn" east of the rail x 8686-8732 (x 8749-8807; y 16353-16367, 16463-16485,
+  16720-16740) have no outline (`wl_edges.py row 16360` and `row 16474 8735 8830`, `col 8785 16335 16500`: plain from the box's
+  line to x 8830): field, as drawn. "P-not-drawn" (8260-8305, 17543-17557) is the driver's diffusion south of the U gate (blue
+  83-85 between the lines y 17543 and y 17562). The "D-on-field" strips are edges of the driver's diffusion, which the cuts place
+  on their lines.
+
+
 ## Ports
 
 As `ports.d/bc3.txt`:
@@ -121,11 +185,16 @@ As `ports.d/bc3.txt`:
 
 ## Not done
 
-Nothing undrawn is seen in x 7000-9000, y 16300-18550. Left around it, none of it this file's:
+Nothing undrawn is seen in x 7000-9000, y 16300-18550, and R16 is done here for `eof`'s channels and this file's. Left, none of it
+this file's geometry:
 
-- uncertain ties in `eof`'s copies of `tl1`'s latches and inverters in the region's right half (x 8380-8680, y 16430-17430);
+- the uncertain ties (`?` items) in `eof`'s copies of `tl1`'s latches and inverters in the region's right half (x 8380-8680,
+  y 16430-17440) and at the two units `eof_sdrv` (x 7260-7315, y 16530-16550 and +325): R12's, not read in run 3;
 - a dark-outlined box without a poly on the drain of `eof`'s piece `g174`, (8253-8283, 17373-17407), not drawn;
-- `bc1`'s row, group (2): column A below y 16000.
+- `bc1`'s row, group (2): column A below y 16000;
+- run 3 did not read: the pads (poly squares under contacts), the insides of buried-contact boxes, what `bl0` draws in the region
+  (the gate column under the rail x 7292-7342), and shapes that lie 3 px inside their edge lines (listed in "Run 3", Left as drawn).
+- R16 for `eof` goes on in the small places `tools/bc2_r16eof.py` lists (`busl` north, the die marking, `tlb`, `cdp2`, `mra`, ...).
 
 ## Review
 

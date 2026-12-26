@@ -61,7 +61,8 @@ C 7553,16410 s=20x20
 M 7552,16402 y16619 w=17              # n2's thin metal, over both loads' plates, to the pad on the lower plate
 C 7554,16611 s=20x20
 # n1's column on south, joined east to the node under the rail (y 16420-16442) and to the strip of its load
-D 7583,16378:7606,16495
+D 7583,16378:7606,16438
+D 7592,16434:7611,16495               # run 3 (2026-12-26): south of y ~16438 the column lies 8 px further east (edge lines x 7590 and x 7614, three copies)
 D 7600,16420:7660,16442
 D 7515,16463:7606,16492               # load strip of n1, from the VCC box under RL2
 P 7525,16444:7584,16519               # its plate
