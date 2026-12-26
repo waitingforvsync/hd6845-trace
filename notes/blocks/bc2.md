@@ -12,28 +12,23 @@ NANDs on the E rail, the six-input NOR `bc2_w15739` and the pair `bc2_w16035` / 
 lines into them, the four data lines of R16's latch row over the top of the part, and the supplies from the central
 datapath down to the VCC pad.
 
-**Runs 14 and 15 (2026-12-26) were a re-read, R16, of what `trace/eof.txt` draws in the part's strip and on south in
-`bc4`'s** (`eof` is a closed prefix; "Run 14", "Run 15"). Read so far, all channels as drawn in the chip-2 shots:
-x 9000-11000, y 14050-16500 (25 channels, run 14) and the west column south of it, x 9290-9990, y 16300-17545
-(35 channels, run 15: the second latch with its two inverters, the latch under the E rail south of y 16580, the
-column on the W rail y 17230-17535 and the NOR `cudisp_drv_in`). Twelve sizes corrected in `trace/eof.txt`, no connection
-changed: run 14's four (review round 21); run 15's five diffusions drawn 8-40 px past their edge lines in the gap
-beside a rail, three load plates 4-7 px narrow, and a load plate's neck beside its tie box drawn (review round 22).
+**Runs 14 to 16 (2026-12-26) were a re-read, R16, of what `trace/eof.txt` draws in the part's strip and on south in
+`bc4`'s** (`eof` is a closed prefix; "Run 14", "Run 15", "Run 16"). **It is finished for x 9000-11000, y 14050-18550**:
+all 82 channels of `trace/eof.txt` there are channels as drawn in the chip-2 shots (25 in run 14, the strip to
+y 16500; 35 in run 15, the west column x 9290-9990 to y 17545; 22 in run 16, the east column x 10460-10760,
+y 16600-18540: eight units on the VSS rail x 10548-10598 with their loads). Seventeen sizes corrected in
+`trace/eof.txt`, no connection changed: run 14's four (review round 21); run 15's five diffusions drawn 8-40 px past
+their edge lines in the gap beside a rail, three load plates 4-7 px narrow and a load plate's neck (round 22); run
+16's load plate 10 px wide, two load columns 7 px wide, a strip's end and a gate row 5 px off (round 23).
 
 ## Not done
 
-- **R16 for `trace/eof.txt`, the east column of `bc4`'s strip**: x 10460-10760, y 16600-18540, 22 channels
-  (`tools/tla_r16.py 10460 16600 10760 18540 --file eof --channels`); the cuts and `tools/wl_open.py` are run
-  (`cache/scratch/bc2/r15_e_full.txt`, `r15_e_open.txt` on the tracer's machine; they take two minutes to make again)
-  and nothing of it is looked at yet. To look at first: the plate `P 10652,16662:10712,16756` (channel 19), 10 px too
-  wide in the west (edge line x 10658-10661: `px.py row 16672 10644 10670 2 metal,acid,metal1`, `row 16728`; its tab
-  must then reach x 10668); undrawn poly colour at (10650-10677, 17488-17537); drawn poly that reads as ground at
-  (10662-10682, 17332-17356); drawn diffusion that reads as field at (10517-10528, 16897-16933), (10527-10538,
-  17145-17193), (10622-10638, 17158-17234), (10616-10638, 17333-17407), (10674-10679, 17481-17529), (10616-10621,
-  17692-17737), (10522-10538, 18489-18539); channel 14's north edge 8 px off. Method: "Run 14", "Run 15" (profile each
-  diffusion that lies in a gap beside a rail along its length: the cuts do not).
-  After that R16's `eof` channels lie in `larr` (140, x 3882-4656, y 11143-18040), `tr1` (55), `bc1` (41), `bc3` (29) and
-  eleven small places (37): `tools/bc2_r16eof.py`.
+- **R16 for `trace/eof.txt` is done here**; what is left of it lies in other packages' regions and is taken under
+  their prefixes (`tools/bc2_r16eof.py`, 2026-12-26: `larr` 140 channels, x 3882-4656, y 11143-18040; `tr1` 56,
+  x 12343-14880, y 3472-3905; `bc1` 41, x 7236-8797, y 14990-16253; `bc3` 29, x 7256-8785, y 16294-17997; and 38 in
+  eleven small places). Method: "Run 14" to "Run 16" (`tools/tla_r16.py ... --file eof --all`, `tools/wl_open.py`, then
+  cut each diffusion that lies in a gap beside a rail along its length, and each load plate beside a rail at 2 px:
+  the cuts miss those).
 - The uncertain items: the load ties and the thin metal over them in the pair under the W rail (`?B`, `?M`; runs 7 to
   11), and the join of the capacitor `cap16b` to its node (Ambiguity 10).
 - Re-reads that name the part: R31 (latch units a and b, traced on claude-opus), R35, R41, R46, R53.
@@ -1172,6 +1167,92 @@ round 22); full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings.
 
 **Not read in this run** (R16, `trace/eof.txt`): the east column of the strip, x 10460-10760, y 16600-18540 (22 channels:
 `tools/tla_r16.py 10460 16600 10760 18540 --file eof --channels`). Its flags are in Not done.
+
+## Run 16 (2026-12-26): R16 for what `trace/eof.txt` draws south of y 16600, the east column (22 channels; five sizes corrected, no connection)
+
+2026-12-26 06:36 +0000. The last part of the same re-read in the claim x 9000-11000, y 16300-18550: every channel of
+`trace/eof.txt` on the VSS rail x 10548-10598 and the VCC rail x 10722-10770 south of run 14's units
+(`tools/tla_r16.py 10460 16600 10760 18540 --file eof --channels`: 22; the numbers are the tool's on the trace as it
+is now, and three changed with the first correction below).
+
+| unit (`eof`'s piece) | where | channels |
+|---|---|---|
+| NOR `eof_w16692` (`u16692`, run 64) | y 16606-16794 | 3, 4 (on the strip x 10500-10529 west of the rail), 21 (load) |
+| NOR `eof_w16889` (`u16864`, run 62) | y 16812-16950 | 5, 13 (the poly column on the rail's east edge), 19 (load) |
+| NOR `eof_w16996` (`u16996`, run 63) | y 16936-17068 | 6, 7, 14 (east of the rail), 20 (load) |
+| NOR `bc2_w14955` (runs 52, 55) | y 17054-17240 | 8, 9, 17 (load) |
+| NOR `eof_w17345` (runs 51, 58) | y 17227-17445 | 10, 11, 18 (load) |
+| inverter `h_eq_r1_n` (runs 51, 69: `ld566`) | y 17443-17580 | 1, 22 (load) |
+| inverter `eof_w17734` (`u17690`, run 70) | y 17634-17760 | 12, 15 (load) |
+| the inverter of `ck_out` (`inv16040`) | y 18360-18545 | 2, 16 (load) |
+
+**Method**: runs 14 and 15's. The cuts of `tools/tla_r16.py ... --all --layers metal,metal1,acid,acid1b` and the groups
+of `tools/wl_open.py 10460 16600 10760 18540`; every boundary 6 px or more off in two shots, every `<<<` and every group
+read with `tools/px.py` and `tools/wl_edges.py`; views of the chip-2 shots at 2x of the whole column (`r15_eA.png` to
+`r15_eD.png`) and at 4-5x, four shots, of the loads (`r16_ld17170.png`, `r16_ld17345.png`, `r16_u16864e.png`,
+`r16_u17700.png`, `r15_e17500.png`; after the corrections `r16_f1.png`, `r16_f5.png`), with `eof`'s, `bc2`'s, `bc4`'s and
+`cdp4`'s outlines. Beyond the cuts, each diffusion in the gaps beside the VSS rail was cut along its length
+(`tools/wl_edges.py col 10514`, `col 10524 16600 17080`; `col 10533 17060 17600`; `col 10612`, `col 10626 16600 17120`;
+`col 10619 17670 17765`; `col 10520`, `col 10535`, `col 10670 18350 18560`) and across (rows below).
+
+**Result: all 22 are channels as drawn**: each gate is poly over a diffusion seen on both flanks, with the diffusion's
+edge lines across the poly within 9 px of the drawn boundary in at least three shots, and nothing undrawn was found
+(y 17760-18360 holds only the bottom bus's poly rows under the two rails: `r16_mid.png`, every package's outlines;
+`tools/undrawn.py 10460 16600 10760 18545`: 2 %, all of it east of x 10710 under and beyond the VCC rail). Five shapes
+were resized in `trace/eof.txt` (commit c1c65e60, a named fix, geometry only):
+
+| what | was | is | evidence |
+|---|---|---|---|
+| the load plate of `eof_w16692` (channel 21; run 14 had measured it) | `P 10652,16662:10712,16756` | `P 10662,...`, and its tab `P 10640,16744 x10660 w=20` to `x10670` | `px.py row 16672`, `row 16700`, `row 16728 10640 10672 2 metal,acid,metal1`: the plate's edge line (red 64-96) at x 10658-10661 in all three shots on all three rows, poly colour from x 10664, ground (160/138/83) at x 10640-10650. `px.py row 16744 10616 10672 2`: the tie box x 10620-10652, then poly without a line from x 10654 east into the plate (the tab). The load's channel is 50 long, not 60 |
+| the column from the node to the tie box in the loads of `bc2_w14955` and `eof_w17345` (no gate on it) | `D 10613,17152:10636,17240`, `D 10613,17327:10636,17415` | x1 `10629` in both; their tabs `D 10630,17214:...`, `D 10630,17389:...` from x `10622` | `px.py row 17200 10602 10650 2` and `row 17375 10604 10650 2 metal,acid,metal1`: the column's lines at x 10611-10613 and x 10630-10632, diffusion between (164/105-129/80), field (142/133/80; stripped 132/145/86) at x 10636-10640, the plate's line at x 10644. `wl_edges.py row 17227` and `row 17402 10600 10700`: the tab is plain from x 10615 to the box's ring at x 10644. 7 px of the notch between column and plate were drawn as diffusion (`wl_open.py`'s "D-on-field" (10622-10632, 17188-17234) and (10622-10632, 17363-17407) are this and the column's own 17 px) |
+| the strip west of the rail south of the notch | `D 10521,17263:10546,17425` | y0 `17269` | `wl_edges.py col 10533 17060 17600`: the notch's lines at y 17250 and y 17266 in both metal shots (17251 and 17265 in the stripped shot), field between (stripped 143/161/94), diffusion from y 17270 |
+| the gate row of `eof_w16996`'s third pull-down (channel 14), from the end pad (10683,17035) west | `P 10683,17036 x10622 w=22`, `P 10683,17036 x10600 w=22` | y `17031` in both | `wl_edges.py col 10634 17000 17075`: the row's two edge lines at y 17017 and 17045 (metal), 17016 and 17044 (chip 1), 17018 and 17044 (stripped), poly between y 17021 and 17040; the same at `col 10608` and, in the stripped shot, `col 10656`. Drawn y 17025-17047 it lay 5 px south |
+
+`tools/sameconn.py 77bf8e6c` with every file, with `TRACE=eof` and with `TRACE=bc2`: `connections identical` each time;
+full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings.
+
+**Looked at and left as drawn**:
+
+- The strip x 10500-10529 west of the rail (channels 3-7): its west line is at x 10494-10499 on every row cut
+  (`wl_edges.py row 16630`, `16760`, `16915`, `16925 10480 10600`), so the tool's "P|CH 10500: -5/-6" is the line
+  itself. Between the units, y 16774-16811, it is field (stripped 144/143/76) as drawn. `wl_open.py`'s "D-on-field"
+  (10517-10528, 16897-16933) is diffusion: bright green in the clean shot (113-127/140-155/92-99), red over green by 23
+  in the stripped shot on the row (`row 16915`: 154/131/81 from x 10501 to x 10529), no line between it and the strip.
+- The strip x 10521-10546 west of the rail (channels 8-11, 1): `col 10533` has every row, node and notch where they
+  are drawn; the west line is at x 10515-10519 on seven rows (`wl_edges.py row 17105`, `17170`, `17190`, `17275`,
+  `17340`, `17410`, `17540 10480 10560`). "D-on-field" (10527-10538, 17145-17193) is `bc2_w14955`'s node: green in the
+  clean shot (111/147/88), red over green by 13 on the row; the stripped shot turns greener within 15 px of the rail
+  (the same at (10522-10538, 18489-18539): `wl_edges.py row 18510 10455 10610`, diffusion 157/138/90 between the lines
+  x 10490 and x 10547 against field 147/152/92 west of it; clean shot 112/145/88).
+- Rows drawn 14-16 long whose edge lines are 26-28 apart (channels 9-12: -6 north, +4 to +6 south): lengths only
+  (tracing guide, section 3).
+- The loads of `bc2_w14955` and `eof_w17345` (`r16_ld17170.png`, `r16_ld17345.png`, 5x, four shots): band, plate, tab
+  and tie box as drawn but for the column above. "P-on-ground" (10662-10682, 17332-17356) is the middle of the plate
+  over its strip: paler and yellower in the stripped shot there than over field (156/154/77), orange in both metal
+  shots, the plate's outline unbroken round it.
+- The load of `h_eq_r1_n`: "P-not-drawn" (10650-10677, 17488-17537) and "D-on-field" (10674-10679, 17481-17529) are
+  the block's west line (x 10664-10668), 10 px of block (x 10672-10678) and the plate's line (x 10682-10686):
+  `px.py row 17508 10640 10724 2`. As drawn, and as run 14's two units of this build. The band under and east of the
+  tie box is 12 px tall (lines y 17478 and 17498; `px.py col 10658 17466 17510 2`: diffusion 162-182/107-125/84-97) and
+  20 px west of it (`wl_edges.py col 10611 17465 17565`); under the box it is dim (80-115) with diffusion's hue
+  (`px.py col 10644`, `col 10636`). Drawn 17 tall throughout.
+- `eof_w16692`'s load: the strip under the plate has its lines at y 16685 and 16714 (`wl_edges.py col 10680 16650
+  16770`; the tool's +5 to +7 is the line); the neck to the tie box is diffusion from the band to the box
+  (`col 10637 16670 16775`) between lines at x 10627 and x 10647 (`px.py row 16718 10600 10664 2`), field west of it.
+- `eof_w16889`'s node east of the rail: one diffusion with the band from the rail to x 10648 at y 16830; south of the
+  band its west line is at x 10613-10620 and the poly column's cap lies west of that (`px.py row 16830`, `row 16856`,
+  `row 16864 10592 10664 3`). As drawn.
+- Chip 1's metal shot is dark over the strip at x 10510-10524, y 16955-17020 (the framed box of `eof`'s Ambiguity 219
+  and the node), which is why the tool finds no line there for channels 6 and 7 in that shot; `wl_edges.py col 10508
+  16925 17075 --layers metal1` has them (y 16937/16954 and 17025/17052).
+- `wl_open.py`'s "D-not-drawn" groups ((10608-10633, 17260-17319), (10608-10638, 17558-17585), (10608-10622,
+  17971-18020) and the slivers beside the thin metal x 10476-10492 and the rail): plain ground with no outline, redder
+  than the tool's limit in the stripped shot only, within 15 px of a metal's ghost (trap 40; `r15_eB.png`,
+  `r15_eC.png`, `r16_mid.png`). The `<<<` of channels 8 and 10 are two of them.
+
+**R16 for `trace/eof.txt` is now read in the whole of x 9000-11000, y 14050-18550** (82 channels in runs 14-16).
+`tools/bc2_r16eof.py` (its tiles now overlap by 440 px: with 80 px it dropped a channel wider than that on a tile's
+edge) lists what is left elsewhere.
 
 ## Review
 

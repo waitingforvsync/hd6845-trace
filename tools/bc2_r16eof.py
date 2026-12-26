@@ -14,8 +14,8 @@ with how many lie half or more in the open (no drawn metal within 9 px) and the 
 prints the channels themselves, west to east, with the shares under metal, in the open and in a metal's
 margin, as `tools/tla_r16.py X0 Y0 X1 Y1 --file FILE --channels` does for one rectangle.
 
-Limits: a channel that touches a tile's edge is taken from the neighbouring tile, where it is whole; one
-that no tile holds whole (longer than 880 px) is left out. The numbers are of the drawn geometry, not of
+Limits: a channel that touches a tile's edge is taken from the neighbouring tile, where it is whole (the
+tiles overlap by 440 px); one that no tile holds whole (about 436 px or more across a tile edge) is left out. The numbers are of the drawn geometry, not of
 the photos: `tools/tla_r16.py` makes the cuts.
 """
 import os
@@ -34,6 +34,7 @@ REGIONS = [('bd1', 13000, 14100, 14700, 17100), ('tlb', 2100, 6400, 2180, 2500),
            ('tr1', 11900, 16400, 3400, 4500), ('larr', 2400, 4780, 6450, 18550), ('bc1', 7000, 9000, 14050, 16300),
            ('teststr (die marking)', 11150, 14700, 2150, 3050), ('bw', 10640, 11480, 6900, 17200)]
 TILE = 800
+MARG = 220          # run 16: 40 dropped a channel wider than 80 px that straddled a tile edge
 
 
 def main():
@@ -55,7 +56,7 @@ def main():
         tiles |= {(tx, ty) for tx in range(x0 // TILE, x1 // TILE + 1) for ty in range(y0 // TILE, y1 // TILE + 1)}
     seen, out = set(), []
     for tx, ty in sorted(tiles):
-        T.setup(tx * TILE - 40, ty * TILE - 40, (tx + 1) * TILE + 40, (ty + 1) * TILE + 40)
+        T.setup(tx * TILE - MARG, ty * TILE - MARG, (tx + 1) * TILE + MARG, (ty + 1) * TILE + MARG)
         chs, _ = T.R.channels()
         own = T.own_masks(name)
         for c in chs:
