@@ -22,14 +22,19 @@ their edge lines in the gap beside a rail, three load plates 4-7 px narrow and a
 16's load plate 10 px wide, two load columns 7 px wide, a strip's end and a gate row 5 px off, and from review round
 23 a load plate's end 11 px short, two poly caps 7 px short and a VCC box 15 px short.
 
+**Run 17 (2026-12-26) is another re-read, R11** (trap 16: a metal that runs up to a pad's ring is not thereby on the
+pad), of the 17 contacts of `trace/eof.txt` in x 9000-11000, y 14050-18550 that `tools/padjoin.py --file eof` lists:
+**all 17 are as drawn, nothing changed** ("Run 17"; `tools/bc2_r11.py` reads a pad's four sides in both metal shots and
+the clean shot).
+
 ## Not done
 
-- **R16 for `trace/eof.txt` is done here**; what is left of it lies in other packages' regions and is taken under
-  their prefixes (`tools/bc2_r16eof.py`, 2026-12-26: `larr` 140 channels, x 3882-4656, y 11143-18040; `tr1` 56,
-  x 12343-14880, y 3472-3905; `bc1` 41, x 7236-8797, y 14990-16253; `bc3` 29, x 7256-8785, y 16294-17997; and 38 in
-  eleven small places). Method: "Run 14" to "Run 16" (`tools/tla_r16.py ... --file eof --all`, `tools/wl_open.py`, then
-  cut each diffusion that lies in a gap beside a rail along its length, and each load plate beside a rail at 2 px:
-  the cuts miss those).
+- **R16 for `trace/eof.txt` is done**, here (runs 14-16) and in the other packages' regions (their runs of 2026-12-26).
+- **R11**: done for `trace/eof.txt`'s 17 contacts in x 9000-11000, y 14050-18550 (run 17). Left of R11 here: the ten
+  contacts `tools/padjoin.py --file bc2` lists (the latch units' pads at x 10395 and 10441, y 14912-15650, where
+  `eof`'s thin metals arrive, and four places where two pieces of one rail overlap). `trace/eof.txt`'s other 28
+  contacts lie in other packages' regions (`bc1` 7, `tr1` 5, `lc1`-`lc3` 3, `cdp2` 2, `bc3` 1, ten elsewhere) and are
+  taken under those prefixes; method: "Run 17".
 - The uncertain items: the load ties and the thin metal over them in the pair under the W rail (`?B`, `?M`; runs 7 to
   11), and the join of the capacitor `cap16b` to its node (Ambiguity 10).
 - Re-reads that name the part: R31 (latch units a and b, traced on claude-opus), R35, R41, R46, R53.
@@ -1263,6 +1268,135 @@ were resized in `trace/eof.txt` before the review (commit c1c65e60, a named fix,
 **R16 for `trace/eof.txt` is now read in the whole of x 9000-11000, y 14050-18550** (82 channels in runs 14-16).
 `tools/bc2_r16eof.py` (its tiles now overlap by 440 px: with 80 px it dropped a channel wider than that on a tile's
 edge) lists what is left elsewhere.
+
+## Run 17 (2026-12-26): R11 for what `trace/eof.txt` draws in the strip and in `bc4`'s (17 contacts; all as drawn)
+
+Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby on the pad). `tools/padjoin.py --file eof`
+lists 45 contacts that one metal item covers and another only grazes; 17 lie in x 9000-11000, y 14050-18550 and were
+read here (`eof` is a closed prefix; the others lie in other packages' regions). **All 17 are as drawn; nothing in any
+trace file changed.** Fifteen are a thin metal ending in, or running through, a pad's metal square (the square and the
+line are two items, which is why the tool lists them); two are rail contacts where two files' pieces of one rail overlap.
+
+Method, the same at each pad. `tools/bc2_r11.py X,Y --clean` (new, this run) reads both metal shots and the clean shot
+along four arms of 60 px into the pad's centre, with `tools/larr_r11.py`'s classes, and prints what lies between the
+centre's bright spot and the first metal outside it: test (b). Read with it: a view at 4x in both metal shots with every
+trace outlined (`TRACE=eof,bc2,bc4,trunks,cdp4,bc1,bc3 tools/t.sh bc2 view.py X Y 158 H --scale 4 --layers metal,metal1
+--trace --nofill`), and test (a), `tools/t.sh bc2 follow.py X Y DIR` from the line's body toward the pad. What the
+numbers mean here: **a pad's own line** shows only the ring between its body and the centre, 13-21 px without metal in
+either chip (one dark run in chip 2; in chip 1 often two lines of 5-7 px with 2-4 px between), and the clean shot stays
+protected (pink, tan, salmon) from the body to the hole; **a metal that passes or ends beside a pad** lies 30 px or
+more from the centre, with the ring, then 4-12 px of ground (chip 2 about 135-165 / 115-150 / 65-85) or the pad's own
+open poly row (orange, blue under 57), then that metal's edge line, and where there is room the clean shot is green
+between. No arm of the fifteen pads falls between the two cases but one, (10048,16172) east, read at 1 px below.
+
+The follower, at its default gap, ended on the pad's centre from the body of each line but three, where it lost a thin
+metal before the pad ((10397,18427): at the corner 40 px north; (9912,16391): over the edges under the line;
+(10048,16172): at the corner 36 px east); from (10096,16800) it ran through the tap pad (10094,16866) to the end pad
+(10139,17690), and from (9228,16680) through the tap pad (9227,16735) and round the corner to (9509,17689). From no
+pad's line did it run onto a metal that passes.
+
+### Piece A: the end pad of `ck_out`'s ring, (10439,17238) (as drawn)
+
+`trunks`' line arrives from the south on x 10432-10450: ring 19 px (chip 2) and 20 px (chip 1), the clean shot protected
+to the hole. North of the pad no metal for 60 px in either chip, and the clean shot is green for 10 px at y 17193-17202
+(`eof` run 55's reading: the track's next metal begins beyond the open poly row). West, the thin metal x 10390-10405
+passes 35 px from the centre with 6 px of ground between (148/134/78; chip 1 139/127/74; clean shot green 8 px); east,
+the metal x 10476-10492 the same (6-7 px of ground, green 9 px).
+
+### Piece B: the two pads on x 10397, (10397,16692) and (10397,18427) (as drawn)
+
+- **(10397,16692)**: its line arrives from the north on x 10391-10403, ring 21 and 19 px, clean shot protected to the
+  hole. South: ground. West: a metal on x 10353-10365 passes 34 px off, 7 px of ground between in both chips (chip 1
+  has a blot on that metal at y 16690; chip 2 shows it). East: the pad's poly row runs under `ck_out`'s thin metal
+  x 10432-10445, which passes 34-38 px off over open poly (160/97/50; chip 1 147/80/36): no pad, no contact, as drawn.
+- **(10397,18427)**: the line comes down x 10350-10362 (body 13 px between edge lines at x 10341-10347 and 10365-10368,
+  `px.py row 18372 10320 10412 3`), turns east at y 18380-18392 (`px.py col 10380 18362 18410 3`) and south on x 10397
+  into the pad: ring 19 and 21 px, clean shot protected. West: ground. South: `ck_out`'s ring metal y 18473 passes
+  37 px off (ground 4 px in chip 2, green 10 px in the clean shot). East: the pad's row under `ck_out`'s ring metal
+  x 10442, 34 px off over open poly (154/96/46; chip 1 143/74/41), no contact, as drawn.
+
+### Piece C: the eight pads of the thin metals in x 9890-10150, y 15970-17710 (as drawn)
+
+- **(9902,15988)**, the top pad of the thin metal x 9890-9906: the bright spot lies at (9896,15990) in both chips (in
+  chip 1 it is dim: no sample passes the metal test); the line leaves south, 22-23 px to its body (15 and 13 px of them dark, the rest a dim shoulder),
+  clean shot protected to the hole (arms read at x 9896). North and east: ground (36-39 px and 23 px, then the next metal's edge line). West: the pad's row under the E rail.
+- **(9912,16391)**, the pad of gate 2: the line arrives on x 9890-9906, in the pad's west half (it covers 13 % of the
+  contact). Along it the body is last bright at y 16365-16368 in both chips (176-183 / 139-147 / 79-93; chip 1
+  158-176 / 158-161 / 80-98), then the pad's ring (`px.py col 9903 16320 16400 3 metal,metal1,acid1b`; the column
+  passes west of the hole); the clean shot keeps protected colours on that column and on x 9890 from y 16320 to 16400
+  (pink, salmon and tan, red over green by 12 or more on every sample: no green, no khaki), and
+  across the line at y 16366 the protected strip is x 9885-9912 with open ground from x 9915 (`px.py row 16366 9870
+  9930 3`). East: the metal x 9955-9965 passes 40 px off, ground 12-13 px. South: ground.
+- **(9962,16128)**: the line leaves south on x 9958-9970, ring 17 and 19 px, clean shot protected. North: no metal for
+  53 px (the pad (9960,16058) is another net's, its line arriving from the north; the clean shot is green for 19 px
+  between the two pads). East: the metal x 10003-10015 passes 38 px off over the pad's own row (open poly 161/104/50).
+- **(10048,16172)**: the line leaves east and turns south on x 10088-10102. This is the one arm with more than 21 px
+  without metal (25 px in chip 2). At 1 px (`textmap.py 10040 16150 10092 16196 1`, `px.py row 16170|16180|16182 10058
+  10078 1`): the hole's bright spot is at x 10044-10048, the ring x 10052-10062, then a sliver x 10063-10068, a second
+  dark line x 10069-10073, and the body from x 10075. The second line is the east edge of the pad's poly box under the
+  metal: the clean shot has the poly's outline at x 10068-10072 (95/39/48) with salmon west of it and pink east. The
+  sliver is metal on the box between the ring and that edge: chip 1 has it metal-yellow at y 16178-16183 (179/166/83 at
+  (10064,16182); chip 1's open poly is 132-146 / 59-80 / 43-45), chip 2 half-bright across the line's width, y 16165-
+  16177 (172/137/84: blue 76-84, where open poly, which is what bare ground on the box would be, has blue under 57). So
+  the line is the pad's own; the hole sits 3-4 px west of the box's centre, which is what leaves room for the sliver.
+  North and south: the metal that comes down x 10040-10052 turns east at y 16130-16140, and the one from x 10003-10015
+  turns east at y 16205-16227: each passes 36 px off. North the ground between is 4 px in chip 2 (140/127/74) and 2 px
+  in chip 1, and the clean shot is green for 10 px; south 6-7 px (154/132/76; chip 1 136/125/64), green 8 px. West: the metal x 10003-10015, 32-37 px off over the pad's row (162/107/51; chip 1 153/83/43).
+- **(10094,16475)**: the line arrives from the north on x 10088-10102, ring 19 px in both, clean shot protected. South:
+  ground. West: the metal x 10044-10056 passes 33 px off over the pad's row (161/107/50; chip 1 158/87/47). East: the
+  metal x 10126-10140, 34 px off, ground 4-6 px, green 10 px.
+- **(10005,16258)**: the line leaves south on x 10001-10015, ring 19 and 17 px, clean shot protected. **North is trap 16's
+  picture**: the metal that comes down x 10003-10015, on the pad's own x, turns east at y 16205-16227 and its south edge
+  line lies 30 px from the pad's centre; between that edge line (6 px) and the ring (14 and 19 px) both chips have
+  ground (142/126/76 over 5 px; chip 1 148/117/85 over 4 px) and the clean shot is green for 10 px (y 16233-16242).
+  29 and 32 px without metal, against 17-19 px on the pad's own side: two metals, as drawn. East: that metal's leg on
+  x 10040-10052, 36 px off, ground 4-7 px. West: the pad's row.
+- **(10094,16866)**, a tap pad on the line `M 10008,16258 ... x10096 y17260`: metal on both sides, ring 18-21 px north
+  and 15-17 px south, clean shot protected on both: the line runs through the pad, as drawn. West and east: the metals
+  x 10044-10056 and x 10126-10140 pass 32-36 px off (west over the pad's row, east with 4-6 px of ground).
+- **(10139,17690)**, that line's end pad: it arrives from the north, ring 18 px in chip 1 (chip 2 has a blot on the
+  hole: no bright spot; ring 21 px from the centre given), clean shot protected. **West is trap 16's picture again**: the
+  leg y 17685-17699 of the metal `M 9964,16128 ... x10095 y17692 x9813` lies on this pad's poly row and ends at its
+  corner, x 10089-10102; between the corner and the ring both chips have open poly for 8 and 12 px (150/103/44; chip 1
+  148/81/46), 39 and 32 px without metal: two metals, as drawn (run 108's "no contact, trap 13"). South: a metal on
+  y 17725-17740 passes 37-41 px off, ground 7 px, green 9 px. East: the metal x 10162-10178, ground 5-6 px.
+
+### Piece D: the four pads of the line to the bus and of the bus rows y 14697 (as drawn)
+
+- **(9509,17689)**, the end pad of `M 9509,17693 x9228 y15828 x9098 y14743 x8597`: the line arrives from the west on
+  y 17686-17700, ring 13 and 19 px, clean shot protected. North: a metal on y 17647-17660 turns south at x 9545-9558;
+  it passes 30 px off, ground 5 px (144/126/74; chip 1 130/125/65 over 3 px), green 10 px in the clean shot. East: its
+  leg x 9545-9558 lies over the pad's row, 37 px off, open poly between (164/116/53; chip 1 149/80/43).
+- **(9227,16735)**, a tap pad on that line: metal on both sides, ring 17-19 px north and 18 px south, clean shot
+  protected: the line runs through, as drawn. West: a metal passes 30 px off, ground 7-8 px, green 9 px. East: the metal
+  x 9262-9278 over the pad's row, 35-40 px off.
+- **(9094,14697)**, the east end pad of `M 8641,14700 x9094`: the line arrives from the west, ring 15 px in both, clean
+  shot protected. North: a metal on y 14645-14660 turns south at x 9130-9145; its edge line is y 14662-14668 and
+  between it and the ring the clean shot is green for 8 px (y 14672-14679: 112-123 / 133-161 / 90; `px.py col 9094
+  14656 14692 2`), the metal shots dim (chip 2 133-135 / 113-120 / 70): 33-35 px without metal. South: the bus line
+  y 14736-14750 (this run's piece D line, turning south at x 9092-9105) passes 35-46 px off, ground 7-8 px, green 8 px:
+  another net, as `eof`'s comment says. East: the pad's row.
+- **(10135,14695)**: the line leaves east on y 14694-14706 and turns south at x 10217-10230. Ring 6-7 px, a sliver
+  (chip 2 bright for 2 px; chip 1 142/130/52 over 4 px), a second line of 5-7 px, the body: 11 px without metal in chip
+  2 and 25 px in chip 1, the same build as (10048,16172)'s east side. The clean shot is protected from the body to the
+  hole but for 3 px of dark at the second line. North and west: no metal (the row). South: the bus line y 14736-14750,
+  36-39 px off, ground 8-9 px, green 9 px.
+
+### Piece E: the two rail contacts (as drawn)
+
+- **(9664,16083)**, the slot contact of the VCC rail x 9642-9698 (the M rail): the three items are one rail drawn by two
+  files (`bc2`'s pieces y 15980-16080 and y 16080-16160, `eof`'s y 16030-16300). Down the rail's body the metal is
+  unbroken from y 15985 to 16300: `tools/larr_r11.py 9678,15985 9678,16300` has chip 1 as metal but for three edge bars
+  of 9, 12 and 10 px (chip 2 has dim and orange stretches of up to 23 px on that column, blots: chip 1 is metal there);
+  rows across the rail at y 16000, 16145, 16160 and 16280 are bright from x 9644 to 9684 in chip 1, and in chip 2 but
+  where a contact's ring lies (`px.py row Y 9632 9708 4`).
+  No cut at either piece boundary.
+- **(9853,17256)**, on the E rail (vss): `bc4`'s piece is x 9810-9858 to y 17265 and `eof`'s x 9830-9884 from y 17225.
+  It is one metal with a step: north of y 17222 the body is x 9814-9870, south of it x 9834-9878 (`px.py row 17205|
+  17226|17236 9798 9894 4`); down x 9848 it is dark for about 9 px at y 17213-17222 (the ring of `bc4`'s contact above),
+  bright y 17224-17236 and protected in the clean shot throughout (`px.py col 9848 17212 17244 3`). At y 17236 the
+  clean shot is open at x 9814-9824: `bc4`'s piece overdraws x 9810-9830 south of the step by 40 px (in `notes/blocks/
+  bc4.md` already, "geometry only"; not changed here: it is `bc4`'s file and joins nothing else).
 
 ## Review
 
