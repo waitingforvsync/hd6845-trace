@@ -4986,7 +4986,7 @@ D 10584,17052:10650,17068
 # (10620-10648, 16934-16954) on the node's diffusion to the foot of the column x 10588-10612.
 D 10630,16966:10654,16992
 D 10650,16964:10718,16988
-P 10660,16936:10714,16990
+P 10660,16936:10714,17001
 D 10716,16945:10772,16996
 C 10746,16972
 M 10746,16905 y17000 w=48              # the VCC rail, on from piece u16864's stretch
@@ -7286,14 +7286,17 @@ C 10570,18515 s=30x30
 D 10605,18441:10702,18543
 P 10592,18458:10640,18482
 P 10613,18458:10640,18524
-P 10613,18501:10708,18524
+P 10613,18501:10715,18524
 N P 10625,18510 ck_out
 # the load: plate y 18394-18429 over the diffusion x 10642-10702 between the node's rectangle and a strip
 # y 18360-18394 that runs east under the VCC rail to its contact (10740,18386)
 D 10642,18392:10702,18445
 D 10640,18360:10768,18394
+# bc2 review round 23 (geometry only): under the rail the contact's box runs on south to its edge line y ~18412
+# (px.py col 10746, col 10760, row 18403: tan x 10733-10766 in the clean shot); the plate's cap ends at x ~10715
+D 10730,18390:10768,18409
 C 10740,18386 s=24x24
-P 10621,18394:10708,18429
+P 10621,18394:10715,18429
 # the plate's top bar west to x 10600 and, under it, a heavy box (10596-10620, 18407-18441) just north of
 # the node's strip: the tie, drawn uncertain as in the other loads (13 px of dark between the box's centre
 # and the strip)
