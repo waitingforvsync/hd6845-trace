@@ -8,8 +8,9 @@ and the northern part x 6450-7600, y 6400-10400. Coordinates are metal-shot pixe
 
 ## Status
 
-As of 2026-12-19 17:30 +0000 (run 20, hd6845-runner, Claude Fable 5.2). **The package is finished: both
-parts are drawn whole, with no uncertain item.**
+As of 2026-12-26 11:35 +0000 (run 21, hd6845-runner, Claude Fable 5.2). **The package is finished: both
+parts are drawn whole, with no uncertain item** (runs 1-20). Run 21 is a re-read under this prefix of what
+`trace/eof.txt` draws in small places elsewhere (Re-read item R16).
 
 - **The wiring** (runs 1-19, 2026-11-19 to 2026-11-24; `trace/busl.txt`): about fifty-five metal tracks,
   the poly and diffusion rows from the left array and the central datapath, the staircase bundles from
@@ -18,21 +19,28 @@ parts are drawn whole, with no uncertain item.**
   `rst_b`, `rc_eq_r7`). 85 nets when extracted alone, no transistor; 179 signal ports, all joined
   (`tools/openports.py --prefix busl`: no open end). What each line is: Inventory and Logic; the runs'
   own paragraphs are in "Record: status by run (runs 1-19)".
-- **Run 20** (section "Run 20"): the region surveyed once against every package's trace
-  (`tools/undrawn.py`, `tools/busl_mdrawn.py` on cuts every 50 px both ways, views with every trace
-  filled). Nothing was undrawn but two stretches of the VSS rail x 7552-7598 on the east edge of the
-  northern part, now drawn (piece `vs1`; wide metal, no contact). **The package's two uncertain items
-  are firm**: `cur_eq_q_n`'s row is one poly under that rail (piece `r17`; it was `?P`, AMB-046), and
-  `bc1_ld_a`'s thin metal runs on over `cdp4_rst`'s box without a contact (piece `r10`; it was `?M`), so
-  `cdp4_ld` (old name) = `bc1_ld_a` no longer rests on a marked join. Re-read items R52 and R72 are worked off for
-  this file (no branch on 126 long poly segments; every contact lies on a pad or box of its own wire).
-  No connection changed (`tools/sameconn.py`).
+- **Run 20** (2026-12-19, section "Run 20"): the region surveyed once against every package's trace;
+  nothing undrawn but two stretches of the VSS rail x 7552-7598, now drawn; the package's two uncertain
+  items firm (`cur_eq_q_n`'s row under that rail, `bc1_ld_a`'s thin metal over `cdp4_rst`'s box); R52 and
+  R72 worked off for this file. No connection changed.
+- **Run 21** (2026-12-26, section "Run 21"): R16 for `eof`'s channels in the small places, which no region
+  done before held. Batch 1, five pieces, 30 channels (this package's northern part with `cdp2`'s west edge,
+  the cell beside the die marking, the band above the mid-right array, the NOR north of the top-left logic,
+  the clock driver in the bottom band): **every channel is as drawn** in the chip-2 shots; eleven of `eof`'s
+  shapes moved to their edge lines by 6-11 px, no connection changed (`tools/sameconn.py`).
 
 ## Not done
 
-Nothing in the package's region. `trace/busl.txt` has no uncertain item and no open end. Every item of
-the lists of runs 15-19 ("Record: the Not done lists of runs 15-19") is drawn, by this package or by
-the package it was left to (run 20, "The old lists against the present trace").
+Nothing in the package's region. `trace/busl.txt` has no uncertain item and no open end.
+
+**R16 for `eof`, what is left** (`tools/bc2_r16eof.py --list`; 8 channels in four places, none in this
+package's region): `lc1`-`lc3`, 3 channels at x 5612-5835, y 7813-8042; `bl1`, 2 at (4870-4916, 16828-16858)
+and (5520-5566, 16111-16146); `cdp1`, 2 at x 8396-8590, y 4796-4858; `bd1`, 1 at (13937-13992, 15659-15689).
+And the copy l15 of `tl1`'s latch cells that `eof` places in `bc1`'s region has had the text cut only
+(`bc3` run 3). Method: section "Run 21".
+
+Not read by run 21 in its five places: pads, the insides of buried-contact boxes, `?` items (R12's), and
+shapes within 5 px of their lines (listed in "Run 21", "Read and left as drawn").
 
 Left to others, seen in run 20:
 
@@ -2370,6 +2378,91 @@ pieces are in other files). Full: 2518 nets, 5401 transistors, 0 errors, 0 warni
 `tools/t.sh busl sameconn.py 7c85eac` and `.venv/bin/python tools/sameconn.py 7c85eac`: connections
 identical. `tools/unsure.py --equations`: 1466 of 1643 firm, as before (no equation's gates lay on
 the two items; what is firm now is two joins).
+
+## Run 21 (2026-12-26): R16 for `eof`'s channels in the small places
+
+hd6845-runner, Claude Fable 5.2; from 2026-12-26 11:00 +0000. Commit before the run: 4b56a925. A re-read; no new
+transistor, no new net. `tools/nextwork.py` named Re-read item R16, block `eof`, a closed prefix whose part of R16
+is worked under the prefix that holds each region. What was left of it (`tools/bc2_r16eof.py --list`: 38 channels
+outside the regions of `larr`, `bc1`-`bc4` and `tr1`) lies in ten small clusters, the largest across the east
+edge of this package's northern part. They are taken here as batches of re-read pieces under the one claim, whose
+region names each place; all geometry is `trace/eof.txt`'s, corrected as a named fix (3ad667a4).
+
+**Method**, the same at every place: `tools/tla_r16.py X0 Y0 X1 Y1 --file eof --all --layers
+metal,metal1,acid,acid1b` (each channel cut along and across its gate in four shots); `tools/bc1_r16.py X0 Y0 X1
+Y1 --file eof` (every rectangle's outer edges); `tools/wl_open.py` over the rectangle; then `tools/bc3_lines.py`
+(the lines of `tools/wl_edges.py`) on each flagged edge at two places or more, and views of the chip-2 shots.
+A shape was redrawn where an edge lay 6 px or more beyond the inside of its line in three shots; smaller
+differences are listed and left. Not read: pads, the insides of buried-contact boxes, `?` items (R12's).
+
+### Batch 1: five pieces, 30 channels, all as drawn
+
+Every one of the 30 channels is poly over diffusion in both chip-2 shots (and in chip 1's two), with its
+boundaries on edge lines within 3 px but for those named below. No `<<<` of the cut tool stands for a misread.
+
+| Piece | Rectangle | What `eof` draws there | Channels |
+|---|---|---|---|
+| E | x 7480-7780, y 7600-8470 (this package's northern part and `cdp2`'s west edge) | the gate `g7700` (three rows under the VSS rail x 7552-7598, load east); the cells `eof_dly` (u2, and u3 at 0,+130) and `eof_dinv` (u4) | 4 + 4 + 2 |
+| H | x 11700-12030, y 2220-2790 (beside the die marking) | the three inverters between the rails x 11802-11856 and x 11975-12030 that make `vsync_drv_in`, `hsync_drv_in_n` and `hsync_drv_in` | 6 |
+| G, I | x 11380-11660, y 6840-6990; x 12640-12990, y 6850-7130 (the band above the mid-right array) | the inverter on `tc2_sr_q` (`wl_h0`); the two inverters of `hsw_l3` | 2 + 4 |
+| A | x 2320-2570, y 2200-2510 (north of the top-left logic) | the NOR of `tl1_w5936`, `rcs_c1`, `sl_eq_r5_n` (`tl1_w2637`) | 4 |
+| D | x 7040-7450, y 18590-18940 (the bottom band) | the driver of `clk_w` and the inverter in front of it (`clk_w_n` = NOT `clk`) | 4 |
+
+**Shapes redrawn** (eleven, geometry only; lines from `tools/bc3_lines.py row|col`, metal / metal1 / acid / acid1b):
+
+1. E, `g7700`'s west output box, `D 7490,7805:7520,7832` -> x 7530. The box's S line y 7830-7831 runs east to
+   x 7528 (col 7528: 7830 / 7830 / 7831 / 7833; col 7536: 7821 / 7820 / 7822 / 7823) and the E line is x 7533
+   (rows 7824, 7828). View `r21_E3.png` (4.9x, three shots).
+2. E, cell `eof_dly`, the node under the rail, `D 7546,8068:7603,8180` -> y 8173. S line y 8174-8176 at
+   x 7560, 7575, 7590 in four shots; the next line (y 8197-8199) is u3's box. Copy u3: y 8304-8306. In the clean
+   shot the ground between is pink. View `r21_E4.png` (4.1x, four shots).
+3. E, cell `eof_dinv`, the load's strip `D 7594,8405:7734,8432` -> `D 7594,8410:7652,8423` and `D 7650,8405:
+   7734,8432`. In the open the strip lies between the lines y 8407 and y 8426 (cols 7604-7638, four shots); the S
+   line is y 8427 at x 7644 and y 8434 at x 7656; under the plate 8404 / 8433. Views `r21_E5.png`, `r21_E6.png`.
+4. G, the source box `D 11435,6843:11476,6956` -> y 6853. All four shots have two lines at x 11440-11470, y
+   6833-6836 and y 6851-6854; the clean shot is salmon north of the first (a poly row under the rail), grey between
+   them (field) and tan from y 6855 (`tools/wl_edges.py col 11466 6815 6890`). The copy of this build 1,322 px east
+   (I) is drawn from y 6853 and has its line at y 6851-6854.
+5. I, the link `D 12795,6930:12822,6957` -> y 6937. N line y 6933-6935 at x 12806 and x 12815.
+6. D, the driver's diffusion east of its gate column, `D 7138,18677:7208,18780` and `D 7116,18820:7209,18875` ->
+   x 7202. E line x 7202-7203 in the two metal shots and chip 2's stripped shot on rows 18690, 18720, 18755,
+   18838, 18862 (7205-7207 in the clean shot). View `r21_D1.png`.
+7. D, the inverter in front: the top box `D 7304,18600:7368,18649` -> x 7361 (E line x 7361-7365, under the band);
+   the stem `D 7304,18645:7343,18750` -> y 18740 (its S end is the line y 18742-18743 at x 7312 and x 7322, absent
+   at x 7334 and x 7345, where the diffusion runs on south); `D 7340,18700:7445,18748` -> x 7436 and `D 7328,18745:
+   7441,18832` -> `7328,18738:7436,18832` (E line x 7436-7438 on rows 18712-18815; the N edge moved so that the
+   lower piece still overlaps the stem). Views `r21_D2.png`, `r21_D3.png`.
+
+`.venv/bin/python tools/sameconn.py 4b56a925`, `TRACE=eof .venv/bin/python tools/sameconn.py 4b56a925` and
+`tools/t.sh busl sameconn.py 4b56a925`: `connections identical`. Full extraction: 2580 nets, 5421 transistors,
+0 errors, 0 warnings, as before.
+
+**Read and left as drawn**:
+
+- E: `g7700`'s ring (top strip lines y 7611 / 7630, strap x 7636 / 7655, bottom strip y 7740 / 7761), the node's arm
+  east (y 7800 / 7819), the T's arm (x 7640 / 7660), the column's S end (y 7819-7821), the load (strip y 7781 / 7810,
+  plate y 7761 / 7827, x 7666 / 7723). `eof_dly`'s arm north to the load: the rail's edge line is x 7604 on every
+  row, the arm's own lines are x 7614-7615 and x 7631-7633, so its three shapes that begin at x 7612 are 4-5 px wide
+  on the west (not redrawn). Its bottom strip: lines y 8175 / 8194, drawn 8172-8194.
+- H: gate rows: unit 1 lines y 2321 / 2348 (drawn 2326-2346), unit 2 y 2538 / 2565 (drawn 2544-2562: 3 px inside its
+  north line, 18 long where unit 1 is drawn 20; not redrawn, guide section 3). Unit 3's output box: its
+  diffusion's S line is y 2704 (drawn 2698) and it meets the drain on a slant from (11759,2704) to (11774,2710);
+  the channel's west edge is x 11776 in four shots (view `r21_H2.png`, 4.5x four shots).
+- G, I: the strips under the two plates have lines y 6901 / 6930 at both (G drawn 6905-6927, I 6903-6924: 3 px
+  short); I's node strip west has lines y 6939 / 6958 (drawn 6938-6952: 4 px north of its place); G's link N line
+  y 6935 (drawn 6932).
+- A: the band's edge lines y 2428 and y 2465 cross all three gate columns in four shots. **The two ground fingers
+  between the band and the VSS pads are diffusion, one with the band** (they decide the NOR): down x 2395 and
+  x 2527 there is no line at y 2427-2428 in the two metal shots and chip 2's stripped shot (plain 157/126/77 and
+  170/132/85 from y 2411 to y 2461), where the controls x 2436 and x 2484 have the line in all four shots with
+  field north of it (`tools/wl_edges.py col X 2396 2475`; view `r21_A2.png`, 3.2x four shots). The cut tool's
+  "field" at y 2446, x 2391-2400 and x 2520-2536, is inside the band: its colour test fails on strips of 10-17 px.
+- D: the lower gate column has lines x 7351-7353 / 7377-7380 (drawn 7352-7372: 3 px west of the inside of its
+  lines); the row leg y 18742-18744 / 18770-18772 (drawn 18748-18767); the upper column x 7391 / 7418.
+- `tools/wl_open.py`'s groups in the five rectangles are slivers on edge lines (2-9 px) and plain ground beside
+  the rail x 7552-7598 (x 7610-7624: one line, the rail's, on rows 7900, 7960, 8360; ground 164/133/85). The
+  largest, "P-not-drawn" x 2350-2454, y 2321-2337, is the S edge line of the NOR's output branch and field
+  below it (cols 2380, 2420: lines y 2309, 2328, 2346; 154/140/80 between the last two).
 
 ## Review
 
