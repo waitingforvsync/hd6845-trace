@@ -5,23 +5,19 @@ Trace: `trace/dpad.txt`. Scratch images: `cache/scratch/dpad/` (names in bracket
 
 ## Status
 
-2026-11-17 16:10 +0000. The second review cycle's round 1 (after the series strip was drawn) is clean: no findings. Traced and extracting (full extraction 2143 nets, 3701 transistors, 0 errors, 0 warnings):
+2026-12-26 03:30 +0000 (run 2). Traced and extracting (the file alone: 35 nets, 119 transistors, 0 errors, 0 warnings; no `?` item):
 
-- the output cell `dpad_cell` (output fingers, extra pull-down fingers, the two-NOR
-  pre-driver under the VCC band, the two straps), master D0, placed on D1-D7, each copy
-  checked on its own;
-- `d_hiz` (the "P_x" of the first notes), drawn end to end through all eight cells;
-- the input protection clamp `dpad_prot` on D0-D6, the VSS rail beside it, and the
-  input lines of D0 and D1 joined to `dbus`'s input buffers;
-- the bond pad's metal, its contact box and **the pad's series strip** (a diffused
-  resistor from the pad to the protection node), drawn per copy for D0-D6, so that the
-  protection node and the input line are the pad's own net `d#` (`d0_in`, `d1_in` and
-  the lines from the protection nodes to the input buffers are drawn in `trace/dbus.txt`, `d2_in`..`d6_in`); D7's strip as far as its
-  untraced protection.
+- the output cell `dpad_cell` (output fingers, extra pull-down fingers, the two-NOR pre-driver under the VCC band, the two
+  straps), master D0, placed on D1-D7; all sixteen equations firm;
+- `d_hiz`, one line through all eight cells (its driver is `busc`'s: `d_hiz` = NOT `rd_data_e`);
+- the input protection clamp `dpad_prot` on D0-D6 with the VSS rail beside it (D7's is the same cell mirrored, in
+  `trace/busc.txt`); the bond pad's metal, its contact box and the pad's series strip, per copy, so that each protection node is
+  the pad's own net `d#`; the input lines of D0 and D1 to `dbus` (D2-D7's are `dbus`'s and `busc`'s);
+- **run 2** (re-reads; "Run 2" below): R11's sixteen cases of `tools/padjoin.py` read in both metal shots, all as drawn; row J's
+  metal drawn on into I' (R100: every `vss` of the die is one piece of drawn metal now); R93: the cells' supply pieces end inside
+  drawn metal at the first and last copies; `ports.d/dpad.txt` written (34 meetings, all on the nets the trace joins).
 
-AMB-003 is settled (see Logic). Not traced: the comb inside the protection, D7's
-protection, the input lines of D2-D7, the `d#_out_n` lines outside the cells (they are
-`dbus`'s channel wiring).
+AMB-003 is settled (see Logic).
 
 Instance offsets from D0 (tag = pin):
 
@@ -240,7 +236,60 @@ Evidence (images in `cache/scratch/dpad/`):
   field between them; and the same line runs on along the whole metal edge above and
   below the strip [s_neck_b 4x acid1b, s_neck_ma 6x metal and acid]. Drawn firm.
 
+## Run 2 (2026-12-26): R11, R100's eight VSS pieces, R93
+
+Re-reads; no connection changed. Images: `cache/scratch/dpad/r11_*.png`, `r93_*.png` (not committed).
+
+### R11: the contacts that one metal covers and another grazes
+
+`.venv/bin/python tools/padjoin.py --file dpad` lists 128 contacts: sixteen cases in `dpad_cell`, eight copies each. All are a
+row's contact strip with the bar or band that joins the row to its neighbour, or a strap's pad. Read at D0 in both metal shots
+(D1 where noted), with `tools/tl5_tracks.py v` down each bar between the rows (the test is made for thin metal: over a poly or a
+diffusion edge a wide metal fails it for 8-10 px, and where a metal lies on a poly for longer; read with the view).
+
+| Contact (D0) | The metal that grazes it | Reading | Evidence |
+|---|---|---|---|
+| (18364,6758) row A; (18428,7056) row E | the VCC band | one metal: the row of contacts runs on across the band's east edge, one contact at x ~18208 straddles it | both metal shots at 2.9x (`r11_west.png`); `tools/textmap.py 18150 6715 18320 7015 4`: rows 6755-6763 bright (C-E) at x 18202-18214 in both chips, where row B's rows show edge, bare ground, edge (`648AA85`) at x 18202-18226 |
+| (18621,6828) row B | the neck from the bond pad, x 18850-19025 | one metal | 1.5x both chips (`r11_east.png`); `tl5_tracks.py v 18940 6690 6812`: bars at 6730-6740 (the diffusion's top edge) and 6780-6787 (g1) only |
+| (18621,6828) row B; (18621,6978) row D | the bar x 18225-18285 | one metal B - bar - D; 20 px of bare ground to the band (x 18205-18225); row C's west end apart (ground at x 18294-18310) | `r11_west.png`; `tl5_tracks.py v 18255 6795 7010`: between y 6850 and 6955 only the 8 px bars at g2's and g3's edges; control `v 18214 ...`: no metal |
+| (18621,6978) row D; (18621,7128) row F | the bar x 18970-19025 | one metal D - bar - F; row E's east end apart (x 18949-18966) | `r11_east.png`, D1 at 2.9x (`r11_d1_rj.png`); at D0 chip 2 fails y 7092-7111 on a blemish, at D1 (`v 18997 8730 8847`) it does not |
+| (18621,7128) row F; (18848,7288) H' | the bar x 18745-18787 | one metal F - bar - H' | `r11_east.png`; `v 18766 7140 7276`: bars of 10 px or less |
+| (18915,7210) G'; (18882,7360) I' | the bar x 18978-19030 | one metal G' - bar - I'; F and G' apart (gr1's poly lies open in the 35 px between them for the whole width) | D1 at 2.9x in both chips (`r11_d1_rj.png`; chip 2's D0 has a blot there), D0 in chip 1 at 1.5x |
+| (18444,7200) G; (18286,7512) K | the bar x 18225-18250 | one metal | 2.1x both chips (`r11_pre.png`); `v 18237 7212 7500`: bars of 9 px or less (chip 1 dim at 7460-7481: the metal lies on `out_n`'s poly) |
+| (18431,7276) H; (18368,7424) J | the bar x 18270-18300 | one metal; an L of bare ground between it and the G-K bar (x 18247-18274) | `r11_pre.png` |
+| (17860,6797) g1's pad | the pull-up strap | the strap leaves the pad's south side: 5 px between the ring and the strap's body in the two-chip test, and in the clean shot one pink strip from the pad on south | 3.4x in three shots (`r11_strap_top.png`); `v 17871 6775 7545` |
+| (17860,7040), (17860,7080) the pull-up pad | the strap | the strap enters from the north and leaves south; two holes in the clean shot | `r11_strap_top.png` |
+| (17857,7514) the lower pad | the strap | the strap ends on the pad, contact at (17856,7516) | 2.9x in three shots (`r11_strap_bot.png`) |
+
+Seen with them: the pull-down strap is as drawn (pad (17820,6936), contact (17821,7335)); the pull-up strap passes over the
+pull-down tab (y 7310-7361) and the poly piece (y 7375-7430) with no ring in either metal shot and no pits in the clean shot.
+`tools/tl5_tracks.py`'s clean-shot column calls the tab boxes under the strap green (red under green by 18-20): they are the
+boxes' cream under the metal, and the contact (17862,7208) is the one with pits.
+
+### R100: row J's metal runs into I' (drawn)
+
+`tools/amr_supply.py --list vss` gave nine pieces, eight of them this cell's rows H and J (18270-18812 x 7250-7445 + offset),
+which had no drawn feed. Review round 1 of 2026-11-17 saw the merge and left it undrawn. Read again: between I' (bright to
+y 7388) and J (bright from y 7396) at x 18743-18811 there is one dark line of 6-8 px with metal on both sides, in both metal
+shots (4.5x, `r11_merge4.png`; `tools/px.py col 18780 7372 7412 4 metal,metal1`: red 201, 190, **110**, 160, 219 in chip 2 and
+219, 124, **66**, 170, 211 in chip 1), in all eight copies (the same column at each copy's offset, step 3). Two metals side by
+side would show two edge lines and ground between (the narrowest gap in the cell is 15 px); the line is the right group's
+diffusion edge (`D ... :19037,7390`) under the metal, as wide as that edge's bar under the neck (y 6730-6740). Control, the gap
+west of it (x 18730): bare ground 155/150/80 down to y 7388, then J's own edge line. The clean shot under J's east stretch is
+pink with interference green and has no outline of its own: field. Drawn: `M 18747,7378:18812,7405` in the cell. Now
+`--list vss`: one piece.
+
+### R93: the cells' supply pieces at the first and last copies
+
+Views with every trace outlined (`r93_top.png`, `r93_bot.png`, `r93_east.png`): the VCC band runs on north of y 6000 in
+`padring`'s metal and at y 19150 ends inside the wide VCC metal along the bottom; the VSS rail's top is at y ~6068 (D0's stub
+from the frame's contact arrives there) and the metal runs to y ~18995 (drawn to 18850 here, on in `padring`'s piece); rows C
+and I' of D0 and of D7 reach the ring through `padring`'s necks. No piece runs past its rail's end or over bare ground, but for
+the band's west margin beside the protections (Not done).
+
 ## Ports
+
+The same ports, one per line: `ports.d/dpad.txt` (run 2).
 
 | Name | Layer | Where | Direction | What |
 |---|---|---|---|---|
@@ -269,15 +318,18 @@ Evidence (images in `cache/scratch/dpad/`):
 
 ## Not done
 
-- The pad's series strip is drawn (D0-D6 to the node, D7 to its protection's edge) and
-  reviewed (second cycle, round 1).
-- D7's strip west of x 17920: it continues west to a neck at x ~17838-17858 that runs
-  south into D7's protection node (seen by the second cycle's reviewer); not drawn.
-- Protection: the comb; D7's variant (its strip enters from the top near 17850,17538).
-- Input line of D7 from its protection to the column (D2-D6's are drawn by `dbus`, 2026-11-17).
-- `d#_out_n` outside the cells (D0's is drawn: `dbus`, from the contact (17597,7492) down the channel to the inverter `d0_out_n` = NOT `rd_b0`) and the driver of `d_hiz`: `dbus`'s channel wiring. Lead (review round 1, confirmed): at (17630,17085) a metal leaves `d_hiz` west along y 17073-17095 to x 17355 and turns south along x 17350-17370 past y 17237 (`metal` at 2.4-3x): almost certainly its feed. It lies in `dbus`'s claimed region, so it is not drawn here.
-- The straps' metal was checked per copy only at 0.42x [U_a, U_b]; the rows' metal of
-  D1-D6 at 1.05x [Rm_all], D7 at 1.5x.
+Nothing in the region is known to be undrawn that carries a net. Left, none of it a connection:
+
+- The protection's comb (x 17868-17938, y 6080-6500 + the copy's offset): the node's diffusion between the plate's fingers
+  (`padring` run 2, AMB-005); `dpad_prot` draws the clamp, the node and its metal only. Not read again in run 2.
+- Geometry left as drawn: the VCC band `M 17900,6000:18200,19150` is drawn with its west edge at x 17900 for its whole height;
+  beside D0's protection (y 6300) the metal begins at x ~17943, at the cell's rows (y 6700-7280) at x ~17908 (`tools/px.py row`,
+  run 2): no contact lies in the strip between. The frame's top run lies about 8 px higher than drawn. Rows C and I' leave the cell
+  66 and 78 px high (y 6877-6943, 7310-7389) where the cell draws 47 and 50; `padring`'s necks draw the rest. Strip 4's west end
+  is a block about 15 px lower than the cell draws it.
+- R11 was read at one copy, as the item asks (D0; D1 for the right group's east side, where chip 2's D0 has a blot); the straps
+  of D1-D7 stand on the first tracer's check at 0.42x, the rows' metal of D1-D6 at 1.05x. The merge of J into I' was profiled in
+  all eight copies.
 
 ## Review
 
@@ -290,7 +342,7 @@ tracer in the photos: (1) an undrawn metal branch of `d_hiz` at (17630,17085) go
 and south: confirmed; it is in `dbus`'s claimed region, so it is recorded under Not done
 as a lead, not drawn; (2) the VSS rail x 17690-17765 runs on past D7: confirmed, drawn to
 y 18850; (3) row J's metal runs on to x ~18812 and merges north into I': confirmed for
-the extension (drawn), the merge left undrawn (both are `vss`); (4) believed continuities
+the extension (drawn), the merge left undrawn (both are `vss`) [2026-12-26: drawn, run 2]; (4) believed continuities
 drawn firm: the notes now say why.
 
 Round 2 (2026-11-17 15:32 +0000, a fresh agent briefed with the skill's text; told to suspect the copies D1-D7

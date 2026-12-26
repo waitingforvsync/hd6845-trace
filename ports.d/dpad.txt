@@ -1,0 +1,39 @@
+# NAME        LAYER  X,Y              DIR  note
+# dpad: written in run 2 (2026-12-26) from the notes' Ports table; the block was traced 2026-11-17, before ports files.
+d_hiz         M      17641,17084      in   busc's driver output joins the d_hiz metal x 17631-17651 here (d_hiz = NOT rd_data_e)
+d0_out_n      M      17589-17609,7570  in  metal from the contact (17597,7492); dbus draws it on down the channel
+d1_out_n      P      17800,9201-9227  in  west end of strip 4 of D1's cell; in the photo the end is a block about 15 px lower (dbus, busc draw the line on)
+d2_out_n      P      17801,10936-10962  in  west end of strip 4 of D2's cell; in the photo the end is a block about 15 px lower (dbus, busc draw the line on)
+d3_out_n      P      17801,12520-12546  in  west end of strip 4 of D3's cell; in the photo the end is a block about 15 px lower (dbus, busc draw the line on)
+d4_out_n      P      17802,14103-14129  in  west end of strip 4 of D4's cell; in the photo the end is a block about 15 px lower (dbus, busc draw the line on)
+d5_out_n      P      17802,15708-15734  in  west end of strip 4 of D5's cell; in the photo the end is a block about 15 px lower (dbus, busc draw the line on)
+d6_out_n      P      17802,17313-17339  in  west end of strip 4 of D6's cell; in the photo the end is a block about 15 px lower (dbus, busc draw the line on)
+d7_out_n      P      17803,18918-18944  in  west end of strip 4 of D7's cell; in the photo the end is a block about 15 px lower (dbus, busc draw the line on)
+d0            M      17548-17566,8060  out  pin D0 behind its protection (alias d0_in): on south to dbus's input inverter
+d1            P      17836,8394-8413   out  pin D1 behind its protection (alias d1_in): the pad under the contact (17836,8402), where dbus's poly starts
+d2            M      17824-17848,10029  out  pin D2: the foot of the protection node's metal column; dbus draws the line on (d2_in)
+d3            M      17824-17848,11678  out  pin D3: the foot of the protection node's metal column; dbus draws the line on (d3_in)
+d4            M      17825-17849,13283  out  pin D4: the foot of the protection node's metal column; dbus draws the line on (d4_in)
+d5            M      17825-17849,14866  out  pin D5: the foot of the protection node's metal column; dbus draws the line on (d5_in)
+d6            M      17826-17850,16471  out  pin D6: the foot of the protection node's metal column; dbus draws the line on (d6_in)
+d7            D      17920,17528-17548  out  the series strip from D7's pad, on west into D7's protection (busc)
+vss           M      19150,6885-6932  -   row C of D0's cell, east to the ring
+vss           M      19090,7335-7385  -   row I' of D0's cell, east to the ring (in the photo the exit is y 7313-7390)
+vss           M      19150,8620-8667  -   row C of D1's cell, east to the ring
+vss           M      19090,9070-9120  -   row I' of D1's cell, east to the ring (in the photo the exit is y 9048-9125)
+vss           M      19151,10355-10402  -   row C of D2's cell, east to the ring
+vss           M      19091,10805-10855  -   row I' of D2's cell, east to the ring (in the photo the exit is y 10783-10860)
+vss           M      19151,11939-11986  -   row C of D3's cell, east to the ring
+vss           M      19091,12389-12439  -   row I' of D3's cell, east to the ring (in the photo the exit is y 12367-12444)
+vss           M      19152,13522-13569  -   row C of D4's cell, east to the ring
+vss           M      19092,13972-14022  -   row I' of D4's cell, east to the ring (in the photo the exit is y 13950-14027)
+vss           M      19152,15127-15174  -   row C of D5's cell, east to the ring
+vss           M      19092,15577-15627  -   row I' of D5's cell, east to the ring (in the photo the exit is y 15555-15632)
+vss           M      19152,16732-16779  -   row C of D6's cell, east to the ring
+vss           M      19092,17182-17232  -   row I' of D6's cell, east to the ring (in the photo the exit is y 17160-17237)
+vss           M      19153,18337-18384  -   row C of D7's cell, east to the ring
+vss           M      19093,18787-18837  -   row I' of D7's cell, east to the ring (in the photo the exit is y 18765-18842)
+vss           M      17690-17765,18850  -   the rail left of the pads, on south (the metal ends at y ~18995)
+vss           M      17355-17400,8040   -   the trunk's west leg, on south (dbus's rail)
+vcc           M      17900-18200,6000   -   the band over the pre-drivers, on north (its west edge is at x ~17925 there)
+vcc           M      17900-18200,19150  -   the band's south end, in the wide VCC metal along the bottom

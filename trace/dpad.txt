@@ -130,7 +130,10 @@ C 18240,7500:18332,7525
 M 18270,7250:18592,7300            # H (vss)
 C 18282,7263:18580,7288
 M 18270,7250:18300,7445            # joins H and J
-M 18270,7400:18812,7445            # J (vss): runs on to x ~18812 and merges north into the I' metal across x 18745-18812 (metal1 at 2.5x; review round 1); the merge is not drawn
+M 18270,7400:18812,7445            # J (vss): runs on to x ~18812 and merges north into the I' metal across x 18743-18811
+M 18747,7378:18812,7405            # the merge (run 2, 2026-12-26; R100): rows H and J have no other feed. One dark line of 6-8 px at y ~7392 between
+                                   # I' and J with bright metal on both sides in both metal shots, all eight copies (the right group's diffusion
+                                   # edge under the metal); the gap west of it (x 18722-18740) is bare ground. notes, "Run 2"
 C 18282,7412:18455,7437
 N M 18700,7422 vss
 M 18325,7325:18722,7372            # I (pd node), to the column of the right group
@@ -256,7 +259,7 @@ D 17825,16447:17855,16487           # D6
 D 18300,17971 x18084 y17776 x18322 y17538 x17920 w=20            # D7
 
 # rail and trunk: metal-continuous with dbus's VSS rail (both metal shots, 0.82x)
-M 17690,6068:17765,18850            # runs on past D7 (seen at y 18850, review round 1); a wide west branch at y 18175-18255 (over d_hiz's cross-under) is not drawn
+M 17690,6068:17765,18850            # runs on past D7 (seen at y 18850, review round 1); the wide west branch at y 18175-18255 (over d_hiz's cross-under) is busc's
 M 17355,6625:17765,6708
 M 17355,6625:17400,8040
 
