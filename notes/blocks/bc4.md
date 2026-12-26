@@ -365,12 +365,25 @@ The `?` items of the region (re-read item R12), by box; `T` numbers are run 6's 
 1. **The fourth latch, east of the M rail, the second latch's mirror image** (x' = 19329 - x, y + 130; `tools/t.sh bc4
    findcell.py 9528 16583 9640 16680 --orient m0 --region 9640,16650:9860,16900 --layer acid1b`: 0.69). Its three ties
    are **in the open** (no thin metal over them): T8 upper load tie `?B 9768,16729:9794,16757`, T9 the inverter's
-   `?B 9764,16585:9784,16605`, T10 lower load tie `?B 9770,16851:9800,16878`. Take these next. The control for a tie in
-   the open is `tl3`'s latch A (`tl1`'s master + 1041,-1128; firm): run 6 read T8's south line beside it once
-   (`tools/bc4_flank.py v 4498 4534 2688 2696 2670 2677 2706 2711 --layers acid,metal,metal1,acid1b --at 12472,12233,0`
-   and `--at 1041,-1128`): the two read alike in all four shots (chip 1's metal shot: 67 under the box against 27-30 on
-   the flanks; `tl3`'s 61 against 27-30), not yet enough for a firm item (in the open a box's sides say little by their
-   weight: trap 24, R61). `bc4_m17062`, `eof_w16652` and `eof_w16920` depend on them.
+   `?B 9764,16585:9784,16605`, T10 lower load tie `?B 9770,16851:9800,16878`. **Take these next.** `bc4_m17062`,
+   `eof_w16652` and `eof_w16920` depend on them. Nothing of them is drawn firm yet; what run 6 has:
+   - The control for these ties in the open is `tl3`'s latch A (`tl1`'s master + 1041,-1128; all three boxes firm,
+     `trace/tl3.txt` lines 31, 69, 76), and the method is `notes/blocks/tl3.md`, "The west column's load ties, read at
+     their own places (run 13)": chip 2's two shots and chip 1's metal shot (the clean shot is dark over an open
+     group, trap 28), centres' colours against tie-box centres, the band's width, the cell of field or its absence.
+     Since then trap 46 (a narrow band is not proof of a join): add `tools/tcw_fringe.py` at 1 px against a certain
+     two-net junction of the same unit.
+   - Run 6 compared the three with the control once, by `tools/bc4_flank.py ... --layers acid,metal,metal1,acid1b` with
+     `--at 12472,12233,0` (this latch) and `--at 1041,-1128` (the control), and they read alike feature for feature in
+     all four shots: T8 `v 4498 4534 2688 2696 2670 2677 2706 2711` (chip 1's metal shot: 67 under the box against 27-30
+     on the flanks; the control 61 against 27-30); T10 `h 2670 2710 4624 4630 0 0 0 0` (chip 2's metal shot: interior
+     130-157 at x 9794-9783, one dark band x 9779-9771 with its lowest 47-49 at x 9777-9776, the strip from x 9768; the
+     control: 138-152, 42-44 at x 3737-3738, the strip from x 3746); T9 `h 2674 2728 4358 4366 0 0 0 0` (chip 2's
+     stripped shot: the stem 160-172, a band of 64-88 at x 9785-9776, the centre 126-146 at x 9772-9767, a band of 70-79
+     at x 9761-9759, the row from x 9750; the control: 139-152, 65-98, 128-134, 46-60, from x 3763). In the open the
+     line between a box and its strip is as dark as an outline at the firm control too (trap 24, R61), so the flank
+     test of T3 does not carry here; no metal lies over these boxes (`tools/busl_items.py 9755 16575 9805 16885
+     --layer M`: none).
 2. **The two small inverters under the thin metal x 9547-9559**: T1 `?B 9540,16388:9592,16420` (`eof_w16562`) and T5
    `?B 9540,16995:9592,17027` (`eof_w17000`), 607 px apart. The only other copies found are `eof`'s two in `bc1`'s and
    `bc3`'s regions, at (8617,16439) and (8617,17046), mirrored, both `?` as well (`findcell.py 9528 16340 9640 16450`):
