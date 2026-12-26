@@ -1471,11 +1471,11 @@ N P 8838,16500 eof_w16607
 # there, y 16382-16450: px col 8668), and as a strip y 16381-16409 under the plate (px col 8642: edge
 # lines at y 16378-16381 and y 16408-16411; review round 24) to the VCC box.
 D 8670,16414:8705,16436
-D 8658,16386:8678,16450
+D 8658,16382:8678,16454
 D 8556,16381:8664,16409
 D 8512,16380:8560,16440
 C 8533,16412 s=22x34
-P 8563,16372:8655,16432              # the plate (channel 92 long, 28 wide)
+P 8563,16367:8655,16432              # the plate (channel 92 long, 28 wide)
 # the tie: a heavy-outlined box under the thin metal below the plate's east end (8618-8660,
 # 16433-16465), a hook of the node under it from the gap. Drawn uncertain, like every load tie
 # of this build.
@@ -1634,7 +1634,7 @@ C 8791,17040
 # load, west of the rail, as inv16's: the node west under the rail's margin, through the open gap,
 # as a strip under the plate to the VCC box (contact (8533,17019): eof_cchk -13, centres 217/135)
 D 8670,17021:8705,17043
-D 8658,16993:8678,17057
+D 8658,16989:8678,17061
 D 8556,16988:8664,17016
 D 8512,16987:8562,17047
 C 8533,17019 s=22x34
@@ -2441,7 +2441,7 @@ P 8265,16553:8290,16573
 # (D 8510,16510:8560,16570, contact (8532,16537)). The plate: x 8419-8510, y 16497-16561,
 # orange in the open; its last 12 px lie under the rail's widened part x 8497-8565 (the clean
 # shot: salmon beside the strip, bright cream on it: px.py col 8504 16470 16650 6; no contact).
-D 8376,16538:8402,16567
+D 8376,16548:8402,16567
 D 8397,16512:8413,16584
 D 8397,16512:8516,16539
 P 8419,16497:8507,16561
@@ -2629,7 +2629,7 @@ P 8216,17930:8243,18005
 # px.py col 8300 17952 17994 2) that runs east to a box under the VCC rail with a contact
 # (8530,17970) (ring and centre in both chips, specks in the clean shot; eof_cchk 5, 198 /
 # 216).
-D 8172,17949:8258,17997
+D 8172,17949:8266,17997
 D 8250,17964:8512,17984
 D 8505,17950:8560,17995
 C 8530,17970
@@ -3890,7 +3890,7 @@ N M 4346,14500 eof_gb
 @cell eof_sdrv tag=gb
 # the active area, the contact box on its north edge and the load region on its south edge
 D 7256,16316:7450,16523
-D 7290,16296:7342,16320
+D 7290,16291:7342,16320
 D 7319,16500:7450,16594
 D 7445,16581:7470,16593
 # the two ground contacts: bright centre in a dark ring in both metal shots, a hole or specks in
@@ -8484,7 +8484,7 @@ C 8838,17477
 # (x 8600-8636) to the VCC diffusion under R2 (D 8510,17448:8538,17478 of run 23, contact (8528,17477))
 D 8668,17458:8705,17490
 D 8534,17461:8674,17489
-P 8600,17440:8636,17493              # east edge x 8636 (px.py row 17474: salmon to x 8634, edge line 8636-8640; review round 148)
+P 8600,17440:8636,17506              # east edge x 8636 (px.py row 17474: salmon to x 8634, edge line 8636-8640; review round 148)
 # the tie: the diffusion turns north in the gap (x 8658-8673, to y 17410: px.py col 8666, chip-2 metal blue
 # 84-92), the plate has an arm north on its west side (x 8602-8613, to y 17414: px.py col 8610, row 17430),
 # and between them, under the thin metal, is a box dark in every shot (8614-8656, 17410-17442). Uncertain.
