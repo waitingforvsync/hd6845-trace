@@ -13,8 +13,8 @@ Ambiguity 308). A, B and C had their Fable review (R31) in round 2.
 
 Run 3 (2026-12-26 08:30 +0000, Tom Seddon's session, Claude Fable 5.2) was a re-read, R16 for what `trace/eof.txt` draws
 here: the 56 channels of the row (the four latch cells, eleven each, and twelve east of them), each read in the chip-2
-shots. **All 56 are channels as drawn**; no shape was changed ("R16: the channels `trace/eof.txt` draws in the row";
-`tools/tr1_r16.py`).
+shots. **All 56 are channels as drawn**; one outline corrected from the review, in the four cells (gate A's channel top,
+y 3738 for 3734; geometry only) ("R16: the channels `trace/eof.txt` draws in the row"; `tools/tr1_r16.py`; review round 3).
 
 ## Inventory
 
@@ -189,7 +189,8 @@ doubtful method.
 | 52 | x 14598-14668, y 3868-3905 | the NOR's load |
 | 56, 55 | x 14860-14880, y 3733-3779; x 14823-14851, y 3854-3905 | the row's last inverter (on `tl4_w5068`): pull-down, load |
 
-**Result: all 56 are channels as drawn (traced), the four cells alike within 2 px; no connection and no shape changed.**
+**Result: all 56 are channels as drawn (traced), the four cells alike within 2 px; no connection changed; one
+outline corrected in `trace/eof.txt` from the review** (gate A's channel top in the four cells, commit 87860880, below).
 
 How it was read.
 
@@ -221,6 +222,12 @@ What the offsets of 5 px and more are (the same in all four cells unless said; n
 - **The band's south edge under the upper rail** (k1, k3, k6: +4 to +8 at y 3780; the west VSS box and diff B the same):
   the diffusion's edge line is centred at y 3786 in all four shots, and the clean shot is tan to y 3780 and pink from
   y 3790 (`tools/px.py col 13948 3772 3800 2`): drawn to the inside of the line.
+- **Gate A's channel top** (k6: +4 to +7 at y 3734 in three shots) was NOT such a case, and this list left it out until
+  review round 3: the rectangle of the west VSS box (top y 3734; its own top line is at y 3726-3732 on the column
+  x 13948) ran on east under gate A, where the active edge is a line centred y 3738-3739 in the clean shot in all four
+  cells (`tools/px.py col 13972 3722 3748 2 acid1b`, and x 13495, 13017, 12540: dark at y 3738, channel-bright from
+  y 3742). Corrected 2026-12-26 (commit 87860880): each rectangle is split at the gate's west edge and the part under
+  the gate begins at y 3738, as the band's rectangle does; the channel extracts 42 long, not 46.
 - **The plates' south ends** (k4, k7, k11, channels 46, 49, 52, 55: +6 to +9 at y 3905 in chip 2's shots, 0 in the clean
   shot): the plate's own edge and the lower rail's edge line (y 3912-3915) are one dark band there; the poly is orange
   to y 3904-3905 in both chip-2 shots (`tools/px.py col 14099 3894 3920 2`, `col 14252 ...`). As drawn.
@@ -284,6 +291,9 @@ Nothing is undrawn in the row. What is left, all in `trace/eof.txt` (the region'
   the name of their gate X. What would settle it: another die, or the simulation (without the tie the east gate has no load).
 - `eof_w14604`'s NOR depends on an uncertain item that is not in this row (`tc1_m7056`'s alias with `tc1_o3740`).
 - The rails' names are structural (`eof`'s Ambiguity 295); the lower rail is joined to `vcc` and the upper to `vss` by label.
+- From run 3's review, not decided: between the wire of the third pull-down and the west pad (x 13826-13852, y 3848-3856
+  in cell 4; drawn as two nets 15 px apart) the photos show one line of 6 px in a metal's margin, and field between the
+  two was not shown. Both readings leave the nets apart unless the pad's poly lay on the wire, for which there is no sign.
 - R16 for `eof`'s channels is done in this row (run 3). Its next regions are other prefixes' (`tools/bc2_r16eof.py`):
   `bc1` (41 channels, x 7236-8797, y 14990-16253), `bc3` (29), then the small places.
 
@@ -377,6 +387,53 @@ Connections before and after: the run's geometry against main before it, and the
 tools/sameconn.py eb958352`: `connections identical`.
 
 Round 2: no findings that change a connection.
+
+### Run 3: R16 for the channels `trace/eof.txt` draws in the row
+
+Round 3 (full review of a batch of five re-read pieces at commit 61ed2fad; 2026-12-26, reported 08:50 +0000; a fresh
+agent on Claude Fable 5.2; 29 images in `cache/scratch/tr1/review-3/`). One reviewer for the batch, as for the re-reads of
+`bc2` runs 14-16 and `larr` run 12: the pieces are the latch cell (four flat copies, eleven channels), the three wide
+transistors, the two inverters of the VSYNC switch, the NOR of T's gate and the row's last inverter. Told to suspect:
+the neck's box and pocket of the third pull-down (k2), in the open with a colour between the controls; any strip drawn
+as diffusion in an open gap beside the upper rail or a thin metal that is field, and any row or column end read as free
+that goes on; cells 1-3, read only by cuts and one mosaic; the plates' ends and wings, gate A's foot, k10's row end,
+the slant of gate X and R2; the east gate's load strip on its lines' centres; in pieces 2-5 the free ends of the three
+gate rows, the NOR's legs and what lies between its bars, the plates' south ends, the west part of the NOR's diffusion.
+
+Checked and found as drawn (5x views, mosaics of the four cells, 2.6x overlays of cells 1-3 with a numeric difference
+of each against cell 4 in both chip-2 shots, `tools/px.py` rows and columns, `tools/wl_open.py`, `tools/opendiff.py`,
+1x surveys with every trace outlined, the extraction's equations against the notes): k2 in the four cells (the wire
+under the thin metal is tan from neck to node with channel-bright poly across it on the row y 3840 of the clean shot,
+so the transistor exists whatever the box is; the box and pocket are plain, blue 77-90, with their own west and south
+outline and field beyond); the free ends (gate X's foot against k2's cap, gate A's north end, the enable's foot against
+gate C's row, k10's east end against the tie column in cells 4 and 1, gate Y's and R2's feet in cell 4); the three
+plates and the west pad as separate polys, all ending at y 3904-3906 with field before the rail, k11's wing ending at
+x 14195 and y 3871; the bands between the strips in the gaps beside the upper rail as field and the strips as
+diffusion in three shots (rows y 3727, 3808, 3814); no copy differing from cell 4; the three gate rows overhanging both
+box edges, T2's west end 8 px of non-poly short of T3's pad; the NOR's bars separate with diffusion between (blue 81-88
+at y 3802-3814), both legs crossing the diffusion's edge and ending free; the inverters and the last inverter. Nothing
+undrawn. Two blemishes noted, not features: a dark spot on chip 2's metal at (12476-12488, 3876-3884) and a dark patch
+in chip 2's stripped shot at (13452-13506, 3799-3816).
+
+One finding, geometry only, confirmed and fixed: **gate A's channel top** (k6, all four cells). `D 13912,3734:13994,3780`
+carried the west VSS box's top across gate A; under the poly the edge is at y 3738-3741 (clean-shot dip at y 3738 on
+`tools/px.py col 13972 3724 3748 1`; +6/+7 in both metal shots on this run's own cut `ng_a_col`). Checked here in the
+clean shot at all four cells (x 13972, 13495, 13017, 12540: dark at y 3738, channel-bright from y 3742) and on the box
+itself (x 13948: top line y 3726-3732, tan from y 3736). Fixed in `trace/eof.txt`, commit 87860880 (the rectangle split
+at the gate's west edge, the part under the gate from y 3738; the channel 42 long for 46). Connections before and
+after:
+
+- `tools/t.sh tr1 sameconn.py 61ed2fad`: `connections identical`
+- `TRACE=eof tools/t.sh tr1 sameconn.py 61ed2fad`: `connections identical`
+- `.venv/bin/python tools/sameconn.py 61ed2fad`: `connections identical` (2580 nets, 5421 transistors, 0 errors, 0 warnings)
+
+Not checked by the reviewer: the channel lengths under the rail and the thin metals, the tie boxes and the `?P` pieces
+(`eof`'s Ambiguity 308), the contacts under the rails; cells 1-3 at 4x beyond the two mosaics; `tools/unsure.py` and
+`tools/follow.py` were not run. And one place it could not decide: the 6 px line between the wire and the west pad
+(x 13826-13852, y 3848-3856) reads as two nets (the wire's south edge and the pad's outline; drawn 15 px apart), but it
+lies in a metal's margin and field could not be shown there.
+
+Round 3 (at 61ed2fad): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `cdp3`, `cdp4` runs 4-15, `eof` runs 36-51 and `regs` runs 5-6, 2026-11-21)
 
