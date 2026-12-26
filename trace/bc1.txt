@@ -238,10 +238,10 @@ D 7728,15420:7768,15463
 B 7723,15417:7772,15453
 P 7735,15435 x7810                        # output poly from the buried contact to the pad under metal x 7795
 D 7585,15441:7645,15461                   # output strip left to the load
-D 7480,15441:7592,15481                   # strip through the load to the land under RL2
-D 7472,15436:7530,15490
+D 7480,15441:7592,15474                   # strip through the load to the land under RL2 (south edge line y 15475-15476 in four shots: run 3)
+D 7472,15436:7524,15490
 C 7485,15462
-P 7523,15404:7567,15483                   # load gate
+P 7523,15404:7567,15488                   # load gate (its south end line y 15490-15491)
 P 7560,15404:7600,15434                   # its arm to the gate tie
 D 7584,15408:7608,15446                   # bump up from the strip
 B 7580,15402:7610,15436

@@ -4,20 +4,22 @@ Trace: `trace/bc1.txt`. Scratch: `cache/scratch/bc1/`. Coordinates are metal-sho
 
 ## Status
 
-As of 2026-12-19 15:40 +0000 (run 2: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
-of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests on).
+As of 2026-12-26 09:25 +0000 (run 3: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
+of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests on), **and Re-read item R16 is done for
+what `trace/eof.txt` draws in it** ("Run 3").
 
 - **This file's own part** (`trace/bc1.txt`, drawn 2026-11-15 and 2026-11-27; 22 transistors): the strobe driver of
   `cdp4`'s 6-bit latch row D (`bc1_ld_n` = NAND(`lp_q3_n`, `lp_q2`), `cdp4_ld6` = NOT `bc1_ld_n`, its twin
   `bc1_ld_a`), column A's decode of R8's bits 5 and 4 (`r8_b5_q_n`, `r8_b4_q_n`, `bc1_dec00_n`, `bc1_dec10_n`,
   `bc1_dec01_n`), the weak inverter `bc1_g6_out` = NOT `bc1_g6_in`, the six data lines of row D and the channel's
   metals. All nine equations are FIRM (`tools/unsure.py --equations`). One uncertain item: the thin metal of
-  `bc1_dec00_n` over inverter U's tie box (`?M`, Ambiguity 7).
-- **Run 2** re-read this part against the photos and had it reviewed whole, in two halves (Review, rounds 2-3: no
-  finding that changes a connection; before that only piece `s01w` had had an independent review):
-  the pull-downs of the four NANDs are wider than they were drawn (66 for 50 in column A, about 130 for 62 under RL3),
-  a poly stub drawn on field is gone, the metal over the tie box is `?M`; no connection changed. The ports of the
-  first run are in `ports.d/bc1.txt` (34 lines; no open end).
+  `bc1_dec00_n` over inverter U's tie box (`?M`, Ambiguity 7). Run 2 re-read this part and had it reviewed whole
+  (Review, rounds 2-3); the ports are in `ports.d/bc1.txt` (34 lines; no open end).
+- **Run 3 (R16)**: the 41 channels that `trace/eof.txt` draws in x 7200-8850, y 14950-16300 (the west gate column
+  under RL1, the units under RL3, column B) and this file's load of `bc1_ld_n`, each cut along and across its gate in
+  the chip-2 shots: all are channels as drawn. Thirteen shapes resized and one added, 5 to 16 px each (nodes and
+  strips drawn past their edge lines into field, mostly in column B; `trace/eof.txt` as a named fix, 915b8ff5); no
+  connection changed (`tools/sameconn.py`). Review round 4.
 - **The rest of the region is other files'**: column B, the west gate column under RL1 and the units under RL3
   south of y 15600 (`trace/eof.txt`), the gate column between RL2 and RL3 (`trace/bc3.txt`), the bus lines
   y 14394-14655 (`trace/bc2.txt`), the rows and tracks west of x 7550 (`trace/busl.txt`).
@@ -315,10 +317,13 @@ Nothing known undrawn in the region (x 7000-9000, y 14050-16300; run 2's survey)
 
 1. **Uncertain, not decidable in these photos**: the thin metal x 8642 (`bc1_dec00_n`) over inverter U's tie box
    (y 14969-15025; Ambiguity 7), of one kind with `eof`'s three `?M` further down the same metal (its Ambiguity 359).
-2. **Re-read items that name this region and are not this file's**: R41 and R46 are done for this file (run 2); the
-   load ties of column B's units under the thin metal x 8642 and the units themselves are `eof`'s (`?` items there).
-3. Not looked at again in run 2: the bus lines y 14354-14914 east of x 8040 and the gate groups of `eof` and `bc3`
-   in the region (each reviewed with its own package); they were only searched for undrawn features.
+2. **Re-read items that name this region**: R41 and R46 are done for this file (run 2), R16 for `eof`'s channels in
+   the region (run 3). Not this file's and not read: the `?` items of `trace/eof.txt` here (the load ties of the west
+   column and of column B: R12). Run 3 read only `eof`'s channels; what other files draw in the region was not cut.
+3. **R16 for `eof` elsewhere** (`tools/bc2_r16eof.py`): `bc3`'s region next (29 channels, x 7256-8785, y 16294-17997),
+   then eleven small places (38 channels). `tools/bc1_r16.py` (run 3) cuts every rectangle's edges, which the channel
+   cuts leave out; in column B it found what they had not.
+4. Not looked at again: the bus lines y 14354-14914 east of x 8040 (run 2 searched them only for undrawn features).
 
 The list of 2026-11-15 that stood here is done, item by item: the sources of `lp_q3_n`, `lp_q2` (`bc3`,
 `eof` run 131); `bc1_ld_a` above y 14050 (`busl`: it is `cdp4_ld` (old name)'s line, marked there); the left column of the left
@@ -501,6 +506,114 @@ finds between the lines only patches 3-4 px wide over the box, against the end p
 
 The five loads of gates 1-5 are one build (mosaics at 2.1x, clean and metal); both driver cells and the NAND's load
 at about 3x (`r2_drv1.png`, `r2_drv2.png`, `r2_nand.png`); `tools/cellcheck.py bc1_drv`: copy 2 median 0.95.
+
+## Run 3 (2026-12-26): R16 for what `trace/eof.txt` draws in the region (42 channels; thirteen shapes resized and one added, no connection)
+
+2026-12-26 09:25 +0000 (a run of Tom Seddon's loop, Claude Fable 5.2). Re-read item R16 (trap 18: gates and channels in
+the open are decided in the chip-2 shots) for the last block it names, `eof`, in this package's region: `eof` is a
+closed prefix, so the region's claim was taken and `trace/eof.txt` corrected here as a named fix (commit 915b8ff5).
+`tools/tla_r16.py 7200 14950 8850 16300 --file eof --channels` lists 42 channels (the numbers below are the tool's,
+west to east); one of them, 18, is this file's own load of `bc1_ld_n`, which `eof`'s land under RL2 touches, and one,
+26, is the top 6 px of a channel in `bc3`'s region (y 16294 on), not read here.
+
+| unit | where | channels |
+|---|---|---|
+| **West gate column** (VSS rail RL1 x 7290-7340, VCC rail RL2 x 7465-7522) | | |
+| inverter `eof_w15128` = NOT `rst_n` | y 15060-15150 | 7 (under RL1), 15 (load) |
+| NOR `eof_w15262` (`lc1_w7780`, `rcs_mv`) | y 15190-15340 | 5, 6, 14 (load) |
+| ring unit `eof_w15523` = NOR(`rcs_e4`, `eof_w16040`, `h_eq_r1_n`) | y 15400-15600 | 8, 9, 3, 16 (load) |
+| ring unit `eof_w15781` = NOR(`eof_w15523`, `eof_w15262`, `eof_w15128`) | y 15660-15860 | 10, 11, 4, 17 (load) |
+| inverter `eof_w15998` = NOT `eof_w15781` (an L-shaped gate, 259 wide) | y 15880-16040 | 1, 12 (load) |
+| inverter `eof_w16218` = NOT `eof_w15781` (its copy, 217 px south) | y 16100-16260 | 2, 13 (load) |
+| inverter `eof_w16009` = NOT `eof_w15912`, between RL2 and RL3 | y 15900-16020 | 20, 19 (load) |
+| the load of `bc1_ld_n` (`trace/bc1.txt`) | y 15404-15490 | 18 |
+| **Under RL3** (VSS rail x 7637-7699) | | |
+| `lp_q3`'s stack: `eof_w16009`, `clk_w` in series | y 15590-15670 | 21, 22 |
+| `lp_q3_n`'s pull-downs: `lp_q3`; `clk_w`, `eof_w15912` in series | y 15720-15930 | 23, 24, 25 |
+| **Column B** (VCC rail R2 x 8510-8558, VSS rail x 8687-8737, thin metals x 8637-8650 and x 8789-8801) | | |
+| inverter U, `lc3_w9947` = NOT `eof_w15127` | y 14940-15060 | 39, 28 (load) |
+| V, `eof_w15127` = NOT(`eof_w15172` (two gates in series) OR `eof_w15300`) | y 15100-15285 | 40, 41, 33, 27 (load) |
+| W, `eof_w15300` = NOT((`ck_out` AND `bc2_w15607`) OR `eof_w15127` OR `rst_a`) | y 15276-15430 | 34, 35, 32, 42, 29 (load) |
+| X, `bc2_p15520` = NOT `eof_w15300` | y 15440-15530 | 36, 30 (load) |
+| Y, `eof_w16000` = NOR(`bc2_p15520`, `eof_w16560`) | y 15640-15840 | 37, 38, 31 (load) |
+
+**Method** (that of `bc2` runs 14-16, `larr` run 12 and `tr1` run 3, and one tool more). (1) The cuts of
+`tools/tla_r16.py X0 Y0 X1 Y1 --file eof --all --layers metal,metal1,acid,acid1b` over the three clusters
+(7200 15040 7600 16290; 7600 15560 7780 16000; 8520 14950 8850 15830): every channel along and across its gate in four
+shots. (2) `tools/wl_open.py` over the same rectangles (39, 6 and 1 groups). (3) **`tools/bc1_r16.py`** (new): every
+rectangle of `trace/eof.txt` on the diffusion or poly layer in a region, each outer edge cut across at three places in
+four shots, the nearest dark line against the drawn edge. It cuts what the channel cuts leave out (a node's end, a
+strip in a gap, a plate's far end, a box under a rail): 204 rectangles here; read were the edges with 8 px or more in
+three shots, 10 px or more in two, or no line in any shot (about thirty), each by hand with `tools/wl_edges.py`.
+(4) Views of the chip-2 shots with `eof`'s, `bc1`'s, `bc3`'s, `busl`'s and `bc2`'s outlines: the west column whole at
+1.6x (`r3_wA.png` to `r3_wC.png`) and at 2.5x (`r3_u1.png`, `r3_u3.png`), column B whole at 2.3x (`r3_eA.png` to
+`r3_eC.png`), the units under RL3 at 3x (`r3_mA.png`, `r3_mB.png`), and at 4-5.5x, two to four shots, every place
+corrected or in doubt (`r3_u15450.png`, `r3_e_col.png`, `r3_m_ne.png`, `r3_eY_n.png`, `r3_eY_s.png`, `r3_eW_load.png`,
+`r3_eV_strip.png`, `r3_eV_pocket.png`, `r3_eU_pad.png`, `r3_eV_node.png`); after the corrections `r3_fix_V.png`,
+`r3_fix_XY.png`, `r3_fix_load.png`. All in `cache/scratch/bc1/`.
+
+**Result: all 41 are channels as drawn** (26 not read): each gate is poly over a diffusion seen on both flanks, and every
+channel boundary lies within 5 px of an edge line in at least three shots but for those explained under "Left as
+drawn". No gate, contact or join changed. Thirteen shapes were resized and one added (ten and the one in `trace/eof.txt`, three in `trace/bc1.txt`); no channel of `eof`'s changed its size:
+
+| what | was | is | evidence (`tools/wl_edges.py`, four shots unless said) |
+|---|---|---|---|
+| V's node under the VSS rail (`eof`) | `D 8707,15111:8742,15246` | y0 `15127` | `px.py col 8716` and `col 8728 15060 15170 6 acid1b`: grey-khaki (157/141/113) and pink (190/122/127) field to y 15114, a dark line at y 15120-15126, tan (200/178/135) from y 15132; chip 1's metal shot has the line at y 15126; `r3_eV_node.png`. 16 px of field under the rail were drawn as diffusion |
+| V's node in the gap east of the rail | `D 8738,15118:8780,15246` | y0 `15127` | `col 8745` and `col 8756 15095 15165`: one line at y 15123-15125 in all four, field colour north of it (stripped 136/129/70, red over green by 7) and diffusion south (135/111/63, by 24) |
+| V's strip from the node west to the load | `D 8628,15120:8712,15146` | `D 8628,15120:8662,15146` and `D 8655,15127:8712,15153` | `col 8670` and `col 8680 15095 15185`: lines at y 15124 and y 15156 in all four; under the plate the same strip has them at y 15117 and y 15147 (`col 8573`, the channel's cut). The strip lies 7 px lower east of the thin metal x 8637-8650, which hides the step (`r3_eV_strip.png`: the tan band in the clean shot) |
+| the band from V's pocket east to the VSS box | `D 8655,15240:8690,15257` | y0 `15235` | `col 8664 15215 15275`: lines at y 15231 and y 15258-15259 (chip 1's clean shot 15228 and 15259); `r3_eV_pocket.png` |
+| W's plate, the widening above it | `P 8568,15262:8622,15300`; the arm's column `P 8597,15205:8612,15270` | y0 `15274`; the column to y `15280` | `col 8582 15240 15310`: the top edge at y 15271-15272 in all four (clean shot: pink field above, salmon below); `r3_eW_load.png`: the outline runs along y 15270 from x 8566 to the column and is a diagonal shoulder east of it. 12 px of poly were drawn on field |
+| U's output, the pad round the box | `D 8738,15018:8800,15058` | x0 `8760` | `col 8745` and `col 8756 15000 15080`: the node ends at a line y 15041-15043, field below; `col 8768`, `col 8780`: the pad's foot at y 15052-15054. `r3_eU_pad.png`: the outline steps down diagonally between x 8758 and x 8775. A corner of field 22 x 16 px was drawn as diffusion |
+| X's diffusion in the gap east of the rail | `D 8738,15458:8766,15514` | y0 `15452` | `col 8752 15290 15650` and `col 8760 15425 15475`: field (stripped 133/132/73) at y 15429-15443, a line at y 15448-15449, diffusion at y 15453-15460, the gate's line at y 15465 |
+| Y's diffusion in the gap east of the rail | `D 8738,15655:8766,15830` | `D 8738,15664:8766,15816` | `col 8752` and `col 8760 15640 15860`: lines at y 15661 and y 15819 in all four, plain ground beyond both; `row 15824` and `row 15836 8690 8790`: field from x 8750 to the thin metal. `r3_eY_n.png`, `r3_eY_s.png`: the outline's arcs at both ends. 9 and 14 px of field were drawn as diffusion |
+| Y's VSS box under the rail, south end | `D 8697,15640:8742,15834` | y1 `15839` | `col 8716 15780 15860`: the box's south line at y 15840-15843 in all four; `r3_eY_s.png`: the outline steps down by about 22 px where it goes under the rail |
+| the load strip of `bc1_ld_n` (this file) | `D 7480,15441:7592,15481` | y1 `15474` | `col 7540`, `col 7555 15400 15515` (under the plate) and `col 7575` (in the open east of it): lines at y 15438 and y 15475-15476 in all four |
+| its plate | `P 7523,15404:7567,15483` | y1 `15488` | the same cuts: poly colour at y 15479-15486 (metal 152/113/65, against field 154/139/85 from y 15495) and the plate's end line at y 15490-15491; `row 15483 7440 7600`: poly from x 7524 to x 7563 |
+| the land under RL2 beside it | `D 7472,15436:7530,15490` | x1 `7524` | `row 15483`, `row 15500`, `row 15530 7440 7600`: the plate's west line at x 7520-7523, nothing of the land east of it (as `eof`'s `D 7468,15445:7524,15546`) |
+
+`tools/sameconn.py 68d5863a` with every file, with `TRACE=eof` and with `TRACE=bc1`: `connections identical` each time;
+full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings. The channel of `bc1_ld_n`'s load is 33 wide under a plate 44 long (drawn 40 wide before).
+
+**Left as drawn**, each looked at:
+
+- **Gate rows drawn 18-24 long between edge lines 26-29 apart** (the rows under RL3, +5 to +6 at their south edges; column
+  B's rows 34-38, +5 to +7): lengths only (tracing guide, section 3). `clk_w`'s row lies 7 px higher east of RL3 than
+  under it (`col 7680` and `col 7712 15620 15690`), as its two rectangles are drawn.
+- **Column B's load plates, west edges** (-5 to -7 in the two metal shots, 0 to +3 in the stripped ones): the metal shots'
+  line is the 10 px gap between R2's edge and the plate; the stripped shots have the plate's own line at x 8568-8569. The
+  same on their east side against the thin metal's edge (x 8631 in chip 2, the plate's own line at x 8623-8625 in the
+  other three).
+- **W's pull-down under the thin metal x 8637-8650** (channel 32): the tool's lines 7-8 px off are the metal's own edges;
+  the column is tan in the clean shot from x 8626 to x 8660 at y 15340-15360 and from x 8621 to x 8661 at y 15408
+  (`r3_e_col.png`; `wl_edges.py row 15350`, `15360`, `15408 8595 8690`).
+- **The east edge of V's and W's stacks, x 8797** (-4 to -5 in all four shots at five gates): the edge line is at
+  x 8792-8795 on eleven rows from y 15150 to y 15412, under the thin metal x 8789-8801 (`wl_edges.py row`), so the
+  shapes reach 3 px past the line's centre: under the 6 px at which this run resized, said here and not redrawn. In the
+  clean shot the rows are channel-bright west of the line and duller east of it.
+- **The band between V's two gates of `eof_w15172`** (y 15188-15203; `tla_r16.py` and the stripped shot's colour call it
+  field): trap 38's case, read as diffusion by `eof` runs 16 and 23 from the edge lines. `wl_edges.py row 15195 8680
+  8815 --half 1`: no line between the rail's edge (x 8734) and the thin metal's (x 8784) in either metal shot; not read
+  again beyond that.
+- **The ring units' north edges** (lines at y 15396-15397 and y 15656-15658, drawn y 15404 and y 15664): 7 px inside the
+  line's centre, 3-4 px inside its inner side; left.
+- **`wl_open.py`'s groups**: the west cluster's "D-not-drawn" slivers 3-10 px wide at x 7352-7361 and x 7207-7215 are the
+  etch line beside RL1 (clean shot 72-85/57-72/39-43 on them, khaki 150/136/98 beside them: `px.py pt`); (7351-7381,
+  15561-15652) is field (`wl_edges.py row 15600`, `row 15620 7335 7430`: no line from x 7350 to x 7430); (7399-7425,
+  15390-15452) is the ring's east arm, drawn. Its "D-on-field" groups lie on diffusions whose outlines close: the node
+  of `eof_w15998` and of its copy (`row 15965`, `row 16180 7370 7475`, `col 7420 15880 16060`, `col 7440 16095 16275`:
+  no line between the gate's edge and the load's; the clean shot there is green, 116-122/138-140/93-95), the NOR's
+  strip west of RL1 (`col 7275 15190 15340`), the rings' islands' flanks (`col 7362`). The six groups under RL3 are
+  field or edge slivers: the pocket (7708-7756, 15563-15581) is open to the east and has the field's colour in all
+  three shots (`px.py pt 7730,15572 7785,15572`; `r3_m_ne.png`).
+- **The stem south of `eof_w16009`'s island** (`D 7594,15984:7606,16012`, +8 at its foot): the foot is inside the tie
+  box (7584-7616, 15994-16022), whose outline is the line found.
+- Flags on tie boxes and their tails (the plates' north ends at (7414-7450, 15459-15492) and its copy, the tail
+  `D 7266,15978:7280,16006` and its copy, column B's `?P`/`?B`/`?D` items): uncertain items or their neighbours, R12's
+  matter, not read here.
+
+**Limits.** `tools/bc1_r16.py` cuts rectangles only (two paths of `eof` in the region are listed, not cut), and an edge
+inside a union of shapes is not cut. The west cluster's flags under 8 px in three shots were not read one by one. No
+`?` item was re-read, and nothing was looked for outside the three clusters (run 2's survey stands for the rest).
 
 ## Review
 
