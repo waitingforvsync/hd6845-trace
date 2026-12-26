@@ -7600,9 +7600,13 @@ P 9579,16587:9628,16671                # the load's gate
 P 9540,16585:9628,16600                # the pad's top band
 C 9597,16602 s=16x16
 M 9600,16602 y16804 w=12               # output metal south to the pad of the foot gate
-?D 9541,16603:9561,16631               # finger: from the strip north into the box
-?P 9541,16597:9561,16621               # the top band's tab south over it
-?B 9538,16599:9564,16627               # tie (buried contact), as the master's
+# The three ties of this latch, read at their own places and drawn firm (bc4 run 6, 2026-12-26; R12, R35): the latch is tl1's
+# cells tl1_ua + tl1_ub with the thin metal at W's place (tl1's master + 6857,12103), and each tie reads as tl1's three firm
+# copies do, by the same commands (notes/blocks/bc4.md, "Run 6"; tools/bc4_flank.py). They were ? items copied from bc2's pair.
+D 9541,16603:9561,16631                # finger: from the strip north into the box (the strip's top line is only a saddle under the box:
+                                       # clean shot 122-130 at y 16624-16626 where the same line reads 35-43 west and 53-58 east of the box)
+P 9541,16597:9561,16621                # the top band's tab south over it
+B 9538,16599:9564,16627                # tie (buried contact): tl1's `tua` (cream interior x 9545-9555, y 16611-16621, no hole; field west and east)
 D 9412,16623:9460,16654                # arm west, to under the box
 B 9402,16637:9440,16659                # buried contact of the row's end on the arm
 P 9366,16638:9426,16656                # the row west, onto bc4's row (its end x 9372; 6 px of overlap: review round 129): bc4_m17040
@@ -7614,10 +7618,12 @@ N D 9556,16522 eof_w16522
 D 9570,16514:9645,16541                # band east under the load onto the VCC land
 P 9579,16497:9628,16563                # load gate
 P 9579,16457:9600,16499                # its stem north
-?D 9553,16469:9567,16507               # finger north into the box
-?P 9562,16457:9582,16473               # the stem's tab west into the box
-?P 9538,16457:9556,16473               # the row's end in the box
-?B 9548,16455:9568,16475               # tie and exit (buried contact), as the master's
+D 9553,16469:9567,16507                # finger north into the box (firm, bc4 run 6: tan on the row's rows, two saddles of 133-154 across it,
+                                       # pink field north of the box: px.py col 9561 16443 16513 3)
+P 9562,16457:9582,16473                # the stem's tab west into the box
+P 9538,16457:9556,16473                # the row's end in the box
+B 9548,16455:9568,16475                # tie and exit (buried contact): tl1's inverter output box (B 2688,4350:2720,4374 there, one poly through it);
+                                       # the row through it reads as at tl1's three copies (tools/bc4_flank.py h 2676 2726 4358 4366 0 0 0 0)
 D 9638,16465:9691,16575                # VCC land of the pull-down's load
 C 9666,16497
 C 9664,16545
@@ -7648,8 +7654,11 @@ P 9545,16850:9622,16869                # its foot west: the gate
 D 9564,16723:9640,16749                # the strip under the plate, onto the VCC land
 P 9578,16695:9631,16765                # the plate (gate C's poly)
 D 9635,16675:9691,16757                # VCC land, on south under the M rail's slot contact
-?P 9534,16707:9560,16743               # tab of the row south
-?B 9532,16721:9562,16748               # tie (buried contact) on the block's tip, as the master's
+P 9532,16707:9544,16740                # tab of the row south into the box (firm, bc4 run 6; it was ?P 9534,16707:9560,16743): poly on bare silicon
+                                       # y 16727-16736 between two dark bands, field from y 16748 (px.py col 9536 16703 16760 3)
+D 9536,16726:9557,16739                # the block's tip widened west into the box: only a saddle (clean shot 109-123 at x 9548-9551) between the
+                                       # box's interior (x 9540-9547) and the strip under the thin metal
+B 9530,16722:9552,16742                # tie (buried contact): tl1's `tub` (it was ?B 9532,16721:9562,16748)
 D 9552,16725:9566,16749                # the block's tip under the box
 D 9413,16703:9443,16763                # the west strip under the thin metal x 9420
 D 9428,16757:9438,16797                # its foot
