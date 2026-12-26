@@ -7887,7 +7887,7 @@ P 9754,16825:9802,16843                # west, to the plate's east edge
 D 9687,16759:9832,16785                # X2's strip: gap, thin metal x 9722, under the load, onto the VCC land
 D 9641,16750:9695,16887                # VCC land under the M rail, on south from run 109's (one long land in the clean shot)
 C 9658,16786                           # ring at (9645-9670, 16770-16800) in chip 2's metal shot (r114_g3.png)
-P 9704,16717:9753,16801                # the load's gate
+P 9697,16717:9753,16801                # the load's gate
 P 9704,16715:9792,16730                # the pad's top band
 C 9724,16733 s=16x16                   # review round 134: the hole is x 9718-9730, y 16728-16737 in the clean shot (px.py row 16733)
 M 9722,16733 y16934 w=12               # output metal south to the pad of the foot gate: bright x 9716-9725 in both chips (px.py rows
@@ -7903,7 +7903,7 @@ D 9792,16638:9832,16669                # channel, from land 5's west edge
 D 9758,16635:9796,16671                # the node
 N D 9777,16652 eof_w16652
 D 9680,16644:9762,16671                # band west under the load onto the VCC land (run 109's D 9635,16633:9691,16679)
-P 9704,16627:9753,16693                # load gate
+P 9697,16627:9753,16693                # load gate
 P 9732,16587:9753,16629                # its stem north
 ?D 9765,16599:9779,16637               # finger north into the box
 ?P 9750,16587:9770,16603               # the stem's tab east into the box
@@ -7941,7 +7941,7 @@ D 9740,17005:9832,17025                # land 7's arm west
 P 9710,16947:9732,16999                # the pad's poly south
 P 9710,16980:9787,16999                # its foot east: the gate
 D 9692,16853:9768,16879                # the strip under the plate, onto the VCC land
-P 9701,16825:9754,16895                # the plate (gate C's poly)
+P 9697,16825:9754,16895                # the plate (gate C's poly)
 ?P 9772,16837:9798,16873               # tab of the row south
 ?B 9770,16851:9800,16878               # tie (buried contact) on the block's tip, as the master's
 D 9766,16855:9780,16879                # the block's tip under the box
@@ -8040,7 +8040,10 @@ C 9681,17467 s=18x32                   # its second, oval contact: ring y 17444-
 M 9640,17312:9690,17560                # M rail on south (x 9640-9686 at y 17530; wider, to x 9697-9705, over the land: px.py rows)
 D 9530,17365:9562,17392                # lobe of the strip north, west of the load: its head in the tie box
 D 9530,17390:9546,17416                # its neck down to the strip, x 9530-9546 (field under the thin metal there: review round 135)
-?P 9552,17372:9585,17398               # the load poly's tab into the box
+P 9589,17372:9601,17398                # the load poly's neck north, beside the box's east line (bc2 review round 22: orange x 9590-9599,
+                                       # y 17372-17396 in both metal shots, px.py col 9595 17352 17404 3, row 17381 9540 9614 3)
+?P 9568,17372:9591,17398               # from the neck into the box, across its east line (x 9579-9588): not resolved. Until round 22 the tab
+                                       # was drawn x 9552-9585, where the box's centre (x 9568-9580) is bare
 ?B 9548,17365:9588,17399               # tie (buried contact): the framed box (9553-9585, 17365-17395), north-west of the load here
 
 # ============================================================================================================
