@@ -15,10 +15,11 @@
 M 14625,13012 y13277 w=28            # per-slice bus line (labelled outside the cell)
 M 14712,13014 y13277 w=20            # track with no contact found on it in this cell (see notes)
 M 14886,13012 y13277 w=22            # track that sits on the q drain
-M 14832,13112 y13245 w=38            # strap: load gate of inverter 1 down to the output land
+M 14841,13115 y13245 w=34            # strap: load gate of inverter 1 down to the output land (edge lines x 14824 and x 14858, round 2 of the review)
+M 14826,13115 y13147 w=24            #   its pad stands 10 px west round the contact (edge line x 14815)
 C 14622,13035 s=30x30                # bus to the pass-transistor diffusion
 C 14757,13070 s=30x30                # VCC rail to the land the two loads hang from
-M 14757,13052 y13088 w=30            # the rail's bulge west round that contact (run 5: ring's west side 12 px west of the rail's edge line, px.py row 12377 14336 14424 3)
+M 14757,13037 y13223 w=26            # the rail is 10 px wider on the west all through the latch (edge line x 14744 from y 13038 to y 13222, x 14754 outside; all 21 copies, both metal shots)
 C 14825,13128 s=26x26                # strap to poly (load gate = n1)
 C 14835,13217 s=28x30                # strap to the output land
 # (no contact on the 14886 strap: in slice s7 of the array a through line uses this track; notes AMB-3)
@@ -128,11 +129,11 @@ N M 14955,12950 vss
 N M 15345,12950 vss
 N M 15735,12950 vss
 N M 16125,12950 vss
-M 14391,12437 y13520 w=54
-M 14781,12437 y13520 w=54
-M 15171,12437 y13520 w=54
-M 15560,12437 y13520 w=54
-M 15951,12437 y13520 w=54
+M [ 14364,12437 x14418 y13098 x14406 y13168 x14418 y13520 x14364 ]
+M [ 14754,12437 x14808 y13098 x14796 y13168 x14808 y13520 x14754 ]
+M [ 15144,12437 x15198 y13098 x15186 y13168 x15198 y13520 x15144 ]
+M [ 15533,12437 x15587 y13098 x15575 y13168 x15587 y13520 x15533 ]
+M [ 15924,12437 x15978 y13098 x15966 y13168 x15978 y13520 x15924 ]
 N M 14391,12950 vcc
 N M 14781,12950 vcc
 N M 15171,12950 vcc
@@ -458,21 +459,25 @@ M 16516,10700 y12445 w=60
 N M 16516,11650 vss
 M 16906,10700 y12445 w=60
 N M 16906,11650 vss
-M 13998,10700 y12445 w=54
+# round 2 of the review: each supply rail is 54 wide (as before) with a notch 12 px deep in its east edge beside the
+# latch's strap pad (master y 13098-13168: the edge line at x+26 stops at y 13096 and starts again at y 13174, both
+# metal shots, absent from the clean shot; between them the only line is at x+14). The rail is also 10 px wider on
+# the west all through the latch: that piece is in the cell rdp3_lat.
+M [ 13971,10700 x14025 y11433 x14013 y11503 x14025 y12279 x14013 y12349 x14025 y12445 x13971 ]
 N M 13998,11650 vcc
-M 14390,10700 y12445 w=54
+M [ 14363,10700 x14417 y11433 x14405 y11503 x14417 y12279 x14405 y12349 x14417 y12445 x14363 ]
 N M 14390,11650 vcc
-M 14781,10700 y12445 w=54
+M [ 14754,10700 x14808 y11433 x14796 y11503 x14808 y12279 x14796 y12349 x14808 y12445 x14754 ]
 N M 14781,11650 vcc
-M 15170,10700 y12445 w=54
+M [ 15143,10700 x15197 y11433 x15185 y11503 x15197 y12279 x15185 y12349 x15197 y12445 x15143 ]
 N M 15170,11650 vcc
-M 15560,10700 y12445 w=54
+M [ 15533,10700 x15587 y11432 x15575 y11502 x15587 y12278 x15575 y12348 x15587 y12445 x15533 ]
 N M 15560,11650 vcc
-M 15950,10700 y12445 w=54
+M [ 15923,10700 x15977 y11433 x15965 y11503 x15977 y12278 x15965 y12348 x15977 y12445 x15923 ]
 N M 15950,11650 vcc
-M 16340,10700 y12445 w=54
+M [ 16313,10700 x16367 y11432 x16355 y11502 x16367 y12278 x16355 y12348 x16367 y12445 x16313 ]
 N M 16340,11650 vcc
-M 16730,10700 y12445 w=54
+M [ 16703,10700 x16757 y11433 x16745 y11503 x16757 y12278 x16745 y12348 x16757 y12445 x16703 ]
 N M 16730,11650 vcc
 # --- per-slice bus lines (data): contact in every latch cell, nothing else on them here
 M 13845,10700 y12445 w=24
