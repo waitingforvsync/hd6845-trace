@@ -625,8 +625,8 @@ and no net changed: `tools/t.sh bc4 sameconn.py d0f12c09` and `.venv/bin/python 
   `bc4_e17127`. The box lies **in the open** (`tools/busl_items.py 9756 17140 9796 17200 --layer M`: none).
 - **T13, traced, firm**: `B 9720,17280:9752,17318` (to its ring; was `?B 9714,17278:9754,17316`), centre x 9728-9738,
   y 17292-17304. The load's plate enters it from the south and the big diffusion (the three pull-downs' drain) from
-  the north, where a tongue as wide as the box stands on it, and lies against it on the east. It is the NOR's only
-  exit: the plate's poly runs on south as the column to the pad (9727,17560) of `cudisp_drv_in`'s thin metal.
+  the north, where a tongue as wide as the box stands on it (whether the body also lies against it on the east is
+  not decided: Ambiguity 4). It is the NOR's only exit: the plate's poly runs on south as the column to the pad (9727,17560) of `cudisp_drv_in`'s thin metal.
 - **Equations** (`tools/unsure.py --equations 'bc4_e17127$|cudisp_drv_in$|cudisp_pu$'`): `bc4_e17127` = NOR(`bc2_e15690`,
   `bc4_m17062`), `cudisp_drv_in` = NOR(`bc4_e17127`, `bc4_w17127`, `eof_w17427`) and `cudisp_pu` = NOT `cudisp_drv_in` are
   FIRM (were DEPENDS, DEPENDS and INPUT?). `eof_w17427` still DEPENDS (its own tie T7 and `eof_w17290`'s T6). Whole
@@ -700,14 +700,15 @@ ends at x about 9706 (edge line x 9710-9712).
   into the box's west ring line (above): trap 24's test on the one flank there is.
 - **The east side** (`tools/bc4_flank.py h 9734 9762 17294 17302 17272 17278 17320 17326 --layers metal,metal1,acid`:
   the box's rows against the strip north of it and against the rows y 17320-17326 south of it, where the plate's east
-  edge, a sliver of field and the body's west edge are two nets for certain). Chip 2's metal shot: the box's rows are
+  edge, a sliver of field and the body's west edge are for certain two features with field between; both are
+  `cudisp_drv_in`, which matters nothing for the test). Chip 2's metal shot: the box's rows are
   flat, 47-56, on x 9743-9749 and rise from x 9750; the south flank falls from 80 to its lowest, 47-48, at x 9749-9750
   (the body's edge) and rises one pixel later; the strip is plain (172-179). Chip 1's metal shot: 49-51 (x 9741-9743),
   62-67 (x 9744-9746), 49 (x 9748-9749) on the box's rows; 58-60, 71, 33-35 (x 9751-9752) on the south flank: the box's
   outer line is 3 px inside the body's edge line and shallower. Chip 2's stripped shot: 57, 103, 80 on the box's rows
   and 70, 105, 91 on the flank, **the same shape**; its red minus green (`--ch rg`) is +38 to +43 on the box's stripe
   (x 9744-9747) where the flank's sliver has +13 to +20 and the body +28 to +36. By width the east band (11.5 px) is not
-  told from the two-net junction beside it (12.5 px): trap 46. So the east side is not what the join rests on.
+  told from the poly, field and diffusion junction beside it (12.5 px): trap 46. So the east side is not what the join rests on.
 - **The copies.** `tools/findcell.py 9696 17262 9770 17345 --min 0.6 --orient 0,m0,180,m180 --layer metal` (and `acid`):
   the mirror image in `bc3`'s region (0.81 / 0.85; x = 18202 - x, y + 43), the tie of `eof`'s DISPTMG NOR, `B
   8458,17330:8482,17354`, firm since `eof` run 24 from views; and a box of `tc1` (0.85; `B 6764,3988:6796,4018`, firm).
@@ -720,7 +721,8 @@ ends at x about 9706 (edge line x 9710-9712).
 1. **Not seen at either box: poly, or diffusion, through the box's own band.** The standing of every buried contact in
    these photos. T12 rests on reading like the two firm copies in the open, line for line in three shots, and on the
    twin under the thin metal; T13 on its north band being no wider than a ring, on the tongue above it, and on the
-   poly's entry reading as the firm ones do.
+   poly's entry reading as the firm ones do. Review round 10: both poly entries rest on the build (the tab and the
+   plate are the only polys at their boxes); chip 1's fringed stripped shot decides nothing at either.
 2. **T12's own photos show no stripe in the north band**, as T11's did in three shots (run 8): the open copies show none
    either. That the band is the twin's two saddles with tan between is taken from the twin, 228 px west, and holds only
    so far as the two are one build mirrored (the matrices; run 4's measurements of every other part).
@@ -728,7 +730,7 @@ ends at x about 9706 (edge line x 9710-9712).
    that T12 and T13 are what was drawn firm elsewhere, not more.
 4. **T13's east side**: whether the body lies against the box there (as drawn: `D 9722,17264:9752,17310` beside `D
    9750,17262:...`) or a slot of field about 5 px wide stands between them from y 17282 to the notch at y 17318-17328 is
-   not decided: in chip 2's stripped shot the box's rows and the certain two-net rows read alike in red, and differ in
+   not decided: in chip 2's stripped shot the box's rows and the rows that certainly hold field read alike in red, and differ in
    tint only, in a shot whose red lies about 1 px west of its green (run 7). Geometry only: the tongue joins box and
    body either way.
 5. **T13's west side is not classed.** Between the box's west ring line and the line at x 9710-9711 the metal shots are
@@ -1078,6 +1080,50 @@ alone; T1's and T5's poly entry outside the two metal shots; the thin metal's co
 this round).
 
 Round 9 (at 2e5ac0e8): no findings.
+
+### Round 10 (full review), 2026-12-26: run 9, a batch of two re-reads (T12, T13)
+
+A fresh Claude Fable 5.2 agent, on commit f150a2d4, 11 images in `cache/scratch/bc4/review-10/`. Given the claims of
+the two pieces and `git diff d0f12c09 f150a2d4`. Told to suspect: at T12 the finger's entry (no flanks, one band of
+10 px with no stripe, the clean shot unreliable in the open; whether the copies are the build) and the tab's entry
+(two lines 8 px apart in chip 1's metal shot); at T13 the north side (one band of 9.5 px; whether the tongue is
+diffusion, one with the body and as wide as the box), the east side (reads like the rows south of it that hold
+field; whether a slot could run round the box on the north and the east), the plate's entry and what lies west of the
+box; at both, anything left out and whether each box is drawn to its ring.
+
+What it checked (6x views and mosaics in `metal` and `acid`, 1 px profiles in four shots, the clean shot at the twin):
+
+- T12: the box, pocket, finger and tab match `tc1`'s and `lc1`'s open copies feature for feature (`t12_mos_metal.png`,
+  `t12_mos_acid.png`), and the twin is the build mirrored (`t12_twin.png`; `bc4_cmp.py acid ... --at 1,0,9663`). The
+  finger is one with the strip (column x 9777, y 17126-17158: 165-175, no line) and its west edge line x 9768 runs
+  straight on through the box's rows. The north band is one line, 10.5 px at half height, against 9.8 px for the same
+  box's east ring, which faces field: no room for a finger's end and field. At the twin the clean shot is tan through
+  two saddles (113-150 against 46-65 for the box's south edge, columns x 9550 and x 9556), chip 2's stripped shot the
+  same (66-83, the stripe 92-101), and on the tab's row (y 17182, 1 px) the centre is tan, then one line of 5 px, then
+  poly red, with no pink or green, where the pocket's row beside it shows green field. The centre is not poly on oxide
+  (chip 1's green over red 0.84 against the tab's 0.50). No metal, plain ground east and south.
+- T13: the tongue is diffusion (chip 2's stripped shot, red minus green +32; the body +21, field 0) and plain into the
+  body on y 17272-17278. The north band is 9.7 px at 1 px in chip 2, with no stripe in four shots; a single diffusion
+  edge (the tongue's west edge) measures 8.7 px the same way, and that edge line (x 9722-9724) runs on as the box's west
+  ring line. On the east chip 1 at 1 px resolves a stripe (x 9743-9747, 61-79) that opens into a bright spot at the
+  north-east corner (96-120) and meets the tongue across a dip of only 74, with no edge line; west of x 9740 the north
+  band is solid (33-46). **A slot cannot run round onto the north, so the north side carries the join.** West of the box
+  the clean shot is salmon at x 9706-9712, continuous with the plate, its top at y about 17287 (`t13_ctx.png`); no poly
+  links the first gate's band to it (column x 9717, y 17264-17276: bright ground, blue 78-86). The plate's overlap with
+  the tab lies inside the box: no transistor. `tc1`'s copy is the same build (`t13_mos_metal.png`).
+- Both overlays fit the rings; `sameconn.py d0f12c09`: connections identical; the three equations FIRM.
+
+Findings: **none.** Two remarks on the notes' wording, taken (not findings): "What it establishes" said the body "lies
+against it on the east" where Ambiguity 4 leaves that open; and the rows y 17320-17326 were called "two nets" where
+plate and body are both `cudisp_drv_in` (two features with field between).
+
+Could not check: poly through T12's west band or T13's south band (in no shot; in chip 1's fringed stripped shot
+T12's sliver x 9763-9766 is green like a certain 5 px field sliver, but the box centres are green too and `tc1`'s
+copy is reddish, so that shot decides nothing: both entries rest on the build, the tab and the plate being the only
+polys at their boxes); T13's east side (slot or box floor: undecided, Ambiguity 4 of run 9); the mirror copy of T13 in
+`bc3`'s region (not viewed).
+
+Round 10 (at f150a2d4): no findings.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
