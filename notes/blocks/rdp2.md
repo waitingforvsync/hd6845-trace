@@ -1118,3 +1118,9 @@ left is not this file's tracing:
   (16121,8171) is read and firm (3cd1307b).
 - Not done, "x 16160-16950, y 8100-9440: vertical metal lines right of the upper array": all drawn (`r3d`, `bust`, `rdp1`).
 - New here: the drivers of `r4_b0_q` and `r7_b0_q` (row `rdp2` (continue)); R77, R78.
+
+## Corrections (coordinator, from the handoff of `rdp3` run 5, 2026-12-26)
+
+- Geometry, not changed: the supply rails (x 13990 + 390 k, y 9540-10700) are drawn 7-9 px west of their bodies, as `rdp3`'s were.
+- The cell `rdp3_lat`, which this file places, has its strap on its edge lines now (x 14824-14858, was x 14813-14851) and carries the rail's extra 10 px on the west through the latch. This file's
+  own rails are straight and lack the notch beside the strap's pad (12 px deep on the east edge). Geometry only.

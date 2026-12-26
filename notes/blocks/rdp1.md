@@ -229,3 +229,9 @@ Round 2: no findings that change a connection.
   (14268,6645) for (14275,6647), (14660,6603) for (14666,6605), (15050,6732) for (15056,6735). Each still lies on its pad.
 - Status, "`r5c_b3` and `r5c_b4`, whose counter lines (`sl3`, `sl4`) have uncertain pieces on their way (`slbus`)": no longer so: all four equations are FIRM
   (`tools/unsure.py --equations`, 2026-12-25), `slbus` has no `?` item, and every bit equation of this block's comparators that rested on those lines is firm.
+
+## Corrections (coordinator, from the handoff of `rdp3` run 5, 2026-12-26)
+
+- The cell `rdp3_lat`, which this file places, has its strap on its edge lines now (x 14824-14858 in the master, was x 14813-14851) and carries the rail's extra 10 px on the west through the
+  latch. This file's own supply rails are straight and lack the notch beside the strap's pad (master y 13098-13168, 12 px deep on the east edge). Geometry only.
+- The right datapath's first supply rail is one drawn metal from this block's top (y 5664) to `bd1`'s end (y 16900), and nothing drawn feeds it yet: R100.

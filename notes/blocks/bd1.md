@@ -1337,3 +1337,8 @@ Round 6 (at 4bc78183): no findings that change a connection.
 
 - k8 (`h_eq_r1`, x 13478) has no break at y 16594: the metal crosses `eof`'s poly row y 16596-16612 with that row's two edge bars, and its lower end is `trunks`' `h_eq_r1`
   (`trunks` run 6). The comment in `trace/bd1.txt` is corrected.
+
+## Corrections (coordinator, from the handoff of `rdp3` run 5, 2026-12-26)
+
+- The rails x 13910-13958 (`vss`) and x 13998-14044 (`vcc`), drawn here from y 14690, are the right datapath's first ground rail and first supply rail: `rdp3` draws both down to y 14695 now.
+  The ground piece is on the main ground by it; the supply rail's feed is still not found (R100: this block's end, y 16900, is one of the two places to look).

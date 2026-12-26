@@ -149,8 +149,8 @@ C 15870,6825
 M 15870,6825 x15790 y6910 w=20
 # db_b7: its pad (16926,5196); poly south to a pad (16922,5625); metal south along
 # x 16926 to y 6744, west to x 16839, south (follower sampled with --max: x 16838-16840 at
-# y 6777 ... 12377). Its end, near y 12663, not looked at (the follower ends on a VCC rail
-# there, so it may have jumped): drawn to y 12370.
+# y 6777 ... 12377). Drawn to y 12370; `rdp3` draws the same metal on to its end, the contact
+# (16601,12830) on db_b7's poly row (its runs 3 and 5: one metal).
 P 16909,5179:16943,5213
 C 16926,5196
 P 16924,5196 y5625 w=18

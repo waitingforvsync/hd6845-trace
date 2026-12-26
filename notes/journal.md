@@ -7340,3 +7340,36 @@ last pass (the Queue's regions have not changed; the largest patches are (17025,
 not looked at again).
 
 `out/` is rebuilt whole: `cdp4`'s floor-plan fragment has a new block (the strap), so the picture is redrawn too, with this computer's font.
+
+## 2026-12-26 13:57 UTC  Handoffs applied: `rdp3` (R6), `dpad` (R11), `r9m` (R13), `bc2` (three), `larr`, `tr1`, `bc1`, `bc3`, `busl` (R16); R16 done, R102 new
+
+Tom Seddon's session (Claude Opus 5.6), with `/handoffs6845`. Eleven handoffs of Tom Seddon's runs on Fable 5.2, all re-reads, all claims released: `rdp3` run 5
+(merged 0a00c781), `dpad` run 2 (f067d4e9), `r9m` run 3 (c77e0482), `bc2` runs 14-16 (20109001, c07b056d, 9c368d3a), `larr` run 12 (6564de64), `tr1` run 3
+(4b0a0e6c), `bc1` run 3 (934294db), `bc3` run 3 (dc1fae58), `busl` run 21 (8aa20553). This session traced and reviewed none of it. None was sent by mistake;
+`bc2`'s third replaces the status lines and the R16 text of its first two.
+
+**Found.** No connection changed: `tools/sameconn.py 185e0518` over all files says `connections identical`. **R16 is done**: all 386 channels that `trace/eof.txt`
+draws, and its copies of `tl1`'s latch cells, are channels as drawn; some seventy shapes round them moved 3-40 px to their edge lines. Two loads are narrower for it:
+`clk_w_n`'s is 27/55 (was 53/44), `sl_eq_r5_n`'s 32/40 (was 38/40). `rdp3`: every vertical metal is one metal, seen up to the hole at 139 pad sides; the right datapath's first
+ground and supply rails, drawn by nobody between y 13480 and y 14690, are drawn. With `dpad`'s row J into I' **all VSS is one piece of drawn metal**; VCC is two pieces, and the
+second, (13571,5664)-(14046,16900), has no feed yet (R100). `r9m`: no row steps a track but the three of the knot, as drawn.
+
+**Lists.** The packages' rows. R16 done; R6 (left: `areg`), R11 (without `dpad`), R13 (next `bust`), R35(b) (more readings of `tl1`'s masters), R93 (without `dpad`), R100, R101 (how to
+read `rdp2`'s pads). **R102 is new**, as `bc1`'s handoff proposed: the outer edges of the rectangles `trace/eof.txt` draws in `bc2`/`bc4`'s, `larr`'s and `tr1`'s regions, which R16's cuts leave
+out; `busl`'s handoff, which proposes R16 done, does not mention it, so it has an item of its own. Corrections in the notes of `eof` (24 sentences marked where they stand, and a section at the
+end), `bust`, `rdp1`, `rdp2`, `bd1`. No ambiguity opened or closed; `notes/operation.md` has nothing to change.
+
+**This pass's own.** (1) `eof` is a closed prefix, and five handoffs asked under which prefix its file is re-read: the rows `eof`, R11 and R12 now say "the prefix of the region", which is what R16's
+runs did; R11's counts by region are this pass's reading of `tools/padjoin.py --file eof`. (2) The comment in `trace/eof.txt` that `tools/rename.py --catch-up` falsified in every branch (it
+quoted a former name) no longer quotes the name; the tool is unchanged. (3) `rdp3`'s status line left out R80, whose row still has `rdp3`'s rows as left: kept in the row. (4) The comment in
+`trace/bust.txt` on the end of `db_b7`'s metal says what `rdp3` found.
+
+**Not taken up, for the owner**: `busl`'s line for the guide's section on resizing (begin the wider piece of a split strip clear of the poly, and read the W/L afterwards, since `sameconn.py` says nothing
+about sizes).
+
+**Checked here**: `rdp3`'s two rails, y 13400-14760, in chip 2's metal shot and the clean shot: each one metal, as drawn. `dpad`'s row J into I' at the first copy, in both metal shots and the clean
+shot: metal on both sides of one dark line at y ~7392, as described; the other seven copies not looked at. None of the resized shapes was looked at, nor the flags of R102.
+2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,454 of 1,648 equations firm, 47 INPUT?, 147 DEPENDS; 557 uncertain items; 0 names outside the glossary, no former names left; 0.2 % untraced
+and in no Queue row, as at the last pass (the picture not looked at again).
+
+`out/` is rebuilt whole: `rdp3`'s floor-plan fragment has a new block (the two rails), and the numbers of the blocks after it move by one.

@@ -252,3 +252,9 @@ photographed pads (real: x ~6490 and ~6447); connectivity unaffected
 
 - The two rows of `c4l2` and `c4l3` across the crossing field, "drawn `?P` (not seen end to end)" (lines 120-121, 229-236): firm since `amr`
   run 5 (2026-12-17, f620fa9c, R76), one poly each from pad to pad, with the pads at (6970,4655)/(6492,4655) and (6928,4698)/(6447,4699).
+
+## Corrections (coordinator, from the handoff of `rdp3` run 5, 2026-12-26)
+
+- The end of `db_b7`'s metal x 16839, "near y 12663, not looked at" (the comment in `trace/bust.txt`, now corrected): `rdp3` draws the same metal to y 12530, then a thin diagonal
+  to (16603,12757) and south to the contact (16601,12830) on `db_b7`'s poly row; one metal. This file draws it 12 px wide; its edge lines are at x 16829 and x 16852
+  (geometry, not changed).
