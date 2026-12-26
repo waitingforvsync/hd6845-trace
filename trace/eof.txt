@@ -6512,7 +6512,8 @@ M 13705,3787 x13740 w=10               # the link under the notch: metal y 3781-
 M 13420,3940 x14244 w=48               # the lower rail (VCC by structure)
 # --- piece g13995: cell 4
 D 13912,3738:14144,3771                # the band under the rail (row 3755: tan x 13939-13957, 13990-14029, 14059-14071, 14104-14143 between the three salmon gates; south edge line y 3772-3776 east of the node)
-D 13912,3734:13994,3780                # the west VSS box (tan x 13910-13958) and the band under gate A, to their south edge (dark line y 3780-3785)
+D 13912,3734:13960,3780                # the west VSS box (tan x 13910-13958), to its south edge (dark line y 3780-3785)
+D 13956,3738:13994,3780                # the band under gate A: top y 3738 under gate A and east of it since tr1 run 3 (review round 3, 2026-12-26): the active edge under the gate is a line centred y 3738-3739 in the clean shot in all four cells (px.py col 13972 3722 3748 2), 6 px south of the box's top west of the gate
 D 14104,3731:14144,3779                # the east VSS box (col 14124: tan y 3731-3779); a poly row y 3783-3800 lies against its south edge: not read, not drawn
 C 13926,3757 s=14x14                   # the west box's contact: green hole x 13920-13928 in the clean shot, bright centre x 13918-13934 between dark arcs in both metal shots
 C 14116,3750 s=14x14                   # the east box's contact: ring (14115,3750) in chip 2's metal shot, green hole y 3746-3752 and pits in the clean shot
@@ -6543,7 +6544,8 @@ N P 14044,3700 rst_lat
 # --- piece g13519: cell 3, the same build 477-478 px west (read at its own place: row 3755, rows 3822, 3832, 3884,
 # col 13497, tl5_tracks.py h 3883 / h 3756 / h 3938; mosaics m1, m2; overlays o3, o4, o6)
 D 13434,3738:13666,3771                # the band under the rail (row 3755: tan x 13451-13478, 13511-13550, 13583-13595, 13625-13664 between the three salmon gates)
-D 13434,3734:13516,3780                # the west VSS box and the band under gate A
+D 13434,3734:13482,3780                # the west VSS box
+D 13478,3738:13516,3780                # the band under gate A: top y 3738 under gate A and east of it since tr1 run 3 (review round 3, 2026-12-26): the active edge under the gate is a line centred y 3738-3739 in the clean shot in all four cells (px.py col 13972 3722 3748 2), 6 px south of the box's top west of the gate
 D 13626,3731:13666,3779                # the east VSS box
 C 13447,3757 s=14x14                   # the west box's contact (tl5_tracks.py h 3756: hole at x 13446; a dark pit and ring in both metal shots)
 C 13640,3750 s=14x14                   # the east box's contact (hole at x 13641)
@@ -6858,7 +6860,8 @@ M 13228,3787 x13263 w=10               # the link under cell 3's notch: bright y
 M 12780,3940 x13424 w=48               # the lower rail on west from run 95's end (x 13420): runs on west: port
 # --- piece g13041: the node gate
 D 12957,3738:13189,3771                # the band under the rail (v4: west VSS box, gate A, the node, the enable's gate, the series node, gate C, the east VSS box)
-D 12957,3734:13039,3780                # the west VSS box and the band under gate A
+D 12957,3734:13005,3780                # the west VSS box
+D 13001,3738:13039,3780                # the band under gate A: top y 3738 under gate A and east of it since tr1 run 3 (review round 3, 2026-12-26): the active edge under the gate is a line centred y 3738-3739 in the clean shot in all four cells (px.py col 13972 3722 3748 2), 6 px south of the box's top west of the gate
 D 13149,3731:13189,3779                # the east VSS box
 C 12971,3757 s=14x14                   # the west box's contact: a ring round a bright centre in both metal shots (v4), specks in the clean shot; hole at x 12973 (tl5_tracks.py h 3756)
 C 13161,3750 s=14x14                   # the east box's contact: ring in both metal shots (v4), pit in the clean shot; hole at x 13163
@@ -7022,7 +7025,8 @@ M 12751,3787 x12786 w=10               # the link under the notch: bright y 3784
 M 12325,3940 x12785 w=48               # the lower rail from tr1's (M 12195,3942 x12330) east to run 100's (from x 12780)
 # --- piece g12564: the node gate
 D 12480,3738:12712,3771                # the band under the rail (v4: west VSS box, gate A, the node, the enable's gate, the series node, gate C, the east VSS box)
-D 12480,3734:12562,3780                # the west VSS box and the band under gate A
+D 12480,3734:12528,3780                # the west VSS box
+D 12524,3738:12562,3780                # the band under gate A: top y 3738 under gate A and east of it since tr1 run 3 (review round 3, 2026-12-26): the active edge under the gate is a line centred y 3738-3739 in the clean shot in all four cells (px.py col 13972 3722 3748 2), 6 px south of the box's top west of the gate
 D 12672,3731:12712,3779                # the east VSS box
 C 12494,3757 s=14x14                   # the west box's contact: a ring round a bright centre in both metal shots (v4, o3), a dot in the clean shot; hole at x 12495 (tl5_tracks.py h 3756 12290 12800)
 C 12684,3750 s=14x14                   # the east box's contact: ring in both metal shots (v4, o4), pits in the clean shot; hole at x 12685
