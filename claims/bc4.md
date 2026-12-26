@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 9000-11000 x 16300-18550 |
 | What | R12: the ? items in bc4's region re-read at their own places (run 8: the small inverters' ties, T11 in the open at 9740-9792 x 16518-16550, then T1 and T5 under the thin metal x 9547-9559; then the others by box, notes' Not done) |
 | Branch | bc4 |
-| Status | tracing (part merged 8a042bb at 2026-12-26 18:22 +0000) |
+| Status | tracing (part merged 3734c22 at 2026-12-26 19:02 +0000) |
