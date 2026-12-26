@@ -18,9 +18,10 @@
   `cudisp_drv_in`, `cudisp_pu`, `eof_w17290`, `eof_w16040` (= NOT `ck_out`, the latches' enable) and `eof_w17000` = NOT
   `eof_w16674`.
 - **Run 12 (2026-12-26; R12, R41, AMB-065): the six `?M` of `bc2_e15343`'s thin metal are read at their own places and
-  drawn `M`; `trace/bc4.txt` has no `?` item left.** The metal's two edge lines run on across each stretch, and on
-  every row but runs of at most 6 (chip 2) one of them is a line that neither the clean shot nor the uncovered copy of
-  the build has; no pad, no hole ("Run 12"). `eof_w17427` = NOR(`bc2_e15343`, `eof_w17290`) is still INPUT?: the same
+  drawn `M`; `trace/bc4.txt` has no `?` item left.** The metal's two edge lines run on across five of them (a line
+  that neither the clean shot nor the uncovered copy of the build has, but for the outline bars of what lies beneath:
+  runs of at most 8 rows); over the sixth, the tie box of the latch's upper load, which is as wide as the metal, the
+  reading rests on chip 1 (its lines, and the clean shot's protected centre). No pad, no hole ("Run 12"). `eof_w17427` = NOR(`bc2_e15343`, `eof_w17290`) is still INPUT?: the same
   wire has four `?M` in `trace/bc2.txt` (y 15840-16246, `bc2`'s region), over the same builds 608 px north.
 - Uncertain items left in the region: none in `trace/bc4.txt` or `trace/eof.txt`; in `bc2`'s file,
   `?D 9245,16922:9262,16942` (the tab of T14 onto the capacitor `cap16b`: read in run 11 as joined, not edited).
@@ -1036,9 +1037,11 @@ copies).
 - Nothing else changes: no net, no transistor, no equation (`tools/sameconn.py`: the `?` marks are not connections).
   `tools/unsure.py --equations eof_w17427`: still `INPUT?` ("input cut off from its driver without ?: bc2_e15343"),
   now for `bc2`'s four `?M` of the same wire alone.
-- **What is not shown, here as at every such stretch** (trap 27 (b)): a break shorter than the longest run of rows
-  without a line of the metal's own (6 rows in chip 2, 11 in chip 1; table below). Chip 2's 6 rows are shorter than the
-  smallest gap seen between two metals' ends in this logic (12 px; trap 33).
+- **What is not shown, here as at every such stretch** (trap 27 (b)): a break inside an outline bar of what lies
+  beneath, where both metal shots are dark right across: at most 8 rows running at A, B, D, E and F and 11 at
+  C (5, 5, 11, 8, 2, 4; table below), against 12 px for the smallest gap seen between two metals' ends in this logic
+  (trap 33). And at C chip 2
+  does not show the metal on the box's 21 centre rows at all.
 
 ### The stretches and what lies under them
 
@@ -1067,25 +1070,65 @@ latch**, the mirror image (x' = 19329 - x, y' = y + 130; run 7), whose T11 is al
 81-91 rows, neither on 0 or 1.
 
 **Across the stretches** (`bc4_r12_m.py`, 4 rows of plain metal at each end; rows with both lines / west only / east
-only / neither), **which lines are what lies beneath** (`bc4_r12_m.py --layers acid1b`: the same test on the clean
-shot, where there is no metal), and **the rows with a line of the metal's own** (`bc4_r12_m.py --own --xw 9543 --xe
-9564 --win 1`: a line within 1 px of the metal's place that neither the clean shot at ours nor the same metal shot
-at the uncovered copy has on that row or the next; in brackets the longest run of rows without one):
+only / neither, window 3 px), and **which lines are what lies beneath** (`bc4_r12_m.py --layers acid1b`: the same test
+on the clean shot, where there is no metal):
 
-| | chip 2 metal | chip 1 metal | clean shot at the same x | own, chip 2 | own, chip 1 |
-|---|---|---|---|---|---|
-| A | 36 / 8 / 0 / 0 | 25 / 17 / 1 / 1 | east line (x 9562) on 21 rows, west on 3 | 40 of 48 (5) | 35 (11) |
-| B | 46 / 1 / 2 / 0 | 29 / 15 / 2 / 3 | west line (x 9545) on 24 rows, y 16451-16473; east on 2 | 51 of 53 (2) | 48 (5) |
-| C | 48 / 0 / 7 / 2 | 44 / 1 / 10 / 2 | west (x 9540) on y 16608-16622, east (x 9563) on y 16601-16607 and 16625-16635 | 37 of 51 (6) | 42 (7) |
-| D | 38 / 3 / 3 / 1 | 32 / 4 / 9 / 0 | east on y 16707-16719 (the row y 16695-16713), then none | 44 of 49 (4) | 48 (1) |
-| E | 51 / 0 / 0 / 0 | 46 / 5 / 0 / 0 | none on 51 rows | 55 of 55 (0) | 53 (1) |
-| F | 40 / 6 / 0 / 0 | 21 / 25 / 0 / 0 | east (x 9562) on 21 rows, west on 4 | 47 of 50 (3) | 38 (7) |
+| | rows | chip 2 metal | chip 1 metal | clean shot at the same x |
+|---|---|---|---|---|
+| A | 48 | 40 / 8 / 0 / 0 | 29 / 17 / 1 / 1 | east line (x 9562) on 21 rows, west on 5 |
+| B | 53 | 50 / 1 / 2 / 0 | 31 / 17 / 2 / 3 | west line (x 9545) on 24 rows, y 16451-16473; east on 2 |
+| C | 51 | 42 / 0 / 7 / 2 | 38 / 1 / 10 / 2 | west (x 9540) on y 16608-16622, east (x 9563) on y 16601-16607 and 16625-16635 |
+| D | 49 | 42 / 3 / 3 / 1 | 35 / 5 / 9 / 0 | east on y 16707-16719 (the row y 16695-16713), then none |
+| E | 55 | 55 / 0 / 0 / 0 | 50 / 5 / 0 / 0 | none on 55 rows |
+| F | 50 | 44 / 6 / 0 / 0 | 25 / 25 / 0 / 0 | east (x 9562) on 21 rows, west on 5 |
 
 Controls, by the same commands: the pair moved sideways (`bc4_r12_m.py --brief --shifts="-8,-5,5,8"`): chip 2 has
-both lines on 0-21 rows (the 21 at C, moved -5) where the metal's own places have 36-51; the uncovered copy
-(`bc4_r12_m.py --at lat4 --brief`): both lines on 0-11 rows in chip 2 and 0-12 in chip 1, neither on 31-44 and 9-37.
-With the window at 3 px the uncovered copy does show single lines at these x on some rows (the boxes' own), which is
-why the "own" column takes the window at 1 px and the controls row by row.
+both lines on 0-21 rows (the 21 at C, moved -5; 12 and 14 at B, 13 at D) where the metal's own places have 40-55; the
+uncovered copy (`bc4_r12_m.py --at lat4 --brief`): both lines on 0-11 rows in chip 2 and 0-12 in chip 1, neither on
+31-44 and 9-37. With the window at 3 px the uncovered copy does show single lines at these x on some rows (the boxes'
+own), so the next test takes the window at 1 px and the controls row by row.
+
+**The rows with a line of the metal's own** (`bc4_r12_m.py --own --xw 9543 --xe 9564 --win 1 --d 20`: a line within
+1 px of the metal's place and at least 20 deep that neither the clean shot at ours nor the same metal shot at the
+uncovered copy has on that row or the next; in brackets the longest run of rows without one; `either`: in either
+metal shot):
+
+| | chip 2 | chip 1 | either | the longest run lies on |
+|---|---|---|---|---|
+| A | 34 of 48 (5) | 30 (12) | 35 (5) | y 16386-16390, the box's north outline and the plate's foot |
+| B | 44 of 53 (5) | 33 (15) | 44 (5) | y 16475-16479, the box's south outline |
+| C | 31 of 51 (8) | 25 (12) | 31 (8); **11 without chip 2 on the box's rows** | y 16601-16611 and y 16623-16630, the box's north and south bands (see below) |
+| D | 37 of 49 (8) | 32 (10) | 40 (8) | y 16716-16723, the box's north outline under the row's south edge |
+| E | 48 of 55 (3) | 44 (4) | 53 (2) | y 16843-16844, the gate row's north edge |
+| F | 42 of 50 (5) | 23 (20) | 45 (4) | y 16994-16997, the box's north outline |
+
+**What that test is worth** (review round 13, findings 1 and 2; the first write-up gave it at the default depth of 6
+as "runs of at most 6" and leaned on it). (i) On rows that are dark right across in chip 2 (y 16716-16723 at D:
+every sample from x 9536 to x 9572 under 45; y 16842-16845 and y 16870-16873 at E) it still finds "lines" 7-18 deep,
+which are no evidence (trap 27's last paragraph); `--d 20` drops them, and the figures above are with it. (ii) The
+figures move with the window and the places: the pair moved 1 px, or a window of 3 px, gives runs of 12-26 rows in
+one chip or the other at A, B, C, E and F; they are read beside the row strings, chip by chip, not as a measure.
+(iii) The reviewer, with 1 px text maps of both metal shots and the clean shot at ours and at the mirrored uncovered
+copy, found no run over 6 rows (A, y 16386-16391) on which nothing in either chip shows the metal, C's centre rows
+apart.
+
+**C is the case of trap 27 (b)** (review round 13, finding 1; the first write-up had only B so). On the box's centre
+rows (y 16608-16628) chip 2's two lines stand at x 9540 and x 9563 (`eof_edgepair.py 9543 9564 16606 16628 --win 5
+--rows`), the west one where the clean shot has the box's own (x 9540-9541; its east one at x 9560-9561): with a 1 px
+window chip 2 has both lines on 2 of 21 rows at the metal's place and on 14 with the pair moved by -2 px
+(`eof_edgepair.py 9543 9564 16606 16626 --win 1 --brief --shifts="-3,-2,-1,1,2,3"`), and the clean shot has its pair
+at -3 px on 15 rows (`... --layers acid1b --shifts="-4,-3,-2,-1,1"`). The `--own` test counts chip 2's east line
+there as the metal's because the clean shot's is 3 px inside it; it is not shown to be. The mirror mapping is also
+not right to the pixel at this box (the uncovered copy's own pair fits best 7 px off; `eof` draws the two boxes 3 px
+apart). **So on those 21 rows chip 2 does not show the metal.** What does: chip 1's metal shot has the pair at the
+metal's own place (both lines on 14 of 21 rows, 15 with the pair moved by -1 px, 6 at +1, 0-3 at -3, -2, +2, +3; its
+west line is weak, 7-15 deep); and the clean shot at the box's centre is protected, as at the four copies under a metal
+and not as at the three with none (`px.py pt 9550,16619 metal1,metal,acid1b,acid1 --r 2` and the same point at each
+copy): 198/172/126 at ours, 179-190/171-174/130-142 covered, 79-95/73-95/60-75 uncovered. Chip 1's metal shot at
+that point reads 223/189/82 at ours against 111-149 at the uncovered copies, but 141-184 at the covered ones: it
+does not separate the two groups (trap 27: a box's centre is bright with or without a metal). The lines reach the
+box's outline at both ends in both chips. This is the standing of `tl1_ua`'s three tie boxes under W (`eof` run 83,
+review round 99).
 
 **B is the case of trap 27 (b)**: the box is as wide as the metal, and its own lines stand 3-4 px inside the metal's.
 Where no metal covers the build they are at x 9545-9546 and x 9567-9568 (mirrored back; `eof_edgepair.py 9764 9786
@@ -1114,6 +1157,8 @@ D separates least (red over green by 27 against 11-17), A and F against one copy
 `eof_edgepair.py 9540 9568 17060 17150 --layers acid1 --brief`; `bc4_r12_m.py --xw 9540 --xe 9569 --layers acid1`):
 both on 30, 30, 21, 13, 45, 36 rows and neither on 0, 3, 3, 10, 0, 0 (A-F); at the uncovered copy both on 0-9 and
 neither on 13-42. Weak at D, and the uncovered copy has single lines there too (32 rows at B): support, not proof.
+**At C it is no evidence**: that shot is blotted over the box at ours (75/65/23 at (9550,16619), where `bc2`'s and
+`tl1`'s copies read 181-197/151-165/106-117; review round 13).
 
 **No pad.** The two lines stand 25 px or more apart on no row of A, C, D, E, F in chip 2 and on 13 rows of B, where the
 east line found is the box's own at x 9567-9568 (above); the views (`r12/g_A.png` to `g_F.png`: `tools/eof_gamma.py`,
@@ -1137,15 +1182,21 @@ views and not reviewed): `bc4_r12_m.py --own --at bc2 --xw 9543 --xe 9564 --win 
 
 ### Ambiguities (run 12)
 
-1. **A break of a few rows on a box's outline bar is not excluded** (trap 27 (b)): the longest run of rows with no
-   line of the metal's own is 5, 2, 6, 4, 0, 3 rows in chip 2 and 11, 5, 7, 1, 1, 7 in chip 1 (A-F). On those rows a
-   horizontal line of what lies beneath is dark right across.
-2. **The "own" test's window of 1 px rests on the registration of the shots** (about 1 px here): at B the metal's
-   west line (x 9542) and the box's own (x 9545-9546) are 3-4 px apart, and the 1 px profile is what separates them.
-3. **A and F have one uncovered copy** (T11) and no firm covered copy of `u1`'s build; their reading rests on the west
-   line, which the clean shot lacks on all but 3-4 rows and T11 lacks on the box's rows.
-4. Chip 1's metal shot is the weaker one at A and F (its east line is missing on 17 and 25 rows: as on plain
-   stretches of W, `eof` run 83): there the reading is chip 2's west line and chip 1's west line.
+1. **A break inside an outline bar is not excluded** (trap 27 (b)): where a horizontal line of what lies beneath is
+   dark right across, neither metal shot has a line of the metal's own for 5, 5, 11, 8, 2 and 4 rows running (A-F, at
+   20 deep, C without chip 2 on the box's rows; at the default depth chip 1's weak west line covers C's north band.
+   The reviewer's own reading: no run over 6 rows, C's centre apart).
+2. **C rests on chip 1** (above): chip 2 does not show the metal on the box's 21 centre rows; chip 1's pair there has
+   a weak west line, and its fringed shot is blotted. The clean shot's protected centre says chip 1's metal lay over
+   the box; nothing says so for chip 2 but the lines reaching the box's outline at both ends.
+3. **The "own" test rests on the registration of the shots** (about 1 px here) and on its window: at B the metal's
+   west line (x 9542) and the box's own (x 9545-9546) are 3-4 px apart, and the 1 px profile is what separates them
+   (the reviewer read the same in both chips: the uncovered box is dark at x 9544-9552 and bright at x 9542).
+4. **A and F have one uncovered copy** (T11) and no firm covered copy of `u1`'s build; their reading rests on the west
+   line, which the clean shot lacks on all but 5 rows and T11 lacks on the box's rows.
+5. Chip 1's metal shot is the weaker one at A and F (its east line is missing on 17 and 25 rows: as on plain
+   stretches of W, `eof` run 83): there the reading is chip 2's west line and chip 1's west line. A bright spot at
+   about (9558,16416) is chip 2's alone and has no hole under it (the reviewer).
 
 ## Ports
 
@@ -1620,6 +1671,66 @@ Proof for the two fixes (after `git diff --stat trace/eof.txt`: 6 insertions, 3 
 over it; the stripped shot ghosted: red over green 10-21 on field, lobe and poly alike in the east gap).
 
 Round 12 (at 95e187f3): no findings that change a connection.
+
+### Round 13 (full review), 2026-12-26: run 12, a batch of six re-reads (the `?M` of `bc2_e15343`'s thin metal, A-F)
+
+A fresh Claude Fable 5.2 agent, on commit 9f573654, images in `cache/scratch/bc4/review-13/` (70 tool calls). Told the
+claims (each of the six stretches continuous, with no pad and no contact; no arm; one metal from (9551,16370) to the
+end pad) and to suspect, hardest first: B (the box as wide as the metal: whose line is x 9542; the 13 rows with the
+lines 25 px apart); C (the bright centre in a ring at (9550,16617); rows y 16620-16628); A and F (the west line alone,
+chip 1's missing east line, the bright spot at (9558,16416), one uncovered copy); D (y 16715-16723, the weakest colour
+separation); E (rows dark right across); the `--own` test itself (the 1 px window, the mirror mapping, other windows
+and shifts; any run of 12 rows or more; a break on an outline bar; a side arm; a contact without a pad). It read 1 px
+text maps of both metal shots and the clean shot at ours, at the mirrored uncovered copy and at `bc2`'s, pairs of
+views at 4-5x in four shots (`pA`, `pAF`, `pB_bc2`, `pC_bc2`, `pD_bc2`, `pE_bc2`), and re-ran the run's tools with
+other windows and shifts.
+
+Findings, all three about the write-up's evidence; **none changes a connection** (no shape is touched by any):
+
+1. **C (y 16608-16628): chip 2 does not show the metal there, and the "own" count for it was wrong; C is trap 27 (b)'s
+   case, not only B.** With a 1 px window chip 2 has both lines on 2 of 21 rows at the metal's place and 14 at -2 px;
+   the clean shot has its pair at -3 px on 15 rows (lines x 9540-9541 and x 9560-9561); the mirror mapping is 7 px
+   off for this box's own pair. C rests on chip 1 (its pair at the metal's place, its body over the centre) and the
+   clean shot's cream centre; chip 1's fringed shot is blotted at ours, so its margin lines are no evidence at C.
+   **Geometry only (evidence and wording). Confirmed** (`eof_edgepair.py 9543 9564 16606 16626 --win 1 --brief
+   --shifts="-3,-2,-1,1,2,3"`: metal 2 of 21, -2: 14; `--layers acid1b --shifts`: -3: 15; `--win 5 --rows`: chip 2 at
+   x 9540 and x 9563; `px.py pt 9550,16619 ... --r 2` at ours and seven copies). One part I do not take over as the
+   reviewer put it: chip 1's bright body over the centre (223/189/82) stands above the uncovered copies (111-149) but
+   also above the covered ones (141-184 at my points), so it does not separate the groups; the clean shot does
+   (198/172/126 against 79-95/73-95/60-75). Fixed: "Run 12" (the paragraph "C is the case of trap 27 (b)", the
+   margin-line paragraph, Ambiguity 2), Status, the trace file's comment.
+2. **The "longest run" figures are not robust**: the pair moved 1 px, or a 3 px window, gives runs of 12-26 rows at A,
+   B, C, E, F in one chip or the other; and rows dark right across in chip 2 were counted as "own" (D y 16716-16723,
+   8 rows where the notes said 4; E y 16842-16845 and y 16870-16873, where they said 0). With both chips together
+   the reviewer finds no run over 6 rows (A, y 16386-16391) on which nothing shows the metal. **Geometry only.
+   Confirmed** (the `--rows` depths on those rows are 7-18; chip 2's brightness from x 9536 to x 9572 on y 16716-16723
+   is under 45 throughout). Fixed: `tools/bc4_r12_m.py --own` takes `--d N` (the least depth of a metal shot's line)
+   and prints the rows with a line in either shot; the table is given at `--d 20` (runs 5, 5, 8 (11 without chip 2 on
+   C's rows), 8, 2, 4), with a paragraph on what the test is worth; Ambiguity 1; Status; the trace file's comment
+   ("runs of at most 6" is gone).
+3. **The table's C row** gave 48/0/7/2 and 44/1/10/2 for fewer rows than that. **Geometry only. Confirmed**, and not C
+   alone: the first two columns of every row were from a first run on other row ranges. Fixed: all six rows from
+   `bc4_r12_m.py --brief` (4 rows of padding: C is 42/0/7/2 and 38/1/10/2 of 51), with a column for the rows; the
+   shift control's "36-51" is 40-55.
+
+Checked and found correct by the reviewer: B's line at x 9542 is the metal's own (the uncovered box is dark at x
+9544-9552 and bright at x 9542; ours has the line at x 9542 and a ridge of 85-99 at x 9545-9548, in both chips), and
+its 25 px spacings are the box's east line at x 9567, no ring; at A, F, D and E a line of the metal's own on the box
+rows, with no pair in the clean shot or at the uncovered copy at any shift; no pad, no widening, no arm on either
+flank; no hole (the clean shot red over green by 15 or more at every centre, the pad's hole -6; `eof_greenw.py` finds
+only the four slivers); A's spot at (9558,16416) is chip 2's alone, with no hole; C's bright centre is the box's own,
+as at the uncovered copy; `sameconn.py`: connections identical; nothing undrawn in the strip x 9520-9590. Could not
+check: a break under about 6 rows on an outline bar; `bc2`'s four stretches.
+
+Connections before and after the fixes (commit 9f573654 against the fixed tree; the fixes change notes, a comment in
+the trace file and the helper tool):
+
+    tools/t.sh bc4 sameconn.py 9f573654            ->  connections identical
+    .venv/bin/python tools/sameconn.py 9f573654    ->  connections identical
+
+Recorded 2026-12-26 23:57 +0000.
+
+Round 13 (at 9f573654): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 

@@ -34,11 +34,13 @@ N M 10182,16800 bc2_e15690
 # more at y 16383-16418, 16449-16489, 16600-16614, 16623-16638, 16711-16747, 16837-16858, 16865-16879 and
 # 16989-17026 (over framed boxes and node edges of the gates there): those stretches were ?M (trap 27).
 # Run 12 (2026-12-26; R12, R41, AMB-065): the six stretches re-read at their own places and drawn M (notes, "Run 12").
-# The metal's two edge lines (x 9542-9543 and x 9564-9565 on plain stretches) run on across each: with a window of
-# 1 px (tools/bc4_r12_m.py --own --xw 9543 --xe 9564 --win 1) chip 2's metal shot has, on every row but runs of at
-# most 6, a line that neither the clean shot at the same place nor the uncovered copy of the build (the fourth latch,
-# the mirror image in the open) has; chip 1's but runs of at most 11. No pad (no ring, no widening) and no hole in
-# the clean shot under any of them. Not excluded by these photos: a break shorter than those runs.
+# The metal's two edge lines (x 9542-9543 and x 9564-9565 on plain stretches) run on across A, B, D, E and F: within
+# 1 px of their places (tools/bc4_r12_m.py --own --xw 9543 --xe 9564 --win 1 --d 20) one metal shot or the other has
+# a line that neither the clean shot at the same place nor the uncovered copy of the build (the fourth latch, the
+# mirror image in the open) has, but for the outline bars of what lies beneath (runs of at most 8 rows, dark right
+# across). C's box is as wide as the metal and chip 2's lines on its 21 centre rows are the box's own: C rests on
+# chip 1's lines and on the clean shot's protected centre against the uncovered copies (review round 13). No pad (no
+# ring, no widening) and no hole in the clean shot under any of them. Not excluded: a break inside an outline bar.
 M 9553,16360 y16385 w=12
 M 9553,16381 y16420 w=12              # A (was ?M; run 12): over the west part of eof_w16562's load tie (T1)
 M 9553,16418 y16451 w=12

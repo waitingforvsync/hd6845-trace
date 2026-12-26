@@ -3,7 +3,7 @@
 the same rows of the other copies of what lies under it (`bc4` run 12; re-read items R12 and R41, AMB-065).
 
 usage: bc4_r12_m.py [--only A,B,...] [--at NAME] [--pad N] [--xw N] [--xe N] [options passed on to eof_edgepair.py]
-       bc4_r12_m.py --own [--at bc2] [--only A,B,...] [--pad N] [--xw N] [--xe N] [--win N]
+       bc4_r12_m.py --own [--at bc2] [--only A,B,...] [--pad N] [--xw N] [--xe N] [--win N] [--d N]
 
 The thin metal x 9547-9559 runs south from `bc2`'s port (9551,16370) to its end pad (9554,17518). Its two
 edge lines stand at x 9543 and x 9565 on plain stretches (y 16510-16590, 16900-16980, 17060-17150). The
@@ -37,6 +37,16 @@ there too), '.' no line found. Then the longest run of rows with no line of the 
 no line at all. --win N is eof_edgepair.py's window (default 3 px each way): with `--xw 9543 --xe 9564 --win 1`
 a line counts only at x 9542-9544 or x 9563-9565, which leaves out a box's own line 3 px inside the metal's
 (stretch B: the box's lines stand at x 9545-9546 and x 9567-9568 where no metal covers the build).
+--d N is the least depth of a line of the METAL shots (default 6, eof_edgepair.py's; the controls stay at 6):
+on rows that are dark right across (a horizontal edge of what lies beneath) the test still finds "lines" 7-18
+deep, which are not evidence (review round 13: y 16716-16723, 16842-16845 and 16870-16873 in chip 2), and
+`--d 20` drops them. A third line, `either`, marks the rows on which either metal shot has a line of the
+metal's own, and gives the longest run of rows on which neither has.
+Limits (review round 13): the figures move with the window and with the places (1 px either way, or --win 3,
+gives runs of 12-26 rows in one chip or the other), so they are read chip by chip beside the row strings; and
+at C chip 2's lines on the box's centre rows (y 16608-16628) stand at the box's own places (x 9540 and x 9563;
+a pair moved by -2 px fits 14 of 21 rows, the metal's place 2), though the test counts its east line as the
+metal's: there chip 2 does not show the metal.
 It decides nothing: the rows of a long run are read in views and in the stripped shots.
 
 The calls the notes cite ("Run 12"):
@@ -67,7 +77,7 @@ COPIES = {
 
 def main():
     args = sys.argv[1:]
-    xw, xe, pad, only, at, own, win = XW, XE, 4, None, 'ours', False, 3
+    xw, xe, pad, only, at, own, win, dep = XW, XE, 4, None, 'ours', False, 3, 6
     rest = []
     i = 0
     while i < len(args):
@@ -85,6 +95,8 @@ def main():
             own = True; i += 1
         elif args[i] == '--win' and '--own' in args:
             win = int(args[i + 1]); i += 2
+        elif args[i] == '--d' and '--own' in args:
+            dep = int(args[i + 1]); i += 2
         else:
             rest.append(args[i]); i += 1
     if at not in COPIES:
@@ -96,7 +108,7 @@ def main():
         cw, ce = axis - xe + dx, axis - xw + dx
     tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eof_edgepair.py')
     if own:
-        return own_lines(tool, xw, xe, pad, only, win, at)
+        return own_lines(tool, xw, xe, pad, only, win, at, dep)
     for name, y0, y1 in STRETCHES:
         if only and name not in only:
             continue
@@ -110,9 +122,9 @@ def main():
         subprocess.run([sys.executable, tool, str(cw), str(ce), str(y0 - pad + dy), str(y1 + pad + dy)] + rest)
 
 
-def rows_of(tool, xw, xe, y0, y1, layer, win=3):
+def rows_of(tool, xw, xe, y0, y1, layer, win=3, dep=6):
     """{y: (west found, east found)} from eof_edgepair.py --rows, one layer."""
-    out = subprocess.run([sys.executable, tool, str(xw), str(xe), str(y0), str(y1), '--rows', '--layers', layer, '--win', str(win)],
+    out = subprocess.run([sys.executable, tool, str(xw), str(xe), str(y0), str(y1), '--rows', '--layers', layer, '--win', str(win), '--d', str(dep)],
                          capture_output=True, text=True).stdout
     got = {}
     for m in re.finditer(r'^\s+(\d+)\s+W (\S+)\s+E (\S+)\s*$', out, re.M):
@@ -128,7 +140,7 @@ def longest(flags):
     return best
 
 
-def own_lines(tool, xw, xe, pad, only, win, at='ours'):
+def own_lines(tool, xw, xe, pad, only, win, at='ours', dep=6):
     axis = COPIES['lat4'][2]
     if at not in ('ours', 'bc2'):
         sys.exit('--own reads ours or --at bc2 (the same metal over the same build 608 px north)')
@@ -143,8 +155,9 @@ def own_lines(tool, xw, xe, pad, only, win, at='ours'):
         clean = rows_of(tool, xw, xe, a, b, 'acid1b', win)
         print('== %s  y %d-%d at %s (rows y %d-%d; uncovered copy: rows y %d-%d, lines x %d, %d)'
               % (name, y0 + base, y1 + base, at, a, b, a + dy, b + dy, axis - xe, axis - xw))
+        either = None
         for layer in ('metal', 'metal1'):
-            ours = rows_of(tool, xw, xe, a, b, layer, win)
+            ours = rows_of(tool, xw, xe, a, b, layer, win, dep)
             open_ = rows_of(tool, axis - xe, axis - xw, a + dy, b + dy, layer, win)
             s, noown, noline = '', [], []
             for y in range(a, b + 1):
@@ -176,6 +189,10 @@ def own_lines(tool, xw, xe, pad, only, win, at='ours'):
             print('  %-6s %s' % (layer, s))
             print('         rows %d: a line of the metal\'s own on %d; longest run without one %d; longest run with no line %d'
                   % (len(s), len(s) - sum(noown), longest(noown), longest(noline)))
+            either = noown if either is None else [x and y for x, y in zip(either, noown)]
+        print('  either %s' % ''.join('.' if x else '+' for x in either))
+        print('         rows %d: a line of the metal\'s own in either shot on %d; longest run without one %d'
+              % (len(either), len(either) - sum(either), longest(either)))
 
 
 if __name__ == '__main__':
