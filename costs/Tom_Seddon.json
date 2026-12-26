@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-26T18:18:56+00:00",
+ "generated": "2026-12-26T18:58:07+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 40076,
+ "responses": 40173,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-26T18:18:18.711000+00:00",
- "total_cost": 5640.78,
- "review_cost": 2119.06,
+ "last": "2026-12-26T18:57:18.376000+00:00",
+ "total_cost": 5656.21,
+ "review_cost": 2125.03,
  "tokens": {
-  "input": 81222,
-  "output": 50283944,
-  "cache_write_5m": 70440416,
-  "cache_write_1h": 88593644,
-  "cache_read": 8127239867
+  "input": 81416,
+  "output": 50428129,
+  "cache_write_5m": 70646884,
+  "cache_write_1h": 88859137,
+  "cache_read": 8143953886
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1818
   },
   "claude-fable-5-2": {
-   "cost": 5429.74,
-   "responses": 37874
+   "cost": 5445.16,
+   "responses": 37971
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -38,20 +38,20 @@
  },
  "by_package": {
   "eof": {
-   "cost": 1525.2,
+   "cost": 1525.34,
    "review_cost": 636.67,
-   "responses": 10546,
+   "responses": 10548,
    "models": {
-    "claude-fable-5-2": 10546
+    "claude-fable-5-2": 10548
    }
   },
   "(coordination)": {
-   "cost": 1029.55,
+   "cost": 1034.37,
    "review_cost": 22.89,
-   "responses": 8181,
+   "responses": 8209,
    "models": {
     "claude-opus-5-5": 1818,
-    "claude-fable-5-2": 5980,
+    "claude-fable-5-2": 6008,
     "<synthetic>": 4,
     "claude-opus-5-6": 379
    }
@@ -273,6 +273,14 @@
     "claude-fable-5-2": 237
    }
   },
+  "bc4": {
+   "cost": 27.99,
+   "review_cost": 12.03,
+   "responses": 161,
+   "models": {
+    "claude-fable-5-2": 161
+   }
+  },
   "regs": {
    "cost": 26.23,
    "review_cost": 12.18,
@@ -351,14 +359,6 @@
    "responses": 160,
    "models": {
     "claude-fable-5-2": 160
-   }
-  },
-  "bc4": {
-   "cost": 17.53,
-   "review_cost": 6.06,
-   "responses": 94,
-   "models": {
-    "claude-fable-5-2": 94
    }
   },
   "urch": {
@@ -513,6 +513,6 @@
   "2026-12-23": 473.66,
   "2026-12-24": 9.14,
   "2026-12-25": 6.88,
-  "2026-12-26": 382.45
+  "2026-12-26": 397.88
  }
 }
