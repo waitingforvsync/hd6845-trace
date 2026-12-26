@@ -5165,8 +5165,9 @@ N P 10470,15955 eof_w15955
 D 10596,15946:10716,15977              # review round 82: edge lines across the plate at y 15945-15948 and y 15975-15978
 D 10628,15963:10646,16023
 B 10625,15991:10652,16023
-P 10640,16007 x10660 w=20
-P 10652,15925:10712,16019
+P 10640,16007 x10668 w=20
+P 10662,15925:10712,16019              # bc2 run 14 (R16, 2026-12-26): west edge was x 10652; the plate's edge line is at x 10658-10661 in both
+                                       # metal shots and chip 2's stripped shot (px.py row 15934 / 15961 / 15990 10640 10672 2), ground west of it
 D 10713,15945:10772,15993
 C 10745,15968
 M 10746,15920 y16020 w=48              # the VCC rail, over this unit only
@@ -7337,7 +7338,8 @@ C 9664,16083 s=22x84                   # the slot contact (ring ends y 16038 and
 #    The stack under the rail and east of it: VSS box, gate 1 (the data row), gate 2 (run 106's enable row
 #    y 16119-16137, piece en432w: not drawn again here), the node with a buried contact east of the thin
 #    metal and the node's poly on it
-D 9824,16053:9896,16155
+D 9832,16053:9896,16155                # bc2 run 14 (R16, 2026-12-26): west edge was x 9824; the stack's edge line under the rail is at
+                                       # x 9830-9831 on both gate rows in all four shots (tla_r16.py), field (pink) west of it in the clean shot
 P 9806,16077:9934,16095
 D 9784,16145:9874,16187
 D 9870,16158:9924,16185
