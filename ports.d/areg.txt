@@ -2,7 +2,7 @@
 # Ports: notes/blocks/areg.md, "Ports". Written in run 3 (2026-12-26) from that table and trace/areg.txt.
 # NAME        LAYER  X,Y                DIR  note
 ar0           M      15800,13471-13489  in   row AR's output metal (rdp3), to the pad (15887,13480); feed of row pair 0
-ar1           M      15800,13424-13442  in   to the pad (15840,13433); pair 1
+ar1           M      15800,13431-13449  in   to the pad (15840,13440); pair 1
 ar2           M      15800,13382-13400  in   to the pad (15885,13392); pair 2
 ar3           M      15800,13341-13359  in   to the pad (15840,13350); pair 3
 ar4           P      16057-16075,13280  in   output poly of the fifth register cell (rdp3's instance ar4); pair 4

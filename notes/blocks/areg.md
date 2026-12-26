@@ -292,8 +292,8 @@ metal shots and in the clean shot too: that is the feed's poly column (x 16222-1
 metal shots (`tools/t.sh areg px.py col 16232 13470 13512 6 metal,metal1,acid1b`: chip 2 150-174 / 99-116 / 54-67,
 chip 1 119-151 / 66-89 / 34-55), not metal: as drawn.
 
-The four stubs `ar0`-`ar3` (metal from x 15800 to the pads (15887,13480), (15840,13433), (15885,13392),
-(15840,13350)): `tools/t.sh areg eof_hpair.py YN YS 15790 XE --win 4` gives no column without a bright body on any
+The four stubs `ar0`-`ar3` (metal from x 15800 to the pads (15887,13480), (15840,13440), (15885,13392),
+(15840,13350); `ar1`'s stub, contact and pad were drawn 7 px north of the metal, on y 13433, until review round 3): `tools/t.sh areg eof_hpair.py YN YS 15790 XE --win 4` gives no column without a bright body on any
 of the four, and the view `r6/stubs.png` (3.4x, both metal shots and the clean shot) shows each metal bright up to its
 pad's ring, the clean shot protected pink under it up to the pad, and a hole in each pad. `rdp3` draws the same four
 pads and metals from the west.
@@ -352,7 +352,8 @@ the change: `r6/after_n.png`, `r6/after_s.png` (2x, chip 2's metal shot). The lo
   gap x 16150-16182 between the rails and under the VCC rail each row is at the same y, with field between the rows
   (pink under metal, an olive strip with an outline in the gap); chip 2's stripped shot shows the four as straight
   orange bands, `ar2`'s corner at x 16222-16240 and `ar1`'s at x 16180-16198. Four rows enter and four leave, in the
-  same order, and none steps.
+  same order, and none steps. West of there the rows `ar3`, `ar2`, `ar1` also pass under the register row's rail
+  (x 15925-15975), which this run did not read: the reviewer did, and found them straight (`review-3/regrail.png`).
 - The vertical poly lines in the open, `tools/t.sh areg areg_r6.py v X Y0 Y1` (poly's orange on the centre line in
   both metal shots, 3x3 means; ground control `v 16257 13600 13700`: 0 of 101 samples poly, 169/147/82 and
   142/128/74): `dl6_q_n` `v 16364 13470 14700`, `ar4` `v 16320 13325 14445`, `ar3` `v 16279 13365 14272`, `ar1`
@@ -376,7 +377,7 @@ the change: `r6/after_n.png`, `r6/after_s.png` (2x, chip 2's metal shot). The lo
 | Name | Layer | Crosses at | Direction | What |
 |---|---|---|---|---|
 | `ar0` | metal | x 15800, y 13480 | from outside (left) | output of a register cell, for row pair 0 |
-| `ar1` | metal | x 15800, y 13433 | from outside | same, pair 1 |
+| `ar1` | metal | x 15800, y 13440 (drawn on y 13433 until run 3) | from outside | same, pair 1 |
 | `ar2` | metal | x 15800, y 13391 | from outside | same, pair 2 |
 | `ar3` | metal | x 15800, y 13350 | from outside | same, pair 3 |
 | `ar0`..`ar4`, `ar0_n`..`ar4_n` | poly | x 15800, the ten decode rows | upper rows pass through to the array, lower rows driven here | joined to `trace/decode.txt` by overlap |
@@ -486,6 +487,45 @@ reading of it changes a net; L2's left edge (5b) at x 15864-15866, 16-19 px from
 diffusion corner; R0's row in the open like AR.
 
 Round 2: no findings.
+
+Round 3 (full review of run 3's batch: R6 pieces `thin`, `pads`, `rails`, `feeds`, `cuts`; 2026-12-26, a fresh
+Claude Fable 5.2 agent on commit a5fa311d; 18 images in `cache/scratch/areg/review-3/`). Told to suspect: the four
+redrawn diagonals and whether the wider outlines touch anything; the VCC rail's lower diagonal beside the pad
+(16232,13522) and the stretch north of that pad; `ar_load` between its two poly columns (is the metal itself seen,
+any tap or arm); the pad side (16297,13022) south; the wide VCC rail's 15-16 px bars; the feed rows under the VSS
+diagonal; `areg_rail_r`'s line at x 16419.
+
+What it checked: the three thin metals over their full length in both chips (`tl5_tracks.py v`, `eof_marm.py`, a
+body-width scan of its own; views at 1.5x and, at `ar_load`'s two crossings of `ar4`'s row, 4.5x): no widening, ring
+or hole, and the dark spots on them are in one chip only. All four pad sides at 1 px: the clean shot protected up to
+each hole, no bare ground in either metal shot; north of (16232,13522) open poly at y 13463-13508; the four stubs
+bright up to their rings, bare ground between each short stub's pad and the long stubs beside it. All four diagonals
+on the edge lines in both chips (3.6-4.2x and row profiles); field between the VCC rail's lower diagonal and `ar2`'s
+pad column; the wide rail's bars run on past both of its edges in all five rows; the x 16419 line is one 6 px line
+with bright metal on both sides; no metal or contact of any file within 12 px of the three redrawn shapes except
+supply pieces. The four feed rows at constant y west of, under and between the rails (4x, clean-shot text columns),
+and under the register row's rail x 15925-15975; the four legs continuous. `busl_mdrawn.py` on rows every 13 px and
+columns every 17 px: nothing undrawn. Both `sameconn.py 49fbe5d4` calls: `connections identical`.
+
+Finding, geometry only, not from this run's changes:
+
+1. **`ar1`'s stub was drawn 6-7 px north of its metal**: `M 15800,13433 x15848 w=18` (y 13424-13442) with its contact
+   at (15840,13433), where the body is y 13430-13448 in both chips and the hole's centre about y 13439. Confirmed
+   (`tools/t.sh areg px.py col 15812 13416 13456 2 metal,metal1`: edge lines at y 13430 and y 13452, bright y
+   13436-13446; `... col 15840 13416 13460 2 metal,metal1,acid1b`: ring y 13422-13430 and y 13448-13458, bright
+   centre y 13436-13444). Fixed: stub, label and contact on y 13440, the pad's poly 15826-15856 x 13424-13454, the
+   port's line in `ports.d/areg.txt`; view `r6/ar1_after.png` (5x, both metal shots). The metal reached the pad
+   before and after.
+
+After the fix: `tools/t.sh areg sameconn.py a5fa311d` ends `connections identical` (34 nets, 118 transistors, 0
+errors, 0 warnings), and `.venv/bin/python tools/sameconn.py a5fa311d` ends `connections identical` (2580 nets, 5421
+transistors, 0 errors before and after).
+
+Not checked, by its own account: `rdp3_r6.py pad`, `eof_edgepair.py` and `trunks_cross.py` were not re-run (its own
+profiles instead); the inverter cell's interior (a 1.4x overlay only); `unsure.py` and `opendiff.py` (the file has no
+`?` item); `ar0`'s leg under the VSS rail's second diagonal (views only).
+
+Round 3 (at a5fa311d): no findings that change a connection.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 

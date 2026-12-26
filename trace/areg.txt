@@ -71,11 +71,13 @@ N M 15806,13480 ar0
 C 15887,13480
 P 15872,13467:15902,13494
 P 15887,13481 x15975 y13742 w=18
-# pair 1: metal y 13433 -> poly right to x 16189, down, jog right at y 13565, down to cell 1's tab
-M 15800,13433 x15848 w=18
-N M 15806,13433 ar1
-C 15840,13433
-P 15826,13420:15856,13447
+# pair 1: metal y 13440 -> poly right to x 16189, down, jog right at y 13565, down to cell 1's tab
+# (run 3, review round 3: the stub's edge lines are at y 13430 and y 13452 and the pad's hole at y 13440;
+# it was drawn 7 px north, on y 13433)
+M 15800,13440 x15848 w=18
+N M 15806,13440 ar1
+C 15840,13440
+P 15826,13424:15856,13454
 P 15840,13434 x16189 y13574 w=17
 P 16180,13556:16219,13575
 P 16210,13560 y13946 w=18
