@@ -553,11 +553,15 @@ kind and against a certain gap.
   T11's band is that of T9 and T8.
 - A certain two-net gap (node X2's strip against gate C's row, `col 9800 16778 16800`): flat, 58-67, dark red
   (0.41-0.49), no stripe.
-- Chip 2's metal shot (`bc4_hue.py row 16534 9746 9790 metal`): the band is flat, 49-51 on x 9767-9775, where the same
-  columns north and south of the centre rows have the foot's own edge lines running on west at 15-18 (y 16524-16526)
-  and 25-31 (y 16540-16542): the line across the foot stands at half depth, as T8's does (run 7). Chip 2's stripped
-  shot: a line x 9768-9770 (38-41), a stripe x 9772-9776 (58-68), then the foot (`tools/px.py row 16534 9734 9796 2
-  metal,metal1,acid`).
+- **Chip 2's metal shot does not support the entry** (corrected after review round 9; the first write-up read its band as
+  "at half depth, as T8's"). `bc4_hue.py row 16534 9746 9790 metal`: the band is flat, 49-51 on x 9767-9775, 9 px, with
+  no cell in it. The firm entries have a line, a bump and a second saddle there (`col 9770 16600 16622 metal`, T9: 51-54,
+  98-101, 69; `col 9782 16750 16772 metal`, T8: 53-55, 95-98, 80), and the certain two-net gap is flat like T11's
+  (`col 9800 16778 16800 metal`: 43-49 on y 16788-16792). That the same columns north and south of the centre rows are
+  darker (the foot's own edge lines running on west, 15-18 at y 16524-16526 and 25-31 at y 16540-16542) says little
+  across 16 px. Chip 2's stripped shot has a line x 9768-9770 (38-41) and a stripe x 9772-9776 (58-68) before the foot
+  (`tools/px.py row 16534 9734 9796 2 metal,metal1,acid`), chip 1's fringed one a stripe too (99, the reviewer). So at
+  T11 the entry rests on chip 1's metal shot, the two stripped shots and the covered copies T1 and T5.
 - **What the stripe is, from the covered copies**: at T1 and T5 the thin metal lies over this very band, and the clean
   shot has tan there (next paragraph). It is the strip of diffusion between the ring's two lines.
 
@@ -592,6 +596,16 @@ h 9534 9578 16401 16407 0 0 0 0 --layers acid1b` (the mean of the centre rows; T
    shot, no green hole.
 5. The foot is drawn 26 px tall at each place where its two edge lines are 19-21 px apart: left as it was (no
    transistor's size depends on it).
+6. **From review round 9, what the evidence does not carry.** (a) T11's diffusion entry is not shown by T11's own
+   photos alone: no flank, the clean shot inverted, chip 2's metal shot flat like a two-net gap (above); it stands on
+   the stripe in three shots landing on T1's and T5's tan strip (within 1-2 px once the mirror is taken as x = 19329 -
+   x: T1 and T5 sit 3 px west of the nominal x = 19332 - x), and on the three places being one build. (b) The stripe's
+   hue decides nothing in the open: T9's firm stripe is as neutral in chip 1's metal shot as the certain field sliver of
+   row 16622; what separates them there is the spacing of the two lines (6 px against 11) and the bump's height. (c)
+   Chip 1's fringed stripped shot is not red right across T11's poly band (`tools/px.py col 9756 16514 16530 1 acid1`:
+   85/70, 81/79, 72/77 at y 16521-16523); the firm T10 reads the same and the firm T8 is red throughout, so that test
+   does not decide here (run 7's test 1). (d) The thin metal's body over T1's box is dim brown in chip 2 (121/80/41) and
+   dark in chip 1 over T5's: the `?M` there stay.
 
 ## Ports
 
@@ -902,6 +916,34 @@ weak (the channels are about 1 px apart, and the stripped shot has steps of abou
 T10's diffusion entry has only the south flank, which does not by itself exclude a notch.
 
 Round 8 (at e71790fb): no findings.
+
+### Round 9 (full review), 2026-12-26: run 8, the three small inverters' ties (T11, T1, T5)
+
+One fresh agent (general-purpose, Claude Fable 5.2), at 2e5ac0e8, images in `cache/scratch/bc4/review-9/` (11). A batch of
+three pieces of one build. Told to suspect: T11's diffusion entry (a band of 10-12 px with a stripe in it, no flank);
+the poly's entry at all three (12 px of dark; at T1 and T5 outside the thin metal's margin); the two saddles under the
+thin metal at T1 and T5 (an edge, or pink between?); the boxes redrawn 15 px narrower and the tabs made one poly (on
+the ring? another poly at a box? every overlap of tab and foot inside the `B`?); a contact of the thin metal on T1's or
+T5's box; whether `u4` is `u1` mirrored feature for feature.
+
+What it checked, at 1 px profiles and views of 4x and more in the four shots and chip 1's fringed one: the extraction
+(`unsure.py --equations`: `eof_w16518`, `eof_w16562` FIRM, `eof_w17000` DEPENDS; `sameconn.py 1f39d427` identical; each `B`
+covers the whole overlap of tab and foot, no new transistor); the three places as one build (`bc4_cmp.py`; T1 and T5
+3 px west of the nominal mirror); T1's and T5's diffusion entry in the clean shot (foot 200/172/120, saddle 141, stripe
+187/151/117, saddle 120, cream 189/174/122; T5 141, 189, 116, 185; no pink, field under the same metal 185/125/125;
+edges on the box's own columns 47-91; the firm T4 by row 16730: 188, 118, 200/168/118, 140); T11's stripe x 9770-9775
+(chip 1's metal 71, chip 2's stripped 68, chip 1's fringed 99) on T1's tan strip; the poly bands of 10-11 px, in chip
+1's metal shot line, bump, line as T8's and T10's; the plate (no other exit); field west and south of T11, east and
+south of T1 and T5; no hole in any stripped shot over foot or stripe at T1 and T5, no pad; the overlays.
+
+Findings: none. Three remarks on what the write-up leaned on that does not carry (chip 2's metal shot at T11's
+diffusion entry; chip 1's fringed shot on T11's poly band; the stripe's hue in the open): each checked by its command
+and true, and the write-up is corrected ("Run 8", the bullet on chip 2's metal shot, and Ambiguity 6). No shape changed.
+Not checked, because the photos do not show it: poly inside any box's band; T11's diffusion entry from T11's photos
+alone; T1's and T5's poly entry outside the two metal shots; the thin metal's continuity over the boxes (`?M`, not
+this round).
+
+Round 9 (at 2e5ac0e8): no findings.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
