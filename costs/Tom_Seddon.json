@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-24T22:30:41+00:00",
+ "generated": "2026-12-26T02:59:00+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 37154,
+ "responses": 37494,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-24T22:29:55.625000+00:00",
- "total_cost": 5244.2,
- "review_cost": 1964.06,
+ "last": "2026-12-26T02:58:19.644000+00:00",
+ "total_cost": 5287.51,
+ "review_cost": 1975.0,
  "tokens": {
-  "input": 75312,
-  "output": 47057494,
-  "cache_write_5m": 65231631,
-  "cache_write_1h": 81908582,
-  "cache_read": 7522033622
+  "input": 76044,
+  "output": 47447353,
+  "cache_write_5m": 65541797,
+  "cache_write_1h": 83073258,
+  "cache_read": 7594959560
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,16 +24,16 @@
    "responses": 1805
   },
   "claude-fable-5-2": {
-   "cost": 5052.96,
-   "responses": 35114
+   "cost": 5082.14,
+   "responses": 35336
   },
   "<synthetic>": {
    "cost": 0.0,
    "responses": 5
   },
   "claude-opus-5-6": {
-   "cost": 30.05,
-   "responses": 230
+   "cost": 44.18,
+   "responses": 348
   }
  },
  "by_package": {
@@ -46,14 +46,14 @@
    }
   },
   "(coordination)": {
-   "cost": 932.52,
+   "cost": 957.31,
    "review_cost": 22.89,
-   "responses": 7495,
+   "responses": 7684,
    "models": {
     "claude-opus-5-5": 1805,
-    "claude-fable-5-2": 5456,
+    "claude-fable-5-2": 5527,
     "<synthetic>": 4,
-    "claude-opus-5-6": 230
+    "claude-opus-5-6": 348
    }
   },
   "tla": {
@@ -249,6 +249,14 @@
     "claude-fable-5-2": 239
    }
   },
+  "rdp3": {
+   "cost": 32.22,
+   "review_cost": 21.26,
+   "responses": 268,
+   "models": {
+    "claude-fable-5-2": 268
+   }
+  },
   "sel": {
    "cost": 31.47,
    "review_cost": 17.26,
@@ -369,14 +377,6 @@
     "claude-fable-5-2": 125
    }
   },
-  "rdp3": {
-   "cost": 13.71,
-   "review_cost": 10.32,
-   "responses": 117,
-   "models": {
-    "claude-fable-5-2": 117
-   }
-  },
   "mal": {
    "cost": 11.02,
    "review_cost": 5.42,
@@ -455,6 +455,8 @@
   "2026-12-21": 31.0,
   "2026-12-22": 571.5,
   "2026-12-23": 473.66,
-  "2026-12-24": 1.89
+  "2026-12-24": 9.14,
+  "2026-12-25": 6.88,
+  "2026-12-26": 29.18
  }
 }
