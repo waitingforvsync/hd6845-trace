@@ -7558,9 +7558,10 @@ M 9640,16160:9686,17100                # M rail, likewise (x 9640-9683 by tl5_tr
 D 9458,16515:9503,16741                # the column: land 5', X1', X2', land 6'
 C 9473,16524
 C 9480,16714
-D 9433,16533:9460,16663                # review round 129: the active area runs west to x 9433 from land 5' to the upper node
+D 9433,16533:9460,16655                # review round 129: the active area runs west to x 9433 from land 5' to the upper node
                                        # (gates A' and B' are about 70 wide); gate C's west end x 9452 has field beyond it
-D 9433,16795:9460,16937                # likewise from the lower node's arm to land 7' (gates D' and E')
+D 9433,16795:9460,16894                # likewise from the lower node's arm to 20 px south of gate E' (gates D' and E'); bc2 run 15 (R16):
+                                       # it ended at y 16937, over 40 px of plain field (edge line y 16895-16901, no line at x 9433 below it)
 P 9350,16378:9372,16572                # gate A's poly: the "[", its upright under the thin metal x 9357 (no contact)
 P 9350,16378:9392,16398                # north arm east (port: a framed box at x 9400-9445 follows)
 P 9350,16551:9524,16569                # south arm: gate A'
@@ -7870,8 +7871,9 @@ M 9806,16470:9862,17000                # E rail, from run 106's end to bc4's sta
 D 9829,16645:9874,16871                # the column: land 5', X1', X2', land 6'
 C 9856,16657                           # ring in both metal shots (r114_b3.png)
 C 9840,16845                           # ring at (9833-9845, 16835-16855) (r114_g2.png)
-D 9872,16663:9899,16793                # the active area's east part, from land 5' to the upper node (under the thin metal x 9899)
-D 9872,16925:9899,17067                # likewise from the lower node's arm to land 7'
+D 9872,16663:9899,16785                # the active area's east part, from land 5' to the upper node (under the thin metal x 9899)
+D 9872,16925:9899,17024                # likewise from the lower node's arm to 20 px south of gate E'; bc2 run 15 (R16): it ended at y 17067,
+                                       # over field (edge line y 17025-17031; bc4's diffusion below begins at its own line, y 17046-17052)
 P 9957,16508:9979,16702                # gate A's poly: the "[", its upright (salmon x 9955-9980: r114_g1.png, r114_ub.png)
 P 9940,16508:9979,16528                # north arm west (port: the framed box (9875-9930, 16500-16535) of the unit under the rail)
 P 9808,16681:9979,16699                # south arm: gate A'
@@ -8006,7 +8008,9 @@ M 9463,17250:9510,17535                # W rail on south from bc4's piece to its
                                        # chips; the lines across it are edges beneath, 8 px at most by tl5_tracks.py v 9488 but at the rings)
 D 9458,17332:9512,17357                # land above (pits in the clean shot)
 C 9480,17348                           # ring in both chips
-D 9440,17355:9512,17520                # the column in the gap and the diffusion under the rail: one region, cut by the two rows
+D 9458,17355:9512,17520                # the diffusion under the rail, cut by the two rows
+D 9440,17355:9460,17506                # the column's part in the gap west of the rail, one region with it (bc2 run 15, R16: drawn to y 17520
+                                       # with it; in the gap the edge line is y 17508-17514 and field follows: px.py col 9449 17340 17532 4)
 D 9458,17518:9512,17533                # land below
 C 9479,17505                           # ring in both chips, a pit in the clean shot
 P 9460,17376:9520,17394                # the upper row (run 112's, eof_w17290) on east under the rail to its rounded end
