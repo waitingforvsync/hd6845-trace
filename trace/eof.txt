@@ -1271,7 +1271,7 @@ N M 10570,14700 vss
 P 10370,14643:10541,14665            # gate row 1, from pad A
 P 10335,14636:10373,14672            # pad A
 C 10352,14654
-M 10355,14654 y15000 x10392 w=14     # its metal south, a foot east onto bc2's output pad (10395,15000)
+M 10355,14654 y15003 x10392 w=14     # its metal south, a foot east onto bc2's output pad (10395,15000); the foot's body is y 14995-15010 (bc2 run 17)
 N P 10450,14654 bc2_w15000
 P 10455,14728:10541,14750            # gate row 3, from pad B
 P 10420,14720:10458,14756            # pad B
