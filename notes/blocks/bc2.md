@@ -24,17 +24,20 @@ their edge lines in the gap beside a rail, three load plates 4-7 px narrow and a
 
 **Run 17 (2026-12-26) is another re-read, R11** (trap 16: a metal that runs up to a pad's ring is not thereby on the
 pad), of the 17 contacts of `trace/eof.txt` in x 9000-11000, y 14050-18550 that `tools/padjoin.py --file eof` lists:
-**all 17 are as drawn, nothing changed** ("Run 17"; `tools/bc2_r11.py` reads a pad's four sides in both metal shots and
-the clean shot).
+all 17 are as drawn; and of the ten contacts `tools/padjoin.py --file bc2` lists (the latch units' pads and four rail
+contacts): all ten as drawn. **R11 is done for this file and for `trace/eof.txt` in this region; no connection
+changed** ("Run 17"; `tools/bc2_r11.py` reads a pad's four sides in both metal shots and the clean shot). One geometry
+correction from review round 24: the M rail (VCC, y 14750-16300) was drawn about 6 px east of its metal and is now
+x 9636-9690.
 
 ## Not done
 
 - **R16 for `trace/eof.txt` is done**, here (runs 14-16) and in the other packages' regions (their runs of 2026-12-26).
-- **R11**: done for `trace/eof.txt`'s 17 contacts in x 9000-11000, y 14050-18550 (run 17). Left of R11 here: the ten
-  contacts `tools/padjoin.py --file bc2` lists (the latch units' pads at x 10395 and 10441, y 14912-15650, where
-  `eof`'s thin metals arrive, and four places where two pieces of one rail overlap). `trace/eof.txt`'s other 28
-  contacts lie in other packages' regions (`bc1` 7, `tr1` 5, `lc1`-`lc3` 3, `cdp2` 2, `bc3` 1, ten elsewhere) and are
-  taken under those prefixes; method: "Run 17".
+- **R11 is done here** (run 17): `trace/eof.txt`'s 17 contacts in x 9000-11000, y 14050-18550 and this file's ten.
+  `trace/eof.txt`'s other 28 contacts lie in other packages' regions (`bc1` 7, `tr1` 5, `lc1`-`lc3` 3, `cdp2` 2,
+  `bc3` 1, ten elsewhere) and are taken under those prefixes; method: "Run 17".
+- The M rail's piece y 17540-18520 (drawn x 9642-9694) and the VCC lands under the rail (drawn x 9642-9696) were not
+  measured when the rail above them was moved 6 px west (run 17): geometry only, for R102.
 - The uncertain items: the load ties and the thin metal over them in the pair under the W rail (`?B`, `?M`; runs 7 to
   11), and the join of the capacitor `cap16b` to its node (Ambiguity 10).
 - Re-reads that name the part: R31 (latch units a and b, traced on claude-opus), R35, R41, R46, R53.
@@ -1269,7 +1272,7 @@ were resized in `trace/eof.txt` before the review (commit c1c65e60, a named fix,
 `tools/bc2_r16eof.py` (its tiles now overlap by 440 px: with 80 px it dropped a channel wider than that on a tile's
 edge) lists what is left elsewhere.
 
-## Run 17 (2026-12-26): R11 for what `trace/eof.txt` draws in the strip and in `bc4`'s (17 contacts; all as drawn)
+## Run 17 (2026-12-26): R11 for `trace/eof.txt`'s 17 contacts in the strip and in `bc4`'s, and for this file's ten (all as drawn; the M rail redrawn 6 px west)
 
 Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby on the pad). `tools/padjoin.py --file eof`
 lists 45 contacts that one metal item covers and another only grazes; 17 lie in x 9000-11000, y 14050-18550 and were
@@ -1408,6 +1411,71 @@ the metal x 10476-10492 the same (6-7 px of ground, green 9 px).
   bright y 17224-17236 and protected in the clean shot throughout (`px.py col 9848 17212 17244 3`). At y 17236 the
   clean shot is open at x 9814-9824: `bc4`'s piece overdraws x 9810-9830 south of the step by 40 px (in `notes/blocks/
   bc4.md` already, "geometry only"; not changed here: it is `bc4`'s file and joins nothing else).
+
+### Batch 2: the ten contacts `tools/padjoin.py --file bc2` lists (all as drawn)
+
+The same method ("Run 17" above): `tools/bc2_r11.py X,Y --clean`, views at 4x in both metal shots (3x in three shots
+for the rails), `px.py` and `textmap.py` where an arm did not read at once. Six are the pads of latch units a and b
+where a thin metal of `trace/eof.txt` arrives or this file's metal goes on; four are places where two pieces of one
+rail meet at a contact. **All ten are as drawn; nothing changed.**
+
+#### Piece F: latch unit a's five pads and unit b's lower pad
+
+- **(10395,14912)**, the data pad (`rc_l3`): `eof`'s thin metal `M 10397,14569 y14906` arrives from the north on
+  x 10390-10404, 21-22 px to its body, clean shot protected to the hole (chip 2 has a blot on the hole: no bright spot;
+  chip 1 has it at (10390,14912)). South: ground. West: `eof`'s metal x 10348-10362 passes 31-36 px off, ground 7 px in
+  both chips (141/129/74; chip 1 135/124/77), clean shot green 4 px. East: the pad's row under the thin metal x 10434-
+  10448, 37-42 px off over open poly (145/97/50; chip 1 151/89/44).
+- **(10441,14955)**, the upper enable pad (`bc2_w14955`): metal on both sides, as drawn (`eof`'s `M 10441,14738 y14946`
+  from the north, this file's `M 10441,14940 y15188` on south). North, the line crosses the data row first: down
+  x 10441 both chips are bright at y 14906-14918 (on the row), dark at y 14922-14926 (the row's south edge), bright
+  again at y 14928-14936 (chip 1 189-220 / 117-204; chip 2 dimmer, 160-174 / 125-131), then 12 px of ring; the clean
+  shot is pink or salmon on every sample (`px.py col 10441 14896 14956 2 metal,metal1,acid1b`). That is why chip 2's
+  arm counts 32 px without metal where chip 1 has 19. South: ring 17 px in chip 2, then the body; chip 1 has an orange
+  stretch of 5 px in the body beyond the ring (151/83/20) where chip 2 is metal: clean shot protected. West: ground.
+  East: the pad's row.
+- **(10395,15000)**, the output pad (`bc2_w15000`): `eof`'s `M 10355,14654 y15000 x10392` comes down x 10348-10362 and
+  its foot arrives from the west on y 14993-15007: 21 and 16 px to the body, clean shot protected. North and south:
+  ground for 35-39 px. East: the pad's row under the enable metal x 10430-10452, 34-42 px off over open poly
+  (145/97/46; chip 1 147/83/45).
+- **(10395,15087)**, the clear pad (`rst_a`): `eof`'s `M ... x10396 y15083` arrives from the south (body x 10390-10404
+  between edge lines, `px.py row 15140 10372 10416 2`): ring 18 and 17 px, clean shot protected. North and west:
+  ground. East: the pad's row under the enable metal, 37-41 px off (open poly 147/100/48, then 5 px of ground).
+- **(10441,15172)**, the lower enable pad: metal on both sides, ring 18-19 px north and 22 and 18 px south, the bodies
+  M40 and M36 beyond: the enable metal runs through the pad and on south to its corner at y 15392, as drawn. West:
+  `eof`'s metal x 10390-10404 passes 31 px off, ground 6 px in both chips (145/136/79; chip 1 138/126/73), green 7 px.
+- **(10441,15650)**, unit b's lower pad on the metal x 10431-10451 (`eof_w16040`): metal on both sides. South, `eof`'s
+  `M 10441,15660 y15788`: ring 16 and 19 px, then the body. North, this file's `M 10441,15418 y15665`: from the pad
+  (10441,15432) the body is unbroken for 90 px, then crosses four poly rows of the unit (bars of 7-13 px, body between
+  them); the last bar is y 15616-15623, then 6 px of body at y 15624-15630 (chip 2 160-200, chip 1 176-190 in red;
+  `textmap.py 10424 15606 10460 15652 1 --acid`), then the ring. **The clean shot does not show this**: it has a dark
+  ring-shaped blot at (10430-10455, 15610-15635) with neutral and green inside, 20 px without protected colour on the
+  metal's centre line. Chip 2's stripped shot has the metal's ghost (red over green by 18-30) on x 10428-10444 through
+  those rows with greener ground on both sides, and both metal shots have the body: a blot on chip 1's clean shot
+  (trap 15 (ii)), not a break. West: a metal passes 30-34 px off, ground 6-7 px, green 9 px.
+  (The pad (10441,15432) at the metal's north end is not on the tool's list; read with it: the west-going leg
+  y 15386-15398 of unit a's enable metal lies 33-34 px north of its centre, ground 4 px in chip 2, clean shot green
+  7 px: two metals, as this file's comment says.)
+
+#### Piece G: four rail contacts where two pieces of one rail meet
+
+- **(10558,15258)**, VSS rail x 10540-10596, pieces y 14790-15270 and y 15270-15746. One metal: its west edge line is
+  unbroken at x 10538-10546 on every row from y 15252 to 15294 in both metal shots (no ground level on it), chip 1 is
+  metal-bright (208-230) on x 10566-10580 down to y 15272, and both are bright again from y 15288
+  (`textmap.py 10532 15252 10604 15296 2 --acid`). The dark band y 15276-15284 between runs on past both edges of the
+  rail (west of x 10538 and east of x 10590 the ground is dark on the same rows): it is beneath the rail, the south
+  edge of the contact's box and the outline of copy b's top row. The clean shot is greenish on y 15271-15275 across
+  x 10548-10588 (122/135/82): field under a wide rail, between the box and the row (trap 18's colour; the same rail
+  colour as on plain field 15 px above the E rail's contact, below).
+- **(10558,15731)**, the same rail, this file's piece to y 15746 and `eof`'s `M 10573,15740 y15850`: one metal
+  (`px.py row 15745 10532 10604 4`: bright on x 10572-10584 in both chips, 189-210 and 193-237; the clean shot tan
+  across x 10548-10584; view at 3x in three shots: the body runs on below the box in both chips).
+- **(9842,15311)**, E rail x 9808-9864 (vss), pieces y 14560-15300 and y 15300-15830: one metal. Rows y 15285, 15300
+  and 15330 (`px.py row Y 9792 9880 4`): bright on x 9816-9856 above the contact; on the contact's rows the rail's
+  west flank x 9812-9820 stays bright in both chips (207/183/86; 219/185/111) beside the ring; bright x 9816-9836 below.
+  (At y 15285 the clean shot is green under the rail's body, 96-137 / 128-165 / 72-86: field under a wide rail.)
+- **(9843,15838)**, the same rail, pieces y 15300-15830 and y 15830-15950: one metal (`px.py row 15830 9800 9872 4`:
+  bright at x 9812-9820 and x 9836-9848 in both chips on the boundary's row; view at 3x).
 
 ## Review
 
