@@ -3,7 +3,7 @@
 bc2_e15517    M  9142,16370    in   from bc2 (its port at the same place): thin metal x 9142 south to the pad (9141,17171)
 bc2_e15690    M  10138,16300   in   from bc2 (its port at the same place): thin metal south, east at y 16564, south on x 10182 to the pad (10181,17170)
 # run 2, piece dec1
-bc2_e15343    M  9551,16370    in   from bc2 (its port at the same place): thin metal x 9553 south (six ?M over boxes) to the pad (9554,17518)
+bc2_e15343    M  9551,16370    in   from bc2 (its port at the same place): thin metal x 9553 south (over six boxes and edges: firm since run 12) to the pad (9554,17518)
 bc2_e15343    P  9532,17467    out  the pad's poly column x 9524-9540, north end: a framed patch (9526-9540, 17466-17482), not read (its south arm ends at y 17546)
 # run 3, piece n17127 (bc2_e15517's row has no port any more: it is the lower gate of bc4_w17127)
 bc4_w17127    M  9184,17200    out  NOR(bc4_m17040, bc2_e15517): thin metal south from the pad (9183,17127)

@@ -32,20 +32,26 @@ N M 10182,16800 bc2_e15690
 # No contact on the way: the metal is never wider than 20 px between y 16370 and y 17490 and the clean shot has no
 # hole under it. tools/tl3_thin.py 9543 9562 16360 17575 --thr 176 --min 8: dark in both metal shots for 14 px or
 # more at y 16383-16418, 16449-16489, 16600-16614, 16623-16638, 16711-16747, 16837-16858, 16865-16879 and
-# 16989-17026 (over framed boxes and node edges of the gates there): those stretches are ?M (trap 27).
+# 16989-17026 (over framed boxes and node edges of the gates there): those stretches were ?M (trap 27).
+# Run 12 (2026-12-26; R12, R41, AMB-065): the six stretches re-read at their own places and drawn M (notes, "Run 12").
+# The metal's two edge lines (x 9542-9543 and x 9564-9565 on plain stretches) run on across each: with a window of
+# 1 px (tools/bc4_r12_m.py --own --xw 9543 --xe 9564 --win 1) chip 2's metal shot has, on every row but runs of at
+# most 6, a line that neither the clean shot at the same place nor the uncovered copy of the build (the fourth latch,
+# the mirror image in the open) has; chip 1's but runs of at most 11. No pad (no ring, no widening) and no hole in
+# the clean shot under any of them. Not excluded by these photos: a break shorter than those runs.
 M 9553,16360 y16385 w=12
-?M 9553,16381 y16420 w=12
+M 9553,16381 y16420 w=12              # A (was ?M; run 12): over the west part of eof_w16562's load tie (T1)
 M 9553,16418 y16451 w=12
-?M 9553,16447 y16491 w=12
+M 9553,16447 y16491 w=12              # B (was ?M): over the second latch's inverter's output box and its finger (T2)
 M 9554,16489 y16602 w=12
-?M 9553,16598 y16640 w=12
+M 9553,16598 y16640 w=12              # C (was ?M): over the tie box of the latch's upper load (T3)
 M 9552,16638 y16713 w=11
-?M 9553,16709 y16749 w=11
+M 9553,16709 y16749 w=11              # D (was ?M): over the tie box of the latch's lower load (T4)
 M 9555,16747 y16806 w=10
 M 9551,16802 y16839 w=8                # (review round 2: the visible metal is x 9546-9552 at y 16804-16834)
-?M 9554,16835 y16881 w=11
+M 9554,16835 y16881 w=11              # E (was ?M): over the lower node's strip and the west end of the gate row y 16850-16869
 M 9553,16879 y16991 w=12
-?M 9553,16987 y17028 w=12
+M 9553,16987 y17028 w=12              # F (was ?M): over the west part of eof_w17000's load tie (T5)
 M 9554,17026 y17518 w=12
 P 9530,17500:9575,17532                # pad
 P 9524,17467:9540,17546                # the pad's poly column along its west side (review round 2): north to a framed patch
