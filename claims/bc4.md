@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-26 16:37 +0000 |
-| Updated | 2026-12-26 22:29 +0000 |
+| Updated | 2026-12-26 23:17 +0000 |
 | Region | 9000-11000 x 16300-18550 |
-| What | R12: the ? items in bc4's region re-read at their own places (run 11: the latches' node boxes T15 ?B 9892,16901:9930,16923 with its ?P, and T14 ?B 9254,16908:9299,16953 with two ?P, on which eof_w17000 depends; then the six ?M of AMB-065, notes' Not done) |
+| What | R12: the six ?M of bc2_e15343's thin metal x 9547-9560, y 16381-17028, re-read at their own places (run 12; AMB-065, R41, trap 27's last paragraph) |
 | Branch | bc4 |
 | Status | tracing (part merged 264e32f at 2026-12-26 23:16 +0000) |
