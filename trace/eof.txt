@@ -1119,7 +1119,7 @@ M 8838,15000 y15127 w=16             # the input's metal, x 8830-8848, south ove
 P 8816,15110:8850,15144              # pad (8833,15127); its poly row y 15120-15138 goes west into the output box
 C 8833,15127                         #   (8765-8795, 15118-15140) of the unit below (piece vw)
 N M 8838,15060 eof_w15127
-D 8760,15018:8800,15058              # node east: the pad round the box (west of x ~8760 the node ends at y 15040; a diagonal shoulder)
+D 8760,15018:8800,15052              # node east: the pad round the box (west of x ~8760 the node ends at y 15040; a diagonal shoulder)
 B 8768,15030:8802,15052              # the output's buried contact
 P 8772,15034:8792,15050              # the output poly's end in the box
 D 8650,15021:8700,15043              # node west: the strip from the rail (y 15021-15043),
@@ -1158,8 +1158,8 @@ P 8694,15163:8870,15187              # row A  } one poly, a hairpin joined at th
 P 8694,15204:8897,15228              # row B  } both arms end free at x 8694
 P 8866,15152:8897,15228              # the bend, with the pad
 C 8880,15172
-D 8628,15120:8662,15146              # node west: the strip, under the thin metal x 8637-8650
-D 8655,15127:8712,15153              # the strip east of the thin metal lies 7 px lower (edge lines y 15124 and y 15156 in four shots: bc1 run 3, R16)
+D 8628,15120:8666,15146              # node west: the strip, under the thin metal x 8637-8650
+D 8662,15127:8712,15153              # east of x ~8664 the strip lies 7 px lower (edge lines y 15124 and y 15156 in four shots; the step is in the open at x 8660-8668, east of the thin metal: bc1 run 3, R16, review round 4)
 D 8560,15120:8632,15146              # under the plate to the VCC box
 D 8508,15116:8562,15166              # VCC box (bc1 draws the land 8505-8562, 15118-15182)
 C 8534,15146 s=24x40
@@ -1169,7 +1169,7 @@ C 8592,15168
 D 8628,15140:8662,15256              # the column under the thin metal: tail, under the tie box, the arm's channel, a pocket
 ?P 8612,15160:8648,15184             # the pad's poly on east into the tie box
 ?B 8626,15160:8650,15187             # the tie: plate to node (box 8627-8650, 15160-15187)
-D 8655,15235:8690,15257              # the pocket runs east through the open gap into the VSS box
+D 8655,15240:8690,15257              # the pocket runs east through the open gap into the VSS box
 P 8597,15205:8672,15228              # the arm: W's plate poly across the column (V's third pull-down), end x 8672
 P 8597,15205:8612,15280              # its column south (x 8597-8612)
 P 8568,15274:8622,15300              # widening to the plate's width (its top edge line y 15271-15272, field north of it: bc1 run 3, R16)
@@ -1182,7 +1182,7 @@ P 8736,15251:8950,15270              # row C: rst_a's row from its end pad (8966
 # ---- unit W (y 15285-15470) ----
 D 8697,15303:8742,15462              # under the rail: the node, row 1, a closed diffusion, row 2, W's ground
 C 8722,15440
-D 8738,15309:8780,15424              # the same diffusion on east through the open gap, from the node to the foot: rows 1 and 2
+D 8738,15305:8780,15424              # the same diffusion on east through the open gap, from the node to the foot: rows 1 and 2
                                      #   are one gate each (as in V)
 D 8752,15276:8800,15328              # the pad round the box
 B 8762,15285:8802,15320              # the output's buried contact
@@ -1216,7 +1216,7 @@ D 8508,15262:8562,15332              # VCC box (bc1's land 8505-8562, 15250-1532
 C 8531,15290 s=30x56
 P 8568,15298:8622,15335              # the plate (channel 54 long, 30 wide); one poly with the arm above
 D 8624,15302:8660,15420              # the column under the thin metal: node, the gate of the pad's row, the foot
-D 8655,15318:8674,15358              # the column's part in the open gap
+D 8655,15318:8674,15362              # the column's part in the open gap
 D 8655,15402:8700,15420              # the foot runs east through the open gap into W's ground
 ?P 8616,15272:8652,15294             # the plate's tab east into the tie box
 ?D 8643,15279:8662,15306             # the tail up from the strip
@@ -8665,7 +8665,7 @@ C 7742,15605 s=20x20
 N P 7650,15612 eof_w16009
 # clk_w's upper row on west from run 130's port
 P 7692,15642:7750,15660
-P 7639,15647:7700,15666
+P 7639,15647:7710,15666
 # U's east side: a framed box x 7722-7750, y 15684-15702 under the thin metal, in which bl0's row of lp_q3
 # (y 15682-15702, bl0's port (7790,15692)) ends on U's diffusion: a buried contact (cream centre x 7736-7746,
 # y 15688-15698 in the clean shot, red over green by 45-70 in chip 2's stripped shot; no field between the row's end
