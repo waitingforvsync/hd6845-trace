@@ -2483,6 +2483,61 @@ diffusion, as `eof` had it.
   largest, "P-not-drawn" x 2350-2454, y 2321-2337, is the S edge line of the NOR's output branch and field
   below it (cols 2380, 2420: lines y 2309, 2328, 2346; 154/140/80 between the last two).
 
+### Batch 2: five pieces, 27 channels, all as drawn
+
+The same method. Every channel is poly over diffusion in the chip-2 shots and in chip 1's, with its boundaries on
+edge lines. One unit's strips were redrawn (468bf775, piece F); nothing else changed.
+
+| Piece | Rectangle | What `eof` draws there | Channels |
+|---|---|---|---|
+| C | x 5580-5870, y 7780-8080 (the left-centre logic) | `ral_stb` = NOR(`lc1_w7733`, `clk_w`): two L-shaped gates under the VSS rail x 5667-5713, the load east (piece u7900) | 3 |
+| B1, B2 | x 4830-4960, y 16780-16910; x 5470-5660, y 16060-16200 (the bottom-left logic) | the two island devices: a gate plate across a closed diffusion box under a metal island (pieces cap218, cap998; nets `eof_w16884`'s and `eof_w16168`'s islands) | 1 + 1 |
+| F | x 8340-8640, y 4740-4900 (`cdp1`'s slice 0) | `sl_eq_r5_n` = NOT `sl_eq_r5`: one pull-down under slice 0's VSS rail, the load beside the VCC rail | 2 |
+| J | x 13860-14030, y 15610-15735 (`bd1`) | the load of the lower half of `bd1`'s latch on R4's match (piece r4lat) | 1 |
+| L | x 8250-8880, y 15840-16330 (`bc1`'s region) | the copies of `tl1`'s latch cells `tl1_ua` and `tl1_ub` that `eof` places: l15 whole (x 8571-8793, mirrored) and the eight channels of l18 north of y 16330 (x 8282-8504) | 11 + 8 |
+
+**Shapes redrawn** (piece F only; geometry only; `tools/bc3_lines.py`, metal / metal1 / acid / acid1b):
+
+1. The node strip `D 8392,4824:8532,4848` -> y 4830: its N line is y 4827-4829 at x 8478, 8488, 8496 and 8506 in
+   four shots, so it was drawn 6-7 px beyond the inside of its line. The tab up into the tie box, `D 8513,4788:
+   8529,4830`, is lengthened to y 4836 so that it still overlaps the strip (the tan column down x 8521 has no break
+   from y 4790 to y 4841, as `eof`'s comment has it).
+2. The strip under the load, `D 8526,4820:8650,4858` -> `D 8526,4820:8592,4852` and the land `D 8588,4820:
+   8650,4858`. Under the load block and west of it the S line is y 4854-4856 at x 8538-8595 in the two metal shots and
+   chip 2's stripped shot (y 4857-4858 in the clean shot); east of the block, on the land with the VCC contact, it is
+   y 4863-4865 (x 8620). N line y 4817 throughout. **The load's channel is 32 wide, not 38.** View `r21_F2.png`
+   (the overlay after the change).
+
+`.venv/bin/python tools/sameconn.py ef185f55`, `TRACE=eof .venv/bin/python tools/sameconn.py ef185f55` and
+`tools/t.sh busl sameconn.py ef185f55`: `connections identical`. Full extraction: 2580 nets, 5421 transistors,
+0 errors, 0 warnings, as before.
+
+**Read and left as drawn**:
+
+- C (view `r21_C1.png`, 2.3x): gate 1's row has lines y 7852 / 7879 (drawn 7856-7876), gate 2's y 7939 / 7966 (drawn
+  7944-7961: 17 long between lines 27 apart, where gate 1 is drawn 20; not redrawn, guide section 3).
+  The load: plate lines x 5795 / 5837, the strip under it y 7900 / 7968, the plate's S end y 7981 (drawn 7977).
+- B1, B2 (views `r21_B1.png`, 4.4x, `r21_B2.png`, 3.6x): each device's channel edges are within 3 px of their
+  lines in four shots. B2's lead `P 5568,16120:5610,16139` has its N line at y 16113
+  (4 px short on the north). Whether the islands' gates carry a contact (`eof`'s Ambiguity 144) was not read again:
+  R16 is about the channels.
+- F (views `r21_F1.png`, 2.15x, `r21_F2.png`): the pull-down's gate row and its channel (W 62) on their lines; the
+  load block x 8550-8590 as drawn.
+- J (view `r21_J1.png`, 3.5x): the plate's lines x 13935 / 13993, the strip's y 15660 / 15688 (drawn 15659-15689, to
+  the lines' centres, as review round 9 of `eof` left it), the foot y 15705.
+- L (`tools/tla_r16.py 8250 15840 8880 16330 --file tl1 --all`: the cells are `tl1`'s masters, so the cut is asked of
+  that file; view `r21_L1.png`, 1.6x, the east cell): all 19 channels read poly over diffusion wherever they lie in
+  the open (one, l15's at x 8574-8624, y 16066-16092, is classed "dark" in chip 2's stripped shot, 133/95/40 where
+  its twin 95 px south is 149/105/49: the same hue under a thin metal's shadow, and channel-bright 225/168/119 in
+  the clean shot). What the tool flags is the masters' own geometry, not a misread: the two stacked gates of l15 at
+  x 8696-8768, y 15991-16009 and y 16031-16049 have both ends 5-9 px east of the drawn ones in four shots (W edge +7
+  to +9, E edge +4 to +7: the stack's diffusion begins about 8 px east of where the placed master has it; Re-read
+  item R35(b) names this at the copies further south); the gate at x 8603-8646, y 16283-16305 has its E edge +6 / +7
+  in the two metal shots only; the rest (the W edge of the two gates x 8574-8624, the E end of l18's two at x
+  8307-8379, one corner of x 8689-8766, y 16241-16267) read +7 to +9 in the metal shots and -6 to -8 in the stripped
+  ones, the two lines of one outline. Nothing is redrawn here: a master's shape is `tl1`'s, and R35 holds it.
+- `tools/wl_open.py` in the five rectangles: slivers on edge lines and plain ground; nothing undrawn.
+
 ## Review
 
 **Round 1: full review** (2026-11-19 14:05 +0100; a fresh Fable 5.2 reviewer agent; commit 59157c2; piece `h8`).
