@@ -31,6 +31,12 @@ Eleventh run (2026-12-24): **re-read item R11 for this file**: the twelve distin
 `tools/padjoin.py --file larr` lists (seven in the cells, read in the master row; five in place) are as drawn,
 each read in both metal shots by trap 16's tests; nothing redrawn ("R11: the contacts two metal items touch").
 
+Twelfth run (2026-12-26): **re-read item R16 for what `trace/eof.txt` draws in the east column** (x 3870-4670,
+y 11130-18050; `eof` is a closed prefix, so the region's claim did it): its 140 channels, ten in each row
+(cells `eof_yi`, `eof_yg`, `eof_pd`, `eof_ol`, `eof_ld`, `eof_mx`), are channels as drawn in the chip-2 shots in
+all fourteen rows; one diffusion outline of `eof_ol` corrected by 6 px in `trace/eof.txt`, no connection
+changed ("R16: the channels `trace/eof.txt` draws in the east column"; `tools/larr_r16.py`).
+
 ## Inventory
 
 | Piece | x | y | Rows | Notes |
@@ -1134,6 +1140,107 @@ and no run of ground or open poly inside it; the control is the same pad on a si
 master row. Those among the twelve are read above (its line from the pad's centre to an arm's centroid crosses
 a ring cornerwise, or runs down a rail). The others are in Not done as leads.
 
+### R16: the channels `trace/eof.txt` draws in the east column (twelfth run, 2026-12-26 07:35 +0000)
+
+Re-read item R16 for `eof`, a closed prefix, in this region, under `larr`'s claim (as `bc2` runs 14-16 did in
+theirs). `tools/bc2_r16eof.py` counts 140 channels of `trace/eof.txt` here (x 3882-4656, y 11143-18040): ten in
+each of the fourteen rows, in six cells whose master row is s1 (y 11470-11947). None of the six pieces' notes
+cites `tools/classmap.py` or `tools/railprof.py` (they were read with `tools/px.py`), so this is the re-read of
+every channel in the chip-2 shots, not of a doubtful method.
+
+| # | Cell | Channel (master row) | What it is |
+|---|---|---|---|
+| 1 | `eof_yi` | x 3882-3920, y 11621-11657 | load of `eof_pdg_s#` (plate over the strip from the VCC box) |
+| 2 | `eof_yi` | x 3950-4023, y 11641-11700 | pull-down of `eof_pdg_s#`, gate `larr_y_s#` (the L round N) |
+| 3 | `eof_yg` | x 3957-3981, y 11772-11822 | line Y to `vss`, gate `mac_clr_y`'s column |
+| 4 | `eof_pd` | x 4050-4124, y 11643-11700 | upper node's pull-down (stem, bar, PA), gate `eof_pdg_s#` |
+| 5 | `eof_pd` | x 4050-4124, y 11733-11850 | lower node's pull-down (PA, the C, the stub), gate `eof_pdg_s#` |
+| 6 | `eof_ol` | x 4151-4190, y 11620-11656 | upper load, half under rail G |
+| 7 | `eof_ol` | x 4151-4190, y 11737-11803 | lower load, half under rail G |
+| 8 | `eof_mx` | x 4462-4655, y 11830-11877 | upper gate `eof_ga` (the Z) |
+| 9 | `eof_mx` | x 4462-4655, y 11902-11924 | lower gate `eof_gb` |
+| 10 | `eof_ld` | x 4566-4632, y 11711-11734 | the transistor gated by `eof_w15998`'s row band |
+
+**Result: all 140 are channels as drawn (traced), in every row; no connection changed; one diffusion outline
+corrected in `trace/eof.txt`** (commit 26e565b6, below).
+
+How it was read.
+
+1. `tools/tla_r16.py 3870 Y0 4672 Y1 --file eof --all --layers metal,metal1,acid,acid1b` on each row
+   (Y0 = 11560 + dy, Y1 = 11960 + dy; dy = -477, 0, 477, 954, 1431, 1909, 2386, 3079, 3557, 4034, 4684, 5162,
+   5639, 6116): each channel cut once along and once across its gate, 602 boundaries in all. A boundary whose
+   line is 6 px or more from the drawn place, or missing, in two of the four shots: channel 1's west edge in
+   eight rows (both metal shots; item a below), and four more, each in one to four rows and never in both
+   chip-2 shots: channel 4's south boundary under PA (rows s2, s8: no line found; a shallow line under a
+   poly), the cut along channel 8 on the row y 11853, which runs on the join of the Z's two bands (chip 1's
+   shots, rows s4, s10, s11, s13), and channels 8 and 9 across in one row each (chip 1's shots). Each of the
+   four is crossed by a cut of step 2 on which all fourteen rows read as drawn (`pd_pa`, `mx_row_ug`,
+   `mx_col_w`, `mx_col_neck`). The open part of every gate classes as poly in the chip-2 shots (blue 49-66
+   in the metal shot) and the open flanks as diffusion where they are wide enough to class. The fourteen rows
+   agree with one another within 2 px at nearly every boundary: the `@inst` offsets are right.
+2. `tools/larr_r16.py` (new): 51 further cuts of the master row, each carried to the fourteen rows and read in
+   four shots, for what one cut per channel misses: every plate's and bar's ends, each poly cap past its
+   diffusion, each strip beside a rail along its length, the boxes' sides. `--list` prints the cuts with the
+   drawn edges on them; the default output is the median offset of each edge over the rows, per shot.
+3. Views of the six units in the master row, chip 2's two shots and the clean shot with every trace outlined
+   (`cache/scratch/larr/r12_qA.png`, `r12_qB.png`, `r12_qC1.png`, `r12_qC2.png`), and the profiles named below.
+
+What the tools flagged, each looked at:
+
+a. **Channel 1's west edge** (the load plate beside the VCC rail x 3823-3873): both metal shots have their line
+   at x 3876, 6 px west of the drawn 3882, in every row. It is the rail's own edge line, merged with the
+   plate's: on the plate's rows the dark runs x 3873-3883 and poly's colour begins at x 3886, on the control
+   row y 11675 south of the plate it is x 3873-3877 only; chip 2's stripped shot has the two lines apart, at
+   x 3875 and x 3882 (`tools/px.py row 11639 3866 3890 1 metal,metal1,acid,acid1b`; `row 11675 3866 3890 2`).
+   As drawn.
+b. **The neck of `eof_mx`** (`D 4548,11816:4655,11853` at x 4548-4564; `tla_r16.py` classes y 11820-11848 on
+   the column x 4558 as field in eleven rows): strips under 20 px do not class (the tool's limit), and the
+   colour does not separate field from a narrow diffusion here. What decides is the outline: down the neck's
+   centre line x 4556 chip 2's two shots and chip 1's metal shot have a line at y 11812-11814 (the top of N's
+   line) and the next at y 11850-11853 (the upper gate's edge) and none between, in all fourteen rows (the
+   darkest sample between y 11820 and 11846 is within 10 of the plateau in chip 2's shots); across the neck,
+   row y 11832, the two flank lines are at x 4544 and x 4562 (`tools/px.py col 4556 11804 11860 2`; `row 11832
+   4536 4580 2`). N's line, the neck and the strip y 11838-11852 are inside one outline. As drawn. (The clean
+   shot, in the open here, is dark from y 11834 and has a line at y 11835-11840 in ten rows: its rendering of
+   the open strip, not in the other three shots.)
+c. **The east band of the Z** (`P 4564,11830:4664,11851`): the line under its south edge is centred at
+   y 11857 (metal +6, stripped +5), but the poly's colour ends at y 11852 (`tools/px.py col 4630 11842 11864
+   1`): the line is the band's edge and the M box's north edge together, 8 px. As drawn.
+d. **The west end of `eof_ld`'s band** (x 4537): no line of its own; the poly column's west edge and the east
+   edge line of the thin metal x 4510-4527 are one dark band x 4527-4536, poly from x 4539 (`tools/px.py row
+   11722 4500 4570 3`). As drawn.
+e. Row s2, channel 7: the open part classes "field" for want of red over green in the stripped shot
+   (148/141/61); the metal shot's blue is 56, poly, as in the other rows.
+f. Row s13, the lower gate's east end: chip 2's metal shot has a dark red blot at (4655-4672, 18015-18035) on
+   the VSS metal's west edge; chip 1's metal shot and chip 2's stripped shot show the band's end as in the
+   other rows (`cache/scratch/larr/r12_s13_e.png`).
+g. x 4672-4679 "diffusion, drawn nothing" is the edge of the rectangle given to the tool, on the VSS metal.
+
+**Corrected (geometry only)**: the lower west diffusion of `eof_ol` (`D 4100,11783:4146,11843`, the lower
+node's body under the west strap) runs 6 px further south west of x 4122. Under the strap all four shots have
+its south edge line at y 11852-11853 on the columns x 4108 and x 4115 (the clean shot tan to y 11848), in the
+fourteen rows (`tools/larr_r16.py --cut ol_body_l`: metal +8, chip 1's metal +9, stripped +9); the edge slants
+up to y 11845-11851 at x 4124 and y 11843-11846 at x 4132, where the drawn edge is right (`tools/wl_edges.py
+col 4108 / 4115 / 4124 / 4132 11800 11880`; `cache/scratch/larr/r12_body_l.png`, 5x). Added `D
+4102,11838:4122,11849` to the cell (commit 26e565b6). No channel's size changes: the stub's channel ends at
+x 4101 on the active that was already drawn to y 11850. `tools/sameconn.py a194a18e` with every file, with
+`TRACE=eof` and with `TRACE=larr`: `connections identical`.
+
+Sizes left as they are, within the drawing rule (to the inside of the edge lines). Of the tool's 165 edges,
+those whose median line over the rows is 6 px or more from the drawn place, or missing, in two shots are items
+a and d above, the corrected edge, and three that are another feature's line: the gate row's west end at
+x 3884 (the rail's edge line again, x 3876 in both metal shots; the stripped shot -3), the bottom of `eof_yg`'s
+pad at y 11866 (both metal shots have the ring of its contact at y 11858; the clean shot -1 in every row), and
+the load plate's bottom at y 11668 on the column x 3896 (the clean shot takes the strip's line at y 11660;
+chip 2's shots +2). The largest of the rest: the bottom of rail F's wide diffusion (line at y 11854-11855,
+drawn 11850), the south band of `eof_mx` at S's tie (lines y 11952 and 11976, drawn 11955-11972), the west
+strap's south box (bottom line y 11962, drawn 11957) and the upper west diffusion's top (line y 11610, drawn
+11615).
+
+Not checked: the contacts, ties and metals of the six cells (not R16's question; R11, R12 and R41 name
+them); the diffusions and polys of the cells that make no channel (`eof_hj`, Y's diffusion and its U box, the
+pads) beyond what the cuts above cross.
+
 ### Bit numbering (two driver inputs followed to the left column; order still open)
 
 Carry direction makes s0 the least significant bit of group 0 and puts group 2 above
@@ -1873,7 +1980,9 @@ Round 15 (at a206dcb1): no findings.
 
 Nothing with a transistor is known to be left in the region (2400-4780 x 6450-18550), and no Re-read item
 that names `larr` is open here: R6, R22, R50, R73, R74 and R75 are done for the lower rows, the gaps and the
-rails (ninth and tenth runs), R66 and R71 for `larr_bit` and `larr_lat` (ninth run), R11 for this file (eleventh run, 2026-12-24). What is left is small:
+rails (ninth and tenth runs), R66 and R71 for `larr_bit` and `larr_lat` (ninth run), R11 for this file (eleventh run, 2026-12-24),
+and R16 for `eof`'s 140 channels in the east column (twelfth run, 2026-12-26; R16's other regions are other
+prefixes': `tools/bc2_r16eof.py` lists them, next `tr1` 56, `bc1` 41, `bc3` 29). What is left is small:
 
 - Leads from `tools/rdp3_r11.py --file larr --on` in the master row, not in `tools/padjoin.py`'s list and not
   read in the eleventh run (each a drawn metal with 25 px or more without bright metal before its pad in both
