@@ -1435,7 +1435,9 @@ rail meet at a contact. **All ten are as drawn; nothing changed.**
   stretch of 5 px in the body beyond the ring (151/83/20) where chip 2 is metal: clean shot protected. West: ground.
   East: the pad's row.
 - **(10395,15000)**, the output pad (`bc2_w15000`): `eof`'s `M 10355,14654 y15000 x10392` comes down x 10348-10362 and
-  its foot arrives from the west on y 14993-15007: 21 and 16 px to the body, clean shot protected. North and south:
+  its foot arrives from the west: 21 and 16 px to the body, clean shot protected. The foot's body is y 14995-15010
+  between edge lines at y 14990-14993 and y 15012-15014 (`px.py col 10372 14982 15020 2`); `eof` drew it on y 15000
+  and it is now on y 15003 (review round 25; geometry only). North and south:
   ground for 35-39 px. East: the pad's row under the enable metal x 10430-10452, 34-42 px off over open poly
   (145/97/46; chip 1 147/83/45).
 - **(10395,15087)**, the clear pad (`rst_a`): `eof`'s `M ... x10396 y15083` arrives from the south (body x 10390-10404
@@ -1446,8 +1448,9 @@ rail meet at a contact. **All ten are as drawn; nothing changed.**
   `eof`'s metal x 10390-10404 passes 31 px off, ground 6 px in both chips (145/136/79; chip 1 138/126/73), green 7 px.
 - **(10441,15650)**, unit b's lower pad on the metal x 10431-10451 (`eof_w16040`): metal on both sides. South, `eof`'s
   `M 10441,15660 y15788`: ring 16 and 19 px, then the body. North, this file's `M 10441,15418 y15665`: from the pad
-  (10441,15432) the body is unbroken for 90 px, then crosses four poly rows of the unit (bars of 7-13 px, body between
-  them); the last bar is y 15616-15623, then 6 px of body at y 15624-15630 (chip 2 160-200, chip 1 176-190 in red;
+  (10441,15432) the body is unbroken for 90 px, then crosses two poly rows of the unit, the clear row y 15555-15573 and
+  the node row y 15599-15617 (four edge bars of 7-13 px, body between them; "four rows" here before review round 25);
+  the last bar is y 15616-15623, then 6 px of body at y 15624-15630 (chip 2 160-200, chip 1 176-190 in red;
   `textmap.py 10424 15606 10460 15652 1 --acid`), then the ring. **The clean shot does not show this**: it has a dark
   ring-shaped blot at (10430-10455, 15610-15635) with neutral and green inside, 20 px without protected colour on the
   metal's centre line. Chip 2's stripped shot has the metal's ghost (red over green by 18-30) on x 10428-10444 through
@@ -2362,6 +2365,37 @@ Not checked by the reviewer: the long runs between the pads, whether each contac
 changed).
 
 Round 24 (at 851bc996): no findings that change a connection.
+
+### Round 25 (full review), 2026-12-26: run 17's second batch, R11 for this file's ten contacts (pieces F and G)
+
+One fresh agent (Claude Fable 5.2) at 40be28f8, briefed with the two pieces' claims and told to suspect: (10441,15650)
+north (the clean shot's 20 px without protected colour), (10441,14955) and (10441,15172) as two metals meeting at a pad,
+the gap north of (10441,15432), the foot at (10395,15000), (10395,14912)'s missing bright centre, a cut of the VSS rail
+at y 15271-15284, and a second metal or poly on a pad's empty side. It looked at 4-6x in the metal shots, the clean
+shot and the stripped shots of both chips, with `px.py`, `textmap.py`, `tools/tl5_tracks.py` and the extraction
+(`tools/amr_at.py`); 13 images, `cache/scratch/bc2/review-25/`.
+
+**No finding that changes a connection; all ten as drawn.** At (10441,15650) north it has metal between edge lines at
+x 10430 and 10452 on y 15626 in both metal shots (187/149/71; 191/152/51) and the metal's two margin lines in chip 2's
+stripped shot at y 15626 and 15630, as on the plain body, with the real gap at y 15411 as the control (they are absent
+there); the clean shot's mark is irregular, covers half of the node row too and is absent from chip 1's fringed shot.
+The gap north of (10441,15432) is real (ground at y 15408-15414 in both metal shots, the clean shot green right across).
+(10441,14955) and (10441,15172) carry metal on both sides; no poly joins the rows to the pads between them. The VSS rail
+is one metal at (10558,15258): both metal shots show metal at y 15272, where the clean shot is green, and the green
+strip follows the box's outline round its corner. The other rail contacts and the three pads on x 10395 as claimed.
+
+Two remarks, both confirmed, neither a connection:
+- **A wording error**: the metal x 10441 crosses two poly rows between its pads (four edge bars), not four rows.
+  Corrected in "Run 17", piece F.
+- **Geometry only**: `eof`'s foot at (10395,15000) was drawn on y 14993-15007; its body is y 14995-15010. Moved 3 px
+  south in `trace/eof.txt` (`M 10355,14654 y15003 x10392`). `tools/t.sh bc2 sameconn.py 40be28f8`: `connections
+  identical`; `.venv/bin/python tools/sameconn.py 40be28f8`: `connections identical` (2580 nets, 5421 transistors,
+  0 errors, 0 warnings before and after).
+
+Not checked by the reviewer: `tools/unsure.py` (no trace change), `eof`'s metals beyond about 60 px from each pad, the
+rows' east ends into the cells.
+
+Round 25 (at 40be28f8): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
