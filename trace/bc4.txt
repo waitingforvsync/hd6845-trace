@@ -124,9 +124,11 @@ D 9757,17119:9887,17139                # the strip west: gap, under the rail, ac
 D 9682,17120:9767,17147                # wider under the load, onto the VCC land of bc4_w17127's load
 P 9695,17104:9749,17189                # load gate
 D 9768,17134:9788,17164                # tie finger, south from the strip (in the open)
-?D 9768,17160:9788,17190               # under the box
-?P 9745,17174:9790,17189               # the block's tab
-?B 9760,17163:9792,17197               # tie (buried contact): the inside of the box is not resolved (frame 9760-9792 x 17163-17197)
+D 9768,17160:9788,17190                # under the box: the finger runs into it (run 9: firm)
+P 9745,17174:9786,17189                # the block's tab, over the box's centre (x 9774-9782, y 17176-17186)
+B 9760,17163:9792,17197                # tie (buried contact), drawn to its ring. Run 9 (2026-12-26): read in the open in three shots, line for
+                                       # line as the firm copies of the build in the open (tc1's R2 load, lc1's gate 3 load), with the firm twin
+                                       # under the thin metal x 9545-9560 (bc4_w17127's: tan finger, saddles) in the clean shot (notes, "Run 9")
 
 # ================================================================ run 5 (2026-11-27), piece in2: the two NORs' other inputs to their north ends
 # bc4_m17040: the thin metal x 9177-9191 runs north from y 16990 (over the undrawn diffusion rectangle
