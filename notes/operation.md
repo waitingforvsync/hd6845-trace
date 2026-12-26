@@ -2,7 +2,7 @@
 
 This is the short version. The block notes (`notes/blocks/`) are the reference; the
 glossary of names is `notes/signals.md`. Last checked against the extraction on
-2026-12-24 (2,574 nets, 5,421 transistors, after the ten re-read runs of that day; twenty-sixth refresh).
+2026-12-26 (2,580 nets, 5,421 transistors, after the 19 re-read runs merged since 2026-12-24; twenty-seventh refresh).
 
 ## How to read this page
 
@@ -10,14 +10,14 @@ Every statement carries one of three marks.
 
 | Mark | Meaning |
 |---|---|
-| **Firm** | The extracted netlist says it, and still says it when every item marked uncertain (`?`) is deleted from the trace: the gate, and the wire that brings each of its inputs from that input's driver. `tools/unsure.py --equations NAME` prints this for any equation: 1,454 of the 1,648 extracted equations are firm (2026-12-24: unchanged by that day's re-read runs, which added five nets and three transistors and changed no equation; 1,454 since `sel` run 3, 2026-12-23; 1,442 after `r9c` run 2; counted this way since that day: the wires were not looked at before). |
+| **Firm** | The extracted netlist says it, and still says it when every item marked uncertain (`?`) is deleted from the trace: the gate, and the wire that brings each of its inputs from that input's driver. `tools/unsure.py --equations NAME` prints this for any equation: 1,454 of the 1,648 extracted equations are firm (2026-12-26: unchanged by the re-read runs of 2026-12-24 to 2026-12-26, which added eleven nets, all pieces of metal on nothing, and three transistors and changed no equation; 1,454 since `sel` run 3, 2026-12-23; 1,442 after `r9c` run 2; counted this way since that day: the wires were not looked at before). |
 | **Marked** | Extracted, but it depends on at least one uncertain item or on a join that is believed and not drawn. The assumption is named. |
 | **Open** | Not traced. Nothing is claimed. |
 
 "Firm" means the drawing says so without any flagged doubt. It does not mean the chip
 has been simulated: nothing has been.
 
-**Firm gate, marked input** (`INPUT?` in `tools/unsure.py --equations`; 47 equations, 2026-12-24, unchanged since `r9c` run 2 of 2026-12-23; 58 before it). The gate is
+**Firm gate, marked input** (`INPUT?` in `tools/unsure.py --equations`; 47 equations, 2026-12-26, unchanged since `r9c` run 2 of 2026-12-23; 58 before it). The gate is
 firm, but one input's wire reaches its driver only through a `?` item. **Where a row below calls one of
 these equations firm, read: firm for the gate, marked for the input named here.**
 
@@ -571,4 +571,4 @@ So that silence is not read as knowledge:
 
 The list of what is assumed, with the evidence for and against each, is
 `notes/ambiguities.md` (AMB-001 to AMB-081). Work still to re-check before anything is
-simulated is the "Re-read list" in `notes/work-packages.md` (R1-R100).
+simulated is the "Re-read list" in `notes/work-packages.md` (R1-R102).
