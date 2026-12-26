@@ -147,7 +147,7 @@ N M 10500,15326 bc2_w15352
 # to the VSS rail x 10570). Named here by label; the bands are not drawn (notes/blocks/bc2.md, "Run 2").
 M 9808,14560:9864,15300                # E rail (drawn over this piece's units)
 N M 9836,14700 vss
-M 9642,14750:9698,15300                # M rail
+M 9636,14750:9690,15300                # M rail: body x 9638-9684 between edge lines at x 9633-9636 and 9686-9690 (run 17, rows y 14900-16290; drawn x 9642-9698 before)
 N M 9670,14800 vcc
 # ---------------------------------------------------------------- cell bc2_einv: an inverter on the E rail
 # Pull-down under the E rail, depletion load beside the M rail. The master is the top unit (gate band y 14947-14963).
@@ -225,7 +225,7 @@ N P 9900,14823 r10_b6_q
 #     bc2_e15517 = NAND( r8_b6_q, bc2_e15085 )
 #     bc2_e15690 = NAND( bc2_e15215, r8_b7_q )
 M 9808,15300:9864,15830                # E rail, on south
-M 9642,15300:9698,15830                # M rail, on south
+M 9636,15300:9690,15830                # M rail, on south
 @cell bc2_enand tag=15343
 D 9828,15298:9868,15324                # VSS land, top part
 C 9842,15311
@@ -343,7 +343,7 @@ M 9715,14437 x10007 y14660 w=13         # east and south: the thin metal x 10007
 # west part across the rail's edge line at y 15896-15912 (6 px hidden under the line), and widens west at
 # y 15915-15937 into a framed box (9746-9772, 15912-15940) under a tab of the block's bottom: the tie.
 M 9808,15830:9864,15950                # E rail, on south
-M 9642,15830:9698,15980                # M rail, on south
+M 9636,15830:9690,15980                # M rail, on south
 D 9824,15816:9868,15908                # VSS land, under the band, output land
 C 9843,15838
 D 9798,15896:9868,15912                # the output land's west part, to the tie strip
@@ -673,7 +673,7 @@ N P 9460,16067 bc2_p16067
 D 9500,16022:9645,16048                # the strip: gap, thin metal x 9552, under the load, onto the VCC land
 D 9635,16026:9691,16072                # VCC land under the M rail
 C 9660,16048
-M 9642,15980:9698,16080                # M rail, on south
+M 9636,15980:9690,16080                # M rail, on south
 P 9579,15980:9628,16064                # the load's gate: the pad's east part and the block over the strip (review round 10: one poly, to y 16064)
 P 9540,15978:9628,15993                # the pad's top band, west to x 9540
 C 9597,15995 s=16x16
@@ -784,7 +784,7 @@ P 9545,16243:9622,16262                # its foot west: the gate
 D 9564,16116:9640,16142                # the strip under the plate, onto the VCC land
 P 9578,16088:9631,16158                # the plate (gate C's poly)
 D 9635,16068:9691,16150                # VCC land, on south under the M rail's slot contact
-M 9642,16080:9698,16160                # M rail, on south
+M 9636,16080:9690,16160                # M rail, on south
 ?P 9534,16100:9560,16136               # tab of the row south
 ?B 9532,16114:9562,16141               # tie (buried contact) on the block's tip (review round 15: the frame is x 9532-9562, y 16116-16140)
 D 9552,16118:9566,16142                # the block's tip under the box

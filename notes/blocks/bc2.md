@@ -1323,10 +1323,15 @@ the metal x 10476-10492 the same (6-7 px of ground, green 9 px).
 - **(9912,16391)**, the pad of gate 2: the line arrives on x 9890-9906, in the pad's west half (it covers 13 % of the
   contact). Along it the body is last bright at y 16365-16368 in both chips (176-183 / 139-147 / 79-93; chip 1
   158-176 / 158-161 / 80-98), then the pad's ring (`px.py col 9903 16320 16400 3 metal,metal1,acid1b`; the column
-  passes west of the hole); the clean shot keeps protected colours on that column and on x 9890 from y 16320 to 16400
-  (pink, salmon and tan, red over green by 12 or more on every sample: no green, no khaki), and
+  passes west of the hole); the clean shot keeps protected colours on x 9903-9906 from y 16322 to the pad (pink and salmon, red
+  49 or more over green down to y 16385: `px.py col 9905 16316 16400 3 acid1b`; the column x 9890, on the line's west
+  edge, is tan with red only 2-22 over green at y 16322-16330 and 11-23 at y 16362-16372 and does not carry the claim:
+  corrected from review round 24), and
   across the line at y 16366 the protected strip is x 9885-9912 with open ground from x 9915 (`px.py row 16366 9870
   9930 3`). East: the metal x 9955-9965 passes 40 px off, ground 12-13 px. South: ground.
+  The weakest place of the batch is on this line, not at the pad (review round 24): at y 16312-16334 neither metal shot
+  shows its body for 22 px (chip 1 dark, chip 2 ground-coloured), and it rests there on the clean shot (pink on
+  x 9902-9910 beside green at x 9915) and on `eof`'s reading of its two edge lines (its comment in `trace/eof.txt`).
 - **(9962,16128)**: the line leaves south on x 9958-9970, ring 17 and 19 px, clean shot protected. North: no metal for
   53 px (the pad (9960,16058) is another net's, its line arriving from the north; the clean shot is green for 19 px
   between the two pads). East: the metal x 10003-10015 passes 38 px off over the pad's own row (open poly 161/104/50).
@@ -1391,6 +1396,12 @@ the metal x 10476-10492 the same (6-7 px of ground, green 9 px).
   rows across the rail at y 16000, 16145, 16160 and 16280 are bright from x 9644 to 9684 in chip 1, and in chip 2 but
   where a contact's ring lies (`px.py row Y 9632 9708 4`).
   No cut at either piece boundary.
+  **Geometry, from review round 24: the rail was drawn about 6 px east of its metal.** Its body is x 9638-9684 between
+  edge lines at x 9633-9636 and x 9686-9690, with ground from x 9692, on every row read from y 14900 to 16290
+  (`px.py row Y 9626 9704 2 metal,metal1` at y 14900, 15340, 15500, 15700, 15850, 16000, 16145, 16290; the rows between
+  cross contacts and boxes). Redrawn x 9636-9690 where it was x 9642-9698: this file's five pieces y 14750-16160 and
+  `eof`'s piece y 16030-16300. Nothing touched the 8 px taken off its east side; connections the same (Review, round 24).
+  Not redrawn: the piece y 17540-18520 (drawn x 9642-9694; not measured here) and the VCC lands under the rail.
 - **(9853,17256)**, on the E rail (vss): `bc4`'s piece is x 9810-9858 to y 17265 and `eof`'s x 9830-9884 from y 17225.
   It is one metal with a step: north of y 17222 the body is x 9814-9870, south of it x 9834-9878 (`px.py row 17205|
   17226|17236 9798 9894 4`); down x 9848 it is dark for about 9 px at y 17213-17222 (the ring of `bc4`'s contact above),
@@ -2248,6 +2259,41 @@ And the five resizes made before the review (commit c1c65e60) against the tip be
 77bf8e6c`, `.venv/bin/python tools/sameconn.py 77bf8e6c` and the same with `TRACE=eof`: `connections identical`, all three.
 
 Round 23 (at 25fdcf83): no findings that change a connection.
+
+### Round 24 (full review), 2026-12-26: run 17, R11 for `trace/eof.txt`'s 17 contacts in x 9000-11000, y 14050-18550 (pieces A to E)
+
+One fresh agent (Claude Fable 5.2) at 851bc996, briefed with the five pieces' claims (each pad's own line and each metal
+that passes it; the two rails as one metal each) and told to suspect: (10048,16172) east (25 px without metal in chip
+2), (10005,16258) north and (10139,17690) west (a passing metal's corner 30-39 px off), the line into (9912,16391),
+(10135,14695) east, (9094,14697) north, the 40 px leg into (10397,18427), a second metal or poly on a pad's empty side,
+a through line that is two metals at a tap pad, and a cut of either rail. It looked at every pad at 4x in both metal
+shots with every trace outlined, ran `tools/bc2_r11.py --clean` on all fifteen pads, and read the suspects at 1 px
+(`textmap.py`, `px.py`) and in the stripped shots; 30 images, `cache/scratch/bc2/review-24/`.
+
+**No finding that changes a connection; all 17 as drawn.** It agreed at each suspect: (10048,16172)'s sliver is
+metal-coloured in both chips (chip 1 182/167/78 at (10064,16181)) and the second line is the poly box's outline in the
+clean shot; ground between the corner and the ring north of (10005,16258); open poly at x 10110-10120 west of
+(10139,17690) in both chips, no hole at the corner; the line reaches (9912,16391) (body bright to y 16370, a 6 px bar,
+half-bright metal inside the pad in chip 1); chip 1 does show ground north of (9094,14697) (112-143 at y 14670-14674);
+the leg into (10397,18427) is bright from y 18381 to 18404; `trunks`' line into (10439,17238) reads orange where it
+crosses the row y 17290-17308 but keeps both edge lines; both rails one metal; both tap pads carry metal on both
+sides; no pad has a second metal or a poly on a side the trace leaves empty.
+
+Three things it reported, none a connection:
+- **A write-up error** (confirmed, corrected in "Run 17", piece C): the notes said the clean shot on x 9890 is red over
+  green by 12 or more from y 16320 to 16400; it is 2-22 at y 16322-16330. The column x 9903-9906 carries the claim.
+- **The weakest evidence** (recorded in piece C): 22 px of the line into (9912,16391), y 16312-16334, with no body in
+  either metal shot; continuity rests there on the clean shot.
+- **Geometry only: the VCC rail's east edge** (confirmed: `px.py row` at eight rows, "Run 17", piece E). Drawn to
+  x 9698, its edge line is x 9686-9690; the whole rail was drawn about 6 px east. Fixed: x 9636-9690 for this file's five
+  pieces and `eof`'s piece. `tools/t.sh bc2 sameconn.py 851bc996`: `connections identical`;
+  `.venv/bin/python tools/sameconn.py 851bc996`: `connections identical` (2580 nets, 5421 transistors, 0 errors,
+  0 warnings before and after).
+
+Not checked by the reviewer: the long runs between the pads, whether each contact exists, the extraction (no file had
+changed).
+
+Round 24 (at 851bc996): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
