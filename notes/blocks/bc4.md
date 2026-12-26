@@ -913,8 +913,11 @@ green and green minus blue).
   9892,16901:9930,16923` and `?P 9906,16902:9940,16920`. It is `tl1_ub`'s node box mirrored (`trace/tl1.txt`: `B
   2551,4663:2575,4692` with `P 2540,4668:2573,4688`; x = 12472 - x, y + 12233), a poly end on the foot of the node's
   column. The poly is a stub: nothing leaves it. No equation depends on it.
-- **T14, firm**: `P 9259,16906:9281,16944` (the upright on south through the box), `D 9256,16924:9285,16942` (a tab of
-  diffusion under it), `B 9254,16908:9299,16956` (to its frame) and the corner `P 9262,16942:9290,16961`, in place of two
+  The node's arm is split so that its part under the box ends at the box's south outline (`D 9895,16901:9920,16926`;
+  review round 12).
+- **T14, firm**: `P 9264,16906:9281,16944` (the upright on south through the box; its west edge is x 9264-9265 there:
+  review round 12), `D 9256,16924:9285,16942` (a tab of
+  diffusion under it), `B 9254,16908:9299,16956` (to its frame) and the corner `P 9264,16942:9290,16961`, in place of two
   `?P`, an island `D 9256,16912:9285,16950` and `?B 9254,16908:9299,16953`. **One poly**: the upright of `eof_w16674`
   runs on through an ordinary buried contact and turns east into the row to `u2`'s gate; the diffusion under the
   contact is a tab that comes from the west, from the capacitor `cap16b`. `eof` run 110 had read two poly ends on an
@@ -1435,6 +1438,53 @@ shot did not discriminate); the copies' own firmness beyond their being the same
 mosaic only); the `?M` over T7 (not this round).
 
 Round 11 (at 2b5516fa): no findings that change a connection.
+
+### Round 12 (full review), 2026-12-26: run 11, a batch of two re-reads (T15, T14)
+
+One fresh reviewer (Claude Fable 5.2), at 95e187f3, images in `cache/scratch/bc4/review-12/` (five; the rest by text
+tools: `px.py` at 1 px in five shots, `bc4_cmp.py`, `bc4_flank.py`, `bc4_patch.py`). **Told to suspect**, T14: that cell B
+is a channel and not a contact; that either dark line across the poly holds field; that upright and row are two poly
+ends; diffusion going on east (the lobe, under the thin metal x 9306-9320), north or south; a contact of the thin
+metal x 9271; the box touching another net; and to say which shots carry each reading. T15: that the poly ends short
+of the box; a poly leaving the stub; a contact of the thin metal; the box off its ring. Both: `sameconn.py 3675a24b`.
+
+**Checked and found as drawn** (5x and 6x four-shot views, 3x context; numbers at 1 px). T14: cell B is not a channel
+(clean 187/167/118, red over green by 19, against channels 233/160/107 and 240/170/112, by 70-73, and T15's interior
+189/172/121; chip 1's fringed shot 11 against 56-77); the poly lies over cell B (a dip at x 9264-9266 on the tab's rows
+only; field rows under the same metal rise without one); the two lines hold no field (single minima, 79 at y 16923 and
+81 at y 16942, no pink); the frame's south line (y 16953) runs east to x 9291 and turns at about x 9295 in both metal
+shots, so the window takes in the row's north half; the row is continuous east across the open gap x 9284-9302 (chip
+1's fringed shot poly-red on every column, chip 2's metal shot unbroken on y 16955-16959); nothing leaves (the lobe
+closed by a line at x 9298, green field at x 9300-9302, pink under the metal x 9306-9320; field in the gap north and
+south; no line across the capacitor's open strip x 9244-9250); no contact of the thin metal (it keeps its width, no
+green hole; the pad (9553,17866) has one, with a ring); the box touches no other net. T15: the stub is closed (north
+line y 16894-16896, south y 16920-16922, end x 9936-9938, plain ground beyond each in both chips); the entry band in
+chip 2 as the copies' (lowest 53, about 9 px; master and twin 40-41, about 11 px); the box matches the twin 608 px
+north feature for feature (clean shot and chip 2's metal); it lies on its diffusion (saddles north and west, 118-143;
+a heavy outline south, 49); no contact. `bc2`'s `?D`: one bar x 9248-9254 on the tab's rows (lowest 63, neutral), and
+the capacitor's edge line at x 9253, distinct on rows south of the box, is no separate minimum there in either metal
+shot: "reads joined; not settled". Both `sameconn.py` forms and the FIRM equation confirmed.
+
+**Findings**: two, both geometry only, both checked by the tracer and fixed.
+
+1. **T14: the poly's west edge is x 9264-9265** in the clean shot (the upright at y 16916, the dip on the tab's rows, the
+   corner at y 16948) and was drawn at x 9259 (the corner at x 9262), over the bare tab. Tracer: `tools/bc4_patch.py row
+   acid1b 9254 9272 16914 16917` and `... 16947 16950`: half height at x 9265 in both. Confirmed; the piece through the
+   box and the corner begin at x 9264. (The upright north of the box, `eof`'s `P 9259,16772:9281,16908`, was not
+   re-read and is left.) Inside the box; no connection.
+2. **T15: the arm `D 9870,16901:9920,16931` ran about 4 px past the box's south outline** (y 16921-16927; field from y
+   16930 at x 9903-9910). Tracer: `tools/bc4_patch.py col acid1b 16916 16938 9904 9912`: the outline 45-64 on y
+   16921-16926, then 158-185 with red over green by 46-63 from y 16931, where the node's body at x 9886-9892 stays tan
+   (by 10-16). Confirmed; the arm split, its part under the box to y 16926. No connection.
+
+Proof for the two fixes (after `git diff --stat trace/eof.txt`: 6 insertions, 3 deletions): `tools/t.sh bc4 sameconn.py
+95e187f3`: `connections identical`; `.venv/bin/python tools/sameconn.py 95e187f3`: `connections identical` (2580 nets,
+5421 transistors, 0 errors, 0 warnings). Every transistor's W/L in `tools/netlist.py` is as before the fixes.
+
+**Not checked** (the reviewer's list): poly inside the bands (no shot shows it); T14's cell B in chip 2 (the metal
+over it; the stripped shot ghosted: red over green 10-21 on field, lobe and poly alike in the east gap).
+
+Round 12 (at 95e187f3): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 

@@ -7706,11 +7706,12 @@ P 9259,16772:9281,16908                # the upright
 # 192/169/120, a box's interior; a channel under a thin metal reads 233-240/160-175/107-127), one line (77, y 16942, 6.6 px), a
 # sliver, a dip (151, y 16954), the row's south half: a firm entry's sequence from the north and from the south (run 6's T2:
 # 121, bump, 76, interior). The dips are the window's frame; east of the poly it is the lobe x 9288-9299 (over field).
-P 9259,16906:9281,16944                # the upright on south through the box
+P 9264,16906:9281,16944                # the upright on south through the box; its west edge is x 9264-9265 here (the clean shot at
+                                       # y 16916, on the tab's rows and at y 16948: review round 12); the tab is bare west of it
 D 9256,16924:9285,16942                # the tab of diffusion under it (was drawn as an island y 16912-16950)
 B 9254,16908:9299,16956                # the box (buried contact), to its frame; review round 130: both metal shots outline a lobe
                                        # east of it, x 9283-9299, y 16908-16938; field under x 9314's metal beyond
-P 9262,16942:9290,16961                # the corner: the row's west end
+P 9264,16942:9290,16961                # the corner: the row's west end
 P 9284,16943:9462,16961                # the row east to the rail's west edge (port)
 
 # ============================================================================================================
@@ -8014,7 +8015,9 @@ B 9772,16847:9802,16879                # tie (buried contact) on the block's tip
 D 9766,16855:9780,16879                # the block's tip under the box
 D 9889,16833:9919,16893                # the east strip under the thin metal x 9899
 D 9894,16887:9904,16927                # its foot
-D 9870,16901:9920,16931                # arm: west to the node, east under the tab
+D 9870,16901:9899,16931                # arm: west to the node
+D 9895,16901:9920,16926                # and east under the node box, to the box's south outline (y 16921-16927; field from y 16930
+                                       # at x 9903-9910 in the clean shot: review round 12)
 D 9870,16833:9894,16845                # the strip's join to land 6'
 P 9876,16857:9936,16875                # the clear's gate: run 108's tap row of lc2_w8907 (its end x 9930) on across the strip
 # The node box and its stub, read at their own place (bc4 run 11, 2026-12-26): tl1_ub's node box mirrored (B 2551,4663:2575,4692
