@@ -4208,15 +4208,15 @@ C 4198,11886 s=30x30
 # upper unit
 D 4100,11615:4148,11656          # the west diffusion's body (contact of the strap on it)
 D 4127,11620:4221,11656          # channel band through to d2
-D 4127,11620:4146,11700          # tab down to the box
+D 4127,11620:4141,11700          # tab down to the box (east edge: larr run 12, review round 16: line x 4142-4144)
 D 4127,11682:4167,11700
 B 4148,11680:4169,11702
 P 4151,11607:4190,11670          # plate (channel y 11620-11656)
 P 4151,11665:4166,11702          # stem, ends in the box
 # lower unit: tab and west diffusion's body, channel band, box
 D 4127,11737:4221,11803
-D 4127,11737:4146,11843
-D 4100,11783:4146,11843
+D 4127,11737:4141,11843
+D 4100,11783:4141,11843
 # larr run 12 (R16, 2026-12-26): west of x ~4122 the body runs 6 px further south, to the line y 11852-11853 that all
 # four shots show under the west strap in every row (tools/larr_r16.py --cut ol_body_l; wl_edges.py col 4108 / 4115
 # 11800 11880); from there the edge slants up to y 11843 at x ~4132 (col 4124: 11845-11851, col 4132: 11843-11846)
