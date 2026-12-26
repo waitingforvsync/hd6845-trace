@@ -1119,7 +1119,7 @@ M 8838,15000 y15127 w=16             # the input's metal, x 8830-8848, south ove
 P 8816,15110:8850,15144              # pad (8833,15127); its poly row y 15120-15138 goes west into the output box
 C 8833,15127                         #   (8765-8795, 15118-15140) of the unit below (piece vw)
 N M 8838,15060 eof_w15127
-D 8738,15018:8800,15058              # node east: the pad round the box
+D 8760,15018:8800,15058              # node east: the pad round the box (west of x ~8760 the node ends at y 15040; a diagonal shoulder)
 B 8768,15030:8802,15052              # the output's buried contact
 P 8772,15034:8792,15050              # the output poly's end in the box
 D 8650,15021:8700,15043              # node west: the strip from the rail (y 15021-15043),
@@ -1145,10 +1145,10 @@ D 8628,14975:8650,15016              # the tail up from the strip, under the tie
 M 8712,15060 y15465 w=50             # column B's VSS rail, x 8687-8737, on south over V and W
 M 8534,15060 y15340 w=48             # R2 (bc1's), the piece over the two VCC boxes
 # ---- unit V (y 15100-15285) ----
-D 8707,15111:8742,15246              # under the rail: the node, gate A, a closed diffusion, gate B, V's ground
+D 8707,15127:8742,15246              # under the rail: the node (north edge line y 15121-15126, pink field above it under the rail: bc1 run 3, R16), gate A, a closed diffusion, gate B, V's ground
 D 8685,15240:8730,15284              # VSS box
 C 8702,15260
-D 8738,15118:8780,15246              # the same diffusion on east through the open gap, from the node down to row C's top:
+D 8738,15127:8780,15246              # the same diffusion on east through the open gap, from the node (edge line y 15123-15125) down to row C's top:
                                      #   rows A and B are one gate each, 90 wide (no diffusion edge crosses them between the rail
                                      #   and the thin metal in either metal shot; review round 19)
 D 8760,15113:8798,15146              # and the pad round the box
@@ -1158,7 +1158,8 @@ P 8694,15163:8870,15187              # row A  } one poly, a hairpin joined at th
 P 8694,15204:8897,15228              # row B  } both arms end free at x 8694
 P 8866,15152:8897,15228              # the bend, with the pad
 C 8880,15172
-D 8628,15120:8712,15146              # node west: the strip, under the thin metal x 8637-8650
+D 8628,15120:8662,15146              # node west: the strip, under the thin metal x 8637-8650
+D 8655,15127:8712,15153              # the strip east of the thin metal lies 7 px lower (edge lines y 15124 and y 15156 in four shots: bc1 run 3, R16)
 D 8560,15120:8632,15146              # under the plate to the VCC box
 D 8508,15116:8562,15166              # VCC box (bc1 draws the land 8505-8562, 15118-15182)
 C 8534,15146 s=24x40
@@ -1168,10 +1169,10 @@ C 8592,15168
 D 8628,15140:8662,15256              # the column under the thin metal: tail, under the tie box, the arm's channel, a pocket
 ?P 8612,15160:8648,15184             # the pad's poly on east into the tie box
 ?B 8626,15160:8650,15187             # the tie: plate to node (box 8627-8650, 15160-15187)
-D 8655,15240:8690,15257              # the pocket runs east through the open gap into the VSS box
+D 8655,15235:8690,15257              # the pocket runs east through the open gap into the VSS box
 P 8597,15205:8672,15228              # the arm: W's plate poly across the column (V's third pull-down), end x 8672
-P 8597,15205:8612,15270              # its column south (x 8597-8612)
-P 8568,15262:8622,15300              # widening to the plate's width
+P 8597,15205:8612,15280              # its column south (x 8597-8612)
+P 8568,15274:8622,15300              # widening to the plate's width (its top edge line y 15271-15272, field north of it: bc1 run 3, R16)
 # ---- the stacks' east part, under the thin metal x 8789-8801 ----
 D 8777,15140:8797,15424              # the diffusion's east edge x 8797, from V's box pad to W's foot; rows A, B, C, 1, 2 cross it
 D 8754,15244:8797,15282              # wider under row C (channel x 8754-8797), down to W's pad
@@ -8333,7 +8334,7 @@ P 8568,15457:8606,15538              # the plate (channel 38 long, 36 wide)
 ?D 8630,15458:8652,15492             # the tail up from the strip
 ?B 8630,15455:8652,15490             # the tie: plate to node (heavy box 8630-8652, 15453-15490, tan inside)
 D 8738,15494:8770,15514              # the node east of the rail, through the open gap
-D 8738,15458:8766,15514              # the rail's diffusion on east through the gap to an edge line at x 8766-8770 (both chips), as in V and W: gate A is
+D 8738,15452:8766,15514              # the rail's diffusion on east through the gap (north edge line y 15448-15449) to an edge line at x 8766-8770 (both chips), as in V and W: gate A is
                                      #   one gate about 69 wide (review round 144)
 D 8760,15492:8800,15532              # the pad round the box
 B 8766,15497:8802,15530              # the output's buried contact
@@ -8347,7 +8348,7 @@ N M 8838,15600 bc2_p15520
 P 8820,15678:8856,15712              # pad (8838,15695)
 C 8838,15695
 P 8682,15683:8824,15702              # gate 1: the pad's row west across the rail's diffusion; west end x 8682
-D 8697,15640:8742,15834              # under the rail: VSS box, gate 1, the node, gate 2, VSS box
+D 8697,15640:8742,15839              # under the rail: VSS box, gate 1, the node, gate 2, VSS box (south edge line y 15840-15843)
 C 8717,15655
 C 8717,15815
 P 8682,15772:8994,15790              # gate 2: eof_w16560's row on west from the pad (9010,15781); west end x 8682
@@ -8360,7 +8361,7 @@ P 8600,15703:8634,15802              # the plate: a poly across the strip (chann
 ?D 8636,15752:8672,15806             # the tail down from the strip under the thin metal and in the open gap east of it (to the edge line x 8673-8680; review round 149)
 ?B 8615,15776:8660,15808             # the tie: plate to node (heavy box at the plate's south end)
 D 8738,15724:8762,15754              # the node east of the rail
-D 8738,15655:8766,15830              # the rail's diffusion on east through the gap to the edge line at x 8766-8770 (px.py rows 15670, 15692, 15735,
+D 8738,15664:8766,15816              # the rail's diffusion on east through the gap (edge lines y 15661 and y 15819: bc1 run 3, R16) to the edge line at x 8766-8770 (px.py rows 15670, 15692, 15735,
                                      #   15781, 15810, both chips): gates 1 and 2 are about 69 wide (review round 144)
 D 8752,15720:8798,15758              # the pad round the box
 B 8758,15724:8800,15754              # the output's buried contact
