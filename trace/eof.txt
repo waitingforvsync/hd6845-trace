@@ -5792,11 +5792,12 @@ N P 7250,18926 clk_w_n
 # The inverter in front: clk_w_n = NOT clk.
 D 7304,18600:7361,18649                # E line x 7361-7365 (busl run 21)
 C 7331,18624 s=40x26
-D 7304,18645:7343,18740                # the stem; its S end is the line y 18742 at x 7312-7322 (busl run 21, R16)
+D 7304,18645:7331,18740                # the stem (lines x 7301 and x 7331-7334 under the load block: review round 21); its S end is the line y 18742 at x 7312-7322 (busl run 21, R16)
+D 7304,18726:7360,18740                # the stem's foot east into the node: the node's N line is y 18722-18724 at x 7338-7352, field between it and the load block (review round 21)
 P 7284,18659:7355,18714                # load block
 P 7350,18696:7378,18712                # its tab east into the tie box
 B 7356,18694:7382,18724                # the tie box
-D 7340,18700:7436,18748                # E line x 7436-7438 on rows 18712-18815 (busl run 21, R16)
+D 7358,18700:7436,18748                # the node under the tie box and beside the gate column, and the VSS side east of the column; E line x 7436-7438 on rows 18712-18815 (busl run 21, R16)
 D 7421,18745:7436,18775
 D 7328,18738:7436,18832
 C 7398,18797 s=22x22
@@ -7142,7 +7143,7 @@ N M 11631,6890 vcc
 P 11340,6901:11488,6921
 N P 11365,6911 tc2_sr_q
 D 11435,6853:11476,6956                # source box with the vss contact north of the gate, drain south (N line y 6851-6854 in four shots; busl run 21)
-C 11448,6862 s=24x24
+C 11447,6875 s=24x24                   # ring y 6863-6866 / 6888-6889, centre (11447,6875) in both metal shots (review round 21)
 # --- the drain: a neck west to the buried-contact box under the thin metal; wl's column enters the box from
 #     the west by its hook
 D 11384,6944:11440,6956
