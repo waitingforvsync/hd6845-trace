@@ -7341,7 +7341,8 @@ C 9664,16083 s=22x84                   # the slot contact (ring ends y 16038 and
 D 9832,16053:9896,16155                # bc2 run 14 (R16, 2026-12-26): west edge was x 9824; the stack's edge line under the rail is at
                                        # x 9830-9831 on both gate rows in all four shots (tla_r16.py), field (pink) west of it in the clean shot
 P 9806,16077:9934,16095
-D 9784,16145:9874,16187
+D 9784,16150:9874,16179                # bc2 run 14 (review round 21): was y 16145-16187; west of the stack the node's edge lines are at
+                                       # y 16148-16151 and y 16181-16184 (px.py col 9800 / 9816 16136 16192)
 D 9870,16158:9924,16185
 B 9897,16156:9924,16187
 P 9899,16162:9942,16182
@@ -7354,8 +7355,8 @@ P 9750,16111:9791,16124
 ?B 9765,16124:9793,16145
 #    third pull-down: gate y 16190-16210 between the node and the VSS box of the unit below; its poly turns
 #    south west of the rail into the top bar of the lower unit's plate
-D 9822,16180:9864,16220
-P 9782,16190:9876,16210                # the gate ends at x 9876, 14 px east of the rail (review round 127: px.py row 16200); field east of it
+D 9822,16172:9864,16220                # (top was y 16180: drawn up into the node, whose south edge is y 16179 since review round 21)
+P 9782,16190:9876,16210               # the gate ends at x 9876, 14 px east of the rail (review round 127: px.py row 16200); field east of it
 P 9781,16190:9794,16225
 # -- lower unit (tl1_ub)
 D 9819,16215:9874,16265                # rail box, VSS contact
@@ -7365,7 +7366,8 @@ D 9886,16223:9921,16317                # the column: the clear's pull-down
 P 9876,16250:9934,16268                # the clear's row across the column
 B 9899,16288:9923,16317
 P 9901,16293:9936,16313                # the lower node's poly on the box: it ends at x 9936 (field beyond)
-D 9817,16295:9894,16407                # the stack: node, gate (run 106's second enable row, piece en432s: not drawn again here), gate 2, foot
+D 9817,16295:9894,16415                # the stack: node, gate (run 106's second enable row, piece en432s: not drawn again here), gate 2, foot
+                                       # (to y 16415 since bc2's review round 21, was 16407: px.py col 9878 16392 16424 has diffusion to y 16416)
 D 9772,16295:9824,16323
 P 9895,16373:9937,16413                # pad of gate 2
 C 9912,16391
