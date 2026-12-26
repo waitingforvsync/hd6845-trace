@@ -2622,10 +2622,13 @@ N P 7200,15480 eof_w16040
 # the net. A mirror-image twin stands east of the rail on h_eq_r1_n's poly (not drawn).
 # r31_e1.png (3.4x), r31_e2.png (6x, four shots), r31_g1.png (1.2x), r31_g2.png (5x, four
 # shots); textmap.py 8160 17930 8262 18010 3 --acid.
-# the gate: the poly column of piece en18 widens to x 8216-8243 and crosses the box
-P 8216,17930:8243,18005
-# the diffusion: the box x 8172-8250, y 17949-17997, through under the gate; east of the
-# gate it narrows (x 8243-8272) into a wire y 17964-17984 (plain between two dark lines:
+# the gate: the poly column of piece en18 widens to x 8219-8246 and crosses the box (edge lines x 8215
+# and x 8250 in both metal shots and the stripped shot, also at y 17940 north of the box, where no
+# island lies; the island's own east edge is the line x 8241, in the metal shots only: bc3 run 3,
+# review round 4)
+P 8219,17930:8246,18005
+# the diffusion: the box x 8172-8266, y 17949-17997, through under the gate (its east end is the
+# line x 8268-8272, with rounded corners: bc3 run 3); east of it a wire y 17964-17984 (plain between two dark lines:
 # px.py col 8300 17952 17994 2) that runs east to a box under the VCC rail with a contact
 # (8530,17970) (ring and centre in both chips, specks in the clean shot; eof_cchk 5, 198 /
 # 216).
