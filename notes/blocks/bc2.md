@@ -16,9 +16,9 @@ datapath down to the VCC pad.
 `bc4`'s** (`eof` is a closed prefix; "Run 14", "Run 15"). Read so far, all channels as drawn in the chip-2 shots:
 x 9000-11000, y 14050-16500 (25 channels, run 14) and the west column south of it, x 9290-9990, y 16300-17545
 (35 channels, run 15: the second latch with its two inverters, the latch under the E rail south of y 16580, the
-column on the W rail y 17230-17535 and the NOR `cudisp_drv_in`). Nine sizes corrected in `trace/eof.txt`, no connection
-changed: run 14's four (review round 21) and run 15's five diffusions drawn 8-40 px past their edge lines in the gap
-beside a rail.
+column on the W rail y 17230-17535 and the NOR `cudisp_drv_in`). Twelve sizes corrected in `trace/eof.txt`, no connection
+changed: run 14's four (review round 21); run 15's five diffusions drawn 8-40 px past their edge lines in the gap
+beside a rail, three load plates 4-7 px narrow, and a load plate's neck beside its tie box drawn (review round 22).
 
 ## Not done
 
@@ -1108,7 +1108,7 @@ by the tool's count, x 9413-10722, y 16293-18524). The plate corrected here was 
 ("piece u16692's moved by dy -737"), and that one has the same fault: `px.py row 16672 10644 10670 2` and `row 16728` have the
 edge line at x 10658-10661, so `P 10652,16662:10712,16756` wants x0 10662 (not changed here: outside this run's claim).
 
-## Run 15 (2026-12-26): R16 for what `trace/eof.txt` draws south of y 16500, the west column (35 channels; five sizes corrected, no connection)
+## Run 15 (2026-12-26): R16 for what `trace/eof.txt` draws south of y 16500, the west column (35 channels; eight sizes corrected and a poly neck drawn, no connection)
 
 2026-12-26 05:42 +0000. The same re-read as run 14, on in `bc4`'s strip (claim extended to x 9000-11000, y 16300-18550).
 Read in this run, every channel of `trace/eof.txt` west of x 9960:
@@ -1128,18 +1128,21 @@ a rail was profiled along its length (run 14's reviewer found what the cuts miss
 
 **Result: all 35 are channels as drawn**: each gate is poly over a diffusion seen on both flanks, no boundary of a
 channel is more than 9 px from a dark line in at least three shots, and nothing undrawn was found but what `eof`'s
-notes already record (below). Five diffusions were resized in `trace/eof.txt` (commit 985703b9, a named fix, geometry
-only; none carries a gate where it changed):
+notes already record (below). Five diffusions were resized in `trace/eof.txt` before the review (commit 985703b9, a named fix, geometry
+only; none carries a gate where it changed), and three load plates and a poly neck from it (commit d56cb359):
 
 | what | was | is | evidence |
 |---|---|---|---|
 | W2: the widening of the column west of the W rail beside gates D' and E' | `D 9433,16795:9460,16937` | `...:9460,16894` | `px.py col 9446 16838 16946 3 metal,metal1,acid,acid1b`: gate E' y 16856-16874, diffusion (176/132/83; red over green by 15 in the stripped shot) y 16883-16892, an edge line y 16895-16901, then field (160/140/80; stripped 142/146/72; clean shot khaki 155/146/90) to the poly row at y 16943. `px.py row 16918 9396 9470 3`: plain from x 9396 to x 9452, no line at x 9433. `wl_open.py`'s "D-on-field" (9439-9452, 16906-16931); `r15_e7.png` (4x). 40 px of field were drawn as diffusion |
 | W3: the same widening at the mirror copy | `D 9872,16925:9899,17067` | `...:9899,17024` | `px.py col 9886 17004 17076 3`: gate E' to y 17007, diffusion y 17013-17022, edge line y 17025-17031, field y 17034-17043, then the line y 17046-17052 of `bc4`'s own diffusion (`D 9858,17052:9920,17068` in `trace/bc4.txt`, which stays joined to the column under the rail); `r15_e7e.png`: the field runs on east past x 9899 with no outline |
 | W2, W3: the upper widening's south end | `D 9433,16533:9460,16663`, `D 9872,16663:9899,16793` | y1 `16655`, y1 `16785` | `px.py col 9446 16606 16668 3`: diffusion to y 16651, the arm's edge line y 16654-16660 (the arm `D 9412,16623:9460,16654` ends there); `px.py col 9886 16736 16798 3 ... acid1b`: tan to y 16781, line y 16787-16790. They ran 8 px past the line, to 4 px from gate C''s row |
+| W3: the three load plates' west edge (from review round 22) | `P 9704,16627:9753,16693`, `P 9704,16717:9753,16801`, `P 9701,16825:9754,16895` | x0 `9697` in all three | `px.py row 16658`, `row 16772`, `row 16866 9684 9710 2 metal,metal1,acid1b`: the edge line (red 32-60) at x 9688-9694, poly colour from x 9698 (126/83/41, then 164/108/53) in both metal shots on all three rows. The loads' channels are 56 long, not 49 (the tracer had taken the line for one with the M rail's edge and left 7 px) |
+| W4: the neck of the lower load's plate (from review round 22) | no poly north of `P 9567,17396:9605,17468` but the tab `?P 9552,17372:9585,17398` | `P 9589,17372:9601,17398` (firm) and `?P 9568,17372:9591,17398` from it into the box; the tie `?B 9548,17365:9588,17399` as it was | `px.py col 9595 17352 17404 3`: poly (150-177/118-128/61-68; clean shot red-brown) from y 17373 down into the plate, its end line y 17364-17367, field north of it; `px.py row 17381 9540 9614 3`: the box's lines x 9558-9567 and x 9579-9588, its centre bare between them, poly x 9591-9597, its east line x 9600-9606, field from x 9609. The plate reaches its tie box from the east; whether it enters is as unresolved as before |
 | W4: the part of the column in the gap west of the W rail | `D 9440,17355:9512,17520` | `D 9458,17355:9512,17520` (under the rail) and `D 9440,17355:9460,17506` (the gap) | `px.py col 9449 17340 17532 4 metal,acid`: diffusion y 17492-17504, edge line y 17508-17514, field from y 17516 (180/161/82; stripped green over red); `px.py row 17498` against `row 17515 9428 9470 3` |
 
-`tools/sameconn.py d44a29a1` with every file, with `TRACE=eof` and with `TRACE=bc2`: `connections identical` each time;
-full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings.
+`tools/sameconn.py d44a29a1` with every file, with `TRACE=eof` and with `TRACE=bc2`: `connections identical` each time
+(the five diffusions, commit 985703b9), and the same against 00915c6f for the plates and the neck (commit d56cb359: Review,
+round 22); full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings.
 
 **Looked at and left as drawn**:
 
@@ -1147,9 +1150,10 @@ full extraction 2,580 nets, 5,421 transistors, 0 errors, 0 warnings.
   `px.py col 9480 16654 16698 2` and `col 9852 16784 16828 2 metal,metal1,acid1b` have the two edge lines at y 16662
   and 16689 (16793 and 16818), 27 apart, and the clean shot channel-bright y 16670-16684 (16800-16814). A length only
   (tracing guide, section 3: a row is not redrawn for its length).
-- The load plates (channels 10, 11, 13-15, 17-19 of the north rectangle): the tool's west edges 6-9 px off are the
-  edge lines of the thin metals x 9545-9557 and x 9716-9728 and of the M rail x 9640-9686 beside them; the plates' own
-  lines are within 5 px (`along` and `across` cuts of `cache/scratch/bc2/r15_wn_full.txt`; `r15_v1.png`, `r15_v2.png`).
+- The load plates of W2 (channels 10, 11, 13-15 of the north rectangle): the tool's west edges 6-9 px off are the
+  edge lines of the thin metal x 9545-9557 beside them; the plates' own lines are within 5 px (`along` and `across`
+  cuts of `cache/scratch/bc2/r15_wn_full.txt`; `r15_v1.png`, `r15_v2.png`). (Corrected 2026-12-26 06:15 +0000: this
+  line said the same of W3's plates, channels 17-19; they were 4-7 px narrow in the west and are in the table above.)
 - The foot gate of the second latch (channel 12): north of its row the block is a strip only 10 px tall between the
   pad's line and the gate's (`px.py col 9582 16790 16904 3`: plain y 16832-16838, red over green by 37 and 13); south of
   it diffusion x 9572-9590 and field from x 9605 (`px.py row 16886 9548 9644 3`). As drawn.
@@ -1917,6 +1921,58 @@ And the two resizes made before the review (commit 9e5a26b1) against the tip bef
 48185836`, `.venv/bin/python tools/sameconn.py 48185836` and the same with `TRACE=eof`: `connections identical`, all three.
 
 Round 21 (at df7bfec6): no findings that change a connection.
+
+### Round 22 (full review), 2026-12-26: run 15, R16 for what `trace/eof.txt` draws west of x 9960 and south of y 16300 (pieces W2, W3, W4)
+
+One fresh reviewer (Claude Fable 5.2) on commit 00915c6f, with the brief of `/trace6845` for a batch of three re-read
+pieces: the 15 + 11 + 9 channels as claims, the five resized diffusions (commit 985703b9) and that they alter no
+connection. Told to suspect: the five new ends and what lay on the old shapes (`bc4`'s diffusion at y 17052-17068, the
+land under the W rail at y 17518-17533); other diffusions in a gap beside a rail or a thin metal (arms, tongues, the
+widenings' north ends); the widening under gates A', B', D', E' against C'; C' drawn 14 long and the 6 px offset of the
+rows of D', E'; the clear's gate under the thin metal and its mirror; the foot gates; `u1`, `u2` and W4's channels 1-6,
+read by the tracer from the cuts and a 2x view; the NOR's gate ends and the pocket east of its second gate; anything
+undrawn. It made 31 images at 4-6x (`cache/scratch/bc2/review-22/`) and used `px.py`, `wl_edges.py`, `wl_open.py`,
+`tla_r16.py`, `amr_r16.py --gaps` and `sameconn.py`.
+
+Findings, both geometry only (the reviewer's words: "no findings that change a connection"):
+
+1. **An undrawn poly neck at x 9589-9600, y 17370-17396 (W4)**: the lower load's plate `P 9567,17396:9605,17468` runs
+   north beside its tie box, on the box's east side, where the trace had the uncertain tab `?P 9552,17372:9585,17398`
+   over the box's bare centre. Confirmed (`px.py col 9595 17352 17404 3`, `row 17381 9540 9614 3`: "Run 15", the
+   table). Fixed: the neck is drawn (`P 9589,17372:9601,17398`), the `?P` now leads from it into the box, the `?B` is
+   unchanged. The reviewer would also move the box's east edge to about x 9603: not done, the box's inside is as
+   unresolved as before and the tie stays through `?P` and `?B`. Same net (the plate's), no new transistor.
+2. **The three load plates of W3 have their west edge at x 9696-9698, drawn 9704, 9704 and 9701.** Confirmed
+   (`px.py row 16658`, `16772`, `16866 9684 9710 2`). Fixed: x0 9697 in all three. The tracer's notes had called them
+   within 5 px (corrected in "Run 15").
+
+Smaller offsets it gave, checked and left: W2's lower column's east edge about x 9512 against 9508 (4 px); W3's
+upper column's east edge "about 9867" against 9874: `px.py row 16804 9856 9884 2 metal,metal1,acid1b` has a line at
+x 9866-9868 in the clean shot with channel-bright poly on both sides of it (253/180/124 west, 184-195/133-146 east to
+x 9874) and the poly's end line at x 9878, the picture of the mirror at W2's gate C' (`row 16674`: a line at x 9464-9467,
+bright to x 9455), where the line is the mark beside the rail's edge (trap 4); `tla_r16.py` has the boundary at +3 to +4
+in four shots. As drawn.
+
+Checked by the reviewer and found as drawn: the five resized diffusions (each ends at its edge line with field beyond;
+`bc4`'s diffusion and the land under the W rail still joined); A', B', D', E' and their mirrors on the widening (poly
+unbroken from x 9442 to the rail), C' narrow with field west of it, the 6 px offset real; every stack gate right across
+its column; the clear's gate and its mirror, with field controls beside them; the pull-downs, foot gates, all loads,
+`u1`, `u2`, W4's column gates; in the NOR the slot of field with both stubs ending in it, gates 2 and 3 past the east
+edge x 9947, gate 1 past both ends; nothing else undrawn in four overviews. Not checked: the pocket east of the NOR's
+second gate's right leg and its framed box (`notes/blocks/eof.md`, Ambiguity 350; a width only); channel boundaries
+under the thin metals, readable in the clean shot only; the widenings' west edge at x 9433, merged with a thin metal's
+edge.
+
+The fixes of findings 1 and 2 (commit d56cb359) against the reviewed commit:
+
+- `tools/t.sh bc2 sameconn.py 00915c6f`: `connections identical`
+- `.venv/bin/python tools/sameconn.py 00915c6f`: `connections identical`
+- `TRACE=eof tools/t.sh bc2 sameconn.py 00915c6f` (the file that changed): `connections identical`
+
+And the five resizes made before the review (commit 985703b9) against the tip before them: `tools/t.sh bc2 sameconn.py
+d44a29a1`, `.venv/bin/python tools/sameconn.py d44a29a1` and the same with `TRACE=eof`: `connections identical`, all three.
+
+Round 22 (at 00915c6f): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
