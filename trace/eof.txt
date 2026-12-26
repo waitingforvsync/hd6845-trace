@@ -7604,7 +7604,8 @@ M 9600,16602 y16804 w=12               # output metal south to the pad of the fo
 # cells tl1_ua + tl1_ub with the thin metal at W's place (tl1's master + 6857,12103), and each tie reads as tl1's three firm
 # copies do, by the same commands (notes/blocks/bc4.md, "Run 6"; tools/bc4_flank.py). They were ? items copied from bc2's pair.
 D 9541,16603:9561,16631                # finger: from the strip north into the box (the strip's top line is only a saddle under the box:
-                                       # clean shot 122-130 at y 16624-16626 where the same line reads 35-43 west and 53-58 east of the box)
+                                       # clean shot 122-130 at y 16624-16626; a diffusion edge under the same metal on the same columns reads
+                                       # 82 (y 16504, y 16659), and the line beside the box 35-43 west, 53-58 east: review round 7)
 P 9541,16597:9561,16621                # the top band's tab south over it
 B 9538,16599:9564,16627                # tie (buried contact): tl1's `tua` (cream interior x 9545-9555, y 16611-16621, no hole; field west and east)
 D 9412,16623:9460,16654                # arm west, to under the box
@@ -7658,7 +7659,8 @@ P 9532,16707:9544,16740                # tab of the row south into the box (firm
                                        # y 16727-16736 between two dark bands, field from y 16748 (px.py col 9536 16703 16760 3)
 D 9536,16726:9557,16739                # the block's tip widened west into the box: only a saddle (clean shot 109-123 at x 9548-9551) between the
                                        # box's interior (x 9540-9547) and the strip under the thin metal
-B 9530,16722:9552,16742                # tie (buried contact): tl1's `tub` (it was ?B 9532,16721:9562,16748)
+B 9530,16722:9562,16742                # tie (buried contact): tl1's `tub` (it was ?B 9532,16721:9562,16748). Drawn to its ring: the ring's east
+                                       # line is the second saddle at x 9561 (140-143, on the box's rows only: review round 7)
 D 9552,16725:9566,16749                # the block's tip under the box
 D 9413,16703:9443,16763                # the west strip under the thin metal x 9420
 D 9428,16757:9438,16797                # its foot
