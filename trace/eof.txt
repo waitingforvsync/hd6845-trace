@@ -553,7 +553,7 @@ P 7666,7761:7721,7827                # the load's plate (channel 55 long, 26 wid
 P 7664,7822:7690,7856                # its tab down to the tie box
 B 7664,7832:7690,7854                # the tie: plate to the output node
 D 7513,7803:7545,7822                # the output node C west: diffusion wire from the column
-D 7490,7805:7520,7832                # under the box
+D 7490,7805:7530,7832                # under the box, and 10 px on east of it: the S line y 7830 runs to x 7528, the E line is x 7533 (busl run 21, R16)
 B 7490,7805:7518,7832                # buried contact onto the poly row y 7821
 P 7402,7821 x7518 w=19               # the output's poly row west (y 7812-7831)
 P 7385,7803:7420,7839                # its pad
@@ -938,7 +938,7 @@ N M 6514,7600 tl3_w3982
 @cell eof_dly
 # U2's build (master: U2). Load: a diffusion arm from the node north to a strip that runs east
 # under a long plate to the VCC box; the plate's tab comes down onto the node at the tie box.
-D 7546,8068:7603,8180                 # under the rail: VSS box (y 8068-8110), the gate, the node
+D 7546,8068:7603,8173                 # under the rail: VSS box (y 8068-8110), the gate, the node (its S line y 8174-8176; busl run 21)
 C 7568,8086
 P 7440,8114:7606,8136                 # gate row, to its end just east of the rail
 D 7488,8156:7556,8176                 # node west: the strip to the box
@@ -967,7 +967,8 @@ D 7488,8404:7556,8428                 # node west: the strip to the box
 D 7488,8404:7522,8442                 # under the box
 B 7486,8402:7524,8444                 # the output's buried contact (box 7490-7520, 8410-8442)
 P 7480,8418:7520,8439                 # the output's poly end in the box
-D 7594,8405:7734,8432                 # the load's strip: in the open, under the plate, to the VCC box
+D 7594,8410:7652,8423                 # the load's strip in the open: narrow (lines y 8407 and y 8426 to x 7638; busl run 21, R16)
+D 7650,8405:7734,8432                 # the strip where it widens, under the plate, to the VCC box
 D 7728,8374:7778,8432                 # VCC box
 C 7750,8408
 P 7666,8383:7722,8448                 # the plate (channel 56 long, 27 wide)
@@ -5537,7 +5538,7 @@ C 12768,6873 s=24x24
 D 12716,6938:12760,6952
 D 12702,6940:12724,6966
 B 12700,6938:12724,6968
-D 12795,6930:12822,6957
+D 12795,6937:12822,6957                # N line y 6934 (busl run 21, R16)
 D 12823,6903:12835,6936                # review round 91 (geometry only): at y 6903-6924 only x 12824-12833 is plain; x 12808-12822 is dark in both metal shots
 D 12816,6932:12835,6978
 D 12816,6956:12878,6980
@@ -5777,10 +5778,10 @@ P 7046,18707:7128,18744                # load block
 P 7106,18740:7128,18792                # its neck south into the tie box
 B 7103,18772:7136,18795
 D 7063,18772:7208,18824                # the node, west of the gate; east of it the VSS side
-D 7138,18677:7208,18780
+D 7138,18677:7202,18780                # E line x 7202-7203 in three shots (busl run 21, R16)
 D 7205,18780:7233,18822
 C 7203,18802 s=22x22
-D 7116,18820:7209,18875                # south of the lower band: the output box's region
+D 7116,18820:7202,18875                # south of the lower band: the output box's region (E line x 7202-7203; busl run 21)
 B 7116,18845:7145,18878                # the output box: the node onto clk_w's poly
 P 7159,18659:7184,18935                # the gate column
 P 7159,18917:7335,18935                # its row east to unit 2's output
@@ -5789,15 +5790,15 @@ N P 7250,18926 clk_w_n
 
 # ================================================================ run 80, piece drv2 (2026-11-30)
 # The inverter in front: clk_w_n = NOT clk.
-D 7304,18600:7368,18649
+D 7304,18600:7361,18649                # E line x 7361-7365 (busl run 21)
 C 7331,18624 s=40x26
-D 7304,18645:7343,18750
+D 7304,18645:7343,18740                # the stem; its S end is the line y 18742 at x 7312-7322 (busl run 21, R16)
 P 7284,18659:7355,18714                # load block
 P 7350,18696:7378,18712                # its tab east into the tie box
 B 7356,18694:7382,18724                # the tie box
-D 7340,18700:7445,18748
+D 7340,18700:7436,18748                # E line x 7436-7438 on rows 18712-18815 (busl run 21, R16)
 D 7421,18745:7436,18775
-D 7328,18745:7441,18832
+D 7328,18738:7436,18832
 C 7398,18797 s=22x22
 D 7311,18828:7350,18888
 D 7346,18828:7400,18870                # south of the lower band the diffusion runs on under the gate to a box east of it (x 7382-7398), as in unit 1
@@ -7140,7 +7141,7 @@ N M 11631,6890 vcc
 #     under the VSS rail, over the diffusion column x 11435-11476, to its end at x 11488
 P 11340,6901:11488,6921
 N P 11365,6911 tc2_sr_q
-D 11435,6843:11476,6956                # source box with the vss contact north of the gate, drain south
+D 11435,6853:11476,6956                # source box with the vss contact north of the gate, drain south (N line y 6851-6854 in four shots; busl run 21)
 C 11448,6862 s=24x24
 # --- the drain: a neck west to the buried-contact box under the thin metal; wl's column enters the box from
 #     the west by its hook
