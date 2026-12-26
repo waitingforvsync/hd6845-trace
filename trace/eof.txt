@@ -8198,7 +8198,8 @@ D 9668,17400:9700,17407                # one with run 115's VCC land (px col 967
 P 9704,17312:9742,17402                # the load's gate: salmon x 9706-9718 (rail's margin), red-brown x 9722-9742; dark lines across at y 17330, 17400
 P 9716,17288:9742,17314                # its top end, in the box
 P 9704,17290:9720,17314                # the salmon part runs on north beside the box to y 17290 (clean shot)
-?B 9714,17278:9754,17316               # tie: box x 9722-9747, y 17282-17312, heavy outline and light centre in all four shots; inside not resolved
+B 9720,17280:9752,17318                # tie and exit: centre x 9728-9738, y 17292-17304, drawn to its ring. bc4 run 9 (2026-12-26): firm; the tongue north
+                                       # of it is as wide as the box, the plate enters from the south (notes/blocks/bc4.md, "Run 9"; was ?B 9714,17278:9754,17316)
 P 9720,17400:9739,17545                # the column south (px rows 17450, 17520)
 P 9706,17540:9748,17578                # pad: ring x 9709-9748, bright centre x 9721-9730, y 17556-17564
 C 9727,17560 s=20x20
