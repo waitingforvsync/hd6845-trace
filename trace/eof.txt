@@ -4609,7 +4609,7 @@ P 10390,17387 x10596 w=14
 D 10546,17227:10588,17445
 # west of the rail the strip x 10521-10546 is diffusion from y 17263 to y 17425 only (review
 # round 61: a field notch y 17252-17263 and field y 17425-17446; px.py col 10533)
-D 10521,17263:10546,17425
+D 10521,17269:10546,17425
 C 10562,17255
 C 10562,17422
 M 10573,17227 y17590 w=50              # the VSS rail, over this unit only
@@ -4752,8 +4752,8 @@ N P 10470,17169 bc2_w14955
 # (M 10746,15270 y15746) come down the column. The plate's SW corner is tied to a tab of the column by a
 # buried contact box (10645-10672, 17212-17236); a notch of field x 10636-10645, y 17190-17212 between.
 D 10585,17152:10716,17190
-D 10613,17152:10636,17240
-D 10630,17214:10670,17240
+D 10613,17152:10629,17240
+D 10622,17214:10670,17240
 B 10645,17212:10672,17236
 P 10645,17134:10688,17236
 D 10713,17144:10772,17190
@@ -4809,8 +4809,8 @@ N M 10311,16400 ck_out
 # contact (10745,17340); the plate's SW corner is tied to a tab of the column by a buried contact box
 # (10645-10672, 17387-17411). So eof_w17345 = NOR(h_eq_r1_n, eof_w16040) has its depletion load.
 D 10585,17327:10716,17365
-D 10613,17327:10636,17415
-D 10630,17389:10670,17415
+D 10613,17327:10629,17415
+D 10622,17389:10670,17415
 B 10645,17387:10672,17411
 P 10645,17309:10688,17411
 D 10713,17319:10772,17365
@@ -4922,7 +4922,7 @@ B 10626,16880:10652,16904
 M 10683,16889 y17035 w=26
 P 10666,17018:10700,17052              # the end pad (10683,17035)
 C 10681,17040 s=20x20
-P 10683,17036 x10622 w=22
+P 10683,17031 x10622 w=22
 N M 10683,16950 eof_w16889
 # The node's west exit, of run 55's build: a buried contact box (10497-10520, 16812-16838) at the strip's
 # north end and a poly row y 16814-16830 west under the thin metal x 10476-10492 (no contact: the metal's
@@ -4977,7 +4977,7 @@ N D 10512,17020 eof_w16996
 # over a diffusion x 10620-10650 that joins the node (north) to a diffusion y 17052-17068 (south), which is
 # the rail's vss diffusion come out east from under the rail; the row ends as a cap x 10600-10616 (the
 # dark line x 10613-10619 across the poly in all four shots is the channel's west edge).
-P 10683,17036 x10600 w=22
+P 10683,17031 x10600 w=22
 D 10620,17010:10650,17054
 D 10584,17052:10650,17068
 # The load: a plate x 10660-10714, y 16936-16990 (under piece u16864's output metal, no contact) over a
@@ -5035,8 +5035,8 @@ D 10596,16686:10716,16708
 # the column x 10605-10628 first drawn lies on field
 D 10628,16700:10646,16760
 B 10625,16728:10652,16760
-P 10640,16744 x10660 w=20
-P 10652,16662:10712,16756
+P 10640,16744 x10670 w=20
+P 10662,16662:10712,16756
 D 10713,16682:10772,16730
 C 10745,16705
 M 10746,16640 y16810 w=48              # the VCC rail, on north from piece u16864's stretch
