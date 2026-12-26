@@ -7373,3 +7373,8 @@ shot: metal on both sides of one dark line at y ~7392, as described; the other s
 and in no Queue row, as at the last pass (the picture not looked at again).
 
 `out/` is rebuilt whole: `rdp3`'s floor-plan fragment has a new block (the two rails), and the numbers of the blocks after it move by one.
+
+## 2026-12-26 14:11 UTC  The guide takes `busl`'s line on resizing
+
+Decided by the user after the handoff pass above: `notes/tracing-guide.md`, section 5, says to begin the wider piece of a split strip clear of the poly, and to
+read the W/L in the extraction afterwards, since `tools/sameconn.py` says nothing about sizes. Nothing else changes.

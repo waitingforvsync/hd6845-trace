@@ -1143,6 +1143,10 @@ A 100,100:150,150 kind=clamp           # mark a transistor here: clamp, field (b
 - Edge positions are uncertain by about 3 px. Draw shapes that must connect with a
   clear overlap, and shapes that must not with a clear gap (5 px or more). Slivers
   where edges nearly coincide produce warnings.
+- **Resizing a shape** (user, 2026-12-26, from `busl` run 21). When a strip is split because its width changes at a
+  poly's edge, begin the wider piece clear of the poly: 2 px of it left under a load's gate make the channel wider.
+  Afterwards read the transistor's W/L in the extraction (`tools/netlist.py`): `tools/sameconn.py` compares
+  connections and says nothing about a size.
 - Repetition: `@cell NAME tag=T ... @end` defines a cell at its master position;
   `@inst NAME dx,dy [mx=X] [my=Y] [rot=DEG o=x,y] tag=T` places a copy. A label
   containing `{}` gets the tag. **Prefix cell names with your block name.**
