@@ -389,6 +389,11 @@ The `?` items of the region (re-read item R12), by box; `T` numbers are run 6's 
    flags of `tools/bc1_r16.py` in `eof`'s rectangles here; the M rail's piece y 17540-18520 and the VCC lands under it
    are probably drawn 6-8 px east, as `bc2` run 17 found further north).
 
+Practical, for a run here whose trace changes are all in `trace/eof.txt` (run 6): ship `notes/blocks/bc4.md` in a commit
+**before** the `Fix eof:` commit, or the merge gate's check 8b sees no model for `bc4`. `tools/costs.py` books each
+response to the packages of the next commit, and in run 6 every stretch of work was followed first by a commit of
+`trace/eof.txt` alone (the notes' commit came 7 s later, in the same second as the response that shipped it).
+
 ## Review
 
 ### Round 1 (full review), 2026-11-27: run 1, piece `dec`
