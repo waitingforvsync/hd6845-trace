@@ -430,3 +430,47 @@ this run's); the port (10845,4676) beyond its continuity (a cut on a continuous 
 R19); strips under about 9 px; the 167 slivers beside a metal one by one (covered by its own scan only).
 
 Round 1 (at 1fc31733): no findings.
+
+**Round 2: full review of run 3** (2026-12-26, one fresh Fable reviewer; a batch of five re-read pieces, A to E of
+section "Run 3": the ten poly stretches of `trace/r9m.txt`, Re-read item R13). Told to suspect: in A which row each
+leg under the metal x 5078-5127 joins, and the short gaps that keep the nets apart (east of the row y 2596's end,
+between the two legs at y 2641, beside `tl5`'s pad (5038,2685), the corner (5175,2550-2596)); in B a row stepping
+exactly one track under a rail, the column x 6058 against its neighbours, a contact where a bus metal crosses it
+(y 4528); in C whether the row y 4459 takes part in the step at `cdp1`'s west edge, the end of the row y 4676 beneath
+the metal x 8196-8222, both rows under the rail x 7944-7992; in D which row `c4l3` is on each side of the nest of
+diagonals, and a row ending under the supply metal; in E a break, a pad or a branch on the column's 810 px, and its
+join to `amr`'s poly.
+
+What it checked (20 images in `cache/scratch/r9m/review-2/`):
+- A: both legs join the rows as drawn (`tools/px.py col` at x 5084, 5106, 5126: the clean shot and chip 2's edge lines
+  agree). The four gaps are field in all four shots: x 5146-5156 at y 2596, x 5098-5120 at y 2641, x 5064-5070 beside
+  `tl5`'s pad; the corner at x 5175 is continuous to `eof`'s row. No contact hole under the metal. The rows are
+  straight under the supply metal x 4949-4995 in both chips. Views `a1`-`a3` at 4x.
+- B: all six rows straight under the three rails and the two thin metals between (text maps of the clean shot and
+  both metal shots); the rows y 4527 and y 4740 continuous in the open in chip 2. The column x 6058 straight, no hole
+  at any of its six crossings; y 4528 tested in all three stripped shots against the pad (6059,4440). Views `b1`-`b4`.
+- C: the row y 4459 takes no part in the step: field at (8352, 4479-4485), poly on to x 8390. The row y 4676 ends at
+  x about 8198 on `tc2`'s column: field at x 8202-8220 in the clean shot and chip 2's stripped shot, no edge line at
+  (8209, 4650-4702) in either metal shot. Nothing steps under the rail x 7944-7992 or the metal x 8113-8170. Views
+  `c1`-`c4`.
+- D: fifteen cuts (`tools/rab_cuts.py`, three shots) and views `d2` (4x, clean shot), `d3` (3x, chip 2's metal shot):
+  `c4l3` goes from y 4676 to y 4740 between `c4l2` and `sl_eq_r5`; no row ends or starts under the metal; straight
+  across x 10830-11334 in both chips; the metal y 4742 followed pad to pad.
+- E: both edge lines of the column found on 316-331 of 321-336 rows under the supply metal and on 449-455 of 456 above
+  it, in both chips (`tools/eof_edgepair.py`; shifted controls 0-37). No break, branch, pad or hole; continuous into
+  `amr`'s pad.
+
+Findings: none. Two remarks, geometry only, nothing changed:
+- The column x 12782 (piece E): its two edge lines are at x 12774-12776 and x 12796-12798 in both metal shots
+  (`tools/px.py row 4900 12766 12804 2 metal,metal1`, the same at y 5400), so the body is centred near x 12785 and the
+  item `P 12782,4738 y5550 w=16` (x 12774-12790) lies about 3-4 px west on it. Left as drawn: within the edge
+  uncertainty, wholly on the poly, and on one centre line with `amr`'s `P 12782,5540 y5590`.
+- A yellowish tint of chip 1's clean shot at (4949-4965, 2560-2587), between the rows y 2548 and y 2596 under the
+  supply metal (195/146/97 against pink 203/118/121): no outline, green in chip 2's stripped shot, no edge line in
+  either metal shot. Not a leg.
+
+Not checked by the reviewer: the rest of the region for undrawn features (only the neighbourhood of each stretch);
+`tools/unsure.py` (the file has no `?` item). Chip 2's stripped shot is unreadable beside the column at y 5260-5480;
+chip 2's reading there is its metal shot's edge lines.
+
+Round 2 (at 534773e8): no findings.
