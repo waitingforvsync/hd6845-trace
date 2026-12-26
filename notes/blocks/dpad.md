@@ -397,6 +397,32 @@ bond-ball shadow, the undrawn comb and D7's protection (in Not done).
 
 Round 1: no findings.
 
+Round 4 (full review of run 2's batch, 2026-12-26 03:42 +0000, a fresh agent on Claude Fable 5.2, at d897999a; pieces: R11's sixteen
+contact cases, the merge of row J into I' (R100), the supply pieces at the rails' ends (R93), the new ports file). Told to suspect:
+whether the dark line at y ~7392 between I' and J is a gap between two metals, in every copy; the straps at their pads (trap 16) and
+where the pull-up strap crosses the pull-down tab and the poly piece (traps 22, 26); a break among the dark lines across the wide bars;
+chip 2's blot over D0's right group; a copy that differs from the master; bare ground under the band or the rail at their ends, and a
+contact under the band's west margin. It checked, at 4x or more and with `tools/px.py` columns at all eight copies:
+- the merge: one dip of 6-8 px (red 50-90) with metal over 200 on both sides in both metal shots at every copy (columns x 18765 and
+  18795); the same dip at its control, the diffusion edge under the neck at (18940,6733) (8 px, minimum 71/59); at its gap control, row
+  I's column against J at x 18700, two lines 20 px apart with bare ground between; the clean shot under J at (18780,7405) green in all
+  eight copies, as field is under the VCC band far from a metal's edge, and pink west of x 18745, where J has an edge of its own;
+- the bars, the neck and rows J, C and I': no stretch over 11 px without metal in both chips at any copy (D0's blot read in chip 1
+  and at D1); 27 gaps, among them every "apart" of the brief: no bridge in either chip at any copy;
+- the straps: each pad with a ring and a hole or pits in the clean shot; the pull-up strap leaves its top pad across one 6 px line;
+  over the pull-down tab the clean shot is flat tan without pits, over the poly piece solid salmon, the strap keeps its width and has
+  no ring; no arm leaves either flank at any copy;
+- the band unbroken from y 5850 to 19350 and into `padring`'s pieces at both ends; the rail from y ~6068 to `padring`'s foot at
+  y ~18995; no drawn contact in x 17900-17943 beside a protection; about half the lines of `ports.d/dpad.txt` against the trace.
+No finding. Weaker, in its words: the pull-down strap's exit from its top pad at (17815, 6946-6962), where the ring and the pad's poly
+edge lie 10 px apart and merge into 16-20 px of dark in chip 2 at D0 and D5 (accepted: the hump between is brighter than ground in
+chip 1 at every copy and in chip 2 at D1-D3, and 10 px is too narrow for a gap); one-chip readings at D2's pull-up strap (chip 1 dim
+at y 10578-10605) and D5's G-K and H-J bars (chip 2 blemishes), the other chip continuous each time; the straps' crossings at D1-D7 by
+text tools only but for one view of D2. Not checked: `tools/unsure.py`, `tools/follow.py`, `tools/opendiff.py`; D7's protection and the
+undrawn comb; the ports' places in the photos. Images: `cache/scratch/dpad/review-4/`.
+
+Round 4 (at d897999a): no findings.
+
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
 `d_hiz`'s contact candidates along it (y 9290-9573, 11168, 14500, 14798, 16754, 16827) are looked at
