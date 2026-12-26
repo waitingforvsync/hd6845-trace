@@ -15,7 +15,8 @@ datapath down to the VCC pad.
 **Run 14 (2026-12-26) was a re-read, R16, of what `trace/eof.txt` draws in the part's own strip** (`eof` is a closed
 prefix; "Run 14"): its 25 channels in x 9000-11000, y 14050-16500 (five units on the rail x 10548-10598; the latch
 under the rail x 9806-9862 and the inverter below it) are channels as drawn in the chip-2 shots. Two sizes corrected
-in `trace/eof.txt` (a load plate 10 px too wide, a stack 8 px too wide); no connection changed.
+in `trace/eof.txt` before the review (a load plate 10 px too wide, a stack 8 px too wide) and two from it (a node
+8 px too tall each way, a stack's foot 8 px short); no connection changed. Review round 21.
 
 ## Not done
 
@@ -1049,8 +1050,10 @@ block left, `eof`, which is a closed prefix; its Queue row gives what `eof` drew
 
 | group | where | channels (`tools/tla_r16.py X0 Y0 X1 Y1 --file eof --channels`) |
 |---|---|---|
-| E: five units on the VSS rail x 10548-10598 and the VCC rail x 10722-10770 (`eof` runs 17, 60-69) | x 10490-10772, y 14598-16636 | rectangle `10460 14600 10760 16600`, channels 1-12: unit T (y 14598-14790: 5, 6, 9), the unit at y 15751-15880 (4, 11), at y 15876-16052 (2, 3, 8), at y 16228-16357 (1, 12), at y 16496-16636 (7, 10) |
+| E: five units on the VSS rail x 10548-10598 and the VCC rail x 10722-10770 (`eof` runs 17, 60-69) | x 10490-10772, y 14598-16636 | rectangle `10460 14600 10760 16600`, channels 1-12: unit T (y 14598-14790: 5, 6, 8), the unit at y 15751-15880 (4, 11), at y 15876-16052 (2, 3, 9), at y 16228-16357 (1, 12), at y 16496-16636 (7, 10) |
 | W1: the latch of `eof` run 107 under the rail x 9806-9862, and the inverter below it (run 115) | x 9690-9940, y 15950-16500 | rectangle `9400 16000 9960 16600`, channels 7-19 (1-6 are the second latch's, run 109: not read here) |
+
+The numbers are the tool's on the trace as it is now (it numbers west to east, so the corrections below moved three: review round 21).
 
 **Method.** `tools/tla_r16.py ... --file eof --all --layers metal,metal1,acid,acid1b` cuts every channel along and
 across its gate: each boundary of the drawn channel against the nearest dark line of each shot, and the class of each
@@ -1062,13 +1065,16 @@ drawn. Every hit and every boundary 6 px or more off in two shots was then read 
 
 **Result: all 25 are channels as drawn** (poly crossing a diffusion that is seen on both flanks, with the diffusion's
 two edge lines across the poly within 9 px of the drawn boundary in at least three shots). No gate is poly over
-field, no drawn diffusion is field, and nothing undrawn was found in the two rectangles. Two shapes were resized in
-`trace/eof.txt` (commit 9e5a26b1, a named fix; geometry only, `connections identical` three ways: Review, round 21):
+field, no drawn diffusion is field, and nothing undrawn was found in the two rectangles. Four shapes were resized in
+`trace/eof.txt` (named fixes, geometry only, `connections identical` three ways each time: the first two in commit
+9e5a26b1, before the review; the last two in d36ee721, from the review, round 21):
 
 | what | was | is | evidence |
 |---|---|---|---|
-| the load plate of the unit at y 15876-16052 (east channel 8) | `P 10652,15925:10712,16019` | `P 10662,...` (its tab `P 10640,16007` to x 10668) | `px.py row 15934 / 15961 / 15990 10640 10672 2 metal,acid,metal1`: the plate's edge line (red 71-99) at x 10658-10661 in all three shots at all three heights, poly colour from x 10664, field (160/139/84) or the bare strip (170/135/91) at x 10640-10654. The load's channel is 50 long, not 60 |
-| the upper stack of the latch (west channels 16, 17: gates y 16077-16095 and 16119-16137) | `D 9824,16053:9896,16155` | `D 9832,...` | the cuts along both rows: a line at x 9830-9831 in all four shots; in the clean shot the rows are channel-bright (235-238/166-174/117-120) only from x 9835, and `s_stackW.png` (4.6x, four shots) has pink field west of the line from y 16095 to y 16140. Both pull-downs are 64 wide, not 72 (R35(b) says the same of the master) |
+| the load plate of the unit at y 15876-16052 (east channel 9) | `P 10652,15925:10712,16019` | `P 10662,...` (its tab `P 10640,16007` to x 10668) | `px.py row 15934 / 15961 / 15990 10640 10672 2 metal,acid,metal1`: the plate's edge line (red 71-99) at x 10658-10661 in all three shots at all three heights, poly colour from x 10664, field (160/139/84) or the bare strip (170/135/91) at x 10640-10654. The load's channel is 50 long, not 60 |
+| the upper stack of the latch (west channels 17, 18: gates y 16077-16095 and 16119-16137) | `D 9824,16053:9896,16155` | `D 9832,...` | the cuts along both rows: a line at x 9830-9831 in all four shots; in the clean shot the rows are channel-bright (235-238/166-174/117-120) only from x 9835, and `s_stackW.png` (4.6x, four shots) has pink field west of the line from y 16095 to y 16140. Both pull-downs are 64 wide, not 72 (R35(b) says the same of the master) |
+| the latch's upper node west of the stack (no gate on it) | `D 9784,16145:9874,16187` | `D 9784,16150:9874,16179`, and the third pull-down's `D 9822,16180:...` drawn up to y 16172 so that it stays on the node | `px.py col 9800 16136 16192 3` and `col 9816 ... 2` (`metal`, `metal1`, `acid`, `acid1b`): edge lines at y 16148-16151 and y 16181-16184, diffusion colour (170/131/83; tan in the clean shot) only between y 16154 and y 16177 |
+| the foot of the latch's lower stack, south of gate 2 | `D 9817,16295:9894,16407` | `D 9817,16295:9894,16415` | `px.py col 9878 16392 16424 2 metal,metal1,acid1b`: gate 2's poly to y 16396, its edge line y 16400-16404, diffusion (173/138/82) y 16408-16414, the foot's edge line y 16418-16422. The 8 px drawn south of the gate were 16 |
 
 **Looked at and left as drawn** (each would have been a size only):
 
@@ -1086,7 +1092,7 @@ field, no drawn diffusion is field, and nothing undrawn was found in the two rec
   no outline, a little redder than the tool's limit beside a rail or a diffusion (`s_h1.png`, `s_h2.png`). The others
   of the two lists are slivers 3-9 px wide along an edge line.
 - Edges 4-5 px off, inside the 3 px of an edge line's uncertainty and the rule that a shape is drawn to the inside of
-  its lines: the lower stack `D 9817,16295:9894,16407` (lines at x 9818-9820 and x 9898-9899), the east edge of
+  its lines: the lower stack's sides (`D 9817,...:9894,...`: lines at x 9818-9820 and x 9898-9899), the east edge of
   `D 10540,16526:10592,16636` (line at x 10588-10591), the load plates of the latch (`P 9702,...`: line at x 9695-9696).
 
 **Not read in this run** (R16, `trace/eof.txt`, same strip and south of it): the second latch (`eof` run 109, x 9290-9691,
@@ -1793,6 +1799,56 @@ neighbour disturbed; `sameconn.py dcbe71a6` says `connections identical` for `bc
 frame near (9936,17345) is as the notes now describe it.
 
 Round 20: no findings.
+
+### Round 21 (full review), 2026-12-26: run 14, R16 for what `trace/eof.txt` draws in the strip (pieces E and W1)
+
+One fresh reviewer (Claude Fable 5.2) on commit df7bfec6, with the brief of `/trace6845`: the 12 channels of piece E and
+the 13 of piece W1 as claims, the two edges changed before the review, and the two changes altering no connection.
+Told to suspect: the two changed edges (the plate's tab still on the plate and the tie box; the stack still on the VSS
+box and the node); W1's channels 7-11 and 19, read by the tracer from the tool's cuts and one 2.6x view only; gates
+partly under a rail; the edges found 4-5 px off and left; a diffusion beside a gate that does not reach the poly;
+anything in the open in no trace file. It made 18 four-shot views at 3.2-6x (`cache/scratch/bc2/review-21/`) and used
+`px.py`, `wl_edges.py`, `tla_r16.py`, `wl_open.py`, `railprof.py`.
+
+Findings, all geometry or comment only (the reviewer's own words: "no findings that change a connection"):
+
+1. **The channel numbers in "Run 14" were stale**: the two resizes changed the tool's west-to-east order (E: 8 is unit
+   T's load and 9 the load at y 15946-15977; W1: 16 is the row y 16465-16485 and 17, 18 the upper stack). Confirmed
+   (`tla_r16.py ... --channels` on the branch); the table and text are corrected. A comment.
+2. **The latch's upper node `D 9784,16145:9874,16187` was about 7 px too tall each way west of the stack** (clean shot tan
+   only at y 16154-16174 at x 9816). Confirmed with `px.py col 9800` and `col 9816` in four shots (edge lines y 16148-16151
+   and y 16181-16184). Fixed: `D 9784,16150:9874,16179`, and `D 9822,16180:9864,16220` drawn up to y 16172 so that the
+   third pull-down stays on the node. No gate lies on the part that changed. Geometry only.
+3. **The lower stack's foot east of x 9866 runs to about y 16416**, drawn to 16407. Confirmed (`px.py col 9878 16392 16424
+   2`: diffusion at y 16408-16414, its edge line y 16418-16422). Fixed: `D 9817,16295:9894,16415`. Geometry only.
+4. **The plates of the units at y 15876-16052 and y 16496-16636 have their east edge line at x 10717-10718, drawn 10712.**
+   Measured again (`wl_edges.py row 15961 10690 10740`, `row 16536`, and unit T's `row 14703` as the control): the line's
+   centre is at x 10717-10718 in three shots and x 10715 in the clean shot, so its inside is x 10714; the plates are
+   drawn 2 px inside that, within the 3 px of an edge and by the rule that a shape is drawn to the inside of its lines
+   (unit T's, drawn to x 10716, has the same line). Not a fault: left as drawn.
+
+Checked and found as drawn: the plate `P 10662,...` (edge line x 10659-10661 at three heights in three shots; at y 16007
+poly unbroken from the tie box's east line into the plate); the stack `D 9832,...` (edge x 9830-9832 on both rows and
+between them, tan on into the VSS box above and the node below); all 12 + 13 channels (edge lines across each gate within
+5 px of the drawn extent, diffusion on both flanks; the load strips cut at two x per plate and beside it; the wide plate
+at four x; the rail pull-downs channel-bright right across under the rail, the poly passing the diffusion's edge at each
+end); the clear's row is a channel at x 9886-9921 only; no extra transistor (the rows y 16369-16391 and y 16373-16395 are
+two polys with field at x 9792-9800; no poly on the strip x 9786-9800 beside the wide plate; no diffusion under the thin
+metal x 10477-10491 at row y 16303); the three "D-not-drawn" patches are field. Not checked: the `?` ties of W1's loads,
+the supply contacts beyond their rings, metal continuity, W1's channels 1-6; the narrow bands between a node box and a
+gate row (unit T, y 14715-14727, and its like) and the 13 px west of the vertical plates cannot be classed by colour and
+rest on the outlines running through.
+
+The fixes of findings 2 and 3 (commit d36ee721) against the reviewed commit:
+
+- `tools/t.sh bc2 sameconn.py df7bfec6`: `connections identical`
+- `.venv/bin/python tools/sameconn.py df7bfec6`: `connections identical`
+- `TRACE=eof tools/t.sh bc2 sameconn.py df7bfec6` (the file that changed): `connections identical`
+
+And the two resizes made before the review (commit 9e5a26b1) against the tip before them: `tools/t.sh bc2 sameconn.py
+48185836`, `.venv/bin/python tools/sameconn.py 48185836` and the same with `TRACE=eof`: `connections identical`, all three.
+
+Round 21 (at df7bfec6): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-20)
 
