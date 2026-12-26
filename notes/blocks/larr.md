@@ -34,7 +34,7 @@ each read in both metal shots by trap 16's tests; nothing redrawn ("R11: the con
 Twelfth run (2026-12-26): **re-read item R16 for what `trace/eof.txt` draws in the east column** (x 3870-4670,
 y 11130-18050; `eof` is a closed prefix, so the region's claim did it): its 140 channels, ten in each row
 (cells `eof_yi`, `eof_yg`, `eof_pd`, `eof_ol`, `eof_ld`, `eof_mx`), are channels as drawn in the chip-2 shots in
-all fourteen rows; one diffusion outline of `eof_ol` corrected by 6 px in `trace/eof.txt`, no connection
+all fourteen rows; two diffusion outlines of `eof_ol` corrected by 6 and 5 px in `trace/eof.txt`, no connection
 changed ("R16: the channels `trace/eof.txt` draws in the east column"; `tools/larr_r16.py`).
 
 ## Inventory
@@ -1162,7 +1162,7 @@ every channel in the chip-2 shots, not of a doubtful method.
 | 10 | `eof_ld` | x 4566-4632, y 11711-11734 | the transistor gated by `eof_w15998`'s row band |
 
 **Result: all 140 are channels as drawn (traced), in every row; no connection changed; one diffusion outline
-corrected in `trace/eof.txt`** (commit 26e565b6, below).
+corrected in `trace/eof.txt` before the review and one from it** (commits 26e565b6 and 95bb6bf4, below).
 
 How it was read.
 
@@ -1225,6 +1225,29 @@ col 4108 / 4115 / 4124 / 4132 11800 11880`; `cache/scratch/larr/r12_body_l.png`,
 4102,11838:4122,11849` to the cell (commit 26e565b6). No channel's size changes: the stub's channel ends at
 x 4101 on the active that was already drawn to y 11850. `tools/sameconn.py a194a18e` with every file, with
 `TRACE=eof` and with `TRACE=larr`: `connections identical`.
+
+**Corrected from the review (round 16, geometry only)**: the two tab columns of `eof_ol` between the west strap
+and the plates (`D 4127,11620:4146,11700`, `D 4127,11737:4146,11843`, and the lower body `D 4100,11783:4146,11843`
+on the same rows) were drawn 3 px past the centre of their east edge line. The line is at x 4142-4144 in both
+metal shots and chip 2's stripped shot in all fourteen rows (the rows y 11672 and y 11815 of the master, with
+`tools/wl_edges.py`'s finder; the stripped shot has the stem's or plate's own line at x 4148 beside it in six
+rows), and the clean shot's tan ends at x 4139-4140 (`tools/px.py row 11674 4120 4156 2`). Drawn to x 4141
+(commit 95bb6bf4). The tabs still reach their tie boxes through `D 4127,11682:4167,11700` and `D
+4127,11824:4167,11843`. `tools/sameconn.py dc61d439` with every file, with `TRACE=eof` and with `TRACE=larr`:
+`connections identical`. Not re-measured: the upper body's east edge above the band (`D 4100,11615:4148,11656`,
+y 11615-11620).
+
+**Three gate rows of `eof_pd` are drawn to the centres of their edge lines, not to the inside** (review round
+16; tracing guide, section 3: said here, not redrawn): PA (`P 4094,11654:4124,11779`, 30 wide; lines at x 4095
+and x 4124 in chip 2's shots, x 4097 and x 4122 in chip 1's metal shot; the clean shot's poly x 4101-4121), the
+bar (y 11654-11683; lines y 11656 and y 11683-11684) and the C's top bar (y 11755-11782; lines y 11755 and
+y 11782). The cell's other rows are drawn inside their lines (stem and west strip 22, arm 25). So the extracted
+lengths of channels 4 and 5 are about 5 px long on those three parts against the rest of the trace.
+
+Blemishes in the rows, each read in the other shots (review round 16): chip 2's metal shot, row s12, a dark
+blot over x 4478-4535, y 11780-11850 (master coordinates; the pad of `eof_ga`'s contact and the strip's west
+part); chip 2's stripped shot, residue over the east end of the Z's east band in rows s10, s11 and s13; chip
+1, row s11, a blemish on the strap at x 4590-4615, y 11825-11870; and item f above.
 
 Sizes left as they are, within the drawing rule (to the inside of the edge lines). Of the tool's 165 edges,
 those whose median line over the rows is 6 px or more from the drawn place, or missing, in two shots are items
@@ -1975,6 +1998,56 @@ on the same bar, rim and ring as the south side. C, D and piece 5 were read at o
 crossing of the band was not read in chip 2's stripped shot.
 
 Round 15 (at a206dcb1): no findings.
+
+### Round 16 (twelfth run): full review of the R16 re-read of `eof`'s channels in the east column, 2026-12-26
+
+One fresh reviewer (Fable 5.2), the round-1 brief, on commit `dc61d439`; 47 images in
+`cache/scratch/larr/review-16/`, the rest text tools. The piece: the 140 channels that `trace/eof.txt` draws in
+x 3870-4670, y 11130-18050 (cells `eof_yi`, `eof_yg`, `eof_pd`, `eof_ol`, `eof_ld`, `eof_mx`, fourteen rows) and
+the one rectangle added before the review (`D 4102,11838:4122,11849`, commit 26e565b6).
+
+Told to suspect: the neck of `eof_mx` (classed "field" by `tools/tla_r16.py`; field there would leave channel
+8's west band without a source); whether the strip y 11838-11852, R1 and the N band are diffusion; what the
+tracer's cuts may have missed (rows short of or past a rail's edge line, plates' far ends, caps, diffusions in
+open gaps beside a rail, a box's end under a rail), with the load plate's west edge beside the VCC rail, the
+plates and tab columns of `eof_ol`, D_w and the notch, the C's inner box and the stub's cap, and the Z's east
+band named; the new rectangle; the rows s0, s6, s9 and s13, since the tracer had looked at pictures of the
+master row only.
+
+What it checked (4x and more, two shots or more, with profiles): the neck in all fourteen rows (one outline
+round N's line, the neck and the strip; a flat plateau y 11822-11846 down the neck with no line across); the
+strip y 11838-11852 (field north of it, pink in the clean shot at y 11828-11830; the channel south); the N band
+and R1 in the master row (diffusion strips between lines, one with the tan under rail F); the load plate's
+west edge (x 3881-3882; the rail's own edge x 3873-3877); the east caps of both `eof_mx` gates (active edge
+x 4654-4656, band ends x 4667-4669, in both metal shots and the clean shot); the Z's east band; the new
+rectangle (edge line y 11852-11853 on x 4112, y 11844-11846 on x 4130; it touches nothing new); in `eof_pd`
+the C's inner box (open east into the body), the stub's cap (to about y 11863, over field), D_w (diffusion)
+and the notch (field); the plates of `eof_ol` in the master row, `eof_ld`, `eof_yg`. `tools/wl_open.py` and
+`tools/railprof.py` gave only flank, fringe and known tool effects; `tools/cellcheck.py` against the master in
+four shots gave 1-2.5 % poor blocks (4.8 % for s10 and s11 in the stripped shot), all contacts, fringes or
+blemishes; row views of s0, s1, s6, s9 and s13 and eight mosaics of the fourteen rows show the rows alike.
+
+Findings, none of which changes a connection:
+
+1. **Three gate rows of `eof_pd` are drawn to the edge lines' centres** (PA 30 wide, the bar, the C's top
+   bar). Confirmed from the tracer's own cuts (`tools/larr_r16.py --cut pd_row_dw pd_bar pd_stub`: lines at
+   x 4095 / 4124, y 11656 / 11683, y 11754 / 11782). Geometry only (gate lengths). Not redrawn, by the guide's
+   rule for a row's length; written into the section above.
+2. **The upper tab of `eof_ol` ends at about x 4139 in the clean shot, drawn 4146.** Confirmed, and the lower
+   tab is the same: the edge line is at x 4142-4144 in three shots in all fourteen rows. Geometry only (the
+   same node). Fixed: the two tabs and the lower body drawn to x 4141 (commit 95bb6bf4).
+3. **Three blemishes the notes did not name** (chip 2's metal shot in s12, the stripped shot's residue in s10,
+   s11 and s13, chip 1 in s11). Notes only; written into the section above.
+
+`tools/t.sh larr sameconn.py dc61d439`: `connections identical`.
+`.venv/bin/python tools/sameconn.py dc61d439`: `connections identical`.
+(`TRACE=eof .venv/bin/python tools/sameconn.py dc61d439`: `connections identical`.)
+
+Could not check, or did not: the contacts, buried ties and metals of the six cells (not this round's
+question); the plates of `eof_ol` under rail G outside the master row; `eof_yi` and `eof_yg` outside the master
+row beyond cuts, `cellcheck.py` and low-zoom views; the full `tools/tla_r16.py` run (only `--channels`).
+
+Round 16 (at dc61d439): no findings that change a connection.
 
 ## Not done
 
