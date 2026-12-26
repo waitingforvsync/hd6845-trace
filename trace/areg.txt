@@ -38,11 +38,18 @@ B 16036,13801:16070,13846          # load gate (= lower row) tied to the output 
 # Supply rails over the inverters
 # VSS rail: enters at the top (x 16122), passes the right edge of the register cell, comes
 # down two diagonals and runs over the left ends of the inverters (contacts to the five
-# ground rails). Ends at y 14625.
-M 16122,12900 y13335 16030,13450 y13595 15950,13700 y14625 w=50
+# ground rails). Ends at y 14616.
+# Run 3 (R6, 2026-12-26): one metal over its whole length. Redrawn on its edge lines: verticals x 16097/16152,
+# x 16011/16065, x 15924/15977; both diagonals are at 45 degrees and as wide as the verticals (edge lines
+# x+y = 29441 / 29515 and 29614 / 29690; tools/areg_r6.py ext). It was a path of width 50 whose diagonals lay up to
+# 20 px west of the body; the end's edge line is at y 14614-14617 (was drawn to 14625).
+M [ 16097,12900 16152,12900 16152,13363 16065,13450 16065,13625 15977,13713 15977,14616 15924,14616 15924,13690 16011,13603 16011,13430 16097,13344 ]
 N M 15950,13900 vss
 # VCC rail of the inverters: enters top right on a diagonal, runs over their right ends
-M 16282,12900 16210,12970 y13395 16168,13475 y14700 w=52
+# Run 3 (R6): one metal. Redrawn on its edge lines: verticals x 16184/16239 and x 16141/16195, the two diagonals at
+# 45 degrees (x+y = 29136 / 29212 at the top, where rdp3's piece arrives, and 29614 / 29690): the lower diagonal
+# begins at y 13430-13451, not y 13395 (the path's west edge was 27 px west of the body at y 13420).
+M [ 16241,12895 16317,12895 16239,12973 16239,13451 16195,13495 16195,14700 16141,14700 16141,13473 16184,13430 16184,12952 ]
 N M 16168,13900 vcc
 # VCC rail of the register cell (x 15950): down to y 13575, then left into the wide rail at
 # x 15795-15890, which also joins the decode array's VCC bus (y 13518-13632) and runs on down
@@ -116,8 +123,10 @@ P 16337,13263 x16480 w=16
 # right-hand column), drawn to x 16480
 P 16364,14700 y13453 x16480 w=20
 N P 16364,14690 dl6_q_n
-# wide metal rail x 16402-16451, full height of the region. Supply not identified.
-M 16426,12900 y14700 w=49
+# wide metal rail, full height of the region: VSS (rdp3's rail from the north, bd2's on south; `@alias vss areg_rail_r`
+# in trace/bd2.txt). Run 3 (R6): one metal y 12900-14700, edge lines x 16401 and x 16456 (was drawn 49 wide);
+# begun 5 px north of the region's edge so that it overlaps rdp3's piece, which ends at y 12900.
+M 16428,12895 y14700 w=55
 N M 16426,13000 areg_rail_r
 
 # ---------------------------------------------------------------------------------

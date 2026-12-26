@@ -1,0 +1,36 @@
+# areg: row inverters right of the decode array, their feeds, and the bundle east of them.
+# Ports: notes/blocks/areg.md, "Ports". Written in run 3 (2026-12-26) from that table and trace/areg.txt.
+# NAME        LAYER  X,Y                DIR  note
+ar0           M      15800,13471-13489  in   row AR's output metal (rdp3), to the pad (15887,13480); feed of row pair 0
+ar1           M      15800,13424-13442  in   to the pad (15840,13433); pair 1
+ar2           M      15800,13382-13400  in   to the pad (15885,13392); pair 2
+ar3           M      15800,13341-13359  in   to the pad (15840,13350); pair 3
+ar4           P      16057-16075,13280  in   output poly of the fifth register cell (rdp3's instance ar4); pair 4
+ar0           P      15795,13753-13777  out  upper decode row of pair 0, into the array (trace/decode.txt)
+ar0_n         P      15795,13838-13864  out  lower row of pair 0: the inverter's output
+ar1           P      15795,13926-13950  out
+ar1_n         P      15795,14011-14037  out
+ar2           P      15795,14100-14124  out
+ar2_n         P      15795,14185-14211  out
+ar3           P      15795,14273-14297  out
+ar3_n         P      15795,14358-14384  out
+ar4           P      15796,14446-14470  out
+ar4_n         P      15796,14531-14557  out
+vss           D      15762,13782-13832  -    the decode array's ground rail of pair 0, contacted to the VSS rail at (15950,13805)
+vss           D      15762,13955-14005  -    pair 1
+vss           D      15762,14129-14179  -    pair 2
+vss           D      15762,14302-14352  -    pair 3
+vss           D      15763,14475-14525  -    pair 4
+ar_load       M      16291-16307,14700  in   the address register's load strobe, from bd2's driver; to the pad (16297,13022)
+dl7_q_n       M      16333-16348,14700  in   from dlat's latch of data bit 7; to the pad (16337,13264)
+dl7_q_n       P      16480,13255-13271  out  on east to dlat's bus inverter of bit 7
+dl6_q_n       P      16354-16374,14700  in   from dlat's latch of data bit 6
+dl6_q_n       P      16480,13443-13463  out  on east to dlat's bus inverter of bit 6
+vss           M      16097-16152,12900  -    the inverters' ground rail; rdp3's rail from the north
+vcc           M      16241-16317,12895  -    the inverters' supply rail, on its top diagonal; rdp3's piece arrives here
+vcc           M      15925-15975,12900  -    the register row's supply rail (rdp3 draws the same rail to y 13520)
+vcc           M      15772,13520-13632  -    into the decode array's supply bus
+vcc           M      15795-15890,14700  -    the wide rail; bd2's on south
+vcc           M      16141-16195,14700  -    the inverters' supply rail; bd2's on south
+areg_rail_r   M      16401-16456,12895  -    VSS (alias in trace/bd2.txt); rdp3's rail from the north
+areg_rail_r   M      16401-16456,14700  -    bd2's on south

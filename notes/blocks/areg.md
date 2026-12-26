@@ -11,24 +11,22 @@ Extracts with 0 errors, 0 warnings, no unnamed open nets.
 
 ## Status
 
-- **The five cells at x 15930-16200 are not the address register. They are plain
-  inverters**: upper row of each decode pair in, lower row out. Traced, placed five
-  times, each instance checked, joined to the decode rows.
-- **The address register is the row of five cells above the decode array**
-  (x 14180-16150, y 13000-13290, one every 390 px, the datapath pitch). All five are
-  instances of rdp3's latch cell `rdp3_lat` (`trace/rdp3.txt`, tags `ar0`..`ar4`); the
-  fifth (x 15745-16150), which lies in this region, is the instance `ar4`. **Complete:
-  6 transistors per cell, all extracted, every equation firm; each of the five instances
-  checked by overlay at 3x and compared block by block in three shots** (2026-11-17
-  17:37 +0000, see "Fifth register cell"). The partial drawing of the first run is
-  superseded; everything it listed as "seen but not drawn" is accounted for below.
-  The check found one error in the cell, fixed in `trace/rdp3.txt` in a commit of its
-  own (64f8b04): the write pass transistor is 70 px wide, not 34.
-- The load strobe (`ar_load`) is traced from the register cells to where it leaves the
-  region: metal at x 16299, y 14700, going down. Followed by eye below the region: it is
-  the output of a gate at about x 15880-16150, y 15230-15330 (bd2's area), see Logic.
-- Vertical bundle x 16200-16450: traced as labelled wires with ports.
-- Right-hand column of cells (x 16480-16800) and everything right of x 16460: not started.
+Rewritten in run 3 (2026-12-26 14:55 +0000).
+
+- **Traced, x 15800-16480**: the five row inverters `areg_inv` (upper row of each decode pair in, lower row out), the
+  feeds of the upper rows (`ar0`-`ar3` in metal from row AR, `ar4` in poly from the fifth register cell), the
+  inverters' ground and supply rails, the register row's supply rail and the wide VCC rail beside the decode array, and
+  the bundle east of the inverters: `ar_load` (metal), `dl7_q_n` (metal), `dl6_q_n` (poly) and the rail `areg_rail_r`,
+  which is VSS. `tools/t.sh areg netlist.py` (with `decode`): 34 nets, 118 transistors, 0 errors, 0 warnings.
+- **The address register is row AR above the decode array** (x 14180-16150, y 13000-13290): five copies of `rdp3`'s
+  latch `rdp3_lat`; the fifth (tag `ar4`, x 15745-16150) lies in this region and is drawn in `trace/rdp3.txt`
+  ("Fifth register cell" below: checked on all five).
+- **Run 3: re-read item R6 with R101's pad test** ("Run 3" below): every line of `trace/areg.txt` drawn at full length
+  is one metal, or one poly, from end to end; every metal said to arrive at a pad does; no row steps under a rail.
+  **No connection changed.** The two inverter rails and `areg_rail_r` are redrawn on their edge lines (the rails'
+  diagonals lay up to 27 px off).
+- Not this package's: the column x 16480-16800 (`dlat`), the block right of x 16860 (`dbus`), the gate that drives
+  `ar_load` (`bd2`, traced), the register cells (`rdp3`).
 
 ## Inventory
 
@@ -36,12 +34,12 @@ Extracts with 0 errors, 0 warnings, no unnamed open nets.
 |---|---|---|
 | Row inverters `areg_inv` x 5 | 15930-16200 x 13730-14570, pitch 173 | traced, extracted, all five checked |
 | Feeds of the upper rows | metal from x 15800 at y 13350/13391/13433/13480, poly L shapes | traced |
-| VSS rail | enters at (16122,12900), diagonals, x 15925-15975 over the inverters, ends y 14625 | traced |
-| VCC rail of the inverters | enters at (16282,12900), x 16142-16194, leaves at y 14700 | traced |
+| VSS rail | enters at x 16097-16152, y 12900; diagonals y 13344-13450 and y 13603-13713; x 15924-15977 over the inverters, ends y 14616 | traced; one metal (run 3) |
+| VCC rail of the inverters | enters on a diagonal at y 12895, x 16184-16239, diagonal y 13430-13495, x 16141-16195, leaves at y 14700 | traced; one metal (run 3) |
 | VCC rail of the register row | x 15925-15975 from y 12900 to 13578, then the wide rail x 15795-15890 down to y 14700; joins the decode array's VCC bus | traced |
 | Fifth register cell (`rdp3_lat` instance `ar4`, in `trace/rdp3.txt`) | 15745-16150 x 13000-13290 | traced, extracted, checked (see Logic) |
-| Bundle: `ar_load`, `dl7_q_n`, `dl6_q_n`, `areg_rail_r` | x 16291-16451 | traced as wires |
-| Right-hand column | x 16480-16800 | not traced |
+| Bundle: `ar_load`, `dl7_q_n`, `dl6_q_n`, `areg_rail_r` (VSS) | x 16291-16456 | traced as wires; each one metal or one poly (run 3) |
+| Right-hand column | x 16480-16800 | `dlat`'s |
 
 ## Logic
 
@@ -252,6 +250,127 @@ Followed `ar_load` past the boundary at 1-3x, without tracing:
   a contact at (16255,15085); from there a metal goes down to y 15213, left to x 16170 and
   down at x 16160-16180 (trunks has `e_b` on a metal at x 16160-16180 further down).
 
+## Run 3 (2026-12-26): re-read item R6, with R101's test at every pad
+
+Tom Seddon, on Claude Fable 5.2, 2026-12-26 14:55 +0000. R6 asks of every line drawn once at full length past many
+rows: one metal, or pieces on different nets (tracing guide, trap 11)? R101 adds that a dark stretch at a pad proves
+nothing, so the metal itself must be seen up to the pad. Read: every metal of `trace/areg.txt` outside the cell, and
+the poly lines drawn past the five inverter rows. **No connection changed**: `tools/t.sh areg sameconn.py 49fbe5d4`
+and `.venv/bin/python tools/sameconn.py 49fbe5d4` both end `connections identical` (2,580 nets, 5,421 transistors, 0
+errors, 0 warnings before and after). Changed, geometry only: the inverters' two rails are polygons on their edge
+lines, `areg_rail_r` is 55 wide, the VSS rail ends at y 14616. New: `tools/areg_r6.py`, `ports.d/areg.txt`.
+Views in `cache/scratch/areg/r6/` (not in git).
+
+### Piece `thin`: the three thin metals
+
+| Metal | Edge lines | `tl3_thin.py XW XE Y0 Y1 --thr 176 --min 12` | `eof_edgepair.py XW XE Y0 Y1 --win 4 --brief` | `eof_marm.py v X Y0 Y1 --w 16` |
+|---|---|---|---|---|
+| `ar2`, x 16232, y 13508-14120 | x 16222 / 16244 | `16226 16240 13535 14095`: one bar, 13 px, y 13535-13547 (the upper pad's ring) | `16223 16243 13540 14090`: both lines on 550 of 551 rows in each chip | `16233 13545 14090`: no flank without an edge line |
+| `ar_load`, x 16299, y 13010-14700 | x 16287 / 16311 | `16293 16306 13040 14700`: none in both chips (chip 2 alone: 12 px at y 13465) | `16289 16309 13045 14700`: both lines on 1,656 of 1,656 rows in each chip | `16299 13050 14700`: none |
+| `dl7_q_n`, x 16341, y 13255-14700 | x 16331 / 16354 | `16335 16348 13285 14700`: none in both chips (chip 1 alone: 12 px at y 13926) | `16331 16353 13290 14700`: 1,411 of 1,411 (chip 2), 1,410 (chip 1) | `16342 13290 14700`: none |
+
+Each is one metal with no arm and no second pad. `ar_load`'s edge lines lie on the east edge of `ar3`'s poly (x 16271-16289)
+and the west edge of `ar4`'s (x 16311-16329) down to y 14286 and y 14459, so there the line pair alone would not show
+the metal; the bright body does (no stretch of 12 px without it in either chip). South of y 14700 the three go on in
+`bd2`'s and `dlat`'s files, which overlap these by 10 px.
+
+### Piece `pads`: the eight pad sides (R101)
+
+`.venv/bin/python tools/rdp3_r6.py pad X Y N|S --line XW XE --win 4 --reach 45` (row by row from the hole outward: L
+both edge lines of the line, # the bright body, l one line, `.` nothing; the clean shot's string beside them):
+
+| Pad side | chip 2 | chip 1 | clean shot has the pair on |
+|---|---|---|---|
+| `ar2` upper pad (16232,13522), south | ## then L on 44 rows | L, #### , L: every row | 3 rows |
+| `ar2` lower pad (16232,14107), north | L on 46 of 46 | L on 46 of 46 | none |
+| `ar_load` (16297,13022), south (also read by `rdp3` run 5) | L, 4 rows of one line (rows 15-18), L | L on 46 of 46 | none |
+| `dl7_q_n` (16337,13264), south | ## then L on 44 | L on 46 of 46 | none |
+
+Controls, the same call where no metal is drawn: south of `ar2`'s lower pad 26 rows unseen in chip 2 and 20 in chip
+1; north of `dl7_q_n`'s pad 37 and 37. North of `ar2`'s upper pad the call finds a pair of lines on most rows in the
+metal shots and in the clean shot too: that is the feed's poly column (x 16222-16240), open there, orange in both
+metal shots (`tools/t.sh areg px.py col 16232 13470 13512 6 metal,metal1,acid1b`: chip 2 150-174 / 99-116 / 54-67,
+chip 1 119-151 / 66-89 / 34-55), not metal: as drawn.
+
+The four stubs `ar0`-`ar3` (metal from x 15800 to the pads (15887,13480), (15840,13433), (15885,13392),
+(15840,13350)): `tools/t.sh areg eof_hpair.py YN YS 15790 XE --win 4` gives no column without a bright body on any
+of the four, and the view `r6/stubs.png` (3.4x, both metal shots and the clean shot) shows each metal bright up to its
+pad's ring, the clean shot protected pink under it up to the pad, and a hole in each pad. `rdp3` draws the same four
+pads and metals from the west.
+
+### Piece `rails`: the five rail stretches
+
+`tools/t.sh areg tl3_thin.py X0 X1 Y0 Y1 --thr 176 --min 10` across each rail's width (the brightest sample across
+the width, row by row, in both metal shots):
+
+| Rail | Call | Stretches with no metal in either chip |
+|---|---|---|
+| VSS, upper | `16100 16145 12890 13335` | none |
+| VSS, between the diagonals | `16008 16052 13450 13595` | none |
+| VSS, over the inverters | `15928 15972 13700 14660` | 12 px at y 13829, 13 px at y 14522 (edges beneath), and the rail's end from y 14612 |
+| VCC of the inverters, upper | `16187 16233 12975 13395` | 10 px at y 13009 (the north edge of `ar_load`'s poly row beneath) |
+| VCC of the inverters, lower | `16145 16191 13475 14720` | none |
+| VCC of the register row | `15928 15972 12890 13575` | 10 px at y 13379 |
+| wide VCC rail | `15800 15886 13525 14720` | at every decode row pair a bar of 15-16 px (y 13775, 13947, 14121, 14295, 14468) and one of 12 px (y 13829, 14002, 14175, 14349, 14522) |
+| `areg_rail_r` | `16405 16448 12890 14720` | none |
+
+The wide rail's bars are the south edge of each upper row's poly with the north edge of the pair's ground diffusion 5
+px below it, and the diffusion's south edge with the lower row's north edge (`.venv/bin/python tools/cdp4_r6.py col
+15842 13760 13846 --half 40 --step 2 --dx "0 -30 30"`; view `r6/wide_row0.png`, 3.4x, three shots): the clean shot is
+protected there (salmon row, a dark line, tan diffusion), and metal is bright directly above and below each bar on
+all three columns. A gap between two metals is ground between two edge lines, 28 px or more by this test (the VSS
+rail's end: 49 px). So each rail is one metal over the region's whole height.
+
+**The diagonals were drawn off the metal, and are redrawn.** `tools/t.sh areg areg_r6.py ext Y0 Y1 STEP X0 X1`
+(per row and chip: the bright extent, the darkest sample within 14 px outside each end, and the drawn extent) on rows
+free of poly, and `tools/t.sh areg eof_edgepair.py XW XE Y0 Y1 --win 7 --brief` on the vertical stretches:
+
+| | Edge lines | Was drawn |
+|---|---|---|
+| VSS, upper vertical | x 16097 / 16152 | 16097-16147 |
+| VSS, first diagonal | x + y = 29441 / 29515 (45 degrees), y 13344-13450 | corners y 13335 and y 13450; west edge up to 20 px west of the body |
+| VSS, middle vertical | x 16011 / 16065 | 16005-16055 |
+| VSS, second diagonal | x + y = 29614 / 29690, y 13603-13713 | corners y 13595 and y 13700; 15-25 px west at y 13630-13660 |
+| VSS, lower vertical | x 15924 / 15977, end line y 14614-14617 | 15925-15975, to y 14625 |
+| VCC, top diagonal | x + y = 29136 / 29212, to y 12952-12973 | east edge 15-18 px east of the body at y 12940 |
+| VCC, upper vertical | x 16184 / 16239 | 16184-16236 |
+| VCC, lower diagonal | x + y = 29614 / 29690, y 13430-13495 | corners y 13395 and y 13475; west edge 27 px west at y 13420 |
+| VCC, lower vertical | x 16141 / 16195 | 16142-16194 |
+| `areg_rail_r` | x 16401 / 16456 | 16401-16450 |
+
+Each diagonal is at 45 degrees and as wide as its verticals (73-76 px across a row). On rows where a poly lies under
+a diagonal's edge the darkest sample is the poly's edge, not the metal's (the west edge at y 13630-13650 reads x
+15984-15987, `ar0`'s leg; at y 13455 x 16180, `ar1`'s leg): the lines above are from the other rows. Overlays after
+the change: `r6/after_n.png`, `r6/after_s.png` (2x, chip 2's metal shot). The lower VCC diagonal's east edge passes
+20 px west of `ar2`'s upper pad (the rail's edge is at x 16195 from y 13495; the pad's ring begins at x 16215).
+
+### Piece `feeds`: the rows under the two rails, and the open poly lines
+
+- The four feed rows `ar4`, `ar3`, `ar2`, `ar1` (y 13309, 13350, 13391, 13433) pass under the VSS rail's first
+  diagonal and under the VCC rail (trap 10: a row may step one track under a rail). View `r6/feeds_hop.png` (4x, the
+  clean shot and chip 2's stripped shot, x 15985-16275, y 13292-13458): west of the VSS rail, under it, in the open
+  gap x 16150-16182 between the rails and under the VCC rail each row is at the same y, with field between the rows
+  (pink under metal, an olive strip with an outline in the gap); chip 2's stripped shot shows the four as straight
+  orange bands, `ar2`'s corner at x 16222-16240 and `ar1`'s at x 16180-16198. Four rows enter and four leave, in the
+  same order, and none steps.
+- The vertical poly lines in the open, `tools/t.sh areg areg_r6.py v X Y0 Y1` (poly's orange on the centre line in
+  both metal shots, 3x3 means; ground control `v 16257 13600 13700`: 0 of 101 samples poly, 169/147/82 and
+  142/128/74): `dl6_q_n` `v 16364 13470 14700`, `ar4` `v 16320 13325 14445`, `ar3` `v 16279 13365 14272`, `ar1`
+  `v 16210 13580 13925`: on none is there a stretch of 4 px that is not poly in both chips. Each is one poly.
+- `dl7_q_n`'s and `dl6_q_n`'s rows east (y 13263, y 13453) cross under `areg_rail_r` to `dlat`'s inverters, 190 px
+  apart: nothing to exchange. The poly under the rail's west edge (Ambiguity 7) is `dlat`'s `dl5_q_n`, drawn there.
+
+### Piece `cuts`: what no file draws, and what two files draw
+
+- `.venv/bin/python tools/busl_mdrawn.py h Y 15790 16470` at y 12930, 13050, 13200, 13290, 13330, 13370, 13412,
+  13456, 13500, 13550, 13640, 13720, 13900, 14080, 14250, 14420, 14560, 14640, 14690: the only runs called undrawn
+  were slivers of 7-15 px at the east edges of the diagonals (now inside the redrawn rails).
+- `.venv/bin/python tools/trunks_cross.py v X Y0 Y1 M` down every line: no stretch that no file draws and no `?`
+  duplicate. Plain duplicates, all on one net: `rdp3` draws the VSS rail's upper part (to y 13320), the register
+  row's rail (to y 13520), `ar_load`'s top 70 px and the four stubs' pads.
+- A dim patch on `areg_rail_r` at (16425-16437, 14000-14008) is a blemish of chip 2 (chip 1 bright there:
+  `tools/t.sh areg textmap.py 16395 13960 16460 14040 3`).
+
 ## Ports
 
 | Name | Layer | Crosses at | Direction | What |
@@ -268,13 +387,18 @@ Followed `ar_load` past the boundary at 1-3x, without tracing:
 | `vss` | diffusion | x 15745, y 13150-13200 | - | source of T_b of the fifth cell: the VSS land under the rail at x 15735, contact (15725,13163) (in the cell) |
 | `dl7_q_n` | metal | x 16341, y 14700 | unknown | up the bundle to contact 16337,13264, then poly right along y 13263; drawn to x 16480, goes on to the right-hand column |
 | `dl6_q_n` | poly | x 16364, y 14700 | unknown | up the bundle to y 13453, then right; drawn to x 16480, goes on to the right-hand column |
-| `areg_rail_r` | metal | x 16426, y 12900 and y 14700 | supply? | 49 px wide rail through the whole region; which supply is not established |
-| `vss` | metal | x 16122, y 12900 | supply | VSS rail entering from above |
-| `vcc` | metal | x 16282, y 12900 and x 16168, y 14700 | supply | VCC rail of the inverters |
+| `areg_rail_r` | metal | x 16401-16456, y 12895 and y 14700 | supply | VSS: `rdp3`'s rail from the north, `bd2`'s on south (`@alias vss areg_rail_r` in `trace/bd2.txt`) |
+| `vss` | metal | x 16097-16152, y 12900 | supply | VSS rail entering from above |
+| `vcc` | metal | x 16241-16317, y 12895 and x 16141-16195, y 14700 | supply | VCC rail of the inverters |
 | `vcc` | metal | x 15950, y 12900 and x 15795-15890, y 14700 | supply | VCC rail of the register row / wide rail; also joins the decode VCC bus at x 15775, y 13518-13632 |
 
 No taps on `ar_load`, `dl7_q_n`, `dl6_q_n` between their ends: looked at in the clean and
 metal shots over the full height.
+
+The same ports, one per line with the wires' extents, are in `ports.d/areg.txt` (run 3, 2026-12-26): there `ar4`'s
+feed begins at the fifth cell's output poly, (16057-16075, 13280), and the `ar_load` poly at x 15800 and `db_b4`
+are left out, being `rdp3`'s geometry. `dl7_q_n` and `dl6_q_n` come from `dlat`'s latches (in at y 14700) and leave
+east at x 16480 to its bus inverters.
 
 ## Ambiguities
 
@@ -315,29 +439,26 @@ metal shots over the full height.
    it at about 15863-15866 in all five AR cells (review round 1). Poly over field only,
    no device or net change; about 12 px from the wide diffusion's corner (15847,13104),
    no overlap. Not changed (rdp3's cell): in the handoff.
-6. Which supply `areg_rail_r` is. The loads of the right-hand column cells will tell.
+6. Which supply `areg_rail_r` is. **Closed: VSS** (2026-12-26, run 3): by drawn metal it is one piece with `rdp3`'s
+   ground rail to the north and `bd2`'s to the south (`.venv/bin/python tools/amr_supply.py 16426,13500`: the piece
+   labelled `vss`), and `trace/bd2.txt` has `@alias vss areg_rail_r`.
 7. Under `areg_rail_r` a poly runs along its left edge (x 16402-16420) from y 13650 to
    y 14440, with an arm to the right at each end (y 13650-13665 and y 14422-14440). Seen
    in the clean shot, not drawn.
+   Drawn by `dlat` (`trace/dlat.txt`, x 16400-16418, y 13646-14444, with both arms): `dl5_q_n` (checked 2026-12-26).
 
 ## Not done
 
-- Fifth register cell: nothing. (The hold device's strip stays `?D` in the cell; what
-  would settle it is a shot that shows the implant, or the strip's two ends, which lie
-  under metal-gap lines at x 15893-15900 and x 15978-15985 in every cell.)
-- Not checked by this package: the copies of `rdp3_lat` in rdp1 and rdp2 other than the
-  pass transistor (ten sampled for that), and the cell's W/L values other than T1's and
-  L2's width.
-- The gate that drives `ar_load` (about x 15880-16150, y 15230-15330, outside the
-  region): trace it and its inputs. This is the question that matters most.
-- Right-hand column, x 16480-16800: four identical cells at about y 13060-13250,
-  13270-13450, 13470-13640, 13660-13840 (pitch about 190, each with a contact near
-  x 16540), then larger, different cells from y 13900 to 14700. Wide vertical metals at
-  x 16490-16540 and x 16650-16700, thin ones at x 16790-16830. Horizontal poly lines
-  arrive from the bundle at y 13263 (`dl7_q_n`), y 13453 (`dl6_q_n`), y 13657 and y 14431
-  (the two arms of the poly under `areg_rail_r`).
-- Region right of x 16800 (a block at 16860-16950 x 13820-13930, lines to the right edge).
-- The neighbouring items left of x 15800 that belong to this cell row are rdp3's.
+Rewritten in run 3 (2026-12-26). Nothing in x 15800-16480, y 12900-14700 is undrawn (`tools/busl_mdrawn.py h` on
+nineteen rows, x 15790-16470: no metal that no file draws; `tools/padjoin.py --file areg`: no contact reached by two
+metal items).
+
+- R6 and R101 are done for this file ("Run 3"). Not read by run 3: the inverter cell's own shapes and sizes, the
+  contacts' holes against the drawn contacts, and Ambiguity 1 (pair 0's tab under the VCC rail, read "no contact").
+- The fifth register cell's hold strip stays `?D` in `rdp3`'s cell (what would settle it: a shot that shows the
+  implant, or the strip's two ends, under metal-gap lines at x 15893-15900 and x 15978-15985 in every cell).
+- Ambiguities 5a and 5b (the closed box at 16028-16050 x 13113-13147 and L2's left edge in `rdp3_lat`) are `rdp3`'s
+  cell: no net depends on either.
 
 ## Review
 
