@@ -760,7 +760,7 @@ transistors, 0 errors, 0 warnings).
 - **T7, traced, firm**: `B 9552,17363:9588,17392` (to its ring; was `?B 9548,17365:9588,17399`), the plate's head
   `P 9568,17372:9591,17398` over the centre (x 9568-9576, y 17372-17382), on the head of the node's lobe `D
   9530,17365:9562,17392`. `eof_w17427`'s load is tied to `eof_w17427`. The thin metal lies over the box's west ring.
-- **T16, traced, firm**: `B 10596,18409:10618,18436` (to its ring; was `?B 10596,18407:10620,18441`), the finger `P
+- **T16, traced, firm**: `B 10596,18409:10618,18441` (to its ring; was `?B 10596,18407:10620,18441`), the finger `P
   10601,18400:10617,18432` of the plate's top bar south into it over the centre (x 10602-10608, y 18418-18428), on the
   tab `D 10600,18414:10616,18450` north from the node's strip. `eof_w16040`'s load is tied to `eof_w16040`. The box
   lies at the east edge of the VSS rail x 10548-10598, half under its margin.
@@ -1281,6 +1281,58 @@ polys at their boxes); T13's east side (slot or box floor: undecided, Ambiguity 
 `bc3`'s region (not viewed).
 
 Round 10 (at f150a2d4): no findings.
+
+### Round 11 (full review), 2026-12-26: run 10, a batch of three re-reads (T6, T7, T16)
+
+A fresh Claude Fable 5.2 agent, on commit 2b5516fa, 12 images in `cache/scratch/bc4/review-11/`. Given the claims of
+the three pieces and `git diff 622314fe 2b5516fa -- trace/eof.txt`. Told to suspect: at T6 the diffusion's entry (the
+rim of the thin metal's margin at x 9570-9575; chip 1's metal shot flat there) and the neck's; at T7 the two dips at
+x 9553 and x 9562 under the thin metal, which side the poly enters by, and whether the thin metal has a contact on
+the box; at T16 the 13 px dark band y 18430-18443 at the rim of the rail's margin; at all three whether the copies
+named are the same build and believable, anything left out, and whether each box is drawn to its ring.
+
+What it checked (mosaics of the copies in three shots, 1 px profiles, the clean shot raw):
+
+- T6, the diffusion's entry (clean shot, rows y 17233-17248): tan 200 at x 9561, a saddle 133-138 at x 9568, tan
+  185-200 at x 9572-9573; below the box (y 17251-17256) the same columns are dark from x 9571, and the field rows north
+  turn green by x 9568. The patch is less red than the block (not poly) and no pink lies between; the north line on
+  the same columns is heavy (52-65). The copies in `shm`, `lc3` and `larr` are the same picture in three shots, their
+  saddles 135, 147, 147 with the same flanks. The poly's entry: the south band is a line (47, y 17250), a red bump
+  (85-87, green over red 0.45-0.58) and a line (72, y 17258) in chip 2's metal shot, where the north ring, which
+  faces field, is one trough with no bump, and a certain field gap of the same width (T16's east flank, x 10625) reads
+  85-88 at 1.05-1.09.
+- T7, the lobe's entry: lobe tan, a saddle 135-140 (x 9552-9553), a strip 195-207 (x 9555-9559, green minus blue
+  32-59, where pink field has 7-21), a saddle 98-113 (x 9562-9563), cream centre; edges under the same metal read
+  52-80. No contact of the thin metal on the box: the metal is not widened, the centre is solid in the clean shot and
+  in chip 2's stripped shot, and the green at x 9562-9565 is the ring's 4 px line. `bl0`'s copy is the same build in
+  four shots, in the open.
+- T16, the tab: the strip's north edge is heavy on both flanks (clean shot 75-97 west; chip 2's metal 19-31 east, chip
+  1's 26-35) and weak on the box's columns (132-150, 70-75, 67); the stripe is tan (196/169/124), not pink. The
+  finger: no field between bar and box in the clean shot (x 10598-10602); both `vsinv` copies show the same build.
+- No `B` touches another net's poly or diffusion; nothing undrawn seen near the boxes. `sameconn.py 622314fe`:
+  connections identical; `unsure.py --equations`: FIRM, FIRM and INPUT? as claimed.
+
+Findings: one, **geometry only**, confirmed and fixed.
+
+1. T16's box was drawn to its ring's inner line on the south (`B 10596,18409:10618,18436`), where T6 and T7 are drawn
+   to the outer one. The ring there is an inner line (y 18429-18433), a sliver (y 18432-18437) and an outer line
+   (y 18440-18442; clean shot 132-150 at x 10600-10604, chip 2's metal 70-75), and the box's west outline (x
+   10594-10597) runs to y 18437. Checked (`tools/t.sh bc4 px.py col 10602 18422 18448 3 acid1b,metal,metal1`, and
+   `col 10610`): clean shot 127 and 137 at y 18428-18431, 177-180 at y 18434-18437, 150 at y 18440, then 167-193;
+   chip 2's metal 52 and 39 at y 18431-18434, 60 at y 18437-18440. **Confirmed.** Now `B 10596,18409:10618,18441`
+   (the south side as the old `?B` had it). No connection changes: the tab `D 10600,18414:10616,18450` spans both
+   lines. After the edit (`git diff --stat trace/eof.txt`: one line):
+   - `tools/t.sh bc4 sameconn.py 2b5516fa`: `connections identical`
+   - `.venv/bin/python tools/sameconn.py 2b5516fa`: `connections identical` (2580 nets, 5421 transistors, 0 errors,
+     0 warnings)
+
+Could not check: poly or diffusion inside any ring band (in no shot; each entry rests on the build and on the two
+sides seen); which way T7's poly enters (the east band is flat dark for 9-10 px, and hue along a row is confounded by
+the red channel's displacement: Ambiguity 4 of run 10); T6's poly entry in chip 1 (flat in its metal shot; the fringed
+shot did not discriminate); the copies' own firmness beyond their being the same picture (the `vsinv` copies by
+mosaic only); the `?M` over T7 (not this round).
+
+Round 11 (at 2b5516fa): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
