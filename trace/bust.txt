@@ -210,13 +210,13 @@ M 7842,4637 x7618 y4704 x6928 w=12
 P 11506,5568:11540,5602
 C 11523,5585
 M 11524,5585 y6312 w=11
-P 11523,5585 x11533 y5512 11740,5305 y5000 w=18
+P 11523,5585 x11533 y5492 11740,5285 y5000 w=18   # diagonal on the band (run 2: 20 px west of where it was drawn)
 P 11721,4983:11755,5017
 C 11738,5000
 P 11590,5568:11624,5602
 C 11607,5585
 M 11612,5585 y6302 w=11
-P 11607,5585 x11617 y5500 11786,5331 y4664 11666,4544 x10845 w=16   # top diagonal per review (2.25x)
+P 11607,5585 x11617 y5500 11786,5331 y4674 11656,4544 x10845 w=16   # top diagonal per review (2.25x); run 2: on the band's edge lines (chip 2, 3 heights)
 
 
 # c0's outputs, named as the bus lines they drive (amr_oa_c0 / amr_ob_c0 in amr's terms)
