@@ -8849,7 +8849,7 @@ B 7590,15998:7610,16016
 # y 16001-16018 runs west under RL3 over field (railprof.py 7655 7695 15985 16080) to its end at x 7618 (orange
 # x 7618-7630, px.py row 16009 7576 7640 3), against the dark-outlined box (7585-7616, 15994-16022): port.
 M 7729,15612 y16010 w=16
-M 7727,15605 x7752 w=26
+M 7718,15605 x7754 w=26                # the pad's metal: its west edge line is the thin metal's (x 7716-7718 on the pad's rows, bc1 run 4)
 P 7714,15990:7748,16024
 C 7730,16007 s=20x20
 P 7618,16001:7716,16018
