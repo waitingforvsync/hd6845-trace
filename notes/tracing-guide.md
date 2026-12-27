@@ -713,6 +713,10 @@ Traps, all of them real:
    `tools/tl3_thin.py --thr` tests red alone; where its verdict "bright" decides beside open poly in chip 1, read the green too. (3) An offset
    between two copies fitted on the whole cell (`tools/findcell.py`) can be 2 px off for one feature of it: place the rows you compare by the
    feature compared.
+   **A margin line in chip 1's fringed shot shows the metal only on a side where the uncovered copies of the box have no line** (`bc3` run 5,
+   2026-12-27, review round 6; R105). At `nor17`'s tie box the east line stood on rows where the west one did not, and `bc4`'s uncovered copy of
+   the build has a line at the east place on 24 of 60 rows and at the west place on none: only the west line counts there. Run the margin test
+   on an uncovered copy, side by side, before you lean on either line.
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far
@@ -1112,6 +1116,14 @@ Traps, all of them real:
    green runs from -39 to +31 within 30 px; and chip 2's two shots have red about 1 px west of green along rows there, so every west-facing
    slope reads red. Where the control fails the test says nothing, either way. What worked there: the band's tint (green over red) in chip
    1's metal shot against the same gap a few rows on, where it is certainly field (0.63-0.75 on the box's rows, 0.82-0.95 in the gap).
+   **Before you read a colour from a cut, and where no shot shows ground** (`tr1` run 5, 2026-12-27, review round 5; R104). (1) Align the colour
+   planes of a row cut first: in the top-right row chip 1's fringed shot has red 0.25-1.5 px west of green along rows (none down columns), so
+   the west flank of any bright sliver reads red and its east flank green. A green stripe of 3-4 px on an east flank is then not ground, and red
+   over green on a west-facing one is not poly. `tools/tr1_r81.py row ... --align` fits the lag for each cut (one lag for a whole unit is better);
+   or cut down a column. (2) Follow a bright sliver in the band to its end (`tools/tr1_r81.py col`): a ring's own is closed by a wall line as dark
+   as the wall's core, a real gap runs out into open ground; control: a certain gap of the same unit, followed through its mouth. (3) Under a
+   thin metal's margin (about 10 px) chip 1's clean shot shows ground: pink, blue at or above green, where a poly's flank has blue 0.7-0.9 of
+   green; control: the same poly's far edge. Only on the rows where that poly meets the box: 15 px further on it no longer excluded ground.
 47. **A gate row that "ends on nothing" under a thin metal may gate a strip the metal hides.** A thin metal covers a 26 px
    diffusion strip completely in both metal shots, and chip 2's stripped shot shows only the metal's ghost (trap 40). `tcw`'s `rst_c` row
    (y 3903-3921, ending at x 6495) was drawn "with nothing on it" for a month, and AMB-014 had ruled the pull-down out by looking under

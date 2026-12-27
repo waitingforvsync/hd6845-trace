@@ -7604,3 +7604,11 @@ trap 27 (`bc3` run 5: the margin-line test is good on a side only where the unco
 
 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,496 of 1,648 equations firm, 47 INPUT?, 105 DEPENDS; 378 uncertain items; 0 names outside the glossary, no former names left; 0.2 % untraced and in no Queue row, no red in the picture.
 `out/` is rebuilt but for the floor plan, whose inputs have not changed.
+
+## 2026-12-27 22:31 UTC  The guide takes two sentences of today's runs; R105 added
+
+Decided by the user, from the list "Not taken up, for the owner" of the entry above. `notes/tracing-guide.md`: trap 46 (align the colour planes of a row cut, follow a sliver to its end, ground under a thin metal's margin: `tr1` run 5)
+and trap 27 (a margin line counts only on a side where the uncovered copies have none: `bc3` run 5).
+
+**R105 is new, by the re-read rule**: `eof` run 83 leaned on the east margin line, without that control, at four of W's stretches in `tla` where the box is as wide as the metal. The other readings that quote margin lines were looked
+through in the notes only: `bc1` run 8 has the control, `bc4` run 12 calls them support and no proof, and `eof` run 84's and `lc2`'s box have other evidence beside them; none is listed. No trace file changed.
