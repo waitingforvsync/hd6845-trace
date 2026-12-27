@@ -1522,12 +1522,15 @@ D 8556,16381:8664,16409
 D 8512,16380:8560,16440
 C 8533,16412 s=22x34
 P 8563,16367:8655,16432              # the plate (channel 92 long, 28 wide)
-# the tie: a heavy-outlined box under the thin metal below the plate's east end (8618-8660,
-# 16433-16465), a hook of the node under it from the gap. Drawn uncertain, like every load tie
-# of this build.
-?P 8625,16428:8650,16460
-?D 8620,16437:8664,16452
-?B 8618,16433:8660,16465
+# the tie, read at its own place (bc3 run 4, 2026-12-27; notes/blocks/bc3.md, "Run 4"): the build of bc4's small
+# inverters u1/u2/u4 (firm, bc4 run 8), mirrored: this box is u1's (B 9551,16388:9589,16420) at x = 18200 - x, y + 44,
+# with the thin metal x 8637-8650 over the foot's side as bc2_e15343 lies over u1's. Centre x 8620-8632, y 16442-16454.
+# The clean shot under the metal reads cell for cell as u1's: centre, saddle, tan, saddle, foot (tools/bc4_cmp.py acid1b r
+# 8608 8668 3 16424 16470 2 --at 0,0 --at 0,-44,9100); the gap column's west edge line (x 8655-8659) is absent on the
+# box's rows (tools/bc4_flank.py h 8616 8670 16445 16451 16426 16434 16466 16471 --layers acid1b)
+P 8616,16425:8632,16454              # the plate's tab south into the box, over the centre (was ?P 8625-8650)
+D 8624,16439:8662,16457              # the foot: from the gap column west into the box (was ?D)
+B 8613,16432:8651,16464              # tie (buried contact), to its ring (bc3 run 4, firm; was ?B 8618,16433:8660,16465)
 
 # ============================================================================================
 # Piece lat15 (run 20, 2026-11-20): the upper of the two latch copies under column B's rail
@@ -1685,11 +1688,12 @@ D 8556,16988:8664,17016
 D 8512,16987:8562,17047
 C 8533,17019 s=22x34
 P 8563,16974:8655,17039              # the plate (top edge line y 16965-16974: px col 8600, col 8640; review round 27)
-# the tie: a heavy-outlined box under the thin metal x 8637-8650 below the plate's east end.
-# Drawn uncertain, like inv16's.
-?P 8625,17035:8650,17067
-?D 8620,17044:8664,17059
-?B 8618,17040:8660,17072
+# the tie: inv16's, 607 px south (bc4's u2 mirrored: B 9551,16995:9589,17027 at x = 18200 - x, y + 44), read at
+# its own place by the same commands (bc3 run 4, 2026-12-27; notes/blocks/bc3.md, "Run 4"). Centre x 8620-8632,
+# y 17049-17061
+P 8616,17032:8632,17061              # the plate's tab south into the box, over the centre (was ?P 8625-8650)
+D 8624,17046:8662,17064              # the foot: from the gap column west into the box (was ?D)
+B 8613,17039:8651,17071              # tie (buried contact), to its ring (bc3 run 4, firm; was ?B 8618,17040:8660,17072)
 # ---- inv17's output wire: a thin metal (about 10 px) from the pad south down the column's east
 # side: a diagonal (8791,17062)-(8798,17095), x 8798 to y 17250, x 8796 below (eof_mrun rows:
 # 8799(5) at y 17090, 17130, 17210, 17250; 8796(11-12) at 17270, 17370, 17400; 8795(12) at 17430,
@@ -8717,12 +8721,19 @@ D 8534,17461:8674,17489
 P 8600,17440:8636,17506              # east edge x 8636 (px.py row 17474: salmon to x 8634, edge line 8636-8640; review round 148)
 # the tie: the diffusion turns north in the gap (x 8658-8673, to y 17410: px.py col 8666, chip-2 metal blue
 # 84-92), the plate has an arm north on its west side (x 8602-8613, to y 17414: px.py col 8610, row 17430),
-# and between them, under the thin metal, is a box dark in every shot (8614-8656, 17410-17442). Uncertain.
+# and between them, under the thin metal, is a box dark in every shot (8614-8656, 17410-17442).
+# Read at its own place (bc3 run 4, 2026-12-27; notes/blocks/bc3.md, "Run 4"): the build of bc4's tie of eof_w17427's
+# load (B 9552,17363:9588,17392, firm, bc4 run 10) mirrored, x = 18200 - x, y + 42; centre x 8622-8632, y 17413-17425.
+# The lobe's head enters under the thin metal as there (clean shot: centre, saddle, tan, saddle, head; pink field north
+# and south of it; the column's west edge line x 8656-8660 south of the box absent on the box's rows: tools/bc4_flank.py
+# h 8620 8674 17416 17422 17392 17398 17442 17448 --layers acid1b); the plate's side line for line as bc4's and bl0's
+# (tools/bc4_hue.py col 8626 17420 17446 metal1|metal|acid)
 D 8658,17410:8673,17465
 P 8602,17414:8613,17444
-?P 8608,17414:8646,17437
-?D 8636,17414:8662,17434
-?B 8632,17410:8652,17438
+P 8609,17413:8632,17444              # the plate's head: north from the plate over the box's centre, and west to the arm (was ?P 8608-8646;
+                                     # which way the poly comes in is not told apart: one net)
+D 8636,17408:8662,17430              # the head of the node's lobe, west from the gap column into the box (was ?D)
+B 8613,17405:8651,17434              # tie (buried contact), to its ring (bc3 run 4, firm; was ?B 8632,17410:8652,17438)
 # ---- piece w17472: unit u6's output to the DISPTMG NOR's lower poly. The south metal of track x 8838 from
 # the end pad (8838,17477) to a corner (8838,17605) (px.py col 8838, row 17605: it ends there), west along
 # y 17605 (tl5_tracks.py h 17604 8560 9000: unbroken x 8625-8847), south of the VSS rail's end, to a pad with
