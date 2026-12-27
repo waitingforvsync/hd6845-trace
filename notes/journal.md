@@ -6093,7 +6093,7 @@ reworded anyway; the same sentence in `notes/blocks/eof.md` (run 81), `notes/blo
   elsewhere (then also `tc1_ns3` with `tc1_ns3`, `eof_w14566` (old name) with `tc1_o4020`, `tc1_m7056` with `tc1_m7056`,
   and the older `clk_p`, `cdp1_b#_b`, `cdp2_trk_s#`, `lc2_w9125` / `lc2_w9125`, `lc1_w7170`'s three, `r9_b0_q` /
   `r9_b0_m6`), and `names.py candidates` changed to judge by piece.
-- `eof_w17517` (with `bc1_dec00_n`: three `?M` over boxes as wide as the metal between them), `r10_b6_q` (with
+- `eof_w17517` (old name) (with `bc1_dec00_n`: three `?M` over boxes as wide as the metal between them), `r10_b6_q` (with
   `tc2_sr_s`: AMB-075), `eof_w16432` / `h_eq_r0half_q_n` and the rest of section 2 (28 nets; 27 at the last refresh).
 - The template pin names and kept aliases, as before (`ar#_q`, `d#_in`, `hc#_tab`, `rc#_tab`, `cdp4_n_s#`,
   `eof_mx*_s#`, `larr_h_s#`, `cdp4_a_s#`, `cdp1_fx_b`, `cdp1_fy_b`, `bc2_w17127`, `larr_cin_s10`), the supply
@@ -6441,7 +6441,7 @@ pattern collided with the former name of the latch node); the five alias lines o
   `db_b6` stood on two unconnected nets, a warning; the batch was undone and redone without it). A tracing task
   for `cdp3`: draw the join, or say where the metal is one.
 - Names joined only through an uncertain item (`names.py candidates`, section 2, 19 nets; `cdp2_trk_s#` with
-  `rax_o#`, `tc2_sr_s` with `h_eq_r2` (AMB-075), `eof_w17517`, `eof_w16432`, the `bd2` and `cdp1_b#_b`
+  `rax_o#`, `tc2_sr_s` with `h_eq_r2` (AMB-075), `eof_w17517` (old name), `eof_w16432`, the `bd2` and `cdp1_b#_b`
   names, `clk_p`, `tl1_w5978`, `wr_r12`, `amr_ob_c2` (old name) and the `cdp1_l#` lines of `c4l2`, `c4l3`).
 - Template pin names and kept aliases, as before (`ar#_q`, `d#_in`, `hc#_tab`, `rc#_tab`, `cdp4_n_s#`,
   `eof_mx*_s#`, `larr_h_s#`, `cdp4_a_s#`, `cdp1_fx_b`, `cdp1_fy_b`, `bc2_w17127`, `larr_cin_s10`,

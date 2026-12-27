@@ -8711,8 +8711,8 @@ B 15573,5665:15597,5690
 # end (tl5_tracks.py v 8838 15990 17625: an end pad with a hole at (8838,17301), no metal in either chip
 # y 17307-17470, an end pad with a hole at (8838,17477)), and between them stand two more units of column B:
 #     eof_w17430 = NOT eof_w16000                     (unit u5, the build of inv17 flipped north-south)
-#     eof_w17472 = NOR(eof_w17430, eof_w17517)        (unit u6, the build of nor17)
-# Both rest on the units' load ties (firm since bc3 runs 4-5, 2026-12-27). eof_w17517 is the thin metal x 8643 from the north: bc1_dec00_n (run 126, piece dec00).
+#     eof_w17472 = NOR(eof_w17430, bc1_dec00_n)        (unit u6, the build of nor17)
+# Both rest on the units' load ties (firm since bc3 runs 4-5, 2026-12-27). The NOR's second input is the thin metal x 8643 from the north, bc1_dec00_n (run 126, piece dec00; row 3's label had a place name, held by an @alias, until the refresh of 2026-12-27).
 #
 # ---- piece s16000: eof_w16000's metal on south of the data pad to its end pad, and the pad's row ----
 # eof_mrun.py: centre x 8838-8840, 11-14 wide; eof_marm.py v 8838 16040 17270 --w 14: no arm; it crosses the
@@ -8780,7 +8780,7 @@ D 8740,17536:8766,17548
 # row 2 (eof_w17430): from the loop column west under bc1_g6_in's thin metal (bright over it: no contact),
 # over the east column and the rail to its end at x 8681
 P 8681,17421:8826,17440
-# row 3 (eof_w17517): its east end is a block (8782-8806, 17503-17530) under bc1_g6_in's thin metal (solid
+# row 3 (bc1_dec00_n): its east end is a block (8782-8806, 17503-17530) under bc1_g6_in's thin metal (solid
 # poly in the three stripped shots, no hole: no contact; r125_u5.png, 6x); west over the east column and the
 # rail, then south as a column x 8663-8677 to y 17589 (px.py col 8669), with a pad with a contact
 # (8643,17560) on its west flank (eof_cchk -27, 201/200; eof_tee.py v 8663 8677 17530 17586: the one hit).
@@ -8792,7 +8792,7 @@ P 8663,17507:8677,17589
 P 8625,17541:8667,17580
 C 8643,17560
 M 8643,17520 y17560 w=14
-N P 8670,17550 eof_w17517
+N P 8670,17550 bc1_dec00_n
 # output: a heavy-outlined box (8770-8800, 17460-17492) on the east column's node, under bc1_g6_in's thin
 # metal (the ?M 8794,17454 y17497 of run 21): a buried contact onto a poly neck east to the end pad
 # (8838,17477) of the south metal of track x 8838 (eof_cchk -29, 245/225)
@@ -8846,7 +8846,7 @@ C 8231,17607
 P 8226,17555:8242,17595
 
 # ============================================================================================
-# Piece dec00 (run 126, 2026-12-09): eof_w17517 is bc1_dec00_n. The thin metal that ends on the pad
+# Piece dec00 (run 126, 2026-12-09): the second gate of the NOR u6 is on bc1_dec00_n. The thin metal that ends on the pad
 # (8643,17560) of the NOR u6's second gate is bc1's thin metal x 8642 down column B (bc1: C 8642,14910 and
 # M 8642,14898 y15060, from gate 2's output poly): one metal, 2,650 px, edge lines x 8633 and x 8654, body
 # x 8637-8650, no pad, no contact and no arm between its two end pads (eof_vstrip.py 8643 14600 17575 8;
@@ -8878,7 +8878,6 @@ M 8643,15488 y17203 w=14
 M 8643,17199 y17250 w=14             # over nor17's tie box (ring 8632-8664, 17204-17238), wider than the metal on its east side: was ?M (run 126). bc3 run 5 (2026-12-27; notes/blocks/bc3.md, "Run 5", piece A): the metal's east edge line cuts the box's bright centre short at x 8650.3-8651.7 on the centre's rows in both metal shots, where the build's two copies with no metal over them have it to x 8653.2-8656.5 (tools/bc3_r12_m.py --cut; the three covered copies 8650.6-8652.1); chip 1's clean shot is cream over the centre (204/171/109) where those two are dark (90/65/46, 67/59/38); the WEST margin line of chip 1's fringed shot stands on 48 of 60 rows (4 and 0 at the two uncovered copies; the east one is found at those too and shows nothing: review round 6). No contact: no hole (tools/eof_greenw.py), the metal keeps its width.
 M 8643,17246 y17526 w=14
 N M 8643,15100 bc1_dec00_n
-@alias bc1_dec00_n eof_w17517
 
 # ============================================================================================
 # Pieces p15822, dec10 and r14870 (run 127, 2026-12-09): bc1_dec10_n, the second input of the NOR nor17,
