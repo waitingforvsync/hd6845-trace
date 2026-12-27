@@ -17,11 +17,12 @@ What has been re-read, each in its own section:
   rectangles redrawn 4-8 px, no connection changed (review round 4).
 - **R81** (run 5, 2026-12-27 16:10 +0000, Tom Seddon's session): the fifteen ties re-read at 1 px for ground in the band
   between poly and box. **All fifteen stand as drawn; no geometry changed.** What each kind now rests on ("Run 5"):
-  K3 and K4 pass the test R81 asks for, in chip 1's clean shot where the thin metal `tl4_w5068` protects it (ground shows
-  pink within 3 px of the same poly's far edge in all four cells, and there is none between box floor and poly); K1
-  passes it in chip 1's fringed shot at A and B, the only copies where that shot's two-net control passes, and at all six
-  copies the half-bright sliver in its band is closed at its south end by the box's own wall, where a certain gap runs
-  out open; K2 has no passing control at its place and stands on its width and on being red over green right across.
+  K3 and K4 pass the test R81 asks for, in chip 1's clean shot on the rows that the margin of the thin metal `tl4_w5068`
+  protects (K3 row 3822; K4 the foot's south rows, y 3817-3822): ground shows pink beside K3's tab on those rows in all
+  four cells, and there is none between box floor and poly. K1 rests on the half-bright sliver in its band being closed
+  at its south end by the box's own wall at all six copies, where a certain gap runs out open; chip 1's fringed shot
+  supports it at B only (its two-net control passes at A and B alone, and A is undecided). K2 has no passing control at
+  its place and stands on its width and on being red over green right across.
   **Not excluded at any of them, as before: a poly that ends flush on the box's outer line** (one line, no gap).
   `tools/tr1_r81.py`, `tools/tr1_r81v.py`; review round 5.
 
@@ -408,15 +409,19 @@ Cut: `tr1_r81.py row 3864 14850 14912 --band 14866 14883` (plate | band | box ce
 
 - **The band is two lines with a half-bright sliver between, in all four shots at all six copies**: lines at x 14870-14872
   and 14877-14880 (7-10 px apart in chip 1's two shots, 5-8 in chip 2's), sliver at x 14873-14875, a third to a half as
-  bright as the box's centre. The certain entry, control (d) (the poly column into the unit's output box from the north,
+  bright as the box's centre (in chip 2's shots the west line is, at `eof_w14845` and A, only a ripple of 1-3 counts on a
+  shelf, and the entry (d) looks the same there: review round 5). The certain entry, control (d) (the poly column into the unit's output box from the north,
   `col 14826 3650 3700 --band 3668 3686`), is the same picture: two lines y 3675 and 3681, sliver y 3677-3678.
 - **The fringe test.** After `--align` the sliver's least red minus green is -3, -20, -14, -18, +6, -8 (`w14845` ... A; raw
   -2, -27, -20, -28, +6, -14), its tint green/red 0.53, 1.06, 1.01, 1.08, 0.77, 0.97: one mask feature, read from red to
-  green. At **A and B, where the control passes** (ground: green over red by 24-25 for 6 px, green/red 1.40-1.42), the
-  sliver is not ground-coloured: B red over green throughout (least +6), A neutral (-8 for 2 px, green/red 0.97). At C the
-  control is weak (-12) and the sliver reads the same (-18); at `eof`'s three the control fails. The entry (d) never
-  reads green (-4 to +4 at its darkest; its sliver green/red 0.75-0.99). **So the fringe test supports the tie at A and
-  B, weakly, and says nothing at the other four.**
+  green. At **B**, where the control passes (ground: green over red by 25 for 6 px, green/red 1.42), the sliver is red
+  over green throughout (least +6): not ground. At **A** the control passes too (24 for 6 px), but the sliver is green by
+  5-12 whichever lag is used (`--align` fits a lag for each cut, +0.5 px on A's band and +1.75 on its control; one lag for
+  the whole unit, fitted in two dimensions by the reviewer, gives 5-12 against the control's 29-31): weaker than ground,
+  not clearly unlike it. At C, `eof_w14149` and `eof_w14477` the sliver is greener than the unit's own control, which is
+  weak or fails. The entry (d) never reads green (-4 to +4 at its darkest; its sliver green/red 0.75-0.99). **So the
+  fringe test supports the tie at B only, is undecided at A, and says nothing at the other four** (corrected from review
+  round 5: this run first counted A as support).
 - **New: the sliver is a closed pocket, not a gap.** Down the sliver's own column (`col 14874 3846 3900 --layers
   metal1,metal`): green 40-60 on y 3856-3869, then **a line of 16-20 (chip 1) and 13-19 (chip 2) at y 3872-3875**, then the
   plate's edge shoulder over ground, 77-92, from y 3881-3883; at all six copies in both metal shots. That line is the box's
@@ -432,7 +437,8 @@ Cut: `tr1_r81.py row 3864 14850 14912 --band 14866 14883` (plate | band | box ce
   Read alone, chip 1 would also fit a poly edge, 4 px of ground and a single box edge; the closed pocket is what speaks
   against that, and chip 2's band has no room for it.
 
-K1 stands, on: the closed pocket (six copies, two chips), the fringe test at A and B, and run 2's widths and line count.
+K1 stands, on the closed pocket (six copies, both metal shots; the reviewer found it in both stripped shots too), with the
+fringe test at B and run 2's widths and line count. The fringe test alone would not carry it.
 
 ### K2: the NOR `eof_w14604`'s plate wing and the tie box west of it
 
@@ -470,29 +476,39 @@ x 13926-13935 (9 px) in chip 1's metal shot, the foot's orange from x 13936; chi
 apart (4-7) with a sliver no brighter than green 48. The box's west wall, which faces ground, has a core of 7-10 px by the
 same cut (green under 50).
 
-**The same junction is protected 15 px south**, where the thin metal crosses the box and the foot's poly runs on south as
-the column x 13937-13954 past the box's east side: `tools/tcw_fringe.py row 3832 13912 13966 acid1b` (cells 3-1 at x minus
-477, 955, 1432). In all four cells: tan floor x 13912-13922 (173/164/133) | **one line**, minimum x 13930-13931, dark
-x 13927-13934 | salmon rising from x 13935 to the column's 220/168/105 at x 13941-13952 | the column's east edge line,
-minimum x 13959 | **pink from x 13962** (164/86/94, 181/102/110, 194/119/126; blue 1.0-1.18 of green: the control). On the
-band's poly side blue is 0.95 falling to 0.7 of green from red 115 up (116/59/53, 138/74/66, 158/90/74, 172/102/77): the
-poly's tint, no pink; on its floor side grey-green or brownish, as at K3. So the poly that the foot belongs to lies against
-the box's east wall with no ground between, on the rows where the clean shot can show ground.
+**The foot's south rows are protected**: y 3817-3822 lie within 10 px of the thin metal's north edge (y 3826-3827), so chip
+1's clean shot shows ground in its own colour there (`tools/tcw_fringe.py row 3819 13924 13942 acid1b`; cells 3-1 at x minus
+477, 955, 1432; review round 5 read rows 3817-3822). In all four cells: the floor's fall (160/159/131, 136/139/117;
+grey-green or brownish) | **one line**, minimum x 13931-13932 | the foot's salmon by x 13938-13939 (192/104/81, 220/132/99),
+7 px from the minimum, with blue under green all the way up that flank (111/45/39, 152/71/58). The control is K3's tab on
+the same rows: its ground-side flank has blue over green by 4-15 (x 14066-14068), with pink beyond. No pink between floor
+and foot.
 
-Also: on the box's centre column the bright centre is y 3811-3819 only, the foot's own rows (`col 13920 3798 3830` against
-`col 13946`: the foot's edge lines y 3804 and y 3821-3823; the box dark from y 3821 to the metal), in both metal shots.
+Not evidence (corrected from review round 5; this run first leaned on both):
 
-K4 stands: R81's test passes for the junction under the thin metal; on the foot's own rows it rests on the one line of
-9 px in the metal shots (run 2's width).
+- **Row 3832, under the metal**, where the foot's poly runs on south as the column x 13937-13954 past the box's east
+  side. The clean shot has one line there too (minimum x 13930-13931) and pink only beyond the column (from x 13962), but
+  the rise from the minimum to full salmon takes 11-12 px (6-8 on the foot's rows, at K3 and on the column's own east
+  edge), and rows 3834-3840 have a shoulder of 4 px at x 13934-13938 whose colour in cells 3 and 2 is that of the pink
+  flank east of the column (cell 3, row 3838: 166/97/88, 178/104/92 against 158/89/89, 178/107/106). So 2-4 px of ground
+  between the box's east wall and the column are not excluded on those rows; the trace draws them apart there (box to
+  x 13932, column from x 13937). The tie is the foot's, on y 3808-3819.
+- **The box's bright centre ending at y 3819** in the metal shots (`tr1_r81.py col 13920 3798 3830`): that is the thin
+  metal's own edge line, as dark over bare ground (column x 13966: dark y 3819-3826 in both metal shots). The clean shot's
+  floor is tan to y 3832.
+
+K4 stands: R81's test passes on the foot's protected rows, y 3817-3822, in all four cells; on the foot's other rows it
+rests on the one line of 9 px in the metal shots (run 2's width). The reviewer also saw the foot's orange reach the band
+at x 13935-13937 in both chip-2 shots, with no cell ending short.
 
 ### What this run does not show
 
 Poly inside any band, as before. **A poly that ends flush on the box's outer line, with no gap and no edge line of its
-own, is excluded at none of the fifteen**: every band is one line, or the box's own two, and K1's plate edge and K4's
-column edge are in line with the box's outer line. The alternative at each place is a load plate tied to nothing.
+own, is excluded at none of the fifteen**: every band is one line, or the box's own two, and K1's plate edge is in line
+with the box's outer line. The alternative at each place is a load plate tied to nothing.
 At K2, at C and at `eof`'s three K1 units no shot shows ground at 1 px beside a certain junction (above).
 `eof`'s comment at K4's box (`B 13908,3805:13932,3837`: "a plain centre ... to y 3830") describes the clean shot under the
-metal; in the metal shots the centre is bright on y 3811-3819 only. No geometry depends on it.
+metal; in the metal shots the thin metal's edge line darkens the centre from y 3819. No geometry depends on it.
 
 ## Ports
 
@@ -534,7 +550,7 @@ Nothing is undrawn in the row. What is left, all in `trace/eof.txt` (the region'
   (lines x 13931 and x 13959, drawn 13937-13954).
 - R81 is done for this row (run 5): the fifteen ties stand as drawn. What it could not do: at K2, and at four of K1's
   six copies (C and `eof`'s three), no shot shows ground in its own colour at 1 px beside a certain two-net junction, so
-  those rest on the copies where the control passes (K1: A and B, one build), on the closed sliver (K1) and on width (K2).
+  K1 rests on the closed sliver at all six copies and on the fringed shot at B alone, K2 on its width.
   A poly ending flush on the box's outer line with no gap is excluded nowhere; another die, or the simulation (each
   alternative is a load plate tied to nothing), would settle it.
 
@@ -724,6 +740,57 @@ of the left-as-drawn table; cells 3-1 in views beyond two overlays. Its remark t
 26 x 40 where 18 x 26 is drawn is recorded in piece A2.
 
 Round 4 (at 8d3a6314): no findings that change a connection.
+
+### Run 5: R81 for the fifteen ties of the row
+
+Round 5 (full review of a batch of four re-read pieces at commit 1492bb85; 2026-12-27, reported 16:30 +0000; a fresh agent
+on Claude Fable 5.2; images `cache/scratch/tr1/review-5/`, 11 used). Pieces: K1 (six copies), K2, K3 (four cells), K4 (four
+cells); no geometry had changed (`git diff af27896c 1492bb85 -- trace/` is empty). Told to suspect: K1's closed pocket (a
+line across the sliver, or only the meeting of the plate's edge line, the box's corner and blur; whether the control gap
+is a fair one); ground between plate and box in chip 1, where the band has one line more than the box's ground-facing
+walls and the raw fringed shot a green sliver at four copies; the colour-plane alignment of `tools/tr1_r81.py`; whether
+rows 3822 and 3832 are protected and the pink is ground; a stripe of ground of 1-3 px in a line's poly-side flank; whether
+row 3832 says anything about the foot's rows and whether the column is the foot's poly; K2's single copy without a
+control; anything that shows a tie is not made.
+
+Checked and found as stated (1 px profiles and views at 4-6x, both metal shots, the stripped shots): **K1's closed
+pocket** (no ridge on y 3872-3875 at six copies in both metal shots, 17-27, darker than the south wall on the box's
+centre column; both stripped shots agree; the control gap of (e) is never crossed; the copies agree); that red lies west
+of green in the fringed shot (a two-dimensional fit: one lag for each unit, 0.25-1.5 px); K2 (no control exists; chip 2's
+stripped shot reads control (e) red, so it cannot help); K3 (metal y 3826-3840, row 3822 protected, the pink control
+passes at four cells, flank 6-7 px); K4's column is the foot's poly (salmon without a break down column x 13946,
+y 3816-3848), and the foot's orange reaches the band at x 13935-13937 in both chip-2 shots at all four cells.
+
+Findings, each checked here against the photos and confirmed; all four change the notes only:
+
+1. **K4: row 3832 does not carry the tie.** The rise from the line's minimum to full salmon takes 11-12 px on rows
+   3826-3844 against 6-8 on rows 3816-3822, at K3 and on the column's east edge; rows 3834-3840 have a 4 px shoulder
+   (x 13934-13938) coloured like the pink flank east of the column at cells 3 and 2; it runs on south of the box; row 3846
+   is not protected. So 2-4 px of ground beside the box's east wall are not excluded there. What does support K4: the
+   foot's protected rows 3817-3822 (tan floor | one line | salmon by x 13938, blue under green on the flank, against K3's
+   pink flank on the same rows). Confirmed (`tools/tcw_fringe.py row 3819 ...`, `row 3832`, `row 3838` at the four cells:
+   the rise is 7 px on row 3819 and 11-12 on row 3832; the shoulder at cell 3, row 3838, reads 166/97/88, 178/104/92
+   against 158/89/89, 178/107/106 east of the column). "Run 5", K4, rewritten: the test passes on the foot's rows; row
+   3832 is not evidence. Does not change a connection (the trace draws box and column apart on those rows).
+2. **K4: "the bright centre is y 3811-3819 only"** is the thin metal's own edge line, also over bare ground. Confirmed
+   (column x 13966: green 49 falling to 21 on y 3819-3825 in chip 1's metal shot, 56 to 18 on y 3819-3822 in chip 2's).
+   The sentence is withdrawn as evidence. Does not change a connection.
+3. **K1: the fringe test at A is weaker than written.** `--align` fits a lag for each cut (A: +0.5 on the band, +1.75 on
+   the control); with one lag for the unit A's sliver is green by 5-12 against the control's 29-31; only B clearly
+   supports, and at C, `eof_w14149` and `eof_w14477` the sliver is greener than the unit's own failing control. Confirmed
+   from this run's own output (A's sliver -8 aligned, -14 raw, against -24 on the control). Text corrected: support at B
+   only, A undecided; K1 rests on the closed pocket. Does not change a connection.
+4. **K1: chip 2's "two lines"**: at `eof_w14845` and A the west line is a ripple of 1-3 counts on a shelf; the entry (d)
+   looks the same in chip 2, so the comparison stands. Confirmed (chip 2's lines at those copies: 45 and 26, 49 and 29,
+   with a sliver of 70-80 in red only); said so in the text. Does not change a connection.
+
+Not checked by the reviewer: undrawn features in the region; `tools/unsure.py` in full. Poly inside a band is seen by no
+one; a poly ending flush on a box's outer line is excluded nowhere ("What this run does not show").
+
+Connections before and after (no trace file changed in the run or after the review): `tools/t.sh tr1 sameconn.py
+1492bb85`: `connections identical`; `.venv/bin/python tools/sameconn.py 1492bb85`: `connections identical`.
+
+Round 5 (at 1492bb85): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `cdp3`, `cdp4` runs 4-15, `eof` runs 36-51 and `regs` runs 5-6, 2026-11-21)
 
