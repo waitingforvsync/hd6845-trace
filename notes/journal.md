@@ -7505,3 +7505,8 @@ R13 is done: `rab`, `wrs`, `slbus`, `r9m`, `bust` and `r9c` are read, and its ge
 **No Re-read item comes of the red-only test** (`tools/tl3_thin.py`), and that was measured: over the 554 vertical metals up to 16 px wide that the trace draws plain, outside cells, asking for green as well lengthens a stretch dark in
 both chips past 14 px at 17 places (`dbus` 5, `eof` 5, `tl1` 2, `cdp1`, `cdp2`, `lc2`, `mal`, `ur` 1 each), the longest 21 px, and red alone had most of each dark already (65-93 % of its rows). Horizontal metals and those inside cells
 were not measured, and none of the 17 was looked at in the photographs. The tool itself is unchanged.
+
+## 2026-12-27 14:25 UTC  The `pads` claim released
+
+By the user's decision. Everything on the branch is in main (738704b6). The claim had been kept for R25's rest but still described its work as R21, so `tools/nextwork.py` offered R21 to nobody; now R21
+(`clock`, `busc`) and R25 (the RES/LPSTB, CLK and E buffers) are both free to take.
