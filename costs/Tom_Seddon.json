@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-26T23:12:14+00:00",
+ "generated": "2026-12-27T00:28:50+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 40561,
+ "responses": 40695,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-26T23:11:36.944000+00:00",
- "total_cost": 5719.64,
- "review_cost": 2144.49,
+ "last": "2026-12-27T00:28:11.826000+00:00",
+ "total_cost": 5740.21,
+ "review_cost": 2153.74,
  "tokens": {
-  "input": 82194,
-  "output": 51001219,
-  "cache_write_5m": 71349922,
-  "cache_write_1h": 90236911,
-  "cache_read": 8218344832
+  "input": 82462,
+  "output": 51190762,
+  "cache_write_5m": 71654553,
+  "cache_write_1h": 90526835,
+  "cache_read": 8244827246
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1818
   },
   "claude-fable-5-2": {
-   "cost": 5504.04,
-   "responses": 38332
+   "cost": 5524.61,
+   "responses": 38466
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 973.09,
+   "cost": 976.56,
    "review_cost": 22.89,
-   "responses": 7814,
+   "responses": 7836,
    "models": {
     "claude-opus-5-5": 1818,
-    "claude-fable-5-2": 5586,
+    "claude-fable-5-2": 5608,
     "<synthetic>": 4,
     "claude-opus-5-6": 406
    }
@@ -185,6 +185,14 @@
     "claude-fable-5-2": 479
    }
   },
+  "bc4": {
+   "cost": 76.56,
+   "review_cost": 37.45,
+   "responses": 665,
+   "models": {
+    "claude-fable-5-2": 665
+   }
+  },
   "amr": {
    "cost": 74.24,
    "review_cost": 37.17,
@@ -199,14 +207,6 @@
    "responses": 458,
    "models": {
     "claude-fable-5-2": 458
-   }
-  },
-  "bc4": {
-   "cost": 59.46,
-   "review_cost": 28.21,
-   "responses": 553,
-   "models": {
-    "claude-fable-5-2": 553
    }
   },
   "lc1": {
@@ -513,6 +513,7 @@
   "2026-12-23": 473.66,
   "2026-12-24": 9.14,
   "2026-12-25": 6.88,
-  "2026-12-26": 461.31
+  "2026-12-26": 481.81,
+  "2026-12-27": 0.07
  }
 }
