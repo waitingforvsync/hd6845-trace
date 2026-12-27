@@ -2697,7 +2697,7 @@ N M 8200,17988 eof_w17970
 # Piece u15500 (run 32, 2026-11-21): the unit under the rail x 7294-7342 of bc1's west gate
 # column that eof_w16040 gates, x 7168-7527, y 15400-15710 (bc1's ground, free). A three-input
 # NOR, wrapped round a field island east of the rail:
-#   eof_w15540 = NOR(rcs_e4, eof_w16040, h_eq_r1_n)
+#   eof_w15523 = NOR(rcs_e4, eof_w16040, h_eq_r1_n)
 # Its node is a ring of diffusion: north of gate 1 under the rail (y 15405-15424), east along a
 # band y 15404-15417, south down a band x 7400-7413 and back west along a band y 15529-15546
 # to the part between gates 2 and 3 under the rail. Gates 1 and 2 lie either side of the
@@ -2770,7 +2770,7 @@ N P 7300,15566 h_eq_r1_n
 # metal shots, specks in the clean shot); (7312,15600) south of gate 3 (the same; r32_i1.png)
 C 7324,15472 s=30x30
 C 7312,15600 s=30x30
-N D 7410,15470 eof_w15540
+N D 7410,15470 eof_w15523
 # the load: a poly plate x 7420-7460 from y 15493 to y 15564 over the active area between the
 # ring's foot and a box under RL2 (the active's edges cross the plate as dark lines at
 # y 15508-15511 and y 15544-15550: a channel 36 wide and 40 long); the plate's north end is a
@@ -2815,7 +2815,6 @@ D 7240,15516:7268,15544
 B 7234,15509:7264,15539
 P 7200,15513:7240,15533
 N P 7215,15523 eof_w15523
-@alias eof_w15523 eof_w15540
 # the row's west end: a pad with a contact (7186,15524) (ring, bright centre in both chips, a
 # green hole in the clean shot). It is NOT on tl4's ck_out metal, whose corner (7187,15480)
 # lies 17 px north of the pad's ring: px.py col 7186 15474 15548 3 (chip 2's metal ends at
@@ -2837,7 +2836,7 @@ P 7200,15687:7290,15704
 # y 15650-15890 (bc1's ground, free). The same build as u15500, 260 px further south
 # (findcell.py 7290 15395 7530 15635 --region 7200,15600:7620,16400: 0,260 at 0.71 in the
 # clean shot and the metal shot): a three-input NOR wrapped round a field island,
-#   eof_w15800 = NOR(eof_w15523, eof_w15262, eof_w15128)
+#   eof_w15781 = NOR(eof_w15523, eof_w15262, eof_w15128)
 # Gate 1 is u15500's output row (y 15685-15706); gate 2's row comes from the west on
 # y 15727-15752 and steps south under the rail's west edge; gate 3's row comes from the west
 # on y 15814-15838 (both wires: piece in15760, below). The node is a ring of diffusion round
@@ -2902,7 +2901,7 @@ P 7255,15814:7347,15838
 # with bright centres in both metal shots: textmap.py 7276 15640 7360 15900 3; px.py col 7305)
 C 7322,15730 s=30x30
 C 7309,15861 s=30x30
-N D 7410,15730 eof_w15800
+N D 7410,15730 eof_w15781
 # the load: a poly plate x 7420-7460, y 15750-15823 over the active area between the ring's
 # foot and the box under RL2 (the active's edges cross the plate as dark lines at
 # y 15768-15772 and y 15804-15808: a channel 35 wide and 40 long); east of the plate the clean
@@ -2934,7 +2933,6 @@ D 7240,15776:7268,15804
 B 7234,15769:7264,15799
 P 7200,15770:7240,15795
 N P 7215,15783 eof_w15781
-@alias eof_w15781 eof_w15800
 # the row's west end: a pad with a contact (7187,15782) (eof_cchk.py: hole -25, 216 / 210)
 P 7168,15764:7205,15799
 C 7187,15782
@@ -3004,7 +3002,7 @@ P 7026,15119:7225,15142
 # x 7294-7342 of bc1's west gate column, x 7025-7470, y 15140-15390 (bc1's ground, free): the
 # driver of eof_w15262 (gate 2 of u15760). NOT a copy of u15500 (findcell.py 7290 15395 7530
 # 15635 --region 7200,14950:7620,15460: 0.46 at best): a two-input NOR laid flat,
-#   eof_w15270 = NOR(lc1_w7780, rcs_mv)
+#   eof_w15262 = NOR(lc1_w7780, rcs_mv)
 # Under the rail an active area y 15161-15365 with a ground contact at each end and two gate
 # rows across it; the rows also cross a wing of the same active area west of the rail
 # (x 7267-7290). The node between the rows leaves WEST by a box on the wing's edge, the east
@@ -3059,7 +3057,7 @@ N P 7230,15218 lc1_w7780
 # under the rail, its end at x 7348-7354
 P 7025,15293:7350,15317
 N P 7230,15304 rcs_mv
-N D 7315,15262 eof_w15270
+N D 7315,15262 eof_w15262
 # the node's way out west: a box x 7237-7262, y 15250-15276 (heavy frame, pale centre
 # x 7243-7258, y 15255-15273 in both metal shots and the chip-2 stripped shot, no metal over
 # it) at the east end of eof_w15262's row y 15251-15273 (piece in15760, drawn to x 7225). One
@@ -3078,7 +3076,6 @@ P 7220,15251:7240,15273
 P 7236,15250:7258,15276
 D 7241,15255:7270,15273
 B 7236,15246:7265,15279
-@alias eof_w15262 eof_w15270
 # the node's way east: a band y 15246-15280 (north edge one dark line y 15242-15245 from the
 # rail to RL2, south edge y 15281-15284 from x 7381 to RL2; textmap.py 7336 15206 7474 15350 3
 # --acid), crossed by the load's plate, into bc1's box under RL2 with no edge line (px.py row
@@ -3159,7 +3156,7 @@ C 7308,15051
 # drawn to x 7352 at first: review round 42), against the field pocket x 7361-7376
 P 7275,15076:7355,15097
 N P 7285,15087 rst_n
-N D 7315,15115 eof_w15120
+N D 7315,15115 eof_w15128
 # the node's way out west: a band x 7266-7290 (y 15114-15128 at the rail, its south edge
 # sloping down to y 15137 at its west end; eof_band.py h wing: +32.8 / +16.4, diffusion)
 # against a box x 7234-7262, y 15108-15145 (heavy frame, pale centre x 7240-7253,
@@ -3182,7 +3179,6 @@ P 7220,15119:7240,15142
 P 7234,15115:7255,15141
 D 7241,15119:7268,15137
 B 7233,15109:7263,15146
-@alias eof_w15128 eof_w15120
 # the node's way east: a band y 15110-15128 from the rail (edge lines y 15106-15113 and
 # y 15124-15132 at x 7365; eof_band.py h Bw: +38.0 / +27.9), which widens at x 7384-7400
 # (its south edge steps to y 15136, a strip leaves it north) and runs under the load's plate
@@ -3282,7 +3278,7 @@ C 7316,15911 s=34x20
 # r33_dark.py h 15957 7200 7480: one poly, crossed only by the wing's edge (x 7231-7239) and
 # the rail's two edge lines; v 7372: poly y 15902-15966 in one; v 7420: band y 15902-15922
 P [ 7225,15945 x7359 y15900 x7460 y15925 x7386 y15968 x7225 ]
-N D 7420,15960 eof_w15980
+N D 7420,15960 eof_w15998
 # the node's way out west: a tongue of the band runs south beside a box (frame x 7232-7265,
 # y 15984-16018, pale centre x 7242-7255, y 15993-16010 in both metal shots and the chip-2
 # stripped shot) at the east end of a poly row; one dark line (x 7256-7266) between the
@@ -3304,7 +3300,6 @@ D 7266,15978:7280,16006
 P 7232,15988:7256,16012
 D 7240,15990:7270,16008
 B 7232,15984:7262,16013
-@alias eof_w15998 eof_w15980
 # the output row west: orange in chip 2 at y 15991-16007 between edge lines (r33_dark.py
 # v 7215 / v 7150 15970 16030), under the metals x 7187 (eof_w15781's own: bars at the row's
 # edges, the metal not widened, no hole: textmap.py 7166 15978 7210 16024 3), 7143 (bl0's),
@@ -3399,14 +3394,13 @@ C 7317,16127 s=34x20
 # poly, crossed by the wing's edge x 7232-7239 and the rail's edges; v 7372: poly
 # y 16119-16183 in one; h 16137: band x 7362-7445, orange on to x 7461)
 P [ 7225,16162 x7359 y16117 x7460 y16142 x7386 y16185 x7225 ]
-N D 7420,16177 eof_w16197
+N D 7420,16177 eof_w16218
 # the node's way out west: tongue, box (frame y 16200-16235) and uncertain tie as in u15960
 D 7266,16195:7280,16223
 # (bc1 run 5, 2026-12-27, R12: firm, as u15960's exit box 217 px north: the same cuts, the same values, and bl1's)
 P 7232,16205:7256,16229
 D 7240,16207:7270,16225
 B 7232,16201:7262,16230
-@alias eof_w16218 eof_w16197
 # the output row west: y 16208-16223 between edge lines (r33_dark.py v 7215 / v 7100 16190
 # 16245), under the metals x 7143, 7103, 7058 with no pad and no hole (eof_cchk.py
 # 7143,16218 7103,16218 7058,16218: clean 49, 44, 47); no metal crosses it at x 7187 (the

@@ -4532,8 +4532,9 @@ metal shot and 10 or more in the stripped shot.
     t  gate h_eq_r1_n   eof_w15523 <-> vss    W/L  74/22
     t  gate eof_w15523   eof_w15523 <-> vcc    W/L  35/40   load
 
-The node's diffusion is labelled `eof_w15540` and the exit's poly `eof_w15523`; `@alias eof_w15523
-eof_w15540` holds them, and `tools/unsure.py` lists the two as joined only through the uncertain tie. The
+The node's diffusion had a label of its own beside the exit's poly `eof_w15523`, held by an `@alias` while
+`tools/unsure.py` listed the two as joined only through the uncertain tie; the tie is firm since `bc1` run 5
+(2026-12-27) and the refresh of that day gave the node's label the row's name. The
 pull-downs are three to four times the load's strength.
 
 **What it says about `eof_w16040`.** The net is an input of this gate as of every other unit it reaches. With
@@ -4605,8 +4606,8 @@ stripped shot, red minus green; beside each, `u15500`'s value for the same band)
     t  gate eof_w15128   eof_w15781 <-> vss    W/L  74/24
     t  gate eof_w15781   eof_w15781 <-> vcc    W/L  35/40   load
 
-The node's diffusion is labelled `eof_w15800` and the exit's poly `eof_w15781`; `@alias eof_w15781 eof_w15800`
-holds them, as in `u15500`.
+The node's diffusion had a label of its own beside the exit's poly `eof_w15781`, held by an `@alias` as in
+`u15500`; one name since the refresh of 2026-12-27 (the tie is firm since `bc1` run 5).
 
 **What it says.** `eof_w15781` is high only while `eof_w15523`, `eof_w15262` and `eof_w15128` are all low.
 With `eof_w15523` = NOR(`rcs_e4`, `eof_w16040`, `h_eq_r1_n`): it is low whenever none of those three is
@@ -4710,8 +4711,8 @@ stripped shot.
     t  gate rcs_mv       eof_w15262 <-> vss    W/L  71/24
     t  gate eof_w15262   vcc <-> eof_w15262    W/L  34/42   load
 
-The node's diffusion is labelled `eof_w15270` and the exit's poly is `eof_w15262` (piece `in15760`); `@alias
-eof_w15262 eof_w15270` holds them, as in `u15500`. The pull-downs are 3.5 times the load's strength.
+The node's diffusion had a label of its own beside the exit's poly `eof_w15262` (piece `in15760`), held by an
+`@alias` as in `u15500`; one name since the refresh of 2026-12-27 (the tie is firm since `bc1` run 5). The pull-downs are 3.5 times the load's strength.
 
 **What it says.** `eof_w15262` is high only while `lc1_w7780` and `rcs_mv` are both low. `lc1_w7780` = NOT
 `lc1_w7733` is the data of latch D (`lc1`, `lc2`), whose output `lc1_w7040` makes the scan line counter's step
@@ -4792,8 +4793,8 @@ the stripped shot (control 1 is high there, as control 2 of `u15500` was: +11.0)
     t  gate rst_n        vss <-> eof_w15128    W/L  46/21
     t  gate eof_w15128   eof_w15128 <-> vcc    W/L  30/53   load
 
-The node's diffusion is labelled `eof_w15120` and the exit's poly is `eof_w15128` (piece `in15760`); `@alias
-eof_w15128 eof_w15120` holds them, as in `u15500`. The pull-down is four times the load's strength.
+The node's diffusion had a label of its own beside the exit's poly `eof_w15128` (piece `in15760`), held by an
+`@alias` as in `u15500`; one name since the refresh of 2026-12-27 (the tie is firm since `bc1` run 6). The pull-down is four times the load's strength.
 
 **What it says.** `rst_n` = NOT `rst` and `rst` = NOR(`lpstb_b`, `res_b`) (`lc1`'s gates 3 and 4, firm), so
 `eof_w15128` is `rst` again: high while the RES and LPSTB pins are both low, a fifth copy of the reset in
@@ -4878,8 +4879,8 @@ it 146/142/102 and -5, the area inside the dogleg 125/121/97 and +13.
     t  gate eof_w15781   vss <-> eof_w15998    W/L  259/24
     t  gate eof_w15998   eof_w15998 <-> vcc    W/L  70/42   load
 
-The node's diffusion is labelled `eof_w15980` and the output row `eof_w15998`; `@alias eof_w15998 eof_w15980`
-holds them, as in the NORs. The pull-down is 6.5 times the load's strength, and both are about four times
+The node's diffusion had a label of its own beside the output row `eof_w15998`, held by an `@alias` as in the
+NORs; one name since the refresh of 2026-12-27 (the tie is firm since `bc1` run 5). The pull-down is 6.5 times the load's strength, and both are about four times
 as wide as those of the NORs north of it (69/21 against 35/40). `tools/unsure.py` lists `eof_w15998` in three
 pieces without the uncertain items: the node, the output row with its pad and vertical metal, and the bus
 metal west of the corner.
@@ -4937,7 +4938,8 @@ against 146/139/96 and 0 for the field west of it.
     t  gate eof_w15781   vss <-> eof_w16218    W/L  259/24
     t  gate eof_w16218   eof_w16218 <-> vcc    W/L  70/42   load
 
-`@alias eof_w16218 eof_w16197` holds the node's and the row's names.
+An `@alias` held the node's label and the row's name `eof_w16218`; one name since the refresh of 2026-12-27 (the tie is
+firm since `bc1` run 5).
 
 **What it says.** The same signal as `eof_w15998`, on a second wire. The two outputs are not joined where
 they are drawn: the upper one's metal lies on the lower one's poly for 65 px and no contact is seen
@@ -13450,8 +13452,8 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
     poly is not seen. (a) Adopted: a buried contact, the band's end under the box's south-east part: the
     band has no other end and the row no other end, and the box has the look of every buried contact here.
     (b) The band ends blind and the row's box ties to nothing drawn: then the NOR's node has no exit and the
-    row's net no driver. Drawn uncertain, the names `eof_w15540` (node) and `eof_w15523` (row) held by an
-    `@alias`. What would settle it: a sharper shot, or the next unit's logic making sense with this input.
+    row's net no driver. Drawn uncertain, the node's own label and the row's name `eof_w15523` held by an
+    `@alias` (until the refresh of 2026-12-27; firm since `bc1` run 5). What would settle it: a sharper shot, or the next unit's logic making sense with this input.
 121. **The load's tie of the NOR** (piece `u15500`; `?D`, `?B` at (7408-7448, 15461-15489)). The box at the
     plate's north end has a heavy frame and a pale centre in both metal shots and in the chip-2 stripped
     shot; the clean shot shows it dark with a green patch at its west edge. The active area under it (a tab
@@ -13483,8 +13485,8 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
     ends against the south-east corner of a box (7231-7263, 15767-15800) with a heavy frame and a pale centre
     (7244-7255, 15778-15792) in both chip-2 shots and no metal over it; south of the centre 24 px of dark
     (`r33_dark.py v 7249 15752 15818`). How the active area gets under the poly is not seen. Adopted: a buried
-    contact (the band has no other end, the row no other end). Drawn uncertain, the names `eof_w15800` (node)
-    and `eof_w15781` (row) held by an `@alias`. That two units 260 px apart show the same box in the same
+    contact (the band has no other end, the row no other end). Drawn uncertain, the node's own label
+    and the row's name `eof_w15781` held by an `@alias` (until the refresh of 2026-12-27; firm since `bc1` run 5). That two units 260 px apart show the same box in the same
     place supports the reading and does not prove it.
 126. **The load's tie of the second NOR** (piece `u15760`; `?D`, `?B` at (7408-7448, 15721-15749)). As
     Ambiguity 121: the box at the plate's north end has a heavy frame and a pale centre in both metal
