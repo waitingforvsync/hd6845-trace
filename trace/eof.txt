@@ -4086,9 +4086,10 @@ P 7303,16530:7461,16567
 #   centre, as the node band enters the firm ties of u15960, u16175 and bl1_invb's two under their rails
 #   (tools/bc1_r12.py acid1b col 7293 16506 16540 2 against col 7350 15972 16006 2); the centre's south outline is a ring's
 #   double line (8.9-9.1 px in the clean shot, a plain diffusion edge beside it 7.2-7.6: tools/tr1_band.py);
-# - east: one band of 9.2-9.6 px between the centre and the plate's poly, no wider than that outline where it faces field and
-#   than the firm poly entries of those four ties (9.8-11.6 px), with no pink in it; the same poly's free south end has pink
-#   field directly beyond it and no line;
+# - east: the plate's poly lies along two sides of the box (review round 7): its west end east of the band x 7299-7306, and a
+#   strip y 16562-16566 running west from that end along the box's south line (below). The band is 9.2-9.6 px, as the firm poly
+#   entries of those four ties (9.8-11.6 px); its width does not by itself exclude a gap (the strip's south edge and the
+#   plate's north edge, drawn 7 px apart, read 8.7-9.9 px by the same measure);
 # - west: the line x 7266-7270 is 4.1-5.5 px and shallow where the row's own free edge is 7.7-7.9 px (chip 2's metal shot):
 #   poly on both sides of it; the cell is closed north and south; the heavy line is single (6.1-7.4 px in three shots, half
 #   the ring where it faces field, 12-13 px), as the two of bc4's box T14, where one poly runs through.
@@ -4097,6 +4098,12 @@ P 7303,16530:7461,16567
 P 7225,16531:7310,16551
 D 7284,16518:7298,16550
 B 7266,16522:7306,16561
+# the plate's poly on west along the box's south side (bc3 run 6, review round 7): a strip y 16562-16566, cream in the clean
+# shot (201-210/136-144/103-111 on x 7298-7304, y 16564, brighter than the line north of it and than the pink field south of it,
+# 165-177/87-104/80-116 from y 16568), from the plate's west end to x 7292 here and to x 7283 at the lower placing; west of that
+# the clean shot is in the open and the strip's end is not placed. Both metal shots have the plate's south edge line under the
+# rail's edge on y 16566-16570 (tools/bc1_r12.py metal,metal1 col 7306 16552 16578 2). Drawn to x 7292
+P 7292,16560:7310,16567
 @end
 # the lower unit: the same 325 px south (findcell 0.91; cuts above; r42_b1.png, r42_c1.png)
 @inst eof_sdrv 0,325 tag=ga
