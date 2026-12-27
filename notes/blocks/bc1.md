@@ -352,7 +352,7 @@ drawn by `bc2`, `eof` and piece `s01w`.
    would be shorted to U's output. Of one kind with `eof`'s Ambiguity 359 (three more boxes under the same metal).
    What would settle it: another die, or a copy of U's build with no metal over its tie box.
    **2026-12-27 (run 8): read against the two copies of U's build with no metal over the box and drawn `M`** ("Run
-   8"); what is left of the doubt is there (Ambiguities, run 8: the 15 rows y 14997-15011 with no line of the
+   8"); what is left of the doubt is there (Ambiguities, run 8: the rows y 14995-15012 with no line of the
    metal's own).
 
 ## Not done
@@ -1157,9 +1157,16 @@ numbers in `cache/scratch/bc1/survey.md` ("Run 8"), views in `cache/scratch/bc1/
 
 | | y | under the metal | copies of the build (offset from ours) |
 |---|---|---|---|
-| U | 14969-15025 | inverter U's tie box `B 8626,14974:8649,15008`, the tab `P 8616,14977:8644,14997` entering from the west | covered: X (1,476), under this metal; `lc1`'s (-2669,-7265), under `eof`'s thin metal x 5967-5981, firm since `eof` run 84. **Uncovered: `lc1`'s (-3756,-7309), column A's (-1043,427)** |
+| U | 14969-15025 | inverter U's tie box `B 8626,14974:8649,15008`, the tab `P 8616,14977:8644,14997` entering from the west | covered: X (1,478), under this metal; `lc1`'s (-2669,-7265), under `eof`'s thin metal x 5967-5981, firm since `eof` run 84. **Uncovered: `lc1`'s (-3756,-7309), column A's (-1043,427)** |
 | V | 15157-15198 | unit V's tie box `B 8620,15158:8651,15193` (wider than the metal on the west), its pad's poly `P 8612,15162:8642,15185`, the column `D 8628,15140:8662,15256` | **uncovered: `lc3`'s (-3582,-5531), `lc2`'s (-3582,-6311)** (the cell `lc2_ff`) |
-| X | 15445-15492 | inverter X's tie box `B 8626,15452:8649,15486` (U's build) | U (-1,-476); the same three others, 476 px less in y |
+| X | 15445-15492 | inverter X's tie box `B 8626,15452:8649,15486` (U's build) | U (-1,-478); the same three others, 478 px less in y |
+
+X's box is U's moved by (1,478): the boxes as drawn, and in both metal shots the centre's rows and the south ring
+(`bc1_r12.py metal,metal1,acid1b col 8639 14970 15016 2 --at 0,0:U --at 1,476:X476 --at 1,478:X478`: the centre's
+peak and the dip south of it fall on the same rows at 478). The north ring's line stands 476 px lower (y 14978 and y
+15454: review round 7's point 2, and what `tools/findcell.py` fits), so the two boxes differ by 2 px north of the
+centre. Run 8 first read X's rows at 476; review round 9 found it, and X's figures below are those read at 478 (none
+changes what is concluded).
 
 The metal's lines on plain stretches (`eof_edgepair.py 8633 8654 15065 15150 --brief --layers metal,metal1,acid1b`):
 chip 2 west x 8631 (66 of 86 rows), east x 8654 (86); chip 1 x 8632 (82) and x 8653 (86); the clean shot has no
@@ -1173,8 +1180,8 @@ x 8631 and x 8655 (east on 66).
   boxes** (and on, as `eof` run 126 drew it, to the last `?M` at y 17199 in `bc3`'s region), with no pad, no
   contact and no arm on the three stretches.
 - Nothing else changes: no net, no transistor, no equation.
-- **What is not shown**: on some rows of each box no line in either metal shot is the metal's own (U y 14997-15011,
-  15 rows; X y 15473-15487, 15 rows; V y 15186-15191, 6 rows). There the reading rests on chip 1's two stripped
+- **What is not shown**: on some rows of each box no line in either metal shot is the metal's own (U y 14995-15012,
+  18 rows; X y 15469-15488, 20 rows, by `bc1_r12_m.py --own --win 1 --d 20`; V y 15186-15191, 6 rows). There the reading rests on chip 1's two stripped
   shots and on colour (below); a break shorter than the reach of a metal's protection (about 10 px from each end:
   `notes/layers.md`) is not excluded on those rows by the clean shot. Ambiguities 1-3.
 
@@ -1224,11 +1231,16 @@ metal's own for 18-22 rows running: the box's lines stand 2-4 px inside the meta
 chip:
 
 **Chip 1's clean shot: protected over the whole box** (mosaic `mo_U_c.png`; `bc1_r12.py acid1b row 14989 8632 8652
-2 --at 0,0:U --at 1,476:X --at -2669,-7265:lc1m --at -3756,-7309:lc1o --at -1043,427:colA --at 0,-75:pad --ch rgb`):
-the centre's plateau (x 8634-8640) is cream at U (183-193/172-186/106-141), X (169-196/172-181/121-140) and `lc1`'s
+2 --at 0,0:U --at 1,478:X --at -2669,-7265:lc1m --at -3756,-7309:lc1o --at -1043,427:colA --at 0,-75:pad --ch rgb`):
+the centre's plateau (x 8634-8640) is cream at U (183-193/172-186/106-141), X (160-185/171-180/120-138) and `lc1`'s
 covered copy (186-196/158-167/113-134), and dark with heavy outlines at the two in the open (86-96/59-69/57-67 and
-70-85/59-68/48-60). The floor south of the tab (x 8636-8643, y 15000-15005) likewise: 183/171/132, 179/162/132,
-173/152/130 against 137/126/85 and 90/100/65.
+70-85/59-68/48-60). The floor south of the tab (x 8636-8643, y 15000-15005) likewise: 183/171/132, 164/161/136,
+173/152/130 against 137/126/85 and 90/100/65. **By itself this is weaker than it looks** (review round 9): `lc2`'s copy
+of V's box is as bright with nothing over it (183/175/134; Ambiguity 3), so a cream interior is not proof of a
+metal; the outlines are what differ. Chip 1's other two shots separate the floor rows better (`bc4_patch.py mean
+acid1,metal1` on the same patch): the fringed shot has 192/152/100, 178/150/113, 177/146/105 at the covered three
+against 67/52/24 and 91/56/27 in the open, and chip 1's metal shot 98/97/52, 87/92/49, 99/101/52 (green level with
+red) against 84/73/48 and 67/62/42.
 
 **Chip 1's fringed shot: the metal's east margin line runs across the box** (`bc1_r12_m.py --at NAME --xw 8629 --xe
 8658 --layers acid1 --win 1 --brief`; a line within 1 px of x 8658, which is 4 px outside the metal's edge line and
@@ -1257,14 +1269,14 @@ west line is the box's own at all five. On the north ring's rows the covered cop
 **On the south rows (the floor south of the tab and the south ring) all five read alike: no line there is the
 metal's own.** In chip 2 the band's outer flank still stands where the plain rows have it (`bc1_r12_m.py --cut
 --flank --only U,X --layers metal`: half-height x 8656.1-8657.3 on U's rows y 14965-14995, plain and box rows alike, against 8654.5-8655.8 on the open
-copies' centre rows; at X 8656.8-8657.2 on y 15459-15483 against 8654.0-8656.8, the two closest on the centre rows,
-0.3 px apart; on U's rows y 14997-15011 the measure fails, the band being darkest further west): 0.3-2 px, of the
+copies' centre rows; at X 8656.8-8657.2 on y 15459-15483 against 8649.9-8656.8, the two closest on the centre rows,
+0.1 px apart; on U's rows y 14997-15011 the measure fails, the band being darkest further west): 0.3-2 px, of the
 size of the registration between copies, so support only.
 
 **Colour at the centre** (`bc4_patch.py mean acid1b,acid,acid1,metal,metal1` on x 8636-8644, y 14986-14992 moved to
-each copy): chip 2's metal shot is yellow at the covered three (217/189/111, 196/171/90, 176/128/63: red over green
-by 24-47) and near neutral at the two in the open (136/128/75, 139/125/73: by 8-13); chip 2's stripped shot is red
-over green by 6 (U), 31 (X), 27 (`lc1`) against -3 and -1; chip 1's metal shot does not separate them (18-37 against
+each copy): chip 2's metal shot is yellow at the covered three (217/189/111, 204/162/83, 176/128/63: red over green
+by 28-47) and near neutral at the two in the open (136/128/75, 139/125/73: by 8-13); chip 2's stripped shot is red
+over green by 6 (U), 36 (X), 27 (`lc1`) against -3 and -1; chip 1's metal shot does not separate them (18-40 against
 14-16). On the floor rows (x 8636-8643, y 15000-15005) both metal shots have green over blue by 34-48 at the covered
 three and 19-25 at the two in the open, on dark values (red 67-123): weak.
 
@@ -1281,24 +1293,30 @@ three and 19-25 at the two in the open, on dark values (red 67-123): weak.
   bright centre, and the rising west slope is red (U, row 14989 in the clean shot: 157/126/74 at x 8632, the
   plateau, then 146/168/140 and 88/118/108 at x 8642-8644): the colour fringe of an edge (run 7), not a block.
   `lc1`'s covered copy has neither tint (156/133/91; 179/158/131, 148/140/112). On the plateau chip 1's fringed
-  shot is red over green by 32-44 at U and 50-83 at X where the pad's hole is green over red by 12-34 round its centre (`bc1_r12.py
-  acid1 row 14989 ... --ch rgb`). Chip 2's stripped shot is green at x 8640-8646 at U and X, and as green at the two
-  copies in the open, where there is no metal to make a contact (93-63/125-88/72-34 at U; 130-90/152-102/87-63 and
-  125-75/146-81/78-44): the box's own floor east of the tab's end (trap 26). `eof_map5.py` maps of the pad, U, X and
+  shot is red over green by 32-44 at U and 49-68 at X where the pad's hole is green over red by 12-34 round its centre (`bc1_r12.py
+  acid1 row 14989 ... --ch rgb`). Chip 2's stripped shot is green at x 8642-8646 at U (93-63/125-88/72-34: green over
+  red by 25-40) and at X (by up to 20), and green too, less strongly, at the two copies in the open, where there is
+  no metal to make a contact (130-90/152-102/87-63 and 125-75/146-81/78-44: by 12-26 and 6-22): the box's own floor
+  east of the tab's end (trap 26), stronger under the metal (review round 9: run 8 had "as green"). The pad's real
+  hole is not green in that shot (109-115/102-106/47-49 at x 8640-8642, y 14914), so this green says nothing of a
+  contact either way. `eof_map5.py` maps of the pad, U, X and
   both `lc1` copies say the same.
 
 ### Ambiguities (run 8)
 
-1. **Rows with no line of the metal's own in either metal shot**: U y 14997-15011 and X y 15473-15487 (15 rows each:
-   the box's floor south of the tab and its south ring), V y 15186-15191 (6 rows). At U and X they rest on chip 1's
+1. **Rows with no line of the metal's own in either metal shot**: U y 14995-15012 (18 rows) and X y 15469-15488 (20 rows:
+   the box's floor south of the tab and its south ring; `bc1_r12_m.py --own --win 1 --d 20`), V y 15186-15191 (6 rows). At U and X they rest on chip 1's
    clean shot (protected) and its fringed shot's margin line (missing at U only on y 14996-15001), with chip 2's
    stripped shot, the flank and the colours as support; at V on the clean shot's light outlines and the brighter,
    yellower patch in both metal shots. Metal protects about 10 px beyond its ends, so a break of fewer than about
-   20 px inside those rows would leave the clean shot as it is; nothing was found that suggests one. This is the
+   20 px inside those rows would leave the clean shot as it is; nothing was found that suggests one. The fringed shot's margin line
+   narrows it: unbroken on X's 56 rows, missing at U only on y 14996-15001. Review round 9 could not exclude a break
+   shorter than about 10 px inside U y 14997-15001 or y 15006-15010, or X's rows 478 px south. This is the
    standing of `bc4`'s stretch C and of `eof` run 126's two latch node boxes.
 2. **U and X rest more on chip 1 than on chip 2.** Chip 2's own evidence is the east line's place on the centre and
    north-ring rows (2-3 px, against a registration between copies of about 1 px, the west line agreeing within 1-2
-   px at all five), the centre's colour in its two shots, and the lines reaching the box at both ends.
+   px at all five), the centre's colour in its two shots, and the lines reaching the box at both ends. Review round 9 agrees that chip 2 alone shows little (the east flank
+   about 1.5 px east of the open copies', the floor 15-40 brighter).
 3. **`lc2`'s uncovered copy of V's box is bright at the centre in chip 1's clean shot** (trap 28: that shot differs
    between copies in the open). V's reading does not use the centre's brightness.
 4. The copies are firm as drawn and reviewed with their blocks; `lc1`'s covered copy stands on `eof` run 84's
@@ -1648,6 +1666,67 @@ copies' own firmness is taken from their files; the thin metal's `?M` and the ab
 beyond seeing no green hole in the clean shot at V and W.
 
 Round 8 (at a2560d46): no findings that change a connection.
+
+### Round 9 (full review), 2026-12-27: run 8 (R12 for the three `?M` of `bc1_dec00_n`'s thin metal over the tie boxes of U, V and X; one batch of three)
+
+One fresh reviewer (Claude Fable 5.2), given the branch at 7ba7b81b, the three stretches' claims (each drawn `M`, the
+metal continuous over the box with no contact, pad or arm, the copies used as controls) and the changed lines of
+`trace/bc1.txt` and `trace/eof.txt` (`git diff cf484812`). Told to suspect: U and X above all (the box as wide as
+the metal; the rows where no line in either metal shot is the metal's own; two metals end to end on the track,
+trap 33; whether the clean shot is really protected over the whole box; whether the fringed shot's line at x 8658
+is the metal's margin line or something the open copies do not have beside them; how much chip 2 shows alone); a
+contact after all at U or X (the bright centre in a dark ring, the green slivers, chip 2's green stripped shot,
+against the end pad's real hole and every copy); V's cut of about 4 px (the copies' build, cover and registration
+over 3,582 px; whose line x 8632 is; rows y 15184-15193; `lc2`'s bright copy); a side arm, a tap or a pad on the
+three stretches; anything undrawn in the strip x 8600-8680, y 14950-15500; the tables' figures. It made 23 images
+(4x to 8x, mosaics of the rows in four shots) and otherwise measured (`tools/px.py`, `tools/bc1_r12.py`,
+`tools/bc1_r12_m.py`, `tools/bc4_patch.py`, `tools/eof_edgepair.py`, `tools/sameconn.py`, `tools/unsure.py
+--equations`, two scripts of its own for column and row profiles of the raw arrays).
+
+Three findings, none of them on a shape: the notes, a tool's table of offsets and two comments. All confirmed and
+fixed:
+
+1. **X's box is U's moved by (1,478), not (1,476)** as the run's table, `tools/bc1_r12_m.py` and the comment at X's
+   metal had it: X's rows were read 2 px north at X and its copies. Confirmed (`bc1_r12.py metal,metal1,acid1b col
+   8639 14970 15016 2 --at 0,0:U --at 1,476:X476 --at 1,478:X478`: the centre's peak and the dip south of it fall
+   together at 478 in both chips; the drawn boxes are 478 apart), and round 7's point 2 holds too: the north ring's
+   line is 476 px lower. The tool's offsets, the table and X's figures are now those at 478 (the centre's colours,
+   the plateau row, the east and west lines, the margin line 56 of 56 rows against 47, 0 and 4, the flank, the rows
+   without a line of the metal's own: X y 15469-15488, U y 14995-15012 by the same measure). No conclusion changes.
+2. **"Chip 2's stripped shot is ... as green at the two copies in the open" overstated it**: U is green over red
+   by 25-40 at x 8642-8646 where the open copies are by 6-26. Confirmed from the run's own row (U 93/125/72,
+   77/117/53 against 130/152/87, 112/138/81 and 125/146/78, 99/121/64). Reworded; harmless, since the pad's real
+   hole is not green in that shot (109-115/102-106/47-49).
+3. **The clean shot's cream interior is weaker evidence of a metal than "protected over the whole box" says**
+   (`lc2`'s open copy of V's box is as bright). Confirmed; the section now says so and gives what separates better,
+   which the reviewer measured and this run re-measured: chip 1's fringed shot on the floor rows (192/152/100,
+   178/150/113, 177/146/105 covered against 67/52/24 and 91/56/27 open) and chip 1's metal shot there (green level
+   with red at the covered three).
+
+   Geometry only, all three (no shape was touched: `git diff 7ba7b81b -- trace/` changes two comments).
+   `tools/t.sh bc1 sameconn.py 7ba7b81b`: `connections identical` (229 nets, 300 transistors, 0 errors, 18
+   warnings); `.venv/bin/python tools/sameconn.py 7ba7b81b`: `connections identical` (2580 nets, 5421 transistors,
+   0 errors, 0 warnings).
+
+Checked and found as claimed: no shape moved between cf484812 and 7ba7b81b, three `?M` became `M`, both
+`sameconn.py` runs identical, `unsure.py --equations` 1,479 of 1,648 firm with 468 uncertain items. **The
+controls**: each copy is the build and is covered or open as stated (west ring lines within 1 px). **U and X**: the
+fringed shot's line at x 8657-8660 is the metal's margin line (on 86 of 86 plain rows of this metal, absent at the
+open copies, unbroken across both boxes and shallower at U on y 14994-15002); at the real 20 px break of the track
+x 9099 such lines turn round the metal's two ends (`brk.png`), and nothing like that is on either box. Chip 1's
+metal shot separates the floor rows (U y 15002-15005: 106-112/115-125/56-69, green over red, covered, against
+57-101/55-91/30-65 open). Chip 2 alone shows little: the east flank straight at x 8657, about 1.5 px east of the
+open copies', and the floor 15-40 brighter. **V**: the bright interior is 9 px wide in chip 2 and 6 in chip 1
+against 14 and 12 at the two copies, a measure that does not depend on registration; the clean shot has no west
+line; rows y 15186-15190 are brighter at ours in both metal shots; `lc2`'s bright centre is not used. No contact,
+pad or arm on any of the three (the slivers are fringes on east-facing slopes; no widening; both flanks have their
+lines). The strip x 8600-8680, y 14950-15500: nothing undrawn. The figures re-run came out as written, but for X's.
+
+Could not check: a break shorter than about 10 px inside U y 14997-15001 or y 15006-15010 (and X's rows 478 px
+south), where neither a line of the metal's own nor the margin line decides and the clean shot's protection reaches
+across (run 8, Ambiguity 1); `tools/mosaic.py` does not take `acid1`, so the fringed shot was read from profiles.
+
+Round 9 (at 7ba7b81b): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `bc2` runs 2-6, 2026-11-27)
 

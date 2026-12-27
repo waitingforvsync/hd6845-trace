@@ -12,7 +12,7 @@ The stretches are the `?M` of `trace/bc1.txt` (U) and of `trace/eof.txt` (V, X),
 wide as the metal:
   U  y 14969-15025   inverter U's tie box (`B 8626,14974:8649,15008`)
   V  y 15157-15198   unit V's tie box (`B 8620,15158:8651,15193`; the tie of gate K2's load in `lc2_ff`)
-  X  y 15445-15492   inverter X's tie box (`B 8626,15452:8649,15486`; U's build 476 px south)
+  X  y 15445-15492   inverter X's tie box (`B 8626,15452:8649,15486`; U's build 478 px south)
 Each is run with --pad rows (default 4) of the metal at each end.
 
 --at NAME reads the same rows at another copy of the build (the pair of lines moved with it):
@@ -24,7 +24,9 @@ Each is run with --pad rows (default 4) of the metal at each end.
   V:     lc3    `lc3`'s placing `e4` of `lc2_ff`, in the open (-3582,-5531)
          lc2    `lc2`'s placing `e`, in the open (-3582,-6311); chip 1's clean shot is bright over it
                 though no metal covers it (`bc1` run 7)
-(X is U moved by (1,476).)
+(X's box is U's moved by (1,478): the boxes as drawn, and the centre's rows in both metal shots, review round 9.
+tools/findcell.py fits the whole cell at (1,476), and the north ring's line does stand 476 px lower; the rows of X
+are read at the copies 478 px from U's.)
 
 --own  which rows have a line that is the metal's OWN (`tools/bc4_r12_m.py`'s test). For each stretch and each
 metal shot it runs the test at ours, the same test on the clean shot at ours (no metal there: a line it finds
@@ -56,8 +58,8 @@ import os, re, subprocess, sys
 XW, XE = 8633, 8654
 STRETCHES = [('U', 14969, 15025), ('V', 15157, 15198), ('X', 15445, 15492)]
 COPIES = {
-    'U': {'ours': (0, 0), 'twin': (1, 476), 'lc1m': (-2669, -7265), 'lc1o': (-3756, -7309), 'colA': (-1043, 427)},
-    'X': {'ours': (0, 0), 'twin': (-1, -476), 'lc1m': (-2670, -7741), 'lc1o': (-3757, -7785), 'colA': (-1044, -49)},
+    'U': {'ours': (0, 0), 'twin': (1, 478), 'lc1m': (-2669, -7265), 'lc1o': (-3756, -7309), 'colA': (-1043, 427)},
+    'X': {'ours': (0, 0), 'twin': (-1, -478), 'lc1m': (-2670, -7743), 'lc1o': (-3757, -7787), 'colA': (-1044, -51)},
     'V': {'ours': (0, 0), 'lc3': (-3582, -5531), 'lc2': (-3582, -6311)},
 }
 CTL = {'U': 'lc1o', 'X': 'lc1o', 'V': 'lc3'}
