@@ -4,9 +4,10 @@ Trace: `trace/bc1.txt`. Scratch: `cache/scratch/bc1/`. Coordinates are metal-sho
 
 ## Status
 
-As of 2026-12-26 09:55 +0000 (run 3: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
-of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests on), **and Re-read item R16 is done for
-what `trace/eof.txt` draws in it** ("Run 3").
+As of 2026-12-27 03:50 +0000 (run 4: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
+of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests on), **Re-read item R16 is done for
+what `trace/eof.txt` draws in it** ("Run 3"), **and R11 for `trace/eof.txt`'s seven contacts in it** ("Run 4": all as
+drawn; this file has no such contact).
 
 - **This file's own part** (`trace/bc1.txt`, drawn 2026-11-15 and 2026-11-27; 22 transistors): the strobe driver of
   `cdp4`'s 6-bit latch row D (`bc1_ld_n` = NAND(`lp_q3_n`, `lp_q2`), `cdp4_ld6` = NOT `bc1_ld_n`, its twin
@@ -21,6 +22,11 @@ what `trace/eof.txt` draws in it** ("Run 3").
   strips drawn past their edge lines into field, mostly in column B; `trace/eof.txt` as named fixes, 915b8ff5 and
   26f746e4); no connection changed (`tools/sameconn.py`). Review round 4: no finding that changes a connection, seven
   edges moved.
+- **Run 4 (R11)**: the seven contacts of `trace/eof.txt` in the region that `tools/padjoin.py --file eof` lists (a
+  metal item that only grazes a contact: trap 16): the six pads of the bus lines y 14699 (`rst_c`) and y 14742
+  (`lc2_w8907`) at x 7792-8641, and gate X's pad (7742,15605) under RL3's east edge. At each, the pad's own line
+  arrives and no other metal does; the neighbouring bus lines pass the pads with 8-11 px of open ground between.
+  **All seven are as drawn; no trace file changed.** `tools/padjoin.py --file bc1`: none.
 - **The rest of the region is other files'**: column B, the west gate column under RL1 and the units under RL3
   south of y 15600 (`trace/eof.txt`), the gate column between RL2 and RL3 (`trace/bc3.txt`), the bus lines
   y 14394-14655 (`trace/bc2.txt`), the rows and tracks west of x 7550 (`trace/busl.txt`).
@@ -319,11 +325,13 @@ Nothing known undrawn in the region (x 7000-9000, y 14050-16300; run 2's survey)
 1. **Uncertain, not decidable in these photos**: the thin metal x 8642 (`bc1_dec00_n`) over inverter U's tie box
    (y 14969-15025; Ambiguity 7), of one kind with `eof`'s three `?M` further down the same metal (its Ambiguity 359).
 2. **Re-read items that name this region**: R41 and R46 are done for this file (run 2), R16 for `eof`'s channels in
-   the region (run 3). Not this file's and not read: the `?` items of `trace/eof.txt` here (the load ties of the west
-   column and of column B: R12). Run 3 read only `eof`'s channels; what other files draw in the region was not cut.
-3. **R16 for `eof` elsewhere** (`tools/bc2_r16eof.py`): `bc3`'s region next (29 channels, x 7256-8785, y 16294-17997),
-   then eleven small places (38 channels). `tools/bc1_r16.py` (run 3) cuts every rectangle's edges, which the channel
-   cuts leave out; in column B it found what they had not.
+   the region (run 3; R16 is done everywhere since 2026-12-26), R11 for `eof`'s seven contacts in the region (run 4).
+   Not this file's and not read: the `?` items of `trace/eof.txt` here (the load ties of the west column and of
+   column B: R12, 38 items by the master list's count). Run 3 read only `eof`'s channels; what other files draw in
+   the region was not cut.
+3. **R11 for `trace/eof.txt` elsewhere**, each under the prefix of the region it lies in (`tools/padjoin.py --file
+   eof`; `tools/bc2_r11.py X,Y --clean` reads a pad's four sides): `tr1`'s five (y 3765-3877), three in
+   `lc1`-`lc3`, two in `cdp2`, one in `bc3` (8350,17248), ten elsewhere.
 4. Not looked at again: the bus lines y 14354-14914 east of x 8040 (run 2 searched them only for undrawn features).
 
 The list of 2026-11-15 that stood here is done, item by item: the sources of `lp_q3_n`, `lp_q2` (`bc3`,
@@ -621,6 +629,88 @@ drawn". No gate, contact or join changed. Sixteen shapes were resized and one ad
 **Limits.** `tools/bc1_r16.py` cuts rectangles only (two paths of `eof` in the region are listed, not cut), and an edge
 inside a union of shapes is not cut. The west cluster's flags under 8 px in three shots were not read one by one. No
 `?` item was re-read, and nothing was looked for outside the three clusters (run 2's survey stands for the rest).
+
+## Run 4 (2026-12-27): R11 for `trace/eof.txt`'s seven contacts in the region (all as drawn; nothing changed)
+
+Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby on the pad). `tools/padjoin.py --file
+eof` lists the contacts that one metal item covers and another only grazes; seven lie in x 7000-9000, y 14050-16300.
+`eof` is a closed prefix, so they are read under this one. `tools/padjoin.py --file bc1` lists none. **All seven are as
+drawn; no trace file changed.** Each is a thin metal ending in a pad's metal square: the square and the line are two
+items, which is why the tool lists them.
+
+Method, `bc2` run 17's: `tools/bc2_r11.py X,Y --clean` (four arms of 60 px into the pad's centre in both metal shots
+and the clean shot: test (b)); `tools/t.sh bc1 follow.py X Y DIR` from each line's body toward its pad (test (a));
+a view of each pad at 4x in both metal shots and the clean shot with every trace outlined (`TRACE=eof,bc1,bc2,busl,bc3
+tools/t.sh bc1 quad.py X Y 107 104 --scale 4 --layers metal,metal1,acid1b --traceall`: `r4_padsW.png`, `r4_padsM.png`,
+`r4_padsE.png`, `r4_padX.png`; gate X's pad also at 5x in four shots, `r4_padX5.png`); and `tools/px.py` at 2 px
+on every arm with more than 21 px without bright metal (`bc2`'s figure for a pad's own line: 13-21 px).
+
+### Piece A: the three pads of bus line y 14742 (`lc2_w8907`): (7792,14740), (8251,14739), (8597,14741)
+
+The western metal (y 14736-14750) ends on a pad at each end; the eastern metal arrives at (8597,14741) from the east.
+
+| Pad | Its line: side, px without bright metal (chip 2 / chip 1), clean shot | The other three sides |
+|---|---|---|
+| (7792,14740) | E: 12 then 3 px of metal and a second bar of 9 / 21 (two lines of 6 with 5 between); protected from the body to the hole | N, S: no metal within 60 px (the poly rows of lines y 14699 and y 14785). W: the pad's own poly row (orange); `bc1`'s thin metal x 7749-7755 (`trace/bc1.txt:225`) crosses the row 34 px off, no pad |
+| (8251,14739) | W: 24 / 21, read at 2 px below; protected (pink) from x 8218 to the ring | N: line y 14699's metal passes 30 px off, 4 px of ground (143/130/83), clean shot green 10 px. S: line y 14785's metal 39 px off, ground 7 px, green 9 px. E: the pad's poly row (the hop under the rails), no metal |
+| (8597,14741) | E: 20 / 21 (two lines of 6-7 with 3-5 between); protected | N, S: no metal within 60 px. W: the pad's poly row, open for 20 px, then the easternmost rail's east edge 38 px off |
+
+(8251,14739) west, `px.py row 14741 8218 8254 2 metal,metal1,acid1b`: chip 1 has the body bright (209-215 / 174-206 /
+85-92) to x 8228 and the ring dark on x 8232-8242 (11 px); chip 2's body is bright to x 8220 and dim yellow on x
+8222-8230 (161-174 / 139-158 / 61-69: green over 139 and blue under 70, neither ground nor open poly), where chip 1
+shows it bright: metal. The clean shot is pink (192/119/128) to x 8230, then the ring's line, then the hole.
+
+`follow.py 8000 14743 W` ends at (7790,14741), `E` at (8254,14742), `follow.py 8800 14743 W` at (8592,14740): on the
+pads' centres.
+
+### Piece B: the three pads of bus line y 14699 (`rst_c`): (7836,14697), (8293,14696), (8641,14697)
+
+| Pad | Its line: side, px without bright metal (chip 2 / chip 1), clean shot | The other three sides |
+|---|---|---|
+| (7836,14697) | E: 23 / 24, read at 2 px below; protected from the body to the hole | N: line y 14655's metal 30 px off, ground 5 px (140/129/76), green 11 px. S: line y 14742's metal 34 px off, ground 8 px, green 9 px. W: the pad's poly row (`busl`'s row of `rst_c`), no metal |
+| (8293,14696) | W: 17 / 19; protected | N, S: no metal that both chips show within 60 px (chip 2 has two samples 39 px north; chip 1 none). E: the pad's poly row, then the westernmost of the three rails 41 px off |
+| (8641,14697) | E: 20 / 28, read at 2 px below; protected | N: line y 14655's metal 29 px off, ground 5 px, green 10 px. S: line y 14742's eastern metal 35 px off, ground 8 px, green 8 px. W: the pad's poly row, no metal |
+
+(7836,14697) east, `px.py row 14699 7834 7890 2 metal,metal1,acid1b`: the bright centre x 7834-7840, dark on x 7842-7860
+in both chips (18 px), the body bright from x 7862. The 18 px are two lines run together: the contact's ring (clean
+shot: hole green to x 7846, then cream) and the east outline of the pad's poly under the metal (clean shot dark red
+102-108 / 33-40 / 49-56 at x 7860-7862, pink field from x 7868).
+On the body 40 px east of the pad both chips have an orange-tinted stretch (chip 2 x 7876-7884: 176-199 / 116-169 / 52-97;
+chip 1 x 7872-7878: 191-202 / 100-134 / 39-63), which `tools/bc2_r11.py` classes as open poly. It is metal: red stays at
+176 or more in both chips with no dark bar (`textmap.py 7856 14684 7896 14716 1`: B to F across the line's rows without a
+break; the open poly rows beside these pads are red 141-161 in chip 2 and 132-157 in chip 1), and the clean shot is pink
+without a step (190/120/122).
+
+(8641,14697) east, `px.py row 14699 8639 8690 2 metal,metal1,acid1b`: the ring x 8649-8653, a sliver x 8655-8657 (chip 2
+118-130 / 84-95; chip 1 109-115 / 86-95), a second line x 8659-8663, the body from x 8667 in chip 2 and, after an orange
+shoulder (130-182 / 82-128 / 43-63 at x 8665-8669), from x 8671 in chip 1. The second line is the east outline of the pad's
+poly: the clean shot has it at x 8659-8661 (94-116 / 33-58 / 55-63), cream west of it and pink from x 8665.
+
+`follow.py 8050 14700 W` ends at (7832,14697), `E` at (8296,14698), `follow.py 8800 14700 W` at (8638,14697).
+
+### Piece C: gate X's pad (7742,15605) (as drawn)
+
+The thin metal of gate X (`eof_w16009`; `M 7729,15612 y16010 w=16`, edge lines x 7718 and x 7740) covers 4 % of the
+contact: it arrives from the south in the pad's west half, its east edge line in line with the hole's centre (bright
+centre x 7737-7747, y 15601-15611 in both chips, green hole in the clean shot at y 15606-15612 on x 7738). The line lies
+half on the stack's diffusion (clean shot cream on x 7716-7725, the diffusion's edge line x 7727-7732) and half on field
+(pink on x 7734-7742), so its bright body is only x 7730-7735 wide.
+
+- Along the body, `px.py col 7733 15598 15650 2 metal,metal1,acid1b`: bright at y 15626-15634 (chip 2 159-181 / 125-128 /
+  78; chip 1 169-189 / 150-176 / 68-96), a dark bar y 15620-15623 (the south outline of the pad's poly: clean shot
+  171-178 / 81-84 / 72-81 at y 15618-15620 on x 7738), dim on the pad's poly at y 15616-15618, then the contact's ring. From
+  the body's last bright row to the bright centre: 14 px.
+- The clean shot's protected strip is unbroken from the body to the hole: `px.py col 7738 15606 15646 2 acid1b` is pink
+  (185-196 / 108-129 / 105-119) from y 15622 to y 15636 between the pad's poly and `clk_w`'s upper row, where 12 px east
+  the ground is open (`px.py col 7750`: green 109/152/77 at y 15630-15638).
+- Nothing else reaches the pad (`bc2_r11.py 7742,15605 --clean` and `7730,15605 --clean`): north, ground beyond the pad
+  (23 px on the centre's x, 167/139/85; 17 px on the line's x) and no metal within 54 px, the clean shot green at y 15561-15570 on the line's own x
+  (the metal does not run on north); east, ground for 34 px; west, the pad's own row (gate X) to the rail RL3.
+- `follow.py 7729 15800 N` runs through to the pad and ends at (7739,15578), its north edge.
+
+**Limits.** At gate X's pad the line's body is never brighter than red 191 (it lies on an edge line for its whole
+length); the reading rests on the clean shot's protected strip and on there being no other metal at the pad. The
+pads' poly rows were not followed again (R10 and `eof`'s pieces `bus14742`, `clr14699`), and no `?` item was read.
 
 ## Review
 
