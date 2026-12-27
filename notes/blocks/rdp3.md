@@ -908,6 +908,13 @@ lines it has and places each step where the classes change; x in the master's co
 - `tools/t.sh rdp3 sameconn.py 3ef2460b` and `.venv/bin/python tools/sameconn.py 3ef2460b`: both `connections
   identical` (183 nets, 256 transistors; 2,580 nets, 5,421 transistors with every file; 0 errors, 0 warnings). The
   labels `h_eq_r1` and `h_eq_r2` moved from x 15000 to x 14900 (into a gap piece), no new name.
+- **The tie box's floor** (review round 4): under the load's tie box the raised piece reaches down to the box's
+  bottom line, y 11803 (band B: 10957), between x 14475 and x 14499. Down the box's middle (`tools/t.sh rdp3 px.py
+  col 14486 11756 11812 2 acid1b,metal,metal1 --r 2`; band B `... 10910 10966 ...`) both metal shots have the neck's
+  top end at y 11778-11782 and the bottom line at y 11802-11804 with a plain floor between (y 11786-11798), and no
+  line at y 11788 where the piece's lower edge runs on either side; across it at y 11795 the sides are x 14474-14478
+  and x 14496-14500. The two polygons have that tab now (`... x14509 y11788 x14499 y11803 x14475 y11788 x14314 ]`),
+  so the neck lies on diffusion over the whole box and not only on its upper 8 px.
 
 ### Piece `hold`: the hold device's strip is one diffusion with both lands (R12)
 
@@ -928,7 +935,8 @@ rows RA and RB being the master upside down). `tools/t.sh rdp3 unsure.py`: 0 unc
   master, `tools/t.sh rdp3 textmap.py 14796 13190 14834 13264 2 --acid`: the strip's top line (y 13220-13222) runs
   on across the gap into the land's west outline, which goes up from there, and its bottom line (y 13242-13246) runs
   straight on as the land's; what is hidden is the rail's edge line itself, x 14806-14814.
-- **West end, seen in the clean shot only.** The clean shot has no metal edge line and is protected for about
+- **West end, seen in the clean shot only** (so in chip 1 only: no shot of chip 2 shows it, as review round 4
+  says). The clean shot has no metal edge line and is protected for about
   10 px beyond the track: on the rows through the poly band at the cell's foot it is flat salmon from under the
   track to x 14726 (`west --verbose`, `band`). `.venv/bin/python tools/rdp3_hold.py west`, on the strip's rows:
   the land under the track is tan (red 180-208, red over green by 6-32), the block from x 14726 is channel-bright
@@ -1255,6 +1263,53 @@ interiors beyond the named ends were not reviewed again.
 
 Round 3 (at 935d5d1d): no findings that change a connection.
 
+### Round 4 (full review), 2026-12-27: run 7's batch (pieces `strips`, `hold`, `diag`)
+
+One fresh reviewer (Fable 5.2) on the branch at f0d43956, told that the three pieces claim to be geometry only, with
+each piece's shapes and what each must still join. Told to suspect: the hold strip's west end (read in the clean
+shot only, under a metal's edge line in both metal shots: a gap of field, two outlines, the land not being a
+diffusion on those rows) and its east end at the four copies where the clean shot reads neutral; the raised piece
+in slice s1 (12 px higher, continuous under the supply rail, its top against what lies above, the tie box and the
+load below); the gap pieces' overlap with the cells' diffusion and the notch at copies in `rdp1` and `rdp2`; the
+load cell's arm end against the diffusion's edge, and the wide part's east edge above the arm; the diagonals'
+corners, the rails' and the thin metal's clearances, its foot over `C 16601,12830`, the joins at y 12437 and
+y 12900. It used 18 images (`cache/scratch/rdp3/review-4/`).
+
+What it checked, by its own means:
+- `hold`, west end, all 21 copies in the clean shot at 1 px: one line at x 14722-14725, 3-8 px wide, never doubled,
+  red 86-175 against 40-92 for the land's own outline and 94-158 for a control of its own, a certain transistor
+  edge (T_b's drain edge, x 14632); no pink column on either side; the block at x 14730 brighter than the foot band
+  at the same x at every copy (+17 to +123). Weakest copies `ar1` (95) and `r2_b4` (86, outline 71). The neutral
+  column at x 14728-14731 in chip 1's fringed shot is there on the foot band's rows too, where the poly is
+  continuous: the margin, not field.
+- `hold`, east end: text maps of both metal shots at `ar1`, `ar3`, `r1_b3` and chip 2's stripped shot at seven
+  copies: no outline in the gap on the strip's rows, a dark outline above, the strip's top line crossing the gap;
+  the clean shot's dark bar at `r1_b3` is not in chip 2.
+- `strips`: the raised piece in both bands, from the tab through the 25 px gap (edge lines y 11764/11788 and
+  10918/10941 at x 14353; chip 2's stripped shot: diffusion inside, field above), under the supply rail (flat tan,
+  6x), to the tie box and the step; nothing above it; the green patch at (14378,11805) has no outline and is not
+  in band B. The arm's rounded end 10-12 px west of the diffusion's edge line with field all round (three copies
+  by eye, the tool's nine). Overlays at the master and at copies in `rdp1` (`r6c_b0`, `r3c_b2`) and `rdp2`
+  (`r0hc_s1`); all four strip ends dead; `sameconn.py 3ef2460b` both ways; W 191.
+- `diag`: the outlines on the edge lines in both chips (1.7x, and 4x at the first rail's foot and the thin metal's
+  two corners), ground between all neighbours, `C 16601,12830` covered, tops and bottoms overlapping their
+  continuations (`areg`'s polygon, `M 16428,12895`).
+
+One finding, **geometry only**: under the load's tie box (`B 14473,11774:14499,11803`, both bands) the raised piece
+was drawn to y 11788, where the box's floor goes down to its bottom line at y 11802-11804 (column x 14486 in both
+metal shots), so poly lay on diffusion for 8 px only. **Confirmed** (the profiles are in piece `strips`: no line at
+y 11788 in the box, a line at y 11802-11804, sides x 14474-14478 and x 14496-14500; band B the same 846 px up) and
+fixed: both polygons have a tab x 14475-14499 down to y 11803 (10957). After the fix, `tools/t.sh rdp3
+netlist.py`: 183 nets, 256 transistors, 0 errors, 0 warnings; `tools/t.sh rdp3 sameconn.py f0d43956`:
+`connections identical`; `.venv/bin/python tools/sameconn.py f0d43956`: `connections identical`.
+
+What it could not check: the hold strip's west end in chip 2 (no shot of that die shows it: the reading is chip 1's
+clean shot alone); the other 55 cell copies and 17 gap pieces by eye (it ran `rdp3_r95.py copies` and
+`rdp2_stripcheck.py` again and saw no outlier); band B's raised piece under the rail at 6x (profiles and a 3.2x
+view).
+
+Round 4 (at f0d43956): no findings that change a connection.
+
 ## Not done
 
 Nothing is undrawn in the region, and every port is joined. What is left:
@@ -1278,6 +1333,19 @@ Nothing is undrawn in the region, and every port is joined. What is left:
   below it are 3-4 px west of their edge lines' middle (x 16830 and x 16852); `rdp3_mpd1`'s wide part is drawn east
   to x 14356 above the top arm as before (run 7 read its west side, the notch and the arm, not that edge).
   `rdp2`'s supply rails north of y 10700 are 8 px west of the bodies (not this file's).
+- **The latch cell's ground land at a row's west end** (found 2026-12-27 while the review ran; geometry only, not
+  drawn). The cell draws the land `D 14536,13126:14600,13202` with a corner piece `D 14535,13100:14562,13128`
+  ("where the previous cell's T_a ends") and an oval hole `C 14555,13163 s=30x58`. Where a row has no previous
+  cell, the land begins about 50 px later (the master's y about 13150) and the hole is about 25 px long: the clean
+  shot down the corner's column is pink field (172-190/110-125/117-128) where the corner piece and the land's first
+  24 px are drawn, and tan from the outline on. It is so at all nine west-end copies: `ar0`, `r1_b7`, `r2_b7`
+  here, `r0_b7`, `r4_b0`, `r6_b0` in `trace/rdp2.txt` (`rdp2` run 6 saw it at `r0_b7`), `r7_b0`, `r5_b0`, `r3_b0` in
+  `trace/rdp1.txt`. `tools/t.sh rdp3 px.py col X Y0 Y1 4 acid1b,metal,metal1 --r 2` with (14158, 13088, 13212),
+  (13766, 12236, 12356), (13766, 11390, 11510), (13767, 10632, 10752), (13376, 8872, 8998), (13376, 8114, 8240),
+  (13376, 7354, 7480), (13375, 6160, 6286), (15414, 6160, 6286); middle copies to compare: (14157, 12236, 12356),
+  (14548, 13088, 13212). The same nets (the land is `vss` either way; nothing crosses the part drawn over field).
+  One cell serves every copy and the trace format has no variant of an instance, so drawing it needs a second cell
+  for a row's west end or a change to the format: proposed to the coordinator in run 7's handoff.
 - `tools/padjoin.py --file rdp3` still lists fourteen contacts of this file's latch cell as `rdp2` places it (y 8293,
   y 9052 and (13653,8959)), against `bust`'s, `rdp1`'s and `rdp2`'s metals: for R11 at `rdp2`.
 - AMB-3: what the latch's thin track ("strap") and T2 are for. Both float: no contact, pad or arm at any copy (runs

@@ -422,7 +422,7 @@ B 14473,11774:14499,11803
 # diagonal at x 14520-14528, over the load's riser. Ends x 13767 and x 16928 (tools/rdp2_stripy.py --scan: notes, "Run 7").
 D 13767,11776:13813,11799            # west end, under the rail x 13783, onto slice s0's cell
 D 14046,11776:14192,11799            # between slices s0 and s1
-D [ 14314,11764 x14519 14528,11776 y11799 x14509 y11788 x14314 ]   # from the tab east, high; the step down
+D [ 14314,11764 x14519 14528,11776 y11799 x14509 y11788 x14499 y11803 x14475 y11788 x14314 ]   # from the tab east, high; the step down
 D 14523,11776:14594,11799
 D 14828,11776:14984,11799
 D 15218,11776:15374,11799
@@ -433,7 +433,7 @@ D 16779,11776:16928,11799            # east end, under the ninth rail
 N D 14900,11787 h_eq_r1
 D 13767,10930:13813,10953            # west end, under the rail x 13783, onto slice s0's cell
 D 14046,10930:14192,10953            # between slices s0 and s1
-D [ 14314,10918 x14519 14528,10930 y10953 x14509 y10942 x14314 ]   # from the tab east, high; the step down
+D [ 14314,10918 x14519 14528,10930 y10953 x14509 y10942 x14499 y10957 x14475 y10942 x14314 ]   # from the tab east, high; the step down
 D 14523,10930:14594,10953
 D 14828,10930:14984,10953
 D 15218,10930:15374,10953
