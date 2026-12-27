@@ -1355,6 +1355,11 @@ at about (9829,17222). `C 9844,17205` and `C 9853,17256` lie inside the metal as
 
 `.venv/bin/python tools/amr_supply.py 9834,17100`: the piece is one with the VSS net by drawn metal (407 labels).
 
+The rail's south port moved with the piece's end (`ports.d/bc4.txt`, after review round 14, which checked the outline):
+`vss M 9830-9884,17230`, was `9810-9858,17265`, where the piece no longer has metal. Same rail, same side; it meets
+`eof`'s port `vss M 9857,17225` at 5 px where it met it at 40 (`tools/ports.py --prefix bc4`: 13 meetings, no port
+without a partner, before and after).
+
 ### Ambiguities (run 13)
 
 1. **The test's floor.** A gap between two metal ends shorter than a pad's ring or a bar over an edge (under about
