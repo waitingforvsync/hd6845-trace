@@ -190,11 +190,14 @@ so x = c XOR q and `eq` is high when the register equals the eight `c` lines.
   T5, strip east at y 11963-11978 to the series pair). A tab (14624-14644 x
   11913-11942) carries it up to a buried contact on the pull-down's gate.
 - Match pull-down `rdp3_mpd`: C-shaped gate round a VSS diffusion (land and contact at
-  14562,11870); outside the C the diffusion is the `eq` line, a strip y 11776-11798
+  14562,11870); outside the C the diffusion is the `eq` line, a strip y 11776-11799
   that runs through all eight slices (under the VSS rails) and ends dead under the
-  first rail (x 13768) and under the ninth (x 16925). Its top edge is notched 10 px
-  down (to y 11786) across x 14610-14795 of each regular slice, under the bus, T2 and c
-  tracks (both stripped shots; drawn so in run 3). None of those tracks has a contact
+  first rail (x 13767) and under the ninth (x 16928). Its top edge is notched 11 px
+  down (to y 11787) across x 14617-14807 of each regular slice, under the bus, T2 and c
+  tracks (both stripped shots; drawn so in run 3), and in slice s1 it runs 12 px higher
+  from the exit tab to the load (corrected 2026-12-27, run 7: the figures are those of
+  "Run 7", piece `strips`; it read y 11776-11798, x 13768, x 16925, 10 px, y 11786 and
+  x 14610-14795). None of those tracks has a contact
   to the strip: under T2 the strip is the same flat tan as under the c track and the
   bus line, which cannot have one.
 - **Exit of the `eq` line (run 3).** In slice s1 a tab of the strip comes up under the c
@@ -833,6 +836,70 @@ others lack (trap 11).
   the metal only in stretches of 5-52 px between the edges underneath); the views carry the reading.
 
 **No arm, no second end: the track floats at every copy, as drawn.** AMB-3 (what it is for) stays.
+
+## Run 7 (2026-12-27): re-read items R95, R12 and R102
+
+Re-reads. **No connection changed** (the `sameconn.py` lines are in each piece and in the Review section). Views in
+`cache/scratch/rdp3/run7/` (not in git); every number comes from a tool in git. One new tool: `tools/rdp3_r95.py`.
+
+### Piece `strips`: the two match strips drawn as pieces, and the cells' outlines (R95)
+
+The match lines `h_eq_r1` (band A, y 11776) and `h_eq_r2` (band B, y 10930) were drawn since run 3 as a full-length
+lower part 12 px tall and upper parts between the notches. They have the three parts that `rdp2` run 5 found in
+its comparators and `rdp1` drew for R6's and R7's:
+
+- **between two cells** a strip 23 px tall, top at y 11776 and bottom at y 11798-11800 (band B: 10930 and
+  10952-10953), the same in both chips;
+- **inside each cell** the strip is the cell's own diffusion above the gate's top arm (edge line y 11808), its top
+  11 px lower (y 11787-11788) under the bus, T2 and c tracks: the notch;
+- **in slice s1, which holds the line's load** (`rdp3_mpd1`), the strip leaves the exit tab eastwards 12 px higher
+  (top y 11764-11765, bottom y 11787-11788; band B 10918 and 10941), passes under the supply rail, carries the
+  load's tie box on its lower edge (the box's bottom line at y 11802-11804, x 14476-14500), and steps down to the
+  strip's height on a diagonal at x 14520-14528, over the load's riser (x 14508-14516: no bottom line). The old
+  drawing had the strip at y 11776-11798 there: 10 px of it on field (the green patch at (14390,11790) that run 6's
+  piece `rows` listed as a `LAYER?`), and the upper 12 px of the raised piece undrawn.
+
+Measured with `.venv/bin/python tools/rdp2_stripy.py 11752 11824 --scan 13756 16950 8` (band A) and `... 10906 10978
+--scan 13756 16950 8` (band B): the edge lines' minima in both metal shots, column by column, as runs; then each end
+and the step with `--scan A B 2 --half 1 --tol 1` (A B: 13758 13776, 16914 16936, 14506 14534). Ends: west x 13767
+(A) and 13766 (B), east x 16927-16929.
+
+**The cells' outlines, at every copy.** `rdp3_mpd` and `rdp3_mpd1` are placed 61 times (52 and 9: 23 copies in
+`trace/rdp1.txt`, 23 in `trace/rdp2.txt`, 16 here, the two masters among them; the Re-read row's "45" is the count
+outside this file, 46). `.venv/bin/python tools/rdp3_r95.py copies` (new) classes every column of a copy by the
+lines it has and places each step where the classes change; x in the master's coordinates, for chip 2 / chip 1:
+
+| Cell | Step | Median | Range over the copies | Drawn before | Drawn now |
+|---|---|---|---|---|---|
+| `rdp3_mpd` (52) | the wide part begins (the strip's bottom line gives way to the arm's) | 14588 / 14588 | 14580-14590 | 14584 | 14584 (kept) |
+| | notch, west step | 14616 / 14618 | 14614-14622 | 14610 | 14617 |
+| | notch, east step (a diagonal: the split falls in it) | 14808 / 14810 | 14798-14812 | 14795 | 14807 to 14815 |
+| | the cell's east edge (the bottom line begins again) | 14838 / 14838 | 14836-14840 | 14838 | 14838 |
+| `rdp3_mpd1` (9) | the wide part begins | 14180 / 14180 | 14174-14182 | 14193 | 14182 |
+| | notch, west step | 14208 / 14206 | 14206-14208 | no notch | 14208 |
+| | notch's east end, at the exit tab (the raised top begins) | 14314 / 14314 | 14312-14322 | no notch | 14314 |
+| | the raised piece's step down | 14522 / 14522 | 14522-14524 | not drawn | 14519 to 14528 |
+
+- **The load cell's gate arm** (`P 14170,11810:14372,11832`, was from x 14189): `.venv/bin/python tools/rdp3_r95.py
+  arm` prints the clean shot along the arm's centre line under the slice's ground rail at the nine copies. At every
+  one: pink field (184-204/112-125/116-130) to x 14160-14164, the arm's outline at x 14168-14172, salmon poly at
+  x 14176 (197-226/133-160/90-112), the wide part's edge line under the poly at x 14184 (86-109 in red), and
+  channel-bright poly from x 14192 (238-249/160-173/103-121). So the arm ends 12-14 px west of the diffusion's edge,
+  as it must for the strip above it not to reach the ground inside the C. View `mpd1_A.png` (3x, three shots).
+- The pull-down's width in slice s1 goes from 180 to 191 (`tools/t.sh rdp3 netlist.py`: `W/L 191/21`); no other
+  size changes.
+- Check of the pieces: `.venv/bin/python tools/rdp2_stripcheck.py trace/rdp3.txt 11770 11805` and `... 10924 10959`:
+  for each of the eighteen rectangles both chips have the top and the bottom edge line on all columns but at most
+  two (4/4 at the west end boxes, 20/20, 8/8 (7 and 6 once), 20-22 of 21-22 elsewhere).
+- Overlays: `ov_mpd1_A.png`, `ov_mpd1_B.png` (3x, clean shot and a metal shot: the raised piece's outline from the
+  tab to its rounded corner at x 14520, the notch, the arm's pill end at x 14168, the wide part's edge at x 14183),
+  `ov_mpd_A.png` (3x, three shots: the master's notch x 14617-14807 with its diagonal, the gap piece in the open).
+- Left as drawn and seen on `ov_mpd1_A.png`: the load cell's wide part is drawn to x 14356 above the arm (y
+  11788-11808), where the clean shot shows field from about x 14348 (under the 25 px gap between the c track and the
+  supply rail, whose margin bar runs down x 14345-14350): at most 8 px, inside the gate's right arm below.
+- `tools/t.sh rdp3 sameconn.py 3ef2460b` and `.venv/bin/python tools/sameconn.py 3ef2460b`: both `connections
+  identical` (183 nets, 256 transistors; 2,580 nets, 5,421 transistors with every file; 0 errors, 0 warnings). The
+  labels `h_eq_r1` and `h_eq_r2` moved from x 15000 to x 14900 (into a gap piece), no new name.
 
 ## Ports
 

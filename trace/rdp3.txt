@@ -351,19 +351,22 @@ P 14791,11810:14816,11898            #   right arm
 P 14620,11876:14816,11898            #   bottom arm (over the edge of the inner diffusion)
 P 14622,11890:14646,11927            #   down to the tie on the x tab
 B 14620,11911:14648,11930
-D [ 14584,11776 x14610 y11786 x14795 y11776 x14838 y11871 x14584 ]   # eq above the top arm and right of the right arm; VSS inside. The top edge is notched 10 px down under the bus, T2 and c tracks (both stripped shots, composite view eqstrip2.png)
+D [ 14584,11776 x14617 y11787 x14807 14815,11776 x14838 y11871 x14584 ]   # eq above the top arm and right of the right arm; VSS inside. The top edge is notched 11 px down under the bus, T2 and c tracks (both stripped shots, composite view eqstrip2.png); the notch's steps as run 7 measured them at the 52 copies in rdp1, rdp2 and here (tools/rdp3_r95.py copies: west x 14616-14618, east a diagonal x 14807-14815; drawn x 14610-14795 until then)
 D 14545,11848:14602,11900            # VSS land (upper)
 C 14562,11870 s=30x34
 @end
 
 # match pull-down of slice s1: shorter, the load of the eq line takes the room
+# (run 7, R95, at its nine copies, tools/rdp3_r95.py copies and arm: the wide part begins at x 14180-14182 and the
+# gate's top arm at x 14168-14172, both under the ground rail; the strip's top is notched 11 px down from x 14208 to
+# the exit tab at x 14314, as in rdp3_mpd. Drawn until then: a plain rectangle from x 14193, the arm from x 14189.)
 @cell rdp3_mpd1 tag=r1c_b0
-P 14189,11810:14372,11832
+P 14170,11810:14372,11832
 P 14352,11810:14372,11898
 P 14229,11876:14372,11898
 P 14231,11890:14255,11927
 B 14229,11911:14257,11930
-D 14193,11776:14356,11871
+D [ 14182,11776 x14208 y11787 x14314 y11776 x14356 y11871 x14182 ]
 D 14154,11848:14211,11900
 C 14171,11870 s=30x34
 # load of the eq line
@@ -405,30 +408,35 @@ B 14473,11774:14499,11803
 @inst rdp3_xor 1951,-846 tag=r2c_b6
 @inst rdp3_mpd 1951,-846 tag=r2c_b6
 
-# --- eq lines: row-wide diffusion strips, dead ends under the first and the ninth VSS rail
-# (run 3: the strip's top edge is 10 px lower across x 14610-14795 of each regular slice,
-# so it is drawn as a full-length lower part and upper parts between the notches. Slice
-# s1, whose cell differs and where the exit tab comes up, was not examined for the notch.)
-D 13768,11786:16925,11798            # lower 12 px: present all along
-D 13768,11776:13828,11788
-D 14013,11776:14610,11788
-D 14795,11776:15000,11788
-D 15185,11776:15390,11788
-D 15575,11776:15780,11788
-D 15965,11776:16170,11788
-D 16355,11776:16561,11788
-D 16746,11776:16925,11788
-N D 15000,11793 h_eq_r1
-D 13768,10940:16925,10952            # lower 12 px: present all along
-D 13768,10930:13828,10942
-D 14013,10930:14610,10942
-D 14795,10930:15000,10942
-D 15185,10930:15390,10942
-D 15575,10930:15780,10942
-D 15965,10930:16170,10942
-D 16355,10930:16561,10942
-D 16746,10930:16925,10942
-N D 15000,10947 h_eq_r2
+# --- eq lines: row-wide diffusion strips, dead ends under the first and the ninth VSS rail, drawn as the pieces
+# between the cells (run 7, re-read item R95, as rdp1 and rdp2 draw theirs; until then a full-length lower part
+# y 11786-11798 and upper parts between the notches, which lay on 10 px of field in slice s1 and left the raised
+# piece out). Inside each cell the strip is the cell's own diffusion above the gate's top arm, with the notch under
+# the bus, T2 and c tracks. Between the cells it lies at y 11776-11799 (R2's: y 10930-10953). In slice s1 (rdp3_mpd1)
+# it runs from the exit tab east 12 px higher (y 11764-11788), past the tie box of the eq load, and steps down on a
+# diagonal at x 14520-14528, over the load's riser. Ends x 13767 and x 16928 (tools/rdp2_stripy.py --scan: notes, "Run 7").
+D 13767,11776:13813,11799            # west end, under the rail x 13783, onto slice s0's cell
+D 14046,11776:14192,11799            # between slices s0 and s1
+D [ 14314,11764 x14519 14528,11776 y11799 x14509 y11788 x14314 ]   # from the tab east, high; the step down
+D 14523,11776:14594,11799
+D 14828,11776:14984,11799
+D 15218,11776:15374,11799
+D 15608,11776:15764,11799
+D 15998,11776:16154,11799
+D 16388,11776:16545,11799
+D 16779,11776:16928,11799            # east end, under the ninth rail
+N D 14900,11787 h_eq_r1
+D 13767,10930:13813,10953            # west end, under the rail x 13783, onto slice s0's cell
+D 14046,10930:14192,10953            # between slices s0 and s1
+D [ 14314,10918 x14519 14528,10930 y10953 x14509 y10942 x14314 ]   # from the tab east, high; the step down
+D 14523,10930:14594,10953
+D 14828,10930:14984,10953
+D 15218,10930:15374,10953
+D 15608,10930:15764,10953
+D 15998,10930:16154,10953
+D 16388,10930:16545,10953
+D 16779,10930:16928,10953            # east end, under the ninth rail
+N D 14900,10941 h_eq_r2
 # --- right end: lower VSS land that slice s7's T7 and series pair end on (ninth rail)
 D 16886,12090:16940,12167
 C 16903,12127 s=24x40
