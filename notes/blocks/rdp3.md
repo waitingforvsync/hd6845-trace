@@ -841,7 +841,7 @@ others lack (trap 11).
 
 Re-reads. **No connection changed** (the `sameconn.py` lines are in each piece and in the Review section). Views in
 `cache/scratch/rdp3/run7/` (not in git); every number comes from a tool in git. New tools: `tools/rdp3_r95.py`,
-`tools/rdp3_hold.py`.
+`tools/rdp3_hold.py`, `tools/rdp3_diag.py`.
 
 ### Piece `strips`: the two match strips drawn as pieces, and the cells' outlines (R95)
 
@@ -945,6 +945,43 @@ rows RA and RB being the master upside down). `tools/t.sh rdp3 unsure.py`: 0 unc
   package's item; `tools/rdp3_hold.py` reads only this file's copies.
 - `tools/t.sh rdp3 sameconn.py bf4da670` and `.venv/bin/python tools/sameconn.py bf4da670`: both `connections
   identical` (an uncertain item drawn firm joins what it joined before).
+
+### Piece `diag`: the right-hand rails' diagonals on their edge lines (R102)
+
+The four right-hand rails step west on diagonals between y 12440 and y 12900, and bus line s0's thin metal runs
+down between the last two. Run 3 drew them as paths from a 1.6x view; `areg` run 3 found the first one arriving at
+its rail at the wrong angle. `tools/t.sh rdp3 rdp3_diag.py XA,YA XB,YB ... --step 4 --gap 12 --fit` (new) reads a
+metal's bright body and the centre of the edge line outside each end on every row, in both metal shots, in a window
+that follows the diagonal (the diagonals lie 28-36 px apart along a row, so `tools/areg_r6.py ext`, which wants one
+metal in a fixed window, does not fit). Rows on which a poly row's edge lies under the metal read short and are
+marked; the others give, for chip 2 and chip 1 alike within 2 px:
+
+| Metal | Upper vertical, edge lines x | Diagonal: west line, east line | Lower vertical | Drawn before, against the lines |
+|---|---|---|---|---|
+| first rail (VCC) | 16314.5, 16368.5 | x + y = 29136.5 (from y 12822), 29212.5 (from y 12844); as `areg`'s polygon, which begins at y 12895 | `areg`'s | 5-14 px west, at about 38 degrees |
+| second (VSS) | 16488, 16541 | 28941 (y 12453-12540), 29016 (y 12475-12561) | 16401, 16455 | 13-16 px west on both edges |
+| third (VCC) | 16703, 16759 | 29223 (y 12520-12735), 29299 (y 12540-12757) | 16488, 16542 | 10-20 px east; the lower vertical 4-6 px east |
+| fourth (VSS) | 16879, 16933 | 29419 (y 12540-12757), 29494 (y 12561-12778) | 16662, 16716 | west edge 8-13 px west, east edge 3-9 px west |
+| thin metal of `db_b7` | 16830, 16852 | 29354.5, 29385.3 (y 12532-12768) | 16591, 16612.5 | 1-3 px west at its top, 9-10 px west at its foot (slope 1.035) |
+
+All five run at 45 degrees (fitted slopes -0.97 to -1.00 where both ends are clean), 53-54 px wide across (75-76 px
+along a row), the thin one 22.
+
+- Redrawn: the first rail as a polygon `M [ 16314,12437 x16368 y12845 16313,12900 x16237 16314,12823 ]`, the others
+  as paths through the measured corners: `M 16515,12437 16515,12464 16428,12551 16428,12900 w=52`, `M 16731,12437
+  16731,12530 16515,12746 16515,12900 w=54`, `M 16906,12437 16906,12551 16689,12768 16689,12900 w=54`, and `M
+  16838,12540 16838,12532 16602,12768 16602,12843 w=20`. The thin metal's top stays at x 16838, where the through
+  line above it is drawn (3 px west of its edge lines' middle, as noted under Not done).
+- Check, with the centre lines of the new paths and `--brief`: the drawn outline lies within 3 px of the edge line
+  on 104 of 116 edges read (second rail), 143 of 170 (third), 164 of 186 (fourth), 67 of 72 (first), 117 of 126
+  (thin, `--thr 175 --gap 6 --west 26 --east 26`; six of its nine are the top's known 4 px). The others are rows on
+  which one chip's bright run stops early at a speck or an edge beneath; the other chip reads the same edge on
+  the same row within 3 px in all but three.
+- Views: `diag_m.png` (before) and `diag_after.png` (1.75x, chip 2's metal shot with the trace outlined, x
+  16230-16960, y 12425-12915).
+- No contact lies on any of the five between y 12437 and y 12900 except `C 16601,12830` at the thin metal's foot,
+  which the path still covers. `tools/t.sh rdp3 sameconn.py 5ccc5959` and `.venv/bin/python tools/sameconn.py
+  5ccc5959`: both `connections identical`.
 
 ## Ports
 

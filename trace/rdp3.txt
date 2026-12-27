@@ -655,13 +655,17 @@ N M 13998,13000 vcc
 # bd1's rail (bd1.txt, x 13998-14044 from y 14690); no file drew y 13480-14690 (tools/rdp3_rails.py 13400 14760 40 14000 --rows)
 M 14021,13475 y14695 w=50
 # --- right-hand rails step left on their way down (drawn to the region's edge y 12900)
-M 16340,12437 16340,12812 16272,12900 w=54
+# Run 7 (R102): the four diagonals and the thin one between the last two redrawn on their edge lines, which run at
+# 45 degrees in both metal shots (tools/rdp3_diag.py; notes, "Run 7", piece `diag`): x + y = 29137 / 29213 (first
+# rail, as areg's polygon below y 12895), 28941 / 29016, 29223 / 29299, 29419 / 29494, and 29355 / 29385 for the
+# thin metal. They were paths drawn from a 1.6x view, whose diagonals lay 5-20 px beside the metal.
+M [ 16314,12437 x16368 y12845 16313,12900 x16237 16314,12823 ]
 N M 16340,12600 vcc
-M 16516,12437 16516,12450 16428,12535 16428,12900 w=52
+M 16515,12437 16515,12464 16428,12551 16428,12900 w=52
 N M 16428,12700 vss
-M 16730,12437 16730,12550 16520,12745 16520,12900 w=56
+M 16731,12437 16731,12530 16515,12746 16515,12900 w=54
 N M 16520,12850 vcc
-M 16906,12437 16906,12540 16690,12760 16690,12900 w=56
+M 16906,12437 16906,12551 16689,12768 16689,12900 w=54
 N M 16690,12850 vss
 # run 4: these two run straight on south and are dlat's column rails, which dlat.txt draws from y 13060
 # (body x 16492-16536 and x 16666-16709, tools/rdp3_rails.py; no file drew y 12900-13060)
@@ -682,7 +686,7 @@ P 16043,12821:16808,12841
 P 16788,12821:16808,12900
 N P 16798,12890 db_b7
 C 16601,12830 s=24x24
-M 16838,12540 16838,12530 16603,12757 16603,12843 w=20
+M 16838,12540 16838,12532 16602,12768 16602,12843 w=20
 # --- bus s5: the line goes on to row AR (drawn above); a contact at (15797,12744), poly
 # east to a contact at x 16818, metal south
 C 15797,12744 s=24x24
