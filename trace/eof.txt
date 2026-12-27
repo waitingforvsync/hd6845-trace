@@ -1263,7 +1263,8 @@ D 8655,15402:8700,15420              # the foot runs east through the open gap i
 # x 8634 under the metal's ghost; the band x 8637-8646 62-79 against 71-78 and 75-85; the centre 103-139 against
 # 118-157 and 109-160). The poly through the ring is not seen. Was ?P 8616,15272:8652,15294, ?D 8643,15279:8662,15306,
 # ?B 8641,15277:8664,15308)
-P 8616,15275:8658,15297              # the plate's tab east into the tie box, to the centre's east end (its south edge inside the box: the light line y 15298-15300)
+P 8616,15275:8640,15291              # the plate's tab east to the box's west ring; its south edge is at y ~15291 east of the plate (clean shot x 8628-8632: salmon to y 15290, khaki 127-158 on y 15292-15297, as the field north of the tab; bc1 review round 8)
+P 8637,15277:8658,15297              # the poly inside the box, onto the centre and to its east end (its south edge: the light line y 15298-15300)
 D 8643,15279:8663,15306              # the box's ground: centre and floor, south into the strip and the column
 B 8637,15273:8665,15312              # the tie: plate to node (west ring x 8636-8645, north ring y 15272-15283, east line x 8661-8666, south line y 15309-15312)
 # V's output to W: from the plate's pad a metal south to a pad, whose row is W's third gate
