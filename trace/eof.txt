@@ -1181,8 +1181,22 @@ P 8570,15100:8622,15148              # the plate (channel 52 long, 26 wide)
 P 8563,15146:8620,15184              # the plate's poly on south: a pad with a metal contact
 C 8592,15168
 D 8628,15140:8662,15256              # the column under the thin metal: tail, under the tie box, the arm's channel, a pocket
-?P 8612,15160:8648,15184             # the pad's poly on east into the tie box
-?B 8626,15160:8650,15187             # the tie: plate to node (box 8627-8650, 15160-15187)
+# (bc1 run 7, 2026-12-27, R12: firm. V's tie is the tie of gate K2's load in lc2's flip-flop cell lc2_ff (B 4840,8673:
+# 4874,8707 there: 8618,15158:8652,15192 here), firm at its two placings in the same orientation (-3582,-6311 in lc2,
+# -3582,-5531 in lc3; tools/findcell.py 8560 15140 8665 15200: 0.81, 0.84; tools/bc1_hits.py), where no metal covers
+# the box. Here the thin metal x 8637-8650 lies over the box's east two thirds, so chip 1's clean shot is protected
+# from x 8627: down the box (tools/bc4_patch.py col acid1b 15150 15200 8630 8636) the tail 181-199, a light line
+# 124-149 (y 15160-15167), the centre 158-206 (y 15168-15182), a light line 131-135 (y 15184-15185: the poly's south
+# edge), the floor 145-183, a light line 138-152 (y 15191-15193) and the column on south 150-192; east of the centre
+# (row 15172-15180) a light line 131-136 (x 8640-8642) and plain diffusion 189-204 (x 8645-8648) from the tail to the
+# column without a line (col ... 8645 8648: 157-211 from y 15150 to y 15189). No line under 109 lies anywhere under
+# the metal on the box's rows; W's box under the same metal 110 px south has its outline at 54-104. Along the pad's
+# poly into the box west of the metal (tools/bc1_r12.py metal,metal1,acid,acid1b row 15176 8592 8668 2 at the
+# three): one band x 8618-8626 between the pad and the centre, 41-86 here, 61-105 and 53-75 at the copies (chip 1's
+# metal shot 38-70, 47-71, 51-66); the thin metal's west edge line (x 8630-8634) widens it here. The poly through
+# the ring is not seen; it stands on the copies. Was ?P 8612,15160:8648,15184, ?B 8626,15160:8650,15187)
+P 8612,15162:8642,15185              # the pad's poly on east into the tie box, to the centre's east end
+B 8620,15158:8651,15193              # the tie: plate to node
 D 8655,15240:8690,15257              # the pocket runs east through the open gap into the VSS box
 P 8597,15205:8672,15228              # the arm: W's plate poly across the column (V's third pull-down), end x 8672
 P 8597,15205:8612,15280              # its column south (x 8597-8612)
@@ -1232,9 +1246,26 @@ P 8568,15298:8622,15335              # the plate (channel 54 long, 30 wide); one
 D 8624,15302:8660,15420              # the column under the thin metal: node, the gate of the pad's row, the foot
 D 8655,15318:8674,15362              # the column's part in the open gap
 D 8655,15402:8700,15420              # the foot runs east through the open gap into W's ground
-?P 8616,15272:8652,15294             # the plate's tab east into the tie box
-?D 8643,15279:8662,15306             # the tail up from the strip
-?B 8641,15277:8664,15308             # the tie: plate to node (box 8645-8663, 15281-15298, and a bar y 15302-15310 below it)
+# (bc1 run 7, 2026-12-27, R12: firm. W's tie is the tie of gate K1's load in lc2_ff (B 4828,8553:4868,8589 there:
+# 8624,15276:8664,15312 here; the same two placings, in the open; findcell 0.77, 0.74). The thin metal x 8637-8650
+# lies over the tab's end and the box's west half, so both metal shots are dark over it and chip 1's clean shot is
+# protected from x 8627 to x 8660. There (tools/bc4_patch.py; notes/blocks/bc1.md, "Run 7"): the tab is poly over
+# field (208/150/101, x 8627-8633), the centre a box's interior (191/164/122, x 8648-8656, y 15286-15294), field
+# north of the box pink (185/120/112). Along the tab into the centre (row acid1b 8622 8668 15285 15289): the poly
+# 215, a dip 106 (x 8637), a sliver 133 (x 8640), the box's line 74 (x 8644), the interior 203: a firm entry's
+# sequence (bc4's T2 197/121/162/76/188, tl1's three copies of it). Down the centre (col acid1b 15262 15320 8649
+# 8655): field 180, the north ring 87-135 (y 15272-15282), the centre 174-207 (y 15285-15295), a light line 140
+# (y 15299: the poly's south edge), the floor 190-197 (y 15303-15306), a light line 133 (y 15311) and the column
+# 192-198: the south side has no outline, where the north, west and east lines read 54-104. The strip's top edge
+# line (y 15300-15302) stands on both flanks of the box (45-114 at x 8619-8640, 57-84 at x 8667-8670) and is absent
+# on its columns (107-183 at x 8643-8658; tools/bc4_cmp.py acid1b r 8604 8672 3 15262 15320 2 --at 0,0). In chip 2's
+# stripped shot the tab, the ring and the centre stand where the two copies have them (tab to x 8625, half bright to
+# x 8634 under the metal's ghost; the band x 8637-8646 62-79 against 71-78 and 75-85; the centre 103-139 against
+# 118-157 and 109-160). The poly through the ring is not seen. Was ?P 8616,15272:8652,15294, ?D 8643,15279:8662,15306,
+# ?B 8641,15277:8664,15308)
+P 8616,15275:8658,15297              # the plate's tab east into the tie box, to the centre's east end (its south edge inside the box: the light line y 15298-15300)
+D 8643,15279:8663,15306              # the box's ground: centre and floor, south into the strip and the column
+B 8637,15273:8665,15312              # the tie: plate to node (west ring x 8636-8645, north ring y 15272-15283, east line x 8661-8666, south line y 15309-15312)
 # V's output to W: from the plate's pad a metal south to a pad, whose row is W's third gate
 M 8592,15168 y15383 w=24             # x 8580-8604, dim (it lies half over the arm's column)
 P 8578,15365:8616,15397              # pad
@@ -8548,8 +8579,22 @@ C 8534,15736 s=24x30
 M 8534,15706 y15766 w=48             # R2 (bc1's M 8534,14990 y16300 w=48), the piece over this VCC box
 N M 8534,15720 vcc
 P 8600,15703:8634,15802              # the plate: a poly across the strip (channel 34 long, 36 wide)
-?D 8636,15752:8672,15806             # the tail down from the strip under the thin metal and in the open gap east of it (to the edge line x 8673-8680; review round 149)
-?B 8615,15776:8660,15808             # the tie: plate to node (heavy box at the plate's south end)
+# (bc1 run 7, 2026-12-27, R12: firm. Y's tie is tl3's tie tn1 (-4688,-11321: B 3926,4456:3955,4491, D 3970,4430:
+# 3984,4486, D 3936,4466:3972,4486 in trace/tl3.txt; tools/findcell.py 8560 15700 8700 15830: 0.92), firm there, with
+# the same kind of thin metal over the box's east part, and sel's cell sel_wr (six placings in the open, 6073,-608 to
+# 6073,910: 0.81-0.82). It reads as tl3's value for value in the clean shot and both metal shots (tools/bc1_r12.py
+# acid1b,metal,metal1,acid row 15793 8600 8684 2 and col 8631 15750 15816 2 --at 0,0 --at -4688,-11321; rows 15768,
+# 15804, columns 8608, 8649, 8666). Clean shot along the box (row 15793): the west band 54-78 (x 8614-8622), the
+# centre 155-188 (x 8626-8634), one light line 135 (x 8636-8638; tl3 121-139), the floor 163-194, a dip 135-142 (x
+# 8648-8650), the tail 161-195; tl3 44-70, 162-186, 121-139, 142-181, 145-156, 164-196. Down the centre (col 8631):
+# the bar 185-231, one band 100-138 (y 15774-15784; tl3 94-142), the centre 149-207, the floor, the south line 84-95
+# (y 15808-15810). The tail's west edge line (x 8654-8660 beside the cell x 8642-8650 between the bar's end and the
+# tail: 55-69 in chip 2's metal shot, row 15768) is absent on the box's rows (124-171 from x 8658, row 15793). The
+# cell (8642-8650, 15762-15776) is drawn as field, as tl3 has it (178/131/110 here, 157/114/90 there: between pink
+# and tan, 8 px wide). Was ?D 8636,15752:8672,15806, ?B 8615,15776:8660,15808)
+D 8657,15752:8672,15807              # the tail down from the strip in the open gap east of the thin metal (west edge line x 8654-8660 on y 15760-15778, east edge line x 8673-8680, end line y 15806-15812)
+D 8624,15786:8660,15807              # the box's ground: centre, floor, east into the tail
+B 8614,15776:8643,15811              # the tie: plate to node (the plate's poly comes south onto the centre x 8626-8634, y 15786-15798)
 D 8738,15724:8762,15754              # the node east of the rail
 D 8738,15664:8766,15816              # the rail's diffusion on east through the gap (edge lines y 15661 and y 15819: bc1 run 3, R16) to the edge line at x 8766-8770 (px.py rows 15670, 15692, 15735,
                                      #   15781, 15810, both chips): gates 1 and 2 are about 69 wide (review round 144)
