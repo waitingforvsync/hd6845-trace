@@ -137,21 +137,21 @@ C 15405,6826
 M 15406,6826 y6910 w=24
 
 # db_b6: its pad (16146,5153); poly south to a pad (16146,5625); metal south along
-# x 16144 to y 6830, west to a pad (16005,6825); poly west under the VCC rail x 15910-15960
-# to a pad (15870,6825); metal west to x 15790 and south as db_b6 (rdp1 draws it from
+# x 16144 to y 6830, west to a pad (16012,6825); poly west under the VCC rail x 15910-15960
+# to a pad (15882,6825); metal west to x 15790 and south as db_b6 (rdp1 draws it from
 # y 6905). 2.5x in metal and the clean shot (cache/scratch/bust/b6.png, r3d.png).
 P 16129,5136:16163,5170
 C 16146,5153
 P 16146,5153 y5625 w=18
 P 16129,5608:16163,5642
 C 16146,5625
-M 16144,5625 y6830 x16005 w=12
-P 15988,6808:16022,6842
-C 16005,6825
-P 15870,6825 x16005 w=20
-P 15853,6808:15887,6842
-C 15870,6825
-M 15870,6825 x15790 y6910 w=20
+M 16144,5625 y6830 x16012 w=12
+P 15995,6808:16029,6842
+C 16012,6825
+P 15882,6825 x16012 w=20
+P 15865,6808:15899,6842
+C 15882,6825
+M 15882,6825 x15790 y6910 w=20   # pads and contacts on their rings (run 2, review round 2: 12 and 7 px east)
 # db_b7: its pad (16926,5196); poly south to a pad (16922,5625); metal south along
 # x 16926 to y 6744, west to x 16839, south (follower sampled with --max: x 16838-16840 at
 # y 6777 ... 12377). Drawn to y 12370; `rdp3` draws the same metal on to its end, the contact
@@ -305,16 +305,16 @@ P 15001,9335:15035,9369
 C 15018,9352
 M 15016,9345 y9800 w=24
 # Bit 1: db_b1's metal (x 13845) on to its end contact (13842,9102); a poly down x 13842 to
-# a contact (13842,9222); a thin metal down x 13842 through the poly rows (no other contact)
+# a contact (13845,9230); a thin metal down x 13842 through the poly rows (no other contact)
 # to a contact (13842,9398); a poly row east along y 9400 to the contact (14625,9400) at the
 # top of db_b1's metal (x 14625). Four shots at 2.2x (cache/scratch/bust/b1m.png); the row
 # east in the clean shot at 1.45x (b1r.png).
 M 13845,9050 y9110 w=24
 P 13825,9085:13859,9119
 C 13842,9102
-P 13842,9102 y9222 w=18
-P 13825,9205:13859,9239
-C 13842,9222
+P 13842,9102 y9230 w=18
+P 13828,9213:13862,9247
+C 13845,9230
 M 13842,9215 y9405 w=12
 P 13825,9381:13859,9415
 C 13842,9398
@@ -330,7 +330,7 @@ M 14625,9395 y9605 w=24
 # north along x 13865 (the outermost of the nested L's, chip-2 shot at 2.2x, b0_z2.png) to
 # y 9445, and east along y 9445 (straight under the narrow columns at 3.6x, b0_z3.png) to the
 # contact (14238,9445) at the top of db_b0's metal (tools/follow.py: 9444). The row runs
-# on east past the pad (not drawn; review, e6.png).
+# on east past the pad (review, e6.png): r3d draws it (trace/r3d.txt, P 14238,9445 x16273).
 M 13455,9050 y9175 w=24
 P 13438,9146:13472,9180
 C 13455,9163

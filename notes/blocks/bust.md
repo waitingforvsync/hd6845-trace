@@ -13,7 +13,8 @@ Run 2 (2026-12-27): Re-read item R13 over every poly stretch of this file ("Run 
 rows, the cross-under, `amr` c0's two polys, the nine east-end columns, the two hops under the VCC rails at y 6826 and the
 routing zone's rows and columns): every row and column is on the net it is drawn on, and no row steps a track but in the
 fan, where each of the four steps one as drawn since 2026-11-17, and at bit 5's step in the routing zone, also as drawn.
-Eight stretches were redrawn onto their poly (6-25 px; geometry only). R13 is finished for this file.
+Eight stretches were redrawn onto their poly (6-25 px) and three pads moved onto their rings (geometry only). R13 is
+finished for this file.
 
 ## Route and order
 
@@ -41,7 +42,7 @@ default gap bridges). East of the staircase: metal, `tools/follow.py` from each 
 | `db_b4` | 5002 / 5024 | 15020 | **`db_b4`** |
 | `db_b5` | 5045 / 5068 | 15280 | `amr` c1's inner line (data bit 5 into R3); **`db_b5`**: poly to a pad (15275,5628), metal down x 15277 to a pad (15277,6826), poly east under the VCC rail to a pad (15405,6826), `db_b5`'s metal south (3x, `b5.png`) |
 | `hsw_eq_r3` | 5088 / 5110 | 15584 | a poly south at x 15580 (not drawn) |
-| `db_b6` | 5131 / 5153 | 16146 | `amr` c2's inner line (data bit 6 into R3); **`db_b6`**: poly to a pad (16146,5625), metal down x 16144 and west to a pad (16005,6825), poly west under the VCC rail to a pad (15870,6825), metal to `db_b6` (2.5x, `b6.png`) |
+| `db_b6` | 5131 / 5153 | 16146 | `amr` c2's inner line (data bit 6 into R3); **`db_b6`**: poly to a pad (16146,5625), metal down x 16144 and west to a pad (16012,6825), poly west under the VCC rail to a pad (15882,6825), metal to `db_b6` (2.5x, `b6.png`) |
 | `db_b7` | 5175 / 5196 | 16926 | `amr` c3's inner line (data bit 7 into R3); **`db_b7`**: poly to a pad (16922,5625), metal down x 16926, west to x 16839 and south: the through line on slice s7's strap track that `rdp2`/`rdp3` already identified as `db_b7`'s branch "to the upper array" (drawn from y 9440) |
 
 ## What this establishes
@@ -68,7 +69,8 @@ default gap bridges). East of the staircase: metal, `tools/follow.py` from each 
    `cdp1`, `rdp1`, `amr`, `amrw`, `rdp2`, `rdp3`, `tc1` and `eof`.
 2. Geometry left as it is (each drawn poly overlaps its band; "Run 2"): nine diagonals of the cross-under are drawn 0-8 px
    west of their bands' centre lines (piece C); the east-end columns x 13845 and x 16924 are 4 and 5 px west of theirs
-   (piece E).
+   (piece E); in the routing zone the contacts `C 13842,9398`, `C 15402,9310` and `C 15018,9352` are 6-8 px off their
+   rings' centres (about (13846,9404), (15408,9317), (15012,9356); review round 2), each box still over its hole.
 
 Nothing else is open in this file: Re-read item R13 is finished for it (run 2), and it has no `?` item.
 
@@ -198,7 +200,7 @@ two slices (781 px) east across `rdp2`'s untraced routing zone. Ends (tools/foll
 | Bit | `ubus` x, end going south | `rbus` x, top going north | Route (drawn) |
 |---|---|---|---|
 | 0 | 13455, 9168 | 14235, 9444 | contact (13455,9163), poly down x 13455 under the wide band y 9225-9275 to (13455,9313), metal down x 13452 to (13455,9578), poly east along y 9578, north on x 13866 (outermost nested L), east along y 9445 to the top contact (14238,9445) (`b0_w2.png`, `b0_z2.png`-`b0_z4.png`, `b0_ov.png`) |
-| 1 | 13845, 9104 | 14625, 9400 | contact (13842,9102), poly down to (13842,9222), thin metal down through the rows to (13842,9398), poly east along y 9400 to the top contact (four shots at 2.2x, `b1m.png`; `b1r.png`) |
+| 1 | 13845, 9104 | 14625, 9400 | contact (13842,9102), poly down to (13845,9230), thin metal down through the rows to (13842,9398), poly east along y 9400 to the top contact (four shots at 2.2x, `b1m.png`; `b1r.png`) |
 | 2 | 14235, 9104 | 15016, 9356 | contact (14240,9100), poly east along y 9100 to (14862,9097), thin metal down x 14863 to (14862,9355), poly east to the top contact (`b2r.png`, `b2m.png`) |
 | 3 | 14625, 9320 | 15406 | contact (14625,9315), poly east along y 9310 to (15402,9310), the top of the metal x 15406 down to `db_b3` (`b3r.png`, `b3a.png`) |
 | 4 | 15016, 9276 | 15796 | contact (15018,9272), poly east along y 9270 to (15790,9272) (4x, `b4c.png`), metal x 15796 down to `db_b4` |
@@ -381,7 +383,8 @@ pad's outline x 13697-13737 and its hole x 13707-13722 in chip 2's metal shot, `
 
 **Piece G, the two hops under the VCC rails** (x 15260-16020, y 6800-6850). `tools/rab_cuts.py v 6770 6880 ...` across both
 and 4x views of three shots with the traces (`g_hop1.png`, `g_hop2.png`): the row y 6826 runs straight from the pad
-(15277,6826) to the pad (15405,6826) (`db_b5`), and the row y 6825 from the pad (15870,6825) to the pad (16005,6825)
+(15277,6826) to the pad (15405,6826) (`db_b5`), and the row y 6825 from the pad (15882,6825) to the pad (16012,6825)
+(the two pads as moved onto their rings after review round 2; they were drawn at x 15870 and 16005)
 (`db_b6`); field above and below each under the rails. The row y 6778 above the second is another package's and stays
 apart. As drawn.
 
@@ -456,3 +459,53 @@ tools/t.sh bust sameconn.py 7183910a          -> connections identical
 ```
 
 Round 1 (at 7183910a): no findings that change a connection.
+
+### Round 2: full review of run 2's batch 2, pieces E, G, F (2026-12-27)
+
+A fresh reviewer (Claude Fable 5.2), given the branch at fd7c8be8 and the claims of the three pieces: the nine
+east-end columns (each one poly from its upper pad to its lower pad, `db_b0`'s redrawn with its pad, contact and
+metal end), the two hops under the VCC rails, and the routing zone's rows and columns (bit 5's step redrawn).
+
+Told to suspect: in E the redrawn pad and contact (13716,5628) and whether the poly ends there, a leg or pad
+hidden under the bus metals or the supply metal, the mark on the column x 16924 at (16925-16932, 5297-5303), the
+neighbours at x 15290-15345 and x 16210; in G a leg under a rail and the row y 6778; in F bit 5's step and the
+gap to bit 4's pad (15790,9272), bit 0's L among the nested L's, the columns x 13455 and x 13842 under the wide
+metal, the ends of the rows of bits 2 and 6, and the places the cuts had flagged.
+
+What it checked (40 images, `cache/scratch/bust/review-2/`): E: all nine columns at 3x in both stripped shots
+with centre and flank cuts (`tools/bust_runs.py`, 17 and 23 px either side), each bus metal ending on its pad
+(`tools/follow.py --gap 16`), `db_b0`'s lower pad at 4x in four shots (ring and hole at (13713-13716,5630), the
+metal west to its corner (13450,5635), field south of the pad), the seven other lower pads ending their polys,
+the mark as a nick on chip 1 only, the neighbours apart (21 px and 12 px of bare ground in both metal shots).
+G: both hops one straight poly with field above and below under the rail (4x, three shots, cuts), the row
+y 6778 apart. F: every row at 4x in both stripped shots; bit 5's step at x 15838-15858 with 6-8 px of field
+between it and bit 4's pad at y 9262, 9272 and 9282 in three shots; bit 0's L the outermost; the two columns
+straight under the wide metal; the rows of bits 2 and 6 ending where drawn; the flagged places blotches, pad
+rims or the rail's grey centre.
+
+Findings (all three geometry or comment only, all confirmed in `r2_g.png` and `r2_f1.png` .. `r2_f4.png`,
+4-5x, chip 2's metal shot and the clean shot with the traces):
+
+1. Piece G, `C 15870,6825`: the ring's centre is at about (15883,6823) in both metal shots and the hole at
+   x 15875-15888 in the clean shot; `C 16005,6825` is 7 px west of its ring in the same way. Both pads, their
+   contacts and the ends of the poly and the two metals moved (`C 15882,6825`, `C 16012,6825`; `r2_g_after.png`).
+2. Piece F, four contacts drawn 6-10 px north or west of their rings: `C 13842,9222` (ring about (13845,9231)):
+   moved with its pad and the column's end to (13845,9230). `C 13842,9398`, `C 15402,9310`, `C 15018,9352` are
+   6-8 px off, each box over its hole: left, and listed in Not done.
+3. The comment at bit 0 said the row east of the pad (14238,9445) was not drawn: `trace/r3d.txt` draws it
+   (`P 14238,9445 x16273`). Comment corrected.
+
+Not checked or weaker, as the reviewer said: under the supply metal chip 2's stripped shot is hidden by residue
+and fringes at x 13544 and 13717 (y 5320-5480), x 15016 (y 5320-5400) and x 16146 (y 5330-5560), so the clean
+shot alone carries those stretches (this run's own 4x tiles of the clean shot cover them: `e_clean_1.png` ..
+`e_clean_5.png`); the reviewer saw the columns at 3x, not 4x; the thin metals x 13842, 13452 and 14863 by
+`tools/follow.py`, one profile and the clean shot only.
+
+After the fixes:
+
+```
+tools/t.sh bust sameconn.py fd7c8be8          -> connections identical
+.venv/bin/python tools/sameconn.py fd7c8be8   -> connections identical
+```
+
+Round 2 (at fd7c8be8): no findings that change a connection.
