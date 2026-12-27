@@ -247,9 +247,10 @@ N P 2620,4362 tl1_w4360
 D 2600,4170:2655,4215
 C 2622,4188
 # the copy's VCC box (x 2778-2838, y 3948-4042) is not tla's: its contact, an elongated ring
-# (2793-2817, 3972-4022) in both metal shots, specks in the clean shot (g7_cvcc.png, 4x)
+# (2790-2822, 3932-4022) in both metal shots, specks in the clean shot from y 3940 to y 4015 (g7_cvcc.png, 4x;
+# run 11, review round 11: the ring's north half, y 3932-3975, was not drawn; cache/scratch/tl1/r87/vcc1.png, 4x)
 D 2778,3948:2838,3960
-C 2805,3997 s=24x44
+C 2805,3978 s=24x80
 N P 2620,3754 tl1_w3752
 N P 2545,4070 tl1_w4070
 

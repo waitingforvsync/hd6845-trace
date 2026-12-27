@@ -8,7 +8,8 @@ Package `tl1` (part 1 of 6 of the top-left logic). Trace: `trace/tl1.txt`. Views
 ## Status
 
 2026-12-27 11:25 +0000, **run 11** (Tom Seddon, on Claude Fable 5.2; three re-read pieces: R19 over two rectangles, R87). **The
-strip is traced, as run 10 left it; this run changed no geometry.** Full extraction 2,580 nets, 5,421 transistors, 0 errors,
+strip is traced, as run 10 left it; this run changed one contact's length and no connection** (the VCC contact of the
+NOR copy's box on R2, `C 2805,3978 s=24x80`, was drawn over the south half of its ring; from review round 11). Full extraction 2,580 nets, 5,421 transistors, 0 errors,
 0 warnings; `trace/tl1.txt` holds 7 `?` items (thin metal W's, `tla`'s since its run 10; the cells' ties for other packages'
 copies: Not done).
 
@@ -18,7 +19,8 @@ copies: Not done).
   of a wide metal. Left for R19: `cdp1` east of x 8340 and the bottom rows (other packages').
 - **R87 / AMB-024: the wide NOR's diffusion is one piece across rail R1's west edge**, as drawn (Logic, "Run 11"). On the
   node's rows the under-rail box's own west outline, which stands 60 px north where ground lies west of it, is absent in
-  chip 2's metal shot, and on the gate and source rows in the clean shot. `rcs_e4`'s gate was drawn firm already; nothing changed.
+  chip 2's metal shot, and on the gate and source rows in the clean shot; the node's rows read like three other places
+  where a diffusion crosses this edge (review round 11). `rcs_e4`'s gate was drawn firm already; nothing changed.
 - What the strip holds (runs 1-10, below): the three latch copies and their loads' ties (firm), the wide NOR that drives
   `rcs_e4` (firm; its load 66/40), the force line of the MA output stages to its south end (`rst_ma`).
 
@@ -1294,22 +1296,30 @@ digit of red per pixel; views `cache/scratch/tl1/r87/v1.png`, `v2.png`, 2.8x, al
 - **On the node's rows that outline is gone.** Chip 2's metal shot, y 4880-4915: the band's darkest red is 79-101 (median
   94) and 0-4 px are under 96 (median 1), the lightest stretch of the whole edge and like the gate rows (y 4846-4862: 79-89,
   2-4 px); row y 4895 is plain (160-175) from x 2581 to x 2597 and dips to 80-95 for 4 px at x 2602-2605, which is the
-  rail's own edge line. Chip 1's metal shot: y 4882-4892 darkest 78-98 with 0 px under 96 (median); y 4893-4910 darkest
-  60-86, 3-8 px, which is what it has on the gate rows (45-83, 3-10 px) and half its control. An outline is 6-8 px of red
-  under about 65; two outlines with field between need 12 px or more (trap 46).
+  rail's own edge line. **Three other places where a diffusion crosses this edge read the same** (review round 11: the
+  inverter nodes y 4252-4264, y 5032-5044 and y 3211-3223: darkest median 82-95, 1-3 px under 96). An outline is 6-8 px
+  of red under about 65; two outlines with field between need 12 px or more (trap 46).
+- **Chip 1's metal shot does not discriminate** (corrected after review round 11): its band is 3-8 px of 60-86 on
+  y 4893-4910, where a round spot lies at (2603,4898), and up to 15 px under 96 (median 7) at the crossing y 4252-4264, where a diffusion certainly crosses.
 - **The clean shot has no line at all on the source rows north of gate 1 and on gate 1's rows** (y 4829-4858: darkest
   81-135, median 115; no pixel under 96 at the median) **nor on y 4918-4945** (85-121): under the rail's margin the open part's
   dark red-brown runs into the protected tan. Where the rail's edge has no diffusion under it (y 4772-4779, a poly row over
-  field north of the rail box) it has none either, so that shot has no etch line of its own on this edge. On y 4873-4917 it has a line of 3-6 px (darkest 61-88) at x 2594-2597. Those
-  are the rows of the output's buried contact (`B 2550,4874:2579,4914`): the clean shot draws that box with concentric rings
-  out to x 2596 (`v2.png`), and neither metal shot has a line at x 2581-2597 there. Read as that shot's rendering of the
-  box, not layout; it is a third as wide and half as deep as the control's line.
-- **The two fringed stripped shots do not decide**: their band (x 2596-2607) is alike on the control rows and on the node's
+  field north of the rail box) it has none either, so that shot has no etch line of its own on this edge. On y 4873-4917 it has a line of 3-6 px (darkest 61-88, median 70) at x 2594-2597, which neither
+  metal shot has (plain at x 2581-2597). **It is the bar that shot shows where a diffusion crosses the edge of the rail's
+  protected margin** (trap 2), not an outline and not, as this run first read it, the rendering of the output's box: the
+  same line lies at the same x at the three crossings above (5-6 px, darkest median 52-60; review round 11, re-run here
+  with `tools/tl1_r87.py 4258 5038 3217`). It is as deep as the control's outline (median 49); only its width separates the
+  two (4-6 px against 9-11).
+- **Chip 2's stripped shot, by colour** (review round 11): red over green by 8 or more right across the edge on y 4880
+  and y 4895, as at the three crossings, where the control rows have 0 to -20 west of the rail box; on y 4960-4964 (the
+  south source rows) red over green by 8-20 across the edge.
+- **The two fringed stripped shots do not decide by their dark band**: it (x 2596-2607) is alike on the control rows and on the node's
   rows (chip 2: 5-9 px, darkest 46-74, against 5-7 px, 67-80; chip 1: 8-11 px, 22-47, against 6-8 px, 38-51), the etch line
   beside every wide rail (trap 4).
-- Not judged: the source rows north of gate 1 in the metal shots (y 4830-4842, 12 px between the box's north outline and
-  the gate's edge line: 5-12 px under 96 in both) and the source rows south of gate 2 in every shot (y 4950-4970, 18 px
-  between the gate's edge line and the box's south outline). They are `vss` on either reading (the rail boxes).
+- Not judged by the band: the source rows north of gate 1 in the metal shots (y 4830-4842, 12 px between the box's north
+  outline and the gate's edge line: 5-12 px under 96 in both) and the source rows south of gate 2 (y 4950-4970, 18 px
+  between the gate's edge line and the box's south outline; the clean shot has only the thin bar there, and chip 2's
+  stripped shot diffusion's colour across the edge, above). They are `vss` on either reading (the rail boxes).
 
 So AMB-024's reading stands with evidence of its own: the output's box, both gates and the load are on one node.
 
@@ -1351,7 +1361,8 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   the load. Drawn firm; review round 1 could not decide it either.
   **Read, run 11 (2026-12-27; AMB-024, R87): one diffusion.** The under-rail box's west outline, 10 px of dark where
   ground lies west of it, is absent on the node's rows in chip 2's metal shot and on the gate and source rows in the
-  clean shot (Logic, "Run 11").
+  clean shot; three other crossings of the same edge read like the node's rows, in chip 2's metal shot and in the clean
+  shot's thin bar (Logic, "Run 11"; review round 11).
 
 - **The load of `rcs_e4`'s gate**: its width and the tie of its gate: **read, run 10** (66/40; the tie firm). What is left is below ("Run 10").
 - **The joins across R1's west edge** (x 2600) in the wide NOR: as in `tla`. Read in run 11: one diffusion (above).
@@ -2003,6 +2014,54 @@ The fixes changed two items' extent and the notes (commit before them 78feb7ed):
     .venv/bin/python tools/sameconn.py 78feb7ed      ->  connections identical
 
 Round 10: no findings that change a connection.
+
+### Eleventh round of work (run 11, Tom Seddon: re-read items R19, two rectangles, and R87)
+
+Round 11 (full review of a batch of three re-read pieces, 2026-12-27 11:46 +0000, a fresh agent on Claude Fable 5.2, at
+commit 392df7ab; images and its two scan scripts in `cache/scratch/tl1/review-11/`). Pieces: A, R19 over x 2100-4100,
+y 2500-6350; B, R19 over x 4100-6400, y 4540-6350 and the band y 2490-2560; C, R87 (AMB-024), the wide NOR at R1's west
+edge. Told to suspect: pockets whose colours lie between the classes (A7, A22, A30, the ground inside `tl2`'s poly loop,
+B6, B16); a rim that passes under a poly or has a contact; the scan's blind spots (under metal and within 9 px of it,
+strips under 13 px, the 202 narrow groups beside a metal, places where both tools list nothing, B's south-east without a
+local control); whether the control supports what is concluded; in C the band on the node's rows read only from 1 px
+profiles, the clean shot's thin line at x 2594-2597, chip 1's metal shot on y 4893-4910, the source rows, and the
+controls themselves.
+
+What it checked. C: the band x 2596-2610 in chip 2's metal shot on the node's rows (darkest median 94, 1 px under 96)
+against the rail boxes with field west of them (y 4796-4812 and y 4978-4994: median 35 and 42, 12 and 8 px) and against
+three places where a diffusion crosses the same edge (y 4252-4264, 5032-5044, 3211-3223: median 82-95, 1-3 px); chip 2's
+stripped shot by colour across the edge; the control at y 4794-4812 on views at 3x and 6x. A and B: a scan of its own for
+dark lines in both metal shots further than 13 px from any drawn edge (3 in A, 2 in B, 0 in the north band, each
+accounted for; 221 in A when the drawn diffusion is ignored, so the scan sees outlines), a colour scan of the undrawn
+open ground (284 components in A, 185 in B, none like diffusion in two measures), the suspects A1, A7, A22, A30, the
+loop's interior, B6 and B16 at 2.5-3.8x in three shots, all 21 rim clusters (none under a poly, none with a contact),
+and `tools/r9m_sens.py` on three tiles (as the notes have it).
+
+Findings: **none that changes a connection; nothing undrawn; one diffusion at R1's edge, as drawn.** Checked here, each
+confirmed:
+
+1. The clean shot's line at x 2594-2597 on the node's rows is not the box's rendering: it lies at all three crossings
+   too, and is as deep as an outline; only its width separates them. The notes' argument is corrected where it stands
+   (Logic, "Run 11"; `tools/tl1_r87.py 4258 5038 3217`). A comment on the reasoning; no geometry.
+2. Chip 1's metal shot does not discriminate (up to 15 px under 96 at the crossing y 4252-4264; the dark on
+   y 4893-4910 is a round spot at (2603,4898)). Notes corrected.
+3. The south source rows, which the tracer had not judged, have diffusion's colour across the edge in chip 2's stripped
+   shot (y 4960-4964). Added to the notes.
+4. Geometry only: two VCC contact rings on R2 reach about 40 px north of their drawn squares. The one of this file,
+   (2790-2822, 3932-4022), was drawn `C 2805,3997 s=24x44` over its south half and is now `C 2805,3978 s=24x80`
+   (`cache/scratch/tl1/r87/vcc1.png`, 4x, both metal shots and the clean shot: an elongated ring, specks from y 3940
+   to y 4015; the same VCC diffusion under all of it). The other, (2790-2822, 4540-4630), is `tla`'s
+   (`trace/tla.txt`, `C 2812,4615`: the ring's south third; `vcc2.png`): in the handoff, not changed here.
+
+Not checked by the reviewer: the narrow groups beside metals one by one; anything under metal; piece A east of x 2830 by
+close views (scans, one 0.54x tile and the suspects only); B's south-east beyond a 0.6x view and the scans.
+
+The fix changed one contact's extent and the notes (commit before it 392df7ab):
+
+    tools/t.sh tl1 sameconn.py 392df7ab              ->  connections identical
+    .venv/bin/python tools/sameconn.py 392df7ab      ->  connections identical
+
+Round 11 (at 392df7ab): no findings that change a connection.
 
 ## Note (coordinator, from the handoffs of 2026-11-17/18)
 
