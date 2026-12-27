@@ -1154,7 +1154,7 @@
 842	route	DISPTMG term 3 to the pad driver's NOR	8214,17460:8856,17660	eof_w17472: metal from the end pad (8838,17477) south and west to a pad (8597,17605), a poly L under the VCC rail, a pad (8403,17603), a metal strap to the pad (8231,17607) of the NOR's lower poly
 843	logic	DISPTMG's NOR driver	8222,17263:8558,17634	disptmg_drv_in = NOR(eof_w17338, eof_w17168, eof_w17472): three wide pull-downs (W/L 12 each) wrapped round the ground under column A's VSS rail and east of it, a load (W/L 1.8) under the VCC rail's edge; eof_w17168 is the NOR nor17's output; the output leaves south from a pad (8467,17603) on a thin metal into the bottom bus field (the route below)
 844	logic	inverter on the latch pair's data	8508,17266:8856,17364	eof_w17430 = NOT eof_w16000: its gate is the end pad's row under the rail; output by a buried contact onto a poly loop into the NOR below
-845	logic	DISPTMG term 3: eof_w16000 AND NOT eof_w17517	8508,17366:8856,17594	eof_w17472 = NOR(eof_w17430, eof_w17517): pull-downs under the rail and on a column east of it; eof_w17517 is the thin metal x 8643 from the north
+845	logic	DISPTMG term 3: eof_w16000 AND NOT bc1_dec00_n	8508,17366:8856,17594	eof_w17472 = NOR(eof_w17430, bc1_dec00_n): pull-downs under the rail and on a column east of it; bc1_dec00_n is the thin metal x 8643 from the north
 878	route	VCC rail	8509,17550:8557,18550	on south to the supply plane
 879	route	ck_out, the corner south of the gate column	8584,17642:8892,17922	west along y 17649 and south on x 8600 to the pad (8598,17908)
 882	route	bc4_w17127 east	9158,17586:10020,17660	the row y 17592-17612, a column x 9614-9632, the row y 17637-17656, the pad (9838,17603), thin metal east and north to the NOR's pad (10008,17385)
