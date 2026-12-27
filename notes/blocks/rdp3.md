@@ -580,7 +580,8 @@ draws and no `?` duplicate on any line below. Views in `cache/scratch/rdp3/r6/` 
   where about 54 fits. `rdp2`'s rails north of y 10700 are still 8 px west of the same bodies.
 - **Through each latch the supply rail is not straight** (drawn after the review's round 2, which found the moved
   rail 4 px from the strap's contact; master coordinates, the same at all 21 copies in both metal shots:
-  `cache/scratch/rdp3/notch_sites.py`, `west_sites.py`). Its west edge line is at x 14744 from y 13038 to y 13222
+  `.venv/bin/python tools/rdp3_notch.py east` and `west`: run 5's two scratch scripts, in git since run 6 with the
+  same output). Its west edge line is at x 14744 from y 13038 to y 13222
   and at x 14754 outside: 10 px wider (the cell's `M 14757,13037 y13223 w=26`, which replaces run 5's shorter piece
   round the supply contact). Its east edge has a notch 12 px deep beside the strap's pad, y 13098-13168: the edge
   line at x 14807 is there to y 13096 and from y 13174, in both metal shots and not in the clean one; between, the
