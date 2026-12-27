@@ -17,7 +17,8 @@ N M 1740,3000 vcc
 
 # --- pad metal: neck down from the pad, finger bus, fingers
 M 848,3465:940,3602
-M 845,3600:941,3667                 # the neck on down over R1's west part (no contact there) and G1 to R2
+M 845,3600:941,3682                 # the neck on down over R1's west part (no contact there) and G1 into R2's metal (one metal:
+                                    # the line y 3674 across it is G1's south edge; drawn to y 3667 until review round 2)
 M 751,3629:848,3667                 # ... and west to the finger bus (north edge line y 3627; drawn from y 3600 until 2026-12-27:
                                     # the box x 772-842, y 3598-3625 has no metal in either metal shot, it is R1's bare corner)
 M 751,3629:803,4040                 # finger bus

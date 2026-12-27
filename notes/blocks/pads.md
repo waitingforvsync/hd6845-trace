@@ -337,7 +337,7 @@ So the output pair is six straight gates across one block of seven rows, each ro
 pad's metal (neck and finger bus) lies over the west ends of R1, R3 and R5 without a contact (none on the bus between the
 rows' own contact rows; none on the neck: the clean shot has no pits there). Drawn: R1, R3, R5 and the strips under G1-G5
 from x 775; G1-G6 from x 745; the two turn-round polys removed; the pad metal `M 770,3600:941,3667` as the neck's run on
-(`M 845,3600:941,3667`) and the spread west (`M 751,3629:848,3667`), the bus from y 3629. Each pull-up finger is now W 1110
+(`M 845,3600:941,3682`, into R2's metal) and the spread west (`M 751,3629:848,3667`), the bus from y 3629. Each pull-up finger is now W 1110
 (1053, 1053 and 923 before), each pull-down 1097 (1040, 1040, 1097). G2-G3 and G4-G5 are joined by the bars under the straps
 at the east end only, as G1 and G6 always were. No net and no transistor changes.
 
@@ -391,7 +391,9 @@ poly (blue 50-66) and the slot mouths bare diffusion (blue 81-89, red minus gree
 Chip 2's stripped shot does not show poly under the supply band or the rail (fringes): there the boxes rest on their outline
 in the two metal shots and the clean shot. Whether the diffusion is continuous across the two 21-25 px gaps (bus to R3 and
 R5; neck to R1) rests on colour against two controls, not on an edge line being absent: the metals' own edge lines take up
-all but 12 px of each gap. A field gap there would leave R3 and R5 as drawn before for the nets (the pieces under the bus
+all but 12 px of each gap, and chip 1's metal shot does not separate diffusion from field there (22 against 22), so the
+reading is chip 2's two shots' and the clean shot's on either side (review round 2 says the same: a field sliver under about
+6 px beneath a metal's edge line at x 803-808 or 826-832 is not excluded). A field gap there would leave R3 and R5 as drawn before for the nets (the pieces under the bus
 would be loose islands between two gates); it would not change a connection either way.
 
 ## Status
@@ -466,3 +468,42 @@ other nineteen driver copies by image (they rest on the tool). Seen: at the CS c
 `inrow`'s VCC band is drawn to y 18258 (geometry; Not done).
 
 Round 1 (at 4d666ee9): no findings that change a connection.
+
+### Round 2: full review of run 3's batch (2026-12-27)
+
+One fresh reviewer (Claude Fable 5.2), at commit `0d599556`, for the four pieces of run 3 (R21): the output driver's rows,
+ties and row ends; the RES and LPSTB buffers; the input row; the protection cells. Told to suspect: whether the two strips
+x 808-828 are really not poly at the copies, and diffusion and not field; whether any gate stops short of the rows' west edge;
+the gap x 940-962; a contact of the pad's metal on R1 (two dark spots on the neck); the links' and stubs' ends at both top
+copies and a contact where the wire y 1731 crosses LPSTB's stub; E's stub, contact and metal; any of the fifteen boxes being
+plain diffusion or a transistor. 55 images in `cache/scratch/pads/review-2/`: the master and six strip copies at 4x, the other
+copies on tile sheets at 1-2x and by `tools/pads_r21.py pt` and `cut`, `tools/px.py`.
+
+Checked and found as drawn: the strips are not poly at 23 copies in both metal shots (chip 2 about 173/137/84 against poly in
+the 20 px east gap 150/135/60) and are diffusion by chip 2's red minus green (+28 to +43, as R1's bare corner, against 0 to
++26 for field in gaps); the clean shot tan under the bus at R3's and R5's levels at every copy; all six gates across the edge
+line x 770 at 23 copies; the gap x 940-962 diffusion-coloured with nothing in it; no pad contact on R1 (the neck's spots
+differ between the chips, no pits in the clean shot at any copy); the corner bare at all copies; both load-tie boxes with the
+tab entering at 23 copies, load U's edge y about 3205; field east of x 1895; both links, stubs and columns of the top buffers,
+no contact where the wire crosses LPSTB's stub or column, field at both ends of each link; the four boxes there; E's and
+CLK's stubs, pads and metals, `buf3f`'s input stubs; all eleven boxes of the row at every copy; the protection cells' band,
+fingers and slot mouths at five copies in both chip-2 shots; `sameconn.py 4f8873e1`: connections identical.
+
+Findings, both geometry only, both confirmed and fixed:
+
+1. `M 845,3600:941,3667` (the neck) stopped at y 3667 where the metal runs on into R2's (y 3680). Confirmed: down x 870 both
+   metal shots are bright 3652-3669 and from 3678, with one line at 3674, G1's south edge beneath (`tools/wl_edges.py col 870
+   3640 3700`). Now `M 845,3600:941,3682`. The same net either way (the neck reaches R2 through the finger bus as well).
+2. RES's copy of the box's column (`P 7329,1710:7353,1810` in the cell) stood 6 px above its link's top edge (y 1716).
+   Confirmed (`tools/wl_edges.py col 7839 1700 1740`: ground to the line 1716). The cell's column now begins at y 1730 and
+   LPSTB's top end (`P 7329,1710:7353,1734`) is drawn outside the cell.
+
+Not checked by the reviewer: a field sliver under about 6 px beneath a metal's edge line beside the strips (chip 1 does not
+separate diffusion from field there); gate 0's `?D` entry (AMB-081, as before); the top buffers' boxes in the clean shot
+(muddy; read in chip 2's shots); `ingrp`'s c and d only at 2.1x; the protection cells' slots under the lower metal.
+
+Proof that no connection changed, against the reviewed commit:
+`TRACE=pads_out,pads_in_top,inrow,inprot tools/t.sh pads sameconn.py 0d599556`: connections identical;
+`.venv/bin/python tools/sameconn.py 0d599556` (every trace file): connections identical.
+
+Round 2 (at 0d599556): no findings that change a connection.

@@ -38,7 +38,7 @@ N D 7335,1920 {}_n
 N P 7385,1740 {}
 # -- link to the second stage: buried contact on the output, poly up (the run west to the second stage is outside the cell)
 B 7325,1777:7358,1813
-P 7329,1710:7353,1810
+P 7329,1730:7353,1810              # the box's column (its top end, which differs between the copies, is outside the cell)
 @end
 @inst topin 498,0 tag=res
 
@@ -48,8 +48,9 @@ P 7329,1710:7353,1810
 # the cell at LPSTB's height, so RES's copy lay on bare ground, and each stub was the cell buf2f's, 18 px east of its body
 # (pads run 3).
 P 7137,1694:7353,1716              # LPSTB: link
+P 7329,1710:7353,1734              # ... its east end turned down under the wire into the box's column
 P 7137,1714:7157,1766              # ... and stub (edge lines x 7135 and 7158 at y 1752)
-P 7635,1716:7851,1737              # RES: link
+P 7635,1716:7851,1737              # RES: link (the column begins at its top edge, y 1716)
 P 7635,1735:7657,1766              # ... and stub (edge lines x 7634 and 7656)
 
 # second-stage outputs. LPSTB's poly runs on up, under the wire at y 1730, to a contact
