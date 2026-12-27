@@ -1427,6 +1427,16 @@ M 9770,17910 y17866 w=15
 # (8776,16511)): inside both pads either way.
 @inst tl1_ua 5976,12146 mx=2685 tag=l16
 @inst tl1_ub 5973,12146 mx=2686.5 tag=l16
+# The two load ties of this copy, read at their own place and drawn firm (bc3 run 8, 2026-12-27; R35; notes/blocks/bc3.md,
+# "Run 8"). The cells keep their uncertain tie items (every copy is read where it is: trace/tl1.txt, "The ties of the four
+# latch loads"); these lie on them and join the same two nets. Under the thin metal x 8637-8650 (bc1_dec00_n), mirrored:
+# read in chip 1's clean shot against tl1's three latches and bc4's second (tools/bc3_r35.py ... --copies tl1,tl1n,tl1s,lat2,l15,l16).
+P 8643,16632:8661,16664                 # tl1_ua (l16): the plate's top bar, its end down into the box
+D 8644,16652:8660,16676                 # the tail: from the node's strip up into the box (the strip's top line is only a saddle under the box)
+B 8641,16646:8664,16668                 # to its ring
+P 8658,16746:8670,16785                 # tl1_ub (l16): the tab, the bar's end on south into the box (two dark bands, a plain centre, field south)
+D 8644,16770:8667,16784                 # the node's strip widened into the box (one band 4-12 px inside the strip's own edge line)
+B 8649,16765:8672,16788                 # to its ring
 # rails over the copy and over the inverter north of it: VSS over the pull-downs' boxes (x 8686-8731),
 # VCC over the loads' boxes (x 8510-8560). Continuous with piece vw's rails on s19_rails.png (0.75x)
 # and s19_gap.png (1.4x, both metal shots); also by structure.
@@ -1547,6 +1557,16 @@ B 8613,16432:8651,16464              # tie (buried contact), to its ring (bc3 ru
 # metal): every outline on its feature.
 @inst tl1_ua 5976,11539 mx=2685 tag=l15
 @inst tl1_ub 5973,11539 mx=2686.5 tag=l15
+# The two load ties of this copy, read at their own place and drawn firm (bc3 run 8, 2026-12-27; R35; notes/blocks/bc3.md,
+# "Run 8"). The cells keep their uncertain tie items (every copy is read where it is: trace/tl1.txt, "The ties of the four
+# latch loads"); these lie on them and join the same two nets. Under the thin metal x 8637-8650 (bc1_dec00_n), mirrored:
+# read in chip 1's clean shot against tl1's three latches and bc4's second (tools/bc3_r35.py ... --copies tl1,tl1n,tl1s,lat2,l15,l16).
+P 8643,16025:8661,16057                 # tl1_ua (l15): the plate's top bar, its end down into the box
+D 8644,16045:8660,16069                 # the tail: from the node's strip up into the box (the strip's top line is only a saddle under the box)
+B 8641,16039:8664,16061                 # to its ring
+P 8658,16139:8670,16178                 # tl1_ub (l15): the tab, the bar's end on south into the box (two dark bands, a plain centre, field south)
+D 8644,16163:8667,16177                 # the node's strip widened into the box (one band 4-12 px inside the strip's own edge line)
+B 8649,16158:8672,16181                 # to its ring
 # rails over the copy: VSS over the pull-downs' boxes, VCC (R2, bc1's M 8534,14990 y16300, drawn
 # again) over the loads' boxes. eof_mrun rows 15880, 16200: 8534(45), 8710(40-46).
 M 8709,15870 y16300 w=46
@@ -2361,6 +2381,16 @@ M 8013,16604 y17155 w=12
 # ring; over the upper node's box at y 16783-16819, as in the master: trap 27).
 @inst tl1_ua 5729,12276 tag=l17
 @inst tl1_ub 5729,12276 tag=l17
+# The two load ties of this copy, read at their own place and drawn firm (bc3 run 8, 2026-12-27; R35; notes/blocks/bc3.md,
+# "Run 8"). The cells keep their uncertain tie items (every copy is read where it is: trace/tl1.txt, "The ties of the four
+# latch loads"); these lie on them and join the same two nets. In the open (no thin metal at x 8419-8432, where tl1 has W):
+# read in both metal shots and chip 2's stripped shot against tl3's latches A and B and bc4's fourth (tools/bc3_r35.py ... --copies A,B,lat4,l17,l18).
+P 8413,16762:8430,16795                 # tl1_ua (l17): the plate's top bar, its end down into the box
+D 8413,16783:8430,16808                 # the tail: from the node's strip up into the box (the strip's top line is only a saddle under the box)
+B 8410,16778:8434,16800                 # to its ring
+P 8403,16876:8416,16913                 # tl1_ub (l17): the tab, the bar's end on south into the box (two dark bands, a plain centre, field south)
+D 8407,16899:8429,16912                 # the node's strip widened into the box (one band 4-12 px inside the strip's own edge line)
+B 8401,16895:8424,16915                 # to its ring
 # Rails: VSS x 8338-8382 (M 8360,16300 y17250, piece isrc4 / n338) and VCC x 8510-8560
 # (M 8535,16300 y16960, piece lat16) are drawn. The two loads' VCC box is the diffusion that
 # piece lat16 drew under the VCC rail (D 8510,16785:8560,16925, C 8535,16860); the foot of the
@@ -2551,6 +2581,16 @@ B 8424,16562:8462,16595
 # -1, 223 / 222; (8357,16278) 1, 193 / 47; VCC (8535,16253) 4, 238 / 209.
 @inst tl1_ua 5729,11669 tag=l18
 @inst tl1_ub 5729,11669 tag=l18
+# The two load ties of this copy, read at their own place and drawn firm (bc3 run 8, 2026-12-27; R35; notes/blocks/bc3.md,
+# "Run 8"). The cells keep their uncertain tie items (every copy is read where it is: trace/tl1.txt, "The ties of the four
+# latch loads"); these lie on them and join the same two nets. In the open (no thin metal at x 8419-8432, where tl1 has W):
+# read in both metal shots and chip 2's stripped shot against tl3's latches A and B and bc4's fourth (tools/bc3_r35.py ... --copies A,B,lat4,l17,l18).
+P 8413,16155:8430,16188                 # tl1_ua (l18): the plate's top bar, its end down into the box
+D 8413,16176:8430,16201                 # the tail: from the node's strip up into the box (the strip's top line is only a saddle under the box)
+B 8410,16171:8433,16193                 # to its ring
+P 8403,16269:8416,16306                 # tl1_ub (l18): the tab, the bar's end on south into the box (two dark bands, a plain centre, field south)
+D 8407,16292:8429,16305                 # the node's strip widened into the box (one band 4-12 px inside the strip's own edge line)
+B 8401,16288:8424,16308                 # to its ring
 # Rails: bc1 draws the VSS rail R1 to y 16300 (M 8360,14890 y16300) and this file from there
 # south; the piece over the cell is drawn here too, so that the file extracts alone. The two
 # loads' VCC box is the diffusion that piece lat15 drew under the VCC rail (D 8510,16178:
