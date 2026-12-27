@@ -149,7 +149,8 @@ north, 45 degrees north-east under the supply metal, and north beside the stairc
 
 - **inner output** -> along x 11740 to a contact (11738,5000) on the bus metal y 5002,
   i.e. **data bit 4** (`db_b4`) (4x in four shots, `c0e.png`);
-- **outer output** -> along x 11786, 45 degrees north-west to (11640,4544), and west as
+- **outer output** -> along x 11786, 45 degrees north-west to (11656,4544) (corrected 2026-12-27: the
+  diagonal leaves x 11786 at y 4674; the first drawing had y 4664 and (11666,4544)), and west as
   **`c4l0`**, the top through-line. It passes `rab`'s bit-0 pad with a dark edge
   between them (5x, `c0c.png`): `rax_o0` has no second driver.
 
@@ -226,7 +227,7 @@ The second row y 9615 (contacts (13560,9620) and (13842,9618)) is another net, a
 With it, bit 0 writes R0-R2 and R4-R9, as the datasheet says (a lower bound: its row runs
 on east, below). Independent review (2026-11-17) confirmed every stretch and the corner.
 
-### Review notes on the routing zone and the fan-out check
+### Notes from the 2026-11-17 review on the routing zone and the fan-out check
 
 - The poly rows of bits 0, 1, 2 and 3 do not end at the `rbus` top contacts: rows y 9445
   (past x 16100, review of bit 0 at 1-5x), 9400, 9358 and 9315 run on east past (14625,9400), (15014,9358) and (15410,9316), cross
@@ -358,3 +359,55 @@ grey-khaki, down the middle of the rails x 6686-6734 and x 6834-6886) and green 
 **Connections before and after the six redrawn stretches** (branch base 092da562, the claim's commit):
 `tools/t.sh bust sameconn.py 092da562`: `connections identical`; `.venv/bin/python tools/sameconn.py 092da562`:
 `connections identical`.
+
+## Review
+
+(The package's first review, 2026-11-17, was before rounds were numbered: its notes are in the sections above.)
+
+### Round 1: full review of run 2's pieces A-D (2026-12-27)
+
+A fresh reviewer (Claude Fable 5.2), given the branch at 7183910a and the claims of the four pieces: the west
+fan (four nested L's, x 7800-8375, and `db_b6`'s row y 5020), the two rows of the crossing field (y 4655, 4699,
+x 6447-6970), the cross-under (fourteen rows, x 10845-11714) and `amr` c0's two polys.
+
+Told to suspect: in A the corners of the L's at (8319,4547), (8275,4592), (8233,4635), the field between each
+corner and the next foot, and the rows under the rail x 7940-7995; in C the open gap x 11252-11283, the knees
+of the three moved diagonals, the stretch x 11590-11640 where the rows reach their pads, a pad or leg hidden
+under the supply metal, and the four pink patches; in D whether anything runs on north of the pad (11738,5000),
+the outer's top diagonal beside the pads (11655,4655) and `rab`'s pad, and the two diagonals under the supply
+metal; in B the rows under the two 50 px rails.
+
+What it checked (24 images, `cache/scratch/bust/review-1/`): A at 3.9x in both chip-2 shots and 3.2x in both
+stripped shots, with `px.py row` showing ground between each corner and the next foot (y 4546 x 8336-8346,
+y 4590 x 8292-8300, y 4634 x 8250-8256), text maps under both rails, the row y 4676 from the west apart from
+the fourth foot (clean shot pink at x 8201-8219), `db_b6`'s contact (8078,5020) in four shots; B at 5.3x with
+text maps and all four end pads; C: fourteen rows west and east of the diagonals, a text map of the whole
+nest in the clean shot (thirteen diagonals, none touching, no pad or branch), the gap, the knees of rows y 4764
+and 4806 and the staircase at 4.5x, the pink patches as field; D: the pad (11738,5000) in four shots with field
+north of it, the outer as one poly through the knee (11786,4674), both diagonals under the supply metal in the
+clean shot and both metal shots. Full extraction: 0 errors, 0 warnings.
+
+Findings:
+
+1. `trace/bust.txt`, the comment above `amr` c0's lines still gave the outer poly's top diagonal as "y 4690 ...
+   to (11640,4544)"; the line has y 4674 and (11656,4544). **Comment only.** Confirmed (the line itself); the
+   comment corrected (5f6cd07c), and the same stale corner in the section on `amr`'s slice c0 above.
+2. The cross-under's diagonals sit 2-8 px west of their band centres (rows y 4588, 4632, 4937, 4981 measured),
+   as Not done item 3 says; each drawn poly overlaps its band. **Geometry only.** Left as it is and kept in Not done.
+3. `cdp1`'s line y 4544 starts at x 8340 but poly begins at x 8351 (x 8336-8346 is field). Not `bust`'s file;
+   nothing is joined by it. **Geometry only**, passed to the coordinator in the handoff.
+
+Not checked or weaker, as the reviewer said: between `rab`'s pad (11655,4504) and `c4l0` chip 2's metal shot is
+black (chip 1's metal shot and the clean shot read ground); under the supply metal the nest rests on the clean
+shot and the metal shots' edge lines; the rows under the ten bus metals (x 10845-11250) were read by text cuts
+only; a dark spot on the rail over row y 4634 at (7966,4634) is in both metal shots, but the row keeps its
+width and neither stripped shot shows a hole, so it is not a contact.
+
+After the comment fix:
+
+```
+tools/t.sh bust sameconn.py 7183910a          -> connections identical
+.venv/bin/python tools/sameconn.py 7183910a   -> connections identical
+```
+
+Round 1 (at 7183910a): no findings that change a connection.
