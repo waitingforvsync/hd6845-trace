@@ -429,7 +429,7 @@ the run's fixes).
 
 Round 4 (at 1789eae5): no findings that change a connection.
 
-**Round 5** (full review of run 4's batch, 2026-12-27, reported 17:17 +0000; one fresh agent on Claude Fable 5.2, at commit
+**Round 5** (full review of run 4's batch, 2026-12-27, recorded 17:19 +0000; one fresh agent on Claude Fable 5.2, at commit
 `76504667`). Three re-read pieces: the load ties of `inv16` (P1), `inv17` (P2) and `u6` (P3) in `trace/eof.txt`. Told to suspect:
 whether the poly and the diffusion really enter each box (the diffusion's entry read in the clean shot only), the dim centres,
 the 7 px spacing and the bump of 78-85 at P1/P2's tab in chip 1's metal shot, the foot's join to the gap column at x 8655-8662,
