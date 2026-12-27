@@ -33,9 +33,10 @@
   y 17186-17230, and the M rail's two widenings over its lands at y 17206-17290 and y 17436-17500, drawn in
   `trace/eof.txt` after review round 14 ("Run 13").
 - **Run 14 (2026-12-27; R102): the outlines.** The 105 strong flags of `tools/bc1_r16.py` on `eof`'s and `bc4`'s
-  rectangles in the region were each cut again and looked at: 26 rectangles of `trace/eof.txt` redrawn to their own
-  edge lines (6-14 px), the M rail's piece y 17312-17560 redrawn, the other four rails as drawn. No connection
-  changed; gate C' of the second and of the fourth latch is W/L 45/21 (was 45/14) ("Run 14").
+  rectangles in the region were each cut again and looked at: 28 rectangles of `trace/eof.txt` redrawn to their own
+  edge lines (3-14 px) and two added (the two latch columns' wider lower parts), the M rail's piece y 17312-17560
+  redrawn, the other four rails as drawn. No connection changed. Sizes, second and fourth latch: gates A' 70/21 and
+  B' 70/19 (were 70/18, 70/16), gate C' 53/21 and 51/21 (were 45/14) ("Run 14").
 - Uncertain items left in the region: none in `trace/bc4.txt` or `trace/eof.txt`; in `bc2`'s file,
   `?D 9245,16922:9262,16942` (the tab of T14 onto the capacitor `cap16b`: read in run 11 as joined, not edited).
 - This file had no Status until run 6; its first line said "Nothing of this region's logic is traced yet", which had
@@ -1390,7 +1391,7 @@ without a partner, before and after).
    is no control for the east line there; the west line (which the clean shot has on 10 of those 65 rows) and the
    reviewer's control at the gap x 10397 carry it.
 
-## Run 14 (2026-12-27): R102 for the region: the strong flags of `tools/bc1_r16.py` read, 26 outlines redrawn; the rails' outlines
+## Run 14 (2026-12-27): R102 for the region: the strong flags of `tools/bc1_r16.py` read, 28 outlines redrawn; the rails' outlines
 
 Tom Seddon, on Claude Fable 5.2, 2026-12-27 02:58 +0000. One batch of re-reads in five pieces (the W column, the E
 column, the east rail column, the rails' outlines, the flags left as drawn). Views in `cache/scratch/bc4/r14/` (not in
@@ -1405,15 +1406,20 @@ git); every figure names its command. Commands are run from the repository's roo
   what every file draws along the same cut). Each was cut again with `tools/wl_edges.py` (through
   `tools/bc3_lines.py`) at two or more columns or rows clear of its neighbours, and looked at in a 3x view with every
   trace outlined. Traced, by measurement.
-- **26 rectangles of `trace/eof.txt` and one rail piece are redrawn** (the table below): each stood 6-14 px past or
-  short of a line of its own that three or four shots show at two cuts or more. `tools/t.sh bc4 sameconn.py 7902a987`
-  and `.venv/bin/python tools/sameconn.py 7902a987` both end `connections identical`. Three sizes change in the
-  extraction: gate C' of the second latch (9480,16676) and of the fourth (9852,16806), each W/L 45/14, now 45/21; gate
-  E' of the second latch (9470,16862), 81/20, now 84/19. No other transistor's W/L moves.
+- **28 rectangles of `trace/eof.txt` and one rail piece are redrawn, and two rectangles added** (the table below):
+  each stood 6-14 px past or short of a line of its own that three or four shots show at two cuts or more (the gates
+  A' and B', 3-7 px: drawn with gate C'). `tools/t.sh bc4 sameconn.py 7902a987` and `.venv/bin/python
+  tools/sameconn.py 7902a987` both end `connections identical`, before and after review round 15's fixes. Seven sizes
+  change in the extraction (positions as it prints them now): second latch, gate A' (9468,16562) 70/18, now 70/21;
+  gate B' (9468,16604) 70/16, now 70/19; gate C' (9484,16676) 45/14, now 53/21; gate E' (9470,16862) 81/20, now
+  84/19; fourth latch, gate A' (9864,16692) 70/21, gate B' (9864,16734) 70/19, gate C' (9848,16806) 51/21, from the
+  same old sizes. No other transistor's W/L moves.
 - **The fourth latch is the second's mirror image to within the line positions** (x_E = 19323 - x_W, y_E = y_W + 130),
   and the two were drawn with the same offsets: the column's north end 7-10 px short (y 16504-16505 / 16633-16635),
   gate C' 14 px long between lines 27 px apart, the tongue under the rail 10 px too far south and the block in the gap
   8 px short. One side's flag is the other side's check; where the mirror's edge was not flagged it was cut as well.
+  The mirror is not exact in the columns' lower parts (review round 15): the second latch's column has its east edge
+  line at x 9513-9515 south of X2's strip, which mirrors to x 9809, and the fourth's has its west line at x 9819-9820.
 - **The rails wider than 40 px are as drawn but for the M rail's piece y 17312-17560** (`tools/areg_r6.py ext`, every
   fourth row down each of the five): W rail edge lines x 9461-9463 / 9512-9516 (drawn 9463-9513), VSS rail x 10573
   10545-10547 / 10598-10601 (drawn 10548-10598), VCC rail x 10746 10718-10720 / 10773-10775 (drawn 10722-10770), E rail
@@ -1426,7 +1432,7 @@ git); every figure names its command. Commands are run from the repository's roo
   edge is drawn 8 px east of where the pieces north of it stand (x 9686), its west edge 2 px in. R102's item expected
   6-8 px; it is the east edge only.
 
-### The shapes redrawn (`trace/eof.txt`, commit cd6d4f05)
+### The shapes redrawn (`trace/eof.txt`, commits cd6d4f05 and 788fe084)
 
 Lines are the centres of the dark edge lines `tools/wl_edges.py` finds (m, m1, a, c = chip 2 metal, chip 1 metal,
 chip 2 stripped, chip 1 clean); a shape is drawn to about 3 px inside its line.
@@ -1435,6 +1441,12 @@ chip 2 stripped, chip 1 clean); a shape is drawn to about 3 px inside its line.
 |---|---|---|---|
 | second latch's column, north end (7582) | `D 9458,16515:9503,16741` | N 16508 | y 16504-16505 in m, m1, a, c at x 9470 and 9492, in m1, c at x 9480 (the contact's ring y 16509-16515 beside it); field under the rail north of it (c 146/145/107) |
 | fourth latch's column, north end (7920) | `D 9829,16645:9874,16871` | N 16638 | y 16633-16635 in four shots at x 9836, 9846, 9863, 9870 |
+| second latch's column south of X2's strip (new, after 7582) | (column drawn to x 9503) | `D 9499,16653:9511,16741` added | east edge line x 9513-9515 in four shots on rows 16670, 16680, 16690, 16700, 16710, 16720, 16735, 16738; the clean shot has none on rows 16640-16660, where X2's strip `D 9500,16629:9645,16655` crosses, so it is the diffusion's edge and not only the rail's (x 9512-9516). North of the strip the column's line is x 9502-9507 (clean shot), as drawn. Review round 15 |
+| fourth latch's column south of X2's strip (new, after 7920) | (column drawn from x 9829) | `D 9823,16783:9833,16871` added | west edge line x 9819-9820 in four shots on rows 16810, 16840, 16868 (the rail's own line x 9808-9810 beside it); x 9830-9832 on rows 16680-16750, as drawn. Review round 15 |
+| gate A', second latch (7591) | `P 9350,16551:9524,16569` | S 16572 | N 16547-16549 (c 16552), S 16573-16576 in four shots at x 9400, 9440, 9470, 9485, 9495: the upright `P 9350,16378:9372,16572` already ended there |
+| gate B', second latch (7595) | `P 9312,16595:9512,16611` | S 16614 | N 16590-16596, S 16614-16619 in four shots at x 9340, 9365, 9415, 9440, 9455, 9470, 9485, 9495 |
+| gate A', fourth latch (7928) | `P 9808,16681:9979,16699` | S 16702 | N 16678-16680 (c 16682), S 16703-16706 at x 9840, 9855, 9865, 9900 |
+| gate B', fourth latch (7932) | `P 9820,16725:9965,16741` | S 16744 | N 16721-16723 (c 16725), S 16747-16749 at x 9840, 9855, 9865, 9880, 9895, 9915 |
 | gate C', second latch (7598) | `P 9452,16667:9549,16681` | `16665..16686` | N 16659-16663, S 16687-16690 in four shots at x 9460, 9475, 9490, 9505, 9518, 9525, 9540 |
 | its south arm (7599) | `P 9530,16667:9549,16713` | N 16663 | N 16658-16660 at x 9535, 9540 |
 | gate C', fourth latch (7933) | `P 9783,16797:9880,16811` | `16795..16816` | N 16792-16793 (c 16796), S 16818-16819 at x 9856 |
@@ -1446,13 +1458,12 @@ chip 2 stripped, chip 1 clean); a shape is drawn to about 3 px inside its line.
 | u2's tongue (7767) | `D 9502,16983:9530,17011` | `16980..17001` | N 16975-16979, S 17001-17004 at x 9505, 9509, 9517 |
 | u2's block (7768) | `D 9526,16945:9547,17011` | S 17017 | S 17016-17022 at x 9527, 9533 |
 | u3's block under the thin metal (7813) | `D 9546,17233:9578,17294` | S 17299 | S 17297-17300 at x 9552, 9558; 17304-17306 at x 9566, 9574 |
-| the lower row's west end (8093) | `P 9397,17462:9526,17480` | W 9390 | x 9386-9390 (c 9380, 9386) on rows 17471, 17476, under the thin metal x 9396-9408 |
 | the land south of u4's (8113) | `D 9655,17453:9712,17500` | W 9667 | x 9663-9666 in four shots on rows 17465, 17488; grey-pink field west of it under the M rail (c 146/113/96) |
 | the fourth latch's VSS box (7424) | `D 9818,16400:9866,16460` | W 9826 | x 9823-9825 on rows 16425, 16455 (m, m1, a) and 16445 (a, c); the rail's own edge line is x 9808-9810 |
 | the E inverter's strip (8062) | `D 9785,16468:9800,16534` | S 16539 | y 16542-16546 at x 9790, 9796 |
 | its node under the E rail (8060) | `D 9796,16506:9830,16534` | `16503..16522` | N 16500-16501, S 16523-16525 at x 9812, 9820, 9827 (u1's tongue mirrored) |
 | load plate of `eof_w16560`'s gate (5085, 5086) | `P 10676,16496:10712,16598`, `P 10664,16556:10712,16598` | S 16584 | y 16585-16587 in m, m1, a at x 10676, 10685, 10688, 10694, 10700, 10703; c 16579-16583, then the poly's green rim to y 16593 |
-| its strip east of the rail (5087) | `D 10600,16518:10716,16554` | W 10636 | west of the tie box the strip is N 16522-16524, S 16542-16546 (x 10606-10629: `D 10503,16520:10716,16548` draws it); under the plate N 16516-16518, S 16553-16557 |
+| its strip east of the rail (5087) | `D 10600,16518:10716,16554` | W 10656 | west of the tie box the strip is N 16522-16524, S 16542-16546 (x 10606-10632: `D 10503,16520:10716,16548` draws it); the north line stays at y 16523-16524 to x 10652 and steps to 16516-16519 at x 10656-10664 (review round 15: W 10636 of the first fix drew 20 px of it 6 px outside); under the plate N 16516-16518, S 16553-16557; at x 10640-10656 the south side is the tie box's `D 10640,16540:10656,16584` |
 | the box of the rail contact south (5024) | `D 10532,16752:10586,16794` | W 10538 | x 10541-10545 on rows 16772, 16780, 16790 (m, m1, a), c 10537-10538; the strip's end `D 10500,16750:10540,16768` goes to x 10544 with it |
 | the arm west of the rail (4731) | `D 10502,17056:10548,17068` | W 10492 | its N and S lines (17050-17053, 17070-17073) are still there at x 10495; end line x 10489 (c; 10489-10491 in the metal shots, with the thin metal's edge) |
 | the node of the gate south of it (4997) | `D 10630,16966:10654,16992` | W 10626 | x 10622-10624 on rows 16972, 16980 |
@@ -1464,7 +1475,10 @@ chip 2 stripped, chip 1 clean); a shape is drawn to about 3 px inside its line.
   W, 7986 E (x 9862-9863; the column's own east edge is the line x 9873-9877 in the clean shot and chip 2's stripped
   shot, field east of it: `tools/wl_edges.py row 17040 9845 9900 --layers acid1b,acid`), 7990 W, 8199 W (the E rail's
   step, x 9884), 7744 and 7768 W (x 9515-9517, where the tongue joins), 7585 N (the cut at x 9453 lay on the W rail's
-  edge line; the box's line is y 16531-16533 at x 9438-9449). A thin metal's edge line: 7771 W. The gate row's south
+  edge line; the box's line is y 16531-16533 at x 9438-9449). A thin metal's edge line: 7771 W; 8093 W
+  (the lower row's west end, `P 9397,17462:9526,17480`: the line x 9390-9393 is in both metal shots on rows 17450-17496,
+  with the poly and without; the poly's own end is the line x 9394-9395 that chip 2's stripped shot has on rows
+  17466-17479 only, so x 9397 fits. The first fix moved it to x 9390; review round 15, moved back). The gate row's south
   edge under the rail: 4636 N (y 17310-17314; the strip's own line is y 17324-17326). The east strip's west edge under
   the clear's gate: 8024 W (x 9884-9888; the poly's own end lies at the rail's edge line and cannot be told from it).
 - **Not an edge of the shape**: a notch of 6-10 px where two rectangles of one diffusion or one poly meet (7654 N,
@@ -1487,7 +1501,9 @@ chip 2 stripped, chip 1 clean); a shape is drawn to about 3 px inside its line.
 - `tools/bc1_r16.py` cuts rectangles only: 52 paths of `eof`'s in the region are listed, not cut. Cells placed from
   another file (`tl1`'s latch cells in the second latch) are not rectangles of `eof`'s and are not in the list.
 - The 517 flags under the strong rule were not read one by one. Where a mirror image or a neighbour of a strong flag
-  was cut, edges 4-6 px off were left: the fourth latch's upper column, west edge (drawn 9829, line 9820-9824); its
+  was cut, edges 4-6 px off were left: the fourth latch's column at its head, west edge (y 16638-16670: drawn 9829,
+  line x 9822-9824); the two lower columns' nodes between gates D' and E' (rail-side
+  edge line x 9515 and x 9819-9820 in the clean shot, drawn 9508 and 9824); its
   gate E' (3 px south of its lines); the E rail's two `eof` pieces (drawn on their edge lines, 4 px wider on each
   side than the convention).
 - A slope is drawn as two rectangles at the three tongues; the triangle left out is about 100 px2 at each.
@@ -2087,6 +2103,54 @@ Connections before and after the fixes (commit dfb02e25 against the fixed tree: 
 Recorded 2026-12-27 02:28 +0000.
 
 Round 14 (at dfb02e25): no findings that change a connection.
+
+### Round 15 (full review), 2026-12-27: run 14, a batch of five re-read pieces (R102: the W column, the E column, the east rail column, the rails' outlines, the flags left as drawn)
+
+One fresh reviewer (Claude Fable 5.2) at 05a1a85d, images in `cache/scratch/bc4/review-15/`. It was given every
+redrawn shape with its old and new edge and the line claimed for it, and told to suspect: gate C' of both latches
+(14 px to 21: poly or poly and a rim; the fourth latch's arm 7 px from X2's strip), the three tongues shortened and
+their blocks lengthened (do they still join), the rail contact's box (west edge 10538 against `C 10553,16775`), the land's
+west edge 9667 under the M rail, the arm lengthened west to x 10492 under a thin metal, the plate's south edge 16584,
+the M rail's new piece, the flags 7986 E, 7641 E, 8024 W, 5046 E, 7770 E and 7939 E among those left, and any outline
+8 px or more off that nothing names. It re-cut all 26 redrawn lines (`tools/wl_edges.py`, `tools/bc3_lines.py`,
+`tools/px.py`), ran both `sameconn.py` forms and looked at each suspicion at 4x or more in two shots.
+
+Findings, none of which changes a connection; each checked here by cuts of my own:
+
+1. **The lower row's west end, `P 9390,17462:9526,17480` (moved from x 9397 by this run's first fix): the line at
+   x 9390 is the thin metal's.** Confirmed: `tools/bc3_lines.py row 9370 9420` on rows 17450-17496 has the line
+   x 9390-9393 in both metal shots on every row, with the poly (y 17462-17480) and without; chip 2's stripped shot
+   has a second line, x 9394-9395, on rows 17466-17479 only. Geometry only. Fixed: back to x 9397.
+2. **The strip `D 10636,16518:10716,16554`: its wide part begins about x 10658, not at x 10636.** Confirmed: the north
+   line is y 16523-16524 at x 10625-10652 in four shots, 16522 at x 10656, 16519 at 10660, 16516-16517 from 10664
+   (`r14/f2.png`, 5x, both chips). Geometry only. Fixed: `D 10656,16518:10716,16554`.
+3. **The second latch's column south of X2's strip (y 16660-16741) has its east edge at the line x 9513-9515, not
+   at x 9503; the fourth latch's mirrors it (line x 9819-9820, drawn 9829).** Confirmed: the clean shot, which has
+   no rail, has the line on rows 16670-16738 and none on rows 16640-16660 where the strip crosses; north of the strip
+   its line is x 9502-9507, as drawn. East side: x 9819-9820 in four shots on rows 16810-16868, x 9830-9832 on rows
+   16680-16750. Geometry only (gate C' is wider: 53/21 and 51/21, were 45/21). Fixed: `D 9499,16653:9511,16741` and
+   `D 9823,16783:9833,16871` added (`r14/f3w.png`, `r14/f3e.png`).
+
+A note of the reviewer's under R102's rule, taken up: both B' gates have their lines 26-27 px apart and were drawn 16
+long, the south edge 7 px short. Confirmed at six to eight columns each, and gate A' of both latches the same by 3-4
+px: the four rows' south edges are redrawn (table in "Run 14"; 70/21 and 70/19, were 70/18 and 70/16).
+
+Found correct by the reviewer: all 26 lines reproduced; both C' gates lie inside lines 26-27 px apart; the fourth
+latch's arm clear of X2's strip (the strip plain to y 16783, one 13 px band, orange from y 16796); tongues and blocks
+join (the block's west line is absent on the tongue's rows at u1; u2 by mosaic); `C 10553,16775` and the strip's joint
+inside the box; field west of the land at x 9667; the arm's end x 10492; the plate's south edge y 16584; the M rail's
+new piece one metal body in both chips, touching no contact; the other four rails without an undrawn widening; flags
+7986 E, 7641 E, 7939 E, 7410, 7957, 7959, 5294 and 7585 N as stated; nothing undrawn. Not checkable: 8024 W (one
+13-14 px band between land 6' and the poly's end; no poly over the land, but a join cannot be excluded from width: as
+the notes have it), 5046 E and 7770 E (not separable), the 517 weaker flags, and the E inverter's tongue's join, which
+rests on the west side's mirror because the rail's edge line hides it.
+
+Fixes: commit 788fe084 (`trace/eof.txt`). After it, against the commit the round reviewed:
+`tools/t.sh bc4 sameconn.py 05a1a85d`: `connections identical` (916 nets, 1658 transistors, 3 errors, 70 warnings
+before and after). `.venv/bin/python tools/sameconn.py 05a1a85d`: `connections identical` (2580 nets, 5421
+transistors, 0 errors, 0 warnings before and after).
+
+Round 15 (at 05a1a85d): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
