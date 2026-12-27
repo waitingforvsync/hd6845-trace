@@ -1024,7 +1024,7 @@ over each in both metal shots; chip 1's clean shot is protected from x 8627 to x
 | Piece | Boxes (as drawn now) | The build's firm copies (offset from ours) |
 |---|---|---|
 | V | `P 8612,15162:8642,15185`, `B 8620,15158:8651,15193` | the tie of gate K2's load in `lc2`'s cell `lc2_ff` (`B 4840,8673:4874,8707` there), at its placings `e` (-3582,-6311, `lc2`) and `e4` (-3582,-5531, `lc3`), in the open; the master and `eof`'s `ff3` are the same turned half round (`--at -3788,-6475,mx=8640,my=15170`, `-3788,-5695,...`: used through the box only) |
-| W | `P 8616,15275:8658,15297`, `D 8643,15279:8663,15306`, `B 8637,15273:8665,15312` | the tie of gate K1's load in `lc2_ff` (`B 4828,8553:4868,8589`), the same two placings (-3582,-6311; -3582,-5530), in the open |
+| W | `P 8616,15275:8640,15291` (the tab), `P 8637,15277:8658,15297` (inside the box), `D 8643,15279:8663,15306`, `B 8637,15273:8665,15312` | the tie of gate K1's load in `lc2_ff` (`B 4828,8553:4868,8589`), the same two placings (-3582,-6311; -3582,-5530), in the open |
 | Y | `D 8657,15752:8672,15807`, `D 8624,15786:8660,15807`, `B 8614,15776:8643,15811` | `tl3`'s tie `tn1` (-4688,-11321: `B 3926,4456:3955,4491`), under the same kind of thin metal; `sel`'s cell `sel_wr`, six placings in the open (6073,-608 to 6073,910) |
 
 A point (x,y) of `lc2_ff`'s master lies at (13492-x, 23865-y) here: the cell's two boxes come to
@@ -1125,7 +1125,8 @@ by) 124-152 (Y's band where the bar's poly comes onto the centre 100-138). Edges
 3. **V's poly entry lies in an open gap** (x 8614-8626, between the pad's metal and the thin metal): the clean shot
    shows a dark bar there and decides nothing; the entry is read in the three other shots against the two copies.
 4. **Where the poly ends inside each box is not seen**: V's tab is drawn to the light line east of the centre (x
-   8640-8642), W's to the centre's east end (x 8658), Y's as `eof` drew the plate (one rectangle to y 15802; `tl3`
+   8640-8642), W's to the centre's east end (x 8658; west of the box the tab's south edge is at y 15291, review round
+   8), Y's as `eof` drew the plate (one rectangle to y 15802; `tl3`
    draws a bar, a west arm and a stem onto the centre). No connection depends on it.
 5. The `?M` of the thin metal over V's box is not touched (Not done).
 
@@ -1426,6 +1427,51 @@ nets, 300 transistors before and after); `.venv/bin/python tools/sameconn.py c70
 nets, 5421 transistors, 0 errors, 0 warnings); no transistor's W/L or position differs from ce950162's.
 
 Round 7 (at c70a7396): no findings that change a connection.
+
+### Round 8 (full review), 2026-12-27: run 7 (R12 for the load ties of column B's units V, W and Y; one batch of three)
+
+One fresh reviewer (Claude Fable 5.2), given the branch at a2560d46, the three pieces' claims and the changed lines of
+`trace/eof.txt` (`git diff 13981665`). Told to suspect: W above all (no copy under a thin metal, both metal shots
+dark, copies at 0.74-0.77: the tab's entry against a poly end, field and a box edge; the south side open to the
+strip; the oval ring; the box's place; whether the copies are the build); V's entry in the open gap and the thin
+metal's edge line in its band, the box on one diffusion, `lc2`'s bright copy; Y against `tl3`'s copy, the floor into
+the tail, the field cell, the plate onto the centre; every box's outline and what it touches (trap 17); the figures.
+It viewed 14 images (4x to 8x) and otherwise measured (`tools/px.py`, `tools/bc1_r12.py`, `tools/bc4_cmp.py`,
+`tools/bc4_patch.py`, `tools/findcell.py`, `tools/sameconn.py`, `tools/unsure.py --equations`).
+
+One finding, geometry only, confirmed and fixed:
+
+1. **W's tab was drawn 6 px too far south west of the box** (`P 8616,15275:8658,15297`): at x 8628-8632 the clean shot
+   is salmon to y 15288 (205-215), 172-178 at y 15290 and khaki 130-158 on y 15292-15297, as the field north of the
+   tab; both copies end the tab's body at y 15290-15291 in chip 2's metal shot (col 8630). Confirmed in this run's own
+   matrices (clean shot x 8628-8631: 163-176 at y 15290, 127-154 on y 15292-15296; chip 2's two shots at x 8625: 95
+   and 103 at y 15294). Now `P 8616,15275:8640,15291` to the box's west ring and `P 8637,15277:8658,15297` inside the
+   box (`trace/eof.txt`, a named fix). It had not reached the strip (y 15302); no net and no transistor was affected.
+   `tools/t.sh bc1 sameconn.py a2560d46`: `connections identical`; `.venv/bin/python tools/sameconn.py a2560d46`:
+   `connections identical` (2580 nets, 5421 transistors, 0 errors, 0 warnings); no W/L or position differs.
+
+Checked and found as claimed: **V**: row 15176 against both copies in three shots (the extra 6 px of dark is the thin
+metal's west edge line: its minimum lies at x 8626-8632 on plain rows 15130 and 15266 in both chips); the gap's bar
+is not green on the entry rows (red minus green -1 to +23, where the field gap above it, y 15152-15158, reads -17 to
++3 and field south of the pad -20 to -60); the box's lines under the metal 124-152 against 91-97 for a field edge
+under the same metal (V's strip's top edge, raw pixels); the column passes the box's east side with no line (x 8656:
+149-187); nothing at V depends on `lc2`'s bright copy. **W**: the dip at x 8636-8637 runs on south across the strip
+to y ~15308 and into the south line, so it is the box's outer ring and not the tab's end; the sliver is L-shaped
+round the north-west corner and has green over blue by 39-43 (pink field 7, Y's narrow field cell 18); the strip's
+top edge line is heavy on both flanks (37-99) and absent on the box's columns (134-153, raw); the oval ring is absent
+from both chip-2 shots and chip 1's metal shot; columns 8624 and 8652 match both copies within 2 px, and `lc2`'s copy
+at 8x has a dark red band and no field colour. **Y**: `tl3`'s copy value for value on rows 15768, 15793, 15800 and
+columns 8631, 8646, 8666; `sel`'s open copies show the same single band; the tail's west edge line is absent on the
+box's rows in three shots; the cell is closed by the strip's bottom edge line at every copy. Box outlines and what
+each touches (trap 17): clean. Both `sameconn.py` runs, `unsure.py --equations` (1,479 of 1,648 firm; the three
+equations FIRM), `findcell.py` (0.84/0.81, 0.78/0.77, 0.93) and about 25 quoted figures: as stated.
+
+Could not check: poly through a ring at any of the three (W rests on its build and the clean shot alone); chip 1's
+fringed shot gives no usable control (a green sliver at W, at both copies and at `sel`'s certain entry alike); the
+copies' own firmness is taken from their files; the thin metal's `?M` and the absence of contacts were not reviewed
+beyond seeing no green hole in the clean shot at V and W.
+
+Round 8 (at a2560d46): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `bc2` runs 2-6, 2026-11-27)
 
