@@ -10,4 +10,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 12300-14920 x 3440-3940 |
 | What | R11: eof's five padjoin contacts in tr1's region (trap 16 tests); then R102's outline flags of eof's rectangles there |
 | Branch | tr1 |
-| Status | tracing |
+| Status | tracing (part merged af27896 at 2026-12-27 15:51 +0000) |
