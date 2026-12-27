@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 7000-9000 x 14050-16300 |
 | What | R12: trace/eof.txt's 9 ? items left in bc1's region (column B's ties of V, W, Y; two ?M over V's and X's boxes) |
 | Branch | bc1 |
-| Status | tracing (part merged 4a804dd at 2026-12-27 06:07 +0000) |
+| Status | tracing (part merged e8ceaae at 2026-12-27 06:55 +0000) |
