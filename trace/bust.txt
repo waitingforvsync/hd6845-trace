@@ -105,16 +105,18 @@ C 15016,5630
 # amr's outer lines (inputs into its comparator; trace/amr.txt) are these lines: aliases
 
 
-# db_b0: its pad (13715,4850); poly south at x 13706 to a pad with a contact (13705,5628)
+# db_b0: its pad (13715,4850); poly south at x 13717 to a pad with a contact (13716,5628)
+# (run 2, R13: the band is x 13708-13725 in the clean shot at y 4950, 5200, 5450 and 5580, and the lower
+# pad's hole is at x 13714-13722; the column, pad, contact and metal's end were drawn 11 px west)
 # (ring in both metal shots, clean-shot pale centre, 2.7x: cache/scratch/bust/c5.png; the poly
 # ends there, well above the eq line's load in rdp1); metal west along y 5632 to x 13450,
 # where it turns down as db_b0 (tools/follow.py: one piece to y 8589).
 P 13698,4833:13732,4867
 C 13715,4850
-P 13710,4850 x13706 y5628 w=18
-P 13689,5611:13723,5645
-C 13705,5628
-M 13705,5632 x13455 y5645 w=12
+P 13715,4850 x13717 y5628 w=18
+P 13700,5611:13736,5645
+C 13716,5628
+M 13716,5632 x13455 y5645 w=12
 
 # db_b5: its pad (15280,5068); poly south to a pad (15275,5628); metal south along
 # x 15277 (rdp1 draws a piece of it inside a latch cell) to a pad (15277,6826); poly east
@@ -274,12 +276,12 @@ P 16560,9079:16594,9113
 C 16577,9096
 M 16577,9088 y9800 w=20                # db_b6's metal north to its top (tools/follow.py: 9096)
 # Bit 5: db_b5's metal (x 15406) ends on a contact (15407,9232); poly east along y 9232 to
-# x 15838, down to y 9266, east to a contact (16187,9268) at the top of db_b5's metal
+# x 15846, down to y 9272, east to a contact (16187,9268) at the top of db_b5's metal
 # (x 16187). 1.45x in the clean and metal shots (b5r.png), the step at 3.5x (b5s.png).
 M 15406,9060 y9240 w=24                # db_b5's metal on to its end (tools/follow.py: 9234)
 P 15390,9215:15424,9249
 C 15407,9232
-P 15407,9232 x15838 y9266 x16187 w=14
+P 15407,9232 x15846 y9272 x16187 w=14   # step per run 2 (5x, both stripped shots: f_step5.png)
 P 16170,9251:16204,9285
 C 16187,9268
 M 16187,9260 y9800 w=20                # db_b5's metal north to its top (tools/follow.py: 9268)
