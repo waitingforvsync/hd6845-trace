@@ -6659,7 +6659,7 @@ D 14104,3731:14144,3779                # the east VSS box (col 14124: tan y 3731
 C 13926,3757 s=14x14                   # the west box's contact: green hole x 13920-13928 in the clean shot, bright centre x 13918-13934 between dark arcs in both metal shots
 C 14116,3750 s=14x14                   # the east box's contact: ring (14115,3750) in chip 2's metal shot, green hole y 3746-3752 and pits in the clean shot
 D 13988,3767:14022,3800                # the node on south under the rail (tan x 13993-14017 at y 3783), narrower than between the gates (x 13990-14029)
-D 13996,3796:14014,3820                # the strip in the open between rail and thin metal (chip 2 metal shot plain, blue 77-94; no line across it in chip 2's shots or chip 1's metal shot)
+D 13996,3796:14020,3820                # the strip in the open between rail and thin metal (chip 2 metal shot plain, blue 77-94; no line across it in chip 2's shots or chip 1's metal shot); east edge x 14020 since tr1 run 4 (R102, 2026-12-27): plain to x 14018, the edge line centred x 14024-14025 in four shots and four cells (tools/tr1_r102.py row 13984 14034 3803 13978 14044); drawn to x 14014 before
 D 13996,3816:14024,3850                # the lobe under tl4_w5068's thin metal (clean shot tan x 13996-14022, y 3816-3850; no contact of that metal)
 D 14020,3815:14041,3831                # the lobe's east end into the small box (interior tan x 14027-14040, y 3816-3829; its west side is a shallow line x 14024-14026, its other three sides a heavy frame)
 B 14026,3814:14042,3832                # the small box: the load's tie (Ambiguity 289's box)
@@ -6691,7 +6691,7 @@ D 13626,3731:13666,3779                # the east VSS box
 C 13447,3757 s=14x14                   # the west box's contact (tl5_tracks.py h 3756: hole at x 13446; a dark pit and ring in both metal shots)
 C 13640,3750 s=14x14                   # the east box's contact (hole at x 13641)
 D 13510,3767:13544,3800                # the node on south under the rail
-D 13518,3796:13536,3820                # the strip in the open
+D 13518,3796:13542,3820                # the strip in the open; east edge x 13542 since tr1 run 4 (R102): as cell 4's
 D 13518,3816:13546,3850                # the lobe under the thin metal (clean shot tan x 13518-13544 at y 3822)
 D 13542,3815:13563,3831                # the lobe's east end into the small box (interior x 13550-13562; west side a shallow line x 13546-13548)
 B 13548,3814:13564,3832                # the small box: the load's tie
@@ -6753,7 +6753,7 @@ D 13512,3704:13638,3740                # cell 3 (tan x 13544, 13586-13592, 13628
 # "Run 96". Views cache/scratch/eof/r96/: a1, a2 (5.3x), b1, b2 (5.2x), c1, c2 (4.8x), d1, d2 (8x), e1 (7x), all
 # four shots; m1, m2 (mosaics of the two cells); o1, o2 (overlays).
 # --- piece gw13945: cell 4's west gate
-D 13734,3738:13876,3780                # the band under the rail: diff A (tan x 13736-13772, with the rail's contact), gate X, diff B (tan x 13806-13820), gate rst_lat, the node (tan x 13850-13874)
+D 13729,3738:13876,3780                # the band under the rail: diff A (tan x 13736-13772, with the rail's contact), gate X, diff B (tan x 13806-13820), gate rst_lat, the node (tan x 13850-13874); west edge x 13729 since tr1 run 4 (R102, 2026-12-27): the clean shot is tan from x 13730 on the row y 3774, its edge line centred x 13723 (drawn from x 13734 before)
 C 13744,3760 s=14x14                   # diff A's contact to the rail: bright patch (13734-13750, 3756-3764) in a dark ring in both metal shots, a green hole in all three stripped shots (clean (13746-13754, 3744-3751))
 D 13752,3708:13876,3742                # the active area north of the rail, from diff A's north part (x 13757-13768) to the node: north edge line y 3704-3709 from x 13750 to x 13859, across both columns
 D 13860,3684:13902,3716                # the node's wide part under the thin metal y 3696-3712 (clean shot tan x 13862-13902 at y 3706; x 13887-13900 at y 3690), with the box's floor
@@ -6782,7 +6782,7 @@ N P 13914,3660 rst_c
 N P 13785,3730 eof_w13773
 N P 13828,3700 rst_lat
 # --- piece gw13468: cell 3 = cell 4 at -477
-D 13257,3738:13399,3780
+D 13252,3738:13399,3780               # west edge x 13252 since tr1 run 4 (R102): clean shot tan from x 13253, line centred x 13245
 C 13266,3757 s=14x14
 D 13275,3708:13399,3742
 D 13383,3684:13425,3716
@@ -7007,7 +7007,7 @@ D 13149,3731:13189,3779                # the east VSS box
 C 12971,3757 s=14x14                   # the west box's contact: a ring round a bright centre in both metal shots (v4), specks in the clean shot; hole at x 12973 (tl5_tracks.py h 3756)
 C 13161,3750 s=14x14                   # the east box's contact: ring in both metal shots (v4), pit in the clean shot; hole at x 13163
 D 13033,3767:13067,3800                # the node on south under the rail
-D 13041,3796:13059,3820                # the strip in the open between rail and thin metal
+D 13041,3796:13065,3820                # the strip in the open between rail and thin metal; east edge x 13065 since tr1 run 4 (R102): as cell 4's
 D 13041,3816:13069,3850                # the lobe under tl4_w5068's thin metal (clean shot tan, c2)
 D 13065,3815:13086,3831                # the lobe's east end into the small box (interior tan x 13074-13086 at y 3823)
 B 13071,3814:13087,3832                # the small box: the load's tie (Ambiguity 289's box at +477: no contact of the thin metal on it: run 103, Ambiguity 289 settled; eof_hgreen.py 3826 3840 12780 13250 --reach 6: the box's floor (13073-13085, 3826-3831), as cell 4's)
@@ -7040,7 +7040,7 @@ N D 13050,3790 eof_w13041
 N P 13088,3700 tr1_w12220
 N P 13133,3700 tr1_w12090
 # --- piece gw12990: the west gate
-D 12779,3738:12921,3780                # the band under the rail: diff A with the rail's contact, gate X (slanting), diff B, the second enable's gate, the node (v4)
+D 12774,3738:12921,3780                # the band under the rail: diff A with the rail's contact, gate X (slanting), diff B, the second enable's gate, the node (v4); west edge x 12774 since tr1 run 4 (R102): clean shot tan from x 12775, line centred x 12766
 C 12789,3758 s=14x14                   # diff A's contact to the rail: a round bright centre (12780-12792, 3750-3762) in a dark ring in both metal shots (n2); hole at x 12792 (tl5_tracks.py h 3756)
 D 12797,3708:12921,3742                # the active area north of the rail
 D 12905,3684:12947,3716                # the node's wide part under the thin metal y 3695-3713, with the box's floor
@@ -7128,7 +7128,7 @@ P 12080,3556:12102,3655                # tr1_w12090's column north from tr1's po
 P 12070,3527:12108,3568                # its pad's head (p12087.png)
 C 12087,3550 s=12x12                   # bright centre (12080-12092, 3540-3555) in a ring, crescent x 12098-12106, the track from x 12112, no metal west (x 12050-12082); green hole x 12082-12093, y 3547-3554 in the clean shot
 M 12074,3550 x12662 w=18               # the track: edge lines y 3538-3540 / y 3560-3562 (px.py col 12300 3532 3566 2); bars at the six poly columns it crosses (c4l_l3's, tr1_w12220's, tr1_w11960's two, eof_w13610's, rst_c's); no hole but the two pads' (eof_hgreen.py 3539 3560 12060 12670: two slivers 2 px wide at column edges); no metal on x 12655-12904
-P 12634,3532:12669,3567                # the east end pad's head, on the column of piece d3463 (px.py row 3550 12626 12676 2: the track bright to x 12634, ring x 12638-12642, centre x 12646-12654, dark from x 12658, no metal east)
+P 12642,3532:12669,3567                # the east end pad's head, on the column of piece d3463 (px.py row 3550 12626 12676 2: the track bright to x 12634, ring x 12638-12642, centre x 12646-12654, dark from x 12658, no metal east); west edge x 12642 since tr1 run 4 (R102, 2026-12-27): its line is centred x 12641-12643 in three shots on the rows y 3535, 3550, 3564, 19 px from the next column's edge line x 12623 (drawn from x 12634 before)
 C 12651,3550 s=12x12                   # hole x 12646-12656, y 3546-3555 in the clean shot (175-193/175-184/111-119)
 N M 12300,3550 tr1_w12090
 # --- piece e3463: tr1_w11960 (inverter A: NOT cdp4_w10808) along the west metal of the track y 3463 to two columns at cell 1
@@ -7172,7 +7172,7 @@ D 12672,3731:12712,3779                # the east VSS box
 C 12494,3757 s=14x14                   # the west box's contact: a ring round a bright centre in both metal shots (v4, o3), a dot in the clean shot; hole at x 12495 (tl5_tracks.py h 3756 12290 12800)
 C 12684,3750 s=14x14                   # the east box's contact: ring in both metal shots (v4, o4), pits in the clean shot; hole at x 12685
 D 12556,3767:12590,3800                # the node on south under the rail
-D 12564,3796:12582,3820                # the strip in the open between rail and thin metal
+D 12564,3796:12588,3820                # the strip in the open between rail and thin metal; east edge x 12588 since tr1 run 4 (R102): as cell 4's
 D 12564,3816:12592,3850                # the lobe under tl4_w5068's thin metal (clean shot tan, c2)
 D 12588,3815:12609,3831                # the lobe's east end into the small box (interior tan x 12597-12607 at y 3823)
 B 12594,3814:12610,3832                # the small box: the load's tie (run 88's box (12596-12612, 3816-3832), Ambiguity 289: no contact of the thin metal on it: run 103, Ambiguity 289 settled; eof_hgreen.py 3826 3840 12303 12773 --reach 6: the box's floor (12598-12611, 3821-3830), as cell 2's)
