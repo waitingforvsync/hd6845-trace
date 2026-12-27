@@ -4074,28 +4074,29 @@ N D 7432,16450 eof_sdn_{}
 # channel 131 wide and 37 long. South of it the strip y 16574-16592 and its neck x 7450-7467
 # (px.py row 16586 7436 7484 3: plain without a line to RL2's edge, tan under RL2 from x 7466)
 P 7303,16530:7461,16567
-# the node's way out: a tongue x 7288-7298 from the strip south to y 16552, tan in the clean
-# shot (px.py col 7293 16500 16574 3 acid1b: 186-200/169-179 at y 16506-16518 and y 16534-16548;
-# dark in both metal shots, where the rail's edge line lies on it). A FAINT LINE crosses it at
-# y 16529-16531 (px.py col 7293 16516 16536 1: 117-127/111-121 against 175-192 either side;
-# the copy has it at y 16854-16856), at the level of the row's and the plate's north edges
-# (review round 50): the tan south of it may be the window of a buried contact under one poly
-# that runs from the row through to the plate, and not a free tongue. Same nets either way
-# (row, plate and node one net through the uncertain ties below); drawn as one diffusion
-D 7288,16518:7298,16552
-# west of the tongue the east end of the output's poly row: a box x 7266-7290, y 16521-16562
-# (frame lines x 7266-7270 and x 7276-7283, top y 16519-16531, bottom y 16549-16564; cells
-# x 7271-7275 and x 7284-7289: px.py row 16545 7254 7348 2 all; r42_x1.png). The tie of the
-# tongue to the row is drawn uncertain (one heavy line between them), as in u15960
-P 7225,16531:7270,16551
-P 7266,16528:7284,16561
-?D 7270,16533:7292,16549
-?B 7268,16531:7286,16551
-# east of the tongue the plate's west end over field: a cell x 7306-7314 (poly: 147/112/52 in
-# chip 2, cream 213-228/159-167 in the clean shot) between a line x 7298-7305 and the active's
-# edge line x 7315-7323. The tie of the plate to the tongue is drawn uncertain likewise
-?D 7294,16535:7313,16549
-?B 7301,16532:7315,16552
+# the node's way out (bc3 run 6, 2026-12-27, R12: firm, and redrawn as one box; it was a tongue D 7288,16518:7298,16552, the
+# row's end P 7225,16531:7270,16551 with a frame P 7266,16528:7284,16561, and two ties drawn uncertain, ?D 7270,16533:7292,16549
+# with ?B 7268,16531:7286,16551 and ?D 7294,16535:7313,16549 with ?B 7301,16532:7315,16552. Same nets). The strip sends a
+# tongue x 7284-7298 south into a buried-contact box, and one poly, the output's row, runs east through the box into the
+# plate (eof's review round 50 had proposed it). Along the row y 16538-16546: the row to x 7265; a light line x 7266-7270; a
+# cell x 7271-7275; one heavy line x 7276-7283; the box's centre x 7284-7298 (the rail's edge line lies on x 7290-7300 in both
+# metal shots; the clean shot is protected from x 7289); a band x 7299-7306; the plate's west end over field x 7307-7316; the
+# active's edge line x 7317-7322. What it rests on (notes/blocks/bc3.md, "Run 6"; no copy of the build is known):
+# - the tongue enters a box: down x 7293 in the clean shot the strip, a saddle (y 16520), a tan stripe, a saddle (y 16530), the
+#   centre, as the node band enters the firm ties of u15960, u16175 and bl1_invb's two under their rails
+#   (tools/bc1_r12.py acid1b col 7293 16506 16540 2 against col 7350 15972 16006 2); the centre's south outline is a ring's
+#   double line (8.9-9.1 px in the clean shot, a plain diffusion edge beside it 7.2-7.6: tools/tr1_band.py);
+# - east: one band of 9.2-9.6 px between the centre and the plate's poly, no wider than that outline where it faces field and
+#   than the firm poly entries of those four ties (9.8-11.6 px), with no pink in it; the same poly's free south end has pink
+#   field directly beyond it and no line;
+# - west: the line x 7266-7270 is 4.1-5.5 px and shallow where the row's own free edge is 7.7-7.9 px (chip 2's metal shot):
+#   poly on both sides of it; the cell is closed north and south; the heavy line is single (6.1-7.4 px in three shots, half
+#   the ring where it faces field, 12-13 px), as the two of bc4's box T14, where one poly runs through.
+# Not seen: poly over the lines themselves, as at every buried contact; a poly ending flush on a line is not excluded.
+# The box is drawn to its frame (west line x 7266, east band to x 7306, the outer saddle y 16520, the south line to y 16561)
+P 7225,16531:7310,16551
+D 7284,16518:7298,16550
+B 7266,16522:7306,16561
 @end
 # the lower unit: the same 325 px south (findcell 0.91; cuts above; r42_b1.png, r42_c1.png)
 @inst eof_sdrv 0,325 tag=ga
