@@ -1797,11 +1797,18 @@ D 8556,17166:8662,17190
 D 8508,17162:8565,17208
 C 8525,17183
 P 8573,17148:8623,17232              # the plate
-# the tie: a heavy-outlined box (8628-8662, 17196-17238) under the thin metal below the strip,
-# a tab of the plate into it from the west, a tail of the node from the strip. Drawn uncertain.
-?P 8618,17198:8652,17216
-?D 8640,17186:8660,17234
-?B 8628,17196:8662,17238
+# the tie: a heavy-outlined box (ring x 8632-8664, y 17204-17238) under the thin metal below the strip,
+# a tab of the plate into it from the west on the centre's rows, a tail of the node from the strip.
+# bc3 run 5 (2026-12-27; notes/blocks/bc3.md, "Run 5", piece A): was ?P 8618,17198:8652,17216 (drawn on
+# the rows ABOVE the centre, where the ground between plate and tail is green in the clean shot),
+# ?D 8640,17186:8660,17234, ?B 8628,17196:8662,17238. Read at its own place, cell for cell as the firm
+# copies of the build under the same thin metal (tl3_enor e5 -4688,-12103, tl5's -3605,-13924, tla's
+# -5729,-12579): the tail tan to the box, a shallow dip (y 17204-17206), a sliver, one line (y 17214-17216),
+# the cream centre x 8644-8655, y 17218-17231; the tab salmon on y 17217-17233 through a dip, a sliver and
+# one line (x 8633-8641) onto the centre. Not seen: poly through the ring.
+P 8620,17216:8656,17234
+D 8642,17186:8659,17236
+B 8632,17204:8664,17238
 # the output: row 2 (y 17160-17178) ends from the east in a heavy-outlined box with a lighter
 # centre on the node (8767-8800, 17153-17190; px row 17172: outline x 8764-8772, centre
 # x 8776-8792, poly from x 8798; no poly crosses the column west of the box: px col 8760 is
@@ -2266,9 +2273,15 @@ P 8450,17142:8505,17237              # the plate
 # it from the east, a tail of the node down from the strip. Drawn uncertain, as nor17's.
 # (review round 35: the tab meets the box at y 17214-17237, not higher: px.py row 17226 has orange
 # poly from x 8444 into the plate, row 17208 has none between the box and the plate)
-?P 8424,17214:8456,17237
-?D 8414,17180:8434,17236
-?B 8410,17198:8446,17240
+# bc3 run 5 (2026-12-27; notes, "Run 5", piece B): was ?P 8424,17214:8456,17237, ?D 8414,17180:8434,17236,
+# ?B 8410,17198:8446,17240. nor17's tie mirrored, in the open: read in both metal shots and chip 2's stripped
+# shot value for value as the build's firm copies in the open (lc1's -3755,-9869 and bc4's 1128,-44 from
+# nor17's): the tab runs from the plate with no edge line at x 8448 on y 17217-17233 to the band x 8431-8441
+# (as wide as the ring's field-facing west side; plate-tinted, green over red 0.60-0.68 in chip 1, where the
+# field cell above reads 0.96-1.01), the tail's two edge lines run on as the ring's. Box to its ring.
+P 8420,17217:8456,17234
+D 8418,17180:8434,17237
+B 8409,17205:8442,17241
 
 # ======================================================================================
 # Piece in207 (run 29, 2026-11-21): bc1_dec01_n, gate B of the NOR that makes eof_w17338 (piece
@@ -2497,11 +2510,16 @@ D 8397,16512:8516,16539
 P 8419,16497:8507,16561
 # the tie: a heavy-outlined box below the plate's west end (8424-8458, 16562-16594), the foot
 # of the vertical piece running into it from the west (px.py row 16575 8384 8468 4: diffusion
-# x 8400-8420, the box's outlines at x 8424-8436 and 8452-8460). Drawn uncertain, like every
-# load tie of this build.
-?P 8428,16556:8453,16590
-?D 8408,16566:8456,16583
-?B 8424,16562:8458,16594
+# x 8400-8420, the box's outlines at x 8424-8436 and 8452-8460).
+# bc3 run 5 (2026-12-27; notes, "Run 5", piece C): was ?P 8428,16556:8453,16590, ?D 8408,16566:8456,16583,
+# ?B 8424,16562:8458,16594. In the open; read in three shots value for value as five firm copies in the
+# open (bc1's 607 px north, trace/bc1.txt "stem of the load gate"; eof's at 4422,-9609, -784,-8393,
+# 2211,1171, 3100,-9609): the plate's stem through the north band (y 16561-16573) onto the centre
+# (x 8438-8449, y 16574-16583), the foot plain to x 8420 and through the west band (x 8424-8436), its
+# south edge line (y 16586) running on as the ring's. Box to its ring.
+P 8428,16556:8455,16585
+D 8408,16571:8450,16584
+B 8424,16562:8462,16595
 
 # ============================================================================================
 # Piece lat18 (run 30, 2026-11-21): the upper of the two latch copies under column A's VSS rail
@@ -8670,12 +8688,21 @@ D 8556,17321:8672,17347
 D 8510,17288:8563,17347
 C 8535,17316 s=22x34
 P 8568,17300:8624,17364
-# the tie: a heavy-outlined box (8598-8632, 17266-17297) on the plate's north-east corner, its east part
-# under the thin metal x 8643. Drawn uncertain, as inv17's.
-?P 8602,17270:8630,17304
-?D 8624,17276:8650,17295
-?D 8634,17290:8650,17324
-?B 8600,17268:8652,17297
+# the tie: a heavy-outlined box (ring x 8598-8627, y 17268-17299) above the plate's north-east corner, in
+# the open beside the thin metal x 8643; the node's tail runs north from the strip under the metal
+# (x 8635-8652, to its end line y 17272-17274) and opens west onto a floor (x 8626-8632, under the metal's
+# margin) beside the centre (x 8610-8621, y 17280-17288); the plate's tab comes up through one band
+# (y 17290-17302) onto the centre.
+# bc3 run 5 (2026-12-27; notes, "Run 5", piece D): was ?P 8602,17270:8630,17304, ?D 8624,17276:8650,17295,
+# ?D 8634,17290:8650,17324, ?B 8600,17268:8652,17297 (a box reaching over the tail). Read at its own place
+# as tl3's firm copy of the build under the same kind of metal (-4689,-13621: trace/tl3.txt, "the box lies
+# west of it in the open, ABOVE the plate"): in the clean shot the tail's west edge line (39-64 on the rows
+# south of the box) is a shallow dip (143-147) on the box's rows. Not seen: the diffusion through the one
+# line between floor and centre (x 8623-8626).
+P 8607,17278:8622,17304
+D 8635,17277:8652,17324
+D 8608,17278:8639,17289
+B 8598,17268:8627,17299
 # ---- piece u6: a NOR of the build of nor17: pull-downs under the rail and on a diffusion column east of it.
 # Under the rail (railprof.py 8690 8732 17200 17620): VSS box 17375-17420 | row 2 | node 17444-17507 | row 3 |
 # VSS box 17533-17575. Contacts on the rail at (8714,17395) (ring y 17371-17386 and 17404-17419 and a bright
@@ -8788,7 +8815,7 @@ M 8643,15157 y15198 w=14             # over V's tie box (8620-8651, 15158-15193)
 M 8643,15194 y15449 w=14
 M 8643,15445 y15492 w=14             # over X's tie box (8626-8649, 15452-15486), as wide as the metal: was ?M (run 126). bc1 run 8 (2026-12-27; notes/blocks/bc1.md, "Run 8"): U's build, the box 478 px south (its north line 476: review round 9), read as U's stretch (trace/bc1.txt) against the build's two copies with no metal over them: chip 1's clean shot protected over the whole box, its fringed shot's east margin line x 8658 on 56 of 56 rows (0-4 at the open copies), the east line of both metal shots at x 8651-8652 on the centre rows (8649-8650 in the open); no pad, no hole. Not shown by a line of the metal's own: y 15469-15488 (tools/bc1_r12_m.py --own --win 1 --d 20)
 M 8643,15488 y17203 w=14
-?M 8643,17199 y17250 w=14            # over the tie box (8628-8662, 17196-17238)
+M 8643,17199 y17250 w=14             # over nor17's tie box (ring 8632-8664, 17204-17238), wider than the metal on its east side: was ?M (run 126). bc3 run 5 (2026-12-27; notes/blocks/bc3.md, "Run 5", piece A): the metal's east edge line cuts the box's bright centre short at x 8650.3-8651.7 on the centre's rows in both metal shots, where the build's two copies with no metal over them have it to x 8653.2-8656.5 (tools/bc3_r12_m.py --cut; the three covered copies 8650.6-8652.1); chip 1's clean shot is cream over the centre (204/171/109) where those two are dark (90/65/46, 67/59/38); the margin lines of chip 1's fringed shot stand on 48 and 42 of 60 rows (4 and 13 at the uncovered copy). No contact: no hole (tools/eof_greenw.py), the metal keeps its width.
 M 8643,17246 y17526 w=14
 N M 8643,15100 bc1_dec00_n
 @alias bc1_dec00_n eof_w17517
