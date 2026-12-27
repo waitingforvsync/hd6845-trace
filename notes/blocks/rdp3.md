@@ -688,10 +688,12 @@ a tool in git. Two new tools: `tools/rdp3_r74.py` and `tools/rdp3_ends.py`.
 
 R15 names this file's south-edge table (`hc4` "by scan to y 14032", `hc0`'s contact). Seven of its rows said
 "untraced" or "by scan", and the bundle's and c lines' tables and the text under the Ports said the same. All are
-drawn now: `.venv/bin/python tools/busl_mdrawn.py h 13500 13330 14130` lists 13 metals crossing y 13500 between
-x 13330 and x 14130, none undrawn (`trunks.txt` 318-319: `h_eq_r0`, `h_eq_r1`; `hcj.txt`: `hc0`-`hc5`; `wrj.txt`: the
-four strobes; `eof.txt` 69: `rc_eq_r4`; `mrach.txt` 40: `rst_rc`), and `tools/openports.py --prefix rdp3` lists no
-open end. The south-edge table is rewritten ("Ports"), and each stale sentence is corrected where it stood, with
+drawn now, in `trunks.txt` 318-319 (`h_eq_r0`, `h_eq_r1`), `hcj.txt` (`hc0`-`hc5`), `wrj.txt` (the four strobes),
+`eof.txt` 69 (`rc_eq_r4`) and `mrach.txt` 40 (`rst_rc`), and `tools/openports.py --prefix rdp3` lists no open end.
+`.venv/bin/python tools/busl_mdrawn.py h 13500 13330 14130` lists 13 metals crossing y 13500 between x 13330 and
+x 14130, none undrawn: ten of the fourteen lines and three rail pieces (corrected after review round 3: this said
+the 13 were the lines; the tool's metal test misses L0, L4 and L10, which are drawn in `mrach.txt` 40, `wrj.txt` 34
+and `hcj.txt` 98, and `hc0` is poly there). The south-edge table is rewritten ("Ports"), and each stale sentence is corrected where it stood, with
 the date. Nothing was read in the photos for this piece: the other files' geometry is their reviews'.
 
 ### Piece `rows`: the long rows drawn as poly are poly (R78)
@@ -872,8 +874,10 @@ West edge, x 13330 (all poly, going west):
 | `hc6` | 13418 | c line of slice s7 |
 
 South edge, y 13480 (metal unless noted). The third column was "bd1's track at y 14700", with seven tracks "untraced"
-or "by scan"; rewritten 2026-12-27 (run 6, R15) from what is drawn now: `.venv/bin/python tools/busl_mdrawn.py h 13500
-13330 14130` lists 13 metals at y 13500, none undrawn, with the file and line of each.
+or "by scan"; rewritten 2026-12-27 (run 6, R15) from what is drawn now, each row from the file's own lines
+(`mrach.txt` 40, `trunks.txt` 318-319, `hcj.txt`, `wrj.txt`, `eof.txt` 69). `.venv/bin/python tools/busl_mdrawn.py h
+13500 13330 14130` lists ten of the lines and three rail pieces at y 13500, none undrawn; its metal test does not
+see L0, L4 and L10 there (trap 19), which `mrach`, `wrj` and `hcj` draw (review round 3).
 
 | Name | x | South of y 13480 (file that draws it) | What |
 |---|---|---|---|
@@ -1046,6 +1050,50 @@ Not checked, by its own account: a break inside one 5-8 row edge bar; the piece 
 three copies; 40 of the 43 pad sides by eye (measured only); the x 16838 line beyond its bars.
 
 Round 2 (at b365f848): no findings that change a connection.
+
+### Round 3 (full review), 2026-12-27: run 6's batch (pieces `r15`, `rows`, `rz`, `ends`, `strap`)
+
+One fresh reviewer (Fable 5.2) on the branch at 935d5d1d, told that the run changed nothing in the trace and that
+each piece claims the trace is right as drawn. Told to suspect: a row stepping exactly one track under a rail, or in
+the gap just outside one, where the tool's seven columns do not look, and the flags explained from one view each
+(the diagonal rails, the supply rail x 14364-14418); the dark, blotchy rows under that rail (a contact, a
+diffusion?); T5's bar, whose band to the strip shows no field, and the dim patch at the master; T6's gate end, read
+from one profile under a metal; the match pull-down's top arm at the diffusion's edge; the strap, read from chip 2's
+metal shot only at 1.9-2.4x. It used 27 images (`cache/scratch/rdp3/review-3/`).
+
+What it checked, by its own means:
+- `rz`: a continuous scan of its own (the pair of edge lines within 5 px of the drawn centre, every 2 px, in four
+  shots): all 17 rows have the pair in two or more shots along their whole length except at end contacts; an empty
+  track fails on about 85% of samples and `mra`'s steps show breaks; the tool's controls behave (`--row 9319` clean,
+  an empty track `STEP`). The rows under the diagonal rails in chip 2's metal and stripped shots, the two corners,
+  the field in the gaps between the separate rows on y 12744 and y 12831, the strobe at (16340,12417) in three
+  shots; a scan of all tracks for an undrawn row: none.
+- `rows`: every one of the 20 rows in its open stretches (chip 2's metal shot blue 54-58, chip 1's green 76-82:
+  poly; the match strips 85 and 111-113: diffusion); the four rows under the rail x 14364-14418 straight and orange
+  in chip 2's stripped shot with no ring: residue on chip 1; the cross-unders contact to contact.
+- `ends`: T5's strip unbroken at all copies (views of both bands, the tool run again), the bar's end the same at the
+  two copies with no strip; T6, G1, G2 and T_a's gate free with ground beyond; the pull-down's arm ending at about
+  x 14580 with field west; the strip and strobe ends dead with field beyond in chip 2.
+- `strap`: no arm, pad or bridge at any of the 21 copies in chip 1's metal shot and the clean shot, nor in a flank
+  scan chip by chip; a speck in the clean shot at (14893,13193) has no ring in either metal shot.
+- every signal contact of the cell copies on its ring (`tools/rdp1_rings.py`).
+
+One finding, **notes only** (no shape, no connection): piece `r15` cited `tools/busl_mdrawn.py h 13500 13330 14130`
+("13 metals, 0 undrawn") as listing the lines south of y 13480; the 13 are ten of the lines and three rail pieces,
+and the tool misses L0, L4 and L10, which are there in both metal shots and drawn. **Confirmed** (the tool's output
+of this run: centres 13391, 13435, 13477, 13565, 13608, 13651, 13696, 13738, 13824, 14107 and the rails 13917,
+13990, 14027); the two sentences are corrected. All fourteen table rows matched the files by the reviewer's own
+query. `trace/rdp3.txt` is unchanged since 435bf88b (`git diff 435bf88b -- trace/rdp3.txt` is empty), so
+`tools/t.sh rdp3 sameconn.py 935d5d1d`: `connections identical`; `.venv/bin/python tools/sameconn.py 935d5d1d`:
+`connections identical`.
+
+What it could not check: field in the 9-12 px band at T5's bar (not seen at 1 px in any stripped shot: the free
+end rests on the plain strip and on the copies without one); how far the pull-down's top arm overhangs the
+diffusion's edge (the clean shot's line at x 14592-14596 is the boundary of the rail's protected margin, not the
+edge); `tools/rdp3_ends.py strap` finds only fragments on known metal, so the views carry that reading; the cells'
+interiors beyond the named ends were not reviewed again.
+
+Round 3 (at 935d5d1d): no findings that change a connection.
 
 ## Not done
 
