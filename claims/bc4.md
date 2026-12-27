@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-26 16:37 +0000 |
-| Updated | 2026-12-27 01:31 +0000 |
+| Updated | 2026-12-27 02:36 +0000 |
 | Region | 9000-11000 x 16300-18550 |
-| What | R53: the metals of bc4's region drawn through a pad or past another line's end, the two-chip test along each across the pad (run 13; trap 33) |
+| What | R102: the strong flags of tools/bc1_r16.py in eof's rectangles 10460-10760 x 16600-18540 and 9290-9990 x 16300-17545, and the outlines of the rails wider than 40 px there (run 14) |
 | Branch | bc4 |
 | Status | tracing (part merged 04e7a11 at 2026-12-27 02:35 +0000) |
