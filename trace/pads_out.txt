@@ -17,8 +17,10 @@ N M 1740,3000 vcc
 
 # --- pad metal: neck down from the pad, finger bus, fingers
 M 848,3465:940,3602
-M 770,3600:941,3667                 # spreads left to the finger bus
-M 751,3620:803,4040                 # finger bus
+M 845,3600:941,3667                 # the neck on down over R1's west part (no contact there) and G1 to R2
+M 751,3629:848,3667                 # ... and west to the finger bus (north edge line y 3627; drawn from y 3600 until 2026-12-27:
+                                    # the box x 772-842, y 3598-3625 has no metal in either metal shot, it is R1's bare corner)
+M 751,3629:803,4040                 # finger bus
 M 751,3680:1570,3717                # R2
 M 751,3834:1570,3872                # R4
 M 751,3992:1455,4034                # R6
@@ -41,20 +43,26 @@ C 790,3492:815,3552                 # two contacts
 C 968,3492:995,3552                 # two contacts
 
 # --- output transistors: diffusion rows
-D 962,3600:1885,3656                # R1  supply
+# R1, R3 and R5 run west under the pad's metal to the same edge line (x 765-770) as R2, R4 and R6 (pads run 3, 2026-12-27,
+# R21): the clean shot is diffusion tan under the finger bus at every row's level at all 23 copies, and gates G1-G6 cross
+# it channel-bright. Drawn from x 962 (R1) and x 832 (R3, R5) until then, with G2-G3 and G4-G5 joined by a poly round the
+# ends of R3 and R5 at x 808-828: that strip, in the 25 px gap between the finger bus and the row's metal, is bare
+# diffusion in both metal shots (no poly), the row itself going on. The pad's metal lies over R1, R3 and R5 there
+# without a contact.
+D 775,3600:1885,3656                # R1  supply
 # R2 and R4-R7 run on east under the supply band like R1 and R3 (clean shot: tan to an outline at x 1872-1876 on
 # R5-R7, to x ~1890 on R2 and R4, pink field beyond; drawn to x 1465-1575 until 2026-12-24, pads run 2).
 D 775,3676:1885,3723                # R2  pad
-D 832,3741:1885,3806                # R3  supply
+D 775,3741:1885,3806                # R3  supply
 D 775,3826:1885,3884                # R4  pad
-D 832,3901:1872,3958                # R5  ground
+D 775,3901:1872,3958                # R5  ground
 D 775,3978:1872,4035                # R6  pad
 D 775,4053:1872,4117                # R7  ground
-D 962,3655:1885,3677                # under G1
-D 832,3722:1885,3742                # under G2
-D 832,3805:1885,3827                # under G3
-D 832,3883:1872,3902                # under G4
-D 832,3957:1872,3979                # under G5
+D 775,3655:1885,3677                # under G1
+D 775,3722:1885,3742                # under G2
+D 775,3805:1885,3827                # under G3
+D 775,3883:1872,3902                # under G4
+D 775,3957:1872,3979                # under G5
 D 775,4034:1872,4054                # under G6
 C 976,3611:1871,3635                # R1
 C 800,3686:1557,3709                # R2
@@ -65,15 +73,14 @@ C 800,3999:1443,4023                # R6
 C 800,4078:1529,4102                # R7
 
 # --- output transistor gates
-P 938,3657:1990,3675                # G1  pull-up
-P 808,3724:1990,3740                # G2
-P 808,3807:1990,3825                # G3
-P 808,3732:828,3816                 # G2-G3 joined round the end of R3
+# Each gate runs west across the rows' west edge and ends over field under the finger bus's west margin (x about 745).
+P 745,3657:1990,3675                # G1  pull-up
+P 745,3724:1990,3740                # G2
+P 745,3807:1990,3825                # G3 (G2 and G3 are joined by the bar under the strap only)
 P 1955,3651:1989,3830               # poly bar under the pull-up gate strap
-P 808,3885:1950,3900                # G4  pull-down
-P 808,3959:1950,3977                # G5
-P 765,4036:1950,4052                # G6
-P 808,3892:828,3968                 # G4-G5 joined round the end of R5
+P 745,3885:1950,3900                # G4  pull-down
+P 745,3959:1950,3977                # G5
+P 745,4036:1950,4052                # G6
 P 1914,3878:1949,4063               # poly bar under the pull-down gate strap
 C 1960,3668:1984,3804               # four contacts
 C 1920,3893:1944,4054               # five contacts
@@ -91,7 +98,7 @@ C 1650,3489:1750,3513               # supply, three contacts
 C 1521,3290:1547,3349               # ground, two contacts
 P 1491,3263.5 x2085 w=25            # input from the core
 P 1487,3375.5 x1947 w=25            # second inverter's gate
-P 1618,3165:1893,3220               # load U gate
+P 1618,3165:1893,3206               # load U gate (south edge line y 3205-3208 at all copies read; drawn to y 3220 until 2026-12-27)
 P 1618,3434:1893,3476               # load L gate
 P 1890,3170:1950,3202               # load U gate out to its contact
 P 1890,3440:1950,3472               # load L gate out to its contact
