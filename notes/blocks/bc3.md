@@ -4,7 +4,7 @@ Trace: `trace/bc3.txt`. Scratch: `cache/scratch/bc3/`. Coordinates are metal-sho
 
 ## Status
 
-2026-12-27 16:58 +0000 (Tom Seddon, run 4, on Claude Fable 5.2). **The region x 7000-9000, y 16300-18550 has nothing undrawn that
+2026-12-27 16:54 +0000 (Tom Seddon, run 4, on Claude Fable 5.2). **The region x 7000-9000, y 16300-18550 has nothing undrawn that
 can be seen** (run 2, 2026-12-17, Matt Godbolt: views at 0.65x of the whole region with every package's trace outlined, and
 `tools/undrawn.py` on x 7440-7960). This file holds the gate column between the rails RL2 (VCC, x 7470-7520) and RL3 (VSS,
 x 7641-7691) with its continuation north into `bc1`'s region: the **light pen synchroniser**, three D latches and two pairs of
@@ -190,7 +190,7 @@ shots.
 
 ## Run 4 (2026-12-27): R12 for the load ties of `inv16`, `inv17` and `u6` (column B, under the thin metal x 8643; drawn firm)
 
-Tom Seddon's loop, Claude Fable 5.2, 2026-12-27 16:58 +0000. Re-read item R12 for `trace/eof.txt` in this region: 9 of its 27 `?`
+Tom Seddon's loop, Claude Fable 5.2, 2026-12-27 16:54 +0000. Re-read item R12 for `trace/eof.txt` in this region: 9 of its 27 `?`
 items here. As in `bc4` and `bc1`, the region's prefix was claimed and `trace/eof.txt` corrected as a named fix (commit 6657bd64).
 No transistor and no net changed: `tools/t.sh bc3 sameconn.py 5afa7e52` and `.venv/bin/python tools/sameconn.py 5afa7e52` both end
 `connections identical` (2580 nets, 5421 transistors, 0 errors, 0 warnings). `tools/unsure.py --equations`, main against the
@@ -293,6 +293,22 @@ Numbers are red, 3x3 means, unless three are given.
    told apart; one net (as at T7).
 5. The feet are drawn between their edge lines (18 px; `eof` had 15), the lobe's head 22 px; no transistor's size depends on
    them.
+6. **From review round 5, on the foot's join to the gap column.** East of where the flank test's numbers above stop, the
+   clean shot has a dip at x 8660-8664 on the box's rows at all three (92, 81, 93 in red at x 8662: `tools/px.py row 16448 8626 8670
+   2 metal,metal1,acid1b`, `row 17055 ...`, `row 17418 ...`). It is the bar at the end of the metal's protected margin (trap 2), not
+   an edge: both metal shots are plain there at P1 (chip 2 150-168, chip 1 154-164 at x 8660-8664) and P3 (153-177; 125-149). **At
+   P2 chip 1's metal shot is dark over x 8651-8664 on the foot's rows** (47-66) and gives no second look; there the join rests on
+   the clean shot and on chip 2's two shots, which rise from the metal's edge without a line (metal 57, 93, 132, 157, 168 and
+   stripped 77, 99, 122, 141, 152 at x 8656-8664).
+7. **P3 in chip 2's stripped shot is green over the whole box under the metal** (x 8637-8654, y 17405-17432: 61/110/93 at
+   (8643,17418); P1 has 97/67/57 at (8643,16448)), unlike P1, P2 and `bc4`'s T7 (review round 5). Not a contact: both chip-1
+   stripped shots are solid there (189/159/94 fringed, 198/166/106 clean), the metal keeps its width and neither metal shot has a
+   ringed bright centre.
+8. **Where the poly ends inside each box is not seen.** In the clean shot the centre's east line stands at x 8636-8638 at all
+   three (139/135/112, 139/108/85 at P1), and the tab and the head are drawn to x 8632, where red over green falls from 40 (x
+   8630) to 17 (x 8632) and 2 (x 8634) and the thin metal's west edge line lies in both metal shots; `bc4` draws `u1`'s tab the
+   same 6 px short of that line. One net either way; the reviewer could not tell whether the tab is wider than 16 px either. At
+   P3 the south band is as dark over the centre as where it faces field (the reviewer): the poly probably comes in from the arm.
 
 ## Ports
 
@@ -412,6 +428,36 @@ identical`; `tools/t.sh bc3 sameconn.py 1789eae5`: `connections identical` (and 
 the run's fixes).
 
 Round 4 (at 1789eae5): no findings that change a connection.
+
+**Round 5** (full review of run 4's batch, 2026-12-27, reported 17:17 +0000; one fresh agent on Claude Fable 5.2, at commit
+`76504667`). Three re-read pieces: the load ties of `inv16` (P1), `inv17` (P2) and `u6` (P3) in `trace/eof.txt`. Told to suspect:
+whether the poly and the diffusion really enter each box (the diffusion's entry read in the clean shot only), the dim centres,
+the 7 px spacing and the bump of 78-85 at P1/P2's tab in chip 1's metal shot, the foot's join to the gap column at x 8655-8662,
+where each ring is (boxes moved 5-9 px and 20 px west), the tab's width, P3's centre and lobe head, the ground at (8642-8650,
+17442-17448), anything else touching P3's box, outlines on a metal's line instead of their own, and whether `bc4`'s copies are
+the same build. Checked with 10 images at 6-8x in four shots (overlays of the three, mosaics with `u1`, `u4`, T7 and `bl0`'s
+copy, the two units whole) and by profiles and text maps: each box on its ring; the same build as the copies (the west band 11
+px in chip 2 at P3, T7 and `bl0`'s); the column's west edge line north of the feet and south of P3's box and absent on the
+box's rows, in both metal shots at P1 and P3 and in chip 2's two at P2; strip and foot tan; field at (8642-8650, 17442-17448)
+and north of the lobe; nothing else touching P3's box; no other tie candidate round either plate; no contact at any box; both
+`sameconn.py` runs and the three equations. Not checkable: poly through a box's band (at P1/P2 the clean shot's north band is
+lighter over the centre, 87-142, than over the strip, 58-108; at P3 nothing), `bc4`'s own readings of the copies (taken as
+given), whether the tab is wider than 16 px. Four findings, none a connection:
+
+1. The clean shot's dip at x 8660-8664 on the box's rows, east of the notes' flank numbers, is the margin's bar and the notes
+   did not say so. Confirmed (`tools/px.py row` on the three centre rows): written into "Run 4", Ambiguity 6.
+2. At P2 chip 1's metal shot is dark over the foot's east end and gives no second look. Confirmed (47-66 at x 8651-8664):
+   Ambiguity 6.
+3. P3 is green over the whole box in chip 2's stripped shot, which the notes did not mention; not a contact. Confirmed
+   (`tools/px.py pt 8643,17418 acid,acid1,acid1b`): Ambiguity 7.
+4. Geometry: the centre's east line is at x 8636-8638 at all three and the tab and head are drawn to x 8632, inside the box.
+   Confirmed as a reading, and left as drawn: where the poly ends inside the box is not seen, and x 8632 is where the clean
+   shot's colour turns and the metal's edge line lies (Ambiguity 8).
+
+No geometry changed after the round (the three were evidence and wording, the fourth is recorded). `tools/t.sh bc3 sameconn.py
+76504667`: `connections identical`; `.venv/bin/python tools/sameconn.py 76504667`: `connections identical`.
+
+Round 5 (at 76504667): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
