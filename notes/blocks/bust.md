@@ -1,17 +1,21 @@
 # bust: the bus between the central datapath and the right datapath (queue: bustop)
 
-## Status (2026-11-17 08:31, contributor session; corrected after independent review; bit 0 joined)
+## Status
 
-Wiring drawn (`trace/bust.txt`): twelve of the fourteen lines of `cdp1`'s big channel
-from its east edge (x 10845) through the cross-under at x 11230-11700 and east as metal
-to their ends at x 12000-16926, and five of the east ends joined to what they feed. No
-transistors. (The thirteenth, `c4l3`, is drawn by `r9m` the same way; the
-fourteenth, `c4l0`, does not drop: it is `amr` c0's outer line, below: an input, the counter bit `c4l0`.)
+Wiring only, no transistors (`trace/bust.txt`). Drawn: twelve of the fourteen lines of `cdp1`'s big channel from its east
+edge (x 10845) through the cross-under x 11230-11700 and east as metal to their ends at x 12000-16926, with the east ends
+joined to what they feed (`sl_eq_r5`, `db_b0`-`db_b7`; the thirteenth line, `c4l3`, is `r9m`'s, and `hsw_eq_r3`'s poly
+south of its end is `eof`'s); `amr` c0's two lines (`db_b4`, `c4l0`); west of `cdp1` the fan of four rows x 7800-8345
+(`c4l0`-`c4l3`), `db_b6`'s row y 5024 and the two rows across the crossing field x 6447-6970; the right datapath's routing
+zone y 9080-9600 (data bits 0-6). No `?` item.
 
-
-**Names (refresh 2026-11-17).** The data bus lines are now one name per bit, `db_b0`..`db_b7`. The tables below were written when the central datapath's slice lines and the right datapath's `ubus`/`rbus` lines had names of their own; where a row now shows the same name on both sides, read the left as the line of the slice it names and the right as its continuation in the right datapath.
+Run 2 (2026-12-27): Re-read item R13 over the west fan, the crossing-field rows, the cross-under and `amr` c0's two polys
+("Run 2" below): every row is on the net it is drawn on, and no row steps a track but in the fan, where each of the four
+steps one as drawn since 2026-11-17. Six stretches were redrawn onto their poly (10-25 px; geometry only).
 
 ## Route and order
+
+**Names (refresh 2026-11-17).** The data bus lines are now one name per bit, `db_b0`..`db_b7`. The tables below were written when the central datapath's slice lines and the right datapath's `ubus`/`rbus` lines had names of their own; where a row now shows the same name on both sides, read the left as the line of the slice it names and the right as its continuation in the right datapath.
 
 West of the staircase each line is poly; it drops about 65 px by a 45-degree diagonal
 under the wide supply metal (lower lines further west, so no two cross) and comes up on a
@@ -58,11 +62,19 @@ default gap bridges). East of the staircase: metal, `tools/follow.py` from each 
 
 ## Not done
 
-1. The east ends left as ports (table).
-2. `hsw_eq_r3` (east end 15584, a poly south at x 15580): not followed.
-   Bit 7 of the upper array not identified. (R3's low-nibble data lines: drawn by `r3d`, data bits 0-3.)
-3. Renaming the bus as data bus bits once the coordinator agrees on names (aliases are
-   used for now).
+1. **R13, the rest of this file's poly stretches** (not yet re-read at 4x in both stripped shots):
+   - the nine poly columns south from the east-end pads, under the bus metals y 4787-5196 and the supply metal: x 13544
+     (y 4787-5455, `sl_eq_r5`), x 13706 (y 4850-5628, `db_b0`), x 13845, 14236, 14626 (y 4895, 4938, 4981 to 5635), x 15016
+     (y 5024-5630), x 15277 (y 5068-5628), x 16146 (y 5153-5625), x 16924 (y 5196-5625);
+   - the two hops under the VCC rails: y 6826, x 15277-15405 (`db_b5`), and y 6825, x 15870-16005 (`db_b6`);
+   - the routing zone y 9080-9600: the rows y 9101 (x 15795-16577), y 9232 and 9266 with the step at x 15838 (x 15407-16187),
+     y 9100 (x 14240-14862), y 9355 (x 14862-15018), y 9400 (x 13842-14625), y 9578 and y 9445 with the L at x 13866
+     (x 13455-14238), y 9312 (x 14625-15402), y 9271 (x 15018-15790), and the columns x 13842 (y 9102-9222) and x 13455
+     (y 9163-9313, under the wide band y 9225-9275).
+   The method is in "Run 2": `tools/rab_cuts.py` across and along, then views at 4x; a lone column as a mosaic.
+2. `ports.d/bust.txt` does not exist yet (the file was traced before ports files): about 45 wire ends, most of them joined to
+   `cdp1`, `rdp1`, `amr`, `amrw`, `rdp2`, `rdp3`, `tc1` and `eof`.
+3. Geometry left as it is: nine diagonals of the cross-under are drawn 0-8 px west of their bands' centre lines ("Run 2", piece C).
 
 ## A problem found in `rdp1`'s trace (fix proposed as its own commit)
 
@@ -96,7 +108,9 @@ skew bit). The eight data lines now joined across the chip:
 
 The through-lines leave `cdp1`'s west edge (x 8340) as poly. **Between x 8215 and 8345
 every row steps down one track** by nested L's (vertical legs at x 8337, 8297, 8262,
-8230; 3x in both stripped shots, `stair2.png`, and `stair.png` at 2.1x). The first
+8230; 3x in both stripped shots, `stair2.png`, and `stair.png` at 2.1x). (Corrected 2026-12-27, run 2: the legs are at
+x 8362, 8319, 8275 and 8233, east of the metal x 8195-8220, and the step ends at x 8375; the drawing had three of them 13-25 px
+west of the poly. The same four rows in the same order.) The first
 drawing ran them straight, which put every west pad on the line one track too high; an
 independent review of `r9m-route` found the step, and this was redrawn and checked by
 overlay (`rv_bust/fixstair.png` in the reviewer worktree). The rows west of the step end
@@ -258,3 +272,89 @@ photographed pads (real: x ~6490 and ~6447); connectivity unaffected
 - The end of `db_b7`'s metal x 16839, "near y 12663, not looked at" (the comment in `trace/bust.txt`, now corrected): `rdp3` draws the same metal to y 12530, then a thin diagonal
   to (16603,12757) and south to the contact (16601,12830) on `db_b7`'s poly row; one metal. This file draws it 12 px wide; its edge lines are at x 16829 and x 16852
   (geometry, not changed).
+
+## Run 2 (2026-12-27 08:03 +0000): Re-read item R13, the west fan, the crossing field, the cross-under, `amr` c0's polys
+
+The item: a poly hop or cross-under under wide metal that looks straight at 2x may step one track (tracing guide, trap 10).
+Each stretch was read by cuts (`tools/rab_cuts.py`, the clean shot unless a layer is named: the rows of its bundle across,
+then each row or the gap centres between the rows lengthwise) and on views at 4x or more in both stripped shots. **Result:
+every row is on the net it is drawn on; fourteen rows enter the cross-under and fourteen leave it in the same order; the
+only rows that step a track are the four of the fan, as drawn. Six stretches lay 10-25 px off their poly and were redrawn
+(geometry only).** Images in `cache/scratch/bust/` (`a_*.png` to `d_*.png`).
+
+**Piece A, the fan west of `cdp1`** (x 7800-8375, y 4480-4700; `c4l0`-`c4l3`) **and `db_b6`'s row y 5024** (x 8078-8345).
+- Across: `tools/rab_cuts.py v 4470 4700 3 7800 7830 ... 8400`: five rows at y 4500, 4544, 4588, 4632, 4676 in every cut
+  from x 7880 to x 8180 (the fifth is `r9m`'s `sl_eq_r5_n`).
+- Along: `tools/rab_cuts.py h 7780 8232 4 4480 4501 4522 4545 4566 4589 4610 4633 4654 --half 2`: the four rows read poly at
+  every x from 7888 to 8232; the gap centres are pink under each metal (the clean shot's protected bands: x 7890-7918,
+  7940-7995, 8062-8090, 8112-8170, 8195-8220) and green in the open, grey-khaki down the middle of the rail x 7950-7990
+  (trap 1). `a_rows_w.png`, `a_rows_e.png` (4x, chip 2's stripped shot over the clean shot, x 7858-8226): four straight rows.
+- The pads (7810,4547), (7848,4592), (7830,4635) and the pad of the row y 4500 lie in their outlines (`a_pads.png`, 3.6x,
+  three shots, every trace outlined).
+- **The nested L's lie in the open, east of the metal x 8195-8220** (`a_fan4.png`, 4x, both stripped shots): each row turns
+  south and comes out one track lower, four in and four out, the outer L (row y 4500) furthest east. Edge lines of each leg
+  in chip 2's stripped shot (`tools/px.py row Y X0 X1 2 acid,acid1b` at y 4522, 4566, 4610, 4655): x 8351 and 8374, 8308 and
+  8331, 8264 and 8287, 8222 and 8244; the clean shot's bright body at x 8358-8362, 8314-8320, 8272-8276, 8230-8234. The legs
+  were drawn at x 8337, 8297, 8262 and 8230: three of them 13-25 px west of the poly, on field. Redrawn at x 8362, 8319,
+  8275, 8233 (`a_fan_ov.png` before, `a_fan_ov2.png` after, 3x, every trace outlined). `cdp1` begins its lines at x 8340:
+  the first 10 px of its line y 4544 lie on the field between the second L's corner (x 8331) and the first L's foot (x 8351).
+- `db_b6`'s row: `tools/rab_cuts.py v 4960 5080 3 8060 ... 8370` (one row at y 5020-5029 in every cut; the row y 5068 below
+  it ends on the pad (8290,5068)); `a_b6row.png` (4x, three shots, every trace outlined): one straight poly from the pad
+  (8078,5020) to `cdp1`'s edge, field on both sides.
+
+**Piece B, the two rows across the crossing field** (x 6447-6970; y 4655 `c4l2`, y 4699 `c4l3`).
+`tools/rab_cuts.py v 4600 4760 3 6420 ... 6990`: the rows at y 4609, 4653, 4698, 4741 in every cut from x 6520 to x 6900.
+`tools/rab_cuts.py h 6410 7000 4 4630 4653 4675 4698 4718 --half 2`: both rows read poly under each of the five metals
+(x 6534-6586, 6614-6634, 6686-6734, 6786-6806, 6834-6886) and in the gaps; the gap centres are pink under every metal (2-4,
+grey-khaki, down the middle of the rails x 6686-6734 and x 6834-6886) and green in the open: no leg. `b_w.png`, `b_e.png`
+(4x, both stripped shots and the metal shot): each row straight from its west pad ((6492,4655), (6447,4699)) to its east pad
+((6970,4655), (6928,4698)).
+
+**Piece C, the cross-under east of `cdp1`** (x 10845-11714, y 4530-5200; twelve rows of this file, `c4l0`'s row y 4544 and
+`r9m`'s `c4l3`).
+- Across: `tools/rab_cuts.py v 4526 5200 3 10850 10950 ... 11697`: fourteen rows at y 4544, 4588, 4631, 4674, 4718, 4762,
+  4805, 4849, 4891, 4937, 4980, 5024, 5066, 5110 in every cut from x 10850 to x 11230; fourteen at x 11440 and at x 11560,
+  each lower row already down by its diagonal; at x 11560 they are at y 4544, 4588, 4664 (on its diagonal), 4740, 4785, 4829,
+  4872, 4917, 4960, 5004, 5047, 5089, 5134, 5177.
+- Along, west of the diagonals: `tools/rab_cuts.py h 10840 11240 4 4566 4610 4653 4697 4740 4784 4827 4870 4914 4959 5002
+  5045 5088 5132 --half 2`: all fourteen gap centres are pink under each of the ten bus metals (pitch 44, from x 10844) and
+  green between them: no leg.
+- Along, east of the diagonals: `tools/rab_cuts.py h 11320 11644 4 4718 4762 4807 4850 4894 4938 4982 5025 5068 5111 5155
+  --half 2`: east of each diagonal the gap is field (green under the supply metal) as far as the thin metal x 11588-11608.
+  Three pink patches in it (x 11428-11440 at y 4807, x 11496-11520 at y 5025, x 11400-11408 at y 5111, x 11468-11476 at
+  y 5155) are field too: no outline, and pink is the colour of field under metal elsewhere.
+- Views at 4x in both stripped shots: `c_t1.png` (x 11222-11374, y 5012-5198), `c_t2.png` (x 11312-11472, y 4872-5062),
+  `c_t3.png` (x 11378-11534, y 4700-4886), `c_t4.png` (x 11506-11676, y 4530-4720): a nest of diagonals, each band with its
+  two edge lines unbroken, none touching its neighbour, no pad and no branch on the way. Chip 2's stripped shot has fringes
+  and residue under the supply metal (x 11430-11510, y 4700-4880); the clean shot carries the bands there.
+- **The lowest two rows begin their diagonals in the open gap between the bus metal x 11236-11252 and the supply metal's
+  edge** (x 11283), where the clean shot is a dark tangle. `c_gap.png` (5x, both stripped shots and the metal shot,
+  x 11236-11320, y 5040-5190): in chip 2's two shots the two diagonals are separate orange bands with ground between them.
+- The staircase: `c_pads_n.png`, `c_pads_s.png` (4x, both stripped shots, every trace outlined, x 11594-11724, y 4626-5206):
+  each row ends on its own pad, alternately at x 11655 and x 11697, the rows to x 11697 passing between two pads of the
+  nearer column with field on both sides.
+- **Geometry.** The diagonals' places (`tools/rab_cuts.py h X0 X1 2 Y --half 1` at mid-height of each, and at two more
+  heights for three): nine lie 0-8 px west of their bands' centre lines and are left; those of the rows y 4764, 4806 and
+  5110 lay 11, 12 and 16 px west and are redrawn (knees at x 11421, 11400 and 11246; `c_ov1.png` before, `c_ov2.png` after,
+  2.6x, the clean shot with every trace outlined).
+
+**Piece D, `amr` c0's two polys** (x 11500-11800, y 4530-5600; inner `db_b4`, outer `c4l0`).
+- Only two polys run from c0's top pads to the staircase's east side: `tools/rab_cuts.py h 11704 11824 3 4590 4620 ... 5300
+  --half 2` has the inner column at x 11737-11752 from y 5025 south and the outer at x 11782-11794 in every cut from y 4676
+  south, and nothing else. `tools/rab_cuts.py v 4560 5340 4 11716 11740 11763 11786 11810 --half 2`: the outer column is poly
+  from y 4640 to y 5330; the inner begins at the pad (hole at y 4996-5012) and is field north of it; the gap between them
+  (x 11763) and both flanks are pink under each bus metal and green between.
+- `d_col_clean.png`, `d_col_acid.png` (4x mosaics, x 11712-11816, y 4636-5204 in two segments, once per stripped shot): two
+  straight columns, the inner ending on the pad (11738,5000), whose contact is `db_b4`'s metal y 5002.
+- Under the supply metal: `d_dg_sw.png`, `d_dg_ne.png` (4x, both stripped shots): two parallel diagonals from the columns
+  above the pads (11523,5585) and (11607,5585), no third poly, no pad.
+- The outer's top diagonal: `d_top.png` (4x, both stripped shots, every trace outlined): one band from the column to the
+  row y 4544, passing `rab`'s pad with ground between.
+- **Geometry.** The inner's diagonal lay 20 px east of its band (`tools/rab_cuts.py h` at y 5350, 5400, 5450: band centres
+  x 11676, 11625, 11574, where x 11695, 11645, 11595 was drawn): redrawn with its knees at (11533,5492) and (11740,5285). The
+  outer's top diagonal lay 10 px east (edge lines in chip 2's stripped shot at y 4570, 4600, 4630: x 11667 and 11698, 11697
+  and 11728, 11727 and 11758): knees now at (11786,4674) and (11656,4544). `d_over.png` before, `d_over2.png` after (1.2x).
+
+**Connections before and after the six redrawn stretches** (branch base 092da562, the claim's commit):
+`tools/t.sh bust sameconn.py 092da562`: `connections identical`; `.venv/bin/python tools/sameconn.py 092da562`:
+`connections identical`.
