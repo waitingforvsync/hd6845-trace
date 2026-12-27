@@ -7,16 +7,17 @@ Serial work, 2026-11-16. Trace: `trace/r9c.txt`. Views in `cache/scratch/rax/`:
 
 ## Status
 
-- **Traced and extracted** (run 1, 2026-11-16; run 2, 2026-12-23): the five units' pull-downs (5 transistors; the
-  loads are `dbus`'s cell `dbus_r9l`), each unit's output box, poly and pad, the five compare lines to `cdp1`,
-  the five input lines from pads at x 17095 / 17141, and the RA0 and RA1 pad drivers' input lines. `ra#_cmp` =
-  NOT `ra#_drv_in`, all five firm, and the ten equations of R9's comparator that take them
+- **Traced and extracted** (run 1, 2026-11-16; run 2, 2026-12-23; run 3, 2026-12-27): the five units' pull-downs
+  (5 transistors; the loads are `dbus`'s cell `dbus_r9l`), each unit's output box, poly and pad, the five compare
+  lines to `cdp1`, the five input lines from pads at x 17098 / 17142, and the RA0 and RA1 pad drivers' input
+  lines. `ra#_cmp` = NOT `ra#_drv_in`, all five firm, and the ten equations of R9's comparator that take them
   (`cdp1_b#_n2`, `cdp1_b#_ne`) are firm too (`tools/unsure.py --equations`).
-- **No uncertain item is left in `trace/r9c.txt`** (run 2, for Re-read items R12, R96, R97): the five output
-  boxes are drawn firm to their outlines, and bit 4's input poly is read end to end. What the photos do not
-  show is under Ambiguities.
-- Not re-read in run 2: the routes of run 1 (the compare lines, the input metals, the RA0/RA1 lines), which
-  rest on `tools/follow.py` and views of 1.9-2.6x (Re-read items R11, R13, R20 name them).
+- **No uncertain item is in `trace/r9c.txt`** (run 2, for Re-read items R12, R96, R97).
+- **The routes are re-read at their own places** (run 3, for Re-read items R20, R11 and R13: "Run 3" below): all
+  48 contacts are contacts, no thin metal ends short of its pad or runs on past it, no line that passes a pad
+  touches it, no poly row or column steps a track in any hop. No connection changed; the metals, polys and pads
+  were moved onto their measured bodies (up to 10 px).
+- What the photos do not show is under Ambiguities.
 
 ## Result (from the extraction)
 
@@ -40,6 +41,8 @@ inverters). For RA2, RA3, RA4 the units' input metals are drawn to where they we
 followed and labelled `ra2_drv_in`, `ra3_drv_in`, `ra4_drv_in` (open joins then; all three are joined on firm geometry now): RA2's
 ends on the pad (15210,4805) of the third poly that comes down from the pad drivers'
 lines; RA3's and RA4's metals end at (16290,5109) and (16202,5153), not looked at.
+*Run 3 (2026-12-27): looked at. Both end on `ral`'s pads (16297,5108) and (16205,5153), each an end pad with one
+metal (east) and one poly (north); so do RA1's metal y 4592 (pad (14776,4592)) and RA2's (pad (15209,4806)).*
 
 ## The five units (x 17290-17500, y 5190-5870)
 
@@ -51,24 +54,26 @@ on a poly that goes to a pad with the output's metal.
 
 | Bit | Input poly (gate at y) | Input arrives | Output pad |
 |---|---|---|---|
-| 0 | 5325 | pad (17135,4975), poly east and south along x 17318 | 17380,5195 |
-| 1 | 5410 | pad (17095,5018), along x 17278 | 17335,5455 |
-| 2 | 5540 | pad (17135,5062), along x 17238 | 17335,5585 |
-| 3 | 5670 | pad (17095,5105), along x 17190 | 17330,5712 |
-| 4 | 5805 | pad (17141,5152), south along x 17146, east along y 5805 (read end to end, run 2) | 17290,5845 |
+| 0 | 5325 | pad (17142,4980), poly east and south along x 17318 | 17380,5195 |
+| 1 | 5413 | pad (17098,5023), along x 17277 | 17335,5455 |
+| 2 | 5543 | pad (17142,5067), along x 17235 | 17338,5587 |
+| 3 | 5674 | pad (17099,5110), along x 17188 | 17338,5718 |
+| 4 | 5805 | pad (17141,5152), south along x 17146, east along y 5805 (read end to end, run 2) | 17295,5847 |
 
 The five input polys come down between the five output metals. The input pads are fed
-by five metals from the west along y 4981, 5025, 5068, 5111, 5155.
+by five metals from the west along y 4981, 5025, 5068, 5111, 5155. (Coordinates as measured in run 3; the
+table had the first run's, up to 7 px off.)
 
 ## The compare lines (units to `cdp1`)
 
-Each: metal north from the unit's pad, west along y 4770 ... 4938, north to a pad; poly
-under two rails (five-wide cross-under at x 16382-16550, y 4130-4435); metal west in a
-nest to pads at x 15380-15428, y 3915-4090; poly west under the three metals that come
-down to the RA0-RA2 driver polys (no contact: the rings there are the gaps between
-metals), bits 0 and 1 turning south to their pads; metal west 3,300 px along
-y 4005-4179; poly under the supply metal x 11280-11600 and the four strobe lines into
-`cdp1`'s channel B/C.
+Each: metal north from the unit's pad along x 17383, 17341, 17297, 17255, 17211, west along y 4765, 4808, 4851,
+4895, 4938, north along x 16555, 16512, 16469, 16426, 16383 to a pad (y 4395 / 4439); poly north under two
+rails (five columns x 16384, 16427, 16470, 16514, 16557; pads at y 4178 / 4135); metal west in a nest
+(y 4006, 4050, 4094, 4137, 4180) to pads at x 15382-15428, y 3918-4093; poly west under the three metals that
+come down to the RA0-RA2 driver polys and under `bustop`'s vcc metal (no contact: the rings there are the gaps
+between metals), bits 0 and 1 turning south to their pads; metal west 3,300 px along y 4005-4179; poly under
+the supply metal x 11292-11606 and the four strobe lines (thin metals x 10850, 10894, 11068, 11199) into
+`cdp1`'s channel B/C. (Coordinates as measured in run 3.)
 
 ## Assumptions
 
@@ -83,7 +88,9 @@ y 4005-4179; poly under the supply metal x 11280-11600 and the four strobe lines
    piece OB.*
 4. On bits 0 and 1's poly from the pads (14952,4003) and (14995,4048) north and east, a
    metal lies along the same path (bright in the metal shot); the follower ends at the
-   pads, so the metal is taken as another net lying on the poly (trap 13).
+   pads, so the metal is taken as another net lying on the poly (trap 13). *Read in run 3 (2026-12-27): the
+   metal is `bustop`'s vcc piece (`M 14915,3914:15216,3964` and its feed x 15164-15216), 50 px wide, over both
+   rows; no contact on either row under it ("Run 3", piece H2).*
 
 ## How sure
 
@@ -97,31 +104,29 @@ y 4005-4179; poly under the supply metal x 11280-11600 and the four strobe lines
 
 ## Not done
 
-- Nothing in the region of the five units (x 17100-17550, y 5100-5900) is undrawn or uncertain in this file.
-- The routes of run 1 have not had a re-read at their own places: the five compare lines (x 10840-17400), the
-  five input metals (y 4981-5155; `ra3_drv_in`'s and `ra4_drv_in`'s west ends at (16290,5111) and (16202,5155)
-  "not looked at", both drawn on by other packages: `tools/openports.py --prefix r9c` has no open end), the
-  RA0 and RA1 lines. Re-read items R11, R13 and R20 name them; take them with the pad list of `tools/padjoin.py`.
-- RA4's unit input, an open join under a `_u` label until the refresh of 2026-12-24, is `ra4_drv_in`: joined by `rad`'s
-  contact (17335,5800) on firm geometry since run 2.
-- The first run's other pads (west of x 17100) are drawn to within about 6 px and were not re-measured:
-  geometry only.
+- Nothing in the package's region is undrawn or uncertain in this file, and Re-read items R11, R13 and R20 are
+  done for it (run 3). No open end (`tools/openports.py --prefix r9c`: 17 joined, 0 open).
+- Not this file's, seen in run 3 and passed to the coordinator: `pads_out`'s input poly of the RA0 driver is drawn
+  on south to about y 2157, under RA1's metal, where the photos show it ending at its pad (y about 2113); `ral`'s
+  piece `P 14331,4480:14349,4525` lies 8-10 px west of the poly's body (x 14342-14358). Geometry only, both.
+- Take next: nothing here. The package is finished.
 
 ## Ports (`ports.d/r9c.txt`)
 
 | Name | Layer | Where | Dir | What |
 |---|---|---|---|---|
-| `ra0_cmp` ... `ra4_cmp` | P | x 10840, y 4003, 4046, 4089, 4132, 4176 | out | the compare lines into `cdp1`'s channel B/C (`cdp1_b5_b` ... `cdp1_b1_b`) |
+| `ra0_cmp` ... `ra4_cmp` | P | x 10840, y 4006, 4049, 4092, 4136, 4180 | out | the compare lines into `cdp1`'s channel B/C (`cdp1_b5_b` ... `cdp1_b1_b`) |
 | `ra0_cmp` ... `ra4_cmp` | D | x 17490, y 5290-5325, 5419-5447, 5549-5577, 5679-5707, 5814-5842 | out | each output band under the VSS rail, east to `dbus`'s load |
-| `ra0_drv_in`, `ra1_drv_in` | P | (14935,2092), (16496,2092) | in | contacts on the pad drivers' input polys (`pads_out`) |
-| `ra0_drv_in` | P | (14340,4520) | in | poly north from the pad (14340,4764), drawn to here |
-| `ra1_drv_in` | M | (14774,4592) | in | metal west from the pad (15345,4590) |
+| `ra0_drv_in`, `ra1_drv_in` | P | (14929,2096), (16487,2096) | in | contacts on the pad drivers' input polys (`pads_out`) |
+| `ra0_drv_in` | P | (14348,4520) | in | poly north from the pad (14344,4764), drawn to here (`ral` goes on) |
+| `ra1_drv_in` | M | (14774,4592) | in | metal west from the pad (15340,4590) to `ral`'s pad (14776,4592) |
 | `ra2_drv_in` | M | (15210,4807) | in | the unit's input metal, on the pad (15210,4805) |
-| `ra3_drv_in`, `ra4_drv_in` | M | (16290,5111), (16202,5155) | in | the units' input metals, west ends |
+| `ra3_drv_in`, `ra4_drv_in` | M | (16290,5111), (16202,5155) | in | the units' input metals, west ends, on `ral`'s pads (16297,5108) and (16205,5153) |
 | `vss` | M | x 17441-17495, y 5150 and y 5900 | - | the rail over the units, as drawn (`bustop` goes on) |
 
-`tools/ports.py --prefix r9c`: 7 meetings (`bustop`'s two rail pieces, `dbus`'s five output strips: same names);
-`tools/openports.py --prefix r9c`: 17 joined, 0 open ends.
+`tools/ports.py --prefix r9c` (run 3): 12 meetings (`bustop`'s two rail pieces, `dbus`'s five output strips, `ral`'s
+five lines: same names), 7 ports without a listed partner (`cdp1`'s five comparator inputs and `pads_out`'s two
+driver polys, which have no port files); `tools/openports.py --prefix r9c`: 17 joined, 0 open ends.
 
 ## Run 2 (2026-12-23): the six uncertain items, re-read (R12; R96 and R97 for `r9c`)
 
@@ -247,6 +252,93 @@ poly of bits 1-4 runs to x 17401 on y 5456, 5586, 5716, 5847; each arm is `D 174
 drawn to y 5599 before review round 1). The pads of bits 3 and 4 are on their holes since that round:
 `C 17338,5718` (ring x 17324-17352, y 5700-5736) and `C 17295,5847` (ring x 17282-17310, y 5832-5864).
 
+## Run 3 (2026-12-27): the routes re-read at their own places (R20, R11 and R13 for `r9c`)
+
+Five pieces, one review. No connection changed (`tools/sameconn.py 69f2c27a`, package alone and every file:
+connections identical). Tools written: `tools/r9c_r20.py` (points as tiles in four shots), `tools/r9c_body.py`
+(where each drawn metal or poly path has its body; `--tracks` runs `tools/tl5_tracks.py` along every piece).
+Views in `cache/scratch/r9c/`, named below. The first run's views were 1.9-2.6x and its metals came from
+`tools/follow.py`.
+
+**Piece C, the contacts (R20).** All 48 contacts of the file (44 on the routes and the units' pads, four of the
+rail). `tools/padring_hole.py` and `tools/trunks_holes.py` on all: each has a bright centre inside a ring in
+at least one metal shot and a hole (green or neutral) in at least two of the three stripped shots. Chip 2 shows
+no enclosed centre at (16424,4136), (16380,4178), (16380,4395) and (16487,2096), chip 1 none at (16510,4439):
+on the views each is an ordinary pad whose ring is open towards its line. Every one was then looked at, 4x,
+both metal shots and the clean shot (and chip 2's stripped shot for the RA0/RA1 pads): `a1.png` (x 11655 /
+11698), `b1.png`, `b2.png` (x 14951-15428), `b3.png` (the RA0 and RA1 pads (15297,4135), (15340,4180)),
+`c1.png`, `c2.png` (the ten of the cross-under x 16380-16553), `d1.png` (the five input pads), `e1.png`,
+`e2.png` (the pads on the RA0/RA1 polys and the two driver contacts). Each is a widened pad (a square ring about
+40 px across round one bright centre) with a cream box and a hole or pits in the clean shot. None is a
+pass-over, and none was drawn from a dark stretch.
+
+*The other way round* (a metal ending at a dark stretch, or a contact missed along a run): the two-chip test
+along every thin metal on its measured body (`tools/r9c_body.py --tracks`, 67 pieces). Every stretch of 14 px
+or more without metal in both chips lies at one of the piece's own end pads, but one: x 17297, y 4964-4978, where
+the metal crosses bit 0's input poly (two edge bars; solid cream poly under it in the clean shot, `f2.png`).
+The clean shot's low spots along the runs, each on a tile (`f1.png`, `f2.png`): (15955,4981) a green pit 10 px
+across on chip 1 only; (16837,4981), (16585,4895), (16891,4895), (16383,4900), (16568,4938), (15696,4006)
+residue. At all seven the metal keeps its width in both metal shots, with no ring, and chip 2's stripped shot
+has nothing. The ends the first run left "not looked at" are `ral`'s end pads (`g2.png`): (16297,5108),
+(16205,5153), (15209,4806), (14776,4592), each with one metal leaving east and one poly north.
+
+**Piece J, lines that pass a pad or turn beside one (R11).** `tools/padjoin.py --file r9c` lists nothing (no
+contact is reached by two metal items). The places where a line of this file passes a pad within 30 px, each
+read with `tools/bc2_r11.py X,Y --len 60 --clean` on the arm towards the line, in both metal shots and the clean
+shot: between pad and line there is open ground (green in the clean shot for 7-14 px) or open poly (orange, blue
+39-57, for 7-12 px, where the pad's own poly arrives from under the line), 28-39 px without metal in all, against
+13-20 px for a pad's own line.
+
+| Pad | Line that passes | Between them |
+|---|---|---|
+| RA1's (15340,4180) | bit 4's corner (15385,4180) | ground, clean shot green 8 px |
+| (15384,3918), (15382,4005), (15383,4093) | RA1's metal x 15342 | open poly 7-12 px (the pads' rows) |
+| (15427,4981) | RA1's unit metal x 15385 | open poly 8-11 px |
+| bit 1's (17336,5456) | bit 2's metal x 17297 | ground, green 8 px |
+| `ral`'s (15209,4806), (14863,4635) | the metals y 4764, y 4592 | open poly 6-10 px |
+| RA0's driver contact (14929,2096) | RA1's step x 14974 (`e3.png`) | ground, green 9 px |
+| (15258,3872) (not this file's) | RA0's metal x 15299 | open poly, 7 px dark in the clean shot |
+| (17098,5023), (17099,5110) | the input metals above and below | ground, green 8-14 px |
+| (14993,4050), (15080,4049), (15122,4092) | the legs x 15040, x 15082 | ground, green 7 px |
+
+Each pad's own line shows the ring only (`tools/bc2_r11.py`: 10-23 px), and at the three with a second bar
+((15383,4005), (14343,4764), (15427,4981), and `ral`'s (16205,5153): 21-25 px) the bar is the pad poly's edge
+under the line, with metal's yellow between the two bars and the clean shot protected but for 3-5 px.
+
+**Piece H1, the poly rows under the supply metal (R13).** Five rows from `cdp1`'s edge (x 10840) to the pads
+x 11655 / 11698, under four thin strobe metals (x 10850, 10894, 11068, 11199) and the supply metal x 11292-11606.
+`tools/rab_cuts.py v 3972 4208 3` at nineteen x (10845 to 11640, every 45 px): five rows at y 4003, 4046, 4090,
+4132, 4177 of the clean shot in every column. `tools/bust_runs.py h Y 10840 11640 row` along each: poly
+throughout (dips of 2-3 only at the metals' margins); `... gap` along the six gap centres: nothing but the
+metals' margins. Views at 4x under the supply metal: `h1.png`, `h2.png` (clean shot), `h2.png`, `h3.png` (chip 2's
+stripped shot: fringes and residue, the rows' edge lines straight where they show). Five in, five out, no leg.
+
+**Piece H2, bits 0 and 1 under the vcc metal, and the rows under the RA metals (R13).** `m1.png` (x 14930-15252,
+y 3893-3990, three shots): bit 0's poly goes north from its pad along x 14955 and east along y 3917, bit 1's
+along x 14998 and y 3962, both under `bustop`'s vcc metal y 3914-3964 (50 px), two rows 45 px apart with field
+between, the upper staying the upper. No hole on either under the metal (`tools/tl5_tracks.py h 3917 14968 15370`,
+`h 3962 15010 15412`: none but the open gap at x 15235). This is Assumption 4's "metal lying on the poly".
+`m2.png`: bits 2-4 straight under the vcc feed x 15164-15216. `g1.png` (every trace outlined): six rows under the
+three RA metals x 15255, 15299, 15342 (y 3872, another package's, then 3918, 3961, 4005, 4049, 4092), straight,
+with no pad on a metal (the two-chip test down x 15299 and x 15342 gives only the rows' edge bars).
+
+**Piece H3, the columns under the rails (R13).** The five columns x 16384-16557 between the pads y 4135 / 4178 and
+y 4395 / 4439, under two rails (y 4212-4270, 4300-4360): `tools/rab_cuts.py h 16356 16580 3` at seventeen y: five
+columns in every row; `k1.png` (clean shot) and `k2.png` (chip 2's stripped shot) at 4x, with the trace. A dark
+blot 16 px wide against the second column's east edge, y 4219-4285, is on the clean shot only: chip 1's fringed
+shot and chip 2's stripped shot have field there (`k3.png`, `k4.png`). The RA0 and RA1 columns x 15302 and x 15345
+under the rails y 4224-4266 and y 4397-4439 and five thin metals: `tools/rab_cuts.py h 15270 15380 3` at 24 y, two
+columns throughout; `n1.png` (three stripped shots, 4x). The four input L's between the unit metals: every piece
+found at one x on cuts 15 px apart (`tools/r9c_body.py --poly --all --step 15`); corners on `q1.png`, `q2.png`.
+
+**Geometry moved** (nothing else). `tools/r9c_body.py`: thirteen metal pieces lay 3-6.5 px off their bodies (the
+nest y 4006 / 4050 / 4180, the units' lines y 4765 / 4895 and x 17383 / 17255, RA0's y 2098 and x 14735, RA1's step,
+which is at x 14974, 12 px east of where it was drawn); `--poly`: the five columns of H3 were 2-7 px west of
+theirs, the rows of H1 3-4 px north, the input pads' rows 5-6 px north, the gate rows of bits 1-3 3-4 px north
+(now y 5413, 5543, 5674; W/L unchanged, 50/18). Thirty-three contacts and their pad boxes moved onto the centres
+both metal shots give (3-10 px; RA0's pad (15297,4135) most). `ports.d/r9c.txt` follows. The clean shot lies
+about 5 px north of chip 2's frame along H1 and 2 px east at H3; the trace is in chip 2's frame.
+
 ## Ambiguities
 
 1. **The six items of run 1 that were uncertain are drawn firm** (run 2). Left unshown by the photographs, and
@@ -254,7 +346,8 @@ drawn to y 5599 before review round 1). The pads of bits 3 and 4 are on their ho
    strip between each box's core line and its arm is (taken for the box's uncovered floor). Either would
    change a connection only if a poly end, ground and a box edge, or two diffusions, lay within 13 px and 6 px.
 2. Assumption 4 above (bits 0 and 1: a metal lying on the poly north and east of the pads (14952,4003) and
-   (14995,4048), taken as another net) has not been re-read.
+   (14995,4048), taken as another net) has not been re-read. *Re-read in run 3 (2026-12-27) and settled: `bustop`'s
+   vcc metal, no contact ("Run 3", piece H2).*
 
 ## Review
 

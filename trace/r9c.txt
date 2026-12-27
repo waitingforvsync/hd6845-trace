@@ -4,6 +4,8 @@
 # Bit k: unit k+1 (from the top), compare line of cdp1's slice 5-k.
 # Units: pull-down and the output's exit (box, poly, pad) drawn here; the loads east of the rail are
 # dbus's cell dbus_r9l. Run 2 (2026-12-23): the five output boxes and bit 4's input poly re-read, firm.
+# Run 3 (2026-12-27; R20, R11, R13): every contact and every hop of the routes re-read at its own place;
+# metals, polys and pads moved onto their measured bodies (tools/r9c_body.py), no connection changed.
 @block r9c
 @requires cdp1
 @w M=12 P=18
@@ -16,19 +18,19 @@
 
 # ===== the compare lines, from cdp1's east edge to the units =====
 # --- poly east under the strobe lines and the supply metal to pads (r9cmp2.png)
-P 10840,4003 x11650 w=20
+P 10840,4006 x11655 w=20
 P 11638,3989:11672,4023
 C 11655,4006
-P 10840,4046 x11695 w=20
+P 10840,4049 x11698 w=20
 P 11681,4032:11715,4066
 C 11698,4049
-P 10840,4089 x11650 w=20
+P 10840,4092 x11653 w=20
 P 11636,4075:11670,4109
 C 11653,4092
-P 10840,4132 x11695 w=20
+P 10840,4136 x11698 w=20
 P 11681,4119:11715,4153
 C 11698,4136
-P 10840,4176 x11650 w=20
+P 10840,4180 x11653 w=20
 P 11636,4163:11670,4197
 C 11653,4180
 # --- metal east 3,300 px (follower) to pads in front of the RA pad drivers' input lines
@@ -47,20 +49,21 @@ C 15082,4047
 M 11650,4179 x15124 y4086 w=12
 P 15105,4075:15139,4109
 C 15122,4092
-# --- poly under the three RA metals x 15258 / 15300 / 15342 (no contact: gap45.png, r9src_a.png)
-P 14952,4003 y3915 x15380 w=18        # bit 0: north, then east (a metal lies on this stretch: not joined)
+# --- poly under the vcc metal (x 15164-15216, and its arm y 3914-3964) and the three RA metals
+#     x 15255 / 15299 / 15342 (no contact: gap45.png, r9src_a.png; run 3: m1.png, m2.png, g1.png)
+P 14955,4006 y3917 x15384 w=18        # bit 0: north, then east under the vcc metal y 3914-3964 (no contact on it)
 P 15367,3901:15401,3935
 C 15384,3918
-P 14993,4048 y3962 x15425 w=18        # bit 1
+P 14998,4050 y3962 x15427 w=18        # bit 1
 P 15408,3943:15442,3977
 C 15425,3960
-P 15127,4003 x15385 w=18              # bit 2
+P 15124,4005 x15382 w=18              # bit 2
 P 15365,3988:15399,4022
 C 15382,4005
-P 15082,4047 x15428 w=18              # bit 3
+P 15080,4049 x15428 w=18              # bit 3
 P 15411,4030:15445,4064
 C 15428,4047
-P 15124,4089 x15385 w=18              # bit 4
+P 15122,4092 x15383 w=18              # bit 4
 P 15366,4076:15400,4110
 C 15383,4093
 # --- metal east, nested, to a five-wide cross-under at x 16382-16550 (follower; r9src2.png, r9e.png)
@@ -79,20 +82,20 @@ P 16407,4119:16441,4153
 C 16424,4136
 P 16363,4161:16397,4195
 C 16380,4178
-# --- poly south under two rails to pads at y 4390 / 4435
-P 16550,4175 y4390 w=18
+# --- poly south under two rails (y 4212-4270, 4300-4360) to pads at y 4395 / 4439
+P 16557,4178 y4395 w=18
 P 16536,4378:16570,4412
 C 16553,4395
-P 16507,4130 y4435 w=18
+P 16514,4135 y4439 w=18
 P 16493,4422:16527,4456
 C 16510,4439
-P 16465,4175 y4390 w=18
+P 16470,4180 y4395 w=18
 P 16450,4378:16484,4412
 C 16467,4395
-P 16422,4130 y4435 w=18
+P 16427,4136 y4438 w=18
 P 16407,4421:16441,4455
 C 16424,4438
-P 16382,4175 y4390 w=18
+P 16384,4178 y4395 w=18
 P 16363,4378:16397,4412
 C 16380,4395
 # --- metal south, east, south to each unit's output pad (follower; u9n.png, u9w.png, u9b.png)
@@ -118,7 +121,7 @@ C 17380,5195
 P 17386,5195 y5292 w=16               # x 17378-17394; its tip lies inside the box
 B 17375,5265:17416,5306               # to the box's outline (was ?B 17369,5270:17392,5294)
 N D 17465,5300 ra0_cmp
-# unit of bit 1. Gate poly y 5410.
+# unit of bit 1. Gate poly y 5413.
 D 17440,5360:17490,5447
 D 17410,5437:17450,5460               # the arm from the band under the rail
 D 17380,5434:17416,5474               # the box
@@ -127,7 +130,7 @@ C 17335,5455
 P 17335,5455 x17346 y5456 x17401 w=16
 B 17378,5434:17416,5474               # to the box's outline (was ?B 17383,5443:17400,5467)
 N D 17465,5437 ra1_cmp
-# unit of bit 2. Gate poly y 5540.
+# unit of bit 2. Gate poly y 5543.
 D 17440,5488:17490,5577
 C 17458,5505
 D 17410,5567:17450,5590               # the arm from the band under the rail
@@ -137,7 +140,7 @@ C 17338,5587
 P 17335,5585 x17346 y5586 x17401 w=16
 B 17378,5564:17416,5604               # to the box's outline (was ?B 17383,5573:17400,5597)
 N D 17465,5567 ra2_cmp
-# unit of bit 3. Gate poly y 5670.
+# unit of bit 3. Gate poly y 5674.
 D 17440,5618:17490,5707
 C 17458,5637
 D 17410,5697:17450,5720               # the arm from the band under the rail
@@ -158,28 +161,28 @@ P 17295,5847 x17401 w=16
 B 17378,5825:17416,5865               # to the box's outline (was ?B 17383,5833:17400,5857)
 N D 17465,5832 ra4_cmp
 
-# ===== the units' inputs: five polys from pads at x 17095 / 17135, each fed by a metal from
+# ===== the units' inputs: five polys from pads at x 17098 / 17142, each fed by a metal from
 # the west along y 4981 ... 5155 (u9s.png, u9n.png, u9w.png) =====
 P 17125,4963:17159,4997
 C 17142,4980
-P 17135,4977 x17318 y5325 x17500 w=18
+P 17142,4980 x17318 y5325 x17500 w=18
 M 15430,4981 x17140 w=12
 P 17081,5006:17115,5040
 C 17098,5023
-P 17095,5018 x17278 y5410 x17500 w=18
+P 17098,5023 x17277 y5413 x17500 w=18
 M 15385,4762 y5025 x17100 w=12
 P 17125,5050:17159,5084
 C 17142,5067
-P 17135,5062 x17238 y5540 x17500 w=18
+P 17142,5067 x17235 y5543 x17500 w=18
 M 15210,4807 x15342 y5068 x17140 w=12
 P 17082,5093:17116,5127
 C 17099,5110
-P 17095,5105 x17190 y5670 x17500 w=18
-M 16290,5111 x17100 w=12              # west end (16290,5109) not looked at
+P 17099,5110 x17188 y5674 x17500 w=18
+M 16290,5111 x17100 w=12              # west end on ral's pad (16297,5108): one metal, east; one poly, north (run 3)
 P 17125,5135:17159,5169               # the pad: hole at (17141,5153)
 C 17141,5152
 P 17146,5152 y5805 x17500 w=18        # body x 17138-17154; read end to end (run 2, piece P4); rad's contact (17335,5800) is on it
-M 16202,5155 x17140 w=12              # west end (16202,5153) not looked at
+M 16202,5155 x17140 w=12              # west end on ral's pad (16205,5153): the same (run 3)
 N M 16500,4981 ra0_drv_in
 N M 16500,5025 ra1_drv_in
 N M 16500,5068 ra2_drv_in
@@ -190,30 +193,30 @@ N M 16500,5155 ra4_drv_in
 # (followed 2026-11-16, drawn 2026-11-16; views ra0_m.png, ra_end_m.png, ra_s.png, ra_t_a.png, ra_t_m.png
 # in cache/scratch/rdp1/)
 @requires pads_out
-# RA0: contact on the driver's input poly, metal west and south in three steps to a pad (15300,4125);
-# poly south along x 15303 through a pad (15305,4762) to y 4985, east to a pad (15430,4980).
+# RA0: contact on the driver's input poly, metal west and south in three steps to a pad (15297,4135);
+# poly south along x 15302 through a pad (15297,4764) to y 4982, east to a pad (15427,4981).
 C 14929,2096
 M 14935,2098 x14735 y3376 x14996 y3833 x15299 y4130 w=13
 P 15280,4118:15314,4152
 C 15297,4135
-P 15303,4125 y4985 x15430 w=18
+P 15302,4135 y4982 x15427 w=18
 P 15280,4747:15314,4781
 C 15297,4764
-M 15310,4764 x14335 w=12              # west to a pad (14340,4764); poly north from it into the band of
-P 14327,4747:14361,4781               #   cells in front of the pad drivers (NOT DRAWN further)
+M 15310,4764 x14335 w=12              # west to a pad (14344,4764); poly north from it into the band of
+P 14327,4747:14361,4781               #   cells in front of the pad drivers (ral draws it on from y 4525)
 C 14344,4764
-P 14340,4764 y4520 w=18
+P 14348,4764 y4520 w=18
 P 15410,4964:15444,4998
 C 15427,4981
-# RA1: metal from the driver west along y 2095, a step down at x 14962, west, south in three steps to a
-# pad (15342,4175); poly south along x 15345 through a pad (15345,4590) to y 4762, east to a pad (15385,4762).
+# RA1: metal from the driver west along y 2097, a step down at x 14974, west, south in three steps to a
+# pad (15340,4180); poly south along x 15345 through a pad (15340,4590) to y 4763, east to a pad (15382,4763).
 C 16487,2096
 M 16496,2097 x14974 y2142 x14778 y3333 x15039 y3789 x15342 y4180 w=13
 P 15323,4163:15357,4197
 C 15340,4180
-P 15345,4175 y4762 x15385 w=18
+P 15345,4180 y4763 x15382 w=18
 P 15323,4573:15357,4607
 C 15340,4590
-M 15350,4592 x14774 w=12              # west to x 14774 (end not looked at)
+M 15350,4592 x14774 w=12              # west to ral's pad (14776,4592): one metal, east; one poly, north (run 3)
 P 15365,4746:15399,4780
 C 15382,4763
