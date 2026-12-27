@@ -288,36 +288,141 @@ R25 also names the RES/LPSTB buffers and the CLK and E buffers: not read in this
    box, or a copy of this build under a thin metal (none looked for in this run: `tools/findcell.py` with 13722,18262:13890,18508).
    The R/W, RS and CS inverters' ties (`B 14662,18299:14696,18331` and copies) are of a different shape and were not re-read.
 
+## Run 3 (2026-12-27): re-read item R21 (boxes at a row's end and strips between two metals, in the chip-2 shots)
+
+Tom Seddon's session, Claude Fable 5.2. R21's lesson is `dpad`'s: in the clean shot a bright-green box at a row's end was bare
+diffusion beyond the metal, not a buried contact, and a strip between two metals that looked like poly was diffusion. Re-read
+here in the chip-2 shots (`metal`, `acid`), with chip 1's beside them: every buried-contact box of the four files at every
+copy (15 masters, 81 places), the ends of the output driver's rows, and every poly or diffusion drawn in a gap between two
+metals. Tool: `tools/pads_r21.py` (a cell's rectangle at every copy, brought into the master's orientation: `tiles`, `cut`,
+`pt`; `TRACE=pads_out`, `inrow`, `pads_in_top` or `inprot` names the file with the `@inst` lines). Measures used throughout,
+from the guide: in chip 2's metal shot open poly is orange with blue under about 65, bare ground has blue 75-90; in the clean
+shot under metal diffusion is tan (red minus green 16-24), field pink (33-65), poly over a channel 235-243 in red.
+
+### Piece 1. The output driver's rows: **the two "turn-round" polys do not exist; R1, R3 and R5 run west under the pad's metal.** Geometry only.
+
+What was drawn since 2026-11-14: R1 (supply) from x 962, R3 (supply) and R5 (ground) from x 832, and gates G2-G3 and G4-G5
+joined by a poly strip x 808-828 round the west ends of R3 and R5, in the 25 px gap between the finger bus (pad, to x 803) and
+the row's metal (from x 828). What the photos show, master and copies:
+
+- **The strip is bare ground, not poly, in both metal shots.** (817,3772) and (817,3930), chip 2: 160-178/118-145/75-89 at nine
+  copies (blue 75-89; two samples on dirt aside); poly in the same kind of gap, G2 and G3 at x 900 between two row metals:
+  blue 48-58; bare ground at (1903,3700): blue 79-88. Chip 1 the same (blue 63-79 against 24-47 on poly). `tools/pads_r11.py
+  --cut W3,W5` (run 2's tool, which classes the gap's pixels) prints a run of `g`, bare ground, 10-14 px long (with `p`,
+  open poly, for at most 4 px at one edge) at 21 of 23 copies in each chip at W3 and at 22 and 18 at W5; the other copies are
+  dark there (dirt, or the two edge lines merged), none reads poly. Control that the method sees a poly in such a gap in this cell: the four
+  pre-driver polys where they cross the gap between the supply band and the thin metal (x 1904; y 3186, 3263, 3375, 3456) are
+  orange at all seven copies read (blue 47-64; ground beside them at y 3220 and 3320: 73-89).
+- **It is diffusion.** Red minus green in chip 2's metal shot: the strips 28-42 at nine copies; a gap between two metals over
+  certain diffusion (the pre-driver's box in the gap x 1570-1591, (1581,3320)): 25-40; the same gap over certain field
+  ((1581,3455) and (1581,3200)): 13-29, 16-23 at the first. Chip 2's stripped shot agrees (strip minus field +7 to +35 at each
+  copy, diffusion minus field +5 to +24). The clean shot shows only the gap's dark bar there (trap 2).
+- **Under the finger bus the clean shot is diffusion at every row's level, at all 23 copies**: (790,3772) and (790,3930) tan,
+  red minus green +15 to +24 (red 186-201), as R1 under the neck ((800,3637), (900,3637): +6 to +21) and as R2, R4, R6 under the
+  bus; field under the bus's west margin, (758,3772), is pink at fourteen copies (+33 to +47) and green or grey at the nine
+  others, at none of them the rows' tan (red 108-179). Down the bus (`cut outdrv col 790 3600 4070`): tan alternates with six bands of
+  235-243 in red (G1 3652-3666, G2 3728-3741, G3 3806-3820, G4 3885-3898, G5 3965-3977, G6 4044-4056): every gate crosses the
+  diffusion there as it does at x 900 (234-240), and is 216-230 over the pink field at x 758. The rows' common west edge is
+  one line x 765-770 from y 3620 to 4060 (`cut outdrv row 3772 745 875`).
+- The gates end over field under the bus's west margin: along each (`cut outdrv row Y 715 800`, Y = 3660, 3734, 3814, 3892,
+  3970, 4046) channel-bright from x 774, the edge line at 770, poly over field 742-765, the margin's line 738; in the metal
+  shots bare ground west of x 745.
+- R1's north-west corner is bare: the box x 772-842, y 3598-3625 has no metal in either metal shot ((806,3611): blue 77-88,
+  red minus green +32 to +41 at nine copies: diffusion) and is bright green in the clean shot (open diffusion, trap 21). It was
+  covered by a drawn metal. Under the neck R1's north edge is the line y 3596 and nothing crosses it down to G1 (3649).
+  The gap between the neck (to x 940) and R1's own metal (from x 962) reads as the strips do (+29 to +35 at seven of nine
+  copies, two on dirt); the clean shot is tan on both sides of its bar.
+
+So the output pair is six straight gates across one block of seven rows, each row reaching from x about 772 to the band; the
+pad's metal (neck and finger bus) lies over the west ends of R1, R3 and R5 without a contact (none on the bus between the
+rows' own contact rows; none on the neck: the clean shot has no pits there). Drawn: R1, R3, R5 and the strips under G1-G5
+from x 775; G1-G6 from x 745; the two turn-round polys removed; the pad metal `M 770,3600:941,3667` as the neck's run on
+(`M 845,3600:941,3667`) and the spread west (`M 751,3629:848,3667`), the bus from y 3629. Each pull-up finger is now W 1110
+(1053, 1053 and 923 before), each pull-down 1097 (1040, 1040, 1097). G2-G3 and G4-G5 are joined by the bars under the straps
+at the east end only, as G1 and G6 always were. No net and no transistor changes.
+
+Also read: **the load-tie boxes** (`B 1787,3178:1820,3221`, `B 1787,3426:1820,3465`), under the supply band. In all three
+shots an inverted U (box top y 3185-3189, legs x 1790 and 1815) inside the load gate's rows at all 23 copies (tile sheets of
+chip 2's two shots): the output diffusion's tab under the load's plate. As drawn. Load U's gate ends at the line y 3205-3208
+(five copies), with field between it and the pre-driver's box (north edge 3219) east of the tab; it was drawn to y 3220:
+now 3206 (W/L 133/41, as load L's 133/42). **The rows' east ends**: beyond the band the ground is field. The green box
+x 1940-1955, y 3670-3718 is the 12 px gap between the `_pd` metal and the pull-up strap; an olive patch under the `_pd`
+metal at R3's level, (1927,3772), is the master's alone (174/160/83 there, pink at the other 22 copies as at R2's and R4's
+levels): interference colour. As drawn.
+
+### Piece 2. The RES and LPSTB buffers (`trace/pads_in_top.txt`): boxes as drawn; RES's link and both input stubs moved onto their bodies. Geometry only.
+
+- Both boxes of `topin` lie in the open, so the chip-2 shots show them directly. `B 7325,1777:7358,1813`: the link's poly column
+  (orange, 140/100/50, x 7330-7352) comes down from the north and ends on a box whose lines are heavier than a diffusion's own
+  (22-37 against 50-65 for the field edges beside it: y 1784, x 7328, x 7356, y 1803), plain inside. `B 7346,1934:7399,1964`: at
+  the east end of the load's block (126/99/50), lines x 7373 (32), x 7396 (26), y 1937 (27), y 1961, plain inside. Both copies
+  agree line for line within 1 px (`cut topin ...`). Buried contacts, as drawn.
+- **RES's link lies 22 px south of LPSTB's.** The poly from the first stage's box west to the second stage stood in the cell at
+  LPSTB's height (y 1694-1716, north of the wire y 1731). At RES's copy that is bare field in three shots ((7748,1705):
+  160/136/83 in chip 2's metal shot, red equal to green in its stripped shot), and the poly lies between edge lines y 1716 and
+  1737 (163/107/61), from the box's column to x 7634, where it turns down. Drawn outside the cell, one per copy.
+- **The two-finger inverter's input stub is at a different x in each of its four copies.** `buf2f`'s stub stood in the cell at
+  CLK's place. At the two flipped copies here the poly that comes down to the fingers' bar is the link's west end: edge lines
+  x 7135 and 7158 (LPSTB), x 7634 and 7656 (RES), 18 px west of the cell's stub. Drawn outside the cell.
+
+### Piece 3. The input row (`trace/inrow.txt`): the eleven boxes as drawn; E's stub and contact moved onto their bodies. Geometry only.
+
+- `ingrp`'s eight boxes at its three copies: each a heavy-lined box (lines 14-47 in chip 2's metal shot, a field edge 53-64)
+  at the end of its poly, plain inside, the three copies within 2 px of one another on every line (`cut ingrp row|col`
+  through each box; views of a's, b's and d's at 3.7x in four shots). a's and d's upper boxes are the same box (x 14666-14689
+  and 15120-15143: the west line is double at d). As drawn.
+- Gate 0's box and the boxes of `buf2f` (four copies) and `buf3f` (two) lie under the ground rail: a dark frame with a bright
+  centre on the rail in both metal shots, a heavy-outlined box in the clean shot, the same lines at every copy (`buf2f`:
+  x 14027-14031 and 14048-14051, y 18394-18405 and 18420-18427). Not the picture R21 is about (nothing here lies beyond a
+  metal). As drawn. Gate 0's `?D` (AMB-081) is as run 2 left it.
+- **E's copy of `buf2f`: the input stub and its contact lie 23 px east of where the cell put them** (edge lines x 16961 and
+  16981 at y 18530, the pad's centre x 16973; the cell's stub, x 16938-16964, and `C 16950,18535` were on bare ground). The
+  stubs and the three-finger inverters' output metals, which end on those contacts, are drawn outside the cells; the other
+  contacts of the two pairs sit on their pads (centres within 3 px).
+
+### Piece 4. The protection cells (`trace/inprot.txt`): as drawn.
+
+The gate band in the 76 px gap between the rail and the node's metal is poly in chip 2's metal shot at all five copies
+((14900,19050): blue 61-65); along the old "spine" (y 19134, the gap between the node's metal and the band) the fingers are
+poly (blue 50-66) and the slot mouths bare diffusion (blue 81-89, red minus green +36 to +46), as `padring` run 2 redrew them.
+
+### What the re-read rests on, and what it does not
+
+Chip 2's stripped shot does not show poly under the supply band or the rail (fringes): there the boxes rest on their outline
+in the two metal shots and the clean shot. Whether the diffusion is continuous across the two 21-25 px gaps (bus to R3 and
+R5; neck to R1) rests on colour against two controls, not on an edge line being absent: the metals' own edge lines take up
+all but 12 px of each gap. A field gap there would leave R3 and R5 as drawn before for the nets (the pieces under the bus
+would be loose islands between two gates); it would not change a connection either way.
+
 ## Status
 
-Current to run 2 (2026-12-24). One Status and one Not done: each run rewrites them.
+Current to run 3 (2026-12-27). One Status and one Not done: each run rewrites them.
 
 - **Output driver** (`outdrv`, 23 copies, `trace/pads_out.txt`) and the **RES and LPSTB buffers** (`trace/pads_in_top.txt`): done.
-  Re-read item R11 is done for `pads_out` (run 2, piece 1): each finger and the supply metal beside it at all 23 copies, as drawn.
+  R11 done (run 2). **R21 done (run 3)**: the output pair is six straight gates across seven full-length rows; the two poly
+  "turn-rounds" at the west ends of R3 and R5 were bare diffusion in a gap between two metals and are gone (no net changes);
+  RES's link poly and the second stages' input stubs are on their bodies.
 - **Bottom-right input pads** (`trace/inprot.txt`, `trace/inrow.txt`): the strips, protection cells, node wires and all 40 bond
-  pads are `padring`'s (2026-12-17 to 12-19). Every buffer equation is firm (`clk_n`, `clk_b`, `e_n`, `e_b`, `rw_a`..`rw_d`,
-  `rs_a`..`rs_d`, `cs_a`..`cs_d`, `res_b`, `lpstb_b`). So "Not yet drawn: the strips ..." under Input pads no longer holds.
-- **`inrow`, run 2**: R11 done (the six ground tabs and the rail's east end are one metal with the rail, as drawn). **The L arm
-  of the R/W, RS and CS input gates is a gate** (R25): a second, wider pull-down in each input inverter, three transistors
-  added, no equation changed. **Gate 0** (`rst_ck` = NOT `rst_a_n`; the "further inverter at the left end of the row"): its
-  pull-down's outline is read and drawn firm (R92); the equation is still marked, now by one item, the 10 px band where the
-  drain meets the load's tie box (`?D 13831,18356:13848,18400`; run 2, piece 4 and Ambiguity 1).
+  pads are `padring`'s. Every buffer equation is firm (`clk_n`, `clk_b`, `e_n`, `e_b`, `rw_a`..`rw_d`, `rs_a`..`rs_d`,
+  `cs_a`..`cs_d`, `res_b`, `lpstb_b`) but gate 0's. R11 and R25 (R/W, RS, CS: the L arm is a second pull-down) done in run 2;
+  **R21 done (run 3)**: all fifteen buried-contact boxes of the four files are boxes at a poly's end in the chip-2 shots at
+  every copy (81 places), as drawn.
+- **Gate 0** (`rst_ck` = NOT `rst_a_n`): pull-down firm (R92); the equation is marked by one item, the 10 px band where the
+  drain meets the load's tie box (`?D 13831,18356:13848,18400`; AMB-081; run 2, piece 4).
 - **Data pads**: `notes/blocks/dpad.md` (done); the data pad section above is the first reading, kept as the record.
 
 ## Not done
 
 1. **Gate 0's tie** (13836-13846 x 18352-18396): the one `?` item of `trace/inrow.txt`; not decidable from the views of run 2
    (piece 4). Next: look for a copy of the build (`tools/findcell.py 13722 18262 13890 18508`), or leave it for a sharper shot.
-2. **R25, the rest**: the L arms or free ends of the first gates of the RES/LPSTB buffers (`trace/pads_in_top.txt`) and of the
-   CLK and E buffers (`buf3f`, `buf2f` in `trace/inrow.txt`): what lies either side of each, by run 2's piece 5 method (an
-   edge line crossing the poly, and one edge line on each flank with diffusion beyond).
+2. **R25, the rest**: the L arms or free ends of the first gates of the RES/LPSTB buffers (`trace/pads_in_top.txt`: the L round
+   the pocket at (7398-7458, 1888-1962)) and of the CLK and E buffers (`buf3f`, `buf2f` in `trace/inrow.txt`): what lies either
+   side of each, by run 2's piece 5 method (an edge line crossing the poly, and one edge line on each flank with diffusion beyond).
 3. **The horizontal part of the L in `ingrp`** is drawn as channel from x 14626 to 14662; whether the active area runs on under
-   it to x 14689 is not read (width only, same transistor). Inverters b, c and d of each group have straight gates; their tie
-   boxes were not re-read.
-4. R21 (the data pad section's readings by colour) names this package; that section is superseded by `dpad`.
-5. Geometry, not changed: `outdrv` draws gate G6's poly from x 765 where it begins further west; the rows' east ends under the
-   band (x 1872 and 1885) are read on the master only, in the clean shot. `inrow`'s VCC band is drawn to y 18258 where its
-   metal reaches y about 18275 at the CS group. Nineteen of the driver's copies were read by `tools/pads_r11.py` only.
+   it to x 14689 is not read (width only, same transistor).
+4. Geometry, not changed: the output rows' east ends under the band (x 1872 and 1885; R2's tan runs to the gap's bar at
+   x 1905) are read on the master and four copies. `inrow`'s VCC band is drawn to y 18258 where its metal reaches y about 18275
+   at the CS group. The driver's gates are drawn to x 745 from the master and one copy.
 
 ## Review
 
