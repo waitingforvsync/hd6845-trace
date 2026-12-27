@@ -4,10 +4,10 @@ Trace: `trace/bc1.txt`. Scratch: `cache/scratch/bc1/`. Coordinates are metal-sho
 
 ## Status
 
-As of 2026-12-27 03:50 +0000 (run 4: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
+As of 2026-12-27 04:05 +0000 (run 4: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
 of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests on), **Re-read item R16 is done for
-what `trace/eof.txt` draws in it** ("Run 3"), **and R11 for `trace/eof.txt`'s seven contacts in it** ("Run 4": all as
-drawn; this file has no such contact).
+what `trace/eof.txt` draws in it** ("Run 3"), **and R11 for `trace/eof.txt`'s seven contacts in it** ("Run 4": all
+connected as drawn; this file has no such contact).
 
 - **This file's own part** (`trace/bc1.txt`, drawn 2026-11-15 and 2026-11-27; 22 transistors): the strobe driver of
   `cdp4`'s 6-bit latch row D (`bc1_ld_n` = NAND(`lp_q3_n`, `lp_q2`), `cdp4_ld6` = NOT `bc1_ld_n`, its twin
@@ -26,7 +26,9 @@ drawn; this file has no such contact).
   metal item that only grazes a contact: trap 16): the six pads of the bus lines y 14699 (`rst_c`) and y 14742
   (`lc2_w8907`) at x 7792-8641, and gate X's pad (7742,15605) under RL3's east edge. At each, the pad's own line
   arrives and no other metal does; the neighbouring bus lines pass the pads with 8-11 px of open ground between.
-  **All seven are as drawn; no trace file changed.** `tools/padjoin.py --file bc1`: none.
+  **All seven are connected as drawn.** One shape resized: the metal square of gate X's pad, 9 px wider on the west
+  (`trace/eof.txt`, a named fix, 22d74cc0; review round 5; `tools/sameconn.py`: identical). `tools/padjoin.py --file
+  bc1`: none.
 - **The rest of the region is other files'**: column B, the west gate column under RL1 and the units under RL3
   south of y 15600 (`trace/eof.txt`), the gate column between RL2 and RL3 (`trace/bc3.txt`), the bus lines
   y 14394-14655 (`trace/bc2.txt`), the rows and tracks west of x 7550 (`trace/busl.txt`).
@@ -630,13 +632,13 @@ drawn". No gate, contact or join changed. Sixteen shapes were resized and one ad
 inside a union of shapes is not cut. The west cluster's flags under 8 px in three shots were not read one by one. No
 `?` item was re-read, and nothing was looked for outside the three clusters (run 2's survey stands for the rest).
 
-## Run 4 (2026-12-27): R11 for `trace/eof.txt`'s seven contacts in the region (all as drawn; nothing changed)
+## Run 4 (2026-12-27): R11 for `trace/eof.txt`'s seven contacts in the region (all connected as drawn; one pad's metal widened)
 
 Re-read item R11 (trap 16: a metal that runs up to a pad's ring is not thereby on the pad). `tools/padjoin.py --file
 eof` lists the contacts that one metal item covers and another only grazes; seven lie in x 7000-9000, y 14050-16300.
-`eof` is a closed prefix, so they are read under this one. `tools/padjoin.py --file bc1` lists none. **All seven are as
-drawn; no trace file changed.** Each is a thin metal ending in a pad's metal square: the square and the line are two
-items, which is why the tool lists them.
+`eof` is a closed prefix, so they are read under this one. `tools/padjoin.py --file bc1` lists none. **All seven are
+connected as drawn.** Each is a thin metal ending in a pad's metal square: the square and the line are two items, which
+is why the tool lists them. One square was drawn too narrow (piece C; geometry only, from review round 5).
 
 Method, `bc2` run 17's: `tools/bc2_r11.py X,Y --clean` (four arms of 60 px into the pad's centre in both metal shots
 and the clean shot: test (b)); `tools/t.sh bc1 follow.py X Y DIR` from each line's body toward its pad (test (a));
@@ -688,7 +690,7 @@ poly: the clean shot has it at x 8659-8661 (94-116 / 33-58 / 55-63), cream west 
 
 `follow.py 8050 14700 W` ends at (7832,14697), `E` at (8296,14698), `follow.py 8800 14700 W` at (8638,14697).
 
-### Piece C: gate X's pad (7742,15605) (as drawn)
+### Piece C: gate X's pad (7742,15605) (connected as drawn; the pad's metal 9 px wider on the west)
 
 The thin metal of gate X (`eof_w16009`; `M 7729,15612 y16010 w=16`, edge lines x 7718 and x 7740) covers 4 % of the
 contact: it arrives from the south in the pad's west half, its east edge line in line with the hole's centre (bright
@@ -708,9 +710,21 @@ half on the stack's diffusion (clean shot cream on x 7716-7725, the diffusion's 
   (the metal does not run on north); east, ground for 34 px; west, the pad's own row (gate X) to the rail RL3.
 - `follow.py 7729 15800 N` runs through to the pad and ends at (7739,15578), its north edge.
 
+- **The pad's metal square** (review round 5; geometry only). It was drawn x 7727-7752 (`M 7727,15605 x7752 w=26`), as if
+  the line ended at the pad's south side. The line's west half runs on up the pad's west side to the pad's top:
+  `px.py row 15606 7700 7732 2 metal,metal1,acid1b` has the line's west edge line at x 7716-7718 (chip 2 75-78) and its
+  lobe at x 7720-7722 (113-120), the same pair as on the body (`px.py row 15630 7712 7726 2 metal`: 83 and 119-134), and
+  the clean shot is protected on x 7716-7724 (226-241 / 171-179 / 117-125) where gate X's row is open red-brown on
+  x 7702-7712; `px.py col 7721 15560 15626 3 metal,acid1b` has it protected from y 15587 and green at y 15566-15569. East,
+  the ring is dark on x 7752-7760 and the clean shot protected to x 7760 (`px.py row 15606 7746 7766 2`). Now `M 7718,15605
+  x7754 w=26` (22d74cc0). No contact under the added part (solid salmon, no hole); the nets are the same.
+
 **Limits.** At gate X's pad the line's body is never brighter than red 191 (it lies on an edge line for its whole
 length); the reading rests on the clean shot's protected strip and on there being no other metal at the pad. The
 pads' poly rows were not followed again (R10 and `eof`'s pieces `bus14742`, `clr14699`), and no `?` item was read.
+The metal across the outline bar of each pad's poly (6 px at the bus pads, 8 px at gate X's) is dark in both metal
+shots: each join rests on the bar being a single line, on the clean shot's protected colour and on there being no other
+metal at the pad (review round 5 says the same).
 
 ## Review
 
@@ -877,6 +891,48 @@ that `tools/bc1_r16.py`'s filter (8 px in three shots) had passed over or that t
 Recorded 2026-12-26 09:55 +0000.
 
 Round 4 (at 29f40886): no findings that change a connection.
+
+### Round 5 (full review), 2026-12-27: run 4 (R11 for `eof`'s seven contacts in the region; pieces A, B, C)
+
+One fresh reviewer (Claude Fable 5.2), given the three pieces with their claims (each line's metal ends on its pad;
+no other metal is on any pad; gate X's thin metal ends on its pad from the south and does not run on) and told to
+suspect: gate X's pad (the line drawn 13 px off the contact's centre, dim for its whole length); (7836,14697) east
+(23-24 px without bright metal, and the stretch x 7872-7884 that a class tool calls open poly); (8251,14739) west
+(24 px in chip 2); (8641,14697) east (28 px in chip 1); a neighbouring line touching a pad. It read the pads at 4x to
+6x in up to four shots (`cache/scratch/bc1/review-5/`: `c3.png`-`c5.png`, `b1.png`, `ab_mid.png`, `ab_east.png`,
+`a_west.png`, `hop.png`, `strip_w.png`), took 1 px profiles on every arm, ran `tools/tl5_tracks.py h` between the rings
+and `tools/follow.py`.
+
+**One finding, geometry only, confirmed and fixed**: the metal square of gate X's pad is wider on the west than drawn:
+the thin metal's west half runs on up the pad's west side to about y 15594 (chip 2's edge line x 7716-7718 and lobe
+x 7720-7722 on every row y 15600-15612; clean shot protected on x 7714-7726, from y 15586 on x 7721; open green north
+of it at y 15566-15572). Checked here (piece C's last item: the same rows and column, and the east side). `M 7727,15605
+x7752 w=26` is now `M 7718,15605 x7754 w=26` (`trace/eof.txt`, 22d74cc0). No label added.
+
+    tools/t.sh bc1 sameconn.py d9a4e869            ->  connections identical
+    .venv/bin/python tools/sameconn.py d9a4e869    ->  connections identical
+
+Full extraction after the fix: 2,580 nets, 5,421 transistors, 0 errors, 0 warnings.
+
+**Checked and found as drawn**: gate X's thin metal is one metal between its two pads (bright over field at
+y 15705-15795 in both chips, an unbroken pink strip beside it in the clean shot); one bar of 6-8 px between its last
+bright row and the ring (the pad poly's south edge, which shows outside the metal too); no other metal at the pad
+(ground north and east, open poly west to RL3; the S-shaped dark line north of the pad is also in chip 2's stripped
+shot: an outline); `follow.py`'s two contact candidates on the wire are pass-overs. All six bus pads: ring, the pad
+poly's outline as one 6 px line, the body; a sliver of pad metal between ring and outline at (7792), (8597), (8641) and,
+off the centre row, at (7836); (8251) west has a ring of 10-12 px; the stretch x 7872-7884 is a dim notch in the line's
+north edge in both chips with bright metal on its south half (chip 1 212-230 / 179-207) and uniform pink in the clean
+shot; no stretch without metal between the rings; 5 px or more of ground north and south of every pad across its whole
+width, green in the clean shot. The two hops under the three rails are straight and continuous. Nothing undrawn on
+x 7760-8240 or x 8566-8696 of the two lines.
+
+**Not checked**: the metal across each outline bar (dark in both metal shots: the joins rest on the single line's
+width, the protected colour and there being no other metal); the eastern metals beyond x 8700, and x 8696-8700 of
+piece B; no `?` item.
+
+Recorded 2026-12-27 04:05 +0000.
+
+Round 5 (at d9a4e869): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `bc2` runs 2-6, 2026-11-27)
 
