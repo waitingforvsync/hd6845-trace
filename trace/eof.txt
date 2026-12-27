@@ -1130,9 +1130,9 @@ D 8560,15011:8632,15047              # under the plate to the VCC box
 D 8508,15008:8562,15056              # VCC box
 C 8534,15033
 P 8568,14978:8607,15062              # the plate (channel 39 long, 34 wide)
-P 8600,14975:8620,15003              # its tab east along the top (poly seen to x 8619: px row 14988)
+P 8600,14975:8620,14997              # its tab east along the top (poly seen to x 8619: px row 14988; its south edge line begins at y 14996: bc1 review round 7)
 D 8628,14975:8650,15016              # the tail up from the strip, under the tie box
-# (bc1 run 6, 2026-12-27, R12: firm. U's tie and X's (478 px south) are one build with three firm copies: lc1's
+# (bc1 run 6, 2026-12-27, R12: firm. U's tie and X's (476 px south) are one build with three firm copies: lc1's
 # under the same kind of thin metal (-2669,-7265: B 5959,7711:5983,7745), lc1's in the open (-3756,-7309: B
 # 4876,7672:4897,7699) and bc1's own in column A (-1043,427: B 7580,15402:7610,15436) (tools/findcell.py 8560 14960
 # 8665 15030: X 0.95, lc1's 0.92 and 0.84, bc1's 0.77; tools/bc1_hits.py). Down the box under the thin metal, where
@@ -1144,7 +1144,7 @@ D 8628,14975:8650,15016              # the tail up from the strip, under the tie
 # metal,metal1,acid at the five): the tab 148-179, one band x 8622-8630 (59-97; in chip 1's metal shot a line, a bump
 # 68-83 and a line at four of the five, X without the bump), the centre from x 8634: alike at all five. The tab through the ring is not seen; it stands on the
 # copies. Was ?P 8616,14977:8648,15001, ?B 8626,14973:8650,15003)
-P 8616,14977:8644,15001
+P 8616,14977:8644,14997
 B 8626,14974:8649,15008
 #
 # Piece vw (run 16, 2026-11-20): the units V and W below the inverter U, a cross-coupled pair that
