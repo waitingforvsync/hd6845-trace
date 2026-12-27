@@ -4,11 +4,11 @@ Trace: `trace/bc1.txt`. Scratch: `cache/scratch/bc1/`. Coordinates are metal-sho
 
 ## Status
 
-As of 2026-12-27 04:45 +0000 (run 5: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
+As of 2026-12-27 05:36 +0000 (run 6: a run of Tom Seddon's loop, Claude Fable 5.2). **The region is drawn: the survey
 of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests on), **Re-read item R16 is done for
 what `trace/eof.txt` draws in it** ("Run 3"), **R11 for `trace/eof.txt`'s seven contacts in it** ("Run 4": all
 connected as drawn; this file has no such contact), **and R12 is under way for `trace/eof.txt`'s `?` items in it**
-("Run 5": 20 of the 38 read and drawn firm; 18 left, in Not done).
+("Run 5", "Run 6": 29 of the 38 read and drawn firm; 9 left, in Not done).
 
 - **This file's own part** (`trace/bc1.txt`, drawn 2026-11-15 and 2026-11-27; 22 transistors): the strobe driver of
   `cdp4`'s 6-bit latch row D (`bc1_ld_n` = NAND(`lp_q3_n`, `lp_q2`), `cdp4_ld6` = NOT `bc1_ld_n`, its twin
@@ -36,8 +36,16 @@ connected as drawn; this file has no such contact), **and R12 is under way for `
   firm copies in `wl`, `tl4`, `bl0`, `sel`; `bl1`'s cell `bl1_invb`), and reads value for value as those copies along
   the cuts that decide a box, in three or four shots. **All ten are drawn firm**, each box to its ring
   (`trace/eof.txt`, a named fix; `tools/sameconn.py`: identical; no transistor's size changed). `eof_w15262`,
-  `eof_w15523`, `eof_w15998` and `eof_w16218` are FIRM now; `eof_w15781` is firm but for its input `eof_w15128`
-  (u15100, not read yet). `tools/bc1_r12.py` prints one cut at several copies.
+  `eof_w15523`, `eof_w15998` and `eof_w16218` are FIRM now. `tools/bc1_r12.py` prints one cut at several copies.
+- **Run 6 (R12)**: u15100's exit box and load tie (the sixth unit of that column, `eof_w15128` = NOT `rst_n`) and the
+  ties of column B's inverters U and X (9 items). u15100 is the inverter build with six firm copies in the open
+  (`bl0` twice, `cdp3`, `eof`, `sel`, `r9c`/`dbus`); U's and X's tie is one build with three firm copies (`lc1`'s
+  under the same kind of thin metal, `lc1`'s in the open, this file's own in column A). **All four boxes are drawn
+  firm** (`trace/eof.txt`, a named fix; `tools/sameconn.py`: identical; no transistor's size changed). **The VSS arm
+  over u15100's tie has no notch**: its south edge is straight at y 15072 and it covers the box's north two thirds
+  without a contact; the "line across the strip" that kept the tie uncertain is that edge. `eof_w15128`,
+  `eof_w15781`, `bc2_p15520` (X) and `lc3_w9947` (U) are FIRM. `tools/bc1_hits.py` lists what is drawn at each hit
+  of `tools/findcell.py`.
 - **The rest of the region is other files'**: column B, the west gate column under RL1 and the units under RL3
   south of y 15600 (`trace/eof.txt`), the gate column between RL2 and RL3 (`trace/bc3.txt`), the bus lines
   y 14394-14655 (`trace/bc2.txt`), the rows and tracks west of x 7550 (`trace/busl.txt`).
@@ -333,26 +341,30 @@ drawn by `bc2`, `eof` and piece `s01w`.
 
 Nothing known undrawn in the region (x 7000-9000, y 14050-16300; run 2's survey). What is left:
 
-1. **Uncertain, not decidable in these photos**: the thin metal x 8642 (`bc1_dec00_n`) over inverter U's tie box
-   (y 14969-15025; Ambiguity 7), of one kind with `eof`'s three `?M` further down the same metal (its Ambiguity 359).
+1. **Uncertain, not read again yet**: the thin metal x 8642 (`bc1_dec00_n`) over inverter U's tie box
+   (y 14969-15025; Ambiguity 7), of one kind with `eof`'s three `?M` further down the same metal (its Ambiguity 359);
+   item 2(b) says what may now decide it.
 2. **Re-read items that name this region**: R41 and R46 are done for this file (run 2), R16 for `eof`'s channels in
    the region (run 3; R16 is done everywhere since 2026-12-26), R11 for `eof`'s seven contacts in the region (run 4).
    Run 3 read only `eof`'s channels; what other files draw in the region was not cut.
-   **R12 for the `?` items of `trace/eof.txt` in the region: 20 of 38 done (run 5); 18 left, next:**
-   (a) **u15100** (the inverter `eof_w15128` = NOT `rst_n` at the north end of the west gate column; 4 items): its exit
-   box (`?D 7243,15120:7270,15134`, `?B 7241,15118:7265,15136`: a band with a sloping south edge against a tall box,
-   centre x 7240-7253, y 15120-15138) and its load tie (`?D` polygon and `?B 7403,15060:7426,15078`: a frame with two
-   cells at the plate's north tab). Neither is one of run 5's three builds (`tools/bc1_r12.py ... --at -3,-135`
-   against u15260's exit box: the wing differs). Start with `tools/findcell.py 7222 15098 7300 15152` and `7375 15046
-   7442 15096` (`--min 0.7 --orient 0,m0,180,m180 --layer metal`; each takes 10-15 minutes here, run them first and
-   in the background), then `tools/busl_items.py` at each hit for a firm `B`, then the cuts of "Run 5". With it
-   `eof_w15781` becomes firm.
-   (b) **column B, x 8600-8672** (14 items): the ties at y 14973-15003 (inverter U; `?P`, `?B`), 15160-15187 (V; `?P`,
-   `?B`), 15272-15308 (`?P`, `?D`, `?B`), 15455-15492 (X; `?P`, `?D`, `?B`), 15752-15808 (`?D`, `?B`; the master list's
-   R12 row names `?B 8615,15776:8660,15808` as a copy of `bc4`'s T7, read in `notes/blocks/bc4.md`, "Run 10") and the
-   two `?M` of the metal x 8643 over V's and X's tie boxes (y 15157-15198, 15445-15492; of one kind with item 1;
-   `tools/bc4_r12_m.py` and `notes/blocks/bc4.md`, "Run 12"). The thin metal x 8637-8650 lies over these boxes, so the
-   clean shot is protected there: `bc4` runs 6 and 8 are the method (`tools/bc4_flank.py`).
+   **R12 for the `?` items of `trace/eof.txt` in the region: 29 of 38 done (runs 5, 6); 9 left, all in column B
+   under the thin metal x 8637-8650, next:**
+   (a) **V's tie** (y 15160-15187; `?P`, `?B`): `tools/findcell.py 8560 15140 8665 15200` finds two firm copies,
+   `lc3` (-3582,-5531; `B` in `trace/lc3.txt`, 0.84) and `lc2` (-3582,-6311; 0.81); look whether a thin metal lies
+   over them, then the cuts of "Run 6", piece B (the clean shot down the box under the metal, the poly's entry west
+   of it). **W's tie** (y 15272-15308; `?P`, `?D`, `?B`): the same two places score only 0.74-0.77 and `eof`'s own
+   boxes at (9895,16766), (9895,16159), (8768,16072) 0.70-0.73: check on a mosaic whether any is the build before
+   leaning on it; else `bc4` runs 6 and 8 (`tools/bc4_flank.py`, `tools/bc4_hue.py`). **Y's tie** (y 15752-15808;
+   `?D`, `?B`): `tl3`'s copy (-4688,-11321; `B` in `trace/tl3.txt`, 0.92), six of `sel`'s (6073,-608 ... 6073,910;
+   0.81-0.82), and its own twin turned over in `bc3`'s region (0,1655 mirrored in y: `?B`, the same item of R12
+   there); the master list's R12 row names it a copy of `bc4`'s T7 (`notes/blocks/bc4.md`, "Run 10").
+   `tools/bc1_hits.py cache/scratch/bc1/r6_fc_colB_V.txt 8626 15160 8650 15187` (and `_W`, `_Y` with their boxes)
+   prints these again if the scratch files are still there; else run `tools/findcell.py` first, in the background.
+   (b) **the two `?M` of the metal x 8643** over V's and X's tie boxes (y 15157-15198, 15445-15492), and this
+   file's own over U's (item 1): of one kind. Run 6 found what `eof`'s Ambiguity 359 lacked, uncovered copies of
+   U's and X's build (`lc1` at -3756,-7309 and column A's at -1043,427 from U; the clean shot is dark over their
+   centres, 39-81, where U, X and `lc1`'s covered copy read 157-212): the method is `tools/bc4_r12_m.py --own` and
+   `notes/blocks/bc4.md`, "Run 12", with those two as the uncovered controls for each chip separately.
 3. **R11 for `trace/eof.txt` elsewhere**, each under the prefix of the region it lies in (`tools/padjoin.py --file
    eof`; `tools/bc2_r11.py X,Y --clean` reads a pad's four sides): `tr1`'s five (y 3765-3877), three in
    `lc1`-`lc3`, two in `cdp2`, one in `bc3` (8350,17248), ten elsewhere.
@@ -884,6 +896,114 @@ u15760 0.97, `tla` 0.83; `bd2`'s two copies of the tie, 0.85, are `?B` themselve
 5. **Piece A's ties in chip 1's metal shot** have one flat band between centre and plate (no bump), as `tla`'s.
 6. Noted and left: `eof`'s tongue `D 7266,15978:7280,16006` (and its copy 217 px south) is drawn 6-8 px wider on the
    east than the bright strip x 7263-7273 between its two edge lines; nothing lies under the excess.
+
+## Run 6 (2026-12-27): R12 for u15100's two boxes and the ties of column B's inverters U and X (drawn firm; the VSS arm has no notch)
+
+Tom Seddon's loop, Claude Fable 5.2, 2026-12-27 05:36 +0000. Re-read item R12, continued: 9 of the 18 `?` items of
+`trace/eof.txt` left in the region. No transistor and no net changed: `tools/t.sh bc1 sameconn.py ce950162` and
+`.venv/bin/python tools/sameconn.py ce950162` both end `connections identical` (2580 nets, 5421 transistors, 0 errors,
+0 warnings), and no transistor's W/L or position differs (`tools/netlist.py` before and after, compared by position).
+`tools/unsure.py --equations`: 1,476 of 1,648 firm (4 more), 47 INPUT?, 478 uncertain items (9 fewer); `eof_w15128` =
+NOT `rst_n`, `eof_w15781` = NOR(`eof_w15128`, `eof_w15262`, `eof_w15523`), `bc2_p15520` = NOT `eof_w15300` (X) and
+`lc3_w9947` = NOT `eof_w15127` (U) are FIRM.
+
+`tools/findcell.py` (`--min 0.7 --orient 0,m0,180,m180 --layer metal`) first, then `tools/bc1_hits.py FILE X0 Y0 X1 Y1`
+(new: the `B` and `?B` items every package draws at the box's place in each hit, with the hit's offset as
+`tools/bc1_r12.py` takes it), then the cuts.
+
+| Piece | Boxes (as drawn now) | The build's firm copies (offset from the master) |
+|---|---|---|
+| A | u15100's exit box `B 7233,15109:7263,15146`; its tie `B 7397,15058:7431,15081` | the whole unit, exit box / tie: `bl0` (-1278,413 / -1278,415 and 0,2083 / 1,2084), `cdp3` (259,-7092 / 259,-7090), `eof` west of `cdp3` (258,-6702 / 259,-6700), `sel` (7115,173 / 7116,174), `r9c` (10151,-9284) with `dbus` for the tie (10151,-9282) |
+| B | U's tie `B 8626,14974:8649,15008`; X's tie `B 8626,15452:8649,15486` (X is U moved by 1,476) | `lc1` under a thin metal as here (-2669,-7265: `B 5959,7711:5983,7745`), `lc1` in the open (-3756,-7309), this file's column A (-1043,427: `B 7580,15402:7610,15436`, reviewed in rounds 2-3) |
+
+### Piece A: u15100 (the inverter `eof_w15128` = NOT `rst_n`)
+
+`tools/findcell.py 7222 15098 7300 15152` (exit box: 0.93-0.97 at the six) and `7375 15046 7442 15096` (tie: 0.78 at
+the same six places and nowhere else: the VSS arm over this copy lowers it). Mosaics of the unit at the seven places:
+`cache/scratch/bc1/r6_um_a.png` to `r6_um_d.png`.
+
+- **The exit box** (centre x 7242-7252, y 15121-15135). `T="--at 0,0 --at -1278,413 --at 0,2083 --at 259,-7092 --at
+  258,-6702 --at 7115,173 --at 10151,-9284"`; `tools/bc1_r12.py metal,metal1,acid row 15128 7216 7300 2 $T` and `col
+  7247 15100 15154 2 $T`. Chip 2's metal shot along the row, from the poly row through the box to the neck: 171, 164,
+  158, 154, 146, 118, 78, 64, 70, 63, 56, 81, 130, 159, 166, 162, 156, 144, 113, 67, 44, 53, 57, 59, 86, 130, 151,
+  144; `bl0`'s first 176 ... 145, 103, 79, 71, 58, 52, 76, 117, 149, 165, 169, 164, 151, 120, 84, 61, 53, 54, 64, 93,
+  134, 162, 163; the other five the same within 25. Down the column: the north band 31-42 (y 15110-15118), the centre
+  116-159, the south line 50-62 (y 15138-15146); the copies 31-54, 97-175, 48-68. Between the centre and the neck
+  chip 1's metal shot has a line, a lighter shelf and the neck (52-60, 78-79, 100-137; the copies 37-69, 41-81,
+  77-147) and chip 2's stripped shot 53, 69-76, 85-141.
+- **The tie** (frame x 7378-7432, y 15058-15082: the strip's head x 7385-7394 and the tab's cell x 7409-7424).
+  `tools/bc4_cmp.py metal,metal1,acid1b,acid r 7360 7438 3 15046 15094 2 --at 0,0` (the four matrices);
+  `tools/bc1_r12.py metal,metal1,acid,acid1b row 15069 7372 7440 2`, `col 7416 15046 15100 2`, `col 7390 15046 15112
+  2` at the seven (tie offsets); `col 7390 15040 15096 2 --at -26,0 --at -14,0 --at 0,0 --at 12,0 --at 26,0 --ch rgb`
+  for columns through the lobe, the pocket, the strip, the gap and the tab.
+  - **The VSS arm lies over the box; `eof`'s notch is not there.** In chip 2's metal shot one dark line y 15072-15074
+    runs from x 7360 to x 7426: 54-60 where it is the arm's south edge over the field pocket (x 7360-7375: metal
+    181-223 above it, ground 132-162 below), 57-71 across the strip, 26-39 across the gap, 58-63 across the tab's
+    cell; it ends on the frame's east line (x 7429-7432). Chip 1's metal shot has it at the same rows (80-88 at the
+    lobe, 67-86 across the strip, 59-66 across the cell), with the greenish fringe its metal edges have. Chip 1's clean
+    shot is protected down to y 15076 over the whole of x 7360-7423: 180-188 (pink, 185/118/120) over the pocket, 184-201
+    over the strip, 164-203 over the cell on y 15066-15070; it fades on y 15076-15080 at every column alike and has
+    the margin bar on y 15082-15086 right across. With the edge at y 15057, as drawn, the cell and the strip would
+    fade at y 15065-15069. Chip 2's stripped shot has the edge's ghost line on y 15074-15076 and cuts the cell short
+    there (centre 100-125 on y 15066-15070, 78-92 on y 15072, 57-72 on y 15074; the copies' centres run to y 15074). The patch that
+    fails the two-chip metal test (x 7381-7430, y 15056-15071) is the box under the metal: its north line (y
+    15058-15062, 37-80) and two pockets of the metal 6 px tall (the head 132-172, yellowish 171/163/99; the cell
+    150-169).
+  - **No contact**: no ring; the cells are tan in the clean shot (197/158/127, 199/172/122), red over green by 27-41
+    on y 15066-15070. Red falls to green by y 15074-15076 and below it by y 15078 as the margin ends; that fall is the
+    same over the field pocket (181/111/114 on y 15072, 130/117/101 on y 15076, 100/120/89 on y 15078 at x 7376), so
+    it is the margin's and not a hole.
+  - **The strip is not cut.** The copies have the strip run up into the head with no line (165-180 from y 15068 on
+    in chip 2's metal shot). Here the line on y 15072-15074 is the arm's edge (above); the clean shot has plain tan
+    down the strip on those rows (184/141/118, 197/158/127, 196/164/123, 192/169/118, 191/174/114 on y 15066-15074).
+    That shot's bar on y 15082-15084 is the margin bar; both metal shots have plain strip there (162-168;
+    164-165). The frame's north line is at y 15060-15062 in all three shots, so the shots are in register. Every row
+    of the strip is plain in one shot or the other.
+  - **Between the head and the tab's cell** the copies have one dark band in the metal shots (x 7396-7406: 45-76
+    here, 47-104 at the six). The protected clean shot has two light lines there (x 7399: 140, x 7408: 117, where the
+    frame reads 45-88) and a tan sliver between them (x 7402-7405: 181/140/114, 179/146/116, 177/153/116); field
+    under the same metal 26 px west is pink (181-185/111-115/112-115). No field between the head and the cell.
+  - **South of the cell**: the arm's edge line (y 15072-15080), a bump (y 15082-15084: 72-85 in chip 2's metal shot,
+    77-91 in its stripped shot), a line and the plate from y 15090; the copies have the same below their centre (a
+    line 45-62, a bump 72-95, a line 61-80, the plate).
+
+### Piece B: the ties of inverters U and X (column B, under the thin metal x 8637-8650)
+
+`tools/findcell.py 8560 14960 8665 15030`: X 0.95, `lc1`'s 0.92 and 0.84, column A's 0.77 (X's rectangle `8560 15445
+8665 15500` finds the same). Mosaics `cache/scratch/bc1/r6_UX_m.png`, `r6_UX_c.png`: U, X and `lc1`'s first copy have
+the thin metal over the box's east half; `lc1`'s second and column A's are in the open. `T="--at 0,0:U --at 1,476:X
+--at -2669,-7265:lc1_metal --at -3756,-7309:lc1_open --at -1043,427:bc1_A"`.
+
+- **Down the box under the metal, in the clean shot** (protected there; `tools/bc1_r12.py acid1b col 8636 14964
+  15020 2 $T`): U 180 (field), 94 (the north line, y 14978), 177-206 (the centre, y 14982-14992), 147 (a light line,
+  y 14994-14996), 181-203 (the box's floor south of the tab), 151-156 (a light line, y 15006-15008), 181-207 (the tail
+  and the strip); X 181, 93, 165-212, 148, 164-203, 147, 168-206; `lc1`'s covered copy 189, 80, 157-197, 139, 157-189,
+  156, 169-203. The two copies in the open are dark there (39-81 over the centre): that shot's rendering in the open.
+  No heavy line lies between the centre and the strip (the box's outline reads 47-71): the tail runs up under the
+  box.
+- **The tab's way in from the west, west of the metal** (`row 14988 8598 8640 2 $T` in `metal,metal1,acid,acid1b`):
+  in chip 2's metal shot the tab 148-179, one band x 8622-8630 (U 70, 60, 60, 59, 65; X 77, 76, 75, 71, 81; `lc1`'s
+  73, 75, 81, 70, 65 and 82, 66, 69, 65, 59; column A's 97, 79, 75, 70, 70), the centre from x 8634; in chip 1's
+  metal shot a line, a bump and a line (U 65, 69-81, 52; `lc1`'s 67, 82-83, 46 and 56, 68-79, 61; column A's 75, 73-78,
+  43; X has no bump there: 72, 74, 70, 64, 57); chip 2's stripped shot 78-84, 64-86, 56-96, 86-99, 78-94.
+- Matrices: `tools/bc4_cmp.py metal,acid1b r 8600 8668 3 14964 15024 2 --at 0,0 --at 1,478 --at -2669,-7265`. X's
+  tail is drawn between its edge lines now (x 8627-8647; it was 8630-8652), and both tabs end at the centre's east
+  end (x 8644).
+
+### Ambiguities (run 6)
+
+1. **Not seen at any of the four: poly through a box's own ring** (8-12 px of dark), as at run 5's ten. Each box
+   stands on reading as firm copies of its build do. u15100's exit box has no flank (the neck is narrower than the
+   box). U's and X's tab enters west of the thin metal, in the open: the protected clean shot shows the tail's side
+   of the box, not the tab's.
+2. **u15100's tie in chip 1's metal shot**: the head and the cell are dark orange there (95/46/13, 147/89/28), not the
+   cream of that shot's metal, and a strong greenish fringe lies on y 15056-15060 over x 7384-7402, as at an edge of
+   the metal. The arm over the box is read from the edge line at y 15072 in both metal shots, the clean shot's
+   protected rows and chip 2's ghost line; what chip 1's metal shot shows of the 15 px between is not explained.
+   Nothing but the metal's outline depends on it (no contact either way).
+3. **The copies are firm as drawn and reviewed with their blocks.** `lc1`'s covered copy is under a thin metal like
+   U and X and had the same limits when it was drawn; the two in the open are what the tab's side leans on.
+4. The `?M` of the thin metal x 8643 over X's box and this file's own over U's are not touched (Not done, 2(b)).
 
 ## Review
 
