@@ -1923,13 +1923,17 @@ N M 8057,17000 bc1_g6_in
 # at different heights in the two columns, bright between; r23_f1.png, 5x, both metal shots)
 # and an end at y 17568 (px.py row 17566, 17580). Chip 1's metal is destroyed over the unit
 # (y 17320-17480); chip 2's is whole there. r23_c1.png (1x, the whole stretch, three shots).
-M 8360,16300 y17250 w=44
+M 8360,16300 y17258 w=44
 M 8339,17232 y17568 w=46
 # bc3 run 7 (2026-12-27, R11): the step is one metal round the contact (8350,17248), on both sides of its ring
 # (x 8334-8362, y 17234-17264): west of it the lower piece begins at y 17232 (bright x 8314-8328 from y 17233 in
 # both chips; it was drawn from y 17240), east of it the upper piece's east part runs on to y 17268 (x 8362-8377,
 # bright in chip 1 throughout and in chip 2 but for y 17244-17252; it was drawn to y 17250). tools/tr1_r11.py rail
 # 8312 8388 4 17170 17320; tools/t.sh bc3 textmap.py 8306 17196 8392 17290 2; px.py col 8370 / 8376 / 8380.
+# Review round 8: the upper piece keeps its full width to y 17258 (drawn to 17250 before): its east edge line stands
+# at x 8386-8388 in both metal shots on y 17240-17256 as on y 17210, and is not in the clean shot; the line at
+# x 8377-8378 there is the active area's outline beneath (in the clean shot too). px.py row 17210 / 17240 / 17250 /
+# 17256 / 17262 8362 8396 2 metal,metal1,acid1b. The rectangle below draws the part x 8362-8377 on south to y 17268.
 M 8338,17246:8377,17268
 N M 8339,17400 vss
 # ---- the active area. Under the rail the clean shot shows it plainly (tan; px.py col 8314 /
