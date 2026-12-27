@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-27 16:40 +0000 |
-| Updated | 2026-12-27 18:21 +0000 |
+| Updated | 2026-12-27 19:34 +0000 |
 | Region | 7000-9000 x 16300-18550 |
-| What | R12: the last ? items of trace/eof.txt in bc3's region (the cell eof_sdrv's two ties at the west edge of the ground rail x 7294-7340, y 16512-16900); then R11's contacts in the region |
+| What | R11: the four padjoin contacts in bc3's region (three of trace/bc3.txt: ck_out's pad (7840,17648), the cell bc3_late's pad (7746,16343) and its copies; one of trace/eof.txt: (8350,17248) where the VSS rail steps west) |
 | Branch | bc3 |
 | Status | tracing (part merged 8bff653 at 2026-12-27 19:26 +0000) |
