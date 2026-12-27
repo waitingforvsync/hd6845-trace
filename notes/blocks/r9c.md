@@ -404,6 +404,51 @@ The connections are the same before and after the fixes:
 
 Round 1 (at 49f8a80f): no findings that change a connection.
 
+### Round 2: full review of run 3's batch (pieces C, J, H1, H2, H3), 2026-12-27, at 677c4112
+
+One fresh reviewer (Fable), 23 files in `cache/scratch/r9c/review-2/` (its images and a scan script of its own),
+the rest profiles, text maps and the shared tools. Told to suspect: in C, the pads where one chip's metal shot
+has no enclosed bright centre ((16424,4136), (16380,4178), (16380,4395), (16487,2096) in chip 2, (16510,4439) in
+chip 1), the clean shot's pit at (15955,4981) and low spots at (16837,4981), (16585,4895), (16891,4895),
+(16383,4900), (16568,4938), (15696,4006), and two metals end to end or a pad along the long runs first drawn from
+`tools/follow.py`; in J, the corner (15385,4180) 22 px from RA1's pad, RA1's metal x 15342 past three pads, the
+step x 14974 beside (14929,2096); in H2, a contact to vcc, a leg between the two rows or a swap under the vcc
+metal, and the nest's corners x 15385-15558; in H3, a step of one track under the rails, the blot (16444,4250),
+the input L's corners between the thin metals; in H1, a step under the supply metal x 11292-11606; and the
+geometry moved (gate rows of bits 1-3, RA1's step, the pads).
+
+Checked (reviewer): all 48 contacts with `tools/padring_hole.py`, `tools/trunks_holes.py` and text maps, the five
+doubtful pads at 4x in four shots; the seven low spots (full-bright metal of unchanged width in both chips: no
+contact); `tools/tl5_tracks.py` along every straight piece (no break, no pad along a run) and flank scans for an
+arm in both chips (none); every crossing over poly (pass-overs); the four port ends and (14344,4764) (one metal
+east, one poly north each); every pair of J with `tools/bc2_r11.py --clean` (ground or open poly between ring and
+passing metal in both metal shots; 8 px of ground between the corner (15385,4180) and RA1's pad; the step x 14974
+clear of (14929,2096)); cuts of H1, H2 and H3 in the clean shot and chip 2's stripped shot (five rows or columns
+at the same place on every cut, also x 15302 and x 15345; no leg, hole or swap under the vcc metal; the nest and
+the output L's as drawn; RA1's column ends at y 4770 with ground below; each input L one poly);
+`tools/r9c_body.py` (metals within 2 px, polys within about 3 px; x 17235 is 2-3 px east of its body: left).
+`sameconn.py` against 4c9e2431, a commit of main before run 3: connections identical.
+
+**No findings.** Seen by the reviewer and not a connection (the two measured again by the tracer afterwards):
+
+- The blot at (16440,4250): chip 2 has marks there too (a dark spot at (16434,4257) in its metal shot, a streak
+  at (16450,4253) in its stripped shot); columns 2 and 3 are whole with field between in both stripped shots.
+- (15189,3961), bit 1's row under the vcc feed: chip 1's fringed shot has a 5 px green dot and its metal shot a
+  dim dot; the clean shot is solid, chip 2's metal has no ring, the row does not widen. `tools/padring_hole.py
+  15189,3961`: no centre in either metal shot; `tools/trunks_holes.py`: no hole in the clean shot (minimum +34).
+  Not a contact.
+- (15340,4590): the centre is dim in chip 2's metal shot; chip 1's has it (centre (15340,4590), area 96) and all
+  three stripped shots have the hole (-33, -28, -12). A contact, as drawn.
+- Bit 1's L corner is dark in chip 2's stripped shot; both metal shots show the poly.
+- A comment of `trace/rad.txt` says metal reaches (16290,5109) from the north; it is poly from the pad
+  (16297,4930), as `ral` draws it and as this file's end has it (passed to the coordinator).
+
+Could not check (reviewer): the 4-6 px under a thin metal's edge line at each L corner; the rows under the vcc
+metal in chip 2 (fringes; the clean shot and chip 1's stripped shot carry them); RA0's and RA1's metals at
+y 2100-3800 by text only; `tools/unsure.py` not run (no `?` item in the file).
+
+Round 2 (at 677c4112): no findings.
+
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
 - The rail over the five units, "Taken to be VSS ... ASSUMPTION": it is VSS by drawn metal (`bustop`, 2026-12-18, pieces `vsse`, `vsss`). The comment in `trace/r9c.txt` is corrected.
