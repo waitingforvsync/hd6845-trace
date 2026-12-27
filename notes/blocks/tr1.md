@@ -16,6 +16,13 @@ here: the 56 channels of the row (the four latch cells, eleven each, and twelve 
 shots. **All 56 are channels as drawn**; one outline corrected from the review, in the four cells (gate A's channel top,
 y 3738 for 3734; geometry only) ("R16: the channels `trace/eof.txt` draws in the row"; `tools/tr1_r16.py`; review round 3).
 
+Run 4 (2026-12-27 15:20 +0000, Tom Seddon's session, Claude Fable 5.2) was two more re-reads of what `trace/eof.txt` draws
+here. **R11**: the five contacts of the row that `tools/padjoin.py --file eof` lists are **connected as drawn** (the pad on
+the node gate's load plate in the four cells, with the thin metal that arrives from the west; the VSS contact (14515,3765),
+where two items of the upper rail meet). **R102**: the 65 strong flags of `tools/bc1_r16.py` on the rectangles in
+x 12300-14920, y 3440-3940 were read; **eight rectangles redrawn, 5-8 px, no connection changed**, the other flags are
+lines of other features or edges within about 3 px ("Run 4"; `tools/tr1_r11.py`, `tools/tr1_r102.py`; review round 4).
+
 ## Inventory
 
 | Piece | Where | What was seen |
@@ -264,6 +271,106 @@ cuts (the clean shot and the metal shots' lines); the lobes and tie boxes under 
 boxes under the lower rail and the pads were not re-read; cells 1-3 were read by the cuts and one mosaic, not in close
 views.
 
+## Run 4 (2026-12-27 15:20 +0000): R11 and R102 for what `trace/eof.txt` draws in the row
+
+Two re-read items, both for `trace/eof.txt` (a closed prefix, so read under this one). Cell 4 is the easternmost latch
+cell (x 13820-14200); cells 3, 2, 1 are the same build 478, 955 and 1,432 px west, and coordinates below are cell 4's
+unless said. `tools/padjoin.py --file tr1` lists nothing.
+
+### Piece A, R11: the five contacts `tools/padjoin.py --file eof` lists in the row. All connected as drawn
+
+**A1. The pad on the node gate's load plate, four cells**: `C 14042,3877`, `13565,3877`, `13087,3877`, `12610,3877`, each
+with a pad metal (x -12 to +10 of the hole, y 3868-3888) and the thin metal y 3876-3890 that arrives from the west and is
+drawn to the hole (`M 13841,3883 x14042 w=14` and its copies). The question (trap 16): is that metal on the pad?
+
+- The other three sides (`tools/bc2_r11.py 14042,3877 13565,3877 13087,3877 12610,3877 --clean`): no metal north or east
+  within 60 px in either chip; south only the lower rail, 37-43 px off, with 4-7 px of open green between the pad's
+  margin and the rail's in the clean shot. So the pad has no other line.
+- West, on the metal's own rows (`tools/px.py row 3886 14006 14040 2 metal,metal1,acid1b`, and the same 477, 955 and
+  1,432 px west): the body is bright to 26 px west of the hole; then a dark bar 5-8 px wide (22-16 px west of the hole);
+  then 4-6 px of metal's colour (chip 2: 174-208 / 136-180 / 73-112 in cells 4, 3, 2 and 157-170 / 125-137 / 81-99 in
+  cell 1, where the open plate beside the track is 106-155 / 58-89 / 33-59; chip 1: 151-176 / 109-134 / 59-75 in cells 4,
+  3, 1); then the ring. In cell 2 chip 1 has that stretch dim (133 / 90 / 54, no brighter than the open plate): there
+  the reading is chip 2's alone.
+- The bar is an edge underneath, not a gap: it is the east edge of the load strip under the plate. The clean shot has
+  it as one dark line down the plate's whole height, also above and below the metal's rows (`tools/px.py col 14024 3862
+  3898 2`: 68-93 / 57-91 / 46-69 on every row), and both metal shots have it dark there too. On the bar's own column
+  the track's rows are brighter than the same column beyond the track, by as much as at the strip's west edge, which
+  the metal certainly crosses with its body bright on both sides (`tools/tr1_r11.py bar 3885 14042,13565,13087,12610`):
+
+  | Cell | bar: body / beyond the track (chip 2) | control (chip 2) | bar (chip 1) | control (chip 1) | bar's width, chip 2 / chip 1; control's |
+  |---|---|---|---|---|---|
+  | 4 | 106 / 35, 45 | 91 / 62, 52 | 64 / 38, 32 | 67 / 48, 38 | 5 / 11; 8 / 10 |
+  | 3 | 83 / 34, 40 | 74 / 49, 46 | 71 / 32, 31 | 65 / 46, 30 | 7 / 8; 6 / 7 |
+  | 2 | 89 / 43, 49 | 66 / 40, 38 | 53 / 34, 26 | 58 / 38, 33 | 8 / 8; 10 / 10 |
+  | 1 | 71 / 33, 41 | 72 / 49, 41 | 68 / 36, 26 | 44 / 41, 23 | 7 / 7; 7 / 9 |
+
+  The bar is as wide as the control (one line), where two metal ends with ground between would need two edge lines.
+  What this does not exclude by itself: blur from the bright metal on both sides raises a 5-8 px bar's middle whether
+  metal crosses it or not; the width, and the metal's colour on the pad's side of the bar, carry the reading.
+- `tools/t.sh tr1 follow.py 14000 3884 E` (and from 13523, 13047, 12570) ends on the pad, 4 px east of the hole, with no
+  metal for 24 px beyond.
+- Views: `r4_pad4b.png` (cell 4 at 4x, both metal shots and the clean shot), `r4_mos_m.png`, `r4_mos_m1.png` (the four
+  cells side by side at 4x in each metal shot): the line, the bar, a small bright piece at the ring's south-west, the
+  ring and its bright centre, the same in all four.
+- The clean shot does not help on the west side: plate, track and pad all lie within the margins of the thin metals and
+  the lower rail, so it is protected throughout (trap 2), bar or no bar.
+
+**A2. The VSS contact (14515,3765)** of the NOR east of the cells, on the upper rail. The rail is drawn in two items
+that meet there (`M 14240,3766 x14510 w=48` from the west, `M 14506,3766 x14840 w=48` to the east), which is why the tool
+lists it. One rail through the contact: on the row through the hole the ring is the same on both sides, 12 px between
+bright metal west (x 14492-14506) and east (x 14526-14538) of the centre in both chips, with the rail's body bright
+beyond each (`tools/px.py row 3765 14478 14552 2 metal,metal1,acid1b`); along the rail's north part no stretch is
+without metal in both chips for more than 17 px (`tools/t.sh tr1 tl5_tracks.py h 3752 14380 14600`: 12 px at this
+contact's ring, 17 px at the next contact's, (14466,3757)); `tools/t.sh tr1 follow.py 14488 3760 E` and `14545 3766 W`
+run through it to their limits. The 95 px without metal on the row y 3780 is the south edge of the diffusion under
+the rail, lengthwise under the cut. View `r4_vss.png` (4x, three shots).
+
+### Piece B, R102: the outlines of `trace/eof.txt`'s rectangles in x 12300-14920, y 3440-3940
+
+`tools/bc1_r16.py 12300 3440 14920 3940 --file eof` flags 763 lines of output; `tools/bc4_r102.py FLAGS --all` keeps 65
+strong flags: 56 `LOOK`, 9 `other`. Each was cut again clear of its neighbours, at all four cells where the shape is
+the cell's (`tools/tr1_r102.py row|col LO HI C P0 P1 ...`: `tools/bc3_lines.py`'s cut at each cell, printed in cell 4's
+coordinates), with `tools/wl_edges.py` or `tools/px.py` for the colour between the lines. A rectangle is redrawn where
+its edge lay 5 px or more from where the line and the colour put it; run 3's convention stands for the rest (drawn to
+the inside of a line 6-8 px wide: +4 to +8 from the drawn edge to the line's centre).
+
+**Redrawn (commit 9d7a78e2, "Fix eof: ..."; eight rectangles, geometry only):**
+
+| Shape | Was | Now | Evidence |
+|---|---|---|---|
+| The node gate's strip in the open between the upper rail and the thin metal, cells 4, 3, 2, 1 (`D 13996,3796:14014,3820` and copies) | east edge x 14014, 13536, 13059, 12582 | 14020, 13542, 13065, 12588 | `tools/tr1_r102.py row 13984 14034 3799 13978 14044 3803 13978 14044 3806 13978 14044`: lines at x 13992-13994 and x 14024-14027 in four shots at four cells; chip 2's metal shot plain (166-175 / 135-143 / 80-88) to 6 px west of the east line (`tools/px.py row 3804 14008 14030 2 metal`, and at the copies). The strip is as wide as the load strip it runs into (x 13996-14021) |
+| The west end of the west gate's band under the upper rail (diff A), cells 4, 3, 2 (`D 13734,3738:13876,3780` and copies) | west edge x 13734, 13257, 12779 | 13729, 13252, 12774 | `tools/px.py row 3774 13714 13738 2 acid1b` (and 477, 955 px west): pink field, a dark line centred x 13723 (13245, 12766), tan from x 13730 (13253, 12775). Cell 1's band is one diffusion with `tr1`'s gate C's source box and has no west end there |
+| The head of the pad (12650,3550) on the column x 12646-12665 (`P 12634,3532:12669,3567`) | west edge x 12634 | 12642 | `tools/bc3_lines.py row 12612 12690 3535 12605 12695 3564 12605 12695 3550 12605 12695`: its line is at x 12641-12643 in three shots; the line at x 12622-12624 is the east edge of the next column (x 12603-12621), 19 px away with open field between (view `r4_g17.png`, 4x) |
+
+`.venv/bin/python tools/netlist.py`: 2580 nets, 5421 transistors, 0 errors, 0 warnings, as before; no poly crosses any
+of the added area and no diffusion lies under the removed poly.
+
+**Read and left as drawn** (the other 55 flags, 46 `LOOK` and 9 `other`; the number of flags, the lines of `trace/eof.txt`, what the line is):
+
+| Flags | Shape and edge | Reading |
+|---|---|---|
+| 4 | gate A's south column, east edge (6668, 6700, 7016, 7181: no line) | the cut y 3820 lies on the foot's south edge line. Rows y 3832-3848: lines x 13929-13935 and x 13958-13962 at four cells, poly drawn x 13937-13954 inside them |
+| 4 | the tab into the node gate's tie box, south edge (6674, 6706, 7022, 7187: no line) | inside the box's band; it has no outline of its own (the tie is run 2's reading) |
+| 3 + 1 `other` | the contact box under the lower rail, west edge (6675, 7023, 7188; 6707) | line centred x 13898-13900 at four cells (`tools/tr1_r102.py row 13880 13925 3924 13872 13940 ...`), clean shot tan from x 13904 (`tools/px.py row 3926 13890 13914 2`); drawn 13907, 3 px inside the tan |
+| 4 | the east gate's drain south of the rail, east edge (6722, 6727, 7032: no line) | the lobe to the tie box leaves east there and its south edge lies along the cut; on the row y 3847 the line is at x 14140-14141 in both metal shots, drawn 14138 |
+| 3 | the band under the rail, south edge at diff A (6756, 6785, 7043: no line) | the cut lies on the east edge of diff A's neck, which leaves south there. The edge line is at y 3780-3781 west of the neck and y 3786-3789 at diff B (`tools/tr1_r102.py col 3760 3805 13745 3750 3810 13812 3750 3810`): run 3's reading |
+| 4 | the node's and diff A's necks south of the rail, on the row y 3788 (6765, 7052, 7215; 7067) | that row is in the band's south edge line, where the diffusion is still as wide as under the rail. Rows y 3800, 3812: lines x 13855-13856 and x 13878-13881 (node, drawn 13858-13874), x 13752-13754 and x 13771-13774 (neck, drawn 13757-13768) at four cells |
+| 1 | the node's arm under `tl4_w5068`'s thin metal, south edge (6766) | the lines y 3821-3822 and y 3845-3848 are the metal's (bright y 3828-3840 on `tools/px.py col 13888 3812 3856 2`); the clean shot is tan y 3826-3838 |
+| 2 | gate X under the rail, west edge (6774, 7061) | rows y 3770-3788: lines x 13776-13782 and x 13804-13806, drawn 13782-13800; the line x 13771 on the row y 3761 is the edge of the column's upper piece, which slants |
+| 1 | gate Y's foot (6793, cell 3) | line y 3730-3731 on three columns at four cells, drawn 3729 |
+| 7 | the third pull-down's neck box and pocket, east edge (6822, 6823, 6830, 7069, 7070, 7232, 7233: no line) | the cuts y 3848-3852 lie along the wire's south edge; rows y 3858, 3864: line x 13821-13825 at four cells, drawn 13820 |
+| 1 | the east gate's plate wing, north edge (6854) | the tie box's south band: Ambiguity 308's place, not a new reading |
+| 1 + 3 `other` | the contact boxes under the lower rail, south edge (6881; 6855, 7081, 7243) | the clean shot has a line at y 3965 under the boxes and none between them (`tools/tr1_r102.py col 3900 3985 14050 3895 3990 13940 3895 3990 --raw --cells 4`: at x 14050 pink from y 3911 to y 3972); the metal shots' line y 3966-3968 is that and the rail's edge together. Drawn 3958, 3 px inside the line's north side |
+| 1 | the VSS arm's neck, west edge (7050, cell 2) | rows y 3726, 3733: lines x 13934-13935 and x 13953-13956, drawn 13938-13950; the row y 3719 is in the node's south edge |
+| 1 | the west pad, north edge (7193, cell 1) | the line y 3853-3854, at all four cells: the one line between the wire and the pad that run 3's review could not decide (Not done) |
+| 2 | the node's arm, west end under the thin metal (7216, 7217: no line) | the wire joins it from the west there; no edge to see |
+| 7 | east of the cells: a pad's north edge under its metal (6137); two tabs inside tie boxes (6171 x3, 6569); two necks (6559, 6580) | the pad's rounded outline in chip 2's stripped shot fits the drawn square (`r4_e1.png`; the line y 3558-3560 is the row north of it); the necks: lines x 14265-14266 / 14285-14286 and x 14395-14397 / 14414-14416 on the rows y 3722-3730, drawn 14268-14282 and 14397-14411 (the flagged rows lie in the box floor's and the band's edge lines) |
+| 5 `other` | B's bar north edge (6165), gate A's foot east edge (6667), cell 3's west pad south edge (6712), the node under the rail on south, east edge (7009, 7174) | each line is another drawn shape's (a diffusion's edge, the foot's own column, the thin metal's south edge line, `rst_lat`'s column: on the row y 3784 the clean shot is tan to x 14018 and has two lines, x 14027 and x 14033-14036) |
+
+Not looked at in this piece: anything the flag tool does not cut (edges inside a union of shapes, paths, `?` items, the
+metals), and cells 3-1 in views (their cuts only).
+
 ## Ports
 
 `ports.d/tr1.txt`: six poly ends at y 3650, the inputs and outputs of A, B and C; all six are met by `eof`'s and `cdp4`'s
@@ -294,8 +401,16 @@ Nothing is undrawn in the row. What is left, all in `trace/eof.txt` (the region'
 - From run 3's review, not decided: between the wire of the third pull-down and the west pad (x 13826-13852, y 3848-3856
   in cell 4; drawn as two nets 15 px apart) the photos show one line of 6 px in a metal's margin, and field between the
   two was not shown. Both readings leave the nets apart unless the pad's poly lay on the wire, for which there is no sign.
-- R16 for `eof`'s channels is done in this row (run 3). Its next regions are other prefixes' (`tools/bc2_r16eof.py`):
-  `bc1` (41 channels, x 7236-8797, y 14990-16253), `bc3` (29), then the small places.
+- R16 (run 3), R11 and R102 (run 4) are done for what `trace/eof.txt` draws in this row. R11's next places for
+  `trace/eof.txt` are other prefixes' (`tools/padjoin.py --file eof`): `lc1`-`lc3` three contacts ((5537,7561),
+  (4768,9560), (4752,9688)), `cdp2` two ((8726,6176), (8727,6717)), `bc3` one ((8350,17248)), and ten in no tracing
+  region's row yet named: (12651,7083), (11633,6928), (11068,6714), (11327,6910), (13173,17863), (12849,17863),
+  (11331,17690), (11288,17431), (11244,16389), (15580,5108).
+- Read in run 4 and left as drawn, each within about 3 px of where its line puts it: the contact boxes under the lower
+  rail (west edge: tan from x 13904, drawn 13907; south edge: line y 3965, drawn 3958) and gate A's south column
+  (lines x 13931 and x 13959, drawn 13937-13954).
+- R81 names the 18 ties of this row that run 2 made firm by a width measure (`tools/tr1_band.py`): not re-read with
+  the fringe test (`tools/larr_hjoin.py fringe`) yet.
 
 ## Review
 
