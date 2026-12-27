@@ -164,7 +164,7 @@ C 8056,14960
 P 8048,14960 x8255 y14913 x8650 w=20      # dec00_n: right, up, right under R1 and the R2 feeder
 C 8642,14910
 M 8642,14898 y14973                       # thin vertical down the right side of R2 (eof draws it on from y 15050, piece dec00)
-?M 8642,14969 y15025                      # over inverter U's tie box (8626-8650, 14973-15003): no line shown to be the metal's own (run 2; R41; eof's Ambiguity 359)
+M 8642,14969 y15025                       # over inverter U's tie box (8626-8649, 14974-15008), as wide as the metal: was ?M (run 2). Run 8 (2026-12-27; notes, "Run 8"): read against the build's copies with no metal over them (lc1's -3756,-7309, column A's -1043,427): chip 1's clean shot is protected over the whole box (cream 188-193 against 70-96 in the open) and its fringed shot has the metal's east margin line x 8658 on 59 of 65 rows (0-6 at the open copies); in both metal shots the east line stands at x 8652-8653 on the centre rows (8649-8650 in the open) and on all ten rows of the north ring; no pad, no hole. Not shown by a line of the metal's own: y 14997-15011 (tools/bc1_r12_m.py)
 M 8642,15021 y15060
 C 8100,14913
 P 8090,14913 x8210 y14870 x8500 w=20      # dec10_n: right, up, right under R1 (eof draws it on east to the pad (8792,14870), piece r14870)
