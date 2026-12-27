@@ -26,8 +26,9 @@ every stretch. --chip 1 or --chip 2 tests that chip's metal shot alone (chip 2 h
 enough to pass the test, trap 30, so "neither passes" can miss a gap that chip 1 shows; a blot on one chip
 gives a stretch here that the other chip does not have). A piece that leans 4 px or less over its length
 is tested as a straight one on its mean line.
---best THR replaces the follower's test by tools/tl3_thin.py's: the brightest 3x3 mean of red anywhere
-across the piece's drawn width (and 2 px beyond each side) must reach THR (176 in the guide's trap 27);
+--best THR replaces the follower's test by one like tools/tl3_thin.py's: somewhere across the piece's drawn
+width (and 2 px beyond each side) a 3x3 mean must be metal's yellow, red THR or more (176 in the guide's
+trap 27) with green 128 or more (tl3_thin.py tests red alone, which open poly can pass in chip 1);
 a thin metal that lies half on a poly column or on a box's ring passes this where the median of 7 px
 fails, and 20 px of bare ground between two metals does not (ground about 126-165 in red). With it each
 stretch carries the mean colour of both metal shots on the centre line (3 px across), for telling orange
@@ -226,12 +227,13 @@ def main():
             h = int(round(w / 2)) + 3
             for A in (A2, A1):
                 if k == 'v':
-                    blk = np.asarray(A[a0 - 1:a1 + 1, c - h:c + h + 1, 0]).astype(float)
+                    blk = np.asarray(A[a0 - 1:a1 + 1, c - h:c + h + 1, :2]).astype(float)
                 else:
-                    blk = np.asarray(A[c - h:c + h + 1, a0 - 1:a1 + 1, 0]).astype(float).T
+                    blk = np.asarray(A[c - h:c + h + 1, a0 - 1:a1 + 1, :2]).astype(float).transpose(1, 0, 2)
                 m = (blk[:-2] + blk[1:-1] + blk[2:]) / 3            # along the line
                 m = (m[:, :-2] + m[:, 1:-1] + m[:, 2:]) / 3         # across it
-                res.append(m.max(axis=1) >= best)
+                # yellow, not red alone: chip 1's open poly reaches red 171-189 with green about 100 (review round 14)
+                res.append(((m[:, :, 0] >= best) & (m[:, :, 1] >= 128)).any(axis=1))
             if chip:
                 return ~res[0 if chip == 2 else 1]
             return ~res[0] & ~res[1]

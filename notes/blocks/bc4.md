@@ -24,12 +24,14 @@
   reading rests on chip 1 (its lines, and the clean shot's protected centre). No pad, no hole ("Run 12"). `eof_w17427` = NOR(`bc2_e15343`, `eof_w17290`) is still INPUT?: the same
   wire has four `?M` in `trace/bc2.txt` (y 15840-16246, `bc2`'s region), over the same builds 608 px north.
 - **Run 13 (2026-12-27; R53): no metal of the region is drawn through a gap or through a pad it does not reach.**
-  Every flat metal of 40 px or less in x 9000-11000, y 16300-18550 (226 straight pieces, all files) had the two-chip
+  Every flat metal of 40 px or less in x 9000-11000, y 16300-18550 (228 straight pieces, all files) had the two-chip
   test along its whole length and 30 px past each end (`tools/bc4_r53.py`): each stretch of 20 px or more without
   metal in both chips under drawn metal is a box or an edge that an earlier run read, a pad's ring, or one of two
   places read here (the thin metals x 9898 and x 9899 where they arrive at the pads of gate 2 and gate E'); the eight
   pads a line runs through have the ring and nothing else on both sides; R53's named suspects are gaps in the photos
-  and gaps in the trace. Nothing changed for R53. One shape for R102: the E rail's step at y 17186-17230 ("Run 13").
+  and gaps in the trace. Nothing changed for R53. Three shapes for R102 (geometry only): the E rail's step at
+  y 17186-17230, and the M rail's two widenings over its lands at y 17206-17290 and y 17436-17500, drawn in
+  `trace/eof.txt` after review round 14 ("Run 13").
 - Uncertain items left in the region: none in `trace/bc4.txt` or `trace/eof.txt`; in `bc2`'s file,
   `?D 9245,16922:9262,16942` (the tab of T14 onto the capacitor `cap16b`: read in run 11 as joined, not edited).
 - This file had no Status until run 6; its first line said "Nothing of this region's logic is traced yet", which had
@@ -1225,11 +1227,18 @@ git); every figure names its command. Commands are run from the repository's roo
   (9844,17205) at y 17188-17222 and goes on south as x 9829-9884 (`eof`'s `M 9830,17225:9884,17530`). The old piece
   drew metal at x 9810-9828, y 17226-17265, where there is none, and left out x 9858-9884, y 17188-17225. No
   connection changed (below).
+- **Geometry (review round 14): the M rail's two widenings east over its lands**, in `trace/eof.txt`:
+  `M 9682,17206:9707,17290` and `M 9686,17436:9707,17500`. The rail (drawn x 9640-9686 and x 9640-9690) has its east
+  edge line at x 9708-9711 in both chips on y 17218-17282 and on y 17440-17496, and at x 9689-9692 above, between and
+  below (`tools/areg_r6.py ext 17170 17330 8 9620 9730` and `ext 17400 17560 8 9620 9740`; the rows y 17448-17472 cross
+  the oval contact's ring). No other metal touches either widening. No connection changed ("Review", round 14).
 
 ### How it was read (R53)
 
 `tools/bc4_r53.py` (new) reads the flat `M` and `C` items of every trace file (no placed cell has metal in the
-region) and works on the straight pieces of paths, rectangles and polygons 40 px wide or less: 226 pieces.
+region) and works on the straight pieces of paths, rectangles and polygons 40 px wide or less: 226 pieces when the
+run was reviewed, 228 with the M rail's two widenings. The counts below are of the tool as it stands after round 14
+(its `--best` test asks for yellow, red and green: below).
 
 - **`list 9000 16300 11000 18550`**: 13 contacts lie on a piece 30 px or more from both ends of its path (a line drawn
   through a pad). In the region: `eof`'s seven, (10353,17127), (10441,16650), (9962,16344), (10094,16866),
@@ -1252,9 +1261,11 @@ region) and works on the straight pieces of paths, rectangles and polygons 40 px
   of the pad square (9227,16735), is 17 bare px of 20 to `bc4`'s metal x 9184).
 - **`test 9000 16300 11000 18550`** runs the follower's metal test (median of 7 px across, red over 177 and green over
   128, as `tools/tl5_tracks.py`) along each piece and 30 px past its ends, and prints the stretches of 20 px or more
-  where neither chip passes and 20 px or more lie under drawn metal: 81. That test fails on a thin metal that lies
-  half on an edge, so the same with **`--best 176`** (the brightest 3x3 mean across the drawn width, `tools/tl3_thin.py`'s
-  test: bare ground, 126-165 in red, fails it too): 38 stretches of 20 px or more, at these places in the region:
+  where neither chip passes and 20 px or more lie under drawn metal: 82. That test fails on a thin metal that lies
+  half on an edge, so the same with **`--best 176`** (some 3x3 mean across the drawn width with red of 176 or more
+  **and green of 128 or more**: `tools/tl3_thin.py`'s test with the follower's green added after review round 14,
+  because chip 1's open poly reaches 171-189 in red with green 96-104, as at x 9250-9256, y 16735; bare ground,
+  126-165 in red, fails it too): 38 stretches of 20 px or more, at these places in the region:
 
   | Place | Stretches (y) | What it is |
   |---|---|---|
@@ -1266,10 +1277,11 @@ region) and works on the straight pieces of paths, rectangles and polygons 40 px
   | the thin metal x 9888-9909 | 16977-17027 | **at the pad of gate E': read here** (below) |
   | `bc4`'s metal x 9184 | 17017-17036 (20 px) | the ring of its end pad (9183,17040): `bc2_r11.py`: 22 and 21 px (a ring of 16 and 15 with a dim shoulder inside), the clean shot protected to the centre; south of the pad open poly, no metal |
 
-  At 14 px or more the same test gives 184 stretches: the rings of the pads (14-22 px, on the side a line arrives
+  At 14 px or more the same test gives 189 stretches: the rings of the pads (14-22 px, on the side a line arrives
   from), the bars over boxes above, and bars of 14-19 px over rows' edges. None of 25 px or more lies beside a pad
   but the two read here.
-- **One chip alone** (`--best 176 --chip 1 --min 20`, then `--chip 2`: chip 2 has bare ground that passes the test,
+- **One chip alone** (`--best 176 --chip 1 --min 20`, then `--chip 2`: 94 and 69 stretches, the both-chip ones and
+  the pads' among them; chip 2 has bare ground that passes the test,
   trap 30, and either chip has blots). Where one chip is dark for 20 px or more away from a pad and the other is not,
   the other chip's two edge lines were read across the stretch (`tools/eof_edgepair.py XW XE Y0 Y1 --layers
   metal,metal1,acid1b`, the lines' x from a plain stretch beside it; `tools/eof_hpair.py` for the two rows):
@@ -1285,8 +1297,23 @@ region) and works on the straight pieces of paths, rectangles and polygons 40 px
   | x 9056, y 16665-16720 | both, by the median test only | west line on 56 of 56 rows in both; body never dark (`tools/tl3_thin.py 9048 9064 16660 16725 --thr 176 --min 8`) | east line on 13 rows |
   | y 17605, x 9330-9415 | chip 1 (a blot, 74 px) | chip 2: 86 of 86 columns, body bright throughout | - |
   | y 17562, x 9365-9395 | chip 1 | chip 2: 26 of 31, body bright throughout | no pair; north line on 4 columns |
+  | x 10484 (lines x 10474, 10495), y 16625-16658 | chip 2 (16631-16652) | 34 of 34 in both | east line on 34 rows (its own, x 10493-10494), west on 10: no control here |
+  | x 10484, y 16685-16715 | chip 2 (16690-16710) | 31 of 31 in both | east line on 31 rows, west on 0: no control here |
+  | x 10484, y 17172-17208 | chip 2 (17177-17203) | 37 of 37 in both | no pair; east line on 10 rows, west on 1 |
+  | x 10484, y 16280-16312 (across the region's north edge) | chip 1 (16282-16304) | chip 2: 28 of 33; chip 1: 15; the west line on all 33 rows in both, no row with neither | none |
+  | x 9271 (lines x 9258, 9283), y 16902-16932 | chip 2 (16908-16927) | chip 2: 31 of 31; chip 1: 24, the east one alone on 7 | - |
+  | x 9142 (lines x 9131, 9153), y 16685-16723 | chip 1 (16690-16718) | chip 2: 39 of 39; chip 1: 30, the east one alone on 9 | none |
+  | x 9899, y 16695-16805 | chip 2 (16700-16727, 16759-16801), chip 1 (16734-16755) | chip 2: 111 of 111; chip 1: 75 | - |
+  | x 9899, y 16886-16946 | chip 2 (16891-16944) | chip 2: 56 of 61; chip 1: 48 | - |
+  | x 10008 (lines x 9997, 10019), y 16452-16482 | chip 1 (16458-16477) | 31 of 31 in both | none |
 
-  The track x 9099 at y 16666-16718 is `eof` run 127's reading (the same blot of chip 1; `trace/eof.txt` 1729-1736).
+  The last nine rows were added after review round 14, which found the table short of what the two lists hold (the
+  reviewer read x 10484, x 9271, x 9142, x 9552 and x 9899 itself, all continuous: at x 10484 with the lines of the
+  `acid` shot's margins as well, 60 of 61 rows, and the gap at x 10397 as the control, where the lines break for 22-26
+  rows). The table now holds every stretch of the two lists that is not at a pad, not one of the both-chip table's and
+  not on `bc2_e15343`'s metal (run 12's A-F, C among them: x 9552, y 16623-16649), but for `bc2`'s part of x 9898
+  north of y 16300 and the track x 9099 at y 16666-16718, which is `eof` run 127's reading (the same blot of chip 1;
+  `trace/eof.txt` 1729-1736). The thin metal x 9898 at y 16285-16305 is the north end of the stretch read below.
 - **R53's named places** (`tools/tl5_tracks.py v X Y0 Y1`): no metal in both chips at x 10397, y 16485-16557 and
   y 16267-16299; x 10268, y 16875-16904; x 10311, y 16918-16947; x 10441, y 17175-17230; and x 10441, y 15790-15822
   (`bc2`'s region). At none of them does any file draw metal (a point test against every drawn `M`: (10397,16520),
@@ -1344,8 +1371,15 @@ at about (9829,17222). `C 9844,17205` and `C 9853,17256` lie inside the metal as
    --clean`, E arm), where a pad's own line usually has one. The clean shot is protected through it and has one dark
    line there: read as the east edge of the pad's poly box under the arriving metal (as `bc2` run 17 found at
    (10048,16172)). Not excluded by a view; those wires are `regs`' and `trunks`'.
-5. Not tested: pieces that lean more than 4 px (`trunks`' 35 px diagonal at (10253,18070)), metals wider than 40 px,
-   and metal in placed cells (none in the region).
+5. Not tested: pieces that lean more than 4 px (`trunks`' 35 px diagonal at (10253,18070): the reviewer of round 14
+   looked at it, continuous), metals wider than 40 px, and metal in placed cells (none in the region).
+6. **The rails' outlines were not surveyed** (round 14): the two widenings of the M rail were found by the reviewer in
+   a view, not by a tool of this run. The rails wider than 40 px, the horizontal rails among them, may have other
+   widenings and steps that are not drawn: R102's kind, geometry, for the run that takes R102 here
+   (`tools/areg_r6.py ext` down each rail).
+7. At x 10484, y 16625-16715 the clean shot has an east line of its own within 2 px of the metal's, so the clean shot
+   is no control for the east line there; the west line (which the clean shot has on 10 of those 65 rows) and the
+   reviewer's control at the gap x 10397 carry it.
 
 ## Ports
 
@@ -1364,7 +1398,9 @@ thin metal: the classes of ground in the clean shot, `tools/bc4_patch.py`, again
 1. **Nothing uncertain is left in `trace/bc4.txt`** (run 12), **and R53 is done for the region** (run 13: "Run 13";
    `tools/bc4_r53.py list|test|ends X0 Y0 X1 Y1` is the method for `bc2`'s and `bc3`'s regions). What the region still
    has for a run of this claim is **R102**: the strong flags of `tools/bc1_r16.py` in `eof`'s rectangles here
-   (10460-10760 x 16600-18540, 9290-9990 x 16300-17545). Its item named two rail pieces: `bc4`'s E-rail piece is
+   (10460-10760 x 16600-18540, 9290-9990 x 16300-17545), and the outlines of the rails wider than 40 px
+   (`tools/areg_r6.py ext` down each: review round 14 found two undrawn widenings of the M rail, drawn since, and no
+   run has surveyed the others). Its item named two rail pieces: `bc4`'s E-rail piece is
    redrawn (run 13); the M rail's piece y 17540-18520 (`trace/bc2.txt` line 961, drawn x 9642-9694; probably 6 px east,
    as `bc2` run 17 found further north) and the VCC lands under it are `bc2`'s file and not measured.
 2. Not this claim's, for a run of `bc2` (R12, R41): **the four `?M` of the same wire in `trace/bc2.txt`** (lines 820-828:
@@ -1881,6 +1917,60 @@ the trace file and the helper tool):
 Recorded 2026-12-26 23:57 +0000.
 
 Round 13 (at 9f573654): no findings that change a connection.
+
+### Round 14 (full review), 2026-12-27: run 13, a batch of four pieces (R53 for the region; the two places beside a pad; the E rail's step)
+
+A fresh Claude Fable 5.2 agent, on commit dfb02e25, images in `cache/scratch/bc4/review-14/`. Told the claims (piece
+1: no drawn metal of 40 px or less in the region lies over bare ground or runs through a pad it stands off from, with
+the ten through pads, the end pads and the counts of `tools/bc4_r53.py`; pieces 2 and 3: the thin metals x 9898 and
+x 9899 continuous onto the pads of gate 2 and gate E'; piece 4: the E rail's step as the polygon) and to suspect,
+hardest first: piece 2 (traps 30 and 27 (b): 82 rows where neither chip shows the body, the lines perhaps the edges
+of what lies beneath); piece 3's corner onto the pad; whether the tool sees every thin metal and every pad a line
+passes; the through pads (10441,16650) and (9965,16952), which have no bright centre in chip 2; the bus-row pads at
+x 9764-9777 with their double ring line; `bc4`'s end pads; the test's floor; piece 4's outline. It re-ran the run's
+tools with other thresholds and a scan of its own that asks for yellow in both chips, read `eof_edgepair.py`,
+`bc2_r11.py` and `areg_r6.py ext` at the places named, and looked at 17 views (`p2_*`, `p3_*`, `p4_*`, `tp_10441`,
+`tp_9965`, `bus_pads`, `b10484`, `c10484`, `m9899`, `diag`, `rail9663`).
+
+Findings, two; **neither changes a connection**:
+
+1. **The M rail has two widenings east over its lands that `trace/eof.txt` did not draw** (not of this run's
+   commit): at y about 17208-17286 (east edge x 9708-9711; drawn x 9640-9686, `eof.txt` 7817) and y about 17440-17497
+   (edge x 9711; drawn to x 9690, `eof.txt` 8114). **Geometry only** (the rail's own metal over its own land; no other
+   metal touches either: `review-14/rail9663.png`). **Confirmed** (`tools/areg_r6.py ext 17170 17330 8 9620 9730`: the
+   east edge line at x 9704 and 9701 at y 17210, x 9708-9711 on y 17218-17282, x 9689 from y 17298; `ext 17400 17560 8
+   9620 9740`: x 9704 and 9702 at y 17432, x 9709-9711 at y 17440, 17464 and 17480-17496, x 9669-9690 from y 17504;
+   the west edge x 9634-9635 throughout). Fixed in `trace/eof.txt`, a commit of its own (981ebe0d):
+   `M 9682,17206:9707,17290` and `M 9686,17436:9707,17500`.
+2. **The brightest-across test asked for red alone, and the one-chip table was short.** Chip 1's open poly reaches
+   171-189 in red (green 96-104, blue 48-51; x 9250-9256, y 16735), so `--best 176` could pass open poly as metal;
+   and the lists hold one-chip stretches the table did not name: x 10484 at y 16631-16652, 16690-16710 and
+   17178-17203, x 9271 at y 16908-16927, x 9142 at y 16690-16718, x 9552 at y 16623-16649, x 9899 at four places. The
+   reviewer read each: continuous. **Notes and tool only. Confirmed.** Fixed: `tools/bc4_r53.py --best` asks for green
+   of 128 or more as well (the lists run again: 82, 38 and 189 where the notes had 81, 38 and 184; the both-chip table
+   is unchanged); every stretch of the two one-chip lists away from a pad read with `tools/eof_edgepair.py` and
+   entered in the table (nine rows added, two of them not in the reviewer's list: x 10484 at y 16282-16304 and x 10008
+   at y 16458-16477), all continuous; Ambiguities 6 and 7.
+
+Checked and found correct by the reviewer: pieces 2 and 3 (the two edge lines down to each pad's ring in both chips,
+none of them the clean shot's); piece 4 (the block's west strip ends at y about 17216, drawn 17223; its east edge
+x 9881-9884; both `sameconn.py` forms identical); piece 1: the same ten through pads, each with the ring and then
+metal on the drawn sides; the bus-row pads' second line is the poly pad's outline; `bc4`'s three end pads have rings
+of 20-23 px; no free end with metal beyond it; the diagonal the tool does not test is continuous (`diag.png`). Could
+not check: the centre rows over boxes (trap 27), gaps under about 8 px, the rails wider than 40 px and the horizontal
+rails for further widenings.
+
+Connections before and after the fixes (commit dfb02e25 against the fixed tree: two rectangles added to
+`trace/eof.txt`; the notes; the helper tool):
+
+    tools/t.sh bc4 sameconn.py dfb02e25            ->  connections identical
+    .venv/bin/python tools/sameconn.py dfb02e25    ->  connections identical
+
+(916 nets and 1658 transistors, and 2580 nets and 5421 transistors with 0 errors and 0 warnings, before and after.)
+
+Recorded 2026-12-27 02:28 +0000.
+
+Round 14 (at dfb02e25): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `eof` runs 108-131, 2026-12-10)
 
