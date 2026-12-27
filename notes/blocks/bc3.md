@@ -520,13 +520,15 @@ two placings), `r6_x3.png` (9x), `r6_u1.png` (the unit), `r6_c1.png` (9x, `u1596
 with a frame (`P 7225,16531:7270,16551`, `P 7266,16528:7284,16561`), and two ties drawn uncertain: the row to the tongue (`?D
 7270,16533:7292,16549`, `?B 7268,16531:7286,16551`) and the load plate's west end to the tongue (`?D 7294,16535:7313,16549`, `?B
 7301,16532:7315,16552`). Now: `P 7225,16531:7310,16551` (the row, on east through the box into the plate, which begins at x
-7303), `D 7284,16518:7298,16550` (the tongue) and `B 7266,16522:7306,16561` (the box, to its frame). One poly through one buried
+7303), `D 7284,16518:7298,16550` (the tongue), `B 7266,16522:7306,16561` (the box, to its frame) and `P 7292,16560:7310,16567` (the
+plate's poly on west along the box's south side: review round 7, item 2 below). One poly through one buried
 contact, as `eof`'s review round 50 had proposed from the faint line across the tongue. Row, plate and node were one net through
 the two uncertain ties and are one net now.
 
 **No copy of the build is known.** `tools/findcell.py 7256 16512 7326 16572 --min 0.6 --orient 0,m0,180,m180 --layer acid1b`: the
 other placing 0.95, then 0.70 (`bl1_invb`'s two ties, mirrored) and 0.67 (`u15960`'s and `u16175`'s ties, mirrored): other
-builds. Run 5's search in the metal shot found the same. So each side is read at its own place, at both placings, against
+builds. The exit box alone (`7258 16516 7300 16566 --min 0.75`, the same orientations and shot): the other placing 0.91, then
+0.76-0.77 at scattered places of other shapes. Run 5's search in the metal shot found the same. So each side is read at its own place, at both placings, against
 controls read by the same command.
 
 **Along the row** (y 16538-16546; `tools/bc4_patch.py row LAYER 7256 7328 16538 16546`, and `16863 16871` for `ga`), west to east:
@@ -544,21 +546,33 @@ it, where it is not used.
    -1278,499:bl1C`): band 172-182, saddle 151, stripe 163, saddle 125, centre 181-188; 147, 164, 126, 185-189; 149, 172, 134,
    175-181; 138, 179, 127, 183-192. A bare tongue has no line across it (`u15960`'s, `notes/blocks/bc1.md`, "Piece C"). The
    second saddle lies at the level of the row's and the plate's north edges.
-2. **The centre's south side is a box's ring, not a diffusion's end** (`tools/tr1_band.py col 7293 16544 16568 --half 2 --layers
-   acid1b --offsets "0,0 0,325"`): 9.1 px at half depth with two minima (68 and 60, y 16556 and 16559); 8.9 px (80, 74). A plain
-   diffusion edge facing field under the same rail, the supply strip's west edge (`row 16583 7304 7330 --half 3`): 7.2; 7.6 px,
-   one minimum. Pink field lies beyond the ring (172/101/96 on x 7294-7310, y 16566-16572).
-3. **East, the plate: one band, no wider than that ring.** `tools/tr1_band.py row 16542 7292 7312 --half 4 --layers acid1b`: the
-   centre 196, the floor 59, the plate's end 225, 9.2 px at half depth; `ga` 198, 67, 220, 9.6 px (two minima 4 px apart, 67
-   and 70, with 73 between). The floor is flat (59-61 on x 7301-7304; `ga` 66-72 on x 7301-7305) and the cream begins at once (140, 179, 205 on x 7307-7309;
-   `tools/bc4_patch.py row acid1b 7262 7328 16538 16546`).
-   Against it: (a) the same box's ring where it faces field, 9.1; 8.9 px (item 2); (b) the firm poly entries of the four ties of
-   item 1, from the centre to the plate (`col 7349 16002 16030 --half 2`, the four offsets): 11.6, 11.2, 11.1, 9.8 px; (c) a
-   single edge under one poly, the active's edge under the plate (`row 16542 7311 7327 --half 4`): 5.6; 5.6 px. The band has no
-   room for a poly end, field and the ring. And **a free end of this poly has no line and has pink at once**: down the plate's
-   west end to its south end (`tools/bc1_r12.py acid1b col 7311 16556 16578 2 --ch rgb`) cream 218-224 in red to y 16562, then
-   210/145/97, 182/117/88, 158/99/89 and pink, 156/109/107, 164/121/117, with no dark sample; `ga` falls the same way (208/149/106,
-   184/124/88, 151/101/64) and runs into open colours from y 16570 (155/145/81), so pink is seen at `gb` only.
+2. **The centre's south side is a box's ring with the plate's poly beyond it** (corrected after review round 7: this said the
+   ring faces field). `tools/tr1_band.py col 7293 16544 16568 --half 2 --layers acid1b --offsets "0,0 0,325"`: 9.1 px at half
+   depth with two minima (68 and 60, y 16556 and 16559); 8.9 px (80, 74). A plain diffusion edge facing field under the same
+   rail, the supply strip's west edge (`row 16583 7304 7330 --half 3`): 7.2; 7.6 px, one minimum. South of the ring lies **a
+   strip of poly, y 16562-16566, that runs west from the plate's west end** (found by the reviewer): along y 16564 in the clean
+   shot (`tools/bc1_r12.py acid1b row 16564 7274 7322 2 --at 0,0:gb --at 0,325:ga --ch rgb`) 171-193/110-127/85-96 on x 7292-7296,
+   201-210/136-144/103-111 on x 7298-7304, the plate's end 210/146/97 at x 7310, with no line where the band x 7299-7306 would
+   cross; `ga` 171-197/126-140/95-110 from x 7284 to x 7304. It is brighter than the line north of it (75-88 on y 16554-16560) and
+   than the pink field south of it (165-177/87-104/80-116 from y 16568, green not over blue: `col 7296 16548 16576 2`, `col 7302`).
+   Both metal shots have the plate's south edge line under the rail's edge there (`tools/bc1_r12.py metal,metal1 col 7306 16552
+   16578 2`: lowest 36; 64 and 88; 62 on y 16566-16570). West of x 7289 the clean shot is in the open and the strip's west end is
+   not placed (x 7277-7292; `ga`'s reaches x 7283). So the plate's poly lies along two sides of the box.
+3. **East, the plate: one band, and the plate's poly on both sides of the box's corner.** `tools/tr1_band.py row 16542 7292 7312
+   --half 4 --layers acid1b`: the centre 196, the floor 59, the plate's end 225, 9.2 px at half depth; `ga` 198, 67, 220, 9.6 px
+   (two minima 4 px apart, 67 and 70, with 73 between). The floor is flat (59-61 on x 7301-7304; `ga` 66-72 on x 7301-7305) and the
+   cream begins at once (140, 179, 205 on x 7307-7309; `tools/bc4_patch.py row acid1b 7262 7328 16538 16546`). The firm poly
+   entries of the four ties of item 1, from the centre to the plate (`col 7349 16002 16030 --half 2`, the four offsets), read
+   11.6, 11.2, 11.1, 9.8 px; a single edge under one poly, the active's edge under the plate (`row 16542 7311 7327 --half 4`),
+   5.6; 5.6 px. **The width does not by itself exclude a gap** (review round 7): the node's strip and the plate's north edge,
+   which the trace draws 7 px apart, read 8.7-9.9 px by the same measure (`tools/tr1_band.py col 7311 16514 16538 --half 1
+   --layers acid1b`, and x 7308, 7314, both placings), and the ring of item 2 does not face field. What carries the east side:
+   the band is not the plate's end, since the plate's poly runs on past it along the box's south side (item 2), as the plate of
+   `u15960`'s load runs round its tie box as an L; and the line across the tongue (item 1) lies at the level of the plate's and
+   the row's north edges. A free end of this poly looks otherwise: the plate's south edge at its west end has no dark line and pink at once
+   (`tools/bc1_r12.py acid1b col 7311 16556 16578 2 --ch rgb`: 218-224 in red to y 16562, then 210/145/97, 182/117/88, 158/99/89
+   and pink, 156/109/107, 164/121/117; `ga` falls the same way, 208/149/106, 184/124/88, 151/101/64, and runs into open colours
+   from y 16570, 155/145/81, so pink is seen at `gb` only).
 4. **West, the row: the line the poly crosses is lighter and narrower than the poly's own edge.** `tools/tr1_band.py row 16542
    7257 7274 --half 4 --layers metal,metal1,acid --offsets "0,0 0,325"`: the line x 7266-7270 is 5.5; 4.1 px at half depth in
    chip 2's metal shot (lowest 84; 90), 4.7; 4.7 in chip 1's (76; 73), 4.5; 4.5 in chip 2's stripped shot (82; 91). The row's own
@@ -587,8 +601,12 @@ it, where it is not used.
    be), where the box's south ring is 65/59/39 and T14's lines 80/59/43 and 84/70/30. But the single edge under the plate reads
    71/42/33; 81/41/39, nearly the same, so the hue does not separate a line under this poly from field (`tools/bc4_patch.py mean
    acid1b`, the rectangles x 7300-7304 and x 7319-7320, y 16538-16546; `tools/bc4_cmp.py acid1b gb 7288 7324 2 16516 16572 2`: the
-   same hue down the band's whole length, y 16526-16550). The east side rests on item 3: the width, the flat floor, and a free
-   end's look. A strip of field under about 3 px inside the band is not excluded.
+   same hue down the band's whole length, y 16526-16550; the reviewer found the same hue on the poly side of `u15960`'s firm
+   entry, 94/48/46). **A poly end with a gap inside the band is made unlikely, not excluded** (review round 7): the width does not
+   separate the two (item 3), and no certain two-net junction of this cell under the rail was found to set against it (trap 46).
+   The east side rests on the plate's poly lying along two sides of the box and on the line across the tongue.
+   **Nor is it decided on the east whether one poly runs through or the plate's end enters the box**: the band is 9.2-9.6 px
+   where the two lines of `bc4`'s T14, a certain through-poly, are 5.9 (item 6 sets T14 against the west line only). Same net.
 3. **The east side is read in the clean shot alone**: both metal shots have the rail's edge line on x 7290-7300 and its metal
    east of it, and both fringed stripped shots have fringes there (chip 1's has the band dark red, 49-58, red over green by
    15-33, `tools/tcw_fringe.py row 16542 7294 7324 acid1b,acid1 --half 3`; not controlled).
@@ -601,6 +619,11 @@ it, where it is not used.
    7289) and shows one dark band of 18 px (x 7270-7288) with a shoulder; not used.
 6. The tongue's west edge (x 7284) is the heavy line's east side in the metal shots; its east edge (x 7298) the band's west
    side in the clean shot. No size depends on them.
+7. **The tongue's way from the strip into the box is read in the clean shot alone** (item 1): chip 2's metal and stripped shots
+   have a black band of 10 px on the columns they see (x 7284-7289, y 16520-16530), where the clean shot, protected from x 7289,
+   has the two saddles (noted by the reviewer as not checked in a second shot).
+8. The strip of item 2 is drawn to x 7292, where both placings have it; how far west it runs under the box's south line is not
+   seen (the frame's bottom line runs on west to x 7266 in chip 2's metal shot, item 5).
 
 ## Ports
 
@@ -782,6 +805,40 @@ No geometry changed after the round: comments in `trace/eof.txt` and wording her
 `connections identical`; `.venv/bin/python tools/sameconn.py d7bf9188`: `connections identical`.
 
 Round 6 (at d7bf9188): no findings that change a connection.
+
+**Round 7** (full review of run 6's piece, 2026-12-27, recorded 19:25 +0000; one fresh agent on Claude Fable 5.2, at commit
+`40ababa6`). One re-read piece in `trace/eof.txt`: the exit of the cell `eof_sdrv`, both placings (the two ties redrawn as one
+buried-contact box). Told to suspect: whether the plate's poly reaches the tongue through the one band on the east (read in the
+clean shot alone, its floor the hue of dimmed pink); whether the row reaches it on the west (two lines 11 px apart with a bright
+cell between: a field gap's look; whether the cell is closed, whether the line x 7266-7270 is a poly's end); whether the centre is
+a box at all or a bare tongue's end; one poly through or two ends; the drawn extents (the tongue, the box against other nets, the
+row short of the active area); anything left out between the strip and the row; whether the placings are alike. Checked with 11
+images (10x views of both placings, overlays) and by re-running `tools/tr1_band.py`, `tools/bc1_r12.py`, `tools/findcell.py`,
+`tools/sameconn.py`, `tools/unsure.py`, with `tools/px.py` and a pixel-grid script of its own. Found correct: every number re-run,
+at both placings; the line across the tongue (107-116 on x 7286-7294, the stripe above it tan, not pink); the west side (the
+light line shallow and narrow, the cell closed south by a continuous line and not field in hue, the heavy line single); the
+centre's open part not field (chip 2's stripped shot, red over green by 24-36 against -12 to 3); the extents (the box touches
+no other net, the row ends 9 px short of the active area); nothing undrawn by `tools/opendiff.py`. Not checked: the tongue's way
+from the strip in a second shot (Ambiguity 7); poly over the lines themselves; `tools/bc4_patch.py`, `tools/bc4_cmp.py` and
+`tools/tcw_fringe.py` (their numbers checked with `tools/px.py`). Three findings, none changing a connection:
+
+1. **A strip of poly south of the box was not drawn** (geometry only): y 16562-16566, from the plate's west end round the box's
+   south-east corner to x 7292 (`ga`: to x 7283), poly-coloured in the clean shot, with the plate's south edge line in both metal
+   shots; the notes' item 2 had field there. Confirmed (`tools/bc1_r12.py acid1b row 16564 7274 7322 2 --ch rgb` and the columns
+   of item 2, both placings): drawn, `P 7292,16560:7310,16567`; item 2 and the trace comment corrected. The load is 131/37 as before.
+2. **Item 3's width argument does not separate a tie from a gap** (evidence): the strip and the plate's north edge, drawn 7 px
+   apart, read 8.7-9.9 px by the same measure; control (a) did not face field; no certain two-net control was given (trap 46).
+   Confirmed (`tools/tr1_band.py col 7311 16514 16538 --half 1 --layers acid1b`: 9.0; 8.9 px, and 9.2; 9.5, 9.9; 8.7 at x 7308 and
+   7314): item 3 rewritten, Ambiguity 2 says "unlikely, not excluded"; the east side rests on finding 1 and on the line across
+   the tongue, as the reviewer put it.
+3. **The east band is wider than T14's through-lines** (9.2-9.6 px against 5.9), so on the east "one poly through" is not
+   decided against "the plate's end enters" (evidence; same net). Confirmed: Ambiguity 2.
+
+One shape added after the round, a poly on the net it touches, and comments and wording. `tools/t.sh bc3 sameconn.py 40ababa6`:
+`connections identical`; `.venv/bin/python tools/sameconn.py 40ababa6`: `connections identical` (2580 nets, 5421 transistors, 0
+errors, 0 warnings).
+
+Round 7 (at 40ababa6): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
