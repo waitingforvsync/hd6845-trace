@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-27T15:46:42+00:00",
+ "generated": "2026-12-27T16:34:29+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 43334,
+ "responses": 43447,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-27T15:46:00.041000+00:00",
- "total_cost": 6099.67,
- "review_cost": 2284.21,
+ "last": "2026-12-27T16:33:49.605000+00:00",
+ "total_cost": 6121.16,
+ "review_cost": 2292.76,
  "tokens": {
-  "input": 87774,
-  "output": 54238142,
-  "cache_write_5m": 76014246,
-  "cache_write_1h": 96704947,
-  "cache_read": 8750200991
+  "input": 88000,
+  "output": 54455614,
+  "cache_write_5m": 76306956,
+  "cache_write_1h": 97045324,
+  "cache_read": 8772274206
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1818
   },
   "claude-fable-5-2": {
-   "cost": 5875.79,
-   "responses": 41042
+   "cost": 5897.28,
+   "responses": 41155
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 1046.44,
+   "cost": 1049.65,
    "review_cost": 22.89,
-   "responses": 8372,
+   "responses": 8388,
    "models": {
     "claude-opus-5-5": 1818,
-    "claude-fable-5-2": 6081,
+    "claude-fable-5-2": 6097,
     "<synthetic>": 4,
     "claude-opus-5-6": 469
    }
@@ -297,6 +297,14 @@
     "claude-fable-5-2": 237
    }
   },
+  "tr1": {
+   "cost": 29.82,
+   "review_cost": 8.55,
+   "responses": 175,
+   "models": {
+    "claude-fable-5-2": 175
+   }
+  },
   "regs": {
    "cost": 26.79,
    "review_cost": 12.18,
@@ -415,14 +423,6 @@
    "responses": 117,
    "models": {
     "claude-fable-5-2": 117
-   }
-  },
-  "tr1": {
-   "cost": 11.54,
-   "review_cost": 0.0,
-   "responses": 78,
-   "models": {
-    "claude-fable-5-2": 78
    }
   },
   "dpad": {
@@ -554,6 +554,6 @@
   "2026-12-24": 9.14,
   "2026-12-25": 6.88,
   "2026-12-26": 481.81,
-  "2026-12-27": 359.53
+  "2026-12-27": 381.02
  }
 }
