@@ -988,7 +988,7 @@ the thin metal over the box's east half; `lc1`'s second and column A's are in th
   43; X has no bump there: 72, 74, 70, 64, 57); chip 2's stripped shot 78-84, 64-86, 56-96, 86-99, 78-94.
 - Matrices: `tools/bc4_cmp.py metal,acid1b r 8600 8668 3 14964 15024 2 --at 0,0 --at 1,478 --at -2669,-7265`. X's
   tail is drawn between its edge lines now (x 8627-8647; it was 8630-8652), and both tabs end at the centre's east
-  end (x 8644).
+  end (x 8644); U's tab and its end stop at y 14997, inside its south edge line (review round 7).
 
 ### Ambiguities (run 6)
 
@@ -999,11 +999,15 @@ the thin metal over the box's east half; `lc1`'s second and column A's are in th
 2. **u15100's tie in chip 1's metal shot**: the head and the cell are dark orange there (95/46/13, 147/89/28), not the
    cream of that shot's metal, and a strong greenish fringe lies on y 15056-15060 over x 7384-7402, as at an edge of
    the metal. The arm over the box is read from the edge line at y 15072 in both metal shots, the clean shot's
-   protected rows and chip 2's ghost line; what chip 1's metal shot shows of the 15 px between is not explained.
-   Nothing but the metal's outline depends on it (no contact either way).
+   protected rows and chip 2's ghost line. Review round 7 found the same picture under the rail, where the metal is
+   certain (column x 7326): each edge beneath the metal has a green fringe on its north side and orange south of it
+   in that shot (131/149/67 at y 15026, 167/182/119 at y 15068, 138/72/25 after). Nothing but the metal's outline
+   depends on it (no contact either way).
 3. **The copies are firm as drawn and reviewed with their blocks.** `lc1`'s covered copy is under a thin metal like
    U and X and had the same limits when it was drawn; the two in the open are what the tab's side leans on.
 4. The `?M` of the thin metal x 8643 over X's box and this file's own over U's are not touched (Not done, 2(b)).
+5. Noted by review round 7 and left: a dark band x 7278-7284 across u15100's neck in chip 1's metal shot only; the
+   other three shots are plain there.
 
 ## Review
 
@@ -1255,6 +1259,53 @@ identical` (229 nets, 300 transistors before and after); `.venv/bin/python tools
 identical` (2580 nets, 5421 transistors, 0 errors, 0 warnings).
 
 Round 6 (at ba6467f3): no findings that change a connection.
+
+### Round 7 (full review), 2026-12-27: run 6 (R12 for u15100's two boxes and the ties of inverters U and X; pieces A, B)
+
+One fresh reviewer (Claude Fable 5.2), the branch at c70a7396, images in `cache/scratch/bc1/review-7/` (20 used).
+Told to suspect: piece A's tie most (the dark line across the strip at y 15072-15074 in the metal shots and the bar at
+y 15082-15084 in the clean shot, either as a real field gap; whether the VSS arm is over the box, notched, or in
+contact with it; chip 1's metal shot over the box; field between the strip's head and the tab's cell); the exit box
+(no flank; whether u15100 is the copies' build and the copies right; a gap between the east ring and the neck); piece
+B (the tab's way in, not seen; whether the five are one build and `lc1`'s covered copy under the same kind of metal;
+a field gap in the tail under the box; X's narrowed tail, the tabs' ends, each `B` on its ring and over its
+overlap); anything a redrawn shape now touches.
+
+What it checked: the four equations (FIRM), both `tools/sameconn.py ce950162` runs (identical) and its own extraction
+of ce950162 against the tree (all 5,421 transistors with the same position, W and L). Piece A's tie with controls of
+its own in the field pocket (columns x 7364-7376): the metal shots' line y 15070-15076 has the same profile over the
+pocket as over the strip (chip 2: 111, 59, 55, 91, 132 against 122, 65, 55, 91, 135), and both chip-1 stripped shots
+have plain strip on those rows (clean 192-196); the bar y 15080-15086 of both chip-1 stripped shots crosses the
+pocket too, where both metal shots have bare ground, and both metal shots have plain strip there; the frame's north
+line is at y 15060-15062 in all shots and the strip's flank lines run unbroken to the band. Head to cell: the sliver
+x 7402-7404 has the head's hue (176-180/131-134/111-113 against field 183/114/113), the lines beside it read 132 and
+109 against 46-78 for the frame. The arm: the cells are protected in the clean shot (184-200 against 65-130 at the
+six copies in the open) to the same row as the pocket; no contact (red over green by 20-50 in both chip-1 stripped
+shots, where the ground contact (7308,15051) has green at or above red; no specks). Chip 1's metal shot over the box
+against a control under the rail (Ambiguity 2 of "Run 6"). u15100 against the six copies value for value (rows 15127
+and 15120, three shots; mosaics), all firm in their files. Piece B: the five copies one build (mosaics; `lc1`'s
+covered copy under a thin metal); under the metal no heavy line and no pink between tail and centre at U, X and
+`lc1`; ring centres x 8626 and x 8648; each `B` over its overlap, touching no other poly or diffusion.
+
+Findings, each checked by a cut of my own and confirmed; none changes a connection:
+
+1. **U's tab and its end in the box ran about 5 px south of the tab's south edge** (`P 8600,14975:8620,15003`, `P
+   8616,14977:8644,15001`). The edge is the light line y 14994-14996 in the clean shot under the metal, and in the
+   open chip 2's metal shot has the tab to y 14992 and its edge line from y 14996 (`tools/bc1_r12.py metal,acid1b col
+   8612 14986 15006 2 --at 0,0 --at 25,0 --at 1,476 --at 26,476`: 152, 152, 152, 145, 119, 78, 55; X's tab ends 2 px
+   later and was drawn to its line). Both now end at y 14997. Geometry only (inside the `B`; no channel).
+2. **The comment at U's tie said X is "478 px south"**; the features align at 476 (the north line at y 14978 and y
+   15454). Corrected. A comment.
+
+Could not check: poly through a ring's dark band (the exit box's east line x 7254-7263, U's and X's band x
+8620-8632, u15100's tab between cell and plate; each reads as the copies do and no field colour shows); the `?M` over
+U's and X's boxes (not in this round).
+
+The fixes are three lines of `trace/eof.txt`. `tools/t.sh bc1 sameconn.py c70a7396`: `connections identical` (229
+nets, 300 transistors before and after); `.venv/bin/python tools/sameconn.py c70a7396`: `connections identical` (2580
+nets, 5421 transistors, 0 errors, 0 warnings); no transistor's W/L or position differs from ce950162's.
+
+Round 7 (at c70a7396): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `bc2` runs 2-6, 2026-11-27)
 
