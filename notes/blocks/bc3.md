@@ -16,7 +16,8 @@ channels and this file's (run 3); R12 for `trace/eof.txt`'s 27 `?` items, all dr
 `tools/padjoin.py` lists here, and R53, every drawn metal of 40 px or less (run 7); **R35 (run 8): the eight load ties of the four
 copies of `tl1`'s latch cells that `trace/eof.txt` places under the rails x 8338-8382 and x 8686-8732 (l15 to l18; l15 and half
 of l18 lie north of y 16300), read at their own places and drawn firm: the eight latch equations are FIRM** ("Run 8" below).
-Reviewed: rounds 2 and 3 (run 2), round 4 (run 3), round 5 (run 4), round 6 (run 5), round 7 (run 6), round 8 (run 7).
+Reviewed: rounds 2 and 3 (run 2), round 4 (run 3), round 5 (run 4), round 6 (run 5), round 7 (run 6), round 8 (run 7),
+round 9 (run 8).
 
 
 ## Inventory (the survey of 2026-11-18; what has been traced since is in Status and in the Corrections at the end)
@@ -998,8 +999,13 @@ upper (8653,16051), x 8643, x 8664, y 16043, y 16061; lower (8656,16167), x 8650
 3. **l15's and l16's entries rest on chip 1's clean shot and on `tl1`'s copies**, as `lat2`'s do (`notes/blocks/bc4.md`,
    "Run 6", Ambiguity 2); the metal shots have the thin metal over the boxes. The die-east third of each box lies outside
    the metal's protected margin.
-4. Chip 1's metal shot has a dark blot over l15's lower plate's top bar ((8636-8672, 16139-16150)); the other three
-   shots show the bar.
+4. **Chip 1's metal shot is dark over three of the bars** (corrected after review round 9). Over l17's upper bar it is
+   black on (8404-8460, 16736-16772) (25-41 on the bar's rows where l18 has 102-165 and A 112-173; `bc3_r35.py v 4470 4498
+   2688 2700 2668 2672 2716 2722 --copies A,B,l17,l18 --layers metal1,metal --step 4`), so l17's upper bar and top band
+   rest on chip 2's two shots (bar 136-155 there). Over the lower bars of l15 and l16 chip 1 lacks the thin metal's bright
+   body (`px.py col 8643 16125 16165 5 metal,metal1`: 51-86 on y 16135-16145 where chip 2 has 155-194; `col 8643 16730
+   16772 6`: 47-68 against 151-190): the metal over a poly's edges, R41's ground; only the dark part over the tab's column
+   at l15 (x 8656-8672) is that copy's own.
 5. **The cell's own thin metal** (`tl1_ub`'s `M 2565,4352 y4775`, from the top pad to the lower gate's pad) is not read in
    this run at any of the four copies (R41). First numbers, for whoever reads it: its edge lines stand at x 8282 and x 8307
    at l17 and l18 and at x 8761 and x 8782-8783 at l15 and l16 (`tools/eof_edgepair.py 8283 8305 16640 17045 --brief`, `8283
@@ -1010,6 +1016,18 @@ upper (8653,16051), x 8643, x 8664, y 16043, y 16061; lower (8656,16167), x 8650
    ring; y 16783-16799 and y 16803-16819 over the upper node's box); l18 the same (17, 14, 14); at l16 and l15 (`tl3_thin.py
    8764 8781 ...`) stretches of 20-36 px (y 16602-16623, 16671-16690, 16805-16921) and of 53 and 58 px (y 16199-16251,
    16257-16314). The metal is drawn at the mirrored copy's place at l15 and l16, x 8774-8788, about 10 px east of its body.
+
+6. **l17's upper tie, the top band in chip 1's fringed stripped shot** (found by review round 9). On (8416-8428,
+   16778-16781) that shot is green over red or neutral (63/83/44 at (8418,16779); red minus green -17 to +6: `tools/tl5_mat.py
+   acid1 rg 8402 8448 2 16756 16790 1`), where l18, A, B and `lat4` are red over green on the same cut (+22 to +62 at l18:
+   `tools/tcw_fringe.py col 8418 16165 16181 acid1`) and field 20 px east reads green. By trap 46's test a green stripe in
+   such a band would be ground between the bar and the box. It is not taken so here: the stripe is closed by red on the
+   west (x 8410-8414) and the east (from x 8430) and runs into the box's own centre without a line between (the centre
+   reads neutral in that shot at every copy of the build, trap 27 (d)); chip 2's two shots have one flat band with no
+   hump (metal 26-36; stripped 47-55, red over green by 7 to 16 right across: `tcw_fringe.py col 8418 16772 16788
+   acid1,acid`), as at l18 and the controls; and chip 1's metal shot has the blot of item 4 over this very bar. The
+   test has no control that passes at this place (the reviewer), so it decides nothing either way: the poly entry of this
+   one tie rests on chip 2 alone and on the build. If a simulation check fails at `eof_w17124`, look here first.
 
 ## Ports
 
@@ -1260,6 +1278,42 @@ After the fix: `tools/t.sh bc3 sameconn.py 76ca4f5d`: `connections identical`; `
 `after   2580 nets, 5421 transistors, 0 errors, 0 warnings`, `connections identical`.
 
 Round 8 (at 76ca4f5d): no findings that change a connection.
+
+**Round 9** (full review of run 8's batch, 2026-12-27, recorded 21:22 +0000; one fresh agent on Claude Fable 5.2, at commit
+54fb59e2). A batch of four re-read pieces (R35): the two load ties of each of `eof`'s copies l16, l15, l17 and l18 of `tl1`'s
+latch cells (`trace/eof.txt`, commit f8b9ae97).
+
+What it was told to suspect: at each of the eight boxes, whether the diffusion really enters (the strip ending at its own
+edge line short of the box) and whether the poly really enters; at l17 and l18 the upper box's south side (the strip's line
+only a little shallower under the box) and the lower box's one flank, and which shots can be trusted in the open; at l15
+and l16 the mirror, the thin metal 6 px off the mirrored place, the die-east third of each box outside the protected
+margin, the tab in the open, a contact of the thin metal on a box; chip 1's dark bar at l15; a firm `P` crossing a `D`
+outside its `B`; anything left out near the ties.
+
+What it checked, mostly by 1-2 px text maps of its own with nine views (3.6x: `cache/scratch/bc3/review-9/l17_nt.png`,
+`l18_nt.png`, `l16_nt.png`, `l15_nt.png`): the extraction (`sameconn.py 8710bc6d` identical; every transistor's place, W, L
+and kind the same in its own extraction of both trees; the eight equations as claimed and FIRM, 1,496 of 1,648; no firm `P`
+across a `D` outside its `B`); l17 and l18 in both metal shots and chip 2's stripped shot, every cut against A, B and
+`lat4` (the upper box's U inside the strip: line y 16808-16810, 73-81 against 127-156 on the flank; the lower box's east
+band one minimum of 11 px, 37-45, against 16 px with a hump at the certain bar / field / strip junction 15 px east; the
+stripe's tint in chip 2's stripped shot the strip's, red minus green about 12 against 0-2 for ground); l15 and l16 in the
+clean shot against `tl1`, `tl1n`, `tl1s` and `lat2` (upper saddle 126-143 against 126-147; lower 111-119 against 115-131),
+the tab in chip 2's shots against the open copies; each box within 3 px of its ring, the bars to their plates, outline or
+field on every other side; no metal over l17's or l18's ties; at l15 and l16 no pad, the thin metal's east edge line
+(x 8652-8654) straight across the boxes' rows, no green hole on its centre line, the green strip x 8636-8640 outside the
+box's west outline.
+
+Findings: none. Three observations, each checked by the tracer in the photos and written into "Run 8", Ambiguities: a
+green or neutral stripe of 4-5 px in chip 1's fringed stripped shot in the top band of l17's upper tie, where the other
+copies are red over green (Ambiguity 6: not decisive, no control passes there; chip 2's two shots have one flat band);
+chip 1's metal shot black over l17's upper bar, so that bar and band rest on chip 2 (Ambiguity 4); the "blot" at l15 is
+mostly the thin metal dark over the bar in chip 1, at l16 too (Ambiguity 4, corrected). No shape changed.
+
+Not checked by the reviewer: poly through any box's top band (no shot shows it); the upper entries and lower saddles of
+l15 and l16 in any shot but chip 1's clean one, and the die-east third of those boxes there; the cells' own thin metals
+(R41, not in the batch).
+
+Round 9 (at 54fb59e2): no findings.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
