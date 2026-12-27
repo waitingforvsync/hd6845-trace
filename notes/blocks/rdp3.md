@@ -41,7 +41,7 @@ slice) at x 13783 + 390 K, i.e. s(K) = right-datapath column c(K-1); s0 lies lef
   leaves through a buried contact in slice s1 onto a poly line west to bundle track L3: `h_eq_r2` north (13478,10700,
   into `rdp2`), `h_eq_r1` south (13434,13480, on in `trunks` to `bd1`'s track k8). Neither is gated or latched here.
   `rdp2`'s `h_eq_r0` crosses the region in the bundle (in on L2, out on L1 at (13391,13480)) with no contact.
-- **Runs 4, 5 and 6 (2026-12-23 to 2026-12-27) were re-reads; none changed a connection.** Run 4: R11 (every pad
+- **Runs 4 to 7 (2026-12-23 to 2026-12-27) were re-reads; none changed a connection.** Run 4: R11 (every pad
   against every metal that touches or passes it), R99 (the sixteen T2 pieces: 692 px, no contact, pad or arm), rails
   no file drew. Run 5: R6 with R101's test (every vertical metal is one metal between its drawn ends; at 139 pad sides
   the metal is seen up to the hole), two rails drawn on south to `bd1`'s. **Run 6: R15** (the notes' tables say what
@@ -50,9 +50,16 @@ slice) at x 13783 + 390 K, i.e. s(K) = right-datapath column c(K-1); s0 lies lef
   **R66 and R71** (the free poly ends and dead strip ends of the cells are free; T5's bar at all sixteen copies,
   `tools/rdp3_ends.py t5`), **R73** (the latch's thin track x 14886 has no arm at any of the 21 copies). Nothing in
   `trace/rdp3.txt` changed in run 6.
+- **Run 7 (2026-12-27): R95, R12, R102**, geometry only. The two match strips are drawn as the pieces they are
+  (ten each, between the cells' own diffusions, on their edge lines), and the cells `rdp3_mpd` and `rdp3_mpd1` have
+  their outlines as measured at all 61 copies in `rdp1`, `rdp2` and here (the notch, `rdp3_mpd1`'s raised piece and
+  top arm). The hold device's strip is firm: one diffusion from the land at x 14720 to the `d` contact's land, read
+  at all 21 copies; **the file has no `?` item left**. The four right-hand rails and `db_b7`'s thin metal are redrawn
+  on their edge lines through the diagonals (y 12440-12900). Tools: `tools/rdp3_r95.py`, `tools/rdp3_hold.py`,
+  `tools/rdp3_diag.py`.
 - Ports: `ports.d/rdp3.txt` (59 signal ports, every one joined, no open end: `tools/openports.py --prefix rdp3`). The
   data lines of slices s0..s7 are `db_b7`, `db_b0`..`db_b6`.
-- Left: re-read items R12 (one `?` item) and R95 (the two match strips as pieces), and details (see Not done).
+- Left: no re-read item that names this block; details of geometry and two questions about purpose (see Not done).
 
 ## Inventory
 
@@ -975,8 +982,10 @@ along a row), the thin one 22.
 - Check, with the centre lines of the new paths and `--brief`: the drawn outline lies within 3 px of the edge line
   on 104 of 116 edges read (second rail), 143 of 170 (third), 164 of 186 (fourth), 67 of 72 (first), 117 of 126
   (thin, `--thr 175 --gap 6 --west 26 --east 26`; six of its nine are the top's known 4 px). The others are rows on
-  which one chip's bright run stops early at a speck or an edge beneath; the other chip reads the same edge on
-  the same row within 3 px in all but three.
+  which one chip's bright run stops early at a speck or an edge beneath. At the four rails an edge is off by 4 px or
+  more 53 times: 42 times the other chip reads the same edge within 3 px on the same row, nine times the other chip
+  reads nothing on that row, and once both are off (the fourth rail's west edge at y 12660, at a poly row's edge:
+  -5 and -31).
 - Views: `diag_m.png` (before) and `diag_after.png` (1.75x, chip 2's metal shot with the trace outlined, x
   16230-16960, y 12425-12915).
 - No contact lies on any of the five between y 12437 and y 12900 except `C 16601,12830` at the thin metal's foot,
@@ -1250,32 +1259,31 @@ Round 3 (at 935d5d1d): no findings that change a connection.
 
 Nothing is undrawn in the region, and every port is joined. What is left:
 
-- **Re-read items that name this block and are still open** (`tools/brief.py rdp3` prints them). Take them in this
-  order: **R95** (the two match strips, y 11776-11798 and y 10930-10952, to be drawn as pieces as `rdp2`'s and
-  `rdp1`'s are, with `tools/rdp2_stripy.py --scan` and `tools/rdp2_stripcheck.py`; `rdp2`'s notes, "Run 5", piece
-  `strips`, give what it measured for this file's cells: `rdp3_mpd`'s notch is drawn x 14610-14795 and lies x 14617
-  to 14807-14815; `rdp3_mpd1` is drawn without the notch it has at x 14208-14314, its wide part begins at x 14180
-  where x 14193 is drawn, and its gate's top arm at about x 14160 where x 14189 is drawn. Geometry only, but the
-  cells are placed 45 times in `rdp1`, `rdp2` and here: `tools/sameconn.py` with every file. Run 6's
-  `tools/rdp3_r74.py --only 10830 13500 --verbose` shows the same thing from the side: under the rails the strips'
-  edge lines lie 4-6 px above or below the drawn rectangles, alternately). Then **R12** (one `?` item: the hold
-  device's strip, `?D 14720,13224:14824,13246`; its two ends are each hidden by a metal-gap line).
-  R15, R66, R71, R73, R74, R78 are done here ("Run 6"); R6, R11, R99 in runs 4 and 5.
+- **No re-read item that names this block is open** (2026-12-27): R95, R12 and R102 are done here ("Run 7"); R15,
+  R66, R71, R73, R74, R78 in run 6; R6, R11, R99 in runs 4 and 5; R80's question for these rows (is the latch's thin
+  track drawn through, and is it bridged in one row?) was answered by run 5's piece `thru` and run 6's `strap`: a
+  piece as long as the cell at each of the 21 copies, both ends free, no bridge. `tools/brief.py rdp3` prints what
+  the list says now.
 - R100 (supply metal): the first supply rail is one drawn metal from `rdp1`'s top (y 5664) to `bd1`'s end (y
   16900), and nothing drawn feeds it: `tools/amr_supply.py --list vcc` lists it as (13572,5664)-(14046,16900).
-  Its feed is to be looked for at those two ends. Under it, two pale stripes at y 14151-14166 and y 14318-14327
-  that `tools/railprof.py` calls diffusion were not looked at.
+  Its feed is to be looked for at those two ends (neither is in this region). Under it, south of this region, two
+  pale stripes that `tools/railprof.py` calls diffusion: the one at y 14147-14168 is `hcj`'s poly row (`P
+  14100,14025 x13612 13418,14219` crosses under the rail there, and both metal shots show its two edge lines); at
+  the one at y 14312-14327 the clean shot down the rail's centre is flat (137-139, 146-150, 103-107 from y 14306 to
+  y 14339: no line, no change of colour) and neither metal shot has a dark line, only a paler band: a mark on the
+  metal, nothing beneath (`tools/px.py col 14021 14306 14340 3 acid1b,metal,metal1`). Nothing to draw.
 - Geometry left as it is: the ground rails are 60 wide where about 54 fits (centres within 3 px); the latch's thin
   track is drawn 3 px west of its edge lines (x 14879 and x 14900); the strobes' free east ends are drawn to x 16926
-  where the end line lies at x 16918-16922 (run 6); the right-hand rails' diagonals are drawn from a 1.6x view and
-  their outlines lie off the metal (run 6's view `diag.png` shows it at y 12630-12850; 2026-12-26, `areg` run 3: the
-  supply rail's piece `M 16340,12437 16340,12812 16272,12900 w=54` arrives at `areg`'s rail at about 38 degrees from
-  the vertical, where the metal runs at 45: from y 12876 south its edge lines are x + y = 29136 and 29212; R102).
+  where the end line lies at x 16918-16922 (run 6); the through line x 16838 and the top of `db_b7`'s thin metal
+  below it are 3-4 px west of their edge lines' middle (x 16830 and x 16852); `rdp3_mpd1`'s wide part is drawn east
+  to x 14356 above the top arm as before (run 7 read its west side, the notch and the arm, not that edge).
   `rdp2`'s supply rails north of y 10700 are 8 px west of the bodies (not this file's).
 - `tools/padjoin.py --file rdp3` still lists fourteen contacts of this file's latch cell as `rdp2` places it (y 8293,
   y 9052 and (13653,8959)), against `bust`'s, `rdp1`'s and `rdp2`'s metals: for R11 at `rdp2`.
 - AMB-3: what the latch's thin track ("strap") and T2 are for. Both float: no contact, pad or arm at any copy (runs
   4-6).
+- AMB-1, what is left of it: whether the latch's hold device is a depletion device (its strip and both ends are
+  firm since run 7; the implant does not show in any shot).
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19)
 
