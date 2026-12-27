@@ -328,9 +328,14 @@ Nothing known undrawn in the region (x 7000-9000, y 14050-16300; run 2's survey)
    (y 14969-15025; Ambiguity 7), of one kind with `eof`'s three `?M` further down the same metal (its Ambiguity 359).
 2. **Re-read items that name this region**: R41 and R46 are done for this file (run 2), R16 for `eof`'s channels in
    the region (run 3; R16 is done everywhere since 2026-12-26), R11 for `eof`'s seven contacts in the region (run 4).
-   Not this file's and not read: the `?` items of `trace/eof.txt` here (the load ties of the west column and of
-   column B: R12, 38 items by the master list's count). Run 3 read only `eof`'s channels; what other files draw in
-   the region was not cut.
+   Run 3 read only `eof`'s channels; what other files draw in the region was not cut.
+   **Next for this region: R12 for the 38 `?` items of `trace/eof.txt` in it**, not read by any run of this prefix:
+   (a) the west gate column under RL1, twelve load ties, each a `?D` tail with its `?B` box (x 7240-7448: y 15060-15136,
+   15252-15325, 15461-15548, 15721-15808, 15984-16014, 16201-16231); (b) column B, x 8600-8672: the ties at y 14973-15003,
+   15160-15187, 15272-15308, 15455-15492, 15752-15808 (`?P` tab, `?D` tail, `?B` box) and the two `?M` of the metal
+   x 8643 over V's and X's tie boxes (y 15157-15198, 15445-15492; of one kind with item 1). `bc4` runs 6-12 read the
+   same builds in its region (`notes/blocks/bc4.md`, "Run 8", "Run 10": the commands; `tools/bc4_r12_m.py` for a thin
+   metal over a box); the master list's R12 row names four of these boxes as copies of builds read there.
 3. **R11 for `trace/eof.txt` elsewhere**, each under the prefix of the region it lies in (`tools/padjoin.py --file
    eof`; `tools/bc2_r11.py X,Y --clean` reads a pad's four sides): `tr1`'s five (y 3765-3877), three in
    `lc1`-`lc3`, two in `cdp2`, one in `bc3` (8350,17248), ten elsewhere.
