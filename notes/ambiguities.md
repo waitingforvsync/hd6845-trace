@@ -776,14 +776,21 @@ connection" of c0's outer line.
 
 **Settle by: simulate.** A metal contact would make c0's compared bit `c4l0` the comparator's own output, which would show in the vertical sync width set by R3's upper bits.
 
-## AMB-024: the wide NOR of `rcs_e4` across R1's west edge (2026-11-17)
+## AMB-024: the wide NOR of `rcs_e4` across R1's west edge (2026-11-17)  (resolved 2026-12-27, `tl1` run 11: one diffusion, as drawn)
 
 Proposed by `tl1` (dp111, `notes/blocks/tl1.md`). The diffusion of the wide NOR that drives
 `rcs_e4` crosses the west edge of rail R1 at x 2600, where an etch line sits on the rail's edge,
 so its continuity is not seen directly. **Drawn firm.** A break would cut the output contact off
 from the load. To settle: the spot in both chip-2 shots, or the load's other connections.
 
-**Settle by: trace.** The spot in both chip-2 shots; the load's other connections. Re-read item R87.
+**Resolved 2026-12-27** (`tl1` run 11, Tom Seddon, merged 1a189677; review round 11: no findings that change a connection): one diffusion, no change to the trace. (1) Control: the rail
+box above the gate (y 4778-4845) has ground west of it on y 4794-4812, and its west outline stands there in every shot (chip 2's metal shot: darkest red median 35,
+12 px under 96; at y 4978-4994: 42, 8 px). (2) On the output node's rows (y 4872-4916) that shot has no such line (median 94, 1 px under 96) and reads like three places where a
+diffusion certainly crosses the same edge (y 4252-4264, 5032-5044, 3211-3223: median 82-95, 1-3 px). (3) Chip 2's stripped shot has red over green by 8 or more right across
+the edge on y 4880 and y 4895, and by 8-20 on the south source rows y 4960-4964, against 0 to -20 west of the box on the control rows. (4) The clean shot has no line on the
+gate and source rows (y 4829-4858, 4918-4945), and on the node's rows only the thin bar that it has at all three crossings. Not decided by: the two fringed stripped shots'
+dark band, and chip 1's metal shot. The reviewer measured (1)-(3) independently and agreed. The load's other connections were read in run 10 (the load and its tie firm).
+`notes/blocks/tl1.md`, Logic, "Run 11"; `tools/tl1_r87.py`. Re-read item R87, done.
 
 ## AMB-025: the source of `tl1_w4678` (2026-11-17)
 
@@ -1450,7 +1457,15 @@ Updated 2026-12-19 (from `bc1` run 2): a fourth stretch of `bc1_dec00_n`'s thin 
 contact (the metal is not widened; X's box at y 15467 under the same metal is the same picture). With a break, `eof`'s NOR `u6`
 would lose its second gate; with a contact, the decode line would be shorted to U's output. Would settle it: another die.
 
-**Settle by: simulate.** Without the ties the four units under `bc1`'s west rail are not gates, and the line into the memory address counter's fourteen rows would not be made.
+Updated 2026-12-27 (from `bc1` runs 5-8, Tom Seddon; review rounds 6-9: no findings that change a connection). **The ties this entry was opened for are read at their own places and firm**: both boxes
+of all six units of the west gate column (run 5: `eof_w15262`, `eof_w15523`, `eof_w15781`, `eof_w15998`, `eof_w16218`; run 6: `eof_w15128`), each against firm copies of its
+build; and column B's U, V, W, X, Y (runs 6-7: `lc3_w9947`, `eof_w15127`, `eof_w15300`, `bc2_p15520`, `eof_w16000`). Of the four `?M` stretches of `bc1_dec00_n`'s metal three are drawn `M` (run 8: over U's box
+y 14969-15025, V's y 15157-15198, X's y 15445-15492), read against copies of each build that no metal covers (U, X: `lc1`'s at U+(-3756,-7309), column A's at
+U+(-1043,427); V: `lc3`'s at V+(-3582,-5531), `lc2`'s at V+(-3582,-6311)); what is left of the doubt at U and X: `notes/blocks/bc1.md`, "Run 8", Ambiguities 1 and 2.
+**Left, all in `bc3`'s region** (R12): the ties of `eof_ga` and `eof_gb`; those of the units south of y 16300; and the metal's stretch y 17199-17250, over the tie box of
+the NOR `eof_w17168`, itself still `?`.
+
+**Settle by: simulate.** Without their ties the select drivers `eof_ga`, `eof_gb` drive nothing, and with a break at y 17199-17250 DISPTMG's skew of 0 would not pass its term. Re-read item R12 may settle it first.
 
 ## AMB-051: the devices of `cap18`'s build (2026-11-21)
 
@@ -1833,7 +1848,12 @@ read the boxes at (9558,15860), (9552,16007) and (9551,17180) as pass-overs, not
 2026-11-27). Would settle it: the line's load, which is not found yet (its pad's poly north end (9526-9540,
 17466-17482)).
 
-**Settle by: simulate.** `bc2_e15343` is the cursor skew decode for R8 bits 7,6 = 0,0: a break would show in that setting.
+Updated 2026-12-27 (from `bc4` run 12, Tom Seddon, merged d8e71b46; review round 13, at 9f573654: no findings that change a connection). **The six stretches in `bc4` are read and drawn `M`**: at five
+the metal's own edge lines run on across what lies beneath; at the sixth, over a box as wide as the metal, the reading rests on chip 1's lines and the clean shot's protected
+centre against three uncovered copies (`notes/blocks/bc4.md`, "Run 12"). The line's load is found: `eof_w17427`'s gate (`eof` run 115). Open: `bc2`'s four `?M` alone (`trace/bc2.txt` lines 820-828, over the same builds
+608 px north), by which `eof_w17427` is firm but for this input.
+
+**Settle by: trace.** `bc2`'s four stretches by `bc4` run 12's method. Re-read items R12 and R41. (The label was "simulate" until 2026-12-27.)
 
 ## AMB-066: the tie of `bc4_e17127`'s load (2026-11-27)  (resolved 2026-12-26, `bc4` run 9: tied, as drawn)
 

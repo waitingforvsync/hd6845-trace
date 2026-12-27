@@ -954,7 +954,7 @@ So of the three decode lines of R8's bits 7,6 two leave the package south (and t
 
 ### Ambiguities (run 11)
 
-17. **Continuity of `bc2_e15343`'s thin metal over three boxes and one double edge** (the four `?M`). For: the
+17. **Continuity of `bc2_e15343`'s thin metal over three boxes and one double edge** (the four `?M`; `bc4`'s six of the same wire are firm since its run 12: last section of this file). For: the
     metal keeps its line and width on both sides of each; pass-overs by the clean shot. Against: the photos
     cannot show metal on a step (trap 27).
 
@@ -1046,7 +1046,7 @@ two polys.
 
 ### Ambiguities (run 13)
 
-10. **Is `cap16b` joined to `eof_w16674`?** On the box's rows (y 16925-16940) the clean shot has one edge line of about
+10. **Is `cap16b` joined to `eof_w16674`?** (`bc4` run 11, 2026-12-26: reads joined; last section of this file) On the box's rows (y 16925-16940) the clean shot has one edge line of about
    7 px between the rectangle's tan and the island's (red 160 at x 9246, 63 at x 9252, 190 at x 9258: `px.py row 16932`);
    above and below it the dark is 14 px and more (under 60 from x 9249 to x 9262 at y 16880). No field is seen between
    them, and two diffusions 5 px apart would be no layout. Read as joined, drawn `?D`. If not, the rectangle is an unconnected island. Either way it
@@ -2517,3 +2517,14 @@ Round 25 (at 40be28f8): no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
 - "The strip `?D 10438,18800:10497,19005` can be firm": it is (`trunks` run 2, 2026-12-19). The two `vcc` ports at the ring are met (`padring` run 4).
+
+## Corrections (coordinator, from the handoffs of 2026-12-26 and 2026-12-27: `bc4` runs 11-14)
+
+- Ambiguity 10, `cap16b`'s join (`?D 9245,16922:9262,16942`): it reads joined: one bar of 5.8 px with no pink, in the middle of the 29 px gap between the thin metals x 9228 and x 9271, where the
+  rows north and south have 14 px of dark with pink; chip 2's metal shot has the capacitor's body 3 px further east on the tab's rows. Not controlled against a gap bar across one certain diffusion, so
+  left `?D` for a run of this block (R12; `notes/blocks/bc4.md`, "Run 11", Ambiguity 4).
+- Ambiguity 17 and Not done: `bc4`'s six `?M` of the same wire are drawn `M` since `bc4` run 12, and `tools/bc4_r12_m.py --own --at bc2 --xw 9543 --xe 9564 --win 1 --d 20` reads this file's four
+  (lines 820-828) with the same controls. Measured only, not looked at: a line of the metal's own on 42 of 53, 36 of 51, 47 of 49 and 55 of 55 rows in chip 2. The second is the copy of the stretch that
+  chip 2 does not carry in `bc4` either.
+- Geometry, measured, not edited (R102; `bc4` run 14): the M rail's piece `M 9642,17540:9694,18520` has its edge lines at x 9635-9637 and x 9689-9691 in both chips, so its east edge belongs at x 9686;
+  `eof`'s `D 10490,16266:10618,16332` has a line at y 16250-16253 in four shots at x 10522, 14 px north of its drawn north edge (one column only).

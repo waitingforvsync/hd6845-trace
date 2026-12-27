@@ -3878,3 +3878,8 @@ citations changed.
 ## Corrections (coordinator, from the handoffs of 2026-12-22)
 
 - Geometry, not changed (`bw` run 2): the step gate's output box `B 3042,5012:3071,5049` reads about y 5008-5042; `rc_stepreq_n`'s row enters it either way.
+
+## Corrections (coordinator, from the handoff of `tl1` run 11, 2026-12-27)
+
+- Geometry, not changed: the VCC contact `C 2812,4615` on R2 is an elongated ring in both metal shots, about x 2790-2822, y 4540-4630; the drawn square is its south third. The same VCC diffusion and the
+  same rail lie under all of it.

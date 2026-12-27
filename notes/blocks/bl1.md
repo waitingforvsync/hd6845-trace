@@ -163,3 +163,8 @@ Round 2: no findings that change a connection.
 
 Nothing in the region. For whoever takes `larr` next: its vertical lines have their drivers now, and the rows that
 cross its foot (y 18168-18473) are drawn.
+
+## Corrections (coordinator, from the handoff of `bc1` run 5, 2026-12-27)
+
+- Geometry, not changed: cell `bl1_invb`'s diffusion brings the node band straight down under the exit box (`B 5961,16266:5986,16298`) and draws no tongue. The photos have a tongue of the band down
+  the box's east side as well (x 5986-5994, to y about 16292), seen at `eof`'s two copies of the cell (x 7264-7272, y 15984-16010). Nothing depends on it.

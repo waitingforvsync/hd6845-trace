@@ -79,3 +79,8 @@ names were joined here by an `@alias`, through uncertain geometry. **The run is 
 
 - Geometry, not changed (`bustop`'s reviewer; seen by the coordinator in two shots, 2026-12-19): the poly of `ra4_drv_in` is drawn about 40 px west of its pad (17755,4972), over plain
   field. It joins nothing there.
+
+## Corrections (coordinator, from the handoff of `r9c` run 3, 2026-12-27)
+
+- Comment in `trace/rad.txt` (RA3): the metal x 16297 does not go on south to (16290,5109) as metal. It ends on a pad at (16297,4930), and poly goes on south to the pad (16297,5108), as `ral` draws it.
+  The trace is right.

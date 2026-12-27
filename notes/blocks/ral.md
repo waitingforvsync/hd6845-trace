@@ -553,3 +553,8 @@ right (one turns up at x 14390-14420).
 
 - Geometry, not changed (`wl` run 3): `rst_cnt`'s metal into the pad (11392,7210) is drawn x 11390-11402 (`x11396 ... w=12`); its body lies
   between edge lines at x 11384 and 11406 (`trace/wl.txt` draws it x 11383-11405).
+
+## Corrections (coordinator, from the handoff of `r9c` run 3, 2026-12-27)
+
+- Geometry, not changed: `P 14331,4480:14349,4525` lies 8-10 px west of the poly's body (x 14342-14358). `r9c`'s end of the join is now at `P 14348,4520`; the two still overlap.
+- Comment in `trace/ral.txt` at RA3's pad: `r9c`'s "west end (16290,5109) not looked at" is out of date: run 3 looked, and it is an end pad, one metal east (`r9c`'s), one poly north (`ral`'s).

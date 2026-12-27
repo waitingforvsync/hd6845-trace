@@ -208,3 +208,7 @@ Round 1: no findings that change a connection.
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
 - "The wide VCC metal of the east side ... undrawn from here to `pads_out`'s piece at y 4105": drawn (`padring` run 5, 2026-12-19).
+
+## Corrections (coordinator, from the handoff of `r9c` run 3, 2026-12-27)
+
+- Comment in `trace/bustop.txt` (piece `vccn`): `r9c` draws the first of its two rows under the metal at y 3908-3926 now (was 3906-3924). The metal has no contact to either row.

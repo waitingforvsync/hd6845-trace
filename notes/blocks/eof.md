@@ -103,7 +103,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   the first's upper node, so the two latches are a master and a slave: `bc4_m17040` = NOT `bc2_w15739` as it stood
   when `ck_out` last rose, by the equations) and `eof_w17000` = NOT `eof_w16674`, out by a thin metal south from
   a contact land (9402,16996) (port; measured on to a box at (9400-9437, 17278-17314), not drawn). Both marked
-  by their loads' gate ties, which lie under a thin metal (Ambiguity 343) (the ties are firm since `bc4` run 8, 2026-12-26; `eof_w17000` stays marked by Ambiguity 341).
+  by their loads' gate ties, which lie under a thin metal (Ambiguity 343) (the ties are firm since `bc4` run 8, 2026-12-26, and `eof_w17000` since its run 11, Ambiguity 341).
 - **Run 112** ("Run 112" under Logic; two wires and a cell of two transistors): **`bc2_w15739`'s thin metal
   x 9357 ends on a pad (9357,17257) whose row is the gate of a third unit under the W rail, `eof_w17290` =
   NOT `bc2_w15739`** (marked by its tie) (firm since `bc4` run 10, 2026-12-26), whose output gates the next unit south under the rail (port; that block,
@@ -188,7 +188,7 @@ rewrites them; the per-run summaries of runs 1-88 follow as the record (runs 89-
   along column B to the pad (8643,17560), with no pad, contact or arm between. So `eof_w17472` =
   NOR(`eof_w17430`, `bc1_dec00_n`) = `eof_w16000` AND (bits 5,4 = 0,0): with no skew DISPTMG takes the first latch
   pair's data directly (by the equations, not simulated). Marked: the units' ties as before, and three `?M` where
-  the metal crosses a box as wide as itself (Ambiguity 359); eleven other dark stretches are drawn plain.
+  the metal crosses a box as wide as itself (Ambiguity 359; one since `bc1` run 8, 2026-12-27); eleven other dark stretches are drawn plain.
 - Review of run 126: round 149 (full: no findings that change a connection; unit Y's tail widened 12 px).
 - **Run 127** ("Run 127" under Logic; three wiring pieces and a re-read): **DISPTMG's first term is gated by
   R8's bits 5,4 too: the wire `eof` called w17212 is `bc1_dec10_n`** (= NAND(`r8_b4_q`, `r8_b5_q_n`), low only for bits 5,4 =
@@ -4776,7 +4776,7 @@ the stripped shot (control 1 is high there, as control 2 of `u15500` was: +11.0)
 
 | Item | Geometry | Evidence |
 |---|---|---|
-| **The rail's north end and its turn east** | `M [ 7383,14995 x7432 y15054 x7377 y15069 x7342 y15145 x7294 y15024 x7383 ]`, `vss` | the rail x 7294-7342 does not run on north of the unit: over the ground box it meets an arm y 15024-15069 that runs east to a wide metal x 7383-7432 coming from the north, **which `busl` draws down to y 15000** (its piece `vb`: VSS from `cdp4`'s column-0 plate; `tools/busl_mdrawn.py h 14935 7150 7560`: drawn; `h 15045`: the arm x 7363-7427 drawn by no one). Two-chip metal cuts (`tools/tl5_tracks.py v 7340 / 7350 / 7372 / 7380 / 7390 / 7400 / 7417 / 7428 14990 15095`, `h 15030 / 15036 / 15045 / 15052 / 15058 / 15066 7280 7450`): the arm is y 15025-15068 at x 7340-7376; **east of x 7377 its south edge is at y 15052-15057** (no metal in either chip at y 15058 from x 7380 or at y 15066 from x 7376: a notch, in which the tie box stands); between the part over the ground box and the arm one dark line x 7329-7341 (8-13 px at y 15036-15066), the box's east edge beneath, and no bare ground; the wide metal is continuous from y 14990 to the arm (`v 7390`; at x 7417 chip 2 alone fails at y 15004-15041: two dark dots (7420,15010), (7420,15033) that chip 1 does not have). South of the box `cache/scratch/eof/r23_rail.py 7300 7334 15020 15160` finds no stretch without metal in both chips but y 15020-15034, the metal's own north edge and the box's top edge 9 px apart. Ambiguity 135 |
+| **The rail's north end and its turn east** (the arm has no notch: `bc1` run 6, last section of this file) | `M [ 7383,14995 x7432 y15054 x7377 y15069 x7342 y15145 x7294 y15024 x7383 ]`, `vss` | the rail x 7294-7342 does not run on north of the unit: over the ground box it meets an arm y 15024-15069 that runs east to a wide metal x 7383-7432 coming from the north, **which `busl` draws down to y 15000** (its piece `vb`: VSS from `cdp4`'s column-0 plate; `tools/busl_mdrawn.py h 14935 7150 7560`: drawn; `h 15045`: the arm x 7363-7427 drawn by no one). Two-chip metal cuts (`tools/tl5_tracks.py v 7340 / 7350 / 7372 / 7380 / 7390 / 7400 / 7417 / 7428 14990 15095`, `h 15030 / 15036 / 15045 / 15052 / 15058 / 15066 7280 7450`): the arm is y 15025-15068 at x 7340-7376; **east of x 7377 its south edge is at y 15052-15057** (no metal in either chip at y 15058 from x 7380 or at y 15066 from x 7376: a notch, in which the tie box stands); between the part over the ground box and the arm one dark line x 7329-7341 (8-13 px at y 15036-15066), the box's east edge beneath, and no bare ground; the wide metal is continuous from y 14990 to the arm (`v 7390`; at x 7417 chip 2 alone fails at y 15004-15041: two dark dots (7420,15010), (7420,15033) that chip 1 does not have). South of the box `cache/scratch/eof/r23_rail.py 7300 7334 15020 15160` finds no stretch without metal in both chips but y 15020-15034, the metal's own north edge and the box's top edge 9 px apart. Ambiguity 135 |
 | The active area under the rail | `D 7292,15030:7338,15128` | the ground box: top edge a dark line y 15029 across x 7294-7330 in both metal shots, tan with specks in the clean shot (`r35_b1.png`); the gate; the node to a dark line y 15124-15132. West edge x 7289-7294 and east edge x 7336-7338 on the gate row (`tools/px.py row 15087 7280 7366 3`: the clean shot dark at x 7289 and at x 7337, cream between). **Open on both sides at the node**: `tools/px.py row 15119 7258 7366 3` gives the clean shot tan (186-195/170-179) from x 7291 through to x 7351 without a line. (The clean shot's dark line at x 7354-7360 on that row is the edge of the rail's protected margin, not layout: both metal shots are plain there, 170-173/125-129 in chip 2 from x 7352 on, and their one line, x 7342-7348, is the rail's own edge; review round 42) |
 | Ground contact | `C 7308,15051` | a bright centre x 7300-7315, y 15044-15059 in a dark ring in both metal shots (`tools/textmap.py 7216 15020 7345 15160 3 --acid`; `tools/eof_cchk.py 7308,15051`: centres 225 / 194, ring 42-97), specks in the clean shot's tan |
 | The gate, `rst_n` | `P 7275,15076:7355,15097` | `bl0` draws the row from its pad (6320,15088) to x 7280 (its port); read in run 34 as one poly from x 6950 to the rail (`r33_dark.py h 15086 6950 7300`: crossed only by the edges of the metals x 7014, 7058, 7100, 7187 and the rail's). Under the rail cream (232-249/164-179/105-128: over a channel) from x 7298 to x 7331, over the active's east edge at x 7337, salmon over field to x 7350-7352, the outline of its end to x 7358 in both metal shots, against the pocket's green rim (`tools/px.py row 15087 7340 7366 2`; drawn to x 7352 at first, review round 42) |
@@ -10766,7 +10766,7 @@ y 16943-16960).
 clean shot has poly to y 16905, a dark line, 8 px of poly (y 16912-16918), a dark line (y 16920-16926), **tan
 diffusion** y 16927-16939 (184/170/116 against the poly's 216/162/104), a dark line, a lighter stretch
 y 16946-16951 and poly again from y 16955. So the upright's end and the row's west end each lie on an island of
-diffusion (9256-9285, 16912-16950) and are joined through it, not poly to poly: drawn as one buried-contact box
+diffusion (9256-9285, 16912-16950) and are joined through it, not poly to poly (**not so, `bc4` run 11, 2026-12-26: one poly; the last section of this file**): drawn as one buried-contact box
 with both ends marked (`?P`, `?B`), since what is inside the frames is not resolved. Between the island and the
 large diffusion west of it (9060-9255, 16782-16997, not drawn; the thin metal x 9228 lies over it) there is a
 dark line x 9248-9254, lighter at the island's height (min 67/56/51) than above and below it (38/21/29): whether
@@ -13557,13 +13557,13 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
     a depletion load, as in every unit of the column. (b) Not tied: the plate would float. Under (b) the
     strip, which goes nowhere else, would have no purpose. The clean shot is inverted at the box (trap 28)
     and decides nothing.
-133. **The tie at the exit of the inverter `eof_w15128`** (piece `u15100`; `?D`, `?B` at (7241-7270, 15118-15136)).
+133. **The tie at the exit of the inverter `eof_w15128`** (settled: firm since `bc1` run 6, 2026-12-27) (piece `u15100`; `?D`, `?B` at (7241-7270, 15118-15136)).
     As Ambiguities 120 and 131: the box's pale centre (x 7240-7253) and the band's inside (from x 7266) are
     about 12 px apart with one dark line (x 7255-7264) between. (a) Adopted: the band's diffusion runs into the
     box under the poly, a buried contact: the node drives `eof_w15128`. (b) The box is a poly end beside the
     band with field between: then the inverter has no output and `eof_w15128`'s row no driver. What would
     settle it: nothing more in these photos.
-134. **The load's tie of the inverter `eof_w15128`, and the rail's arm beside it** (piece `u15100`; `?D`, `?B`
+134. **The load's tie of the inverter `eof_w15128`, and the rail's arm beside it** (settled: firm since `bc1` run 6, 2026-12-27; the arm covers the box's north two thirds, without a notch) (piece `u15100`; `?D`, `?B`
     at (7385-7426, 15060-15082)). The box at the plate's north end has two pale cells: the strip's head
     (plain) and a poly cell (orange) in line with the plate, with one line between the cells, one between
     the left cell and the strip and 15 px of dark between the poly cell and the plate's top band. (a)
@@ -15840,7 +15840,7 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
    drawn firm: review round 129). All three equations depend on them.
    Also: the thin metal x 9357 lies lengthwise on the upright of gate A's poly for 190 px and the thin metal
    x 9270 on the lower node's upright; no contact seen (no pad, no hole, no widening).
-341. **The box at the south end of the lower node's upright** (run 110, piece `q16781`; 9254-9287, 16908-16953):
+341. **The box at the south end of the lower node's upright** (the join is settled, firm, by `bc4` run 11, 2026-12-26: one poly through a buried contact; the tab onto the capacitor is `bc2`'s `?D`) (run 110, piece `q16781`; 9254-9287, 16908-16953):
    the upright's end and the west end of the row y 16943-16961 each lie on an island of diffusion and are joined
    through it (`?P`, `?B`): the insides of the frames are not resolved. And a dark line x 9248-9254, lighter at
    the island's height than above and below, lies between the island and the large diffusion west of it
@@ -15869,7 +15869,7 @@ No port at (8831-8845, 16030) (`eof_w16000`), (8226-8242, 17560) (`eof_w17472`) 
      with field between them the nets are the same, by the two bands. (f) `u5`'s plate ends at y 17364 in chip 2's
      shots and at about y 17352 in the clean shot (`px.py col 8600`); drawn as chip 2 has it.
 
-359. **Run 126: three places where `bc1_dec00_n`'s thin metal x 8636-8650 is not shown by a line of its own**
+359. **Run 126: three places where `bc1_dec00_n`'s thin metal x 8636-8650 is not shown by a line of its own** (two of them, over V's and X's boxes, are read and `M` since `bc1` run 8, 2026-12-27; left: y 17199-17250)
      (drawn `?M`): over V's tie box (y 15161-15194), X's tie box (y 15449-15488) and the tie box (8628-8662,
      17196-17238) (y 17203-17246). Each box is as wide as the metal, so the lines found on its rows are, or may
      be, the box's own, and no copy of these builds stands without a metal over it. Read as the metal passing
@@ -24539,3 +24539,27 @@ they stand; the evidence is in `notes/blocks/bc4.md`, under the run named.
 
 `bc2` run 17 (R11): this file's 17 contacts in x 9000-11000, y 14050-18550 that a metal only grazes are all as drawn. Two shapes moved to their edge lines: the VCC rail's piece y 16030-16300 to
 x 9636-9690 (was 9642-9698), the foot onto the pad (10395,15000) 3 px south.
+
+## Corrections (coordinator, from the handoffs of 2026-12-26 and 2026-12-27: `bc4` runs 11-14, `bc1` runs 4-8)
+
+No connection changed. The sentences above are marked where they stand; the evidence is in the notes of the package named.
+
+`bc4` runs 11-14 (`notes/blocks/bc4.md`):
+
+- Run 110, piece `q16781`, and Ambiguity 341: the upright of `eof_w16674` and the row to `u2`'s gate are **one poly**, which runs south through an ordinary buried contact
+  (`B 9254,16908:9299,16956`) and round a corner into the row. The diffusion under it is a tab y 16925-16941 that enters from the west (bare at x 9256-9262 on those rows
+  only); the lobe east of the poly is the window's frame over field. `eof_w17000` = NOT `eof_w16674` is firm. Open: the tab's join to `cap16b` (`bc2`'s `?D`).
+- Run 114, piece `lat4`: the inverter's node box with its poly stub is firm (`B 9899,16894:9927,16926`; run 11).
+- Runs 13 and 14 (R53, R102): no metal is drawn through a gap. 28 outlines moved 3-14 px to their own edge lines, the M rail's widenings over its lands drawn. Second and fourth latch: gate A' 70/21,
+  gate B' 70/19 (were 70/18, 70/16), gate C' 53/21 and 51/21 (were 45/14); gate E' of the second 84/19 (was 81/20).
+
+`bc1` runs 4-8 (`notes/blocks/bc1.md`):
+
+- Pieces `u15260`, `u15500`, `u15760`, `u15960`, `u16175` (run 5) and `u15100` (run 6): both ties of each unit are firm, read against firm copies of each build (Ambiguities 120, 121,
+  125, 126, 131-134, 136, 137).
+- Piece `u15100`: the VSS arm's south edge is at y 15072 from x 7342 to x 7432, and the arm lies over the tie box's north two thirds, with no contact. There is no notch, and the line at
+  y 15070-15077 "between the left cell and the strip" is the arm's edge.
+- Column B: the ties of U, X (run 6), V, W, Y (run 7) are firm; "Both rest on the plates' ties" (piece `vw`) no longer holds. Y's tail does not cross the cell (8642-8650, 15762-15776): it runs east
+  of it (x 8657-8672), as `tl3`'s copy has it.
+- Ambiguity 359 and piece `dec00`: copies of these builds without a metal over them exist (U, X: `lc1`, `bc1`'s column A; V: `lc3`, `lc2`), and against them V's and X's stretches are `M` (run 8). Only y 17199-17250 stays `?M`.
+- Run 4 (R11): the seven contacts in x 7000-9000, y 14050-16300 that a metal only grazes are connected as drawn; the metal of gate X's pad (7742,15605) is 9 px wider on the west.

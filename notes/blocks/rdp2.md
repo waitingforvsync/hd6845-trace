@@ -1102,7 +1102,7 @@ left is not this file's tracing:
    to `rdp3`'s masters.
 2. **`rdp3`'s cells, as placed here** (geometry only; "Run 5", piece `strips`): `rdp3_mpd`'s notch lies 7-16 px east of
    where it is drawn; `rdp3_mpd1` has the notch too and is drawn 13 px (land) and about 29 px (gate arm) short at its
-   west end. For R95's `rdp3` part. Also R80's last question (does the latch cell's strap-track piece touch the q drain
+   west end. For R95's `rdp3` part (**done in `rdp3` run 7, 2026-12-27**: the cells fit at this file's 23 copies; left here for R95: a tab at the tie box in three polygons). Also R80's last question (does the latch cell's strap-track piece touch the q drain
    it sits on) and R99 are `rdp3`'s. And at row RC's west end (the copy `r0_b7`, under the rail x 13783) the cell's VSS
    land ends at y about 10692: its contact (30 x 58) and corner piece are drawn 25-50 px further south, over field
    ("Run 6", piece A; the same nets).

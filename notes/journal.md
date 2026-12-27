@@ -7453,3 +7453,35 @@ notes nothing went to `bc4`; and git's whole-second commit time lies before the 
 session and only for packages it worked on itself (`tools/t.sh`, an edit, a shipping), and times are compared to the second. Reviewers and other subagents are booked as before. Tested on this machine's
 40,453 responses: at run 6's first gate the old tool sees no model for `bc4`, the new one 70 responses, all Fable 5.2; totals, models and days are unchanged, no package gains a model it did not have, and $76 of
 $1,046 move from coordination to packages. `costs/Tom_Seddon.json` is written again with it; the other reports change when their owners next run the tool.
+
+## 2026-12-27 14:05 UTC  Handoffs applied: bc4 (four), bc1 (five), bust, rdp3 (two), tl1, r9c, pads; R15, R78, R87 done, AMB-024 resolved
+
+Run by Tom Seddon's session on Claude Opus 5.6, under the lock `handoffs`; the session traced none of it. Fifteen handoffs, all by Tom Seddon's runs, of 2026-12-26 23:16 to 2026-12-27 13:48 UTC:
+`bc4` runs 11-14, `bc1` runs 4-8, `bust` run 2, `rdp3` runs 6-7, `tl1` run 11, `r9c` run 3, `pads` run 3. None was sent by mistake. All packages but `pads` are released; `pads` is still
+claimed by its tracer (R25's rest).
+
+**No connection changed**: `tools/sameconn.py` against the last pass (735ffcd9) says identical. All fifteen are re-reads. What they found: every `?` item in `bc1`'s and `bc4`'s regions and in `rdp3`
+is read at its own place and firm, which makes twelve more equations firm (`eof_w17000`; the six units of `bc1`'s west gate column; `lc3_w9947`, `eof_w15127`, `eof_w15300`, `bc2_p15520`, `eof_w16000`);
+no row of `bust` or `r9c` steps a track; `rdp3`'s rows run straight under the rails; nothing undrawn in the top-left strips; two poly pieces of the output pad driver were bare diffusion (widths only).
+
+**Lists.** Re-read items done: R15, R78 (`rdp3` run 6), R87 (`tl1` run 11). Narrowed: R11, R12 (409 items; `bc1`, `bc4`, `rdp3` leave it), R13, R19, R20, R21, R41, R53, R66, R71, R73, R74, R80, R95, R102.
+No new item. Queue row `bc1` done. AMB-024 resolved as `tl1` run 11 proposes. AMB-050 brought up to date: open for `eof_ga`, `eof_gb`, the units south of y 16300 and one stretch of `bc1_dec00_n`'s metal.
+AMB-065 is open for `bc2`'s four stretches only, and its label goes from "simulate" to "trace" (R12, R41), as `bc4` run 12 suggests. Corrections in the notes of `eof` (marked where they stand, and a
+section at the end), `bc2`, `cdp1`, `tla`, `bl1`, `ral`, `rad`, `bustop`, `pads`, `hcj`, `rdp1`, `rdp2`; in `notes/signals.md` (five rows) and `notes/operation.md`, which says firm where
+`tools/unsure.py --equations` does.
+
+**This pass's own.** (1) R20's Block column now names the blocks of the item's three kinds of place, taken from its own status, so that `tools/nextwork.py` can hand it out. (2) `bc1` run 8 counts 468
+uncertain items where the tool now says 409: the difference is `rdp3`'s latch cell, placed 59 times, whose one `?D` run 7 made firm. (3) The geometry faults found in other packages' files are recorded in
+those blocks' notes and not edited in the trace.
+
+**Not taken up, for the owner.** (1) Sentences proposed for `notes/tracing-guide.md`: trap 27 (`bc4` runs 12 and 13, `bc1` run 8), trap 30 or 27 (`bc1` run 6), trap 39 (`rdp3` run 6), trap 2 (`tl1` run 11), the wording
+of R21's trap (`pads` run 3), R102's lesson (`bc4` run 14). (2) R13: every block it named is done; close it, or name more. (3) `rdp3_lat`'s ground land at nine row west ends: a second cell, or a trace format in
+which `@inst` can leave out and replace items (geometry only). (4) R21 is narrowed to `clock` and `busc`, as `pads` run 3 proposes, though the item once said "any block".
+
+**Checked here** in the photographs with the trace over them: AMB-024's place (chip 2's metal and stripped shots), the box on `eof_w17000`'s input (chip 2's metal shot, the clean shot), the arm and tie of piece `u15100`
+and the output pad driver's west row ends (both metal shots; chip 1's is too dark to say at the latter); `tla`'s long contact, and the poly ends of `cdp1`, `ral` and `pads`. All as the handoffs say. **Not looked
+at**: the other boxes of `bc1` and `bc4`, their nine thin-metal stretches and 28 outlines, `bust`'s stretches, `rdp3`'s strips, hold device and rails, `r9c`'s contacts, `tl1`'s scan, the other places of `pads`' boxes.
+2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,479 of 1,648 equations firm, 47 INPUT?, 122 DEPENDS; 409 uncertain items; 0 names outside the glossary, no former names left; 0.2 % untraced
+and in no Queue row, no red in the picture.
+
+`out/` is rebuilt but for the floor plan, whose inputs have not changed.

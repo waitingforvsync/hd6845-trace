@@ -235,3 +235,9 @@ Round 2: no findings that change a connection.
 - The cell `rdp3_lat`, which this file places, has its strap on its edge lines now (x 14824-14858 in the master, was x 14813-14851) and carries the rail's extra 10 px on the west through the
   latch. This file's own supply rails are straight and lack the notch beside the strap's pad (master y 13098-13168, 12 px deep on the east edge). Geometry only.
 - The right datapath's first supply rail is one drawn metal from this block's top (y 5664) to `bd1`'s end (y 16900), and nothing drawn feeds it yet: R100.
+
+## Corrections (coordinator, from the handoff of `rdp3` run 7, 2026-12-27)
+
+- Geometry, not changed (R95): under the load's tie box the match strip's raised piece reaches down to the box's bottom line, 15 px below its drawn edge, in all four comparators (`trace/rdp1.txt:131` and
+  its like): a tab 26 px wide belongs there. The box covers it: the same tie. And at the row west ends `r7_b0`, `r5_b0`, `r3_b0` the latch cell's ground land begins about 50 px later than the cell draws it
+  (`notes/blocks/rdp3.md`, Not done).

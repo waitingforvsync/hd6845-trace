@@ -84,7 +84,8 @@ None left open on the six joins. Two things that were looked at twice:
   (rdp3, bd1, wrj, the glossary, work-packages).
 - `notes/blocks/mrach.md` (rows r13, r14, r17 "not drawn between" / "not found yet") and
   `notes/blocks/rdp3.md`'s south-edge table (`hc4` "by scan to y 14032": it ends on the
-  contact (14105,14022); `hc0`'s contact is at (13868,13632)) are not updated here.
+  contact (14105,14022); `hc0`'s contact is at (13868,13632)) are not updated here. (`mrach` run 2, 2026-12-24, and `rdp3`
+  run 6, 2026-12-27, have updated them.)
 
 ## Review
 

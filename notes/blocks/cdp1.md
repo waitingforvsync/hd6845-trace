@@ -692,3 +692,8 @@ Round 3 (at 50f66c00): no findings that change a connection.
 
 - Geometry, not changed (`fld` run 2): in `fld`'s copy `fx` of the cell `cdp1_xor` the metal `M 9335,3652 y3990 w=20` ends 58 px early in the photo (y 5690, drawn y 5748); it touches
   nothing. Whether the comparator's own copies have the full length was not looked at.
+
+## Corrections (coordinator, from the handoff of `bust` run 2, 2026-12-27)
+
+- Geometry, not changed: the line y 4544 (`P 8340,4544 x10850 w=12`) begins at x 8351 in the photo, where `bust`'s L from the row y 4500 ends its foot (x 8351-8374); x 8336-8346 on y 4546 is field
+  in the clean shot. The two still overlap, so nothing is joined or parted by it. Whoever next edits the file: start the line at x 8351.

@@ -146,6 +146,11 @@ group does if row I is not simply the pull-down gate net.
   18912-18920): `pads_out` has no port line for a driver's input. Proposed by the tracer: a port line for each
   `*_drv_in` poly end, so that the next such join shows in `tools/ports.py`.
 
+## Corrections (coordinator, from the handoff of `r9c` run 3, 2026-12-27)
+
+- Geometry, not changed: the RA0 pad driver's input poly (`ra0_drv_in`) is drawn on south to about y 2157, under RA1's metal at y 2142. The photos show it ending at its pad, about y 2113 (the clean
+  shot down x 14937 is ground from y 2120). It joins nothing there.
+
 ## Corrections (coordinator, from the handoffs of 2026-12-17 to 2026-12-19)
 
 - **The bottom input pads' protection** (`inprot`), and the order of the top inputs: the pad does not arrive in poly. It arrives in a diffused series strip that is one
