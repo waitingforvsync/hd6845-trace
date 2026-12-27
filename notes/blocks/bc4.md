@@ -23,6 +23,13 @@
   runs of at most 8 rows); over the sixth, the tie box of the latch's upper load, which is as wide as the metal, the
   reading rests on chip 1 (its lines, and the clean shot's protected centre). No pad, no hole ("Run 12"). `eof_w17427` = NOR(`bc2_e15343`, `eof_w17290`) is still INPUT?: the same
   wire has four `?M` in `trace/bc2.txt` (y 15840-16246, `bc2`'s region), over the same builds 608 px north.
+- **Run 13 (2026-12-27; R53): no metal of the region is drawn through a gap or through a pad it does not reach.**
+  Every flat metal of 40 px or less in x 9000-11000, y 16300-18550 (226 straight pieces, all files) had the two-chip
+  test along its whole length and 30 px past each end (`tools/bc4_r53.py`): each stretch of 20 px or more without
+  metal in both chips under drawn metal is a box or an edge that an earlier run read, a pad's ring, or one of two
+  places read here (the thin metals x 9898 and x 9899 where they arrive at the pads of gate 2 and gate E'); the eight
+  pads a line runs through have the ring and nothing else on both sides; R53's named suspects are gaps in the photos
+  and gaps in the trace. Nothing changed for R53. One shape for R102: the E rail's step at y 17186-17230 ("Run 13").
 - Uncertain items left in the region: none in `trace/bc4.txt` or `trace/eof.txt`; in `bc2`'s file,
   `?D 9245,16922:9262,16942` (the tab of T14 onto the capacitor `cap16b`: read in run 11 as joined, not edited).
 - This file had no Status until run 6; its first line said "Nothing of this region's logic is traced yet", which had
@@ -1198,6 +1205,148 @@ views and not reviewed): `bc4_r12_m.py --own --at bc2 --xw 9543 --xe 9564 --win 
    stretches of W, `eof` run 83): there the reading is chip 2's west line and chip 1's west line. A bright spot at
    about (9558,16416) is chip 2's alone and has no hole under it (the reviewer).
 
+## Run 13 (2026-12-27): R53 for the region (no metal is drawn through a gap), and the E rail's step redrawn (R102)
+
+Tom Seddon, on Claude Fable 5.2, 2026-12-27 01:47 +0000. One batch: a re-read in three pieces (the whole region by
+measurement; two places read at their own rows) and one geometry fix. Views in `cache/scratch/bc4/` (`r13_*.png`, not in
+git); every figure names its command. Commands are run from the repository's root without `TRACE` unless they say so.
+
+### What it establishes
+
+- **R53 for x 9000-11000, y 16300-18550: as drawn.** No drawn metal of 40 px or less (any file's: `eof`, `bc4`, `bc2`,
+  `trunks`, `regs`, `cdp4`, `bd1`) has a stretch of bare ground under it, and no line is drawn through a pad from which
+  its metal stands off. Traced, by measurement; two places also in views.
+- **The thin metal x 9887-9909 runs onto the pad of gate 2 (9912,16391)** (`eof`'s `M 9898,15988 y16391`), across 82 px
+  where neither metal shot shows its body: its two edge lines are found down to the pad's ring. Traced.
+- **The thin metal x 9888-9909 runs onto the pad of gate E' (9913,17001)** (`eof`'s `M 9899,16655 y16998 x9913`), the
+  same way. Traced.
+- **Geometry (R102's named item): the E rail's step.** `M 9810,17000:9858,17265` is now `M 9810,17000:9858,17190` and
+  `M [ 9810,17186 x9884 y17230 x9830 y17223 x9810 ]`: the rail widens to x 9809-9884 round the land's contact
+  (9844,17205) at y 17188-17222 and goes on south as x 9829-9884 (`eof`'s `M 9830,17225:9884,17530`). The old piece
+  drew metal at x 9810-9828, y 17226-17265, where there is none, and left out x 9858-9884, y 17188-17225. No
+  connection changed (below).
+
+### How it was read (R53)
+
+`tools/bc4_r53.py` (new) reads the flat `M` and `C` items of every trace file (no placed cell has metal in the
+region) and works on the straight pieces of paths, rectangles and polygons 40 px wide or less: 226 pieces.
+
+- **`list 9000 16300 11000 18550`**: 13 contacts lie on a piece 30 px or more from both ends of its path (a line drawn
+  through a pad). In the region: `eof`'s seven, (10353,17127), (10441,16650), (9962,16344), (10094,16866),
+  (9227,16735), (9313,16822), (9965,16952), and `trunks`' two, (10358,18470) and (10075,18080) (its run 6: R53's test
+  there). The others are `cdp4`'s at y 13549-13636 and `bc2`'s (9227,16130). With them the pad (10441,16864), where two
+  paths of one net meet end to end.
+- **`tools/bc2_r11.py X,Y --clean` at those eight pads of `eof`'s** (`bc2` run 17's tool: four arms of 60 px in both
+  metal shots and the clean shot; that run read (10094,16866) and (9227,16735) for R11). On both sides where the line
+  is drawn through, each chip has the ring and then metal: 15-22 px without metal (north then south, chip 2 / chip 1:
+  18/20 and 19/17 at (10353,17127); 18/19 and 19/18 at (10441,16864); 18/21 and 19/18 at (9962,16344); 18/21 and 17/15
+  at (10094,16866); 17/19 and 18/18 at (9227,16735); 18/22 and 16/18 at (9313,16822); 21 and 17 in chip 1 at
+  (10441,16650); 20 and 20 in chip 1 at (9965,16952)), and the clean shot is
+  protected from the body to the hole. Chip 2 has no bright centre at (10441,16650) and (9965,16952) and is dark for
+  44 px across each (24 and 21 px, 23 and 22 px to the body): there the reading is chip 1's and the clean shot's. A
+  pad's own line gave 13-21 px in `bc2` run 17, a metal that passes 30 px and more with ground between; the other
+  two sides of the pads show that where a metal lies there (30-41 px, ground or open poly between).
+- **`ends 9000 16300 11000 18550`**: 122 ends of paths that no other drawn metal covers; for each the nearest drawn
+  metal on the same line within 80 px beyond it and the follower's test over the gap. No gap has metal in it: bare on
+  all but the 0-12 px the end's own pad reaches past the path's end point (the one line the tool flags, the west side
+  of the pad square (9227,16735), is 17 bare px of 20 to `bc4`'s metal x 9184).
+- **`test 9000 16300 11000 18550`** runs the follower's metal test (median of 7 px across, red over 177 and green over
+  128, as `tools/tl5_tracks.py`) along each piece and 30 px past its ends, and prints the stretches of 20 px or more
+  where neither chip passes and 20 px or more lie under drawn metal: 81. That test fails on a thin metal that lies
+  half on an edge, so the same with **`--best 176`** (the brightest 3x3 mean across the drawn width, `tools/tl3_thin.py`'s
+  test: bare ground, 126-165 in red, fails it too): 38 stretches of 20 px or more, at these places in the region:
+
+  | Place | Stretches (y) | What it is |
+  |---|---|---|
+  | `bc2_e15343`'s metal x 9551-9555 | 16383-16418, 16449-16489, 16711-16747, 16837-16858, 16989-17026 | A, B, D, E, F of run 12 (C is 15 and 16 px), firm since then |
+  | the same, 17496-17517 | 22 px | the end pad's ring (run 2: the metal ends on it) |
+  | the thin metal x 10477-10491 | 16500-16537, 16977-17014, 17457-17492, 17716-17754 | over four boxes: `eof` run 84 (AMB-060, resolved); the fifth, 16247-16277, is in `bc2`'s region |
+  | the thin metal x 9391-9413 | 17283-17321 | over `u3`'s west box (`eof`'s comment at `trace/eof.txt` 7840-7846). Run again: `tools/eof_edgepair.py 9391 9412 17276 17328 --layers metal,metal1,acid1b`: both lines on 53 of 53 rows in chip 2, 36 in chip 1; the clean shot has the east line on 1 row |
+  | the thin metal x 9887-9909 | 16309-16337, 16340-16364, 16370-16391 | **beside the pad of gate 2: read here** (below) |
+  | the thin metal x 9888-9909 | 16977-17027 | **at the pad of gate E': read here** (below) |
+  | `bc4`'s metal x 9184 | 17017-17036 (20 px) | the ring of its end pad (9183,17040): `bc2_r11.py`: 22 and 21 px (a ring of 16 and 15 with a dim shoulder inside), the clean shot protected to the centre; south of the pad open poly, no metal |
+
+  At 14 px or more the same test gives 184 stretches: the rings of the pads (14-22 px, on the side a line arrives
+  from), the bars over boxes above, and bars of 14-19 px over rows' edges. None of 25 px or more lies beside a pad
+  but the two read here.
+- **One chip alone** (`--best 176 --chip 1 --min 20`, then `--chip 2`: chip 2 has bare ground that passes the test,
+  trap 30, and either chip has blots). Where one chip is dark for 20 px or more away from a pad and the other is not,
+  the other chip's two edge lines were read across the stretch (`tools/eof_edgepair.py XW XE Y0 Y1 --layers
+  metal,metal1,acid1b`, the lines' x from a plain stretch beside it; `tools/eof_hpair.py` for the two rows):
+
+  | Metal | Dark in | Both lines, rows | The clean shot there |
+  |---|---|---|---|
+  | x 10311, y 16846-16900 (`eof`'s NOR output) | chip 1 (a blot; chip 2's centre 217/187/112) | chip 2: 53 of 55 | no pair; west line on 7 rows |
+  | x 9600, y 16660-16700 | chip 1 | chip 2: 40 of 41; chip 1: 37 | no pair; 3 rows |
+  | x 9228, y 17150-17192 | chip 2 | 43 of 43 in both | no pair; 6 and 3 rows |
+  | x 9553, y 17670-17712 | chip 2 | 43 of 43 in both | no pair; west line on 14 rows, east on 4 |
+  | x 9551, y 16300-16345 (`bc2`'s piece to the port) | chip 2 | chip 2: 46 of 46; chip 1: 45 | no pair; 10 rows |
+  | x 9012, y 16776-16806 | chip 1 | chip 2: 31 of 31 | a pair on 5 rows (an outline beneath) |
+  | x 9056, y 16665-16720 | both, by the median test only | west line on 56 of 56 rows in both; body never dark (`tools/tl3_thin.py 9048 9064 16660 16725 --thr 176 --min 8`) | east line on 13 rows |
+  | y 17605, x 9330-9415 | chip 1 (a blot, 74 px) | chip 2: 86 of 86 columns, body bright throughout | - |
+  | y 17562, x 9365-9395 | chip 1 | chip 2: 26 of 31, body bright throughout | no pair; north line on 4 columns |
+
+  The track x 9099 at y 16666-16718 is `eof` run 127's reading (the same blot of chip 1; `trace/eof.txt` 1729-1736).
+- **R53's named places** (`tools/tl5_tracks.py v X Y0 Y1`): no metal in both chips at x 10397, y 16485-16557 and
+  y 16267-16299; x 10268, y 16875-16904; x 10311, y 16918-16947; x 10441, y 17175-17230; and x 10441, y 15790-15822
+  (`bc2`'s region). At none of them does any file draw metal (a point test against every drawn `M`: (10397,16520),
+  (10397,16285), (10268,16890), (10311,16932), (10441,17200), (10441,15800) and (10441,15810)): each is two metals in
+  the trace, as `eof` runs 55-68 drew them. The thin metal x 10476-10492 is the third row of the table.
+
+### The two places beside a pad
+
+- **x 9898 to the pad of gate 2** (the pad's metal `M 9895,16374:9933,16410`). `tools/eof_edgepair.py 9887 9909 16296
+  16378 --brief --layers metal,metal1,acid1b --shifts="-6,-4,-2,2,4,6"` (83 rows, down to the pad's ring): chip 2 has
+  both lines on 65 rows and the east one alone on the other 18 (runs of 6 rows at most; no row with neither); chip 1
+  both on 69, one on 13, neither on 1. The clean shot has neither line on 81 rows and the west one on 2, so the lines
+  are not the diffusions' beneath (the clear's column x 9886-9921 above y 16317, the stack's east edge x 9894 below);
+  it has a pair of its own 6 px further west on 33 rows. Pairs moved 4 and 6 px: both on 0, 1, 5 and 0 rows in chip 2
+  and 0, 0, 19 and 0 in chip 1 (at 2 px they fit about as well, 61 and 74 rows in chip 2: the window is 3). On
+  y 16379-16400 (the same command, 22 rows) the west line runs on, on 22 rows in each chip, and the east one is gone (1
+  and 0 rows): the pad's metal reaches east to x 9933. View `r13_p2.png` (4x, both metal shots and the clean shot):
+  the two lines with bright dashes between them come down into the pad's ring in both chips, and the clean shot's
+  pink strip under the metal runs unbroken to the pad's salmon with its green hole. `bc2` run 17 read this pad's
+  four sides for R11 (as drawn) and called y 16312-16334 its weakest place; this is the row-by-row reading of it.
+- **x 9899 to the pad of gate E'** (`P 9902,16986:9930,17014`, `C 9913,17001`). `tools/eof_edgepair.py 9888 9909 16930
+  16988 --brief --layers metal,metal1,acid1b --shifts="-6,-4,-2,2,4,6"` (59 rows): chip 2 both lines on 59; chip 1 both
+  on 48 and one on 11; the clean shot neither on 57 and the east one on 2 (a pair of its own 6 px west on 21 rows).
+  Pairs moved 4 and 6 px: 0, 0, 2 and 0 rows in chip 2, and 0, 0, 14 and 4 in chip 1. On y 16989-17010 the west line
+  alone (22 and 17 rows; the east one on 1 and 3): the metal turns east onto the pad there. View `r13_p3.png`: as at
+  gate 2. `eof` run 128 read this stretch the same way (`trace/eof.txt` 7977-7984).
+
+### The E rail's step (R102)
+
+`tools/areg_r6.py ext 17150 17290 6 9790 9905` (a wide metal's bright extent and its edge lines, row by row, both
+chips): edge lines at x 9808-9810 and x 9863-9867 on y 17156-17174 (the rail; drawn x 9810-9858); x 9808-9809 and
+x 9884 on y 17192-17198 (bright x 9814-9875 with the contact's ring inside); x 9813-9818 and x 9882-9884 at y 17222;
+x 9828-9832 and x 9884 from y 17228 on (`eof`'s piece, drawn x 9830-9884). Views `r13_erail.png` (3.4x, three shots,
+every trace outlined, before) and `r13_erail_ov.png` (4x, both metal shots, after): the block's south-west corner is
+at about (9829,17222). `C 9844,17205` and `C 9853,17256` lie inside the metal as before.
+
+    tools/t.sh bc4 sameconn.py e99d944f            ->  connections identical
+    .venv/bin/python tools/sameconn.py e99d944f    ->  connections identical
+
+`.venv/bin/python tools/amr_supply.py 9834,17100`: the piece is one with the VSS net by drawn metal (407 labels).
+
+### Ambiguities (run 13)
+
+1. **The test's floor.** A gap between two metal ends shorter than a pad's ring or a bar over an edge (under about
+   14 px) is not told from them by any test used here; R53's own shortest gap, 12 px at (10441,15400-15412), is of that
+   size (`bc2`'s region). What was excluded is bare ground of 14 px or more under drawn metal away from boxes and
+   rings, and of 20 px or more anywhere.
+2. **Over a box the metal's body is not seen** (trap 27): the rows of the first four table rows rest on the runs
+   named there, not on this one.
+3. **Chip 2 shows no bright centre at the through pads (10441,16650) and (9965,16952)**: the rings there are chip
+   1's, with the clean shot's protected strip.
+4. **Other files' lines in the region were measured, not read in views**: `regs`' and `trunks`' rows that end on the
+   pads at x 9764-9777 (y 18081-18425) show their ring on the line's side as two dark lines of 4-7 px with a lighter
+   sliver of 4 px between (19-24 px in all; `tools/bc2_r11.py 9764,18167 9764,18255 9764,18342 9777,18425 9770,18081
+   --clean`, E arm), where a pad's own line usually has one. The clean shot is protected through it and has one dark
+   line there: read as the east edge of the pad's poly box under the arriving metal (as `bc2` run 17 found at
+   (10048,16172)). Not excluded by a view; those wires are `regs`' and `trunks`'.
+5. Not tested: pieces that lean more than 4 px (`trunks`' 35 px diagonal at (10253,18070)), metals wider than 40 px,
+   and metal in placed cells (none in the region).
+
 ## Ports
 
 In `ports.d/bc4.txt`.
@@ -1212,11 +1361,12 @@ with the load-and-tie rectangle, in the background, then the same cuts at each),
 thin metal: the classes of ground in the clean shot, `tools/bc4_patch.py`, against channels and firm interiors),
 "Run 12" (a thin metal over such boxes: its two edge lines row by row, against the clean shot and the uncovered copy).
 
-1. **Nothing uncertain is left in `trace/bc4.txt`** (run 12). What the region still has for a run of this claim are the
-   Re-read items that name it: **R53 next** (metals drawn through a pad or past another line's end: `tools/tl5_tracks.py`
-   along each across the pad), then R102 (the strong flags of `tools/bc1_r16.py` in `eof`'s rectangles here; the M
-   rail's piece y 17540-18520 and the VCC lands under it are probably drawn 6-8 px east, as `bc2` run 17 found further
-   north).
+1. **Nothing uncertain is left in `trace/bc4.txt`** (run 12), **and R53 is done for the region** (run 13: "Run 13";
+   `tools/bc4_r53.py list|test|ends X0 Y0 X1 Y1` is the method for `bc2`'s and `bc3`'s regions). What the region still
+   has for a run of this claim is **R102**: the strong flags of `tools/bc1_r16.py` in `eof`'s rectangles here
+   (10460-10760 x 16600-18540, 9290-9990 x 16300-17545). Its item named two rail pieces: `bc4`'s E-rail piece is
+   redrawn (run 13); the M rail's piece y 17540-18520 (`trace/bc2.txt` line 961, drawn x 9642-9694; probably 6 px east,
+   as `bc2` run 17 found further north) and the VCC lands under it are `bc2`'s file and not measured.
 2. Not this claim's, for a run of `bc2` (R12, R41): **the four `?M` of the same wire in `trace/bc2.txt`** (lines 820-828:
    y 15840-15886, 15994-16031, 16104-16141, 16228-16246), over the same builds as this file's B, C, D and E, 608 px
    north. `tools/bc4_r12_m.py --own --at bc2 --xw 9543 --xe 9564 --win 1` reads them as it reads ours ("Run 12", last

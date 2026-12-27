@@ -106,7 +106,11 @@ N P 9300,17127 bc4_w17127
 # a thin metal south; the strip WEST under the rail and across the open to the load block (9695-9749, 17104-17189)
 # and the VCC land under the M rail (the land of bc4_w17127's load: shared); the tie in the open between the
 # block and the rail. Drawn shape by shape from measurements here (the format has no mirrored instance).
-M 9810,17000:9858,17265                # E rail (vss by the gate's build)
+M 9810,17000:9858,17190                # E rail (vss by the gate's build)
+M [ 9810,17186 x9884 y17230 x9830 y17223 x9810 ]   # the rail's step east (run 13; R102): one block of metal x 9809-9884 at y 17188-17222 round the
+                                       # land's contact, the rail on south of it x 9829-9884 (eof's piece). Drawn x 9810-9858 to y 17265
+                                       # before: no metal at x 9810-9828 south of y 17226, and metal at x 9858-9884 from y 17188
+                                       # (tools/areg_r6.py ext 17150 17290 6 9790 9905)
 N M 9834,17100 vss
 D 9826,17008:9866,17066                # land above (review round 5: its west edge under the rail is x 9826 below y 17030)
 C 9842,17040
