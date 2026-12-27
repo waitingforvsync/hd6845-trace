@@ -769,7 +769,7 @@ frame as a `P` rectangle with a `?D` and a `?B` inside it).
 | Piece | Units | The build's firm copies | Boxes (as drawn now) |
 |---|---|---|---|
 | A | u15500, u15760 (260 px apart) | `tla`'s unit `sg`, mirrored (x = 10304 - x, y - 10498): tie `B 2858,4962:2886,4986` (`tla` review round 9), exit box `B 3042,5010:3071,5040` (`tla` run 15, round 19) | ties `B 7414,15461:7448,15487`, `B 7414,15721:7448,15747`; exit boxes `B 7234,15509:7264,15539`, `B 7234,15769:7264,15799` |
-| B | u15260 | `wl` (+4142,-7505), `tl4` (-2562,-10194), `bl0` (-4686,-954 and -1278,413), `sel` (+7116,+1387 and six more), `eof`'s own in `bc4`'s region (+3254,+2082; tie firm since `bc4` run 6) | tie `B 7383,15301:7414,15329`; exit box `B 7236,15246:7265,15279` |
+| B | u15260 | `wl` (+4142,-7505), `tl4` (-2562,-10194), `bl0` (-1278,413; the one at -4686,-954 for the exit box only), `sel` (+7116,+1387 and six more), `eof`'s own in `bc4`'s region (+3254,+2082; tie firm since `bc4` run 6) | tie `B 7383,15301:7414,15329`; exit box `B 7236,15246:7265,15279` |
 | C | u15960, u16175 (217 px apart) | `bl1`'s cell `bl1_invb`, units B and C (-1278,+282 and -1278,+499), the same way up under the same kind of rail; for the tie also, turned over, `bc4`'s T16 and `eof`'s two `vsinv` ties | ties `B 7343,15988:7363,16017`, `B 7343,16205:7363,16234`; exit boxes `B 7232,15984:7262,16013`, `B 7232,16201:7262,16230` |
 
 Equations (`tools/unsure.py --equations`): `eof_w15262` = NOR(`lc1_w7780`, `rcs_mv`), `eof_w15523` = NOR(`eof_w16040`,
@@ -791,15 +791,20 @@ u15760 0.97, `tla` 0.83; `bd2`'s two copies of the tie, 0.85, are `?B` themselve
   177; `tla` 164, 144, 94, 54, 47, 73, 83, 65, 77, 128, 160: a line, a bump, a line, the plate. Chip 1's metal shot
   has one flat band there at all three (42-61; 47-62; 46-68), chip 2's stripped shot a bump (83, 105-109, 79; 75,
   97-102, 84; 101, 117, 80).
-- **The diffusion's entry**: the east band's edge line (x 7416-7420) reads 54-57 on the box's rows and 23-35 north
-  and south of the box (u15500; `tla` 46-51 against 30-38): the band opens into the box.
+- **The diffusion's entry** (corrected after review round 6: the first write-up compared the box's rows with the
+  ring's own corner rows, 54-57 against 23-35, which shows nothing). Down the band's east edge line, `col 7417 15440
+  15500 2 $T`, against field rows of the same line (y 15440-15456): chip 2's stripped shot is lighter on the box's rows
+  (u15500 73-91 against 60-70, u15760 75-99 against 56-72, `tla` 92-112 against 71-80); chip 2's metal shot is not
+  (50-60 against 68-73) and chip 1's is not (33-40 against 55-61). The entry stands on that one shot, on the single
+  band of 12-14 px between band and centre, and on `tla`'s copy.
 - **The exit box** (centre x 7243-7255, y 15518-15532). `tools/bc4_cmp.py metal r 7228 7276 2 15506 15554 2` at the
   three; `tools/bc1_r12.py metal1,acid,acid1b row 15524 7222 7280 2 $T`, `col 7249 15502 15556 2`, `row 15538 7240
   7280 2`, `col 7260 15520 15556 2` (the last two also in `metal`). The band comes in under the box's south-east
   corner: down the column x 7260, where the ring's east line reads 35-48 beside the centre, chip 2's metal shot has
   58, 75, 83, 75 on y 15534-15540 (`tla` 78, 94, 98, 74), chip 1's 106, 98, 78 (`tla` 104, 101, 85) and the stripped
   shot 70, 97, 117, 107 (`tla` 97, 118, 125, 100); below it, on the diffusion's south edge line, the three fall to 37-45, 45-50
-  and 33-50 (y 15544-15552), and that line reads 20-45 under the box's middle. As in `tla` the box's south ring line (y 15534-15541) and that edge line (y 15542-15548) are two lines. The clean shot is
+  and 33-50 (y 15544-15552), and that line reads 20-45 under the box's middle. The band's own west edge line (x 7264-7266)
+  reads 26-44 south of y 15548 and 65-103 on y 15534-15544 at all three (the reviewer's cut). As in `tla` the box's south ring line (y 15534-15541) and that edge line (y 15542-15548) are two lines. The clean shot is
   dark and inverted over all three places alike (trap 28) and adds nothing.
 
 ### Piece B: u15260 against `wl`, `tl4`, `bl0`, `sel`
@@ -812,16 +817,19 @@ u15760 0.97, `tla` 0.83; `bd2`'s two copies of the tie, 0.85, are `?B` themselve
   shots. Chip 2's metal shot along the row, from the poly row through the box to the wing: u15260 161, 146, 118, 84,
   68, 67, 56, 61, 95, 143, 175, 180, 174, 163, 147, 115, 69, 37, 33, 39, 55, 96, 141, 163; `wl` 168, 150, 120, 83, 60,
   51, 49, 55, 83, 126, 157, 172, 174, 165, 150, 127, 89, 54, 42, 43, 52, 82, 123, 152; `tl4`, `bl0`, `sel` the same
-  within 20. **The wing's entry**, `col 7263 15232 15296 2` (down the wing's west edge line): chip 1's metal shot
-  53-65 on the box's rows against 29-36 north and south of it (`bl0` 53-63, `sel` 47-60; `wl` and `tl4` are flat,
-  33-36); chip 2's stripped shot 62-79 against 50-56; chip 2's metal shot only 32-36 against 25-30 (`sel` 36-43 against
-  21-26, `tl4` 48-56 against 30-39).
+  within 20. **The wing's entry** (corrected after review round 6: the rows first taken as flanks were the ring's corner rows
+  and poly-row edges), `col 7264 15232 15296 2`, down the wing's west edge line against field rows of it (y
+  15238-15244): chip 1's metal shot 52-64 on the box's rows against 39-43 (`sel` 47-56 against 40-54 and `wl` 35-38
+  against 39-49: neither copy shows it there); chip 2's stripped shot 66-82 against 55-59 (`sel` 68-87 against 59-63,
+  `wl` 46-81 against 52-60); chip 2's metal shot shows no fading (35-39 against 45-49).
 - **The tie** (centre x 7393-7407, y 15311-15322). `row 15316 7354 7436 2`, `col 7401 15290 15340 2`, `col 7382 15290
   15340 2` in `metal,metal1,acid`. Along the row: the strip 165-171, the ring's west band 52-61, the centre 148-167, a
   line 43-51 (x 7410-7412), a bump 59-70, the plate's east part 137-170; the five copies the same (`wl` 58-66, 135-161,
-  56-58, 64, 127-173). **The strip's entry**, `col 7382` (down the strip's east edge line): 26-29 at y 15306-15308 and 37-41
-  at y 15332-15334, and 75-97 on the box's rows; the copies 24-46 against 69-115. Chip 1's metal shot 58-84 against 32-41,
-  chip 2's stripped shot 65-95 against 36-47.
+  56-58, 64, 127-173). **The strip's entry** (corrected after review round 6: `col 7382` is not on an edge line, it lies in the foot):
+  the strip's east edge line is at x 7376 (`col 7376 15286 15340 2`: 57-59 on y 15286-15302) and ends at y 15306,
+  where the strip widens into the foot (145-170 on y 15312-15326; `wl` the same); the foot runs into the ring's west
+  band (x 7382-7390; 52-61 at its darkest on the centre's row, against 43 east, 46 north and 34 south). There is no
+  edge line to fade and no flank: the entry stands on the five copies reading the same.
 
 ### Piece C: u15960 and u16175 against `bl1_invb`
 
@@ -850,6 +858,9 @@ u15760 0.97, `tla` 0.83; `bd2`'s two copies of the tie, 0.85, are `?B` themselve
   a lighter line 81, the tongue 120 (u16175 57, 97, 87, 126; `bl1`'s 63, 91, 74, 126 and 58, 85, 71, 114); chip 2's
   stripped shot 59, 75-80, 68, 102-114 (`bl1`'s 47, 65-92, 74, 100-125); chip 2's metal shot 51 and a shelf 63-68.
   Where the row arrives from the west: two lines 7 px apart with a bump between (x 7229, x 7236-7237; 68, 75-76, 61).
+  From review round 6: the band's south edge line (y 15988-15992 at x 7276-7290) turns south at x 7272-7277 round the
+  tongue and closes at y 16010; down the tongue (`col 7268`) the band falls from 181 to 122 with no line across; the
+  box's north ring is one line (37-46) on the band's edge. Both ways in are there.
 
 ### Ambiguities (run 5)
 
@@ -863,11 +874,13 @@ u15760 0.97, `tla` 0.83; `bd2`'s two copies of the tie, 0.85, are `?B` themselve
 3. **Piece C's exit boxes have no flank and no protected shot**: the tongue is as narrow as the box's side, and all
    are in the open. The entry is read from the line, bump and lighter line between centre and tongue (8 px, in chip
    1's metal shot and chip 2's stripped shot) and from `bl1`'s two copies reading the same. `bl1` draws the band's tab
-   straight down under the box from its top frame and no tongue; `eof` drew the tongue. Which way the diffusion
-   comes in is not told apart (the top line is the heaviest: 13-43); one net either way.
-4. **Piece B's exit box in chip 2's metal shot**: the wing's edge line is hardly lighter on the box's rows (32-36
-   against 25-30). `wl`'s and `tl4`'s copies are flat in chip 1's metal shot instead. No one shot shows the entry at
-   every copy.
+   straight down under the box from its top frame and no tongue; `eof` drew the tongue. The photos have both (review
+   round 6: the band lies along the box's top and the tongue runs down its east side); which of the two sides the
+   box is entered from is not told apart, and it is one net either way.
+4. **Piece B's exit box in chip 2's metal shot**: the wing's edge line is no lighter on the box's rows than on field
+   rows (35-39 against 45-49). `wl`'s copy is flat in chip 1's metal shot instead. No one shot shows the entry at
+   every copy. **Piece B's tie and piece A's ties have less than the write-up first said** (review round 6): the tie
+   of piece B has no flank at all, and piece A's ties show the fading in chip 2's stripped shot only.
 5. **Piece A's ties in chip 1's metal shot** have one flat band between centre and plate (no bump), as `tla`'s.
 6. Noted and left: `eof`'s tongue `D 7266,15978:7280,16006` (and its copy 217 px south) is drawn 6-8 px wider on the
    east than the bright strip x 7263-7273 between its two edge lines; nothing lies under the excess.
@@ -1079,6 +1092,49 @@ piece B; no `?` item.
 Recorded 2026-12-27 04:05 +0000.
 
 Round 5 (at d9a4e869): no findings that change a connection.
+
+### Round 6 (full review), 2026-12-27: run 5 (R12 for ten boxes of the west gate column; pieces A, B, C)
+
+One fresh reviewer (Claude Fable 5.2), the branch at ba6467f3, images in `cache/scratch/bc1/review-6/` (16 used).
+Told to suspect: any box whose diffusion does not enter it (a field gap at the ring; traps 28 and 46), piece C's exit
+boxes most (no flank, no protected shot, `bl1` drawing its copy without the tongue); piece C's ties, read in the clean
+shot under the rail's margin with one heavy line in both metal shots; piece B's exit box in chip 2's metal shot;
+whether each "firm copy" is the same build and is itself right; a poly lost under an old frame-sized rectangle, a `B`
+that no longer covers its overlap, boxes off their rings; the plate's side of each tie.
+
+What it checked: both `tools/sameconn.py 8124c824` runs (identical) and the equations' figures; every copy by overlay
+or by cuts value for value (`tla` mirrored; `wl`, `tl4`, `bl0`, `sel`; `bl1` B and C), all firm in their files; piece
+C's ties in the clean shot, with controls of its own on the same rail's margin where a band edge faces field (y
+15280-15284, red 52-100, and y 15546-15548, 59-95: the line is kept there, and the margin is not inverted); piece A's
+exit boxes (the band's west edge line 26-44 south of y 15548, 65-103 on y 15534-15544, at all three); the patch east
+of piece A's exit box (7268-7279, 15508-15523: field) and the ground north of its tie (field to y 15380); u15760's and
+u16175's shapes on their features; the plate reaching each tie's centre; each `B` covering its overlap and within 3 px
+of its ring.
+
+Findings, each checked by the same cuts and confirmed; none changes a connection:
+
+1. **Piece A's ties, the statement of the diffusion's entry** (comment in `trace/eof.txt` and "Run 5"): "54-57 against
+   23-35 north and south" compared the box's rows with the ring's own corner rows. Against field rows of the same edge
+   line only chip 2's stripped shot is lighter on the box's rows. Confirmed (`tools/bc1_r12.py metal,metal1,acid col
+   7417 15440 15500 2`: 50-60 against 68-73, 33-40 against 55-61, 73-91 against 60-70). Statement corrected in both
+   places. Geometry only (a comment).
+2. **Piece B, the same kind of flank.** Exit box: the rows used were poly-row edges and corner rows; on field rows the
+   wing's edge line shows no fading in chip 2's metal shot, and does in chip 1's and in the stripped shot. Tie: `col
+   7382` lies in the foot, not on an edge line; the strip's edge line is x 7376 and ends at y 15306. Confirmed (`col
+   7264 15232 15296 2`; `col 7376 15286 15340 2`, `row 15300` and `row 15318 7356 7392 2`). Statements corrected in both
+   places; the tie's entry is now said to stand on the copies. Geometry only (comments).
+3. **Piece C's exit boxes: the tongue and the entry straight down from the band are both there**; `bl1_invb`'s
+   polygon omits the tongue (`bl1`'s file: geometry, in the handoff). Confirmed from the matrix of "Run 5" (x
+   7266-7270 bright from the band down to y 16008). Nothing to redraw here; the comment and Ambiguity 3 say so now.
+
+Could not check: poly or diffusion inside any ring's 8-12 px; any copy of pieces A or B in a protected shot (all are
+in the open, the clean shot inverted there); which side piece C's exit box is entered from.
+
+The fixes are comments in `trace/eof.txt` and text in these notes. `tools/t.sh bc1 sameconn.py ba6467f3`: `connections
+identical` (229 nets, 300 transistors before and after); `.venv/bin/python tools/sameconn.py ba6467f3`: `connections
+identical` (2580 nets, 5421 transistors, 0 errors, 0 warnings).
+
+Round 6 (at ba6467f3): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of `bc2` runs 2-6, 2026-11-27)
 
