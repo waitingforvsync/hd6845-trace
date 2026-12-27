@@ -240,4 +240,4 @@ Round 2: no findings that change a connection.
 
 - Geometry, not changed (R95): under the load's tie box the match strip's raised piece reaches down to the box's bottom line, 15 px below its drawn edge, in all four comparators (`trace/rdp1.txt:131` and
   its like): a tab 26 px wide belongs there. The box covers it: the same tie. And at the row west ends `r7_b0`, `r5_b0`, `r3_b0` the latch cell's ground land begins about 50 px later than the cell draws it
-  (`notes/blocks/rdp3.md`, Not done).
+  (`notes/blocks/rdp3.md`, Not done; Re-read item R103).

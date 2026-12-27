@@ -1314,7 +1314,7 @@ Round 4 (at f0d43956): no findings that change a connection.
 
 Nothing is undrawn in the region, and every port is joined. What is left:
 
-- **No re-read item that names this block is open** (2026-12-27): R95, R12 and R102 are done here ("Run 7"); R15,
+- **No re-read item that names this block is open** (2026-12-27; since then R103, the latch cell's ground land at the row west ends, below): R95, R12 and R102 are done here ("Run 7"); R15,
   R66, R71, R73, R74, R78 in run 6; R6, R11, R99 in runs 4 and 5; R80's question for these rows (is the latch's thin
   track drawn through, and is it bridged in one row?) was answered by run 5's piece `thru` and run 6's `strap`: a
   piece as long as the cell at each of the 21 copies, both ends free, no bridge. `tools/brief.py rdp3` prints what
@@ -1345,7 +1345,8 @@ Nothing is undrawn in the region, and every port is joined. What is left:
   (13376, 7354, 7480), (13375, 6160, 6286), (15414, 6160, 6286); middle copies to compare: (14157, 12236, 12356),
   (14548, 13088, 13212). The same nets (the land is `vss` either way; nothing crosses the part drawn over field).
   One cell serves every copy and the trace format has no variant of an instance, so drawing it needs a second cell
-  for a row's west end or a change to the format: proposed to the coordinator in run 7's handoff.
+  for a row's west end or a change to the format: proposed to the coordinator in run 7's handoff. (Coordinator, 2026-12-27: it is
+  Re-read item R103 now, with a way that needs neither: the land and its hole as small cells of their own.)
 - `tools/padjoin.py --file rdp3` still lists fourteen contacts of this file's latch cell as `rdp2` places it (y 8293,
   y 9052 and (13653,8959)), against `bust`'s, `rdp1`'s and `rdp2`'s metals: for R11 at `rdp2`.
 - AMB-3: what the latch's thin track ("strap") and T2 are for. Both float: no contact, pad or arm at any copy (runs

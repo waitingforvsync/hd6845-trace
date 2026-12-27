@@ -7485,3 +7485,9 @@ at**: the other boxes of `bc1` and `bc4`, their nine thin-metal stretches and 28
 and in no Queue row, no red in the picture.
 
 `out/` is rebuilt but for the floor plan, whose inputs have not changed.
+
+## 2026-12-27 14:14 UTC  R103 added: the ends of rows of repeated cells
+
+At the user's word, after the handoff pass above. The latch cell `rdp3_lat`'s ground land at nine row west ends stood at the end of R95 as "waits for the owner"; it is part (1) of R103 now, and R95 keeps its seven
+tabs. No decision on the trace format is needed for it: the land and its hole can be small cells of their own (proposed, not tried). Part (2) is what the pass had left out: `rdp3` run 7's warning that other
+arrays' cells may be drawn wrong at their row ends in the same way. No trace file changed.
