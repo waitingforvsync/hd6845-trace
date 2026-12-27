@@ -6672,7 +6672,7 @@ D 13996,3846:14021,3914                # the load strip south from the lobe unde
 P 13979,3852:14062,3905                # the load plate: west wing x 13979-13989, east wing x 14027-14062 with the pad; channel 25 wide, 53 long
 P 14050,3810:14062,3856                # the plate's tab north along the box's east side (free north end y ~3810; poly x 14049-14062 at y 3822)
 P 14040,3816:14052,3830                # the tab into the tie box. Was ?P (Ambiguities 303, 314, 315); firm since tr1 run 2 (2026-12-17): one line of 8 px between the box's floor and the tab, narrower than the box's own outline where it faces field (9-10 px), in all four cells (tools/tr1_band.py; notes/blocks/tr1.md, "The ties of the row")
-D 13907,3913:14021,3958                # the contact box under the lower rail (clean shot tan with pits; top edge line y 3913-3915 west of the strip, west edge line x ~13896-13900 across the rail)
+D 13903,3913:14021,3958                # the contact box under the lower rail (clean shot tan with pits; top edge line y 3913-3915 west of the strip, west edge line x ~13896-13900 across the rail); west edge x 13903 since tr1 run 4 (review round 4, 2026-12-27): clean shot tan from x 13903-13904 on the row y 3936, the line centred x 13898 (drawn from x 13907 before)
 C 13955,3937 s=70x16                   # its contact: an elongated ring x 13905-14000 in both metal shots, pits in both stripped shots
 C 14042,3877 s=12x12                   # the pad on the plate's east wing: green hole in both chip-1 stripped shots, bright centre x 14036-14046 in both metal shots
 M 14030,3878 x14052 w=20               # the pad's metal
@@ -6704,7 +6704,7 @@ D 13518,3846:13543,3914                # the load strip under the plate into the
 P 13501,3852:13584,3905                # the load plate; channel 25 wide, 53 long
 P 13572,3810:13584,3856                # the plate's tab north along the box's east side (poly x 13572-13583 at y 3822)
 P 13562,3816:13574,3830                # the tab into the tie box. Was ?P (Ambiguities 303, 314, 315); firm since tr1 run 2 (2026-12-17): one line of 8 px between the box's floor and the tab, narrower than the box's own outline where it faces field (9-10 px), in all four cells (tools/tr1_band.py; notes/blocks/tr1.md, "The ties of the row")
-D 13429,3913:13543,3958                # the contact box under the lower rail
+D 13425,3913:13543,3958                # the contact box under the lower rail; west edge x 13425 since tr1 run 4 (review round 4): tan from x 13426, line centred x 13420
 C 13477,3937 s=70x16                   # its contact: an elongated ring in both metal shots, pits in the clean shot
 C 13565,3877 s=12x12                   # the pad on the plate's east wing (tl5_tracks.py h 3883: hole at x 13565; ring and bright centre in both metal shots)
 M 13553,3878 x13575 w=20               # the pad's metal
@@ -6753,7 +6753,7 @@ D 13512,3704:13638,3740                # cell 3 (tan x 13544, 13586-13592, 13628
 # "Run 96". Views cache/scratch/eof/r96/: a1, a2 (5.3x), b1, b2 (5.2x), c1, c2 (4.8x), d1, d2 (8x), e1 (7x), all
 # four shots; m1, m2 (mosaics of the two cells); o1, o2 (overlays).
 # --- piece gw13945: cell 4's west gate
-D 13729,3738:13876,3780                # the band under the rail: diff A (tan x 13736-13772, with the rail's contact), gate X, diff B (tan x 13806-13820), gate rst_lat, the node (tan x 13850-13874); west edge x 13729 since tr1 run 4 (R102, 2026-12-27): the clean shot is tan from x 13730 on the row y 3774, its edge line centred x 13723 (drawn from x 13734 before)
+D 13729,3738:13876,3780                # the band under the rail: diff A (tan x 13736-13772, with the rail's contact), gate X, diff B (tan x 13806-13820), gate rst_lat, the node (tan x 13850-13874); west edge x 13729 since tr1 run 4 (R102, 2026-12-27): the clean shot is tan from x 13730 on the row y 3774, west of it a dark band x 13714-13727 (the east edge of cell 3's tie column x 13698-13716, a sliver, and this diffusion's outline) (drawn from x 13734 before)
 C 13744,3760 s=14x14                   # diff A's contact to the rail: bright patch (13734-13750, 3756-3764) in a dark ring in both metal shots, a green hole in all three stripped shots (clean (13746-13754, 3744-3751))
 D 13752,3708:13876,3742                # the active area north of the rail, from diff A's north part (x 13757-13768) to the node: north edge line y 3704-3709 from x 13750 to x 13859, across both columns
 D 13860,3684:13902,3716                # the node's wide part under the thin metal y 3696-3712 (clean shot tan x 13862-13902 at y 3706; x 13887-13900 at y 3690), with the box's floor
@@ -7020,7 +7020,7 @@ D 13041,3846:13066,3914                # the load strip south from the lobe unde
 P 13024,3852:13107,3905                # the load plate: west wing, channel, east wing with the pad
 P 13095,3810:13107,3856                # the plate's tab north along the box's east side (salmon x 13098-13106 at y 3823)
 P 13085,3816:13097,3830                # the tab into the tie box. Was ?P (Ambiguities 303, 314, 315); firm since tr1 run 2 (2026-12-17): one line of 8 px between the box's floor and the tab, narrower than the box's own outline where it faces field (9-10 px), in all four cells (tools/tr1_band.py; notes/blocks/tr1.md, "The ties of the row")
-D 12952,3913:13066,3958                # the contact box under the lower rail (clean shot tan with pits, v3)
+D 12948,3913:13066,3958                # the contact box under the lower rail (clean shot tan with pits, v3); west edge x 12948 since tr1 run 4 (review round 4): tan from x 12949, line centred x 12943
 C 13000,3937 s=70x16                   # its contact: an elongated ring x 12955-13045 in both metal shots, pits in both stripped shots (v3)
 C 13087,3877 s=12x12                   # the pad on the plate's east wing: bright centre in a ring in both metal shots, green hole in the clean shot (hole at x 13088: tl5_tracks.py h 3883 12860 13110)
 M 13075,3878 x13097 w=20               # the pad's metal
@@ -7185,7 +7185,7 @@ D 12564,3846:12589,3914                # the load strip south from the lobe unde
 P 12547,3852:12630,3905                # the load plate: west wing, channel, east wing with the pad
 P 12618,3810:12630,3856                # the plate's tab north along the box's east side (salmon x 12619-12627 at y 3823)
 P 12608,3816:12620,3830                # the tab into the tie box. Was ?P (Ambiguities 303, 314, 315); firm since tr1 run 2 (2026-12-17): one line of 8 px between the box's floor and the tab, narrower than the box's own outline where it faces field (9-10 px), in all four cells (tools/tr1_band.py; notes/blocks/tr1.md, "The ties of the row")
-D 12475,3913:12589,3958                # the contact box under the lower rail (clean shot tan with pits, v3)
+D 12470,3913:12589,3958                # the contact box under the lower rail (clean shot tan with pits, v3); west edge x 12470 since tr1 run 4 (review round 4): tan from x 12470-12472, line centred x 12465
 C 12523,3937 s=70x16                   # its contact: an elongated ring x 12480-12565 in both metal shots, pits in both stripped shots (v3)
 C 12610,3877 s=12x12                   # the pad on the plate's east wing: bright centre in a ring in both metal shots (v3), green hole (12606-12615, 3873-3882) in the clean shot (eof_hgreen.py 3874 3892 12395 12625)
 M 12598,3878 x12620 w=20               # the pad's metal
