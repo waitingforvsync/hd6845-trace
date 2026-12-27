@@ -7491,3 +7491,17 @@ and in no Queue row, no red in the picture.
 At the user's word, after the handoff pass above. The latch cell `rdp3_lat`'s ground land at nine row west ends stood at the end of R95 as "waits for the owner"; it is part (1) of R103 now, and R95 keeps its seven
 tabs. No decision on the trace format is needed for it: the land and its hole can be small cells of their own (proposed, not tried). Part (2) is what the pass had left out: `rdp3` run 7's warning that other
 arrays' cells may be drawn wrong at their row ends in the same way. No trace file changed.
+
+## 2026-12-27 14:18 UTC  The guide takes the runs' sentences; R13 closed
+
+Both decided by the user, from the list "Not taken up, for the owner" of the handoff pass of today.
+
+`notes/tracing-guide.md`: trap 2 (bare diffusion that looks like a poly strip in a gap between two metals, `pads` run 3, R21; the dark bar at a wide rail's west edge, `tl1` run 11), trap 27 (three cautions: `bc4` runs 12
+and 13, `bc1` run 8), trap 30 (a wide metal that looks notched over a box, `bc1` run 6), trap 39 (where red over green fails under a rail, `rdp3` run 6), and section 6, step 3 (an outline is drawn to its own line,
+R102, `bc4` run 14).
+
+R13 is done: `rab`, `wrs`, `slbus`, `r9m`, `bust` and `r9c` are read, and its general clause named no other block. Trap 10 stands for new work.
+
+**No Re-read item comes of the red-only test** (`tools/tl3_thin.py`), and that was measured: over the 554 vertical metals up to 16 px wide that the trace draws plain, outside cells, asking for green as well lengthens a stretch dark in
+both chips past 14 px at 17 places (`dbus` 5, `eof` 5, `tl1` 2, `cdp1`, `cdp2`, `lc2`, `mal`, `ur` 1 each), the longest 21 px, and red alone had most of each dark already (65-93 % of its rows). Horizontal metals and those inside cells
+were not measured, and none of the 17 was looked at in the photographs. The tool itself is unchanged.

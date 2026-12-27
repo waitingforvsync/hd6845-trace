@@ -249,6 +249,16 @@ Traps, all of them real:
    one that is certainly joined (`cdp3`'s cluster beside row A: field at y 8565-8628, the
    box (7935,8648) against its neighbour at x 7960-7985). Five such boundaries kept that
    cluster out of the trace (2026-11-20, `cdp3`; AMB-047).
+   **In such a gap bare diffusion looks like a poly strip**: the two metals' own edge lines frame whatever lies in it. The output
+   pad driver's two "turn-rounds" were drawn as poly from the chip-2 shots in the first week and are bare diffusion (`pads` run 3,
+   2026-12-27; R21). What decides is the colour between the lines in both metal shots (open poly has blue under about 65, bare
+   ground 75-90), against a poly and a bare stretch in the same kind of gap of the same cell (`tools/pads_r21.py`). Look for it in
+   drivers whose gates lie in the gaps between contact rows.
+   **At the west edge of a wide rail the clean shot has a thin dark bar wherever a diffusion crosses the edge, and none over field**
+   (3-6 px, red 50-70, at the edge of the rail's protected margin: R1, x 2594-2597, at four crossings; `tl1` run 11, 2026-12-27; it is
+   what made AMB-024 look open). It is not an outline (9-11 px there, with field beyond) and not a break. Chip 2's metal shot decides: a
+   crossing has 1-3 px under red 96 there, an outline 8-12; and chip 2's stripped shot has red over green by 8 or more right across a
+   crossing. Chip 1's metal shot does not tell them apart (up to 15 px at a crossing). `tools/tl1_r87.py`.
 3. A dark line across a metal wire in the metal shots is the edge of something
    *underneath*, not a break in the metal. Likewise, bright green bands in `acid1b`
    inside the arrays are gaps of open field between metal lines, not features.
@@ -695,6 +705,14 @@ Traps, all of them real:
    stopping at the corner. For (b)'s control, `tools/eof_copies.py FILE:LINE` lists every copy of a cell's box
    with the clean shot's colour at its centre and whether a metal runs over it (`eof` run 126: eleven covered
    copies of `tl1`'s node box against seven uncovered).
+   **Three cautions from `bc4` runs 12-13 and `bc1` run 8** (2026-12-26/27). (1) A row-by-row count of "a line of the metal's own" moves
+   with the window and the places: the pair moved 1 px, or a 3 px window, gave runs of 12-26 rows where the first count said at most 6. And
+   a line within 1 px of the metal's place is not the metal's when the box's own line stands 3 px inside it (one stretch of `bc2_e15343`:
+   chip 2's pair fits the box's places on 14 of 21 rows and the metal's on 2). (2) A "brightest across the width" test must ask for metal's
+   yellow, red 176 or more **and** green 128 or more: chip 1's open poly reaches 171-189 in red, with green 96-104 (x 9250-9256, y 16735).
+   `tools/tl3_thin.py --thr` tests red alone; where its verdict "bright" decides beside open poly in chip 1, read the green too. (3) An offset
+   between two copies fitted on the whole cell (`tools/findcell.py`) can be 2 px off for one feature of it: place the rows you compare by the
+   feature compared.
 28. **In the gap between a rail and a thin metal the clean shot misleads on poly and diffusion.**
    It shows a poly only as far as the rail's protected margin (about 10 px), so a gate drawn from
    "the bright band" there is too short (`tl1_ua`'s inverter gate: 12 drawn, 21 real); the far
@@ -791,7 +809,11 @@ Traps, all of them real:
    every followed end near a pad, a box or a wide rail with the two-chip metal test
    (`tools/tl5_tracks.py h/v`) or a view. Also: a brightness profile across a wide metal beside a
    poly row gives the metal 20 px too narrow (the metal over the row is dim; the clean shot's
-   protected row decides). In chip 2 some bare ground is bright enough (R 176-191) to pass the
+   protected row decides). A wide metal over a buried-contact box fails the two-chip test over the
+   whole box, as a thin one does, and then looks notched there (the VSS arm (7377-7432, 15054-15071),
+   drawn with a notch by `eof` run 35; `bc1` run 6, 2026-12-27): it is whole if its edge line runs
+   straight on across the box's columns in both metal shots and the clean shot's protected rows end
+   at the same y over the box as over field beside it. In chip 2 some bare ground is bright enough (R 176-191) to pass the
    follower's metal test (R > 177) where chip 1 shows it dark (`eof`, `cdp1`'s slice-0 logic): check
    an arm between two metals in chip 1. And `tools/tl5_tracks.py`'s "hole" where a line has stepped
    off its track is open ground, not a pad (`lc3`'s corner bundle: four through lines each step one
@@ -990,6 +1012,10 @@ Traps, all of them real:
    diffusion and about 50 for poly (`tools/px.py pt X,Y acid1b --r 2`); always beside a certain poly row.
    `wr_r3`'s row (y 6391, x 13320-15442) had been drawn as poly from a 3x view since the first week and is
    diffusion with a buried contact at its end, found by the reviewer. R78.
+   **The limit of that test** (`rdp3` run 6, 2026-12-27): under one rail a poly row can be dark red-brown with yellow, olive and vivid red
+   blotches in the clean shot where the same row is salmon under the next (the rows y 12831-12961 under the supply rail x 14364-14418: red minus
+   green anywhere from 30 to 134). There blue decides (poly under about 119, diffusion 122-142), with chip 2's stripped shot, which has them
+   orange; and a row is placed under a rail by its two edge lines in the metal shots, not by the clean shot's colour (`tools/rdp3_r74.py`).
 40. **"Nothing is undrawn here" holds only inside the cuts it was made from, and a poly-colour mask of the
    chip-2 stripped shot finds rows that are not there.** `busl` run 15 (2026-11-21) said the main part of
    the left bus field had no undrawn signal track; its column cuts began at x 4800 and its row cuts at
@@ -1188,6 +1214,10 @@ A 100,100:150,150 kind=clamp           # mark a transistor here: clamp, field (b
    and `view.py --layers metal --trace --nofill` for the metal. Every outline should
    sit on a real feature. Inside the piece, anything visible that you have *not*
    traced should be something you can name.
+   **An outline is drawn to its own line** (R102; `bc4` run 14, 2026-12-27, one error of each kind found by
+   its reviewer). Beside a rail the nearest line is usually the rail's: the clean shot has no rail, so a line it
+   has at the rail's edge is the diffusion's, and a row nearby without the feature is the control. A line beside
+   a thin metal is the metal's unless it is there only on the feature's own rows.
 4. **Extract**: `tools/t.sh BLOCK netlist.py`. Fix every error. Read the recovered
    gates: does each transistor belong to a sensible structure? A load with no
    pull-down, a gate output that goes nowhere, a transistor with both ends on the same
