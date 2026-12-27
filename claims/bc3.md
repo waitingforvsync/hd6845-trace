@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 7000-9000 x 16300-18550 |
 | What | R11: the four padjoin contacts in bc3's region (three of trace/bc3.txt: ck_out's pad (7840,17648), the cell bc3_late's pad (7746,16343) and its copies; one of trace/eof.txt: (8350,17248) where the VSS rail steps west) |
 | Branch | bc3 |
-| Status | tracing (part merged 8bff653 at 2026-12-27 19:26 +0000) |
+| Status | tracing (part merged e085ebb at 2026-12-27 20:38 +0000) |
