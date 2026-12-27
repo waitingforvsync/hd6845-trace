@@ -7510,3 +7510,52 @@ were not measured, and none of the 17 was looked at in the photographs. The tool
 
 By the user's decision. Everything on the branch is in main (738704b6). The claim had been kept for R25's rest but still described its work as R21, so `tools/nextwork.py` offered R21 to nobody; now R21
 (`clock`, `busc`) and R25 (the RES/LPSTB, CLK and E buffers) are both free to take.
+
+## 2026-12-27 14:48 UTC  Refresh
+
+The twenty-eighth refresh, run by Tom Seddon (the owner's session, main checkout, Claude Fable 5.2), the first since 2026-12-26 14:27 UTC.
+It takes in the 22 runs whose handoffs were applied since then (journal, 2026-12-26 21:52 and 2026-12-27 14:05), all re-reads: `areg` run 3, `bc2` run 17,
+`bc4` runs 6-14, `bc1` runs 4-8, `bust` run 2, `rdp3` runs 6-7, `tl1` run 11, `r9c` run 3, `pads` run 3. No handoff waited, no one else pushed
+during the run, and no ambiguity waited for a Fable check.
+
+**Renames: six aliases consolidated**, all in `trace/eof.txt`, the node labels of the six units of `bc1`'s west gate column onto their outputs' names.
+Each pair was held by an `@alias` across the tie at the node's exit while that tie was drawn uncertain; `bc1` runs 5 and 6 read the six ties at
+their own places and drew them firm, so each alias joined two names on firm geometry (the same classification of every `@alias` line on the tree of
+the last refresh's end, c7c9acd1, and on this one differs in these six lines and in no other):
+
+- eof_w15540 -> eof_w15523
+- eof_w15800 -> eof_w15781
+- eof_w15270 -> eof_w15262
+- eof_w15120 -> eof_w15128
+- eof_w15980 -> eof_w15998
+- eof_w16197 -> eof_w16218
+
+`tools/names.py compare`: 6 nets renamed, only names changed. `tools/names.py candidates` is otherwise line for line as at the last refresh, no net
+name is new since then, and none of the 22 handoffs proposes a rename. All six were `free` (no claim is active); nothing is put off
+(`notes/renames-put-off.tsv` does not exist). The sentences of `notes/signals.md` (the row `eof_w#`) and `notes/blocks/eof.md` that named both
+halves of a pair are reworded to describe the node's label; the six pairs are in "Former names". The master list's `rename` row says so.
+
+`notes/operation.md`: 1,479 of 1,648 equations are firm, 47 INPUT?, 122 DEPENDS, as the handoff pass of 14:05 left them; the renames change no
+equation. Against the last refresh's tree 25 equations are newly firm and one (`eof_w17427`) went from DEPENDS to INPUT?; the page's rows on all 26
+were checked against `tools/unsure.py --equations`. Changed: the header (2026-12-27, the 22 runs), the Re-read range (R1-R103), and in the row on
+the ripple counter two notes that still called `eof_w16040` = NOT `ck_out` marked (firm since `bc4` run 10), three sentences that earlier renames
+had left reading "A is A", and two statements that the enable of `bc2`'s latch unit a was not followed: it is `bc2_w14955` = NOR(`rst_lat`, `ck_out`)
+(firm), as the row on `ck_out` has said since 2026-11-23.
+
+Figures: 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; coverage 95.5 % traced, 99.9 % in some package region, 0.0 % neither; untraced and in
+no Queue row 0.2 %. 0 names outside the glossary, 0 open joins, 0 ports parse errors, no former names in the documents. `out/` rebuilt: only
+`out/hd6845s.svg` changed (the six labels). The floor plan's picture is unchanged; looked at round the bottom-centre logic: nothing misplaced.
+`notes/progress.tsv` has no new line.
+
+**Left unrenamed on purpose**:
+
+- The toggle (`tcw_m6320`, `tcw_o3240`), latch c (`tcw_c`, `tl5_w4503`) and the latch `fld_a_in` / `tcw_o3820`: named for the field when that is shown.
+- `cdp2_w7128`, `cdp2_w7272` (AMB-048); `tc1_w1`; `tc2_sr_s` (AMB-075); `larr_cin_s0`.
+- Local inverters of named signals, newly firm among them `eof_w16040` = NOT `ck_out` and `eof_w15128` = NOT `rst_n`: considered for `ck_out_n` and
+  a fifth name of `rst`, and left, as the earlier refreshes left `bc3_w17605`, `tl3_w3373` (both NOT `ck_out`), `tcw_o3550`, `lc1_w7170` (NOT `rst_c`)
+  and `bl1_ck_n`: the page and the glossary give each one's equation. For the owner to decide if such copies should carry the signal's name.
+- Everything in `names.py candidates` section 2 (joined only through an uncertain item), among it `tc1_x1_u` / `tc1_x1` (AMB-020). Of section 1,
+  pin names made by cell templates and the aliases whose glossary rows say why both names are kept (`ar#_q` beside `ar#`, `cdp1_b#_b` beside `ra#_cmp`,
+  the pad cells' `_p` and `_in` names, the counter cells' `_md`, `_mt` and `_tab` pins, `larr`'s and `eof`'s names beside `mac#`, `cdp4_n_s#` beside `rd_b#`).
+
+**Catch-up for branches in flight**: no package is claimed; a branch that still has one of the six node names runs `tools/rename.py --catch-up` after merging main.
