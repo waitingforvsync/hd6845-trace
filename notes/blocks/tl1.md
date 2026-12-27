@@ -7,7 +7,22 @@ Package `tl1` (part 1 of 6 of the top-left logic). Trace: `trace/tl1.txt`. Views
 
 ## Status
 
-2026-11-29 05:01 +0000, **run 10** (Tom Seddon, on Claude Fable 5.2; one piece, `tnor`: the load of `rcs_e4`'s NOR and its tie, on top
+2026-12-27 11:25 +0000, **run 11** (Tom Seddon, on Claude Fable 5.2; three re-read pieces: R19 over two rectangles, R87). **The
+strip is traced, as run 10 left it; this run changed no geometry.** Full extraction 2,580 nets, 5,421 transistors, 0 errors,
+0 warnings; `trace/tl1.txt` holds 7 `?` items (thin metal W's, `tla`'s since its run 10; the cells' ties for other packages'
+copies: Not done).
+
+- **R19 is done for the top-left strips** (Logic, "Run 11"): the two rectangles the item had left, x 2100-4100, y 2500-6350
+  and x 4100-6400, y 4540-6350, were scanned with every trace file loaded, by `r9m` run 2's method. Nothing is undrawn:
+  every candidate is the rim of a pad or the gap between two poly rows, a plain pocket of field, or field under the middle
+  of a wide metal. Left for R19: `cdp1` east of x 8340 and the bottom rows (other packages').
+- **R87 / AMB-024: the wide NOR's diffusion is one piece across rail R1's west edge**, as drawn (Logic, "Run 11"). On the
+  node's rows the under-rail box's own west outline, which stands 60 px north where ground lies west of it, is absent in
+  chip 2's metal shot, and on the gate and source rows in the clean shot. `rcs_e4`'s gate was drawn firm already; nothing changed.
+- What the strip holds (runs 1-10, below): the three latch copies and their loads' ties (firm), the wide NOR that drives
+  `rcs_e4` (firm; its load 66/40), the force line of the MA output stages to its south end (`rst_ma`).
+
+Earlier status (2026-11-29 05:01 +0000, **run 10**; Tom Seddon, on Claude Fable 5.2; one piece, `tnor`: the load of `rcs_e4`'s NOR and its tie, on top
 of what is described below, which stands). Full extraction 2,528 nets, 4,931 transistors, 0 errors, 0 warnings; no
 connection changed (`tools/sameconn.py`: identical); the load's size changed (66/40, was 28/38); 1,253 uncertain
 items in the full trace (three fewer); 1,008 of 1,464 equations firm (unchanged: below).
@@ -1196,6 +1211,108 @@ diffusion (2706-2785, 4847-4913), the plate (2732-2772, 4829-4932) with the band
 its tongue, the poly down into the box, the box (2720-2758, 4937-4958). `tools/sameconn.py f304e0e0`, package and
 full: connections identical.
 
+### Run 11 (2026-12-27): re-read items R19 and R87; no geometry changed
+
+**R19: an open area read as field from the clean shot's green may be a large open diffusion** (tracing guide, trap 21).
+The item had left two rectangles of the top-left strips: **piece A, x 2100-4100, y 2500-6350** (`tl1`, `tl2`, `tl3` west of
+x 4100, `tla`, and what `padring` and others draw there) and **piece B, x 4100-6400, y 4540-6350** (the strips south of
+`r9m`'s rectangle). Both were scanned **with every trace file loaded**, by `r9m` run 2's method (`notes/blocks/r9m.md`);
+so was the band x 4100-6400, y 2490-2560 between the strips' north edge and `r9m`'s rectangle (2 narrow groups, both
+beside a drawn metal). **Result: nothing undrawn in either rectangle. No file was changed.**
+
+| | Piece A | Piece B |
+|---|---|---|
+| `tools/r9m_r19.py X0 Y0 X1 Y1 --sheets DIR` (`opendiff.py` and `wl_open.py`'s `D-not-drawn`) | 201 groups; 40 of at least 13 px on both sides, in 35 clusters | 133 groups; 33 in 25 clusters |
+| `tools/opendiff.py` alone | 38 groups, **all 0 % drawn** | 38 groups, all 0 % drawn |
+| `tools/r9m_slivers.py` (under 13 px on one side) | 161: 123 within 15 px of a drawn metal, 15 within 9 px of a drawn poly or diffusion, 23 looked at | 100: 79, 15, 6 looked at |
+| `tools/r9m_sens.py`, drawn open diffusion classed as diffusion; pieces of 150 px2 with a group `D-not-drawn` would have listed | tiles x 2100-3100 and 3100-4100, y 2500-4425 and 4425-6350: 61 %, 71 %, 61 %, 66 %; 27 of 34, 39 of 42, 26 of 28, 23 of 23 | x 4100-5250: 62 %, 24 of 29; x 5250-6400: no drawn open diffusion at all |
+
+**Controls.** The item's own precaution (the scan must list a known open drain) fails for `tools/opendiff.py` here, as the
+item's status says it does in the top-left logic: it lists nothing that is drawn. `tools/wl_open.py` is the reading, and
+`tools/r9m_sens.py` its control: of 156 drawn open pieces of 150 px2 or more, 139 would have been listed; of the 17 missed,
+14 are bands 6-14 px high between gate rows or strips 10-14 px wide (the tool's limit), and three are larger pieces where
+chip 2's stripped shot is red over green by only 12-14 ((3034-3060, 3264-3278), (3034-3060, 5173-5189), (4796-4815,
+5347-5365)). So an undrawn open diffusion of 14 px or more on both sides would be listed with about nine chances in ten
+for each piece, and a unit has several pieces. Locally, `tools/tl1_r19.py CLUSTERS.txt`
+(new) prints each group's median colour in three shots beside the three nearest drawn open diffusions:
+
+| | chip 2's metal shot | chip 2's stripped shot, red minus green | clean shot |
+|---|---|---|---|
+| the 48 `wl_open.py` groups (pockets) | 159-184 / 130-153 / 83-90 | 3 to 21 | khaki: green 125 or more at 43, red within 22 of green at 45 |
+| the 83 drawn open diffusions beside them | 154-178 / 123-142 / 77-88 | 17 or more at 73 | red-brown or dark: green 124 or less at 82 |
+| the 25 `opendiff.py` groups (rims, gaps) | dark or mixed (an outline) | 1 to 43 | green: 117-143 / 149-175, green over red by 13-42 |
+
+The five pockets outside those ranges were profiled: (3880-3893, 4132-4183) and (3930-3943, 6028-6067) lie on the clean
+shot's outline 10 px outside a metal's edge, with khaki and chip 2's stripped shot red over green by 13 or less beyond
+(`tools/px.py row 4160 3860 3940 4`, `row 6045 3896 3990 4`); (3908-3956, 6183-6309) is the east margin of `tl3`'s metal
+x 3888-3934 (pink in the clean shot to x 3940, its outline at x 3944-3950) and plain ground beyond
+(`tools/tl1_r87.py --x0 3896 --x1 3960 6215 6260 6295`); (6035-6051, 6262-6308) is the 12 px inside a pocket's outline,
+darker khaki in the clean shot (133/127/80) with chip 2 plain (`tools/px.py row 6285 6020 6100 6`); (4812-4826, 5958-6135)
+is below.
+
+**What every cluster is** (numbers are `r9m_r19.py`'s; sheets in `cache/scratch/tl1/r19/` and `r19b/`, 2x, chip 2's metal
+shot, chip 2's stripped shot, the clean shot, every trace outlined):
+
+| Kind | Piece A | Piece B | What the photos show |
+|---|---|---|---|
+| Rim of a pad, or the gap between two poly rows of a bundle (`opendiff.py`'s green) | 2 (2816-2889, 2572-2586), 3 (3142-3177, 2831-2847), 4 (3213-3261, 3223-3236), 5 (3171-3212, 3310-3323), 8 (3300-3441, 3727-3757), 9 (3473-3528, 3906-3930), 19 (3099-3135, 5214-5232), 20 (2530-2588, 5348-5362), 21 (3155-3181, 5428-5448), 23, 24 (3505-3551, 5514-5621), 25 (3213-3231, 5605-5622) | 3 (4557-4610, 4732-4755), 7 (4124-4179, 5336-5362), 8 (4253-4308, 5424-5449), 9 (4600-4646, 5512-5536), 10 (5470-5484, 5516-5534), 11 (4309-4428, 5517-5579), 12 (5870-5915, 5814-5839), 13 (5518-5611, 5866-5882), 15 (5870-5951, 5911-5925), 24 (4946-5038, 6209-6229) | green in the clean shot between the pad's ring (or a row's outline) and the next poly row's, 12-25 px; a dark band or the ring in both chip-2 shots. An island that passes under no poly; no contact |
+| Plain pocket of field | 6, 7, 10-18, 22, 26-35 (the largest: 3295-3345 x 3960-4225; 3700-3800 x 4430-4530; 3705-3790 x 5995-6185; 3880-3990 x 5600-5690) | 1, 2, 4-6, 14, 16-23, 25 (the largest: the open ground x 4105-4600, y 6000-6140; 4420-4490 x 5225-5440; 4180-4300 x 6150-6310) | plain in both chip-2 shots with no outline of its own: its bounds are the edge lines of the metals, pads and rows round it. In the clean shot khaki inside a dark line 10 px outside each metal's edge (the edge of the protected margin: trap 2), pink between that line and the metal. No poly, no contact |
+| Field under the middle of a wide metal | 1 (3682-3734, 2528-2609), under `tlb`'s VSS plane | - | green-grey in the clean shot under plain grainy metal (chip 2: 211/176/103), fringes without an outline in chip 2's stripped shot: trap 1 |
+
+Four places looked at beyond their sheet:
+
+- **A30, the pocket (3705-3790, 5995-6185)** (clean shot red over green by 20, and by 21-33 in chip 2's stripped shot at one
+  group's centre): the centre lies on a blemish at (3781,6037). Along the row y 6075, and along y 6030 west of x 3765,
+  chip 2's stripped shot has red equal to green (152-163 / 150-159); for 30 px round the blemish it is red over green by
+  12-26. The clean shot is 148-155 / 126-142 / 91-101 on both rows, with no outline but the pocket's own, as in the pocket north of it
+  (`tools/px.py row 5907|6030|6075 3720 3830 6`; `cache/scratch/tl1/r19/c30.png`, 2.3x).
+- **The ground inside `tl2`'s poly loop** (`tl2_w6070`'s frame x 3010-3125, y 5960-6060; the narrow group (3065-3080,
+  6007-6015)). A diffusion there would make the loop a ring gate. It is field: chip 2's metal shot 162-172 / 135-143 / 85-93,
+  chip 2's stripped shot red over green by 3-12, the clean shot 156-168 / 140-151 / 90-108, the same as outside the loop at
+  x 3134 (`tools/px.py row 6015 2990 3180 6`, `col 3060 5950 6080 6`).
+- **B16, the strip between the two wide metals x 4750-4795 and x 4840-4885** (4812-4826, 5958-6135; the clean shot's
+  149 / 119 / 72 is redder than a pocket's). Both metal shots are plain from x 4811 to x 4830 with nothing but the two metals'
+  edge lines (9 px and 7 px); the clean shot is pink (field) under both metals' margins, x 4795-4806 and from x 4838, so no
+  diffusion fills the gap from edge to edge, and one narrower than the gap would show its own outline
+  (`tools/tl1_r87.py --x0 4786 --x1 4848 6000 6050 6100`; `tools/px.py col 4819 5930 6160 6`: field colour up to the edge
+  lines of the poly rows at both ends). The gaps west and east of it (x 4722-4742, x 4893-4910) look the same.
+- **The 29 narrow groups away from a metal and a poly** (`cache/scratch/tl1/r19/sl/gsheet01`-`06.png`,
+  `r19b/sl/gsheet01`-`02.png`, 2.5x, three shots; `tools/tl1_r19.py LIST --sheets DIR`): each is the first 4-12 px inside a
+  pocket's outline or beside a row's edge line, plain ground beyond.
+
+**R87 / AMB-024: the wide NOR of `rcs_e4` at rail R1's west edge** (x about 2600, y 4822-4972). The gate's diffusion is
+drawn as one piece: a part in the open west of the rail (`D 2550,4822:2600,4972`) and a part under it
+(`D 2596,4840:2664,4962`), with both gate rows across both. A dark line lies on the rail's edge, and round 1 could not say
+whether it hides two outlines. Read at 1 px with `tools/tl1_r87.py` (new: a row, or the band down the edge, as one hex
+digit of red per pixel; views `cache/scratch/tl1/r87/v1.png`, `v2.png`, 2.8x, all five shots). **It is one diffusion.**
+
+- **Control: the outline is there where it should be.** The rail box above (y 4778-4845) has ground west of it on
+  y 4794-4812. There the band on the rail's edge (x 2598-2609, each row the mean of three) is 10-12 px of red under 96,
+  darkest 21-46, in chip 2's metal shot; 12 px, darkest 33-49, in chip 1's; and in the clean shot (x 2590-2603, y 4795-4826)
+  a line of 9 px (median), darkest 25-87 (median 49)
+  (`tools/tl1_r87.py --band 2598 2609 --shots metal,metal1`; `--band 2590 2603 --shots acid1b`; rows 4798, 4810, 4990).
+- **On the node's rows that outline is gone.** Chip 2's metal shot, y 4880-4915: the band's darkest red is 79-101 (median
+  94) and 0-4 px are under 96 (median 1), the lightest stretch of the whole edge and like the gate rows (y 4846-4862: 79-89,
+  2-4 px); row y 4895 is plain (160-175) from x 2581 to x 2597 and dips to 80-95 for 4 px at x 2602-2605, which is the
+  rail's own edge line. Chip 1's metal shot: y 4882-4892 darkest 78-98 with 0 px under 96 (median); y 4893-4910 darkest
+  60-86, 3-8 px, which is what it has on the gate rows (45-83, 3-10 px) and half its control. An outline is 6-8 px of red
+  under about 65; two outlines with field between need 12 px or more (trap 46).
+- **The clean shot has no line at all on the source rows north of gate 1 and on gate 1's rows** (y 4829-4858: darkest
+  81-135, median 115; no pixel under 96 at the median) **nor on y 4918-4945** (85-121): under the rail's margin the open part's
+  dark red-brown runs into the protected tan. Where the rail's edge has no diffusion under it (y 4772-4779, a poly row over
+  field north of the rail box) it has none either, so that shot has no etch line of its own on this edge. On y 4873-4917 it has a line of 3-6 px (darkest 61-88) at x 2594-2597. Those
+  are the rows of the output's buried contact (`B 2550,4874:2579,4914`): the clean shot draws that box with concentric rings
+  out to x 2596 (`v2.png`), and neither metal shot has a line at x 2581-2597 there. Read as that shot's rendering of the
+  box, not layout; it is a third as wide and half as deep as the control's line.
+- **The two fringed stripped shots do not decide**: their band (x 2596-2607) is alike on the control rows and on the node's
+  rows (chip 2: 5-9 px, darkest 46-74, against 5-7 px, 67-80; chip 1: 8-11 px, 22-47, against 6-8 px, 38-51), the etch line
+  beside every wide rail (trap 4).
+- Not judged: the source rows north of gate 1 in the metal shots (y 4830-4842, 12 px between the box's north outline and
+  the gate's edge line: 5-12 px under 96 in both) and the source rows south of gate 2 in every shot (y 4950-4970, 18 px
+  between the gate's edge line and the box's south outline). They are `vss` on either reading (the rail boxes).
+
+So AMB-024's reading stands with evidence of its own: the output's box, both gates and the load are on one node.
+
 ## Ports
 
 | Name | Layer | Where it crosses | Direction | What |
@@ -1232,9 +1349,12 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
   not seen directly (a dark line sits on the rail edge, as at every rail gate here); the
   outlines continue across. If it were a break, the output contact would be cut off from
   the load. Drawn firm; review round 1 could not decide it either.
+  **Read, run 11 (2026-12-27; AMB-024, R87): one diffusion.** The under-rail box's west outline, 10 px of dark where
+  ground lies west of it, is absent on the node's rows in chip 2's metal shot and on the gate and source rows in the
+  clean shot (Logic, "Run 11").
 
 - **The load of `rcs_e4`'s gate**: its width and the tie of its gate: **read, run 10** (66/40; the tie firm). What is left is below ("Run 10").
-- **The joins across R1's west edge** (x 2600) in the wide NOR: as in `tla`.
+- **The joins across R1's west edge** (x 2600) in the wide NOR: as in `tla`. Read in run 11: one diffusion (above).
 - **The dark dots on R1** at (2625,2855) and on the wide metal at (2765,2820), (2775,2905) in
   the chip-2 metal shot, where the three rows pass under: no pad in the clean shot; taken as dirt.
 - `tools/tla_tracks.py` reported the metal x 2457 broken at y 4683-4869 and the metal x 2500
@@ -1368,8 +1488,11 @@ the way; the row y 2812 ends on a pad (2830,2811) (`n10.png`).
 
 ## Not done
 
-**As it stands after run 10 (2026-11-29): nothing in the strip is left that these photos can settle.** The list
-below is kept for its record; of its items only these are open, and none is a piece of tracing in this strip:
+**As it stands after run 11 (2026-12-27): nothing in the strip is left that these photos can settle.** Re-read items
+done for this strip in run 11: R19 (with the rest of the top-left strips outside `r9m`'s rectangle) and R87 (AMB-024).
+R19 elsewhere, by the same method (`tools/r9m_r19.py`, `tools/r9m_slivers.py`, `tools/r9m_sens.py`, `tools/tl1_r19.py`):
+`cdp1` east of x 8340 and the bottom rows. The list below is kept for its record; of its items only these are open, and
+none is a piece of tracing in this strip:
 
 - Thin metal W is no longer this package's: `tla` drew it end to end (its runs 10 and 13, 2026-11-28: one metal
   from the top unit to the pad (2697,6413), `sl_l3`, with uncertain stretches over the boxes; re-read item R41). The
