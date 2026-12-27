@@ -22,10 +22,10 @@ C 11697,4697
 P 10845,4719 x11440 11506,4785 x11702
 P 11680,4768:11714,4802
 C 11697,4785
-P 10845,4764 x11410 11475,4829 x11660
+P 10845,4764 x11421 11486,4829 x11660
 P 11638,4812:11672,4846
 C 11655,4829
-P 10845,4806 x11388 11454,4872 x11702
+P 10845,4806 x11400 11466,4872 x11702
 P 11680,4855:11714,4889
 C 11697,4872
 P 10845,4850 x11375 11442,4917 x11660
@@ -46,11 +46,14 @@ C 11655,5089
 P 10845,5068 x11268 11334,5134 x11702
 P 11680,5117:11714,5151
 C 11697,5134
-P 10845,5110 x11230 11297,5177 x11660
+P 10845,5110 x11246 11313,5177 x11660
 P 11638,5160:11672,5194
 C 11655,5177
 # line y 4588: its drop seen end to end to the pad (11655,4655) at 3x in both chip-2 shots
 # (cache/scratch/amr/c0a.png).
+# Run 2 (2026-12-27, R13): the diagonals of the rows y 4764, 4806 and 5110 moved 11-16 px east onto their
+# bands (tools/rab_cuts.py h at two or three heights of each diagonal, clean shot); the other nine lie 0-8 px
+# west of their bands' centre lines and are left. Fourteen rows in, fourteen out, in the same order.
 
 # --- metal east from the staircase
 M 11655,4655 x12000
