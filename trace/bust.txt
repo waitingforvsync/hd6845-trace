@@ -204,7 +204,7 @@ M 7842,4637 x7618 y4704 x6928 w=12
 #   inner: north along x 11740 to a pad with a contact (11738,5000) on the bus metal y 5002,
 #          i.e. db_b4 (data bit 4): ring in both metal shots, contact on a poly pad
 #          in the clean shot (4x, c0e.png)
-#   outer: north along x 11786 to y 4690, 45 degrees north-west to (11640,4544), west as
+#   outer: north along x 11786 to y 4674, 45 degrees north-west to (11656,4544), west as
 #          c4l0 to cdp1's edge: one poly, kept apart from rab's bit-0 pad by a dark
 #          edge (5x, c0c.png; 2.2x c0u.png)
 P 11506,5568:11540,5602
