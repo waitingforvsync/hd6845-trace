@@ -4,7 +4,7 @@ Trace: `trace/bc3.txt`. Scratch: `cache/scratch/bc3/`. Coordinates are metal-sho
 
 ## Status
 
-2026-12-27 18:13 +0000 (Tom Seddon, run 5, on Claude Fable 5.2). **The region x 7000-9000, y 16300-18550 has nothing undrawn that
+2026-12-27 18:50 +0000 (Tom Seddon, run 6, on Claude Fable 5.2). **The region x 7000-9000, y 16300-18550 has nothing undrawn that
 can be seen** (run 2, 2026-12-17, Matt Godbolt: views at 0.65x of the whole region with every package's trace outlined, and
 `tools/undrawn.py` on x 7440-7960). This file holds the gate column between the rails RL2 (VCC, x 7470-7520) and RL3 (VSS,
 x 7641-7691) with its continuation north into `bc1`'s region: the **light pen synchroniser**, three D latches and two pairs of
@@ -12,12 +12,14 @@ inverters from the flag `lp_flag` to the strobe of R16's and R17's latches (31 t
 that makes its clock `bc3_w17605` = NOT `ck_out` (2 transistors), a capacitor on one node, and the two VCC rails to the supply
 plane. No uncertain item except the cell `tl5_inv`'s own tie items, which lie under a firm tie. The rest of the region is in
 `trace/eof.txt` and `trace/bl0.txt`. Run 3: re-read item R16 for `eof`'s channels in the region and this file's (nine shapes
-resized, no connection changed). **Runs 4 and 5: re-read item R12 for `trace/eof.txt`'s `?` items in the region**: 23 of the 27
-are read at their own places against firm copies of their builds and drawn firm, with no connection changed: the load ties of
-`inv16`, `inv17`, `u6` (run 4), of `nor17`, of its mirror west of the rail gap, of the inverter `eof_w16737` and of `u5`, and the
-last uncertain stretch of `bc1_dec00_n`'s thin metal (run 5: "Run 5" below; `eof_w17472`, DISPTMG's third term, is firm with it).
-**4 items are left, all in the cell `eof_sdrv`** (Not done). Reviewed: rounds 2 and 3 (run 2), round 4 (run 3), round 5 (run 4),
-round 6 (run 5).
+resized, no connection changed). **Runs 4 to 6: re-read item R12 for `trace/eof.txt`'s `?` items in the region, finished**: all 27
+are read at their own places and drawn firm, with no connection changed: the load ties of `inv16`, `inv17`, `u6` (run 4), of
+`nor17`, of its mirror west of the rail gap, of the inverter `eof_w16737` and of `u5`, and the last uncertain stretch of
+`bc1_dec00_n`'s thin metal (run 5), and the two ties of the cell `eof_sdrv`, redrawn as one buried-contact box that the output's
+row runs through into the load's plate (run 6: "Run 6" below; `eof_gb` = NOT `eof_ga` and `eof_ga` = NOT `rcs_mv`, the two gate
+lines of the address strap, are firm with it). **No `?` item of `trace/eof.txt` is left in the region.** Reviewed: rounds 2 and 3
+(run 2), round 4 (run 3), round 5 (run 4), round 6 (run 5), round 7 (run 6).
+
 
 
 ## Inventory (the survey of 2026-11-18; what has been traced since is in Status and in the Corrections at the end)
@@ -501,6 +503,105 @@ shows the metal there, as at V's box in `bc1` (`notes/blocks/bc1.md`, "Run 8"):
 6. Where the poly ends inside each box is not seen; the tabs are drawn to the centre's far end. One net either way.
 7. The tails and the foot are drawn between their edge lines (16-17 px; 13 for the foot); no transistor's size depends on them.
 
+## Run 6 (2026-12-27): R12 for the two ties of the cell `eof_sdrv` (one buried-contact box; drawn firm)
+
+Tom Seddon's session, Claude Fable 5.2, 2026-12-27 18:50 +0000. Re-read item R12, the last four `?` items of `trace/eof.txt` in
+the region: the two ties at the exit of the cell `eof_sdrv` (`eof` run 42; the cell is placed twice, `gb` at 0,0 and `ga` 325 px
+south: eight items in all). The geometry is in `trace/eof.txt`, in the cell. No transistor and no net changed: `tools/t.sh bc3
+sameconn.py e4fa6f88` and `.venv/bin/python tools/sameconn.py e4fa6f88` both end `connections identical` (2580 nets, 5421
+transistors, 0 errors, 0 warnings). `tools/unsure.py --equations`: 1,488 of 1,648 firm (was 1,486), 47 INPUT?, 378 uncertain
+items (was 386). Firm now (were DEPENDS): **`eof_gb` = NOT `eof_ga`** and **`eof_ga` = NOT `rcs_mv`**, the two units' outputs, the
+gate lines of the address strap (`eof_strap_s#`). Numbers are red, 0-255, unless three are given; "clean" is chip 1's clean
+shot; `ga`'s numbers follow `gb`'s after a semicolon. Views: `cache/scratch/bc3/r6_x1.png`, `r6_x2.png` (5x, four shots, the
+two placings), `r6_x3.png` (9x), `r6_u1.png` (the unit), `r6_c1.png` (9x, `u15960`'s firm exit box), `r6_ov1.png`, `r6_ov2.png`
+(7x, the overlays). The survey with every command is `cache/scratch/bc3/survey-run6.md`.
+
+**What was there and what is drawn.** `eof` had a tongue of the node's strip (`D 7288,16518:7298,16552`), the output row's end
+with a frame (`P 7225,16531:7270,16551`, `P 7266,16528:7284,16561`), and two ties drawn uncertain: the row to the tongue (`?D
+7270,16533:7292,16549`, `?B 7268,16531:7286,16551`) and the load plate's west end to the tongue (`?D 7294,16535:7313,16549`, `?B
+7301,16532:7315,16552`). Now: `P 7225,16531:7310,16551` (the row, on east through the box into the plate, which begins at x
+7303), `D 7284,16518:7298,16550` (the tongue) and `B 7266,16522:7306,16561` (the box, to its frame). One poly through one buried
+contact, as `eof`'s review round 50 had proposed from the faint line across the tongue. Row, plate and node were one net through
+the two uncertain ties and are one net now.
+
+**No copy of the build is known.** `tools/findcell.py 7256 16512 7326 16572 --min 0.6 --orient 0,m0,180,m180 --layer acid1b`: the
+other placing 0.95, then 0.70 (`bl1_invb`'s two ties, mirrored) and 0.67 (`u15960`'s and `u16175`'s ties, mirrored): other
+builds. Run 5's search in the metal shot found the same. So each side is read at its own place, at both placings, against
+controls read by the same command.
+
+**Along the row** (y 16538-16546; `tools/bc4_patch.py row LAYER 7256 7328 16538 16546`, and `16863 16871` for `ga`), west to east:
+the row's poly to x 7265 (chip 2's metal shot 168/119/61, orange); a light line x 7266-7270 (83; 89); a cell x 7271-7275 (124-126;
+131-132); one heavy line x 7276-7283 (45-50; 47); the box's centre x 7284-7298; a band x 7299-7306; the plate's west end over
+field x 7307-7316; the active's edge line x 7317-7322; the plate over its channel. The ground rail's west edge line lies on x
+7290-7300 in both metal shots, so those show the centre only on x 7283-7289 (140-141/112-119/60-69, plain); the clean shot is
+protected from x 7289 east (the centre 186/169/117, tan; the band 61/37/39; the plate's end 225/163/111, cream) and open west of
+it, where it is not used.
+
+1. **The tongue enters a box, as the node band enters the firm ties under this rail.** Down the tongue in the protected clean shot
+   (`tools/bc1_r12.py acid1b col 7293 16506 16540 2 --at 0,0:gb --at 0,325:ga`): the strip 179-194, a saddle 149 (y 16520), a tan
+   stripe 173-175, a saddle 117 (y 16530), the centre 176-196; `ga` 176-185, 145, 174-177, 121, 179-198. The same command at the
+   ties `bc1` run 5 drew firm (`col 7350 15972 16006 2 --at 0,0:u15960 --at 0,217:u16175 --at -1278,282:bl1B --at
+   -1278,499:bl1C`): band 172-182, saddle 151, stripe 163, saddle 125, centre 181-188; 147, 164, 126, 185-189; 149, 172, 134,
+   175-181; 138, 179, 127, 183-192. A bare tongue has no line across it (`u15960`'s, `notes/blocks/bc1.md`, "Piece C"). The
+   second saddle lies at the level of the row's and the plate's north edges.
+2. **The centre's south side is a box's ring, not a diffusion's end** (`tools/tr1_band.py col 7293 16544 16568 --half 2 --layers
+   acid1b --offsets "0,0 0,325"`): 9.1 px at half depth with two minima (68 and 60, y 16556 and 16559); 8.9 px (80, 74). A plain
+   diffusion edge facing field under the same rail, the supply strip's west edge (`row 16583 7304 7330 --half 3`): 7.2; 7.6 px,
+   one minimum. Pink field lies beyond the ring (172/101/96 on x 7294-7310, y 16566-16572).
+3. **East, the plate: one band, no wider than that ring.** `tools/tr1_band.py row 16542 7292 7312 --half 4 --layers acid1b`: the
+   centre 196, the floor 59, the plate's end 225, 9.2 px at half depth; `ga` 198, 67, 220, 9.6 px (two minima 4 px apart, 67
+   and 70, with 73 between). The floor is flat (59-61 on x 7301-7304; `ga` 66-72 on x 7301-7305) and the cream begins at once (140, 179, 205 on x 7307-7309;
+   `tools/bc4_patch.py row acid1b 7262 7328 16538 16546`).
+   Against it: (a) the same box's ring where it faces field, 9.1; 8.9 px (item 2); (b) the firm poly entries of the four ties of
+   item 1, from the centre to the plate (`col 7349 16002 16030 --half 2`, the four offsets): 11.6, 11.2, 11.1, 9.8 px; (c) a
+   single edge under one poly, the active's edge under the plate (`row 16542 7311 7327 --half 4`): 5.6; 5.6 px. The band has no
+   room for a poly end, field and the ring. And **a free end of this poly has no line and has pink at once**: down the plate's
+   west end to its south end (`tools/bc1_r12.py acid1b col 7311 16556 16578 2 --ch rgb`) cream 218-224 in red to y 16562, then
+   210/145/97, 182/117/88, 158/99/89 and pink, 156/109/107, 164/121/117, with no dark sample; `ga` falls the same way (208/149/106,
+   184/124/88, 151/101/64) and runs into open colours from y 16570 (155/145/81), so pink is seen at `gb` only.
+4. **West, the row: the line the poly crosses is lighter and narrower than the poly's own edge.** `tools/tr1_band.py row 16542
+   7257 7274 --half 4 --layers metal,metal1,acid --offsets "0,0 0,325"`: the line x 7266-7270 is 5.5; 4.1 px at half depth in
+   chip 2's metal shot (lowest 84; 90), 4.7; 4.7 in chip 1's (76; 73), 4.5; 4.5 in chip 2's stripped shot (82; 91). The row's own
+   free edge, its south edge 20 px west (`col 7250 16541 16566 --half 3`): 7.7; 7.9 px (61; 51), 11.0; 10.5 (64; 64), 8.3; 7.1 (49;
+   58). So the line at x 7266-7270 is not the row's end: there is poly on both sides of it.
+5. **The cell x 7271-7275 is closed at both ends** (`tools/bc1_r12.py metal col 7273 16514 16572 2`, and `metal1`, `acid`): the
+   dark band north of it (35-48 on y 16522-16526), the cell 116-135 on y 16532-16548 (`ga` 110-132), a line south of it as dark as the walls
+   (45-60 on y 16554-16560; `ga` 50-65), ground after it (84-124 from y 16562). The same south line runs on east under the
+   centre (item 2) to the band: the frame's bottom, y 16552-16561. A gap of field between the row's end and the tongue would be
+   open to the field south of the row.
+6. **The heavy line between the cell and the centre is single** (`tools/tr1_band.py row 16542 7272 7287 --half 4`, three shots):
+   6.1; 6.3 px (46; 47), 7.3; 7.4 (47; 50), 7.0; 7.0 (63; 69). The centre's ring where it faces field, on the columns the metal
+   shots see (`col 7286 16538 16566 --half 1`): 12.2; 12.9 px in chip 2's metal shot, two minima with 61; 78 between, 11.8; 13.0
+   in its stripped shot (8.5; 8.6 in chip 1's metal shot, one). In `bc4`'s box T14, where one poly runs through a buried contact
+   on a tab of diffusion (`notes/blocks/bc4.md`, "Run 11"), the two lines each side of the centre are single too: 5.9 and 5.9 px
+   (`col 9273 16914 16932 --half 3 --layers acid1b`, `col 9273 16932 16950`), after a light line and a sliver, as here.
+7. **The plate has no other tie** (trap 44): its east end is a plain end over field (`tools/bc1_r12.py metal,acid row 16548 7438
+   7476 2 --ch rgb`: the active's east edge x 7448-7452, poly over field 131-149 on x 7456-7460, an end line x 7464-7466, RL2
+   after it), and its long sides lie on the strip and the supply strip (view `r6_u1.png`).
+
+### Ambiguities (run 6)
+
+1. **Not seen: poly over the lines themselves** (the light line, the heavy line, the east band), the standing of every buried
+   contact in these photos. A poly that ends flush on a line, with no field, is not excluded on either side.
+2. **The east band's hue does not show its ground.** Its floor is 61/37/39; 71/46/45 (green not over blue, as dimmed pink would
+   be), where the box's south ring is 65/59/39 and T14's lines 80/59/43 and 84/70/30. But the single edge under the plate reads
+   71/42/33; 81/41/39, nearly the same, so the hue does not separate a line under this poly from field (`tools/bc4_patch.py mean
+   acid1b`, the rectangles x 7300-7304 and x 7319-7320, y 16538-16546; `tools/bc4_cmp.py acid1b gb 7288 7324 2 16516 16572 2`: the
+   same hue down the band's whole length, y 16526-16550). The east side rests on item 3: the width, the flat floor, and a free
+   end's look. A strip of field under about 3 px inside the band is not excluded.
+3. **The east side is read in the clean shot alone**: both metal shots have the rail's edge line on x 7290-7300 and its metal
+   east of it, and both fringed stripped shots have fringes there (chip 1's has the band dark red, 49-58, red over green by
+   15-33, `tools/tcw_fringe.py row 16542 7294 7324 acid1b,acid1 --half 3`; not controlled).
+4. **Which part is the window is not told apart.** The cell x 7271-7275 is yellow-green in chip 1's fringed stripped shot, as
+   `u15960`'s box centre and as the tongue (`r6_x3.png`, `r6_c1.png`), and orange-tinted in chip 2's shots (124/84-95/49-57
+   between two dark lines 11 px apart). It may be a second cell of the window west of the tongue's edge, or the ring's sliver.
+   The box is drawn over both; one net either way. `bc4` run 8 took lines 11 px apart with a bright cell between for field at
+   one certain gap; here the cell is closed at both ends and the line west of it is not a poly's end (items 4, 5).
+5. **The west side is read in the two metal shots and chip 2's stripped shot**; the clean shot is in the open there (west of x
+   7289) and shows one dark band of 18 px (x 7270-7288) with a shoulder; not used.
+6. The tongue's west edge (x 7284) is the heavy line's east side in the metal shots; its east edge (x 7298) the band's west
+   side in the clean shot. No size depends on them.
+
 ## Ports
 
 As `ports.d/bc3.txt`:
@@ -515,27 +616,27 @@ As `ports.d/bc3.txt`:
 
 ## Not done
 
-Nothing undrawn is seen in x 7000-9000, y 16300-18550, and R16 is done here for `eof`'s channels and this file's. **R12 for
-`trace/eof.txt` here: 4 `?` items left, in one place** (runs 4 and 5 read the other 23; "Run 4" and "Run 5" have the methods):
+Nothing undrawn is seen in x 7000-9000, y 16300-18550; R16 is done here for `eof`'s channels and this file's, and **R12 is done
+for the region: no `?` item of `trace/eof.txt` is left in it** (runs 4 to 6), and this file has none of its own beyond the cell
+`tl5_inv`'s. Left, in the order to take it:
 
-- **The two ties of the cell `eof_sdrv`** (`trace/eof.txt`, in the cell: `?D 7270,16533:7292,16549` with `?B 7268,16531:7286,16551`,
-  the tongue's tie to the output row's end box; `?D 7294,16535:7313,16549` with `?B 7301,16532:7315,16552`, its tie to the plate's
-  west end; the cell is placed twice, the second 325 px south). They lie at the west edge of the ground rail x 7294-7340, whose
-  edge line lies on the tongue in both metal shots. **No firm copy of the build is known**: `tools/findcell.py 7256 16512 7326
-  16572 --min 0.7 --orient 0,m0,180,m180 --layer metal` (run 5; a minute) finds only the cell's own second placing (0.89) and two
-  weak hits in `mal` (0.71, `--at -4516,-3024` and `-4516,-205`: not looked at). `eof` likens the row's end box to `bc1`'s u15960
-  (`bl1_invb`'s build, firm since `bc1` run 5): try a search in the clean shot (`--layer acid1b`: the rail hides the east half in
-  the metal shots) and the smaller rectangle of the exit box alone (`7258 16516 7300 16566`), then `notes/blocks/bc1.md`, "Run 5"
-  and "Run 6" (u15100: a box under a wide metal's edge), and for a box with no copy `notes/blocks/bc4.md`, "Run 8" and "Run 11".
-  The two placings are each other's control (`--at 0,325`).
-
-Also left, none of it this file's geometry:
-
+- **R11, four contacts** (`tools/padjoin.py --file bc3`, and `--file eof` for the one in the region). Leads from `tools/bc2_r11.py
+  7840,17648 7746,16343 7746,17080 8350,17248 --clean` (run 6; read, not reviewed, nothing changed):
+  - (7840,17648), `ck_out`'s pad: metal arrives from the north (this file's thin metal; ring 17-19 px) and from the south (`tl4`'s;
+    ring 14-15 px, chip 1 blemished further south); a metal passes 32-37 px east without reaching it; none from the west. As drawn.
+  - (7746,16343) and its copies 737 px north and south (the cell `bc3_late`): the thin metal x 7729 leaves the pad's west part,
+    17 px off the contact. Neither metal shot shows its bright body within 25 px of the pad: it is dim over the gate rows
+    (70-120 on y 16337-16352), dark on y 16355-16361 (33-65) and first bright on y 16364-16370 (`tools/bc1_r12.py metal,metal1 col
+    7729 16322 16410 3 --at 0,-738 --at 0,0 --at 0,737 --ch rgb`). Whether it reaches the pad needs the edge-line tests
+    (`tools/eof_edgepair.py`, `tools/tr1_r11.py bar`) and the clean shot's protected strip; view `cache/scratch/bc3/r6_p1.png`.
+  - (8350,17248), `eof`'s contact where the VSS rail steps west (`M 8360,16300 y17250 w=44`, `M 8339,17240 y17568 w=46`): wide
+    metals, to be read on a two-panel view of the metal shots (`notes/blocks/bc2.md`, R11).
+- R53 (metals drawn through a pad or past a line's end; `notes/blocks/bc4.md`, "Run 13", `tools/bc4_r53.py`), R35/R41 for the
+  copies of `tl1`'s cells, R31 (two transistors).
 - a dark-outlined box without a poly on the drain of `eof`'s piece `g174`, (8253-8283, 17373-17407), not drawn;
 - run 3 did not read: the pads (poly squares under contacts), the insides of buried-contact boxes, what `bl0` draws in the region
   (the gate column under the rail x 7292-7342), and shapes that lie 3 px inside their edge lines (listed in "Run 3", Left as drawn).
-- Re-read items that name this region besides R12: R53 (metals drawn through a pad or past a line's end), R35/R41 for the copies
-  of `tl1`'s cells, R11 (one contact of `eof`'s), R31 (two transistors).
+
 
 
 ## Review
