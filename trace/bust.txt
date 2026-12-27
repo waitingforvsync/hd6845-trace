@@ -166,24 +166,26 @@ M 16926,5625 y6744 x16839 y12370 w=12
 # pad; 1.15x view cache/scratch/bust/wl1.png). Drawn to where each metal ends at the
 # crossing field x 6440-6930 (its poly rows and pads, hop3.png, are not mapped yet).
 # CORRECTED after review (2026-11-17): at cdp1's west edge every row steps DOWN one track
-# going east, by nested L's whose vertical legs are at x 8337, 8297, 8262, 8230 (3x in both
+# going east, by nested L's in the open east of the metal x 8195-8220 (3x in both
 # stripped shots, cache/scratch/bust/stair2.png; stair.png at 2.1x for the rows west of
-# x 8200). So each west pad feeds the cdp1 line one track below its own row:
+# x 8200). The legs' centres are at x 8362, 8319, 8275, 8233 (run 2, 2026-12-27, R13: edge lines
+# in chip 2's stripped shot at x 8351/8374, 8308/8331, 8264/8287, 8222/8244; until then drawn at
+# x 8337, 8297, 8262, 8230, up to 25 px west of the poly; the same four rows in the same order). So each west pad feeds the cdp1 line one track below its own row:
 #   row y 4500 (pad about (7860,4500), its metal not followed) -> c4l0 (amr c0)
 #   pad (7810,4547) -> c4l1 (amr c1)
 #   pad (7848,4592) -> c4l2 (amr c2)
 #   pad (7830,4635) -> c4l3 (amr c3)
 #   pad (7855,4676) -> turns south near x 8190 (r9m's sl_eq_r5_n, not into cdp1)
-P 7870,4500 x8337 y4544 x8345 w=12
-P 7805,4547 x8297 y4588 x8345 w=12
+P 7870,4500 x8362 y4544 x8372 w=12
+P 7805,4547 x8319 y4588 x8345 w=12
 P 7793,4530:7827,4564
 C 7810,4547
 M 7818,4547 x7532 y4619 w=13         # end not looked at
-P 7843,4592 x8262 y4632 x8345 w=12
+P 7843,4592 x8275 y4632 x8345 w=12
 P 7831,4575:7865,4609
 C 7848,4592
 M 7860,4593 x7570 y4657 x6970 w=12   # on across the crossing field (below)
-P 7825,4635 x8230 y4676 x8345 w=12
+P 7825,4635 x8233 y4676 x8345 w=12
 P 7813,4618:7847,4652
 C 7830,4635
 M 7842,4637 x7618 y4704 x6928 w=12
