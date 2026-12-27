@@ -7,8 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-26 16:37 +0000 |
-| Updated | 2026-12-26 23:17 +0000 |
+| Updated | 2026-12-27 01:31 +0000 |
 | Region | 9000-11000 x 16300-18550 |
-| What | R12: the six ?M of bc2_e15343's thin metal x 9547-9560, y 16381-17028, re-read at their own places (run 12; AMB-065, R41, trap 27's last paragraph) |
+| What | R53: the metals of bc4's region drawn through a pad or past another line's end, the two-chip test along each across the pad (run 13; trap 33) |
 | Branch | bc4 |
 | Status | tracing (part merged d8e71b4 at 2026-12-27 01:29 +0000) |
