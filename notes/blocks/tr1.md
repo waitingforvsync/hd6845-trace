@@ -2,26 +2,28 @@
 
 ## Status
 
-The whole row `tr1`, `tr2` (x 11900-16400, y 3400-4500) is drawn (run 2, 2026-12-17 17:40 -0600, Matt Godbolt's session, Claude Fable 5.2):
-this file's inverter A and gates B, C (6 transistors, `trace/tr1.txt`), `eof`'s four latch cells, VSYNC switch and inverters
-(`trace/eof.txt`, runs 88-103), and `ral`'s and `r9c`'s lines south of the lower rail. East of x 14970 and north of y 3900 the
-row is empty field up to the test squares (`teststr`'s). Run 2 drew no new transistor: it re-read the row's 26 uncertain
-items, all of them load ties, and **18 are now firm** (this file's three ties redrawn at their place; twelve `?P` of
-`trace/eof.txt` plain), by a width measure with controls (`tools/tr1_band.py`; "The ties of the row" below). Ten more
-equations of the row are firm (16 of 20). Left uncertain: the east gate's tie box in the four cells (8 `?P`, `eof`'s
-Ambiguity 308). A, B and C had their Fable review (R31) in round 2.
+The whole row `tr1`, `tr2` (x 11900-16400, y 3400-4500) is drawn: this file's inverter A and gates B, C (6 transistors,
+`trace/tr1.txt`), `eof`'s four latch cells, VSYNC switch and inverters (`trace/eof.txt`, runs 88-103), and `ral`'s and
+`r9c`'s lines south of the lower rail. East of x 14970 and north of y 3900 the row is empty field up to the test squares
+(`teststr`'s). 16 of the row's 20 equations are firm. Left uncertain: the east gate's tie box in the four cells (8 `?P`,
+`eof`'s Ambiguity 308). All of it on Claude Fable 5.2 since run 2 (A, B and C had their Fable review, R31, in round 2).
 
-Run 3 (2026-12-26 08:30 +0000, Tom Seddon's session, Claude Fable 5.2) was a re-read, R16 for what `trace/eof.txt` draws
-here: the 56 channels of the row (the four latch cells, eleven each, and twelve east of them), each read in the chip-2
-shots. **All 56 are channels as drawn**; one outline corrected from the review, in the four cells (gate A's channel top,
-y 3738 for 3734; geometry only) ("R16: the channels `trace/eof.txt` draws in the row"; `tools/tr1_r16.py`; review round 3).
+What has been re-read, each in its own section:
 
-Run 4 (2026-12-27 15:20 +0000, Tom Seddon's session, Claude Fable 5.2) was two more re-reads of what `trace/eof.txt` draws
-here. **R11**: the five contacts of the row that `tools/padjoin.py --file eof` lists are **connected as drawn** (the pad on
-the node gate's load plate in the four cells, with the thin metal that arrives from the west; the VSS contact (14515,3765),
-where two items of the upper rail meet). **R102**: the 65 strong flags of `tools/bc1_r16.py` on the rectangles in
-x 12300-14920, y 3440-3940 were read; **twelve rectangles redrawn, 4-8 px, no connection changed** (eight by the run, four more from its review), the other
-flags are lines of other features or edges within about 3 px ("Run 4"; `tools/tr1_r11.py`, `tools/tr1_r102.py`; review round 4).
+- **The load ties** (run 2, 2026-12-17, Matt Godbolt's session): 18 of the row's 26 uncertain items, fifteen ties of four
+  kinds K1-K4, made firm by a width measure with controls (`tools/tr1_band.py`; "The ties of the row").
+- **R16** (run 3, 2026-12-26, Tom Seddon's session): the 56 channels `trace/eof.txt` draws here, all as drawn (review round 3).
+- **R11 and R102** (run 4, 2026-12-27): `eof`'s five padjoin contacts connected as drawn; 65 outline flags read, twelve
+  rectangles redrawn 4-8 px, no connection changed (review round 4).
+- **R81** (run 5, 2026-12-27 16:10 +0000, Tom Seddon's session): the fifteen ties re-read at 1 px for ground in the band
+  between poly and box. **All fifteen stand as drawn; no geometry changed.** What each kind now rests on ("Run 5"):
+  K3 and K4 pass the test R81 asks for, in chip 1's clean shot where the thin metal `tl4_w5068` protects it (ground shows
+  pink within 3 px of the same poly's far edge in all four cells, and there is none between box floor and poly); K1
+  passes it in chip 1's fringed shot at A and B, the only copies where that shot's two-net control passes, and at all six
+  copies the half-bright sliver in its band is closed at its south end by the box's own wall, where a certain gap runs
+  out open; K2 has no passing control at its place and stands on its width and on being red over green right across.
+  **Not excluded at any of them, as before: a poly that ends flush on the box's outer line** (one line, no gap).
+  `tools/tr1_r81.py`, `tools/tr1_r81v.py`; review round 5.
 
 ## Inventory
 
@@ -373,6 +375,125 @@ of the added area and no diffusion lies under the removed poly.
 Not looked at in this piece: anything the flag tool does not cut (edges inside a union of shapes, paths, `?` items, the
 metals), and cells 3-1 in views (their cuts only).
 
+## Run 5 (2026-12-27 16:10 +0000): R81 for the fifteen ties of the row
+
+Re-read item R81: run 2 made the row's fifteen load ties (18 items; kinds K1-K4 of "The ties of the row") firm because the
+dark band between poly and box is too narrow for a poly end, ground and a box edge. Trap 46: a width can refuse a join, not
+make one; what makes one is ground's own colour, or its absence, at 1 px in a shot that shows it, beside a certain two-net
+junction of the same unit. This run read each band that way. **No geometry changed**; the fifteen ties stand as drawn.
+
+Tools (text, 1 px): `tools/tr1_r81.py row|col C A B --offsets ... --tags ... [--layers L] [--band A B] [--align] [--short]`
+prints red minus green and green per pixel of a cut at each copy, and for a band its lines (minima of brightness) and the
+sliver between them; `tools/tcw_fringe.py` prints R/G/B per pixel; `tools/tr1_r81v.py` is a grid view (copies across, shots
+down, pixels repeated). Offsets: K1 `"0,0 -434,0 -564,0 -2603,0 -2733,0 -2863,0"` (tags `w14845 w14477 w14149 C B A`, master
+`eof_w14845`'s unit); K3 `"0,0 -478,0 -955,0 -1432,0"`, K4 `"0,0 -477,0 -955,0 -1432,0"` (cells 4, 3, 2, 1).
+
+**Two things about the shots, found first** (they decide how the test can be read here):
+
+- **In chip 1's fringed shot (`acid1`) red lies 1-2 px west of green along rows** of this row (`--align` finds lags of
+  +0.25 to +2.0 px on row cuts, 0 on column cuts). So the west flank of every bright sliver reads red and its east flank
+  green, whatever the sliver is: a "green stripe" of 3-4 px on a raw row cut is not by itself ground. Row cuts are read
+  with `--align`; the green that is left after it is weaker (below).
+- **That shot shows ground in its own colour only at the row's west end.** The certain two-net junction of K1's unit,
+  control (e) of run 2 (the unit's output box | ground | its gate poly, `tr1_r81.py row 3690 14822 14874 --band 14838 14860
+  --align`), reads green over red by 24-25 for 6 px at A and B (46/70/27, 59/84/32), by 12 for 3 px at C, and **neutral or
+  red at `eof`'s three units** (least red minus green 0, 0, +15, at green 23-45). Trap 46's limit: where the control fails
+  the test says nothing. No certain two-net junction with ground between was found inside the four cells: the poly column
+  x 13937-13954 beside the load strip at row 3846 is not one (its west edge line and the strip's east edge line are the
+  same line, x 13931; clean shot: one line of 7-8 px, no pink).
+
+### K1: the plate's tab and the tie box east of it (A, B, C; `eof_w14149`, `eof_w14477`, `eof_w14845`)
+
+Cut: `tr1_r81.py row 3864 14850 14912 --band 14866 14883` (plate | band | box centre | east wall | ground).
+
+- **The band is two lines with a half-bright sliver between, in all four shots at all six copies**: lines at x 14870-14872
+  and 14877-14880 (7-10 px apart in chip 1's two shots, 5-8 in chip 2's), sliver at x 14873-14875, a third to a half as
+  bright as the box's centre. The certain entry, control (d) (the poly column into the unit's output box from the north,
+  `col 14826 3650 3700 --band 3668 3686`), is the same picture: two lines y 3675 and 3681, sliver y 3677-3678.
+- **The fringe test.** After `--align` the sliver's least red minus green is -3, -20, -14, -18, +6, -8 (`w14845` ... A; raw
+  -2, -27, -20, -28, +6, -14), its tint green/red 0.53, 1.06, 1.01, 1.08, 0.77, 0.97: one mask feature, read from red to
+  green. At **A and B, where the control passes** (ground: green over red by 24-25 for 6 px, green/red 1.40-1.42), the
+  sliver is not ground-coloured: B red over green throughout (least +6), A neutral (-8 for 2 px, green/red 0.97). At C the
+  control is weak (-12) and the sliver reads the same (-18); at `eof`'s three the control fails. The entry (d) never
+  reads green (-4 to +4 at its darkest; its sliver green/red 0.75-0.99). **So the fringe test supports the tie at A and
+  B, weakly, and says nothing at the other four.**
+- **New: the sliver is a closed pocket, not a gap.** Down the sliver's own column (`col 14874 3846 3900 --layers
+  metal1,metal`): green 40-60 on y 3856-3869, then **a line of 16-20 (chip 1) and 13-19 (chip 2) at y 3872-3875**, then the
+  plate's edge shoulder over ground, 77-92, from y 3881-3883; at all six copies in both metal shots. That line is the box's
+  south wall run on west to the plate: on the box's centre column the wall's minimum is at the same y (`col 14887`: y
+  3873-3876, 25-36 and 44-51). Control, a certain gap followed out through its mouth: the ground sliver of (e), from the
+  open ground north of the output box down between box and gate poly (`col 14852 3645 3725 --layers metal1`, `col 14853`
+  in `metal`): 90-125 in the open, 65-73 at the mouth, 50-55 inside, **falling steadily, no line across**, six copies. A
+  strip of ground between plate and box would run out into the ground south of the box in the same way. The north end is
+  closed too (11-22 at y 3846-3852), but the arm's edge and the plate's top lie there and it decides nothing.
+- The tie box's walls that face ground (`row 3864 14884 14912 --band 14890 14908`, `col 14887 3862 3898 --band 3868 3893`):
+  one line each in chip 1's two shots, two lines 4-6 px apart in chip 2's. So in chip 2 the band in question is built like
+  the box's own east and south walls (two lines, 6 px), and in chip 1 it has one line more than they do, with the sliver.
+  Read alone, chip 1 would also fit a poly edge, 4 px of ground and a single box edge; the closed pocket is what speaks
+  against that, and chip 2's band has no room for it.
+
+K1 stands, on: the closed pocket (six copies, two chips), the fringe test at A and B, and run 2's widths and line count.
+
+### K2: the NOR `eof_w14604`'s plate wing and the tie box west of it
+
+Cut: `tr1_r81.py row 3878 14540 14600 --tags K2 --band 14570 14590`. One line, minimum x 14576-14578, dark x 14574-14582
+(9 px), in all four shots (chip 2's two show it as a double 4 px apart with a sliver no brighter than 54), then the wing's
+orange from x 14583. The box's west wall (its own diffusion beyond) has its main line at x 14555-14557, 7-8 px, the north
+wall one line y 3862-3867. In `acid1` with `--align` the band is **red over green by 22-36 on every dark sample** (x
+14575-14580, green 22-49), with no neutral or green sample. No control passes at this place: the nearest certain
+junctions are (e) of `eof_w14477` and `eof_w14845`, 100 px west and 300 px east, where ground between two lines reads
+neutral (0 to +2). So ground of that kind would not look like K2's band, but nothing here shows ground in its own colour.
+K2 stands on run 2's width (no wider than the box's walls beyond which no poly lies) and on this; not on a passing test.
+
+### K3: the node gate's tab and the small box, four cells
+
+Row 3822 lies 5 px north of `tl4_w5068`'s thin metal (y 3827-3839), inside its protected margin, so **chip 1's clean shot
+shows ground in its own colour there** (pink, blue at or above green): `tr1_r81.py row 3822 14022 14074 --layers acid1b
+--band 14036 14052`, and the colours with `tools/tcw_fringe.py row 3822 14038 14072 acid1b` (cells 3-1 at x minus 478, 955,
+1432). In all four cells: the box's tan floor x 14029-14040 (195/175/137) | **one line**, minimum x 14047, dark x
+14043-14050 | the tab's salmon x 14052-14059 (226/144/105) | the tab's east edge line, minimum x 14065 | **pink from x
+14068** (187/98/100, 199/110/117, 202/116/126: the control, ground 3 px beyond the same tab's far edge line, passes in all
+four). In the band there is no pink: the line's tab-side flank has the tab's own tint (112/54/44, 155/81/61, 196/114/84:
+blue 0.7-0.8 of green), its floor-side flank is grey-green in cells 4 and 1 (143/150/127, 116/128/112) and brownish in cells
+3 and 2 (153/143/116). The other four shots have one dark band there too (minimum x 14043-14050; chip 2's two
+resolve two minima 3-5 px apart with nothing brighter than green 41 between). The fringed shot adds nothing:
+its darkest samples (green 25-33) are neutral or green by up to 20, where its ground east of the tab is green by 8-43.
+
+K3 stands: the test R81 asks for, in the shot that shows ground there, with its control passing at each cell.
+
+### K4: gate A's foot and the west gate's tie box, four cells
+
+The foot's row (y 3808-3819) is in the open, where no shot shows ground in its own colour at 1 px (the fringed shot reads
+the ground west of the box neutral, +5, and the band dark, green 11-25). `tr1_r81.py row 3814 13896 13956 --band 13924 13942
+--layers metal1,metal,acid`: one line between the box's centre (peak x 13921) and the foot, minimum x 13929-13931, dark
+x 13926-13935 (9 px) in chip 1's metal shot, the foot's orange from x 13936; chip 2's two shots show it as a double 5 px
+apart (4-7) with a sliver no brighter than green 48. The box's west wall, which faces ground, has a core of 7-10 px by the
+same cut (green under 50).
+
+**The same junction is protected 15 px south**, where the thin metal crosses the box and the foot's poly runs on south as
+the column x 13937-13954 past the box's east side: `tools/tcw_fringe.py row 3832 13912 13966 acid1b` (cells 3-1 at x minus
+477, 955, 1432). In all four cells: tan floor x 13912-13922 (173/164/133) | **one line**, minimum x 13930-13931, dark
+x 13927-13934 | salmon rising from x 13935 to the column's 220/168/105 at x 13941-13952 | the column's east edge line,
+minimum x 13959 | **pink from x 13962** (164/86/94, 181/102/110, 194/119/126; blue 1.0-1.18 of green: the control). On the
+band's poly side blue is 0.95 falling to 0.7 of green from red 115 up (116/59/53, 138/74/66, 158/90/74, 172/102/77): the
+poly's tint, no pink; on its floor side grey-green or brownish, as at K3. So the poly that the foot belongs to lies against
+the box's east wall with no ground between, on the rows where the clean shot can show ground.
+
+Also: on the box's centre column the bright centre is y 3811-3819 only, the foot's own rows (`col 13920 3798 3830` against
+`col 13946`: the foot's edge lines y 3804 and y 3821-3823; the box dark from y 3821 to the metal), in both metal shots.
+
+K4 stands: R81's test passes for the junction under the thin metal; on the foot's own rows it rests on the one line of
+9 px in the metal shots (run 2's width).
+
+### What this run does not show
+
+Poly inside any band, as before. **A poly that ends flush on the box's outer line, with no gap and no edge line of its
+own, is excluded at none of the fifteen**: every band is one line, or the box's own two, and K1's plate edge and K4's
+column edge are in line with the box's outer line. The alternative at each place is a load plate tied to nothing.
+At K2, at C and at `eof`'s three K1 units no shot shows ground at 1 px beside a certain junction (above).
+`eof`'s comment at K4's box (`B 13908,3805:13932,3837`: "a plain centre ... to y 3830") describes the clean shot under the
+metal; in the metal shots the centre is bright on y 3811-3819 only. No geometry depends on it.
+
 ## Ports
 
 `ports.d/tr1.txt`: six poly ends at y 3650, the inputs and outputs of A, B and C; all six are met by `eof`'s and `cdp4`'s
@@ -381,8 +502,8 @@ drawing (Corrections, below). The two rails run on east into `eof`'s pieces at x
 ## Ambiguities
 
 - Which rail is which is from structure only (`eof`'s Ambiguity 295).
-- The three load ties: firm since run 2 ("The ties of the row", K1). Not seen, as at any buried contact: the poly inside
-  the 12 px between the plate and the box's centre.
+- The three load ties: firm since run 2 ("The ties of the row", K1), re-read for R81 in run 5 ("Run 5", K1). Not seen,
+  as at any buried contact: the poly inside the band between the plate and the box's centre.
 - The "extra box" east of each tie box (B's: 12170-12195 x 3850-3905): open field enclosed by outlines (round 1 of B and
   C); not drawn.
 
@@ -411,8 +532,11 @@ Nothing is undrawn in the row. What is left, all in `trace/eof.txt` (the region'
 - Read in run 4 and left as drawn, each within about 3 px of where its line puts it: the contact boxes under the lower
   rail (south edge: line y 3965, drawn 3958) and gate A's south column
   (lines x 13931 and x 13959, drawn 13937-13954).
-- R81 names the 18 ties of this row that run 2 made firm by a width measure (`tools/tr1_band.py`): not re-read with
-  the fringe test (`tools/larr_hjoin.py fringe`) yet.
+- R81 is done for this row (run 5): the fifteen ties stand as drawn. What it could not do: at K2, and at four of K1's
+  six copies (C and `eof`'s three), no shot shows ground in its own colour at 1 px beside a certain two-net junction, so
+  those rest on the copies where the control passes (K1: A and B, one build), on the closed sliver (K1) and on width (K2).
+  A poly ending flush on the box's outer line with no gap is excluded nowhere; another die, or the simulation (each
+  alternative is a load plate tied to nothing), would settle it.
 
 ## Review
 
