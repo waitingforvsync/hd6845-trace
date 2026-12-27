@@ -87,7 +87,12 @@ B 14872,13218:14901,13245
 # land (node a) to the output land (q). The two dark lines across the block (y 13223 and
 # 13246) are the edges of that strip. Gate at VSS: only a depletion device makes sense
 # (weak q -> a feedback that the bus overpowers); the implant itself cannot be seen.
-?D 14720,13224:14824,13246           # strip under the block, land to land
+# The strip was `?D` until run 7 (R12), for its two ends under a metal's edge line each. East: the output land's
+# west outline (x 14819-14823) is there beside the land above the strip and absent on the strip's rows, in both
+# metal shots at all 21 copies, and the clean shot has diffusion's tan in the gap there where it is green (field)
+# above. West: the clean shot, protected there, has one weak line (the poly's edge) between the land's tan and the
+# block's channel-bright poly, weaker than the land's own outline at every copy. tools/rdp3_hold.py; notes, "Run 7".
+D 14720,13224:14824,13246            # strip under the block, land to land
 P 14727,13206:14809,13255            # block: 13206-13223 and 13246-13251 are its overhangs
 A 14727,13224:14809,13246 kind=hold
 P 14550,13251:14809,13272            # band along the cell bottom

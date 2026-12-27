@@ -128,10 +128,10 @@ a  <-> q        hold device, gate tied to VSS, 22/82 (see below)
   look joined, which agrees but is not decisive on its own). The strip runs from the feedback land (node a, buried contact) to the
   output land (q). So: a transistor a <-> q, W/L about 22/82, gate at VSS. An
   enhancement device would never conduct, so it is believed to be depletion mode: a weak
-  feedback that holds the latch and that the bus overpowers during a write. The strip is
-  drawn uncertain (`?D`), the transistor is tagged `kind=hold`. Not visible: the
-  implant, and the strip's ends where they meet the two lands (each is hidden by a
-  metal-gap line).
+  feedback that holds the latch and that the bus overpowers during a write. The
+  transistor is tagged `kind=hold`. Not visible: the implant. (The strip was drawn
+  uncertain, `?D`, for its two ends under a metal's edge line each, until run 7,
+  2026-12-27: both ends are read at all 21 copies, "Run 7", piece `hold`.)
 
 ### Rows RA, RB (traced): 8 bits each
 
@@ -840,7 +840,8 @@ others lack (trap 11).
 ## Run 7 (2026-12-27): re-read items R95, R12 and R102
 
 Re-reads. **No connection changed** (the `sameconn.py` lines are in each piece and in the Review section). Views in
-`cache/scratch/rdp3/run7/` (not in git); every number comes from a tool in git. One new tool: `tools/rdp3_r95.py`.
+`cache/scratch/rdp3/run7/` (not in git); every number comes from a tool in git. New tools: `tools/rdp3_r95.py`,
+`tools/rdp3_hold.py`.
 
 ### Piece `strips`: the two match strips drawn as pieces, and the cells' outlines (R95)
 
@@ -900,6 +901,50 @@ lines it has and places each step where the classes change; x in the master's co
 - `tools/t.sh rdp3 sameconn.py 3ef2460b` and `.venv/bin/python tools/sameconn.py 3ef2460b`: both `connections
   identical` (183 nets, 256 transistors; 2,580 nets, 5,421 transistors with every file; 0 errors, 0 warnings). The
   labels `h_eq_r1` and `h_eq_r2` moved from x 15000 to x 14900 (into a gap piece), no new name.
+
+### Piece `hold`: the hold device's strip is one diffusion with both lands (R12)
+
+The block's one `?` item was the latch cell's `?D 14720,13224:14824,13246`, the strip under the hold device's
+block, uncertain since run 1 for its two ends: each lies under a metal's edge line (the west one under the east
+edge of the thin track x 14702-14722, the east one under the supply rail's east edge, x 14806-14814). **It is drawn
+`D` now: both ends were read at all 21 copies** (`tools/rdp3_hold.py`, new; x and y are the master's, a copy of
+rows RA and RB being the master upside down). `tools/t.sh rdp3 unsure.py`: 0 uncertain items in the trace.
+
+- **East end, seen in both chips.** Between the rail's edge line and the strap there is a gap of bare ground about
+  8 px wide (x 14815-14822), and the output land's west outline runs down it at x 14819-14823. `.venv/bin/python
+  tools/rdp3_hold.py east` prints the darkest column of x 14816-14824 in each metal shot: beside the land above the
+  strip (y 13199-13215) it is the outline, brightness 17-27 in every copy and both chips; **on the strip's rows
+  (y 13228-13238) there is no outline: 49-76 in chip 2 and 61-85 in chip 1**, as on the rows below the land
+  (y 13249-13259: 62-83 and 64-85), where there is none either. So the land's west side is open exactly where the
+  strip arrives. In the same gap the clean shot is green on the rows above (field: red minus green -5 to -45) and
+  not on the strip's rows (+11 to +46 at seventeen copies, -3 to +5 at four: `ar2`, `ar3`, `ar4`, `r1_b3`). At the
+  master, `tools/t.sh rdp3 textmap.py 14796 13190 14834 13264 2 --acid`: the strip's top line (y 13220-13222) runs
+  on across the gap into the land's west outline, which goes up from there, and its bottom line (y 13242-13246) runs
+  straight on as the land's; what is hidden is the rail's edge line itself, x 14806-14814.
+- **West end, seen in the clean shot only.** The clean shot has no metal edge line and is protected for about
+  10 px beyond the track: on the rows through the poly band at the cell's foot it is flat salmon from under the
+  track to x 14726 (`west --verbose`, `band`). `.venv/bin/python tools/rdp3_hold.py west`, on the strip's rows:
+  the land under the track is tan (red 180-208, red over green by 6-32), the block from x 14726 is channel-bright
+  poly (red 167-251, red over green by 47-92), and between them is **one line at x 14723-14725, red 86-175 (median
+  148)**. The same land's own outline against field, its top edge under the middle of the same track, is red 51-92
+  (median 84), darker than the junction's line at every one of the 21 copies (the nearest: `r2_b4`, 86 against 71).
+  So there is no diffusion outline between the land and the block, only the poly's edge on the diffusion; and the
+  5 px that the line covers could not hold a gap between two diffusions (the nearest two in this cell, the feedback
+  land and the n2 land above it, are 24 px apart).
+- **What does not decide the west end.** Both metal shots have the track's edge line on it (dark x 14720-14728 on
+  the strip's rows, x 14724-14728 beside field). Chip 1's fringed stripped shot (`.venv/bin/python
+  tools/rdp3_hold.py fringe`): where the control passes (field under the same track above the cell reads green or
+  neutral: 18 copies; it fails at `r1_b7`, `r1_b0`, `r1_b3`), thirteen copies have no column of field's colour
+  between land and block (lowest red minus green +13 to +25) and five have one near neutral or green (`ar0` +1,
+  `r2_b7` -3, `r2_b0` 0, `r2_b4` +8, `r2_b5` -33 at x 14726): mixed, so it is not used. Chip 2's stripped shot is
+  green under the track's whole footprint, over land and field alike.
+- Views: `hold_m.png` (4.5x, four shots), `hold_6x.png` (6x, both metal shots and the clean shot: the gap east of
+  the rail is cream like the land on the strip's rows and green above; the single thin line at x 14723).
+- Not touched: whether the device is depletion-mode (AMB-1; the implant is not visible) and `kind=hold`. `cdp2`'s
+  copy of this build (`trace/cdp2.txt`: `?D 9341,6113:9446,6128`, upside down, in the central datapath) is that
+  package's item; `tools/rdp3_hold.py` reads only this file's copies.
+- `tools/t.sh rdp3 sameconn.py bf4da670` and `.venv/bin/python tools/sameconn.py bf4da670`: both `connections
+  identical` (an uncertain item drawn firm joins what it joined before).
 
 ## Ports
 
@@ -987,7 +1032,8 @@ wr_stb_n)`, all FIRM.)
 ## Ambiguities
 
 - **AMB-1 (narrowed, see the hold device).** Left open: depletion or enhancement (not
-  visible), and the strip's two ends.
+  visible). The strip's two ends were open too until run 7 (2026-12-27; "Run 7", piece `hold`: the east end is
+  seen in both chips, the west end in the clean shot only).
 - **AMB-3, the strap at x 14886 and the piece at x 14673 ("T2").** Each is a piece of
   metal (strap y 12174-12430 in RA; T2 y 11738-12430: corrected 2026-12-23, run 4, which followed all sixteen
   to their ends and compared them: "R99: the T2 pieces"; it was given as y 11738-12200) with no
