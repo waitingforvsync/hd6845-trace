@@ -7,7 +7,8 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-27 03:36 +0000 |
+| Updated | 2026-12-27 04:13 +0000 |
 | Region | 7000-9000 x 14050-16300 |
-| What | R11: trace/eof.txt's seven padjoin contacts in bc1's region (trap 16 tests), and bc1's own if any |
+| What | R12: trace/eof.txt's 38 ? items in bc1's region (twelve load ties of the west gate column under RL1; column B's five ties and two ?M) |
 | Branch | bc1 |
 | Status | tracing (part merged ace3823 at 2026-12-27 04:11 +0000) |
