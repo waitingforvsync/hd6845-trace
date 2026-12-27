@@ -1132,8 +1132,20 @@ C 8534,15033
 P 8568,14978:8607,15062              # the plate (channel 39 long, 34 wide)
 P 8600,14975:8620,15003              # its tab east along the top (poly seen to x 8619: px row 14988)
 D 8628,14975:8650,15016              # the tail up from the strip, under the tie box
-?P 8616,14977:8648,15001             # the tab's end in the tie box, under bc1's thin metal x 8637-8650
-?B 8626,14973:8650,15003             # the tie: plate to node (box 8628-8648, 14977-15000 in the clean shot)
+# (bc1 run 6, 2026-12-27, R12: firm. U's tie and X's (478 px south) are one build with three firm copies: lc1's
+# under the same kind of thin metal (-2669,-7265: B 5959,7711:5983,7745), lc1's in the open (-3756,-7309: B
+# 4876,7672:4897,7699) and bc1's own in column A (-1043,427: B 7580,15402:7610,15436) (tools/findcell.py 8560 14960
+# 8665 15030: X 0.95, lc1's 0.92 and 0.84, bc1's 0.77; tools/bc1_hits.py). Down the box under the thin metal, where
+# chip 1's clean shot is protected (tools/bc1_r12.py acid1b col 8636 14964 15020 2 --at 0,0 --at 1,476 --at
+# -2669,-7265): field 175-189, the north line 80-94 (y 14976-14978), the centre 157-212 (y 14982-14992), a light
+# line 139-148 (y 14994-14996: the tab's south edge), the box's floor south of the tab 157-203, a light line 147-156
+# (y 15006-15008) and the tail 168-207: the same at the three, and no heavy line between the centre and the strip
+# (the box's outline reads 47-71 there). Along the tab into the box west of the metal (row 14988 8598 8640 2 in
+# metal,metal1,acid at the five): the tab 148-179, one band x 8622-8630 (59-97; in chip 1's metal shot a line, a bump
+# 68-83 and a line at four of the five, X without the bump), the centre from x 8634: alike at all five. The tab through the ring is not seen; it stands on the
+# copies. Was ?P 8616,14977:8648,15001, ?B 8626,14973:8650,15003)
+P 8616,14977:8644,15001
+B 8626,14974:8649,15008
 #
 # Piece vw (run 16, 2026-11-20): the units V and W below the inverter U, a cross-coupled pair that
 # makes eof_w15127 (the inverter's input). By hand: findcell gives no copy of tl1's units here, but
@@ -3089,7 +3101,16 @@ B 7383,15301:7414,15329
 # the ground box and the arm one dark line x 7329-7341 (8-13 px: the box's east edge
 # beneath), no bare ground. The two dark dots on the metal at (7420,15010), (7420,15033) in
 # chip 2 are not in chip 1 (one dot at (7402,15018) there): dirt, no contacts.
-M [ 7383,14995 x7432 y15054 x7377 y15069 x7342 y15145 x7294 y15024 x7383 ]
+# (bc1 run 6, 2026-12-27, R12: there is no notch. The arm's south edge is one straight line y 15072-15074 from x 7360
+# to x 7426 in both metal shots, over the field pocket, the tie's strip, the gap and the plate's tab alike, and it ends
+# on the box's east line x 7429-7432 (tools/bc4_cmp.py metal,metal1,acid1b,acid r 7360 7438 3 15046 15094 2 --at 0,0);
+# chip 1's clean shot is protected down to y 15076 over all of x 7360-7423 (pink over the pocket, tan over the strip
+# and the box's cells), fades at y 15076-15080 and has its margin bar at y 15082-15086 right across; chip 2's stripped
+# shot has the edge's ghost line at y 15074-15076. The dim patch x 7381-7430, y 15056-15071 that failed the two-chip
+# metal test is the tie box under the metal: its north line y 15058-15062 and two bright pockets 6 px tall. No ring,
+# no hole in any stripped shot: no contact. Was M [ 7383,14995 x7432 y15054 x7377 y15069 x7342 y15145 x7294 y15024
+# x7383 ])
+M [ 7383,14995 x7432 y15071 x7342 y15145 x7294 y15024 x7383 ]
 N M 7400,15035 vss
 # the active area under the rail: the ground box y 15030-15075 (top edge a dark line y 15029
 # in both metal shots, tan with specks in the clean shot), the channel, the node y 15098-15128.
@@ -3116,9 +3137,19 @@ N D 7315,15115 eof_w15120
 # names are held by an alias
 D [ 7266,15114 x7296 y15128 x7284 7266,15137 ]
 P 7220,15119:7240,15142
-P 7234,15110:7263,15145
-?D 7243,15120:7270,15134
-?B 7241,15118:7265,15136
+# (bc1 run 6, 2026-12-27, R12: firm. The unit is the inverter build with six firm copies in the open, each with this
+# exit box and the tie below: bl0 (-1278,413: B 5955,15525:5988,15552; and 0,2083: B 7238,17194:7268,17226), cdp3
+# (259,-7092: B 7486,8012:7524,8054), eof's own west of cdp3 (258,-6702), sel (7115,173), r9c (10151,-9284)
+# (tools/findcell.py 7222 15098 7300 15152: 0.93-0.97; tools/bc1_hits.py). tools/bc1_r12.py metal,metal1,acid row
+# 15128 7216 7300 2 / col 7247 15100 15154 2 with those --at: value for value alike. Ring: west line x 7228-7238
+# (the row arrives there), east x 7254-7262, north band y 15108-15118, south line y 15138-15146; centre x 7242-7252,
+# y 15121-15135. Between the centre and the neck chip 1's metal shot and chip 2's stripped shot have a line, a
+# lighter shelf and the neck (52, 78-79, 100-129; 53, 69-76, 85-119), as the copies. The neck is narrower than the
+# box: no flank shows the entry, it stands on the six copies reading the same. Was P 7234,15110:7263,15145, ?D
+# 7243,15120:7270,15134, ?B 7241,15118:7265,15136)
+P 7234,15115:7255,15141
+D 7241,15119:7268,15137
+B 7233,15109:7263,15146
 @alias eof_w15128 eof_w15120
 # the node's way east: a band y 15110-15128 from the rail (edge lines y 15106-15113 and
 # y 15124-15132 at x 7365; eof_band.py h Bw: +38.0 / +27.9), which widens at x 7384-7400
@@ -3151,10 +3182,22 @@ P 7408,15086:7461,15153
 # the chip-2 stripped shot's colours at the cells leave that open: review round 42), and in
 # any case no ring, no bright centre, no pits, no hole: no contact.
 # Drawn uncertain as in u15500
-D 7385,15078:7398,15112
+# (bc1 run 6, 2026-12-27, R12: firm. The same six copies (tie offsets -1278,415; 1,2084; 259,-7090; 259,-6700;
+# 7116,174; 10151,-9282, dbus's B there) have the strip run up into the head with no line across it. Here the "line
+# y 15070-15077 between the left cell and the strip" is the VSS arm's south edge, which lies over the box (above): it
+# is at y 15072-15074 in both metal shots, where chip 1's clean shot has plain tan down the strip (184-197/141-174/
+# 114-127 on y 15066-15076, tools/bc1_r12.py acid1b col 7390 15040 15100 2 --at 0,0 --ch rgb), and that shot's bar at
+# y 15082-15084 is the arm's margin bar, where both metal shots have plain strip (162-168, 164-165). Every row of
+# the strip is plain in one shot or the other. Between the head and the tab's cell the protected clean shot has two
+# light lines (x 7399: 140, x 7408: 117, against 45-88 for the frame) with a tan sliver between (x 7402-7405,
+# 177-181/140-153/114-116); field under the same metal 26 px west is pink (181-185/111-115/112-115). Frame: west line
+# x 7378-7381, north y 15058-15062, east x 7429-7432; the box's west ring x 7396-7408; south of the tab's cell the
+# arm's edge line, then a bump y 15082-15084, a line and the plate from y 15090, as the copies have below their
+# centre. Was D 7385,15078:7398,15112, ?D [ 7385,15062 x7424 y15076 x7398 y15082 x7385 ], ?B 7403,15060:7426,15078)
+D 7385,15062:7398,15112
 P 7405,15058:7428,15090
-?D [ 7385,15062 x7424 y15076 x7398 y15082 x7385 ]
-?B 7403,15060:7426,15078
+D 7385,15062:7426,15078
+B 7397,15058:7431,15081
 
 # Piece u15960 (run 36, 2026-11-21): the upper of the two units that eof_w15781 gates, under
 # the rail x 7294-7342 of bc1's west gate column (region x 6990-7525, y 15880-16270; bc1's
@@ -8472,9 +8515,14 @@ D 8560,15490:8658,15514              # node west: the strip from the rail to bc1
 D 8654,15502:8700,15515              # its neck in the open gap x 8656-8690 (px.py col 8668: lines at y 15496-15502 and 15514-15522; review round 144)
 D 8560,15490:8626,15526              # full height under the plate (edge lines at y 15489 and 15526 across the plate)
 P 8568,15457:8606,15538              # the plate (channel 38 long, 36 wide)
-?P 8600,15457:8644,15475             # the plate's north part east into the tie box
-?D 8630,15458:8652,15492             # the tail up from the strip
-?B 8630,15455:8652,15490             # the tie: plate to node (heavy box 8630-8652, 15453-15490, tan inside)
+# (bc1 run 6, 2026-12-27, R12: firm, read with inverter U's tie above (the same build, 1,476 away): north line y
+# 15452-15456, centre y 15458-15468, light line y 15472, floor y 15474-15480, light line y 15484, the tail from y
+# 15486; west ring x 8622-8630, east line x 8645-8649; the tail's edge lines x 8621-8624 and x 8645-8649 (tools/
+# bc4_cmp.py metal,acid1b r 8600 8668 3 14964 15024 2 --at 0,0 --at 1,478 --at -2669,-7265). Was ?P
+# 8600,15457:8644,15475, ?D 8630,15458:8652,15492, ?B 8630,15455:8652,15490)
+P 8600,15457:8644,15475
+D 8627,15458:8647,15492
+B 8626,15452:8649,15486
 D 8738,15494:8770,15514              # the node east of the rail, through the open gap
 D 8738,15452:8766,15514              # the rail's diffusion on east through the gap (north edge line y 15448-15449) to an edge line at x 8766-8770 (both chips), as in V and W: gate A is
                                      #   one gate about 69 wide (review round 144)
