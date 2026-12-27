@@ -2736,9 +2736,17 @@ N D 7410,15470 eof_w15540
 D 7413,15511:7472,15546
 D 7468,15445:7524,15546
 P 7420,15488:7460,15564
-P 7414,15459:7450,15492
-?D 7408,15463:7446,15487
-?B 7412,15461:7448,15489
+# (bc1 run 5, 2026-12-27, R12: firm. The unit is tla's unit sg mirrored, x_tla = 10304 - x, y_tla = y - 10498, and
+# the tie is tla's B 2858,4962:2886,4986 (firm there, tla review round 9): the same cuts read value for value alike in
+# four shots at u15500, u15760 and tla's: tools/bc1_r12.py metal,metal1,acid,acid1b row 15476 7400 7448 2 / col 7432
+# 15460 15502 2 --at 0,0 --at 0,260 --at -4566,-10498,mx=7435. The box to its ring (north line y 15461-15468, west
+# x 7414-7419, east x 7443-7448, south line y 15481-15485 with a bump at y 15487 before the plate's own line); the
+# plate's head over the centre (x 7425-7439, y 15471-15480); the ring's east band opens into the box as a tongue on the
+# centre's rows (its edge line x 7416-7420 reads 54-57 there against 23-35 north and south of the box). Was the box as
+# P 7414,15459:7450,15492 with ?D 7408,15463:7446,15487 and ?B 7412,15461:7448,15489)
+P 7421,15468:7445,15492
+D 7408,15469:7440,15482
+B 7414,15461:7448,15487
 # contacts onto RL2: (7485,15463) and a double ring (7486,15512) (rings with bright centres in
 # both metal shots; specks in the clean shot's tan box)
 C 7485,15463 s=30x30
@@ -2747,9 +2755,18 @@ C 7486,15512 s=30x44
 # (heavy frame, pale centre 12 x 12 at (7248,15524) in both metal shots, no metal over it) at
 # the east end of a poly row y 15513-15533. How the band enters the box is not seen (20 px of
 # dark south of the centre): the tie is drawn uncertain, and the two names are held by an alias
-P 7236,15510:7263,15541
-?D 7242,15518:7268,15548
-?B 7240,15516:7265,15543
+# (bc1 run 5, 2026-12-27, R12: firm. tla's exit box of unit sg, B 3042,5010:3071,5040 on D 3045,5015:3068,5047
+# (firm there, tla run 15, review round 19), mirrored: tools/bc4_cmp.py metal r 7228 7276 2 15506 15554 2 and
+# tools/bc1_r12.py metal1,acid,acid1b row 15524 7222 7280 2 / col 7249 15502 15556 2 / row 15538 7240 7280 2 / col
+# 7260 15520 15556 2 at the three places read alike. Ring: north line y 15509-15516, west x 7237-7241 (a shoulder
+# x 7232-7236 where the row arrives), east x 7258-7267, south y 15534-15541; the line y 15542-15548 is the
+# diffusion's south edge, as in tla. The band comes in under the box's south-east corner: a saddle x 7256-7264,
+# y 15534-15540 (58-86 in chip 2's metal shot, 97-123 stripped; 20-45 on the edge line under the box's middle). The row's end over
+# the centre (x 7243-7255, y 15518-15532). Was P 7236,15510:7263,15541, ?D 7242,15518:7268,15548, ?B
+# 7240,15516:7265,15543)
+P 7236,15512:7258,15536
+D 7240,15516:7268,15544
+B 7234,15509:7264,15539
 P 7200,15513:7240,15533
 N P 7215,15523 eof_w15523
 @alias eof_w15523 eof_w15540
@@ -2849,9 +2866,10 @@ N D 7410,15730 eof_w15800
 # uncertain as in u15500
 D 7413,15771:7474,15806
 P 7420,15750:7460,15823
-P 7414,15719:7450,15752
-?D 7408,15723:7446,15747
-?B 7412,15721:7448,15749
+# (bc1 run 5, 2026-12-27, R12: firm, as u15500's tie 260 px north: the same cuts, the same values, and tla's firm copy)
+P 7421,15728:7445,15752
+D 7408,15729:7440,15742
+B 7414,15721:7448,15747
 # the box under RL2 is not u15500's: x 7470-7522 from a dark line y 15720-15725 (field above
 # it) to y 15846, with ONE long contact x 7478-7500, y 15745-15825 (an oval ring in chip 1's
 # metal shot, a bright centre y 15750-15815 in both, pits in the clean shot and the chip-2
@@ -2863,9 +2881,11 @@ C 7489,15785 s=22x80
 # at the east end of a poly row y 15770-15795. As in u15500 the band's entry into the box is
 # not seen (24 px of dark south of the centre): the tie is drawn uncertain, and the two names
 # are held by an alias
-P 7231,15767:7263,15800
-?D 7242,15778:7268,15808
-?B 7240,15776:7265,15803
+# (bc1 run 5, 2026-12-27, R12: firm, as u15500's exit box 260 px north: the same cuts, the same values, and tla's firm
+# copy. Ring: north y 15769-15776, south y 15794-15801, the diffusion's south edge y 15802-15808)
+P 7236,15772:7258,15796
+D 7240,15776:7268,15804
+B 7234,15769:7264,15799
 P 7200,15770:7240,15795
 N P 7215,15783 eof_w15781
 @alias eof_w15781 eof_w15800
@@ -3000,9 +3020,18 @@ N D 7315,15262 eof_w15270
 # dark line (x 7259-7267) lies between the centre and the wing: the tie is drawn uncertain as
 # in u15500, and the two names are held by an alias
 P 7220,15251:7240,15273
-P 7234,15248:7263,15278
-?D 7243,15254:7270,15270
-?B 7241,15252:7265,15272
+# (bc1 run 5, 2026-12-27, R12: firm. The unit is a build with firm copies in the open: wl (4142,-7505; B
+# 11380,7740:11407,7774), tl4 (-2562,-10194; B 4674,5053:4703,5085), bl0 (-4686,-954 and -1278,413), sel (7116,1387
+# and six more). tools/bc1_r12.py metal,metal1,acid,acid1b row 15264 7226 7290 2 / col 7250 15238 15292 2 / col 7263
+# 15232 15296 2 with those --at: value for value alike. Ring: north line y 15246-15254, south y 15273-15280, west
+# x 7238-7239 with a shoulder x 7233-7237 where the row arrives, east x 7258-7266; centre x 7243-7256, y 15257-15271.
+# The wing's west edge line (x 7263) on the box's rows reads 53-65 in chip 1's metal shot and in chip 2's
+# stripped shot (62-79) against 29-36 and 50-56 north and south of the box; chip 2's metal shot has only 32-36 against 25-30
+# there (sel's copy 36-43 against 21-26). Was P 7234,15248:7263,15278, ?D 7243,15254:7270,15270, ?B
+# 7241,15252:7265,15272)
+P 7236,15250:7258,15276
+D 7241,15255:7270,15273
+B 7236,15246:7265,15279
 @alias eof_w15262 eof_w15270
 # the node's way east: a band y 15246-15280 (north edge one dark line y 15242-15245 from the
 # rail to RL2, south edge y 15281-15284 from x 7381 to RL2; textmap.py 7336 15206 7474 15350 3
@@ -3025,9 +3054,18 @@ P 7418,15300:7432,15326
 # centre dark, a light band below it: trap 28). Drawn uncertain as in u15500
 D 7361,15276:7374,15331
 D 7361,15306:7380,15331
-P 7386,15302:7418,15326
-?D 7375,15308:7412,15323
-?B 7384,15306:7414,15325
+# (bc1 run 5, 2026-12-27, R12: firm. The same unit's tie at the same copies: wl (B 11524,7792:11549,7821), tl4 (B
+# 4822,5106:4854,5137), sel (B 14498,16688:14534,16718), bl0 (B 6103,15711:6142,15746), eof's own in bc4's region (B
+# 10645,17387:10672,17411), all firm. tools/bc1_r12.py metal,metal1,acid row 15316 7354 7436 2 / col 7401 15290 15340
+# 2 / col 7382 15290 15340 2 --at 0,0 --at 4143,-7505 --at -2561,-10194 --at 7116,1387 --at -1278,412 --at 3254,2082:
+# alike. Ring: north line y 15300-15308, south y 15324-15334 (the strip's foot ends in it), west x 7382-7390, east
+# x 7408-7412 with a bump x 7414-7416 before the plate's east part; centre x 7393-7407, y 15311-15322. The strip
+# opens into the box: its east edge line (x 7382) reads 26-29 at y 15306 and 37-41 at y 15332, and 75-97 on the box's
+# rows (chip 2's metal shot; 58-84 against 32-41 in chip 1's, 65-95 against 36-47 stripped). Was P
+# 7386,15302:7418,15326, ?D 7375,15308:7412,15323, ?B 7384,15306:7414,15325)
+P 7391,15302:7418,15326
+D 7375,15309:7408,15325
+B 7383,15301:7414,15329
 
 # =====================================================================================
 # Piece u15100 (run 35, 2026-11-21): the unit that drives eof_w15128, an inverter on rst_n
@@ -3173,9 +3211,18 @@ N D 7420,15960 eof_w15980
 # centre and the tongue, and the band lies on the box's top frame (r36_d1.png, 6x, four
 # shots). Drawn uncertain as in the NORs north of it; the two names are held by an alias
 D 7266,15978:7280,16006
-P 7232,15987:7265,16018
-?D 7243,15992:7270,16008
-?B 7241,15990:7266,16010
+# (bc1 run 5, 2026-12-27, R12: firm. The unit is bl1's cell bl1_invb, the same way up, under the same kind of rail:
+# its units B and C at (-1278,282) and (-1278,499), exit box B 5961,16266:5986,16298, firm there. tools/bc4_cmp.py
+# metal r 7230 7286 2 15974 16022 2 --at 0,0 --at -1278,282 and tools/bc1_r12.py metal1,acid row 16000 7214 7284 2 /
+# col 7246 15976 16024 2 at the four places: alike. Ring: north line y 15983-15988 (the band's south edge), south
+# y 16010-16013, west two lines x 7229 and x 7236-7237 with a bump between where the row arrives, east x 7254-7258;
+# centre x 7240-7252, y 15990-16008. Between the centre and the tongue (x 7264-7272): a line, a bump and a lighter
+# line, 8 px (chip 1's metal shot 54, 89-91, 81, the tongue 120; stripped 59, 75-80, 68, 102-114); the north and
+# south lines are heavier (43 and 74 in chip 2's metal shot against 51-68 east). Was P 7232,15987:7265,16018, ?D
+# 7243,15992:7270,16008, ?B 7241,15990:7266,16010)
+P 7232,15988:7256,16012
+D 7240,15990:7270,16008
+B 7232,15984:7262,16013
 @alias eof_w15998 eof_w15980
 # the output row west: orange in chip 2 at y 15991-16007 between edge lines (r33_dark.py
 # v 7215 / v 7150 15970 16030), under the metals x 7187 (eof_w15781's own: bars at the row's
@@ -3234,8 +3281,17 @@ N M 7495,16075 vcc
 # (y 15987-15997) between the band and the centre (r36_c1.png, 6x, four shots; r33_dark.py
 # v 7352 15866 16070). Drawn uncertain as in the NORs
 P 7343,15992:7370,16036
-?D 7347,15984:7361,16012
-?B 7346,15990:7362,16014
+# (bc1 run 5, 2026-12-27, R12: firm. bl1_invb's tie, B 6063,16268:6088,16303 at (-1278,282) and (-1278,499), and
+# turned over (y -> 32020 - y) bc4's T16 and the two vsinv ties, all firm. The band opens into the box: in the clean
+# shot under the rail's margin its south edge line is heavy under the rail (tools/bc4_flank.py v 15978 16000 7346
+# 7352 7326 7336 0 0 --layers acid1b: 74-85 at y 15987-15991 on x 7326-7336, tan north of it, grey field south) and
+# absent on the box's columns (146-160 on the same rows, x 7346-7352; two saddles 151/130/88 and 125/125/79 with a
+# tan stripe between, tools/bc1_r12.py acid1b col 7350 15972 16026 2 --ch rgb); the same at u16175 and bl1's two.
+# Both metal shots have one dark line there (31-40), as bl1's. The plate's side: a line, a bump (83-92), a line, the
+# plate, as bl1's and T16's finger (col 7353 15976 16040 2). Ring: north y 15988-15995, south y 16012-16016, east
+# x 7358-7362; centre x 7348-7356, y 15997-16010. Was ?D 7347,15984:7361,16012, ?B 7346,15990:7362,16014)
+D 7347,15984:7359,16011
+B 7343,15988:7363,16017
 
 # Piece u16175 (run 36, 2026-11-21): the lower of the two units that eof_w15781 gates, 217 px
 # south of u15960 under the same rail (region x 6990-7525, y 16095-16320). The same build
@@ -3265,9 +3321,10 @@ P [ 7225,16162 x7359 y16117 x7460 y16142 x7386 y16185 x7225 ]
 N D 7420,16177 eof_w16197
 # the node's way out west: tongue, box (frame y 16200-16235) and uncertain tie as in u15960
 D 7266,16195:7280,16223
-P 7232,16204:7265,16235
-?D 7243,16209:7270,16225
-?B 7241,16207:7266,16227
+# (bc1 run 5, 2026-12-27, R12: firm, as u15960's exit box 217 px north: the same cuts, the same values, and bl1's)
+P 7232,16205:7256,16229
+D 7240,16207:7270,16225
+B 7232,16201:7262,16230
 @alias eof_w16218 eof_w16197
 # the output row west: y 16208-16223 between edge lines (r33_dark.py v 7215 / v 7100 16190
 # 16245), under the metals x 7143, 7103, 7058 with no pad and no hole (eof_cchk.py
@@ -3300,8 +3357,10 @@ N M 7495,16295 vcc
 # the load's tie: as in u15960 (centre y 16215-16227 at x 7352: r33_dark.py v 7352 16083
 # 16287; r36_h2.png). Drawn uncertain
 P 7343,16209:7370,16253
-?D 7347,16201:7361,16229
-?B 7346,16207:7362,16231
+# (bc1 run 5, 2026-12-27, R12: firm, as u15960's tie 217 px north: the flank test under the rail's margin reads 71-86
+# on the band's edge under the rail against 143-160 on the box's columns)
+D 7347,16201:7359,16228
+B 7343,16205:7363,16234
 
 # ---- run 37 (2026-11-21): the two inverters' outputs followed west and south to the left
 # array's east edge. Region: the bus x 6340-6990, y 16240-16320 (bl0's old ground, free), the
