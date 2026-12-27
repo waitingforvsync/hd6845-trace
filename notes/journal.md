@@ -7612,3 +7612,48 @@ and trap 27 (a margin line counts only on a side where the uncovered copies have
 
 **R105 is new, by the re-read rule**: `eof` run 83 leaned on the east margin line, without that control, at four of W's stretches in `tla` where the box is as wide as the metal. The other readings that quote margin lines were looked
 through in the notes only: `bc1` run 8 has the control, `bc4` run 12 calls them support and no proof, and `eof` run 84's and `lc2`'s box have other evidence beside them; none is listed. No trace file changed.
+
+## 2026-12-27 22:47 UTC  Refresh
+
+The twenty-ninth refresh, run by Tom Seddon (an agent started by the owner's session for this one run, main checkout, Claude Fable 5.2), the second of the day.
+It takes in the seven runs whose handoffs were applied at 21:50 UTC, all re-reads: `tr1` runs 4-5 and `bc3` runs 4-8. No handoff waited, no package is
+claimed, no one else pushed during the run, and no ambiguity waited for a Fable check (`tools/closurecheck.py --waiting`: 0).
+
+**Renames: one alias consolidated**, in `trace/eof.txt`:
+
+- eof_w17517 -> bc1_dec00_n
+
+The label on row 3 of the NOR `u6` (the second gate of DISPTMG's third term, `eof_w17472`) kept its place name beside `bc1`'s decode line, held by an
+`@alias`, while three stretches of the thin metal x 8643 between them were `?M`. `bc1` run 8 drew two of them plain (over V's and X's tie boxes) and
+`bc3` run 5 the third (over `nor17`'s, y 17199-17250), so the two labels stand on one net of firm geometry. Found by classifying every `@alias` line
+with all uncertain items removed, on this tree against the last refresh's: three lines differ, this one and the two below. `tools/names.py compare`:
+1 net renamed, only names changed. `free` (no claim); nothing is put off (`notes/renames-put-off.tsv` does not exist). `tools/names.py candidates` is
+line for line as at the last two refreshes, and none of the seven handoffs proposes a rename. Reworded before the rename: eight sentences of
+`notes/blocks/eof.md` (the heading of run 126 among them: "the second input of the NOR `u6` is `bc1_dec00_n`"), two comments of `trace/eof.txt` and
+one sentence of `notes/operation.md`. The glossary's row `bc1_dec#_n` says where the line goes; the pair is in "Former names". Two sentences of
+earlier Refresh entries in this journal that listed the name as left carry "(old name)" beside it. The master list's `rename` row says so.
+
+`notes/operation.md`: 1,496 of 1,648 equations are firm, 47 INPUT?, 105 DEPENDS (378 uncertain items), as the handoff pass of 21:50 left them; the
+rename changes no equation. Against the last refresh's tree 17 equations are newly firm (the two DISPTMG latch pairs, `eof_w16607`, `eof_w16737`,
+`bc1_g6_in`, `eof_w17168`, `eof_w17338`, `eof_w17430`, `eof_w17472`, `eof_ga`, `eof_gb`) and none changed otherwise; the page's rows on them already
+say firm (the handoff pass), and the cursor's first and third latch and `eof_w17427` are still marked, as the page says. Changed: the header
+(the seven runs, twenty-ninth refresh), the row on DISPTMG's third term (one name for the decode line, one repeated equation dropped), and the
+closing reference (AMB-001 to AMB-082; the Re-read range R1-R105 was current).
+
+Figures: 2,580 nets, 5,421 transistors, 0 errors, 0 warnings; coverage 95.5 % traced, 99.9 % in some package region, 0.0 % neither; untraced and in
+no Queue row 0.2 %. 0 names outside the glossary, 0 open joins, 0 ports parse errors, no former names in the documents. `out/` rebuilt: the label
+in `out/hd6845s.svg` and the text of floor-plan block 845 (`floorplan.d/eof.txt`); no block moved, and a crop of the picture round the bottom
+bus field shows nothing misplaced.
+
+**Left unrenamed on purpose**:
+
+- `eof_sdn_ga`, `eof_sdn_gb` beside `eof_ga`, `eof_gb`: firm joins since `bc3` run 6, but they are pin names made by the template of the cell
+  `eof_sdrv`, which the rules keep; the glossary row says what they are.
+- The toggle (`tcw_m6320`, `tcw_o3240`), latch c (`tcw_c`, `tl5_w4503`) and the latch `fld_a_in` / `tcw_o3820`: named for the field when that is shown.
+- `cdp2_w7128`, `cdp2_w7272` (AMB-048); `tc1_w1`; `tc2_sr_s` (AMB-075); `larr_cin_s0`.
+- Local inverters of named signals (`eof_w16040`, `eof_w15128`, `bc3_w17605`, `tl3_w3373`, `bl1_ck_n`, `tcw_o3550`, `lc1_w7170`): the user's
+  decision of 2026-12-27; `eof_w17430` = NOT `eof_w16000`, newly firm, is of the same kind.
+- Everything in `names.py candidates` section 2 (joined only through an uncertain item), and of section 1 the template pin names and the aliases
+  whose glossary rows say why both names are kept, as at the last refresh.
+
+**Catch-up for branches in flight**: no package is claimed; a branch that still has the old row label runs `tools/rename.py --catch-up` after merging main.
