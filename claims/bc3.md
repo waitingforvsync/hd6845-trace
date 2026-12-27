@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 7000-9000 x 16300-18550 |
 | What | R12: the last ? items of trace/eof.txt in bc3's region (the cell eof_sdrv's two ties at the west edge of the ground rail x 7294-7340, y 16512-16900); then R11's contacts in the region |
 | Branch | bc3 |
-| Status | tracing (part merged acb993e at 2026-12-27 18:20 +0000) |
+| Status | tracing (part merged 8bff653 at 2026-12-27 19:26 +0000) |
