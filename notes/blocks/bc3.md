@@ -637,7 +637,8 @@ they say so.
   `tl4`, `trunks`, `bc1`) has a stretch of bare ground under it, and no line is drawn through a pad from which its metal stands
   off. Traced, by measurement.
 - **Geometry: the step of `eof`'s VSS rail at the contact (8350,17248)** is redrawn as one metal round the contact's ring
-  (`trace/eof.txt`: `M 8339,17232 y17568 w=46`, was from y 17240; `M 8338,17246:8377,17268` added). No connection changed.
+  (`trace/eof.txt`: `M 8339,17232 y17568 w=46`, was from y 17240; `M 8338,17246:8377,17268` added; and, from review round 8,
+  `M 8360,16300 y17258 w=44`, was to y 17250). No connection changed.
 - The window on the drain of `eof`'s piece `g174` has no poly and no metal and joins nothing; nothing is drawn for it.
 
 ### R11: `ck_out`'s pad (7840,17648)
@@ -708,14 +709,21 @@ over the contact. `tools/tr1_r11.py rail 8312 8388 4 17170 17320` (rows that pas
 - **west of the ring** the metal is bright on x 8314-8328 from y 17233 on south in both chips (columns x 8320 and 8324: first
   row 17234-17237);
 - **east of the ring** it is bright on x 8362-8376 from the upper piece down to y 17266-17269 (chip 1 throughout; chip 2 but
-  for y 17244-17252; `tools/t.sh bc3 px.py col 8370 17226 17290 2 metal,metal1`), half bright at x 8376 and ground at x 8380
-  (`px.py col 8376`, `8380`); south of y 17270 the east edge is x 8364;
+  for y 17244-17252; `tools/t.sh bc3 px.py col 8370 17226 17290 2 metal,metal1`); south of y 17270 the east edge is x 8364.
+  **Corrected after review round 8**: I first read "half bright at x 8376 and ground at x 8380" and drew the east edge at
+  x 8377 from y 17250 on. The dark line at x 8377-8378 is the active area's outline beneath (it is in the clean shot too, red
+  89 at y 17240), and the rail's own east edge line stands at x 8386-8388 on y 17240-17256 as it does on the plain stretch
+  (y 17210), in both metal shots and not in the clean shot, with a dim strip between the two lines (chip 1 122-145 at x 8382);
+  from y 17262 the columns east of x 8380 are dark (`tools/t.sh bc3 px.py row Y 8362 8396 2 metal,metal1,acid1b` for Y 17210,
+  17240, 17250, 17256, 17262, 17266). So the upper piece keeps its width to y 17258, and only x 8362-8377 runs on to y 17268;
 - south of y 17270 the lower piece is bright x 8314-8362.
 
 So the rail is one metal that widens to x 8314-8377 round the contact: joined on both sides of the ring, as `eof` had it joined.
-Drawn now: the lower piece from y 17232 (was 17240), and `M 8338,17246:8377,17268` for the east side. The bright patch
+Drawn now: the lower piece from y 17232 (was 17240), the upper piece to y 17258 (was 17250; round 8), and
+`M 8338,17246:8377,17268` for the east side below it. The bright patch
 south-east of it (x 8374-8390, y 17276-17290, 138-174/113-145) is bare ground, not a metal (no file draws one; red under 177).
-`tools/t.sh bc3 sameconn.py e081d608` and `.venv/bin/python tools/sameconn.py e081d608`: both `connections identical`.
+`tools/t.sh bc3 sameconn.py e081d608` and `.venv/bin/python tools/sameconn.py e081d608`: both `connections identical` (and
+again after round 8's fix, against 76ca4f5d: "Review").
 
 ### R53 for the region
 
@@ -804,7 +812,12 @@ south-east of it (x 8374-8390, y 17276-17290, 138-174/113-145) is bare ground, n
   1, the clean shot protected in a strip of the line's height); y 18256 east of `regs`' pad (7600,18255) (26 px in chip 2 with
   a dim shoulder, a ring of 20 px and then 36 px of metal in chip 1).
 - What this does not cover: metal wider than 40 px (the rails; R102 and `tools/amr_supply.py` are the tests for those), metal
-  inside placed cells (this file's `bc3_latw`, `bc3_late`, `bc3_inv`: their thin metal x 7729 is the R11 case above), and
+  inside placed cells (this file's `bc3_latw`, `bc3_late`, `bc3_inv`: their thin metal x 7729 is the R11 case above; **and
+  `eof`'s three copies of `tl1`'s cells in the region, `tl1_ua` and `tl1_ub` tagged l16, l17, l18** (`trace/eof.txt` 1428,
+  2358, 2548), whose thin metals are R35's and R41's to read: named by review round 8, which read l16's, drawn x 8774-8788
+  with its body about 10 px west at x 8764-8781 as `eof`'s comment says, across 114 px where the drawn place is dark in both
+  chips, y 16576-16690: `tools/eof_edgepair.py 8762 8783`, both lines on 135 of 144 rows in chip 2 and 116 in chip 1, none in
+  the clean shot; l17's and l18's by a brightness test only), and
   diagonal pieces (two, at (8791-8798, 17062-17095) and (8794-8796, 17440-17460), read by `eof` run 128 with the rest of that
   metal). R53's own suspects (x 10397, x 10441, x 10476-10492) lie outside the region.
 
@@ -830,7 +843,8 @@ What it is (a buried-contact window left empty, or something else) is not decide
   line that enters a pad wider than itself; a continuous outer line alone would not show a join (trap 27, last paragraph).
 - (7014, 16519-16542): the clean shot has a pair of lines at the metal's own places (an outline beneath as wide as the
   metal), so the lines say nothing there; chip 2's bright body carries it.
-- The rail's east edge beside the contact (x 8377) is read on three columns; chip 2 is dim on y 17244-17252 there.
+- The rail beside the contact: chip 2 is dim on x 8362-8372, y 17244-17252, where chip 1 is bright; the strip between the
+  active area's outline (x 8377) and the rail's edge line (x 8386-8388) on y 17232-17258 is dim in both chips (round 8).
 
 ## Ports
 
@@ -851,7 +865,9 @@ Nothing undrawn is seen in x 7000-9000, y 16300-18550. Done for the region: R16 
 Left, in the order to take it:
 
 - R35 and R41 for the copies of `tl1`'s cells in the region (the thin vertical metal through each unit; the copies' `?` items):
-  `tools/eof_copies.py`, `tools/bc4_r12_m.py --own` (`notes/blocks/bc4.md`, "Run 12").
+  `tools/eof_copies.py`, `tools/bc4_r12_m.py --own` (`notes/blocks/bc4.md`, "Run 12"). `eof` places three there (`tl1_ua`,
+  `tl1_ub` tagged l16, l17, l18); R53's inventory does not see their metal. l16's is drawn about 10 px east of its body (the
+  mirrored copy's place; continuous by its edge lines, review round 8); l17's and l18's are not read yet.
 - R102 has not been run for the region (`tools/bc1_r16.py`'s strong flags; `notes/blocks/bc4.md`, "Run 14"); the re-read list
   does not name `bc3` for it.
 - run 3 did not read: the pads (poly squares under contacts), the insides of buried-contact boxes, what `bl0` draws in the region
@@ -1036,6 +1052,47 @@ One shape added after the round, a poly on the net it touches, and comments and 
 errors, 0 warnings).
 
 Round 7 (at 40ababa6): no findings that change a connection.
+
+**Round 8** (full review of run 7's batch, 2026-12-27, recorded 20:35 +0000; one fresh agent on Claude Fable 5.2, at commit
+76ca4f5d; images and text outputs in `cache/scratch/bc3/review-8/`, 22 images). Pieces: R11's pad (7840,17648); R11's pad
+(7746,16343) of the cell `bc3_late` at its three copies; the step of `eof`'s VSS rail at the contact (8350,17248) with its
+redrawn outline; R53 for the region; the window on `g174`'s drain. Told to suspect: at the cell's pad, that the thin metal
+ends short of it (its body is seen in neither chip for 25 px) and that the stretch beside the hole is the open gate row; the
+rail's east edge and south end beside the contact, chip 2's dim spot, and what the new rectangle touches; in R53 the south
+side of the pad (8381,17862), the north of (8100,16910), the east of (8098,17908) and of (7641,17908) (the clean shot green
+for 37 px), the stretches that end on a pad, (7014, 16519-16542), and what the inventory cannot see; a poly end hidden in the
+window's west side.
+
+What it checked, at 4x to 5.5x in two to four shots with 2 px maps and reruns of the tools: piece 1, metal on both sides of
+the ring in both chips, bare ground x 7859-7868 between the pad and `bl0`'s metal, open poly west; piece 2, at L0, L1 and L2,
+the west edge line x 7716-7718 from the body to y about 16334 in both metal shots and absent from the clean shot, one bar of
+6 px between, no other metal on the pad; piece 3, one `vss` metal round the contact, chip 2's dim spot bright in chip 1, the
+patch south-east ground, `sameconn.py 9e374795` identical; piece 5, the window's outlines about 10 px on each side, the
+darker west side a gap of 4-5 px to the L-metal's edge line, field above and below, no poly; piece 4, the tool's lists rerun
+(174 pieces and 122 ends with the new rectangle), all eleven pads with metal on both drawn sides, 8 of the 25 one-chip
+stretches and 8 both-chip ones rerun, the arm y 16614, the diagonal at (8791,17062), two free-end gaps, cuts every 30 px for
+undrawn metal (26 hits, all pad edges or lines a few px off), `tools/eof_marm.py --all` (no hit in the region).
+
+Findings, both geometry only, both confirmed:
+
+1. **The rail's east edge beside the contact** (x 8377-8385, y 17250-17258): the new rectangle's east side followed the
+   active area's outline (in the clean shot too); the rail's own edge line (x 8386-8390, both metal shots, not in the clean
+   shot) runs straight on from the upper piece to y about 17258, so the drawn metal was up to 8 px short. Confirmed
+   (`tools/t.sh bc3 px.py row` at y 17210, 17240, 17250, 17256, 17262, 17266: "Run 7"). Fixed: `M 8360,16300 y17258 w=44`
+   (was y 17250), in `trace/eof.txt`, a commit of its own. Does not change a connection.
+2. **R53's coverage**: the notes named this file's placed cells as outside the inventory and not `eof`'s three copies of
+   `tl1`'s cells (l16, l17, l18); l16's thin metal is drawn about 10 px east of its body and is continuous by its edge lines.
+   Confirmed (`trace/eof.txt` 1428, 2358, 2548; `eof`'s comment at 1426). Fixed in the notes ("Run 7", what R53 does not
+   cover; Not done). No shape changed. Does not change a connection.
+
+Not checked by the reviewer: 17 of the 25 one-chip stretches, most of the 122 ends and of the 163 ring stretches (sampled);
+`follow.py`, `opendiff.py`, `unsure.py`; the arm scan for `bl0`, `regs`, `tl4`, `trunks`; l17's and l18's cell metals but by a
+brightness test; undrawn features but at 1.2x in the metal shot; at piece 2 the body on y 16336-16362, seen in neither chip.
+
+After the fix: `tools/t.sh bc3 sameconn.py 76ca4f5d`: `connections identical`; `.venv/bin/python tools/sameconn.py 76ca4f5d`:
+`after   2580 nets, 5421 transistors, 0 errors, 0 warnings`, `connections identical`.
+
+Round 8 (at 76ca4f5d): no findings that change a connection.
 
 ## Corrections (coordinator, from the handoffs of 2026-11-19, third batch)
 
