@@ -133,6 +133,14 @@ marked in `operation.md`; aliases whose glossary row says why both names are kep
 example a cell's own name for a pin it shares); and supply nets. When in doubt, do not
 rename: write in the glossary row what is known, and list the doubt in the journal entry.
 
+Leave alone too, until the whole circuit is known (user, 2026-12-27: "this can get fixed later"):
+**a local inverter or buffered copy of a named signal that is a net of its own**, however firm
+its equation (`eof_w16040` = NOT `ck_out`, `eof_w15128` = NOT `rst_n`, `bc3_w17605`, `tl3_w3373`,
+`bl1_ck_n`, `tcw_o3550`, `lc1_w7170`). Several nets are the same inverse, so a good name says
+what each copy is for, and that is known only when the logic it feeds is understood. List them
+in the journal entry as left on purpose and do not ask again. (Two names on **one** net are
+still consolidated, as above.)
+
 **Put off what a tracer is using** (user, 2026-12-24). Before each batch:
 
 ```

@@ -7559,3 +7559,11 @@ no Queue row 0.2 %. 0 names outside the glossary, 0 open joins, 0 ports parse er
   the pad cells' `_p` and `_in` names, the counter cells' `_md`, `_mt` and `_tab` pins, `larr`'s and `eof`'s names beside `mac#`, `cdp4_n_s#` beside `rd_b#`).
 
 **Catch-up for branches in flight**: no package is claimed; a branch that still has one of the six node names runs `tools/rename.py --catch-up` after merging main.
+
+## 2026-12-27 14:57 UTC  Local inverters of named signals keep their place names for now
+
+Decided by the user, on the question the refresh above left for the owner: "this can get fixed later". A local inverter or buffered copy of a named
+signal that is a net of its own (`eof_w16040` = NOT `ck_out`, `eof_w15128` = NOT `rst_n`, `bc3_w17605`, `tl3_w3373`, `bl1_ck_n`, `tcw_o3550`, `lc1_w7170`)
+is not renamed by a refresh until the whole circuit is known: a rename changes no connection and can be made in one step at any time, four nets are
+NOT `ck_out`, so a good name says what each copy is for, and names given early have misled (`rst_ck`, `rst_rc`, `rst_lat`). `/refresh6845`, step 2,
+"Leave alone", says so now; a refresh lists them as left on purpose and does not ask again. No trace file changed.
