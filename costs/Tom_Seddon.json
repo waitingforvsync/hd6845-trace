@@ -1,22 +1,22 @@
 {
  "who": "Tom Seddon",
- "generated": "2026-12-27T11:49:35+00:00",
+ "generated": "2026-12-27T12:51:52+00:00",
  "price_source": "Claude API list prices per million tokens, as of 2026-11-03",
  "unpriced_models": [
   "<synthetic>",
   "claude-opus-5-6"
  ],
- "responses": 42622,
+ "responses": 42867,
  "first": "2026-11-17T14:22:35.769000+00:00",
- "last": "2026-12-27T11:48:55.631000+00:00",
- "total_cost": 6007.75,
- "review_cost": 2253.81,
+ "last": "2026-12-27T12:51:11.984000+00:00",
+ "total_cost": 6037.65,
+ "review_cost": 2266.24,
  "tokens": {
-  "input": 86328,
-  "output": 53479119,
-  "cache_write_5m": 75090604,
-  "cache_write_1h": 94859578,
-  "cache_read": 8609073104
+  "input": 86818,
+  "output": 53707886,
+  "cache_write_5m": 75454230,
+  "cache_write_1h": 95292627,
+  "cache_read": 8659997013
  },
  "by_model": {
   "claude-opus-5-5": {
@@ -24,8 +24,8 @@
    "responses": 1818
   },
   "claude-fable-5-2": {
-   "cost": 5791.49,
-   "responses": 40387
+   "cost": 5821.4,
+   "responses": 40632
   },
   "<synthetic>": {
    "cost": 0.0,
@@ -46,12 +46,12 @@
    }
   },
   "(coordination)": {
-   "cost": 1016.34,
+   "cost": 1024.48,
    "review_cost": 22.89,
-   "responses": 8118,
+   "responses": 8192,
    "models": {
     "claude-opus-5-5": 1818,
-    "claude-fable-5-2": 5884,
+    "claude-fable-5-2": 5958,
     "<synthetic>": 4,
     "claude-opus-5-6": 412
    }
@@ -241,6 +241,14 @@
     "claude-fable-5-2": 474
    }
   },
+  "r9c": {
+   "cost": 41.32,
+   "review_cost": 21.65,
+   "responses": 285,
+   "models": {
+    "claude-fable-5-2": 285
+   }
+  },
   "dlat": {
    "cost": 38.63,
    "review_cost": 19.07,
@@ -351,14 +359,6 @@
    "responses": 176,
    "models": {
     "claude-fable-5-2": 176
-   }
-  },
-  "r9c": {
-   "cost": 19.56,
-   "review_cost": 9.21,
-   "responses": 114,
-   "models": {
-    "claude-fable-5-2": 114
    }
   },
   "urch": {
@@ -522,6 +522,6 @@
   "2026-12-24": 9.14,
   "2026-12-25": 6.88,
   "2026-12-26": 481.81,
-  "2026-12-27": 267.61
+  "2026-12-27": 297.51
  }
 }
