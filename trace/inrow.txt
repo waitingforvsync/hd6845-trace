@@ -47,8 +47,7 @@ D 14030,18398:14056,18424          # output under the buried contact
 D 14054,18283:14223,18475          # two-finger pull-down
 P 14113.5,18262 y18490 w=23        # gate finger
 P 14160.5,18262 y18335 14186.5,18360 y18490 w=25   # gate finger (jogs right)
-P 14102,18477:14198,18504          # fingers joined
-P 14140,18500:14166,18552
+P 14102,18477:14198,18504          # fingers joined (the input stub that hangs from this bar is drawn outside the cell: below)
 M 14054,18283:14213,18323          # strap joining the two outer diffusions
 C 14073,18304 14192,18304 s=28x28
 C 14140,18410 s=30x40              # ground, middle diffusion
@@ -78,14 +77,24 @@ C 14391,18305 14517,18305 s=28x28
 C 14468,18400 s=30x36              # ground
 C 14590,18395 s=26x30              # ground
 N P 14461,18490 {}
-M 14152,18535 x14391 w=20          # output, along y 18535 to the two-finger inverter
-N M 14300,18535 {}_n
 @end
 @inst buf2f 2798,0 tag=e
 @inst buf3f 2798,0 tag=e
 
+# The input stub of a two-finger inverter hangs from its fingers' bar at a different x in each copy, so the stubs are
+# drawn outside the cell (pads run 3, 2026-12-27). Until then one stub stood in the cell: at E's copy it lay 23 px west
+# of its body, on bare ground, with E's contact and the west end of the metal drawn there too (the stub's edge lines are
+# x 16961 and 16981 at y 18530, the pad's centre x 16973), and at the two flipped copies by the top pads 18 px east of
+# it (trace/pads_in_top.txt). The three-finger inverter's output metal ends on that contact, so it is outside its cell too.
+P 14140,18500:14166,18552          # CLK's stub
+P 16962,18500:16986,18552          # E's stub
+M 14152,18535 x14391 w=20          # the three-finger inverter's output, along y 18535 to the two-finger inverter: CLK's
+M 16973,18535 x17189 w=20          # ... and E's
+N M 14300,18535 clk_n
+N M 17098,18535 e_n
+
 # input and output contacts of the two buf2f copies in this row
-C 14152,18535 16950,18535 s=24x24
+C 14152,18535 16973,18535 s=24x24
 C 14063,18535 16861,18535 s=26x26
 M 14063,18522 y18600 w=22          # buffered CLK leaves downward (routing to be traced)
 M 14460,18522 y18600 w=22          # CLK arrives from its protection cell (routing to be traced)

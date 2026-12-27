@@ -36,12 +36,21 @@ B 7346,1934:7399,1964
 C 7339,2029 s=40x30                # supply
 N D 7335,1920 {}_n
 N P 7385,1740 {}
-# -- link to the second stage: buried contact on the output, poly up, left along y 1705
+# -- link to the second stage: buried contact on the output, poly up (the run west to the second stage is outside the cell)
 B 7325,1777:7358,1813
 P 7329,1710:7353,1810
-P 7140,1694:7353,1716
 @end
 @inst topin 498,0 tag=res
+
+# The link from each first stage's output box west to its two-finger inverter, and that inverter's input stub (down to the
+# fingers' bar). LPSTB's link lies north of the wire y 1731 (edge lines y 1694 and 1716, the stub passing under the wire);
+# RES's lies 22 px further south (edge lines y 1716 and 1737: that wire ends west of it). Until 2026-12-27 the link stood in
+# the cell at LPSTB's height, so RES's copy lay on bare ground, and each stub was the cell buf2f's, 18 px east of its body
+# (pads run 3).
+P 7137,1694:7353,1716              # LPSTB: link
+P 7137,1714:7157,1766              # ... and stub (edge lines x 7135 and 7158 at y 1752)
+P 7635,1716:7851,1737              # RES: link
+P 7635,1735:7657,1766              # ... and stub (edge lines x 7634 and 7656)
 
 # second-stage outputs. LPSTB's poly runs on up, under the wire at y 1730, to a contact
 # on the wire at y 1686; RES's contact is on the wire at y 1730. Both wires run left
