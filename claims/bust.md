@@ -7,7 +7,7 @@ merged, or by `tools/claim.py release` if it is abandoned.
 |---|---|
 | Who | tom-seddon |
 | Claimed | 2026-12-27 07:47 +0000 |
-| Region | 6400-8345 x 4480-5045; 10845-11800 x 4530-5600 |
-| What | R13: bust's poly rows re-read at 4x in both stripped shots: the west fan x 7800-8345, the crossing-field rows x 6447-6970, the cross-under x 10845-11700 (twelve rows), amr c0's two polys |
+| Region | 6400-8345 x 4480-5045; 10845-11800 x 4530-5600; 13500-16950 x 4770-5660; 15260-16020 x 6800-6850; 13430-16600 x 9080-9600 |
+| What | R13: the nine east-end columns, the two hops under the VCC rails at y 6826, the routing zone's rows |
 | Branch | bust |
 | Status | tracing |
