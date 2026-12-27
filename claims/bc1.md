@@ -11,4 +11,4 @@ merged, or by `tools/claim.py release` if it is abandoned.
 | Region | 7000-9000 x 14050-16300 |
 | What | R12: trace/eof.txt's 38 ? items in bc1's region (twelve load ties of the west gate column under RL1; column B's five ties and two ?M) |
 | Branch | bc1 |
-| Status | tracing (part merged ace3823 at 2026-12-27 04:11 +0000) |
+| Status | tracing (part merged d7f16d9 at 2026-12-27 05:12 +0000) |
