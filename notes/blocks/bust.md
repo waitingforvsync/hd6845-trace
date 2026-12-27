@@ -321,7 +321,7 @@ grey-khaki, down the middle of the rails x 6686-6734 and x 6834-6886) and green 
   green between them: no leg.
 - Along, east of the diagonals: `tools/rab_cuts.py h 11320 11644 4 4718 4762 4807 4850 4894 4938 4982 5025 5068 5111 5155
   --half 2`: east of each diagonal the gap is field (green under the supply metal) as far as the thin metal x 11588-11608.
-  Three pink patches in it (x 11428-11440 at y 4807, x 11496-11520 at y 5025, x 11400-11408 at y 5111, x 11468-11476 at
+  Four pink patches in it (x 11428-11440 at y 4807, x 11496-11520 at y 5025, x 11400-11408 at y 5111, x 11468-11476 at
   y 5155) are field too: no outline, and pink is the colour of field under metal elsewhere.
 - Views at 4x in both stripped shots: `c_t1.png` (x 11222-11374, y 5012-5198), `c_t2.png` (x 11312-11472, y 4872-5062),
   `c_t3.png` (x 11378-11534, y 4700-4886), `c_t4.png` (x 11506-11676, y 4530-4720): a nest of diagonals, each band with its
