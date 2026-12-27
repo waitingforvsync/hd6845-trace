@@ -1417,7 +1417,7 @@ M 9770,17910 y17866 w=15
 #   eof_w16823 = NOT(rst_a OR (ck_out AND eof_w16507) OR eof_w16693)   (lower unit)
 # A transparent latch of tl1's build: open while ck_out is high (CLK low), eof_w16823 then follows
 # the data eof_w16607 = NOT eof_w16388, and rst_a high clears it (eof_w16823 low). Both latch
-# equations rest on the cells' load ties (?), like every copy; the inverter's on its own tie (?).
+# equations rest on the cells' load ties, the inverter's on its own tie: firm since bc3 runs 4 and 8 (2026-12-27).
 # Views s19_*.png in cache/scratch/eof/; survey.md, run 19; notes, pieces lat16 and inv16.
 #
 # ---- lat16: the cells. findcell (clean shot): tl1_ua 0.72, tl1_ub 0.67; metal shot 0.67.
@@ -1551,7 +1551,7 @@ B 8613,16432:8651,16464              # tie (buried contact), to its ring (bc3 ru
 #   eof_w16388 = NOT((eof_w16000 AND eof_w16040) OR eof_w16216)       (upper unit)
 #   eof_w16216 = NOT(rst_a OR (eof_w16040 AND eof_w15900) OR eof_w16388)   (lower unit)
 # A transparent latch of tl1's build: open while eof_w16040 is high, eof_w16216 then follows the
-# data eof_w16000, and rst_a high clears it. Both equations rest on the cells' load ties (?).
+# data eof_w16000, and rst_a high clears it. Both equations rest on the load ties: firm since bc3 run 8 (2026-12-27).
 # findcell (clean shot): tl1_ua 0.72, tl1_ub 0.73. Mirror image: x' = 11346 - x, y' = y + 11539
 # (the lower copy, piece lat16, + (0,-607)). Overlays r20_u1.png, r20_u2.png (2.7x, clean and
 # metal): every outline on its feature.
@@ -1673,7 +1673,7 @@ P 8800,17116:9028,17135
 #
 #   bc1_g6_in = NOT eof_w16823                     (inv17: an inverter, a copy of inv16's build 607 px lower)
 #   eof_w17168 = NOR(eof_w16693, bc1_dec10_n)        (nor17: two pull-downs on one column east of the rail)
-# Both equations rest on their load's tie (?), like every unit of this build; inv17's output wire
+# Both equations rest on their load's tie (firm since bc3 runs 4-5, 2026-12-27); inv17's output wire
 # (a thin metal down the column's east side) also on three stretches over other units' boxes (?M),
 # and bc1_dec10_n's track on one stretch over the edge of piece cap16's pad (?M).
 # Views r21_*.png in cache/scratch/eof/; survey.md, run 21; notes, pieces inv17 and nor17.
@@ -2368,7 +2368,7 @@ M 8013,16604 y17155 w=12
 #   eof_w17124 = NOT((eof_w16737 AND ck_out) OR eof_w16950)        (upper unit, tl1_ua)
 #   eof_w16950 = NOT(rst_a OR (ck_out AND eof_w16636) OR eof_w17124)   (lower unit, tl1_ub)
 # A transparent latch, open while ck_out is high: eof_w17124 is then NOT eof_w16737, and
-# rst_a high clears the lower node. Both latch equations rest on the cells' load ties (?), like
+# rst_a high clears the lower node. Both latch equations rest on the load ties (firm here since bc3 run 8, 2026-12-27), like
 # every copy. ck_out is ck_out: the track is drawn on to ck_out's pad (8424,17908) by piece
 # en17 (run 30), which holds the two names with an @alias.
 # Views r29_*.png in cache/scratch/eof/; survey.md, run 29; notes, piece lat17.
@@ -2573,7 +2573,7 @@ B 8424,16562:8462,16595
 #   eof_w16215 = NOT((bc1_g6_out AND eof_w16040) OR eof_w16345)          (upper unit, tl1_ua)
 #   eof_w16345 = NOT(rst_a OR (eof_w16040 AND eof_w16029) OR eof_w16215) (lower unit, tl1_ub)
 # A transparent latch of tl1's build: open while eof_w16040 is high, eof_w16345 then follows the
-# data bc1_g6_out, and rst_a high clears it. Both equations rest on the cells' load ties (?).
+# data bc1_g6_out, and rst_a high clears it. Both equations rest on the load ties: firm since bc3 run 8 (2026-12-27).
 # findcell (clean shot): tl1_ua 5729,11669 (0.73), tl1_ub 5729,11669 (0.74): the lower copy
 # (piece lat17, run 29) + (0,-607). Overlays r30_l1.png, r30_l2.png (2.7x, clean and chip-2
 # metal): every outline on its feature. Contacts (eof_cchk.py: hole, centres chip 2 / chip 1):
@@ -8712,7 +8712,7 @@ B 15573,5665:15597,5690
 # y 17307-17470, an end pad with a hole at (8838,17477)), and between them stand two more units of column B:
 #     eof_w17430 = NOT eof_w16000                     (unit u5, the build of inv17 flipped north-south)
 #     eof_w17472 = NOR(eof_w17430, eof_w17517)        (unit u6, the build of nor17)
-# Both rest on the units' load ties (?). eof_w17517 is the thin metal x 8643 from the north: bc1_dec00_n (run 126, piece dec00).
+# Both rest on the units' load ties (firm since bc3 runs 4-5, 2026-12-27). eof_w17517 is the thin metal x 8643 from the north: bc1_dec00_n (run 126, piece dec00).
 #
 # ---- piece s16000: eof_w16000's metal on south of the data pad to its end pad, and the pad's row ----
 # eof_mrun.py: centre x 8838-8840, 11-14 wide; eof_marm.py v 8838 16040 17270 --w 14: no arm; it crosses the

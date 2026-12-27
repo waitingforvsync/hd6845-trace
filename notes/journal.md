@@ -7567,3 +7567,40 @@ signal that is a net of its own (`eof_w16040` = NOT `ck_out`, `eof_w15128` = NOT
 is not renamed by a refresh until the whole circuit is known: a rename changes no connection and can be made in one step at any time, four nets are
 NOT `ck_out`, so a good name says what each copy is for, and names given early have misled (`rst_ck`, `rst_rc`, `rst_lat`). `/refresh6845`, step 2,
 "Leave alone", says so now; a refresh lists them as left on purpose and does not ask again. No trace file changed.
+
+## 2026-12-27 21:50 UTC  Handoffs applied: tr1 (two), bc3 (five); R53, R81, R102 narrowed, R104 new, AMB-050 resolved, AMB-082 new
+
+Run by Tom Seddon's session on Claude Opus 5.6, under the lock `handoffs`; the session traced and reviewed none of it. Seven handoffs, all by Tom Seddon's runs of 2026-12-27, 15:51 to 21:28 UTC: `tr1` runs 4-5,
+`bc3` runs 4-8. None was sent by mistake. `tr1` was released by its tracer; `bc3`'s last handoff says "continuing", but the user stops tracing for a few days and the claim was released at 21:36 (05c06337).
+
+**No connection changed.** `tools/sameconn.py` against the last pass (52a2e9e) lists 90 differences, all of them the six aliases that the refresh of 14:48 consolidated (its entry names them); against that refresh (36d733f6)
+it says identical. All seven are re-reads. What they found: every `?` item that `trace/eof.txt` draws in x 7000-9000, y 14050-18550 is now firm, which makes 17 more equations firm: the two DISPTMG latch pairs
+(eight), their inverters `eof_w16607`, `eof_w16737`, `bc1_g6_in`, the three terms of the pin's NOR with `eof_w17430`, and the select drivers `eof_ga`, `eof_gb`. So DISPTMG is firm from `eof_w16000` to the pad driver's input.
+`tr1`'s row: its fifteen load ties stand, five contacts are as drawn, twelve outlines moved 4-8 px.
+
+**Lists.** Rows of `bc2`-`bc4` and `tr1`. Narrowed: R11 (left of `trace/eof.txt`: 15 contacts, the ten outside a package now named by place), R12 (378 items; `bc3`'s region leaves it, `tr1`'s eight are not decidable), R35, R41,
+R53 (left: `bc2`), R81 (left: `cdp1`, `cdp2`, `ral`), R102. R104 new, as `tr1` run 5 proposes: fringe tests made on raw row cuts. **AMB-050 resolved**: no handoff proposed it; this pass concluded it and a read-only Fable 5.2 agent
+upheld it with corrections, taken over. Corrections in the notes of `eof` (marked where they stand, and a section at the end), `bc1`, `bc4`; in `notes/signals.md` (three rows), in six comments of `trace/eof.txt`, and in
+`notes/operation.md`, which says firm where `tools/unsure.py --equations` does.
+
+**This pass's own.** (1) **AMB-082**: `bc1_dec10_n`'s thin metal over the output boxes of five units of column B. It stood in AMB-050 and in `eof`'s Ambiguity 360 only, one of its readings is a short, and the Fable agent asked for
+an entry of its own. (2) R102 names `bc3`'s region too: two handoffs say it was never run there. (3) R104: the cuts `tcw` run 7 quotes are columns, which the bias does not touch, so `larr` is the block to read first. (4) The Block columns of
+R31, R35, R41 name only what is left, so that `tools/nextwork.py` does not hand out finished blocks. (5) One sentence of `notes/operation.md` still called the reload latches' enable marked; it is firm since `bc1` run 5.
+
+**Moved here from three rows that had grown too long.** R11, done: `tla`, `trunks`, `ras`, `rab`, `sel`, `rdp3` (to 2026-12-23); 2026-12-24, Matt Godbolt: `bd1` run 7, `bd2` run 12, `wl` run 3, `clock` run 5, `rdp2` run 6 (with `rdp3`'s
+fourteen), `pads_out` and `inrow` (`pads` run 2), `mra` run 15, `ur` run 7, `larr` run 11, `wrs`' routes (run 2); 2026-12-26: `dpad` run 2 (sixteen cases), `bc2` run 17 (its ten, and `eof`'s 17 in x 9000-11000, y 14050-18550); 2026-12-27:
+`bc1` run 4 (`eof`'s seven in x 7000-9000, y 14050-16300; one pad metal widened), `r9c` run 3 (its `tools/follow.py` routes, no jump), `tr1` run 4 (`eof`'s five), `bc3` run 7 (its three and `eof`'s (8350,17248)). R35, done: the inverter's
+gate at the master 12 -> 21 (`tl1` run 5); ties at `tl3`'s latches A, B, C, `tl4` (run 14), `tl5` (runs 3-5; run 7: `tl5_inv` at its two places, within tolerance), `lc1` (run 4), `bc3`'s `tl5_inv` (2026-12-17), `lc2` (runs 11-12), `bc4`'s two latches
+(runs 6-7: the second on the W rail, the fourth, mirrored, east of the M rail; six ties). R41, done 2026-12-22: `tc1_ns3` over `rax`'s boxes (`rax` run 2), `tcw_b` over (6449-6485, 3816-3850) (`tcw` run 7, `tools/tcw_fringe.py`); 2026-12-27:
+six stretches of `bc2_e15343`'s metal (`bc4` run 12), `bc1_dec00_n`'s over U, V, X (`bc1` run 8). R41's list named, besides what is left: `tl3`-`tl5`, `lc2`, `lc3`, `cdp1`'s slice-0 data line over `eof`'s inverter and the other slices' bit
+lines, `mra`'s L1-L3. R81's `tr1` ties had a negative control for their width: 22 px with three lines against 12-15 px with two.
+
+**Not taken up, for the owner.** Sentences for `notes/tracing-guide.md`: trap 46 (`tr1` run 5: align the colour planes of a row cut first; follow a sliver to its end; under a thin metal's margin the clean shot shows ground), and
+trap 27 (`bc3` run 5: the margin-line test is good on a side only where the uncovered copies have no line on that side). The first is in R81's and R104's rows meanwhile.
+
+**Checked here** in the photographs: `eof_sdrv`'s exit at its upper placing and the upper tie of `lat17` (chip 2's stripped shot, the clean shot), the VSS rail's step at (8350,17248) (both metal shots), all with the trace over them, and X's box under
+`bc1_dec10_n`'s metal (four shots, no trace). The first and third read as the handoffs say; `lat17`'s tie is murky, as its handoff admits; X's box has a contact's look in three of the four. **Not looked at**: the other ties of `bc3` runs 4, 5 and 8,
+`bc1_dec00_n`'s stretch, `bc3`'s other contacts and thin metals, and everything of `tr1`'s.
+
+2,580 nets, 5,421 transistors, 0 errors, 0 warnings; 1,496 of 1,648 equations firm, 47 INPUT?, 105 DEPENDS; 378 uncertain items; 0 names outside the glossary, no former names left; 0.2 % untraced and in no Queue row, no red in the picture.
+`out/` is rebuilt but for the floor plan, whose inputs have not changed.

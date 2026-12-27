@@ -1427,7 +1427,7 @@ the reading is as described; it does not decide it.
 
 **Settle by: simulate.** The neck decides which of `bc1`'s decode lines selects DISPTMG's delayed term, which each setting of R8's DISPTMG skew bits shows.
 
-## AMB-050: the two ties of each unit of `bc1`'s west gate column (2026-11-21)
+## AMB-050: the two ties of each unit of `bc1`'s west gate column (2026-11-21)  (resolved 2026-12-27, `bc1` runs 5-8 and `bc3` runs 4-8: all tied, as drawn; the contact question of `bc1_dec10_n` is AMB-082)
 
 From `eof` runs 32-35 (Tom Seddon; the block's Ambiguities 120/121, 125/126, 131/132, 133/134). Four units
 under the rail x 7294-7342 (`eof_w15523`, `eof_w15781`, `eof_w15262`, `eof_w15128`) are each drawn with two
@@ -1465,7 +1465,13 @@ U+(-1043,427); V: `lc3`'s at V+(-3582,-5531), `lc2`'s at V+(-3582,-6311)); what 
 **Left, all in `bc3`'s region** (R12): the ties of `eof_ga` and `eof_gb`; those of the units south of y 16300; and the metal's stretch y 17199-17250, over the tie box of
 the NOR `eof_w17168`, itself still `?`.
 
-**Settle by: simulate.** Without their ties the select drivers `eof_ga`, `eof_gb` drive nothing, and with a break at y 17199-17250 DISPTMG's skew of 0 would not pass its term. Re-read item R12 may settle it first.
+**Resolved 2026-12-27** (concluded by the handoff pass of that day from `bc3` runs 4-6 and 8, Tom Seddon, review rounds 5-7 and 9: no findings that change a connection; checked by a read-only Fable 5.2
+agent, upheld with corrections, which are in this text). **What was left is read at its own place and drawn firm**: the exits of `eof_ga` and `eof_gb` (run 6: at both placings one buried-contact box; the
+output's poly row enters it from the west, firm; on the east, plate to box, a gap is unlikely, not excluded (`notes/blocks/bc3.md`, "Ambiguities (run 6)", 2): it would only untie the load's gate); the load ties
+of column A's and column B's units south of y 16300 (run 4: `eof_w16607`, `bc1_g6_in`, and the NOR `eof_w17472`; run 5: `eof_w17168`, `eof_w17338`, `eof_w16737`, `eof_w17430`) and of the four latch copies l15 to
+l18 (run 8; l15 lies north of y 16300); and `bc1_dec00_n`'s metal at y 17199-17250 (run 5: `M`). `tools/unsure.py --equations`: every equation this entry names is FIRM. Believed, as at every buried contact in these
+photos: poly through a box's own dark band. Kept in the notes: the upper tie of `eof_w17124`'s latch rests on chip 2 alone (`notes/blocks/bc3.md`, "Run 8", Ambiguities 4 and 6). Not settled by these runs, and open
+as AMB-082: whether `bc1_dec10_n`'s metal has a contact on one of the output boxes of column B that it crosses.
 
 ## AMB-051: the devices of `cap18`'s build (2026-11-21)
 
@@ -2157,3 +2163,18 @@ clean shot is dark over the box. Review round 1 could not decide it either ("lea
 stripped shot, or a copy of the build under a thin metal (`tools/findcell.py` with 13722,18262:13890,18508: not tried).
 
 **Settle by: harmless.** Reading B is not a circuit, and every load on `rst_ck` already assumes A.
+
+## AMB-082: `bc1_dec10_n`'s thin metal x 8788-8802 over the output boxes of column B's units U, V, W, X, Y: contact or pass-over? (2026-12-27)
+
+From `eof` run 127 (2026-12-09; the block's Ambiguity 360, which has the numbers), mentioned until now only in AMB-050. Entered by the handoff pass of 2026-12-27 because the Fable check of AMB-050's
+closure asked for it: no later run touched it, and one of its readings changes a connection. The metal is drawn plain and without a contact.
+
+- **A (adopted)**: it passes over all five boxes (`lc3_w9947`, `eof_w15127`, `eof_w15300`, `bc2_p15520` and `eof_w16000`'s units) with no contact. Chip 1's two stripped shots have no hole at X's box, the metal is
+  not widened at any of them, and U's box, the same picture in chip 1, is solid in chip 2's stripped shot.
+- **B**: there is a contact at X's box (8790,15520), which has a contact's look in both metal shots (a bright centre in a dark frame) and is green at the centre in chip 2's stripped shot. It would short the decode
+  line `bc1_dec10_n` = NAND(`r8_b4_q`, `r8_b5_q_n`) to `bc2_p15520` = NOT `eof_w15300`.
+
+No copy of the units' output box free of metal has been compared: none stands in column B, and column A's were not looked at. `inv17`'s output metal (x 8789-8803) over three boxes further south is the same question with
+more evidence for no contact (the block's Ambiguity 361). Would settle it in the photographs: such a copy (`tools/findcell.py`), or another die.
+
+**Settle by: simulate.** With the short, DISPTMG's skew of one character (R8 bits 5,4 = 0,1) and the logic on `bc2_p15520` would misbehave, which a program can see.

@@ -9,7 +9,8 @@ of run 2 found nothing undrawn in it** ("Run 2", below: what the statement rests
 what `trace/eof.txt` draws in it** ("Run 3"), **R11 for `trace/eof.txt`'s seven contacts in it** ("Run 4": all
 connected as drawn; this file has no such contact), **and R12 is done for the region** ("Run 5" to "Run 8": all 38
 `?` items of `trace/eof.txt` in it and this file's one are read at their own places and drawn firm). **No `?` item is
-left in the region**, in this file or in what `trace/eof.txt` draws here.
+left in the region**, in this file or in what `trace/eof.txt` draws here (its own lines; the tie items of the latch cells it places here,
+l15 and the upper half of l18, were uncertain until `bc3` run 8, 2026-12-27, drew firm ties on them).
 
 - **This file's own part** (`trace/bc1.txt`, drawn 2026-11-15 and 2026-11-27; 22 transistors): the strobe driver of
   `cdp4`'s 6-bit latch row D (`bc1_ld_n` = NAND(`lp_q3_n`, `lp_q2`), `cdp4_ld6` = NOT `bc1_ld_n`, its twin

@@ -1541,7 +1541,8 @@ flag cut at two or three columns with `tools/bc3_lines.py`; `tools/areg_r6.py ex
    cells placed from `tl1`'s file, the pads and the insides of boxes, and the 517 flags under the strong rule, among
    them edges 4-6 px off that were seen and left (the fourth latch's upper column, west edge; its gate E'; the E rail's
    two `eof` pieces).
-3. `eof`'s other copies of builds read here, still `?`, which the same commands read as they stand: the small
+3. (**Done**: the ties named here are firm since `bc3` run 4 (`B 8613,16432:8651,16464`, `B 8613,17039:8651,17071`, `B 8613,17405:8651,17434`) and `bc1` runs 5-7, 2026-12-27.)
+   `eof`'s other copies of builds read here, `?` when this was written, which the same commands read as they stand: the small
    inverter's (`?B 8618,16433:8660,16465` and `?B 8618,17040:8660,17072`, under the thin metal x 8636-8650; `u4` moved
    by (-1131,-86) and (-1131,521)); T7's build (`?B 8632,17410:8652,17438`, mirrored, in `bc3`'s region;
    `?B 8615,15776:8660,15808`, turned, in `bc1`'s); T16's build (`?B 7346,15990:7362,16014`, turned, in `bc1`'s
