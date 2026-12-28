@@ -4,7 +4,7 @@ Scratch: `cache/scratch/bc2/`. Coordinates are metal-shot pixels.
 
 ## Status
 
-**Nothing undrawn is left in the part, and no `?` item** (run 13, 2026-12-17; run 18, 2026-12-28): every gate under
+**Nothing undrawn is left in the part, and no `?` item in `trace/bc2.txt`** (run 13, 2026-12-17; run 18, 2026-12-28): every gate under
 its three centre rails and in the east gate column, the wires between them and the supply metal above and below are
 drawn, here or in `trace/eof.txt` and `trace/bc1.txt`. Traced here: the latch units a and b (traced on claude-opus;
 their Fable review is R31), the inverters and NANDs on the E rail, the six-input NOR `bc2_w15739` and the latch pair
@@ -15,17 +15,20 @@ supplies from the central datapath down to the VCC pad.
 **Runs 14 to 18 were re-reads; none changed a connection.** R16 (runs 14-16, 2026-12-26) for what `trace/eof.txt`
 draws in x 9000-11000, y 14050-18550: all 82 channels as drawn, 21 sizes corrected. R11 (run 17, 2026-12-26):
 `trace/eof.txt`'s 17 contacts there and this file's ten, all as drawn; the M rail redrawn 6 px west. **R12 (run 18,
-2026-12-28): all 20 `?` items of the part read at their own places and drawn firm**: the pair's three load ties (the
+2026-12-28): the part's 20 `?` items read at their own places; 18 drawn firm**: the pair's three load ties (the
 lower one redrawn to `tl1_ub`'s geometry), the four `?M` of `bc2_e15343`'s thin metal (AMB-065; with `bc4` run 12 the
-wire is one metal from the decode to its end pad), the two load ties of the latch `trace/eof.txt` draws east of the M
-rail, and `cap16b`'s join to `eof_w16674`. Six equations are newly firm (`bc2_w16035`, `bc2_p16067`, `bc2_w15915`,
-`eof_w16477`, `eof_w16303`, `eof_w17427`). What each reading rests on, and what it does not exclude: "Run 18",
+wire is one metal from the decode to its end pad), the upper load tie of the latch `trace/eof.txt` draws east of the M
+rail, and `cap16b`'s join to `eof_w16674`. **Two stay `?` as a recorded assumption**: that latch's lower load tie
+(`?B 9772,16241:9802,16273`, `?D 9770,16251:9795,16263`). Four equations are newly firm (`bc2_w16035`, `bc2_p16067`,
+`bc2_w15915`, `eof_w17427`). What each reading rests on, and what it does not exclude: "Run 18",
 Ambiguities.
 
 ## Not done
 
-- **R12 is done for the part** (run 18): no `?` item in `trace/bc2.txt`, none of `trace/eof.txt`'s in x 9000-11000,
-  y 14050-16300. R16 (runs 14-16) and R11 (run 17) are done too.
+- **R12 is done for the part** (run 18): no `?` item in `trace/bc2.txt`; of `trace/eof.txt`'s in x 9000-11000,
+  y 14050-16300 two are left, read and recorded as an assumption: the lower load tie (9787,16257) of the latch east
+  of the M rail (one flank only in the open; a second look could try chip 1's fringed shot and a 1 px comparison
+  with a box that certainly faces field on that side). R16 (runs 14-16) and R11 (run 17) are done too.
 - Re-reads that still name the part: **R31** (latch units a and b, x 10212-10779, y 14800-15752, traced on
   claude-opus: one full Fable review; take this next), **R35** (the pair's cells against `tl1`'s masters: the ties are
   done by run 18; left is (a), nothing here, and (b), the masters' sizes, `tl1`'s), **R41** (done for this file's thin
@@ -1475,7 +1478,7 @@ rail meet at a contact. **All ten are as drawn; nothing changed.**
 - **(9843,15838)**, the same rail, pieces y 15300-15830 and y 15830-15950: one metal (`px.py row 15830 9800 9872 4`:
   bright at x 9812-9820 and x 9836-9848 in both chips on the boundary's row; view at 3x).
 
-## Run 18 (2026-12-28): R12 for the part: all 20 `?` items read at their own places and drawn firm (no connection changed)
+## Run 18 (2026-12-28): R12 for the part: 18 of the 20 `?` items read at their own places and drawn firm, two kept `?` as an assumption (no connection changed)
 
 Matt Godbolt's checkout (an agent started by the owner's session for this one run), Claude Fable 5.2, 2026-12-28 16:25 +0000.
 Re-read item R12 (every `?` item: the nets it joins, and the join read in a second shot or recorded as an assumption),
@@ -1510,9 +1513,11 @@ this pair, `bc4`'s and `tl1`'s master side by side at 4x in chip 2's metal shot 
     9534,16100:9560,16136`) under `?B 9532,16114:9562,16141`. `bc2_p16067`'s pull-up is its load.
   - `eof`'s third latch: the upper tie `B 9768,16125:9794,16160` with the tab `P 9774,16119:9790,16147` of the plate's
     top bar and the ground `D 9774,16135:9790,16156`, one with the load strip (`eof_w16477`'s load is tied to it); the
-    lower tie `B 9772,16241:9802,16273` with the tab `P 9780,16231:9796,16263`, its corner `P 9791,16259:9803,16272`
-    and the ground `D 9770,16251:9795,16263`, one with the block (`eof_w16303`'s load is tied to it). Both redrawn to
+    lower tie's tab `P 9780,16231:9796,16263` and its corner `P 9791,16259:9803,16272`. Both redrawn to
     their frames, as `bc4` run 7 drew T8 and T10 (they were 3-8 px off and the lower tab 18 px wide to y 16273).
+  - **Kept uncertain, as an assumption** (after review round 26; "The rule for dropping a `?`" below): the lower
+    tie's box and ground, `?B 9772,16241:9802,16273` and `?D 9770,16251:9795,16263`, taken as one with the block
+    (`eof_w16303`'s load tied to it), which fits the build and every copy.
   - `bc2_e15343`'s thin metal: the four `?M` are `M`. It is one metal from the decode to its end pad (9554,17518)
     (`bc4` run 12 has the rest), with no pad and no contact on the way. **Geometry**: the "narrow stretch" (y
     16186-16246, drawn x 9545-9553) is full width, x 9547-9559 as drawn now: both edge lines stand at x 9542 and x 9564
@@ -1521,12 +1526,12 @@ this pair, `bc4`'s and `tl1`'s master side by side at 4x in chip 2's metal shot 
     the metal (trap 19).
   - `cap16b` is joined to `eof_w16674`'s tab: `D 9245,16922:9262,16942`.
 - **Equations** (`tools/unsure.py --equations`): `bc2_w16035` = NOT(`bc2_p16067` OR (`bc2_w15739` AND `eof_w16040`)),
-  `bc2_p16067` = NOT((`bc2_w15915` AND `eof_w16040`) OR `bc2_w16035` OR `lc2_w8907`), `bc2_w15915` = NOT `bc2_w15739`,
-  `eof_w16477` = NOT((`bc2_e15864` AND `eof_w16040`) OR `eof_w16303`) and `eof_w16303` = NOT((`eof_w15988` AND
-  `eof_w16040`) OR `eof_w16477` OR `lc2_w8907`) are FIRM (each was DEPENDS with no reading without the uncertain
-  items), and `eof_w17427` = NOR(`bc2_e15343`, `eof_w17290`) is FIRM (was INPUT?: the `?M`). Whole trace: 1,502 of
-  1,648 firm, 46 INPUT?, 100 DEPENDS, 358 uncertain items (was 1,496, 47, 105, 378). No `?` item is left in
-  `trace/bc2.txt`, and none of `trace/eof.txt`'s in x 9000-11000, y 14050-16300.
+  `bc2_p16067` = NOT((`bc2_w15915` AND `eof_w16040`) OR `bc2_w16035` OR `lc2_w8907`) and `bc2_w15915` = NOT `bc2_w15739`
+  are FIRM (each was DEPENDS with no reading without the uncertain items), and `eof_w17427` = NOR(`bc2_e15343`,
+  `eof_w17290`) is FIRM (was INPUT?: the `?M`). `eof_w16303` = NOT((`eof_w15988` AND `eof_w16040`) OR `eof_w16477` OR
+  `lc2_w8907`) and `eof_w16477` = NOT((`bc2_e15864` AND `eof_w16040`) OR `eof_w16303`) stay DEPENDS, on the lower
+  tie's two items alone. Whole trace: 1,500 of 1,648 firm, 46 INPUT?, 102 DEPENDS, 360 uncertain items (was 1,496, 47,
+  105, 378). No `?` item is left in `trace/bc2.txt`; of `trace/eof.txt`'s in x 9000-11000, y 14050-16300 those two.
 
 ### Piece A: how the three ties under the thin metal were read
 
@@ -1652,8 +1657,10 @@ master at `tl3`'s latch A (`--at 1041,-1128`), at `bc4`'s fourth latch (`--at 12
 ...`): the plate's bar y 16113-16123, one band y 16125-16133 (lowest 32-36; `bc4`'s 30-37), the centre x 9776-9786, y
 16135-16147 (165; 167), an east outline x 9794-9798 and a west outline x 9770-9774, west of that a cell of field x
 9760-9764 (157-166) and the plate's own line at x 9754-9756. **The flank test**: the strip's north edge is one heavy
-line at y 16151 on both flanks of the box (x 9798-9804: 34-43; x 9754-9764: 18-39); under the centre it is at half
-depth (y 16149-16151: 54-65) and the ring goes on inside the strip as a U (a cell y 16153-16157, 75-109, as wide as the
+line at y 16151 on both flanks of the box (x 9798-9804: 34-43; x 9754-9764: 18-39); under the centre it is lighter
+(y 16149-16151: 54-65 in these means; at 1 px, `tl5_mat.py metal r 9752 9808 4 16141 16167 1`, lowest 54-57 under the
+centre against 39-42 at x 9760 and x 9800: a dark band does cross there, and it is not a saddle like those under the
+thin metal) and the ring goes on inside the strip as a U (a cell y 16153-16157, 75-109, as wide as the
 box; bottom y 16159, 79-83; plain strip from y 16163, where the flanks are plain from y 16157). Chip 1's metal shot
 (centre 148-160, the line under it 72-88 against 27-40 on the flanks) and chip 2's stripped shot (centre 158-166, the
 line 40-57, the cell 76-108) show the same. `bc4`'s fourth latch reads the same row for row (its numbers: `bc4` run 7,
@@ -1668,8 +1675,35 @@ half height, x 9772-9778 (48-75), then the strip x 9758-9768. **The flank test o
 (`tl5_mat.py metal,metal1 r 9756 9808 2 16261 16289 2`; `tl5_mat.py acid rg 9756 9808 2 16249 16289 2`): south of the
 box the block's own east edge is a line at x 9782-9784 on every row y 16275-16289 in both metal shots (49-59; 38-47),
 with diffusion west of it (chip 2's stripped shot red over green by 21-37) and ground east of it (-9 to +10 at x
-9794-9802). That line stops at the box's south band, and on the box's rows the only line is the band x 9772-9778,
-4-12 px west of it: the ring's line lies inside the block's own width, so the box is on the block.
+9794-9802). That line stops at the box's south band, and on the box's rows the only line is the band x 9770-9778,
+4-12 px west of it: the ring's line lies inside the block's own width. At 1 px (`tl5_mat.py metal r 9760 9802 2 16237
+16291 3`, and `metal1`, `acid`) that band is 10 px of dark between the block (x 9760-9766 on these rows) and the centre:
+lowest 52-70 in chip 2's metal shot, 38-54 in chip 1's, 45-50 in the stripped shot. No shot shows diffusion through it.
+
+### The rule for dropping a `?`, and why the lower tie's join went back to `?` (after review round 26)
+
+The reviewer of round 26 had no finding but could not check the two diffusion joins of piece C at their own place:
+"uncovered copies show a full dark band there, so these rest on likeness to the covered copies". The rules: the
+guide's first rule ("If you cannot see how something connects, mark it uncertain (`?`) and write it down"); trap 17
+(an item placed "by analogy" is an assumption and is written up as one until the stretch "has been read in a second
+shot"); R12 (each join read in a second shot or recorded as an assumption); and for a tie in the open trap 24 (R61): a
+ring is as heavy on an entry side as on a side that faces field, and "what shows an entry" is "the entering
+diffusion's own edge on both flanks of the box, with the ring's inner line in line with it or inside it". Likeness to
+a copy is the method trap 24 recommends for finding where to look, not what makes an item firm.
+
+- **The upper tie (C1) stays firm**: it meets trap 24's test at its own place in three shots. The strip's north edge
+  stands on both flanks (lowest 39 and 42 at x 9760 and x 9800 in chip 2's metal shot; 42 and 34 in chip 1's; 25 and
+  58 in the stripped shot), and the ring's second line lies inside the strip under the box only: y 16158-16160 81-84
+  against 151-171 on the flanks at the same rows in chip 2's metal shot; y 16154-16155 50-55 against 92-119 in
+  chip 1's; y 16159-16160 73-88 against 109-148 in the stripped shot. The box's window reaches 8 px into the strip.
+- **The lower tie (C2) goes back to `?B`, `?D`, recorded as an assumption**: its entry has one flank (north of the box
+  is the poly bar), where the test asks for both; and what is there is one band whose place is inside the block's
+  width south of the box. That fits a box on the block and is what `bc4`'s T10 and `tl3`'s copies show, but at its
+  own place it is one flank and a likeness. The tab (`P`) stays firm: the bar and the tab's corner were read as
+  such. The assumption: the box is on the block, so the load of `eof_w16303` is tied to it. If it were not, the
+  load's gate would have no connection at all, which no load of this build has.
+- `bc4`'s T10 (`bc4` run 7), the same build in the open 608 px south, is drawn firm on the same reading: for the
+  coordinator (this run's handoff), not changed here.
 
 ### Piece D: `cap16b`'s join
 
@@ -1700,8 +1734,9 @@ itself (dark at x 9256-9262: the edge line of the metal x 9271).
 2. **Piece A rests on chip 1's clean shot and on the firm copies** (`tl1`'s three, `bc4`'s second latch): chip 2's
    stripped shot is dark over the upper tie and shows no saddle, and its metal shot has the thin metal over all
    three. `bc4`'s copy stands the same way (its run 6, Ambiguity 2).
-3. **Piece C rests on the bands being those of `tl3`'s A and `bc4`'s fourth latch column for column in three shots,
-   and on the build.** Trap 46's fringe test and the band's tint do not work at this build in the open (`bc4` run 7,
+3. **Piece C: the upper tie rests on trap 24's test in three shots (the ring's second line inside the strip, both
+   flanks); the lower tie's join is an assumption and is drawn `?`** ("The rule for dropping a `?`"). Both read as
+   `tl3`'s A and `bc4`'s fourth latch do, column for column. Trap 46's fringe test and the band's tint do not work at this build in the open (`bc4` run 7,
    "Tests that do not work at this latch"); they were not tried again here. The lower tie's diffusion entry has one
    flank.
 4. **A break of the thin metal inside an outline bar is not excluded** (trap 27 (b)): where a horizontal line of what
@@ -2762,3 +2797,41 @@ Round 25 (at 40be28f8): no findings that change a connection.
   chip 2 does not carry in `bc4` either.
 - Geometry, measured, not edited (R102; `bc4` run 14): the M rail's piece `M 9642,17540:9694,18520` has its edge lines at x 9635-9637 and x 9689-9691 in both chips, so its east edge belongs at x 9686;
   `eof`'s `D 10490,16266:10618,16332` has a line at y 16250-16253 in four shots at x 10522, 14 px north of its drawn north edge (one column only).
+
+### Round 26 (full review), 2026-12-28: run 18, R12 for the part's 20 `?` items (pieces A to D)
+
+One fresh agent (Claude Fable 5.2) at 840b94bc. **The coordinating session started it from this run's brief
+(`cache/scratch/bc2/brief-26.md`), unchanged, and sent its report back unedited**: the tracing agent of this run had no
+Agent tool (the owner had agreed to this arrangement). Briefed with the four pieces' claims and told to suspect: field
+between the finger and the strip under the upper tie (A1); whether the stem's tab and the row reach the inverter's
+box, and the neutral patch in it as a contact hole (A2); the lower tab running on as a gate, and the box's join to the
+block (A3); a break, a meeting of two metals, a pad or a contact of the thin metal over the three boxes, most of all
+over A1, and the width of y 16186-16246 (B); the two ties in the open, each box's join to its strip or block (C1, C2);
+a field strip in the gap on `cap16b`'s tab rows (D); the redrawn shapes touching or missing something. It looked with
+`px.py` rows and columns at 2 px in five shots, `textmap.py --acid`, `eof_edgepair.py` over y 15800-16300, mosaics
+against `tl1`'s three copies and `bc4`'s, mirrored comparisons of C1 and C2 with four or five uncovered copies, 1 px
+profiles, both `sameconn.py` commands and `unsure.py --equations`; 14 images, `cache/scratch/bc2/review-26/`.
+
+**No findings**, and no geometry corrections. Its checks, in short: A1 saddles at y 16016-16018 (136-146) and y 16028
+(145) where an outline reads 35-60; A2 no field colour between box and stem (x 9566-9578) in any shot, the row red
+over green through the box in chip 2's stripped shot, the greenish patch (166/172/124) no contact (both other stripped
+shots solid, no pad: line spacing 26 against 25 at `tl1`); A3 a 4 px saddle at x 9548 (110-119) and open field south of
+the box in three shots; B no break and no pad, chip 2 with both lines on 50 of 56 rows over A1 where two uncovered
+copies have one line at a time, y 16186-16246 full width (about 5 rows, y 16235-16239, dark right across); C1 and C2
+the same line sequence and depths as the copies in three shots; D one bar x 9248-9254 (8 px, lowest 60-79) against
+10-12 px over the body and 16 px north and south.
+
+**Not checked by the reviewer**: poly inside any box's entry band; a metal break confined to a box's wall bar (8-10
+rows) over A1-A3; **C1's and C2's diffusion joins at their own place ("uncovered copies show a full dark band there, so
+these rest on likeness to the covered copies")**; transistor sizes (`sameconn.py` does not compare them; the tracer
+compared every transistor's place, W/L and gate before and after: identical); the plain framed area south of C2 (x
+9786-9803, y 16270-16296), drawn only to x 9791 (older than this run; in Not done as geometry).
+
+**After the round, on the coordinator's question about C1 and C2** (which rule lets a `?` be dropped): the tracer
+read both again at 1 px and applied the guide's first rule, trap 17 and trap 24's test. C1 meets the test in three
+shots and stays firm; C2 has one flank and went back to `?B`, `?D` as a recorded assumption ("Run 18", "The rule for
+dropping a `?`"). Only `?` marks changed, so no further round: `tools/t.sh bc2 sameconn.py 840b94bc`: `connections
+identical`; `.venv/bin/python tools/sameconn.py 840b94bc`: `connections identical` (2580 nets, 5421 transistors, 0
+errors, 0 warnings before and after).
+
+Round 26 (at 840b94bc): no findings.

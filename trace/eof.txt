@@ -7637,8 +7637,9 @@ P 9750,16212:9796,16237
 P 9780,16231:9796,16263                # the tie: the top bar's tab into the box (bc2 run 18, 2026-12-28: read at its own place and firm, as bc4's T10;
                                        # was ?P 9780,16233:9798,16273, ?D 9769,16249:9798,16273, ?B 9778,16245:9802,16275)
 P 9791,16259:9803,16272                # the tab's corner at the box's south-east
-D 9770,16251:9795,16263                # the box's ground, one with the block west of it
-B 9772,16241:9802,16273                # the box to its ring
+?D 9770,16251:9795,16263               # the box's ground, taken as one with the block west of it: an ASSUMPTION (bc2 run 18, after review round 26:
+                                       # a band of 10 px, x 9770-9778, lies between the centre and the block in all three shots; the entry has one flank only)
+?B 9772,16241:9802,16273               # the box to its ring; uncertain with it (its west 6 px lie on the block)
 # the copy's own VSS box at the foot of the lower stack (contact: elongated ring y 16412-16448)
 D 9826,16400:9866,16460
 C 9841,16430 s=24x34
