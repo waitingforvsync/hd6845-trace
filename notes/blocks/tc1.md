@@ -1728,6 +1728,57 @@ Connections before and after the fixes (commit `1f0ff16` against the fixed tree)
 
 Round 1: no findings that change a connection.
 
+### Run 13's review
+
+**Round 21 (full review of the batch, pieces A to D; 2026-12-28 18:55 +0000; one fresh reviewer on Claude Fable 5.2, on commit
+`85fb2834`, images in `cache/scratch/tc1/review-21/`).** This run was an agent without the Agent tool: **the
+coordinating session started the reviewer from my brief** (`cache/scratch/tc1/brief-21.md`, unchanged) and sent me its
+report unedited. Told to suspect: a second patch missed because each row was read on one profile; the new west edge of
+`t48`/`t50`'s column, its two fingers, and the same mistake at `t51`/`t53`; piece B's 8 px plain stretch and whether
+the two diffusions each end in the gap; the new rectangle of piece C; piece D's thin strips, row y 3932 above all.
+
+What it checked, and how:
+
+- Piece A, `t48`/`t50` (`a1.png`, 4.3x, three shots; `px.py` at 1 px): the west edge line x 7840-7842 crosses both
+  rows in both chip-2 shots, the east one at x 7878; the gap x 7826-7837 is field at y 3306-3320 and y 3348-3358
+  (chip-2 metal 152/156/89, stripped 148/166/91, green in the clean shot); both fingers exist (rows y 3265, 3400: no
+  line at x 7840, the colour of the output band's crossing on row y 3335); neither row has a channel in the gap.
+- Piece A, `t51`/`t53` (`a2.png`): not the same mistake; diffusion crosses the rail's edge on rows y 3500, 3510 and
+  the edge line x 7851-7854 crosses both rows.
+- Piece A, the rest: the seven rows of the column x 6928-6968 have field under the rail (`a3.png`, row profiles);
+  east of the rail at `t1` (6945,2875) and at `t26` (6940,4345) open field in three shots (`a4.png`, `a5.png`);
+  `t32`/`t33`, `t47`/`t37` and `t44`'s edge lines as claimed. R33: three of the four readings measured again and
+  hold; cell D's top arm seen on `a4.png` only.
+- Piece B (`b1.png`, 3.9x; 1 px text map and columns): no dip between x 6936 and x 6953 on y 4019-4028 in either
+  metal shot; the clean shot tan to x 6934 and from x 6956 with no green strip between (the field rows have one);
+  chip-2 metal red minus green on row 4024 like the band's row 4212 (40 to 23 against 38 to 25; field 28 to 1). The
+  stripped shot falls to +5 at x 6952, the weakest point.
+- Piece C: rows 3950, 4115, 4135, 4160 and the column x 6943: no edge at y 4120, the leg's line at x 6948-6950.
+- Piece D (`d1.png`, `d2.png`; text maps): the outlines at y 3921-3925, y 4270-4272 and y 4289-4291 run unbroken
+  across the gap in both chips, no vertical line crosses either strip, both redder than field beside them in both
+  chip-2 shots, blue 73-94.
+- `sameconn.py 5b4f87ea`: connections identical; `unsure.py` no longer lists `tc1_o4020`.
+
+Findings: none. One observation, **geometry only and not against the run**: across `tc1_g`'s band in the east gap
+(x 6936-6948, y 3992-4014) no diffusion is drawn, no edge line crosses the band there in either metal shot, and the
+gap is now firm diffusion north and south of it, so `t24` and `t20` are probably one channel (in parallel on the same
+nets either way). **Not drawn**: it would make one transistor of two, which changes the extraction's transistors and
+by the workflow's rule counts as a connection change needing a fix check of its own; nothing under a poly is seen
+directly, and my own column at x 6941 shows only the poly there. It is in Not done and in the handoff.
+
+Not checked by the reviewer: `t44`'s 7-8 px offset; bands a to d (`t28`-`t31`); `t38`-`t42`; the two drivers'
+devices; cell copies by overlay (none changed); `tools/opendiff.py` and `tools/follow.py` (not run).
+**`tools/railprof.py` would not execute for the reviewer (permission denied)**, so its agreement that no gate under
+the three rails is undrawn rests on its views and row profiles. The tool was run by me, the tracer, not by the
+reviewer: `tools/t.sh tc1 railprof.py 6858 6906 2800 4400`, `... 7420 7470 2975 4335`, `... 7771 7819 2990 4010`
+(every GATE run it prints is a drawn transistor).
+
+Nothing was changed after the round, so there is no fix and no `sameconn` proof to record for it; the run's own
+edits against the commit before the run: `tools/t.sh tc1 sameconn.py 5b4f87ea` and `.venv/bin/python
+tools/sameconn.py 5b4f87ea` both end `connections identical`.
+
+Round 21 (at 85fb283): no findings.
+
 ## Not done
 
 - **R86 / AMB-020** (x 6900-7050, y 4240-4300, and `shm`'s `?B` at about (8370-8410, 4240-4270)): J1, the join of
@@ -1742,6 +1793,10 @@ Round 1: no findings that change a connection.
   (6786-6804, 3931-3992); the island's neck (6812-6862, 4108-4130), whose open part x 6842-6850 reads diffusion (run
   13) and whose west part lies under the poly strip. The second driver's three (under gate 1's arm and leg, under gate
   2's leg): width only, under poly, not visible.
+- **`t24` and `t20` may be one channel** (review round 21): no diffusion is drawn under `tc1_g`'s band in the east gap
+  (x 6936-6948, y 3992-4014), and no edge line crosses the band there in either metal shot. Drawing it merges two
+  transistors that are in parallel on the same nets (54 becomes 53): by the rules a connection change, so it wants a
+  fix check. Read the band's row at 1 px in both metal shots against `t5`'s row, where the column does end.
 - Ambiguities 12, 13 (the two thin metals over the first driver), 17-19: as written under Ambiguities.
 - Seen by run 13, not changed: L1's box under the left rail (`D 7410,3188:7482,3295`) lies 7-8 px east of its edge
   lines (x 7403 and x 7472-7473 on the rows y 3225 and 3243 in all four shots); its width is right (69-70 against 72).
