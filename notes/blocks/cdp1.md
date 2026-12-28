@@ -815,8 +815,8 @@ the three strips beside a metal, (10480-10503, 5132-5143), cluster 20, and a sec
   read it again (`tools/t.sh cdp1 wl_edges.py col 8888 3266 3325`: 3296-3298 in the four shots; row C's copy 4488-4492,
   that is 3294-3298): 1-3 px past the line's centre, inside the 3 px an edge is known to. No file changed after the round.
 - **Not checked by the reviewer, so not independently reviewed** (they rest on the tracer's reading alone): the other
-  fourteen clusters of `r19` (4-14 and 1, 18, 19; that is, all nine plain pockets, the two "field under a wide metal",
-  clusters 6 and 10, and the tab's own two as clusters) and the narrow groups one by one; rows B, D and E beyond those
+  clusters of `r19` (its report says fourteen; by the list above they are 1, 4-14 and 17-19: all nine plain pockets, the
+  strip of cluster 17, the "field under a wide metal" ones, and the rims 6 and 10) and the narrow groups one by one; rows B, D and E beyond those
   four transistors and one 1.6x overview of slice 1; load 1's strip; whether the tab at +390,+1194 runs unbroken through
   the 15 px gap between the two metals over it (a dark bar there, as over the gate).
 
