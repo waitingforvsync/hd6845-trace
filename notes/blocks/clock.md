@@ -2,24 +2,26 @@
 
 ## Status
 
-(Rewritten at every run; run 5, 2026-12-24 12:10 -0600.) `trace/clock.txt`: 48 transistors in four groups (gate row, wiring region,
-driver logic, output stage), first read on 2026-11-14/15 mostly from the metal shot. **All four groups are now re-read from the
-stripped shots and reviewed** (R62): the gate row (run 1), the wiring region (run 2), the driver logic (run 3) and **the output
-stage** (run 4, "Run 4" below; review rounds 5 and 6 found nothing that changes a connection). Every contact has its hole and no crossing has one; no `?` item is left in the file.
+(Rewritten at every run; run 6, 2026-12-28 18:00 +0000.) `trace/clock.txt`: 48 transistors in four groups (gate row, wiring region,
+driver logic, output stage), first read on 2026-11-14/15 mostly from the metal shot. **All four groups are re-read from the
+stripped shots and reviewed** (R62: runs 1-4). Every contact has its hole and no crossing has one; no `?` item is left in the file.
 The two-phase generator: `ck_a_pu` = NOR(`ck_g2`, `clk_b`), `ck_clkn` = NOT `clk_b`, `ck_b_pu` = NOR(`ck_clkn`, `ck_g4`), each
 phase a pull-up of two channels on one gate (441/24 and 89/40, a field island between: AMB-007) with two pull-downs. The main
 clock buffer: `ck_t` = NOT `clk`, `ck_n2` = NOT `ck_t`, `ck_ga` = NOT `ck_n2`, and `ck_out` pulled up by `ck_ga` and down by
-`ck_n2`, so `ck_out` = NOT CLK. **Run 4: the three inverters' loads are each tied to their output by a buried-contact box at one
-end of the gate poly** (the two `?B` at the plates' top corners were not there; same nets), **and `ck_ga` has a load of its own**
-(130/36, new: the output pull-up's gate is not bootstrapped). The package extracted alone reports two errors, "no metal over it",
+`ck_n2`, so `ck_out` = NOT CLK. The three inverters' loads are each tied to their output by a buried-contact box at one end of
+the gate poly, and `ck_ga` has a load of its own (run 4). The package extracted alone reports two errors, "no metal over it",
 for the contacts (12690,19183) and (12690,19337): their metal is `padring`'s leg (piece `vcce`), and the full extraction has none.
-**Run 5 (2026-12-24): re-read item R11**, the five contacts that two metal items touch (`tools/padjoin.py --file clock`): all as
-drawn ("Run 5" below; review round 7: two metal edges moved 5-6 px, no connection changed).
+Run 5: re-read item R11, the five contacts that two metal items touch: as drawn.
+**Run 6 (2026-12-28): re-read item R21** ("Run 6" below): every drawn poly that shows in the open or in a gap between two
+metals is poly in both metal shots (406 pieces read, `tools/clock_r21.py gaps`; the joining bands that lie under metal are poly
+in the clean shot), and each of the eighteen buried-contact boxes (twelve drawn, six cell copies) is a framed box at a poly's end
+in the chip-2 shots, none of them bare diffusion. **Nothing in the trace changed.**
+
 
 ## Not done
 
-Nothing undrawn and no `?` item; nothing of re-read item R11 is left in this file (run 5). What is left is not decidable from
-these photos, or geometry only:
+Nothing undrawn and no `?` item; nothing of re-read items R11 (run 5), R21 (run 6) or R62 (runs 1-4) is left in this file. What
+is left is not decidable from these photos, or geometry only:
 
 1. Not decidable: whether the phase pull-ups' second channels (89/40) are depletion devices (AMB-007), and the implant of any
    load: the photos do not show it.
@@ -32,13 +34,16 @@ these photos, or geometry only:
    shot under the VSS rail in the three field gaps (x 11038-11054, 11459-11470, 11827-11843) are read as field between two
    diffusion edges, not as contacts ("Run 3").
 4. Gate row, geometry only (no net differs): g6's tie box and strip (`eof`'s Ambiguity 233; the strip's lower end y about 18727,
-   drawn to 18738); the VCC band's south edge line is y 18672-18676 (drawn 18668). Not seen directly by anyone: the plate's poly
-   entering each tie box of g1-g4 (under and between lines A and B; the reviewer found no field colour between g1's plate and its
-   box at 1 px in the clean shot).
+   drawn to 18738; run 6: the framed box is x 12024-12048, y 18744-18766, between the neck x 12010-12022 and the arm, where
+   one box x 12001-12040 with a poly over the neck is drawn); the VCC band's south edge line is y 18672-18676 (drawn 18668). Not
+   seen directly by anyone: the plate's poly entering each tie box of g1-g4 (under and between lines A and B; the reviewer
+   found no field colour between g1's plate and its box at 1 px in the clean shot; run 6: in the gap between lines A and B both
+   chip-2 shots have one heavy line and no ground between each plate and its box).
 5. Wiring region, geometry only: T1's strip has a bulge south at its east end (about x 12655-12712 to y 19208, `v56_quad.png`),
    not drawn; the two long metals east of x 12900 (`clk_b` to `inrow`'s pad, the CLK node to x 13880) were followed
    (`tools/follow.py`) and seen at 1x, not re-read at 4x: they run over field and over another package's diffusion at x
    13570-13700 with no ring on either.
+
 
 ## Summary
 
@@ -927,6 +932,112 @@ question is whether the column hangs from the spread.
   94; 224 / 185 / 111).
 - The column's top contact, (9755,19262), lies on the spread's own rows (run 4), and the view shows the spread running
   through the column's top to x 9930 with one outline.
+
+## Run 6 (2026-12-28): re-read item R21 (boxes at a row's end and poly strips between two metals, in the chip-2 shots)
+
+Tom Seddon's checkout, an agent on Claude Fable 5.2, 2026-12-28 17:20-18:00 +0000. R21's lesson is `dpad`'s and `pads` run 3's:
+in the clean shot a bright-green box at a row's end was bare diffusion beyond the metal, not a buried contact, and a strip in the
+20-25 px gap between two metals that looked like poly was bare diffusion (the two metals' edge lines frame whatever lies in the
+gap). `pads` run 3 named this file for it: drivers whose gates lie in the gaps between contact rows. Read here in the chip-2
+shots (`metal`, `acid`) with chip 1's beside them. Tool: `tools/clock_r21.py` (`gaps`, `pt`, `boxes`; its docstring gives the
+measures). **Result: as drawn, both pieces; no line of `trace/clock.txt` changed.**
+
+### Piece 1. Every drawn poly in the open or in a gap between two metals: poly in both metal shots
+
+Controls, this block's own (`.venv/bin/python tools/clock_r21.py pt NAME=X0,Y0:X1,Y1 ...`; median R/G/B of the rectangle):
+
+| What | Rectangle | chip 2 metal | chip 1 metal |
+|---|---|---|---|
+| open poly: the wide bar south of the CLK line | 10700,19918:10980,19931 | 167/116/62 | 139/82/43 |
+| open poly: the column down to that bar | 10658,19828:10684,19848 | 162/112/56 | 133/87/47 |
+| poly in a 26 px gap (the `ck_out` hop between its pad and the VSS branch) | 10846,19317:10861,19333 | 165/110/59 | 140/79/44 |
+| poly in the 23 px gap between lines A and B (V2's poly; g1's load plate) | 12216,18728:12252,18740; 11232,18728:11286,18740 | 155/115/55; 156/119/55 | 143/82/45; 146/90/45 |
+| open poly, driver logic (gate a) | 11112,19560:11128,19880 | 173/126/64 | 150/87/47 |
+| bare diffusion in the gap between lines A and B (the big VCC diffusion) | 12400,18728:12780,18740 | 167/134/82 | 141/123/72 |
+| field in the same gap | 12300,18728:12365,18740 | 163/136/79 | 149/120/73 |
+| bare diffusion in a 23 px gap (column 1's, between `ck_n2`'s strap and the column's metal) | 10243,19267:10275,19280 | 176/141/88 | 143/120/73 |
+| open diffusion above columns 3 and 5 | 10386,19230:10420,19284; 10527,19230:10562,19284 | 176/139/86; 173/137/86 | 147/119/76; 158/135/73 |
+| field in the 30 px gap between the VSS metal and `ck_out`'s vertical | 10818,19450:10839,19800 | 166/142/86 | 144/116/77 |
+| open field east of the right array | 10650,19500:10750,19700 | 162/138/88 | 144/116/76 |
+| open diffusion, driver logic | 11060,19600:11100,19840 | 164/138/88 | 134/117/76 |
+
+So here poly has blue 55-64 in chip 2 and 43-47 in chip 1 (green 110-126 and 79-90), bare ground of either kind 79-88 and 72-77
+(green 132-142 and 116-135), in gaps as in the open. The tool's limits lie between: blue 70 (chip 2) and 60 (chip 1).
+
+`.venv/bin/python tools/clock_r21.py gaps`: every `P` item of the file, cell copies included, in pieces of at most 60 px; of each
+piece the pixels 4 px or more inside the item, 5 px or more from every drawn metal, not metal-yellow and not dark. 497 pieces:
+
+- **400 read (25 px or more in a shot) and below the limit in both shots**: poly. Among them every finger of the output stage
+  along its whole length in its 20-27 px gap between two column metals (s1: 141-177/114-124/55-60 in chip 2, 145-162/84-101/45-52
+  in chip 1, ten pieces; s2-s5, F1-F3, group A's two fingers and its short third finger alike), the column x 12280-12296 between
+  V3 and V4 (165-169/118-119/58-59; 140-143/81-82/43-47), g6's load plate and its arm, the gates of the driver logic south of the
+  rail, and group A's gate bar.
+- **6 listed (median blue at or above a limit)**, each the part of a poly that lies inside its own buried-contact box, where
+  poly on bare silicon reads plain (trap 24), or a pad with a contact: line 44 at g1 and at g5 (the output poly's head in the
+  lower box, blue 73 and 76 in chip 2, 54 and 50 in chip 1), lines 548 and 570 (the legs into the tie boxes of load 2 and the
+  right load: 71 and 70 in chip 2, 53 and 45 in chip 1), line 372 (the foot of `ck_t`'s load gate in its box: 74 and 66), line
+  538 (c2's pad under the end of the `clk_b` line, 35 px beside the contact: 47 in chip 2, 68 in chip 1).
+- **91 not read**: under drawn metal (0 px open at 84 of them; 4-22 px at seven, where a poly leaves a metal's edge). These are
+  not R21's subject (nothing there is in a gap), but the bands that JOIN fingers under a metal are what `pads`' turn-rounds
+  were, so they were read in the clean shot, where metal protected them: poly under metal 209/154/104 (the bar under the driver
+  logic's top rail, 11040,19170:11200,19186), diffusion under metal 190/170/120 (11300,19205:11580,19214), field under metal
+  162/132/118 (11650,19197:11830,19209). The band joining F1-F3 under the `ck_ga` metal (9876,19333:9914,19349 and
+  9946,19333:9984,19349): 222/172/117 and 222/167/117; the join of group A's third finger to finger 1 under the `ck_out` bus
+  (9600,19747:9634,19757): 211/158/101; the band joining s3-s5 under the VSS bus (10452,19761:10494,19777 and
+  10524,19761:10564,19777): 217/162/110 and 214/157/104; the pad joining s1 and s2 under the top bus
+  (10316,19186:10338,19208): 219/170/114. All poly (red over green by 49-55, as the control's 55; diffusion 20, field 30).
+
+The other way round (poly the photos show and no file draws, within 9 px of a metal): `.venv/bin/python tools/amr_r16.py --gaps
+9450 18440 13100 19950` lists 14 groups, thirteen "P-not-drawn" 1-8 px wide along an edge line (shoulders) and one "P-on-ground",
+the inside of g1's lower box. Nothing undrawn.
+
+### Piece 2. The eighteen buried-contact boxes: framed boxes at a poly's end in the chip-2 shots, none bare diffusion
+
+`.venv/bin/python tools/clock_r21.py boxes` lists the twelve `B` lines and the six copies (g3, g4, g5): none is bright green in
+the clean shot (0-8 % of its rectangle; `dpad`'s false box was all green); nine lie in the open (the gate row's six lower boxes, the output stage's three), six
+under or between lines A and B, three under the driver logic's line A.
+
+- **The six lower boxes of the gate row** (g1-g6, y 18872-18916, in the open south of the VSS rail; `box_g12_low.png` at 4.4x in
+  three shots). Down each box's centre line (`.venv/bin/python tools/wl_edges.py col X 18852 18945 --layers metal,acid,metal1`,
+  X = 11291, 11552, 11895, 11422, 11683, 12031) all six read alike within 1 px, in both chip-2 shots: the output's diffusion
+  from the north, a heavy line at y 18881-18883 (17-24 in the metal shot, where a field edge is 40-60), a plain interior y
+  18885-18900 (125-142/109-119/62-74; red equal to green in the stripped shot, 139-143/133-137/74-84), a double line y
+  18905 and 18911-18913, and orange poly on south from y 18915 (155-165/107-116/56-61 in chip 2; 121-135/70-78/36-41 in chip
+  1). A buried contact with its poly leaving south, as drawn.
+- **The five upper boxes of g1-g5** (y 18721-18766, half in the 23 px gap between lines A and B, half under line B;
+  `box_g12_up.png`, `box_g56_up_plain.png`). Along the gap (`wl_edges.py row 18733 ...`): at g1, g3, g5 the plate's poly (blue
+  42-46 in chip 2) runs to one heavy line (x 11299, 11560, 11906: 23-30), then 10 px of dark box (73-79/52-57/36-40), a second
+  heavy line (25-30) and bare ground (blue 57-74) beyond; no ground between plate and box in either chip-2 shot. At g2 and g4
+  the tab on the box is dark (65-67/44-50/30-31 in the stripped shot, x 11359-11372 and 11619-11633) between two heavy lines
+  (20-21), and east of it the bare diffusion of the output runs on into the strip with no line (132/103/64 in the metal shot,
+  132/107/71 in the stripped shot at x 11380-11421: that stretch is the control for bare diffusion in this gap, and no box
+  reads like it). Framed in all three shots at every copy. As drawn.
+- **g6's upper box** (`B 12001,18738:12040,18770`; `eof`'s Ambiguity 233; `g6_tie_a.png`, `g6_tie_b.png` at 6.5x in four
+  shots). All four shots show a rounded framed box x 12024-12048, y 18744-18766 between the output's neck (x 12010-12022,
+  plain: 158-163/139-146/102-104 in the clean shot under line B) and the load plate's arm (x 12050-12058, poly: blue 55 in
+  chip 2 in the gap above). `wl_edges.py row 18756 11990 12075`: lines at x 12023-12027 and 12048-12051 in all four shots,
+  the interior plain (clean 177/168/123, stripped 166/147/99), one line and no ground between the interior and the arm. So
+  the tie is there, a framed box and not a bare end, in the chip-2 shots as in the clean shot; which part of the drawn box
+  holds the contact is Ambiguity 233, as it was (the same net either way), and the box and the poly over the neck are left
+  as drawn (Not done 4). The bright-green patch at (12028-12040, 18728-18738) in the clean shot is the south-east corner of
+  the wide strip in the gap between lines A and B: open diffusion, drawn as diffusion.
+- **The three tie boxes of the driver logic** (y 19278-19312, under line A; `box_drv_l.png`, `box_drv_r.png`): under a metal,
+  so not the picture R21 is about. A heavy frame with two tan cells in the clean shot and a dark frame on the line in both
+  metal shots, the three alike. As drawn.
+- **The three tie boxes of the output stage** (`box_out_c.png`, `box_out_t.png`, 4.6-5x in three shots; in the open but for
+  `ck_ga`'s north edge). `ck_t`'s (10640-10674, 19441-19463): down x 10657 the gate's poly (116/85/42), a heavy line y 19440
+  (25), a plain interior (121/128/77 in the stripped shot), a line y 19461, field. `ck_n2`'s (10150-10178, 19445-19468): down x
+  10164 poly, a line y 19449 (22), interior (108/99/73), a line y 19468-19469; east of it the tail's two bright-green stripes
+  in the clean shot are bare diffusion and are drawn as diffusion (the tail), not as part of the box. `ck_ga`'s (10066-10100,
+  19482-19504): down x 10083 a line y 19482-19485 (23-26), interior (84/88/59), a double line y 19503 and 19510, and the gate's
+  poly on south (129/91/37 in chip 2: blue 37): the gate row's lower boxes' pattern. As drawn.
+
+### What the re-read rests on, and what it does not
+
+Colour in the two metal shots for the strips, against controls of this block; the frame and the interior in chip 2's two shots
+for the boxes in the open; the frame alone for the boxes under lines A and B and under the driver logic's line A, where chip 2's
+stripped shot has the metal's ghost. It does not show a poly entering a box under a metal (Not done 4), and it does not decide
+Ambiguity 233. The poly's extent under metal is the clean shot's, by colour.
 
 ## Ports
 
