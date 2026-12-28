@@ -1067,6 +1067,33 @@ logic's thin metals, x 8338 and the s1/s2 jogs; anything north of y 5700. No fin
 
 Round 11 (at 64a8725f): no findings.
 
+Round 12 (full review of run 4's one re-read piece, R22: `pass`, the latch cell `cdp2_lat`; one fresh Fable 5.2 reviewer, **started by the
+coordinating session from the tracer's brief** (`cache/scratch/cdp2/brief-12.md`, unchanged; in this environment the tracing agent has no Agent
+tool), its report passed back unedited; 2026-12-28 18:27 +0000; commit 295a7ccc; 6 images in `cache/scratch/cdp2/review-12/`: `q1`-`q3`,
+`mA`-`mC`). Told to suspect: whether the box east of the bus line metal is joined to the land under the metal or is a separate feature whose
+west outline the metal's own edge line hides; whether the flanges are diffusion (chip 2's stripped shot has red over green by only 0-10 on the
+north one); the head's east edge against the strobe's east leg (a second gate); the head's west edge; whether the south flange runs on south
+of y 6308; the neck; the copies (read from one text tool and two mosaics; row C and the end slices without a view of their own); T2's and
+T1''s channel ends and the two load strips, read from cuts without a view. Checked and found as drawn: the head's lines at x 9294-9298,
+y 6246-6250 and y 6306-6312 in both metal shots and the clean shot (4.5x, `px.py` rows and col 9282), the east line crossing the gate band,
+64/23 at all twelve; one diffusion with the land under the metal (the clean shot flat tan x 9236-9262 without an outline under the metal's east
+edge; its dark bar at x 9266-9272 is the margin bar, the same at the same x on the control row 6172, T2's drain; both metal shots have only the
+metal's own edge line, 5-7 px, no wider than the control; a loop over all twelve copies on rows 6257 and 6301 gives the same; in s3 under track
+b, col 8895, pink field, tan north flange, channel-bright gate 244/174/120, tan south flange); the east edge against the leg (row 6300: two
+lines with a green sliver between at x 9300-9304; field east of the leg and north of the gate east of x 9300; no second channel, no contact);
+the west edge (line at x 9224-9228 on rows 6256 and 6278, field west of it); the south flange ending at y 6308 (field from y 6316 in three
+shots; a dark blob in chip 2's stripped shot at (9282,6318) is in no other shot); the neck (lines at x 9226-9232 and 9252-9258 on row 6240,
+green field east; col 9243 continuous tan from the pad to the gate, two faint dips at y 6241 and 6253 of red 131-140 against 95 or less for an
+outline: not a break); the copies (`tools/cdp2_r22.py` and three mosaics of chip 2's metal shot: all twelve alike; s3 without pad, ring or hole
+under track b); T2 (channel-bright y 6152-6198, flank edges y 6148 and 6203), T1' (the only lines across the gate at x 9534 are y 6197 and
+6251), load 1 (y 6253 and 6282 at three columns), load 2 (bright band x 9336-9351, from the clean shot only); both `sameconn.py fc496df4` runs
+`connections identical`. Its remark: chip 2's stripped shot does not class the flanges (red minus green -7 to +22 by row). **Not checked**:
+load 2's east edge to better than about 4 px (a dark bar lies on it at x 9354-9364 and the metal shots are ambiguous there: a width only);
+the neck's top and its entry into node a's buried contact; the hold device; row C's copies in the clean shot (text profiles only); track b's
+and track c's own routes. No findings; nothing was changed after the round.
+
+Round 12 (at 295a7ccc): no findings.
+
 ## Correction from the coordinating session (2026-11-15)
 
 Channel 3 (y 7830-8030) was read in the clean shot from x 7950 to x 11040 while following
