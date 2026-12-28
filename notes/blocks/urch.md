@@ -1,7 +1,8 @@
 # urch: wiring channel east of the left array's counters (x 4240-4720, y 6140-10520)
 
 Trace: `trace/urch.txt` (wiring only, no transistor). Run 1: serial work, 2026-11-16. Run 2:
-2026-12-22 (Tom Seddon, on Fable), a re-read of all nine wires. Tool: `tools/urch_legs.py`.
+2026-12-22 (Tom Seddon, on Fable), a re-read of all nine wires. Tool: `tools/urch_legs.py`. Run 3:
+2026-12-28 (an agent on Fable 5.2), Re-read item R24; nothing drawn or moved. Tool: `tools/urch_r24.py`.
 
 ## Status
 
@@ -10,12 +11,15 @@ each from its row's poly at the array's edge (x 4244, from `ur`) by a pad, a met
 second pad to a poly line that leaves east at x 4720 (`c4l#` on in `amrw`, `sl#` on in `slbus`).
 `tools/openports.py --prefix urch`: 18 joined, 0 open ends. Run 2 put every leg on its metal,
 every contact on its pad and every row on its poly, with the connections unchanged, and read the
-wires for R44, R50 and R18 (below). Everything else in the region is drawn by other packages
+wires for R44, R50 and R18 (below). **R24 is done for this file** (run 3, 2026-12-28): the clean
+shot's dark rings on the rows in the gaps between two metals are in neither chip-2 shot at any of
+the 22 crossings; the rows are plain poly there (section "R24"). Everything else in the region is drawn by other packages
 (`ur`, `lc1`, `lc2`, `lc3`, `eof`, `amrw`, `tl4`) or is field.
 
 ## Not done
 
-Nothing is left in the region for this package (survey of run 2, below). Not this package's:
+Nothing is left in the region for this package (survey of run 2, below), and no re-read item
+names this file with work left (R24 done in run 3). Not this package's:
 
 - `ur`'s side of the nine rows at x 4244 is drawn 4-5 px south of the poly in rows u1, u2 and
   u4-u7 (the rows' centres are y 7062, 7540, 8581, 9057, 9534, 10011; `ur`'s ports say 7066,
@@ -127,6 +131,77 @@ not from the contacts).
   in the clean shot along any upper leg except the legs' own pads; the dark rings on the rows
   in the 27 px gaps between the tracks (clean shot only, x 4518, 4561, 4604, 4650) are trap 2's
   gap artefacts (no ring in either metal shot, `s4-sltop.png`, `s9-c4east.png`).
+  (2026-12-28, run 3: that sentence rested on the two metal shots and named four gaps. The rings
+  are read in both chip-2 shots, at every crossing, in the next section; there are more gaps
+  than the four.)
+
+### R24: the clean shot's rings on the rows in the gaps (run 3, 2026-12-28 19:05 +0000)
+
+Re-read item R24 (trap 2): a feature in a gap between two metals is not put down as an artefact
+of the clean shot until the same spot has been seen in both chip-2 shots. Here the feature is a
+dark ring, or a dark bar with a lighter cell, that chip 1's clean shot has on a poly row wherever
+the row crosses the open gap between two metals 24-30 px apart (clean shot's lowest red on the
+row's centre line 58-98, against 200 and more on the row under the metals); over field in the
+same gaps it has green ovals with a dark outline. If a ring were a buried-contact box or a pad,
+the row would be joined there to something no file draws.
+
+**Where** (the gap's centre x; the rows' centre y). Twenty-two crossings between two metals:
+
+| Gap, x | Between | Rows, y |
+|---|---|---|
+| 4474 | `sl0`'s and `sl1`'s upper legs | 6717 |
+| 4518 | `sl1`'s and `sl2`'s | 6675 (`sl0`), 6717 |
+| 4561 | `sl2`'s and `sl3`'s | 6588 (`sl1`), 6675 (`sl0`), 6717 |
+| 4604 | `sl3`'s and `sl4`'s | 6675 (`sl0`), 6717 |
+| 4650 | the metal x 4612-4638 (north of its pad (4625,6410)), south of y 6620 `sl4`'s leg; and the rail's metal from x 4662 | 6155, 6197, 6241, 6284 (`c4l0`-`c4l3`), 6328, 6371, 6674 (`sl0`), 6716 |
+| 4280 | `sl0`'s and `sl1`'s lower legs | 8581 (`sl4`), 9058 (`sl3`), 9535 (`sl2`) |
+| 4323 | `sl1`'s and `sl2`'s lower legs | 8581 (`sl4`), 9058 (`sl3`) |
+| 4366 | `sl2`'s and `sl3`'s lower legs | 8581 (`sl4`) |
+
+and six places at x 4655 where a row passes the rail's metal with a pad or nothing on its west:
+y 6414, 6457, 6500 (`sl3`), 6545 (`sl2`), 6587 (`sl1`), 6631 (`sl4`). The rows y 6328, 6371, 6414,
+6457 and 6717 are other packages' rows in this region (not in `trace/urch.txt`); they were read
+with the rest. No row crosses the gaps between the upper legs from y 6740 to the staircase at
+y 8000 (`r24_south.png`, 0.85x, clean and chip 2's metal). (4280,8581) has no ring in the clean
+shot (red 215) and was read all the same. Between `sl3`'s lower leg and `sl4`'s pad on row 8581
+there is no gap: the pad's ring begins at x 4402.
+
+**The reading** (`tools/t.sh urch urch_r24.py at XC Y [Y ...]`, one line per crossing: `at 4474
+6717`; `at 4518 6675 6717`; `at 4561 6588 6675 6717`; `at 4604 6675 6717`; `at 4650 6155 6197 6241
+6284 6328 6371 6674 6716`; `at 4655 6414 6457 6500 6545 6587 6631 --inner 3 --reach 10`; `at 4280
+8581 9058 9535`; `at 4323 8581 9058`; `at 4366 8581`):
+
+- **Chip 2's metal shot**: along each row's centre line, in the part of the gap clear of the two
+  metals' own edge lines (6 px either side of the centre), the lowest red is 119-161 at all 22
+  crossings and 135-156 at the six one-sided places: open poly, orange, with no line across the
+  row. An outline across a row is under about 110 by the same command: the east rings of the pads
+  (4625,6410), `sl3`'s and `sl4`'s top pads, taken into the window on purpose (`at 4650 6414 6500
+  6631`: 97, 109, 99). The profile at (4474,6717), the lowest of the 22, in full
+  (`urch_r24.py 4474,6717 --half 16`): the west metal's edge line at x 4462-4466 (73-89), poly at
+  x 4470-4478 (151-165), falling into the east metal's edge line at x 4484-4486 (96-98); no
+  minimum between.
+- **Chip 2's stripped shot** has two dark lines across each row in a gap, 15-22 px apart (red
+  36-102), and no more. The same two lines stand at the same x, within 4 px, on the field line 21
+  px south of every row (the tool's `fld` column; and `tools/t.sh urch px.py row 6696 4440 4670 2
+  metal,acid`, field from end to end: lines at x 4510 and 4526, 4550 and 4570, 4596 and 4614, 4640
+  and 4664). They are the lines that shot has beside every thin metal at the edge of its former
+  margin (trap 4), over field and poly alike, not a box's outline. Between them the row is red
+  over green and as bright as beside the gap.
+- **The row is no wider in the gap** than a row is: between its two edge lines 21-24 px in chip
+  2's metal shot at the gap's centre and 4 px either side (one reading of 31 at (4474,6717), 24
+  and 23 beside it) and 18-26 px in chip 2's stripped shot, as at the control in the open
+  (4640,6585): 24 and 24. A buried-contact box (about 30 x 28) or a pad (36 px) is wider.
+- Chip 1's metal shot reads the same on its own centre line; its rows lie about 3 px north of
+  chip 2's here, so the tool's `m1` column (read on chip 2's line) is lower at some rows (96-112)
+  and is not what this rests on.
+- Views: `r24_top.png` (2.5x, four shots, x 4430-4680, y 6470-6700), `r24_A.png` (3x, chip 2's
+  two shots, x 4455-4675, y 6570-6740), `r24_B.png` (4x, clean and chip 2's two, x 4610-4685,
+  y 6140-6390: the rings of the clean shot beside plain rows in chip 2), `r24_c4.png` (2.5x),
+  `r24_r8581.png`, `r24_r9058.png`, `r24_r9535.png` (3.2-4x, four shots, the lower rows).
+
+**Result**: every ring is in chip 1's clean shot only. In both chip-2 shots each row crosses its
+gap as plain poly of the row's own width, with no outline across it and nothing beside it. Nothing
+is drawn, moved or marked; `trace/urch.txt` is unchanged, and so are the ports.
 
 ## Survey of run 2 (what else is in the region)
 
@@ -175,6 +250,10 @@ None open. Recorded readings that rest on one kind of evidence:
   south, as `lc2`'s handoff of 2026-11-19 said; the upper legs 1-5 px east, as the coordinator
   noted on 2026-12-17), the cell-side contacts 5-9 px south-west of their pads' centres, six cell
   rows 4-5 px south and `c4l0`'s line 5 px south. All moved; connections identical (Review).
+- 2026-12-28 (run 3): run 2's "the dark rings on the rows ... (clean shot only, x 4518, 4561,
+  4604, 4650) ... no ring in either metal shot" named four gaps and one chip-2 shot. There are
+  eight gaps with 22 crossings, the lower legs' among them; all are read in both chip-2 shots
+  (section "R24"). The conclusion stands.
 - From the handoffs of 2026-12-12 and 2026-12-17 (coordinator): the metal x 4420-4442 with pads
   (4432,8708), (4432,9186) just south of `sl4`'s pad is the gate line of `ur`'s five reset
   pull-downs (`rst_b`); its top end is free at y ~8656 and does not reach `sl4`'s pad.
