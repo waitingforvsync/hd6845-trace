@@ -2,7 +2,7 @@
 
 ## Status
 
-(Rewritten at every run; run 6, 2026-12-28 18:00 +0000.) `trace/clock.txt`: 48 transistors in four groups (gate row, wiring region,
+(Rewritten at every run; run 6, 2026-12-28 18:05 +0000.) `trace/clock.txt`: 48 transistors in four groups (gate row, wiring region,
 driver logic, output stage), first read on 2026-11-14/15 mostly from the metal shot. **All four groups are re-read from the
 stripped shots and reviewed** (R62: runs 1-4). Every contact has its hole and no crossing has one; no `?` item is left in the file.
 The two-phase generator: `ck_a_pu` = NOR(`ck_g2`, `clk_b`), `ck_clkn` = NOT `clk_b`, `ck_b_pu` = NOR(`ck_clkn`, `ck_g4`), each
@@ -938,7 +938,7 @@ question is whether the column hangs from the spread.
 
 ## Run 6 (2026-12-28): re-read item R21 (boxes at a row's end and poly strips between two metals, in the chip-2 shots)
 
-Tom Seddon's checkout, an agent on Claude Fable 5.2, 2026-12-28 17:20-18:00 +0000. R21's lesson is `dpad`'s and `pads` run 3's:
+Tom Seddon's checkout, an agent on Claude Fable 5.2, 2026-12-28 17:41-18:05 +0000 (`date` and `git log`). R21's lesson is `dpad`'s and `pads` run 3's:
 in the clean shot a bright-green box at a row's end was bare diffusion beyond the metal, not a buried contact, and a strip in the
 20-25 px gap between two metals that looked like poly was bare diffusion (the two metals' edge lines frame whatever lies in the
 gap). `pads` run 3 named this file for it: drivers whose gates lie in the gaps between contact rows. Read here in the chip-2
@@ -1372,7 +1372,7 @@ Connections before and after the fixes:
 
 Round 7 (at 4f82c136): no findings that change a connection.
 
-**Round 8: full review of run 6's batch** (re-read item R21, pieces 1 and 2; 2026-12-28 18:45 +0000; one fresh agent, Claude
+**Round 8: full review of run 6's batch** (re-read item R21, pieces 1 and 2; 2026-12-28 18:05 +0000; one fresh agent, Claude
 Fable 5.2, 13 images in `cache/scratch/clock/review-8/`), at commit b53d766f. **The coordinating session started the reviewer from
 the tracer's brief** (`cache/scratch/clock/brief-8.md`, unchanged) and passed its report back unedited: in this environment the
 tracing agent has no Agent tool. Covered: every drawn poly in the open or in a gap, the four joining bands under metal, the
