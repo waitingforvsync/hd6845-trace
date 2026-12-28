@@ -633,7 +633,7 @@ drawn to 4257 before) and the link to the pad is y 4214-4234 (`tools/t.sh cdp1 t
 
 ## Run 4 (2026-12-28): re-read items R19 (east of x 8340) and R22 (`cdp1_reg`)
 
-2026-12-28 17:20 +0000, Matt Godbolt's checkout, on Claude Fable 5.2. Two re-read pieces; one `D` added to the cell
+2026-12-28 17:04 +0000, Matt Godbolt's checkout, on Claude Fable 5.2. Two re-read pieces; one `D` added to the cell
 `cdp1_reg`, nothing else changed. `tools/t.sh cdp1 sameconn.py c5d3efb0` and `.venv/bin/python tools/sameconn.py c5d3efb0`
 (the branch before the run) both end `connections identical`.
 
@@ -784,6 +784,43 @@ The fixes change no connection, against the reviewed commit:
     .venv/bin/python tools/sameconn.py 50f66c00       connections identical
 
 Round 3 (at 50f66c00): no findings that change a connection.
+
+**Round 4 (full review of run 4's batch: pieces `pass` and `r19`), 2026-12-28 17:13 +0000**, one fresh Fable 5.2 reviewer on
+commit f65ab1a4, 12 images in `cache/scratch/cdp1/review-4/`. The tracer was an agent without the Agent tool: **the
+coordinating session started the reviewer, from the tracer's brief unchanged** (`cache/scratch/cdp1/brief-4.md`), and passed
+its report back unedited. Told to suspect: whether the tab is diffusion, a poly tab or field; whether the line at x 8868
+hides the island's outline; whether the land's east edge crosses the gate or the diffusion stops at the gate's edges; the
+13 px band between the land and the leg, and the tab's corner at the `x` poly's tail; the copies at the row ends; in `r19`
+the three strips beside a metal, (10480-10503, 5132-5143), cluster 20, and a second tab of the kind in rows B, D and E.
+
+- **Checked, piece `pass`**, at every open copy (`tools/px.py` at 1 px, `tools/wl_edges.py`, views): the tab is diffusion
+  (chip 2's metal shot plain, blue 77-88 against 54-61 on the write line; chip 2's stripped shot red over green by 10-20
+  against -3 to +2 on field). **The copy at +390,+1194 is its strongest evidence, and not one the tracer had used**: row
+  A's bit line x 9290 lies over the tab's east half there, so the clean shot is protected: tan on the tab (194 / 175 /
+  137, `tools/px.py col 9287`, y 4431-4440) where the same metal 25 px north has pink field, then a channel-bright gate
+  (240 / 179 / 120, y 4446-4461; 204 beyond x 9291, poly over field), then the tan south part. One diffusion with the
+  island: unbroken tan on rows 3238-3248 at x 8854-8872 (minimum red 135-167) against 52-78 on the box's rows. The east
+  edge crosses the gate: one line at x 8902-8910 in all four shots on the tab's, the gate's and the south part's rows, none
+  on the control row. Between the land and the leg, south of the gate, a green or neutral sliver in the clean shot at
+  every open copy (weakest at +1170,0 and +1560,+1193: still two lines with a lighter cell between); the tab's
+  north-west corner faces its own net. The metal x 9290 over the copy at +390,+1194 has no contact there (width kept, no
+  pad). Both `sameconn.py` runs `connections identical`; eleven transistors 61/28; the four `wl_edges.py` readings of the
+  other transistors as stated.
+- **Checked, piece `r19`**: the scan reproduces (120 groups, 20 clusters; 27 from `opendiff.py`); views of clusters 2, 3
+  and 20 and of (10480-10503, 5132-5143): plain ground with no outline of its own. A scan of the reviewer's own (clean
+  shot red-brown, chip 2 plain, stripped shot red over green) found only margin strips and line shoulders; it detects 5
+  of the 11 tabs, so it is weak. Four transistors sampled for a second tab (`cdp1_xor`'s pull-downs at (8834,3810) and
+  (9122,3882), the comparator's at (8848,5434) and (8863,5653)): channel and flanks end where drawn.
+- **Remark, geometry only, not changed**: the south part's edge line is centred at y 3295, drawn to y 3299. The tracer
+  read it again (`tools/t.sh cdp1 wl_edges.py col 8888 3266 3325`: 3296-3298 in the four shots; row C's copy 4488-4492,
+  that is 3294-3298): 1-3 px past the line's centre, inside the 3 px an edge is known to. No file changed after the round.
+- **Not checked by the reviewer, so not independently reviewed** (they rest on the tracer's reading alone): the other
+  fourteen clusters of `r19` (4-14 and 1, 18, 19; that is, all nine plain pockets, the two "field under a wide metal",
+  clusters 6 and 10, and the tab's own two as clusters) and the narrow groups one by one; rows B, D and E beyond those
+  four transistors and one 1.6x overview of slice 1; load 1's strip; whether the tab at +390,+1194 runs unbroken through
+  the 15 px gap between the two metals over it (a dark bar there, as over the gate).
+
+Round 4 (at f65ab1a4): no findings.
 
 ## Corrections (coordinator, from the handoffs of 2026-12-12 and 2026-12-17)
 
